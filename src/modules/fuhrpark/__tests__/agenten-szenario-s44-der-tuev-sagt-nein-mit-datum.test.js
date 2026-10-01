@@ -128,9 +128,20 @@ describe("S44 · ÉCRAN — le sheet du QR self-service", () => {
     expect(VUE, "jamais tt() sur la date").not.toMatch(/tt\(tuevSperre\.datum\)/);
   });
 
+  // 01.10.2026 · Wortlaut 318 — CE POINT CHERCHAIT LE BOUTON PAR SA LISTE DE
+  //  CLASSES EXACTE, `className="btn-prim"`. Le jour où ce bouton a dû DIRE
+  //  qu'il veut la pleine largeur — parce que `.btn-prim` ne la prend plus
+  //  d'office — la chaîne ne collait plus et le point a rougi pour un ajout
+  //  parfaitement conforme. C'est le même tort que celui que ⑪ raconte juste
+  //  en dessous : ce qui est épinglé doit être la RÈGLE, pas la forme du jour.
+  //  Il cherche donc le bouton principal par ce qu'il EST — un bouton dont le
+  //  verrou porte la garde du TÜV — et il tient la règle : l'Übernahme est
+  //  inerte tant que le TÜV est dépassé.
   it("⑩ l'Übernahme est inerte tant que le TÜV est dépassé", () => {
-    const btn = VUE.slice(VUE.indexOf("<button className=\"btn-prim\" disabled="));
-    expect(btn.slice(0, 200)).toContain("art === \"uebernahme\" && tuevSperre");
+    const boutons = [...VUE.matchAll(/<button className="btn-prim[^"]*" disabled=\{([\s\S]{0,220})/g)];
+    expect(boutons.length, "le geste principal du sheet a disparu").toBeGreaterThan(0);
+    const verrou = boutons.map((m) => m[1]).join(" | ");
+    expect(verrou).toContain("art === \"uebernahme\" && tuevSperre");
   });
 
   it("⑪ la RÜCKGABE, elle, reste signable (doctrine n°331 ⑦)", () => {

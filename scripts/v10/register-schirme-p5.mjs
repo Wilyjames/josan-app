@@ -40,6 +40,8 @@ import { MACHBARKEIT_ANKER, MACHBARKEIT_ANKER_GABARIT, MACHBARKEIT_WIRT_ANKER } 
 // prises invisibles aux recettes. Une copie finit toujours par retarder.
 import { UNTERKUNFT_ENTSCHEIDUNG_ANKER, UNTERKUNFT_UEBERSICHT_ANKER,
   UNTERKUNFT_HAEUSER_ANKER } from "../../src/modules/unterkunft/anker.js";
+// 01.10.2026 · K2 : les ancres du panneau du Nachweis-Paket, de LEUR source.
+import { DC_PAKET_ANKER, DC_PAKET_BAUTEIL } from "../../src/modules/datencenter/anker.js";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const RACINE = join(ICI, "..", "..");
@@ -1144,6 +1146,52 @@ const nkRegisterGemountet = appQuelle.includes("<NkRegister")
   && appQuelle.includes('view==="abweichungen"');
 
 // ------------------------------------------------------------
+//  K2 · 01.10.2026 : LE NACHWEIS-PAKET DEPUIS LE DATENCENTER.
+//
+//  Le panneau existe (`DatencenterNachweisPaket.jsx`), ses ancres viennent de
+//  LEUR source (`modules/datencenter/anker.js`). Sa porte est une ligne
+//  d'hôte dans `DatencenterView`, que K2 ne pose pas (l'écran se redessine
+//  ailleurs) : tant qu'elle manque, le registre ne l'affirme pas, et le
+//  script le dit. Relancer après la pose : l'écran entre seul.
+// ------------------------------------------------------------
+const DC_VIEW = "src/modules/datencenter/components/DatencenterView.jsx";
+const dcViewQuelle = readFileSync(join(RACINE, DC_VIEW), "utf8");
+const dcPaketGemountet = dcViewQuelle.includes("<" + DC_PAKET_BAUTEIL);
+if (dcPaketGemountet) schirme.push({
+  id: "datencenter-nachweis-paket",
+  titel: "Datencenter : le Nachweis-Paket d'un Kasten et d'une période, avec sa couverture",
+  geboren: "2026-10-01",
+  klausel: "267 (le Datencenter source de tout document), R16 du concept DB (le paquet), 268 (l'app ne décide pas : un export réussi n'est pas un dossier complet)",
+  phase: "K2 ⑤ (la couverture entre au paquet), K0 et K1 (le manifeste et sa somme)",
+  datei: "src/modules/datencenter/components/DatencenterNachweisPaket.jsx",
+  profile: ["master", "chefin", "teamleiter", "lnb", "verwaltung"],
+  tueren: [{
+    weg: "DATEN > Datencenter > « Nachweis-Paket »",
+    sicht: "datencenter", wirt: DC_VIEW, anker: ["datencenter.nachweis-paket"],
+  }],
+  anker: [...DC_PAKET_ANKER],
+  ankerGabarit: [],
+  rezepte: [
+    {
+      id: "dcnp-r1",
+      titel: "Le paquet porte sa couverture, et « vollständig » ne s'allume que sans lacune",
+      gesten: [
+        "Dans datencenter.nachweis-paket, choisir un Kasten dans datencenter.nachweis-paket.kasten, une période dans datencenter.nachweis-paket.von et datencenter.nachweis-paket.bis, puis presser datencenter.nachweis-paket.vorbereiten.",
+      ],
+      lesen: [
+        "datencenter.nachweis-paket.stand porte le nombre de pièces et de lacunes et la pastille « nicht vollständig » tant qu'une lacune existe ; datencenter.nachweis-paket.deckung dit le résultat de couverture et « n / m Schichten gedeckt » ; datencenter.nachweis-paket.offen nomme le jour de chaque Schicht encore ouverte ; datencenter.nachweis-paket.aussage dit qu'un export réussi n'est pas un dossier complet. Le fichier JSON descend, et son manifeste ne porte plus la lacune « deckung_nicht_bewertet ».",
+      ],
+    },
+    {
+      id: "dcnp-r2",
+      titel: "Sans choix, le bouton refuse en le disant",
+      gesten: ["Ouvrir datencenter.nachweis-paket sans rien choisir et survoler datencenter.nachweis-paket.vorbereiten."],
+      lesen: ["Le bouton est grisé et son title dit « Zuerst einen Kasten wählen. » ; après le choix du Kasten seul, « Zuerst den Zeitraum wählen. »."],
+    },
+  ],
+});
+
+// ------------------------------------------------------------
 //  QM2 · 01.10.2026 — L'ÉCRAN DU REGISTRE DES ÉCARTS.
 //
 //  Il est né d'un manque mesuré : le module portait ONZE opérations — les six
@@ -1252,6 +1300,72 @@ if (nkRegisterGemountet) schirme.push({
   ],
 });
 
+// 01.10.2026 · L6 — LA BANDE « UNTERWEGS » (concept LN digital v1 §8,
+// entreprise vivante v1 §13). Elle vit DANS la Sakra-Mappe : son hôte est
+// SakraMappe.jsx, qui la monte en tête des deux rendus (plan lu, plan non lu).
+schirme.push({
+  id: "ln-unterwegs",
+  titel: "Unterwegs — la Mappe du jour sans réseau, et les gestes qui attendent le serveur",
+  geboren: "2026-10-01",
+  klausel: "Wortlaut 263, 274, 276 ; concept LN digital v1 §8 ; entreprise vivante v1 §13",
+  phase: "L · L6 (le stockage local, la file des gestes, la synchronisation)",
+  datei: "src/components/UnterwegsLeiste.jsx",
+  profile: ["mitarbeiter"],
+  tueren: [{
+    weg: "Vue Mitarbeiter > onglet « Heute » > en tête de la Sakra-Mappe",
+    sicht: "ma", wirt: "src/components/SakraMappe.jsx", anker: ["sakra-mappe-unterwegs-tor"],
+  }],
+  anker: [
+    "ln-unterwegs", "ln-unterwegs-lesestand", "ln-unterwegs-gelesen-am", "ln-unterwegs-nicht-gelesen",
+    "ln-unterwegs-laedt", "ln-unterwegs-kopie", "ln-unterwegs-kopie-fehlt", "ln-unterwegs-schichten",
+    "ln-unterwegs-schicht", "ln-unterwegs-dokument-oeffnen", "ln-unterwegs-dokumente-ungelesen",
+    "ln-unterwegs-gesten", "ln-unterwegs-geste", "ln-unterwegs-status", "ln-unterwegs-geste-zeit",
+    "ln-unterwegs-reexamen", "ln-unterwegs-abgelehnt", "ln-unterwegs-verwerfen",
+    "ln-unterwegs-verwerfen-grund", "ln-unterwegs-verwerfen-bestaetigen", "ln-unterwegs-papierkorb",
+    "ln-unterwegs-wiederherstellen", "ln-unterwegs-uebertragen", "ln-unterwegs-ergebnis",
+    "ln-unterwegs-fremd", "ln-unterwegs-gesten-unlesbar",
+  ],
+  ankerGabarit: [],
+  rezepte: [
+    {
+      id: "uw-r1",
+      titel: "Avec réseau, la Mappe du jour est gardée sur l'appareil et le dit",
+      gesten: ["En profil Mitarbeiter planifié en 150 SA, ouvrir « Heute » avec réseau, sur une Schicht qui porte un Leistungsnachweis InfraGO."],
+      lesen: ["ln-unterwegs-lesestand dit « Vom Server gelesen. » ; ln-unterwegs-kopie dit « Für unterwegs auf diesem Gerät gespeichert » avec l'heure ; le localStorage porte unterwegs:mappe avec ce seul document, et aucun document d'une autre Schicht."],
+    },
+    {
+      id: "uw-r2",
+      titel: "Sans réseau, la Mappe vient de l'appareil avec sa date ; sans copie, « nicht gelesen » avec la cause",
+      gesten: ["Couper le réseau (mode avion), recharger « Heute » ; puis effacer unterwegs:mappe et recharger encore."],
+      lesen: ["D'abord ln-unterwegs-gelesen-am écrit « gelesen am » et l'heure de la lecture, et la section Dokumente montre le document ; ensuite ln-unterwegs-nicht-gelesen écrit « nicht gelesen » et « Kein Netz, und auf diesem Gerät liegt keine Mappe von heute. », et JAMAIS sakra-mappe-dokumente-leer."],
+    },
+    {
+      id: "uw-r3",
+      titel: "Signer sans réseau : « lokal erfasst, nicht bestätigt », l'heure du geste, rien de « gespeichert »",
+      gesten: ["Sans réseau, ouvrir le document depuis la Mappe, signer la zone SAKRA et presser dokument.unterschrift-speichern ; fermer l'onglet, le rouvrir sans réseau."],
+      lesen: ["Le toast dit « Lokal erfasst, nicht bestätigt » ; ma-dokument-unterwegs-geste porte la pastille « lokal erfasst, nicht bestätigt » et « erfasst am » à l'heure du trait ; après réouverture ln-unterwegs-geste est toujours là ; nulle part « Unterschrift gespeichert. »."],
+    },
+    {
+      id: "uw-r4",
+      titel: "Le réseau revient : la signature part par la porte et se confirme",
+      gesten: ["Rétablir le réseau, attendre l'événement online ou presser ln-unterwegs-uebertragen."],
+      lesen: ["ln-unterwegs-geste disparaît de la liste et ln-unterwegs-bestaetigt compte « 1 vom Server bestätigt » ; la fiche du document porte la signature avec l'heure du geste et l'identifiant d'événement."],
+    },
+    {
+      id: "uw-r5",
+      titel: "Un conflit est nommé, jamais écrasé : le document a changé pendant l'absence de réseau",
+      gesten: ["Sans réseau, signer la zone SAKRA ; pendant ce temps, depuis un autre poste, corriger un champ du même document ; rétablir le réseau."],
+      lesen: ["ln-unterwegs-status dit « erneut prüfen », ln-unterwegs-reexamen nomme « Felder oder Tabellen des Dokuments wurden inzwischen geändert. » et la sortie ; la fiche ne porte AUCUNE signature de ce geste ; chaque profil qui tient la vue « ln » reçoit la cloche ; le Verlauf porte « Ohne Netz erfasster Vorgang zur erneuten Prüfung gestellt »."],
+    },
+    {
+      id: "uw-r6",
+      titel: "Écarter demande un motif, et le geste revient du panier",
+      gesten: ["Sur le geste en réexamen, presser ln-unterwegs-verwerfen sans motif, puis avec un motif et ln-unterwegs-verwerfen-bestaetigen ; puis ln-unterwegs-wiederherstellen."],
+      lesen: ["Sans motif le bouton reste grisé avec son title ; avec motif le geste passe dans ln-unterwegs-papierkorb et le Verlauf porte « Ohne Netz erfasster Vorgang verworfen » ; « Zurückholen » le remet en file."],
+    },
+  ],
+});
+
 if (maDokumentGemountet) {
   schirme.push({
     id: "ma-dokument",
@@ -1266,7 +1380,10 @@ if (maDokumentGemountet) {
       sicht: "ma", wirt: APP_JSX, anker: ["ma-dokument-tor"],
     }],
     anker: ["ma-dokument", "ma-dokument-zurueck", "ma-dokument-ungelesen",
-      "ma-dokument-weg", "ma-dokument-ohne-vorlage"],
+      "ma-dokument-weg", "ma-dokument-ohne-vorlage",
+      // 01.10.2026 · L6 (concept LN digital §8) — sans réseau, l'écran le dit
+      // avant le geste, et nomme les gestes de CE document qui attendent.
+      "ma-dokument-ohne-netz", "ma-dokument-unterwegs", "ma-dokument-unterwegs-geste"],
     ankerGabarit: [],
     rezepte: [
       {
@@ -1458,7 +1575,7 @@ const alt = JSON.parse(readFileSync(ZIEL, "utf8"));
  *  chaque passage, et n'y rentrent que si la mesure le permet — sans quoi une
  *  inscription faite un jour survivrait au jour où sa porte disparaît, et le
  *  registre affirmerait une porte qui n'existe plus. */
-const BEDINGTE_IDS = ["ma-dokument", "ln-postfach", "pflichten-deckung", "machbarkeit"];
+const BEDINGTE_IDS = ["ma-dokument", "ln-postfach", "pflichten-deckung", "machbarkeit", "datencenter-nachweis-paket"];
 const neuIds = new Set([...schirme.map((s) => s.id), ...BEDINGTE_IDS]);
 const neu = {
   ...alt,
@@ -1491,6 +1608,12 @@ if (!nkRegisterGemountet) {
     + "(src/modules/audit/components/NkRegister.jsx), sa feuille, ses mots dans les six "
     + "langues et son banc a dix-sept cas aussi ; sa porte appartient a l'integrateur "
     + "(entree de menu et ligne d'hote). Relancer ce script apres : l'ecran entrera seul.");
+}
+if (!dcPaketGemountet) {
+  console.log("datencenter-nachweis-paket N'EST PAS au registre : " + DC_VIEW + " ne monte pas encore "
+    + "<" + DC_PAKET_BAUTEIL + ">. Le panneau existe (src/modules/datencenter/components/"
+    + "DatencenterNachweisPaket.jsx), sa logique et son banc aussi ; sa porte est une ligne d'hôte "
+    + "(rapport K2). Relancer ce script après : l'écran entrera seul.");
 }
 if (!maDokumentGemountet) {
   console.log("ma-dokument N'EST PAS au registre : src/legacy/App.jsx ne monte pas encore "

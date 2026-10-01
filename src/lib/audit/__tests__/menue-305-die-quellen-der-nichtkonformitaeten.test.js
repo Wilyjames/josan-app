@@ -2,9 +2,18 @@
 //  01.10.2026 · CLAUSE 305 (mission MENU-305) : LES DEUX SOURCES `nk*` POUR
 //  LA PASTILLE DU MENU.
 //
-//  Les règles `nk_wirksamkeit_offen` et `nk_frist_ueberschritten` visent la
+//  Les règles `nk_wirksamkeit_offen` et `nk_frist_ueberschritten` visaient la
 //  vue « postfach ». Les deux cockpits les nourrissaient, la coque du menu
 //  non : elles y disaient « nicht gemessen » pour toujours.
+//
+//  01.10.2026 · QM2 — ET LA CIBLE A CHANGÉ, pour la raison que ce banc même a
+//  mise au jour (constat (a) de cette mission) : posée sur « postfach », la
+//  pastille de ces deux règles REMPLAÇAIT le badge des documents ouverts.
+//  Deux populations sous un seul nombre, c'est-à-dire un compte qui ment.
+//  Les deux règles visent maintenant « abweichungen », l'écran du registre,
+//  où le dossier se TRAITE ; chacun des deux comptes retrouve son entrée, et
+//  le constat (a) tombe de lui-même. Ce point suit donc la cible, et il tient
+//  en plus que l'ancienne n'est PLUS touchée.
 //
 //  DEUX ÉTAGES.
 //    UNITÉ  `nkQuellen` est `nkOffeneSchritte` sous les deux clés de la file,
@@ -72,7 +81,7 @@ describe("CHAÎNE · le vrai registre, pas à pas jusqu'à la pastille", () => {
   const nkFakten = (w) => entscheidungenFuer("teamleiter", w)
     .filter((e) => e.regel.startsWith("nk_") && !e.nichtGemessen).map((e) => e.regel).sort();
 
-  it("retard, puis correction déclarée, puis efficacité vérifiée : la pastille « postfach » suit chaque pas", async () => {
+  it("retard, puis correction déclarée, puis efficacité vérifiée : la pastille du registre suit chaque pas", async () => {
     // Registre vide et LU : aucune entrée, et surtout pas « nicht gemessen ».
     let w = await weltAus();
     expect(nkFakten(w)).toEqual([]);
@@ -88,13 +97,16 @@ describe("CHAÎNE · le vrai registre, pas à pas jusqu'à la pastille", () => {
     // L'échéance du 10 est passée le 12 : une mesure en retard.
     w = await weltAus();
     expect(nkFakten(w)).toEqual(["nk_frist_ueberschritten"]);
-    expect(zaehlerFuerMenue("teamleiter", w).postfach).toBe(1);
+    expect(zaehlerFuerMenue("teamleiter", w).abweichungen).toBe(1);
+    // Et l'entrée d'à côté n'est PAS touchée : c'était tout le tort.
+    expect(zaehlerFuerMenue("teamleiter", w).postfach).toBeUndefined();
 
     // La correction est déclarée : plus de retard, l'efficacité attend.
     await REG.korrekturMelden({ id: n.id, massnahmeId: m.massnahme.id });
     w = await weltAus();
     expect(nkFakten(w)).toEqual(["nk_wirksamkeit_offen"]);
-    expect(zaehlerFuerMenue("teamleiter", w).postfach).toBe(1);
+    expect(zaehlerFuerMenue("teamleiter", w).abweichungen).toBe(1);
+    expect(zaehlerFuerMenue("teamleiter", w).postfach).toBeUndefined();
 
     // L'efficacité est vérifiée par une autre personne : plus rien n'attend.
     setVerlaufAkteur({ name: "Theo Muster", drole: "teamleiter" });

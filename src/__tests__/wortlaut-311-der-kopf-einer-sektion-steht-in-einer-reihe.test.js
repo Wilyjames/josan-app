@@ -64,11 +64,16 @@ const TELEPHONES = [320, 360, 375, 414, 600, 760];
 const GRANDS = [761, 900, 1024, 1440];
 
 describe("Wortlaut 311 ① · le pictogramme ne reste plus seul sur sa ligne", () => {
-  it("sur un téléphone, le titre ne réclame plus la rangée entière", () => {
+  it("sur un téléphone, le titre prend la rangée MOINS la place du pictogramme", () => {
+    // Ni `1 1 100%` (le pictogramme tombe seul au-dessus), ni `1 1 auto` (il
+    // reste assez de place pour UN bouton, qui vient se serrer contre le titre
+    // pendant que le suivant tombe seul). La base est la rangée moins la
+    // largeur du plus large pictogramme mesuré dans l'app : 44,8 px, donc le
+    // cran de huit au-dessus.
     for (const breite of TELEPHONES) {
       const f = wert(gagnant([TETE, TITRE], breite), "flex");
-      expect(f, `à ${breite} px le titre prend encore toute la rangée`).not.toMatch(/100%/);
-      expect(f, `à ${breite} px`).toMatch(/auto/);
+      expect(f, `à ${breite} px`).toBe("1 1 calc(100% - 48px)");
+      expect(f, `à ${breite} px le titre prend encore toute la rangée`).not.toBe("1 1 100%");
     }
   });
 
@@ -119,10 +124,22 @@ describe("Wortlaut 311 ② · un seul `auto` pousse le groupe, au lieu de le dis
     }
   });
 
+  it("le retrait de droite de l'en-tete vaut celui de gauche, et pas moins que l'arrondi", () => {
+    // Mesure du 01.10 a 375 px : 14,8 px a gauche (le rembourrage de .sec-n),
+    // 6,8 px a droite, pour un arrondi de carte de 14 px. Le coin du dernier
+    // bouton tombait donc DANS l arrondi, ce qui se lit comme un bouton coupe.
+    for (const breite of TELEPHONES) {
+      expect(wert(gagnant([TETE], breite), "padding-right"), `a ${breite} px`).toBe("14px");
+    }
+  });
+
   it("les boutons gardent leur gouttière et leur descente de rangée", () => {
     for (const cl of [["btn-ghost", "sm"], ["btn-prim"]]) {
       const m = gagnant([TETE, btn(cl, false)], 375);
-      expect(wert(m, "margin-right")).toBe("8px");
+      // La gouttière est à GAUCHE : le premier bouton d'une rangée qui déborde
+      // se posait sinon à x=0, sur le bord arrondi de la carte.
+      expect(wert(m, "margin-left")).toBe("8px");
+      expect(wert(m, "margin-right")).toBe("0");
       expect(wert(m, "margin-bottom")).toBe("8px");
       expect(wert(m, "margin-top")).toBe("0");
     }
@@ -134,10 +151,19 @@ describe("Wortlaut 311 ② · un seul `auto` pousse le groupe, au lieu de le dis
     // AVANT moi, d'une règle `.sm` qui n'a rien à voir avec les en-têtes (voir
     // le banc de la collision de classes). L'invariant est que le vainqueur
     // ne soit aucune de mes deux règles.
+    // `durch` rend `null` quand AUCUNE règle ne gagne, et c'est le cas depuis
+    // que la collision de `.sm` est levée : avant, le conteneur d'écran nommé
+    // `.sm` donnait une marge automatique à tous les petits boutons de l'app,
+    // même sur ordinateur. On accepte donc les deux : pas de vainqueur, ou un
+    // vainqueur qui n'est aucune de mes règles.
+    const horsDeMoi = (q, ou) => {
+      if (q === null || q === undefined) return;
+      expect(String(q), ou).not.toMatch(/sec-h/);
+    };
     for (const breite of GRANDS) {
       const m = gagnant([TETE, btn(["btn-ghost", "sm"], true)], breite);
-      expect(R.durch(m, "margin-left"), `à ${breite} px`).not.toMatch(/sec-h/);
-      expect(R.durch(gagnant([TETE, TITRE], breite), "flex"), `à ${breite} px`).not.toMatch(/sec-h/);
+      horsDeMoi(R.durch(m, "margin-left"), `marge du bouton à ${breite} px`);
+      horsDeMoi(R.durch(gagnant([TETE, TITRE], breite), "flex"), `flex du titre à ${breite} px`);
     }
     // et le spacer, lui, n'est caché que sur téléphone
     for (const breite of TELEPHONES) {
@@ -158,6 +184,60 @@ describe("Wortlaut 311 ② · un seul `auto` pousse le groupe, au lieu de le dis
 });
 
 // ============================================================
+//  WORTLAUT 311 ③ · LE PLANCHER DE LA COLONNE DE TEXTE DE L'EN-TÊTE.
+//
+//  POURQUOI IL ARRIVE EN DERNIER, et pas avec les deux autres. Mon balayage
+//  des rangées flex m'avait remonté quatorze colonnes au zéro écrit, dont
+//  sept rangées dans trois familles : `.fakt > .sec-t`, `.kf-item-z > .lbl`
+//  et `.drow > .sec-t`. La fenêtre 1 m'a demandé d'y poser trois planchers.
+//  EN LISANT LES SEPT SITES, AUCUN N'ÉTAIT CE QUE L'INSTRUMENT DISAIT : tous
+//  étaient des `.sec-h > .sec-t` ou des étiquettes hors de ces rangées. La
+//  cause était dans l'instrument : pour entrer dans son vocabulaire des
+//  rangées, une classe devait porter `display:flex` ET `flex-wrap:wrap` dans
+//  la MÊME règle, or `.sec-h` reçoit l'un ligne 345 et l'autre ligne 3319.
+//  `.sec-h` n'était donc pas une rangée pour lui, et il allait chercher un
+//  ancêtre quatorze lignes plus haut.
+//
+//  Les trois planchers demandés auraient fait tomber le compte de quatorze à
+//  sept sans qu'un seul pixel bouge : le faux vert parfait. Après calibrage,
+//  le compte réel était de 85, dont 71 titres et 9 étiquettes, tous dans un
+//  `.sec-h`. Deux planchers suffisent, et ils tombent à 5.
+//
+//  ET CE PLANCHER EST UNE PRÉVENTION, PAS UNE CORRECTION. Mesuré au
+//  navigateur après coup : à 375 px le titre est rendu sur 307 px et le
+//  plancher vaut 178,1 px ; à 320 px, 251,7 px contre 178,1. Un plancher
+//  au-dessous de la largeur rendue n'a pas pu agir. Il ne mordra que si des
+//  boutons assez larges viennent un jour serrer le titre, et c'est ce jour-là
+//  qu'il épargnera une phrase écrite à la verticale.
+// ============================================================
+describe("Wortlaut 311 ③ · la colonne de texte d'un en-tête a un plancher", () => {
+  it("le titre porte un plancher, à toutes les largeurs", () => {
+    for (const breite of [...TELEPHONES, ...GRANDS]) {
+      const m = gagnant([TETE, TITRE], breite);
+      expect(String(wert(m, "min-width")), `à ${breite} px`).toMatch(/18ch/);
+      expect(R.durch(m, "min-width"), `à ${breite} px`).toMatch(/\.sec-h>\.sec-t/);
+    }
+  });
+
+  it("l'étiquette aussi, et son plancher est posé DANS sa propre règle", () => {
+    const LBL = { tag: "label", classes: ["lbl"], attrs: {} };
+    for (const breite of [...TELEPHONES, ...GRANDS]) {
+      expect(String(wert(gagnant([TETE, LBL], breite), "min-width")), `à ${breite} px`).toMatch(/18ch/);
+    }
+    // La règle de l'étiquette vient APRÈS celle du titre, à spécificité égale :
+    // un plancher écrit plus haut n'arrivait jamais jusqu'à elle. C'est le
+    // piège du Wortlaut 308, le même jour et sur le même élément.
+    expect(css).not.toMatch(/\.sec-h>\.lbl\{[^}]*min-width:0/);
+  });
+
+  it("et la correction reste BORNÉE : un titre hors d'un en-tête n'est pas touché", () => {
+    const m = R.rechnen([{ tag: "div", classes: ["sec-b"], attrs: {} }, TITRE], { breite: 375 });
+    const v = wert(m, "min-width");
+    expect(v === null || !/18ch/.test(String(v)), "le plancher a débordé hors des en-têtes").toBe(true);
+  });
+});
+
+// ============================================================
 //  LES DEUX MUTANTS. Un banc qui ne sait pas voir revenir le défaut qu'il
 //  surveille rend vert pour une bonne raison ou pour une mauvaise, et rien ne
 //  les distingue. On remet donc la faute dans la feuille, par le texte, et on
@@ -169,18 +249,19 @@ describe("Wortlaut 311 · les mutants : le banc voit le défaut revenir", () => 
     // regle de la requete de media : une ancre sur `.sec-h .sec-t` seul aurait
     // mute la regle JUMELLE de la ligne 3116, qui ne gagne pas, et le mutant
     // aurait rendu vert sans rien avoir mute d'utile.
-    const mute = css.replace(/(text-overflow:clip!important;[^}]*?)flex:1 1 auto/, "$1flex:1 1 100%");
+    const mute = css.replace(/(text-overflow:clip!important;[^}]*?)flex:1 1 calc\(100% - 48px\)/,
+      "$1flex:1 1 100%");
     expect(mute, "la mutation n'a pas pris : le banc ne prouverait rien").not.toBe(css);
     const M = resolveur(mute);
-    expect(String(M.rechnen([TETE, TITRE], { breite: 375 }).get("flex").wert)).toMatch(/100%/);
-    expect(String(M.rechnen([TETE, TITRE], { breite: 320 }).get("flex").wert)).toMatch(/100%/);
+    expect(String(M.rechnen([TETE, TITRE], { breite: 375 }).get("flex").wert)).toBe("1 1 100%");
+    expect(String(M.rechnen([TETE, TITRE], { breite: 320 }).get("flex").wert)).toBe("1 1 100%");
     expect(String(M.rechnen([TETE, TITRE], { breite: 1440 }).get("flex").wert)).toBe("1 1 auto");
   });
 
   it("MUTANT ② : si la marge automatique revient sur TOUS les boutons, la cascade le dit", () => {
     const mute = css.replace(
-      /\.sec-h button,\.sec-h \.btn,\.sec-h \.btn-ghost,\.sec-h \.btn-prim\{margin:0 8px 8px 0\}/,
-      ".sec-h button,.sec-h .btn,.sec-h .btn-ghost,.sec-h .btn-prim{margin:0 8px 8px auto}");
+      /\.sec-h button,\.sec-h \.btn,\.sec-h \.btn-ghost,\.sec-h \.btn-prim\{margin:0 0 8px 8px\}/,
+      ".sec-h button,.sec-h .btn,.sec-h .btn-ghost,.sec-h .btn-prim{margin:0 0 8px auto}");
     expect(mute, "la mutation n'a pas pris : le banc ne prouverait rien").not.toBe(css);
     const M = resolveur(mute);
     // Le bouton NON premier reprend l'`auto` : c'est exactement la dispersion.

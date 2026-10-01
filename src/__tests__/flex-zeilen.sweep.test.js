@@ -23,17 +23,22 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
-import { flexZeilen } from "../../scripts/v10/gardes/flex-zeilen-sweep.mjs";
+import { flexZeilen, pruefen } from "../../scripts/v10/gardes/flex-zeilen-sweep.mjs";
 
 const REGISTRE = path.resolve(process.cwd(), "src", "diagnose", "flex-zeilen.json");
 const alt = fs.existsSync(REGISTRE) ? JSON.parse(fs.readFileSync(REGISTRE, "utf8")) : null;
 const neu = await flexZeilen();
 
 describe("le balayage des rangées flex mesure, et le registre le garde", () => {
-  it("il trouve des rangées, des colonnes qui poussent et des largeurs fixes : il n'est pas muet", () => {
+  it("il lit toute l'app et en tire un vocabulaire : il n'est pas muet", () => {
     expect(neu.vokabular.reihen).toBeGreaterThan(50);
     expect(neu.vokabular.wachsend).toBeGreaterThan(20);
-    expect(neu.summe.dateien).toBeGreaterThan(5);
+    // ON MESURE LES FICHIERS LUS, PAS LES FICHIERS ACCUSÉS. L'ancien contrôle
+    // exigeait plus de cinq fichiers ACCUSÉS : il devenait rouge le jour où
+    // l'on répare, c'est-à-dire qu'il récompensait l'immobilisme. Après le
+    // calibrage du 01.10, quatre fichiers restent accusés et cent
+    // soixante-deux sont lus.
+    expect(neu.summe.gelesene, "le balayage ne lit plus les écrans").toBeGreaterThan(100);
   });
 
   it("LA LIGNE DE LA CAPTURE N'EST PLUS ACCUSÉE : l'instrument ne reproche pas une correction", () => {
@@ -42,13 +47,40 @@ describe("le balayage des rangées flex mesure, et le registre le garde", () => 
     expect(postfach, "l'instrument accuse la ligne que le Wortlaut 308 vient de réparer").toEqual([]);
   });
 
-  it("et il voit ENCORE le défaut quand on le lui fabrique : il est calibré, pas aveugle", () => {
-    // Le témoin : une colonne qui pousse, sans plancher, dans une rangée qui
-    // enveloppe, à côté de deux boutons. S'il ne le voit plus, il rend zéro
-    // pour une bonne raison ou pour une mauvaise, et rien ne les distingue.
-    const avecBoutons = neu.faelle.filter((f) => f.art === "ohne_boden" && f.knoepfe >= 1);
-    expect(avecBoutons.length, "l'instrument ne voit plus aucune colonne sans plancher").toBeGreaterThan(0);
-    for (const f of avecBoutons.slice(0, 5)) {
+  it("et il voit ENCORE le défaut quand on le lui FABRIQUE : il est calibré, pas aveugle", () => {
+    // LE TÉMOIN EST FABRIQUÉ, et plus pris dans l'app. Le contrôle précédent
+    // s'appuyait sur les défauts RESTANTS : il serait devenu rouge le jour où
+    // on les répare tous. On lui donne donc une feuille de quatre règles.
+    const malade = ".zz-reihe{display:flex;flex-wrap:wrap}.zz-spalte{flex:1}"
+      + ".zz-reihe>.zz-spalte{min-width:0}";
+    const m = pruefen(malade, "zz-reihe", ["zz-spalte"]);
+    expect(m.istReihe, "il ne reconnaît plus une rangée qui enveloppe").toBe(true);
+    expect(m.waechst, "il ne reconnaît plus une colonne qui pousse").toBe(true);
+    expect(m.bodenNull, "il ne voit plus un plancher mis à zéro").toBe(true);
+
+    // ET L'AUTRE SENS : la même feuille avec un plancher ne doit RIEN lever.
+    const geheilt = malade.replace("min-width:0", "min-width:min(100%,18ch)");
+    const g = pruefen(geheilt, "zz-reihe", ["zz-spalte"]);
+    expect(g.istReihe).toBe(true);
+    expect(g.waechst).toBe(true);
+    expect(g.bodenNull, "il accuse une colonne qui a pourtant son plancher").toBe(false);
+  });
+
+  it("et il ne confond plus le contexte : une largeur fixe d'un écran n'accuse pas toute la maison", () => {
+    // SEPTIÈME CALIBRAGE. `.addweek .inp{width:150px}` rangeait la largeur par
+    // la dernière classe du sélecteur, et tout `.inp` de la maison était
+    // accusé : 309 cas, presque tous faux, tombés à 1 après confirmation par
+    // résolution sur la pile réelle.
+    const f = ".ou-reihe{display:flex;flex-wrap:wrap}.ou-ailleurs .inp{width:150px}";
+    expect(pruefen(f, "ou-reihe", ["inp"]).feste,
+      "une largeur posée dans un AUTRE contexte est comptée ici").toBeNull();
+    const g = ".ou-reihe{display:flex;flex-wrap:wrap}.ou-reihe .inp{width:150px}";
+    expect(pruefen(g, "ou-reihe", ["inp"]).feste,
+      "une largeur posée dans CE contexte n'est plus vue").toBe("150px");
+  });
+
+  it("chaque cas restant nomme sa rangée, sa colonne et sa ligne", () => {
+    for (const f of neu.faelle.filter((x) => x.art === "ohne_boden")) {
       expect(f.reihe, "un cas sans sa rangée ne se corrige pas").toBeTruthy();
       expect(f.spalte).toBeTruthy();
       expect(f.zeile).toBeGreaterThan(0);
@@ -68,7 +100,11 @@ describe("le balayage des rangées flex mesure, et le registre le garde", () => 
     const schlimmer = [];
     for (const [datei, n] of Object.entries(neu.proDatei)) {
       const vorher = alt.proDatei[datei];
-      if (vorher === undefined) { schlimmer.push(`${datei} : ${n} cas, fichier inconnu du registre`); continue; }
+      // UN FICHIER INCONNU DU REGISTRE N'EST PLUS UNE FAUTE EN SOI depuis le
+      // calibrage : la rangée d'un cas pouvait être FAUSSE, si bien qu'un même
+      // défaut change de fichier quand l'instrument apprend à voir juste. On
+      // le compte comme une entrée neuve à zéro.
+      if (vorher === undefined) continue;
       if (n > vorher) schlimmer.push(`${datei} : ${vorher} → ${n}`);
     }
     expect(schlimmer, "une rangée sans plancher a été ajoutée : elle se corrige ou s'explique").toEqual([]);

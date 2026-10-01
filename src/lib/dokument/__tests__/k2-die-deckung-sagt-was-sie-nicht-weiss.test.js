@@ -30,8 +30,12 @@ const STAND_LOCH = { quelle: "sammleDokumente", fehlendeQuellen: ["state:qualis"
 
 /** Une pièce telle que le lecteur commun la rend. */
 const stueck = ({ wurzel = "dr:q:x", typ = "g25", bis = "2026-12-31", von = null,
-  bearbeitung = "bearbeitet", bestaetigt = true, ziel = ZIEL, zeiger = undefined } = {}) => ({
-  wurzel, typ, kategorie: typ,
+  bearbeitung = "bearbeitet", bestaetigt = true, ziel = ZIEL, zeiger = undefined,
+  // K2 (suite) : la pièce est ACCEPTÉE par son autorité, comme « bearbeitet »
+  // le laissait entendre. Le moteur ne compte plus une pièce sans acceptation
+  // connue (banc k2-ein-richter-nicht-drei) ; la fixture le dit donc.
+  pruefung = { stand: "geprueft", autoritaet: "Verwaltung" } } = {}) => ({
+  wurzel, typ, kategorie: typ, pruefung,
   gueltig: { von, bis, quelleFeld: "ablaufAm" },
   zustand: { bearbeitung, notiz: null, objekt: null },
   zeiger: zeiger !== undefined ? zeiger
@@ -135,10 +139,23 @@ describe("K2 · le refus, le conflit, et ce qui ne s'applique pas", () => {
     const r = deckeAnforderung(G25, [stueck({ wurzel: "a", bearbeitung: "uneinheitlich" })],
       { ziel: ZIEL, stichtag: STICHTAG, stand: STAND_VOLL });
     expect(r.ergebnis).toBe(DECKUNG.KONFLIKT);
+    // K2 (suite) — LE MÊME DOCUMENT accepté ici et refusé là se contredit :
+    // conflit, et les deux exemplaires se montrent.
+    const meme = deckeAnforderung(G25, [stueck({ wurzel: "a", bearbeitung: "abgelehnt" }), stueck({ wurzel: "a" })],
+      { ziel: ZIEL, stichtag: STICHTAG, stand: STAND_VOLL });
+    expect(meme.ergebnis).toBe(DECKUNG.KONFLIKT);
+    expect(meme.belege).toEqual(["a"]);
+  });
+
+  it("DEUX documents distincts ne se contredisent pas : le refusé est écarté, le valable couvre", () => {
+    // Ce cas rendait KONFLIKT jusqu'au 01.10 ; la porte de planification
+    // (`maPlanbar`) laisse pourtant passer l'homme, parce que « l'historique
+    // n'a pas à punir ». Deux juges, deux verdicts : c'est le défaut que le
+    // banc k2-ein-richter-nicht-drei a mesuré.
     const melange = deckeAnforderung(G25, [stueck({ wurzel: "a", bearbeitung: "abgelehnt" }), stueck({ wurzel: "b" })],
       { ziel: ZIEL, stichtag: STICHTAG, stand: STAND_VOLL });
-    expect(melange.ergebnis).toBe(DECKUNG.KONFLIKT);
-    expect(melange.belege.sort()).toEqual(["a", "b"]);
+    expect(melange.ergebnis).toBe(DECKUNG.GEDECKT);
+    expect(melange.belege).toEqual(["b"]);
   });
 
   it("une exigence qui ne vise pas les fonctions de cet homme ne lui est pas reprochée", () => {

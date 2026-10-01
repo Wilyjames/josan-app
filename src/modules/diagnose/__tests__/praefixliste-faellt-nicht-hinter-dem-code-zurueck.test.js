@@ -127,6 +127,10 @@ function selbstGeschriebeneSchluessel() {
 const DYNAMISCHE_STELLEN = [
   "legacy/App.jsx  k",
   "lib/storage.js  key",
+  // 01.10.2026 · L6 — regardé à la main : `platteLesen`, `platteSchreiben` et
+  // `platteLoeschen` ne reçoivent que les trois clés UNTERWEGS_* de
+  // lib/geraete-schluessel.js, toutes sous le préfixe admis « unterwegs: ».
+  "lib/unterwegs-mappe.js  key",
   "modules/diagnose/components/DiagnoseView.jsx  k",
 ];
 

@@ -654,6 +654,35 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     text: "Maßnahme zu einem Mangel ist überfällig",
     ursache: "Die vereinbarte Frist einer Korrektur- oder Vorbeugungsmaßnahme ist verstrichen, und ihre Durchführung ist nicht gemeldet.",
   },
+  // · 01.10.2026 · K3 du Datencenter (concept v3 §10) : LA VEILLE DES DOCUMENTS ·
+  //
+  //  UNE RÈGLE, ET PAS SEPT. La veille connaît sept sortes d'anomalies
+  //  (doublon exact, doublon probable, pièce sans Zeiger, Zeiger vers rien,
+  //  version remplacée encore visée, retour à la mauvaise version, retour en
+  //  attente) ; elles posent UNE question, « les documents du Datencenter
+  //  sont-ils cohérents ? », et la sorte voyage dans le fait (`stand`), comme
+  //  les familles de `pflicht_vor_einsatz`.
+  //
+  //  ELLE NE DOUBLE AUCUNE AUTRE. `pflicht_vor_einsatz` demande si une
+  //  obligation est COUVERTE ; `ln_unterschrift_fehlt` si un Rücklauf est
+  //  COMPLET. Celle-ci demande si le registre est COHÉRENT : un doublon couvre
+  //  très bien une obligation, et c'est justement ce qui le rend invisible.
+  //
+  //  ELLE EST `info` : une incohérence du classement ne ferme aucune porte ; elle
+  //  se range et se résout. Son impact est `termin`, comme `kontrolle_offen` :
+  //  un dossier incohérent retarde le paquet de preuves.
+  //
+  //  SA CLÔTURE EST LA VEILLE RECALCULÉE (`ABSCHLUSS_BEDINGUNG`) : accepter la
+  //  tâche ne la ferme pas, seule la disparition du fait mesurée par une veille
+  //  qui a répondu la ferme, ou une décision nommée au registre des Akten.
+  {
+    regel: "dokument_auffaelligkeit", herkunft: "datencenter-k3",
+    quellen: ["dokumentAuffaelligkeiten"],
+    schwere: "info", ic: "🗂", impakt: "termin", schicht: "beleg",
+    ziel: "datencenter", besitzer: "teamleiter",
+    text: "Auffälligkeit in den Dokumenten des Datencenters",
+    ursache: "Die Dokumentenprüfung des Datencenters hat eine Dublette, einen Zeiger ohne Ziel, eine ersetzte Fassung in Gebrauch, einen Rücklauf zur falschen Fassung, einen offenen Rücklauf oder ein Dokument ohne Zuordnung gefunden.",
+  },
 ]);
 
 // `kontrolle_offen` porte un impact qui n'est pas dans la liste fermée : on

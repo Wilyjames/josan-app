@@ -130,6 +130,25 @@ La feuille de cette maison porte des commentaires de trente lignes au-dessus de 
 
 C'est la quatrième de la même famille, avec les n° 9, 11 et 13 : **la lecture est juste, le critère est faux**. Elles se reconnaissent à ceci qu'elles rendent un résultat plausible, jamais un vide, et qu'elles ont donc l'air de travailler.
 
+### La dix-septième : recharger quand il ne fallait pas
+
+La troisième preuve demande la page **rechargée à la largeur**. Elle ne le demande pas toujours, et recharger au mauvais moment coûte la navigation.
+
+**La distinction :**
+
+1. Un état porté par le **JavaScript** (un `matchMedia` lu au montage, par exemple le nombre d'entrées de la barre du bas) ne suit **pas** un redimensionnement : il faut recharger à la largeur cible.
+2. Une **mise en page CSS** suit le redimensionnement toute seule : recharger est inutile, et **le rechargement perd la navigation**.
+
+Mesuré le 01.10 : une sonde qui naviguait vers le Baustellen-Postfach **puis** rechargeait à 375 px mesurait l'écran d'accueil en croyant mesurer le Postfach, et rendait « zéro colonne ». Elle a rougi, ce qui est juste — une sonde qui n'a rien vu ne dit pas « pas de défaut » — mais la faute était dans la méthode, pas dans l'écran.
+
+### La dix-huitième : mesurer dans les quatre minutes d'une bascule
+
+Après une mise en ligne, **le service worker du build précédent renavigue toutes les fenêtres à son activation**. Une sonde lancée dans cette fenêtre de temps rend « écran INDÉCIS » et `Execution context was destroyed, most likely because of a navigation`.
+
+Mesuré le 01.10 : un tour lancé quinze minutes après la bascule est resté indécis **315 secondes** ; quatre minutes d'attente, et le tour suivant passait en **1,1 seconde**. Ce n'était ni la machine, ni le profil, ni le réseau.
+
+**La règle :** après une bascule, on attend, et on ne conclut rien d'un tour indécis. Le cadre le dit lui-même (« ce lauf ne prouve RIEN de la production, ni en bien ni en mal ») : c'est un refus de répondre, pas un verdict.
+
 ## 5. Les interdits, rappelés parce qu'ils sont enfreints
 
 1. Aucune couleur en dur hors d'un jeton. Le plafond est à **1 765** et il est déjà dépassé d'un : rien de neuf n'entre.
@@ -203,3 +222,15 @@ Trois limites écrites dans le fichier, et qu'il faut connaître avant de s'y fi
 3. Il ne touche pas les **initiales des pastilles d'avatar** (« FN », « DH »). À juger écran par écran.
 
 Et la liste des noms vient de `src/lib/demoData.js` : elle se relit quand ce fichier change.
+
+### Les trois sols, et ce que chacun exige
+
+Le masque ne vaut pas partout, et savoir **sur quel sol on photographie** est la première question à se poser. Tranché le 01.10 :
+
+| sol | ce qu'il porte | la règle |
+|---|---|---|
+| **Production** | des personnes réelles | **on ne capture JAMAIS** |
+| **Démonstration** (`?dev=dispo`) | les cinq noms de `demoData.js`, **réels** | on masque, et le compteur doit être > 0 |
+| **Staging de campagne** (VT2609) | M01 à M15, les chantiers B01 à B07, les clients : **tous fabriqués**, aucune personne n'existe | on capture **sans masque** |
+
+Ce tableau a été écrit parce que le cas s'est présenté : sur le staging, le masque a rendu **zéro remplacement** devant une capture qui montrait deux noms. La septième preuve dit qu'un zéro est un signal, l'image a été écartée, et la question posée avant de ranger quoi que ce soit. **Un zéro reste un signal** : il veut dire « ou bien ce sol n'a pas de noms, ou bien le masque ne les connaît pas », et seule la réponse permet de ranger l'image.

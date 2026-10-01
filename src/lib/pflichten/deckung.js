@@ -282,17 +282,34 @@ function teilVerdikt(p, teil, liste) {
   //    ou deux pièces qui revendiquent la même partie avec un contenu
   //    différent. Un conflit ne devient pas une couverture parce qu'une
   //    troisième pièce, elle, convient.
+  //
+  //    K2 · 01.10.2026 : UNE PIÈCE REFUSÉE N'EN CONDAMNE PAS UNE AUTRE.
+  //    Ce bloc rendait « Refusé » dès qu'UNE pièce candidate était refusée ou
+  //    invalide, même quand une seconde, valable et contrôlée, couvrait la
+  //    partie. La porte de planification juge l'inverse depuis l'audit du
+  //    24.07 (`maPlanbar` : « ce qui compte est de posséder un exemplaire
+  //    ENCORE VALABLE, l'historique n'a pas à punir »), si bien que la file de
+  //    décision disait « Refusé » sur un homme que le radar laissait planifier.
+  //    Mesuré par le banc `k2-ein-richter-nicht-drei` (un Schein HIB déclaré
+  //    invalide, puis renouvelé et contrôlé). Une pièce refusée est donc
+  //    ÉCARTÉE et NOMMÉE dans les motifs ; le refus ne gagne que si plus rien
+  //    ne reste. Deux pièces RETENUES qui se contredisent restent un conflit :
+  //    c'est le seul conflit que deux documents distincts peuvent faire.
   const abgelehnt = kandidaten.filter((n) => n.entscheidung
     && txt(n.entscheidung.stand) === "abgelehnt");
   const ungueltig = kandidaten.filter((n) => txt(n.pruefung) === "ungueltig");
-  const kennungen = new Set(kandidaten.map((n) => txt(n.inhaltsKennung)).filter(Boolean));
-  const widerspruch = kandidaten.some((n) => n.konflikt === true) || kennungen.size > 1;
-  if (abgelehnt.length || ungueltig.length || widerspruch) {
-    for (const n of abgelehnt) gruende.push({ id: txt(n.id), grund: NICHT_ZULAESSIG.ABGELEHNT });
-    for (const n of ungueltig) gruende.push({ id: txt(n.id), grund: NICHT_ZULAESSIG.UNGUELTIG });
+  for (const n of abgelehnt) gruende.push({ id: txt(n.id), grund: NICHT_ZULAESSIG.ABGELEHNT });
+  for (const n of ungueltig) gruende.push({ id: txt(n.id), grund: NICHT_ZULAESSIG.UNGUELTIG });
+  const verworfen = new Set([...abgelehnt, ...ungueltig]);
+  const behalten = kandidaten.filter((n) => !verworfen.has(n));
+  const kennungen = new Set(behalten.map((n) => txt(n.inhaltsKennung)).filter(Boolean));
+  const widerspruch = behalten.some((n) => n.konflikt === true) || kennungen.size > 1;
+  if (!behalten.length || widerspruch) {
     return { ergebnis: DECKUNG.ABGELEHNT,
       nachweise: kandidaten.map((n) => txt(n.id)), gruende };
   }
+  kandidaten.length = 0;
+  kandidaten.push(...behalten);
 
   // Puis la validité. `null` = on ne peut pas juger → non évalué, jamais échu.
   const geltung = kandidaten.map((n) => geltungDeckt(n, p, teil));

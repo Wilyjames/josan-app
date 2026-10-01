@@ -389,7 +389,12 @@ describe("② chaque entrée rendue porte les sept choses que le concept exige",
       // réforme R13) : une vérification d'efficacité due, et une échéance de mesure
       // dépassée. Cinquième et sixième source ajoutées à ce monde le même jour.
       "pflichtVorEinsatz", "nachweisLaeuftAb", "lnKorrekturAngefordert",
-      "nkWirksamkeitOffen", "nkFristUeberschritten"]) tout[q] = [];
+      "nkWirksamkeitOffen", "nkFristUeberschritten",
+      // 01.10.2026 · K3 du Datencenter : la veille des documents
+      // (`dokumentAuffaelligkeiten`, règle `dokument_auffaelligkeit`, vue
+      // « datencenter » que le Teamleiter atteint). Ce cas a rougi seul quand
+      // la règle est arrivée : la garde tient, le monde se complète.
+      "dokumentAuffaelligkeiten"]) tout[q] = [];
     for (const q of ["bestaetigungOffen", "kraftstoffOffen", "belegeFehlen",
       "maNichtPlanbar", "todosUeberfaellig",
       // 30.09.2026 · E4 (update 16, Wortlaut 222) : le décompte du Lohn-Manager

@@ -197,7 +197,7 @@ describe("S8 · l'écran (rendu serveur, pas un navigateur) — classes existant
       kontext: MALIK, welt: () => welt({ mappeQuellen: MAPPE_QUELLEN }), beispiele: ["was_fehlt"] }));
     for (const a of ["assistent.feld", "assistent.eingabe", "assistent.fragen"]) expect(html).toContain(`data-anker="${a}"`);
     expect(html).toContain("Was fehlt für meine Schicht?");
-    expect(html).toMatch(/class="card"/);
+    expect(html).toMatch(/class="card[ "]/);
     expect(ASSISTENT_ANKER).toContain("assistent.antwort");
   });
   it("en polonais, le libellé du champ est traduit", () => {

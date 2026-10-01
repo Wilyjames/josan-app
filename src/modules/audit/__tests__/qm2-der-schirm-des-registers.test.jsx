@@ -228,7 +228,32 @@ describe("QM2 · KETTE — l'écran, le vrai dépôt et la matrice", () => {
     expect(tout).toContain("Von der Geschäftsführung erfasst");
   });
 
-  it("⑮ sans personne nommée, on ne montre RIEN plutôt que tout", async () => {
+  // 01.10.2026 · QM2 — L'HÔTE NE PASSE PAS LA FORME QUE L'ON CROIT.
+  //
+  //  Mesuré dès que la porte fut posée : App.jsx passe `{ name: "…" }`, parce
+  //  que c'est la forme qu'il a sous la main. Comparée telle quelle, elle rend
+  //  « [object Object] », qui n'est l'auteur de rien : les onze profils qui ne
+  //  peuvent que signaler n'auraient vu AUCUN dossier, pas même les leurs. Le
+  //  tort penchait du bon côté, mais il rendait l'écran muet pour onze profils
+  //  sur quinze, sans un mot. On demande donc qui c'est à `akteurPerson`, la
+  //  réponse de la maison, celle-là même qui a écrit `erfasstVon`.
+  it("⑮ l'écran reconnaît son auteur quelle que soit la forme que l'hôte passe", async () => {
+    sitzung("Theo Muster", "kraftstoff");
+    await erfassen({ titel: "Von der Kraftstoffstelle erfasst" });
+    const liste = await REGISTER.liste();
+    for (const forme of ["Theo Muster", { name: "Theo Muster" }]) {
+      const html = rendre({ drole: "kraftstoff", person: forme }, liste);
+      expect(html, `la forme ${JSON.stringify(forme)} ne reconnaît pas l'auteur`)
+        .toContain("Von der Kraftstoffstelle erfasst");
+    }
+    // Et ce qui n'est PAS quelqu'un ne devient pas un passe-partout.
+    for (const faux of ["[object Object]", null, ""]) {
+      const html = rendre({ drole: "kraftstoff", person: faux }, liste);
+      expect(html, `« ${String(faux)} » ouvre le registre`).not.toContain('data-anker="nk.dossier"');
+    }
+  });
+
+  it("⑯ sans personne nommée, on ne montre RIEN plutôt que tout", async () => {
     await erfassen();
     const liste = await REGISTER.liste();
     const html = rendre({ drole: "kraftstoff", person: null }, liste);

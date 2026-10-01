@@ -631,7 +631,12 @@ export function lohnVoll(sd,e,date,istRec){
   // la fiche n'est plus là ; c'est la seule différence avec `maByName`.
   const st=lohnStamm(sd,e.name);
   const m=st&&st.ma;const id=m?.id;
-  const rate=id?rateFor(st.sd,id,e.funktion):0;
+  // E2b (décision 43) : le barème du JOUR DE LA SCHICHT, jamais celui du jour
+  // du calcul. `sdZumTag` rend `st.sd` LUI-MÊME tant qu'aucune Kondition datée
+  // n'est en vigueur ce jour-là : sans version, pas un centime ne bouge. Le
+  // barème daté se pose APRÈS `lohnStamm`, pour qu'un homme parti garde ses
+  // versions datées par-dessus la ligne que le registre des départs a gardée.
+  const rate=id?rateFor(sdZumTag(st.sd,date),id,e.funktion):0;
   if(!w.lohn)return{rate,grund:0,zu:{list:[],sum:0},total:0,wirk:w,net:0,ist:false,von:e.von,bis:e.bis};
   const {e:eff,ist:useIst}=istEinsatz(e,istRec);
   const grund=eff.net/60*rate;
@@ -817,7 +822,10 @@ export function lohnStamm(sd,name){
     steuerklasse:aus.steuerklasse,vertrag:aus.vertrag};
   const mitSatz=aus.satz?{...(sd||{}),loehne:{...((sd&&sd.loehne)||{}),[aus.id]:aus.satz}}:(sd||{});
   return{ma,sd:mitSatz,ausgeschieden:true};}
-export function rateFor(sd,maId,fn){const l=sd.loehne?.[maId];if(!l)return 0;
+// E2b : `datum` (facultatif) est le JOUR que l'appelant chiffre. Absent, le
+// barème reçu est lu tel quel, exactement comme avant ; présent, il passe par
+// `sdZumTag`, la seule porte du barème daté.
+export function rateFor(sd,maId,fn,datum){sd=sdZumTag(sd,datum);const l=sd.loehne?.[maId];if(!l)return 0;
   // Cahier §6 + Wortlaut 37 : le taux se compose — GRUNDLOHN INDIVIDUEL du
   // Mitarbeiter + FUNKTIONSZUSATZ du code (Bahnerder +1 €, ATWS +2 €…), les
   // deux réglés dans l'app par le Lohn-Manager. Un taux EXPLICITE saisi pour
@@ -879,7 +887,10 @@ export function zusatzFuer(fn,l={},sd={}){
  *  Rend `{ satz, art, grund, zusatz, zusatzQuelle }` —
  *  `art` ∈ "fest" | "zusammengesetzt" | "kein_satz",
  *  `zusatzQuelle` ∈ "eigen" | "global" | null (null quand le Zusatz vaut 0). */
-export function satzHerkunft(sd,maId,fn){
+export function satzHerkunft(sd,maId,fn,datum){
+  // E2b : même `datum` facultatif que `rateFor`, résolu UNE fois ici ; le
+  // `rateFor` interne reçoit alors le barème déjà daté et ne le redate pas.
+  sd=sdZumTag(sd,datum);
   const leer={satz:0,art:"kein_satz",grund:0,zusatz:0,zusatzQuelle:null};
   const l=(sd&&sd.loehne&&sd.loehne[maId])||null;
   if(!l)return leer;
@@ -919,18 +930,65 @@ export function satzHerkunft(sd,maId,fn){
  *  summe }` documente AUSSI les non payées (heures, 0 €). */
 export function kategorienLohn(sd,ma,kategorien=[]){
   const R2=(x)=>Math.round(x*100)/100;
-  const l=(sd&&sd.loehne||{})[ma&&ma.id]||{};
-  const satz=Number(l.std||0);
+  // E2b : une journée d'absence payée vaut le Grundlohn EN VIGUEUR À SA DATE
+  // (`k.datum`, posé par `nachweis.js#kategorienAusDaten`). Une entrée sans
+  // date garde le barème reçu, comme avant. `satz` (et `je[id].satz`) disent
+  // le taux de la DERNIÈRE journée comptée, celui qui vaut encore à la fin du
+  // mois ; l'euro, lui, se calcule journée par journée.
+  let satz=grundlohnAm(sd,ma&&ma.id);
   const je={};let stunden=0,betrag=0;
   for(const k of kategorien||[]){
     const z=zeitKategorie(k&&k.kuerzel);if(!z)continue;
     const std=+(k.stunden)||0;if(!std)continue;
     const bez=!!(z.bezahlt&&absenzBezahlt(sd,ma,z.id));
-    const rec=je[z.id]||(je[z.id]={kuerzel:z.kuerzel,stunden:0,bezahlt:bez,satz:bez?satz:0,summe:0});
+    const satzK=k&&k.datum?grundlohnAm(sd,ma&&ma.id,k.datum):grundlohnAm(sd,ma&&ma.id);
+    const rec=je[z.id]||(je[z.id]={kuerzel:z.kuerzel,stunden:0,bezahlt:bez,satz:bez?satzK:0,summe:0});
     rec.stunden=R2(rec.stunden+std);
-    if(bez){rec.summe=R2(rec.summe+std*satz);stunden=R2(stunden+std);betrag=R2(betrag+std*satz);}
+    if(bez){rec.satz=satzK;satz=satzK;rec.summe=R2(rec.summe+std*satzK);stunden=R2(stunden+std);betrag=R2(betrag+std*satzK);}
   }
   return{stunden,betrag,satz,je};}
+
+// ============================================================
+//  01.10.2026 · MISSION E2b (décision 43) — LE BARÈME LU À LA DATE, PARTOUT.
+//
+//  LE BRANCHEMENT UNIQUE. La couche datée vit dans
+//  `modules/lohn/konditionen.js` (`sdAm`, décision 46 comprise) ; ce moteur
+//  ne l'importe pas (elle l'importe, elle) : il reçoit une FONCTION, posée par
+//  `konditionen.js#konditionenAnwenden`, exactement comme la Pausenregel
+//  (`setPausenregel`) et la case Ausfall (`setAusfallBezahltZuschlaege`).
+//
+//  QUI POSE LA LISTE : `konditionenAnwenden(liste)`, appelée par le
+//  repository Lohn à chaque lecture et à chaque écriture des versions
+//  (`lohnRepository.konditionen`, `konditionenSetzen`,
+//  `konditionenZuruecknehmen`) et par l'hôte au démarrage (ligne d'hôte de la
+//  mission). QUI LA REÇOIT : `lohnVoll`, `rateFor(…, datum)`,
+//  `satzHerkunft(…, datum)`, `kategorienLohn` et `grundlohnAm` — donc la paie,
+//  le Stundenzettel, les exports, la Statistik, le Büro et le coût d'une
+//  proposition de planification.
+//
+//  SANS VERSION, PAS UN CENTIME : tant que rien n'est posé, `sdZumTag` rend
+//  le barème reçu LUI-MÊME (même référence) ; et `sdAm` fait de même tant
+//  qu'aucune version n'est en vigueur au jour demandé. Un jour absent ou vide
+//  ne devine rien : le barème reçu, tel quel (lib/lohn.js, 05.09 : on ne
+//  devine pas de quel côté d'une frontière d'argent tombe une Schicht sans
+//  date).
+// ============================================================
+let LOHN_SD_AM=null;
+/** Pose (ou retire, avec `null`) la fonction `(sd, datum) → sd du jour`. */
+export function setLohnSdAm(fn){LOHN_SD_AM=typeof fn==="function"?fn:null;}
+/** Vrai quand une couche datée est posée — pour les bancs et l'écran. */
+export const lohnSdAmGesetzt=()=>LOHN_SD_AM!=null;
+/** Les Stammdaten VUES au jour `datum`, ou `sd` lui-même. */
+export function sdZumTag(sd,datum){
+  if(!LOHN_SD_AM||!sd)return sd;
+  if(datum==null||datum==="")return sd;
+  return LOHN_SD_AM(sd,datum);}
+/** Le Grundlohn d'un homme au jour `datum` (0 sans fiche, comme toujours :
+ *  `kategorienLohn` et le Büro le lisaient déjà ainsi). */
+export function grundlohnAm(sd,maId,datum){
+  const s=sdZumTag(sd,datum);
+  const l=s&&s.loehne&&maId?s.loehne[maId]:null;
+  return Number((l&&l.std)||0);}
 
 // ============================================================
 //  DÉFAUT n°282 — LE n°229 EST RÉTRACTÉ : `ueberzeitZuschlagFuer` A ÉTÉ

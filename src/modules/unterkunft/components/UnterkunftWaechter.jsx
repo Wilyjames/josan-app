@@ -1,0 +1,173 @@
+// ============================================================
+//  LE VEILLEUR DE L'UNTERKUNFT — Wortlaut 322, troisième temps.
+//
+//  WILFRID : « le prüfung se fait automatiquement et selectionne les
+//  canditats.. ensuite un examen se fait humainement..en hintergrund ».
+//
+//  C'est ce composant qui fait tourner la Prüfung sans que personne ouvre un
+//  écran. Il ne rend RIEN (`return null`) : il monte avec la coque, il lit, il
+//  juge par la couche pure, et il franchit les portes du dépôt.
+//
+//  LA FORME EST CELLE DE LA MAISON, pas une invention : `KraftstoffWaechter`,
+//  `MaterialWaechter`, `AbwesenheitWaechter` et `FuhrparkWaechter` font déjà
+//  exactement cela. Un cinquième veilleur écrit autrement serait un second
+//  patron à maintenir.
+//
+//  CE QU'IL NE FAIT JAMAIS : réserver, créer un logement, enregistrer une
+//  décision. La Prüfung et la recommandation sont automatiques ; l'acte qui
+//  engage l'argent reste un clic d'homme (tranché par la fenêtre intégratrice,
+//  clause 317 ; le concept du 30.09 §6 l'écrit depuis sa naissance).
+//
+//  ━━ LE PIÈGE QUI M'A ARRÊTÉ, ET QUI VAUT POUR QUI TOUCHERA CE FICHIER ━━
+//
+//  L'ÉCRAN FILTRE LES CANDIDATS RETIRÉS (`.filter((k) => !k.entfernt)`), et
+//  c'est juste pour l'écran : on ne montre pas ce qui a été écarté. Mais le
+//  veilleur a besoin de la liste ENTIÈRE, retirés compris, parce que c'est
+//  précisément un candidat `entfernt` qui doit NE PAS revenir demain. Lui
+//  passer la liste filtrée réinscrirait chaque nuit tout ce qu'un homme a
+//  écarté la veille : le pire comportement possible, et il aurait l'air de
+//  marcher. La liste passée ici s'appelle donc `kandidatenAlle`, et un cas de
+//  banc montre ce que la liste filtrée produirait.
+//
+//  ━━ ET IL NE TOURNE PAS EN ROND ━━
+//
+//  Écrire invalide les lectures, donc l'effet repasse. Trois gardes, dans cet
+//  ordre : la SIGNATURE du monde (rien n'a changé, on sort), le cache de
+//  SESSION (ce que cet onglet a déjà tenté ne se retente pas), et le refus de
+//  doublon de la PORTE (le dernier mot, même entre deux onglets).
+// ============================================================
+import { useEffect, useRef } from "react";
+import { useQuery } from "@tanstack/react-query";
+import { tt } from "../../../i18n.js";
+import {
+  unterkunftRepository, unterkunftZuordnungRepository,
+  unterkunftEntscheidungRepository, unterkunftEntscheidungRegelnRepository, UNTERKUNFT_QK,
+} from "../repository.js";
+import { kraftstoffRepository } from "../../kraftstoff/repository.js";
+import { fahrgemeinschaftenRepository, fgVorschlagRepository } from "../../fahrgemeinschaft/repository.js";
+import { distanzRepository, DISTANZ_QK } from "../../einsatzsteuerung/repository.js";
+import { notificationsRepository } from "../../notifications/repository.js";
+import { pruefungLauf, kandidatSchluessel, PRUEFUNG_AKTEUR } from "../pruefung.js";
+import { regelMitKraftstoff } from "../entscheidung.js";
+import { useVerbrauchEinstellungen } from "../../fuhrpark/hooks.js";
+
+/** Le préfixe des cloches de ce veilleur : il émet ET il retire, et il ne
+ *  touche qu'à ses propres avis (§11.1 de la maison). */
+export const UK_PRUEFUNG_PRAEFIX = "uk-pruefung:";
+
+export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbeiter = null,
+  baustellenAdr = null, kraftstoffWerte = null }) {
+  // LES HUIT LECTURES, ÉCRITES EN CLAIR. Mon premier jet les posait par une
+  // petite fonction auxiliaire : le linter l'a refusé, et il avait raison —
+  // un hook ne s'appelle pas depuis une fonction qui n'est ni un composant ni
+  // un hook, sinon l'ordre des hooks peut changer d'un rendu à l'autre.
+  //
+  // LES CLÉS SONT CELLES DU MODULE, à la lettre : React Query ne refait donc
+  // aucune requête quand l'écran est ouvert en même temps, et le veilleur ne
+  // fabrique pas une seconde lecture du même magasin.
+  const qU = useQuery({ queryKey: UNTERKUNFT_QK,
+    queryFn: () => unterkunftRepository.liste(), enabled: !!aktiv });
+  const qZ = useQuery({ queryKey: ["unterkunft", "zuordnungen"],
+    queryFn: () => unterkunftZuordnungRepository.liste(), enabled: !!aktiv });
+  const qK = useQuery({ queryKey: ["unterkunft", "entscheidung-kandidaten"],
+    queryFn: () => unterkunftEntscheidungRepository.kandidatenListe(), enabled: !!aktiv });
+  const qR = useQuery({ queryKey: ["unterkunft", "entscheidung-regeln"],
+    queryFn: () => unterkunftEntscheidungRegelnRepository.lesen(), enabled: !!aktiv });
+  const qLt = useQuery({ queryKey: ["kraftstoff", "leitstand"],
+    queryFn: () => kraftstoffRepository.leitstand(), enabled: !!aktiv });
+  const qFg = useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"],
+    queryFn: () => fahrgemeinschaftenRepository.liste(), enabled: !!aktiv });
+  const qFgV = useQuery({ queryKey: ["fahrgemeinschaft", "vorschlaege"],
+    queryFn: () => fgVorschlagRepository.liste(), enabled: !!aktiv });
+  const qD = useQuery({ queryKey: DISTANZ_QK,
+    queryFn: () => distanzRepository.lesen(), enabled: !!aktiv });
+  const verbrauch = useVerbrauchEinstellungen();
+
+  const getan = useRef(new Set());
+  const zuletzt = useRef("");
+
+  useEffect(() => {
+    if (!aktiv) return;
+    // `null` TANT QUE LA LECTURE N'A PAS ABOUTI, jamais `[]` : une liste vide
+    // inventée ferait dire au tour « personne n'a besoin de rien », et
+    // `praemissenLesen` ne pourrait plus distinguer les deux.
+    const unterkuenfte = qU.isSuccess && Array.isArray(qU.data) ? qU.data : null;
+    const zuordnungen = qZ.isSuccess && Array.isArray(qZ.data) ? qZ.data : null;
+    // LA LISTE ENTIÈRE, retirés compris (voir l'en-tête : un candidat écarté
+    // doit ne pas revenir, et seule la liste complète le dit).
+    const kandidatenAlle = qK.isSuccess && Array.isArray(qK.data) ? qK.data : null;
+    const tankAnfragen = qLt.isSuccess && qLt.data && Array.isArray(qLt.data.anfragen)
+      ? qLt.data.anfragen : null;
+    const regeln = qR.isSuccess ? regelMitKraftstoff(qR.data, kraftstoffWerte || verbrauch) : null;
+    const distanzMatrix = qD.isSuccess ? qD.data : null;
+
+    const lauf = pruefungLauf({
+      weeks, mitarbeiter, baustellenAdr, unterkuenfte, zuordnungen,
+      kandidaten: kandidatenAlle || [], tankAnfragen, distanzMatrix, regeln,
+      fahrgemeinschaften: (qFg.isSuccess && qFg.data) || [],
+      fgVorschlaege: (qFgV.isSuccess && qFgV.data) || [],
+    });
+
+    // UN TOUR QUI N'A RIEN LU NE FAIT RIEN, et c'est la couche pure qui le dit.
+    if (!lauf.praemissen.tragfaehig || kandidatenAlle === null) return;
+
+    // LA SIGNATURE DU MONDE : sans elle, chaque écriture relance l'effet, qui
+    // réécrit, qui relance. Elle porte ce que le tour a DÉCIDÉ, pas l'heure —
+    // une signature qui contient l'heure change à chaque tour et ne garde rien.
+    const signatur = [
+      lauf.anlegen.map((a) => kandidatSchluessel(a)).sort().join(";"),
+      lauf.entfernen.map((e) => e.id).sort().join(";"),
+      lauf.bericht.map((b) => `${b.grund}:${b.anzahl}`).join(";"),
+    ].join("#");
+    if (signatur === zuletzt.current) return;
+    zuletzt.current = signatur;
+
+    (async () => {
+      // ① LES INSCRIPTIONS. La porte refuse un doublon en levant : c'est son
+      // droit, et ce refus n'est pas une panne. On le laisse passer en
+      // silence, parce que l'autre onglet (ou le tour précédent) a raison.
+      for (const k of lauf.anlegen) {
+        const s = kandidatSchluessel(k);
+        if (getan.current.has(s)) continue;
+        getan.current.add(s);
+        try { await unterkunftEntscheidungRepository.kandidatHinzufuegen(k, PRUEFUNG_AKTEUR); }
+        catch { /* déjà inscrit, ou refusé par la porte : elle a le dernier mot */ }
+      }
+      // ② LES RETRAITS, et seulement les siens (la couche pure l'a déjà filtré).
+      for (const e of lauf.entfernen) {
+        const s = `weg:${e.id}`;
+        if (getan.current.has(s)) continue;
+        getan.current.add(s);
+        try {
+          await unterkunftEntscheidungRepository.kandidatEntfernen({
+            id: e.id, grund: e.grund, akteur: PRUEFUNG_AKTEUR });
+        } catch { /* déjà retiré */ }
+      }
+      // ③ LA CLOCHE : un avis par cas sélectionné, en UN lot, avec un id
+      // déterministe (le même cas ne sonne pas deux fois). Elle s'adresse au
+      // métier qui examine, jamais à une personne.
+      const offen = (kandidatenAlle || []).filter((k) => k && !k.entfernt
+        && String(k.quelle || "") === "automatisch");
+      const lot = offen.map((k) => ({
+        id: `${UK_PRUEFUNG_PRAEFIX}${kandidatSchluessel(k)}`,
+        an: "dispo:unterkunft", typ: "unterkunft_pruefung_kandidat",
+        prioritaet: "mittel",
+        titel: tt("Unterkunft prüfen"),
+        text: `${k.mitarbeiterName} · ${k.baustelle}${k.grund ? ` — ${k.grund}` : ""}`,
+        ziel: { tab: "dispo", bereich: "unterkunft" },
+      }));
+      if (lot.length) await notificationsRepository.sendeAlle(lot);
+      // ET LA SORTIE, dans le même tour (§11.1) : ce que la règle émettrait
+      // MAINTENANT est la seule liste légitime. Un candidat examiné, écarté ou
+      // disparu du plan emporte sa cloche ; sans cela elle affirmerait un fait
+      // qui n'est plus vrai.
+      await notificationsRepository.raeumeAuf({ praefix: UK_PRUEFUNG_PRAEFIX,
+        typen: ["unterkunft_pruefung_kandidat"], sollIds: lot.map((n) => n.id) });
+    })().catch((e) => console.warn("[unterkunft] Prüfung im Hintergrund", e));
+  }, [aktiv, weeks, mitarbeiter, baustellenAdr, kraftstoffWerte, verbrauch,
+    qU.isSuccess, qU.data, qZ.isSuccess, qZ.data, qK.isSuccess, qK.data,
+    qR.isSuccess, qR.data, qLt.isSuccess, qLt.data, qD.isSuccess, qD.data,
+    qFg.isSuccess, qFg.data, qFgV.isSuccess, qFgV.data]);
+
+  return null;
+}
