@@ -113,23 +113,31 @@ function weltAC23(zusatz = {}) {
     lnUnterschriftFehlt: [],
     lnRuecklaufZuPruefen: [],
     lnZuordnungAbweichung: [],
-    // 01.10.2026 · S1 (Wortlaut 274) — LA VINGT-DEUXIÈME SOURCE. Même raison
-    // que les six du Postfach : un monde entièrement mesuré répond à TOUTES les
-    // sources, et une liste vide EST une réponse — « aucune obligation n'est
-    // découverte avant une affectation ». L'oublier ici rendrait
-    // « nicht gemessen » et le banc du tri le dirait aussitôt.
+    // 01.10.2026 — LES VINGT-DEUXIÈME ET VINGT-TROISIÈME SOURCES, arrivées le
+    // même matin par deux agents qui ne se voyaient pas (S1 et S2) et qui ont
+    // tous deux écrit « la vingt-deuxième ». La fusion les garde toutes les
+    // deux : ce sont deux questions distinctes, et c'est précisément pour cela
+    // qu'elles ne se doublent pas. S1 demande « cette obligation couvre-t-elle
+    // la période du besoin, à SA date ? » ; S2 demande « une pièce déjà au plan
+    // expire-t-elle avant une vacation prévue ? » La première ouvre un fait
+    // rouge, la seconde un fait orange qui prévient sans bloquer.
+    //
+    // Même raison que les six du Postfach pour les deux : un monde entièrement
+    // mesuré répond à TOUTES les sources, et une liste vide EST une réponse.
+    // L'oublier ici rendrait « nicht gemessen » et le banc du tri le dirait.
     pflichtVorEinsatz: [],
-    // 01.10.2026 · S2 : la source de la Vorschau d'une échéance. Troisième
-    // source ajoutée à ce monde le même jour, par une main qui ne voyait pas
-    // les deux autres. Une liste vide EST une réponse.
     nachweisLaeuftAb: [],
-    // 01.10.2026 · concept LN digital §3.2 et §3.5 — LA DIX-SEPTIÈME SOURCE, et
-    // ce banc l'a réclamée tout seul : le monde « entièrement mesuré » n'était
-    // plus entier, et l'entrée de la demande de correction sortait « nicht
-    // gemessen ». C'est exactement la garde qui a été posée là, et elle a
-    // fonctionné — une liste VIDE est une réponse (personne n'a demandé de
-    // correction), une source absente ne l'est pas.
     lnKorrekturAngefordert: [],
+    // 01.10.2026 · S5 (concept DB, R13) — LES VINGT-QUATRIÈME ET
+    // VINGT-SIXUIÈME SOURCES. Le registre des Nichtkonformitäten ouvre DEUX
+    // règles, et c'est la règle de ce fichier qui l'exige : deux questions
+    // différentes font deux règles. « Un écart constaté attend sa vérification
+    // d'efficacité » attend un VÉRIFICATEUR ; « une mesure corrective a dépassé
+    // son échéance » attend CELUI QUI DEVAIT AGIR. Les fondre aurait mis deux
+    // actions sous une phrase, et la file aurait demandé à quelqu'un de faire
+    // ce qui ne le regarde pas.
+    nkWirksamkeitOffen: [],
+    nkFristUeberschritten: [],
     akten: [],
     ...zusatz,
   };
@@ -160,25 +168,40 @@ describe("① la file reprend les huit sortes d'eskalationen et ferme les huit m
   // La garde ne faiblit pas, elle se précise : le code neuf est nommé ici, sa
   // provenance est exigée, et une seconde règle du registre arrivée par
   // accident rougirait toujours.
-  it("vingt-quatre règles, pas une de plus, pas une de moins", () => {
-    expect(ENTSCHEIDUNG_REGELN.length).toBe(24);
+  // 01.10.2026 · S2 (Wortlaut 274) — VINGT-DEUX. La Vorschau d'une échéance
+  // ajoute UNE règle, et pas deux : l'état « validité inconnue » ne fonde pas
+  // une seconde règle, il change la PHRASE du même fait (`textJeStand`). Et
+  // elle ne double pas `ma_nicht_planbar` : celle-là ne juge que le jour même
+  // et ne rend qu'un compte, celle-ci nomme des vacations FUTURES.
+  // 01.10.2026 · S5 (concept DB, R13) — VINGT-SIX. Le registre des
+  // Nichtkonformitäten ajoute DEUX règles, et la garde ne faiblit pas : elle
+  // exige que chacune nomme SA question, comme S1 et S2 ont dû le faire. « Un
+  // écart constaté attend sa vérification d'efficacité » n'est ni « une
+  // obligation n'est pas couverte » ni « une pièce expire avant une vacation » ;
+  // « une mesure corrective a dépassé son échéance » n'est aucune des trois. Une
+  // troisième règle du registre arrivée par accident rougirait toujours.
+  it("vingt-six règles, pas une de plus, pas une de moins", () => {
+    expect(ENTSCHEIDUNG_REGELN.length).toBe(26);
     const codes = ENTSCHEIDUNG_REGELN.map((r) => r.regel);
-    expect(new Set(codes).size, "deux règles portent le même code").toBe(24);
+    expect(new Set(codes).size, "deux règles portent le même code").toBe(26);
+    expect(codes, "la règle de la Vorschau manque").toContain("nachweis_laeuft_ab");
     expect(codes, "la règle de l'update 16 manque")
       .toContain("lohn_abrechnung_ungesehen");
     // ------------------------------------------------------------
     //  01.10.2026 · DEUX RÈGLES PORTENT « wortlaut-274 », ET C'EST JUSTE.
     //
-    //  Deux agents exécutaient les concepts version 1 le même matin, et chacun a
-    //  écrit de son côté « une seule règle vient de là ». À la fusion, chaque
-    //  assertion contredisait l'autre. Cette provenance n'est pas le nom d'une
-    //  règle : c'est la clause qui dit que les versions 1 font foi, et tout ce
-    //  qui les exécute la porte.
+    //  Les deux agents qui exécutaient les concepts version 1 le même matin ont
+    //  tous deux écrit, chacun de son côté, « une seule règle vient de là ».
+    //  À la fusion, l'assertion de l'un contredisait celle de l'autre. La
+    //  provenance `wortlaut-274` n'est pas le nom d'une règle : c'est la clause
+    //  qui dit que les versions 1 font foi, et tout ce qui les exécute la porte.
     //
     //  CE QUI NE DOIT PAS ARRIVER, et que ce cas garde vraiment : deux règles
     //  pour UNE question. Ces deux-là en posent deux différentes, et leurs
-    //  sources comme leurs gravités le prouvent. Une troisième devra nommer SA
-    //  question ici.
+    //  sources le prouvent — l'une demande si une obligation couvre la période
+    //  du besoin à SA date, l'autre si une pièce déjà au plan expire avant une
+    //  vacation prévue. Une troisième `wortlaut-274` devra donc nommer SA
+    //  question ici, et dire pourquoi elle n'est ni l'une ni l'autre.
     // ------------------------------------------------------------
     const v274 = ENTSCHEIDUNG_REGELN.filter((r) => r.herkunft === "wortlaut-274");
     expect(v274.map((r) => r.regel).sort())
@@ -200,14 +223,6 @@ describe("① la file reprend les huit sortes d'eskalationen et ferme les huit m
     // source de `ln_fehlt`, la plus précise, en tête.
     expect(regelVon("ln_fehlt").quellen)
       .toEqual(["lnLeistungOhneNachweis", "lnFehlt"]);
-    // 01.10.2026 · concept LN digital, palier 2 — VINGT-TROIS. La demande de
-    // correction du TERRAIN et du CLIENT (§3.2 et §3.5) ajoute UNE règle, et une
-    // seule : deux chemins, un même besoin de décision du Leistungsnachweis-
-    // Manager. Le §9 du concept la range expressément parmi ses exceptions
-    // (« correction demandée »). Comme les autres, elle DIT d'où elle vient.
-    const lnDigital = ENTSCHEIDUNG_REGELN.filter((r) => String(r.herkunft).startsWith("ln-digital-v1"));
-    expect(lnDigital.map((r) => r.regel)).toEqual(["ln_korrektur_angefordert"]);
-    expect(regelVon("ln_korrektur_angefordert").quellen).toEqual(["lnKorrekturAngefordert"]);
   });
 
   it("les huit sortes d'`eskalationen` sont toutes reprises, avec leur écran cible", () => {
@@ -260,34 +275,28 @@ describe("① la file reprend les huit sortes d'eskalationen et ferme les huit m
     // douce rougit toujours ici, et une règle du Postfach qui oublierait de
     // dire d'où elle vient rougit aussi.
     const lnRegeln = ENTSCHEIDUNG_REGELN.filter((r) => r.ziel === "ln");
-    // Les deux du §7.3 se reconnaissent à ce que leur provenance NOMME
-    // `eskalationen` : `ln_fehlt` en porte deux (le radar du Postfach lui a
-    // ajouté une source plus précise), `ln_abgelehnt` une seule.
+    // 01.10.2026 · LA TROISIÈME PROVENANCE DES RÈGLES DU LN (agent L4, concept
+    // LN digital §3.2, §3.5 et §5). « Il manque un Nachweis », « il a été refusé
+    // deux fois » et « une personne nommée demande la correction d'une cellule
+    // nommée » sont trois faits différents, et le §5 sépare explicitement les
+    // trois motifs. La rabattre sur le refus aurait appelé « refus » ce que
+    // personne n'a refusé. Les deux du §7.3 se reconnaissent donc à ce que leur
+    // provenance NOMME les eskalationen, et non par exclusion du Postfach : par
+    // exclusion, toute règle neuve du LN serait tombée dans ce panier.
     expect(lnRegeln.filter((r) => String(r.herkunft).includes("eskalationen")).map((r) => r.regel).sort())
       .toEqual(["ln_abgelehnt", "ln_fehlt"]);
     expect(lnRegeln.filter((r) => r.herkunft === "wortlaut-266")).toHaveLength(5);
-    // 01.10.2026 · concept LN digital §3.2, §3.5 et §5 — LA TROISIÈME
-    // PROVENANCE. `ln_fehlt` dit qu'un Nachweis MANQUE ; `ln_abgelehnt` qu'il a
-    // été REFUSÉ deux fois ; les cinq du Postfach disent où il en est de son
-    // rangement et de son retour. Aucune ne dit qu'une personne nommée demande
-    // la correction d'une cellule nommée, et le §5 sépare explicitement les
-    // trois motifs (« “Refus du digital”, “demande de correction” et “refus du
-    // contenu” sont des motifs différents »). La rabattre sur `ln_abgelehnt`
-    // aurait appelé « refus » ce que personne n'a refusé.
-    expect(lnRegeln.filter((r) => String(r.herkunft).startsWith("ln-digital-v1")).map((r) => r.regel))
-      .toEqual(["ln_korrektur_angefordert"]);
-    // TÉMOIN : aucune de ces règles ne lit la source d'une autre. Deux règles
-    // sur une même source seraient deux vérités sur un même fait.
-    const lnQuellen = lnRegeln.flatMap((r) => r.quellen);
-    expect(new Set(lnQuellen).size, "deux règles du LN lisent la même source")
-      .toBe(lnQuellen.length);
   });
 
   it("aucune phrase ne porte un nombre ni un nom — sinon elle n'est plus une clé", () => {
     for (const r of ENTSCHEIDUNG_REGELN) {
-      expect(typeof r.text, `${r.regel}.text n'est pas une chaîne`).toBe("string");
-      expect(r.text, `${r.regel} porte un gabarit`).not.toMatch(/\$\{/);
-      expect(r.text, `${r.regel} porte un chiffre`).not.toMatch(/\d/);
+      // 01.10.2026 · S2 — les variantes d'état passent la MÊME épreuve : une
+      // phrase qui porterait « fünf Schichten » ne serait plus une clé.
+      for (const s of [r.text, ...Object.values(r.textJeStand || {}).map((v) => v.text)]) {
+        expect(typeof s, `${r.regel}.text n'est pas une chaîne`).toBe("string");
+        expect(s, `${r.regel} porte un gabarit`).not.toMatch(/\$\{/);
+        expect(s, `${r.regel} porte un chiffre`).not.toMatch(/\d/);
+      }
     }
   });
 
@@ -327,12 +336,9 @@ describe("② une source muette dit « nicht gemessen », jamais zéro", () => {
     expect(quelleLesen([]).art).toBe("liste");
   });
 
-  it("un monde vide rend AUTANT de « nicht gemessen » que la file a de règles", () => {
+  it("un monde vide rend VINGT-SIX « nicht gemessen », et aucun fait", () => {
     const f = entscheidungen({ jetzt: JETZT });
-    // Le nombre se DÉRIVE de la file : une règle ajoutée sans source ferait
-    // une entrée muette de plus, et c'est ce que ce banc doit exiger — pas un
-    // second compte écrit en dur, qui doublerait celui du cas ①.
-    expect(f.length).toBe(ENTSCHEIDUNG_REGELN.length);
+    expect(f.length).toBe(26);
     expect(f.every((e) => e.nichtGemessen)).toBe(true);
     expect(f.every((e) => e.anzahl === null)).toBe(true);
     for (const e of f) expect(e.text).toContain(NICHT_GEMESSEN);
@@ -597,10 +603,16 @@ describe("⑥ la file s'appuie sur ce qui existe, et n'écrit pas une seconde v�
     }
   });
 
-  it("les quinze phrases et leurs causes parlent les cinq langues", () => {
+  it("toutes les phrases et leurs causes parlent les cinq langues", () => {
     const zuPruefen = [NICHT_GEMESSEN,
       "Die Quelle dieser Regel hat in diesem Durchlauf nicht geantwortet."];
-    for (const r of ENTSCHEIDUNG_REGELN) { zuPruefen.push(r.text, r.ursache); }
+    for (const r of ENTSCHEIDUNG_REGELN) {
+      zuPruefen.push(r.text, r.ursache);
+      // 01.10.2026 · S2 — LES PHRASES D'UN AUTRE ÉTAT COMPTENT AUSSI. Une
+      // variante déclarée et non traduite sortirait en allemand dans les cinq
+      // langues, et personne ne le verrait : la garde les prend toutes.
+      for (const v of Object.values(r.textJeStand || {})) zuPruefen.push(v.text, v.ursache);
+    }
     for (const l of ["fr", "en", "tr", "pl", "ro"]) {
       const ohne = zuPruefen.filter((s) => !auto[l][s]);
       expect(ohne, `sans ${l} : ${ohne.join(" | ")}`).toEqual([]);

@@ -14,6 +14,8 @@ Branche `fenetre4-preuve-270`, partie de `v2-socle` (`ae54d0b8`), jamais poussé
 | `src/lib/audit/probe.js` | NEUF. L'Audit-Probe, pure : six points, trois états, les morceaux traduisibles, le bordereau des manques. |
 | `src/lib/audit/nichtkonformitaeten.js` | NEUF. Le registre R13 : magasin `state:nichtkonformitaeten`, dix gestes, vingt refus nommés, statut dérivé. |
 | `src/lib/audit/kennzahlen.js` | NEUF. Les sept indicateurs du §12, purs, sans aucune causalité. |
+| `src/lib/audit/quellen.js` | NEUF. La couche qui traduit : elle appelle le registre des obligations (S1) pour la ligne des qualifications, et n'ajoute aucun jugement. |
+| `src/lib/audit/__tests__/s5-die-qualifikationen-am-tag-der-leistung.test.js` | NEUF. 16 cas, deux étages. |
 | `src/lib/audit/__tests__/s5-die-audit-probe.test.js` | NEUF. 27 cas, deux étages. |
 | `src/lib/audit/__tests__/s5-das-nichtkonformitaetenregister.test.js` | NEUF. 22 cas, deux étages. |
 | `src/lib/audit/__tests__/s5-die-kennzahlen-der-geschlossenen-schleife.test.js` | NEUF. 15 cas, deux étages. |
@@ -72,6 +74,20 @@ Lint vert sur `src/lib/audit` et sur l'écran. Mémoire libre mesurée avant cha
 
 Les deux registres `src/diagnose/gate-sweep.json` et `seiten-abdeckung.json` ne sont PAS régénérés ici : la suite complète les écrit, et `scripts/reprise/deploy-chain.sh` les commite.
 
+## La ligne des qualifications, branchée sur le registre des obligations
+
+C'est la ligne que la lettre de la Deutsche Bahn cite en premier, et la seule où un manque engage la maison sur une personne nommée. Elle demande un jugement de validité à une date PASSÉE, et ce jugement existe depuis que l'agent S1 a livré `src/lib/pflichten/` : `pflichtenFuer` dit ce qui est exigé pour une fonction, `deckungVon` dit si c'est couvert à une date, avec la dominance des sept résultats du §5 écrite une seule fois. `src/lib/audit/quellen.js` ne fait que les appeler et ramener ces sept résultats aux trois états de la probe : couvert est couvert ; échu, pas encore valable et manquant sont des manques CONNUS ; à vérifier, refusé et non évalué restent des inconnus.
+
+**La période voyage toujours avec**, et sans période la fonction rend `null` au lieu de juger : sans elle, le registre juge à l'instant présent et une pièce parfaitement valable le jour de la prestation sortirait « non évalué ». Un faux « non évalué » est aussi grave qu'un faux vert, parce que c'est une ignorance posée sur un fait.
+
+**Ce que la maison ne sait pas, et qu'on ne cache pas.** La date de DÉPÔT d'un titre n'est enregistrée nulle part. On sait donc dire qu'un titre était VALABLE le jour de la prestation, mais pas qu'il était DÉJÀ LÀ ce jour-là — et c'est exactement ce que la lettre reproche. La ligne reste donc « non évaluée » même quand toutes les validités sont bonnes, avec son motif en clair. Le jour où la maison enregistrera le jour du dépôt, ce compte tombera à zéro tout seul. **C'est une décision pour Wilfrid : enregistrer la date d'arrivée d'une pièce.**
+
+**Deux faits mesurés, et non supposés.** Aucune fonction de la maison n'est aujourd'hui « connue sans exigence de titre » : les treize codes de `FUNKTION_SCHEIN` couvrent tous les codes de fonction, et « 302 » est un code de combinaison que `funktionsCode` refuse de prendre pour une fonction ; toute fonction rend donc soit une exigence, soit un inconnu. Et **une personne SANS fonction disparaît de l'examen** : le registre ne peut pas dire quel titre exiger d'elle, donc il ne rend aucune obligation. Ce n'est pas un faux vert, mais c'est un silence, et un silence sur cette ligne-là se paie devant un auditeur.
+
+## Le champ qui trompait une garde
+
+`probe.js` et `kennzahlen.js` appelaient `titel` un champ qui porte le libellé d'un point examiné ou d'une mesure, pas un titre de notification. Le banc `n163-die-glocke-spricht-die-sprache-des-lesers` juge sur le nom et réclamait une traduction pour « Einweisung », mot qui se traduit par lui-même depuis toujours. Le champ s'appelle maintenant `bezeichnung`, dans les deux couches, leurs bancs et l'écran ; « Einweisung » n'entre dans aucune liste d'exception, parce qu'il n'a jamais été un titre de notification. C'est la troisième fois dans la même journée qu'un nom qui ne dit pas ce que la valeur est trompe un instrument qui juge sur le nom.
+
 ## Les deux portes rouges du balayage, et ce qu'elles ont appris
 
 La fenêtre intégratrice a balayé les portes du registre après la fusion et en a trouvé deux rouges. Les deux étaient de vrais manques.
@@ -102,7 +118,7 @@ Démo locale `?dev=dispo`, rectangles mesurés, aucune capture prise pour un ver
 ## Ce que je n'ai pas fait, et pourquoi
 
 - **R14** (plan d'audit, rapport d'audit signé, Managementbewertung) n'est PAS dans S5. Le concept DB le place en phase G (plan et premier audit daté) et en phase H (Managementbewertung compilée). Il n'a pas de titulaire ; la fenêtre intégratrice l'a confirmé à la fenêtre 5 qui écrit la déclaration.
-- **Les quatre sources que l'écran ne lit pas** (Zeitbefund, qualifications, Einweisungen, Verlauf) ne sont pas branchées : l'écran le DIT au lieu de les inventer. Les brancher demande une lecture par source, et c'est un travail à part.
+- **Trois sources que l'écran ne lit pas** (constats du Zeitbefund, Einweisungen, Verlauf) ne sont pas branchées : l'écran le DIT au lieu de les inventer. Les brancher demande une lecture par source, et c'est un travail à part. La quatrième, les qualifications, est branchée depuis le registre des obligations.
 - **Les quatre yeux du concept Qualitätsmanager, section 11** : « celui qui a libéré un modèle n'accepte pas la correction d'un écart portant sur ce modèle » n'est PAS couvert. Ce que le registre tient est plus étroit : celui qui a déclaré une correction et vérifie ensuite lui-même son efficacité est signalé, dans le dossier et dans la cloche. Le cas du concept croise deux domaines et demande que l'écart sache à quel modèle il se rapporte, ce que son `ziel` ne dit pas aujourd'hui.
 - **`zeigerBeweisend`** (un Zeiger proposé n'est pas une preuve de couverture) n'existe pas encore sur la tête ; quand la fenêtre 3 l'aura livrée, la construction des sources l'emploiera au lieu de filtrer à la main.
 
@@ -113,7 +129,8 @@ Démo locale `?dev=dispo`, rectangles mesurés, aucune capture prise pour un ver
    **La fenêtre 5 recommande, et son argument est le plus solide des deux** : un domaine de saisie large, `nichtkonformitaet_erfassen`, ouvert à tous les profils comme `akte` l'est déjà, et le domaine actuel, étroit, pour l'évaluation, l'acceptation de la correction, la vérification d'efficacité et la clôture. Le patron existe deux fois dans la matrice : `nachtrag` contre `nachtrag_entscheiden`, et `entscheidung_vorschlag` contre `entscheidung` — deux domaines pour un même objet quand les deux gestes n'engagent pas la même responsabilité. Saisir est un constat que n'importe quel témoin doit pouvoir déposer ; clôturer est un jugement. Une saisie large ne fait entrer aucun faux dossier dans le compte des manquements fermés, parce que la clôture refuse quatre fois et exige une efficacité vérifiée avec preuve. **Rien n'est inscrit dans la matrice sans le oui de Wilfrid.**
 2. **Le profil Qualitätsmanager.** Tant qu'il n'est pas dans `DISPO_ALLOW`, une cloche adressée à `dispo:qm` n'atterrit chez personne, sans message d'erreur. Les cloches du registre vont donc au Teamleiter et à la Geschäftsführung. Si le profil est créé, il entre dans `NK_MELDEN_AN` et dans le domaine.
 3. **L'ordre de la phase G** et **la date du Cockpit dans la déclaration du 13.10** : la mission les pose, et ils ne s'inventent pas ici.
-4. **Qui peut lancer un Nachweis-Paket ?** Aujourd'hui, quiconque voit l'écran de l'AKTE, parce que c'est une LECTURE et qu'aucune porte d'écriture n'est en jeu. Si la maison veut que ce geste soit réservé ou tracé, c'est une décision.
+4. **Enregistrer le jour où une pièce arrive.** Sans cette date, l'app ne peut pas établir qu'un titre était déjà là le jour de l'affectation, et c'est le reproche même de la lettre. La ligne des qualifications restera « non évaluée » tant que cette date n'existe pas, quelles que soient les validités.
+5. **Qui peut lancer un Nachweis-Paket ?** Aujourd'hui, quiconque voit l'écran de l'AKTE, parce que c'est une LECTURE et qu'aucune porte d'écriture n'est en jeu. Si la maison veut que ce geste soit réservé ou tracé, c'est une décision.
 
 ## Résumé
 

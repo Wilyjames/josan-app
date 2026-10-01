@@ -12,6 +12,7 @@
 //    · ueberwachung  — Überwachung der zugewiesenen Aufgaben (Organisation)
 // ============================================================
 import { useMemo, useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { isoDay, dateLabel } from "../../../lib/dates.js";
 import { clean, prozent } from "../../../lib/format.js";
@@ -83,6 +84,11 @@ import { BerichtFilterLeiste, BerichtGelesenZeile, BerichtStatusAktionen, Berich
 // 29.09.2026 — MISSION D3 (update 6) : LE LECTEUR UNIQUE, le même qu'à la
 // Geschäftsführung. Ce qui était une copie devient un import.
 import BerichtLeser from "./BerichtLeser.jsx";
+// 01.10.2026 · S5 (concept DB, R13) — LE REGISTRE DES NICHTKONFORMITÄTEN DANS
+// LA FILE. Deux règles de `lib/entscheidungen.js` lisent ces deux sources ; une
+// règle que personne n'alimente dirait « nicht gemessen » pour toujours, et ce
+// serait le défaut qu'elle vient de fermer, une marche plus haut.
+import { nichtkonformitaetenRepository, NK_QK, nkOffeneSchritte } from "../../../lib/audit/nichtkonformitaeten.js";
 
 const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
 const tagLbl = (iso) => (iso ? dateLabel(new Date(iso)) : "—");
@@ -1689,6 +1695,12 @@ export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", 
   //  leur nom. C'est le contraire exact du `bestaetigungOffen: 0` que D1 a
   //  nommé, et c'est la seule forme qui ne peut pas mentir.
   // ============================================================
+  // `undefined` tant que la lecture n'a pas eu lieu : la file dira « nicht
+  // gemessen », jamais zéro.
+  const nkQ = useQuery({ queryKey: NK_QK, queryFn: () => nichtkonformitaetenRepository.liste() });
+  const nkOffen = useMemo(
+    () => (nkQ.data === undefined ? null : nkOffeneSchritte(nkQ.data || [], { jetzt: new Date().toISOString() })),
+    [nkQ.data]);
   const welt = useMemo(() => weltFuerKoordination({
     jetzt: new Date().toISOString(),
     // LES DÉCISIONS NOMMÉES FERMENT LEUR ENTRÉE, ET RIEN D'AUTRE NE LA FERME
@@ -1704,7 +1716,9 @@ export default function TeamleiterBereich({ view, toast, akteur = "teamleiter", 
     maNichtPlanbar: kz.maNichtPlanbar,
     todosUeberfaellig: kz.todosUeberfaellig,
     todosBlockiert: kz.todosBlockiert,
-  }), [kz, ko.laedt, ko.entscheidungen]);
+    nkWirksamkeitOffen: nkOffen ? nkOffen.wirksamkeitOffen : undefined,
+    nkFristUeberschritten: nkOffen ? nkOffen.fristUeberschritten : undefined,
+  }), [kz, ko.laedt, ko.entscheidungen, nkOffen]);
   if (ko.laedt) return <KoordSkelett />;
 
   switch (view) {

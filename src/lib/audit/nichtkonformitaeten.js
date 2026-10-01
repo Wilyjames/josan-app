@@ -150,6 +150,49 @@ export function nkFehlendeSchritte(n) {
   return fehlt;
 }
 
+/** CE QUI ATTEND QUELQU'UN, pour la file unique de décision.
+ *
+ *  Deux faits, et DEUX QUESTIONS qui ne se confondent pas, parce qu'elles
+ *  n'appellent ni le même geste ni forcément la même personne :
+ *    `wirksamkeitOffen` — « un écart constaté attend sa vérification
+ *      d'efficacité » : la correction est déclarée, personne n'a encore
+ *      vérifié qu'elle a agi ;
+ *    `fristUeberschritten` — « une mesure corrective a dépassé son
+ *      échéance » : la date convenue est passée et rien n'est déclaré fait.
+ *
+ *  `null` quand le registre n'a pas été lu. C'est la règle de la file : une
+ *  source muette rend « non mesuré », jamais zéro.
+ *
+ *  `jetzt` vient de l'appelant : un banc ne lit jamais l'horloge, et une file
+ *  qui se rejoue doit rendre la même chose.
+ */
+export function nkOffeneSchritte(alle, { jetzt = null } = {}) {
+  if (!Array.isArray(alle)) return null;
+  const heute = clean(jetzt || new Date().toISOString()).slice(0, 10);
+  const wirksamkeitOffen = [];
+  const fristUeberschritten = [];
+  for (const n of alle) {
+    if (!n || n.abschluss) continue;
+    const massnahmen = liste(n.massnahmen).filter((m) => m && !m.zurueckgezogenAm);
+    // Une efficacité déjà confirmée ne demande plus rien ; une efficacité
+    // vérifiée NON EFFICACE, si : le dossier attend une mesure qui agit.
+    if (n.wirksamkeit && n.wirksamkeit.wirksam === true) continue;
+    if (!n.wirksamkeit && massnahmen.some((m) => m.gemeldetAm)) {
+      wirksamkeitOffen.push({ id: n.id, titel: clean(n.titel), ziel: n.ziel || null });
+    }
+    for (const m of massnahmen) {
+      if (m.gemeldetAm) continue;                       // elle est faite : plus de retard
+      const frist = clean(m.frist).slice(0, 10);
+      if (!frist || frist >= heute) continue;           // sans date, pas de retard
+      fristUeberschritten.push({
+        id: n.id, massnahme: m.id, titel: clean(n.titel),
+        verantwortlich: clean(m.verantwortlich), frist, ziel: n.ziel || null,
+      });
+    }
+  }
+  return { wirksamkeitOffen, fristUeberschritten, stichtag: heute };
+}
+
 /** Ce que l'Audit-Probe lit. Elle ne connaît pas le modèle complet : elle lit
  *  trois choses, et c'est volontaire. « Correction déclarée » et « efficacité
  *  vérifiée » y restent deux colonnes distinctes. */
@@ -423,6 +466,28 @@ const _nkRoh = {
           details: { massnahme: mid },
         },
         art: "korrektur_gemeldet", rolleDesAktes: rolle,
+        // ------------------------------------------------------------
+        //  LA CLOCHE QUI MANQUAIT (01.10, trouvée par la fenêtre 5 en passant
+        //  la déclaration au crible).
+        //
+        //  Le registre prévenait à deux moments — la saisie, et l'efficacité
+        //  vérifiée — et RIEN entre les deux. Or c'est ici, et nulle part
+        //  ailleurs, que quelqu'un apprend qu'une vérification est due : la
+        //  correction vient d'être déclarée. Sans cette cloche, la porte était
+        //  juste et le processus n'existait pas ; un auditeur ne lit pas le
+        //  code, il demande qui vous prévient.
+        //
+        //  LA CLOCHE DIT LE FAIT UNE FOIS, la file porte l'état. Son
+        //  identifiant est celui de la MESURE, donc une correction déclarée
+        //  deux fois ne sonnerait pas deux fois — et de toute façon le second
+        //  appui est refusé plus haut. Un même écart ne fait pas deux tâches.
+        // ------------------------------------------------------------
+        meldung: {
+          id: `nk-korrektur:${n.id}:${mid}`, typ: "nichtkonformitaet", prioritaet: "wichtig",
+          titel: "Wirksamkeit prüfen",
+          text: `${n.titel} · Korrektur gemeldet, Wirksamkeit noch nicht geprüft`,
+          ziel: { view: "postfach" },
+        },
       };
     });
   },

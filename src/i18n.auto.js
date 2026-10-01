@@ -1,6 +1,11 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Korrektur gemeldet \u2014 Wirksamkeit pr\u00fcfen": "Correction déclarée — vérifier l'efficacité",
+    "F\u00fcr einen festgestellten Mangel ist eine Korrektur gemeldet; dass sie gewirkt hat, hat noch niemand gepr\u00fcft.": "Une correction est déclarée pour un défaut constaté ; personne n'a encore vérifié qu'elle a agi.",
+    "Ma\u00dfnahme zu einem Mangel ist \u00fcberf\u00e4llig": "Mesure liée à un défaut en retard",
+    "Die vereinbarte Frist einer Korrektur- oder Vorbeugungsma\u00dfnahme ist verstrichen, und ihre Durchf\u00fchrung ist nicht gemeldet.": "L'échéance convenue d'une mesure corrective ou préventive est passée, et son exécution n'est pas déclarée.",
+    "Wirksamkeit pr\u00fcfen": "Vérifier l'efficacité",
     "Kalenderwoche dokumentarisch geschlossen": "Semaine civile clôturée au plan documentaire",
     "Kalenderwoche wieder geöffnet": "Semaine civile réouverte",
     "Das Eingangsdatum der Nachweise wird nicht gef\u00fchrt: ob ein Nachweis am Tag der Einteilung vorlag, ist nicht belegbar.": "La date d'arrivée des preuves n'est pas enregistrée : on ne peut pas établir qu'une preuve était là le jour de l'affectation.",
@@ -9951,6 +9956,11 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    "Korrektur gemeldet \u2014 Wirksamkeit pr\u00fcfen": "Correction reported — check effectiveness",
+    "F\u00fcr einen festgestellten Mangel ist eine Korrektur gemeldet; dass sie gewirkt hat, hat noch niemand gepr\u00fcft.": "A correction has been reported for a recorded defect; nobody has yet checked that it worked.",
+    "Ma\u00dfnahme zu einem Mangel ist \u00fcberf\u00e4llig": "Action for a defect is overdue",
+    "Die vereinbarte Frist einer Korrektur- oder Vorbeugungsma\u00dfnahme ist verstrichen, und ihre Durchf\u00fchrung ist nicht gemeldet.": "The agreed deadline of a corrective or preventive action has passed, and its completion has not been reported.",
+    "Wirksamkeit pr\u00fcfen": "Check effectiveness",
     "Kalenderwoche dokumentarisch geschlossen": "Calendar week closed for documents",
     "Kalenderwoche wieder geöffnet": "Calendar week reopened",
     "Das Eingangsdatum der Nachweise wird nicht gef\u00fchrt: ob ein Nachweis am Tag der Einteilung vorlag, ist nicht belegbar.": "The date records were received is not kept: it cannot be established that a record was there on the day of the assignment.",
@@ -19880,6 +19890,11 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    "Korrektur gemeldet \u2014 Wirksamkeit pr\u00fcfen": "Düzeltme bildirildi — etkinliği kontrol et",
+    "F\u00fcr einen festgestellten Mangel ist eine Korrektur gemeldet; dass sie gewirkt hat, hat noch niemand gepr\u00fcft.": "Tespit edilen bir eksiklik için düzeltme bildirildi; işe yaradığını henüz kimse kontrol etmedi.",
+    "Ma\u00dfnahme zu einem Mangel ist \u00fcberf\u00e4llig": "Bir eksikliğe ilişkin önlem gecikti",
+    "Die vereinbarte Frist einer Korrektur- oder Vorbeugungsma\u00dfnahme ist verstrichen, und ihre Durchf\u00fchrung ist nicht gemeldet.": "Bir düzeltici veya önleyici önlemin kararlaştırılan süresi geçti ve uygulandığı bildirilmedi.",
+    "Wirksamkeit pr\u00fcfen": "Etkinliği kontrol et",
     "Kalenderwoche dokumentarisch geschlossen": "Takvim haftası belge olarak kapatıldı",
     "Kalenderwoche wieder geöffnet": "Takvim haftası yeniden açıldı",
     "Das Eingangsdatum der Nachweise wird nicht gef\u00fchrt: ob ein Nachweis am Tag der Einteilung vorlag, ist nicht belegbar.": "Belgelerin geliş tarihi tutulmuyor: bir belgenin görevlendirme gününde mevcut olduğu kanıtlanamaz.",
@@ -29809,6 +29824,11 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    "Korrektur gemeldet \u2014 Wirksamkeit pr\u00fcfen": "Zgłoszono korektę — sprawdź skuteczność",
+    "F\u00fcr einen festgestellten Mangel ist eine Korrektur gemeldet; dass sie gewirkt hat, hat noch niemand gepr\u00fcft.": "Dla stwierdzonej wady zgłoszono korektę; nikt jeszcze nie sprawdził, czy zadziałała.",
+    "Ma\u00dfnahme zu einem Mangel ist \u00fcberf\u00e4llig": "Działanie dotyczące wady jest zaległe",
+    "Die vereinbarte Frist einer Korrektur- oder Vorbeugungsma\u00dfnahme ist verstrichen, und ihre Durchf\u00fchrung ist nicht gemeldet.": "Uzgodniony termin działania korygującego lub zapobiegawczego minął, a jego wykonania nie zgłoszono.",
+    "Wirksamkeit pr\u00fcfen": "Sprawdź skuteczność",
     "Kalenderwoche dokumentarisch geschlossen": "Tygodzień kalendarzowy zamknięty dokumentacyjnie",
     "Kalenderwoche wieder geöffnet": "Tygodzień kalendarzowy ponownie otwarty",
     "Das Eingangsdatum der Nachweise wird nicht gef\u00fchrt: ob ein Nachweis am Tag der Einteilung vorlag, ist nicht belegbar.": "Data wpływu dowodów nie jest zapisywana: nie można wykazać, że dowód był dostępny w dniu przydziału.",
@@ -39745,6 +39765,11 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    "Korrektur gemeldet \u2014 Wirksamkeit pr\u00fcfen": "Corecție raportată — verifică eficacitatea",
+    "F\u00fcr einen festgestellten Mangel ist eine Korrektur gemeldet; dass sie gewirkt hat, hat noch niemand gepr\u00fcft.": "Pentru o deficiență constatată s-a raportat o corecție; nimeni nu a verificat încă dacă a avut efect.",
+    "Ma\u00dfnahme zu einem Mangel ist \u00fcberf\u00e4llig": "Măsura pentru o deficiență este în întârziere",
+    "Die vereinbarte Frist einer Korrektur- oder Vorbeugungsma\u00dfnahme ist verstrichen, und ihre Durchf\u00fchrung ist nicht gemeldet.": "Termenul convenit al unei măsuri corective sau preventive a trecut, iar efectuarea ei nu a fost raportată.",
+    "Wirksamkeit pr\u00fcfen": "Verifică eficacitatea",
     "Kalenderwoche dokumentarisch geschlossen": "Săptămâna calendaristică închisă documentar",
     "Kalenderwoche wieder geöffnet": "Săptămâna calendaristică redeschisă",
     "Das Eingangsdatum der Nachweise wird nicht gef\u00fchrt: ob ein Nachweis am Tag der Einteilung vorlag, ist nicht belegbar.": "Data intrării dovezilor nu este păstrată: nu se poate stabili că o dovadă era disponibilă în ziua repartizării.",
