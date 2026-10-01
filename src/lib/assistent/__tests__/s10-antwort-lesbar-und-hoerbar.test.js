@@ -18,7 +18,7 @@ import { gliedern, sprechtext, fuersOhr, berufFuer, grussFuer, vorname, BERUF, B
 import { DROLE_LABEL } from "../../roles.js";
 import { setActiveLang } from "../../../i18n.js";
 import AssistentFrage from "../../../modules/assistent/components/AssistentFrage.jsx";
-import { welt, EINSATZLEITUNG, MALIK, ANTRAEGE } from "./s8-welt.js";
+import { welt, EINSATZLEITUNG, LN_MANAGEMENT, MALIK, ANTRAEGE, VERF, QUALIS } from "./s8-welt.js";
 
 const WILFRID = "Wer am von 02.october 2026";
 const mitAntraegen = () => welt({ antraege: ANTRAEGE });
@@ -63,20 +63,84 @@ describe("S10 · chaîne — la question de Wilfrid du 01.10 reçoit une répons
     expect(e.refus).toBe(REFUS.kein_recht_plan);
     expect(e.antwort || null).toBeNull();
   });
-  it("« wer kann » sans heure ni fonction répond D'ABORD avec la journée, puis propose à cliquer", () => {
+  it("« wer kann » sans heure ni fonction REÇOIT sa réponse ; heure et fonction se proposent pour affiner", () => {
     const e = frageStellen("Wer kann am 30.09.2026", EINSATZLEITUNG, mitAntraegen());
-    expect(e.praezisierung).toBeTruthy();
-    expect(e.teilantwort.geplant).toHaveLength(3);
+    expect(e.praezisierung || null).toBeNull();
+    expect(e.antwort.blick).toBe("kann");
+    expect(e.antwort.geplant).toHaveLength(3);
     expect(e.vorschlaege.filter((v) => v.art === "uhrzeit").map((v) => v.text)).toEqual(["07:00–15:00", "22:00–06:00"]);
     expect(e.vorschlaege.some((v) => v.art === "funktion" && v.text === "SA")).toBe(true);
     const f = formulieren(e, "de");
-    expect(f.art).toBe("praezisierung");
+    expect(f.art).toBe("antwort");
     expect(f.vorschlaege.length).toBe(e.vorschlaege.length);
   });
   it("les jours relatifs se lisent depuis l'heure que l'hôte donne", () => {
     const e = frageStellen("Wer arbeitet morgen?", EINSATZLEITUNG, welt({ jetzt: new Date(2026, 8, 29, 9, 0) }));
     expect(e.antwort.datum).toBe("2026-09-30");
     expect(e.antwort.geplant).toHaveLength(3);
+  });
+});
+
+describe("S10 · chaîne — qui PEUT travailler, au-delà du plan (Wortlaut 327)", () => {
+  // Le monde de l'écran de l'assistant : pas de contexte du Planungsassistent,
+  // mais les disponibilités déclarées, les Nachweise et les Anträge.
+  const schirm = (extra) => welt({ antraege: ANTRAEGE, verfuegbarkeit: VERF, qualis: QUALIS, ctxFuer: null, ...extra });
+  const kann = (q, w = schirm()) => frageStellen(q, EINSATZLEITUNG, w);
+
+  it("la question de Wilfrid dit qui peut travailler le 2 octobre, par déclaration", () => {
+    const k = kann(WILFRID).antwort.kann;
+    expect(k.meldungGelesen).toBe(true);
+    expect(k.personen.map((x) => [x.name, x.meldung])).toEqual([
+      ["Adel Muster", "will"], ["Stefan Beispiel", "offen"], ["Ion Muster", "offen"], ["Malik Beispiel", "offen"],
+    ]);
+  });
+  it("chacun porte ses fonctions d'après ses Nachweise du jour ; un Nachweis échu se dit échu", () => {
+    const k = kann(WILFRID).antwort.kann;
+    const von = (n) => k.personen.find((x) => x.name === n);
+    expect(von("Adel Muster").funktionen).toContain("SA");
+    expect(von("Ion Muster").funktionen).not.toContain("SA");
+    expect(von("Ion Muster").abgelaufen).toContain("SA");
+  });
+  it("la tête répond à « qui peut travailler », et les blocs suivent la déclaration", () => {
+    const f = formulieren(kann("Wer kann am 02.10.2026 arbeiten?"), "de");
+    const g = gliedern(f);
+    expect(f.art).toBe("antwort");
+    expect(g.kopf.text).toBe("Am Freitag, 2. Oktober können 4 Personen arbeiten; verfügbar gemeldet: 1.");
+    expect(g.bloecke.map((b) => [b.id, b.zahl])).toEqual([["verfuegbar", 1], ["offen", 3], ["abwesend", 1]]);
+    expect(g.bloecke[0].karten[0].name).toBe("Adel Muster");
+    expect(g.hinweise.some((s) => /Ruhezeit und Pflichtdokumente prüft der Wochenplan/.test(s.text))).toBe(true);
+  });
+  it("avec une fonction, qui n'a pas le Nachweis valable sort dans son propre bloc", () => {
+    const e = kann("Wer kann am 02.10.2026 die SA machen?");
+    const g = gliedern(formulieren(e, "de"));
+    expect(e.antwort.kann.funktion).toBeTruthy();
+    const ohne = g.bloecke.find((b) => b.id === "ohne_nachweis");
+    expect(ohne.karten.map((k) => k.name)).toEqual(["Ion Muster"]);
+    expect(g.kopf.text).toMatch(/können 3 Personen arbeiten/);
+  });
+  it("la question complète, sans contexte du Planungsassistent, reçoit la même réponse et ne classe personne", () => {
+    const e = kann("Wer kann am 2. Oktober von 22 bis 6 Uhr in Musterstadt die SA machen?");
+    expect(e.antwort.blick).toBe("kann");
+    expect(e.antwort.personen).toBeUndefined();
+  });
+  it("trois états : des disponibilités non lues ne deviennent pas « ohne Angabe »", () => {
+    const e = kann(WILFRID, schirm({ verfuegbarkeit: null }));
+    expect(e.antwort.kann.meldungGelesen).toBe(false);
+    expect(e.antwort.kann.personen.every((x) => x.meldung === "ungelesen")).toBe(true);
+    const f = formulieren(e, "de");
+    expect(f.saetze.some((s) => s.grenze && /Verfügbarkeiten wurden nicht gelesen/.test(s.text))).toBe(true);
+    expect(gliedern(f).bloecke.some((b) => b.id === "offen" || b.id === "verfuegbar")).toBe(false);
+  });
+  it("trois états : des Nachweise non lus ne deviennent pas « kein Nachweis »", () => {
+    const e = kann(WILFRID, schirm({ qualis: null }));
+    expect(e.antwort.kann.qualisGelesen).toBe(false);
+    const f = formulieren(e, "de");
+    expect(f.saetze.some((s) => s.grenze && /Nachweise wurden nicht gelesen/.test(s.text))).toBe(true);
+    expect(f.saetze.some((s) => /kein Nachweis hinterlegt/.test(s.text))).toBe(false);
+  });
+  it("« wer arbeitet » garde la journée planifiée : la tête ne parle pas de « können »", () => {
+    const g = gliedern(formulieren(kann("Wer arbeitet am 30.09.2026?"), "de"));
+    expect(g.kopf.text).toMatch(/sind 3 Personen eingeplant/);
   });
 });
 
@@ -107,10 +171,10 @@ describe("S10 · unité — l'anatomie d'une réponse (Wortlaut 324)", () => {
     expect(g.bloecke[1].quellen).toEqual(["Mitarbeiterliste"]);
     for (const s of f().saetze) expect(s.text).not.toMatch(/Wochenplan|Mitarbeiterliste/);
   });
-  it("une précision : la question se pose à part, après la réponse partielle", () => {
-    const g = gliedern(formulieren(frageStellen("Wer kann am 30.09.2026", EINSATZLEITUNG, mitAntraegen()), "de"));
-    expect(g.rueckfrage.text).toBe("Von wann bis wann?");
-    expect(g.kopf.text).toMatch(/3 Personen eingeplant/);
+  it("une précision : la question se pose à part, sans tête inventée", () => {
+    const g = gliedern(formulieren(frageStellen("Bereite den LN der KW 40 vor", LN_MANAGEMENT, welt()), "de"));
+    expect(g.rueckfrage.text).toBe("Welche Baustelle oder welcher Kunde?");
+    expect(g.kopf).toBeNull();
   });
   it("un refus garde sa phrase et sa sortie ; rien à dire ne fabrique pas de tête", () => {
     const g = gliedern(formulieren(frageStellen("Wie wird das Wetter?", EINSATZLEITUNG, welt()), "de"));
@@ -152,10 +216,10 @@ describe("S10 · unité — la voix parle, elle ne lit pas l'écran (Wortlaut 32
     expect(t).toBe("Kopf. Frei: A; B; C; D; E; F, und 3 weitere.");
     expect(gliedern({ art: "antwort", saetze }).bloecke[0].liste).toHaveLength(9);
   });
-  it("une seule réserve à l'oral, la première ; la question de précision ferme", () => {
-    const t = sprechtext(formulieren(frageStellen("Wer kann am 30.09.2026", EINSATZLEITUNG, mitAntraegen()), "de"), "de");
-    expect(t.endsWith("Von wann bis wann?")).toBe(true);
+  it("une seule réserve à l'oral, la première, et elle ferme le texte parlé", () => {
+    const t = sprechtext(f(), "de");
     expect((t.match(/Frei heißt hier nur/g) || []).length).toBe(1);
+    expect(t.endsWith(gliedern(f()).hinweise[0].text)).toBe(true);
   });
 });
 

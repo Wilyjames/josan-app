@@ -524,7 +524,14 @@ function werKannAntwort(p, welt) {
   if (!weeks) return { ...basis, gemessen: false, grund: "plan_ungelesen" };
   const fund = wocheFuerDatum(weeks, p.datum);
   if (!fund) return { ...basis, gemessen: false, grund: "woche_nicht_geladen" };
-  if (!welt || typeof welt.ctxFuer !== "function") return { ...basis, gemessen: false, grund: "kontext_ungelesen" };
+  // Wortlaut 327 — sans le contexte du Planungsassistent (l'écran de
+  // l'assistant ne le porte pas), la question n'est pas refusée : elle reçoit
+  // qui PEUT travailler d'après les disponibilités, les absences et les
+  // Nachweise, et la réponse dit que les règles de planification restent à
+  // juger dans le Wochenplan. Aucun candidat n'est classé sans son contexte.
+  if (!welt || typeof welt.ctxFuer !== "function") {
+    return tagesAntwort({ datum: p.datum, jahrQuelle: p.jahrQuelle, funktion: p.funktion, blick: "kann" }, welt);
+  }
   const { week, tag } = fund;
   const dd = dayDate(week.monday, tag);
   const ctx = welt.ctxFuer(dd);
@@ -804,6 +811,53 @@ function tagesParameter(text, welt) {
 const ABWESENHEIT_TYP = ["urlaub", "krank"];
 const ABWESENHEIT_STATUS = ["genehmigt", "eingereicht", "in_pruefung"];
 
+/** La disponibilité déclarée d'une personne (Wortlaut 327). */
+export const MELDUNG = Object.freeze({ WILL: "will", NEIN: "nein", OFFEN: "offen", UNGELESEN: "ungelesen" });
+
+/** D'où vient la déclaration : la carte `welt.verfuegbarkeit` (par identifiant
+ *  de Mitarbeiter, puis par jour ISO), sinon la fonction du contexte du
+ *  Planungsassistent quand l'hôte la porte et dit l'avoir lue. `null` = non lu. */
+function meldungLeser(welt, fund) {
+  const karte = welt && welt.verfuegbarkeit;
+  if (karte && typeof karte === "object") {
+    return (m, iso) => { const eigene = m && m.id ? karte[m.id] : null; return eigene ? txt(eigene[iso]) : ""; };
+  }
+  if (welt && welt.verfuegbarGelesen === true && typeof welt.ctxFuer === "function") {
+    const ctx = welt.ctxFuer(dayDate(fund.week.monday, fund.tag));
+    if (ctx && typeof ctx.verfuegbar === "function") return (m) => txt(ctx.verfuegbar(m.name));
+  }
+  return null;
+}
+
+/** Les personnes qui ne sont ni planifiées ni absentes ce jour-là, chacune
+ *  avec sa déclaration et ses fonctions. Avec une fonction demandée
+ *  (`p.funktion`), `passt` dit si son Nachweis la couvre : « ja », « fehlt »,
+ *  « abgelaufen », « unbekannt » (fonction sans exigence) ou « ungelesen ». */
+function kannArbeiten(p, welt, liste, frei, fund) {
+  const leser = meldungLeser(welt, fund);
+  const qualis = welt && Array.isArray(welt.qualis) ? welt.qualis
+    : (welt && typeof welt.ctxFuer === "function" ? ((welt.ctxFuer(dayDate(fund.week.monday, fund.tag)) || { qualis: null }).qualis) : null);
+  const qualisGelesen = Array.isArray(qualis);
+  const dd = dayDate(fund.week.monday, fund.tag);
+  const freiSet = new Set(frei.map((n) => n.toLowerCase()));
+  const personen = liste.filter((m) => m && freiSet.has(txt(m.name).toLowerCase())).map((m) => {
+    const name = txt(m.name), maId = txt(m.id);
+    const roh = leser ? leser(m, p.datum) : null;
+    const meldung = roh === null ? MELDUNG.UNGELESEN : roh === "plus" ? MELDUNG.WILL : roh === "nein" ? MELDUNG.NEIN : MELDUNG.OFFEN;
+    const funktionen = [], abgelaufen = [];
+    if (qualisGelesen) {
+      for (const f of FUNKTIONS_KATALOG) {
+        const q = qualifikationFuer(qualis, name, f.code, dd, maId);
+        if (q === "ja") funktionen.push(txt(f.kuerzel));
+        else if (q === "abgelaufen") abgelaufen.push(txt(f.kuerzel));
+      }
+    }
+    const passt = p.funktion ? qualifikationFuer(qualis, name, p.funktion, dd, maId) : null;
+    return { name, maId, meldung, funktionen, abgelaufen, passt };
+  });
+  return { personen, meldungGelesen: !!leser, qualisGelesen, funktion: p.funktion || null };
+}
+
 /** La journée demandée. `geplant` : les personnes planifiées (non stornées) ;
  *  `frei` : les Mitarbeiter de la liste qui ne le sont pas, ou `null` si la
  *  liste n'est pas lue ; `abwesend` : les absences qui couvrent le jour, ou
@@ -834,8 +888,13 @@ export function tagesAntwort(p, welt) {
   const frei = liste === null ? null : liste
     .filter((m) => m && txt(m.name) && m.aktiv !== false && !m.archiviert && !m.ausgetreten)
     .map((m) => txt(m.name)).filter((n) => !drin.has(n.toLowerCase()) && !weg.has(n.toLowerCase()));
+  // Wortlaut 327 — QUI PEUT TRAVAILLER, au-delà de ce qui est planifié : pour
+  // chaque personne ni planifiée ni absente, sa disponibilité DÉCLARÉE et les
+  // fonctions que ses Nachweise couvrent ce jour-là. `null` quand la liste
+  // des Mitarbeiter n'est pas lue.
+  const kann = liste === null ? null : kannArbeiten(p, welt, liste, frei, fund);
   const zeiten = [...new Set(geplant.filter((x) => x.von && x.bis).map((x) => `${x.von}-${x.bis}`))];
-  return { ...basis, gemessen: true, weekTag: fund.week.tag, geplant, frei, abwesend, zeiten, gesten: [
+  return { ...basis, gemessen: true, weekTag: fund.week.tag, geplant, frei, abwesend, zeiten, kann, gesten: [
     { id: "wochenplan_oeffnen", art: "navigation", label: "Wochenplan öffnen", ziel: { view: "plan", weekTag: fund.week.tag } },
   ] };
 }
@@ -930,7 +989,10 @@ export function frageStellen(text, kontext = null, welt = null) {
     if (tp.fehlend.length) {
       return { ...kopf, parameter: tp.werte, fehlend: tp.fehlend, praezisierung: praezisierungFuer(tp.fehlend) };
     }
-    return { ...kopf, parameter: tp.werte, antwort: tagesAntwort(tp.werte, welt) };
+    // « Wer am 02.10. » sans verbe : la question est « qui peut travailler »
+    // (Wortlaut 320 et 327) ; avec « arbeitet », « frei », « fehlt », la journée.
+    return { ...kopf, parameter: tp.werte,
+      antwort: tagesAntwort(erk.nurWortUndDatum ? { ...tp.werte, blick: "kann" } : tp.werte, welt) };
   }
   const p = erk.id === FRAGE.WER_KANN ? werKannParameter(text, welt) : lnParameter(text, welt);
   if (p.fehlend.length) {
@@ -938,10 +1000,17 @@ export function frageStellen(text, kontext = null, welt = null) {
     // l'heure manque : la journée se dit, puis la précision se demande, avec
     // des propositions à cliquer. Sans droit de lire le plan, rien de plus
     // que la précision.
-    const teil = erk.id === FRAGE.WER_KANN && p.werte.datum && !darfPlanLesen(kontext)
-      ? tagesAntwort({ datum: p.werte.datum, jahrQuelle: p.werte.jahrQuelle }, welt) : null;
+    // Wortlaut 327 — « repondre librement..ne doit pas se limiter a ce qui a
+    // deja ete planifier » : avec le jour seul, la question REÇOIT sa réponse
+    // (qui peut travailler, d'après les disponibilités et les fonctions) ; la
+    // fonction et l'horaire l'AFFINENT par des propositions, ils ne la
+    // conditionnent plus.
+    if (erk.id === FRAGE.WER_KANN && p.werte.datum && !darfPlanLesen(kontext)) {
+      const a = tagesAntwort({ datum: p.werte.datum, jahrQuelle: p.werte.jahrQuelle, funktion: p.werte.funktion, blick: "kann" }, welt);
+      return { ...kopf, parameter: p.werte, fehlend: p.fehlend, antwort: a, vorschlaege: vorschlaegeFuer(p.fehlend, a) };
+    }
     return { ...kopf, parameter: p.werte, fehlend: p.fehlend, praezisierung: praezisierungFuer(p.fehlend),
-      teilantwort: teil, vorschlaege: vorschlaegeFuer(p.fehlend, teil) };
+      teilantwort: null, vorschlaege: [] };
   }
   const antwort = erk.id === FRAGE.WER_KANN ? werKannAntwort(p.werte, welt) : lnAntwort(p.werte, welt);
   return { ...kopf, parameter: p.werte, antwort };

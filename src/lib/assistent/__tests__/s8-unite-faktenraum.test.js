@@ -109,7 +109,13 @@ describe("S8 · question ① — les candidats et leurs raisons (tableau du §3)
   it("sans contexte du Planungsassistent, aucun candidat n'est nommé", () => {
     const { ctxFuer, ...ohne } = welt();
     void ctxFuer;
-    expect(frageStellen(FRAGE_1.de, EINSATZLEITUNG, ohne).antwort).toMatchObject({ gemessen: false, grund: "kontext_ungelesen" });
+    // Wortlaut 327 (01.10) : la question n'est plus refusée. Elle reçoit qui
+    // PEUT travailler (disponibilités, absences, Nachweise), et toujours
+    // AUCUN candidat classé : ni `personen`, ni `vorschlag`.
+    const a3 = frageStellen(FRAGE_1.de, EINSATZLEITUNG, ohne).antwort;
+    expect(a3).toMatchObject({ frage: FRAGE.TAGESLAGE, gemessen: true, blick: "kann" });
+    expect(a3.personen).toBeUndefined();
+    expect(a3.vorschlag).toBeUndefined();
   });
   it("une disponibilité non lue n'est ni « libre » ni « refusée »", () => {
     const a2 = frageStellen(FRAGE_1.de, EINSATZLEITUNG, welt({ verfuegbarGelesen: false })).antwort;
@@ -119,10 +125,15 @@ describe("S8 · question ① — les candidats et leurs raisons (tableau du §3)
 });
 
 describe("S8 · les précisions — un paramètre manquant reçoit sa question", () => {
-  it("sans fonction : « Welche Funktion? »", () => {
+  it("sans fonction : la réponse est donnée, la fonction se propose pour affiner", () => {
     const r = frageStellen("Wer kann am 2. Oktober von 22 bis 6 Uhr in Musterstadt?", EINSATZLEITUNG, welt());
-    expect(r.praezisierung).toBe(PRAEZISIERUNG.funktion);
-    expect(r.antwort).toBeNull();
+    // Wortlaut 327 (01.10) : le jour suffit pour répondre. La fonction qui
+    // manque n'est plus une condition : elle est PROPOSÉE pour affiner.
+    expect(r.praezisierung || null).toBeNull();
+    expect(r.fehlend).toEqual(["funktion"]);
+    expect(r.antwort).toMatchObject({ frage: FRAGE.TAGESLAGE, gemessen: true, blick: "kann" });
+    expect(r.vorschlaege.every((v) => v.art === "funktion")).toBe(true);
+    expect(r.vorschlaege.length).toBeGreaterThan(0);
   });
   it("sans plan chargé, l'année d'un jour sans année n'est pas établie : « Welches Jahr? »", () => {
     const r = frageStellen(FRAGE_1.de, EINSATZLEITUNG, {});

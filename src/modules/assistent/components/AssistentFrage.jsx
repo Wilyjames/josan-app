@@ -136,6 +136,17 @@ function Antwort({ eintrag, sprache, laeuft, spricht, kannLesen, onLesen, onVors
           ) : null}
         </div>
       ) : null}
+      {!g.rueckfrage && f.vorschlaege && f.vorschlaege.length ? (
+        <div className="ja-rueck" data-anker="assistent.verfeinern">
+          <p className="ja-quelle">{tt("Verfeinern")}</p>
+          <div className="ja-chips">
+            {f.vorschlaege.map((v, i) => (
+              <button key={i} type="button" className="ja-chip" data-anker="assistent.vorschlag"
+                onClick={() => onVorschlag(eintrag, v)}>{v.text}</button>
+            ))}
+          </div>
+        </div>
+      ) : null}
       {f.gesten && f.gesten.length ? (
         <div className="ja-gesten" data-anker="assistent.gesten">
           {f.gesten.map((x, i) => (

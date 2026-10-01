@@ -23,7 +23,7 @@
 // ============================================================
 import { ttFor } from "../../i18n.js";
 import { sperrText } from "../../modules/einsatzsteuerung/logic.js";
-import { SPRACHEN, FRAGE, SITUATION } from "./faktenraum.js";
+import { SPRACHEN, FRAGE, SITUATION, MELDUNG } from "./faktenraum.js";
 
 const LOCALE = Object.freeze({ de: "de-DE", fr: "fr-FR", en: "en-GB", tr: "tr-TR", pl: "pl-PL", ro: "ro-RO" });
 
@@ -40,6 +40,8 @@ export const QUELLE_LABEL = Object.freeze({
   rechte: "Rechte des Profils",
   abwesenheit: "Abwesenheiten",
   stamm: "Mitarbeiterliste",
+  verfuegbarkeit: "Gemeldete Verfügbarkeit",
+  nachweise: "Nachweise",
 });
 
 /** LES GABARITS. Allemand, une phrase par fait ; les marques entre accolades
@@ -101,6 +103,17 @@ export const SATZ = Object.freeze({
   tl_kopf_frei: "Am {datum} sind {zahl} Personen eingeplant und {frei} frei.",
   tl_kopf_eins: "Am {datum} ist eine Person eingeplant.",
   tl_kopf_eins_frei: "Am {datum} ist eine Person eingeplant und {frei} sind frei.",
+  // — ④ bis : qui PEUT travailler (Wortlaut 327)
+  tl_kann_kopf: "Am {datum} können {zahl} Personen arbeiten: weder eingeplant noch abwesend.",
+  tl_kann_kopf_will: "Am {datum} können {zahl} Personen arbeiten; verfügbar gemeldet: {will}.",
+  tl_kann_keiner: "Am {datum} ist niemand frei: alle sind eingeplant oder abwesend.",
+  tl_kann_person: "{name}: {funktionen}.",
+  tl_kann_person_abgelaufen: "{name}: {funktionen}; abgelaufen: {abgelaufen}.",
+  tl_kann_person_ohne: "{name}: kein Nachweis hinterlegt.",
+  tl_kann_person_ungelesen: "{name}.",
+  tl_kann_meldung_ungelesen: "Die Verfügbarkeiten wurden nicht gelesen; wer sich gemeldet hat, lässt sich nicht sagen.",
+  tl_kann_qualis_ungelesen: "Die Nachweise wurden nicht gelesen; die Funktionen der Personen fehlen.",
+  tl_kann_grenze: "Geprüft sind Plan, Abwesenheiten, gemeldete Verfügbarkeit und Nachweise. Ruhezeit und Pflichtdokumente prüft der Wochenplan beim Einplanen.",
   tl_niemand: "Am {datum} ist in den geladenen Wochen niemand eingeplant.",
   tl_person: "{name}: {funktion}, {baustelle}, {von} bis {bis}.",
   tl_person_ohne_zeit: "{name}: {funktion}, {baustelle}.",
@@ -185,6 +198,52 @@ export function formulieren(ergebnis, sprache = "de") {
   }
   // Wortlaut 320 — la journée, en phrases. Sert la réponse entière ET la
   // réponse partielle d'une question incomplète.
+  // Wortlaut 327 — QUI PEUT TRAVAILLER. Les personnes libres d'abord, par
+  // déclaration (gemeldet, ohne Angabe, nicht verfügbar), chacune avec ses
+  // fonctions ; puis celles qui sont déjà planifiées et les absentes.
+  const kannSaetze = (a, w) => {
+    const k = a.kann;
+    const karte = (x) => {
+      const fn = x.funktionen.join(", ");
+      const schl = !k.qualisGelesen ? "tl_kann_person_ungelesen" : !fn ? "tl_kann_person_ohne"
+        : x.abgelaufen.length ? "tl_kann_person_abgelaufen" : "tl_kann_person";
+      return [schl, { name: x.name, funktionen: fn, abgelaufen: x.abgelaufen.join(", ") },
+        { name: x.name, pastille: fn || (k.qualisGelesen ? t("kein Nachweis") : ""),
+          zeile: x.abgelaufen.length ? `${t("abgelaufen")}: ${x.abgelaufen.join(", ")}` : "" }];
+    };
+    const ohne = k.funktion ? k.personen.filter((x) => x.passt === "fehlt" || x.passt === "abgelaufen") : [];
+    const kann = k.personen.filter((x) => !ohne.includes(x) && x.meldung !== MELDUNG.NEIN);
+    const will = kann.filter((x) => x.meldung === MELDUNG.WILL);
+    satz(!kann.length ? "tl_kann_keiner" : (k.meldungGelesen && will.length ? "tl_kann_kopf_will" : "tl_kann_kopf"),
+      { ...w, zahl: kann.length, will: will.length }, "plan", false, { kopf: true });
+    const gruppe = (block, liste2, quelle) => {
+      for (const x of liste2) { const [schl, werte, c] = karte(x); satz(schl, werte, quelle, false, { block, karte: c }); }
+    };
+    if (!k.meldungGelesen) {
+      gruppe("frei", kann, "stamm");
+      satz("tl_kann_meldung_ungelesen", null, "verfuegbarkeit", true);
+    } else {
+      gruppe("verfuegbar", will, "verfuegbarkeit");
+      gruppe("offen", kann.filter((x) => x.meldung === MELDUNG.OFFEN), "verfuegbarkeit");
+      gruppe("nein", k.personen.filter((x) => x.meldung === MELDUNG.NEIN && !ohne.includes(x)), "verfuegbarkeit");
+    }
+    gruppe("ohne_nachweis", ohne, "nachweise");
+    if (!k.qualisGelesen) satz("tl_kann_qualis_ungelesen", null, "nachweise", true);
+    for (const p of a.geplant) {
+      const fn = p.funktion || t("zu ergänzen");
+      const zeit = p.von && p.bis ? `${p.von} – ${p.bis}` : "";
+      satz(zeit ? "tl_person" : "tl_person_ohne_zeit",
+        { name: p.name, funktion: fn, baustelle: p.baustelle, von: p.von, bis: p.bis }, "plan", false,
+        { block: "eingeplant", karte: { name: p.name, pastille: fn, zeile: [p.baustelle, zeit].filter(Boolean).join(" · ") } });
+    }
+    if (a.abwesend === null) satz("tl_antraege_ungelesen", null, "abwesenheit", true);
+    else for (const x of a.abwesend) {
+      const art = t(x.typ === "krank" ? "Krank" : "Urlaub");
+      satz(x.genehmigt ? "tl_abwesend_genehmigt" : "tl_abwesend_beantragt", { name: x.name, art }, "abwesenheit", false,
+        { block: "abwesend", karte: { name: x.name, pastille: art, zeile: t(x.genehmigt ? "genehmigt" : "beantragt, noch nicht entschieden") } });
+    }
+    satz("tl_kann_grenze", null, "rechte", true);
+  };
   const tagesSaetze = (a) => {
     if (!a) return;
     if (!a.gemessen) { satz(a.grund, null, "plan", true); return; }
@@ -194,6 +253,7 @@ export function formulieren(ergebnis, sprache = "de") {
     // n'y entre que si la liste des Mitarbeiter a été lue.
     const n = a.geplant.length;
     const freiZahl = Array.isArray(a.frei) ? a.frei.length : null;
+    if (a.blick === "kann" && a.kann) { kannSaetze(a, w); return; }
     satz(!n ? "tl_niemand" : n === 1 ? (freiZahl ? "tl_kopf_eins_frei" : "tl_kopf_eins") : (freiZahl ? "tl_kopf_frei" : "tl_kopf"),
       { ...w, zahl: n, frei: freiZahl }, "plan", false, { kopf: true });
     for (const p of a.geplant) {
@@ -231,7 +291,10 @@ export function formulieren(ergebnis, sprache = "de") {
 
   if (a.frage === FRAGE.TAGESLAGE) {
     tagesSaetze(a);
-    return { sprache: lang, art: "antwort", saetze, gesten: a.gemessen ? gestenText(a.gesten) : [] };
+    // Une réponse peut porter des propositions pour s'AFFINER (Wortlaut 327) :
+    // elles ne conditionnent rien, la réponse est déjà là.
+    return { sprache: lang, art: "antwort", saetze, gesten: a.gemessen ? gestenText(a.gesten) : [],
+      vorschlaege: a.gemessen && Array.isArray(e.vorschlaege) ? e.vorschlaege : [] };
   }
 
   if (a.frage === FRAGE.WER_KANN) {

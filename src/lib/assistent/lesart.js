@@ -27,6 +27,10 @@ import { FUNKTIONS_KATALOG } from "../funktionen.js";
 export const BLOCK_TITEL = Object.freeze({
   eingeplant: "Eingeplant",
   frei: "Frei",
+  verfuegbar: "Verfügbar gemeldet",
+  offen: "Ohne Angabe",
+  nein: "Nicht verfügbar gemeldet",
+  ohne_nachweis: "Ohne gültigen Nachweis",
   abwesend: "Abwesend",
   fakten: "Fakten",
 });
