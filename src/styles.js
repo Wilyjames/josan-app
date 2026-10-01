@@ -4986,7 +4986,11 @@ input[type=month].inp{width:calc(15ch + 44px)}
 @media(max-width:820px){.antrag-dispo-split{grid-template-columns:1fr}.antrag-dispo-split>.sec:last-child{grid-column:auto}}
 .fp-form>.lbl.fbreit{grid-column:1/-1}
 .sa-typ{flex-wrap:wrap;max-width:100%}
-.an-form-row>.inp.an-grund{flex:1 1 22ch;min-width:0}
+/* 311 . le plancher du motif se pose ICI, a sa source : une regle plus
+   specifique que la mienne reposait le zero, et la mienne restait inerte. Le
+   POLONAIS  Powod (wymagany)  demande 160 px, 186 avec le rembourrage, soit
+   18ch ; mesure a 375 px sur les six langues. */
+.an-form-row>.inp.an-grund{flex:1 1 22ch;min-width:min(100%,18ch)}
 @media(max-width:560px){.an-form-row>.inp.an-grund{flex:1 1 100%}.ma-an-f>.linkbtn{min-height:44px;min-width:44px;padding:0 12px;border:1px solid ${C.line};border-radius:11px;display:inline-flex;align-items:center;justify-content:center}}
 .adr-liste{flex-basis:100%;min-width:0}
 /* PLANUNG (dateien, datencenter, kraftstoff, material, ln, notation) : cartes par ENVELOPPE .table-scroll.tbl-karten (etiquette data-l), rangees de champs, modales nommees, vignettes photo */
@@ -6506,9 +6510,17 @@ input[type=month].inp{width:calc(15ch + 44px)}
     Les deux planchers sont bornes a 100 % : sur un ecran plus etroit que
     l invite, le champ prend sa rangee au lieu de pousser la sienne hors de
     l ecran. Les trois autres classes de cette ligne ne sont pas mesurees et
-    gardent leur zero. */
+    gardent leur zero.
+    CORRIGE LE 02.10 : j avais mesure ces planchers sur l ALLEMAND, apres avoir
+    conclu a tort que ces textes n etaient pas traduits. Ils le sont dans les
+    six langues, et le plus large n est pas l allemand mais le POLONAIS :
+    Powod (wymagany) demande 160 px contre 118, soit 186 px avec le
+    rembourrage, et mon plancher de 14ch n en posait que 150. L invite
+    polonaise etait donc tronquee. Mesure refaite sur les six : 18ch.
+    Le second champ, lui, tenait : Powod odrzucenia (opcjonalnie) demande
+    259 px, 285 avec le rembourrage, et 27ch en posent 289. */
  .ub-main,.ub-rk-main,.bst-woche-txt{min-width:0}
- .nc-rueck-g{min-width:min(100%,14ch)}
+ .nc-rueck-g{min-width:min(100%,18ch)}
  .nc-grund{min-width:min(100%,27ch)}
  .ub-row{align-items:stretch}
  .ub-main{flex:1 1 100%;width:100%}
@@ -15641,6 +15653,35 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
   [data-anker="stammdaten.kombinationen"] .edp-del{min-width:var(--tap);min-height:var(--tap)}
   [data-anker="stammdaten.kombinationen"] th:first-child,[data-anker="stammdaten.kombinationen"] td:first-child{position:sticky;left:0;z-index:1;background:var(--flaeche)}
 }
+/* == REDESIGN-311 · LES CINQ DERNIERES COLONNES SANS PLANCHER (02.10) ==
+   Le balayage des rangees flex les nommait une par une. Chacune porte un
+   min-width:0 ECRIT, pousse, et vit a cote d un bouton : c est la faute n°2
+   de l etalon, la colonne qui s ecrit a la verticale.
+   DEUX FAMILLES, DEUX REMEDES. Un CHAMP ne passe jamais a la ligne, il
+   tronque : son plancher doit tenir son texte visible, mesure dans les six
+   langues. Une PHRASE, elle, s enveloppe : son plancher ne sert qu a
+   l empecher de tomber en colonne verticale, et c est la valeur que l etalon
+   prescrit pour cette faute.
+   LES MESURES, prises a 375 px, texte plus rembourrage :
+    . le motif du Schwarzes Brett est pose plus haut, a la source : une regle
+      plus specifique reposait le zero et la mienne serait restee inerte ;
+    . les deux heures de la Zeiterfassung : leur texte visible n est PAS leur
+      etiquette accessible, c est le controle natif. Mesure sur un
+      input[type=time] a width:max-content avec  23:59  : 113 px, soit 11ch.
+      Moteur : le Chrome de la fenetre d apercu ;
+    . le champ du Kasten : l etiquette la plus large des six est le ROUMAIN
+       Proiectul nr.  a 71 px, mais c est la VALEUR qui decide,
+       A-2026-0001  a 108 px plus 19,6 de rembourrage, soit 16ch ;
+    . la phrase de la cellule du Wochenplan (99 caracteres en roumain) et le
+      libelle du classement Wirtschaft (72 en francais) depassent de toute
+      facon la largeur d un telephone : ils s enveloppent, et le plancher de
+      l etalon suffit a les tenir debout. */
+.ze-zeit>.inp{min-width:min(100%,11ch)}
+.k2-rech>.k2-feld{min-width:min(100%,16ch)}
+.k2-strip>.fns{min-width:min(100%,18ch)}
+.wis-rang-z>.wis-rang-t{min-width:min(100%,18ch)}
+/* ---- fin REDESIGN-311 · LES CINQ DERNIERES COLONNES ---- */
+
 /* ---- fin REDESIGN-311 · STAMMDATEN-KOMBINATIONEN ---- */
 
 /* ---- P2 · 01.10.2026 — PLANUNGSASSISTENT, LE PANNEAU (Wortlaut 332 et 333,
