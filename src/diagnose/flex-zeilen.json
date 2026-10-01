@@ -1,16 +1,16 @@
 {
- "erzeugtAm": "2026-10-01T12:55:44.389Z",
+ "erzeugtAm": "2026-10-01T13:57:08.578Z",
  "quelle": "scripts/v10/gardes/flex-zeilen-sweep.mjs",
  "vokabular": {
-  "reihen": 317,
-  "wachsend": 163,
+  "reihen": 325,
+  "wachsend": 166,
   "festeBreiten": 11
  },
  "summe": {
-  "ohneBoden": 23,
-  "festeBreite": 303,
-  "nichtGelesen": 364,
-  "dateien": 66
+  "ohneBoden": 22,
+  "festeBreite": 311,
+  "nichtGelesen": 375,
+  "dateien": 69
  },
  "proDatei": {
   "src/legacy/App.jsx": 48,
@@ -32,7 +32,8 @@
   "src/modules/einsatzsteuerung/components/AdressenErfassen.jsx": 1,
   "src/modules/einsatzsteuerung/components/BaustelleEigentum.jsx": 1,
   "src/modules/einsatzsteuerung/components/DistanzKorrektur.jsx": 2,
-  "src/modules/einsatzsteuerung/components/SchichtDetail.jsx": 18,
+  "src/modules/einsatzsteuerung/components/KastenAuftrag.jsx": 1,
+  "src/modules/einsatzsteuerung/components/SchichtDetail.jsx": 16,
   "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx": 6,
   "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx": 4,
   "src/modules/fahrgemeinschaft/components/FgProbleme.jsx": 2,
@@ -47,6 +48,7 @@
   "src/modules/kraftstoff/components/TransaktionsChat.jsx": 1,
   "src/modules/ln/components/LnDossier.jsx": 1,
   "src/modules/ln/components/LnManagementView.jsx": 8,
+  "src/modules/ln/components/LnPostfach.jsx": 1,
   "src/modules/ln/components/LnPruefPanel.jsx": 1,
   "src/modules/ln/components/LnwBearbeiten.jsx": 2,
   "src/modules/ln/components/LnwTab.jsx": 1,
@@ -65,6 +67,7 @@
   "src/modules/notation/components/MaStellungnahme.jsx": 1,
   "src/modules/notation/components/StellungnahmeBereich.jsx": 10,
   "src/modules/notifications/components/NotificationCenter.jsx": 4,
+  "src/modules/projekte/components/MachbarkeitPanel.jsx": 7,
   "src/modules/projekte/components/ProjekteBereich.jsx": 5,
   "src/modules/statistik/components/StatistikBereich.jsx": 5,
   "src/modules/statistik/components/Wirtschaft.jsx": 2,
@@ -84,7 +87,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 3019,
+   "zeile": 3039,
    "reihe": "seg",
    "spalte": "inp",
    "breite": "150px",
@@ -93,7 +96,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 3022,
+   "zeile": 3042,
    "reihe": "seg",
    "spalte": "inp",
    "breite": "150px",
@@ -102,7 +105,7 @@
   {
    "art": "ohne_boden",
    "datei": "src/legacy/App.jsx",
-   "zeile": 8326,
+   "zeile": 8395,
    "reihe": "k2-rech",
    "spalte": "k2-in",
    "knoepfe": 1,
@@ -111,7 +114,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 11221,
+   "zeile": 11321,
    "reihe": "ed",
    "spalte": "inp",
    "breite": "150px",
@@ -120,7 +123,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 11224,
+   "zeile": 11324,
    "reihe": "ed",
    "spalte": "inp",
    "breite": "150px",
@@ -129,7 +132,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 11297,
+   "zeile": 11397,
    "reihe": "lohn-form",
    "spalte": "inp",
    "breite": "150px",
@@ -138,7 +141,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 11302,
+   "zeile": 11402,
    "reihe": "lohn-form",
    "spalte": "inp",
    "breite": "150px",
@@ -147,7 +150,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 11493,
+   "zeile": 11593,
    "reihe": "kf-lt-akt",
    "spalte": "inp",
    "breite": "150px",
@@ -156,7 +159,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 12686,
+   "zeile": 12786,
    "reihe": "fin-form",
    "spalte": "inp",
    "breite": "150px",
@@ -165,7 +168,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 12712,
+   "zeile": 12812,
    "reihe": "fin-form",
    "spalte": "inp",
    "breite": "150px",
@@ -174,7 +177,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 13114,
+   "zeile": 13214,
    "reihe": "plan-toolbar",
    "spalte": "inp",
    "breite": "150px",
@@ -183,7 +186,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 13115,
+   "zeile": 13215,
    "reihe": "plan-toolbar",
    "spalte": "inp",
    "breite": "150px",
@@ -192,7 +195,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 13116,
+   "zeile": 13216,
    "reihe": "plan-toolbar",
    "spalte": "inp",
    "breite": "150px",
@@ -201,7 +204,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 13156,
+   "zeile": 13256,
    "reihe": "plan-toolbar",
    "spalte": "inp",
    "breite": "150px",
@@ -210,7 +213,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 13214,
+   "zeile": 13315,
    "reihe": "kf-lt-akt",
    "spalte": "inp",
    "breite": "150px",
@@ -219,7 +222,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 13216,
+   "zeile": 13317,
    "reihe": "kf-lt-akt",
    "spalte": "inp",
    "breite": "150px",
@@ -228,7 +231,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 13440,
+   "zeile": 13541,
    "reihe": "fin-form",
    "spalte": "inp",
    "breite": "150px",
@@ -237,7 +240,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 14047,
+   "zeile": 14148,
    "reihe": "plan-toolbar",
    "spalte": "inp",
    "breite": "150px",
@@ -246,7 +249,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 14218,
+   "zeile": 14319,
    "reihe": "drow",
    "spalte": "w150",
    "breite": "150px",
@@ -255,7 +258,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 14226,
+   "zeile": 14327,
    "reihe": "plan-toolbar",
    "spalte": "inp",
    "breite": "150px",
@@ -264,7 +267,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 14357,
+   "zeile": 14458,
    "reihe": "bst-r",
    "spalte": "inp",
    "breite": "150px",
@@ -273,7 +276,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 14359,
+   "zeile": 14460,
    "reihe": "bst-r",
    "spalte": "inp",
    "breite": "150px",
@@ -282,7 +285,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 14360,
+   "zeile": 14461,
    "reihe": "bst-r",
    "spalte": "inp",
    "breite": "150px",
@@ -291,7 +294,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 14361,
+   "zeile": 14462,
    "reihe": "bst-r",
    "spalte": "inp",
    "breite": "150px",
@@ -300,7 +303,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 14632,
+   "zeile": 14733,
    "reihe": "plan-toolbar",
    "spalte": "inp",
    "breite": "150px",
@@ -309,7 +312,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 14634,
+   "zeile": 14735,
    "reihe": "plan-toolbar",
    "spalte": "inp",
    "breite": "150px",
@@ -318,7 +321,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 14806,
+   "zeile": 14907,
    "reihe": "bst-r",
    "spalte": "inp",
    "breite": "150px",
@@ -327,7 +330,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 14943,
+   "zeile": 15044,
    "reihe": "fin-form",
    "spalte": "inp",
    "breite": "150px",
@@ -336,7 +339,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 14944,
+   "zeile": 15045,
    "reihe": "fin-form",
    "spalte": "inp",
    "breite": "150px",
@@ -345,7 +348,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 14946,
+   "zeile": 15047,
    "reihe": "fin-form",
    "spalte": "inp",
    "breite": "150px",
@@ -354,7 +357,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 14947,
+   "zeile": 15048,
    "reihe": "fin-form",
    "spalte": "inp",
    "breite": "150px",
@@ -363,7 +366,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 14964,
+   "zeile": 15065,
    "reihe": "fin-form",
    "spalte": "inp",
    "breite": "150px",
@@ -372,7 +375,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 14966,
+   "zeile": 15067,
    "reihe": "fin-form",
    "spalte": "inp",
    "breite": "150px",
@@ -381,7 +384,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 14967,
+   "zeile": 15068,
    "reihe": "fin-form",
    "spalte": "inp",
    "breite": "150px",
@@ -390,7 +393,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 14969,
+   "zeile": 15070,
    "reihe": "fin-form",
    "spalte": "inp",
    "breite": "150px",
@@ -399,7 +402,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 14971,
+   "zeile": 15072,
    "reihe": "fin-form",
    "spalte": "inp",
    "breite": "150px",
@@ -408,7 +411,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 14973,
+   "zeile": 15074,
    "reihe": "fin-form",
    "spalte": "inp",
    "breite": "150px",
@@ -417,7 +420,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 14977,
+   "zeile": 15078,
    "reihe": "drow",
    "spalte": "w150",
    "breite": "150px",
@@ -426,7 +429,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 15007,
+   "zeile": 15109,
    "reihe": "fin-form",
    "spalte": "inp",
    "breite": "150px",
@@ -435,7 +438,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 15009,
+   "zeile": 15111,
    "reihe": "fin-form",
    "spalte": "inp",
    "breite": "150px",
@@ -444,7 +447,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 15010,
+   "zeile": 15112,
    "reihe": "fin-form",
    "spalte": "inp",
    "breite": "150px",
@@ -453,7 +456,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 16156,
+   "zeile": 16258,
    "reihe": "pause-row",
    "spalte": "inp",
    "breite": "150px",
@@ -462,7 +465,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 16158,
+   "zeile": 16260,
    "reihe": "pause-row",
    "spalte": "inp",
    "breite": "150px",
@@ -471,7 +474,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 18342,
+   "zeile": 18454,
    "reihe": "ed",
    "spalte": "inp",
    "breite": "150px",
@@ -480,7 +483,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 18569,
+   "zeile": 18682,
    "reihe": "drow",
    "spalte": "w150",
    "breite": "150px",
@@ -489,7 +492,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 18653,
+   "zeile": 18766,
    "reihe": "fin-form",
    "spalte": "inp",
    "breite": "150px",
@@ -498,7 +501,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 18654,
+   "zeile": 18767,
    "reihe": "fin-form",
    "spalte": "inp",
    "breite": "150px",
@@ -507,7 +510,7 @@
   {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
-   "zeile": 18669,
+   "zeile": 18782,
    "reihe": "drow",
    "spalte": "w150",
    "breite": "150px",
@@ -669,7 +672,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
-   "zeile": 421,
+   "zeile": 422,
    "reihe": "kf-lt-akt",
    "spalte": "inp",
    "breite": "150px",
@@ -678,7 +681,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
-   "zeile": 428,
+   "zeile": 429,
    "reihe": "kf-lt-akt",
    "spalte": "inp",
    "breite": "150px",
@@ -687,7 +690,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
-   "zeile": 439,
+   "zeile": 440,
    "reihe": "kf-lt-akt",
    "spalte": "inp",
    "breite": "150px",
@@ -696,7 +699,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
-   "zeile": 443,
+   "zeile": 444,
    "reihe": "kf-lt-akt",
    "spalte": "inp",
    "breite": "150px",
@@ -705,7 +708,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
-   "zeile": 475,
+   "zeile": 476,
    "reihe": "drow",
    "spalte": "inp",
    "breite": "150px",
@@ -714,7 +717,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
-   "zeile": 503,
+   "zeile": 504,
    "reihe": "kf-lt-akt",
    "spalte": "inp",
    "breite": "150px",
@@ -723,7 +726,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
-   "zeile": 507,
+   "zeile": 508,
    "reihe": "kf-lt-akt",
    "spalte": "inp",
    "breite": "150px",
@@ -732,7 +735,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
-   "zeile": 523,
+   "zeile": 524,
    "reihe": "kf-lt-akt",
    "spalte": "inp",
    "breite": "150px",
@@ -741,7 +744,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
-   "zeile": 1043,
+   "zeile": 1047,
    "reihe": "plan-toolbar",
    "spalte": "inp",
    "breite": "150px",
@@ -750,7 +753,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
-   "zeile": 1048,
+   "zeile": 1052,
    "reihe": "plan-toolbar",
    "spalte": "inp",
    "breite": "150px",
@@ -759,7 +762,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
-   "zeile": 1198,
+   "zeile": 1201,
    "reihe": "drow",
    "spalte": "w150",
    "breite": "150px",
@@ -768,7 +771,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
-   "zeile": 1216,
+   "zeile": 1219,
    "reihe": "drow",
    "spalte": "w150",
    "breite": "150px",
@@ -777,7 +780,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
-   "zeile": 1242,
+   "zeile": 1245,
    "reihe": "drow",
    "spalte": "w150",
    "breite": "150px",
@@ -786,7 +789,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
-   "zeile": 1321,
+   "zeile": 1324,
    "reihe": "drow",
    "spalte": "inp",
    "breite": "150px",
@@ -795,7 +798,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
-   "zeile": 1383,
+   "zeile": 1386,
    "reihe": "drow",
    "spalte": "w150",
    "breite": "150px",
@@ -804,7 +807,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
-   "zeile": 1399,
+   "zeile": 1402,
    "reihe": "drow",
    "spalte": "w150",
    "breite": "150px",
@@ -813,7 +816,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
-   "zeile": 1432,
+   "zeile": 1435,
    "reihe": "drow",
    "spalte": "w150",
    "breite": "150px",
@@ -822,7 +825,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
-   "zeile": 1442,
+   "zeile": 1445,
    "reihe": "drow",
    "spalte": "w150",
    "breite": "150px",
@@ -831,7 +834,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/dateien/components/BaustellenPostfach.jsx",
-   "zeile": 1455,
+   "zeile": 1458,
    "reihe": "drow",
    "spalte": "modal-h",
    "breite": "220px",
@@ -840,7 +843,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-   "zeile": 269,
+   "zeile": 273,
    "reihe": "kf-lt-akt",
    "spalte": "inp",
    "breite": "150px",
@@ -849,7 +852,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-   "zeile": 273,
+   "zeile": 277,
    "reihe": "kf-lt-akt",
    "spalte": "inp",
    "breite": "150px",
@@ -858,7 +861,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/datencenter/components/DatencenterView.jsx",
-   "zeile": 288,
+   "zeile": 292,
    "reihe": "drow",
    "spalte": "w150",
    "breite": "150px",
@@ -975,7 +978,7 @@
   {
    "art": "ohne_boden",
    "datei": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
-   "zeile": 386,
+   "zeile": 390,
    "reihe": "drow",
    "spalte": "sec-t",
    "knoepfe": 1,
@@ -984,7 +987,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
-   "zeile": 395,
+   "zeile": 399,
    "reihe": "rowbtns",
    "spalte": "inp",
    "breite": "150px",
@@ -993,7 +996,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
-   "zeile": 425,
+   "zeile": 429,
    "reihe": "rowbtns",
    "spalte": "inp",
    "breite": "150px",
@@ -1002,7 +1005,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
-   "zeile": 557,
+   "zeile": 561,
    "reihe": "kf-lt-akt",
    "spalte": "inp",
    "breite": "150px",
@@ -1047,7 +1050,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/einsatzsteuerung/components/BaustelleEigentum.jsx",
-   "zeile": 87,
+   "zeile": 103,
    "reihe": "bei-zeile",
    "spalte": "inp",
    "breite": "150px",
@@ -1072,9 +1075,18 @@
    "text": "<input className=\"inp dist-korr-g\" placeholder={tt(\"Grund (Pflicht)\")}"
   },
   {
+   "art": "feste_breite",
+   "datei": "src/modules/einsatzsteuerung/components/KastenAuftrag.jsx",
+   "zeile": 139,
+   "reihe": "bei-zeile",
+   "spalte": "inp",
+   "breite": "150px",
+   "text": ": <GeduldigesFeld className=\"inp\" aria-label={tt(KOPF_LABEL[f])} placeholder={tt(\"zu ergän"
+  },
+  {
    "art": "ohne_boden",
    "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-   "zeile": 312,
+   "zeile": 320,
    "reihe": "sd-zeile",
    "spalte": "sd-wert",
    "knoepfe": 1,
@@ -1083,7 +1095,7 @@
   {
    "art": "ohne_boden",
    "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-   "zeile": 329,
+   "zeile": 337,
    "reihe": "sd-neu",
    "spalte": "inp",
    "knoepfe": 2,
@@ -1092,7 +1104,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-   "zeile": 329,
+   "zeile": 337,
    "reihe": "sd-neu",
    "spalte": "inp",
    "breite": "150px",
@@ -1101,7 +1113,7 @@
   {
    "art": "ohne_boden",
    "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-   "zeile": 333,
+   "zeile": 341,
    "reihe": "sd-neu",
    "spalte": "inp",
    "knoepfe": 2,
@@ -1110,7 +1122,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-   "zeile": 333,
+   "zeile": 341,
    "reihe": "sd-neu",
    "spalte": "inp",
    "breite": "150px",
@@ -1119,7 +1131,7 @@
   {
    "art": "ohne_boden",
    "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-   "zeile": 335,
+   "zeile": 343,
    "reihe": "sd-neu",
    "spalte": "inp",
    "knoepfe": 1,
@@ -1128,7 +1140,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-   "zeile": 335,
+   "zeile": 343,
    "reihe": "sd-neu",
    "spalte": "inp",
    "breite": "150px",
@@ -1137,7 +1149,7 @@
   {
    "art": "ohne_boden",
    "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-   "zeile": 420,
+   "zeile": 428,
    "reihe": "sd-neu",
    "spalte": "inp",
    "knoepfe": 3,
@@ -1146,7 +1158,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-   "zeile": 420,
+   "zeile": 428,
    "reihe": "sd-neu",
    "spalte": "inp",
    "breite": "150px",
@@ -1155,7 +1167,7 @@
   {
    "art": "ohne_boden",
    "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-   "zeile": 423,
+   "zeile": 431,
    "reihe": "sd-neu",
    "spalte": "inp",
    "knoepfe": 2,
@@ -1164,7 +1176,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-   "zeile": 423,
+   "zeile": 431,
    "reihe": "sd-neu",
    "spalte": "inp",
    "breite": "150px",
@@ -1173,25 +1185,7 @@
   {
    "art": "ohne_boden",
    "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-   "zeile": 479,
-   "reihe": "sd-zeile",
-   "spalte": "sd-wert",
-   "knoepfe": 1,
-   "text": "? <span className=\"sd-wert\">{(eigentum && eigentum.firma) || tt(\"noch einzutragen\")}</span"
-  },
-  {
-   "art": "feste_breite",
-   "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-   "zeile": 480,
-   "reihe": "sd-zeile",
-   "spalte": "inp",
-   "breite": "150px",
-   "text": ": <input className=\"inp\" aria-label={tt(\"Firma\")} value={(eigentum && eigentum.firma) || \""
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-   "zeile": 492,
+   "zeile": 509,
    "reihe": "sd-zeile",
    "spalte": "sd-wert",
    "knoepfe": 1,
@@ -1200,7 +1194,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-   "zeile": 534,
+   "zeile": 551,
    "reihe": "sd-zeile",
    "spalte": "inp",
    "breite": "150px",
@@ -1209,7 +1203,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-   "zeile": 549,
+   "zeile": 566,
    "reihe": "sd-zeile",
    "spalte": "inp",
    "breite": "150px",
@@ -1218,7 +1212,7 @@
   {
    "art": "ohne_boden",
    "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-   "zeile": 604,
+   "zeile": 622,
    "reihe": "sd-neu",
    "spalte": "inp",
    "knoepfe": 1,
@@ -1227,7 +1221,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-   "zeile": 604,
+   "zeile": 622,
    "reihe": "sd-neu",
    "spalte": "inp",
    "breite": "150px",
@@ -1470,7 +1464,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-   "zeile": 122,
+   "zeile": 123,
    "reihe": "fp-einst",
    "spalte": "inp",
    "breite": "150px",
@@ -1479,7 +1473,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-   "zeile": 125,
+   "zeile": 126,
    "reihe": "fp-einst",
    "spalte": "inp",
    "breite": "150px",
@@ -1488,7 +1482,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-   "zeile": 279,
+   "zeile": 280,
    "reihe": "kf-item-h",
    "spalte": "inp",
    "breite": "150px",
@@ -1497,7 +1491,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-   "zeile": 282,
+   "zeile": 283,
    "reihe": "kf-item-h",
    "spalte": "inp",
    "breite": "150px",
@@ -1506,7 +1500,7 @@
   {
    "art": "ohne_boden",
    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-   "zeile": 453,
+   "zeile": 454,
    "reihe": "drow",
    "spalte": "sec-t",
    "knoepfe": 1,
@@ -1515,7 +1509,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-   "zeile": 547,
+   "zeile": 548,
    "reihe": "drow",
    "spalte": "w150",
    "breite": "150px",
@@ -1524,7 +1518,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-   "zeile": 551,
+   "zeile": 552,
    "reihe": "drow",
    "spalte": "w150",
    "breite": "150px",
@@ -1533,7 +1527,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-   "zeile": 605,
+   "zeile": 606,
    "reihe": "drow",
    "spalte": "inp",
    "breite": "150px",
@@ -1542,7 +1536,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-   "zeile": 608,
+   "zeile": 609,
    "reihe": "drow",
    "spalte": "inp",
    "breite": "150px",
@@ -1551,7 +1545,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-   "zeile": 817,
+   "zeile": 818,
    "reihe": "fp-periode-form",
    "spalte": "inp",
    "breite": "150px",
@@ -1560,7 +1554,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-   "zeile": 894,
+   "zeile": 895,
    "reihe": "kf-lt-akt",
    "spalte": "inp",
    "breite": "150px",
@@ -1569,7 +1563,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-   "zeile": 1044,
+   "zeile": 1045,
    "reihe": "kf-lt-akt",
    "spalte": "inp",
    "breite": "150px",
@@ -1578,7 +1572,7 @@
   {
    "art": "ohne_boden",
    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-   "zeile": 1192,
+   "zeile": 1193,
    "reihe": "kf-item-h",
    "spalte": "no-print",
    "knoepfe": 1,
@@ -1587,7 +1581,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-   "zeile": 1316,
+   "zeile": 1317,
    "reihe": "kf-item-h",
    "spalte": "inp",
    "breite": "150px",
@@ -1596,7 +1590,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-   "zeile": 1702,
+   "zeile": 1703,
    "reihe": "kf-lt-akt",
    "spalte": "inp",
    "breite": "150px",
@@ -1605,7 +1599,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-   "zeile": 1951,
+   "zeile": 1952,
    "reihe": "kf-lt-betraege",
    "spalte": "inp",
    "breite": "150px",
@@ -1812,7 +1806,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/ln/components/LnManagementView.jsx",
-   "zeile": 1288,
+   "zeile": 1287,
    "reihe": "drow",
    "spalte": "w150",
    "breite": "150px",
@@ -1821,7 +1815,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/ln/components/LnManagementView.jsx",
-   "zeile": 1305,
+   "zeile": 1304,
    "reihe": "drow",
    "spalte": "w150",
    "breite": "150px",
@@ -1830,7 +1824,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/ln/components/LnManagementView.jsx",
-   "zeile": 1321,
+   "zeile": 1320,
    "reihe": "drow",
    "spalte": "w150",
    "breite": "150px",
@@ -1839,7 +1833,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/ln/components/LnManagementView.jsx",
-   "zeile": 1481,
+   "zeile": 1480,
    "reihe": "rowbtns",
    "spalte": "inp",
    "breite": "150px",
@@ -1848,11 +1842,20 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/ln/components/LnManagementView.jsx",
-   "zeile": 1593,
+   "zeile": 1592,
    "reihe": "drow",
    "spalte": "w150",
    "breite": "150px",
    "text": "<span className=\"b w150\">⛽ {b.maName}</span>"
+  },
+  {
+   "art": "feste_breite",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "zeile": 1114,
+   "reihe": "lnp-pruefen",
+   "spalte": "inp",
+   "breite": "150px",
+   "text": "<textarea className=\"inp\" rows={5} data-anker=\"ln-postfach.anfrage-text\""
   },
   {
    "art": "ohne_boden",
@@ -1884,7 +1887,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/ln/components/LnwTab.jsx",
-   "zeile": 243,
+   "zeile": 280,
    "reihe": "lnw-wahl",
    "spalte": "inp",
    "breite": "150px",
@@ -1974,7 +1977,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/lohn/components/BueroTab.jsx",
-   "zeile": 486,
+   "zeile": 488,
    "reihe": "uk-kopf",
    "spalte": "inp",
    "breite": "150px",
@@ -1983,7 +1986,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/lohn/components/BueroTab.jsx",
-   "zeile": 491,
+   "zeile": 493,
    "reihe": "uk-kopf",
    "spalte": "inp",
    "breite": "150px",
@@ -1992,7 +1995,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/lohn/components/BueroTab.jsx",
-   "zeile": 496,
+   "zeile": 498,
    "reihe": "uk-kopf",
    "spalte": "inp",
    "breite": "150px",
@@ -2001,7 +2004,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/lohn/components/BueroTab.jsx",
-   "zeile": 563,
+   "zeile": 565,
    "reihe": "uk-kopf",
    "spalte": "inp",
    "breite": "150px",
@@ -2010,7 +2013,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/lohn/components/BueroTab.jsx",
-   "zeile": 569,
+   "zeile": 571,
    "reihe": "uk-kopf",
    "spalte": "inp",
    "breite": "150px",
@@ -2019,7 +2022,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/lohn/components/BueroTab.jsx",
-   "zeile": 571,
+   "zeile": 573,
    "reihe": "uk-kopf",
    "spalte": "inp",
    "breite": "150px",
@@ -2028,7 +2031,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/lohn/components/BueroTab.jsx",
-   "zeile": 574,
+   "zeile": 576,
    "reihe": "uk-kopf",
    "spalte": "inp",
    "breite": "150px",
@@ -2037,7 +2040,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/lohn/components/BueroTab.jsx",
-   "zeile": 633,
+   "zeile": 635,
    "reihe": "rowbtns",
    "spalte": "inp",
    "breite": "150px",
@@ -2046,7 +2049,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/lohn/components/BueroTab.jsx",
-   "zeile": 694,
+   "zeile": 696,
    "reihe": "uk-kopf",
    "spalte": "inp",
    "breite": "150px",
@@ -2055,7 +2058,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/lohn/components/BueroTab.jsx",
-   "zeile": 697,
+   "zeile": 699,
    "reihe": "uk-kopf",
    "spalte": "inp",
    "breite": "150px",
@@ -2064,7 +2067,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/lohn/components/BueroTab.jsx",
-   "zeile": 700,
+   "zeile": 702,
    "reihe": "uk-kopf",
    "spalte": "inp",
    "breite": "150px",
@@ -2073,7 +2076,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/lohn/components/BueroTab.jsx",
-   "zeile": 703,
+   "zeile": 705,
    "reihe": "uk-kopf",
    "spalte": "inp",
    "breite": "150px",
@@ -2082,7 +2085,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/lohn/components/BueroTab.jsx",
-   "zeile": 805,
+   "zeile": 807,
    "reihe": "rowbtns",
    "spalte": "inp",
    "breite": "150px",
@@ -2091,7 +2094,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/lohn/components/KlaerungTab.jsx",
-   "zeile": 176,
+   "zeile": 178,
    "reihe": "kf-lt-akt",
    "spalte": "inp",
    "breite": "150px",
@@ -2100,7 +2103,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/lohn/components/KlaerungTab.jsx",
-   "zeile": 221,
+   "zeile": 223,
    "reihe": "uk-kopf",
    "spalte": "inp",
    "breite": "150px",
@@ -2109,7 +2112,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/lohn/components/KlaerungTab.jsx",
-   "zeile": 226,
+   "zeile": 228,
    "reihe": "uk-kopf",
    "spalte": "inp",
    "breite": "150px",
@@ -2118,7 +2121,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/lohn/components/KlaerungTab.jsx",
-   "zeile": 232,
+   "zeile": 234,
    "reihe": "uk-kopf",
    "spalte": "inp",
    "breite": "150px",
@@ -2127,7 +2130,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/lohn/components/KlaerungTab.jsx",
-   "zeile": 363,
+   "zeile": 365,
    "reihe": "rowbtns",
    "spalte": "inp",
    "breite": "150px",
@@ -2136,7 +2139,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/lohn/components/KlaerungTab.jsx",
-   "zeile": 515,
+   "zeile": 517,
    "reihe": "rowbtns",
    "spalte": "inp",
    "breite": "150px",
@@ -2145,7 +2148,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/lohn/components/KonditionenGueltigAb.jsx",
-   "zeile": 139,
+   "zeile": 175,
    "reihe": "kge-kopf",
    "spalte": "inp",
    "breite": "150px",
@@ -2172,7 +2175,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/lohn/components/LohnBereich.jsx",
-   "zeile": 1441,
+   "zeile": 1476,
    "reihe": "kf-lt-akt",
    "spalte": "inp",
    "breite": "150px",
@@ -2181,7 +2184,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/lohn/components/LohnBereich.jsx",
-   "zeile": 2209,
+   "zeile": 2256,
    "reihe": "plan-toolbar",
    "spalte": "inp",
    "breite": "150px",
@@ -2423,8 +2426,71 @@
   },
   {
    "art": "feste_breite",
+   "datei": "src/modules/projekte/components/MachbarkeitPanel.jsx",
+   "zeile": 135,
+   "reihe": "kf-lt-akt",
+   "spalte": "inp",
+   "breite": "150px",
+   "text": "<select className=\"inp\" value={x.code} onChange={(e) => set({ funktionen: form.funktionen."
+  },
+  {
+   "art": "feste_breite",
+   "datei": "src/modules/projekte/components/MachbarkeitPanel.jsx",
+   "zeile": 139,
+   "reihe": "kf-lt-akt",
+   "spalte": "inp",
+   "breite": "150px",
+   "text": "<input className=\"inp w-kurz\" type=\"number\" min=\"1\" value={x.anzahl} title={tt(\"Anzahl\")}"
+  },
+  {
+   "art": "feste_breite",
+   "datei": "src/modules/projekte/components/MachbarkeitPanel.jsx",
+   "zeile": 146,
+   "reihe": "fakt",
+   "spalte": "inp",
+   "breite": "150px",
+   "text": "<input className=\"inp\" defaultValue={form.material.map((m) => `${m.name}: ${m.menge}`).joi"
+  },
+  {
+   "art": "feste_breite",
+   "datei": "src/modules/projekte/components/MachbarkeitPanel.jsx",
+   "zeile": 152,
+   "reihe": "fakt",
+   "spalte": "inp",
+   "breite": "150px",
+   "text": "<input className=\"inp\" type=\"number\" value={form.fremdPreise[c] ?? \"\"} placeholder={tt(\"Pr"
+  },
+  {
+   "art": "feste_breite",
+   "datei": "src/modules/projekte/components/MachbarkeitPanel.jsx",
+   "zeile": 155,
+   "reihe": "fakt",
+   "spalte": "inp",
+   "breite": "150px",
+   "text": "<input className=\"inp\" type=\"number\" value={form.entfernungKm} onChange={(e) => set({ entf"
+  },
+  {
+   "art": "feste_breite",
+   "datei": "src/modules/projekte/components/MachbarkeitPanel.jsx",
+   "zeile": 413,
+   "reihe": "kf-item-z",
+   "spalte": "inp",
+   "breite": "150px",
+   "text": "<textarea className=\"inp\" rows={2} value={bed[v.id] || \"\"} onChange={(e) => setBed({ ...be"
+  },
+  {
+   "art": "feste_breite",
+   "datei": "src/modules/projekte/components/MachbarkeitPanel.jsx",
+   "zeile": 415,
+   "reihe": "kf-item-z",
+   "spalte": "inp",
+   "breite": "150px",
+   "text": "<input className=\"inp\" value={grund[v.id] || \"\"} onChange={(e) => setGrund({ ...grund, [v."
+  },
+  {
+   "art": "feste_breite",
    "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-   "zeile": 554,
+   "zeile": 559,
    "reihe": "kf-item-h",
    "spalte": "inp",
    "breite": "150px",
@@ -2433,7 +2499,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-   "zeile": 598,
+   "zeile": 603,
    "reihe": "kf-item-h",
    "spalte": "inp",
    "breite": "150px",
@@ -2442,7 +2508,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-   "zeile": 765,
+   "zeile": 783,
    "reihe": "kf-lt-akt",
    "spalte": "inp",
    "breite": "150px",
@@ -2451,7 +2517,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-   "zeile": 958,
+   "zeile": 976,
    "reihe": "kf-item-h",
    "spalte": "inp",
    "breite": "150px",
@@ -2460,7 +2526,7 @@
   {
    "art": "ohne_boden",
    "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-   "zeile": 970,
+   "zeile": 988,
    "reihe": "fakt",
    "spalte": "sec-t",
    "knoepfe": 2,
@@ -2640,7 +2706,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-   "zeile": 958,
+   "zeile": 1015,
    "reihe": "uke-schritte",
    "spalte": "inp",
    "breite": "150px",
@@ -2649,7 +2715,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
-   "zeile": 996,
+   "zeile": 1053,
    "reihe": "uke-wahl",
    "spalte": "inp",
    "breite": "150px",
@@ -2946,7 +3012,7 @@
   {
    "art": "ohne_boden",
    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-   "zeile": 871,
+   "zeile": 917,
    "reihe": "ze-zeit",
    "spalte": "inp",
    "knoepfe": 1,
@@ -2955,7 +3021,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-   "zeile": 871,
+   "zeile": 917,
    "reihe": "ze-zeit",
    "spalte": "inp",
    "breite": "150px",
@@ -2964,7 +3030,7 @@
   {
    "art": "ohne_boden",
    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-   "zeile": 874,
+   "zeile": 920,
    "reihe": "ze-zeit",
    "spalte": "inp",
    "knoepfe": 1,
@@ -2973,7 +3039,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-   "zeile": 874,
+   "zeile": 920,
    "reihe": "ze-zeit",
    "spalte": "inp",
    "breite": "150px",
@@ -2982,7 +3048,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-   "zeile": 908,
+   "zeile": 954,
    "reihe": "ze-zeit",
    "spalte": "inp",
    "breite": "150px",
@@ -2991,7 +3057,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-   "zeile": 915,
+   "zeile": 961,
    "reihe": "ze-zeit",
    "spalte": "inp",
    "breite": "150px",
@@ -3000,7 +3066,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-   "zeile": 938,
+   "zeile": 984,
    "reihe": "ze-zeit",
    "spalte": "inp",
    "breite": "150px",
@@ -3009,7 +3075,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-   "zeile": 946,
+   "zeile": 992,
    "reihe": "ze-zeit",
    "spalte": "inp",
    "breite": "150px",

@@ -7,6 +7,28 @@ export default {
     "Name des Kunden": "Nom du client",
     // 01.10.2026 · B1b (Q-B1 ⑥) — le refus de versionAnlegen quand la fassung a deja sa suite.
     "Auf diese Fassung folgt bereits eine neuere Version: es wird keine zweite angelegt. Bitte in der neueren Version weiterarbeiten.": "Cette version a déjà une version suivante : aucune seconde n'est créée. Merci de poursuivre dans la version la plus récente.",
+    // 01.10.2026 · QM1 : le vocabulaire du livre qualitaet.js et des trois domaines neufs de roles.js (i18n.logik).
+    "QM-Freigaben erteilt": "Validations QM accordées",
+    "Nichtkonformitäten erfasst": "Non-conformités saisies",
+    "Korrektur gemeldet, Wirksamkeit offen": "Correction déclarée, efficacité en attente",
+    "Maßnahme geprüft und nicht wirksam": "Mesure vérifiée et non efficace",
+    "Noch fehlende Schritte": "Étapes encore manquantes",
+    "Bewertung fehlt": "Évaluation manquante",
+    "Sofortmaßnahme fehlt": "Mesure immédiate manquante",
+    "Ursachenanalyse fehlt": "Analyse des causes manquante",
+    "Ursachenanalyse unvollständig": "Analyse des causes incomplète",
+    "Maßnahme fehlt": "Mesure manquante",
+    "Korrektur nicht gemeldet": "Correction non déclarée",
+    "Wirksamkeit nicht geprüft": "Efficacité non vérifiée",
+    "Leistungsnachweis archivieren": "Archiver le justificatif de prestation",
+    "Nichtkonformität melden": "Signaler une non-conformité",
+    "Nichtkonformitäten bewerten & Maßnahmen (QM-Register)": "Évaluer les non-conformités & mesures (registre QM)",
+    "Nichtkonformität abschließen": "Clôturer une non-conformité",
+    // 01.10.2026 · audit de rendu : l'article et le projet pas lus se disent (MaterialVerbrauchsart, MachbarkeitPanel).
+    "Artikel nicht gelesen: Verbrauchsart unbekannt": "Article non lu : type de consommation inconnu",
+    "Projekt nicht gelesen: die Machbarkeit lässt sich nicht prüfen": "Projet non lu : la faisabilité ne peut pas être vérifiée",
+    // 01.10.2026 · audit S38 : le motif du bouton « Variante speichern » (MachbarkeitPanel).
+    "Erst eine Variante wählen": "Choisissez d'abord une variante",
     // 01.10.2026 · QM1 — le quinzième profil et les segments de sa fiche.
     "Qualitätsmanagement": "Management de la qualité",
     "Audit-Probe & Nachweis-Paket": "Examen d'audit & paquet de preuves",
@@ -10654,6 +10676,28 @@ export default {
     "Name des Kunden": "Customer name",
     // 01.10.2026 · B1b (Q-B1 ⑥) — le refus de versionAnlegen quand la fassung a deja sa suite.
     "Auf diese Fassung folgt bereits eine neuere Version: es wird keine zweite angelegt. Bitte in der neueren Version weiterarbeiten.": "This version already has a newer version: no second one is created. Please continue working in the newer version.",
+    // 01.10.2026 · QM1 : le vocabulaire du livre qualitaet.js et des trois domaines neufs de roles.js (i18n.logik).
+    "QM-Freigaben erteilt": "QM approvals granted",
+    "Nichtkonformitäten erfasst": "Non-conformities recorded",
+    "Korrektur gemeldet, Wirksamkeit offen": "Correction reported, effectiveness open",
+    "Maßnahme geprüft und nicht wirksam": "Action checked and not effective",
+    "Noch fehlende Schritte": "Steps still missing",
+    "Bewertung fehlt": "Assessment missing",
+    "Sofortmaßnahme fehlt": "Immediate action missing",
+    "Ursachenanalyse fehlt": "Root cause analysis missing",
+    "Ursachenanalyse unvollständig": "Root cause analysis incomplete",
+    "Maßnahme fehlt": "Action missing",
+    "Korrektur nicht gemeldet": "Correction not reported",
+    "Wirksamkeit nicht geprüft": "Effectiveness not checked",
+    "Leistungsnachweis archivieren": "Archive the proof of service",
+    "Nichtkonformität melden": "Report a non-conformity",
+    "Nichtkonformitäten bewerten & Maßnahmen (QM-Register)": "Assess non-conformities & actions (QM register)",
+    "Nichtkonformität abschließen": "Close a non-conformity",
+    // 01.10.2026 · audit de rendu : l'article et le projet pas lus se disent (MaterialVerbrauchsart, MachbarkeitPanel).
+    "Artikel nicht gelesen: Verbrauchsart unbekannt": "Item not read: consumption type unknown",
+    "Projekt nicht gelesen: die Machbarkeit lässt sich nicht prüfen": "Project not read: feasibility cannot be checked",
+    // 01.10.2026 · audit S38 : le motif du bouton « Variante speichern » (MachbarkeitPanel).
+    "Erst eine Variante wählen": "Choose a variant first",
     // 01.10.2026 · QM1 — le quinzième profil et les segments de sa fiche.
     "Qualitätsmanagement": "Quality management",
     "Audit-Probe & Nachweis-Paket": "Audit sample & evidence package",
@@ -21280,6 +21324,28 @@ export default {
     "Name des Kunden": "Müşterinin adı",
     // 01.10.2026 · B1b (Q-B1 ⑥) — le refus de versionAnlegen quand la fassung a deja sa suite.
     "Auf diese Fassung folgt bereits eine neuere Version: es wird keine zweite angelegt. Bitte in der neueren Version weiterarbeiten.": "Bu sürümün zaten daha yeni bir sürümü var: ikinci bir sürüm oluşturulmaz. Lütfen daha yeni sürümde çalışmaya devam edin.",
+    // 01.10.2026 · QM1 : le vocabulaire du livre qualitaet.js et des trois domaines neufs de roles.js (i18n.logik).
+    "QM-Freigaben erteilt": "Verilen KY onayları",
+    "Nichtkonformitäten erfasst": "Kaydedilen uygunsuzluklar",
+    "Korrektur gemeldet, Wirksamkeit offen": "Düzeltme bildirildi, etkinlik açık",
+    "Maßnahme geprüft und nicht wirksam": "Önlem kontrol edildi ve etkili değil",
+    "Noch fehlende Schritte": "Hâlâ eksik adımlar",
+    "Bewertung fehlt": "Değerlendirme eksik",
+    "Sofortmaßnahme fehlt": "Acil önlem eksik",
+    "Ursachenanalyse fehlt": "Kök neden analizi eksik",
+    "Ursachenanalyse unvollständig": "Kök neden analizi eksik kaldı",
+    "Maßnahme fehlt": "Önlem eksik",
+    "Korrektur nicht gemeldet": "Düzeltme bildirilmedi",
+    "Wirksamkeit nicht geprüft": "Etkinlik kontrol edilmedi",
+    "Leistungsnachweis archivieren": "Hizmet belgesini arşivle",
+    "Nichtkonformität melden": "Uygunsuzluk bildir",
+    "Nichtkonformitäten bewerten & Maßnahmen (QM-Register)": "Uygunsuzlukları değerlendir & önlemler (KY kaydı)",
+    "Nichtkonformität abschließen": "Uygunsuzluğu kapat",
+    // 01.10.2026 · audit de rendu : l'article et le projet pas lus se disent (MaterialVerbrauchsart, MachbarkeitPanel).
+    "Artikel nicht gelesen: Verbrauchsart unbekannt": "Malzeme okunmadı: tüketim türü bilinmiyor",
+    "Projekt nicht gelesen: die Machbarkeit lässt sich nicht prüfen": "Proje okunmadı: uygulanabilirlik kontrol edilemiyor",
+    // 01.10.2026 · audit S38 : le motif du bouton « Variante speichern » (MachbarkeitPanel).
+    "Erst eine Variante wählen": "Önce bir varyant seçin",
     // 01.10.2026 · QM1 — le quinzième profil et les segments de sa fiche.
     "Qualitätsmanagement": "Kalite yönetimi",
     "Audit-Probe & Nachweis-Paket": "Denetim örneklemesi & kanıt paketi",
@@ -31002,7 +31068,7 @@ export default {
     "Entscheidung zurücknehmen": "Kararı geri al",
     "Entscheidung zurückgenommen": "Karar geri alındı",
     "Begründung": "Gerekçe",
-    "Schuldfrage(n) zu entscheiden": "karara baglanacak kusur",
+    "Schuldfrage(n) zu entscheiden": "karara bağlanacak kusur",
     "kein Mitarbeiter genannt": "hiçbir çalışan belirtilmedi",
     "Einen Vorfall festhalten und die betroffenen Mitarbeiter nennen. Genannt zu sein senkt KEINE Note: die Schuldfrage wird für jeden einzeln von Hand entschieden — und eine Entscheidung lässt sich zurücknehmen.": "Bir olayı kaydedin ve ilgili çalışanları belirtin. Adının geçmesi HİÇBİR puanı düşürmez: kusur her biri için elle karara bağlanır — ve karar geri alınabilir.",
     "Mitarbeiter auswählen …": "Çalışan seçin …",
@@ -31907,6 +31973,28 @@ export default {
     "Name des Kunden": "Nazwa klienta",
     // 01.10.2026 · B1b (Q-B1 ⑥) — le refus de versionAnlegen quand la fassung a deja sa suite.
     "Auf diese Fassung folgt bereits eine neuere Version: es wird keine zweite angelegt. Bitte in der neueren Version weiterarbeiten.": "Ta wersja ma już nowszą wersję: druga nie zostanie utworzona. Prosimy kontynuować pracę w nowszej wersji.",
+    // 01.10.2026 · QM1 : le vocabulaire du livre qualitaet.js et des trois domaines neufs de roles.js (i18n.logik).
+    "QM-Freigaben erteilt": "Udzielone zatwierdzenia QM",
+    "Nichtkonformitäten erfasst": "Zapisane niezgodności",
+    "Korrektur gemeldet, Wirksamkeit offen": "Zgłoszono korektę, skuteczność otwarta",
+    "Maßnahme geprüft und nicht wirksam": "Działanie sprawdzone i nieskuteczne",
+    "Noch fehlende Schritte": "Wciąż brakujące kroki",
+    "Bewertung fehlt": "Brak oceny",
+    "Sofortmaßnahme fehlt": "Brak działania natychmiastowego",
+    "Ursachenanalyse fehlt": "Brak analizy przyczyn",
+    "Ursachenanalyse unvollständig": "Analiza przyczyn niekompletna",
+    "Maßnahme fehlt": "Brak działania",
+    "Korrektur nicht gemeldet": "Korekta niezgłoszona",
+    "Wirksamkeit nicht geprüft": "Skuteczność niesprawdzona",
+    "Leistungsnachweis archivieren": "Zarchiwizuj potwierdzenie wykonania usługi",
+    "Nichtkonformität melden": "Zgłoś niezgodność",
+    "Nichtkonformitäten bewerten & Maßnahmen (QM-Register)": "Ocena niezgodności i działania (rejestr QM)",
+    "Nichtkonformität abschließen": "Zamknij niezgodność",
+    // 01.10.2026 · audit de rendu : l'article et le projet pas lus se disent (MaterialVerbrauchsart, MachbarkeitPanel).
+    "Artikel nicht gelesen: Verbrauchsart unbekannt": "Artykuł nie został odczytany: rodzaj zużycia nieznany",
+    "Projekt nicht gelesen: die Machbarkeit lässt sich nicht prüfen": "Projekt nie został odczytany: nie można sprawdzić wykonalności",
+    // 01.10.2026 · audit S38 : le motif du bouton « Variante speichern » (MachbarkeitPanel).
+    "Erst eine Variante wählen": "Najpierw wybierz wariant",
     // 01.10.2026 · QM1 — le quinzième profil et les segments de sa fiche.
     "Qualitätsmanagement": "Zarządzanie jakością",
     "Audit-Probe & Nachweis-Paket": "Próba audytowa & pakiet dowodowy",
@@ -42540,6 +42628,28 @@ export default {
     "Name des Kunden": "Numele clientului",
     // 01.10.2026 · B1b (Q-B1 ⑥) — le refus de versionAnlegen quand la fassung a deja sa suite.
     "Auf diese Fassung folgt bereits eine neuere Version: es wird keine zweite angelegt. Bitte in der neueren Version weiterarbeiten.": "Această versiune are deja o versiune mai nouă: nu se creează o a doua. Vă rugăm să continuați în versiunea mai nouă.",
+    // 01.10.2026 · QM1 : le vocabulaire du livre qualitaet.js et des trois domaines neufs de roles.js (i18n.logik).
+    "QM-Freigaben erteilt": "Aprobări QM acordate",
+    "Nichtkonformitäten erfasst": "Neconformități înregistrate",
+    "Korrektur gemeldet, Wirksamkeit offen": "Corecție raportată, eficacitate în așteptare",
+    "Maßnahme geprüft und nicht wirksam": "Măsură verificată și ineficace",
+    "Noch fehlende Schritte": "Pași încă lipsă",
+    "Bewertung fehlt": "Evaluarea lipsește",
+    "Sofortmaßnahme fehlt": "Măsura imediată lipsește",
+    "Ursachenanalyse fehlt": "Analiza cauzelor lipsește",
+    "Ursachenanalyse unvollständig": "Analiza cauzelor este incompletă",
+    "Maßnahme fehlt": "Măsura lipsește",
+    "Korrektur nicht gemeldet": "Corecția nu a fost raportată",
+    "Wirksamkeit nicht geprüft": "Eficacitatea nu a fost verificată",
+    "Leistungsnachweis archivieren": "Arhivează dovada prestației",
+    "Nichtkonformität melden": "Raportează o neconformitate",
+    "Nichtkonformitäten bewerten & Maßnahmen (QM-Register)": "Evaluarea neconformităților și măsuri (registrul QM)",
+    "Nichtkonformität abschließen": "Închide neconformitatea",
+    // 01.10.2026 · audit de rendu : l'article et le projet pas lus se disent (MaterialVerbrauchsart, MachbarkeitPanel).
+    "Artikel nicht gelesen: Verbrauchsart unbekannt": "Articol necitit: tipul de consum este necunoscut",
+    "Projekt nicht gelesen: die Machbarkeit lässt sich nicht prüfen": "Proiect necitit: fezabilitatea nu poate fi verificată",
+    // 01.10.2026 · audit S38 : le motif du bouton « Variante speichern » (MachbarkeitPanel).
+    "Erst eine Variante wählen": "Alegeți mai întâi o variantă",
     // 01.10.2026 · QM1 — le quinzième profil et les segments de sa fiche.
     "Qualitätsmanagement": "Managementul calității",
     "Audit-Probe & Nachweis-Paket": "Eșantion de audit & pachet de dovezi",
