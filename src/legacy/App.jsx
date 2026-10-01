@@ -16495,8 +16495,11 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
             <td><input className="inp cell" data-anker="stammdaten.kombinationen.kuerzel" value={k.kuerzel||""} placeholder="SAS/BE"
               onChange={e=>schreib({...k,kuerzel:e.target.value})}/></td>
             <td data-anker="stammdaten.kombinationen.erste">{wahl("erste")}</td><td data-anker="stammdaten.kombinationen.zweite">{wahl("zweite")}</td>
-            <td className="c"><input type="checkbox" data-anker="stammdaten.kombinationen.aktiv" checked={k.aktiv!==false}
-              onChange={e=>schreib({...k,aktiv:e.target.checked})}/></td>
+            {/* 01.10.2026 · Wortlaut 331 (mesure de la fenetre 4) : la SEULE case de la
+                maison sans etiquette. La cible d une case est son etiquette, que la
+                feuille porte a 44 px ; nue dans sa cellule, celle-ci restait a 24 px. */}
+            <td className="c"><label aria-label={tt("Aktiv")}><input type="checkbox" data-anker="stammdaten.kombinationen.aktiv" checked={k.aktiv!==false}
+              onChange={e=>schreib({...k,aktiv:e.target.checked})}/></label></td>
             <td><DatumFeld className="inp cell" data-anker="stammdaten.kombinationen.gueltigab" value={k.gueltigAb||""}
               onChange={e=>schreib({...k,gueltigAb:e.target.value})}/></td>
             {/* LE VERDICT SE LIT DANS SA PASTILLE, jamais dans la couleur d'un

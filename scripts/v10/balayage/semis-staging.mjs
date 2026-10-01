@@ -29,8 +29,38 @@ const ici = dirname(fileURLToPath(import.meta.url));
 const repo = join(ici, "..", "..", "..");
 const APP_STATE = "public.app_state";
 const MEIN_PRAEFIX = "backup:semis-staging";
-const DUMP = join(repo, "docs", "AUTOPILOT", "VT10F", "WELT-DUMP.json");
+// 01.10.2026 · Wortlaut 326 et 331 — UN MONDE CHOISI. `--welt <fichier>` verse
+// un autre monde que VT10F, par la MÊME fusion et les MÊMES serrures : le
+// monde U310 (docs/AUTOPILOT/SEITENABDECKUNG-310/U310-WELT.json) porte les
+// objets que les recettes d'écran réclament, tous nommés « U310 … », pour
+// qu'on efface ce qui est NOMMÉ et rien d'autre.
+const weltArg = process.argv.indexOf("--welt");
+const DUMP = weltArg > 0 && process.argv[weltArg + 1]
+  ? join(repo, process.argv[weltArg + 1])
+  : join(repo, "docs", "AUTOPILOT", "VT10F", "WELT-DUMP.json");
 const ANWENDEN = process.argv.includes("--anwenden");
+// `--purge` : retire du staging ce que le monde nomme, et RIEN d'autre. Un
+// élément de liste part quand SON PROPRE nom, identifiant ou titre porte la
+// marque du monde ; un objet réel qui citerait un objet semé plus bas n'est
+// pas emporté : on descend dedans au lieu de le retirer.
+const PURGE = process.argv.includes("--purge");
+const MARKE = /U310/;
+const MARKE_ID = /^u310-/;
+const eigenMarke = (e) => {
+  if (typeof e === "string") return MARKE.test(e);
+  if (!e || typeof e !== "object" || Array.isArray(e)) return false;
+  if (typeof e.id === "string" && MARKE_ID.test(e.id)) return true;
+  if (typeof e.name === "string" && MARKE.test(e.name)) return true;
+  // Un Kasten empaqueté (`t`) ou non (`titles`) : ses titres le nomment.
+  for (const k of ["t", "titles"]) if (Array.isArray(e[k]) && e[k].some((x) => typeof x === "string" && MARKE.test(x))) return true;
+  return false;
+};
+let gezaehlt = 0;
+function ohneMarke(v) {
+  if (Array.isArray(v)) return v.filter((e) => { const weg = eigenMarke(e); if (weg) gezaehlt += 1; return !weg; }).map(ohneMarke);
+  if (v && typeof v === "object") { const o = {}; for (const [k, x] of Object.entries(v)) o[k] = ohneMarke(x); return o; }
+  return v;
+}
 const NIE = ["backup:", "file:", "chat:", "demo:", "geo:", "route:", "sw:", "version:"];
 
 function jetonLesen() {
@@ -70,13 +100,21 @@ const main = async () => {
   const photo = JSON.parse(readFileSync(DUMP, "utf8"));
   const dump = photo.dump || {};
   const clefs = Object.keys(dump).filter((k) => !NIE.some((p) => k.startsWith(p)));
-  console.log(`monde VT10F photographié le ${photo.erzeugt}, joué jusqu'au ${photo.bis} · ${clefs.length} clef(s) · staging ${R.staging.slice(0, 4)}… · mode ${ANWENDEN ? "--ANWENDEN" : "plan seul"}`);
+  console.log(`monde ${photo.name || "VT10F"} photographié le ${photo.erzeugt}, joué jusqu'au ${photo.bis} · ${clefs.length} clef(s) · staging ${R.staging.slice(0, 4)}… · mode ${ANWENDEN ? "--ANWENDEN" : "plan seul"}`);
   const rows = await sql(jeton, R.staging, `select key, value, version from ${APP_STATE} where key in (${clefs.map(sqlText).join(", ")})`);
   const da = new Map(rows.map((r) => [r.key, r]));
   const plan = [];
   for (const k of clefs) {
     const neu = parse(dump[k]);
     const alt = da.get(k);
+    if (PURGE) {
+      if (!alt) { plan.push({ k, art: "IDENTIQUE" }); continue; }
+      gezaehlt = 0;
+      const sauber = ohneMarke(parse(alt.value));
+      const n = gezaehlt;
+      plan.push({ k: n ? `${k}  (−${n})` : k, schluessel: k, art: n ? "FUSION" : "IDENTIQUE", wert: sauber, version: alt.version });
+      continue;
+    }
     if (!alt) { plan.push({ k, art: "NEU", wert: neu }); continue; }
     const fusioniert = fusion(parse(alt.value), neu);
     const gleich = JSON.stringify(fusioniert) === JSON.stringify(parse(alt.value));
@@ -90,11 +128,11 @@ const main = async () => {
   for (const p of aFaire) {
     const texte = JSON.stringify(p.wert);
     if (p.art === "NEU") {
-      await schreiben(jeton, R.staging, `insert into ${APP_STATE} (key, value, version, updated_at) values (${sqlText(p.k)}, ${sqlText(texte)}, 1, now()) on conflict (key) do nothing`);
+      await schreiben(jeton, R.staging, `insert into ${APP_STATE} (key, value, version, updated_at) values (${sqlText(p.schluessel || p.k)}, ${sqlText(texte)}, 1, now()) on conflict (key) do nothing`);
     } else {
-      await schreiben(jeton, R.staging, `insert into ${APP_STATE} (key, value) select ${sqlText(`${MEIN_PRAEFIX}:${p.k}:${ts}`)}, value from ${APP_STATE} where key = ${sqlText(p.k)} on conflict (key) do nothing`);
-      const u = await schreiben(jeton, R.staging, `update ${APP_STATE} set value = ${sqlText(texte)}, version = ${Number(p.version) + 1}, updated_at = now() where key = ${sqlText(p.k)} and version = ${Number(p.version)} returning key`);
-      if (!Array.isArray(u) || u.length !== 1) throw new Error(`COLLISION sur ${p.k} — relancer`);
+      await schreiben(jeton, R.staging, `insert into ${APP_STATE} (key, value) select ${sqlText(`${MEIN_PRAEFIX}:${p.schluessel || p.k}:${ts}`)}, value from ${APP_STATE} where key = ${sqlText(p.schluessel || p.k)} on conflict (key) do nothing`);
+      const u = await schreiben(jeton, R.staging, `update ${APP_STATE} set value = ${sqlText(texte)}, version = ${Number(p.version) + 1}, updated_at = now() where key = ${sqlText(p.schluessel || p.k)} and version = ${Number(p.version)} returning key`);
+      if (!Array.isArray(u) || u.length !== 1) throw new Error(`COLLISION sur ${p.schluessel || p.k} — relancer`);
     }
   }
   console.log(`FAIT : ${aFaire.length} clef(s) écrites sur staging — sauvegardes ${MEIN_PRAEFIX}:*:${ts}.`);
