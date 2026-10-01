@@ -14456,6 +14456,41 @@ input[type=month].inp{width:calc(15ch + 44px)}
 }
 /* ---- fin LA PETITE ECRITURE ET LE SELECTEUR ---- */
 
+/* 22 · LES MENUS DE CHAQUE MODULE, EN GRILLE AU LIEU D UN ESCALIER.
+   Wilfrid : « meme les menus de chaque modules..corrige tout les modules,
+   menu, texte ».
+   LA MESURE, a 375 px, avant. Le menu du Material prenait 191 px sur QUATRE
+   rangees, avec des cases de 133 a 349 px : un escalier. Unterkunft, 144 px
+   sur trois rangees, de 173 a 349. Lohn-Monat, de 157 a 189. Chaque menu
+   dessinait une marche differente, et c est cela qui se lit comme du
+   desordre : non pas la hauteur, mais l IRREGULARITE.
+   LA GRILLE. Les cases deviennent egales et la rangee en place autant que la
+   largeur permet. Rien n est raccourci : les mots de la maison restent
+   entiers, c est la grille qui range. La borne de 96 px laisse trois colonnes
+   a 375 px, soit 112 px par case.
+   MESURE, apres : Material 191 px et quatre rangees deviennent 130 px et
+   DEUX ; Unterkunft 144 et trois deviennent 133 et deux ; Lohn-Monat passe de
+   97 a 116, Kosten et Erloese de 97 a 102. Les deux derniers paient quelques
+   pixels, et c est le prix de la regularite. Aucun mot coupe, aucun
+   debordement sur les cinq ecrans mesures.
+   L ONGLET QUI DEFILE RESTE A PART. La classe ln-reiter porte les treize
+   onglets des Leistungsnachweise dans une bande qui defile, posee le 30.09
+   avec sa raison. Elle est nommement exclue : une grille y mettrait treize
+   cases sur cinq rangees, ce que cette bande evitait justement.
+   ET UNE FAUTE DE MA SONDE, corrigee en route. Elle a accuse
+   « Mitarbeiter-Verlauf » d etre un mot ecrase dans 112 px. Un trait d union
+   est une occasion de coupure, et le navigateur s en sert : le mot se coupe
+   proprement en deux. Le plus long morceau se mesure entre espaces ET traits,
+   pas entre espaces seuls. */
+@media screen and (max-width:620px){
+ .seg2:not(.ln-reiter){display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));
+  gap:6px;padding:4px}
+ .seg2:not(.ln-reiter)>button{min-width:0;white-space:normal;
+  padding-left:8px;padding-right:8px;font-size:var(--fs-sm)}
+}
+/* ---- fin LES MENUS DE CHAQUE MODULE ---- */
+
+
 
 
 
