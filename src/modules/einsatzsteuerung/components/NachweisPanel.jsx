@@ -50,7 +50,7 @@ import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 import { vorlageDesKastens } from "../kastenAuftrag.js";
 import KastenAuftrag from "./KastenAuftrag.jsx";
 import {
-  VORLAGE, MATERIAL_MODUS, MATERIAL_STATI,
+  VORLAGE, MATERIAL_MODUS, MATERIAL_STATI, OHNE_STATUS,
   artikelVon, spaltenVorlage,
   nachweisNormalisieren, lnwTagNormalisieren,
   materialEntfernen, materialStatusSetzen,
@@ -155,6 +155,10 @@ export default function NachweisPanel({
   const [fehler, setFehler] = useState("");
   // Wortlaut 262 : la ligne dont les statuts du jour sont dépliés (-1 : aucune).
   const [statusOffen, setStatusOffen] = useState(-1);
+  // 01.10.2026, Wilfrid : « dans le schicht detail nous devons pouvoir ajouter
+  // nous meme les statuts que nous voulons..pas seulement choisir parmis une
+  // liste predefinie ». Le mot en train d etre ecrit, avant d etre pose.
+  const [eigenerStatus, setEigenerStatus] = useState("");
 
   const lesen = nurLesen === true;
   const n = nachweisNormalisieren(nachweis) || {};
@@ -328,11 +332,21 @@ export default function NachweisPanel({
                       <td data-label={tt("Zeitraum")}>{m.von && m.bis ? (m.von === m.bis ? kurzDatum(m.von) : kurzDatum(m.von) + " → " + kurzDatum(m.bis)) : <span className="nw-offen">{tt(ZU_ERGAENZEN)}</span>}
                         {m.modus && !ausPlan ? <span className="nw-mini">{tt(MODUS_LABEL[m.modus])}</span> : null}</td>
                       <td data-label={tt("Heute")}>
-                        {st
-                          ? <span className={"wchip " + (st === "Abbau" ? "amber" : st === "Aufbau" ? "blue" : "slate")}
-                              title={gesetzt ? tt("von der Einsatzleitung gesetzt") : tt("automatisch (aus dem Zeitraum)")}>{st}{gesetzt ? " ✎" : ""}</span>
-                          : <span className="wchip slate" title={tt("Ohne Datum, Zeitraum und Art lässt sich der Status nicht bestimmen")}>
-                            {tt("nicht bestimmbar")}</span>}
+                        {/* 01.10.2026 — TROIS ÉTATS, ET ILS NE SE DISENT PAS PAREIL.
+                            Un statut POSÉ se lit tel quel, avec son crayon. Un statut
+                            VOLONTAIREMENT VIDE est une décision, pas un inconnu : écrire
+                            « nicht bestimmbar » au-dessus serait un mensonge d'écran.
+                            Et l'inconnu reste l'inconnu, quand la date, la période ou
+                            l'art manquent. */}
+                        {gesetzt === OHNE_STATUS
+                          ? <span className="wchip slate" data-anker={"nw-material-ohne" + i}
+                              title={tt("Dieses Material steht mit seiner Menge, aber ohne Statuswort")}>
+                            {tt("ohne Status")} ✎</span>
+                          : st
+                            ? <span className={"wchip " + (st === "Abbau" ? "amber" : st === "Aufbau" ? "blue" : "slate")}
+                                title={gesetzt ? tt("von der Einsatzleitung gesetzt") : tt("automatisch (aus dem Zeitraum)")}>{st}{gesetzt ? " ✎" : ""}</span>
+                            : <span className="wchip slate" title={tt("Ohne Datum, Zeitraum und Art lässt sich der Status nicht bestimmen")}>
+                              {tt("nicht bestimmbar")}</span>}
                         {!lesen && datum && (
                           <button type="button" className="linkbtn nw-status-oeffnen"
                             data-anker={"nw-material-status" + i + "-oeffnen"}
@@ -343,7 +357,14 @@ export default function NachweisPanel({
                         )}
                         {!lesen && datum && statusOffen === i && (
                           <div className="chips nw-status-chips" data-anker={"nw-material-status" + i}>
-                            {MATERIAL_STATI.map((x) => (
+                            {/* Les quatre des manuels D'ABORD, puis ceux que la maison
+                                a déjà écrits sur ce Nachweis : un statut employé une
+                                fois se repropose, sans qu'on ait à le retaper. */}
+                            {[...new Set([
+                              ...MATERIAL_STATI,
+                              ...material.flatMap((m) => Object.values((m && m.statusProTag) || {}))
+                                .filter((x) => x && x !== OHNE_STATUS),
+                            ])].map((x) => (
                               <button key={x} type="button"
                                 className={"chip-pick" + (gesetzt === x ? " on" : "")}
                                 data-anker={"nw-material-status" + i + "-" + x.replace(/\s+/g, "_")}
@@ -351,6 +372,34 @@ export default function NachweisPanel({
                                 title={tt("Status für diesen Tag setzen: er schlägt den aus dem Zeitraum abgeleiteten Status")}
                                 onClick={() => statusSetzen(gesetzt === x ? "" : x)}>{x}</button>
                             ))}
+                            {/* 01.10.2026, Wilfrid : « la ou on ne souhaiterais pas mettre
+                                le statut on laissera vide ». Ce choix-ci n'est PAS le retrait
+                                du statut : retirer rend la main à la déduction des manuels,
+                                et le statut revient. Celui-ci dit que le matériel est là,
+                                avec sa quantité, et sans statut. */}
+                            <button type="button"
+                              className={"chip-pick" + (gesetzt === OHNE_STATUS ? " on" : "")}
+                              data-anker={"nw-material-status" + i + "-ohne"}
+                              aria-pressed={gesetzt === OHNE_STATUS ? "true" : "false"}
+                              title={tt("Dieses Material steht mit seiner Menge, aber ohne Statuswort")}
+                              onClick={() => statusSetzen(gesetzt === OHNE_STATUS ? "" : OHNE_STATUS)}>
+                              {tt("ohne Status")}</button>
+                            {/* Et le statut que personne n'a encore écrit. */}
+                            <input className="inp cell" value={eigenerStatus}
+                              placeholder={tt("Eigener Status")} maxLength={40}
+                              data-anker={"nw-material-status" + i + "-eigen"}
+                              onChange={(e) => setEigenerStatus(e.target.value)}
+                              onKeyDown={(e) => {
+                                if (e.key !== "Enter" || !eigenerStatus.trim()) return;
+                                e.preventDefault();
+                                statusSetzen(eigenerStatus);
+                                setEigenerStatus("");
+                              }} />
+                            <button type="button" className="btn-ghost"
+                              disabled={!eigenerStatus.trim()}
+                              data-anker={"nw-material-status" + i + "-eigen-setzen"}
+                              onClick={() => { statusSetzen(eigenerStatus); setEigenerStatus(""); }}>
+                              {tt("Hinzufügen")}</button>
                             <Erklaerung vorlage={vorlage} feld="status" />
                           </div>
                         )}
