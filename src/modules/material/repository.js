@@ -32,7 +32,7 @@
 import { sGet, sSet, DEMO, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
-import { logEreignis } from "../../lib/verlauf.js";
+import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
 // 04.09.2026, constructeur B (material) — LES TROIS RÈGLES DU 04.09 sur toute
 // porte NEUVE de ce module : le DROIT (darfSchreiben du domaine `material`,
@@ -51,6 +51,14 @@ import {
   bewegungLesen, ereignisSchluessel, verbrauchFehler, stornoGrundFehler,
   VERBRAUCH_OHNE_RECHT, VERBRAUCH_UNBEKANNT,
 } from "./bewegung.js";
+// 01.10.2026 · S4 (Wortlaut 268 §5) — LE JUGE DE « NICHT ERHALTEN » EST PUR,
+// ET IL EST LE MÊME POUR L'ÉCRAN ET POUR LA PORTE. La Sakra-Mappe lit les
+// mêmes fonctions : un second juge recopié dans l'écran diverge au premier
+// correctif.
+import {
+  nichtErhaltenFehler, nichtErhaltenSchluessel, meldungLesen, meldungStand,
+  NICHT_ERHALTEN_STAND, NICHT_ERHALTEN_FEHLER,
+} from "./nichterhalten.js";
 import { notificationsRepository } from "../notifications/repository.js";
 import {
   materialAusgegebenNotif, materialBestandNiedrigNotif,
@@ -96,10 +104,16 @@ const uid = () =>
 // conception, elle part en `offen`. En attendant, `artikelStand` n'est pas
 // touché et le solde par Schicht se lit là où il est exact
 // (`bewegung.js#schichtBilanz`, champ `offen`).
-const LEER = { inventar: [], bewegungen: [], rueckgaben: [], verbrauch: [], vorschlagEntscheidungen: {}, qrEinzelKategorien: {}, audit: [], geloeschteStammdaten: [] };
+// 01.10.2026 · S4 — `nichtErhalten` EST UN CINQUIÈME TIROIR DU MÊME MAGASIN.
+// Il n'entre PAS dans `bewegungen`, et la raison est la même que pour
+// `verbrauch` : `artikelStand` compte tout type hors `MAT_ABGANG` comme une
+// SORTIE. Or rien n'est sorti — c'est précisément le fait signalé. L'y poser
+// gonflerait « draußen » d'un matériel que personne n'a reçu.
+const LEER = { inventar: [], bewegungen: [], rueckgaben: [], verbrauch: [], nichtErhalten: [], vorschlagEntscheidungen: {}, qrEinzelKategorien: {}, audit: [], geloeschteStammdaten: [] };
 const norm = (s) => ({ ...LEER, ...(s || {}),
   inventar: (s && s.inventar) || [], bewegungen: (s && s.bewegungen) || [],
   rueckgaben: (s && s.rueckgaben) || [], verbrauch: (s && s.verbrauch) || [],
+  nichtErhalten: (s && s.nichtErhalten) || [],
   vorschlagEntscheidungen: (s && s.vorschlagEntscheidungen) || {},
   qrEinzelKategorien: (s && s.qrEinzelKategorien) || {}, audit: (s && s.audit) || [] });
 
@@ -355,6 +369,117 @@ const kv = {
       typ: "material_verbrauch_zurueckgenommen", prioritaet: "wichtig",
       titel: "Bestätigter Verbrauch zurückgenommen",
       text: `${alt.name} · ${alt.menge} ${alt.einheit || ""} · ${clean(grund)}`,
+      ziel: { view: "material" } });
+    try { queryClient.invalidateQueries({ queryKey: ["material"] }); } catch { /* hors React */ }
+    return neu;
+  },
+
+  /** ============================================================
+   *  01.10.2026 · S4 (Wortlaut 268 §5, Wortlaut 274 §9) — « NICHT ERHALTEN ».
+   *
+   *  LA PORTE QUE LA SAKRA POUSSE depuis sa Mappe. Elle n'écrit PAS un
+   *  mouvement : rien n'est sorti du Lager, c'est justement le fait. Elle
+   *  inscrit un MANQUE, dans son propre tiroir du même magasin — une seule
+   *  clé (`state:material`), un seul repository, une seule garde.
+   *
+   *  LA GARDE EST CELLE DU MODULE, et elle se tait devant un Mitarbeiter
+   *  (`torwache.js` : « mitarbeiter n'est pas un profil »). C'est voulu : la
+   *  personne sur la voie doit pouvoir dire ce qu'elle n'a pas reçu, comme
+   *  elle dépose déjà son Nachweis et rend son matériel. Un `darfSchreiben`
+   *  écrit ici lui refuserait son propre signalement.
+   *
+   *  DEUX CLICS, UNE SEULE TÂCHE (D1 du Gate Sweep). L'état est RELU juste
+   *  avant l'écriture, et un signalement de même clé encore ouvert est RENDU
+   *  tel quel, marqué `wiederholt`. Il n'est pas refusé : la file de la
+   *  doctrine B rejoue, et un refus la bloquerait.
+   *
+   *  ELLE NE FERME RIEN. La clôture est un FAIT du magasin — une remise
+   *  enregistrée après le signalement (`nichterhalten.js#uebergabeFuer`) —
+   *  et jamais un clic. C'est la « condition de clôture vérifiable » du §9.
+   *  ============================================================ */
+  async nichtErhaltenMelden({ sid = null, weekTag = null, block = null, tag = null,
+    datum = null, beginn = null, baustelle = null, artikel = null, artikelId = null,
+    menge = null, person = null, eigentum = null, firma = null, wer = null, rolle = null } = {}) {
+    const antrag = { sid, weekTag, block, tag, datum, beginn, baustelle,
+      artikel, artikelId, menge, person };
+    const fehler = nichtErhaltenFehler(antrag);
+    if (fehler) throw new Error(fehler);
+    const schluessel = nichtErhaltenSchluessel(antrag);
+    const S = norm(await sGet(MATERIAL_KEY, null));
+    const liste = Array.isArray(S.nichtErhalten) ? S.nichtErhalten : [];
+    const schon = liste
+      .map(meldungLesen).filter(Boolean)
+      .find((m) => m.schluessel === schluessel
+        && meldungStand(m, S.bewegungen) === NICHT_ERHALTEN_STAND.OFFEN);
+    if (schon) return { ...schon, wiederholt: true };
+    const ts = new Date().toISOString();
+    const neu = meldungLesen({
+      id: uid(), schluessel, sid, weekTag, block, tag, datum, beginn, baustelle,
+      artikel: clean(artikel), artikelId: clean(artikelId) || null, menge,
+      person: clean(person),
+      // `null` traverse tel quel : « le Zusatz n'a pas été lu » n'est pas
+      // « le Zusatz dit unbekannt », et la file en tire deux phrases.
+      eigentum: eigentum == null ? null : eigentum, firma: clean(firma) || null,
+      gemeldetAm: ts,
+      gemeldetVon: clean(wer) || (verlaufAkteur() && verlaufAkteur().name) || null,
+      zurueckgezogen: false,
+    });
+    const audit = [...S.audit, { id: uid(), aktion: "material_nicht_erhalten_gemeldet",
+      zielId: neu.id, artikelId: neu.artikelId, artikel: neu.artikel,
+      baustelle: neu.baustelle, menge: neu.menge, wer: neu.gemeldetVon, grund: null,
+      ts, vorher: null, nachher: { nichtErhalten: neu.artikel }, daten: { ...neu } }];
+    await sSet(MATERIAL_KEY, { ...S, nichtErhalten: [...liste, neu], audit });
+    await logEreignis({ domaene: "material", aktion: "material_nicht_erhalten_gemeldet",
+      akteur: neu.gemeldetVon || "Material", rolle: rolle || null, ref: neu.id,
+      vorher: null, nachher: neu.artikel,
+      details: { schluessel: neu.schluessel, artikelId: neu.artikelId,
+        artikel: neu.artikel, sid: neu.sid, baustelle: neu.baustelle, tag: neu.datum,
+        person: neu.person, eigentum: neu.eigentum, firma: neu.firma } });
+    // LA CLOCHE VA À LA MATERIALVERWALTUNG, parce que c'est elle que la règle
+    // `material_nicht_bereit` nomme propriétaire du fait. Le titre est une
+    // phrase allemande NUE : le centre des messages la passe lui-même par
+    // `tt()`, et ses cinq traductions vivent dans `src/i18n.auto.js`.
+    materialMelden({ id: `mat-nicht-erhalten:${neu.schluessel}`, an: "dispo:material",
+      typ: "material_nicht_erhalten", prioritaet: "kritisch",
+      titel: "Material nicht erhalten",
+      text: `${neu.artikel || ""} · ${neu.baustelle || ""} ${neu.datum || ""} · ${neu.person || ""}`,
+      ziel: { view: "material" } });
+    try { queryClient.invalidateQueries({ queryKey: ["material"] }); } catch { /* hors React */ }
+    return neu;
+  },
+
+  /** LE CHEMIN DE RETOUR (clause 232). Un signalement posé par erreur se
+   *  RETIRE avec son motif ; il ne s'efface pas. La ligne reste lisible, et
+   *  la file cesse de produire le fait au tour suivant. */
+  async nichtErhaltenZuruecknehmen(id, grund, wer = null, { rolle = null } = {}) {
+    if (!clean(grund)) throw new Error(NICHT_ERHALTEN_FEHLER.OHNE_GRUND);
+    const S = norm(await sGet(MATERIAL_KEY, null));
+    const liste = Array.isArray(S.nichtErhalten) ? S.nichtErhalten : [];
+    const alt = liste.find((m) => m && (m.id === id || m.schluessel === id));
+    if (!alt) throw new Error("Meldung nicht gefunden");
+    // IDEMPOTENCE — un second retrait n'écrit rien et ne ment pas : il rend la
+    // ligne telle qu'elle est déjà.
+    if (alt.zurueckgezogen === true) return meldungLesen(alt);
+    const ts = new Date().toISOString();
+    const mich = clean(wer) || (verlaufAkteur() && verlaufAkteur().name) || null;
+    const neu = meldungLesen({ ...alt, zurueckgezogen: true,
+      zurueckGrund: clean(grund), zurueckAm: ts, zurueckVon: mich });
+    const audit = [...S.audit, { id: uid(), aktion: "material_nicht_erhalten_zurueckgezogen",
+      zielId: neu.id, artikelId: neu.artikelId, artikel: neu.artikel,
+      baustelle: neu.baustelle, menge: neu.menge, wer: mich, grund: clean(grund),
+      ts, vorher: { nichtErhalten: neu.artikel }, nachher: null, daten: { ...neu } }];
+    await sSet(MATERIAL_KEY, { ...S,
+      nichtErhalten: liste.map((m) => (m && m.id === alt.id ? neu : m)), audit });
+    await logEreignis({ domaene: "material", aktion: "material_nicht_erhalten_zurueckgezogen",
+      akteur: mich || "Material", rolle: rolle || null, ref: neu.id, grund: clean(grund),
+      vorher: neu.artikel, nachher: null,
+      details: { schluessel: neu.schluessel, artikelId: neu.artikelId,
+        artikel: neu.artikel, sid: neu.sid, baustelle: neu.baustelle, tag: neu.datum,
+        person: neu.person } });
+    materialMelden({ id: `mat-nicht-erhalten-zurueck:${neu.schluessel}`, an: "dispo:material",
+      typ: "material_nicht_erhalten_zurueckgezogen", prioritaet: "wichtig",
+      titel: "Meldung „Material nicht erhalten“ zurückgezogen",
+      text: `${neu.artikel || ""} · ${neu.baustelle || ""} · ${clean(grund)}`,
       ziel: { view: "material" } });
     try { queryClient.invalidateQueries({ queryKey: ["material"] }); } catch { /* hors React */ }
     return neu;
@@ -2040,6 +2165,13 @@ const _materialRepositoryRoh = {
   /** @rueckweg verbrauchZuruecknehmen — un fait confirmé par erreur se retire, motif obligatoire. */
   async verbrauchBuchen(a) { return kv.verbrauchBuchen(a); },
   async verbrauchZuruecknehmen(id, grund, wer, opt) { return kv.verbrauchZuruecknehmen(id, grund, wer, opt); },
+  // 01.10.2026 · S4 (Wortlaut 268 §5) — le manque signalé depuis la voie, et
+  // son chemin de retour. Placées EN PAIRE et l'une sous l'autre : la clause
+  // 232 veut qu'une porte qui pose puisse se reprendre, et le Gate Sweep lit
+  // la parenté par la racine du nom (`nichtErhalten…`) ou par `@rueckweg`.
+  /** @rueckweg nichtErhaltenZuruecknehmen — une méprise se retire, motif obligatoire. */
+  async nichtErhaltenMelden(a) { return kv.nichtErhaltenMelden(a); },
+  async nichtErhaltenZuruecknehmen(id, grund, wer, opt) { return kv.nichtErhaltenZuruecknehmen(id, grund, wer, opt); },
   async bewegungLoeschen(id, wer, grund) { return kv.bewegungLoeschen(id, wer, grund); },
   async bewegungenLeeren(wer, grund) { return kv.bewegungenLeeren(wer, grund); },
   /** @rueckweg annahmeKorrigieren — une remise signée se corrige. */

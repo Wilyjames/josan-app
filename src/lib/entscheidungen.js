@@ -294,12 +294,55 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     ursache: "Eine Abwesenheit trifft auf eine geplante Schicht und ist nicht geklärt.",
   },
   {
-    regel: "material_nicht_bereit", herkunft: "lücke",
-    quellen: ["materialNichtBereit"],
+    // ------------------------------------------------------------
+    //  01.10.2026 · S4 (Wortlaut 268, §5 ; Wortlaut 274, §9) — « NICHT
+    //  ERHALTEN » ENTRE PAR LA PORTE DE CETTE RÈGLE, ET PAS PAR UNE SEIZIÈME.
+    //
+    //  POURQUOI AUCUNE RÈGLE NEUVE. Le concept dit : « Elle clique sur le
+    //  matériel et indique "Nicht erhalten". Le responsable matériel reçoit
+    //  une tâche contenant la Schicht, le lieu, l'équipement et la personne
+    //  concernée. » Ce fait-là, c'est celui que cette règle nomme depuis D1 :
+    //  le matériel prévu pour la Schicht n'est pas là. Même propriétaire
+    //  (`material`), même écran (`material`), même ancre. Une seconde règle
+    //  aurait fait deux tâches pour un seul manque, ce que le concept refuse
+    //  en toutes lettres.
+    //
+    //  CE QUI CHANGE VRAIMENT. `materialNichtBereit` n'était écrit par
+    //  PERSONNE : le balayage du dépôt le mesure, la règle était juste et
+    //  rien ne l'appelait. `nichtErhaltenGemeldet`
+    //  (`material/nichterhalten.js#materialNichtErhaltenQuelle`) est son
+    //  premier producteur, et il NOMME — l'équipement, le chantier, le jour,
+    //  la personne. La forme nommée passe donc devant le simple compte,
+    //  exactement comme pour `ln_fehlt`.
+    //
+    //  TROIS PHRASES POUR LA PROPRIÉTÉ (`textJeStand`). « Si l'équipement
+    //  appartient à une Fremdfirma selon les données du chantier, la tâche
+    //  indique cette responsabilité ; l'app ne suppose pas que Josan doit le
+    //  fournir. » L'identifiant du fait ne bouge pas ; c'est la phrase que la
+    //  Materialverwaltung lit qui change, et avec elle le texte de la tâche
+    //  que `uebernahmeAufgabe` en tire. « Lu et pas renseigné » et « pas lu »
+    //  restent deux états distincts : le geste à faire n'est pas le même.
+    // ------------------------------------------------------------
+    regel: "material_nicht_bereit", herkunft: "lücke+wortlaut-268",
+    quellen: ["nichtErhaltenGemeldet", "materialNichtBereit"],
     schwere: "rot", ic: "📦", impakt: "termin", schicht: "befund",
     ziel: "material", besitzer: "material",
     text: "Material nicht bereit",
     ursache: "Das für die Schicht geplante Material ist nicht bereitgestellt.",
+    textJeStand: {
+      fremd: {
+        text: "Material nicht erhalten — Bereitstellung liegt bei der Fremdfirma",
+        ursache: "Die Person auf der Schicht hat die Ausrüstung nicht erhalten. Nach den Daten der Baustelle gehört das Material einer Fremdfirma: die Bereitstellung liegt dort, nicht bei Josan.",
+      },
+      unbekannt: {
+        text: "Material nicht erhalten — Eigentümer der Ausrüstung ist nicht hinterlegt",
+        ursache: "Die Person auf der Schicht hat die Ausrüstung nicht erhalten. Wem das Material gehört, ist in den Daten der Baustelle nicht hinterlegt: wer bereitstellen muss, ist damit offen.",
+      },
+      eigentum_ungemessen: {
+        text: "Material nicht erhalten — Eigentum der Maßnahme nicht gelesen",
+        ursache: "Die Person auf der Schicht hat die Ausrüstung nicht erhalten. Der Zusatz der Zelle wurde nicht gelesen, also ist nicht bekannt, ob Josan oder eine Fremdfirma bereitstellt.",
+      },
+    },
   },
   {
     regel: "unterkunft_fehlt", herkunft: "lücke",

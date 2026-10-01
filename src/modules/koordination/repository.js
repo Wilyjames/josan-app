@@ -98,7 +98,12 @@ import { aufgabeZugewiesenNotif, organisationVorgeschlagenNotif, organisationAkz
   // 29.09.2026 · D4 — l Abteilung qui attendait le fait apprend qu il a ete
   // tranche, et par quel motif ; et elle apprend aussi qu on est revenu
   // dessus. Une decision muette laisserait chercher une anomalie close.
-  entscheidungGeschlossenNotif, entscheidungGeoeffnetNotif } from "../notifications/ereignisse.js";
+  entscheidungGeschlossenNotif, entscheidungGeoeffnetNotif,
+  // 01.10.2026 · S4 (Wortlaut 274, §9) — le report, le refus motivé et leur
+  // retrait sonnent chez le propriétaire du fait. Sans cloche, sa tâche
+  // changerait d'état sans un mot, et le Gate Sweep le dit déjà (N1).
+  entscheidungVertagtNotif, entscheidungAbgelehntNotif,
+  entscheidungAufschubZurueckNotif } from "../notifications/ereignisse.js";
 
 // Envoi de notification best-effort : ne casse jamais l'écriture du todo.
 async function melde(payload) {
@@ -150,8 +155,15 @@ const uid = () =>
 // une mesure, ce magasin EST la source : s'il ne porte rien, c'est que
 // personne n'a rien décidé. Une source de mesure, elle, ne se remplit jamais
 // d'un zéro par défaut (n°450) — voir `weltFuerKoordination`, sichten.js.
-const LEER = { todos: [], ziele: [], berichte: [], entscheidungen: [] };
-const norm = (s) => ({ ...LEER, ...(s || {}) });
+// 01.10.2026 · S4 (Wortlaut 274, §9) — `entscheidungAufschuebe` EST UN
+// CINQUIÈME TIROIR, ET PAS UNE SECONDE FILE. Un report ou un refus ne FERME
+// pas un fait : `entscheidungen` est le registre des décisions qui ferment,
+// celui-ci porte celles qui ne ferment rien. Les mêler aurait fait
+// disparaître de la file un fait simplement repoussé — « un refus répété
+// n'efface pas une obligation active », et un report encore moins.
+const LEER = { todos: [], ziele: [], berichte: [], entscheidungen: [], entscheidungAufschuebe: [] };
+const norm = (s) => ({ ...LEER, ...(s || {}),
+  entscheidungAufschuebe: (s && s.entscheidungAufschuebe) || [] });
 const jetzt = () => new Date().toISOString();
 
 // ------------------------------------------------------------
@@ -212,7 +224,11 @@ const kv = {
       // 29.09.2026 · D4 — le registre des décisions nommées voyage avec le
       // reste : sans lui, la file rouvrirait à chaque chargement un fait que
       // quelqu'un a fermé hier, avec son motif.
-      entscheidungen: S.entscheidungen };
+      entscheidungen: S.entscheidungen,
+      // 01.10.2026 · S4 — les reports et les refus motivés voyagent avec le
+      // reste. Sans eux, le Kompass redemanderait chaque matin ce qu'on a
+      // accepté de repousser hier, et le refus d'avant-hier serait muet.
+      entscheidungAufschuebe: S.entscheidungAufschuebe };
   },
 
   // ---------- TODOS ----------
@@ -1548,6 +1564,144 @@ const kv = {
     return akte;
   },
 
+  // ============================================================
+  //  01.10.2026 · S4 — LE REPORT ET LE REFUS MOTIVÉ (Wortlaut 274, §9).
+  //
+  //  « Un report ou un refus motivé est respecté ; une situation revient à la
+  //  date convenue ou lorsqu'un fait pertinent change. Un refus répété
+  //  n'efface pas une obligation active. »
+  //
+  //  CE QUE CES PORTES NE FONT PAS : elles ne ferment rien. Le fait reste
+  //  produit par sa règle, l'entrée reste dans la file, et les compteurs de
+  //  menu la comptent encore. Ce qui change, c'est ce que le KOMPASS en fait
+  //  (`lib/kompass.js#aufschubFuer`) : un report range la tâche à part
+  //  jusqu'à SA date, un refus l'accompagne de son motif sans la retirer.
+  //
+  //  POURQUOI DEUX PORTES ET PAS UNE. Elles n'ont pas les mêmes exigences : le
+  //  report DOIT porter une date (sans date, ce n'est pas un report, c'est un
+  //  oubli), le refus DOIT porter un motif et n'a pas de date. Une porte
+  //  unique aurait rendu la date facultative, et la première situation
+  //  repoussée « plus tard » n'aurait jamais eu de retour.
+  //
+  //  L'EMPREINTE DU FAIT EST GRAVÉE AVEC LE REPORT (`abdruck`, calculée par
+  //  `lib/kompass.js#faktAbdruck` : état rapporté, nombre, sévérité). C'est ce
+  //  qui rend mesurable la phrase « ou lorsqu'un fait pertinent change » :
+  //  sans cette empreinte, la clause serait une intention que rien n'exécute,
+  //  et un fait aggravé dormirait jusqu'à sa date. Une empreinte ABSENTE
+  //  (`null`) se distingue d'une empreinte VIDE (une chaîne) : le Kompass ne
+  //  fait pas revenir une tâche sur une devinette.
+  // ============================================================
+  async entscheidungVertagen({ id, bis, grund, wer, regel = null, sid = null,
+    baustelle = null, besitzer = null, text: titel = null, abdruck = null }) {
+    const kennung = clean(id);
+    if (!kennung) throw new Error("Entscheidung nicht gefunden");
+    if (!clean(bis)) throw new Error("Ohne Datum ist das keine Vertagung");
+    if (!clean(grund)) throw new Error("Ohne Grund wird nichts vertagt");
+    const S = norm(await sGet(KOORD_KEY, null));
+    const liste = Array.isArray(S.entscheidungAufschuebe) ? S.entscheidungAufschuebe : [];
+    const eintrag = {
+      // L'IDENTIFIANT DE LA LIGNE porte le fait, le geste et la date : deux
+      // clics sur le même bouton, la même seconde, écrivent la même ligne.
+      lfd: `${kennung}|vertagt|${clean(bis)}`,
+      id: kennung, art: "vertagt", bis: clean(bis), grund: clean(grund),
+      wer: clean(wer) || (verlaufAkteur() && verlaufAkteur().name) || null,
+      zeit: jetzt(),
+      regel: clean(regel) || null, sid: clean(sid) || null,
+      baustelle: clean(baustelle) || null, besitzer: clean(besitzer) || null,
+      text: clean(titel) || null,
+      abdruck: typeof abdruck === "string" ? abdruck : null,
+    };
+    // IDEMPOTENCE — la même vertagung, à la même date, ne s'écrit pas deux
+    // fois. Elle ne se refuse pas non plus : la ligne existante est rendue.
+    const schon = liste.find((x) => x && x.lfd === eintrag.lfd && !x.zurueckgezogen);
+    if (schon) return schon;
+    await sSet(KOORD_KEY, { ...S, entscheidungAufschuebe: [...liste, eintrag] });
+    await spure({ aktion: "entscheidung_vertagt", akteur: eintrag.wer, ref: kennung,
+      grund: eintrag.grund, vorher: "offen", nachher: eintrag.bis,
+      details: { regel: eintrag.regel, sid: eintrag.sid, baustelle: eintrag.baustelle,
+        besitzer: eintrag.besitzer, bis: eintrag.bis } });
+    if (eintrag.besitzer)
+      await melde(entscheidungVertagtNotif(eintrag.besitzer,
+        { id: kennung, text: eintrag.text, bis: eintrag.bis, grund: eintrag.grund,
+          wer: eintrag.wer }));
+    return eintrag;
+  },
+
+  /** LE REFUS MOTIVÉ. Il n'enlève RIEN de la file : il s'écrit à côté du fait.
+   *  Un deuxième refus s'écrit aussi, et le Kompass les compte — c'est le
+   *  « refus répété » du §9, rendu lisible plutôt qu'absorbé. */
+  async entscheidungAblehnen({ id, grund, wer, regel = null, sid = null,
+    baustelle = null, besitzer = null, text: titel = null }) {
+    const kennung = clean(id);
+    if (!kennung) throw new Error("Entscheidung nicht gefunden");
+    if (!clean(grund)) throw new Error("Ohne Grund wird nichts abgelehnt");
+    const S = norm(await sGet(KOORD_KEY, null));
+    const liste = Array.isArray(S.entscheidungAufschuebe) ? S.entscheidungAufschuebe : [];
+    const zeit = jetzt();
+    const eintrag = {
+      lfd: `${kennung}|abgelehnt|${zeit}`,
+      id: kennung, art: "abgelehnt", bis: null, grund: clean(grund),
+      wer: clean(wer) || (verlaufAkteur() && verlaufAkteur().name) || null,
+      zeit,
+      regel: clean(regel) || null, sid: clean(sid) || null,
+      baustelle: clean(baustelle) || null, besitzer: clean(besitzer) || null,
+      // UN REFUS NE PORTE PAS D'EMPREINTE : il ne masque rien, donc il n'y a
+      // rien qui doive « revenir » quand le fait change. Il reste, et il se
+      // répète s'il le faut.
+      text: clean(titel) || null, abdruck: null,
+    };
+    // DEUX CLICS DANS LA MÊME SECONDE ne font pas deux refus : l'horodatage
+    // fait partie de l'identifiant de la ligne, et il ne change pas entre
+    // deux clics du même instant. Un refus SÉPARÉ dans le temps, lui, est un
+    // fait de plus, et il s'écrit — c'est précisément le « refus répété ».
+    const schon = liste.find((x) => x && x.lfd === eintrag.lfd);
+    if (schon) return schon;
+    await sSet(KOORD_KEY, { ...S, entscheidungAufschuebe: [...liste, eintrag] });
+    await spure({ aktion: "entscheidung_abgelehnt", akteur: eintrag.wer, ref: kennung,
+      grund: eintrag.grund, vorher: "offen", nachher: "offen",
+      details: { regel: eintrag.regel, sid: eintrag.sid, baustelle: eintrag.baustelle,
+        besitzer: eintrag.besitzer,
+        // LE FAIT RESTE OUVERT, et le journal le dit en toutes lettres :
+        // personne ne doit lire ce refus comme une clôture.
+        bleibtOffen: true } });
+    if (eintrag.besitzer)
+      await melde(entscheidungAbgelehntNotif(eintrag.besitzer,
+        { id: kennung, text: eintrag.text, grund: eintrag.grund, wer: eintrag.wer,
+          zeit: eintrag.zeit }));
+    return eintrag;
+  },
+
+  /** LE CHEMIN DE RETOUR DES DEUX PORTES CI-DESSUS. Un report accordé par
+   *  erreur, ou un refus posé sur le mauvais dossier, se RETIRE avec son
+   *  motif. La ligne ne disparaît pas : elle est marquée, et son motif de
+   *  retrait reste lisible — quelqu'un a décidé ce jour-là. */
+  async entscheidungAufschubZuruecknehmen({ lfd, grund, wer }) {
+    const schluessel = clean(lfd);
+    if (!schluessel) throw new Error("Vertagung nicht gefunden");
+    if (!clean(grund)) throw new Error("Ohne Begründung ist keine Korrektur möglich");
+    const S = norm(await sGet(KOORD_KEY, null));
+    const liste = Array.isArray(S.entscheidungAufschuebe) ? S.entscheidungAufschuebe : [];
+    const alt = liste.find((x) => x && clean(x.lfd) === schluessel);
+    if (!alt) throw new Error("Vertagung nicht gefunden");
+    if (alt.zurueckgezogen === true) return alt;
+    const mich = clean(wer) || (verlaufAkteur() && verlaufAkteur().name) || null;
+    const neu = { ...alt, zurueckgezogen: true, zurueckGrund: clean(grund),
+      zurueckVon: mich, zurueckAm: jetzt() };
+    await sSet(KOORD_KEY, { ...S,
+      entscheidungAufschuebe: liste.map((x) => (x && clean(x.lfd) === schluessel ? neu : x)) });
+    await spure({ aktion: "entscheidung_aufschub_zurueckgenommen", akteur: mich,
+      ref: alt.id, grund: clean(grund), vorher: alt.art, nachher: "offen",
+      details: { regel: alt.regel || null, sid: alt.sid || null,
+        baustelle: alt.baustelle || null, besitzer: alt.besitzer || null,
+        frueherGrund: alt.grund || null, frueherWer: alt.wer || null,
+        frueherBis: alt.bis || null } });
+    if (alt.besitzer)
+      await melde(entscheidungAufschubZurueckNotif(alt.besitzer,
+        { id: alt.id, text: alt.text || null, art: alt.art,
+          grund: clean(grund), wer: mich }));
+    return neu;
+  },
+
   /** LE CHEMIN DE RETOUR. Le fait redevient ouvert : la file le reproduira au
    *  prochain tour SI sa règle le produit encore — on ne ressuscite pas un
    *  fait par décret, on retire seulement ce qui l'empêchait de revenir. */
@@ -1620,6 +1774,15 @@ const _koordinationRepositoryRoh = {
   // le seul geste irréversible de cette façade, et il ferme la liste.
   async entscheidungSchliessen(a) { return kv.entscheidungSchliessen(a); },
   async entscheidungZuruecknehmen(a) { return kv.entscheidungZuruecknehmen(a); },
+  // 01.10.2026 · S4 (Wortlaut 274, §9) — le report et le refus motivé, et le
+  // chemin de retour qu'ils partagent. Les trois se suivent : la clause 232
+  // veut qu'une porte qui pose puisse se reprendre, et le Gate Sweep lit la
+  // parenté par `@rueckweg`.
+  /** @rueckweg entscheidungAufschubZuruecknehmen — un report accordé par erreur se retire, motif obligatoire. */
+  async entscheidungVertagen(a) { return kv.entscheidungVertagen(a); },
+  /** @rueckweg entscheidungAufschubZuruecknehmen — un refus posé sur le mauvais dossier se retire, motif obligatoire. */
+  async entscheidungAblehnen(a) { return kv.entscheidungAblehnen(a); },
+  async entscheidungAufschubZuruecknehmen(a) { return kv.entscheidungAufschubZuruecknehmen(a); },
   async berichtLoeschen(id, grund) { return kv.berichtLoeschen(id, grund); },
 };
 // Écritures SÉRIALISÉES (25.07) : deux actions simultanées sur ce magasin

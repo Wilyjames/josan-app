@@ -57,6 +57,12 @@ export function useKoordination({ drole = "", akteur = "", schreibRechte = null 
       // porte. C'est le `welt.akten` que la file consulte pour savoir ce qui
       // ne doit plus revenir (`lib/entscheidungen.js`).
       entscheidungen: daten.entscheidungen || [],
+      // 01.10.2026 · S4 (Wortlaut 274, §9) — LES REPORTS ET LES REFUS MOTIVÉS.
+      // Ils ne FERMENT rien : le Kompass s'en sert pour ranger une tâche
+      // jusqu'à sa date, et pour écrire un refus À CÔTÉ d'une tâche qui
+      // reste. `null` tant que la lecture n'a pas eu lieu — `[]` dirait
+      // « aucun report », et l'écran afficherait une liste qui paraît à jour.
+      entscheidungAufschuebe: q.data === undefined ? null : (daten.entscheidungAufschuebe || []),
       refresh,
       todoSpeichern: aktion((a) => koordinationRepository.todoSpeichern(a)),
       todoStatus: aktion((a) => koordinationRepository.todoStatus(a)),
@@ -94,6 +100,11 @@ export function useKoordination({ drole = "", akteur = "", schreibRechte = null 
       // chemin de retour qui va avec. Les deux portes exigent leur motif.
       entscheidungSchliessen: aktion((a) => koordinationRepository.entscheidungSchliessen(a)),
       entscheidungZuruecknehmen: aktion((a) => koordinationRepository.entscheidungZuruecknehmen(a)),
+      // 01.10.2026 · S4 — le report, le refus motivé et leur chemin de retour
+      // commun. Les trois exigent leur motif ; le report exige en plus sa date.
+      entscheidungVertagen: aktion((a) => koordinationRepository.entscheidungVertagen(a)),
+      entscheidungAblehnen: aktion((a) => koordinationRepository.entscheidungAblehnen(a)),
+      entscheidungAufschubZuruecknehmen: aktion((a) => koordinationRepository.entscheidungAufschubZuruecknehmen(a)),
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q.data, q.isLoading]);
