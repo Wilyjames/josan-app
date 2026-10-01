@@ -40,21 +40,19 @@ import { sammleDokumente, wendeOverlayAn } from "../../modules/datencenter/logic
 import { dayDate, isoDay, isoWeek } from "../dates.js";
 import { schichtVonSchluessel, sidIndex, schluesselTeile } from "../schichtId.js";
 import { aktuelleVersion, versionsKette, normDokument } from "./objekt.js";
+import { zeigerId as registerZeigerId, verschmelzeMitRegister } from "./register.js";
 
 /** Version du CONTRAT rendu par ce lecteur. Elle change quand la forme d'une
  *  entrée change, pour qu'un consommateur sache ce qu'il lit. */
 export const LESER_VERSION = 1;
 
-/** Les rôles d'un fichier dans son document (concept §5). */
-export const DATEI_ROLLEN = ["original", "ausgabe", "rueckgabe", "vorschau"];
-
-/** Les sens d'un Zeiger (concept §5.1). */
-export const ZEIGER_ROLLEN = ["betrifft", "weistNach", "decktSchichten", "rueckgabeVon", "anlageZu", "ersetzt"];
-
-/** Les natures d'objet qu'un Zeiger peut viser (concept §5.1). `kasten` n'est
- *  qu'un repère de compatibilité, résolu vers ses `sids` quand la semaine est
- *  connue. */
-export const ZIEL_ARTEN = ["person", "fahrzeug", "unterkunft", "akte", "schicht", "kasten", "rechnung", "beleg", "antrag", "dokument"];
+/**
+ *  Les rôles d'un fichier, les sens d'un Zeiger, les natures d'objet qu'il
+ *  peut viser (concept §5 et §5.1). Ils vivent dans le MODÈLE
+ *  (`register.js`, K1) et se relisent ici : une seconde liste, écrite à côté,
+ *  divergerait au premier rôle ajouté. Les noms exportés ne changent pas.
+ */
+export { DATEI_ROLLEN, ZEIGER_ROLLEN, ZIEL_ARTEN } from "./register.js";
 
 // ------------------------------------------------------------
 //  Petits outils
@@ -172,7 +170,9 @@ function zeiger({ art, id, rolle, sids = null, zeitraum = null, gesetztVon = nul
 function zeigerIds(wurzel, liste) {
   const out = new Map();
   for (const z of liste || []) {
-    const id = `${wurzel}>${z.ziel.art}:${z.ziel.id}>${z.rolle}`;
+    // La formule de l'identifiant vit dans le modèle (K1) : deux fois le même
+    // rattachement est le même Zeiger, à la lecture comme au registre.
+    const id = registerZeigerId(wurzel, z.ziel, z.rolle);
     const alt = out.get(id);
     if (!alt) { out.set(id, { ...z, id }); continue; }
     const sids = alt.sids || z.sids ? [...new Set([...(alt.sids || []), ...(z.sids || [])])] : null;
@@ -406,16 +406,32 @@ export function dokumentEintraege({ dokumente = [], quellen = {}, weeks = [] } =
   return vereinen((dokumente || []).filter(Boolean).map((d) => rohEintrag(d, ctx)));
 }
 
-/** La composition complète de K0 : les magasins bruts → les lignes du centre
+/**
+ *  La composition complète : les magasins bruts → les lignes du centre
  *  (`sammleDokumente`) → la couche d'affichage (`wendeOverlayAn`) → le
  *  contrat. `einstellungen` est `state:datencenter`, `statusOverlay`
- *  `state:dateien_status`. */
-export function leseDatencenter({ quellen = {}, weeks = [], einstellungen = null, statusOverlay = {}, papierkorb = false } = {}) {
+ *  `state:dateien_status`.
+ *
+ *  01.10.2026 · K1, LA PASSERELLE. `register` et `zeiger` sont les deux
+ *  magasins du registre (`state:dokumentregister`, `state:dokumentregister_zeiger`).
+ *  Tant que la bascule de lecture n'est pas décidée (décision ① de Wilfrid),
+ *  `sammleDokumente` continue de servir le centre : une pièce inscrite au
+ *  registre serait donc lue deux fois, par sa source et par sa fiche. Le
+ *  registre tranche, par les `quelleIds` de ses fiches, et l'entrée rendue
+ *  devient `persistent` — aucun écran n'a à savoir d'où elle vient. Un registre
+ *  vide ne change rien du tout : `[]` laisse la lecture de K0 intacte.
+ */
+export function leseDatencenter({ quellen = {}, weeks = [], einstellungen = null, statusOverlay = {},
+  papierkorb = false, register = [], zeiger = [] } = {}) {
   const dokumente = wendeOverlayAn(
     sammleDokumente({ weeks: weeks || [], ...(quellen || {}) }),
     (einstellungen && einstellungen.dokumente) || {},
     { papierkorb, statusOverlay: statusOverlay || {} });
-  return { eintraege: dokumentEintraege({ dokumente, quellen, weeks }), stand: stand(quellen) };
+  const gelesen = dokumentEintraege({ dokumente, quellen, weeks });
+  return {
+    eintraege: verschmelzeMitRegister(gelesen, register, zeiger),
+    stand: stand(quellen),
+  };
 }
 
 /** Ce que la lecture sait d'elle-même. `fehlendeQuellen: null` veut dire

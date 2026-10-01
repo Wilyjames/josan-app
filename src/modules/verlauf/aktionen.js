@@ -179,6 +179,27 @@ export const AKTION_LABEL = {
   ausgangsdokument_abgelehnt: "Ausgangsdokument abgelehnt",
   // 29.09 · F1 — la porte du registre des AKTE (projekte/repository.js, aktenRepository).
   akten_register_gesetzt: "AKTE-Register geschrieben",
+  // 01.10.2026 · K1 — LES PORTES DU REGISTRE DES DOCUMENTS (clause 267,
+  // datencenter/registerRepository.js). Le registre tient l'IDENTITÉ d'un
+  // document et les Zeiger que les Abteilungen posent dessus ; ses six gestes
+  // ont leur libellé et leurs cinq traductions, sans quoi l'écran Verlauf
+  // retomberait sur le repli brut (K-1676). Le mot « Register » les distingue
+  // des `dokument_*` (la couche d'affichage du centre) et des
+  // `ausgangsdokument_*` (les pièces qui sortent de la maison).
+  dokumentregister_angelegt: "Dokument ins Register aufgenommen",
+  dokumentregister_ergaenzt: "Registereintrag des Dokuments ergänzt",
+  dokumentregister_zeiger_gesetzt: "Zeiger auf das Dokument gesetzt",
+  dokumentregister_zeiger_ergaenzt: "Zeiger auf das Dokument ergänzt",
+  dokumentregister_zeiger_bestaetigt: "Vorgeschlagener Zeiger bestätigt",
+  dokumentregister_zeiger_geschlossen: "Zeiger auf das Dokument geschlossen",
+  // Les deux PORTES DE RETOUR, posées avec celles de l'aller (règle de la
+  // maison : vérifier la porte de retour avant de poser).
+  dokumentregister_zeiger_wieder_geoeffnet: "Zurückgenommener Zeiger wieder geöffnet",
+  dokumentregister_zurueckgenommen: "Registereintrag des Dokuments zurückgenommen",
+  // Le SEMIS laisse UNE ligne par passage, avec son compte : une ligne par
+  // pièce rendrait le journal illisible, et une écriture muette est interdite
+  // (règle n°158).
+  dokumentregister_saat: "Dokumentregister-Saat gelaufen",
   ausgangsdokument_zustand: "Zustand des Ausgangsdokuments geändert",
   ausgestiegen: "Aus der Fahrgemeinschaft ausgestiegen",
   azk_korrektur: "Arbeitszeitkonto korrigiert",
