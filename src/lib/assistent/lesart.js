@@ -31,7 +31,7 @@ export const BLOCK_TITEL = Object.freeze({
   offen: "Ohne Angabe",
   nein: "Nicht verfügbar gemeldet",
   ohne_nachweis: "Ohne gültigen Nachweis",
-  abwesend: "Abwesend",
+  abwesend: "Abwesende",
   fakten: "Fakten",
 });
 

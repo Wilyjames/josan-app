@@ -3832,7 +3832,7 @@ export const STRATEGIE = {
 //    · `willArbeiten` vaut 100 : s'être déclaré volontaire est le fait le plus
 //      lourd du classement de base.
 //    · `satz` vaut -0,6 par euro. En « Günstig » il passe à -1,8, donc un
-//      écart de 33 €/h annule le volontariat ; en base il en faudrait 167.
+//      écart de 56 €/h annule le volontariat ; en base il en faudrait 167.
 //      Le libellé doit donc dire que le tarif PASSE DEVANT, et non qu'il
 //      « compte un peu plus ».
 //    · `bereitsGeplant` vaut 120 en « Wenigste Änderungen — PLUS que le
@@ -3845,7 +3845,7 @@ export const STRATEGIE = {
 // ------------------------------------------------------------
 export const STRATEGIE_LABEL = {
   [STRATEGIE.AUSGEWOGEN]: "Ausgewogen",
-  [STRATEGIE.GUENSTIG]: "Zuerst die günstigsten Stündensätze",
+  [STRATEGIE.GUENSTIG]: "Zuerst die günstigsten Stundensätze",
   [STRATEGIE.WENIGSTE_AENDERUNGEN]: "Den bestehenden Plan möglichst wenig ändern",
   [STRATEGIE.FREIWILLIGE]: "Zuerst, wer sich gemeldet hat",
   [STRATEGIE.ERFAHRUNG]: "Zuerst die erfahrensten Leute",
@@ -3858,12 +3858,12 @@ export const STRATEGIE_LABEL = {
  *  « Chaque commande explique ce qu'elle va faire AVANT. » Les nombres y sont
  *  parce qu'ils sont la seule manière honnête de dire à quel point un critère
  *  passe devant les autres : « compte un peu plus » ne se vérifie pas, « un
- *  écart de 33 €/h l'emporte sur le volontariat » se vérifie. */
+ *  écart de 56 €/h l'emporte sur le volontariat » se vérifie. */
 export const STRATEGIE_SATZ = {
   [STRATEGIE.AUSGEWOGEN]:
     "Die übliche Abwägung des Hauses: Bereitschaft, Bewertung, Stundensatz und schon geleistete Zeit zählen nebeneinander. Nichts wird besonders betont.",
   [STRATEGIE.GUENSTIG]:
-    "Der Stundensatz wiegt dreimal so schwer. Ein Unterschied von rund 33 €/h wiegt dann schwerer als eine Meldung „ich will arbeiten“.",
+    "Der Stundensatz wiegt dreimal so schwer. Ein Unterschied von rund 56 €/h wiegt dann schwerer als eine Meldung „ich will arbeiten“.",
   [STRATEGIE.WENIGSTE_AENDERUNGEN]:
     "Wer für diesen Tag schon eingeplant ist, bleibt stehen — stärker noch als eine Meldung „ich will arbeiten“. Weniger Rückfragen, weniger umgestellte Leben.",
   [STRATEGIE.FREIWILLIGE]:
@@ -4190,7 +4190,7 @@ export const sperreBleibtSperre = (grund, gewichte) => {
 export function baremAnzeige(historie = [], heute = "", tt = (x) => x) {
   const aktiv = baremAm(historie, heute);
   if (!aktiv) {
-    return { aktiv: null, text: tt("Kein Barème hinterlegt — Standardgewichte"),
+    return { aktiv: null, text: tt("Noch nichts gewählt: es gilt die übliche Abwägung"),
       strategie: STRATEGIE.AUSGEWOGEN, seit: "", wer: "" };
   }
   const label = tt(STRATEGIE_LABEL[aktiv.strategie] || aktiv.strategie);
@@ -4239,13 +4239,49 @@ export function baremWechsel({ von = null, nach = null, wer = "", abIso = "" } =
 
 /** L'annonce, en une phrase : ce qui a bougé, de combien, par qui.
  *  Les libellés passent par `tt` ; les nombres n'en ont pas besoin. */
+/** 01.10.2026 · clause 306 — LES POIDS, PAR LEUR NOM DE MÉTIER. Un seul
+ *  endroit : l'éditeur du réglage fin et la phrase d'après les lisent ici. */
+export const GEWICHT_LABEL = {
+  willArbeiten: "Meldung „ich will arbeiten“",
+  note: "Leistungsbewertung",
+  satz: "Stundensatz",
+  monatsLast: "Stunden im Monat",
+  zertifikatExpiriert: "Abgelaufener Nachweis",
+  arbzgWarnung: "Warnung zur Arbeitszeit",
+  wochenLastMax: "Wochenstunden überschritten",
+  wochenLast: "Stunden in der Woche",
+  bereitsGeplant: "Schon eingeplant",
+};
+
+/** Ce qu'un poids est devenu, en un mot de métier : il pèse PLUS, MOINS, il
+ *  ne compte PLUS, ou il compte DÉSORMAIS. On compare les valeurs absolues :
+ *  « -1,8 » pèse plus que « -0,6 », quel que soit son signe. */
+export function gewichtRichtung(von, nach) {
+  const a = Math.abs(Number(von) || 0), b = Math.abs(Number(nach) || 0);
+  if (a === b) return "gleich";
+  if (b === 0) return "aus";
+  if (a === 0) return "neu";
+  return b > a ? "staerker" : "schwaecher";
+}
+export const RICHTUNG_TEXT = {
+  staerker: "zählt stärker", schwaecher: "zählt schwächer",
+  aus: "zählt nicht mehr", neu: "zählt jetzt mit", gleich: "unverändert",
+};
+
+/** CE QUE LE GESTE A FAIT, en phrase de métier (clause 306 ② : « ce qu'elle a
+ *  fait après »). Avant : « satz -1.8 → -0.6 », que seul l'auteur du code
+ *  lisait. Maintenant : « Stundensatz zählt schwächer ». Les nombres restent
+ *  dans l'historique, pour le jour d'une contestation ; ils ne sont plus ce
+ *  qu'on lit d'abord. */
 export function baremWechselText(eintrag, tt = (x) => x) {
   const e = eintrag || null;
   if (!e) return "";
   const kopf = `${tt(STRATEGIE_LABEL[e.strategie] || e.strategie)} · ${e.abIso} · ${e.wer}`;
   if (e.ohneWirkung) return `${kopf} — ${tt("keine Auswirkung auf die Reihenfolge")}`;
   if (!e.geaendert.length) return kopf;
-  const det = e.geaendert.map((g) => `${g.schluessel} ${g.von} → ${g.nach}`).join(" · ");
+  const det = e.geaendert
+    .map((g) => `${tt(GEWICHT_LABEL[g.schluessel] || g.schluessel)} ${tt(RICHTUNG_TEXT[gewichtRichtung(g.von, g.nach)])}`)
+    .join(" · ");
   return `${kopf} — ${det}`;
 }
 

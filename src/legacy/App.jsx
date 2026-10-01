@@ -141,7 +141,7 @@ import { vorschlaege as planVorschlaege, vorschlagUebernommen, ablehnungMerken, 
   from "../lib/planungsVorschlaege.js";
 // U0.1 — l'identifiant sur la Schicht. Le monolithe n'appelle que : il ne
 // décide ni quel identifiant écrire, ni comment lire une cellule ancienne.
-import { personDerZelle, leereZelle, leereZeile, zeileSichtbarAmTag, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, ACHSE , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten , STRATEGIE, STRATEGIE_LABEL, gewichteFuer , gewichteBasis , verbrauchJe100, kraftstoffKosten, planungsDistanz, MATRIX_ART , optimierungVorschlag, optimierungenEinzeln, optimierungText , korrekturFaktor, korrekturText , benachrichtigungenBuendeln, benachrichtigungText , systematikText, distanzAnzeige , optimierungAnnehmen, optimierungAblehnen  , vorschlagFestschreiben , systematikOhnePersonenurteil , fahrtKostenTeilen, streckenSumme, KOSTEN_LABEL, KOSTEN_ART, lageText , baremWechselText , korrigiertePrognose, schluesselKonflikt , prognoseGegenRealitaet, ACHSEN_REIHENFOLGE , abweichungGrundText , fahrtPosten, summe , letzteAntwort, beantwortetAberOffen , bascheVergleich
+import { personDerZelle, leereZelle, leereZeile, zeileSichtbarAmTag, darfEingeplantWerden, sperrText, planungsKontext, befund as schichtBefund, befundAnsicht, wochenBefund, qualitaetsZeilen, meineAngaben , zellenEntscheidung, zellenRefusText , baremAnzeige , schichtKosten, kostenText, kostenZeilen, LAGE , optimierbareSchichten, reparaturenListe , fallEinordnen, faelleAbgleichen, aufgabenVorschlaege, FALL_ART , achsenAbweichung, ACHSE , aktion, AKTION_ART, simulationAnlegen, simulationMarkieren, uebernahmePlan, uebernahmeBericht, nurLesefaehigkeiten , STRATEGIE, STRATEGIE_LABEL, STRATEGIE_REIHENFOLGE, STRATEGIE_SATZ, gewichteFuer , gewichteBasis , verbrauchJe100, kraftstoffKosten, planungsDistanz, MATRIX_ART , optimierungVorschlag, optimierungenEinzeln, optimierungText , korrekturFaktor, korrekturText , benachrichtigungenBuendeln, benachrichtigungText , systematikText, distanzAnzeige , optimierungAnnehmen, optimierungAblehnen  , vorschlagFestschreiben , systematikOhnePersonenurteil , fahrtKostenTeilen, streckenSumme, KOSTEN_LABEL, KOSTEN_ART, lageText , baremWechselText , korrigiertePrognose, schluesselKonflikt , prognoseGegenRealitaet, ACHSEN_REIHENFOLGE , abweichungGrundText , fahrtPosten, summe , letzteAntwort, beantwortetAberOffen , bascheVergleich
   // S33 (05.09.2026) — la branche Wochenplan de la cascade de l'Austritt :
   // la règle est pure et vit dans le module, cet écran applique et trace.
   , austrittSchichten, austrittZelleLeeren, AUSTRITT_PLAN_GRUND
@@ -9503,7 +9503,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       const b=baremAnzeige(baremHistorie,isoDay(new Date()),tt);   // meme source que `strategie`
       const dernier=baremHistorie.length?baremHistorie[baremHistorie.length-1]:null;
       return(<div className="geld-banner no-print reihe">
-        <b>{tt("Barème")}</b>
+        <b>{tt("Reihenfolge der Vorschläge")}</b>
         <span className="fns" style={{color:C.slate}}>{b.text}</span>
         {/* U7.4 · LE DERNIER CHANGEMENT, EN CLAIR. `baremWechselText` dit ce
             qui a REELLEMENT bouge, poids par poids — et « keine Auswirkung
@@ -9533,13 +9533,24 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             // personne qu'il declasse ». On ne contourne pas ce refus.
             baremRepository.wechseln({nach:{strategie:v,gewichte:gewichteFuer(v)},
               wer:drole||"dispo",abIso:isoDay(new Date())},drole||"dispo")
-              .then(r=>{if(!r.ok)toast(tt("Barème nicht gespeichert"),"warn");})
+              // 01.10.2026 · clause 306 ② : le geste DIT ce qu il a fait.
+              .then(r=>{if(!r.ok)toast(tt("Die Auswahl wurde nicht gespeichert"),"warn");
+                else toast(tt("Gespeichert")+": "+tt(STRATEGIE_LABEL[v]),"ok");})
               .catch(err=>console.warn("[barem]",err));}}
           title={tt("Ändert nur die Reihenfolge der Vorschläge — nie die Sperren")}>
-          {[STRATEGIE.AUSGEWOGEN,STRATEGIE.GUENSTIG,STRATEGIE.WENIGSTE_AENDERUNGEN,
-            STRATEGIE.BENUTZERDEFINIERT]
+          {/* 01.10.2026 · clause 306 ①③ : la liste vient de la logique
+              (`STRATEGIE_REIHENFOLGE`), six choix en phrases de metier. Le
+              reglage fin n y est plus : il s ouvre par son propre bouton,
+              derriere. Un reglage fin deja en vigueur reste lisible dans la
+              liste, sinon le champ montrerait un choix qui n est pas le vrai. */}
+          {[...STRATEGIE_REIHENFOLGE,...(strategie===STRATEGIE.BENUTZERDEFINIERT?[STRATEGIE.BENUTZERDEFINIERT]:[])]
             .map(k=><option key={k} value={k}>{tt(STRATEGIE_LABEL[k])}</option>)}
         </select>
+        {!nurLesen&&<button type="button" className="linkbtn" data-anker="barem.feinjustierung"
+          onClick={()=>setBaremOffen(true)}>{tt("Feinjustierung")}</button>}
+        {/* clause 306 ② : ce que le choix en vigueur FAIT, en une phrase, AVANT
+            qu on en change. */}
+        <span className="fns" data-anker="barem.satz" style={{flexBasis:"100%",color:C.slate}}>{tt(STRATEGIE_SATZ[strategie]||"")}</span>
       </div>);
     })()}
     {baremOffen&&!nurLesen&&<BaremEditor basis={gewichte} wer={drole||"dispo"} tt={tt}
@@ -9550,8 +9561,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         // changement de barème dans l'historique.
         baremRepository.wechseln({nach:{strategie:STRATEGIE.BENUTZERDEFINIERT,gewichte:g},
           wer:drole||"dispo",abIso:isoDay(new Date()),clientRequestId:ruf||null},drole||"dispo")
-          .then(r=>{if(!r.ok)toast(tt("Barème nicht gespeichert"),"warn");
-            else toast(tt("Barème gespeichert"),"ok");})
+          .then(r=>{if(!r.ok)toast(tt("Die Auswahl wurde nicht gespeichert"),"warn");
+            else toast(tt("Gespeichert")+": "+tt(STRATEGIE_LABEL[STRATEGIE.BENUTZERDEFINIERT]),"ok");})
           .catch(err=>console.warn("[barem]",err));}}/>}
     {/* U5.3 · LES TRAJETS DE LA SEMAINE, PAR CHANTIER.
         Le Kasten dit le cout d UNE journee ; celui-ci dit ou part l argent
