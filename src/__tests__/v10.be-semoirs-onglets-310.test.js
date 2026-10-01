@@ -134,6 +134,21 @@ describe("② la suppression d une box attend la FIN de la cascade avant la pose
     expect(loeschen).toMatch(/return \{ ok: true, weg_nach_s: weg\.s, ende_nach_s: ende\.s/);
   });
 
+  it("le Kunde et le Material du Kasten se visent par les ancres de leur NamensWahl, et le blur ecrit", () => {
+    // L ecran : plus aucune datalist, des NamensWahl ancrees (W5, 30.09).
+    expect(APP).toContain('<NamensWahl anker="k2-kunde"');
+    expect(APP).toContain('<NamensWahl anker="k2-material"');
+    expect(APP).toContain('<NamensWahl anker="k2-einheit"');
+    expect(APP).toContain('ankerName="mat-menge"');
+    expect(APP).not.toMatch(/id="k2-kunden"|id="k2-matnames"/);
+    // La recette : les ancres d abord, et un blur apres chaque saisie de Material.
+    expect(el2).toContain('input[data-anker="k2-kunde-feld"]');
+    expect(el2).toContain('input[data-anker="k2-material-feld"]');
+    const setzen = el2.slice(el2.indexOf("const matSetzen ="), el2.indexOf("const stellungnahmeSicht ="));
+    expect(setzen).toMatch(/el\.blur\(\);\s*return \{ ok: true \};/);
+    expect(el2).not.toContain('querySelectorAll("#k2-kunden option")');
+  });
+
   it("la pose nomme le Kasten par neuenKastenBenennen, qui ne rouvre que le Kasten prouve neuf", () => {
     const benennen = el2.slice(el2.indexOf("async function neuenKastenBenennen"), el2.indexOf("export async function beKastenPosieren"));
     expect(benennen).toMatch(/gelegt\.id && det\.id !== gelegt\.id/);
