@@ -40,13 +40,13 @@ export async function gastgeberPruefen(passwort, { online = null, laden = null }
     ? (typeof navigator !== "undefined" && navigator ? navigator.onLine !== false : true)
     : !!online;
   if (!netz) return { refus: ausgangRefus("gastgeber_ohne_netz") };
-  let supabase = null;
+  let supabase;
   try {
     const m = typeof laden === "function" ? await laden() : await import("../supabase.js");
     supabase = m && m.supabase ? m.supabase : null;
   } catch { supabase = null; }
   if (!supabase || !supabase.auth) return { refus: ausgangRefus("gastgeber_ohne_anmeldung") };
-  let email = null;
+  let email;
   try {
     const r = await supabase.auth.getSession();
     const s = r && r.data ? r.data.session : null;
@@ -75,22 +75,25 @@ export async function gastgeberPruefen(passwort, { online = null, laden = null }
  *  maison (`App` → `MA`) tient déjà une déconnexion éprouvée (AuthGate,
  *  n°338/n°339) : c'est elle que MaDokument doit recevoir (`onAbmelden`,
  *  ligne d'hôte au rapport L5). Tant qu'elle n'est pas posée, celle-ci évite
- *  l'impasse : déconnexion LOCALE (aucun réseau requis), puis, si la
- *  bibliothèque refuse, le magasin de session est vidé à la main
- *  (`sitzungOertlichSchliessen`), puis la page se recharge — et retombe sur
- *  l'écran de connexion, jamais sur le profil du Sakra.
+ *  l'impasse : le magasin de session de CET appareil est vidé
+ *  (`sitzungOertlichSchliessen`, supabase.js : aucun réseau requis), puis la
+ *  page se recharge — et retombe sur l'écran de connexion, jamais sur le
+ *  profil du Sakra.
+ *
+ *  POURQUOI PAS `auth.signOut` ICI. L'inventaire de la maison
+ *  (`abmelden-nur-dieses-geraet.test.js`, ⑬) tient la liste fermée des appels
+ *  à `signOut` : deux dans AuthGate, un dans supabase.js. Un quatrième, posé
+ *  dans un fichier de secours, serait une porte de départ que personne ne
+ *  classe. La vraie déconnexion reste celle de l'hôte ; celle-ci n'est que
+ *  le vidage local que supabase.js expose déjà pour ce cas (S70).
  */
 export async function gastgeberAbmelden({ laden = null, neuLaden = true } = {}) {
-  let m = null;
+  let m;
   try { m = typeof laden === "function" ? await laden() : await import("../supabase.js"); } catch { m = null; }
   let ok = false;
   try {
-    if (m && m.supabase && m.supabase.auth) {
-      const r = await m.supabase.auth.signOut({ scope: "local" });
-      ok = !(r && r.error);
-    }
+    if (m && typeof m.sitzungOertlichSchliessen === "function") ok = Array.isArray(m.sitzungOertlichSchliessen());
   } catch { ok = false; }
-  if (!ok) { try { if (m && typeof m.sitzungOertlichSchliessen === "function") m.sitzungOertlichSchliessen(); } catch { /* rien d'autre à faire */ } }
   if (neuLaden && typeof location !== "undefined" && location && typeof location.reload === "function") {
     try { location.reload(); } catch { /* banc sans page */ }
   }
