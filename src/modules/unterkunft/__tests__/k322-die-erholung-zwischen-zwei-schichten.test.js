@@ -23,7 +23,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { pruefungLauf, erholungGrund, faelleAusPlan } from "../pruefung.js";
+import { pruefungLauf, erholungGrund, faelleAusPlan, UEBERGANGEN_TEXT } from "../pruefung.js";
 
 const PLAN = [{
   tag: "KW40", monday: "2026-09-28T00:00:00.000Z",
@@ -102,7 +102,12 @@ describe("Il entre dans le signal du module, et nulle part ailleurs", () => {
     const r = pruefungLauf(monde(PLAN, "68159 Mannheim"));
     expect(r.faelle[0].motiv.join(" ")).toMatch(/Ruhezeit/);
     expect(r.anlegen).toEqual([]);
-    expect(r.bericht[0].grund).toBe("wohnt_in_der_naehe");
+    // LE MOTIF S'EST AFFINÉ LE 02.10, et l'intention de ce cas n'a pas bougé.
+    // Il disait « wohnt_in_der_naehe », qui est vrai mais muet sur ce qu'il
+    // faut faire. Le compte rendu nomme maintenant le plan des Schichten,
+    // parce que c'est lui qu'il faut reprendre.
+    expect(r.bericht[0].grund).toBe("ruhe_aber_nah");
+    expect(UEBERGANGEN_TEXT[r.bericht[0].grund]).toContain("Schichtplan");
   });
 
   it("et `planSignal` n'est PAS touché : la raison vient du module (Q-322)", () => {

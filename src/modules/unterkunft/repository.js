@@ -2030,37 +2030,21 @@ export async function unterkunftProblemMelden({ unterkunftId, text }, akteur) {
 //  secondes, et le registre des actes humains ne doit pas être noyé par le
 //  battement d'une machine.
 // ------------------------------------------------------------
-export const UNTERKUNFT_PRUEFUNG_KEY = "state:unterkunft_pruefung";
-
-const _pruefung = {
-  async lesen() {
-    const r = await sGet(UNTERKUNFT_PRUEFUNG_KEY, {});
-    return r && typeof r === "object" ? r : {};
-  },
-  /** Le dernier tour, écrasé à chaque passage : c'est un ÉTAT courant, pas un
-   *  journal. Garder l'historique des tours d'une machine ferait grossir le
-   *  magasin sans que personne ne le lise jamais. */
-  async merken(lauf) {
-    const l = lauf && typeof lauf === "object" ? lauf : {};
-    const neu = {
-      am: clean(l.am) || new Date().toISOString(),
-      gelesen: !!(l.praemissen && l.praemissen.tragfaehig),
-      fehlt: Array.isArray(l.praemissen && l.praemissen.fehlt) ? l.praemissen.fehlt : [],
-      faelle: Array.isArray(l.faelle) ? l.faelle.length : 0,
-      angelegt: Array.isArray(l.anlegen) ? l.anlegen.length : 0,
-      entfernt: Array.isArray(l.entfernen) ? l.entfernen.length : 0,
-      // Le compte rendu, avec ses causes et ses noms : c'est lui qui rend un
-      // manque visible au lieu de le laisser passer pour un silence.
-      bericht: Array.isArray(l.bericht) ? l.bericht.map((b) => ({
-        grund: clean(b.grund), text: clean(b.text),
-        anzahl: Number(b.anzahl) || 0,
-        namen: Array.isArray(b.namen) ? b.namen.map((n) => clean(n)).filter(Boolean) : [],
-      })) : [],
-    };
-    await sSet(UNTERKUNFT_PRUEFUNG_KEY, neu);
-    queryClient.invalidateQueries({ queryKey: [UNTERKUNFT_PRUEFUNG_KEY] });
-    return neu;
-  },
-};
-export const unterkunftPruefungRepository =
-  seriellesRepository(UNTERKUNFT_PRUEFUNG_KEY, _pruefung, { nurLesen: ["lesen"] });
+// ============================================================
+//  LE COMPTE RENDU DU TOUR N'EST PAS UN MAGASIN — retiré le 02.10.
+//
+//  Il a vécu ici une nuit, sous `state:unterkunft_pruefung`, et trois
+//  gardes de la maison ont rougi d'un coup, chacune avec raison :
+//   · n°158 — une porte qui écrit sans laisser de trace au Verlauf ;
+//   · la garde des écritures muettes — `unterkunft` figure parmi les
+//     modules qui tracent TOUT, et je lui avais fait perdre ce rang ;
+//   · la portée de la sauvegarde — une clé `state:` hors de BACKUP_KEYS
+//     se perd sans bruit à la restauration.
+//
+//  Les trois disent la même chose, et elles ont raison : ce compte rendu
+//  n'est l'acte de personne et ne survit à rien. Il décrit le DERNIER tour
+//  de CETTE session ; après un rechargement, le veilleur repasse dans la
+//  seconde et le réécrit. Le persister n'achetait rien et créait une dette.
+//  Il vit maintenant dans le cache de React Query (`UNTERKUNFT_LAUF_QK`,
+//  pruefung.js), posé par le veilleur et lu par l'écran.
+// ============================================================

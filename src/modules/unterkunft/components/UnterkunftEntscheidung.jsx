@@ -71,7 +71,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 import { euro, clean } from "../../../lib/format.js";
 import {
   unterkunftEntscheidungRepository, unterkunftEntscheidungRegelnRepository,
-  unterkunftZuordnungRepository, unterkunftPruefungRepository, UNTERKUNFT_PRUEFUNG_KEY,
+  unterkunftZuordnungRepository,
 } from "../repository.js";
 import {
   entscheidungFuerMitarbeiter, entscheidungenSortieren, parameterMarken,
@@ -86,7 +86,7 @@ import { tankParameterMarken, TANK_PARAM_TEXT } from "../tankgeld.js";
 // Concept §8 : plusieurs Baustellen proches appartenant au même séjour.
 // WORTLAUT 322 — le signal d'un cas, UNE seule écriture pour l'écran et pour
 // le veilleur d'arrière-plan.
-import { signalFuerFall } from "../pruefung.js";
+import { signalFuerFall, UNTERKUNFT_LAUF_QK } from "../pruefung.js";
 // CONCEPT §8 — ce qui a changé depuis qu'une décision a été prise.
 import { neubewertung } from "../neubewertung.js";
 // WORTLAUT 271 : la mémoire des bons logements, et le bilan prévu contre réel.
@@ -222,8 +222,12 @@ export default function UnterkunftEntscheidung({
   // WORTLAUT 322 — LE DERNIER TOUR DE LA PRUFUNG AUTOMATIQUE, LU ET MONTRE.
   // Sans cette ligne, un ecran vide ne dit pas s il n y a rien a examiner ou
   // si la machine n a rien pu lire.
-  const qLauf = useQuery({ queryKey: [UNTERKUNFT_PRUEFUNG_KEY],
-    queryFn: () => unterkunftPruefungRepository.lesen() });
+  // LE DERNIER TOUR DU VEILLEUR, lu dans le cache de session où il le pose.
+  // `queryFn` ne rend rien : il n'y a RIEN à aller chercher, et c'est juste —
+  // tant qu'aucun tour n'a eu lieu dans cette session, la bannière se tait au
+  // lieu d'affirmer un passage qui n'a pas eu lieu.
+  const qLauf = useQuery({ queryKey: UNTERKUNFT_LAUF_QK,
+    queryFn: () => null, staleTime: Infinity, gcTime: Infinity });
   const letzterLauf = qLauf.isSuccess && qLauf.data && qLauf.data.am ? qLauf.data : null;
   const marken = useMemo(() => [...parameterMarken(regeln), ...tankParameterMarken(regeln)], [regeln]);
   const alleBestaetigt = marken.every((m) => m.marke === "bestaetigt");
@@ -682,9 +686,19 @@ export default function UnterkunftEntscheidung({
                   data-anker="unterkunft-entscheidung.fall.stand" title={tt(STAND_TEXT[d.stand] || d.stand)}>
                   {tt(ORIENTIERUNG_TEXT[d.orientierung] || STAND_TEXT[d.stand] || d.stand)}
                 </span>
+                {/* QUI A POSÉ CETTE FICHE — corrigé le 02.10, mesuré à l'écran.
+                    Cette pastille disait « von Hand » pour TOUTE fiche, y compris
+                    celle que la Prüfung automatique venait d'écrire. C'est le
+                    contraire de la clause 322 : Wilfrid veut que la machine
+                    sélectionne et qu'un homme examine ENSUITE, et l'examen
+                    commence par savoir qui propose. Pire, le travail de la
+                    machine était attribué à un collègue. La source est portée
+                    par la fiche (`quelle`), elle n'est pas devinée ici. */}
                 {d.manuell && (
                   <span className="wchip slate" data-anker="unterkunft-entscheidung.fall.manuell"
-                    title={d.manuell.grund || ""}>{tt("von Hand")}</span>
+                    title={[d.manuell.grund, d.manuell.angelegtVon].filter(Boolean).join(" — ")}>
+                    {tt(String(d.manuell.quelle || "") === "automatisch"
+                      ? "Automatische Prüfung" : "von Hand")}</span>
                 )}
               </header>
               {d.motiv && d.motiv.length > 0 && (
