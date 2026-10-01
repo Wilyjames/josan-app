@@ -4518,6 +4518,19 @@ tr.klickbar:focus-visible{outline:2px solid ${C.amber};outline-offset:-2px}
 .kf-chip.klickbar:focus-visible{outline:2px solid ${C.amber};outline-offset:2px}
 .uk-akt .lbl{display:flex;flex-direction:column;gap:4px;margin:0}
 .kf-lt-akt>.lbl,.kf-item-z>.lbl,.kf-item-z span>.lbl{margin:0;min-width:0}
+/* 01.10.2026 (Wortlaut 308, suite) — LE PLANCHER RENDU AUX COLONNES DE TEXTE,
+   ET A ELLES SEULES. Le balayage des rangees flex (83 cas au zero ecrit) en
+   impute 61 a deux rangees : .kf-item-h et .kf-lt-akt. Le zero y est pose par
+   un selecteur UNIVERSEL (.kf-item-h>*) et par la ligne ci-dessus, et il
+   retire a leurs libelles le plancher naturel de CSS — le defaut de la capture
+   de Wilfrid, au meme endroit, dans d autres ecrans.
+   POURQUOI PAS SUR LE SELECTEUR UNIVERSEL : rendre le plancher a TOUS les
+   enfants le donnerait aussi aux boutons, et un bouton d une icone deviendrait
+   large de dix-huit caracteres. Le zero reste donc leur regle ; seules les
+   colonnes qui portent du TEXTE recoivent le plancher.
+   Le calcul est celui du 01.10 : 18 caracteres, borne a 100% pour que la
+   colonne passe a sa ligne au lieu de pousser la rangee hors de l ecran. */
+.kf-item-h>.lbl,.kf-item-h>.sec-t,.kf-item-h>.kf-item-t,.kf-item-h>.kf-item-g,.kf-item-h>.hint,.kf-item-h>.grow,.kf-item-h>.fns,.kf-lt-akt>.lbl,.kf-lt-akt>.sec-t,.kf-lt-akt>.hint,.kf-lt-akt>.grow,.kf-lt-akt>.fns{min-width:min(100%,18ch)}
 .kf-lt-akt>.lbl:has(.inp.w-text),.kf-item-z span>.lbl:has(.inp.w-text){flex:1 1 24ch}
 .kf-lt-akt>.lbl:has(textarea.inp){flex:1 1 100%} /* 04.09 (16 h 10) : une Notiz de trois lignes prend sa ligne entiere, jamais 29 px a cote des boutons */
 .st-erledigt>summary{cursor:pointer;list-style:none;display:block}
@@ -4856,7 +4869,10 @@ input[type=month].inp{width:calc(15ch + 44px)}
 @media(max-width:560px){.ub-erf-q{flex-direction:column;align-items:stretch;width:100%}.ub-erf-q .inp{width:100%;min-width:0}.ub-erf-row>.bst-ok,.ub-erf-row>.bst-nein{flex:1 1 100%;justify-content:center}}
 .bst-row,.bst-form{gap:10px}
 @media(max-width:390px){.bst-row>.bst-ok,.bst-row>.bst-nein,.bst-form>.bst-nein,.bst-form>.bst-later,.kf-lt-akt>.bst-ok,.kf-lt-akt>.bst-nein{flex:1 1 100%;display:inline-flex;align-items:center;justify-content:center}}
-.kf-item-h>.kf-item-g{margin:0;min-width:0;flex:1 1 auto;overflow-wrap:break-word}
+/* 01.10.2026 (Wortlaut 308) : cette regle vient APRES le plancher pose plus haut et
+   gagnait par l ORDRE, a specificite egale — le plancher n arrivait donc jamais
+   jusqu a cette colonne. Meme calcul, pose ici. */
+.kf-item-h>.kf-item-g{margin:0;min-width:min(100%,18ch);flex:1 1 auto;overflow-wrap:break-word}
 @media(max-width:820px){.antrag-dispo-split{grid-template-columns:1fr}.antrag-dispo-split>.sec:last-child{grid-column:auto}}
 .fp-form>.lbl.fbreit{grid-column:1/-1}
 .sa-typ{flex-wrap:wrap;max-width:100%}

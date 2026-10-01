@@ -19,8 +19,9 @@
 import { describe, it, expect } from "vitest";
 import {
   DECKUNG, DECKUNG_SATZ, REGIME, normAnforderung, anforderungenAusTypen,
-  deckeAnforderung, deckungFuerObjekt,
+  deckeAnforderung, deckungFuerObjekt, deckungAusLesung,
 } from "../deckung.js";
+import { dokumentRegel, DOKUMENT_REGEL_STANDARD } from "../../../modules/verwaltung/logic.js";
 
 const ZIEL = { art: "person", id: "ma-muster" };
 const STICHTAG = "2026-10-15";
@@ -227,5 +228,40 @@ describe("K2 · la synthèse ne cache rien derrière un pourcentage", () => {
 
   it("les huit résultats ont tous leur phrase", () => {
     for (const code of Object.values(DECKUNG)) expect(DECKUNG_SATZ[code], code).toBeTruthy();
+  });
+});
+
+describe("K2 · le pont vers les vraies données de la maison", () => {
+  const TYPEN = [
+    { id: "bahnarzt", name: "Bahnarzt-Untersuchung", pflicht: true },
+    { id: "bue", name: "Prüfungsschein BÜP", voraussetzungFuerFunktionen: ["SIPO"] },
+    { id: "sonst", name: "Sonstiges Papier" },
+  ];
+
+  it("il compose le catalogue et la couverture d'un geste, et dit avec quelle règle", () => {
+    const d = deckungAusLesung({ eintraege: [], stand: STAND_VOLL, typen: TYPEN,
+      regime: REGIME.AUCH_FEHLEND, regelVersion: "2026-10", ziel: ZIEL, stichtag: STICHTAG, funktionen: ["SIPO"] });
+    expect(d.katalog).toEqual({ anzahl: 2, regime: "auch_fehlend", regelVersion: "2026-10", autoritaet: "Verwaltung" });
+    expect(d.ergebnis).toBe(DECKUNG.FEHLT);
+    expect(d.blockierend.sort()).toEqual(["bahnarzt", "bue"]);
+  });
+
+  it("LE RÉGIME EST CELUI DE LA MAISON, pas un second défaut écrit ici", () => {
+    // Si ce fichier réinventait le défaut, les deux divergeraient le jour où
+    // Wilfrid change le sien. On mesure donc qu'ils sont le même.
+    expect(DOKUMENT_REGEL_STANDARD).toBe(REGIME.NUR_ABGELAUFEN);
+    expect(dokumentRegel(null)).toBe(REGIME.NUR_ABGELAUFEN);
+    expect(dokumentRegel({ dokumentRegel: "auch_fehlend" })).toBe(REGIME.AUCH_FEHLEND);
+    // Et sous le régime de production, la même absence ne bloque plus.
+    const d = deckungAusLesung({ eintraege: [], stand: STAND_VOLL, typen: TYPEN,
+      regime: dokumentRegel(null), ziel: ZIEL, stichtag: STICHTAG, funktionen: ["SIPO"] });
+    expect(d.ergebnis).toBe(DECKUNG.FEHLT);
+    expect(d.blockierend, "le régime de production a été durci au passage").toEqual([]);
+  });
+
+  it("une lecture partielle ne devient pas une couverture parce qu elle passe par le pont", () => {
+    const d = deckungAusLesung({ eintraege: [], stand: STAND_LOCH, typen: TYPEN,
+      regime: REGIME.AUCH_FEHLEND, ziel: ZIEL, stichtag: STICHTAG });
+    expect(d.ergebnis).toBe(DECKUNG.NICHT_BEWERTET);
   });
 });

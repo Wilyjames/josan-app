@@ -123,3 +123,62 @@ describe("Wortlaut 308 · le témoin positif : la rangée de la capture", () => 
     expect(wert(rangee, "display")).toBe("flex");
   });
 });
+
+// ============================================================
+//  LA SUITE DU 01.10 : LES DEUX RANGÉES QUE LE BALAYAGE A DÉSIGNÉES.
+//
+//  Le balayage (`flex-zeilen-sweep.mjs`) a compté 83 colonnes au zéro ÉCRIT,
+//  et en a imputé 61 à deux rangées : `.kf-item-h` et `.kf-lt-akt`. Même
+//  défaut que la capture, au même endroit, dans d'autres écrans. Deux
+//  particularités les rendaient invisibles à l'œil :
+//   · le zéro y est posé par un sélecteur UNIVERSEL (`.kf-item-h>*`), donc on
+//     ne le voit pas en cherchant le nom d'une colonne ;
+//   · et une règle plus TARDIVE le reposait sur `.kf-item-g` à spécificité
+//     égale : le plancher écrit plus haut n'arrivait jamais jusqu'à elle.
+//
+//  LE PLANCHER NE VA PAS AUX BOUTONS, et c'est volontaire : rendre un
+//  plancher de 18 caractères à `.kf-item-h>*` rendrait un bouton d'icône large
+//  de dix-huit caractères. Seules les colonnes qui portent du TEXTE le
+//  reçoivent. Le banc le mesure dans les deux sens.
+// ============================================================
+describe("Wortlaut 308 · les deux rangées que le balayage a désignées", () => {
+  const texte = (reihe, spalte) => R.rechnen(
+    [{ tag: "div", classes: [reihe], attrs: {} }, { tag: "span", classes: [spalte], attrs: {} }], { breite: 375 });
+
+  it("les colonnes de TEXTE des deux rangées ont le plancher", () => {
+    const cas = [["kf-item-h", "lbl"], ["kf-item-h", "sec-t"], ["kf-item-h", "kf-item-t"],
+      ["kf-item-h", "kf-item-g"], ["kf-item-h", "hint"], ["kf-item-h", "grow"], ["kf-item-h", "fns"],
+      ["kf-lt-akt", "lbl"], ["kf-lt-akt", "sec-t"], ["kf-lt-akt", "hint"], ["kf-lt-akt", "grow"], ["kf-lt-akt", "fns"]];
+    for (const [reihe, spalte] of cas) {
+      const m = texte(reihe, spalte);
+      const min = m.get("min-width");
+      expect(min, `.${reihe} > .${spalte} n a aucun plancher`).toBeTruthy();
+      expect(String(min.wert), `.${reihe} > .${spalte}`).toMatch(/18ch/);
+    }
+  });
+
+  it("et les BOUTONS ne l ont pas : un bouton d icône ne devient pas large de dix-huit caractères", () => {
+    for (const spalte of ["btn-ghost", "btn-dark", "linkbtn", "iconbtn"]) {
+      const min = texte("kf-item-h", spalte).get("min-width");
+      const v = min ? String(min.wert) : "";
+      expect(v, `.kf-item-h > .${spalte} a reçu le plancher des textes`).not.toMatch(/18ch/);
+    }
+  });
+
+  it("la règle TARDIVE sur .kf-item-g ne repose plus le zéro : l ordre comptait autant que la spécificité", () => {
+    const m = texte("kf-item-h", "kf-item-g");
+    expect(R.durch(m, "min-width")).toMatch(/\.kf-item-h>\.kf-item-g/);
+    expect(String(m.get("min-width").wert)).toMatch(/18ch/);
+    expect(css).not.toMatch(/\.kf-item-h>\.kf-item-g\{margin:0;min-width:0/);
+  });
+
+  it("le plancher tient aussi sur les petits écrans des deux rangées", () => {
+    for (const breite of [320, 375, 620]) {
+      for (const [reihe, spalte] of [["kf-item-h", "lbl"], ["kf-lt-akt", "lbl"]]) {
+        const m = R.rechnen([{ tag: "div", classes: [reihe], attrs: {} },
+          { tag: "span", classes: [spalte], attrs: {} }], { breite });
+        expect(String(m.get("min-width").wert), `.${reihe} .${spalte} à ${breite}`).toMatch(/18ch/);
+      }
+    }
+  });
+});
