@@ -231,7 +231,9 @@ const MESURE_ENTSCHEIDUNG = `(() => {
   // vert sur une liste vide.
   const TANK_FELDER = ["tankAufmerksamkeitAbEuro", "tankAufmerksamkeitAbTagen",
     "tankHochAbEuro", "ruheHinweisAbTagenInFolge"];
-  const txt = (document.body.textContent || "").replace(/\\s+/g, " ");
+  const txt = ((() => { const c = document.body.cloneNode(true);
+    c.querySelectorAll("style, script, noscript").forEach((x) => x.remove());
+    return c.textContent || ""; })()).replace(/\\s+/g, " ");
   const boite = (el) => { const r = el.getBoundingClientRect();
     return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) }; };
   const titre = [...document.querySelectorAll(".uke-titel")].map((e) => ({
@@ -309,7 +311,9 @@ const MESURE_ENTSCHEIDUNG = `(() => {
 
 /** Ce que le Leitstand Kraftstoff DIT du controle obligatoire. */
 const MESURE_FREIGABE = `(() => {
-  const txt = (document.body.textContent || "").replace(/\\s+/g, " ");
+  const txt = ((() => { const c = document.body.cloneNode(true);
+    c.querySelectorAll("style, script, noscript").forEach((x) => x.remove());
+    return c.textContent || ""; })()).replace(/\\s+/g, " ");
   const boite = (el) => { const r = el.getBoundingClientRect();
     return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) }; };
   const reperes = [...document.querySelectorAll('[data-anker="kraftstoff.anfrage.unterkunft-pruefung"]')]
@@ -347,7 +351,9 @@ const MESURE_FREIGABE = `(() => {
 
 /** Ce que le Wochenplan DIT : il previent, il ne bloque pas (273 ③). */
 const MESURE_WOCHENPLAN = `(() => {
-  const txt = (document.body.textContent || "").replace(/\\s+/g, " ");
+  const txt = ((() => { const c = document.body.cloneNode(true);
+    c.querySelectorAll("style, script, noscript").forEach((x) => x.remove());
+    return c.textContent || ""; })()).replace(/\\s+/g, " ");
   const boite = (el) => { const r = el.getBoundingClientRect();
     return { x: Math.round(r.left), y: Math.round(r.top), w: Math.round(r.width), h: Math.round(r.height) }; };
   const banniere = [...document.querySelectorAll(".geld-banner")]
@@ -363,9 +369,27 @@ const MESURE_WOCHENPLAN = `(() => {
     .filter((b) => /Plan an alle senden|Plan à tous|Send plan to all|ffentlichen|Woche freigeben/i.test(b.textContent || ""))
     .map((b) => ({ texte: (b.textContent || "").replace(/\\s+/g, " ").trim().slice(0, 60),
       desactive: !!b.disabled, titre: (b.getAttribute("title") || "").slice(0, 200) }));
+  // 01.10.2026 — POURQUOI LE REPERE ⛽ COMPTE ZERO. Le tour precedent rendait
+  // « 0 » sans que je puisse distinguer « aucun homme n atteint les seuils sur
+  // cette semaine » de « la table n est pas rendue » ou « mon selecteur la
+  // rate ». Trois faits se relevent donc : la table existe-t-elle, porte-t-elle
+  // des pastilles, et quelle semaine est a l ecran. Un zero explique n est plus
+  // un zero muet.
+  const diagnostic = {
+    tables: document.querySelectorAll("table").length,
+    zellen: document.querySelectorAll("td").length,
+    chips: document.querySelectorAll(".wchip").length,
+    semaine: (() => {
+      const s = document.querySelector("select");
+      return { choix: s ? s.value : null,
+        titres: [...document.querySelectorAll("h2, h3")]
+          .map((e) => (e.textContent || "").replace(/\\s+/g, " ").trim())
+          .filter(Boolean).slice(0, 3) };
+    })(),
+  };
   return { banniere, repereTank, publier,
     colonneHaus: document.querySelectorAll("td .wchip").length,
-    corps: txt.slice(0, 300) };
+    diagnostic, corps: txt.slice(0, 300) };
 })()`;
 
 export const probe = {
