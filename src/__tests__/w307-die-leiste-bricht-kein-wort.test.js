@@ -1,0 +1,105 @@
+// ============================================================
+//  01.10.2026 — CLAUSE 307 · LA BARRE DU BAS NE COUPE AUCUN MOT EN DEUX.
+//
+//  CE QUE WILFRID A VU, mot pour mot : « même dans le baustellepostfach la vue
+//  mobile est catastrophique … les ecriture s ecrive a la verticale … il ya
+//  bcp d ecriture et bcp de panel qui sont catastrophique en vue mobile ».
+//  Sur sa capture, la barre du bas rend « Entscheidu / ngen ».
+//
+//  CE QUE J'AI MESURÉ À L'ÉCRAN le 01.10 (local, profil dispo, 375 px, deux
+//  relevés concordants). Chaque bouton reçoit 71 px, et le libellé est mesuré
+//  dans la police rendue :
+//    · « Baustellen-Postfach » : 116 px pour 71 — cassé ;
+//    · « Entscheidungen »      :  93 px pour 71 — cassé ;
+//    · « Zahlen-Cockpit »      :  89 px pour 71 — cassé ;
+//    · « Berichte » (48) et « Mehr » (30) tiennent.
+//
+//  ET AUCUN REMÈDE CSS NE LE RÉPARE, mesuré aussi : `hyphens:auto` avec et
+//  sans préfixe (la racine porte pourtant `lang="de-DE"`) et `word-break:
+//  keep-all` ne changent RIEN — le dictionnaire de césure allemand n'opère pas
+//  dans ce navigateur. C'est pourquoi la réponse ne pouvait pas être du style
+//  seul, et pourquoi elle a dû être tranchée (clause 301, trois parties).
+//
+//  POURQUOI LA RÈGLE EN PLACE NE SUFFISAIT PAS, et ce n'est pas une faute de
+//  qui l'a écrite : son commentaire dit « jamais au milieu de leur premier
+//  mot », et c'est vrai des CINQ libellés à plusieurs mots qu'elle a mesurés.
+//  Un libellé d'UN SEUL mot plus large que son bouton n'était pas dans ces
+//  cinq cas, et `overflow-wrap:break-word` le casse.
+//
+//  CE BANC EST ROUGE TANT QUE LA DÉCISION N'EST PAS POSÉE, et c'est son rôle :
+//  il nomme ce qui manque au lieu d'attendre en silence. La partie ① (trois
+//  boutons plus « Mehr », donc `anzahl` à 3) vit dans `src/legacy/App.jsx`
+//  l.3829 et ne m'appartient pas ; les parties ② et ③ sont du style.
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
+import { css } from "../styles.js";
+import { resolveur, ohneKommentare } from "./_kaskade.js";
+
+const R = resolveur(css);
+const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
+
+/** La pile d'un libellé de la barre : la barre, le bouton, le `span`. */
+const pileLabel = (breite) => ({
+  pile: [
+    { tag: "nav", classes: ["mobbar"], attrs: { "data-anker": "mobbar" } },
+    { tag: "button", classes: [], attrs: {} },
+    { tag: "span", classes: [], attrs: {} },
+  ],
+  breite,
+});
+const val = (prop, breite) => {
+  const { pile } = pileLabel(breite);
+  return R.wert(R.rechnen(pile, { breite }), prop);
+};
+
+describe("① la barre tient TROIS entrées plus « Mehr » au téléphone", () => {
+  it("l'hôte ne demande plus quatre entrées : à 375 px, quatre cases font 94 px et non 71", () => {
+    // 375 / 5 cases = 71 px ; 375 / 4 = 94. « Entscheidungen » mesure 93 px et
+    // « Zahlen-Cockpit » 89 : les deux tiennent à 94, aucun des deux à 71.
+    // La ligne est `mobbarAnsichten(NAVS, nutzung, { aktuell: view, anzahl: N })`.
+    const m = ohneKommentare(APP).match(/mobbarAnsichten\([^)]*anzahl\s*:\s*(\d+)/);
+    expect(m, "l'appel de `mobbarAnsichten` est introuvable dans l'hôte").toBeTruthy();
+    expect(Number(m[1]), "la barre demande encore quatre entrées : chaque bouton garde 71 px").toBe(3);
+  });
+});
+
+describe("② un libellé composé se coupe à son trait d'union, et nulle part ailleurs", () => {
+  it("les libellés de la barre n'autorisent plus la coupure au milieu d'un mot", () => {
+    // `break-word` coupe où il peut dès qu'un mot dépasse ; `normal` ne coupe
+    // qu'aux points de césure naturels, et le trait d'union en est un. C'est
+    // ce qui rend « Baustellen- / Postfach » licite et « Entscheidu / ngen »
+    // impossible — la distinction exacte du défaut n°303.
+    for (const breite of [320, 375]) {
+      expect(val("overflow-wrap", breite), `overflow-wrap à ${breite}`).not.toBe("break-word");
+      expect(val("overflow-wrap", breite), `overflow-wrap à ${breite}`).not.toBe("anywhere");
+      expect(val("word-break", breite), `word-break à ${breite}`).not.toBe("break-all");
+    }
+  });
+
+  it("TÉMOIN — le résolveur lit bien cette propriété sur cette pile", () => {
+    // Sans ce témoin, un sélecteur qui cesserait de matcher rendrait le cas
+    // ci-dessus vert pour toujours : `null` n'est ni `break-word` ni `anywhere`.
+    const R2 = resolveur(".mobbar button span{overflow-wrap:break-word}");
+    const { pile } = pileLabel(375);
+    expect(R2.wert(R2.rechnen(pile, { breite: 375 }), "overflow-wrap")).toBe("break-word");
+  });
+
+  it("et rien ne met d'ellipse : la clause 270 ③ l'interdit", () => {
+    for (const breite of [320, 375]) {
+      expect(val("text-overflow", breite), `text-overflow à ${breite}`).not.toBe("ellipsis");
+    }
+  });
+});
+
+describe("③ sous 340 px, c'est TOUTE la barre qui change de cran", () => {
+  it("la taille des libellés descend d'un cran, et la même pour tous les boutons", () => {
+    // Ce n'est pas « deux tailles dans un même menu », que la décision 49
+    // refuse : c'est UNE taille pour toute la barre à cette largeur. Le banc
+    // le vérifie en comparant la valeur à 320 px à celle de 375 px.
+    const petit = val("font-size", 320);
+    const normal = val("font-size", 375);
+    expect(petit, "aucune taille n'est posée pour la barre à 320 px").toBeTruthy();
+    expect(petit, "la barre ne descend pas d'un cran sous 340 px").not.toBe(normal);
+  });
+});
