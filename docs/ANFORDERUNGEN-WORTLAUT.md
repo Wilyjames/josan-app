@@ -7313,3 +7313,10 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    dans l'écran Unterkunft ne vit plus dans le seul état du composant : il
    se range, et le tour automatique de la clause 322 le lit. Un dossier que
    quelqu'un voit jugeable à l'écran l'est aussi pour la vérification.]
+
+« travaille sur le 2, 3, 4 maintenant.. »
+
+[→ suite de la clause 340, le 02.10.2026 vers 01h27 : les points 2, 3 et 4 se
+   font MAINTENANT, sans attendre la bascule : le Planungsassistent (lots E à
+   I), le Josan-Assistent (lots restants) et le concept SMART (la septième
+   dimension, la mémoire d'expérience).]

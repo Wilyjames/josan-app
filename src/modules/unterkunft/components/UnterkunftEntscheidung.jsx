@@ -91,6 +91,9 @@ import { signalFuerFall } from "../pruefung.js";
 import { neubewertung } from "../neubewertung.js";
 // WORTLAUT 271 : la mémoire des bons logements, et le bilan prévu contre réel.
 import { bekannteUnterkuenfte, prognoseAusDossier, istBilanz, bilanzGesamt, NAEHE_TEXT } from "../erfahrung.js";
+// 01.10.2026 · S6 — la carte « Erfahrung » (leçons de la maison, §4).
+import ErfahrungAbschnitt from "../../erfahrung/components/ErfahrungAbschnitt.jsx";
+import { kundeFuerBaustelle } from "../../../lib/erfahrung/lesen.js";
 import { heuteIso, berlinDatum } from "../../../lib/dates.js";
 
 // ------------------------------------------------------------
@@ -917,6 +920,21 @@ export default function UnterkunftEntscheidung({
                   </div>
                 );
               })()}
+              {/* 01.10.2026 · S6 — L'ERFAHRUNGSGEDÄCHTNIS QUAND UNE UNTERKUNFT
+                  EST EXAMINÉE (concept concret v1, §4 : « Lors du précédent
+                  séjour, l'arrivée après 22 h n'était pas possible »). La
+                  situation est le chantier, l'offre tapée et le client du
+                  plan ; l'action ouvre le lien de l'offre, et seulement s'il
+                  est une adresse web. */}
+              {!eintrag && (
+                <div data-anker="erfahrung.wirt">
+                  <ErfahrungAbschnitt bereich="unterkunft" toast={toast}
+                    kontext={{ baustelle: clean(d.baustelle) || null, unterkunft: clean(ang.name) || null,
+                      kunde: kundeFuerBaustelle(weeks, d.baustelle) }}
+                    aktionen={/^https?:\/\//i.test(clean(ang.lien))
+                      ? { ankunft_pruefen: () => window.open(clean(ang.lien), "_blank", "noopener") } : null} />
+                </div>
+              )}
               {!eintrag && (
                 <div className="uke-angebot">
                   {/* UNE DE NOS MAISONS, OU UNE OFFRE EXTERNE. Choisir une
