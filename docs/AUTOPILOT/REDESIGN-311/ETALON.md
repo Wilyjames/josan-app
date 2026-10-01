@@ -55,6 +55,33 @@ Chacune a été mesurée sur un écran réel le 01.10. Elles ne sont pas des avi
 3. Aucun `outline:none` sans anneau de remplacement.
 4. **Aucun `data-anker` déplacé ni renommé.** Ils portent les recettes de la clause 310, et quatre fenêtres écrivent des sondes dessus en ce moment. Redessiner, c'est changer la mise en page, pas les prises.
 
+## 5 bis. Les classes sont des prises, elles aussi
+
+L'interdit sur les `data-anker` ne suffit pas : **les recettes de la campagne visent encore des CLASSES**. Le tour en cours vient d'échouer sur `.uk-karte` et `.uk-empty` de l'écran Unterkünfte, pour cette seule raison.
+
+Mesuré le 01.10 sur `scripts/v10/schirm/proben/` : **948 classes** sont visées par au moins une sonde, et les plus visées sont exactement celles qu'un redessin touche en premier.
+
+| classe | sondes qui la visent |
+|---|---|
+| `.sec` | 147 |
+| `.sec-t` | 143 |
+| `.modal-bg` | 141 |
+| `.kf-item` | 137 |
+| `.inp` | 136 |
+| `.btn-prim` | 128 |
+| `.tbl` | 114 |
+| `.wchip` | 82 |
+
+**La règle**, avant de renommer ou de retirer une classe :
+
+```bash
+grep -rl "\.ma-classe" scripts/v10/schirm/proben/
+```
+
+Si une sonde la vise, **la classe reste**, ou la sonde est corrigée dans le MÊME commit. Jamais dans un commit suivant : entre les deux, la campagne est rouge pour une raison qui n'est pas un défaut de l'app.
+
+Et la nuance qui évite une peur inutile : **changer ce qu'une classe FAIT ne casse rien**. Poser un plancher sur `.fakt .sec-t` laisse les 143 sondes la trouver. C'est le NOM qui est une prise, pas la règle.
+
 ## 6. La preuve qu'un écran est fini
 
 Un écran n'est pas redessiné tant que les six points suivants ne sont pas rendus, dans `docs/AUTOPILOT/REDESIGN-311/<écran>/`.
