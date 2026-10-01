@@ -260,6 +260,34 @@ export const PRUEFUNG_AKTEUR = "Automatische Prüfung";
 /** La source d'un candidat : la machine, ou une main. */
 export const KANDIDAT_QUELLEN = Object.freeze(["automatisch", "hand"]);
 
+/** POURQUOI UN CAS N'A PAS ÉTÉ INSCRIT, et chaque cause a sa phrase.
+ *
+ *  Demandé par la fenêtre intégratrice (Q-322, docs/DECISIONS-21-57-
+ *  TRANCHEES-2026-10-01.md) : « l'homme au domicile inconnu n'est pas
+ *  inscrit, d'accord, mais le compte rendu du tour le NOMME, sinon le
+ *  manque devient invisible. »
+ *
+ *  Et les causes NE SE CONFONDENT PAS. L'estimation de proximité vaut la
+ *  chaîne vide dans DEUX cas qui n'ont rien à voir : on ne connaît pas le
+ *  domicile de l'homme, ou on ne connaît pas l'adresse du chantier. La
+ *  première se répare dans sa fiche, la seconde dans le carnet d'adresses.
+ *  Les mettre sous un même mot ferait chercher au mauvais endroit. */
+export const UEBERGANGEN_TEXT = Object.freeze({
+  wohnort_unbekannt: "Wohnort unbekannt",
+  baustellen_adresse_unbekannt: "Adresse der Baustelle unbekannt",
+  wohnt_in_der_naehe: "wohnt in der Nähe",
+  kein_objekt: "keine Grundlage für eine Unterkunft",
+});
+
+/** La cause, lue sur le dossier et jamais devinée. */
+export function uebergangenGrund(fall) {
+  const f = fall || {};
+  if (!clean(f._start)) return "wohnort_unbekannt";
+  if (!clean(f._ziel)) return "baustellen_adresse_unbekannt";
+  if (clean(f.plzStufe) === "nah") return "wohnt_in_der_naehe";
+  return "kein_objekt";
+}
+
 /** La clé d'un candidat, la MÊME que celle du refus de doublon de la porte
  *  (`kandidatHinzufuegen`) : la personne, la Baustelle, le premier jour. */
 export function kandidatSchluessel({ mitarbeiterName, baustelle, von } = {}) {
@@ -294,7 +322,7 @@ export function kandidatenAuswahl({ faelle = [], kandidaten = [], praemissen = n
   const prem = praemissen || { tragfaehig: true };
   // ④ Un tour qui n'a pas lu le plan ne conclut rien, et surtout n'efface rien.
   if (!prem.tragfaehig)
-    return { anlegen: [], entfernen: [], grund: "nicht gelesen" };
+    return { anlegen: [], entfernen: [], uebergangen: [], bericht: [], grund: "nicht gelesen" };
 
   const vorhanden = new Map();
   for (const k of kandidaten || []) {
@@ -303,6 +331,7 @@ export function kandidatenAuswahl({ faelle = [], kandidaten = [], praemissen = n
   }
 
   const anlegen = [];
+  const uebergangen = [];
   const gewaehlt = new Set();
   for (const f of faelle || []) {
     // La sélection, et c'est le §3 du concept : seuls les cas « Unterkunft
@@ -345,7 +374,16 @@ export function kandidatenAuswahl({ faelle = [], kandidaten = [], praemissen = n
     const objekt = f.stand === "kandidat"
       || familien.includes("kosten")
       || (clean(f.plzStufe) && clean(f.plzStufe) !== "nah");
-    if (!objekt) continue;
+    if (!objekt) {
+      // ELLE NE PASSE PAS EN SILENCE. Un tour qui écarte sans le dire rend
+      // le manque invisible : personne ne saurait qu'il faut compléter une
+      // fiche ou un carnet d'adresses pour que l'examen devienne possible.
+      uebergangen.push({
+        mitarbeiterName: clean(f.mitarbeiterName), baustelle: clean(f.baustelle),
+        grund: uebergangenGrund(f),
+      });
+      continue;
+    }
     // LA PÉRIODE SE LIT SUR LE DOSSIER JUGÉ, pas sur le cas d entree.
     // Pris par son propre banc : `entscheidungKern` transforme `tage` en
     // `tageInFolge: {von, bis, laenge}`, et mon premier jet lisait `f.tage`,
@@ -387,7 +425,18 @@ export function kandidatenAuswahl({ faelle = [], kandidaten = [], praemissen = n
       grund: "Nicht mehr im Plan: der Einsatz ist weg, verschoben oder braucht kein Bett mehr." });
   }
 
-  return { anlegen, entfernen, grund: "" };
+  // LE COMPTE RENDU : combien par cause, et les noms. Un nombre seul ferait
+  // « 3 übergangen » sans qu'on sache lesquels ni pourquoi.
+  const bericht = {};
+  for (const u of uebergangen) {
+    const b = bericht[u.grund] || { grund: u.grund, text: UEBERGANGEN_TEXT[u.grund] || u.grund,
+      anzahl: 0, namen: [] };
+    b.anzahl += 1;
+    if (!b.namen.includes(u.mitarbeiterName)) b.namen.push(u.mitarbeiterName);
+    bericht[u.grund] = b;
+  }
+  return { anlegen, entfernen, uebergangen,
+    bericht: Object.values(bericht).sort((a, b) => b.anzahl - a.anzahl), grund: "" };
 }
 
 // ------------------------------------------------------------
@@ -444,7 +493,7 @@ export function pruefungLauf({ regeln = null, kandidaten = [], jetztIso = null, 
   const praemissen = praemissenLesen({ ...quellen, regeln });
   if (!praemissen.tragfaehig)
     return { am: clean(jetztIso) || new Date().toISOString(), praemissen,
-      faelle: [], anlegen: [], entfernen: [], grund: "nicht gelesen" };
+      faelle: [], anlegen: [], entfernen: [], uebergangen: [], bericht: [], grund: "nicht gelesen" };
   const eingang = faelleAusPlan(quellen);
   const faelle = eingang.map((f) => {
     const { signal } = signalFuerFall({ fall: f, regeln });
@@ -467,7 +516,12 @@ export function pruefungLauf({ regeln = null, kandidaten = [], jetztIso = null, 
     // selection en a besoin et que le noyau ne les renvoie pas : la proximite
     // estimee (l heuristique PLZ) et les familles du signal. Les recopier ici
     // n est pas un second calcul : c est le meme objet, transporte.
-    return { ...d, plzStufe: f.plzStufe || "", signalFamilien: (d.signal && d.signal.familien) || [] };
+    return { ...d, plzStufe: f.plzStufe || "",
+      // Les DEUX adresses, pour que la cause d'un inconnu se distingue : le
+      // domicile se répare dans une fiche, l'adresse du chantier dans le
+      // carnet. Elles servent à NOMMER un manque, jamais à être affichées.
+      _start: f._start || "", _ziel: f._ziel || "",
+      signalFamilien: (d.signal && d.signal.familien) || [] };
   });
   const auswahl = kandidatenAuswahl({ faelle, kandidaten, praemissen });
   return { am: clean(jetztIso) || new Date().toISOString(), praemissen, faelle, ...auswahl };

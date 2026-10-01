@@ -22,6 +22,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { kandidatenAuswahl, kandidatSchluessel, motivText, pruefungLauf,
+  UEBERGANGEN_TEXT, uebergangenGrund,
   PRUEFUNG_AKTEUR, KANDIDAT_QUELLEN } from "../pruefung.js";
 import { orientierungVon } from "../entscheidung.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
@@ -357,5 +358,85 @@ describe("Une liste qui contient tout le monde ne protège personne", () => {
     // qui citent une mesure.
     const code = bloc.split("\n").filter((l) => !l.trim().startsWith("//")).join("\n");
     expect(code).not.toMatch(/[0-9]/);
+  });
+});
+
+// ------------------------------------------------------------
+//  ⑥ CE QUI A ÉTÉ ÉCARTÉ SE NOMME — Q-322.
+//
+//  Demandé par la fenêtre intégratrice (docs/DECISIONS-21-57-TRANCHEES-
+//  2026-10-01.md, section Q-322) : « l'homme au domicile inconnu n'est pas
+//  inscrit, d'accord, mais le compte rendu du tour le NOMME, sinon le manque
+//  devient invisible. »
+//
+//  Et les CAUSES ne se confondent pas : l'estimation de proximité vaut la
+//  chaîne vide dans deux cas qui n'ont rien à voir — le domicile inconnu se
+//  répare dans une fiche, l'adresse du chantier dans le carnet d'adresses.
+// ------------------------------------------------------------
+describe("Un tour qui écarte quelqu'un le nomme, et dit pourquoi", () => {
+  const PLAN = [{
+    tag: "KW40", monday: "2026-09-28T00:00:00.000Z",
+    blocks: [{
+      titles: { 0: "Musterstadt", 1: "Musterstadt", 2: "Musterstadt", 3: "Musterstadt", 4: "Musterstadt" },
+      days: { 0: { uhrzeit: "07:00-16:00" }, 1: { uhrzeit: "07:00-16:00" }, 2: { uhrzeit: "07:00-16:00" },
+        3: { uhrzeit: "07:00-16:00" }, 4: { uhrzeit: "07:00-16:00" } },
+      pers: [{ perDay: { 0: { gemeldet: "Anton Muster" }, 1: { gemeldet: "Anton Muster" },
+        2: { gemeldet: "Anton Muster" }, 3: { gemeldet: "Anton Muster" }, 4: { gemeldet: "Anton Muster" } } }],
+    }],
+  }];
+  const monde = (start, baustellenAdr) => ({
+    weeks: PLAN, mitarbeiter: [{ id: "m1", name: "Anton Muster", start }],
+    baustellenAdr, unterkuenfte: [], zuordnungen: [], tankAnfragen: [], distanzMatrix: {},
+    regeln: { fahrtRegel: "tankgeld", verbrauchL100: 8, preisEurL: 2 },
+    heute: "2026-09-28", kandidaten: [] });
+  const ADR = { Musterstadt: "68159 Mannheim Hbf" };
+
+  it("domicile inconnu : pas inscrit, mais NOMMÉ avec sa cause", () => {
+    const r = pruefungLauf(monde("", ADR));
+    expect(r.anlegen).toEqual([]);
+    expect(r.bericht).toHaveLength(1);
+    expect(r.bericht[0].grund).toBe("wohnort_unbekannt");
+    expect(r.bericht[0].text).toBe("Wohnort unbekannt");
+    expect(r.bericht[0].anzahl).toBe(1);
+    expect(r.bericht[0].namen).toEqual(["Anton Muster"]);
+  });
+
+  it("adresse du chantier inconnue : une AUTRE cause, et une autre phrase", () => {
+    const r = pruefungLauf(monde("90402 Nürnberg", {}));
+    expect(r.bericht[0].grund).toBe("baustellen_adresse_unbekannt");
+    // Les deux se répareraient à des endroits différents : les confondre
+    // ferait chercher dans la mauvaise fiche.
+    expect(r.bericht[0].grund).not.toBe("wohnort_unbekannt");
+  });
+
+  it("il habite à côté : écarté, nommé, et la phrase ne l'accuse de rien", () => {
+    const r = pruefungLauf(monde("68159 Mannheim", ADR));
+    expect(r.bericht[0].grund).toBe("wohnt_in_der_naehe");
+    expect(r.bericht[0].text).toBe("wohnt in der Nähe");
+  });
+
+  it("personne d'écarté : le compte rendu est VIDE, pas absent", () => {
+    const r = pruefungLauf(monde("90402 Nürnberg", ADR));
+    expect(r.anlegen).toHaveLength(1);
+    expect(r.bericht).toEqual([]);
+    expect(r.uebergangen).toEqual([]);
+  });
+
+  it("un tour qui n'a rien lu porte les MÊMES champs : une forme stable", () => {
+    // Une forme qui change selon le chemin se lit comme une absence chez
+    // l'appelant (la leçon du n°450).
+    const r = pruefungLauf({ ...monde("90402 Nürnberg", ADR), weeks: null });
+    expect(r.bericht).toEqual([]);
+    expect(r.uebergangen).toEqual([]);
+    expect(r.grund).toBe("nicht gelesen");
+  });
+
+  it("la cause se LIT sur le dossier, elle ne se devine pas", () => {
+    expect(uebergangenGrund({})).toBe("wohnort_unbekannt");
+    expect(uebergangenGrund({ _start: "a" })).toBe("baustellen_adresse_unbekannt");
+    expect(uebergangenGrund({ _start: "a", _ziel: "b", plzStufe: "nah" })).toBe("wohnt_in_der_naehe");
+    expect(uebergangenGrund({ _start: "a", _ziel: "b", plzStufe: "" })).toBe("kein_objekt");
+    // Chaque cause a sa phrase, et aucune n'est muette.
+    for (const g of Object.keys(UEBERGANGEN_TEXT)) expect(UEBERGANGEN_TEXT[g].length).toBeGreaterThan(5);
   });
 });
