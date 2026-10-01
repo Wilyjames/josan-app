@@ -10820,6 +10820,22 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .lnp-v-kopf>button{min-height:var(--tap)}
 .lnp-v-pdf{width:100%;height:60vh;min-height:320px;border:1px solid ${C.line};
  border-radius:8px;background:${C.paper}}
+/* L3b · 01.10.2026 : la tache de la file unique sur la ligne (section 8), la
+   reference d une piece a cheval (decision 30), les propositions motivees et
+   les points a verifier (section 9), la passerelle classique (section 12). */
+.lnp-aufgabe,.lnp-uebergang,.lnp-pruefen{display:flex;flex-wrap:wrap;align-items:center;
+ gap:var(--sp-1) var(--sp-2);min-width:0;color:${C.slate};font-size:var(--fs-xs);
+ overflow-wrap:break-word}
+.lnp-aufgabe>button{min-height:var(--tap)}
+.lnp-uebergang,.lnp-pruefen{padding:var(--sp-2);border:1px solid ${C.line};
+ border-radius:8px;background:${C.card}}
+.lnp-referenz{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0;
+ padding:var(--sp-1) var(--sp-2);border:1px dashed ${C.line};border-radius:8px;
+ color:${C.slate};font-size:var(--fs-xs);overflow-wrap:break-word}
+.lnp-vorschlaege{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.lnp-vorschlag{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);
+ min-width:0;font-size:var(--fs-xs);overflow-wrap:break-word}
+.lnp-vorschlag>button{min-height:var(--tap)}
 @media(min-width:900px){
  /* L APERCU A COTE, SUR ORDINATEUR (concept, section 3). */
  .lnp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);

@@ -393,7 +393,9 @@ export function postfachRechte(drole, schreibRechte = null) {
     const darf = sieht && schreibt;
     out[g] = {
       darf, bereich: POSTFACH_BEREICH,
-      grund: darf ? null : (sieht ? RECHT_TEXT.schreiben : RECHT_TEXT.sehen),
+      // Le motif le plus PRÉCIS pour un geste d'écriture : le droit d'écrire
+      // d'abord (c'est lui que la porte jugera), la vue ensuite.
+      grund: darf ? null : (!schreibt ? RECHT_TEXT.schreiben : RECHT_TEXT.sehen),
       getrennt: !NICHT_GETRENNT.has(g),
     };
   }
