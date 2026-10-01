@@ -7111,6 +7111,17 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       const erg=await baustelleSidecarsLoeschen(plan,{wer:werLoescht,grund:"Baustelle im Einsatzplan gelöscht"});
       const proWoche={};plan.refs.forEach(r=>(proWoche[r.weekTag]||(proWoche[r.weekTag]=new Set())).add(r.bi));
       data.weeks.forEach((w,i)=>{const ids=proWoche[w.tag];if(ids)updateWeek(i,nw=>{nw.blocks=nw.blocks.filter((_,idx)=>!ids.has(idx));});});
+      // 01.10.2026 · Wortlaut 334 (semoir lnb-boxen, 23 h 09) — LE DETAIL OUVERT
+      // SUIT SON KASTEN QUAND LES POSITIONS SE DECALENT. `openBi` est une
+      // POSITION dans la semaine. Un Kasten pose pendant que la cascade
+      // travaillait garde la sienne ; mais les blocs supprimes viennent d etre
+      // retires de la liste, donc tout ce qui etait derriere eux recule. Sans
+      // ce recalage, le detail du Kasten neuf pointait sur son voisin, ou sur
+      // rien : il « se refermait avant d etre nomme ».
+      const wegHier=proWoche[week.tag];
+      if(wegHier&&wegHier.size){
+        const nachruecken=(o)=>(o==null?o:wegHier.has(o)?null:o-[...wegHier].filter(x=>x<o).length);
+        setOpenBi(nachruecken);setPostfachBi(nachruecken);}
       setHinweise(await sGet("state:hinweise",{}));
       setLnState(await sGet("state:ln",{}));
       await Promise.allSettled([...maZiele.keys()].map(id=>
