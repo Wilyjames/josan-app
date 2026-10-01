@@ -502,9 +502,14 @@ export default function Zeiterfassung({
       return;
     }
     const grund = clean(g.text);
+    // 01.10.2026 · clause 310, constat ② : le retrait « nach Plan » rend les
+    // lignes qu'il a SAUTÉES (`uebersprungen`, avec leur motif), et l'écran
+    // disait « Zurückgenommen. » sans les nommer. Elles se disent maintenant.
+    let uebersprungen = [];
     if (e.art === "nach_plan") {
-      await zeitbefundRepository.kastenNachPlanZuruecknehmen({ eintraege: e.eintraege,
+      const r = await zeitbefundRepository.kastenNachPlanZuruecknehmen({ eintraege: e.eintraege,
         akteur, rolle: drole, grund });
+      uebersprungen = (r && Array.isArray(r.uebersprungen)) ? r.uebersprungen : [];
     } else if (e.art === "qualifizierung") {
       for (const z of e.zeilen || []) {
         await zeitbefundRepository.qualifizierungZuruecknehmen({ sid: z.sid, tag: z.tag,
@@ -515,7 +520,12 @@ export default function Zeiterfassung({
         akteur, rolle: drole, grund });
     }
     setRuecknahmen((l) => l.filter((x) => x.ts !== e.ts));
-    sage(tt("Zurückgenommen."));
+    if (uebersprungen.length) {
+      sage(tt("Zurückgenommen.") + " " + tt("Nicht zurückgenommen") + ": "
+        + uebersprungen.map((u) => u.name + " (" + tt(u.grund) + ")").join(", "), "warn");
+    } else {
+      sage(tt("Zurückgenommen."));
+    }
   });
 
   // ------------------------------------------------------------
@@ -872,6 +882,17 @@ function ZeiterfassungZeile({ z, darf, refus, laeuft, sicht, zelle, setZelle,
   const [von, setVon] = useState((z.ist && z.ist.von) || "");
   const [bis, setBis] = useState((z.ist && z.ist.bis) || "");
   const [grund, setGrund] = useState(z.praesenz.grund || "");
+  // 01.10.2026 · Wortlaut 311, constat ① de la clause 310 (VÉRIFIÉ À L'ÉCRAN :
+  // build de démonstration, porte Durchführung › « zeit ») — LE VERROU MORT.
+  // Choisir « abwesend » appelait la porte avec un motif vide ; la porte
+  // refusait (« Grund ist Pflicht »), la liste revenait à l'état d'avant, et
+  // le champ du motif n'apparaissait QUE sur une ligne déjà « abwesend » :
+  // aucune absence ne pouvait être posée par cet écran. Désormais le choix
+  // « abwesend » OUVRE le champ sans rien écrire, et c'est le motif saisi qui
+  // pose l'absence par la même porte. Aucune règle n'est assouplie : sans
+  // motif, rien ne part.
+  const [abwesendOffen, setAbwesendOffen] = useState(false);
+  const zeigtAbwesend = z.praesenz.status === "abwesend" || abwesendOffen;
   // L'état dérivé se repose quand la ligne change de valeur en magasin, sans
   // effet : schéma « état dérivé du rendu précédent » (doc React), le même que
   // PraesenzKontrolle emploie depuis le 10.09.
@@ -951,21 +972,35 @@ function ZeiterfassungZeile({ z, darf, refus, laeuft, sicht, zelle, setZelle,
         </span>
         <div className="ze-zeit" data-zelle={zid("praesenz")} tabIndex={0}
           onFocus={() => setZelle(zid("praesenz"))}>
-          <select className="inp ze-inp" value={z.praesenz.status} aria-label={tt("Präsenz")}
+          <select className="inp ze-inp" value={abwesendOffen ? "abwesend" : z.praesenz.status} aria-label={tt("Präsenz")}
             data-anker="ze-praesenz-wahl" disabled={!!sperrGrund || laeuft} title={sperrGrund}
-            onChange={(e) => onPraesenz(z, e.target.value, grund)}>
+            onChange={(e) => {
+              const wert = e.target.value;
+              // « abwesend » sans motif n'écrit rien : il ouvre le champ du motif.
+              if (wert === "abwesend" && !clean(grund) && sicht !== "sakra") { setAbwesendOffen(true); return; }
+              setAbwesendOffen(false);
+              onPraesenz(z, wert, grund);
+            }}>
             {PRAESENZ_STATUS.map((s) =>
               <option key={s} value={s}>{tt(praesenzMeta(s).wort)}</option>)}
           </select>
-          {z.praesenz.status === "abwesend" && sicht !== "sakra" ? (
-            <input className="inp ze-inp" value={grund} data-anker="ze-praesenz-grund"
+          {zeigtAbwesend && sicht !== "sakra" ? (
+            <input className="inp ze-inp" value={grund} data-anker="ze-praesenz-grund" autoFocus={abwesendOffen}
               aria-label={tt("Grund")} placeholder={tt("Grund (Pflicht)")}
               disabled={!!sperrGrund || laeuft} title={sperrGrund}
               onChange={(e) => setGrund(e.target.value)}
-              onBlur={() => clean(grund) && clean(grund) !== clean(z.praesenz.grund)
-                && onPraesenz(z, "abwesend", grund)} />
+              onBlur={() => {
+                if (!clean(grund) || clean(grund) === clean(z.praesenz.grund)) return;
+                setAbwesendOffen(false);
+                onPraesenz(z, "abwesend", grund);
+              }} />
           ) : null}
         </div>
+        {abwesendOffen && !clean(grund) ? (
+          <span className="field-hilfe" data-anker="ze-praesenz-grund-hinweis">
+            {tt("Grund eintragen — erst dann wird die Abwesenheit gesetzt.")}
+          </span>
+        ) : null}
         {z.praesenz.status === "abwesend" && !clean(z.praesenz.grund) ? (
           <span className="field-fehler" data-anker="ze-ohne-befund">
             {tt("Abwesend ohne Grund ist kein Befund.")}

@@ -1,6 +1,9 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Nicht zurückgenommen": "Non repris",
+    "nicht nach Plan gesetzt": "non posé selon le plan",
+    "Grund eintragen — erst dann wird die Abwesenheit gesetzt.": "Saisir le motif — c'est seulement alors que l'absence est posée.",
     "aus der Legende der Vorlage": "selon la légende du modèle",
     "Kunde wählen: die Vorlage des Leistungsnachweises folgt ihm": "Choisir le client : le modèle du justificatif de prestation le suit",
     "Anderer Kunde: Name eintragen und die Vorlage selbst zuordnen": "Autre client : saisir le nom et attribuer soi-même le modèle",
@@ -10671,6 +10674,9 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    "Nicht zurückgenommen": "Not withdrawn",
+    "nicht nach Plan gesetzt": "not set according to plan",
+    "Grund eintragen — erst dann wird die Abwesenheit gesetzt.": "Enter the reason — only then is the absence recorded.",
     "aus der Legende der Vorlage": "from the template legend",
     "Kunde wählen: die Vorlage des Leistungsnachweises folgt ihm": "Choose the customer: the service record template follows it",
     "Anderer Kunde: Name eintragen und die Vorlage selbst zuordnen": "Other customer: enter the name and assign the template yourself",
@@ -21320,6 +21326,9 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    "Nicht zurückgenommen": "Geri alınmadı",
+    "nicht nach Plan gesetzt": "plana göre ayarlanmadı",
+    "Grund eintragen — erst dann wird die Abwesenheit gesetzt.": "Gerekçeyi girin — devamsızlık ancak o zaman kaydedilir.",
     "aus der Legende der Vorlage": "şablonun lejantından",
     "Kunde wählen: die Vorlage des Leistungsnachweises folgt ihm": "Müşteriyi seçin: hizmet kanıtının şablonu onu izler",
     "Anderer Kunde: Name eintragen und die Vorlage selbst zuordnen": "Başka müşteri: adı girin ve şablonu kendiniz atayın",
@@ -31970,6 +31979,9 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    "Nicht zurückgenommen": "Nie wycofano",
+    "nicht nach Plan gesetzt": "nie ustawiono według planu",
+    "Grund eintragen — erst dann wird die Abwesenheit gesetzt.": "Wpisz powód — dopiero wtedy nieobecność zostanie zapisana.",
     "aus der Legende der Vorlage": "z legendy szablonu",
     "Kunde wählen: die Vorlage des Leistungsnachweises folgt ihm": "Wybierz klienta: szablon potwierdzenia usługi podąża za nim",
     "Anderer Kunde: Name eintragen und die Vorlage selbst zuordnen": "Inny klient: wpisz nazwę i sam przypisz szablon",
@@ -42626,6 +42638,9 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    "Nicht zurückgenommen": "Nu a fost retras",
+    "nicht nach Plan gesetzt": "nu a fost setat conform planului",
+    "Grund eintragen — erst dann wird die Abwesenheit gesetzt.": "Introduceți motivul — abia atunci absența este înregistrată.",
     "aus der Legende der Vorlage": "din legenda șablonului",
     "Kunde wählen: die Vorlage des Leistungsnachweises folgt ihm": "Alegeți clientul: șablonul dovezii de prestație îl urmează",
     "Anderer Kunde: Name eintragen und die Vorlage selbst zuordnen": "Alt client: introduceți numele și atribuiți singur șablonul",
