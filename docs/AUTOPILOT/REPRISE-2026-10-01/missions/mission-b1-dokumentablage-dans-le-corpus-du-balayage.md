@@ -37,3 +37,18 @@ branche, sha, fichiers, bancs, api, offen, resume. Plus, nommément : le compte 
 Ses douze portes n'étaient pas balayées non plus, et pour une autre raison de forme : elle avait bâti une façade, deux magasins construits dans des constantes privées et un seul export qui les étale, et `repositoriesVon` ne reconnaît que trois formes dont aucune n'était celle-là. Ce qui l'a corrigé sans rien renommer ni affaiblir : **exporter CHAQUE magasin dans la forme canonique**, `seriellesRepository(CLÉ, _objetNu, { nurLesen, wache: torWache("dateien", { ohneWache: [] }) })`, avec le domaine en LITTÉRAL dans l'appel, **et garder la façade par dessus pour les appelants**. Aucun appelant n'a changé.
 
 La façade peut donc rester : c'est l'export qui doit être canonique. Appliqué à `dokumentAblage`, cela veut dire que le pas 1 de cette mission n'oblige à toucher aucun des dix-huit appels existants, et que le nom reste celui que la maison connaît. La fenêtre 3 a ensuite corrigé onze rouges du balayage par du code, aucun par une tournure, et son compte est passé de 549 à 561 portes, toujours zéro rouge : c'est la mesure que cette mission doit reproduire sur les quarante-neuf autres.
+
+## Un second précédent, mesuré le 01.10 par la fenêtre 4 : l'ALIAS rend une garde invisible
+
+En corrigeant les deux portes rouges du registre des non-conformités, sa porte neuve est revenue rouge sur « motif manquant » alors qu'elle exigeait bien un motif. La garde existait et fonctionnait : elle était simplement écrite avec un ALIAS LOCAL de la fonction de la maison (`!txt(grund)` au lieu de `!clean(grund)`). Ni le balayage ni un relecteur ne pouvaient la voir. Réécrite avec la fonction de la maison, elle n'est pas changée : elle est devenue lisible.
+
+Donc celui qui exécute cette mission cherche DEUX formes d'invisibilité, pas une :
+
+1. le nom de l'EXPORT, qui sort de la convention que le balayage exige (le cas de `dokumentAblage`, et celui de la façade de K1) ;
+2. le nom de la FONCTION DE GARDE, masquée derrière un alias ou une enveloppe locale (le cas ci-dessus).
+
+Dans les deux cas la règle est la même : on rend la garde lisible, on ne la change pas, et on écrit le motif dans le code pour que personne ne refasse l'alias.
+
+## Et une mise en garde sur l'instrument lui-même
+
+`node scripts/v10/gardes/gate-sweep.mjs --help` LANCE le balayage complet au lieu d'imprimer une aide, comme `be-treiben --help`. Et le script n'écrit PAS `src/diagnose/gate-sweep.json` : ce fichier est produit par la suite de bancs. Lire ce JSON après avoir lancé le script ne dit donc rien de ce que l'on vient de mesurer, et la fenêtre 4 a failli en conclure que ses portes n'étaient pas vues alors qu'elles l'étaient. Lire la SORTIE du script, et son code de sortie nu, sans tube.
