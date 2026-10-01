@@ -7167,3 +7167,11 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    ni DMARC, ni en changer le mot de passe. La correction n'est plus « réparer
    ce domaine » mais « envoyer depuis une adresse que Wilfrid tient ». La
    fenêtre 1 cherche laquelle, par ce qui se lit sans compte.]
+
+« sii j ai acces »
+
+[→ suite de la clause 335, le 01.10.2026 à 23h18. Wilfrid se corrige : il A
+   accès. La note précédente (« un domaine que JOSAN ne tient pas ») est
+   donc retirée. Les trois enregistrements se posent par lui chez
+   l'hébergeur du domaine de l'expéditeur ; la fenêtre 1 les relit d'ici
+   dès qu'il le dit.]
