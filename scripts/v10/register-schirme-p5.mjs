@@ -34,6 +34,12 @@ import { NACHWEIS_ANKER } from "../../src/modules/einsatzsteuerung/nachweisAnker
 import { PFLICHTEN_ANKER, PFLICHTEN_WIRT_ANKER } from "../../src/modules/pflichten/anker.js";
 // 01.10.2026 · S7 — les ancres de « Machbarkeit prüfen », de leur source.
 import { MACHBARKEIT_ANKER, MACHBARKEIT_ANKER_GABARIT, MACHBARKEIT_WIRT_ANKER } from "../../src/lib/zwilling/anker.js";
+// 01.10.2026 · clause 311 — les ancres du module Unterkunft viennent de LEUR
+// source. La liste de l'écran de la décision était recopiée ici et avait pris
+// du retard : 27 ancres promises pendant que l'écran en peignait 58, donc des
+// prises invisibles aux recettes. Une copie finit toujours par retarder.
+import { UNTERKUNFT_ENTSCHEIDUNG_ANKER, UNTERKUNFT_UEBERSICHT_ANKER,
+  UNTERKUNFT_HAEUSER_ANKER } from "../../src/modules/unterkunft/anker.js";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const RACINE = join(ICI, "..", "..");
@@ -706,10 +712,13 @@ schirme.push({
     sicht: "unterkunft", wirt: "src/modules/unterkunft/components/UnterkunftBereich.jsx",
     anker: ["unterkunft.seg-entscheidung"],
   }],
-  anker: ["unterkunft-entscheidung", "unterkunft-entscheidung.fall", "unterkunft-entscheidung.fall.angebot.fix", "unterkunft-entscheidung.fall.angebot.haus", "unterkunft-entscheidung.fall.angebot.lokal", "unterkunft-entscheidung.fall.angebot.name", "unterkunft-entscheidung.fall.angebot.preis", "unterkunft-entscheidung.fall.angebot.quelle", "unterkunft-entscheidung.fall.angebot.storno", "unterkunft-entscheidung.fall.dringlichkeit", "unterkunft-entscheidung.fall.entfernung", "unterkunft-entscheidung.fall.ersparnis", "unterkunft-entscheidung.fall.fahrt", "unterkunft-entscheidung.fall.fehler", "unterkunft-entscheidung.fall.festgehalten", "unterkunft-entscheidung.fall.festhalten", "unterkunft-entscheidung.fall.grund", "unterkunft-entscheidung.fall.messen", "unterkunft-entscheidung.fall.naechte", "unterkunft-entscheidung.fall.stand", "unterkunft-entscheidung.fall.suche", "unterkunft-entscheidung.fall.unterkunft", "unterkunft-entscheidung.fall.zuordnen", "unterkunft-entscheidung.fall.zuruecknehmen", "unterkunft-entscheidung.leer", "unterkunft-entscheidung.liste", "unterkunft-entscheidung.parameter"],
+  anker: [...UNTERKUNFT_ENTSCHEIDUNG_ANKER],
   ankerGabarit: [
     { praefix: "unterkunft-entscheidung.fall.wahl.", beispiel: "unterkunft-entscheidung.fall.wahl.haus", was: "le choix d'une offre par sa clé (haus, lokal, fix)" },
-    { praefix: "unterkunft-entscheidung.parameter.", beispiel: "unterkunft-entscheidung.parameter.kmSatzEuro", was: "un des sept paramètres de la clause 224, par son champ" },
+    { praefix: "unterkunft-entscheidung.parameter.", beispiel: "unterkunft-entscheidung.parameter.kmSatzEuro", was: "un des paramètres de la clause 224 ou du Tankgeld, par son champ" },
+    { praefix: "unterkunft-entscheidung.filter.", beispiel: "unterkunft-entscheidung.filter.unterkunft-pruefen", was: "un filtre d'orientation du concept du 30.09" },
+    { praefix: "unterkunft-entscheidung.fall.suche.", beispiel: "unterkunft-entscheidung.fall.suche.booking", was: "une porte de recherche externe (booking, airbnb)" },
+    { praefix: "unterkunft-entscheidung.fall.rueckblick.", beispiel: "unterkunft-entscheidung.fall.rueckblick.wieder", was: "le retour de fin de séjour (wieder, nicht-wieder)" },
   ],
   rezepte: [
     {
@@ -723,6 +732,124 @@ schirme.push({
       titel: "Rien ne se réserve tout seul : la décision se tient avec sa raison, se reprend avec un motif, et une offre externe ne fabrique pas de maison",
       gesten: ["Choisir une offre (unterkunft-entscheidung.fall.wahl.<clé>), poser fall.grund, tenir la décision par fall.festhalten ; puis fall.zuruecknehmen ; enfin choisir une offre externe."],
       lesen: ["fall.festgehalten nomme le choix, la raison et l'acteur ; aucune réservation externe n'est déclenchée ; la reprise sans motif est refusée et le dit ; fall.zuordnen n'apparaît que pour une maison de JOSAN, jamais pour une offre externe."],
+    },
+  ],
+});
+
+// ------------------------------------------------------------
+//  01.10.2026 · CLAUSE 311 — LES DEUX ÉCRANS QUE RIEN NE POUVAIT VISER.
+//
+//  Relevé avant le redessin : UnterkunftUebersicht portait ZÉRO ancre et
+//  UnterkunftHaeuser zéro. Une recette ne pouvait donc les viser que par des
+//  CLASSES, et c'est ce qui a fait échouer un tour de campagne sur
+//  `.uk-karte` et `.uk-empty`. Les ancres sont posées (ce que l'étalon
+//  permet : il interdit de les déplacer et de les renommer) et déclarées dans
+//  `src/modules/unterkunft/anker.js`.
+// ------------------------------------------------------------
+schirme.push({
+  id: "unterkunft-uebersicht",
+  titel: "Unterkunft-Übersicht — les quatre chiffres qui commandent, ce qui coûte pour rien, et les occupations à relancer",
+  geboren: "2026-08-07 (l'écran) · 2026-10-01 (ses prises)",
+  klausel: "311 (le redessin et ses prises), 232 (ancres et recettes), le concept Unterkunft du 07.08 (§4.4, §8, §13)",
+  phase: "clause 311 · fenêtre 2 (les ancres avant le redessin)",
+  datei: "src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
+  profile: ["unterkunft", "einsatzleiter", "teamleiter", "verwaltung", "chefin", "master"],
+  tueren: [{
+    weg: "UNTERKUNFT > onglet « Übersicht »",
+    sicht: "unterkunft", wirt: "src/modules/unterkunft/components/UnterkunftBereich.jsx",
+    anker: ["unterkunft.seg-uebersicht"],
+  }],
+  anker: [...UNTERKUNFT_UEBERSICHT_ANKER],
+  rezepte: [
+    {
+      id: "uu-r1",
+      titel: "Les quatre chiffres-clés se lisent, et aucun ne cache ce qu'il additionne",
+      gesten: ["Ouvrir UNTERKUNFT > « Übersicht » sur la démo et lire unterkunft.uebersicht.kennzahlen."],
+      lesen: ["unterkunft.uebersicht.kennzahl.kapazitaet dit occupées sur totales, et les places RÉSERVÉES se disent à côté au lieu de disparaître entre deux nombres (n°97, n°106) ; kennzahl.miete et kennzahl.leerstand portent la forme allemande des montants ; kennzahl.fristen compte les deux moitiés du fait (n°256)."],
+    },
+    {
+      id: "uu-r2",
+      titel: "Un parc vide le DIT, et les trois panneaux n'apparaissent que s'ils ont un objet",
+      gesten: ["Ouvrir l'écran sur un monde sans aucun logement, puis sur la démo."],
+      lesen: ["sans logement, unterkunft.uebersicht.leer porte sa phrase et son icône, et aucun panneau ne s'ouvre ; avec la démo, unterkunft.uebersicht.optimierung, .verluste et .nachfassen portent chacun le compte de TOUTES leurs sources (n°103) ."],
+    },
+    {
+      id: "uu-r3",
+      titel: "Une ligne d'alerte est une PORTE, et une ligne qui ne mène nulle part n'en a pas l'air",
+      gesten: ["Cliquer une unterkunft.uebersicht.alarm (ou Entrée / Espace dessus, elle porte role=button et tabIndex)."],
+      lesen: ["l'onglet passe à « Unterkünfte » sur la maison nommée, et unterkunft.haeuser.fokus dit « Aus der Übersicht geöffnet » avec son nom et sa porte de sortie « alle Unterkünfte zeigen » ; une maison supprimée entre-temps ne vide pas l'écran, la liste entière revient (C-10) ; une ligne SANS identifiant de maison garde la classe .drow seule, sans role=button — un bouton qui ne fait rien est pire que pas de bouton."],
+    },
+    {
+      id: "uu-r4",
+      titel: "« Noch aktuell » est une QUESTION, pas une résiliation, et un lit libre ne demande rien",
+      gesten: ["Dans unterkunft.uebersicht.nachfassen, presser unterkunft.uebersicht.nachfassen.geste sur une ligne « fällig »."],
+      lesen: ["le toast dit « ✓ Belegung nachgefasst — weiterhin aktuell » ; le bouton reste inactif pendant l'écriture (une seule relance à la fois) ; l'occupation n'est ni déplacée ni clôturée, et la ligne repart de la relance suivante (toutes les NACHFASS_STUNDEN) ; les lignes « stumm » portent « frei, keine Nachfrage » et AUCUN bouton — un lit libre ne se fait pas demander s'il est encore occupé."],
+    },
+  ],
+});
+
+schirme.push({
+  id: "unterkunft-haeuser",
+  titel: "Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création",
+  geboren: "2026-08-07 (l'écran) · 2026-10-01 (ses prises)",
+  klausel: "311 (le redessin et ses prises), 232 (ancres et recettes), le concept Unterkunft du 07.08 (§5A, §13)",
+  phase: "clause 311 · fenêtre 2 (les ancres avant le redessin)",
+  datei: "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+  profile: ["unterkunft", "verwaltung", "chefin", "master"],
+  tueren: [{
+    weg: "UNTERKUNFT > onglet « Unterkünfte »",
+    sicht: "unterkunft", wirt: "src/modules/unterkunft/components/UnterkunftBereich.jsx",
+    anker: ["unterkunft.seg-haeuser"],
+  }],
+  anker: [...UNTERKUNFT_HAEUSER_ANKER],
+  rezepte: [
+    {
+      id: "uh-r1",
+      titel: "Une carte dit le prix de SON contrat et la période du MÊME contrat",
+      gesten: ["Ouvrir UNTERKUNFT > « Unterkünfte » et lire une unterkunft.haeuser.karte."],
+      lesen: ["le loyer et la période viennent du même engagement (n°253) ; la pastille d'occupation écrit le nombre qui fait sa couleur, places réservées comprises (n°99) ; un logement sans contrat ne montre pas un loyer de la fiche."],
+    },
+    {
+      id: "uh-r2",
+      titel: "Créer un logement est une écriture, et l'état vide a une forme",
+      gesten: ["Ouvrir l'écran sans droit d'écriture, puis avec ; ouvrir un monde sans logement."],
+      lesen: ["sans droit, unterkunft.haeuser.neu n'existe pas ; avec, unterkunft.haeuser.neu.anlegen porte son nom et refuse une fiche incomplète en le disant (le toast porte le motif du refus, jamais un échec muet) ; au succès, « Unterkunft angelegt ✓ » et la fiche se vide ; sans logement, unterkunft.haeuser.leer porte sa phrase au lieu d'une page blanche."],
+    },
+    {
+      id: "uh-r3",
+      titel: "Ce qu'on peut saisir, on peut le corriger — et seuls les champs CHANGÉS partent",
+      gesten: ["Presser unterkunft.haeuser.karte.aendern, modifier un seul champ, puis unterkunft.haeuser.aendern.speichern ; recommencer sans rien changer."],
+      lesen: ["le toast dit « Unterkunft geändert ✓ » suivi du NOMBRE de champs partis, et il vaut 1 quand un seul a bougé (le patch ne porte que les différences, nombres comparés comme nombres et textes élagués) ; sans aucune différence, « Nichts geändert » et aucune écriture au Verlauf ; le second appui sur karte.aendern referme le formulaire (n°176)."],
+    },
+    {
+      id: "uh-r4",
+      titel: "Loger quelqu'un : le nom s'écrit librement, le double lit AVERTIT et ne refuse pas",
+      gesten: ["Presser unterkunft.haeuser.karte.einquartieren, écrire un nom de Mitarbeiter connu AVEC un espace en trop, choisir un lit déjà occupé sur la même période, puis unterkunft.haeuser.belegen.speichern."],
+      lesen: ["l'espace en trop ne fait pas tomber l'homme dans la branche « sans compte » : son identifiant est gardé (gleicherName, n°319), donc sa cloche de logement lui parvient ; un lit déjà pris rend un toast « warn » qui NOMME le lit et les conflits, et l'occupation est tout de même écrite — elle n'est pas refusée (le conflit se dit, il ne bloque pas) ; un conflit de MAISON passe devant celui du lit ; sans conflit, « Belegt ✓ » suivi, s'il existe, du coût que l'acte entraîne."],
+    },
+    {
+      id: "uh-r5",
+      titel: "Un paiement propose le RESTE du mois, jamais le loyer entier, et zéro est un message",
+      gesten: ["Sur un mois déjà réglé en partie, presser unterkunft.haeuser.karte.zahlung, lire le montant proposé, changer de mois, puis unterkunft.haeuser.zahlung.speichern."],
+      lesen: ["le montant proposé est le RESTE du mois (restMieteFuerMonat, la même autorité que zahlungsStand) et jamais u.kostenMonat — un mois réglé à 900,00 € sur 1 600,00 € propose 700,00 €, pas 1 600,00 € (S54) ; un mois soldé propose 0, et ce zéro est le seul message vrai ; changer de mois change le montant ; au succès « Zahlung erfasst ✓ », et l'échéance existante est RENSEIGNÉE plutôt que doublée."],
+    },
+    {
+      id: "uh-r6",
+      titel: "La distance se calcule, et un calcul qui échoue dit pourquoi",
+      gesten: ["Presser unterkunft.haeuser.karte.km sur une maison dont l'adresse et la Baustelle sont renseignées, puis sur une maison sans adresse."],
+      lesen: ["au succès, le toast dit « Entfernung berechnet: » suivi des km, et la fiche porte la valeur ; à l'échec, le toast porte le MOTIF en « err » et la valeur précédente reste — jamais un zéro à la place d'un inconnu."],
+    },
+    {
+      id: "uh-r7",
+      titel: "Le statut se DÉCIDE, et « Voll » se reconnaît tout seul",
+      gesten: ["Changer unterkunft.haeuser.karte.status pour « Nicht verfügbar », puis remplir la maison jusqu'à sa capacité sans toucher au statut."],
+      lesen: ["le choix écrit et le toast dit « Status gesetzt ✓ » ; le champ porte son étiquette « Status » visible (et pas seulement un title, invisible au doigt) ; une maison pleine se lit « Voll » sans que personne l'ait décidé, et la pastille de la carte écrit le nombre qui fait sa couleur, places réservées comprises (n°99)."],
+    },
+    {
+      id: "uh-r8",
+      titel: "Supprimer nomme la maison, exige le mot, et ne ment pas sur ce qui part",
+      gesten: ["Presser unterkunft.haeuser.karte.loeschen et lire la question avant de répondre."],
+      lesen: ["la question NOMME la maison, se marque dangereuse et exige le mot (n°124) ; son texte dit ce qui part vraiment : les contrats NE partent pas avec elle (n°125 c), et l'écran Verträge le dit de son côté ; annuler ne touche à rien."],
     },
   ],
 });
@@ -1008,6 +1135,123 @@ const appQuelle = (() => {
 const maDokumentGemountet = appQuelle.includes("<MaDokument")
   && appQuelle.includes('data-anker="ma-dokument-tor"');
 
+// QM2 (01.10.2026) — L'ECRAN DU REGISTRE DES ECARTS. Le composant, sa feuille,
+// ses mots dans les six langues et son banc existent ; sa PORTE appartient a
+// l integrateur (entree de menu et ligne d hote dans App.jsx). Tant qu elle
+// manque, le registre ne l affirme pas : un ecran declare que personne ne peut
+// atteindre serait un verdict qui parle au nom de l app.
+const nkRegisterGemountet = appQuelle.includes("<NkRegister")
+  && appQuelle.includes('view==="abweichungen"');
+
+// ------------------------------------------------------------
+//  QM2 · 01.10.2026 — L'ÉCRAN DU REGISTRE DES ÉCARTS.
+//
+//  Il est né d'un manque mesuré : le module portait ONZE opérations — les six
+//  étapes de la réforme R13, plus la réouverture — et son dépôt n'était
+//  appelé que trois fois dans toute l'application, les trois fois pour LIRE.
+//  Les dix écritures n'avaient aucun appelant. Les lecteurs existaient tous
+//  (la file de décision, l'Audit-Probe, la chronique de l'Abteilung) ; c'était
+//  l'écrivain qui manquait.
+// ------------------------------------------------------------
+const QM2_NK = [
+  "nk.schirm", "nk.kopf", "nk.filter", "nk.refus", "nk.ungelesen", "nk.leer",
+  "nk.liste", "nk.dossier", "nk.status", "nk.herkunft", "nk.fehlt",
+  "nk.schwere", "nk.wesentlich", "nk.sofort", "nk.wirksamkeit",
+  "nk.massnahmen", "nk.massnahme", "nk.massnahme.stand",
+  "nk.geste.erfassen", "nk.geste.bewerten", "nk.geste.sofort",
+  "nk.geste.ursache", "nk.geste.massnahme", "nk.geste.korrektur",
+  "nk.geste.zuruecknehmen", "nk.geste.wirksamkeit", "nk.geste.schliessen",
+  "nk.geste.wiedereroeffnen",
+  "nk.panel.erfassen", "nk.panel.bewerten", "nk.panel.sofort",
+  "nk.panel.ursache", "nk.panel.massnahme", "nk.panel.korrektur",
+  "nk.panel.zuruecknehmen", "nk.panel.wirksamkeit", "nk.panel.schliessen",
+  "nk.panel.wiedereroeffnen", "nk.panel.abbrechen", "nk.panel.senden",
+  // Les champs des panneaux : une recette qui remplit un formulaire vise un
+  // champ par son nom, jamais par sa position.
+  "nk.panel.herkunft", "nk.panel.ziel-art", "nk.panel.ziel", "nk.panel.titel",
+  "nk.panel.beschreibung", "nk.panel.schwere", "nk.panel.wesentlich",
+  "nk.panel.begruendung", "nk.panel.sofort-text", "nk.panel.ergebnis",
+  "nk.panel.art", "nk.panel.massnahme-text", "nk.panel.verantwortlich",
+  "nk.panel.frist", "nk.panel.korrektur-text", "nk.panel.ruecknahmegrund",
+  "nk.panel.wirksam", "nk.panel.nachweis", "nk.panel.wirksamkeit-text",
+  "nk.panel.schliessen-text", "nk.panel.oeffnungsgrund",
+  // Deux familles portent un suffixe variable, et c'est voulu : une étape
+  // manquante et un « pourquoi » se visent par leur code, pas par leur rang.
+  // « nk.fehlt.<code> » (bewertung, sofortmassnahme, ursache,
+  // ursache_unvollstaendig, massnahmen, korrektur, wirksamkeit, abschluss),
+  // « nk.filter.<code> » (offen, wirksamkeit, nicht_wirksam, geschlossen,
+  // alle) et « nk.panel.warum.<rang> » de 1 à 5.
+];
+
+if (nkRegisterGemountet) schirme.push({
+  id: "nk-register",
+  titel: "Abweichungen & Maßnahmen — le registre des écarts, et les six étapes de R13",
+  geboren: "2026-10-01",
+  klausel: "268 et 274 (le registre), 286 (les trois droits), 311 (le redessin), 301 (la vue aux quinze)",
+  phase: "QM2 (l'écran), S5 (le module et ses onze portes)",
+  datei: "src/modules/audit/components/NkRegister.jsx",
+  // Les QUINZE profils : signaler est ouvert à tous, et un droit sans porte
+  // n'est pas un droit. Ce que chacun VOIT reste borné par `nkSichtbarFuer` —
+  // les onze qui ne peuvent que signaler n'y voient que ce qu'ils ont signalé.
+  profile: ["master", "chefin", "teamleiter", "einsatzleiter", "unterkunft",
+    "fahrgemeinschaft", "statistiker", "projektmanager", "lohn", "kraftstoff",
+    "fuhrpark", "verwaltung", "material", "lnb", "qm"],
+  tueren: [{
+    weg: "QUALITÄT > Abweichungen & Maßnahmen",
+    sicht: "abweichungen", wirt: "src/legacy/App.jsx", anker: ["abweichungen.tor"],
+  }],
+  anker: QM2_NK,
+  ankerGabarit: [],
+  rezepte: [
+    {
+      id: "nk-r1",
+      titel: "Un registre non lu n'est pas un registre vide",
+      gesten: ["Ouvrir nk.schirm avant que la lecture du registre ait répondu."],
+      lesen: ["nk.ungelesen porte « nicht gemessen » ; nk.leer est ABSENT ; chaque compte de nk.filter porte « nicht gemessen » et non zéro."],
+    },
+    {
+      id: "nk-r2",
+      titel: "Les six étapes, dans l'ordre, et la clôture qui se refuse",
+      gesten: [
+        "Avec un profil qui tient le domaine : nk.geste.erfassen, remplir nk.panel.herkunft, nk.panel.ziel, nk.panel.titel, puis nk.panel.senden.",
+        "Sur le dossier né : nk.geste.bewerten, puis nk.geste.massnahme, puis nk.geste.korrektur sur la mesure, puis nk.geste.schliessen.",
+      ],
+      lesen: [
+        "Après la saisie, nk.dossier porte data-stand=\"erfasst\" et nk.fehlt.bewertung est rendu.",
+        "Après la correction déclarée, data-stand=\"korrektur_gemeldet\" et nk.fehlt.wirksamkeit est TOUJOURS rendu.",
+        "La clôture est refusée : nk.refus porte le code wirksamkeit_offen et son texte dit qu'une correction déclarée ne ferme rien.",
+      ],
+    },
+    {
+      id: "nk-r3",
+      titel: "Un geste que la matrice refuse est fermé, et il dit quel domaine le refuse",
+      gesten: ["Ouvrir nk.schirm avec le profil Qualitätsmanagement, sur un dossier ouvert."],
+      lesen: [
+        "nk.geste.bewerten est actif — évaluer est sa matière.",
+        "nk.geste.schliessen est désactivé, et son title nomme le domaine « Nichtkonformität abschließen ».",
+      ],
+    },
+    {
+      id: "nk-r4",
+      titel: "Celui qui ne peut que signaler ne voit que ce qu'il a signalé",
+      gesten: [
+        "Faire naître un dossier avec un profil qui tient le domaine.",
+        "Rouvrir nk.schirm avec un profil qui n'a que le droit de signaler.",
+      ],
+      lesen: [
+        "nk.geste.erfassen est ACTIF pour lui : signaler est ouvert à tous les profils.",
+        "Le dossier d'autrui n'est pas rendu ; seul le sien l'est. nk.leer s'il n'a rien signalé, et jamais nk.ungelesen — la liste a bien été lue.",
+      ],
+    },
+    {
+      id: "nk-r5",
+      titel: "L'efficacité se vérifie à part, et elle peut conclure que la mesure n'a pas agi",
+      gesten: ["Sur un dossier dont la correction est déclarée : nk.geste.wirksamkeit, choisir « Nein, nicht wirksam » dans nk.panel.wirksam, remplir nk.panel.nachweis, puis nk.panel.senden."],
+      lesen: ["nk.dossier porte data-stand=\"wirksamkeit_fehlgeschlagen\" ; nk.status dit « Maßnahme nicht wirksam » ; la clôture reste refusée et nk.refus le dit."],
+    },
+  ],
+});
+
 if (maDokumentGemountet) {
   schirme.push({
     id: "ma-dokument",
@@ -1240,6 +1484,13 @@ if (!pflichtenGemountet) {
     + "(src/modules/pflichten/components/PflichtenDeckung.jsx) ; tant que son hôte ne la "
     + "monte pas AVEC sa source, le registre ne l'affirme pas. Relancer ce script après : "
     + "elle entrera seule.");
+}
+if (!nkRegisterGemountet) {
+  console.log("nk-register N'EST PAS au registre : " + APP_JSX + " ne monte pas encore "
+    + "<NkRegister> sous la vue « abweichungen ». L'ecran existe "
+    + "(src/modules/audit/components/NkRegister.jsx), sa feuille, ses mots dans les six "
+    + "langues et son banc a dix-sept cas aussi ; sa porte appartient a l'integrateur "
+    + "(entree de menu et ligne d'hote). Relancer ce script apres : l'ecran entrera seul.");
 }
 if (!maDokumentGemountet) {
   console.log("ma-dokument N'EST PAS au registre : src/legacy/App.jsx ne monte pas encore "

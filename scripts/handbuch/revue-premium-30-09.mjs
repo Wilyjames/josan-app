@@ -31,6 +31,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import process from "node:process";
 import { maskieren, MASK_CSS, VERBOTEN } from "./maskieren.mjs";
+import { readFileSync as lireMasque } from "node:fs";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const CHROMES = [
@@ -122,6 +123,13 @@ const BREITEN = (() => {
 })();
 const THEMEN = [{ name: "hell", attr: "light" }, { name: "dunkel", attr: "dark" }];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** Le masque des NOMS, lu une fois depuis son fichier et joue dans la page.
+ *  Il vit a cote (`maskieren-im-fenster.js`) pour que les fenetres qui
+ *  mesurent a la main puissent le coller tel quel dans leur console : une
+ *  regle recopiee a deux endroits finit toujours par diverger. */
+const NAMEN_MASKE = lireMasque(new URL("./maskieren-im-fenster.js", import.meta.url), "utf8")
+  + "; window.__maskieren();";
 
 // Ce qui est vrai dans l'instant et faux dans une revue : la barre de démo,
 // les toasts. Le masque de la maison s'y ajoute.
@@ -306,6 +314,33 @@ export const SCHIRME = [
       if (s !== true) return s;
       return (await zeigen(p, { text: "Nachweis dieser Schicht" })) || "section « Nachweis dieser Schicht » introuvable";
     }, ziel: { text: "Nachweis dieser Schicht" } },
+  // 01.10.2026 . clause 311 . LES TROIS SECTIONS DU NACHWEIS, ecrites par la
+  // fenetre 6 et reprises telles quelles.
+  //
+  // ELLES OUVRENT LE DEPLIANT AVANT DE PHOTOGRAPHIER, et c est tout l objet
+  // de ces trois lignes : ces sections sont des <details> FERMES par defaut.
+  // Viser leur ancre sans les ouvrir photographie un titre replie, et le
+  // registre inscrit un vert. La premiere passe de la fenetre 6 l a fait : un
+  // cliche qui vise une section repliee est VERT et ne montre RIEN. C est le
+  // meme piege que celui de la fenetre 2 sur la mesure (un <details> ferme
+  // rend des rectangles d une mise en page jamais faite), vu du cote de
+  // l image au lieu du cote du nombre.
+  ...["nw-team", "nw-vorschau", "nw-material"].map((anker) => ({
+    id: "nachweis-" + anker.slice(3),
+    titel: "Nachweis . " + anker.slice(3),
+    porte: "Schicht-Detail > Nachweis dieser Schicht > " + anker.slice(3),
+    oeffnen: async (p) => {
+      const s = await schichtDetail(p);
+      if (s !== true) return s;
+      await p.evaluate((a) => {
+        const d = document.querySelector('details[data-anker="' + a + '"]');
+        if (d) d.open = true;
+      }, anker);
+      await sleep(400);
+      return (await zeigen(p, { anker })) || ("section " + anker + " introuvable");
+    },
+    ziel: { anker },
+  })),
   { id: "wochenplan-zelle-zusatz", titel: "Wochenplan · la bande du Zusatz", porte: "PLANUNG › Wochenplan › une cellule",
     oeffnen: zelleOeffnen, ziel: { anker: "wochenplan.zelle.zusatz" } },
   { id: "wochenplan-material", titel: "Wochenplan · Material de la cellule", porte: "PLANUNG › Wochenplan › une cellule › Material",
@@ -376,6 +411,18 @@ async function knipsen(page, s, b, t, eintrag) {
   await sleep(350);
   await page.evaluate(() => document.body.classList.add("shot"));
   await maskieren(page);
+  // 01.10.2026 . clause 311 . LES NOMS DE PERSONNES REELLES, qui ne sont PAS
+  // couverts par le masque de la maison : `maskieren.mjs` vide les colonnes
+  // sensibles (« gemeldet als », « abgerechnet »), il ne touche pas aux noms.
+  // Or `src/lib/demoData.js` en porte CINQ qui sont reels, et une capture de
+  // la campagne les a montres le 01.10 dans le tableau « Team des Tages ».
+  //
+  // Il est pose ICI et non laisse a l appelant, parce qu un masque qu il faut
+  // penser a poser sera oublie : il se remet apres CHAQUE navigation, et une
+  // seule photo prise avant lui suffit a mettre un nom dans l histoire du
+  // depot, ou il reste meme apres remplacement du fichier.
+  const remplaces = await page.evaluate(NAMEN_MASKE);
+  if (remplaces > 0) eintrag.maskiert = (eintrag.maskiert || 0) + remplaces;
   const r = await reste(page);
   const datei = `${s.id}_${b.w}_${t.name}.png`;
   if (r.length) {

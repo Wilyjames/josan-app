@@ -192,9 +192,18 @@ describe("③ « stamm » pour le Teamleiter — le droit existait, l'écran ét
     // pouvait pas l'atteindre. Un agent avait voulu refermer ce trou de lui-meme ;
     // ce garde l'a attrape, et la matrice n'a bouge qu'apres la parole du
     // proprietaire. Un gain non annonce reste un rouge.
+    // 01.10.2026 · QM2 — « abweignungen » n'existe pas : c'est « abweichungen »,
+    // l'écran du registre des écarts, et il entre au SOCLE COMMUN comme
+    // « dokumentation » l'avait fait. Ce n'est pas un gain du Teamleiter, c'est
+    // celui de la maison : SIGNALER un écart est ouvert aux quinze profils
+    // depuis QM1, et un droit sans porte n'est pas un droit. Ce que chacun y
+    // VOIT reste borné par `nkSichtbarFuer` — les onze qui ne peuvent que
+    // signaler n'y voient que ce qu'ils ont signalé — et ses gestes par
+    // `torWache`. Ce garde a fait exactement son travail : il a arrêté le gain
+    // tant qu'il n'était pas annoncé ici.
     expect(jetzt.filter((v) => !AVANT_TEAMLEITER.includes(v)),
-      "trois ajouts, nommés : le socle commun (dokumentation, 11.09), stamm, et rentab (décision du 17.09)")
-      .toEqual(["dokumentation", "stamm", "rentab"]);
+      "quatre ajouts, nommés : le socle commun (dokumentation 11.09, abweichungen 01.10), stamm, et rentab (décision du 17.09)")
+      .toEqual(["dokumentation", "abweichungen", "stamm", "rentab"]);
   });
 
   it("les vues réservées à l'Administrator ne se sont pas ouvertes en même temps", () => {

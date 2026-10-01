@@ -201,6 +201,46 @@ export function belegFehlt(anfrage) {
   return !b || b.status === "fehlt";
 }
 
+// ------------------------------------------------------------
+//  CLAUSE 305 — LES DEUX SOURCES QUE LE MENU LISAIT ET QUE PERSONNE NE
+//  PRODUISAIT.
+//
+//  Wilfrid, clause 305 : « les menus n'ont pas de notification ». Les règles
+//  `kraftstoff_offen` et `beleg_fehlt` de la file des décisions lisent
+//  `kraftstoffOffen` et `belegeFehlen` ; `menueWelt` (App.jsx) ne les écrivait
+//  pas. Une source absente n'est pas zéro pour cette file : elle rend UNE
+//  entrée « nicht gemessen » (`roheFile`, entscheidungen.js), et le compteur du
+//  menu vaut alors `null`, donc l'entrée Kraftstoff portait un TIRET PERMANENT.
+//  Même défaut que `abwesenheitOffen` hier, même famille que « le déclencheur
+//  manquant » : la règle est juste, rien ne l'appelle.
+//
+//  `undefined` TANT QUE LA DONNÉE N'EST PAS LUE, JAMAIS ZÉRO. Zéro veut dire
+//  « j'ai regardé et il n'y a rien » ; sur une liste pas encore revenue du
+//  dépôt, c'est un mensonge tranquille, et il s'affiche en vert.
+//
+//  ET UNE SEULE LECTURE PAR NOM. `belegeFehlen` était déjà calculé DEUX fois,
+//  avec deux définitions : `GfCockpit` compte `belegFehlt`, `DiagnoseView`
+//  compte `belegFehlt` ET `status !== "eingereicht"`. Le texte de la règle dit
+//  « Zur Betankung wurde kein Beleg nachgereicht » : c'est la première.
+//  `belegFehlt` porte déjà ses deux gardes (il faut une transaction, et un
+//  Belegverlust enregistré clôt la chasse) ; ajouter l'état de la demande
+//  cacherait un plein sans pièce au motif que sa demande est encore en cours de
+//  décision, alors que la pièce manque dans les deux cas.
+// ------------------------------------------------------------
+/** Combien de demandes de Kraftstoff attendent une décision. `undefined`
+ *  quand la liste n'a pas été lue. */
+export function kraftstoffOffenZahl(anfragen) {
+  if (!Array.isArray(anfragen)) return undefined;
+  return anfragen.filter((a) => a && a.status === "eingereicht").length;
+}
+
+/** Combien de pleins attendent encore leur Beleg. `undefined` quand la liste
+ *  n'a pas été lue. */
+export function belegeFehlenZahl(anfragen) {
+  if (!Array.isArray(anfragen)) return undefined;
+  return anfragen.filter((a) => belegFehlt(a)).length;
+}
+
 // ============================================================
 //  BELEGVERLUST — cahier §7 : « une fois par mois et par personne,
 //  enregistrable par le seul Tank-Manager ».

@@ -332,6 +332,11 @@ import { lnAnfrageRepository } from "../modules/ln/anfrageRepository.js";
 // et les deux portes du dossier.
 import { seedeDemoLn, seedeDemoLnManagement, seedeDemoSakraKanal, istSakra, istLnPflichtig, tankbelegDateien, lnManagementRepository, rechnungRepository, TANKBELEG_ZUORDNUNG_QK, LN_ESKALATION_SCHWELLE, lnAblehnungEskalieren, lnKey, klassischNurLesen, lnDossierRepository } from "../modules/ln/index.js";
 import { reTageDesBlocks, boxKey } from "../modules/ln/management.js";
+// 01.10.2026 · clause 305 (mission MENU-305) — les producteurs des sources du
+// Leistungsnachweis, des Nichtkonformitäten et du Material, lus par `menueWelt`.
+import { useLnMenueQuellen } from "../modules/ln/postfachLage.js";
+import { useNkQuellen } from "../lib/audit/nkLage.js";
+import { useMaterialMenueQuellen } from "../modules/material/index.js";
 // 05.09.2026, S61 — `dispoIch` : l'identité de l'accès Dispo connecté, pour
 // que le bureau signe le fil de chantier de son NOM et pas de son rôle.
 import { seedeDemoChat, chatRepository, dispoIch, wocheZuKonvId } from "../modules/chat/index.js";
@@ -361,6 +366,10 @@ import { wochenplanSignal } from "../modules/unterkunft/tankgeld.js";
 import { regelMitKraftstoff } from "../modules/unterkunft/entscheidung.js";
 import { unterkunftEntscheidungRegelnRepository } from "../modules/unterkunft/repository.js";
 import { kraftstoffRepository } from "../modules/kraftstoff/repository.js";
+// 01.10.2026 · clause 305 — les producteurs des trois sources du menu de la
+// région Unterkunft et Kraftstoff (fenêtre 2), lus par `menueWelt`.
+import { kraftstoffOffenZahl, belegeFehlenZahl } from "../modules/kraftstoff/index.js";
+import { unterkunftFehltListe } from "../modules/unterkunft/index.js";
 import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, maFgStatusAm, kraftstoffKonflikte, rolleAufTagen, FG_PROBLEM_EMPFAENGER } from "../modules/fahrgemeinschaft/index.js";
 import { schichtBereitschaft, BEREITSCHAFT_FARBE, BEREITSCHAFT_WORT } from "../lib/bereitschaft.js";
 // §5.2 : ce qui est PRÊT avant la Schicht, ce qui est COMPLET après.
@@ -560,6 +569,9 @@ const LohnBereich=faul(()=>import("../modules/lohn/components/LohnBereich.jsx"))
 const KonditionenGueltigAb=faul(()=>import("../modules/lohn/components/KonditionenGueltigAb.jsx"));
 const TeamleiterBereich=faul(()=>import("../modules/koordination/components/TeamleiterBereich.jsx"));
 const GfCockpit=faul(()=>import("../modules/koordination/components/GfCockpit.jsx"));
+// 01.10.2026 · QM2 (fenêtre 5) — le registre des écarts, la vue « abweichungen »
+// ouverte aux quinze profils ; chacun n y voit que ses gestes (nkSichtbarFuer).
+const NkRegister=faul(()=>import("../modules/audit/components/NkRegister.jsx"));
 const AssistentFrage=faul(()=>import("../modules/assistent/components/AssistentFrage.jsx"));
 const TodoEcke=faul(()=>import("../modules/todo/components/TodoEcke.jsx"));
 // 30.09.2026 · D5 (clause 219) — L'AUFGABE-PANEL (F6, section 5 n°10) ENTRE
@@ -3150,6 +3162,8 @@ const NAVG=[
  // fait quoi — sous une autre forme, celle qui SORT de la maison. Elle est au
  // socle commun (STATS_BASE) ; la vue `verlauf`, elle, reste aux trois profils
  // que la matrice nomme.
+ // 01.10.2026 · QM2 — le registre des écarts (R13), les six étapes du concept QM.
+ ["QUALITÄT",[["abweichungen","Abweichungen & Maßnahmen",I.alert]]],
  ["PROTOKOLL",[["dokumentation","Dokumentation",I.doc],["verlauf","Verlauf (wer hat was getan)",I.doc]]],
  ["SYSTEM",[["diagnose","System-Health",I.alert]]],
  ["TEAM",[["konto","Mein Konto",I.user],["showroom","Showroom",I.chat]]]];
@@ -4029,6 +4043,18 @@ function Dispo(props){
   //  diverger. La coque mesure ce qu'elle tient déjà dans ses mains, elle le
   //  DIT, et l'écran propriétaire reste l'endroit où le compte est complet.
   // ============================================================
+  // CLAUSE 305 — les deux sources du Kraftstoff et celle de l Unterkunft
+  // n avaient aucun producteur : le menu portait un tiret permanent.
+  // La MÊME clé que `useLeitstand` : React Query ne refait pas la requête.
+  const lnMenue=useLnMenueQuellen({week,lnState:props.lnState});
+  const nkMenue=useNkQuellen();
+  const matMenue=useMaterialMenueQuellen(data?data.weeks:null);
+  const ukMenueQ=useQuery({queryKey:UNTERKUNFT_QK,queryFn:()=>unterkunftRepository.liste()});
+  const ltMenueQ=useQuery({queryKey:["kraftstoff","leitstand"],queryFn:()=>kraftstoffRepository.leitstand()});
+  // `useLeitstand` rend `q.data || {anfragen:[]}` : ce repli transforme une
+  // liste NON LUE en zéro mesuré. On lit donc le succès de la requête.
+  const anfragenMenue=ltMenueQ.isSuccess&&ltMenueQ.data?ltMenueQ.data.anfragen:undefined;
+  const startVonMenue=(n)=>{const m=maByName(data.stammdaten,n);return (m&&m.start)||"";};
   const menueWelt=useMemo(()=>weltFuerKoordination({
     jetzt:new Date().toISOString(),
     // La semaine ouverte porte ses Schichten en défaut (S-075). Sans semaine,
@@ -4052,10 +4078,24 @@ function Dispo(props){
     // Prüfung) dont les jours tombent sur une Schicht planifiée de la semaine
     // ouverte. Sans semaine : rien n'a été lu, donc `undefined`, jamais zéro.
     abwesenheitOffen:week?(()=>{const E=weekEinsaetze(week);const nm=(s)=>clean(s).toLowerCase();
+      // 01.10.2026 (fenêtre 2, banc k305) : un Einsatz ne porte pas de date,
+      // son jour se DÉRIVE du lundi et de son index. `e.datum` valait toujours
+      // "" et ce compteur toujours 0, en silence.
+      const tagVon=(e)=>{const d=dayDate(week.monday,e.tag);return d?isoDay(d):"";};
       return (antraege||[]).filter(a=>a&&(a.typ==="urlaub"||a.typ==="krank")&&(a.status==="eingereicht"||a.status==="in_pruefung")&&a.von)
         .filter(a=>{const von=String(a.von).slice(0,10),bis=String(a.bis||a.von).slice(0,10);
-          return E.some(e=>e&&nm(e.name)===nm(a.name)&&String(e.datum||"").slice(0,10)>=von&&String(e.datum||"").slice(0,10)<=bis&&clean(e.status)!=="Storniert");}).length;})():undefined,
-  }),[week,ub.laedt,ub.badge,lnOffen,props.lohnAbrechnungUngesehen,antraege]);
+          return E.some(e=>e&&nm(e.name)===nm(a.name)&&tagVon(e)>=von&&tagVon(e)<=bis&&clean(e.status)!=="Storniert");}).length;})():undefined,
+    ...lnMenue,
+    ...nkMenue,
+    ...matMenue,
+    kraftstoffOffen:kraftstoffOffenZahl(anfragenMenue),
+    belegeFehlen:belegeFehlenZahl(anfragenMenue),
+    unterkunftFehlt:unterkunftFehltListe({week,einsaetze:week?weekEinsaetze(week):null,
+      unterkuenfte:ukMenueQ.isSuccess?ukMenueQ.data:null,
+      baustellenAdr:(data.stammdaten&&data.stammdaten.baustellenAdr)||null,
+      regeln:null,startVon:startVonMenue}),
+  }),[week,ub.laedt,ub.badge,lnOffen,props.lohnAbrechnungUngesehen,antraege,
+    anfragenMenue,ukMenueQ.isSuccess,ukMenueQ.data,data.stammdaten,lnMenue,nkMenue,matMenue]);
   const fileZaehler=useMemo(()=>zaehlerFuerMenue(drole,menueWelt),[drole,menueWelt]);
   const fileUnvollstaendig=useMemo(()=>zaehlerUnvollstaendig(drole,menueWelt),[drole,menueWelt]);
   // Les badges d'avant, sous forme de table : la file a le dernier mot là où
@@ -4878,7 +4918,7 @@ function Dispo(props){
             onKlaerung={zbKlaerungOeffnen}/>:<KeineWoche go={go}/>)}
         </>}
         {view==="lohn"&&<LohnView {...props}/>}
-        {view==="lohnmonat"&&<LohnMonatView {...props}/>}
+        {view==="lohnmonat"&&<LohnMonatView {...props} oeffneZiel={oeffneZiel}/>}
         {view==="loehne"&&<LohnSaetzeView {...props} satzZiel={satzZiel}/>}
         {/* P7 (Wortlaut §24/§11) : profil LOHN optimisé — calcul automatique
             paramétrable (un composant à 3 onglets) : Lohn-Monat automatisch
@@ -4963,6 +5003,11 @@ function Dispo(props){
             « Projektmanager » pour tout le monde sauf la direction, jusque dans
             les champs stockés d'un Nachtrag). Le nom vient d'ici, de la même
             source que les zones de signature de la Phase C (l. 4120). */}
+        {view==="abweichungen"&&<div data-anker="abweichungen.tor"><NkRegister drole={drole}
+          person={akteurPerson(verlaufAkteur())?{name:akteurPerson(verlaufAkteur())}:null}
+          schreibRechte={(data.stammdaten&&data.stammdaten.schreibrechte)||null}
+          baustellen={Array.isArray(data.weeks)?[...new Set(data.weeks.flatMap(w=>(w&&w.blocks||[]).flatMap(b=>(b&&b.titles||[]).filter(Boolean))))].map(n=>({id:n,name:n})):[]}
+          mitarbeiter={(data.stammdaten&&data.stammdaten.mitarbeiter)||[]} toast={props.toast}/></div>}
         {view==="projekte"&&<ProjekteBereich data={data} drole={drole}
           akteur={unterzeichnerName(props.account?.email,props.dispoProfiles)} toast={props.toast}
           verf={props.verf} antraege={props.antraege} qualis={props.qualis}/>}
@@ -13687,7 +13732,7 @@ function printLohnabrechnung(data,sd,name,mk,ist,sagen,kategorien,befund=null){
 // depuis QUATRE magasins, et cet écran n'en passait que deux. Ils arrivent
 // par `{...props}`, ils ne sont donc demandés à personne de plus.
 function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist,antraege,drole,
-  anwesen=null,durchfuehrung=null,conf2=null,
+  anwesen=null,durchfuehrung=null,conf2=null,oeffneZiel=null,
   // I1 (update 16, Wortlaut 222) — LA CARTE DES BEFUNDS. Elle porte le
   // décompte du Lohn-Manager, à l'euro. `null` = pas encore lu, jamais `{}`.
   //
@@ -14385,7 +14430,12 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
         aucune semaine ne le touche — l'écran écrit alors « nicht gemessen »
         au lieu d'une grille vide qui se lirait « rien à saisir ».
         ============================================================ */}
+    {/* 01.10.2026 · constat ③ des sondes U (Zeiterfassung, fenêtre 6) : la
+        clôture du mois n avait aucun hôte. Elle se fait dans « Monat &
+        Statistik » (MonatsAbschluss, mode « monat ») : cette porte y MÈNE,
+        elle ne ferme rien elle-même, un mois se ferme avec sa photo. */}
     {seg==="zeit"&&<Zeiterfassung wochen={zeitWochen} monat={mk} sicht="lohn"
+      onMonatAbschliessen={oeffneZiel?(m)=>{oeffneZiel({view:"monat",monat:m});}:null}
       drole={drole} schreibRechte={(sd&&sd.schreibrechte)||null}
       anwesen={anwesen!=null?anwesen:null} ist={ist!=null?ist:null}
       durchfuehrung={durchfuehrung!=null?durchfuehrung:null}

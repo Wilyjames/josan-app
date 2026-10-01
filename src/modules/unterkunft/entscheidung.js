@@ -159,7 +159,7 @@ export const kmText = (n) => {
 //  vit chez l'appelant est une garde qu'on oublie. L'écran empêche le geste et
 //  dit son motif ; la porte le refuse de toute façon.
 // ------------------------------------------------------------
-/** Les quatorze libellés de rôle, lus de leur SEULE source. Une copie ici
+/** TOUS les libellés de rôle, lus de leur SEULE source. Une copie ici
  *  divergerait le jour où un rôle est renommé, et la garde laisserait alors
  *  passer le nouveau nom de fonction. */
 const ROLLEN_LABELS = Object.freeze(Object.values(DROLE_LABEL).map((l) => clean(l).toLowerCase()));

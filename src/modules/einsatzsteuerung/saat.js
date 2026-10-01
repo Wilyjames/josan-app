@@ -33,6 +33,7 @@ import { emptyBlock } from "../../lib/woche.js";
 import { leereZelle } from "./logic.js";
 import { MATRIX_ART, DISTANZ_QUELLE, DISTANZ_LAGE } from "./logic.js";
 import { distanzRepository } from "./repository.js";
+import { sGet, sSet, sSeriell } from "../../lib/storage.js";
 
 /** Le préfixe. Un seul endroit — un second aurait fini par diverger, et la
  *  purge aurait laissé derrière elle ce que le semis appelait autrement. */
@@ -496,6 +497,119 @@ export const SAAT_FAHRZEUGE = [
  *  rapporter au jour, et non au kilometre, est ce que fait n'importe quelle
  *  comptabilite. Une valeur plausible pour un utilitaire d'entreprise. */
 export const SAAT_FAHRZEUG_KOSTEN_TAG = 24;
+
+// ------------------------------------------------------------
+//  6 bis. LA PERSONALAKTE A L ANCIEN FORMAT (clause 310, decision Q-310)
+// ------------------------------------------------------------
+/** 01.10.2026 — POURQUOI CETTE SEMENCE.
+ *
+ *  La migration n°403 (`personalakteTrennen`, verwaltung/repository.js)
+ *  demenage la part sensible d un document (fichier, nom de fichier, note,
+ *  motif de controle) de `state:verwaltung` vers `state:personalakte`. Elle
+ *  tourne au montage de l ecran Verwaltung. Depuis le n°403, plus aucune
+ *  porte d ecran n ecrit l ANCIEN format : sur le staging comme en production
+ *  la migration n a plus rien a deplacer (`{ verschoben: 0 }`), et ce bord n a
+ *  aucun temoin a l ecran. La fonction « Personalakte trennen » ne se prouvait
+ *  donc plus (PLAN-42 fiche 42). Decision Q-310 (Wilfrid) : une semence de
+ *  verification marquee P-* depose UNE piece a l ancien format pour une
+ *  personne d essai, la migration la deplace (et l ecrit au Verlauf,
+ *  « personalakte_getrennt »), la purge la retire. L application ne change pas.
+ *
+ *  LES REGLES DU FICHIER TIENNENT :
+ *   1. tout porte le prefixe : l id de la piece et de la personne
+ *      (`p-saat-akte…`, la forme minuscule de `saatId`), le nom de fichier et
+ *      la note commencent par « P- » ;
+ *   2. additif : la semence AJOUTE une piece a `maDokumente` et ne touche a
+ *      rien d autre ; la personne `p-saat-akte` n existe dans aucune
+ *      Stammdaten, si bien qu aucun ecran de planification (qui lit les pieces
+ *      PAR Mitarbeiter) ne la voit ; aucun `dateiId` n est pose, pour qu aucun
+ *      controle d integrite ne cherche un binaire qui n existe pas — la piece
+ *      porte seulement `fname` et `notiz`, deux champs que la migration range ;
+ *   3. sans objet ici (aucune distance).
+ *
+ *  LES DEUX CLES S ECRIVENT DANS LA FILE DE `state:verwaltung`, comme toutes
+ *  les portes du depot Verwaltung (`seriellesRepository(VERWALTUNG_KEY, …)`) :
+ *  la migration elle-meme ecrit `state:personalakte` dans cette file. Un
+ *  ecrivain de plus hors de la file effacerait ce qu un autre vient d ecrire
+ *  (memoire « une file par cle : tous les ecrivains »).
+ *
+ *  ET ON N ECRIT JAMAIS SUR UNE LECTURE MANQUEE : `state:verwaltung` porte
+ *  tout le registre des pieces de la maison. S il ne se relit pas comme un
+ *  objet, la semence refuse — reecrire depuis un vide effacerait la maison. */
+export const SAAT_VERWALTUNG_KEY = "state:verwaltung";
+export const SAAT_PERSONALAKTE_KEY = "state:personalakte";
+export const SAAT_AKTE = Object.freeze({
+  person: saatName("Akte"),
+  mitarbeiterId: saatId("akte"),
+  dokId: `${saatId("akte")}-dok`,
+  typId: `${saatId("akte")}-typ`,
+  fname: `${P}Personalakte-Probe.pdf`,
+  notiz: `${P}Prüfnotiz der Saat (Personalakte, altes Format)`,
+});
+/** Une id de la semence Personalakte (piece ou personne). */
+export const istSaatAkteId = (id) => String(id || "").toLowerCase().startsWith(saatId("akte"));
+
+/** La piece a l ANCIEN format : le planifiable (comme `dokumentSpeichern` le
+ *  range) ET la part sensible, dans la meme ligne de `state:verwaltung`. */
+export function saatAkteDokument(jetzt = new Date()) {
+  return {
+    id: SAAT_AKTE.dokId,
+    mitarbeiterId: SAAT_AKTE.mitarbeiterId,
+    typId: SAAT_AKTE.typId,
+    ausgestelltAm: null,
+    ablaufAm: null,
+    deletedAt: null,
+    createdAt: jetzt.toISOString(),
+    fname: SAAT_AKTE.fname,
+    notiz: SAAT_AKTE.notiz,
+  };
+}
+
+const istObjekt = (v) => !!v && typeof v === "object" && !Array.isArray(v);
+
+/** Semer la piece. Rend { gesaet, schon?, grund? }. Refuse (sans ecrire) :
+ *  `state:verwaltung` illisible ; une piece de la semence deja la ; une part
+ *  sensible de la semence deja dans la Personalakte (une migration passee sans
+ *  purge : semer de nouveau la redeplacerait et doublerait la trace). */
+export async function personalakteSaen() {
+  return sSeriell(SAAT_VERWALTUNG_KEY, async () => {
+    const S = await sGet(SAAT_VERWALTUNG_KEY, null);
+    if (!istObjekt(S)) return { gesaet: false, grund: "state:verwaltung ne se relit pas comme un registre : rien n est ecrit" };
+    const docs = Array.isArray(S.maDokumente) ? S.maDokumente : [];
+    if (docs.some((d) => d && istSaatAkteId(d.id))) return { gesaet: false, schon: true, grund: "la piece de la semence est deja dans state:verwaltung" };
+    const A = await sGet(SAAT_PERSONALAKTE_KEY, null);
+    if (istObjekt(A) && istObjekt(A.dokumente) && Object.keys(A.dokumente).some(istSaatAkteId)) {
+      return { gesaet: false, schon: true, grund: "la part sensible de la semence est deja dans la Personalakte (migration passee) : purger d abord" };
+    }
+    await sSet(SAAT_VERWALTUNG_KEY, { ...S, maDokumente: [...docs, saatAkteDokument()] });
+    return { gesaet: true };
+  });
+}
+
+/** La purge : la piece de la semence part de `state:verwaltung` (quel que
+ *  soit son format) et sa part sensible de la Personalakte. On efface ce qui
+ *  est NOMME (`istSaatAkteId`), rien d autre. Rend les deux comptes. */
+export async function personalaktePurgieren() {
+  return sSeriell(SAAT_VERWALTUNG_KEY, async () => {
+    const S = await sGet(SAAT_VERWALTUNG_KEY, null);
+    if (!istObjekt(S)) throw new Error("state:verwaltung ne se relit pas comme un registre : rien n est purge");
+    const docs = Array.isArray(S.maDokumente) ? S.maDokumente : [];
+    const weg = docs.filter((d) => d && istSaatAkteId(d.id)).length;
+    if (weg) await sSet(SAAT_VERWALTUNG_KEY, { ...S, maDokumente: docs.filter((d) => !(d && istSaatAkteId(d.id))) });
+    const A = await sGet(SAAT_PERSONALAKTE_KEY, null);
+    let akte = 0;
+    if (istObjekt(A) && istObjekt(A.dokumente)) {
+      const ids = Object.keys(A.dokumente).filter(istSaatAkteId);
+      if (ids.length) {
+        const dokumente = { ...A.dokumente };
+        for (const id of ids) delete dokumente[id];
+        await sSet(SAAT_PERSONALAKTE_KEY, { ...A, dokumente });
+        akte = ids.length;
+      }
+    }
+    return { verwaltung: weg, personalakte: akte };
+  });
+}
 
 // ------------------------------------------------------------
 //  7. LA GARDE DE VISIBILITE

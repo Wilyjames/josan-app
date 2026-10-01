@@ -550,10 +550,40 @@ const inventarLesen = (page) => page.evaluate(() => {
       gesperrt: sel ? !!sel.disabled : null,
       standard: !z.querySelector("button.ki-reset"),
       eigene_regel: !!z.querySelector(".ki-status .wchip.amber"),
+      // 01.10.2026 (clause 310, PLAN-42 fiche 6) : les DEUX nombres, pas un
+      // drapeau. La pastille ambre dit « {n}× eigene Regel » (KostenInventar.jsx
+      // l.186 a 190) : `n` positions de la categorie ECHAPPENT a son reglage
+      // (logic.js l.324, `wirkungFuer` : une position qui nomme sa Baustelle
+      // part en direct). La sous-ligne dit « {anzahl} Position(en) ».
+      eigene_regel_anzahl: (() => { const m = n((z.querySelector(".ki-status .wchip.amber") || {}).innerText).match(/\d+/); return m ? Number(m[0]) : 0; })(),
+      positionen_anzahl: (() => { const m = sub.match(/\d+/); return m ? Number(m[0]) : 0; })(),
       ergebnis: n((z.querySelector(".ki-wirkt-t") || {}).innerText),
     };
   });
 });
+
+/** 01.10.2026 (clause 310, PLAN-42 fiche 6) : LE CHOIX DE LA FENETRE, SANS LE
+ *  FILTRE QUI EXCLUAIT TOUT.
+ *
+ *  MESURE (fenetre du 26.09, sortie 12-gf-chefin-kosten-zuordnung.json) : les
+ *  onze categories lues portaient TOUTES `eigene_regel: true`, et la branche de
+ *  fenetre exigeait `!z.eigene_regel` : elle ne pouvait jamais choisir. La
+ *  lecture n etait pas fausse : dans la campagne, chaque position nomme sa
+ *  Baustelle, donc part en direct et echappe au reglage de sa categorie.
+ *  Or une position qui echappe au reglage est precisement une position que le
+ *  geste NE DEPLACE PAS. Le filtre ecartait donc les categories les plus sures.
+ *  On le leve, et on range : d abord les categories dont TOUTES les positions
+ *  echappent (aucun euro ne bouge pendant la mesure), puis le moins de
+ *  positions qui suivent le reglage, puis le plus petit montant. Les autres
+ *  conditions restent : un libelle lu, au standard, une Wirkung sans cible a
+ *  offrir. Pur, pour le banc. */
+export function fensterZeileWaehlen(offenZumStellen, zahlVon) {
+  const folgen = (z) => Math.max(0, (Number(z.positionen_anzahl) || 0) - (Number(z.eigene_regel_anzahl) || 0));
+  return offenZumStellen
+    .filter((z) => z.kategorie && z.standard
+      && z.optionen.some((w) => w !== z.wirkung && !["direkt", "aufteilen"].includes(w)))
+    .sort((a, b) => folgen(a) - folgen(b) || ((zahlVon(a.betrag) || 0) - (zahlVon(b.betrag) || 0)))[0] || null;
+}
 
 /** COMBIEN de categories s ecartent du standard, selon la maison elle-meme.
  *  La pastille `.wchip.gold` de l en-tete de l inventaire porte `geregelt`
@@ -1010,19 +1040,16 @@ export const GESTE = {
     // parmi elles, celle qui porte le PLUS PETIT montant sur l annee : la
     // Rentabilität de la campagne bouge (c est ce que la fenetre permet), le
     // moins possible pendant les minutes de la mesure.
-    const zeileFenster = !zeileLeer && imFenster
-      ? offenZumStellen
-        .filter((z) => z.kategorie && z.standard && !z.eigene_regel
-          && z.optionen.some((w) => w !== z.wirkung && !["direkt", "aufteilen"].includes(w)))
-        .sort((a, b) => (a.leer === b.leer ? 0 : a.leer ? 1 : -1) || ((zahl(a.betrag) || 0) - (zahl(b.betrag) || 0)))[0] || null
-      : null;
+    const zeileFenster = !zeileLeer && imFenster ? fensterZeileWaehlen(offenZumStellen, zahl) : null;
     const zeile = zeileLeer || zeileFenster;
     if (zeileFenster) {
       lu.kostenmodell.schluss = { phase: SCHLUSS_PHASE, kategorie_real: zeileFenster.kategorie, positionen: zeileFenster.positionen, betrag: zeileFenster.betrag,
+        eigene_regel: zeileFenster.eigene_regel_anzahl, folgen_dem_reglage: Math.max(0, zeileFenster.positionen_anzahl - zeileFenster.eigene_regel_anzahl),
         warum: "aucune categorie n est a la fois au standard ET vide sur l annee : dans la fenetre, une categorie qui porte des positions est reglee puis rendue au standard ; ses positions rebasculent le temps de la mesure, et la restauration de la photo A rend state:statistik tel quel" };
     }
     if (!zeile) {
-      lu.kostenmodell.kandidaten = offenZumStellen.map((z) => ({ kategorie: z.kategorie, wirkung: z.wirkung, standard: z.standard, leer: z.leer, betrag: z.betrag, eigene_regel: z.eigene_regel }));
+      lu.kostenmodell.kandidaten = offenZumStellen.map((z) => ({ kategorie: z.kategorie, wirkung: z.wirkung, standard: z.standard, leer: z.leer, betrag: z.betrag,
+        eigene_regel: z.eigene_regel, eigene_regel_anzahl: z.eigene_regel_anzahl, positionen_anzahl: z.positionen_anzahl }));
       lu.kostenmodell.zeilen_ohne_label = ohneLabel;
       return { statut: "BLOCKED", lu,
         grund: `${ohneLabel ? `${ohneLabel} ligne(s) de l inventaire ne rendent aucun libelle (.ki-kat b vide) et sont ecartees d office : ce lot ne regle pas une categorie qu il ne sait pas nommer. ` : ""}aucune categorie de l inventaire n est a la fois au standard ET vide sur l annee (sous-ligne sans chiffre, 0,00 €, sans position a regle propre). Regler une categorie qui porte des positions rebascule TOUTES ses positions, toutes dates confondues (grep « kostenmodell: { ...(S.einstellungen.kostenmodell » dans src/modules/statistik/repository.js) : la Rentabilität de chantiers de la campagne changerait le temps de la mesure, et le verrou du mois clos ne l arreterait pas — il est inerte hors periode « monat » (grep « const monat = periode === » dans src/modules/statistik/components/KostenInventar.jsx : le « monat » passe a monatsWache vaut null partout ailleurs)` };

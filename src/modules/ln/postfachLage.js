@@ -37,6 +37,8 @@ import { kaestenAusWochen } from "./postfachAdapter.js";
 import { schichtenAusWochen, erwartungenBilden } from "./postfachRadar.js";
 import { lnPostfachRepository, LN_POSTFACH_STAND_QK } from "./postfachRepository.js";
 import { registerRepository, REGISTER_QK } from "../datencenter/registerRepository.js";
+import { lnMenueQuellen } from "./menueQuellen.js";
+import { LN_ESKALATION_SCHWELLE } from "./managementRepository.js";
 
 /** Les Zeiger du registre documentaire (K1), sous le préfixe du registre :
  *  une écriture du registre qui invalide son préfixe rafraîchit cette lecture. */
@@ -106,4 +108,27 @@ export function useLnPostfachQuellen({ weeks = null, lnState = null } = {}) {
     for (const [k, v] of Object.entries(r.quellen)) out[k] = v === null ? undefined : v;
     return out;
   }, [dokQ.data, standQ.data, zeigerQ.data, lnState, weeks]);
+}
+
+/**
+ *  01.10.2026 · CLAUSE 305 (mission MENU-305) : LE CROCHET DU MENU.
+ *
+ *  La coque (`App.jsx`, `menueWelt`) n'avait qu'une source du Leistungsnachweis
+ *  sur neuf. Ce crochet lui rend les huit autres, d'une seule composition :
+ *   · les six du Postfach par `useLnPostfachQuellen`, le MÊME crochet que le
+ *     cockpit GF, sur la MÊME semaine ouverte, avec les mêmes clés de requête
+ *     (le cache de react-query les partage, rien n'est relu ni recompté) ;
+ *   · l'escalade des refus et les demandes de correction par
+ *     `menueQuellen.js#lnMenueQuellen`, pur.
+ *
+ *  Chaque clé vaut `undefined` tant que sa donnée n'a pas répondu : la file
+ *  écrit « nicht gemessen », jamais zéro.
+ */
+export function useLnMenueQuellen({ week = null, lnState = null } = {}) {
+  const wochen = useMemo(() => (week ? [week] : null), [week]);
+  const postfach = useLnPostfachQuellen({ weeks: wochen, lnState });
+  const dokQ = useQuery({ queryKey: DOKUMENTE_QK, queryFn: () => dokumentAblage.liste() });
+  return useMemo(() => lnMenueQuellen({
+    postfach, dokumente: dokQ.data, lnState, schwelle: LN_ESKALATION_SCHWELLE,
+  }), [postfach, dokQ.data, lnState]);
 }

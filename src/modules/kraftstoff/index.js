@@ -25,5 +25,8 @@ export { statusInfo, belegFehlt, gesamtKm, betragVorschlag, verbrauchFuer, ocrBe
   fuelPrognose,
   // S-078 — la cascade d'une annulation : un seul décodeur de schichtId,
   // et la liste des demandes devenues sans objet.
-  schichtKoordinaten, gegenstandsloseAnfragen, gegenstandslosIndex } from "./logic.js";
+  schichtKoordinaten, gegenstandsloseAnfragen, gegenstandslosIndex,
+  // CLAUSE 305 — les deux sources que la file des décisions lisait et que
+  // personne ne produisait : le menu portait un tiret permanent.
+  kraftstoffOffenZahl, belegeFehlenZahl } from "./logic.js";
 export { erkenneBetrag } from "./ocr.js";

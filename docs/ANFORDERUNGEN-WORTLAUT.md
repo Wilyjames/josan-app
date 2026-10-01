@@ -6876,3 +6876,107 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    redessin ; puis la carte R1 à R17, en dernier. Rien ne s'arrête pour
    attendre Wilfrid (clause 301), et chaque fenêtre qui finit reçoit la
    tâche suivante sans délai (clause 303).]
+
+« Tou ca doit etre fait aussi apres lanbascule..u partagera öe boulot a tt le monde.. » suivi, collée mot pour mot, de la section « 3. Ce qui reste à faire » du point de 17h15 de la fenêtre 1 (bascule et rejeu ; Seiten-Abdeckung à 100 % avec les 42 et les 131 ; le redesign, une vingtaine d'écrans et les 14 colonnes ; les dix-huit sources des pastilles ; et le non commencé : mode hors ligne du Leistungsnachweis, assistant de planification simplifié, paliers K2 et K3 du Datencenter, carte R1 à R17, câblage des Konditionen datées dans la paie, bouton Nachweis-Paket)
+
+[→ (316) LA LISTE DU RESTE EST L'ORDRE DE TRAVAIL, ENTIÈRE, PARTAGÉE À TOUT
+   LE MONDE, APRÈS LA BASCULE COMME AVANT. Rien de cette liste n'est
+   facultatif, pas même ce que la fenêtre 1 avait rangé sous « non
+   commencé » : le mode hors ligne du Leistungsnachweis, les paliers K2 et
+   K3 du Datencenter, le câblage des Konditionen datées dans la paie, le
+   bouton Nachweis-Paket et l'assistant de planification simplifié
+   reçoivent chacun une main dès maintenant, et la carte R1 à R17 vient en
+   dernier comme la clause 295 le dit. La fenêtre 1 lance ces missions sans
+   attendre la bascule, les suit et les fusionne (clause 315).]
+
+« Tranche pour tt les question de ttes les fenetres »
+
+[→ (317) LA FENÊTRE 1 TRANCHE TOUTES LES QUESTIONS DE TOUTES LES FENÊTRES.
+   La clause 301 le disait pour les questions ouvertes ; celle-ci retire la
+   réserve que la fenêtre 1 gardait pour le droit et la conception : elle
+   tranche aussi celles-là, selon sa proposition, en l'écrivant dans
+   `docs/DECISIONS-21-57-TRANCHEES-2026-10-01.md` avec son prix et son
+   retour en arrière, et Wilfrid relit après coup. Les deux dernières
+   questions qui lui étaient encore posées sont tranchées à l'instant : la
+   capture avec deux noms réels restée dans l'histoire du dépôt (privé) n'est
+   pas réécrite, la règle du masque suffit pour la suite ; la phrase des
+   936 € rendue deux fois sur la Wirtschaft reste, parce qu'elle est une
+   garde de la clause 249.]
+
+« La capture restée dans l'historique du dépôt privé n'est pas réécrite ; la phrase des 936 € reste sur la Wirtschaft. Corrige..meme si je ne sais pas de quoi tu parle »
+
+[→ (318) LES DEUX CHOSES QUE LA FENÊTRE 1 AVAIT DÉCIDÉ DE LAISSER SE
+   CORRIGENT. Ce dont il s'agit : ① une capture d'écran du redesign
+   (tableau « Team des Tages », commit du Nachweis-Panel de 15h) montrait
+   deux noms de salariés réels ; elle a été remplacée par une image masquée,
+   mais l'ancienne reste lisible dans l'historique git du dépôt GitHub
+   (privé). La retirer exige de réécrire l'historique et de pousser en
+   force, ce qui casse les branches de toutes les fenêtres et de tous les
+   agents en cours. Ordre : corriger. Exécution : à la fin de la journée,
+   quand toutes les branches en cours sont fusionnées, en une seule
+   réécriture, puis chaque fenêtre repart de l'historique neuf ; d'ici là
+   aucune autre capture non masquée n'entre au dépôt (étalon, septième
+   preuve). ② sur l'écran Wirtschaft, la phrase sur les coûts seulement
+   répartis (936 € dans la démonstration) est écrite deux fois, une fois
+   dans la bande rouge des manques et une fois dans le verdict ; la garde
+   de la clause 249 (la complétude avant le mot déficit) reste, mais le
+   montant et la phrase ne se disent qu'une fois, dans la bande, et le
+   verdict y renvoie en quelques mots. Fenêtre 5.]
+
+« L option frage an Josan doit etre un module a lui tt seule...il doit etre professionaliser.. avec plusieurs gadjet..extend son concept a une autre dimension...on doit mm pouvoir lui poser des questions vocales si possible..bref je veux que u fasses de ca un modules avec plusisuers options »
+
+[→ (319) « FRAGE AN JOSAN » DEVIENT UN MODULE À PART ENTIÈRE, PROFESSIONNEL,
+   À PLUSIEURS OPTIONS, AVEC LA VOIX SI POSSIBLE. Ce que S8 a livré (trois
+   questions reconnues dans six langues, un Faktenraum, une formulation
+   déterministe, un geste par la porte de l'hôte) est l'étage de base ; il
+   cesse d'être un panneau posé dans le Wochenplan et dans l'onglet Heute
+   pour devenir un module de la maison (src/modules/assistent), avec son
+   entrée de menu, son écran, son registre d'écrans, ses droits par profil
+   et ses bancs. Les options qu'il reçoit, chacune comme un gadget nommé :
+   l'historique des questions posées et de leurs réponses, les questions
+   favorites et les exemples cliquables par profil, la dictée vocale et la
+   lecture à voix haute de la réponse (par les moyens du navigateur et de
+   l'appareil, et seulement quand ils tiennent la parole sur l'appareil ou
+   que la personne l'accepte : rien ne sort de la maison sans qu'elle le
+   sache, décision 56), les gestes rapides depuis une réponse (ouvrir, faire
+   suivre, préparer), et une dimension de plus : des familles de questions
+   neuves (où en est un chantier, qui manque demain, qu'est-ce qui expire,
+   combien coûte) tirées des mêmes fonctions qui servent déjà les écrans,
+   jamais d'un calcul à part. Aucun modèle externe, aucun texte qui part
+   hors de la maison. Un concept court précède le code (version 1 fait foi,
+   clause 274), puis la mission S9.]
+
+« Frage an josan est trop schwach...j ai demander qui peut travailler le 02 .10.2026..aucune eeponse..u dois optimiser ce systeme » (avec une capture du Wochenplan au téléphone, 18h11 : la question tapée « Wer am von 02.october 2026 », et la réponse « Diese Frage kenne ich nicht … Bekannt sind drei Fragen … »)
+
+[→ (320) L'ASSISTANT COMPREND UNE QUESTION PAR SES MOTS, OÙ QU'ILS SOIENT,
+   ET RÉPOND AVEC CE QU'IL SAIT AVANT DE DEMANDER LE RESTE. La question de
+   Wilfrid (« wer », une date, un mois en toutes lettres avec une faute de
+   frappe) n'a pas été reconnue parce que le motif exigeait « wer kann » en
+   tête, et parce qu'une question sans fonction ni heure ne recevait qu'une
+   demande de précision, jamais une réponse. Désormais : ① la famille d'une
+   question se reconnaît par ses mots-clés, dans n'importe quel ordre et
+   avec les fautes courantes (« october », « oktobre », « 02 .10 ») ; ② une
+   date seule suffit pour répondre « qui travaille ce jour-là, qui est
+   disponible, qui manque » depuis le plan et les demandes ; ③ ce qui manque
+   (la fonction, l'heure, le lieu) se demande EN PLUS d'une première
+   réponse, pas à sa place, et des propositions cliquables (les fonctions
+   du catalogue, les heures des Schichten du jour) remplacent la question
+   nue ; ④ un refus « je ne connais pas cette question » ne se rend qu'après
+   avoir essayé toutes les familles, et il propose la plus proche. C'est
+   l'étage de base du module de la clause 319, et il se mesure sur la
+   question exacte de Wilfrid.]
+
+« Le concept est trop simpliste » ; « Je veux une version 2 ...enmene ca ds une nouvelle dimension » ; « Qu il puisse aider non seulement le einsatzleiter mais tout les autres profil » ; « Ok verbessern le concept..touche le en profondeur »
+
+[→ (321) LE CONCEPT DU JOSAN-ASSISTENT PASSE EN VERSION 2, ÉCRITE EN
+   PROFONDEUR, POUR TOUS LES PROFILS. Ici la version 2 est demandée par
+   Wilfrid lui-même, donc la clause 274 ne la refuse pas : c'est elle qui
+   fait foi. Elle ne reste pas un champ de question : l'assistant devient
+   une couche de la maison, présente dans chaque écran, qui aide chacun des
+   quinze profils et le Mitarbeiter dans sa propre langue et sur ses propres
+   faits, qui parle le premier quand quelque chose compte (briefing,
+   rappels, conséquences), qui mène des procédures pas à pas, qui simule et
+   compare, qui apprend de ce qu'on lui répond, et qui tient la frontière
+   des données. Le document est docs/KONZEPT-JOSAN-ASSISTENT-V2.md ; les
+   étapes A à C de la version 1 restent la base technique et s'exécutent
+   d'abord.]
