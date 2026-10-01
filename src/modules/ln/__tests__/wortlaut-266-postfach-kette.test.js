@@ -314,18 +314,62 @@ describe("CHAÎNE · Wortlaut 266 — réaffecter un LN accepté conserve sa pre
     expect(r.refus.code).toBe("nichts_zu_pruefen");
   });
 
+  // ============================================================
+  //  01.10.2026 · concept LN digital §3.3 (agent L4) — CE CAS A ROUGI, ET SUR
+  //  UN CONTRAT CHANGÉ. IL SE RÉÉCRIT EN DISANT POURQUOI.
+  //
+  //  Le 30.09, `freigeben` inscrivait la décision du manager et rien de plus :
+  //  un brouillon SANS AUCUNE FEUILLE pouvait donc se libérer, parce que rien
+  //  n'était mesuré. Le §3.3 du concept LN digital exige désormais QUATRE
+  //  vérifications avant la décision, dont « la mesure du PDF : pages,
+  //  débordements, continuation et emplacements des signatures ». Un document
+  //  sans feuille n'a pas de PDF à mesurer : le libérer, c'était libérer rien.
+  //
+  //  Ce cas prépare donc un VRAI Leistungsnachweis — le gabarit se reconstruit
+  //  du document, l'appelant n'a rien de plus à porter —, et le TÉMOIN d'à côté
+  //  garde l'ancien document comme contre-épreuve : il est refusé, nommément,
+  //  et rien n'est écrit. Ce que ce cas prouvait, il le prouve encore : aucun
+  //  huitième état, la décision au magasin, l'idempotence, et les trois lectures
+  //  du Postfach.
+  // ============================================================
   it("« Bereit zur Unterschrift » ne crée aucun huitième état, et se relit au magasin", async () => {
     welt();
     vi.resetModules();
     const { dokumentAblage } = await import("../../../lib/dokument/ablage.js");
-    const { DOKUMENT_ZUSTAENDE } = await import("../../../lib/dokument/objekt.js");
+    const { DOKUMENT_ZUSTAENDE, D_FREIGABE } = await import("../../../lib/dokument/objekt.js");
+    const { lnwEntwurf, lnwPerioden } = await import("../../../lib/lnw.js");
+    const { normKunde, LNW_FWD } = await import("../../../lib/kunden.js");
+    const einsaetze = [{
+      id: "2026-09-28-Berta Muster", datum: "2026-09-28", name: "Berta Muster",
+      funktion: "150 SA", zweitfunktion: "", von: "07:00", bis: "15:30", status: "", sid: null,
+    }];
+    const vorbereitet = lnwEntwurf({
+      kunde: normKunde({ name: "Beispiel Bahn GmbH", lnwTyp: LNW_FWD }),
+      periode: lnwPerioden({ von: "2026-09-28", bis: "2026-09-28" })[0],
+      // L'A-Nummer est celle du KASTEN A : sinon le Postfach signale un écart de
+      // chantier (« le PDF dit A-104, le rangement dit A-108 »), ce qui est juste
+      // mais n'est pas ce que ce cas mesure.
+      einsaetze, kopf: { baustelle: "Baustelle Muster A", anr: KASTEN_A.anr },
+    });
+    expect(vorbereitet.refus).toBeUndefined();
     const e = await dokumentAblage.entwurfAnlegen({
-      vorlage: "LNW-FWD", vorlageVersion: "1", baustelle: KASTEN_A.key,
+      ...vorbereitet.entwurf, baustelle: KASTEN_A.key,
       zeitraum: { von: "2026-09-27", bis: "2026-09-28" }, von: "Muster Manager" });
-    const f = await dokumentAblage.freigeben(e.dokument.id, { von: "Muster Manager", grund: "geprüft und angepasst" });
+    const f = await dokumentAblage.freigeben(e.dokument.id, {
+      von: "Muster Manager", grund: "geprüft und angepasst",
+      einsaetze, empfaenger: [{ name: "Berta Muster", an: "ma:ma-berta" }],
+      profile: [{ name: "Frida Muster", drole: "einsatzleiter" }],
+    });
     expect(f.refus).toBeUndefined();
     expect(f.dokument.zustand).toBe("Entwurf");
     expect(DOKUMENT_ZUSTAENDE).toHaveLength(7);
+    // LA DÉCISION EST AU MAGASIN, dans la liste des décisions, et elle porte
+    // désormais les quatre vérifications comme preuves examinées.
+    const gespeichert = (await dokumentAblage.liste()).find((x) => x.id === e.dokument.id);
+    const dec = gespeichert.entscheidungen.filter((x) => x.art === D_FREIGABE);
+    expect(dec).toHaveLength(1);
+    expect(dec[0].beweise).toHaveLength(4);
+    expect(dec[0].nachher.dateiId, "le PDF contrôlé n'est pas nommé").toBeTruthy();
     const nochmal = await dokumentAblage.freigeben(e.dokument.id, { von: "Muster Manager" });
     expect(nochmal.unveraendert).toBe(true);
 
@@ -334,6 +378,24 @@ describe("CHAÎNE · Wortlaut 266 — réaffecter un LN accepté conserve sa pre
     expect(d.freigabe).toMatchObject({ von: "Muster Manager", version: 1 });
     expect(d.lageTeile.map((t) => t.code)).toContain("freigegeben");
     expect(d.aktion.code).toBe("empfaenger_waehlen");
+  });
+
+  it("TÉMOIN — un Leistungsnachweis SANS feuille n'a pas de PDF à mesurer : il n'est pas libéré, et rien n'est écrit", async () => {
+    welt();
+    vi.resetModules();
+    const { dokumentAblage } = await import("../../../lib/dokument/ablage.js");
+    const e = await dokumentAblage.entwurfAnlegen({
+      vorlage: "LNW-FWD", vorlageVersion: "1", baustelle: KASTEN_A.key,
+      zeitraum: { von: "2026-09-27", bis: "2026-09-28" }, von: "Muster Manager" });
+    const f = await dokumentAblage.freigeben(e.dokument.id, { von: "Muster Manager" });
+    // Le refus NOMME ce qui manque, et il ne dit pas « geht nicht ».
+    expect(f.refus.code).toBe("freigabe_ohne_pdf_mass");
+    const gespeichert = (await dokumentAblage.liste()).find((x) => x.id === e.dokument.id);
+    expect(gespeichert.entscheidungen, "une libération a été écrite malgré le refus").toEqual([]);
+    expect(gespeichert.ausgabe, "un PDF a été tiré malgré le refus").toBeNull();
+    const { gross } = await beideSichten(KASTEN_A.key);
+    const d = gross.dossiers.find((x) => x.dokumentId === e.dokument.id);
+    expect(d.freigabe, "le Postfach montre une libération qui n'existe pas").toBeNull();
   });
 
   it("une Checkliste n'entre dans aucune de ces portes, et le refus le nomme", async () => {

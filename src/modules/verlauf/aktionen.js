@@ -177,6 +177,21 @@ export const AKTION_LABEL = {
   ausgangsdokument_angenommen: "Leistungsnachweis angenommen",
   ausgangsdokument_korrektur_angefordert: "Korrektur am Leistungsnachweis angefordert",
   ausgangsdokument_abgelehnt: "Ausgangsdokument abgelehnt",
+  // 01.10.2026 · concept LN digital, palier 2 « Tenir le dossier de confiance ».
+  // TROIS CODES DE PLUS, et chacun est un FAIT que personne ne doit pouvoir
+  // reconstituer par déduction : le RETRAIT de la libération (§3.3 : « une
+  // modification ultérieure du brouillon retire cette libération »), l'ouverture
+  // constatée dans l'app et le téléchargement effectué (§3.4 : les quatre
+  // événements de circulation sont séparés, et aucun ne se déduit d'un autre).
+  //
+  // TROIS, ET PAS CINQ : la libération et la correction demandée ont DÉJÀ leur
+  // code, posé par le Wortlaut 266 juste au-dessus. Les réécrire aurait donné
+  // deux codes au même acte, et l'écran du Verlauf aurait montré deux lignes
+  // différentes pour un seul geste. L'envoi et le partage gardent de même leur
+  // `…_gesendet`, qui porte son `weg` dans ses détails.
+  ausgangsdokument_freigabe_zurueck: "Freigabe zur Unterschrift zurückgenommen",
+  ausgangsdokument_geoeffnet: "Ausgangsdokument in der App geöffnet",
+  ausgangsdokument_heruntergeladen: "Ausgangsdokument als PDF heruntergeladen",
   // 29.09 · F1 — la porte du registre des AKTE (projekte/repository.js, aktenRepository).
   akten_register_gesetzt: "AKTE-Register geschrieben",
   // 01.10.2026 · K1 — LES PORTES DU REGISTRE DES DOCUMENTS (clause 267,

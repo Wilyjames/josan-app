@@ -179,15 +179,37 @@ export function dokumentEmpfaenger(einsaetze, sd = null) {
  *  même document remplace la cloche au lieu de l'empiler.
  *  `unterzeichner` nomme QUI a signé ; sans lui, la phrase ne prétend rien.
  */
-export function managerMeldungen(dokument, gabarit, drolen, { dateiId = null, von = "", unterzeichner = [] } = {}) {
+export function managerMeldungen(dokument, gabarit, drolen, { dateiId = null, von = "", unterzeichner = [], papierOffen = null } = {}) {
   const D = normDokument(dokument);
   if (!D || !txt(dateiId)) return [];
   const betreff = dokumentBetreff(D, gabarit);
   const namen = (Array.isArray(unterzeichner) ? unterzeichner : []).map(txt).filter(Boolean);
+  // ------------------------------------------------------------
+  //  01.10.2026 · concept LN digital §3.6 — « LE RETOUR RESTE DISTINCT DE LA
+  //  COMPLÉTUDE TOTALE : les obligations papier encore ouvertes sont indiquées
+  //  dans ce retour. »
+  //
+  //  La cloche disait « Das unterschriebene PDF ist angehängt. » et rien de
+  //  plus. Un manager qui lisait cela comprenait « le dossier est complet »,
+  //  alors que la ligne de chaque Mitarbeiter peut encore manquer sur le
+  //  papier. Trois phrases possibles, et aucune n'est muette :
+  //   · une liste d'obligations → elles sont NOMMÉES ;
+  //   · une liste vide → le dossier est complet, et on le dit ;
+  //   · `null` → le modèle n'a pas été lu, et on le dit AUSSI. Taire ce cas
+  //     ferait lire un inconnu comme une complétude (« ein Unbekanntes als
+  //     Tatsache zeigen »).
+  // ------------------------------------------------------------
+  const papier = Array.isArray(papierOffen) ? papierOffen.map(txt).filter(Boolean) : null;
+  const papierSatz = papier === null
+    ? "Die handschriftlichen Pflichten dieser Vorlage wurden nicht gemessen."
+    : papier.length
+      ? `Noch von Hand zu unterschreiben: ${papier.join("; ")}.`
+      : "Keine handschriftliche Pflicht ist offen.";
   const text = [
     namen.length ? `Unterschrieben von: ${namen.join(", ")}.` : "",
     txt(von) ? `Zurückgemeldet von ${txt(von)}.` : "",
     "Das unterschriebene PDF ist angehängt.",
+    papierSatz,
   ].filter(Boolean).join(" ");
   return (Array.isArray(drolen) ? drolen : [])
     .map(txt).filter(Boolean)

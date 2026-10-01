@@ -45,9 +45,14 @@
 //  Verlauf, chacun avec son libellé allemand dans `verlauf/aktionen.js` et ses
 //  cinq traductions (banc k1676).
 // ============================================================
-import { sGet, sSet, seriellesRepository } from "../storage.js";
+import { sGet, sSet, seriellesRepository, gelesenVersion } from "../storage.js";
 import { torWache } from "../torwache.js";
-import { logEreignis } from "../verlauf.js";
+// n°159 — QUI A FAIT QUOI EST UNE PERSONNE, PAS UN LIBELLÉ DE PROFIL. Chaque
+// champ rangé par ce fichier qui nomme quelqu'un — qui a libéré, qui a signé,
+// qui a demandé une correction, qui a ouvert, qui a rendu — passe par
+// `akteurPerson`, exactement comme `modules/projekte/repository.js` depuis le
+// 01.10 : « Nachtrag décidé par Frida » n'est pas « décidé par la Disposition ».
+import { logEreignis, akteurPerson } from "../verlauf.js";
 import { saveFile } from "../files.js";
 import { uid } from "../format.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -59,10 +64,33 @@ import {
   D_ZUORDNUNG, D_FREIGABE, D_ANGENOMMEN, D_KORREKTUR,
   Z_GESENDET, Z_ZURUECK, Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT,
 } from "./objekt.js";
-import { dokumentPdfDatenUrl, messeDokumentPdf } from "./pdf.js";
+import { dokumentPdfDatenUrl, messeDokumentPdf, normGabarit } from "./pdf.js";
 import { versandSperre, appMeldungen, managerMeldungen } from "./teilen.js";
-import { zonenVon, unterschreiben as unterschreibenAufObjekt } from "./unterschrift.js";
+import {
+  zonenVon, papierPflichten,
+  unterschreiben as unterschreibenAufObjekt,
+  unterschriftenStand as unterschriftenStandRein,
+} from "./unterschrift.js";
 import { korrekturPruefenAlle, korrekturHerkunft, KORREKTUR_ART } from "./korrektur.js";
+// 01.10.2026 — LE DOSSIER DE CONFIANCE (palier 2 du concept LN digital). La
+// RÈGLE est pure et vit dans `vertrauen.js` ; ce fichier ne fait que l'appeler,
+// ranger ce qu'elle décide et tracer. Aucune de ces décisions n'est recopiée
+// ici : l'écran, le Postfach et la Mappe lisent le même fichier.
+import {
+  freigabePruefen, freigabeStand, freigabeZuruecknehmen,
+  verteiltEintrag, istVerteilt, umlaufHinzufuegen, UMLAUF_ART, VERTEIL_WEG,
+  korrekturAnfrageAusEntscheidung, KORREKTUR_ANFRAGE_ART, BEREIT_ZUR_UNTERSCHRIFT,
+  sammelKandidaten, sammelverantwortlicherPruefen,
+} from "./vertrauen.js";
+// §6.2, nachtrag 3 — l'empreinte du contenu PRÉSENTÉ est celle du PDF tiré,
+// pesée UNE fois au moment où on le range, jamais un second hachage ailleurs.
+import { sha256VonDatenUrl } from "./empreinte.js";
+// 01.10.2026 — LE GABARIT SE RECONSTRUIT DEPUIS LE DOCUMENT, et c est ce qui
+// permet à `freigeben` de garder la signature que l agent L3 lui avait donnée
+// (`freigeben(id, { von, grund })`) tout en MESURANT le PDF : l appelant n a pas
+// à porter le gabarit pour que les quatre vérifications du §3.3 aient lieu.
+// Aucun cycle : `gabarite.js` ne lit ni cette porte ni le magasin.
+import { gabaritFuerDokument } from "./gabarite.js";
 import { istLnwVorlage, istLeistungsnachweisVorlage, LNW_PAPIER_VORLAGE, LNW_VORLAGE_ID, LNW_TYPEN } from "../lnwVordruck.js";
 import { profileMitAnsicht } from "../roles.js";
 import { notificationsRepository } from "../../modules/notifications/repository.js";
@@ -99,8 +127,20 @@ function invalidateDokumente() {
 // Disposition ne la couvre, et lui en imposer un rendrait le geste
 // impossible à la seule personne à qui la clause l'adresse. Le fait tient
 // lieu de droit, et il est vérifié : sans signature, la porte refuse.
+// 01.10.2026 · concept LN digital §3.4 et §3.5 — TROIS PORTES NEUVES SANS
+// DOMAINE, ET POUR LA MÊME RAISON QUE LA SIGNATURE : celui qui ouvre le
+// document, qui en télécharge le PDF ou qui demande une correction est celui
+// qui l'a REÇU — la Sakra, un Mitarbeiter, le client sur l'appareil de la
+// Sakra. Aucun domaine de la Disposition ne les couvre, et leur en imposer un
+// rendrait le geste impossible aux seules personnes à qui la clause l'adresse.
+// Deux de ces portes ne font d'ailleurs que CONSTATER un fait déjà arrivé
+// (l'écran s'est ouvert, le PDF est descendu) : les refuser ferait mentir la
+// fiche sur ce qui est sorti de la maison.
+// `freigeben`, elle, est le geste du MANAGER sur le document qu'il tient : elle
+// reste sous « dateien », comme `korrigieren`.
 const wache = torWache(DOKUMENTE_BEREICH, {
-  ohneWache: ["liste", "kette", "aktuell", "fuerBaustelle", "fuerAkte", "unterschreiben", "anManagerZurueck"],
+  ohneWache: ["liste", "kette", "aktuell", "fuerBaustelle", "fuerAkte", "revision",
+    "unterschreiben", "anManagerZurueck", "geoeffnet", "heruntergeladen", "korrekturAnfordern"],
   je: { versenden: VERSAND_BEREICH, geteilt: VERSAND_BEREICH },
 });
 
@@ -157,6 +197,92 @@ const dokumentSpur = (aktion, dok, extra) => {
 };
 
 /**
+ *  01.10.2026 · concept LN digital §6.1 et §6.2 — UN ARTEFACT PDF, TIRÉ, RANGÉ
+ *  ET PESÉ, EN UN SEUL ENDROIT.
+ *
+ *  Quatre portes tiraient le PDF avec quatre copies des quatre mêmes lignes
+ *  (`exportieren`, `versenden`, `freigeben`, le retour au manager) : « les
+ *  artefacts PDF successifs sont conservés et identifiés, jamais régénérés en
+ *  silence » (§6.1) ne tient que si un seul code les identifie.
+ *
+ *  Elle PÈSE aussi la pièce. L'empreinte entre dans `ausgabe` — c'est elle que
+ *  la libération reprend, et c'est elle que chaque signature porte sous
+ *  `inhaltEmpreinte` : « une empreinte sert à détecter une différence de
+ *  contenu ; elle n'authentifie pas à elle seule une personne » (§6.2). Sans
+ *  WebCrypto, `sha256VonDatenUrl` rend `null`, et `null` reste `null` : on ne
+ *  se replie pas sur un hachage court qu'on appellerait SHA-256.
+ *
+ *  Rend `{ dateiId, datei, plan, empreinte, ausgabe }`. Elle N'ÉCRIT PAS la
+ *  fiche : c'est l'appelant qui range, une fois.
+ */
+async function pdfAblegen(gabarit, dok, { von = null, plan = null } = {}) {
+  const gemessen = plan || await messeDokumentPdf(gabarit, dok);
+  const datei = await dokumentPdfDatenUrl(gabarit, dok, { plan: gemessen });
+  const dateiId = "dokp-" + uid();
+  await saveFile(dateiId, datei);
+  const empreinte = await sha256VonDatenUrl(datei && datei.data);
+  return {
+    dateiId, datei, plan: gemessen, empreinte,
+    ausgabe: {
+      dateiId, name: datei.name, am: new Date().toISOString(), von: akteurPerson(von),
+      seiten: gemessen.seiten, ueberlaeufe: gemessen.ueberlaeufe.length,
+      empreinte: empreinte || null,
+    },
+  };
+}
+
+/**
+ *  01.10.2026 · concept LN digital §3.3 et §6.1 — LA MARQUE DE DISTRIBUTION,
+ *  POSÉE UNE SEULE FOIS.
+ *
+ *  « Dès qu'une version est envoyée, son contenu distribué est conservé. » La
+ *  PREMIÈRE sortie fait foi : un second envoi de la même version ajoute un fait
+ *  de circulation, il ne réécrit pas la pièce qui est déjà chez quelqu'un. Le
+ *  jour où elle serait réécrite, la pièce « telle qu'elle est partie » (§3.3)
+ *  cesserait d'être retrouvable.
+ *
+ *  Sans `dateiId`, la marque n'est PAS posée : on ne sait pas nommer l'artefact
+ *  qui a quitté la maison, et une marque qui ne désigne aucune pièce ferait
+ *  croire qu'on peut la retrouver. Le fait de circulation, lui, est noté quoi
+ *  qu'il arrive.
+ */
+function verteiltMarkieren(dok, { am = null, von = null, dateiId = null, weg = null, empreinte = null } = {}) {
+  if (istVerteilt(dok)) return dok;
+  const e = verteiltEintrag({
+    am, von: akteurPerson(von), dateiId, weg,
+    empreinte: empreinte || (dok && dok.ausgabe && typeof dok.ausgabe.empreinte === "string" ? dok.ausgabe.empreinte : null),
+  });
+  return e ? { ...dok, verteilt: e } : dok;
+}
+
+/** Les tables du gabarit et leurs colonnes, à plat — pour juger qu'une cellule
+ *  NOMMÉE dans une demande de correction existe. On ne demande pas ici si elle
+ *  se corrige : le terrain a le droit de pointer une colonne du bureau du
+ *  donneur d'ordre pour dire qu'elle est fausse. Ce qui est refusé, c'est un
+ *  renvoi vers une case qui n'existe pas. */
+function normGabaritFuerAnfrage(gabarit) {
+  const G = normGabarit(gabarit);
+  const abschnitte = G && G.abschnitte ? G.abschnitte : [];
+  return abschnitte
+    .filter((a) => String((a && a.art) || "").trim() === "tabelle" && String((a && a.tabelle) || "").trim())
+    .map((a) => ({
+      tabelle: String(a.tabelle).trim(),
+      spalten: (Array.isArray(a.spalten) ? a.spalten : [])
+        .map((c) => String((c && c.feld) || "").trim()).filter(Boolean),
+    }));
+}
+
+/** L'empreinte du contenu que la personne a VU avant de signer : celle du PDF
+ *  libéré, à défaut celle du dernier tirage rangé. `null` quand on ne l'a pas
+ *  pesée — jamais une chaîne vide qui passerait pour une empreinte. */
+function praesentierteEmpreinte(dok) {
+  const f = freigabeStand(dok);
+  if (f && f.empreinte) return f.empreinte;
+  const a = dok && dok.ausgabe && typeof dok.ausgabe === "object" ? dok.ausgabe : null;
+  return a && typeof a.empreinte === "string" && a.empreinte ? a.empreinte : null;
+}
+
+/**
  *  30.09.2026 · Wortlaut 263 ⑥ — LE RETOUR AU LEISTUNGSNACHWEIS-MANAGER,
  *  PRÉPARÉ UNE FOIS POUR LES DEUX CHEMINS.
  *
@@ -182,20 +308,65 @@ async function rueckmeldungVorbereiten(dok, gabarit, { von = null } = {}) {
   const drolen = profileMitAnsicht(LN_ANSICHT);
   if (!drolen.length) return { refus: refus("keine_manager_empfaenger", { ansicht: LN_ANSICHT }) };
 
-  const plan = await messeDokumentPdf(gabarit, d);
-  const datei = await dokumentPdfDatenUrl(gabarit, d, { plan });
-  const dateiId = "dokp-" + uid();
-  await saveFile(dateiId, datei);
-  const neu = {
-    ...d,
-    ausgabe: { dateiId, name: datei.name, am: new Date().toISOString(), von: von || null,
-      seiten: plan.seiten, ueberlaeufe: plan.ueberlaeufe.length },
+  // ------------------------------------------------------------
+  //  01.10.2026 · concept LN digital §3.6 — UN SEUL RETOUR PAR LN ET PAR
+  //  VERSION, ET UNE RÉVISION QUAND LES PREUVES CHANGENT.
+  //
+  //  « Le retour devient un événement unique par LN/version et révision des
+  //  preuves. Un nouvel essai réseau ou l'emploi du bouton après le retour
+  //  automatique retrouve ce retour ; il ne crée pas une seconde réception.
+  //  Une preuve supplémentaire met à jour le dossier commun. »
+  //
+  //  Le compte des signatures EST la révision des preuves : tant qu'il n'a pas
+  //  bougé, rien de neuf n'est arrivé, et un second appel ne tire pas un second
+  //  PDF, ne sonne pas une seconde fois et ne réécrit pas la fiche. Dès qu'une
+  //  preuve s'ajoute, le retour se met à jour — et les cloches, d'id
+  //  déterministe par document et par profil, REMPLACENT les précédentes au
+  //  lieu de s'empiler.
+  // ------------------------------------------------------------
+  const alt = d.rueckmeldung && typeof d.rueckmeldung === "object" ? d.rueckmeldung : null;
+  if (alt && String(alt.dateiId || "") && Number(alt.version) === d.version
+    && Number(alt.unterschriften) === d.unterschriften.length) {
+    return {
+      dokument: d, datei: null, plan: null, dateiId: String(alt.dateiId),
+      drolen, gemeldet: 0, wiederholung: true, rueckmeldung: alt,
+    };
+  }
+
+  // §3.6 — « Le retour reste distinct de la complétude totale : les obligations
+  // papier encore ouvertes sont indiquées dans ce retour. » Elles sont donc
+  // MESURÉES avant d'envoyer, rangées sur la fiche et dites dans la cloche.
+  const pflichten = papierPflichten(gabarit, d);
+  const stand = unterschriftenStandVon(d, gabarit, pflichten);
+  const papierOffen = stand && stand.papierOffen ? stand.papierOffen.map((p) => p.label) : null;
+
+  const tirage = await pdfAblegen(gabarit, d, { von });
+  const rueckmeldung = {
+    am: new Date().toISOString(), von: akteurPerson(von),
+    dateiId: tirage.dateiId, version: d.version,
+    unterschriften: d.unterschriften.length,
+    // `null` = on n'a pas lu le modèle, et le retour le dit ; `[]` = lu, rien
+    // n'est ouvert. Les deux ne se lisent pas pareil, surtout dans un retour.
+    papierOffen,
+    empreinte: tirage.empreinte || null,
   };
+  const neu = { ...d, ausgabe: tirage.ausgabe, rueckmeldung };
   const meldungen = managerMeldungen(neu, gabarit, drolen, {
-    dateiId, von, unterzeichner: d.unterschriften.map((u) => u.name),
+    dateiId: tirage.dateiId, von, unterzeichner: d.unterschriften.map((u) => u.name),
+    papierOffen,
   });
   await notificationsRepository.sendeAlle(meldungen);
-  return { dokument: neu, datei, plan, dateiId, drolen, gemeldet: meldungen.length };
+  return {
+    dokument: neu, datei: tirage.datei, plan: tirage.plan, dateiId: tirage.dateiId,
+    drolen, gemeldet: meldungen.length, wiederholung: false, rueckmeldung, papierOffen,
+  };
+}
+
+/** L'état des signatures de ce document, obligations papier comprises. Une
+ *  ligne, pour que les portes ne recopient pas le croisement gabarit + modèle. */
+function unterschriftenStandVon(dok, gabarit, pflichten = undefined) {
+  const p = pflichten === undefined ? papierPflichten(gabarit, dok) : pflichten;
+  return unterschriftenStandRein(dok, zonenVon(gabarit), { papier: p });
 }
 
 const _ablageRoh = {
@@ -222,6 +393,23 @@ const _ablageRoh = {
     const n = String(nummer || "").trim();
     if (!n) return [];
     return (await lies()).filter((d) => d.akte === n);
+  },
+
+  /**
+   *  01.10.2026 · concept LN digital §6.3 — LA RÉVISION SUR LAQUELLE UN ÉCRAN
+   *  TRAVAILLE.
+   *
+   *  « Une collision de version affiche le changement et exige une nouvelle
+   *  lecture avant un nouveau geste. » L'écran lit la révision en même temps
+   *  que le document, et la rend au geste ; la porte compare. Ce n'est PAS un
+   *  compteur neuf (nachtrag 1) : c'est celui du compare-and-swap du magasin
+   *  (n°428), lu tel qu'il est. `null` = cette page n'a pas de lecture fraîche,
+   *  et la porte ne jugera alors aucune collision — « je ne sais pas » ne se
+   *  transforme pas en « c'est à jour ».
+   */
+  async revision() {
+    await lies();
+    return gelesenVersion(DOKUMENTE_KEY);
   },
 
   // ---------------- écriture ----------------
@@ -311,7 +499,7 @@ const _ablageRoh = {
   /** Range une fiche déjà composée (mise à jour d'un brouillon vivant). Refuse
    *  un document FIGÉ : après signature, on relie une version, on ne réécrit
    *  pas (F4). */
-  async speichern(dokument) {
+  async speichern(dokument, { von = null } = {}) {
     const nein = wache("speichern");
     if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     const d = normDokument(dokument);
@@ -326,10 +514,32 @@ const _ablageRoh = {
     if (altNorm && altNorm.unterschriften.length) {
       return { refus: refus("inhalt_unterschrieben", { unterschriften: altNorm.unterschriften.length }) };
     }
-    const neu = { ...d, geaendertAm: new Date().toISOString() };
+    // 01.10.2026 · §3.3 — `speichern` REMPLACE la fiche entière : c'est bien
+    // « une modification ultérieure du brouillon », et elle retire donc la
+    // libération comme `korrigieren` le fait. Ne le faire que dans
+    // `korrigieren` aurait laissé une porte par laquelle un contenu modifié
+    // repart sous une libération qui portait sur l'autre.
+    const jetzt = new Date().toISOString();
+    // `von` est FACULTATIF, et c'est un vrai manque qu'il faut dire : un
+    // appelant qui ne nomme personne ne retire PAS la libération en silence
+    // — `freigabeZuruecknehmen` rend `null` sans auteur, parce qu'une
+    // décision sans auteur n'est pas une décision. L'écran qui enregistre
+    // passe donc son acteur ; celui qui ne le passe pas laisse la libération
+    // en place, et le dossier ne prétend pas qu'elle a été reprise.
+    const zurueck = freigabeZuruecknehmen(d, {
+      am: jetzt, von: akteurPerson(von),
+      grund: "Freigabe zurückgenommen: der Entwurf wurde nach der Freigabe geändert",
+    });
+    const neu = { ...(zurueck ? zurueck.dokument : d), geaendertAm: jetzt };
     await sSet(DOKUMENTE_KEY, setze(liste, neu));
     invalidateDokumente();
-    return { dokument: neu };
+    if (zurueck) {
+      dokumentSpur("ausgangsdokument_freigabe_zurueck", neu, {
+        freigabeVon: zurueck.freigabe.von, freigabeAm: zurueck.freigabe.am,
+        grund: "Freigabe zurückgenommen: der Entwurf wurde nach der Freigabe geändert",
+      });
+    }
+    return { dokument: neu, freigabeZurueckgenommen: zurueck ? zurueck.freigabe : null };
   },
 
   /**
@@ -383,16 +593,370 @@ const _ablageRoh = {
     // `feldSetzen(…, null)` pose la valeur `null` : le champ redevient inconnu
     // pour `dokumentFeld` (il ne lit qu'une valeur non vide), et la liste « zu
     // ergänzen » n'invente rien de plus qu'avant le geste.
-    const neu = { ...arbeit, geaendertAm: new Date().toISOString() };
+    const jetzt = new Date().toISOString();
+    const person = akteurPerson(von);
+
+    // ============================================================
+    //  01.10.2026 · concept LN digital §3.3 et §6.1 — UNE CORRECTION APRÈS
+    //  L'ENVOI PRODUIT LA VERSION SUIVANTE, MÊME SANS SIGNATURE.
+    //
+    //  « Toute correction après cet envoi produit une version suivante, même
+    //  sans signature. Les destinataires voient quelle version remplace
+    //  laquelle ; un PDF déjà transmis reste retrouvable tel qu'il est parti. »
+    //
+    //  `inhaltGesperrt` n'arrêtait le contenu qu'à la PREMIÈRE SIGNATURE. Entre
+    //  l'envoi et la première signature, le manager pouvait donc réécrire les
+    //  cellules du papier que la Sakra avait déjà sur son téléphone : deux
+    //  feuilles différentes portaient le même numéro de version chez deux
+    //  lecteurs — exactement ce que `DOKUMENT_UEBERGAENGE` refuse pour
+    //  « abgelehnt ».
+    //
+    //  La correction n'est PAS refusée pour autant (ce serait enfermer le
+    //  manager) : elle se pose sur une version NEUVE, chaînée, vierge de
+    //  signatures, de libération, de distribution et de circulation — c'est
+    //  `neueVersion` (objekt.js) qui garantit chacun de ces vides. La version
+    //  partie n'est pas touchée, et son PDF reste rangé sous son `dateiId`.
+    // ============================================================
+    if (istVerteilt(dok)) {
+      const r = neueVersion(dok, {
+        id: "dok-" + uid(), jetzt, von: person,
+        grund: grund || "Korrektur nach dem Versand",
+        felder: arbeit.felder, tabellen: arbeit.tabellen, zuErgaenzen: arbeit.zuErgaenzen,
+      });
+      if (r.refus) return r;
+      await sSet(DOKUMENTE_KEY, setze(liste, r.dokument));
+      invalidateDokumente();
+      dokumentSpur("ausgangsdokument_version", r.dokument, {
+        vorgaenger: dok.id, vorgaengerVersion: dok.version,
+        grund: grund || "Korrektur nach dem Versand", wer: person,
+        weil: "verteilte Fassung wird nicht überschrieben",
+      });
+      dokumentSpur("ausgangsdokument_korrigiert", r.dokument, {
+        felder: geprueft.aenderungen.filter((a) => a.art === KORREKTUR_ART.FELD).length,
+        zellen: geprueft.aenderungen.filter((a) => a.art === KORREKTUR_ART.ZELLE).length,
+        herkunft: korrekturHerkunft.herkunft, schicht: korrekturHerkunft.schicht,
+        wer: person, grund: grund || null, neueVersion: r.dokument.version,
+      });
+      return {
+        dokument: r.dokument, geaendert: geprueft.aenderungen.length,
+        neueVersion: true, vorgaenger: dok.id, vorgaengerVersion: dok.version,
+      };
+    }
+
+    // §3.3 — « Une modification ultérieure du brouillon RETIRE cette
+    // libération. » Le retrait est un fait tracé : le manager qui rouvre son
+    // écran doit voir que « Bereit zur Unterschrift » a disparu, et savoir
+    // pourquoi. Le taire laisserait partir à la signature un contenu que
+    // personne n'a plus contrôlé.
+    const zurueck = freigabeZuruecknehmen(arbeit, {
+      am: jetzt, von: person,
+      grund: "Freigabe zurückgenommen: der Entwurf wurde nach der Freigabe geändert",
+    });
+    const neu = { ...(zurueck ? zurueck.dokument : arbeit), geaendertAm: jetzt };
     await sSet(DOKUMENTE_KEY, setze(liste, neu));
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_korrigiert", neu, {
       felder: geprueft.aenderungen.filter((a) => a.art === KORREKTUR_ART.FELD).length,
       zellen: geprueft.aenderungen.filter((a) => a.art === KORREKTUR_ART.ZELLE).length,
       herkunft: korrekturHerkunft.herkunft, schicht: korrekturHerkunft.schicht,
-      wer: von || null, grund: grund || null,
+      wer: person, grund: grund || null,
     });
-    return { dokument: neu, geaendert: geprueft.aenderungen.length };
+    if (zurueck) {
+      dokumentSpur("ausgangsdokument_freigabe_zurueck", neu, {
+        wer: person, freigabeVon: zurueck.freigabe.von, freigabeAm: zurueck.freigabe.am,
+        grund: "Freigabe zurückgenommen: der Entwurf wurde nach der Freigabe geändert",
+      });
+    }
+    return {
+      dokument: neu, geaendert: geprueft.aenderungen.length,
+      freigabeZurueckgenommen: zurueck ? zurueck.freigabe : null,
+    };
+  },
+
+  /**
+   *  ============================================================
+   *  01.10.2026 · concept LN digital §3.3 — « ZUR UNTERSCHRIFT FREIGEBEN ».
+   *
+   *  LA LIBÉRATION EXPLICITE DU MANAGER, ET CE QU'ELLE N'EST PAS.
+   *
+   *  Ce n'est PAS un huitième état : les sept de F4 restent les sept, et le
+   *  concept le dit en toutes lettres (« il n'ajoute pas encore un état à la
+   *  base existante »). C'est une DÉCISION, rangée sur la version, que le
+   *  libellé « Bereit zur Unterschrift » se contente de LIRE.
+   *
+   *  Ce n'est pas non plus la « Freigabe » de la fenêtre voisine : la QM-Freigabe
+   *  de la Kontrolle a son domaine (`qm_freigabe`) et son propre acte. Celle-ci
+   *  est celle du LEISTUNGSNACHWEIS, et elle ne s'applique qu'à lui — une
+   *  Checkliste ou une Baustellenkontrolle est refusée, nommément.
+   *
+   *  QUATRE VÉRIFICATIONS, DANS L'ORDRE DU §3.3, et la première qui refuse
+   *  arrête tout : les champs obligatoires et les correspondances de fonctions,
+   *  la MESURE du PDF (pages, débordements, emplacements des signatures), les
+   *  destinataires et les personnes autorisées par zone, le parcours papier des
+   *  obligations manuscrites. La règle est pure (`vertrauen.js`) : l'écran
+   *  l'appelle AVANT le clic pour porter le motif sur son bouton (S38), et la
+   *  porte la rejoue — « Les contrôles de l'interface sont reproduits côté
+   *  serveur » (§6.3).
+   *
+   *  L'ORDRE EST VOULU : MESURER, JUGER, PUIS TIRER. Le PDF n'est rendu et rangé
+   *  qu'une fois les quatre vérifications passées — un refus ne doit pas laisser
+   *  un artefact orphelin dans le magasin d'octets.
+   *
+   *  Ce que la libération identifie (§3.3) : l'auteur, la date, la version et le
+   *  PDF CONTRÔLÉ — celui que le manager a vu, avec son `dateiId` et son
+   *  empreinte. C'est sur CE contenu que les signatures porteront.
+   *
+   *  HORS DU CHAMP DU GATE SWEEP, comme `korrigieren` et `versenden` : le
+   *  balayage n'énumère que les objets `…Repository`. Sa garde est celle de
+   *  `torWache`, jugée ici à chaque appel.
+   *
+   *  ============================================================
+   *  CONVERGENCE DU 01.10 — UNE SEULE PORTE, CELLE DE WORTLAUT 266, ENRICHIE.
+   *
+   *  L'agent L3 avait déjà posé `freigeben` : « la libération est une DÉCISION
+   *  posée sur la version, avec son auteur, sa date et son motif — un fait que
+   *  le Postfach lit, et que le jour où Wilfrid tranchera un mot d'état on
+   *  pourra traduire sans rien perdre ». Tout cela reste, mot pour mot : AUCUN
+   *  huitième état n'entre dans `DOKUMENT_ZUSTAENDE`, la décision va dans
+   *  `entscheidungen`, et un second appel sur la même version rend
+   *  `unveraendert` au lieu d'écrire deux fois.
+   *
+   *  CE QUE LE PALIER 2 AJOUTE, et qui n'y était pas : les QUATRE vérifications
+   *  du §3.3 (dont trois étaient absentes), le PDF tiré, rangé et pesé, et les
+   *  quatre codes de vérification inscrits comme PREUVES EXAMINÉES. Avant, la
+   *  libération disait « un manager a cliqué » ; maintenant elle dit « un
+   *  manager a vu CE PDF-là, et voici ce qui a été vérifié ».
+   *  ============================================================
+   */
+  async freigeben(id, { von = null, grund = "", gabarit = null, einsaetze = null, empfaenger = null, profile = null } = {}) {
+    const nein = wache("freigeben");
+    if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
+    const liste = await lies();
+    const dok = liste.find((d) => d.id === String(id || "").trim());
+    if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
+    if (!istLnwVorlage(dok.vorlage)) {
+      return { refus: refus("kein_leistungsnachweis", { vorlage: dok.vorlage || null }) };
+    }
+    if (dok.zustand === Z_ARCHIVIERT || dok.zustand === Z_ABGELEHNT) {
+      return { refus: refus("endzustand", { zustand: dok.zustand }) };
+    }
+    // L'IDEMPOTENCE DE L3, GARDÉE TELLE QUELLE : un second clic ne libère pas
+    // deux fois, et il ne refuse pas non plus — il rend la décision qui existe.
+    const schon = freigabeStand(dok);
+    if (schon) return { dokument: dok, unveraendert: true, freigabe: schon, label: BEREIT_ZUR_UNTERSCHRIFT };
+    // LA MESURE D'ABORD, et un moteur qui tombe est un refus NOMMÉ : sans
+    // mesure, pas de libération (« Le manager voit le PDF complet avant de
+    // confirmer »). Un `catch` muet rendrait la vérification ② inerte.
+    // LE GABARIT : celui que l appelant donne, sinon celui que le DOCUMENT
+    // dicte. Les deux voies mènent à la même feuille (`gabaritFuerDokument` le
+    // reconstruit de `vorlage`, `vorlageVersion` et des tables) ; ce qui compte,
+    // c est qu il y en ait un — sans lui, rien ne se mesure, et sans mesure rien
+    // ne se libère.
+    const G = gabarit || gabaritFuerDokument(dok);
+    let plan;
+    try { plan = await messeDokumentPdf(G, dok); }
+    catch (e) {
+      return { refus: refus("freigabe_ohne_pdf_mass", { grund: (e && e.message) || String(e) }) };
+    }
+    const geprueft = freigabePruefen(dok, G, { plan, einsaetze, empfaenger, profile });
+    if (geprueft.refus) return geprueft;
+
+    const tirage = await pdfAblegen(G, dok, { von, plan });
+    const person = akteurPerson(von);
+    const eintrag = entscheidungEintrag({
+      art: D_FREIGABE, am: new Date().toISOString(), von: person || "", version: dok.version, grund,
+      // LES PREUVES EXAMINÉES sont les quatre vérifications réellement passées.
+      // Ce n'est pas un ornement : c'est ce qui distingue « un manager a
+      // cliqué » de « un manager a vu, et voici quoi ».
+      beweise: geprueft.pruefungen,
+      // Le PDF CONTRÔLÉ et son empreinte : l'état de la version APRÈS la
+      // décision, qui est exactement le sens de `nachher`.
+      nachher: { dateiId: tirage.dateiId, empreinte: tirage.empreinte || null },
+    });
+    if (!eintrag) {
+      // `entscheidungEintrag` refuse une décision incomplète — et la cause la
+      // plus probable est un auteur qui n'est pas quelqu'un (n°159 : un libellé
+      // de profil n'a pas de nom). Le dire vaut mieux que ranger une libération
+      // que personne n'a signée.
+      return { refus: refus("ohne_person", { von: von == null ? null : String(von) }) };
+    }
+    const neu = normDokument({
+      ...dok, ausgabe: tirage.ausgabe, geaendertAm: eintrag.am,
+      entscheidungen: [...dok.entscheidungen, eintrag],
+    });
+    await sSet(DOKUMENTE_KEY, setze(liste, neu));
+    invalidateDokumente();
+    dokumentSpur("ausgangsdokument_freigegeben", neu, {
+      wer: person, grund: grund || null, version: neu.version,
+      datei: tirage.datei.name, seiten: tirage.plan.seiten,
+      ueberlaeufe: tirage.plan.ueberlaeufe.length,
+      empreinte: tirage.empreinte || null,
+      pruefungen: geprueft.pruefungen.join(", "),
+      // CE QUI N'A PAS PU ÊTRE VÉRIFIÉ entre au journal AUSSI. Une libération
+      // faite sans le plan en main a trois preuves examinées, pas quatre, et le
+      // dossier ne doit pas laisser croire le contraire.
+      nichtGemessen: geprueft.nichtGemessen.length ? geprueft.nichtGemessen.join(", ") : null,
+    });
+    return {
+      dokument: neu, freigabe: freigabeStand(neu), label: BEREIT_ZUR_UNTERSCHRIFT,
+      datei: tirage.datei, plan: tirage.plan,
+      pruefungen: geprueft.pruefungen, nichtGemessen: geprueft.nichtGemessen,
+    };
+  },
+
+  /**
+   *  ============================================================
+   *  LA CORRECTION DEMANDÉE — Wortlaut 266 (§4 et §8) ET concept LN digital
+   *  (§3.2, §3.5). UNE porte, UNE liste, et un art qui dit LA DIRECTION.
+   *
+   *  Wortlaut 266 : « Demander précisément la zone ou la pièce. » Le manque est
+   *  donc OBLIGATOIRE : une correction sans manque nommé est un refus muet, et
+   *  la maison n'en pose plus depuis le 09.08. La décision est datée, signée, et
+   *  elle rouvre le contrôle — y compris après une acceptation.
+   *
+   *  CE QUE LE 01.10 A AJOUTÉ, ET POURQUOI CE N'EST PAS UNE SECONDE PORTE.
+   *  L3 avait écrit la demande du MANAGER : il demande au terrain la zone ou la
+   *  pièce. Le concept LN digital en pose trois autres, et elles vont dans
+   *  l'AUTRE sens :
+   *   · `feld`   le terrain dit « Angaben stimmen nicht » et NOMME les cellules
+   *              (§3.2). « Le manager tranche la correction ; le receveur
+   *              conserve ses droits de réception et de signature » — cette
+   *              porte ne touche donc NI les cellules NI les droits ;
+   *   · `kunde`  le client, depuis le mode client, sous le nom qu'il DÉCLARE
+   *              (§3.5, décision 3) ;
+   *   · `papier` « Auf Papier unterschreiben ». Un choix de canal, tracé, qui
+   *              n'est PAS un refus de la prestation (§3.5) et qui n'ouvre
+   *              aucune tâche de correction : il n'y a rien à corriger.
+   *  Quatre arts, une seule porte, une seule liste : deux portes auraient fait
+   *  deux files pour un même besoin de décision (nachtrag 4), et la file unique
+   *  (`entscheidungen.js`, règle `ln_korrektur_angefordert`) les lit toutes.
+   *
+   *  LE DOMAINE SUIT L'ACTEUR, ET IL NE S'AFFAIBLIT PAS. La demande du MANAGER
+   *  reste jugée sous « dateien », exactement comme L3 l'avait posée. Les trois
+   *  autres n'en ont pas, pour la raison qui vaut déjà pour `unterschreiben` et
+   *  `anManagerZurueck` : celui qui demande est celui qui a REÇU le document —
+   *  la Sakra, un Mitarbeiter, le client sur l'appareil de la Sakra —, et aucun
+   *  domaine de la Disposition ne le couvre. Le fait tient lieu de droit, et il
+   *  est vérifié : une personne nommée, un motif nommé, un document qui existe.
+   *
+   *  Les cellules nommées sont vérifiées CONTRE LE GABARIT, mais sans la règle
+   *  de `korrigieren` : le terrain peut très bien pointer une colonne du bureau
+   *  du donneur d'ordre pour dire qu'elle est fausse. Ce qui est refusé, c'est
+   *  une cellule qui n'existe pas — un renvoi vers rien n'aide personne. Sans
+   *  gabarit, on ne peut rien vérifier : des cellules nommées sont alors
+   *  refusées, plutôt qu'acceptées sans contrôle.
+   *
+   *  HORS DU CHAMP DU GATE SWEEP, comme `unterschreiben`.
+   *  ============================================================
+   */
+  async korrekturAnfordern(id, { von = null, art = KORREKTUR_ANFRAGE_ART.MANAGER, zellen = null, grund = "", gabarit = null } = {}) {
+    const a = String(art || "").trim();
+    if (!Object.values(KORREKTUR_ANFRAGE_ART).includes(a)) {
+      return { refus: refus("korrektur_unbekannte_art", { art: a || null }) };
+    }
+    if (a === KORREKTUR_ANFRAGE_ART.MANAGER) {
+      const nein = wache("korrekturAnfordern");
+      if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
+    }
+    const liste = await lies();
+    const dok = liste.find((d) => d.id === String(id || "").trim());
+    if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
+    if (!istLeistungsnachweisVorlage(dok.vorlage)) {
+      return { refus: refus("kein_leistungsnachweis", { vorlage: dok.vorlage }) };
+    }
+    const person = akteurPerson(von);
+    if (!person) return { refus: refus("ohne_person", { von: von == null ? null : String(von) }) };
+    if (!String(grund || "").trim()) return { refus: refus("ohne_genannten_mangel", { art: a }) };
+    if (Array.isArray(zellen) && zellen.length) {
+      const G = normGabaritFuerAnfrage(gabarit || gabaritFuerDokument(dok));
+      if (!G.length) return { refus: refus("unbekannte_tabelle", { tabelle: null, gelesen: null }) };
+      for (const z of zellen) {
+        const t = String((z && z.tabelle) || "").trim();
+        const f = String((z && z.feld) || "").trim();
+        const abschnitt = G.find((x) => x.tabelle === t) || null;
+        if (!abschnitt) return { refus: refus("unbekannte_tabelle", { tabelle: t || null }) };
+        if (!abschnitt.spalten.includes(f)) return { refus: refus("unbekannte_spalte", { tabelle: t, feld: f || null }) };
+      }
+    }
+    const jetzt = new Date().toISOString();
+    const eintrag = entscheidungEintrag({
+      art: D_KORREKTUR, am: jetzt, von: person, version: dok.version, grund,
+      anfrageArt: a, zellen,
+    });
+    if (!eintrag) return { refus: refus("ohne_person") };
+    const neu = normDokument({ ...dok, geaendertAm: jetzt, entscheidungen: [...dok.entscheidungen, eintrag] });
+    await sSet(DOKUMENTE_KEY, setze(liste, neu));
+    invalidateDokumente();
+    const gelesen = korrekturAnfrageAusEntscheidung(eintrag);
+    dokumentSpur("ausgangsdokument_korrektur_angefordert", neu, {
+      art: a, wer: person, grund: eintrag.grund, version: neu.version,
+      zellen: eintrag.zellen === null ? null : eintrag.zellen.length,
+      // Le choix du papier n'ouvre AUCUNE tâche, et le journal le dit : un
+      // lecteur du Verlauf ne doit pas avoir à le redéduire.
+      aufgabe: gelesen ? gelesen.aufgabe : null,
+    });
+    return { dokument: neu, korrektur: eintrag, anfrage: gelesen, aufgabe: gelesen ? gelesen.aufgabe : null };
+  },
+
+  /**
+   *  01.10.2026 · concept LN digital §3.4 — « OUVERTURE CONSTATÉE DANS L'APP ».
+   *
+   *  L'écran du document s'est ouvert depuis la cloche. Ce fait n'est PAS une
+   *  lecture, et surtout il ne se DÉDUIT de rien : « Le Cockpit ne déduit ni
+   *  réception ni lecture WhatsApp de l'ouverture du partage. »
+   *
+   *  IDEMPOTENTE PAR PERSONNE ET PAR VERSION. La même personne qui rouvre dix
+   *  fois le même document ne l'a pas ouvert dix fois : elle l'a ouvert. Un
+   *  nouvel essai ne réécrit donc RIEN — ni la fiche, ni le journal.
+   */
+  async geoeffnet(id, { von = null, maId = null } = {}) {
+    const liste = await lies();
+    const dok = liste.find((d) => d.id === String(id || "").trim());
+    if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
+    const person = akteurPerson(von);
+    const r = umlaufHinzufuegen(dok, {
+      art: UMLAUF_ART.GEOEFFNET, am: new Date().toISOString(),
+      von: person, maId, version: dok.version,
+    });
+    if (r.refus) return r;
+    if (r.wiederholung) return { dokument: dok, eintrag: r.eintrag, wiederholung: true };
+    await sSet(DOKUMENTE_KEY, setze(liste, r.dokument));
+    invalidateDokumente();
+    dokumentSpur("ausgangsdokument_geoeffnet", r.dokument, { wer: person, maId: maId || null });
+    return { dokument: r.dokument, eintrag: r.eintrag, wiederholung: false };
+  },
+
+  /**
+   *  01.10.2026 · concept LN digital §3.3 et §3.4 — « TÉLÉCHARGEMENT EFFECTUÉ ».
+   *
+   *  Le PDF est descendu sur un appareil : c'est un ARTEFACT PARTI. Le concept
+   *  range donc `herunterladen` avec `versenden` et `teilen` — « dès qu'une
+   *  version est envoyée … son contenu distribué est conservé » —, et cette
+   *  porte pose la marque de distribution en même temps que le fait.
+   *
+   *  ELLE NE TIRE PAS LE PDF : l'écran l'a déjà fait descendre (c'est lui qui a
+   *  la fenêtre du navigateur). Elle constate, et elle rattache le fait à la
+   *  pièce que le magasin porte déjà (`ausgabe.dateiId`). Sans pièce rangée, le
+   *  fait se note quand même : le PDF est parti, et le taire serait pire.
+   */
+  async heruntergeladen(id, { von = null } = {}) {
+    const liste = await lies();
+    const dok = liste.find((d) => d.id === String(id || "").trim());
+    if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
+    const person = akteurPerson(von);
+    const jetzt = new Date().toISOString();
+    const dateiId = dok.ausgabe && dok.ausgabe.dateiId ? String(dok.ausgabe.dateiId) : null;
+    const r = umlaufHinzufuegen(dok, {
+      art: UMLAUF_ART.HERUNTERGELADEN, am: jetzt, von: person, version: dok.version, dateiId,
+    });
+    if (r.refus) return r;
+    const neu = verteiltMarkieren(r.dokument, {
+      am: jetzt, von: person, dateiId, weg: VERTEIL_WEG.HERUNTERLADEN,
+    });
+    await sSet(DOKUMENTE_KEY, setze(liste, neu));
+    invalidateDokumente();
+    dokumentSpur("ausgangsdokument_heruntergeladen", neu, { wer: person, datei: dateiId });
+    return { dokument: neu, eintrag: r.eintrag, verteilt: !!neu.verteilt };
   },
 
   /**
@@ -418,13 +982,31 @@ const _ablageRoh = {
     if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
     const r = await rueckmeldungVorbereiten(dok, gabarit, { von });
     if (r.refus) return r;
+    // §3.6 — « Un nouvel essai réseau ou l'emploi du bouton après le retour
+    // automatique RETROUVE ce retour ; il ne crée pas une seconde réception. »
+    // Rien n'est rangé, rien ne sonne, rien n'entre au journal : l'écran reçoit
+    // le retour qui existe, avec sa pièce, et le dit.
+    if (r.wiederholung) {
+      return {
+        dokument: r.dokument, dateiId: r.dateiId, gemeldet: 0, wiederholung: true,
+        rueckmeldung: r.rueckmeldung, datei: null, plan: null,
+      };
+    }
     await sSet(DOKUMENTE_KEY, setze(liste, r.dokument));
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_zurueck_an_manager", r.dokument, {
       datei: r.datei.name, seiten: r.plan.seiten, ueberlaeufe: r.plan.ueberlaeufe.length,
-      an: r.drolen.join(", "), meldungen: r.gemeldet, wer: von || null,
+      an: r.drolen.join(", "), meldungen: r.gemeldet, wer: akteurPerson(von),
+      // §3.6 — « Le retour reste distinct de la complétude totale. » Ce qui
+      // reste à signer de la main entre au journal AVEC le retour : un dossier
+      // rendu n'est pas un dossier clos, et le journal ne doit pas le laisser
+      // croire.
+      papierOffen: r.papierOffen === null ? null : r.papierOffen.join("; "),
     });
-    return { dokument: r.dokument, dateiId: r.dateiId, gemeldet: r.gemeldet, datei: r.datei, plan: r.plan };
+    return {
+      dokument: r.dokument, dateiId: r.dateiId, gemeldet: r.gemeldet, datei: r.datei, plan: r.plan,
+      wiederholung: false, rueckmeldung: r.rueckmeldung, papierOffen: r.papierOffen,
+    };
   },
 
   /**
@@ -589,49 +1171,6 @@ const _ablageRoh = {
     return { dokument: fertig, dateiId };
   },
 
-  /**
-   *  30.09.2026 · Wortlaut 266 (§4) — « BEREIT ZUR UNTERSCHRIFT ».
-   *
-   *  « La proposition Bereit zur Unterschrift désigne la libération explicite
-   *  du manager prévue par le concept LN digital ; elle ne crée pas
-   *  discrètement un nouvel état de stockage. »
-   *
-   *  L2 avait laissé le mot d'état ouvert (« le mot konform manque, et je ne
-   *  l'ai pas inventé »). Il reste ouvert : AUCUN huitième état n'entre dans
-   *  `DOKUMENT_ZUSTAENDE`. La libération est une DÉCISION posée sur la
-   *  version, avec son auteur, sa date et son motif — un fait que le Postfach
-   *  lit, et que le jour où Wilfrid tranchera un mot d'état on pourra
-   *  traduire sans rien perdre.
-   *
-   *  ELLE SE REPREND : une version corrigée après coup fait une libération
-   *  qui ne vaut plus, et la décision porte le numéro de version pour qu'on
-   *  le voie.
-   */
-  async freigeben(id, { von = null, grund = "" } = {}) {
-    const nein = wache("freigeben");
-    if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
-    const liste = await lies();
-    const dok = liste.find((d) => d.id === String(id || "").trim());
-    if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
-    if (!istLnwVorlage(dok.vorlage)) {
-      return { refus: refus("kein_leistungsnachweis", { vorlage: dok.vorlage }) };
-    }
-    if (dok.zustand === Z_ARCHIVIERT || dok.zustand === Z_ABGELEHNT) {
-      return { refus: refus("endzustand", { zustand: dok.zustand }) };
-    }
-    const offen = offenePflicht(dok);
-    if (offen.length) return { refus: refus("pflichtfelder_offen", { felder: offen.map((o) => o.label) }) };
-    const schon = dok.entscheidungen.filter((e) => e.art === D_FREIGABE && e.version === dok.version);
-    if (schon.length) return { dokument: dok, unveraendert: true, freigabe: schon[schon.length - 1] };
-    const jetzt = new Date().toISOString();
-    const eintrag = entscheidungEintrag({ art: D_FREIGABE, am: jetzt, von: von || "", version: dok.version, grund });
-    if (!eintrag) return { refus: refus("ohne_person") };
-    const neu = normDokument({ ...dok, geaendertAm: jetzt, entscheidungen: [...dok.entscheidungen, eintrag] });
-    await sSet(DOKUMENTE_KEY, setze(liste, neu));
-    invalidateDokumente();
-    dokumentSpur("ausgangsdokument_freigegeben", neu, { wer: von || null, grund: grund || null, version: neu.version });
-    return { dokument: neu, freigabe: eintrag };
-  },
 
   /**
    *  30.09.2026 · Wortlaut 266 (§4 et §10) — L'ACCEPTATION DU MANAGER.
@@ -682,35 +1221,6 @@ const _ablageRoh = {
     return { dokument: neu, annahme: eintrag };
   },
 
-  /**
-   *  30.09.2026 · Wortlaut 266 (§4 et §8) — LA CORRECTION DEMANDÉE.
-   *
-   *  « Demander précisément la zone ou la pièce. » Le manque est donc
-   *  OBLIGATOIRE : une correction sans manque nommé est un refus muet, et la
-   *  maison n'en pose plus depuis le 09.08. La décision est datée, signée, et
-   *  elle rouvre le contrôle — y compris après une acceptation.
-   */
-  async korrekturAnfordern(id, { von = null, grund = "" } = {}) {
-    const nein = wache("korrekturAnfordern");
-    if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
-    const liste = await lies();
-    const dok = liste.find((d) => d.id === String(id || "").trim());
-    if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
-    if (!istLeistungsnachweisVorlage(dok.vorlage)) {
-      return { refus: refus("kein_leistungsnachweis", { vorlage: dok.vorlage }) };
-    }
-    if (!String(grund || "").trim()) return { refus: refus("ohne_genannten_mangel") };
-    const jetzt = new Date().toISOString();
-    const eintrag = entscheidungEintrag({ art: D_KORREKTUR, am: jetzt, von: von || "", version: dok.version, grund });
-    if (!eintrag) return { refus: refus("ohne_person") };
-    const neu = normDokument({ ...dok, geaendertAm: jetzt, entscheidungen: [...dok.entscheidungen, eintrag] });
-    await sSet(DOKUMENTE_KEY, setze(liste, neu));
-    invalidateDokumente();
-    dokumentSpur("ausgangsdokument_korrektur_angefordert", neu, {
-      wer: von || null, grund: eintrag.grund, version: neu.version,
-    });
-    return { dokument: neu, korrektur: eintrag };
-  },
 
   /** Une VERSION NEUVE, reliée. Le prédécesseur n'est pas touché. */
   async versionAnlegen(id, { felder = null, tabellen = null, zuErgaenzen = null, grund = "", von = null } = {}) {
@@ -788,19 +1298,14 @@ const _ablageRoh = {
     const liste = await lies();
     const dok = liste.find((d) => d.id === String(id || "").trim());
     if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
-    const plan = await messeDokumentPdf(gabarit, dok);
-    const datei = await dokumentPdfDatenUrl(gabarit, dok, { plan });
-    const dateiId = "dokp-" + uid();
-    await saveFile(dateiId, datei);
-    const neu = {
-      ...dok,
-      ausgabe: { dateiId, name: datei.name, am: new Date().toISOString(), von: von || null,
-        seiten: plan.seiten, ueberlaeufe: plan.ueberlaeufe.length },
-    };
+    const tirage = await pdfAblegen(gabarit, dok, { von });
+    const { datei, plan } = tirage;
+    const neu = { ...dok, ausgabe: tirage.ausgabe };
     await sSet(DOKUMENTE_KEY, setze(liste, neu));
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_exportiert", neu, {
       datei: datei.name, seiten: plan.seiten,
+      empreinte: tirage.empreinte || null,
       // Un débordement MESURÉ s'écrit au journal : une feuille partie avec un
       // texte tronqué doit pouvoir se retrouver, et personne ne le verra si
       // seul l'écran l'a dit (n°452).
@@ -834,7 +1339,7 @@ const _ablageRoh = {
    *  que les objets `…Repository`, et `dokumentAblage` n'en est pas un. Sa
    *  garde est celle de `torWache`, jugée ici à chaque appel.
    */
-  async versenden(id, gabarit, { empfaenger = [], von = null } = {}) {
+  async versenden(id, gabarit, { empfaenger = [], von = null, sammelverantwortlicher = null, einsaetze = null, profile = null } = {}) {
     const nein = wache("versenden");
     if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     const liste = await lies();
@@ -846,32 +1351,86 @@ const _ablageRoh = {
     const leute = (Array.isArray(empfaenger) ? empfaenger : []).filter((x) => x && x.an);
     if (!leute.length) return { refus: refus("keine_empfaenger") };
 
-    const plan = await messeDokumentPdf(gabarit, dok);
-    const datei = await dokumentPdfDatenUrl(gabarit, dok, { plan });
-    const dateiId = "dokp-" + uid();
-    await saveFile(dateiId, datei);
+    // ============================================================
+    //  01.10.2026 · concept LN digital §3.4 — LE RESPONSABLE DE COLLECTE, ET
+    //  POURQUOI RECEVOIR LE PDF NE DONNE AUCUN DROIT.
+    //
+    //  « Le manager choisit un responsable de collecte parmi les personnes
+    //  autorisées et peut ajouter des destinataires en lecture. Recevoir le PDF
+    //  ne donne aucun droit supplémentaire de signature. » La porte juge donc
+    //  DEUX choses différentes : la liste des LECTEURS (celle de Wortlaut 255,
+    //  inchangée) et la personne qui RÉPOND de la collecte.
+    //
+    //  L'admissibilité se juge sur les Einsätze du document (un code Sakra/SA)
+    //  et sur les profils que le `recht` d'une zone nomme — pas d'annuaire neuf
+    //  (nachtrag 5). Sans personne admissible, le refus est « Zuständige Person
+    //  fehlt » et il PROPOSE LE PAPIER : « Il choisit un responsable selon les
+    //  droits existants ou poursuit sur papier. »
+    //
+    //  QUAND LA PORTE JUGE, ET QUAND ELLE SE TAIT. Elle juge dès que l'appelant
+    //  nomme un responsable OU qu'il a lu le plan (`einsaetze`). Sans l'un ni
+    //  l'autre, elle ne DÉCLARE PAS que la collecte est confiée : elle range
+    //  `sammelverantwortlicher: null` et le journal le dit. Un responsable
+    //  inventé par défaut serait un nom que personne n'a choisi — et le choix
+    //  du responsable est un geste d'écran que la fenêtre 1 câblera.
+    // ============================================================
+    const kandidaten = (sammelverantwortlicher != null || einsaetze != null || profile != null)
+      ? sammelKandidaten(einsaetze, gabarit, { profile })
+      : null;
+    let sammel = null;
+    if (sammelverantwortlicher != null || kandidaten !== null) {
+      const neinSammel = sammelverantwortlicherPruefen(sammelverantwortlicher, kandidaten);
+      if (neinSammel) return { refus: neinSammel };
+      const gewaehltName = typeof sammelverantwortlicher === "object" && sammelverantwortlicher
+        ? sammelverantwortlicher.name : sammelverantwortlicher;
+      const treffer = (kandidaten || []).find((k) => k.name === String(gewaehltName || "").trim())
+        || (kandidaten || []).find((k) => k.name.toLowerCase() === String(gewaehltName || "").trim().toLowerCase())
+        || null;
+      sammel = treffer
+        ? { name: treffer.name, maId: treffer.maId, drole: treffer.drole, grund: treffer.grund }
+        : { name: akteurPerson(gewaehltName), maId: null, drole: null, grund: null };
+    }
+
+    const tirage = await pdfAblegen(gabarit, dok, { von });
+    const { datei, plan, dateiId } = tirage;
     const jetzt = new Date().toISOString();
-    let neu = {
-      ...dok,
-      ausgabe: { dateiId, name: datei.name, am: jetzt, von: von || null,
-        seiten: plan.seiten, ueberlaeufe: plan.ueberlaeufe.length },
-    };
+    let neu = { ...dok, ausgabe: tirage.ausgabe, ...(sammel ? { sammelverantwortlicher: sammel } : {}) };
     const meldungen = appMeldungen(neu, gabarit, leute, { dateiId, von });
     await notificationsRepository.sendeAlle(meldungen);
 
     const namen = leute.map((x) => x.name).join(", ");
     const grund = `In der App gesendet an: ${namen}`;
     if (neu.zustand !== Z_GESENDET) {
-      const z = zustandSetzen(neu, Z_GESENDET, { jetzt, von, grund });
-      if (!z.refus) neu = z.dokument;
+      const z = zustandSetzen(neu, Z_GESENDET, { jetzt, von: akteurPerson(von), grund });
+      if (!z.refus) neu = { ...z.dokument, ...(sammel ? { sammelverantwortlicher: sammel } : {}) };
     }
+    // §3.4 — L'ENVOI CONFIRMÉ DANS L'APP EST UN FAIT DISTINCT, et il n'est
+    // noté qu'APRÈS que les cloches sont parties : l'ordre de `versenden` ne
+    // change pas (les cloches avant la fiche), et un envoi raconté n'entre
+    // donc pas au journal de circulation.
+    const u = umlaufHinzufuegen(neu, {
+      art: UMLAUF_ART.GESENDET, am: jetzt, von: akteurPerson(von),
+      version: neu.version, dateiId, anzahl: meldungen.length,
+    });
+    if (!u.refus) neu = u.dokument;
+    // §3.3 — la version est PARTIE : son contenu est arrêté ici, sans attendre
+    // une signature. Une correction ultérieure fera la version suivante.
+    neu = verteiltMarkieren(neu, { am: jetzt, von, dateiId, weg: VERTEIL_WEG.APP, empreinte: tirage.empreinte });
     await sSet(DOKUMENTE_KEY, setze(liste, neu));
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_exportiert", neu, {
       datei: datei.name, seiten: plan.seiten, ueberlaeufe: plan.ueberlaeufe.length, offenePflicht: 0,
+      empreinte: tirage.empreinte || null,
     });
-    dokumentSpur("ausgangsdokument_gesendet", neu, { weg: "app", an: namen, meldungen: meldungen.length, grund });
-    return { dokument: neu, gesendet: meldungen.length, datei, plan };
+    dokumentSpur("ausgangsdokument_gesendet", neu, {
+      weg: "app", an: namen, meldungen: meldungen.length, grund,
+      sammelverantwortlicher: sammel ? sammel.name : null,
+      // Une version partie SANS libération explicite n'est pas refusée (la
+      // route du palier 1 reste ouverte), mais elle ne passe pas inaperçue : le
+      // journal le dit, et les dimensions le lisent.
+      freigegeben: !!freigabeStand(dok),
+    });
+    return { dokument: neu, gesendet: meldungen.length, datei, plan, sammelverantwortlicher: sammel };
   },
 
   /**
@@ -901,16 +1460,42 @@ const _ablageRoh = {
     const sperre = versandSperre(dok);
     if (sperre) return { refus: refus("pflichtfelder_offen", { felder: sperre.felder }) };
     const grund = "Über die Teilen-Funktion des Geräts geteilt";
+    const jetzt = new Date().toISOString();
+    const person = akteurPerson(von);
     let neu = dok;
     const z = dok.zustand === Z_GESENDET ? null
-      : zustandSetzen(dok, Z_GESENDET, { jetzt: new Date().toISOString(), von, grund });
-    if (z && !z.refus) {
-      neu = z.dokument;
+      : zustandSetzen(dok, Z_GESENDET, { jetzt, von: person, grund });
+    if (z && !z.refus) neu = z.dokument;
+    // ============================================================
+    //  01.10.2026 · concept LN digital §3.4 — LE PARTAGE EST DEMANDÉ, JAMAIS
+    //  LIVRÉ.
+    //
+    //  « Les événements sont séparés : envoi confirmé dans l'app, ouverture
+    //  constatée dans l'app, partage WhatsApp DEMANDÉ, téléchargement
+    //  effectué. » La fenêtre de partage du téléphone ne rend aucun compte :
+    //  elle ne dit ni à qui la pièce est allée, ni si elle est arrivée. Le fait
+    //  s'appelle donc `whatsapp_angefragt`, et aucun lecteur ne pourra le
+    //  prendre pour une réception.
+    //
+    //  La pièce est pourtant PARTIE : la marque de distribution se pose, et le
+    //  contenu de cette version est arrêté comme après un envoi dans l'app.
+    // ============================================================
+    const u = umlaufHinzufuegen(neu, {
+      art: UMLAUF_ART.GETEILT_ANGEFRAGT, am: jetzt, von: person, version: neu.version,
+      dateiId: neu.ausgabe && neu.ausgabe.dateiId ? String(neu.ausgabe.dateiId) : null,
+    });
+    if (!u.refus) neu = u.dokument;
+    neu = verteiltMarkieren(neu, {
+      am: jetzt, von: person, weg: VERTEIL_WEG.TEILEN,
+      dateiId: neu.ausgabe && neu.ausgabe.dateiId ? String(neu.ausgabe.dateiId) : null,
+    });
+    if (neu !== dok) {
       await sSet(DOKUMENTE_KEY, setze(liste, neu));
       invalidateDokumente();
     }
     dokumentSpur("ausgangsdokument_gesendet", neu, {
       weg: "teilen", grund, zustandBleibt: z && z.refus ? z.refus.code : null,
+      wer: person, zustellung: null,
     });
     return { dokument: neu };
   },
@@ -934,14 +1519,61 @@ const _ablageRoh = {
    *  HORS DU CHAMP DU GATE SWEEP, comme `versenden`, `geteilt` et
    *  `nachfuehren` : il n'énumère que les `…Repository`.
    */
-  async unterschreiben(id, gabarit, { zone, bild, person = null, kundenName = "", einsaetze = [] } = {}) {
+  async unterschreiben(id, gabarit, {
+    zone, bild, person = null, kundenName = "", einsaetze = [],
+    // 01.10.2026 · concept LN digital §6.2 et §6.3 — les preuves du geste et la
+    // révision sur laquelle l'écran travaille.
+    ereignisId = "", zeit = "", angaben = null, revision = null,
+  } = {}) {
     const liste = await lies();
     const dok = liste.find((d) => d.id === String(id || "").trim());
     if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
+    // ------------------------------------------------------------
+    //  §6.3 — LA COLLISION DE VERSION DEMANDE UNE NOUVELLE LECTURE.
+    //
+    //  « Une collision de version affiche le changement et exige une nouvelle
+    //  lecture avant un nouveau geste. » La révision est celle du MAGASIN
+    //  (compare-and-swap, n°428), lue par l'écran en même temps que le
+    //  document — jamais un compteur neuf (nachtrag 1).
+    //
+    //  Sans `revision`, la porte ne juge RIEN : un appelant qui ne sait pas sur
+    //  quoi il travaille ne reçoit pas « c'est à jour ». Et si le magasin n'a
+    //  pas de lecture fraîche, il ne juge rien non plus — refuser sur un
+    //  inconnu bloquerait la signature hors ligne, que le §8 veut possible.
+    // ------------------------------------------------------------
+    if (revision != null) {
+      const jetztRev = gelesenVersion(DOKUMENTE_KEY);
+      const erwartet = typeof revision === "object" ? revision.v : revision;
+      if (jetztRev && jetztRev.v != null && erwartet != null && Number(jetztRev.v) !== Number(erwartet)) {
+        return { refus: refus("revision_kollision", { erwartet: Number(erwartet), aktuell: Number(jetztRev.v) }) };
+      }
+    }
+    // §6.2 — L'HEURE DE L'APPAREIL ET L'HEURE DE RÉCEPTION SONT DEUX CHOSES.
+    // `zeit` est l'instant du geste, celui où la personne a validé son trait —
+    // l'écran le passe. `empfangAm` est l'instant où la PORTE a reçu le geste.
+    // Les deux diffèrent d'un réseau, d'une file d'attente, d'un onglet
+    // endormi ; les confondre ferait d'une heure de confort une preuve. Aucune
+    // des deux n'est présentée comme un horodatage certifié.
+    const empfangAm = new Date().toISOString();
     const r = unterschreibenAufObjekt(dok, zonenVon(gabarit), {
-      zone, person, bild, kundenName, einsaetze, zeit: new Date().toISOString(),
+      zone, person, bild, kundenName, einsaetze,
+      zeit: String(zeit || "").trim() || empfangAm,
+      ereignisId, empfangAm, angaben,
+      // §6.2, nachtrag 3 — l'empreinte du contenu PRÉSENTÉ : celle du PDF
+      // libéré, à défaut celle du dernier tirage rangé. Pas un second hachage.
+      inhaltEmpreinte: praesentierteEmpreinte(dok),
+      papier: papierPflichten(gabarit, dok),
     });
     if (r.refus) return r;
+    // §6.3 — « Un double clic ou un nouvel essai identique reprend le même
+    // événement. » Rien n'est écrit, rien ne sonne, rien n'entre au journal :
+    // le geste a déjà eu lieu, et le redire deux fois ferait croire à deux.
+    if (r.wiederholung) {
+      return {
+        dokument: r.dokument, vollstaendig: r.vollstaendig, wiederholung: true,
+        unterschrift: r.unterschrift,
+      };
+    }
     const u = r.dokument.unterschriften[r.dokument.unterschriften.length - 1];
     // 30.09.2026 · Wortlaut 263 ⑥ — LA DERNIÈRE SIGNATURE REND LE DOCUMENT.
     // « une fois que … le ln signer doit … egalement renvoyer par pdf au
@@ -959,12 +1591,25 @@ const _ablageRoh = {
       try {
         const z = await rueckmeldungVorbereiten(fertig, gabarit, { von: u.name });
         if (z.refus) rueck = { refus: z.refus };
-        else {
+        else if (z.wiederholung) {
+          // §3.6 — le retour existe déjà pour cette version et ces preuves : il
+          // se retrouve, il ne se refait pas.
+          rueck = { dateiId: z.dateiId, gemeldet: 0, an: z.drolen, wiederholung: true };
+        } else {
           fertig = z.dokument;
-          rueck = { dateiId: z.dateiId, gemeldet: z.gemeldet, an: z.drolen };
+          // §3.6 — « LE RETOUR AUTOMATIQUE DÉCLARE LES OBLIGATIONS PAPIER
+          // ENCORE OUVERTES. » Le digital complet le déclenche (c'est bien
+          // `vollstaendig`, le total des zones signables), et ce qui reste à
+          // signer de la main part AVEC lui : la cloche le dit, la fiche le
+          // garde, et personne ne lit « rendu » comme « clos ».
+          rueck = {
+            dateiId: z.dateiId, gemeldet: z.gemeldet, an: z.drolen,
+            wiederholung: false, papierOffen: z.papierOffen,
+          };
           dokumentSpur("ausgangsdokument_zurueck_an_manager", fertig, {
             datei: z.datei.name, seiten: z.plan.seiten, ueberlaeufe: z.plan.ueberlaeufe.length,
             an: z.drolen.join(", "), meldungen: z.gemeldet, wer: u.name, automatisch: true,
+            papierOffen: z.papierOffen === null ? null : z.papierOffen.join("; "),
           });
         }
       } catch (e) {
@@ -975,11 +1620,31 @@ const _ablageRoh = {
     invalidateDokumente();
     dokumentSpur("ausgangsdokument_unterschrieben", fertig, {
       zone: u.zone, name: u.name, geraet: u.geraet, von: u.von, vollstaendig: r.vollstaendig,
+      // §6.2 — LES TROIS PREUVES ENTRENT AU JOURNAL, SANS LE TRAIT. L'heure de
+      // l'appareil et l'heure de réception y sont NOMMÉES à part, et l'empreinte
+      // dit sur quel contenu la personne a signé. Le trait, lui, reste dans la
+      // fiche : une trace n'a pas besoin de l'image pour prouver le geste.
+      zeit: u.zeit, empfangAm: u.empfangAm, ereignisId: u.ereignisId,
+      inhaltEmpreinte: u.inhaltEmpreinte,
+      // Le dossier n'est pas clos parce que le digital l'est : ce qui reste à
+      // signer de la main est compté ici aussi.
+      dossierVollstaendig: r.stand ? r.stand.dossierVollstaendig : null,
+      papierOffen: r.stand && r.stand.papierOffen ? r.stand.papierOffen.length : null,
     });
-    return { dokument: fertig, vollstaendig: r.vollstaendig, ...(rueck ? { rueckmeldung: rueck } : {}) };
+    return {
+      dokument: fertig, vollstaendig: r.vollstaendig, stand: r.stand,
+      // Sans identifiant d'événement, la porte ne peut pas rendre un nouvel
+      // essai idempotent : elle ne le CACHE PAS. Le second essai se heurtera
+      // au refus `zone_schon_unterschrieben` (une seule signature par zone),
+      // donc il ne fabriquera jamais une seconde signature — mais l'écran doit
+      // pouvoir dire « réessayez, rien n'est perdu » plutôt que de montrer un
+      // refus énigmatique. L5 (mode client) rendra l'identifiant obligatoire.
+      ohneEreignisKennung: !u.ereignisId,
+      ...(rueck ? { rueckmeldung: rueck } : {}),
+    };
   },
 };
 
 export const dokumentAblage = seriellesRepository(DOKUMENTE_KEY, _ablageRoh, {
-  nurLesen: ["liste", "kette", "aktuell", "fuerBaustelle", "fuerAkte"],
+  nurLesen: ["liste", "kette", "aktuell", "fuerBaustelle", "fuerAkte", "revision"],
 });

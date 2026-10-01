@@ -124,7 +124,17 @@ export const FWD_SPALTEN = [
   // `art: "frei"` — la case reste BLANCHE, et jamais « zu ergänzen » : chaque
   // salarié signe sa ligne de sa main (repère 10), le système n'y écrit rien
   // et n'a rien à y compléter.
-  { feld: "unterschrift", label: "Meine Angaben sind\nvollständig und richtig\nUnterschrift Mitarbeiter", gewicht: 56, art: "frei" },
+  //
+  // 01.10.2026 · concept LN digital §4 — CETTE COLONNE EST UNE OBLIGATION
+  // MANUSCRITE DE LA MAISON, et les sept colonnes du bureau du donneur
+  // d'ordre n'en sont pas une. Les deux portent `art: "frei"` (le système n'y
+  // écrit rien, le manager ne les corrige pas) : sans un second mot, le
+  // contrat de complétude ne pourrait pas les distinguer, et un dossier
+  // « vollständig » tairait les lignes que chaque salarié doit encore signer
+  // de sa main. `papierpflicht` dit donc QUI la doit — « mitarbeiter », une
+  // ligne par ligne —, et c'est `lnwPapierpflichten` qui la ramasse.
+  { feld: "unterschrift", label: "Meine Angaben sind\nvollständig und richtig\nUnterschrift Mitarbeiter", gewicht: 56, art: "frei",
+    papierpflicht: "mitarbeiter" },
 ];
 
 /** InfraGO. Les colonnes WGH et EB sont RETIRÉES (clause 238 ③) et la première
@@ -220,11 +230,53 @@ export const INFRAGO_KOPFFELDER = [
  *  `auftraggeber`. Le libellé porte le numéro tel que le manuel l'écrit : ni
  *  inventé, ni déplacé. Une version antérieure des manuels ne fait plus foi.
  *  ============================================================ */
+/**
+ *  ============================================================
+ *  01.10.2026 · concept LN digital §4 — LES TROIS ARTS D'UN ÉLÉMENT DU BLOC
+ *  DES SIGNATURES, ET POURQUOI LES COMPTER ENSEMBLE MENTAIT.
+ *
+ *  LE FAIT, mesuré le 30.09 au banc wortlaut-263 : `unterschriftenStand`
+ *  comptait les QUATRE entrées du bloc comme des zones. Deux ne se signent
+ *  pas — ce sont des lignes de NOM sous le trait. Le correctif du 30.09 a
+ *  partagé en deux (`imApp` contre `gesamt`) : il suffisait pour que le
+ *  document puisse devenir « unterschrieben », il ne suffit pas pour dire si
+ *  le DOSSIER est complet. Trois choses différentes vivent dans ce bloc :
+ *
+ *   · `zone`    — une zone de SIGNATURE. Elle porte `id` et `recht`, et le
+ *                 total digital ne compte QUE celles-là (§4 : « Le total
+ *                 digital compte uniquement les zones digitales requises »).
+ *   · `kennung` — un CHAMP D'IDENTIFICATION : Blockschrift, fonction,
+ *                 organisation. Il s'écrit APRÈS la signature correspondante,
+ *                 des données que cette signature porte, et jamais avant
+ *                 (§4 : « Une Blockschrift ne doit ni bloquer artificiellement
+ *                 la dernière signature digitale ni faire disparaître une
+ *                 obligation manuscrite »). Sans donnée déclarée, la case
+ *                 reste papier : elle se remplit à la main.
+ *   · `papier`  — une OBLIGATION MANUSCRITE sans signature digitale. Elle
+ *                 n'entre pas dans le total digital et elle NE DISPARAÎT PAS :
+ *                 le dossier n'est complet que lorsqu'elle est, elle aussi,
+ *                 relevée sur la pièce papier.
+ *
+ *  L'art est DÉCLARÉ, il ne se devine pas d'un `id` absent : une zone qu'on
+ *  aurait oublié de doter de son `recht` se lirait sinon comme une obligation
+ *  papier, et le dossier se dirait complet sans que personne ait signé.
+ *  `zonenVon` (lib/dokument/unterschrift.js) juge l'accord des deux, et son
+ *  banc d'unité interdit la contradiction sur les trois modèles.
+ *  ============================================================
+ */
 export const FWD_UNTERSCHRIFTEN = [
-  { label: "Auftraggeber · sachl. richtig — OE, Datum" },
-  { label: "Name in Druckbuchstaben" },
-  { id: "auftraggeber", label: "Nr. 12 · Unterschrift, Funktion — Bauüberwacher", recht: { art: "kunde" } },
-  { id: "vorgesetzter", label: "Firmenintern geprüft; sachlich richtig — Datum, Unterschrift Vorgesetzter",
+  // La case « OE, Datum » du donneur d'ordre : le Bauüberwacher l'écrit de sa
+  // main sur le papier, à côté de son trait. Personne ne la signe, et la
+  // maison n'y écrit rien.
+  { art: "papier", label: "Auftraggeber · sachl. richtig — OE, Datum" },
+  // La Blockschrift du CLIENT : alimentée par ce que le client a DÉCLARÉ au
+  // moment de sa signature (son nom tapé ; sa fonction et son organisation si
+  // le modèle les demande), et seulement après que la zone 12 est signée.
+  // Jamais une organisation déduite du Kunde du chantier (§4).
+  { art: "kennung", label: "Name in Druckbuchstaben",
+    kennung: { vonZone: "auftraggeber", aus: "kunde", felder: ["name"] } },
+  { art: "zone", id: "auftraggeber", label: "Nr. 12 · Unterschrift, Funktion — Bauüberwacher", recht: { art: "kunde" } },
+  { art: "zone", id: "vorgesetzter", label: "Firmenintern geprüft; sachlich richtig — Datum, Unterschrift Vorgesetzter",
     recht: { art: "profil", drolen: ["einsatzleiter", "teamleiter", "chefin"] } },
 ];
 
@@ -243,12 +295,17 @@ export const FWD_UNTERSCHRIFTEN = [
  *  qu'elle le porte. Aucun autre nom, aucune date fabriquée. Tant que
  *  personne n'a signé, la case sort VIDE et se remplit à la main. */
 export const INFRAGO_UNTERSCHRIFTEN = [
-  { id: "sakra", label: "Sachlich richtig durch SAKRA — Datum, Unterschrift",
+  { art: "zone", id: "sakra", label: "Sachlich richtig durch SAKRA — Datum, Unterschrift",
     recht: { art: "funktion", codes: ["150", "175", "325", "350"] } },
-  { label: "Firma  und Name des SAKRA in Blockschrift",
+  { art: "kennung", label: "Firma  und Name des SAKRA in Blockschrift",
     blockschrift: { vonZone: "sakra", firma: AUFTRAGNEHMER[LNW_INFRAGO] } },
-  { id: "auftraggeber", label: "Nr. 12 · Sachlich richtig durch Auftraggeber — Datum, Unterschrift", recht: { art: "kunde" } },
-  { label: "Firma  und Name des Auftraggebers in Blockschrift" },
+  { art: "zone", id: "auftraggeber", label: "Nr. 12 · Sachlich richtig durch Auftraggeber — Datum, Unterschrift", recht: { art: "kunde" } },
+  // La Blockschrift du client côté InfraGO : la FIRME ne vient d'aucun
+  // registre de la maison — c'est l'organisation que le client a DÉCLARÉE, et
+  // le nom est celui que sa signature porte. Tant qu'il n'a rien déclaré, la
+  // case sort vide et se remplit à la main (§4).
+  { art: "kennung", label: "Firma  und Name des Auftraggebers in Blockschrift",
+    kennung: { vonZone: "auftraggeber", aus: "kunde", felder: ["organisation", "name"] } },
 ];
 
 /** L'identifiant de gabarit d'un Leistungsnachweis, écrit UNE fois : c'est lui

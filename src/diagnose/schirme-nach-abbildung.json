@@ -652,6 +652,14 @@
     "dokument.neue-version",
     "dokument.rueckgabe-waehlen",
     "dokument.version-oeffnen",
+    "dokument.freigeben",
+    "dokument.korrektur-anfordern",
+    "dokument.dimensionen",
+    "dokument.synthese",
+    "dokument.umlauf",
+    "dokument.korrekturanfragen",
+    "dokument.sammelverantwortlicher",
+    "dokument.sammelverantwortlicher-waehlen",
     "dokument.pdf-ansehen",
     "dokument.pdf-ansicht",
     "dokument.pdf-ansicht.herunterladen",
@@ -660,7 +668,14 @@
     "dokument.unterschrift-pad",
     "dokument.unterschrift-speichern",
     "dokument.unterschrift-abbrechen",
-    "dokument.zurueck-an-manager"
+    "dokument.zurueck-an-manager",
+    "dokument.freigeben",
+    "dokument.korrektur-anfordern",
+    "dokument.dimensionen",
+    "dokument.synthese",
+    "dokument.umlauf",
+    "dokument.korrekturanfragen",
+    "dokument.sammelverantwortlicher"
    ],
    "ankerGabarit": [],
    "rezepte": [
@@ -716,6 +731,76 @@
     },
     {
      "id": "dokument-ansicht-r6",
+     "titel": "Lire dokument.synthese",
+     "gesten": [
+      "Lire dokument.synthese : quatre lignes AVANT l'aperçu — Pflichtangaben manquantes, lignes sans fonction du vordruck, écarts signalés par le terrain, signatures exigées par la vorlage ; une ligne non mesurée porte « nicht gemessen », jamais zéro."
+     ],
+     "lesen": [
+      "Lire dokument.synthese : quatre lignes AVANT l'aperçu — Pflichtangaben manquantes, lignes sans fonction du vordruck, écarts signalés par le terrain, signatures exigées par la vorlage ; une ligne non mesurée porte « nicht gemessen », jamais zéro."
+     ]
+    },
+    {
+     "id": "dokument-ansicht-r7",
+     "titel": "Lire dokument.dimensionen",
+     "gesten": [
+      "Lire dokument.dimensionen : les cinq dimensions avec leur situation et leur phrase, la synthèse en une ligne (« Kunde unterschrieben — interne Kontrolle fehlt »), et la prochaine action utile ; une situation non mesurée porte la pastille neutre, jamais la verte."
+     ],
+     "lesen": [
+      "Lire dokument.dimensionen : les cinq dimensions avec leur situation et leur phrase, la synthèse en une ligne (« Kunde unterschrieben — interne Kontrolle fehlt »), et la prochaine action utile ; une situation non mesurée porte la pastille neutre, jamais la verte."
+     ]
+    },
+    {
+     "id": "dokument-ansicht-r8",
+     "titel": "Avec une Pflichtangabe ouverte",
+     "gesten": [
+      "Avec une Pflichtangabe ouverte : dokument.freigeben est grisé ET son title nomme la vérification qui refuse ; après l'avoir complétée, le cliquer pose « Bereit zur Unterschrift » dans la pastille de dokument.kopf, avec le nom de qui a libéré et l'heure."
+     ],
+     "lesen": [
+      "Avec une Pflichtangabe ouverte : dokument.freigeben est grisé ET son title nomme la vérification qui refuse ; après l'avoir complétée, le cliquer pose « Bereit zur Unterschrift » dans la pastille de dokument.kopf, avec le nom de qui a libéré et l'heure."
+     ]
+    },
+    {
+     "id": "dokument-ansicht-r9",
+     "titel": "Changer ensuite une cellule par dokument.bearbeiten",
+     "gesten": [
+      "Changer ensuite une cellule par dokument.bearbeiten : la pastille « Bereit zur Unterschrift » disparaît, et le Verlauf porte « Freigabe zur Unterschrift zurückgenommen »."
+     ],
+     "lesen": [
+      "Changer ensuite une cellule par dokument.bearbeiten : la pastille « Bereit zur Unterschrift » disparaît, et le Verlauf porte « Freigabe zur Unterschrift zurückgenommen »."
+     ]
+    },
+    {
+     "id": "dokument-ansicht-r10",
+     "titel": "Lire dokument.umlauf",
+     "gesten": [
+      "Lire dokument.umlauf : les quatre faits sont séparés ; celui qui n'a pas été observé porte « nicht beobachtet », et le partage dit « angefragt », jamais « zugestellt »."
+     ],
+     "lesen": [
+      "Lire dokument.umlauf : les quatre faits sont séparés ; celui qui n'a pas été observé porte « nicht beobachtet », et le partage dit « angefragt », jamais « zugestellt »."
+     ]
+    },
+    {
+     "id": "dokument-ansicht-r11",
+     "titel": "Dans dokument.sammelverantwortlicher",
+     "gesten": [
+      "Dans dokument.sammelverantwortlicher : la Sakra de chaque Schicht et les profils habilités sont proposés, sans présélection ; sans candidat admissible, la phrase « Zuständige Person fehlt » renvoie au papier."
+     ],
+     "lesen": [
+      "Dans dokument.sammelverantwortlicher : la Sakra de chaque Schicht et les profils habilités sont proposés, sans présélection ; sans candidat admissible, la phrase « Zuständige Person fehlt » renvoie au papier."
+     ]
+    },
+    {
+     "id": "dokument-ansicht-r12",
+     "titel": "Cliquer dokument.korrektur-anfordern",
+     "gesten": [
+      "Cliquer dokument.korrektur-anfordern : le motif est obligatoire, la demande paraît dans dokument.korrekturanfragen avec son auteur et son heure, et AUCUNE cellule de dokument.vorschau n'a changé."
+     ],
+     "lesen": [
+      "Cliquer dokument.korrektur-anfordern : le motif est obligatoire, la demande paraît dans dokument.korrekturanfragen avec son auteur et son heure, et AUCUNE cellule de dokument.vorschau n'a changé."
+     ]
+    },
+    {
+     "id": "dokument-ansicht-r13",
      "titel": "Avec une case obligatoire ouverte",
      "gesten": [
       "Avec une case obligatoire ouverte : dokument.whatsapp et dokument.app-senden sont refusés ET leur title dit pourquoi ; dokument.pdf reste offert."
@@ -725,7 +810,7 @@
      ]
     },
     {
-     "id": "dokument-ansicht-r7",
+     "id": "dokument-ansicht-r14",
      "titel": "Décocher un dokument.empfaenger-waehlen",
      "gesten": [
       "Décocher un dokument.empfaenger-waehlen : le compte de dokument.app-senden baisse d'une personne ; cliquer dokument.app-senden : la cloche de chaque personne cochée porte le PDF, et l'état passe à « gesendet »."
@@ -735,7 +820,7 @@
      ]
     },
     {
-     "id": "dokument-ansicht-r8",
+     "id": "dokument-ansicht-r15",
      "titel": "Sur un document figé",
      "gesten": [
       "Sur un document figé : dokument.versenden n'existe pas et dokument.neue-version existe — un geste impossible n'est pas grisé, il n'est pas là."
@@ -745,7 +830,7 @@
      ]
     },
     {
-     "id": "dokument-ansicht-r9",
+     "id": "dokument-ansicht-r16",
      "titel": "Cliquer le dernier dokument.version-oeffnen",
      "gesten": [
       "Cliquer le dernier dokument.version-oeffnen : le panneau bascule sur cette version ; dokument.versionen marque la courante."
@@ -755,7 +840,7 @@
      ]
     },
     {
-     "id": "dokument-ansicht-r10",
+     "id": "dokument-ansicht-r17",
      "titel": "À 375 px",
      "gesten": [
       "À 375 px : dokument.aktionen passe en colonne, chaque geste fait au moins 44 px, aucun défilement horizontal."
@@ -765,7 +850,7 @@
      ]
     },
     {
-     "id": "dokument-ansicht-r11",
+     "id": "dokument-ansicht-r18",
      "titel": "Cliquer dokument.pdf-ansehen",
      "gesten": [
       "Cliquer dokument.pdf-ansehen : dokument.pdf-ansicht paraît avec les pages peintes du VRAI PDF, et dokument.pdf-ansicht.herunterladen descend CETTE pièce-là, pas une seconde fabriquée après coup (Wortlaut 258)."
@@ -775,7 +860,7 @@
      ]
     },
     {
-     "id": "dokument-ansicht-r12",
+     "id": "dokument-ansicht-r19",
      "titel": "Sur un Leistungsnachweis InfraGO reçu, ouvrir dokument.unterschrift-oeffnen de la zone SAK",
      "gesten": [
       "Sur un Leistungsnachweis InfraGO reçu, ouvrir dokument.unterschrift-oeffnen de la zone SAKRA, tracer dans dokument.unterschrift-pad, puis dokument.unterschrift-speichern : la zone porte le nom et l'heure ; une zone qui n'est pas la sienne reste fermée AVEC son motif (Wortlaut 260)."
@@ -785,13 +870,73 @@
      ]
     },
     {
-     "id": "dokument-ansicht-r13",
+     "id": "dokument-ansicht-r20",
      "titel": "Sur ce même document, avant toute signature, dokument.zurueck-an-manager est grisé ET son ",
      "gesten": [
       "Sur ce même document, avant toute signature, dokument.zurueck-an-manager est grisé ET son title dit « Ohne Unterschrift geht nichts an den Leistungsnachweis-Manager zurück. » ; après la signature, le cliquer renvoie le PDF signé et la cloche part chez chaque profil qui tient la vue « ln » (Wortlaut 263 ⑥)."
      ],
      "lesen": [
       "Sur ce même document, avant toute signature, dokument.zurueck-an-manager est grisé ET son title dit « Ohne Unterschrift geht nichts an den Leistungsnachweis-Manager zurück. » ; après la signature, le cliquer renvoie le PDF signé et la cloche part chez chaque profil qui tient la vue « ln » (Wortlaut 263 ⑥)."
+     ]
+    },
+    {
+     "id": "dokument-ansicht-r21",
+     "titel": "Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben est grisé ET so",
+     "gesten": [
+      "Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben est grisé ET son title nomme la vérification qui refuse ; après avoir complété, le cliquer pose « Bereit zur Unterschrift » dans sa pastille, avec le nom de qui a libéré et l'heure (concept LN digital §3.3)."
+     ],
+     "lesen": [
+      "Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben est grisé ET son title nomme la vérification qui refuse ; après avoir complété, le cliquer pose « Bereit zur Unterschrift » dans sa pastille, avec le nom de qui a libéré et l'heure (concept LN digital §3.3)."
+     ]
+    },
+    {
+     "id": "dokument-ansicht-r22",
+     "titel": "Puis changer une cellule par dokument.bearbeiten",
+     "gesten": [
+      "Puis changer une cellule par dokument.bearbeiten : la pastille « Bereit zur Unterschrift » DISPARAÎT, et le Verlauf porte « Freigabe zur Unterschrift zurückgenommen » (§3.3)."
+     ],
+     "lesen": [
+      "Puis changer une cellule par dokument.bearbeiten : la pastille « Bereit zur Unterschrift » DISPARAÎT, et le Verlauf porte « Freigabe zur Unterschrift zurückgenommen » (§3.3)."
+     ]
+    },
+    {
+     "id": "dokument-ansicht-r23",
+     "titel": "dokument.synthese porte quatre lignes au-dessus de l'aperçu",
+     "gesten": [
+      "dokument.synthese porte quatre lignes au-dessus de l'aperçu — Pflichtangaben manquantes, lignes sans fonction du vordruck, écarts signalés par le terrain, signatures exigées par la vorlage — et dokument.dimensionen les résume en une phrase (« Kunde unterschrieben — interne Kontrolle fehlt ») avec les cinq dimensions et la prochaine action utile (§3.1, §5)."
+     ],
+     "lesen": [
+      "dokument.synthese porte quatre lignes au-dessus de l'aperçu — Pflichtangaben manquantes, lignes sans fonction du vordruck, écarts signalés par le terrain, signatures exigées par la vorlage — et dokument.dimensionen les résume en une phrase (« Kunde unterschrieben — interne Kontrolle fehlt ») avec les cinq dimensions et la prochaine action utile (§3.1, §5)."
+     ]
+    },
+    {
+     "id": "dokument-ansicht-r24",
+     "titel": "dokument.umlauf montre les QUATRE faits séparés ; celui qui n'a pas été observé porte « ni",
+     "gesten": [
+      "dokument.umlauf montre les QUATRE faits séparés ; celui qui n'a pas été observé porte « nicht beobachtet », et le partage dit « angefragt », jamais « zugestellt » (§3.4)."
+     ],
+     "lesen": [
+      "dokument.umlauf montre les QUATRE faits séparés ; celui qui n'a pas été observé porte « nicht beobachtet », et le partage dit « angefragt », jamais « zugestellt » (§3.4)."
+     ]
+    },
+    {
+     "id": "dokument-ansicht-r25",
+     "titel": "Dans la rangée d'envoi, dokument.sammelverantwortlicher propose la Sakra de chaque Schicht",
+     "gesten": [
+      "Dans la rangée d'envoi, dokument.sammelverantwortlicher propose la Sakra de chaque Schicht et les profils habilités, sans présélection ; sans candidat admissible, il montre « Zuständige Person fehlt » et renvoie au papier (§3.4)."
+     ],
+     "lesen": [
+      "Dans la rangée d'envoi, dokument.sammelverantwortlicher propose la Sakra de chaque Schicht et les profils habilités, sans présélection ; sans candidat admissible, il montre « Zuständige Person fehlt » et renvoie au papier (§3.4)."
+     ]
+    },
+    {
+     "id": "dokument-ansicht-r26",
+     "titel": "Sur un Leistungsnachweis reçu, dokument.korrektur-anfordern exige un motif, pose la demand",
+     "gesten": [
+      "Sur un Leistungsnachweis reçu, dokument.korrektur-anfordern exige un motif, pose la demande SANS toucher une cellule, et dokument.korrekturanfragen la montre avec son auteur, son heure et son motif (§3.2, §3.5)."
+     ],
+     "lesen": [
+      "Sur un Leistungsnachweis reçu, dokument.korrektur-anfordern exige un motif, pose la demande SANS toucher une cellule, et dokument.korrekturanfragen la montre avec son auteur, son heure et son motif (§3.2, §3.5)."
      ]
     }
    ]

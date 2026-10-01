@@ -217,6 +217,54 @@ export const DOKUMENT_REFUS = {
     "Diese Woche ist nicht abgeschlossen — es gibt nichts wieder zu öffnen.",
   woche_schon_abgeschlossen:
     "Diese Woche ist bereits abgeschlossen — der Abschluss wird nicht zweimal geschrieben.",
+  // ============================================================
+  //  CONVERGENCE DU 01.10 AVEC L'AGENT L3 (Wortlaut 266).
+  //
+  //  Deux de mes motifs doublaient les siens, et deux codes pour un fait sont
+  //  deux verites : `revision_veraltet` disait ce que `revision_kollision` dit
+  //  deja, `korrektur_ohne_grund` ce que `ohne_genannten_mangel` dit deja, et
+  //  `freigabe_pflichtangaben_offen` ce que `pflichtfelder_offen` dit depuis F4.
+  //  Les siens sont dans v2-socle : ce sont ceux de la maison. Les miens sont
+  //  partis, et les portes du palier 2 emploient les siens.
+  // ============================================================
+  // ============================================================
+  //  01.10.2026 · Wortlaut 263, palier 2 du concept LN digital — LE DOSSIER
+  //  DE CONFIANCE. Chaque refus nomme CE QU'IL A MESURÉ, et aucun ne dit
+  //  « geht nicht » : la libération explicite se refuse sur quatre
+  //  vérifications nommées (§3.3), le dossier distribué se corrige par une
+  //  version suivante (§3.3, §6.1), une preuve serveur manquante se dit, et
+  //  « Zuständige Person fehlt » propose le papier (§3.4).
+  // ============================================================
+  freigabe_funktion_ohne_zuordnung:
+    "Einer Zeile fehlt die Funktion des Vordrucks — ohne sie wird nicht freigegeben.",
+  freigabe_ohne_pdf_mass:
+    "Das PDF wurde nicht gemessen — ohne Maß wird keine Fassung freigegeben.",
+  freigabe_pdf_laeuft_ueber:
+    "Text läuft über: die gemessenen Angaben passen so nicht auf das Blatt.",
+  freigabe_ohne_unterschriftsplatz:
+    "Einer Unterschriftszone fehlt ihr Platz auf dem Blatt.",
+  freigabe_zone_ohne_person:
+    "Für eine Unterschriftszone ist keine berechtigte Person da.",
+  freigabe_ohne_papierweg:
+    "Für eine handschriftliche Pflicht fehlt der Weg über das Papier.",
+  freigabe_nicht_erteilt:
+    "Diese Fassung ist nicht zur Unterschrift freigegeben.",
+  freigabe_schon_erteilt:
+    "Diese Fassung ist bereits zur Unterschrift freigegeben.",
+  zustaendige_person_fehlt:
+    "Zuständige Person fehlt — eine berechtigte Person wählen oder auf Papier weitergeben.",
+  sammelverantwortlicher_nicht_berechtigt:
+    "Diese Person darf die Unterschriften zu diesem Dokument nicht einsammeln.",
+  ereignis_ohne_kennung:
+    "Ohne Ereignis-Kennung des Geräts wird keine Unterschrift angenommen.",
+  korrektur_unbekannte_art:
+    "Diese Art von Korrekturanfrage kennt das Dokument nicht.",
+  umlauf_unbekannte_art:
+    "Diesen Vorgang des Umlaufs kennt das Dokument nicht.",
+  umlauf_ohne_person:
+    "Ohne Person wird kein Vorgang des Umlaufs festgehalten.",
+  umlauf_ohne_zeit:
+    "Ohne Zeitpunkt wird kein Vorgang des Umlaufs festgehalten.",
 };
 
 // ------------------------------------------------------------
@@ -229,7 +277,8 @@ export const DOKUMENT_REFUS = {
 //  d'une seule façon : une décision est un FAIT inscrit SUR la version, à
 //  côté de son état, jamais un huitième mot dans `DOKUMENT_ZUSTAENDE`.
 //
-//  Quatre sortes, et pas une de plus :
+//  Cinq sortes, et pas une de plus (la cinquième est arrivée le 01.10 avec le
+//  retrait de la libération, §3.3 du concept LN digital — voir plus bas) :
 //   · `zuordnung`  — le rangement a changé (avant/après, motif, écran) ;
 //   · `freigabe`   — « Bereit zur Unterschrift », la libération du manager ;
 //   · `angenommen` — l'acceptation, qui NOMME la version et les preuves
@@ -246,8 +295,25 @@ export const D_ZUORDNUNG = "zuordnung";
 export const D_FREIGABE = "freigabe";
 export const D_ANGENOMMEN = "angenommen";
 export const D_KORREKTUR = "korrektur_angefordert";
+/**
+ *  01.10.2026 · concept LN digital §3.3 — LA CINQUIÈME SORTE : LE RETRAIT DE
+ *  LA LIBÉRATION.
+ *
+ *  « Une modification ultérieure du brouillon RETIRE cette libération. » Il
+ *  fallait donc pouvoir dire que « Bereit zur Unterschrift » ne vaut plus — et
+ *  la règle du Wortlaut 266 l'interdit d'une seule façon : « une décision ne
+ *  s'efface pas ». Effacer l'entrée aurait fait disparaître du dossier le fait
+ *  qu'un manager avait, un jour, à telle heure, libéré ce contenu-là.
+ *
+ *  Le retrait est donc une DÉCISION de plus, ajoutée à la suite, avec son
+ *  auteur, son heure, sa version et son motif. « Bereit zur Unterschrift » se
+ *  lit alors de la DERNIÈRE des deux : une libération suivie d'un retrait ne
+ *  vaut plus, un retrait suivi d'une nouvelle libération vaut de nouveau. La
+ *  liste reste en ajout seul, et l'histoire est entière.
+ */
+export const D_FREIGABE_ZURUECK = "freigabe_zurueckgenommen";
 export const DOKUMENT_ENTSCHEIDUNG_ARTEN = Object.freeze([
-  D_ZUORDNUNG, D_FREIGABE, D_ANGENOMMEN, D_KORREKTUR,
+  D_ZUORDNUNG, D_FREIGABE, D_FREIGABE_ZURUECK, D_ANGENOMMEN, D_KORREKTUR,
 ]);
 
 /** Une décision NORMALISÉE. Sans sorte connue, sans auteur ou sans heure,
@@ -255,7 +321,22 @@ export const DOKUMENT_ENTSCHEIDUNG_ARTEN = Object.freeze([
  *  facultatif ici (la porte, elle, l'exige là où le concept l'exige) ;
  *  `beweise` est la liste des preuves examinées, et `null` n'y est PAS `[]`
  *  — « aucune preuve examinée » et « on n'a pas dit lesquelles » ne se
- *  confondent pas. */
+ *  confondent pas.
+ *
+ *  01.10.2026 · concept LN digital §3.2 et §3.5 — DEUX CHAMPS DE PLUS, et ils
+ *  ne servent qu'à la demande de correction :
+ *   · `anfrageArt` — QUI demande à QUI. Le manager demande au terrain
+ *     (Wortlaut 266 §4) ; le terrain dit « Angaben stimmen nicht » au manager
+ *     (§3.2) ; le client demande depuis le mode client (§3.5) ; et
+ *     « Auf Papier unterschreiben » est un CHOIX DE CANAL, qui n'ouvre aucune
+ *     tâche de correction (« Demander le papier ne signifie pas refuser la
+ *     prestation »). La direction n'est pas devinable du reste de l'entrée, et
+ *     une tâche posée au mauvais acteur ne serait jamais faite.
+ *   · `zellen` — les cellules NOMMÉES (§3.2 : « nommer les cellules
+ *     concernées »). `null` = le demandeur n'en a nommé aucune, il parle du
+ *     document ; `[]` = il a ouvert la liste et n'en a coché aucune. Les deux
+ *     ne se lisent pas pareil, et la demande vaut dans les deux cas.
+ */
 export function entscheidungEintrag(e) {
   if (!e || typeof e !== "object") return null;
   const art = txt(e.art);
@@ -263,6 +344,7 @@ export function entscheidungEintrag(e) {
   const am = txt(e.am);
   const von = txt(e.von);
   if (!am || !von) return null;
+  const zel = Array.isArray(e.zellen) ? e.zellen.filter((z) => z != null) : null;
   return {
     art, am, von,
     version: Number(e.version) > 0 ? Number(e.version) : null,
@@ -271,6 +353,12 @@ export function entscheidungEintrag(e) {
     vorher: e.vorher && typeof e.vorher === "object" ? { ...e.vorher } : null,
     nachher: e.nachher && typeof e.nachher === "object" ? { ...e.nachher } : null,
     schirm: txt(e.schirm) || null,
+    anfrageArt: txt(e.anfrageArt) || null,
+    zellen: zel === null ? null : zel.map((z) => ({
+      tabelle: txt(z && z.tabelle) || null,
+      zeile: Number.isInteger(Number(z && z.zeile)) ? Number(z.zeile) : null,
+      feld: txt(z && z.feld) || null,
+    })),
   };
 }
 
@@ -312,8 +400,45 @@ export function unterschriftEintrag(u) {
     zone: txt(u.zone), name: txt(u.name), maId: txt(u.maId) || null,
     zeit: txt(u.zeit), bild: bild.startsWith("data:image/") ? bild : "",
     geraet: txt(u.geraet) || null, von: txt(u.von) || null,
+    // 01.10.2026 · concept LN digital §6.2 — LES TROIS PREUVES SERVEUR, et
+    // elles sont NOMMÉES ici : un champ que `normDokument` ne nomme pas
+    // disparaît à la première transition (la leçon payée par `ausgabe`).
+    //  · `ereignisId` — l'identifiant que le client du geste a donné. Il rend
+    //    le nouvel essai idempotent : le même identifiant retrouve le même
+    //    événement, il ne fabrique pas une seconde signature (§6.3).
+    //  · `empfangAm` — l'heure de RÉCEPTION à la porte, nommée À PART de
+    //    `zeit` (l'heure de l'appareil). Les deux ne sont pas la même chose,
+    //    et aucune des deux n'est présentée comme un horodatage certifié
+    //    (§6.2 : « L'app ne présente pas ces heures comme un horodatage
+    //    certifié »).
+    //  · `inhaltEmpreinte` — l'empreinte du contenu PRÉSENTÉ, c'est-à-dire du
+    //    PDF libéré. Elle sert à détecter une différence de contenu ; elle
+    //    n'authentifie personne (§6.2). C'est celle de l'`ausgabe`, pas un
+    //    second hachage (nachtrag 3).
+    ereignisId: txt(u.ereignisId) || null,
+    empfangAm: txt(u.empfangAm) || null,
+    inhaltEmpreinte: txt(u.inhaltEmpreinte) || null,
+    // §4 et §6.2 — LES DONNÉES DÉCLARÉES PAR LE CLIENT, et elles seules. Le
+    // nom tapé vit déjà dans `name` ; `angaben` porte la fonction et
+    // l'organisation QUE LE CLIENT A ÉCRITES, quand le modèle les demande.
+    // Aucune organisation déduite (§4 : « aucune organisation déduite ») :
+    // sans donnée déclarée, `angaben` reste `null` et la case reste papier.
+    angaben: kundenAngaben(u.angaben),
   };
   return e.zone && e.name && e.zeit && e.bild ? e : null;
+}
+
+/** Les données que le CLIENT a déclarées lui-même, rangées sans rien
+ *  compléter. `null` quand il n'a rien déclaré — et `null` n'est pas un objet
+ *  vide : « il n'a rien écrit » ne se lit pas comme « il a écrit du vide ». */
+export function kundenAngaben(a) {
+  if (!a || typeof a !== "object" || Array.isArray(a)) return null;
+  const e = {
+    name: txt(a.name) || null,
+    funktion: txt(a.funktion) || null,
+    organisation: txt(a.organisation) || null,
+  };
+  return e.name || e.funktion || e.organisation ? e : null;
 }
 
 export function normDokument(d) {
@@ -356,6 +481,43 @@ export function normDokument(d) {
     // le magasin d'octets, plus rien ne pointait dessus, et le Datencenter
     // montrait un document parti sans papier.
     ausgabe: objektOderNull(d.ausgabe),
+    // ============================================================
+    //  01.10.2026 · concept LN digital, palier 2 — QUATRE CHAMPS NOMMÉS SUR LA
+    //  VERSION, ET AUCUN MAGASIN NEUF (nachtrag 2).
+    //
+    //  CE QUI N'EST PAS ICI, ET POURQUOI. La LIBÉRATION et la DEMANDE DE
+    //  CORRECTION avaient d'abord leur propre champ. Elles n'en ont plus : ce
+    //  sont des DÉCISIONS, et `entscheidungen` (Wortlaut 266, agent L3) les
+    //  porte déjà avec leur auteur, leur heure, leur version et leur motif.
+    //  Deux endroits pour un même fait auraient divergé au premier correctif,
+    //  et l'un des deux aurait fini par mentir. `vertrauen.js` les LIT de cette
+    //  liste ; il n'en garde aucune copie.
+    //
+    //  CE QUI EST ICI, en revanche, n'existe nulle part ailleurs — et tout y
+    //  est AUSSI au Verlauf, avec son code d'action. Ces champs existent parce
+    //  qu'un fait doit se relire VITE : un badge d'écran ne va pas chercher
+    //  dans un journal de dix mille lignes. Ni table, ni clé KV neuve.
+    //
+    //   · `verteilt` — la version PARTIE (§3.3, §6.1) :
+    //     `{ am, von, dateiId, empreinte, weg }`. Dès qu'elle est posée, le
+    //     contenu de cette version est arrêté : une correction produit la
+    //     version suivante, chaînée, même sans signature. C'est plus tôt que
+    //     `inhaltGesperrt`, qui attend la première signature.
+    //   · `sammelverantwortlicher` — la personne qui RÉPOND de la collecte des
+    //     signatures (§3.4), distincte des lecteurs. `{ name, maId, drole,
+    //     grund }`, et `name` est une PERSONNE (n°159), jamais un libellé de
+    //     profil. Nommé ici, sinon il disparaîtrait au premier changement
+    //     d'état — c'est-à-dire exactement au moment de l'envoi qui le choisit.
+    //   · `umlauf` — les QUATRE faits de circulation (§3.4, §5), chacun
+    //     observé et jamais déduit. `null` = on n'a rien relevé ; `[]` = on a
+    //     relevé et il n'y a rien eu. Les deux ne se lisent pas pareil.
+    //   · `rueckmeldung` — le retour au manager, UNE fois par LN/version
+    //     (§3.6) : un nouvel essai le retrouve au lieu d'en créer un second.
+    // ============================================================
+    verteilt: objektOderNull(d.verteilt),
+    sammelverantwortlicher: objektOderNull(d.sammelverantwortlicher),
+    umlauf: listeOderNull(d.umlauf),
+    rueckmeldung: objektOderNull(d.rueckmeldung),
     // Wortlaut 260 — les signatures données dans l'app. NOMMÉES ici, sinon
     // elles disparaîtraient à la première transition, comme `ausgabe` l'a fait.
     unterschriften: (Array.isArray(d.unterschriften) ? d.unterschriften : [])
@@ -738,6 +900,24 @@ export function neueVersion(dok, { id, jetzt = null, von = null, grund = "", fel
     // contenu accepté. L'ORIGINE, elle, suit la chaîne : `eingang` dit d'où
     // le dossier vient, pas ce qu'on a décidé de lui (`...d` le garde).
     entscheidungen: [],
+    // 01.10.2026 · concept LN digital §6.1 — NI LA DISTRIBUTION, NI LA
+    // CIRCULATION, NI LE RETOUR, NI LE RESPONSABLE DE COLLECTE.
+    //
+    // Le fait d'avoir été DISTRIBUÉE appartient à la version qui est partie :
+    // c'est elle que quelqu'un tient, et son PDF reste rangé sous son
+    // `dateiId` (« un PDF déjà transmis reste retrouvable tel qu'il est
+    // parti »). Les quatre faits de circulation sont ceux de cette version-là,
+    // et le retour au manager celui de la version rendue. La LIBÉRATION, elle,
+    // ne figure plus ici : c'est une DÉCISION, et `entscheidungen: []`
+    // (au-dessus) la laisse déjà derrière — une seule liste pour un fait.
+    verteilt: null,
+    umlauf: null,
+    rueckmeldung: null,
+    // §6.3 — « Une modification d'affectation après l'envoi déclenche une
+    // vérification du responsable et des droits. » Une version neuve repart
+    // donc SANS responsable de collecte : il se choisit à son envoi, sur les
+    // Einsätze tels qu'ils sont alors, et non par héritage d'un plan d'avant.
+    sammelverantwortlicher: null,
     verlauf: [{ von: null, nach: Z_ENTWURF, am: jetzt || null, wer: txt(von) || null, grund: txt(grund) || null }],
   });
   return { dokument: { ...neu, zustand: offenePflicht(neu).length ? Z_ZU_ERGAENZEN : Z_ENTWURF } };

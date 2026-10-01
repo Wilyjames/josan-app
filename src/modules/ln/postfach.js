@@ -41,8 +41,9 @@ import { isoWeek } from "../../lib/dates.js";
 import { LNW_FWD, LNW_FSG, LNW_INFRAGO } from "../../lib/kunden.js";
 import { LNW_UNTERSCHRIFTEN, LNW_VORLAGE_ID, LNW_PAPIER_VORLAGE,
   istLeistungsnachweisVorlage } from "../../lib/lnwVordruck.js";
+import { freigabeStand } from "../../lib/dokument/vertrauen.js";
 import { normDokument, versionsKette, aktuelleVersion, offenePflicht,
-  D_ZUORDNUNG, D_FREIGABE, D_ANGENOMMEN, D_KORREKTUR,
+  D_ZUORDNUNG, D_ANGENOMMEN, D_KORREKTUR,
   Z_ENTWURF, Z_ZU_ERGAENZEN, Z_GESENDET, Z_ZURUECK, Z_UNTERSCHRIEBEN,
   Z_ABGELEHNT, Z_ARCHIVIERT } from "../../lib/dokument/objekt.js";
 import { zonenVon, unterschriftenStand } from "../../lib/dokument/unterschrift.js";
@@ -384,7 +385,14 @@ function dossierAusDokument(kette, { kastenIdx }) {
   const hatPapier = !!(dok.rueckgabe && txt(dok.rueckgabe.dateiId));
   const hatDigital = dok.unterschriften.length > 0;
   const kontrolle = kontrolleVon(dok);
-  const freigabe = letzteEntscheidung(dok, D_FREIGABE);
+  // 01.10.2026 · concept LN digital §3.3 — LA LIBÉRATION SE LIT D'UN SEUL
+  // ENDROIT. « Une modification ultérieure du brouillon retire cette
+  // libération » : le retrait est une décision de plus (`freigabe_zurueckgenommen`),
+  // et lire seulement la dernière `freigabe` ferait dire « Bereit zur
+  // Unterschrift » à une version qu'on a corrigée depuis. `freigabeStand`
+  // (lib/dokument/vertrauen.js) lit la dernière des DEUX ; l'écran de la
+  // Disposition et la Mappe de la Sakra lisent la même.
+  const freigabe = freigabeStand(dok);
   const zuordnung = letzteEntscheidung(dok, D_ZUORDNUNG);
 
   // L'écart de chantier : le PDF dit A-104, le rangement dit A-108. Le

@@ -65,7 +65,25 @@ import {
 import { normGabarit, unterschriftZeile } from "../../../lib/dokument/pdf.js";
 import { versandSperre } from "../../../lib/dokument/teilen.js";
 // Wortlaut 260 — la signature dans l'app : les zones, leur état, le pad.
-import { zonenVon, unterschriftenStand, RECHT_ART, GERAET_DES_SAKRA } from "../../../lib/dokument/unterschrift.js";
+import { zonenVon, unterschriftenStand, papierPflichten, RECHT_ART, GERAET_DES_SAKRA } from "../../../lib/dokument/unterschrift.js";
+// ============================================================
+//  01.10.2026 · concept LN digital, palier 2 — LE DOSSIER DE CONFIANCE SE LIT,
+//  IL NE SE RECALCULE PAS ICI.
+//
+//  Les cinq dimensions, la libération, les quatre faits de circulation et les
+//  demandes de correction viennent de `lib/dokument/vertrauen.js`, pur. Cet
+//  écran n'en refait AUCUN calcul : le Postfach du LN (L3) et la Mappe de la
+//  Sakra (M1) lisent le même fichier, et trois lectures auraient divergé au
+//  premier correctif. Même partage que `korrekturPruefen` : la règle en bas,
+//  l'écran au-dessus.
+// ============================================================
+import {
+  dokumentDimensionen, freigabePruefen, freigabePflichtPruefen,
+  freigabeStand, umlaufStand, korrekturAnfragen, naechsteAktion,
+  BEREIT_ZUR_UNTERSCHRIFT, KORREKTUR_ANFRAGE_ART, UMLAUF_ART,
+  NAECHSTE_AKTION_SATZ, NICHT_GEMESSEN,
+  DIMENSION_LABEL, KORREKTUR_ANFRAGE_LABEL, KORREKTUR_ANFRAGE_LAGE,
+} from "../../../lib/dokument/vertrauen.js";
 // Wortlaut 263 ② — la correction à la main du Leistungsnachweis-Manager. La
 // RÈGLE (ce qui se corrige) vit dans `lib/dokument/korrektur.js` ; l'écran de
 // saisie est celui du module LN, monté ici parce que c'est ici que le document
@@ -87,6 +105,37 @@ const ZUSTAND_CHIP = {
   "archiviert": "slate",
 };
 const chipVon = (z) => ZUSTAND_CHIP[z] || "slate";
+
+// ============================================================
+//  01.10.2026 · concept LN digital §5 — CE QUE L'ÉCRAN AJOUTE AUX DIMENSIONS,
+//  ET CE QU'IL N'AJOUTE PAS.
+//
+//  LA SITUATION, SA PHRASE ET LE TITRE de chaque dimension viennent de
+//  `vertrauen.js` : l'écran ne les réécrit pas, et il n'en garde même pas une
+//  copie. Une table de phrases allemandes posée dans un fichier `.jsx` échappe
+//  au garde des cinq langues, qui ne voit que les `tt("…")` littéraux — c'est le
+//  n°336 exactement. Là-bas, un banc les énumère, phrase par phrase.
+//
+//  Ce qui est à l'écran, et à lui seul : la COULEUR de la pastille. Un fait
+//  d'affichage, qu'un lecteur sans écran (le Postfach, un rapport) n'a pas à
+//  connaître.
+//
+//  La couleur suit la pastille, jamais le bouton (charte 4B point 6, « faux
+//  vert du pictogramme ») : `slate` pour ce qui n'a pas été mesuré, et surtout
+//  pas vert — un inconnu peint en vert est la pire des quinze formes du faux
+//  vert.
+// ============================================================
+const DIM_FARBE = {
+  "entwurf": "slate", "zu_ergaenzen": "amber", "freigegeben": "green", "ersetzt": "slate",
+  "zone_offen": "amber", "digital_erfasst": "blue", "papier_zu_pruefen": "amber", "papier_geprueft": "green",
+  "zu_senden": "amber", "app_gesendet": "blue", "app_geoeffnet": "blue", "teilen_angefragt": "blue",
+  "erwartet": "amber", "teilweise_erhalten": "amber", "vollstaendig_erhalten": "green",
+  "zu_pruefen": "amber", "korrektur_angefordert": "amber", "angenommen": "green", "abgelehnt": "red",
+  "nicht_gemessen": "slate",
+};
+const DIM_CHIP = (lage) => DIM_FARBE[lage] || "slate";
+
+const NAECHSTE_SATZ = (D) => naechsteAktion(D);
 
 /** La mention d'une signature du client, traduite : « auf dem Gerät des Sakra »
  *  suivi du NOM de la Sakra, qui, lui, ne se traduit pas (Wortlaut 260). */
@@ -127,6 +176,27 @@ export default function DokumentAnsicht({
   // dernière signature vit dans la porte, pas ici. Sans ce fil, le bouton
   // n'existe pas — un geste sans porte serait un geste mort.
   onZurueckAnManager,
+  // ============================================================
+  //  01.10.2026 · concept LN digital, palier 2. Chaque fil est facultatif, et
+  //  un geste sans fil n'est pas affiché grisé : il n'est pas là (audit des
+  //  gestes morts). Ce qui est affiché grisé porte TOUJOURS son motif (S38).
+  //
+  //  · onFreigeben(id, { von, gabarit, einsaetze, empfaenger, profile })
+  //      → { refus } | { freigabe, label } — §3.3, la libération explicite. La
+  //      forme est celle de `dokumentAblage.freigeben` : un seul objet, et le
+  //      gabarit dedans, pour que l'hôte n'ait qu'à passer la main.
+  //  · onKorrekturAnfordern(id, { von, art, zellen, grund, gabarit })
+  //      → { refus } | { anfrage } — §3.2 et §3.5, les deux demandes.
+  //  · sammelKandidaten : les personnes qui peuvent répondre de la collecte
+  //      (§3.4), telles que `vertrauen.js#sammelKandidaten` les rend, ou `null`
+  //      tant que l'hôte n'a pas lu le plan — jamais `[]` par défaut, qui se
+  //      lirait comme « personne n'est admissible ».
+  //  · einsaetze : les Einsätze des Schichten du document, pour que les
+  //      dimensions puissent dire QUI doit agir. `null` = non lus.
+  //  · profile : les comptes que la matrice désigne pour les zones de profil.
+  // ============================================================
+  onFreigeben, onKorrekturAnfordern,
+  sammelKandidaten = null, einsaetze = null, profile = null,
   onSchliessen, toast,
 }) {
   const [laeuft, setLaeuft] = useState(false);
@@ -144,6 +214,10 @@ export default function DokumentAnsicht({
   // ceux qui ont un accès à l'app sont proposés cochés — le choix est visible,
   // et se défait case par case avant l'envoi.
   const [abgewaehlt, setAbgewaehlt] = useState(() => new Set());
+  // §3.4 — le responsable de collecte : `""` = pas encore choisi. L'écran ne
+  // présélectionne personne — un nom choisi par défaut serait un nom que
+  // personne n'a choisi, et le concept demande un CHOIX du manager.
+  const [sammel, setSammel] = useState("");
   const dateiRef = useRef(null);
 
   const G = useMemo(() => normGabarit(gabarit), [gabarit]);
@@ -155,7 +229,22 @@ export default function DokumentAnsicht({
   const eingefroren = istEingefroren(d);
   const hatRueckgabe = !!(d.rueckgabe && d.rueckgabe.dateiId);
   // Wortlaut 260 — les zones du gabarit, et ce que CE document en porte.
-  const stand = unterschriftenStand(d, zonenVon(G));
+  // 01.10.2026 · §4 — avec les obligations manuscrites du modèle : « digital
+  // vollständig » n'est pas « dossier vollständig », et l'écran ne doit pas
+  // afficher un dossier clos quand la ligne d'un salarié manque sur le papier.
+  const pflichtenPapier = papierPflichten(G, d);
+  const stand = unterschriftenStand(d, zonenVon(G), { papier: pflichtenPapier });
+  // ------------------------------------------------------------
+  //  01.10.2026 · palier 2 — TOUT CE QUI SUIT EST LU, PAS CALCULÉ ICI.
+  // ------------------------------------------------------------
+  const dimensionen = dokumentDimensionen(d, G, einsaetze, { kette });
+  const freigabe = freigabeStand(d);
+  const umlauf = umlaufStand(d);
+  const anfragen = korrekturAnfragen(d);
+  // Les écarts que le TERRAIN a signalés : ils entrent dans la synthèse à
+  // l'ouverture (§3.1), à côté des champs manquants.
+  const feldAnfragen = anfragen === null ? null
+    : anfragen.filter((a) => a.art === KORREKTUR_ANFRAGE_ART.FELD);
   // Wortlaut 263 ② — la correction à la main : offerte seulement si l'hôte
   // câble la porte, si le profil écrit les documents, et si la règle pure dit
   // oui (un Leistungsnachweis, ni figé ni déjà attesté par une signature).
@@ -191,6 +280,41 @@ export default function DokumentAnsicht({
   // ------------------------------------------------------------
   const rueckwegOffen = !!onZurueckAnManager && istLnw;
   const rueckwegGrund = stand.unterschrieben > 0 ? "" : DOKUMENT_REFUS.ohne_unterschrift_kein_rueckweg;
+  // ------------------------------------------------------------
+  //  01.10.2026 · concept LN digital §3.3 — « ZUR UNTERSCHRIFT FREIGEBEN »,
+  //  ET SES QUATRE REFUS NOMMÉS AVANT LE CLIC.
+  //
+  //  Le bouton n'EST PAS caché quand il refuse, et c'est voulu, pour la même
+  //  raison que « An den LN-Manager zurück » : son motif ENSEIGNE la marche à
+  //  suivre. « Pflichtangaben fehlen » envoie corriger ; « Text läuft über »
+  //  envoie raccourcir ; « Für eine Unterschriftszone ist keine berechtigte
+  //  Person da » envoie au plan. Un bouton absent laisserait le manager
+  //  chercher pourquoi il ne peut pas libérer.
+  //
+  //  LA MESURE DU PDF (② du §3.3) NE SE FAIT PAS ICI : rendre un PDF à chaque
+  //  rendu de React coûterait une seconde par frappe, et « le chargement se
+  //  paie avant la montre ». La règle pure accepte donc `plan: null` et refuse
+  //  `freigabe_ohne_pdf_mass` — ce qui est la VÉRITÉ tant que personne n'a
+  //  mesuré : l'écran n'affirme pas que la feuille tient. Le bouton reste
+  //  pressable sur ce seul motif (c'est la porte qui mesure, et c'est elle qui
+  //  tranchera), et il est grisé sur les trois autres, qui, eux, se jugent sans
+  //  moteur. L'hôte qui préfère mesurer avant peut passer `freigabePruefung`.
+  // ------------------------------------------------------------
+  const freigabeOffen = !!onFreigeben && darfSchreiben && istLnw;
+  const freigabeNein = !freigabeOffen ? null
+    : (freigabePruefen(d, G, { plan: null, einsaetze, empfaenger, profile }).refus || null);
+  // Le seul refus que l'écran ne tient PAS pour un empêchement : « le PDF n'a
+  // pas été mesuré ». C'est la porte qui le mesurera, au clic.
+  const freigabeNurMass = !!freigabeNein && freigabeNein.code === "freigabe_ohne_pdf_mass";
+  const kannFreigeben = freigabeOffen && (!freigabeNein || freigabeNurMass);
+  const freigabeGrund = !freigabeNein || freigabeNurMass ? "" : freigabeNein.text;
+  // §3.1 — LA SYNTHÈSE À L'OUVERTURE : les champs obligatoires manquants, les
+  // incohérences observables (une ligne sans fonction du vordruck), les écarts
+  // signalés par le terrain, et les signatures que le modèle exige. Quatre
+  // lignes, chacune avec son nombre réel, et aucune qui compte zéro quand elle
+  // n'a pas mesuré.
+  const funktionNein = istLnw ? freigabePflichtPruefen(d, G) : null;
+  const funktionZeilen = funktionNein && Array.isArray(funktionNein.zeilen) ? funktionNein.zeilen : null;
   // La règle du modèle, JUGÉE AVANT le clic : le bouton porte le motif.
   const sperre = versandSperre(d);
   const sperreText = sperre
@@ -275,6 +399,40 @@ export default function DokumentAnsicht({
       : `${tt("An den Leistungsnachweis-Manager zurückgemeldet")} · ${n} ${tt("Benachrichtigungen")}`);
   });
 
+  // §3.3 — LA LIBÉRATION. Le manager a vu le PDF (« PDF ansehen » le lui montre
+  // juste à côté) ; la porte rejoue les quatre vérifications et range la
+  // décision avec le PDF contrôlé. L'écran ne décide rien, il demande.
+  const freigeben = () => mitLauf(async () => {
+    const ja = await frage({
+      titel: tt("Zur Unterschrift freigeben"),
+      text: tt("Geprüft werden: Pflichtangaben und Funktionen, das Maß des PDF, die Empfänger und die Rechte jeder Zone, und der Weg über das Papier."),
+      okLabel: tt("Jetzt freigeben"),
+    });
+    if (!ja) return;
+    const r = onFreigeben && await onFreigeben(d.id, { gabarit: G, einsaetze, empfaenger, profile, von: akteur });
+    if (melde(r)) return;
+    toast && toast(tt(BEREIT_ZUR_UNTERSCHRIFT));
+  });
+
+  // §3.2 — LE TERRAIN SIGNALE UN ÉCART. Le motif est OBLIGATOIRE : une tâche
+  // posée au manager sans dire ce qui cloche l'enverrait relire tout le
+  // document (« un refus exige son motif »). Aucune cellule n'est réécrite —
+  // c'est le manager qui tranche la correction.
+  const korrekturAnfordern = () => mitLauf(async () => {
+    const a = await frage({
+      titel: tt("Angaben stimmen nicht"),
+      text: tt("Der Leistungsnachweis-Manager entscheidet über die Korrektur. Es wird keine Zelle überschrieben."),
+      eingabe: { label: tt("Was stimmt nicht? (Pflicht)"), pflicht: true, mehrzeilig: true },
+      okLabel: tt("Korrektur anfordern"),
+    });
+    if (!a || !a.ok) return;
+    const r = onKorrekturAnfordern && await onKorrekturAnfordern(d.id, {
+      art: KORREKTUR_ANFRAGE_ART.FELD, grund: clean(a.text), von: akteur, gabarit: G,
+    });
+    if (melde(r)) return;
+    toast && toast(tt("Korrektur angefordert — der Leistungsnachweis-Manager entscheidet."));
+  });
+
   const herunterladen = () => mitLauf(async () => {
     const r = onHerunterladen && await onHerunterladen(d.id);
     if (melde(r)) return;
@@ -311,7 +469,10 @@ export default function DokumentAnsicht({
       okLabel: tt("Senden"),
     });
     if (!ja) return;
-    const r = onAppSenden && await onAppSenden(d.id, gewaehlt);
+    // §3.4 — le responsable de collecte voyage AVEC l'envoi : la porte le juge
+    // admissible, et refuse « Zuständige Person fehlt » s'il n'y en a aucun.
+    const r = onAppSenden && await onAppSenden(d.id, gewaehlt,
+      { sammelverantwortlicher: clean(sammel) || null, einsaetze, profile });
     if (melde(r)) return;
     toast && toast(`${tt("In der App gesendet an")} ${(r && r.gesendet) || gewaehlt.length} ${tt("Personen")}`);
   });
@@ -386,6 +547,25 @@ export default function DokumentAnsicht({
           {stand.unterschrieben > 0 && !stand.vollstaendig &&
             <span className="wchip blue" data-testid="dka-teilweise">
               {`${stand.unterschrieben} / ${stand.imApp} ${tt("unterschrieben")}`}</span>}
+          {/* 01.10.2026 · §3.3 — « Bereit zur Unterschrift » SE LIT de la
+              décision rangée sur la version ; ce n'est pas un huitième état, et
+              c'est pourquoi il vit dans SA pastille, à côté de l'état, et non à
+              sa place (charte 4B point 6 : un statut se lit dans sa pastille). */}
+          {freigabe &&
+            <span className="wchip green" data-testid="dka-freigabe"
+              title={`${tt("Freigegeben von")} ${clean(freigabe.von)} · ${berlinDatum(freigabe.am)}`}>
+              {tt(BEREIT_ZUR_UNTERSCHRIFT)}</span>}
+          {/* §3.3, §6.1 — une version PARTIE ne se réécrit plus : une correction
+              fera la version suivante. Le dire ici évite au manager de
+              découvrir la règle au moment où il corrige. */}
+          {d.verteilt && d.verteilt.dateiId &&
+            <span className="wchip slate" data-testid="dka-verteilt"
+              title={tt("Diese Fassung ist verteilt: ihr Inhalt wird nicht mehr überschrieben — eine Korrektur entsteht als neue, verkettete Version.")}>
+              {tt("verteilt")}</span>}
+          {/* §4 — le dossier n'est pas clos parce que le digital l'est. */}
+          {stand.dossierVollstaendig === false && stand.digitalVollstaendig &&
+            <span className="wchip amber" data-testid="dka-papier-offen">
+              {tt("Handschriftliche Pflicht offen")}</span>}
         </div>
         <div className="dka-meta">
           <span>{tt("Vorlage")} {G.version || tt(ZU_ERGAENZEN_TEXT)}</span>
@@ -417,6 +597,29 @@ export default function DokumentAnsicht({
                 : tt("Alle Angaben des Leistungsnachweises von Hand an die Wirklichkeit auf der Baustelle anpassen")}
             onClick={() => { setRefusText(""); setBearbeiten((x) => !x); }}>
             ✎ {bearbeiten ? tt("Bearbeitung schließen") : tt("Bearbeiten")}</button>}
+        {/* 01.10.2026 · §3.3 : « Zur Unterschrift freigeben ». Grisé AVEC son
+            motif quand l'une des quatre vérifications manque (S38) ; absent
+            quand la version est déjà libérée — il n'y a plus rien à libérer, et
+            la pastille de l'en-tête le dit déjà. */}
+        {freigabeOffen && !freigabe &&
+          <button className="btn-prim" disabled={laeuft || !kannFreigeben} onClick={freigeben}
+            data-anker="dokument.freigeben" data-testid="dka-freigeben"
+            title={freigabeGrund ? tt(freigabeGrund)
+              : tt("Geprüft werden: Pflichtangaben und Funktionen, das Maß des PDF, die Empfänger und die Rechte jeder Zone, und der Weg über das Papier.")}>
+            {/* PAS UNE COCHE. Le banc de la charte interdit les coches sur
+                cet écran, et il a raison bien au-delà du style : une coche
+                posée à côté d'un geste se lit comme une case cochée du
+                formulaire, et cet écran « ne coche aucune case ». Un cadenas
+                qui s'ouvre dit ce que le geste fait — il libère —, sans rien
+                attester. */}
+            🔓 {tt("Zur Unterschrift freigeben")}</button>}
+        {/* §3.2 — le terrain signale un écart. Le geste n'existe que si l'hôte
+            câble la porte, et sur un Leistungsnachweis seulement. */}
+        {onKorrekturAnfordern && istLnw &&
+          <button className="btn-ghost" disabled={laeuft} onClick={korrekturAnfordern}
+            data-anker="dokument.korrektur-anfordern" data-testid="dka-korrektur-anfordern"
+            title={tt("Der Leistungsnachweis-Manager entscheidet über die Korrektur. Es wird keine Zelle überschrieben.")}>
+            ⚑ {tt("Angaben stimmen nicht")}</button>}
         {/* Wortlaut 258 : on VOIT le PDF avant de le télécharger. */}
         {onAnsehen &&
           <button className="btn-ghost" disabled={laeuft} onClick={ansehen}
@@ -474,6 +677,135 @@ export default function DokumentAnsicht({
         <div className="dka-hinweis">
           {tt("Dieses Dokument ist abgeschlossen. Es wird nicht überschrieben — eine Korrektur entsteht als neue, verkettete Version.")}
         </div>}
+
+      {/* ============================================================
+          01.10.2026 · concept LN digital §3.1 et §5 — LA SYNTHÈSE À
+          L'OUVERTURE, ET LES CINQ DIMENSIONS.
+
+          « À l'ouverture, le manager trouve une synthèse : champs obligatoires
+          manquants, incohérences observables, différences déjà signalées par le
+          terrain et signatures requises par le modèle. » Elle est EN TÊTE,
+          avant l'aperçu : on ne découvre pas un trou après avoir lu deux pages.
+
+          Et la phrase de synthèse des dimensions au-dessus : « Le nombre de
+          signatures seul ne suffit pas à expliquer un dossier » (§2). Elle
+          vient de `dokumentDimensionen`, composée de CLÉS que `tt()` traduit —
+          l'écran ne l'écrit pas.
+          ============================================================ */}
+      {dimensionen &&
+        <section className="dka-block" data-anker="dokument.dimensionen" data-testid="dka-dimensionen">
+          <h4>{tt("Lage dieses Dokuments")}</h4>
+          <p className="dka-e-label" data-testid="dka-synthese-satz">
+            {dimensionen.satzTeile.map((s) => tt(s)).join(" — ")}</p>
+          <ul className="dka-liste">
+            {["inhalt", "unterschriften", "umlauf", "rueckgabe", "kontrolle"].map((k) => (
+              <li key={"dim-" + k} data-dimension={k} data-lage={dimensionen[k].lage}>
+                <span className="dka-e-label">{tt(DIMENSION_LABEL[k])}</span>
+                <span className={"wchip " + DIM_CHIP(dimensionen[k].lage)}>{tt(dimensionen[k].satz)}</span>
+              </li>
+            ))}
+          </ul>
+          {/* La prochaine action utile est un CODE côté règle ; l'écran choisit
+              sa phrase. `null` = il n'y a rien à faire, et on le dit aussi. */}
+          <p className="dka-hinweis" data-testid="dka-naechste-aktion">
+            {tt("Nächster nützlicher Schritt")}: {tt(NAECHSTE_AKTION_SATZ[dimensionen.kontrolle.lage === "angenommen"
+              ? "nichts" : (NAECHSTE_SATZ(dimensionen) || "nichts")])}
+          </p>
+        </section>}
+
+      {istLnw &&
+        <section className="dka-block" data-anker="dokument.synthese" data-testid="dka-synthese">
+          <h4>{tt("Zusammenfassung beim Öffnen")}</h4>
+          <ul className="dka-liste">
+            <li data-testid="dka-synthese-pflicht">
+              <span className="dka-e-label">{tt("Pflichtangaben, die fehlen")}</span>
+              <span className={"wchip " + (pflicht.length ? "red" : "green")}>{pflicht.length}</span>
+              {!!pflicht.length &&
+                <span className="dka-e-grund">{pflicht.map((o) => tt(o.label)).join(" · ")}</span>}
+            </li>
+            <li data-testid="dka-synthese-funktion">
+              <span className="dka-e-label">{tt("Zeilen ohne Funktion des Vordrucks")}</span>
+              {/* `null` = on n'a pas pu lire le vordruck ; ce n'est PAS zéro, et
+                  l'écran ne compte pas un inconnu comme un fait. */}
+              <span className={"wchip " + (funktionZeilen === null ? (funktionNein ? "amber" : "green") : "red")}>
+                {funktionZeilen === null ? (funktionNein ? tt(NICHT_GEMESSEN) : "0") : funktionZeilen.length}</span>
+              {!!(funktionZeilen && funktionZeilen.length) &&
+                <span className="dka-e-grund">{funktionZeilen.map((z) => clean(z.name)).join(" · ")}</span>}
+            </li>
+            <li data-testid="dka-synthese-feldmeldung">
+              <span className="dka-e-label">{tt("Vom Feld gemeldete Abweichungen")}</span>
+              <span className={"wchip " + (feldAnfragen === null ? "slate" : feldAnfragen.length ? "amber" : "green")}>
+                {feldAnfragen === null ? tt(NICHT_GEMESSEN) : feldAnfragen.length}</span>
+            </li>
+            <li data-testid="dka-synthese-zonen">
+              <span className="dka-e-label">{tt("Unterschriften, die die Vorlage verlangt")}</span>
+              <span className={"wchip " + (stand.digital.offen.length ? "amber" : "green")}>
+                {`${stand.digital.unterschrieben} / ${stand.digital.gesamt}`}</span>
+              {/* §4 — les obligations manuscrites sont NOMMÉES à part, et un
+                  modèle non lu rend `null`, jamais « aucune ». */}
+              <span className="dka-e-grund">
+                {stand.papierOffen === null
+                  ? tt("Handschriftliche Pflichten nicht gemessen")
+                  : stand.papierOffen.length
+                    ? `${tt("Von Hand noch offen")}: ${stand.papierOffen.map((p) => tt(p.label)).join(" · ")}`
+                    : tt("Keine handschriftliche Pflicht ist offen.")}
+              </span>
+            </li>
+          </ul>
+        </section>}
+
+      {/* ---- §3.4 : LES QUATRE ÉVÉNEMENTS DE CIRCULATION, SÉPARÉS. Rien n'est
+              déduit : un partage DEMANDÉ n'est pas une réception, et une
+              ouverture n'est pas une lecture. Ce qui n'a pas été relevé le dit,
+              au lieu de se montrer comme « rien n'est parti ». ---- */}
+      {umlauf &&
+        <section className="dka-block" data-anker="dokument.umlauf" data-testid="dka-umlauf">
+          <h4>{tt("Umlauf dieser Fassung")}</h4>
+          {!umlauf.gelesen &&
+            <p className="dka-hinweis">{tt("Zum Umlauf dieser Fassung wurde nichts festgehalten.")}</p>}
+          {umlauf.gelesen &&
+            <ul className="dka-liste">
+              {[
+                [UMLAUF_ART.GESENDET, "In der App versendet", umlauf.gesendet],
+                [UMLAUF_ART.GEOEFFNET, "In der App geöffnet", umlauf.geoeffnet],
+                [UMLAUF_ART.GETEILT_ANGEFRAGT, "Teilen angefragt", umlauf.geteiltAngefragt],
+                [UMLAUF_ART.HERUNTERGELADEN, "PDF heruntergeladen", umlauf.heruntergeladen],
+              ].map(([art, label, e]) => (
+                <li key={"um-" + art} data-umlauf={art}>
+                  <span className="dka-e-label">{tt(label)}</span>
+                  {e
+                    ? <span className="wchip blue">{berlinDatum(e.am)}</span>
+                    : <span className="wchip slate">{tt("nicht beobachtet")}</span>}
+                  {e && e.von && <span className="dka-e-grund">{clean(e.von)}</span>}
+                </li>
+              ))}
+            </ul>}
+          <p className="dka-leer">
+            {tt("Ein angefragtes Teilen belegt keine Zustellung, und ein Öffnen belegt kein Lesen.")}</p>
+        </section>}
+
+      {/* ---- §3.2 et §3.5 : LES DEMANDES DE CORRECTION REÇUES. Le choix du
+              papier y figure aussi, et il porte sa phrase : il n'est PAS un
+              refus de la prestation. ---- */}
+      {anfragen !== null && !!anfragen.length &&
+        <section className="dka-block" data-anker="dokument.korrekturanfragen" data-testid="dka-korrekturanfragen">
+          <h4>{tt("Angeforderte Korrekturen")}{" · " + anfragen.length}</h4>
+          <ul className="dka-liste">
+            {anfragen.map((a, i) => (
+              <li key={"ka-" + i} data-art={a.art}>
+                <span className="dka-e-label">{tt(KORREKTUR_ANFRAGE_LABEL[a.art])}</span>
+                <span className={"wchip " + (a.aufgabe ? "amber" : "slate")}>
+                  {tt(a.aufgabe ? KORREKTUR_ANFRAGE_LAGE.aufgabe : KORREKTUR_ANFRAGE_LAGE.kanal)}</span>
+                {a.von && <span className="dka-e-grund">{clean(a.von)}</span>}
+                {a.am && <span className="dka-e-grund">{berlinDatum(a.am)}</span>}
+                <span className="dka-e-grund">{clean(a.grund)}</span>
+                {!!(a.zellen && a.zellen.length) &&
+                  <span className="dka-e-grund">
+                    {`${tt("Genannte Zellen")}: ${a.zellen.map((z) => `${z.tabelle}/${z.feld}`).join(", ")}`}</span>}
+              </li>
+            ))}
+          </ul>
+        </section>}
 
       {/* ---- Wortlaut 263 ② : LA CORRECTION À LA MAIN, dans le panneau même.
               Elle ne s'ouvre que par le geste, et elle n'écrit qu'à la
@@ -542,6 +874,48 @@ export default function DokumentAnsicht({
                 </li>
               ))}
             </ul>}
+          {/* ============================================================
+              01.10.2026 · concept LN digital §3.4 — LE RESPONSABLE DE COLLECTE,
+              DISTINCT DES LECTEURS.
+
+              « Le manager choisit un responsable de collecte parmi les personnes
+              autorisées et peut ajouter des destinataires en lecture. Recevoir
+              le PDF ne donne aucun droit supplémentaire de signature. » Les deux
+              listes sont donc séparées à l'écran comme elles le sont dans la
+              porte : les cases au-dessus cochent QUI REÇOIT, ce choix-ci dit QUI
+              RÉPOND.
+
+              Rien n'est présélectionné : un nom mis là par défaut serait un nom
+              que personne n'a choisi. Et sans candidat admissible, l'écran ne
+              montre pas une liste vide — il montre la phrase du refus et
+              PROPOSE LE PAPIER, comme le concept le demande.
+              ============================================================ */}
+          {onAppSenden && darfSenden &&
+            <div className="dka-sammel" data-anker="dokument.sammelverantwortlicher" data-testid="dka-sammel">
+              <h5>{tt("Zuständig für das Einsammeln der Unterschriften")}</h5>
+              {sammelKandidaten === null &&
+                <p className="dka-hinweis">{tt("Die zuständigen Personen wurden nicht gelesen.")}</p>}
+              {Array.isArray(sammelKandidaten) && !sammelKandidaten.length &&
+                <p className="dka-warn" data-testid="dka-sammel-fehlt">
+                  {tt(DOKUMENT_REFUS.zustaendige_person_fehlt)}</p>}
+              {Array.isArray(sammelKandidaten) && !!sammelKandidaten.length &&
+                <label className="dka-pad-name">
+                  <span>{tt("Zuständige Person")}</span>
+                  <select className="inp" value={sammel} disabled={laeuft}
+                    aria-label={tt("Zuständige Person")}
+                    data-anker="dokument.sammelverantwortlicher-waehlen"
+                    onChange={(e) => setSammel(e.target.value)}>
+                    <option value="">{tt("Noch nicht gewählt")}</option>
+                    {sammelKandidaten.map((k) => (
+                      <option key={k.name} value={k.name}>
+                        {k.name}{k.grund === "schicht" ? ` — ${tt("Sakra der Schicht")}` : k.drole ? ` — ${tt(k.drole)}` : ""}
+                      </option>
+                    ))}
+                  </select>
+                </label>}
+              <p className="dka-leer">
+                {tt("Das PDF zu erhalten gibt kein Recht zu unterschreiben: das prüft die Zone selbst.")}</p>
+            </div>}
           {sperre &&
             <p className="dka-warn" data-testid="dka-versandsperre">{sperreText}</p>}
         </section>}

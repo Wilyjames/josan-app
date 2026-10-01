@@ -168,6 +168,28 @@ export const PHASEC_SCHIRME_ANKER = [
       geste("dokument.neue-version", "ouvrir une version neuve d'un document figé"),
       geste("dokument.rueckgabe-waehlen", "déposer le fichier signé"),
       geste("dokument.version-oeffnen", "ouvrir une version de la chaîne", false),
+      // ============================================================
+      //  01.10.2026 · concept LN digital, palier 2 « Tenir le dossier de
+      //  confiance » (§3.1, §3.2, §3.3, §3.4, §5).
+      //
+      //  Les deux GESTES sont des gestes : libérer la version, et signaler que
+      //  les indications ne collent pas. Les cinq autres sont des ZONES — elles
+      //  se LISENT, et c'est tout le point du palier : « le Cockpit indique ce
+      //  qui est établi, ce qui manque et la prochaine action utile ».
+      //
+      //  Aucune n'est `nachGeste` : elles paraissent à l'ouverture du document,
+      //  sans qu'on ait rien à cliquer. Leur inventer un `durch` serait un
+      //  mensonge (la règle de ce registre), et les déclarer dévoilées par un
+      //  geste rendrait la recette fausse.
+      // ============================================================
+      geste("dokument.freigeben", "libérer la version pour signature — quatre vérifications, et le motif de celle qui refuse"),
+      geste("dokument.korrektur-anfordern", "signaler que les indications ne collent pas, sans toucher une cellule"),
+      zone("dokument.dimensionen", "les cinq dimensions du dossier, leur situation, et la phrase qui l'explique"),
+      zone("dokument.synthese", "la synthèse à l'ouverture : manques, fonctions, écarts du terrain, signatures exigées"),
+      zone("dokument.umlauf", "les quatre faits de circulation, séparés ; celui qui n'a pas été observé le dit"),
+      zone("dokument.korrekturanfragen", "les demandes de correction reçues, avec leur auteur, leur heure et leur motif"),
+      zone("dokument.sammelverantwortlicher", "le choix de la personne qui répond de la collecte des signatures, séparé des lecteurs"),
+      geste("dokument.sammelverantwortlicher-waehlen", "choisir la personne qui répond de la collecte des signatures", false),
     ],
     rezept: [
       "Depuis akte.dokument-oeffnen : dokument.kopf porte le titre du gabarit et une pastille d'état — l'état se lit dans la pastille, jamais dans la couleur d'un bouton.",
@@ -175,6 +197,13 @@ export const PHASEC_SCHIRME_ANKER = [
       "Lire dokument.vorschau : une valeur absente s'écrit « zu ergänzen » ; les cases à cocher sont VIDES et aucune signature n'est dessinée.",
       "Cliquer dokument.pdf : le PDF descend ; aucune signature ni numéro de bureau n'y est rempli.",
       "Lire dokument.empfaenger : les personnes des Schichten du document, sous leur nom « abgerechnet als » ; une personne sans fiche porte « ohne Zugang zur App » et n'a pas de case.",
+      "Lire dokument.synthese : quatre lignes AVANT l'aperçu — Pflichtangaben manquantes, lignes sans fonction du vordruck, écarts signalés par le terrain, signatures exigées par la vorlage ; une ligne non mesurée porte « nicht gemessen », jamais zéro.",
+      "Lire dokument.dimensionen : les cinq dimensions avec leur situation et leur phrase, la synthèse en une ligne (« Kunde unterschrieben — interne Kontrolle fehlt »), et la prochaine action utile ; une situation non mesurée porte la pastille neutre, jamais la verte.",
+      "Avec une Pflichtangabe ouverte : dokument.freigeben est grisé ET son title nomme la vérification qui refuse ; après l'avoir complétée, le cliquer pose « Bereit zur Unterschrift » dans la pastille de dokument.kopf, avec le nom de qui a libéré et l'heure.",
+      "Changer ensuite une cellule par dokument.bearbeiten : la pastille « Bereit zur Unterschrift » disparaît, et le Verlauf porte « Freigabe zur Unterschrift zurückgenommen ».",
+      "Lire dokument.umlauf : les quatre faits sont séparés ; celui qui n'a pas été observé porte « nicht beobachtet », et le partage dit « angefragt », jamais « zugestellt ».",
+      "Dans dokument.sammelverantwortlicher : la Sakra de chaque Schicht et les profils habilités sont proposés, sans présélection ; sans candidat admissible, la phrase « Zuständige Person fehlt » renvoie au papier.",
+      "Cliquer dokument.korrektur-anfordern : le motif est obligatoire, la demande paraît dans dokument.korrekturanfragen avec son auteur et son heure, et AUCUNE cellule de dokument.vorschau n'a changé.",
       "Avec une case obligatoire ouverte : dokument.whatsapp et dokument.app-senden sont refusés ET leur title dit pourquoi ; dokument.pdf reste offert.",
       "Décocher un dokument.empfaenger-waehlen : le compte de dokument.app-senden baisse d'une personne ; cliquer dokument.app-senden : la cloche de chaque personne cochée porte le PDF, et l'état passe à « gesendet ».",
       "Sur un document figé : dokument.versenden n'existe pas et dokument.neue-version existe — un geste impossible n'est pas grisé, il n'est pas là.",

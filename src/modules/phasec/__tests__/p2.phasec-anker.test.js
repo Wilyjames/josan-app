@@ -74,6 +74,10 @@ const { default: LnwTab } = await import("../../ln/components/LnwTab.jsx");
 const { default: KundenStammdaten } = await import("../../verwaltung/components/KundenStammdaten.jsx");
 const { default: PhaseCSchirme } = await import("../PhaseCSchirme.jsx");
 const { PHASEC_SCHIRME } = await import("../../../lib/phasec.js");
+const { normDokument, neuesDokument, entscheidungEintrag, D_KORREKTUR } =
+  await import("../../../lib/dokument/objekt.js");
+const { lnwEntwurf, lnwPerioden } = await import("../../../lib/lnw.js");
+const { normKunde, LNW_INFRAGO } = await import("../../../lib/kunden.js");
 const { ecransBauen, DATA, WEEKS, SEMAINE, DOKUMENT, GABARIT, BAUSTELLE_KEY, RIEN } =
   await import("./_phasec-fixtures.js");
 
@@ -130,12 +134,58 @@ const DOK_PROPS = (dokument) => ({
   ],
 });
 
+// ------------------------------------------------------------
+//  UN VRAI LEISTUNGSNACHWEIS, pour la passe du dossier de confiance. Les noms
+//  sont inventés (« … Muster »), le chantier est « Musterstadt », l'A-Nummer
+//  « A-MUSTER-P2 » : aucune donnée personnelle n'entre dans un banc.
+// ------------------------------------------------------------
+const LNW_EINSAETZE = [{
+  id: "2026-10-05-Berta Muster", datum: "2026-10-05", name: "Berta Muster",
+  funktion: "150 SA", zweitfunktion: "", von: "07:00", bis: "15:30", status: "", sid: null,
+}];
+const LNW_PROFILE = [{ name: "Frida Muster", maId: "ma-frida", drole: "einsatzleiter", an: "ma:ma-frida" }];
+const LNW_VORBEREITET = lnwEntwurf({
+  kunde: normKunde({ name: "Beispiel Bahn GmbH", lnwTyp: LNW_INFRAGO }),
+  periode: lnwPerioden({ von: "2026-10-05", bis: "2026-10-05" })[0],
+  einsaetze: LNW_EINSAETZE, kopf: { baustelle: "Musterstadt", anr: "A-MUSTER-P2" },
+});
+const LNW_GABARIT = LNW_VORBEREITET.gabarit;
+const LNW_DOK = normDokument({
+  ...neuesDokument({ id: "dok-p2-lnw", ...LNW_VORBEREITET.entwurf, jetzt: "2026-10-07T08:00:00.000Z" }),
+  // Une demande de correction DÉJÀ reçue : sans elle, le bloc des demandes
+  // n'existe pas (un bloc vide serait du bruit, pas une information).
+  entscheidungen: [entscheidungEintrag({
+    art: D_KORREKTUR, am: "2026-10-07T09:00:00.000Z", von: "Berta Muster", version: 1,
+    grund: "Die Pause am Montag stimmt nicht", anfrageArt: "feld",
+    zellen: [{ tabelle: "blatt1", zeile: 0, feld: "pause" }],
+  })],
+});
+
 const PASSES = [
   ...ecransBauen(createElement, K).map(([nom, fabrique]) => [nom, fabrique]),
   ["Dokument-Ansicht · envoyé", () => createElement(DokumentAnsicht, DOK_PROPS(DOK_GESENDET))],
   ["Dokument-Ansicht · figé", () => createElement(DokumentAnsicht, DOK_PROPS(DOK_EINGEFROREN))],
   ["Dokument-Ansicht · retour signé", () => createElement(DokumentAnsicht, DOK_PROPS(DOK_MIT_RUECKGABE))],
   ["Dokument-Ansicht · avec trace", () => createElement(DokumentAnsicht, DOK_PROPS(DOK_MIT_VERLAUF))],
+  // ============================================================
+  //  01.10.2026 · concept LN digital, palier 2 — UNE PASSE DE PLUS, PARCE QUE
+  //  QUATRE ANCRES NE PARAISSENT QUE SUR UN LEISTUNGSNACHWEIS.
+  //
+  //  Les quatre gestes et zones du dossier de confiance — libérer, signaler un
+  //  écart, la synthèse à l'ouverture, les demandes reçues — n'existent QUE
+  //  pour un Leistungsnachweis dont l'hôte câble leurs portes. Le gabarit des
+  //  autres passes est un « Musterbogen » : elles ne pouvaient donc pas les
+  //  peindre, et ce banc le disait justement. Une passe de plus, avec un vrai
+  //  LNW et une demande de correction déjà reçue, les atteint toutes.
+  // ============================================================
+  ["Dokument-Ansicht · Leistungsnachweis du dossier de confiance",
+    () => createElement(DokumentAnsicht, {
+      ...DOK_PROPS(LNW_DOK), gabarit: LNW_GABARIT,
+      onFreigeben: async () => ({ ok: true }),
+      onKorrekturAnfordern: async () => ({ ok: true }),
+      einsaetze: LNW_EINSAETZE, profile: LNW_PROFILE,
+      sammelKandidaten: [{ name: "Berta Muster", maId: "ma-berta", an: "ma:ma-berta", drole: null, grund: "schicht" }],
+    })],
   ["Akte · sans Baustelle", () => createElement(AkteAnsicht, {
     data: DATA, baustelleKey: "", onSchliessen: RIEN,
   })],
