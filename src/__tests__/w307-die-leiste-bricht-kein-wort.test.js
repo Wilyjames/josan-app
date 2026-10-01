@@ -139,12 +139,21 @@ describe("③ bis · sous 340 px, la barre tient DEUX entrées plus « Mehr »",
     // `anzahl` cesse d'être une constante et devient fonction de la largeur.
     // Le banc exige que les DEUX nombres soient nommés dans l'hôte, pour qu'une
     // main qui en retirerait un le voie tomber.
+    // LE SEUIL EST 430 ET NON 340, et c'est MOI qui l'ai fait changer : la
+    // mesure a montré que quatre cases ne tiennent qu'à partir de 389 px, donc
+    // que 375 px en avait besoin aussi. Ce cas portait encore 340, le seuil de
+    // la décision d'avant, et il est resté rouge APRÈS que l'hôte était juste.
+    // Un banc qui garde un chiffre périmé accuse le code à tort.
     const src = ohneKommentare(APP);
-    const appel = src.match(/mobbarAnsichten\([^;]{0,400}?\)/);
-    expect(appel, "l'appel de `mobbarAnsichten` est introuvable dans l'hôte").toBeTruthy();
-    expect(appel[0], "le seuil de 340 px n'apparaît pas dans l'appel").toMatch(/340/);
-    expect(appel[0], "les deux nombres d'entrées ne sont pas nommés").toMatch(/3/);
-    expect(appel[0]).toMatch(/2/);
+    const seuil = src.match(/matchMedia\(\s*["'`]\(max-width:\s*(\d+)px\)["'`]\s*\)/);
+    expect(seuil, "aucun `matchMedia` de largeur ne pilote la barre").toBeTruthy();
+    expect(Number(seuil[1]), "le seuil de la barre n'est pas celui que la mesure donne").toBe(430);
+    // `ohneKommentare` ne retire que les blocs /* */ ; les lignes // restent,
+    // et délimiter l'appel par sa parenthèse fermante tombait sur celle d'un
+    // commentaire (« (clause 301) »). On vise donc la déclaration elle-même.
+    expect(src, "l'appel de `mobbarAnsichten` est introuvable dans l'hôte").toMatch(/mobbarAnsichten\s*\(/);
+    expect(src, "le nombre d'entrées ne suit pas la largeur")
+      .toMatch(/anzahl\s*:\s*\w+\s*\?\s*2\s*:\s*3/);
   });
 
   it("et AUCUNE taille de la barre ne change avec la largeur", () => {
