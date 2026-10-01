@@ -420,7 +420,7 @@ import { saatSichtbar } from "../modules/einsatzsteuerung/saat.js";
 import { seedeDemoFahrgemeinschaft } from "../modules/fahrgemeinschaft/repository.js";
 import { seedeDemoBuero } from "../modules/lohn/buero.js";
 import { vmaRegel, kategorienAusDaten, kategorienVerlauf } from "../modules/lohn/nachweis.js";
-import { KATEGORIE_LOHNART, normLohnKonfig } from "../modules/lohn/logic.js";
+import { KATEGORIE_LOHNART, normLohnKonfig, NACHTRAG_SPALTE } from "../modules/lohn/logic.js";
 // ------------------------------------------------------------
 //  01.10.2026 · I1 (update 10, Wortlaut 219) — L'AGRÉGATEUR UNIQUE DU MOIS.
 //
@@ -13958,13 +13958,13 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
     // classe d'imposition, l'autre sans — sans moyen de les distinguer.
     // n°224 : même colonne AbwesenheitBezahlt que le CSV du module — sans elle,
     // Grundlohn + Zuschlaege n'expliquait plus le Brutto.
-    let out="Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;Brutto;Abgerechnet;"+VERMERK_SPALTEN+"\n";
+    const ntAn=Object.values(rows).some(v=>+v.nachtraege>0); let out="Mitarbeiter;Steuerklasse;Einsaetze;NettoStunden;Grundlohn;Zuschlaege;AbwesenheitBezahlt;Brutto;Abgerechnet;"+(ntAn?NACHTRAG_SPALTE+";":"")+VERMERK_SPALTEN+"\n";
     // n°377 : le fichier du Steuerberater portait la CLÉ minuscule dans sa
     // colonne « Mitarbeiter ». Il porte le NOM ; l'`id` de la case
     // « abgerechnet » continue de naître de la clé, inchangé.
     Object.entries(rows).sort((a,b)=>a[1].nom.localeCompare(b[1].nom)).forEach(([n,v])=>{
       const ma=maByName(sd,n);const id=(ma&&ma.id)||n;
-      out+=[esc(v.nom),esc((ma&&ma.steuerklasse)||""),v.count,(v.net/60).toFixed(2),v.grund.toFixed(2),v.zu.toFixed(2),(v.katBetrag||0).toFixed(2),v.brutto.toFixed(2),abM[id]?"ja":"nein",vm].join(";")+"\n";});
+      out+=[esc(v.nom),esc((ma&&ma.steuerklasse)||""),v.count,(v.net/60).toFixed(2),v.grund.toFixed(2),v.zu.toFixed(2),(v.katBetrag||0).toFixed(2),v.brutto.toFixed(2),abM[id]?"ja":"nein",...(ntAn?[String(+v.nachtraege||0)]:[]),vm].join(";")+"\n";});
     // n°241 : cet ecran est LOHN-GRUNDLAGE — le brut seul. Son fichier le dit
     // maintenant dans son NOM (`Josan_Lohn-Grundlage_<mois>.csv`) : il ecrivait
     // le meme nom que le CSV du module, qui porte les Abzuege et l AUSZAHLUNG.
