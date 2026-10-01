@@ -184,7 +184,95 @@ export const DOKUMENT_REFUS = {
     "Ohne Unterschrift geht nichts an den Leistungsnachweis-Manager zurück.",
   keine_manager_empfaenger:
     "Kein Profil trägt die Ansicht „Leistungsnachweise“ — es gibt niemanden, an den zurückgemeldet werden kann.",
+  // 30.09.2026 · Wortlaut 266 (L3) — LE LEISTUNGSNACHWEIS-POSTFACH. La
+  // Zuordnung unique, le Papier-LN, le contrôle du manager et la clôture
+  // documentaire d'une semaine. Chaque refus nomme ce qui manque.
+  keine_zuordnung:
+    "Ohne Baustelle und ohne Leistungszeitraum wird nichts zugeordnet.",
+  zeitraum_unschluessig:
+    "Der Leistungszeitraum ist nicht schlüssig: das Ende liegt vor dem Anfang.",
+  // La collision de révision. Le concept l'écrit en toutes lettres : « une
+  // collision demande une nouvelle lecture, et un nouvel essai identique
+  // reprend le résultat du même geste ». Le refus PORTE la révision trouvée,
+  // pour que l'écran puisse relire sans deviner.
+  revision_kollision:
+    "Der Stand hat sich inzwischen geändert — bitte neu lesen und noch einmal bestätigen.",
+  keine_datei:
+    "Ohne hinterlegte Datei entsteht kein Papier-Leistungsnachweis.",
+  schon_angenommen:
+    "Diese Fassung ist bereits angenommen — eine erneute Annahme schreibt nichts.",
+  nichts_zu_pruefen:
+    "Zu dieser Fassung liegt noch nichts vor, was geprüft werden könnte.",
+  ohne_genannten_mangel:
+    "Ohne genannten Mangel wird keine Korrektur angefordert.",
+  keine_kalenderwoche:
+    "Ohne Kalenderwoche wird nichts abgeschlossen.",
+  deckung_offen:
+    "Diese Woche lässt sich nicht abschließen: es bleiben Erwartungen offen, die keine genannte Ausnahme deckt.",
+  deckung_nicht_gemessen:
+    "Die Deckung dieser Woche ist nicht gemessen — ohne Messung wird nichts abgeschlossen.",
+  ausnahme_ohne_grund:
+    "Eine Ausnahme ohne genannten Grund ist keine Ausnahme.",
+  woche_nicht_abgeschlossen:
+    "Diese Woche ist nicht abgeschlossen — es gibt nichts wieder zu öffnen.",
+  woche_schon_abgeschlossen:
+    "Diese Woche ist bereits abgeschlossen — der Abschluss wird nicht zweimal geschrieben.",
 };
+
+// ------------------------------------------------------------
+//  30.09.2026 · Wortlaut 266 — LES DÉCISIONS POSÉES SUR UNE VERSION.
+//
+//  Le concept refuse un état de stockage neuf pour « Bereit zur
+//  Unterschrift » : « elle ne crée pas discrètement un nouvel état de
+//  stockage ». Et il exige pourtant que le contrôle du manager soit une
+//  « décision explicite avec auteur et date ». Les deux tiennent ensemble
+//  d'une seule façon : une décision est un FAIT inscrit SUR la version, à
+//  côté de son état, jamais un huitième mot dans `DOKUMENT_ZUSTAENDE`.
+//
+//  Quatre sortes, et pas une de plus :
+//   · `zuordnung`  — le rangement a changé (avant/après, motif, écran) ;
+//   · `freigabe`   — « Bereit zur Unterschrift », la libération du manager ;
+//   · `angenommen` — l'acceptation, qui NOMME la version et les preuves
+//     examinées (« l'acceptation identifie la version et les preuves
+//     examinées ») ;
+//   · `korrektur_angefordert` — le manque précis demandé.
+//
+//  Une décision ne s'efface pas : une acceptation à réexaminer reste
+//  inscrite, et le réexamen se LIT de ce qui s'est passé après elle. C'est
+//  la règle du concept : « une acceptation affectée est à réexaminer », pas
+//  « une acceptation affectée disparaît ».
+// ------------------------------------------------------------
+export const D_ZUORDNUNG = "zuordnung";
+export const D_FREIGABE = "freigabe";
+export const D_ANGENOMMEN = "angenommen";
+export const D_KORREKTUR = "korrektur_angefordert";
+export const DOKUMENT_ENTSCHEIDUNG_ARTEN = Object.freeze([
+  D_ZUORDNUNG, D_FREIGABE, D_ANGENOMMEN, D_KORREKTUR,
+]);
+
+/** Une décision NORMALISÉE. Sans sorte connue, sans auteur ou sans heure,
+ *  ce n'est pas une décision : elle ne se garde pas. Le motif reste
+ *  facultatif ici (la porte, elle, l'exige là où le concept l'exige) ;
+ *  `beweise` est la liste des preuves examinées, et `null` n'y est PAS `[]`
+ *  — « aucune preuve examinée » et « on n'a pas dit lesquelles » ne se
+ *  confondent pas. */
+export function entscheidungEintrag(e) {
+  if (!e || typeof e !== "object") return null;
+  const art = txt(e.art);
+  if (!DOKUMENT_ENTSCHEIDUNG_ARTEN.includes(art)) return null;
+  const am = txt(e.am);
+  const von = txt(e.von);
+  if (!am || !von) return null;
+  return {
+    art, am, von,
+    version: Number(e.version) > 0 ? Number(e.version) : null,
+    grund: txt(e.grund) || null,
+    beweise: Array.isArray(e.beweise) ? e.beweise.map(txt).filter(Boolean) : null,
+    vorher: e.vorher && typeof e.vorher === "object" ? { ...e.vorher } : null,
+    nachher: e.nachher && typeof e.nachher === "object" ? { ...e.nachher } : null,
+    schirm: txt(e.schirm) || null,
+  };
+}
 
 /** Un refus NOMMÉ. `null` n'est jamais un refus : c'est l'autorisation. */
 export const refus = (code, extra) => ({
@@ -245,6 +333,11 @@ export function normDokument(d) {
     // pas disparaît à la première transition (voir `ausgabe` plus bas).
     anr: txt(d.anr) || null,
     baustelle: txt(d.baustelle) || null,
+    // 30.09.2026 · Wortlaut 266 (§5) — LE CLIENT DU RANGEMENT. « Le Kunde
+    // provient de la relation chantier/client confirmée ; une divergence est
+    // montrée et traitée explicitement. » Il est NOMMÉ ici, sinon il
+    // disparaîtrait à la première transition, comme `ausgabe` l'a fait.
+    kunde: txt(d.kunde) || null,
     sids: listeOderNull(d.sids),
     zeitraum: objektOderNull(d.zeitraum),
     felder: objektOderNull(d.felder),
@@ -267,6 +360,16 @@ export function normDokument(d) {
     // elles disparaîtraient à la première transition, comme `ausgabe` l'a fait.
     unterschriften: (Array.isArray(d.unterschriften) ? d.unterschriften : [])
       .map(unterschriftEintrag).filter(Boolean),
+    // Wortlaut 266 — L'ARRIVÉE D'UN PAPIER-LN : d'où la pièce vient, quand
+    // elle a été reçue, par qui. `null` tant que rien n'est dit : un document
+    // né de la préparation n'a pas d'« arrivée », et lui en fabriquer une
+    // ferait passer une naissance pour une réception.
+    eingang: objektOderNull(d.eingang),
+    // Wortlaut 266 — les décisions posées sur CETTE version. Nommées ici
+    // pour la même raison que `ausgabe` et `unterschriften` : un champ que
+    // cette fonction ne nomme pas disparaît à la première transition.
+    entscheidungen: (Array.isArray(d.entscheidungen) ? d.entscheidungen : [])
+      .map(entscheidungEintrag).filter(Boolean),
     verlauf: listeOderNull(d.verlauf) || [],
   };
 }
@@ -629,6 +732,12 @@ export function neueVersion(dok, { id, jetzt = null, von = null, grund = "", fel
     ausgabe: null,
     // …ni de ses signatures (Wortlaut 260) : elles portaient sur l'autre contenu.
     unterschriften: [],
+    // …ni de ses DÉCISIONS (Wortlaut 266) : une libération, une acceptation
+    // ou une correction demandée portaient sur la version précédente. Les
+    // reprendre ferait passer un contenu que personne n'a relu pour un
+    // contenu accepté. L'ORIGINE, elle, suit la chaîne : `eingang` dit d'où
+    // le dossier vient, pas ce qu'on a décidé de lui (`...d` le garde).
+    entscheidungen: [],
     verlauf: [{ von: null, nach: Z_ENTWURF, am: jetzt || null, wer: txt(von) || null, grund: txt(grund) || null }],
   });
   return { dokument: { ...neu, zustand: offenePflicht(neu).length ? Z_ZU_ERGAENZEN : Z_ENTWURF } };

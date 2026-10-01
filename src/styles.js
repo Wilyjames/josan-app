@@ -10662,6 +10662,78 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .lnwb-felder{grid-template-columns:1fr}
  .lnwb-akt>button{width:100%}
 }
+/* ---- L3-LN-POSTFACH · 30.09.2026 · Wortlaut 266 : le
+        Leistungsnachweis-Postfach. Trois lectures, des filtres partages, une
+        ligne par dossier et un apercu a cote sur ordinateur. Sous 900 px
+        l apercu passe SOUS la liste ; sous 390 px tout tient en une colonne
+        (clause 228). Cibles de 44 px, focus visible, aucune couleur en dur :
+        tout vient des jetons du theme, en clair comme en sombre. ---- */
+.lnp{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3);
+ border:1px solid ${C.line};border-radius:12px;background:${C.paper};min-width:0}
+.lnp-klein{padding:var(--sp-2);border:0;background:transparent}
+.lnp-sichten,.lnp-achsen{min-width:0}
+.lnp-sichten button,.lnp-achsen button{min-height:var(--tap)}
+.lnp-hinweis{margin:0;color:${C.slate};font-size:var(--fs-xs);overflow-wrap:break-word}
+.lnp-warn{margin:0;padding:var(--sp-2);border-radius:8px;background:${C.amberSoft};
+ color:${C.amber};font-size:var(--fs-xs);overflow-wrap:break-word}
+.lnp-refus{padding:var(--sp-2);border-radius:8px;background:${C.redSoft};
+ color:${C.red};font-size:var(--fs-sm);overflow-wrap:break-word}
+.lnp-zahlen{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2);min-width:0}
+.lnp-zahl{display:inline-flex;align-items:baseline;gap:var(--sp-1);
+ color:${C.slate};font-size:var(--fs-xs)}
+.lnp-zahl b{font-size:var(--fs-md);color:${C.ink};font-variant-numeric:tabular-nums}
+.lnp-filter{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));
+ gap:var(--sp-2);min-width:0}
+.lnp-filter .inp{min-height:var(--tap);min-width:0}
+.lnp-liste{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.lnp-gruppe{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ border:1px solid ${C.line};border-radius:10px;background:${C.card};padding:var(--sp-2)}
+.lnp-g-kopf{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
+.lnp-g-kopf h5{margin:0;font-size:var(--fs-sm);color:${C.ink}}
+.lnp-zeile{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;
+ padding:var(--sp-2);border:1px solid ${C.line};border-radius:10px;background:${C.card}}
+.lnp-zeile-an{border-color:${C.prim}}
+.lnp-kopf{display:flex;align-items:baseline;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
+.lnp-titel{font-weight:700;color:${C.ink};text-align:left;min-height:var(--tap);
+ overflow-wrap:break-word}
+.lnp-nr{color:${C.slate2};font-size:var(--fs-xs);font-variant-numeric:tabular-nums}
+.lnp-meta,.lnp-lage{display:flex;flex-wrap:wrap;gap:var(--sp-1);min-width:0}
+.lnp-naechste{display:flex;flex-wrap:wrap;gap:var(--sp-2);color:${C.slate};
+ font-size:var(--fs-xs);overflow-wrap:break-word}
+.lnp-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
+.lnp-akt>button{min-height:44px}
+.lnp-form{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ padding:var(--sp-2);border-top:1px solid ${C.line}}
+.lnp-felder{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+ gap:var(--sp-2);min-width:0}
+.lnp-feld{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.lnp-feld .inp{min-height:var(--tap);min-width:0}
+.lnp-breit{grid-column:1/-1}
+.lnp-label{color:${C.slate};font-size:var(--fs-xs);overflow-wrap:break-word}
+.lnp-erwartungen{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.lnp-erwartung{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);
+ min-width:0;padding:var(--sp-1) var(--sp-2);border:1px solid ${C.line};
+ border-radius:8px;background:${C.card};font-size:var(--fs-xs)}
+.lnp-vorschau{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ padding:var(--sp-2);border:1px solid ${C.line};border-radius:10px;background:${C.card}}
+.lnp-v-kopf{display:flex;align-items:center;justify-content:space-between;
+ gap:var(--sp-2);flex-wrap:wrap;min-width:0;color:${C.ink};font-size:var(--fs-sm)}
+.lnp-v-kopf>button{min-height:var(--tap)}
+.lnp-v-pdf{width:100%;height:60vh;min-height:320px;border:1px solid ${C.line};
+ border-radius:8px;background:${C.paper}}
+@media(min-width:900px){
+ /* L APERCU A COTE, SUR ORDINATEUR (concept, section 3). */
+ .lnp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);
+  grid-auto-rows:min-content;align-items:start;column-gap:var(--sp-3)}
+ .lnp>*{grid-column:1}
+ .lnp-vorschau{grid-column:2;grid-row:1/-1;position:sticky;top:var(--sp-2)}
+}
+@media(max-width:390px){
+ .lnp-filter,.lnp-felder{grid-template-columns:1fr}
+ .lnp-akt>button{width:100%}
+ .lnp-v-pdf{height:50vh;min-height:240px}
+}
+
 /* La cellule que le vordruck laisse blanche par regle : elle n est pas un
    manque, donc elle ne porte ni le mot ni la couleur du manque. */
 .dka-frei{background:${C.lineSoft}}
