@@ -100,22 +100,33 @@ describe("Wortlaut 266 · un LN sur cinq jours est UN LN", () => {
     expect(tri.zaehler.gesamt).toBe(1);
   });
 
-  it("en semaine : groupe principal KW 40, mention « bis » quand il déborde", () => {
+  // 01.10.2026 · L3b — DÉCISION 30 (docs/DECISIONS-21-57-TRANCHEES-2026-10-01.md) :
+  // « Une référence dans chaque groupe traversé, et le groupe du début porte
+  // la pièce. » Le palier 2 rangeait le LN sous le SEUL groupe du début ; ce
+  // banc l'écrivait, et la décision le corrige : le groupe suivant reçoit une
+  // RÉFÉRENCE marquée, qui n'entre dans aucun compte.
+  it("en semaine : la KW 39 porte la pièce, mention « bis », la KW 40 une référence", () => {
     // 27.09.2026 est un dimanche : il appartient à la KW 39, et le 28.09 ouvre
-    // la KW 40. Le groupe PRINCIPAL est celui du DÉBUT.
+    // la KW 40. Le groupe qui PORTE la pièce est celui du DÉBUT.
     expect(kwVonIso("2026-09-27")).toMatchObject({ kw: 39, jahr: 2026 });
     expect(kwVonIso("2026-10-01")).toMatchObject({ kw: 40, jahr: 2026 });
     const tri = nachZeitraum(lesung.dossiers, ACHSE_WOCHE);
-    expect(tri.gruppen).toHaveLength(1);
-    expect(tri.gruppen[0].schluessel).toBe("2026-KW39");
+    expect(tri.gruppen.map((g) => g.schluessel)).toEqual(["2026-KW39", "2026-KW40"]);
     expect(tri.gruppen[0].eintraege[0].bis).toBe("2026-KW40");
+    expect(tri.gruppen[0].eintraege[0].imGruppe).toEqual({ beginnt: true, fortsetzung: false, beginntIn: "2026-KW39" });
     expect(tri.gruppen[0].zaehler.gesamt).toBe(1);
+    expect(tri.gruppen[1].eintraege[0].imGruppe).toEqual({ beginnt: false, fortsetzung: true, beginntIn: "2026-KW39" });
+    expect(tri.gruppen[1].eintraege[0].bis).toBe(null);
+    expect(tri.gruppen[1].zaehler.gesamt).toBe(0);
+    expect(tri.gruppen[1].fortsetzungen).toBe(1);
+    expect(tri.zaehler.gesamt).toBe(1);
   });
 
-  it("en mois et en année : un seul groupe principal, la fin nommée", () => {
+  it("en mois et en année : le groupe du début porte la pièce, la fin est nommée", () => {
     const m = nachZeitraum(lesung.dossiers, ACHSE_MONAT);
-    expect(m.gruppen.map((g) => g.schluessel)).toEqual(["2026-09"]);
+    expect(m.gruppen.map((g) => g.schluessel)).toEqual(["2026-09", "2026-10"]);
     expect(m.gruppen[0].eintraege[0].bis).toBe("2026-10");
+    expect(m.gruppen[1].eintraege[0].fortsetzungMarke.text).toBe("Im Vormonat begonnen");
     const j = nachZeitraum(lesung.dossiers, ACHSE_JAHR);
     expect(j.gruppen.map((g) => g.schluessel)).toEqual(["2026"]);
     expect(j.gruppen[0].eintraege[0].bis).toBe(null);
@@ -643,7 +654,9 @@ describe("Wortlaut 266 · le radar de couverture ne fabrique aucun document", ()
     expect(d.quoteGrund).toBe(NICHT_GEMESSEN);
     // Le NOMBRE, lui, est un fait : la Schicht confirmée du 27.09 est couverte
     // par le LN qui porte ce jour, mais il n'est pas encore accepté.
-    expect(d.erwartungen.find((x) => x.sid === "s1-a").stand).toBe(ERWARTUNG_STAND.RUECKLAUF_ERWARTET);
+    // 01.10.2026 · L3b — et ce LN est un BROUILLON jamais libéré ni envoyé :
+    // le §7 le nomme « LN en préparation », pas « retour attendu ».
+    expect(d.erwartungen.find((x) => x.sid === "s1-a").stand).toBe(ERWARTUNG_STAND.IN_VORBEREITUNG);
     expect(d.offen).toBe(1);
   });
 

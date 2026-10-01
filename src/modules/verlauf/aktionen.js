@@ -350,6 +350,13 @@ export const AKTION_LABEL = {
   // traduction — le défaut K-1676 lui-même.
   ln_kw_dokumentarisch_geschlossen: "Kalenderwoche dokumentarisch geschlossen",
   ln_kw_wieder_geoeffnet: "Kalenderwoche wieder geöffnet",
+  // 01.10.2026 · L3b — les cinq gestes du radar et de la file du Postfach
+  // (concept §7 et §8), nés avec leur libellé (K-1676).
+  ln_erwartung_bestaetigt: "Erwartung eines Leistungsnachweises bestätigt",
+  ln_erwartung_zurueckgenommen: "Bestätigung einer Erwartung zurückgenommen",
+  ln_ausnahme_gesetzt: "Ausnahme für eine Leistung genannt",
+  ln_ausnahme_zurueckgenommen: "Ausnahme für eine Leistung zurückgenommen",
+  ln_prioritaet_gesetzt: "Priorität einer Aufgabe geändert",
   dokumentation_mit_belegen: "Dokumentation mit Belegen heruntergeladen",
   dokumentation_archiviert: "Dokumentation archiviert",
   dokumentation_monat_archiviert: "Dokumentationen des Monats archiviert",
