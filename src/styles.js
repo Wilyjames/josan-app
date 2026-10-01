@@ -14390,6 +14390,74 @@ input[type=month].inp{width:calc(15ch + 44px)}
 }
 /* ---- fin LE NOM DE FICHIER DU DATENCENTER ---- */
 
+/* ============================================================
+   LE CHAMP QUI SORTAIT DE L ECRAN, 02.10.2026. Capture de Wilfrid sur le
+   Baustellen-Postfach au telephone : « c est une catastrophe ».
+   ============================================================ */
+
+/* 19 · UN PLANCHER DE 257 PX DANS UNE RANGEE DE 209. Le champ de la note,
+   .inp.w-text, porte min-width:24ch depuis la ligne 116 de cette feuille.
+   Vingt-quatre caracteres font 257 px. Quand la pastille du chantier est
+   COURTE, la rangee ne s enroule pas, l etiquette ne recoit que 209 px, et le
+   champ refuse de descendre sous son plancher : il finit a 401 px pour une
+   rangee qui s arrete a 352. Quarante-neuf pixels hors de l ecran, et l invite
+   « z. B. Zustand bei Ankunft, Absperrung » coupee en plein mot.
+   MESURE DE LA CONDITION, parce qu elle ne se voit pas toujours : avec un nom
+   de chantier LONG la rangee s enroule et rien ne deborde. C est la pastille
+   courte qui declenche le defaut. Je l ai reproduit en raccourcissant la
+   pastille a la main, comme sur la capture : 401 px de bord droit, puis 352.
+   DEUX REGLES, ET LA SECONDE EST CELLE QUI REND L ECRAN CALME.
+   Le plancher d abord : un champ qui doit tenir dans son conteneur ne peut pas
+   porter un minimum plus large que le telephone. La maison le savait deja pour
+   UN ecran (.taa-f .inp.w-text, min-width:0, ligne 4807) ; c est la regle
+   generale qui manquait, et c est la quatrieme fois aujourd hui qu un remede
+   juste attendait d etre recopie au lieu d etre pose une fois.
+   La pastille ensuite : elle prend sa propre ligne, et le champ retrouve la
+   largeur entiere au lieu des 209 px qui lui restaient. Elle se lit alors
+   comme une bande de contexte qui nomme le chantier, ce qu elle est.
+   MESURE a 375 px : le champ passe de 257 px deborde a 330 px dans sa rangee ;
+   zero debordement sur l ecran. */
+@media screen and (max-width:620px){
+ .inp.w-text{min-width:0}
+ .feld-reihe>.wchip{flex:1 1 100%}
+}
+/* ---- fin LE CHAMP QUI SORTAIT DE L ECRAN ---- */
+
+/* 20 · LA PETITE ECRITURE QUI CRIAIT PLUS FORT QUE LE TITRE. Wilfrid, devant
+   le meme ecran : « ce n est pas raffinee et harmonieux c est trop grossier ».
+   LA MESURE. Sur ce seul ecran, 49 elements .fns s affichaient en QUATRE
+   tailles : 11,5, 12, 14 et 16 px. La note du bas, « Das Foto gehoert zu
+   DIESER Baustelle », faisait 16 px : plus grosse que le titre de la section
+   (15 px) et que tous les boutons. La ligne la moins importante criait le plus
+   fort, et c est cela qui se lit comme « grossier » : la hierarchie inversee.
+   LA CAUSE, ligne 385 de cette feuille : .fns ne pose QUE la couleur. La
+   « fine ecriture » n a jamais eu de taille, elle herite de l ambiante, qui
+   vaut 16 px sur un telephone. Elle valait donc ce que valait son voisinage,
+   d ou les quatre tailles pour une seule classe.
+   Elle recoit sa taille. Les endroits qui lui en donnent deja une, plus
+   precis, gardent la leur : ce bloc ne leur enleve rien.
+   MESURE : quatre tailles puis trois, et les six elements de 16 px et les
+   trente de 14 px descendent a 12. */
+.fns{font-size:var(--fs-xs);line-height:1.45}
+
+/* 21 · LE SELECTEUR QUI S EMPILAIT EN MARCHES. Les quatre choix du document
+   (Leistungsnachweis, Rechnung, Tankbeleg, Foto) prenaient 192, 126, 180 et
+   137 px : deux rangees inegales, qui se lisent comme un empilement et non
+   comme un choix. Cent pixels de chrome avant le premier champ.
+   Les cases deviennent EGALES, deux par rangee. Rien n est raccourci : les
+   mots de la maison restent entiers, c est la grille qui range. La hauteur ne
+   change pas (44 px, le plancher du doigt), mais l oeil y lit quatre choix de
+   meme rang au lieu d un escalier.
+   MESURE a 375 px : 192/126/180/137 px, puis 158 px pour les quatre. */
+@media screen and (max-width:620px){
+ .sec-b>.seg{gap:6px;padding:4px}
+ .sec-b>.seg>button{flex:1 1 calc(50% - 6px);min-width:0;font-size:var(--fs-sm);
+  padding-left:6px;padding-right:6px}
+}
+/* ---- fin LA PETITE ECRITURE ET LE SELECTEUR ---- */
+
+
+
 
 
 
