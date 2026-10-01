@@ -282,6 +282,26 @@ export const DOKUMENT_REFUS = {
     "Ohne Person wird kein Vorgang des Umlaufs festgehalten.",
   umlauf_ohne_zeit:
     "Ohne Zeitpunkt wird kein Vorgang des Umlaufs festgehalten.",
+  // ============================================================
+  //  01.10.2026 · L5, concept LN digital §3.5 — LE MODE CLIENT. Pendant que
+  //  le téléphone est dans la main du client, la porte ne juge pas seulement
+  //  la zone : elle juge aussi qu'on est resté DANS le document présenté,
+  //  dans la zone du client et sur l'appareil du Sakra qui a ouvert le mode.
+  //  Chaque refus nomme lequel des trois a manqué.
+  // ============================================================
+  kein_kundenfeld:
+    "Dieses Dokument hat keine Zone, die der Kunde unterschreibt.",
+  kundenmodus_anderes_dokument:
+    "Im Kundenmodus ist nur das vorgelegte Dokument offen.",
+  kundenmodus_nur_kundenzone:
+    "Im Kundenmodus wird nur die Zone des Kunden unterschrieben.",
+  kundenmodus_anderer_gastgeber:
+    "Der Kundenmodus gehört zum Gerät des Sakra, der ihn geöffnet hat.",
+  // Les Schichten du document ne sont pas lues : dire « personne n'y porte le
+  // code » serait un inconnu montré comme un fait. On dit qu'on ne sait pas,
+  // et que le papier reste ouvert (décision 23 : le refus nomme sa sortie).
+  kundenmodus_schichten_ungelesen:
+    "Die Schichten dieses Dokuments sind noch nicht gelesen — wer das Gerät für den Kunden halten darf, ist noch unbekannt. Die Unterschrift auf dem Papier bleibt offen.",
 };
 
 // ------------------------------------------------------------
@@ -401,6 +421,9 @@ const istZustand = (z) => DOKUMENT_ZUSTAENDE.includes(z);
 const listeOderNull = (v) => (Array.isArray(v) ? v.filter((x) => x != null) : null);
 const objektOderNull = (v) => (v && typeof v === "object" && !Array.isArray(v) ? { ...v } : null);
 
+/** 01.10.2026 · L5, §3.5 — le seul mot que `modus` connaît sur une signature. */
+export const UNTERSCHRIFT_MODUS_KUNDE = "kundenmodus";
+
 /**
  *  30.09.2026 · Wortlaut 260 — UNE SIGNATURE DONNÉE DANS L'APP.
  *    { zone, name, maId, zeit, bild, geraet, von }
@@ -441,6 +464,13 @@ export function unterschriftEintrag(u) {
     // Aucune organisation déduite (§4 : « aucune organisation déduite ») :
     // sans donnée déclarée, `angaben` reste `null` et la case reste papier.
     angaben: kundenAngaben(u.angaben),
+    // 01.10.2026 · L5, §3.5 — LE CHEMIN DU GESTE. « kundenmodus » quand le
+    // client a signé dans le mode protégé, où la porte a jugé le document, la
+    // zone, l'hôte ET exigé l'identifiant d'événement. `null` sinon : la
+    // signature d'un compte de la maison, ou celle du client prise par
+    // l'exception d'avant le mode (§3.5 : « une exception explicite »). Le
+    // dossier sait ainsi lequel des deux chemins il porte, sans le déduire.
+    modus: txt(u.modus) === UNTERSCHRIFT_MODUS_KUNDE ? UNTERSCHRIFT_MODUS_KUNDE : null,
   };
   return e.zone && e.name && e.zeit && e.bild ? e : null;
 }

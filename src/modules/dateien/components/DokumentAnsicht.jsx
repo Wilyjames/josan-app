@@ -92,6 +92,8 @@ import { korrekturPruefen } from "../../../lib/dokument/korrektur.js";
 import { istLnwVorlage } from "../../../lib/lnwVordruck.js";
 import LnwBearbeiten from "../../ln/components/LnwBearbeiten.jsx";
 import SignaturPad from "../../../components/SignaturPad.jsx";
+// L5 · 01.10.2026 — le libellé du geste du mode client, écrit une fois.
+import { KUNDENMODUS_GESTE } from "../../../lib/dokument/kundenmodus.js";
 
 /** La pastille d'état. UN STATUT SE LIT DANS SA PASTILLE, jamais dans la
  *  couleur d'un bouton (charte 4B point 6, faux vert du pictogramme mesuré). */
@@ -204,6 +206,13 @@ export default function DokumentAnsicht({
   // ============================================================
   onFreigeben, onKorrekturAnfordern,
   sammelKandidaten = null, einsaetze = null, profile = null,
+  // 01.10.2026 · L5, §3.5 — LE MODE CLIENT. `onKundenModus(zone)` → `{ refus }`
+  // | autre. Quand l'hôte le câble (MaDokument, chez le Sakra), la zone du
+  // client ne s'ouvre PLUS dans cet écran : son bouton « Bauüberwacher
+  // unterschreiben lassen » rend le téléphone au mode protégé, où le client ne
+  // voit que le document et sa zone. Sans ce fil (la Disposition), l'exception
+  // d'avant reste : le pad s'ouvre ici, sous le nom tapé.
+  onKundenModus,
   onSchliessen, toast,
 }) {
   const [laeuft, setLaeuft] = useState(false);
@@ -1115,7 +1124,10 @@ export default function DokumentAnsicht({
               const pruef = !z.unterschrift && !z.papier && typeof unterschriftPruefen === "function"
                 ? unterschriftPruefen(z, { kundenName: "" }) : null;
               const nein = pruef && pruef.code === "kunde_ohne_name" ? null : pruef;
-              const kann = !z.unterschrift && !z.papier && !nein && typeof onUnterschreiben === "function";
+              // L5 — la zone du client part au mode protégé quand l'hôte l'a câblé.
+              const modus = kunde && typeof onKundenModus === "function";
+              const kann = !z.unterschrift && !z.papier && !nein && !modus && typeof onUnterschreiben === "function";
+              const kannModus = !z.unterschrift && !z.papier && !nein && modus;
               const hier = zeichnen && zeichnen.zone === z.id;
               return (
                 <li key={z.id} className="dka-zone" data-anker="dokument.unterschrift-zone" data-zone={z.id}>
@@ -1133,6 +1145,11 @@ export default function DokumentAnsicht({
                     <span className="dka-e-grund">
                       {tt(nein.text)}{Array.isArray(nein.personen) && nein.personen.length ? ` (${nein.personen.join(", ")})` : ""}
                     </span>}
+                  {kannModus &&
+                    <button className="btn-ghost" disabled={laeuft} data-anker="dokument.kundenmodus-oeffnen"
+                      title={tt("Das Gerät an den Bauüberwacher geben: er sieht nur dieses Dokument und seine Zone.")}
+                      onClick={() => mitLauf(async () => { melde(await onKundenModus(z)); })}>
+                      ✍ {tt(KUNDENMODUS_GESTE)}</button>}
                   {kann && !hier &&
                     <button className="btn-ghost" disabled={laeuft} data-anker="dokument.unterschrift-oeffnen"
                       onClick={() => { setRefusText(""); setZeichnen({ zone: z.id, bild: null, kundenName: "" }); }}>
