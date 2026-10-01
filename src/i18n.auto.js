@@ -1,6 +1,20 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 01.10.2026 · G3 — la matrice des responsabilités.
+    "Planung": "Planification",
+    "Nichtkonformität": "Non-conformité",
+    "Managementbewertung": "Revue de direction",
+    "Entscheidet": "Décide",
+    "Führt aus": "Exécute",
+    "Kontrolliert": "Contrôle",
+    "Wird informiert": "Est informé",
+    "Diesen Prozess kennt die Matrix nicht.": "La matrice ne connaît pas ce processus.",
+    "Diese Rolle kennt die Matrix nicht.": "La matrice ne connaît pas ce rôle.",
+    "Ohne Person: eine Zuständigkeit ohne Namen hält niemanden.": "Sans personne : une responsabilité sans nom ne tient personne.",
+    "Ohne Grund: warum wird diese Zuständigkeit geändert?": "Sans motif : pourquoi cette responsabilité change-t-elle ?",
+    "Nicht bewertet: das Profil dieser Person wurde nicht gelesen.": "Non évalué : le profil de cette personne n'a pas été lu.",
+    "Nicht bewertet: der Verlauf wurde nicht gelesen.": "Non évalué : l'historique n'a pas été lu.",
     // 01.10.2026 · G2 — la règle du temps de travail. Aucun de ces textes ne
     // porte de chiffre (tt() ne coupe pas sur un nombre) et aucun ne cite un
     // paragraphe tant que le conseil juridique ne l'a pas relu.
@@ -9748,6 +9762,20 @@ export default {
     "Dass Dateien mit Prüfsummenstand „nachgerechnet“ dem Stand bei Ablage entsprechen.": "Que les fichiers au statut d'empreinte « nachgerechnet » correspondent à leur état au dépôt.",
   },
   "en": {
+    // 01.10.2026 · G3 — la matrice des responsabilités.
+    "Planung": "Planning",
+    "Nichtkonformität": "Non-conformity",
+    "Managementbewertung": "Management review",
+    "Entscheidet": "Decides",
+    "Führt aus": "Carries out",
+    "Kontrolliert": "Checks",
+    "Wird informiert": "Is informed",
+    "Diesen Prozess kennt die Matrix nicht.": "The matrix does not know this process.",
+    "Diese Rolle kennt die Matrix nicht.": "The matrix does not know this role.",
+    "Ohne Person: eine Zuständigkeit ohne Namen hält niemanden.": "Without a person: a responsibility without a name holds no one.",
+    "Ohne Grund: warum wird diese Zuständigkeit geändert?": "Without a reason: why is this responsibility being changed?",
+    "Nicht bewertet: das Profil dieser Person wurde nicht gelesen.": "Not assessed: this person's profile was not read.",
+    "Nicht bewertet: der Verlauf wurde nicht gelesen.": "Not assessed: the history was not read.",
     // 01.10.2026 · G2 — la règle du temps de travail. Aucun de ces textes ne
     // porte de chiffre (tt() ne coupe pas sur un nombre) et aucun ne cite un
     // paragraphe tant que le conseil juridique ne l'a pas relu.
@@ -19474,6 +19502,20 @@ export default {
     "Dass Dateien mit Prüfsummenstand „nachgerechnet“ dem Stand bei Ablage entsprechen.": "That files with checksum status “nachgerechnet” match their state at filing.",
   },
   "tr": {
+    // 01.10.2026 · G3 — la matrice des responsabilités.
+    "Planung": "Planlama",
+    "Nichtkonformität": "Uygunsuzluk",
+    "Managementbewertung": "Yönetimin gözden geçirmesi",
+    "Entscheidet": "Karar verir",
+    "Führt aus": "Yürütür",
+    "Kontrolliert": "Denetler",
+    "Wird informiert": "Bilgilendirilir",
+    "Diesen Prozess kennt die Matrix nicht.": "Matris bu süreci tanımıyor.",
+    "Diese Rolle kennt die Matrix nicht.": "Matris bu rolü tanımıyor.",
+    "Ohne Person: eine Zuständigkeit ohne Namen hält niemanden.": "Kişi olmadan: adı olmayan bir sorumluluk kimseyi bağlamaz.",
+    "Ohne Grund: warum wird diese Zuständigkeit geändert?": "Gerekçe olmadan: bu sorumluluk neden değiştiriliyor?",
+    "Nicht bewertet: das Profil dieser Person wurde nicht gelesen.": "Değerlendirilmedi: bu kişinin profili okunmadı.",
+    "Nicht bewertet: der Verlauf wurde nicht gelesen.": "Değerlendirilmedi: geçmiş okunmadı.",
     // 01.10.2026 · G2 — la règle du temps de travail. Aucun de ces textes ne
     // porte de chiffre (tt() ne coupe pas sur un nombre) et aucun ne cite un
     // paragraphe tant que le conseil juridique ne l'a pas relu.
@@ -29200,6 +29242,20 @@ export default {
     "Dass Dateien mit Prüfsummenstand „nachgerechnet“ dem Stand bei Ablage entsprechen.": "Sağlama toplamı durumu „nachgerechnet“ olan dosyaların dosyalama anındaki durumla aynı olduğu.",
   },
   "pl": {
+    // 01.10.2026 · G3 — la matrice des responsabilités.
+    "Planung": "Planowanie",
+    "Nichtkonformität": "Niezgodność",
+    "Managementbewertung": "Przegląd zarządzania",
+    "Entscheidet": "Decyduje",
+    "Führt aus": "Wykonuje",
+    "Kontrolliert": "Kontroluje",
+    "Wird informiert": "Jest informowany",
+    "Diesen Prozess kennt die Matrix nicht.": "Macierz nie zna tego procesu.",
+    "Diese Rolle kennt die Matrix nicht.": "Macierz nie zna tej roli.",
+    "Ohne Person: eine Zuständigkeit ohne Namen hält niemanden.": "Bez osoby: odpowiedzialność bez nazwiska nikogo nie wiąże.",
+    "Ohne Grund: warum wird diese Zuständigkeit geändert?": "Bez powodu: dlaczego ta odpowiedzialność się zmienia?",
+    "Nicht bewertet: das Profil dieser Person wurde nicht gelesen.": "Nieocenione: profil tej osoby nie został odczytany.",
+    "Nicht bewertet: der Verlauf wurde nicht gelesen.": "Nieocenione: historia nie została odczytana.",
     // 01.10.2026 · G2 — la règle du temps de travail. Aucun de ces textes ne
     // porte de chiffre (tt() ne coupe pas sur un nombre) et aucun ne cite un
     // paragraphe tant que le conseil juridique ne l'a pas relu.
@@ -38933,6 +38989,20 @@ export default {
     "Dass Dateien mit Prüfsummenstand „nachgerechnet“ dem Stand bei Ablage entsprechen.": "Że pliki o stanie sumy kontrolnej „nachgerechnet” odpowiadają stanowi w chwili złożenia.",
   },
   "ro": {
+    // 01.10.2026 · G3 — la matrice des responsabilités.
+    "Planung": "Planificare",
+    "Nichtkonformität": "Neconformitate",
+    "Managementbewertung": "Analiza efectuată de management",
+    "Entscheidet": "Decide",
+    "Führt aus": "Execută",
+    "Kontrolliert": "Controlează",
+    "Wird informiert": "Este informat",
+    "Diesen Prozess kennt die Matrix nicht.": "Matricea nu cunoaște acest proces.",
+    "Diese Rolle kennt die Matrix nicht.": "Matricea nu cunoaște acest rol.",
+    "Ohne Person: eine Zuständigkeit ohne Namen hält niemanden.": "Fără o persoană: o responsabilitate fără nume nu obligă pe nimeni.",
+    "Ohne Grund: warum wird diese Zuständigkeit geändert?": "Fără motiv: de ce se schimbă această responsabilitate?",
+    "Nicht bewertet: das Profil dieser Person wurde nicht gelesen.": "Neevaluat: profilul acestei persoane nu a fost citit.",
+    "Nicht bewertet: der Verlauf wurde nicht gelesen.": "Neevaluat: istoricul nu a fost citit.",
     // 01.10.2026 · G2 — la règle du temps de travail. Aucun de ces textes ne
     // porte de chiffre (tt() ne coupe pas sur un nombre) et aucun ne cite un
     // paragraphe tant que le conseil juridique ne l'a pas relu.
