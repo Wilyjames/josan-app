@@ -271,6 +271,17 @@ const MESURE_ENTSCHEIDUNG = `(() => {
   const lohnt = tankBloecke.filter((t) => /lohnt sich bis|vaut la peine|worth|rentable/i.test(t)).length;
   // 271 ④ — la memoire des bons logements.
   const bekannteBloecke = document.querySelectorAll('[data-anker="unterkunft-entscheidung.fall.bekannt"]').length;
+  // 01.10.2026 — LES DEUX REPERES NEUFS DU PALIER DU JOUR : d ou part la
+  // route quand l homme dort ailleurs, et le sejour qui court sur plusieurs
+  // chantiers proches. Leur absence n est pas un defaut (elle depend du sol :
+  // il faut un lit rattache ailleurs, ou deux chantiers voisins avec leurs
+  // adresses) ; elle se RELEVE, et ce qui s affiche se mesure.
+  const startUnterkunft = [...document.querySelectorAll('[data-anker="unterkunft-entscheidung.fall.start-unterkunft"]')]
+    .map((e) => ({ texte: (e.textContent || "").replace(/\\s+/g, " ").trim().slice(0, 160),
+      boite: boite(e), coupe: e.scrollWidth > e.clientWidth + 1 }));
+  const verbund = [...document.querySelectorAll('[data-anker="unterkunft-entscheidung.fall.verbund"]')]
+    .map((e) => ({ texte: (e.textContent || "").replace(/\\s+/g, " ").trim().slice(0, 200),
+      boite: boite(e), coupe: e.scrollWidth > e.clientWidth + 1 }));
   // 269 — les ancres de recherche externe SANS SOULIGNEMENT, et aucune
   // personne dans un lien (ni nom, ni adresse privee).
   const ancres = [...document.querySelectorAll(".uke-fall a[href]")]
@@ -290,6 +301,7 @@ const MESURE_ENTSCHEIDUNG = `(() => {
     tank_vorschlag: paramZeilen.filter((z) => TANK_FELDER.includes(z.feld) && /Vorschlag/i.test(z.marke || "")),
     autres_vorschlag: paramZeilen.filter((z) => !TANK_FELDER.includes(z.feld) && /Vorschlag/i.test(z.marke || "")).map((z) => z.feld),
     dtLus, fahrLast, tankBloecke: tankBloecke.slice(0, 4), lohnt, bekannteBloecke,
+    startUnterkunft, verbund,
     ancres, keinDeckel, dossiers, filtres,
     page_scrollWidth: doc.scrollWidth, page_clientWidth: doc.clientWidth,
     corps: txt.slice(0, 300) };
@@ -318,7 +330,16 @@ const MESURE_FREIGABE = `(() => {
     .map((e) => (e.textContent || "").replace(/\\s+/g, " ").trim().slice(0, 200));
   const geprueft = [...document.querySelectorAll('[data-anker="kraftstoff.anfrage.unterkunft-pruefung.geprueft"]')]
     .map((e) => (e.textContent || "").replace(/\\s+/g, " ").trim().slice(0, 160));
-  return { reperes, chip, wahl, senden, mission, geprueft,
+  // 01.10.2026, APRES LA BASCULE — LE REPROCHE FAUX, ET SA DISPARITION.
+  // Sur l ancien paquet, un lit rattache a une AUTRE Baustelle comptait comme
+  // un lit ici : la carte ecrivait « Unterkunft vorhanden (X), trotzdem Tank
+  // fur n Tage » a un homme qui n en a pas. Deux faits se relevent donc a
+  // part, et ils ne se confondent pas : le nombre de « trotzdem Tank » encore
+  // ecrits, et le nombre de lits d ailleurs desormais NOMMES comme tels.
+  const trotzdem = (txt.match(/trotzdem Tank/g) || []).length;
+  const andereBaustelle = [...document.querySelectorAll('[data-anker="kraftstoff.anfrage.unterkunft-pruefung.andere-baustelle"]')]
+    .map((e) => ({ texte: (e.textContent || "").replace(/\\s+/g, " ").trim().slice(0, 240), boite: boite(e) }));
+  return { reperes, chip, wahl, senden, mission, geprueft, trotzdem, andereBaustelle,
     nicht_nur_die_chefin: /Nicht nur die Chefin|Pas seulement la|Not only the/i.test(txt),
     cartes: document.querySelectorAll(".kf-item, .kf-karte").length,
     corps: txt.slice(0, 300) };
@@ -447,6 +468,19 @@ export const probe = {
         // aucun : l absence se RELEVE, elle ne se juge pas comme un defaut —
         // et elle ne se compte pas comme un vert non plus.
         o.mesure("w269_271_matiere", { bilanz_bloc: e.bilanzBloc, bekannte_bloecke: e.bekannteBloecke });
+
+        // LES DEUX REPERES DU PALIER DU 01.10. Leur absence depend du sol (il
+        // faut un lit rattache ailleurs, ou deux chantiers voisins AVEC leurs
+        // adresses) : elle se releve. Ce qui s affiche, en revanche, se mesure
+        // comme tout le reste — dans la fenetre, sans coupure.
+        o.mesure("w269_palier_01_10", { start_unterkunft: e.startUnterkunft, verbund: e.verbund });
+        for (const [nom, liste] of [["le depart depuis le logement", e.startUnterkunft],
+          ["le sejour sur plusieurs chantiers", e.verbund]]) {
+          if (!liste.length) continue;
+          o.ok(liste.every((x) => x.boite.w >= 8 && x.boite.h >= 8 && !x.coupe),
+            `01.10 — ${nom} est rendu dans sa boite, sans coupure`
+            + ` (${liste.length} lu(s) : ${JSON.stringify(liste.map((x) => [x.texte.slice(0, 70), x.boite]))})`);
+        }
         if (e.bilanzBloc.length > 0) {
           o.ok(/Schwellen|seuils|thresholds|progi|eşik/i.test(e.bilanzBloc[0].texte),
             `271 ⑤ — le bilan porte sa phrase de prudence : les seuils ne changent pas d eux-memes`
@@ -505,6 +539,36 @@ export const probe = {
             + ` 269 ③ (la porte qui attend la reponse) n a pas d objet a l ecran. Ce n est pas un vert. (${porte.grund})`);
         }
         o.mesure("w269_freigabe_mission", f.mission);
+
+        // ---------------------------------------------------------------
+        //  LE REPROCHE FAUX : A-T-IL EXISTE EN LIGNE, ET A-T-IL DISPARU ?
+        //
+        //  Les deux faits se relevent a part. Un « trotzdem Tank » qui RESTE
+        //  n est pas forcement un defaut : il est JUSTE quand l homme a bien
+        //  un lit POUR CETTE Baustelle et roule quand meme. Ce qui serait le
+        //  defaut, c est un « trotzdem Tank » sur la MEME carte qu un lit
+        //  d ailleurs : les deux ne peuvent pas etre vrais ensemble, puisque
+        //  `bettFuerBaustelle` range un lit soit ici, soit ailleurs.
+        //  La sonde ne conclut donc pas sur un compte : elle verifie qu aucune
+        //  carte ne porte les DEUX phrases.
+        // ---------------------------------------------------------------
+        o.mesure("w269_reproche", { trotzdem: f.trotzdem,
+          andere_baustelle: f.andereBaustelle, servi: build.chunks });
+        const melange = await page.evaluate(() => [...document.querySelectorAll(".kf-item, .kf-karte")]
+          .map((c) => ({
+            trotzdem: /trotzdem Tank/.test(c.textContent || ""),
+            andere: !!c.querySelector('[data-anker="kraftstoff.anfrage.unterkunft-pruefung.andere-baustelle"]'),
+          }))
+          .filter((x) => x.trotzdem && x.andere).length);
+        o.ok(melange === 0,
+          "le lit d ailleurs et le reproche « trotzdem Tank » ne se trouvent JAMAIS sur la meme carte :"
+          + " un lit est rangé soit ici, soit ailleurs, jamais les deux"
+          + ` (cartes fautives : ${melange} ; « trotzdem Tank » lus : ${f.trotzdem} ;`
+          + ` lits d ailleurs nommes : ${f.andereBaustelle.length})`);
+        if (f.andereBaustelle.length > 0)
+          o.ok(f.andereBaustelle.every((a) => /kein Vorwurf|pas un reproche|not a reproach/i.test(a.texte)),
+            "269 — le lit d un autre chantier porte sa phrase de prudence : ce n est pas un reproche"
+            + ` (lu : ${JSON.stringify(f.andereBaustelle.map((a) => a.texte))})`);
       } else {
         o.mesure("w269_freigabe_sans_signal", { cartes: f.cartes, chip: f.chip, corps: f.corps });
         o.ok(false, "SANS MESURE — aucune demande du Leitstand ne porte de signal Unterkunft sur ce sol de staging :"
