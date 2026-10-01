@@ -6469,3 +6469,24 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    agents à distance quand cette voie est ouverte, et localement un par
    créneau de mémoire quand elle ne l'est pas ; dans les deux cas rien ne
    pousse, et la fenêtre 1 seule fusionne.]
+
+« mm les vingt deux des trente sept décisions déléguées, et deux branches de correctif prêtes depuis le 29 et le 30.09, jamais jugées. doivent etre faite n parrallele..u peux partager le boulot aux autre fenetres ..ils peuvent utiliser des agent sonnet 5.5 ou opus.. tout ce qui n a pas encore ete toucher doit etre fait...en parrallele » (01.10.2026, vers 14h15, Wilfrid, CEO, en lisant le §5 de l'inventaire des Anforderungen)
+
+[→ (298) TOUT CE QUI N'A PAS ÉTÉ TOUCHÉ SE FAIT, EN PARALLÈLE, ET LE TRAVAIL
+   SE PARTAGE ENTRE LES FENÊTRES, QUI PEUVENT LANCER DES AGENTS. Les vingt-deux
+   décisions déléguées encore à poser (clause 289) et les deux branches de
+   correctif jamais jugées (`hotfix-229-nachweis`, `hotfix-249-abgerechnet`)
+   entrent dans le même mouvement que les neuf missions de la clause 296. Le
+   partage, écrit pour qu'il soit lisible : la fenêtre 2 pose les décisions de
+   l'Unterkunft et du Tankgeld (35, 36, 37, 47, 50, 51) ; la fenêtre 4 pose
+   celles du Leistungsnachweis digital (21, 22, 23, 26, 28, 29, 31, 32) hors
+   App.jsx ; la fenêtre 3 tient K2, K3, la moitié d'écran de la 27 et la 44 ;
+   la fenêtre 5 reste sur QM1 ; la fenêtre 6 finit sa bascule ; et des agents
+   DISTANTS, lancés par la fenêtre 1, prennent S8, L5, L3b (avec la moitié
+   d'écran de la 30), L6, B1, B3, les décisions de la paie (40, 41, 42, 43,
+   46) avec le jugement de `hotfix-249`, celles du matériel (38, 39), celles
+   de la Vorschau (54, 55), et le jugement de `hotfix-229`. Les règles de ces
+   agents sont dans `docs/AUTOPILOT/REPRISE-2026-10-01/AGENT-REGELN-DISTANT.md` ;
+   chacun pousse SA branche `agent/<nom>` et rien d'autre, et la fenêtre 1
+   seule fusionne. Les décisions 24, 25, 33, 34, 45, 53 ne demandent aucun
+   code et sont tenues telles quelles.]
