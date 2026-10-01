@@ -903,6 +903,7 @@ export default function DokumentAnsicht({
                   <span>{tt("Zuständige Person")}</span>
                   <select className="inp" value={sammel} disabled={laeuft}
                     aria-label={tt("Zuständige Person")}
+                    data-anker="dokument.sammelverantwortlicher-waehlen"
                     onChange={(e) => setSammel(e.target.value)}>
                     <option value="">{tt("Noch nicht gewählt")}</option>
                     {sammelKandidaten.map((k) => (

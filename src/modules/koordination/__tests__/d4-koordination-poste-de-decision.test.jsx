@@ -375,7 +375,12 @@ describe("② chaque entrée rendue porte les sept choses que le concept exige",
       // une liste vide EST une réponse.
       "lnScanOhneZuordnung", "lnFreigabeOhneEmpfaenger", "lnUnterschriftFehlt",
       "lnRuecklaufZuPruefen", "lnZuordnungAbweichung", "lnLeistungOhneNachweis",
-      "pflichtVorEinsatz"]) tout[q] = [];
+      "pflichtVorEinsatz",
+      // 01.10.2026 · concept LN digital §3.2 et §3.5 (agent L4) : la demande de
+      // correction du terrain et du client. Même raison que les sept d'au-dessus,
+      // et même garde — ce cas a rougi tout seul quand la règle est arrivée, et
+      // c'est exactement ce qu'on lui demande de faire.
+      "lnKorrekturAngefordert"]) tout[q] = [];
     for (const q of ["bestaetigungOffen", "kraftstoffOffen", "belegeFehlen",
       "maNichtPlanbar", "todosUeberfaellig",
       // 30.09.2026 · E4 (update 16, Wortlaut 222) : le décompte du Lohn-Manager
