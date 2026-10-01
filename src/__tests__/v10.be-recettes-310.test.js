@@ -530,3 +530,22 @@ describe("point 10 · mitarbeiter-erstlogin sous master par le mode demo local (
     expect(demo).not.toMatch(/page\.reload\(/);
   });
 });
+
+describe("point 11 · BE-SEMOIRE.json : la paire kraftstoff-tankbeleg-pruefen vers lnb-tankbeleg, inscrite et hors service", () => {
+  const TABLE = JSON.parse(lies("docs", "AUTOPILOT", "VT2609", "BE-SEMOIRE.json"));
+  const REPO = lies("src", "modules", "kraftstoff", "repository.js");
+  const e = TABLE.semoire.find((x) => x.semoir === "kraftstoff:kraftstoff-tankbeleg-pruefen");
+
+  it("la paire existe, nomme lnb-tankbeleg, et n agit pas (« à confirmer », aktiv false), avec son motif", () => {
+    expect(e).toBeTruthy();
+    expect(e.verbraucher).toEqual(["lnb:lnb-tankbeleg"]);
+    expect(e.statut).toBe("à confirmer");
+    expect(e.aktiv).toBe(false);
+    expect(e.achtung.length).toBeGreaterThan(20);
+  });
+
+  it("le motif tient au code : sans schichtId, belegAutoZuordnen ne propose rien (les semences sont des Besonderheiten)", () => {
+    expect(REPO).toMatch(/if \(teile\.length < 2\) return null;\s*\/\/ Besondere Fahrt : aucun chantier/);
+    expect(LOT("_ks-beleg.mjs")).toMatch(/exige `a\.schichtId` : les semences sont des Besonderheiten a zero/);
+  });
+});
