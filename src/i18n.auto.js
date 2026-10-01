@@ -2,6 +2,19 @@
 export default {
   "fr": {
     // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "Adresse der Baustelle unbekannt": "Adresse du chantier inconnue",
+    "Nicht mehr im Plan: der Einsatz ist weg, verschoben oder braucht kein Bett mehr.": "Plus dans le plan : l'Einsatz a disparu, a été déplacé ou n'a plus besoin de lit.",
+    "Wohnort unbekannt": "Domicile inconnu",
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "Ohne diese Funktion": "Sans cette fonction",
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "{name}: noch keiner Funktion zugeordnet.": "{name} : pas encore classé dans une fonction.",
+    "{name}: noch nicht eingeordnet; laut Plan oder Nachweis {funktionen}.": "{name} : pas encore classé ; d'après le plan ou un Nachweis, {funktionen}.",
+    "Am {datum} ist niemand mit der Funktion {funktion} frei; {zahl} Personen sind frei, aber ohne diese Funktion.": "Le {datum}, personne ayant la fonction {funktion} n'est libre ; {zahl} personnes sont libres, mais sans cette fonction.",
+    "Die Nachweise wurden nicht gelesen; abgelaufene Nachweise sind nicht erkannt.": "Les Nachweise n'ont pas été lus ; les Nachweise expirés ne sont pas reconnus.",
+    "Die Funktionszuordnung der Verwaltung wurde nicht gelesen; gezeigt wird, was Akte, Plan und Nachweise sagen.": "Le classement des fonctions par la Verwaltung n'a pas été lu ; s'affiche ce que disent la fiche, le plan et les Nachweise.",
+    "laut Plan oder Nachweis": "d'après le plan ou un Nachweis",
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
     "Keine Berechtigung für diesen Schritt.": "Pas d'autorisation pour cette étape.",
     // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
     "Zuerst die günstigsten Stundensätze": "D'abord les taux horaires les plus bas",
@@ -10932,6 +10945,19 @@ export default {
   },
   "en": {
     // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "Adresse der Baustelle unbekannt": "Site address unknown",
+    "Nicht mehr im Plan: der Einsatz ist weg, verschoben oder braucht kein Bett mehr.": "No longer in the plan: the assignment is gone, moved or no longer needs a bed.",
+    "Wohnort unbekannt": "Place of residence unknown",
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "Ohne diese Funktion": "Without this function",
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "{name}: noch keiner Funktion zugeordnet.": "{name}: not yet assigned to a function.",
+    "{name}: noch nicht eingeordnet; laut Plan oder Nachweis {funktionen}.": "{name}: not yet classified; according to the plan or a certificate, {funktionen}.",
+    "Am {datum} ist niemand mit der Funktion {funktion} frei; {zahl} Personen sind frei, aber ohne diese Funktion.": "On {datum}, nobody with the function {funktion} is free; {zahl} people are free, but without this function.",
+    "Die Nachweise wurden nicht gelesen; abgelaufene Nachweise sind nicht erkannt.": "The certificates were not read; expired certificates are not detected.",
+    "Die Funktionszuordnung der Verwaltung wurde nicht gelesen; gezeigt wird, was Akte, Plan und Nachweise sagen.": "The function assignment of the Verwaltung was not read; shown is what the file, the plan and the certificates say.",
+    "laut Plan oder Nachweis": "according to the plan or a certificate",
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
     "Keine Berechtigung für diesen Schritt.": "No permission for this step.",
     // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
     "Zuerst die günstigsten Stundensätze": "Lowest hourly rates first",
@@ -21840,6 +21866,19 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "Adresse der Baustelle unbekannt": "Şantiye adresi bilinmiyor",
+    "Nicht mehr im Plan: der Einsatz ist weg, verschoben oder braucht kein Bett mehr.": "Artık planda değil: görev kalktı, ertelendi veya artık yatak gerekmiyor.",
+    "Wohnort unbekannt": "İkamet yeri bilinmiyor",
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "Ohne diese Funktion": "Bu göreve sahip olmayanlar",
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "{name}: noch keiner Funktion zugeordnet.": "{name}: henüz bir göreve atanmadı.",
+    "{name}: noch nicht eingeordnet; laut Plan oder Nachweis {funktionen}.": "{name}: henüz sınıflandırılmadı; plana veya belgeye göre {funktionen}.",
+    "Am {datum} ist niemand mit der Funktion {funktion} frei; {zahl} Personen sind frei, aber ohne diese Funktion.": "{datum} günü {funktion} görevine sahip kimse boş değil; {zahl} kişi boş, ancak bu göreve sahip değil.",
+    "Die Nachweise wurden nicht gelesen; abgelaufene Nachweise sind nicht erkannt.": "Belgeler okunmadı; süresi dolmuş belgeler tespit edilmedi.",
+    "Die Funktionszuordnung der Verwaltung wurde nicht gelesen; gezeigt wird, was Akte, Plan und Nachweise sagen.": "Verwaltung'un görev ataması okunmadı; dosya, plan ve belgelerin söylediği gösteriliyor.",
+    "laut Plan oder Nachweis": "plana veya belgeye göre",
     // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
     "Keine Berechtigung für diesen Schritt.": "Bu adım için yetki yok.",
     // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
@@ -32750,6 +32789,19 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "Adresse der Baustelle unbekannt": "Adres budowy nieznany",
+    "Nicht mehr im Plan: der Einsatz ist weg, verschoben oder braucht kein Bett mehr.": "Już nie w planie: zlecenie zniknęło, zostało przesunięte lub nie wymaga już łóżka.",
+    "Wohnort unbekannt": "Miejsce zamieszkania nieznane",
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "Ohne diese Funktion": "Bez tej funkcji",
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "{name}: noch keiner Funktion zugeordnet.": "{name}: jeszcze nieprzypisany do funkcji.",
+    "{name}: noch nicht eingeordnet; laut Plan oder Nachweis {funktionen}.": "{name}: jeszcze niesklasyfikowany; według planu lub uprawnienia {funktionen}.",
+    "Am {datum} ist niemand mit der Funktion {funktion} frei; {zahl} Personen sind frei, aber ohne diese Funktion.": "W dniu {datum} nikt z funkcją {funktion} nie jest wolny; {zahl} osób jest wolnych, ale bez tej funkcji.",
+    "Die Nachweise wurden nicht gelesen; abgelaufene Nachweise sind nicht erkannt.": "Uprawnienia nie zostały odczytane; wygasłe uprawnienia nie są rozpoznane.",
+    "Die Funktionszuordnung der Verwaltung wurde nicht gelesen; gezeigt wird, was Akte, Plan und Nachweise sagen.": "Przypisanie funkcji przez Verwaltung nie zostało odczytane; pokazano to, co mówią akta, plan i uprawnienia.",
+    "laut Plan oder Nachweis": "według planu lub uprawnienia",
     // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
     "Keine Berechtigung für diesen Schritt.": "Brak uprawnień do tego kroku.",
     // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
@@ -43666,6 +43718,19 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "Adresse der Baustelle unbekannt": "Adresa șantierului necunoscută",
+    "Nicht mehr im Plan: der Einsatz ist weg, verschoben oder braucht kein Bett mehr.": "Nu mai este în plan: misiunea a dispărut, a fost mutată sau nu mai are nevoie de pat.",
+    "Wohnort unbekannt": "Domiciliu necunoscut",
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "Ohne diese Funktion": "Fără această funcție",
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "{name}: noch keiner Funktion zugeordnet.": "{name}: încă neîncadrat într-o funcție.",
+    "{name}: noch nicht eingeordnet; laut Plan oder Nachweis {funktionen}.": "{name}: încă neîncadrat; conform planului sau unui atestat, {funktionen}.",
+    "Am {datum} ist niemand mit der Funktion {funktion} frei; {zahl} Personen sind frei, aber ohne diese Funktion.": "În {datum} nimeni cu funcția {funktion} nu este liber; {zahl} persoane sunt libere, dar fără această funcție.",
+    "Die Nachweise wurden nicht gelesen; abgelaufene Nachweise sind nicht erkannt.": "Atestatele nu au fost citite; atestatele expirate nu sunt recunoscute.",
+    "Die Funktionszuordnung der Verwaltung wurde nicht gelesen; gezeigt wird, was Akte, Plan und Nachweise sagen.": "Încadrarea pe funcții de către Verwaltung nu a fost citită; se arată ce spun fișa, planul și atestatele.",
+    "laut Plan oder Nachweis": "conform planului sau unui atestat",
     // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
     "Keine Berechtigung für diesen Schritt.": "Nicio permisiune pentru acest pas.",
     // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.

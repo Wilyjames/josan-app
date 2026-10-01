@@ -6,6 +6,21 @@ export default defineConfig({
   plugins: [react()],
 
   // ----------------------------------------------------------------
+  //  01.10.2026 · Wortlaut 329 — LE SERVEUR LOCAL NE RÉPONDAIT PLUS.
+  //  Mesuré : une minute par fichier servi, la racine sans réponse en 30 s.
+  //  Cause : `.claude/worktrees` porte cent dix arbres d'agents, chacun une
+  //  copie entière de `src`. Sans réglage, Vite les SURVEILLE tous et les
+  //  PARCOURT tous pour chercher ses points d'entrée. La suite de bancs les
+  //  écartait déjà (`test.exclude` ci-dessous) ; le serveur, non.
+  //  Le serveur ne regarde donc que l'arbre qu'il sert, et l'optimiseur
+  //  part du seul `index.html` de la racine.
+  // ----------------------------------------------------------------
+  server: {
+    watch: { ignored: ['**/.claude/**', '**/_staging-prod-mirror-*/**', '**/.codex_*/**', '**/dist/**', '**/docs/**'] },
+  },
+  optimizeDeps: { entries: ['index.html'] },
+
+  // ----------------------------------------------------------------
   //  DEFAUT n°271 — le banc rougissait sous contention, sur un fichier
   //  different a chaque course.
   //

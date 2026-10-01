@@ -94,12 +94,35 @@ describe("S10 · chaîne — qui PEUT travailler, au-delà du plan (Wortlaut 327
       ["Adel Muster", "will"], ["Stefan Beispiel", "offen"], ["Ion Muster", "offen"], ["Malik Beispiel", "offen"],
     ]);
   });
-  it("chacun porte ses fonctions d'après ses Nachweise du jour ; un Nachweis échu se dit échu", () => {
+  it("les fonctions viennent de la maison : confirmées par la fiche, sinon PRÉSUMÉES d'après le titre ou le plan", () => {
     const k = kann(WILFRID).antwort.kann;
     const von = (n) => k.personen.find((x) => x.name === n);
-    expect(von("Adel Muster").funktionen).toContain("SA");
-    expect(von("Ion Muster").funktionen).not.toContain("SA");
-    expect(von("Ion Muster").abgelaufen).toContain("SA");
+    // Aucune fiche du monde de banc ne porte de fonction : rien n'est confirmé,
+    // et le titre valable d'Adel fait de la SA une présomption, dite comme telle.
+    expect(von("Adel Muster").funktionen).toEqual([]);
+    expect(von("Adel Muster").vermutet.map((v) => v.code)).toContain("150 SA");
+    // Un titre ÉCHU n'est pas une présomption : il se nomme échu.
+    expect(von("Ion Muster").vermutet.map((v) => v.code)).not.toContain("150 SA");
+    expect(von("Ion Muster").abgelaufen).toContain("150 SA");
+  });
+  it("une fonction CONFIRMÉE par la fiche s'affiche sans titre : un Sicherungsposten n'est pas « sans Nachweis »", () => {
+    // Vu à l'écran le 01.10 : un homme planifié chaque jour en 100 SI sortait
+    // « kein Nachweis », parce que la SI n'exige aucun titre.
+    const w = schirm();
+    w.data.stammdaten.mitarbeiter.find((m) => m.name === "Stefan Beispiel").funktionen = ["100 SI"];
+    const e = kann("Wer kann am 02.10.2026 die SI machen?", w);
+    const stefan = e.antwort.kann.personen.find((x) => x.name === "Stefan Beispiel");
+    expect(stefan.funktionen).toEqual(["100 SI"]);
+    expect(stefan.passt).toBe("ja");
+    const g = gliedern(formulieren(e, "de"));
+    expect(g.bloecke.find((b) => b.id === "offen").karten.find((c) => c.name === "Stefan Beispiel").pastille).toBe("100 SI");
+  });
+  it("personne pour la fonction demandée n'est PAS « personne de libre » : la tête dit les deux nombres", () => {
+    // Vu à l'écran le 01.10 : « niemand frei » alors que cinq personnes l'étaient.
+    const e = kann("Wer kann am 02.10.2026 die BE machen?");
+    const g = gliedern(formulieren(e, "de"));
+    expect(g.kopf.text).toBe("Am Freitag, 2. Oktober ist niemand mit der Funktion 250 BE frei; 4 Personen sind frei, aber ohne diese Funktion.");
+    expect(g.bloecke.find((b) => b.id === "ohne_nachweis").zahl).toBe(4);
   });
   it("la tête répond à « qui peut travailler », et les blocs suivent la déclaration", () => {
     const f = formulieren(kann("Wer kann am 02.10.2026 arbeiten?"), "de");

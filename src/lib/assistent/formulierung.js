@@ -109,10 +109,12 @@ export const SATZ = Object.freeze({
   tl_kann_keiner: "Am {datum} ist niemand frei: alle sind eingeplant oder abwesend.",
   tl_kann_person: "{name}: {funktionen}.",
   tl_kann_person_abgelaufen: "{name}: {funktionen}; abgelaufen: {abgelaufen}.",
-  tl_kann_person_ohne: "{name}: kein Nachweis hinterlegt.",
-  tl_kann_person_ungelesen: "{name}.",
+  tl_kann_person_ohne: "{name}: noch keiner Funktion zugeordnet.",
+  tl_kann_person_vermutet: "{name}: noch nicht eingeordnet; laut Plan oder Nachweis {funktionen}.",
+  tl_kann_keiner_funktion: "Am {datum} ist niemand mit der Funktion {funktion} frei; {zahl} Personen sind frei, aber ohne diese Funktion.",
   tl_kann_meldung_ungelesen: "Die Verfügbarkeiten wurden nicht gelesen; wer sich gemeldet hat, lässt sich nicht sagen.",
-  tl_kann_qualis_ungelesen: "Die Nachweise wurden nicht gelesen; die Funktionen der Personen fehlen.",
+  tl_kann_qualis_ungelesen: "Die Nachweise wurden nicht gelesen; abgelaufene Nachweise sind nicht erkannt.",
+  tl_kann_zuordnung_ungelesen: "Die Funktionszuordnung der Verwaltung wurde nicht gelesen; gezeigt wird, was Akte, Plan und Nachweise sagen.",
   tl_kann_grenze: "Geprüft sind Plan, Abwesenheiten, gemeldete Verfügbarkeit und Nachweise. Ruhezeit und Pflichtdokumente prüft der Wochenplan beim Einplanen.",
   tl_niemand: "Am {datum} ist in den geladenen Wochen niemand eingeplant.",
   tl_person: "{name}: {funktion}, {baustelle}, {von} bis {bis}.",
@@ -203,19 +205,30 @@ export function formulieren(ergebnis, sprache = "de") {
   // fonctions ; puis celles qui sont déjà planifiées et les absentes.
   const kannSaetze = (a, w) => {
     const k = a.kann;
+    // La carte d'une personne : ses fonctions CONFIRMÉES en pastille ; à
+    // défaut, ce que le plan ou un titre laisse penser, dit comme tel ; à
+    // défaut encore, « nicht eingeordnet ». Un titre échu se nomme toujours.
     const karte = (x) => {
       const fn = x.funktionen.join(", ");
-      const schl = !k.qualisGelesen ? "tl_kann_person_ungelesen" : !fn ? "tl_kann_person_ohne"
-        : x.abgelaufen.length ? "tl_kann_person_abgelaufen" : "tl_kann_person";
-      return [schl, { name: x.name, funktionen: fn, abgelaufen: x.abgelaufen.join(", ") },
-        { name: x.name, pastille: fn || (k.qualisGelesen ? t("kein Nachweis") : ""),
-          zeile: x.abgelaufen.length ? `${t("abgelaufen")}: ${x.abgelaufen.join(", ")}` : "" }];
+      const vm = x.vermutet.map((v) => v.code).join(", ");
+      const abg = x.abgelaufen.join(", ");
+      const schl = fn ? (abg ? "tl_kann_person_abgelaufen" : "tl_kann_person")
+        : vm ? "tl_kann_person_vermutet" : "tl_kann_person_ohne";
+      const zeile = [!fn && vm ? `${t("laut Plan oder Nachweis")}: ${vm}` : "", abg ? `${t("abgelaufen")}: ${abg}` : ""]
+        .filter(Boolean).join(" · ");
+      return [schl, { name: x.name, funktionen: fn || vm, abgelaufen: abg },
+        { name: x.name, pastille: fn || (vm ? "" : t("nicht eingeordnet")), zeile }];
     };
     const ohne = k.funktion ? k.personen.filter((x) => x.passt === "fehlt" || x.passt === "abgelaufen") : [];
     const kann = k.personen.filter((x) => !ohne.includes(x) && x.meldung !== MELDUNG.NEIN);
     const will = kann.filter((x) => x.meldung === MELDUNG.WILL);
-    satz(!kann.length ? "tl_kann_keiner" : (k.meldungGelesen && will.length ? "tl_kann_kopf_will" : "tl_kann_kopf"),
-      { ...w, zahl: kann.length, will: will.length }, "plan", false, { kopf: true });
+    // Vu à l'écran le 01.10 : avec une fonction demandée, « niemand frei » était
+    // FAUX quand cinq personnes étaient libres sans tenir cette fonction. La
+    // tête dit alors ce qui est vrai : personne POUR CETTE FONCTION.
+    const kopfSchl = kann.length ? (k.meldungGelesen && will.length ? "tl_kann_kopf_will" : "tl_kann_kopf")
+      : ohne.length ? "tl_kann_keiner_funktion" : "tl_kann_keiner";
+    satz(kopfSchl, { ...w, zahl: kann.length || ohne.length, will: will.length, funktion: k.funktion || "" },
+      "plan", false, { kopf: true });
     const gruppe = (block, liste2, quelle) => {
       for (const x of liste2) { const [schl, werte, c] = karte(x); satz(schl, werte, quelle, false, { block, karte: c }); }
     };
@@ -229,6 +242,7 @@ export function formulieren(ergebnis, sprache = "de") {
     }
     gruppe("ohne_nachweis", ohne, "nachweise");
     if (!k.qualisGelesen) satz("tl_kann_qualis_ungelesen", null, "nachweise", true);
+    if (!k.zuordnungGelesen) satz("tl_kann_zuordnung_ungelesen", null, "stamm", true);
     for (const p of a.geplant) {
       const fn = p.funktion || t("zu ergänzen");
       const zeit = p.von && p.bis ? `${p.von} – ${p.bis}` : "";

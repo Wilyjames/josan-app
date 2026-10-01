@@ -3634,6 +3634,10 @@ function Dispo(props){
   // standard de la maison jetait une ReferenceError au lieu de la rendre. Trouvé
   // par le linter en réparant la clé d'affichage, dans la même poignée d'écrans.
   const{data,wi,setWi,antraege,msgs,onHome,drole,ui,setUi,setUiWieImHaus,onViewAsMa}=props;
+  // 01.10.2026 · Wortlaut 327 et 329 : l assistant lit la Zuordnung des
+  // fonctions (`state:verwaltung.maFunktionen`). Meme cache TanStack que les
+  // autres `useVerwaltung()` de ce fichier : aucune requete de plus.
+  const vwAssistent=useVerwaltung();
   const[pwModal,setPwModal]=useState(false);
   const[sucheOpen,setSucheOpen]=useState(false);
   // Raccourci Ctrl+K / ⌘K → recherche globale (comme le bouton 🔎).
@@ -5015,6 +5019,7 @@ function Dispo(props){
           kontext={{drole,person:{name:akteurPerson(verlaufAkteur())||"",maId:""}}}
           welt={()=>({data,ctxFuer:null,verfuegbarGelesen:false,lnState:props.lnState,
             verfuegbarkeit:props.verf!=null?props.verf:null,qualis:Array.isArray(props.qualis)?props.qualis:null,
+            maFunktionen:(vwAssistent&&vwAssistent.maFunktionen)||null,
             antraege:Array.isArray(antraege)?antraege:null,kunden:null,zeitbefunde:null,ersatzKette:false})}
           tueren={{sende:(n)=>notificationsRepository.sende(n),logEreignis,gehZu:(z)=>{oeffneZiel(z);}}}/></div>}
         {view==="abweichungen"&&<div data-anker="abweichungen.tor"><NkRegister drole={drole}
@@ -9397,7 +9402,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         fonctions qui servent déjà cet écran ; aucun modèle, rien ne sort de la maison. */}
     <AssistentFrage sprache={LANG} beispiele={["tageslage","wer_kann","ln_vorbereiten"]}
       kontext={{drole,person:{name:akteurPerson(verlaufAkteur())||"",maId:""}}}
-      welt={()=>({data,ctxFuer:assistCtx,verfuegbarGelesen:verf!=null,lnState,verfuegbarkeit:verf!=null?verf:null,qualis:Array.isArray(qualis)?qualis:null,antraege:Array.isArray(antraege)?antraege:null,kunden:null,zeitbefunde:null,ersatzKette:false})}
+      welt={()=>({data,ctxFuer:assistCtx,verfuegbarGelesen:verf!=null,lnState,verfuegbarkeit:verf!=null?verf:null,qualis:Array.isArray(qualis)?qualis:null,maFunktionen:(vw&&vw.maFunktionen)||null,antraege:Array.isArray(antraege)?antraege:null,kunden:null,zeitbefunde:null,ersatzKette:false})}
       tueren={{sende:(n)=>notificationsRepository.sende(n),logEreignis,gehZu:(z)=>{if(oeffneZiel)oeffneZiel(z);}}}/>
     {/* U1.4 — PLANUNGSQUALITAET, EN NOMBRES. Chaque ligne dit combien de
         SCHICHTEN reparer et lesquelles ; un clic ouvre la premiere. Jamais

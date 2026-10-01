@@ -36,6 +36,7 @@ import { dayDate, isoDay, isoWeek } from "../dates.js";
 import { weekEinsaetze } from "../woche.js";
 import { maByName } from "../lohn.js";
 import { FUNKTIONS_KATALOG, funktionsCode, normFunktion } from "../funktionen.js";
+import { funktionslisteBauen } from "../funktionsliste.js";
 import { naehe } from "../geo.js";
 import { arbzgMessung, ARBZG_MINUTEN, ARBZG_TEXT } from "../arbzg.js";
 import { kandidatenBefund, qualifikationFuer } from "../planungsAssistent.js";
@@ -839,23 +840,47 @@ function kannArbeiten(p, welt, liste, frei, fund) {
     : (welt && typeof welt.ctxFuer === "function" ? ((welt.ctxFuer(dayDate(fund.week.monday, fund.tag)) || { qualis: null }).qualis) : null);
   const qualisGelesen = Array.isArray(qualis);
   const dd = dayDate(fund.week.monday, fund.tag);
+  const sd = welt && welt.data ? welt.data.stammdaten : null;
+  const karte = welt && welt.maFunktionen && typeof welt.maFunktionen === "object" ? welt.maFunktionen : null;
+  // 01.10.2026 · Wortlaut 329 (vu à l'écran) — LES FONCTIONS D'UN HOMME
+  // VIENNENT DE LA MAISON, pas des seuls Nachweise. `funktionslisteBauen`
+  // (lib/funktionsliste.js, clause 259) lit la Zuordnung de la Verwaltung,
+  // puis la fiche, et PROPOSE ce que le Schein, les Schichten passées et la
+  // Dispo laissent penser. La première version ne lisait que `qualis` : un
+  // Sicherungsposten, dont la fonction n'exige aucun titre, sortait « kein
+  // Nachweis » alors qu'il est planifié chaque jour dans cette fonction.
+  const fl = funktionslisteBauen({ sd, wochen: wochenVon(welt), qualis, heute: p.datum, maFunktionen: karte });
+  const zeile = new Map(fl.zeilen.map((z) => [z.name.toLowerCase(), z]));
+  const fn = p.funktion ? normFunktion(p.funktion) : null;
   const freiSet = new Set(frei.map((n) => n.toLowerCase()));
   const personen = liste.filter((m) => m && freiSet.has(txt(m.name).toLowerCase())).map((m) => {
     const name = txt(m.name), maId = txt(m.id);
     const roh = leser ? leser(m, p.datum) : null;
     const meldung = roh === null ? MELDUNG.UNGELESEN : roh === "plus" ? MELDUNG.WILL : roh === "nein" ? MELDUNG.NEIN : MELDUNG.OFFEN;
-    const funktionen = [], abgelaufen = [];
+    const z = zeile.get(name.toLowerCase()) || null;
+    const funktionen = z ? z.bestaetigt.slice() : [];
+    const vermutet = z ? z.vorgeschlagen.map((v) => ({ code: v.code, quelle: v.quelle })) : [];
+    const abgelaufen = [];
     if (qualisGelesen) {
       for (const f of FUNKTIONS_KATALOG) {
-        const q = qualifikationFuer(qualis, name, f.code, dd, maId);
-        if (q === "ja") funktionen.push(txt(f.kuerzel));
-        else if (q === "abgelaufen") abgelaufen.push(txt(f.kuerzel));
+        if (qualifikationFuer(qualis, name, f.code, dd, maId) === "abgelaufen") abgelaufen.push(normFunktion(f.code));
       }
     }
-    const passt = p.funktion ? qualifikationFuer(qualis, name, p.funktion, dd, maId) : null;
-    return { name, maId, meldung, funktionen, abgelaufen, passt };
+    // Avec une fonction demandée : « ja » (confirmée, ou titre valable),
+    // « vermutet » (le plan ou le titre le laisse penser, personne ne l'a
+    // confirmé), « abgelaufen », « fehlt », « ungelesen » (rien n'a été lu).
+    let passt = null;
+    if (fn) {
+      const q = qualifikationFuer(qualis, name, fn, dd, maId);
+      if (q === "abgelaufen") passt = "abgelaufen";
+      else if (funktionen.includes(fn) || q === "ja") passt = "ja";
+      else if (vermutet.some((v) => v.code === fn)) passt = "vermutet";
+      else if (!qualisGelesen && !fl.quellenGelesen.zuordnung && !funktionen.length) passt = "ungelesen";
+      else passt = "fehlt";
+    }
+    return { name, maId, meldung, funktionen, vermutet, abgelaufen, passt };
   });
-  return { personen, meldungGelesen: !!leser, qualisGelesen, funktion: p.funktion || null };
+  return { personen, meldungGelesen: !!leser, qualisGelesen, zuordnungGelesen: fl.quellenGelesen.zuordnung, funktion: fn };
 }
 
 /** La journée demandée. `geplant` : les personnes planifiées (non stornées) ;

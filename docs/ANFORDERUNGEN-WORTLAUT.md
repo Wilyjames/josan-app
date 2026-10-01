@@ -7084,3 +7084,10 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    Kein Barème hinterlegt, Standardgewichte », « Optimierbar 0 / 2 ». La
    fenêtre 1 retrouve l'ordre d'origine dans le Wortlaut des autres fenêtres,
    dit où il en est, et le fait exécuter.]
+
+« essaye de voir tt sur l ecran » ; « corrige et fait tout pour ouvrir le site »
+
+[→ (329) OUVRIR LE SITE ET TOUT VOIR À L'ÉCRAN. Reçu le 01.10.2026 au soir.
+   La fenêtre 1 n'a encore rien vu au navigateur de ce qu'elle a écrit
+   aujourd'hui (assistant, Planungsassistent) : elle trouve pourquoi le site
+   local ne s'ouvre pas, le corrige, et regarde chaque écran neuf.]
