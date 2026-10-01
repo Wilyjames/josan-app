@@ -20,10 +20,22 @@ Au téléphone, la boîte du verdict faisait sept lignes et son mot de tête, «
 
 Cela coûte 25 px de hauteur au téléphone. C'est le prix d'un verdict qui se lit d'un coup d'œil, et il est payé exprès.
 
-## Ce que je n'ai pas fait, et pourquoi
+## La phrase qui se disait deux fois (Wortlaut 318)
 
-La phrase « 936,00 € Kosten sind nur pauschal umgelegt, nicht direkt zugeordnet » est rendue deux fois sur le même écran — compte vérifié dans le texte de la page, pas estimé à l'œil : une fois comme manque dans la bande rouge, une fois à l'intérieur de la phrase du verdict. C'est bavard, et au téléphone cela coûte trois lignes.
+La phrase « 936,00 € Kosten sind nur pauschal umgelegt, nicht direkt zugeordnet » était rendue deux fois sur le même écran — compte vérifié dans le texte de la page, pas estimé à l'œil : une fois comme manque dans la bande rouge, une fois à l'intérieur de la phrase du verdict. Au téléphone cela coûtait trois lignes sur les sept de la boîte.
 
-Je ne l'ai pas coupée. Cette seconde occurrence fait partie de la garde que la clause 249 a posée, « la complétude avant le mot déficit » : le verdict ne dit « déficit » qu'en nommant ce qui manque pour en être sûr. Retirer un mot d'une garde est une décision, pas une retouche. La mesure est portée à Wilfrid ; la phrase reste.
+Je ne l'avais pas coupée de moi-même, parce que cette seconde occurrence appartenait à la garde de la clause 249, « la complétude avant le mot déficit », et que retirer un mot d'une garde est une décision. La mesure a été portée à Wilfrid, qui a répondu « corrige » (Wortlaut 318).
 
-Aucun `data-anker` déplacé ni renommé : ce lot ne touche aucun composant.
+C'est fait. La phrase vit maintenant dans la bande des manques, une seule fois, et le verdict y renvoie sans la réciter ni répéter son montant. La garde n'a pas bougé d'un mot : le verrou reste fermé, le mot reste « vermutet », et la condition de sa levée est toujours écrite.
+
+| Mesure | Avant | Après | Largeur |
+| --- | --- | --- | --- |
+| Boîte du verdict | 169 px | 127 px | 375 |
+| Boîte du verdict | 81 px | 61 px | 1440 |
+| La phrase de la lacune, dans le texte de la page | 2 fois | 1 fois | les deux |
+
+Une précision pour qui relira ces chiffres. Le montant de la lacune, lui, apparaît six fois sur l'écran de démonstration, et les cinq autres fois disent autre chose : une ligne de coût, la comparaison au médian, la part de la répartition. Bannir un nombre n'était pas l'ordre ; ne pas réciter deux fois la même phrase l'était. Le banc compte donc la phrase, pas le montant.
+
+Aucun `data-anker` déplacé ni renommé. Le premier lot ne touchait aucun composant ; la correction de la clause 318 touche une phrase de `modules/statistik/wirtschaft.js`, et aucune ancre.
+
+Les captures « après » de ce dossier ont été refaites après cette correction : les premières montraient le verdict d'avant, et une capture qui ne dit plus vrai ne prouve rien.

@@ -130,12 +130,16 @@ describe("§E1 — la complétude parle AVANT le verdict (update 9)", () => {
     const bande = html.slice(html.indexOf('data-anker="wirtschaft.vollstaendigkeit"'),
       html.indexOf('data-anker="wirtschaft.urteil"'));
     const urteil = html.slice(html.indexOf('data-anker="wirtschaft.urteil"'));
-    // La lacune bloquante de ce monde : une part de coûts seulement répartie.
-    const montant = (bande.replace(/<[^>]*>/g, " ").match(/[\d.]+,\d{2}\s*&euro;|[\d.]+,\d{2}\s*€/) || [])[0];
-    expect(montant, "la bande des manques doit nommer le montant de la lacune").toBeTruthy();
-    const nu = montant.replace(/&euro;|€|\s/g, "");
-    const fois = (texte.match(new RegExp(nu.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g")) || []).length;
-    expect(fois, `le montant « ${nu} » est rendu ${fois} fois au lieu d'une`).toBe(1);
+    //  CE QU'ON COMPTE EST LA PHRASE, ET PAS LE MONTANT. Mesuré au navigateur
+    //  sur le monde de démonstration : le montant d'une lacune revient six
+    //  fois sur l'écran, et les cinq autres fois disent autre chose — une
+    //  ligne de coût, la comparaison au médian, la part de la répartition.
+    //  Bannir un nombre n'était pas l'ordre ; ne pas réciter deux fois la même
+    //  phrase l'était.
+    const phrase = "nur pauschal umgelegt, nicht direkt zugeordnet";
+    expect(bande, "la bande des manques doit porter la phrase de la lacune").toContain(phrase);
+    const fois = (texte.match(new RegExp(phrase.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g")) || []).length;
+    expect(fois, `la phrase de la lacune est rendue ${fois} fois au lieu d'une`).toBe(1);
     expect(urteil, "le verdict ne récite plus la phrase de la bande")
       .not.toContain("nur pauschal umgelegt");
     expect(urteil, "mais il y renvoie, et il dit toujours la condition")
