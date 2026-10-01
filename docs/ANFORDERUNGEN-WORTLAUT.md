@@ -6689,3 +6689,21 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    bancs responsive et cascade de la maison, verts, ne regardaient pas
    l'intérieur d'une ligne flex : un vert qui ne regarde pas l'endroit du
    défaut n'est pas un vert.]
+
+« nn il doit lire ca..pour pouvoir signaler quand linfo est manquante » (dit à la fenêtre 5, relayé mot pour mot à la fenêtre 1)
+
+[→ (309) LE QUALITÄTSMANAGER LIT LE LOHN, SANS L'ÉCRIRE, POUR POUVOIR
+   SIGNALER CE QUI MANQUE. La fenêtre 5 avait fermé au Qualitätsmanager la
+   lecture de `loehne` et de `lohnauto`, en lisant la réponse 8 de la clause
+   286 (« non », pas de paie) comme une interdiction de voir. Wilfrid
+   corrige : la réponse 8 retire au QM le TRAITEMENT de la paie, pas son
+   regard. Il lit les deux tables en lecture seule, parce que sa fonction est
+   de signaler qu'une information manque, et qu'on ne signale pas un manque
+   qu'on n'a pas le droit de voir. Il n'écrit rien, ne valide rien, ne clôt
+   rien dans le Lohn : il propose et il signale (clause 287). La question que
+   la fenêtre 5 pose sur la largeur de `lohnsatz.select` se tranche dans le
+   même sens : le QM lit ce qu'il faut pour voir qu'un taux MANQUE, donc la
+   présence et la date de validité d'un taux, et la fenêtre 5 mesure si la
+   politique actuelle le permet sans ouvrir davantage ; si elle ne le permet
+   pas, elle écrit la politique étroite comme fichier de migration, posée
+   par la porte des mondes et jamais à la main.]

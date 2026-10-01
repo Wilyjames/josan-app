@@ -179,7 +179,11 @@ describe("D5 — la coque appelle les fonctions nommées, pas une copie locale",
   it("la barre mobile existe, elle porte « Mehr », et elle n'invente aucun style", () => {
     expect(APP).toMatch(/<nav className="mobbar no-print" data-anker="mobbar"/);
     expect(APP).toMatch(/data-anker="mobbar-mehr"/);
-    expect(APP).toMatch(/MOBBAR=useMemo\(\(\)=>mobbarAnsichten\(NAVS,nutzung,\{aktuell:view,anzahl:4\}\)/);
+    // 01.10.2026 · décision « Q-barre mobile » : trois entrées plus « Mehr »,
+    // deux sous 340 px. Le nombre vient de la largeur LUE, jamais d une liste.
+    expect(APP).toMatch(/MOBBAR=useMemo\(\(\)=>mobbarAnsichten\(NAVS,nutzung,\{aktuell:view,/);
+    expect(APP).toMatch(/anzahl:mobbarSchmal\?2:3\}\)/);
+    expect(APP).toMatch(/matchMedia\("\(max-width:339px\)"\)/);
   });
 
   it("`go()` porte l'ancre, et il l'amène SANS animation (la digue du 23.09)", () => {

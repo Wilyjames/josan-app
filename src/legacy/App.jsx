@@ -3833,6 +3833,13 @@ function Dispo(props){
   //  qu'une liste de dépendances tenue à la main qui dériverait en silence.
   const NAVS=useMemo(()=>gruppenOrdnen(NAV,nutzung,{an:menueGeraet.nachNutzung}),
     [NAV,nutzung,menueGeraet.nachNutzung]);
+  // La largeur de l écran, lue par la requête média et suivie quand elle
+  // change (rotation, fenêtre redimensionnée). Sans `matchMedia` (un banc),
+  // l écran n est pas dit étroit : la barre garde ses trois entrées.
+  const[mobbarSchmal,setMobbarSchmal]=useState(()=>typeof window!=="undefined"&&typeof window.matchMedia==="function"&&window.matchMedia("(max-width:339px)").matches);
+  useEffect(()=>{if(typeof window==="undefined"||typeof window.matchMedia!=="function")return undefined;
+    const mq=window.matchMedia("(max-width:339px)");const auf=()=>setMobbarSchmal(mq.matches);
+    mq.addEventListener("change",auf);return()=>mq.removeEventListener("change",auf);},[]);
   /** ⑤ La barre du téléphone : quatre entrées choisies par l'usage, plus
    *  « Mehr » qui ouvre le tiroir complet. La vue ouverte en fait toujours
    *  partie — sinon la barre s'annoncerait sur « Mehr » pendant qu'un autre
@@ -3843,8 +3850,12 @@ function Dispo(props){
     // (93 px) cassait au milieu du mot ; à trois cases chaque bouton reçoit
     // 94 px. Le quatrième libellé le moins utilisé descend sous « Mehr » par
     // la règle d usage de mobbarAnsichten, et jamais par une liste écrite ici.
-    anzahl:3}),
-    [NAVS,nutzung,view]);
+    // Corrigé le même jour par la mesure de la fenêtre 4 : à 320 px trois cases
+    // plus « Mehr » font 76 px utiles, et aucun cran de la charte ne fait tenir
+    // 93 px. Sous 340 px la barre passe donc à DEUX entrées plus « Mehr »
+    // (103 px utiles), et aucune taille ne change.
+    anzahl:mobbarSchmal?2:3}),
+    [NAVS,nutzung,view,mobbarSchmal]);
   // P5 : au changement de rôle (démo DemoRolePicker), la vue courante peut ne
   // plus être autorisée — on la ramène sur la 1re vue du rôle (pas de contenu
   // d'un autre profil, ex. Zahlen-Cockpit GF chez le Teamleiter).
