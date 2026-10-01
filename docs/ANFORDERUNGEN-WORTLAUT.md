@@ -6814,3 +6814,18 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    qui se tait. Sans aucune signature, c'est toujours l'autre refus qui
    parle (« Ohne Unterschrift geht nichts … zurück »), parce qu'il dit la
    vraie raison. Banc : cinq cas dans wortlaut-263-der-ln-wird-digital.]
+
+« Comment se fait il que tu sais que c est un kunde infrago mais u parle de vorlage Fsg/Fwd? » (avec deux captures de son téléphone, 16h51, le Schicht-Detail de Stuttgart Nord, Kunde InfraGo : la section « Team des Tages » montre sous Personalnummer « Nur wenn der Auftraggeber dieser Person eine Nummer gegeben hat … Landet auf: LNW · Personalnummer (FWD/FSG) », et le tableau déborde à gauche, les mots coupés)
+
+[→ (313) CE QUE L'ÉCRAN DIT D'UN CHAMP SUIT LA VORLAGE DU CHANTIER, ET UN
+   CHAMP QUE LA VORLAGE NE PORTE PAS NE SE MONTRE PAS. Le Kunde est InfraGo,
+   la Vorlage est InfraGO, et l'explication de la Personalnummer parle de
+   FWD et de FSG : c'est une phrase écrite une fois pour toutes les
+   Vorlagen (`FELD_ERKLAERUNG`, src/lib/nachweis.js), affichée telle quelle
+   quel que soit le gabarit. Deux fautes dans une : l'explication ne lit pas
+   la Vorlage, et la colonne se montre à un chantier dont le gabarit ne
+   l'imprime pas. La règle : chaque explication « Wozu / Landet auf » se
+   formule pour LA Vorlage du Kasten, et une colonne que le gabarit n'a pas
+   disparaît de l'écran au lieu de dire « zu ergänzen » pour rien. Et la
+   même capture montre le tableau du Team qui déborde à gauche au téléphone,
+   mots coupés : clause 307, défaut en ligne, à fermer avec celui-ci.]
