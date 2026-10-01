@@ -88,7 +88,7 @@ Les colonnes : la clause et ce qu'elle ordonne en quelques mots ; son état ; la
 | 285 | Les agents repartent sans attendre, selon la mémoire | RÈGLE, tenue | Deux à la fois aujourd'hui, jamais sous 500 Mo |
 | 286 | Le profil Qualitätsmanager tranché | EN COURS | Les sept réponses inscrites ; QM1 en cours dans la fenêtre 5 |
 | 287 | Le QM propose, atterrit sur postfach, la file | EN COURS | Même mission |
-| 288 | Rien à envoyer à la DB, les réformes de l'app | PAS TOUCHÉ | La carte R1 à R17 contre l'app n'est pas commencée ; la fenêtre 3 est prête et te demande le mot ; les quatre défauts trouvés par la fenêtre 5 sont le premier matériau |
+| 288 | Rien à envoyer à la DB, les réformes de l'app | PAS TOUCHÉ, et laissé sur ton mot | La carte R1 à R17 a reçu ton oui puis ton « non laisse la db c est pas urgent » (clause 295) : personne ne la relance tant que tu ne la redemandes pas ; les quatre défauts trouvés par la fenêtre 5 restent le premier matériau le jour où elle revient |
 | 289 | Trente-sept décisions déléguées | EN COURS, quinze sur trente-sept posées ou sans objet | Posées : 49 (title du menu), 27 et 30 (couche du Datencenter, BASCULE), 48 (conservation, déjà ainsi par G4), 56 et 57 (aucun code), 52 renversée par la mesure. Sans code à écrire : 33, 34, 24, 25, 45, 53. Restent à poser : 21, 22, 23, 26, 28, 29, 31, 32, 35, 36, 37, 38, 39, 40, 41, 42, 43, 44, 46, 47, 50, 51, 54, 55, dont six chez la fenêtre 2 (Unterkunft et le repère ⛽) après sa vérification |
 | 290 | Retour aux sept dimensions | FAIT | Quatre missions marquées abandonnées |
 | 291 | La fenêtre 1 gère tout et exécute tout | EN COURS | Cet inventaire en fait partie |

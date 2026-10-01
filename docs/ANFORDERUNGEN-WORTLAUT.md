@@ -6425,3 +6425,16 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    contourne par aucune autre main, donc ce que la session de la fenêtre 1
    refuse se remet à Wilfrid avec sa commande exacte, comme ce matin pour les
    quatre migrations ; et rien ne se pose en production avant le staging.]
+
+« non laisse la db c est pas urgent » (01.10.2026, vers 14h00, Wilfrid, CEO, à la fenêtre 3, qui venait de recevoir son « oui prends la carte R1 à R17 » et l'avait commencée ; rapporté mot pour mot par la fenêtre 3 à la fenêtre 1, qui l'inscrit)
+
+[→ (295) LA CARTE DES RÉFORMES R1 À R17 N'EST PAS URGENTE ET SE LAISSE. Le
+   « oui » donné quelques minutes plus tôt est retiré par le même, et la
+   fenêtre 3 lâche la carte sans qu'un fichier ait été écrit. Elle reste dans
+   la liste de ce qui n'a pas été touché, délibérément cette fois : personne
+   ne la relance, ni fenêtre ni agent, tant que Wilfrid ne la redemande pas.
+   Ce qui est déjà construit des points de la lettre (R13, R16, R15, R10 en
+   partie, R2 en partie) reste en place et continue d'être livré comme le
+   reste de l'app ; seul le TRAVAIL DE CARTE est posé. Les numéros 293 et 294
+   sont réservés par la fenêtre 6 pour les deux ordres reçus sur le
+   Schicht-Detail et le Baustellenkasten.]
