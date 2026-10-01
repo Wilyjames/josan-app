@@ -6505,3 +6505,25 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    `WORTLAUT-EINGANG-ORDI-2.md` et la fenêtre 1 les inscrit, sinon deux
    machines prennent le même numéro. Le premier message de cette machine est
    `docs/AUTOPILOT/REPRISE-2026-10-01/PREMIER-MESSAGE-ORDI-2.md`.]
+
+« je veux le push vivant sur le staging et la production...toutes lescorrections doiventpouvoir etre sur le staging t la production ...et il doivent avoir strictement la meme version...etre 100% identiques » (01.10.2026, 12h45 à l'horloge de la machine, Wilfrid, CEO, après le constat de l'horloge push à vide sur le staging et sa fermeture par sa main)
+
+[→ (300) LE PUSH VIT DANS LES DEUX MONDES, ET LES DEUX MONDES SONT
+   STRICTEMENT IDENTIQUES, CODE ET SCHÉMA. Trois choses en découlent. ① La
+   chaîne push et son horloge se posent dans les deux mondes, dans cet ordre
+   et par la main de Wilfrid : la chaîne (`20260925090000`) d'abord, l'horloge
+   (`20260925090100`) ensuite, staging avant production, chaque pose relue
+   par le CATALOGUE et non par le mot de l'outil ; l'horloge installe
+   `pg_cron` et `pg_net` et ouvre les requêtes HTTP sortantes à la base, et
+   c'est décidé par cet ordre. ② Toute correction vit dans les deux mondes :
+   la bascule se fait toujours par `deploy:beide`, un seul build pour les
+   deux, et une bascule d'un seul monde n'est plus qu'une étape vers l'autre,
+   jamais un état final ; la clause 265 (tout ce qui est vert se déploie)
+   garde son sens et la clause 221 (les deux mondes au même niveau) devient
+   une exigence mesurée après chaque bascule : même empreinte du paquet sur
+   les trois hôtes, même BUILD annoncé par le Service Worker, et
+   `schema-vergleich.mjs` à 0 pour le schéma. ③ « 100 % identiques » se lit
+   sur le code et le schéma ; les DONNÉES restent celles de chaque monde (le
+   staging porte le monde de campagne VT2609, la production les vraies
+   données), et un déversement de l'un vers l'autre est un ordre nommé à part,
+   jamais une conséquence de celui-ci.]
