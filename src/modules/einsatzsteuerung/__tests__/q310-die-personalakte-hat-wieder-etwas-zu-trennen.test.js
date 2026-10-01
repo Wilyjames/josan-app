@@ -140,8 +140,12 @@ describe("KETTE — semer, migrer par le vrai depot, purger", () => {
     expect(PANEL).toContain("SAAT_AKTE, personalakteSaen, personalaktePurgieren,");
     expect(PANEL).toMatch(/onClick=\{akteSaen\}/);
     expect(PANEL).toMatch(/const r = await personalakteSaen\(\);/);
-    const purge = PANEL.slice(PANEL.indexOf("async function purgieren()"), PANEL.indexOf("return (\n    <div"));
-    expect(purge).toContain("await personalaktePurgieren()");
+    const purge = PANEL.slice(PANEL.indexOf("async function purgieren()"), PANEL.indexOf("async function aktePurgieren()"));
+    expect(purge.length).toBeGreaterThan(100);
+    expect(purge, "la grande purge retire aussi la piece Personalakte").toContain("await personalaktePurgieren()");
+    // la premiere boite du fichier reste celle de la grande purge (banc A1-30)
+    expect(PANEL.indexOf("await frage({")).toBeGreaterThan(PANEL.indexOf("async function purgieren()"));
+    expect(PANEL.indexOf("await frage({")).toBeLessThan(PANEL.indexOf("async function aktePurgieren()"));
   });
 
   it("⑧ la recette master-personalakte-trennen seme par le panneau, mesure, puis purge SON objet ; ses libelles et motifs sont ceux du panneau et de saat.js", () => {
