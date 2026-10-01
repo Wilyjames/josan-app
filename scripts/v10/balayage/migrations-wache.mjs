@@ -526,8 +526,26 @@ async function sql(jeton, ref, query) {
   return lignes;
 }
 
-// ---- le main ----
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+// ============================================================
+//  ---- le main ----
+//
+//  01.10.2026 — POURQUOI LE CORPS EST UNE FONCTION, ET POURQUOI IL NE SORT
+//  PLUS PAR `process.exit`.
+//
+//  MESURÉ, cinq fois de suite, sur `--register-vergleich` : le mode rendait son
+//  texte entier, juste, et SORTAIT EN 127. Ce node-ci fait tomber une assertion
+//  de libuv (`!(handle->flags & UV_HANDLE_CLOSING)`) quand `process.exit`
+//  ferme ses minuteries derrière deux `fetch` menés de front. Le voisin
+//  `migration-anwenden.mjs` porte la même leçon dans son en-tête depuis le
+//  24.09, et je l'ai rejouée telle quelle.
+//
+//  UN CODE DE SORTIE EST LA CONCLUSION DE CET OUTIL : toute cette garde vient
+//  d'apprendre que 0, 1 et 2 ne doivent jamais se confondre, et un 127 qui
+//  tombe à la place du 1 les confond tous les trois. La ronde, elle, l'aurait
+//  lu comme un outil en panne. On pose donc `process.exitCode` et on rend la
+//  main ; la fin arrive toute seule, et le code est celui qu'on a écrit.
+// ============================================================
+async function main() {
   // 01.10.2026 — LES DEUX REGISTRES ENTRE EUX, et rien d'autre (livrable ④).
   // Mode à part : il ne lit ni le dépôt, ni l'empreinte, ni la référence — donc
   // il n'écrit RIEN, pas même le rapport du tour. Trois codes comme le reste.
@@ -537,12 +555,12 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       ({ sql: sqlMonde, refs } = await import(new URL("./sql-mondes.mjs", import.meta.url).href));
     } catch (e) {
       console.log(`GARDE MIGRATIONS: la porte SQL ne se lit pas — ${e.message}`);
-      process.exit(2);
+      process.exitCode = 2; return;
     }
     for (const w of ["production", "staging"]) {
       if (!refs[w]) {
         console.log(`GARDE MIGRATIONS: ADRESSE MANQUANTE pour « ${w} » — rien n'a ete lu. Ne pas savoir n'est pas etre d'accord.`);
-        process.exit(2);
+        process.exitCode = 2; return;
       }
     }
     const Q = "select version from supabase_migrations.schema_migrations order by version";
@@ -552,7 +570,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     } catch (e) {
       console.log(`GARDE MIGRATIONS: LECTURE IMPOSSIBLE d'un des deux registres — ${String(e.message || e).slice(0, 300)}`);
       console.log("Ne pas savoir n'est pas etre d'accord : code 2.");
-      process.exit(2);
+      process.exitCode = 2; return;
     }
     const rv = registerVergleich(prod.map((r) => String(r.version)), stag.map((r) => String(r.version)));
     console.log(`REGISTRES : production ${prod.length} version(s) · staging ${stag.length} version(s) · ${rv.gemeinsam} commune(s)`);
@@ -561,7 +579,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     console.log("Rappel : un registre dit ce qu'on lui a demande d'ecrire, pas ce que la base porte.");
     console.log("  Le SCHEMA des deux mondes se compare par scripts/v10/balayage/schema-vergleich.mjs.");
     console.log(rv.einig ? "LES DEUX REGISTRES PORTENT LA MEME LISTE." : "LES DEUX REGISTRES DIVERGENT.");
-    process.exit(rv.einig ? 0 : 1);
+    process.exitCode = rv.einig ? 0 : 1; return;
   }
   // 03.09.2026 — la version se tirait par `replace(/_.*$/,"")`, ce qui rendait
   // le NOM ENTIER d'un fichier sans underscore et le glissait dans la
@@ -591,14 +609,14 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
       ref = refs[ZIEL] || null;
       // 01.10.2026 — un monde qu'on ne sait pas joindre n'est pas un monde qui
       // a derive : code 2 (voir l'en-tete, « ne pas savoir n'est pas diverger »).
-      if (!ref) { console.log(`GARDE MIGRATIONS: monde « ${ZIEL} » inconnu — rien n'a ete lu.`); process.exit(2); }
-    } catch (e) { console.log(`GARDE MIGRATIONS: la porte SQL ne se lit pas — ${e.message}`); process.exit(2); }
+      if (!ref) { console.log(`GARDE MIGRATIONS: monde « ${ZIEL} » inconnu — rien n'a ete lu.`); process.exitCode = 2; return; }
+    } catch (e) { console.log(`GARDE MIGRATIONS: la porte SQL ne se lit pas — ${e.message}`); process.exitCode = 2; return; }
   }
   if (!jeton || !ref) {
     console.log(`GARDE MIGRATIONS: ACCES PERDU — ${jetonGrund || refGrund}.`);
     console.log("La garde ne garde RIEN tant que l'acces manque : c'est un fait a juger, pas un saut silencieux.");
     console.log("Ne pas savoir n'est pas etre d'accord, et n'est pas diverger non plus : code 2.");
-    process.exit(2);
+    process.exitCode = 2; return;
   }
 
   let basisListe, grants, rls, policies, funktionen, indexe, spalten, trigger, typen;
@@ -635,7 +653,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     // ignorer les deux.
     console.log(`GARDE MIGRATIONS: la base ne repond pas — ${e.message}`);
     console.log("Ne pas savoir n'est pas etre d'accord : code 2.");
-    process.exit(2);
+    process.exitCode = 2; return;
   }
 
   const stoff = JSON.stringify({ grants, rls, policies, funktionen });
@@ -771,7 +789,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     } catch (e) {
       console.log(`GARDE MIGRATIONS: ROUGE — la reference n'a PAS pu se re-poser (${e.message}).`);
       console.log("  sans elle, le meme verdict renaitra a chaque tour sans que rien n'ait bouge.");
-      process.exit(1);
+      process.exitCode = 1; return;
     }
     const WORT = {
       REFERENZ_NEU: "reference NEE",
@@ -781,13 +799,13 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
     console.log(`GARDE MIGRATIONS: ${WORT[v.verdikt]} — ${depotListe.length} migrations, empreinte ${abdruck.slice(0, 12)}…`);
     for (const g of v.gruende) console.log("  " + g);
     direLeReste();
-    process.exit(austritt(Boolean((v.verdikt === "REFERENZ_NEU" && v.gruende.length) || rotNachtrag)));
+    process.exitCode = austritt(Boolean((v.verdikt === "REFERENZ_NEU" && v.gruende.length) || rotNachtrag)); return;
   }
   if (v.verdikt === "ROT") {
     console.log("GARDE MIGRATIONS: ROUGE.");
     for (const g of v.gruende) console.log("  " + g);
     direLeReste();
-    process.exit(austritt(true));
+    process.exitCode = austritt(true); return;
   }
   // 01.10.2026 — un vert qui porte des hinweise n'est PAS un vert muet : il dit
   // de quoi il ne répond pas, dans la même ligne. « Tout va bien » n'est jamais
@@ -796,8 +814,7 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   console.log(`GARDE MIGRATIONS: vert — ${depotListe.length} migrations, empreinte des droits stable (${abdruck.slice(0, 12)}…)`
     + (reste ? `, et ${reste} chose(s) que ce tour ne tranche pas :` : "."));
   direLeReste();
-  // Pas de `process.exit` ici : ce chemin n'en avait jamais, et une sortie
-  // forcee peut couper la fin de ce qui vient d'etre ecrit. `exitCode` dit la
-  // meme chose et laisse la fin arriver toute seule.
   process.exitCode = austritt(false);
 }
+
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main();

@@ -326,6 +326,18 @@ describe("V10 · étage CHAÎNE · trois codes de sortie, et le 2 ne se confond 
     expect(`${r.stdout}${r.stderr}`).toMatch(/REFUS|Datei fehlt/);
   });
 
+  it("㉖ le code de sortie n'est pas une loterie : plus un seul process.exit derrière un fetch", () => {
+    // MESURÉ cinq fois de suite le 01.10 : `--register-vergleich` rendait son
+    // texte entier, juste, et sortait en 127. Ce node-ci fait tomber une
+    // assertion de libuv quand `process.exit` ferme ses minuteries derrière
+    // deux fetch menés de front. Toute cette garde vient d'apprendre que 0, 1
+    // et 2 ne doivent jamais se confondre : un 127 à la place du 1 les confond
+    // tous les trois, et la ronde l'aurait lu comme un outil en panne.
+    const src = readFileSync(join(RACINE, "scripts", "v10", "balayage", "migrations-wache.mjs"), "utf8");
+    expect(src.match(/process\.exit\(/g), "`process.exitCode`, et la fin arrive toute seule").toBeNull();
+    expect(src).toMatch(/process\.exitCode = /);
+  });
+
   it("㉕ viser un autre monde reste une LECTURE : la référence versionnée n'est re-posée que sans --ziel", () => {
     // Leçon du 12.09, payée sur-le-champ : viser le staging avait RE-POSÉ la
     // référence versionnée, qui suit la production. Une garde qui écrit sa
