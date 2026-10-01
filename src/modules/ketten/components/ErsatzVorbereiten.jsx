@@ -14,7 +14,7 @@
 //  un bouton sans effet mesurable est un faux vert (S38).
 //
 //  AUCUNE CLASSE NEUVE : `kf-liste`, `kf-item`, `kf-item-h`, `kf-item-t`,
-//  `kf-chip`, `kf-item-g`, `kf-lt-akt`, `btn-ghost`, `btn-primary` — toutes déjà
+//  `kf-chip`, `kf-item-g`, `kf-lt-akt`, `btn-ghost`, `btn-prim` — toutes déjà
 //  au gabarit.
 //
 //  ────────────────────────────────────────────────────────────────────
@@ -291,7 +291,7 @@ export default function ErsatzVorbereiten({
       {!!onStart && (
         <div className="kf-item" data-anker="kette.start">
           <div className="kf-lt-akt no-print">
-            <button className="btn-primary" onClick={onStart}>
+            <button className="btn-prim" onClick={onStart}>
               {tt(SCHIRM_WORT.start)}
             </button>
           </div>
