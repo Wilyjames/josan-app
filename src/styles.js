@@ -13117,6 +13117,38 @@ input[type=month].inp{width:calc(15ch + 44px)}
 }
 /* ---- fin ANKER-E1-WIRTSCHAFT ---- */
 
+/* == REDESIGN-311-WIS == le verdict de la Wirtschaft prend sa ligne (fenetre 5, 01.10.2026)
+   ===================================================================
+   CET ECRAN A ETE MESURE AVANT D ETRE TOUCHE, et il a bien tenu. Les
+   dix fautes de l etalon, aux deux largeurs, sur cent quatre-vingt-trois
+   elements : aucun defilement horizontal de la page, aucune pastille
+   fendue, aucun mot coupe, aucune cible sous 44 px, aucun texte a la
+   verticale, aucun double defilement. Le seul debordement releve est
+   celui du tableau des mois, 361 px pour 303 — et il a sa sortie
+   horizontale, overflow-x:auto, qui est le patron que la maison a
+   decide pour les tableaux. Ce n est donc pas une faute, et on ne
+   redessine pas ce qui n en a pas.
+
+   UNE SEULE CHOSE, MESUREE AU TELEPHONE. La boite du verdict fait
+   144 px, SEPT lignes, et son mot de tete — « Defizit vermutet » — est
+   noye EN LIGNE dans le paragraphe qui le nuance. Le lecteur recoit
+   sept lignes de prose avant de savoir ce qu on lui dit. Le mot prend
+   donc sa ligne, et le paragraphe reste dessous, entier.
+
+   CE QU ON NE FAIT PAS, ET POURQUOI. La phrase « 936,00 EUR Kosten
+   sind nur pauschal umgelegt, nicht direkt zugeordnet » est rendue
+   DEUX fois — compte verifie dans le texte de la page : une fois comme
+   manque, une fois dans la phrase du verdict. C est bavard, et ce
+   n est pas a moi de le couper : cette seconde occurrence fait partie
+   de la garde que la clause 249 a posee, « la completude avant le mot
+   deficit ». Retirer un mot d une garde est une decision, pas une
+   retouche. La mesure est portee a Wilfrid, la phrase reste.
+
+   AUCUN ACCENT GRAVE : styles.js est un GABARIT.
+   =================================================================== */
+.wis-urteil b{display:block;margin-right:0;margin-bottom:var(--sp-1)}
+/* ---- fin REDESIGN-311-WIS ---- */
+
 /* ============================================================
    == ANKER-E2-KONDITIONEN == LE PRIX DE L HEURE, AVEC SA DATE
    30.09.2026 — phase E, mission E2, update 10 du concept, Wortlaut 219 ;
