@@ -6576,3 +6576,15 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    2 ne pouvait plus ni bâtir ni mesurer, et un agent qui tombe par manque de
    mémoire laisse un arbre à relire ; d'où la règle du WIP nommé avant tout
    arrêt, qui ne change pas.]
+
+« tu dois te synchroniser avec toutes les autres fenetres...u ne dois pas les laisser sans arbeit...tu dois t arrenger a ce qu il finissent toutes leur tache..s ils n ont plus rien a faire tu les delegues de nouvelle...tu dois tout coordonner » (01.10.2026, 13h50 à l'horloge de la machine, Wilfrid, CEO, absent, par message)
+
+[→ (303) LA FENÊTRE 1 COORDONNE TOUTES LES FENÊTRES, ET AUCUNE NE RESTE SANS
+   TRAVAIL. À chaque tour : elle lit qui est occupé et qui est libre
+   (ListAgents), elle s'assure que chaque fenêtre finit la tâche qu'elle tient,
+   et dès qu'une fenêtre rend, elle lui en donne une nouvelle, prise dans ce
+   qui n'a pas été touché (clause 296 et 298), dans les décisions à poser, ou
+   dans ce qui attend une mesure. Une fenêtre qui n'a plus rien à faire est
+   une faute de la fenêtre 1, pas de la fenêtre. Ce qui ne change pas : une
+   seule main fusionne et pousse v2-socle, un seul navigateur par compte, et
+   chaque fenêtre dit avant d'écrire dans un fichier qu'une autre tient.]
