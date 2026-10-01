@@ -300,6 +300,13 @@ export const textArt = (zeile) => {
   const ohneAttribute = String(zeile).replace(
     /(?:title|placeholder|aria-label|alt|data-l)\s*=\s*\{?\s*tt\([^)]*\)\s*\}?/g, "");
   if (/tt\(\s*["'`]/.test(ohneAttribute) || /">[^<>{}]{12,}</.test(ohneAttribute)) return "inhalt";
+  // UN LIBELLE PASSE PAR UNE VARIABLE RESTE UN LIBELLE. Mesure du 02.10 :
+  // `<div className="mainbar-t" title={tt(label)}>{tt(label)}</div>` etait
+  // range parmi les CHAMPS, parce que le seul `tt(` litteral etait dans
+  // l attribut et que celui du CONTENU porte une variable. C est pourtant un
+  // titre : il enveloppe, il s ecrit a la verticale quand on l ecrase, et il
+  // se repare comme une phrase et non comme un champ.
+  if (/>\s*\{\s*tt\s*\(/.test(ohneAttribute)) return "inhalt";
   // LE CONTENU TIENT-IL EN UN SIGNE ? On le lit entre la fin de la balise
   // ouvrante et la fermeture, sur la ligne même. Les points de code se
   // comptent par l'itérateur : un pictogramme vaut souvent deux unités UTF-16,
