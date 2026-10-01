@@ -8,8 +8,16 @@ export const meta = {
     { title: 'Vague D', detail: 'S3 (chaîne absence) + S4 (Kompass, Nicht erhalten)' },
     { title: 'Vague E', detail: 'S5 (Audit-Probe, Nachweis-Paket) + S6 (leçons)' },
     { title: 'Vague F', detail: 'S7 (Machbarkeit prüfen) + S8 (Faktenraum)' },
+    { title: 'Vague G', detail: 'L5 (mode client) + L3b (paliers suivants du Postfach)' },
+    { title: 'Vague H', detail: 'K1 (Datencenter propriétaire) + G1 (déclaration DB du 13.10, phase G)' },
+    { title: 'Vague I', detail: 'L6 (LN hors ligne) + S9 (temps réel, résilience)' },
+    { title: 'Vague J', detail: 'S10 (savoir, langues, soin) + S11 (clients, argent)' },
+    { title: 'Vague K', detail: 'S12 (hygiène, connexions, durabilité) — seule' },
   ],
 }
+// Wortlaut 276 (01.10) : TOUS les concepts donnés le 30.09 s'exécutent ; les vagues G à K
+// couvrent le reste des concepts LN digital (L5, L6), Postfach (L3b), Datencenter (K1),
+// DB (G1) et les dimensions 8 à 17 du concept smart (S9 à S12).
 // Les missions vivent dans le dépôt : adapter S si le dépôt n est pas à cet endroit.
 const S = 'C:/Users/wilfr/josan-app/docs/AUTOPILOT/REPRISE-2026-10-01/missions/'
 const SCHEMA = {
@@ -72,4 +80,36 @@ const [s7, s8] = await deux(
 )
 log(`Vague F : S7 ${s7.sha || '—'} · S8 ${s8.sha || '—'}`)
 
-return { l3, l4, i1, i2, s1, s2, s3, s4, s5, s6, s7, s8 }
+phase('Vague G')
+const [l5, l3b] = await deux(
+  () => lance('mission-l5-kundenmodus.md', 'L5 mode client (LN digital §3.5)', 'Vague G'),
+  () => lance('mission-l3b-postfach-folgepaliers.md', 'L3b Postfach, paliers §7 à §13', 'Vague G'),
+)
+log(`Vague G : L5 ${l5.sha || '—'} · L3b ${l3b.sha || '—'}`)
+
+phase('Vague H')
+const [k1, g1] = await deux(
+  () => lance('mission-k1-datencenter.md', 'K1 Datencenter propriétaire (267, v3)', 'Vague H'),
+  () => lance('mission-g1-db-erklaerung.md', 'G1 déclaration DB du 13.10 (phase G)', 'Vague H'),
+)
+log(`Vague H : K1 ${k1.sha || '—'} · G1 ${g1.sha || '—'}`)
+
+phase('Vague I')
+const [l6, s9] = await deux(
+  () => lance('mission-l6-offline-ln.md', 'L6 LN hors ligne (palier 4)', 'Vague I'),
+  () => lance('mission-s9-echtzeit-resilienz.md', 'S9 temps réel et résilience (dim. 8, 14)', 'Vague I'),
+)
+log(`Vague I : L6 ${l6.sha || '—'} · S9 ${s9.sha || '—'}`)
+
+phase('Vague J')
+const [s10, s11] = await deux(
+  () => lance('mission-s10-wissen-sprache-fuersorge.md', 'S10 savoir, langues, soin (dim. 9, 10, 12)', 'Vague J'),
+  () => lance('mission-s11-kunden-finanz.md', 'S11 clients et argent (dim. 11, 13)', 'Vague J'),
+)
+log(`Vague J : S10 ${s10.sha || '—'} · S11 ${s11.sha || '—'}`)
+
+phase('Vague K')
+const s12 = (await lance('mission-s12-hygiene-vernetzung-nachhaltigkeit.md', 'S12 hygiène, connexions, durabilité (dim. 15 à 17)', 'Vague K')) || { resume: 'TOMBÉ' }
+log(`Vague K : S12 ${s12.sha || '—'}`)
+
+return { l3, l4, i1, i2, s1, s2, s3, s4, s5, s6, s7, s8, l5, l3b, k1, g1, l6, s9, s10, s11, s12 }

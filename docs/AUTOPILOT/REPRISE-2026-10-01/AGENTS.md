@@ -28,8 +28,17 @@ Règles de tous les agents (missions dans `missions/`) : Opus 5 (`model: 'claude
 | S7 | `mission-s7-machbarkeit-pruefen.md` | aucune | aucun | ÉCRIT, jamais lancé. « Machbarkeit prüfen » pur, options A/B/C, variante tracée (concret v1 §1, entreprise vivante §8). |
 | S8 | `mission-s8-faktenraum-assistent.md` | aucune | aucun | ÉCRIT, jamais lancé. Faktenraum et formulation déterministe en six langues, sans modèle (concret v1 §3, entreprise vivante §11). |
 | L3, I1, I2 (reprise) | `mission-l3-reprise.md`, `mission-i1-reprise.md`, `mission-i2-reprise.md` | leurs branches | leurs WIP | Missions de REPRISE écrites : reset sur la branche, lecture du WIP, fusion de v2-socle d'abord, puis la mission d'origine. |
+| L5 | `mission-l5-kundenmodus.md` | aucune | aucun | ÉCRIT (01.10, 05h). Le mode client dans MaDokument (LN digital v1 §3.5, Wortlaut 260, 263 ④). |
+| L3b | `mission-l3b-postfach-folgepaliers.md` | aucune | aucun | ÉCRIT. Postfach v1 §7 à §13 (radar des LN attendus, file commune, raisons, gestes, vues et droits, passerelle, scène). |
+| K1 | `mission-k1-datencenter.md` | aucune | aucun | ÉCRIT. Datencenter v3 phase K1 (modèle, migration en fichier, portes, semis, passerelle). |
+| G1 | `mission-g1-db-erklaerung.md` | aucune | aucun | ÉCRIT. Texte de la déclaration DB du 13.10 pour Wilfrid, matrice preuve ↔ exigence, missions de la phase G. |
+| L6 | `mission-l6-offline-ln.md` | aucune | aucun | ÉCRIT. LN digital palier 4, hors ligne (stockage local conçu d'abord). |
+| S9 | `mission-s9-echtzeit-resilienz.md` | aucune | aucun | ÉCRIT. Smart dimensions 8 (temps réel, « Ich bin da », Notfall) et 14 (résilience). |
+| S10 | `mission-s10-wissen-sprache-fuersorge.md` | aucune | aucun | ÉCRIT. Smart dimensions 9, 10, 12. |
+| S11 | `mission-s11-kunden-finanz.md` | aucune | aucun | ÉCRIT. Smart dimensions 11 et 13. |
+| S12 | `mission-s12-hygiene-vernetzung-nachhaltigkeit.md` | aucune | aucun | ÉCRIT. Smart dimensions 15, 16, 17. |
 
-**Script prêt** : `workflows/workflow-reprise-01-10.js` (six vagues de deux agents : A = L3 reprise + L4 ; B = I1 + I2 reprise ; C = S1 + S2 ; D = S3 + S4 ; E = S5 + S6 ; F = S7 + S8). Le lancer d'une traite est possible mais chaque vague mérite une fusion et une chaîne avant la suivante : lancer vague par vague (copier le script et garder une seule `phase`) si l'on veut déployer entre deux.
+**Script prêt** : `workflows/workflow-reprise-01-10.js` (onze vagues : A = L3 reprise + L4 ; B = I1 + I2 reprise ; C = S1 + S2 ; D = S3 + S4 ; E = S5 + S6 ; F = S7 + S8 ; G = L5 + L3b ; H = K1 + G1 ; I = L6 + S9 ; J = S10 + S11 ; K = S12). Wortlaut 276 : tous les concepts s'exécutent. Le lancer d'une traite est possible mais chaque vague mérite une fusion et une chaîne avant la suivante : lancer vague par vague (copier le script et garder une seule `phase`) si l'on veut déployer entre deux.
 | L5 | à écrire | | | Mode client protégé dans `MaDokument` (le client signe sur l'appareil du Sakra), après M1 vérifié sur staging. |
 
 ## Ordre de lancement recommandé (deux à la fois)
