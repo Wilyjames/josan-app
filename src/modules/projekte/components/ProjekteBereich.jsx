@@ -33,6 +33,7 @@ import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { frage } from "../../../lib/frage.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 import { nachtragEinreichen } from "../../../lib/befehle.metier.js";
+import MachbarkeitPanel, { MACHBARKEIT_WIRT_ANKER } from "./MachbarkeitPanel.jsx";
 
 const CODES = FUNKTIONEN.map(fnCode);
 // 04.09.2026 — la MÊME couleur dit le même degré partout sur cet écran :
@@ -133,7 +134,11 @@ function MetaZahl({ label, wert, titel }) {
   );
 }
 
-export default function ProjekteBereich({ data, drole, akteur: akteurName, toast }) {
+// 01.10.2026 · S7 — `verf`, `antraege` et `qualis` viennent de l'hôte (App.jsx) :
+// ce sont des états de l'application, pas des magasins que ce module lit.
+// Absents, ils entrent à `null` dans « Machbarkeit prüfen », qui dit alors
+// « nicht gelesen » au lieu de rendre « faisable ».
+export default function ProjekteBereich({ data, drole, akteur: akteurName, toast, verf = null, antraege = null, qualis = null }) {
   const weeks = useMemo(() => (data && data.weeks) || [], [data]);
   // 01.10.2026 · QUI DÉCIDE A UN NOM (Wortlaut 260, n°159).
   //  Cette ligne déduisait l'acteur du PROFIL : « Administrator »,
@@ -729,6 +734,19 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           })()}
         </div>
       </section>
+
+      {/* ---- 01.10.2026 · S7 : « MACHBARKEIT PRÜFEN » (concept concret v1 §1).
+          Le panneau simule, propose A/B/C et leur prix ; un humain enregistre
+          une variante (Verlauf) et l'accepte sous conditions. Rien n'écrit le
+          Wochenplan ici. La clé suit le projet : un autre projet repart d'une
+          Anfrage neuve. ---- */}
+      <div data-anker={MACHBARKEIT_WIRT_ANKER}>
+        <MachbarkeitPanel key={projekt.id} projekt={projekt}
+          weeks={data && Array.isArray(data.weeks) ? data.weeks : null}
+          sd={data && data.stammdaten ? data.stammdaten : null}
+          verf={verf} antraege={antraege} qualis={qualis} katalogKunde={katalog}
+          drole={drole} akteur={akteur} toast={toast} />
+      </div>
 
       {/* ---- n°112 : LES BAUSTELLEN DU PROJET — Vorschläge + main ---- */}
       <section className="sec">
