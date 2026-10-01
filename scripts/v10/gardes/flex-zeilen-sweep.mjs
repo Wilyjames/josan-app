@@ -172,12 +172,19 @@ const traegtText = (zeile) => /tt\(\s*["'`]/.test(zeile) || /">[^<>{}]{12,}</.te
  *  on ne retient que le zéro explicite.
  */
 const BODEN_CACHE = new Map();
-function bodenNull(R, reihe, spalte, breite = 375) {
+function bodenNull(R, reihe, klassen, breite = 375) {
+  const spalte = Array.isArray(klassen) ? klassen.join(".") : klassen;
   // Une résolution parcourt toute la feuille : sans mémoire, le balayage
   // refaisait le même calcul des centaines de fois (189 s mesurées).
   const schluessel = `${reihe}|${spalte}|${breite}`;
   if (BODEN_CACHE.has(schluessel)) return BODEN_CACHE.get(schluessel);
-  const pile = [{ tag: "div", classes: [reihe], attrs: {} }, { tag: "span", classes: [spalte], attrs: {} }];
+  // TOUTES LES CLASSES DE L ÉLÉMENT, ensemble : un élément n a qu UN
+  // `min-width`, résolu sur sa pile entière. En résolvant classe par classe,
+  // cet instrument accusait un élément `class="sec-t no-print"` par sa classe
+  // utilitaire alors que l autre lui donnait son plancher — cinquième
+  // calibrage, même famille d erreur que le deuxième.
+  const pile = [{ tag: "div", classes: [reihe], attrs: {} },
+    { tag: "span", classes: Array.isArray(klassen) ? klassen : [klassen], attrs: {} }];
   const m = R.rechnen(pile, { breite });
   const min = m.get("min-width");
   const r = !!min && String(min.wert).trim() === "0";
@@ -213,8 +220,9 @@ function balayage({ reihen, wachs, fest }, R) {
       // accuse une correction est pire qu un outil muet.
       const wachsende = kl.filter((c) => wachs.has(c));
       // LE ZÉRO EXPLICITE, pas l absence : c est lui qui retire le plancher
-      // naturel de CSS et laisse la colonne descendre sous son contenu.
-      const waechst = wachsende.find((c) => bodenNull(R, reihe.klasse, c));
+      // naturel de CSS et laisse la colonne descendre sous son contenu. Et il
+      // se résout sur TOUTES les classes de l élément, pas sur la première.
+      const waechst = wachsende.length && bodenNull(R, reihe.klasse, kl) ? wachsende[0] : null;
       if (waechst && traegtText(z)) {
         const knoepfe = buttonsUm(zeilen, i);
         if (knoepfe > 0) {

@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-01T12:33:19.819Z",
+ "erzeugtAm": "2026-10-01T12:55:44.389Z",
  "quelle": "scripts/v10/gardes/flex-zeilen-sweep.mjs",
  "vokabular": {
   "reihen": 317,
@@ -7,17 +7,16 @@
   "festeBreiten": 11
  },
  "summe": {
-  "ohneBoden": 83,
+  "ohneBoden": 23,
   "festeBreite": 303,
   "nichtGelesen": 364,
-  "dateien": 68
+  "dateien": 66
  },
  "proDatei": {
-  "src/legacy/App.jsx": 56,
+  "src/legacy/App.jsx": 48,
   "src/modules/abschluss/components/MonatsAbschluss.jsx": 2,
   "src/modules/anschlaege/components/SchwarzesBrett.jsx": 4,
-  "src/modules/antraege/components/MaSonstigeAntraege.jsx": 2,
-  "src/modules/antraege/components/SonstigeAntraegeBereich.jsx": 14,
+  "src/modules/antraege/components/SonstigeAntraegeBereich.jsx": 7,
   "src/modules/bestaetigung/components/SchichtBestaetigung.jsx": 1,
   "src/modules/bestaetigung/components/UnbestaetigtBoard.jsx": 2,
   "src/modules/chat/components/MaChatSchichten.jsx": 1,
@@ -28,23 +27,22 @@
   "src/modules/diagnose/components/DiagnoseView.jsx": 2,
   "src/modules/diagnose/components/GateSweepTafel.jsx": 4,
   "src/modules/dokumentation/components/DokumentationBereich.jsx": 1,
-  "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx": 5,
-  "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx": 2,
+  "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx": 4,
+  "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx": 3,
   "src/modules/einsatzsteuerung/components/AdressenErfassen.jsx": 1,
   "src/modules/einsatzsteuerung/components/BaustelleEigentum.jsx": 1,
   "src/modules/einsatzsteuerung/components/DistanzKorrektur.jsx": 2,
-  "src/modules/einsatzsteuerung/components/SchichtDetail.jsx": 19,
-  "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx": 7,
+  "src/modules/einsatzsteuerung/components/SchichtDetail.jsx": 18,
+  "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx": 6,
   "src/modules/fahrgemeinschaft/components/FgNichtOptimiert.jsx": 4,
   "src/modules/fahrgemeinschaft/components/FgProbleme.jsx": 2,
   "src/modules/fahrgemeinschaft/components/FgStatistik.jsx": 5,
   "src/modules/fahrgemeinschaft/components/FgVorschlaege.jsx": 9,
-  "src/modules/fuhrpark/components/FuhrparkBereich.jsx": 29,
+  "src/modules/fuhrpark/components/FuhrparkBereich.jsx": 16,
   "src/modules/koordination/components/BerichtLeser.jsx": 1,
-  "src/modules/koordination/components/GfCockpit.jsx": 1,
-  "src/modules/koordination/components/TeamleiterBereich.jsx": 8,
-  "src/modules/kraftstoff/components/LeitstandAnfragen.jsx": 5,
-  "src/modules/kraftstoff/components/LeitstandBelege.jsx": 3,
+  "src/modules/koordination/components/TeamleiterBereich.jsx": 7,
+  "src/modules/kraftstoff/components/LeitstandAnfragen.jsx": 3,
+  "src/modules/kraftstoff/components/LeitstandBelege.jsx": 2,
   "src/modules/kraftstoff/components/MeineAnfragen.jsx": 4,
   "src/modules/kraftstoff/components/TransaktionsChat.jsx": 1,
   "src/modules/ln/components/LnDossier.jsx": 1,
@@ -62,24 +60,24 @@
   "src/modules/lohn/components/LohnabzuegeTab.jsx": 2,
   "src/modules/lohn/components/LohnBereich.jsx": 2,
   "src/modules/lohn/components/NachweisTab.jsx": 2,
-  "src/modules/material/components/MaterialAktionSheet.jsx": 4,
-  "src/modules/material/components/MaterialVerfolgung.jsx": 8,
+  "src/modules/material/components/MaterialAktionSheet.jsx": 2,
+  "src/modules/material/components/MaterialVerfolgung.jsx": 7,
   "src/modules/notation/components/MaStellungnahme.jsx": 1,
-  "src/modules/notation/components/StellungnahmeBereich.jsx": 15,
+  "src/modules/notation/components/StellungnahmeBereich.jsx": 10,
   "src/modules/notifications/components/NotificationCenter.jsx": 4,
-  "src/modules/projekte/components/ProjekteBereich.jsx": 7,
-  "src/modules/statistik/components/StatistikBereich.jsx": 6,
+  "src/modules/projekte/components/ProjekteBereich.jsx": 5,
+  "src/modules/statistik/components/StatistikBereich.jsx": 5,
   "src/modules/statistik/components/Wirtschaft.jsx": 2,
   "src/modules/statistik/components/WirtschaftCockpit.jsx": 5,
   "src/modules/todo/components/AufgabePanel.jsx": 1,
-  "src/modules/todo/components/TodoEcke.jsx": 9,
+  "src/modules/todo/components/TodoEcke.jsx": 6,
   "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx": 2,
   "src/modules/unterkunft/components/UnterkunftHaeuser.jsx": 3,
   "src/modules/unterkunft/components/UnterkunftUebersicht.jsx": 2,
   "src/modules/unterkunft/components/UnterkunftVertraege.jsx": 6,
   "src/modules/unterkunft/components/UnterkunftZuordnungen.jsx": 3,
   "src/modules/verlauf/components/VerlaufView.jsx": 5,
-  "src/modules/verwaltung/components/VerwaltungBereich.jsx": 22,
+  "src/modules/verwaltung/components/VerwaltungBereich.jsx": 13,
   "src/modules/zeitbefund/components/Zeiterfassung.jsx": 8
  },
  "faelle": [
@@ -174,24 +172,6 @@
    "text": "<td><input className=\"inp cell\" defaultValue={(sd.baustellenAdr||{})[b.name]||\"\"} placehol"
   },
   {
-   "art": "ohne_boden",
-   "datei": "src/legacy/App.jsx",
-   "zeile": 13093,
-   "reihe": "kf-item-h",
-   "spalte": "hint",
-   "knoepfe": 2,
-   "text": "{!vs.length&&<div className=\"hint\">{tt(\"Diese Baustelle wurde noch nie mit Material geplan"
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/legacy/App.jsx",
-   "zeile": 13094,
-   "reihe": "kf-item-h",
-   "spalte": "hint",
-   "knoepfe": 2,
-   "text": "{vs.length>0&&!neu.length&&<div className=\"hint\">{tt(\"Alles Vorgeschlagene steht schon in "
-  },
-  {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
    "zeile": 13114,
@@ -228,15 +208,6 @@
    "text": "<select className=\"inp cell\" style={{width:\"auto\"}} value={vSchicht}"
   },
   {
-   "art": "ohne_boden",
-   "datei": "src/legacy/App.jsx",
-   "zeile": 13213,
-   "reihe": "kf-lt-akt",
-   "spalte": "lbl",
-   "knoepfe": 4,
-   "text": "<label className=\"lbl\">{tt(\"Bezeichnung\")} *"
-  },
-  {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
    "zeile": 13214,
@@ -246,15 +217,6 @@
    "text": "<input className=\"inp\" value={invForm.name} onChange={e=>setInvForm({...invForm,name:e.tar"
   },
   {
-   "art": "ohne_boden",
-   "datei": "src/legacy/App.jsx",
-   "zeile": 13215,
-   "reihe": "kf-lt-akt",
-   "spalte": "lbl",
-   "knoepfe": 4,
-   "text": "<label className=\"lbl\">{tt(\"Kategorie\")}"
-  },
-  {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
    "zeile": 13216,
@@ -262,15 +224,6 @@
    "spalte": "inp",
    "breite": "150px",
    "text": "<select className=\"inp\" value={invForm.kategorie} onChange={e=>setInvForm({...invForm,kate"
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/legacy/App.jsx",
-   "zeile": 13218,
-   "reihe": "kf-lt-akt",
-   "spalte": "lbl",
-   "knoepfe": 4,
-   "text": "<label className=\"lbl\">{tt(\"Gruppe\")}"
   },
   {
    "art": "feste_breite",
@@ -498,15 +451,6 @@
    "text": "<DatumFeld className=\"inp\" title={tt(\"Ablaufdatum\")} value={abl} onChange={e=>setAbl(e.tar"
   },
   {
-   "art": "ohne_boden",
-   "datei": "src/legacy/App.jsx",
-   "zeile": 15388,
-   "reihe": "kf-item-h",
-   "spalte": "hint",
-   "knoepfe": 3,
-   "text": "<div className=\"hint\">{tt(\"Wähle alle Profile dieses Kontos. Das erste ist die Standardrol"
-  },
-  {
    "art": "feste_breite",
    "datei": "src/legacy/App.jsx",
    "zeile": 16156,
@@ -523,24 +467,6 @@
    "spalte": "inp",
    "breite": "150px",
    "text": "<input className=\"inp pause-in\" type=\"number\" step=\"5\" min=\"0\" value={r.min} {...pauseSpur"
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/legacy/App.jsx",
-   "zeile": 17161,
-   "reihe": "kf-item-h",
-   "spalte": "grow",
-   "knoepfe": 1,
-   "text": "<span className=\"grow\"/><span className=\"kf-chip blau\">{tt(\"aktuell\")}</span></div>"
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/legacy/App.jsx",
-   "zeile": 17379,
-   "reihe": "kf-item-h",
-   "spalte": "grow",
-   "knoepfe": 4,
-   "text": "<span className=\"grow\"/><span className=\"kf-chip blau\">{tt(\"bei mir\")}</span></div>"
   },
   {
    "art": "feste_breite",
@@ -642,33 +568,6 @@
    "text": "<DatumFeld className=\"inp\" value={bearb.gueltigBis || \"\"}"
   },
   {
-   "art": "ohne_boden",
-   "datei": "src/modules/antraege/components/MaSonstigeAntraege.jsx",
-   "zeile": 376,
-   "reihe": "kf-item-h",
-   "spalte": "kf-item-t",
-   "knoepfe": 1,
-   "text": "<b className=\"kf-item-t\">🔄 {a.name || tt(\"Ein Kollege\")}</b>"
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/modules/antraege/components/MaSonstigeAntraege.jsx",
-   "zeile": 400,
-   "reihe": "kf-lt-akt",
-   "spalte": "sec-t",
-   "knoepfe": 3,
-   "text": "<span className=\"sec-t\">{tt(\"VORSCHUSS BEANTRAGEN\")}</span>"
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
-   "zeile": 199,
-   "reihe": "kf-lt-akt",
-   "spalte": "lbl",
-   "knoepfe": 2,
-   "text": "<label className=\"lbl grow\" style={{ minWidth: 0 }}>{tt(\"Notiz (Dokumentation)\")}"
-  },
-  {
    "art": "feste_breite",
    "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
    "zeile": 200,
@@ -676,15 +575,6 @@
    "spalte": "inp",
    "breite": "150px",
    "text": "<textarea className=\"inp ta\" rows={3}"
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
-   "zeile": 239,
-   "reihe": "kf-lt-akt",
-   "spalte": "lbl",
-   "knoepfe": 1,
-   "text": "<label className=\"lbl grow\" style={{ minWidth: 0 }}>{tt(\"Grund (Pflicht)\")}"
   },
   {
    "art": "feste_breite",
@@ -696,15 +586,6 @@
    "text": "<textarea className=\"inp ta\" rows={3}"
   },
   {
-   "art": "ohne_boden",
-   "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
-   "zeile": 256,
-   "reihe": "kf-lt-akt",
-   "spalte": "lbl",
-   "knoepfe": 2,
-   "text": "<label className=\"lbl grow\" style={{ minWidth: 0 }}>{tt(\"Grund (Pflicht)\")}"
-  },
-  {
    "art": "feste_breite",
    "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
    "zeile": 257,
@@ -712,15 +593,6 @@
    "spalte": "inp",
    "breite": "150px",
    "text": "<textarea className=\"inp ta\" rows={3}"
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
-   "zeile": 279,
-   "reihe": "kf-lt-akt",
-   "spalte": "lbl",
-   "knoepfe": 1,
-   "text": "<label className=\"lbl grow\" style={{ minWidth: 0 }}>{tt(\"Grund (Pflicht)\")}"
   },
   {
    "art": "feste_breite",
@@ -732,15 +604,6 @@
    "text": "<textarea className=\"inp ta\" rows={3}"
   },
   {
-   "art": "ohne_boden",
-   "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
-   "zeile": 339,
-   "reihe": "kf-lt-akt",
-   "spalte": "lbl",
-   "knoepfe": 1,
-   "text": "<label className=\"lbl grow\" style={{ minWidth: 0 }}>{tt(\"Grund (Pflicht)\")}"
-  },
-  {
    "art": "feste_breite",
    "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
    "zeile": 340,
@@ -750,15 +613,6 @@
    "text": "<textarea className=\"inp ta\" rows={3}"
   },
   {
-   "art": "ohne_boden",
-   "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
-   "zeile": 394,
-   "reihe": "kf-lt-akt",
-   "spalte": "lbl",
-   "knoepfe": 3,
-   "text": "<label className=\"lbl\">{tt(\"Tatsächliche Ankunft\")}</label>"
-  },
-  {
    "art": "feste_breite",
    "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
    "zeile": 395,
@@ -766,15 +620,6 @@
    "spalte": "inp",
    "breite": "150px",
    "text": "<input className=\"inp\" type=\"datetime-local\" value={am}"
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/modules/antraege/components/SonstigeAntraegeBereich.jsx",
-   "zeile": 397,
-   "reihe": "kf-lt-akt",
-   "spalte": "lbl",
-   "knoepfe": 3,
-   "text": "<label className=\"lbl\">{tt(\"Grund (Pflicht)\")}</label>"
   },
   {
    "art": "feste_breite",
@@ -1155,15 +1000,6 @@
    "text": "<textarea className=\"inp grow\" rows={2} placeholder={tt(\"Antwort — sie bleibt am Fall\")}"
   },
   {
-   "art": "ohne_boden",
-   "datei": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
-   "zeile": 480,
-   "reihe": "kf-lt-akt",
-   "spalte": "sec-t",
-   "knoepfe": 1,
-   "text": "<span className=\"sec-t\">{tt(\"BEENDETE SCHICHTEN\")} ({sichtbar.length})</span></div>"
-  },
-  {
    "art": "feste_breite",
    "datei": "src/modules/durchfuehrung/components/DurchfuehrungBoard.jsx",
    "zeile": 557,
@@ -1189,6 +1025,15 @@
    "spalte": "inp",
    "breite": "150px",
    "text": "<input className=\"inp mini\" placeholder={tt(\"Ist bis\")} aria-label={tt(\"Ist bis\")}"
+  },
+  {
+   "art": "ohne_boden",
+   "datei": "src/modules/durchfuehrung/components/PraesenzKontrolle.jsx",
+   "zeile": 603,
+   "reihe": "pk-z",
+   "spalte": "no-print",
+   "knoepfe": 1,
+   "text": "{gesteSpalte && (<span className=\"pk-z pk-geste no-print\" data-l={tt(\"Aktion\")}>"
   },
   {
    "art": "feste_breite",
@@ -1328,15 +1173,6 @@
   {
    "art": "ohne_boden",
    "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
-   "zeile": 477,
-   "reihe": "sd-zeile",
-   "spalte": "sd-wert",
-   "knoepfe": 1,
-   "text": "<span className=\"sd-wert sd-eigentum-f\">{tt(\"Firma\")}</span>"
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/modules/einsatzsteuerung/components/SchichtDetail.jsx",
    "zeile": 479,
    "reihe": "sd-zeile",
    "spalte": "sd-wert",
@@ -1396,15 +1232,6 @@
    "spalte": "inp",
    "breite": "150px",
    "text": "<input className=\"inp\" value={neueBemerkung} aria-label={tt(\"Neue Bemerkung\")}"
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx",
-   "zeile": 282,
-   "reihe": "kf-lt-akt",
-   "spalte": "lbl",
-   "knoepfe": 1,
-   "text": "<label className=\"lbl\">{tt(\"Tag\")}"
   },
   {
    "art": "feste_breite",
@@ -1659,15 +1486,6 @@
    "text": "<input className=\"inp\" type=\"number\" step=\"0.1\" min=\"0\" inputMode=\"decimal\""
   },
   {
-   "art": "ohne_boden",
-   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-   "zeile": 278,
-   "reihe": "kf-item-h",
-   "spalte": "lbl",
-   "knoepfe": 1,
-   "text": "<label className=\"lbl\">{tt(\"Kennzeichen\")} *"
-  },
-  {
    "art": "feste_breite",
    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
    "zeile": 279,
@@ -1677,15 +1495,6 @@
    "text": "<input className=\"inp\" value={f.kennzeichen} placeholder=\"GG-JS 123\""
   },
   {
-   "art": "ohne_boden",
-   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-   "zeile": 281,
-   "reihe": "kf-item-h",
-   "spalte": "lbl",
-   "knoepfe": 1,
-   "text": "<label className=\"lbl\">{tt(\"Bezeichnung (z. B. VW Caddy)\")}"
-  },
-  {
    "art": "feste_breite",
    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
    "zeile": 282,
@@ -1693,15 +1502,6 @@
    "spalte": "inp",
    "breite": "150px",
    "text": "<input className=\"inp\" value={f.name || \"\"}"
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-   "zeile": 284,
-   "reihe": "kf-item-h",
-   "spalte": "lbl",
-   "knoepfe": 1,
-   "text": "<div className=\"lbl\">{tt(\"Fahrzeugtyp\")}"
   },
   {
    "art": "ohne_boden",
@@ -1749,15 +1549,6 @@
    "text": "<input className=\"inp sm w-menge\" type=\"number\" min=\"0\" inputMode=\"numeric\""
   },
   {
-   "art": "ohne_boden",
-   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-   "zeile": 799,
-   "reihe": "kf-item-h",
-   "spalte": "no-print",
-   "knoepfe": 1,
-   "text": "<button className=\"linkbtn no-print\" onClick={() => setHistorie((x) => !x)}>🕓 {tt(\"Histor"
-  },
-  {
    "art": "feste_breite",
    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
    "zeile": 817,
@@ -1776,42 +1567,6 @@
    "text": "<input className=\"inp search\" style={{ margin: \"8px 0\" }} placeholder={tt(\"Mitarbeiter suc"
   },
   {
-   "art": "ohne_boden",
-   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-   "zeile": 897,
-   "reihe": "kf-lt-akt",
-   "spalte": "lbl",
-   "knoepfe": 2,
-   "text": "<label className=\"lbl\">{tt(\"Führerschein-Nr.\")} *<input className=\"inp\" value={edit.nummer"
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-   "zeile": 898,
-   "reihe": "kf-lt-akt",
-   "spalte": "lbl",
-   "knoepfe": 2,
-   "text": "<label className=\"lbl\">{tt(\"Klasse\")}<select className=\"inp\" value={edit.klasse || \"B\"} on"
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-   "zeile": 900,
-   "reihe": "kf-lt-akt",
-   "spalte": "lbl",
-   "knoepfe": 2,
-   "text": "<label className=\"lbl\">{tt(\"Gültig bis\")}<DatumFeld className=\"inp\" value={edit.gueltigBis"
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-   "zeile": 1043,
-   "reihe": "kf-lt-akt",
-   "spalte": "lbl",
-   "knoepfe": 1,
-   "text": "<label className=\"lbl\">{tt(\"Art\")}"
-  },
-  {
    "art": "feste_breite",
    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
    "zeile": 1044,
@@ -1823,29 +1578,11 @@
   {
    "art": "ohne_boden",
    "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-   "zeile": 1073,
-   "reihe": "kf-item-h",
-   "spalte": "no-print",
-   "knoepfe": 1,
-   "text": "<LeseKnopf className=\"linkbtn no-print\" onClick={() => oeffnen(d)}>👁 {tt(\"Öffnen\")}</Lese"
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
    "zeile": 1192,
    "reihe": "kf-item-h",
    "spalte": "no-print",
    "knoepfe": 1,
    "text": "<button className=\"btn-prim fp-einst-btn no-print\" onClick={() => beantworten(a)}>✓ {tt(\"B"
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-   "zeile": 1315,
-   "reihe": "kf-item-h",
-   "spalte": "lbl",
-   "knoepfe": 4,
-   "text": "<label className=\"lbl\">{tt(\"ADAC-Nr. (optional)\")}"
   },
   {
    "art": "feste_breite",
@@ -1855,33 +1592,6 @@
    "spalte": "inp",
    "breite": "150px",
    "text": "<input className=\"inp\" value={edit.adacNummer || \"\"} onChange={(e) => setEdit({ ...edit, a"
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-   "zeile": 1317,
-   "reihe": "kf-item-h",
-   "spalte": "lbl",
-   "knoepfe": 4,
-   "text": "<label className=\"lbl\">{tt(\"ADAC gültig bis (optional)\")}"
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-   "zeile": 1685,
-   "reihe": "kf-item-h",
-   "spalte": "no-print",
-   "knoepfe": 3,
-   "text": "{e.dateiId && <button className=\"linkbtn no-print\" onClick={() => anhangOeffnen(e)}>📎 {tt"
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/modules/fuhrpark/components/FuhrparkBereich.jsx",
-   "zeile": 1701,
-   "reihe": "kf-lt-akt",
-   "spalte": "lbl",
-   "knoepfe": 5,
-   "text": "<label className=\"lbl\">{tt(\"Kosten €\")}"
   },
   {
    "art": "feste_breite",
@@ -1909,24 +1619,6 @@
    "spalte": "inp",
    "breite": "150px",
    "text": "<select className=\"inp\" data-anker=\"bericht-leser-aufgabe-wahl\""
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/modules/koordination/components/GfCockpit.jsx",
-   "zeile": 870,
-   "reihe": "kf-lt-akt",
-   "spalte": "sec-t",
-   "knoepfe": 1,
-   "text": "<span className=\"sec-t\">{tt(\"ALLE BERICHTE\")}</span>"
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/modules/koordination/components/TeamleiterBereich.jsx",
-   "zeile": 331,
-   "reihe": "kf-lt-akt",
-   "spalte": "sec-t",
-   "knoepfe": 3,
-   "text": "<span className=\"sec-t\">{tt(\"ARCHIV\")} ({archiv.length})</span>"
   },
   {
    "art": "feste_breite",
@@ -2001,15 +1693,6 @@
    "text": "? <input className=\"inp kf-betrag\" type=\"number\" step=\"0.01\" min=\"0\" inputMode=\"decimal\""
   },
   {
-   "art": "ohne_boden",
-   "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-   "zeile": 380,
-   "reihe": "kf-lt-akt",
-   "spalte": "lbl",
-   "knoepfe": 3,
-   "text": "<label className=\"lbl\">{tt(\"Freigegeben\")}</label>"
-  },
-  {
    "art": "feste_breite",
    "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
    "zeile": 381,
@@ -2017,15 +1700,6 @@
    "spalte": "inp",
    "breite": "150px",
    "text": "<input className=\"inp kf-betrag\" type=\"number\" step=\"0.01\" min=\"0\" inputMode=\"decimal\""
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/modules/kraftstoff/components/LeitstandAnfragen.jsx",
-   "zeile": 479,
-   "reihe": "kf-lt-akt",
-   "spalte": "lbl",
-   "knoepfe": 4,
-   "text": "<label className=\"lbl\">{tt(\"Ablehnungsgrund (Pflicht — der Mitarbeiter sieht ihn)\")}</labe"
   },
   {
    "art": "feste_breite",
@@ -2044,15 +1718,6 @@
    "spalte": "inp",
    "breite": "150px",
    "text": "<input className=\"inp kf-betrag\" type=\"number\" step=\"0.01\" min=\"0\" inputMode=\"decimal\""
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/modules/kraftstoff/components/LeitstandBelege.jsx",
-   "zeile": 309,
-   "reihe": "kf-lt-akt",
-   "spalte": "lbl",
-   "knoepfe": 4,
-   "text": "<label className=\"lbl grow\">{tt(\"Grund des Verlusts\")}"
   },
   {
    "art": "feste_breite",
@@ -2541,15 +2206,6 @@
    "text": "<select className=\"inp\" value={monat} onChange={(e) => setMonat(e.target.value)}>"
   },
   {
-   "art": "ohne_boden",
-   "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
-   "zeile": 332,
-   "reihe": "kf-lt-akt",
-   "spalte": "lbl",
-   "knoepfe": 2,
-   "text": "<label className=\"lbl\">{tt(\"Von welcher Baustelle zurück?\")} *"
-  },
-  {
    "art": "feste_breite",
    "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
    "zeile": 333,
@@ -2557,15 +2213,6 @@
    "spalte": "inp",
    "breite": "150px",
    "text": "<select className=\"inp\" value={baustelle} onChange={(e) => setBaustelle(e.target.value)}>"
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/modules/material/components/MaterialAktionSheet.jsx",
-   "zeile": 336,
-   "reihe": "kf-lt-akt",
-   "spalte": "lbl",
-   "knoepfe": 2,
-   "text": "<label className=\"lbl\">{tt(\"Menge\")} *"
   },
   {
    "art": "feste_breite",
@@ -2602,15 +2249,6 @@
    "spalte": "inp",
    "breite": "150px",
    "text": "<select className=\"inp sm\" value={a.art || \"\"}"
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/modules/material/components/MaterialVerfolgung.jsx",
-   "zeile": 1099,
-   "reihe": "kf-lt-akt",
-   "spalte": "lbl",
-   "knoepfe": 4,
-   "text": "<label className=\"lbl\" style={{ flex: \"1 1 220px\" }}>{tt(\"Warum wird die Rückgabe abgelehn"
   },
   {
    "art": "feste_breite",
@@ -2685,24 +2323,6 @@
    "text": "<textarea className=\"inp ta\" rows={2} value={f.text} onChange={(e) => patch({ text: e.targ"
   },
   {
-   "art": "ohne_boden",
-   "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
-   "zeile": 181,
-   "reihe": "kf-item-h",
-   "spalte": "hint",
-   "knoepfe": 1,
-   "text": "<div className=\"hint\">{tt(\"Gilt ab sofort für NEUE Ereignisse — bereits erfasste Bewertung"
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
-   "zeile": 184,
-   "reihe": "kf-item-h",
-   "spalte": "lbl",
-   "knoepfe": 1,
-   "text": "<label className=\"lbl\">{tt(\"Startwert\")}"
-  },
-  {
    "art": "feste_breite",
    "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
    "zeile": 185,
@@ -2710,15 +2330,6 @@
    "spalte": "inp",
    "breite": "150px",
    "text": "<input className=\"inp w-menge\" type=\"number\" min={1} max={100} value={r.startwert}"
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
-   "zeile": 187,
-   "reihe": "kf-item-h",
-   "spalte": "lbl",
-   "knoepfe": 1,
-   "text": "<label className=\"lbl\">{tt(\"Stufe „gut“ ab\")}"
   },
   {
    "art": "feste_breite",
@@ -2737,15 +2348,6 @@
    "spalte": "inp",
    "breite": "150px",
    "text": "<input className=\"inp w-menge\" type=\"number\" value={r.stufen.mittel}"
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
-   "zeile": 400,
-   "reihe": "kf-lt-akt",
-   "spalte": "lbl",
-   "knoepfe": 2,
-   "text": "<label className=\"lbl st-akt-l\">{tt(\"Eingegangen am\")}"
   },
   {
    "art": "feste_breite",
@@ -2775,15 +2377,6 @@
    "text": "<input className=\"inp sm w-kurz\" aria-label={tt(\"Begründung\")}"
   },
   {
-   "art": "ohne_boden",
-   "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
-   "zeile": 875,
-   "reihe": "kf-item-h",
-   "spalte": "kf-item-t",
-   "knoepfe": 1,
-   "text": "<b className=\"kf-item-t\">☆ {tt(\"Noch keine Bewertungen.\")} ({ohneNote.length})</b>"
-  },
-  {
    "art": "feste_breite",
    "datei": "src/modules/notation/components/StellungnahmeBereich.jsx",
    "zeile": 878,
@@ -2797,7 +2390,7 @@
    "datei": "src/modules/notifications/components/NotificationCenter.jsx",
    "zeile": 86,
    "reihe": "nc-rueck",
-   "spalte": "nc-rueck-g",
+   "spalte": "inp",
    "knoepfe": 2,
    "text": "<input className=\"inp nc-rueck-g\" placeholder={tt(\"Grund (Pflicht)\")}"
   },
@@ -2815,7 +2408,7 @@
    "datei": "src/modules/notifications/components/NotificationCenter.jsx",
    "zeile": 249,
    "reihe": "nc-aktionen",
-   "spalte": "nc-grund",
+   "spalte": "inp",
    "knoepfe": 1,
    "text": "<input className=\"inp nc-grund\" placeholder={tt(\"Grund der Ablehnung (optional)\")}"
   },
@@ -2829,15 +2422,6 @@
    "text": "<input className=\"inp nc-grund\" placeholder={tt(\"Grund der Ablehnung (optional)\")}"
   },
   {
-   "art": "ohne_boden",
-   "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-   "zeile": 552,
-   "reihe": "kf-item-h",
-   "spalte": "kf-item-t",
-   "knoepfe": 2,
-   "text": "<b className=\"kf-item-t\">{tt(\"Baustellen-Register — nach Kunde, Projekt-Nr, A-Nummer, SAP\""
-  },
-  {
    "art": "feste_breite",
    "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
    "zeile": 554,
@@ -2845,15 +2429,6 @@
    "spalte": "inp",
    "breite": "150px",
    "text": "<input className=\"inp w-kurz no-print\" value={registerSuche}"
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/modules/projekte/components/ProjekteBereich.jsx",
-   "zeile": 559,
-   "reihe": "kf-item-h",
-   "spalte": "hint",
-   "knoepfe": 1,
-   "text": "<div className=\"hint\">{tt(\"Nichts gefunden — das Register füllt sich aus dem Wochenplan (K"
   },
   {
    "art": "feste_breite",
@@ -2926,15 +2501,6 @@
    "spalte": "inp",
    "breite": "150px",
    "text": "<input className=\"inp w-menge\" type=\"number\" inputMode=\"numeric\" value={a.prozent} placeho"
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/modules/statistik/components/StatistikBereich.jsx",
-   "zeile": 1695,
-   "reihe": "kf-item-h",
-   "spalte": "kf-item-g",
-   "knoepfe": 1,
-   "text": "<div className=\"kf-item-g\">{tt(\"Größter Kostenposten\")}: {tt((top && top.label) || \"—\")} {"
   },
   {
    "art": "feste_breite",
@@ -3018,24 +2584,6 @@
    "text": "className=\"inp\""
   },
   {
-   "art": "ohne_boden",
-   "datei": "src/modules/todo/components/TodoEcke.jsx",
-   "zeile": 216,
-   "reihe": "kf-item-h",
-   "spalte": "kf-item-t",
-   "knoepfe": 1,
-   "text": "<b className=\"kf-item-t\">📤 {tt(\"Bericht\")}</b>"
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/modules/todo/components/TodoEcke.jsx",
-   "zeile": 224,
-   "reihe": "kf-item-h",
-   "spalte": "lbl",
-   "knoepfe": 1,
-   "text": "<span className=\"lbl\">{tt(\"Zeitraum\")} *</span>"
-  },
-  {
    "art": "feste_breite",
    "datei": "src/modules/todo/components/TodoEcke.jsx",
    "zeile": 589,
@@ -3088,15 +2636,6 @@
    "spalte": "inp",
    "breite": "150px",
    "text": "<input className=\"inp\" type=\"file\" accept=\"image/*,application/pdf\""
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/modules/todo/components/TodoEcke.jsx",
-   "zeile": 823,
-   "reihe": "kf-item-h",
-   "spalte": "btn-ghost",
-   "knoepfe": 1,
-   "text": "<button className=\"btn-ghost sm no-print\" onClick={() => uebernehmen(d)}>＋ {tt(\"Übernehmen"
   },
   {
    "art": "feste_breite",
@@ -3315,15 +2854,6 @@
    "text": "<input className=\"inp\" value={fnText} onChange={(e) => setFnText(e.target.value)} />"
   },
   {
-   "art": "ohne_boden",
-   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-   "zeile": 1082,
-   "reihe": "kf-lt-akt",
-   "spalte": "lbl",
-   "knoepfe": 1,
-   "text": "<label className=\"lbl\">{tt(\"Dokumenttyp\")} *"
-  },
-  {
    "art": "feste_breite",
    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
    "zeile": 1083,
@@ -3342,33 +2872,6 @@
    "text": "<select className=\"inp w-text no-print\" value={dossierMa}"
   },
   {
-   "art": "ohne_boden",
-   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-   "zeile": 1685,
-   "reihe": "kf-item-h",
-   "spalte": "fns",
-   "knoepfe": 1,
-   "text": ": <span className=\"fns\">({tt(\"kein Formular beigefügt\")})</span>}"
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-   "zeile": 1687,
-   "reihe": "kf-item-h",
-   "spalte": "fns",
-   "knoepfe": 1,
-   "text": "<span className=\"fns\">{tt(\"eingereicht\")}: {a.erstellt ? berlinZeit(a.erstellt) : \"—\"}</sp"
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-   "zeile": 1693,
-   "reihe": "kf-item-h",
-   "spalte": "kf-item-g",
-   "knoepfe": 1,
-   "text": "<div className=\"kf-item-g\">{a.status === \"genehmigt\" ? \"✅\" : a.status === \"abgelehnt\" ? \"❌"
-  },
-  {
    "art": "feste_breite",
    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
    "zeile": 1941,
@@ -3376,24 +2879,6 @@
    "spalte": "inp",
    "breite": "150px",
    "text": "<input className=\"inp w-betrag\" type=\"number\" step=\"0.01\" min=\"0\" inputMode=\"decimal\""
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-   "zeile": 1955,
-   "reihe": "kf-item-h",
-   "spalte": "grow",
-   "knoepfe": 1,
-   "text": "<span className=\"grow\" /><span className=\"fns\">* {tt(\"Pflicht\")}</span></div>"
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-   "zeile": 1957,
-   "reihe": "kf-item-h",
-   "spalte": "lbl",
-   "knoepfe": 1,
-   "text": "<label className=\"lbl\">{tt(\"Kategorie\")} *"
   },
   {
    "art": "feste_breite",
@@ -3441,33 +2926,6 @@
    "text": "<DatumFeld className=\"inp\" value={form.datum || \"\"} onChange={(e) => setForm({ ...form, da"
   },
   {
-   "art": "ohne_boden",
-   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-   "zeile": 2250,
-   "reihe": "kf-item-h",
-   "spalte": "btn-ghost",
-   "knoepfe": 2,
-   "text": "<button className=\"btn-ghost sm no-print\" onClick={() => oeffnen(d)}>🔓 {tt(\"Öffnen (proto"
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-   "zeile": 2253,
-   "reihe": "kf-item-h",
-   "spalte": "no-print",
-   "knoepfe": 2,
-   "text": "<button className=\"linkbtn del no-print\" title={tt(\"Dokument löschen\")}"
-  },
-  {
-   "art": "ohne_boden",
-   "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
-   "zeile": 2397,
-   "reihe": "kf-item-h",
-   "spalte": "sec-t",
-   "knoepfe": 1,
-   "text": "<span className=\"sec-t\">{tt(\"PSA-BESTAND (SCHUTZAUSRÜSTUNG & KLEIDUNG)\")} ({artikel.length"
-  },
-  {
    "art": "feste_breite",
    "datei": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
    "zeile": 2479,
@@ -3490,7 +2948,7 @@
    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
    "zeile": 871,
    "reihe": "ze-zeit",
-   "spalte": "ze-inp",
+   "spalte": "inp",
    "knoepfe": 1,
    "text": "<input className=\"inp ze-inp\" type=\"time\" value={von} aria-label={tt(\"Ist von\")}"
   },
@@ -3508,7 +2966,7 @@
    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
    "zeile": 874,
    "reihe": "ze-zeit",
-   "spalte": "ze-inp",
+   "spalte": "inp",
    "knoepfe": 1,
    "text": "<input className=\"inp ze-inp\" type=\"time\" value={bis} aria-label={tt(\"Ist bis\")}"
   },
