@@ -12145,6 +12145,72 @@ input[type=month].inp{width:calc(15ch + 44px)}
 }
 /* ---- fin ANKER-S4-KOMPASS ---- */
 
+/* == REDESIGN-311-KP == le Kompass redessine, mesure avant et apres (fenetre 5, 01.10.2026)
+   ===================================================================
+   CE QUI A ETE MESURE, A L ECRAN, AVANT UNE SEULE LIGNE DE CSS. Trois
+   choses, et aucune n etait une opinion.
+
+   ① LE BOUTON DE 1 090 PIXELS POUR UN MOT DE 81. A 1 440 px, le bouton
+      Oeffnen de chaque tache occupait TOUTE la largeur de sa carte,
+      treize fois et demie la place que son libelle demande, dix-huit
+      fois de suite sur la page. La cause n est pas dans ce bloc : la
+      classe .btn-prim de la maison porte width:100%, parce qu elle a ete
+      dessinee pour le bouton unique d un formulaire. Dans une FILE, le
+      meme bouton revient a chaque ligne et la page devient un mur. On ne
+      touche donc pas a la classe de la maison — quinze ecrans s en
+      servent a bon droit : on la borne ICI, dans la file.
+      Au telephone elle garde sa pleine largeur : c est la regle du pouce,
+      et elle est juste quand il n y a qu une carte sous les yeux.
+
+   ② DIX-HUIT BARRES COLLANTES DANS UNE SEULE LISTE. Mesure au telephone :
+      la rangee d actions de CHAQUE carte etait position:sticky, bottom:0,
+      z-index:15, avec un fond opaque. La piece commune .aktionen-unten a
+      ete ecrite pour le PIED D UN ECRAN, ou il n y en a qu un ; le
+      Kompass l emprunte a l interieur d une carte REPETEE. Dix-huit pieds
+      d ecran empiles dans une liste qui defile, chacun peignant sa bande
+      par dessus la carte suivante. La rangee redevient ordinaire dans ce
+      composant, et seulement dans lui.
+
+   ③ LES REGLES MUETTES, LISIBLES AU LIEU D ETRE EN TAS. Vingt-deux
+      phrases se suivaient dans une rangee qui passe a la ligne : deux ou
+      trois par ligne, sans separation, impossible a parcourir. Elles ne
+      sont pas raccourcies et aucune ne disparait — un inconnu ne se
+      cache pas. Elles passent en colonnes, et la largeur d une colonne
+      est MESUREE : 412 px est la largeur a partir de laquelle aucune des
+      trente et une phrases relevees ne depasse deux lignes, trouvee par
+      un balayage au pixel de 160 a 760. Au bureau cela fait deux
+      colonnes ; au telephone une seule, et la hauteur n y gagne rien —
+      c est dit, plutot que promis.
+      LE PLANCHER EST BORNE PAR min(100%, …), et ce n est pas une
+      precaution : pose nu, il DEBORDAIT. Mesure au telephone, une colonne
+      de 412 px dans une boite de 311 — auto-fit ne descend jamais sous le
+      plancher qu on lui donne, il sort du cadre. La faute n° 4 de
+      l etalon, fabriquee par le remede d une autre.
+      Chaque phrase recoit aussi display:inline-block, ICI et pas sur la
+      classe partagee : une pilule en display:inline se fend en deux
+      moities d ovale quand elle passe a la ligne (faute n° 1 de
+      l etalon), et poser le remede sur la classe commune ajouterait deux
+      pixels de hauteur a dix-sept pilules qui n ont rien demande.
+
+   CE QUE CE BLOC NE TOUCHE PAS : aucun data-anker, aucune couleur, aucune
+   cascade forcee, aucune ombre, aucun degrade. Il borne trois pieces
+   communes a l interieur d un seul composant.
+   AUCUN ACCENT GRAVE : styles.js est un GABARIT.
+   =================================================================== */
+.kp .aktionen-unten{position:static;z-index:auto;background:none;
+ padding-bottom:0}
+.kp-akt>.btn-prim{width:auto}
+.kp .sm-stumm:has(.sm-stumm-punkt){display:grid;align-items:start;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,412px),1fr));gap:var(--sp-2) var(--sp-3)}
+.kp .sm-stumm:has(.sm-stumm-punkt)>.sm-stumm-t{grid-column:1/-1}
+.kp .sm-stumm-punkt{display:inline-block}
+
+@media(max-width:430px){
+ /* Le pouce garde sa pleine largeur : une carte a la fois sous les yeux. */
+ .kp-akt>.btn-prim{width:100%}
+}
+/* ---- fin REDESIGN-311-KP ---- */
+
 /* ---- fin ANKER-D5-MAPPE ---- */
 
 /* ============================================================   == ANKER-S1-NACHWEIS == LE PANNEAU DOCUMENTAIRE DE LA SCHICHT

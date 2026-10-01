@@ -6987,6 +6987,13 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     try{
       // n°77 : feedback immédiat — la cascade travaille, l'écran le dit.
       toast(`⏳ ${titel} ${tt("wird gelöscht …")}`);
+      // 01.10.2026 · clause 310, constat du semoir lnb-boxen : le détail se
+      // fermait APRÈS les attentes de la cascade. Un Kasten ouvert entre-temps
+      // (le suivant qu on pose) était refermé à la fin, et pendant que les
+      // blocs se filtrent les index se décalent : `openBi` pouvait désigner
+      // un AUTRE bloc. Le détail du Kasten supprimé n a plus rien à montrer :
+      // il se ferme ici, avant le premier await.
+      setOpenBi(null);setPostfachBi(null);
       // ============================================================
       //  13.08 · DÉFAUT n°130 — LE JOURNAL NOMMAIT UN RÔLE, PAS UNE PERSONNE.
       //
@@ -7016,7 +7023,6 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       setLnState(await sGet("state:ln",{}));
       await Promise.allSettled([...maZiele.keys()].map(id=>
         notificationsRepository.sende(baustelleGeloeschtNotif(id,titel))));
-      setOpenBi(null);setPostfachBi(null);
       toast(`✓ ${titel} · ${erg.kaesten} ${tt("Kasten vollständig gelöscht")}`);
     // 03.09.2026 (soir) · K-1691 — MESURÉ à l'écran le 03.09 (piece
     // R08-C77-KOLLISION-ODER-REFUS.json) : la cascade partielle rendait
