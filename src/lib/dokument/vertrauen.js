@@ -1,0 +1,917 @@
+// ============================================================
+//  LE DOSSIER DE CONFIANCE DU LEISTUNGSNACHWEIS — 01.10.2026.
+//  (Concept « LN digital : le dossier vivant de la prestation », version du
+//  30.09.2026, palier 2 « Tenir le dossier de confiance » : §3.3, §3.4, §3.5,
+//  §3.6, §4, §5, §6.1, §6.2, §6.3, §11, §12. Wortlaut 260 et 263.)
+//
+//  ============================================================
+//  CE FICHIER EST PUR, ET IL EST DU CÔTÉ DU SENS.
+//
+//  Le partage que l'agent L3 a proposé et que la maison retient : le lecteur du
+//  Datencenter (`lib/dokument/leser.js`) dit ce qu'un document EST ;
+//  `modules/ln/postfach.js` dit ce qu'un Leistungsnachweis SIGNIFIE. Ce
+//  fichier-ci est du second côté, et il vit dans `lib/dokument` parce que TROIS
+//  lecteurs l'appellent — le Postfach du LN, la Mappe de la Sakra et l'écran de
+//  la Disposition — et qu'une règle posée dans l'un des trois écrans serait
+//  recopiée dans les deux autres (nachtrag 6 : « mets-la dans src/lib/dokument,
+//  pure, avec son banc, et RIEN dans un écran »).
+//
+//  Il n'écrit rien, ne lit aucun magasin, ne rend aucun PDF et ne lit aucune
+//  horloge : l'instant, le PDF mesuré, l'empreinte et les Einsätze arrivent par
+//  l'appelant. Les portes sont dans `ablage.js`.
+//
+//  ============================================================
+//  AUCUN MAGASIN NEUF, AUCUN HUITIÈME ÉTAT (nachtrag 1 et 2).
+//
+//  Les sept états de F4 restent les sept. La libération, la distribution, les
+//  quatre faits de circulation et les demandes de correction sont :
+//   ① des ENTRÉES DU VERLAUF, avec leur code d'action (K-1676, six langues) ;
+//   ② et, pour ce qui doit se relire vite, un CHAMP NOMMÉ sur la version
+//      (`freigabe`, `verteilt`, `umlauf`, `korrekturAnfragen`,
+//      `rueckmeldung` — tous nommés par `normDokument`).
+//  L'identité racine reste `wurzel`, les versions `versionsKette`, et la
+//  révision est celle du magasin (CAS, n°428) : ce fichier n'a pas de compteur.
+//
+//  ============================================================
+//  LES HUIT PRINCIPES DE §11, TELS QU'ILS SE LISENT ICI.
+//
+//  · Le contenu attesté reste identique : `istVerteilt` arrête le contenu DÈS
+//    L'ENVOI, avant même la première signature. Une correction après cet envoi
+//    n'est pas refusée — elle produit la version suivante (la porte le fait).
+//  · Une donnée inconnue reste visible comme inconnue : chaque dimension peut
+//    valoir `nicht_gemessen`, et `null` n'est jamais `[]`. Un appelant qui n'a
+//    pas lu le modèle n'obtient pas « complet » par omission.
+//  · Un refus dit son motif : `freigabePruefen` refuse par UNE des quatre
+//    vérifications du §3.3, nommée, avec ce qui manque.
+// ============================================================
+import { gleicherName } from "../format.js";
+import {
+  normDokument, refus, offenePflicht, dokumentZelle,
+  Z_ENTWURF, Z_ZU_ERGAENZEN, Z_GESENDET, Z_ZURUECK,
+  Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT,
+} from "./objekt.js";
+import {
+  zonenVon, unterschriftenStand, papierPflichten, personenMitCodes,
+  SAKRA_CODES, RECHT_ART, UNTERSCHRIFT_ART,
+} from "./unterschrift.js";
+
+const txt = (v) => String(v == null ? "" : v).trim();
+const liste = (v) => (Array.isArray(v) ? v.filter(Boolean) : null);
+
+// ============================================================
+//  ① LA LIBÉRATION EXPLICITE — « Zur Unterschrift freigeben » (§3.3).
+// ============================================================
+
+/**
+ *  LE LIBELLÉ, ÉCRIT UNE FOIS. « Bereit zur Unterschrift » (§3.3, décision
+ *  retenue du §15) NE DÉSIGNE PAS UN ÉTAT DE STOCKAGE : il se LIT de la
+ *  décision rangée sur la version. L'écrire dans `DOKUMENT_ZUSTAENDE` aurait
+ *  ouvert un huitième état, et le concept dit le contraire en toutes lettres :
+ *  « il n'ajoute pas encore un état à la base existante ».
+ */
+export const BEREIT_ZUR_UNTERSCHRIFT = "Bereit zur Unterschrift";
+
+/**
+ *  LES QUATRE VÉRIFICATIONS DU §3.3, DANS L'ORDRE DU CONCEPT. Les codes sont
+ *  ceux que l'écran affiche à côté de son bouton quand il refuse (S38) : une
+ *  phrase par cause, jamais un « geht nicht » sans motif.
+ */
+export const FREIGABE_PRUEFUNG = Object.freeze({
+  PFLICHT: "pflichtangaben_und_funktionen",
+  PDF: "pdf_mass",
+  RECHTE: "empfaenger_und_zonenrechte",
+  PAPIER: "papierweg",
+});
+export const FREIGABE_PRUEFUNGEN = Object.freeze([
+  FREIGABE_PRUEFUNG.PFLICHT, FREIGABE_PRUEFUNG.PDF,
+  FREIGABE_PRUEFUNG.RECHTE, FREIGABE_PRUEFUNG.PAPIER,
+]);
+
+/**
+ *  ① LES CHAMPS OBLIGATOIRES ET LES CORRESPONDANCES DE FONCTIONS DU MODÈLE.
+ *
+ *  Les champs obligatoires, c'est `offenePflicht` — la liste que le document
+ *  porte déjà. Les CORRESPONDANCES DE FONCTIONS, c'est la colonne que le
+ *  vordruck appelle `taetigkeit` : la lettre de la légende du modèle
+ *  (A = Sipo, C = Sakra …). Une ligne de travail dont cette case est vide ne
+ *  dit PAS quelle fonction a été facturée : la feuille partirait avec un trou
+ *  que le bureau du donneur d'ordre refuserait, et « une position visuelle
+ *  approximative ne suffit pas » (§4).
+ *
+ *  Rend `null` quand tout est là, sinon un refus NOMMÉ. Les lignes vides du
+ *  vordruck (`leer`) ne comptent pas : elles appartiennent au formulaire.
+ */
+export function freigabePflichtPruefen(dokument, gabarit) {
+  const d = normDokument(dokument);
+  if (!d) return refus("unbekanntes_dokument");
+  const offen = offenePflicht(d);
+  if (offen.length) {
+    return refus("freigabe_pflichtangaben_offen", {
+      pruefung: FREIGABE_PRUEFUNG.PFLICHT, felder: offen.map((o) => o.label),
+    });
+  }
+  const abschnitte = gabarit && Array.isArray(gabarit.abschnitte) ? gabarit.abschnitte : null;
+  if (!abschnitte) {
+    // Pas de gabarit lisible : on ne DÉCLARE PAS que les fonctions collent —
+    // on dit qu'on n'a pas pu les lire. Un `|| []` aurait rendu la
+    // vérification inerte (« le garde-fou qui cache le manque »).
+    return refus("freigabe_funktion_ohne_zuordnung", {
+      pruefung: FREIGABE_PRUEFUNG.PFLICHT, gelesen: null,
+    });
+  }
+  const ohne = [];
+  for (const a of abschnitte) {
+    if (txt(a && a.art) !== "tabelle" || !txt(a.tabelle)) continue;
+    const spalten = Array.isArray(a.spalten) ? a.spalten : [];
+    if (!spalten.some((c) => c && txt(c.feld) === "taetigkeit")) continue;
+    const roh = d.tabellen && Object.prototype.hasOwnProperty.call(d.tabellen, txt(a.tabelle))
+      ? d.tabellen[txt(a.tabelle)] : undefined;
+    if (!Array.isArray(roh)) continue;
+    roh.forEach((r, i) => {
+      if (!r || typeof r !== "object" || r.leer === true) return;
+      // Une ligne sans nom n'est pas une ligne de travail : elle ne réclame
+      // pas de fonction.
+      if (!txt(r.name)) return;
+      const z = dokumentZelle(d, txt(a.tabelle), i, "taetigkeit");
+      if (!z.bekannt) ohne.push({ tabelle: txt(a.tabelle), zeile: i, name: txt(r.name) });
+    });
+  }
+  if (ohne.length) {
+    return refus("freigabe_funktion_ohne_zuordnung", {
+      pruefung: FREIGABE_PRUEFUNG.PFLICHT, zeilen: ohne,
+    });
+  }
+  return null;
+}
+
+/**
+ *  ② LA MESURE DU PDF : pages, débordements, emplacements des signatures.
+ *
+ *  `plan` est le retour de `messeDokumentPdf` — ce fichier ne rend aucun PDF.
+ *  Sans plan, PAS de libération : « Le manager voit le PDF complet avant de
+ *  confirmer » (§3.3), et une libération posée sans mesure serait un faux vert
+ *  de plus (n°452 : un débordement silencieux part chez le destinataire).
+ */
+export function freigabePdfPruefen(plan, gabarit) {
+  if (!plan || typeof plan !== "object") {
+    return refus("freigabe_ohne_pdf_mass", { pruefung: FREIGABE_PRUEFUNG.PDF, gelesen: null });
+  }
+  const seiten = Number(plan.seiten);
+  if (!Number.isFinite(seiten) || seiten < 1) {
+    return refus("freigabe_ohne_pdf_mass", { pruefung: FREIGABE_PRUEFUNG.PDF, seiten: plan.seiten == null ? null : String(plan.seiten) });
+  }
+  const ueber = liste(plan.ueberlaeufe);
+  if (ueber === null) {
+    return refus("freigabe_ohne_pdf_mass", { pruefung: FREIGABE_PRUEFUNG.PDF, ueberlaeufe: null });
+  }
+  if (ueber.length) {
+    return refus("freigabe_pdf_laeuft_ueber", {
+      pruefung: FREIGABE_PRUEFUNG.PDF,
+      felder: [...new Set(ueber.map((u) => txt(u.label) || txt(u.feld)).filter(Boolean))],
+    });
+  }
+  // LES EMPLACEMENTS DES SIGNATURES. Le plan en pose un par élément du bloc ;
+  // s'il en manque un, une zone n'a pas sa place sur la feuille et son trait
+  // tomberait hors cadre (« un clic hors écran reste vert » : ici, un trait
+  // hors feuille resterait vert aussi).
+  const erwartet = gabarit && Array.isArray(gabarit.unterschriften) ? gabarit.unterschriften.filter(Boolean).length : null;
+  const gemessen = liste(plan.unterschriften);
+  if (erwartet === null || gemessen === null || gemessen.length !== erwartet) {
+    return refus("freigabe_ohne_unterschriftsplatz", {
+      pruefung: FREIGABE_PRUEFUNG.PDF,
+      erwartet, gemessen: gemessen === null ? null : gemessen.length,
+    });
+  }
+  return null;
+}
+
+/**
+ *  ③ LES DESTINATAIRES ET LES PERSONNES AUTORISÉES PAR ZONE.
+ *
+ *  Pour CHAQUE zone digitale du modèle, quelqu'un doit pouvoir la signer :
+ *   · `funktion` — une personne planifiée sur les Schichten du document avec
+ *     l'un des codes de la zone ;
+ *   · `kunde` — une Sakra sur ces Schichten, puisque c'est sur SON appareil
+ *     que le client signe (`darfZoneUnterschreiben`, Wortlaut 260) ;
+ *   · `profil` — un compte de l'un des profils nommés ; la liste des comptes
+ *     n'est pas un annuaire de ce fichier, elle arrive par `profile`. Sans
+ *     elle, cette zone n'est pas DÉCLARÉE servie : elle est NON MESURÉE, et
+ *     la libération le dit au lieu de passer.
+ *  Et au moins un destinataire doit avoir accès à l'app : sans personne à qui
+ *  l'envoyer, libérer une version ne mène nulle part (Wortlaut 248).
+ */
+export function freigabeRechtePruefen(dokument, gabarit, { einsaetze = null, empfaenger = null, profile = null } = {}) {
+  const d = normDokument(dokument);
+  if (!d) return refus("unbekanntes_dokument");
+  const zonen = zonenVon(gabarit).filter((z) => !z.papier);
+  if (!zonen.length) {
+    return refus("freigabe_zone_ohne_person", { pruefung: FREIGABE_PRUEFUNG.RECHTE, zonen: [] });
+  }
+  const ein = liste(einsaetze);
+  const ohne = [];
+  for (const z of zonen) {
+    const art = txt(z.recht && z.recht.art);
+    if (art === RECHT_ART.FUNKTION || art === RECHT_ART.KUNDE) {
+      if (ein === null) { ohne.push({ zone: z.id, label: z.label, gelesen: null }); continue; }
+      const codes = art === RECHT_ART.KUNDE ? SAKRA_CODES : (z.recht.codes || []);
+      const leute = personenMitCodes(ein, codes);
+      if (!leute.length) ohne.push({ zone: z.id, label: z.label, codes: codes.map(txt) });
+      continue;
+    }
+    if (art === RECHT_ART.PROFIL) {
+      const kandidaten = liste(profile);
+      if (kandidaten === null) { ohne.push({ zone: z.id, label: z.label, gelesen: null }); continue; }
+      const drolen = (z.recht.drolen || []).map(txt);
+      if (!kandidaten.some((p) => drolen.includes(txt(p && p.drole)))) {
+        ohne.push({ zone: z.id, label: z.label, drolen });
+      }
+      continue;
+    }
+    ohne.push({ zone: z.id, label: z.label, recht: art || null });
+  }
+  if (ohne.length) return refus("freigabe_zone_ohne_person", { pruefung: FREIGABE_PRUEFUNG.RECHTE, zonen: ohne });
+  const leser = liste(empfaenger);
+  if (leser === null || !leser.some((p) => p && txt(p.an))) {
+    return refus("keine_empfaenger", {
+      pruefung: FREIGABE_PRUEFUNG.RECHTE,
+      gelesen: leser === null ? null : leser.length,
+    });
+  }
+  return null;
+}
+
+/**
+ *  ④ LA PRÉSENCE D'UN PARCOURS PAPIER POUR LES OBLIGATIONS MANUSCRITES.
+ *
+ *  §3.3, quatrième vérification, et §7 : « Le papier reste praticable jusqu'au
+ *  bout. » Une obligation manuscrite n'est tenable que si la feuille qui la
+ *  porte s'imprime — donc si le plan du PDF existe et place la case. Une
+ *  obligation déclarée que le gabarit ne situe NULLE PART (ni dans le bloc des
+ *  signatures, ni dans une colonne d'une table du document) n'a pas de chemin :
+ *  personne ne pourra jamais la fermer, et le dossier attendrait pour
+ *  l'éternité.
+ */
+export function freigabePapierPruefen(dokument, gabarit, plan) {
+  const pflichten = papierPflichten(gabarit, dokument);
+  if (pflichten === null) {
+    return refus("freigabe_ohne_papierweg", { pruefung: FREIGABE_PRUEFUNG.PAPIER, gelesen: null });
+  }
+  if (!pflichten.length) return null;
+  if (!plan || typeof plan !== "object" || !(Number(plan.seiten) >= 1)) {
+    return refus("freigabe_ohne_papierweg", {
+      pruefung: FREIGABE_PRUEFUNG.PAPIER,
+      pflichten: pflichten.map((p) => p.label),
+    });
+  }
+  const ohneOrt = pflichten.filter((p) => !txt(p.label));
+  if (ohneOrt.length) {
+    return refus("freigabe_ohne_papierweg", {
+      pruefung: FREIGABE_PRUEFUNG.PAPIER, pflichten: ohneOrt.map((p) => p.id),
+    });
+  }
+  return null;
+}
+
+/**
+ *  LES QUATRE VÉRIFICATIONS, DANS L'ORDRE, ET LA PREMIÈRE QUI REFUSE ARRÊTE
+ *  TOUT. Rend `{ refus }` ou `{ pruefungen }` — les quatre codes, pour que
+ *  l'écran puisse montrer ce qui a été VÉRIFIÉ et pas seulement ce qui a
+ *  manqué.
+ *
+ *  Une version DÉJÀ libérée ne se libère pas deux fois : le refus le dit et
+ *  nomme qui l'a libérée, pour que le second manager ne croie pas avoir raté
+ *  son geste.
+ */
+export function freigabePruefen(dokument, gabarit, { plan = null, einsaetze = null, empfaenger = null, profile = null } = {}) {
+  const d = normDokument(dokument);
+  if (!d) return { refus: refus("unbekanntes_dokument") };
+  if ([Z_ARCHIVIERT, Z_ABGELEHNT].includes(d.zustand)) {
+    return { refus: refus("nicht_mehr_unterschreibbar", { zustand: d.zustand }) };
+  }
+  const schon = freigabeStand(d);
+  if (schon) return { refus: refus("freigabe_schon_erteilt", { von: schon.von, am: schon.am, version: schon.version }) };
+  for (const nein of [
+    freigabePflichtPruefen(d, gabarit),
+    freigabePdfPruefen(plan, gabarit),
+    freigabeRechtePruefen(d, gabarit, { einsaetze, empfaenger, profile }),
+    freigabePapierPruefen(d, gabarit, plan),
+  ]) {
+    if (nein) return { refus: nein };
+  }
+  return { pruefungen: [...FREIGABE_PRUEFUNGEN] };
+}
+
+/**
+ *  LA DÉCISION RANGÉE SUR LA VERSION. `von` est une PERSONNE : le nom vient de
+ *  l'appelant qui l'a passé par `akteurPerson` (n°159 — un libellé de profil
+ *  n'est pas quelqu'un). `dateiId` et `empreinte` désignent le PDF CONTRÔLÉ,
+ *  celui que le manager a vu : c'est sur lui que les signatures porteront, et
+ *  son empreinte est celle de l'`ausgabe` (nachtrag 3), jamais un second
+ *  hachage.
+ */
+export function freigabeEintrag({ von = null, am = null, version = null, dateiId = null, empreinte = null, pruefungen = null } = {}) {
+  const e = {
+    von: txt(von) || null, am: txt(am) || null,
+    version: Number(version) > 0 ? Number(version) : null,
+    dateiId: txt(dateiId) || null,
+    empreinte: txt(empreinte) || null,
+    pruefungen: liste(pruefungen) ? liste(pruefungen).map(txt).filter(Boolean) : null,
+  };
+  return e.von && e.am && e.version && e.dateiId ? e : null;
+}
+
+/** La libération de CETTE version, ou `null`. Une libération rangée sur une
+ *  autre version ne vaut pas pour celle-ci : c'est tout le point du §6.1. */
+export function freigabeStand(dokument) {
+  const d = normDokument(dokument);
+  if (!d || !d.freigabe) return null;
+  const f = freigabeEintrag(d.freigabe);
+  if (!f || f.version !== d.version) return null;
+  return { ...f, label: BEREIT_ZUR_UNTERSCHRIFT };
+}
+
+/** « Bereit zur Unterschrift » se LIT, il ne se stocke pas comme un état. */
+export const istFreigegeben = (dokument) => !!freigabeStand(dokument);
+
+/**
+ *  LE RETRAIT DE LA LIBÉRATION — « Une modification ultérieure du brouillon
+ *  retire cette libération » (§3.3).
+ *
+ *  Rend `null` quand il n'y avait rien à retirer (et c'est une réponse, pas un
+ *  refus), sinon `{ dokument, freigabe }` : le document sans sa libération, et
+ *  la libération retirée, pour que la trace la nomme. Le retrait est un FAIT
+ *  tracé : la porte écrit son code d'action avec `von` et `grund`.
+ */
+export function freigabeZuruecknehmen(dokument, { am = null, von = null, grund = "" } = {}) {
+  const d = normDokument(dokument);
+  if (!d) return null;
+  const alt = freigabeStand(d);
+  if (!alt) return null;
+  const schritt = {
+    von: d.zustand, nach: d.zustand, am: txt(am) || null, wer: txt(von) || null,
+    grund: txt(grund) || "Freigabe zur Unterschrift zurückgenommen",
+  };
+  return {
+    dokument: { ...d, freigabe: null, verlauf: [...d.verlauf, schritt] },
+    freigabe: alt,
+  };
+}
+
+// ============================================================
+//  ② LA VERSION DISTRIBUÉE EST CONSERVÉE (§3.3, §6.1).
+// ============================================================
+
+/** Les chemins par lesquels une version QUITTE la maison. Chacun est un fait
+ *  distinct ; aucun ne se déduit d'un autre (§3.4). */
+export const VERTEIL_WEG = Object.freeze({ APP: "app", TEILEN: "teilen", HERUNTERLADEN: "herunterladen" });
+
+/**
+ *  LA MARQUE DE DISTRIBUTION. Dès qu'elle est posée, le contenu de cette
+ *  version est ARRÊTÉ — « dès qu'une version est envoyée, son contenu
+ *  distribué est conservé » (§3.3), et cela VAUT SANS SIGNATURE : c'est la
+ *  différence entre ce palier et `inhaltGesperrt`, qui n'arrêtait le contenu
+ *  qu'à la première signature. Le PDF parti reste retrouvable par son
+ *  `dateiId` : les artefacts successifs sont conservés, jamais régénérés en
+ *  silence (§6.1).
+ *
+ *  Elle ne se REMPLACE PAS : la PREMIÈRE distribution fait foi. Un second
+ *  envoi de la même version ajoute un fait de circulation, il ne réécrit pas
+ *  la pièce qui est déjà partie chez quelqu'un.
+ */
+export function verteiltEintrag({ am = null, von = null, dateiId = null, empreinte = null, weg = null } = {}) {
+  const e = {
+    am: txt(am) || null, von: txt(von) || null,
+    dateiId: txt(dateiId) || null, empreinte: txt(empreinte) || null,
+    weg: Object.values(VERTEIL_WEG).includes(txt(weg)) ? txt(weg) : null,
+  };
+  return e.am && e.dateiId && e.weg ? e : null;
+}
+
+export function verteiltStand(dokument) {
+  const d = normDokument(dokument);
+  if (!d || !d.verteilt) return null;
+  return verteiltEintrag(d.verteilt);
+}
+
+/** Cette version est-elle partie ? Si oui, son contenu ne se réécrit plus :
+ *  une correction produit la version SUIVANTE (chaînée, sans signature et
+ *  sans libération copiée), et c'est la porte qui la fabrique. */
+export const istVerteilt = (dokument) => !!verteiltStand(dokument);
+
+// ============================================================
+//  ③ LES QUATRE ÉVÉNEMENTS DE CIRCULATION (§3.4, §5).
+// ============================================================
+
+/**
+ *  QUATRE FAITS DISTINCTS, ET RIEN N'EST DÉDUIT (§3.4 : « Le Cockpit ne déduit
+ *  ni réception ni lecture WhatsApp de l'ouverture du partage »).
+ *
+ *   · `app_gesendet`     l'envoi a été CONFIRMÉ dans l'app (les cloches sont
+ *                        parties, la porte l'a constaté) ;
+ *   · `app_geoeffnet`    l'écran du document s'est OUVERT depuis la cloche.
+ *                        Ce n'est pas « lu », c'est « ouvert » ;
+ *   · `whatsapp_angefragt` le partage a été DEMANDÉ. Jamais « livré » : la
+ *                        fenêtre de partage du téléphone ne rend pas compte ;
+ *   · `heruntergeladen`  le PDF est descendu sur un appareil.
+ */
+export const UMLAUF_ART = Object.freeze({
+  GESENDET: "app_gesendet",
+  GEOEFFNET: "app_geoeffnet",
+  GETEILT_ANGEFRAGT: "whatsapp_angefragt",
+  HERUNTERGELADEN: "heruntergeladen",
+});
+const UMLAUF_ARTEN = Object.freeze(Object.values(UMLAUF_ART));
+
+export function umlaufEintrag({ art = null, am = null, von = null, maId = null, version = null, dateiId = null, anzahl = null } = {}) {
+  const a = txt(art);
+  if (!UMLAUF_ARTEN.includes(a)) return null;
+  const e = {
+    art: a, am: txt(am) || null, von: txt(von) || null, maId: txt(maId) || null,
+    version: Number(version) > 0 ? Number(version) : null,
+    dateiId: txt(dateiId) || null,
+    anzahl: Number.isFinite(Number(anzahl)) && Number(anzahl) >= 0 ? Number(anzahl) : null,
+  };
+  return e.am ? e : null;
+}
+
+/**
+ *  AJOUTE UN FAIT, SANS DOUBLON QUAND LE FAIT EST LE MÊME.
+ *
+ *  L'OUVERTURE est idempotente PAR PERSONNE ET PAR VERSION (§3.4 : « porte
+ *  `geoeffnet(id, { von })`, idempotente par personne et version ») : la même
+ *  personne qui rouvre deux fois le même document n'a pas ouvert deux fois un
+ *  document — elle l'a ouvert. Les trois autres faits S'EMPILENT : deux envois
+ *  sont deux envois, deux téléchargements deux téléchargements, et les taire
+ *  ferait disparaître une sortie de la maison.
+ *
+ *  Rend `{ refus }`, ou `{ dokument, eintrag, wiederholung }`.
+ */
+export function umlaufHinzufuegen(dokument, eintrag) {
+  const d = normDokument(dokument);
+  if (!d) return { refus: refus("unbekanntes_dokument") };
+  const e = umlaufEintrag(eintrag || {});
+  if (!e) {
+    const a = txt(eintrag && eintrag.art);
+    // Deux manques, deux refus : une sorte inconnue, ou une sorte connue sans
+    // son heure. « Un refus dit son motif », et les confondre ferait chercher
+    // une faute de nom là où il manque une date.
+    return UMLAUF_ARTEN.includes(a)
+      ? { refus: refus("umlauf_ohne_zeit", { art: a }) }
+      : { refus: refus("umlauf_unbekannte_art", { art: a || null }) };
+  }
+  if (e.art === UMLAUF_ART.GEOEFFNET && !e.von && !e.maId) {
+    return { refus: refus("umlauf_ohne_person", { art: e.art }) };
+  }
+  const alt = d.umlauf === null ? [] : d.umlauf.map(umlaufEintrag).filter(Boolean);
+  if (e.art === UMLAUF_ART.GEOEFFNET) {
+    const schon = alt.find((x) => x.art === UMLAUF_ART.GEOEFFNET
+      && x.version === e.version
+      && ((e.maId && x.maId === e.maId) || (!e.maId && gleicherName(x.von, e.von))));
+    if (schon) return { dokument: d, eintrag: schon, wiederholung: true };
+  }
+  return { dokument: { ...d, umlauf: [...alt, e] }, eintrag: e, wiederholung: false };
+}
+
+/**
+ *  CE QUE LA CIRCULATION DE CETTE VERSION RACONTE. Les faits d'une AUTRE
+ *  version n'entrent pas : un envoi de la v1 ne dit rien de la v2.
+ *  `null` sur une sorte = ce fait n'a pas été observé. `umlauf: null` sur le
+ *  document (rien n'a jamais été relevé) rend `gelesen: false` : le lecteur ne
+ *  peut pas prendre « non relevé » pour « rien n'est parti ».
+ */
+export function umlaufStand(dokument) {
+  const d = normDokument(dokument);
+  if (!d) return null;
+  const alle = d.umlauf === null ? null : d.umlauf.map(umlaufEintrag).filter(Boolean);
+  const meine = alle === null ? null : alle.filter((e) => e.version === null || e.version === d.version);
+  const letzter = (art) => {
+    if (meine === null) return null;
+    const traf = meine.filter((e) => e.art === art);
+    return traf.length ? traf[traf.length - 1] : null;
+  };
+  const zahl = (art) => (meine === null ? null : meine.filter((e) => e.art === art).length);
+  return {
+    gelesen: alle !== null,
+    gesendet: letzter(UMLAUF_ART.GESENDET), gesendetMal: zahl(UMLAUF_ART.GESENDET),
+    geoeffnet: letzter(UMLAUF_ART.GEOEFFNET), geoeffnetVon: meine === null ? null
+      : [...new Set(meine.filter((e) => e.art === UMLAUF_ART.GEOEFFNET).map((e) => e.von).filter(Boolean))],
+    geteiltAngefragt: letzter(UMLAUF_ART.GETEILT_ANGEFRAGT), geteiltMal: zahl(UMLAUF_ART.GETEILT_ANGEFRAGT),
+    heruntergeladen: letzter(UMLAUF_ART.HERUNTERGELADEN), heruntergeladenMal: zahl(UMLAUF_ART.HERUNTERGELADEN),
+  };
+}
+
+// ============================================================
+//  ④ LES DEUX DEMANDES DE CORRECTION, ET LE REFUS DU DIGITAL (§3.2, §3.5).
+// ============================================================
+
+/**
+ *  TROIS MOTIFS, ET ILS NE DISENT PAS LA MÊME CHOSE (§5 : « “Refus du
+ *  digital”, “demande de correction” et “refus du contenu” sont des motifs
+ *  différents »).
+ *
+ *   · `feld`   le TERRAIN dit « Angaben stimmen nicht » et nomme les cellules.
+ *              Le manager tranche ; le receveur garde ses droits de réception
+ *              et de signature (§3.2) ;
+ *   · `kunde`  le CLIENT demande une correction depuis le mode client, sous le
+ *              nom qu'il déclare (§3.5, décision 3) ;
+ *   · `papier` « Auf Papier unterschreiben ». C'est un CHOIX DE CANAL, tracé,
+ *              et « Demander le papier ne signifie pas refuser la
+ *              prestation » (§3.5). Il n'ouvre donc AUCUNE tâche de correction
+ *              pour le manager : rien n'est à corriger.
+ */
+export const KORREKTUR_ANFRAGE_ART = Object.freeze({ FELD: "feld", KUNDE: "kunde", PAPIER: "papier" });
+const ANFRAGE_ARTEN = Object.freeze(Object.values(KORREKTUR_ANFRAGE_ART));
+
+export function korrekturAnfrageEintrag({ art = null, von = null, am = null, version = null, zellen = null, grund = "" } = {}) {
+  const a = txt(art);
+  if (!ANFRAGE_ARTEN.includes(a)) return null;
+  const zel = liste(zellen);
+  const e = {
+    art: a, von: txt(von) || null, am: txt(am) || null,
+    version: Number(version) > 0 ? Number(version) : null,
+    // `null` = le demandeur n'a nommé AUCUNE cellule (il parle du document) ;
+    // `[]` = il a ouvert la liste et n'en a coché aucune. Les deux ne se
+    // lisent pas pareil, et une demande sans cellule reste une demande.
+    zellen: zel === null ? null : zel.map((z) => ({
+      tabelle: txt(z && z.tabelle) || null,
+      zeile: Number.isInteger(Number(z && z.zeile)) ? Number(z.zeile) : null,
+      feld: txt(z && z.feld) || null,
+    })),
+    grund: txt(grund),
+    // Posé ICI, pour qu'aucun lecteur n'ait à le redéduire : un refus du
+    // digital n'est pas un refus de la prestation, et il n'ouvre pas de tâche.
+    keineLeistungsablehnung: true,
+    aufgabe: a !== KORREKTUR_ANFRAGE_ART.PAPIER,
+  };
+  // Une demande SANS MOTIF n'est pas une demande : « un refus exige son
+  // motif » (règle de la maison du 09.08), et une tâche posée au manager sans
+  // dire ce qui cloche l'enverrait relire tout le document.
+  return e.am && e.grund ? e : null;
+}
+
+/** Les demandes de CETTE version, dans l'ordre où elles sont arrivées.
+ *  `null` = rien n'a été relevé ; `[]` = relevé, aucune demande. */
+export function korrekturAnfragen(dokument) {
+  const d = normDokument(dokument);
+  if (!d || d.korrekturAnfragen === null) return null;
+  return d.korrekturAnfragen
+    .map(korrekturAnfrageEintrag).filter(Boolean)
+    .filter((a) => a.version === null || a.version === d.version);
+}
+
+/** Celles qui demandent une DÉCISION du manager. Le choix du papier n'en est
+ *  pas une : il n'y a rien à corriger. */
+export function korrekturAnfragenOffen(dokument) {
+  const alle = korrekturAnfragen(dokument);
+  return alle === null ? null : alle.filter((a) => a.aufgabe);
+}
+
+// ============================================================
+//  ⑤ LE RESPONSABLE DE COLLECTE (§3.4).
+// ============================================================
+
+export const SAMMEL_GRUND = Object.freeze({ SCHICHT: "schicht", PROFIL: "profil" });
+
+/**
+ *  QUI PEUT ÊTRE RESPONSABLE DE COLLECTE. Pas d'annuaire neuf (nachtrag 5) :
+ *   · les personnes des Einsätze du document qui portent un code Sakra/SA —
+ *     celles-là mêmes qui répondent du Nachweis de leur Schicht (n°94) ;
+ *   · les comptes dont le profil est nommé par le `recht` d'une zone digitale
+ *     du modèle. La liste de ces comptes arrive par `profile` : ce fichier
+ *     n'interroge aucune matrice, il croise ce qu'on lui donne.
+ *
+ *  Rend `[]` quand on a lu et qu'il n'y a personne, `null` quand on n'a rien
+ *  pu lire (ni Einsätze, ni comptes) : « Zuständige Person fehlt » n'est pas
+ *  la même phrase que « on n'a pas regardé ».
+ */
+export function sammelKandidaten(einsaetze, gabarit, { profile = null } = {}) {
+  const ein = liste(einsaetze);
+  const comptes = liste(profile);
+  if (ein === null && comptes === null) return null;
+  const zonen = zonenVon(gabarit).filter((z) => !z.papier);
+  const out = new Map();
+  for (const name of (ein === null ? [] : personenMitCodes(ein, SAKRA_CODES))) {
+    out.set(name.toLowerCase(), { name, maId: null, an: null, drole: null, grund: SAMMEL_GRUND.SCHICHT });
+  }
+  const drolen = new Set(zonen
+    .filter((z) => txt(z.recht && z.recht.art) === RECHT_ART.PROFIL)
+    .flatMap((z) => (z.recht.drolen || []).map(txt)));
+  for (const p of comptes === null ? [] : comptes) {
+    const name = txt(p && p.name);
+    if (!name || !drolen.has(txt(p.drole))) continue;
+    const k = name.toLowerCase();
+    const alt = out.get(k) || null;
+    // Une personne qui est DÉJÀ Sakra de la Schicht garde ce motif : il est le
+    // plus proche du document.
+    out.set(k, {
+      name, maId: txt(p.maId) || (alt && alt.maId) || null, an: txt(p.an) || (alt && alt.an) || null,
+      drole: txt(p.drole) || null, grund: alt ? alt.grund : SAMMEL_GRUND.PROFIL,
+    });
+  }
+  // Les Sakras sans fiche gardent leur adresse de cloche quand l'appelant la
+  // connaît par la liste des destinataires : on ne l'invente pas ici.
+  return [...out.values()].sort((a, b) => a.name.localeCompare(b.name));
+}
+
+/**
+ *  LE RESPONSABLE CHOISI EST-IL ADMISSIBLE ? `null` = oui.
+ *
+ *  Sans aucun candidat, le refus est « Zuständige Person fehlt » et il PROPOSE
+ *  LE PAPIER (`papierweg: true`, §3.4 : « Il choisit un responsable selon les
+ *  droits existants ou poursuit sur papier »). Avec des candidats mais un choix
+ *  hors liste, le refus est un autre : la personne existe, elle n'a pas ce
+ *  droit — « Recevoir le PDF ne donne aucun droit supplémentaire de
+ *  signature » (§3.4), et un lecteur ajouté n'entre pas par cette porte.
+ */
+export function sammelverantwortlicherPruefen(gewaehlt, kandidaten) {
+  const liste0 = liste(kandidaten);
+  if (liste0 === null) {
+    return refus("zustaendige_person_fehlt", { gelesen: null, papierweg: true });
+  }
+  if (!liste0.length) {
+    return refus("zustaendige_person_fehlt", { kandidaten: [], papierweg: true });
+  }
+  const name = txt(gewaehlt && typeof gewaehlt === "object" ? gewaehlt.name : gewaehlt);
+  if (!name) {
+    return refus("zustaendige_person_fehlt", { kandidaten: liste0.map((k) => k.name), papierweg: true });
+  }
+  const treffer = liste0.find((k) => gleicherName(k.name, name)) || null;
+  if (!treffer) {
+    return refus("sammelverantwortlicher_nicht_berechtigt", {
+      person: name, kandidaten: liste0.map((k) => k.name),
+    });
+  }
+  return null;
+}
+
+// ============================================================
+//  ⑥ LES DIMENSIONS (§5) — « un état qui explique la situation ».
+// ============================================================
+
+/** Le mot que porte une dimension qu'on n'a PAS pu mesurer. Il est exporté
+ *  pour que l'écran, le Postfach et le banc citent la même chaîne, et pour
+ *  qu'aucun des trois ne le confonde avec une situation. */
+export const NICHT_GEMESSEN = "nicht gemessen";
+
+/** Les cinq dimensions, dans l'ordre du tableau du §5. */
+export const DIMENSIONEN = Object.freeze(["inhalt", "unterschriften", "umlauf", "rueckgabe", "kontrolle"]);
+
+/** Les situations possibles de chaque dimension — le vocabulaire FERMÉ du §5,
+ *  plus `nicht_gemessen`. Une situation inventée ailleurs rougit au banc. */
+export const DIMENSION_LAGEN = Object.freeze({
+  inhalt: ["entwurf", "zu_ergaenzen", "freigegeben", "ersetzt", "nicht_gemessen"],
+  unterschriften: ["zone_offen", "digital_erfasst", "papier_zu_pruefen", "papier_geprueft", "nicht_gemessen"],
+  umlauf: ["zu_senden", "app_gesendet", "app_geoeffnet", "teilen_angefragt", "nicht_gemessen"],
+  rueckgabe: ["erwartet", "teilweise_erhalten", "vollstaendig_erhalten", "nicht_gemessen"],
+  kontrolle: ["zu_pruefen", "korrektur_angefordert", "angenommen", "abgelehnt", "nicht_gemessen"],
+});
+
+/** La phrase d'une situation, en allemand d'écran — une CLÉ par situation, que
+ *  `tt()` traduit en six langues. Elle ne porte ni nombre ni nom : un gabarit
+ *  interpolé cesserait d'être une clé (leçon de D1). */
+export const DIMENSION_SATZ = Object.freeze({
+  "inhalt.entwurf": "Entwurf — noch nicht freigegeben",
+  "inhalt.zu_ergaenzen": "Angaben fehlen noch",
+  "inhalt.freigegeben": "Bereit zur Unterschrift",
+  "inhalt.ersetzt": "Diese Fassung ist durch eine neuere ersetzt",
+  "inhalt.nicht_gemessen": "Inhalt nicht gemessen",
+  "unterschriften.zone_offen": "Unterschrift fehlt noch",
+  "unterschriften.digital_erfasst": "In der App unterschrieben",
+  "unterschriften.papier_zu_pruefen": "Handschriftliche Pflicht noch offen",
+  "unterschriften.papier_geprueft": "Alle Unterschriften liegen vor",
+  "unterschriften.nicht_gemessen": "Unterschriften nicht gemessen",
+  "umlauf.zu_senden": "Noch nicht versendet",
+  "umlauf.app_gesendet": "In der App versendet",
+  "umlauf.app_geoeffnet": "In der App geöffnet",
+  "umlauf.teilen_angefragt": "Teilen angefragt — eine Zustellung ist damit nicht belegt",
+  "umlauf.nicht_gemessen": "Umlauf nicht gemessen",
+  "rueckgabe.erwartet": "Rückgabe erwartet",
+  "rueckgabe.teilweise_erhalten": "Teilweise zurück — es fehlt noch etwas",
+  "rueckgabe.vollstaendig_erhalten": "Vollständig zurück",
+  "rueckgabe.nicht_gemessen": "Rückgabe nicht gemessen",
+  "kontrolle.zu_pruefen": "Vom Manager zu prüfen",
+  "kontrolle.korrektur_angefordert": "Korrektur angefordert",
+  "kontrolle.angenommen": "Vom Manager angenommen",
+  "kontrolle.abgelehnt": "Abgelehnt",
+  "kontrolle.nicht_gemessen": "Kontrolle nicht gemessen",
+});
+
+/** La phrase du CLIENT et celle du CONTRÔLE INTERNE, nommées à part : la
+ *  synthèse du concept les cite ensemble (« Client signé — contrôle interne
+ *  manquant ») et ce sont deux faits, pas un. */
+export const KUNDE_SATZ = Object.freeze({
+  offen: "Kunde hat noch nicht unterschrieben",
+  erfasst: "Kunde unterschrieben",
+  papier: "Kunde unterschreibt auf Papier",
+});
+export const INTERN_SATZ = Object.freeze({
+  offen: "interne Kontrolle fehlt",
+  erfasst: "interne Kontrolle liegt vor",
+});
+
+const dim = (name, lage, nachweis, extra = null) => ({
+  dimension: name,
+  lage: DIMENSION_LAGEN[name].includes(lage) ? lage : "nicht_gemessen",
+  // La PREUVE de la situation, jamais une phrase : l'événement, la pièce, la
+  // décision. `null` quand il n'y en a pas — et une situation sans preuve
+  // n'est pas une situation prouvée, le lecteur le voit.
+  nachweis: nachweis == null ? null : nachweis,
+  satz: DIMENSION_SATZ[`${name}.${DIMENSION_LAGEN[name].includes(lage) ? lage : "nicht_gemessen"}`],
+  ...(extra && typeof extra === "object" ? extra : {}),
+});
+
+/**
+ *  ============================================================
+ *  LES CINQ DIMENSIONS D'UN DOCUMENT, AVEC LEUR SITUATION, LEUR PREUVE ET LA
+ *  PHRASE DE SYNTHÈSE (§5, §2 : « Le nombre de signatures seul ne suffit pas à
+ *  expliquer un dossier »).
+ *
+ *  `dok` est la version lue ; `gabarit` son modèle ; `einsaetze` les Einsätze
+ *  des Schichten du document (pour savoir qui pouvait signer) ; `kette` la
+ *  chaîne des versions, quand l'appelant l'a lue — c'est par elle, et par elle
+ *  seule, qu'on sait qu'une version est REMPLACÉE. Sans elle, la dimension du
+ *  contenu ne prétend pas qu'elle est la dernière : `ersetzt` reste inconnu, et
+ *  `letzte` vaut `null`.
+ *
+ *  AUCUN ÉCRAN NE RECALCULE CECI. Les badges de DokumentAnsicht le lisent, le
+ *  Postfach du LN le lira, la Mappe de la Sakra aussi : une seconde lecture
+ *  divergerait au premier correctif.
+ *  ============================================================
+ */
+export function dokumentDimensionen(dok, gabarit, einsaetze = [], { kette = null } = {}) {
+  const d = normDokument(dok);
+  if (!d) return null;
+  const zonen = zonenVon(gabarit);
+  const pflichten = papierPflichten(gabarit, d);
+  const stand = unterschriftenStand(d, zonen, { papier: pflichten });
+  const frei = freigabeStand(d);
+  const verteilt = verteiltStand(d);
+  const umlauf = umlaufStand(d);
+  const anfragen = korrekturAnfragenOffen(d);
+  const ein = liste(einsaetze);
+
+  // ---- CONTENU ----
+  const ketteListe = liste(kette);
+  const neuere = ketteListe === null ? null
+    : ketteListe.filter((v) => v && (txt(v.wurzel) || txt(v.id)) === (d.wurzel || d.id) && Number(v.version) > d.version);
+  const inhalt = neuere !== null && neuere.length
+    ? dim("inhalt", "ersetzt", { durchVersion: Math.min(...neuere.map((v) => Number(v.version))) })
+    : frei
+      ? dim("inhalt", "freigegeben", { von: frei.von, am: frei.am, version: frei.version, dateiId: frei.dateiId, empreinte: frei.empreinte })
+      : offenePflicht(d).length
+        ? dim("inhalt", "zu_ergaenzen", { felder: offenePflicht(d).map((o) => o.label) })
+        : dim("inhalt", "entwurf", null);
+
+  // ---- SIGNATURES ----
+  // Trois marches, dans l'ordre du §5 : une zone ouverte ; le digital
+  // enregistré ; le dossier fermé parce que les obligations papier sont
+  // relevées aussi. `dossierVollstaendig === null` (modèle non lu) ne devient
+  // JAMAIS « papier_geprueft » : ce serait un inconnu rendu comme un fait.
+  //
+  // QUI DOIT AGIR (§2 : « qui doit agir, pourquoi ? »). Pour chaque zone encore
+  // ouverte, les personnes que les Schichten du document désignent — et `null`
+  // quand les Einsätze n'ont pas été lus : « on ne sait pas qui » n'est pas
+  // « personne ». Une zone de profil n'est pas nommée ici, son ayant droit
+  // n'est pas sur le plan mais à la matrice.
+  const werOffen = ein === null ? null : stand.digital.offen.map((id) => {
+    const z = zonen.find((x) => x.id === id) || null;
+    const art = txt(z && z.recht && z.recht.art);
+    const codes = art === RECHT_ART.KUNDE ? SAKRA_CODES : (art === RECHT_ART.FUNKTION ? (z.recht.codes || []) : null);
+    return {
+      zone: id, label: z ? z.label : null, recht: art || null,
+      personen: codes === null ? null : personenMitCodes(ein, codes),
+      aufGeraetVon: art === RECHT_ART.KUNDE ? personenMitCodes(ein, SAKRA_CODES) : null,
+    };
+  });
+  const unter = !zonen.length
+    ? dim("unterschriften", "nicht_gemessen", null)
+    : !stand.digitalVollstaendig
+      ? dim("unterschriften", "zone_offen", { offen: stand.digital.offen, von: stand.digital.unterschrieben, gesamt: stand.digital.gesamt }, { wer: werOffen })
+      : stand.dossierVollstaendig === true
+        ? dim("unterschriften", "papier_geprueft", { digital: stand.digital.gesamt, papierOffen: [] })
+        : stand.dossierVollstaendig === false
+          ? dim("unterschriften", "papier_zu_pruefen", { digital: stand.digital.gesamt, papierOffen: stand.papierOffen.map((p) => p.label) })
+          : dim("unterschriften", "digital_erfasst", { digital: stand.digital.gesamt, papierOffen: null });
+
+  // ---- CIRCULATION ---- quatre faits observés, aucun déduit.
+  const umlaufDim = !umlauf || !umlauf.gelesen
+    ? (verteilt
+      // La marque de distribution est un fait rangé : même sans journal de
+      // circulation, elle prouve que la pièce est partie.
+      ? dim("umlauf", verteilt.weg === VERTEIL_WEG.TEILEN ? "teilen_angefragt" : "app_gesendet",
+        { am: verteilt.am, von: verteilt.von, weg: verteilt.weg, dateiId: verteilt.dateiId })
+      : dim("umlauf", "nicht_gemessen", null))
+    : umlauf.geoeffnet
+      ? dim("umlauf", "app_geoeffnet", { am: umlauf.geoeffnet.am, von: umlauf.geoeffnet.von, personen: umlauf.geoeffnetVon })
+      : umlauf.gesendet
+        ? dim("umlauf", "app_gesendet", { am: umlauf.gesendet.am, von: umlauf.gesendet.von, anzahl: umlauf.gesendet.anzahl, mal: umlauf.gesendetMal })
+        : umlauf.geteiltAngefragt
+          ? dim("umlauf", "teilen_angefragt", { am: umlauf.geteiltAngefragt.am, von: umlauf.geteiltAngefragt.von, mal: umlauf.geteiltMal })
+          : umlauf.heruntergeladen
+            ? dim("umlauf", "app_gesendet", { am: umlauf.heruntergeladen.am, von: umlauf.heruntergeladen.von, weg: VERTEIL_WEG.HERUNTERLADEN })
+            : dim("umlauf", "zu_senden", null);
+
+  // ---- RETOUR ---- « Le retour reste distinct de la complétude totale »
+  // (§3.6) : un retour reçu avec des obligations papier ouvertes est PARTIEL,
+  // et il le dit.
+  const rueck = d.rueckmeldung && txt(d.rueckmeldung.dateiId) ? d.rueckmeldung : null;
+  const pieceRueck = d.rueckgabe && txt(d.rueckgabe.dateiId) ? d.rueckgabe : null;
+  const rueckDim = !rueck && !pieceRueck
+    ? dim("rueckgabe", "erwartet", null)
+    : stand.dossierVollstaendig === true
+      ? dim("rueckgabe", "vollstaendig_erhalten", {
+        am: (rueck && rueck.am) || (pieceRueck && pieceRueck.am) || null,
+        dateiId: (rueck && rueck.dateiId) || (pieceRueck && pieceRueck.dateiId) || null,
+      })
+      : dim("rueckgabe", "teilweise_erhalten", {
+        am: (rueck && rueck.am) || (pieceRueck && pieceRueck.am) || null,
+        dateiId: (rueck && rueck.dateiId) || (pieceRueck && pieceRueck.dateiId) || null,
+        offen: stand.papierOffen === null ? null : stand.papierOffen.map((p) => p.label),
+      });
+
+  // ---- CONTRÔLE DU MANAGER ---- « Une signature complète ne déclenche ni
+  // acceptation du manager ni facturation automatique » (§3.6).
+  const kontrolle = d.zustand === Z_ABGELEHNT
+    ? dim("kontrolle", "abgelehnt", { zustand: d.zustand })
+    : anfragen !== null && anfragen.length
+      ? dim("kontrolle", "korrektur_angefordert", { anfragen: anfragen.map((a) => ({ art: a.art, von: a.von, am: a.am, grund: a.grund })) })
+      : d.zustand === Z_UNTERSCHRIEBEN || d.zustand === Z_ARCHIVIERT
+        ? dim("kontrolle", "angenommen", { zustand: d.zustand })
+        : (rueck || pieceRueck || d.zustand === Z_ZURUECK)
+          ? dim("kontrolle", "zu_pruefen", { seit: (rueck && rueck.am) || (pieceRueck && pieceRueck.am) || null })
+          : anfragen === null
+            ? dim("kontrolle", "nicht_gemessen", null)
+            : dim("kontrolle", "zu_pruefen", null);
+
+  // ---- LA PHRASE DE SYNTHÈSE ----
+  // Elle se COMPOSE de clés, elle ne s'écrit pas : « Kunde unterschrieben —
+  // interne Kontrolle fehlt » est la réunion de deux faits que six langues
+  // doivent pouvoir dire séparément. L'ordre est fixe, donc la phrase est
+  // déterministe, et chaque morceau est une clé de `tt()`.
+  const kundeZone = zonen.find((z) => txt(z.recht && z.recht.art) === RECHT_ART.KUNDE) || null;
+  const kundeStand = kundeZone ? (stand.zonen.find((z) => z.id === kundeZone.id) || null) : null;
+  const internZonen = stand.zonen.filter((z) => !z.papier && z.id !== (kundeZone && kundeZone.id));
+  const teile = [];
+  if (kundeStand) teile.push(kundeStand.unterschrift ? KUNDE_SATZ.erfasst : KUNDE_SATZ.offen);
+  if (internZonen.length) {
+    teile.push(internZonen.every((z) => z.unterschrift) ? INTERN_SATZ.erfasst : INTERN_SATZ.offen);
+  }
+  // Quand il reste une obligation manuscrite, elle passe devant le reste : un
+  // dossier dont le digital est complet et le papier ouvert est exactement le
+  // cas que le §4 interdit de déclarer complet.
+  if (unter.lage === "papier_zu_pruefen") teile.push(DIMENSION_SATZ["unterschriften.papier_zu_pruefen"]);
+  if (kontrolle.lage === "korrektur_angefordert") teile.push(DIMENSION_SATZ["kontrolle.korrektur_angefordert"]);
+  if (!teile.length) teile.push(inhalt.satz);
+
+  return {
+    version: d.version, wurzel: d.wurzel || d.id, zustand: d.zustand,
+    inhalt, unterschriften: unter, umlauf: umlaufDim, rueckgabe: rueckDim, kontrolle,
+    // Les morceaux SONT la phrase : l'écran les passe par `tt()` et les joint.
+    // `satz` est la même chose en allemand, pour un journal ou un rapport qui
+    // n'a pas d'écran.
+    satzTeile: teile,
+    satz: teile.join(" — "),
+    // Le détail, pour qui en a besoin sans le recalculer.
+    stand, freigabe: frei, verteilt, umlaufRoh: umlauf,
+    label: frei ? BEREIT_ZUR_UNTERSCHRIFT : null,
+  };
+}
+
+/**
+ *  LA PROCHAINE ACTION UTILE (§2 : « Son action principale change avec la
+ *  situation »). Un CODE, jamais une phrase d'écran : l'écran choisit son
+ *  libellé et son bouton. `null` quand il n'y a rien à faire — et un document
+ *  non mesuré ne reçoit pas « rien à faire », il reçoit `pruefen`.
+ */
+export const NAECHSTE_AKTION = Object.freeze({
+  ERGAENZEN: "ergaenzen", FREIGEBEN: "freigeben", SENDEN: "senden",
+  UNTERSCHREIBEN_LASSEN: "unterschreiben_lassen", PAPIER: "papier_einsammeln",
+  RUECKGABE_PRUEFEN: "rueckgabe_pruefen", KORREKTUR_ENTSCHEIDEN: "korrektur_entscheiden",
+  PRUEFEN: "pruefen",
+});
+
+export function naechsteAktion(dimensionen) {
+  const D = dimensionen;
+  if (!D) return NAECHSTE_AKTION.PRUEFEN;
+  if (D.kontrolle.lage === "korrektur_angefordert") return NAECHSTE_AKTION.KORREKTUR_ENTSCHEIDEN;
+  if (D.kontrolle.lage === "angenommen") return null;
+  if (D.inhalt.lage === "ersetzt") return null;
+  if (D.inhalt.lage === "zu_ergaenzen") return NAECHSTE_AKTION.ERGAENZEN;
+  if (D.inhalt.lage === "entwurf") return NAECHSTE_AKTION.FREIGEBEN;
+  if (D.umlauf.lage === "zu_senden") return NAECHSTE_AKTION.SENDEN;
+  if (D.unterschriften.lage === "zone_offen") return NAECHSTE_AKTION.UNTERSCHREIBEN_LASSEN;
+  if (D.unterschriften.lage === "papier_zu_pruefen") return NAECHSTE_AKTION.PAPIER;
+  if (D.rueckgabe.lage === "teilweise_erhalten" || D.kontrolle.lage === "zu_pruefen") return NAECHSTE_AKTION.RUECKGABE_PRUEFEN;
+  return NAECHSTE_AKTION.PRUEFEN;
+}
+
+// Témoin : les états que ce fichier nomme sont bien ceux de F4. Le jour où
+// l'un d'eux changerait de nom, le banc le dirait au premier appel au lieu de
+// comparer silencieusement à une chaîne morte.
+export const VERTRAUEN_ZUSTAENDE_GUELTIG = [
+  Z_ENTWURF, Z_ZU_ERGAENZEN, Z_GESENDET, Z_ZURUECK,
+  Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT,
+].every((z) => typeof z === "string" && z.length > 0);
+
+/** Témoin : les trois arts du bloc des signatures sont ceux du contrat. */
+export const VERTRAUEN_ARTEN_GUELTIG = Object.values(UNTERSCHRIFT_ART).length === 3;

@@ -226,6 +226,8 @@ export const DOKUMENT_REFUS = {
     "Diesen Vorgang des Umlaufs kennt das Dokument nicht.",
   umlauf_ohne_person:
     "Ohne Person wird kein Vorgang des Umlaufs festgehalten.",
+  umlauf_ohne_zeit:
+    "Ohne Zeitpunkt wird kein Vorgang des Umlaufs festgehalten.",
 };
 
 /** Un refus NOMMÉ. `null` n'est jamais un refus : c'est l'autorisation. */
