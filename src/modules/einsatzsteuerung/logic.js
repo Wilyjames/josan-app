@@ -1327,7 +1327,9 @@ export function scoreBeitraege(name, ctx = {}, opt = {}) {
   const notenWert = (zuv && zuv.aktiv && m)
     ? (zuv.werte && zuv.werte[m.id] != null ? zuv.werte[m.id] : zuv.median)
     : null;
-  const satz = m ? rateFor(sd, m.id, funktion) : 0;
+  // E2b (décision 43) : le coût se chiffre au barème du JOUR proposé (`datum`),
+  // le même que la paie lira pour cette Schicht ; sans jour, le barème reçu.
+  const satz = m ? rateFor(sd, m.id, funktion, datum) : 0;
   // n°321 : la BEGRÜNDUNG doit lire exactement ce que lit le SCORE. Ces trois
   // cartes sont posées sous le nom normalisé (`arbzgMap`, `weekAuslastung`) —
   // les demander sous le nom brut des Stammdaten ferait dire à l'écran
