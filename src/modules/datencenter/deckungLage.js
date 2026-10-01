@@ -1,0 +1,211 @@
+// ============================================================
+//  K2 · 01.10.2026 — LA LAGE DE COUVERTURE : CE QUE LES LECTEURS LISENT.
+//  (Concept Datencenter v3 §8, mission K2, livrable ④ ; la condition de
+//  sortie : « le radar et la file de décision lisent la couverture ».)
+//
+//  CE QUI MANQUAIT, MESURÉ. La file unique de décision déclare depuis S1 une
+//  règle `pflicht_vor_einsatz` (« Pflicht nicht gedeckt vor dem Einsatz ») qui
+//  lit la source `pflichtVorEinsatz`. AUCUN appelant ne la fournissait : la
+//  règle était juste, son destinataire existait, et RIEN ne la lançait — la
+//  troisième forme de défaut de la maison, le déclencheur manquant. La file
+//  écrivait « nicht gemessen » pour toujours.
+//
+//  CE FICHIER EST CE DÉCLENCHEUR, ET IL NE JUGE RIEN LUI-MÊME. Il prend les
+//  vacations PRÉVUES dans la fenêtre (le plan), et pour chacune il demande au
+//  moteur de couverture du Datencenter (`deckungAusLesung`, dont le banc
+//  `k2-ein-richter-nicht-drei` prouve qu'il juge comme `maPlanbar` et comme
+//  S1) si les pièces de la personne couvrent la vacation À SA DATE. Il rend :
+//   · `faelle` : un fait par personne et par exigence, avec la PREMIÈRE
+//     vacation touchée, le nombre de vacations et leurs jours ;
+//   · `pflichtVorEinsatzAusLage` : la liste dans la forme que la file lit
+//     (`objektLesen` : name, person, titel, tag, frist, grund, betroffen),
+//     avec l'identifiant que S1 aurait donné au même fait (`pflichtId`) —
+//     un fait, un identifiant, quel que soit le producteur ;
+//   · `radarAusLage` : le nombre d'hommes AUJOURD'HUI non planifiables selon
+//     la couverture, ou `null` quand on ne sait pas — jamais un zéro posé sur
+//     une source qui n'a pas répondu.
+//
+//  TROIS ÉTATS PARTOUT. `faelle: null` = on ne sait pas (une source manque, et
+//  `stand.fehlendeQuellen` la nomme) ; `[]` = lu, et rien n'est découvert ;
+//  une liste = lu, et voici ce qui l'est.
+//
+//  QUI LE LANCE : l'écran qui bâtit le monde de la file (le cockpit de la
+//  Geschäftsführung et celui du Teamleiter, par `weltFuerKoordination`), à
+//  chaque lecture de ses sources — ligne d'hôte à poser, rapportée par ancre
+//  de texte (ce fichier ne touche pas aux composants). QUI REÇOIT : la file
+//  unique (règle `pflicht_vor_einsatz`, propriétaire `verwaltung`), et par
+//  elle le radar et le Morgen-Digest, qui en sont des vues (`sichten.js`).
+//  Tant que la ligne d'hôte n'est pas posée, la règle reste « nicht
+//  gemessen » : c'est un déclencheur NOMMÉ et livré, pas encore branché.
+//
+//  Pur : aucune I/O, aucun React. L'instant vient de l'appelant.
+// ============================================================
+import { leseDatencenter } from "../../lib/dokument/leser.js";
+import { deckungAusLesung, DECKUNG, DECKUNG_SATZ } from "../../lib/dokument/deckung.js";
+import { katalogAusHaus, regelStand } from "../../lib/dokument/katalog.js";
+import { pflichtId } from "../../lib/pflichten/registre.js";
+import { weekEinsaetze, geplanteSchicht } from "../../lib/woche.js";
+import { dayDate, isoDay, revDate } from "../../lib/dates.js";
+import { clean } from "../../lib/format.js";
+import { dokumentRegel } from "../verwaltung/logic.js";
+import { VORSCHAU_HORIZONT_STANDARD } from "../../lib/vorschauAblauf.js";
+
+/** Les résultats qui ouvrent un fait AVANT une vacation. Les mêmes que S1
+ *  (`OEFFNET_ENTSCHEIDUNG` : manquant, échu, refusé ou en conflit), traduits
+ *  dans les huit mots du §8 où « refusé » et « en conflit » sont deux. Un
+ *  « non évalué » n'ouvre pas d'alarme : la file ne reproche à personne une
+ *  source qu'elle n'a pas lue ; « à vérifier » a déjà sa règle
+ *  (`kontrolle_offen`). */
+export const OEFFNET_VOR_EINSATZ = Object.freeze([DECKUNG.FEHLT, DECKUNG.ABGELAUFEN, DECKUNG.ABGELEHNT, DECKUNG.KONFLIKT]);
+
+const txt = (v) => String(v == null ? "" : v).trim();
+
+/** La fenêtre : d'aujourd'hui (inclus) à l'horizon (inclus). L'horizon par
+ *  défaut est celui de la Vorschau (décision 54 : trente jours, réglable). */
+export function fensterVon(jetzt, horizontTage = VORSCHAU_HORIZONT_STANDARD) {
+  const d = jetzt instanceof Date ? jetzt : revDate(jetzt);
+  if (!d || Number.isNaN(d.getTime())) return null;
+  const n = Number.isFinite(Number(horizontTage)) && Number(horizontTage) >= 0 ? Math.trunc(Number(horizontTage)) : VORSCHAU_HORIZONT_STANDARD;
+  const von = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+  const bis = new Date(von);
+  bis.setDate(bis.getDate() + n);
+  return { vonIso: isoDay(von), bisIso: isoDay(bis), tage: n };
+}
+
+/** Les vacations prévues dans la fenêtre. `null` quand le plan n'est pas lu. */
+export function einsaetzeImFenster(weeks, fenster) {
+  if (!Array.isArray(weeks) || !fenster) return null;
+  const out = [];
+  for (const w of weeks) {
+    if (!w || typeof w !== "object") continue;
+    for (const e of weekEinsaetze(w)) {
+      if (!geplanteSchicht(e)) continue;
+      const name = clean(e.name);
+      if (!name) continue;
+      const d = dayDate(w.monday, e.tag);
+      const tag = d ? isoDay(d) : "";
+      if (!tag || tag < fenster.vonIso || tag > fenster.bisIso) continue;
+      out.push({ einsatzId: txt(e.id), name, maId: txt(e.maId), funktion: txt(e.funktion),
+        baustelle: txt(e.baustelle), tag, weekTag: txt(w.tag) });
+    }
+  }
+  return out.sort((a, b) => a.tag.localeCompare(b.tag) || a.name.localeCompare(b.name));
+}
+
+/** La personne d'une vacation, par son identifiant, sinon par son nom exact
+ *  dans l'effectif (doctrine U0.1 : l'identifiant d'abord). `null` quand
+ *  l'effectif ne la porte pas : on ne juge pas les pièces de personne. */
+function personVon(e, mitarbeiter) {
+  const liste = Array.isArray(mitarbeiter) ? mitarbeiter : [];
+  if (e.maId) {
+    const m = liste.find((x) => x && txt(x.id) === e.maId);
+    return m ? { id: txt(m.id), name: txt(m.name) || e.name } : { id: e.maId, name: e.name };
+  }
+  const gleich = liste.filter((x) => x && txt(x.name).toLowerCase() === e.name.toLowerCase());
+  return gleich.length === 1 ? { id: txt(gleich[0].id), name: txt(gleich[0].name) } : null;
+}
+
+/**
+ *  LA LAGE.
+ *
+ *    personenDeckungsLage({ verwaltung, mitarbeiter, weeks, stammdaten,
+ *                           register, zeiger, jetzt, horizontTage, zugriff })
+ *
+ *  `verwaltung` : `state:verwaltung` (maDokumente, dokumentTypen), `null` =
+ *  non lu. `stammdaten` : porte le régime `dokumentRegel` (la même source que
+ *  `nichtPlanbar` reçoit dans les cockpits). `register` et `zeiger` : les deux
+ *  magasins du registre (la passerelle), `[]` quand vides.
+ */
+export function personenDeckungsLage({ verwaltung = null, mitarbeiter = null, weeks = null, stammdaten = null,
+  register = [], zeiger = [], jetzt = null, horizontTage = VORSCHAU_HORIZONT_STANDARD, zugriff = null } = {}) {
+  const fenster = fensterVon(jetzt, horizontTage);
+  const fehlendeQuellen = [];
+  const vwLesbar = !!verwaltung && typeof verwaltung === "object"
+    && Array.isArray(verwaltung.maDokumente) && Array.isArray(verwaltung.dokumentTypen);
+  if (!vwLesbar) fehlendeQuellen.push("state:verwaltung");
+  if (!Array.isArray(weeks)) fehlendeQuellen.push("weeks");
+  if (!Array.isArray(mitarbeiter)) fehlendeQuellen.push("app:stammdaten");
+  const stand = { quelle: "deckungsLage", jetzt: jetzt ? String(jetzt instanceof Date ? jetzt.toISOString() : jetzt) : null,
+    fehlendeQuellen: fenster ? fehlendeQuellen : null, horizont: fenster };
+  if (!fenster || fehlendeQuellen.length) return { stand, katalog: null, faelle: null, heute: null };
+
+  const regime = dokumentRegel(stammdaten);
+  const katalog = katalogAusHaus({ dokumentTypen: verwaltung.dokumentTypen, einstellungen: { ...(stammdaten && typeof stammdaten === "object" ? stammdaten : {}), dokumentRegel: regime } });
+  const lesung = leseDatencenter({
+    quellen: { verwaltung, mitarbeiter, _stand: { gelesenAm: stand.jetzt, fehlendeQuellen: [] } },
+    weeks, register: Array.isArray(register) ? register : [], zeiger: Array.isArray(zeiger) ? zeiger : [],
+  });
+  const einsaetze = einsaetzeImFenster(weeks, fenster);
+  const jeFall = new Map();
+  let ohnePerson = 0;
+  for (const e of einsaetze) {
+    const p = personVon(e, mitarbeiter);
+    if (!p) { ohnePerson += 1; continue; }
+    const d = deckungAusLesung({ eintraege: lesung.eintraege, stand: lesung.stand, typen: verwaltung.dokumentTypen,
+      regime, autoritaet: katalog.anforderungen.find((a) => a.familie === "dokument")
+        ? katalog.anforderungen.find((a) => a.familie === "dokument").autoritaet : null,
+      ziel: { art: "person", id: p.id }, stichtag: e.tag, funktionen: e.funktion ? [e.funktion] : [], zugriff });
+    for (const r of d.ergebnisse) {
+      if (r.nichtAnwendbar || !OEFFNET_VOR_EINSATZ.includes(r.ergebnis)) continue;
+      const code = r.anforderung.code;
+      const key = `${p.id}|${code}`;
+      if (!jeFall.has(key)) {
+        jeFall.set(key, {
+          id: pflichtId("dokument", { art: "person", id: p.id }, code),
+          maId: p.id, person: p.name, code, bezeichnung: r.anforderung.bezeichnung || code,
+          regelVersion: katalog.anforderungen.find((a) => a.code === code)
+            ? katalog.anforderungen.find((a) => a.code === code).regelVersion : null,
+          autoritaet: r.anforderung.autoritaet, ergebnis: r.ergebnis, blockierend: r.blockierend === true,
+          ersteSchicht: { tag: e.tag, baustelle: e.baustelle, funktion: e.funktion, einsatzId: e.einsatzId },
+          schichten: [],
+          frist: r.fehlend && r.fehlend[0] && r.fehlend[0].bis ? r.fehlend[0].bis : null,
+        });
+      }
+      jeFall.get(key).schichten.push({ tag: e.tag, baustelle: e.baustelle, funktion: e.funktion, einsatzId: e.einsatzId, ergebnis: r.ergebnis });
+    }
+  }
+  const faelle = [...jeFall.values()].sort((a, b) => a.ersteSchicht.tag.localeCompare(b.ersteSchicht.tag) || a.person.localeCompare(b.person));
+  return {
+    stand: { ...stand, einsaetze: einsaetze.length, ohnePerson },
+    katalog: regelStand(katalog),
+    faelle,
+    heute: fenster.vonIso,
+  };
+}
+
+/** LA SOURCE `pflichtVorEinsatz` DE LA FILE. `undefined` quand la lage n'a
+ *  pas été mesurée : la fabrique du monde (`weltFuerKoordination`) n'écrit
+ *  alors pas la source, et la file dit « nicht gemessen » — jamais zéro. */
+export function pflichtVorEinsatzAusLage(lage) {
+  if (!lage || !Array.isArray(lage.faelle)) return undefined;
+  return lage.faelle.map((f) => ({
+    id: f.id,
+    name: f.person,
+    person: f.person,
+    titel: f.bezeichnung,
+    baustelle: f.ersteSchicht.baustelle,
+    tag: f.ersteSchicht.tag,
+    frist: f.frist || "",
+    // LE MOTIF EST UNE CLÉ ALLEMANDE (la file s'affiche en six langues) : la
+    // phrase du résultat, jamais un nombre ni un nom glissé dedans.
+    grund: DECKUNG_SATZ[f.ergebnis],
+    stand: f.ergebnis,
+    // Les vacations touchées se NOMMENT (qui, quand, quel chantier) : un
+    // compte muet ne dirait pas où agir.
+    betroffen: f.schichten.map((s) => ({ tag: s.tag, baustelle: s.baustelle, funktion: s.funktion, person: f.person })),
+    autor: "", zeit: "",
+  }));
+}
+
+/** LE RADAR « NICHT PLANBAR » POUR AUJOURD'HUI, lu dans la même lage : les
+ *  hommes dont une exigence BLOQUANTE n'est pas couverte pour une vacation
+ *  d'aujourd'hui. `null` quand la lage n'est pas mesurée. */
+export function radarAusLage(lage) {
+  if (!lage || !Array.isArray(lage.faelle) || !lage.heute) return null;
+  const heute = new Set();
+  for (const f of lage.faelle) {
+    if (!f.blockierend) continue;
+    if (f.schichten.some((s) => s.tag === lage.heute)) heute.add(f.maId);
+  }
+  return heute.size;
+}
