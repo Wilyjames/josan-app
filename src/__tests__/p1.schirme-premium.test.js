@@ -826,8 +826,8 @@ describe("KETTE · les ecrans de ce lot portent vraiment les classes raffinees",
     // non « au moins » : une branche ajoutee sans phrase, ou une phrase
     // ajoutee sans branche, doit faire rougir ce cas.
     expect((g.match(/tt\(/g) || []).length,
-      "quatre refus, quatre phrases du dictionnaire : " + g).toBe(4);
-    expect((g.match(/\?/g) || []).length, "quatre refus, trois questions").toBe(3);
+      "cinq refus, cinq phrases du dictionnaire (01.10 : le classeur lu et VIDE est le cinquieme) : " + g).toBe(5);
+    expect((g.match(/\?/g) || []).length, "cinq refus, quatre questions").toBe(4);
     expect(g, "aucune branche du motif ne rend une chaine nue")
       .not.toMatch(/[?:]\s*"/);
   });
