@@ -243,7 +243,10 @@ export function MachbarkeitSimulation({ lauf, projekt, weeks, sd, verf, antraege
             <label>{tt("Grund (Pflicht)")}
               <input className="inp" value={grund} onChange={(e) => setGrund(e.target.value)} /></label>
             <div className="fakt">
+              {/* 01.10.2026 · audit S38 : le bouton refuse pour trois raisons ;
+                  l'infobulle nomme celle qui le retient, dans l'ordre où elles jouent. */}
               <button className="btn-dark" data-anker="machbarkeit.variante.speichern" disabled={laeuft || !option || !grund.trim()}
+                title={laeuft ? tt("Wird gespeichert …") : !option ? tt("Erst eine Variante wählen") : !grund.trim() ? tt("Grund ist Pflicht") : ""}
                 onClick={speichern}>{tt("Variante speichern")}</button>
             </div>
             <div className="fns">{tt(MACHBARKEIT_TEXT.PLAN_UNVERAENDERT)}</div>

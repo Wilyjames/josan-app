@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 01.10.2026 · audit S38 : le motif du bouton « Variante speichern » (MachbarkeitPanel).
+    "Erst eine Variante wählen": "Choisissez d'abord une variante",
     // 01.10.2026 · QM1 — le quinzième profil et les segments de sa fiche.
     "Qualitätsmanagement": "Management de la qualité",
     "Audit-Probe & Nachweis-Paket": "Examen d'audit & paquet de preuves",
@@ -10641,6 +10643,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 01.10.2026 · audit S38 : le motif du bouton « Variante speichern » (MachbarkeitPanel).
+    "Erst eine Variante wählen": "Choose a variant first",
     // 01.10.2026 · QM1 — le quinzième profil et les segments de sa fiche.
     "Qualitätsmanagement": "Quality management",
     "Audit-Probe & Nachweis-Paket": "Audit sample & evidence package",
@@ -21260,6 +21264,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 01.10.2026 · audit S38 : le motif du bouton « Variante speichern » (MachbarkeitPanel).
+    "Erst eine Variante wählen": "Önce bir varyant seçin",
     // 01.10.2026 · QM1 — le quinzième profil et les segments de sa fiche.
     "Qualitätsmanagement": "Kalite yönetimi",
     "Audit-Probe & Nachweis-Paket": "Denetim örneklemesi & kanıt paketi",
@@ -31880,6 +31886,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 01.10.2026 · audit S38 : le motif du bouton « Variante speichern » (MachbarkeitPanel).
+    "Erst eine Variante wählen": "Najpierw wybierz wariant",
     // 01.10.2026 · QM1 — le quinzième profil et les segments de sa fiche.
     "Qualitätsmanagement": "Zarządzanie jakością",
     "Audit-Probe & Nachweis-Paket": "Próba audytowa & pakiet dowodowy",
@@ -42506,6 +42514,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 01.10.2026 · audit S38 : le motif du bouton « Variante speichern » (MachbarkeitPanel).
+    "Erst eine Variante wählen": "Alegeți mai întâi o variantă",
     // 01.10.2026 · QM1 — le quinzième profil et les segments de sa fiche.
     "Qualitätsmanagement": "Managementul calității",
     "Audit-Probe & Nachweis-Paket": "Eșantion de audit & pachet de dovezi",
