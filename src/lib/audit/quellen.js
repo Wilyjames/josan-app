@@ -30,6 +30,10 @@
 // ============================================================
 import { clean, slug } from "../format.js";
 import { pflichtenFuer, deckungVon, DECKUNG, PFLICHT_ART } from "../pflichten/index.js";
+// Les clés du constat sont POSÉES par `durchfuehrung/logic.js` et DEMANDÉES
+// ici : deux fabricants d'une même clé finissent toujours par diverger (n°323,
+// et la maison l'a déjà payé au n°319). Une seule autorité des deux côtés.
+import { dwKey, dsKey } from "../../modules/durchfuehrung/logic.js";
 
 /** LES TITRES D'UNE PERSONNE, dans la forme que `deckungVon` attend.
  *  `state:qualis` porte `{ maId, name, ablauf }` ; la couverture lit `titel`,
@@ -106,4 +110,133 @@ export function qualifikationenFuerProbe({ team = null, qualis = null, zeitraum 
     }
   }
   return aus;
+}
+
+// ============================================================
+//  LES TROIS DERNIÈRES SOURCES (01.10.2026, ordre de Wilfrid :
+//  « branche les trois dernières sources »).
+//
+//  Jusqu'ici l'écran de l'AKTE donnait à l'examen les jours du plan, leur état
+//  LN, les Kontrollbögen et le registre des non-conformités, et il DÉCLARAIT ne
+//  pas lire les trois autres. Les voici. Chacune garde la règle du fichier :
+//  une source muette rend `null`, une liste vide est une réponse, et aucun
+//  inconnu ne devient un fait.
+// ============================================================
+
+/**
+ *  ① LE CONSTAT D'UNE PRESTATION — `state:durchfuehrung`.
+ *
+ *  Le plan dit ce qui était PRÉVU ; le constat dit ce qui a EU LIEU, et c'est
+ *  une autre source. Trois états vivent dans la maison (`DURCH_STATUS`) :
+ *  « durchgefuehrt », « nicht_durchgefuehrt » et « offen ».
+ *
+ *  L'AGRÉGATION EST UNE RÈGLE, et je l'écris plutôt que de la laisser
+ *  deviner : le constat se pose par PERSONNE et par jour, l'examen compte des
+ *  SCHICHTEN. Un jour n'est donc constaté que lorsque PLUS AUCUN de ses
+ *  Einsätze n'est « offen » — il est alors réalisé si au moins un homme y a
+ *  travaillé, non réalisé si aucun. Tant qu'un seul Einsatz reste ouvert, le
+ *  jour est INCONNU et l'examen le dira : déclarer constaté un jour dont une
+ *  ligne attend encore serait exactement le faux que cette probe existe pour
+ *  empêcher.
+ *
+ *  @param einsaetze  `bund.einsaetze` — `{ weekTag, block, tag, pi, name }`.
+ *  @param durchfuehrung  `state:durchfuehrung`, ou `null` s'il n'a pas été lu.
+ *  @param tage  les jours du périmètre, `[{ sid, weekTag, bi, d }]`.
+ *  Rend `[{ sid, tag, festgestellt }]` — la clé `festgestellt` ABSENTE quand
+ *  le jour reste inconnu — ou `null` quand rien ne peut être évalué.
+ */
+export function feststellungenFuerProbe({ einsaetze = null, durchfuehrung = null, tage = null } = {}) {
+  if (!Array.isArray(tage) || !tage.length) return null;
+  // La source muette ne devient pas un constat : on rend les Schichten SANS
+  // la clé, et la ligne ① dira que le Zeitbefund n'a pas été lu.
+  const D = durchfuehrung && typeof durchfuehrung === "object" ? durchfuehrung : null;
+  const parJour = new Map();
+  if (D && Array.isArray(einsaetze)) {
+    for (const e of einsaetze) {
+      if (!e || !clean(e.name)) continue;
+      const cle = `${clean(e.weekTag)}|${e.block}|${e.tag}`;
+      const w = D[dwKey(clean(e.weekTag), clean(e.name))];
+      const ds = w && w.schichten ? w.schichten[dsKey({ block: e.block, tag: e.tag, pi: e.pi })] : null;
+      const st = clean(ds && ds.st) || "offen";
+      const vu = parJour.get(cle) || { offen: 0, gemacht: 0, nicht: 0 };
+      if (st === "durchgefuehrt") vu.gemacht += 1;
+      else if (st === "nicht_durchgefuehrt") vu.nicht += 1;
+      else vu.offen += 1;
+      parJour.set(cle, vu);
+    }
+  }
+  return tage.map((t) => {
+    const base = { sid: t.sid, tag: t.tag || null };
+    if (!D) return base;                                  // pas lu : inconnu
+    const vu = parJour.get(`${clean(t.weekTag)}|${t.bi}|${t.d}`);
+    if (!vu || vu.offen > 0) return base;                 // une ligne attend encore
+    return { ...base, festgestellt: vu.gemacht > 0 };
+  });
+}
+
+/**
+ *  ② LES EINWEISUNGEN — le Zusatz de la Schicht.
+ *
+ *  Le Zusatz d'un jour porte `einweisung.status`, pris dans une liste fermée
+ *  (`ZUSATZ_EINWEISUNG_STATUS`). Deux de ces états disent qu'une PREUVE
+ *  existe : « nachweis_erhalten » et « unterschrift_ausstehend » — le second
+ *  parce que le document est là et attend une signature, ce qui n'est pas la
+ *  même chose que rien. « erfolgt », « geplant » et « zu_tun » disent un fait
+ *  SANS preuve rattachée, et c'est précisément ce que le concept appelle « une
+ *  preuve non rattachée ».
+ *
+ *  ET L'ABSENCE DE ZUSATZ N'EST PAS UNE EINWEISUNG MANQUANTE : le gabarit de
+ *  la Kontrolle le dit déjà pour son compte (« Zur Einweisung ist kein Stand
+ *  hinterlegt »). Un jour sans Zusatz rend donc `nachweisId: undefined`,
+ *  c'est-à-dire INCONNU, et jamais `null` qui voudrait dire « absente ».
+ *
+ *  @param tage  `[{ sid, einweisungStatus }]`, le statut lu par l'hôte sur le
+ *               Zusatz du jour (`undefined` quand il n'y a pas de Zusatz).
+ */
+export const EINWEISUNG_MIT_NACHWEIS = Object.freeze(["nachweis_erhalten", "unterschrift_ausstehend"]);
+
+export function einweisungenFuerProbe({ tage = null } = {}) {
+  if (!Array.isArray(tage) || !tage.length) return null;
+  return tage.map((t) => {
+    const st = clean(t && t.einweisungStatus);
+    if (!st) return { sid: t.sid };                       // aucun stand : inconnu
+    return { sid: t.sid, nachweisId: EINWEISUNG_MIT_NACHWEIS.includes(st) ? `${t.sid}:${st}` : null };
+  });
+}
+
+/**
+ *  ③ L'HISTORIQUE — `state:eventlog`.
+ *
+ *  La ligne du Verlauf ne juge aucune décision : elle dit si l'on POURRAIT les
+ *  relire. Une entrée compte quand elle touche l'un des objets lus — l'AKTE
+ *  par son numéro, un Kasten par sa clé, une Schicht par son sid — et quand
+ *  elle tombe dans la période.
+ *
+ *  LA PÉRIODE SE LIT SUR L'ENTRÉE ET NON SUR L'OBJET : un geste fait
+ *  aujourd'hui sur une Schicht de septembre est un geste d'aujourd'hui. Sans
+ *  période, tout compte.
+ *
+ *  @param eintraege  `state:eventlog`, ou `null` s'il n'a pas été lu.
+ *  @param refs       les identifiants des objets lus (numéro d'AKTE, clés de
+ *                    Kasten, sids). Vide = rien à relier, donc `[]`.
+ */
+export function verlaufFuerProbe({ eintraege = null, refs = null, zeitraum = null } = {}) {
+  if (!Array.isArray(eintraege)) return null;
+  const cles = new Set((Array.isArray(refs) ? refs : []).map(clean).filter(Boolean));
+  if (!cles.size) return [];
+  const von = clean(zeitraum && zeitraum.von);
+  const bis = clean(zeitraum && zeitraum.bis);
+  const out = [];
+  for (const e of eintraege) {
+    if (!e || typeof e !== "object") continue;
+    const ref = clean(e.ref);
+    const touche = (ref && cles.has(ref))
+      || [...cles].some((c) => ref && (ref.includes(c) || c.includes(ref)));
+    if (!touche) continue;
+    const jour = clean(e.ts || e.am || e.zeit).slice(0, 10);
+    if (von && jour && jour < von) continue;
+    if (bis && jour && jour > bis) continue;
+    out.push({ id: clean(e.id) || ref, ref, aktion: clean(e.aktion) || null });
+  }
+  return out;
 }
