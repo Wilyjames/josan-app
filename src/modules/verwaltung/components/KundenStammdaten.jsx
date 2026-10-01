@@ -180,11 +180,20 @@ export default function KundenStammdaten({
 
   return (
     <div className="kst" data-testid="kunden-stammdaten" data-anker="kunden.schirm">
+      {/* 01.10.2026 · clause 311 (étalon §1.1 et §1.2) — UN TITRE, PAS DEUX.
+          La section de l'hôte s'appelle déjà « KUNDEN — LNW-TYP, ROLLENCODES,
+          PERIODIZITÄT » : le « Kunden » de cette carte la répétait, et sa
+          phrase d'aide permanente (138 px au téléphone avec celle de l'hôte)
+          repoussait la liste à 560 px du haut de l'écran. Le titre reste pour
+          le lecteur d'écran, la phrase derrière une ⓘ qui s'ouvre au doigt. */}
       <div className="kst-kopf" data-anker="kunden.kopf">
-        <h3 className="kst-titel">{tt("Kunden")}</h3>
-        <p className="kst-hinweis">
-          {tt("Je Kunde: LNW-Typ, Musterversion, Gültig ab, Periodizität, Rollencodes und die vertragliche Regel zu Ausfallschichten.")}
-        </p>
+        <h3 className="kst-titel kst-sr">{tt("Kunden")}</h3>
+        <details className="kst-erkl">
+          <summary>ⓘ {tt("Info")}</summary>
+          <p className="kst-hinweis">
+            {tt("Je Kunde: LNW-Typ, Musterversion, Gültig ab, Periodizität, Rollencodes und die vertragliche Regel zu Ausfallschichten.")}
+          </p>
+        </details>
       </div>
 
       {refusText &&

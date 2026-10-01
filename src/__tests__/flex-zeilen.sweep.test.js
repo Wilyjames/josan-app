@@ -23,7 +23,7 @@ import fs from "node:fs";
 import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
-import { flexZeilen, pruefen } from "../../scripts/v10/gardes/flex-zeilen-sweep.mjs";
+import { flexZeilen, pruefen, textArt } from "../../scripts/v10/gardes/flex-zeilen-sweep.mjs";
 
 const REGISTRE = path.resolve(process.cwd(), "src", "diagnose", "flex-zeilen.json");
 const alt = fs.existsSync(REGISTRE) ? JSON.parse(fs.readFileSync(REGISTRE, "utf8")) : null;
@@ -45,6 +45,33 @@ describe("le balayage des rangées flex mesure, et le registre le garde", () => 
     const postfach = neu.faelle.filter((f) => f.datei.endsWith("BaustellenPostfach.jsx")
       && f.art === "ohne_boden" && f.zeile === 459);
     expect(postfach, "l'instrument accuse la ligne que le Wortlaut 308 vient de réparer").toEqual([]);
+  });
+
+  it("une PHRASE et un CHAMP ne se rangent pas ensemble : ils ne se réparent pas pareil", () => {
+    // Neuvième calibrage. Le texte d'un `title=`, d'un `placeholder=` ou d'un
+    // `aria-label=` n'est pas le CONTENU de l'élément : un champ ne passe
+    // jamais à la ligne, il tronque, et un pictogramme d'un caractère ne
+    // s'écrase pas en phrase verticale. Les deux familles restent comptées.
+    const phrases = neu.faelle.filter((f) => f.art === "ohne_boden");
+    const felder = neu.faelle.filter((f) => f.art === "feld_ohne_boden");
+    const ohneBelang = neu.faelle.filter((f) => f.art === "ohne_belang");
+    expect(phrases.length + felder.length + ohneBelang.length,
+      "les trois familles réunies ne font plus le compte")
+      .toBe(neu.summe.ohneBoden + neu.summe.feldOhneBoden + neu.summe.ohneBelang);
+
+    // LE SANS OBJET DIT POURQUOI IL EST SANS OBJET. Un cas rangé là sans son
+    // motif reviendrait sous les yeux de la prochaine fenêtre comme une dette.
+    for (const f of ohneBelang) {
+      expect(f.urteil, "un cas sans objet qui ne dit pas pourquoi").toBeTruthy();
+    }
+    for (const f of felder) {
+      expect(f.text, "un cas rangé en CHAMP sans texte dans un attribut")
+        .toMatch(/(?:title|placeholder|aria-label|alt|data-l)\s*=/);
+    }
+    for (const f of phrases) {
+      expect(f.text, "un cas rangé en PHRASE dont le texte n'est qu'un attribut")
+        .not.toMatch(/^[^>]*(?:placeholder|aria-label)\s*=\s*\{?\s*tt\([^)]*\)\s*\}?\s*\/?>?$/);
+    }
   });
 
   it("et il voit ENCORE le défaut quand on le lui FABRIQUE : il est calibré, pas aveugle", () => {
@@ -80,7 +107,7 @@ describe("le balayage des rangées flex mesure, et le registre le garde", () => 
   });
 
   it("chaque cas restant nomme sa rangée, sa colonne et sa ligne", () => {
-    for (const f of neu.faelle.filter((x) => x.art === "ohne_boden")) {
+    for (const f of neu.faelle.filter((x) => /ohne_boden$|ohne_belang/.test(x.art))) {
       expect(f.reihe, "un cas sans sa rangée ne se corrige pas").toBeTruthy();
       expect(f.spalte).toBeTruthy();
       expect(f.zeile).toBeGreaterThan(0);
@@ -91,7 +118,7 @@ describe("le balayage des rangées flex mesure, et le registre le garde", () => 
     for (const f of neu.faelle) {
       expect(f.datei).toMatch(/^src\//);
       expect(typeof f.zeile).toBe("number");
-      expect(["ohne_boden", "feste_breite"]).toContain(f.art);
+      expect(["ohne_boden", "feld_ohne_boden", "ohne_belang", "feste_breite"]).toContain(f.art);
     }
   });
 
@@ -110,12 +137,76 @@ describe("le balayage des rangées flex mesure, et le registre le garde", () => 
     expect(schlimmer, "une rangée sans plancher a été ajoutée : elle se corrige ou s'explique").toEqual([]);
   });
 
+  it("LE BALAYAGE PARESSEUX REND LES MÊMES CAS QUE L'EXHAUSTIF, à la ligne près", () => {
+    // HUITIÈME CALIBRAGE, 01.10.2026. Le balayage mettait 148 secondes sur la
+    // feuille fusionnée, trop pour la chaîne. Deux gaspillages ont été
+    // retirés : trois résolutions là où une suffit, et une résolution lancée
+    // avant de savoir si la ligne pouvait seulement devenir un cas.
+    //
+    // UN CALCUL QU'ON NE FAIT PAS PARCE QUE SON RÉSULTAT NE PEUT RIEN CHANGER
+    // N'EST PAS UNE MESURE PERDUE — mais cela se PROUVE, sinon c'est une
+    // promesse. Aucun cas ne doit apparaître ni se déplacer par rapport au
+    // registre. Les disparitions, elles, sont permises : ce sont les
+    // réparations.
+    if (!alt || !Array.isArray(alt.faelle)) return;
+    // L'IDENTITÉ D'UN CAS EST SON LIEU, pas son étiquette : le neuvième
+    // calibrage range désormais les CHAMPS à part des PHRASES, et un même cas
+    // peut donc changer de famille sans avoir bougé d'un caractère.
+    //
+    // ET SON LIEU N'EST PAS SON NUMÉRO DE LIGNE. Mesuré le 02.10 : ce témoin
+    // a rougi sur le socle en annonçant deux cas « déplacés » qui n'avaient
+    // pas bougé d'un caractère ; les autres fenêtres avaient simplement
+    // ajouté des lignes PLUS HAUT dans `App.jsx`, et `8458` était devenu
+    // `8493`. Un garde qui rougit à chaque fusion d'autrui est un garde qu'on
+    // finit par ignorer, et c'est exactement le reproche que j'ai fait au
+    // critère de l'agent le matin même.
+    //
+    // Le lieu est donc le FICHIER, la RANGÉE, la COLONNE et le TEXTE de la
+    // ligne. Le texte survit à tout ajout au-dessus de lui, et il distingue
+    // deux cas du même couple dans le même fichier. S'il change, la ligne a
+    // changé en substance, et le garde a raison de le dire.
+    const nom = (f) => `${f.datei}|${f.reihe}>${f.spalte}|${(f.text || "").trim()}`;
+    const vorher = new Set(alt.faelle.map(nom));
+    const neue = neu.faelle.filter((f) => !vorher.has(nom(f)))
+      .map((f) => `${f.datei}:${f.zeile} ${f.reihe}>${f.spalte}`);
+    expect(neue, "un cas apparaît ou change de rangée ; si c'est un calibrage, "
+      + "régénérer le registre DANS le même commit et dire lesquels").toEqual([]);
+  });
+
   it("le registre s'écrit, pour que la prochaine fusion ait un point de comparaison", () => {
     fs.mkdirSync(path.dirname(REGISTRE), { recursive: true });
     fs.writeFileSync(REGISTRE, JSON.stringify(neu, null, 1));
     const relu = JSON.parse(fs.readFileSync(REGISTRE, "utf8"));
     expect(relu.summe).toEqual(neu.summe);
     expect(relu.quelle).toBe("scripts/v10/gardes/flex-zeilen-sweep.mjs");
+  });
+});
+
+describe("le classement du texte, ligne par ligne", () => {
+  // Neuvième calibrage, éprouvé sur les lignes RÉELLES qui l'ont provoqué.
+  const cas = [
+    ['<span className="wm-warn" title={tt("Hinweis: Zertifikat prüfen")}>⚠</span>', "ohne_belang"],
+    ['<input className="inp nc-rueck-g" placeholder={tt("Grund (Pflicht)")}', "attribut"],
+    ['<input className="inp ze-inp" type="time" aria-label={tt("Ist von")}', "attribut"],
+    ['<button className="btn-dark" onClick={addB}>{I.plus}<span>{tt("Baustelle")}</span></button>', "inhalt"],
+    ['<span className="sec-t">{tt("DATENCENTER")}</span>', "inhalt"],
+    ['<div className="grow" />', null],
+    // 02.10 : un libellé passé par une VARIABLE reste un libellé. Celui-ci
+    // était rangé parmi les champs, parce que le seul `tt(` littéral est dans
+    // l'attribut et que celui du contenu porte une variable.
+    ['<div className="mainbar-t" data-anker="x" title={tt(label)}>{tt(label)}</div>', "inhalt"],
+  ];
+
+  it("une phrase, un attribut, un signe seul et rien du tout se distinguent", () => {
+    for (const [zeile, attendu] of cas) {
+      expect(textArt(zeile), zeile.slice(0, 60)).toBe(attendu);
+    }
+  });
+
+  it("un pictogramme de deux unités UTF-16 reste UN signe", () => {
+    // `"🗄".length` vaut 2 : compter les unités au lieu des points de code
+    // ferait d'un pictogramme un contenu de deux caractères.
+    expect(textArt('<span className="sec-n">🗄</span>')).toBe("ohne_belang");
   });
 });
 

@@ -95,6 +95,12 @@ export const UNTERKUNFT_ENTSCHEIDUNG_ANKER = Object.freeze([
   "unterkunft-entscheidung.parameter.bestaetigen.grund",
   "unterkunft-entscheidung.parameter.fehler",
   "unterkunft-entscheidung.regel-fehlt",
+  // CONCEPT §8 — la reevaluation ciblee, avec son historique et ce qui ne
+  // se compare pas. Mon propre banc des ancres les a reclamees : elles
+  // etaient peintes et non declarees, et c est exactement ce qu il garde.
+  "unterkunft-entscheidung.fall.neubewertung",
+  "unterkunft-entscheidung.fall.neubewertung.historie",
+  "unterkunft-entscheidung.fall.neubewertung.ungeprueft",
   "unterkunft-entscheidung.regel-kraftstoff",
 ]);
 

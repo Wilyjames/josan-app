@@ -36,6 +36,11 @@ import { verlaufLesen, verlaufMerken, verlaufLeeren, verlaufEintrag,
 import { dikatVerfuegbar, dikatErlaubt, dikatErlauben, diktieren,
   vorlesenVerfuegbar, vorlesen, vorlesenStoppen } from "../stimme.js";
 
+/** La question que l'assistant se pose à lui-même à l'ouverture, par profil.
+ *  En allemand : la reconnaissance la lit dans les six langues, et le jour
+ *  relatif (« heute ») se résout à l'heure de l'appareil. */
+const BRIEFING_FRAGE = Object.freeze({ tageslage: "Wer arbeitet heute?", was_fehlt: "Was fehlt für meine Schicht?" });
+
 /** Le stockage de l'appareil, ou `null` (banc, navigation privée). */
 function geraeteSpeicher() {
   try { return typeof window !== "undefined" && window.localStorage ? window.localStorage : null; } catch { return null; }
@@ -176,7 +181,28 @@ export default function AssistentFrage({
 }) {
   const sp = speicher === undefined ? geraeteSpeicher() : speicher;
   const [text, setText] = useState(startText);
-  const [faden, setFaden] = useState([]);
+  // Les sources de l'hôte, lues AU MOMENT où la question part. Une heure
+  // injectée (`jetzt`, pour le banc) y entre : « heute » et « morgen » se
+  // résolvent alors à cette heure-là, et non à celle de la machine.
+  const weltJetzt = () => {
+    const w = typeof welt === "function" ? welt() : welt;
+    return jetzt && w && !w.jetzt ? { ...w, jetzt } : w;
+  };
+  // 01.10.2026 · Wortlaut 324 et 331 (concept version 4, section 5 ①) — IL PARLE
+  // LE PREMIER. À l'ouverture de son écran, l'assistant a déjà lu ce qui
+  // concerne la personne : la journée pour qui lit le plan, sa Schicht pour le
+  // Mitarbeiter. Une seule fois (l'état de départ), par la MÊME porte qu'une
+  // question, donc avec le même droit ; rien si le profil n'a aucune question.
+  // Le briefing n'entre pas dans l'historique : ce n'est pas une question de
+  // la personne.
+  const [faden, setFaden] = useState(() => {
+    if (!gross) return [];
+    const darf = (id) => FRAGEN[id] && !FRAGEN[id].darf(kontext);
+    const q = darf("tageslage") ? BRIEFING_FRAGE.tageslage : darf("was_fehlt") ? BRIEFING_FRAGE.was_fehlt : null;
+    if (!q) return [];
+    const e = frageStellen(q, kontext, weltJetzt());
+    return [{ id: "a0", text: q, e, f: formulieren(e, sprache), zeit: (jetzt || new Date()).toISOString(), briefing: true }];
+  });
   const [ergebnis, setErgebnis] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
   const [spricht, setSpricht] = useState(null);
@@ -204,8 +230,7 @@ export default function AssistentFrage({
   const stellen = (frage) => {
     const q = String(frage == null ? text : frage).trim();
     if (!q) return;
-    const w = typeof welt === "function" ? welt() : welt;
-    const e = frageStellen(q, kontext, w);
+    const e = frageStellen(q, kontext, weltJetzt());
     const f = formulieren(e, sprache);
     zaehler.current += 1;
     const eintrag = { id: `a${zaehler.current}`, text: q, e, f, zeit: (jetzt || new Date()).toISOString() };
@@ -217,6 +242,7 @@ export default function AssistentFrage({
     const neu = verlaufMerken(sp, verlaufEintrag({ text: q, sprache, art: f.art, saetze: f.saetze, zeit: eintrag.zeit }));
     if (neu && gross) setVerlauf(neu);
   };
+
 
   const lesen = (eintrag) => {
     if (spricht === eintrag.id) { vorlesenStoppen(); setSpricht(null); return; }
@@ -332,7 +358,10 @@ export default function AssistentFrage({
           ) : null}
           {faden.map((x, i) => (
             <div key={x.id} className="ja-wechsel">
-              {gross ? (
+              {gross && x.briefing ? (
+                <p className="ja-briefing" data-anker="assistent.briefing">{tt("Das Wichtigste für heute")}</p>
+              ) : null}
+              {gross && !x.briefing ? (
                 <div className="ja-frage" data-anker="assistent.frage">
                   <span className="ja-frage-t">{x.text}</span>
                   <button type="button" className={"ja-ic" + (istFavorit(favoriten, x.text) ? " ja-ic-an" : "")}

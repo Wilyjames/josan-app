@@ -207,6 +207,9 @@ export default function KontrolleVorbereiten({
   const vorFreigabe = !!(konflikt.freigegeben && aktuellesDokument
     && Array.isArray(aktuellesDokument.zuErgaenzen)
     && aktuellesDokument.zuErgaenzen.some((m) => m && m.feld === "qm_freigabe"));
+  const umfangHilfe = umfang === UMFANG_BESUCH
+    ? tt("Ein Besuch deckt mehrere Schichten ab. Der Zeitraum wird auf den Bogen gedruckt; das Feld Datum trägt der Kontrolleur ein.")
+    : tt("Eine Schicht ist genau ein Tag. Das Datum des Bogens ist dann bekannt.");
   const freigabeWer = konflikt.freigabe
     ? (clean(konflikt.freigabe.von) || tt(DROLE_LABEL[clean(konflikt.freigabe.rolle)] || "")) : "";
 
@@ -317,10 +320,11 @@ export default function KontrolleVorbereiten({
             </button>
           ))}
         </div>
-        <p className="kvb-leer">
-          {umfang === UMFANG_BESUCH
-            ? tt("Ein Besuch deckt mehrere Schichten ab. Der Zeitraum wird auf den Bogen gedruckt; das Feld Datum trägt der Kontrolleur ein.")
-            : tt("Eine Schicht ist genau ein Tag. Das Datum des Bogens ist dann bekannt.")}
+        {/* 01.10.2026 · Wortlaut 311 : l'explication de la portée passe
+            derrière une ⓘ (survol, focus, appui) ; le texte reste dans le
+            paragraphe, lu par le lecteur d'écran et par les sondes. */}
+        <p className="kvb-leer kvb-info" tabIndex={0} role="note" data-info={umfangHilfe}>
+          {umfangHilfe}
         </p>
 
         {!tage.length &&
@@ -363,7 +367,8 @@ export default function KontrolleVorbereiten({
           </ul>}
         {!!pflicht.length &&
           <p className="kvb-warn">{tt("Solange Pflichtangaben fehlen, geht das Dokument nicht hinaus.")}</p>}
-        <p className="kvb-leer">
+        <p className="kvb-leer kvb-info" tabIndex={0} role="note"
+          data-info={tt("Feststellungen, PSA-Konformität, Mängel, Maßnahmen, Prüfdaten und Unterschriften bleiben leer — sie gehören dem Kontrolleur.")}>
           {tt("Feststellungen, PSA-Konformität, Mängel, Maßnahmen, Prüfdaten und Unterschriften bleiben leer — sie gehören dem Kontrolleur.")}
         </p>
       </section>
@@ -381,7 +386,8 @@ export default function KontrolleVorbereiten({
               </li>
             ))}
           </ul>
-          <p className="kvb-leer">
+          <p className="kvb-leer kvb-info" tabIndex={0} role="note"
+            data-info={tt("Eine neue Kontrolle ist ein neuer Vorgang — der bestehende Bogen bleibt unverändert.")}>
             {tt("Eine neue Kontrolle ist ein neuer Vorgang — der bestehende Bogen bleibt unverändert.")}
           </p>
         </section>}

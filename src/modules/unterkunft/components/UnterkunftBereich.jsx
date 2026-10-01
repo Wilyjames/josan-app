@@ -265,6 +265,11 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
           /* Wortlaut 271 : les adresses de BAUSTELLE (jamais un domicile) pour
              dire « près de », le Tank engagé et le plan pour le bilan. */
           baustellenAdr={baustellenAdr} tankAnfragen={tankAnfragen} weeks={weeks}
+          /* CONCEPT §8 : juger si la maison choisie est encore disponible demande
+             ses affectations. La lecture non aboutie passe en null, jamais en
+             tableau vide : sinon la reevaluation dirait « la maison a disparu »
+             alors qu elle n a rien lu. */
+          zuordnungen={qZ.isSuccess ? zuordnungen : null}
           kraftstoffWerte={kraftstoffWerte} />}
       {alleGeladen && seg === "uebersicht" &&
         <UnterkunftUebersicht unterkuenfte={unterkuenfte} zuordnungen={zuordnungen}

@@ -1,0 +1,692 @@
+{
+ "name": "U310",
+ "erzeugt": "2026-10-01",
+ "bis": "2026-10-04",
+ "regel": "Tout objet porte « U310 » dans son nom ou « u310- » dans son identifiant.",
+ "dump": {
+  "app:stammdaten": {
+   "mitarbeiter": [
+    {
+     "id": "u310-a",
+     "name": "U310 Person A",
+     "personalnr": "P-U310-A",
+     "sprache": "de",
+     "funktionen": [
+      "100 SI",
+      "150 SA"
+     ]
+    },
+    {
+     "id": "u310-b",
+     "name": "U310 Person B",
+     "personalnr": "P-U310-B",
+     "sprache": "de",
+     "funktionen": [
+      "150 SA"
+     ]
+    }
+   ],
+   "kunden": [
+    "U310 Musterkunde FWD",
+    "U310 Musterkunde ohne Typ"
+   ],
+   "kundenStammdaten": [
+    {
+     "name": "U310 Musterkunde FWD",
+     "lnwTyp": "FWD"
+    }
+   ]
+  },
+  "plan:index": [
+   "21.09-27.09.26",
+   "28.09-04.10.26"
+  ],
+  "plan:week:21.09-27.09.26": {
+   "tag": "21.09-27.09.26",
+   "monday": "2026-09-20T22:00:00.000Z",
+   "blocks": [
+    {
+     "a": "U310 Baustelle Muster A, 76870 Musterstadt",
+     "rn": "",
+     "t": [
+      "",
+      "",
+      "U310 Baustelle Muster A",
+      "",
+      "",
+      "",
+      ""
+     ],
+     "d": [
+      [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "08:00-16:00",
+       "U310 Musterkunde FWD",
+       "A-U310-1",
+       "",
+       null,
+       null,
+       "",
+       null,
+       "",
+       "",
+       "",
+       "",
+       "",
+       "u310-k39a-2"
+      ],
+      [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ],
+     "p": [
+      [
+       [
+        null,
+        null,
+        null,
+        null
+       ],
+       [
+        null,
+        null,
+        null,
+        null
+       ],
+       [
+        "100 SI",
+        "U310 Person A",
+        "",
+        null,
+        "u310-a",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null
+       ],
+       [
+        null,
+        null,
+        null,
+        null
+       ],
+       [
+        null,
+        null,
+        null,
+        null
+       ],
+       [
+        null,
+        null,
+        null,
+        null
+       ]
+      ]
+     ],
+     "m": []
+    }
+   ]
+  },
+  "plan:week:28.09-04.10.26": {
+   "tag": "28.09-04.10.26",
+   "monday": "2026-09-27T22:00:00.000Z",
+   "blocks": [
+    {
+     "a": "U310 Baustelle Muster A, 76870 Musterstadt",
+     "rn": "",
+     "t": [
+      "",
+      "",
+      "",
+      "U310 Baustelle Muster A",
+      "U310 Baustelle Muster A",
+      "",
+      ""
+     ],
+     "d": [
+      [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "08:00-16:00",
+       "U310 Musterkunde FWD",
+       "A-U310-1",
+       "",
+       null,
+       null,
+       "",
+       null,
+       "",
+       "",
+       "",
+       "",
+       "",
+       "u310-k40a-3"
+      ],
+      [
+       "08:00-16:00",
+       "U310 Musterkunde FWD",
+       "A-U310-1",
+       "",
+       null,
+       null,
+       "",
+       null,
+       "",
+       "",
+       "",
+       "",
+       "",
+       "u310-k40a-4"
+      ],
+      [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ],
+     "p": [
+      [
+       [
+        null,
+        null,
+        null,
+        null
+       ],
+       [
+        null,
+        null,
+        null,
+        null
+       ],
+       [
+        null,
+        null,
+        null,
+        null
+       ],
+       [
+        "100 SI",
+        "U310 Person A",
+        "",
+        null,
+        "u310-a",
+        ""
+       ],
+       [
+        "100 SI",
+        "U310 Person A",
+        "",
+        null,
+        "u310-a",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null
+       ],
+       [
+        null,
+        null,
+        null,
+        null
+       ]
+      ],
+      [
+       [
+        null,
+        null,
+        null,
+        null
+       ],
+       [
+        null,
+        null,
+        null,
+        null
+       ],
+       [
+        null,
+        null,
+        null,
+        null
+       ],
+       [
+        "150 SA",
+        "U310 Person B",
+        "",
+        null,
+        "u310-b",
+        ""
+       ],
+       [
+        "150 SA",
+        "U310 Person B",
+        "",
+        null,
+        "u310-b",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null
+       ],
+       [
+        null,
+        null,
+        null,
+        null
+       ]
+      ],
+      [
+       [
+        null,
+        null,
+        null,
+        null
+       ],
+       [
+        null,
+        null,
+        null,
+        null
+       ],
+       [
+        null,
+        null,
+        null,
+        null
+       ],
+       [
+        null,
+        null,
+        null,
+        null
+       ],
+       [
+        "150 SA",
+        "",
+        "",
+        null
+       ],
+       [
+        null,
+        null,
+        null,
+        null
+       ],
+       [
+        null,
+        null,
+        null,
+        null
+       ]
+      ]
+     ],
+     "m": []
+    },
+    {
+     "a": "U310 Baustelle Beispiel B, 76870 Musterstadt",
+     "rn": "",
+     "t": [
+      "",
+      "",
+      "",
+      "",
+      "U310 Baustelle Beispiel B",
+      "",
+      ""
+     ],
+     "d": [
+      [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       "22:00-06:00",
+       "U310 Musterkunde FWD",
+       "A-U310-2",
+       "",
+       null,
+       null,
+       "",
+       null,
+       "",
+       "",
+       "",
+       "",
+       "",
+       "u310-k40b-4"
+      ],
+      [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "",
+       "",
+       "",
+       "",
+       ""
+      ],
+      [
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       null,
+       "",
+       "",
+       "",
+       "",
+       ""
+      ]
+     ],
+     "p": [
+      [
+       [
+        null,
+        null,
+        null,
+        null
+       ],
+       [
+        null,
+        null,
+        null,
+        null
+       ],
+       [
+        null,
+        null,
+        null,
+        null
+       ],
+       [
+        null,
+        null,
+        null,
+        null
+       ],
+       [
+        "150 SA",
+        "U310 Person B",
+        "",
+        null,
+        "u310-b",
+        ""
+       ],
+       [
+        null,
+        null,
+        null,
+        null
+       ],
+       [
+        null,
+        null,
+        null,
+        null
+       ]
+      ]
+     ],
+     "m": []
+    }
+   ]
+  },
+  "state:qualis": [
+   {
+    "id": "u310-q1",
+    "maId": "u310-a",
+    "name": "U310 Sakra-Schein",
+    "ablauf": "2026-10-06",
+    "von": "U310 Probe"
+   },
+   {
+    "id": "u310-q2",
+    "maId": "u310-b",
+    "name": "U310 Sakra-Schein",
+    "ablauf": "2027-12-31",
+    "von": "U310 Probe"
+   }
+  ],
+  "state:antraege": [
+   {
+    "id": "u310-urlaub-b",
+    "typ": "urlaub",
+    "name": "U310 Person B",
+    "mitarbeiterId": "u310-b",
+    "von": "2026-10-12",
+    "bis": "2026-10-14",
+    "status": "genehmigt",
+    "grund": "U310 Probe",
+    "createdAt": "2026-10-01T08:00:00.000Z",
+    "entschieden": "2026-10-01T09:00:00.000Z"
+   }
+  ]
+ }
+}

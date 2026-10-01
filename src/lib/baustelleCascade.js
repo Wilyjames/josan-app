@@ -1697,6 +1697,43 @@ function sammleBaustellenWerte(value, out = new Set()) {
 //  `verwaisteBaustellenFinden` calcule la liste SANS rien détruire, pour que
 //  l'écran puisse la montrer AVANT de demander.
 // ============================================================
+// ------------------------------------------------------------
+//  01.10.2026 · Wortlaut 310 et Wortlaut 334 (PLAN-42, fiche 29) — LES TRACES
+//  NE SONT PAS DES DONNÉES DE CHANTIER.
+//
+//  Mesuré dans la séquence finale du 25 et du 26.09 : après un nettoyage
+//  confirmé (« ✓ 16 verwaiste Baustellen vollständig bereinigt »), un second
+//  balayage en retrouvait 15, puis 25. Le ramassage lisait TOUT `BACKUP_KEYS`,
+//  donc aussi le Verlauf, son archive, le journal de la cascade, l'audit des
+//  suppressions et les chroniques : des magasins qui RACONTENT les chantiers
+//  retirés, et que le nettoyage alimente lui-même en écrivant sa trace. Un
+//  chantier nettoyé redevenait donc orphelin par le récit de son nettoyage.
+//  Et le même chantier comptait deux fois, « be-el1 probebaustelle » et
+//  « BE-EL1 Probebaustelle ».
+//
+//  Les magasins de traces sortent du ramassage ; un nom se compte une fois,
+//  par `norm()`. Rien d'autre ne change : ce que le nettoyage efface reste
+//  ce qu'il effaçait.
+// ------------------------------------------------------------
+export const SPUR_SPEICHER = Object.freeze([
+  "state:eventlog", "state:eventlog_archiv", "state:kaskade_journal",
+  "state:baustelle_delete_audit", "state:dokumentationen",
+]);
+export const QUELLEN_FUER_WAISEN = BACKUP_KEYS.filter((k) => !SPUR_SPEICHER.includes(k));
+
+/** Une écriture par chantier : la première rencontrée pour chaque `norm()`. */
+export function waisenEindeutig(namen) {
+  const gesehen = new Set();
+  const out = [];
+  for (const n of namen) {
+    if (!n) continue;
+    const k = norm(n);
+    if (gesehen.has(k)) continue;
+    gesehen.add(k); out.push(n);
+  }
+  return out;
+}
+
 export async function verwaisteBaustellenFinden(weeks = []) {
   const aktiv = new Set(aktiveBaustellenNamen(weeks).map(norm));
   const kandidaten = new Set();
@@ -1704,10 +1741,10 @@ export async function verwaisteBaustellenFinden(weeks = []) {
     const titel = blockTitel(b);
     if (titel && !blockHatEinsatz(b)) kandidaten.add(titel);
   }
-  (await Promise.all(BACKUP_KEYS.map((key) => sGet(key, null))))
+  (await Promise.all(QUELLEN_FUER_WAISEN.map((key) => sGet(key, null))))
     .forEach((v) => sammleBaustellenWerte(v, kandidaten));
   kandidaten.forEach((name) => { if (aktiv.has(norm(name))) kandidaten.delete(name); });
-  return [...kandidaten].filter(Boolean).sort((a, b) => a.localeCompare(b));
+  return waisenEindeutig(kandidaten).sort((a, b) => a.localeCompare(b));
 }
 
 export async function verwaisteBaustellendatenBereinigen(weeks = [], { wer = "Administrator", drole = null } = {}) {
@@ -1735,7 +1772,7 @@ export async function verwaisteBaustellendatenBereinigen(weeks = [], { wer = "Ad
   // pas voir un chantier dont la dernière trace était une réservation de
   // lits. On balaie `BACKUP_KEYS` — l'union, c'est-à-dire ce qui contient
   // vraiment des données.
-  (await Promise.all(BACKUP_KEYS.map((key) => sGet(key, null))))
+  (await Promise.all(QUELLEN_FUER_WAISEN.map((key) => sGet(key, null))))
     .forEach((v) => sammleBaustellenWerte(v, kandidaten));
   kandidaten.forEach((name)=>{ if (aktiv.has(norm(name))) kandidaten.delete(name); });
   const namen = [...kandidaten].filter(Boolean).sort((a,b)=>a.localeCompare(b));

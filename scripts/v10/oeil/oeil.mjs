@@ -48,7 +48,7 @@ import { fileURLToPath } from "node:url";
 import { homedir } from "node:os";
 import puppeteer from "puppeteer-core";
 import { nimmWennFrei, gib } from "../moteur/schleuse.mjs";
-import { chromePfad, chromeSandkastenArgs } from "../gemeinsam.mjs";
+import { chromePfad, chromeSandkastenArgs, viteBin } from "../gemeinsam.mjs";
 // n436 : les FAITS du sol (prendre un port par un bind, savoir si
 // quelqu'un repond, savoir si NOTRE serveur vit encore) sont mesures et
 // tenus par un banc dans le module de la Porte. On les importe ; on ne
@@ -263,7 +263,12 @@ async function prendreLeSol(port, vite) {
   proc.on("error", (e) => { derniereErreurHttp = String((e && e.message) || e); });
   for (let i = 0; i < 40; i++) {
     if (!lebtNoch(proc))
-      return { eigen: false, proc, grund: `notre vite est MORT aussitot sur ${port} (sortie ${proc.exitCode ?? proc.signalCode}) — le port a ete pris entre le bind de controle et le lancement (n436 ②)` };
+      // 01.10.2026 . QM3 — CE MOTIF AFFIRMAIT UNE CAUSE QU IL N AVAIT PAS
+      // MESUREE. Il disait le port pris entre deux instants ; le jour ou le
+      // binaire de vite manquait, il l a dit vingt et une fois de suite, et
+      // le lecteur a cherche un serveur d autrui qui n existait pas. On
+      // enonce donc le FAIT, et les deux causes possibles comme telles.
+      return { eigen: false, proc, grund: `notre vite est MORT aussitot sur ${port} (sortie ${proc.exitCode ?? proc.signalCode}) — soit le port a ete pris entre le bind de controle et le lancement, soit vite n a pas demarre du tout (n436 ②)` };
     if (await bodenBesetzt(url, 500)) {
       // VIVANT APRES la reponse, aussi : repondre n'est un titre de
       // propriete que si le repondeur est le notre.
@@ -303,7 +308,15 @@ async function demarrerServeur() {
   if (!existsSync(join(repo, "dist", "index.html"))) {
     console.error("OEIL: dist/ absent. Lancer d'abord: npm run build"); process.exit(2);
   }
-  const vite = join(repo, "node_modules", "vite", "bin", "vite.js");
+  // 01.10.2026 . QM3 — LE BINAIRE SE DEMANDE AU RESOLVEUR (voir viteBin),
+  // et son ABSENCE se dit ICI, en une fois. Avant, elle se deguisait en
+  // vingt et un ports pris : un refus doit nommer sa cause, pas en inventer
+  // une chez le voisin.
+  const vite = viteBin();
+  if (!existsSync(vite)) {
+    console.error("OEIL: vite introuvable (" + vite + "). Lancer d'abord: npm install");
+    process.exit(2);
+  }
   const motifs = [];
   for (const port of PORTS_CANDIDATS) {
     const sol = await prendreLeSol(port, vite);

@@ -38,10 +38,10 @@
 //  tour rend ses prémisses à côté de ses cas, et un appelant qui l'affiche
 //  sait donc ce que ce silence vaut.
 // ============================================================
-import { clean, gleicherName } from "../../lib/format.js";
+import { clean, gleicherName, namensSchluessel } from "../../lib/format.js";
 import { dayDate, isoDay, heuteIso } from "../../lib/dates.js";
 import { naehe } from "../../lib/geo.js";
-import { niemandVorOrt } from "../../lib/woche.js";
+import { niemandVorOrt, ruheVerstoesse } from "../../lib/woche.js";
 import { bettFuerBaustelle, kapazitaetsBilanz, unterkunftStatus } from "./logic.js";
 import { istNachtschicht, tageZwischen, entscheidungFuerMitarbeiter } from "./entscheidung.js";
 import { tankProTagAusVerlauf, kmEinfachAusAnfragen, tagesKosten, planSignal } from "./tankgeld.js";
@@ -135,6 +135,9 @@ export function faelleAusPlan({
   }
 
   const freie = freiePlaetze(Array.isArray(unterkuenfte) ? unterkuenfte : null, zuordnungen, augenblick);
+  // LE REPOS, UNE FOIS POUR TOUT LE TOUR (concept §2). `ruheVerstoesse`
+  // balaie tous les Einsätze : l'appeler par cas serait un balayage par cas.
+  const erholung = erholungIndex(weeks);
 
   const faelle = [...je.values()].map((e) => {
     const ma = (mitarbeiter || []).find((x) => gleicherName(x.name, e.name)) || null;
@@ -172,6 +175,11 @@ export function faelleAusPlan({
       andereUnterkunft: bett.andere,
       freiePlaetze: freie, heute: tag,
       tankProTag: verlauf.proTag, tankTage: verlauf.tage,
+      // LE TEMPS DE RÉCUPÉRATION entre deux Schichten, lu de l'autorité de la
+      // maison (onze heures, ArbZG §5). `gemessen: false` quand le plan n'a
+      // pas été lu : « aucun repos trop court » et « je n'ai pas regardé » ne
+      // se disent pas de la même façon.
+      erholung: erholungFuer(erholung, e.name, tage),
       fgRolle: rolleAufTagen({ fahrgemeinschaften, vorschlaege: fgVorschlaege,
         maIdOderName: (ma && ma.id) || e.name, tage, baustelle: e.baustelle }),
       manuell: e.manuell || null,
@@ -403,7 +411,12 @@ export function kandidatenAuswahl({ faelle = [], kandidaten = [], praemissen = n
       // LE MOTIF VIENT DU DOSSIER, il ne se réinvente pas ici : c'est la
       // raison que l'écran montre déjà, donc l'homme lit la même que celle
       // qui a servi à sélectionner.
-      grund: motivText(f.motiv) || "Automatisch ausgewählt: Unterkunft prüfen",
+      // LE MOTIF, ET LE REPOS AVEC LUI. La phrase du repos trop court vient de
+      // `erholungGrund`, la même que l'écran affiche : une seule écriture du
+      // même fait, sinon l'homme lirait dans la liste un motif qui ne
+      // correspond pas à ce qu'il voit sur le dossier.
+      grund: [motivText(f.motiv), erholungGrund(f)].filter(Boolean).join(" · ")
+        || "Automatisch ausgewählt: Unterkunft prüfen",
       quelle: "automatisch",
     };
     const s = kandidatSchluessel(neu);
@@ -476,7 +489,21 @@ export function signalFuerFall({ fall = null, regeln = null } = {}) {
       familien: [...new Set([...(signal.familien || []), ...vSig.familien])],
       gruende: [...(signal.gruende || []), ...vSig.gruende] }
     : signal;
-  return { kosten, signal: mitVerbund };
+  // LE REPOS TROP COURT ENTRE DEUX SCHICHTEN ENTRE DANS LE SIGNAL (concept §2,
+  // « horaires laissant peu de temps pour recuperer »). Il n entre PAS dans
+  // planSignal, qui reste fige (Q-322) : le repere du Wochenplan et la
+  // Freigabe ne bougent pas. Il entre ici, ou les deux lecteurs du module
+   // passent, donc l ecran et le veilleur disent la meme chose.
+  //
+  // AUCUN SEUIL NEUF : les onze heures sont celles de l ArbZG §5, deja
+  // mesurees par ruheVerstoesse et deja affichees au Wochenplan.
+  const ruhePhrase = erholungGrund(f);
+  const mitErholung = ruhePhrase
+    ? { ...mitVerbund, aktiv: true,
+      familien: [...new Set([...(mitVerbund.familien || []), "ruhe"])],
+      gruende: [...(mitVerbund.gruende || []), ruhePhrase] }
+    : mitVerbund;
+  return { kosten, signal: mitErholung };
 }
 
 /**
@@ -521,8 +548,85 @@ export function pruefungLauf({ regeln = null, kandidaten = [], jetztIso = null, 
       // domicile se répare dans une fiche, l'adresse du chantier dans le
       // carnet. Elles servent à NOMMER un manque, jamais à être affichées.
       _start: f._start || "", _ziel: f._ziel || "",
+      erholung: f.erholung || { gemessen: false, anzahl: 0, kleinsteStunden: null },
       signalFamilien: (d.signal && d.signal.familien) || [] };
   });
   const auswahl = kandidatenAuswahl({ faelle, kandidaten, praemissen });
   return { am: clean(jetztIso) || new Date().toISOString(), praemissen, faelle, ...auswahl };
+}
+
+// ============================================================
+//  LE TEMPS DE RÉCUPÉRATION ENTRE DEUX HORAIRES — concept §2 et §8.
+//
+//  LE CONCEPT LE DEMANDE depuis le 30.09 : la famille « Conduite et repos »
+//  comprend « Nachtschichten ou horaires laissant peu de temps pour
+//  récupérer ». Le document de rapprochement le portait « à compléter », et
+//  Wilfrid l'a redemandé le 01.10 : « il y a bcp de fonction que u n as pas
+//  programmer..relis le concept ».
+//
+//  ET LA MAISON LE MESURE DÉJÀ. `ruheVerstoesse` (lib/woche.js) compte les
+//  heures entre la fin d'une Schicht et le début de la suivante, par personne,
+//  contre les ONZE heures de l'ArbZG §5 — avec le soin des nuits de changement
+//  d'heure, que personne ne refera à la main. Le Wochenplan en fait déjà une
+//  pastille. Le module Unterkunft ne l'appelait JAMAIS.
+//
+//  C'est donc encore un déclencheur manquant, et surtout : AUCUN SEUIL NEUF
+//  N'EST INVENTÉ ICI. Les onze heures sont la loi, elles sont déjà écrites,
+//  déjà mesurées, déjà affichées ailleurs. On les LIT.
+//
+//  POURQUOI CELA COMPTE POUR UN LIT. Dix heures entre deux Schichten, c'est
+//  dix heures. Mais dix heures dont trois de route aller et retour, ce sont
+//  sept heures de lit : le même chiffre ne dit pas la même chose selon la
+//  distance. Le fait se rend donc TEL QUEL, avec le nombre d'heures, et c'est
+//  celui qui décide qui le rapproche de la route.
+// ============================================================
+/** L'index des repos trop courts, UNE fois par tour : `ruheVerstoesse` balaie
+ *  tous les Einsätze, et l'appeler par cas serait un balayage par cas.
+ *
+ *  Rend `null` quand le plan n'a pas été lu : « aucun repos trop court » et
+ *  « je n'ai pas regardé » ne se disent pas de la même façon. */
+function erholungIndex(weeks) {
+  if (!Array.isArray(weeks)) return null;
+  const je = new Map();
+  for (const v of ruheVerstoesse({ weeks })) {
+    // Les DEUX bouts de la paire sont marqués, comme le fait le Wochenplan
+    // (n°179) : celui qui finit trop tard et celui qui commence trop tôt.
+    for (const e of [v.vonE, v.zuE]) {
+      if (!e || !e.monday) continue;
+      const d = dayDate(e.monday, e.tag);
+      if (!d) continue;
+      const k = `${namensSchluessel(v.name)}|${isoDay(d)}`;
+      const p = je.get(k) || { anzahl: 0, kleinste: null };
+      p.anzahl += 1;
+      if (p.kleinste == null || v.gap < p.kleinste) p.kleinste = v.gap;
+      je.set(k, p);
+    }
+  }
+  return je;
+}
+
+/** Le repos le plus court du séjour de cet homme, sur SES jours. */
+function erholungFuer(index, name, tage) {
+  if (!index) return { gemessen: false, anzahl: 0, kleinsteStunden: null };
+  let anzahl = 0, kleinste = null;
+  for (const t of tage || []) {
+    const p = index.get(`${namensSchluessel(name)}|${t}`);
+    if (!p) continue;
+    anzahl += p.anzahl;
+    if (p.kleinste != null && (kleinste == null || p.kleinste < kleinste)) kleinste = p.kleinste;
+  }
+  return { gemessen: true, anzahl, kleinsteStunden: kleinste };
+}
+
+/** La phrase du repos trop court, pour l'écran ET pour le candidat.
+ *
+ *  UNE fonction, deux lecteurs : la liste automatique et l'écran disent la
+ *  même chose du même fait. Deux phrases écrites séparément auraient divergé,
+ *  et l'homme aurait lu un motif qui ne correspond pas à ce qu'il voit. */
+export function erholungGrund(fall) {
+  const e = (fall || {}).erholung;
+  if (!e || !e.gemessen || !e.anzahl || e.kleinsteStunden == null) return "";
+  // Le nombre d'heures porte UNE décimale, comme la pastille du Wochenplan.
+  const h = String(Math.round(e.kleinsteStunden * 10) / 10).replace(".", ",");
+  return `Ruhezeit zwischen zwei Schichten nur ${h} h (ArbZG: 11 h)`;
 }

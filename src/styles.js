@@ -3248,7 +3248,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
    besoin d'environ 170 px pour poser son grand chiffre ET sa sous-ligne ;
    a 400 px d'ecran, deux colonnes laissaient 175 px moins les gouttieres et
    le grand chiffre repliait au milieu d'un montant. Une colonne sous 420. */
-@media(max-width:420px){.kpis,.kpis.big{grid-template-columns:1fr!important}} /* bat le !important 1fr 1fr du bloc ≤540px */
+@media(max-width:420px){.kpis:not(.dz-kpis),.kpis.big{grid-template-columns:1fr!important}} /* bat le !important 1fr 1fr du bloc ≤540px ; 01.10 clause 311 : sauf les quatre etats du Datencenter, un chiffre et un mot, qui tiennent a deux par rangee (bloc REDESIGN-311 · DATENCENTER) */
 
 /* -- 2. Profil · Verfügbarkeit : 7 colonnes lisibles, dates sans chevauchement -- */
 .verf-grid{grid-template-columns:repeat(7,minmax(0,1fr))}
@@ -4638,7 +4638,18 @@ tr.klickbar:focus-visible{outline:2px solid ${C.amber};outline-offset:-2px}
 .stk .kf-chip{font-size:var(--fs-xs);font-weight:600;letter-spacing:.02em;text-transform:none}
 .stk .sec-h .wchip{font-size:var(--fs-xs);font-weight:600;letter-spacing:.02em}
 /* ---- 04.09.2026 (13 h 55), Wilfrid : la saisie de date, premium et harmonieuse partout (composant DatumFeld) ---- */
-.datum-feld{position:relative;display:inline-flex;align-items:center;min-height:44px;min-width:11ch;cursor:pointer}
+/* 311 . LE CHAMP RESERVE ONZE CARACTERES, MAIS LE CALQUE N EN VOIT PAS LA
+   MOITIE. Le texte de la date est pose par un calque absolu (.datum-anzeige)
+   a 12 px du bord gauche et 40 px du bord droit, les 40 laissant la place a
+   l icone du calendrier. Un plancher de 11ch sur le CHAMP laisse donc au
+   texte 11ch moins 52 px. Mesure du 01.10 sur la porte du Nachweis-Paket du
+   Datencenter, balayage au pixel : le calque deborde de 36 px a toutes les
+   largeurs de 761 a 1400, et de 29 px de 280 a 375. Un debordement CONSTANT,
+   donc ce n est pas la mise en page qui serre le champ : c est le plancher
+   qui ne compte pas ses propres retraits. Les deux nombres sont deja dans la
+   feuille, on ne fait que les additionner, et on borne a 100 % pour qu un
+   champ ne pousse jamais sa rangee hors de l ecran. */
+.datum-feld{position:relative;display:inline-flex;align-items:center;min-height:44px;min-width:min(100%,calc(11ch + 52px));cursor:pointer}
 .datum-feld input[type=date]{color:transparent;caret-color:transparent;background:transparent;width:100%;cursor:pointer;font-variant-numeric:tabular-nums}
 .datum-feld input[type=date]{border:0;outline:none;box-shadow:none;padding:0;margin:0;font:inherit;min-height:44px;appearance:none;-webkit-appearance:none} /* 04.09 (16 h 10, Porte #3 a9-r08) : la cible du doigt est l input, pas le wrapper — 44 px sur lui aussi */ /* l input interieur : ni bordure ni hauteur propres — le wrapper .inp les porte */
 /* The native control fills the frame instead of adding its height to the frame's padding. */
@@ -6468,7 +6479,20 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .antrag-dispo-split>.sec:last-child{grid-column:auto}
 }
 @media(max-width:560px){
- .ub-main,.ub-rk-main,.bst-woche-txt,.nc-rueck-g,.nc-grund{min-width:0}
+ /* 311 . LES DEUX CHAMPS DES MITTEILUNGEN GARDENT LEUR INVITE. Cette ligne
+    mettait leur plancher a ZERO sous 560 px, pour que les rangees tiennent.
+    Un champ ne passe jamais a la ligne : il TRONQUE, et son invite est la
+    seule chose qui dise ce qu on attend de celui qui ecrit. Mesure du
+    01.10 a 375 px, texte plus rembourrage du champ :
+      Grund (Pflicht)                 117,5 + 26 = 144 px, soit 13,4 ch
+      Grund der Ablehnung (optional)  253,9 + 26 = 280 px, soit 26,1 ch
+    Les deux planchers sont bornes a 100 % : sur un ecran plus etroit que
+    l invite, le champ prend sa rangee au lieu de pousser la sienne hors de
+    l ecran. Les trois autres classes de cette ligne ne sont pas mesurees et
+    gardent leur zero. */
+ .ub-main,.ub-rk-main,.bst-woche-txt{min-width:0}
+ .nc-rueck-g{min-width:min(100%,14ch)}
+ .nc-grund{min-width:min(100%,27ch)}
  .ub-row{align-items:stretch}
  .ub-main{flex:1 1 100%;width:100%}
  .ub-btns{width:100%}
@@ -13515,6 +13539,10 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .wp-uk-grund{font-size:var(--t-klein);color:var(--tx-muted);line-height:1.25;overflow-wrap:break-word;white-space:normal;max-width:100%}
 .uke-motiv{margin:0;padding-left:var(--sp-4);font-size:var(--t-klein);color:var(--tx-body);
  overflow-wrap:break-word}
+/* 02.10.2026 : le bloc « Neu bewerten » d un cas de logement portait une
+   classe que la feuille ne definissait pas (banc design.klassen-existieren) :
+   la pastille, les motifs et l historique se posaient sans ecart. */
+.uke-neubewertung{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-2);min-width:0}
 .uke-beduerfnisse{display:flex;flex-wrap:wrap;gap:var(--sp-2);font-size:var(--t-klein)}
 .uke-beduerfnisse>.chk{min-height:var(--tap);display:flex;align-items:center;gap:var(--sp-1)}
 .uke-chk{min-width:var(--tap);min-height:var(--tap);margin:0}
@@ -14021,7 +14049,17 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .plan-toolbar>.btn,.plan-toolbar>.btn-dark,.plan-toolbar>.btn-ghost,
  .plan-toolbar>.btn-prim,.plan-toolbar>.conf-pill,.plan-toolbar>.addweek{
   width:auto;flex:0 1 auto;min-width:0}
- .plan-toolbar>.btn-dark{flex:1 1 100%}
+ /* 311 . le bouton qui ouvre une Baustelle garde son mot. Il prend deja sa
+    rangee entiere (flex:1 1 100%), donc ce plancher ne mord presque jamais ;
+    il mordra le jour ou la rangee se remplira.
+    LES SIX LANGUES ONT ETE MESUREES, et l allemand est le plus large :
+    Baustelle 93,7 px, Chantier 89,4, Budowa 85,2, Santiye 81,1, Santier
+    78,7, Site 57,8, rembourrage du bouton compris. Le plus large fait
+    10,5 ch, le plancher en pose 11.
+    (J avais d abord ecrit que ce libelle n avait aucune traduction : c etait
+    faux, elles vivent dans i18n.js et non dans i18n.auto.js, et je n avais
+    cherche que dans le second. Le plancher tenait, la raison etait fausse.) */
+ .plan-toolbar>.btn-dark{flex:1 1 100%;min-width:min(100%,11ch)}
 }
 
 /* 4 · LE PLAN ARRIVAIT APRES DEUX ECRANS DE TABLEAU DE BORD, et c est le
@@ -14044,6 +14082,13 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .content>div:has(>.wm)>.fsearch{order:2}
  .content>div:has(>.wm)>.wm{order:3}
  .content>div:has(>.wm)>*{order:4}
+ /* 02.10.2026 · Wortlaut 338 : « sur le tel le plannungsassistant vient apres
+    le planning ca doit rester en haut comme avant ». La regle ci-dessus
+    renvoie derriere le plan tout ce qu elle ne nomme pas ; le panneau du
+    Planungsassistent (clauses 332 et 333) est ne apres elle et tombait donc
+    en bas. Il n est pas un bandeau d analyse : c est l outil qui remplit le
+    plan. Il passe devant le plan, juste apres la barre. */
+ .content>div:has(>.wm)>.pa2{order:2}
 }
 /* ---- fin WOCHENPLAN AU TELEPHONE ---- */
 
@@ -14323,8 +14368,8 @@ input[type=month].inp{width:calc(15ch + 44px)}
    ecrans gardent leur or. */
 .kvb-wahl .chip-pick.on{background:${C.primPale};color:var(--tx-gold);
  border-color:${C.primSoft}}
-[data-theme=dark] .kvb-wahl .chip-pick.on{background:rgba(194,154,75,.14);
- color:#E7CE8E;border-color:rgba(194,154,75,.4)}
+[data-theme=dark] .kvb-wahl .chip-pick.on{background:var(--akzent-weich);
+ color:var(--akzent-tx);border-color:var(--akzent)}
 /* ---- fin LE PANNEAU DE LA QM-FREIGABE ---- */
 
 /* 17 · LA DATE QUI SORTAIT DE SA CELLULE, DANS LE MATERIAL. Cinq cellules de
@@ -14386,7 +14431,10 @@ input[type=month].inp{width:calc(15ch + 44px)}
    une largeur qui ne vient pas de son contenu : anywhere n a donc rien a y
    changer. */
 @media screen and (max-width:620px){
- .tbl td.b{overflow-wrap:anywhere}
+ /* Bornee au Datencenter (01.10.2026, fenetre 1) : .tbl td.b est la premiere
+    cellule de TOUS les tableaux de la maison, donc aussi des noms de
+    personnes. Seul un nom de FICHIER est un jeton insecable. */
+ .dz-tabelle .tbl td.b{overflow-wrap:anywhere}
 }
 /* ---- fin LE NOM DE FICHIER DU DATENCENTER ---- */
 
@@ -14837,6 +14885,120 @@ input[type=month].inp{width:calc(15ch + 44px)}
 [data-theme=dark] .nk-leer,[data-theme=dark] .nk-stumm{background:var(--flaeche-tief)}
 /* ---- fin QM2-NK ---- */
 
+/* == QM3-QMU == l Ubersicht du Qualitaetsmanagement (fenetre 5, 01.10.2026)
+   ============================================================
+   CE QU IL HABILLE : modules/audit/components/QmUebersicht.jsx, l ecran
+   que Wilfrid a demande le 01.10 — « un module qui guide le
+   Qualitatsmanager a avoir un Ubersicht general de tt ce qu il a a
+   faire… un QM assistant qui le guide dans son analyse ».
+
+   CE QUE LA FORME DOIT PORTER, et rien d autre.
+    . L ORDRE EST LE GUIDE. La coque pose le Kompass en tete de l ecran
+      d accueil ; dessous viennent les six espaces du §8 du concept, dans
+      SON ordre. On lit de haut en bas : ce qui attend, puis ou on en est,
+      puis ce que personne n a mesure. Rien ne se replie, rien ne se cache.
+    . UN COMPTE VIT DANS SA PASTILLE, jamais dans une phrase : une phrase
+      qui porte un nombre n est pas une clef de dictionnaire.
+    . UN INCONNU NE SE DEGUISE PAS EN ZERO. La pastille des sources sans
+      reponse porte un trait pointille et un ton different de celle des
+      faits ouverts : deux chiffres qui ne disent pas la meme chose ne se
+      ressemblent pas.
+    . LE RESTE SE VOIT. Les faits hors des six espaces et les regles qu
+      aucun espace ne range ont leur bloc, en bas, a la meme place chaque
+      fois. Un rangement qui cache son reste est un rangement qui ment.
+    . LE TELEPHONE : une colonne, cibles de 44 px, aucun defilement
+      horizontal. LES DEUX THEMES sont complets.
+
+   Aucune couleur hors des jetons, aucune cascade forcee, aucun degrade.
+   AUCUN ACCENT GRAVE : styles.js est un GABARIT.
+   =================================================================== */
+.qmu{display:flex;flex-direction:column;gap:var(--sp-3);max-width:1080px;margin:0 auto;
+ color:var(--tinte);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.qmu-kopf{display:flex;align-items:flex-end;gap:var(--sp-3);flex-wrap:wrap;
+ padding-bottom:var(--sp-2);border-bottom:1px solid var(--linie)}
+.qmu-h3{margin:0;flex:1 1 240px;font-size:var(--t-titel)}
+.qmu-info{display:inline-block;margin-left:var(--sp-2);vertical-align:baseline;
+ font-size:var(--t-klein);font-weight:var(--fw-text);color:var(--tx-muted);cursor:help}
+.qmu-info:focus-visible{outline:2px solid var(--fokus);outline-offset:2px;border-radius:var(--r-voll)}
+.qmu-summe{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;
+ font-size:var(--t-klein);color:var(--tx-muted)}
+
+/* -- UN COMPTE DANS SA PASTILLE. Celle d un inconnu ne ressemble pas a celle
+      d un fait ouvert : le trait pointille les separe a l oeil. -- */
+.qmu-z{display:inline-block;min-width:2ch;padding:1px var(--sp-2);text-align:center;
+ border-radius:var(--r-voll);background:var(--st-neutral-fl);color:var(--tinte);
+ font-size:var(--t-mikro);font-weight:var(--fw-zahl)}
+.qmu-z-stumm{background:none;border:1px dashed var(--linie);color:var(--tx-muted);
+ font-weight:var(--fw-text)}
+.qmu-z-ruhig{background:var(--flaeche-tief);color:var(--tx-muted);font-weight:var(--fw-text)}
+
+.qmu-raeume{list-style:none;margin:0;padding:0;display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,320px),1fr));gap:var(--sp-3)}
+.qmu-raum{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ padding:var(--sp-3);border:1px solid var(--linie);border-radius:var(--r-m);
+ background:var(--flaeche);box-shadow:var(--sh-1)}
+.qmu-raum-kopf{display:flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap;min-width:0}
+.qmu-raum-t{flex:1 1 min(100%,18ch);min-width:0;font-size:var(--t-kopf);
+ font-weight:var(--fw-stark);overflow-wrap:break-word}
+.qmu-raum-s{margin:0;font-size:var(--t-klein);color:var(--tx-muted);
+ max-width:var(--lese);overflow-wrap:break-word}
+.qmu-aufg{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;
+ font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.4px;
+ text-transform:uppercase;color:var(--tx-muted)}
+.qmu-leer{margin:0;font-size:var(--t-klein);color:var(--tx-muted)}
+
+.qmu-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}
+.qmu-f{display:flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap;min-width:0;
+ padding:var(--sp-2);border-left:3px solid var(--linie);border-radius:var(--r-s);
+ background:var(--flaeche-tief);font-size:var(--t-klein)}
+.qmu-rot{border-left-color:var(--st-gefahr)}
+.qmu-orange{border-left-color:var(--st-warn)}
+.qmu-f-ic{font-size:var(--t-text)}
+.qmu-f-t{flex:1 1 min(100%,18ch);min-width:0;overflow-wrap:break-word}
+.qmu-f-n{color:var(--tx-muted);overflow-wrap:break-word;min-width:0}
+.qmu-btn{min-height:var(--tap);padding:0 var(--sp-3);border-radius:var(--r-s);
+ border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);
+ font-family:inherit;font-size:var(--t-klein);font-weight:var(--fw-text)}
+.qmu-btn:hover{border-color:var(--akzent)}
+.qmu-btn:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+
+/* -- CE QUE PERSONNE N A MESURE, ET CE QU AUCUN ESPACE NE RANGE. -- */
+.qmu-stumm{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;
+ padding:var(--sp-2);border:1px dashed var(--linie);border-radius:var(--r-s);
+ background:var(--flaeche-tief)}
+.qmu-stumm-t{font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.6px;
+ text-transform:uppercase;color:var(--tx-muted)}
+.qmu-stumm-w{font-style:normal;font-size:var(--t-klein);color:var(--tx-muted)}
+.qmu-stumm-p{display:inline-block;padding:1px var(--sp-2);border-radius:var(--r-voll);
+ background:var(--st-neutral-fl);color:var(--tx-muted);font-size:var(--t-mikro)}
+.qmu-rest{display:flex;flex-direction:column;gap:var(--sp-2);
+ padding-top:var(--sp-3);border-top:1px solid var(--linie-weich)}
+.qmu-rest-t{font-size:var(--t-klein);font-weight:var(--fw-stark);color:var(--tx-muted)}
+
+@media(max-width:430px){
+ /* UNE colonne, et le geste au pouce prend la ligne. */
+ .qmu-raeume{grid-template-columns:1fr}
+ /* 01.10.2026 . QM3 — MESURE AU TELEPHONE, 375 px : LE RENVOI A LA LIGNE
+    D UNE COLONNE RENVOIE A LA COLONNE SUIVANTE. La regle de base porte
+    flex-wrap:wrap pour la disposition en LIGNE ; en passant en colonne, ce
+    wrap-la ne descend pas le contenu, il ouvre une DEUXIEME COLONNE a cote.
+    Mesure : le nom du chantier et le bouton Offnen etaient poses a 502 px
+    dans une carte qui finit a 365, donc hors du cadre et hors d atteinte du
+    pouce, sans meme une barre de defilement pour le dire. En colonne, le
+    renvoi se coupe, et la base d un enfant ne commande plus sa hauteur. */
+ .qmu-f{flex-direction:column;align-items:stretch;flex-wrap:nowrap}
+ .qmu-f-t,.qmu-f-n,.qmu-f-ic{flex:0 0 auto;max-width:100%}
+ .qmu-btn{width:100%}
+}
+
+/* LE SOMBRE, COMPLET (charte 4B point 10). */
+[data-theme=dark] .qmu-raum{background:var(--flaeche);border-color:var(--linie)}
+[data-theme=dark] .qmu-f,[data-theme=dark] .qmu-stumm{background:var(--flaeche-tief)}
+[data-theme=dark] .qmu-z{background:var(--st-neutral-fl);color:var(--tinte)}
+[data-theme=dark] .qmu-stumm-p{background:var(--st-neutral-fl);color:var(--st-neutral)}
+[data-theme=dark] .qmu-btn{background:var(--flaeche);color:var(--tinte)}
+/* ---- fin QM3-QMU ---- */
+=======
 /* == REDESIGN-311 · KONDITIONEN (groupe B, 01.10.2026) ==
    Wortlaut 311. Mesure avant (docs/AUTOPILOT/REDESIGN-311/konditionen/) :
    le bouton Speichern faisait 1 118 px pour un mot, le jour du Stichtag se
@@ -14998,6 +15160,309 @@ input[type=month].inp{width:calc(15ch + 44px)}
   text-transform:uppercase;letter-spacing:.04em;color:var(--tx-muted)}
 }
 /* ---- fin REDESIGN-311 · MACHBARKEIT ---- */
+/* == REDESIGN-311 · AKTE (groupe A, 01.10.2026) ==
+   Mesure avant (docs/AUTOPILOT/REDESIGN-311/akte/MESURES.md) : huit sections
+   empilees sur une seule colonne de 960 px, six boites beiges d etat vide,
+   quatre boutons de meme poids, l inconnu du titre en chasse fixe, un double
+   filet sous l en-tete, et au telephone quatorze plages de dates et d heures
+   coupees apres leur trait d union. Ce bloc ne touche ni aux ancres, ni a
+   l en-tete collant, ni aux tableaux (banc p2) : il range les sections en
+   cartes, deux colonnes au bureau, une au telephone. */
+.phc-panel:has(>.akt){max-width:1120px}
+.akt>.akt-sek{border:1px solid var(--linie-weich);border-radius:var(--r-m);background:var(--flaeche-hoch);
+ box-shadow:var(--sh-1);padding:var(--sp-3) var(--sp-4) var(--sp-4);gap:var(--sp-2);min-width:0}
+.akt>.akt-sek>.akt-h4{padding-bottom:var(--sp-2);border-bottom:1px solid var(--linie-weich)}
+/* L en-tete collant porte deja son filet : la premiere carte ne s y ajoute pas. */
+.akt>.akt-kopf+.akt-sek,.akt>.akt-fehler+.akt-sek{margin-top:0}
+/* L inconnu du titre : le mot de l inconnu, pas une chasse de numero. */
+.akt-kopf .akt-nr.akt-offen{font-family:inherit;font-weight:var(--fw-text);font-style:italic;color:var(--st-warn)}
+[data-theme=dark] .akt-kopf .akt-nr.akt-offen{color:var(--st-warn)}
+/* Un etat vide est une ligne calme, plus une boite beige de 575 px. */
+.akt-sek>.akt-hinweis{background:transparent;padding:0;color:var(--tx-muted)}
+/* Le libelle d une decision ouverte n est pas plus grand que son titre. */
+.akt-liste .akt-e-label{font-size:var(--t-text)}
+.akt-liste li{padding-left:var(--sp-2)}
+/* L Audit-Probe : les deux gestes sous le titre, sans second filet ; la
+   probe est LE geste de l ecran, le paquet reste en creux. */
+.akt-sek>[data-anker="akte.audit-aktionen"]{margin-top:0;padding-top:0;border-top:0}
+[data-anker="akte.audit-probe-starten"]{background:var(--akzent);border-color:var(--akzent);
+ color:var(--akzent-tinte);font-weight:var(--fw-stark)}
+[data-anker="akte.audit-probe-starten"]:hover{background:var(--akzent);border-color:var(--akzent);filter:brightness(1.05)}
+/* Le pied : les deux portes, a droite, comme le pied d un ecran. */
+.akt>.akt-akt{justify-content:flex-end}
+.akt>.akt-hinweis.akt-warn{background:var(--st-warn-fl);border-left:3px solid var(--st-warn)}
+/* Les plages ne se coupent pas apres leur trait d union : la semaine perd la
+   chasse fixe (plus large) et les deux colonnes de plage restent sur une ligne. */
+[data-anker="akte.schichten"] .akt-tab td.akt-nr,.akt-gitter .akt-nummern{font-family:inherit;font-weight:inherit}
+/* Ce qui est dit du dossier entier (numero inconnu, lecture refusee) se lit
+   AVANT les deux portes, pas sous elles : le pied reste la derniere chose. */
+.akt>.akt-akt{order:2}
+.akt>.akt-hinweis.akt-warn,.akt>.akt-akt~.akt-fehler,.akt>.akt-akt~.akt-quelle{order:1}
+[data-anker="akte.schichten"] .akt-tab td:nth-child(2),
+[data-anker="akte.schichten"] .akt-tab td:nth-child(3){white-space:nowrap}
+/* Au bureau, deux colonnes de cartes appariees par leur hauteur probable :
+   les Schichten (jusqu a soixante lignes) et les decisions ouvertes gardent
+   la largeur ; documents et controles, LN et materiel vont par deux. Une carte
+   courte a cote d un tableau laissait un grand vide blanc. */
+@media (min-width:900px){
+ .akt{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+ .akt>*{grid-column:1/-1}
+ .akt>[data-anker="akte.dokumente"],.akt>[data-anker="akte.kontrollen"],
+ .akt>[data-anker="akte.ln"],.akt>[data-anker="akte.material"]{grid-column:auto}
+ .akt-gitter{grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media (max-width:430px){
+ .akt>.akt-sek{padding:var(--sp-3) var(--sp-2);border-radius:var(--r-s)}
+ .akt>.akt-sek>.akt-h4{padding-left:var(--sp-1)}
+ [data-anker="akte.schichten"] .akt-tab th,[data-anker="akte.schichten"] .akt-tab td{padding-left:var(--sp-1);padding-right:var(--sp-1)}
+ /* La semaine se lit deja dans « Kalenderwochen » de la premiere carte et se
+    deduit du jour : au telephone sa colonne cede, et la table tient dans son
+    cadre sans couper une plage ni un statut. */
+ [data-anker="akte.schichten"] .akt-tab th:nth-child(2),
+ [data-anker="akte.schichten"] .akt-tab td:nth-child(2){display:none}
+ .akt>.akt-akt>button{width:100%}
+}
+
+/* == REDESIGN-311 · BAUSTELLEN-CHECKLISTE (groupe A, 01.10.2026) ==
+   Mesure avant (docs/AUTOPILOT/REDESIGN-311/baustellen-checkliste/MESURES.md) :
+   3 130 px d une seule colonne au bureau, deux boutons d or plein, six aides
+   en boites beiges (415 px au telephone), trois bandeaux bleu nuit, deux
+   tableaux qui debordent de 9 px et une table de personnel de 587 px dans
+   331 au telephone, cinq plages horaires coupees. Les ancres, l en-tete et le
+   pied collants, les tableaux du banc p2 ne bougent pas : ce bloc range les
+   sections en cartes, apparie A et B au bureau, et passe les explications
+   derriere une i (texte garde dans le DOM, montre au survol et au focus). */
+.phc-panel:has(>.ckl){max-width:1120px}
+.ckl>.ckl-sek{position:relative;border:1px solid var(--linie-weich);border-radius:var(--r-m);background:var(--flaeche-hoch);
+ box-shadow:var(--sh-1);padding:var(--sp-3) var(--sp-4) var(--sp-4);gap:var(--sp-2);min-width:0}
+.ckl>.ckl-sek>.ckl-h4:not(.ckl-bandeau){padding-bottom:var(--sp-2);border-bottom:1px solid var(--linie-weich)}
+/* Le bandeau des sections A, B et de l Anlage : une tete de carte marquee
+   d un filet d or, plus une barre bleu nuit qui criait plus fort que le titre. */
+.ckl-sek>.ckl-bandeau{background:var(--flaeche-tief);color:var(--tinte);border-left:3px solid var(--akzent);
+ border-radius:var(--r-s);padding:var(--sp-2) var(--sp-3)}
+[data-theme=dark] .ckl-sek>.ckl-bandeau{background:var(--flaeche-tief);color:var(--tinte)}
+/* Les aides qui restent visibles sont des lignes calmes ; l avertissement
+   garde sa boite, sur la surface de son statut. */
+.ckl>.ckl-sek>.ckl-hinweis:not(.ckl-warn),.ckl>.ckl-hinweis:not(.ckl-warn){background:transparent;padding:0;color:var(--tx-muted)}
+[data-theme=dark] .ckl>.ckl-sek>.ckl-hinweis:not(.ckl-warn),[data-theme=dark] .ckl>.ckl-hinweis:not(.ckl-warn){background:transparent;color:var(--tx-muted)}
+.ckl .ckl-hinweis.ckl-warn{background:var(--st-warn-fl);border-left:3px solid var(--st-warn)}
+[data-theme=dark] .ckl .ckl-hinweis.ckl-warn{background:var(--st-warn-fl)}
+.ckl-sek>.empty.ckl-leer{border:0;background:transparent;padding:0;text-align:left;color:var(--tx-muted)}
+/* Un libelle de manque n est pas plus grand que le titre de sa carte. */
+.ckl-liste .ckl-e-label{font-size:var(--t-text)}
+/* Deux defauts du sombre vus a la capture : l inconnu perdait son ambre
+   (la liste des encres claires pese plus que .ckl-offen) et la periode
+   gardait un gris de palette illisible sur la surface sombre. */
+[data-theme=dark] .ckl-w.ckl-offen{color:var(--st-warn)}
+.ckl-zeitraum{color:var(--tx-muted)}
+[data-theme=dark] .ckl-zeitraum{color:var(--tx-muted)}
+/* L or plein est reserve au geste du pied ; creer l Akte reste en creux. */
+[data-anker="checkliste.akte-anlegen"]{align-self:flex-start;background:var(--flaeche);color:var(--tinte);
+ border:1px solid var(--linie-stark);font-weight:var(--fw-stark)}
+[data-anker="checkliste.akte-anlegen"]:hover{background:var(--flaeche-tief)}
+/* La i : un rond de 24 px dans une cible de 44. Le texte de l aide reste dans
+   l element (taille nulle), l infobulle le relit dans data-info. */
+.ckl-info{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+ width:var(--tap);height:var(--tap);min-height:var(--tap);max-width:none;margin:0;padding:0;
+ background:transparent;border:0;border-radius:var(--r-voll);font-size:0;line-height:0;cursor:help}
+.ckl-info *{font-size:0}
+.ckl-info::before{content:"i";display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;
+ border-radius:var(--r-voll);border:1px solid var(--linie-stark);background:var(--flaeche);color:var(--tx-muted);
+ font-size:var(--t-klein);font-weight:var(--fw-stark);font-style:italic;line-height:1}
+.ckl-info:hover::before,.ckl-info:focus-visible::before{color:var(--tinte);border-color:var(--akzent)}
+.ckl-info:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.ckl-info::after{content:attr(data-info);display:none;position:absolute;top:calc(100% + var(--sp-1));right:0;z-index:6;
+ width:max-content;max-width:min(360px,78vw);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);
+ background:var(--tinte);color:var(--flaeche);box-shadow:var(--sh-3);text-align:left;white-space:normal;
+ font-size:var(--t-klein);font-weight:var(--fw-text);font-style:normal;line-height:var(--lh-text)}
+.ckl-info:hover::after,.ckl-info:focus::after{display:block}
+.ckl-sek>.ckl-info{position:absolute;top:var(--sp-2);right:var(--sp-2)}
+.ckl-sek:has(>.ckl-info)>:first-child{padding-right:calc(var(--tap) + var(--sp-1))}
+.ckl-akt>.ckl-info::after{top:auto;bottom:calc(100% + var(--sp-1));right:auto;left:0}
+/* Au bureau : A et B cote a cote (ce sont deux alternatives), le
+   rapprochement a cote de l Auftrag, les manques a cote des versions. */
+@media (min-width:900px){
+ .ckl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+ .ckl>*{grid-column:1/-1}
+ .ckl>[data-anker="checkliste.abgleich"],.ckl>[data-anker="checkliste.auftrag"],
+ .ckl>[data-anker="checkliste.teil-a"],.ckl>[data-anker="checkliste.teil-b"],
+ .ckl>[data-anker="checkliste.offen"],.ckl>[data-anker="checkliste.versionen"]{grid-column:auto}
+ /* Les versions sont courtes : la carte garde sa hauteur au lieu de
+    s etirer en un grand vide a cote de la liste des manques. */
+ .ckl>[data-anker="checkliste.versionen"]{align-self:start}
+}
+@media (max-width:430px){
+ .ckl>.ckl-sek{padding:var(--sp-3) var(--sp-2);border-radius:var(--r-s)}
+ .ckl .ckl-tab th,.ckl .ckl-tab td{padding-left:var(--sp-1);padding-right:var(--sp-1)}
+ .ckl .ckl-tab .ckl-ok-sp{width:var(--sp-5)}
+ .ckl .ckl-tab .ckl-nr{font-family:inherit}
+ /* Mesure a 360 px : les tables A.4 et B.4 debordaient de 2 px, la faute
+    revenait a l en-tete POSITION (70 px, espace de lettres compris). */
+ .ckl .ckl-tab th{letter-spacing:.02em}
+ /* Le pied : le geste et sa i sur une seule ligne, au pouce. */
+ [data-anker="checkliste.aktionen"]>.ckl-info{position:absolute;right:var(--sp-3);top:var(--sp-3)}
+ [data-anker="checkliste.aktionen"]>.ckl-info::after{left:auto;right:0}
+ .ckl-akt>[data-anker="checkliste.entwurf-speichern"]{width:calc(100% - var(--tap) - var(--sp-2))}
+ [data-anker="checkliste.akte-anlegen"]{align-self:stretch}
+ /* L Anlage du personnel : six colonnes ne tiennent pas dans 331 px. Chaque
+    ligne devient une carte : fonction et statut, la personne, puis jour,
+    heure et nombre, chacun sous son nom. La plage horaire ne se coupe plus. */
+ [data-anker="checkliste.personal"] .ckl-tab-wrap{max-height:none;overflow:visible}
+ [data-anker="checkliste.personal"] .ckl-tab thead{display:none}
+ [data-anker="checkliste.personal"] .ckl-tab,[data-anker="checkliste.personal"] .ckl-tab tbody{display:block;width:100%}
+ [data-anker="checkliste.personal"] .ckl-tab tr{display:grid;grid-template-columns:max-content max-content minmax(0,1fr);
+  grid-template-areas:"f s s" "m m m" "d u a";gap:var(--sp-1) var(--sp-3);padding:var(--sp-2) var(--sp-3);
+  border-bottom:1px solid var(--linie-weich)}
+ [data-anker="checkliste.personal"] .ckl-tab td{display:block;padding:0;border:0;min-width:0}
+ [data-anker="checkliste.personal"] .ckl-tab td:nth-child(1){grid-area:f}
+ [data-anker="checkliste.personal"] .ckl-tab td:nth-child(2){grid-area:m}
+ [data-anker="checkliste.personal"] .ckl-tab td:nth-child(3){grid-area:d}
+ [data-anker="checkliste.personal"] .ckl-tab td:nth-child(4){grid-area:u;white-space:nowrap}
+ [data-anker="checkliste.personal"] .ckl-tab td:nth-child(5){grid-area:a;text-align:left}
+ [data-anker="checkliste.personal"] .ckl-tab td:nth-child(6){grid-area:s;justify-self:end}
+ [data-anker="checkliste.personal"] .ckl-tab td:nth-child(n+3):nth-child(-n+5)::before{content:attr(data-lbl);display:block;
+  font-size:var(--t-mikro);font-weight:var(--fw-stark);text-transform:uppercase;letter-spacing:.06em;color:var(--tx-muted)}
+}
+
+/* == REDESIGN-311 · KONTROLLE VORBEREITEN (groupe A, 01.10.2026) ==
+   Mesure avant (docs/AUTOPILOT/REDESIGN-311/kontrolle-vorbereiten/MESURES.md) :
+   trois sections empilees, le geste « Kontrollbogen vorbereiten » etire sur
+   1 183 px, trois aides permanentes ; au telephone 2 046 px de haut, les deux
+   portees l une sous l autre en pleine largeur et cinq jours en cartes de
+   100 px empilees. Ce bloc range en cartes (Vorlagenstand et portee cote a
+   cote au bureau), borne le geste, passe les explications derriere une i et
+   met portee et jours sur deux colonnes au telephone. Ancres inchangees. */
+.phc-panel:has(>.kvb){max-width:1120px}
+.kvb>.kvb-block{position:relative;border:1px solid var(--linie-weich);border-radius:var(--r-m);background:var(--flaeche-hoch);
+ box-shadow:var(--sh-1);padding:var(--sp-3) var(--sp-4) var(--sp-4);min-width:0}
+.kvb>.kvb-block>h4{padding-bottom:var(--sp-2);border-bottom:1px solid var(--linie-weich)}
+.kvb>.kvb-block.kvb-dok{border:0;box-shadow:none;background:transparent;padding:0}
+/* La phrase d etat du Vorlagenstand est une ligne calme, plus une boite. */
+.kvb-block>.kvb-hinweis{background:transparent;padding:0;color:var(--tx-muted)}
+[data-theme=dark] .kvb-block>.kvb-hinweis{background:transparent;color:var(--tx-muted)}
+.kvb-block>.kvb-warn{background:var(--st-warn-fl);border-left:3px solid var(--st-warn);border-radius:var(--r-s);padding:var(--sp-2) var(--sp-3)}
+/* Les manques : le libelle et sa raison serres, la raison en petit. */
+.kvb-block .kvb-liste li{gap:var(--sp-1) var(--sp-2)}
+.kvb-block .kvb-liste .kvb-e-grund{font-size:var(--t-klein)}
+/* Le geste de l ecran garde sa largeur de bouton, a droite du pied. */
+.kvb>.kvb-akt{justify-content:flex-end}
+.kvb>.kvb-akt>.btn-prim{width:auto;padding:0 var(--sp-5);font-size:var(--t-text)}
+/* La i (meme dessin que la Checkliste) : le texte reste dans l element. */
+.kvb-info{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+ width:var(--tap);height:var(--tap);min-height:var(--tap);max-width:none;margin:0;padding:0;
+ background:transparent;border:0;border-radius:var(--r-voll);font-size:0;line-height:0;cursor:help}
+.kvb-info::before{content:"i";display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;
+ border-radius:var(--r-voll);border:1px solid var(--linie-stark);background:var(--flaeche);color:var(--tx-muted);
+ font-size:var(--t-klein);font-weight:var(--fw-stark);font-style:italic;line-height:1}
+.kvb-info:hover::before,.kvb-info:focus-visible::before{color:var(--tinte);border-color:var(--akzent)}
+.kvb-info:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.kvb-info::after{content:attr(data-info);display:none;position:absolute;top:calc(100% + var(--sp-1));right:0;z-index:6;
+ width:max-content;max-width:min(360px,78vw);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);
+ background:var(--tinte);color:var(--flaeche);box-shadow:var(--sh-3);text-align:left;white-space:normal;
+ font-size:var(--t-klein);font-weight:var(--fw-text);font-style:normal;line-height:var(--lh-text)}
+.kvb-info:hover::after,.kvb-info:focus::after{display:block}
+.kvb-block>.kvb-info{position:absolute;top:var(--sp-1);right:var(--sp-2);margin:0}
+.kvb-block:has(>.kvb-info)>h4{padding-right:calc(var(--tap) + var(--sp-1))}
+@media (min-width:900px){
+ .kvb{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));align-items:stretch}
+ .kvb>*{grid-column:1/-1}
+ .kvb>[data-anker="kontrolle.konflikt"],.kvb>[data-anker="kontrolle.umfang"]{grid-column:auto}
+ /* Dans sa demi-carte, le Vorlagenstand se lit en une colonne de paires :
+    deux colonnes y coupaient chaque etiquette et chaque valeur en deux. */
+ [data-anker="kontrolle.konflikt"] .kvb-gitter{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:430px){
+ .kvb>.kvb-block{padding:var(--sp-3) var(--sp-2);border-radius:var(--r-s)}
+ .kvb>.kvb-block>h4{padding-left:var(--sp-1)}
+ /* Les deux portees cote a cote : c est un choix entre deux, il se lit d un
+    coup d oeil ; un libelle long passe a la ligne dans sa case. */
+ [data-anker="kontrolle.umfang"] .kvb-wahl{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
+ [data-anker="kontrolle.umfang"] .kvb-wahl .chip-pick{white-space:normal;text-align:center;line-height:var(--lh-eng)}
+ /* Cinq jours en deux colonnes : la date et l heure tiennent dans 146 px. */
+ [data-anker="kontrolle.tage"]{grid-template-columns:repeat(2,minmax(0,1fr))}
+ [data-anker="kontrolle.tage"] .kvb-tag small{white-space:nowrap}
+ .kvb>.kvb-akt>.btn-prim{width:100%}
+}
+
+/* == REDESIGN-311 · BUERO-KALENDER (groupe A, 01.10.2026) ==
+   Mesure avant (docs/AUTOPILOT/REDESIGN-311/buero-kalender/MESURES.md) :
+   l en-tete « collant » ne collait pas (-409 px apres 500 px de defilement)
+   et le pied d actions non plus, parce que .sec, .sec-b et .content sont des
+   conteneurs de defilement qui ne defilent pas ; « Monat uebernehmen » etire
+   sur 1 076 px ; deux phrases d aide alignees a droite ; « Klicks
+   zuruecknehmen » a 36 px ; au telephone la barre d outils en desordre.
+   Les ancres ne bougent pas, la grille garde UNE colonne au telephone (banc
+   z5), et le reste de l app ne change pas : le detourage est pose sur les
+   seuls ancetres qui portent ce calendrier. */
+/* overflow:clip coupe comme hidden SANS faire de conteneur de defilement :
+   le pied colle enfin au bas de la fenetre. Borne a l ecran par :has. */
+.content:has([data-anker="bk"]),.sec:has([data-anker="bk"]),.sec:has([data-anker="bk"])>.sec-b{overflow-x:clip;overflow-y:visible}
+/* L en-tete ne pretend plus coller : il ne le pouvait pas sous la barre de
+   l app, et il porte le choix de la personne, qu on fait une fois. */
+[data-anker="bk-kopf"]{position:static;background:transparent}
+.bk-kopf-t{flex-direction:row;align-items:center;flex-wrap:wrap;gap:var(--sp-1)}
+/* La i (meme dessin que la Checkliste) : le texte reste dans l element. */
+.bk-info{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+ width:var(--tap);height:var(--tap);min-height:var(--tap);max-width:none;margin:0;padding:0;
+ background:transparent;border:0;border-radius:var(--r-voll);font-size:0;line-height:0;cursor:help}
+.bk-info::before{content:"i";display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;
+ border-radius:var(--r-voll);border:1px solid var(--linie-stark);background:var(--flaeche);color:var(--tx-muted);
+ font-size:var(--t-klein);font-weight:var(--fw-stark);font-style:italic;line-height:1}
+.bk-info:hover::before,.bk-info:focus-visible::before{color:var(--tinte);border-color:var(--akzent)}
+.bk-info:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.bk-info::after{content:attr(data-info);display:none;position:absolute;top:calc(100% + var(--sp-1));left:0;z-index:16;
+ width:max-content;max-width:min(360px,78vw);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);
+ background:var(--tinte);color:var(--flaeche);box-shadow:var(--sh-3);text-align:left;white-space:normal;
+ font-size:var(--t-klein);font-weight:var(--fw-text);font-style:normal;line-height:var(--lh-text)}
+.bk-info:hover::after,.bk-info:focus::after{display:block}
+[data-anker="bk-aktionen"]>.bk-info::after{top:auto;bottom:calc(100% + var(--sp-1));left:auto;right:0}
+/* Une case ne coupe plus son etat a l ellipse. Balaye au pixel : sous 873 px
+   de carte (une fenetre de bureau de 1 024 a 1 180 px), « NACH VERTRAG » et
+   « aus dem Vertrag » se coupaient en « NACH VERTR... », sans title (interdit
+   5 de la charte). Ils passent a la ligne entre leurs mots. */
+[data-anker="bk-gitter"] .bk-tag .wchip,[data-anker="bk-gitter"] .bk-tag-q{white-space:normal;overflow:visible;text-overflow:clip}
+/* L outil : chaque geste au pouce, « zuruecknehmen » compris. */
+[data-anker="bk-werkzeug"] .btn-ghost{min-height:var(--tap)}
+/* La phrase sur ce qu un clic n est pas : au-dessus du pied, a gauche, en
+   ligne calme. Le pied : la i et le geste, a droite, a sa largeur. */
+[data-anker="bk-hinweis-abwesenheit"]{display:block;margin-top:var(--sp-2)}
+[data-anker="bk-aktionen"]>.btn-prim{width:auto;padding:0 var(--sp-5);min-height:var(--tap);font-size:var(--t-text)}
+/* LE MOIS SE COUCHE QUAND LA CARTE NE TIENT PLUS SEPT CASES LISIBLES. Balaye
+   au pixel : sous 648 px de carte (une tablette, une fenetre etroite), le mot
+   « Vertrag » se coupait en son milieu dans les cases. La borne est celle de
+   la CARTE, pas de la fenetre (requete de conteneur) : la grille prend alors
+   la forme du telephone, une case par ligne, son jour de semaine ecrit. */
+.bk{container-type:inline-size;container-name:bk}
+/* Les selecteurs passent par les ancres : le resolveur hors ligne des bancs
+   ne lit pas la condition d une requete de conteneur et appliquerait ces
+   regles a toutes les largeurs (mesure : les deux cas de z5 rougissaient a
+   1280 px). Au navigateur la condition joue, et la carte de 1280 px garde
+   ses sept colonnes. */
+@container bk (max-width:616px){
+ [data-anker="bk-wochentage"],[data-anker="bk-gitter"] .bk-luecke{display:none}
+ [data-anker="bk-gitter"]{grid-template-columns:minmax(0,1fr)}
+ [data-anker="bk-gitter"] .bk-tag{flex-direction:row;align-items:center;flex-wrap:wrap;min-height:var(--tap);gap:var(--sp-2)}
+ [data-anker="bk-gitter"] .bk-tag-kopf{width:auto}
+ [data-anker="bk-gitter"] .bk-tag-wt{display:inline}
+ [data-anker="bk-gitter"] .bk-tag-std{margin-left:auto}
+ [data-anker="bk-gitter"] .bk-tag-q{flex:1 1 100%}
+}
+@media (max-width:430px){
+ /* La barre d outils en grille : le libelle sur sa ligne, cinq exceptions et
+    la demi-journee en trois colonnes, le retour en arriere en pleine largeur. */
+ [data-anker="bk-werkzeug"]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-2)}
+ [data-anker="bk-werkzeug"]>.bk-wz-t{grid-column:1/-1}
+ [data-anker="bk-werkzeug"]>.grow{display:none}
+ [data-anker="bk-werkzeug"]>.chip-pick{width:100%;padding-left:var(--sp-1);padding-right:var(--sp-1);white-space:normal;line-height:var(--lh-eng)}
+ [data-anker="bk-werkzeug"]>.btn-ghost{grid-column:1/-1;justify-content:center;width:100%}
+ /* Le pied colle au-dessus de la barre mobile, sur la surface de la carte.
+    Mesure : la barre rend 62 px (cible, rembourrage, liseret), --mobbar-h en
+    dit 52 et le pied passait 10 px dessous. --mobbar-raum (60) plus un pas. */
+ [data-anker="bk-aktionen"]{bottom:calc(var(--mobbar-raum) + var(--sp-1) + var(--sicher-unten));background:var(--flaeche);
+  box-shadow:0 var(--sp-1) 0 var(--flaeche);
+  flex-direction:row;flex-wrap:nowrap;align-items:center}
+ [data-anker="bk-aktionen"]>.btn-prim{flex:1 1 0;width:auto}
+}
 
 /* ---- S10 · 01.10.2026 — JOSAN-ASSISTENT (Wortlaut 324 et 325, concept
    version 4, sections 2 et 4). La reponse confortable : une phrase de tete,
@@ -15082,9 +15547,316 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .ja-frage{max-width:100%}
 }
 .ja-start{display:flex;flex-direction:column;gap:var(--sp-2)}
+.ja-briefing{margin:0;font-size:var(--fs-sm);font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:var(--akzent-tx)}
 .ja-beispiele{padding-bottom:var(--sp-1)}
 /* L6 : la bande de la Mappe hors ligne et sa ligne de Schicht (classes posees par le composant, definies ici). */
 .sm-unterwegs{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
 .uw-schicht{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
 /* ---- fin S10 JOSAN-ASSISTENT ---- */
+
+/* == QM4-MAM == la porte du Mitarbeiter pour signaler un ecart (01.10.2026)
+   ============================================================
+   CE QU IL HABILLE : modules/audit/components/MaAbweichungMelden.jsx, la
+   seule porte par laquelle un Mitarbeiter signale une non-conformite. Elle
+   vit dans son onglet, sur un telephone, souvent dehors et d une main.
+
+   CE QUE LA FORME DOIT PORTER, et rien d autre.
+    . LE POUCE D ABORD. Une colonne, toujours ; chaque cible fait 44 px au
+      moins, le bouton d envoi prend la ligne entiere. Aucun defilement
+      horizontal, a aucune largeur.
+    . LE FORMULAIRE EST COURT ET SE LIT D UN COUP. Quatre champs, et le
+      cinquieme n apparait que si l hote sait ranger une photo.
+    . UN COMPTE VIT DANS SA PASTILLE, jamais dans une phrase.
+    . CE QU IL A SIGNALE SE LIT SOUS LA PORTE, avec son etat ; il n y a
+      aucun geste dessus, parce qu il n en a aucun.
+   LES DEUX THEMES sont complets. Aucune couleur hors des jetons.
+   AUCUN ACCENT GRAVE : styles.js est un GABARIT.
+   =================================================================== */
+.mam{display:flex;flex-direction:column;gap:var(--sp-3);max-width:720px;
+ color:var(--tinte);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.mam-kopf{display:flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap;min-width:0}
+.mam-t{font-size:var(--t-kopf);font-weight:var(--fw-stark);overflow-wrap:break-word}
+.mam-s{margin:0;font-size:var(--t-klein);color:var(--tx-muted);max-width:var(--lese);
+ overflow-wrap:break-word}
+.mam-z{display:inline-block;min-width:2ch;padding:1px var(--sp-2);text-align:center;
+ border-radius:var(--r-voll);background:var(--st-neutral-fl);color:var(--tinte);
+ font-size:var(--t-mikro);font-weight:var(--fw-zahl)}
+.mam-z-ruhig{background:var(--flaeche-tief);color:var(--tx-muted);font-weight:var(--fw-text)}
+
+/* -- LE FORMULAIRE : une colonne, et chaque champ porte son libelle. -- */
+.mam-panel{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3);
+ border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);
+ box-shadow:var(--sh-1)}
+.mam-feld{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.mam-feld-l{font-size:var(--t-klein);font-weight:var(--fw-stark);color:var(--tx-muted)}
+.mam-inp{width:100%;min-height:var(--tap);box-sizing:border-box;padding:var(--sp-2);
+ border:1px solid var(--linie);border-radius:var(--r-s);background:var(--flaeche);
+ color:var(--tinte);font-family:inherit;font-size:var(--t-text)}
+textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
+.mam-inp:focus-visible{outline:2px solid var(--fokus);outline-offset:1px}
+.mam-hint{font-size:var(--t-mikro);color:var(--tx-muted);font-style:normal;
+ overflow-wrap:break-word}
+.mam-akt{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+.mam-btn{min-height:var(--tap);padding:0 var(--sp-3);border-radius:var(--r-s);
+ border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);
+ font-family:inherit;font-size:var(--t-text);font-weight:var(--fw-text)}
+.mam-btn:hover{border-color:var(--akzent)}
+.mam-btn:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.mam-btn[disabled]{opacity:.55}
+.mam-btn-stark{background:var(--akzent-weich);border-color:var(--akzent);
+ font-weight:var(--fw-stark)}
+
+/* -- CE QU IL A SIGNALE. Aucun geste : il n en a aucun sur ces dossiers. -- */
+.mam-liste{display:flex;flex-direction:column;gap:var(--sp-2)}
+.mam-fall{display:flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap;min-width:0;
+ padding:var(--sp-2);border-left:3px solid var(--linie);border-radius:var(--r-s);
+ background:var(--flaeche-tief);font-size:var(--t-klein)}
+.mam-fall-t{flex:1 1 min(100%,18ch);min-width:0;overflow-wrap:break-word}
+.mam-fall-o{color:var(--tx-muted);overflow-wrap:break-word;min-width:0}
+.mam-leer{margin:0;font-size:var(--t-klein);color:var(--tx-muted)}
+
+@media(max-width:430px){
+ /* LE POUCE PREND LA LIGNE, et le renvoi d une colonne se coupe : en
+    flex-direction:column, un flex-wrap herite ouvre une SECONDE COLONNE. */
+ .mam-akt{flex-wrap:nowrap}
+ .mam-btn{flex:1 1 50%}
+ .mam-fall{flex-direction:column;align-items:stretch;flex-wrap:nowrap}
+ .mam-fall-t,.mam-fall-o{flex:0 0 auto;max-width:100%}
+}
+
+/* LE SOMBRE, COMPLET (charte 4B point 10). */
+[data-theme=dark] .mam-panel{background:var(--flaeche);border-color:var(--linie)}
+[data-theme=dark] .mam-inp{background:var(--flaeche-tief);color:var(--tinte)}
+[data-theme=dark] .mam-fall{background:var(--flaeche-tief)}
+[data-theme=dark] .mam-z{background:var(--st-neutral-fl);color:var(--tinte)}
+[data-theme=dark] .mam-btn{background:var(--flaeche);color:var(--tinte)}
+[data-theme=dark] .mam-btn-stark{background:var(--akzent-weich)}
+/* ---- fin QM4-MAM ---- */
+=======
+/* == REDESIGN-311 · DATENCENTER (reprise de la fenetre 3, 01.10.2026) ==
+   Mesure avant (docs/AUTOPILOT/REDESIGN-311/datencenter/MESURES.md) : au
+   telephone le premier document a 1 159 px du haut de l ecran (quatre
+   tuiles empilees, une aide de cinq lignes, trois barres) ; au bureau le
+   choix du Stand tronque (« In Bearbei ») et onze pastilles de categorie
+   fendues en deux. Ici : l aide derriere une info, les quatre etats sur une
+   rangee au bureau et en deux par deux au pouce, la barre de tri sur une
+   ligne, le Stand lisible, la pastille d un seul tenant. Aucune classe
+   renommee, aucune ancre touchee. */
+.dz-erkl{margin:0}
+.dz-erkl>summary{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:var(--tap);padding:0 var(--sp-2);
+  margin-left:calc(-1 * var(--sp-2));border-radius:var(--r-s);cursor:pointer;list-style:none;
+  font-size:var(--fs-sm);font-weight:var(--fw-stark);color:var(--tx-muted)}
+.dz-erkl>summary::-webkit-details-marker{display:none}
+.dz-erkl>summary:hover,.dz-erkl[open]>summary{color:var(--tx-body)}
+.dz-erkl>summary:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.dz-erkl>.hint{margin:var(--sp-1) 0 0}
+.kpis.dz-kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-3);margin-top:var(--sp-2)}
+.dz-kpis .kpi{padding:var(--sp-3) var(--sp-3) var(--sp-3) calc(var(--sp-3) + 4px)}
+.dz-kpis .kl{margin-top:var(--sp-1)}
+.dz-leiste>label.fns{display:inline-flex;align-items:center;gap:var(--sp-2);margin:0;white-space:nowrap}
+.dz-leiste>label.fns>select.inp{width:auto;min-width:14ch}
+/* le cadre du tableau ne defile plus en hauteur DANS la page (sixieme
+   faute) : mesure avant, 558 px de cadre pour 1 599 px de tableau a 1440. */
+.dz-tabelle>.table-scroll{max-height:none}
+.dz-tabelle .tbl td>.wchip{display:inline-flex;align-items:center;gap:4px;max-width:100%}
+.dz-tabelle .tbl select.inp.sm{width:auto;min-width:17ch}
+@media(max-width:620px){
+  /* le nom du fichier sous son etiquette, sur toute la largeur de la carte :
+     a cote d elle il ne recevait que 175 px pour un mot de 220 (debordement
+     de 22 px mesure avant), et le couper au milieu serait la troisieme faute. */
+  .dz-tabelle .tbl-karten .tbl td.b,.dz-tabelle .tbl-karten .tbl td:first-child{flex-direction:column;align-items:flex-start;gap:2px}
+  .dz-tabelle .tbl-karten .tbl td.b:before,.dz-tabelle .tbl-karten .tbl td:first-child:before{flex:none;max-width:none}
+  /* de meme la pastille de categorie : a 320 px, « LEISTUNGSNACHWEISE »
+     depassait de 9 px les 141 px laisses par l etiquette (sonde a 320). */
+  .kpis.dz-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
+  .dz-kpis .kpi{padding:var(--sp-2) var(--sp-2) var(--sp-2) calc(var(--sp-2) + 6px)}
+  .dz-kpis .kv{font-size:var(--fs-xl)}
+  /* balaye au pixel de 280 a 375 : sous 313 px de cadre (un telephone de
+     320), le libelle insecable et le plancher de 14ch debordaient de 15 px. */
+  .dz-leiste>label.fns{flex:1 1 100%;justify-content:space-between;flex-wrap:wrap;white-space:normal}
+  .dz-leiste>label.fns>select.inp{flex:1 1 12ch;min-width:0;min-height:var(--tap)}
+  .dz-tabelle .tbl select.inp.sm{width:100%;min-width:0;min-height:var(--tap)}
+}
+/* 311 . LES DEUX DATES DE LA PORTE DU NACHWEIS-PAKET. Mesure du 01.10 au
+   balayage au pixel : le calque de la date deborde de 14 et 18 px a toutes
+   les largeurs de 761 a 1400, et de 5 px de 280 a 375. Un debordement
+   CONSTANT : ce n est pas la mise en page qui serre, c est la rangee qui ne
+   laisse pas la place.
+   LE CHIFFRE, ET D OU IL VIENT. Le calque affiche  Datum waehlen  quand le
+   champ est vide, et non une date : mesure dans la porte, 89 px de texte
+   pour 75 et 71 px rendus. L invitation la plus large des six langues est le
+   FRANCAIS,  Choisir une date , mesure a 101,6 px la ou l allemand fait
+   88,8 px, soit un rapport de 1,144 ; dans la porte, le francais demande
+   donc 102 px. Plus les 52 px de retraits du calque (12 a gauche, 40 a
+   droite pour l icone), cela fait 154 px, et 160 est le cran de huit
+   au-dessus. */
+[data-anker="datencenter.nachweis-paket-tor"] .datum-feld{min-width:160px}
+/* ---- fin REDESIGN-311 · DATENCENTER ---- */
+
+/* == REDESIGN-311 · KUNDEN (reprise de la fenetre 3, 01.10.2026) ==
+   Mesure avant : au telephone la liste commence a 560 px du haut de
+   l ecran, sous deux aides permanentes (138 px) et un second titre
+   « Kunden » qui repetait celui de la section. Au bureau, chaque client
+   etait une barre de 1 076 px, son statut colle au bord droit. Ici : un
+   seul titre (le second reste au lecteur d ecran), l aide derriere une
+   info, la liste en grille de fiches au bureau, en une colonne au pouce. */
+.kst-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.kst-kopf{padding-right:0}
+.kst-erkl{margin:0}
+.kst-erkl>summary{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:var(--tap);padding:0 var(--sp-2);
+  margin-left:calc(-1 * var(--sp-2));border-radius:var(--r-s);cursor:pointer;list-style:none;
+  font-size:var(--fs-sm);font-weight:var(--fw-stark);color:var(--tx-muted)}
+.kst-erkl>summary::-webkit-details-marker{display:none}
+.kst-erkl>summary:hover,.kst-erkl[open]>summary{color:var(--tx-body)}
+.kst-erkl>summary:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.kst-erkl>.kst-hinweis{margin-top:var(--sp-1)}
+.kst-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--sp-2)}
+.kst-liste>.kst-leer{grid-column:1 / -1}
+.kst-zeile{flex-direction:column;align-items:flex-start;justify-content:center;gap:var(--sp-1);
+  padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);text-align:left}
+.kst-zeile>.wchip{max-width:100%}
+/* le bandeau du manque lit sa surface dans le jeton de statut : ecrite en
+   dur, elle restait creme en sombre (vu sur kunden_1440_dunkel, avant). */
+.kst-warn{background:var(--st-warn-fl);border-radius:var(--r-s)}
+@media(max-width:620px){
+  .kst-liste{grid-template-columns:minmax(0,1fr)}
+}
+/* ---- fin REDESIGN-311 · KUNDEN ---- */
+
+/* == REDESIGN-311 · PFLICHTEN-DECKUNG (reprise de la fenetre 3, 01.10.2026) ==
+   Mesure avant : la liste vivait dans un cadre a hauteur bornee qui
+   defilait dans la page (la cinquieme obligation coupee a mi-carte), et le
+   geste « Nachweis hinzufuegen » flottait au milieu de sa carte. Ici : la
+   liste a sa hauteur (classe ganz, dans le composant), le geste a droite de
+   son obligation au bureau et sous elle, pleine largeur, au pouce ; les
+   lignes d echeance et d autorite en petit, droites, sans italique. */
+.pfl-deckung .kf-item{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--sp-3);row-gap:2px;align-items:start}
+.pfl-deckung .kf-item>*{grid-column:1}
+.pfl-deckung .kf-item>.kf-lt-akt{grid-column:2;grid-row:1 / span 6;align-self:center;margin:0;justify-content:flex-end}
+.pfl-deckung .kf-item-g{font-style:normal;font-size:var(--fs-sm);color:var(--tx-muted)}
+.pfl-deckung .kf-item-g+.kf-item-g{font-size:var(--fs-xs)}
+@media(max-width:620px){
+  .pfl-deckung .kf-item{grid-template-columns:minmax(0,1fr)}
+  .pfl-deckung .kf-item>.kf-lt-akt{grid-column:1;grid-row:auto;margin-top:var(--sp-2)}
+  .pfl-deckung .kf-item>.kf-lt-akt>.btn-ghost{flex:1 1 100%;justify-content:center;min-height:var(--tap)}
+}
+/* ---- fin REDESIGN-311 · PFLICHTEN-DECKUNG ---- */
+
+/* == REDESIGN-311 · STAMMDATEN-KOMBINATIONEN (reprise de la fenetre 3, 01.10.2026) ==
+   L ecran vit dans src/legacy/App.jsx, que cette reprise ne touche pas : le
+   redessin passe par la feuille seule, borne par l ancre du tableau.
+   Mesure avant : au telephone cinq cibles sous 44 px (champs de 33 px,
+   choix de 35, case a cocher de 24) ; le tableau defile de cote dans son
+   cadre, voulu depuis le 30.09, mais la ligne perdait alors son code. Ici :
+   des cibles au pouce, et la colonne du code qui reste visible quand le
+   tableau defile. La case a cocher passe de 24 a 28 px et pas plus : une
+   case de 44 px est une faute de dessin, la cible de 44 demande une
+   etiquette autour d elle.
+   01.10, fenetre 3 : cette etiquette EXISTE depuis le socle, l hote l a posee
+   apres la mesure ci-dessus : une balise label portant aria-label Aktiv,
+   dans la cellule. Il ne manquait donc pas une ligne d hote mais une regle, et la
+   voici : la CASE garde ses 22 px, c est l ETIQUETTE qui porte la cible du
+   pouce. Les deux ne sont pas la meme boite, et c est tout l interet. */
+[data-anker="stammdaten.kombinationen"] td{vertical-align:middle}
+[data-anker="stammdaten.kombinationen"] .tbl td.c input[type=checkbox]{width:22px;height:22px}
+[data-anker="stammdaten.kombinationen"] .tbl td.c>label{display:inline-flex;align-items:center;justify-content:center;
+  min-width:var(--tap);min-height:var(--tap);cursor:pointer}
+@media(max-width:760px){
+  [data-anker="stammdaten.kombinationen"] .inp.cell{min-height:var(--tap)}
+  [data-anker="stammdaten.kombinationen"] td.c{min-width:var(--tap)}
+  [data-anker="stammdaten.kombinationen"] .tbl td.c input[type=checkbox]{width:28px;height:28px;margin:0}
+  [data-anker="stammdaten.kombinationen"] .edp-del{min-width:var(--tap);min-height:var(--tap)}
+  [data-anker="stammdaten.kombinationen"] th:first-child,[data-anker="stammdaten.kombinationen"] td:first-child{position:sticky;left:0;z-index:1;background:var(--flaeche)}
+}
+/* ---- fin REDESIGN-311 · STAMMDATEN-KOMBINATIONEN ---- */
+
+/* ---- P2 · 01.10.2026 — PLANUNGSASSISTENT, LE PANNEAU (Wortlaut 332 et 333,
+   concept version 2, sections 3 a 6). Un panneau, trois onglets, des cartes
+   et des phrases. Aucune couleur neuve : les jetons de la charte seulement. ---- */
+.pa2{display:flex;flex-direction:column;gap:var(--sp-3);background:var(--flaeche);border:var(--bd);border-radius:var(--r-m);padding:var(--sp-4);box-shadow:var(--sh-1);margin:var(--sp-3) 0;min-width:0}
+.pa2-kopf{display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2)}
+.pa2-titel{margin:0;font-size:var(--fs-xl);line-height:1.3;font-weight:900;color:var(--tinte)}
+.pa2-reiter{display:flex;gap:var(--sp-2);border-bottom:var(--bd);overflow-x:auto}
+.pa2-reit{flex:0 0 auto;display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);padding:0 var(--sp-3);border:none;border-bottom:3px solid transparent;background:transparent;color:var(--tx-muted);font:inherit;font-size:var(--fs-lg);font-weight:800;cursor:pointer}
+.pa2-reit-an{color:var(--tinte);border-bottom-color:var(--akzent)}
+.pa2-zahl{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 var(--sp-2);border-radius:11px;background:var(--st-neutral-fl);color:var(--tinte);font-size:var(--fs-sm);font-variant-numeric:tabular-nums}
+.pa2-reit:focus-visible,.pa2-btn:focus-visible,.pa2-chip:focus-visible{outline:none;box-shadow:var(--ring)}
+.pa2-liste{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.pa2-zeile{display:flex;align-items:baseline;gap:var(--sp-3);padding:var(--sp-2) 0;border-bottom:var(--bd-soft);min-width:0}
+.pa2-tag{flex:0 0 auto;min-width:8ch;font-size:var(--fs-md);font-weight:800;color:var(--tx-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pa2-was{flex:1 1 12ch;min-width:12ch;font-size:var(--fs-lg);line-height:1.5;color:var(--tinte);overflow-wrap:break-word}
+.pa2-stumm{margin:0;padding:var(--sp-4);border-radius:var(--r-s);background:var(--flaeche-tief);color:var(--tx-muted);font-size:var(--fs-lg);line-height:1.5}
+.pa2-hinweis{margin:0;font-size:var(--fs-sm);line-height:1.5;color:var(--tx-muted)}
+.pa2-kopfsatz{margin:0;font-size:var(--fs-xl);line-height:1.4;font-weight:800;color:var(--tinte)}
+.pa2-karte{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-3);border:var(--bd-soft);border-radius:var(--r-s);background:var(--flaeche-hoch);min-width:0}
+.pa2-karte-fest{border-left:3px solid var(--st-ok)}
+.pa2-karte-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.pa2-ort{font-size:var(--fs-lg);color:var(--tinte);overflow-wrap:break-word;min-width:0}
+.pa2-pille{flex:0 0 auto;padding:2px var(--sp-2);border-radius:var(--r-s);background:var(--akzent-weich);color:var(--akzent-tx);font-size:var(--fs-sm);font-weight:800;white-space:nowrap}
+.pa2-zeit{font-size:var(--fs-md);color:var(--tx-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.pa2-wer{margin:0;font-size:var(--fs-xl);line-height:1.4;font-weight:800;color:var(--tinte);overflow-wrap:break-word}
+.pa2-gruende{margin:0;font-size:var(--fs-md);line-height:1.5;color:var(--tx-muted)}
+.pa2-leer{margin:0;padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);background:var(--st-warn-fl);color:var(--tinte);font-size:var(--fs-lg);line-height:1.5}
+.pa2-akt,.pa2-alt{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
+.pa2-alt-t{font-size:var(--fs-md);color:var(--tx-muted)}
+.pa2-btn{min-height:var(--tap);padding:0 var(--sp-4);border:var(--bd);border-radius:var(--r-s);background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-lg);font-weight:800;cursor:pointer}
+.pa2-btn:disabled{opacity:.5;cursor:default}
+.pa2-btn-stark{background:var(--akzent);border-color:var(--akzent);color:var(--akzent-tinte)}
+.pa2-chip{min-height:var(--tap);padding:0 var(--sp-3);border:1px solid var(--akzent);border-radius:var(--r-l);background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-md);font-weight:700;cursor:pointer}
+.pa2-chip:hover{background:var(--akzent-weich)}
+.pa2-alle{align-self:flex-start}
+.pa2-warum{font-size:var(--fs-md);color:var(--tx-muted);line-height:1.5}
+.pa2-warum>summary{min-height:var(--tap);display:flex;align-items:center;cursor:pointer;font-weight:700}
+.pa2-warum ul{margin:0;padding-left:var(--sp-4)}
+@media(max-width:430px){
+ .pa2{padding:var(--sp-3)}
+ .pa2-kopf>.pa2-btn{width:100%}
+ .pa2-zeile{flex-direction:column;gap:2px}
+ .pa2-akt>.pa2-btn{flex:1 1 calc(50% - var(--sp-2))}
+ .pa2-alle{align-self:stretch}
+}
+/* 02.10.2026 · Wortlaut 340 : lots E, F et G du concept (sections 6, 7, 8).
+   Le remplacement se montre SOUS sa ligne, pleine largeur ; les deux
+   variantes se tiennent cote a cote au bureau et l une sous l autre au
+   telephone ; la barre d equite porte l avant en plein et le gain du
+   brouillon en clair, sans couleur de statut : plus d heures n est ni bien
+   ni mal. */
+.pa2-zeile{flex-wrap:wrap}
+.pa2-ersatz-btn{margin-left:auto;flex:0 0 auto}
+.pa2-ersatz{flex:1 1 100%;display:flex;flex-direction:column;gap:var(--sp-1);padding:var(--sp-2) var(--sp-3);
+ border-left:3px solid var(--akzent);border-radius:var(--r-s);background:var(--flaeche-hoch);min-width:min(100%,22ch)}
+/* lot H : la phrase, son champ et le brouillon qu elle rend */
+.pa2-satz{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.pa2-satz-feld{flex:1 1 260px;min-width:min(100%,24ch);min-height:var(--tap);padding:0 var(--sp-3);border:var(--bd);border-radius:var(--r-s);
+ background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-lg)}
+.pa2-satz-antwort{flex:1 1 100%}
+.pa2-block{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.pa2-block+.pa2-block{padding-top:var(--sp-3);border-top:var(--bd-soft)}
+.pa2-block-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
+.pa2-block-t{flex:1 1 200px;margin:0;font-size:var(--fs-lg);font-weight:800;color:var(--tinte)}
+.pa2-var{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3)}
+.pa2-zahlen{margin:0;display:flex;flex-direction:column;gap:2px}
+.pa2-zahlen>div{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-3);min-width:0}
+.pa2-zahlen dt{font-size:var(--fs-md);color:var(--tx-muted);min-width:0;overflow-wrap:break-word}
+.pa2-zahlen dd{margin:0;flex:0 0 auto;font-weight:800;font-variant-numeric:tabular-nums;color:var(--tinte);text-align:right}
+.pa2-diff{margin:0;padding-left:var(--sp-4);font-size:var(--fs-md);line-height:1.5;color:var(--tx-body);overflow-wrap:break-word}
+.pa2-balken{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-1)}
+.pa2-balken>li{display:grid;grid-template-columns:minmax(0,14ch) minmax(40px,1fr) auto;align-items:center;gap:var(--sp-2);min-width:0}
+.pa2-balken-n{font-size:var(--fs-md);font-weight:700;color:var(--tinte);overflow-wrap:break-word;min-width:0}
+.pa2-balken-b{display:flex;height:10px;border-radius:5px;background:var(--flaeche-tief);overflow:hidden}
+.pa2-balken-v{background:var(--tx-muted)}
+.pa2-balken-p{background:var(--akzent)}
+.pa2-balken-z{font-size:var(--fs-sm);font-variant-numeric:tabular-nums;color:var(--tx-body);white-space:nowrap}
+.pa2-wahl{flex:1 1 180px;min-width:min(100%,16ch);min-height:var(--tap);padding:0 var(--sp-3);border:var(--bd);border-radius:var(--r-s);
+ background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-lg)}
+@media(max-width:620px){
+ .pa2-var{grid-template-columns:minmax(0,1fr)}
+ .pa2-ersatz-btn{margin-left:0;width:100%}
+ .pa2-satz>.pa2-btn{width:100%}
+ .pa2-block-kopf>.pa2-btn{width:100%}
+ .pa2-balken>li{grid-template-columns:minmax(0,1fr) auto}
+ .pa2-balken-b{grid-column:1 / -1;grid-row:2}
+}
+@media print{.pa2{display:none}}
+/* ---- fin P2 PLANUNGSASSISTENT ---- */
 `;

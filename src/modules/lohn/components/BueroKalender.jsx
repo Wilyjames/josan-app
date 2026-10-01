@@ -256,7 +256,12 @@ export default function BueroKalender({ monat, sd, bkonfig = {}, liste = null,
       <div className="bk-kopf" data-anker="bk-kopf">
         <div className="bk-kopf-t">
           <b>{tt("Monatskalender")} · {monthLabel(monat)}</b>
-          <span className="bk-kopf-s">{tt("Anwesend nach Vertrag — geklickt wird nur, wer NICHT da war.")}</span>
+          {/* 01.10.2026 · Wortlaut 311 : la règle du clic est une explication :
+              elle passe derrière une ⓘ (survol, focus, appui), son texte reste
+              dans l'élément pour le lecteur d'écran et les sondes. */}
+          <span className="bk-kopf-s bk-info" tabIndex={0} role="note"
+            data-info={tt("Anwesend nach Vertrag — geklickt wird nur, wer NICHT da war.")}>
+            {tt("Anwesend nach Vertrag — geklickt wird nur, wer NICHT da war.")}</span>
         </div>
         <div className="bk-kopf-a">
           <select className="inp bk-ma" data-anker="bk-mitarbeiter" value={maId}
@@ -381,17 +386,22 @@ export default function BueroKalender({ monat, sd, bkonfig = {}, liste = null,
               <span className="bk-sz" data-anker="bk-summe-abwesend"><b>{bilanz.feiertage + bilanz.antraege + bilanz.ausnahmen}</b> {tt("Abwesenheiten")}</span>
               <span className="bk-sz" data-anker="bk-summe-stunden"><b>{bilanz.stundenNeu == null ? tt("zu ergänzen") : fh(bilanz.stundenNeu)}</b> {tt("neue Stunden")}</span>
             </div>}
+          {/* CE QU'UN CLIC D'ABSENCE EST, ET CE QU'IL N'EST PAS. Il empêche
+              une heure de bureau sur ce jour ; il ne CRÉE aucune absence.
+              Sur le Nachweis, la journée ne devient Urlaub, Krank ou
+              Feiertag que par un Antrag approuvé ou par la liste 🎌 de la
+              maison (n°143, n°111). Sans cette phrase, un Lohn-Manager
+              croirait avoir enregistré une maladie en cliquant, et le
+              bulletin le démentirait un mois plus tard.
+              01.10.2026 · Wortlaut 311 : elle sort du pied d'actions : collé au
+              bas du téléphone, le pied ne porte plus que le geste et sa ⓘ, et
+              cette phrase se lit juste au-dessus de lui. */}
+          <span className="bk-hinweis" data-anker="bk-hinweis-abwesenheit">
+            {tt("Ein Klick auf eine Abwesenheit wird nicht gespeichert — er verhindert nur eine Bürostunde. Als Urlaub, Krank oder Feiertag erscheint der Tag nur über einen genehmigten Antrag oder die Feiertagsliste.")}</span>
           <div className="aktionen-unten" data-anker="bk-aktionen">
-            <span className="bk-hinweis" data-anker="bk-hinweis">{tt("Nichts zählt vor der Prüfung — übernommene Tage werden wie jede Erfassung geprüft.")}</span>
-            {/* CE QU'UN CLIC D'ABSENCE EST, ET CE QU'IL N'EST PAS. Il empêche
-                une heure de bureau sur ce jour ; il ne CRÉE aucune absence.
-                Sur le Nachweis, la journée ne devient Urlaub, Krank ou
-                Feiertag que par un Antrag approuvé ou par la liste 🎌 de la
-                maison (n°143, n°111). Sans cette phrase, un Lohn-Manager
-                croirait avoir enregistré une maladie en cliquant, et le
-                bulletin le démentirait un mois plus tard. */}
-            <span className="bk-hinweis" data-anker="bk-hinweis-abwesenheit">
-              {tt("Ein Klick auf eine Abwesenheit wird nicht gespeichert — er verhindert nur eine Bürostunde. Als Urlaub, Krank oder Feiertag erscheint der Tag nur über einen genehmigten Antrag oder die Feiertagsliste.")}</span>
+            <span className="bk-hinweis bk-info" data-anker="bk-hinweis" tabIndex={0} role="note"
+              data-info={tt("Nichts zählt vor der Prüfung — übernommene Tage werden wie jede Erfassung geprüft.")}>
+              {tt("Nichts zählt vor der Prüfung — übernommene Tage werden wie jede Erfassung geprüft.")}</span>
             <button type="button" className="btn-prim" data-anker="bk-uebernehmen"
               disabled={!!uebernahmeGrund}
               title={uebernahmeGrund} onClick={uebernehmen}>

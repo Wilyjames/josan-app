@@ -47,6 +47,9 @@ export { default as UnterkunftBereich } from "./components/UnterkunftBereich.jsx
 // monte dans la coque comme ses quatre aines (Material, Fuhrpark, Kraftstoff,
 // Abwesenheit) et il ne rend rien.
 export { default as UnterkunftWaechter, UK_PRUEFUNG_PRAEFIX } from "./components/UnterkunftWaechter.jsx";
+// CONCEPT §8 — la reevaluation ciblee, avec son historique.
+export { neubewertung, neubewertungen, tankBudgetVon, unterkunftNochDa,
+  AENDERUNG_TEXT, UNVERGLEICHBAR_TEXT, MOBILITAET } from "./neubewertung.js";
 export { pruefungLauf, faelleAusPlan, praemissenLesen, kandidatenAuswahl, kandidatSchluessel,
   signalFuerFall, motivText, uebergangenGrund, UEBERGANGEN_TEXT, PRUEFUNG_AKTEUR,
   KANDIDAT_QUELLEN } from "./pruefung.js";

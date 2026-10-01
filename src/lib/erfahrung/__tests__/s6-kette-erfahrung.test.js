@@ -1,0 +1,364 @@
+// ============================================================
+//  S6 · SECOND ÉTAGE (CHAÎNE) — L'ERFAHRUNGSGEDÄCHTNIS CONTRE LES VRAIES
+//  PORTES DE LA MAISON : le rejet d'un LN par `lnManagementRepository`, le
+//  Verlauf, la porte des leçons, la cloche, la matrice des droits — par leur
+//  magasin réel (`storage.js` en mode démo).
+//  (Concept concret v1, §4 ; « entreprise vivante » v1, §11 ; Wortlaut 268
+//   et Wortlaut 274.)
+//
+//  POURQUOI UN SECOND ÉTAGE. Le premier mesure des règles sur des objets
+//  fabriqués à la main. Il ne peut pas dire si la ligne de Verlauf qu'écrit
+//  VRAIMENT le rejet d'un LN se laisse retrouver par la statistique — c'est
+//  exactement l'endroit où une règle juste meurt faute d'appelant (la clé du
+//  rejet, `KW|bloc|jour`, doit tomber dans les jours du dossier). Ici, les
+//  retours sont produits par la porte du LN-Management elle-même.
+//
+//  LE MONDE EST INVENTÉ : client « Musterbahn » (FWD), six dossiers passés à
+//  « Musterstadt » en KW30 à KW35, le dossier suivant en KW40 ; un client
+//  « Beispielbahn » avec un seul dossier ; la Sakra « Theo Muster », le
+//  Teamleiter « Gerda Muster ». Aucune donnée réelle.
+// ============================================================
+import { describe, it, expect, beforeEach, afterEach } from "vitest";
+import { readFileSync, readdirSync, statSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import { MEM, setDemo, sGet } from "../../storage.js";
+import { setVerlaufAkteur, logEreignis } from "../../verlauf.js";
+import { _resetDemo, notificationsRepository } from "../../../modules/notifications/repository.js";
+import { lnManagementRepository } from "../../../modules/ln/managementRepository.js";
+import { AKTION_LABEL } from "../../../modules/verlauf/aktionen.js";
+import { STATE_KEYS, erwarteteForm } from "../../backup.js";
+import { SCHREIB_BEREICHE, setSchreibRechteAktuell } from "../../roles.js";
+import auto from "../../../i18n.auto.js";
+import { lehrenRepository as L, LEHREN_KEY } from "../repository.js";
+import { LEHREN_BEREICH } from "../lehren.js";
+import {
+  erfahrungsQuellenLesen, erfahrungFuer, quelleAufloesen, kundeFuerBaustelle,
+} from "../lesen.js";
+
+const ICI = dirname(fileURLToPath(import.meta.url));
+const SRC = join(ICI, "..", "..", "..");
+
+const STAMMDATEN = { kundenStammdaten: [
+  { name: "Musterbahn", lnwTyp: "FWD" }, { name: "Beispielbahn", lnwTyp: "FWD" }] };
+
+/** Une semaine d'un Kasten : deux jours actifs, lundi et mardi. */
+const woche = (kw, monday, kunde, titel) => ({
+  tag: `KW${kw}-26`, monday,
+  blocks: [{
+    titles: [titel, titel, "", "", "", "", ""],
+    days: [{ uhrzeit: "22:00-06:00", kunde, anr: `A-${kw}` }, { uhrzeit: "22:00-06:00", kunde, anr: `A-${kw}` },
+      {}, {}, {}, {}, {}],
+    pers: [{ perDay: [{ gemeldet: "Theo Muster", maId: "ma-theo", funktion: "150 SA" },
+      { gemeldet: "Theo Muster", maId: "ma-theo", funktion: "150 SA" }, {}, {}, {}, {}, {}] }],
+  }],
+});
+const WEEKS = [
+  woche(30, "2026-07-20", "Musterbahn", "Musterstadt Nord"),
+  woche(31, "2026-07-27", "Musterbahn", "Musterstadt Süd"),
+  woche(32, "2026-08-03", "Musterbahn", "Musterstadt Nord"),
+  woche(33, "2026-08-10", "Musterbahn", "Musterstadt Süd"),
+  woche(34, "2026-08-17", "Musterbahn", "Musterstadt Nord"),
+  woche(35, "2026-08-24", "Musterbahn", "Musterstadt Süd"),
+  woche(36, "2026-08-31", "Beispielbahn", "Beispielstadt"),
+  woche(40, "2026-09-28", "Musterbahn", "Musterstadt Nord"),
+];
+const KONTEXT_LN = { kunde: "Musterbahn", kasten: "KW40-26|0", vor: "2026-09-28" };
+
+const sitzung = (name, drole) => setVerlaufAkteur({ name, drole });
+const log = async (aktion) => (await sGet("state:eventlog", [])).filter((e) => e.aktion === aktion);
+/** Le rejet par SA porte, avec le motif du catalogue. Le jour est le lundi
+ *  du Kasten (`KW|bloc|0`), comme l'écran du LN-Management le poserait. */
+const ablehnen = (kw, grundId) => lnManagementRepository.ablehnen({
+  key: `KW${kw}-26|0|0`, rec: null, grundId, note: "", akteur: "Nora Beispiel",
+  baustelle: "Musterstadt", wer: "Theo Muster", maId: "ma-theo", datum: null,
+});
+const lesenLn = async (kontext = KONTEXT_LN) => erfahrungFuer({
+  quellen: await erfahrungsQuellenLesen({ mitLn: true }), bereich: "ln", kontext,
+  weeks: WEEKS, stammdaten: STAMMDATEN,
+});
+
+beforeEach(async () => {
+  setDemo(true);
+  for (const k of Object.keys(MEM)) delete MEM[k];
+  _resetDemo();
+  // Les cinq retours du monde, par la VRAIE porte du LN-Management, sous le
+  // profil qui a le droit de rejeter (le LN-Manager) — le Teamleiter n'écrit
+  // pas le domaine « ln », et la porte le lui refuserait (mesuré).
+  sitzung("Nora Beispiel", "lnb");
+  await ablehnen(30, "unterschrift_fehlt");
+  await ablehnen(31, "unterschrift_fehlt");
+  await ablehnen(33, "unterschrift_fehlt");
+  await ablehnen(34, "unterschrift_fehlt");
+  await ablehnen(35, "falsches_datum");
+  await ablehnen(36, "unterschrift_fehlt");      // l'autre client
+  sitzung("Gerda Muster", "teamleiter");
+});
+afterEach(() => { setVerlaufAkteur(null); setSchreibRechteAktuell(null); setDemo(false); });
+
+/** Écrire LA leçon du §4, sources = les retours « signature » de la statistique. */
+async function lehreSignatur(extra = {}) {
+  const e = await lesenLn();
+  const quellen = e.statistik.quellen.filter((q) => q.motiv === "unterschrift_fehlt");
+  return L.lehreSchreiben({
+    text: "Für diese Schichten vor dem Start klären, wer wann unterschreibt. Der Nachtkontakt ist nicht immer der erwartete Unterzeichner.",
+    bereich: "ln", geltung: { kunde: "Musterbahn" }, aktion: "kontakt_unterschrift",
+    quelle: { verlaufIds: quellen.map((q) => q.verlaufId) }, ...extra,
+  });
+}
+
+// ============================================================
+describe("S6-K ⓿ la place du magasin, du domaine et des libellés est déclarée", () => {
+  it("`state:lehren` est dans STATE_KEYS, sa forme attendue est une liste", () => {
+    expect(STATE_KEYS).toContain(LEHREN_KEY);
+    expect(erwarteteForm(LEHREN_KEY)).toBe("liste");
+  });
+  it("le domaine `erfahrung` existe, et le Teamleiter y écrit (« Le Teamleiter écrit alors une leçon »)", () => {
+    expect(LEHREN_BEREICH).toBe("erfahrung");
+    expect(SCHREIB_BEREICHE.erfahrung.standard).toEqual(["master", "chefin", "teamleiter"]);
+  });
+  it("les trois gestes ont leur libellé et leurs cinq traductions ; le roumain porte ses diacritiques", () => {
+    for (const a of ["lehre_festgehalten", "lehre_geschlossen", "lehre_wiedergeoeffnet"]) {
+      const de = AKTION_LABEL[a];
+      expect(de, a).toBeTruthy();
+      for (const l of ["fr", "en", "tr", "pl", "ro"]) expect(auto[l][de], `${l} · ${de}`).toBeTruthy();
+    }
+    expect(auto.ro["Lehre wieder geöffnet"]).toMatch(/[ăâîșț]/);
+  });
+});
+
+// ============================================================
+describe("S6-K ① la statistique dit 4 sur 6, avec son périmètre, sur les retours de la vraie porte", () => {
+  it("six dossiers comparables, quatre « Unterschrift fehlt », la période et les Baustellen", async () => {
+    const e = await lesenLn();
+    const s = e.statistik;
+    expect(s.faelle).toBe(6);
+    expect(s.aussage).toEqual({ faelle: 6, motiv: "unterschrift_fehlt", motivLabel: "Unterschrift fehlt", motivFaelle: 4 });
+    expect(s.zeitraum).toEqual({ von: "2026-07-20", bis: "2026-08-25" });
+    expect(s.baustellen.sort()).toEqual(["Musterstadt Nord", "Musterstadt Süd"]);
+  });
+  it("les sources sont les lignes ÉCRITES par le rejet — et pas celle de l'autre client", async () => {
+    const ecrites = await log("ln_abgelehnt");
+    expect(ecrites).toHaveLength(6);
+    const e = await lesenLn();
+    const ids = e.statistik.quellen.map((q) => q.verlaufId).sort();
+    const attendus = ecrites.filter((x) => !String(x.ref).startsWith("KW36")).map((x) => x.id).sort();
+    expect(ids).toEqual(attendus);
+  });
+  it("le dossier qu'on prépare (KW40) n'est pas dans son propre passé", async () => {
+    const e = await lesenLn();
+    expect(e.statistik.faelleIds.some((id) => id.includes("2026-09-28"))).toBe(false);
+  });
+  it("aucune personne ne ressort de la statistique, alors que le Verlauf en porte deux", async () => {
+    const ecrites = await log("ln_abgelehnt");
+    expect(JSON.stringify(ecrites)).toContain("Theo Muster");
+    const json = JSON.stringify((await lesenLn()).statistik);
+    expect(json).not.toContain("Theo Muster");
+    expect(json).not.toContain("Nora Beispiel");
+  });
+  it("sous trois cas (Beispielbahn, un dossier), le compte et aucune conclusion", async () => {
+    const e = await lesenLn({ kunde: "Beispielbahn", vor: "2026-09-28" });
+    expect(e.statistik.faelle).toBe(1);
+    expect(e.statistik.aussage).toBeNull();
+    expect(e.statistik.grund).toBe("zu_wenig_faelle");
+  });
+});
+
+// ============================================================
+describe("S6-K ② la leçon écrite réapparaît à la préparation du dossier suivant, avec son action", () => {
+  it("le Teamleiter l'écrit : elle entre au magasin, le Verlauf porte son auteur", async () => {
+    const r = await lehreSignatur();
+    expect(r.neu).toBe(true);
+    expect(r.lehre.autor).toBe("Gerda Muster");
+    expect(r.lehre.quelle.verlaufIds).toHaveLength(4);
+    const v = await log("lehre_festgehalten");
+    expect(v).toHaveLength(1);
+    expect(v[0].akteur).toBe("Gerda Muster");
+  });
+  it("KW40, même client : elle est dans `treffen`, avec « Kontakt für die Unterschrift bestätigen »", async () => {
+    await lehreSignatur();
+    const e = await lesenLn();
+    expect(e.lehren.treffen).toHaveLength(1);
+    expect(e.lehren.treffen[0].lehre.aktion).toBe("kontakt_unterschrift");
+  });
+  it("elle OUVRE son expérience source : les quatre rejets, retrouvés au Verlauf, avec leur motif", async () => {
+    await lehreSignatur();
+    const e = await lesenLn();
+    const q = quelleAufloesen(e.lehren.treffen[0].lehre, e.verlauf);
+    expect(q).toHaveLength(4);
+    expect(q.every((x) => x.fehlt === false && x.aktion === "ln_abgelehnt")).toBe(true);
+  });
+  it("un autre client ne la voit pas", async () => {
+    await lehreSignatur();
+    const e = await lesenLn({ kunde: "Beispielbahn", vor: "2026-09-28" });
+    expect(e.lehren.treffen).toHaveLength(0);
+    expect(e.lehren.unklar).toHaveLength(0);
+  });
+  it("le double clic n'écrit rien de plus : même leçon, `unveraendert`, une seule ligne au Verlauf", async () => {
+    await lehreSignatur();
+    const r2 = await lehreSignatur();
+    expect(r2.neu).toBe(false);
+    expect(r2.unveraendert).toBe(true);
+    expect(await sGet(LEHREN_KEY, null)).toHaveLength(1);
+    expect(await log("lehre_festgehalten")).toHaveLength(1);
+  });
+});
+
+// ============================================================
+describe("S6-K ③ close, elle disparaît ; rouverte avec motif, elle revient", () => {
+  it("clore SANS motif est refusé, et rien ne bouge", async () => {
+    const { lehre } = await lehreSignatur();
+    const r = await L.lehreSchliessen({ id: lehre.id, grund: "  " });
+    expect(r.refus.code).toBe("ohne_grund");
+    expect((await lesenLn()).lehren.treffen).toHaveLength(1);
+  });
+  it("close avec motif : absente de la préparation, rangée à part, tracée, et le profil de l'auteur est prévenu par une PHRASE", async () => {
+    const { lehre } = await lehreSignatur();
+    const r = await L.lehreSchliessen({ id: lehre.id, grund: "Unterzeichner ist jetzt im Auftrag benannt" });
+    expect(r.art).toBe("geschlossen");
+    const e = await lesenLn();
+    expect(e.lehren.treffen).toHaveLength(0);
+    expect(e.lehren.unklar).toHaveLength(0);
+    expect(e.lehren.geschlossen).toHaveLength(1);
+    expect(e.lehren.geschlossen[0].lehre.schluss.grund).toBe("Unterzeichner ist jetzt im Auftrag benannt");
+    const v = await log("lehre_geschlossen");
+    expect(v).toHaveLength(1);
+    expect(v[0].grund).toBe("Unterzeichner ist jetzt im Auftrag benannt");
+    const glocken = (await notificationsRepository.list({ art: "dispo", drole: "teamleiter" }))
+      .filter((n) => n.typ === "lehre_geschlossen");
+    expect(glocken).toHaveLength(1);
+    expect(glocken[0].titel).toBe("Eine Lehre wurde geschlossen");
+    expect(glocken[0].titel).not.toMatch(/^[a-z_.]+$/);
+  });
+  it("clore une seconde fois est refusé avec son motif", async () => {
+    const { lehre } = await lehreSignatur();
+    await L.lehreSchliessen({ id: lehre.id, grund: "erledigt" });
+    expect((await L.lehreSchliessen({ id: lehre.id, grund: "nochmal" })).refus.code).toBe("schon_geschlossen");
+  });
+  it("rouverte avec motif, elle réapparaît ; sans motif, non", async () => {
+    const { lehre } = await lehreSignatur();
+    await L.lehreSchliessen({ id: lehre.id, grund: "erledigt" });
+    expect((await L.lehreWiederoeffnen({ id: lehre.id, grund: "" })).refus.code).toBe("ohne_grund");
+    const r = await L.lehreWiederoeffnen({ id: lehre.id, grund: "Rückgabe wegen Unterschrift erneut in KW39" });
+    expect(r.art).toBe("wiedergeoeffnet");
+    expect((await lesenLn()).lehren.treffen).toHaveLength(1);
+    expect(await log("lehre_wiedergeoeffnet")).toHaveLength(1);
+  });
+  it("une leçon ne se supprime pas : la porte n'a aucun geste qui efface", () => {
+    const gestes = Object.keys(L).filter((k) => typeof L[k] === "function");
+    expect(gestes.sort()).toEqual(["holen", "lehreSchliessen", "lehreSchreiben", "lehreWiederoeffnen", "liste"]);
+  });
+});
+
+// ============================================================
+describe("S6-K ④ la matrice des droits juge à la porte", () => {
+  it("le LN-Manager (profil `lnb`) n'écrit pas de leçon tant que Wilfrid n'en a pas décidé — et le refus le dit", async () => {
+    sitzung("Nora Beispiel", "lnb");
+    await expect(lehreSignatur()).rejects.toThrow(/Keine Berechtigung/);
+    expect(await sGet(LEHREN_KEY, null)).toBeNull();
+  });
+  it("un droit retiré en direct par la Geschäftsführung est retiré à la porte", async () => {
+    setSchreibRechteAktuell({ erfahrung: ["master", "chefin"] });
+    await expect(lehreSignatur()).rejects.toThrow(/Keine Berechtigung/);
+  });
+  it("une portée qui viserait une personne est refusée AVANT tout magasin", async () => {
+    const r = await L.lehreSchreiben({ text: "x", bereich: "ln", geltung: { kunde: "Musterbahn", person: "Theo Muster" },
+      quelle: { verlaufIds: ["v"] } });
+    expect(r.refus.code).toBe("geltung_person");
+    expect(await sGet(LEHREN_KEY, null)).toBeNull();
+  });
+});
+
+// ============================================================
+describe("S6-K ⑤ l'Unterkunft et le matériel relisent aussi leurs leçons", () => {
+  it("Unterkunft : l'expérience citable vient du Verlauf du chantier, la leçon revient pour CE logement", async () => {
+    await logEreignis({ domaene: "unterkunft", aktion: "unterkunft_rueckblick_gesetzt", akteur: "Gerda Muster",
+      ref: "uk-1", nachher: "nicht_wieder", grund: "Anreise nach 22 Uhr nicht möglich",
+      details: { baustelle: "Musterstadt Nord", angebot: "Pension Muster" } });
+    const q0 = await erfahrungsQuellenLesen();
+    const kontext = { baustelle: "Musterstadt Nord", unterkunft: "Pension Muster" };
+    const vor = erfahrungFuer({ quellen: q0, bereich: "unterkunft", kontext });
+    expect(vor.quellenKandidaten).toHaveLength(1);
+    expect(vor.quellenKandidaten[0].text).toBe("Anreise nach 22 Uhr nicht möglich");
+    await L.lehreSchreiben({ text: "Beim letzten Aufenthalt war die Anreise nach 22 Uhr nicht möglich. Anreisebedingungen vor der Wahl prüfen.",
+      bereich: "unterkunft", geltung: { unterkunft: "Pension Muster" }, aktion: "ankunft_pruefen",
+      quelle: { verlaufIds: [vor.quellenKandidaten[0].verlaufId] } });
+    const nach = erfahrungFuer({ quellen: await erfahrungsQuellenLesen(), bereich: "unterkunft", kontext });
+    expect(nach.lehren.treffen).toHaveLength(1);
+    expect(nach.lehren.treffen[0].lehre.aktion).toBe("ankunft_pruefen");
+    const anderes = erfahrungFuer({ quellen: await erfahrungsQuellenLesen(), bereich: "unterkunft",
+      kontext: { baustelle: "Musterstadt Nord", unterkunft: "Hotel Beispiel" } });
+    expect(anderes.lehren.treffen).toHaveLength(0);
+  });
+  it("matériel : le client se lit dans le plan, la leçon « deuxième GSM-R » revient pour ce client et ce matériel", async () => {
+    expect(kundeFuerBaustelle(WEEKS, "Musterstadt Nord")).toBe("Musterbahn");
+    await L.lehreSchreiben({ text: "Der letzte vergleichbare Einsatz brauchte ein zweites GSM-R. Bedarf im neuen Auftrag prüfen.",
+      bereich: "material", geltung: { kunde: "Musterbahn", material: "GSM-R" }, aktion: "materialbedarf_pruefen",
+      quelle: { verlaufIds: ["v-material-1"] } });
+    const q = await erfahrungsQuellenLesen();
+    const ja = erfahrungFuer({ quellen: q, bereich: "material",
+      kontext: { baustelle: "Musterstadt Nord", material: "GSM-R", kunde: kundeFuerBaustelle(WEEKS, "Musterstadt Nord") } });
+    expect(ja.lehren.treffen).toHaveLength(1);
+    // client inconnu (Baustelle absente du plan) : la leçon n'est ni valable ni cachée
+    const unklar = erfahrungFuer({ quellen: q, bereich: "material",
+      kontext: { baustelle: "Irgendwo", material: "GSM-R", kunde: kundeFuerBaustelle(WEEKS, "Irgendwo") } });
+    expect(unklar.lehren.treffen).toHaveLength(0);
+    expect(unklar.lehren.unklar[0].fehlt).toEqual(["kunde"]);
+  });
+  it("une source qui n'est plus au Verlauf est DITE manquante, pas montrée comme lue", async () => {
+    const { lehre } = await L.lehreSchreiben({ text: "Zweites GSM-R prüfen.", bereich: "material",
+      geltung: { material: "GSM-R" }, quelle: { verlaufIds: ["v-weg"] } });
+    const e = erfahrungFuer({ quellen: await erfahrungsQuellenLesen(), bereich: "material", kontext: { material: "GSM-R" } });
+    expect(quelleAufloesen(lehre, e.verlauf)).toEqual([{ verlaufId: "v-weg", fehlt: true }]);
+    expect(quelleAufloesen(lehre, null)).toEqual([{ verlaufId: "v-weg", fehlt: null }]);
+  });
+});
+
+// ============================================================
+//  ⑥ LA LEÇON PROPOSE, LA PORTE DÉCIDE — prouvé dans la SOURCE.
+//
+//  « Le droit, les qualifications exigées et les conditions financières
+//  restent issus des règles écrites » (§4). La preuve la plus forte qu'aucune
+//  statistique ni leçon ne les change : AUCUNE porte de planification, de paie,
+//  de qualification ou de droits n'importe l'Erfahrungsgedächtnis, et
+//  l'Erfahrungsgedächtnis n'importe aucune porte qui écrive ailleurs que dans
+//  son propre magasin. Le banc lit les fichiers ; il rougit le jour où l'un des
+//  deux sens est franchi.
+// ============================================================
+function jsDateien(d, aus = []) {
+  for (const e of readdirSync(d)) {
+    if (e === "node_modules" || e === "__tests__" || e.startsWith(".")) continue;
+    const p = join(d, e);
+    if (statSync(p).isDirectory()) jsDateien(p, aus);
+    else if (/\.(js|jsx)$/.test(e)) aus.push(p);
+  }
+  return aus;
+}
+const rel = (p) => p.slice(SRC.length + 1).split("\\").join("/");
+
+describe("S6-K ⑥ la leçon propose, la porte décide — prouvé dans la source", () => {
+  const dateien = jsDateien(SRC);
+  const importeurs = dateien.filter((p) => /from\s+["'][^"']*(lib\/erfahrung|erfahrung\/(lehren|statistik|lesen|repository))(\.js)?["']/.test(readFileSync(p, "utf8"))
+    || /from\s+["'][^"']*modules\/erfahrung\//.test(readFileSync(p, "utf8")))
+    .map(rel).filter((r) => !r.startsWith("lib/erfahrung/") && !r.startsWith("modules/erfahrung/"));
+  it("témoin positif : la recherche TROUVE les importeurs de l'Erfahrungsgedächtnis", () => {
+    expect(importeurs.length).toBeGreaterThan(0);
+  });
+  it("seuls les trois écrans de préparation importent l'Erfahrungsgedächtnis — aucune porte de plan, de paie ou de droits", () => {
+    const erlaubt = new Set([
+      "modules/ln/components/LnwTab.jsx",
+      "modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+      "modules/material/components/MaterialVorschlaege.jsx",
+    ]);
+    expect(importeurs.filter((r) => !erlaubt.has(r))).toEqual([]);
+  });
+  it("l'Erfahrungsgedächtnis n'importe aucune porte qui écrive le plan, la paie, les qualifications ou les droits", () => {
+    const VERBOTEN = /planungRepository|lohnRepository|lohnabschluss|zeitbefundRepository|setSchreibRechte|rechteDienst|qualifikation|darfEingeplantWerden|planungsAssistent|abschlussRepository|verwaltungRepository/;
+    const eigene = dateien.filter((p) => /[\\/](lib|modules)[\\/]erfahrung[\\/]/.test(p));
+    expect(eigene.length).toBeGreaterThanOrEqual(5);
+    for (const p of eigene) {
+      const imports = readFileSync(p, "utf8").split("\n").filter((z) => /^\s*import\b|import\(/.test(z)).join("\n");
+      expect(imports, rel(p)).not.toMatch(VERBOTEN);
+    }
+  });
+});

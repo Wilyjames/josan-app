@@ -588,9 +588,20 @@ describe("CHAÎNE · entre la correction et la vérification, quelqu un est pré
     expect(r1.schwere).toBe("rot");
     expect(r2.schwere).toBe("orange");
     expect(r1.text).not.toBe(r2.text);
-    // Le propriétaire vient de la matrice du domaine, pas d une seconde liste.
-    expect(r1.besitzer).toBe("teamleiter");
-    expect(r2.besitzer).toBe("teamleiter");
+    // 01.10.2026 · QM3, Wortlaut 287 — LE PROPRIETAIRE EST LE
+    //  QUALITAETSMANAGEMENT. La clause le demande en toutes lettres (« Les
+    //  regles neuves portent besitzer: "qm" … Sa file s ouvre par defaut sur
+    //  Meine ») et le concept le dit par un autre chemin : l Aufgabe 5 est
+    //  « Massnahmenverfolgung und Wirksamkeitspruefung ». Verifier qu une
+    //  correction a AGI est son travail, pas celui de qui l a declaree.
+    //  CE QUE LE TEAMLEITER NE PERD PAS, et ce banc le tient : les deux faits
+    //  restent dans ses vues, donc dans sa file et son Kompass, et la cloche
+    //  continue de lui parvenir. Seul « Meine » change de main.
+    expect(r1.besitzer).toBe("qm");
+    expect(r2.besitzer).toBe("qm");
+    expect(DISPO_ALLOW.teamleiter, "le Teamleiter voit toujours ces faits")
+      .toContain(r1.ziel);
+    expect(NK_MELDEN_AN, "et la cloche continue de lui parvenir").toContain("teamleiter");
   });
 
   // 01.10.2026 · QM2 — LA FILE MÈNE LÀ OÙ LE DOSSIER SE TRAITE.

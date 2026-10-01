@@ -42,15 +42,29 @@ export const QUELLE_LABEL = Object.freeze({
   stamm: "Mitarbeiterliste",
   verfuegbarkeit: "Gemeldete Verfügbarkeit",
   nachweise: "Nachweise",
+  register: "Register der Abweichungen",
 });
 
 /** LES GABARITS. Allemand, une phrase par fait ; les marques entre accolades
  *  sont posées après la traduction. Un banc vérifie que chaque gabarit existe
  *  dans les cinq autres langues avec les MÊMES marques. */
+/** Le mot de chaque etat du registre, en allemand : la pastille d'une carte
+ *  le porte, et `t()` le dit dans les cinq autres langues. Le statut lui-meme
+ *  est DERIVE par le module ; cette table ne fait que le nommer. */
+export const STAND_WORT = Object.freeze({
+  erfasst: "Erfasst",
+  bewertet: "Bewertet",
+  massnahmen: "Maßnahmen festgelegt",
+  korrektur_gemeldet: "Korrektur gemeldet",
+  wirksamkeit_geprueft: "Wirksamkeit bestätigt",
+  wirksamkeit_fehlgeschlagen: "Maßnahme nicht wirksam",
+  geschlossen: "Geschlossen",
+});
+
 export const SATZ = Object.freeze({
   // — général
   nicht_erkannt: "Diese Frage kenne ich nicht.",
-  bekannt: "Bekannt sind vier Fragen: wer an einem Tag arbeitet, frei ist oder fehlt; wer eine Schicht übernehmen kann; die Leistungsnachweise einer KW vorbereiten; was für deine Schicht fehlt.",
+  bekannt: "Bekannt sind fünf Fragen: wer an einem Tag arbeitet, frei ist oder fehlt; wer eine Schicht übernehmen kann; die Leistungsnachweise einer KW vorbereiten; was für deine Schicht fehlt; welche Abweichungen offen sind.",
   kein_recht: "Diese Frage ist für dein Profil nicht freigegeben.",
   leer: "Bitte eine Frage eingeben.",
   // — ① wer kann
@@ -141,6 +155,22 @@ export const SATZ = Object.freeze({
   sf_kopf_stumm: "Die offenen Punkte vor der Schicht wurden nicht gelesen.",
   sf_nichts: "Für diese Schicht ist nach den gelesenen Daten nichts offen.",
   sf_grenze: "Diese Antwort zeigt nur deine Schicht und das, was dein Zugang sehen darf.",
+
+  // — la qualite (QM5, concept v4 lot G). La tete repond seule ; les blocs
+  //   suivent l'etat DERIVE du dossier, et chaque dossier est une carte.
+  aw_ungelesen: "Das Register der Abweichungen ist nicht gelesen.",
+  aw_kopf_keine: "Keine Abweichung ist offen.",
+  aw_kopf_eins: "Eine Abweichung ist offen.",
+  aw_kopf: "{zahl} Abweichungen sind offen.",
+  aw_kopf_ort_keine: "Bei {ort} ist keine Abweichung offen.",
+  aw_kopf_ort_eins: "Bei {ort} ist eine Abweichung offen.",
+  aw_kopf_ort: "Bei {ort} sind {zahl} Abweichungen offen.",
+  aw_fall: "{titel}",
+  aw_ueberfaellig: "{titel}: Frist {frist}, verantwortlich {verantwortlich}.",
+  aw_ueberfaellig_ohne_wer: "{titel}: Frist {frist}.",
+  aw_wirksamkeit: "{titel}: die Wirksamkeit ist noch nicht geprüft.",
+  aw_grenze: "Gezeigt wird nur, was dein Zugang im Register sehen darf.",
+  aw_geste_oeffnen: "Abweichungen öffnen",
 });
 
 /** Les marques d'un gabarit, dans l'ordre — pour le banc des six langues. */
@@ -309,6 +339,36 @@ export function formulieren(ergebnis, sprache = "de") {
     // elles ne conditionnent rien, la réponse est déjà là.
     return { sprache: lang, art: "antwort", saetze, gesten: a.gemessen ? gestenText(a.gesten) : [],
       vorschlaege: a.gemessen && Array.isArray(e.vorschlaege) ? e.vorschlaege : [] };
+  }
+
+  if (a.frage === FRAGE.ABWEICHUNGEN) {
+    // TROIS ETATS. Sans registre lu, une RESERVE et rien d'autre : une liste
+    // vide dirait « rien a faire », et ce chiffre-la se lit dehors.
+    if (!a.gemessen) {
+      satz("aw_ungelesen", null, "register", true);
+      return { sprache: lang, art: "antwort", saetze, gesten: [] };
+    }
+    const n = a.offen.length;
+    const tete = a.ort
+      ? (!n ? "aw_kopf_ort_keine" : n === 1 ? "aw_kopf_ort_eins" : "aw_kopf_ort")
+      : (!n ? "aw_kopf_keine" : n === 1 ? "aw_kopf_eins" : "aw_kopf");
+    satz(tete, { zahl: n, ort: a.ort || "" }, "register", false, { kopf: true });
+    // UN BLOC PAR ETAT, dans l'ordre que le registre rend ; une CARTE par
+    // dossier : le titre en gras, l'etat en pastille, le chantier dessous.
+    for (const b of a.nachStand)
+      for (const f of b.fakten)
+        satz("aw_fall", { titel: f.titel }, "register", false,
+          { block: b.stand, karte: { name: f.titel, pastille: t(STAND_WORT[f.stand] || f.stand), zeile: f.ort } });
+    for (const m of a.ueberfaellig)
+      satz(m.verantwortlich ? "aw_ueberfaellig" : "aw_ueberfaellig_ohne_wer",
+        { titel: m.titel, frist: m.frist, verantwortlich: m.verantwortlich }, "register", false,
+        { block: "massnahme_ueberfaellig",
+          karte: { name: m.titel, pastille: m.frist, zeile: [m.ort, m.verantwortlich].filter(Boolean).join(" · ") } });
+    for (const m of a.wirksamkeitOffen)
+      satz("aw_wirksamkeit", { titel: m.titel }, "register", false,
+        { block: "wirksamkeit_offen", karte: { name: m.titel, pastille: "", zeile: m.ort } });
+    satz("aw_grenze", null, "rechte", true);
+    return { sprache: lang, art: "antwort", saetze, gesten: gestenText(a.gesten) };
   }
 
   if (a.frage === FRAGE.WER_KANN) {

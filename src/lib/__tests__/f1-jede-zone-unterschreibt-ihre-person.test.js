@@ -337,7 +337,20 @@ describe("CHAÎNE · Wortlaut 260 — trois personnes, trois zones, par la vraie
     const doc = await pdfjs.getDocument({ data: new Uint8Array(bytes), useWorkerFetch: false, isEvalSupported: false, disableFontFace: true }).promise;
     let text = "";
     for (let i = 1; i <= doc.numPages; i++) text += (await (await doc.getPage(i)).getTextContent()).items.map((x) => x.str).join(" ") + "\n";
-    expect(text).toContain("Berta Muster · 30.09.2026, 10:15");
+    // 02.10.2026 · Wortlaut 336 — la pièce sort sur l'ORIGINAL de la Checkliste.
+    // La zone « SICHERUNGSAUFSICHT (SA) » y a trois lignes : le nom s'écrit sur
+    // « Name », l'heure du geste sur « Datum / Ort », le trait sur
+    // « Unterschrift ». Les deux textes sont donc deux écritures, à leur place.
+    const { dokumentPdfAusgabe } = await import("../dokument/pdf.js");
+    const a = await dokumentPdfAusgabe(gabarit, r.dokument);
+    const geschrieben = Object.fromEntries(a.protokoll.geschrieben.map((g) => [g.ort, g.text]));
+    expect(geschrieben["unterschrift.sa.name"]).toBe("Berta Muster");
+    expect(geschrieben["unterschrift.sa.datum"]).toBe("30.09.2026, 10:15");
+    expect(geschrieben["unterschrift.sa.bild"], "le trait de la personne est posé").toBe("(Unterschrift)");
+    expect(Object.keys(geschrieben).filter((k) => /^unterschrift\.(einsatzleitung|lagerist)\./.test(k)),
+      "les deux autres zones restent vides").toEqual([]);
+    expect(text).toContain("Berta Muster");
+    expect(text).toContain("30.09.2026, 10:15");
     expect(/Egon Muster|Lina Muster/.test(text), "personne n'a signé les deux autres zones : rien n'y est écrit").toBe(false);
   });
 });

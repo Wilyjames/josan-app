@@ -1,6 +1,14 @@
 // ============================================================
 //  QM2 · 01.10.2026 — LES TROIS DOMAINES DU REGISTRE DES ÉCARTS, NOMMÉS.
 //
+//  LA LOI QUI FAIT EXISTER CE MODULE. Wortlaut 286 tranche le profil du
+//  Qualitätsmanager et donne au concept force de loi pour tout le reste ;
+//  Wortlaut 287 en fixe la limite exacte, « il propose, il n'ordonne pas ».
+//  C'est de là que viennent les trois domaines ci-dessous et pas d'ailleurs :
+//  le registre écrit, il ne commande personne. Sans cette ligne, le module
+//  figurait au document de couverture dans « le code sans loi » — du code
+//  qu'aucune parole de Wilfrid ne rattache à une demande.
+//
 //  POURQUOI ILS VIVENT ICI ET PAS DANS L'ÉCRAN. Deux raisons qui vont dans le
 //  même sens : ce sont des noms de DROIT et non un morceau d'affichage, et un
 //  fichier de composant n'exporte que des composants — la règle de la maison,

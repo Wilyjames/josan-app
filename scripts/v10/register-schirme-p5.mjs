@@ -42,6 +42,9 @@ import { UNTERKUNFT_ENTSCHEIDUNG_ANKER, UNTERKUNFT_UEBERSICHT_ANKER,
   UNTERKUNFT_HAEUSER_ANKER } from "../../src/modules/unterkunft/anker.js";
 // 01.10.2026 · K2 : les ancres du panneau du Nachweis-Paket, de LEUR source.
 import { DC_PAKET_ANKER, DC_PAKET_BAUTEIL } from "../../src/modules/datencenter/anker.js";
+// 01.10.2026 · S6 (Wortlaut 268 et 274) — les ancres de la carte « Erfahrung »
+// viennent de LEUR source, comme celles de la « Deckung ».
+import { ERFAHRUNG_ANKER, ERFAHRUNG_WIRT_ANKER } from "../../src/modules/erfahrung/anker.js";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const RACINE = join(ICI, "..", "..");
@@ -1150,6 +1153,23 @@ const maDokumentGemountet = appQuelle.includes("<MaDokument")
 const nkRegisterGemountet = appQuelle.includes("<NkRegister")
   && appQuelle.includes('view==="abweichungen"');
 
+// QM4 (01.10.2026) — LA PORTE DU MITARBEITER POUR SIGNALER UN ECART. Meme
+// regle : le composant, sa feuille, ses seize mots et son banc a dix cas
+// existent ; sa ligne d hote dans l onglet Heute appartient a l integrateur.
+// Tant qu elle manque, le registre ne l affirme pas.
+const maAbweichungGemountet = appQuelle.includes("<MaAbweichungMelden")
+  && appQuelle.includes('data-anker="heute.abweichung.tor"');
+
+// QM3 (01.10.2026) — L UBERSICHT DU QUALITAETSMANAGEMENT, l ecran que Wilfrid
+// a demande le meme jour : « un module qui guide le Qualitatsmanager a avoir
+// un Ubersicht general de tt ce qu il a a faire ». Meme regle que les deux
+// autres : il n entre que si la coque le monte.
+const qmUebersichtGemountet = appQuelle.includes("<QmUebersicht")
+  && appQuelle.includes('view==="qmcockpit"')
+  // L ANCRE DE LA PORTE EST A L HOTE : une recette clique la porte avant que
+  // l ecran existe. Tant que la coque ne la porte pas, l ecran n entre pas.
+  && appQuelle.includes('data-anker="qmcockpit.tor"');
+
 // ------------------------------------------------------------
 //  K2 · 01.10.2026 : LE NACHWEIS-PAKET DEPUIS LE DATENCENTER.
 //
@@ -1206,6 +1226,23 @@ if (dcPaketGemountet) schirme.push({
 //  (la file de décision, l'Audit-Probe, la chronique de l'Abteilung) ; c'était
 //  l'écrivain qui manquait.
 // ------------------------------------------------------------
+const QM3_QMU = [
+  "qm.schirm", "qm.kopf", "qm.summe", "qm.summe.offen", "qm.summe.stumm",
+  "qm.ungelesen", "qm.raeume", "qm.raum", "qm.raum.offen", "qm.raum.stumm",
+  "qm.raum.aufgaben", "qm.raum.leer", "qm.raum.ungelesen", "qm.raum.ohne-quelle",
+  "qm.raum.stumm-liste", "qm.stumm.punkt", "qm.fakt", "qm.fakt.anzahl",
+  "qm.fakt.oeffnen", "qm.ausserhalb", "qm.ungeordnet", "qm.ungeordnet.punkt",
+];
+
+const QM4_MAM = [
+  "ma.abweichung", "ma.abweichung.zahl", "ma.abweichung.oeffnen",
+  "ma.abweichung.panel", "ma.abweichung.was", "ma.abweichung.wo",
+  "ma.abweichung.wo-quelle", "ma.abweichung.wann", "ma.abweichung.text",
+  "ma.abweichung.foto", "ma.abweichung.abbrechen", "ma.abweichung.senden",
+  "ma.abweichung.meine", "ma.abweichung.ungelesen", "ma.abweichung.keine",
+  "ma.abweichung.fall", "ma.abweichung.stand",
+];
+
 const QM2_NK = [
   "nk.schirm", "nk.kopf", "nk.filter", "nk.refus", "nk.ungelesen", "nk.leer",
   "nk.liste", "nk.dossier", "nk.status", "nk.herkunft", "nk.fehlt",
@@ -1572,6 +1609,93 @@ if (machbarkeitGemountet) {
   });
 }
 
+// ============================================================
+//  01.10.2026 · S6 (Wortlaut 268 et 274) — LA CARTE « ERFAHRUNG ».
+//
+//  CE N'EST PAS UN ÉCRAN NEUF : une carte posée dans TROIS écrans de
+//  préparation qui existent (concept concret v1, §4 : « cette leçon réapparaît
+//  dans la préparation »). Elle a donc TROIS portes, une par hôte, et leur
+//  ancre commune `erfahrung.wirt` est DÉCLARÉE partagée plus bas — une ancre de
+//  porte répétée sans être déclarée resterait un défaut.
+//
+//  ELLE N'ENTRE QUE SI LES TROIS HÔTES LA MONTENT VRAIMENT : chacun doit porter
+//  `<ErfahrungAbschnitt` ET l'ancre de porte. Un hôte qui la perd fait sortir
+//  la carte du registre au passage suivant, avec la phrase qui dit lequel.
+// ============================================================
+const ERF_WIRTE = [
+  { datei: "src/modules/ln/components/LnwTab.jsx", sicht: "ln",
+    weg: "PLANUNG > Leistungsnachweise > onglet « LNW-Vorbereitung » > une Baustelle avec AKTE > sous la préparation" },
+  { datei: "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx", sicht: "unterkunft",
+    weg: "UNTERKUNFT > « Unterkunft-Bedarf prüfen » > un dossier encore sans décision > sous les logements connus" },
+  { datei: "src/modules/material/components/MaterialVorschlaege.jsx", sicht: "matverfolgung",
+    weg: "MATERIAL > Material-Verfolgung > « Vorschläge des Radars » > une proposition de sortie (ausgeben_geplant)" },
+];
+const erfFehlend = ERF_WIRTE.filter((w) => {
+  let q = "";
+  try { q = readFileSync(join(RACINE, w.datei), "utf8"); } catch { return true; }
+  return !(q.includes("<ErfahrungAbschnitt") && q.includes(`data-anker="${ERFAHRUNG_WIRT_ANKER}"`));
+});
+const erfahrungGemountet = erfFehlend.length === 0;
+if (erfahrungGemountet) {
+  schirme.push({
+    id: "erfahrung-karte",
+    titel: "Erfahrung — la leçon et la statistique avec son périmètre, à la préparation",
+    geboren: "2026-10-01",
+    klausel: "268, 274 (concept concret v1, §4 ; « entreprise vivante » v1, §11), 232 (ancres et recette)",
+    phase: "S · S6 (l'Erfahrungsgedächtnis)",
+    datei: "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+    profile: ["lnb", "unterkunft", "material", "einsatzleiter", "verwaltung", "teamleiter", "chefin", "master"],
+    tueren: ERF_WIRTE.map((w) => ({ weg: w.weg, sicht: w.sicht, wirt: w.datei, anker: [ERFAHRUNG_WIRT_ANKER] })),
+    anker: [...ERFAHRUNG_ANKER],
+    ankerGabarit: [],
+    rezepte: [
+      {
+        id: "erf-r1",
+        titel: "Six dossiers passés du même client, quatre retours « Unterschrift fehlt » : la statistique le dit avec son périmètre",
+        gesten: [
+          "Profil LN-Manager, PLANUNG > Leistungsnachweise > LNW-Vorbereitung, choisir une Baustelle avec AKTE d'un client dont six dossiers passés portent quatre rejets « Unterschrift fehlt », puis lire erfahrung.statistik.",
+        ],
+        lesen: [
+          "erfahrung.statistik-aussage porte « Vergleichbare Dossiers » avec la pastille 6 et « davon mit Rückgabe wegen „Unterschrift fehlt“ » avec la pastille 4 ; erfahrung.statistik-umfang dit la période et les Baustellen ; erfahrung.statistik-definition nomme les trois critères et dit « dieselbe Leistungsart — nicht angewandt » ; erfahrung.statistik-grenzen nomme les limites. Aucun nom de personne dans la carte.",
+        ],
+      },
+      {
+        id: "erf-r2",
+        titel: "Sous trois cas, la carte compte et ne conclut pas",
+        gesten: ["Choisir une Baustelle d'un client qui n'a que deux dossiers passés, et lire erfahrung.statistik."],
+        lesen: ["erfahrung.statistik-keine-aussage dit « Weniger als drei vergleichbare Dossiers — keine Aussage. » avec la pastille 2, et aucune phrase « davon mit Rückgabe wegen » n'est peinte."],
+      },
+      {
+        id: "erf-r3",
+        titel: "Le Teamleiter tient la leçon ; elle revient au dossier suivant avec son action, et ouvre sa source",
+        gesten: [
+          "Profil Teamleiter : ouvrir erfahrung.festhalten, taper la leçon dans erfahrung.festhalten-text, garder « Kunde » coché dans erfahrung.festhalten-geltung, choisir « Kontakt für die Unterschrift bestätigen » dans erfahrung.festhalten-aktion, garder les retours cochés dans erfahrung.festhalten-quelle, presser erfahrung.festhalten-speichern ; puis choisir le Kasten suivant du même client.",
+          "Sur la leçon, presser erfahrung.lehre-aktion, puis erfahrung.lehre-quelle.",
+        ],
+        lesen: [
+          "La leçon paraît dans erfahrung.lehren avec son texte, son auteur et sa date ; erfahrung.lehre-aktion ouvre erfahrung.kontakte (contacts du Zusatz et Ansprechpartner, numéros cliquables, ou « Kein Kontakt im Zusatz der Schicht hinterlegt. ») ; erfahrung.lehre-quelle ouvre erfahrung.lehre-quelle-liste avec les rejets, leur date et leur motif. Le Verlauf porte « Lehre festgehalten ».",
+        ],
+      },
+      {
+        id: "erf-r4",
+        titel: "Close avec motif, la leçon ne réapparaît plus ; rouverte avec motif, elle revient",
+        gesten: ["Presser erfahrung.lehre-schliessen, laisser le motif vide puis le remplir ; ensuite, dans erfahrung.geschlossen, presser erfahrung.lehre-wiederoeffnen avec un motif."],
+        lesen: ["Sans motif, rien n'est clos ; avec motif, la leçon quitte erfahrung.lehren et paraît dans erfahrung.geschlossen avec le motif et la date, et la cloche du profil de l'auteur porte « Eine Lehre wurde geschlossen » ; rouverte, elle revient dans erfahrung.lehren et le Verlauf porte « Lehre wieder geöffnet »."],
+      },
+      {
+        id: "erf-r5",
+        titel: "Une portée qu'on ne peut pas vérifier ici n'est ni valable ni cachée ; sans droit, aucun geste",
+        gesten: [
+          "Ouvrir une proposition de sortie de matériel pour une Baustelle absente du plan alors qu'une leçon vaut pour « Kunde » et « Material » ; puis rouvrir la carte sous un profil sans le domaine « erfahrung » (Materialwirtschaft).",
+        ],
+        lesen: [
+          "erfahrung.unklar dit « Geltung hier nicht prüfbar » avec « unbekannt: Kunde » ; sous le profil sans droit, ni erfahrung.festhalten, ni erfahrung.lehre-schliessen, ni erfahrung.lehre-wiederoeffnen ne sont peints. À 375 px : une colonne, chaque bouton fait au moins 44 px, aucun défilement horizontal.",
+        ],
+      },
+    ],
+  });
+}
+
 // ------------------------------------------------------------
 //  ÉCRITURE — les deux écrans de Z4 restent en tête, intacts.
 // ------------------------------------------------------------
@@ -1580,13 +1704,178 @@ const alt = JSON.parse(readFileSync(ZIEL, "utf8"));
  *  chaque passage, et n'y rentrent que si la mesure le permet — sans quoi une
  *  inscription faite un jour survivrait au jour où sa porte disparaît, et le
  *  registre affirmerait une porte qui n'existe plus. */
-const BEDINGTE_IDS = ["ma-dokument", "ln-postfach", "pflichten-deckung", "machbarkeit", "datencenter-nachweis-paket"];
+if (qmUebersichtGemountet) schirme.push({
+  id: "qm-uebersicht",
+  titel: "QM-Übersicht — les six espaces du concept, ranges depuis la file unique",
+  geboren: "2026-10-01",
+  klausel: "286 et 287 (le profil et ses limites), 311 (le telephone), 320 (l assistant)",
+  phase: "QM3",
+  datei: "src/modules/audit/components/QmUebersicht.jsx",
+  // A LUI, A LA DIRECTION ET A L ADMINISTRATEUR : c est le cockpit d un
+  // profil, comme gfcockpit. Il ne va pas au socle commun, et il ne doit pas.
+  profile: ["qm", "chefin", "master"],
+  tueren: [{
+    weg: "QUALITÄT > QM-Übersicht",
+    sicht: "qmcockpit", wirt: "src/legacy/App.jsx", anker: ["qmcockpit.tor"],
+  }],
+  anker: QM3_QMU,
+  ankerGabarit: [],
+  rezepte: [
+    {
+      id: "qm-ue-r1",
+      titel: "Un monde non lu n est pas un monde vide",
+      gesten: ["Ouvrir qm.schirm avant que la file ait repondu."],
+      lesen: [
+        "qm.ungelesen porte « nicht gemessen ».",
+        "AUCUN qm.raum n est rendu : l ecran ne montre pas six espaces calmes qu il n a pas lus.",
+      ],
+    },
+    {
+      id: "qm-ue-r2",
+      titel: "Les six espaces du §8, dans l ordre du concept, avec leurs Aufgaben",
+      gesten: ["Ouvrir qm.schirm avec le profil Qualitatsmanagement, la file lue."],
+      lesen: [
+        "Six qm.raum, dans l ordre : einsatzbereitschaft, kontrollen, abweichungen, qualifikationen, audits, datenqualitaet.",
+        "Chaque qm.raum.aufgaben porte le ou les numeros d Aufgabe de son espace, chacun dans sa pastille.",
+        "Aucune phrase de qm.raum ne porte de chiffre : les comptes vivent dans qm.raum.offen et qm.raum.stumm.",
+      ],
+    },
+    {
+      id: "qm-ue-r3",
+      titel: "Un zero et un inconnu ne se disent pas avec la meme phrase",
+      gesten: [
+        "Rendre muette une source d un espace (ne pas lire kontrolleOffen), la file lue par ailleurs.",
+      ],
+      lesen: [
+        "L espace concerne porte qm.raum.ungelesen, et NON qm.raum.leer.",
+        "qm.raum.stumm porte le compte de SES propres sources muettes, en pastille pointillee.",
+        "qm.raum.stumm-liste nomme chaque source qui s est tue.",
+        "Un espace dont les sources ONT repondu et qui n a rien d ouvert porte bien qm.raum.leer : sans ce temoin, l ecran pourrait avoir cesse de dire qu il a lu.",
+      ],
+    },
+    {
+      id: "qm-ue-r4",
+      titel: "Un espace hors de portee du profil se nomme, il ne se tait pas",
+      gesten: [
+        "Ouvrir qm.schirm avec un profil qui n a AUCUNE des vues d un espace.",
+        "Au 01.10 le Qualitatsmanagement les a toutes (les six faits qui lui manquaient "
+        + "ont change d adresse, `zielJeProfil`) : le temoin se joue donc avec `lohn`, "
+        + "qui n a ni plan, ni material, ni unterkunft, ni ln.",
+      ],
+      lesen: [
+        "L espace porte qm.raum.ohne-quelle, et non qm.raum.leer : une porte fermee ne se montre pas comme une journee calme.",
+      ],
+    },
+    {
+      id: "qm-ue-r5",
+      titel: "Ce que la file lui montre hors de ses six espaces, et les regles qu aucun espace ne range",
+      gesten: ["Ouvrir qm.schirm avec une file qui porte un fait hors des six espaces."],
+      lesen: [
+        "qm.ausserhalb porte ce fait : un rangement qui cache son reste est un rangement qui ment.",
+        "qm.ungeordnet nomme les regles qu aucun espace ne range, chacune par qm.ungeordnet.punkt.",
+      ],
+    },
+    {
+      id: "qm-ue-r6",
+      titel: "Un fait ouvert mene a l ecran ou il se traite",
+      gesten: ["Cliquer qm.fakt.oeffnen sur un fait d un espace."],
+      lesen: ["L ecran change pour la vue que la regle donne a CE profil, et le fait y est."],
+    },
+  ],
+});
+
+if (maAbweichungGemountet) schirme.push({
+  id: "ma-abweichung",
+  titel: "Abweichung melden — la porte du Mitarbeiter, et ce qu il voit ensuite",
+  geboren: "2026-10-01",
+  klausel: "268 et 274 (le registre), 331 (ce qui n a pas ete fait se fait), 311 (le telephone d abord)",
+  phase: "QM4",
+  datei: "src/modules/audit/components/MaAbweichungMelden.jsx",
+  // LE MITARBEITER N EST PAS UN PROFIL de la Disposition : sa session porte
+  // `drole: "mitarbeiter"`, un mot devant lequel la garde des portes se tait
+  // (torwache.js). Le droit de signaler existait donc deja ; c est l ecran qui
+  // manquait. Cette ligne nomme le compte, pas un profil de la matrice.
+  profile: ["mitarbeiter"],
+  tueren: [{
+    weg: "Mitarbeiter > Heute",
+    sicht: "heute", wirt: "src/legacy/App.jsx", anker: ["heute.abweichung.tor"],
+  }],
+  anker: QM4_MAM,
+  ankerGabarit: [],
+  rezepte: [
+    {
+      id: "ma-abw-r1",
+      titel: "Le chantier de sa Schicht du jour est propose, et l ecran dit d ou il vient",
+      gesten: [
+        "Ouvrir l onglet Heute un jour ou il a une Schicht, puis ma.abweichung.oeffnen.",
+        "Puis EFFACER le contenu de ma.abweichung.wo.",
+      ],
+      lesen: [
+        "ma.abweichung.wo porte le chantier de sa Schicht du jour.",
+        "ma.abweichung.wo-quelle est rendu et dit que la valeur vient de sa Schicht.",
+        "Apres l effacement, ma.abweichung.wo reste VIDE et ma.abweichung.wo-quelle "
+        + "disparait : une proposition qui revient des qu on la chasse est un champ "
+        + "qu on ne peut pas corriger. ma.abweichung.senden refuse alors, et son title "
+        + "nomme le chantier manquant.",
+      ],
+    },
+    {
+      id: "ma-abw-r2",
+      titel: "Un signalement entre par la porte du registre, et revient avec son etat",
+      gesten: [
+        "ma.abweichung.oeffnen, remplir ma.abweichung.was, verifier ma.abweichung.wo et ma.abweichung.wann, puis ma.abweichung.senden.",
+      ],
+      lesen: [
+        "Le panneau se ferme et ma.abweichung.fall porte le titre saisi.",
+        "ma.abweichung.stand porte data-stand=\"erfasst\" : l etat vient du module, pas de l ecran.",
+        "ma.abweichung.zahl monte d une unite.",
+      ],
+    },
+    {
+      id: "ma-abw-r3",
+      titel: "Le bouton d envoi refuse, et il dit lequel de ses champs manque",
+      gesten: ["ma.abweichung.oeffnen, puis laisser ma.abweichung.was vide."],
+      lesen: ["ma.abweichung.senden est desactive, et son title nomme le champ qui manque."],
+    },
+    {
+      id: "ma-abw-r4",
+      titel: "Il ne voit que ce qu il a signale lui-meme",
+      gesten: [
+        "Faire naitre un dossier avec un autre compte (un profil qui tient le domaine).",
+        "Rouvrir l onglet Heute avec le Mitarbeiter qui n a rien signale.",
+      ],
+      lesen: [
+        "ma.abweichung.keine est rendu : la liste a ete lue, et elle ne porte rien de LUI.",
+        "Le dossier d autrui n est PAS rendu, et ma.abweichung.ungelesen est absent.",
+      ],
+    },
+    {
+      id: "ma-abw-r5",
+      titel: "Une liste non lue n est pas une liste vide",
+      gesten: ["Ouvrir l onglet Heute avant que la lecture du registre ait repondu."],
+      lesen: ["ma.abweichung.ungelesen porte « nicht gemessen » ; ma.abweichung.keine est ABSENT."],
+    },
+    {
+      id: "ma-abw-r6",
+      titel: "Le champ de la photo n existe que si l hote sait la ranger",
+      gesten: ["Ouvrir ma.abweichung.panel sans que la coque passe `onFoto`."],
+      lesen: ["ma.abweichung.foto est ABSENT : un bouton qui ne mene nulle part est pire qu un bouton absent."],
+    },
+  ],
+});
+
+const BEDINGTE_IDS = ["ma-dokument", "ln-postfach", "pflichten-deckung", "machbarkeit", "datencenter-nachweis-paket",
+  "nk-register", "qm-uebersicht", "ma-abweichung", "erfahrung-karte"];
 const neuIds = new Set([...schirme.map((s) => s.id), ...BEDINGTE_IDS]);
 const neu = {
   ...alt,
   erzeugtAm: "2026-09-30",
   quelle: "src/__tests__/schirme-nach-abbildung.test.js · écrit par scripts/v10/register-schirme-p5.mjs",
-  gemeinsameWirtAnker: ["phasec.voile", "phasec.panel"],
+  // 01.10.2026 · S6 — `erfahrung.wirt` est l'ancre de porte des TROIS hôtes de
+  // la carte « Erfahrung » ; elle n'est déclarée partagée que si la carte est
+  // au registre, sinon la déclaration mentirait.
+  gemeinsameWirtAnker: ["phasec.voile", "phasec.panel",
+    ...(erfahrungGemountet ? [ERFAHRUNG_WIRT_ANKER] : [])],
   schirme: [...alt.schirme.filter((s) => !neuIds.has(s.id)), ...schirme],
 };
 writeFileSync(ZIEL, JSON.stringify(neu, null, 1) + "\n", "utf8");
@@ -1599,6 +1888,12 @@ if (!lnPostfachGemountet) {
     + ". L'écran existe (src/modules/ln/components/LnPostfach.jsx) ; tant qu'une de ses "
     + "deux portes manque, le registre ne l'affirme pas. Relancer ce script après : "
     + "l'écran entrera seul.");
+}
+if (!erfahrungGemountet) {
+  console.log("erfahrung-karte N'EST PAS au registre : "
+    + erfFehlend.map((w) => `${w.datei} ne monte pas <ErfahrungAbschnitt> sous l'ancre ${ERFAHRUNG_WIRT_ANKER}`).join(" ; ")
+    + ". La carte existe (src/modules/erfahrung/components/ErfahrungAbschnitt.jsx) ; relancer "
+    + "ce script après : elle entrera seule.");
 }
 if (!pflichtenGemountet) {
   console.log("pflichten-deckung N'EST PAS au registre : " + PFL_WIRT + " ne monte pas "
@@ -1613,6 +1908,22 @@ if (!nkRegisterGemountet) {
     + "(src/modules/audit/components/NkRegister.jsx), sa feuille, ses mots dans les six "
     + "langues et son banc a dix-sept cas aussi ; sa porte appartient a l'integrateur "
     + "(entree de menu et ligne d'hote). Relancer ce script apres : l'ecran entrera seul.");
+}
+if (!qmUebersichtGemountet) {
+  console.log("qm-uebersicht N'EST PAS au registre : " + APP_JSX + " ne monte pas encore "
+    + "<QmUebersicht> sous la vue « qmcockpit ». L ecran existe "
+    + "(src/modules/audit/components/QmUebersicht.jsx), sa feuille, ses mots dans les six "
+    + "langues et son banc a seize cas aussi. Il manque la ligne d hote OU son ancre "
+    + "de porte : <div data-anker=\"qmcockpit.tor\"> autour du montage. "
+    + "Relancer ce script apres : l ecran entrera seul.");
+}
+if (!maAbweichungGemountet) {
+  console.log("ma-abweichung N'EST PAS au registre : " + APP_JSX + " ne monte pas encore "
+    + "<MaAbweichungMelden> dans l onglet Heute. L ecran existe "
+    + "(src/modules/audit/components/MaAbweichungMelden.jsx), sa feuille, ses seize mots dans "
+    + "les six langues et son banc a onze cas aussi. Il manque la ligne d hote OU son "
+    + "ancre de porte : <div data-anker=\"heute.abweichung.tor\"> autour du montage. "
+    + "Relancer ce script apres : l ecran entrera seul.");
 }
 if (!dcPaketGemountet) {
   console.log("datencenter-nachweis-paket N'EST PAS au registre : " + DC_VIEW + " ne monte pas encore "
