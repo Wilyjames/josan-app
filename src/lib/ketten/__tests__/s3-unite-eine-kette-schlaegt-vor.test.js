@@ -61,6 +61,7 @@ import {
 import {
   ersatzEinsetzen, ersatzZurueck, planLage, zelleVon, istArbeitstag, PLAN_ERSATZ_REFUS,
 } from "../planErsatz.js";
+import { ersatzKontext, KONTEXT_REFUS } from "../kontext.js";
 import { weekEinsaetze } from "../../woche.js";
 
 // ------------------------------------------------------------
@@ -679,5 +680,60 @@ describe("S3 ⑫ la définition se refuse incomplète", () => {
     expect(schrittAusfuehrbar(ABWESENHEIT_KETTE, fait, "informationen", {}).refus.code).toBe("schon_erledigt");
     expect(schrittStand(fait, "informationen").stand).toBe("erledigt");
     expect(schrittStand(fait, "nichts")).toBeNull();
+  });
+});
+
+// ============================================================
+describe("S3 ⑬ le contexte se dérive de la semaine, et la personne ne se devine pas", () => {
+  it("avec la ligne cliquée, les six champs sortent de la semaine", () => {
+    const r = ersatzKontext({ week: welt(), ...POS, ersatz: ERSATZ, ersatzMaId: "ma-adel", datum: DATUM });
+    expect(r.refus).toBeUndefined();
+    expect(r.kette).toBe(KETTE_ABWESENHEIT);
+    expect(r.kontext).toMatchObject({
+      weekTag: "KW40-26", block: 0, tag: 4, pi: 0, sid: "sid-musterstadt-1",
+      baustelleKey: "KW40-26|0", baustelle: "Musterstadt",
+      abwesender: ABWESEND, abwesenderMaId: "ma-karim",
+      ersatz: ERSATZ, ersatzMaId: "ma-adel", funktion: "150 SA", datum: DATUM,
+    });
+  });
+
+  it("sans la ligne, la personne se CHERCHE dans les absences lues", () => {
+    const r = ersatzKontext({ week: welt(), block: 0, tag: 4, ersatz: ERSATZ, datum: DATUM,
+      abwesenheiten: [{ id: "a1", name: ABWESEND, von: DATUM, bis: DATUM, status: "genehmigt" }] });
+    expect(r.kontext.pi).toBe(0);
+    expect(r.kontext.abwesender).toBe(ABWESEND);
+  });
+
+  it("une source d'absences NON LUE ne fait choisir personne", () => {
+    const r = ersatzKontext({ week: welt(), block: 0, tag: 4, ersatz: ERSATZ, datum: DATUM });
+    expect(r.refus.code).toBe("mehrdeutig");
+    expect(r.refus.text).toBe(KONTEXT_REFUS.mehrdeutig);
+  });
+
+  it("deux absences sur la même Schicht : la fonction DEMANDE, elle ne tranche pas", () => {
+    const r = ersatzKontext({ week: welt(), block: 0, tag: 4, ersatz: ERSATZ, datum: DATUM,
+      abwesenheiten: [{ id: "a1", name: ABWESEND, von: DATUM, bis: DATUM },
+        { id: "a2", name: "Nora Beispiel", von: DATUM, bis: DATUM }] });
+    expect(r.refus.code).toBe("mehrdeutig");
+  });
+
+  it("aucune absence sur cette Schicht : rien à remplacer, et c'est dit", () => {
+    const r = ersatzKontext({ week: welt(), block: 0, tag: 4, ersatz: ERSATZ, datum: DATUM,
+      abwesenheiten: [{ id: "a1", name: "Malik Beispiel", von: DATUM, bis: DATUM }] });
+    expect(r.refus.code).toBe("niemand");
+  });
+
+  it("un jour sans travail et une semaine absente refusent, nommément", () => {
+    expect(ersatzKontext({ week: welt(), block: 0, tag: 1, pi: 0 }).refus.code).toBe("kein_tag");
+    expect(ersatzKontext({}).refus.code).toBe("zelle_unbekannt");
+  });
+
+  it("la substitution de facturation fait foi pour la personne de la cellule", () => {
+    const w = welt();
+    w.blocks[0].pers[0].perDay[4].abgerechnet = "Malik Beispiel";
+    w.blocks[0].pers[0].perDay[4].abMaId = "ma-malik";
+    const r = ersatzKontext({ week: w, ...POS, ersatz: ERSATZ, datum: DATUM });
+    expect(r.kontext.abwesender).toBe("Malik Beispiel");
+    expect(r.kontext.abwesenderMaId).toBe("ma-malik");
   });
 });

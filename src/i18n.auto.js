@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Für diese Schicht ist keine Abwesenheit gemeldet: es gibt nichts zu ersetzen.": "Aucune absence n'est signalée pour cette vacation : il n'y a rien à remplacer.",
+    "Mehrere Abwesenheiten auf dieser Schicht: bitte die Person auswählen.": "Plusieurs absences sur cette vacation : choisir la personne.",
     // 01.10.2026 · S3 — le vocabulaire né dans la LOGIQUE : les huit gestes
     // d'une Handlungskette au Verlauf et le libellé de son domaine dans la
     // matrice. Le banc `i18n.logik` les exige dans les six langues.
@@ -9928,6 +9930,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    "Für diese Schicht ist keine Abwesenheit gemeldet: es gibt nichts zu ersetzen.": "No absence is reported for this shift: there is nothing to replace.",
+    "Mehrere Abwesenheiten auf dieser Schicht: bitte die Person auswählen.": "Several absences on this shift: please choose the person.",
     // 01.10.2026 · S3 — le vocabulaire né dans la LOGIQUE : les huit gestes
     // d'une Handlungskette au Verlauf et le libellé de son domaine dans la
     // matrice. Le banc `i18n.logik` les exige dans les six langues.
@@ -19834,6 +19838,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    "Für diese Schicht ist keine Abwesenheit gemeldet: es gibt nichts zu ersetzen.": "Bu vardiya için bildirilmiş bir devamsızlık yok: değiştirilecek bir şey yok.",
+    "Mehrere Abwesenheiten auf dieser Schicht: bitte die Person auswählen.": "Bu vardiyada birkaç devamsızlık var: lütfen kişiyi seçin.",
     // 01.10.2026 · S3 — le vocabulaire né dans la LOGIQUE : les huit gestes
     // d'une Handlungskette au Verlauf et le libellé de son domaine dans la
     // matrice. Le banc `i18n.logik` les exige dans les six langues.
@@ -29740,6 +29746,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    "Für diese Schicht ist keine Abwesenheit gemeldet: es gibt nichts zu ersetzen.": "Dla tej zmiany nie zgłoszono nieobecności: nie ma czego zastępować.",
+    "Mehrere Abwesenheiten auf dieser Schicht: bitte die Person auswählen.": "Kilka nieobecności na tej zmianie: proszę wybrać osobę.",
     // 01.10.2026 · S3 — le vocabulaire né dans la LOGIQUE : les huit gestes
     // d'une Handlungskette au Verlauf et le libellé de son domaine dans la
     // matrice. Le banc `i18n.logik` les exige dans les six langues.
@@ -39653,6 +39661,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    "Für diese Schicht ist keine Abwesenheit gemeldet: es gibt nichts zu ersetzen.": "Pentru această tură nu este raportată nicio absență: nu este nimic de înlocuit.",
+    "Mehrere Abwesenheiten auf dieser Schicht: bitte die Person auswählen.": "Mai multe absențe pe această tură: alegeți persoana.",
     // 01.10.2026 · S3 — le vocabulaire né dans la LOGIQUE : les huit gestes
     // d'une Handlungskette au Verlauf et le libellé de son domaine dans la
     // matrice. Le banc `i18n.logik` les exige dans les six langues.
