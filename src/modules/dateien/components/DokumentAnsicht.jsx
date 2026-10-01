@@ -97,6 +97,8 @@ import LnwBearbeiten from "../../ln/components/LnwBearbeiten.jsx";
 import SignaturPad from "../../../components/SignaturPad.jsx";
 // L5 · 01.10.2026 — le libellé du geste du mode client, écrit une fois.
 import { KUNDENMODUS_GESTE } from "../../../lib/dokument/kundenmodus.js";
+// L6 · 01.10.2026 — la phrase du geste pris sans réseau (concept LN digital §8).
+import { gesteMeldung } from "../../../lib/unterwegs-mappe.js";
 
 /** La pastille d'état. UN STATUT SE LIT DANS SA PASTILLE, jamais dans la
  *  couleur d'un bouton (charte 4B point 6, faux vert du pictogramme mesuré). */
@@ -407,9 +409,12 @@ export default function DokumentAnsicht({
       { zone: zeichnen.zone, bild: zeichnen.bild, kundenName: zeichnen.kundenName });
     if (melde(r)) return;
     setZeichnen(null);
-    toast && toast(r && r.vollstaendig
-      ? tt("Alle Zonen unterschrieben — das Dokument ist abgeschlossen.")
-      : tt("Unterschrift gespeichert."));
+    // L6 — « gespeichert » seulement sur ce que le serveur a pris : un geste en
+    // file (appareil sans réseau, ou clé encore dans la file P8) se dit tel.
+    const m = gesteMeldung(r, "unterschreiben", r && r.vollstaendig
+      ? "Alle Zonen unterschrieben — das Dokument ist abgeschlossen."
+      : "Unterschrift gespeichert.");
+    toast && (m.art ? toast(tt(m.text), m.art) : toast(tt(m.text)));
   });
 
   // Wortlaut 263 ⑥ — le geste explicite du receveur. La porte tire le PDF
@@ -419,6 +424,9 @@ export default function DokumentAnsicht({
   const zurueckAnManager = () => mitLauf(async () => {
     const r = onZurueckAnManager && await onZurueckAnManager(d.id, { von: akteur });
     if (melde(r)) return;
+    // L6 — un retour pris sans réseau n'a sonné chez personne : il le dit.
+    const m = gesteMeldung(r, "zurueck", "");
+    if (m.art) { toast && toast(tt(m.text), m.art); return; }
     const n = r && typeof r.gemeldet === "number" ? r.gemeldet : null;
     toast && toast(n === null
       ? tt("An den Leistungsnachweis-Manager zurückgemeldet.")
