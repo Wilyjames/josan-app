@@ -243,9 +243,27 @@ async function spure(e) {
   catch (err) { console.warn("[nichtkonformitaet] Verlauf", err); }
 }
 
-/** Qui la cloche prévient. Le Qualitätsmanager y entrera le jour où le profil
- *  existera dans la matrice ; aujourd'hui sa cloche se perdrait en silence. */
-export const NK_MELDEN_AN = Object.freeze(["teamleiter", "chefin"]);
+/** Qui la cloche prévient.
+ *
+ *  01.10.2026 · QM2 — LE JOUR EST ARRIVÉ. Ce commentaire disait, le matin
+ *  même : « Le Qualitätsmanager y entrera le jour où le profil existera dans
+ *  la matrice ; aujourd'hui sa cloche se perdrait en silence. » Le profil
+ *  existe depuis QM1, il est dans `DISPO_ALLOW`, et l'écran du registre lui
+ *  donne un endroit où atterrir. Il entre donc, et c'est la raison même de ce
+ *  profil : ce qui attend une vérification d'efficacité est sa matière.
+ *
+ *  CE N'EST PAS UNE CLOCHE DE PLUS. C'est le MÊME lot avec un destinataire de
+ *  plus : `melde` parcourt cette liste une seule fois, l'identifiant reste
+ *  déterministe et porte le destinataire (`<id>:<profil>`), et celui qui AGIT
+ *  ne se prévient pas lui-même. Personne ne sonne deux fois. */
+export const NK_MELDEN_AN = Object.freeze(["teamleiter", "chefin", "qm"]);
+
+/** L'écran où une cloche du registre atterrit.
+ *
+ *  Elles visaient `postfach`, qui ne montre pas le registre : la cloche menait
+ *  à un écran où le fait n'est pas. Depuis QM2 elles visent le registre
+ *  lui-même, et le lecteur voit le dossier dont on lui parle. */
+export const NK_ZIEL_VIEW = "abweichungen";
 
 async function melde(n, rolle) {
   for (const an of NK_MELDEN_AN) {
@@ -319,7 +337,7 @@ const _nkRoh = {
       id: `nk:${n.id}`, typ: "nichtkonformitaet", prioritaet: "wichtig",
       titel: "Nichtkonformität erfasst",
       text: `${n.titel} · ${NK_HERKUNFT[h]}${n.ziel.bezeichnung ? " · " + n.ziel.bezeichnung : ""}`,
-      ziel: { view: "postfach" },
+      ziel: { view: NK_ZIEL_VIEW, anker: "nk.dossier", nk: n.id },
     }, rolle);
     return { art: "erfasst", nichtkonformitaet: { ...n, status: nkStatus(n) } };
   },
@@ -493,7 +511,7 @@ const _nkRoh = {
           id: `nk-korrektur:${n.id}:${mid}`, typ: "nichtkonformitaet", prioritaet: "wichtig",
           titel: "Wirksamkeit prüfen",
           text: `${n.titel} · Korrektur gemeldet, Wirksamkeit noch nicht geprüft`,
-          ziel: { view: "postfach" },
+          ziel: { view: NK_ZIEL_VIEW, anker: "nk.dossier", nk: n.id },
         },
       };
     });
@@ -536,7 +554,7 @@ const _nkRoh = {
           prioritaet: w ? "info" : "wichtig",
           titel: w ? "Wirksamkeit bestätigt" : "Maßnahme nicht wirksam",
           text: `${n.titel}${selbst ? " · von derselben Person geprüft, die die Korrektur gemeldet hat" : ""}`,
-          ziel: { view: "postfach" },
+          ziel: { view: NK_ZIEL_VIEW, anker: "nk.dossier", nk: n.id },
         },
       };
     });

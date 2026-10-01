@@ -1,0 +1,694 @@
+// ============================================================
+//  QM2 · 01.10.2026 — L'ÉCRAN DU REGISTRE DES ÉCARTS (Abweichungen und
+//  Maßnahmen). Concept du Qualitätsmanager, §8 : « Écarts, actions,
+//  responsabilités, échéances, preuves et acceptations. »
+//
+//  POURQUOI IL EXISTE. Mesuré le 01.10 : le registre portait ONZE opérations
+//  — les six étapes de la réforme R13, de la constatation à la clôture, plus
+//  la réouverture — et son dépôt n'était appelé que trois fois dans toute
+//  l'application, les trois fois par `liste()`. Les DIX écritures n'avaient
+//  aucun appelant. Les lecteurs existaient tous : la file de décision, l'
+//  Audit-Probe, la chronique de l'Abteilung. C'était l'écrivain qui manquait.
+//  Cet écran est cet écrivain, et rien d'autre.
+//
+//  CE QU'IL N'EST PAS. Il ne juge rien. Le statut d'un dossier se LIT
+//  (`nkStatus`), les étapes qui manquent se LISENT (`nkFehlendeSchritte`), et
+//  chaque geste passe par la porte qui existe déjà. Un second juge dans un
+//  écran diverge du premier au premier correctif — c'est la leçon que la
+//  maison a payée assez souvent.
+//
+//  IL NE PROMET JAMAIS CE QUE LA PORTE REFUSE. Chaque geste est désactivé
+//  quand la matrice ne l'accorde pas à ce profil, et le bouton DIT pourquoi
+//  dans son infobulle. Et si une porte refuse quand même — l'état du dossier,
+//  un champ manquant, un droit retiré entre-temps — le refus s'affiche AVEC
+//  SON MOTIF, parce qu'un refus sans motif n'apprend rien.
+//
+//  UN INCONNU N'EST PAS UN VIDE. Tant que le registre n'a pas répondu, l'
+//  écran écrit « nicht gemessen ». Il n'écrit jamais « aucun écart » à partir
+//  d'une liste qu'il n'a pas lue : ce serait le n°450, et ici le chiffre des
+//  écarts ouverts est un chiffre que la Deutsche Bahn lira.
+//
+//  AUCUN NOMBRE DANS UNE PHRASE. Les comptes vivent dans leur pastille, à
+//  côté du mot ; les phrases restent nues et traduisibles.
+// ============================================================
+import { useCallback, useMemo, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { tt } from "../../../i18n.js";
+import { darfSchreiben, SCHREIB_BEREICHE } from "../../../lib/roles.js";
+import {
+  nichtkonformitaetenRepository as REGISTER, NK_QK, NK_HERKUNFT, NK_SCHWERE,
+  NK_MASSNAHME_ART, nkStatus,
+} from "../../../lib/audit/nichtkonformitaeten.js";
+import { NK_BEREICH } from "../rechte.js";
+
+/** Le mot de chaque état. Le statut est DÉRIVÉ du dossier ; cette table ne
+ *  fait que le dire en allemand, et `tt` le dit dans les cinq autres. */
+const STATUS_WORT = Object.freeze({
+  erfasst: "Erfasst",
+  bewertet: "Bewertet",
+  massnahmen: "Maßnahmen festgelegt",
+  korrektur_gemeldet: "Korrektur gemeldet",
+  wirksamkeit_geprueft: "Wirksamkeit bestätigt",
+  wirksamkeit_fehlgeschlagen: "Maßnahme nicht wirksam",
+  geschlossen: "Geschlossen",
+});
+
+/** La gravité de l'affichage, et elle ne commande rien : elle colore le
+ *  liseré, comme dans la file de décision. Un statut vit dans sa pastille. */
+const STATUS_TON = Object.freeze({
+  wirksamkeit_fehlgeschlagen: "rot",
+  korrektur_gemeldet: "orange",
+  erfasst: "orange",
+  geschlossen: "grau",
+});
+
+/** Les étapes manquantes, mot à mot. `nkFehlendeSchritte` rend les codes ;
+ *  ici ils reçoivent leur phrase, et aucune ne porte de nombre. */
+const FEHLT_WORT = Object.freeze({
+  bewertung: "Bewertung fehlt",
+  sofortmassnahme: "Sofortmaßnahme fehlt",
+  ursache: "Ursachenanalyse fehlt",
+  ursache_unvollstaendig: "Ursachenanalyse unvollständig",
+  massnahmen: "Maßnahme fehlt",
+  korrektur: "Korrektur noch nicht gemeldet",
+  wirksamkeit: "Wirksamkeit nicht geprüft",
+  abschluss: "Noch nicht geschlossen",
+});
+
+const SCHWERE_WORT = Object.freeze({ gering: "Gering", mittel: "Mittel", hoch: "Hoch" });
+const ART_WORT = Object.freeze({ korrektur: "Korrektur", vorbeugung: "Vorbeugung" });
+
+/** Les filtres de la file. Chacun dit CE QU'IL MONTRE, jamais un nombre dans
+ *  sa phrase : le compte vit dans la pastille à côté. */
+const FILTER = Object.freeze([
+  { code: "offen", wort: "Offen", nimmt: (n) => nkStatus(n) !== "geschlossen" },
+  { code: "wirksamkeit", wort: "Wirksamkeit offen", nimmt: (n) => nkStatus(n) === "korrektur_gemeldet" },
+  { code: "nicht_wirksam", wort: "Nicht wirksam", nimmt: (n) => nkStatus(n) === "wirksamkeit_fehlgeschlagen" },
+  { code: "geschlossen", wort: "Geschlossen", nimmt: (n) => nkStatus(n) === "geschlossen" },
+  { code: "alle", wort: "Alle", nimmt: () => true },
+]);
+
+const text = (v) => String(v == null ? "" : v).trim();
+const tag = (iso) => text(iso).slice(0, 10);
+
+/** Une valeur absente s'ÉCRIT. Elle ne se devine pas et elle ne vaut pas zéro. */
+function Wert({ wert, anker = null }) {
+  const v = text(wert);
+  if (v) return <span className="nk-w" data-anker={anker}>{v}</span>;
+  return <span className="nk-offen" data-anker={anker}>{tt("zu ergänzen")}</span>;
+}
+
+/** Un geste. Il n'existe à l'écran que s'il mène quelque part, et il DIT
+ *  pourquoi il est fermé quand il l'est. */
+function Geste({ anker, wort, titel, bereich, drole, schreibRechte, busy, onClick, stark = false }) {
+  const erlaubt = darfSchreiben(bereich, drole, schreibRechte);
+  const grund = erlaubt
+    ? titel
+    : `${tt("Dein Profil darf in diesem Bereich nicht schreiben")}: ${tt(
+      (SCHREIB_BEREICHE[bereich] && SCHREIB_BEREICHE[bereich].label) || bereich)}`;
+  return (
+    <button
+      type="button"
+      className={stark ? "nk-btn nk-btn-stark" : "nk-btn"}
+      data-anker={anker}
+      disabled={!erlaubt || busy}
+      title={grund}
+      onClick={onClick}
+    >
+      {tt(wort)}
+    </button>
+  );
+}
+
+export default function NkRegister({
+  drole = "", schreibRechte = null, baustellen = [], mitarbeiter = [], toast = null,
+}) {
+  const qc = useQueryClient();
+  const frage = useQuery({ queryKey: NK_QK, queryFn: () => REGISTER.liste() });
+  const [filter, setFilter] = useState("offen");
+  const [panel, setPanel] = useState(null);     // { geste, id, massnahmeId }
+  const [refus, setRefus] = useState(null);
+  const [busy, setBusy] = useState(false);
+
+  // LA LISTE N'A PEUT-ÊTRE PAS ÉTÉ LUE. `undefined` tant que la requête n'a
+  // pas répondu : on ne compte pas, et on ne rend pas « rien à faire ».
+  const gelesen = frage.data !== undefined && !frage.isError;
+  const alle = useMemo(() => (Array.isArray(frage.data) ? frage.data : []), [frage.data]);
+
+  const zaehler = useMemo(() => {
+    if (!gelesen) return null;
+    const z = {};
+    for (const f of FILTER) z[f.code] = alle.filter(f.nimmt).length;
+    return z;
+  }, [alle, gelesen]);
+
+  const sichtbar = useMemo(() => {
+    const f = FILTER.find((x) => x.code === filter) || FILTER[0];
+    return alle.filter(f.nimmt);
+  }, [alle, filter]);
+
+  /** Le chemin UNIQUE vers une porte. Un seul endroit qui appelle, un seul
+   *  qui lit le refus : c'est ce qui permet que tous les refus se ressemblent
+   *  et qu'aucun ne se perde. */
+  const porte = useCallback(async (nom, args) => {
+    setBusy(true);
+    setRefus(null);
+    try {
+      const r = await REGISTER[nom](args);
+      if (r && r.refus) {
+        setRefus({ ...r.refus, geste: nom });
+        return null;
+      }
+      await qc.invalidateQueries({ queryKey: NK_QK });
+      setPanel(null);
+      return r;
+    } catch (e) {
+      // Une porte qui LÈVE est un défaut de la porte, pas de l'écran : on le
+      // montre au lieu de blanchir la page.
+      setRefus({ code: "ausnahme", text: String((e && e.message) || e), geste: nom });
+      return null;
+    } finally {
+      setBusy(false);
+    }
+  }, [qc]);
+
+  const schliessenPanel = useCallback(() => { setPanel(null); setRefus(null); }, []);
+
+  return (
+    <div className="nk" data-anker="nk.schirm">
+      <header className="nk-kopf" data-anker="nk.kopf">
+        <h3 className="nk-h3">
+          {tt("Abweichungen & Maßnahmen")}
+          <span className="nk-info" tabIndex={0} role="note"
+            title={tt("Jede Abweichung durchläuft sechs Schritte: Erfassung, Bewertung, Sofortmaßnahme, Ursachen, Maßnahmen, geprüfte Wirksamkeit. Eine gemeldete Korrektur schließt nichts.")}>
+            ⓘ
+          </span>
+        </h3>
+        <nav className="nk-filter" aria-label={tt("Abweichungen filtern")} data-anker="nk.filter">
+          {FILTER.map((f) => (
+            <button
+              key={f.code}
+              type="button"
+              className={`nk-f${filter === f.code ? " nk-f-an" : ""}`}
+              aria-pressed={filter === f.code}
+              data-anker={`nk.filter.${f.code}`}
+              onClick={() => setFilter(f.code)}
+            >
+              <span>{tt(f.wort)}</span>
+              {zaehler
+                ? <span className="nk-f-z">{zaehler[f.code]}</span>
+                : <span className="nk-f-z nk-f-stumm">{tt("nicht gemessen")}</span>}
+            </button>
+          ))}
+        </nav>
+        <div className="nk-kopf-akt">
+          <Geste
+            anker="nk.geste.erfassen" wort="Abweichung erfassen" stark
+            titel={tt("Eine Abweichung in das Register aufnehmen — aus einer Kontrolle, einem Ereignis, einer Reklamation oder einer Meldung.")}
+            bereich={NK_BEREICH.melden} drole={drole} schreibRechte={schreibRechte} busy={busy}
+            onClick={() => { setRefus(null); setPanel({ geste: "erfassen" }); }}
+          />
+        </div>
+      </header>
+
+      {/* LE REFUS, AVEC SON MOTIF. Il vit en tête, sous les filtres, parce
+          qu'un refus qu'il faut chercher est un refus qu'on ne lit pas. */}
+      {refus
+        ? <div className="nk-refus" role="alert" data-anker="nk.refus" data-code={refus.code}>
+          <b>{tt("Abgelehnt")}</b>
+          <span>{tt(refus.text)}</span>
+          {refus.grund ? <span className="nk-refus-g">{refus.grund}</span> : null}
+        </div>
+        : null}
+
+      {panel && panel.geste === "erfassen"
+        ? <ErfassenPanel
+          baustellen={baustellen} mitarbeiter={mitarbeiter} busy={busy}
+          onAbbrechen={schliessenPanel}
+          onErfassen={(a) => porte("erfassen", a).then((r) => {
+            if (r && toast) toast(tt("Abweichung erfasst"), "ok");
+          })}
+        />
+        : null}
+
+      {!gelesen
+        ? <div className="nk-stumm" data-anker="nk.ungelesen">
+          <span className="nk-stumm-t">{tt("Register der Abweichungen")}</span>
+          <em className="nk-stumm-w">{tt("nicht gemessen")}</em>
+        </div>
+        : sichtbar.length
+          ? <ul className="nk-liste" data-anker="nk.liste">
+            {sichtbar.map((n) => (
+              <Dossier
+                key={n.id} n={n} drole={drole} schreibRechte={schreibRechte} busy={busy}
+                panel={panel && panel.id === n.id ? panel : null}
+                onPanel={(p) => { setRefus(null); setPanel(p ? { ...p, id: n.id } : null); }}
+                onPorte={porte} mitarbeiter={mitarbeiter}
+              />
+            ))}
+          </ul>
+          : <p className="nk-leer" data-anker="nk.leer">
+            {tt("Das Register wurde gelesen: zu diesem Filter steht nichts offen.")}
+          </p>}
+    </div>
+  );
+}
+
+// ------------------------------------------------------------
+//  UN DOSSIER, ET LES GESTES QUE SON ÉTAT AUTORISE.
+// ------------------------------------------------------------
+function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitarbeiter }) {
+  const stand = n.status || nkStatus(n);
+  const fehlt = Array.isArray(n.fehlendeSchritte) ? n.fehlendeSchritte : [];
+  const massnahmen = Array.isArray(n.massnahmen) ? n.massnahmen.filter((m) => m && !m.zurueckgezogenAm) : [];
+  const offeneMassnahmen = massnahmen.filter((m) => !m.gemeldetAm);
+  const geschlossen = stand === "geschlossen";
+  const p = (geste) => () => onPanel(panel && panel.geste === geste ? null : { geste });
+
+  return (
+    <li className={`nk-d nk-${STATUS_TON[stand] || "info"}`} data-anker="nk.dossier"
+      data-nk={n.id} data-stand={stand}>
+      <div className="nk-d-kopf">
+        <b className="nk-d-t">{n.titel}</b>
+        <span className="nk-pille" data-anker="nk.status">{tt(STATUS_WORT[stand] || stand)}</span>
+      </div>
+
+      {/* LES NOMS VOYAGENT HORS DU TEXTE : un chantier ne se traduit pas. */}
+      <div className="nk-d-meta" data-anker="nk.herkunft">
+        <span>{tt(NK_HERKUNFT[n.herkunft && n.herkunft.art] || "")}</span>
+        {n.ziel && n.ziel.bezeichnung ? <span>{n.ziel.bezeichnung}</span> : null}
+        <span>{tag(n.erfasstAm)}</span>
+        {n.erfasstVon ? <span>{n.erfasstVon}</span> : null}
+      </div>
+
+      {n.beschreibung ? <p className="nk-d-grund">{n.beschreibung}</p> : null}
+
+      <dl className="nk-gitter">
+        <div className="nk-paar">
+          <dt>{tt("Schwere")}</dt>
+          <dd><Wert anker="nk.schwere"
+            wert={n.bewertung ? tt(SCHWERE_WORT[n.bewertung.schwere] || n.bewertung.schwere) : ""} /></dd>
+        </div>
+        <div className="nk-paar">
+          <dt>{tt("Wesentlich")}</dt>
+          <dd>
+            {n.bewertung && n.bewertung.wesentlich === true
+              ? <span className="nk-w" data-anker="nk.wesentlich">{tt("Ja")}</span>
+              : n.bewertung && n.bewertung.wesentlich === false
+                ? <span className="nk-w" data-anker="nk.wesentlich">{tt("Nein")}</span>
+                : <span className="nk-offen" data-anker="nk.wesentlich">{tt("zu ergänzen")}</span>}
+          </dd>
+        </div>
+        <div className="nk-paar">
+          <dt>{tt("Sofortmaßnahme")}</dt>
+          <dd><Wert anker="nk.sofort" wert={n.sofortmassnahme ? n.sofortmassnahme.text : ""} /></dd>
+        </div>
+        <div className="nk-paar">
+          <dt>{tt("Wirksamkeit")}</dt>
+          <dd>
+            {n.wirksamkeit
+              ? <span className="nk-w" data-anker="nk.wirksamkeit">
+                {tt(n.wirksamkeit.wirksam === true ? "Bestätigt" : "Nicht wirksam")}
+              </span>
+              : <span className="nk-offen" data-anker="nk.wirksamkeit">{tt("Nicht geprüft")}</span>}
+          </dd>
+        </div>
+      </dl>
+
+      {/* CE QUI MANQUE SE NOMME. Le bordereau du Nachweis-Paket lit la même
+          liste : un dossier à moitié rempli ne se lit pas comme un dossier
+          traité. */}
+      {fehlt.length
+        ? <div className="nk-fehlt" data-anker="nk.fehlt">
+          {fehlt.map((f) => (
+            <span key={f} className="nk-fehlt-p" data-anker={`nk.fehlt.${f}`}>
+              {tt(FEHLT_WORT[f] || f)}
+            </span>
+          ))}
+        </div>
+        : null}
+
+      {massnahmen.length
+        ? <ul className="nk-m-liste" data-anker="nk.massnahmen">
+          {massnahmen.map((m) => (
+            <li key={m.id} className="nk-m" data-anker="nk.massnahme" data-massnahme={m.id}>
+              <span className="nk-m-art">{tt(ART_WORT[m.art] || m.art)}</span>
+              <span className="nk-m-t">{m.text}</span>
+              <span className="nk-m-v">{m.verantwortlich}</span>
+              <span className="nk-m-f">{tag(m.frist)}</span>
+              <span className={m.gemeldetAm ? "nk-m-s nk-m-ok" : "nk-m-s"} data-anker="nk.massnahme.stand">
+                {tt(m.gemeldetAm ? "Erledigt gemeldet" : "Offen")}
+              </span>
+              {!m.gemeldetAm && !geschlossen
+                ? <Geste anker="nk.geste.korrektur" wort="Erledigt melden"
+                  titel={tt("Melden, dass diese Maßnahme durchgeführt wurde. Das schließt das Dossier nicht.")}
+                  bereich={NK_BEREICH.bearbeiten} drole={drole} schreibRechte={schreibRechte} busy={busy}
+                  onClick={() => onPanel({ geste: "korrektur", massnahmeId: m.id })} />
+                : null}
+              {!geschlossen
+                ? <Geste anker="nk.geste.zuruecknehmen" wort="Zurückziehen"
+                  titel={tt("Diese Maßnahme zurückziehen — mit Grund.")}
+                  bereich={NK_BEREICH.bearbeiten} drole={drole} schreibRechte={schreibRechte} busy={busy}
+                  onClick={() => onPanel({ geste: "zuruecknehmen", massnahmeId: m.id })} />
+                : null}
+            </li>
+          ))}
+        </ul>
+        : null}
+
+      <div className="nk-d-akt">
+        {!geschlossen && !n.bewertung
+          ? <Geste anker="nk.geste.bewerten" wort="Bewerten" stark
+            titel={tt("Schwere und Wesentlichkeit im Sinne des Auftraggebers festhalten.")}
+            bereich={NK_BEREICH.bearbeiten} drole={drole} schreibRechte={schreibRechte} busy={busy}
+            onClick={p("bewerten")} />
+          : null}
+        {!geschlossen && !n.sofortmassnahme
+          ? <Geste anker="nk.geste.sofort" wort="Sofortmaßnahme"
+            titel={tt("Was wurde sofort getan, um den Zustand zu beenden?")}
+            bereich={NK_BEREICH.bearbeiten} drole={drole} schreibRechte={schreibRechte} busy={busy}
+            onClick={p("sofort")} />
+          : null}
+        {!geschlossen
+          ? <Geste anker="nk.geste.ursache" wort="Ursachen festhalten"
+            titel={tt("Die fünf Warum, geschrieben. Eine Ursachenanalyse ohne Worte ist keine.")}
+            bereich={NK_BEREICH.bearbeiten} drole={drole} schreibRechte={schreibRechte} busy={busy}
+            onClick={p("ursache")} />
+          : null}
+        {!geschlossen
+          ? <Geste anker="nk.geste.massnahme" wort="Maßnahme hinzufügen"
+            titel={tt("Eine Korrektur oder Vorbeugung mit verantwortlicher Person und Frist.")}
+            bereich={NK_BEREICH.bearbeiten} drole={drole} schreibRechte={schreibRechte} busy={busy}
+            onClick={p("massnahme")} />
+          : null}
+        {!geschlossen && !n.wirksamkeit && !offeneMassnahmen.length && massnahmen.length
+          ? <Geste anker="nk.geste.wirksamkeit" wort="Wirksamkeit prüfen" stark
+            titel={tt("Mit Nachweis festhalten, ob die Maßnahme gewirkt hat — sie kann auch NICHT gewirkt haben.")}
+            bereich={NK_BEREICH.bearbeiten} drole={drole} schreibRechte={schreibRechte} busy={busy}
+            onClick={p("wirksamkeit")} />
+          : null}
+        {!geschlossen
+          ? <Geste anker="nk.geste.schliessen" wort="Dossier schließen"
+            titel={tt("Schließen — nur mit bestätigter Wirksamkeit. Eine gemeldete Korrektur reicht nicht.")}
+            bereich={NK_BEREICH.abschluss} drole={drole} schreibRechte={schreibRechte} busy={busy}
+            onClick={p("schliessen")} />
+          : <Geste anker="nk.geste.wiedereroeffnen" wort="Wieder öffnen"
+            titel={tt("Ein geschlossenes Dossier wieder öffnen — mit Grund.")}
+            bereich={NK_BEREICH.abschluss} drole={drole} schreibRechte={schreibRechte} busy={busy}
+            onClick={p("wiedereroeffnen")} />}
+      </div>
+
+      {panel
+        ? <GestenPanel
+          geste={panel.geste} massnahmeId={panel.massnahmeId || ""} n={n} busy={busy}
+          mitarbeiter={mitarbeiter}
+          onAbbrechen={() => onPanel(null)}
+          onPorte={onPorte}
+        />
+        : null}
+    </li>
+  );
+}
+
+// ------------------------------------------------------------
+//  LES PANNEAUX. « Toute décision à plusieurs champs passe dans un
+//  panneau » (charte 4B, point 5). Chacun porte SES champs et rien de plus.
+// ------------------------------------------------------------
+function Feld({ label, children, anker = null }) {
+  return (
+    <label className="nk-feld" data-anker={anker}>
+      <span className="nk-feld-l">{tt(label)}</span>
+      {children}
+    </label>
+  );
+}
+
+function PanelRahmen({ anker, titel, busy, onAbbrechen, onSenden, senden, kannSenden = true, children }) {
+  return (
+    <div className="nk-panel" data-anker={anker}>
+      <b className="nk-panel-t">{tt(titel)}</b>
+      {children}
+      <div className="nk-panel-akt">
+        <button type="button" className="nk-btn" onClick={onAbbrechen} disabled={busy}
+          data-anker="nk.panel.abbrechen">{tt("Abbrechen")}</button>
+        <button type="button" className="nk-btn nk-btn-stark" onClick={onSenden}
+          disabled={busy || !kannSenden} data-anker="nk.panel.senden">{tt(senden)}</button>
+      </div>
+    </div>
+  );
+}
+
+function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrechen, onPorte }) {
+  const [schwere, setSchwere] = useState("");
+  const [wesentlich, setWesentlich] = useState("");
+  const [begruendung, setBegruendung] = useState("");
+  const [eins, setEins] = useState("");
+  const [warum, setWarum] = useState(["", "", "", "", ""]);
+  const [ergebnis, setErgebnis] = useState("");
+  const [art, setArt] = useState("korrektur");
+  const [verantwortlich, setVerantwortlich] = useState("");
+  const [frist, setFrist] = useState("");
+  const [wirksam, setWirksam] = useState("");
+  const [nachweis, setNachweis] = useState("");
+
+  const id = n.id;
+
+  if (geste === "bewerten") {
+    return (
+      <PanelRahmen anker="nk.panel.bewerten" titel="Bewerten" senden="Bewertung festhalten"
+        busy={busy} onAbbrechen={onAbbrechen}
+        kannSenden={!!schwere && wesentlich !== ""}
+        onSenden={() => onPorte("bewerten", {
+          id, schwere, wesentlich: wesentlich === "ja", begruendung,
+        })}>
+        <Feld label="Schwere" anker="nk.panel.schwere">
+          <select className="nk-inp" value={schwere} onChange={(e) => setSchwere(e.target.value)}>
+            <option value="">{tt("Bitte wählen")}</option>
+            {NK_SCHWERE.map((s) => <option key={s} value={s}>{tt(SCHWERE_WORT[s])}</option>)}
+          </select>
+        </Feld>
+        <Feld label="Wesentlich im Sinne des Auftraggebers" anker="nk.panel.wesentlich">
+          <select className="nk-inp" value={wesentlich} onChange={(e) => setWesentlich(e.target.value)}>
+            <option value="">{tt("Bitte wählen")}</option>
+            <option value="ja">{tt("Ja")}</option>
+            <option value="nein">{tt("Nein")}</option>
+          </select>
+        </Feld>
+        <Feld label="Begründung" anker="nk.panel.begruendung">
+          <textarea className="nk-inp" rows={2} value={begruendung}
+            onChange={(e) => setBegruendung(e.target.value)} />
+        </Feld>
+      </PanelRahmen>
+    );
+  }
+
+  if (geste === "sofort") {
+    return (
+      <PanelRahmen anker="nk.panel.sofort" titel="Sofortmaßnahme" senden="Festhalten"
+        busy={busy} onAbbrechen={onAbbrechen} kannSenden={!!eins.trim()}
+        onSenden={() => onPorte("sofortmassnahme", { id, text: eins })}>
+        <Feld label="Was wurde sofort getan?" anker="nk.panel.sofort-text">
+          <textarea className="nk-inp" rows={2} value={eins} onChange={(e) => setEins(e.target.value)} />
+        </Feld>
+      </PanelRahmen>
+    );
+  }
+
+  if (geste === "ursache") {
+    return (
+      <PanelRahmen anker="nk.panel.ursache" titel="Ursachenanalyse" senden="Ursachen festhalten"
+        busy={busy} onAbbrechen={onAbbrechen} kannSenden={warum.some((w) => w.trim())}
+        onSenden={() => onPorte("ursacheFesthalten", {
+          id, warum: warum.map((w) => w.trim()).filter(Boolean), ergebnis,
+        })}>
+        {warum.map((w, i) => (
+          <Feld key={i} label="Warum?" anker={`nk.panel.warum.${i + 1}`}>
+            <input className="nk-inp" type="text" value={w}
+              onChange={(e) => setWarum(warum.map((x, j) => (j === i ? e.target.value : x)))} />
+          </Feld>
+        ))}
+        <Feld label="Ergebnis" anker="nk.panel.ergebnis">
+          <textarea className="nk-inp" rows={2} value={ergebnis}
+            onChange={(e) => setErgebnis(e.target.value)} />
+        </Feld>
+      </PanelRahmen>
+    );
+  }
+
+  if (geste === "massnahme") {
+    return (
+      <PanelRahmen anker="nk.panel.massnahme" titel="Maßnahme hinzufügen" senden="Maßnahme festhalten"
+        busy={busy} onAbbrechen={onAbbrechen}
+        kannSenden={!!eins.trim() && !!verantwortlich.trim() && !!frist}
+        onSenden={() => onPorte("massnahmeHinzufuegen", {
+          id, art, text: eins, verantwortlich, frist,
+        })}>
+        <Feld label="Art" anker="nk.panel.art">
+          <select className="nk-inp" value={art} onChange={(e) => setArt(e.target.value)}>
+            {NK_MASSNAHME_ART.map((a) => <option key={a} value={a}>{tt(ART_WORT[a])}</option>)}
+          </select>
+        </Feld>
+        <Feld label="Maßnahme" anker="nk.panel.massnahme-text">
+          <textarea className="nk-inp" rows={2} value={eins} onChange={(e) => setEins(e.target.value)} />
+        </Feld>
+        <Feld label="Verantwortlich" anker="nk.panel.verantwortlich">
+          <input className="nk-inp" type="text" list="nk-ma" value={verantwortlich}
+            onChange={(e) => setVerantwortlich(e.target.value)} />
+          <datalist id="nk-ma">
+            {(mitarbeiter || []).map((m) => <option key={m.id || m.name} value={m.name} />)}
+          </datalist>
+        </Feld>
+        <Feld label="Frist" anker="nk.panel.frist">
+          <input className="nk-inp" type="date" value={frist} onChange={(e) => setFrist(e.target.value)} />
+        </Feld>
+      </PanelRahmen>
+    );
+  }
+
+  if (geste === "korrektur") {
+    return (
+      <PanelRahmen anker="nk.panel.korrektur" titel="Erledigt melden" senden="Als erledigt melden"
+        busy={busy} onAbbrechen={onAbbrechen}
+        onSenden={() => onPorte("korrekturMelden", { id, massnahmeId, text: eins })}>
+        <p className="nk-panel-hinweis">
+          {tt("Eine gemeldete Korrektur schließt nichts: die Wirksamkeit wird getrennt geprüft.")}
+        </p>
+        <Feld label="Anmerkung" anker="nk.panel.korrektur-text">
+          <textarea className="nk-inp" rows={2} value={eins} onChange={(e) => setEins(e.target.value)} />
+        </Feld>
+      </PanelRahmen>
+    );
+  }
+
+  if (geste === "zuruecknehmen") {
+    return (
+      <PanelRahmen anker="nk.panel.zuruecknehmen" titel="Maßnahme zurückziehen" senden="Zurückziehen"
+        busy={busy} onAbbrechen={onAbbrechen} kannSenden={!!eins.trim()}
+        onSenden={() => onPorte("massnahmeZurueckziehen", { id, massnahmeId, grund: eins })}>
+        <Feld label="Grund" anker="nk.panel.ruecknahmegrund">
+          <textarea className="nk-inp" rows={2} value={eins} onChange={(e) => setEins(e.target.value)} />
+        </Feld>
+      </PanelRahmen>
+    );
+  }
+
+  if (geste === "wirksamkeit") {
+    return (
+      <PanelRahmen anker="nk.panel.wirksamkeit" titel="Wirksamkeit prüfen" senden="Prüfung festhalten"
+        busy={busy} onAbbrechen={onAbbrechen} kannSenden={wirksam !== "" && !!nachweis.trim()}
+        onSenden={() => onPorte("wirksamkeitPruefen", {
+          id, wirksam: wirksam === "ja", nachweis, text: eins,
+        })}>
+        <Feld label="Hat die Maßnahme gewirkt?" anker="nk.panel.wirksam">
+          <select className="nk-inp" value={wirksam} onChange={(e) => setWirksam(e.target.value)}>
+            <option value="">{tt("Bitte wählen")}</option>
+            <option value="ja">{tt("Ja, bestätigt")}</option>
+            <option value="nein">{tt("Nein, nicht wirksam")}</option>
+          </select>
+        </Feld>
+        <Feld label="Nachweis" anker="nk.panel.nachweis">
+          <input className="nk-inp" type="text" value={nachweis}
+            onChange={(e) => setNachweis(e.target.value)} />
+        </Feld>
+        <Feld label="Anmerkung" anker="nk.panel.wirksamkeit-text">
+          <textarea className="nk-inp" rows={2} value={eins} onChange={(e) => setEins(e.target.value)} />
+        </Feld>
+      </PanelRahmen>
+    );
+  }
+
+  if (geste === "schliessen") {
+    return (
+      <PanelRahmen anker="nk.panel.schliessen" titel="Dossier schließen" senden="Schließen"
+        busy={busy} onAbbrechen={onAbbrechen}
+        onSenden={() => onPorte("schliessen", { id, text: eins })}>
+        <p className="nk-panel-hinweis">
+          {tt("Geschlossen wird nur mit bestätigter Wirksamkeit. Fehlt sie, nennt die Ablehnung den Grund.")}
+        </p>
+        <Feld label="Anmerkung" anker="nk.panel.schliessen-text">
+          <textarea className="nk-inp" rows={2} value={eins} onChange={(e) => setEins(e.target.value)} />
+        </Feld>
+      </PanelRahmen>
+    );
+  }
+
+  if (geste === "wiedereroeffnen") {
+    return (
+      <PanelRahmen anker="nk.panel.wiedereroeffnen" titel="Wieder öffnen" senden="Wieder öffnen"
+        busy={busy} onAbbrechen={onAbbrechen} kannSenden={!!eins.trim()}
+        onSenden={() => onPorte("wiedereroeffnen", { id, grund: eins })}>
+        <Feld label="Grund" anker="nk.panel.oeffnungsgrund">
+          <textarea className="nk-inp" rows={2} value={eins} onChange={(e) => setEins(e.target.value)} />
+        </Feld>
+      </PanelRahmen>
+    );
+  }
+
+  return null;
+}
+
+// ------------------------------------------------------------
+//  LA SAISIE. Sept origines, trois sortes d'objet — celles que le refus du
+//  module nomme lui-même : « zu welcher Baustelle, Person oder Sache ».
+// ------------------------------------------------------------
+const ZIEL_ART = Object.freeze([
+  { art: "akte", wort: "Baustelle" },
+  { art: "person", wort: "Person" },
+  { art: "sache", wort: "Sache" },
+]);
+
+function ErfassenPanel({ baustellen, mitarbeiter, busy, onAbbrechen, onErfassen }) {
+  const [herkunft, setHerkunft] = useState("");
+  const [zielArt, setZielArt] = useState("akte");
+  const [zielId, setZielId] = useState("");
+  const [titel, setTitel] = useState("");
+  const [beschreibung, setBeschreibung] = useState("");
+
+  const kandidaten = zielArt === "akte"
+    ? (baustellen || []).map((b) => ({ id: b.id || b.name, name: b.name || b.id }))
+    : zielArt === "person"
+      ? (mitarbeiter || []).map((m) => ({ id: m.id || m.name, name: m.name || m.id }))
+      : [];
+
+  const bezeichnung = (kandidaten.find((k) => k.id === zielId) || {}).name || zielId;
+
+  return (
+    <PanelRahmen anker="nk.panel.erfassen" titel="Abweichung erfassen" senden="Erfassen"
+      busy={busy} onAbbrechen={onAbbrechen}
+      kannSenden={!!herkunft && !!titel.trim() && !!zielId.trim()}
+      onSenden={() => onErfassen({
+        herkunft, ziel: { art: zielArt, id: zielId, bezeichnung }, titel, beschreibung,
+      })}>
+      <Feld label="Herkunft" anker="nk.panel.herkunft">
+        <select className="nk-inp" value={herkunft} onChange={(e) => setHerkunft(e.target.value)}>
+          <option value="">{tt("Bitte wählen")}</option>
+          {Object.keys(NK_HERKUNFT).map((h) => (
+            <option key={h} value={h}>{tt(NK_HERKUNFT[h])}</option>
+          ))}
+        </select>
+      </Feld>
+      <Feld label="Bezug" anker="nk.panel.ziel-art">
+        <select className="nk-inp" value={zielArt}
+          onChange={(e) => { setZielArt(e.target.value); setZielId(""); }}>
+          {ZIEL_ART.map((z) => <option key={z.art} value={z.art}>{tt(z.wort)}</option>)}
+        </select>
+      </Feld>
+      <Feld label="Welcher Bezug?" anker="nk.panel.ziel">
+        {kandidaten.length
+          ? <select className="nk-inp" value={zielId} onChange={(e) => setZielId(e.target.value)}>
+            <option value="">{tt("Bitte wählen")}</option>
+            {kandidaten.map((k) => <option key={k.id} value={k.id}>{k.name}</option>)}
+          </select>
+          : <input className="nk-inp" type="text" value={zielId}
+            onChange={(e) => setZielId(e.target.value)} />}
+      </Feld>
+      <Feld label="Titel" anker="nk.panel.titel">
+        <input className="nk-inp" type="text" value={titel} onChange={(e) => setTitel(e.target.value)} />
+      </Feld>
+      <Feld label="Beschreibung" anker="nk.panel.beschreibung">
+        <textarea className="nk-inp" rows={3} value={beschreibung}
+          onChange={(e) => setBeschreibung(e.target.value)} />
+      </Feld>
+    </PanelRahmen>
+  );
+}
