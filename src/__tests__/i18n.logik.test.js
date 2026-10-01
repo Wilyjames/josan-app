@@ -81,12 +81,34 @@ const istFremderVordruck = (f) => VORDRUCK_DATEIEN.some((n) => String(f).endsWit
 // autre « anker.js » de la maison resterait sous ce banc.
 const REGISTRE_DATEIEN = [path.join("phasec", "anker.js")];
 const istAnkerRegister = (f) => REGISTRE_DATEIEN.some((n) => String(f).endsWith(n));
+
+// LE WORTLAUT D'UNE LETTRE QUI NOUS EST ADRESSÉE — 01.10.2026, mission G1.
+//
+// `lib/audit/db-anforderungen.js` porte les dix-sept exigences de la lettre de
+// la Deutsche Bahn du 29.09, reprises dans leur langue et dans leurs termes,
+// plus les quatre mots d'état de la matrice preuve contre exigence. Ce ne sont
+// ni des libellés d'écran, ni des statuts montrés à un Mitarbeiter, ni des
+// motifs de refus : c'est le texte d'un donneur d'ordre, cité pour que la
+// déclaration du 13.10 puisse se mesurer contre lui. « Einhaltung des
+// Arbeitszeitgesetzes » traduit en polonais ne protégerait personne et
+// répondrait à côté : l'auditeur relit SA phrase, pas la nôtre.
+//
+// MESURÉ, et c'est ce qui rend l'exclusion étroite : les dix-sept exigences ne
+// sont DÉJÀ plus concernées, leur champ ayant été renommé « anforderung » le
+// même jour parce que ce ne sont pas des titres. Ce que cette exclusion couvre
+// encore, mesuré en la retirant une fois : les quatre mots d'état de la matrice
+// (« Im System nachweisbar » et les trois autres) et deux descriptions de
+// preuve. Sa condition de sortie est écrite : le jour où un écran rendra cette
+// matrice, ces six textes deviendront des libellés d'écran et repasseront sous
+// ce banc ; la mission qui posera cet écran posera leurs traductions.
+const DB_BRIEF_DATEIEN = [path.join("audit", "db-anforderungen.js")];
+const istDbBrief = (f) => DB_BRIEF_DATEIEN.some((n) => String(f).endsWith(n));
 function fichiersLogique(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const f = path.join(dir, e.name);
     if (e.isDirectory()) return e.name === "__tests__" ? [] : fichiersLogique(f);
     return e.name.endsWith(".js") && !ECRITURE.test(f) && !istSaatWerkzeug(f) && !istFremderVordruck(f)
-      && !istAnkerRegister(f) ? [f] : [];
+      && !istAnkerRegister(f) && !istDbBrief(f) ? [f] : [];
   });
 }
 

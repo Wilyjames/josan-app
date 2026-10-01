@@ -101,6 +101,24 @@ function weltAC23(zusatz = {}) {
     // rendrait « nicht gemessen » et le banc du tri le dirait aussitôt. Une
     // liste vide EST une réponse : personne n'a décompté d'heures.
     lohnAbrechnungUngesehen: [],
+    // 30.09.2026 · Wortlaut 266 (L3) — LES SIX SOURCES DU
+    // LEISTUNGSNACHWEIS-POSTFACH. Même raison que la seizième ci-dessus : un
+    // monde entièrement mesuré doit répondre à TOUTES les sources, et une
+    // liste vide est une réponse. `lnLeistungOhneNachweis` est la source
+    // PRÉCISE de `ln_fehlt` (par `sid`, depuis le radar de couverture) ; elle
+    // passe devant `lnFehlt`, qui reste le repli quand le radar n'est pas lu.
+    lnLeistungOhneNachweis: [],
+    lnScanOhneZuordnung: [],
+    lnFreigabeOhneEmpfaenger: [],
+    lnUnterschriftFehlt: [],
+    lnRuecklaufZuPruefen: [],
+    lnZuordnungAbweichung: [],
+    // 01.10.2026 · S1 (Wortlaut 274) — LA VINGT-DEUXIÈME SOURCE. Même raison
+    // que les six du Postfach : un monde entièrement mesuré répond à TOUTES les
+    // sources, et une liste vide EST une réponse — « aucune obligation n'est
+    // découverte avant une affectation ». L'oublier ici rendrait
+    // « nicht gemessen » et le banc du tri le dirait aussitôt.
+    pflichtVorEinsatz: [],
     // 01.10.2026 · concept LN digital §3.2 et §3.5 — LA DIX-SEPTIÈME SOURCE, et
     // ce banc l'a réclamée tout seul : le monde « entièrement mesuré » n'était
     // plus entier, et l'entrée de la demande de correction sortait « nicht
@@ -125,21 +143,49 @@ describe("① la file reprend les huit sortes d'eskalationen et ferme les huit m
   // regards n'ont pas encore vu. Le compte reste exact, il a simplement
   // changé de valeur — et le code nouveau est nommé ici pour qu'une seizième
   // règle arrivée par accident rougisse toujours.
-  // 01.10.2026 · concept LN digital, palier 2 — DIX-SEPT. La liste était close
-  // à seize, et il a fallu revenir l'ouvrir : §3.2 et §3.5 posent la demande de
-  // correction — le terrain qui dit « Angaben stimmen nicht » et nomme des
-  // cellules, le client qui la demande depuis le mode client — et §9 la range
-  // parmi les exceptions du manager. Le compte reste exact, il change de
-  // valeur ; le code neuf est nommé ici pour qu'une dix-huitième règle arrivée
-  // par accident rougisse toujours.
-  it("dix-sept règles, pas une de plus, pas une de moins", () => {
-    expect(ENTSCHEIDUNG_REGELN.length).toBe(17);
+  // 30.09.2026 · L3 (Wortlaut 266) — VINGT ET UNE. Le
+  // Leistungsnachweis-Postfach ajoute CINQ règles, et pas une de plus : la
+  // sixième situation de son §8 (« prestation confirmée sans LN ») n'ouvre
+  // aucune règle, elle entre comme SOURCE de `ln_fehlt`. Le compte reste
+  // exact et fermé ; ce qui change, c'est sa valeur, et chaque règle neuve
+  // doit DIRE d'où elle vient, sinon ce banc rougit.
+  // 01.10.2026 · S1 (Wortlaut 274) — VINGT-DEUX. Le registre des obligations
+  // ajoute UNE règle, `pflicht_vor_einsatz`, et pas six : ses six familles
+  // d'obligations produisent UN seul fait (« une obligation applicable n'est
+  // pas couverte avant une affectation »), et la famille voyage dans la ligne.
+  // La garde ne faiblit pas, elle se précise : le code neuf est nommé ici, sa
+  // provenance est exigée, et une seconde règle du registre arrivée par
+  // accident rougirait toujours.
+  it("vingt-trois règles, pas une de plus, pas une de moins", () => {
+    expect(ENTSCHEIDUNG_REGELN.length).toBe(23);
     const codes = ENTSCHEIDUNG_REGELN.map((r) => r.regel);
-    expect(new Set(codes).size, "deux règles portent le même code").toBe(17);
+    expect(new Set(codes).size, "deux règles portent le même code").toBe(23);
     expect(codes, "la règle de l'update 16 manque")
       .toContain("lohn_abrechnung_ungesehen");
-    expect(codes, "la règle de la demande de correction du LN manque")
-      .toContain("ln_korrektur_angefordert");
+    // La règle du registre des obligations : UNE, nommée, et qui dit d'où elle
+    // vient. Une deuxième `wortlaut-274` serait une seconde vérité.
+    const registre = ENTSCHEIDUNG_REGELN.filter((r) => r.herkunft === "wortlaut-274");
+    expect(registre.map((r) => r.regel)).toEqual(["pflicht_vor_einsatz"]);
+    expect(regelVon("pflicht_vor_einsatz").quellen).toEqual(["pflichtVorEinsatz"]);
+    // Les cinq du Postfach, nommées une par une : une sixième arrivée par
+    // accident ne passerait pas.
+    const postfach = ENTSCHEIDUNG_REGELN.filter((r) => r.herkunft === "wortlaut-266");
+    expect(postfach.map((r) => r.regel).sort()).toEqual([
+      "ln_freigabe_ohne_empfaenger", "ln_ruecklauf_zu_pruefen",
+      "ln_scan_ohne_zuordnung", "ln_unterschrift_fehlt", "ln_zuordnung_abweichung",
+    ]);
+    // Et la sixième situation du §8 n'a PAS ouvert de règle : elle est une
+    // source de `ln_fehlt`, la plus précise, en tête.
+    expect(regelVon("ln_fehlt").quellen)
+      .toEqual(["lnLeistungOhneNachweis", "lnFehlt"]);
+    // 01.10.2026 · concept LN digital, palier 2 — VINGT-TROIS. La demande de
+    // correction du TERRAIN et du CLIENT (§3.2 et §3.5) ajoute UNE règle, et une
+    // seule : deux chemins, un même besoin de décision du Leistungsnachweis-
+    // Manager. Le §9 du concept la range expressément parmi ses exceptions
+    // (« correction demandée »). Comme les autres, elle DIT d'où elle vient.
+    const lnDigital = ENTSCHEIDUNG_REGELN.filter((r) => String(r.herkunft).startsWith("ln-digital-v1"));
+    expect(lnDigital.map((r) => r.regel)).toEqual(["ln_korrektur_angefordert"]);
+    expect(regelVon("ln_korrektur_angefordert").quellen).toEqual(["lnKorrekturAngefordert"]);
   });
 
   it("les huit sortes d'`eskalationen` sont toutes reprises, avec leur écran cible", () => {
@@ -181,27 +227,35 @@ describe("① la file reprend les huit sortes d'eskalationen et ferme les huit m
     expect(LUECKEN.length).toBe(8);
     for (const c of LUECKEN) expect(regelVon(c), `la règle ${c} manque`).toBeTruthy();
     // « LN à signer ou en retard (existe déjà : une seule règle, pas deux) » :
-    // les deux entrées du LN de ce §7.3 sont celles d'`eskalationen`, et il
-    // n'en naît pas une troisième POUR CE BESOIN-LÀ.
+    // les deux entrées du §7.3 sont celles d'`eskalationen`, et il n'en naît
+    // pas une troisième DE CE CÔTÉ-LÀ.
     //
-    // 01.10.2026 · concept LN digital §3.2, §3.5 et §5 — LA TROISIÈME ENTRÉE
-    // SUR L'ÉCRAN « ln » EST UN AUTRE FAIT, et c'est pour cela qu'elle existe.
-    // `ln_fehlt` dit qu'un Nachweis MANQUE ; `ln_abgelehnt` qu'il a été REFUSÉ
-    // deux fois. Aucune des deux ne dit qu'un Nachweis EXISTE, circule, et
-    // qu'une personne nommée demande la correction d'une cellule nommée. Le §5
-    // sépare explicitement les trois motifs (« “Refus du digital”, “demande de
-    // correction” et “refus du contenu” sont des motifs différents ») et le
-    // n°212 interdit d'écraser un écart par un autre. La rabattre sur
-    // `ln_abgelehnt` aurait donc appelé « refus » ce que personne n'a refusé.
-    // Ce que ce banc tient toujours : AUCUN BESOIN D'ACTION N'A DEUX RÈGLES.
+    // 30.09.2026 · L3 (Wortlaut 266) — LA GARDE NE FAIBLIT PAS, ELLE SE
+    // DÉCOUPE. Les règles qui visent l'écran « ln » viennent désormais de
+    // DEUX concepts : les deux du §7.3, et les cinq du
+    // Leistungsnachweis-Postfach. Ce banc les sépare par leur PROVENANCE
+    // déclarée au lieu de les compter en bloc : une règle du §7.3 ajoutée en
+    // douce rougit toujours ici, et une règle du Postfach qui oublierait de
+    // dire d'où elle vient rougit aussi.
     const lnRegeln = ENTSCHEIDUNG_REGELN.filter((r) => r.ziel === "ln");
-    expect(lnRegeln.map((r) => r.regel).sort())
-      .toEqual(["ln_abgelehnt", "ln_fehlt", "ln_korrektur_angefordert"]);
-    // TÉMOIN : les trois lisent des sources DIFFÉRENTES. Deux règles qui
-    // liraient la même source seraient deux vérités sur un même fait.
-    const quellen = lnRegeln.flatMap((r) => r.quellen);
-    expect(new Set(quellen).size, "deux règles du LN lisent la même source")
-      .toBe(quellen.length);
+    expect(lnRegeln.filter((r) => r.herkunft !== "wortlaut-266").map((r) => r.regel).sort())
+      .toEqual(["ln_abgelehnt", "ln_fehlt"]);
+    expect(lnRegeln.filter((r) => r.herkunft === "wortlaut-266")).toHaveLength(5);
+    // 01.10.2026 · concept LN digital §3.2, §3.5 et §5 — LA TROISIÈME
+    // PROVENANCE. `ln_fehlt` dit qu'un Nachweis MANQUE ; `ln_abgelehnt` qu'il a
+    // été REFUSÉ deux fois ; les cinq du Postfach disent où il en est de son
+    // rangement et de son retour. Aucune ne dit qu'une personne nommée demande
+    // la correction d'une cellule nommée, et le §5 sépare explicitement les
+    // trois motifs (« “Refus du digital”, “demande de correction” et “refus du
+    // contenu” sont des motifs différents »). La rabattre sur `ln_abgelehnt`
+    // aurait appelé « refus » ce que personne n'a refusé.
+    expect(lnRegeln.filter((r) => String(r.herkunft).startsWith("ln-digital-v1")).map((r) => r.regel))
+      .toEqual(["ln_korrektur_angefordert"]);
+    // TÉMOIN : aucune de ces règles ne lit la source d'une autre. Deux règles
+    // sur une même source seraient deux vérités sur un même fait.
+    const lnQuellen = lnRegeln.flatMap((r) => r.quellen);
+    expect(new Set(lnQuellen).size, "deux règles du LN lisent la même source")
+      .toBe(lnQuellen.length);
   });
 
   it("aucune phrase ne porte un nombre ni un nom — sinon elle n'est plus une clé", () => {
@@ -248,13 +302,12 @@ describe("② une source muette dit « nicht gemessen », jamais zéro", () => {
     expect(quelleLesen([]).art).toBe("liste");
   });
 
-  // 01.10.2026 — DIX-SEPT, et le nombre est celui des règles, pas un second
-  // compte : une règle ajoutée sans source ferait une entrée muette de plus, et
-  // c'est précisément ce que ce banc doit continuer d'exiger.
-  it("un monde vide rend DIX-SEPT « nicht gemessen », et aucun fait", () => {
+  it("un monde vide rend AUTANT de « nicht gemessen » que la file a de règles", () => {
     const f = entscheidungen({ jetzt: JETZT });
+    // Le nombre se DÉRIVE de la file : une règle ajoutée sans source ferait
+    // une entrée muette de plus, et c'est ce que ce banc doit exiger — pas un
+    // second compte écrit en dur, qui doublerait celui du cas ①.
     expect(f.length).toBe(ENTSCHEIDUNG_REGELN.length);
-    expect(f.length).toBe(17);
     expect(f.every((e) => e.nichtGemessen)).toBe(true);
     expect(f.every((e) => e.anzahl === null)).toBe(true);
     for (const e of f) expect(e.text).toContain(NICHT_GEMESSEN);

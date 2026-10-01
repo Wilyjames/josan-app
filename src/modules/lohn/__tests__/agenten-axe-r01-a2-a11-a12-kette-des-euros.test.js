@@ -124,7 +124,27 @@ describe("R01 · A2 — le chiffre d'aout suivi de bout en bout", () => {
     // recopiee. Un renumerotage ne peut donc pas diverger en silence.
     const { readFileSync } = await import("node:fs");
     const app = readFileSync("src/legacy/App.jsx", "utf8");
-    expect(app).toContain('import { KATEGORIE_LOHNART } from "../modules/lohn/logic.js"');
+    // 01.10.2026 · I1 (update 10) — LA MESURE SUIT L'INTENTION, PAS LA GRAPHIE.
+    //
+    // Cette ligne exigeait la chaîne EXACTE `import { KATEGORIE_LOHNART } from
+    // …`. L'update 10 fait entrer `normLohnKonfig` par la même porte — la vraie
+    // Konfig du Lohn, sans laquelle le Lohn-Monat recalculait l'Ausfall autrement
+    // que l'entrée « Lohn (automatisch) » (n°233) — et le banc a rougi sur un
+    // nom de plus dans l'accolade, pas sur une divergence de chiffres.
+    //
+    // CE QUI EST MESURÉ MAINTENANT EST PLUS STRICT, pas moins :
+    //  ① la table est IMPORTÉE de `modules/lohn/logic.js`, d'où qu'elle vienne
+    //     dans l'accolade ;
+    //  ② elle n'est RECOPIÉE nulle part dans App.jsx — aucun des quatre
+    //     numéros de Lohnart n'y est écrit en littéral à côté de sa catégorie.
+    //     C'est exactement ce que la phrase du banc promettait (« importee et
+    //     non recopiee ») et que la chaîne exacte ne vérifiait pas.
+    const importLigne = /import\s*\{[^}]*\bKATEGORIE_LOHNART\b[^}]*\}\s*from\s*"\.\.\/modules\/lohn\/logic\.js"/;
+    expect(app).toMatch(importLigne);
+    // ② la table n'est pas réécrite à la main dans l'écran legacy.
+    for (const [kat, la] of Object.entries(KATEGORIE_LOHNART)) {
+      expect(app).not.toMatch(new RegExp(`${kat}\\s*:\\s*${la}\\b`));
+    }
     expect(KATEGORIE_LOHNART).toEqual({ up: 1001, krank: 1002, urlaub: 1003, feiertag: 1004 });
   });
 });

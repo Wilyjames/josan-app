@@ -46,7 +46,8 @@
 // ============================================================
 import { gleicherName } from "../format.js";
 import {
-  normDokument, refus, offenePflicht, dokumentZelle,
+  normDokument, refus, offenePflicht, dokumentZelle, entscheidungEintrag,
+  D_FREIGABE, D_FREIGABE_ZURUECK, D_ANGENOMMEN, D_KORREKTUR,
   Z_ENTWURF, Z_ZU_ERGAENZEN, Z_GESENDET, Z_ZURUECK,
   Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT,
 } from "./objekt.js";
@@ -106,7 +107,7 @@ export function freigabePflichtPruefen(dokument, gabarit) {
   if (!d) return refus("unbekanntes_dokument");
   const offen = offenePflicht(d);
   if (offen.length) {
-    return refus("freigabe_pflichtangaben_offen", {
+    return refus("pflichtfelder_offen", {
       pruefung: FREIGABE_PRUEFUNG.PFLICHT, felder: offen.map((o) => o.label),
     });
   }
@@ -302,32 +303,51 @@ export function freigabePruefen(dokument, gabarit, { plan = null, einsaetze = nu
 }
 
 /**
- *  LA DÉCISION RANGÉE SUR LA VERSION. `von` est une PERSONNE : le nom vient de
- *  l'appelant qui l'a passé par `akteurPerson` (n°159 — un libellé de profil
- *  n'est pas quelqu'un). `dateiId` et `empreinte` désignent le PDF CONTRÔLÉ,
- *  celui que le manager a vu : c'est sur lui que les signatures porteront, et
- *  son empreinte est celle de l'`ausgabe` (nachtrag 3), jamais un second
- *  hachage.
+ *  ============================================================
+ *  LA LIBÉRATION EST UNE DÉCISION, ET LA LISTE DES DÉCISIONS EST CELLE DE
+ *  WORTLAUT 266 (convergence du 01.10 avec l'agent L3).
+ *
+ *  Ce fichier avait d'abord son propre champ `freigabe` sur la version. L3
+ *  avait déjà posé, et fusionné, un modèle de DÉCISIONS sur la version —
+ *  `entscheidungen: [{ art, am, von, version, grund, beweise, … }]`, dont
+ *  l'une des sortes est précisément `freigabe`. Deux endroits pour un même
+ *  fait auraient divergé au premier correctif, et l'un des deux aurait fini
+ *  par mentir. Le champ est parti ; ce qui reste, ce sont des LECTURES.
+ *
+ *  CE QUE LE PALIER 2 AJOUTE, ET QUI N'ÉTAIT PAS LÀ : les quatre
+ *  vérifications du §3.3 avant la décision, le PDF CONTRÔLÉ rangé avec son
+ *  empreinte (dans `nachher`), les quatre codes de vérification inscrits
+ *  comme preuves examinées (dans `beweise`), et le RETRAIT — une décision de
+ *  plus, parce qu'« une décision ne s'efface pas ».
+ *  ============================================================
  */
-export function freigabeEintrag({ von = null, am = null, version = null, dateiId = null, empreinte = null, pruefungen = null } = {}) {
-  const e = {
-    von: txt(von) || null, am: txt(am) || null,
-    version: Number(version) > 0 ? Number(version) : null,
-    dateiId: txt(dateiId) || null,
-    empreinte: txt(empreinte) || null,
-    pruefungen: liste(pruefungen) ? liste(pruefungen).map(txt).filter(Boolean) : null,
-  };
-  return e.von && e.am && e.version && e.dateiId ? e : null;
-}
 
-/** La libération de CETTE version, ou `null`. Une libération rangée sur une
- *  autre version ne vaut pas pour celle-ci : c'est tout le point du §6.1. */
+/** La libération de CETTE version, ou `null`. Deux raisons de rendre `null` :
+ *  aucune libération n'a été posée, ou la DERNIÈRE décision de la paire
+ *  (libération, retrait) est un retrait. Une libération rangée sur une AUTRE
+ *  version ne vaut pas non plus pour celle-ci : c'est tout le point du §6.1. */
 export function freigabeStand(dokument) {
   const d = normDokument(dokument);
-  if (!d || !d.freigabe) return null;
-  const f = freigabeEintrag(d.freigabe);
-  if (!f || f.version !== d.version) return null;
-  return { ...f, label: BEREIT_ZUR_UNTERSCHRIFT };
+  if (!d) return null;
+  const paar = d.entscheidungen
+    .map(entscheidungEintrag).filter(Boolean)
+    .filter((e) => (e.art === D_FREIGABE || e.art === D_FREIGABE_ZURUECK) && e.version === d.version);
+  const letzte = paar.length ? paar[paar.length - 1] : null;
+  if (!letzte || letzte.art !== D_FREIGABE) return null;
+  const n = letzte.nachher && typeof letzte.nachher === "object" ? letzte.nachher : null;
+  return {
+    von: letzte.von, am: letzte.am, version: letzte.version, grund: letzte.grund,
+    // Le PDF CONTRÔLÉ — celui que le manager a vu — et son empreinte. C'est
+    // sur CE contenu que les signatures porteront, et l'empreinte est celle de
+    // l'`ausgabe` (nachtrag 3), jamais un second hachage.
+    dateiId: n && txt(n.dateiId) ? txt(n.dateiId) : null,
+    empreinte: n && txt(n.empreinte) ? txt(n.empreinte) : null,
+    // Les quatre vérifications réellement passées, inscrites comme preuves
+    // examinées. `null` = la décision ne les nomme pas (une libération posée
+    // par une version du code d'avant le palier 2) ; ce n'est pas « aucune ».
+    pruefungen: letzte.beweise,
+    label: BEREIT_ZUR_UNTERSCHRIFT,
+  };
 }
 
 /** « Bereit zur Unterschrift » se LIT, il ne se stocke pas comme un état. */
@@ -337,23 +357,35 @@ export const istFreigegeben = (dokument) => !!freigabeStand(dokument);
  *  LE RETRAIT DE LA LIBÉRATION — « Une modification ultérieure du brouillon
  *  retire cette libération » (§3.3).
  *
+ *  IL N'EFFACE RIEN. La règle du Wortlaut 266 est nette : « une décision ne
+ *  s'efface pas ». Effacer l'entrée aurait fait disparaître du dossier le fait
+ *  qu'un manager avait, à telle heure, libéré ce contenu-là. Le retrait est
+ *  donc une décision de PLUS, ajoutée à la suite, et `freigabeStand` lit la
+ *  dernière des deux.
+ *
  *  Rend `null` quand il n'y avait rien à retirer (et c'est une réponse, pas un
- *  refus), sinon `{ dokument, freigabe }` : le document sans sa libération, et
- *  la libération retirée, pour que la trace la nomme. Le retrait est un FAIT
- *  tracé : la porte écrit son code d'action avec `von` et `grund`.
+ *  refus), sinon `{ dokument, freigabe, eintrag }` : le document avec le
+ *  retrait inscrit, la libération qui ne vaut plus, et l'entrée posée.
  */
 export function freigabeZuruecknehmen(dokument, { am = null, von = null, grund = "" } = {}) {
   const d = normDokument(dokument);
   if (!d) return null;
   const alt = freigabeStand(d);
   if (!alt) return null;
+  const eintrag = entscheidungEintrag({
+    art: D_FREIGABE_ZURUECK, am: txt(am), von: txt(von), version: d.version,
+    grund: txt(grund) || "Freigabe zur Unterschrift zurückgenommen",
+  });
+  // Sans auteur ni heure, ce n'est pas une décision : plutôt que d'effacer la
+  // libération en silence, on ne touche à rien et on le dit par `null`.
+  if (!eintrag) return null;
   const schritt = {
     von: d.zustand, nach: d.zustand, am: txt(am) || null, wer: txt(von) || null,
-    grund: txt(grund) || "Freigabe zur Unterschrift zurückgenommen",
+    grund: eintrag.grund,
   };
   return {
-    dokument: { ...d, freigabe: null, verlauf: [...d.verlauf, schritt] },
-    freigabe: alt,
+    dokument: { ...d, entscheidungen: [...d.entscheidungen, eintrag], verlauf: [...d.verlauf, schritt] },
+    freigabe: alt, eintrag,
   };
 }
 
@@ -519,7 +551,19 @@ export function umlaufStand(dokument) {
  *              prestation » (§3.5). Il n'ouvre donc AUCUNE tâche de correction
  *              pour le manager : rien n'est à corriger.
  */
-export const KORREKTUR_ANFRAGE_ART = Object.freeze({ FELD: "feld", KUNDE: "kunde", PAPIER: "papier" });
+/**
+ *  QUATRE ARTS, ET LA DIRECTION EST LE POINT.
+ *
+ *  Wortlaut 266 (§4) a posé la demande du MANAGER : il demande au terrain la
+ *  zone ou la pièce qui manque. Le concept LN digital pose les trois autres, et
+ *  elles vont dans l'AUTRE sens — le terrain, puis le client, demandent au
+ *  manager. La direction n'est pas devinable du reste de l'entrée, et une tâche
+ *  posée au mauvais acteur ne serait jamais faite : c'est pour cela que
+ *  `anfrageArt` existe sur la décision, et qu'il est NOMMÉ.
+ */
+export const KORREKTUR_ANFRAGE_ART = Object.freeze({
+  MANAGER: "manager", FELD: "feld", KUNDE: "kunde", PAPIER: "papier",
+});
 const ANFRAGE_ARTEN = Object.freeze(Object.values(KORREKTUR_ANFRAGE_ART));
 
 /** Le titre de chaque motif, tel qu'un écran le montre. Le choix du papier
@@ -527,6 +571,7 @@ const ANFRAGE_ARTEN = Object.freeze(Object.values(KORREKTUR_ANFRAGE_ART));
  *  ni comme un refus de la prestation (§3.5). Tenu par un banc, comme
  *  `DIMENSION_LABEL`, et pour la même raison. */
 export const KORREKTUR_ANFRAGE_LABEL = Object.freeze({
+  [KORREKTUR_ANFRAGE_ART.MANAGER]: "Vom Manager: Korrektur angefordert",
   [KORREKTUR_ANFRAGE_ART.FELD]: "Vom Feld: Angaben stimmen nicht",
   [KORREKTUR_ANFRAGE_ART.KUNDE]: "Vom Kunden: Korrektur angefordert",
   [KORREKTUR_ANFRAGE_ART.PAPIER]: "Auf Papier unterschreiben",
@@ -539,40 +584,43 @@ export const KORREKTUR_ANFRAGE_LAGE = Object.freeze({
   kanal: "Kein Leistungsabbruch — nur der Weg ändert sich",
 });
 
-export function korrekturAnfrageEintrag({ art = null, von = null, am = null, version = null, zellen = null, grund = "" } = {}) {
-  const a = txt(art);
-  if (!ANFRAGE_ARTEN.includes(a)) return null;
-  const zel = liste(zellen);
-  const e = {
-    art: a, von: txt(von) || null, am: txt(am) || null,
-    version: Number(version) > 0 ? Number(version) : null,
+/**
+ *  UNE DEMANDE, LUE D'UNE DÉCISION. L'écrivain est `entscheidungEintrag`
+ *  (objekt.js, Wortlaut 266) : cette fonction ne RANGE rien, elle TRADUIT une
+ *  décision de sorte `korrektur_angefordert` en ce qu'un lecteur en attend —
+ *  son art, ses cellules nommées, et les deux choses qu'il ne doit pas avoir à
+ *  redéduire lui-même.
+ *
+ *  `null` quand ce n'en est pas une : une autre sorte, un art inconnu, ou pas
+ *  de motif. Une demande sans motif n'est pas une demande (« un refus exige son
+ *  motif », 09.08) : une tâche posée au manager sans dire ce qui cloche
+ *  l'enverrait relire tout le document.
+ */
+export function korrekturAnfrageAusEntscheidung(e) {
+  const n = entscheidungEintrag(e);
+  if (!n || n.art !== D_KORREKTUR) return null;
+  const a = ANFRAGE_ARTEN.includes(n.anfrageArt) ? n.anfrageArt : null;
+  if (!a || !n.grund) return null;
+  return {
+    art: a, von: n.von, am: n.am, version: n.version, grund: n.grund,
     // `null` = le demandeur n'a nommé AUCUNE cellule (il parle du document) ;
-    // `[]` = il a ouvert la liste et n'en a coché aucune. Les deux ne se
-    // lisent pas pareil, et une demande sans cellule reste une demande.
-    zellen: zel === null ? null : zel.map((z) => ({
-      tabelle: txt(z && z.tabelle) || null,
-      zeile: Number.isInteger(Number(z && z.zeile)) ? Number(z.zeile) : null,
-      feld: txt(z && z.feld) || null,
-    })),
-    grund: txt(grund),
+    // `[]` = il a ouvert la liste et n'en a coché aucune. Les deux ne se lisent
+    // pas pareil, et une demande sans cellule reste une demande.
+    zellen: n.zellen,
     // Posé ICI, pour qu'aucun lecteur n'ait à le redéduire : un refus du
     // digital n'est pas un refus de la prestation, et il n'ouvre pas de tâche.
     keineLeistungsablehnung: true,
     aufgabe: a !== KORREKTUR_ANFRAGE_ART.PAPIER,
   };
-  // Une demande SANS MOTIF n'est pas une demande : « un refus exige son
-  // motif » (règle de la maison du 09.08), et une tâche posée au manager sans
-  // dire ce qui cloche l'enverrait relire tout le document.
-  return e.am && e.grund ? e : null;
 }
 
 /** Les demandes de CETTE version, dans l'ordre où elles sont arrivées.
- *  `null` = rien n'a été relevé ; `[]` = relevé, aucune demande. */
+ *  `null` = le document n'a pas été lu ; `[]` = lu, aucune demande. */
 export function korrekturAnfragen(dokument) {
   const d = normDokument(dokument);
-  if (!d || d.korrekturAnfragen === null) return null;
-  return d.korrekturAnfragen
-    .map(korrekturAnfrageEintrag).filter(Boolean)
+  if (!d) return null;
+  return d.entscheidungen
+    .map(korrekturAnfrageAusEntscheidung).filter(Boolean)
     .filter((a) => a.version === null || a.version === d.version);
 }
 
@@ -869,8 +917,8 @@ export function dokumentDimensionen(dok, gabarit, einsaetze = [], { kette = null
 
   // ------------------------------------------------------------
   //  CONTRÔLE DU MANAGER — « Une signature complète ne déclenche NI acceptation
-  //  du manager NI facturation automatique » (§3.6), et c'est un piège que ce
-  //  fichier est tombé dedans au premier jet.
+  //  du manager NI facturation automatique » (§3.6), et c'est un piège dans
+  //  lequel ce fichier est tombé au premier jet.
   //
   //  Un Leistungsnachweis dont toutes les zones digitales sont signées passe
   //  « unterschrieben » : c'est la seconde route de la règle ③ d'objekt.js, et
@@ -879,27 +927,36 @@ export function dokumentDimensionen(dok, gabarit, einsaetze = [], { kette = null
   //  §3.6 interdit en toutes lettres (« Il contrôle le retour avant de
   //  l'accepter pour la suite du traitement »).
   //
-  //  LA DIFFÉRENCE SE LIT SUR LES FAITS, sans huitième état. La route MANUELLE
-  //  vers « unterschrieben » exige une pièce de retour déposée
-  //  (`uebergangPruefen`, refus `keine_unterschrift_ohne_rueckgabe`) : c'est un
-  //  humain qui a lu la pièce et décidé. La route de l'APP, elle, n'en a pas.
-  //  Donc : « unterschrieben » AVEC pièce, ou « archiviert » = décision du
-  //  manager ; « unterschrieben » SANS pièce = le dossier attend encore son
-  //  regard.
+  //  L'ACCEPTATION EST UNE DÉCISION, ET ELLE SE LIT COMME TELLE. Wortlaut 266 :
+  //  « Contrôle manager : à contrôler, correction demandée, accepté — DÉCISION
+  //  EXPLICITE AVEC AUTEUR ET DATE », et « l'acceptation identifie la version et
+  //  les preuves examinées ». La porte `akzeptieren` (L3) l'inscrit. Lire l'état
+  //  pour la deviner était une déduction de plus, et une déduction de moins vaut
+  //  mieux qu'un badge juste par accident.
+  //
+  //  LA DERNIÈRE DES DEUX DÉCISIONS DÉCIDE : une acceptation suivie d'une
+  //  correction demandée rouvre le contrôle (« une acceptation affectée est à
+  //  réexaminer »), et l'inverse le referme.
   // ------------------------------------------------------------
-  const managerHatEntschieden = d.zustand === Z_ARCHIVIERT
-    || (d.zustand === Z_UNTERSCHRIEBEN && !!pieceRueck);
+  const kontrollEntscheidungen = d.entscheidungen
+    .map(entscheidungEintrag).filter(Boolean)
+    .filter((e) => (e.art === D_ANGENOMMEN || e.art === D_KORREKTUR) && e.version === d.version);
+  const letzteKontrolle = kontrollEntscheidungen.length
+    ? kontrollEntscheidungen[kontrollEntscheidungen.length - 1] : null;
+  const angenommen = letzteKontrolle && letzteKontrolle.art === D_ANGENOMMEN
+    ? letzteKontrolle
+    // Un document ARCHIVÉ est clos : c'est une décision, prise par la porte
+    // d'état, et elle ne se relit pas comme « à contrôler ».
+    : (d.zustand === Z_ARCHIVIERT ? { von: null, am: null, beweise: null } : null);
   const kontrolle = d.zustand === Z_ABGELEHNT
     ? dim("kontrolle", "abgelehnt", { zustand: d.zustand })
     : anfragen !== null && anfragen.length
       ? dim("kontrolle", "korrektur_angefordert", { anfragen: anfragen.map((a) => ({ art: a.art, von: a.von, am: a.am, grund: a.grund })) })
-      : managerHatEntschieden
-        ? dim("kontrolle", "angenommen", { zustand: d.zustand, nachweis: pieceRueck ? pieceRueck.dateiId : null })
+      : angenommen
+        ? dim("kontrolle", "angenommen", { von: angenommen.von, am: angenommen.am, beweise: angenommen.beweise })
         : (rueck || pieceRueck || d.zustand === Z_ZURUECK || d.zustand === Z_UNTERSCHRIEBEN)
           ? dim("kontrolle", "zu_pruefen", { seit: (rueck && rueck.am) || (pieceRueck && pieceRueck.am) || null })
-          : anfragen === null
-            ? dim("kontrolle", "nicht_gemessen", null)
-            : dim("kontrolle", "zu_pruefen", null);
+          : dim("kontrolle", "nicht_gemessen", null);
 
   // ---- LA PHRASE DE SYNTHÈSE ----
   // Elle se COMPOSE de clés, elle ne s'écrit pas : « Kunde unterschrieben —

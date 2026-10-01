@@ -15,9 +15,12 @@ import { tt } from "../../../i18n.js";
 import { unterkunftRepository, unterkunftZuordnungRepository,
   unterkunftVertragRepository, unterkunftZahlungRepository,
   unterkunftRegelnRepository, unterkunftEntscheidungRepository, UNTERKUNFT_QK } from "../repository.js";
-import { REGELN_STANDARD, maUnterkunftAm, kapazitaetsBilanz, unterkunftStatus } from "../logic.js";
+// 01.10.2026 — `bettFuerBaustelle` remplace `maUnterkunftAm` NU : un lit
+// rattaché à un AUTRE chantier n'est pas un lit ici, et cet écran le prenait
+// pour tel (le dossier sortait en « Unterkunft vorhanden » sans comparaison).
+import { REGELN_STANDARD, bettFuerBaustelle, kapazitaetsBilanz, unterkunftStatus } from "../logic.js";
 import { niemandVorOrt } from "../../../lib/woche.js";
-import { gleicherName } from "../../../lib/format.js";
+import { clean, gleicherName } from "../../../lib/format.js";
 import { dayDate, isoDay, heuteIso } from "../../../lib/dates.js";
 import { naehe, distanceKm } from "../../../lib/geo.js";
 // F2 (update 13, Wortlaut 219) : la Schicht de nuit se lit dans l'horaire du
@@ -33,6 +36,13 @@ import { tankProTagAusVerlauf, kmEinfachAusAnfragen } from "../tankgeld.js";
 // Entscheidung ne la lisait pas, et 17 dossiers de la démo sur 21 restaient
 // « Entfernung unbekannt ». Même porte de lecture que le Wochenplan.
 import { distanzRepository, DISTANZ_QK } from "../../einsatzsteuerung/repository.js";
+// 01.10.2026 : le rôle du jour dans la voiture — un passager ne paie pas le
+// carburant de celui qui conduit (concept Unterkunft et Tankgeld, §8). La
+// SOURCE est celle de la pastille F / M du Wochenplan : les Fahrgemeinschaften
+// VALIDÉES, plus les propositions pour les distinguer d'un covoiturage
+// confirmé. Pas de second magasin, pas de second avis.
+import { fahrgemeinschaftenRepository, fgVorschlagRepository } from "../../fahrgemeinschaft/repository.js";
+import { rolleAufTagen } from "../../fahrgemeinschaft/logic.js";
 import { planungsDistanz, MATRIX_ART } from "../../einsatzsteuerung/logic.js";
 // WORTLAUT 273 ② : la consommation programmée du Fuhrpark, la même que
 // lit la demande de carburant (KraftstoffAnfrage).
@@ -81,6 +91,18 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   const tankAnfragen = qK.isSuccess && qK.data && Array.isArray(qK.data.anfragen) ? qK.data.anfragen : null;
   const qD = useQuery({ queryKey: DISTANZ_QK, queryFn: () => distanzRepository.lesen() });
   const distanzMatrix = qD.data || null;
+  // 01.10.2026 — LES VOITURES DU COVOITURAGE (concept §8 : « carburant par
+  // véhicule et trajet, hébergement selon les personnes »). Les MÊMES clés que
+  // la pastille F / M du Wochenplan, pour qu'un seul avis existe sur « qui
+  // conduit ». `null` tant que la lecture n'a pas abouti : sans elle on ne
+  // conclut pas qu'un homme conduit lui-même, et `rolleAufTagen` rend alors
+  // `gemessen: false`.
+  const qFG = useQuery({ queryKey: ["fahrgemeinschaft", "bestaetigt"],
+    queryFn: () => fahrgemeinschaftenRepository.liste() });
+  const qFGV = useQuery({ queryKey: ["fahrgemeinschaft", "vorschlaege"],
+    queryFn: () => fgVorschlagRepository.liste() });
+  const fgListe = qFG.isSuccess && Array.isArray(qFG.data) ? qFG.data : null;
+  const fgVorschlaege = useMemo(() => (qFGV.data || []), [qFGV.data]);
   // Concept du 30.09, §3 : « Ajouter manuellement un candidat ». Ils vivent
   // dans la clé des décisions, et rejoignent les cas tirés du plan.
   const qKand = useQuery({ queryKey: ["unterkunft", "entscheidung-kandidaten"],
@@ -197,10 +219,23 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
     }
     return [...je.values()].map((e) => {
       const ma = mitarbeiter.find((x) => gleicherName(x.name, e.name)) || null;
-      const start = (ma && ma.start) || "";
       const adr = baustellenAdr[e.baustelle] || "";
       const tage = [...e.tage].sort();
-      const hat = maUnterkunftAm(unterkuenfte, (ma && ma.id) || e.name, tage[0] || heute);
+      // 01.10.2026 — LE LIT SE LIT AVEC SA BAUSTELLE. `maUnterkunftAm` nu
+      // rendait un lit rattaché à un AUTRE chantier, et le dossier sortait en
+      // « Unterkunft vorhanden » sans qu'aucune comparaison ait lieu : le cas
+      // que la clause 269 vise, précisément. `bettFuerBaustelle` sépare les
+      // deux faits (logic.js) et la colonne 🏠 du Wochenplan les sépare déjà
+      // depuis le n°149.
+      const bett = bettFuerBaustelle(unterkuenfte, (ma && ma.id) || e.name, tage[0] || heute, e.baustelle);
+      // LE POINT DE DÉPART SUIT L'HOMME, PAS SA FICHE. S'il dort déjà dans un
+      // logement (pour un autre chantier), sa route quotidienne part de là —
+      // mesurer depuis son domicile comparerait deux routes dont aucune n'est
+      // la sienne. C'est le cas « départ depuis une Unterkunft actuelle » que
+      // le concept du 30.09 laissait ouvert en §8, et c'est la même règle que
+      // la Fahrgemeinschaft applique déjà (`startpunktVon`).
+      const startQuelle = bett.andere && clean(bett.andere.adresse) ? "unterkunft" : "wohnort";
+      const start = startQuelle === "unterkunft" ? clean(bett.andere.adresse) : ((ma && ma.start) || "");
       const mess = gemessen[`${e.baustelle}\u0000${e.name}`] || null;
       // LA DISTANCE, sans bouton quand elle existe déjà : la mesure faite ici
       // d'abord, puis la matrice du Wochenplan si elle est RELEVÉE (une
@@ -222,16 +257,24 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
         baustelle: e.baustelle, tage, nachtSchicht: e.nacht === true,
         routeKm, routeMinuten: null,
         plzStufe: (start && adr) ? (naehe(start, adr).stufe || "") : "",
-        vorhandeneUnterkunft: hat ? hat.unterkunft : null,
+        vorhandeneUnterkunft: bett.hier,
+        andereUnterkunft: bett.andere,
         freiePlaetze: freie, heute,
         tankProTag: verlauf.proTag, tankTage: verlauf.tage,
+        // 01.10.2026 — SON RÔLE DANS LA VOITURE, sur SES jours planifiés.
+        // `gemessen: false` quand la lecture n'a pas abouti : l'écran ne
+        // conclura pas qu'il conduit lui-même faute d'avoir lu les voitures.
+        fgRolle: rolleAufTagen({ fahrgemeinschaften: fgListe, vorschlaege: fgVorschlaege,
+          maIdOderName: (ma && ma.id) || e.name, tage, baustelle: e.baustelle }),
         manuell: e.manuell || null,
         // L'adresse de départ NE SORT PAS d'ici : elle sert à mesurer, et la
-        // mesure rend un nombre de kilomètres, jamais une adresse.
-        _start: start, _ziel: adr,
+        // mesure rend un nombre de kilomètres, jamais une adresse. La SOURCE
+        // du départ, elle, se dit — « depuis le logement » n'est pas une
+        // adresse, c'est le fait qui explique le chiffre.
+        _start: start, _ziel: adr, startQuelle,
       };
     });
-  }, [weeks, mitarbeiter, baustellenAdr, unterkuenfte, zuordnungen, gemessen, tankAnfragen, kandidaten, distanzMatrix]);
+  }, [weeks, mitarbeiter, baustellenAdr, unterkuenfte, zuordnungen, gemessen, tankAnfragen, kandidaten, distanzMatrix, fgListe, fgVorschlaege]);
 
   /** La mesure d'UN itinéraire, sur demande. Un échec ne fabrique pas un
    *  chiffre : il laisse `unbekannt` et le dit. */

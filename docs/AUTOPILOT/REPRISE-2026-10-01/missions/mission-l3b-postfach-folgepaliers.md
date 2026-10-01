@@ -11,3 +11,10 @@ Les sections §7 à §13 telles qu'écrites, chacune avec ses bancs à deux éta
 
 ## Règles
 Arbre séparé, jamais `git push`, commits fréquents en français, WIP nommé ; tu ne touches PAS `src/legacy/App.jsx` (lignes à poser au rapport) ; aucune donnée personnelle ; gardes jamais affaiblies ; `x || {}` interdit ; `null` ≠ `[]` ; S38 ; six langues ; Gate Sweep zéro rouge ; bancs ciblés seulement. Rapport : branche, sha, fichiers, bancs, api, offen, resume.
+
+## Deux obligations ajoutées le 01.10, après la livraison de K1 (fenêtre 3) et du palier 1 et 2 (agent L3)
+
+1. **Un rangement est un Zeiger, jamais une seconde fiche.** La clause 266 demande que le tri fait dans l'un des deux Postfächer se retrouve dans l'autre, et cela ne demande AUCUNE synchronisation de copies : la Zuordnung est un Zeiger, et l'autre écran le lit au même endroit. Le tri lit donc `zeiger[]`, et rien ne duplique une fiche pour la ranger deux fois.
+2. **Un Zeiger non confirmé ne prouve aucune couverture.** Le registre de K1 propose des rattachements (`bestaetigt: false`) : ils ne doivent jamais compter dans la couverture. Le modèle porte `zeigerBeweisend` (`src/lib/dokument/register.js`) : emploie-la, ne refais pas le filtre. C'est la règle des trois états appliquée aux rattachements, proposé n'est pas confirmé et confirmé n'est pas vérifié.
+
+Et la convergence que l'agent L3 avait laissée en attente est désormais possible : une pièce passée au registre rend `wurzelArt: "persistent"` avec une racine STABLE, là où K0 marquait `"abgeleitet"`. Le rangement et la complétude peuvent donc tenir sur cette identité. La ligne de partage reste celle qu'il a proposée et que la fenêtre 1 retient : le lecteur du Datencenter dit ce qu'un document EST, `postfach.js` dit ce qu'un Leistungsnachweis SIGNIFIE.

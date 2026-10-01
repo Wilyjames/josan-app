@@ -178,8 +178,17 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     ursache: "Die Schicht ist als Problem markiert — die Ursache ist noch nicht geklärt.",
   },
   {
-    regel: "ln_fehlt", herkunft: "eskalationen",
-    quellen: ["lnFehlt"],
+    // 30.09.2026 · Wortlaut 266 (L3) — DEUX SOURCES, UNE SEULE RÈGLE. Le
+    // radar de couverture du Leistungsnachweis-Postfach nomme la Schicht
+    // (`lnLeistungOhneNachweis`, par `sid`) ; `eskalationen` ne nomme que le
+    // chantier. C'est le MÊME fait — « une prestation confirmée n'a pas son
+    // justificatif » —, et le concept l'exige : « un même événement ne fait
+    // pas deux tâches ». La forme la plus précise passe donc en tête, et la
+    // seconde reste le repli quand le radar n'a pas été lu. Deux règles
+    // auraient fait deux vérités, exactement comme pour
+    // `schicht_unbestaetigt` un peu plus bas.
+    regel: "ln_fehlt", herkunft: "eskalationen+wortlaut-266",
+    quellen: ["lnLeistungOhneNachweis", "lnFehlt"],
     schwere: "rot", ic: "📄", impakt: "geld", schicht: "beleg",
     ziel: "ln", besitzer: "lnb",
     text: "LN fehlt",
@@ -326,6 +335,108 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     ziel: "durchfuehrung", besitzer: "chefin",
     text: "Stunden vom Lohn-Manager abgerechnet — noch nicht angesehen",
     ursache: "Der Lohn-Manager ist von der Systemvorgabe abgewichen; Geschäftsführung, Teamleiter und Administrator haben die Abweichung noch nicht alle gesehen.",
+  },
+
+  // ——— 30.09.2026 · WORTLAUT 266 : LA FILE DU LEISTUNGSNACHWEIS-POSTFACH ———
+  //
+  //  Le concept du 30.09, §8 : « Chaque besoin d'action possède une référence
+  //  LN/version ou attente, un motif, un responsable habilité, une prochaine
+  //  action et une échéance lorsque celle-ci est fixée … La file du Postfach
+  //  et la file de décision générale pointent sur cette même tâche. »
+  //
+  //  SIX SITUATIONS, CINQ RÈGLES NEUVES. La sixième — « prestation confirmée
+  //  sans LN » — n'ouvre PAS de règle : elle entre comme SOURCE de `ln_fehlt`,
+  //  qui dit déjà ce fait-là. C'est la même discipline que le §7.3 imposait au
+  //  LN : une règle par fait, pas une par écran.
+  //
+  //  AUCUNE ANCRE FABRIQUÉE. `ENTSCHEIDUNG_ANKER` ne prend que des ancres que
+  //  le registre de campagne porte déjà ; celles du Postfach n'y sont pas
+  //  encore, alors ces cinq règles n'en reçoivent aucune et retombent sur la
+  //  vue « ln », qui est réelle et que `goto()` sait ouvrir.
+  //
+  //  LES RELANCES NE SONT PAS ACTIVÉES : le concept les renvoie à un arbitrage
+  //  restant (§15, « les règles de relance »). Ces règles nomment le besoin,
+  //  elles n'écrivent à personne.
+  {
+    regel: "ln_scan_ohne_zuordnung", herkunft: "wortlaut-266",
+    quellen: ["lnScanOhneZuordnung"],
+    schwere: "orange", ic: "📥", impakt: "termin", schicht: "beleg",
+    ziel: "ln", besitzer: "lnb",
+    text: "Leistungsnachweis ohne Zuordnung",
+    ursache: "Der Nachweis ist eingegangen, aber Baustelle oder Leistungszeitraum sind nicht bestätigt.",
+  },
+  {
+    regel: "ln_freigabe_ohne_empfaenger", herkunft: "wortlaut-266",
+    quellen: ["lnFreigabeOhneEmpfaenger"],
+    schwere: "orange", ic: "📤", impakt: "termin", schicht: "beleg",
+    ziel: "ln", besitzer: "lnb",
+    text: "Freigegebene Fassung ohne Empfänger",
+    ursache: "Der Manager hat die Fassung zur Unterschrift freigegeben; sie ist an niemanden gegangen.",
+  },
+  {
+    // LE RESPONSABLE DE LA COLLECTE N'EST PAS UN PROFIL DE LA MATRICE, et il
+    // ne s'invente pas : le concept dit « Responsable de collecte » sans le
+    // nommer. `besitzer` désigne donc celui qui DEMANDE — le LN-Manager —, et
+    // la ligne du Postfach porte, elle, la personne précise quand le dossier
+    // la connaît (`verantwortlich`), et `null` quand il ne la connaît pas.
+    regel: "ln_unterschrift_fehlt", herkunft: "wortlaut-266",
+    quellen: ["lnUnterschriftFehlt"],
+    schwere: "orange", ic: "✍", impakt: "geld", schicht: "beleg",
+    ziel: "ln", besitzer: "lnb",
+    text: "Unterschrift oder Seite fehlt",
+    ursache: "Der Rücklauf ist unvollständig: eine Unterschriftszone oder eine Seite fehlt.",
+  },
+  {
+    regel: "ln_ruecklauf_zu_pruefen", herkunft: "wortlaut-266",
+    quellen: ["lnRuecklaufZuPruefen"],
+    schwere: "orange", ic: "🔎", impakt: "geld", schicht: "beleg",
+    ziel: "ln", besitzer: "lnb",
+    text: "Rücklauf liegt vor — Prüfung durch den Manager steht aus",
+    ursache: "Der Nachweis ist zurück; die Annahme oder die Korrekturanforderung fehlt noch.",
+  },
+  {
+    regel: "ln_zuordnung_abweichung", herkunft: "wortlaut-266",
+    quellen: ["lnZuordnungAbweichung"],
+    schwere: "rot", ic: "⚠", impakt: "geld", schicht: "beleg",
+    ziel: "ln", besitzer: "lnb",
+    text: "Abweichende Baustelle oder Fassung — Zuordnung prüfen",
+    ursache: "Das Blatt nennt eine andere Baustelle als die Ablage, oder eine Annahme ist nach einer Umordnung erneut zu prüfen.",
+  },
+
+  // ——— 01.10.2026 · S1 — LE REGISTRE DES OBLIGATIONS ———
+  //
+  //  Concept « Josan, une entreprise vivante », VERSION 1 (Wortlaut 274), §5 et
+  //  §9 : « Chaque tâche possède un responsable, une échéance lorsqu'elle est
+  //  connue, une action directe et une condition de clôture vérifiable. »
+  //
+  //  UNE SEULE RÈGLE, ET PAS SIX. Le registre connaît six familles
+  //  d'obligations ; une règle par famille ferait six vérités pour un seul fait
+  //  — « une obligation applicable manque ou n'est plus valable AVANT une
+  //  affectation ». La famille, l'objet et la preuve attendue voyagent dans la
+  //  LIGNE (`titel`, `person`, `baustelle`, `frist`), exactement comme
+  //  `ln_fehlt` porte deux formes de source sous une seule règle.
+  //
+  //  ELLE NE DOUBLE NI `ma_nicht_planbar` NI `ln_fehlt`. Les deux répondent à
+  //  « puis-je le planifier MAINTENANT » et « cette prestation constatée a-t-elle
+  //  son justificatif ». Celle-ci répond à une troisième question, que le §8
+  //  pose et qu'aucune règle ne posait : « cette obligation couvre-t-elle la
+  //  période du besoin, à SA date ? » Une pièce valable aujourd'hui et périmée
+  //  le jour de la vacation n'ouvrait aucune entrée avant celle-ci.
+  //
+  //  SA SOURCE EST `pflichtVorEinsatz` (`lib/pflichten/deckung.js`,
+  //  `pflichtenQuellen`). Elle rend `null` tant que la couverture n'a pas été
+  //  mesurée : la file écrit alors « nicht gemessen », et jamais zéro.
+  //
+  //  AUCUNE ANCRE FABRIQUÉE : `ENTSCHEIDUNG_ANKER` ne prend que des ancres que
+  //  le registre de campagne porte déjà. Celle-ci retombe donc sur la vue
+  //  « dokumente », réelle et ouvrable par `goto()`.
+  {
+    regel: "pflicht_vor_einsatz", herkunft: "wortlaut-274",
+    quellen: ["pflichtVorEinsatz"],
+    schwere: "rot", ic: "🛡", impakt: "sicherheit", schicht: "plan",
+    ziel: "dokumente", besitzer: "verwaltung",
+    text: "Pflicht nicht gedeckt vor dem Einsatz",
+    ursache: "Eine anwendbare Pflicht ist für den Bedarfszeitraum nicht gedeckt: der Nachweis fehlt, ist abgelaufen oder steht im Konflikt.",
   },
 
   // ——— 01.10.2026 · concept LN digital §3.2, §3.5 et §9 : la demande de

@@ -250,6 +250,20 @@ export const KOMPLETT_LEEREN = [
   // (clause 209). Leur NUMÉRO ne vient pas d'ici : c'est celui de l'AKTE, dont
   // le compteur survit dans `state:dokumentationen.zaehler`.
   "state:dokumente",
+  // 01.10.2026 · K1 — LE REGISTRE DES DOCUMENTS ET SES ZEIGER (clause 267).
+  // C'est de la SAISIE, classe `betrieb` : les fiches du registre ne sont que
+  // l'identité de pièces déposées, et une maison neuve ne doit citer aucune
+  // pièce d'avant ni aucun Zeiger d'avant (clause 209, portée de la sortie
+  // d'usine : le paramétré reste, le saisi part). Aucun compteur ne vit ici :
+  // les identités se CALCULENT (`registerWurzel`), rien n'est à loger au
+  // second étage.
+  "state:dokumentregister", "state:dokumentregister_zeiger",
+  // 30.09.2026 — Wortlaut 266 (L3) : les clôtures documentaires de semaine
+  // du Leistungsnachweis-Postfach sont de la SAISIE. Une maison neuve n'a
+  // clos aucune semaine, et citer la clôture d'avant ferait croire qu'un
+  // travail a été examiné (même raison que les documents juste au-dessus,
+  // clause 209). Aucun compteur ne vit ici.
+  "state:ln_postfach",
   // 29.09.2026 — UPDATE 17 (clause 226) : le sidecar du Zeitbefund est de la
   // SAISIE. Il porte la provenance des heures d'un mois et les corrections
   // qu'on y a faites ; une maison neuve ne doit citer ni l'une ni l'autre —

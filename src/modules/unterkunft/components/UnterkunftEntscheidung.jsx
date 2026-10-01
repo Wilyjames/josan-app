@@ -196,9 +196,18 @@ export default function UnterkunftEntscheidung({
       // REVUE DU 30.09 : le coût d'un jour de route vient du Tank passé, sinon
       // de la distance × la règle de trajet ; « telle ou telle somme » AVANT
       // la première demande, et non après.
-      const kosten = tagesKosten({ verlaufProTag: f.tankProTag, kmEinfach: f.routeKm, regeln });
+      // 01.10.2026 — LE CARBURANT D'UN PASSAGER N'EST PAS LE SIEN (concept
+      // §8). `nurMitfahrer` ferme la branche « distance × règle », qui
+      // suppose qu'il conduit ; ses propres demandes de Tank, elles, restent
+      // un fait sur lui et gardent la priorité.
+      const nurMitfahrer = !!(f.fgRolle && f.fgRolle.gemessen && f.fgRolle.nurMitfahrer);
+      const kosten = tagesKosten({ verlaufProTag: f.tankProTag, kmEinfach: f.routeKm, regeln, nurMitfahrer });
       const signal = planSignal({ proTag: kosten.proTag, planTage: (f.tage || []).length,
-        nachtSchicht: f.nachtSchicht === true, unterkunftVorhanden: f.vorhandeneUnterkunft || null, regeln });
+        nachtSchicht: f.nachtSchicht === true, unterkunftVorhanden: f.vorhandeneUnterkunft || null,
+        // 01.10.2026 — le lit d'un AUTRE chantier ne tait pas le signal : il
+        // dit seulement d'où part la route (bettFuerBaustelle, logic.js).
+        unterkunftAndereBaustelle: f.andereUnterkunft || null,
+        kostenQuelle: kosten.quelle, regeln });
       const dossier = entscheidungFuerMitarbeiter({
         signal,
         mitarbeiterId: f.mitarbeiterId, mitarbeiterName: f.mitarbeiterName,
@@ -212,6 +221,7 @@ export default function UnterkunftEntscheidung({
           stornoEuro: zahlOderNull(ang.storno) || 0,
         },
         vorhandeneUnterkunft: f.vorhandeneUnterkunft || null,
+        andereUnterkunft: f.andereUnterkunft || null,
         freiePlaetze: f.freiePlaetze == null ? null : f.freiePlaetze,
         heute: f.heute || "", regeln,
       });
@@ -566,6 +576,19 @@ export default function UnterkunftEntscheidung({
                     </span>
                     {d.entfernung.stufe && !d.entfernung.km.bekannt
                       ? <span className="hint">{` (${tt("PLZ-Heuristik")}: ${d.entfernung.stufe})`}</span> : null}
+                    {/* 01.10.2026 — D'OÙ PART CETTE ROUTE. Un chiffre de
+                        kilomètres ne dit pas d'où on compte. Quand l'homme
+                        dort déjà dans un logement (pour un autre chantier),
+                        la route part de là, et celui qui décide doit le lire
+                        sur la même ligne que le chiffre — sinon il croit lire
+                        la route depuis le domicile. Aucune adresse n'est
+                        affichée : le FAIT, jamais le domicile de personne. */}
+                    {d.andereUnterkunft && (
+                      <span className="hint" data-anker="unterkunft-entscheidung.fall.start-unterkunft">
+                        {` (${tt("ab der Unterkunft")} ${d.andereUnterkunft.name}`
+                          + `${d.andereUnterkunft.baustelle ? `, ${tt("Baustelle")} ${d.andereUnterkunft.baustelle}` : ""})`}
+                      </span>
+                    )}
                     {typeof messen === "function" && !d.entfernung.km.bekannt && (
                       <button type="button" className="btn-ghost uke-messen"
                         data-anker="unterkunft-entscheidung.fall.messen"
@@ -723,7 +746,19 @@ export default function UnterkunftEntscheidung({
                   ))}
                 </div>
                 <details data-anker="unterkunft-entscheidung.fall.suche.fiche">
-                  <summary>{tt("Suchfiche")}</summary>
+                  {/* 01.10.2026 — LA LOI DU POUCE, MESURÉE AU NAVIGATEUR.
+                      Ce dépliant faisait 19 px de haut au téléphone, là où son
+                      frère de trois cents lignes plus haut (« Kandidat von
+                      Hand eintragen ») en fait 44 : celui-là porte la règle
+                      `.uke-neu>summary{min-height:var(--tap)}`, celui-ci n'en
+                      avait aucune. Rien ne l'avait vu parce que l'instrument
+                      de la loi du pouce ne mesure que `button, a[href],
+                      input, select, textarea, [role=button]` — un `<summary>`
+                      est une cible que le doigt touche et qu'aucune sonde ne
+                      compte. La hauteur se donne en CSS, comme chez le frère,
+                      et non par une classe de pastille : la correction est la
+                      taille de la cible, pas un changement d'allure. */}
+                  <summary className="uke-fiche-auf">{tt("Suchfiche")}</summary>
                   <pre className="uke-fiche">{fiche}</pre>
                   <button type="button" className="btn-ghost"
                     onClick={() => {

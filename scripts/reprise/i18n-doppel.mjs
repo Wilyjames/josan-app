@@ -2,8 +2,16 @@
 // apparaît deux fois dans un même bloc de langue. On garde la PREMIÈRE (celle
 // de HEAD) quand les deux traductions sont identiques ; sinon on la nomme et on
 // garde aussi la première, en le disant. Les cinq blocs sont vérifiés à la fin.
+// 01.10.2026 · LE VERT QUI PARLAIT D'UN AUTRE FICHIER (trouvé par l'agent I1).
+//  Le défaut visait le dépôt PRINCIPAL en dur : lancé sans argument depuis un
+//  arbre d'agent, ce script vérifiait le dictionnaire du dépôt principal et
+//  rendait un vert qui ne parlait pas du travail en cours. Le défaut est
+//  maintenant l'arbre COURANT, et le fichier lu est annoncé à chaque fois : un
+//  instrument qui ne dit pas ce qu'il a mesuré ne mesure rien.
 import { readFileSync, writeFileSync } from "node:fs";
-const F = process.argv[2] || "C:/Users/wilfr/josan-app/src/i18n.auto.js";
+import { resolve } from "node:path";
+const F = process.argv[2] || resolve(process.cwd(), "src/i18n.auto.js");
+console.log("i18n-doppel lit " + F);
 const LANG = ["fr", "en", "tr", "pl", "ro"];
 let src = readFileSync(F, "utf8");
 if (/^<<<<<<< |^=======$|^>>>>>>> /m.test(src)) { console.error("MARQUEURS DE CONFLIT dans " + F); process.exit(2); }

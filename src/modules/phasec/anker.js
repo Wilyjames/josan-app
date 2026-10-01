@@ -101,6 +101,26 @@ export const PHASEC_SCHIRME_ANKER = [
       geste("akte.dokument-oeffnen", "ouvrir un document de la liste", false),
       geste("akte.checkliste-oeffnen", "ouvrir la Baustellen-Checkliste de cette AKTE"),
       geste("akte.kontrolle-vorbereiten", "préparer une Baustellenkontrolle"),
+      // 01.10.2026 · S5 — L'AUDIT-PROBE ET LE NACHWEIS-PAKET (concept concret
+      // FR §7 ; concept DB R13 et R16, déclaration due le 13.10). L'examen vit
+      // dans l'AKTE parce qu'elle seule porte déjà la période du chantier, ses
+      // Kästen et ses documents. Les six lignes du tableau ne portent PAS une
+      // ancre chacune : une boucle qui engendre six ancres les ferait entrer
+      // au registre sans que personne les ait nommées ; la clé du point se lit
+      // en `data-punkt`. ET LE PRÉFIXE RESTE `akte.` : la règle de ce fichier
+      // dit que le préfixe EST l'écran, et l'Audit-Probe n'est pas un écran,
+      // c'est une section de l'AKTE. Un préfixe « audit. » aurait fait un
+      // huitième écran qui n'existe pas (le banc l'a dit du premier coup).
+      zone("akte.audit-schirm", "la section Audit-Probe de l'AKTE"),
+      zone("akte.audit-aktionen", "les deux gestes de l'examen"),
+      zone("akte.audit-noch-nicht", "l'état de départ : rien n'a encore été lu"),
+      nachGeste(zone("akte.audit-zeilen", "les six points examinés, avec leur pastille et leur résultat"), "akte.audit-probe-starten"),
+      nachGeste(zone("akte.audit-bilanz", "couverts, ouverts, non évalués"), "akte.audit-probe-starten"),
+      nachGeste(zone("akte.audit-maengel", "le bordereau des manques, ouvert et non évalué distingués"), "akte.audit-probe-starten"),
+      nachGeste(zone("akte.audit-paket-stand", "le paquet préparé : pièces, lacunes, et « nicht vollständig »"), "akte.audit-paket-vorbereiten"),
+      nachGeste(zone("akte.audit-paket-aussage", "la phrase qui dit qu'un export réussi n'est pas un dossier complet"), "akte.audit-paket-vorbereiten"),
+      geste("akte.audit-probe-starten", "lancer l'Audit-Probe sur la période de l'AKTE"),
+      geste("akte.audit-paket-vorbereiten", "préparer le Nachweis-Paket et le télécharger"),
     ],
     rezept: [
       "Ouvrir un Kasten du Wochenplan, puis « Akte » : la zone akte.kopf porte « Akte » et un numéro, ou « zu ergänzen » — jamais un vide.",
@@ -110,6 +130,10 @@ export const PHASEC_SCHIRME_ANKER = [
       "Revenir, cliquer akte.checkliste-oeffnen : checkliste.schirm apparaît ; puis akte.kontrolle-vorbereiten : kontrolle.schirm apparaît.",
       "Lire akte.entscheidungen : soit la phrase « Nichts offen », soit une liste — jamais une liste vide sans phrase.",
       "À 375 px : une seule colonne, akte.aktionen en bas, ses deux gestes pleine largeur, aucun défilement horizontal.",
+      "Lire akte.audit-schirm sans rien cliquer : akte.audit-noch-nicht dit que rien n'a été lu — aucune ligne verte avant un geste.",
+      "Cliquer akte.audit-probe-starten : akte.audit-zeilen porte SIX lignes, chacune avec sa pastille (gedeckt, offen, nicht bewertet) ; les points dont la source n'est pas lue par cet écran (Zeitbefund, Qualifikationen, Einweisung, Verlauf) disent « nicht bewertet » ET nomment la source manquante.",
+      "Lire akte.audit-maengel : un point OUVERT et un point NON ÉVALUÉ ne portent pas le même mot.",
+      "Cliquer akte.audit-paket-vorbereiten : akte.audit-paket-stand apparaît avec le nombre de pièces et de lacunes, la pastille « nicht vollständig », et akte.audit-paket-aussage dit qu'un export réussi n'est pas un dossier complet. Le fichier descend.",
     ],
   },
   {

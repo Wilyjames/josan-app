@@ -752,7 +752,18 @@ export function entscheidungFuerMitarbeiter(args = {}) {
   // recommandation chiffrée que les autres, dès que l'économie est connue.
   const empfehlung = o.orientierung === "unterkunft_pruefen" && d.stand === "kein_kandidat"
     && d.ersparnis && d.ersparnis.empfehlung !== "pruefen" ? d.ersparnis.empfehlung : d.empfehlung;
-  return { ...d, ...o, empfehlung, signal: args.signal || null };
+  // 01.10.2026 — LE LIT D'AILLEURS SE DIT DANS LE MOTIF, et seulement quand
+  // le dossier est de toute façon à examiner. Deux raisons de le dire : celui
+  // qui décide ne doit pas chercher un second logement sans savoir que
+  // l'homme en occupe déjà un, et la route part de là-bas. Ce n'est pas un
+  // reproche (n°145) : un logement peut servir deux chantiers voisins.
+  const motiv = d.andereUnterkunft && o.orientierung === "unterkunft_pruefen"
+    ? [...(o.motiv || []),
+      `Unterkunft vorhanden (${d.andereUnterkunft.name}), aber für eine andere Baustelle`
+      + `${d.andereUnterkunft.baustelle ? ` (${d.andereUnterkunft.baustelle})` : ""}`
+      + " — die Fahrt beginnt dort, nicht zu Hause"]
+    : o.motiv;
+  return { ...d, ...o, motiv, empfehlung, signal: args.signal || null };
 }
 
 function entscheidungKern({
@@ -762,6 +773,7 @@ function entscheidungKern({
   fahrtenProWoche = null,
   angebot = null,
   vorhandeneUnterkunft = null,
+  andereUnterkunft = null,
   freiePlaetze = null,
   heute = "",
   regeln = null,
@@ -779,9 +791,27 @@ function entscheidungKern({
     naechte,
     regelStand: fahrtRegelStand(P),
     parameter: parameterMarken(P),
+    // 01.10.2026 — LE LIT QU'IL A AILLEURS. Il n'éteint pas le dossier (voir
+    // ① ci-dessous) ; il voyage avec lui pour que l'écran puisse dire d'où
+    // part la route, et pour qu'on n'aille pas chercher un second logement
+    // sans savoir qu'il en occupe déjà un.
+    andereUnterkunft: andereUnterkunft && clean(andereUnterkunft.name || andereUnterkunft.id)
+      ? { name: clean(andereUnterkunft.name || andereUnterkunft.id),
+        id: clean(andereUnterkunft.id) || null,
+        baustelle: clean(andereUnterkunft.baustelle) }
+      : null,
   };
 
   // ① UN LIT DÉJÀ LÀ POUR CETTE MISSION : rien ne se propose, rien ne double.
+  //
+  // 01.10.2026 — « POUR CETTE MISSION » N'ÉTAIT PAS VÉRIFIÉ. L'appelant
+  // passait le lit que `maUnterkunftAm` trouvait, quelle que soit la
+  // Baustelle à laquelle ce lit est rattaché. Un homme logé à Nürnberg pour
+  // le chantier A, planifié sur le chantier B à deux cents kilomètres,
+  // sortait de la liste en « Unterkunft vorhanden » : la comparaison que la
+  // clause 269 exige n'avait jamais lieu pour lui, et c'est exactement le cas
+  // qu'elle vise. La séparation vit maintenant dans `bettFuerBaustelle`
+  // (logic.js) ; ici, `vorhandeneUnterkunft` ne veut plus dire que « ici ».
   if (vorhandeneUnterkunft && clean(vorhandeneUnterkunft.name || vorhandeneUnterkunft.id))
     return { ...basis, stand: "vorhanden", empfehlung: "keine",
       grundText: `Unterkunft bereits vorhanden: ${clean(vorhandeneUnterkunft.name || vorhandeneUnterkunft.id)}`,

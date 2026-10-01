@@ -109,6 +109,15 @@ export const STATE_KEYS = [
   // Wirtschaft (E1) et les décisions de logement (F2) sont des SAISIES : elles
   // se sauvegardent et partent à la sortie d'usine, comme les Anträge.
   "state:statistik_befunde", "state:unterkunft_entscheidungen",
+  // 01.10.2026 · S5 — LE REGISTRE DES NICHTKONFORMITÄTEN (concept DB, R13,
+  // déclaration due le 13.10 : `lib/audit/nichtkonformitaeten.js`). Il porte
+  // les manquements, leur évaluation, leurs causes, leurs mesures et la
+  // vérification de leur efficacité. Sa place est ICI, dans les deux portées,
+  // et pas dans la seule sauvegarde, parce que c'est du SAISI et non du
+  // paramétré : une maison remise à zéro n'hérite pas des manquements d'une
+  // autre, et une restauration qui ne le rendrait pas laisserait des dossiers
+  // déclarés fermés par des preuves disparues.
+  "state:nichtkonformitaeten",
   "state:tankbelegzuordnung", "state:verf", "state:verwaltung", "state:wa", "state:warueck",
   // Audit 23.07 : index incrémentaux (pas d'API de listage de clés) — ils
   // permettent au backup d'emporter chat:konv:* et file:*.
@@ -166,6 +175,22 @@ export const ZUSATZ_BACKUP_KEYS = [
   // perdre CE QUE CHACUN EST : quelle version est partie, laquelle est
   // revenue signée, ce qui restait à compléter. Elle se sauvegarde donc.
   "state:dokumente",
+  // 01.10.2026 · K1 — LE REGISTRE DES DOCUMENTS ET SES ZEIGER (clause 267,
+  // `modules/datencenter/registerRepository.js`). Le registre tient l'IDENTITÉ
+  // d'un document : sa racine, ses versions, ses fichiers avec leur empreinte,
+  // et les Zeiger que les Abteilungen posent dessus. Perdre ces deux clés, ce
+  // serait garder les pièces et perdre ce qu'elles PROUVENT et pour qui : un
+  // Zeiger clos avec son motif, une réunion de copies (défaut C1), une
+  // empreinte pesée au dépôt. Elles se sauvegardent toutes les deux,
+  // séparément, parce que ce sont deux magasins et deux files.
+  "state:dokumentregister", "state:dokumentregister_zeiger",
+  // 30.09.2026 — Wortlaut 266 (L3) : LA CLÔTURE DOCUMENTAIRE D'UNE SEMAINE
+  // (`modules/ln/postfachRepository.js`). Une décision datée, signée et
+  // motivée, avec ses exceptions nommées ; la perdre, ce serait perdre la
+  // preuve qu'une semaine a été examinée et ce qu'on a accepté d'y laisser
+  // ouvert. Elle se sauvegarde, et la sortie d'usine la vide : c'est de la
+  // saisie, comme les documents juste au-dessus.
+  "state:ln_postfach",
   // 30.09.2026 — phases E et F (clause 219) : les Konditionen datées du Lohn
   // (E2, update 10) et les sept paramètres de la décision de logement (F2,
   // clause 224) sont des RÉGLAGES de la maison : ils se sauvegardent et
@@ -458,6 +483,10 @@ const RESET_DEFAULTS = {
   "state:hinweise": {}, "state:ist": {},
   "state:koordination": { todos: [], ziele: [], berichte: [] },
   "state:ln": {}, "state:lohn": [], "state:lohnabschluss": {}, "state:lohnkonfig": {},
+  // 30.09.2026 · Wortlaut 266 — la forme vide du Postfach : la liste existe,
+  // et elle est VIDE. « Aucune semaine n'a été close » est un fait ; `null`
+  // aurait été un inconnu, et la lecture s'en serait défendue toute seule.
+  "state:ln_postfach": { kwAbschluesse: [] },
   "state:msgs": [], "state:notation": { bewertungEreignisse: [], stellungnahmen: [] },
   "state:notifstatus": {}, "state:planungsfaelle": [], "state:psaq": {}, "state:qualis": [],
   "state:rechnreg": { stand: "", rows: [] }, "state:rechnungzuordnung": {},

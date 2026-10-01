@@ -16,8 +16,16 @@ export { default as LnwVorbereitung } from "./components/LnwVorbereitung.jsx";
 // 30.09.2026 · E3, update 11 — l'écran n°13 de la section 5 du concept. Il
 // s'AJOUTE lui aussi : `LnManagementView` garde son entrée et son nom (menus
 // sacrés, n°60), et l'onglet Klassisch devient sa vue en lecture seule.
-// L'intégrateur le câble dans `App.jsx` ; les lignes sont nommées au rapport.
-export { default as LnDossier } from "./components/LnDossier.jsx";
+//
+// 30.09.2026, CÂBLAGE (I2) — `LnDossier` N'EST VOLONTAIREMENT PAS RÉEXPORTÉ
+// ICI. Ce fichier est importé EN DUR par App.jsx (l.262, pour les seeds et les
+// portes) : tout composant réexporté d'ici entre dans le morceau de démarrage,
+// et le `faul(() => import(…))` de l'intégrateur devient un
+// INEFFECTIVE_DYNAMIC_IMPORT de plus au build — le morceau ne se détache plus.
+// C'est le raisonnement déjà écrit par W7 au pied de `verwaltung/index.js` et
+// par E2 pour `lohn/index.js` ; le compte des avertissements reste à vingt.
+// App.jsx charge l'écran par son CHEMIN, et les trois bancs de E3 l'importent
+// déjà de la même façon (`../components/LnDossier.jsx`).
 export { useSakraLn, useLnManagement, useSakraKanal } from "./hooks.js";
 export {
   rechnungAbgleich, baustellenDerWoche, istStorno, istGutschrift, rowAnrs,

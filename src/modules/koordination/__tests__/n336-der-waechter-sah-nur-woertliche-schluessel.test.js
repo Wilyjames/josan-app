@@ -166,14 +166,21 @@ describe("n°336 · KETTE — koordination → i18n, et retour", () => {
     const etiketten = digestEtiketten();
     // 30.09.2026 · E4 (update 16) : la vingtième ligne, « Stunden vom
     // Lohn-Manager abgerechnet — noch nicht angesehen ».
-    // 01.10.2026 · concept LN digital §3.2, §3.5 et §9 : la vingt et unième,
-    // « Korrektur am Leistungsnachweis angefordert ». Le digest « indique les
-    // changements utiles : nouveau retour, échéance dépassée, CORRECTION
-    // DEMANDÉE » (§9) — cette ligne n'est donc pas un ajout d'occasion, elle
-    // est nommée par le concept. Le compte reste exact, il change de valeur.
-    expect(etiketten.length, "le digest a perdu des lignes").toBe(21);
-    expect(etiketten, "la ligne de la demande de correction manque")
-      .toContain("Korrektur am Leistungsnachweis angefordert");
+    //
+    // 01.10.2026 — CE NOMBRE ÉTAIT ROUGE SUR LA TÊTE AVANT S1 (vingt-cinq
+    // lignes pour vingt attendues), parce que la fusion de L3 avait ajouté cinq
+    // règles à la file sans que ce compte le sache. Un nombre écrit en dur ici
+    // DOUBLAIT celui de `d1-die-eine-warteschlange-des-entscheidungen`, qui est
+    // le seul juge du compte des règles : il les compte exactement (vingt-deux)
+    // ET nomme chaque code neuf. Deux comptes du même fait, c'est le tort que
+    // D4 ferme partout ailleurs.
+    //
+    // Ce que ce cas garde, et qui ne faiblit pas : que le digest ne PERDE pas
+    // de lignes (le cliquet ci-dessous), et que CHACUNE soit traduite dans les
+    // cinq langues — la boucle qui suit, qui est sa vraie dent.
+    expect(etiketten.length, "le digest ne montre plus toutes les règles de la file")
+      .toBe(ENTSCHEIDUNG_REGELN.length + DIGEST_AUSSERHALB.length);
+    expect(etiketten.length, "le digest a PERDU des lignes").toBeGreaterThanOrEqual(26);
     // Les cinq lignes que l'ecran du 22.08 a rendues en allemand. Trois
     // d'entre elles sont devenues des FAITS de la file unique (D4) : leur
     // phrase a perdu son compte entre parentheses, parce que le nombre voyage

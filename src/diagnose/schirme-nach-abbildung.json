@@ -476,7 +476,17 @@
     "akte.schliessen",
     "akte.dokument-oeffnen",
     "akte.checkliste-oeffnen",
-    "akte.kontrolle-vorbereiten"
+    "akte.kontrolle-vorbereiten",
+    "akte.audit-schirm",
+    "akte.audit-aktionen",
+    "akte.audit-noch-nicht",
+    "akte.audit-zeilen",
+    "akte.audit-bilanz",
+    "akte.audit-maengel",
+    "akte.audit-paket-stand",
+    "akte.audit-paket-aussage",
+    "akte.audit-probe-starten",
+    "akte.audit-paket-vorbereiten"
    ],
    "ankerGabarit": [],
    "rezepte": [
@@ -548,6 +558,46 @@
      ],
      "lesen": [
       "À 375 px : une seule colonne, akte.aktionen en bas, ses deux gestes pleine largeur, aucun défilement horizontal."
+     ]
+    },
+    {
+     "id": "akte-r8",
+     "titel": "Lire akte.audit-schirm sans rien cliquer",
+     "gesten": [
+      "Lire akte.audit-schirm sans rien cliquer : akte.audit-noch-nicht dit que rien n'a été lu — aucune ligne verte avant un geste."
+     ],
+     "lesen": [
+      "Lire akte.audit-schirm sans rien cliquer : akte.audit-noch-nicht dit que rien n'a été lu — aucune ligne verte avant un geste."
+     ]
+    },
+    {
+     "id": "akte-r9",
+     "titel": "Cliquer akte.audit-probe-starten",
+     "gesten": [
+      "Cliquer akte.audit-probe-starten : akte.audit-zeilen porte SIX lignes, chacune avec sa pastille (gedeckt, offen, nicht bewertet) ; les points dont la source n'est pas lue par cet écran (Zeitbefund, Qualifikationen, Einweisung, Verlauf) disent « nicht bewertet » ET nomment la source manquante."
+     ],
+     "lesen": [
+      "Cliquer akte.audit-probe-starten : akte.audit-zeilen porte SIX lignes, chacune avec sa pastille (gedeckt, offen, nicht bewertet) ; les points dont la source n'est pas lue par cet écran (Zeitbefund, Qualifikationen, Einweisung, Verlauf) disent « nicht bewertet » ET nomment la source manquante."
+     ]
+    },
+    {
+     "id": "akte-r10",
+     "titel": "Lire akte.audit-maengel",
+     "gesten": [
+      "Lire akte.audit-maengel : un point OUVERT et un point NON ÉVALUÉ ne portent pas le même mot."
+     ],
+     "lesen": [
+      "Lire akte.audit-maengel : un point OUVERT et un point NON ÉVALUÉ ne portent pas le même mot."
+     ]
+    },
+    {
+     "id": "akte-r11",
+     "titel": "Cliquer akte.audit-paket-vorbereiten",
+     "gesten": [
+      "Cliquer akte.audit-paket-vorbereiten : akte.audit-paket-stand apparaît avec le nombre de pièces et de lacunes, la pastille « nicht vollständig », et akte.audit-paket-aussage dit qu'un export réussi n'est pas un dossier complet. Le fichier descend."
+     ],
+     "lesen": [
+      "Cliquer akte.audit-paket-vorbereiten : akte.audit-paket-stand apparaît avec le nombre de pièces et de lacunes, la pastille « nicht vollständig », et akte.audit-paket-aussage dit qu'un export réussi n'est pas un dossier complet. Le fichier descend."
      ]
     }
    ]
@@ -2326,6 +2376,150 @@
    ]
   },
   {
+   "id": "ln-postfach",
+   "titel": "Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung",
+   "geboren": "2026-09-30",
+   "klausel": "266 (le Postfach), 263 (le LN digital), 228 (le rendu), 232 (ancres et recette)",
+   "phase": "L · L3 (la source unique, les portes, l'écran)",
+   "datei": "src/modules/ln/components/LnPostfach.jsx",
+   "profile": [
+    "lnb",
+    "einsatzleiter",
+    "teamleiter",
+    "verwaltung",
+    "chefin",
+    "master"
+   ],
+   "tueren": [
+    {
+     "weg": "PLANUNG > Leistungsnachweise > onglet « Postfach »",
+     "sicht": "ln",
+     "wirt": "src/modules/ln/components/LnManagementView.jsx",
+     "anker": [
+      "ln-volet-postfach"
+     ]
+    },
+    {
+     "weg": "DATEN > Baustellen-Postfach > un chantier > section « LEISTUNGSNACHWEIS-POSTFACH »",
+     "sicht": "dateien",
+     "wirt": "src/modules/dateien/components/BaustellenPostfach.jsx",
+     "anker": [
+      "bau-postfach-ln"
+     ]
+    }
+   ],
+   "anker": [
+    "ln-postfach",
+    "ln-postfach.sichten",
+    "ln-postfach.sicht-zutun",
+    "ln-postfach.sicht-zeitraum",
+    "ln-postfach.sicht-deckung",
+    "ln-postfach.quellen",
+    "ln-postfach.zahlen",
+    "ln-postfach.filter",
+    "ln-postfach.suche",
+    "ln-postfach.filter-modell",
+    "ln-postfach.filter-traeger",
+    "ln-postfach.filter-kontrolle",
+    "ln-postfach.filter-von",
+    "ln-postfach.filter-bis",
+    "ln-postfach.refus",
+    "ln-postfach.neu",
+    "ln-postfach.papier-anlegen",
+    "ln-postfach.papier-form",
+    "ln-postfach.papier-herkunft",
+    "ln-postfach.papier-datei",
+    "ln-postfach.zutun",
+    "ln-postfach.zeile",
+    "ln-postfach.waehlen",
+    "ln-postfach.lage",
+    "ln-postfach.oeffnen",
+    "ln-postfach.zuordnen",
+    "ln-postfach.freigeben",
+    "ln-postfach.annehmen",
+    "ln-postfach.korrektur",
+    "ln-postfach.zuordnen-form",
+    "ln-postfach.zu-baustelle",
+    "ln-postfach.zu-von",
+    "ln-postfach.zu-bis",
+    "ln-postfach.zu-modell",
+    "ln-postfach.zu-grund",
+    "ln-postfach.zu-speichern",
+    "ln-postfach.zu-abbrechen",
+    "ln-postfach.achsen",
+    "ln-postfach.zeitraum",
+    "ln-postfach.gruppe",
+    "ln-postfach.ohne-zeitraum",
+    "ln-postfach.deckung",
+    "ln-postfach.deckung-quote",
+    "ln-postfach.erwartung",
+    "ln-postfach.ueberschneidung",
+    "ln-postfach.kw-schliessen",
+    "ln-postfach.vorschau",
+    "ln-postfach.vorschau-schliessen",
+    "ln-postfach.vorschau-laden"
+   ],
+   "ankerGabarit": [
+    {
+     "praefix": "ln-postfach.achse-",
+     "beispiel": "ln-postfach.achse-woche",
+     "was": "un axe du tri temporel, un par entrée de ACHSEN : tag, woche, monat, jahr"
+    }
+   ],
+   "rezepte": [
+    {
+     "id": "lnp-r1",
+     "titel": "L'osmose : rangé d'un côté, rangé de l'autre, sans double saisie",
+     "gesten": [
+      "Dans ln-postfach, prendre un Leistungsnachweis marqué « Nicht zugeordnet », presser ln-postfach.zuordnen, choisir ln-postfach.zu-baustelle, poser ln-postfach.zu-von et ln-postfach.zu-bis, puis ln-postfach.zu-speichern ; ouvrir ensuite DATEN > Baustellen-Postfach sur CE chantier."
+     ],
+     "lesen": [
+      "La section « LEISTUNGSNACHWEIS-POSTFACH » du chantier montre le MÊME dossier, avec la même période et la même version, sans qu'on ait rien saisi là-bas ; le Verlauf porte « Leistungsnachweis zugeordnet » avec l'avant, l'après et l'écran d'origine."
+     ]
+    },
+    {
+     "id": "lnp-r2",
+     "titel": "Un LN de cinq jours se lit sous chacun de ses jours, et il compte UNE fois",
+     "gesten": [
+      "Passer à ln-postfach.sicht-zeitraum, presser ln-postfach.achse-tag, puis ln-postfach.achse-woche sur un LN du 27.09 au 01.10."
+     ],
+     "lesen": [
+      "En « Pro Tag », cinq groupes portent le même dossier et chacun montre la période entière ; en « Pro Woche », un seul groupe (KW 39) avec la mention « bis 2026-KW40 » ; le compte du groupe et le total disent 1, pas 5."
+     ]
+    },
+    {
+     "id": "lnp-r3",
+     "titel": "Un scan sans période se range sous sa réception, marqué, et il réclame son rangement",
+     "gesten": [
+      "Presser ln-postfach.papier-anlegen, écrire une provenance dans ln-postfach.papier-herkunft, déposer un PDF par ln-postfach.papier-datei, puis regarder ln-postfach.zutun et ln-postfach.sicht-zeitraum."
+     ],
+     "lesen": [
+      "La ligne porte « Nicht zugeordnet », « Empfangsdatum — Leistungszeitraum ungeklärt » et « Vorlage unbekannt » ; sa prochaine action est « Zuordnen … » ; en « Pro Tag » elle apparaît sous la date de RÉCEPTION avec sa marque, jamais sous une période inventée."
+     ]
+    },
+    {
+     "id": "lnp-r4",
+     "titel": "Réaffecter un LN accepté conserve son PDF et rouvre le réexamen",
+     "gesten": [
+      "Sur un LN accepté, presser ln-postfach.zuordnen, choisir une AUTRE ln-postfach.zu-baustelle, écrire un motif dans ln-postfach.zu-grund, puis ln-postfach.zu-speichern ; ouvrir ensuite ln-postfach.waehlen pour l'aperçu."
+     ],
+     "lesen": [
+      "La ligne garde la pastille « Angenommen » ET gagne « Annahme nach Umordnung erneut zu prüfen » ; ln-postfach.annehmen est grisé avec « Diese Fassung ist bereits angenommen … » (S38) ; ln-postfach.vorschau montre le MÊME PDF qu'avant, avec l'A-Nummer d'origine, et l'écart de chantier se lit sur la ligne."
+     ]
+    },
+    {
+     "id": "lnp-r5",
+     "titel": "Un inconnu ne s'écrit jamais zéro, et la clôture d'une semaine ne se fait pas toute seule",
+     "gesten": [
+      "Ouvrir ln-postfach.sicht-deckung sans que les Schichten du radar aient été lues, puis poser une date dans ln-postfach.filter-von et regarder ln-postfach.kw-schliessen."
+     ],
+     "lesen": [
+      "ln-postfach.deckung dit « nicht gemessen » et nomme la source muette ; ln-postfach.deckung-quote ne montre AUCUN pourcentage ; ln-postfach.kw-schliessen est grisé et son title dit pourquoi — et il rappelle que cette clôture n'est ni une autorisation de facturer ni un Monatsabschluss."
+     ]
+    }
+   ]
+  },
+  {
    "id": "ma-dokument",
    "titel": "Ma-Dokument — le Mitarbeiter ouvre et signe le document de sa Schicht",
    "geboren": "2026-09-30",
@@ -2392,6 +2586,81 @@
      ],
      "lesen": [
       "ma-dokument-ungelesen dit « Wird geladen — noch nichts gelesen. », ma-dokument-weg dit « Dieses Dokument gibt es nicht mehr. », ma-dokument-ohne-vorlage dit « Für dieses Dokument ist keine Vorlage hinterlegt. » ; chacun porte son motif et ma-dokument-zurueck."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "pflichten-deckung",
+   "titel": "Pflichten und Deckung — ce qu'il faut établir, avant quand, et qui le valide",
+   "geboren": "2026-10-01",
+   "klausel": "274 (le concept « entreprise vivante » v1, §4, §5, §15), 232 (ancres et recette)",
+   "phase": "S · S1 (le registre des obligations et la couverture)",
+   "datei": "src/modules/pflichten/components/PflichtenDeckung.jsx",
+   "profile": [
+    "verwaltung",
+    "chefin",
+    "master"
+   ],
+   "tueren": [
+    {
+     "weg": "VERWALTUNG > Mitarbeiter-Dokumente > une personne > sous « Funktions-Lage »",
+     "sicht": "dokumente",
+     "wirt": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+     "anker": [
+      "pflichten.wirt"
+     ]
+    }
+   ],
+   "anker": [
+    "pflichten.deckung",
+    "pflichten.kopf",
+    "pflichten.liste",
+    "pflichten.grenzen",
+    "pflichten.offen",
+    "pflichten.nicht-gemessen"
+   ],
+   "ankerGabarit": [
+    {
+     "praefix": "pflichten.zeile-",
+     "beispiel": "pflichten.zeile-0",
+     "was": "une obligation de la liste, une par entrée rendue"
+    },
+    {
+     "praefix": "pflichten.geste-",
+     "beispiel": "pflichten.geste-0",
+     "was": "le geste d'une ligne — posé SEULEMENT là où l'hôte en fournit un (S38)"
+    }
+   ],
+   "rezepte": [
+    {
+     "id": "pfl-r1",
+     "titel": "Une pièce qui expire avant la vacation se lit « échue » pour cette vacation",
+     "gesten": [
+      "Ouvrir le dossier d'une personne dont un Nachweis obligatoire expire dans quelques jours, et lire pflichten.deckung puis pflichten.zeile-0."
+     ],
+     "lesen": [
+      "La ligne porte sa pastille et la phrase du §5 ; l'échéance et la stelle de libération sont nommées, ou leur absence est dite (« Keine Frist im Fachbereich hinterlegt. », « Freigebende Stelle noch nicht benannt. ») ; pflichten.kopf dit le périmètre, les non évalués et les bloquants, et n'affiche AUCUN pourcentage."
+     ]
+    },
+    {
+     "id": "pfl-r2",
+     "titel": "Le geste ouvre le formulaire sur LE type que la ligne nomme (S38)",
+     "gesten": [
+      "Sur une ligne qui n'est pas « gedeckt », presser pflichten.geste-0, puis regarder le champ « Dokumenttyp » du formulaire de dépôt."
+     ],
+     "lesen": [
+      "Le formulaire s'ouvre avec le type de la ligne déjà choisi, et aucun autre champ prérempli ; sur une ligne « gedeckt », aucun bouton n'est offert — un bouton sans effet n'est pas posé."
+     ]
+    },
+    {
+     "id": "pfl-r3",
+     "titel": "Une source non lue produit une limite lisible, jamais un faux zéro",
+     "gesten": [
+      "Ouvrir le dossier d'une personne avant que le magasin des documents ait répondu, puis d'une personne dont aucune Unterweisung n'est chargée."
+     ],
+     "lesen": [
+      "pflichten.nicht-gemessen dit « Nicht gemessen: keine der befragten Quellen hat geantwortet. Das ist keine Null. » et la liste n'est PAS affichée vide ; pflichten.grenzen nomme chaque source muette ; pflichten.offen compte les décisions du §16 à part, sous « Noch zu entscheiden (nicht zu beheben) »."
      ]
     }
    ]

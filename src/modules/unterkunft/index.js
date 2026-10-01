@@ -34,7 +34,7 @@ export {
   UNTERKUNFT_STATUS, UNTERKUNFT_TYPEN, ZAHLUNG_STATUS, VERTRAG_ZYKLEN,
   REGELN_STANDARD, regelnMitStandard, zeitraumUeberlappt, naechteImMonat,
   kapazitaetsBilanz, unterkunftStatus, maBedarfStufe, bedarfJeBaustelle,
-  maHausStatus, unterkunftPasstZuBaustelle, vertragAktivAm, sollKostenMonat, sollIstLeerstand,
+  maHausStatus, unterkunftPasstZuBaustelle, bettFuerBaustelle, vertragAktivAm, sollKostenMonat, sollIstLeerstand,
   vertragsZeitraum, vertragsEndeAm, vertragsHinweis,
   kostenProNacht, aufteilungJeBaustelle, zahlungStatus, zahlungDifferenz,
   kuendigungsDeadline, zuordnungFehler, vertragFehler, zahlungFehler,

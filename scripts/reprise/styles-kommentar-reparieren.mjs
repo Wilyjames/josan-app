@@ -4,11 +4,18 @@
 // par E4 sur ANKER-Z5-BUEROKALENDER). On relit chaque branche fusionnée : pour
 // chaque en-tête « == ANKER-… == », l'ouverture qui le précède là-bas doit le
 // précéder ici aussi. Puis la feuille est parsée par postcss, comme au banc.
+// 01.10.2026 · LE VERT QUI PARLAIT D'UN AUTRE FICHIER (trouvé par l'agent I1).
+//  La racine était le dépôt PRINCIPAL en dur : lancé depuis un arbre d'agent,
+//  ce script réparait et parsait la feuille du dépôt principal, pas celle de
+//  l'arbre, et rendait un vert qui ne parlait pas du travail en cours. La
+//  racine est maintenant l'arbre COURANT (ou le premier argument), et elle est
+//  annoncée.
 import { readFileSync, writeFileSync } from "node:fs";
 import { execFileSync } from "node:child_process";
 import { pathToFileURL } from "node:url";
-const R = "C:/Users/wilfr/josan-app";
+const R = (process.argv[2] || process.cwd()).replace(/\\/g, "/").replace(/\/$/, "");
 const F = R + "/src/styles.js";
+console.log("styles-kommentar travaille dans " + R);
 let hier = readFileSync(F, "utf8").split("\n");
 let repariert = 0;
 // une ouverture VRAIE : « /* » sans « */ » derrière sur la même ligne.

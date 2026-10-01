@@ -48,6 +48,10 @@ import Zeiterfassung from "../../zeitbefund/components/Zeiterfassung.jsx";
 import LnPruefPanel from "./LnPruefPanel.jsx";
 // UPDATE 5 · 29.09.2026 (clause 219) — l'onglet « LNW-Vorbereitung ».
 import LnwTab from "./LnwTab.jsx";
+// 30.09.2026 · Wortlaut 266 (L3) — l'onglet « Postfach ». AUCUNE entrée de
+// menu neuve (les menus sont sacrés, n°60) : le Leistungsnachweis-Postfach
+// vit dans cet écran, à côté de Klassisch, LNW-Vorbereitung et Präsenz.
+import LnPostfach from "./LnPostfach.jsx";
 // Le droit vient de la matrice de la maison, jamais d'une liste gravée ici.
 import { darfSchreiben } from "../../../lib/roles.js";
 // 30.09.2026 · P5 (clause 237) — le registre des dossiers descend jusqu'à
@@ -97,7 +101,13 @@ function ContactActions({ tel, mail }) {
 
 export default function LnManagementView(props) {
   const { data, week, wi, updateWeek, lnState = {}, setLnState, msgs, setMsgs, toast,
-    akteur = "LN-Management", klassisch, rechnreg = null, drole, lnZiel = null } = props;
+    akteur = "LN-Management", klassisch, rechnreg = null, drole, lnZiel = null,
+    // 30.09.2026 · E3 (update 11, Wortlaut 219) — L'ÉCRAN DU LN-DOSSIER, PASSÉ
+    // EN ÉLÉMENT, exactement comme `klassisch` depuis P4. Ce composant ne le
+    // construit pas : il lui donne un onglet. Sans la prop, l'onglet n'existe
+    // pas et cet écran se comporte comme hier — un intégrateur qui n'a pas
+    // encore posé le montage ne voit pas un onglet vide.
+    dossier = null } = props;
   const [seg, setSeg] = useState("zeitraum");
   // ------------------------------------------------------------
   //  30.09.2026 · Wortlaut 270 ① — LES ONGLETS TIENNENT SUR UNE LIGNE AU
@@ -247,7 +257,14 @@ export default function LnManagementView(props) {
   // la carte quitte la file dès que le LN est accepté.
   if (lnZiel && lnZiel.key && lnZiel.t !== zielT) {
     setZielT(lnZiel.t);
-    setSeg("offen");
+    // 30.09.2026 · E3 — LE LIEN DE KLASSISCH VISE UN ONGLET, PAS SEULEMENT
+    // L'ÉCRAN. `klassischNurLesen().ziel` porte `unteransicht:"dossier"` ;
+    // sans cette lecture, « Im Dossier öffnen » ramenait le lecteur sur la
+    // file « Nach Tag », c'est-à-dire là d'où il venait. L'onglet n'est visé
+    // que s'il EXISTE (prop `dossier` posée) : autrement on retombe sur le
+    // comportement d'hier, au lieu d'ouvrir un onglet qui n'est pas là.
+    setSeg(lnZiel.unteransicht === "dossier" && dossier ? "dossier"
+      : lnZiel.unteransicht === "klassisch" && klassisch ? "klassisch" : "offen");
     setFokusKey(lnZiel.key);
   }
   useEffect(() => {
@@ -1077,10 +1094,24 @@ export default function LnManagementView(props) {
               Une entrée NEUVE dans le bandeau de cet écran ; aucune des neuf
               existantes n'est retirée, renommée ni fondue (n°60). */}
           <button className={seg === "lnw" ? "on" : ""} onClick={() => setSeg("lnw")}>{tt("LNW-Vorbereitung")}</button>
+          {/* 30.09.2026 · Wortlaut 266 — LE POSTFACH. Une entrée NEUVE dans le
+              bandeau de cet écran ; aucune des existantes n'est retirée,
+              renommée ni fondue (n°60). L'ancre vise la PORTE, pas son
+              libellé : une recette qui vise un mot traduit ne mesure plus
+              rien dès qu'on ouvre l'écran en turc (clause 232). */}
+          <button className={seg === "postfach" ? "on" : ""} data-anker="ln-volet-postfach"
+            onClick={() => setSeg("postfach")}>{tt("Postfach")}</button>
           <button className={seg === "kanal" ? "on" : ""} onClick={() => setSeg("kanal")}>{tt("Sakra-Kanal")}</button>
           <button className={seg === "qualitaet" ? "on" : ""} onClick={() => setSeg("qualitaet")}>{tt("Sakra-Qualität")}</button>
           <button className={seg === "dateien" ? "on" : ""} onClick={() => setSeg("dateien")}>{tt("Dateien")}</button>
           <button className={seg === "verlauf" ? "on" : ""} onClick={() => setSeg("verlauf")}>{tt("Verlauf")}</button>
+          {/* E3 · 30.09.2026 (update 11, clause 219) — L'ÉCRAN n°13 DE LA
+              SECTION 5. Une entrée NEUVE ; aucune des onze existantes n'est
+              retirée, renommée ni fondue (n°60). Elle porte son ancre, comme
+              `ln-volet-praesenz` : une recette qui vise un mot traduit ne
+              mesure plus rien dès qu'on ouvre l'écran en turc. */}
+          {dossier && <button className={seg === "dossier" ? "on" : ""} data-anker="ln-volet-dossier"
+            onClick={() => setSeg("dossier")}>{tt("LN-Dossier")}</button>}
           {klassisch && <button className={seg === "klassisch" ? "on" : ""} onClick={() => setSeg("klassisch")}>{tt("Klassisch")}</button>}
         </div>
         {(seg === "offen" || seg === "zeitraum") && <button className="btn-dark" onClick={() => mgmt.anmahnen()}>⏰ {tt("Fehlende anmahnen")}</button>}
@@ -1123,6 +1154,30 @@ export default function LnManagementView(props) {
                « dokument-senden » : l'envoi est ouvert aux quatorze profils,
                l'écriture ne l'est pas. */
             drole={drole}
+            schreibRechte={(data && data.stammdaten && data.stammdaten.schreibrechte) || null}
+            toast={toast}/>
+        </Sec>}
+
+      {/* ---------- 30.09.2026 · Wortlaut 266 : LE LEISTUNGSNACHWEIS-POSTFACH ---------- */}
+      {seg === "postfach" &&
+        <Sec n="266" t="LEISTUNGSNACHWEIS-POSTFACH" anker="ln.postfach"
+          sub="Alle Leistungsnachweise an einem Ort, digital wie auf Papier: empfangen, öffnen, zuordnen und verfolgen — pro Tag, pro Woche, pro Monat oder pro Jahr. Dieselbe Ablage liest das Baustellen-Postfach: was hier zugeordnet wird, ist dort zugeordnet.">
+          <LnPostfach
+            data={data}
+            /* `null` = le flux classique n'a PAS été lu. La valeur par défaut
+               de la prop de cet écran est `{}` (une carte vide), ce qui se
+               lirait « lu, aucune entrée » : la distinction se rétablit ici,
+               comme pour `ist` et `anwesen` de l'onglet Präsenz. */
+            lnState={props.lnState != null ? props.lnState : null}
+            /* LE RADAR DE COUVERTURE RESTE « nicht gemessen », ET C'EST VOULU.
+               Une attente naît d'une prestation CONFIRMÉE (concept §7) ; le
+               plan, lui, ne dit que ce qui est prévu. Lire le plan comme une
+               confirmation fabriquerait des obligations que personne n'a
+               posées — c'est le palier 3 du concept, avec ses règles par
+               client, et il n'est pas livré. La lecture pure existe et est
+               mesurée ; sa source ne s'invente pas ici. */
+            schichten={null}
+            drole={drole} akteur={akteur}
             schreibRechte={(data && data.stammdaten && data.stammdaten.schreibrechte) || null}
             toast={toast}/>
         </Sec>}
@@ -1319,6 +1374,13 @@ export default function LnManagementView(props) {
               })}</div>
             : <div className="empty">{tt("Noch keine Aktionen protokolliert.")}</div>}
         </Sec>}
+
+      {/* ---------- E3 · LE DOSSIER DE LN (update 11) ----------
+          Le dossier suit la BAUSTELLE et son Leistungszeitraum (clause 237),
+          là où les onglets voisins suivent la semaine ou le jour. Il est monté
+          par l'intégrateur et rendu ici tel quel : cet écran ne lui passe
+          aucune donnée, il ne fait que lui donner sa place. */}
+      {seg === "dossier" && dossier}
 
       {/* ---------- Vue classique v1 (inchangée, préservée) ---------- */}
       {seg === "klassisch" && klassisch}
