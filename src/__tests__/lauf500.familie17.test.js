@@ -211,7 +211,10 @@ describe("S404→S411 · chaque profil hors de son domaine", () => {
     expect(rechteDienst.darf("plan", "material")).toBe(false);
     const f = rechteDienst.fehler("plan", "material");
     expect(f).toMatch(/Materialwirtschaft/);
-    expect(f).toMatch(/plan/);
+    // 01.10.2026 (Zeiterfassung ④, fenêtre 6) : le refus nomme l ÉCRAN
+    // (« Einsatztabelle », le libellé de SCHREIB_BEREICHE), plus l identifiant.
+    expect(f).toMatch(/Einsatztabelle/);
+    expect(f).not.toMatch(/„plan“/);
     expect(rechteDienst.fehler("plan", "einsatzleiter"),
       "quand c'est permis, il n'y a rien à dire").toBeNull();
   });

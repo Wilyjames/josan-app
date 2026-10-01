@@ -142,6 +142,7 @@ import {
   postenText, bemerkungBefund, spaltenAmTag, pauseMinuten, zahlSchreiben,
   statusProTagLesen, statusVon, MATERIAL_STATI, tagEchtesDatum,
 } from "./lnwMaterial.js";
+import { LNW_SPALTEN } from "./lnwVordruck.js";
 
 export {
   VORLAGE, VORLAGEN, AUFTRAGNEHMER, AUFTRAGGEBER_INFRAGO,
@@ -766,13 +767,20 @@ export const FELD_ERKLAERUNG = Object.freeze({
     wozu: "Die verantwortliche Person des Tages. Nur ihre Zeile trägt Material und Bemerkung.",
     landet: "LNW · erste Zeile des Tages",
   }),
+  // 01.10.2026 · Wortlaut 313 — « Comment se fait il que tu sais que c est
+  // un kunde infrago mais u parle de vorlage Fsg/Fwd? » : la phrase « Landet
+  // auf » suit LA Vorlage du Kasten (`je`), et une colonne qu'un gabarit n'a
+  // pas (la Personalnummer sur InfraGO) ne reçoit AUCUNE phrase : l'écran ne
+  // la montre pas.
   lnwBuchstabe: Object.freeze({
     wozu: "Der Buchstabe der Funktion nach der Legende dieser Vorlage. Leer lassen heißt: der Buchstabe des Kunden gilt.",
     landet: "LNW · beschäftigt als (FWD) / Tätigkeit (InfraGO)",
+    je: Object.freeze({ FWD: "LNW · beschäftigt als", FSG: "LNW · beschäftigt als", InfraGO: "LNW · Tätigkeit" }),
   }),
   personalnummer: Object.freeze({
     wozu: "Nur wenn der Auftraggeber dieser Person eine Nummer gegeben hat. Sie steht im Profil und wird hier nur gelesen.",
     landet: "LNW · Personalnummer (FWD/FSG)",
+    je: Object.freeze({ FWD: "LNW · Personalnummer", FSG: "LNW · Personalnummer", InfraGO: null }),
   }),
   gemeldet: Object.freeze({
     wozu: "Was die Sakra an diesem Tag wirklich genutzt hat. Mehr als bestellt ersetzt die Bestellung, weniger ändert nichts.",
@@ -786,8 +794,25 @@ export const FELD_ERKLAERUNG = Object.freeze({
 
 /** L'explication d'un champ, ou `null`. Un champ sans explication ne recoit
  *  pas une phrase generique : l'ecran n'affiche alors rien, et cela se voit. */
-export function feldErklaerung(feld) {
-  return FELD_ERKLAERUNG[txt(feld)] || null;
+export function feldErklaerung(feld, vorlage = null) {
+  const e = FELD_ERKLAERUNG[txt(feld)] || null;
+  if (!e) return null;
+  const v = txt(vorlage);
+  // Sans Vorlage connue, la phrase générale ; avec, la phrase DE cette
+  // Vorlage, et `null` quand le gabarit n'a pas ce champ (Wortlaut 313).
+  if (!v || !e.je || !Object.prototype.hasOwnProperty.call(e.je, v)) return e;
+  if (e.je[v] === null) return null;
+  return { wozu: e.wozu, landet: e.je[v] };
+}
+
+/** Le gabarit porte-t-il une colonne Personalnummer ? FWD et FSG oui, InfraGO
+ *  non (lnwVordruck.js) ; une Vorlage inconnue : `null`, pas « non ». */
+export function vorlageHatPersonalnummer(vorlage) {
+  const v = txt(vorlage);
+  if (!v) return null;
+  const sp = LNW_SPALTEN[v];
+  if (!Array.isArray(sp)) return null;
+  return sp.some((s) => s && s.feld === "personalnr");
 }
 
 // ============================================================

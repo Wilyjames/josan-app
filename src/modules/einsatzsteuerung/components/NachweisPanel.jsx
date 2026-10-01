@@ -57,7 +57,7 @@ import {
   nachweisMaterial, planStatusSetzen,
   sakraSetzen, gemeldetSetzen, bemerkungLnwSetzen, lnwBuchstabeSetzen,
   sakraVorschlag, buchstabeFuer, zahlSchreiben,
-  vorschauStatusAmTag, vorschauSakraZeile, feldErklaerung,
+  vorschauStatusAmTag, vorschauSakraZeile, feldErklaerung, vorlageHatPersonalnummer,
 } from "../../../lib/nachweis.js";
 
 const MODUS_LABEL = {
@@ -77,8 +77,9 @@ const ZU_ERGAENZEN = "zu ergänzen";
  *  Un champ SANS explication n'en recoit pas une generique : rien ne
  *  s'affiche, et cela se voit. Une phrase creuse cacherait le manque.
  */
-function Erklaerung({ feld }) {
-  const e = feldErklaerung(feld);
+// Wortlaut 313 : l explication parle de LA Vorlage du Kasten, ou se tait.
+function Erklaerung({ feld, vorlage = null }) {
+  const e = feldErklaerung(feld, vorlage);
   if (!e) return null;
   // 01.10.2026 · Wortlaut 311 — l'explication passe derrière une ⓘ (infobulle
   // au survol et au focus, texte gardé pour le lecteur d'écran) : répétée en
@@ -194,6 +195,7 @@ export default function NachweisPanel({
   const abgeleitet = vk.abgeleitet;
   const vorlage = vk.vorlage;
   const spalten = spaltenVorlage(vorlage);
+  const hatPnr = vorlageHatPersonalnummer(vorlage);
   // 01.10.2026 · Wilfrid : « le buchstabe doit etre pris de comment on remplit
   // les LN il ya tout ca en fonction des templates ». LA LETTRE SE LIT DANS LA
   // LÉGENDE DU GABARIT (`ROLLEN_MAPPING`, lib/kunden.js), par la fonction de la
@@ -349,7 +351,7 @@ export default function NachweisPanel({
                                 title={tt("Status für diesen Tag setzen: er schlägt den aus dem Zeitraum abgeleiteten Status")}
                                 onClick={() => statusSetzen(gesetzt === x ? "" : x)}>{x}</button>
                             ))}
-                            <Erklaerung feld="status" />
+                            <Erklaerung vorlage={vorlage} feld="status" />
                           </div>
                         )}
                       </td>
@@ -395,7 +397,9 @@ export default function NachweisPanel({
                   <th>{tt("Mitarbeiter")}</th>
                   <th>{tt("Sakra")}</th>
                   <th>{tt("Buchstabe")}</th>
-                  <th>{tt("Personalnummer")} <Erklaerung feld="personalnummer" /></th>
+                  {/* Wortlaut 313 : InfraGO n a pas de colonne Personalnummer, elle
+                      ne se montre donc pas ; une Vorlage inconnue la garde (null). */}
+                  {hatPnr !== false && <th>{tt("Personalnummer")} <Erklaerung feld="personalnummer" vorlage={vorlage} /></th>}
                 </tr>
               </thead>
               <tbody>
@@ -474,12 +478,12 @@ export default function NachweisPanel({
                             : <span className="nw-offen" title={tt(b.grund)}>{tt(b.grund)}</span>}
                         </span>
                       </td>
-                      <td>
+                      {hatPnr !== false && <td data-label={tt("Personalnummer")}>
                         {/* LECTURE SEULE, et c'est une regle : la Personalnummer vit
                             dans le profil. L'ecrire ici en ferait une deuxieme
                             verite, qui divergerait au premier profil corrige. */}
                         <span className="nw-wert">{p.personalnummer || tt(ZU_ERGAENZEN)}</span>
-                      </td>
+                      </td>}
                     </tr>
                   );
                 })}
@@ -505,7 +509,7 @@ export default function NachweisPanel({
             const g = (l.gemeldet || []).find((x) => x.artikel === m.artikel);
             return (
               <label key={i} className="field nw-meld-z" data-anker={"nw-meldung-" + i}>
-                <span className="lbl">{kuerzel} · {tt("geplant")} {m.menge == null ? tt(ZU_ERGAENZEN) : zahlSchreiben(m.menge)} <Erklaerung feld="gemeldet" /></span>
+                <span className="lbl">{kuerzel} · {tt("geplant")} {m.menge == null ? tt(ZU_ERGAENZEN) : zahlSchreiben(m.menge)} <Erklaerung vorlage={vorlage} feld="gemeldet" /></span>
                 {lesen
                   ? <span className="nw-wert">{g ? zahlSchreiben(g.menge) : tt("nicht gemeldet")}</span>
                   : <GeduldigesFeld className="inp num" inputMode="decimal"
@@ -517,7 +521,7 @@ export default function NachweisPanel({
             );
           })}
         <label className="field" data-anker="nw-meldung-bem">
-          <span className="lbl">{tt("Bemerkung für den Nachweis")} <Erklaerung feld="bemerkung" /></span>
+          <span className="lbl">{tt("Bemerkung für den Nachweis")} <Erklaerung vorlage={vorlage} feld="bemerkung" /></span>
           {lesen
             ? <span className="nw-wert">{l.bemerkung || tt(ZU_ERGAENZEN)}</span>
             : <GeduldigesFeld className="inp" mehrzeilig rows={2} value={l.bemerkung || ""}
