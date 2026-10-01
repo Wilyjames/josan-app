@@ -14234,6 +14234,52 @@ input[type=month].inp{width:calc(15ch + 44px)}
 }
 /* ---- fin LES COMMANDES DES BANDEAUX ---- */
 
+/* ============================================================
+   LA COLONNE COLLANTE QUI COUVRAIT TOUT LE CADRE. 01.10.2026, constat de la
+   fenetre integratrice sur le Lager du Material, verifie a l endroit meme ou
+   la regle est nee.
+   ============================================================ */
+
+/* 14 · UNE SEULE COLONNE SUR ONZE ETAIT ATTEIGNABLE. Le Bestand du Material
+   rend un tableau de 1383 px dans un cadre de 330. Sa premiere colonne,
+   ARTIKEL, est collee a gauche et fait 325 px : elle couvre 325 des 330
+   pixels du cadre. Pousse a fond a droite, le doigt ne touche QUE ARTIKEL,
+   sur toute la largeur. Les dix autres colonnes existent et pas un de leurs
+   pixels n est accessible. L ecran etait inutilisable au telephone.
+   MESURE PAR CE QUE LE DOIGT TOUCHE, et non par des rectangles : un balayage
+   de elementFromPoint tous les quinze pixels, a la hauteur d une vraie
+   ligne. Les rectangles disaient que MINDEST, WERT et STANDORT etaient
+   visibles ; ils etaient RECOUVERTS. Un rectangle ne sait pas qui est
+   devant.
+   LA CAUSE N EST PAS UNE FAUTE, c est une portee. La regle vient du
+   04.09.2026 (R07, K-1843) et elle est juste : dans la matrice des
+   documents, 23 colonnes sur 6104 px, garder le nom du salarie sous les
+   yeux pendant qu on lit une colonne lointaine est exactement ce qu il faut.
+   Son selecteur, lui, prend tout .tbl dans un cadre a defilement, et il a
+   atteint un tableau ou la premiere colonne vaut tout le cadre.
+   LE REMEDE N EST DONC PAS DE RETIRER LE COLLANT, ce que j avais essaye
+   d abord. Le mesurer a montre le prix : sur la matrice des documents, sans
+   le collant, on perd le nom du salarie et on ne sait plus de qui parle la
+   ligne. Le bon remede est une BORNE : une colonne collee ne doit jamais
+   prendre plus de la moitie du cadre, parce qu au dela elle cache ce qu elle
+   est censee accompagner.
+   MESURE AUX DEUX ENDROITS, a 375 px, pousse a fond a droite :
+     Material / Bestand : colonne de 325 a 169 px, colonnes touchables de UNE
+     (ARTIKEL) a TROIS (ARTIKEL, STANDORT, actions), tableau de 1383 a
+     1228 px.
+     Dokumente et Scheine : colonne de 294 a 169 px, les DEUX colonnes
+     touchables avant comme apres (MITARBEITER et la colonne de document),
+     tableau de 6104 a 5979 px. Le collant garde donc son role.
+   Aucun texte vertical ne nait de l enroulement : le plus long nom,
+   « ATWS-Anlage (automatisches Warnsystem) », tient dans 169 px sur 103 px
+   de haut. */
+@media screen and (max-width:620px){
+ .table-scroll .tbl td.b:first-child,.table-scroll .tbl th:first-child{
+  max-width:45vw;white-space:normal;overflow-wrap:break-word}
+}
+/* ---- fin LA COLONNE COLLANTE ---- */
+
+
 
 
 
