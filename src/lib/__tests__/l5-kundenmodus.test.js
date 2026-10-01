@@ -637,3 +637,38 @@ describe("UNITÉ · §3.5 — quitter le mode exige le Sakra ; chaque refus nomm
     expect(ohne.ok, "rien n'a été vidé : la sortie ne se dit pas réussie").toBe(false);
   });
 });
+
+// ============================================================
+//  UNITÉ — LE VERROU DE L'APPAREIL (un rechargement ne rend pas le profil).
+// ============================================================
+describe("UNITÉ · le verrou de l'appareil : posé à l'ouverture, lu par l'hôte au premier rendu, levé par la seule sortie", () => {
+  const magasin = () => {
+    const m = new Map();
+    return { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => m.set(k, String(v)), removeItem: (k) => m.delete(k) };
+  };
+  it("posé, lu, levé — trois états, et `null` quand rien n'est posé", async () => {
+    vi.stubGlobal("localStorage", magasin());
+    const S = await import("../kundenmodus-sperre.js");
+    const { gabarit, dok } = lnw(LNW_INFRAGO);
+    expect(S.kundenModusGemerkt()).toBeNull();
+    expect(S.kundenModusMerken(sitzungVon(dok, gabarit))).toBe(true);
+    expect(S.kundenModusGemerkt()).toEqual({ dokumentId: dok.id, gastgeber: "Berta Muster", seit: JETZT });
+    expect(S.kundenModusVergessen()).toBe(true);
+    expect(S.kundenModusGemerkt()).toBeNull();
+  });
+  it("un stockage refusé ne ment pas : `false` à la pose, `null` à la lecture", async () => {
+    vi.stubGlobal("localStorage", { getItem() { throw new Error("verweigert"); }, setItem() { throw new Error("verweigert"); }, removeItem() { throw new Error("verweigert"); } });
+    const S = await import("../kundenmodus-sperre.js");
+    const { gabarit, dok } = lnw(LNW_INFRAGO);
+    expect(S.kundenModusMerken(sitzungVon(dok, gabarit))).toBe(false);
+    expect(S.kundenModusGemerkt()).toBeNull();
+    expect(S.kundenModusVergessen()).toBe(false);
+  });
+  it("le module que l'hôte charge d'avance n'importe que la clé : il ne tire pas les portes du document au démarrage", () => {
+    const src = fs.readFileSync(fileURLToPath(new URL("../kundenmodus-sperre.js", import.meta.url)), "utf8");
+    const importe = [...src.matchAll(/^import .* from "([^"]+)";/gm)].map((m) => m[1]);
+    expect(importe).toEqual(["./geraete-schluessel.js"]);
+    // Et le mode ré-exporte LE MÊME verrou, pas une copie.
+    expect(K.kundenModusGemerkt).toBeTypeOf("function");
+  });
+});

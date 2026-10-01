@@ -16,10 +16,11 @@
 //  CE FICHIER EST PUR. Il dit si le mode peut s'ouvrir, ce qu'il fige à
 //  l'ouverture, ce qu'il demande au client, et comment il se quitte. Il
 //  n'écrit dans aucun magasin et ne lit aucune horloge : l'instant arrive par
-//  l'appelant. Deux petites exceptions, nommées : le verrou de l'appareil
-//  (`kundenModusMerken` et ses deux sœurs, `localStorage`, enveloppées) et le
-//  tirage de l'identifiant d'événement (`ereignisKennungNeu`, qui reçoit son
-//  hasard de l'appelant quand un banc le veut fixe).
+//  l'appelant. Deux exceptions, nommées : `kundenModusSchreiben`, qui appelle
+//  la porte du magasin qu'on lui passe, et le tirage de l'identifiant
+//  d'événement (`ereignisKennungNeu`, qui reçoit son hasard de l'appelant
+//  quand un banc le veut fixe). Le verrou de l'appareil (`localStorage`) vit
+//  dans lib/kundenmodus-sperre.js et n'est que ré-exporté ici.
 //
 //  CE QUI LANCE CHAQUE RÈGLE, ET QUI REÇOIT SON RÉSULTAT.
 //   · `kundenModusPruefen` — lancée par MaDokument quand le Sakra presse
@@ -46,6 +47,10 @@ import {
   UNTERSCHRIFT_ART,
 } from "./unterschrift.js";
 import { KUNDENMODUS_KEY } from "../geraete-schluessel.js";
+// Le verrou de l'appareil vit dans un module MINUSCULE, que l'hôte peut
+// importer d'avance sans tirer les portes du document au démarrage
+// (lib/kundenmodus-sperre.js) ; il est ré-exporté ici pour les écrans du mode.
+export { kundenModusMerken, kundenModusGemerkt, kundenModusVergessen } from "../kundenmodus-sperre.js";
 
 export { kundenModusGesteFehler, KUNDENMODUS_KEY };
 
@@ -276,36 +281,4 @@ export function ereignisKennungNeu(zufall = null) {
       ? crypto.randomUUID()
       : `${Date.now().toString(36)}-${Math.random().toString(36).slice(2, 12)}`;
   return roh ? `kmo-${roh}` : "";
-}
-
-/**
- *  LE VERROU DE L'APPAREIL. Trois fonctions, et chacune se tait sur un
- *  stockage refusé (fenêtre privée, quota) — mais elles ne MENTENT pas :
- *  `kundenModusMerken` rend `false` quand rien n'a été posé, pour que l'écran
- *  puisse dire que le verrou ne survivra pas à un rechargement.
- *  `kundenModusGemerkt` rend `null` quand rien n'est posé ou lisible.
- */
-export function kundenModusMerken(sitzung) {
-  if (!sitzung) return false;
-  try {
-    localStorage.setItem(KUNDENMODUS_KEY, JSON.stringify({
-      dokumentId: sitzung.dokumentId, gastgeber: sitzung.gastgeber, seit: sitzung.geoeffnetAm,
-    }));
-    return true;
-  } catch { return false; }
-}
-
-export function kundenModusGemerkt() {
-  try {
-    const roh = localStorage.getItem(KUNDENMODUS_KEY);
-    if (!roh) return null;
-    const v = JSON.parse(roh);
-    return v && typeof v === "object" && txt(v.dokumentId)
-      ? { dokumentId: txt(v.dokumentId), gastgeber: txt(v.gastgeber) || null, seit: txt(v.seit) || null }
-      : null;
-  } catch { return null; }
-}
-
-export function kundenModusVergessen() {
-  try { localStorage.removeItem(KUNDENMODUS_KEY); return true; } catch { return false; }
 }
