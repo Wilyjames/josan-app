@@ -623,9 +623,20 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
   //  fois ; ces deux règles portent l'ÉTAT, tant qu'il dure. Un même écart ne
   //  fait pas deux tâches : la cloche et la file ne disent pas la même chose.
   //
-  //  LE PROPRIÉTAIRE est le Teamleiter, l'un des trois profils que la matrice
-  //  nomme pour le domaine `nichtkonformitaet` ; ce n'est pas une seconde
-  //  liste, c'est la même.
+  //  LE PROPRIÉTAIRE EST LE QUALITÄTSMANAGEMENT depuis le 01.10 (QM3), et
+  //  c'est la clause 287 qui le veut : « Les règles neuves portent
+  //  besitzer: "qm" (…) Sa file s'ouvre par défaut sur "Meine". » Elle y voyait
+  //  déjà l'absurdité à éviter — « le profil le plus chargé de faits serait le
+  //  seul sans un seul fait à lui, son filtre Meine rendant zéro pour
+  //  toujours » — et c'est exactement ce que la mesure a trouvé le jour où
+  //  Wilfrid a demandé si tout avait été appliqué : zéro règle portait son nom.
+  //  CES DEUX FAITS SONT SA MATIÈRE, mot pour mot : l'Aufgabe 5 du concept est
+  //  « Maßnahmenverfolgung und Wirksamkeitsprüfung ». Vérifier qu'une
+  //  correction a AGI est son travail, pas celui de qui l'a déclarée.
+  //  CE QUE LE TEAMLEITER NE PERD PAS, et il faut le dire : les deux faits
+  //  restent dans ses vues, donc dans sa file et dans son Kompass, et la
+  //  cloche continue de lui parvenir. Seul « Meine » change de main, c'est-à-
+  //  dire la question « qui doit regarder le premier ».
   //
   //  LA CIBLE, ET POURQUOI ELLE A CHANGÉ (01.10.2026 · QM2). Elle était le
   //  Postfach, « qui porte déjà la section Audit-Probe de l'AKTE » : c'était
@@ -642,7 +653,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     regel: "nk_wirksamkeit_offen", herkunft: "konzept-db-r13",
     quellen: ["nkWirksamkeitOffen"],
     schwere: "rot", ic: "🔎", impakt: "sicherheit", schicht: "befund",
-    ziel: "abweichungen", besitzer: "teamleiter",
+    ziel: "abweichungen", besitzer: "qm",
     text: "Korrektur gemeldet — Wirksamkeit prüfen",
     ursache: "Für einen festgestellten Mangel ist eine Korrektur gemeldet; dass sie gewirkt hat, hat noch niemand geprüft.",
   },
@@ -650,7 +661,7 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     regel: "nk_frist_ueberschritten", herkunft: "konzept-db-r13",
     quellen: ["nkFristUeberschritten"],
     schwere: "orange", ic: "⏰", impakt: "termin", schicht: "befund",
-    ziel: "abweichungen", besitzer: "teamleiter",
+    ziel: "abweichungen", besitzer: "qm",
     text: "Maßnahme zu einem Mangel ist überfällig",
     ursache: "Die vereinbarte Frist einer Korrektur- oder Vorbeugungsmaßnahme ist verstrichen, und ihre Durchführung ist nicht gemeldet.",
   },

@@ -161,7 +161,19 @@ describe("⑤ les écrans disent l'absence au lieu d'afficher un zéro", () => {
     const html = rendernEF({ welt: welt(0), todos: [] });
     expect(html).toContain("Montag");
     expect(html, "une date de l'an 2000 est encore rendue").not.toContain("01.01.00");
-    expect(html, "un zéro est encore rendu comme un jour").not.toContain(">0<");
+    // 01.10.2026 · QM3 — CE QUE CE POINT CHERCHE EST UN JOUR, PAS UN ZÉRO.
+    //  Il interdisait « >0< » dans TOUT l'écran, ce qui visait juste tant que
+    //  l'écran ne comptait rien ; le cinquième filtre « Qualität » est arrivé
+    //  avec sa pastille à zéro, qui est un compte parfaitement légitime, et le
+    //  point a rougi pour un ajout conforme. Il regarde donc les DEUX champs
+    //  où un indice de jour se serait glissé — la Schicht et la Frist — au
+    //  lieu de la page entière.
+    const champs = [...html.matchAll(/<dt>(?:Schicht|Frist)<\/dt><dd>([\s\S]*?)<\/dd>/g)]
+      .map((m) => m[1].replace(/<[^>]*>/g, "").trim());
+    expect(champs.length, "les deux champs ont disparu de l'écran").toBeGreaterThan(0);
+    for (const v of champs) {
+      expect(/^\d$/.test(v), `« ${v} » est un indice de jour rendu comme une date`).toBe(false);
+    }
   });
 
   it("et quand la source donne une vraie date, c'est elle qui est rendue", () => {

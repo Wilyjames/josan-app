@@ -7,4 +7,6 @@
 //  n'apporte que ce qui manquait : l'écran par lequel un homme écrit.
 // ============================================================
 export { default as NkRegister } from "./components/NkRegister.jsx";
+export { default as QmUebersicht } from "./components/QmUebersicht.jsx";
+export { qmLage, qmUngeordneteRegeln, QM_RAEUME } from "./qmLage.js";
 export { NK_BEREICH } from "./rechte.js";

@@ -155,6 +155,14 @@ export const KOMPASS_SCHWERPUNKT = Object.freeze({
   master: ["bericht_kritisch", "pflicht_vor_einsatz", "nk_wirksamkeit_offen"],
   material: ["material_nicht_bereit"],
   unterkunft: ["unterkunft_fehlt"],
+  // 01.10.2026 · QM3 — LA TETE DE LISTE DU QUALITAETSMANAGEMENT. Sa matiere
+  //  vient du concept, dans l ordre de ses Aufgaben : l efficacite d une
+  //  mesure (5), puis la mesure en retard (5), puis les prerequis d une
+  //  Schicht a venir (2). Ce n est pas une seconde file : c est ce qui monte
+  //  en tete de LA file, pour ce profil, comme pour les quatre autres lignes
+  //  du §9.
+  qm: ["nk_wirksamkeit_offen", "nk_frist_ueberschritten", "pflicht_vor_einsatz",
+    "nachweis_laeuft_ab", "einweisung_fehlt"],
 });
 
 /** L'écran d'accueil de chaque profil, tel qu'il existe DÉJÀ. Le Kompass y
@@ -166,6 +174,13 @@ export const KOMPASS_HEIMAT = Object.freeze({
   lnb: "ln", einsatzleiter: "unbest", verwaltung: "dokumente", fuhrpark: "fzliste",
   chefin: "gfcockpit", teamleiter: "koord", material: "material", unterkunft: "unterkunft",
   master: "gfcockpit",
+  // 01.10.2026 · QM3 — LE QUINZIÈME PROFIL AVAIT DES FAITS ET PAS DE KOMPASS.
+  //  Mesuré le jour où Wilfrid a demandé si tout avait été appliqué : la file
+  //  produisait SEIZE faits pour le Qualitätsmanagement, et il était le seul
+  //  profil chargé de faits que cette table ne nommait pas. Sa tête de liste
+  //  est son Übersicht, celle que `DROLE_START` lui donne : les deux tables
+  //  disent la même vue, et le banc vérifie qu'elles ne se contredisent pas.
+  qm: "qmcockpit",
 });
 
 // ------------------------------------------------------------

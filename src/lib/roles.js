@@ -208,8 +208,8 @@ export const DISPO_ALLOW={
  //  d'atterrissage (`startAnsicht`, n°156), et personne ne doit se retrouver
  //  devant un autre écran que celui qu'il ouvrait hier.
  // ------------------------------------------------------------
- master:["datencenter","dokumentation","abweichungen","unterkunft","fahrgemeinschaft","cockpit","gfcockpit","berichte","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","lohn","lohnmonat","loehne","speicher","verlauf","projekte","diagnose","stamm","dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch","notation","todos","konto","showroom","entscheidungen"],
- chefin:["datencenter","dokumentation","abweichungen","unterkunft","fahrgemeinschaft","gfcockpit","berichte","cockpit","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","lohn","lohnmonat","loehne","speicher","verlauf","projekte","stamm","dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch","notation","todos","konto","showroom","entscheidungen"],
+ master:["datencenter","dokumentation","abweichungen","qmcockpit","unterkunft","fahrgemeinschaft","cockpit","gfcockpit","berichte","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","lohn","lohnmonat","loehne","speicher","verlauf","projekte","diagnose","stamm","dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch","notation","todos","konto","showroom","entscheidungen"],
+ chefin:["datencenter","dokumentation","abweichungen","qmcockpit","unterkunft","fahrgemeinschaft","gfcockpit","berichte","cockpit","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","lohn","lohnmonat","loehne","speicher","verlauf","projekte","stamm","dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch","notation","todos","konto","showroom","entscheidungen"],
  // Décision 18.07 : le Teamleiter coordonne et überwacht TOUT (objectifs
  // jour/semaine, s'assure que tous les Anfragen sont répondus, tâches
  // bidirectionnelles avec la GF, escalades LN/Bestätigungen, canal Sakras,
@@ -468,7 +468,29 @@ export const DISPO_ALLOW={
  //  vorschlagen » (Wortlaut 287), et le concept §7 le dit aussi, « le QM ne
  //  détermine pas les salaires ».
  // ------------------------------------------------------------
- qm:["postfach",...STATS_BASE.filter((v)=>v!=="postfach"),"projekte",
+ // ------------------------------------------------------------
+ //  01.10.2026 · QM3, QUESTION DE WILFRID : « U as vraiment tout appliquer ce
+ //  que je t ai demander pour creer ce profile ? »
+ //
+ //  NON, ET VOICI CE QUI MANQUAIT, mesure a l appui. La clause 287 dit en
+ //  toutes lettres : « Les regles neuves portent besitzer: "qm" (…) Sa file s
+ //  ouvre par defaut sur "Meine". » Une file qui s ouvre sur un filtre suppose
+ //  un ecran pour la montrer, et QM1 avait FERME la vue `entscheidungen` a ce
+ //  profil, au motif qu une proposition du §12 n etend pas un cloisonnement
+ //  decide. Le motif etait juste le matin ; la clause 287 est venue l apres-midi
+ //  et elle tranche l inverse. Mesure le 01.10 : `entscheidungenFuer("qm", …)`
+ //  rendait SEIZE faits, et il n avait aucune porte pour en voir un seul.
+ //
+ //  DEUX VUES ENTRENT DONC, et pas une de plus.
+ //  `qmcockpit` est son Ubersicht — ce que Wilfrid demande le meme jour : « un
+ //  module qui guide le Qualitatsmanager a avoir un Ubersicht general de tt ce
+ //  qu il a a faire ». Il y lit ce qui l attend, puis ou il en est dans les six
+ //  espaces du §8 de son concept.
+ //  `entscheidungen` est la file elle-meme, celle que la clause 287 lui donne.
+ //  Elle reste UNE file : ni seconde table, ni seconde liste de droits.
+ // ------------------------------------------------------------
+ qm:["qmcockpit","postfach",...STATS_BASE.filter((v)=>v!=="postfach"),"projekte",
+     "entscheidungen",
      "ln","bestaetigungen",
      "material","fzliste","unterkunft","fahrgemeinschaft","fuel",
      "lohnauto","loehne",
@@ -558,7 +580,20 @@ export const DROLE_START={
   // proposition de son §12, et tranché par la mesure : c'est la carte du
   // chantier qui porte les trois portes de son travail, et `projekte`
   // signerait ses gestes « Projektmanager ».
-  qm:"postfach"};
+  //
+  // 01.10.2026 · QM3 — LA PRÉMISSE DE CETTE DÉCISION A CESSÉ D'ÊTRE VRAIE, ET
+  // C'EST WILFRID QUI LE DIT. Le §18 choisissait le Postfach parce que ce
+  // profil n'avait AUCUN écran à lui : « son poste de travail réel est le
+  // Baustellen-Postfach, d'où partent ses trois écrans ». Le même jour, Wilfrid
+  // demande ce qui manquait : « un module qui guide le Qualitätsmanager à avoir
+  // un Übersicht general de tt ce qu il a a faire… un QM assistant qui le guide
+  // dans son analyse ». Ce module existe maintenant, et c'est là que son
+  // travail commence.
+  // CE QUI NE CHANGE PAS : le raisonnement du §18 contre `projekte` tient
+  // toujours, et `postfach` reste dans sa liste, juste derrière, parce que
+  // c'est de là que partent l'Audit-Probe et le Nachweis-Paket. On ne retire
+  // rien ; on met en tête ce qui n'existait pas quand le §18 a tranché.
+  qm:"qmcockpit"};
 /** L'écran sur lequel ce profil ouvre l'app. Toujours un écran qu'il a le droit de voir. */
 export function startAnsicht(drole){
   // R06 (02.09.2026, agents) : `DISPO_ALLOW["constructor"]` rendait une

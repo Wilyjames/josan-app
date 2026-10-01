@@ -1110,7 +1110,12 @@ export default function GfCockpit({ view, toast, akteur = "chefin", benutzerVorn
     //  une ancre qui viserait « mes décisions » posera son filtre par le
     //  chemin d'ouverture, pas par un défaut qui choisirait pour l'homme.
     // ============================================================
+    // 01.10.2026 · QM3, Wortlaut 287 : « Sa file s'ouvre par défaut sur
+    // "Meine". » C'est l'hôte qui le dit, parce que le champ des décisions ne
+    // connaît pas les profils : il reçoit un filtre de départ et s'y ouvre.
+    // Pour tous les autres la file s'ouvre entière, comme avant.
     case "entscheidungen": return <Entscheidungsfeld
+      startFilter={akteur === "qm" ? "meine" : "alle"}
       profil={akteur} welt={welt} todos={ko.gelesen ? ko.todos : null}
       akteur={person || akteur} rollen={KOORD_ROLLEN}
       istErreichbar={istErreichbar} onGoto={goto}
