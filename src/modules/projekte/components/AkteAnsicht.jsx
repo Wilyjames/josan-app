@@ -35,7 +35,7 @@ import { clean } from "../../../lib/format.js";
 // `dateLabel` vit dans dates.js (voir LnwTab.jsx) : le build le refuse depuis format.js.
 // `revDate` : `dateLabel` attend une Date ; une chaîne ISO lui ferait rendre
 // une date VIDE en silence (un format qui ne colle pas se lit comme une absence).
-import { dateLabel, revDate } from "../../../lib/dates.js";
+import { dateLabel, revDate, isoDay } from "../../../lib/dates.js";
 // La grappe d'un Kasten se lit par la fonction de la maison — une seule
 // règle pour l'Akte, la Checkliste et la LNW-Vorbereitung. Elle vit dans son
 // propre fichier : `PhaseCSchirme.jsx` exporte un composant, et un fichier
@@ -53,9 +53,35 @@ import { dokumentAblage, DOKUMENTE_QK } from "../../../lib/dokument/ablage.js";
 import { offenePflicht, Z_UNTERSCHRIEBEN } from "../../../lib/dokument/objekt.js";
 import { sGet } from "../../../lib/storage.js";
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
+// ------------------------------------------------------------
+//  01.10.2026 · S5 — L'AUDIT-PROBE ET LE NACHWEIS-PAKET VIVENT ICI.
+//  (Concept concret FR v1 §7 ; concept DB R13 et R16, déclaration due le
+//  13.10.2026 ; accord de la fenêtre intégratrice du 01.10.)
+//  POURQUOI CET ÉCRAN ET PAS CELUI DE LA KONTROLLE : l'AKTE porte déjà la
+//  période du chantier, ses Kästen, ses semaines et ses documents dédupliqués
+//  par les deux rattachements. L'écran de la Kontrolle ne porte qu'un
+//  Kontrollbogen et des jours choisis : y poser l'examen obligerait à
+//  reconstruire la grappe une seconde fois, et deux écrans qui parlent du même
+//  objet ne peuvent pas avoir deux règles.
+// ------------------------------------------------------------
+import { auditProbe, probeMaengel } from "../../../lib/audit/probe.js";
+import { nichtkonformitaetenRepository, NK_QK, nkFuerProbe } from "../../../lib/audit/nichtkonformitaeten.js";
+import { leseDatencenter } from "../../../lib/dokument/leser.js";
+import { nachweisPaketErstellen } from "../../../lib/dokument/nachweisPaket.js";
+import { nachweisPaketHerunterladen } from "../../../lib/dokument/geraet.js";
+import { datencenterRepository } from "../../datencenter/repository.js";
 // Les compteurs d'AKTE vivent au carnet des documentations, pas dans une clé
 // une clé « dienste » qui n'existe pas (voir PhaseCSchirme.jsx).
 import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js";
+
+/** LA PASTILLE D'UNE LIGNE DE L'AUDIT-PROBE. Trois états, trois mots, et
+ *  jamais une couleur seule : « non évalué » n'est pas « ouvert », et c'est
+ *  tout l'objet de l'examen. */
+const PROBE_CHIP = {
+  true: { klasse: "green", wort: "gedeckt" },
+  false: { klasse: "amber", wort: "offen" },
+  null: { klasse: "slate", wort: "nicht bewertet" },
+};
 
 /** Un statut se lit dans sa PASTILLE, jamais dans la couleur d'un bouton
  *  (charte 4B point 6, et le faux vert du pictogramme mesuré par la maison). */
@@ -154,6 +180,17 @@ export default function AkteAnsicht({
 
   const bund = useMemo(() => (gruppe ? postfachDerGruppe(weeks, gruppe) : null), [weeks, gruppe]);
 
+  // ------------------------------------------------------------
+  //  01.10.2026 · S5 — L'AUDIT-PROBE.
+  //  Le registre des non-conformités se lit comme tout le reste : `undefined`
+  //  veut dire PAS ENCORE LU, et la probe l'écrira « non évalué » plutôt que
+  //  de rendre un registre vide (n°450).
+  // ------------------------------------------------------------
+  const nkQ = useQuery({ queryKey: NK_QK, queryFn: () => nichtkonformitaetenRepository.liste() });
+  const [probe, setProbe] = useState(null);
+  const [paket, setPaket] = useState(null);
+  const [laeuft, setLaeuft] = useState("");
+
   // LES DOCUMENTS. Deux rattachements coexistent, et c'est voulu : un
   // brouillon posé avant que le dossier n'ait son numéro porte la clé du
   // Kasten, un document du dossier porte le numéro d'AKTE. Les deux se
@@ -207,6 +244,91 @@ export default function AkteAnsicht({
     setFehler("");
     const r = phaseCOeffnen({ schirm, baustelleKey, ...extra });
     if (r && r.refus) setFehler(tt(r.refus.text));
+  };
+
+  // ------------------------------------------------------------
+  //  01.10.2026 · S5 — CE QUE CET ÉCRAN PEUT DONNER À L'EXAMEN, ET CE QU'IL
+  //  NE PEUT PAS.
+  //
+  //  Il donne ce qu'il a déjà lu, et RIEN DE PLUS : les jours du plan et leur
+  //  état LN (`postfachDerGruppe`), les Kontrollbögen de l'AKTE, le registre
+  //  des non-conformités. Il ne donne NI les constats du Zeitbefund, NI les
+  //  qualifications à la date des prestations, NI les Einweisungen, NI le
+  //  Verlauf : ces quatre sources vivent ailleurs et cet écran ne les lit pas.
+  //
+  //  Il ne les invente donc pas : les clés correspondantes sont ABSENTES de
+  //  `quellen`, et la probe écrit « nicht bewertet » en nommant la source qui
+  //  manque. C'est exactement ce que la mission demande (« sinon elle lit les
+  //  sources directement ET LE DIT »), et c'est le contraire d'un écran qui
+  //  afficherait six lignes vertes parce qu'il n'a rien lu.
+  // ------------------------------------------------------------
+  const probeZiel = { art: "akte", id: nummer || baustelleKey, bezeichnung: clean(kasten && kasten.title) };
+  // LA PÉRIODE PART EN JOURS ISO, PAS EN OBJETS DATE. `postfachDerGruppe` rend
+  // `zeitraum` en objets `Date` (c'est ce dont l'affichage a besoin) ; la probe
+  // et le manifeste, eux, COMPARENT des jours (`"2026-09-21" <= …`) et ÉCRIVENT
+  // la période dans une photographie figée. Une Date y entrerait sous sa forme
+  // longue (« Mon Sep 21 2026 00:00:00 GMT+0200 … »), le nom du fichier
+  // téléchargé la porterait, et les comparaisons de période seraient fausses
+  // sans un mot : un format qui ne colle pas se lit comme une absence.
+  // `isoDay` travaille en heure LOCALE ; `toISOString` reculerait d'un jour
+  // tout ce qui est à minuit en Allemagne.
+  const probeZeitraum = (() => {
+    const z = bund && bund.zeitraum;
+    if (!z) return null;
+    const tag = (v) => (v instanceof Date ? isoDay(v) : clean(v)) || null;
+    return { von: tag(z.von), bis: tag(z.bis) };
+  })();
+  const probeQuellen = () => {
+    const q = {};
+    const tage = bund && bund.ln && Array.isArray(bund.ln.tage) ? bund.ln.tage.filter((t) => !t.storniert) : null;
+    if (tage) {
+      // Le plan EST lu ; le constat de la prestation, non. `festgestellt`
+      // reste donc absent de chaque Schicht, et la ligne ① le dira.
+      q.schichten = tage.map((t) => ({ sid: `${t.weekTag}|${t.bi}|${t.d}`, tag: t.dd ? t.dd.toISOString().slice(0, 10) : null }));
+      q.lnDeckung = tage.map((t) => ({
+        sid: `${t.weekTag}|${t.bi}|${t.d}`,
+        lnId: t.lnDatei || `${t.weekTag}|${t.bi}|${t.d}`,
+        // « akzeptiert » est le SEUL état qui couvre. Un « geprueft » ou un
+        // « X » du plan dit qu'une pièce existe, pas qu'elle a été acceptée.
+        status: t.lnStatus === "akzeptiert" ? "akzeptiert" : "offen",
+      }));
+    }
+    if (kontrollen !== null) q.kontrollen = kontrollen.map((d) => ({ id: d.id }));
+    if (nkQ.data !== undefined) {
+      q.nichtkonformitaeten = nkFuerProbe(nkQ.data || [], { ziel: probeZiel, zeitraum: probeZeitraum });
+    }
+    return q;
+  };
+
+  const probeLaufen = () => {
+    setFehler("");
+    setProbe(auditProbe({ ziel: probeZiel, zeitraum: probeZeitraum, quellen: probeQuellen() }));
+  };
+
+  // LE NACHWEIS-PAKET. L'AKTE **et ses Kästen** entrent dans le périmètre :
+  // une AKTE nommée seule ne voit pas les pièces pendues à ses Kästen, et le
+  // manifeste déclarerait la lacune `akte_ohne_kaesten`.
+  const paketVorbereiten = async () => {
+    setFehler("");
+    setLaeuft("paket");
+    try {
+      const probeJetzt = probe || auditProbe({ ziel: probeZiel, zeitraum: probeZeitraum, quellen: probeQuellen() });
+      if (!probe) setProbe(probeJetzt);
+      const quellen = await datencenterRepository.quellen();
+      const { eintraege, stand } = leseDatencenter({ quellen, weeks });
+      const m = await nachweisPaketErstellen({
+        eintraege, stand,
+        ziel: probeZiel,
+        ziele: [probeZiel, ...((bund && bund.kaesten) || []).map((k) => ({ art: "kasten", id: k.key, bezeichnung: clean(k.title) }))],
+        zeitraum: probeZeitraum,
+        erstelltVon: null,
+        befunde: probeJetzt.befunde,
+      });
+      setPaket(m);
+      await nachweisPaketHerunterladen(m);
+    } catch (e) {
+      setFehler(tt(e && e.message ? e.message : "Das Nachweis-Paket konnte nicht vorbereitet werden."));
+    } finally { setLaeuft(""); }
   };
 
   if (!baustelleKey || !kasten) {
@@ -392,6 +514,109 @@ export default function AkteAnsicht({
           ))}
         </ul>
       </Liste>
+
+      {/* ⑧ AUDIT-PROBE (S5 · concept concret FR §7, concept DB R13 et R16).
+          « Il n'obtient pas un dossier déclaré complet parce que l'export a
+          réussi » : cette section ne dit JAMAIS « complet ». Elle dit ce qui
+          est couvert, ce qui est ouvert, et ce qui n'a pas été évalué. */}
+      <section className="akt-sek" data-anker="akte.audit-schirm">
+        <h4 className="akt-h4">{tt("Audit-Probe")}</h4>
+        <div className="akt-akt" data-anker="akte.audit-aktionen">
+          <button
+            type="button" className="akt-mehr" data-anker="akte.audit-probe-starten"
+            onClick={probeLaufen}
+            title={tt("Die Unterlagen dieser Akte für den gewählten Zeitraum prüfen")}
+          >{tt("Audit-Probe")}</button>
+          <button
+            type="button" className="akt-mehr" data-anker="akte.audit-paket-vorbereiten"
+            onClick={paketVorbereiten} disabled={laeuft === "paket"}
+            title={laeuft === "paket"
+              ? tt("Wird vorbereitet …")
+              : tt("Die verfügbaren Nachweise dieser Akte mit ihren Prüfsummen und einem Mängelverzeichnis zusammenstellen")}
+          >{tt("Nachweis-Paket vorbereiten")}</button>
+        </div>
+
+        {!probe
+          ? <div className="akt-hinweis" data-anker="akte.audit-noch-nicht">
+              {tt("Noch nicht geprüft — die Audit-Probe liest nichts von selbst.")}
+            </div>
+          : (
+            <>
+              <div className="akt-tab-wrap">
+                <table className="akt-tab" data-anker="akte.audit-zeilen">
+                  <thead><tr><th>{tt("Prüfpunkt")}</th><th>{tt("Stand")}</th><th>{tt("Ergebnis")}</th></tr></thead>
+                  <tbody>
+                    {probe.zeilen.map((z) => {
+                      const chip = PROBE_CHIP[String(z.gedeckt)];
+                      return (
+                        // La clé du point se lit en `data-punkt`, PAS en
+                        // `data-anker` : une ancre se déclare au registre
+                        // (modules/phasec/anker.js), et six ancres engendrées
+                        // par une boucle y entreraient sans que personne les
+                        // ait nommées.
+                        <tr key={z.punkt} data-punkt={z.punkt}>
+                          <td>{tt(z.titel)}</td>
+                          <td><span className={`wchip ${chip.klasse}`}>{tt(chip.wort)}</span></td>
+                          {/* LE RÉSULTAT SE COMPOSE, il ne se traduit pas
+                              d'un bloc : `tt()` cherche une clé exacte, et une
+                              phrase qui porte un nombre n'en est pas une.
+                              Chaque morceau garde son nombre d'un côté et sa
+                              clé de l'autre (lib/audit/probe.js, `teile`). */}
+                          <td>{z.teile.length
+                            ? z.teile.map((t, i) => (
+                              <span key={`${z.punkt}|${i}`}>
+                                {i ? " · " : ""}{t.zahl == null ? "" : `${t.zahl} `}{tt(t.text)}
+                              </span>
+                            ))
+                            : <span className="akt-offen">{tt(OFFEN)}</span>}</td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+              <div className="akt-klein akt-quelle" data-anker="akte.audit-bilanz">
+                {tt("Gedeckt")}: {probe.bilanz.gedeckt}
+                {" · "}{tt("offen")}: {probe.bilanz.offen}
+                {" · "}{tt("nicht bewertet")}: {probe.bilanz.nichtBewertet}
+              </div>
+              {/* LE BORDEREAU DES MANQUES. Il distingue ce qui est OUVERT de ce
+                  qui n'a PAS ÉTÉ ÉVALUÉ : confondre les deux ferait passer une
+                  source non lue pour un dossier en règle. */}
+              {probeMaengel(probe).length > 0 && (
+                <ul className="akt-liste" data-anker="akte.audit-maengel">
+                  {probeMaengel(probe).map((m) => (
+                    <li key={m.punkt} className={m.art === "offen" ? "akt-pflicht" : ""}>
+                      <span className="akt-e-label">{tt(m.titel)}</span>
+                      <span className="akt-e-grund">
+                        {m.art === "offen" ? tt("offen") : tt("nicht bewertet")}
+                        {(m.teile || []).map((t, i) => (
+                          <span key={`${m.punkt}|${i}`}>
+                            {" · "}{t.zahl == null ? "" : `${t.zahl} `}{tt(t.text)}
+                          </span>
+                        ))}
+                      </span>
+                    </li>
+                  ))}
+                </ul>
+              )}
+            </>
+          )}
+
+        {/* LE PAQUET PRÉPARÉ. Il dit son périmètre, son nombre de pièces et
+            SES LACUNES — et il porte la phrase que l'écran ne doit jamais
+            contredire. */}
+        {paket && (
+          <div className="akt-klein akt-quelle" data-anker="akte.audit-paket-stand">
+            {tt("Nachweis-Paket vorbereitet")}: {paket.anzahl} {tt("Dokument(e)")}
+            {" · "}{tt("Lücken")}: {paket.luecken.length}
+            {" · "}<span className="wchip amber">{tt("nicht vollständig")}</span>
+            <div className="akt-hinweis" data-anker="akte.audit-paket-aussage">
+              {tt("Ein erfolgreicher Export ist kein vollständiges Dossier: die Anforderungsdeckung ist noch nicht bewertet.")}
+            </div>
+          </div>
+        )}
+      </section>
 
       {/* LES GESTES. Chacun dit POURQUOI quand il refuse — un bouton muet
           est le défaut que le banc `audit-knopf-ohne-grund` traque. */}

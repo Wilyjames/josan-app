@@ -1,0 +1,105 @@
+# Mission S5 — Compliance-Radar : rapport de la fenêtre 4 (01.10.2026)
+
+Mission : `docs/AUTOPILOT/REPRISE-2026-10-01/missions/mission-s5-audit-probe-nachweis-paket.md`.
+Textes qui font foi (Wortlaut 274, versions 1 seules) : `docs/KONZEPT-SMART-MITDENKEN-CONCRET-FR-2026-09-30.md` §7, `docs/KONZEPT-JOSAN-ENTREPRISE-VIVANTE-2026-09-30.md` §7 et §12, `docs/KONZEPT-DB-VERPFLICHTUNGSERKLAERUNG-2026-09-30.md` R13 et R16. Déclaration due à la Deutsche Bahn le 13.10.2026.
+
+## Branche et sha
+
+Branche `fenetre4-preuve-270`, partie de `v2-socle` (`ae54d0b8`), jamais poussée. Six commits pour S5, après les trois du Wortlaut 270 déjà fusionnés.
+
+## Fichiers
+
+| Fichier | Ce qu'il est |
+|---|---|
+| `src/lib/audit/probe.js` | NEUF. L'Audit-Probe, pure : six points, trois états, les morceaux traduisibles, le bordereau des manques. |
+| `src/lib/audit/nichtkonformitaeten.js` | NEUF. Le registre R13 : magasin `state:nichtkonformitaeten`, dix gestes, vingt refus nommés, statut dérivé. |
+| `src/lib/audit/kennzahlen.js` | NEUF. Les sept indicateurs du §12, purs, sans aucune causalité. |
+| `src/lib/audit/__tests__/s5-die-audit-probe.test.js` | NEUF. 27 cas, deux étages. |
+| `src/lib/audit/__tests__/s5-das-nichtkonformitaetenregister.test.js` | NEUF. 22 cas, deux étages. |
+| `src/lib/audit/__tests__/s5-die-kennzahlen-der-geschlossenen-schleife.test.js` | NEUF. 15 cas, deux étages. |
+| `src/modules/projekte/components/AkteAnsicht.jsx` | La section « Audit-Probe » et ses deux gestes. |
+| `src/modules/phasec/anker.js` | Dix ancres `akte.audit-*` et quatre lignes de recette. |
+| `src/lib/roles.js` | Domaine `nichtkonformitaet`. |
+| `src/lib/backup.js` | `state:nichtkonformitaeten` dans `STATE_KEYS`. |
+| `src/modules/verlauf/aktionen.js` | Dix libellés d'action (k1676). |
+| `src/i18n.auto.js` | 481 traductions dans les cinq langues. |
+| `src/lib/__tests__/agenten-axe-r06-a1-a4-a10-a14-a15-die-matrix.test.js` | Les trois gardes du compte des domaines, de 42 à 43, avec leur motif. |
+
+`src/legacy/App.jsx` n'est pas touché, et aucune ligne de l'hôte n'est à poser : la matrice des droits se peint par `Object.keys(SCHREIB_BEREICHE)`, donc le domaine neuf entre tout seul dans l'écran des droits.
+
+## API
+
+```
+auditProbe({ ziel, zeitraum, quellen, erstelltVon, jetzt })
+  → { art, modellVersion, ziel, zeitraum, erstelltAm, erstelltVon, zeilen, bilanz, befunde }
+probeMaengel(probe) → [{ punkt, titel, art: "offen" | "nicht_bewertet", teile, ergebnis, fehlendeQuelle, gesten }]
+```
+`quellen` : `schichten`, `lnDeckung`, `qualifikationen`, `einweisungen`, `kontrollen`, `nichtkonformitaeten`, `verlauf`. Une clé ABSENTE veut dire « pas lue » et rend la ligne `gedeckt: null` en nommant la source ; `[]` veut dire « lue et vide » et se juge. `befunde` entre tel quel dans `nachweisPaketErstellen`.
+
+```
+nichtkonformitaetenRepository.liste()
+  .erfassen({ herkunft, herkunftRef, ziel, titel, beschreibung, von, drole, jetzt })
+  .bewerten({ id, schwere, wesentlich, begruendung, … })
+  .sofortmassnahme({ id, text, … })
+  .ursacheFesthalten({ id, warum: [], ergebnis, … })
+  .massnahmeHinzufuegen({ id, art, text, verantwortlich, frist, aufgabeId, … })
+  .korrekturMelden({ id, massnahmeId, text, … })
+  .wirksamkeitPruefen({ id, wirksam, nachweis, text, … })
+  .schliessen({ id, text, … })   .wiedereroeffnen({ id, grund, … })
+nkStatus(n) · nkFehlendeSchritte(n) · nkFuerProbe(alle, { ziel, zeitraum })
+```
+Chaque geste rend `{ art, nichtkonformitaet }` ou `{ refus: { code, text } }`.
+
+```
+auditKennzahlen({ ziel, zeitraum, quellen, jetzt }) → { messungen: [sept], aussage }
+tageZwischen(von, bis) → jours entiers, ou null
+```
+
+## Bancs
+
+| Banc | Cas |
+|---|---|
+| `s5-die-audit-probe` | 27 |
+| `s5-das-nichtkonformitaetenregister` | 22 |
+| `s5-die-kennzahlen-der-geschlossenen-schleife` | 15 |
+| `p2.phasec-anker` (rend l'écran, croise les deux sens) | 36 |
+| `i18n.coverage`, `i18n.doublons`, `i18n.logik` | 22 |
+| les deux bancs de la matrice des droits | 54 |
+| les quatre bancs de la sauvegarde et de la sortie d'usine | 85 |
+| `gate-sweep` | 11 |
+
+Lint vert sur `src/lib/audit` et sur l'écran. Mémoire libre mesurée avant chaque lot (2 277, 1 749, 1 655, 1 550, 766 Mo au dernier) ; sous 900 Mo, les lots se sont arrêtés.
+
+Les deux registres `src/diagnose/gate-sweep.json` et `seiten-abdeckung.json` ne sont PAS régénérés ici : la suite complète les écrit, et `scripts/reprise/deploy-chain.sh` les commite. Point à vérifier dans la chaîne : que les dix portes de `nichtkonformitaetenRepository` soient VUES par le balayage, et pas seulement « pas rouges ».
+
+## La preuve au navigateur
+
+Démo locale `?dev=dispo`, rectangles mesurés, aucune capture prise pour un verdict.
+
+- 1280 px, avant tout geste : « Noch nicht geprüft — die Audit-Probe liest nichts von selbst. » Aucune ligne verte.
+- Après « Audit-Probe » : six lignes, quatre « nicht bewertet » et deux « offen », bilan `0 / 2 / 4`, chaque source manquante nommée (Zeitbefund, Qualifikationen, Einweisungsnachweise, Verlauf). Le bordereau distingue OUVERT de NON ÉVALUÉ.
+- Après « Nachweis-Paket vorbereiten » : 2 documents, 9 lacunes, pastille « nicht vollständig », phrase « Ein erfolgreicher Export ist kein vollständiges Dossier ». Le mot « vollständig » n'apparaît à l'écran que dans « NICHT VOLLSTÄNDIG » et dans cette phrase. Le téléchargement a été mesuré par une sonde qui intercepte l'ancre et annule le geste : aucun fichier écrit.
+- Six langues : allemand, français, polonais et turc relus à l'écran.
+- 375 px : deux boutons en colonne, 334 × 44 px, le tableau défile dans son cadre, la page ne déborde pas.
+
+## Deux défauts trouvés en regardant l'écran
+
+1. **La période partait en objets `Date`.** `postfachDerGruppe` rend `zeitraum` en `Date` ; la probe et le manifeste comparent des jours ISO et écrivent la période dans une photographie figée. Le fichier s'appelait `…_Mon-Sep-21-2026-00-00-00-GMT-0200-Mitteleurop-ische-Sommerzeit_….json` et les comparaisons de période étaient fausses sans un mot. Corrigé par `isoDay` (heure locale).
+2. **Les résultats n'étaient pas traduisibles.** Une phrase portant un nombre n'est pas une clé. Chaque résultat se compose maintenant de morceaux `{zahl, text}` ; `ergebnis` reste la phrase allemande figée pour le manifeste.
+
+## Ce que je n'ai pas fait, et pourquoi
+
+- **R14** (plan d'audit, rapport d'audit signé, Managementbewertung) n'est PAS dans S5. Le concept DB le place en phase G (plan et premier audit daté) et en phase H (Managementbewertung compilée). Il n'a pas de titulaire ; la fenêtre intégratrice l'a confirmé à la fenêtre 5 qui écrit la déclaration.
+- **Les quatre sources que l'écran ne lit pas** (Zeitbefund, qualifications, Einweisungen, Verlauf) ne sont pas branchées : l'écran le DIT au lieu de les inventer. Les brancher demande une lecture par source, et c'est un travail à part.
+- **`zeigerBeweisend`** (un Zeiger proposé n'est pas une preuve de couverture) n'existe pas encore sur la tête ; quand la fenêtre 3 l'aura livrée, la construction des sources l'emploiera au lieu de filtrer à la main.
+
+## Décisions qui attendent Wilfrid
+
+1. **Qui a le droit de SAISIR une non-conformité ?** Le domaine `nichtkonformitaet` porte aujourd'hui les trois profils que Wilfrid a nommés pour le QM le 30.09 (Teamleiter, Geschäftsführung, Administrator), faute d'un ordre propre à R13. Mais le concept DB nomme aussi « le signalement d'un collaborateur » et « la réclamation d'un client » comme origines : cela plaide pour une saisie plus large que la clôture. La Geschäftsführung peut de toute façon ajouter un profil sans toucher au code.
+2. **Le profil Qualitätsmanager.** Tant qu'il n'est pas dans `DISPO_ALLOW`, une cloche adressée à `dispo:qm` n'atterrit chez personne, sans message d'erreur. Les cloches du registre vont donc au Teamleiter et à la Geschäftsführung. Si le profil est créé, il entre dans `NK_MELDEN_AN` et dans le domaine.
+3. **L'ordre de la phase G** et **la date du Cockpit dans la déclaration du 13.10** : la mission les pose, et ils ne s'inventent pas ici.
+4. **Qui peut lancer un Nachweis-Paket ?** Aujourd'hui, quiconque voit l'écran de l'AKTE, parce que c'est une LECTURE et qu'aucune porte d'écriture n'est en jeu. Si la maison veut que ce geste soit réservé ou tracé, c'est une décision.
+
+## Résumé
+
+L'Audit-Probe existe, elle lit ce qu'on lui donne et refuse de conclure sur ce qu'elle n'a pas lu. Le registre des non-conformités existe, avec les six étapes de R13, et une correction déclarée n'y ferme rien tant que personne n'a vérifié son effet. Les sept indicateurs comptent sans rien démontrer. Les deux gestes vivent dans l'écran de l'AKTE, en six langues, et aucun d'eux ne dit jamais qu'un dossier est complet.

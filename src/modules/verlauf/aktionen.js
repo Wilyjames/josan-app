@@ -305,6 +305,20 @@ export const AKTION_LABEL = {
   // motivé (modules/projekte/qmFreigabe.js).
   qm_freigabe_erteilt: "QM-Freigabe einer Vorlage erteilt",
   qm_freigabe_zurueckgezogen: "QM-Freigabe einer Vorlage zurückgezogen",
+  // 01.10.2026 · S5 — LE REGISTRE DES NICHTKONFORMITÄTEN (concept DB R13,
+  // lib/audit/nichtkonformitaeten.js). Les neuf gestes des six étapes ; une
+  // correction déclarée et une efficacité vérifiée ont chacune leur code,
+  // parce qu'elles ne disent pas la même chose.
+  nichtkonformitaet_erfasst: "Nichtkonformität erfasst",
+  nichtkonformitaet_bewertet: "Nichtkonformität bewertet",
+  nichtkonformitaet_sofortmassnahme: "Sofortmaßnahme festgehalten",
+  nichtkonformitaet_ursache: "Ursachenanalyse festgehalten",
+  nichtkonformitaet_massnahme: "Maßnahme zur Nichtkonformität erfasst",
+  nichtkonformitaet_korrektur_gemeldet: "Korrektur gemeldet",
+  nichtkonformitaet_wirksam: "Wirksamkeit geprüft und bestätigt",
+  nichtkonformitaet_nicht_wirksam: "Wirksamkeit geprüft: nicht wirksam",
+  nichtkonformitaet_geschlossen: "Nichtkonformität geschlossen",
+  nichtkonformitaet_wiedereroeffnet: "Nichtkonformität wieder geöffnet",
   dokumentation_mit_belegen: "Dokumentation mit Belegen heruntergeladen",
   dokumentation_archiviert: "Dokumentation archiviert",
   dokumentation_monat_archiviert: "Dokumentationen des Monats archiviert",

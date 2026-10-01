@@ -240,6 +240,14 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
       // le Baustellen-Postfach et depuis le Schicht-Detail du Wochenplan : les
       // deux memes ecrans que « akte », et les trois profils les voient.
       qm_freigabe: ["postfach", "plan"],
+      // 01.10.2026, S5 — tenir le registre des Nichtkonformitaeten (concept DB
+      // R13, declaration due le 13.10), Teamleiter, Geschaeftsfuehrung et
+      // Administrator. Le geste vit dans la section « Audit-Probe » de l ecran
+      // de l AKTE, qui s ouvre depuis le Baustellen-Postfach et depuis le
+      // Schicht-Detail du Wochenplan : les deux memes ecrans que « akte », et
+      // les trois profils les voient. L AKTE est l hote parce qu elle seule
+      // porte deja la periode du chantier, ses Kaesten et ses documents.
+      nichtkonformitaet: ["postfach", "plan"],
     };
     expect(Object.keys(TUER).sort()).toEqual(BEREICHE.slice().sort());
     for (const b of BEREICHE) {
@@ -476,7 +484,15 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // Le chiffre monte parce que Wilfrid a DONNE un droit, et c est ecrit :
     // « teamleiter , geschaftführen , administrateur » — liberer la version
     // d un modele QM, retirable avec son motif.
-    expect(BEREICHE.length).toBe(42);
+    // 01.10.2026 : quarante-trois, + `nichtkonformitaet` (concept DB R13,
+    // mission S5). Le chiffre monte parce que la lettre de la DB l exige :
+    // « toute non-conformite, d ou qu elle vienne, entre dans UN SEUL
+    // registre ». Le standard reprend les trois profils du Wortlaut 270 ④,
+    // faute d un ordre propre a R13 ; qui a le droit de SAISIR est une
+    // question posee a Wilfrid, et la Geschaeftsfuehrung peut de toute facon
+    // y ajouter un profil comme a tout autre domaine.
+    expect(BEREICHE.length).toBe(43);
+    expect(BEREICHE).toContain("nichtkonformitaet");
     expect(BEREICHE).toContain("qm_freigabe");
     expect(BEREICHE).toContain("akte");
     expect(BEREICHE).toContain("dokument-senden");
@@ -550,9 +566,10 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // 29.09.2026 : quarante depuis `akte` (Wortlaut 243) — meme clause.
     // 30.09.2026 : quarante et un depuis `dokument-senden` (Wortlaut 251).
     // 30.09.2026 au soir : quarante-deux depuis `qm_freigabe` (Wortlaut 270).
-    expect(audit.find((a) => a.profil === "master").schreibt).toBe(42);
+    // 01.10.2026 : quarante-trois depuis `nichtkonformitaet` (concept DB R13).
+    expect(audit.find((a) => a.profil === "master").schreibt).toBe(43);
     // Les deux qui ecrivent PARTOUT sont donc a 23, et ce sont toujours les memes deux.
-    expect(audit.filter((a) => a.schreibt === 42).map((a) => a.profil)).toEqual(["master", "chefin"]);
+    expect(audit.filter((a) => a.schreibt === 43).map((a) => a.profil)).toEqual(["master", "chefin"]);
     // …et personne d autre ne s en approche : le troisieme au classement reste
     // loin derriere,  ne lui ayant valu qu UN domaine de plus.
     // 29.09.2026, update 17 : le Teamleiter passe de vingt-deux a vingt-trois
@@ -576,8 +593,13 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // vingt-six. `qm_freigabe` lui est DONNE, avec la Geschaeftsfuehrung et
     // l Administrator (« teamleiter , geschaftführen , administrateur ») ; la
     // proportion tient toujours (26 < 42 x 2/3 = 28).
+    // 01.10.2026, concept DB R13 (mission S5) : le Teamleiter passe de
+    // vingt-six a vingt-sept. `nichtkonformitaet` lui est donne avec la
+    // Geschaeftsfuehrung et l Administrator, comme `qm_freigabe` et faute d un
+    // ordre propre a R13 ; la proportion tient toujours (27 < 43 x 2/3 =
+    // 28,67). La borne absolue suit le don, la proportion reste la garde.
     const dritter = Math.max(...audit.filter((a) => !istAdmin(a.profil)).map((a) => a.schreibt));
-    expect(dritter).toBeLessThan(27);
+    expect(dritter).toBeLessThan(28);
     // La clause ecrite en PROPORTION, pour qu elle ne se relache plus a chaque
     // domaine neuf : le troisieme reste sous les deux tiers du premier.
     expect(dritter, "le troisieme reste loin derriere les deux qui ecrivent partout")
