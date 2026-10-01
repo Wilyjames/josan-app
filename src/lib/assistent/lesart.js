@@ -32,6 +32,18 @@ export const BLOCK_TITEL = Object.freeze({
   nein: "Nicht verfügbar gemeldet",
   ohne_nachweis: "Ohne diese Funktion",
   abwesend: "Abwesende",
+  // QM5 — LES BLOCS DE LA QUALITE. Les sept premiers sont les etats DERIVES
+  //  d un dossier du registre (le module les calcule, cette table les nomme) ;
+  //  les deux derniers sont les deux manques que la file surveille deja.
+  erfasst: "Erfasst",
+  bewertet: "Bewertet",
+  massnahmen: "Maßnahmen festgelegt",
+  korrektur_gemeldet: "Korrektur gemeldet",
+  wirksamkeit_geprueft: "Wirksamkeit bestätigt",
+  wirksamkeit_fehlgeschlagen: "Maßnahme nicht wirksam",
+  geschlossen: "Geschlossen",
+  massnahme_ueberfaellig: "Überfällige Maßnahmen",
+  wirksamkeit_offen: "Wirksamkeit zu prüfen",
   fakten: "Fakten",
 });
 

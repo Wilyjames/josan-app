@@ -43,6 +43,10 @@ import { kandidatenBefund, qualifikationFuer } from "../planungsAssistent.js";
 import { kandidatenLage } from "../ketten/abwesenheit.js";
 import { DISPO_PLAN_SCHREIBT, ansichtenVon } from "../roles.js";
 import { sakraMappe, stummeAbschnitte } from "../sakra-mappe.js";
+// 01.10.2026 · QM5 (lot G) — le registre des écarts se lit par le MODULE qui
+// le sert déjà : la file de décision, l Audit-Probe et la chronique lisent ces
+// mêmes fonctions. Aucune seconde lecture, aucune seconde borne.
+import { nkSichtbarFuer, nkStatus, nkOffeneSchritte } from "../audit/nichtkonformitaeten.js";
 import { SPERRE } from "../../modules/einsatzsteuerung/logic.js";
 import { wasFehlt } from "../../modules/zeitbefund/logic.js";
 import { LN_AKZEPTIERT_ST } from "../../modules/ln/logic.js";
@@ -61,6 +65,11 @@ export const FRAGE = Object.freeze({
   // 01.10.2026 · Wortlaut 320 — LA JOURNÉE : qui travaille, qui est libre, qui
   // manque. Une date seule suffit pour la poser.
   TAGESLAGE: "tageslage",
+  // 01.10.2026 · QM5, concept v4 lot G, poste 15 — LA QUALITÉ : « écarts
+  // ouverts, mesures à vérifier ». Une seule famille pour les trois formes :
+  // ce qui est ouvert, ce qui a dépassé sa date, et ce qui est ouvert SUR UN
+  // CHANTIER. Le chantier n est pas une question de plus, c est un filtre.
+  ABWEICHUNGEN: "abweichungen",
 });
 
 // ------------------------------------------------------------
@@ -108,6 +117,19 @@ export const MOTIVE = Object.freeze({
     pl: /\b(czego|co)\s+(mi\s+)?brakuje\b/,
     ro: /\bce\s+(imi\s+)?lipseste\b/,
   }),
+  // 01.10.2026 · QM5 — LA QUALITÉ. Le MOT du fait (écart, mesure, non-
+  // conformité) suffit, dans les six langues : la question se pose aussi bien
+  // « Welche Abweichungen sind offen? » que « Was ist bei Musterstadt offen? »
+  // ou « Welche Maßnahme ist überfällig? ». Les mots ne sont pas ordonnés : on
+  // cherche le mot du fait, et le reste de la phrase donne les paramètres.
+  [FRAGE.ABWEICHUNGEN]: Object.freeze({
+    de: /\b(abweichung\w*|nichtkonformitat\w*|ma(?:ss|\u00df)nahme\w*|mangel\w*)\b/,
+    fr: /\b(ecart\w*|non[- ]conformite\w*|mesure\w*|manquement\w*)\b/,
+    en: /\b(deviation\w*|non[- ]conformit\w*|corrective action\w*|finding\w*)\b/,
+    tr: /\b(uygunsuzluk\w*|sapma\w*|onlem\w*|tedbir\w*)\b/,
+    pl: /\b(odstepstw\w*|niezgodnosc\w*|dzialani\w*\s+koryguj\w*|uchybieni\w*)\b/,
+    ro: /\b(abater\w*|neconformitat\w*|masur\w*\s+corectiv\w*|deficient\w*)\b/,
+  }),
   // « wer arbeitet / ist eingeplant / ist frei / fehlt / ist krank » : le mot
   // interrogatif et un verbe de la journée, dans n'importe quel ordre.
   [FRAGE.TAGESLAGE]: Object.freeze({
@@ -122,6 +144,13 @@ export const MOTIVE = Object.freeze({
 
 /** Le mot interrogatif « qui », par langue : avec une DATE, il suffit à poser
  *  la question de la journée (Wortlaut 320 : « Wer am von 02.october 2026 »). */
+/** Le mot « ouvert », par langue : avec un LIEU, il pose la question de la
+ *  qualite sur ce chantier (QM5, concept v4 lot G). Seul, il ne pose rien. */
+export const OFFEN_WORT = Object.freeze({
+  de: /\boffen\w*\b/, fr: /\bouvert\w*\b/, en: /\bopen\b/,
+  tr: /\bacik\w*\b/, pl: /\botwart\w*\b/, ro: /\bdeschis\w*\b/,
+});
+
 export const WER_WORT = Object.freeze({
   de: /\bwer\b/, fr: /\bqui\b/, en: /\bwho\b/, tr: /\bkim\b/, pl: /\bkto\b/, ro: /\bcine\b/,
 });
@@ -153,7 +182,8 @@ export function relativesDatum(text, jetzt = null) {
 export function frageErkennen(text) {
   const n = normalisieren(text);
   if (!n.trim()) return null;
-  for (const id of [FRAGE.LN_VORBEREITEN, FRAGE.WER_KANN, FRAGE.WAS_FEHLT, FRAGE.TAGESLAGE]) {
+  for (const id of [FRAGE.LN_VORBEREITEN, FRAGE.WER_KANN, FRAGE.WAS_FEHLT,
+    FRAGE.ABWEICHUNGEN, FRAGE.TAGESLAGE]) {
     for (const sprache of SPRACHEN) {
       if (MOTIVE[id][sprache].test(n)) return { id, sprache };
     }
@@ -165,6 +195,16 @@ export function frageErkennen(text) {
   for (const sprache of SPRACHEN) {
     if (WER_WORT[sprache].test(n) && (datumAus(text) || RELATIV.some(([re]) => re.test(n)))) {
       return { id: FRAGE.TAGESLAGE, sprache, nurWortUndDatum: true };
+    }
+  }
+  // QM5 — « WAS IST BEI BAUSTELLE X OFFEN ? » NE PORTE AUCUN MOT DU FAIT.
+  //  C est la troisieme forme de la famille, et elle ne se devine pas : il
+  //  faut le mot « ouvert » ET un lieu, et il faut qu AUCUNE autre famille
+  //  n ait reconnu la phrase. La reponse nomme ensuite le chantier qu elle a
+  //  compris, pour qu une lecture fausse se voie du premier coup d oeil.
+  for (const sprache of SPRACHEN) {
+    if (OFFEN_WORT[sprache].test(n) && ortAus(text)) {
+      return { id: FRAGE.ABWEICHUNGEN, sprache, nurOrtUndOffen: true };
     }
   }
   return null;
@@ -267,7 +307,7 @@ export function ortAus(text) {
   const t = String(text == null ? "" : text).replace(/[’`´]/g, "'");
   const wort = "(\\p{Lu}[\\p{L}\\-]+(?:\\s+\\p{Lu}[\\p{L}\\-]+)*)";
   const kandidaten = [
-    new RegExp(`(?:^|\\s)(?:in|à|a|at|w|în|im)\\s+${wort}`, "gu"),
+    new RegExp(`(?:^|\\s)(?:in|bei|à|a|at|w|în|im)\\s+${wort}`, "gu"),
     new RegExp(`${wort}'(?:da|de|ta|te)\\b`, "gu"),
   ];
   const sigel = new Set(FUNKTIONS_KATALOG.map((f) => txt(f.kuerzel).toUpperCase()));
@@ -379,7 +419,12 @@ export const REFUS = Object.freeze({
   nicht_erkannt: {
     code: "nicht_erkannt",
     text: "Diese Frage kenne ich nicht.",
-    ausgang: "Bekannt sind vier Fragen: wer an einem Tag arbeitet, frei ist oder fehlt; wer eine Schicht übernehmen kann; die Leistungsnachweise einer KW vorbereiten; was für deine Schicht fehlt.",
+    ausgang: "Bekannt sind fünf Fragen: wer an einem Tag arbeitet, frei ist oder fehlt; wer eine Schicht übernehmen kann; die Leistungsnachweise einer KW vorbereiten; was für deine Schicht fehlt; welche Abweichungen offen sind.",
+  },
+  kein_recht_abweichungen: {
+    code: "kein_recht",
+    text: "Diese Frage ist für dein Profil nicht freigegeben.",
+    ausgang: "Wer die Ansicht Abweichungen & Maßnahmen hat, kann sie stellen.",
   },
   kein_recht_plan: {
     code: "kein_recht",
@@ -408,6 +453,12 @@ const darfLn = (k) => (k && ansichtenVon(txt(k.drole)).includes("ln") ? null : R
 const darfPlanLesen = (k) => (k && ansichtenVon(txt(k.drole)).includes("plan") ? null : REFUS.kein_recht_plan);
 const personVon = (k) => (k && k.person && txt(k.person.name) ? { name: txt(k.person.name), maId: txt(k.person.maId) } : null);
 const darfSchicht = (k) => (personVon(k) ? null : REFUS.keine_person);
+// QM5 — LE DROIT SE JUGE AVANT TOUTE LECTURE, et il se juge sur la VUE du
+//  registre, celle que le socle commun donne aux quinze profils. Un compte de
+//  Mitarbeiter n'est pas un profil : il signale par son écran et voit les
+//  siens, mais l'assistant ne lui récite pas le registre.
+const darfAbweichungen = (k) => (k && ansichtenVon(txt(k.drole)).includes("abweichungen")
+  ? null : REFUS.kein_recht_abweichungen);
 
 /** Les questions de précision, en allemand : la formulation les traduit. */
 export const PRAEZISIERUNG = Object.freeze({
@@ -925,6 +976,96 @@ export function tagesAntwort(p, welt) {
   ] };
 }
 
+
+// ------------------------------------------------------------
+//  LA QUALITÉ — « Welche Abweichungen sind offen ? » (concept v4, lot G,
+//  poste 15 : « écarts ouverts, mesures à vérifier »).
+//
+//  AUCUNE SECONDE LECTURE, AUCUNE SECONDE BORNE. Le registre vient de l'hôte
+//  dans `welt.abweichungen`, exactement comme le plan vient dans `welt.data` ;
+//  ce qu'une personne en voit est décidé par `nkSichtbarFuer`, la fonction que
+//  l'écran du registre et celui du Mitarbeiter appellent déjà. Un assistant
+//  qui referait ce filtre divergerait au premier correctif.
+//
+//  TROIS ÉTATS, JAMAIS UN ZÉRO INVENTÉ. Sans registre lu, la réponse dit
+//  « nicht gemessen » et ne montre aucune liste : une liste vide dirait « rien
+//  à faire », et le nombre d'écarts ouverts est un chiffre que la Deutsche
+//  Bahn lira.
+// ------------------------------------------------------------
+
+/** Le chantier demandé reconnaît le chantier du dossier : « Musterstadt »
+ *  trouve « Musterstadt Hbf ». La comparaison se fait sur le texte réduit,
+ *  jamais sur l'identifiant, que la question ne porte pas. */
+function ortPasst(frageOrt, zielName) {
+  const a = slug(txt(frageOrt));
+  const b = slug(txt(zielName));
+  if (!a) return true;
+  if (!b) return false;
+  return b === a || b.startsWith(a + "-") || a.startsWith(b + "-") || b.includes(a);
+}
+
+/** Un dossier, réduit à ce qu'une réponse en dit. */
+const nkKarte = (n) => ({
+  id: txt(n.id),
+  titel: txt(n.titel),
+  stand: nkStatus(n),
+  ort: txt(n.ziel && n.ziel.bezeichnung) || txt(n.ziel && n.ziel.id),
+  erfasstAm: txt(n.erfasstAm).slice(0, 10),
+  schwere: txt(n.schwere) || null,
+});
+
+/** La situation de la qualité pour CETTE personne.
+ *
+ *  @param p     `{ ort, drole, person, schreibRechte, blick }` — le chantier
+ *               demandé (ou `null`), et de quoi juger ce qu'elle voit.
+ *  @param welt  `welt.abweichungen` : le registre, tel que l'hôte le tient.
+ */
+export function abweichungenAntwort(p, welt) {
+  const basis = { frage: FRAGE.ABWEICHUNGEN, ort: txt(p && p.ort) || null,
+    blick: txt(p && p.blick) || "offen" };
+  const roh = welt && welt.abweichungen;
+  if (!Array.isArray(roh)) return { ...basis, gemessen: false, grund: "abweichungen_ungelesen" };
+
+  const sichtbar = nkSichtbarFuer(roh, {
+    drole: txt(p && p.drole),
+    person: (p && p.person) || null,
+    schreibRechte: (p && p.schreibRechte) || null,
+  });
+  const imOrt = sichtbar.filter((n) => n && ortPasst(basis.ort, n.ziel && n.ziel.bezeichnung));
+  const offen = imOrt.filter((n) => !n.abschluss).map(nkKarte);
+  const schritte = nkOffeneSchritte(imOrt, { jetzt: welt && welt.jetzt });
+
+  // Les blocs de la réponse suivent l'ÉTAT DÉRIVÉ du dossier, dans l'ordre du
+  // concept : on lit d'abord ce qui n'a pas bougé, puis ce qui avance.
+  const nachStand = [];
+  for (const k of offen) {
+    let b = nachStand.find((x) => x.stand === k.stand);
+    if (!b) { b = { stand: k.stand, fakten: [] }; nachStand.push(b); }
+    b.fakten.push(k);
+  }
+
+  return {
+    ...basis,
+    gemessen: true,
+    stichtag: schritte.stichtag,
+    offen,
+    nachStand,
+    ueberfaellig: schritte.fristUeberschritten.map((m) => ({
+      id: txt(m.id), nk: txt(m.nk), titel: txt(m.titel),
+      verantwortlich: txt(m.verantwortlich), frist: txt(m.frist),
+      ort: txt(m.ziel && m.ziel.bezeichnung),
+    })),
+    wirksamkeitOffen: schritte.wirksamkeitOffen.map((m) => ({
+      id: txt(m.id), nk: txt(m.nk), titel: txt(m.titel),
+      ort: txt(m.ziel && m.ziel.bezeichnung),
+    })),
+    // UN SEUL GESTE, ET IL N'ÉCRIT RIEN : l'écran du registre, où chaque geste
+    // garde sa propre porte. L'assistant propose, il n'exécute pas à sa place.
+    gesten: [{ id: "abweichungen_oeffnen", art: "navigation",
+      label: "Abweichungen öffnen", ziel: { view: "abweichungen" } }],
+  };
+}
+
 /** Les propositions cliquables pour compléter une question incomplète : le
  *  texte à AJOUTER à la question. Les horaires viennent des Schichten du
  *  jour, les fonctions du catalogue de la maison. */
@@ -970,6 +1111,16 @@ export const FRAGEN = Object.freeze({
     quelle: "sakra-mappe.sakraMappe",
     darf: darfSchicht,
   }),
+  [FRAGE.ABWEICHUNGEN]: Object.freeze({
+    id: FRAGE.ABWEICHUNGEN,
+    beispiel: "Welche Abweichungen sind offen?",
+    parameter: ["ort"],
+    // Le chantier est un FILTRE, pas une condition : sans lui, la réponse
+    // porte sur toute la maison, ce qui est la question la plus fréquente.
+    pflicht: [],
+    quelle: "audit/nichtkonformitaeten.nkSichtbarFuer",
+    darf: darfAbweichungen,
+  }),
   [FRAGE.TAGESLAGE]: Object.freeze({
     id: FRAGE.TAGESLAGE,
     beispiel: "Wer arbeitet am 2. Oktober?",
@@ -1009,6 +1160,19 @@ export function frageStellen(text, kontext = null, welt = null) {
   if (recht) return { ...kopf, refus: recht };
   if (erk.id === FRAGE.WAS_FEHLT) {
     return { ...kopf, parameter: {}, antwort: schichtAntwort(personVon(kontext), welt) };
+  }
+  if (erk.id === FRAGE.ABWEICHUNGEN) {
+    // LE CHANTIER EST UN FILTRE, et il se lit dans la phrase. Rien d'autre ne
+    // se demande : une question de qualite sans chantier porte sur toute la
+    // maison, et c'est la forme la plus frequente.
+    const ort = ortAus(text);
+    return { ...kopf, parameter: { ort: ort || null },
+      antwort: abweichungenAntwort({
+        ort,
+        drole: kontext && kontext.drole,
+        person: personVon(kontext),
+        schreibRechte: kontext && kontext.schreibRechte,
+      }, welt) };
   }
   if (erk.id === FRAGE.TAGESLAGE) {
     const tp = tagesParameter(text, welt);

@@ -12,5 +12,7 @@ export { default as QmUebersicht } from "./components/QmUebersicht.jsx";
 // l'écran manquait.
 export { default as MaAbweichungMelden } from "./components/MaAbweichungMelden.jsx";
 export { baustelleDesTages, baustellenListe } from "./maMeldung.js";
+// QM5 (01.10.2026) — ce que la coque passe au Josan-Assistent dans `welt`.
+export { useAbweichungenWelt } from "./hooks.js";
 export { qmLage, qmUngeordneteRegeln, QM_RAEUME } from "./qmLage.js";
 export { NK_BEREICH } from "./rechte.js";
