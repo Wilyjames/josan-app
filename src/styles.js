@@ -3357,6 +3357,19 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
   letter-spacing:.15px;text-transform:none;text-shadow:none;line-height:1.28;
   padding:12px 14px 12px 9px;white-space:normal;overflow-wrap:break-word;
   flex:1 1 auto;min-width:0}
+/* 311 . LE PLANCHER DE LA COLONNE DE TEXTE D UN EN-TETE. La regle de base
+   .sec-t pose min-width:0, qui retire le plancher naturel de CSS : la colonne
+   peut alors descendre SOUS son contenu minimal, et un mot long se coupe en
+   son milieu (faute n°3 de l etalon) ou la phrase s ecrit a la verticale
+   (faute n°2). Le balayage des rangees flex en compte 80 apres calibrage :
+   71 titres et 9 etiquettes, tous dans un .sec-h.
+   CE N EST PAS UNE CORRECTION, C EST UNE PREVENTION, et je le dis comme tel :
+   sur les quatre largeurs mesurees au navigateur le 01.10 (320, 375, 762,
+   1430), AUCUN titre n etait ecrase, et ce plancher y est donc INERTE. Il ne
+   mord que si des boutons assez larges viennent un jour serrer le titre. La
+   valeur est celle de l etalon pour cette faute, bornee a 100 % pour qu une
+   colonne passe a SA ligne au lieu de pousser la rangee hors de l ecran. */
+.sec-h>.sec-t{min-width:min(100%,18ch)}
 .sec-h .wchip,.sec-h .conf-pill{flex:0 0 auto}
 [data-theme=dark] .sec-h{background:linear-gradient(180deg,#1E2836,#18212D);border-bottom-color:#2A3543}
 [data-theme=dark] .sec-t{color:#EAF0F6}
@@ -3365,17 +3378,31 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 /* Mobile : le titre s'affiche EN ENTIER (fini l'ellipsis de V19) ; l'action
    éventuelle passe proprement à la ligne. */
 @media(max-width:760px){
- .sec-h{padding-right:6px}
+ /* 311 . le retrait de DROITE vaut celui de GAUCHE. Mesure du 01.10 a
+    375 px : le contenu commencait a 14,8 px du bord de la carte et finissait
+    a 6,8 px de l autre, pour un rayon d arrondi de 14 px. Le coin du dernier
+    bouton tombait donc DANS l arrondi, ce qui se lit comme un bouton coupe.
+    14 px est le retrait gauche deja pose par .sec-n, pas un nombre choisi. */
+ .sec-h{padding-right:14px}
  /* 311 . le titre ne reclame plus la rangee ENTIERE : avec 1 1 100% il
     poussait le pictogramme, qui est insecable, sur une ligne a lui tout seul.
     Mesure du 01.10 a 375 px : .sec-n sur 32,3 px seul, puis le titre sur
     347,6 px a la rangee suivante, et un en-tete de 122 px de haut (178 px a
-    320 px). La regle de base dit deja 1 1 auto : cette ligne etait la
-    surcharge, et c etait elle le defaut. La promesse du 18.07 (le titre
-    s affiche en ENTIER) tient toujours : elle est portee par white-space et
-    par overflow-wrap, pas par la pleine largeur. */
+    320 px). Mais 1 1 auto seul ne suffisait pas : mesure du meme jour, le
+    titre laissait alors assez de place pour UN bouton, qui venait se serrer
+    contre lui pendant que le second tombait seul a la ligne, colle au bord
+    arrondi de la carte. La base vaut donc la rangee MOINS la place du
+    pictogramme : le titre garde le pictogramme a cote de lui, et tous les
+    boutons descendent ENSEMBLE a la rangee suivante.
+    48 px est mesure, pas choisi : le plus large pictogramme releve dans
+    l app fait 44,8 px (32,3 et 40 px sur les deux autres releves), et 48 px
+    est le premier cran de huit au-dessus. Si un pictogramme passait un jour
+    cette largeur, le titre reprendrait sa propre rangee, ce qui est l etat
+    d avant et non une casse. La promesse du 18.07 (le titre s affiche en
+    ENTIER) tient toujours : elle est portee par white-space et par
+    overflow-wrap, pas par la pleine largeur. */
  .sec-h .sec-t{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
-   font-size:var(--fs-lg);flex:1 1 auto;padding-bottom:4px}
+   font-size:var(--fs-lg);flex:1 1 calc(100% - 48px);padding-bottom:4px}
  .sec-h .sec-n{font-size:var(--fs-lg);padding:11px 4px 4px 14px}
  .sec-h>.grow{display:none}  /* 311 . sur telephone c est le titre qui pousse, par son flex-grow */
  /* 311 . UNE SEULE marge automatique pousse le groupe ; plusieurs le
@@ -3384,9 +3411,12 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
     Kategorien ordnen a x=57, Papierkorb a x=256, un trou de 65 px au milieu ;
     a 320 px, trou de 37,4 px, et sur l en-tete a trois boutons le troisieme
     partait seul a x=181,6, ni a gauche ni a droite. L auto ne va donc plus
-    qu au PREMIER. La marque de force disparait au passage : elle n avait plus
+    qu au PREMIER. La gouttiere passe a GAUCHE pour la meme raison : quand une
+    rangee de boutons deborde, le premier de la rangee suivante se posait a
+    x=0, c est a dire sur le bord arrondi de la carte. A gauche, il garde ses
+    huit pixels. La marque de force disparait au passage : elle n avait plus
     rien a battre, et l ecran du chat garde la sienne, plus specifique. */
- .sec-h button,.sec-h .btn,.sec-h .btn-ghost,.sec-h .btn-prim{margin:0 8px 8px 0}
+ .sec-h button,.sec-h .btn,.sec-h .btn-ghost,.sec-h .btn-prim{margin:0 0 8px 8px}
  .sec-h button:first-of-type,.sec-h .btn:first-of-type,.sec-h .btn-ghost:first-of-type,.sec-h .btn-prim:first-of-type{margin-left:auto}
  .sec-h .wchip,.sec-h .conf-pill{margin:0 0 6px 14px}
 }
@@ -4906,7 +4936,12 @@ input[type=month].inp{width:calc(15ch + 44px)}
 @media(max-width:560px){.fgrid{grid-template-columns:1fr}.fgrid .f2{grid-column:1/-1}}
 @media(max-width:640px){.uk-akt button,.uk-akt .inp{min-height:44px}}
 .uk-akt select.inp{width:auto;max-width:100%}
-.sec-h>.lbl{display:flex;flex-direction:column;gap:3px;align-items:flex-start;margin:0 0 6px 14px;min-width:0}
+/* 311 . le plancher de l etiquette se pose ICI, et pas plus haut avec celui
+   du titre : cette regle vient APRES, a specificite egale, et reposait donc
+   le zero. C est le piege du Wortlaut 308, le meme jour et sur le meme
+   element. Neuf etiquettes etaient concernees, relevees par le balayage des
+   rangees flex apres son calibrage. */
+.sec-h>.lbl{display:flex;flex-direction:column;gap:3px;align-items:flex-start;margin:0 0 6px 14px;min-width:min(100%,18ch)}
 @media(max-width:760px){.sec-h>.lbl{flex:1 1 100%;margin:0 14px 6px}}
 /* KOMMUNIKATION (bestaetigung, durchfuehrung, abwesenheit, antraege, anschlaege, einsatzsteuerung) — la carte suit la grammaire commune ; ici ses complements */
 @media(max-width:620px){.tbl.tbl-karten td.abw-md{display:none}.tbl.tbl-karten td.b:first-child{position:static;background:transparent}.table-scroll.ts-karten{background-image:none}}
@@ -12067,7 +12102,17 @@ input[type=month].inp{width:calc(15ch + 44px)}
    se lit d une main. Il n a pas de version deux colonnes : sur un ordinateur
    il se contente de se borner a la mesure de lecture, et rien ne s etale.
    ============================================================ */
-.sm{display:flex;flex-direction:column;gap:var(--sp-3);
+/* 311 . LE CONTENEUR DE CET ECRAN S APPELAIT .sm, ET .sm EST DEJA LE
+   MODIFICATEUR  petit bouton  de la ligne 76. Meme nom, meme specificite,
+   et ce bloc vient plus tard : il GAGNAIT. Mesure du 01.10 au navigateur,
+   sur trois ecrans, 85 petits boutons : tous rendus avec padding-left et
+   padding-right a ZERO la ou la ligne 76 ecrit 9px 13px, tous en
+   flex-direction:column, tous bornes a max-width:666,2px. C est ce que
+   Wilfrid voyait comme un mot colle au bord de son bouton. Le conteneur
+   porte donc le prefixe de sa propre famille, .sm-mappe, et plus le nom nu
+   d un modificateur partage. Aucune surcharge n a ete posee : une surcharge
+   aurait laisse la collision en place pour la prochaine classe .sm. */
+.sm-mappe{display:flex;flex-direction:column;gap:var(--sp-3);
  max-width:var(--lese);margin:0 auto;
  padding-left:var(--sicher-links);padding-right:var(--sicher-rechts)}
 .sm-kopf{display:flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap;
@@ -12165,7 +12210,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 
 /* LE TELEPHONE GARDE LE DERNIER MOT (meme doctrine que P0). */
 @media(max-width:430px){
- .sm{gap:var(--sp-2)}
+ .sm-mappe{gap:var(--sp-2)}
  .sm-fakten{grid-template-columns:minmax(0,1fr);gap:0}
  .sm-fakten dd{margin-bottom:var(--sp-2)}
  .sm-s-zeit{margin-left:0}
