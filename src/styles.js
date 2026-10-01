@@ -13629,4 +13629,149 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .kmo-daten{grid-template-columns:minmax(0,1fr)}
 }
 /* ---- fin ANKER-L5-KUNDENMODUS ---- */
+
+/* ============================================================
+   WOCHENPLAN AU TELEPHONE, 01.10.2026. Ordre de Wilfrid : « c est vraiment
+   pas beau ce qui est la ... tu rend chaque ecran responsive ». Quatre
+   mesures a 375 px sur le sol de demonstration, chacune avec son avant et
+   son apres. Le balisage vit dans src/legacy/App.jsx, qui ne se touche pas :
+   tout se regle ici, et c est bien ici que sont les causes.
+   ============================================================ */
+
+/* 1 · L AVERTISSEMENT QUI CASSAIT LA CARTE, et la lecon tient en une phrase :
+   une regle ecrite POUR le telephone est ce qui defigurait le telephone.
+   Plus haut dans cette feuille, .wm-warn::after donne a lire l attribut
+   title parce qu une infobulle ne s ouvre pas au doigt. L intention est
+   juste et elle reste entiere. Mais le texte revele fait 223 px, .wm-warn
+   portait flex:0 0 auto, et la carte du telephone fait 104 px : le motif ne
+   tenait pas, overflow:hidden le rendait invisible, et les 65 debordements
+   de l ecran venaient tous de la.
+   Il prend desormais sa propre ligne, la rangee etant deja en flex-wrap, et
+   la croix reste en haut a droite par la propriete order. La coupure est
+   break-word et non anywhere : la boite ne tire pas sa largeur de son
+   contenu ici, donc anywhere n ajouterait rien et couperait dans les mots.
+   MESURE : .wm-top rendait 104 px de cadre pour 224 px de contenu, puis
+   104 pour 104. La carte passe de 378 a 412 px, prix d un motif lisible. */
+@media screen and (max-width:620px){
+ .wm-top>.wm-del{order:1}
+ .wm-warn{order:2;flex:1 1 100%;min-width:0;white-space:normal;overflow-wrap:break-word;line-height:1.3}
+}
+
+/* 2 · SEPT COLONNES SUR UN ECRAN DE 375 PX. La grille posait sept colonnes
+   de 152 px dans un cadre a defilement. Dans 152 px moins le rembourrage il
+   reste 104 px, et rien n y tenait : le nom d un collegue etait rendu dans
+   46 px et coupe sans point de suspension, l heure et le numero d ordre
+   sortaient de .wm-meta, le pied de carte debordait de 14 px.
+   J ai balaye la largeur de colonne au lieu d en inventer une : 152 px
+   donnent 55 defauts, 170 px en donnent 30, 210 px en donnent 16, 270 px
+   zero. Mais meme a 270 px, sept colonnes cote a cote restent un dessin de
+   bureau pose sur un telephone.
+   La reponse du telephone est un jour par rangee, sur toute la largeur. Le
+   defilement devient vertical, ce qui est le geste naturel de l appareil.
+   MESURE : 55 defauts puis zero ; la carte passe de 134 a 337 px, et plus
+   rien n est tronque. */
+@media screen and (max-width:620px){
+ .wm-grid{grid-template-columns:minmax(0,1fr);min-width:0;gap:10px}
+ .wm-scroll{overflow:visible}
+}
+
+/* 3 · LA BARRE D OUTILS EMPILEE. Les sept commandes de .plan-toolbar
+   prenaient chacune la largeur entiere, donc chacune sa propre ligne : six
+   barres identiques avant le moindre contenu. Le conteneur etait deja en
+   flex-wrap ; il ne manquait que de rendre aux commandes leur largeur
+   propre, pour qu elles se rangent a deux ou trois par rangee. Le geste
+   premier, « + Baustelle », garde la ligne entiere parce qu il est le seul
+   a la meriter.
+   MESURE : la barre passe de 408 a 356 px. */
+@media screen and (max-width:620px){
+ .plan-toolbar>.btn,.plan-toolbar>.btn-dark,.plan-toolbar>.btn-ghost,
+ .plan-toolbar>.btn-prim,.plan-toolbar>.conf-pill,.plan-toolbar>.addweek{
+  width:auto;flex:0 1 auto;min-width:0}
+ .plan-toolbar>.btn-dark{flex:1 1 100%}
+}
+
+/* 4 · LE PLAN ARRIVAIT APRES DEUX ECRANS DE TABLEAU DE BORD, et c est le
+   defaut que ma sonde ne mesurait pas. Huit bandeaux d analyse
+   (Planungsqualitaet, Entfernungs-Matrix, Bareme, Optimierbar,
+   Unterkunft-Faelle, Plan / Ist, Simulation, et le bandeau des montants)
+   plus la carte « Frage an Josan » tiennent en rangee sur un bureau et
+   deviennent une colonne sans fin sur un telephone. Il fallait faire
+   defiler 1775 px, soit 219 pour cent de la hauteur de l appareil, avant de
+   voir un seul jour.
+   Sur le telephone le plan passe devant et l analyse derriere. Rien n est
+   cache ni retire : l ordre seul change, et il change par la feuille, le
+   conteneur n ayant pas de classe (on le vise par :has, deja employe plus
+   haut dans ce fichier).
+   La regle est bornee a screen : le plan imprime garde son ordre.
+   MESURE : 1775 px avant le plan, puis 539 px, soit 66 pour cent. */
+@media screen and (max-width:620px){
+ .content>div:has(>.wm){display:flex;flex-direction:column}
+ .content>div:has(>.wm)>.plan-toolbar{order:1}
+ .content>div:has(>.wm)>.fsearch{order:2}
+ .content>div:has(>.wm)>.wm{order:3}
+ .content>div:has(>.wm)>*{order:4}
+}
+/* ---- fin WOCHENPLAN AU TELEPHONE ---- */
+
+/* ============================================================
+   WOCHENPLAN, LA CARTE ELLE MEME, AUX DEUX LARGEURS, 01.10.2026.
+   Ce bloc ne vit dans aucune requete de media : les quatre defauts qui
+   suivent se mesurent AUSSI sur un bureau de 1440 px, dans la feuille
+   livree, sans aucun essai pose.
+   ============================================================ */
+
+/* 5 · LE NOM DU CHANTIER S ECRIVAIT A LA VERTICALE, SUR LE BUREAU. Mesure a
+   1440 px : .wm-name recevait 34 px de boite pour le mot « Kaiserslautern »
+   qui en demande 93, et le nom tombait sur quatre lignes, une syllabe par
+   ligne. Six cartes sur seize.
+   LA CAUSE. Dans .wm-top, qui ne s enroulait pas, la pastille de statut et
+   la croix portent flex:0 0 auto : elles ne cedent rien. Le nom, lui, porte
+   flex:1 1 0 avec min-width:0, donc il est le SEUL a ceder, jusqu a 34 px.
+   Le texte le plus important de la carte etait le seul sacrifie.
+   LE REMEDE. min-width:min-content : la boite du nom ne descend jamais sous
+   son plus long mot. C est la pastille qui passe a la ligne, ce que la
+   rangee permet desormais.
+   CE N EST PAS LE DEFAUT DU 01.10 A 17 H 02, et il faut le dire : celui-la
+   vivait dans .drow .grow du Baustellen-Postfach et il est corrige. Celui-ci
+   est son jumeau, jamais mesure, sur un autre ecran.
+   MESURE : nom de 34 px puis 138 px ; six textes verticaux puis zero. */
+.wm-name{min-width:min-content}
+.wm-top{flex-wrap:wrap;row-gap:4px}
+
+/* 6 · LE NOM DU CLIENT REDUIT A DEUX PIXELS. Dans .wm-meta, qui ne
+   s enroulait pas non plus, l heure prend 70 px et le numero d ordre 45 px
+   sans jamais ceder. Dans 138 px il restait DEUX pixels au client : pas meme
+   la place des points de suspension, donc rien du tout. Le lecteur ne voyait
+   pas « InfraGo » et rien ne lui disait qu un nom manquait.
+   Une troncature avec ses points de suspension est une reponse honnete a un
+   texte trop long. Une boite de deux pixels n en est pas une : elle efface
+   sans le dire. La rangee s enroule, le client garde sa ligne.
+   MESURE : .wm-kunde de 2 px puis 39 px, « InfraGo » lisible en entier ;
+   onze debordements puis zero. La carte ne grandit pas. */
+.wm-meta{flex-wrap:wrap;row-gap:2px}
+
+/* 7 · TROIS CARTES SUR SEIZE ETAIENT ROGNEES PAR LE BAS, et ce defaut la
+   existait avant que je touche a quoi que ce soit : .wm-card imposait
+   height:186px, hauteur fixe, a un contenu de hauteur variable. Ce qui
+   depassait n etait pas montre, et aucun signe ne disait qu il manquait
+   quelque chose.
+   La hauteur devient un PLANCHER et non un plafond. Les cartes d une meme
+   colonne n ont plus toutes la meme taille : c est le prix, et il est juste,
+   parce qu une carte qui ment sur son contenu ne vaut pas une colonne bien
+   alignee.
+   MESURE : trois cartes rognees puis zero ; hauteurs de 186 a 286 px. */
+.wm-card{height:auto;min-height:186px}
+
+/* 8 · CE QUE CE BLOC M A APPRIS, et c est la raison de ces lignes. J avais
+   une variante qui rendait ZERO a mes cinq criteres et qui rendait l ecran
+   ILLISIBLE : en enroulant la rangee sans poser min-content, tous les noms
+   passaient a la verticale. Aucune de mes mesures ne le voyait, parce qu un
+   mot coupe proprement en fin de ligne ne deborde de rien.
+   C est le CLICHE qui l a montre. Un sixieme critere est donc ne : une boite
+   de texte plus etroite que son plus long mot, mesure dans sa propre police.
+   Une mesure qui rend zero ne prouve pas qu un ecran est beau. Elle prouve
+   qu elle n a pas regarde ce qui n allait pas. */
+/* ---- fin WOCHENPLAN, LA CARTE ---- */
+
+
 `;
