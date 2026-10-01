@@ -13,27 +13,17 @@ import { checklisteFuellen } from "./checkliste.js";
 import { kontrolleFuellen } from "./kontrolle.js";
 import { lnwFuellen } from "./lnw.js";
 
-export const ORIGINAL_CHECKLISTE = "baustellen-checkliste";
-export const ORIGINAL_KONTROLLE = "interne-baustellenkontrolle";
-export const ORIGINAL_LNW_FWD = "lnw-fwd";
-export const ORIGINAL_LNW_INFRAGO = "lnw-infrago";
+import {
+  ORIGINAL_CHECKLISTE, ORIGINAL_KONTROLLE, ORIGINAL_LNW_FWD, ORIGINAL_LNW_INFRAGO,
+  ORIGINALE, originalSchluessel,
+} from "./tabelle.js";
 
-/** L'identifiant du GABARIT → l'original qui le porte. Le FSG s'écrit sur le
- *  formulaire du FWD : Wilfrid a remis UN vierge « pour fwd et fsg ». */
-const NACH_GABARIT = Object.freeze({
-  "Baustellen-Checkliste": ORIGINAL_CHECKLISTE,
-  "JOS-QM-FB-IBK-001": ORIGINAL_KONTROLLE,
-  "LNW-FWD": ORIGINAL_LNW_FWD,
-  "LNW-FSG": ORIGINAL_LNW_FWD,
-  "LNW-INFRAGO": ORIGINAL_LNW_INFRAGO,
-});
-export const ORIGINALE = Object.freeze([...new Set(Object.values(NACH_GABARIT))]);
-
-/** L'original d'un gabarit, ou `null` : ce gabarit n'en a pas. */
-export function originalSchluessel(gabarit) {
-  const id = String((gabarit && gabarit.id) || "").trim();
-  return Object.prototype.hasOwnProperty.call(NACH_GABARIT, id) ? NACH_GABARIT[id] : null;
-}
+// La table vit dans `tabelle.js`, sans pdf-lib, pour que l'écran puisse la
+// lire sans charger ce fichier-ci. Elle se relit d'ici comme avant.
+export {
+  ORIGINAL_CHECKLISTE, ORIGINAL_KONTROLLE, ORIGINAL_LNW_FWD, ORIGINAL_LNW_INFRAGO,
+  ORIGINALE, originalSchluessel,
+};
 
 const FUELLER = Object.freeze({
   [ORIGINAL_CHECKLISTE]: (ctx) => checklisteFuellen(ctx),
