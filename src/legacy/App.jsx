@@ -332,6 +332,11 @@ import { lnAnfrageRepository } from "../modules/ln/anfrageRepository.js";
 // et les deux portes du dossier.
 import { seedeDemoLn, seedeDemoLnManagement, seedeDemoSakraKanal, istSakra, istLnPflichtig, tankbelegDateien, lnManagementRepository, rechnungRepository, TANKBELEG_ZUORDNUNG_QK, LN_ESKALATION_SCHWELLE, lnAblehnungEskalieren, lnKey, klassischNurLesen, lnDossierRepository } from "../modules/ln/index.js";
 import { reTageDesBlocks, boxKey } from "../modules/ln/management.js";
+// 01.10.2026 · clause 305 (mission MENU-305) — les producteurs des sources du
+// Leistungsnachweis, des Nichtkonformitäten et du Material, lus par `menueWelt`.
+import { useLnMenueQuellen } from "../modules/ln/postfachLage.js";
+import { useNkQuellen } from "../lib/audit/nkLage.js";
+import { useMaterialMenueQuellen } from "../modules/material/index.js";
 // 05.09.2026, S61 — `dispoIch` : l'identité de l'accès Dispo connecté, pour
 // que le bureau signe le fil de chantier de son NOM et pas de son rôle.
 import { seedeDemoChat, chatRepository, dispoIch, wocheZuKonvId } from "../modules/chat/index.js";
@@ -564,6 +569,9 @@ const LohnBereich=faul(()=>import("../modules/lohn/components/LohnBereich.jsx"))
 const KonditionenGueltigAb=faul(()=>import("../modules/lohn/components/KonditionenGueltigAb.jsx"));
 const TeamleiterBereich=faul(()=>import("../modules/koordination/components/TeamleiterBereich.jsx"));
 const GfCockpit=faul(()=>import("../modules/koordination/components/GfCockpit.jsx"));
+// 01.10.2026 · QM2 (fenêtre 5) — le registre des écarts, la vue « abweichungen »
+// ouverte aux quinze profils ; chacun n y voit que ses gestes (nkSichtbarFuer).
+const NkRegister=faul(()=>import("../modules/audit/components/NkRegister.jsx"));
 const AssistentFrage=faul(()=>import("../modules/assistent/components/AssistentFrage.jsx"));
 const TodoEcke=faul(()=>import("../modules/todo/components/TodoEcke.jsx"));
 // 30.09.2026 · D5 (clause 219) — L'AUFGABE-PANEL (F6, section 5 n°10) ENTRE
@@ -3154,6 +3162,8 @@ const NAVG=[
  // fait quoi — sous une autre forme, celle qui SORT de la maison. Elle est au
  // socle commun (STATS_BASE) ; la vue `verlauf`, elle, reste aux trois profils
  // que la matrice nomme.
+ // 01.10.2026 · QM2 — le registre des écarts (R13), les six étapes du concept QM.
+ ["QUALITÄT",[["abweichungen","Abweichungen & Maßnahmen",I.alert]]],
  ["PROTOKOLL",[["dokumentation","Dokumentation",I.doc],["verlauf","Verlauf (wer hat was getan)",I.doc]]],
  ["SYSTEM",[["diagnose","System-Health",I.alert]]],
  ["TEAM",[["konto","Mein Konto",I.user],["showroom","Showroom",I.chat]]]];
@@ -4036,6 +4046,9 @@ function Dispo(props){
   // CLAUSE 305 — les deux sources du Kraftstoff et celle de l Unterkunft
   // n avaient aucun producteur : le menu portait un tiret permanent.
   // La MÊME clé que `useLeitstand` : React Query ne refait pas la requête.
+  const lnMenue=useLnMenueQuellen({week,lnState:props.lnState});
+  const nkMenue=useNkQuellen();
+  const matMenue=useMaterialMenueQuellen(data?data.weeks:null);
   const ukMenueQ=useQuery({queryKey:UNTERKUNFT_QK,queryFn:()=>unterkunftRepository.liste()});
   const ltMenueQ=useQuery({queryKey:["kraftstoff","leitstand"],queryFn:()=>kraftstoffRepository.leitstand()});
   // `useLeitstand` rend `q.data || {anfragen:[]}` : ce repli transforme une
@@ -4072,6 +4085,9 @@ function Dispo(props){
       return (antraege||[]).filter(a=>a&&(a.typ==="urlaub"||a.typ==="krank")&&(a.status==="eingereicht"||a.status==="in_pruefung")&&a.von)
         .filter(a=>{const von=String(a.von).slice(0,10),bis=String(a.bis||a.von).slice(0,10);
           return E.some(e=>e&&nm(e.name)===nm(a.name)&&tagVon(e)>=von&&tagVon(e)<=bis&&clean(e.status)!=="Storniert");}).length;})():undefined,
+    ...lnMenue,
+    ...nkMenue,
+    ...matMenue,
     kraftstoffOffen:kraftstoffOffenZahl(anfragenMenue),
     belegeFehlen:belegeFehlenZahl(anfragenMenue),
     unterkunftFehlt:unterkunftFehltListe({week,einsaetze:week?weekEinsaetze(week):null,
@@ -4079,7 +4095,7 @@ function Dispo(props){
       baustellenAdr:(data.stammdaten&&data.stammdaten.baustellenAdr)||null,
       regeln:null,startVon:startVonMenue}),
   }),[week,ub.laedt,ub.badge,lnOffen,props.lohnAbrechnungUngesehen,antraege,
-    anfragenMenue,ukMenueQ.isSuccess,ukMenueQ.data,data.stammdaten]);
+    anfragenMenue,ukMenueQ.isSuccess,ukMenueQ.data,data.stammdaten,lnMenue,nkMenue,matMenue]);
   const fileZaehler=useMemo(()=>zaehlerFuerMenue(drole,menueWelt),[drole,menueWelt]);
   const fileUnvollstaendig=useMemo(()=>zaehlerUnvollstaendig(drole,menueWelt),[drole,menueWelt]);
   // Les badges d'avant, sous forme de table : la file a le dernier mot là où
@@ -4987,6 +5003,11 @@ function Dispo(props){
             « Projektmanager » pour tout le monde sauf la direction, jusque dans
             les champs stockés d'un Nachtrag). Le nom vient d'ici, de la même
             source que les zones de signature de la Phase C (l. 4120). */}
+        {view==="abweichungen"&&<div data-anker="abweichungen.tor"><NkRegister drole={drole}
+          person={akteurPerson(verlaufAkteur())?{name:akteurPerson(verlaufAkteur())}:null}
+          schreibRechte={(data.stammdaten&&data.stammdaten.schreibrechte)||null}
+          baustellen={Array.isArray(data.weeks)?[...new Set(data.weeks.flatMap(w=>(w&&w.blocks||[]).flatMap(b=>(b&&b.titles||[]).filter(Boolean))))].map(n=>({id:n,name:n})):[]}
+          mitarbeiter={(data.stammdaten&&data.stammdaten.mitarbeiter)||[]} toast={props.toast}/></div>}
         {view==="projekte"&&<ProjekteBereich data={data} drole={drole}
           akteur={unterzeichnerName(props.account?.email,props.dispoProfiles)} toast={props.toast}
           verf={props.verf} antraege={props.antraege} qualis={props.qualis}/>}

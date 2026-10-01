@@ -107,6 +107,23 @@
    "achtung": "Rejoue sur un Beleg deja depose et non controle, il passe par « ➕ Beleg nachreichen » et AJOUTE une photo a 0 € (ni argent ni dette, mais une piece jointe de plus) ; sur un Beleg deja controle, il rend BLOCKED."
   },
   {
+   "semoir": "kraftstoff:kraftstoff-tankbeleg-pruefen",
+   "verbraucher": [
+    "lnb:lnb-tankbeleg"
+   ],
+   "warum": "01.10.2026, clause 310, PLAN-42 fiche 14 : « ✓ freigeben » et « ✕ verwerfen » du LN-Management ne s offrent que sur une proposition MACHINE (LnManagementView.jsx, b.vorschlagOffen && darfFreigeben), et cette proposition nait de belegAutoZuordnen, appelee par belegPruefen, c est-a-dire par la Prüfung que kraftstoff-tankbeleg-pruefen joue (« ✓ Eingabe behalten »). Le profil kraftstoff joue apres lnb : la proposition se lirait au tour SUIVANT. MAIS LA PAIRE N EST PAS PROUVEE, ET LE CODE DIT POURQUOI : belegAutoZuordnen (src/modules/kraftstoff/repository.js, « Besondere Fahrt : aucun chantier ») rend null pour une Anfrage sans schichtId, et les semences BE-KS1 sont des Besonderheiten a zero kilometre SANS Schicht (_ks-beleg.mjs). Le Tankbeleg de la chaine A ne fait donc naitre aucune proposition machine. Et meme offerte, lnb-tankbeleg ne joue freigeben, verwerfen et « 🗑 Datei löschen » que dans la fenetre de la sequence finale (lnb-3.mjs, motif BLOCKED du tour ordinaire) : hors fenetre l ancre reste BLOCKED par conception. Inscrite pour la tracer, hors service tant que la semence A ne porte pas de Schicht ET que lnb-3 ne joue pas ces trois gestes hors fenetre.",
+   "beweis": [
+    "scripts/v10/schirm/proben/be/kraftstoff-1.mjs:1663 (« ✓ Eingabe behalten » : la Prüfung, porte belegPruefen, qui appelle belegAutoZuordnen)",
+    "scripts/v10/schirm/proben/be/_ks-beleg.mjs:150 (les semences sont des Besonderheiten a zero kilometre, sans schichtId)",
+    "scripts/v10/schirm/proben/be/lnb-3.mjs:2576 (tbFreigebenVerwerfen, joue seulement sous fenster.ok)",
+    "scripts/v10/schirm/proben/be/lnb-3.mjs:4205 (tour ordinaire : freigeben, verwerfen et Datei löschen ne se jouent pas hors de la fenetre, BLOCKED)"
+   ],
+   "statut": "à confirmer",
+   "idempotent": false,
+   "aktiv": false,
+   "achtung": "Hors service : actif, il ferait rejouer kraftstoff-tankbeleg-pruefen a chaque tour --nur-offen tant que lnb-tankbeleg n est pas PASS, sans jamais lui donner sa precondition (aucune proposition machine sur une semence sans Schicht ; consommateur BLOCKED hors fenetre par conception). Rejouee sur un Beleg deja controle, la Prüfung n a plus rien a faire et rend BLOCKED. A remettre en service seulement apres les deux changements nommes dans « warum »."
+  },
+  {
    "semoir": "kraftstoff:kraftstoff-lohnabzug-vorschlagen",
    "verbraucher": [
     "lohn:lohn-abzuege-kraftstoff-decide"

@@ -2669,6 +2669,11 @@ export function materialEngpass(inventar, bewegungen, weeks, { now = new Date() 
       imBestand: !!art, imLager: art ? imLager : 0,
       reserviert: vorherReserviert, schonDort,
       fehlt: Math.round((nochNoetig - (art ? imLager : 0)) * 100) / 100,
+      // 01.10.2026 · clause 305 : le PREMIER jour planifié du besoin, déjà
+      // calculé plus haut et jusqu'ici jeté. La file en tire le « départ
+      // proche » du fait (`nichterhalten.js#materialNichtBereitQuelle`).
+      artikelId: art ? art.id : (g.artikelId || null),
+      dateIso: g.dateIso || "",
     });
   }
   return out.sort((a, b) => (a.imBestand - b.imBestand) || b.fehlt - a.fehlt);

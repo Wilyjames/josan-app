@@ -120,8 +120,10 @@
 //  ro, pl). On ne lit que des classes de la maison (`.jg-lang`, `.off-leiste`,
 //  `.fl-card`, `nav.tabbar`) et des positions fixes.
 // ============================================================
-import { warten, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
+import { warten, schreibungenAbwarten, maName } from "../_vt2609-kampagne.mjs";
 import { sessionMitarbeiter } from "../_vt2609-antraege-gemeinsam.mjs";
+import { naviZu } from "../_a9-navi.mjs";
+import { nachDemNeuladen } from "../_vt2609-gemeinsam.mjs";
 // 24.09.2026 — la sequence finale : la garde d hote et le fichier d etat de
 // la sequence vivent chez le master, une seule fois (be/_master-gemeinsam.mjs).
 import { stagingWache, standLesen, standSchreiben, standSchritt } from "./_master-gemeinsam.mjs";
@@ -167,6 +169,15 @@ function spielerDiesesLaufs() {
   const i = process.argv.indexOf("--profil");
   const p = i > 0 ? String(process.argv[i + 1] || "").replace(/[\\/]+$/, "") : "";
   const m = /profil-vt2609-(m\d{2})$/i.exec(p);
+  return m ? m[1].toLowerCase() : null;
+}
+
+/** 01.10.2026 (clause 310) : le dossier de profil de CE lauf, tel quel
+ *  (`m01`…`m15`, `master`, `chefin`…), ou null. */
+export function profilDiesesLaufs(argv = process.argv) {
+  const i = argv.indexOf("--profil");
+  const p = i > 0 ? String(argv[i + 1] || "").replace(/[\\/]+$/, "") : "";
+  const m = /profil-vt2609-([a-z0-9]+)$/i.exec(p);
   return m ? m[1].toLowerCase() : null;
 }
 
@@ -293,6 +304,218 @@ const hausLesen = (page) => page.evaluate(() => {
     text: n((document.body || {}).innerText || "").slice(0, 200),
   };
 });
+
+// ============================================================
+//  01.10.2026 (clause 310, PLAN-42 fiche 3) : mitarbeiter-erstlogin SOUS
+//  MASTER, PAR LE MODE DEMO LOCAL (rejeu UMSPIELER de be-lauf.mjs).
+//
+//  LA CHAINE, telle que le motif de l ancre la decrit depuis le 17.09 et que
+//  la fiche 3 de PLAN-42 la demande : Stammdaten › section « 🎭 DEMO-MODUS »
+//  (rendue sous isAdmin) › « Demo-Modus starten » et sa question
+//  (App.jsx, `const setDemoMode=` : sessionStorage « josan_demo », PROPRE A
+//  L ONGLET, puis rechargement) › barre de demo › DemoRolePicker › « 🆕
+//  Neuer Mitarbeiter (Einrichtung) » (`const applyDemoRole=`, branche
+//  `if(v==="new")` : `setupOk:false` sur le PREMIER Mitarbeiter des donnees de
+//  demonstration, ecran « ma ») › l assistant, ses deux etapes, « Los
+//  geht's! » › sortie par le « ✕ » de la barre (`className="demo-exit"`),
+//  RELUE. Ce n est pas la demo GLOBALE (`app:demoglobal`), qu on ne touche pas.
+//
+//  CE QUE CETTE PREUVE VAUT, ET CE QU ELLE NE VAUT PAS. Elle joue l ecran de
+//  la fonction de bout en bout : la garde `me&&!me.setupOk&&!nurLesen` qui
+//  ouvre l assistant, ses deux etapes, le `patch` de `function FirstLogin` qui
+//  pose `setupOk:true`, et l assistant qui ne revient pas. « Ne revient pas »
+//  se prouve ici SANS rechargement (en demo, la session du nouveau
+//  Mitarbeiter vit en memoire et un rechargement la perd) : on quitte la vue
+//  du Mitarbeiter pour un role Dispo, puis on y revient par son nom ; l app
+//  remonte, relit `me` dans le magasin, et l assistant ne doit pas se rouvrir.
+//  Ce qu elle ne prouve PAS : l arrivee de `setupOk` au SERVEUR. En demo,
+//  l ecriture s arrete a la memoire (src/lib/storage.js, `export function
+//  setDemo(v)` et `if(DEMO){meldeSchreiben(key);return;}`) ; c est la meme
+//  porte `setStammdaten` que toute ecriture des Stammdaten, prouvee ailleurs.
+//  La variante de fenetre (fiche neuve de m14, be-schluss) reste en place pour
+//  la preuve au serveur.
+//
+//  LA SORTIE EST UNE CONDITION DU VERDICT : apres le « ✕ », la barre de demo
+//  doit avoir disparu, `josan_demo` ne doit plus etre en session, et la table
+//  des Mitarbeiter doit redire une fiche de la campagne (le monde reel, pas
+//  les donnees de demonstration). Sans cela, pas de PASS.
+// ============================================================
+const demoLage = (page) => page.evaluate(() => {
+  const n = (x) => String(x || "").replace(/\s+/g, " ").trim();
+  let flag = null;
+  try { flag = sessionStorage.getItem("josan_demo"); } catch { flag = "illisible"; }
+  const ex = document.querySelector(".demo-bar button.demo-exit");
+  return { leiste: !!document.querySelector(".demo-bar"), ausgang: !!(ex && !ex.disabled), josan_demo: flag,
+    assistent: !!document.querySelector(".fl-card"), maName: n((document.querySelector(".ma-name") || {}).innerText),
+    tabbar: document.querySelectorAll("nav.tabbar button").length, seitenleiste: !!document.querySelector(".side-nav") };
+}).catch(() => null);
+
+/** La section « 🎭 DEMO-MODUS » des Stammdaten et ce qu elle offre. */
+const demoSektion = (page) => page.evaluate(() => {
+  const n = (x) => String(x || "").replace(/\s+/g, " ").trim();
+  const sec = [...document.querySelectorAll("section.sec")].find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🎭");
+  if (!sec) return { da: false };
+  const b = sec.querySelector(".rowbtns button");
+  return { da: true, knopf: b ? { text: n(b.innerText), klassen: String(b.className || ""), aus: !!b.disabled } : null };
+}).catch(() => ({ da: false }));
+
+/** Les noms de la table des Mitarbeiter des Stammdaten (`tr[data-ma]`). */
+const stammNamen = (page) => page.evaluate(() =>
+  [...document.querySelectorAll("table.tbl.stamm-mitarbeiter tbody tr[data-ma]")].map((tr) => String(tr.getAttribute("data-ma") || "").replace(/\s+/g, " ").trim())
+).catch(() => []);
+
+/** Un clic qui RECHARGE la page : l attente de navigation part AVANT le clic,
+ *  puis on attend que la session soit debout (nachDemNeuladen). */
+async function klickMitNeuladen(page, o, klick) {
+  const nav = page.waitForNavigation({ waitUntil: "domcontentloaded", timeout: 90000 }).catch(() => null);
+  const ok = await klick().catch(() => false);
+  if (!ok) return { ok: false, grund: "le clic n a pas pu etre pose" };
+  await nav;
+  const debout = await nachDemNeuladen(page, o);
+  return debout.ok ? { ok: true } : { ok: false, grund: debout.grund, blockiert: !!debout.blockiert };
+}
+
+/** Ouvre le DemoRolePicker et clique l entree dont le test rend vrai. */
+async function demoRolleWaehlen(page, art, name = null) {
+  const auf = await page.evaluate(() => {
+    const b = document.querySelector(".demo-bar .drp-btn");
+    if (!b) return false;
+    if (!document.querySelector(".demo-bar .drp-panel")) b.click();
+    return true;
+  }).catch(() => false);
+  if (!auf) return { ok: false, grund: "la barre de demo ne porte pas le selecteur de role (.drp-btn)" };
+  const panel = await warteAufWahl(page, ".demo-bar .drp-panel", { sekunden: 10 });
+  if (!panel.ok) return { ok: false, grund: "le selecteur de role ne s ouvre pas (.drp-panel)" };
+  return page.evaluate(({ art, name }) => {
+    const n = (x) => String(x || "").replace(/\s+/g, " ").trim();
+    const items = [...document.querySelectorAll(".demo-bar .drp-panel .drp-item")];
+    const it = art === "neu" ? items.find((x) => n((x.querySelector(".drp-ic") || {}).textContent) === "🆕")
+      : art === "master" ? items[0]
+        : items.find((x) => !!n(name) && n(x.textContent).endsWith(n(name)));
+    if (!it) return { ok: false, grund: `aucune entree « ${art === "neu" ? "🆕" : art === "master" ? "premiere entree Disposition" : name} » dans le selecteur (${items.length} entrees)` };
+    it.scrollIntoView({ block: "center", behavior: "instant" });
+    it.click();
+    return { ok: true, text: n(it.textContent).slice(0, 80) };
+  }, { art, name }).catch((e) => ({ ok: false, grund: msg(e) }));
+}
+
+async function erstloginDemo(page, o) {
+  const lu = { weg: "mode demo local sous master (UMSPIELER)", schritte: [] };
+  const schritt = (was, x) => lu.schritte.push({ was, ...(x || {}) });
+  // ① L ETAT DE DEPART : pas deja en demo, la section 🎭 offerte.
+  const start = await demoLage(page);
+  lu.start = start;
+  if (start && start.leiste) {
+    return { statut: "BLOCKED", lu, grund: "la page est DEJA en mode demo a l arrivee (barre de demo visible) : un lauf precedent n en est pas sorti. Rien n est joue ; sortir par le « ✕ » de la barre puis rejouer" };
+  }
+  const nav = await naviZu(page, o, "VERWALTUNG", "Stammdaten", { vue: "stamm" });
+  if (!nav.ok) return { statut: "BLOCKED", lu, grund: `Stammdaten hors d atteinte sous ce compte : ${nav.grund}` };
+  const tab = await warteAufWahl(page, "table.tbl.stamm-mitarbeiter", { sekunden: 40 });
+  const sek = await demoSektion(page);
+  lu.sektion = sek;
+  if (!tab.ok || !sek.da || !sek.knopf) {
+    return { statut: "BLOCKED", lu, grund: "la section « 🎭 DEMO-MODUS » des Stammdaten n est pas rendue (elle ne l est que sous isAdmin, App.jsx `Sec n=\"🎭\" t=\"DEMO-MODUS\"`) : ce compte n est pas le master attendu" };
+  }
+  const weltVorher = await stammNamen(page);
+  const kampagne = maName("m01");
+  lu.welt_vorher = { zeilen: weltVorher.length, kampagne_m01: weltVorher.includes(kampagne) };
+  if (!lu.welt_vorher.kampagne_m01) {
+    return { statut: "BLOCKED", lu, grund: `la table des Mitarbeiter ne porte pas la fiche de campagne « ${kampagne} » avant le geste : le temoin du monde reel manque, la sortie ne pourrait pas etre relue` };
+  }
+  // ② « Demo-Modus starten » et sa question ; la page se recharge.
+  const geklickt = await page.evaluate(() => {
+    const n = (x) => String(x || "").replace(/\s+/g, " ").trim();
+    const sec = [...document.querySelectorAll("section.sec")].find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🎭");
+    const b = sec && sec.querySelector(".rowbtns button.btn-ghost");
+    if (!b || b.disabled) return false;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
+  }).catch(() => false);
+  if (!geklickt) return { statut: "BLOCKED", lu, grund: "le bouton « Demo-Modus starten » (section 🎭, .btn-ghost) n est pas cliquable" };
+  const frage = await warteAufWahl(page, ".frage-box .m-actions button.btn-prim", { sekunden: 15 });
+  if (!frage.ok) return { statut: "FAIL", lu, grund: "« Demo-Modus starten » n ouvre aucune question (App.jsx : frage « Demo-Modus starten? ») en 15 s" };
+  const an = await klickMitNeuladen(page, o, () => page.evaluate(() => {
+    const k = document.querySelector(".frage-box .m-actions button.btn-prim");
+    if (!k || k.disabled) return false;
+    k.click(); return true;
+  }));
+  if (!an.ok) return { statut: "BLOCKED", lu, grund: `apres « Starten », la page ne remonte pas : ${an.grund}` };
+  const leiste = await warteAufWahl(page, ".demo-bar button.demo-exit", { sekunden: 60 });
+  const imDemo = await demoLage(page);
+  schritt("demo gestartet", { leiste: leiste.ok, josan_demo: imDemo && imDemo.josan_demo, wartete_s: leiste.sekunden });
+  if (!leiste.ok || !imDemo || imDemo.josan_demo !== "1") {
+    return { statut: "FAIL", lu, grund: `apres « Demo-Modus starten » et le rechargement, la barre de demo ou son « ✕ » ne se rend pas en 60 s (sessionStorage josan_demo : « ${imDemo && imDemo.josan_demo} »)` };
+  }
+  // A PARTIR D ICI, TOUTE SORTIE PASSE PAR LE « ✕ » : `raus` le joue et le relit.
+  const raus = async () => {
+    const r = await klickMitNeuladen(page, o, () => page.evaluate(() => {
+      const b = document.querySelector(".demo-bar button.demo-exit");
+      if (!b || b.disabled) return false;
+      b.click(); return true;
+    }));
+    const lage = await demoLage(page);
+    let welt = [];
+    if (r.ok) {
+      const n2 = await naviZu(page, o, "VERWALTUNG", "Stammdaten", { vue: "stamm" });
+      if (n2.ok) { await warteAufWahl(page, "table.tbl.stamm-mitarbeiter tbody tr[data-ma]", { sekunden: 40 }); welt = await stammNamen(page); }
+    }
+    const ok = !!(r.ok && lage && !lage.leiste && lage.josan_demo === null && welt.includes(kampagne));
+    return { ok, klick: r, lage, welt: { zeilen: welt.length, kampagne_m01: welt.includes(kampagne) } };
+  };
+  const mitAusgang = async (statut, grund) => {
+    const a = await raus();
+    lu.ausgang = a;
+    if (!a.ok) {
+      return { statut: statut === "PASS" ? "FAIL" : statut, lu,
+        grund: `${grund ? `${grund} — ET ` : ""}la sortie du mode demo n est pas relue (barre : ${a.lage && a.lage.leiste}, josan_demo : « ${a.lage && a.lage.josan_demo} », fiche de campagne relue : ${a.welt.kampagne_m01}${a.klick.ok ? "" : `, ${a.klick.grund}`}) : AU PUPITRE, cliquer le « ✕ » de la barre de demo sur ce profil (master)` };
+    }
+    return { statut, lu, grund };
+  };
+  // ③ « 🆕 Neuer Mitarbeiter (Einrichtung) » : l assistant doit s ouvrir.
+  const neu = await demoRolleWaehlen(page, "neu");
+  schritt("rolle neu", neu);
+  if (!neu.ok) return mitAusgang("BLOCKED", `le DemoRolePicker n offre pas « Neuer Mitarbeiter (Einrichtung) » : ${neu.grund}`);
+  const kam = await warteAufWahl(page, ".fl-card", { sekunden: 30 });
+  const box = async () => page.evaluate(() => {
+    const card = document.querySelector(".fl-card");
+    if (!card) return { da: false };
+    const dots = [...card.querySelectorAll(".fl-dot")];
+    return { da: true, schritt: dots.findIndex((d) => d.classList.contains("on")), punkte: dots.length };
+  }).catch(() => ({ da: false }));
+  const cta = () => page.evaluate(() => {
+    const b = document.querySelector(".fl-card .fl-nav .fl-cta");
+    if (!b || b.disabled) return false;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
+  }).catch(() => false);
+  const b0 = await box();
+  const maVorne = await demoLage(page);
+  lu.assistent = { ...b0, wartete_s: kam.sekunden, ma: maVorne && maVorne.maName };
+  if (!b0.da) return mitAusgang("FAIL", `« Neuer Mitarbeiter (Einrichtung) » a ete choisi et l assistant de bienvenue ne s ouvre pas en ${kam.sekunden} s (App.jsx : \`me&&!me.setupOk&&!nurLesen\`, applyDemoRole branche « new »)`);
+  if (b0.schritt !== 0) return mitAusgang("FAIL", `l assistant s ouvre sur l etape ${b0.schritt}, pas sur la premiere`);
+  // ④ les deux etapes : la preuve du pas est la pastille qui avance.
+  const p1 = await cta();
+  const b1w = await page.waitForFunction(() => { const d = [...document.querySelectorAll(".fl-card .fl-dot")]; return d.length && d.findIndex((x) => x.classList.contains("on")) === 1; }, { timeout: 15000 }).then(() => true).catch(() => false);
+  lu.schritt2 = { geklickt: p1, erreicht: b1w };
+  if (!p1 || !b1w) return mitAusgang("FAIL", "« Weiter » ne mene pas l assistant a sa seconde etape (pastille de progression) en 15 s");
+  const p2 = await cta();
+  const zu = await warteAufWahl(page, ".fl-card", { da: false, sekunden: 20 });
+  lu.los = { geklickt: p2, box_zu: zu.ok, wartete_s: zu.sekunden };
+  if (!p2 || !zu.ok) return mitAusgang("FAIL", "« Los geht's! » ne referme pas l assistant en 20 s");
+  const maName0 = (await demoLage(page) || {}).maName || (maVorne && maVorne.maName) || "";
+  // ⑤ « NE REVIENT PAS » : on quitte la vue du Mitarbeiter, puis on y revient
+  //    par son nom ; l app remonte et relit `me` dans le magasin de la demo.
+  const weg = await demoRolleWaehlen(page, "master");
+  await warteAufWahl(page, "nav.tabbar", { da: false, sekunden: 20 });
+  const zurueck = maName0 ? await demoRolleWaehlen(page, "ma", maName0) : { ok: false, grund: "le nom du Mitarbeiter de demonstration ne se lit pas (.ma-name)" };
+  const tb = zurueck.ok ? await warteAufWahl(page, "nav.tabbar", { sekunden: 30 }) : { ok: false, sekunden: 0 };
+  const wieder = tb.ok ? await warteAufWahl(page, ".fl-card", { sekunden: 8 }) : { ok: false, sekunden: 0 };
+  lu.wiederkehr = { weg, zurueck, tabbar: tb.ok, assistent_wieder: wieder.ok, beobachtet_s: wieder.sekunden, ma: maName0 };
+  if (!weg.ok || !zurueck.ok || !tb.ok) {
+    return mitAusgang("BLOCKED", `l assistant a ete joue et s est referme, mais le retour sur le Mitarbeiter de demonstration n a pas abouti (${weg.ok ? "" : weg.grund}${zurueck.ok ? "" : ` ${zurueck.grund}`}${tb.ok ? "" : " ; tabbar absent"}) : « ne revient pas » n est pas mesure`);
+  }
+  if (wieder.ok) return mitAusgang("FAIL", "l assistant se rouvre quand on revient sur le Mitarbeiter : `setupOk` n a pas ete pose par « Los geht's! »");
+  // ⑥ LA SORTIE, CONDITION DU VERT.
+  return mitAusgang("PASS", null);
+}
 
 /** Attend qu'un sélecteur soit là (ou parti), sans jamais accuser l'app d'un
  *  rendu qui n'avait pas fini. Rend le temps réellement attendu. */
@@ -716,6 +939,8 @@ export const GESTE = {
       }
       armiert = f;
     }
+    // 01.10.2026 (clause 310, PLAN-42 fiche 3) : sous master, le mode demo local.
+    if (!armiert && profilDiesesLaufs() === "master") return erstloginDemo(page, o);
     const s = await ecranMa(page, o);
     const lu = {};
     if (armiert) {

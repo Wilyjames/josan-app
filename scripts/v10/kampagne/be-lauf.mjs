@@ -392,7 +392,14 @@ export function saatFaellig(saat, moment, { profile = [], register = new Map(), 
 export const UMSPIELER = {
   //  24.09 — le Tausch au statut « kollege » n a AUCUNE porte a la Dispo :
   //  seule tauschKollegeAntwort, dans l app du COLLEGUE (m02).
-  mitarbeiter: [{ spieler: "m02", anker: ["mitarbeiter-tausch-antwort"] }],
+  //  01.10.2026 (clause 310, PLAN-42 fiche 3) — l assistant de bienvenue ne
+  //  s ouvre que pour une fiche sans `setupOk` ; la seule chaine d ecran qui en
+  //  fabrique une sans toucher le monde est le mode DEMO LOCAL du master
+  //  (Stammdaten › 🎭 › « Neuer Mitarbeiter (Einrichtung) »), joue par
+  //  be/mitarbeiter-5.mjs (`erstloginDemo`) quand le profil du lauf est master.
+  //  La variante de fenetre (fiche neuve de m14, be-schluss) garde --anker.
+  mitarbeiter: [{ spieler: "m02", anker: ["mitarbeiter-tausch-antwort"] },
+    { spieler: "master", anker: ["mitarbeiter-erstlogin"] }],
   material: [
     { spieler: "m01", vorher: true,
       anker: ["material-ma-mitnehmen", "material-ma-rueckgabe-einreichen",
@@ -587,7 +594,16 @@ if (process.argv[1] && /be-lauf\.mjs$/.test(process.argv[1])) {
   const INSTRUMENT = /n'a pas ete JOUEE|le coureur l'a sautee|n'a écrit aucun rapport|n'a ecrit aucun rapport|SANS MESURE|ecran INDECIS|Network\.enable timed out|protocolTimeout|Execution context was destroyed|Target closed|Session closed/i;
   const bisher = schonGespielt(PROFIL);
   const bewahrt = new Set();
+  // 01.10.2026 (clause 310, PLAN-42 fiche 26) — `--ohne-register` : la passe
+  // de REPARATION du conducteur (be-schluss.mjs, une restauration de A de plus
+  // apres un retour manque) repare la maison, elle ne prouve pas la fonction.
+  // Le 26.09 son FAIL a ecrase les deux PASS de master-backup-restaurer joues
+  // juste avant. Sa ligne va a `--ausgabe` (le conducteur juge dessus) et au
+  // journal de la sequence ; le registre n en recoit rien.
+  const ohneRegister = drapeau("ohne-register");
+  if (ohneRegister) console.log("   registre NON ecrit (--ohne-register) : ce lauf repare, il ne prouve pas");
   for (const l of r.lignes) {
+    if (ohneRegister) continue;
     if (registerNur && !registerNur.has(l.statut)) continue;
     const anker = (l.ref && l.ref.anker) || (l.be || [])[0];
     const alt = anker ? bisher.get(anker) : null;
