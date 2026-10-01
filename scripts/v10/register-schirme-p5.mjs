@@ -34,6 +34,12 @@ import { NACHWEIS_ANKER } from "../../src/modules/einsatzsteuerung/nachweisAnker
 import { PFLICHTEN_ANKER, PFLICHTEN_WIRT_ANKER } from "../../src/modules/pflichten/anker.js";
 // 01.10.2026 · S7 — les ancres de « Machbarkeit prüfen », de leur source.
 import { MACHBARKEIT_ANKER, MACHBARKEIT_ANKER_GABARIT, MACHBARKEIT_WIRT_ANKER } from "../../src/lib/zwilling/anker.js";
+// 01.10.2026 · clause 311 — les ancres du module Unterkunft viennent de LEUR
+// source. La liste de l'écran de la décision était recopiée ici et avait pris
+// du retard : 27 ancres promises pendant que l'écran en peignait 58, donc des
+// prises invisibles aux recettes. Une copie finit toujours par retarder.
+import { UNTERKUNFT_ENTSCHEIDUNG_ANKER, UNTERKUNFT_UEBERSICHT_ANKER,
+  UNTERKUNFT_HAEUSER_ANKER } from "../../src/modules/unterkunft/anker.js";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const RACINE = join(ICI, "..", "..");
@@ -706,10 +712,13 @@ schirme.push({
     sicht: "unterkunft", wirt: "src/modules/unterkunft/components/UnterkunftBereich.jsx",
     anker: ["unterkunft.seg-entscheidung"],
   }],
-  anker: ["unterkunft-entscheidung", "unterkunft-entscheidung.fall", "unterkunft-entscheidung.fall.angebot.fix", "unterkunft-entscheidung.fall.angebot.haus", "unterkunft-entscheidung.fall.angebot.lokal", "unterkunft-entscheidung.fall.angebot.name", "unterkunft-entscheidung.fall.angebot.preis", "unterkunft-entscheidung.fall.angebot.quelle", "unterkunft-entscheidung.fall.angebot.storno", "unterkunft-entscheidung.fall.dringlichkeit", "unterkunft-entscheidung.fall.entfernung", "unterkunft-entscheidung.fall.ersparnis", "unterkunft-entscheidung.fall.fahrt", "unterkunft-entscheidung.fall.fehler", "unterkunft-entscheidung.fall.festgehalten", "unterkunft-entscheidung.fall.festhalten", "unterkunft-entscheidung.fall.grund", "unterkunft-entscheidung.fall.messen", "unterkunft-entscheidung.fall.naechte", "unterkunft-entscheidung.fall.stand", "unterkunft-entscheidung.fall.suche", "unterkunft-entscheidung.fall.unterkunft", "unterkunft-entscheidung.fall.zuordnen", "unterkunft-entscheidung.fall.zuruecknehmen", "unterkunft-entscheidung.leer", "unterkunft-entscheidung.liste", "unterkunft-entscheidung.parameter"],
+  anker: [...UNTERKUNFT_ENTSCHEIDUNG_ANKER],
   ankerGabarit: [
     { praefix: "unterkunft-entscheidung.fall.wahl.", beispiel: "unterkunft-entscheidung.fall.wahl.haus", was: "le choix d'une offre par sa clé (haus, lokal, fix)" },
-    { praefix: "unterkunft-entscheidung.parameter.", beispiel: "unterkunft-entscheidung.parameter.kmSatzEuro", was: "un des sept paramètres de la clause 224, par son champ" },
+    { praefix: "unterkunft-entscheidung.parameter.", beispiel: "unterkunft-entscheidung.parameter.kmSatzEuro", was: "un des paramètres de la clause 224 ou du Tankgeld, par son champ" },
+    { praefix: "unterkunft-entscheidung.filter.", beispiel: "unterkunft-entscheidung.filter.unterkunft-pruefen", was: "un filtre d'orientation du concept du 30.09" },
+    { praefix: "unterkunft-entscheidung.fall.suche.", beispiel: "unterkunft-entscheidung.fall.suche.booking", was: "une porte de recherche externe (booking, airbnb)" },
+    { praefix: "unterkunft-entscheidung.fall.rueckblick.", beispiel: "unterkunft-entscheidung.fall.rueckblick.wieder", was: "le retour de fin de séjour (wieder, nicht-wieder)" },
   ],
   rezepte: [
     {
@@ -723,6 +732,76 @@ schirme.push({
       titel: "Rien ne se réserve tout seul : la décision se tient avec sa raison, se reprend avec un motif, et une offre externe ne fabrique pas de maison",
       gesten: ["Choisir une offre (unterkunft-entscheidung.fall.wahl.<clé>), poser fall.grund, tenir la décision par fall.festhalten ; puis fall.zuruecknehmen ; enfin choisir une offre externe."],
       lesen: ["fall.festgehalten nomme le choix, la raison et l'acteur ; aucune réservation externe n'est déclenchée ; la reprise sans motif est refusée et le dit ; fall.zuordnen n'apparaît que pour une maison de JOSAN, jamais pour une offre externe."],
+    },
+  ],
+});
+
+// ------------------------------------------------------------
+//  01.10.2026 · CLAUSE 311 — LES DEUX ÉCRANS QUE RIEN NE POUVAIT VISER.
+//
+//  Relevé avant le redessin : UnterkunftUebersicht portait ZÉRO ancre et
+//  UnterkunftHaeuser zéro. Une recette ne pouvait donc les viser que par des
+//  CLASSES, et c'est ce qui a fait échouer un tour de campagne sur
+//  `.uk-karte` et `.uk-empty`. Les ancres sont posées (ce que l'étalon
+//  permet : il interdit de les déplacer et de les renommer) et déclarées dans
+//  `src/modules/unterkunft/anker.js`.
+// ------------------------------------------------------------
+schirme.push({
+  id: "unterkunft-uebersicht",
+  titel: "Unterkunft-Übersicht — les quatre chiffres qui commandent, ce qui coûte pour rien, et les occupations à relancer",
+  geboren: "2026-08-07 (l'écran) · 2026-10-01 (ses prises)",
+  klausel: "311 (le redessin et ses prises), 232 (ancres et recettes), le concept Unterkunft du 07.08 (§4.4, §8, §13)",
+  phase: "clause 311 · fenêtre 2 (les ancres avant le redessin)",
+  datei: "src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
+  profile: ["unterkunft", "einsatzleiter", "teamleiter", "verwaltung", "chefin", "master"],
+  tueren: [{
+    weg: "UNTERKUNFT > onglet « Übersicht »",
+    sicht: "unterkunft", wirt: "src/modules/unterkunft/components/UnterkunftBereich.jsx",
+    anker: ["unterkunft.seg-uebersicht"],
+  }],
+  anker: [...UNTERKUNFT_UEBERSICHT_ANKER],
+  rezepte: [
+    {
+      id: "uu-r1",
+      titel: "Les quatre chiffres-clés se lisent, et aucun ne cache ce qu'il additionne",
+      gesten: ["Ouvrir UNTERKUNFT > « Übersicht » sur la démo et lire unterkunft.uebersicht.kennzahlen."],
+      lesen: ["unterkunft.uebersicht.kennzahl.kapazitaet dit occupées sur totales, et les places RÉSERVÉES se disent à côté au lieu de disparaître entre deux nombres (n°97, n°106) ; kennzahl.miete et kennzahl.leerstand portent la forme allemande des montants ; kennzahl.fristen compte les deux moitiés du fait (n°256)."],
+    },
+    {
+      id: "uu-r2",
+      titel: "Un parc vide le DIT, et les trois panneaux n'apparaissent que s'ils ont un objet",
+      gesten: ["Ouvrir l'écran sur un monde sans aucun logement, puis sur la démo."],
+      lesen: ["sans logement, unterkunft.uebersicht.leer porte sa phrase et son icône, et aucun panneau ne s'ouvre ; avec la démo, unterkunft.uebersicht.optimierung, .verluste et .nachfassen portent chacun le compte de TOUTES leurs sources (n°103) ."],
+    },
+  ],
+});
+
+schirme.push({
+  id: "unterkunft-haeuser",
+  titel: "Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création",
+  geboren: "2026-08-07 (l'écran) · 2026-10-01 (ses prises)",
+  klausel: "311 (le redessin et ses prises), 232 (ancres et recettes), le concept Unterkunft du 07.08 (§5A, §13)",
+  phase: "clause 311 · fenêtre 2 (les ancres avant le redessin)",
+  datei: "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+  profile: ["unterkunft", "verwaltung", "chefin", "master"],
+  tueren: [{
+    weg: "UNTERKUNFT > onglet « Unterkünfte »",
+    sicht: "unterkunft", wirt: "src/modules/unterkunft/components/UnterkunftBereich.jsx",
+    anker: ["unterkunft.seg-haeuser"],
+  }],
+  anker: [...UNTERKUNFT_HAEUSER_ANKER],
+  rezepte: [
+    {
+      id: "uh-r1",
+      titel: "Une carte dit le prix de SON contrat et la période du MÊME contrat",
+      gesten: ["Ouvrir UNTERKUNFT > « Unterkünfte » et lire une unterkunft.haeuser.karte."],
+      lesen: ["le loyer et la période viennent du même engagement (n°253) ; la pastille d'occupation écrit le nombre qui fait sa couleur, places réservées comprises (n°99) ; un logement sans contrat ne montre pas un loyer de la fiche."],
+    },
+    {
+      id: "uh-r2",
+      titel: "Créer un logement est une écriture, et l'état vide a une forme",
+      gesten: ["Ouvrir l'écran sans droit d'écriture, puis avec ; ouvrir un monde sans logement."],
+      lesen: ["sans droit, unterkunft.haeuser.neu n'existe pas ; avec, unterkunft.haeuser.neu.anlegen porte son nom et refuse une fiche incomplète en le disant ; sans logement, unterkunft.haeuser.leer porte sa phrase au lieu d'une page blanche."],
     },
   ],
 });
