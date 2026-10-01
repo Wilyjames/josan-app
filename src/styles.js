@@ -3248,7 +3248,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
    besoin d'environ 170 px pour poser son grand chiffre ET sa sous-ligne ;
    a 400 px d'ecran, deux colonnes laissaient 175 px moins les gouttieres et
    le grand chiffre repliait au milieu d'un montant. Une colonne sous 420. */
-@media(max-width:420px){.kpis,.kpis.big{grid-template-columns:1fr!important}} /* bat le !important 1fr 1fr du bloc ≤540px */
+@media(max-width:420px){.kpis:not(.dz-kpis),.kpis.big{grid-template-columns:1fr!important}} /* bat le !important 1fr 1fr du bloc ≤540px ; 01.10 clause 311 : sauf les quatre etats du Datencenter, un chiffre et un mot, qui tiennent a deux par rangee (bloc REDESIGN-311 · DATENCENTER) */
 
 /* -- 2. Profil · Verfügbarkeit : 7 colonnes lisibles, dates sans chevauchement -- */
 .verf-grid{grid-template-columns:repeat(7,minmax(0,1fr))}
@@ -14750,4 +14750,121 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .sm-unterwegs{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
 .uw-schicht{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
 /* ---- fin S10 JOSAN-ASSISTENT ---- */
+
+/* == REDESIGN-311 · DATENCENTER (reprise de la fenetre 3, 01.10.2026) ==
+   Mesure avant (docs/AUTOPILOT/REDESIGN-311/datencenter/MESURES.md) : au
+   telephone le premier document a 1 159 px du haut de l ecran (quatre
+   tuiles empilees, une aide de cinq lignes, trois barres) ; au bureau le
+   choix du Stand tronque (« In Bearbei ») et onze pastilles de categorie
+   fendues en deux. Ici : l aide derriere une info, les quatre etats sur une
+   rangee au bureau et en deux par deux au pouce, la barre de tri sur une
+   ligne, le Stand lisible, la pastille d un seul tenant. Aucune classe
+   renommee, aucune ancre touchee. */
+.dz-erkl{margin:0}
+.dz-erkl>summary{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:var(--tap);padding:0 var(--sp-2);
+  margin-left:calc(-1 * var(--sp-2));border-radius:var(--r-s);cursor:pointer;list-style:none;
+  font-size:var(--fs-sm);font-weight:var(--fw-stark);color:var(--tx-muted)}
+.dz-erkl>summary::-webkit-details-marker{display:none}
+.dz-erkl>summary:hover,.dz-erkl[open]>summary{color:var(--tx-body)}
+.dz-erkl>summary:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.dz-erkl>.hint{margin:var(--sp-1) 0 0}
+.kpis.dz-kpis{grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--sp-3);margin-top:var(--sp-2)}
+.dz-kpis .kpi{padding:var(--sp-3) var(--sp-3) var(--sp-3) calc(var(--sp-3) + 4px)}
+.dz-kpis .kl{margin-top:var(--sp-1)}
+.dz-leiste>label.fns{display:inline-flex;align-items:center;gap:var(--sp-2);margin:0;white-space:nowrap}
+.dz-leiste>label.fns>select.inp{width:auto;min-width:14ch}
+/* le cadre du tableau ne defile plus en hauteur DANS la page (sixieme
+   faute) : mesure avant, 558 px de cadre pour 1 599 px de tableau a 1440. */
+.dz-tabelle>.table-scroll{max-height:none}
+.dz-tabelle .tbl td>.wchip{display:inline-flex;align-items:center;gap:4px;max-width:100%}
+.dz-tabelle .tbl select.inp.sm{width:auto;min-width:17ch}
+@media(max-width:620px){
+  /* le nom du fichier sous son etiquette, sur toute la largeur de la carte :
+     a cote d elle il ne recevait que 175 px pour un mot de 220 (debordement
+     de 22 px mesure avant), et le couper au milieu serait la troisieme faute. */
+  .dz-tabelle .tbl-karten .tbl td.b,.dz-tabelle .tbl-karten .tbl td:first-child{flex-direction:column;align-items:flex-start;gap:2px}
+  .dz-tabelle .tbl-karten .tbl td.b:before,.dz-tabelle .tbl-karten .tbl td:first-child:before{flex:none;max-width:none}
+  /* de meme la pastille de categorie : a 320 px, « LEISTUNGSNACHWEISE »
+     depassait de 9 px les 141 px laisses par l etiquette (sonde a 320). */
+  .kpis.dz-kpis{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-2)}
+  .dz-kpis .kpi{padding:var(--sp-2) var(--sp-2) var(--sp-2) calc(var(--sp-2) + 6px)}
+  .dz-kpis .kv{font-size:var(--fs-xl)}
+  /* balaye au pixel de 280 a 375 : sous 313 px de cadre (un telephone de
+     320), le libelle insecable et le plancher de 14ch debordaient de 15 px. */
+  .dz-leiste>label.fns{flex:1 1 100%;justify-content:space-between;flex-wrap:wrap;white-space:normal}
+  .dz-leiste>label.fns>select.inp{flex:1 1 12ch;min-width:0;min-height:var(--tap)}
+  .dz-tabelle .tbl select.inp.sm{width:100%;min-width:0;min-height:var(--tap)}
+}
+/* ---- fin REDESIGN-311 · DATENCENTER ---- */
+
+/* == REDESIGN-311 · KUNDEN (reprise de la fenetre 3, 01.10.2026) ==
+   Mesure avant : au telephone la liste commence a 560 px du haut de
+   l ecran, sous deux aides permanentes (138 px) et un second titre
+   « Kunden » qui repetait celui de la section. Au bureau, chaque client
+   etait une barre de 1 076 px, son statut colle au bord droit. Ici : un
+   seul titre (le second reste au lecteur d ecran), l aide derriere une
+   info, la liste en grille de fiches au bureau, en une colonne au pouce. */
+.kst-sr{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+.kst-kopf{padding-right:0}
+.kst-erkl{margin:0}
+.kst-erkl>summary{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:var(--tap);padding:0 var(--sp-2);
+  margin-left:calc(-1 * var(--sp-2));border-radius:var(--r-s);cursor:pointer;list-style:none;
+  font-size:var(--fs-sm);font-weight:var(--fw-stark);color:var(--tx-muted)}
+.kst-erkl>summary::-webkit-details-marker{display:none}
+.kst-erkl>summary:hover,.kst-erkl[open]>summary{color:var(--tx-body)}
+.kst-erkl>summary:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.kst-erkl>.kst-hinweis{margin-top:var(--sp-1)}
+.kst-liste{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--sp-2)}
+.kst-liste>.kst-leer{grid-column:1 / -1}
+.kst-zeile{flex-direction:column;align-items:flex-start;justify-content:center;gap:var(--sp-1);
+  padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);text-align:left}
+.kst-zeile>.wchip{max-width:100%}
+/* le bandeau du manque lit sa surface dans le jeton de statut : ecrite en
+   dur, elle restait creme en sombre (vu sur kunden_1440_dunkel, avant). */
+.kst-warn{background:var(--st-warn-fl);border-radius:var(--r-s)}
+@media(max-width:620px){
+  .kst-liste{grid-template-columns:minmax(0,1fr)}
+}
+/* ---- fin REDESIGN-311 · KUNDEN ---- */
+
+/* == REDESIGN-311 · PFLICHTEN-DECKUNG (reprise de la fenetre 3, 01.10.2026) ==
+   Mesure avant : la liste vivait dans un cadre a hauteur bornee qui
+   defilait dans la page (la cinquieme obligation coupee a mi-carte), et le
+   geste « Nachweis hinzufuegen » flottait au milieu de sa carte. Ici : la
+   liste a sa hauteur (classe ganz, dans le composant), le geste a droite de
+   son obligation au bureau et sous elle, pleine largeur, au pouce ; les
+   lignes d echeance et d autorite en petit, droites, sans italique. */
+.pfl-deckung .kf-item{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--sp-3);row-gap:2px;align-items:start}
+.pfl-deckung .kf-item>*{grid-column:1}
+.pfl-deckung .kf-item>.kf-lt-akt{grid-column:2;grid-row:1 / span 6;align-self:center;margin:0;justify-content:flex-end}
+.pfl-deckung .kf-item-g{font-style:normal;font-size:var(--fs-sm);color:var(--tx-muted)}
+.pfl-deckung .kf-item-g+.kf-item-g{font-size:var(--fs-xs)}
+@media(max-width:620px){
+  .pfl-deckung .kf-item{grid-template-columns:minmax(0,1fr)}
+  .pfl-deckung .kf-item>.kf-lt-akt{grid-column:1;grid-row:auto;margin-top:var(--sp-2)}
+  .pfl-deckung .kf-item>.kf-lt-akt>.btn-ghost{flex:1 1 100%;justify-content:center;min-height:var(--tap)}
+}
+/* ---- fin REDESIGN-311 · PFLICHTEN-DECKUNG ---- */
+
+/* == REDESIGN-311 · STAMMDATEN-KOMBINATIONEN (reprise de la fenetre 3, 01.10.2026) ==
+   L ecran vit dans src/legacy/App.jsx, que cette reprise ne touche pas : le
+   redessin passe par la feuille seule, borne par l ancre du tableau.
+   Mesure avant : au telephone cinq cibles sous 44 px (champs de 33 px,
+   choix de 35, case a cocher de 24) ; le tableau defile de cote dans son
+   cadre, voulu depuis le 30.09, mais la ligne perdait alors son code. Ici :
+   des cibles au pouce, et la colonne du code qui reste visible quand le
+   tableau defile. La case a cocher passe de 24 a 28 px et pas plus : une
+   case de 44 px est une faute de dessin, la cible de 44 demande une
+   etiquette autour d elle, donc l hote (rapporte). */
+[data-anker="stammdaten.kombinationen"] td{vertical-align:middle}
+[data-anker="stammdaten.kombinationen"] .tbl td.c input[type=checkbox]{width:22px;height:22px}
+@media(max-width:760px){
+  [data-anker="stammdaten.kombinationen"] .inp.cell{min-height:var(--tap)}
+  [data-anker="stammdaten.kombinationen"] td.c{min-width:var(--tap)}
+  [data-anker="stammdaten.kombinationen"] .tbl td.c input[type=checkbox]{width:28px;height:28px;margin:0}
+  [data-anker="stammdaten.kombinationen"] .edp-del{min-width:var(--tap);min-height:var(--tap)}
+  [data-anker="stammdaten.kombinationen"] th:first-child,[data-anker="stammdaten.kombinationen"] td:first-child{position:sticky;left:0;z-index:1;background:var(--flaeche)}
+}
+/* ---- fin REDESIGN-311 · STAMMDATEN-KOMBINATIONEN ---- */
+
 `;
