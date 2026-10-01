@@ -1,6 +1,18 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 01.10.2026 · G4 — la conservation. Rien ne se supprime : ces textes
+    // disent une durée et un état, jamais une suppression.
+    "Aufbewahrungsfrist nicht festgelegt: diese Unterlage wird unverändert aufbewahrt.": "Durée de conservation non fixée : cette pièce est conservée en l'état.",
+    "Unbekannte Kategorie: ohne Kategorie gibt es keine Frist, und es wird nichts entfernt.": "Catégorie inconnue : sans catégorie, il n'y a pas de durée, et rien n'est retiré.",
+    "Nicht bewertet: diese Unterlage trägt kein Datum, von dem eine Frist liefe.": "Non évalué : cette pièce ne porte aucune date d'où partirait une durée.",
+    "Innerhalb der Aufbewahrungsfrist.": "Dans la durée de conservation.",
+    "Aufbewahrungsfrist abgelaufen: über das Weitere entscheidet ein Mensch, nichts wird von selbst entfernt.": "Durée de conservation écoulée : la suite est décidée par un humain, rien n'est retiré de soi-même.",
+    "Dieses Haus entfernt keine Unterlage aufgrund einer Frist von selbst.": "Cette maison ne retire d'elle-même aucune pièce au motif d'une durée.",
+    "Nicht gemessen: es ist nicht bekannt, wann zuletzt gesichert wurde.": "Non mesuré : on ne sait pas quand la dernière sauvegarde a eu lieu.",
+    "Kein höchstes Alter festgelegt: das Alter der Sicherung wird gezeigt und nicht bewertet.": "Aucun âge maximal fixé : l'âge de la sauvegarde est montré et non jugé.",
+    "Die letzte Sicherung liegt innerhalb des festgelegten Alters.": "La dernière sauvegarde est dans l'âge fixé.",
+    "Die letzte Sicherung ist älter als festgelegt.": "La dernière sauvegarde est plus ancienne que l'âge fixé.",
     // 01.10.2026 · S1 (Wortlaut 274) — le registre des obligations, la couverture et ses sept résultats.
     "Pflicht nicht gedeckt vor dem Einsatz": "Obligation non couverte avant la mission",
     "Eine anwendbare Pflicht ist für den Bedarfszeitraum nicht gedeckt: der Nachweis fehlt, ist abgelaufen oder steht im Konflikt.": "Une obligation applicable n'est pas couverte pour la période du besoin : la preuve manque, est échue ou est en conflit.",
@@ -9802,6 +9814,18 @@ export default {
     "Dass Dateien mit Prüfsummenstand „nachgerechnet“ dem Stand bei Ablage entsprechen.": "Que les fichiers au statut d'empreinte « nachgerechnet » correspondent à leur état au dépôt.",
   },
   "en": {
+    // 01.10.2026 · G4 — la conservation. Rien ne se supprime : ces textes
+    // disent une durée et un état, jamais une suppression.
+    "Aufbewahrungsfrist nicht festgelegt: diese Unterlage wird unverändert aufbewahrt.": "Retention period not set: this record is kept unchanged.",
+    "Unbekannte Kategorie: ohne Kategorie gibt es keine Frist, und es wird nichts entfernt.": "Unknown category: without a category there is no period, and nothing is removed.",
+    "Nicht bewertet: diese Unterlage trägt kein Datum, von dem eine Frist liefe.": "Not assessed: this record carries no date from which a period would run.",
+    "Innerhalb der Aufbewahrungsfrist.": "Within the retention period.",
+    "Aufbewahrungsfrist abgelaufen: über das Weitere entscheidet ein Mensch, nichts wird von selbst entfernt.": "Retention period elapsed: a human decides what follows, nothing is removed by itself.",
+    "Dieses Haus entfernt keine Unterlage aufgrund einer Frist von selbst.": "This company does not remove any record by itself on account of a period.",
+    "Nicht gemessen: es ist nicht bekannt, wann zuletzt gesichert wurde.": "Not measured: it is not known when the last backup was made.",
+    "Kein höchstes Alter festgelegt: das Alter der Sicherung wird gezeigt und nicht bewertet.": "No maximum age set: the backup's age is shown and not judged.",
+    "Die letzte Sicherung liegt innerhalb des festgelegten Alters.": "The last backup is within the set age.",
+    "Die letzte Sicherung ist älter als festgelegt.": "The last backup is older than set.",
     // 01.10.2026 · S1 (Wortlaut 274) — le registre des obligations, la couverture et ses sept résultats.
     "Pflicht nicht gedeckt vor dem Einsatz": "Obligation not covered before the assignment",
     "Eine anwendbare Pflicht ist für den Bedarfszeitraum nicht gedeckt: der Nachweis fehlt, ist abgelaufen oder steht im Konflikt.": "An applicable obligation is not covered for the period of need: the proof is missing, expired or in conflict.",
@@ -19582,6 +19606,18 @@ export default {
     "Dass Dateien mit Prüfsummenstand „nachgerechnet“ dem Stand bei Ablage entsprechen.": "That files with checksum status “nachgerechnet” match their state at filing.",
   },
   "tr": {
+    // 01.10.2026 · G4 — la conservation. Rien ne se supprime : ces textes
+    // disent une durée et un état, jamais une suppression.
+    "Aufbewahrungsfrist nicht festgelegt: diese Unterlage wird unverändert aufbewahrt.": "Saklama süresi belirlenmedi: bu belge olduğu gibi saklanır.",
+    "Unbekannte Kategorie: ohne Kategorie gibt es keine Frist, und es wird nichts entfernt.": "Bilinmeyen kategori: kategori olmadan süre yoktur ve hiçbir şey kaldırılmaz.",
+    "Nicht bewertet: diese Unterlage trägt kein Datum, von dem eine Frist liefe.": "Değerlendirilmedi: bu belgede sürenin başlayacağı bir tarih yok.",
+    "Innerhalb der Aufbewahrungsfrist.": "Saklama süresi içinde.",
+    "Aufbewahrungsfrist abgelaufen: über das Weitere entscheidet ein Mensch, nichts wird von selbst entfernt.": "Saklama süresi doldu: devamına bir insan karar verir, hiçbir şey kendiliğinden kaldırılmaz.",
+    "Dieses Haus entfernt keine Unterlage aufgrund einer Frist von selbst.": "Bu kurum bir süre gerekçesiyle kendiliğinden hiçbir belgeyi kaldırmaz.",
+    "Nicht gemessen: es ist nicht bekannt, wann zuletzt gesichert wurde.": "Ölçülmedi: en son ne zaman yedek alındığı bilinmiyor.",
+    "Kein höchstes Alter festgelegt: das Alter der Sicherung wird gezeigt und nicht bewertet.": "Azami yaş belirlenmedi: yedeğin yaşı gösterilir, değerlendirilmez.",
+    "Die letzte Sicherung liegt innerhalb des festgelegten Alters.": "Son yedek belirlenen yaş içinde.",
+    "Die letzte Sicherung ist älter als festgelegt.": "Son yedek belirlenenden daha eski.",
     // 01.10.2026 · S1 (Wortlaut 274) — le registre des obligations, la couverture et ses sept résultats.
     "Pflicht nicht gedeckt vor dem Einsatz": "Görev öncesi yükümlülük karşılanmadı",
     "Eine anwendbare Pflicht ist für den Bedarfszeitraum nicht gedeckt: der Nachweis fehlt, ist abgelaufen oder steht im Konflikt.": "Geçerli bir yükümlülük, ihtiyaç dönemi için karşılanmıyor: belge eksik, süresi geçmiş veya çelişkili.",
@@ -29362,6 +29398,18 @@ export default {
     "Dass Dateien mit Prüfsummenstand „nachgerechnet“ dem Stand bei Ablage entsprechen.": "Sağlama toplamı durumu „nachgerechnet“ olan dosyaların dosyalama anındaki durumla aynı olduğu.",
   },
   "pl": {
+    // 01.10.2026 · G4 — la conservation. Rien ne se supprime : ces textes
+    // disent une durée et un état, jamais une suppression.
+    "Aufbewahrungsfrist nicht festgelegt: diese Unterlage wird unverändert aufbewahrt.": "Okres przechowywania nieustalony: ten dokument jest przechowywany bez zmian.",
+    "Unbekannte Kategorie: ohne Kategorie gibt es keine Frist, und es wird nichts entfernt.": "Nieznana kategoria: bez kategorii nie ma okresu i nic nie jest usuwane.",
+    "Nicht bewertet: diese Unterlage trägt kein Datum, von dem eine Frist liefe.": "Nieocenione: ten dokument nie ma daty, od której biegłby okres.",
+    "Innerhalb der Aufbewahrungsfrist.": "W okresie przechowywania.",
+    "Aufbewahrungsfrist abgelaufen: über das Weitere entscheidet ein Mensch, nichts wird von selbst entfernt.": "Okres przechowywania upłynął: o dalszym postępowaniu decyduje człowiek, nic nie jest usuwane samo.",
+    "Dieses Haus entfernt keine Unterlage aufgrund einer Frist von selbst.": "Ta firma nie usuwa sama żadnego dokumentu z powodu upływu okresu.",
+    "Nicht gemessen: es ist nicht bekannt, wann zuletzt gesichert wurde.": "Niezmierzone: nie wiadomo, kiedy wykonano ostatnią kopię zapasową.",
+    "Kein höchstes Alter festgelegt: das Alter der Sicherung wird gezeigt und nicht bewertet.": "Nie ustalono maksymalnego wieku: wiek kopii jest pokazywany, a nie oceniany.",
+    "Die letzte Sicherung liegt innerhalb des festgelegten Alters.": "Ostatnia kopia zapasowa mieści się w ustalonym wieku.",
+    "Die letzte Sicherung ist älter als festgelegt.": "Ostatnia kopia zapasowa jest starsza niż ustalono.",
     // 01.10.2026 · S1 (Wortlaut 274) — le registre des obligations, la couverture et ses sept résultats.
     "Pflicht nicht gedeckt vor dem Einsatz": "Obowiązek niespełniony przed wyjazdem",
     "Eine anwendbare Pflicht ist für den Bedarfszeitraum nicht gedeckt: der Nachweis fehlt, ist abgelaufen oder steht im Konflikt.": "Obowiązujący wymóg nie jest spełniony dla okresu zapotrzebowania: dowód brakuje, wygasł lub jest sprzeczny.",
@@ -39149,6 +39197,18 @@ export default {
     "Dass Dateien mit Prüfsummenstand „nachgerechnet“ dem Stand bei Ablage entsprechen.": "Że pliki o stanie sumy kontrolnej „nachgerechnet” odpowiadają stanowi w chwili złożenia.",
   },
   "ro": {
+    // 01.10.2026 · G4 — la conservation. Rien ne se supprime : ces textes
+    // disent une durée et un état, jamais une suppression.
+    "Aufbewahrungsfrist nicht festgelegt: diese Unterlage wird unverändert aufbewahrt.": "Perioada de păstrare nu este stabilită: acest document se păstrează neschimbat.",
+    "Unbekannte Kategorie: ohne Kategorie gibt es keine Frist, und es wird nichts entfernt.": "Categorie necunoscută: fără categorie nu există termen și nu se elimină nimic.",
+    "Nicht bewertet: diese Unterlage trägt kein Datum, von dem eine Frist liefe.": "Neevaluat: acest document nu are o dată de la care ar curge un termen.",
+    "Innerhalb der Aufbewahrungsfrist.": "În termenul de păstrare.",
+    "Aufbewahrungsfrist abgelaufen: über das Weitere entscheidet ein Mensch, nichts wird von selbst entfernt.": "Termenul de păstrare a expirat: un om decide ce urmează, nimic nu se elimină de la sine.",
+    "Dieses Haus entfernt keine Unterlage aufgrund einer Frist von selbst.": "Această firmă nu elimină de la sine niciun document pe motivul unui termen.",
+    "Nicht gemessen: es ist nicht bekannt, wann zuletzt gesichert wurde.": "Nemăsurat: nu se știe când s-a făcut ultima copie de siguranță.",
+    "Kein höchstes Alter festgelegt: das Alter der Sicherung wird gezeigt und nicht bewertet.": "Nicio vârstă maximă stabilită: vârsta copiei este arătată, nu judecată.",
+    "Die letzte Sicherung liegt innerhalb des festgelegten Alters.": "Ultima copie de siguranță se află în vârsta stabilită.",
+    "Die letzte Sicherung ist älter als festgelegt.": "Ultima copie de siguranță este mai veche decât s-a stabilit.",
     // 01.10.2026 · S1 (Wortlaut 274) — le registre des obligations, la couverture et ses sept résultats.
     "Pflicht nicht gedeckt vor dem Einsatz": "Obligație neacoperită înaintea misiunii",
     "Eine anwendbare Pflicht ist für den Bedarfszeitraum nicht gedeckt: der Nachweis fehlt, ist abgelaufen oder steht im Konflikt.": "O obligație aplicabilă nu este acoperită pentru perioada necesară: dovada lipsește, a expirat sau este în conflict.",

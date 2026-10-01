@@ -179,6 +179,16 @@ export function prozessRechte(prozess, overrides) {
  *  exiger un droit d'écriture de ces deux rôles inventerait une règle que ni
  *  la lettre ni le concept ne portent, et refuserait un contrôleur
  *  indépendant, qui est exactement ce qu'un système qualité veut.
+ *
+ *  UNE QUATRIÈME DISTINCTION RESTE À POSER, nommée ici plutôt que devinée plus
+ *  tard (décision du 01.10 avec la fenêtre 1) : un contrôleur doit au moins
+ *  pouvoir LIRE l'écran de ce qu'il contrôle, sinon il n'est pas indépendant,
+ *  il est aveugle. Elle n'est pas écrite aujourd'hui, et pour une raison qui
+ *  tient : il faudrait une table des vues par processus, donc une TROISIÈME
+ *  table à côté de la matrice des droits et de la liste des vues par profil,
+ *  exactement ce que ce fichier évite. Le jour où cette table existe, la règle
+ *  est d'une ligne : le profil du contrôleur porte les vues du processus, et
+ *  une vue manquante se dit au lieu de se taire.
  */
 export function zustaendigkeitDivergenzen(matrix, { droleVon = null, overrides = null } = {}) {
   const m = matrix && typeof matrix === "object" ? matrix : {};
