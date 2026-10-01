@@ -6163,3 +6163,17 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    Qualitätsmanager à son terme et écrit la mission QM1 (fenêtre 5). Rien de
    ce qui appartient à Wilfrid ne se décide : ni la création du profil dans
    roles.js, ni les droits, ni la conception, ni la production.]
+
+« ouvre les fenetres » (01.10.2026, vers 05h30, Wilfrid, CEO, à la fenêtre 1 qui venait de fusionner les deux WIP des fenêtres 2 et 4 et de lancer la chaîne)
+
+[→ (279) LES FENÊTRES VOISINES SE ROUVRENT. Les quatre fenêtres 2, 3, 4 et 5
+   reprennent leur rôle, chacune dans sa session, avec son message des
+   PREMIERS-MESSAGES et l'état réel du matin : les WIP des fenêtres 2 et 4 sont
+   déjà vérifiés et fusionnés (16bcff1c), la fenêtre 3 part sur le bouton
+   Nachweis-Paket et K1, la fenêtre 5 continue le concept du Qualitätsmanager.
+   La fenêtre 1 ne peut pas ouvrir une session de l'application elle-même :
+   elle pose les quatre fenêtres en propositions que Wilfrid ouvre d'un clic,
+   avec leur premier message déjà écrit, et elle garde son rôle d'intégratrice
+   (elle seule fusionne, pousse et déploie). Les fenêtres ne poussent pas et ne
+   fusionnent pas : elles remettent branche et sha à la fenêtre 1, adressée par
+   son titre « JOSAN prompt updates ».]
