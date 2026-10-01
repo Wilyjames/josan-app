@@ -6249,3 +6249,41 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    qu'elle porte reste le sien : la matrice avant les cloches, parce qu'une
    cloche adressée à un profil que la Dispo ne connaît pas n'atterrit chez
    personne.]
+
+« repond a ces question selon ton vorschlg..mais tu dois savoir que le Qualitatmanager n est pas un teamleiter..il ne donne pas d ordre il vorschlagen ..il n est pas teamleiter...ses droit et limites seresume au concept..le reste tranche selon  le concept..et s il ya des decision prend selon tes vorschlag » (01.10.2026, vers 10h40, Wilfrid, CEO, sur les deux questions restées ouvertes après la clause 286 : l'écran d'atterrissage du Qualitätsmanager, et la portée de la réponse (10) sur la file de décision)
+
+[→ (287) LE QUALITÄTSMANAGER PROPOSE, IL N'ORDONNE PAS, ET LE CONCEPT TRANCHE
+   LE RESTE. Wilfrid délègue les deux questions restantes, avec une borne qui
+   vaut pour toutes celles qui viendront : le Qualitätsmanager n'est pas un
+   Teamleiter, il ne donne pas d'ordre, il PROPOSE ; ses droits et ses limites
+   se résument au concept ; ce que la liste des questions ne dit pas se tranche
+   par le concept ; et là où une décision reste, elle se prend selon la
+   proposition de la fenêtre 1.
+   PREMIÈRE DÉCISION, L'ÉCRAN D'ATTERRISSAGE : c'est `postfach`, le
+   Baustellen-Postfach, et non `projekte`. Le concept le tranche lui-même et il
+   le mesure au §18 contre sa propre proposition du §12 : la vue `projekte`
+   montrerait au Qualitätsmanager, en haut de son écran, le cadre contractuel
+   et les montants des avenants, c'est-à-dire exactement ce que le §11 lui
+   ferme ; et un geste qu'il y poserait serait signé « Projektmanager », une
+   signature fausse au sens de la règle de la maison. Son poste de travail réel
+   est le Baustellen-Postfach, d'où partent ses trois écrans, et où la mission
+   S5 pose les deux boutons de l'Audit-Probe et du Nachweis-Paket. `projekte`
+   reste dans sa liste EN LECTURE, à un rang plus bas, pour l'Aufgabe 6.
+   SECONDE DÉCISION, LA FILE : la première des deux lectures. Ce qui appartient
+   au Teamleiter, à l'Administrator et à la Geschäftsführung, c'est le droit de
+   RÉGLER les règles, c'est-à-dire d'en écrire une, d'en changer une, d'en
+   retirer une. Le Qualitätsmanager n'y touche pas. Mais une règle PEUT le
+   nommer propriétaire d'un fait, et cela ne contredit pas la borne de Wilfrid :
+   porter un fait, c'est devoir le regarder et proposer, ce n'est pas commander.
+   Le §17 le mesure, et la conclusion inverse serait absurde : il recevrait la
+   file la plus large de la maison après la direction, et le profil le plus
+   chargé de faits serait le seul sans un seul fait à lui, son filtre « Meine »
+   rendant zéro pour toujours. La clause (286) ⑦ le confirme par un autre
+   chemin : la QM-Freigabe passe par lui, donc il AGIT, donc il n'est pas un
+   pur lecteur. Les règles neuves portent `besitzer: "qm"`, leur `ziel` est pris
+   dans sa liste de vues, et elles entrent dans l'unique `ENTSCHEIDUNG_REGELN`
+   comme les autres. Sa file s'ouvre par défaut sur « Meine ». Le cinquième
+   filtre « Qualität » paraît chez la Geschäftsführung et le Teamleiter, et non
+   chez lui où il doublerait « Meine » : c'est la forme exacte de « il propose,
+   ils voient ». Ni seconde file, ni seconde table de droits, ni copie de la
+   liste des vues dans un filtre.]
