@@ -156,7 +156,15 @@ describe("renvoi (c) · state:qualis est relu apres le retrait d'un Mitarbeiter"
     // 17.09.2026 (Gate Sweep ⑤) — la cascade de l'Austritt porte son motif,
     // "Austritt" : l'appel de l'App est relu tel qu'il est écrit.
     expect(APP).toContain('if(m&&m.id)verwaltungRepository.mitarbeiterEntfernt(m.id,verlaufAkteur(),(m&&m.name)||null,"Austritt")');
-    expect(APP).toContain('.then(()=>sGet("state:qualis",[]))');
+    // 01.10.2026 (mission B3, commit 04b96a64, fusionnee dans v2-socle) : LE
+    // REPLI DE LA RELECTURE PASSE DE `[]` A `null`. `state:qualis` a trois
+    // etats (lib/qualisStand.js) : une relecture tombee ou absente ne doit plus
+    // se lire « registre vide ». Ce que le banc prouve ne bouge pas : la
+    // relecture part APRES l'archivage, et seule une LISTE remplace la copie
+    // de l'ecran (ligne suivante, `Array.isArray`). Avec `null`, une clef
+    // absente ne vide plus l'ecran : la garde est plus stricte, pas plus large.
+    expect(APP).toContain('.then(()=>sGet("state:qualis",null))');
+    expect(APP).not.toContain('.then(()=>sGet("state:qualis",[]))');
     expect(APP).toContain(".then((frisch)=>{if(Array.isArray(frisch)&&setQualis)setQualis(frisch);})");
     // Le `catch` reste : une lecture qui echoue ne doit pas casser l'ecran.
     expect(APP).toContain('.catch((e)=>console.warn("[verwaltung] Dokumente des entfernten Mitarbeiters:",e&&e.message));}};');
