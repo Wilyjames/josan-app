@@ -73,8 +73,8 @@ describe("E2b KETTE : deux Schichten, toutes les surfaces, le même euro", () =>
   it("sans version, les deux Schichten valent 136,00 € partout (le monde d'hier)", () => {
     konditionenAnwenden([]);
     for (const monat of ["2026-09", "2026-10"]) {
-      const { "AZK-Stunden": _azk, ...g } = flaechen(monat);
-      const falsch = Object.entries(g).filter(([k, v]) => v !== 136 && k !== "DATEV-Datei");
+      const falsch = Object.entries(flaechen(monat))
+        .filter(([k, v]) => k !== "AZK-Stunden" && k !== "DATEV-Datei" && v !== 136);
       expect(falsch, monat).toEqual([]);
     }
   });
