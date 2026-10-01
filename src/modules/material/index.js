@@ -41,4 +41,11 @@ export { default as MaterialVerfolgung } from "./components/MaterialVerfolgung.j
 export { default as MaterialVorschlaege } from "./components/MaterialVorschlaege.jsx";
 export { default as MaterialMaBereich } from "./components/MaterialMaBereich.jsx";
 export { default as MaterialWaechter } from "./components/MaterialWaechter.jsx";
-export { default as MaterialLageVerbrauch } from "./components/MaterialLageVerbrauch.jsx";
+// 30.09.2026, CÂBLAGE (I2) — `MaterialLageVerbrauch` N'EST PAS RÉEXPORTÉ ICI.
+// Ce barrel est importé EN DUR par App.jsx (l.358) : tout composant réexporté
+// d'ici entre dans le morceau de démarrage, et le `faul(() => import(…))` de
+// l'intégrateur devient un INEFFECTIVE_DYNAMIC_IMPORT de plus au build (le
+// build le dit déjà pour `MaterialVerfolgung` et `MaterialMaBereich`, deux
+// morceaux qui ne se détachent plus). Même raisonnement que W7 au pied de
+// `verwaltung/index.js` et que E2 pour `lohn/index.js` ; le compte reste à
+// vingt. App.jsx et les deux bancs de F1 le chargent par son CHEMIN.
