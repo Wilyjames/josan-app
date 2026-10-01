@@ -14327,6 +14327,36 @@ input[type=month].inp{width:calc(15ch + 44px)}
  color:#E7CE8E;border-color:rgba(194,154,75,.4)}
 /* ---- fin LE PANNEAU DE LA QM-FREIGABE ---- */
 
+/* 17 · LA DATE QUI SORTAIT DE SA CELLULE, DANS LE MATERIAL. Cinq cellules de
+   la colonne « TAG · DATUM » rendaient 181 px de contenu dans 132 px de
+   cadre : la liste des jours y est bornee a 100 pour cent, donc a 118 px, et
+   la date « 28.09.26 » commencait a 131 px pour finir a 182. Elle debordait
+   sur la colonne voisine.
+   LA CAUSE EST UN STYLE EN LIGNE, et c est ce qui rend ce cas interessant.
+   La cellule porte whiteSpace:"nowrap" ecrit dans le balisage
+   (src/legacy/App.jsx ligne 13216), que la feuille ne peut pas defaire : un
+   style en ligne ne se bat qu avec une declaration imperative.
+   JE N EN AI PAS AJOUTE, et le refus a sa raison. Le plafond de
+   la maison compte ces declarations imperatives ; le chiffre est ecrit dans
+   un document et garde par un banc (p0.design-premium). En ajouter une ne
+   serait pas une correction, ce serait faire monter un plafond que
+   quelqu un a decide. Ce n est pas a moi.
+   (Le mot lui-meme n est pas ecrit ici : un compte brut par grep ramasse les
+   commentaires, et un commentaire qui fait monter un compteur ment sur ce
+   que la feuille pose vraiment.)
+   LE CONTOURNEMENT EST UNE PROPRIETE DU MODELE, pas une ruse : un enfant de
+   type BLOC ouvre toujours sa propre ligne, et white-space:nowrap ne gouverne
+   que l enchainement des contenus EN LIGNE. La date passe donc sous la liste
+   sans qu on touche au nowrap de la cellule.
+   MESURE a 375 px : cinq cellules qui debordent puis ZERO ; la page gagne
+   77 px sur 3994, prix des dates posees sur leur propre ligne ; la page ne
+   deborde pas. */
+@media screen and (max-width:620px){
+ .tbl td>.inp.cell+.fns{display:block}
+}
+/* ---- fin LA DATE DU MATERIAL ---- */
+
+
 
 
 
