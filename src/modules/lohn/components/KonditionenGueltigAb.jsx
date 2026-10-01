@@ -166,9 +166,14 @@ export default function KonditionenGueltigAb({ sd, drole = null, toast = null, h
   return (
     <section className="kge" aria-label={tt("Konditionen mit Gültig-ab")} data-anker="kondition.schirm">
       <header className="kge-kopf" data-anker="kondition.kopf">
+        {/* Clause 311 : l'aide quitte la vue et vit derrière une ⓘ, à côté du
+            titre ; la phrase reste lisible au clavier et au lecteur d'écran. */}
         <div className="kge-kopf-text">
-          <h3>{tt("Konditionen mit Gültig-ab")}</h3>
-          <p className="kge-unter">{tt("Hier wird festgehalten, ab welchem Tag ein Satz gelten soll.")}</p>
+          <h3>{tt("Konditionen mit Gültig-ab")}
+            <span className="kauf-info kge-unter" tabIndex={0}
+              title={tt("Hier wird festgehalten, ab welchem Tag ein Satz gelten soll.")}
+              aria-label={tt("Hier wird festgehalten, ab welchem Tag ein Satz gelten soll.")}>ⓘ</span>
+          </h3>
         </div>
         <label className="kge-stichtag" data-anker="kondition.stichtag">
           <span>{tt("Stand am")}</span>
@@ -256,6 +261,9 @@ export default function KonditionenGueltigAb({ sd, drole = null, toast = null, h
           </label>
         </div>
 
+        {/* Clause 311 : les deux ou trois lectures du taux forment UNE carte
+            de lignes, plus trois boîtes empilées. */}
+        {probe || probeAlle ? <div className="kge-proben">
         {probe && (
           <p className="kge-probe" data-anker="kondition.probe">
             {tt("Laut Konditionen am {tag}:").replace("{tag}", berlinDatum(tag))}{" "}
@@ -285,6 +293,7 @@ export default function KonditionenGueltigAb({ sd, drole = null, toast = null, h
             ) : null}
           </p>
         ) : null}
+        </div> : null}
 
         <div className="kge-aktionen" data-anker="kondition.aktionen">
           <button type="button" className="btn-prim" data-anker="kondition.speichern" data-testid="kge-speichern"

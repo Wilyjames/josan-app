@@ -14181,4 +14181,32 @@ input[type=month].inp{width:calc(15ch + 44px)}
 [data-theme=dark] .nk-btn-stark{background:var(--akzent-weich)}
 [data-theme=dark] .nk-leer,[data-theme=dark] .nk-stumm{background:var(--flaeche-tief)}
 /* ---- fin QM2-NK ---- */
+
+/* == REDESIGN-311 · KONDITIONEN (groupe B, 01.10.2026) ==
+   Wortlaut 311. Mesure avant (docs/AUTOPILOT/REDESIGN-311/konditionen/) :
+   le bouton Speichern faisait 1 118 px pour un mot, le jour du Stichtag se
+   lisait « Do., 01.10.20... » (la date rognee par son champ), Gueltig-ab
+   restait seul et etroit sur sa rangee, et trois boites se suivaient pour
+   lire un taux. Ici : deux colonnes au bureau, une au telephone, l aide du
+   titre derriere une info-bulle, les lectures du taux en une carte de
+   lignes, et le geste borne a sa taille. Le bloc ANKER-E2-KONDITIONEN
+   (et son banc) n est pas reecrit : ce bloc le complete. */
+.kge-kopf h3{display:flex;align-items:center;gap:var(--sp-1)}
+.kge-kopf h3 .kge-unter{margin:0;max-width:none;flex:none}
+.kge-kopf .kauf-info:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.kge-stichtag{min-width:min(100%,240px)}
+.kge-stichtag .datum-feld.inp,.kge-feld .datum-feld.inp{width:100%}
+.kge-gitter{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3) var(--sp-4)}
+.kge-gitter .kge-feld-breit{grid-column:auto}
+.kge-neu .inp{min-height:var(--tap)}
+.kge-proben{display:flex;flex-direction:column;border:1px solid var(--linie-weich);
+ border-radius:var(--r-s);background:var(--flaeche-tief);overflow:hidden}
+.kge-proben .kge-probe{border:none;border-radius:0;background:transparent;padding:var(--sp-2) var(--sp-3)}
+.kge-proben .kge-probe+.kge-probe{border-top:1px solid var(--linie-weich)}
+.kge-aktionen .btn-prim{width:auto;min-width:180px;padding:0 var(--sp-5)}
+@media (max-width:600px){
+ .kge-gitter{grid-template-columns:minmax(0,1fr)}
+ .kge-aktionen .btn-prim{width:100%}
+}
+/* ---- fin REDESIGN-311 · KONDITIONEN ---- */
 `;
