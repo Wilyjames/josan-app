@@ -26,8 +26,9 @@ const ALLE_DROLES = ["master", ...DROLE_ORDER];
 //  S-140 — LES 14 PROFILS, CHACUN SON MENU ET RIEN DE PLUS
 // ============================================================
 describe("S-140 · la matrice des droits, profil par profil", () => {
-  it("① les quatorze profils existent, nommés et illustrés", () => {
-    expect(ALLE_DROLES).toHaveLength(14);
+  it("① les quinze profils existent, nommés et illustrés", () => {
+    // 01.10.2026 : quinze profils depuis le Qualitatsmanagement (Wortlaut 286).
+    expect(ALLE_DROLES).toHaveLength(15);
     for (const d of ALLE_DROLES) {
       expect(DROLE_LABEL[d], `label de ${d}`).toBeTruthy();
       expect(DROLE_IC[d], `icône de ${d}`).toBeTruthy();

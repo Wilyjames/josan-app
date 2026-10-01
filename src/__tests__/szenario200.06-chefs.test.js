@@ -47,8 +47,9 @@ describe("⑥ les cloisons — qui voit quoi", () => {
   // le fahrgemeinschat doit egalement etre un profil a part ». Ce test exigeait
   // DOUZE : il gravait l'état d'avant, pas une règle. Quatorze désormais — et
   // il continue d'exiger que chacun porte un nom, ce qui est la vraie règle.
-  it("171 · les quatorze profils existent et portent chacun son nom", () => {
-    expect(Object.keys(DISPO_ALLOW)).toHaveLength(14);
+  it("171 · les quinze profils existent et portent chacun son nom", () => {
+    // 01.10.2026 : quinze profils depuis le Qualitatsmanagement (Wortlaut 286).
+    expect(Object.keys(DISPO_ALLOW)).toHaveLength(15);
     for (const r of Object.keys(DISPO_ALLOW)) expect(DROLE_LABEL[r], r).toBeTruthy();
     for (const r of ["unterkunft", "fahrgemeinschaft"])
       expect(DISPO_ALLOW[r], r + " doit être un profil, pas seulement un écran").toBeTruthy();

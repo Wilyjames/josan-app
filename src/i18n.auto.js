@@ -1,6 +1,11 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 01.10.2026 · QM1 — le quinzième profil et les segments de sa fiche.
+    "Qualitätsmanagement": "Management de la qualité",
+    "Audit-Probe & Nachweis-Paket": "Examen d'audit & paquet de preuves",
+    "Baustellenkontrollen": "Contrôles de chantier",
+    "Abweichungen & Maßnahmen": "Écarts & mesures",
     // 01.10.2026 — le refus de la porte nichtErhaltenZuruecknehmen (S4), vu par le toast de l hote : il lui manquait ses cinq langues (banc R11 A8).
     "Meldung nicht gefunden": "Signalement introuvable",
     // 01.10.2026 · D-LOHN — décisions 40 à 43 et 46 : Nachtrag, pièce du dépôt, fichier Gesamt, Konditionen encore sans effet, supplément de tous daté.
@@ -10636,6 +10641,11 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 01.10.2026 · QM1 — le quinzième profil et les segments de sa fiche.
+    "Qualitätsmanagement": "Quality management",
+    "Audit-Probe & Nachweis-Paket": "Audit sample & evidence package",
+    "Baustellenkontrollen": "Site inspections",
+    "Abweichungen & Maßnahmen": "Deviations & measures",
     // 01.10.2026 — le refus de la porte nichtErhaltenZuruecknehmen (S4), vu par le toast de l hote : il lui manquait ses cinq langues (banc R11 A8).
     "Meldung nicht gefunden": "Report not found",
     // 01.10.2026 · D-LOHN — décisions 40 à 43 et 46 : Nachtrag, pièce du dépôt, fichier Gesamt, Konditionen encore sans effet, supplément de tous daté.
@@ -21250,6 +21260,11 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 01.10.2026 · QM1 — le quinzième profil et les segments de sa fiche.
+    "Qualitätsmanagement": "Kalite yönetimi",
+    "Audit-Probe & Nachweis-Paket": "Denetim örneklemesi & kanıt paketi",
+    "Baustellenkontrollen": "Şantiye denetimleri",
+    "Abweichungen & Maßnahmen": "Sapmalar & önlemler",
     // 01.10.2026 — le refus de la porte nichtErhaltenZuruecknehmen (S4), vu par le toast de l hote : il lui manquait ses cinq langues (banc R11 A8).
     "Meldung nicht gefunden": "Bildirim bulunamadı",
     // 01.10.2026 · D-LOHN — décisions 40 à 43 et 46 : Nachtrag, pièce du dépôt, fichier Gesamt, Konditionen encore sans effet, supplément de tous daté.
@@ -31865,6 +31880,11 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 01.10.2026 · QM1 — le quinzième profil et les segments de sa fiche.
+    "Qualitätsmanagement": "Zarządzanie jakością",
+    "Audit-Probe & Nachweis-Paket": "Próba audytowa & pakiet dowodowy",
+    "Baustellenkontrollen": "Kontrole budowy",
+    "Abweichungen & Maßnahmen": "Odstępstwa & działania",
     // 01.10.2026 — le refus de la porte nichtErhaltenZuruecknehmen (S4), vu par le toast de l hote : il lui manquait ses cinq langues (banc R11 A8).
     "Meldung nicht gefunden": "Nie znaleziono zgłoszenia",
     // 01.10.2026 · D-LOHN — décisions 40 à 43 et 46 : Nachtrag, pièce du dépôt, fichier Gesamt, Konditionen encore sans effet, supplément de tous daté.
@@ -42486,6 +42506,11 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 01.10.2026 · QM1 — le quinzième profil et les segments de sa fiche.
+    "Qualitätsmanagement": "Managementul calității",
+    "Audit-Probe & Nachweis-Paket": "Eșantion de audit & pachet de dovezi",
+    "Baustellenkontrollen": "Controale de șantier",
+    "Abweichungen & Maßnahmen": "Abateri & măsuri",
     // 01.10.2026 — le refus de la porte nichtErhaltenZuruecknehmen (S4), vu par le toast de l hote : il lui manquait ses cinq langues (banc R11 A8).
     "Meldung nicht gefunden": "Sesizarea nu a fost găsită",
     // 01.10.2026 · D-LOHN — décisions 40 à 43 et 46 : Nachtrag, pièce du dépôt, fichier Gesamt, Konditionen encore sans effet, supplément de tous daté.

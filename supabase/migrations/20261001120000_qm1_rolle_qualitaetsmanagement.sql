@@ -1,0 +1,27 @@
+-- ---------------------------------------------------------------------------
+--  LE PROFIL QUE LA BASE NE CONNAÎT PAS ENCORE — 01.10.2026, mission QM1.
+--
+--  MESURÉ AVANT D'ÊTRE ÉCRIT, et c'est le point le plus important de cette
+--  mission. Wilfrid a créé le quinzième profil (Wortlaut 286, « on est
+--  entrain de le creer »), `qm`, le Qualitätsmanagement. Côté app il est dans
+--  la matrice. Côté base, l'enum `public.rolle` ne le porte pas, et la
+--  traduction `drole → rolle`
+--  (20260903031700_rolle_aus_drole_drei_profile.sql, l.108) finit par
+--  `else null`.
+--
+--  CONSÉQUENCE, et elle est totale : un compte portant ce profil n'a AUCUN
+--  rôle serveur, donc aucun droit RLS. Le profil existerait dans les menus et
+--  ne lirait RIEN. C'est exactement le défaut du 09.08, signalé alors par
+--  Wilfrid à l'écran (« Unbekannte Rolle »), et c'est le même remède : la base
+--  rattrape le métier.
+--
+--  CE FICHIER N'AJOUTE QUE LA VALEUR. La traduction suit dans le fichier
+--  d'après, parce que Postgres refuse d'utiliser une valeur d'enum dans la
+--  transaction qui vient de la créer. C'est la leçon du 09.08, et elle est
+--  recopiée ici volontairement : deux fichiers, pas un.
+--
+--  NI APPLIQUÉE NI DÉPLOYÉE PAR LA FENÊTRE 5 : les migrations de production
+--  se passent par la main de Wilfrid.
+-- ---------------------------------------------------------------------------
+
+alter type public.rolle add value if not exists 'qualitaetsmanagement';

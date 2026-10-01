@@ -211,6 +211,17 @@ export const ABTEILUNGEN = [
     domaenen: ["projekte"], profile: ["projektmanager"] },
   { id: "koordination", label: "Koordination", ikone: "🎯",
     domaenen: ["koordination", "anschlaege", "chat", "notifications"], profile: ["teamleiter"] },
+  // 01.10.2026 · LE QUINZIÈME PROFIL DOCUMENTE SA PROPRE ABTEILUNG, et c'est
+  // le banc `dokumentation-logik` qui l'a réclamé : « il n'existe pas de profil
+  // sans Abteilung à documenter », et le Qualitätsmanagement en avait zéro.
+  // Son Abteilung n'est pas la Koordination, parce qu'« il ne donne pas d'ordre
+  // il vorschlagen » (Wortlaut 287) et que le concept le dit en toutes lettres,
+  // « le QM n'est pas le Teamleiter ». Ses domaines sont ceux de sa matière :
+  // la libération des modèles et les écarts. `nichtkonformitaet` y figure par
+  // anticipation du registre de la mission S5 ; un domaine qui n'a encore
+  // aucune entrée ne produit pas de chronique, il n'en invente pas.
+  { id: "qualitaet", label: "Qualitätsmanagement", ikone: "🔍",
+    domaenen: ["qm_freigabe", "nichtkonformitaet"], profile: ["qm"] },
   // 12.09.2026, décision ⑫ — le livre de la maison : aucune Abteilung ne le
   // documente ; Master et Geschäftsführung, qui ont toutes les Abteilungen,
   // l'ont par `abteilungenFuer`. Il se compose des quatorze autres.

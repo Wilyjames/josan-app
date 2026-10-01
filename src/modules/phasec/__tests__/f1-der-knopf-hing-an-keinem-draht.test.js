@@ -179,9 +179,9 @@ describe("UNITÉ · la grappe est retrouvée, et l'écran le montre", () => {
     expect(mit).not.toContain("Diese Baustelle hat noch keine Akte.");
   });
 
-  it("③ « le bouton doit s'afficher pour tout le monde » (Wortlaut 243) : les quatorze profils voient « Akte anlegen » ; le dépôt au Postfach reste à qui écrit les documents", async () => {
+  it("③ « le bouton doit s'afficher pour tout le monde » (Wortlaut 243) : les quinze profils voient « Akte anlegen » ; le dépôt au Postfach reste à qui écrit les documents", async () => {
     const { ALLE_PROFILE, darfSchreiben } = await import("../../../lib/roles.js");
-    expect(ALLE_PROFILE).toHaveLength(14);
+    expect(ALLE_PROFILE).toHaveLength(15);
     for (const p of ALLE_PROFILE) {
       lesen();
       const r = await checklisteRendern({ drole: p });

@@ -83,7 +83,8 @@ describe("ROLLEN · le catalogue des sujets, profil par profil", () => {
     // Le 02.09 cette liste valait ["unterkunft","fahrgemeinschaft"] : 12 nommés
     // sur 14. Le compte est écrit ici pour qu'un quinzième profil ajouté à
     // DISPO_ALLOW sans entrée au catalogue rougisse au lieu de tomber au repli.
-    expect(SIEHT_MSGS.length).toBe(14);
+    // 01.10.2026 : quinze profils depuis le Qualitatsmanagement (Wortlaut 286).
+    expect(SIEHT_MSGS.length).toBe(15);
   });
 
   it("② RÉPARÉ — les lits et les trajets ne lisent pas la paie de toute la maison", () => {
