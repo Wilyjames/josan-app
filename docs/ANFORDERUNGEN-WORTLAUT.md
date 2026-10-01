@@ -7184,3 +7184,13 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    de plus : sur le domaine de l'expéditeur, un enregistrement SPF, DKIM
    activé, un enregistrement DMARC en « p=none ». Aucun mot de passe n'est
    saisi par la fenêtre ; aucun autre réglage du compte n'est touché.]
+
+« ok c est payer » ; « c tjrs rouge..laissons tomber.. » ; « on va travailler sur  le serveur des mail une autres fois »
+
+[→ suite de la clause 335, le 01.10.2026 à 23h33 : LE SERVEUR DES COURRIELS
+   EST REMIS À UNE AUTRE FOIS. État laissé, pour la reprise : l'envoi passe
+   par Strato (smtp.strato.de, expéditeur info@josyan.net) dans les deux
+   mondes ; le paquet Strato « Business Event Manufaktur » (n° 7344578), qui
+   porte josyan.net, était VERROUILLÉ pour facture impayée et l'est resté à
+   l'écran après le paiement de Wilfrid ; le domaine ne porte ni SPF, ni DKIM,
+   ni DMARC. Rien n'a été modifié chez Strato ni dans Supabase.]
