@@ -24,6 +24,10 @@ import { darfZoneUnterschreiben, SAKRA_CODES } from "../dokument/unterschrift.js
 import { DOKUMENT_REFUS } from "../dokument/objekt.js";
 import { dokumentAblage } from "../dokument/ablage.js";
 import { SCHREIB_BEREICHE } from "../roles.js";
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
+import DokumentAnsicht from "../../modules/dateien/components/DokumentAnsicht.jsx";
+import { DOKUMENT, GABARIT } from "../../modules/phasec/__tests__/_phasec-fixtures.js";
 
 const lire = (p) => readFileSync(new URL(`../../${p}`, import.meta.url), "utf8");
 const ABLAGE = lire("lib/dokument/ablage.js");
@@ -172,5 +176,63 @@ describe("n°31 · la Blockschrift est une attente, jamais un refus", () => {
     for (const [nom, src] of [["DokumentAnsicht", SCHIRM], ["LnwVorbereitung", lnw]]) {
       expect(src, `« konform » est revenu dans ${nom}`).not.toMatch(/[^t]konform/i);
     }
+  });
+});
+
+// ============================================================
+//  LE BOUTON SORT VRAIMENT, ET SEULEMENT POUR QUI Y A DROIT.
+//
+//  CE QUE CE BLOC N'EST PAS, et je le dis plutôt que de le laisser croire :
+//  ce n'est PAS une mesure d'écran. Un banc n'est pas un navigateur. Les
+//  quatre gestes de ce lot ont été cherchés au navigateur le 01.10 ; seule la
+//  file des non attribués a pu être jouée (7 lignes, 0 une fois cochée, 7 au
+//  retour), parce que les trois autres vivent dans `DokumentAnsicht` et que
+//  la démonstration locale ne porte AUCUN Leistungsnachweis digital à ouvrir.
+//
+//  Ce que ce bloc tient à la place : le composant est RENDU pour de vrai, et
+//  le bouton apparaît ou non selon le droit et l'état. C'est moins qu'un
+//  écran mesuré et c'est plus qu'une lecture du source, qui ne dirait pas si
+//  la condition se rend.
+// ============================================================
+const rendre = (props) => renderToStaticMarkup(createElement(DokumentAnsicht, {
+  dokument: DOKUMENT, kette: [DOKUMENT], gabarit: GABARIT, darfSchreiben: true,
+  akteur: "Theo Muster", toast: () => {}, onSchliessen: () => {},
+  ...props,
+}));
+
+describe("n°26 · le geste d'archivage se rend selon le droit, et jamais deux fois", () => {
+  it("avec le droit et le fil, le bouton est là", () => {
+    const html = rendre({ onArchivieren: async () => ({}), darfArchivieren: true });
+    expect(html).toContain('data-anker="dokument.archivieren"');
+    expect(html, "et il porte ce qu'il fera").toContain("bleibt auffindbar");
+  });
+
+  it("SANS LE DROIT, rien ne se rend — un bouton grisé serait une invitation", () => {
+    const html = rendre({ onArchivieren: async () => ({}), darfArchivieren: false });
+    expect(html).not.toContain('data-anker="dokument.archivieren"');
+  });
+
+  it("SANS LE FIL non plus : un bouton que personne n'a câblé est un geste mort", () => {
+    const html = rendre({ onArchivieren: null, darfArchivieren: true });
+    expect(html).not.toContain('data-anker="dokument.archivieren"');
+  });
+
+  it("et sur une pièce DÉJÀ archivée, il disparaît", () => {
+    const html = rendre({
+      dokument: { ...DOKUMENT, zustand: "archiviert" },
+      kette: [{ ...DOKUMENT, zustand: "archiviert" }],
+      onArchivieren: async () => ({}), darfArchivieren: true,
+    });
+    expect(html).not.toContain('data-anker="dokument.archivieren"');
+  });
+});
+
+describe("n°31 · la consigne de Blockschrift vit à côté du champ du client", () => {
+  it("l'ancre est posée, et la phrase dit que rien n'est vérifié", () => {
+    // Ce cas reste une lecture du SOURCE et non du rendu : le champ du nom
+    // client n'apparaît que le pad ouvert, c'est-à-dire après un clic, et un
+    // rendu statique ne l'atteint pas. Le dire vaut mieux que de le taire.
+    expect(SCHIRM).toContain('data-anker="dokument.blockschrift-hinweis"');
+    expect(SCHIRM).toContain("App prüft die Schreibweise nicht");
   });
 });
