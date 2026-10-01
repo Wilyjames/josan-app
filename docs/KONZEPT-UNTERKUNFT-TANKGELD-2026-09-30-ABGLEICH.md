@@ -274,3 +274,45 @@ Elle **ne fusionne pas les dossiers**. Une décision et une Zuordnung appartienn
 ### 13.5 Ce qui reste du §8
 
 La **réévaluation ciblée avec historique** (« une demande conforme au budget ne relance pas tout le dossier ; une modification importante entraîne une réévaluation ciblée ») et le **temps de récupération entre deux horaires** (les jours d'affilée se comptent, l'intervalle entre la fin d'une Schicht et le début de la suivante ne se mesure pas encore).
+
+## 14. Le palier du 1er octobre au soir : qui tranche pour la maison a un nom
+
+**Décision 37**, mot pour mot : « Un geste "von JOSAN bestätigen", oui, et tant qu'il n'est pas posé la valeur s'affiche comme proposée et non comme fixée. Une valeur par défaut qu'on prend pour une décision de la maison est exactement le piège que cette app passe son temps à fermer. »
+
+### 14.1 Ce qui manquait, et ce qui ne manquait pas
+
+Les deux champs existaient (`bestaetigtAm`, `bestaetigtVon` dans `ENTSCHEIDUNG_PARAMETER_STANDARD`), la marque se lisait déjà à l'écran, la porte d'écriture existait (`parameterSetzen`). Seul le **geste** manquait : c'est « le déclencheur manquant » de la maison, la règle juste que rien n'appelle. La décision se posait donc presque entièrement en écran.
+
+### 14.2 Le défaut trouvé en préparant la décision, et pourquoi il la bloquait
+
+`src/legacy/App.jsx` passait `akteur={DROLE_LABEL[drole] || "Verwaltung"}` au module : un **libellé de fonction** là où il faut une personne, descendant dans neuf écritures dont la décision de logement elle-même. Inscrire la confirmation avec cet acteur aurait fabriqué une nouvelle instance du défaut **en exécutant une décision**, sur le registre qui dit « la maison a tranché ces sept seuils ».
+
+La fenêtre intégratrice a posé le patron de la maison (`akteurPerson(verlaufAkteur()) || DROLE_LABEL[drole] || "…"`) sur **dix-sept** sites : cinq hôtes d'App.jsx, huit expéditeurs de messages et quatre modules. Le dernier recours reste un libellé de rôle, par conception ; c'est pourquoi la garde ci dessous existe.
+
+### 14.3 Ce qui est construit
+
+| Élément | Point d'intégration | Construit |
+|---|---|---|
+| La garde « un nom, pas une fonction » | `entscheidung.js`, `bestaetigerPruefen` | tous les libellés de `DROLE_LABEL` refusés (quatorze le matin, quinze le soir : la garde lit la source, elle n'a pas bougé), **lus de leur seule source** (une copie divergerait au premier renommage), casse et espaces compris |
+| Un refus dit son motif | la même fonction | `{ ok, name, grund }` et jamais un booléen seul ; l'écran montre le motif, la porte le lève en exception |
+| Un nom est une chaîne | la même fonction | pris par son propre banc : `clean` passe par `String(x ?? "")`, donc `{}` devenait « [object Object] », `0` devenait « 0 », `false` devenait « false » |
+| Le geste | ancre `unterkunft-entscheidung.parameter.bestaetigen` | un bouton nommé, inactif avec son motif quand la session ne porte pas de personne ; il n'écrit que le jour et le nom |
+| La garde vit à la **porte** | `repository.js`, `parameterSetzen` | une garde chez l'appelant est une garde qu'on oublie ; la porte refuse aussi un jour illisible et une confirmation à moitié (un nom sans jour, un jour sans nom) |
+| Une seule lecture du champ | `bestaetigungStand`, `bestaetigungText` | `tankgeld.js` le lisait une seconde fois ; deux lectures du même champ finissent par dire deux jours différents |
+| La forme de la date | `bestaetigungText` | stockée en ISO, **affichée** au format de la maison, parce que la ligne voisine du même panneau dit « am 30.09.2026 » et qu'une forme qui ne colle pas se lit comme une absence |
+| Une date illisible n'est pas une confirmation | `bestaetigungStand` | sinon le panneau afficherait « bestätigt am — », donc une affirmation sans son jour |
+| La garde | banc `w269-entscheidung-37-wer-bestaetigt-hat-einen-namen` (17 cas) | dont les quatre de la porte, et le piège du § ci dessous |
+
+Cinq clés neuves en six langues.
+
+### 14.4 Le piège épinglé, parce qu'il serait silencieux
+
+`parameterSetzen` se termine par « les mêmes seuils, reposés, ne sont pas un réglage » (Gate Sweep ⑦). La confirmation passe cette garde **parce que** `parameterMitStandard` est un simple étalement et conserve les deux champs. Si quelqu'un « normalisait » un jour cette fonction pour ne garder que les champs connus, la confirmation serait avalée et la garde dirait « rien n'a changé ». Un cas de banc tient ce chemin exact.
+
+### 14.5 Ce que la décision 47 a déplacé au passage
+
+Le repos d'un passager de covoiturage se déclenche à un seuil **double** de celui du conducteur (`ruheMitfahrerFaktor`, défaut 2). Son banc, écrit la veille au soir sous la famine de mémoire et jamais joué, tourne maintenant ; **trois cas voisins écrits avant que la décision soit prise** mesuraient un passager à cinq jours et sont passés à dix, l'un d'eux épinglant en plus le silence à cinq. Le nom du paramètre est passé aux six langues, il était resté allemand seul.
+
+### 14.6 Ce qui reste ouvert
+
+Les décisions **35** (le bouton qui ouvre la création d'une maison préremplie, adresse vide) et **36** (la veille et le lendemain saisis sur la décision) ont leur fiche d'exécution dans `docs/FICHES-DECISIONS-35-36-37-UNTERKUNFT.md` et ne sont pas écrites.

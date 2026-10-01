@@ -283,10 +283,22 @@ describe("R06 · A12 — ce qui est DÉJÀ acquis, et qu'il ne faut pas défaire
     // 30.09 (Wortlaut 251, « oui pour tous les profils, continue ») : +
     // « dokument-senden ». Envoyer un document dans l'app, PDF joint, aux
     // concernés : un droit DONNÉ aux quatorze, retirable par la GF.
+    // 01.10.2026 (QM1, Wortlaut 286) : + « nichtkonformitaet_melden ». SIGNALER
+    // un écart est ouvert à TOUS les profils, et c'est le seul des trois
+    // domaines du registre qui le soit : l'ÉVALUER et le FERMER restent à la
+    // Geschäftsführung, au Teamleiter et au Qualitätsmanagement, et la
+    // fermeture au seul couple Geschäftsführung-Administrator. Le chiffre
+    // porté à Wilfrid monte donc d'un domaine pour la Lohnbuchhaltung, et il
+    // monte parce qu'un droit lui a été DONNÉ — celui de dire qu'elle a vu
+    // quelque chose qui ne va pas. Les deux autres sont absents de cette liste,
+    // et leur absence est la preuve que le cloisonnement tient.
     expect(schreibt).toEqual(["durchfuehrung", "zeitbefund", "abschluss", "buero", "dateien",
       "lohn", "lohn_abzuege", "lohn_export", "dokumentation",
       "antraege", "abwesenheit", "nachrichten", "koordination", "akte", "dokument-senden",
-      "meldungen", "lesequittung"]);
+      "nichtkonformitaet_melden", "meldungen", "lesequittung"]);
+    for (const eng of ["nichtkonformitaet", "nichtkonformitaet_abschluss"]) {
+      expect(schreibt, `la Lohnbuchhaltung ne doit pas pouvoir « ${eng} »`).not.toContain(eng);
+    }
   });
 
   // ------------------------------------------------------------

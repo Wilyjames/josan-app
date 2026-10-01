@@ -45,9 +45,21 @@ beforeEach(() => {
 //  ① LA GARDE : UNE FONCTION N'EST PAS UN NOM.
 // ------------------------------------------------------------
 describe("Qui confirme pour JOSAN a un nom", () => {
-  it("les QUATORZE libellés de rôle sont refusés, et ils sont lus de leur source", () => {
+  it("TOUS les libellés de rôle sont refusés (quinze depuis le Qualitätsmanagement, 01.10), et ils sont lus de leur source", () => {
     const labels = Object.values(DROLE_LABEL);
-    expect(labels).toHaveLength(14);
+    // 01.10.2026, le soir même : ce cas épinglait le chiffre QUATORZE, et une
+    // quinzième fonction est née dans la journée (« Qualitätsmanagement »). La
+    // garde, elle, n'a pas bougé d'une ligne : elle lit `DROLE_LABEL`, donc
+    // elle couvrait la nouvelle avant qu'elle existe. C'est le banc qui gardait
+    // un chiffre périmé, et un chiffre épinglé ici aurait fini par être
+    // « corrigé » en montant le nombre, c'est à dire sans rien vérifier.
+    // L'énumération a son propre banc (roles.test.js) ; celui-ci vérifie la
+    // FORME : quel que soit leur nombre, aucune fonction ne passe pour un nom.
+    // Le plancher suit donc la réalité, et la quinzième est citée par son NOM
+    // pour que la prochaine main sache CE QUI a changé.
+    expect(labels.length, "la liste vient de DROLE_LABEL, elle suit tout profil neuf")
+      .toBeGreaterThanOrEqual(15);
+    expect(labels).toContain("Qualitätsmanagement");
     for (const label of labels) {
       const p = bestaetigerPruefen(label);
       expect(p.ok, `« ${label} » est passé pour un nom`).toBe(false);

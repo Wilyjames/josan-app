@@ -86,7 +86,30 @@ import { planSignal, tankParameterMarken, TANK_PARAM_TEXT, tagesKosten } from ".
 import { verbundSignal } from "../verbund.js";
 // WORTLAUT 271 : la mémoire des bons logements, et le bilan prévu contre réel.
 import { bekannteUnterkuenfte, prognoseAusDossier, istBilanz, bilanzGesamt, NAEHE_TEXT } from "../erfahrung.js";
-import { heuteIso } from "../../../lib/dates.js";
+import { heuteIso, berlinDatum } from "../../../lib/dates.js";
+
+// ------------------------------------------------------------
+//  01.10.2026 · CLAUSE 307 — UN JOUR SE MONTRE AU FORMAT DE LA MAISON.
+//
+//  Mesuré à 375 px : la ligne de la recherche externe écrivait
+//  « BÜ Wiesloch · 2026-10-01 → 2026-10-02 ». Deux défauts dans une ligne.
+//   ① La FORME. Le même écran écrit « am 30.09.2026 » deux lignes plus haut :
+//      deux formes de date dans un panneau, et celle qui ne colle pas se lit
+//      comme une absence.
+//   ② LE DÉCOUPAGE. Le texte dépassait de 5 px, donc il se coupait — et un
+//      trait d'union EST une occasion de coupure : la ligne rendait
+//      « 2026-10- » puis « 02 » seul sur sa ligne. Dix fois sur l'écran.
+//      Les points de la forme allemande n'en sont pas une.
+//
+//  Un jour illisible n'est pas remplacé par un tiret : `berlinDatum` rend
+//  « — » dans ce cas, et un mot comme « offen » doit rester le mot.
+// ------------------------------------------------------------
+const tag = (iso) => {
+  const brut = clean(iso);
+  if (!brut) return "";
+  const de = berlinDatum(brut);
+  return de === "—" ? brut : de;
+};
 
 /** La pastille de chaque état du dossier. L'état se lit dans SA pastille,
  *  jamais dans la couleur d'un bouton (charte 4B.6). */
@@ -709,7 +732,7 @@ export default function UnterkunftEntscheidung({
                     <span className="uke-formel">{d.naechte.formel}</span>
                     <span className="hint">
                       {`${tt("Tage in Folge")}: ${d.tageInFolge.laenge}`}
-                      {d.tageInFolge.von ? ` (${d.tageInFolge.von} → ${d.tageInFolge.bis})` : ""}
+                      {d.tageInFolge.von ? ` (${tag(d.tageInFolge.von)} → ${tag(d.tageInFolge.bis)})` : ""}
                     </span>
                   </dd>
                 </div>
@@ -795,7 +818,7 @@ export default function UnterkunftEntscheidung({
                     {d.dringlichkeit.gruende.map((g) => <span className="hint" key={g}>{g}</span>)}
                     <span className="hint">
                       {d.dringlichkeit.entscheidenBis
-                        ? `${tt("Entscheiden bis")}: ${d.dringlichkeit.entscheidenBis}`
+                        ? `${tt("Entscheiden bis")}: ${tag(d.dringlichkeit.entscheidenBis)}`
                         : tt("Entscheidungsfrist unbekannt")}
                     </span>
                   </dd>
@@ -807,7 +830,7 @@ export default function UnterkunftEntscheidung({
                 <span className="uke-param-name">{tt("Externe Suche")}</span>
                 <span className="uke-wert">
                   {`${d.suche && d.suche.ziel ? d.suche.ziel : tt("unbekannt")}`}
-                  {d.suche && d.suche.von ? ` · ${d.suche.von} → ${d.suche.bis || tt("offen")}` : ""}
+                  {d.suche && d.suche.von ? ` · ${tag(d.suche.von)} → ${tag(d.suche.bis) || tt("offen")}` : ""}
                 </span>
                 {d.suche && d.suche.url
                   ? <a className="btn-ghost" href={d.suche.url} target="_blank" rel="noreferrer noopener">

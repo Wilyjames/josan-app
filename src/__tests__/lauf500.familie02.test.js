@@ -394,7 +394,7 @@ describe("S050 · modification faite depuis un profil NON AUTORISÉ", () => {
   it("la matrice des droits refuse, et elle nomme le profil ET le domaine", () => {
     expect(rechteDienst.darf("durchfuehrung", "material")).toBe(false);
     expect(rechteDienst.fehler("durchfuehrung", "material"))
-      .toBe("Materialwirtschaft darf im Bereich „durchfuehrung“ nicht schreiben");
+      .toBe("Materialwirtschaft darf im Bereich „Durchführung“ nicht schreiben"); // clause 310 ④ : le nom de l'écran
     expect(rechteDienst.darf("durchfuehrung", "einsatzleiter")).toBe(true);
     // Le nouveau droit, nommément — pour qu'un retour en arrière se voie ici.
     expect(rechteDienst.darf("durchfuehrung", "lohn"), "décision du 11.08").toBe(true);

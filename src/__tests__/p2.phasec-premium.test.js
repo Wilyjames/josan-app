@@ -869,13 +869,19 @@ describe("UNIT · ce que le bloc P2 n écrit pas, et les trois plafonds", () => 
     const gabarit = fs.readFileSync(path.join(SRC, "styles.js"), "utf8");
     const corps = gabarit.slice(gabarit.indexOf("export const css=")).replace(/\/\*[\s\S]*?\*\//g, "");
     expect((corps.match(/#[0-9a-fA-F]{3,8}\b/g) || []).length, "couleurs en dur").toBe(1765);
-    // 30.09.2026 · P5 — LE PLAFOND DES `!important` DESCEND DE 105 À 103, et
+    // 30.09.2026 · P5 — LE PLAFOND DES `!important` DESCEND DE 105 À 103 (P5), PUIS À 102 (311, 01.10), et
     // c'est la mesure qui le dit. P3 a mesuré 103 le 29.09 en écrivant la
     // loupe ; P2 écrivait encore 105, le compte d'avant. Un plafond qui
     // descend ne s'assouplit pas : il interdit deux `!important` de plus que
     // la veille. Il est remesuré ici plutôt que promis, parce qu'un plafond
     // que personne ne remesure monte tout seul.
-    expect((nu.match(/!important/g) || []).length, "!important").toBe(103);
+    // 01.10.2026 · Wortlaut 318 — LE PLAFOND DESCEND DE 102 A 100, et c est la
+    // mesure qui le dit. `.sendbtn` forcait la cascade DEUX fois, et uniquement
+    // pour defaire le width:100% que `.btn-prim` prenait d office ; le defaut
+    // corrige a la racine, les deux marques n avaient plus rien a battre. Un
+    // plafond qui descend ne s assouplit pas : il interdit deux cascades
+    // forcees de plus que la veille.
+    expect((nu.match(/!important/g) || []).length, "!important").toBe(100);
     expect((nu.match(/(linear|radial|conic)-gradient/g) || []).length, "dégradés").toBe(182);
   });
 

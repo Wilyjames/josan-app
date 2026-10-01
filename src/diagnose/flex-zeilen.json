@@ -1,20 +1,20 @@
 {
- "erzeugtAm": "2026-10-01T17:17:40.477Z",
+ "erzeugtAm": "2026-10-01T19:02:12.869Z",
  "quelle": "scripts/v10/gardes/flex-zeilen-sweep.mjs",
  "vokabular": {
-  "reihen": 344,
-  "wachsend": 166,
+  "reihen": 358,
+  "wachsend": 180,
   "festeBreiten": 11
  },
  "summe": {
-  "ohneBoden": 5,
+  "ohneBoden": 7,
   "festeBreite": 1,
-  "nichtGelesen": 375,
+  "nichtGelesen": 378,
   "dateien": 4,
-  "gelesene": 162
+  "gelesene": 166
  },
  "proDatei": {
-  "src/legacy/App.jsx": 1,
+  "src/legacy/App.jsx": 3,
   "src/modules/notifications/components/NotificationCenter.jsx": 2,
   "src/modules/unterkunft/components/UnterkunftUebersicht.jsx": 1,
   "src/modules/zeitbefund/components/Zeiterfassung.jsx": 2
@@ -23,11 +23,29 @@
   {
    "art": "ohne_boden",
    "datei": "src/legacy/App.jsx",
-   "zeile": 8381,
-   "reihe": "k2-rech",
-   "spalte": "k2-in",
+   "zeile": 5543,
+   "reihe": "wm-top",
+   "spalte": "wm-warn",
    "knoepfe": 1,
-   "text": "<GeduldigesFeld className=\"k2-in s\" value={D.pnr} placeholder={tt(\"Projekt-Nr.\")} ankerNam"
+   "text": "{c.warn&&<span className=\"wm-warn\" title={tt(\"Hinweis: Zertifikat / Arbeitszeit prüfen\")}>"
+  },
+  {
+   "art": "ohne_boden",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 8456,
+   "reihe": "k2-rech",
+   "spalte": "k2-feld",
+   "knoepfe": 1,
+   "text": "<span className=\"k2-feld\" data-l={tt(\"Projekt-Nr.\")}><GeduldigesFeld className=\"k2-in s\" v"
+  },
+  {
+   "art": "ohne_boden",
+   "datei": "src/legacy/App.jsx",
+   "zeile": 9323,
+   "reihe": "plan-toolbar",
+   "spalte": "btn-dark",
+   "knoepfe": 6,
+   "text": "{!nurLesen&&<button className=\"btn-dark\" onClick={addB}>{I.plus}<span>{tt(\"Baustelle\")}</s"
   },
   {
    "art": "ohne_boden",
@@ -50,7 +68,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
-   "zeile": 683,
+   "zeile": 684,
    "reihe": "sec-h",
    "spalte": "w150",
    "breite": "150px",
@@ -59,7 +77,7 @@
   {
    "art": "ohne_boden",
    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-   "zeile": 912,
+   "zeile": 989,
    "reihe": "ze-zeit",
    "spalte": "inp",
    "knoepfe": 1,
@@ -68,7 +86,7 @@
   {
    "art": "ohne_boden",
    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-   "zeile": 915,
+   "zeile": 992,
    "reihe": "ze-zeit",
    "spalte": "inp",
    "knoepfe": 1,

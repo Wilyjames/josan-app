@@ -210,11 +210,20 @@ describe("Les écrans passent le rôle, et le lisent à la bonne source", () => 
   });
 
   it("UnterkunftBereich lit les Fahrgemeinschaften VALIDÉES, pas l'autre magasin", () => {
-    const src = lis("../components/UnterkunftBereich.jsx");
-    expect(src).toMatch(/fahrgemeinschaftenRepository/);
-    expect(src).toMatch(/fgRolle: rolleAufTagen\(\{ fahrgemeinschaften: fgListe, vorschlaege: fgVorschlaege/);
+    // WORTLAUT 322 — la Prüfung a quitté le rendu pour `pruefung.js` (elle
+    // doit tourner SANS que personne ouvre l'écran). Le fait vérifié ici n'a
+    // pas changé ; seul le fichier qui le porte a changé.
+    // CE CAS REGARDE DEUX FICHIERS, et c'est juste : le dépôt est LU par
+    // l'écran (c'est lui qui interroge), et le rôle est CALCULÉ par la
+    // Prüfung (c'est elle qui juge). Les mettre tous les deux sur le même
+    // fichier ferait passer l'un des deux faits à la trappe.
+    const ecran = lis("../components/UnterkunftBereich.jsx");
+    const src = lis("../pruefung.js");
+    expect(ecran).toMatch(/fahrgemeinschaftenRepository/);
+    expect(src).toMatch(/fgRolle: rolleAufTagen\(\{ fahrgemeinschaften, vorschlaege: fgVorschlaege/);
     // Le magasin des Fahrten (`state:fahrgemeinschaft`) donnerait un SECOND
-    // avis sur « qui conduit » : il ne doit pas entrer ici.
+    // avis sur « qui conduit » : il ne doit entrer dans NI l'un NI l'autre.
+    expect(ecran).not.toMatch(/fahrgemeinschaftRepository[^e]/);
     expect(src).not.toMatch(/fahrgemeinschaftRepository[^e]/);
   });
 

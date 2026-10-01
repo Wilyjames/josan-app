@@ -22,9 +22,10 @@
 //
 //  1. LA COQUILLE DU MITARBEITER N EST PAS CELLE DES BUREAUX. Un compte mNN
 //     ne rend ni `nav.side-nav` ni « Profil wechseln » : il rend `.maapp` et
-//     sa `nav.tabbar` (App.jsx l.13568). Cette barre a un ordre FIXE, ecrit
-//     dans un seul tableau : Plan(0) · Stunden(1) · Chat(2) · Material(3) ·
-//     Anträge(4) · Profil(5). On vise cet INDEX, jamais un libelle.
+//     sa `nav.tabbar` (App.jsx l.17086-17091). 01.10.2026 (clause 310) : son
+//     ordre n est PAS fixe (« Heute » est entre en tete le 30.09) ; chaque
+//     bouton porte `data-anker="ma-tab-<id>"` (heute, plan, stunden, chat,
+//     material, antr, profil). On vise cette ANCRE, jamais un rang ni un libelle.
 //
 //  2. LES QUINZE HOMMES NE LISENT PAS L ALLEMAND. `datensatz.json` pose une
 //     `sprache` par homme (M01 de, M02 tr, M03 fr, M04 en, M06 ro, M07 pl…)
@@ -154,23 +155,26 @@ async function maSchale(page, o) {
   return !!(await bis(page, da, { sekunden: 30 }));
 }
 
-/** Ouvre un onglet de la barre du bas par son INDEX (ordre fixe, App.jsx
- *  l.13568) et rend true seulement si l onglet porte ensuite la classe `on` :
- *  on mesure l effet du clic, pas le clic. */
-async function tabOeffnen(page, index, { erzwingen = false } = {}) {
-  const etat = await page.evaluate((i) => {
-    const b = [...document.querySelectorAll("nav.tabbar button")];
-    if (!b[i]) return { ok: false, grund: "barre du bas absente ou trop courte", n: b.length };
-    if (!String(b[i].className || "").split(/\s+/).includes("on")) { b[i].scrollIntoView({ block: "center", behavior: "instant" }); b[i].click(); }
-    return { ok: true, n: b.length };
-  }, index);
+/** Ouvre un onglet de la barre du bas par son ANCRE `data-anker="ma-tab-<id>"`
+ *  (App.jsx l.17086-17091 ; id : heute, plan, stunden, chat, material, antr,
+ *  profil) et rend true seulement si l onglet porte ensuite la classe `on` :
+ *  on mesure l effet du clic, pas le clic. 01.10.2026 (clause 310) : l « ordre
+ *  fixe » vise par INDEX ne tenait plus, « Heute » est entre en tete le 30.09
+ *  (l index 4 ouvrait Material, le 3 le Chat, le 5 les Anträge). */
+async function tabOeffnen(page, id, { erzwingen = false } = {}) {
+  const etat = await page.evaluate((id) => {
+    const b = document.querySelector(`nav.tabbar button[data-anker="ma-tab-${id}"]`);
+    if (!b) return { ok: false, grund: `aucun onglet d ancre « ma-tab-${id} » dans la barre du bas`, n: document.querySelectorAll("nav.tabbar button").length };
+    if (!String(b.className || "").split(/\s+/).includes("on")) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); }
+    return { ok: true };
+  }, id);
   if (!etat.ok) return etat;
   await warten(erzwingen ? 300 : 900);
-  const actif = await bis(page, () => page.evaluate((i) => {
-    const b = [...document.querySelectorAll("nav.tabbar button")];
-    return !!b[i] && String(b[i].className || "").split(/\s+/).includes("on");
-  }, index), { sekunden: 10 });
-  return { ok: !!actif, grund: actif ? "" : `l onglet d index ${index} ne prend pas la classe « on » apres le clic` };
+  const actif = await bis(page, () => page.evaluate((id) => {
+    const b = document.querySelector(`nav.tabbar button[data-anker="ma-tab-${id}"]`);
+    return !!b && String(b.className || "").split(/\s+/).includes("on");
+  }, id), { sekunden: 10 });
+  return { ok: !!actif, grund: actif ? "" : `l onglet « ma-tab-${id} » ne prend pas la classe « on » apres le clic` };
 }
 
 /** L ecran « Anträge » remis a sa GRILLE. `bereich` est un etat interne de
@@ -181,13 +185,13 @@ async function tabOeffnen(page, index, { erzwingen = false } = {}) {
 async function antraegeGrid(page) {
   const grille = () => page.evaluate(() => !!document.querySelector(".antr-btns")
     && !!document.querySelector('[data-testid="antrag-sonstige"]'));
-  const t = await tabOeffnen(page, 4);
+  const t = await tabOeffnen(page, "antr");
   if (!t.ok) return { ok: false, grund: t.grund };
   if (await grille()) return { ok: true };
   // Un bereich est ouvert : on sort de l onglet et on y revient.
-  const p = await tabOeffnen(page, 0);
+  const p = await tabOeffnen(page, "plan");
   if (!p.ok) return { ok: false, grund: p.grund };
-  const r = await tabOeffnen(page, 4);
+  const r = await tabOeffnen(page, "antr");
   if (!r.ok) return { ok: false, grund: r.grund };
   const la = await bis(page, grille, { sekunden: 12 });
   return la ? { ok: true } : { ok: false, grund: "la grille des huit entrees (.antr-btns) ne se rend pas sur l onglet Anträge" };
@@ -1511,8 +1515,8 @@ export const GESTE = {
   // ============================================================
   "mitarbeiter-material-qr": async (page, o, g) => {
     if (!(await maSchale(page, o))) return { statut: "BLOCKED", lu: null, grund: "coquille du Mitarbeiter (nav.tabbar / .maapp) introuvable" };
-    const t = await tabOeffnen(page, 3);
-    if (!t.ok) return { statut: "BLOCKED", lu: null, grund: `onglet « Material » (index 3 de nav.tabbar) : ${t.grund}` };
+    const t = await tabOeffnen(page, "material");
+    if (!t.ok) return { statut: "BLOCKED", lu: null, grund: `onglet « Material » (ancre ma-tab-material) : ${t.grund}` };
 
     const scanPorte = await bis(page, () => page.evaluate(() => {
       const b = document.querySelector("button.ma-mat-scan");
@@ -1624,8 +1628,8 @@ export const GESTE = {
   // ============================================================
   "mitarbeiter-material-zurueck": async (page, o, g) => {
     if (!(await maSchale(page, o))) return { statut: "BLOCKED", lu: null, grund: "coquille du Mitarbeiter (nav.tabbar / .maapp) introuvable" };
-    const t = await tabOeffnen(page, 3);
-    if (!t.ok) return { statut: "BLOCKED", lu: null, grund: `onglet « Material » (index 3 de nav.tabbar) : ${t.grund}` };
+    const t = await tabOeffnen(page, "material");
+    if (!t.ok) return { statut: "BLOCKED", lu: null, grund: `onglet « Material » (ancre ma-tab-material) : ${t.grund}` };
 
     const cartes = await bis(page, async () => {
       const k = await meineKarten(page);
@@ -1827,8 +1831,8 @@ export const GESTE = {
   // ============================================================
   "mitarbeiter-material-uebergabe": async (page, o, g) => {
     if (!(await maSchale(page, o))) return { statut: "BLOCKED", lu: null, grund: "coquille du Mitarbeiter (nav.tabbar / .maapp) introuvable" };
-    const t = await tabOeffnen(page, 3);
-    if (!t.ok) return { statut: "BLOCKED", lu: null, grund: `onglet « Material » (index 3 de nav.tabbar) : ${t.grund}` };
+    const t = await tabOeffnen(page, "material");
+    if (!t.ok) return { statut: "BLOCKED", lu: null, grund: `onglet « Material » (ancre ma-tab-material) : ${t.grund}` };
 
     /** Les cartes de remise : celles qui portent `.ma-mat-handover-info`
      *  (une classe, jamais un libelle traduit).
@@ -1985,7 +1989,7 @@ export const GESTE = {
     if (!w.ok) return { statut: "BLOCKED", lu: { carte, boite: boite.boite, partie, schreibungen: w }, grund: `la remise marquee a quitte la section, mais ${w.inFlight} ecriture(s) sont encore en vol apres ${ANTWORT_S} s : on ne recharge pas par-dessus` };
     try { await page.reload({ waitUntil: "networkidle2" }); } catch { /* la relecture tranche */ }
     if (!(await maSchale(page, o))) return { statut: "BLOCKED", lu: { carte, partie }, grund: "apres le rechargement, la coquille du Mitarbeiter ne revient pas" };
-    const t2 = await tabOeffnen(page, 3);
+    const t2 = await tabOeffnen(page, "material");
     if (!t2.ok) return { statut: "BLOCKED", lu: { carte, partie }, grund: `apres le rechargement, onglet « Material » : ${t2.grund}` };
     const beiMir = await bis(page, async () => {
       const k = (await meineKarten(page)) || [];
@@ -2039,8 +2043,8 @@ export const GESTE = {
   // ============================================================
   "mitarbeiter-foto": async (page, o, g) => {
     if (!(await maSchale(page, o))) return { statut: "BLOCKED", lu: null, grund: "coquille du Mitarbeiter (nav.tabbar / .maapp) introuvable" };
-    const t = await tabOeffnen(page, 5);
-    if (!t.ok) return { statut: "BLOCKED", lu: null, grund: `onglet « Profil » (index 5 de nav.tabbar) : ${t.grund}` };
+    const t = await tabOeffnen(page, "profil");
+    if (!t.ok) return { statut: "BLOCKED", lu: null, grund: `onglet « Profil » (ancre ma-tab-profil) : ${t.grund}` };
 
     const lire = () => page.evaluate(() => {
       const s = document.querySelector(".prof-photo");
@@ -2144,8 +2148,8 @@ export const GESTE = {
   // ============================================================
   "mitarbeiter-lohnabrechnung": async (page, o, g) => {
     if (!(await maSchale(page, o))) return { statut: "BLOCKED", lu: null, grund: "coquille du Mitarbeiter (nav.tabbar / .maapp) introuvable" };
-    const t = await tabOeffnen(page, 5);
-    if (!t.ok) return { statut: "BLOCKED", lu: null, grund: `onglet « Profil » (index 5 de nav.tabbar) : ${t.grund}` };
+    const t = await tabOeffnen(page, "profil");
+    if (!t.ok) return { statut: "BLOCKED", lu: null, grund: `onglet « Profil » (ancre ma-tab-profil) : ${t.grund}` };
 
     /** La section se reconnait a son SIGNE de section (« ≡ »), qui n est pas
      *  un mot et n est donc jamais traduit ; il est unique sur cet ecran. */

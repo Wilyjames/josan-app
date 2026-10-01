@@ -39,4 +39,14 @@ export {
   kostenProNacht, aufteilungJeBaustelle, zahlungStatus, zahlungDifferenz,
   kuendigungsDeadline, zuordnungFehler, vertragFehler, zahlungFehler,
 } from "./logic.js";
+// CLAUSE 305 — la source `unterkunftFehlt` de la file des décisions, que
+// personne ne produisait : l'entrée Unterkunft du menu portait un tiret.
+export { unterkunftFehltListe, UNTERKUNFT_FALL_STUFEN, UNTERKUNFT_UNKLAR_STUFEN } from "./menue.js";
 export { default as UnterkunftBereich } from "./components/UnterkunftBereich.jsx";
+// WORTLAUT 322 — le veilleur qui fait tourner la Prufung sans ecran. Il se
+// monte dans la coque comme ses quatre aines (Material, Fuhrpark, Kraftstoff,
+// Abwesenheit) et il ne rend rien.
+export { default as UnterkunftWaechter, UK_PRUEFUNG_PRAEFIX } from "./components/UnterkunftWaechter.jsx";
+export { pruefungLauf, faelleAusPlan, praemissenLesen, kandidatenAuswahl, kandidatSchluessel,
+  signalFuerFall, motivText, uebergangenGrund, UEBERGANGEN_TEXT, PRUEFUNG_AKTEUR,
+  KANDIDAT_QUELLEN } from "./pruefung.js";

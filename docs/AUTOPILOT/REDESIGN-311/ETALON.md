@@ -48,16 +48,152 @@ Chacune a été mesurée sur un écran réel le 01.10. Elles ne sont pas des avi
 9. **Le seuil absolu dans une mesure.** Chercher « une boîte de moins de 110 px » cache le défaut dès que la boîte en fait 137. Le critère juste est un **rapport** : moins de 60 % de sa rangée et plus de six lignes.
 10. **Le libellé de menu raccourci par la machine.** Un nom de vue ne se coupe pas et ne reçoit pas d'ellipse (clause 270 ③). Quand la place manque, c'est le **nombre d'entrées** qui cède, jamais le mot : mesuré, la barre est passée de cinq à trois cases, et aucun cran de la charte n'aurait suffi (il aurait fallu 9,4 px pour un plus petit cran à 11).
 
+### La onzième, et c'est la plus facile à commettre
+
+**Mesurer à l'œil sur une capture mise à l'échelle.** Une capture d'un téléphone de 375 px revient souvent en 469 px de large : tout y paraît 25 % plus grand, et un rembourrage serré ressemble à un mot tronqué.
+
+Deux fenêtres l'ont payé le 01.10, dans les deux sens :
+
+1. Un « libellé comprimé à 83 px pour 110 demandés », vu sur une capture. Mesuré ensuite par deux méthodes indépendantes (copie hors flux en `width:max-content`, puis somme des boîtes internes), le bouton rendait **83,5 px pour 83,5 px naturels** : aucune compression, la règle le protégeait déjà par un `white-space:nowrap`. La correction a été retirée avant d'être écrite. **Pas de défaut mesuré, pas de règle** : une correction sans cause est la faute n° 8 à l'envers.
+2. L'inverse le même jour : une capture donnait l'impression d'un texte coupé à droite sur l'Audit-Probe. Mesuré, `scrollWidth` égalait `clientWidth` et rien ne débordait. L'impression venait de l'échelle de l'image.
+
+**La règle :** une capture sert à MONTRER, jamais à mesurer. Tout chiffre vient du DOM, et de préférence par deux chemins indépendants qui doivent tomber d'accord.
+
+Et le corollaire, vérifié lui aussi : une sonde qui groupe des éléments par **ordonnée exacte** déclare « seul sur sa ligne » un élément qui ne l'est pas. Grouper par **chevauchement vertical**.
+
+### La douzième : mesurer ce qui est replié
+
+**Un `<details>` fermé rend quand même des `getClientRects()`**, et leur largeur est celle d'une mise en page jamais faite. Mesuré par la fenêtre 2 le 01.10 : un `<pre>` à **76 px de large et 29 lignes** dans un écran de 355, c'est-à-dire l'image exacte des « mots écrits à la verticale ». Elle a écrit une règle CSS contre ce chiffre, puis son A/B l'a démentie : une fois le dépliant OUVERT, **306 px et 6 lignes**, et la règle ne changeait rien.
+
+Ce piège est **pire que l'`innerText` vide** sous un parent replié : un vide se voit, un nombre plausible se croit.
+
+Deux gestes, dans cet ordre :
+
+1. **Ouvrir tout ce qui se replie avant de mesurer** (`details[open]`, panneaux, accordéons).
+2. **Faire l'A/B dans la feuille avant de poser une règle** : retirer la règle et remesurer. Si rien ne bouge, la règle ne corrige rien, et elle serait une correction sans cause.
+
+### La treizième : prendre un saut de ligne dur pour une colonne étroite
+
+Une boîte de ligne étroite n'est pas forcément un texte comprimé : **ce peut être la boîte d'un saut de ligne dur**. La fenêtre 2 a eu **dix faux suspects** avant de corriger sa méthode, et deux vrais défauts derrière eux (une date coupée après son trait d'union, une unité orpheline).
+
+Le critère juste : n'accuser une lettre seule sur sa ligne qu'en **attribuant chaque CARACTÈRE à sa boîte**, par un `Range` posé caractère par caractère, et non en lisant la largeur des rectangles.
+
+C'est la même famille que les fautes n° 9 et n° 11 : la mesure est juste, le **critère** est faux, et c'est pire qu'une mesure absente parce qu'il a l'air de travailler.
+
+### La quatorzième : un bouton dessiné pour être seul, employé à plusieurs
+
+`.btn-prim` porte **`width:100%`** à la racine de la feuille. Elle a été dessinée pour le bouton **unique** d'un formulaire, où c'est juste. **Soixante et un fichiers** l'emploient, et partout où elle sert de bouton **parmi d'autres**, elle écrase ses voisins.
+
+Mesuré quatre fois le 01.10, par deux fenêtres :
+
+| écran | rendu | libellé |
+|---|---|---|
+| Kompass | 1 090 px | 81 px |
+| Bericht-Leser | 648 px | 48 px |
+| DokumentAnsicht | 926 px × 2 | ~200 px |
+
+Sur le dernier, **deux** boutons pleine largeur coupaient en trois une rangée de onze, et la bornée a rendu **104 px de hauteur** à l'écran (269 → 165).
+
+**La décision (01.10) : on ne touche PAS la racine, on borne écran par écran.** Le prix d'un changement de racine, pour que Wilfrid puisse le peser : quinze écrans s'en servent à bon droit, et il faudrait les relire un par un. Le geste local tient en une ligne :
+
+```css
+.ma-rangee > .btn-prim { width: auto; padding-left: var(--sp-4); padding-right: var(--sp-4); }
+```
+
+**Et deux défauts se découvrent quand on rend sa largeur au bouton**, invisibles tant que `width:100%` les écrasait : il se retrouve **centré** et **sans rembourrage horizontal**. Les reprendre dans le même geste. L'idiome de la maison existe déjà : `kfs-weiter`, `kf-beleg-send`.
+
+### La quinzième : un cliché vert qui ne montre rien
+
+La douzième faute dit qu'un `<details>` replié **se mesure** faux. Celle-ci est son jumeau du côté de l'**image** : viser l'ancre d'une section repliée **photographie son titre**, et le registre inscrit un ✓. La fenêtre 6 l'a fait à sa première passe sur les sections du Nachweis.
+
+C'est un faux vert d'un genre particulier : il ne ment pas sur un nombre, il ment sur ce qu'on **croit avoir regardé**. Et comme la preuve d'un redessin est une image, il vide la preuve elle-même.
+
+**Le geste**, avant tout cliché qui vise une section :
+
+```js
+await p.evaluate((a) => {
+  const d = document.querySelector('details[data-anker="' + a + '"]');
+  if (d) d.open = true;
+}, anker);
+await sleep(400);
+```
+
+Les trois vues du Nachweis du script le font désormais. **Et la règle vaut pour les deux faces** : on ouvre ce qui se replie avant de MESURER (faute 12) **et** avant de PHOTOGRAPHIER (celle-ci).
+
+### La seizième : lire une tranche de fichier sans savoir où elle commence
+
+Mesurée par la fenêtre 2 sur `styles.js`. Une tranche de fichier qui **commence au milieu d'un commentaire d'en-tête** fait passer tout le corps de ce commentaire pour du code : les mots y deviennent des sélecteurs, les deux-points des déclarations, et l'outil compte des règles qui n'existent pas.
+
+La feuille de cette maison porte des commentaires de trente lignes au-dessus de chaque bloc : le cas n'est pas rare, il est la norme.
+
+**Le critère juste :** l'état « dans un commentaire » ne se devine pas au début de la tranche, il **se calcule depuis le début du fichier**. Script versionné : `scripts/handbuch/inventaire-311-fenetre2.mjs`.
+
+C'est la quatrième de la même famille, avec les n° 9, 11 et 13 : **la lecture est juste, le critère est faux**. Elles se reconnaissent à ceci qu'elles rendent un résultat plausible, jamais un vide, et qu'elles ont donc l'air de travailler.
+
+### La dix-septième : recharger quand il ne fallait pas
+
+La troisième preuve demande la page **rechargée à la largeur**. Elle ne le demande pas toujours, et recharger au mauvais moment coûte la navigation.
+
+**La distinction :**
+
+1. Un état porté par le **JavaScript** (un `matchMedia` lu au montage, par exemple le nombre d'entrées de la barre du bas) ne suit **pas** un redimensionnement : il faut recharger à la largeur cible.
+2. Une **mise en page CSS** suit le redimensionnement toute seule : recharger est inutile, et **le rechargement perd la navigation**.
+
+Mesuré le 01.10 : une sonde qui naviguait vers le Baustellen-Postfach **puis** rechargeait à 375 px mesurait l'écran d'accueil en croyant mesurer le Postfach, et rendait « zéro colonne ». Elle a rougi, ce qui est juste — une sonde qui n'a rien vu ne dit pas « pas de défaut » — mais la faute était dans la méthode, pas dans l'écran.
+
+### La dix-huitième : mesurer dans les quatre minutes d'une bascule
+
+Après une mise en ligne, **le service worker du build précédent renavigue toutes les fenêtres à son activation**. Une sonde lancée dans cette fenêtre de temps rend « écran INDÉCIS » et `Execution context was destroyed, most likely because of a navigation`.
+
+Mesuré le 01.10 : un tour lancé quinze minutes après la bascule est resté indécis **315 secondes** ; quatre minutes d'attente, et le tour suivant passait en **1,1 seconde**. Ce n'était ni la machine, ni le profil, ni le réseau.
+
+**La règle :** après une bascule, on attend, et on ne conclut rien d'un tour indécis. Le cadre le dit lui-même (« ce lauf ne prouve RIEN de la production, ni en bien ni en mal ») : c'est un refus de répondre, pas un verdict.
+
 ## 5. Les interdits, rappelés parce qu'ils sont enfreints
 
 1. Aucune couleur en dur hors d'un jeton. Le plafond est à **1 765** et il est déjà dépassé d'un : rien de neuf n'entre.
-2. Aucun `!important` neuf (plafond 103), aucun dégradé décoratif neuf (plafond 182), aucune ombre au-delà de `--sh-3`.
+2. Aucun `!important` neuf (**plafond 102** depuis le 01.10 ; un plafond ne remonte jamais derrière celui qui l'a fait descendre), aucun dégradé décoratif neuf (plafond 182), aucune ombre au-delà de `--sh-3`.
 3. Aucun `outline:none` sans anneau de remplacement.
 4. **Aucun `data-anker` déplacé ni renommé.** Ils portent les recettes de la clause 310, et quatre fenêtres écrivent des sondes dessus en ce moment. Redessiner, c'est changer la mise en page, pas les prises.
 
+## 5 bis. Les classes sont des prises, elles aussi
+
+L'interdit sur les `data-anker` ne suffit pas : **les recettes de la campagne visent encore des CLASSES**. Le tour en cours vient d'échouer sur `.uk-karte` et `.uk-empty` de l'écran Unterkünfte, pour cette seule raison.
+
+Mesuré le 01.10 sur `scripts/v10/schirm/proben/` : **948 classes** sont visées par au moins une sonde, et les plus visées sont exactement celles qu'un redessin touche en premier.
+
+| classe | sondes qui la visent |
+|---|---|
+| `.sec` | 147 |
+| `.sec-t` | 143 |
+| `.modal-bg` | 141 |
+| `.kf-item` | 137 |
+| `.inp` | 136 |
+| `.btn-prim` | 128 |
+| `.tbl` | 114 |
+| `.wchip` | 82 |
+
+**La règle**, avant de renommer ou de retirer une classe :
+
+```bash
+grep -rl "\.ma-classe" scripts/v10/schirm/proben/
+```
+
+Si une sonde la vise, **la classe reste**, ou la sonde est corrigée dans le MÊME commit. Jamais dans un commit suivant : entre les deux, la campagne est rouge pour une raison qui n'est pas un défaut de l'app.
+
+Et la nuance qui évite une peur inutile : **changer ce qu'une classe FAIT ne casse rien**. Poser un plancher sur `.fakt .sec-t` laisse les 143 sondes la trouver. C'est le NOM qui est une prise, pas la règle.
+
 ## 6. La preuve qu'un écran est fini
 
-Un écran n'est pas redessiné tant que les six points suivants ne sont pas rendus, dans `docs/AUTOPILOT/REDESIGN-311/<écran>/`.
+Un écran n'est pas redessiné tant que les points suivants ne sont pas rendus, dans **`docs/AUTOPILOT/REDESIGN-311/<écran>/avant/`** et **`…/apres/`** (tranché le 01.10 avec les fenêtres 1 et 2 ; les cinq écrans déjà rangés à plat restent tels quels).
+
+Les fichiers gardent le nom que le script leur donne, `<écran>_<largeur>_<thème>.png` : il photographie en clair ET en sombre, donc **huit images par écran** et non quatre. Le script est `scripts/handbuch/revue-premium-30-09.mjs`, et sa commande :
+
+```bash
+JOSAN_URL=http://localhost:5173 JOSAN_BREITEN="1440x900,375x812" node scripts/handbuch/revue-premium-30-09.mjs docs/AUTOPILOT/REDESIGN-311/<ecran>/avant <ecran>
+```
+
+Il pose le masque des noms lui-même et refuse un cliché où un motif interdit reste visible : une image manquante se lit dans le registre avant d'être prise pour une panne.
 
 1. Deux captures **avant**, à 1440 px et à 375 px.
 2. Deux captures **après**, aux mêmes largeurs.
@@ -65,5 +201,36 @@ Un écran n'est pas redessiné tant que les six points suivants ne sont pas rend
 4. **Deux mesures concordantes** par largeur. Une mesure seule attrape un à-coup de la machine.
 5. Le balayage du conteneur **au pixel** quand le défaut peut vivre dans un intervalle : trois largeurs passent entre deux plages et ne voient rien. Cinq cents itérations coûtent moins qu'un redimensionnement.
 6. Le compte des ancres **inchangé** avant et après.
+7. **Aucun nom de personne réelle sur le cliché.** Voir ci-dessous : c'est une condition, pas une politesse.
 
 Rien ne se dit beau sans avoir été regardé.
+
+---
+
+## 7. Le masque, avant chaque cliché
+
+**Les données de démonstration portent des noms de personnes RÉELLES.** `src/lib/demoData.js` en contient cinq, et le 01.10.2026 une capture de la campagne les a montrés dans le tableau « Team des Tages ». La capture a été remplacée, mais **l'ancienne reste dans l'histoire du dépôt** : c'est précisément pour cela que la règle se pose avant le cliché et non après.
+
+La règle des captures du 10.09 vaut donc **aussi en démonstration** : aucun nom ni téléphone de personne réelle, et les colonnes « Gemeldet als », « Abgerechnet als », « Aufenthalt » masquées.
+
+**Le geste**, à poser dans la page par `javascript_tool`, **après chaque navigation et avant chaque cliché** (l'app re-rend ses nœuds, un masque posé une fois ne tient pas) : le contenu de `scripts/handbuch/maskieren-im-fenster.js`. Il rend le nombre de remplacements faits ; **zéro sur un écran qui montre des personnes est un signal**, pas un succès.
+
+Trois limites écrites dans le fichier, et qu'il faut connaître avant de s'y fier :
+
+1. Il vaut pour la **démonstration** (`?dev=dispo`) seulement. Sur des données de production la liste est fausse : il faut une autre source, ou **ne pas capturer**.
+2. Il vide les colonnes par `visibility:hidden` et non `display:none`, pour que **la mise en page ne bouge pas** entre l'avant et l'après. Une colonne retirée décalerait tout et la comparaison ne vaudrait plus rien.
+3. Il ne touche pas les **initiales des pastilles d'avatar** (« FN », « DH »). À juger écran par écran.
+
+Et la liste des noms vient de `src/lib/demoData.js` : elle se relit quand ce fichier change.
+
+### Les trois sols, et ce que chacun exige
+
+Le masque ne vaut pas partout, et savoir **sur quel sol on photographie** est la première question à se poser. Tranché le 01.10 :
+
+| sol | ce qu'il porte | la règle |
+|---|---|---|
+| **Production** | des personnes réelles | **on ne capture JAMAIS** |
+| **Démonstration** (`?dev=dispo`) | les cinq noms de `demoData.js`, **réels** | on masque, et le compteur doit être > 0 |
+| **Staging de campagne** (VT2609) | M01 à M15, les chantiers B01 à B07, les clients : **tous fabriqués**, aucune personne n'existe | on capture **sans masque** |
+
+Ce tableau a été écrit parce que le cas s'est présenté : sur le staging, le masque a rendu **zéro remplacement** devant une capture qui montrait deux noms. La septième preuve dit qu'un zéro est un signal, l'image a été écartée, et la question posée avant de ranger quoi que ce soit. **Un zéro reste un signal** : il veut dire « ou bien ce sol n'a pas de noms, ou bien le masque ne les connaît pas », et seule la réponse permet de ranger l'image.

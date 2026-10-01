@@ -233,15 +233,17 @@ describe("④ la remarque, telle que les manuels l'écrivent", () => {
     expect(bemerkungLnw({ vorlage: VORLAGE.FWD, material: null, tag: "2026-06-17" })).toBe("");
   });
 
-  it("deux statuts le même jour s'écrivent TOUS LES DEUX", () => {
+  it("deux statuts le même jour : chacun suit SON matériel, jamais deux à la suite (clause 314)", () => {
     // Une commande en séjour et une autre en quotidien : en taire un
-    // mentirait sur l'un des deux matériels.
+    // mentirait sur l'un des deux matériels ; les poser à la suite (« …,
+    // Vorhaltung, Aufbau und Abbau ») ne disait plus lequel allait à quoi.
+    // Tranché le 01.10.2026 sur les trois Vorlagen.
     const mix = [
       b({ artikel: "sh2", menge: 2 }),
       b({ artikel: "eg", menge: 2, modus: MATERIAL_MODUS.TAEGLICH }),
     ];
     expect(bemerkungLnw({ vorlage: VORLAGE.INFRAGO, material: mix, tag: "2026-06-17" }))
-      .toBe("2 x Sh2, 2 x EG, Vorhaltung, Aufbau und Abbau");
+      .toBe("2 x Sh2 Vorhaltung, 2 x EG Aufbau und Abbau");
   });
 
   it("une commande sans période ou sans mode ne se glisse pas « au cas où » — elle se RÉCLAME", () => {

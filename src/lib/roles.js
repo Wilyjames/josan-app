@@ -173,7 +173,21 @@ export function dispoEintragFaellig({email,drole,dispoProfiles,zuletzt}={}){
 // le catalogue (`modules/dokumentation/logic.js#abteilungenFuer`) — un profil
 // ne documente jamais une autre Abteilung, et l'écran le dit en toutes lettres
 // à qui n'a rien à documenter.
-export const STATS_BASE=["plan","quartal","bilanz","monat","postfach","datencenter","dokumentation"];
+// 01.10.2026 · QM2 — « abweichungen » ENTRE AU SOCLE COMMUN, et c est une
+// decision, pas une commodite. SIGNALER un ecart est ouvert aux quinze profils
+// depuis QM1 (`nichtkonformitaet_melden`), et un droit qui n a pas de porte
+// n est pas un droit : la lettre de la Deutsche Bahn nomme le signalement d un
+// collaborateur et la reclamation d un client parmi les sept origines d une
+// non-conformite. L ecran s ouvre donc a tous, comme le Baustellen-Postfach.
+// CE QUE CHACUN Y VOIT RESTE BORNE, et par le module, pas par l ecran :
+// `nkSichtbarFuer` ne montre le registre entier qu a ceux qui tiennent
+// `nichtkonformitaet` ; les onze autres n y voient que ce qu ils ont
+// eux-memes signale. Et les gestes, eux, restent fermes par `torWache`.
+// 01.10.2026 · Wortlaut 325 : « assistent » — le Josan-Assistent, le collegue
+// virtuel de CHAQUE profil (concept version 4). L ecran est au socle commun ;
+// ce que l assistant repond se juge question par question, par le droit du
+// profil (lib/assistent/faktenraum.js), jamais par l entree du menu.
+export const STATS_BASE=["plan","quartal","bilanz","monat","postfach","datencenter","dokumentation","abweichungen","assistent"];
 export const DISPO_ALLOW={
  // P5 : GF (chefin) refondue → atterrit sur le Zahlen-Cockpit (gfcockpit) ;
  // Berichte = rapports remontés par toutes les Abteilungen. La GF peut aussi
@@ -198,8 +212,8 @@ export const DISPO_ALLOW={
  //  d'atterrissage (`startAnsicht`, n°156), et personne ne doit se retrouver
  //  devant un autre écran que celui qu'il ouvrait hier.
  // ------------------------------------------------------------
- master:["datencenter","dokumentation","unterkunft","fahrgemeinschaft","cockpit","gfcockpit","berichte","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","lohn","lohnmonat","loehne","speicher","verlauf","projekte","diagnose","stamm","dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch","notation","todos","konto","showroom","entscheidungen"],
- chefin:["datencenter","dokumentation","unterkunft","fahrgemeinschaft","gfcockpit","berichte","cockpit","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","lohn","lohnmonat","loehne","speicher","verlauf","projekte","stamm","dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch","notation","todos","konto","showroom","entscheidungen"],
+ master:["datencenter","dokumentation","abweichungen","unterkunft","fahrgemeinschaft","cockpit","gfcockpit","berichte","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","lohn","lohnmonat","loehne","speicher","verlauf","projekte","diagnose","stamm","dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch","notation","todos","konto","showroom","entscheidungen","assistent"],
+ chefin:["datencenter","dokumentation","abweichungen","unterkunft","fahrgemeinschaft","gfcockpit","berichte","cockpit","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","lohn","lohnmonat","loehne","speicher","verlauf","projekte","stamm","dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch","notation","todos","konto","showroom","entscheidungen","assistent"],
  // Décision 18.07 : le Teamleiter coordonne et überwacht TOUT (objectifs
  // jour/semaine, s'assure que tous les Anfragen sont répondus, tâches
  // bidirectionnelles avec la GF, escalades LN/Bestätigungen, canal Sakras,

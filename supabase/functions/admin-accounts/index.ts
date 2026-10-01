@@ -69,6 +69,12 @@ Deno.serve(async (req) => {
       "master", "chefin", "teamleiter", "einsatzleiter", "statistiker",
       "lohn", "kraftstoff", "fuhrpark", "verwaltung", "material", "lnb",
       "projektmanager", "unterkunft", "fahrgemeinschaft",
+      // 01.10.2026 (Wortlaut 328, capture de Wilfrid 19h13 : « Unbekannte
+      // Rolle: qm ») : + "qm". TROISIÈME fois que cette liste manque un profil.
+      // QM1 avait posé l'enum, `rolle_aus_drole` et roles.js, pas cette liste.
+      // Le banc `admin-accounts-rollen-liste` la compare désormais à
+      // DROLE_ORDER : un profil ajouté à roles.js sans elle rougit.
+      "qm",
     ];
 
     // --- LISTE ---

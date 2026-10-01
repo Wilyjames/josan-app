@@ -422,7 +422,11 @@ export const kastenLesen = (page, abschnitt = null) => page.evaluate((abschnitt)
   const tageAn = [...k.querySelectorAll(".k2-days .daychip.on")].map((b) => t(b));
   if (!w) return { offen: true, id: k.id || "", titel, tageAn, zeilen: [], fehlt: `la section de jour n° ${abschnitt} manque (le Kasten en rend ${tage.length})` };
   const v = (sel) => { const e = w.querySelector(sel); return e ? e.value : null; };
-  const kunde = [...w.querySelectorAll("input.k2-in")].find((e) => e.getAttribute("list") === "k2-kunden");
+  // 01.10.2026 (clause 310) : le Kunde est une NamensWahl depuis le 30.09
+  // (App.jsx l.8341, `data-anker="k2-kunde-feld"`) ; la datalist k2-kunden
+  // n existe plus, et cette lecture rendait `null` sur un jour qui en porte un.
+  const kunde = w.querySelector('input[data-anker="k2-kunde-feld"]')
+    || [...w.querySelectorAll("input.k2-in")].find((e) => e.getAttribute("list") === "k2-kunden");
   const anr = [...w.querySelectorAll("input.k2-in.s")].filter((e) => !e.closest(".k2-rech"))[0];
   return {
     offen: true,

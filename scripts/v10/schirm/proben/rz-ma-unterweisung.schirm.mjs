@@ -82,7 +82,9 @@ import { sessionMitarbeiter, maTabZu, datumIso } from "./_vt2609-antraege-gemein
 
 // App.jsx l.13449 : ["plan","stunden","chat","material","antr","profil"] — le tabbar
 // est indexé par POSITION (jamais par libellé traduit), Profil est le SIXIÈME onglet.
-const MA_TAB_PROFIL = 5;
+// 01.10.2026 (clause 310) : « Heute » est entre en tete le 30.09 ; l onglet se
+// vise par son ID, que `maTabZu` resout par l ancre `ma-tab-profil`.
+const MA_TAB_PROFIL = "profil";
 
 /** Les boutons réels de l'écran Anträge (App.jsx l.14704-14718, `.antr-btns`) —
  *  aucun ne doit nommer une Unterweisung/UP (ANTRAG_META, App.jsx l.8028-8042,

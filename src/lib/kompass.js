@@ -73,7 +73,12 @@ export { NICHT_GEMESSEN };
 export const ABSCHLUSS_BEDINGUNG = Object.freeze({
   schicht_problem: "Die Schicht trägt den Problem-Status nicht mehr, und die Quelle hat in diesem Durchlauf geantwortet.",
   ln_fehlt: "Für den geschuldeten Tag liegt ein Leistungsnachweis vor.",
-  ln_abgelehnt: "Die Ablehnung ist ausgeräumt: eine Fassung ist angenommen.",
+  // 01.10.2026 · clause 305 (MENU-305) : la phrase dit ce que la source lit.
+  // `eskalierteLn` ne garde que `st === "abgelehnt"` ; le redépôt du Sakra
+  // remet `st` à « hochgeladen » et le fait sort de la file, AVANT toute
+  // acceptation. « eine Fassung ist angenommen » annonçait une porte que la
+  // source ne regarde pas.
+  ln_abgelehnt: "Die Ablehnung ist ausgeräumt: eine neue Fassung ist eingegangen oder angenommen.",
   schicht_unbestaetigt: "Der Mitarbeiter hat die Schicht bestätigt oder abgelehnt — die Antwort steht im Speicher.",
   kraftstoff_offen: "Die Kraftstoff-Anfrage ist entschieden.",
   beleg_fehlt: "Der Tankbeleg ist nachgereicht und am Vorgang abgelegt.",
@@ -82,7 +87,10 @@ export const ABSCHLUSS_BEDINGUNG = Object.freeze({
   einweisung_fehlt: "Die Einweisung liegt unterschrieben vor der Schicht vor.",
   kontrolle_offen: "Die begonnene Kontrolle ist abgeschlossen.",
   abwesenheit_offen: "Die Abwesenheit ist geklärt: sie ist entschieden oder zurückgezogen.",
-  material_nicht_bereit: "Die Übergabe ist gebucht: eine Ausgabe an diese Person, für diese Ausrüstung, nach der Meldung.",
+  // 01.10.2026 · clause 305 (MENU-305) : la source du menu porte aussi la
+  // pénurie du PLAN (`materialEngpass`). Elle ne se ferme pas par une remise à
+  // une personne, mais quand le Lager ou le chantier couvre la quantité.
+  material_nicht_bereit: "Die Übergabe ist gebucht: eine Ausgabe an diese Person, für diese Ausrüstung, nach der Meldung. Bei einem Engpass aus dem Plan: Lager oder Baustelle decken die geplante Menge.",
   unterkunft_fehlt: "Für die geplante Schicht ist eine Unterkunft reserviert.",
   bericht_kritisch: "Der kritische Bericht ist bearbeitet.",
   aufgabe_blockiert: "Die Blockade ist entschieden: die Aufgabe läuft wieder oder sie ist beendet.",
@@ -97,6 +105,9 @@ export const ABSCHLUSS_BEDINGUNG = Object.freeze({
   nachweis_laeuft_ab: "Die Erneuerung ist dokumentiert und deckt die geplanten Schichten.",
   nk_wirksamkeit_offen: "Die Wirksamkeit der gemeldeten Korrektur ist geprüft und festgehalten.",
   nk_frist_ueberschritten: "Die Durchführung der Maßnahme ist gemeldet, oder eine neue Frist ist mit Grund vereinbart.",
+  // 01.10.2026 · K3 : une tâche acceptée ne vaut pas résolution ; la veille
+  // RECALCULÉE en est seule juge (concept Datencenter v3 §10).
+  dokument_auffaelligkeit: "Geschlossen, wenn die Neuberechnung die Auffälligkeit nicht mehr findet und die Quelle geantwortet hat.",
 });
 
 /** Le mot que le Kompass écrit quand une règle n'a pas déclaré sa condition
@@ -300,7 +311,10 @@ function aufgabeVon(e, profil, aufschub) {
     abschluss: bedingung,
     abschlussFehlt: !bedingung,
     // Le contexte du fait, tel que la file le porte. Rien n'est recalculé.
-    baustelle: e.baustelle, sid: e.sid, tag: e.tag, beginn: e.beginn,
+    // 01.10.2026 · clause 311 — `wochentag` voyage à côté de `tag`, et non
+    // dedans : une date est une date, un jour de semaine est un mot.
+    baustelle: e.baustelle, sid: e.sid, tag: e.tag, wochentag: e.wochentag,
+    beginn: e.beginn,
     person: e.person, grund: e.grund, stand: e.stand,
     anzahl: e.anzahl, objekte: e.objekte, betroffen: e.betroffen,
     nichtGemessen: e.nichtGemessen === true,

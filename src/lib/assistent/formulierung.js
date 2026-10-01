@@ -23,7 +23,7 @@
 // ============================================================
 import { ttFor } from "../../i18n.js";
 import { sperrText } from "../../modules/einsatzsteuerung/logic.js";
-import { SPRACHEN, FRAGE, SITUATION } from "./faktenraum.js";
+import { SPRACHEN, FRAGE, SITUATION, MELDUNG } from "./faktenraum.js";
 
 const LOCALE = Object.freeze({ de: "de-DE", fr: "fr-FR", en: "en-GB", tr: "tr-TR", pl: "pl-PL", ro: "ro-RO" });
 
@@ -38,6 +38,10 @@ export const QUELLE_LABEL = Object.freeze({
   zeitbefund: "Zeitbefund",
   mappe: "Sakra-Mappe",
   rechte: "Rechte des Profils",
+  abwesenheit: "Abwesenheiten",
+  stamm: "Mitarbeiterliste",
+  verfuegbarkeit: "Gemeldete Verfügbarkeit",
+  nachweise: "Nachweise",
 });
 
 /** LES GABARITS. Allemand, une phrase par fait ; les marques entre accolades
@@ -46,7 +50,7 @@ export const QUELLE_LABEL = Object.freeze({
 export const SATZ = Object.freeze({
   // — général
   nicht_erkannt: "Diese Frage kenne ich nicht.",
-  bekannt: "Bekannt sind drei Fragen: wer eine Schicht übernehmen kann, die Leistungsnachweise einer KW vorbereiten, was für deine Schicht fehlt.",
+  bekannt: "Bekannt sind vier Fragen: wer an einem Tag arbeitet, frei ist oder fehlt; wer eine Schicht übernehmen kann; die Leistungsnachweise einer KW vorbereiten; was für deine Schicht fehlt.",
   kein_recht: "Diese Frage ist für dein Profil nicht freigegeben.",
   leer: "Bitte eine Frage eingeben.",
   // — ① wer kann
@@ -94,6 +98,36 @@ export const SATZ = Object.freeze({
   ln_kein_zweiter: "Es wird kein zweiter Leistungsnachweis angelegt: jedes Dossier folgt seinem Leistungszeitraum.",
   ln_nur_bekanntes: "Vorbereitet wird nur, was bekannt ist; der Plan wird dadurch nicht zur erbrachten Leistung.",
   ln_ungelesen: "Die Leistungsnachweise wurden nicht gelesen; es wird nichts geschlossen.",
+  // — ④ die Tageslage (Wortlaut 320)
+  tl_kopf: "Am {datum} sind {zahl} Personen eingeplant.",
+  tl_kopf_frei: "Am {datum} sind {zahl} Personen eingeplant und {frei} frei.",
+  tl_kopf_eins: "Am {datum} ist eine Person eingeplant.",
+  tl_kopf_eins_frei: "Am {datum} ist eine Person eingeplant und {frei} sind frei.",
+  // — ④ bis : qui PEUT travailler (Wortlaut 327)
+  tl_kann_kopf: "Am {datum} können {zahl} Personen arbeiten: weder eingeplant noch abwesend.",
+  tl_kann_kopf_will: "Am {datum} können {zahl} Personen arbeiten; verfügbar gemeldet: {will}.",
+  tl_kann_keiner: "Am {datum} ist niemand frei: alle sind eingeplant oder abwesend.",
+  tl_kann_person: "{name}: {funktionen}.",
+  tl_kann_person_abgelaufen: "{name}: {funktionen}; abgelaufen: {abgelaufen}.",
+  tl_kann_person_ohne: "{name}: noch keiner Funktion zugeordnet.",
+  tl_kann_person_vermutet: "{name}: noch nicht eingeordnet; laut Plan oder Nachweis {funktionen}.",
+  tl_kann_keiner_funktion: "Am {datum} ist niemand mit der Funktion {funktion} frei; {zahl} Personen sind frei, aber ohne diese Funktion.",
+  tl_kann_meldung_ungelesen: "Die Verfügbarkeiten wurden nicht gelesen; wer sich gemeldet hat, lässt sich nicht sagen.",
+  tl_kann_qualis_ungelesen: "Die Nachweise wurden nicht gelesen; abgelaufene Nachweise sind nicht erkannt.",
+  tl_kann_zuordnung_ungelesen: "Die Funktionszuordnung der Verwaltung wurde nicht gelesen; gezeigt wird, was Akte, Plan und Nachweise sagen.",
+  tl_kann_grenze: "Geprüft sind Plan, Abwesenheiten, gemeldete Verfügbarkeit und Nachweise. Ruhezeit und Pflichtdokumente prüft der Wochenplan beim Einplanen.",
+  tl_niemand: "Am {datum} ist in den geladenen Wochen niemand eingeplant.",
+  tl_person: "{name}: {funktion}, {baustelle}, {von} bis {bis}.",
+  tl_person_ohne_zeit: "{name}: {funktion}, {baustelle}.",
+  tl_frei: "Nicht eingeplant ({zahl}): {liste}.",
+  tl_frei_keiner: "Alle Mitarbeiter der Liste sind an diesem Tag eingeplant.",
+  tl_stamm_ungelesen: "Die Mitarbeiterliste wurde nicht gelesen; wer frei ist, lässt sich nicht sagen.",
+  tl_abwesend_genehmigt: "{name}: {art}, genehmigt.",
+  tl_abwesend_beantragt: "{name}: {art}, beantragt und noch nicht entschieden.",
+  tl_abwesend_trotz_plan: "{name} ist an diesem Tag eingeplant und zugleich abwesend gemeldet.",
+  tl_abwesend_keine: "Für diesen Tag liegt keine Abwesenheit vor.",
+  tl_antraege_ungelesen: "Die Abwesenheiten wurden nicht gelesen.",
+  tl_frei_grenze: "Frei heißt hier nur: an diesem Tag nicht eingeplant. Ruhezeit und Nachweise sind nicht geprüft.",
   // — ③ was fehlt
   sf_schicht: "Deine Schicht heute: {baustelle}, {uhrzeit}.",
   sf_keine: "Heute ist keine Schicht für dich geplant.",
@@ -143,10 +177,14 @@ export function formulieren(ergebnis, sprache = "de") {
   const lang = SPRACHEN.includes(sprache) ? sprache : "de";
   const t = (s) => ttFor(lang, s);
   const saetze = [];
-  const satz = (schluessel, werte, quelle, grenze = false) => {
+  // `extra` (Wortlaut 324) : ce que la mise en page lit — `kopf` (la phrase
+  // de tête), `block` (le bloc de faits), `karte` (une personne en carte),
+  // `liste` (des noms en pastilles). Le TEXTE reste entier : qui ne lit que
+  // `text` lit toute la réponse.
+  const satz = (schluessel, werte, quelle, grenze = false, extra = null) => {
     const vorlage = SATZ[schluessel] || schluessel;
     saetze.push({ schluessel: vorlage, werte: werte || null, text: fuellen(t(vorlage), werte),
-      quelle, quelleText: t(QUELLE_LABEL[quelle] || quelle), grenze });
+      quelle, quelleText: t(QUELLE_LABEL[quelle] || quelle), grenze, ...extra });
   };
   // Rien à formuler n'est pas « tout va bien » : une réponse vide, nommée
   // comme un refus, que l'écran ne peut pas prendre pour une réponse.
@@ -160,12 +198,118 @@ export function formulieren(ergebnis, sprache = "de") {
     if (e.refus.ausgang) satz(e.refus.ausgang, null, "rechte", true);
     return { sprache: lang, art: "refus", saetze, gesten: [] };
   }
+  // Wortlaut 320 — la journée, en phrases. Sert la réponse entière ET la
+  // réponse partielle d'une question incomplète.
+  // Wortlaut 327 — QUI PEUT TRAVAILLER. Les personnes libres d'abord, par
+  // déclaration (gemeldet, ohne Angabe, nicht verfügbar), chacune avec ses
+  // fonctions ; puis celles qui sont déjà planifiées et les absentes.
+  const kannSaetze = (a, w) => {
+    const k = a.kann;
+    // La carte d'une personne : ses fonctions CONFIRMÉES en pastille ; à
+    // défaut, ce que le plan ou un titre laisse penser, dit comme tel ; à
+    // défaut encore, « nicht eingeordnet ». Un titre échu se nomme toujours.
+    const karte = (x) => {
+      const fn = x.funktionen.join(", ");
+      const vm = x.vermutet.map((v) => v.code).join(", ");
+      const abg = x.abgelaufen.join(", ");
+      const schl = fn ? (abg ? "tl_kann_person_abgelaufen" : "tl_kann_person")
+        : vm ? "tl_kann_person_vermutet" : "tl_kann_person_ohne";
+      const zeile = [!fn && vm ? `${t("laut Plan oder Nachweis")}: ${vm}` : "", abg ? `${t("abgelaufen")}: ${abg}` : ""]
+        .filter(Boolean).join(" · ");
+      return [schl, { name: x.name, funktionen: fn || vm, abgelaufen: abg },
+        { name: x.name, pastille: fn || (vm ? "" : t("nicht eingeordnet")), zeile }];
+    };
+    const ohne = k.funktion ? k.personen.filter((x) => x.passt === "fehlt" || x.passt === "abgelaufen") : [];
+    const kann = k.personen.filter((x) => !ohne.includes(x) && x.meldung !== MELDUNG.NEIN);
+    const will = kann.filter((x) => x.meldung === MELDUNG.WILL);
+    // Vu à l'écran le 01.10 : avec une fonction demandée, « niemand frei » était
+    // FAUX quand cinq personnes étaient libres sans tenir cette fonction. La
+    // tête dit alors ce qui est vrai : personne POUR CETTE FONCTION.
+    const kopfSchl = kann.length ? (k.meldungGelesen && will.length ? "tl_kann_kopf_will" : "tl_kann_kopf")
+      : ohne.length ? "tl_kann_keiner_funktion" : "tl_kann_keiner";
+    satz(kopfSchl, { ...w, zahl: kann.length || ohne.length, will: will.length, funktion: k.funktion || "" },
+      "plan", false, { kopf: true });
+    const gruppe = (block, liste2, quelle) => {
+      for (const x of liste2) { const [schl, werte, c] = karte(x); satz(schl, werte, quelle, false, { block, karte: c }); }
+    };
+    if (!k.meldungGelesen) {
+      gruppe("frei", kann, "stamm");
+      satz("tl_kann_meldung_ungelesen", null, "verfuegbarkeit", true);
+    } else {
+      gruppe("verfuegbar", will, "verfuegbarkeit");
+      gruppe("offen", kann.filter((x) => x.meldung === MELDUNG.OFFEN), "verfuegbarkeit");
+      gruppe("nein", k.personen.filter((x) => x.meldung === MELDUNG.NEIN && !ohne.includes(x)), "verfuegbarkeit");
+    }
+    gruppe("ohne_nachweis", ohne, "nachweise");
+    if (!k.qualisGelesen) satz("tl_kann_qualis_ungelesen", null, "nachweise", true);
+    if (!k.zuordnungGelesen) satz("tl_kann_zuordnung_ungelesen", null, "stamm", true);
+    for (const p of a.geplant) {
+      const fn = p.funktion || t("zu ergänzen");
+      const zeit = p.von && p.bis ? `${p.von} – ${p.bis}` : "";
+      satz(zeit ? "tl_person" : "tl_person_ohne_zeit",
+        { name: p.name, funktion: fn, baustelle: p.baustelle, von: p.von, bis: p.bis }, "plan", false,
+        { block: "eingeplant", karte: { name: p.name, pastille: fn, zeile: [p.baustelle, zeit].filter(Boolean).join(" · ") } });
+    }
+    if (a.abwesend === null) satz("tl_antraege_ungelesen", null, "abwesenheit", true);
+    else for (const x of a.abwesend) {
+      const art = t(x.typ === "krank" ? "Krank" : "Urlaub");
+      satz(x.genehmigt ? "tl_abwesend_genehmigt" : "tl_abwesend_beantragt", { name: x.name, art }, "abwesenheit", false,
+        { block: "abwesend", karte: { name: x.name, pastille: art, zeile: t(x.genehmigt ? "genehmigt" : "beantragt, noch nicht entschieden") } });
+    }
+    satz("tl_kann_grenze", null, "rechte", true);
+  };
+  const tagesSaetze = (a) => {
+    if (!a) return;
+    if (!a.gemessen) { satz(a.grund, null, "plan", true); return; }
+    const w = { datum: datumText(a.datum, lang, true) };
+    if (a.jahrQuelle === "wochen") satz("wk_jahr_wochen", { jahr: a.datum.slice(0, 4) }, "plan", true);
+    // LA PHRASE DE TÊTE porte ce qui est LU : le nombre de personnes libres
+    // n'y entre que si la liste des Mitarbeiter a été lue.
+    const n = a.geplant.length;
+    const freiZahl = Array.isArray(a.frei) ? a.frei.length : null;
+    if (a.blick === "kann" && a.kann) { kannSaetze(a, w); return; }
+    satz(!n ? "tl_niemand" : n === 1 ? (freiZahl ? "tl_kopf_eins_frei" : "tl_kopf_eins") : (freiZahl ? "tl_kopf_frei" : "tl_kopf"),
+      { ...w, zahl: n, frei: freiZahl }, "plan", false, { kopf: true });
+    for (const p of a.geplant) {
+      const fn = p.funktion || t("zu ergänzen");
+      const zeit = p.von && p.bis ? `${p.von} – ${p.bis}` : "";
+      satz(zeit ? "tl_person" : "tl_person_ohne_zeit",
+        { name: p.name, funktion: fn, baustelle: p.baustelle, von: p.von, bis: p.bis }, "plan", false,
+        { block: "eingeplant", karte: { name: p.name, pastille: fn, zeile: [p.baustelle, zeit].filter(Boolean).join(" · ") } });
+    }
+    if (a.frei === null) satz("tl_stamm_ungelesen", null, "stamm", true);
+    else if (a.frei.length) {
+      satz("tl_frei", { zahl: a.frei.length, liste: a.frei.slice(0, 30).join(", ") }, "stamm", false,
+        { block: "frei", liste: a.frei.slice() });
+      satz("tl_frei_grenze", null, "plan", true);
+    } else satz("tl_frei_keiner", null, "stamm", false, { block: "frei" });
+    if (a.abwesend === null) satz("tl_antraege_ungelesen", null, "abwesenheit", true);
+    else if (!a.abwesend.length) satz("tl_abwesend_keine", null, "abwesenheit", false, { block: "abwesend" });
+    else for (const x of a.abwesend) {
+      const art = t(x.typ === "krank" ? "Krank" : "Urlaub");
+      satz(x.genehmigt ? "tl_abwesend_genehmigt" : "tl_abwesend_beantragt",
+        { name: x.name, art }, "abwesenheit", false,
+        { block: "abwesend", karte: { name: x.name, pastille: art, zeile: t(x.genehmigt ? "genehmigt" : "beantragt, noch nicht entschieden") } });
+      if (x.geplant) satz("tl_abwesend_trotz_plan", { name: x.name }, "abwesenheit", true);
+    }
+  };
+
   if (e.praezisierung) {
+    if (e.teilantwort) tagesSaetze(e.teilantwort);
     satz(e.praezisierung, null, "frage");
-    return { sprache: lang, art: "praezisierung", saetze, gesten: [] };
+    return { sprache: lang, art: "praezisierung", saetze, gesten: [],
+      vorschlaege: Array.isArray(e.vorschlaege) ? e.vorschlaege : [] };
   }
   const a = e.antwort;
   if (!a) return { sprache: lang, art: "refus", saetze: [], gesten: [] };
+
+  if (a.frage === FRAGE.TAGESLAGE) {
+    tagesSaetze(a);
+    // Une réponse peut porter des propositions pour s'AFFINER (Wortlaut 327) :
+    // elles ne conditionnent rien, la réponse est déjà là.
+    return { sprache: lang, art: "antwort", saetze, gesten: a.gemessen ? gestenText(a.gesten) : [],
+      vorschlaege: a.gemessen && Array.isArray(e.vorschlaege) ? e.vorschlaege : [] };
+  }
 
   if (a.frage === FRAGE.WER_KANN) {
     if (!a.gemessen) { satz(a.grund, null, a.grund === "kontext_ungelesen" ? "planung" : "plan", true); return { sprache: lang, art: "antwort", saetze, gesten: [] }; }

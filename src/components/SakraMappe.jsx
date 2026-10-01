@@ -28,6 +28,10 @@
 import { tt } from "../i18n.js";
 import { berlinDatum } from "../lib/dates.js";
 import { NICHT_GEMESSEN, ABSCHNITT_LABEL, stummeAbschnitte } from "../lib/sakra-mappe.js";
+// L6 · 01.10.2026 (concept LN digital §8) — la bande « Unterwegs » : d'où vient
+// ce que la Mappe montre, la copie du jour sur l'appareil, et les gestes pris
+// sans réseau avec leur état. Elle se tait quand elle n'a rien à dire.
+import UnterwegsLeiste from "./UnterwegsLeiste.jsx";
 
 /** Le bandeau d'une section qui n'a pas été lue. Il porte le NOM de la section
  *  et le mot exact de la maison : deux formulations pour une idée finiraient
@@ -119,7 +123,19 @@ export default function SakraMappe({
   // porte câblée, aucun bouton n'est rendu. L'hôte reçoit la Schicht et
   // l'équipement ; il appelle `materialRepository.nichtErhaltenMelden`.
   onNichtErhalten = null,
+  // L6 · 01.10.2026 — ce que l'hôte a lu (`anzeigeDokumente`) : `live`,
+  // `geraet` avec « gelesen am », `keine` avec la cause, ou `laedt`. Absent,
+  // la bande ne montre que les gestes en file.
+  unterwegs = null, maId = null, person = null,
 }) {
+  // La PORTE de la bande au registre des écrans : une ancre à elle, qui n'est
+  // pas une ancre de l'écran de la Mappe (le registre refuse qu'une ancre serve
+  // aux deux).
+  const leiste = (
+    <div className="sm-unterwegs" data-anker="sakra-mappe-unterwegs-tor">
+      <UnterwegsLeiste unterwegs={unterwegs} mappe={mappe} name={name} maId={maId}
+        person={person} onDokument={onDokument} />
+    </div>);
   // La Mappe elle-même peut ne pas avoir été lue : le plan n'est pas chargé,
   // ou la personne n'a pas de dossier. On ne rend PAS « aucune Schicht ».
   if (!mappe || mappe.gemessen !== true) {
@@ -130,6 +146,7 @@ export default function SakraMappe({
           {name ? <span className="sm-name">{name}</span> : null}
         </div>
         <Stumm anker="sakra-mappe-ungelesen" titel="Der Plan wurde nicht gelesen" />
+        {leiste}
       </div>
     );
   }
@@ -143,6 +160,7 @@ export default function SakraMappe({
         <span className="sm-datum" data-anker="sakra-mappe-datum">{jetztText || berlinDatum(mappe.tag)}</span>
         {name ? <span className="sm-name">{name}</span> : null}
       </div>
+      {leiste}
 
       {/* AUCUNE SCHICHT AUJOURD'HUI — et c'est MESURÉ. La phrase le dit, pour
           qu'on ne la confonde pas avec un plan qui n'a pas été lu. */}

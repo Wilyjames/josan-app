@@ -2061,7 +2061,7 @@ export const GESTE = {
           + "Mitarbeiters wird hier nichts gespeichert. » Aucune ecriture de materiel n y est possible (n°303)" };
     }
     await toastsHorchen(page);
-    const ok = await maReiter(page, 3);
+    const ok = await maReiter(page, "material");
     if (!ok.ok) return { statut: "BLOCKED", lu: s, grund: ok.grund };
     await warten(1200);
 
@@ -2271,7 +2271,7 @@ export const GESTE = {
     }
     if (s.nurLesen) return { statut: "BLOCKED", lu: s, grund: "vue empruntee (`.ma-nurlesen`) : MA_ANSICHT_SPERRWORT, aucune ecriture possible" };
     await toastsHorchen(page);
-    const reiter = await maReiter(page, 3);
+    const reiter = await maReiter(page, "material");
     if (!reiter.ok) return { statut: "BLOCKED", lu: s, grund: reiter.grund };
     await warten(1200);
 
@@ -2515,7 +2515,7 @@ export const GESTE = {
     const frei = await keineFremdeBox(page);
     if (!frei.ok) return { statut: "BLOCKED", lu: frei.offen, grund: frei.grund };
     await toastsHorchen(page);
-    const reiter = await maReiter(page, 3);
+    const reiter = await maReiter(page, "material");
     if (!reiter.ok) return { statut: "BLOCKED", lu: s, grund: reiter.grund };
     await warten(1200);
 
@@ -2661,7 +2661,7 @@ export const GESTE = {
           + "Rejouer avec : be-lauf.mjs --profil material --spieler m01 --anker material-ma-mein-verlauf" };
     }
     await toastsHorchen(page);
-    const reiter = await maReiter(page, 3);
+    const reiter = await maReiter(page, "material");
     if (!reiter.ok) return { statut: "BLOCKED", lu: s, grund: reiter.grund };
     await warten(1200);
     let m = await maMaterialLesen(page);
@@ -2871,25 +2871,28 @@ export const GESTE = {
 //  hissees, donc la table les voit.
 // ============================================================
 
-/** L onglet n° `i` de `nav.tabbar` (0 Plan · 1 Stunden · 2 Chat · 3 Material ·
- *  4 Anträge · 5 Profil, App.jsx l.13575). Le libelle est traduit, le rang non. */
-async function maReiter(page, i) {
-  const r = await page.evaluate((i) => {
-    const b = [...document.querySelectorAll("nav.tabbar button")][i];
-    if (!b) return { ok: false, grund: `aucun onglet n° ${i} dans \`nav.tabbar\`` };
+/** L onglet `id` de `nav.tabbar` (heute · plan · stunden · chat · material ·
+ *  antr · profil), vise par son ANCRE `data-anker="ma-tab-<id>"` (App.jsx
+ *  l.17086-17091). 01.10.2026 (clause 310) : on le visait par son rang ; le
+ *  30.09 « Heute » est entre en tete et le rang 3 ouvrait le Chat au lieu de
+ *  « Mein Material ». L ancre vient de l ID de l onglet, jamais du libelle. */
+async function maReiter(page, id) {
+  const r = await page.evaluate((id) => {
+    const b = document.querySelector(`nav.tabbar button[data-anker="ma-tab-${id}"]`);
+    if (!b) return { ok: false, grund: `aucun onglet d ancre « ma-tab-${id} » dans \`nav.tabbar\`` };
     if (!b.classList.contains("on")) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); }
     return { ok: true };
-  }, i);
+  }, id);
   if (!r.ok) return r;
   for (let k = 0; k < 30; k++) {
     await warten(400);
-    const an = await page.evaluate((i) => {
-      const b = [...document.querySelectorAll("nav.tabbar button")][i];
+    const an = await page.evaluate((id) => {
+      const b = document.querySelector(`nav.tabbar button[data-anker="ma-tab-${id}"]`);
       return !!(b && b.classList.contains("on"));
-    }, i);
+    }, id);
     if (an) return { ok: true };
   }
-  return { ok: false, grund: `l onglet n° ${i} ne devient pas actif (la classe « on » reste ailleurs)` };
+  return { ok: false, grund: `l onglet « ma-tab-${id} » ne devient pas actif (la classe « on » reste ailleurs)` };
 }
 
 /** Tout ce que « Mein Material » montre : le bandeau et ses quatre tuiles, les

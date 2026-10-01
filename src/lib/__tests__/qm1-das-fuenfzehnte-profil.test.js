@@ -61,6 +61,13 @@ const sql = (f) => readFileSync(new URL("../../../supabase/migrations/" + f, imp
 const VUES = [
   "postfach",                                              // l'atterrissage (Wortlaut 287)
   "plan", "quartal", "bilanz", "monat", "datencenter", "dokumentation", // le socle
+  // QM2 (01.10) : le registre des écarts, « Abweichungen und Maßnahmen » du
+  // §8 du concept. Il entre par le socle commun, parce que signaler est
+  // ouvert aux quinze ; mais c'est ICI qu'il compte vraiment, puisque le
+  // Qualitätsmanagement est le seul profil dont ce registre est la matière.
+  "abweichungen",
+  // Wortlaut 325 (01.10) : le Josan-Assistent, au socle commun lui aussi.
+  "assistent",
   "projekte",                                              // le cadre commandé, en lecture
   "ln", "bestaetigungen",                                  // la couverture et le confirmé
   "material", "fzliste", "unterkunft", "fahrgemeinschaft", "fuel", // les faits traversés
@@ -212,13 +219,50 @@ describe("QM1 ⑤ il propose, il n'ordonne pas", () => {
   });
 });
 
+// 01.10.2026 · QM2 — CE POINT TENAIT UN CHIFFRE, IL TIENT MAINTENANT SA RÈGLE.
+//
+//  Il gelait le NOMBRE de vues de chaque profil, et son titre disait pourquoi :
+//  « personne d'autre n'a rien perdu ». Le chiffre n'était qu'un moyen, et il
+//  s'est retourné contre son intention au premier écran donné au socle commun :
+//  le registre des écarts est entré dans `STATS_BASE`, les quatorze profils ont
+//  gagné une vue, et ce point les a tous déclarés en faute pour un gain.
+//
+//  Il tient donc ce qu'il VOULAIT dire. Les vues nées depuis QM1 sont nommées
+//  une par une ci-dessous, avec leur raison ; le compte d'avant doit se
+//  retrouver EXACTEMENT quand on les met de côté. Une vue retirée rougit
+//  toujours, et une vue ajoutée en silence, sans passer par cette liste,
+//  rougit aussi — ce que la version d'avant ne savait pas distinguer.
+const SEIT_QM1 = Object.freeze([
+  // QM2 (01.10) : l'écran du registre des écarts. Il entre au socle commun
+  // parce que SIGNALER est ouvert aux quinze profils, et qu'un droit sans
+  // porte n'est pas un droit. Ce que chacun y voit reste borné par
+  // `nkSichtbarFuer`, dans le module, et ses gestes par `torWache`.
+  "abweichungen",
+  // Wortlaut 325 (01.10) : l'écran du Josan-Assistent, le collègue virtuel de
+  // CHAQUE profil. Ce qu'il répond se juge question par question, par le droit
+  // du profil (`lib/assistent/faktenraum.js`), jamais par l'entrée du menu.
+  "assistent",
+]);
+
 describe("QM1 ⑥ personne d'autre n'a rien perdu", () => {
   for (const [profil, [vues, start]] of Object.entries(AUTRES)) {
     it(`${profil} garde ses ${vues} vues et son accueil « ${start} »`, () => {
-      expect(DISPO_ALLOW[profil]).toHaveLength(vues);
+      const avantQM2 = DISPO_ALLOW[profil].filter((v) => !SEIT_QM1.includes(v));
+      expect(avantQM2, `${profil} a gagné ou perdu une vue hors de SEIT_QM1`)
+        .toHaveLength(vues);
       expect(startAnsicht(profil)).toBe(start);
     });
   }
+
+  it("les vues nées depuis QM1 sont données à TOUS, ou à personne de nouveau", () => {
+    // Une vue du socle commun qui n'arriverait qu'à une partie des profils
+    // serait un droit donné en passant, sans décision. Celles-là sont au
+    // socle : elles arrivent aux quinze, master et chefin compris.
+    for (const v of SEIT_QM1) {
+      const sans = Object.entries(DISPO_ALLOW).filter(([, l]) => !l.includes(v)).map(([p]) => p);
+      expect(sans, `« ${v} » manque à : ${sans.join(", ")}`).toEqual([]);
+    }
+  });
 
   it("et le domaine de la QM-Freigabe n'a retiré personne", () => {
     for (const r of ["master", "chefin", "teamleiter"]) {

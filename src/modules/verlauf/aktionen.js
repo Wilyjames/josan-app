@@ -196,6 +196,13 @@ export const AKTION_LABEL = {
   ausgangsdokument_freigabe_zurueck: "Freigabe zur Unterschrift zurückgenommen",
   ausgangsdokument_geoeffnet: "Ausgangsdokument in der App geöffnet",
   ausgangsdokument_heruntergeladen: "Ausgangsdokument als PDF heruntergeladen",
+  // 01.10.2026 · L6, concept LN digital §8 — LE TERRAIN SANS RÉSEAU
+  // (lib/dokument/unterwegs-sync.js). Trois faits : un geste pris hors ligne
+  // dont le document a changé passe en réexamen (rien n'est appliqué), un
+  // humain l'écarte avec un motif, ou le fait revenir du panier.
+  ln_unterwegs_geste_reexamen: "Ohne Netz erfasster Vorgang zur erneuten Prüfung gestellt",
+  ln_unterwegs_geste_verworfen: "Ohne Netz erfasster Vorgang verworfen",
+  ln_unterwegs_geste_wiederhergestellt: "Ohne Netz erfasster Vorgang zurückgeholt",
   // 29.09 · F1 — la porte du registre des AKTE (projekte/repository.js, aktenRepository).
   akten_register_gesetzt: "AKTE-Register geschrieben",
   // 01.10.2026 · K1 — LES PORTES DU REGISTRE DES DOCUMENTS (clause 267,
@@ -219,6 +226,14 @@ export const AKTION_LABEL = {
   // pièce rendrait le journal illisible, et une écriture muette est interdite
   // (règle n°158).
   dokumentregister_saat: "Dokumentregister-Saat gelaufen",
+  // 01.10.2026 · K2 : L'HISTOIRE DU CATALOGUE DES EXIGENCES
+  // (datencenter/katalogRepository.js). Un CONSTAT : une version du catalogue
+  // a été vue avant une décision. Une ligne par version neuve, jamais par
+  // lecture.
+  dokumentkatalog_beobachtet: "Neue Fassung des Anforderungskatalogs festgehalten",
+  // K3 : les propositions de rattachement, une ligne par passage avec son
+  // compte (même règle que le semis).
+  dokumentregister_vorschlaege: "Zuordnungsvorschläge erzeugt",
   ausgangsdokument_zustand: "Zustand des Ausgangsdokuments geändert",
   // 01.10.2026 · décision 21-57 n°26 : l archivage a SON code, et pas celui du
   // changement d état. Un lecteur qui cherche pourquoi une feuille a quitté la

@@ -426,9 +426,12 @@ export const KOLLISION = /zwischenzeitlich geändert|neue Version/i;
 //  ② L'ÉCRAN DU MITARBEITER — sans un seul mot
 // ------------------------------------------------------------
 
-/** Position fixe du tabbar (App.jsx l.13169) : Plan, Stunden, Chat,
- *  Material, Anträge, Profil. « Meine Fahrgemeinschaft » vit dans Profil. */
-export const MA_TAB_PROFIL = 5;
+/** L onglet Profil du tabbar, par son ID : `maTabZu` le vise par l ancre
+ *  `data-anker="ma-tab-profil"` (App.jsx l.17086-17091). « Meine
+ *  Fahrgemeinschaft » vit dans Profil. 01.10.2026 (clause 310) : la
+ *  « position fixe » 5 ouvrait les Anträge depuis que « Heute » est entre en
+ *  tete de la barre le 30.09. */
+export const MA_TAB_PROFIL = "profil";
 
 /** La carte « 🚗 <Baustelle> · <jour ISO> » du panneau MEINE FAHRGEMEINSCHAFT.
  *  Repérée par son TITRE (pictogramme + nom de chantier + date ISO) : ni le

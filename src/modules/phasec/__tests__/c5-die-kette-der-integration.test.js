@@ -245,11 +245,17 @@ describe("C5 · CHAÎNE — section 4A : rien ne disparaît, deux chiffres s'ajo
   // elle n'interdit pas d'en ajouter une. Le banc mesure donc les deux sens :
   // le compte exact, ET l'ajout nommé — sans quoi un retrait compensé par un
   // ajout passerait sans bruit.
-  it("les quinze groupes et les soixante-trois entrées sont toujours là", () => {
+  // 01.10.2026 — DEUX AJOUTS DÉCLARÉS, chacun avec son groupe : QM2 a posé le
+  // registre des écarts (groupe QUALITÄT, entrée « abweichungen »), et la
+  // clause 325 le Josan-Assistent (groupe ASSISTENT, entrée « assistent »).
+  // Dix-sept groupes, soixante-cinq entrées ; les deux ajouts sont nommés.
+  it("les dix-sept groupes et les soixante-cinq entrées sont toujours là", () => {
     const groupes = NAVG.match(/^ \["[A-ZÄÖÜ&\s]+",\[/gm) || [];
-    expect(groupes.length).toBe(15);
+    expect(groupes.length).toBe(17);
     const entrees = NAVG.match(/\["[a-z0-9]+","[^"]+",I\.[a-z]+\]/g) || [];
-    expect(entrees.length).toBe(63);
+    expect(entrees.length).toBe(65);
+    expect(NAVG).toContain('["abweichungen","Abweichungen & Maßnahmen"');
+    expect(NAVG).toContain('["assistent","Josan-Assistent"');
     // La soixante-troisième, nommée : la file unique de D5.
     expect(NAVG).toContain('["entscheidungen","Entscheidungen"');
   });

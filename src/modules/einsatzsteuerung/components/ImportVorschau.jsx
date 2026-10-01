@@ -129,7 +129,11 @@ export default function ImportVorschau({
   // La garde de zusatz.js n'est pas affaiblie : elle est CONJOINTE a la
   // condition de l'ecran, qui ne peut qu'ajouter un refus.
   const gescheitert = String(fehler || "").trim() !== "";
-  const bereit = darfBestaetigen(wochen, entscheidungen) && !ungelesen && !laedt && !gescheitert;
+  // 01.10.2026 · clause 310, constat des sondes U : un classeur LU qui ne
+  // porte aucune semaine laissait la porte ouverte (« nichts zu
+  // importieren », et pourtant confirmable). Quatrième refus, avec son motif.
+  const leer = !ungelesen && !laedt && !gescheitert && wochen.length === 0;
+  const bereit = darfBestaetigen(wochen, entscheidungen) && !ungelesen && !laedt && !gescheitert && !leer;
   // Le motif du refus, en un seul endroit : le `title` du bouton et la ligne
   // d'avertissement disent LA MEME phrase, et jamais une phrase vide.
   const grund = gescheitert
@@ -138,7 +142,9 @@ export default function ImportVorschau({
       ? tt("Die Datei wird noch gelesen — bis dahin gibt es nichts zu bestätigen.")
       : ungelesen
         ? tt("Noch keine Datei gelesen — es gibt nichts zu bestätigen.")
-        : tt("Erst entscheiden — jede unbekannte Zelle braucht ein Ziel oder „Ignorieren“.");
+        : leer
+          ? tt("Die Datei enthält keine Woche — es gibt nichts zu bestätigen.")
+          : tt("Erst entscheiden — jede unbekannte Zelle braucht ein Ziel oder „Ignorieren“.");
 
   const setzen = (schluessel, ziel) =>
     setEntscheidungen((e) => ({ ...e, [schluessel]: ziel }));

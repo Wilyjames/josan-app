@@ -239,11 +239,13 @@ const erstLoginSchliessen = (page) => page.evaluate(() => {
   return { da: true };
 });
 
-/** L onglet Plan : le PREMIER bouton de `nav.tabbar` (son libelle est
- *  traduit, son rang non). */
+/** L onglet Plan, par son ANCRE `ma-tab-plan` (App.jsx l.17086-17091). Son
+ *  libelle est traduit, et son rang aussi a bouge : depuis le 30.09 le
+ *  PREMIER bouton est « Heute » (la Sakra-Mappe). 01.10.2026, clause 310. */
 const aufPlan = (page) => page.evaluate(() => {
-  const b = document.querySelectorAll("nav.tabbar button")[0];
-  if (!b) return { ok: false, grund: "aucune barre d onglets (nav.tabbar) : ce n est pas la coquille du Mitarbeiter" };
+  if (!document.querySelector("nav.tabbar")) return { ok: false, grund: "aucune barre d onglets (nav.tabbar) : ce n est pas la coquille du Mitarbeiter" };
+  const b = document.querySelector('nav.tabbar button[data-anker="ma-tab-plan"]');
+  if (!b) return { ok: false, grund: "la barre d onglets du Mitarbeiter ne porte aucun bouton d ancre « ma-tab-plan »" };
   if (!b.classList.contains("on")) b.click();
   return { ok: true };
 });
@@ -343,7 +345,20 @@ const karteLesen = (page) => page.evaluate(() => {
       knoepfe: [...r.querySelectorAll("button.anw")].map((b) => ({ text: n(b.innerText), on: b.classList.contains("on") })),
     })),
     ln: lnZeile ? { text: n(lnZeile.innerText), chip: chip(lnZeile), knoepfe: [...lnZeile.querySelectorAll("button")].map((b) => n(b.innerText)) } : null,
-    ist: istZeile ? { text: n(istZeile.innerText), chip: chip(istZeile), felder: istZeile.querySelectorAll("input.w-zeit").length, knoepfe: [...istZeile.querySelectorAll("button")].map((b) => n(b.innerText)) } : null,
+    ist: istZeile ? { text: n(istZeile.innerText), chip: chip(istZeile), felder: istZeile.querySelectorAll("input.w-zeit").length, knoepfe: [...istZeile.querySelectorAll("button")].map((b) => n(b.innerText)),
+      // 01.10.2026 (clause 310, PLAN-42 fiche 5) : LE STATUT DE LA LIGNE, PAR
+      // SA FORME, jamais par son mot (traduit). App.jsx, ligne « 🕒 Ist » : le
+      // second `span.fns` porte « von–bis · » puis, pour `st === "ok"`, un
+      // `<span>` en graisse 800 (« bestätigt »), pour « abgelehnt » un `<span>`
+      // rouge, et pour « offen » le texte nu « wird geprüft » sans `<span>`.
+      status: (() => {
+        const f = [...istZeile.children].filter((c) => c.matches && c.matches("span.fns"));
+        const r = f[1];
+        if (!r) return null;
+        const sp = r.querySelector("span");
+        if (!sp) return /\d{1,2}:\d{2}/.test(r.textContent || "") ? "offen" : "keine";
+        return String(sp.style.fontWeight) === "800" ? "bestaetigt" : "abgelehnt";
+      })() } : null,
     problem_knoepfe: [...k.querySelectorAll("button.btn-problem")].map((b) => ({ text: n(b.innerText), aus: !!b.disabled })),
     psa: (() => {
       const acc = [...k.querySelectorAll(".mc-acc button.acc")];
@@ -695,8 +710,10 @@ async function modalRaeumen(page) {
  *  un toast n est pas une preuve, il passe. */
 async function dispoFilOeffnen(page) {
   const ok = await page.evaluate(() => {
-    const t = document.querySelectorAll("nav.tabbar button")[2];
-    if (!t) return { ok: false, grund: "aucun onglet Chat (nav.tabbar, rang 2)" };
+    // 01.10.2026 (clause 310) : par l ANCRE ; le rang 2 est « Stunden » depuis
+    // que « Heute » est entre en tete de la barre (30.09).
+    const t = document.querySelector('nav.tabbar button[data-anker="ma-tab-chat"]');
+    if (!t) return { ok: false, grund: "aucun onglet Chat (nav.tabbar, ancre « ma-tab-chat »)" };
     if (!t.classList.contains("on")) t.click();
     return { ok: true };
   });
@@ -982,6 +999,35 @@ const plusMinuten = (hhmm, m) => {
   return `${String(Math.floor(t / 60)).padStart(2, "0")}:${String(t % 60).padStart(2, "0")}`;
 };
 
+/*  01.10.2026 (clause 310, PLAN-42 fiche 5) : L ECART EN MINUTES NETTES, PAS
+ *  BRUTES. CAUSE ETABLIE DU FAUX VERT DU 26.09.
+ *
+ *  La ligne relue disait « Ist: 08:00–13:43 · bestätigt · DIFFERENZ +0:45 ».
+ *  `saveIst` (App.jsx l.17633 a 17636) juge en minutes NETTES :
+ *  `st = |netMinutes(von,bis) - e.net| <= tol ? "ok" : "offen"`, et
+ *  `netMinutes` retire la pause legale (src/lib/lohn.js l.767-770,
+ *  PAUSENREGEL l.650 : 30 min des 5 h brutes, 45 des 9 h, 60 des 10 h). Le
+ *  plan 08:00–12:58 fait 4 h 58 brutes, sans pause ; 08:00–13:43 en fait
+ *  5 h 43, donc 30 min de pause : 5 h 13 nettes, quinze minutes de plus que
+ *  le plan. Quinze ne depasse pas `istToleranz` (15) : la ligne est entree
+ *  « ok », automatiquement confirmee, et la pastille ambre (qui compare les
+ *  heures BRUTES, `istAbweichung`) a fait croire a un ecart ouvert.
+ *  L ecart pose est donc de DEUX HEURES : meme si la pause saute du pire palier
+ *  au pire palier (0 a 60 min), il reste 60 min nettes au-dessus du plan. Et
+ *  le PASS exige la ligne « offen », lue par sa forme (`ist.status`). */
+export const IST_ECART_MIN = 120;
+const PAUSE_STANDARD = [{ h: 5, min: 30 }, { h: 9, min: 45 }, { h: 10, min: 60 }];
+/** Le net d une plage selon la regle de pause par defaut de l app (lohn.js),
+ *  pour `lu` seulement : le staging peut porter sa propre regle. */
+export function nettoMinuten(von, bis, regel = PAUSE_STANDARD) {
+  const m = (t) => { const x = /^(\d{1,2}):(\d{2})$/.exec(String(t || "")); return x ? +x[1] * 60 + +x[2] : null; };
+  const a = m(von), b = m(bis);
+  if (a == null || b == null) return null;
+  let d = b - a; if (d < 0) d += 1440;
+  let p = 0; for (const r of regel) if (d / 60 >= r.h) p = r.min;
+  return Math.max(0, d - p);
+}
+
 async function istOffenSaeen(page, o, fenster) {
   const start = await karteHolen(page);
   if (!start.ok) return { statut: "BLOCKED", lu: start.lu, grund: start.grund };
@@ -989,16 +1035,23 @@ async function istOffenSaeen(page, o, fenster) {
   const plan = paar(start.lu.uhrzeit);
   if (!plan) return { statut: "BLOCKED", lu: start.lu, grund: `l horaire de la carte du jour ne se lit pas (« ${start.lu.uhrzeit} ») : l ecart ne se calcule pas` };
   const von = plan[1];
-  const bis = plusMinuten(plan[2], 45);
-  if (!bis || bis === plan[2]) return { statut: "BLOCKED", lu: start.lu, grund: `la fin du plan (« ${plan[2]} ») ne laisse pas 45 min d ecart avant minuit` };
+  const bis = plusMinuten(plan[2], IST_ECART_MIN);
+  const ohneDeckel = (() => { const x = /^(\d{1,2}):(\d{2})$/.exec(plan[2]); return x ? +x[1] * 60 + +x[2] + IST_ECART_MIN <= 23 * 60 + 59 : false; })();
+  if (!bis || !ohneDeckel) return { statut: "BLOCKED", lu: start.lu, grund: `la fin du plan (« ${plan[2]} ») ne laisse pas ${IST_ECART_MIN} min d ecart avant minuit` };
+  const netto = { plan: nettoMinuten(plan[1], plan[2]), ist: nettoMinuten(von, bis) };
   const name = await page.evaluate(() => String((document.querySelector(".ma-name") || {}).innerText || "").replace(/\s+/g, " ").trim()).catch(() => "");
   const notiz = fensterNotizLesen(fenster.sha, "ist_offen");
   const lu0 = { schicht: { baustelle: start.lu.baustelle, uhrzeit: start.lu.uhrzeit, tag: start.lu.tag }, name, gesetzt_soll: `${von}-${bis}`,
+    netto_nach_standardpause: { ...netto, differenz: netto.plan != null && netto.ist != null ? netto.ist - netto.plan : null },
     fenster: { photo_sha: String(fenster.sha).slice(0, 16), alter_h: fenster.alter_h } };
   const traegtEcart = (x) => !!(x && x.ist && x.ist.felder === 0 && String(x.ist.text).includes(von) && String(x.ist.text).includes(bis));
   // Le rejeu dans la meme fenetre : la ligne porte deja ces heures, et le
   // carnet les connait.
   if (notiz && notiz.von === von && notiz.bis === bis && traegtEcart(start.lu)) {
+    if (start.lu.ist.status !== "offen") {
+      return { statut: "BLOCKED", lu: { ...lu0, wiedergelesen: true, ist_zeile: start.lu.ist, carnet: notiz },
+        grund: `la ligne semee dans cette fenetre (${von}-${bis}) n est plus « offen » (statut lu par sa forme : « ${start.lu.ist.status || "illisible"} ») : elle a ete tranchee depuis, rien a re-semer dans cette fenetre` };
+    }
     return { statut: "PASS", lu: { ...lu0, wiedergelesen: true, ist_zeile: start.lu.ist, carnet: notiz } };
   }
   if (!start.lu.ist) {
@@ -1065,12 +1118,24 @@ async function istOffenSaeen(page, o, fenster) {
   const chip = ausgang.lu.ist.chip || null;
   const ambre = !!(chip && /amber/.test(chip.klassen || ""));
   const w = await schreibungenAbwarten(page, 240);
+  // LE FAIT DE LA SEMENCE : la ligne « offen » (« wird geprüft »), seule a
+  // ouvrir le bloc « 🕒 IST-ZEITEN BESTÄTIGEN » du Cockpit. Une pastille ambre
+  // ne le prouve pas (elle compare les heures brutes) : c est le faux vert du
+  // 26.09. Une ligne « bestätigt » n est pas un defaut de l app (la porte a
+  // juge en net, dans la tolerance) : la semence n a pas pose sa precondition.
+  const status = ausgang.lu.ist.status || null;
+  if (status !== "offen") {
+    return { statut: "BLOCKED", lu: { ...lu0, ist_zeile: ausgang.lu.ist, differenz_chip: chip, schreibungen: w },
+      grund: `les heures ${von}-${bis} sont relues, mais la ligne est « ${status || "illisible"} » et non « offen » (wird geprüft) : `
+        + `l ecart net (${lu0.netto_nach_standardpause.differenz ?? "?"} min selon la regle de pause par defaut) reste dans la tolerance du staging (stammdaten.istToleranz, ou une regle de pause propre). `
+        + "Le Cockpit de l Einsatzleitung ne montrera rien ; la ligne d Ist ecrite est rendue par la restauration de la photo A" };
+  }
   if (!ambre) {
     return { statut: "FAIL", lu: { ...lu0, ist_zeile: ausgang.lu.ist, schreibungen: w },
       grund: `les heures ${von}-${bis} sont relues, mais la pastille de Differenz n est pas ambre (« ${chip ? `${chip.text} · ${chip.klassen}` : "absente"} ») : l ecart de 45 min ne se lit pas` };
   }
   const n = fensterNotizSchreiben(fenster.sha, "ist_offen", { name, von, bis, baustelle: start.lu.baustelle, tag: start.lu.tag, gesetzt_am: new Date().toISOString() });
-  return { statut: "PASS", lu: { ...lu0, ist_vorher: istVorher, ist_zeile: ausgang.lu.ist, differenz_chip: chip, schreibungen: w, carnet: n,
+  return { statut: "PASS", lu: { ...lu0, ist_vorher: istVorher, ist_zeile: ausgang.lu.ist, ist_status: status, differenz_chip: chip, schreibungen: w, carnet: n,
     restauration: "state:ist (l Ist d origine de la campagne), state:eventlog et state:notifv2 reviennent a la photo A" } };
 }
 

@@ -1089,9 +1089,19 @@ const speicherWarten = async (page) => {
 };
 
 /** Le compte EXACT des lignes « werksreset » du Verlauf (archive depliee,
- *  `codeZaehlen`), puis retour a la Diagnose. */
+ *  `codeZaehlen`), puis retour a la Diagnose.
+ *
+ *  01.10.2026 (clause 310, PLAN-42 fiche 24) — LE DOMAINE « system », DES DEUX
+ *  COTES. La sortie d usine ecrit DEUX lignes qui nomment « werksreset » :
+ *  l acte (`domaene: "system"`, src/modules/demo/global.js l.725) et la trace
+ *  de sa cloche a la chefin (`typ: "werksreset"`, l.735), dont les `details`
+ *  portent le mot. Le 26.09 le second temps a donc lu 2 lignes et rendu FAIL
+ *  sur une sortie d usine reussie. Meme cause, meme remede que
+ *  `backup_wiederhergestellt` le 25.09 (_master-gemeinsam.mjs, `logZaehlen`) :
+ *  le compte d ecran ET le compte de la photo filtrent « system ». */
+const WERKSRESET_BEREICH = "system";
 async function werksresetZaehlen(page, o) {
-  const z = await codeZaehlen(page, "werksreset", () => zumSchirm(page, o, SCHIRM.verlauf));
+  const z = await codeZaehlen(page, "werksreset", () => zumSchirm(page, o, SCHIRM.verlauf), { bereich: WERKSRESET_BEREICH });
   const zurueck = await zumSchirm(page, o, SCHIRM.diagnose);
   return { ok: !!(z.ok && z.exakt && z.zahl != null), zahl: z.zahl, roh: z.roh || null, exakt: !!z.exakt,
     zurueck: zurueck.ok, grund: z.ok && z.exakt ? null : (z.grund || "compte illisible") };
@@ -1146,6 +1156,9 @@ async function werksresetNachlesen(page, o) {
       photo: (stand.schluss.tabellen_photo && stand.schluss.tabellen_photo.photo_id) || null,
       bewegung: ((stand.schluss.tabellen_bewegung || {})[WERKSRESET]) || null } };
   if (!zahl.ok) return { statut: "BLOCKED", lu, grund: `le compte des lignes « werksreset » ne se lit pas : ${zahl.grund}` };
+  if (erwartet.werksreset_bereich !== WERKSRESET_BEREICH) {
+    return { statut: "BLOCKED", lu, grund: `la note du premier temps date d avant le filtre « ${WERKSRESET_BEREICH} » (elle compte aussi la trace de la cloche) : les deux cotes de la comparaison ne se prennent pas de la meme facon, le second temps ne juge pas ; rejouer la sequence depuis le premier temps` };
+  }
   if (zahl.zahl !== erwartet.werksreset_zahl) {
     return { statut: "FAIL", lu, grund: `le Verlauf porte ${zahl.zahl} ligne(s) « werksreset » ; la photo A en porte ${erwartet.werksreset_zahl} : le journal n est pas celui de A` };
   }
@@ -1216,7 +1229,10 @@ async function werksresetAnker(page, o) {
     vor = { werksreset_zahl: zahlVor.zahl, speicher: speicherVor };
     schlussNotizSchreiben(WERKSRESET, { gespielt: false, phase: "vor_klick", photo_sha: photoA.sha, photo_datei: photoA.datei,
       erwartet: {
-        werksreset_zahl: logZaehlen(keysA, "werksreset"),
+        werksreset_zahl: logZaehlen(keysA, "werksreset", { bereich: WERKSRESET_BEREICH }),
+        // La marque de la paire : le second temps refuse une note d avant le
+        // filtre, dont le chiffre compterait aussi la trace de la cloche.
+        werksreset_bereich: WERKSRESET_BEREICH,
         fileindex: Array.isArray(keysA["state:fileindex"]) ? keysA["state:fileindex"].length : 0,
         // Les chiffres de septembre que la photo A porte, quand elle les porte
         // (fichier d etat ecrit par master-backup-herunterladen) ; sinon rien

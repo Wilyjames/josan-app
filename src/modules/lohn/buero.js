@@ -24,7 +24,7 @@ import { logEreignis, verlaufListe } from "../../lib/verlauf.js";
 // 04.09.2026 — reprendre une validation d'heures de bureau, c'est retirer à un
 // homme des heures qui faisaient foi : il l'apprend par la cloche.
 import { notificationsRepository } from "../notifications/repository.js";
-import { netMinutes } from "../../lib/lohn.js";
+import { netMinutes, grundlohnAm } from "../../lib/lohn.js";
 import { isoDay } from "../../lib/dates.js";
 // n°238 : la porte du Büro écrit le vermerk de l'AUTORITÉ, elle n'en fabrique
 // aucun — mêmes colonnes, même source que les quatre portes du n°231.
@@ -778,12 +778,15 @@ export const bueroRepository = seriellesRepository(BUERO_KEY, _roh,
 // ============================================================
 /** Les heures/montants Büro d'un mois, par Mitarbeiter.
  *  Le taux Büro est le GRUNDLOHN individuel (std) — le Büro ne porte ni
- *  Funktionszusatz ni Zuschläge : personne n'y exerce une fonction de voie. */
+ *  Funktionszusatz ni Zuschläge : personne n'y exerce une fonction de voie.
+ *  01.10.2026 · E2b (décision 43) : ce Grundlohn est celui EN VIGUEUR À LA
+ *  DATE de chaque écriture (`grundlohnAm`), comme pour une Schicht. Sans
+ *  Kondition datée, il vaut mot pour mot `sd.loehne[maId].std`. */
 export function bueroMonat(eintraege, sd, monat) {
   const je = {};
   for (const e of eintraege || []) {
     if (String(e.datum || "").slice(0, 7) !== monat) continue;
-    const satz = Number(((sd && sd.loehne || {})[e.maId] || {}).std || 0);
+    const satz = grundlohnAm(sd, e.maId, e.datum); // E2b : le Grundlohn du JOUR de l'écriture
     if (!je[e.maId]) je[e.maId] = { stunden: 0, betrag: 0, eintraege: 0 };
     je[e.maId].stunden = Math.round((je[e.maId].stunden + (+e.stunden || 0)) * 100) / 100;
     je[e.maId].betrag = Math.round((je[e.maId].betrag + (+e.stunden || 0) * satz) * 100) / 100;
@@ -805,7 +808,7 @@ export function bueroLohnMonat(eintraege, sd, monat, konfig = {}) {
     je[e.maId].erfasst = Math.round((je[e.maId].erfasst + (+e.stunden || 0)) * 100) / 100;
     je[e.maId].eintraege++;
     if (!e.geprueft) continue;                       // non validé : ne fait pas foi
-    const satz = Number(((sd && sd.loehne || {})[e.maId] || {}).std || 0);
+    const satz = grundlohnAm(sd, e.maId, e.datum); // E2b : le Grundlohn du JOUR de l'écriture
     je[e.maId].stunden = Math.round((je[e.maId].stunden + (+e.stunden || 0)) * 100) / 100;
     je[e.maId].betrag = Math.round((je[e.maId].betrag + (+e.stunden || 0) * satz) * 100) / 100;
   }

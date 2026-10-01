@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-26T02:37:51.023Z",
+  "joue_le": "2026-10-01T16:10:56.455Z",
   "rapport": "VT2609-RZ-verwaltung-rz-be-verwaltung.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-verwaltung --filtre rz-be-verwaltung",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -9,375 +9,25 @@
     {
       "nom": "rz-be-verwaltung",
       "origine": "VT2609 · bloc BE (BE-PLAN.json, profil verwaltung)",
-      "verdict": "ROUGE",
-      "assertions": [
-        {
-          "ok": true,
-          "phrase": "session connectée"
-        },
-        {
-          "ok": true,
-          "phrase": "Administrator actif"
-        },
-        {
-          "ok": true,
-          "phrase": "BE|verwaltung|verwaltung-urlaub-vorlage · Urlaub-Verwaltung › « 📤 Vorlage hochladen » — le formulaire officiel : PASS"
-        },
-        {
-          "ok": false,
-          "phrase": "2 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
-        }
-      ],
-      "mesures": {
-        "build_beim_start": {
-          "serviert": "FfATYDj5",
-          "seite": "FfATYDj5",
-          "nachgeladen": 0
-        },
-        "sprache": {
-          "gesetzt": false,
-          "vorher": "de",
-          "nachher": "de",
-          "grund": "déjà dans cette langue"
-        },
-        "sw_ruhe": {
-          "ok": true,
-          "navigiert": false,
-          "s": 0,
-          "stand": {
-            "seite": "FfATYDj5",
-            "marke": "muxthzm5f0aef",
-            "servi": "FfATYDj5",
-            "sw": "da",
-            "aktiv": true,
-            "installing": false,
-            "waiting": false,
-            "build": "FfATYDj5",
-            "kontrolliert": true
-          },
-          "servi": "FfATYDj5",
-          "wie": "service worker au build de la page (FfATYDj5)"
-        },
-        "ladewache_geschlossen": {
-          "geschlossen": true,
-          "wo": "anfang",
-          "seit_navigation_ms": 6110,
-          "geprueft": 1,
-          "x": 242,
-          "y": 75,
-          "ziel": "DIV.content",
-          "druck_auf": "DIV.content",
-          "unveraendert": {
-            "adresse": true,
-            "fokus": true,
-            "fenster": true
-          }
-        },
-        "bloc-be": {
-          "profil": "verwaltung",
-          "gefragt": 1,
-          "bekannt": 35
-        },
-        "navi_wahl_personal_kosten_urlaub": {
-          "wo": "data-view",
-          "imGruppe": 7,
-          "imMenu": 24
-        },
-        "ladewache_geschlossen_2": {
-          "geschlossen": true,
-          "wo": "navi",
-          "seit_navigation_ms": 2222,
-          "geprueft": 1,
-          "x": 242,
-          "y": 75,
-          "ziel": "DIV.content",
-          "druck_auf": "DIV.content",
-          "unveraendert": {
-            "adresse": true,
-            "fokus": true,
-            "fenster": true
-          }
-        },
-        "ladewache_geschlossen_3": {
-          "geschlossen": true,
-          "wo": "navi",
-          "seit_navigation_ms": 4564,
-          "geprueft": 1,
-          "x": 242,
-          "y": 75,
-          "ziel": "DIV.content",
-          "druck_auf": "DIV.content",
-          "unveraendert": {
-            "adresse": true,
-            "fokus": true,
-            "fenster": true
-          }
-        },
-        "geste:BE|verwaltung|verwaltung-urlaub-vorlage": {
-          "statut": "PASS",
-          "lu": {
-            "ecran": {
-              "ok": true,
-              "wie": "libelle actif",
-              "aktiv": "Urlaub"
-            },
-            "vorher": {
-              "vorlage_zeile": "📄 Urlaubsantrag-Vorlage: noch keine — bitte hochladen; die Mitarbeiter laden sie herunter, füllen sie aus und reichen sie mit dem Antrag ein. 📤 Vorlage hochladen",
-              "vorlage_datei": null
-            },
-            "rueckweg_zeuge": "urlaubvorlage-entfernen",
-            "schluss_phase": "spielen",
-            "datei": "VT2609 BE verwaltung urlaub-vorlage HS5531.png",
-            "gesetzt": {
-              "r": {
-                "knopf": "📎 VT2609 BE verwaltung urlaub-vorlage HS5531.png",
-                "zeile": "📄 Urlaubsantrag-Vorlage:📎 VT2609 BE verwaltung urlaub-vorlage HS5531.png· p-rolle-verwaltung@josan-test.invalid · 07.10.2026, 10:00🗑 Vorlage entfernen📤 Vorlage hochladen"
-              },
-              "toasts": [],
-              "nach_s": 1
-            },
-            "nach_neuladen": {
-              "vorlage_zeile": "📄 Urlaubsantrag-Vorlage: 📎 VT2609 BE verwaltung urlaub-vorlage HS5531.png · p-rolle-verwaltung@josan-test.invalid · 07.10.2026, 10:00 🗑 Vorlage entfernen 📤 Vorlage hochladen",
-              "vorlage_zeile_roh": "📄 Urlaubsantrag-Vorlage:📎 VT2609 BE verwaltung urlaub-vorlage HS5531.png· p-rolle-verwaltung@josan-test.invalid · 07.10.2026, 10:00🗑 Vorlage entfernen📤 Vorlage hochladen",
-              "vorlage_datei": "📎 VT2609 BE verwaltung urlaub-vorlage HS5531.png",
-              "datei_feld": true,
-              "verfall_knopf": true,
-              "verfall_testid": "verfall-zurueck-2026",
-              "verfall_bandeau": "⚠ Der Verfall des Vorjahres-Übertrags ist für dieses Jahr gebucht · 07.10.2026, 10:07 ↩ Verfall aufheben",
-              "zeilen": [
-                {
-                  "i": 0,
-                  "mitarbeiter": "🏖 BE-Probe Verwaltung",
-                  "anspruch": "—",
-                  "anspruch_titel": "",
-                  "genommen": "0",
-                  "uebertrag": "0",
-                  "rest": "—",
-                  "verfaellt": "30.03.2026",
-                  "bearbeitbar": true,
-                  "in_bearbeitung": false
-                },
-                {
-                  "i": 1,
-                  "mitarbeiter": "🏖 M01 Jonas Weber",
-                  "anspruch": "28",
-                  "anspruch_titel": "",
-                  "genommen": "7",
-                  "uebertrag": "1VERFALLEN",
-                  "rest": "21",
-                  "verfaellt": "30.03.2026",
-                  "bearbeitbar": true,
-                  "in_bearbeitung": false
-                },
-                {
-                  "i": 2,
-                  "mitarbeiter": "🏖 M02 Emre Kaya",
-                  "anspruch": "28",
-                  "anspruch_titel": "",
-                  "genommen": "7",
-                  "uebertrag": "1VERFALLEN",
-                  "rest": "21",
-                  "verfaellt": "30.03.2026",
-                  "bearbeitbar": true,
-                  "in_bearbeitung": false
-                },
-                {
-                  "i": 3,
-                  "mitarbeiter": "🏖 M03 Camille Perrin",
-                  "anspruch": "28",
-                  "anspruch_titel": "",
-                  "genommen": "7",
-                  "uebertrag": "1VERFALLEN",
-                  "rest": "21",
-                  "verfaellt": "30.03.2026",
-                  "bearbeitbar": true,
-                  "in_bearbeitung": false
-                },
-                {
-                  "i": 4,
-                  "mitarbeiter": "🏖 M04 Oliver Grant",
-                  "anspruch": "28",
-                  "anspruch_titel": "",
-                  "genommen": "6",
-                  "uebertrag": "1VERFALLEN",
-                  "rest": "22",
-                  "verfaellt": "30.03.2026",
-                  "bearbeitbar": true,
-                  "in_bearbeitung": false
-                },
-                {
-                  "i": 5,
-                  "mitarbeiter": "🏖 M05 Lukas Brandt",
-                  "anspruch": "28",
-                  "anspruch_titel": "",
-                  "genommen": "6",
-                  "uebertrag": "1VERFALLEN",
-                  "rest": "22",
-                  "verfaellt": "30.03.2026",
-                  "bearbeitbar": true,
-                  "in_bearbeitung": false
-                },
-                {
-                  "i": 6,
-                  "mitarbeiter": "🏖 M06 Andrei Popescu",
-                  "anspruch": "28",
-                  "anspruch_titel": "",
-                  "genommen": "6",
-                  "uebertrag": "1VERFALLEN",
-                  "rest": "22",
-                  "verfaellt": "30.03.2026",
-                  "bearbeitbar": true,
-                  "in_bearbeitung": false
-                },
-                {
-                  "i": 7,
-                  "mitarbeiter": "🏖 M07 Kamil Nowak",
-                  "anspruch": "28",
-                  "anspruch_titel": "",
-                  "genommen": "6",
-                  "uebertrag": "1VERFALLEN",
-                  "rest": "22",
-                  "verfaellt": "30.03.2026",
-                  "bearbeitbar": true,
-                  "in_bearbeitung": false
-                },
-                {
-                  "i": 8,
-                  "mitarbeiter": "🏖 M08 Léa Martin",
-                  "anspruch": "28",
-                  "anspruch_titel": "",
-                  "genommen": "6",
-                  "uebertrag": "1VERFALLEN",
-                  "rest": "22",
-                  "verfaellt": "30.03.2026",
-                  "bearbeitbar": true,
-                  "in_bearbeitung": false
-                },
-                {
-                  "i": 9,
-                  "mitarbeiter": "🏖 M09 Mehmet Yıldız",
-                  "anspruch": "28",
-                  "anspruch_titel": "",
-                  "genommen": "6",
-                  "uebertrag": "1VERFALLEN",
-                  "rest": "22",
-                  "verfaellt": "30.03.2026",
-                  "bearbeitbar": true,
-                  "in_bearbeitung": false
-                },
-                {
-                  "i": 10,
-                  "mitarbeiter": "🏖 M10 Tobias Reim",
-                  "anspruch": "28",
-                  "anspruch_titel": "",
-                  "genommen": "6",
-                  "uebertrag": "1VERFALLEN",
-                  "rest": "22",
-                  "verfaellt": "30.03.2026",
-                  "bearbeitbar": true,
-                  "in_bearbeitung": false
-                },
-                {
-                  "i": 11,
-                  "mitarbeiter": "🏖 M11 Sarah Collins",
-                  "anspruch": "28",
-                  "anspruch_titel": "",
-                  "genommen": "6",
-                  "uebertrag": "1VERFALLEN",
-                  "rest": "22",
-                  "verfaellt": "30.03.2026",
-                  "bearbeitbar": true,
-                  "in_bearbeitung": false
-                },
-                {
-                  "i": 12,
-                  "mitarbeiter": "🏖 M12 Ioana Dumitru",
-                  "anspruch": "14",
-                  "anspruch_titel": "",
-                  "genommen": "6",
-                  "uebertrag": "1VERFALLEN",
-                  "rest": "8",
-                  "verfaellt": "30.03.2026",
-                  "bearbeitbar": true,
-                  "in_bearbeitung": false
-                },
-                {
-                  "i": 13,
-                  "mitarbeiter": "🏖 M13 Piotr Zieliński",
-                  "anspruch": "28",
-                  "anspruch_titel": "",
-                  "genommen": "6",
-                  "uebertrag": "1VERFALLEN",
-                  "rest": "22",
-                  "verfaellt": "30.03.2026",
-                  "bearbeitbar": true,
-                  "in_bearbeitung": false
-                },
-                {
-                  "i": 14,
-                  "mitarbeiter": "🏖 M14 Stefan Huber",
-                  "anspruch": "28",
-                  "anspruch_titel": "",
-                  "genommen": "6",
-                  "uebertrag": "1VERFALLEN",
-                  "rest": "22",
-                  "verfaellt": "30.03.2026",
-                  "bearbeitbar": true,
-                  "in_bearbeitung": false
-                },
-                {
-                  "i": 15,
-                  "mitarbeiter": "🏖 M15 Burak Şahin",
-                  "anspruch": "28",
-                  "anspruch_titel": "",
-                  "genommen": "7",
-                  "uebertrag": "2VERFALLEN",
-                  "rest": "21",
-                  "verfaellt": "30.03.2026",
-                  "bearbeitbar": true,
-                  "in_bearbeitung": false
-                }
-              ]
-            },
-            "entfernt": {
-              "ok": true,
-              "boite": {
-                "titel": "🗑 Urlaubsantrag-Vorlage entfernen — Grund ist Pflicht ×",
-                "text": "VT2609 BE verwaltung urlaub-vorlage HS5531.png",
-                "details": "Die Mitarbeiter finden danach keine Vorlage mehr beim Urlaubsantrag, bis eine neue hochgeladen wird. Die Datei wird gelöscht; im Verlauf bleibt stehen, welche Vorlage entfernt wurde, durch wen und warum.",
-                "eingabe": true,
-                "wort": null
-              },
-              "zeile_vorher_neuladen": "📄 Urlaubsantrag-Vorlage:noch keine — bitte hochladen; die Mitarbeiter laden sie herunter, füllen sie aus und reichen sie mit dem Antrag ein.📤 Vorlage hochladen",
-              "zeile_nachher": "📄 Urlaubsantrag-Vorlage: noch keine — bitte hochladen; die Mitarbeiter laden sie herunter, füllen sie aus und reichen sie mit dem Antrag ein. 📤 Vorlage hochladen",
-              "gesagt": []
-            }
-          },
-          "grund": "",
-          "be": [
-            "verwaltung-urlaub-vorlage"
-          ]
-        }
-      },
-      "console_erreurs": [
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
-        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen"
-      ],
-      "ladungen": 4
+      "verdict": "UEBERSPRUNGEN",
+      "assertions": [],
+      "mesures": {},
+      "console_erreurs": [],
+      "motif": "SANS MESURE : ecran INDECIS apres 313.9 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)",
+      "ohne_messung": true
     }
   ],
-  "verdict": "ROUGE",
+  "verdict": "OHNE MESSUNG",
   "kamera": null,
-  "sitzung": "VIVANTE",
+  "sitzung": "UNBEKANNT",
   "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-verwaltung",
   "sitzung_schirm": {
-    "gesetzt": true,
-    "lebt": true,
-    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
-    "zustand": "angemeldet",
-    "sekunden": 1,
+    "gesetzt": false,
+    "lebt": false,
+    "zustand": "unentschieden",
+    "sekunden": 313.9,
     "gesehen": {
-      "seitenleiste": true,
+      "seitenleiste": false,
       "maApp": false,
       "maOhneAkte": false,
       "profilwahl": false,
@@ -385,19 +35,20 @@
       "neuesPasswort": false,
       "keinZugang": false,
       "keinNetz": false,
-      "titel": "? · Guten Morgen 👋 · ✕"
+      "titel": "JOSAN · COCKPIT · WIRD GELADEN"
     },
     "profilwahlDurchschritten": false,
-    "lesefehler": null,
+    "lesefehler": "Execution context was destroyed, most likely because of a navigation.",
     "jetonLebt": true,
     "geplant_sekunden": 150,
-    "ohneMessung": false,
-    "sprungGrund": null
+    "ohneMessung": true,
+    "grund": "l'ecran n'a pas fini de se poser en 150 s (dernier etat lu : unentschieden, derniere lecture en erreur : Execution context was destroyed, most likely because of a navigation.)",
+    "sprungGrund": "SANS MESURE : ecran INDECIS apres 313.9 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)"
   },
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-26T03:32:36.000Z",
+    "echeance": "2026-10-01T17:11:01.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"
@@ -415,14 +66,24 @@
     "durch_die_garde": false,
     "ladewache": null
   },
+  "ohne_messung": {
+    "warum": "SANS MESURE : ecran INDECIS apres 313.9 s (etat « unentschieden »), JETON VALIDE dans le profil (jeton encore valide) — l'app n'a pas fini de se poser, la session n'est PAS declaree absente et aucun vert ne se rend sur ce lauf (K-1713)",
+    "uebersprungen": 1,
+    "ohne_objekt": 0,
+    "ohne_objekt_sondes": [],
+    "daumen_ohne_zaehlung": [],
+    "gespielt": 0,
+    "geplant": 1,
+    "fuer_den_leser": "SANS MESURE n'est ni un vert ni un rouge de l'app : c'est un ROUGE D'INSTRUMENT. La Porte (P5/P7) et la ronde du couloir A ne deploient rien sur ce lauf et ne concluent rien de la production."
+  },
   "takt_couloir_a_min": 180,
   "ladungen": {
-    "app": 5,
-    "garde": 1,
+    "app": 2,
+    "garde": 2,
     "fremd": 0,
-    "sondes_die_luden": 1,
-    "je_sonde": 4,
-    "hochrechnung_je_tag": 40,
+    "sondes_die_luden": 0,
+    "je_sonde": 0,
+    "hochrechnung_je_tag": 16,
     "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
     "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
   }

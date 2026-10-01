@@ -2307,32 +2307,63 @@
    ],
    "anker": [
     "unterkunft-entscheidung",
+    "unterkunft-entscheidung.bilanz",
     "unterkunft-entscheidung.fall",
+    "unterkunft-entscheidung.fall.aktion",
     "unterkunft-entscheidung.fall.angebot.fix",
+    "unterkunft-entscheidung.fall.angebot.geprueft",
+    "unterkunft-entscheidung.fall.angebot.gesamt",
     "unterkunft-entscheidung.fall.angebot.haus",
+    "unterkunft-entscheidung.fall.angebot.kapazitaet",
+    "unterkunft-entscheidung.fall.angebot.lien",
     "unterkunft-entscheidung.fall.angebot.lokal",
     "unterkunft-entscheidung.fall.angebot.name",
     "unterkunft-entscheidung.fall.angebot.preis",
     "unterkunft-entscheidung.fall.angebot.quelle",
     "unterkunft-entscheidung.fall.angebot.storno",
+    "unterkunft-entscheidung.fall.angebot.storno-bedingungen",
+    "unterkunft-entscheidung.fall.bekannt",
+    "unterkunft-entscheidung.fall.bekannt.uebernehmen",
+    "unterkunft-entscheidung.fall.bilanz",
     "unterkunft-entscheidung.fall.dringlichkeit",
     "unterkunft-entscheidung.fall.entfernung",
     "unterkunft-entscheidung.fall.ersparnis",
+    "unterkunft-entscheidung.fall.fahrlast",
     "unterkunft-entscheidung.fall.fahrt",
+    "unterkunft-entscheidung.fall.fahrt-grund",
     "unterkunft-entscheidung.fall.fehler",
     "unterkunft-entscheidung.fall.festgehalten",
     "unterkunft-entscheidung.fall.festhalten",
+    "unterkunft-entscheidung.fall.grenze",
     "unterkunft-entscheidung.fall.grund",
+    "unterkunft-entscheidung.fall.manuell",
     "unterkunft-entscheidung.fall.messen",
+    "unterkunft-entscheidung.fall.motiv",
     "unterkunft-entscheidung.fall.naechte",
+    "unterkunft-entscheidung.fall.rueckblick",
+    "unterkunft-entscheidung.fall.rueckblick.speichern",
+    "unterkunft-entscheidung.fall.schritt",
+    "unterkunft-entscheidung.fall.schritt.weiter",
+    "unterkunft-entscheidung.fall.schritt.zurueck",
     "unterkunft-entscheidung.fall.stand",
+    "unterkunft-entscheidung.fall.start-unterkunft",
     "unterkunft-entscheidung.fall.suche",
+    "unterkunft-entscheidung.fall.suche.fiche",
+    "unterkunft-entscheidung.fall.tankgeld",
     "unterkunft-entscheidung.fall.unterkunft",
+    "unterkunft-entscheidung.fall.verbund",
     "unterkunft-entscheidung.fall.zuordnen",
     "unterkunft-entscheidung.fall.zuruecknehmen",
+    "unterkunft-entscheidung.kandidat-neu",
+    "unterkunft-entscheidung.kandidat-neu.anlegen",
     "unterkunft-entscheidung.leer",
     "unterkunft-entscheidung.liste",
-    "unterkunft-entscheidung.parameter"
+    "unterkunft-entscheidung.parameter",
+    "unterkunft-entscheidung.parameter.bestaetigen",
+    "unterkunft-entscheidung.parameter.bestaetigen.grund",
+    "unterkunft-entscheidung.parameter.fehler",
+    "unterkunft-entscheidung.regel-fehlt",
+    "unterkunft-entscheidung.regel-kraftstoff"
    ],
    "ankerGabarit": [
     {
@@ -2343,7 +2374,22 @@
     {
      "praefix": "unterkunft-entscheidung.parameter.",
      "beispiel": "unterkunft-entscheidung.parameter.kmSatzEuro",
-     "was": "un des sept paramètres de la clause 224, par son champ"
+     "was": "un des paramètres de la clause 224 ou du Tankgeld, par son champ"
+    },
+    {
+     "praefix": "unterkunft-entscheidung.filter.",
+     "beispiel": "unterkunft-entscheidung.filter.unterkunft-pruefen",
+     "was": "un filtre d'orientation du concept du 30.09"
+    },
+    {
+     "praefix": "unterkunft-entscheidung.fall.suche.",
+     "beispiel": "unterkunft-entscheidung.fall.suche.booking",
+     "was": "une porte de recherche externe (booking, airbnb)"
+    },
+    {
+     "praefix": "unterkunft-entscheidung.fall.rueckblick.",
+     "beispiel": "unterkunft-entscheidung.fall.rueckblick.wieder",
+     "was": "le retour de fin de séjour (wieder, nicht-wieder)"
     }
    ],
    "rezepte": [
@@ -2365,6 +2411,210 @@
      ],
      "lesen": [
       "fall.festgehalten nomme le choix, la raison et l'acteur ; aucune réservation externe n'est déclenchée ; la reprise sans motif est refusée et le dit ; fall.zuordnen n'apparaît que pour une maison de JOSAN, jamais pour une offre externe."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unterkunft-uebersicht",
+   "titel": "Unterkunft-Übersicht — les quatre chiffres qui commandent, ce qui coûte pour rien, et les occupations à relancer",
+   "geboren": "2026-08-07 (l'écran) · 2026-10-01 (ses prises)",
+   "klausel": "311 (le redessin et ses prises), 232 (ancres et recettes), le concept Unterkunft du 07.08 (§4.4, §8, §13)",
+   "phase": "clause 311 · fenêtre 2 (les ancres avant le redessin)",
+   "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
+   "profile": [
+    "unterkunft",
+    "einsatzleiter",
+    "teamleiter",
+    "verwaltung",
+    "chefin",
+    "master"
+   ],
+   "tueren": [
+    {
+     "weg": "UNTERKUNFT > onglet « Übersicht »",
+     "sicht": "unterkunft",
+     "wirt": "src/modules/unterkunft/components/UnterkunftBereich.jsx",
+     "anker": [
+      "unterkunft.seg-uebersicht"
+     ]
+    }
+   ],
+   "anker": [
+    "unterkunft.uebersicht.alarm",
+    "unterkunft.uebersicht.nachfassen.geste",
+    "unterkunft.uebersicht.kennzahl.fristen",
+    "unterkunft.uebersicht.kennzahl.kapazitaet",
+    "unterkunft.uebersicht.kennzahl.leerstand",
+    "unterkunft.uebersicht.kennzahl.miete",
+    "unterkunft.uebersicht.kennzahlen",
+    "unterkunft.uebersicht.leer",
+    "unterkunft.uebersicht.nachfassen",
+    "unterkunft.uebersicht.optimierung",
+    "unterkunft.uebersicht.verluste"
+   ],
+   "rezepte": [
+    {
+     "id": "uu-r1",
+     "titel": "Les quatre chiffres-clés se lisent, et aucun ne cache ce qu'il additionne",
+     "gesten": [
+      "Ouvrir UNTERKUNFT > « Übersicht » sur la démo et lire unterkunft.uebersicht.kennzahlen."
+     ],
+     "lesen": [
+      "unterkunft.uebersicht.kennzahl.kapazitaet dit occupées sur totales, et les places RÉSERVÉES se disent à côté au lieu de disparaître entre deux nombres (n°97, n°106) ; kennzahl.miete et kennzahl.leerstand portent la forme allemande des montants ; kennzahl.fristen compte les deux moitiés du fait (n°256)."
+     ]
+    },
+    {
+     "id": "uu-r2",
+     "titel": "Un parc vide le DIT, et les trois panneaux n'apparaissent que s'ils ont un objet",
+     "gesten": [
+      "Ouvrir l'écran sur un monde sans aucun logement, puis sur la démo."
+     ],
+     "lesen": [
+      "sans logement, unterkunft.uebersicht.leer porte sa phrase et son icône, et aucun panneau ne s'ouvre ; avec la démo, unterkunft.uebersicht.optimierung, .verluste et .nachfassen portent chacun le compte de TOUTES leurs sources (n°103) ."
+     ]
+    },
+    {
+     "id": "uu-r3",
+     "titel": "Une ligne d'alerte est une PORTE, et une ligne qui ne mène nulle part n'en a pas l'air",
+     "gesten": [
+      "Cliquer une unterkunft.uebersicht.alarm (ou Entrée / Espace dessus, elle porte role=button et tabIndex)."
+     ],
+     "lesen": [
+      "l'onglet passe à « Unterkünfte » sur la maison nommée, et unterkunft.haeuser.fokus dit « Aus der Übersicht geöffnet » avec son nom et sa porte de sortie « alle Unterkünfte zeigen » ; une maison supprimée entre-temps ne vide pas l'écran, la liste entière revient (C-10) ; une ligne SANS identifiant de maison garde la classe .drow seule, sans role=button — un bouton qui ne fait rien est pire que pas de bouton."
+     ]
+    },
+    {
+     "id": "uu-r4",
+     "titel": "« Noch aktuell » est une QUESTION, pas une résiliation, et un lit libre ne demande rien",
+     "gesten": [
+      "Dans unterkunft.uebersicht.nachfassen, presser unterkunft.uebersicht.nachfassen.geste sur une ligne « fällig »."
+     ],
+     "lesen": [
+      "le toast dit « ✓ Belegung nachgefasst — weiterhin aktuell » ; le bouton reste inactif pendant l'écriture (une seule relance à la fois) ; l'occupation n'est ni déplacée ni clôturée, et la ligne repart de la relance suivante (toutes les NACHFASS_STUNDEN) ; les lignes « stumm » portent « frei, keine Nachfrage » et AUCUN bouton — un lit libre ne se fait pas demander s'il est encore occupé."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "unterkunft-haeuser",
+   "titel": "Unterkünfte — la carte de chaque logement, son contrat, son occupation et son loyer, et la porte de création",
+   "geboren": "2026-08-07 (l'écran) · 2026-10-01 (ses prises)",
+   "klausel": "311 (le redessin et ses prises), 232 (ancres et recettes), le concept Unterkunft du 07.08 (§5A, §13)",
+   "phase": "clause 311 · fenêtre 2 (les ancres avant le redessin)",
+   "datei": "src/modules/unterkunft/components/UnterkunftHaeuser.jsx",
+   "profile": [
+    "unterkunft",
+    "verwaltung",
+    "chefin",
+    "master"
+   ],
+   "tueren": [
+    {
+     "weg": "UNTERKUNFT > onglet « Unterkünfte »",
+     "sicht": "unterkunft",
+     "wirt": "src/modules/unterkunft/components/UnterkunftBereich.jsx",
+     "anker": [
+      "unterkunft.seg-haeuser"
+     ]
+    }
+   ],
+   "anker": [
+    "unterkunft.haeuser",
+    "unterkunft.haeuser.fokus",
+    "unterkunft.haeuser.karte",
+    "unterkunft.haeuser.leer",
+    "unterkunft.haeuser.neu",
+    "unterkunft.haeuser.neu.anlegen",
+    "unterkunft.haeuser.karte.aendern",
+    "unterkunft.haeuser.karte.einquartieren",
+    "unterkunft.haeuser.karte.zahlung",
+    "unterkunft.haeuser.karte.km",
+    "unterkunft.haeuser.karte.status",
+    "unterkunft.haeuser.karte.loeschen",
+    "unterkunft.haeuser.aendern.speichern",
+    "unterkunft.haeuser.belegen.speichern",
+    "unterkunft.haeuser.zahlung.speichern"
+   ],
+   "rezepte": [
+    {
+     "id": "uh-r1",
+     "titel": "Une carte dit le prix de SON contrat et la période du MÊME contrat",
+     "gesten": [
+      "Ouvrir UNTERKUNFT > « Unterkünfte » et lire une unterkunft.haeuser.karte."
+     ],
+     "lesen": [
+      "le loyer et la période viennent du même engagement (n°253) ; la pastille d'occupation écrit le nombre qui fait sa couleur, places réservées comprises (n°99) ; un logement sans contrat ne montre pas un loyer de la fiche."
+     ]
+    },
+    {
+     "id": "uh-r2",
+     "titel": "Créer un logement est une écriture, et l'état vide a une forme",
+     "gesten": [
+      "Ouvrir l'écran sans droit d'écriture, puis avec ; ouvrir un monde sans logement."
+     ],
+     "lesen": [
+      "sans droit, unterkunft.haeuser.neu n'existe pas ; avec, unterkunft.haeuser.neu.anlegen porte son nom et refuse une fiche incomplète en le disant (le toast porte le motif du refus, jamais un échec muet) ; au succès, « Unterkunft angelegt ✓ » et la fiche se vide ; sans logement, unterkunft.haeuser.leer porte sa phrase au lieu d'une page blanche."
+     ]
+    },
+    {
+     "id": "uh-r3",
+     "titel": "Ce qu'on peut saisir, on peut le corriger — et seuls les champs CHANGÉS partent",
+     "gesten": [
+      "Presser unterkunft.haeuser.karte.aendern, modifier un seul champ, puis unterkunft.haeuser.aendern.speichern ; recommencer sans rien changer."
+     ],
+     "lesen": [
+      "le toast dit « Unterkunft geändert ✓ » suivi du NOMBRE de champs partis, et il vaut 1 quand un seul a bougé (le patch ne porte que les différences, nombres comparés comme nombres et textes élagués) ; sans aucune différence, « Nichts geändert » et aucune écriture au Verlauf ; le second appui sur karte.aendern referme le formulaire (n°176)."
+     ]
+    },
+    {
+     "id": "uh-r4",
+     "titel": "Loger quelqu'un : le nom s'écrit librement, le double lit AVERTIT et ne refuse pas",
+     "gesten": [
+      "Presser unterkunft.haeuser.karte.einquartieren, écrire un nom de Mitarbeiter connu AVEC un espace en trop, choisir un lit déjà occupé sur la même période, puis unterkunft.haeuser.belegen.speichern."
+     ],
+     "lesen": [
+      "l'espace en trop ne fait pas tomber l'homme dans la branche « sans compte » : son identifiant est gardé (gleicherName, n°319), donc sa cloche de logement lui parvient ; un lit déjà pris rend un toast « warn » qui NOMME le lit et les conflits, et l'occupation est tout de même écrite — elle n'est pas refusée (le conflit se dit, il ne bloque pas) ; un conflit de MAISON passe devant celui du lit ; sans conflit, « Belegt ✓ » suivi, s'il existe, du coût que l'acte entraîne."
+     ]
+    },
+    {
+     "id": "uh-r5",
+     "titel": "Un paiement propose le RESTE du mois, jamais le loyer entier, et zéro est un message",
+     "gesten": [
+      "Sur un mois déjà réglé en partie, presser unterkunft.haeuser.karte.zahlung, lire le montant proposé, changer de mois, puis unterkunft.haeuser.zahlung.speichern."
+     ],
+     "lesen": [
+      "le montant proposé est le RESTE du mois (restMieteFuerMonat, la même autorité que zahlungsStand) et jamais u.kostenMonat — un mois réglé à 900,00 € sur 1 600,00 € propose 700,00 €, pas 1 600,00 € (S54) ; un mois soldé propose 0, et ce zéro est le seul message vrai ; changer de mois change le montant ; au succès « Zahlung erfasst ✓ », et l'échéance existante est RENSEIGNÉE plutôt que doublée."
+     ]
+    },
+    {
+     "id": "uh-r6",
+     "titel": "La distance se calcule, et un calcul qui échoue dit pourquoi",
+     "gesten": [
+      "Presser unterkunft.haeuser.karte.km sur une maison dont l'adresse et la Baustelle sont renseignées, puis sur une maison sans adresse."
+     ],
+     "lesen": [
+      "au succès, le toast dit « Entfernung berechnet: » suivi des km, et la fiche porte la valeur ; à l'échec, le toast porte le MOTIF en « err » et la valeur précédente reste — jamais un zéro à la place d'un inconnu."
+     ]
+    },
+    {
+     "id": "uh-r7",
+     "titel": "Le statut se DÉCIDE, et « Voll » se reconnaît tout seul",
+     "gesten": [
+      "Changer unterkunft.haeuser.karte.status pour « Nicht verfügbar », puis remplir la maison jusqu'à sa capacité sans toucher au statut."
+     ],
+     "lesen": [
+      "le choix écrit et le toast dit « Status gesetzt ✓ » ; le champ porte son étiquette « Status » visible (et pas seulement un title, invisible au doigt) ; une maison pleine se lit « Voll » sans que personne l'ait décidé, et la pastille de la carte écrit le nombre qui fait sa couleur, places réservées comprises (n°99)."
+     ]
+    },
+    {
+     "id": "uh-r8",
+     "titel": "Supprimer nomme la maison, exige le mot, et ne ment pas sur ce qui part",
+     "gesten": [
+      "Presser unterkunft.haeuser.karte.loeschen et lire la question avant de répondre."
+     ],
+     "lesen": [
+      "la question NOMME la maison, se marque dangereuse et exige le mot (n°124) ; son texte dit ce qui part vraiment : les contrats NE partent pas avec elle (n°125 c), et l'écran Verträge le dit de son côté ; annuler ne touche à rien."
      ]
     }
    ]
@@ -2651,6 +2901,334 @@
    ]
   },
   {
+   "id": "datencenter-nachweis-paket",
+   "titel": "Datencenter : le Nachweis-Paket d'un Kasten et d'une période, avec sa couverture",
+   "geboren": "2026-10-01",
+   "klausel": "267 (le Datencenter source de tout document), R16 du concept DB (le paquet), 268 (l'app ne décide pas : un export réussi n'est pas un dossier complet)",
+   "phase": "K2 ⑤ (la couverture entre au paquet), K0 et K1 (le manifeste et sa somme)",
+   "datei": "src/modules/datencenter/components/DatencenterNachweisPaket.jsx",
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "lnb",
+    "verwaltung"
+   ],
+   "tueren": [
+    {
+     "weg": "DATEN > Datencenter > « Nachweis-Paket »",
+     "sicht": "datencenter",
+     "wirt": "src/modules/datencenter/components/DatencenterView.jsx",
+     "anker": [
+      "datencenter.nachweis-paket"
+     ]
+    }
+   ],
+   "anker": [
+    "datencenter.nachweis-paket",
+    "datencenter.nachweis-paket.kasten",
+    "datencenter.nachweis-paket.von",
+    "datencenter.nachweis-paket.bis",
+    "datencenter.nachweis-paket.vorbereiten",
+    "datencenter.nachweis-paket.stand",
+    "datencenter.nachweis-paket.deckung",
+    "datencenter.nachweis-paket.offen",
+    "datencenter.nachweis-paket.aussage"
+   ],
+   "ankerGabarit": [],
+   "rezepte": [
+    {
+     "id": "dcnp-r1",
+     "titel": "Le paquet porte sa couverture, et « vollständig » ne s'allume que sans lacune",
+     "gesten": [
+      "Dans datencenter.nachweis-paket, choisir un Kasten dans datencenter.nachweis-paket.kasten, une période dans datencenter.nachweis-paket.von et datencenter.nachweis-paket.bis, puis presser datencenter.nachweis-paket.vorbereiten."
+     ],
+     "lesen": [
+      "datencenter.nachweis-paket.stand porte le nombre de pièces et de lacunes et la pastille « nicht vollständig » tant qu'une lacune existe ; datencenter.nachweis-paket.deckung dit le résultat de couverture et « n / m Schichten gedeckt » ; datencenter.nachweis-paket.offen nomme le jour de chaque Schicht encore ouverte ; datencenter.nachweis-paket.aussage dit qu'un export réussi n'est pas un dossier complet. Le fichier JSON descend, et son manifeste ne porte plus la lacune « deckung_nicht_bewertet »."
+     ]
+    },
+    {
+     "id": "dcnp-r2",
+     "titel": "Sans choix, le bouton refuse en le disant",
+     "gesten": [
+      "Ouvrir datencenter.nachweis-paket sans rien choisir et survoler datencenter.nachweis-paket.vorbereiten."
+     ],
+     "lesen": [
+      "Le bouton est grisé et son title dit « Zuerst einen Kasten wählen. » ; après le choix du Kasten seul, « Zuerst den Zeitraum wählen. »."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nk-register",
+   "titel": "Abweichungen & Maßnahmen — le registre des écarts, et les six étapes de R13",
+   "geboren": "2026-10-01",
+   "klausel": "268 et 274 (le registre), 286 (les trois droits), 311 (le redessin), 301 (la vue aux quinze)",
+   "phase": "QM2 (l'écran), S5 (le module et ses onze portes)",
+   "datei": "src/modules/audit/components/NkRegister.jsx",
+   "profile": [
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "projektmanager",
+    "lohn",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "material",
+    "lnb",
+    "qm"
+   ],
+   "tueren": [
+    {
+     "weg": "QUALITÄT > Abweichungen & Maßnahmen",
+     "sicht": "abweichungen",
+     "wirt": "src/legacy/App.jsx",
+     "anker": [
+      "abweichungen.tor"
+     ]
+    }
+   ],
+   "anker": [
+    "nk.schirm",
+    "nk.kopf",
+    "nk.filter",
+    "nk.refus",
+    "nk.ungelesen",
+    "nk.leer",
+    "nk.liste",
+    "nk.dossier",
+    "nk.status",
+    "nk.herkunft",
+    "nk.fehlt",
+    "nk.schwere",
+    "nk.wesentlich",
+    "nk.sofort",
+    "nk.wirksamkeit",
+    "nk.massnahmen",
+    "nk.massnahme",
+    "nk.massnahme.stand",
+    "nk.geste.erfassen",
+    "nk.geste.bewerten",
+    "nk.geste.sofort",
+    "nk.geste.ursache",
+    "nk.geste.massnahme",
+    "nk.geste.korrektur",
+    "nk.geste.zuruecknehmen",
+    "nk.geste.wirksamkeit",
+    "nk.geste.schliessen",
+    "nk.geste.wiedereroeffnen",
+    "nk.panel.erfassen",
+    "nk.panel.bewerten",
+    "nk.panel.sofort",
+    "nk.panel.ursache",
+    "nk.panel.massnahme",
+    "nk.panel.korrektur",
+    "nk.panel.zuruecknehmen",
+    "nk.panel.wirksamkeit",
+    "nk.panel.schliessen",
+    "nk.panel.wiedereroeffnen",
+    "nk.panel.abbrechen",
+    "nk.panel.senden",
+    "nk.panel.herkunft",
+    "nk.panel.ziel-art",
+    "nk.panel.ziel",
+    "nk.panel.titel",
+    "nk.panel.beschreibung",
+    "nk.panel.schwere",
+    "nk.panel.wesentlich",
+    "nk.panel.begruendung",
+    "nk.panel.sofort-text",
+    "nk.panel.ergebnis",
+    "nk.panel.art",
+    "nk.panel.massnahme-text",
+    "nk.panel.verantwortlich",
+    "nk.panel.frist",
+    "nk.panel.korrektur-text",
+    "nk.panel.ruecknahmegrund",
+    "nk.panel.wirksam",
+    "nk.panel.nachweis",
+    "nk.panel.wirksamkeit-text",
+    "nk.panel.schliessen-text",
+    "nk.panel.oeffnungsgrund"
+   ],
+   "ankerGabarit": [],
+   "rezepte": [
+    {
+     "id": "nk-r1",
+     "titel": "Un registre non lu n'est pas un registre vide",
+     "gesten": [
+      "Ouvrir nk.schirm avant que la lecture du registre ait répondu."
+     ],
+     "lesen": [
+      "nk.ungelesen porte « nicht gemessen » ; nk.leer est ABSENT ; chaque compte de nk.filter porte « nicht gemessen » et non zéro."
+     ]
+    },
+    {
+     "id": "nk-r2",
+     "titel": "Les six étapes, dans l'ordre, et la clôture qui se refuse",
+     "gesten": [
+      "Avec un profil qui tient le domaine : nk.geste.erfassen, remplir nk.panel.herkunft, nk.panel.ziel, nk.panel.titel, puis nk.panel.senden.",
+      "Sur le dossier né : nk.geste.bewerten, puis nk.geste.massnahme, puis nk.geste.korrektur sur la mesure, puis nk.geste.schliessen."
+     ],
+     "lesen": [
+      "Après la saisie, nk.dossier porte data-stand=\"erfasst\" et nk.fehlt.bewertung est rendu.",
+      "Après la correction déclarée, data-stand=\"korrektur_gemeldet\" et nk.fehlt.wirksamkeit est TOUJOURS rendu.",
+      "La clôture est refusée : nk.refus porte le code wirksamkeit_offen et son texte dit qu'une correction déclarée ne ferme rien."
+     ]
+    },
+    {
+     "id": "nk-r3",
+     "titel": "Un geste que la matrice refuse est fermé, et il dit quel domaine le refuse",
+     "gesten": [
+      "Ouvrir nk.schirm avec le profil Qualitätsmanagement, sur un dossier ouvert."
+     ],
+     "lesen": [
+      "nk.geste.bewerten est actif — évaluer est sa matière.",
+      "nk.geste.schliessen est désactivé, et son title nomme le domaine « Nichtkonformität abschließen »."
+     ]
+    },
+    {
+     "id": "nk-r4",
+     "titel": "Celui qui ne peut que signaler ne voit que ce qu'il a signalé",
+     "gesten": [
+      "Faire naître un dossier avec un profil qui tient le domaine.",
+      "Rouvrir nk.schirm avec un profil qui n'a que le droit de signaler."
+     ],
+     "lesen": [
+      "nk.geste.erfassen est ACTIF pour lui : signaler est ouvert à tous les profils.",
+      "Le dossier d'autrui n'est pas rendu ; seul le sien l'est. nk.leer s'il n'a rien signalé, et jamais nk.ungelesen — la liste a bien été lue."
+     ]
+    },
+    {
+     "id": "nk-r5",
+     "titel": "L'efficacité se vérifie à part, et elle peut conclure que la mesure n'a pas agi",
+     "gesten": [
+      "Sur un dossier dont la correction est déclarée : nk.geste.wirksamkeit, choisir « Nein, nicht wirksam » dans nk.panel.wirksam, remplir nk.panel.nachweis, puis nk.panel.senden."
+     ],
+     "lesen": [
+      "nk.dossier porte data-stand=\"wirksamkeit_fehlgeschlagen\" ; nk.status dit « Maßnahme nicht wirksam » ; la clôture reste refusée et nk.refus le dit."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ln-unterwegs",
+   "titel": "Unterwegs — la Mappe du jour sans réseau, et les gestes qui attendent le serveur",
+   "geboren": "2026-10-01",
+   "klausel": "Wortlaut 263, 274, 276 ; concept LN digital v1 §8 ; entreprise vivante v1 §13",
+   "phase": "L · L6 (le stockage local, la file des gestes, la synchronisation)",
+   "datei": "src/components/UnterwegsLeiste.jsx",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "tueren": [
+    {
+     "weg": "Vue Mitarbeiter > onglet « Heute » > en tête de la Sakra-Mappe",
+     "sicht": "ma",
+     "wirt": "src/components/SakraMappe.jsx",
+     "anker": [
+      "sakra-mappe-unterwegs-tor"
+     ]
+    }
+   ],
+   "anker": [
+    "ln-unterwegs",
+    "ln-unterwegs-lesestand",
+    "ln-unterwegs-gelesen-am",
+    "ln-unterwegs-nicht-gelesen",
+    "ln-unterwegs-laedt",
+    "ln-unterwegs-kopie",
+    "ln-unterwegs-kopie-fehlt",
+    "ln-unterwegs-schichten",
+    "ln-unterwegs-schicht",
+    "ln-unterwegs-dokument-oeffnen",
+    "ln-unterwegs-dokumente-ungelesen",
+    "ln-unterwegs-gesten",
+    "ln-unterwegs-geste",
+    "ln-unterwegs-status",
+    "ln-unterwegs-geste-zeit",
+    "ln-unterwegs-reexamen",
+    "ln-unterwegs-abgelehnt",
+    "ln-unterwegs-verwerfen",
+    "ln-unterwegs-verwerfen-grund",
+    "ln-unterwegs-verwerfen-bestaetigen",
+    "ln-unterwegs-papierkorb",
+    "ln-unterwegs-wiederherstellen",
+    "ln-unterwegs-uebertragen",
+    "ln-unterwegs-ergebnis",
+    "ln-unterwegs-fremd",
+    "ln-unterwegs-gesten-unlesbar"
+   ],
+   "ankerGabarit": [],
+   "rezepte": [
+    {
+     "id": "uw-r1",
+     "titel": "Avec réseau, la Mappe du jour est gardée sur l'appareil et le dit",
+     "gesten": [
+      "En profil Mitarbeiter planifié en 150 SA, ouvrir « Heute » avec réseau, sur une Schicht qui porte un Leistungsnachweis InfraGO."
+     ],
+     "lesen": [
+      "ln-unterwegs-lesestand dit « Vom Server gelesen. » ; ln-unterwegs-kopie dit « Für unterwegs auf diesem Gerät gespeichert » avec l'heure ; le localStorage porte unterwegs:mappe avec ce seul document, et aucun document d'une autre Schicht."
+     ]
+    },
+    {
+     "id": "uw-r2",
+     "titel": "Sans réseau, la Mappe vient de l'appareil avec sa date ; sans copie, « nicht gelesen » avec la cause",
+     "gesten": [
+      "Couper le réseau (mode avion), recharger « Heute » ; puis effacer unterwegs:mappe et recharger encore."
+     ],
+     "lesen": [
+      "D'abord ln-unterwegs-gelesen-am écrit « gelesen am » et l'heure de la lecture, et la section Dokumente montre le document ; ensuite ln-unterwegs-nicht-gelesen écrit « nicht gelesen » et « Kein Netz, und auf diesem Gerät liegt keine Mappe von heute. », et JAMAIS sakra-mappe-dokumente-leer."
+     ]
+    },
+    {
+     "id": "uw-r3",
+     "titel": "Signer sans réseau : « lokal erfasst, nicht bestätigt », l'heure du geste, rien de « gespeichert »",
+     "gesten": [
+      "Sans réseau, ouvrir le document depuis la Mappe, signer la zone SAKRA et presser dokument.unterschrift-speichern ; fermer l'onglet, le rouvrir sans réseau."
+     ],
+     "lesen": [
+      "Le toast dit « Lokal erfasst, nicht bestätigt » ; ma-dokument-unterwegs-geste porte la pastille « lokal erfasst, nicht bestätigt » et « erfasst am » à l'heure du trait ; après réouverture ln-unterwegs-geste est toujours là ; nulle part « Unterschrift gespeichert. »."
+     ]
+    },
+    {
+     "id": "uw-r4",
+     "titel": "Le réseau revient : la signature part par la porte et se confirme",
+     "gesten": [
+      "Rétablir le réseau, attendre l'événement online ou presser ln-unterwegs-uebertragen."
+     ],
+     "lesen": [
+      "ln-unterwegs-geste disparaît de la liste et ln-unterwegs-bestaetigt compte « 1 vom Server bestätigt » ; la fiche du document porte la signature avec l'heure du geste et l'identifiant d'événement."
+     ]
+    },
+    {
+     "id": "uw-r5",
+     "titel": "Un conflit est nommé, jamais écrasé : le document a changé pendant l'absence de réseau",
+     "gesten": [
+      "Sans réseau, signer la zone SAKRA ; pendant ce temps, depuis un autre poste, corriger un champ du même document ; rétablir le réseau."
+     ],
+     "lesen": [
+      "ln-unterwegs-status dit « erneut prüfen », ln-unterwegs-reexamen nomme « Felder oder Tabellen des Dokuments wurden inzwischen geändert. » et la sortie ; la fiche ne porte AUCUNE signature de ce geste ; chaque profil qui tient la vue « ln » reçoit la cloche ; le Verlauf porte « Ohne Netz erfasster Vorgang zur erneuten Prüfung gestellt »."
+     ]
+    },
+    {
+     "id": "uw-r6",
+     "titel": "Écarter demande un motif, et le geste revient du panier",
+     "gesten": [
+      "Sur le geste en réexamen, presser ln-unterwegs-verwerfen sans motif, puis avec un motif et ln-unterwegs-verwerfen-bestaetigen ; puis ln-unterwegs-wiederherstellen."
+     ],
+     "lesen": [
+      "Sans motif le bouton reste grisé avec son title ; avec motif le geste passe dans ln-unterwegs-papierkorb et le Verlauf porte « Ohne Netz erfasster Vorgang verworfen » ; « Zurückholen » le remet en file."
+     ]
+    }
+   ]
+  },
+  {
    "id": "ma-dokument",
    "titel": "Ma-Dokument — le Mitarbeiter ouvre et signe le document de sa Schicht",
    "geboren": "2026-09-30",
@@ -2675,7 +3253,10 @@
     "ma-dokument-zurueck",
     "ma-dokument-ungelesen",
     "ma-dokument-weg",
-    "ma-dokument-ohne-vorlage"
+    "ma-dokument-ohne-vorlage",
+    "ma-dokument-ohne-netz",
+    "ma-dokument-unterwegs",
+    "ma-dokument-unterwegs-geste"
    ],
    "ankerGabarit": [],
    "rezepte": [

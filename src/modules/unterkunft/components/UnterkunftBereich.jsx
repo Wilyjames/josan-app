@@ -18,19 +18,16 @@ import { unterkunftRepository, unterkunftZuordnungRepository,
 // 01.10.2026 — `bettFuerBaustelle` remplace `maUnterkunftAm` NU : un lit
 // rattaché à un AUTRE chantier n'est pas un lit ici, et cet écran le prenait
 // pour tel (le dossier sortait en « Unterkunft vorhanden » sans comparaison).
-import { REGELN_STANDARD, bettFuerBaustelle, kapazitaetsBilanz, unterkunftStatus } from "../logic.js";
+import { REGELN_STANDARD } from "../logic.js";
 import { niemandVorOrt } from "../../../lib/woche.js";
-import { clean, gleicherName } from "../../../lib/format.js";
-import { dayDate, isoDay, heuteIso } from "../../../lib/dates.js";
-import { naehe, distanceKm } from "../../../lib/geo.js";
+import { gleicherName } from "../../../lib/format.js";
+import { distanceKm } from "../../../lib/geo.js";
 // F2 (update 13, Wortlaut 219) : la Schicht de nuit se lit dans l'horaire du
 // plan, et pas ailleurs. La règle est pure, donc le banc la joue telle quelle.
-import { istNachtschicht, tageZwischen } from "../entscheidung.js";
 // WORTLAUT 269 — « le module unterkunft doit être également lié au
 // carburant ». Les demandes de Tank sont lues par la MÊME clé que le
 // Leitstand : une seule lecture, un seul cache, aucun second magasin.
 import { kraftstoffRepository } from "../../kraftstoff/repository.js";
-import { tankProTagAusVerlauf, kmEinfachAusAnfragen } from "../tankgeld.js";
 // REVUE DU 30.09 : « celui-ci habite où ? La Baustelle est où ? » La
 // matrice de distances du Wochenplan le sait souvent déjà ; l'onglet
 // Entscheidung ne la lisait pas, et 17 dossiers de la démo sur 21 restaient
@@ -42,10 +39,10 @@ import { distanzRepository, DISTANZ_QK } from "../../einsatzsteuerung/repository
 // VALIDÉES, plus les propositions pour les distinguer d'un covoiturage
 // confirmé. Pas de second magasin, pas de second avis.
 import { fahrgemeinschaftenRepository, fgVorschlagRepository } from "../../fahrgemeinschaft/repository.js";
-import { rolleAufTagen } from "../../fahrgemeinschaft/logic.js";
 // Concept §8 : plusieurs Baustellen proches appartenant au même séjour.
 import { verbundeBilden, verbundVon, verbundTank } from "../verbund.js";
-import { planungsDistanz, MATRIX_ART } from "../../einsatzsteuerung/logic.js";
+// WORTLAUT 322 — la Prüfung, pure et appelable d'ailleurs que d'un rendu.
+import { faelleAusPlan } from "../pruefung.js";
 // WORTLAUT 273 ② : la consommation programmée du Fuhrpark, la même que
 // lit la demande de carburant (KraftstoffAnfrage).
 import { useVerbrauchEinstellungen } from "../../fuhrpark/hooks.js";
@@ -174,112 +171,24 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
   //  vient du bouton de mesure, un itinéraire à la fois, sur demande.
   // ============================================================
   const [gemessen, setGemessen] = useState({});
-  const faelle = useMemo(() => {
-    const je = new Map();
-    for (const w of weeks || [])
-      for (const b of w.blocks || [])
-        for (let d = 0; d < 7; d++) {
-          const titel = (b.titles && b.titles[d]) || "";
-          if (!titel) continue;
-          const tagInfo = (b.days && b.days[d]) || null;
-          if (niemandVorOrt((tagInfo && tagInfo.status) || "")) continue;
-          const datum = dayDate(w.monday, d);
-          const iso = datum ? isoDay(datum) : "";
-          if (!iso) continue;
-          for (const p of b.pers || []) {
-            const pd = p.perDay && p.perDay[d];
-            const name = pd && (pd.abgerechnet || pd.gemeldet);
-            if (!name) continue;
-            const schluessel = `${titel}\u0000${name}`;
-            const eintrag = je.get(schluessel) || { baustelle: titel, name, tage: new Set(), nacht: null };
-            eintrag.tage.add(iso);
-            // `null` n'est pas `false` : un horaire illisible ne fait pas
-            // d'une équipe de nuit une équipe de jour.
-            const nacht = istNachtschicht(tagInfo && tagInfo.uhrzeit);
-            if (nacht === true) eintrag.nacht = true;
-            else if (nacht === false && eintrag.nacht == null) eintrag.nacht = false;
-            je.set(schluessel, eintrag);
-          }
-        }
-    const heute = heuteIso();
-    // La capacité encore libre, toutes maisons vivantes confondues. Sans
-    // aucune maison, c'est `null` : « non mesuré » n'est pas « zéro place ».
-    const freie = unterkuenfte.length
-      ? unterkuenfte
-        .filter((u) => ["Aktiv", "Voll"].includes(unterkunftStatus(u, zuordnungen, new Date())))
-        .reduce((s, u) => s + kapazitaetsBilanz(u, zuordnungen, new Date()).frei, 0)
-      : null;
-    // LES CANDIDATS À LA MAIN. Un candidat qui recouvre un cas du plan (même
-    // homme, même Baustelle) ne crée pas un second dossier : il MARQUE le
-    // premier. Sinon il devient un cas à part entière, sur ses jours.
-    for (const k of kandidaten) {
-      const schluessel = `${k.baustelle}\u0000${k.mitarbeiterName}`;
-      const da = [...je.entries()].find(([kk]) => {
-        const [bs, nm] = kk.split("\u0000");
-        return gleicherName(bs, k.baustelle) && gleicherName(nm, k.mitarbeiterName);
-      });
-      if (da) { da[1].manuell = k; continue; }
-      je.set(schluessel, { baustelle: k.baustelle, name: k.mitarbeiterName,
-        tage: new Set(tageZwischen(k.von, k.bis)), nacht: null, manuell: k });
-    }
-    return [...je.values()].map((e) => {
-      const ma = mitarbeiter.find((x) => gleicherName(x.name, e.name)) || null;
-      const adr = baustellenAdr[e.baustelle] || "";
-      const tage = [...e.tage].sort();
-      // 01.10.2026 — LE LIT SE LIT AVEC SA BAUSTELLE. `maUnterkunftAm` nu
-      // rendait un lit rattaché à un AUTRE chantier, et le dossier sortait en
-      // « Unterkunft vorhanden » sans qu'aucune comparaison ait lieu : le cas
-      // que la clause 269 vise, précisément. `bettFuerBaustelle` sépare les
-      // deux faits (logic.js) et la colonne 🏠 du Wochenplan les sépare déjà
-      // depuis le n°149.
-      const bett = bettFuerBaustelle(unterkuenfte, (ma && ma.id) || e.name, tage[0] || heute, e.baustelle);
-      // LE POINT DE DÉPART SUIT L'HOMME, PAS SA FICHE. S'il dort déjà dans un
-      // logement (pour un autre chantier), sa route quotidienne part de là —
-      // mesurer depuis son domicile comparerait deux routes dont aucune n'est
-      // la sienne. C'est le cas « départ depuis une Unterkunft actuelle » que
-      // le concept du 30.09 laissait ouvert en §8, et c'est la même règle que
-      // la Fahrgemeinschaft applique déjà (`startpunktVon`).
-      const startQuelle = bett.andere && clean(bett.andere.adresse) ? "unterkunft" : "wohnort";
-      const start = startQuelle === "unterkunft" ? clean(bett.andere.adresse) : ((ma && ma.start) || "");
-      const mess = gemessen[`${e.baustelle}\u0000${e.name}`] || null;
-      // LA DISTANCE, sans bouton quand elle existe déjà : la mesure faite ici
-      // d'abord, puis la matrice du Wochenplan si elle est RELEVÉE (une
-      // distance devinée n'a pas le droit de décider, `rankfaehig`), puis la
-      // route que Kraftstoff a calculée pour une demande de cet homme vers ce
-      // chantier. Sinon rien : le bouton « Entfernung berechnen » reste.
-      const ausMatrix = distanzMatrix && start && adr
-        ? planungsDistanz(distanzMatrix, { art: MATRIX_ART.MA_BAU, von: start, nach: adr }) : null;
-      const ausAnfrage = tankAnfragen ? kmEinfachAusAnfragen({ anfragen: tankAnfragen,
-        maId: (ma && ma.id) || "", maName: e.name, baustelle: e.baustelle }) : null;
-      const routeKm = mess ? mess.km
-        : (ausMatrix && ausMatrix.rankfaehig && ausMatrix.km != null ? ausMatrix.km : ausAnfrage);
-      const verlauf = tankAnfragen
-        ? tankProTagAusVerlauf({ anfragen: tankAnfragen, weeks, maId: (ma && ma.id) || "",
-          maName: e.name, baustelle: e.baustelle })
-        : { proTag: null, tage: 0 };
-      return {
-        mitarbeiterId: (ma && ma.id) || "", mitarbeiterName: e.name,
-        baustelle: e.baustelle, tage, nachtSchicht: e.nacht === true,
-        routeKm, routeMinuten: null,
-        plzStufe: (start && adr) ? (naehe(start, adr).stufe || "") : "",
-        vorhandeneUnterkunft: bett.hier,
-        andereUnterkunft: bett.andere,
-        freiePlaetze: freie, heute,
-        tankProTag: verlauf.proTag, tankTage: verlauf.tage,
-        // 01.10.2026 — SON RÔLE DANS LA VOITURE, sur SES jours planifiés.
-        // `gemessen: false` quand la lecture n'a pas abouti : l'écran ne
-        // conclura pas qu'il conduit lui-même faute d'avoir lu les voitures.
-        fgRolle: rolleAufTagen({ fahrgemeinschaften: fgListe, vorschlaege: fgVorschlaege,
-          maIdOderName: (ma && ma.id) || e.name, tage, baustelle: e.baustelle }),
-        manuell: e.manuell || null,
-        // L'adresse de départ NE SORT PAS d'ici : elle sert à mesurer, et la
-        // mesure rend un nombre de kilomètres, jamais une adresse. La SOURCE
-        // du départ, elle, se dit — « depuis le logement » n'est pas une
-        // adresse, c'est le fait qui explique le chiffre.
-        _start: start, _ziel: adr, startQuelle,
-      };
-    });
-  }, [weeks, mitarbeiter, baustellenAdr, unterkuenfte, zuordnungen, gemessen, tankAnfragen, kandidaten, distanzMatrix, fgListe, fgVorschlaege]);
+  // ============================================================
+  //  WORTLAUT 322 — LA PRÜFUNG N'HABITE PLUS CE RENDU.
+  //
+  //  Wilfrid : « le prüfung doit se faire tout seul...pas manuellement..en
+  //  hintergrund ». Ces cent soixante lignes de calcul pur vivaient ICI, dans
+  //  un `useMemo` : elles ne s'exécutaient donc que si quelqu'un OUVRAIT
+  //  l'écran. Elles sont passées telles quelles dans `pruefung.js`, pour que
+  //  le veilleur d'arrière-plan appelle LA MÊME fonction et non une seconde
+  //  écriture du même calcul — deux calculs d'un même fait divergent au
+  //  premier correctif.
+  //
+  //  L'écran ne change pas d'un signe, et ses bancs de rendu le prouvent :
+  //  verts avant l'extraction, verts après.
+  // ============================================================
+  const faelle = useMemo(() => faelleAusPlan({
+    weeks, mitarbeiter, baustellenAdr, unterkuenfte, zuordnungen, kandidaten,
+    tankAnfragen, distanzMatrix, fahrgemeinschaften: fgListe, fgVorschlaege, gemessen,
+  }), [weeks, mitarbeiter, baustellenAdr, unterkuenfte, zuordnungen, gemessen, tankAnfragen, kandidaten, distanzMatrix, fgListe, fgVorschlaege]);
 
   // ============================================================
   //  01.10.2026 — PLUSIEURS BAUSTELLEN PROCHES, UN SEUL SÉJOUR (concept §8).
@@ -335,10 +244,10 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
             l'on atterrit, parce que déplacer un atterrissage sans le dire
             ferait passer un choix pour une conséquence. */}
         <button className={seg === "entscheidung" ? "on" : ""} data-anker="unterkunft.seg-entscheidung" onClick={() => setSeg("entscheidung")}>🧭 {tt("Entscheidung")}</button>
-        <button className={seg === "uebersicht" ? "on" : ""} onClick={() => setSeg("uebersicht")}>📊 {tt("Übersicht")}</button>
-        <button className={seg === "haeuser" ? "on" : ""} onClick={() => { setFokusHaus(null); setSeg("haeuser"); }}>🏠 {tt("Unterkünfte")}</button>
-        <button className={seg === "zuordnungen" ? "on" : ""} onClick={() => setSeg("zuordnungen")}>🏗 {tt("Baustellen")}</button>
-        <button className={seg === "vertraege" ? "on" : ""} onClick={() => setSeg("vertraege")}>📄 {tt("Verträge & Zahlungen")}</button>
+        <button className={seg === "uebersicht" ? "on" : ""} data-anker="unterkunft.seg-uebersicht" onClick={() => setSeg("uebersicht")}>📊 {tt("Übersicht")}</button>
+        <button className={seg === "haeuser" ? "on" : ""} data-anker="unterkunft.seg-haeuser" onClick={() => { setFokusHaus(null); setSeg("haeuser"); }}>🏠 {tt("Unterkünfte")}</button>
+        <button className={seg === "zuordnungen" ? "on" : ""} data-anker="unterkunft.seg-zuordnungen" onClick={() => setSeg("zuordnungen")}>🏗 {tt("Baustellen")}</button>
+        <button className={seg === "vertraege" ? "on" : ""} data-anker="unterkunft.seg-vertraege" onClick={() => setSeg("vertraege")}>📄 {tt("Verträge & Zahlungen")}</button>
       </div>
 
       {!alleGeladen &&

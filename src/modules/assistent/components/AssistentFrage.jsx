@@ -1,116 +1,407 @@
 // ============================================================
 //  S8 · 01.10.2026 — LE CHAMP DE QUESTION DU JOSAN-ASSISTENT.
-//  (Concept concret v1 §3 ; concept « entreprise vivante » v1 §11 ;
-//   Wortlaut 268 et Wortlaut 274 ; décision 56 : sans modèle, sans voix.)
+//  S10 · 01.10.2026 — LA RÉPONSE CONFORTABLE, ÉCRITE ET VOCALE
+//  (Wortlaut 319, 320, 324 et 325 ; concept version 4, sections 2 à 4).
 //
-//  CE QU'IL FAIT : il prend la question, la passe au Faktenraum
-//  (`lib/assistent/faktenraum.js`), rend la réponse en phrases
-//  (`lib/assistent/formulierung.js`) avec la SOURCE de chacune, et offre les
-//  gestes. Un geste ne part qu'au clic, et par la porte que l'hôte lui donne
+//  CE QU'IL FAIT : il prend la question (tapée ou dictée), la passe au
+//  Faktenraum (`lib/assistent/faktenraum.js`), rend la réponse en phrases
+//  (`lib/assistent/formulierung.js`), la RANGE pour l'œil et la compose pour
+//  l'oreille (`lib/assistent/lesart.js`), et offre les gestes. Un geste ne
+//  part qu'au clic, et par la porte que l'hôte lui donne
 //  (`lib/assistent/geste.js`) : ce composant n'écrit rien lui-même.
+//
+//  L'ANATOMIE D'UNE RÉPONSE, toujours la même : la phrase de tête en grand,
+//  les faits en blocs titrés (les personnes en cartes), les réserves à part
+//  (« Hinweise »), les sources en petit sous leur bloc, puis les précisions
+//  à cliquer et les gestes.
+//
+//  DEUX TAILLES, UN COMPOSANT. `gross` : l'écran « Josan-Assistent », avec
+//  l'en-tête (le métier de l'assistant, la salutation), le fil de la
+//  conversation, les favoris et l'historique. Sans `gross` : le champ posé
+//  dans un écran hôte (Wochenplan, onglet Heute), une réponse à la fois.
 //
 //  CE QU'IL NE FAIT PAS : il ne calcule rien au rendu. Les sources (`welt`)
 //  peuvent arriver sous forme de FONCTION ; elle n'est appelée qu'au moment
-//  où la question part — la Mappe et le plan ne sont pas recalculés à chaque
-//  frappe.
-//
-//  CLASSES EXISTANTES SEULEMENT (`card`, `lbl`, `inp`, `btn`, `ghost`,
-//  `muted`, `chip`) : le thème sombre suit sans une règle neuve.
+//  où la question part. La mémoire (historique, favoris) et l'accord de la
+//  voix vivent sur l'appareil (`gedaechtnis.js`, `stimme.js`), jamais envoyés.
 // ============================================================
-import { useState } from "react";
-import { tt } from "../../../i18n.js";
+import { useEffect, useRef, useState } from "react";
+import { tt, ttFor } from "../../../i18n.js";
 import { frageStellen, frageSchluessel, FRAGEN } from "../../../lib/assistent/faktenraum.js";
 import { formulieren } from "../../../lib/assistent/formulierung.js";
 import { gesteAusfuehren } from "../../../lib/assistent/geste.js";
+import { gliedern, sprechtext, berufFuer, grussFuer, vorname, BLOCK_SICHTBAR } from "../../../lib/assistent/lesart.js";
+import { verlaufLesen, verlaufMerken, verlaufLeeren, verlaufEintrag,
+  favoritenLesen, favoritUmschalten, istFavorit } from "../../../lib/assistent/gedaechtnis.js";
+import { dikatVerfuegbar, dikatErlaubt, dikatErlauben, diktieren,
+  vorlesenVerfuegbar, vorlesen, vorlesenStoppen } from "../stimme.js";
+
+/** Le stockage de l'appareil, ou `null` (banc, navigation privée). */
+function geraeteSpeicher() {
+  try { return typeof window !== "undefined" && window.localStorage ? window.localStorage : null; } catch { return null; }
+}
+
+const zeitText = (iso, sprache) => {
+  const d = new Date(iso);
+  if (Number.isNaN(d.getTime())) return "";
+  try { return d.toLocaleTimeString(sprache, { hour: "2-digit", minute: "2-digit" }); } catch { return ""; }
+};
+
+/** Un bloc de faits : son titre et son compteur, ses cartes, ses noms en
+ *  pastilles, ses phrases, et ses sources en petit dessous. */
+function Block({ b }) {
+  const [offen, setOffen] = useState(false);
+  const karten = offen ? b.karten : b.karten.slice(0, BLOCK_SICHTBAR);
+  const liste = offen ? b.liste : b.liste.slice(0, BLOCK_SICHTBAR * 2);
+  const rest = (b.karten.length - karten.length) + (b.liste.length - liste.length);
+  return (
+    <section className="ja-block" data-anker="assistent.block" data-block={b.id}>
+      <h4 className="ja-block-t">
+        <span>{tt(b.titel)}</span>
+        {b.zahl ? <span className="ja-zahl">{b.zahl}</span> : null}
+      </h4>
+      {karten.length ? (
+        <ul className="ja-karten">
+          {karten.map((k, i) => (
+            <li key={i} className="ja-karte" data-anker="assistent.satz">
+              <span className="ja-karte-kopf">
+                <b className="ja-name">{k.name}</b>
+                {k.pastille ? <span className="ja-pille">{k.pastille}</span> : null}
+              </span>
+              {k.zeile ? <span className="ja-karte-z">{k.zeile}</span> : null}
+            </li>
+          ))}
+        </ul>
+      ) : null}
+      {liste.length ? (
+        <ul className="ja-namen" data-anker="assistent.satz">
+          {liste.map((n, i) => <li key={i} className="ja-nam">{n}</li>)}
+        </ul>
+      ) : null}
+      {b.saetze.map((s, i) => <p key={i} className="ja-satz" data-anker="assistent.satz">{s.text}</p>)}
+      {rest > 0 || offen ? (
+        <button type="button" className="ja-mehr" data-anker="assistent.mehr" onClick={() => setOffen(!offen)}>
+          {offen ? tt("Weniger zeigen") : `${tt("Alle zeigen")} (+${rest})`}
+        </button>
+      ) : null}
+      {b.quellen.length ? (
+        <p className="ja-quelle" data-anker="assistent.quelle">{tt("Quelle")}: {b.quellen.join(" · ")}</p>
+      ) : null}
+    </section>
+  );
+}
+
+/** Une réponse entière, à l'anatomie du concept. */
+function Antwort({ eintrag, sprache, laeuft, spricht, kannLesen, onLesen, onVorschlag, onGeste }) {
+  const { f } = eintrag;
+  const g = gliedern(f);
+  const anker = f.art === "refus" ? "assistent.refus" : f.art === "praezisierung" ? "assistent.praezisierung" : "assistent.antwort";
+  return (
+    <article className={"ja-antwort ja-art-" + f.art} data-anker={anker}>
+      <header className="ja-antwort-kopf">
+        <span className="ja-marke" aria-hidden="true">{"J"}</span>
+        <span className="ja-wer">Josan</span>
+        <span className="ja-zeit">{zeitText(eintrag.zeit, sprache)}</span>
+        {kannLesen ? (
+          <button type="button" className={"ja-ic" + (spricht ? " ja-ic-an" : "")} data-anker="assistent.vorlesen"
+            aria-pressed={spricht} title={tt(spricht ? "Vorlesen stoppen" : "Antwort vorlesen")}
+            aria-label={tt(spricht ? "Vorlesen stoppen" : "Antwort vorlesen")} onClick={onLesen}>
+            <span aria-hidden="true">{spricht ? "■" : "🔊"}</span>
+          </button>
+        ) : null}
+      </header>
+      {g.kopf ? (
+        <p className="ja-kopf" data-anker={g.kopf.grenze ? "assistent.grenze" : "assistent.satz"}>{g.kopf.text}</p>
+      ) : null}
+      {g.kopf && !g.bloecke.length && g.kopf.quelleText && f.art === "antwort" ? (
+        <p className="ja-quelle" data-anker="assistent.quelle">{tt("Quelle")}: {g.kopf.quelleText}</p>
+      ) : null}
+      {g.bloecke.length ? <div className="ja-bloecke">{g.bloecke.map((b) => <Block key={b.id} b={b} />)}</div> : null}
+      {g.hinweise.length ? (
+        <aside className="ja-hinweise" data-anker="assistent.hinweise">
+          <h4 className="ja-hinweise-t">{tt("Zu beachten")}</h4>
+          {g.hinweise.map((s, i) => <p key={i} className="ja-hinweis" data-anker="assistent.grenze">{s.text}</p>)}
+        </aside>
+      ) : null}
+      {g.rueckfrage ? (
+        <div className="ja-rueck" data-anker="assistent.rueckfrage">
+          <p className="ja-rueck-t">{g.rueckfrage.text}</p>
+          {f.vorschlaege && f.vorschlaege.length ? (
+            <div className="ja-chips">
+              {f.vorschlaege.map((v, i) => (
+                <button key={i} type="button" className="ja-chip" data-anker="assistent.vorschlag"
+                  onClick={() => onVorschlag(eintrag, v)}>{v.text}</button>
+              ))}
+            </div>
+          ) : null}
+        </div>
+      ) : null}
+      {!g.rueckfrage && f.vorschlaege && f.vorschlaege.length ? (
+        <div className="ja-rueck" data-anker="assistent.verfeinern">
+          <p className="ja-quelle">{tt("Verfeinern")}</p>
+          <div className="ja-chips">
+            {f.vorschlaege.map((v, i) => (
+              <button key={i} type="button" className="ja-chip" data-anker="assistent.vorschlag"
+                onClick={() => onVorschlag(eintrag, v)}>{v.text}</button>
+            ))}
+          </div>
+        </div>
+      ) : null}
+      {f.gesten && f.gesten.length ? (
+        <div className="ja-gesten" data-anker="assistent.gesten">
+          {f.gesten.map((x, i) => (
+            <button key={`${x.id}-${i}`} type="button" className="ja-btn"
+              data-anker={"assistent.geste-" + x.id}
+              disabled={laeuft || !!x.refus}
+              title={x.refus ? tt(x.refus.text) : (x.titelDossier || "")}
+              onClick={() => onGeste(eintrag, x)}>
+              {x.text}{x.titelDossier ? ` · ${x.titelDossier}` : ""}
+            </button>
+          ))}
+        </div>
+      ) : null}
+    </article>
+  );
+}
 
 export default function AssistentFrage({
   kontext = null, welt = null, sprache = "de", tueren = null,
   // Les questions que CET hôte propose en exemple : la Disposition n'a pas
   // à lire celle de la Mappe, et l'inverse.
   beispiele = null, startText = "",
+  // L'écran entier (« Josan-Assistent ») : en-tête, fil, favoris, historique.
+  gross = false,
+  // Pour le banc : un stockage et une heure injectés.
+  speicher = undefined, jetzt = undefined,
 }) {
+  const sp = speicher === undefined ? geraeteSpeicher() : speicher;
   const [text, setText] = useState(startText);
-  const [antwort, setAntwort] = useState(null);
+  const [faden, setFaden] = useState([]);
   const [ergebnis, setErgebnis] = useState(null);
   const [laeuft, setLaeuft] = useState(false);
+  const [spricht, setSpricht] = useState(null);
+  const [hoert, setHoert] = useState(false);
+  const [zustimmung, setZustimmung] = useState(false);
+  const [reiter, setReiter] = useState("gespraech");
+  const [verlauf, setVerlauf] = useState(() => (gross ? verlaufLesen(sp) : null));
+  const [favoriten, setFavoriten] = useState(() => favoritenLesen(sp));
+  const diktat = useRef(null);
+  const ende = useRef(null);
+  const zaehler = useRef(0);
 
-  const fragen = () => {
+  // La voix s'arrête avec l'écran : un assistant qui parle encore après
+  // qu'on a quitté sa page est un défaut, pas un confort.
+  useEffect(() => () => { vorlesenStoppen(); if (diktat.current) diktat.current.stop(); }, []);
+  useEffect(() => {
+    if (gross && faden.length && ende.current && typeof ende.current.scrollIntoView === "function") {
+      ende.current.scrollIntoView({ block: "nearest", behavior: "instant" });
+    }
+  }, [faden.length, gross]);
+
+  const kannLesen = vorlesenVerfuegbar() === true;
+  const kannDiktieren = dikatVerfuegbar() === true;
+
+  const stellen = (frage) => {
+    const q = String(frage == null ? text : frage).trim();
+    if (!q) return;
     const w = typeof welt === "function" ? welt() : welt;
-    const e = frageStellen(text, kontext, w);
+    const e = frageStellen(q, kontext, w);
+    const f = formulieren(e, sprache);
+    zaehler.current += 1;
+    const eintrag = { id: `a${zaehler.current}`, text: q, e, f, zeit: (jetzt || new Date()).toISOString() };
     setErgebnis(null);
-    setAntwort({ e, f: formulieren(e, sprache) });
+    setFaden((alt) => (gross ? [...alt, eintrag] : [eintrag]));
+    setText("");
+    setReiter("gespraech");
+    vorlesenStoppen(); setSpricht(null);
+    const neu = verlaufMerken(sp, verlaufEintrag({ text: q, sprache, art: f.art, saetze: f.saetze, zeit: eintrag.zeit }));
+    if (neu && gross) setVerlauf(neu);
   };
 
-  const ausfuehren = async (g) => {
+  const lesen = (eintrag) => {
+    if (spricht === eintrag.id) { vorlesenStoppen(); setSpricht(null); return; }
+    const ok = vorlesen(sprechtext(eintrag.f, sprache, (x) => ttFor(sprache, x)), { sprache });
+    setSpricht(ok ? eintrag.id : null);
+  };
+
+  const diktatStarten = () => {
+    setHoert(true);
+    diktat.current = diktieren({
+      sprache, speicher: sp,
+      onText: (t2, endgueltig) => { setText(t2); if (endgueltig) stellen(t2); },
+      onEnde: () => { setHoert(false); diktat.current = null; },
+    });
+  };
+  const mikro = () => {
+    if (hoert) { if (diktat.current) diktat.current.stop(); return; }
+    if (dikatErlaubt(sp) !== true) { setZustimmung(true); return; }
+    diktatStarten();
+  };
+  const erlauben = () => { setZustimmung(false); if (dikatErlauben(sp, true)) diktatStarten(); };
+
+  const ausfuehren = async (eintrag, g) => {
     if (laeuft) return;
     setLaeuft(true);
     try {
       const r = await gesteAusfuehren(g, {
         akteur: kontext && kontext.person ? { name: kontext.person.name, rolle: kontext.drole || null } : null,
-        tueren, frage: antwort ? frageSchluessel(antwort.e) : null,
+        tueren, frage: frageSchluessel(eintrag.e),
       });
       setErgebnis(r);
     } finally { setLaeuft(false); }
   };
 
-  const liste = Array.isArray(beispiele) && beispiele.length
-    ? beispiele : Object.values(FRAGEN).map((q) => q.id);
-  const platzhalter = FRAGEN[liste[0]] ? tt(FRAGEN[liste[0]].beispiel) : "";
-  const f = antwort ? antwort.f : null;
+  const vorschlag = (eintrag, v) => stellen(`${eintrag.text}${v.einsetzen}`);
+  const stern = (q) => { const neu = favoritUmschalten(sp, q); if (neu) setFavoriten(neu); };
+
+  // Les exemples : ceux de l'hôte, sinon toutes les questions que CE profil
+  // a le droit de poser. Un profil sans aucune question le lit en clair.
+  const erlaubt = Object.values(FRAGEN).filter((q) => !q.darf(kontext)).map((q) => q.id);
+  const liste = Array.isArray(beispiele) && beispiele.length ? beispiele : (gross ? erlaubt : Object.keys(FRAGEN));
+  const platzhalter = FRAGEN[liste[0]] ? tt(FRAGEN[liste[0]].beispiel) : tt("Frag mich etwas …");
+  const name = vorname(kontext && kontext.person && kontext.person.name);
 
   return (
-    <section className="card" data-anker="assistent.feld">
-      <label className="lbl" htmlFor="assistent-eingabe">{tt("Frage an Josan")}</label>
-      <div style={{ display: "flex", gap: 8, flexWrap: "wrap" }}>
-        <input id="assistent-eingabe" className="inp" data-anker="assistent.eingabe"
-          style={{ flex: "1 1 220px", minWidth: 0 }}
-          value={text} placeholder={platzhalter}
-          onChange={(ev) => setText(ev.target.value)}
-          onKeyDown={(ev) => { if (ev.key === "Enter") fragen(); }} />
-        <button type="button" className="btn" data-anker="assistent.fragen"
-          disabled={!String(text).trim()} onClick={fragen}>{tt("Fragen")}</button>
-      </div>
-      <p className="muted" style={{ margin: "6px 0 0" }}>
-        {tt("Die Antwort entsteht aus den Daten der App, ohne externes Sprachmodell.")}
-      </p>
+    <section className={"card ja" + (gross ? " ja-gross" : "")} data-anker="assistent.feld">
+      {gross ? (
+        <header className="ja-buehne" data-anker="assistent.buehne">
+          <span className="ja-marke ja-marke-gross" aria-hidden="true">{"J"}</span>
+          <div className="ja-buehne-t">
+            <h2 className="ja-titel">{tt(grussFuer(jetzt || new Date()))}{name ? `, ${name}` : ""}</h2>
+            <p className="ja-beruf">{tt(berufFuer(kontext && kontext.drole))}</p>
+          </div>
+        </header>
+      ) : (
+        <label className="lbl" htmlFor="assistent-eingabe">{tt("Frage an Josan")}</label>
+      )}
 
-      {f ? (
-        <div data-anker={f.art === "refus" ? "assistent.refus" : f.art === "praezisierung" ? "assistent.praezisierung" : "assistent.antwort"}
-          style={{ marginTop: 10 }}>
-          {f.saetze.map((s, i) => (
-            <p key={i} data-anker={s.grenze ? "assistent.grenze" : "assistent.satz"}
-              className={s.grenze ? "muted" : ""} style={{ margin: "4px 0" }}>
-              {s.text}{" "}
-              <span className="chip" data-anker="assistent.quelle" title={tt("Quelle")}>{s.quelleText}</span>
-            </p>
+      {gross ? (
+        <nav className="ja-reiter" data-anker="assistent.reiter">
+          {[["gespraech", "Unterhaltung"], ["favoriten", "Favoriten"], ["verlauf", "Verlauf"]].map(([id, label]) => (
+            <button key={id} type="button" className={"ja-reit" + (reiter === id ? " ja-reit-an" : "")}
+              data-anker={"assistent.reiter-" + id} aria-pressed={reiter === id} onClick={() => setReiter(id)}>
+              {tt(label)}
+            </button>
           ))}
-          {f.gesten && f.gesten.length ? (
-            <div data-anker="assistent.gesten" style={{ display: "flex", gap: 8, flexWrap: "wrap", marginTop: 8 }}>
-              {f.gesten.map((g, i) => (
-                <button key={`${g.id}-${i}`} type="button" className="btn ghost"
-                  data-anker={"assistent.geste-" + g.id}
-                  disabled={laeuft || !!g.refus}
-                  title={g.refus ? tt(g.refus.text) : (g.titelDossier || "")}
-                  onClick={() => ausfuehren(g)}>
-                  {g.text}{g.titelDossier ? ` · ${g.titelDossier}` : ""}
-                </button>
+        </nav>
+      ) : null}
+
+      {gross && reiter === "favoriten" ? (
+        <div className="ja-liste" data-anker="assistent.favoriten">
+          {favoriten === null ? <p className="ja-stumm">{tt("Die Favoriten dieses Geräts sind nicht lesbar.")}</p>
+            : !favoriten.length ? <p className="ja-stumm">{tt("Noch kein Favorit. Der Stern an einer Frage merkt sie hier.")}</p>
+              : favoriten.map((q) => (
+                <div key={q} className="ja-zeile">
+                  <button type="button" className="ja-zeile-t" onClick={() => stellen(q)}>{q}</button>
+                  <button type="button" className="ja-ic ja-ic-an" title={tt("Favorit entfernen")} aria-label={tt("Favorit entfernen")}
+                    onClick={() => stern(q)}><span aria-hidden="true">★</span></button>
+                </div>
               ))}
-            </div>
-          ) : null}
         </div>
       ) : null}
 
-      {ergebnis ? (
-        <p data-anker="assistent.ergebnis" className={ergebnis.ok ? "muted" : ""} style={{ marginTop: 8 }}>
-          {ergebnis.ok
-            ? (ergebnis.art === "meldung"
-              ? (ergebnis.spur === false
-                ? tt("Die Anfrage ist gesendet; die Spur im Verlauf konnte nicht geschrieben werden.")
-                : tt("Die Anfrage ist gesendet und im Verlauf vermerkt."))
-              : null)
-            : tt(ergebnis.refus ? ergebnis.refus.text : "")}
-        </p>
+      {gross && reiter === "verlauf" ? (
+        <div className="ja-liste" data-anker="assistent.verlauf">
+          {verlauf === null ? <p className="ja-stumm">{tt("Der Verlauf dieses Geräts ist nicht lesbar.")}</p>
+            : !verlauf.length ? <p className="ja-stumm">{tt("Noch keine Frage auf diesem Gerät.")}</p>
+              : (<>
+                {verlauf.map((v, i) => (
+                  <div key={i} className="ja-zeile">
+                    <button type="button" className="ja-zeile-t" onClick={() => stellen(v.text)}>
+                      <span>{v.text}</span>
+                      {v.saetze && v.saetze[0] ? <small className="ja-zeile-s">{v.saetze[0]}</small> : null}
+                    </button>
+                  </div>
+                ))}
+                <button type="button" className="ja-mehr" data-anker="assistent.verlauf-leeren"
+                  onClick={() => { const l = verlaufLeeren(sp); if (l) setVerlauf(l); }}>{tt("Verlauf auf diesem Gerät löschen")}</button>
+              </>)}
+        </div>
       ) : null}
+
+      {reiter === "gespraech" ? (
+        <div className="ja-faden" data-anker="assistent.faden">
+          {gross && !faden.length ? (
+            <div className="ja-start">
+              <p className="ja-start-t">
+                {liste.length
+                  ? tt("Womit kann ich dir helfen? Tippe eine Frage, sprich sie ein oder wähle ein Beispiel.")
+                  : tt("Für dein Profil sind noch keine Fragen freigeschaltet. Dieser Bereich wächst mit jedem Update.")}
+              </p>
+            </div>
+          ) : null}
+          {faden.map((x, i) => (
+            <div key={x.id} className="ja-wechsel">
+              {gross ? (
+                <div className="ja-frage" data-anker="assistent.frage">
+                  <span className="ja-frage-t">{x.text}</span>
+                  <button type="button" className={"ja-ic" + (istFavorit(favoriten, x.text) ? " ja-ic-an" : "")}
+                    data-anker="assistent.stern" aria-pressed={istFavorit(favoriten, x.text)}
+                    title={tt(istFavorit(favoriten, x.text) ? "Favorit entfernen" : "Als Favorit merken")}
+                    aria-label={tt(istFavorit(favoriten, x.text) ? "Favorit entfernen" : "Als Favorit merken")}
+                    onClick={() => stern(x.text)}><span aria-hidden="true">{istFavorit(favoriten, x.text) ? "★" : "☆"}</span></button>
+                </div>
+              ) : null}
+              <Antwort eintrag={x} sprache={sprache} laeuft={laeuft} kannLesen={kannLesen}
+                spricht={spricht === x.id} onLesen={() => lesen(x)} onVorschlag={vorschlag} onGeste={ausfuehren} />
+              {i === faden.length - 1 && ergebnis ? (
+                <p data-anker="assistent.ergebnis" className="ja-ergebnis">
+                  {ergebnis.ok
+                    ? (ergebnis.art === "meldung"
+                      ? (ergebnis.spur === false
+                        ? tt("Die Anfrage ist gesendet; die Spur im Verlauf konnte nicht geschrieben werden.")
+                        : tt("Die Anfrage ist gesendet und im Verlauf vermerkt."))
+                      : null)
+                    : tt(ergebnis.refus ? ergebnis.refus.text : "")}
+                </p>
+              ) : null}
+            </div>
+          ))}
+          <span ref={ende} />
+        </div>
+      ) : null}
+
+      {zustimmung ? (
+        <div className="ja-zustimmung" data-anker="assistent.zustimmung" role="dialog" aria-label={tt("Spracheingabe erlauben")}>
+          <p>{tt("Für die Spracheingabe nutzt dein Browser seinen eigenen Dienst; er kann die Aufnahme an seinen Anbieter senden. Josan selbst sendet nichts. Die Erlaubnis gilt nur für dieses Gerät und lässt sich zurücknehmen.")}</p>
+          <div className="ja-gesten">
+            <button type="button" className="ja-btn ja-btn-stark" data-anker="assistent.zustimmung-ja" onClick={erlauben}>{tt("Erlauben")}</button>
+            <button type="button" className="ja-btn" onClick={() => setZustimmung(false)}>{tt("Nicht jetzt")}</button>
+          </div>
+        </div>
+      ) : null}
+
+      {reiter === "gespraech" && liste.length && (!gross || !faden.length || !text) ? (
+        gross ? (
+          <div className="ja-chips ja-beispiele" data-anker="assistent.beispiele">
+            {liste.filter((id) => FRAGEN[id]).map((id) => (
+              <button key={id} type="button" className="ja-chip" onClick={() => stellen(tt(FRAGEN[id].beispiel))}>
+                {tt(FRAGEN[id].beispiel)}
+              </button>
+            ))}
+          </div>
+        ) : null
+      ) : null}
+
+      <div className="ja-eingabe">
+        <input id="assistent-eingabe" className="inp ja-inp" data-anker="assistent.eingabe"
+          value={text} placeholder={hoert ? tt("Ich höre zu …") : platzhalter}
+          aria-label={tt("Frage an Josan")}
+          onChange={(ev) => setText(ev.target.value)}
+          onKeyDown={(ev) => { if (ev.key === "Enter") stellen(); }} />
+        {kannDiktieren ? (
+          <button type="button" className={"ja-ic ja-ic-gross" + (hoert ? " ja-ic-an" : "")} data-anker="assistent.mikro"
+            aria-pressed={hoert} title={tt(hoert ? "Aufnahme beenden" : "Frage einsprechen")}
+            aria-label={tt(hoert ? "Aufnahme beenden" : "Frage einsprechen")} onClick={mikro}>
+            <span aria-hidden="true">{hoert ? "■" : "🎤"}</span>
+          </button>
+        ) : null}
+        <button type="button" className="ja-btn ja-btn-stark" data-anker="assistent.fragen"
+          disabled={!String(text).trim()} onClick={() => stellen()}>{tt("Fragen")}</button>
+      </div>
+      <p className="ja-fuss">
+        {tt("Die Antwort entsteht aus den Daten der App, ohne externes Sprachmodell.")}
+      </p>
     </section>
   );
 }

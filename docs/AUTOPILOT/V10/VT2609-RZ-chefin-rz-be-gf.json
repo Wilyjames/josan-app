@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-26T03:58:58.190Z",
+  "joue_le": "2026-10-01T13:49:18.127Z",
   "rapport": "VT2609-RZ-chefin-rz-be-gf.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-chefin --filtre rz-be-gf",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -20,18 +20,14 @@
           "phrase": "Administrator actif"
         },
         {
-          "ok": true,
-          "phrase": "BE|gf|chefin-monat-oeffnen · Monat & Statistik › Monat wieder öffnen : PASS"
-        },
-        {
           "ok": false,
-          "phrase": "22 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex"
+          "phrase": "BE|gf|chefin-kosten-zuordnung · Kosten-Zuordnung / Kostenmodell — lire et corriger la répartition : BLOCKED — aucune categorie de l inventaire n est a la fois au standard ET vide sur l annee (sous-ligne sans chiffre, 0,00 €, sans position a regle propre). Regler une categorie qui porte des positions rebascule TOUTES ses positions, toutes dates confondues (grep « kostenmodell: { ...(S.einstellungen.kostenmodell » dans src/modules/statistik/repository.js) : la Rentabilität de chantiers de la campagne changerait le temps de la mesure, et le verrou du mois clos ne l arreterait pas — il est inerte hors periode « monat » (grep « const monat = periode === » dans src/modules/statistik/components/KostenInventar.jsx : le « monat » passe a monatsWache vaut null partout ailleurs)"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "FfATYDj5",
-          "seite": "FfATYDj5",
+          "serviert": "FVMdxoLn",
+          "seite": "FVMdxoLn",
           "nachgeladen": 0
         },
         "sprache": {
@@ -43,25 +39,25 @@
         "sw_ruhe": {
           "ok": true,
           "navigiert": false,
-          "s": 0,
+          "s": 0.7,
           "stand": {
-            "seite": "FfATYDj5",
-            "marke": "muxthzco9slkk",
-            "servi": "FfATYDj5",
+            "seite": "FVMdxoLn",
+            "marke": "muxti601cgl18",
+            "servi": "FVMdxoLn",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "FfATYDj5",
+            "build": "FVMdxoLn",
             "kontrolliert": true
           },
-          "servi": "FfATYDj5",
-          "wie": "service worker au build de la page (FfATYDj5)"
+          "servi": "FVMdxoLn",
+          "wie": "service worker au build de la page (FVMdxoLn)"
         },
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 3067,
+          "seit_navigation_ms": 10703,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -78,101 +74,170 @@
           "gefragt": 1,
           "bekannt": 33
         },
-        "navi_wahl_verwaltung_lohn_automatisch_": {
+        "navi_wahl_statistik_rentabilit_t_je_baustelle": {
           "wo": "data-view",
-          "imGruppe": 6,
-          "imMenu": 61
+          "imGruppe": 4,
+          "imMenu": 62
         },
-        "geste:BE|gf|chefin-monat-oeffnen": {
-          "statut": "PASS",
+        "navi_wahl_statistik_kosten_zuordnung": {
+          "wo": "data-view",
+          "imGruppe": 4,
+          "imMenu": 62
+        },
+        "geste:BE|gf|chefin-kosten-zuordnung": {
+          "statut": "BLOCKED",
           "lu": {
-            "monat": "2026-10",
-            "monatLabel": "Oktober 2026",
-            "besucht": [
-              {
-                "monat": "2026-10",
-                "warum": "retenu"
-              }
-            ],
-            "motif": "VT2609 · bloc BE (gf) — Wiedereröffnung: der Monat war von einer Probe geschlossen worden und die Kampagne schreibt noch in ihn",
-            "horloge": "2026-10",
-            "unfall_monat": true,
-            "vorher": {
-              "geschlossen": true,
-              "chip": "✓ GESCHLOSSEN · GESCHÄFTSFÜHRUNG",
-              "titel": "MONATSABSCHLUSS — Oktober 2026",
-              "erzwungen": true
+            "periode": {
+              "ok": true,
+              "wie": "deja active sur la barre de rentab",
+              "vorher": {
+                "periode": null,
+                "quelle": "aucun marqueur de periode sur cet ecran",
+                "roh": "ni barre .st-period ni section 🧮",
+                "merk": {
+                  "roh": "clef absente",
+                  "wie_das_haus_sie_liest": "jahr (gemerktePeriode retombe la)"
+                }
+              },
+              "nachher": {
+                "periode": "jahr",
+                "quelle": "barre .st-period",
+                "roh": "bouton n°4 « Jahr »",
+                "merk": {
+                  "roh": "clef absente",
+                  "wie_das_haus_sie_liest": "jahr (gemerktePeriode retombe la)"
+                }
+              },
+              "merk": null,
+              "auf_statzuord": {
+                "periode": "jahr",
+                "quelle": "pastille 🧮",
+                "roh": "2026",
+                "merk": {
+                  "roh": "clef absente",
+                  "wie_das_haus_sie_liest": "jahr (gemerktePeriode retombe la)"
+                }
+              },
+              "nachbesserung": null
             },
-            "formular": "lien « Monat wieder öffnen » clique",
-            "knopf": "Öffnen",
-            "nachher": {
-              "geschlossen": false,
-              "chip": "174 OFFEN",
-              "text": "📋 MONATSABSCHLUSS — Oktober 2026 174 OFFEN 🔒 Monat geschlossen: September 2026 Ein Monat, der nicht geschlossen wird, hört nie auf: jemand korrigiert später eine Schicht, und der bereits gezahlte Lohn stimmt nicht mehr mit dem überein, was die App zeigt. Beim Schließen wird ein Stand festgehalten — danach ist jede Abweichung sichtbar statt unbemerkt. • Alle Stunden bestätigt 56 offen → Nicht bestätigte Stunden werden bezahlt, ohne dass jemand sie bestätigt hat. · Bestätigungen ✓ Ist-Zeiten ent"
-            },
-            "nachher_endgueltig": {
-              "geschlossen": false,
-              "chip": "174 OFFEN"
-            },
-            "sicherung": false,
-            "antwort_der_tuer": null,
-            "antwort_nach_s": 147,
-            "gewartet_s": 0,
-            "cloture_forcee_gelesen": true,
-            "wieder_geschlossen": {
-              "gespielt": false,
-              "warum": "2026-10 est le mois de l HORLOGE : la campagne y ecrit encore (quatorze jours joues jusqu au 07.10), et une recette de ce lot est la seule cause connue de sa cloture — elle portait d ailleurs la signature d une cloture FORCEE. Le refermer rendrait au lauf le verrou qu on vient de lui retirer — ET refermer n est pas un retour : la photo de cloture serait remplacee par les chiffres du jour, la notiz repartirait a null, le drapeau erzwungen serait perdu (abschluss/repository.js#schliessen), et le livre du mois de chaque Abteilung serait rearchive « endgueltig » (dokumentationRepository.monatArchivieren)."
-            },
-            "wiederhergestellt": true,
-            "bewusst_offen_gelassen": "2026-10 reste OUVERT apres ce geste, et c est l etat que la campagne lui connaissait : elle ecrit encore dedans, et les autres lots du lauf (Kraftstoff-Abzug, Storno du materiel, Durchführung, Unterkunft) y ecrivent aussi.",
-            "rest": "2026-10 garde sa photo de cloture (abschluss/repository.js#oeffnen, la ligne de commentaire « La photo RESTE ») et porte desormais une ligne de reouverture et un point de restauration ; le journal est en ajout seul. Sa Dokumentation avait ete archivee par la cloture (abschluss/repository.js#schliessen) : la reouverture ne la desarchive pas.",
-            "schluss": {
-              "phase": "spielen",
-              "schreibt": "state:monatsabschluss (reouverture de 2026-10), state:eventlog (lohn_monat_wieder_geoeffnet), state:notifv2 (cloches remplacees)",
-              "backup_keys": [
-                "state:monatsabschluss",
-                "state:eventlog",
-                "state:notifv2"
+            "nav": "libelle actif",
+            "kostenmodell": {
+              "zeilen": 11,
+              "angepasst_vorher": 0,
+              "kopf": {
+                "inventar": "KOSTEN-INVENTAR (11)",
+                "inventar_chips": [
+                  "2026",
+                  "47358,22 €"
+                ],
+                "vorschlaege": "KOSTEN-ZUORDNUNG — VORSCHLÄGE (117)",
+                "erledigt": "BEREITS ZUGEORDNET (28)"
+              },
+              "kandidaten": [
+                {
+                  "kategorie": "Unterkunft & Miete",
+                  "wirkung": "pauschal_tage",
+                  "standard": true,
+                  "leer": false,
+                  "betrag": "8833,00 €",
+                  "eigene_regel": true
+                },
+                {
+                  "kategorie": "Kraftstoff (tatsächlich ausgezahlt)",
+                  "wirkung": "pauschal_tage",
+                  "standard": true,
+                  "leer": false,
+                  "betrag": "8400,00 €",
+                  "eigene_regel": true
+                },
+                {
+                  "kategorie": "Material",
+                  "wirkung": "direkt",
+                  "standard": true,
+                  "leer": false,
+                  "betrag": "7150,00 €",
+                  "eigene_regel": true
+                },
+                {
+                  "kategorie": "Steuern & Versicherungen (Kfz)",
+                  "wirkung": "pauschal_tage",
+                  "standard": true,
+                  "leer": false,
+                  "betrag": "6640,00 €",
+                  "eigene_regel": true
+                },
+                {
+                  "kategorie": "Fremdleistung",
+                  "wirkung": "pauschal_tage",
+                  "standard": true,
+                  "leer": false,
+                  "betrag": "4481,50 €",
+                  "eigene_regel": true
+                },
+                {
+                  "kategorie": "Verpflegung",
+                  "wirkung": "pauschal_tage",
+                  "standard": true,
+                  "leer": false,
+                  "betrag": "3750,00 €",
+                  "eigene_regel": true
+                },
+                {
+                  "kategorie": "Freie Kategorien",
+                  "wirkung": "pauschal_tage",
+                  "standard": true,
+                  "leer": false,
+                  "betrag": "3728,40 €",
+                  "eigene_regel": true
+                },
+                {
+                  "kategorie": "Leasing & Miete",
+                  "wirkung": "pauschal_tage",
+                  "standard": true,
+                  "leer": false,
+                  "betrag": "1800,00 €",
+                  "eigene_regel": true
+                },
+                {
+                  "kategorie": "Ausbildung & Schulungen",
+                  "wirkung": "pauschal_tage",
+                  "standard": true,
+                  "leer": false,
+                  "betrag": "1472,32 €",
+                  "eigene_regel": true
+                },
+                {
+                  "kategorie": "PSA & Kleidung",
+                  "wirkung": "pauschal_tage",
+                  "standard": true,
+                  "leer": false,
+                  "betrag": "850,00 €",
+                  "eigene_regel": true
+                },
+                {
+                  "kategorie": "Verwaltung",
+                  "wirkung": "pauschal_tage",
+                  "standard": true,
+                  "leer": false,
+                  "betrag": "253,00 €",
+                  "eigene_regel": true
+                }
               ],
-              "retrait": "aucun dans la recette : la restauration de la photo A (master-backup-restaurer) rend l etat d avant",
-              "nicht_rueckgaengig": "backup:vor_monat_oeffnen:latest (hors BACKUP_KEYS) : le point de retour « ↶ » du mois porte cette reouverture jusqu a la suivante plus lourde — master-mois-reouvrir, joue apres, le reprend"
+              "zeilen_ohne_label": 0
             },
-            "paire": "cloture de 2026-10 jouee par chefin-monat-schliessen dans la meme fenetre (carnet du 2026-09-26T03:58:56.768Z)"
+            "zuordnung": null
           },
-          "grund": "",
+          "grund": "aucune categorie de l inventaire n est a la fois au standard ET vide sur l annee (sous-ligne sans chiffre, 0,00 €, sans position a regle propre). Regler une categorie qui porte des positions rebascule TOUTES ses positions, toutes dates confondues (grep « kostenmodell: { ...(S.einstellungen.kostenmodell » dans src/modules/statistik/repository.js) : la Rentabilität de chantiers de la campagne changerait le temps de la mesure, et le verrou du mois clos ne l arreterait pas — il est inerte hors periode « monat » (grep « const monat = periode === » dans src/modules/statistik/components/KostenInventar.jsx : le « monat » passe a monatsWache vaut null partout ailleurs)",
           "be": [
-            "chefin-monat-oeffnen"
+            "chefin-kosten-zuordnung"
           ]
         },
         "schreibungen_vor_schliessen": {
-          "sekunden": 2.5,
+          "sekunden": 1.8,
           "noch_in_flug": 0
         }
       },
-      "console_erreurs": [
-        "Failed to load resource: net::ERR_NAME_NOT_RESOLVED @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex",
-        "Access to fetch at 'https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?key=eq.backup%3Avor_monat_oeffnen%3Alatest&version=eq.1&select=version' from origin 'https://josan-app-staging.josan-cock @ https://josan-app-staging.josan-cockpit.workers.dev/",
-        "Failed to load resource: net::ERR_FAILED @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?key=eq.backup%3Avor_monat_oeffnen%3Alatest&version=eq.1&select=version",
-        "Access to fetch at 'https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?key=eq.state%3Amonatsabschluss&version=eq.17&select=version' from origin 'https://josan-app-staging.josan-cockpit.workers @ https://josan-app-staging.josan-cockpit.workers.dev/",
-        "Failed to load resource: net::ERR_FAILED @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?key=eq.state%3Amonatsabschluss&version=eq.17&select=version",
-        "Access to fetch at 'https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex' from origin 'https://josan-app-staging.josan-cockpit.workers.dev' has been bl @ https://josan-app-staging.josan-cockpit.workers.dev/",
-        "Failed to load resource: net::ERR_FAILED @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex",
-        "Access to fetch at 'https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aeventlog' from origin 'https://josan-app-staging.josan-cockpit.workers.dev' has bee @ https://josan-app-staging.josan-cockpit.workers.dev/",
-        "Failed to load resource: net::ERR_FAILED @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aeventlog",
-        "Access to fetch at 'https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex' from origin 'https://josan-app-staging.josan-cockpit.workers.dev' has been bl @ https://josan-app-staging.josan-cockpit.workers.dev/",
-        "Failed to load resource: net::ERR_FAILED @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex",
-        "Access to fetch at 'https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aeventlog' from origin 'https://josan-app-staging.josan-cockpit.workers.dev' has bee @ https://josan-app-staging.josan-cockpit.workers.dev/",
-        "Failed to load resource: net::ERR_FAILED @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aeventlog",
-        "Access to fetch at 'https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aeventlog' from origin 'https://josan-app-staging.josan-cockpit.workers.dev' has bee @ https://josan-app-staging.josan-cockpit.workers.dev/",
-        "Failed to load resource: net::ERR_FAILED @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aeventlog",
-        "Access to fetch at 'https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex' from origin 'https://josan-app-staging.josan-cockpit.workers.dev' has been bl @ https://josan-app-staging.josan-cockpit.workers.dev/",
-        "Failed to load resource: net::ERR_FAILED @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aindex",
-        "Access to fetch at 'https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?key=eq.state%3Amonatsabschluss&version=eq.17&select=version' from origin 'https://josan-app-staging.josan-cockpit.workers @ https://josan-app-staging.josan-cockpit.workers.dev/",
-        "Failed to load resource: net::ERR_FAILED @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?key=eq.state%3Amonatsabschluss&version=eq.17&select=version",
-        "Access to fetch at 'https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A07.09-13.09.26' from origin 'https://josan-app-staging.josan-cockpit.workers. @ https://josan-app-staging.josan-cockpit.workers.dev/",
-        "Failed to load resource: net::ERR_FAILED @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.plan%3Aweek%3A07.09-13.09.26",
-        "Failed to load resource: the server responded with a status of 503 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/app_state?select=value%2Cversion&key=eq.state%3Aeventlog"
-      ],
+      "console_erreurs": [],
       "ladungen": 2
     }
   ],
@@ -185,7 +250,7 @@
     "lebt": true,
     "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
     "zustand": "angemeldet",
-    "sekunden": 1,
+    "sekunden": 2.9,
     "gesehen": {
       "seitenleiste": true,
       "maApp": false,
@@ -207,7 +272,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-26T04:47:49.000Z",
+    "echeance": "2026-10-01T14:17:37.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

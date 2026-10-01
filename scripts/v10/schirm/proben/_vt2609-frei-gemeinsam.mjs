@@ -14,20 +14,24 @@
 //  les pictogrammes, les classes CSS structurelles et les data-testid.
 // ============================================================
 import { warten } from "./_vt2609-kampagne.mjs";
+import { MA_TAB_IDS, maTabZiel } from "./_vt2609-antraege-gemeinsam.mjs";
 export {
-  sessionMitarbeiter, maTabZu, MA_TAB_ANTRAEGE, klickIcone,
+  sessionMitarbeiter, maTabZu, MA_TAB_ANTRAEGE, MA_TAB_IDS, maTabZiel, klickIcone,
   modalDatum, modalSenden, datumIso, ligneAntragMitarbeiter, bestaetigenBoite,
 } from "./_vt2609-antraege-gemeinsam.mjs";
 
-// Position fixe du tabbar (App.jsx l.13169) : plan, stunden, chat, material, antr, profil.
-export const MA_TAB = { plan: 0, stunden: 1, chat: 2, material: 3, antr: 4, profil: 5 };
+// 01.10.2026 (clause 310) : le rang de chaque onglet dans la barre d AUJOURD HUI
+// (« Heute » est entre en tete le 30.09, App.jsx l.17086-17091). Les gestes
+// visent l ancre `ma-tab-<id>` (voir `maTabZu`) ; ce rang n est que le repli.
+export const MA_TAB = Object.fromEntries(MA_TAB_IDS.map((id, i) => [id, i]));
 
 export async function maTab(page, idx) {
-  const ok = await page.evaluate((idx) => {
-    const b = document.querySelectorAll("nav.tabbar button")[idx];
+  const ok = await page.evaluate(({ id, idx }) => {
+    const b = document.querySelector(`nav.tabbar button[data-anker="ma-tab-${id}"]`)
+      || document.querySelectorAll("nav.tabbar button")[idx];
     if (!b) return false;
     b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
-  }, idx);
+  }, maTabZiel(idx));
   await warten(900);
   return ok;
 }

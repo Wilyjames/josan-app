@@ -1,0 +1,122 @@
+{
+  "commit": "43fe18af",
+  "erzeugt": "e2b-welt.js#oktette",
+  "monate": {
+    "2026-09": {
+      "csvMonat": {
+        "sha256": "a10815fb94d1bfcbf006e2391c52f2e0c1cabd91ff0e6ff6a80eb491d70e63ae",
+        "laenge": 431
+      },
+      "csvDatev": {
+        "sha256": "7a8e8ee18732755feaadf69adca2f338e789957646ba99af23a849a79859cf64",
+        "laenge": 354
+      },
+      "csvLohnGesamt": {
+        "sha256": "858ecac7713f16622584f3a3028821eb119912d30ebec73c1e78c2a85d0daf4b",
+        "laenge": 457
+      },
+      "datevZeilen": {
+        "sha256": "3c092bb52946d6f5f104008ef5ab6615943a2fcf49df1cfd9a1eb06e89ed0fea",
+        "laenge": 442
+      },
+      "lohnMonat": {
+        "sha256": "92a4f3c76b65ca07d4fcbf519d968e9c56bffcb2c57c1655defd5de59e705596",
+        "laenge": 189
+      },
+      "verlauf": {
+        "sha256": "21d15d24aa78c331213b8ec9e326c2cb67e6060a046dc2d2e7e87c6bb356e1d1",
+        "laenge": 1103
+      },
+      "detail": {
+        "sha256": "7dfcf2abd0922cbc851f8c8d3f1cfb0ca9d03ca7f194e2b700624c98669a5086",
+        "laenge": 867
+      },
+      "nachweisA": {
+        "sha256": "983b3815d148c6788b40c05355e4210675e0a1af65496222089779745de98f78",
+        "laenge": 1076
+      },
+      "nachweisB": {
+        "sha256": "aa89d4b67e1b80d2623bb6db9358e6a37a520a72073e5aa32f0dda8e598089f2",
+        "laenge": 991
+      },
+      "statistik": {
+        "sha256": "06af17b3e735f81446c6c6acf23479a55ef7ee8fdd4e3c0af57d86dc0f12bda9",
+        "laenge": 205
+      },
+      "buero": {
+        "sha256": "0ea316dd1da0c7edf9c49263cd2f4906d95d3327c45888cb705656dd1fdc6bfc",
+        "laenge": 142
+      },
+      "bueroDatev": {
+        "sha256": "e55cf8022c0473e4c867ee5c4bbfab4b3ec8adf4e8fa9bfea9e726ddc47511be",
+        "laenge": 234
+      },
+      "kategorien": {
+        "sha256": "1c22a6cc4c7576a54b34502b7b8d59a76549c3b7c7382832050ffc258ddc51d0",
+        "laenge": 122
+      },
+      "planung": {
+        "sha256": "e79fcb900b1b4b3e6c1f557ba2bd9f323dba451b2aa213e370069901c81640db",
+        "laenge": 877
+      }
+    },
+    "2026-10": {
+      "csvMonat": {
+        "sha256": "285e05747372e8cb52d67f96a75d2f3ba2994c4798942a987beb0cf7afbaae0f",
+        "laenge": 435
+      },
+      "csvDatev": {
+        "sha256": "85778d087af32db46be3416ab6b76cd5f31838a8fbd717903f41c28a3c7f1a2e",
+        "laenge": 484
+      },
+      "csvLohnGesamt": {
+        "sha256": "a95a3945add5b5f36433592c686bd24c61b784492d07fa05128d719e9a1445b0",
+        "laenge": 461
+      },
+      "datevZeilen": {
+        "sha256": "31bbbaea1304953aa323fd74ccf1c6ffd134da38360443d7feb569b7c308fe28",
+        "laenge": 753
+      },
+      "lohnMonat": {
+        "sha256": "41d8a521c81e5df229350e425ac212033f75ec0ceee5124d1eaf9a828e43519a",
+        "laenge": 195
+      },
+      "verlauf": {
+        "sha256": "21d15d24aa78c331213b8ec9e326c2cb67e6060a046dc2d2e7e87c6bb356e1d1",
+        "laenge": 1103
+      },
+      "detail": {
+        "sha256": "eb6e8263bff7fa006a309e252014552e310c4671e003983e2486a610d6743e6f",
+        "laenge": 2797
+      },
+      "nachweisA": {
+        "sha256": "443415454b0552c9ab37053857d7ff1110d5e123eb6f4e08eddf944b466d630d",
+        "laenge": 1171
+      },
+      "nachweisB": {
+        "sha256": "efccff1010139b262fc440533906d17ea2a29a2e388345341efcd39da9a8c843",
+        "laenge": 996
+      },
+      "statistik": {
+        "sha256": "06af17b3e735f81446c6c6acf23479a55ef7ee8fdd4e3c0af57d86dc0f12bda9",
+        "laenge": 205
+      },
+      "buero": {
+        "sha256": "0ea316dd1da0c7edf9c49263cd2f4906d95d3327c45888cb705656dd1fdc6bfc",
+        "laenge": 142
+      },
+      "bueroDatev": {
+        "sha256": "4d83d5d141295e86d8f1706d5324d7b324bd30249e8134e99b4def4f6fe84566",
+        "laenge": 234
+      },
+      "kategorien": {
+        "sha256": "1c22a6cc4c7576a54b34502b7b8d59a76549c3b7c7382832050ffc258ddc51d0",
+        "laenge": 122
+      },
+      "planung": {
+        "sha256": "e79fcb900b1b4b3e6c1f557ba2bd9f323dba451b2aa213e370069901c81640db",
+        "laenge": 877
+      }
+    }
+  }
+}
