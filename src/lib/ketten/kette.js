@@ -320,11 +320,21 @@ export function sammelFreigabe(def, { darfBereich = null, sammelErlaubt = SAMMEL
 /** La signature de la lage au moment du oui. Les champs sont NOMMÉS : une
  *  signature opaque (un hash) ne dirait pas CE QUI a changé, et l'écran doit
  *  pouvoir le nommer. Un champ absent reste absent — il ne devient pas `""`,
- *  sinon « on ne sait pas » et « c'est vide » se confondraient. */
+ *  sinon « on ne sait pas » et « c'est vide » se confondraient.
+ *
+ *  CE QUE LA SIGNATURE NE PORTE PAS, ET POURQUOI : le REMPLAÇANT. La base est
+ *  ce que LE MONDE disait quand le oui a été donné — la Schicht, sa position,
+ *  la personne qui y était et sa fonction. Le remplaçant, lui, est MON choix ;
+ *  le mettre dans la base ferait refuser toute étape dès qu'on change d'avis,
+ *  alors que c'est précisément ce que `vorbereiten` sait traiter (il refuse le
+ *  changement dès qu'une étape est partie, et il le TRACE). Deux lectures qui
+ *  ne produisent pas les mêmes champs ne se comparent jamais : `basisSignatur`
+ *  est appelée des deux côtés, sur le contexte comme sur la lage du plan
+ *  (`planLage`), et la liste ci-dessous est leur intersection exacte. */
 export function basisSignatur(roh) {
   if (!roh || typeof roh !== "object") return null;
   const raus = {};
-  for (const k of ["sid", "weekTag", "block", "tag", "pi", "abwesender", "ersatz", "funktion", "planRevision"]) {
+  for (const k of ["sid", "weekTag", "block", "tag", "pi", "abwesender", "funktion", "planRevision"]) {
     if (roh[k] === undefined || roh[k] === null) continue;
     raus[k] = txt(roh[k]);
   }

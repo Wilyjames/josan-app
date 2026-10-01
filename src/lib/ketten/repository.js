@@ -267,6 +267,24 @@ async function fuehrePlanErsatz(kette, { woche, person }) {
     // prochaine sauvegarde se comparerait à une base qui contient déjà le
     // travail du collègue (l'avertissement de `writeWeekZusammengefuehrt`).
     woche: (bericht && bericht.woche) || r.woche,
+    // ------------------------------------------------------------
+    //  LA BASE SE REPOSE ICI, ET C'EST LE SEUL ENDROIT OÙ ELLE LE FAIT.
+    //
+    //  MESURÉ le 01.10 en écrivant le banc de chaîne : après l'étape 1, la
+    //  cellule ne porte plus l'absent mais le remplaçant. La lage a donc
+    //  changé — par NOTRE propre geste — et le contrôle de base bloquait les
+    //  cinq étapes suivantes avec `basis_veraendert`, en nommant le champ
+    //  `abwesender`. La garde était juste et son verdict faux : elle
+    //  reprochait à l'accord un changement que l'accord avait autorisé.
+    //
+    //  Ce qu'il ne faut PAS faire : affaiblir la garde (la sauter pour les
+    //  étapes 2 à 6). Elle existe pour qu'un changement VENU D'AILLEURS —
+    //  un collègue qui remet quelqu'un d'autre, une Schicht déplacée — rende
+    //  l'ancien accord insuffisant. Ce qu'il faut faire : reposer la base sur
+    //  ce que la chaîne vient d'écrire, et le TRACER. La garde reste entière
+    //  pour tout ce qui viendra après.
+    // ------------------------------------------------------------
+    neueBasis: basisSignatur(planLage((bericht && bericht.woche) || r.woche, ktx)),
   };
 }
 
@@ -376,7 +394,10 @@ async function aufgabeFuer(kette, schritt, { person, besitzerRolle, titel, deadl
     id, titel, besitzerRolle,
     // Le motif et le contexte, en MORCEAUX : l'écran de la tâche compose.
     beschreibung: null,
-    prioritaet: "wichtig", status: "offen", quelle: "automatisch",
+    // `auto_vorschlag` est le mot de la maison pour « née d'un automatisme »
+    // (`TODO_QUELLE`, koordination/logic.js). Une source inventée ferait
+    // refuser la porte, et la tâche d'un responsable n'arriverait jamais.
+    prioritaet: "wichtig", status: "offen", quelle: "auto_vorschlag",
     gesetztVon: person || null,
     baustelle: txt(ktx.baustelle) || null, sid: txt(ktx.sid) || null,
     refTabelle: "ketten", refId: kette.id,
@@ -626,8 +647,13 @@ const _kettenRoh = {
     const kFrisch = findeK(frisch, id) || k;
     const rang = naechsterRang(kFrisch);
     const stand = r && r.ok ? "erledigt" : "fehlgeschlagen";
+    // LA BASE REPOSÉE PAR LA CHAÎNE ELLE-MÊME (voir `fuehrePlanErsatz`). Elle
+    // ne se repose QUE sur une étape réussie, et seulement si l'exécuteur la
+    // rend : aucune autre étape n'y touche.
+    const neueBasis = (r && r.ok && r.neueBasis) ? r.neueBasis : null;
     const neu = {
       ...kFrisch, geaendertAm: am,
+      ...(neueBasis ? { basis: neueBasis } : null),
       schritte: nurListe(kFrisch.schritte).map((s) => (s.code === code ? {
         ...s, stand, rang,
         ergebnis: (r && r.ergebnis) || null,
@@ -642,6 +668,9 @@ const _kettenRoh = {
       akteur: person, rolle: DROLE_LABEL[rolle] || rolle, ref: id,
       vorher: (schrittStand(kFrisch, code) || {}).stand || null, nachher: stand,
       details: { kette: kFrisch.kette, schritt: code, tor: d.tor, rang,
+        // La base reposée se LIT au journal : sans cette ligne, un accord
+        // couvrirait une lage que personne ne pourrait retrouver.
+        ...(neueBasis ? { basis_neu: neueBasis } : null),
         ...(r && r.fehler ? { fehler: r.fehler.code } : null) },
     });
     return {
