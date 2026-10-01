@@ -166,7 +166,24 @@ describe("③ La barre mobile lit ses libellés en entier", () => {
     // par « break-word », qui coupe le même mot au même endroit SANS cette
     // largeur minimale. Ce n'est pas un compromis mais le même rendu : le
     // test suivant le prouve par la feuille, pas par l'idée.
-    expect(roh(m, "overflow-wrap"), "le secours de la clause ③ sans la largeur minimale d'un caractère").toBe("break-word");
+    // 01.10.2026, SECONDE CORRECTION DU MÊME JOUR, par la clause 307 et par la
+    // mesure d'écran. Ce matin cette ligne passait d'« anywhere » à
+    // « break-word », et c'était juste FACE À « anywhere ». Mais Wilfrid a vu
+    // sur sa capture ce que ni l'un ni l'autre ne réparait : « Entscheidu /
+    // ngen », un mot UNIQUE coupé en son milieu, mesuré à 375 px en deux
+    // rectangles de 85,8 et 7,3 px. Le commentaire d'origine de la règle disait
+    // « jamais au milieu de leur premier mot », et c'était vrai des CINQ
+    // libellés à plusieurs mots qu'il avait mesurés ; un libellé d'un seul mot
+    // plus large que son bouton n'en était pas.
+    // La place est venue du NOMBRE d'entrées (deux plus « Mehr » jusqu'à
+    // 430 px, donc 121 px utiles à 375), et la coupure au milieu d'un mot a
+    // cessé : au-dessus de 370 px le libellé ne se coupe plus qu'à son trait
+    // d'union, mesuré « Zahlen- » (44,8 px) puis « Cockpit » (44,3 px).
+    // La valeur attendue est l'ABSENCE de déclaration, et non le mot
+    // « normal » : le résolveur rend ce que la feuille ÉCRIT, pas la valeur
+    // initiale du navigateur. Rien n'est déclaré ici, donc rien ne force une
+    // coupure, et c'est exactement l'intention de la clause 307 ②.
+    expect(roh(m, "overflow-wrap"), "à 375 px, plus rien ne doit forcer une coupure (clause 307 ②)").toBeNull();
     expect(roh(m, "text-overflow")).toBeNull();
     expect(roh(m, "-webkit-line-clamp"), "deux lignes restent le plafond").toBe("2");
     expect(roh(m, "text-align")).toBe("center");
@@ -192,15 +209,31 @@ describe("③ La barre mobile lit ses libellés en entier", () => {
     // La césure de la LANGUE, elle, dépend du lang de la racine : i18n.js le
     // pose à chaque changement de langue, et le banc
     // n348-das-html-lang-folgt-der-sprache le garde pour les six langues.
-    expect(css).toContain("-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;");
+    expect(css, "la césure de la langue reste demandée").toContain("-webkit-hyphens:auto;hyphens:auto;");
+  });
+
+  it("SOUS 370 PX le filet revient, parce que quatre libellés allemands ne tiennent pas", () => {
+    // Mesure des 68 libellés du menu dans les SIX langues, plus long morceau
+    // indivisible : allemand 117,8 px (« Leistungsnachweise »), français 90,3,
+    // polonais 82,5, anglais 81,7, turc 81,3, roumain 68,6. L'allemand décide
+    // seul. Avec trois cases la place utile vaut 121 px à 375 et 102,7 à 320 :
+    // quatre libellés allemands n'y tiennent pas, et la règle porte
+    // `overflow:hidden`. Sans filet ils seraient ROGNÉS SANS AUCUN SIGNE, ce
+    // que la clause 270 ③ refuse plus durement encore qu'une coupure.
+    expect(roh(label(R, 320), "overflow-wrap"), "le filet manque sous 370 px").toBe("break-word");
+    expect(roh(label(R, 430), "overflow-wrap"), "et le filet ne déborde pas au-dessus de son seuil").toBeNull();
   });
 
   it("TÉMOIN — « anywhere » est bien le mot interdit, et la garde du 13.09 le nomme", () => {
     const garde = LIRE("src/__tests__/v10.ein-wort-bricht-nicht-in-der-mitte.test.js");
     expect(garde, "la garde existe et nomme la liste fermée").toContain("JETONS_INSECABLES");
     expect(garde).not.toContain(".mobbar button span");
-    const R0 = avant("hyphens:auto;overflow-wrap:break-word;", "hyphens:auto;overflow-wrap:anywhere;");
-    expect(roh(label(R0, 375), "overflow-wrap"), "la feuille d'avant retrouve le mot interdit").toBe("anywhere");
+    // Le témoin se pose désormais sur la règle TELLE QU'ELLE EST : la feuille
+    // n'écrit plus `overflow-wrap` dans la règle de base, donc on y réintroduit
+    // le mot interdit pour vérifier que le résolveur le verrait. Sans ce
+    // témoin, le cas ci-dessus serait vert pour une feuille vide.
+    const R0 = avant("-webkit-hyphens:auto;hyphens:auto;", "-webkit-hyphens:auto;hyphens:auto;overflow-wrap:anywhere;");
+    expect(roh(label(R0, 375), "overflow-wrap"), "le résolveur doit voir un `anywhere` réintroduit").toBe("anywhere");
   });
 
   it("les deux lignes sont réservées : la barre garde sa hauteur quand la vue ouverte change", () => {
