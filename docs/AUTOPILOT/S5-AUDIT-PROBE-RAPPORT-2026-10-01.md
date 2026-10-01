@@ -110,6 +110,32 @@ Démo locale `?dev=dispo`, rectangles mesurés, aucune capture prise pour un ver
 - Six langues : allemand, français, polonais et turc relus à l'écran.
 - 375 px : deux boutons en colonne, 334 × 44 px, le tableau défile dans son cadre, la page ne déborde pas.
 
+## La preuve sur le sol de staging : 44 assertions sur 44
+
+Jouée le 01.10 sur `https://josan-app-staging.josan-cockpit.workers.dev`, build `index-CH87GOqt.js`, par `scripts/v10/schirm/proben/w270-vier-punkte-und-audit.schirm.mjs`. La session est portée par le profil `profil-vt2609-master` : **aucun mot de passe n'est saisi**. Rapport : `docs/AUTOPILOT/V10/W270-STAGING-TOUR7.json`.
+
+Ce que le sol rend, et qui n'avait été vu qu'en démonstration :
+
+| Point | Mesure sur staging |
+|---|---|
+| ① onglets des LN | 13 onglets sur UNE ligne à 375 px ; 1 440 px de contenu pour 355 px de cadre ; la page ne déborde pas ; l'onglet ouvert est dans le cadre ; au bureau, wrap sans défilement |
+| ② champ de fichier | le champ natif EXISTE et reste caché aux deux largeurs ; le bouton porte son texte, `flex-start` au bureau, `stretch` et 44 px à 375 px |
+| ③ barre mobile | aucun point de suspension, aucun libellé au-delà de deux lignes, aucun rogné, coupure en `break-word`, barre à 58 px sous les 64 réservés, `min-width: 0` sur chaque bouton |
+| ④ QM-Freigabe | état écrit (« offen ») et LU ; le bouton porte sa version 2.0 |
+| ⑤ Audit-Probe | rien avant le geste ; six points après, chacun avec sa pastille et son résultat ; bilan « Gedeckt: 0 · offen: 3 · nicht bewertet: 3 » ; chaque point non évalué NOMME sa source ; jamais le mot « vollständig » |
+
+**La ligne des qualifications est JUGÉE sur ce sol**, elle n'est pas dans les non évalués : le branchement sur le registre des obligations tient hors de la démonstration.
+
+La sonde n'écrit rien : navigation, lecture, et un seul geste qui calcule en mémoire. Le geste complet de la QM-Freigabe (libérer puis retirer avec un motif) reste joué en démonstration locale.
+
+### Trois faux rouges en chemin, et aucun ne venait de l'app
+
+**Le badge qui n'est pas un chiffre.** `naviZu` ne retirait du libellé qu'un badge NUMÉRIQUE. Une entrée dont le compte n'a pas été mesuré porte un TIRET (« Berichte — ») et la navigation se déclarait « entrée absente » alors que l'écran s'ouvrait. Deux fenêtres l'ont payé le même matin. Corrigé dans `_a9-navi.mjs`, qui est un instrument partagé : il retire maintenant le tiret comme il retirait le chiffre, et aucun libellé de menu ne finit par l'un ni par l'autre.
+
+**Le vert qui ne couvrait rien.** La sonde est d'abord passée 22/22 — dont TROIS « rien à mesurer sur ce sol ». J'allais annoncer trois écrans vides après le déploiement. La cause : l'écran disait encore « Wird geladen … » quand la sonde cherchait son bouton. Avec une attente du FAIT, les trois écrans se sont ouverts et la sonde est passée à 44 assertions. C'est la quatrième forme du même défaut dans la journée — une mesure qui devance ce qu'elle mesure — et la plus coûteuse, parce qu'un vert qui ne couvre rien ne se voit pas.
+
+**Et le relevé qui lisait le menu.** « Ce que j'ai vu » lisait le CORPS, où le menu vient en premier dans le DOM : il rendait le menu en croyant rendre l'écran, et il a caché la vraie cause pendant un tour entier. Avec la fenêtre 2, cela fait une famille de trois pièges de lecture en un jour : `innerText` rend vide sous un ancêtre replié ; `textContent` sur le corps avale la feuille de style inline ; et le corps rend le menu avant l'écran. Chaque lecture a son piège, et la seule parade est de nommer celui qu'on évite.
+
 ## Deux défauts trouvés en regardant l'écran
 
 1. **La période partait en objets `Date`.** `postfachDerGruppe` rend `zeitraum` en `Date` ; la probe et le manifeste comparent des jours ISO et écrivent la période dans une photographie figée. Le fichier s'appelait `…_Mon-Sep-21-2026-00-00-00-GMT-0200-Mitteleurop-ische-Sommerzeit_….json` et les comparaisons de période étaient fausses sans un mot. Corrigé par `isoDay` (heure locale).
@@ -134,4 +160,4 @@ Démo locale `?dev=dispo`, rectangles mesurés, aucune capture prise pour un ver
 
 ## Résumé
 
-L'Audit-Probe existe, elle lit ce qu'on lui donne et refuse de conclure sur ce qu'elle n'a pas lu. Le registre des non-conformités existe, avec les six étapes de R13, et une correction déclarée n'y ferme rien tant que personne n'a vérifié son effet. Les sept indicateurs comptent sans rien démontrer. Les deux gestes vivent dans l'écran de l'AKTE, en six langues, et aucun d'eux ne dit jamais qu'un dossier est complet.
+Tout ce qui suit est mesuré sur le sol de staging, pas seulement en démonstration : 44 assertions sur 44. L'Audit-Probe existe, elle lit ce qu'on lui donne et refuse de conclure sur ce qu'elle n'a pas lu. Le registre des non-conformités existe, avec les six étapes de R13, et une correction déclarée n'y ferme rien tant que personne n'a vérifié son effet. Les sept indicateurs comptent sans rien démontrer. Les deux gestes vivent dans l'écran de l'AKTE, en six langues, et aucun d'eux ne dit jamais qu'un dossier est complet.
