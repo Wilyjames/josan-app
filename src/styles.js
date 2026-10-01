@@ -10748,13 +10748,40 @@ input[type=month].inp{width:calc(15ch + 44px)}
    prenait TOUTE la largeur (672 px pour un champ de 110 px) ; heure, Kunde,
    A-Nr. et numéros s'empilaient un par ligne. L'enveloppe suit désormais son
    champ ; le Kunde prend la place qui reste ; sous 600 px une colonne. */
-.k2-dayh>.gf,.k2-rech>.gf{display:inline-flex;width:auto;flex:0 1 auto;min-width:0}
-.k2-dayh>.gf>.k2-in,.k2-rech>.gf>.k2-in{width:100%}
-.k2-dayh>.gf:has(>.k2-in.t){flex:0 0 132px}
-.k2-dayh>.gf:has(>.k2-in.s){flex:0 1 130px}
-.k2-dayh>.k2-in.grow,.k2-dayh>.gf:has(>.k2-in.grow),.k2-dayh>[data-anker="k2-kunde"]{flex:1 1 200px;min-width:160px}
-.k2-rech>.gf{flex:1 1 150px;max-width:230px}
-@media (max-width:600px){.k2-dayh>.gf,.k2-dayh>.gf:has(>.k2-in.t),.k2-dayh>.gf:has(>.k2-in.s),.k2-dayh>[data-anker="k2-kunde"],.k2-rech>.gf{flex:1 1 100%;max-width:none}.k2-dayh .k2-in{min-height:var(--tap)}}
+/* (01.10 soir, Wortlaut 311) Chaque champ vit dans une case .k2-feld qui porte
+   son étiquette : l'enveloppe .gf suit la case. */
+.k2-feld{display:inline-flex;flex-direction:column;gap:3px;min-width:0;flex:0 1 150px}
+.k2-feld::before{content:attr(data-l);font-size:var(--fs-xxs);font-weight:var(--fw-zahl);letter-spacing:.06em;
+  text-transform:uppercase;color:var(--tx-muted);padding-left:2px;line-height:1.2}
+.k2-feld>.gf,.k2-feld>.gf>.k2-in,.k2-feld .k2-in{width:100%;min-width:0}
+.k2-feld-gross{flex:1 1 220px}
+.k2-dayh{align-items:flex-end}
+.k2-dayh>.k2-dn,.k2-dayh>.wchip,.k2-dayh>.linkbtn{align-self:center}
+.k2-rech{align-items:flex-end;gap:var(--sp-2)}
+.k2-rech>.k2-rech-t{display:none}
+.k2-rech>.k2-feld{flex:1 1 150px;max-width:230px}
+.k2-logi{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin:var(--sp-2) 0}
+.k2-logi>.k2-feld{flex:1 1 260px}
+.k2-strip.k2-zusatz{background:var(--flaeche-tief);border:1px solid var(--linie-weich);border-radius:12px;margin:var(--sp-2) 0;padding:var(--sp-2) var(--sp-3)}
+.k2-zusatz .linkbtn{margin-left:auto;border:1px solid var(--linie-weich);border-radius:999px;padding:0 14px;min-height:36px;background:var(--flaeche-hoch);font-weight:var(--fw-stark)}
+@media (max-width:600px){
+  .k2-dayh>.k2-feld{flex:1 1 calc(50% - 8px)}
+  /* l'heure et l'A-Nr. partagent une ligne ; le Kunde, plus long, passe dessous. */
+  .k2-dayh>.k2-feld-gross{flex-basis:100%;order:5}
+  .k2-dayh>.linkbtn,.k2-dayh>button{order:6}
+  /* Les bandeaux du corps : l'icône reste À CÔTÉ de son champ (elle tombait
+     seule sur sa ligne, l'orphelin que l'étalon nomme). */
+  .k2-strip:not(.k2-zusatz):not(.st-banner){display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:10px;row-gap:var(--sp-2)}
+  .k2-strip:not(.k2-zusatz):not(.st-banner)>.k2-rechnr{max-width:none}
+  /* Les sept jours tiennent sur une ligne, 44 px chacun. */
+  .k2-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;padding-left:var(--sp-2);padding-right:var(--sp-2)}
+  .k2-days>.daychip{width:auto;min-width:0;min-height:var(--tap);padding:0}
+  .k2-rech>.k2-feld{flex:1 1 calc(50% - 8px);max-width:none}
+  .k2-rech>.k2-feld:first-of-type{flex-basis:100%}
+  .k2-logi>.k2-feld{flex-basis:100%}
+  .k2-feld .k2-in{min-height:var(--tap)}
+  .k2-zusatz .linkbtn{margin-left:0;flex:1 1 100%;min-height:var(--tap)}
+}
 /* L'en-tête du Kasten garde le nom lisible : il passe à la ligne plutôt que
    d'écraser le nom du chantier, et le choix Eigentum prend sa propre ligne
    quand la place manque (mesuré à 800 px : le nom tombait à « Baustellen-Nan »). */
@@ -10768,7 +10795,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .bei-seg{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--bd-soft);border:1px solid ${C.line}}
 .bei-seg-b{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:var(--fs-sm);font-weight:700;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
 .bei-seg-b:hover{background:var(--flaeche-hoch)}
-.bei-seg-b.on{background:linear-gradient(135deg,${C.primSoft},${C.prim});color:#12253D;box-shadow:var(--sh-1)}
+.bei-seg-b.on{background:${C.primSoft};color:${C.ink};box-shadow:var(--sh-1)}
 .bei-seg-b:focus-visible{outline:2px solid ${C.prim};outline-offset:2px}
 .bei-firma .bei-firma-f{min-height:36px;width:16ch}
 .bei-folge-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -10790,13 +10817,13 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .kauf-wert{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
 .kauf-wert .gf,.kauf-wert>.inp{flex:1 1 100%;min-width:0}
 .kauf-wert .inp{min-height:var(--tap);width:100%}
-.kauf-plan{font-weight:700;color:var(--tx-body);overflow-wrap:anywhere}
+.kauf-plan{font-weight:700;color:var(--tx-body);overflow-wrap:break-word}
 .kauf-leer{color:var(--tx-muted);font-size:var(--fs-sm)}
 .kauf-mini{font-size:var(--fs-xs);color:var(--tx-muted)}
 .kauf-kunde-f{flex:1 1 100%}
 /* L'explication derrière une ⓘ : infobulle au survol et au focus. */
-.kauf-info{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;font-size:13px;font-weight:700;color:var(--tx-muted);cursor:help;text-transform:none;letter-spacing:0}
-.kauf-info:hover,.kauf-info:focus-visible{color:${C.primDeep};background:${C.primPale};outline:none}
+.kauf-info{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;font-size:var(--fs-xs);font-weight:700;color:var(--tx-muted);cursor:help;text-transform:none;letter-spacing:0}
+.kauf-info:hover,.kauf-info:focus-visible{color:var(--tx-body);background:${C.primPale};outline:none}
 .kauf-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
 @media (max-width:600px){.kauf-grid{grid-template-columns:minmax(0,1fr)}.kauf-feld.breit{grid-column:auto}.kauf-wert .bei-seg{width:100%}.kauf-wert .bei-seg-b{flex:1 1 auto;min-width:0;min-height:var(--tap);padding:0 8px}}
 .bei-fehler{background:${C.redSoft};color:${C.red};border-radius:10px;padding:10px 12px;font-size:var(--fs-sm);font-weight:700;overflow-wrap:break-word}
@@ -13636,7 +13663,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .sd-raster .sd-sek-h{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--t-klein);font-weight:var(--fw-zahl);
   letter-spacing:.06em;color:var(--tx-body);padding-bottom:var(--sp-2);border-bottom:1px solid var(--linie-weich)}
 .sd-zahl{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 7px;border-radius:999px;
-  background:${C.primPale};color:${C.primDeep};font-size:var(--fs-xs);letter-spacing:0}
+  background:${C.primPale};color:var(--tx-body);font-size:var(--fs-xs);letter-spacing:0}
 /* L'état vide : une ligne discrète, plus une boîte en pointillés de trois lignes. */
 .sd-raster .sd-leer{border:none;background:transparent;padding:var(--sp-1) 0;text-align:left;color:var(--tx-muted);font-size:var(--t-klein)}
 .sd-raster .hint{background:transparent;padding:0;font-size:var(--t-klein);color:var(--tx-muted)}
@@ -13672,7 +13699,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .sd-nachweis .nw-sek-kopf{min-height:var(--tap);padding:var(--sp-2) 0;display:flex;align-items:center;gap:var(--sp-2);
   font-size:var(--t-text);font-weight:var(--fw-stark);color:var(--tx-body);background:transparent;border:none}
 .sd-nachweis .nw-sek-kopf .n{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;
-  padding:0 8px;border-radius:999px;background:${C.primPale};color:${C.primDeep};font-size:var(--fs-xs);font-weight:var(--fw-zahl)}
+  padding:0 8px;border-radius:999px;background:${C.primPale};color:var(--tx-body);font-size:var(--fs-xs);font-weight:var(--fw-zahl)}
 .sd-nachweis .nw-sek-b{padding:0 0 var(--sp-4)}
 .sd-nachweis .tbl th{font-size:var(--fs-xxs);letter-spacing:.06em}
 .sd-nachweis .tbl td{vertical-align:middle}
