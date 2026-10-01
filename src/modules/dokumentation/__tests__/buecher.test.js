@@ -382,10 +382,11 @@ describe("Ⓑ La démo hors ligne : les livres se construisent pour chaque Abtei
     expect((await dokumentationRepository.regelnLesen()).schwellen.lnTage).toBe(7);
   }, 120000);
 
-  it("les quatorze Abteilungen ont leur livre (phase B), puis celui de la maison (⑫) et la chronique d'un homme (⑩)", async () => {
+  it("les quinze Abteilungen ont leur livre (phase B), puis celui de la maison (⑫) et la chronique d'un homme (⑩)", async () => {
     const { ABTEILUNGEN, abteilungenFuer } = await import("../logic.js");
     for (const a of ABTEILUNGEN) expect(BUECHER[a.id], a.id).toBeTruthy();
-    expect(Object.keys(BUECHER).length, "quatorze livres, l'Unternehmensbuch et la Mitarbeiter-Chronik").toBe(16);
+    // 01.10.2026 : + le livre du Qualitaetsmanagement (Wortlaut 286).
+    expect(Object.keys(BUECHER).length, "quinze livres, l'Unternehmensbuch et la Mitarbeiter-Chronik").toBe(17);
     expect(abteilungenFuer("chefin").map((a) => a.id)).toContain("mitarbeiter");
     expect(abteilungenFuer("einsatzleiter").map((a) => a.id)).not.toContain("mitarbeiter");
     expect(abteilungenFuer("chefin").map((a) => a.id)).toContain("unternehmen");
@@ -484,10 +485,12 @@ describe("Ⓑ La démo hors ligne : les livres se construisent pour chaque Abtei
     const { abschlussRepository } = await import("../../abschluss/repository.js");
     const neu = await abschlussRepository.schliessen({ monat, akteur: "Bea Lohn", rolle: "lohn", erzwungen: true, notiz: "Probe" });
     expect(neu.dokumentationen, "la clôture rend ce qu'elle a archivé").toBeTruthy();
-    expect(neu.dokumentationen.archiviert.length + neu.dokumentationen.fehler.length).toBe(14);
+    // 01.10.2026 : + le livre du Qualitaetsmanagement (Wortlaut 286).
+    expect(neu.dokumentationen.archiviert.length + neu.dokumentationen.fehler.length).toBe(15);
     expect(neu.dokumentationen.fehler, "aucune Abteilung ne doit échouer sur la démo").toEqual([]);
     const nachher = (await sGet(DOKUMENTATIONEN_KEY, null)).eintraege.length;
-    expect(nachher - vorher).toBe(14);
+    // 01.10.2026 : + le livre du Qualitaetsmanagement (Wortlaut 286).
+    expect(nachher - vorher).toBe(15);
     const st = await dokumentationRepository.zusammenstellen({ abteilungId: "kraftstoff", art: "monat", datum: monat + "-01", drole: "kraftstoff", akteur: "Rita" });
     expect(st.stand, "le mois clos rend une pièce endgültig").toBe("endgueltig");
   }, 300000);

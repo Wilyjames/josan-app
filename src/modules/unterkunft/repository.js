@@ -9,10 +9,10 @@ import { torWache } from "../../lib/torwache.js";
 import { clean, euro, gleicherName } from "../../lib/format.js";
 import { queryClient } from "../../data/queryClient.js";
 import { logEreignis } from "../../lib/verlauf.js";
-import { isoDay, heuteIso, monthKey } from "../../lib/dates.js";
+import { isoDay, heuteIso, monthKey, revDate } from "../../lib/dates.js";
 // F2 (update 13, Wortlaut 219) : la règle de validité et le mois touché par
 // une décision d'Unterkunft vivent dans la logique pure, jamais dans la porte.
-import { entscheidungFehler, entscheidungMonat, parameterMitStandard,
+import { entscheidungFehler, entscheidungMonat, parameterMitStandard, bestaetigerPruefen,
   FAHRT_REGELN, UNTERKUNFT_SCHRITTE, schrittFehler, kandidatFehler, SCHRITT_TEXT } from "./entscheidung.js";
 import { TANK_PRUEFUNG_FELDER } from "./tankgeld.js";
 import { unterkunftFehler, deckt, tagVorher, kapazitaetsBilanz,
@@ -1870,6 +1870,24 @@ const _entscheidungRegeln = {
       throw new Error(`fahrtRegel: „tankgeld" oder „km_satz".`);
     if (p.maxProNachtEuro != null && p.maxProNachtEuro !== "" && !(+p.maxProNachtEuro > 0))
       throw new Error("maxProNachtEuro: positive Zahl oder leer lassen (kein Deckel).");
+    // DÉCISION 37 — QUI CONFIRME POUR JOSAN A UN NOM, ET LA GARDE EST ICI.
+    //
+    // Ce registre dit « la maison a tranché ces sept seuils ». Un libellé de
+    // rôle y entrerait comme un nom et personne ne saurait plus qui a décidé
+    // (Wortlaut 260). La garde vit à la PORTE et pas seulement dans l'écran
+    // qui l'appelle : une garde chez l'appelant est une garde qu'on oublie.
+    //
+    // Et la confirmation porte TOUJOURS ses deux champs ensemble. Un nom sans
+    // jour, ou un jour sans nom, se lirait comme une confirmation à moitié —
+    // or `bestaetigungStand` la tient pour nulle, donc l'écran reviendrait à
+    // « Vorschlag » sans dire pourquoi.
+    if (p.bestaetigtVon != null || p.bestaetigtAm != null) {
+      const wer = bestaetigerPruefen(p.bestaetigtVon);
+      if (!wer.ok) throw new Error(wer.grund);
+      const tag = clean(p.bestaetigtAm);
+      if (!tag || !revDate(tag))
+        throw new Error("bestaetigtAm: Tag im Format JJJJ-MM-TT.");
+    }
     const alt = await _entscheidungRegeln.lesen();
     const neu = parameterMitStandard({ ...alt, ...p });
     // LES MÊMES SEUILS, REPOSÉS, NE SONT PAS UN RÉGLAGE (Gate Sweep ⑦, la

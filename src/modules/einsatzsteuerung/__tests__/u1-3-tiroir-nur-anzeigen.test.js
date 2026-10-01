@@ -41,8 +41,12 @@ const SD = { mitarbeiter: [ANNA, BERND] };
 const ISO = "2026-08-19";
 const DATUM = new Date(2026, 7, 19);
 
+// B3 (01.10.2026) : le registre `state:qualis` est LU ET VIDE (`[]`). Sans cette clé il
+// serait « pas lu », et le Befund le dirait (HINWEIS.QUALIS_UNGELESEN) : ce banc
+// parle d'un contexte complet, donc il le déclare complet.
 const kontext = planungsKontext({
   stammdaten: SD,
+  qualis: [],
   antraege: [{ typ: "urlaub", status: "genehmigt", mitarbeiterId: ANNA.id,
     name: ANNA.name, von: ISO, bis: ISO, art: "Urlaub" }],
   arbzg: { [arbzgSchluessel(ANNA.name, 2)]: [">10h"] },
@@ -61,11 +65,11 @@ describe("U1.3 — le tiroir ne fait qu'appeler et dessiner", () => {
   });
 
   it("F2 · une couche vide ne produit pas de section", () => {
-    const propre = befundAnsicht(befund(planungsKontext({ stammdaten: SD }),
+    const propre = befundAnsicht(befund(planungsKontext({ stammdaten: SD, qualis: [] }),
       { datum: DATUM, tag: 2, posten: [{ ma: ANNA, funktion: "100 SI" }] }));
     expect(propre, "rien a signaler = rien a afficher").toEqual([]);
     // et une seule couche pleine ne fabrique pas les deux autres
-    const nurD = befundAnsicht(befund(planungsKontext({ stammdaten: SD }),
+    const nurD = befundAnsicht(befund(planungsKontext({ stammdaten: SD, qualis: [] }),
       { datum: DATUM, tag: 2, posten: [{ ma: BERND, funktion: "100 SI" }] }));
     expect(nurD.map((s) => s.ebene)).toEqual([EBENE.D]);
   });

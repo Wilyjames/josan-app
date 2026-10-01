@@ -231,7 +231,12 @@ const _datencenterRepositoryRoh = {
     const mitarbeiter = ((stamm && Array.isArray(stamm.mitarbeiter) ? stamm.mitarbeiter : []))
       .filter(Boolean).map((m) => ({ id: m.id, name: m.name || "" }));
     return { lnState: ln || {}, fuelreq, fuhrpark, verwaltung,
-      antraege: antraege || [], qualis: qualis || [], lohn: lohn || [],
+      // B3 : `state:qualis` entre ici déjà à trois états — lu (liste), lu et vide
+      // (`[]`) et ILLISIBLE, ce dernier dit par `_stand.fehlendeQuellen` (la
+      // clé tombée dans `isoliert`). Le centre n'invente donc pas un « aucun
+      // Nachweis » : un `[]` accompagné de la clé `state:qualis` dans
+      // `fehlendeQuellen` se lit « source illisible », et l'écran le nomme.
+      antraege: antraege || [], qualis: Array.isArray(qualis) ? qualis : [], lohn: lohn || [],
       fotos: fotos || {}, rechnungZuordnung: rechnungZuordnung || {}, mitarbeiter,
       anschlaege: (anschlaege && Array.isArray(anschlaege.items) ? anschlaege.items : []),
       berichte: (koordination && Array.isArray(koordination.berichte) ? koordination.berichte : []),

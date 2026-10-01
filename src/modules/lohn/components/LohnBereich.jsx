@@ -16,6 +16,7 @@
 //  setStammdaten) — app = source unique. N'altère pas le Lohn v1.
 // ============================================================
 import { meldeLohnDivergenz } from "../../../lib/sentinelle.js";
+import { NUR_SUIVI_ROLLEN } from "../rechte.js";
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -2111,7 +2112,19 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
   const kf = useLohnKonfig();
   // Bloc 15 : l'Einsatzleitung accède au SUIVI Büro/Baustelle — et à rien
   // d'autre du module Lohn (pas de Nachweis, Abzüge, Klärung, Konditionen).
-  const nurSuivi = drole === "einsatzleiter";
+  //
+  // 01.10.2026 · LE QUALITÄTSMANAGEMENT Y ENTRE, et la raison est mesurée.
+  // Wilfrid lui a ouvert la paie en LECTURE (clause 309 : « nn il doit lire
+  // ca..pour pouvoir signaler quand linfo est manquante »), donc il voit cet
+  // écran. Mais le Prüfassistent complet envoie vers la Durchführung, les
+  // Bestätigungen et le carburant, trois écrans que des cloisonnements décidés
+  // lui ferment : son panneau promettrait des clics qui ne font rien, et le
+  // banc `pruefassistent.erreichbar` l'a mesuré avant moi. Le suivi, lui, est
+  // exactement ce qu'il lui faut : c'est là qu'un taux manquant s'affiche.
+  //
+  // LA LISTE EST NOMMÉE ICI ET LUE À CETTE SOURCE par le banc : une liste
+  // recopiée dans un test cesse d'être vraie au premier changement.
+  const nurSuivi = NUR_SUIVI_ROLLEN.includes(drole);
   const [seg, setSeg] = useState(nurSuivi ? "buero" : "monat");
   // Bloc 11 (mission 48) : « Ajoute une recherche globale par Mitarbeiter
   // dans tout le module Lohn » — UN champ, valable pour TOUS les onglets

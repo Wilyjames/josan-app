@@ -103,7 +103,12 @@ describe("② LA MESURE, PAS L'ARBITRAGE — qui gagne, qui perd", () => {
 
   it("et personne d'AUTRE que ces quatre-la n'a l'ecran : la porte de derriere est fermee", () => {
     const sehen = PROFILE.filter((p) => ansichtenVon(p).includes(LOHN_SCHIRM));
-    expect(sehen.sort()).toEqual(["chefin", "einsatzleiter", "lohn", "master"]);
+    // 01.10.2026, ORDRE DE WILFRID : le Qualitaetsmanagement LIT la paie
+    // pour pouvoir signaler ce qui manque (exemple 9 du concept : relever
+    // 144 € calcules au lieu de 152 € quand un taux a change de date d effet).
+    // Il LIT : aucun domaine d ecriture de la paie ne le nomme, et le bloc 04
+    // de la Bilanz, le seul en euros de cet ecran, lui reste ferme.
+    expect(sehen.sort()).toEqual(["chefin", "einsatzleiter", "lohn", "master", "qm"]);
   });
 });
 

@@ -4518,6 +4518,19 @@ tr.klickbar:focus-visible{outline:2px solid ${C.amber};outline-offset:-2px}
 .kf-chip.klickbar:focus-visible{outline:2px solid ${C.amber};outline-offset:2px}
 .uk-akt .lbl{display:flex;flex-direction:column;gap:4px;margin:0}
 .kf-lt-akt>.lbl,.kf-item-z>.lbl,.kf-item-z span>.lbl{margin:0;min-width:0}
+/* 01.10.2026 (Wortlaut 308, suite) — LE PLANCHER RENDU AUX COLONNES DE TEXTE,
+   ET A ELLES SEULES. Le balayage des rangees flex (83 cas au zero ecrit) en
+   impute 61 a deux rangees : .kf-item-h et .kf-lt-akt. Le zero y est pose par
+   un selecteur UNIVERSEL (.kf-item-h>*) et par la ligne ci-dessus, et il
+   retire a leurs libelles le plancher naturel de CSS — le defaut de la capture
+   de Wilfrid, au meme endroit, dans d autres ecrans.
+   POURQUOI PAS SUR LE SELECTEUR UNIVERSEL : rendre le plancher a TOUS les
+   enfants le donnerait aussi aux boutons, et un bouton d une icone deviendrait
+   large de dix-huit caracteres. Le zero reste donc leur regle ; seules les
+   colonnes qui portent du TEXTE recoivent le plancher.
+   Le calcul est celui du 01.10 : 18 caracteres, borne a 100% pour que la
+   colonne passe a sa ligne au lieu de pousser la rangee hors de l ecran. */
+.kf-item-h>.lbl,.kf-item-h>.sec-t,.kf-item-h>.kf-item-t,.kf-item-h>.kf-item-g,.kf-item-h>.hint,.kf-item-h>.grow,.kf-item-h>.fns,.kf-lt-akt>.lbl,.kf-lt-akt>.sec-t,.kf-lt-akt>.hint,.kf-lt-akt>.grow,.kf-lt-akt>.fns{min-width:min(100%,18ch)}
 .kf-lt-akt>.lbl:has(.inp.w-text),.kf-item-z span>.lbl:has(.inp.w-text){flex:1 1 24ch}
 .kf-lt-akt>.lbl:has(textarea.inp){flex:1 1 100%} /* 04.09 (16 h 10) : une Notiz de trois lignes prend sa ligne entiere, jamais 29 px a cote des boutons */
 .st-erledigt>summary{cursor:pointer;list-style:none;display:block}
@@ -4856,7 +4869,10 @@ input[type=month].inp{width:calc(15ch + 44px)}
 @media(max-width:560px){.ub-erf-q{flex-direction:column;align-items:stretch;width:100%}.ub-erf-q .inp{width:100%;min-width:0}.ub-erf-row>.bst-ok,.ub-erf-row>.bst-nein{flex:1 1 100%;justify-content:center}}
 .bst-row,.bst-form{gap:10px}
 @media(max-width:390px){.bst-row>.bst-ok,.bst-row>.bst-nein,.bst-form>.bst-nein,.bst-form>.bst-later,.kf-lt-akt>.bst-ok,.kf-lt-akt>.bst-nein{flex:1 1 100%;display:inline-flex;align-items:center;justify-content:center}}
-.kf-item-h>.kf-item-g{margin:0;min-width:0;flex:1 1 auto;overflow-wrap:break-word}
+/* 01.10.2026 (Wortlaut 308) : cette regle vient APRES le plancher pose plus haut et
+   gagnait par l ORDRE, a specificite egale — le plancher n arrivait donc jamais
+   jusqu a cette colonne. Meme calcul, pose ici. */
+.kf-item-h>.kf-item-g{margin:0;min-width:min(100%,18ch);flex:1 1 auto;overflow-wrap:break-word}
 @media(max-width:820px){.antrag-dispo-split{grid-template-columns:1fr}.antrag-dispo-split>.sec:last-child{grid-column:auto}}
 .fp-form>.lbl.fbreit{grid-column:1/-1}
 .sa-typ{flex-wrap:wrap;max-width:100%}
@@ -9127,9 +9143,51 @@ input[type=month].inp{width:calc(15ch + 44px)}
    le reste que la clause 270 ③ accepte. La barre mesure 58 px une fois la
    police chargee (61,8 px avant), et .mobbar-platz lui en reserve 64. */
 .mobbar button span{max-width:100%;overflow:hidden;white-space:normal;text-align:center;
- -webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;
+ -webkit-hyphens:auto;hyphens:auto;
  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
  min-height:calc(2em * var(--lh-eng))}
+/* 01.10.2026 . clause 307, partie ② . UN LIBELLE SE COUPE A SON TRAIT D UNION
+   ET NULLE PART AILLEURS.
+   Ce qui etait ecrit ici, overflow-wrap:break-word, a ete mesure sur CINQ
+   libelles a plusieurs mots, langue par langue, et le commentaire ci-dessus
+   le dit : « jamais au milieu de leur premier mot ». Il avait raison pour
+   ces cinq la. Un libelle d UN SEUL mot plus large que son bouton n etait pas
+   du lot, et break-word le casse : la capture de Wilfrid rend
+   « Entscheidu / ngen », mesure a 375 px en deux rectangles de 85,8 et 7,3 px.
+   Sans cette declaration, la coupure n a plus lieu qu aux points licites, et
+   le trait d union en est un : « Baustellen- / Postfach » reste un libelle
+   ENTIER, ce que la clause 270 ③ exige.
+   LA CESURE N EST PAS UN REMEDE, mesuree aussi : hyphens:auto est garde
+   pour les navigateurs qui portent un dictionnaire allemand, mais il n opere
+   PAS dans celui de la maison, pas plus que word-break:keep-all. La place
+   vient donc du nombre d entrees (partie ①, anzahl suit la largeur), pas de
+   la typographie : la partie ③ qui voulait un cran plus petit a ete retiree
+   parce que le plus petit cran de la charte est 11 px et qu il en faudrait
+   9,4. */
+/* -- ET LE FILET SOUS 380 PX, parce que l allemand ne tient pas partout.
+   Mesure des six langues sur les 68 libelles du menu, plus long morceau
+   indivisible : allemand 117,8 px (« Leistungsnachweise »), francais 90,3,
+   polonais 82,5, anglais 81,7, turc 81,3, roumain 68,6. L allemand decide
+   donc seul. Avec trois cases, la place utile vaut largeur/3 moins 4 px de
+   rembourrage : 139,3 px a 430, 121 a 375, et seulement 102,7 a 320. Le
+   calcul donne 366 px comme largeur ou le pire libelle passe, et le filet est
+   donc pose JUSTE EN DESSOUS, a 370. Il a d abord ete ecrit a 380 : c etait
+   une faute, puisque 380 couvre 375, c est a dire exactement la largeur de la
+   capture de Wilfrid, celle que la partie ② doit reparer. Le banc l a vu
+   avant la livraison. Une marge de securite qui avale le cas a corriger
+   n est pas une marge, c est une annulation.
+   A 370 px la place utile vaut 119,3 px pour un pire libelle de 117,8 : la
+   marge est mince, et le temps du chargement de la police elle peut manquer
+   (le commentaire du dessus mesure 58 px contre 61,8 avant chargement, six
+   pour cent). Ce risque la est TRANSITOIRE et dure le temps d un rendu ; le
+   filet, lui, couvre le cas permanent.
+   SOUS CE SEUIL, MIEUX VAUT UN MOT COUPE QU UN MOT TRONQUE : la regle porte
+   overflow:hidden, donc sans ce filet quatre libelles allemands seraient
+   rognes SANS AUCUN SIGNE, ce que la clause 270 ③ refuse plus durement
+   encore qu une coupure. -- */
+@media(max-width:370px){
+ .mobbar button span{overflow-wrap:break-word}
+}
 
 /* -- 11 bis · LE PIED D ACTIONS D UN ECRAN. Sur ordinateur, une rangee
       alignee a droite au bout du formulaire ; au telephone, une colonne
@@ -10904,6 +10962,22 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .lnp-v-kopf>button{min-height:var(--tap)}
 .lnp-v-pdf{width:100%;height:60vh;min-height:320px;border:1px solid ${C.line};
  border-radius:8px;background:${C.paper}}
+/* L3b · 01.10.2026 : la tache de la file unique sur la ligne (section 8), la
+   reference d une piece a cheval (decision 30), les propositions motivees et
+   les points a verifier (section 9), la passerelle classique (section 12). */
+.lnp-aufgabe,.lnp-uebergang,.lnp-pruefen{display:flex;flex-wrap:wrap;align-items:center;
+ gap:var(--sp-1) var(--sp-2);min-width:0;color:${C.slate};font-size:var(--fs-xs);
+ overflow-wrap:break-word}
+.lnp-aufgabe>button{min-height:var(--tap)}
+.lnp-uebergang,.lnp-pruefen{padding:var(--sp-2);border:1px solid ${C.line};
+ border-radius:8px;background:${C.card}}
+.lnp-referenz{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0;
+ padding:var(--sp-1) var(--sp-2);border:1px dashed ${C.line};border-radius:8px;
+ color:${C.slate};font-size:var(--fs-xs);overflow-wrap:break-word}
+.lnp-vorschlaege{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.lnp-vorschlag{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);
+ min-width:0;font-size:var(--fs-xs);overflow-wrap:break-word}
+.lnp-vorschlag>button{min-height:var(--tap)}
 @media(min-width:900px){
  /* L APERCU A COTE, SUR ORDINATEUR (concept, section 3). */
  .lnp{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,420px);
@@ -12957,6 +13031,12 @@ input[type=month].inp{width:calc(15ch + 44px)}
  padding:var(--sp-2) var(--sp-3)}
 .uke-param-name{font-weight:var(--fw-stark);color:var(--tx-body);min-width:14ch}
 .uke-param-wert{font-variant-numeric:tabular-nums;font-weight:var(--fw-zahl);color:var(--tinte)}
+/* -- DECISION 37 : le geste de confirmation, et le motif de son refus. En
+      colonne, donc une base de 100% ferait une hauteur et non une largeur :
+      les enfants gardent leur hauteur naturelle (revue du 30.09). -- */
+.uke-param-bestaetigen{display:flex;flex-direction:column;align-items:flex-start;
+ gap:var(--sp-2);min-width:0}
+.uke-param-bestaetigen>button{min-height:var(--tap)}
 
 /* -- LA LISTE DES CAS. Une carte par salarie et par mission. -- */
 .uke-liste{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
@@ -13063,6 +13143,14 @@ input[type=month].inp{width:calc(15ch + 44px)}
    [role=button] — un summary est une cible que le doigt touche et que
    personne ne compte. Meme forme que le frere : la hauteur, pas l allure. */
 .uke-fiche-auf{cursor:pointer;min-height:var(--tap);display:inline-flex;align-items:center}
+/* DECISION 50 (01.10.2026) — LA RAISON DU REPERE SOUS LE REPERE. Mesuree en
+   production : les raisons ne vivaient que dans le title, et un title n existe
+   pas pour un doigt. Le bloc empile le repere et sa raison dans la cellule du
+   Wochenplan ; la raison se replie au lieu de pousser la colonne, parce qu une
+   cellule de plan est etroite et qu une ligne qui elargit le tableau se paie
+   sur les sept jours. */
+.wp-uk-sig{display:inline-flex;flex-direction:column;align-items:flex-start;gap:2px;margin-left:3px;min-width:0;max-width:100%}
+.wp-uk-grund{font-size:var(--t-klein);color:var(--tx-muted);line-height:1.25;overflow-wrap:break-word;white-space:normal;max-width:100%}
 .uke-motiv{margin:0;padding-left:var(--sp-4);font-size:var(--t-klein);color:var(--tx-body);
  overflow-wrap:break-word}
 .uke-beduerfnisse{display:flex;flex-wrap:wrap;gap:var(--sp-2);font-size:var(--t-klein)}

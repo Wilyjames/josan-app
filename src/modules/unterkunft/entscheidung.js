@@ -53,7 +53,11 @@
 //  salarié au destinataire d'un lien externe »).
 // ============================================================
 import { clean, euro } from "../../lib/format.js";
-import { isoDay, revDate } from "../../lib/dates.js";
+import { isoDay, revDate, heuteIso, berlinDatum } from "../../lib/dates.js";
+// DÉCISION 37 : la garde « qui confirme a un NOM » compare aux libellés de
+// rôle, et les lit de leur seule source. Un tableau recopié ici divergerait au
+// premier renommage de rôle (c'est la même raison que `betragVorschlag`).
+import { DROLE_LABEL } from "../../lib/roles.js";
 // LA RÈGLE DU TANKGELD NE SE RECOPIE PAS. `betragVorschlag` est la seule
 // écriture de la maison pour « km × consommation × prix », et le rôle
 // Kraftstoff en approuve les paramètres (clause 224 ④). Une seconde copie ici
@@ -111,21 +115,100 @@ export const VORSCHLAG_FELDER = Object.freeze(["kandidatAbKm", "kandidatAbMinute
 export const parameterMitStandard = (p) =>
   ({ ...ENTSCHEIDUNG_PARAMETER_STANDARD, ...(p && typeof p === "object" ? p : {}) });
 
+// ------------------------------------------------------------
+//  DÉCISION 37 — « VON JOSAN BESTÄTIGEN », ET QUI CONFIRME A UN NOM.
+//
+//  LE TEXTE QUI FAIT FOI (décisions 21 à 57, n° 37) : « Un geste "von JOSAN
+//  bestätigen", oui, et tant qu'il n'est pas posé la valeur s'affiche comme
+//  proposée et non comme fixée. Une valeur par défaut qu'on prend pour une
+//  décision de la maison est exactement le piège que cette app passe son
+//  temps à fermer. »
+//
+//  CE QUI MANQUAIT, ET CE QUI NE MANQUAIT PAS. Les deux champs existaient
+//  (`bestaetigtAm`, `bestaetigtVon`, ci-dessus), la marque se lisait déjà à
+//  l'écran, et la porte d'écriture existait (`parameterSetzen`). Il ne
+//  manquait que le GESTE : c'est « le déclencheur manquant » de la maison, la
+//  règle juste que rien n'appelle.
+//
+//  ET LA GARDE QUI VA AVEC (Wortlaut 260). Le 01.10, dix-sept endroits de
+//  l'app passaient un LIBELLÉ DE RÔLE là où il fallait une personne —
+//  « Verwaltung » à la place d'un nom. Les dix-sept sont corrigés, et leur
+//  patron garde un dernier recours : `akteurPerson(…) || DROLE_LABEL[drole]
+//  || "Verwaltung"`. Donc une session sans personne peut encore présenter une
+//  FONCTION à cette porte. Sur un registre qui dit « qui a décidé pour la
+//  maison », ce dernier recours serait un faux nom : la porte le REFUSE EN
+//  DISANT POURQUOI, au lieu de l'écrire en silence.
+//
+//  ET LA GARDE VIT ICI, PAS CHEZ L'APPELANT. La leçon du jour : une garde qui
+//  vit chez l'appelant est une garde qu'on oublie. L'écran empêche le geste et
+//  dit son motif ; la porte le refuse de toute façon.
+// ------------------------------------------------------------
+/** Les quatorze libellés de rôle, lus de leur SEULE source. Une copie ici
+ *  divergerait le jour où un rôle est renommé, et la garde laisserait alors
+ *  passer le nouveau nom de fonction. */
+const ROLLEN_LABELS = Object.freeze(Object.values(DROLE_LABEL).map((l) => clean(l).toLowerCase()));
+
+/** Qui confirme pour JOSAN a un NOM. Rend `{ ok, name, grund }`, jamais un
+ *  booléen seul : un refus doit dire son motif. */
+export function bestaetigerPruefen(akteur) {
+  // UN NOM EST UNE CHAÎNE, ET RIEN D'AUTRE. Pris par son propre banc le
+  // 01.10 : `clean` passe par `String(x ?? "")`, donc `{}` devient
+  // « [object Object] », `0` devient « 0 » et `false` devient « false ».
+  // Trois valeurs qui ne sont pas des noms, et qui se seraient inscrites au
+  // registre comme la personne ayant tranché pour la maison.
+  const name = typeof akteur === "string" ? clean(akteur) : "";
+  if (!name)
+    return { ok: false, name: "",
+      grund: "Die Sitzung trägt keinen Namen: wer für JOSAN bestätigt, wird mit Namen eingetragen." };
+  if (ROLLEN_LABELS.includes(name.toLowerCase()))
+    return { ok: false, name: "",
+      grund: `„${name}“ ist eine Funktion und kein Name: wer für JOSAN bestätigt, wird mit Namen eingetragen.` };
+  return { ok: true, name, grund: "" };
+}
+
+/** L'état de la confirmation, lu UNE fois pour les deux familles de
+ *  paramètres (les sept de la clause 224 et les quatre du Tankgeld).
+ *
+ *  Une date illisible n'est PAS une confirmation : elle s'afficherait
+ *  « bestätigt am — », donc elle affirmerait sans dire quand. */
+export function bestaetigungStand(regeln) {
+  const P = parameterMitStandard(regeln);
+  const am = clean(P.bestaetigtAm);
+  const von = clean(P.bestaetigtVon);
+  const lesbar = !!am && !!revDate(am);
+  return { bestaetigt: lesbar, am: lesbar ? am : "", von: lesbar ? von : "" };
+}
+
+/** La phrase d'une confirmation, au format de date de la maison. Le jour se
+ *  STOCKE en ISO et s'AFFICHE en allemand : une forme qui ne colle pas à celle
+ *  de la ligne voisine se lit comme une absence. */
+export function bestaetigungText(stand) {
+  const s = stand || {};
+  if (!s.bestaetigt) return "";
+  return `Von JOSAN bestätigt am ${berlinDatum(s.am)}${s.von ? ` (${s.von})` : ""}`;
+}
+
+/** Le patch exact que le geste écrit, et RIEN de plus : confirmer ne touche à
+ *  aucun seuil. Rend `null` quand l'acteur n'est pas une personne — l'appelant
+ *  n'a alors rien à écrire, et `bestaetigerPruefen` lui dit pourquoi. */
+export function bestaetigungPatch(akteur, heute) {
+  const p = bestaetigerPruefen(akteur);
+  if (!p.ok) return null;
+  const tag = clean(heute);
+  return { bestaetigtAm: tag && revDate(tag) ? tag : heuteIso(), bestaetigtVon: p.name };
+}
+
 /** Chaque paramètre AVEC sa marque. L'écran ne devine pas laquelle : il la
  *  lit ici, et un paramètre confirmé cite le jour et le nom de qui a
  *  confirmé (clause 224). */
 export function parameterMarken(regeln) {
   const P = parameterMitStandard(regeln);
-  const wann = clean(P.bestaetigtAm);
-  const wer = clean(P.bestaetigtVon);
-  const bestaetigt = !!wann;
+  const stand = bestaetigungStand(regeln);
   return VORSCHLAG_FELDER.map((feld) => ({
     feld,
     wert: P[feld],
-    marke: bestaetigt ? "bestaetigt" : "vorschlag",
-    text: bestaetigt
-      ? `Von JOSAN bestätigt am ${wann}${wer ? ` (${wer})` : ""}`
-      : PARAMETER_MARKE,
+    marke: stand.bestaetigt ? "bestaetigt" : "vorschlag",
+    text: stand.bestaetigt ? bestaetigungText(stand) : PARAMETER_MARKE,
   }));
 }
 

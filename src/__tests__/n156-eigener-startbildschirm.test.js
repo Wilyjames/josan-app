@@ -51,6 +51,11 @@ const METIER = {
   material: /Material/i,
   ln: /Leistungsnachweis/i,
   datencenter: /Datencenter/i,
+  // 01.10.2026 · le quinzieme profil atterrit sur le Baustellen-Postfach
+  // (Wortlaut 287, tranche par le §18 du concept). Le mot de metier de cet
+  // ecran est le Postfach lui meme : c est la carte du chantier qui porte les
+  // trois portes de son travail, l AKTE, la Checkliste et la Kontrolle.
+  postfach: /Postfach/i,
 };
 const PROFILE = Object.keys(DISPO_ALLOW);
 /** master n'a pas de fiche ; chefin en a une qui n'est pas une liste

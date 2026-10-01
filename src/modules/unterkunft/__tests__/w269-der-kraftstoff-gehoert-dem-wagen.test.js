@@ -162,14 +162,20 @@ describe("Le signal ne reproche plus à un passager un coût qui n'est pas le si
   });
 
   it("le mot juste pour le repos : il ne CONDUIT pas, et la phrase ne le dit plus", () => {
-    const s = planSignal({ proTag: EN_PASSAGER.proTag, planTage: 5, kostenQuelle: EN_PASSAGER.quelle, regeln: REGELN });
-    // Le signal se déclenche encore par le repos (les jours loin de chez lui
-    // sont les mêmes) ; QU'IL doive se déclencher est une question posée à
-    // Wilfrid, pas tranchée ici.
+    // LA QUESTION QUE CE CAS LAISSAIT OUVERTE EST TRANCHÉE (décision 47, le
+    // 01.10 au soir) : le repos d'un passager se déclenche à un seuil DOUBLE
+    // de celui du conducteur. Donc plus à cinq jours — à dix. Le mot juste,
+    // qui est l'objet de ce cas, ne change pas d'un signe.
+    const s = planSignal({ proTag: EN_PASSAGER.proTag, planTage: 10, kostenQuelle: EN_PASSAGER.quelle, regeln: REGELN });
     expect(s.familien).toContain("ruhe");
+    expect(s.ruheSchwelle).toBe(10);
     const ligne = s.gruende.find((g) => /Tage in Folge/.test(g));
     expect(ligne).toMatch(/als Mitfahrer/);
     expect(ligne).toMatch(/er fährt nicht selbst/);
+    // Et à CINQ jours il ne dit plus rien : c'est là que la décision 47 se voit.
+    const fuenf = planSignal({ proTag: EN_PASSAGER.proTag, planTage: 5,
+      kostenQuelle: EN_PASSAGER.quelle, regeln: REGELN });
+    expect(fuenf.familien).not.toContain("ruhe");
   });
 
   it("conducteur sur cinq jours : la phrase du repos parle bien de conduire", () => {

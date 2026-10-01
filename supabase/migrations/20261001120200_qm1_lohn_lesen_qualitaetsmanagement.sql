@@ -1,0 +1,51 @@
+-- =============================================================================
+--  LE QUALITÄTSMANAGEMENT LIT LA PAIE POUR SIGNALER CE QUI MANQUE —
+--  01.10.2026, mission QM1, troisième et dernier fichier.
+--
+--  L'ORDRE DE WILFRID, mot pour mot : « nn il doit lire ca..pour pouvoir
+--  signaler quand linfo est manquante ». Il corrige la réponse 8 de la clause
+--  286, et son propre concept le fonde : l'exemple 9 de la section 3 fait
+--  relever au Qualitätsmanagement « 144 € calculés au lieu de 152 € » parce
+--  qu'un taux validé est passé de 18 à 19 €/h le 1er octobre et que huit heures
+--  du 2 octobre portent encore l'ancien. Et la section 4 nomme sa matière :
+--  « taux applicables, fonctions, dates d'effet, historique, suppléments et
+--  données horaires nécessaires au calcul ».
+--
+--  POURQUOI CE FICHIER EXISTE, ET C'EST UN DÉFAUT ÉVITÉ. Ouvrir les deux vues
+--  de paie dans `DISPO_ALLOW` ne suffit pas : les deux clés sont gardées côté
+--  serveur par deux permissions distinctes, `lohn.select` pour le suivi
+--  (Q23, 02.09) et `lohnsatz.select` pour les barèmes (Q15, 03.09), et chacune
+--  est tenue à une liste de rôles nommés un par un. Sans ce fichier, le
+--  Qualitätsmanagement verrait DEUX ÉCRANS VIDES, ce qui est pire qu'un refus :
+--  un écran vide se lit comme « il n'y a rien », et la règle de la maison est
+--  qu'un écran ne promet jamais ce que la porte refuse. Le banc
+--  `agenten-rollen-lohnsaetze-am-netz` tient exactement cette égalité, et c'est
+--  lui qui a réclamé ce fichier avant qu'il soit écrit.
+--
+--  CE QU'IL DONNE : la LECTURE, et rien d'autre. Aucune permission d'écriture
+--  n'est accordée, et côté app aucun domaine de paie ne nomme ce profil
+--  (`lohn`, `lohn_abzuege`, `lohn_export`, `abschluss`, `buero`). Il lit, il
+--  signale, il ne corrige pas : « il ne donne pas d'ordre il vorschlagen »
+--  (Wortlaut 287), et le concept §7 le dit aussi, « le QM ne détermine pas les
+--  salaires ».
+--
+--  CE QU'IL FAUT SAVOIR AVANT DE L'APPLIQUER, parce que c'est une décision et
+--  non une mécanique : `lohnsatz.select` ouvre les TAUX HORAIRES NOMINATIFS,
+--  c'est-à-dire ce que chaque personne gagne à l'heure. C'est la donnée de paie
+--  la plus sensible de la maison, et jusqu'ici trois rôles seulement la
+--  lisaient. L'ordre de Wilfrid la demande pour que les manques se voient ; si
+--  son intention était plus étroite, c'est CETTE liste qu'il faut changer, elle
+--  est ici en clair et nulle part ailleurs (règle du 13.08). Une voie plus
+--  étroite existe et elle est écrite dans le rapport de la mission : ne donner
+--  que `lohn.select`, donc le suivi et son assistant des écarts, où un taux
+--  manquant se lit « OHNE SATZ » sans que le montant nominatif soit lu.
+--
+--  Idempotente : ON CONFLICT DO NOTHING. NI APPLIQUÉE NI DÉPLOYÉE PAR LA
+--  FENÊTRE 5 ; les migrations de production se passent par la main de Wilfrid,
+--  et celle-ci suppose les deux fichiers 20261001120000 et 20261001120100.
+-- =============================================================================
+
+insert into public.role_permissions (rolle, permission) values
+  ('qualitaetsmanagement', 'lohn.select'),
+  ('qualitaetsmanagement', 'lohnsatz.select')
+on conflict do nothing;

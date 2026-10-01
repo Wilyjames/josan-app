@@ -46,6 +46,7 @@ import { lnbuch, LN_DOMAENEN } from "./buecher/ln.js";
 import { belegungsbuch, UK_DOMAENEN } from "./buecher/unterkunft.js";
 import { fahrtenbuch, FG_DOMAENEN } from "./buecher/fahrgemeinschaft.js";
 import { wirtschaftsbuch, ST_DOMAENEN } from "./buecher/statistik.js";
+import { qualitaetsbuch, QS_DOMAENEN } from "./buecher/qualitaet.js";
 import { projektbuch, PJ_DOMAENEN } from "./buecher/projekte.js";
 import { fuehrungsbuch, KO_DOMAENEN } from "./buecher/koordination.js";
 import { allEinsaetze } from "../../lib/woche.js";
@@ -413,6 +414,33 @@ const SAMMLER = {
   // ----- Statistik -----
   //  `zuordnungen` est un OBJET (kostenId → décision), pas une liste : on le
   //  déplie en lignes, la clef devenant la colonne « Kostenposition ».
+  // 01.10.2026 · LE QUALITÄTSMANAGEMENT — sa chronique brute. Deux matières,
+  // celles du concept : les libérations de modèles (Aufgabe 1) et les
+  // non-conformités avec leurs six étapes (Aufgaben 4 à 7). Le magasin des
+  // libérations est une CARTE « modèle → libération » et non une liste :
+  // l'absence d'entrée veut dire « pas libéré », jamais « libéré hier ».
+  async qualitaet(spanne) {
+    const [{ QM_FREIGABEN_KEY }, { NK_KEY, nkStatus }] = await Promise.all([
+      import("../projekte/qmFreigabe.js"), import("../../lib/audit/nichtkonformitaeten.js")]);
+    const [roh, nks] = await Promise.all([sGet(QM_FREIGABEN_KEY, {}), sGet(NK_KEY, [])]);
+    const karte = roh && typeof roh === "object" && !Array.isArray(roh) ? roh : {};
+    const f = inZeit(spanne);
+    return [
+      { titel: "QM-Freigaben der Vorlagen",
+        spalten: [["Datum", "am", "datum"], ["Vorlage", "vorlage"], ["Version", "version"],
+          ["Erteilt von", "von"]],
+        objekte: Object.keys(karte)
+          .map((id) => ({ vorlage: id, ...(karte[id] || {}) }))
+          .filter((x) => f({ ...x, datum: x.am })) },
+      { titel: "Nichtkonformitäten",
+        spalten: [["Datum", "erfasstAm", "datum"], ["Titel", "titel"],
+          ["Herkunft", "herkunftArt"], ["Stand", "stand"], ["Erfasst von", "erfasstVon"]],
+        objekte: leer(nks)
+          .map((n) => ({ ...n, herkunftArt: (n && n.herkunft && n.herkunft.art) || "",
+            stand: nkStatus(n) || "" }))
+          .filter((x) => f({ ...x, datum: x.erfasstAm })) },
+    ];
+  },
   async statistik(spanne) {
     const m = await import("../statistik/repository.js");
     const S = (await sGet(m.STATISTIK_KEY, {})) || {};
@@ -593,6 +621,19 @@ async function chatsZaehlen(weeks) {
 }
 
 const LESER = {
+  // 01.10.2026 · LE MONDE DU QUALITÄTSBUCH. Il rend les deux magasins TELS
+  // QU'ILS SONT, et le livre juge : `nkStatus` et `nkFehlendeSchritte` sont
+  // appelés là-bas, pas ici, pour qu'il n'existe qu'un seul jugement d'un
+  // dossier. Une liste absente rend `[]` et une carte absente rend `{}` : le
+  // livre dit alors que la période n'a rien vu, ce qui n'est pas la même chose
+  // qu'une qualité démontrée, et il l'écrit en tête.
+  async qualitaet(spanne) {
+    const [{ QM_FREIGABEN_KEY }, { NK_KEY }] = await Promise.all([
+      import("../projekte/qmFreigabe.js"), import("../../lib/audit/nichtkonformitaeten.js")]);
+    const [freigaben, nichtkonformitaeten] = await Promise.all([
+      sGet(QM_FREIGABEN_KEY, {}), sGet(NK_KEY, [])]);
+    return { freigaben, nichtkonformitaeten: leer(nichtkonformitaeten), spanne };
+  },
   async einsatzleitung(spanne) {
     const [{ CONF2_KEY }, { DURCH_KEY }, { LN_KEY }, { BAUSTELLENFOTOS_KEY }, { NOTATION_KEY }, { SONSTIGE_KEY },
       { MATERIAL_KEY }, { FUELREQ_KEY }, { TANKBELEG_ZUORDNUNG_KEY }, { FAHRG_KEY }] = await Promise.all([
@@ -761,6 +802,11 @@ export const BUECHER = {
   statistik: { bauen: (welt, o) => wirtschaftsbuch(welt, o), domaenen: ST_DOMAENEN, varianten: [] },
   projekte: { bauen: (welt, o) => projektbuch(welt, o), domaenen: PJ_DOMAENEN, varianten: [] },
   koordination: { bauen: (welt, o) => fuehrungsbuch(welt, o), domaenen: KO_DOMAENEN, varianten: [] },
+  // 01.10.2026 · le livre du Qualitätsmanagement, né avec le quinzième profil
+  // (Wortlaut 286). La maison tient deux règles que deux bancs gardent
+  // ensemble : aucun profil sans Abteilung à documenter, aucune Abteilung sans
+  // son livre. Celui-ci est l'autre moitié de l'Abteilung « qualitaet ».
+  qualitaet: { bauen: (welt, o) => qualitaetsbuch(welt, o), domaenen: QS_DOMAENEN, varianten: [] },
   // Phase C, décision ⑫ : le livre de la maison — composé des quatorze autres (zusammenstellen).
   unternehmen: { bauen: (welt, o) => unternehmensbuch(welt, o), domaenen: [], varianten: [], zusammengesetzt: true },
   // Décision ⑩ : la chronique d'un homme — composée comme l'Unternehmensbuch,

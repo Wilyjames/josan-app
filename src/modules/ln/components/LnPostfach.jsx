@@ -15,10 +15,26 @@
 //   · « Zu tun »      — ce que le manager doit faire maintenant. Ouverte par
 //                       défaut, parce que c'est la question qu'il pose.
 //   · « Nach Zeitraum » — les quatre tris : Tag, Woche, Monat, Jahr.
-//   · « Deckung »     — LECTURE SEULE : les attentes confirmées, ce qui les
-//                       couvre, ce qui reste ouvert. Le taux reste « nicht
-//                       gemessen » tant que la règle client/modèle n'est pas
-//                       établie (§7), et l'écran le DIT au lieu d'un chiffre.
+//   · « Deckung »     — les attentes confirmées, ce qui les couvre, ce qui
+//                       reste ouvert. Le taux reste « nicht gemessen » tant
+//                       que la règle client/modèle n'est pas établie (§7), et
+//                       l'écran le DIT au lieu d'un chiffre. Aucun geste sur
+//                       un DOSSIER ici ; les seuls gestes portent sur les
+//                       attentes (confirmer, excepter) et sur la semaine.
+//
+//  01.10.2026 · L3b — LES PALIERS 3 ET 4 DU CONCEPT (§7 à §12) :
+//   · le radar lit le plan par lui-même (`postfachLage.js`), avec le constat
+//     de la Durchführung et la confirmation du manager ; la trace du plan
+//     (« entfallen ») et la demande de réexamen d'une semaine close ;
+//   · « Zu tun » porte les tâches de la FILE UNIQUE (`postfachFile.js`), avec
+//     leur priorité, ses faits, et l'absence d'échéance nommée ;
+//   · les propositions de rapprochement disent leurs raisons (§9), et la
+//     demande préparée nomme le dossier et le manque précis ;
+//   · chaque geste lit SON droit (`postfachRechte`), et l'archivage n'est
+//     qu'une proposition ;
+//   · la passerelle du flux classique dit ce qui correspond (§12) ;
+//   · DÉCISION 30 : une pièce à cheval vit dans le groupe de son début, et
+//     chaque groupe traversé porte une RÉFÉRENCE marquée, jamais comptée.
 //
 //  CET ÉCRAN NE CALCULE RIEN. Tout vient de `modules/ln/postfach.js`, la
 //  lecture commune que la section « Leistungsnachweise » du Baustellen-
@@ -56,19 +72,27 @@ import DatumFeld from "../../../components/DatumFeld.jsx";   // 01.10 : plus un 
 import { dateLabel, revDate } from "../../../lib/dates.js";
 import { prepFile, getFile, downloadDataUrl } from "../../../lib/files.js";
 import { schreibFehlerText } from "../../../lib/storage.js";
-import { darfSchreiben } from "../../../lib/roles.js";
+import { DROLE_LABEL } from "../../../lib/roles.js";
+import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 import { dokumentAblage, DOKUMENTE_QK } from "../../../lib/dokument/ablage.js";
 import { LNW_TYPEN } from "../../../lib/lnwVordruck.js";
-import { lnPostfachRepository, LN_POSTFACH_QK } from "../postfachRepository.js";
+import { registerRepository } from "../../datencenter/registerRepository.js";
+import { lnPostfachRepository, LN_POSTFACH_QK, LN_POSTFACH_STAND_QK } from "../postfachRepository.js";
 import {
-  postfachLesen, fuerBaustelle, nachZeitraum, filtern,
-  attentenAusPlan, deckung, kwSchliessbar, kwVonIso,
+  fuerBaustelle, nachZeitraum, filtern,
+  deckung, kwSchliessbar, kwVonIso,
   ACHSEN, ACHSE_TAG, ACHSE_WOCHE, NICHT_GEMESSEN,
   LN_TRAEGER, KONTROLLE_OFFEN, KONTROLLE_ANGENOMMEN, KONTROLLE_KORREKTUR,
-  AKTION, ERWARTUNG_STAND,
+  AKTION, ERWARTUNG_STAND, Z_ARCHIVIERT,
 } from "../postfach.js";
-import { kaestenAusWochen } from "../postfachAdapter.js";
+import { postfachRechnen, LN_ZEIGER_QK } from "../postfachLage.js";
+import { kwNachpruefung, BESTAETIGT_DURCH } from "../postfachRadar.js";
+import {
+  postfachAufgaben, zuordnungVorschlaege, pruefHinweise, anfrageEntwurf,
+  postfachRechte, archivVorschlag, uebergangsTabelle, PRIO_STUFEN,
+  KEINE_FRIST, KEINE_PERSON,
+} from "../postfachFile.js";
 
 const SICHT_ZUTUN = "zutun";
 const SICHT_ZEITRAUM = "zeitraum";
@@ -110,9 +134,13 @@ export default function LnPostfach({
   data = null,
   // `null` = le flux classique n'a pas été lu. `{}` = lu, aucune entrée.
   lnState = null,
-  // Les Schichten du radar, `{ sid, baustelleKey, baustelle, datum,
-  // bestaetigt, storniert }`. `null` tant que personne ne les a lues.
-  schichten = null,
+  // Les Schichten du radar, sous la forme de `schichtenAusWochen`
+  // (`{ sid, baustelleKey, baustelle, kunde, anr, datum, storniert,
+  // durchgefuehrt }`). 01.10.2026 · L3b — `undefined` (le défaut) : l'écran
+  // les tire LUI-MÊME du plan qu'il reçoit (`data.weeks`), par la même
+  // fonction que la file du cockpit (`postfachLage.js`). Un tableau : les
+  // lignes de l'appelant. `null` : « pas lues », et le radar le dit.
+  schichten = undefined,
   drole = "", akteur = "", schreibRechte = null,
   // Monté DANS le Baustellen-Postfach : la lecture est restreinte au
   // chantier, et la Zuordnung est préremplie par lui.
@@ -127,10 +155,21 @@ export default function LnPostfach({
   toast,
 }) {
   const qc = useQueryClient();
-  const darfOrdnen = darfSchreiben("dateien", drole, schreibRechte);
+  // 01.10.2026 · L3b (§10, §11) — LES DROITS, GESTE PAR GESTE, LUS DANS LA
+  // MATRICE QUE LES PORTES LISENT. Chaque bouton prend le sien ; le motif du
+  // refus vient de la même lecture, et il est le même partout (S38).
+  const rechte = useMemo(() => postfachRechte(drole, schreibRechte), [drole, schreibRechte]);
+  const darfOrdnen = rechte.zuordnen.darf;
+  const rechtGrund = (g) => tt(rechte[g].grund || "");
+  // QUI AGIT A UN NOM. Le libellé d'un profil n'est pas une personne : la
+  // personne de la session d'abord, et `null` quand on ne la connaît pas —
+  // jamais « LN-Management » inscrit comme l'auteur d'une décision.
+  const wer = akteurPerson(akteur) || akteurPerson(verlaufAkteur()) || null;
 
   const dokQ = useQuery({ queryKey: DOKUMENTE_QK, queryFn: () => dokumentAblage.liste() });
   const kwQ = useQuery({ queryKey: LN_POSTFACH_QK, queryFn: () => lnPostfachRepository.list() });
+  const standQ = useQuery({ queryKey: LN_POSTFACH_STAND_QK, queryFn: () => lnPostfachRepository.stand() });
+  const zeigerQ = useQuery({ queryKey: LN_ZEIGER_QK, queryFn: () => registerRepository.zeiger() });
   const frisch = () => {
     try { qc.invalidateQueries({ queryKey: DOKUMENTE_QK }); } catch { /* hors React */ }
     try { qc.invalidateQueries({ queryKey: LN_POSTFACH_QK }); } catch { /* hors React */ }
@@ -168,17 +207,29 @@ export default function LnPostfach({
   const [neuOffen, setNeuOffen] = useState(false);
   const [neuHerkunft, setNeuHerkunft] = useState("");
   const [vorschau, setVorschau] = useState(null);
+  // 01.10.2026 · L3b — le motif commun des gestes du radar (§7) : confirmer
+  // une attente, la retirer, nommer une exception, rouvrir une semaine. Un
+  // seul champ, parce qu'un geste sans motif est refusé par sa porte.
+  const [erwGrund, setErwGrund] = useState("");
+  const [prioFuer, setPrioFuer] = useState("");
+  const [prioStufe, setPrioStufe] = useState("hoch");
+  const [prioGrund, setPrioGrund] = useState("");
+  const [anfrage, setAnfrage] = useState(null);
 
-  const kaesten = useMemo(
-    () => kaestenAusWochen(data && Array.isArray(data.weeks) ? data.weeks : null),
-    [data]);
-
-  const lesungAlle = useMemo(() => postfachLesen({
-    // `undefined` = la requête n'a pas répondu : la lecture reste non mesurée.
+  // LA LECTURE COMPLÈTE, CALCULÉE PAR LA MÊME COMPOSITION QUE LA FILE DU
+  // COCKPIT (`postfachLage.js#postfachRechnen`). `undefined` = la requête n'a
+  // pas répondu : la source reste non mesurée, jamais vide.
+  const rechnung = useMemo(() => postfachRechnen({
     dokumente: dokQ.data === undefined ? null : (dokQ.data || []),
-    klassisch: lnState,
-    kaesten,
-  }), [dokQ.data, lnState, kaesten]);
+    lnState,
+    weeks: data && Array.isArray(data.weeks) ? data.weeks : null,
+    stand: standQ.data === undefined ? null : standQ.data,
+    zeiger: Array.isArray(zeigerQ.data) ? zeigerQ.data : null,
+    schichten,
+  }), [dokQ.data, lnState, data, standQ.data, zeigerQ.data, schichten]);
+  const kaesten = rechnung.kaesten;
+  const lesungAlle = rechnung.lesung;
+  const stand = rechnung.stand;
 
   const lesung = useMemo(
     () => (clean(baustelleKey) ? fuerBaustelle(lesungAlle, baustelleKey) : lesungAlle),
@@ -195,15 +246,52 @@ export default function LnPostfach({
     ? lesung.dossiers.filter((d) => !d.baustelleKey || !d.zeitraumBestaetigt).length
     : null), [lesung]);
 
+  // 01.10.2026 · L3b (§8) — LES TÂCHES DE LA FILE UNIQUE, sur la lecture
+  // ENTIÈRE (et non filtrée) : c'est le monde que la file du cockpit voit
+  // aussi, donc les mêmes identifiants. La vue les restreint ensuite.
+  const aufgabenAlle = useMemo(() => postfachAufgaben({
+    lesung: lesungAlle, deckungsStand: rechnung.deck,
+    prioritaeten: stand ? stand.prioritaeten : null,
+  }), [lesungAlle, rechnung.deck, stand]);
+  const aufgabeVon = useMemo(() => new Map(
+    (aufgabenAlle.aufgaben || []).filter((a) => a.ref.art === "dossier").map((a) => [a.ref.id, a])),
+  [aufgabenAlle]);
+
+  const PRIO_RANG = (d) => {
+    const a = aufgabeVon.get(d.id);
+    return a ? PRIO_STUFEN.indexOf(a.prioritaet.stufe) : PRIO_STUFEN.length;
+  };
   const zuTun = useMemo(
-    () => gefiltert.filter((d) => d.aktion.code !== AKTION.NICHTS),
-    [gefiltert]);
+    () => gefiltert.filter((d) => d.aktion.code !== AKTION.NICHTS)
+      .sort((x, y) => (PRIO_RANG(x) - PRIO_RANG(y))
+        || ((aufgabeVon.get(y.id) ? aufgabeVon.get(y.id).rang : 0) - (aufgabeVon.get(x.id) ? aufgabeVon.get(x.id).rang : 0))),
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+    [gefiltert, aufgabeVon]);
 
   const tri = useMemo(() => nachZeitraum(gefiltert, achse), [gefiltert, achse]);
 
-  const erwartungen = useMemo(() => attentenAusPlan(schichten), [schichten]);
-  const deck = useMemo(() => deckung(erwartungen, gefiltert), [erwartungen, gefiltert]);
+  // LA COUVERTURE MONTRÉE : les attentes du périmètre (le chantier ouvert,
+  // la période cherchée), contre les dossiers du périmètre filtré.
+  const erwartungen = useMemo(() => {
+    const e = rechnung.erwartungen;
+    if (!Array.isArray(e)) return null;
+    const k = clean(baustelleKey);
+    return e.filter((x) => (!k || clean(x.baustelleKey) === k)
+      && (!clean(von) || x.datum >= clean(von)) && (!clean(bis) || x.datum <= clean(bis)));
+  }, [rechnung.erwartungen, baustelleKey, von, bis]);
+  const deck = useMemo(() => deckung(erwartungen, gefiltert, {
+    ausnahmen: stand ? stand.ausnahmen : null,
+    zeiger: Array.isArray(zeigerQ.data) ? zeigerQ.data : null,
+  }), [erwartungen, gefiltert, stand, zeigerQ.data]);
   const schliessbar = useMemo(() => kwSchliessbar(deck), [deck]);
+  const erwZeile = useMemo(() => new Map(
+    rechnung.erw && Array.isArray(rechnung.erw.zeilen) ? rechnung.erw.zeilen.map((z) => [z.sid, z]) : []),
+  [rechnung.erw]);
+  const uebergang = useMemo(() => uebergangsTabelle(lesung), [lesung]);
+  const fehltAufgaben = useMemo(() => (aufgabenAlle.aufgaben || [])
+    .filter((a) => a.ref.art === "erwartung" && a.erwartung
+      && (!clean(baustelleKey) || clean(a.erwartung.baustelleKey) === clean(baustelleKey))),
+  [aufgabenAlle, baustelleKey]);
 
   const dossierVon = (id) => lesung.dossiers.find((d) => d.id === id) || null;
   const offenesDossier = gewaehlt ? dossierVon(gewaehlt) : null;
@@ -268,7 +356,7 @@ export default function LnPostfach({
       zeitraum: clean(zuVon) && clean(zuBis) ? { von: clean(zuVon), bis: clean(zuBis) } : null,
       kunde: kundeDesKastens(clean(zuBaustelle)),
       modell: clean(zuModell) || null,
-      grund: clean(zuGrund), revision: d.revision, von: akteur,
+      grund: clean(zuGrund), revision: d.revision, von: wer,
       schirm: eingebettet ? "baustellen-postfach" : "ln-postfach",
     }), "Zuordnung gespeichert");
     if (ok) setZuordnenFuer("");
@@ -285,7 +373,7 @@ export default function LnPostfach({
       // AUCUN MODÈLE DEVINÉ, AUCUNE PÉRIODE DEVINÉE : le scan entre « nicht
       // zugeordnet », et la file le réclame.
       zuordnung: clean(baustelleKey) ? { baustelle: clean(baustelleKey) } : null,
-      von: akteur,
+      von: wer,
     }), "Papier-Leistungsnachweis erfasst");
     if (ok) { setNeuOffen(false); setNeuHerkunft(""); }
   };
@@ -296,7 +384,7 @@ export default function LnPostfach({
     await mitPorte(() => lnPostfachRepository.kwSchliessen({
       kw, offen: deck.gemessen ? deck.offen : null,
       ausnahmen: (deck.erwartungen || []).filter((e) => e.ausnahme).map((e) => e.ausnahme),
-      von: akteur, grund: tt("Dokumentarischer Wochenabschluss"),
+      von: wer, grund: tt("Dokumentarischer Wochenabschluss"),
     }), "Woche dokumentarisch abgeschlossen");
   };
 
@@ -313,6 +401,66 @@ export default function LnPostfach({
     return (kwQ.data || []).find((a) => a && a.kw === k && !a.wiedereroeffnetAm) || null;
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [kwQ.data, von]);
+
+  // ------------------------------------------------------------
+  //  01.10.2026 · L3b — LES GESTES DU RADAR ET DE LA FILE (§7, §8, §10).
+  //  Chacun passe par SA porte (`lnPostfachRepository`, `dokumentAblage`), et
+  //  le refus de la porte s'affiche mot pour mot.
+  // ------------------------------------------------------------
+  /** La demande de réexamen d'une semaine close (§7) : une pièce tardive,
+   *  une réaffectation ou une correction. Elle ne rouvre rien seule. */
+  const nachpruefung = useMemo(
+    () => kwNachpruefung(kwStand, { dossiers: lesung.dossiers, deckungsStand: deck }),
+    [kwStand, lesung, deck]);
+
+  const erwartungGeste = (fn, gutText) => mitPorte(fn, gutText).then((ok) => { if (ok) setErwGrund(""); return ok; });
+  const bestaetigen = (e) => erwartungGeste(() => lnPostfachRepository.erwartungBestaetigen({
+    sid: e.sid, datum: e.datum, baustelleKey: e.baustelleKey, von: wer, grund: clean(erwGrund),
+  }), "Erwartung bestätigt");
+  const zuruecknehmen = (e) => erwartungGeste(() => lnPostfachRepository.erwartungZuruecknehmen({
+    sid: e.sid, von: wer, grund: clean(erwGrund),
+  }), "Erwartung zurückgenommen");
+  const ausnahmeSetzen = (e) => erwartungGeste(() => lnPostfachRepository.ausnahmeSetzen({
+    sid: e.sid, von: wer, grund: clean(erwGrund),
+  }), "Ausnahme genannt");
+  const ausnahmeZuruecknehmen = (e) => erwartungGeste(() => lnPostfachRepository.ausnahmeZuruecknehmen({
+    sid: e.sid, von: wer, grund: clean(erwGrund),
+  }), "Ausnahme zurückgenommen");
+  const kwOeffnen = () => erwartungGeste(() => lnPostfachRepository.kwOeffnen({
+    kw: kwDerAnsicht(), von: wer, grund: clean(erwGrund),
+  }), "Wochenabschluss wieder geöffnet");
+  const prioSetzen = async (a) => {
+    const ok = await mitPorte(() => lnPostfachRepository.prioritaetSetzen({
+      aufgabeId: a.id, stufe: prioStufe, von: wer, grund: clean(prioGrund),
+    }), "Priorität gesetzt");
+    if (ok) { setPrioFuer(""); setPrioGrund(""); }
+  };
+  const archivieren = (d) => d.dokumentId && mitPorte(() => dokumentAblage.zustand(d.dokumentId, Z_ARCHIVIERT, {
+    von: wer, grund: tt("Nach Abschluss und Bearbeitung archiviert"),
+  }), "Leistungsnachweis archiviert");
+
+  /** La demande préparée (§9), composée dans la langue du lecteur à partir de
+   *  la référence et des manques précis. Elle reste éditable ; rien ne part
+   *  d'ici : le texte se copie, et le responsable l'envoie par son canal. */
+  const anfrageVon = (d) => {
+    const a = anfrageEntwurf(d);
+    if (!a) return "";
+    const r = a.referenz;
+    const kopf = [r.baustelle, r.anr, r.nummer, r.version != null ? `v${r.version}` : null,
+      r.zeitraum ? `${dateLabel(revDate(r.zeitraum.von))} – ${dateLabel(revDate(r.zeitraum.bis))}` : null]
+      .filter(Boolean).join(" · ");
+    return [`${tt("Leistungsnachweis")}: ${kopf}`,
+      ...a.manko.map((m) => `${tt(m.text)}${m.details && m.details.length ? `: ${m.details.join(", ")}` : ""}`),
+      tt("Bitte genau diesen Punkt ergänzen.")].join("\n");
+  };
+  const kopieren = (text) => {
+    try {
+      if (typeof navigator !== "undefined" && navigator.clipboard) {
+        navigator.clipboard.writeText(text).then(() => toast && toast(tt("In die Zwischenablage kopiert")))
+          .catch(() => setFehler(tt("Die Zwischenablage hat den Text nicht angenommen.")));
+      } else setFehler(tt("Die Zwischenablage hat den Text nicht angenommen."));
+    } catch { setFehler(tt("Die Zwischenablage hat den Text nicht angenommen.")); }
+  };
 
   // ------------------------------------------------------------
   //  LA BARRE DES COMPTES. Quatre nombres CÔTE À CÔTE, jamais additionnés.
@@ -335,6 +483,11 @@ export default function LnPostfach({
   // ------------------------------------------------------------
   const Zeile = (d, marke) => {
     const offen = zuordnenFuer === d.id;
+    // LA TÂCHE DE LA FILE UNIQUE QUI PORTE CE DOSSIER (§8), quand il y en a
+    // une : même identifiant que dans la file du cockpit.
+    const a = aufgabeVon.get(d.id) || null;
+    const archiv = archivVorschlag(d, { aufgaben: aufgabenAlle.aufgaben,
+      kwAbschluesse: stand ? stand.kwAbschluesse : null });
     return (
       <div className={"lnp-zeile" + (gewaehlt === d.id ? " lnp-zeile-an" : "")}
         key={d.id} data-anker="ln-postfach.zeile">
@@ -369,9 +522,54 @@ export default function LnPostfach({
         <div className="lnp-naechste">
           <span className="fns">{tt("Nächste Handlung")}: {d.aktion.text ? tt(d.aktion.text) : tt("nichts offen")}</span>
           <span className="fns">
-            {tt("Zuständig")}: {d.verantwortlich ? d.verantwortlich : tt("nicht benannt")}
+            {/* Un PROFIL responsable, pas une personne : son libellé, puis le
+                manque nommé (§8). Jamais le code brut « lnb ». */}
+            {tt("Zuständig")}: {d.verantwortlich
+              ? `${tt(DROLE_LABEL[d.verantwortlich] || d.verantwortlich)} — ${tt(KEINE_PERSON)}`
+              : tt("nicht benannt")}
           </span>
         </div>
+        {a && (
+          <div className="lnp-aufgabe" data-anker="ln-postfach.aufgabe">
+            <span className={"wchip " + (a.prioritaet.stufe === "hoch" ? "red" : a.prioritaet.stufe === "normal" ? "amber" : "slate")}>
+              {tt(PRIO_WORT[a.prioritaet.stufe])}
+            </span>
+            {a.prioritaet.quelle === "manager"
+              ? <span className="fns">{tt("Vom Manager gesetzt")}: {a.prioritaet.grund}{a.prioritaet.von ? ` · ${a.prioritaet.von}` : ""}</span>
+              : a.prioritaet.gruende.map((g) => <span key={a.id + g.code} className="wchip slate">{tt(g.text)}</span>)}
+            <span className="fns">{tt(KEINE_FRIST)}</span>
+            <button type="button" className="btn-ghost" data-anker="ln-postfach.prio"
+              disabled={!rechte.prioritaet.darf || laeuft}
+              title={rechte.prioritaet.darf ? tt("Die Priorität mit Grund ändern") : rechtGrund("prioritaet")}
+              onClick={() => { setPrioFuer(prioFuer === a.id ? "" : a.id); setPrioGrund(""); }}>
+              ⇅ {tt("Priorität ändern")}
+            </button>
+            {prioFuer === a.id && (
+              <div className="lnp-form" data-anker="ln-postfach.prio-form">
+                <div className="lnp-felder">
+                  <label className="lnp-feld">
+                    <span className="lnp-label">{tt("Priorität")}</span>
+                    <select className="inp" value={prioStufe} data-anker="ln-postfach.prio-stufe"
+                      onChange={(e) => setPrioStufe(e.target.value)}>
+                      {PRIO_STUFEN.map((x) => <option key={x} value={x}>{tt(PRIO_WORT[x])}</option>)}
+                    </select>
+                  </label>
+                  <label className="lnp-feld lnp-breit">
+                    <span className="lnp-label">{tt("Grund")}</span>
+                    <input className="inp" type="text" value={prioGrund} data-anker="ln-postfach.prio-grund"
+                      onChange={(e) => setPrioGrund(e.target.value)} />
+                  </label>
+                </div>
+                <div className="lnp-akt">
+                  <button type="button" className="btn-dark" data-anker="ln-postfach.prio-speichern"
+                    disabled={laeuft || !clean(prioGrund)}
+                    title={clean(prioGrund) ? tt("Die Priorität mit Grund ändern") : tt("Ohne genannten Grund wird keine Priorität geändert.")}
+                    onClick={() => prioSetzen(a)}>
+                    {tt("Priorität setzen")}
+                  </button>
+                </div>
+              </div>)}
+          </div>)}
         <div className="lnp-akt">
           <button type="button" className="btn-ghost" data-anker="ln-postfach.oeffnen"
             disabled={!d.dokumentId}
@@ -382,43 +580,54 @@ export default function LnPostfach({
             📄 {tt("Öffnen")}
           </button>
           <button type="button" className="btn-ghost" data-anker="ln-postfach.zuordnen"
-            disabled={!darfOrdnen || laeuft}
-            title={darfOrdnen ? tt("Baustelle und Leistungszeitraum bestätigen")
-              : tt("Ordnen darf nur, wer die Dokumente dieses Postfachs schreiben darf.")}
+            disabled={!rechte.zuordnen.darf || laeuft}
+            title={rechte.zuordnen.darf ? tt("Baustelle und Leistungszeitraum bestätigen") : rechtGrund("zuordnen")}
             onClick={() => (offen ? setZuordnenFuer("") : zuordnenOeffnen(d))}>
             🗂 {tt("Zuordnen")}
           </button>
           <button type="button" className="btn-ghost" data-anker="ln-postfach.freigeben"
-            disabled={!darfOrdnen || laeuft || !!d.freigabe || d.herkunft === "klassisch"}
-            title={!darfOrdnen ? tt("Ordnen darf nur, wer die Dokumente dieses Postfachs schreiben darf.")
+            disabled={!rechte.freigeben.darf || laeuft || !!d.freigabe || d.herkunft === "klassisch"}
+            title={!rechte.freigeben.darf ? rechtGrund("freigeben")
               : d.herkunft === "klassisch" ? tt("Ein Eintrag aus dem klassischen Ablauf wird hier nicht freigegeben.")
                 : d.freigabe ? tt("Diese Fassung ist bereits zur Unterschrift freigegeben.")
                   : tt("Die Fassung ist geprüft und darf zur Unterschrift hinausgehen.")}
             onClick={() => d.dokumentId && mitPorte(
-              () => dokumentAblage.freigeben(d.dokumentId, { von: akteur }), "Bereit zur Unterschrift")}>
+              () => dokumentAblage.freigeben(d.dokumentId, { von: wer }), "Bereit zur Unterschrift")}>
             ✅ {tt("Bereit zur Unterschrift")}
           </button>
           <button type="button" className="btn-ghost" data-anker="ln-postfach.annehmen"
-            disabled={!darfOrdnen || laeuft || !d.dokumentId
+            disabled={!rechte.annehmen.darf || laeuft || !d.dokumentId
               || (!d.nachweise.papier && !d.nachweise.digital)
               || d.kontrolle.stand === KONTROLLE_ANGENOMMEN}
-            title={!darfOrdnen ? tt("Ordnen darf nur, wer die Dokumente dieses Postfachs schreiben darf.")
+            title={!rechte.annehmen.darf ? rechtGrund("annehmen")
               : !d.dokumentId ? tt("Dieser Eintrag stammt aus dem klassischen Ablauf — er bekommt zuerst einen Papier-Leistungsnachweis.")
                 : d.kontrolle.stand === KONTROLLE_ANGENOMMEN ? tt("Diese Fassung ist bereits angenommen — eine erneute Annahme schreibt nichts.")
                   : (!d.nachweise.papier && !d.nachweise.digital) ? tt("Zu dieser Fassung liegt noch nichts vor, was geprüft werden könnte.")
                     : tt("Die geprüfte Fassung und ihre Nachweise annehmen.")}
             onClick={() => d.dokumentId && mitPorte(
-              () => dokumentAblage.akzeptieren(d.dokumentId, { von: akteur }), "Leistungsnachweis angenommen")}>
+              () => dokumentAblage.akzeptieren(d.dokumentId, { von: wer }), "Leistungsnachweis angenommen")}>
             ✔ {tt("Annehmen")}
           </button>
           <button type="button" className="btn-ghost" data-anker="ln-postfach.korrektur"
-            disabled={!darfOrdnen || laeuft || !d.dokumentId}
-            title={!darfOrdnen ? tt("Ordnen darf nur, wer die Dokumente dieses Postfachs schreiben darf.")
+            disabled={!rechte.korrektur.darf || laeuft || !d.dokumentId}
+            title={!rechte.korrektur.darf ? rechtGrund("korrektur")
               : !d.dokumentId ? tt("Dieser Eintrag stammt aus dem klassischen Ablauf — er bekommt zuerst einen Papier-Leistungsnachweis.")
                 : tt("Den fehlenden Punkt benennen und die Korrektur anfordern.")}
             onClick={() => d.dokumentId && mitPorte(() => dokumentAblage.korrekturAnfordern(d.dokumentId, {
-              von: akteur, grund: korrekturGrund(d) }), "Korrektur angefordert")}>
+              von: wer, grund: korrekturGrund(d) }), "Korrektur angefordert")}>
             ✎ {tt("Korrektur anfordern")}
+          </button>
+          {/* §10 — L'ARCHIVAGE EST UNE PROPOSITION. Le bouton ne s'ouvre qu'une
+              fois le dossier accepté, sa semaine close et sa file vide ; sinon
+              il reste là, grisé, et dit ce qui l'empêche. Rien ne s'efface. */}
+          <button type="button" className="btn-ghost" data-anker="ln-postfach.archivieren"
+            disabled={!rechte.archivieren.darf || laeuft || archiv.vorgeschlagen !== true}
+            title={!rechte.archivieren.darf ? rechtGrund("archivieren")
+              : archiv.gruende.length ? archiv.gruende.map((g) => tt(g.text)).join(" · ")
+                : archiv.vorgeschlagen === null ? tt(NICHT_GEMESSEN)
+                  : tt("Abgeschlossen und bearbeitet — Archivierung vorgeschlagen, nichts wird gelöscht.")}
+            onClick={() => archivieren(d)}>
+            🗄 {tt("Archivieren")}
           </button>
         </div>
 
@@ -427,6 +636,7 @@ export default function LnPostfach({
             <p className="lnp-hinweis">
               {tt("Der geöffnete Kontext füllt den Vorschlag aus; er beweist nicht, dass der Nachweis dazu gehört.")}
             </p>
+            {VorschlagListe(d)}
             <div className="lnp-felder">
               <label className="lnp-feld">
                 <span className="lnp-label">{tt("Baustelle")}</span>
@@ -490,6 +700,56 @@ export default function LnPostfach({
       return `${tt("Pflichtangaben fehlen")}: ${d.offenePflicht.join(", ")}`;
     }
     return tt("Der Manager hat einen Mangel festgestellt.");
+  };
+
+  // ------------------------------------------------------------
+  //  01.10.2026 · L3b (§9) — LES PROPOSITIONS DE RAPPROCHEMENT, AVEC LEURS
+  //  RAISONS. « Übernehmen » remplit le formulaire ; il ne confirme rien. La
+  //  Zuordnung reste le bouton « Zuordnung bestätigen », un geste humain.
+  // ------------------------------------------------------------
+  const VorschlagListe = (d) => {
+    const v = zuordnungVorschlaege(d, { kaesten, dossiers: lesungAlle.dossiers });
+    return (
+      <div className="lnp-vorschlaege" data-anker="ln-postfach.vorschlaege">
+        <p className="lnp-hinweis">{tt(v.hinweis)}</p>
+        {!v.gemessen
+          ? <p className="lnp-hinweis">{tt("Vorschläge")} — {tt(NICHT_GEMESSEN)}</p>
+          : !v.vorschlaege.length
+            ? <p className="lnp-hinweis">{tt("Kein Vorschlag: nichts auf dem Blatt passt zu einer Baustelle des Plans.")}</p>
+            : v.vorschlaege.map((x) => (
+              <div className="lnp-vorschlag" key={x.baustelleKey || x.dossierId}>
+                <b>{clean(x.titel) || x.baustelleKey || x.dossierId}{x.anr ? ` · ${x.anr}` : ""}</b>
+                {x.uebereinstimmungen.map((g) => <span key={g.code} className="wchip green">{tt(g.text)}</span>)}
+                {x.widersprueche.map((g) => <span key={g.code} className="wchip red">{tt(g.text)}</span>)}
+                {x.art === "baustelle" && (
+                  <button type="button" className="btn-ghost" data-anker="ln-postfach.vorschlag-uebernehmen"
+                    title={tt("Den Vorschlag in das Formular übernehmen — die Zuordnung bestätigt danach ein Mensch.")}
+                    onClick={() => setZuBaustelle(x.baustelleKey)}>
+                    {tt("Übernehmen")}
+                  </button>)}
+              </div>))}
+      </div>);
+  };
+
+  /** 01.10.2026 · L3b — DÉCISION 30 : LA RÉFÉRENCE D'UNE PIÈCE À CHEVAL.
+   *  Elle dit d'où vient la pièce (« commencé le mois précédent »), montre la
+   *  période entière, et ne porte aucun geste : les gestes vivent sur la
+   *  pièce, dans le groupe du début. Elle n'entre dans aucun compte. */
+  const Referenz = (e) => {
+    const d = e.dossier;
+    return (
+      <div className="lnp-referenz" key={d.id + "-ref"} data-anker="ln-postfach.referenz">
+        <span className="wchip slate">{tt(e.fortsetzungMarke ? e.fortsetzungMarke.text : "In einer früheren Periode begonnen")}</span>
+        <button type="button" className="linkbtn lnp-titel" data-anker="ln-postfach.referenz-waehlen"
+          title={tt("Der Nachweis liegt in der Gruppe seines Beginns — hier steht nur der Verweis.")}
+          onClick={() => setGewaehlt(gewaehlt === d.id ? "" : d.id)}>
+          {clean(d.baustelle) || tt("Ohne Baustelle")}{d.anr ? ` · ${d.anr}` : ""}
+        </button>
+        <span className="fns">
+          {d.zeitraum ? `${dateLabel(revDate(d.zeitraum.von))} – ${dateLabel(revDate(d.zeitraum.bis))}` : ""}
+          {e.imGruppe && e.imGruppe.beginntIn ? ` · ${tt("Beginn")}: ${gruppenLabel(achse, e.imGruppe.beginntIn)}` : ""}
+        </span>
+      </div>);
   };
 
   // ------------------------------------------------------------
@@ -607,6 +867,30 @@ export default function LnPostfach({
               : <div className="empty">{tt("Nichts zu tun in diesem Bereich.")}
                 <span className="empty-grund">{tt("Jeder Leistungsnachweis dieser Auswahl hat seine nächste Handlung hinter sich.")}</span>
               </div>}
+          {/* §8 — LA PRESTATION CONFIRMÉE SANS LN EST UNE TÂCHE DE LA MÊME FILE
+              (`ln_fehlt:<sid>`) : elle n'a pas de dossier, elle a une attente. */}
+          {fehltAufgaben.map((a) => (
+            <div className="lnp-aufgabe" key={a.id} data-anker="ln-postfach.aufgabe-erwartung">
+              <span className={"wchip " + (a.prioritaet.stufe === "hoch" ? "red" : "amber")}>{tt(PRIO_WORT[a.prioritaet.stufe])}</span>
+              <span className="mono">{a.erwartung.datum}</span>
+              <span className="fns">{clean(a.erwartung.baustelle) || a.erwartung.baustelleKey || tt("Ohne Baustelle")}</span>
+              <span className="fns">{tt(a.text)} — {tt(a.aktion.text)}</span>
+              <span className="fns">{tt("Zuständig")}: {tt(DROLE_LABEL[a.verantwortlich.profil] || "nicht benannt")} — {tt(KEINE_PERSON)}</span>
+              <span className="fns">{tt(KEINE_FRIST)}</span>
+            </div>))}
+          {/* §12 — LA PASSERELLE DU FLUX CLASSIQUE, EN CHIFFRES. Elle dit ce qui
+              correspond, ce qui reste à trancher, et si elle peut être retirée. */}
+          {uebergang && uebergang.abgleich.eintraege > 0 && (
+            <div className="lnp-uebergang" data-anker="ln-postfach.uebergang">
+              <b>{tt("Klassischer Ablauf — Übernahme")}</b>
+              <span className="wchip green">{uebergang.abgleich.eindeutig} {tt("eindeutig")}</span>
+              <span className="wchip amber">{uebergang.abgleich.vorgeschlagen} {tt("zu bestätigen")}</span>
+              <span className="wchip red">{uebergang.abgleich.mehrdeutig} {tt("mehrdeutig")}</span>
+              <span className="wchip slate">{uebergang.abgleich.ohneGegenstueck} {tt("ohne Dokument")}</span>
+              <span className="lnp-hinweis">{uebergang.abgleich.abloesbar
+                ? tt("Jeder klassische Eintrag hat genau ein Dokument — die Brücke kann abgelöst werden.")
+                : tt("Die Brücke bleibt: nicht jeder klassische Eintrag hat genau ein Dokument.")}</span>
+            </div>)}
         </div>)}
 
       {/* ---------------- NACH ZEITRAUM ---------------- */}
@@ -639,8 +923,14 @@ export default function LnPostfach({
                   <span className="wchip slate">{g.zaehler.angenommen} {tt("angenommen")}</span>
                   {g.zaehler.nichtZugeordnet > 0 &&
                     <span className="wchip amber">{g.zaehler.nichtZugeordnet} {tt("nicht zugeordnet")}</span>}
+                  {/* DÉCISION 30 : les références de ce groupe, dites À PART et
+                      jamais additionnées aux pièces qu'il porte. */}
+                  {g.fortsetzungen > 0 &&
+                    <span className="wchip slate" data-anker="ln-postfach.fortsetzungen">
+                      {g.fortsetzungen} {tt("Verweise aus einer früheren Periode — nicht mitgezählt")}
+                    </span>}
                 </div>
-                {g.eintraege.map((e) => Zeile(e.dossier, e))}
+                {g.eintraege.map((e) => (e.imGruppe && e.imGruppe.fortsetzung ? Referenz(e) : Zeile(e.dossier, e)))}
               </div>))}
             {tri.ohneZeitraum.length > 0 && (
               <div className="lnp-gruppe" data-anker="ln-postfach.ohne-zeitraum">
@@ -678,23 +968,94 @@ export default function LnPostfach({
                 <div className="lnp-refus" role="alert" data-anker="ln-postfach.ueberschneidung">
                   {tt("Zwei Leistungsnachweise beanspruchen dieselbe Leistung")}: {deck.ueberschneidungen.length}
                 </div>)}
+              {/* §7 — LE MOTIF DES GESTES DU RADAR. Confirmer, retirer, excepter
+                  ou rouvrir sans dire pourquoi : la porte refuse, et l'écran le
+                  dit avant, sur le bouton. */}
+              <label className="lnp-feld lnp-breit">
+                <span className="lnp-label">{tt("Grund")}</span>
+                <input className="inp" type="text" value={erwGrund} data-anker="ln-postfach.erw-grund"
+                  onChange={(e) => setErwGrund(e.target.value)} />
+              </label>
               <div className="lnp-erwartungen">
-                {deck.erwartungen.map((e) => (
-                  <div className="lnp-erwartung" key={e.sid} data-anker="ln-postfach.erwartung">
-                    <span className="mono">{e.datum}</span>
-                    <span className="fns">{clean(e.baustelle) || e.baustelleKey || tt("Ohne Baustelle")}</span>
-                    <span className="wchip slate">{e.einheit}</span>
-                    <span className={"wchip " + standFarbe(e.stand)}>{tt(STAND_WORT[e.stand])}</span>
-                    {e.ausnahme ? <span className="wchip amber">{tt("Ausnahme")}: {e.ausnahme.grund}</span> : null}
-                    <span className="fns">{e.deckende.length
-                      ? `${tt("gedeckt durch")} ${e.deckende.length}`
-                      : tt("kein Leistungsnachweis")}</span>
-                  </div>))}
+                {deck.erwartungen.map((e) => {
+                  const z = erwZeile.get(e.sid) || null;
+                  const manager = !!(z && z.managerEntscheidung && z.managerEntscheidung.art === "bestaetigt");
+                  const ohneGrund = !clean(erwGrund);
+                  const sperre = (geste) => (!rechte[geste].darf ? rechtGrund(geste)
+                    : ohneGrund ? tt("Ohne genannten Grund wird keine Erwartung bestätigt oder zurückgenommen.") : "");
+                  return (
+                    <div className="lnp-erwartung" key={e.sid} data-anker="ln-postfach.erwartung">
+                      <span className="mono">{e.datum}</span>
+                      <span className="fns">{clean(e.baustelle) || e.baustelleKey || tt("Ohne Baustelle")}</span>
+                      <span className="wchip slate">{e.einheit}</span>
+                      <span className={"wchip " + standFarbe(e.stand)}>{tt(STAND_WORT[e.stand])}</span>
+                      {e.bestaetigtDurch === BESTAETIGT_DURCH.BEFUND
+                        ? <span className="fns">{tt("Leistung durch die Durchführung festgestellt")}</span>
+                        : e.bestaetigtDurch === BESTAETIGT_DURCH.MANAGER
+                          ? <span className="fns">{tt("Vom Manager bestätigt")}{z && z.managerEntscheidung && z.managerEntscheidung.von ? ` · ${z.managerEntscheidung.von}` : ""}</span>
+                          : null}
+                      {e.ausnahme ? <span className="wchip amber">{tt("Ausnahme")}: {e.ausnahme.grund}</span> : null}
+                      {e.neuZuPruefen && e.neuZuPruefen.length
+                        ? <span className="wchip red">{tt("Annahme nach Umordnung erneut zu prüfen")}</span> : null}
+                      {e.vorgeschlagen && e.vorgeschlagen.length
+                        ? <span className="wchip slate">{e.vorgeschlagen.length} {tt("Zuordnung vorgeschlagen, nicht bestätigt — zählt nicht")}</span> : null}
+                      <span className="fns">{e.deckende.length
+                        ? `${tt("gedeckt durch")} ${e.deckende.length}`
+                        : tt("kein Leistungsnachweis")}</span>
+                      {!e.bestaetigt && (
+                        <button type="button" className="btn-ghost" data-anker="ln-postfach.erw-bestaetigen"
+                          disabled={laeuft || !!sperre("erwartung")}
+                          title={sperre("erwartung") || tt("Die Leistung bestätigen: für sie wird ein Leistungsnachweis erwartet.")}
+                          onClick={() => bestaetigen(e)}>{tt("Erwartung bestätigen")}</button>)}
+                      {manager && (
+                        <button type="button" className="btn-ghost" data-anker="ln-postfach.erw-zuruecknehmen"
+                          disabled={laeuft || !!sperre("erwartung")}
+                          title={sperre("erwartung") || tt("Die Bestätigung mit Grund zurücknehmen; sie bleibt im Verlauf lesbar.")}
+                          onClick={() => zuruecknehmen(e)}>{tt("Bestätigung zurücknehmen")}</button>)}
+                      {e.bestaetigt && !e.ausnahme && e.stand !== ERWARTUNG_STAND.GEDECKT && (
+                        <button type="button" className="btn-ghost" data-anker="ln-postfach.ausnahme-setzen"
+                          disabled={laeuft || !!sperre("erwartung")}
+                          title={sperre("erwartung") || tt("Eine Ausnahme mit Grund nennen — die Woche schließt dann mit dieser Ausnahme.")}
+                          onClick={() => ausnahmeSetzen(e)}>{tt("Ausnahme nennen")}</button>)}
+                      {e.ausnahme && (
+                        <button type="button" className="btn-ghost" data-anker="ln-postfach.ausnahme-zuruecknehmen"
+                          disabled={laeuft || !!sperre("erwartung")}
+                          title={sperre("erwartung") || tt("Die Ausnahme mit Grund zurücknehmen; sie bleibt im Verlauf lesbar.")}
+                          onClick={() => ausnahmeZuruecknehmen(e)}>{tt("Ausnahme zurücknehmen")}</button>)}
+                    </div>);
+                })}
               </div>
+              {/* §7 — LA TRACE DU PLAN : une confirmation dont la Schicht est
+                  annulée ou a quitté le plan ne s'efface pas, elle se montre. */}
+              {rechnung.erw && rechnung.erw.entfallen.length > 0 && (
+                <div className="lnp-erwartungen" data-anker="ln-postfach.entfallen">
+                  {rechnung.erw.entfallen
+                    .filter((x) => !clean(baustelleKey) || clean(x.baustelleKey) === clean(baustelleKey))
+                    .map((x) => (
+                      <div className="lnp-erwartung" key={"entf-" + x.sid}>
+                        <span className="mono">{x.datum || "—"}</span>
+                        <span className="wchip slate">{tt(x.text)}</span>
+                      </div>))}
+                </div>)}
+              {/* §7 — LA DEMANDE DE RÉEXAMEN D'UNE SEMAINE CLOSE. Elle n'efface
+                  pas la clôture : elle la montre, et propose de la rouvrir. */}
+              {nachpruefung && nachpruefung.noetig && (
+                <div className="lnp-refus" role="status" data-anker="ln-postfach.nachpruefung">
+                  {tt("Nach dem Abschluss erneut zu prüfen")}: {nachpruefung.gruende.map((g) => tt(g.text)).join(" · ")}
+                </div>)}
               <div className="lnp-akt">
+                {kwStand && (
+                  <button type="button" className="btn-ghost" data-anker="ln-postfach.kw-oeffnen"
+                    disabled={!rechte.abschluss.darf || laeuft || !clean(erwGrund)}
+                    title={!rechte.abschluss.darf ? rechtGrund("abschluss")
+                      : !clean(erwGrund) ? tt("Ohne genannten Grund wird die Woche nicht wieder geöffnet.")
+                        : tt("Die Woche mit Grund wieder öffnen — der Abschluss bleibt im Verlauf lesbar.")}
+                    onClick={kwOeffnen}>
+                    🔓 {tt("Woche wieder öffnen")}
+                  </button>)}
                 <button type="button" className="btn-dark" data-anker="ln-postfach.kw-schliessen"
-                  disabled={!darfOrdnen || laeuft || !schliessbar.moeglich || !kwDerAnsicht() || !!kwStand}
-                  title={!darfOrdnen ? tt("Ordnen darf nur, wer die Dokumente dieses Postfachs schreiben darf.")
+                  disabled={!rechte.abschluss.darf || laeuft || !schliessbar.moeglich || !kwDerAnsicht() || !!kwStand}
+                  title={!rechte.abschluss.darf ? rechtGrund("abschluss")
                     : !kwDerAnsicht() ? tt("Ohne Kalenderwoche wird nichts abgeschlossen.")
                       : kwStand ? tt("Diese Woche ist bereits abgeschlossen — der Abschluss wird nicht zweimal geschrieben.")
                         : !schliessbar.moeglich ? tt("Diese Woche lässt sich nicht abschließen: es bleiben Erwartungen offen, die keine genannte Ausnahme deckt.")
@@ -731,6 +1092,36 @@ export default function LnPostfach({
             : <p className="lnp-hinweis">
               {tt("Zu dieser Fassung ist keine Datei hinterlegt — es gibt nichts anzuzeigen.")}
             </p>}
+          {/* §9 — VÉRIFIER : ce qui manque, et ce que la machine ne peut pas
+              lire sur un scan, dit « à vérifier » et jamais « complet ». */}
+          {(() => {
+            const p = pruefHinweise(offenesDossier, { kaesten });
+            return p.gemessen && p.hinweise.length > 0 && (
+              <div className="lnp-pruefen" data-anker="ln-postfach.pruefen-hinweise">
+                <b>{tt("Zu prüfen")}</b>
+                {p.hinweise.map((h) => (
+                  <span key={h.code} className="wchip amber">
+                    {tt(h.text)}{h.details && h.details.length ? `: ${h.details.join(", ")}` : ""}
+                  </span>))}
+                {!p.planGelesen && <span className="lnp-hinweis">{tt("Plan")} — {tt(NICHT_GEMESSEN)}</span>}
+              </div>);
+          })()}
+          {/* §9 — PRÉPARER : la demande nomme le dossier et le manque précis.
+              Elle reste éditable et ne part pas d'ici. */}
+          {anfrageEntwurf(offenesDossier) && (
+            <div className="lnp-form" data-anker="ln-postfach.anfrage">
+              <span className="lnp-label">{tt("Anfrage vorbereiten")}</span>
+              <textarea className="inp" rows={5} data-anker="ln-postfach.anfrage-text"
+                value={anfrage && anfrage.id === offenesDossier.id ? anfrage.text : anfrageVon(offenesDossier)}
+                onChange={(e) => setAnfrage({ id: offenesDossier.id, text: e.target.value })} />
+              <div className="lnp-akt">
+                <button type="button" className="btn-ghost" data-anker="ln-postfach.anfrage-kopieren"
+                  title={tt("Den Text kopieren — gesendet wird er vom Zuständigen über seinen Kanal.")}
+                  onClick={() => kopieren(anfrage && anfrage.id === offenesDossier.id ? anfrage.text : anfrageVon(offenesDossier))}>
+                  ⧉ {tt("Kopieren")}
+                </button>
+              </div>
+            </div>)}
         </aside>)}
     </section>);
 }
@@ -740,6 +1131,9 @@ export default function LnPostfach({
 function traegerWort(t) {
   return t === "digital" ? "Digital" : t === "papier" ? "Papier" : "Digital und Papier";
 }
+
+/** Le mot d'une priorité de la file (§8). Un mot, jamais un score. */
+const PRIO_WORT = { hoch: "Priorität hoch", normal: "Priorität normal", niedrig: "Priorität niedrig" };
 
 const STAND_WORT = {
   [ERWARTUNG_STAND.ZU_BESTAETIGEN]: "Zu bestätigen",

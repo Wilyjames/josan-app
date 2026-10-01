@@ -234,6 +234,28 @@ export const DOKUMENT_REFUS = {
     "Diese Woche ist nicht abgeschlossen — es gibt nichts wieder zu öffnen.",
   woche_schon_abgeschlossen:
     "Diese Woche ist bereits abgeschlossen — der Abschluss wird nicht zweimal geschrieben.",
+  // 01.10.2026 · L3b (Wortlaut 266, concept Postfach §7 et §8) — le radar des
+  // LN attendus et la file. Chaque refus nomme ce qui manque, et sa sortie.
+  erwartung_ohne_schicht:
+    "Ohne Schicht wird keine Erwartung bestätigt.",
+  erwartung_ohne_grund:
+    "Ohne genannten Grund wird keine Erwartung bestätigt oder zurückgenommen.",
+  erwartung_schon_bestaetigt:
+    "Diese Erwartung ist bereits bestätigt — es wird nichts zweimal geschrieben.",
+  erwartung_nicht_bestaetigt:
+    "Diese Erwartung ist nicht vom Manager bestätigt — es gibt nichts zurückzunehmen.",
+  ausnahme_schon_gesetzt:
+    "Für diese Schicht ist bereits eine Ausnahme genannt.",
+  ausnahme_nicht_gesetzt:
+    "Für diese Schicht ist keine Ausnahme genannt — es gibt nichts zurückzunehmen.",
+  ohne_aufgabe:
+    "Ohne Aufgabe wird keine Priorität gesetzt.",
+  prioritaet_unbekannt:
+    "Diese Priorität kennt das Postfach nicht: hoch, normal oder niedrig.",
+  prioritaet_ohne_grund:
+    "Ohne genannten Grund wird keine Priorität geändert.",
+  prioritaet_unveraendert:
+    "Diese Priorität ist bereits gesetzt — es wird nichts geschrieben.",
   // ============================================================
   //  CONVERGENCE DU 01.10 AVEC L'AGENT L3 (Wortlaut 266).
   //
