@@ -160,16 +160,71 @@ const jsxDateien = (wo, aus = []) => {
   return aus;
 };
 
-const klassenVon = (zeile) => {
-  const m = /className="([^"]*)"/.exec(zeile);
-  return m ? m[1].split(/\s+/).filter(Boolean) : null;
+/**
+ *  DIXIEME CALIBRAGE, 01.10.2026, PRIS A LA BRANCHE DE L AGENT.
+ *
+ *  Cette fonction ne lisait qu un `className="..."` ecrit en toutes lettres.
+ *  Tout le reste etait compte comme NON LU : 380 lignes. Pire, une rangee
+ *  posee par une prop etalee (`{...drowProps(id)}`) etait INVISIBLE, si bien
+ *  que la recherche du parent allait chercher une rangee plus haut et
+ *  attribuait la colonne a la mauvaise. Mesure du 01.10 : cinq `.w150` de l
+ *  Unterkunft rendus sous `.fns` et `.sec-h`, alors que leur vraie rangee est
+ *  un `.drow` pose par un etalement, et que `.drow .w150{width:100%}` les
+ *  traite deja sous 560 px. Cinq accusations, et la MEME famille d erreur que
+ *  celle que j avais trouvee le matin dans l autre sens.
+ *
+ *  ON LIT DONC LES MOTS de chaque litteral de l expression : l union des
+ *  classes que l element peut porter. Une expression sans aucun litteral
+ *  (`className={x}`) reste NON LUE, jamais saine.
+ */
+const wort = (w) => /^[A-Za-z_][\w-]*$/.test(w);
+function literale(ausdruck) {
+  const aus = [];
+  // les gabarits : leurs parties fixes, puis les littéraux de leurs trous
+  const ohneGabarit = ausdruck.replace(/`([^`]*)`/g, (_, inhalt) => {
+    aus.push(inhalt.replace(/\$\{[^}]*\}/g, " "));
+    for (const t of inhalt.matchAll(/\$\{([^}]*)\}/g)) aus.push(...literale(t[1]));
+    return " ";
+  });
+  for (const m of ohneGabarit.matchAll(/"([^"]*)"|'([^']*)'/g)) aus.push(m[1] ?? m[2]);
+  return aus;
+}
+/** L expression entre accolades qui suit `className=`, bornée à la ligne. */
+function ausdruckAb(zeile, start) {
+  let tiefe = 0;
+  for (let k = start; k < zeile.length; k++) {
+    if (zeile[k] === "{") tiefe++;
+    if (zeile[k] === "}") { tiefe--; if (tiefe === 0) return zeile.slice(start + 1, k); }
+  }
+  return zeile.slice(start + 1);
+}
+const woerterVon = (texte) => {
+  const w = [...new Set(texte.flatMap((t) => String(t).split(/\s+/)).filter(wort))];
+  return w.length ? w : null;
 };
+/** Les classes d une ligne. `quelle` (le fichier entier) sert aux props
+ *  étalées, dont la définition vit ailleurs dans le fichier. */
+export function klassenVon(zeile, quelle = null) {
+  const m = /className=("([^"]*)"|\{)/.exec(zeile);
+  if (m && m[2] !== undefined) return m[2].split(/\s+/).filter(Boolean);
+  if (m) return woerterVon(literale(ausdruckAb(zeile, m.index + "className=".length)));
+  // {...name(…)} ou {...name} sur une balise : la définition, dans ce fichier
+  const s = /<[A-Za-z][\w.]*\b[^>]*?\{\.\.\.([A-Za-z_$][\w$]*)/.exec(zeile);
+  if (!s || !quelle) return null;
+  const def = new RegExp(`(?:const|let|var|function)\\s+${s[1].replace(/\$/g, "\\$")}\\b`).exec(quelle);
+  if (!def) return null;
+  const stueck = quelle.slice(def.index, def.index + 800);
+  const texte = [...stueck.matchAll(/className:\s*("([^"]*)"|'([^']*)'|`([^`]*)`)/g)]
+    .map((x) => (x[2] ?? x[3] ?? (x[4] || "").replace(/\$\{[^}]*\}/g, " ")));
+  return woerterVon(texte);
+}
+
 
 /** La rangée qui contient cette ligne : la classe de rangée la plus proche
  *  AU-DESSUS, dans une fenêtre bornée. `null` quand on n'en trouve pas. */
-function reiheUeber(zeilen, i, reihen, fenster = 14) {
+function reiheUeber(zeilen, i, reihen, fenster = 14, quelle = null) {
   for (let k = i - 1; k >= 0 && k >= i - fenster; k--) {
-    const kl = klassenVon(zeilen[k]);
+    const kl = klassenVon(zeilen[k], quelle);
     if (!kl) continue;
     const treffer = kl.find((c) => reihen.has(c));
     if (treffer) return { klasse: treffer, zeile: k + 1 };
@@ -330,10 +385,14 @@ function balayage({ reihen, wachs, fest }, R) {
   for (const p of jsxDateien(SRC)) {
     gelesen++;
     const rel = relative(RACINE, p).replace(/\\/g, "/");
-    const zeilen = readFileSync(p, "utf8").split("\n");
+    // Le fichier ENTIER, et pas seulement ses lignes : une prop etalee a sa
+    // definition ailleurs dans le fichier, et sans elle la rangee reste
+    // invisible.
+    const quelle = readFileSync(p, "utf8");
+    const zeilen = quelle.split(String.fromCharCode(10));
     for (let i = 0; i < zeilen.length; i++) {
       const z = zeilen[i];
-      const kl = klassenVon(z);
+      const kl = klassenVon(z, quelle);
       if (!kl) {
         // UNE CLASSE CALCULÉE N'EST PAS UNE CLASSE SAINE : on la compte comme
         // non lue, jamais comme verte.
@@ -342,7 +401,7 @@ function balayage({ reihen, wachs, fest }, R) {
         }
         continue;
       }
-      const reihe = reiheUeber(zeilen, i, reihen);
+      const reihe = reiheUeber(zeilen, i, reihen, 14, quelle);
       if (!reihe) continue;
 
       // ① la colonne qui pousse, sans plancher, à côté d'un bouton

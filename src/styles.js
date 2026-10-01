@@ -6479,7 +6479,20 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .antrag-dispo-split>.sec:last-child{grid-column:auto}
 }
 @media(max-width:560px){
- .ub-main,.ub-rk-main,.bst-woche-txt,.nc-rueck-g,.nc-grund{min-width:0}
+ /* 311 . LES DEUX CHAMPS DES MITTEILUNGEN GARDENT LEUR INVITE. Cette ligne
+    mettait leur plancher a ZERO sous 560 px, pour que les rangees tiennent.
+    Un champ ne passe jamais a la ligne : il TRONQUE, et son invite est la
+    seule chose qui dise ce qu on attend de celui qui ecrit. Mesure du
+    01.10 a 375 px, texte plus rembourrage du champ :
+      Grund (Pflicht)                 117,5 + 26 = 144 px, soit 13,4 ch
+      Grund der Ablehnung (optional)  253,9 + 26 = 280 px, soit 26,1 ch
+    Les deux planchers sont bornes a 100 % : sur un ecran plus etroit que
+    l invite, le champ prend sa rangee au lieu de pousser la sienne hors de
+    l ecran. Les trois autres classes de cette ligne ne sont pas mesurees et
+    gardent leur zero. */
+ .ub-main,.ub-rk-main,.bst-woche-txt{min-width:0}
+ .nc-rueck-g{min-width:min(100%,14ch)}
+ .nc-grund{min-width:min(100%,27ch)}
  .ub-row{align-items:stretch}
  .ub-main{flex:1 1 100%;width:100%}
  .ub-btns{width:100%}
@@ -14032,7 +14045,11 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .plan-toolbar>.btn,.plan-toolbar>.btn-dark,.plan-toolbar>.btn-ghost,
  .plan-toolbar>.btn-prim,.plan-toolbar>.conf-pill,.plan-toolbar>.addweek{
   width:auto;flex:0 1 auto;min-width:0}
- .plan-toolbar>.btn-dark{flex:1 1 100%}
+ /* 311 . le bouton qui ouvre une Baustelle garde son mot. Il prend deja sa
+    rangee entiere (flex:1 1 100%), donc ce plancher ne mord presque jamais ;
+    il mordra le jour ou la rangee se remplira. Mesure du 01.10 a 375 px :
+    98,3 px pour le bouton entier, rembourrage compris, soit 10,2 ch. */
+ .plan-toolbar>.btn-dark{flex:1 1 100%;min-width:min(100%,11ch)}
 }
 
 /* 4 · LE PLAN ARRIVAIT APRES DEUX ECRANS DE TABLEAU DE BORD, et c est le
