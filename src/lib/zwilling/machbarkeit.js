@@ -88,6 +88,7 @@ import {
 } from "../../modules/unterkunft/entscheidung.js";
 import { preisProNachtAus, bekannteUnterkuenfte } from "../../modules/unterkunft/erfahrung.js";
 import { betragPosten } from "../../modules/statistik/wirtschaft.js";
+import { PLAN_UNVERAENDERT } from "./variante.js";
 
 const text = (v) => String(v == null ? "" : v).trim();
 const R2 = (x) => Math.round((+x || 0) * 100) / 100;
@@ -111,9 +112,10 @@ export const ZEILEN_STAND = Object.freeze({
   NICHT_BEURTEILBAR: "nicht_beurteilbar",
 });
 
-/** Les options du §1. La lettre est celle du concept ; « plan » est la
- *  variante sans option (le tableau tel qu'il est). */
-export const OPTIONEN = Object.freeze(["A", "B", "C", "plan"]);
+/** Les options du §1 et la variante : leur source est `variante.js` (léger,
+ *  importé par la porte du projet) ; ce fichier les réexporte. */
+export { OPTIONEN, VARIANTE_STATUS, varianteFehler, annahmeFehler, varianteSchnappschuss,
+  varianteBauen, varianteAnnehmenAnwenden, varianteText } from "./variante.js";
 
 /** Les phrases. Elles sont NUES — ni nombre, ni nom, ni date : la phrase reste
  *  une clé de `tt()` et les faits voyagent dans les champs (règle S74). */
@@ -152,7 +154,7 @@ export const MACHBARKEIT_TEXT = Object.freeze({
   OPTION_C: "Dem Kunden eine Abdeckung nur für die machbaren Nächte anbieten.",
   OPTION_C_KEINE: "Keine Nacht ist vollständig machbar.",
   // Le contrat.
-  PLAN_UNVERAENDERT: "Der Wochenplan ändert sich erst nach der genehmigten Entscheidung, in einem eigenen Schritt.",
+  PLAN_UNVERAENDERT,
   SIMULATION: "Simulation — es wird nichts geschrieben.",
 });
 
@@ -823,59 +825,29 @@ function wirtschaftRechnen({ auftrag, funktionen, naechte, preise, unterkuenfte,
 }
 
 // ------------------------------------------------------------
-//  LA VARIANTE — ce qu'un humain enregistre, et ce que la porte exige.
+//  LES HYPOTHÈSES DE L'AUFTRAG, pour la variante (la variante elle-même vit
+//  dans `variante.js`, léger : la porte du projet l'importe sans tirer les
+//  juges du planning dans le morceau du repository).
 // ------------------------------------------------------------
-/** Le motif d'un refus, ou `null`. Lu par la porte ET par l'écran : une seule
- *  règle pour les deux côtés. */
-export function varianteFehler(v) {
-  const x = v && typeof v === "object" ? v : null;
-  if (!x) return "Variante fehlt";
-  if (!OPTIONEN.includes(text(x.option))) return "Unbekannte Option";
-  if (!clean(x.grund)) return "Grund ist Pflicht";
-  return null;
-}
-
-/** L'acceptation sous conditions EXPLICITES : sans condition écrite, il n'y a
- *  pas d'acceptation conditionnelle — il y aurait une acceptation tout court,
- *  et ce n'est pas ce que le §1 propose. */
-export function annahmeFehler({ bedingungen, grund } = {}) {
-  const b = (Array.isArray(bedingungen) ? bedingungen : []).map(clean).filter(Boolean);
-  if (!b.length) return "Mindestens eine Bedingung ist Pflicht";
-  if (!clean(grund)) return "Grund ist Pflicht";
-  return null;
-}
-
-/** Ce que la variante garde de la simulation : de quoi relire, plus tard, ce
- *  qui a été montré au moment du choix (§8 : « chacune conserve ses
- *  hypothèses, les faits de départ, les règles appliquées et les conséquences
- *  calculées »). Aucun objet vivant, aucune référence au plan. */
-export function varianteSchnappschuss(ergebnis, { option = "plan" } = {}) {
-  const e = ergebnis && typeof ergebnis === "object" ? ergebnis : null;
-  if (!e || !Array.isArray(e.zeilen)) return null;
-  const opt = e.optionen;
+/** Les hypothèses de l'Auftrag telles qu'elles ont été simulées : ce que la
+ *  variante garde pour qu'on puisse relire, plus tard, SUR QUOI elle a été
+ *  choisie. Copie plate, aucun objet vivant. */
+export function anfrageSchnappschuss(auftrag) {
+  if (!auftrag || typeof auftrag !== "object") return null;
+  const { naechte, unlesbar } = auftragNaechte(auftrag);
+  const W = auftrag.wirtschaft && typeof auftrag.wirtschaft === "object" ? auftrag.wirtschaft : null;
+  const F = auftrag.fremdPreise && typeof auftrag.fremdPreise === "object" ? auftrag.fremdPreise : null;
   return {
-    option,
-    gelesenAm: e.stand.gelesenAm,
-    zeitraum: e.stand.zeitraum,
-    fehlendeQuellen: [...e.stand.fehlendeQuellen],
-    zeilen: e.zeilen.map((z) => ({ art: z.art, label: z.label || null, status: z.status, text: z.text,
-      luecken: Array.isArray(z.luecken) ? [...z.luecken] : [] })),
-    option_A: option === "A" && opt ? opt.A.map((l) => ({ iso: l.iso, code: l.code,
-      kandidaten: l.kandidaten.map((k) => ({ name: k.name, ursprung: k.ursprung.map((u) => ({
-        baustelle: u.baustelle, funktion: u.funktion, einsatzId: u.einsatzId, ersatz: u.ersatzAmUrsprung.sicher + u.ersatzAmUrsprung.zuBestaetigen })) })) })) : null,
-    option_B: option === "B" && opt ? opt.B.map((b) => ({ code: b.code, schichten: b.schichten, preisJeSchicht: b.preisJeSchicht, kosten: b.kosten })) : null,
-    option_C: option === "C" && opt && opt.C ? { naechte: [...opt.C.naechte], zuBestaetigen: [...opt.C.zuBestaetigen], erloes: opt.C.erloes.wert } : null,
-    wirtschaft: e.wirtschaft ? {
-      pendeln: e.wirtschaft.spalten.pendeln.ergebnis, unterkunft: e.wirtschaft.spalten.unterkunft.ergebnis,
-      preisProNacht: e.wirtschaft.preisProNacht, preisQuelle: e.wirtschaft.preisQuelle, entfernungKm: e.wirtschaft.entfernungKm,
+    baustelle: text(auftrag.baustelle) || null,
+    naechte, unlesbar, uhrzeit: text(auftrag.uhrzeit) || null,
+    funktionen: auftragFunktionen(auftrag).map((f) => ({ code: f.code, anzahl: f.anzahl })),
+    material: (Array.isArray(auftrag.material) ? auftrag.material : []).filter((m) => m && clean(m.name))
+      .map((m) => ({ name: clean(m.name), menge: zahlOderNull(mengeZahl(m.menge)) })),
+    fremdPreise: F ? Object.fromEntries(Object.entries(F).map(([k, v]) => [k, zahlOderNull(v)]).filter(([, v]) => v != null)) : {},
+    wirtschaft: W ? {
+      entfernungKm: zahlOderNull(W.entfernungKm),
+      kostenOhneMobilitaetEuro: zahlOderNull(W.kostenOhneMobilitaetEuro),
+      preisProNachtEuro: zahlOderNull(W.preisProNachtEuro),
     } : null,
   };
-}
-
-/** La phrase du Verlauf pour une variante : un affichage, jamais un objet ni
- *  une date ISO (« vorher et nachher sont un affichage »). */
-export function varianteText(v) {
-  const x = v && typeof v === "object" ? v : {};
-  const opt = text(x.option);
-  return opt === "plan" ? "Variante ohne Option" : `Variante ${opt}`;
 }

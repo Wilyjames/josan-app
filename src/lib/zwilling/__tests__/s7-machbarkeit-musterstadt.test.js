@@ -196,9 +196,20 @@ describe("⑦ trois états : une source non lue ne rend pas « faisable »", () 
     const sa = zeile(r, "funktion", "150");
     expect(sa.status).toBe(ZEILEN_STAND.NICHT_BEURTEILBAR);
     expect(sa.vorbehalt).toEqual(["qualis"]);
-    // Une lacune trouvée SANS ce juge reste une lacune : un juge absent ne
-    // peut qu'agrandir la capacité.
+    // Sans les titres, Gustav (Schein BÜP échu le 30.09) redevient un candidat
+    // et comble la place : c'est EXACTEMENT le faux « faisable » que la ligne
+    // doit refuser. Elle ne dit ni « gedeckt » ni « zu bestätigen ».
+    expect(zeile(r, "funktion", "325").status).toBe(ZEILEN_STAND.NICHT_BEURTEILBAR);
+  });
+  it("un juge absent ne peut qu'agrandir la capacité : une lacune trouvée sans lui reste une lacune", () => {
+    const w = welt();
+    // Les Schulungen non lues : personne n'en sort exclu, et pourtant mardi et
+    // mercredi restent sans BÜP — la lacune est donc sûre, elle se dit telle.
+    const r = machbarkeit({ ...w, dokumente: { ...w.dokumente, schulungen: null } });
     expect(zeile(r, "funktion", "325").status).toBe(ZEILEN_STAND.LUECKE);
+    expect(zeile(r, "funktion", "325").vorbehalt).toEqual(["schulungen"]);
+    expect(zeile(r, "funktion", "150").status).toBe(ZEILEN_STAND.NICHT_BEURTEILBAR);
+    expect(r.stand.fehlendeQuellen).toEqual(["schulungen"]);
   });
   it("disponibilités non lues : à confirmer, jamais « disponible »", () => {
     const w = welt();
