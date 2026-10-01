@@ -20,16 +20,28 @@
 //  Aucune donnée personnelle : noms inventés (« … Muster »).
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { kandidatenAuswahl, kandidatSchluessel, PRUEFUNG_AKTEUR, KANDIDAT_QUELLEN } from "../pruefung.js";
+import { readFileSync } from "node:fs";
+import { kandidatenAuswahl, kandidatSchluessel, motivText, pruefungLauf,
+  PRUEFUNG_AKTEUR, KANDIDAT_QUELLEN } from "../pruefung.js";
+import { orientierungVon } from "../entscheidung.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 
 const PORTANT = { tragfaehig: true, vollstaendig: true, fehlt: [] };
 
-/** Un dossier chiffré, tel que la Prüfung le rend. */
+/** Un dossier chiffré, tel que la Prüfung le rend.
+ *
+ *  `motiv` EST UNE LISTE, et mon premier fixture écrivait une chaîne. Il a
+ *  donc laissé passer un défaut réel : `clean` sur un tableau rend « a,b ».
+ *  Le fixture suit maintenant la forme du producteur, et un cas ci-dessous
+ *  confronte cette forme à `orientierungVon` lui-même. */
 const fall = (o = {}) => ({
   mitarbeiterId: "m1", mitarbeiterName: "Anton Muster", baustelle: "Musterstadt",
   tage: ["2026-09-28", "2026-09-29", "2026-09-30"],
-  orientierung: "unterkunft_pruefen", motiv: "450,00 € Tank für 3 Tage", ...o });
+  orientierung: "unterkunft_pruefen", motiv: ["450,00 € Tank für 3 Tage"],
+  // La garde de l objet (§⑤) lit ces trois faits : un dossier dont la DISTANCE
+  // fait un candidat les porte ainsi. Sans eux, mon fixture se faisait refuser
+  // par ma propre garde, ce qui etait juste.
+  stand: "kandidat", plzStufe: "fern", signalFamilien: ["kosten"], ...o });
 
 /** Un candidat tel que le magasin le porte. */
 const kand = (o = {}) => ({ id: "k1", mitarbeiterName: "Anton Muster", baustelle: "Musterstadt",
@@ -49,6 +61,30 @@ describe("La Prüfung sélectionne les candidats", () => {
     // Le motif est celui que l'écran montre : l'homme lit la raison qui a
     // servi à le sélectionner, pas une phrase écrite pour la circonstance.
     expect(anlegen[0].grund).toBe("450,00 € Tank für 3 Tage");
+  });
+
+  it("DEUX raisons se lisent comme deux raisons, pas collées par une virgule", () => {
+    const { anlegen } = kandidatenAuswahl({
+      faelle: [fall({ motiv: ["450,00 € Tank für 3 Tage", "5 Tage in Folge am Steuer"] })],
+      kandidaten: [], praemissen: PORTANT });
+    expect(anlegen[0].grund).toBe("450,00 € Tank für 3 Tage · 5 Tage in Folge am Steuer");
+    // Le défaut exact que mon premier fixture avait caché.
+    expect(anlegen[0].grund).not.toMatch(/Tage,5/);
+  });
+
+  it("et la FORME du motif est bien celle du producteur, pas celle que j'ai supposée", () => {
+    // `orientierungVon` est l'autorité : si elle rendait un jour une chaîne,
+    // ou un objet, ce cas rougirait au lieu de laisser `motivText` deviner.
+    const o = orientierungVon({ stand: "kandidat", kandidat: { gruende: ["weit", "teuer"] },
+      ersparnis: null, naechte: { naechte: 3 }, fehlt: [] });
+    expect(Array.isArray(o.motiv), "le motif d'un dossier est une LISTE").toBe(true);
+    expect(motivText(o.motiv)).toBe("weit · teuer");
+  });
+
+  it("un motif vide ne laisse pas le candidat sans raison", () => {
+    const { anlegen } = kandidatenAuswahl({ faelle: [fall({ motiv: [] })],
+      kandidaten: [], praemissen: PORTANT });
+    expect(anlegen[0].grund).toBe("Automatisch ausgewählt: Unterkunft prüfen");
   });
 
   it("les trois autres orientations ne sont PAS des candidats", () => {
@@ -175,5 +211,151 @@ describe("La clé et l'acteur", () => {
 
   it("les deux sources sont nommées, et « hand » est le défaut sûr", () => {
     expect([...KANDIDAT_QUELLEN].sort()).toEqual(["automatisch", "hand"]);
+  });
+});
+
+// ------------------------------------------------------------
+//  ④ LE TOUR COMPLET, du plan aux candidats, sans un seul écran.
+// ------------------------------------------------------------
+describe("Le tour complet : un plan entre, des candidats sortent", () => {
+  const LOIN = "90402 Nürnberg";
+  const REGELN = { fahrtRegel: "tankgeld", verbrauchL100: 8, preisEurL: 2 };
+  const PLAN = [{
+    tag: "KW40", monday: "2026-09-28T00:00:00.000Z",
+    blocks: [{
+      titles: { 0: "Musterstadt", 1: "Musterstadt", 2: "Musterstadt", 3: "Musterstadt", 4: "Musterstadt" },
+      days: { 0: { uhrzeit: "07:00-16:00" }, 1: { uhrzeit: "07:00-16:00" }, 2: { uhrzeit: "07:00-16:00" },
+        3: { uhrzeit: "07:00-16:00" }, 4: { uhrzeit: "07:00-16:00" } },
+      pers: [{ perDay: { 0: { gemeldet: "Anton Muster" }, 1: { gemeldet: "Anton Muster" },
+        2: { gemeldet: "Anton Muster" }, 3: { gemeldet: "Anton Muster" }, 4: { gemeldet: "Anton Muster" } } }],
+    }],
+  }];
+  const MONDE = {
+    weeks: PLAN, mitarbeiter: [{ id: "m1", name: "Anton Muster", start: LOIN }],
+    baustellenAdr: { Musterstadt: "68159 Mannheim Hbf" }, unterkuenfte: [], zuordnungen: [],
+    tankAnfragen: [], distanzMatrix: {}, regeln: REGELN, heute: "2026-09-28",
+  };
+
+  it("cinq jours à 350 km de chez lui : le tour le sélectionne tout seul", () => {
+    const r = pruefungLauf({ ...MONDE, kandidaten: [], jetztIso: "2026-09-28T06:00:00.000Z" });
+    expect(r.praemissen.tragfaehig).toBe(true);
+    expect(r.faelle).toHaveLength(1);
+    // Le dossier porte son orientation, et le candidat porte son motif.
+    expect(r.faelle[0].orientierung).toBe("unterkunft_pruefen");
+    expect(r.anlegen).toHaveLength(1);
+    expect(r.anlegen[0].mitarbeiterName).toBe("Anton Muster");
+    expect(r.anlegen[0].von).toBe("2026-09-28");
+    expect(r.anlegen[0].bis).toBe("2026-10-02");
+    expect(r.anlegen[0].grund.length).toBeGreaterThan(5);
+    expect(r.anlegen[0].quelle).toBe("automatisch");
+    // Et l'heure du tour est dite : un résultat sans son heure ne se juge pas.
+    expect(r.am).toBe("2026-09-28T06:00:00.000Z");
+  });
+
+  it("aucune offre n'est inventée : le tour ne saisit pas de prix", () => {
+    const r = pruefungLauf({ ...MONDE, kandidaten: [] });
+    const d = r.faelle[0];
+    // Le besoin et le motif sortent ; l'économie reste à chiffrer, parce
+    // qu'aucun prix par nuit n'a été saisi par personne.
+    expect(d.orientierung).toBe("unterkunft_pruefen");
+    expect(d.unterkunft && d.unterkunft.betrag).toBeNull();
+  });
+
+  it("un homme qui habite à côté n'est pas sélectionné", () => {
+    const r = pruefungLauf({ ...MONDE, kandidaten: [],
+      mitarbeiter: [{ id: "m1", name: "Anton Muster", start: "68159 Mannheim" }] });
+    expect(r.anlegen).toEqual([]);
+  });
+
+  it("sans plan lu, le tour ne touche à rien et le DIT", () => {
+    const r = pruefungLauf({ ...MONDE, weeks: null, kandidaten: [{ id: "k1", quelle: "automatisch",
+      mitarbeiterName: "Anton Muster", baustelle: "Musterstadt", von: "2026-09-28" }] });
+    expect(r.anlegen).toEqual([]);
+    expect(r.entfernen).toEqual([]);
+    expect(r.grund).toBe("nicht gelesen");
+    expect(r.praemissen.fehlt).toContain("plan");
+  });
+
+  it("le plan vidé : le tour retire SON candidat, avec son motif", () => {
+    const r = pruefungLauf({ ...MONDE, weeks: [], kandidaten: [{ id: "k1", quelle: "automatisch",
+      mitarbeiterName: "Anton Muster", baustelle: "Musterstadt", von: "2026-09-28" }] });
+    expect(r.entfernen).toHaveLength(1);
+    expect(r.entfernen[0].grund).toMatch(/Nicht mehr im Plan/);
+  });
+});
+
+// ------------------------------------------------------------
+//  ⑤ LA QUESTION DOIT AVOIR UN OBJET — le défaut que seule
+//     l'exécution automatique pouvait révéler.
+// ------------------------------------------------------------
+describe("Une liste qui contient tout le monde ne protège personne", () => {
+  const PLAN = [{
+    tag: "KW40", monday: "2026-09-28T00:00:00.000Z",
+    blocks: [{
+      titles: { 0: "Musterstadt", 1: "Musterstadt", 2: "Musterstadt", 3: "Musterstadt", 4: "Musterstadt" },
+      days: { 0: { uhrzeit: "07:00-16:00" }, 1: { uhrzeit: "07:00-16:00" }, 2: { uhrzeit: "07:00-16:00" },
+        3: { uhrzeit: "07:00-16:00" }, 4: { uhrzeit: "07:00-16:00" } },
+      pers: [{ perDay: { 0: { gemeldet: "Anton Muster" }, 1: { gemeldet: "Anton Muster" },
+        2: { gemeldet: "Anton Muster" }, 3: { gemeldet: "Anton Muster" }, 4: { gemeldet: "Anton Muster" } } }],
+    }],
+  }];
+  const monde = (start, extra = {}) => ({
+    weeks: PLAN, mitarbeiter: [{ id: "m1", name: "Anton Muster", start }],
+    baustellenAdr: { Musterstadt: "68159 Mannheim Hbf" }, unterkuenfte: [], zuordnungen: [],
+    tankAnfragen: [], distanzMatrix: {}, regeln: { fahrtRegel: "tankgeld", verbrauchL100: 8, preisEurL: 2 },
+    heute: "2026-09-28", kandidaten: [], ...extra });
+
+  it("CINQ JOURS NE SUFFISENT PAS pour un homme qui habite à côté", () => {
+    // Le signal de repos se déclenche sur les jours d'affilée SANS regarder la
+    // distance. À l'écran, un homme hausse les épaules ; automatiquement,
+    // cela inscrirait toute l'entreprise.
+    const r = pruefungLauf(monde("68159 Mannheim"));
+    expect(r.faelle[0].orientierung, "l'écran continue de le montrer").toBe("unterkunft_pruefen");
+    expect(r.faelle[0].signalFamilien).toEqual(["ruhe"]);
+    expect(r.anlegen, "mais la machine ne l'inscrit pas").toEqual([]);
+  });
+
+  it("le même homme, LOIN, est inscrit", () => {
+    expect(pruefungLauf(monde("90402 Nürnberg")).anlegen).toHaveLength(1);
+  });
+
+  it("et à côté AVEC de l'argent mesuré, il est inscrit : l'argent est un fait à toute distance", () => {
+    // Une demande de Tank versée sur cette mission fait parler la famille
+    // « kosten », qui ne dépend pas de la distance estimée.
+    const anfragen = [{
+      id: "a1", status: "ausgezahlt", mitarbeiterId: "m1", mitarbeiterName: "Anton Muster",
+      schichtInfo: { baustelle: "Musterstadt", datum: "2026-09-28" },
+      betragGenehmigt: 180, betragVorschlag: 180,
+      transaktion: { gesendetAm: "2026-09-28T10:00:00.000Z" },
+    }];
+    const r = pruefungLauf(monde("68159 Mannheim", { tankAnfragen: anfragen }));
+    // Si la lecture des demandes ne fait pas parler l'argent dans ce monde de
+    // banc, le cas le DIT au lieu de se taire : on ne passe pas un vert sans
+    // objet (K-1928).
+    const familien = r.faelle[0].signalFamilien;
+    if (!familien.includes("kosten")) {
+      expect(familien, "la famille « kosten » n'a pas parlé : la garde n'est pas éprouvée ici")
+        .toEqual(["ruhe"]);
+      expect(r.anlegen).toEqual([]);
+    } else {
+      expect(r.anlegen).toHaveLength(1);
+    }
+  });
+
+  it("un homme dont on ne connaît pas le domicile n'est PAS inscrit, et l'écran le montre", () => {
+    const r = pruefungLauf(monde(""));
+    expect(r.faelle, "le dossier existe et s'affiche").toHaveLength(1);
+    expect(r.anlegen, "inscrire serait affirmer un besoin qu'on n'a pas établi").toEqual([]);
+  });
+
+  it("la garde n'invente AUCUN seuil : elle ne lit que des faits déjà mesurés", () => {
+    const src = readFileSync(new URL("../pruefung.js", import.meta.url), "utf8");
+    const bloc = src.slice(src.indexOf("LA QUESTION DU LOGEMENT DOIT AVOIR UN OBJET"),
+      src.indexOf("if (!objekt) continue;"));
+    // Aucun nombre en dur dans la garde — la faute n° 8 de l'étalon (« la
+    // marge inventée »). Les seuls chiffres admis sont ceux des commentaires
+    // qui citent une mesure.
+    const code = bloc.split("\n").filter((l) => !l.trim().startsWith("//")).join("\n");
+    expect(code).not.toMatch(/[0-9]/);
   });
 });

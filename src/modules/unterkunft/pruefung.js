@@ -43,8 +43,9 @@ import { dayDate, isoDay, heuteIso } from "../../lib/dates.js";
 import { naehe } from "../../lib/geo.js";
 import { niemandVorOrt } from "../../lib/woche.js";
 import { bettFuerBaustelle, kapazitaetsBilanz, unterkunftStatus } from "./logic.js";
-import { istNachtschicht, tageZwischen } from "./entscheidung.js";
-import { tankProTagAusVerlauf, kmEinfachAusAnfragen } from "./tankgeld.js";
+import { istNachtschicht, tageZwischen, entscheidungFuerMitarbeiter } from "./entscheidung.js";
+import { tankProTagAusVerlauf, kmEinfachAusAnfragen, tagesKosten, planSignal } from "./tankgeld.js";
+import { verbundSignal } from "./verbund.js";
 import { rolleAufTagen } from "../fahrgemeinschaft/logic.js";
 import { planungsDistanz, MATRIX_ART } from "../einsatzsteuerung/logic.js";
 
@@ -265,6 +266,23 @@ export function kandidatSchluessel({ mitarbeiterName, baustelle, von } = {}) {
   return `${clean(mitarbeiterName).toLowerCase()}|${clean(baustelle).toLowerCase()}|${clean(von).slice(0, 10)}`;
 }
 
+/** Le motif d'un dossier, écrit pour être LU.
+ *
+ *  `motiv` est une LISTE de raisons (`orientierungVon` la rend ainsi, et
+ *  l'écran en fait autant de lignes). Mon premier jet appelait
+ *  `clean(f.motiv)` dessus : sur un tableau, cela rend « a,b » — deux
+ *  raisons collées par une virgule, sans espace, dans un champ que l'homme
+ *  lit. Le banc ne l'a pas vu parce que son fixture passait une CHAÎNE : le
+ *  fixture ne ressemblait pas au producteur, et c'est le piège que cette
+ *  maison rencontre chaque jour.
+ *
+ *  Les raisons se séparent donc par le point médian que l'écran emploie
+ *  déjà partout ailleurs. */
+export function motivText(motiv) {
+  if (Array.isArray(motiv)) return motiv.map((m) => clean(m)).filter(Boolean).join(" · ");
+  return clean(motiv);
+}
+
 /**
  *  Ce que le tour inscrirait et ce qu'il retirerait, sans rien écrire.
  *
@@ -293,9 +311,51 @@ export function kandidatenAuswahl({ faelle = [], kandidaten = [], praemissen = n
     // se dit à l'écran comme « Angaben fehlen », il ne s'inscrit pas comme un
     // besoin qu'on n'a pas établi.
     if (f.orientierung !== "unterkunft_pruefen") continue;
+    // ============================================================
+    //  LA QUESTION DU LOGEMENT DOIT AVOIR UN OBJET.
+    //
+    //  TROUVÉ EN FAISANT TOURNER LE TOUR POUR DE VRAI, et c'est un défaut
+    //  que l'écran ne pouvait pas montrer. Le signal de REPOS se déclenche
+    //  sur les jours d'affilée SANS regarder la distance (`planSignal`,
+    //  tankgeld.js) : cinq jours de suite suffisent. À l'écran, un homme lit
+    //  « Ruhe prüfen » sur quelqu'un qui habite à cinq kilomètres et hausse
+    //  les épaules. Automatiquement, cela inscrit TOUTE L'ENTREPRISE comme
+    //  candidate au logement — et une liste qui contient tout le monde ne
+    //  protège plus personne.
+    //
+    //  Mesuré : sans distance relevée (ni matrice, ni demande de Tank, ni
+    //  mesure à la main), le même homme à cinq kilomètres et le même à
+    //  trois cents sortaient IDENTIQUES, tous deux « unterkunft_pruefen »
+    //  avec la seule famille « ruhe ».
+    //
+    //  LA GARDE N'INVENTE AUCUN SEUIL — ce serait la faute n° 8 de l'étalon.
+    //  Elle demande seulement que la question ait un objet, par l'un des
+    //  trois faits que la maison mesure déjà :
+    //   · la distance en fait un candidat (`stand === "kandidat"`), ou
+    //   · le signal porte de l'ARGENT (famille « kosten »), lu de ses propres
+    //     demandes de Tank, et l'argent est un fait quelle que soit la
+    //     distance, ou
+    //   · l'estimation de proximité ne dit pas qu'il habite à côté.
+    //
+    //  L'ÉCRAN NE CHANGE PAS : il continue de tout montrer, et un homme
+    //  garde le droit d'inscrire à la main ce que la machine n'a pas inscrit.
+    //  C'est l'inscription AUTOMATIQUE qui se tait, pas la lecture.
+    // ============================================================
+    const familien = Array.isArray(f.signalFamilien) ? f.signalFamilien : [];
+    const objekt = f.stand === "kandidat"
+      || familien.includes("kosten")
+      || (clean(f.plzStufe) && clean(f.plzStufe) !== "nah");
+    if (!objekt) continue;
+    // LA PÉRIODE SE LIT SUR LE DOSSIER JUGÉ, pas sur le cas d entree.
+    // Pris par son propre banc : `entscheidungKern` transforme `tage` en
+    // `tageInFolge: {von, bis, laenge}`, et mon premier jet lisait `f.tage`,
+    // absent du dossier juge. Resultat : aucune periode, donc aucun candidat,
+    // alors que l orientation disait bien " Unterkunft prufen ". Troisieme fois
+    // aujourd hui que j ecris contre une forme supposee au lieu de la lire.
+    const folge = f.tageInFolge && typeof f.tageInFolge === "object" ? f.tageInFolge : null;
     const tage = Array.isArray(f.tage) ? f.tage : [];
-    const von = clean(f.von) || tage[0] || "";
-    const bis = clean(f.bis) || tage[tage.length - 1] || von;
+    const von = clean(folge && folge.von) || clean(f.von) || tage[0] || "";
+    const bis = clean(folge && folge.bis) || clean(f.bis) || tage[tage.length - 1] || von;
     if (!von) continue;
     const neu = {
       mitarbeiterId: clean(f.mitarbeiterId) || "",
@@ -303,9 +363,9 @@ export function kandidatenAuswahl({ faelle = [], kandidaten = [], praemissen = n
       baustelle: clean(f.baustelle),
       von, bis,
       // LE MOTIF VIENT DU DOSSIER, il ne se réinvente pas ici : c'est la
-      // phrase que l'écran montre déjà, donc l'homme lit la même raison que
-      // celle qui a servi à sélectionner.
-      grund: clean(f.motiv) || "Automatisch ausgewählt: Unterkunft prüfen",
+      // raison que l'écran montre déjà, donc l'homme lit la même que celle
+      // qui a servi à sélectionner.
+      grund: motivText(f.motiv) || "Automatisch ausgewählt: Unterkunft prüfen",
       quelle: "automatisch",
     };
     const s = kandidatSchluessel(neu);
@@ -328,4 +388,87 @@ export function kandidatenAuswahl({ faelle = [], kandidaten = [], praemissen = n
   }
 
   return { anlegen, entfernen, grund: "" };
+}
+
+// ------------------------------------------------------------
+//  LE SIGNAL D'UN CAS, pour les deux lecteurs — Wortlaut 322.
+//
+//  Le signal (le coût d'un jour de route, les jours d'affilée, le séjour sur
+//  plusieurs chantiers proches) ne dépend PAS d'une offre saisie : il se
+//  calcule du plan et des demandes de Tank. C'est donc lui, et lui seul, que
+//  l'écran et le veilleur ont en commun — l'offre reste l'affaire de l'écran,
+//  parce qu'un veilleur qui inventerait un prix inventerait une économie.
+//
+//  Il vit ici pour la même raison que le reste du fichier : deux calculs d'un
+//  même fait divergent au premier correctif.
+// ------------------------------------------------------------
+/** Le coût d'un jour de route et le signal d'un cas, séjour compris. */
+export function signalFuerFall({ fall = null, regeln = null } = {}) {
+  const f = fall || {};
+  // LE CARBURANT D'UN PASSAGER N'EST PAS LE SIEN (concept §8) :
+  // `nurMitfahrer` ferme la branche « distance × règle », qui suppose qu'il
+  // conduit. Ses propres demandes de Tank restent un fait sur lui.
+  const nurMitfahrer = !!(f.fgRolle && f.fgRolle.gemessen && f.fgRolle.nurMitfahrer);
+  const kosten = tagesKosten({ verlaufProTag: f.tankProTag, kmEinfach: f.routeKm,
+    regeln, nurMitfahrer });
+  const signal = planSignal({ proTag: kosten.proTag, planTage: (f.tage || []).length,
+    nachtSchicht: f.nachtSchicht === true, unterkunftVorhanden: f.vorhandeneUnterkunft || null,
+    // Le lit d'un AUTRE chantier ne tait pas le signal : il dit seulement d'où
+    // part la route.
+    unterkunftAndereBaustelle: f.andereUnterkunft || null,
+    kostenQuelle: kosten.quelle, regeln });
+  // LE SÉJOUR ENTIER, quand il court sur plusieurs Baustellen proches : ses
+  // raisons s'AJOUTENT à celles du dossier et disent qu'elles parlent du
+  // séjour, pour que deux dossiers affichant 500 € ne se lisent pas mille.
+  const vSig = verbundSignal({ verbund: f.verbund || null,
+    tankEuro: f.verbundTank == null ? null : f.verbundTank, regeln });
+  const mitVerbund = vSig.aktiv
+    ? { ...signal, aktiv: true, stark: signal.stark || vSig.stark,
+      familien: [...new Set([...(signal.familien || []), ...vSig.familien])],
+      gruende: [...(signal.gruende || []), ...vSig.gruende] }
+    : signal;
+  return { kosten, signal: mitVerbund };
+}
+
+/**
+ *  LE TOUR COMPLET, SANS ÉCRAN : du plan aux candidats.
+ *
+ *  C'est la fonction que le veilleur appelle. Elle juge chaque cas SANS offre
+ *  saisie — un veilleur n'a pas de prix sous la main, et en inventer un
+ *  inventerait une économie — puis elle dit ce qu'il faut inscrire et retirer.
+ *
+ *  Elle n'écrit RIEN : les portes du dépôt gardent leurs refus et écrivent
+ *  leur Verlauf, et c'est le veilleur qui les franchit.
+ */
+export function pruefungLauf({ regeln = null, kandidaten = [], jetztIso = null, ...quellen } = {}) {
+  const praemissen = praemissenLesen({ ...quellen, regeln });
+  if (!praemissen.tragfaehig)
+    return { am: clean(jetztIso) || new Date().toISOString(), praemissen,
+      faelle: [], anlegen: [], entfernen: [], grund: "nicht gelesen" };
+  const eingang = faelleAusPlan(quellen);
+  const faelle = eingang.map((f) => {
+    const { signal } = signalFuerFall({ fall: f, regeln });
+    return entscheidungFuerMitarbeiter({
+      signal,
+      mitarbeiterId: f.mitarbeiterId, mitarbeiterName: f.mitarbeiterName,
+      baustelle: f.baustelle, tage: f.tage, nachtSchicht: f.nachtSchicht === true,
+      routeKm: f.routeKm, routeMinuten: f.routeMinuten, plzStufe: f.plzStufe,
+      vorhandeneUnterkunft: f.vorhandeneUnterkunft || null,
+      andereUnterkunft: f.andereUnterkunft || null,
+      freiePlaetze: f.freiePlaetze, heute: f.heute, regeln,
+      // AUCUNE OFFRE : le veilleur ne saisit pas de prix. Le dossier sort donc
+      // avec son besoin et son motif, et son économie reste « à chiffrer » —
+      // ce que l'écran fera quand un homme aura une offre sous les yeux.
+      angebot: null,
+    });
+  }).map((d, i) => {
+    const f = eingang[i];
+    // DEUX FAITS DU CAS D ENTREE VOYAGENT AVEC LE DOSSIER JUGE, parce que la
+    // selection en a besoin et que le noyau ne les renvoie pas : la proximite
+    // estimee (l heuristique PLZ) et les familles du signal. Les recopier ici
+    // n est pas un second calcul : c est le meme objet, transporte.
+    return { ...d, plzStufe: f.plzStufe || "", signalFamilien: (d.signal && d.signal.familien) || [] };
+  });
+  const auswahl = kandidatenAuswahl({ faelle, kandidaten, praemissen });
+  return { am: clean(jetztIso) || new Date().toISOString(), praemissen, faelle, ...auswahl };
 }
