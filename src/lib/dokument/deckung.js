@@ -325,7 +325,16 @@ export function deckungFuerObjekt(anforderungen, eintraege, { ziel = null, stich
   else if (zaehle(DECKUNG.KONFLIKT)) gesamt = DECKUNG.KONFLIKT;
   else if (blockierendOffen.length) gesamt = blockierendOffen[0].ergebnis;
   else if (gedeckt === anwendbar.length) gesamt = DECKUNG.GEDECKT;
-  else gesamt = DECKUNG.TEILWEISE;
+  // « PARTIELLEMENT COUVERT » VEUT DIRE QU UNE PARTIE L EST. Quand RIEN ne
+  // l est, le dire « partiel » adoucit un zéro : le banc l a trouvé sur le
+  // régime de production, où aucune exigence ne bloque et où deux exigences
+  // manquantes se rendaient « teilweise ». Sans couverture aucune, le résultat
+  // est celui des exigences elles-mêmes quand elles s accordent, et « fehlt »
+  // quand elles divergent — jamais un mot plus doux que les faits.
+  else if (gedeckt === 0) {
+    const arten = [...new Set(anwendbar.map((r) => r.ergebnis))];
+    gesamt = arten.length === 1 ? arten[0] : DECKUNG.FEHLT;
+  } else gesamt = DECKUNG.TEILWEISE;
 
   return {
     ziel: ziel ? { art: txt(ziel.art), id: txt(ziel.id) } : null,
@@ -339,4 +348,36 @@ export function deckungFuerObjekt(anforderungen, eintraege, { ziel = null, stich
     nichtBewertet,
     ergebnisse,
   };
+}
+
+// ------------------------------------------------------------
+//  LE PONT : DE CE QUE LA MAISON A LU, À LA COUVERTURE.
+// ------------------------------------------------------------
+
+/**
+ *  LA COUVERTURE D'UN OBJET, à partir de ce que l'appelant a DÉJÀ lu.
+ *
+ *    deckungAusLesung({ eintraege, stand, typen, regime, regelVersion,
+ *                       ziel, stichtag, funktionen })
+ *
+ *  `eintraege` et `stand` viennent de `dokumentLeser` (`leseDatencenter`), et
+ *  `typen` des `dokumentTypen` de la Verwaltung. C'est tout : cette fonction
+ *  ne lit RIEN elle-même, pour rester pure et mesurable sans monde.
+ *
+ *  LE RÉGIME NE SE RÉINVENTE PAS ICI. La maison a déjà son résolveur,
+ *  `dokumentRegel(einstellungen)` dans `modules/verwaltung/logic.js`, avec son
+ *  défaut `nur_abgelaufen` et ses deux valeurs. L'appelant le lit là-bas et le
+ *  passe ; écrire un second défaut ici, c'est fabriquer deux vérités qui
+ *  divergeront le jour où Wilfrid changera la sienne.
+ *
+ *  ET LE CATALOGUE N'INVENTE TOUJOURS RIEN : un type qui n'est ni `pflicht`
+ *  ni exigé pour une fonction n'est pas une exigence et ne sort pas d'ici.
+ */
+export function deckungAusLesung({ eintraege = [], stand = null, typen = [], regime = REGIME.NUR_ABGELAUFEN,
+  regelVersion = null, autoritaet = "Verwaltung", ziel = null, stichtag = null, funktionen = null } = {}) {
+  const anforderungen = anforderungenAusTypen(typen, { regime, regelVersion, autoritaet });
+  const d = deckungFuerObjekt(anforderungen, eintraege, { ziel, stichtag, funktionen, stand });
+  // Le catalogue employé voyage avec le résultat : une décision passée doit
+  // pouvoir se relire avec la règle qui valait alors (§9).
+  return { ...d, katalog: { anzahl: anforderungen.length, regime, regelVersion, autoritaet } };
 }
