@@ -314,6 +314,33 @@ export const SCHIRME = [
       if (s !== true) return s;
       return (await zeigen(p, { text: "Nachweis dieser Schicht" })) || "section « Nachweis dieser Schicht » introuvable";
     }, ziel: { text: "Nachweis dieser Schicht" } },
+  // 01.10.2026 . clause 311 . LES TROIS SECTIONS DU NACHWEIS, ecrites par la
+  // fenetre 6 et reprises telles quelles.
+  //
+  // ELLES OUVRENT LE DEPLIANT AVANT DE PHOTOGRAPHIER, et c est tout l objet
+  // de ces trois lignes : ces sections sont des <details> FERMES par defaut.
+  // Viser leur ancre sans les ouvrir photographie un titre replie, et le
+  // registre inscrit un vert. La premiere passe de la fenetre 6 l a fait : un
+  // cliche qui vise une section repliee est VERT et ne montre RIEN. C est le
+  // meme piege que celui de la fenetre 2 sur la mesure (un <details> ferme
+  // rend des rectangles d une mise en page jamais faite), vu du cote de
+  // l image au lieu du cote du nombre.
+  ...["nw-team", "nw-vorschau", "nw-material"].map((anker) => ({
+    id: "nachweis-" + anker.slice(3),
+    titel: "Nachweis . " + anker.slice(3),
+    porte: "Schicht-Detail > Nachweis dieser Schicht > " + anker.slice(3),
+    oeffnen: async (p) => {
+      const s = await schichtDetail(p);
+      if (s !== true) return s;
+      await p.evaluate((a) => {
+        const d = document.querySelector('details[data-anker="' + a + '"]');
+        if (d) d.open = true;
+      }, anker);
+      await sleep(400);
+      return (await zeigen(p, { anker })) || ("section " + anker + " introuvable");
+    },
+    ziel: { anker },
+  })),
   { id: "wochenplan-zelle-zusatz", titel: "Wochenplan · la bande du Zusatz", porte: "PLANUNG › Wochenplan › une cellule",
     oeffnen: zelleOeffnen, ziel: { anker: "wochenplan.zelle.zusatz" } },
   { id: "wochenplan-material", titel: "Wochenplan · Material de la cellule", porte: "PLANUNG › Wochenplan › une cellule › Material",

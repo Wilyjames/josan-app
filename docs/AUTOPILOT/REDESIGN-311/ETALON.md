@@ -102,6 +102,24 @@ Sur le dernier, **deux** boutons pleine largeur coupaient en trois une rangée d
 
 **Et deux défauts se découvrent quand on rend sa largeur au bouton**, invisibles tant que `width:100%` les écrasait : il se retrouve **centré** et **sans rembourrage horizontal**. Les reprendre dans le même geste. L'idiome de la maison existe déjà : `kfs-weiter`, `kf-beleg-send`.
 
+### La quinzième : un cliché vert qui ne montre rien
+
+La douzième faute dit qu'un `<details>` replié **se mesure** faux. Celle-ci est son jumeau du côté de l'**image** : viser l'ancre d'une section repliée **photographie son titre**, et le registre inscrit un ✓. La fenêtre 6 l'a fait à sa première passe sur les sections du Nachweis.
+
+C'est un faux vert d'un genre particulier : il ne ment pas sur un nombre, il ment sur ce qu'on **croit avoir regardé**. Et comme la preuve d'un redessin est une image, il vide la preuve elle-même.
+
+**Le geste**, avant tout cliché qui vise une section :
+
+```js
+await p.evaluate((a) => {
+  const d = document.querySelector('details[data-anker="' + a + '"]');
+  if (d) d.open = true;
+}, anker);
+await sleep(400);
+```
+
+Les trois vues du Nachweis du script le font désormais. **Et la règle vaut pour les deux faces** : on ouvre ce qui se replie avant de MESURER (faute 12) **et** avant de PHOTOGRAPHIER (celle-ci).
+
 ## 5. Les interdits, rappelés parce qu'ils sont enfreints
 
 1. Aucune couleur en dur hors d'un jeton. Le plafond est à **1 765** et il est déjà dépassé d'un : rien de neuf n'entre.
