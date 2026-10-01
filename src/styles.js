@@ -14356,6 +14356,36 @@ input[type=month].inp{width:calc(15ch + 44px)}
 }
 /* ---- fin LA DATE DU MATERIAL ---- */
 
+/* 18 · LE NOM DE FICHIER QUI SORTAIT DE SA FICHE, AU DATENCENTER. La cellule
+   fait 301 px et « LN_kaiserslautern_hbf.jpg » en demande 322 : vingt et un
+   pixels dehors. La cellule est une boite flexible, et un element flexible
+   ne descend pas sous sa largeur minimale ; avec overflow-wrap:break-word,
+   cette largeur minimale est le plus long MOT, et un nom de fichier n a pas
+   d espace : il est un seul mot de 322 px.
+   anywhere change cela, et seulement cela : la largeur minimale devient
+   celle d un caractere, donc la cellule peut se resserrer et le nom se
+   couper. Ce n est pas un meilleur remede en general, c est le remede de ce
+   cas precis.
+   POURQUOI CE N EST PAS LE DEFAUT n303. Ce defaut-la, « GESPERR / T FUER »,
+   venait d anywhere pose sur un MOT, coupe au milieu sans raison. Ici
+   l objet n est pas un mot mais un nom de fichier, et couper un long jeton
+   sans espace est ce que fait tout navigateur pour une adresse. La maison
+   coupe donc un identifiant, jamais un mot de la langue.
+   MESURE a 375 px : Datencenter, un debordement puis ZERO ; les noms coupes
+   passent de 18 a 19, et ce dix-neuvieme est precisement celui qui
+   debordait, maintenant replie dans sa fiche.
+   VERIFIE LA OU LA REGLE PASSE AUSSI : le Material, dont la premiere colonne
+   porte la meme classe, ne bouge pas. Zero debordement et zero coupure avant
+   comme apres, le plus long nom restant « ATWS-Anlage (automatisches
+   Warnsystem) ». La borne de la colonne collee, posee plus haut, lui donne
+   une largeur qui ne vient pas de son contenu : anywhere n a donc rien a y
+   changer. */
+@media screen and (max-width:620px){
+ .tbl td.b{overflow-wrap:anywhere}
+}
+/* ---- fin LE NOM DE FICHIER DU DATENCENTER ---- */
+
+
 
 
 
