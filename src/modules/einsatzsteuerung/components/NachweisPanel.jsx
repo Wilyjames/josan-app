@@ -91,6 +91,15 @@ function Erklaerung({ feld }) {
   );
 }
 
+/** 01.10.2026 · Wortlaut 311 — une date du plan, telle que la maison
+ *  l'écrit (28.09.26), jamais l'ISO de stockage : la forme ISO se coupait
+ *  après son trait d'union au téléphone (mesure de la fenêtre 2). La valeur
+ *  stockée ne change pas ; seul l'affichage la traduit. */
+function kurzDatum(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
+  return m ? m[3] + "." + m[2] + "." + m[1].slice(2) : String(iso || "");
+}
+
 /** Une section repliable. `<details>` est natif : il se replie sans un octet
  *  de JavaScript, il s'ouvre au clavier, et le lecteur d'ecran l'annonce.
  *  `offen` dit seulement l'etat de DEPART — ensuite c'est le navigateur qui
@@ -314,7 +323,7 @@ export default function NachweisPanel({
                       <td className="num">
                         {m.menge == null ? tt(ZU_ERGAENZEN) : zahlSchreiben(m.menge) + (m.einheit === "m" ? " m" : m.einheit === "h" ? " h" : "")}
                       </td>
-                      <td>{m.von && m.bis ? (m.von === m.bis ? m.von : m.von + " → " + m.bis) : <span className="nw-offen">{tt(ZU_ERGAENZEN)}</span>}
+                      <td>{m.von && m.bis ? (m.von === m.bis ? kurzDatum(m.von) : kurzDatum(m.von) + " → " + kurzDatum(m.bis)) : <span className="nw-offen">{tt(ZU_ERGAENZEN)}</span>}
                         {m.modus && !ausPlan ? <span className="nw-mini">{tt(MODUS_LABEL[m.modus])}</span> : null}</td>
                       <td>
                         {st
@@ -386,7 +395,7 @@ export default function NachweisPanel({
                   <th>{tt("Mitarbeiter")}</th>
                   <th>{tt("Sakra")}</th>
                   <th>{tt("Buchstabe")}</th>
-                  <th>{tt("Personalnummer")}</th>
+                  <th>{tt("Personalnummer")} <Erklaerung feld="personalnummer" /></th>
                 </tr>
               </thead>
               <tbody>
@@ -470,7 +479,6 @@ export default function NachweisPanel({
                             dans le profil. L'ecrire ici en ferait une deuxieme
                             verite, qui divergerait au premier profil corrige. */}
                         <span className="nw-wert">{p.personalnummer || tt(ZU_ERGAENZEN)}</span>
-                        <Erklaerung feld="personalnummer" />
                       </td>
                     </tr>
                   );
@@ -497,7 +505,7 @@ export default function NachweisPanel({
             const g = (l.gemeldet || []).find((x) => x.artikel === m.artikel);
             return (
               <label key={i} className="field nw-meld-z" data-anker={"nw-meldung-" + i}>
-                <span className="lbl">{kuerzel} · {tt("geplant")} {m.menge == null ? tt(ZU_ERGAENZEN) : zahlSchreiben(m.menge)}</span>
+                <span className="lbl">{kuerzel} · {tt("geplant")} {m.menge == null ? tt(ZU_ERGAENZEN) : zahlSchreiben(m.menge)} <Erklaerung feld="gemeldet" /></span>
                 {lesen
                   ? <span className="nw-wert">{g ? zahlSchreiben(g.menge) : tt("nicht gemeldet")}</span>
                   : <GeduldigesFeld className="inp num" inputMode="decimal"
@@ -505,19 +513,17 @@ export default function NachweisPanel({
                     value={g && g.menge != null ? zahlSchreiben(g.menge) : ""}
                     aria-label={tt("Gemeldete Menge")} placeholder={tt("nicht gemeldet")}
                     onCommit={(v) => lnwAendern(() => gemeldetSetzen(lnw, m.artikel, v))} />}
-                <Erklaerung feld="gemeldet" />
               </label>
             );
           })}
         <label className="field" data-anker="nw-meldung-bem">
-          <span className="lbl">{tt("Bemerkung für den Nachweis")}</span>
+          <span className="lbl">{tt("Bemerkung für den Nachweis")} <Erklaerung feld="bemerkung" /></span>
           {lesen
             ? <span className="nw-wert">{l.bemerkung || tt(ZU_ERGAENZEN)}</span>
             : <GeduldigesFeld className="inp" mehrzeilig rows={2} value={l.bemerkung || ""}
               aria-label={tt("Bemerkung für den Nachweis")} placeholder={tt(ZU_ERGAENZEN)}
               data-anker="nw-meldung-bem-f" ankerName="nw-meldung-bem-f"
               onCommit={(v) => lnwAendern(() => bemerkungLnwSetzen(lnw, v))} />}
-          <Erklaerung feld="bemerkung" />
         </label>
       </Sektion>
 
