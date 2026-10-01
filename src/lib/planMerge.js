@@ -394,6 +394,17 @@ function blockFusion(lauf, pfad, b, m, s) {
     zelleFusion(lauf, `${pfad}.days.${i}`, (b.days || [])[i], (m.days || [])[i], (s.days || [])[i]));
   raus.pers = personenFusion(lauf, `${pfad}.pers`, b.pers, m.pers, s.pers);
   raus.mat = listeFusion(lauf, `${pfad}.mat`, b.mat, m.mat, s.mat, objektFusion, materialAnker);
+  // 01.10.2026 · Wortlaut 293 — Wilfrid : « quand on choisi josan ca ne se
+  // choisi tjrs po ». LES DEUX CHAMPS DU KASTEN QUE CETTE FUSION OUBLIAIT. Elle
+  // reconstruit le Kasten champ par champ, et `eigentum` (la marque Josan ou
+  // Fremdfirma) comme `nachweis` (Kunde, Vorlage, numéros du donneur d'ordre)
+  // n'y figuraient pas : au premier enregistrement croisé, les deux tombaient
+  // sans un conflit. Ils se fusionnent comme tout objet, champ par champ ; un
+  // objet vide ne s'écrit pas, comme l'absence qu'il est.
+  for (const feld of ["eigentum", "nachweis"]) {
+    const wert = objektFusion(lauf, `${pfad}.${feld}`, b[feld], m[feld], s[feld]);
+    if (wert && typeof wert === "object" && Object.keys(wert).length) raus[feld] = wert;
+  }
   return raus;
 }
 
