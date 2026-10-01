@@ -4,6 +4,14 @@ export default {
     // 01.10.2026 · L3b (Wortlaut 266, concept Postfach v1, §7 à §12, décision 30) —
     // le radar, la file commune, les propositions motivées, les droits, la
     // passerelle et la référence d'une pièce à cheval, dans les six langues.
+    "Erwartung eines Leistungsnachweises bestätigt": "Attente d'un justificatif de prestation confirmée",
+    "Bestätigung einer Erwartung zurückgenommen": "Confirmation d'une attente retirée",
+    "Ausnahme für eine Leistung genannt": "Exception nommée pour une prestation",
+    "Ausnahme für eine Leistung zurückgenommen": "Exception retirée pour une prestation",
+    "Priorität einer Aufgabe geändert": "Priorité d'une tâche modifiée",
+    // 01.10.2026 · L3b (Wortlaut 266, concept Postfach v1, §7 à §12, décision 30) —
+    // le radar, la file commune, les propositions motivées, les droits, la
+    // passerelle et la référence d'une pièce à cheval, dans les six langues.
     "Nach Abschluss und Bearbeitung archiviert": "Archivé après clôture et traitement",
     "Bitte genau diesen Punkt ergänzen.": "Merci de compléter précisément ce point.",
     "In die Zwischenablage kopiert": "Copié dans le presse-papiers",
@@ -10238,6 +10246,14 @@ export default {
     // 01.10.2026 · L3b (Wortlaut 266, concept Postfach v1, §7 à §12, décision 30) —
     // le radar, la file commune, les propositions motivées, les droits, la
     // passerelle et la référence d'une pièce à cheval, dans les six langues.
+    "Erwartung eines Leistungsnachweises bestätigt": "Expectation of a proof of service confirmed",
+    "Bestätigung einer Erwartung zurückgenommen": "Confirmation of an expectation withdrawn",
+    "Ausnahme für eine Leistung genannt": "Exception stated for a service",
+    "Ausnahme für eine Leistung zurückgenommen": "Exception withdrawn for a service",
+    "Priorität einer Aufgabe geändert": "Priority of a task changed",
+    // 01.10.2026 · L3b (Wortlaut 266, concept Postfach v1, §7 à §12, décision 30) —
+    // le radar, la file commune, les propositions motivées, les droits, la
+    // passerelle et la référence d'une pièce à cheval, dans les six langues.
     "Nach Abschluss und Bearbeitung archiviert": "Archived after closure and processing",
     "Bitte genau diesen Punkt ergänzen.": "Please complete exactly this point.",
     "In die Zwischenablage kopiert": "Copied to the clipboard",
@@ -20451,6 +20467,14 @@ export default {
     // 01.10.2026 · L3b (Wortlaut 266, concept Postfach v1, §7 à §12, décision 30) —
     // le radar, la file commune, les propositions motivées, les droits, la
     // passerelle et la référence d'une pièce à cheval, dans les six langues.
+    "Erwartung eines Leistungsnachweises bestätigt": "Hizmet belgesi beklentisi onaylandı",
+    "Bestätigung einer Erwartung zurückgenommen": "Bir beklentinin onayı geri alındı",
+    "Ausnahme für eine Leistung genannt": "Bir hizmet için istisna belirtildi",
+    "Ausnahme für eine Leistung zurückgenommen": "Bir hizmet için istisna geri alındı",
+    "Priorität einer Aufgabe geändert": "Bir görevin önceliği değiştirildi",
+    // 01.10.2026 · L3b (Wortlaut 266, concept Postfach v1, §7 à §12, décision 30) —
+    // le radar, la file commune, les propositions motivées, les droits, la
+    // passerelle et la référence d'une pièce à cheval, dans les six langues.
     "Nach Abschluss und Bearbeitung archiviert": "Kapanış ve işlemden sonra arşivlendi",
     "Bitte genau diesen Punkt ergänzen.": "Lütfen tam olarak bu noktayı tamamlayın.",
     "In die Zwischenablage kopiert": "Panoya kopyalandı",
@@ -30661,6 +30685,14 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 01.10.2026 · L3b (Wortlaut 266, concept Postfach v1, §7 à §12, décision 30) —
+    // le radar, la file commune, les propositions motivées, les droits, la
+    // passerelle et la référence d'une pièce à cheval, dans les six langues.
+    "Erwartung eines Leistungsnachweises bestätigt": "Potwierdzono oczekiwanie potwierdzenia wykonania usługi",
+    "Bestätigung einer Erwartung zurückgenommen": "Wycofano potwierdzenie oczekiwania",
+    "Ausnahme für eine Leistung genannt": "Wskazano wyjątek dla usługi",
+    "Ausnahme für eine Leistung zurückgenommen": "Wycofano wyjątek dla usługi",
+    "Priorität einer Aufgabe geändert": "Zmieniono priorytet zadania",
     // 01.10.2026 · L3b (Wortlaut 266, concept Postfach v1, §7 à §12, décision 30) —
     // le radar, la file commune, les propositions motivées, les droits, la
     // passerelle et la référence d'une pièce à cheval, dans les six langues.
@@ -40881,6 +40913,14 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 01.10.2026 · L3b (Wortlaut 266, concept Postfach v1, §7 à §12, décision 30) —
+    // le radar, la file commune, les propositions motivées, les droits, la
+    // passerelle et la référence d'une pièce à cheval, dans les six langues.
+    "Erwartung eines Leistungsnachweises bestätigt": "Așteptarea unei dovezi a prestației confirmată",
+    "Bestätigung einer Erwartung zurückgenommen": "Confirmarea unei așteptări retrasă",
+    "Ausnahme für eine Leistung genannt": "Excepție indicată pentru o prestație",
+    "Ausnahme für eine Leistung zurückgenommen": "Excepție retrasă pentru o prestație",
+    "Priorität einer Aufgabe geändert": "Prioritatea unei sarcini schimbată",
     // 01.10.2026 · L3b (Wortlaut 266, concept Postfach v1, §7 à §12, décision 30) —
     // le radar, la file commune, les propositions motivées, les droits, la
     // passerelle et la référence d'une pièce à cheval, dans les six langues.
