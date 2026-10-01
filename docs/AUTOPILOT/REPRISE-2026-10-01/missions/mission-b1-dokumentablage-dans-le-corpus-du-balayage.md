@@ -31,3 +31,9 @@ Arbre séparé, jamais `git push`, jamais `git add -A` (`git add` explicite), co
 ## Rapport (structuré, en français)
 
 branche, sha, fichiers, bancs, api, offen, resume. Plus, nommément : le compte des portes balayées avant et après (549 avant), la liste des rouges apparus avec, pour chacun, « dit vrai » ou « dit faux » et ce qui a été corrigé, et la preuve que la garde refuse exactement les mêmes appels qu'avant le déplacement.
+
+## Un précédent mesuré, livré le 01.10 par la fenêtre 3 (K1)
+
+Ses douze portes n'étaient pas balayées non plus, et pour une autre raison de forme : elle avait bâti une façade, deux magasins construits dans des constantes privées et un seul export qui les étale, et `repositoriesVon` ne reconnaît que trois formes dont aucune n'était celle-là. Ce qui l'a corrigé sans rien renommer ni affaiblir : **exporter CHAQUE magasin dans la forme canonique**, `seriellesRepository(CLÉ, _objetNu, { nurLesen, wache: torWache("dateien", { ohneWache: [] }) })`, avec le domaine en LITTÉRAL dans l'appel, **et garder la façade par dessus pour les appelants**. Aucun appelant n'a changé.
+
+La façade peut donc rester : c'est l'export qui doit être canonique. Appliqué à `dokumentAblage`, cela veut dire que le pas 1 de cette mission n'oblige à toucher aucun des dix-huit appels existants, et que le nom reste celui que la maison connaît. La fenêtre 3 a ensuite corrigé onze rouges du balayage par du code, aucun par une tournure, et son compte est passé de 549 à 561 portes, toujours zéro rouge : c'est la mesure que cette mission doit reproduire sur les quarante-neuf autres.
