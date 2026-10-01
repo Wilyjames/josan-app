@@ -7337,3 +7337,22 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    maintenant, sans attendre la fin de la chaîne ni la bascule. Les lots
    restants du Planungsassistent et du Josan-Assistent s'écrivent tout de
    suite, répartis entre la fenêtre 1 et les fenêtres voisines.]
+
+« Noublie pas ensuite de toucher I téléphone (tiroir, cartes, pouce) qui n es Pas commencé. Il doit aussi etre fait »
+
+[→ (343) LE LOT I DU PLANUNGSASSISTENT SE FAIT : LE TÉLÉPHONE, AVEC SON TIROIR,
+   SES CARTES ET SES GESTES AU POUCE. Reçu le 02.10.2026 vers 01h55. Cette
+   clause reprend le point ① de la clause 342, où la fenêtre 1 avait proposé
+   de ne pas faire le tiroir : Wilfrid le veut. Les deux clauses tiennent
+   ensemble ainsi : au téléphone, l'ENTRÉE de l'assistant reste en haut, avant
+   le plan (clause 338), et son contenu s'ouvre dans un tiroir depuis le bas,
+   une proposition par carte, accepter d'un pouce.]
+
+« Tout ca est encore en bas du planning sur le tel..corrige cela immediatement ..tout l ensemble doit etre en haut du planning sur le tel » (avec une capture du téléphone, production, 01h46 : sous la barre de la semaine, « Frage an Josan », « Planungsqualität », « Entfernungs-Matrix », « Entfernung korrigieren », « Reihenfolge der Vorschläge »)
+
+[→ (344) AU TÉLÉPHONE, TOUT L'ENSEMBLE EST AU-DESSUS DU PLAN. Reçu le
+   02.10.2026 à 01h58. La clause 338 ne visait pas le seul panneau du
+   Planungsassistent : la carte « Frage an Josan », la Planungsqualität, la
+   Entfernungs-Matrix, « Entfernung korrigieren » et « Reihenfolge der
+   Vorschläge » se montrent AVANT le plan, comme avant. La règle de la
+   feuille qui les renvoyait derrière le plan au téléphone est retirée.]

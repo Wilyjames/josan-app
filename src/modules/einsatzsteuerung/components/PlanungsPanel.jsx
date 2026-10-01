@@ -61,6 +61,11 @@ export default function PlanungsPanel({
   const [ersatz, setErsatz] = useState({ tag: null, zeilen: {} });
   // Lot H : la phrase tapée, et ce que la maison en a lu.
   const [satz, setSatz] = useState("");
+  // Lot I (Wortlaut 343) : au téléphone, le contenu du panneau vit dans un
+  // TIROIR qui monte du bas. L'entrée (le titre, les comptes, « Woche
+  // vorschlagen ») reste en haut, avant le plan (Wortlaut 338). Au bureau, cet
+  // état ne joue pas : la feuille montre toujours le contenu.
+  const [tiroir, setTiroir] = useState(false);
   const [gelesen, setGelesen] = useState(null);
   const wochenTag = week ? week.tag : null;
 
@@ -77,6 +82,7 @@ export default function PlanungsPanel({
     setStand({});
     setEntwurf({ tag: wochenTag, r: wochenVorschlag({ week, ctxFuer, gewichte }) });
     setReiter("vorschlag");
+    setTiroir(true);
   };
   const uebernehmen = (z, name) => {
     if (nurLesen || !onUebernehmen || !name) return;
@@ -132,7 +138,21 @@ export default function PlanungsPanel({
             title={!week || typeof ctxFuer !== "function" ? tt("Der Plan ist noch nicht gelesen.") : tt("Für jeden offenen Posten eine Person vorschlagen — nichts wird ohne dein Ja eingetragen.")}
             onClick={vorschlagen}>{tt("Woche vorschlagen")}</button>
         ) : null}
+        {/* La poignée du tiroir : visible au téléphone seulement (la feuille). */}
+        <button type="button" className="pa2-btn pa2-griff" data-anker="planung.tiroir-oeffnen"
+          aria-expanded={tiroir} onClick={() => setTiroir(true)}>
+          {tt("Öffnen")}{zahlZuTun ? <span className="pa2-zahl">{zahlZuTun}</span> : null}
+        </button>
       </header>
+
+      {tiroir ? <div className="pa2-schleier" data-anker="planung.tiroir-schleier" onClick={() => setTiroir(false)} /> : null}
+      <div className={"pa2-koerper" + (tiroir ? " pa2-auf" : "")} data-anker="planung.tiroir"
+        role={tiroir ? "dialog" : undefined} aria-label={tiroir ? tt("Planungsassistent") : undefined}>
+        <div className="pa2-tiroir-kopf">
+          <b>{tt("Planungsassistent")}</b>
+          <button type="button" className="pa2-btn" data-anker="planung.tiroir-schliessen"
+            onClick={() => setTiroir(false)}>{tt("Schließen")}</button>
+        </div>
 
       {/* Lot H — la phrase. Elle ne pose rien : elle se LIT, le brouillon se
           montre, et « Kasten anlegen » passe par la porte de l'hôte. */}
@@ -346,6 +366,7 @@ export default function PlanungsPanel({
           <p className="pa2-stumm">{tt("Die Reihenfolge der Vorschläge, die Entfernungs-Matrix und die Simulation stehen unter dem Plan.")}</p>
         </div>
       ) : null}
+      </div>
     </section>
   );
 }

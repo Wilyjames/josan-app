@@ -14076,20 +14076,14 @@ input[type=month].inp{width:calc(15ch + 44px)}
    haut dans ce fichier).
    La regle est bornee a screen : le plan imprime garde son ordre.
    MESURE : 1775 px avant le plan, puis 539 px, soit 66 pour cent. */
-@media screen and (max-width:620px){
- .content>div:has(>.wm){display:flex;flex-direction:column}
- .content>div:has(>.wm)>.plan-toolbar{order:1}
- .content>div:has(>.wm)>.fsearch{order:2}
- .content>div:has(>.wm)>.wm{order:3}
- .content>div:has(>.wm)>*{order:4}
- /* 02.10.2026 · Wortlaut 338 : « sur le tel le plannungsassistant vient apres
-    le planning ca doit rester en haut comme avant ». La regle ci-dessus
-    renvoie derriere le plan tout ce qu elle ne nomme pas ; le panneau du
-    Planungsassistent (clauses 332 et 333) est ne apres elle et tombait donc
-    en bas. Il n est pas un bandeau d analyse : c est l outil qui remplit le
-    plan. Il passe devant le plan, juste apres la barre. */
- .content>div:has(>.wm)>.pa2{order:2}
-}
+/* 02.10.2026 · Wortlaut 344 : « tout l ensemble doit etre en haut du planning
+   sur le tel ». La regle qui se tenait ici rangeait, au telephone, le plan
+   devant et l analyse derriere (order 1 a 4 sur les enfants du conteneur).
+   Wilfrid l a vue sur son telephone et la refuse : la carte Frage an Josan,
+   la Planungsqualitaet, la Entfernungs-Matrix, la correction de distance, la
+   Reihenfolge der Vorschlaege et le Planungsassistent se montrent AVANT le
+   plan, dans l ordre du document, comme avant. La regle est RETIREE, pas
+   inversee : aucun ordre n est force, le telephone suit le bureau. */
 /* ---- fin WOCHENPLAN AU TELEPHONE ---- */
 
 /* ============================================================
@@ -15689,7 +15683,11 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
 .pa2-block{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
 .pa2-block+.pa2-block{padding-top:var(--sp-3);border-top:var(--bd-soft)}
 .pa2-block-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
-.pa2-block-t{flex:1 1 200px;margin:0;font-size:var(--fs-lg);font-weight:800;color:var(--tinte)}
+/* la base de 200 px ne vaut que dans la rangee du bandeau : posee sur le
+   titre seul, enfant d un bloc en colonne, elle devenait une HAUTEUR de
+   200 px (mesure a l ecran le 02.10 : titre de 200 px sur la barre d equite). */
+.pa2-block-t{margin:0;font-size:var(--fs-lg);font-weight:800;color:var(--tinte)}
+.pa2-block-kopf>.pa2-block-t{flex:1 1 200px}
 .pa2-var{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3)}
 .pa2-zahlen{margin:0;display:flex;flex-direction:column;gap:2px}
 .pa2-zahlen>div{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-3);min-width:0}
@@ -15709,9 +15707,33 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
  .pa2-var{grid-template-columns:minmax(0,1fr)}
  .pa2-ersatz-btn{margin-left:0;width:100%}
  .pa2-satz>.pa2-btn{width:100%}
+ /* quatre onglets ne tiennent pas sur 355 px : le dernier sortait de
+    l ecran, a atteindre en faisant defiler la bande (mesure le 02.10 :
+    « Einstellungen » de 346 a 472 px). Deux rangees de deux, toutes visibles. */
+ .pa2-reiter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow-x:visible}
+ .pa2-reit{justify-content:center;min-width:0}
  .pa2-block-kopf>.pa2-btn{width:100%}
  .pa2-balken>li{grid-template-columns:minmax(0,1fr) auto}
  .pa2-balken-b{grid-column:1 / -1;grid-row:2}
+}
+/* 02.10.2026 · Wortlaut 343 : LE TIROIR DU TELEPHONE (lot I du concept).
+   Au bureau le corps du panneau est toujours la, et ni la poignee ni la
+   tete du tiroir n existent. Au telephone l entree reste en haut, avant le
+   plan (Wortlaut 338), et le corps monte du bas au toucher : le plan n est
+   plus repousse d un ecran entier par la liste (mesure le 02.10 : panneau
+   de 878 px, plan a 1514 px). Ouvert, le tiroir passe DEVANT la barre du
+   bas de l app, comme une boite : il se ferme par son bouton ou son voile. */
+.pa2-koerper{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.pa2-griff,.pa2-tiroir-kopf,.pa2-schleier{display:none}
+@media screen and (max-width:620px){
+ .pa2-griff{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);flex:1 1 100%}
+ .pa2-koerper{display:none}
+ .pa2-koerper.pa2-auf{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;max-height:86vh;overflow-y:auto;
+  padding:var(--sp-3) var(--sp-3) calc(var(--sp-4) + env(safe-area-inset-bottom,0px));background:var(--flaeche);
+  border-top:var(--bd);border-radius:var(--r-l) var(--r-l) 0 0;overscroll-behavior:contain}
+ .pa2-schleier{display:block;position:fixed;left:0;right:0;top:0;bottom:0;z-index:59;background:rgba(16,19,25,.55)}
+ .pa2-tiroir-kopf{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);position:sticky;top:0;z-index:1;
+  padding-bottom:var(--sp-2);background:var(--flaeche);border-bottom:var(--bd-soft);font-size:var(--fs-lg);color:var(--tinte)}
 }
 @media print{.pa2{display:none}}
 /* ---- fin P2 PLANUNGSASSISTENT ---- */
