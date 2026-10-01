@@ -346,7 +346,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
   const gezeigt = fokusTreffer.length ? fokusTreffer : unterkuenfte;
 
   return (
-    <section className="sec">
+    <section className="sec" data-anker="unterkunft.haeuser">
       <div className="sec-h"><span className="sec-n">🏠</span>
         <span className="sec-t">{tt("UNTERKÜNFTE")} ({unterkuenfte.length})</span></div>
       <div className="sec-b">
@@ -356,7 +356,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
             on laisse la porte de sortie ouverte. Une maison entre-temps
             supprimée ne vide pas l'écran : la liste entière revient. */}
         {!!fokusTreffer.length &&
-          <div className="drow no-print" data-testid="uk-fokus">
+          <div className="drow no-print" data-testid="uk-fokus" data-anker="unterkunft.haeuser.fokus">
             <span className="wchip blue">{tt("Aus der Übersicht geöffnet")}</span>
             <span className="grow">🏠 {fokusTreffer[0].name}</span>
             {fokusLoeschen && <button className="linkbtn" onClick={fokusLoeschen}>{tt("alle Unterkünfte zeigen")}</button>}
@@ -378,7 +378,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
           // engagement et la période d'un autre ne se lit pas : elle trompe.
           const zeitraum = vertragsZeitraum(u, vertraege, heute());
           return (
-            <div key={u.id} className="uk-karte">
+            <div key={u.id} className="uk-karte" data-anker="unterkunft.haeuser.karte">
               <div className="uk-kopf">
                 <b className="uk-name">🏠 {u.name}{u.typ ? <span className="dim"> · {tt(u.typ)}</span> : null}</b>
                 {/* Konzept §5A : le statut — dérivé, ou DÉCIDÉ via le select. */}
@@ -577,10 +577,12 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
               {/* ---- Actions ---- (A1, 03.09.2026 : seulement pour qui a le droit) ---- */}
               {darfIchSchreiben && <div className="uk-akt no-print">
                 {/* n°176 : ce qu'on peut saisir, on doit pouvoir le corriger. */}
-                <button className="btn-ghost sm" title={tt("Adresse, Baustelle, Plätze, Miete … korrigieren")}
+                <button className="btn-ghost sm" data-anker="unterkunft.haeuser.karte.aendern"
+                  title={tt("Adresse, Baustelle, Plätze, Miete … korrigieren")}
                   onClick={() => setAendern(aendern && aendern.id === u.id ? null : { id: u.id, ...felderVon(u) })}>
                   ✏️ {tt("Ändern")}</button>
-                <button className="btn-ghost sm" onClick={() => setBeleg({ unterkunftId: u.id, wer: "", von: heute(), bis: "", bett: "" })}>
+                <button className="btn-ghost sm" data-anker="unterkunft.haeuser.karte.einquartieren"
+                  onClick={() => setBeleg({ unterkunftId: u.id, wer: "", von: heute(), bis: "", bett: "" })}>
                   + {tt("einquartieren")}</button>
                 {/* 05.09.2026 · S54 — LA BOÎTE PROPOSE LE RESTE, PLUS JAMAIS
                     LE LOYER ENTIER. Elle offrait `u.kostenMonat` : un mois
@@ -589,7 +591,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                     que la boîte des Verträge a perdu le 02.09. Le reste vient
                     de `restMieteFuerMonat`, la seule autorité (celle de
                     `zahlungsStand`), et le champ suit le MOIS qu'on choisit. */}
-                <button className="btn-ghost sm"
+                <button className="btn-ghost sm" data-anker="unterkunft.haeuser.karte.zahlung"
                   title={tt("Vorgeschlagen wird der Rest des Monats — nie die ganze Miete")}
                   onClick={() => { const m = monthKey(new Date());
                     // Pas de `||` ici : R13 (02.09) a montré qu'il confond
@@ -598,7 +600,8 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                     setZahlung({ unterkunftId: u.id, monat: m,
                       betrag: String(restMieteFuerMonat(u, m, zahlungen, vertraege)) }); }}>
                   💶 {tt("Zahlung erfassen")}</button>
-                <button className="btn-ghost sm" title={tt("Entfernung zur Baustelle automatisch berechnen")}
+                <button className="btn-ghost sm" data-anker="unterkunft.haeuser.karte.km"
+                  title={tt("Entfernung zur Baustelle automatisch berechnen")}
                   onClick={async () => {
                     try { const km = await kmBerechnen(u.adresse, u.baustelle);
                       await unterkunftRepository.aendern(u.id, { entfernungKm: km }, akteur);
@@ -612,7 +615,8 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                     DIT ce qu'il regle : le seul champ de cette rangee
                     n'avait qu'un `title`, invisible au doigt (loi 5). */}
                 <label className="lbl">{tt("Status")}
-                <select className="inp sm" value={u.status || "Aktiv"}
+                <select className="inp sm" data-anker="unterkunft.haeuser.karte.status"
+                  value={u.status || "Aktiv"}
                   title={tt("Status setzen — Voll wird auch automatisch erkannt")}
                   onChange={async (e) => {
                     try { await unterkunftRepository.aendern(u.id, { status: e.target.value }, akteur);
@@ -621,7 +625,8 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                   }}>
                   {UNTERKUNFT_STATUS.map((s) => <option key={s} value={s}>{tt(s)}</option>)}
                 </select></label>
-                <button className="btn-ghost sm" onClick={async () => {
+                <button className="btn-ghost sm" data-anker="unterkunft.haeuser.karte.loeschen"
+                  onClick={async () => {
                   // n°124 : on NOMME la maison, on dit ce qu'elle emporte, et
                   // on exige le mot — comme pour une Baustelle. Un logement
                   // supprimé emmène ses contrats et ses affectations.
@@ -665,7 +670,8 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                         maison remplace `style={{width:"auto"}}` : `.btn-prim
                         .fp-einst-btn` porte width:auto ET le plancher de
                         44 px sous 640 px (loi du pouce, L2). */}
-                    <button className="btn-prim fp-einst-btn" onClick={aenderungSpeichern}>
+                    <button className="btn-prim fp-einst-btn" data-anker="unterkunft.haeuser.aendern.speichern"
+                      onClick={aenderungSpeichern}>
                       {tt("Speichern")}</button>
                     <button className="btn-ghost sm" onClick={() => setAendern(null)}>{tt("Abbrechen")}</button>
                   </div>
@@ -693,7 +699,8 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                     </select></label>
                   <div className="fakt">
                     <button className="btn-ghost sm" onClick={() => setBeleg(null)}>{tt("Abbrechen")}</button>
-                    <button className="btn-prim fp-einst-btn" onClick={belegen}>{tt("Einquartieren")}</button>
+                    <button className="btn-prim fp-einst-btn" data-anker="unterkunft.haeuser.belegen.speichern"
+                      onClick={belegen}>{tt("Einquartieren")}</button>
                   </div>
                 </div>}
               {zahlung && zahlung.unterkunftId === u.id &&
@@ -709,7 +716,8 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                       onChange={(e) => setZahlung({ ...zahlung, betrag: e.target.value })} /></label>
                   <div className="fakt">
                     <button className="btn-ghost sm" onClick={() => setZahlung(null)}>{tt("Abbrechen")}</button>
-                    <button className="btn-prim fp-einst-btn" onClick={zahlungSpeichern}>{tt("Erfassen")}</button>
+                    <button className="btn-prim fp-einst-btn" data-anker="unterkunft.haeuser.zahlung.speichern"
+                      onClick={zahlungSpeichern}>{tt("Erfassen")}</button>
                   </div>
                 </div>}
             </div>);
@@ -718,19 +726,19 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
             FORME. Une phrase grise perdue au milieu du blanc ne dit pas « il
             n'y a rien ici » : `.empty` (bord tirete, icone, texte centre) le
             dit. Les mots ne changent pas. */}
-        {!unterkuenfte.length && <div className="empty uk-empty">
+        {!unterkuenfte.length && <div className="empty uk-empty" data-anker="unterkunft.haeuser.leer">
           <span className="empty-ic" aria-hidden="true">🏠</span>
           {tt("Noch keine Unterkunft angelegt.")}</div>}
 
         {/* ---------- Neue Unterkunft : la grille étiquetée ----------
              A1 (03.09.2026) : creer une maison est une ECRITURE. */}
-        {darfIchSchreiben && <div className="uk-karte no-print" style={{ marginTop: 14 }}>
+        {darfIchSchreiben && <div className="uk-karte no-print" data-anker="unterkunft.haeuser.neu" style={{ marginTop: 14 }}>
           <div className="uk-kopf"><b className="uk-name">+ {tt("Neue Unterkunft")}</b></div>
           <div className="fgrid" style={{ marginTop: 8 }}>
             <UkFelder werte={form} setzen={setForm} baustellen={baustellen}
               kmBerechnen={kmBerechnen} toast={toast} id="neu" />
             <div className="fakt">
-              <button className="btn-prim fp-einst-btn" onClick={anlegen}>{tt("Anlegen")}</button>
+              <button className="btn-prim fp-einst-btn" data-anker="unterkunft.haeuser.neu.anlegen" onClick={anlegen}>{tt("Anlegen")}</button>
             </div>
           </div>
         </div>}

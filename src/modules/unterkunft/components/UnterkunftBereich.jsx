@@ -335,10 +335,10 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
             l'on atterrit, parce que déplacer un atterrissage sans le dire
             ferait passer un choix pour une conséquence. */}
         <button className={seg === "entscheidung" ? "on" : ""} data-anker="unterkunft.seg-entscheidung" onClick={() => setSeg("entscheidung")}>🧭 {tt("Entscheidung")}</button>
-        <button className={seg === "uebersicht" ? "on" : ""} onClick={() => setSeg("uebersicht")}>📊 {tt("Übersicht")}</button>
-        <button className={seg === "haeuser" ? "on" : ""} onClick={() => { setFokusHaus(null); setSeg("haeuser"); }}>🏠 {tt("Unterkünfte")}</button>
-        <button className={seg === "zuordnungen" ? "on" : ""} onClick={() => setSeg("zuordnungen")}>🏗 {tt("Baustellen")}</button>
-        <button className={seg === "vertraege" ? "on" : ""} onClick={() => setSeg("vertraege")}>📄 {tt("Verträge & Zahlungen")}</button>
+        <button className={seg === "uebersicht" ? "on" : ""} data-anker="unterkunft.seg-uebersicht" onClick={() => setSeg("uebersicht")}>📊 {tt("Übersicht")}</button>
+        <button className={seg === "haeuser" ? "on" : ""} data-anker="unterkunft.seg-haeuser" onClick={() => { setFokusHaus(null); setSeg("haeuser"); }}>🏠 {tt("Unterkünfte")}</button>
+        <button className={seg === "zuordnungen" ? "on" : ""} data-anker="unterkunft.seg-zuordnungen" onClick={() => setSeg("zuordnungen")}>🏗 {tt("Baustellen")}</button>
+        <button className={seg === "vertraege" ? "on" : ""} data-anker="unterkunft.seg-vertraege" onClick={() => setSeg("vertraege")}>📄 {tt("Verträge & Zahlungen")}</button>
       </div>
 
       {!alleGeladen &&

@@ -852,6 +852,29 @@ async function sicherungKarteLesen(page) {
   return letzte;
 }
 
+/** 01.10.2026 (clause 310, PLAN-42 fiches 27 et 28) : LA CARTE QUI DOIT
+ *  PORTER UN CHEMIN DE RETOUR, ATTENDUE COMME UN FAIT.
+ *
+ *  `sicherungKarteLesen` rend la carte des que deux lectures a 500 ms se
+ *  repetent, apres 1,5 s. Or la ligne ↩ (et la ↶ du mois) vient d un effet de
+ *  montage qui relit une photo ENTIERE (`vorWiederherstellungBackup`,
+ *  DiagnoseView.jsx l.257 a 261) : la carte peut etre « stable » sans elle
+ *  pendant plusieurs secondes. Quand le fichier d etat de la sequence dit que
+ *  ce chemin de retour DOIT exister (une restauration achevee, un mois rouvert
+ *  et relu), on attend donc la ligne elle-meme, bornee, et la carte rendue est
+ *  celle qui la porte, ou la derniere lue. Hors de ce cas, la lecture est
+ *  celle d avant. */
+async function sicherungKarteMitFakt(page, erwarte, { sekunden = 90 } = {}) {
+  const t0 = Date.now();
+  let karte = await sicherungKarteLesen(page);
+  if (!erwarte) return { karte, erwartung: null };
+  while (!(karte && erwarte(karte)) && Date.now() - t0 < sekunden * 1000) {
+    await warten(1000);
+    karte = await sicherungKarteLesen(page);
+  }
+  return { karte, erwartung: { erfuellt: !!(karte && erwarte(karte)), gewartet_s: Math.round((Date.now() - t0) / 1000) } };
+}
+
 /** LEQUEL DES « ↶ » EST CELUI DU MOIS ?
  *
  *  Les deux points de retour automatiques portent le MEME pictogramme. Les
@@ -1125,17 +1148,53 @@ async function sicherungsZaehler(page, o) {
  *  pas anterieur au clic, et differer de celle d avant quand il y en avait
  *  une. « Le bouton ↩ est apparu » ne prouve rien des qu une restauration a
  *  deja eu lieu dans la sequence : il etait deja la. */
-function rueckwegFrisch(zeileVorher, zeileNachher, klick) {
+/*  01.10.2026 (clause 310, PLAN-42 fiche 26) : UNE MINUTE AFFICHEE NE DIT PAS
+ *  QUAND, SOUS UNE HORLOGE QUI REDEMARRE.
+ *
+ *  MESURE (fenetre du 26.09) : la passe de reparation de
+ *  `master-backup-restaurer` a rendu FAIL « la ligne ↩ est identique a celle
+ *  d avant le geste », `zeile_vorher` et `zeile_nachher` valant toutes deux
+ *  « ↩ Stand vor letzter Wiederherstellung: 10:01 ». Chaque be-lauf remet
+ *  l horloge de la page a 10:00 (be-lauf.mjs, `--uhr`) : deux restaurations
+ *  jouees dans deux be-lauf differents ecrivent la meme minute, et l egalite
+ *  du texte ne prouvait donc pas que le point de retour etait ancien.
+ *
+ *  La regle devient :
+ *   · pas de ligne, instant illisible, ou instant AVANT le clic : pas frais
+ *     (inchange, c est une preuve) ;
+ *   · une ligne qui CHANGE et ne date pas d avant le clic : fraiche ;
+ *   · une ligne IDENTIQUE alors que le point d avant vient d un AUTRE be-lauf
+ *     (`vorige.lauf`, ecrit au fichier d etat par la restauration precedente,
+ *     differe de `LAUF`) ou d un lauf inconnu : l egalite ne prouve rien dans
+ *     un sens ni dans l autre. On rend `unentscheidbar: true`, et la recette
+ *     dit BLOCKED en nommant la limite de l instrument, jamais PASS ni FAIL.
+ *     Le conducteur fait avancer l horloge d une etape a l autre
+ *     (be-schluss.mjs, `uhrFuer`), si bien que ce cas ne devrait plus venir ;
+ *   · une ligne IDENTIQUE alors que le point d avant est de CE be-lauf : c est
+ *     l ancien point, pas frais (FAIL, comme avant).
+ *  `vorige` est l entree `letzte_wiederherstellung` du fichier d etat LUE
+ *  AVANT que ce geste n ecrive la sienne. */
+export const LAUF = `${process.pid}-${Date.now()}`;
+export function rueckwegFrisch(zeileVorher, zeileNachher, klick, { vorige = null, lauf = LAUF } = {}) {
   const minute = zeileMinute(zeileNachher, klick.tag);
-  const frisch = !!zeileNachher && minute != null && minute >= klick.schluessel
-    && (!zeileVorher || zeileVorher !== zeileNachher);
-  return { frisch, zeile_vorher: zeileVorher || null, zeile_nachher: zeileNachher || null, minute_zeile: minute, minute_klick: klick.schluessel,
+  const nichtVor = !!zeileNachher && minute != null && minute >= klick.schluessel;
+  const gleich = !!zeileVorher && zeileVorher === zeileNachher;
+  const voriger_lauf = (vorige && vorige.lauf) || null;
+  const unentscheidbar = nichtVor && gleich && voriger_lauf !== lauf;
+  const frisch = nichtVor && !gleich;
+  return { frisch, unentscheidbar, zeile_vorher: zeileVorher || null, zeile_nachher: zeileNachher || null, minute_zeile: minute, minute_klick: klick.schluessel,
+    voriger_lauf, dieser_lauf: lauf,
     grund: frisch ? null
       : !zeileNachher ? "la carte ne porte aucune ligne « ↩ Stand vor letzter Wiederherstellung » apres le geste"
       : minute == null ? `l instant de la ligne ↩ ne se lit pas (« ${zeileNachher} »)`
       : minute < klick.schluessel ? `la ligne ↩ date de ${minute}, AVANT le clic (${klick.schluessel}) : c est le point de retour d une restauration precedente, pas celui de ce geste`
-      : "la ligne ↩ est identique a celle d avant le geste" };
+      : unentscheidbar ? `la ligne ↩ affiche la meme minute qu avant le geste (« ${zeileNachher} ») et le point d avant vient ${voriger_lauf ? `d un autre be-lauf (${voriger_lauf})` : "d un lauf inconnu"}, dont l horloge de page a demarre a la meme heure : l egalite de la minute affichee ne dit ni « ancien » ni « neuf », et la carte ne porte pas d instant plus fin. Rejouer sous une horloge qui avance (be-schluss.mjs, uhrFuer)`
+      : "la ligne ↩ est identique a celle d avant le geste, et le point d avant a ete pose dans CE be-lauf : c est l ancien point de retour" };
 }
+
+/** Le verdict d un point de retour qui n est pas frais : BLOCKED quand
+ *  l instrument ne peut pas trancher, FAIL sinon. */
+export const rueckwegStatut = (frisch) => (frisch.unentscheidbar ? "BLOCKED" : "FAIL");
 
 export const GESTE = {
 
@@ -1946,10 +2005,14 @@ export const GESTE = {
       }
       const boite = frage.letzte;
       const klickUhr = await seitenMinute(page);
+      // 01.10.2026 : l entree de la restauration PRECEDENTE, lue avant d etre
+      // remplacee : `rueckwegFrisch` en tire le be-lauf qui a pose le ↩ d avant.
+      const vorige = (standLesen() || {}).letzte_wiederherstellung || null;
       // Ce que le retour « ↩ » rendra : la maison d AVANT ce clic. On l ecrit
       // AVANT de confirmer, parce que la porte photographie des qu elle part.
       standSchreiben({ letzte_wiederherstellung: { anker: "master-backup-restaurer", phase: "vor_klick",
-        wh_vor: vorZaehler.wh, rg_vor: vorZaehler.rg, exakt: vorZaehler.exakt, klick: klickUhr, datei: photo.datei } });
+        wh_vor: vorZaehler.wh, rg_vor: vorZaehler.rg, exakt: vorZaehler.exakt, klick: klickUhr, datei: photo.datei,
+        lauf: LAUF, wirklich_am: new Date().toISOString() } });
       await sicherungsMarkeSetzen(page);
       const ok = await frageBestaetigen(page, { grund: GRUND("Wiederherstellung aus Datei", "master-backup-restaurer") });
       if (!ok.ok) { await frageSchliessen(page); return { statut: "BLOCKED", lu: { frage: boite, ok }, grund: ok.grund }; }
@@ -1963,7 +2026,7 @@ export const GESTE = {
       const werkzeugeNachher = await werkzeugeLesen(page, SEK.sicherung);
       const nachZaehler = await sicherungsZaehler(page, o);
       const rueckweg = (werkzeugeNachher || []).find((w) => w.text.indexOf("↩") === 0) || null;
-      const frisch = rueckwegFrisch(karteVorKlick && karteVorKlick.vorWiederherstellung, karteNachher && karteNachher.vorWiederherstellung, klickUhr);
+      const frisch = rueckwegFrisch(karteVorKlick && karteVorKlick.vorWiederherstellung, karteNachher && karteNachher.vorWiederherstellung, klickUhr, { vorige });
       const lu = {
         demo: start.demo, vorgefundene_frage: start.vorgefundene_frage,
         photo: { datei: photo.datei, sha256: photo.sha, erstelltAm: photo.stand.erstelltAm },
@@ -1978,7 +2041,7 @@ export const GESTE = {
           grund: `la restauration s est arretee en chemin : le bandeau persistant l annonce — « ${abbruch.slice(0, 200)} »` };
       }
       if (!rueckweg) return { statut: "FAIL", lu, grund: "la restauration est confirmee mais le bouton « ↩ Letzte Wiederherstellung rückgängig » n est pas sur la carte : le chemin de retour que la fiche promet n existe pas" };
-      if (!frisch.frisch) return { statut: "FAIL", lu, grund: `le point de retour n est pas celui de ce geste : ${frisch.grund}` };
+      if (!frisch.frisch) return { statut: rueckwegStatut(frisch), lu, grund: `le point de retour n est pas celui de ce geste : ${frisch.grund}` };
       if (!nachZaehler.gelesen.wh.exakt) {
         return { statut: "BLOCKED", lu, grund: `le compte des lignes « ${CODE.wiederhergestellt} » n est pas un total apres le geste (${nachZaehler.gelesen.wh.grund || nachZaehler.gelesen.wh.roh}) : la preuve principale ne se lit pas` };
       }
@@ -2102,7 +2165,13 @@ export const GESTE = {
     // contradiction de l ecran. On lit la carte, puis on attend (20 s au plus)
     // que la barre DISE la meme chose qu elle ; la contradiction n est jugee
     // que si elle persiste.
-    const karteVorher = await sicherungKarteLesen(page);
+    // 01.10.2026 (suite) : arme, quand le fichier d etat dit une restauration
+    // achevee dans la sequence, la ligne ↩ DOIT venir sur la carte : elle est
+    // attendue comme un fait (`sicherungKarteMitFakt`, 90 s au plus).
+    const lwStand = (standLesen() || {}).letzte_wiederherstellung || null;
+    const rueckErwartet = !!(SCHARF.rueckgaengig && lwStand && lwStand.phase === "fertig");
+    const karteMitFakt = await sicherungKarteMitFakt(page, rueckErwartet ? (k) => !!k.vorWiederherstellung : null);
+    const karteVorher = karteMitFakt.karte;
     const zeile = karteVorher ? karteVorher.vorWiederherstellung : null;
     let werkzeuge = await werkzeugeLesen(page, SEK.sicherung);
     for (let i = 0; i < 40 && werkzeuge && !!werkzeuge.find((w) => w.text.indexOf("↩") === 0) !== !!zeile; i++) {
@@ -2127,6 +2196,7 @@ export const GESTE = {
         demo: start.demo, vorgefundene_frage: start.vorgefundene_frage,
         werkzeuge: werkzeuge.map((w) => w.text),
         karte: karteVorher,
+        karte_erwartung: karteMitFakt.erwartung,
         rueckwege_auf_der_karte: karteVorher ? karteVorher.anzahlRueckwege : null,
         wie_scharf_stellen: "JOSAN_BE_WIEDERHERSTELLUNG_RUECKGAENGIG=1, apres une restauration decidee par le pupitre",
       }, grund: "le bouton « ↩ Letzte Wiederherstellung rückgängig » n est pas sur la carte 💾 : la fiche le dit, il n apparait que si vorWiederherstellungBackup() trouve une photo, c est-a-dire seulement APRES une restauration. Cette precondition ne se fabrique qu en RESTAURANT, ce qui effacerait la campagne VT2609 du staging (tout ce qui est ne apres la photo part) — l ordre du 13.09 l interdit. Le geste complet est ecrit et s arme par JOSAN_BE_WIEDERHERSTELLUNG_RUECKGAENGIG=1." };
@@ -2196,9 +2266,11 @@ export const GESTE = {
 
     // --- Le geste arme -------------------------------------------------
     const klickUhr = await seitenMinute(page);
+    const vorige = (standLesen() || {}).letzte_wiederherstellung || null;
     // Ce que CE retour laissera derriere lui au ↩ : la maison d avant ce clic.
     standSchreiben({ letzte_wiederherstellung: { anker: "master-backup-rueckgaengig", phase: "vor_klick",
-      wh_vor: vorbereitung.vorZaehler.wh, rg_vor: vorbereitung.vorZaehler.rg, exakt: vorbereitung.vorZaehler.exakt, klick: klickUhr } });
+      wh_vor: vorbereitung.vorZaehler.wh, rg_vor: vorbereitung.vorZaehler.rg, exakt: vorbereitung.vorZaehler.exakt, klick: klickUhr,
+      lauf: LAUF, wirklich_am: new Date().toISOString() } });
     await sicherungsMarkeSetzen(page);
     const ok = await frageBestaetigen(page, { grund: GRUND("Wiederherstellung rückgängig", "master-backup-rueckgaengig") });
     if (!ok.ok) { await frageSchliessen(page); return { statut: "BLOCKED", lu: { tor: gelesen, ok }, grund: ok.grund }; }
@@ -2211,7 +2283,7 @@ export const GESTE = {
     const abbruch = await abbruchBandLesen(page);
     const nachZaehler = await sicherungsZaehler(page, o);
     const frisch = rueckwegFrisch(vorbereitung.karteVorKlick && vorbereitung.karteVorKlick.vorWiederherstellung,
-      karteNachher && karteNachher.vorWiederherstellung, klickUhr);
+      karteNachher && karteNachher.vorWiederherstellung, klickUhr, { vorige });
     const lu = {
       demo: start.demo, vorgefundene_frage: start.vorgefundene_frage, tor: gelesen, arbeit, toasts,
       karte_vorher: karteVorher, karte_nachher: karteNachher, rueckweg_frisch: frisch,
@@ -2220,7 +2292,7 @@ export const GESTE = {
       schreibungen: zurueck.schreibungen,
     };
     if (abbruch) return { statut: "FAIL", lu: { ...lu, abbruchband: abbruch }, grund: `le retour s est arrete en chemin : « ${abbruch.slice(0, 200)} »` };
-    if (!frisch.frisch) return { statut: "FAIL", lu, grund: `le retour ne s est pas photographie avant d ecrire (le chemin inverse doit rester ouvert, fiche) : ${frisch.grund}` };
+    if (!frisch.frisch) return { statut: rueckwegStatut(frisch), lu, grund: `le retour ne s est pas photographie avant d ecrire (le chemin inverse doit rester ouvert, fiche) : ${frisch.grund}` };
     if (!nachZaehler.exakt) {
       return { statut: "BLOCKED", lu, grund: "les comptes du Verlauf ne sont pas des totaux apres le retour : la maison rendue ne peut pas etre jugee" };
     }
@@ -2286,7 +2358,14 @@ export const GESTE = {
     // barre ATTENDUE jusqu a ce qu elle dise la meme suite que la carte (20 s
     // au plus) ; les boutons naissent d effets asynchrones, une barre lue avant
     // eux rendait une fausse contradiction. Voir master-backup-rueckgaengig.
-    const karteVorher = await sicherungKarteLesen(page);
+    // Arme, quand le fichier d etat dit septembre rouvert et relu par
+    // master-mois-reouvrir, la ligne ↶ qui nomme le mois DOIT venir : attendue
+    // comme un fait (`sicherungKarteMitFakt`, 90 s au plus).
+    const moStand = (standLesen() || {}).monat_oeffnen || null;
+    const monatErwartet = !!(SCHARF.monat && moStand && moStand.phase === "fertig" && moStand.monat === SEPT_MONAT);
+    const karteMitFakt = await sicherungKarteMitFakt(page,
+      monatErwartet ? (k) => (k.rueckzeilen || []).some((z) => z.indexOf("↶") === 0 && z.indexOf(SEPT_MONAT) >= 0) : null);
+    const karteVorher = karteMitFakt.karte;
     // La suite des chemins de retour, des DEUX cotes : la barre d outils et la
     // carte. Les deux naissent des trois memes drapeaux dans le meme ordre
     // (DiagnoseView.jsx l.1067-1075 pour les boutons, l.1103-1110 pour les
@@ -2407,8 +2486,10 @@ export const GESTE = {
 
     // --- Le geste arme -------------------------------------------------
     const klickUhr = await seitenMinute(page);
+    const vorige = (standLesen() || {}).letzte_wiederherstellung || null;
     standSchreiben({ letzte_wiederherstellung: { anker: "master-backup-mois-reouvert", phase: "vor_klick",
-      wh_vor: vorbereitung.vorZaehler.wh, rg_vor: vorbereitung.vorZaehler.rg, exakt: vorbereitung.vorZaehler.exakt, klick: klickUhr } });
+      wh_vor: vorbereitung.vorZaehler.wh, rg_vor: vorbereitung.vorZaehler.rg, exakt: vorbereitung.vorZaehler.exakt, klick: klickUhr,
+      lauf: LAUF, wirklich_am: new Date().toISOString() } });
     await sicherungsMarkeSetzen(page);
     const ok = await frageBestaetigen(page, { grund: GRUND("Stand vor Monats-Wiedereröffnung", "master-backup-mois-reouvert") });
     if (!ok.ok) { await frageSchliessen(page); return { statut: "BLOCKED", lu: { tor: gelesen, ok }, grund: ok.grund }; }
@@ -2421,7 +2502,7 @@ export const GESTE = {
     const abbruch = await abbruchBandLesen(page);
     const nachZaehler = await sicherungsZaehler(page, o);
     const frisch = rueckwegFrisch(vorbereitung.karteVorKlick && vorbereitung.karteVorKlick.vorWiederherstellung,
-      karteNachher && karteNachher.vorWiederherstellung, klickUhr);
+      karteNachher && karteNachher.vorWiederherstellung, klickUhr, { vorige });
     // SEPTEMBRE, relu a l ecran : clos, et avec les chiffres de sa photo de
     // cloture telle que la photo A la porte. Pas « un » mois clos : CELUI-LA.
     const sept = await lohnMonatOeffnen(page, o, SEPT_MONAT);
@@ -2438,7 +2519,7 @@ export const GESTE = {
       schreibungen: zurueck.schreibungen,
     };
     if (abbruch) return { statut: "FAIL", lu: { ...lu, abbruchband: abbruch }, grund: `la restauration du mois s est arretee en chemin : « ${abbruch.slice(0, 200)} »` };
-    if (!frisch.frisch) return { statut: "FAIL", lu, grund: `la restauration ne s est pas photographiee avant d ecrire : ${frisch.grund}` };
+    if (!frisch.frisch) return { statut: rueckwegStatut(frisch), lu, grund: `la restauration ne s est pas photographiee avant d ecrire : ${frisch.grund}` };
     if (!nachZaehler.exakt) return { statut: "BLOCKED", lu, grund: "les comptes du Verlauf ne sont pas des totaux apres la restauration : la maison rendue ne peut pas etre jugee" };
     if (nachZaehler.wh !== vorbereitung.erwartet.wh || nachZaehler.rg !== vorbereitung.erwartet.rg) {
       return { statut: "FAIL", lu,
