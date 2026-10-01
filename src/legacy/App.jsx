@@ -4628,7 +4628,12 @@ function Dispo(props){
           mitarbeiter={data.stammdaten.mitarbeiter||[]}
           schreibRechte={data.stammdaten.schreibrechte||null} toast={props.toast}/>}
         {/* n°108 : Projekte & Nachträge — le Projektmanager (et la direction). */}
-        {view==="projekte"&&<ProjekteBereich data={data} drole={drole} toast={props.toast}/>}
+        {/* 01.10.2026 : l'écran ne déduit plus l'acteur du profil (il écrivait
+            « Projektmanager » pour tout le monde sauf la direction, jusque dans
+            les champs stockés d'un Nachtrag). Le nom vient d'ici, de la même
+            source que les zones de signature de la Phase C (l. 4120). */}
+        {view==="projekte"&&<ProjekteBereich data={data} drole={drole}
+          akteur={unterzeichnerName(props.account?.email,props.dispoProfiles)} toast={props.toast}/>}
         {view==="stamm"&&<Stammdaten {...props} onExport={props.onExport} onImport={props.onImport}/>}
         {/* 04.09.2026 — LE JOURNAL DE SON PROPRE DOMAINE (audit des écrans,
             §« aucun écran de Verlauf pour … verwaltung … alors que les
@@ -9579,7 +9584,18 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         if(r&&r.gesetzt===false&&r.grund)throw new Error(r.grund);})}
       onSchliessen={()=>setPlanKonflikte&&setPlanKonflikte(null)}/></div>}
     {openBi!=null&&week.blocks[openBi]&&<div className="k2-detail" id="k2-detail">{renderKasten(week.blocks[openBi],openBi)}</div>}
-    {postfachBi!=null&&week.blocks[postfachBi]&&<BaustellenPostfach embedded data={data} lnState={lnState||{}} rechnreg={rechnreg}
+    {/* 01.10.2026 · LE GARDE-FOU QUI CACHAIT LE MANQUE (mesuré par l'agent L3).
+        `lnState||{}` transformait « le flux classique n'a pas été lu » en « lu,
+        aucune entrée », et plus aucun code de module ne pouvait retrouver la
+        différence : la section Leistungsnachweise écrivait « aucun LN » là où
+        elle doit écrire qu'elle n'a pas mesuré. On passe `undefined` et NON
+        `null` : BaustellenPostfach déstructure `lnState = {}` (l. 551) et ce
+        défaut ne joue que sur `undefined` ; `null` arriverait jusqu'à
+        `postfachLn` (dateien/logic.js l. 196) qui lit la clé et lèverait. Avec
+        `undefined`, le code interne garde son objet vide tandis que
+        `props.lnState` reste indéfini pour LnPostfach, qui rend alors
+        « nicht gemessen ». Le montage non embarqué était déjà juste. */}
+    {postfachBi!=null&&week.blocks[postfachBi]&&<BaustellenPostfach embedded data={data} lnState={lnState!=null?lnState:undefined} rechnreg={rechnreg}
       toast={toast} drole={drole} updateWeek={updateWeek} setLnState={setLnState} baustelleKey={`${week.tag}|${postfachBi}`} onClose={()=>setPostfachBi(null)}/>}
     {!week.blocks.length&&<Empty>{tt("Noch keine Baustelle — oben „+ Baustelle\".")}</Empty>}
   </div>);

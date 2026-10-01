@@ -55,14 +55,15 @@ import {
   normDokument, neuesDokument, neueVersion, zustandSetzen,
   rueckgabeHinterlegen as rueckgabeAufObjekt, rapprochungPasst,
   versionsKette, aktuelleVersion, offenePflicht, refus,
-  feldSetzen, zelleSetzen,
-  Z_GESENDET, Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT,
+  feldSetzen, zelleSetzen, entscheidungEintrag,
+  D_ZUORDNUNG, D_FREIGABE, D_ANGENOMMEN, D_KORREKTUR,
+  Z_GESENDET, Z_ZURUECK, Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT,
 } from "./objekt.js";
 import { dokumentPdfDatenUrl, messeDokumentPdf } from "./pdf.js";
 import { versandSperre, appMeldungen, managerMeldungen } from "./teilen.js";
 import { zonenVon, unterschreiben as unterschreibenAufObjekt } from "./unterschrift.js";
 import { korrekturPruefenAlle, korrekturHerkunft, KORREKTUR_ART } from "./korrektur.js";
-import { istLnwVorlage } from "../lnwVordruck.js";
+import { istLnwVorlage, istLeistungsnachweisVorlage, LNW_PAPIER_VORLAGE, LNW_VORLAGE_ID, LNW_TYPEN } from "../lnwVordruck.js";
 import { profileMitAnsicht } from "../roles.js";
 import { notificationsRepository } from "../../modules/notifications/repository.js";
 
@@ -110,6 +111,23 @@ const lies = async () => {
   const roh = await sGet(DOKUMENTE_KEY, []);
   return Array.isArray(roh) ? roh.map(normDokument).filter(Boolean) : [];
 };
+
+/** 30.09.2026 · Wortlaut 266 — LA PÉRIODE, SOUS SA SEULE FORME ADMISE.
+ *  `{ von, bis }` en dates ISO, et rien d'autre ne passe : une période à
+ *  moitié dite (`von` sans `bis`) n'est pas une période, et la laisser
+ *  entrer ferait un rangement que personne ne peut lire. Les clés
+ *  supplémentaires du plan (`art`, `label`) suivent quand elles sont là :
+ *  elles décrivent la même période, elles ne la remplacent pas. */
+function zeitraumNorm(z) {
+  if (!z || typeof z !== "object") return null;
+  const von = String(z.von == null ? "" : z.von).trim();
+  const bis = String(z.bis == null ? "" : z.bis).trim();
+  if (!von || !bis) return null;
+  const rest = {};
+  if (String(z.art || "").trim()) rest.art = String(z.art).trim();
+  if (String(z.label || "").trim()) rest.label = String(z.label).trim();
+  return { von, bis, ...rest };
+}
 
 /** Remplace une fiche par son id, ou l'ajoute. Jamais deux fois le même id. */
 const setze = (liste, dok) => {
@@ -407,6 +425,291 @@ const _ablageRoh = {
       an: r.drolen.join(", "), meldungen: r.gemeldet, wer: von || null,
     });
     return { dokument: r.dokument, dateiId: r.dateiId, gemeldet: r.gemeldet, datei: r.datei, plan: r.plan };
+  },
+
+  /**
+   *  30.09.2026 · Wortlaut 266 (§5) — LA ZUORDNUNG, UNE SEULE PORTE POUR LES
+   *  DEUX POSTFÄCHER.
+   *
+   *  « si le zuordnung est fait ds l un des 2 module..le sortierung se fait
+   *  automatiquement dans lautre » (Wilfrid). C'est possible d'UNE façon :
+   *  qu'il n'y ait qu'un rangement. Aucun des deux écrans ne possède un champ
+   *  à lui ; les deux appellent CETTE porte, et les deux relisent la même
+   *  fiche. Le tri des deux côtés en découle, sans double saisie.
+   *
+   *  CE QUE LA PORTE FAIT, ET CE QU'ELLE NE FAIT PAS. Elle pose le RANGEMENT :
+   *  le chantier, la période, les Schichten, le client. Elle ne touche NI le
+   *  contenu, NI les signatures, NI la pièce de retour, NI le PDF tiré —
+   *  « le rangement peut changer ; le contenu attesté reste conservé ». Un
+   *  document signé ou archivé se range donc quand même : refuser ici au nom
+   *  du gel ferait vivre un LN accepté sous la mauvaise Baustelle pour
+   *  toujours. Ce que le gel protège, c'est le CONTENU, et le contenu ne
+   *  bouge pas d'un pouce.
+   *
+   *  LA RÉVISION. `revision` est l'état que l'écran croit avoir sous les yeux
+   *  (`geaendertAm`). S'il a changé entre-temps, la porte REFUSE en nommant
+   *  la révision trouvée : « une collision demande une nouvelle lecture ».
+   *  Sans `revision`, la porte écrit (un appelant qui ne sait pas ce qu'il a
+   *  lu ne peut pas être protégé, et le lui cacher serait pire).
+   *
+   *  UN NOUVEL ESSAI IDENTIQUE NE RÉÉCRIT RIEN et rend le même résultat
+   *  (`unveraendert`) : deux clics ne font pas deux lignes au journal.
+   *
+   *  HORS DU CHAMP DU GATE SWEEP, comme toutes les portes de cet objet :
+   *  le balayage n'énumère que les objets nommés `…Repository`, et
+   *  `dokumentAblage` n'en est pas un (constat de L2, non contourné ici).
+   */
+  async zuordnen(id, { baustelle = null, zeitraum = null, sids = null, kunde = null,
+    modell = null, grund = "", revision = null, von = null, schirm = "" } = {}) {
+    const nein = wache("zuordnen");
+    if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
+    const liste = await lies();
+    const dok = liste.find((d) => d.id === String(id || "").trim());
+    if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
+    if (!istLeistungsnachweisVorlage(dok.vorlage)) {
+      return { refus: refus("kein_leistungsnachweis", { vorlage: dok.vorlage }) };
+    }
+    const stand = dok.geaendertAm || dok.erstelltAm || null;
+    if (revision != null && String(revision) !== String(stand || "")) {
+      return { refus: refus("revision_kollision", { erwartet: String(revision), gefunden: stand }) };
+    }
+
+    const ziel = {
+      baustelle: baustelle === null ? dok.baustelle : (String(baustelle).trim() || null),
+      zeitraum: zeitraum === null ? dok.zeitraum : zeitraumNorm(zeitraum),
+      sids: sids === null ? dok.sids : (Array.isArray(sids) ? sids.map((s) => String(s || "").trim()).filter(Boolean) : null),
+      kunde: kunde === null ? dok.kunde : (String(kunde).trim() || null),
+      // Le modèle se CONFIRME ici, et seulement vers le haut : un Papier-LN
+      // dont quelqu'un reconnaît le vordruck devient ce vordruck. Un LN qui
+      // a déjà son modèle ne se renomme pas par un rangement — changer le
+      // vordruck d'une feuille imprimée est une autre décision que la ranger.
+      vorlage: dok.vorlage === LNW_PAPIER_VORLAGE && LNW_TYPEN.includes(String(modell || "").trim())
+        ? LNW_VORLAGE_ID(String(modell).trim()) : dok.vorlage,
+    };
+    if (!ziel.baustelle && !ziel.zeitraum) return { refus: refus("keine_zuordnung") };
+    if (ziel.zeitraum && String(ziel.zeitraum.bis) < String(ziel.zeitraum.von)) {
+      return { refus: refus("zeitraum_unschluessig", { von: ziel.zeitraum.von, bis: ziel.zeitraum.bis }) };
+    }
+
+    const vorher = { baustelle: dok.baustelle, zeitraum: dok.zeitraum, sids: dok.sids,
+      kunde: dok.kunde, vorlage: dok.vorlage };
+    const gleich = JSON.stringify(vorher) === JSON.stringify({ baustelle: ziel.baustelle,
+      zeitraum: ziel.zeitraum, sids: ziel.sids, kunde: ziel.kunde, vorlage: ziel.vorlage });
+    if (gleich) return { dokument: dok, unveraendert: true };
+
+    const jetzt = new Date().toISOString();
+    const entscheidung = entscheidungEintrag({
+      art: D_ZUORDNUNG, am: jetzt, von: von || "", version: dok.version,
+      grund, vorher, nachher: { ...ziel }, schirm,
+    });
+    const neu = normDokument({
+      ...dok, ...ziel, geaendertAm: jetzt,
+      entscheidungen: [...dok.entscheidungen, ...(entscheidung ? [entscheidung] : [])],
+    });
+    await sSet(DOKUMENTE_KEY, setze(liste, neu));
+    invalidateDokumente();
+    dokumentSpur("ausgangsdokument_zugeordnet", neu, {
+      vorher: vorher.baustelle, nachher: ziel.baustelle,
+      zeitraumVorher: vorher.zeitraum ? `${vorher.zeitraum.von} → ${vorher.zeitraum.bis}` : null,
+      zeitraumNachher: ziel.zeitraum ? `${ziel.zeitraum.von} → ${ziel.zeitraum.bis}` : null,
+      kunde: ziel.kunde, wer: von || null, grund: grund || null, schirm: schirm || null,
+      // L'acceptation qui précède ce rangement est À RÉEXAMINER, et le journal
+      // le dit au moment où le fait se produit, pas six mois après.
+      annahmeNeuZuPruefen: dok.entscheidungen.some((e) => e.art === D_ANGENOMMEN),
+    });
+    return { dokument: neu, vorher, nachher: { ...ziel } };
+  },
+
+  /**
+   *  30.09.2026 · Wortlaut 266 (§2 point 2) — LE PAPIER-LN.
+   *
+   *  « Aucun document correspondant n'existe : le profil habilité crée un
+   *  Papier-LN avec la pièce originale, sa provenance et sa date de
+   *  réception. » Et, point 3 : « Le lien est incertain : le scan reste reçu
+   *  et nicht zugeordnet … Ni numéro officiel, ni période, ni signature
+   *  vérifiée ne sont inventés. »
+   *
+   *  IL NAÎT « ZURÜCK ERHALTEN », ET CE N'EST PAS UNE TRANSITION. Le papier
+   *  est déjà revenu : son voyage s'est fait hors de l'app. L'état de départ
+   *  est donc posé À LA NAISSANCE, et la grammaire des transitions n'est pas
+   *  élargie d'un cran — un brouillon ordinaire ne peut toujours pas sauter à
+   *  « zurück erhalten » sans être sorti.
+   *
+   *  LE DROIT EST CELUI DE RANGER (domaine « dateien »), comme la Zuordnung :
+   *  le concept réserve « la création du document et la confirmation
+   *  d'affectation au LN-Manager et aux délégataires explicitement
+   *  habilités », et la matrice de la maison nomme ces profils par ce
+   *  domaine. Le dépôt d'un fichier par un profil terrain reste ce qu'il est
+   *  ailleurs : déposer n'est pas créer le document.
+   */
+  async papierLnAnlegen({ datei, herkunft = "", empfangAm = null, modell = null,
+    zuordnung = null, grund = "", von = null } = {}) {
+    const nein = wache("papierLnAnlegen");
+    if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
+    if (!datei || !datei.data) return { refus: refus("keine_datei") };
+    const z = zuordnung && typeof zuordnung === "object" ? zuordnung : null;
+    const zeitraum = z ? zeitraumNorm(z.zeitraum) : null;
+    if (zeitraum && String(zeitraum.bis) < String(zeitraum.von)) {
+      return { refus: refus("zeitraum_unschluessig", { von: zeitraum.von, bis: zeitraum.bis }) };
+    }
+    const typ = String(modell || "").trim();
+    const jetzt = new Date().toISOString();
+    const dateiId = "dokr-" + uid();
+    await saveFile(dateiId, datei);
+    const dok = neuesDokument({
+      id: "dok-" + uid(),
+      // Un modèle non confirmé RESTE inconnu : le vordruck du Papier-LN le
+      // dit en toutes lettres plutôt que de choisir le plus fréquent.
+      vorlage: LNW_TYPEN.includes(typ) ? LNW_VORLAGE_ID(typ) : LNW_PAPIER_VORLAGE,
+      vorlageVersion: null,
+      baustelle: z ? String(z.baustelle || "").trim() || null : null,
+      sids: z && Array.isArray(z.sids) ? z.sids.map((s) => String(s || "").trim()).filter(Boolean) : null,
+      zeitraum,
+      jetzt, erstelltVon: von,
+    });
+    const fertig = normDokument({
+      ...dok,
+      kunde: z ? String(z.kunde || "").trim() || null : null,
+      // L'ÉTAT DE DÉPART : le papier est revenu, et sa pièce est là.
+      zustand: Z_ZURUECK,
+      rueckgabe: { dateiId, name: String((datei && datei.name) || "").trim(),
+        woche: "", version: 1, am: empfangAm || jetzt, von: von || null },
+      eingang: { art: "papier", am: empfangAm || jetzt, von: von || null,
+        quelle: String(herkunft || "").trim() || null },
+      verlauf: [{ von: null, nach: Z_ZURUECK, am: jetzt, wer: von || null,
+        grund: grund || "Papier-Leistungsnachweis erfasst" }],
+    });
+    await sSet(DOKUMENTE_KEY, setze(await lies(), fertig));
+    invalidateDokumente();
+    dokumentSpur("ausgangsdokument_papier_erfasst", fertig, {
+      datei: fertig.rueckgabe.name || null, herkunft: fertig.eingang.quelle,
+      empfangAm: fertig.eingang.am, zugeordnet: !!(fertig.baustelle && fertig.zeitraum),
+      vorlage: fertig.vorlage, wer: von || null, grund: grund || null,
+    });
+    return { dokument: fertig, dateiId };
+  },
+
+  /**
+   *  30.09.2026 · Wortlaut 266 (§4) — « BEREIT ZUR UNTERSCHRIFT ».
+   *
+   *  « La proposition Bereit zur Unterschrift désigne la libération explicite
+   *  du manager prévue par le concept LN digital ; elle ne crée pas
+   *  discrètement un nouvel état de stockage. »
+   *
+   *  L2 avait laissé le mot d'état ouvert (« le mot konform manque, et je ne
+   *  l'ai pas inventé »). Il reste ouvert : AUCUN huitième état n'entre dans
+   *  `DOKUMENT_ZUSTAENDE`. La libération est une DÉCISION posée sur la
+   *  version, avec son auteur, sa date et son motif — un fait que le Postfach
+   *  lit, et que le jour où Wilfrid tranchera un mot d'état on pourra
+   *  traduire sans rien perdre.
+   *
+   *  ELLE SE REPREND : une version corrigée après coup fait une libération
+   *  qui ne vaut plus, et la décision porte le numéro de version pour qu'on
+   *  le voie.
+   */
+  async freigeben(id, { von = null, grund = "" } = {}) {
+    const nein = wache("freigeben");
+    if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
+    const liste = await lies();
+    const dok = liste.find((d) => d.id === String(id || "").trim());
+    if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
+    if (!istLnwVorlage(dok.vorlage)) {
+      return { refus: refus("kein_leistungsnachweis", { vorlage: dok.vorlage }) };
+    }
+    if (dok.zustand === Z_ARCHIVIERT || dok.zustand === Z_ABGELEHNT) {
+      return { refus: refus("endzustand", { zustand: dok.zustand }) };
+    }
+    const offen = offenePflicht(dok);
+    if (offen.length) return { refus: refus("pflichtfelder_offen", { felder: offen.map((o) => o.label) }) };
+    const schon = dok.entscheidungen.filter((e) => e.art === D_FREIGABE && e.version === dok.version);
+    if (schon.length) return { dokument: dok, unveraendert: true, freigabe: schon[schon.length - 1] };
+    const jetzt = new Date().toISOString();
+    const eintrag = entscheidungEintrag({ art: D_FREIGABE, am: jetzt, von: von || "", version: dok.version, grund });
+    if (!eintrag) return { refus: refus("ohne_person") };
+    const neu = normDokument({ ...dok, geaendertAm: jetzt, entscheidungen: [...dok.entscheidungen, eintrag] });
+    await sSet(DOKUMENTE_KEY, setze(liste, neu));
+    invalidateDokumente();
+    dokumentSpur("ausgangsdokument_freigegeben", neu, { wer: von || null, grund: grund || null, version: neu.version });
+    return { dokument: neu, freigabe: eintrag };
+  },
+
+  /**
+   *  30.09.2026 · Wortlaut 266 (§4 et §10) — L'ACCEPTATION DU MANAGER.
+   *
+   *  « Contrôle manager : à contrôler, correction demandée, accepté —
+   *  DÉCISION EXPLICITE AVEC AUTEUR ET DATE. » Et : « L'acceptation identifie
+   *  la version et les preuves examinées. »
+   *
+   *  Les preuves ne sont pas déclaratives : sans rien à examiner (ni
+   *  signature dans l'app, ni pièce de retour déposée), la porte refuse —
+   *  accepter un dossier vide serait fabriquer un fait. Quand l'appelant ne
+   *  nomme pas les preuves, la porte inscrit CELLES QU'ELLE TROUVE, jamais
+   *  une liste vide qui se lirait comme « rien n'a été examiné ».
+   */
+  async akzeptieren(id, { von = null, beweise = null, grund = "" } = {}) {
+    const nein = wache("akzeptieren");
+    if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
+    const liste = await lies();
+    const dok = liste.find((d) => d.id === String(id || "").trim());
+    if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
+    if (!istLeistungsnachweisVorlage(dok.vorlage)) {
+      return { refus: refus("kein_leistungsnachweis", { vorlage: dok.vorlage }) };
+    }
+    const hatPapier = !!(dok.rueckgabe && String(dok.rueckgabe.dateiId || "").trim());
+    if (!dok.unterschriften.length && !hatPapier) return { refus: refus("nichts_zu_pruefen") };
+    const letzte = dok.entscheidungen.filter((e) => e.art === D_ANGENOMMEN || e.art === D_KORREKTUR)
+      .sort((a, b) => String(a.am).localeCompare(String(b.am))).pop() || null;
+    if (letzte && letzte.art === D_ANGENOMMEN && letzte.version === dok.version) {
+      return { refus: refus("schon_angenommen", { am: letzte.am, von: letzte.von }) };
+    }
+    const gefunden = [
+      ...dok.unterschriften.map((u) => `unterschrift:${u.zone}`),
+      ...(hatPapier ? [`rueckgabe:${dok.rueckgabe.dateiId}`] : []),
+    ];
+    const jetzt = new Date().toISOString();
+    const eintrag = entscheidungEintrag({
+      art: D_ANGENOMMEN, am: jetzt, von: von || "", version: dok.version, grund,
+      beweise: Array.isArray(beweise) && beweise.length ? beweise : gefunden,
+    });
+    if (!eintrag) return { refus: refus("ohne_person") };
+    const neu = normDokument({ ...dok, geaendertAm: jetzt, entscheidungen: [...dok.entscheidungen, eintrag] });
+    await sSet(DOKUMENTE_KEY, setze(liste, neu));
+    invalidateDokumente();
+    dokumentSpur("ausgangsdokument_angenommen", neu, {
+      wer: von || null, grund: grund || null, version: neu.version,
+      beweise: eintrag.beweise.join(", "),
+    });
+    return { dokument: neu, annahme: eintrag };
+  },
+
+  /**
+   *  30.09.2026 · Wortlaut 266 (§4 et §8) — LA CORRECTION DEMANDÉE.
+   *
+   *  « Demander précisément la zone ou la pièce. » Le manque est donc
+   *  OBLIGATOIRE : une correction sans manque nommé est un refus muet, et la
+   *  maison n'en pose plus depuis le 09.08. La décision est datée, signée, et
+   *  elle rouvre le contrôle — y compris après une acceptation.
+   */
+  async korrekturAnfordern(id, { von = null, grund = "" } = {}) {
+    const nein = wache("korrekturAnfordern");
+    if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
+    const liste = await lies();
+    const dok = liste.find((d) => d.id === String(id || "").trim());
+    if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
+    if (!istLeistungsnachweisVorlage(dok.vorlage)) {
+      return { refus: refus("kein_leistungsnachweis", { vorlage: dok.vorlage }) };
+    }
+    if (!String(grund || "").trim()) return { refus: refus("ohne_genannten_mangel") };
+    const jetzt = new Date().toISOString();
+    const eintrag = entscheidungEintrag({ art: D_KORREKTUR, am: jetzt, von: von || "", version: dok.version, grund });
+    if (!eintrag) return { refus: refus("ohne_person") };
+    const neu = normDokument({ ...dok, geaendertAm: jetzt, entscheidungen: [...dok.entscheidungen, eintrag] });
+    await sSet(DOKUMENTE_KEY, setze(liste, neu));
+    invalidateDokumente();
+    dokumentSpur("ausgangsdokument_korrektur_angefordert", neu, {
+      wer: von || null, grund: eintrag.grund, version: neu.version,
+    });
+    return { dokument: neu, korrektur: eintrag };
   },
 
   /** Une VERSION NEUVE, reliée. Le prédécesseur n'est pas touché. */

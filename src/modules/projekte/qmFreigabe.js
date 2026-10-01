@@ -38,6 +38,7 @@ import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { logEreignis, akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
 import { clean } from "../../lib/format.js";
+import { berlinDatum } from "../../lib/dates.js";
 import { DROLE_LABEL } from "../../lib/roles.js";
 import { KONTROLLE_VORLAGE_ID, KONTROLLE_INTERNE_VERSION, KONTROLLE_REFUS } from "../../lib/kontrolle.js";
 import { notificationsRepository } from "../notifications/repository.js";
@@ -92,6 +93,26 @@ function handelnde(von, drole) {
   };
 }
 
+/** LA LIBÉRATION TELLE QU'ON LA LIT AU VERLAUF — 01.10.2026.
+ *
+ *  Mesuré à l'écran du Verlauf ce matin : la ligne du retrait affichait
+ *  `{"version":"2.0","am":"2026-10-01T03:52:40.555Z","von":"Wilfrid",
+ *  "rolle":"master"} → —`. Le magasin, lui, est juste. C'est l'AFFICHAGE qui
+ *  était faux : `vorher` et `nachher` sont les deux valeurs que le Verlauf
+ *  montre côte à côte, et toute la maison y écrit une valeur courte et lisible
+ *  (un statut, un titre, un nombre). Un objet JSON s'y lit comme une absence,
+ *  et la date ISO qu'il porte contredit la règle de la maison, qui écrit
+ *  01.10.2026. Le détail structuré, lui, garde sa place dans `details`.
+ *
+ *  La phrase dit les trois choses qui comptent six mois plus tard : QUELLE
+ *  version, QUEL jour, QUELLE main. */
+export function freigabeAlsText(freigabe) {
+  const f = freigabe && typeof freigabe === "object" ? freigabe : null;
+  if (!f || !clean(f.version)) return null;
+  return [`Version ${clean(f.version)}`, clean(f.am) ? berlinDatum(f.am) : null, clean(f.von) || null]
+    .filter(Boolean).join(" · ");
+}
+
 /** Trace : un journal muet ne fait jamais échouer l'acte, mais il se plaint. */
 async function spure(e) {
   try { await logEreignis({ domaene: "projekte", ...e }); }
@@ -127,7 +148,7 @@ const _qmFreigabeRoh = {
     await sSet(QM_FREIGABEN_KEY, { ...alt, [id]: freigabe });
     await spure({
       aktion: "qm_freigabe_erteilt", akteur: person, rolle: DROLE_LABEL[rolle] || rolle,
-      ref: id, vorher: vorher ? JSON.stringify(vorher) : null, nachher: JSON.stringify(freigabe),
+      ref: id, vorher: freigabeAlsText(vorher), nachher: freigabeAlsText(freigabe),
       details: { vorlage: id, version: v },
     });
     for (const an of QM_FREIGABE_MELDEN_AN) {
@@ -157,7 +178,7 @@ const _qmFreigabeRoh = {
     await sSet(QM_FREIGABEN_KEY, rest);
     await spure({
       aktion: "qm_freigabe_zurueckgezogen", akteur: person, rolle: DROLE_LABEL[rolle] || rolle,
-      ref: id, grund: clean(grund), vorher: JSON.stringify(vorher), nachher: null,
+      ref: id, grund: clean(grund), vorher: freigabeAlsText(vorher), nachher: null,
       details: { vorlage: id, version: vorher.version },
     });
     const jetzt = new Date().toISOString();

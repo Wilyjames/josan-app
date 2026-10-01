@@ -6203,3 +6203,15 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    Stammdaten côté base derrière un drapeau, update 14), qui devient une
    mission à écrire. La fenêtre 1 reste l'intégratrice : elle seule fusionne,
    pousse et déploie.]
+
+« relance les agents » (01.10.2026, vers 06h00, Wilfrid, CEO, pendant que L3 et I1 travaillaient déjà et que la mémoire libre était descendue à 830 Mo)
+
+[→ (285) LES AGENTS REPARTENT SANS ATTENDRE QUE LES PRÉCÉDENTS AIENT RENDU. La
+   vague suivante ne se garde plus pour après la livraison de la vague en cours :
+   dès qu'un créneau de mémoire existe, l'agent suivant part. Ce qui ne change
+   pas, et qui n'est pas une prudence mais une mesure : rien ne se lance sous
+   500 Mo de mémoire libre, et la machine se mesure avant chaque lancement, pas
+   après. Un agent lancé sur une machine pleine ne travaille pas, il tombe, et
+   il faut tout relire pour savoir où il s'est arrêté. Le compte des agents
+   simultanés suit donc la mémoire libre, mesurée et écrite, jamais un nombre
+   décidé d'avance.]

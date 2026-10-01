@@ -167,6 +167,15 @@ export const AKTION_LABEL = {
   // Leistungsnachweis-Manager (②) et le retour du LN signé chez lui (⑥).
   ausgangsdokument_korrigiert: "Leistungsnachweis von Hand korrigiert",
   ausgangsdokument_zurueck_an_manager: "Unterschriebener Leistungsnachweis an den Leistungsnachweis-Manager zurückgemeldet",
+  // 30.09.2026 · Wortlaut 266 — LE LEISTUNGSNACHWEIS-POSTFACH : la Zuordnung
+  // commune aux deux Postfächer, le Papier-LN, la libération du manager, son
+  // acceptation et la correction qu'il demande. Cinq codes de plus, chacun
+  // avec ses cinq traductions dans `i18n.auto.js` (K-1676).
+  ausgangsdokument_zugeordnet: "Leistungsnachweis zugeordnet",
+  ausgangsdokument_papier_erfasst: "Papier-Leistungsnachweis erfasst",
+  ausgangsdokument_freigegeben: "Leistungsnachweis zur Unterschrift freigegeben",
+  ausgangsdokument_angenommen: "Leistungsnachweis angenommen",
+  ausgangsdokument_korrektur_angefordert: "Korrektur am Leistungsnachweis angefordert",
   ausgangsdokument_abgelehnt: "Ausgangsdokument abgelehnt",
   // 29.09 · F1 — la porte du registre des AKTE (projekte/repository.js, aktenRepository).
   akten_register_gesetzt: "AKTE-Register geschrieben",
