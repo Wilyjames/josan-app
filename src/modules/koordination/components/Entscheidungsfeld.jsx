@@ -95,6 +95,12 @@ const tagText = (iso) => {
   return Number.isNaN(d.getTime()) ? String(iso) : dateLabel(d);
 };
 
+/** 01.10.2026 · clause 311 — LE JOUR D'UNE SCHICHT, LISIBLE. Une date quand la
+ *  source en porte une ; sinon le jour de la semaine, qui est un mot et se
+ *  traduit. Jamais l'indice brut : la carte affichait « Frist 01.01.00 » parce
+ *  qu'un lundi, numéroté zéro, était lu comme une date. */
+const schichtTag = (e) => (e.tag ? tagText(e.tag) : (e.wochentag ? tt(e.wochentag) : ""));
+
 /** Une valeur absente s'ÉCRIT, elle ne se devine pas. */
 function Wert({ wert }) {
   const v = clean(wert);
@@ -289,8 +295,8 @@ function Zeile({
         <Paar dt="Baustelle"><Wert wert={e.baustelle} /></Paar>
         <Paar dt="Schicht">
           {e.sid
-            ? <span className="ef-mono">{e.sid}{e.tag ? ` · ${tagText(e.tag)}` : ""}</span>
-            : <Wert wert={e.tag ? tagText(e.tag) : ""} />}
+            ? <span className="ef-mono">{e.sid}{schichtTag(e) ? ` · ${schichtTag(e)}` : ""}</span>
+            : <Wert wert={schichtTag(e)} />}
         </Paar>
         <Paar dt="Frist"><Wert wert={e.frist ? tagText(e.frist) : ""} /></Paar>
         <Paar dt="Verantwortlich">
