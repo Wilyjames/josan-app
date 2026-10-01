@@ -447,13 +447,31 @@ describe("UNITÉ · §3.3 — « Zur Unterschrift freigeben » : quatre vérific
     // par `gelesen: null` — pas par une liste vide de personnes.
     const nichtGelesen = V.freigabeRechtePruefen(dok, gabarit, { einsaetze: null, empfaenger: LESER });
     expect(nichtGelesen.zonen.every((z) => z.gelesen === null)).toBe(true);
-    // FWD : la zone `vorgesetzter` est une zone de PROFIL. Sans la liste des
-    // comptes, elle n'est pas servie — et avec elle, elle l'est.
+    // FWD : la zone `vorgesetzter` est une zone de PROFIL, et elle se juge sur
+    // LE DROIT, pas sur un dénombrement de comptes — il n'y a pas d'annuaire
+    // des comptes dans le navigateur, et en inventer un serait pire que de ne
+    // pas compter. Sans liste, la matrice suffit : le profil existe, donc la
+    // zone a un ayant droit possible, et la porte de signature le vérifiera sur
+    // le compte réel.
     const fwd = lnw(LNW_FWD);
-    const ohneProfile = V.freigabeRechtePruefen(fwd.dok, fwd.gabarit, { einsaetze: EINS(), empfaenger: LESER, profile: null });
-    expect(ohneProfile.zonen.map((z) => z.zone)).toEqual(["vorgesetzter"]);
+    expect(V.freigabeRechtePruefen(fwd.dok, fwd.gabarit, { einsaetze: EINS(), empfaenger: LESER, profile: null }))
+      .toBeNull();
     expect(V.freigabeRechtePruefen(fwd.dok, fwd.gabarit, { einsaetze: EINS(), empfaenger: LESER, profile: PROFILE }))
       .toBeNull();
+    // AVEC une liste de comptes, la vérification se SERRE : aucun compte du
+    // profil attendu, et la zone n'est pas servie.
+    const falscheKonten = V.freigabeRechtePruefen(fwd.dok, fwd.gabarit, {
+      einsaetze: EINS(), empfaenger: LESER,
+      profile: [{ name: "Cem Muster", maId: "ma-cem", drole: "mitarbeiter" }],
+    });
+    expect(falscheKonten.code).toBe("freigabe_zone_ohne_person");
+    expect(falscheKonten.zonen.map((z) => z.zone)).toEqual(["vorgesetzter"]);
+    // Et un profil que la matrice ne connaît pas n'est jamais « servi ».
+    const erfunden = V.freigabeRechtePruefen(fwd.dok, {
+      ...fwd.gabarit,
+      unterschriften: [{ art: "zone", id: "x", label: "x", recht: { art: "profil", drolen: ["gibtesnicht"] } }],
+    }, { einsaetze: EINS(), empfaenger: LESER, profile: null });
+    expect(erfunden.zonen[0].grund).toBe("unbekanntes_profil");
   });
 
   it("③ sans destinataire qui ait accès à l'app, libérer ne mène nulle part", () => {

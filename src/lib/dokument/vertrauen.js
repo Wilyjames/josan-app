@@ -45,6 +45,10 @@
 //    vérifications du §3.3, nommée, avec ce qui manque.
 // ============================================================
 import { gleicherName } from "../format.js";
+// La matrice des profils, jamais une seconde : une zone de profil se juge sur
+// ce que la matrice connaît, pas sur un annuaire de comptes qui n'existe pas
+// dans le navigateur.
+import { istProfil } from "../roles.js";
 import {
   normDokument, refus, offenePflicht, dokumentZelle, entscheidungEintrag,
   D_FREIGABE, D_FREIGABE_ZURUECK, D_ANGENOMMEN, D_KORREKTUR,
@@ -220,11 +224,29 @@ export function freigabeRechtePruefen(dokument, gabarit, { einsaetze = null, emp
       continue;
     }
     if (art === RECHT_ART.PROFIL) {
+      // ------------------------------------------------------------
+      //  UNE ZONE DE PROFIL SE JUGE SUR LE DROIT, PAS SUR UN DÉNOMBREMENT.
+      //
+      //  Combien de comptes « Einsatzleitung » existent, le client ne le sait
+      //  pas : il n'y a pas d'annuaire des comptes dans le navigateur, et
+      //  prétendre en avoir un serait inventer. Ce qui EST connaissable, c'est
+      //  que la matrice connaît ce profil : la zone a donc un ayant droit
+      //  possible, et la porte de signature (`darfZoneUnterschreiben`) le
+      //  vérifiera sur le compte RÉEL au moment du geste.
+      //
+      //  Quand l'appelant DONNE une liste de comptes, la vérification se SERRE :
+      //  un compte de l'un de ces profils doit s'y trouver. C'est l'esprit de
+      //  tout ce fichier — on mesure ce qu'on a, on ne devine pas le reste, et
+      //  on ne refuse pas sur un inconnu qui n'est pas mesurable depuis ici.
+      // ------------------------------------------------------------
+      const drolen = (z.recht.drolen || []).map(txt).filter(Boolean);
+      if (!drolen.some((d0) => istProfil(d0))) {
+        ohne.push({ zone: z.id, label: z.label, drolen, grund: "unbekanntes_profil" });
+        continue;
+      }
       const kandidaten = liste(profile);
-      if (kandidaten === null) { ohne.push({ zone: z.id, label: z.label, gelesen: null }); continue; }
-      const drolen = (z.recht.drolen || []).map(txt);
-      if (!kandidaten.some((p) => drolen.includes(txt(p && p.drole)))) {
-        ohne.push({ zone: z.id, label: z.label, drolen });
+      if (kandidaten !== null && !kandidaten.some((p) => drolen.includes(txt(p && p.drole)))) {
+        ohne.push({ zone: z.id, label: z.label, drolen, konten: kandidaten.length });
       }
       continue;
     }
