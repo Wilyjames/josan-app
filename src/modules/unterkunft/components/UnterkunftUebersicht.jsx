@@ -545,7 +545,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
           en dur du JSX partent avec — `var(--fs-*)` par les classes, `C` pour
           les filets.
          ============================================================ */}
-      <div className="kpis" style={{ marginBottom: 14 }}>
+      <div className="kpis" data-anker="unterkunft.uebersicht.kennzahlen" style={{ marginBottom: 14 }}>
         <div className="kpi"><div className="ka" style={{ background: C.blue }} />
           <div className="kpi-row"><span className="lbl">{tt("Kapazität gesamt")}</span></div>
           {/* n°97 : le numérateur lisait `tatsächlich`, les places libres
@@ -556,7 +556,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
               n°99 : la façon de le dire vient maintenant de `belegungSagen`,
               partagée avec la carte de l'onglet Unterkünfte. Deux écrans, une
               règle — la correction ne peut plus rester en chemin. */}
-          <div className="kv">{sagen.belegt}/{sagen.kapazitaet}</div>
+          <div className="kv" data-anker="unterkunft.uebersicht.kennzahl.kapazitaet">{sagen.belegt}/{sagen.kapazitaet}</div>
           {/* ============================================================
               12.08 · n°106 (suite) — TROIS NOMBRES QUI DÉPASSAIENT LA
               CAPACITÉ, SANS UN MOT.
@@ -589,7 +589,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
           )}</div>
         <div className="kpi"><div className="ka" style={{ background: C.blue }} />
           <div className="kpi-row"><span className="lbl">{tt("Miete gesamt / Monat")}</span></div>
-          <div className={langerWert(euro(kosten.soll))}>{euro(kosten.soll)}</div>
+          <div className={langerWert(euro(kosten.soll))} data-anker="unterkunft.uebersicht.kennzahl.miete">{euro(kosten.soll)}</div>
           {/* §13 — le loyer ramené à la nuit réellement occupée. Le
               dénominateur vient du MÊME calcul que le montant ci-dessus. */}
           {proNacht != null && (
@@ -597,11 +597,11 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
           )}</div>
         <div className="kpi"><div className="ka" style={{ background: kosten.leerstand > 0 ? C.red : C.green }} />
           <div className="kpi-row"><span className="lbl">{tt("Leerstand (bezahlt, unbewohnt)")}</span></div>
-          <div className={langerWert(euro(kosten.leerstand))}
+          <div className={langerWert(euro(kosten.leerstand))} data-anker="unterkunft.uebersicht.kennzahl.leerstand"
             style={{ color: kosten.leerstand > 0 ? C.red : undefined }}>{euro(kosten.leerstand)}</div></div>
         <div className="kpi"><div className="ka" style={{ background: (fristenZahl + impakt.abgelaufen.length) ? C.amber : C.green }} />
           <div className="kpi-row"><span className="lbl">{tt("Verträge: Frist im Blick")}</span></div>
-          <div className="kv">{fristenZahl}</div>
+          <div className="kv" data-anker="unterkunft.uebersicht.kennzahl.fristen">{fristenZahl}</div>
           {impakt.abgelaufen.length > 0 && (
             <div className="kpi-chips">
               <span className="wchip red">{impakt.abgelaufen.length} {tt("abgelaufen")}</span>
@@ -627,7 +627,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
 
                 Son voisin fait pourtant la somme de ses cinq sources.
                ============================================================ */}
-            <span className="sec-t">{tt("OPTIMIERUNG")} ({zusammen.length + kuendigungen.length + scores.length})</span>
+            <span className="sec-t" data-anker="unterkunft.uebersicht.optimierung">{tt("OPTIMIERUNG")} ({zusammen.length + kuendigungen.length + scores.length})</span>
             <span className="grow" />
             {zusammen.length > 0 && zusammen[0].ersparnisMonat > 0 &&
               <span className="wchip green">{tt("bis zu")} {euro(zusammen[0].ersparnisMonat)}/{tt("Monat")}</span>}
@@ -674,7 +674,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
       {(funde.length > 0 || doppel.length > 0 || rueckstaende.length > 0 || faelligkeiten.length > 0 || vertragsAlarm.length > 0) &&
         <section className="sec">
           <div className="sec-h"><span className="sec-n">⚠</span>
-            <span className="sec-t">{tt("KOSTET FÜR NICHTS · OFFENE MIETEN · FRISTEN")} ({funde.length + doppel.length + rueckstaende.length + faelligkeiten.length + vertragsAlarm.length})</span></div>
+            <span className="sec-t" data-anker="unterkunft.uebersicht.verluste">{tt("KOSTET FÜR NICHTS · OFFENE MIETEN · FRISTEN")} ({funde.length + doppel.length + rueckstaende.length + faelligkeiten.length + vertragsAlarm.length})</span></div>
           <div className="sec-b">
             {faelligkeiten.map(({ z, status }) => {
               const haus = unterkuenfte.find((u) => u.id === z.unterkunftId);
@@ -747,7 +747,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
       {nachfass.length > 0 &&
         <section className="sec">
           <div className="sec-h"><span className="sec-n">⏰</span>
-            <span className="sec-t">{tt("BELEGUNG NACHFASSEN")} ({nachfassZahl})</span>
+            <span className="sec-t" data-anker="unterkunft.uebersicht.nachfassen">{tt("BELEGUNG NACHFASSEN")} ({nachfassZahl})</span>
             <span className="grow" />
             {nachfassFaellig > 0 &&
               <span className="wchip amber">{nachfassFaellig} {tt("fällig")}</span>}</div>
@@ -789,7 +789,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
           `.empty` (bord tirete, icone, texte centre) dit « il n'y a rien
           ici » ; les mots ne changent pas. */}
       {!unterkuenfte.length &&
-        <div className="empty uk-empty">
+        <div className="empty uk-empty" data-anker="unterkunft.uebersicht.leer">
           <span className="empty-ic" aria-hidden="true">🏠</span>
           {tt("Noch keine Unterkunft angelegt — im Reiter Unterkünfte beginnen.")}</div>}
     </>

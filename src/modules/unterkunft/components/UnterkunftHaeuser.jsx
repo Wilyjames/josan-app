@@ -346,7 +346,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
   const gezeigt = fokusTreffer.length ? fokusTreffer : unterkuenfte;
 
   return (
-    <section className="sec">
+    <section className="sec" data-anker="unterkunft.haeuser">
       <div className="sec-h"><span className="sec-n">🏠</span>
         <span className="sec-t">{tt("UNTERKÜNFTE")} ({unterkuenfte.length})</span></div>
       <div className="sec-b">
@@ -356,7 +356,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
             on laisse la porte de sortie ouverte. Une maison entre-temps
             supprimée ne vide pas l'écran : la liste entière revient. */}
         {!!fokusTreffer.length &&
-          <div className="drow no-print" data-testid="uk-fokus">
+          <div className="drow no-print" data-testid="uk-fokus" data-anker="unterkunft.haeuser.fokus">
             <span className="wchip blue">{tt("Aus der Übersicht geöffnet")}</span>
             <span className="grow">🏠 {fokusTreffer[0].name}</span>
             {fokusLoeschen && <button className="linkbtn" onClick={fokusLoeschen}>{tt("alle Unterkünfte zeigen")}</button>}
@@ -378,7 +378,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
           // engagement et la période d'un autre ne se lit pas : elle trompe.
           const zeitraum = vertragsZeitraum(u, vertraege, heute());
           return (
-            <div key={u.id} className="uk-karte">
+            <div key={u.id} className="uk-karte" data-anker="unterkunft.haeuser.karte">
               <div className="uk-kopf">
                 <b className="uk-name">🏠 {u.name}{u.typ ? <span className="dim"> · {tt(u.typ)}</span> : null}</b>
                 {/* Konzept §5A : le statut — dérivé, ou DÉCIDÉ via le select. */}
@@ -718,19 +718,19 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
             FORME. Une phrase grise perdue au milieu du blanc ne dit pas « il
             n'y a rien ici » : `.empty` (bord tirete, icone, texte centre) le
             dit. Les mots ne changent pas. */}
-        {!unterkuenfte.length && <div className="empty uk-empty">
+        {!unterkuenfte.length && <div className="empty uk-empty" data-anker="unterkunft.haeuser.leer">
           <span className="empty-ic" aria-hidden="true">🏠</span>
           {tt("Noch keine Unterkunft angelegt.")}</div>}
 
         {/* ---------- Neue Unterkunft : la grille étiquetée ----------
              A1 (03.09.2026) : creer une maison est une ECRITURE. */}
-        {darfIchSchreiben && <div className="uk-karte no-print" style={{ marginTop: 14 }}>
+        {darfIchSchreiben && <div className="uk-karte no-print" data-anker="unterkunft.haeuser.neu" style={{ marginTop: 14 }}>
           <div className="uk-kopf"><b className="uk-name">+ {tt("Neue Unterkunft")}</b></div>
           <div className="fgrid" style={{ marginTop: 8 }}>
             <UkFelder werte={form} setzen={setForm} baustellen={baustellen}
               kmBerechnen={kmBerechnen} toast={toast} id="neu" />
             <div className="fakt">
-              <button className="btn-prim fp-einst-btn" onClick={anlegen}>{tt("Anlegen")}</button>
+              <button className="btn-prim fp-einst-btn" data-anker="unterkunft.haeuser.neu.anlegen" onClick={anlegen}>{tt("Anlegen")}</button>
             </div>
           </div>
         </div>}
