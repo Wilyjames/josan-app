@@ -13942,4 +13942,174 @@ input[type=month].inp{width:calc(15ch + 44px)}
   .kauf-feld:focus-within{box-shadow:none}
   .sd-nachweis .nw-sek-b{padding-bottom:var(--sp-3)}
 }
+
+/* == QM2-NK == l ecran du registre des ecarts (fenetre 5, 01.10.2026)
+   ===================================================================
+   CE QU IL HABILLE : modules/audit/components/NkRegister.jsx, l ecran
+   par lequel un homme ECRIT dans le registre des ecarts. Mesure le
+   01.10 : le module portait onze operations — les six etapes de la
+   reforme R13, plus la reouverture — et son depot n etait appele que
+   trois fois dans toute l application, les trois fois pour LIRE. Les
+   dix ecritures n avaient aucun appelant.
+
+   CE QU IL TIENT, et chaque point vient de l etalon du redessin.
+    . UN SEUL GESTE PRINCIPAL par panneau : la saisie en tete, puis au
+      plus un geste plein par dossier. Les autres sont en creux. Une
+      file ou tous les boutons crient ne dit plus lequel est le geste —
+      mesure trois fois aujourd hui, jusqu a 1 090 px pour un mot de 81.
+    . LE BOUTON NE S ETIRE PAS. Ce bloc n emploie pas .btn-prim, dont la
+      regle de base porte une largeur de cent pour cent parce qu elle fut
+      dessinee pour le bouton unique d un formulaire, et qui ecrase ses
+      voisins partout ou elle sert de bouton PARMI d autres : soixante et
+      un fichiers l emploient.
+    . UN STATUT VIT DANS SA PASTILLE, jamais dans la couleur d un bouton :
+      le lisere de gauche porte la gravite, la pastille porte le mot.
+    . UN MANQUE SE NOMME. Les etapes qui manquent portent un trait
+      pointille : on ne les confond pas avec une valeur.
+    . AUCUN NOMBRE DANS UNE PHRASE : les comptes des filtres vivent dans
+      leur pastille, a cote du mot.
+    . LE TELEPHONE : une colonne, cibles de 44 px, actions en pleine
+      largeur, et aucun defilement horizontal.
+    . LES DEUX THEMES sont complets (charte 4B point 10).
+
+   Aucune couleur hors des jetons, aucune cascade forcee, aucun degrade,
+   aucune ombre au dela de --sh-2.
+   AUCUN ACCENT GRAVE : styles.js est un GABARIT.
+   =================================================================== */
+.nk{display:flex;flex-direction:column;gap:var(--sp-3);max-width:1080px;margin:0 auto;
+ color:var(--tinte);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.nk-kopf{display:flex;align-items:flex-end;gap:var(--sp-3);flex-wrap:wrap;
+ padding-bottom:var(--sp-2);border-bottom:1px solid var(--linie)}
+.nk-h3{margin:0;flex:1 1 240px;font-size:var(--t-titel);color:var(--tinte)}
+.nk-info{display:inline-block;margin-left:var(--sp-2);vertical-align:baseline;
+ font-size:var(--t-klein);font-weight:var(--fw-text);color:var(--tx-muted);cursor:help}
+.nk-info:focus-visible{outline:2px solid var(--fokus);outline-offset:2px;border-radius:var(--r-voll)}
+.nk-filter{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+.nk-f{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);
+ padding:0 var(--sp-3);border:1px solid var(--linie);border-radius:var(--r-voll);
+ background:var(--flaeche);color:var(--tinte);font-family:inherit;
+ font-size:var(--t-klein);font-weight:var(--fw-text)}
+.nk-f:hover{border-color:var(--akzent)}
+.nk-f:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.nk-f-an{border-color:var(--akzent);background:var(--akzent-weich)}
+.nk-f-z{font-size:var(--t-mikro);color:var(--tx-muted)}
+.nk-f-stumm{font-style:italic}
+.nk-kopf-akt{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+
+/* -- UN REFUS PORTE SON MOTIF, et il se lit en tete : un refus qu il faut
+      chercher est un refus qu on ne lit pas. -- */
+.nk-refus{display:flex;flex-direction:column;gap:2px;padding:var(--sp-2) var(--sp-3);
+ border-left:3px solid var(--st-gefahr);border-radius:var(--r-s);
+ background:var(--st-gefahr-fl);color:var(--st-gefahr);font-size:var(--t-klein)}
+.nk-refus-g{color:var(--tx-muted);font-size:var(--t-mikro)}
+
+/* -- CE QUI N A PAS ETE LU. Jamais un vide : un vide se lit « rien a faire ». -- */
+.nk-stumm{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;
+ padding:var(--sp-3);border:1px dashed var(--linie);border-radius:var(--r-s);
+ background:var(--flaeche-tief)}
+.nk-stumm-t{font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.6px;
+ text-transform:uppercase;color:var(--tx-muted)}
+.nk-stumm-w{font-style:normal;font-size:var(--t-klein);color:var(--tx-muted)}
+.nk-leer{margin:0;padding:var(--sp-4);border:1px dashed var(--linie);border-radius:var(--r-s);
+ background:var(--flaeche);color:var(--tx-muted);font-size:var(--t-klein)}
+
+.nk-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-3)}
+.nk-d{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ padding:var(--sp-3);border:1px solid var(--linie);border-left:4px solid var(--linie);
+ border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-1)}
+.nk-rot{border-left-color:var(--st-gefahr)}
+.nk-orange{border-left-color:var(--st-warn)}
+.nk-grau{border-left-color:var(--st-neutral)}
+.nk-d-kopf{display:flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap;min-width:0}
+.nk-d-t{flex:1 1 min(100%,18ch);min-width:0;font-size:var(--t-kopf);
+ font-weight:var(--fw-stark);overflow-wrap:break-word}
+.nk-pille{display:inline-block;padding:1px var(--sp-2);border-radius:var(--r-voll);
+ background:var(--st-neutral-fl);color:var(--tx-muted);
+ font-size:var(--t-mikro);font-weight:var(--fw-stark)}
+.nk-rot>.nk-d-kopf>.nk-pille{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
+.nk-orange>.nk-d-kopf>.nk-pille{background:var(--st-warn-fl);color:var(--st-warn)}
+.nk-d-meta{display:flex;gap:var(--sp-3);flex-wrap:wrap;
+ font-size:var(--t-klein);color:var(--tx-muted);overflow-wrap:break-word;min-width:0}
+.nk-d-grund{margin:0;font-size:var(--t-text);color:var(--tinte);
+ max-width:var(--lese);overflow-wrap:break-word}
+
+/* -- LES FAITS DU DOSSIER. Le meme plancher mesure que la file de decision :
+      six colonnes au bureau, deux au telephone, une en dessous. -- */
+.nk-gitter{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,152px),1fr));
+ gap:var(--sp-2) var(--sp-3);margin:0}
+.nk-paar{display:flex;flex-direction:column;gap:2px;min-width:0}
+.nk-paar dt{font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.4px;
+ text-transform:uppercase;color:var(--tx-muted)}
+.nk-paar dd{margin:0;font-size:var(--t-klein);overflow-wrap:break-word;min-width:0}
+.nk-w{color:var(--tinte)}
+.nk-offen{color:var(--st-warn);font-style:italic}
+
+/* -- CE QUI MANQUE SE NOMME, et le trait pointille le distingue d une valeur. -- */
+.nk-fehlt{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+.nk-fehlt-p{display:inline-block;padding:1px var(--sp-2);border-radius:var(--r-voll);
+ border:1px dashed var(--linie);color:var(--tx-muted);font-size:var(--t-mikro)}
+
+.nk-m-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}
+.nk-m{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;min-width:0;
+ padding:var(--sp-2);border-radius:var(--r-s);background:var(--flaeche-tief);
+ font-size:var(--t-klein)}
+.nk-m-art{font-weight:var(--fw-stark);color:var(--tx-muted);font-size:var(--t-mikro);
+ letter-spacing:.4px;text-transform:uppercase}
+.nk-m-t{flex:1 1 min(100%,18ch);min-width:0;overflow-wrap:break-word}
+.nk-m-v,.nk-m-f{color:var(--tx-muted)}
+.nk-m-s{display:inline-block;padding:1px var(--sp-2);border-radius:var(--r-voll);
+ background:var(--st-warn-fl);color:var(--st-warn);font-size:var(--t-mikro)}
+.nk-m-ok{background:var(--st-ok-fl);color:var(--st-ok)}
+
+.nk-d-akt{display:flex;gap:var(--sp-2);flex-wrap:wrap;align-items:center;
+ margin-top:var(--sp-2);padding-top:var(--sp-2);border-top:1px solid var(--linie-weich)}
+.nk-btn{min-height:var(--tap);padding:0 var(--sp-3);border-radius:var(--r-s);
+ border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);
+ font-family:inherit;font-size:var(--t-klein);font-weight:var(--fw-text)}
+.nk-btn:hover:not(:disabled){border-color:var(--akzent)}
+.nk-btn:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.nk-btn:disabled{opacity:.45;cursor:not-allowed}
+.nk-btn-stark{border-color:var(--akzent);background:var(--akzent-weich);font-weight:var(--fw-stark)}
+
+/* -- TOUTE DECISION A PLUSIEURS CHAMPS PASSE DANS UN PANNEAU (charte 4B.5). -- */
+.nk-panel{display:flex;flex-direction:column;gap:var(--sp-2);margin-top:var(--sp-2);
+ padding:var(--sp-3);border:1px solid var(--linie);border-radius:var(--r-s);
+ background:var(--flaeche-tief)}
+.nk-panel-t{font-size:var(--t-klein);font-weight:var(--fw-stark)}
+.nk-panel-hinweis{margin:0;font-size:var(--t-klein);color:var(--tx-muted);max-width:var(--lese)}
+.nk-panel-akt{display:flex;gap:var(--sp-2);flex-wrap:wrap;justify-content:flex-end}
+.nk-feld{display:flex;flex-direction:column;gap:2px;min-width:0}
+.nk-feld-l{font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.4px;
+ text-transform:uppercase;color:var(--tx-muted)}
+.nk-inp{width:100%;box-sizing:border-box;min-height:var(--tap);
+ padding:var(--sp-2) var(--sp-3);border:var(--bd-soft);border-radius:var(--r-s);
+ background:var(--flaeche-hoch);color:var(--tinte);font-family:inherit;font-size:var(--t-klein)}
+.nk-inp:focus-visible{outline:none;box-shadow:var(--ring)}
+
+@media(max-width:430px){
+ /* UNE colonne, et les gestes au pouce, pleine largeur. */
+ .nk-kopf{align-items:stretch}
+ .nk-f{flex:1 1 calc(50% - var(--sp-2));justify-content:center}
+ .nk-kopf-akt>.nk-btn{width:100%}
+ .nk-d-akt{flex-direction:column;align-items:stretch}
+ .nk-d-akt>.nk-btn{width:100%}
+ .nk-panel-akt{flex-direction:column-reverse;align-items:stretch}
+ .nk-panel-akt>.nk-btn{width:100%}
+ .nk-m{align-items:flex-start;flex-direction:column}
+ .nk-m>.nk-btn{width:100%}
+}
+
+/* LE SOMBRE, COMPLET (charte 4B point 10) : chaque surface de ce bloc a ses
+   deux etats, et aucune valeur neuve — les memes jetons, echanges. */
+[data-theme=dark] .nk-d{background:var(--flaeche);border-color:var(--linie)}
+[data-theme=dark] .nk-pille{background:var(--st-neutral-fl);color:var(--st-neutral)}
+[data-theme=dark] .nk-m{background:var(--flaeche-tief)}
+[data-theme=dark] .nk-panel{background:var(--flaeche-tief);border-color:var(--linie)}
+[data-theme=dark] .nk-inp{background:var(--flaeche-hoch);color:var(--tinte)}
+[data-theme=dark] .nk-f{background:var(--flaeche);color:var(--tinte)}
+[data-theme=dark] .nk-f-an{background:var(--akzent-weich)}
+[data-theme=dark] .nk-btn{background:var(--flaeche);color:var(--tinte)}
+[data-theme=dark] .nk-btn-stark{background:var(--akzent-weich)}
+[data-theme=dark] .nk-leer,[data-theme=dark] .nk-stumm{background:var(--flaeche-tief)}
+/* ---- fin QM2-NK ---- */
 `;
