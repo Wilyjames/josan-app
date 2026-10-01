@@ -935,7 +935,24 @@ export default function GfCockpit({ view, toast, akteur = "chefin", benutzerVorn
   // `<GfCockpit …>` dans App.jsx —, le bouton reste actif et c'est `go()` qui
   // explique le refus. Le défaut est donc le comportement d'hier, pas un
   // droit inventé ici.
-  istErreichbar = () => true }) {
+  istErreichbar = () => true,
+  // 01.10.2026 · I1 (update 16, clause 222) — LES ÉCARTS DU LOHN-MANAGER QUE
+  // LES TROIS N'ONT PAS TOUS VUS, mesurés par l'hôte et non par ce cockpit.
+  //
+  // POURQUOI LA LISTE ARRIVE AU LIEU DE SE CALCULER ICI. Elle se lit sur des
+  // Zeitbefunde COMPOSÉS, donc sur les quatre magasins de la saisie plus le
+  // sidecar — cinq sources que ce cockpit n'a pas, et qu'il devrait aller
+  // chercher lui-même pour les recomposer. Ce serait un SECOND jeu de
+  // chiffres pour un seul fait : la Zeiterfassung compterait ses écarts, la
+  // file compterait les siens, et le premier correctif les ferait diverger.
+  // L'App en compose une (`entscheidungsQuelleAbrechnung`), le compteur du
+  // menu et cette file la lisent.
+  //
+  // `undefined` PAR DÉFAUT, ET C'EST VOULU : `weltFuerKoordination` laisse
+  // alors la clé ABSENTE et la file écrit « nicht gemessen ». Un `null` par
+  // défaut dirait la même chose, mais un `[]` ferait annoncer « aucun écart »
+  // à qui n'a rien lu — le n°450 sur une règle qui parle d'argent.
+  lohnAbrechnungUngesehen = undefined }) {
   // 05.09.2026 (09 h 05) — la lecture DIT QUI LIT : `berichte_lesen` garde la
   // boîte à la porte, pas seulement au menu (App.jsx passe le profil sous le
   // nom `akteur`). Un profil sans le droit n'y reçoit que ses propres rapports.
@@ -960,7 +977,12 @@ export default function GfCockpit({ view, toast, akteur = "chefin", benutzerVorn
     todosBlockiert: ko.laedt ? undefined : (ko.todos || [])
       .filter((t) => t && t.status === "blockiert")
       .map((t) => ({ id: t.id, titel: t.titel, frist: massgeblicheFrist(t) })),
-  }), [zahlen.welt, ko.laedt, ko.todos, ko.entscheidungen]);
+    // Update 16 : l'hôte l'a mesurée, ce cockpit la rend. Elle entre ICI et
+    // pas dans `useGfZahlen`, qui ne reçoit ni le sidecar ni les quatre
+    // magasins de la saisie — exactement comme les deux sources des tâches
+    // vingt lignes plus haut.
+    lohnAbrechnungUngesehen,
+  }), [zahlen.welt, ko.laedt, ko.todos, ko.entscheidungen, lohnAbrechnungUngesehen]);
   if (ko.laedt) return <CockpitSkelett />;
 
   switch (view) {

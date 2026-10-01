@@ -276,7 +276,11 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // date. Ils arrivent tout faits de `LohnBereich` — le banc voisin
   // `agenten-r01-monatstab-freier-bezeichner` ② interdit le mot `data` nu
   // dans ce corps, et c'est bien : ce composant n'a pas à relire le plan.
-  nachweisTage = [] }) {
+  nachweisTage = [],
+  // I1 · update 16 (Wortlaut 222) : la carte des Befunds, avec le DECOMPTE du
+  // Lohn-Manager. `null` = l'hote ne l'a pas passee ; `berechneLohnMonat`
+  // retombe alors sur `karteOder(befund,{ist})`, le comportement d'hier.
+  befund = null }) {
   // 02.09.2026 (décision de Wilfrid, K-1417) — LE MOIS OÙ L'ON VIT S'OUVRE
   // TOUJOURS, même vide : on doit pouvoir y lire le zéro, qui est la réponse
   // juste. `monateVerfuegbar` reste PURE (ses bancs ne dépendent d'aucune
@@ -356,8 +360,8 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   }, [antraegeQ.data, vwQ.data, sd, mk, einsaetze]);
 
   const res = useMemo(
-    () => berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: mk, statusMap, kategorienJeMa }),
-    [einsaetze, sd, konfig, ist, mk, statusMap, kategorienJeMa]
+    () => berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: mk, statusMap, kategorienJeMa, befund }),
+    [einsaetze, sd, konfig, ist, mk, statusMap, kategorienJeMa, befund]
   );
 
   // P8 : l'état du mois — ce qui reste ouvert avant de pouvoir le fermer.
@@ -430,8 +434,8 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
 
   const vormonat = useMemo(() => (mi > 0 ? monate[mi - 1] : null), [monate, mi]);
   const vormonatBrutto = useMemo(() => (vormonat
-    ? berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: vormonat, statusMap }).summe.brutto
-    : null), [vormonat, einsaetze, sd, konfig, ist, statusMap]);
+    ? berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: vormonat, statusMap, befund }).summe.brutto
+    : null), [vormonat, einsaetze, sd, konfig, ist, statusMap, befund]);
 
   // Cahier §12 (Bloc 4.5) : un document bloquant gèle AUSSI la libération du
   // salaire — la ligne du MA le dit en rouge, avec le nom du document.
@@ -1167,7 +1171,7 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
 // ============================================================
 //  2) MITARBEITER-VERLAUF (base d'export §24)
 // ============================================================
-function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
+function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befund = null }) {
   // Bloc 11 : la recherche globale filtre le sélecteur du Verlauf. Le nom
   // EFFECTIF est dérivé au rendu (pas de setState dans un effet) : si la
   // recherche exclut le nom choisi, le premier de la liste filtrée prend.
@@ -1273,8 +1277,8 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche }) {
   }, [antraegeQ.data, vwQ.data, sd, name, einsaetze]);
 
   const verlauf = useMemo(
-    () => maVerlauf({ einsaetze, sd, konfig, ist, name, periode, statusMap, abzuegeJeKey, kategorien, abzugMonate }),
-    [einsaetze, sd, konfig, ist, name, periode, statusMap, abzuegeJeKey, kategorien, abzugMonate]
+    () => maVerlauf({ einsaetze, sd, konfig, ist, name, periode, statusMap, abzuegeJeKey, kategorien, abzugMonate, befund }),
+    [einsaetze, sd, konfig, ist, name, periode, statusMap, abzuegeJeKey, kategorien, abzugMonate, befund]
   );
   const detail = useMemo(
     () => maMonatDetail({ einsaetze, sd, konfig, ist, name, monat: monthKey(anker), statusMap }),
@@ -2063,7 +2067,12 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
 // ============================================================
 //  Écran — onglets internes
 // ============================================================
-export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drole, goto, onZiel, lnState = {} }) {
+export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drole, goto, onZiel, lnState = {},
+  // I1 · update 16 : la carte des Befunds descend de App.jsx avec le sidecar
+  // (`state:zeitbefunde`). Sans elle, cet ecran paie la PROPOSITION du systeme
+  // pendant que la Zeiterfassung montre le DECOMPTE — deux verites pour un
+  // mois de paie (rapport E4, « ce qui reste ouvert » n°1).
+  befund = null }) {
   const sd = data.stammdaten;
   const kf = useLohnKonfig();
   // Bloc 15 : l'Einsatzleitung accède au SUIVI Büro/Baustelle — et à rien
@@ -2176,7 +2185,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
   };
 
   const gemein = { einsaetze, sd, konfig: kfg, ist, statusMap, toast, drole, suche,
-    goto, onZiel: zielOeffnen, lnState, nachweisTage };
+    goto, onZiel: zielOeffnen, lnState, nachweisTage, befund };
   return (
     <div>
       {/* 05.09.2026 — `lohn-bar` n'ajoute qu'un ancrage : la barre garde
@@ -2206,7 +2215,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
       {/* n°275 : le Stundenzettel reçoit le constat de Durchführung, comme la
           porte de paie. Sans lui il imprimait le PLAN à côté d'un euro calculé
           sur le RÉEL — 7,5 h · 165,00 € contre 4 h · 88,00 € le 19.08. */}
-      {seg === "nachweis" && <NachweisTab einsaetze={einsaetze} sd={sd} ist={ist} toast={toast} suche={suche} />}
+      {seg === "nachweis" && <NachweisTab einsaetze={einsaetze} sd={sd} ist={ist} toast={toast} suche={suche} befund={befund} />}
       {seg === "buero" && <BueroTab {...gemein} />}
       {/* 11.08 — « refuse la coupe qui dépasse, reporte le reste au mois
           suivant ». Pour connaître le plafond, celui qui coupe doit connaître
@@ -2214,7 +2223,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
           appelle la MÊME fonction — deux calculs pour un même chiffre
           finissent toujours par ne plus dire pareil. */}
       {seg === "abzuege" && <LohnabzuegeTab bearbeiter={tt("Lohnbuchhaltung")} toast={toast} suche={suche}
-        einsaetze={einsaetze} sd={sd} konfig={kfg} ist={ist} statusMap={statusMap} drole={drole} />}
+        einsaetze={einsaetze} sd={sd} konfig={kfg} ist={ist} statusMap={statusMap} drole={drole} befund={befund} />}
       {seg === "klaerung" && <KlaerungTab einsaetze={einsaetze} sd={sd} toast={toast} suche={suche} drole={drole} />}
       {/* BEFUND LNS-005 : le régime VMA passe par une PORTE gardée — l'onglet
           lui donne donc le profil de la session, comme les boutons d'export. */}

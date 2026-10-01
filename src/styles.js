@@ -12282,6 +12282,22 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .ze-abr-form .gf>textarea{min-height:calc(var(--tap) * 2);resize:vertical}
 .ze-abr-tat{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 
+/* CE QUE LA CLOTURE MONTRE SANS L EMPECHER (I1, 30.09.2026).
+   Une BANDE, pas une boite d alerte : le concept dit que le regard ne
+   bloque pas la paie, et une bordure rouge pleine largeur ferait lire
+   « tu ne peux pas clore ». Le compte porte sa pastille ambre, la phrase
+   qui libere est a la voix basse de .ze-abr-q, et la liste nomme chaque
+   ecart. Aucune couleur en dur : les jetons de P0 seuls. */
+.ze-ungesehen{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);
+ min-width:0;padding:var(--sp-2) var(--sp-3);border:1px solid var(--linie);
+ border-radius:var(--r-s);background:var(--flaeche-tief);
+ font-size:var(--t-klein);line-height:var(--lh-text)}
+.ze-ungesehen-liste{flex:1 1 100%;margin:var(--sp-1) 0 0;padding:0;
+ list-style:none;display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.ze-ungesehen-liste li{display:flex;flex-wrap:wrap;align-items:baseline;
+ gap:var(--sp-2);min-width:0;overflow-wrap:break-word}
+.ze-ungesehen-liste b{font-weight:var(--fw-stark);color:var(--tinte)}
+
 /* -- LE TELEPHONE GARDE LE DERNIER MOT : la media query en FIN de bloc. -- */
 @media(max-width:430px){
  /* UNE COLONNE. Les sept largeurs retombent a auto comme chez Z2, et les
@@ -12293,6 +12309,10 @@ input[type=month].inp{width:calc(15ch + 44px)}
  /* CIBLES AU POUCE : chaque bouton de la case prend la ligne entiere. */
  .ze-abr-tat>button{flex:1 1 100%;min-height:var(--tap);justify-content:center}
  .ze-abr-blick{gap:var(--sp-1)}
+ /* La bande de cloture passe en colonne : chaque ecart sur sa ligne,
+    sans defilement horizontal. */
+ .ze-ungesehen{flex-direction:column;align-items:flex-start}
+ .ze-ungesehen-liste li{flex-direction:column;gap:2px}
 }
 /* ---- fin ANKER-E4-ABRECHNUNG ---- */
 /* ============================================================

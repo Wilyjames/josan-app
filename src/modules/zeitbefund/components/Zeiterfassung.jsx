@@ -59,7 +59,11 @@ import {
 } from "../zeiterfassung.js";
 // 30.09.2026 · update 16 (clauses 222 et 223) — le décompte du Lohn-Manager.
 import { ABRECHNUNG_KATEGORIEN, BLICK_ROLLEN, abrechnungFehler,
-  abrechnungRolleFehler, blickRolleFehler, minutenZahl } from "../abrechnung.js";
+  abrechnungRolleFehler, blickRolleFehler, minutenZahl,
+  // I1 (30.09.2026) : « la clôture du mois liste les écarts non vus » — la
+  // MÊME fonction que la file unique, pour qu'un écart compté ici soit le
+  // même que celui qu'on voit là-bas.
+  ungeseheneAbrechnungen } from "../abrechnung.js";
 
 /** Le mot d'un canal, d'un champ, d'un statut — des LIBELLÉS, jamais l'
  *  identifiant nu. Un `tt("praesenz")` chercherait une clé qui n'existe pas et
@@ -511,6 +515,33 @@ export default function Zeiterfassung({
   };
 
   // ------------------------------------------------------------
+  //  30.09.2026 · I1 (update 16) — LA CLÔTURE LISTE CE QUE LES TROIS N'ONT
+  //  PAS ENCORE VU, ET NE BLOQUE RIEN.
+  //
+  //  Le concept, mot pour mot : « La clôture du mois montre les écarts que les
+  //  trois n'ont pas encore vus » — et, deux phrases plus haut : « Ce regard
+  //  ne bloque pas la paie ; il la rend visible. » Les deux tiennent ensemble
+  //  ici : la liste s'affiche À CÔTÉ du bouton, et `abschlussSperre` n'est pas
+  //  touché. Un écran qui empêcherait de clore pour un regard manquant
+  //  contredirait la clause qu'il prétend servir.
+  //
+  //  POURQUOI ICI ET PAS DANS `src/modules/abschluss`. Cet écran tient DÉJÀ
+  //  `befunde` (les Zeitbefunde composés du mois) et `monat` ; c'est aussi lui
+  //  qui porte le bouton qui ferme le mois. Le brancher dans `abschluss`
+  //  aurait obligé cet autre module à recomposer les mêmes Zeitbefunde —
+  //  une seconde source pour un seul fait, et le premier correctif les aurait
+  //  fait diverger (c'est exactement le défaut que l'update 10 répare côté
+  //  Lohn).
+  //
+  //  `null` NE SE LIT PAS « RIEN À VOIR ». Tant que `befunde` n'a pas été
+  //  mesuré, `ungeseheneAbrechnungen` rend `null` et la bande dit
+  //  « nicht gemessen » au lieu d'un silence qu'on prendrait pour un feu vert.
+  // ------------------------------------------------------------
+  const ungesehen = useMemo(
+    () => ungeseheneAbrechnungen(befunde, { monat }),
+    [befunde, monat]);
+
+  // ------------------------------------------------------------
   //  LE CLAVIER. Les flèches déplacent le regard, Entrée déplie la case,
   //  Échap la replie. La décision est pure (`tastenZiel`) ; ici, seul le
   //  focus est posé.
@@ -563,6 +594,46 @@ export default function Zeiterfassung({
             onClick={abschliessen}>{tt("Monat abschließen")}</button>
         </div>
       </header>
+
+      {/* ============================================================
+          30.09.2026 · I1 (update 16, clause 222) — CE QUE LA CLÔTURE MONTRE
+          SANS L'EMPÊCHER.
+
+          « La clôture du mois montre les écarts que les trois n'ont pas
+          encore vus » · « Ce regard ne bloque pas la paie ; il la rend
+          visible. » La bande NOMME chaque écart — la personne, le jour, le
+          chantier, et QUI manque encore — et le bouton « Monat abschließen »
+          reste exactement aussi actif qu'avant. Elle ne paraît que sur un
+          mois : sur une semaine, « les écarts non vus du mois » n'aurait pas
+          de sujet.
+          ============================================================ */}
+      {monat ? (
+        <div className="ze-ungesehen" data-anker="ze-abschluss-ungesehen">
+          {ungesehen == null ? (
+            <span className="ze-unbekannt" data-anker="ze-abschluss-ungesehen-ungemessen">
+              {tt("Noch nicht gemessen — offene Blicke sind nicht gezählt.")}</span>
+          ) : ungesehen.length === 0 ? (
+            <span className="wchip green ze-chip" data-anker="ze-abschluss-ungesehen-keine">
+              {tt("Alle Abrechnungen sind angesehen")}</span>
+          ) : (<>
+            <span className="wchip amber ze-chip" data-anker="ze-abschluss-ungesehen-zahl">
+              {`${ungesehen.length} ${tt("Abrechnungen noch nicht von allen angesehen")}`}</span>
+            <span className="ze-abr-q" data-anker="ze-abschluss-ungesehen-frei">
+              {tt("Der Blick hält den Abschluss nicht auf.")}</span>
+            <ul className="ze-ungesehen-liste">
+              {ungesehen.map((u) => (
+                <li key={u.abrechnungId || u.id} data-anker="ze-abschluss-ungesehen-zeile">
+                  <b>{u.person.name || tt("ohne Namen")}</b>
+                  <span className="ze-abr-q">
+                    {[u.tag, u.baustelle, u.label].filter(Boolean).join(" · ")}</span>
+                  <span className="ze-abr-q" data-anker="ze-abschluss-ungesehen-offen">
+                    {`${tt("Offen")}: ${u.offen.map((r) => tt(ROLLE_WORT[r] || r)).join(", ")}`}</span>
+                </li>
+              ))}
+            </ul>
+          </>)}
+        </div>
+      ) : null}
 
       {/* Les filtres COLLENT sous l'en-tête : au téléphone, on descend une
           longue liste et on doit pouvoir la resserrer sans remonter. Chaque
@@ -1052,7 +1123,16 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
             {abw.minuten === 0 ? tt("keine Abweichung")
               : `${abw.minuten > 0 ? "+" : "−"} ${stundenWort(abw.minuten)}`}
           </span>
-          <span data-anker="ze-abr-euro">
+          {/* 30.09.2026 · I1 — L'EURO DIT SUR QUOI IL EST CALCULÉ.
+              `satzFuer` n'indexe que par `maId` : UN taux par personne. Or le
+              barème de la maison se compose (Grundlohn individuel + Zusatz du
+              code de la Schicht, cahier §6) et le code appartient à la
+              JOURNÉE. Le montant est donc calculé sur le Grundlohn. Le taire
+              ferait lire ce chiffre comme un total — faux pour tout homme qui
+              porte un Zusatz. Le title le nomme ; le chiffre reste. */}
+          <span data-anker="ze-abr-euro"
+            title={abw.euroCent == null ? undefined
+              : tt("Berechnet auf dem Grundlohn aus den Stammdaten — Funktionszuschläge sind nicht enthalten.")}>
             {abw.euroCent == null
               ? <span className="ze-unbekannt">{tt("unbekannt")}</span>
               : `${abw.euroCent > 0 ? "+" : abw.euroCent < 0 ? "−" : ""} ${euro(Math.abs(abw.euroCent) / 100)}`}
