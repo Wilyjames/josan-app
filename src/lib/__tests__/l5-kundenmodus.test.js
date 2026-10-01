@@ -428,7 +428,7 @@ async function abgelegt(typ = LNW_INFRAGO) {
 //  seule `kundenModusSchreiben` juge le mode, et la trace a pour acteur le
 //  compte de la session (le Sakra), le client restant nommé dans `name`.
 // ============================================================
-describe.skip("CHAÎNE · lignes ablage.js du rapport L5 (en attente de pose)", () => {
+describe("CHAÎNE · lignes ablage.js du rapport L5", () => {
   it("la porte du magasin juge le mode, marque le chemin, et la trace nomme le client acteur et le Sakra", async () => {
     const W = welt();
     vi.resetModules();

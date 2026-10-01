@@ -17,6 +17,7 @@ import { zaehlerFuerMenue, zaehlerUnvollstaendig } from "../lib/entscheidungen.j
 // absente y reste absente, et la file la rend « nicht gemessen ».
 import { weltFuerKoordination } from "../modules/koordination/sichten.js";
 import { wirdVomCacheGeleert } from "../lib/geraete-schluessel.js";
+import { kundenModusGemerkt } from "../lib/kundenmodus-sperre.js";
 import { LOGO } from "../lib/logo.js";
 // 03.09 (renvoi de la vague 2) : un NOM de chantier n est pas une adresse. Seul
 // point de passage autorise vers le carnet — il rend "" au lieu de deviner.
@@ -515,6 +516,8 @@ const SakraLnBereich=faul(()=>import("../modules/ln/components/SakraLnBereich.js
 // Mitarbeiter. À la demande : il tire DokumentAnsicht, jspdf et le pad ; il n'a
 // rien à faire dans le démarrage du téléphone.
 const MaDokument=faul(()=>import("../components/MaDokument.jsx"));
+// L5 §3.5 — le verrou du mode client : un rechargement retombe dessus.
+const KundenModusSperre=faul(()=>import("../components/KundenModus.jsx").then((m)=>({default:m.KundenModusSperre})));
 // 01.10.2026 · décision 32 (clause 289) — LA MAPPE DE LA SAKRA NE PÈSE PLUS SUR
 // LE DÉMARRAGE DE TOUS LES PROFILS. Le composant passe en paresseux comme
 // MaDokument ; la fonction `sakraMappe` se charge à la demande dans MA (voir
@@ -557,6 +560,7 @@ const LohnBereich=faul(()=>import("../modules/lohn/components/LohnBereich.jsx"))
 const KonditionenGueltigAb=faul(()=>import("../modules/lohn/components/KonditionenGueltigAb.jsx"));
 const TeamleiterBereich=faul(()=>import("../modules/koordination/components/TeamleiterBereich.jsx"));
 const GfCockpit=faul(()=>import("../modules/koordination/components/GfCockpit.jsx"));
+const AssistentFrage=faul(()=>import("../modules/assistent/components/AssistentFrage.jsx"));
 const TodoEcke=faul(()=>import("../modules/todo/components/TodoEcke.jsx"));
 // 30.09.2026 · D5 (clause 219) — L'AUFGABE-PANEL (F6, section 5 n°10) ENTRE
 // DANS LA VUE « MEINE AUFGABEN ». Il est monté par `AufgabeSchirm`, qui lit le
@@ -586,6 +590,7 @@ const MaterialLage=faul(()=>import("../modules/material/components/MaterialLage.
 // donc un composant qu'il réexporte entre dans le morceau de démarrage et le
 // `faul()` devient un INEFFECTIVE_DYNAMIC_IMPORT de plus.
 const MaterialLageVerbrauch=faul(()=>import("../modules/material/components/MaterialLageVerbrauch.jsx"));
+const MaterialVerbrauchsart=faul(()=>import("../modules/material/components/MaterialVerbrauchsart.jsx"));
 // §6.1/§6.5 : la prévision du besoin et la cascade d'une annulation — la
 // logique est pure et testée, elle s'appelle là où le geste a lieu.
 import { bedarfPrognose, stornoKaskade } from "../modules/material/bestandslage.js";
@@ -889,6 +894,7 @@ export default function App({account,onSignOut}={}){
   const[session,setSession]=useState(null);
   const[viewAsMa,setViewAsMa]=useState(null);   // Master/Chefin : voir la vue d'un Mitarbeiter précis
   const[welcome,setWelcome]=useState(null);     // accueil premium à la connexion
+  const[kundenSperre,setKundenSperre]=useState(()=>kundenModusGemerkt()); // L5 §3.5 : un rechargement retombe sur le verrou
   const welcomedRef=useRef(false);
   // 03.09.2026 (soir) · K-1728 — le déclencheur d'échéance au BOOT.
   const ablaufGemeldetRef=useRef(false);
@@ -2696,6 +2702,11 @@ export default function App({account,onSignOut}={}){
     await import("../lib/demoWeltRest.js").then((m)=>m.seedeDemoRest(d)).catch((e)=>console.warn("[demo] Rest",e)); // 11.09.2026 : le semis du reste (toute l app)
     toast("Demo geladen — alle Rollen & Szenarien aktiv (Rollen-PINs 1111–7777, Master 2026)");};
 
+  if(kundenSperre)return<div className="app-bg"><style>{css}</style>
+    <KundenModusSperre gemerkt={kundenSperre}
+      gastgeberPruefen={async(pw)=>(await import("../lib/kundenmodus-gastgeber.js")).gastgeberPruefen(pw)}
+      onAbmelden={()=>{if(onSignOut)onSignOut();else{setScreen("landing");setSession(null);setKundenSperre(null);}}}
+      onVerlassen={()=>setKundenSperre(null)}/></div>;
   if(!loaded)return<div className="boot"><style>{css}</style>
     <div className="boot-c">
       <img className="boot-logo" src="/logo.png" alt="Josan Cockpit"/>
@@ -4730,7 +4741,7 @@ function Dispo(props){
             l'écran où un point ouvert se traite ; sans lui les chiffres du
             panneau ne mènent nulle part (même contrat qu'au Cockpit). */}
         {view==="monat"&&<MonatView {...props} goto={go}/>}
-        {view==="plan"&&<PlanEdit {...props} week={week} planZiel={planZiel}/>}
+        {view==="plan"&&<PlanEdit {...props} week={week} planZiel={planZiel} oeffneZiel={oeffneZiel}/>}
         {view==="quartal"&&<QuartalView data={data} openWeek={(i)=>{setWi(i);go("plan");}}
           anlegen={props.addWeek?(mon)=>{props.addWeek(mon);go("plan");}:null}/>}
         {view==="bilanz"&&(week?<Bilanz week={week} sd={data.stammdaten} drole={drole}/>:<KeineWoche go={go}/>)}
@@ -4952,7 +4963,8 @@ function Dispo(props){
             les champs stockés d'un Nachtrag). Le nom vient d'ici, de la même
             source que les zones de signature de la Phase C (l. 4120). */}
         {view==="projekte"&&<ProjekteBereich data={data} drole={drole}
-          akteur={unterzeichnerName(props.account?.email,props.dispoProfiles)} toast={props.toast}/>}
+          akteur={unterzeichnerName(props.account?.email,props.dispoProfiles)} toast={props.toast}
+          verf={props.verf} antraege={props.antraege} qualis={props.qualis&&props.qualis.length?props.qualis:null}/>}
         {view==="stamm"&&<Stammdaten {...props} onExport={props.onExport} onImport={props.onImport}/>}
         {/* 04.09.2026 — LE JOURNAL DE SON PROPRE DOMAINE (audit des écrans,
             §« aucun écran de Verlauf pour … verwaltung … alors que les
@@ -5561,7 +5573,7 @@ const VU_KANDIDATEN=10;
 export { ISTZEIT_PFLICHT_AB };
 function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise,conf,antraege,toast,fin,fuelwk,drole,verf,ist,qualis,lnState,setLnState,rechnreg,planZiel,setStammdaten,setIst,setQualis,
   // W5 (30.09.2026, clause 241 ②) — ce que la fusion n'a pas tranché.
-  planKonflikte,setPlanKonflikte,
+  planKonflikte,setPlanKonflikte,oeffneZiel=null,
   // I1 (update 16) — la carte des Befunds, avec le décompte du Lohn-Manager.
   // `null` quand l'hôte ne la passe pas : `karteOder` en fabrique alors une
   // sur le seul magasin qu'on a, et `magazine` le DIT — ce n'est pas un repli
@@ -9303,6 +9315,12 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         {rech?<> {tt("· Rechnungen (A-Nr. der Woche)")} <b>{euro(rech)}</b> {tt("· Saldo")} <b style={{color:saldo>=0?"#A5DBAA":"#E3A0A0"}}>{euro(saldo)}</b></>
           :<span style={{color:"#8894A2"}}> {tt("· noch keine Rechnung zu den A-Nummern dieser Woche")}</span>}
       </div>);})()}
+    {/* S8 — « Frage an Josan » : trois questions reconnues, répondues par les
+        fonctions qui servent déjà cet écran ; aucun modèle, rien ne sort de la maison. */}
+    <AssistentFrage sprache={LANG} beispiele={["wer_kann","ln_vorbereiten"]}
+      kontext={{drole,person:{name:akteurPerson(verlaufAkteur())||"",maId:""}}}
+      welt={()=>({data,ctxFuer:assistCtx,verfuegbarGelesen:verf!=null,lnState,kunden:null,zeitbefunde:null,ersatzKette:false})}
+      tueren={{sende:(n)=>notificationsRepository.sende(n),logEreignis,gehZu:(z)=>{if(oeffneZiel)oeffneZiel(z);}}}/>
     {/* U1.4 — PLANUNGSQUALITAET, EN NOMBRES. Chaque ligne dit combien de
         SCHICHTEN reparer et lesquelles ; un clic ouvre la premiere. Jamais
         de pourcentage : « 92 % de qualite » ne dit a personne quelle Schicht
@@ -13240,6 +13258,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
         schicht={verbrauchDaten.schicht}
         storniert={verbrauchDaten.storniert}
         verbrauchZeilen={verbrauchDaten.verbrauchZeilen}
+        inventar={mat.inventar}
         lesen={!kannMaterial}
         sperrGrund={kannMaterial?"":tt("Nur die Materialverwaltung darf einen Verbrauch bestätigen")}
         /* Le refus de la porte est RELEVÉ ici (toast) ET RELANCÉ : l'écran
@@ -13308,7 +13327,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
         <tbody>{inventar.filter(a=>invLager==="alle"||artikelLager(a)===invLager).map(a=>(<tr key={a.id}>
           <td className="b">{artikelLager(a)==="buero"&&<span title={tt("Büro & Firmen-Inventar")}>🏢 </span>}{a.name}{a.unterMindest&&<span className="wchip red" style={{marginLeft:6}}>{tt("nachbestellen")}</span>}</td>
           <td className="fns">{tt(matKategorieLabel(a.kategorie))}</td>
-          <td className="fns">{a.gruppe||"—"}</td>
+          <td className="fns">{a.gruppe||"—"}<div><MaterialVerbrauchsart artikel={a} lesen={!kannMaterial} sperrGrund={kannMaterial?"":"Nur die Materialverwaltung darf die Verbrauchsart eines Artikels festlegen"} onSetzen={async(art,grund)=>{try{return await mat.verbrauchsartSetzen(a.id,art,{wer:akteurPerson(verlaufAkteur()),grund,rolle:drole,schreibRechte:(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null});}catch(e){toast(tt(e&&e.message?e.message:String(e)),"err");throw e;}}}/></div></td>
           <td className="r mono">{a.bestand} {a.einheit}</td>
           <td className="r mono">{a.draussen||"–"}</td>
           {/* 09.08 : la casse a sa colonne. Sans elle, « Verfügbar » tombe
@@ -17104,6 +17123,10 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
         onGehZu={(z)=>{if(!z)return;if(z.tab)setTab(z.tab);
           if(z.weekTag){const i=data.weeks.findIndex(w=>w.tag===z.weekTag);if(i>=0)setWi(i);}
           if(z.block!=null&&z.tag!=null)setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});}}/>}
+      {tab==="heute"&&!maDokId&&<AssistentFrage sprache={LANG} beispiele={["was_fehlt"]}
+        kontext={{drole:null,person:{name,maId:(maPerson&&maPerson.maId)||""}}}
+        welt={()=>({mappe:sakraMappeFn?sakraMappeFn(data,name,{jetzt:new Date(),lnState,materialBeiMir:meinMaterial(maMat.inventar,maMat.bewegungen,name),welt:maWelt,materialJeKasten:maMaterialJeKasten,dokumente:maDokumente,person:maPerson}):null})}
+        tueren={{gehZu:(z)=>{if(!z)return;if(z.dokument){setMaDokId(z.dokument);return;}if(z.tab)setTab(z.tab);if(z.weekTag){const i=data.weeks.findIndex(w=>w.tag===z.weekTag);if(i>=0)setWi(i);}if(z.block!=null&&z.tag!=null)setSchichtZiel({block:z.block,tag:z.tag,t:Date.now()});}}}/>}
       {/* 30.09.2026 · M1 (Wortlaut 260, 263 ④⑤⑥) — LE DOCUMENT OUVERT PREND LA
           PLACE DE LA MAPPE. Sur un téléphone, deux écrans empilés font deux
           défilements et un pad qu'on perd de vue : la Mappe se retire pendant
@@ -17113,7 +17136,7 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
           n'entre pas au registre. */}
       {tab==="heute"&&maDokId&&<div data-anker="ma-dokument-tor">
         <MaDokument id={maDokId} dokumente={maDokumente} data={data} person={maPerson}
-          nurLesen={nurLesen} toast={toast}
+          nurLesen={nurLesen} toast={toast} onAbmelden={viewAs?null:onHome}
           onOeffnen={setMaDokId} onSchliessen={()=>setMaDokId(null)}/></div>}
       {/* n°110 : LE GROS WARNUNG du Mitarbeiters — LN et Tankbeleg. */}
       {tab==="heute"&&!maDokId&&<MaGrosseWarnung data={data} name={name} me={me}/>}

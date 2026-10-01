@@ -189,12 +189,15 @@ const setze = (liste, dok) => {
 // est inscrit dans `verlauf/__tests__/aktionen-balayage.js` (rang 0) ; il ne
 // s'appelle surtout PAS `spure`, que le balayage lirait comme un émetteur à
 // objet et sur lequel il ne récolterait rien, en silence.
-const dokumentSpur = (aktion, dok, extra) => {
+const dokumentSpur = (aktion, dok, extra, wer = null) => {
   try {
     logEreignis({
       aktion, domaene: "dateien",
       ref: dok ? { typ: "dokument", id: dok.id, version: dok.version, vorlage: dok.vorlage } : null,
       details: extra || null,
+      // L5, §3.5 et §6.2 — `wer` : le client qui signe sur l'appareil du Sakra
+      // est l'acteur, sous le rôle « Kunde » ; le Sakra est nommé dans les détails.
+      ...(wer && wer.akteur ? { akteur: wer.akteur, rolle: wer.rolle || null } : {}),
     });
   } catch { /* une trace qui échoue ne change pas le fait */ }
 };
@@ -852,7 +855,7 @@ const _ablageRoh = {
    *  HORS DU CHAMP DU GATE SWEEP, comme `unterschreiben`.
    *  ============================================================
    */
-  async korrekturAnfordern(id, { von = null, art = KORREKTUR_ANFRAGE_ART.MANAGER, zellen = null, grund = "", gabarit = null } = {}) {
+  async korrekturAnfordern(id, { von = null, art = KORREKTUR_ANFRAGE_ART.MANAGER, zellen = null, grund = "", gabarit = null, imAuftragVon = null } = {}) {
     const a = String(art || "").trim();
     if (!Object.values(KORREKTUR_ANFRAGE_ART).includes(a)) {
       return { refus: refus("korrektur_unbekannte_art", { art: a || null }) };
@@ -897,7 +900,10 @@ const _ablageRoh = {
       // Le choix du papier n'ouvre AUCUNE tâche, et le journal le dit : un
       // lecteur du Verlauf ne doit pas avoir à le redéduire.
       aufgabe: gelesen ? gelesen.aufgabe : null,
-    });
+      // L5, §3.5 — seulement pour les deux arts du client (correction, papier).
+      imAuftragVon: (a === KORREKTUR_ANFRAGE_ART.KUNDE || a === KORREKTUR_ANFRAGE_ART.PAPIER) ? akteurPerson(imAuftragVon) : null,
+    }, (a === KORREKTUR_ANFRAGE_ART.KUNDE || a === KORREKTUR_ANFRAGE_ART.PAPIER) && akteurPerson(imAuftragVon)
+      ? { akteur: person, rolle: "Kunde" } : null);
     return { dokument: neu, korrektur: eintrag, anfrage: gelesen, aufgabe: gelesen ? gelesen.aufgabe : null };
   },
 
@@ -1593,6 +1599,8 @@ const _ablageRoh = {
     // 01.10.2026 · concept LN digital §6.2 et §6.3 — les preuves du geste et la
     // révision sur laquelle l'écran travaille.
     ereignisId = "", zeit = "", angaben = null, revision = null,
+    // L5, §3.5 — la session du mode client (`kundenModusSitzung`), ou `null`.
+    kundenModus = null,
   } = {}) {
     const liste = await lies();
     const dok = liste.find((d) => d.id === String(id || "").trim());
@@ -1627,7 +1635,7 @@ const _ablageRoh = {
     const r = unterschreibenAufObjekt(dok, zonenVon(gabarit), {
       zone, person, bild, kundenName, einsaetze,
       zeit: String(zeit || "").trim() || empfangAm,
-      ereignisId, empfangAm, angaben,
+      ereignisId, empfangAm, angaben, kundenModus,
       // §6.2, nachtrag 3 — l'empreinte du contenu PRÉSENTÉ : celle du PDF
       // libéré, à défaut celle du dernier tirage rangé. Pas un second hachage.
       inhaltEmpreinte: praesentierteEmpreinte(dok),
@@ -1699,7 +1707,11 @@ const _ablageRoh = {
       // signer de la main est compté ici aussi.
       dossierVollstaendig: r.stand ? r.stand.dossierVollstaendig : null,
       papierOffen: r.stand && r.stand.papierOffen ? r.stand.papierOffen.length : null,
-    });
+      // L5, §3.5 — « deux personnes restent distinguées » : le client sous le
+      // nom qu'il a déclaré est l'acteur, le Sakra est nommé à part.
+      imAuftragVon: u.von || null,
+      modus: u.modus || null,
+    }, u.von ? { akteur: u.name, rolle: "Kunde" } : null);
     return {
       dokument: fertig, vollstaendig: r.vollstaendig, stand: r.stand,
       // Sans identifiant d'événement, la porte ne peut pas rendre un nouvel
