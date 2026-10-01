@@ -58,12 +58,21 @@ export const probe = {
 
     const carte = await evaluateGeduldig(page, () => {
       const tx = (e) => (e && (e.textContent || "").replace(/\s+/g, " ").trim()) || "";
-      const cartes = [...document.querySelectorAll("[data-anker='postfach.karte'], .bp-karte, .bp-card, article, section")]
-        .filter((c) => /VT2609-B01/.test(tx(c)) && c.querySelector("button"));
-      const c = cartes.sort((a, b) => tx(a).length - tx(b).length)[0];
-      if (!c) return { ok: false, grund: "aucune carte B01 avec un bouton", vus: cartes.length };
-      const b = [...c.querySelectorAll("button")].find((x) => /^Akte$|Akte öffnen|Dossier/i.test(tx(x)) && !x.disabled);
-      if (!b) return { ok: false, grund: "aucun bouton Akte sur la carte", boutons: [...c.querySelectorAll("button")].map((x) => tx(x).slice(0, 24)).slice(0, 12) };
+      // Premier tour : la plus petite boite qui portait « VT2609-B01 » et un
+      // bouton etait la carte des DEPOTS (Leistungsnachweis, Rechnung,
+      // Tankbeleg…), pas celle du chantier qui porte « Akte ». On cherche
+      // donc le BOUTON Akte lui-meme, dans n importe quelle boite qui nomme B01.
+      const boites = [...document.querySelectorAll("[data-anker='postfach.karte'], .bp-karte, .bp-card, article, section, div")]
+        .filter((c) => /VT2609-B01/.test(tx(c)) && tx(c).length < 4000);
+      let b = null, c = null;
+      for (const boite of boites) {
+        const k = [...boite.querySelectorAll("button")].find((x) => /\bAkte\b|Dossier/i.test(tx(x)) && !/anlegen/i.test(tx(x)) && !x.disabled);
+        if (k) { b = k; c = boite; break; }
+      }
+      if (!b) {
+        const tous = [...new Set(boites.flatMap((x) => [...x.querySelectorAll("button")].map((y) => tx(y).slice(0, 24))))];
+        return { ok: false, grund: "aucun bouton Akte dans aucune boite qui nomme B01", boutons: tous.slice(0, 30) };
+      }
       b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
       return { ok: true, carte: tx(c).slice(0, 160) };

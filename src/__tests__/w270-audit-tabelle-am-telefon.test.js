@@ -98,6 +98,77 @@ describe("UNITÉ · aucune coupure de mot n'a été introduite pour y arriver", 
   });
 });
 
+// ============================================================
+//  LA PASTILLE FENDUE EN DEUX MOITIÉS D'OVALE (même journée, même écran).
+//
+//  Mesurée à 480 px : quatre pastilles sur quarante-quatre se cassaient sur
+//  deux lignes, les trois « NICHT BEWERTET » de la table et le « NICHT
+//  VOLLSTÄNDIG » du Nachweis-Paket. Un `span` en `inline` se fragmente, et
+//  `box-decoration-break` vaut `slice` : chaque moitié reçoit la moitié de la
+//  pilule. L'avertissement le plus important de la section se lisait donc en
+//  deux morceaux, dans un ovale coupé.
+//
+//  ELLE AVAIT ÉCHAPPÉ À LA REVUE PARCE QU'ELLE N'ARRIVE PAS PARTOUT. Balayage
+//  au pixel : la fente vit entre 213 et 270 px de conteneur, puis entre 411 et
+//  498. À 375 px le conteneur mesure 334 et passe entre les deux. C'était un
+//  intervalle heureux, pas une garde — et trois largeurs mesurées ne le
+//  trouvent pas, ce qui est la leçon de la journée.
+//
+//  ET LA PREMIÈRE RÉPARATION EN A CASSÉ UNE AUTRE : `inline-block` rend la
+//  pastille entière, mais sa largeur minimale devient son plus long mot PLUS
+//  son rembourrage, 74 px passent à 82, et la table redébordait de 7 px à
+//  375 px. Les deux se tiennent, et les deux se mesurent ensemble.
+// ============================================================
+const pileChipTable = () => ([
+  { tag: "div", classes: ["akt-tab-wrap"], attrs: {} },
+  { tag: "table", classes: ["akt-tab"], attrs: { "data-anker": "akte.audit-zeilen" } },
+  { tag: "td", classes: [], attrs: {} },
+  { tag: "span", classes: ["wchip", "slate"], attrs: {} },
+]);
+const pileChipPaket = () => ([
+  { tag: "div", classes: ["akt-klein", "akt-quelle"], attrs: { "data-anker": "akte.audit-paket-stand" } },
+  { tag: "span", classes: ["wchip", "amber"], attrs: {} },
+]);
+/** Une pastille d'ailleurs : celle du bilan, qui ne porte aucune des deux ancres. */
+const pileChipVoisine = () => ([
+  { tag: "div", classes: ["akt-klein"], attrs: {} },
+  { tag: "span", classes: ["wchip", "amber"], attrs: {} },
+]);
+
+describe("UNITÉ · une pastille ne se fend pas en deux moitiés de pilule", () => {
+  it("les deux pastilles de cet écran sont des boîtes, à toutes les largeurs", () => {
+    // `inline-block` ne se fragmente pas : la pilule entoure son texte replié
+    // au lieu d'être coupée en son milieu.
+    for (const breite of [320, 375, 480, 768, 1280]) {
+      expect(R.wert(R.rechnen(pileChipTable(), { breite }), "display"), `table à ${breite}`).toBe("inline-block");
+      expect(R.wert(R.rechnen(pileChipPaket(), { breite }), "display"), `paquet à ${breite}`).toBe("inline-block");
+    }
+  });
+
+  it("TÉMOIN — une pastille d'ailleurs garde son display, la règle ne déborde pas de cet écran", () => {
+    // Posée sur `.wchip` elle-même, la correction ferait gagner deux pixels de
+    // hauteur aux dix-sept pastilles `inline` de la seule page mesurée, et
+    // jusqu'à neuf à leurs parents : un padding vertical pousse la ligne en
+    // `inline-block` et pas en `inline`. Ce choix appartient à qui tient
+    // `.wchip`, pas à cet écran, et ce témoin empêche de le prendre en passant.
+    expect(R.wert(R.rechnen(pileChipVoisine(), { breite: 480 }), "display")).not.toBe("inline-block");
+  });
+
+  it("au téléphone, la pastille de la TABLE se resserre pour ne pas élargir sa colonne", () => {
+    // 74 px redevenus 74 : la pilule reste entière ET la colonne ne bouge pas.
+    expect(R.px(R.rechnen(pileChipTable(), { breite: 375 }), "padding-left")).toBe(4);
+    expect(R.px(R.rechnen(pileChipTable(), { breite: 375 }), "padding-top")).toBe(3);
+  });
+
+  it("celle du PAQUET n'est pas resserrée : elle ne vit dans aucune colonne", () => {
+    expect(R.px(R.rechnen(pileChipPaket(), { breite: 375 }), "padding-left")).toBe(8);
+  });
+
+  it("et au-dessus de 430 px, la table garde le rembourrage de la maison", () => {
+    expect(R.px(R.rechnen(pileChipTable(), { breite: 768 }), "padding-left")).toBe(8);
+  });
+});
+
 describe("UNITÉ · le cadre garde sa sortie, elle n'a pas été retirée", () => {
   it("le cadre défile encore à l'horizontale, pour les largeurs que 4 px ne sauvent pas", () => {
     // À 320 px il manque encore 54 px : la sortie est la seule réponse, et la
