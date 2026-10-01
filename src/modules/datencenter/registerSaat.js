@@ -127,7 +127,7 @@ function zuPruefen(eintraege) {
  *  que si toutes les sources ont répondu ET que rien n'a été refusé : le semis
  *  ne s'annonce jamais complet sur une lecture partielle.
  */
-export async function registerSaen({ weeks = [], dry = true, von = null, jetzt = null } = {}) {
+export async function registerSaen({ weeks = [], dry = true, von = null, jetzt = null, module = null } = {}) {
   const am = jetzt || new Date().toISOString();
   const [quellen, einstellungen, statusOverlay] = await Promise.all([
     datencenterRepository.quellen(),
@@ -143,7 +143,14 @@ export async function registerSaen({ weeks = [], dry = true, von = null, jetzt =
   const gemeinsam = { quellen, weeks, einstellungen, statusOverlay: statusOverlay || {} };
   const sichtbar = leseDatencenter({ ...gemeinsam, papierkorb: false });
   const korb = leseDatencenter({ ...gemeinsam, papierkorb: true });
-  const eintraege = [...sichtbar.eintraege, ...korb.eintraege];
+  // K2 · UN DOMAINE À LA FOIS (mission K2 ① : « jamais plus d'un à la
+  // fois »). `module` restreint le semis aux pièces de ces modules d'origine
+  // (`tb`, `anf` pour les Tankbelege) ; `null` garde le semis complet de K1.
+  // Le préfixe d'origine est lu, jamais la catégorie : la couche d'affichage
+  // peut reclasser une pièce, elle ne change pas d'où elle vient.
+  const nurModule = Array.isArray(module) && module.length ? new Set(module) : null;
+  const eintraege = [...sichtbar.eintraege, ...korb.eintraege]
+    .filter((e) => !nurModule || (e.herkunft && nurModule.has(e.herkunft.modul)));
   const stand = sichtbar.stand;
 
   const stuecke = eintraege.map((e) => ausLeserEintrag(e, { jetzt: am, von })).filter(Boolean);
@@ -157,6 +164,7 @@ export async function registerSaen({ weeks = [], dry = true, von = null, jetzt =
   const bericht = {
     trocken: !!dry,
     gelesenAm: am,
+    module: nurModule ? [...nurModule] : null,
     quellen: { fehlende: stand.fehlendeQuellen },
     jeQuelle: vorab.jeQuelle,
     zuPruefen: zuPruefen(eintraege),

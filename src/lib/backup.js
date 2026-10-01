@@ -193,6 +193,11 @@ export const ZUSATZ_BACKUP_KEYS = [
   // empreinte pesée au dépôt. Elles se sauvegardent toutes les deux,
   // séparément, parce que ce sont deux magasins et deux files.
   "state:dokumentregister", "state:dokumentregister_zeiger",
+  // 01.10.2026 · K2 : L'HISTOIRE DU CATALOGUE DES EXIGENCES
+  // (`modules/datencenter/katalogRepository.js`). Le catalogue se calcule ;
+  // son HISTOIRE, elle, ne se recalcule pas : la perdre, ce serait ne plus
+  // pouvoir dire avec quelle version d'une règle une décision passée a jugé.
+  "state:dokumentkatalog",
   // 30.09.2026 — Wortlaut 266 (L3) : LA CLÔTURE DOCUMENTAIRE D'UNE SEMAINE
   // (`modules/ln/postfachRepository.js`). Une décision datée, signée et
   // motivée, avec ses exceptions nommées ; la perdre, ce serait perdre la

@@ -40,6 +40,8 @@ import { MACHBARKEIT_ANKER, MACHBARKEIT_ANKER_GABARIT, MACHBARKEIT_WIRT_ANKER } 
 // prises invisibles aux recettes. Une copie finit toujours par retarder.
 import { UNTERKUNFT_ENTSCHEIDUNG_ANKER, UNTERKUNFT_UEBERSICHT_ANKER,
   UNTERKUNFT_HAEUSER_ANKER } from "../../src/modules/unterkunft/anker.js";
+// 01.10.2026 · K2 : les ancres du panneau du Nachweis-Paket, de LEUR source.
+import { DC_PAKET_ANKER, DC_PAKET_BAUTEIL } from "../../src/modules/datencenter/anker.js";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const RACINE = join(ICI, "..", "..");
@@ -1144,6 +1146,52 @@ const nkRegisterGemountet = appQuelle.includes("<NkRegister")
   && appQuelle.includes('view==="abweichungen"');
 
 // ------------------------------------------------------------
+//  K2 · 01.10.2026 : LE NACHWEIS-PAKET DEPUIS LE DATENCENTER.
+//
+//  Le panneau existe (`DatencenterNachweisPaket.jsx`), ses ancres viennent de
+//  LEUR source (`modules/datencenter/anker.js`). Sa porte est une ligne
+//  d'hôte dans `DatencenterView`, que K2 ne pose pas (l'écran se redessine
+//  ailleurs) : tant qu'elle manque, le registre ne l'affirme pas, et le
+//  script le dit. Relancer après la pose : l'écran entre seul.
+// ------------------------------------------------------------
+const DC_VIEW = "src/modules/datencenter/components/DatencenterView.jsx";
+const dcViewQuelle = readFileSync(join(RACINE, DC_VIEW), "utf8");
+const dcPaketGemountet = dcViewQuelle.includes("<" + DC_PAKET_BAUTEIL);
+if (dcPaketGemountet) schirme.push({
+  id: "datencenter-nachweis-paket",
+  titel: "Datencenter : le Nachweis-Paket d'un Kasten et d'une période, avec sa couverture",
+  geboren: "2026-10-01",
+  klausel: "267 (le Datencenter source de tout document), R16 du concept DB (le paquet), 268 (l'app ne décide pas : un export réussi n'est pas un dossier complet)",
+  phase: "K2 ⑤ (la couverture entre au paquet), K0 et K1 (le manifeste et sa somme)",
+  datei: "src/modules/datencenter/components/DatencenterNachweisPaket.jsx",
+  profile: ["master", "chefin", "teamleiter", "lnb", "verwaltung"],
+  tueren: [{
+    weg: "DATEN > Datencenter > « Nachweis-Paket »",
+    sicht: "datencenter", wirt: DC_VIEW, anker: ["datencenter.nachweis-paket"],
+  }],
+  anker: [...DC_PAKET_ANKER],
+  ankerGabarit: [],
+  rezepte: [
+    {
+      id: "dcnp-r1",
+      titel: "Le paquet porte sa couverture, et « vollständig » ne s'allume que sans lacune",
+      gesten: [
+        "Dans datencenter.nachweis-paket, choisir un Kasten dans datencenter.nachweis-paket.kasten, une période dans datencenter.nachweis-paket.von et datencenter.nachweis-paket.bis, puis presser datencenter.nachweis-paket.vorbereiten.",
+      ],
+      lesen: [
+        "datencenter.nachweis-paket.stand porte le nombre de pièces et de lacunes et la pastille « nicht vollständig » tant qu'une lacune existe ; datencenter.nachweis-paket.deckung dit le résultat de couverture et « n / m Schichten gedeckt » ; datencenter.nachweis-paket.offen nomme le jour de chaque Schicht encore ouverte ; datencenter.nachweis-paket.aussage dit qu'un export réussi n'est pas un dossier complet. Le fichier JSON descend, et son manifeste ne porte plus la lacune « deckung_nicht_bewertet ».",
+      ],
+    },
+    {
+      id: "dcnp-r2",
+      titel: "Sans choix, le bouton refuse en le disant",
+      gesten: ["Ouvrir datencenter.nachweis-paket sans rien choisir et survoler datencenter.nachweis-paket.vorbereiten."],
+      lesen: ["Le bouton est grisé et son title dit « Zuerst einen Kasten wählen. » ; après le choix du Kasten seul, « Zuerst den Zeitraum wählen. »."],
+    },
+  ],
+});
+
+// ------------------------------------------------------------
 //  QM2 · 01.10.2026 — L'ÉCRAN DU REGISTRE DES ÉCARTS.
 //
 //  Il est né d'un manque mesuré : le module portait ONZE opérations — les six
@@ -1527,7 +1575,7 @@ const alt = JSON.parse(readFileSync(ZIEL, "utf8"));
  *  chaque passage, et n'y rentrent que si la mesure le permet — sans quoi une
  *  inscription faite un jour survivrait au jour où sa porte disparaît, et le
  *  registre affirmerait une porte qui n'existe plus. */
-const BEDINGTE_IDS = ["ma-dokument", "ln-postfach", "pflichten-deckung", "machbarkeit"];
+const BEDINGTE_IDS = ["ma-dokument", "ln-postfach", "pflichten-deckung", "machbarkeit", "datencenter-nachweis-paket"];
 const neuIds = new Set([...schirme.map((s) => s.id), ...BEDINGTE_IDS]);
 const neu = {
   ...alt,
@@ -1560,6 +1608,12 @@ if (!nkRegisterGemountet) {
     + "(src/modules/audit/components/NkRegister.jsx), sa feuille, ses mots dans les six "
     + "langues et son banc a dix-sept cas aussi ; sa porte appartient a l'integrateur "
     + "(entree de menu et ligne d'hote). Relancer ce script apres : l'ecran entrera seul.");
+}
+if (!dcPaketGemountet) {
+  console.log("datencenter-nachweis-paket N'EST PAS au registre : " + DC_VIEW + " ne monte pas encore "
+    + "<" + DC_PAKET_BAUTEIL + ">. Le panneau existe (src/modules/datencenter/components/"
+    + "DatencenterNachweisPaket.jsx), sa logique et son banc aussi ; sa porte est une ligne d'hôte "
+    + "(rapport K2). Relancer ce script après : l'écran entrera seul.");
 }
 if (!maDokumentGemountet) {
   console.log("ma-dokument N'EST PAS au registre : src/legacy/App.jsx ne monte pas encore "
