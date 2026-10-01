@@ -86,9 +86,26 @@ export default function LnwTab({
 
   // Les chantiers de la SEMAINE affichée, comme partout ailleurs dans cet
   // écran — c'est là qu'on arrive, et c'est là qu'on cherche.
-  const baustellen = useMemo(
-    () => postfachBaustellen(weeks).filter((b) => !week || b.weekTag === week.tag),
-    [weeks, week]);
+  // 01.10.2026 · lu sur le staging par la fenêtre 4 : le sélecteur portait
+  // « VT2609-B04 Saarbrücken · Saarbahn GmbH · 28.09.26 » TROIS fois. La
+  // liste rend un Kasten par ligne, et un chantier à trois Kästen dans la
+  // semaine y entrait trois fois, sous le même libellé. Or la préparation
+  // couvre le CHANTIER entier (clause 237) : les trois choix menaient au même
+  // endroit, et rien ne disait lequel prendre. Un chantier, une ligne : le
+  // premier Kasten de chaque libellé porte le choix. Deux Kästen qui diffèrent
+  // par le nom, le Kunde ou le début restent deux lignes.
+  const baustellen = useMemo(() => {
+    const gesehen = new Set();
+    return postfachBaustellen(weeks)
+      .filter((b) => !week || b.weekTag === week.tag)
+      .filter((b) => {
+        const zeichen = [clean(b.title), clean(b.kunde), b.von || ""].join("|");
+        if (!clean(b.title)) return true;          // sans nom : on ne fusionne rien
+        if (gesehen.has(zeichen)) return false;
+        gesehen.add(zeichen);
+        return true;
+      });
+  }, [weeks, week]);
 
   const [sel, setSel] = useState("");
   const gewaehlt = useMemo(

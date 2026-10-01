@@ -32,6 +32,14 @@ const KURZ = Object.freeze({
   [VERBRAUCHSART.DAUERHAFT]: "Dauerhaft",
 });
 
+/** 01.10.2026 · audit de rendu : la fiche n'est pas lue (absente, une liste,
+ *  ou sans identifiant). La cellule le DIT au lieu de composer une ancre
+ *  « mat-verbrauchsart-undefined » et une pastille « nicht angegeben » pour
+ *  un article qu'elle n'a pas : un inconnu ne se montre pas comme un défaut. */
+export const ARTIKEL_UNGELESEN_TEXT = "Artikel nicht gelesen: Verbrauchsart unbekannt";
+const istFiche = (a) => a != null && typeof a === "object" && !Array.isArray(a)
+  && a.id != null && String(a.id) !== "";
+
 /** Un nombre tel que la maison l'écrit : la virgule décimale. */
 const zahl = (n) => String(Math.round(Number(n) * 100) / 100).replace(".", ",");
 
@@ -45,7 +53,9 @@ const zahl = (n) => String(Math.round(Number(n) * 100) / 100).replace(".", ",");
 export default function MaterialVerbrauchsart({ artikel, lesen = false, sperrGrund = "", onSetzen = null }) {
   const [laeuft, setLaeuft] = useState(false);
   const [fehler, setFehler] = useState("");
-  if (!artikel) return null;
+  if (!istFiche(artikel)) {
+    return <span className="wchip amber" data-anker="mat-verbrauchsart-ungelesen">{tt(ARTIKEL_UNGELESEN_TEXT)}</span>;
+  }
   const art = verbrauchsartVon(artikel);
   const k = art == null ? "null" : art;
   const hinweis = art == null ? hinweisAusKategorie(artikel) : null;

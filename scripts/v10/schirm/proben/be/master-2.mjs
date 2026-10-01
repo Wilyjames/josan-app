@@ -2093,11 +2093,24 @@ export const GESTE = {
     const frei = await keineModaleOffen(page);
     if (!frei.ok) return { statut: "BLOCKED", lu: frei.gelesen, grund: frei.grund };
 
-    const werkzeuge = await werkzeugeLesen(page, SEK.sicherung);
-    if (!werkzeuge) return { statut: "BLOCKED", lu: null, grund: "aucune section « DATENSICHERUNG & WIEDERHERSTELLUNG » (💾) sur l ecran Diagnose" };
+    // 01.10.2026 (clause 310, PLAN-42 fiche 27) — LA CARTE D ABORD, LA BARRE
+    // ENSUITE, ET LA BARRE ATTENDUE. Le bouton ↩ et la ligne ↩ naissent du
+    // meme `vorWh`, charge par un effet ASYNCHRONE de DiagnoseView. La barre
+    // etait lue une fois, AVANT que `sicherungKarteLesen` (1,5 s au moins)
+    // n ait laisse l effet se poser : le 26.09 la barre ne portait que deux
+    // outils, la carte relue ensuite la ligne ↩, et la recette a conclu a une
+    // contradiction de l ecran. On lit la carte, puis on attend (20 s au plus)
+    // que la barre DISE la meme chose qu elle ; la contradiction n est jugee
+    // que si elle persiste.
     const karteVorher = await sicherungKarteLesen(page);
-    const knopf = werkzeuge.find((w) => w.text.indexOf("↩") === 0) || null;
     const zeile = karteVorher ? karteVorher.vorWiederherstellung : null;
+    let werkzeuge = await werkzeugeLesen(page, SEK.sicherung);
+    for (let i = 0; i < 40 && werkzeuge && !!werkzeuge.find((w) => w.text.indexOf("↩") === 0) !== !!zeile; i++) {
+      await warten(500);
+      werkzeuge = await werkzeugeLesen(page, SEK.sicherung);
+    }
+    if (!werkzeuge) return { statut: "BLOCKED", lu: null, grund: "aucune section « DATENSICHERUNG & WIEDERHERSTELLUNG » (💾) sur l ecran Diagnose" };
+    const knopf = werkzeuge.find((w) => w.text.indexOf("↩") === 0) || null;
 
     // Le bouton et la ligne de la carte naissent du MEME `vorWh`
     // (DiagnoseView.jsx l.1073-1074 et l.1104) : l un sans l autre serait une
@@ -2269,19 +2282,28 @@ export const GESTE = {
     const frei = await keineModaleOffen(page);
     if (!frei.ok) return { statut: "BLOCKED", lu: frei.gelesen, grund: frei.grund };
 
-    const werkzeuge = await werkzeugeLesen(page, SEK.sicherung);
-    if (!werkzeuge) return { statut: "BLOCKED", lu: null, grund: "aucune section « DATENSICHERUNG & WIEDERHERSTELLUNG » (💾) sur l ecran Diagnose" };
+    // 01.10.2026 (clause 310, PLAN-42 fiche 27) : la carte D ABORD, puis la
+    // barre ATTENDUE jusqu a ce qu elle dise la meme suite que la carte (20 s
+    // au plus) ; les boutons naissent d effets asynchrones, une barre lue avant
+    // eux rendait une fausse contradiction. Voir master-backup-rueckgaengig.
     const karteVorher = await sicherungKarteLesen(page);
     // La suite des chemins de retour, des DEUX cotes : la barre d outils et la
     // carte. Les deux naissent des trois memes drapeaux dans le meme ordre
     // (DiagnoseView.jsx l.1067-1075 pour les boutons, l.1103-1110 pour les
     // lignes), donc elles doivent avoir la meme longueur et la meme suite de
     // pictogrammes. Si ce n est pas le cas, c est l ecran qui se contredit.
-    const rueckKnoepfe = werkzeuge.filter((w) => w.text.indexOf("↶") === 0 || w.text.indexOf("↩") === 0);
     const rueckZeilen = (karteVorher && karteVorher.rueckzeilen) || [];
     const sigelVon = (t) => String(t || "").slice(0, 2).trim().charAt(0);
-    const folgeKnoepfe = rueckKnoepfe.map((w) => sigelVon(w.text)).join("");
     const folgeZeilen = rueckZeilen.map((z) => sigelVon(z)).join("");
+    const rueckVon = (ws) => (ws || []).filter((w) => w.text.indexOf("↶") === 0 || w.text.indexOf("↩") === 0);
+    let werkzeuge = await werkzeugeLesen(page, SEK.sicherung);
+    for (let i = 0; i < 40 && werkzeuge && rueckVon(werkzeuge).map((w) => sigelVon(w.text)).join("") !== folgeZeilen; i++) {
+      await warten(500);
+      werkzeuge = await werkzeugeLesen(page, SEK.sicherung);
+    }
+    if (!werkzeuge) return { statut: "BLOCKED", lu: null, grund: "aucune section « DATENSICHERUNG & WIEDERHERSTELLUNG » (💾) sur l ecran Diagnose" };
+    const rueckKnoepfe = rueckVon(werkzeuge);
+    const folgeKnoepfe = rueckKnoepfe.map((w) => sigelVon(w.text)).join("");
     if (folgeKnoepfe !== folgeZeilen) {
       return { statut: "FAIL", lu: { werkzeuge: werkzeuge.map((w) => w.text), karte: karteVorher, folge_knoepfe: folgeKnoepfe, folge_zeilen: folgeZeilen },
         grund: `la carte 💾 offre les chemins de retour « ${folgeKnoepfe || "aucun"} » dans sa barre d outils et en annonce « ${folgeZeilen || "aucun"} » dans son tableau : les boutons et les lignes naissent des trois memes points de restauration, un ecart entre eux veut dire qu on propose un retour sans dire ou il ramene, ou l inverse` };

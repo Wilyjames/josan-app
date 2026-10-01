@@ -766,7 +766,9 @@ export const GESTE = {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const austritt = [...document.querySelectorAll(".mahead-r button.iconbtn")].pop() || null;
       const tabs = [...document.querySelectorAll("nav.tabbar button")];
-      const chat = tabs[2] || null;
+      // 01.10.2026 (clause 310) : par l ANCRE, le rang 2 est « Stunden »
+      // depuis que « Heute » est entre en tete (30.09).
+      const chat = document.querySelector('nav.tabbar button[data-anker="ma-tab-chat"]');
       const band = app.querySelector(".ma-nurlesen");
       const lang = app.querySelector("select.ma-lang");
       return {
@@ -793,7 +795,9 @@ export const GESTE = {
     //    les Anträge parmi les ~60 commandes : l onglet est ouvert (lecture
     //    pure — MaAntraege ne lit que ses propres demandes) et le bouton du
     //    huitieme depot, vise par son `data-testid`, doit etre ferme.
-    await page.evaluate(() => { const t = [...document.querySelectorAll("nav.tabbar button")][4]; if (t) t.click(); });
+    //    01.10.2026 (clause 310) : l onglet par son ANCRE `ma-tab-antr` ; le rang 4
+    //    ouvre « Material » depuis que « Heute » est entre en tete (30.09).
+    await page.evaluate(() => { const t = document.querySelector('nav.tabbar button[data-anker="ma-tab-antr"]'); if (t) t.click(); });
     const antraege = await abwarten(page, () => {
       const b = document.querySelector("[data-testid=antrag-sonstige]");
       if (!b) return null;
@@ -811,7 +815,7 @@ export const GESTE = {
     //    `if(seg!=="dispo"||!me||!quittiert)return`. Le Schwarzes Brett est
     //    monte hors du segment, on compte donc ses boutons `.ma-an-f` : sous
     //    `quittiert === false` il n y en a AUCUN (grep « ma-an-f » dans MaAnschlaege.jsx).
-    await page.evaluate(() => { const t = [...document.querySelectorAll("nav.tabbar button")][2]; if (t) t.click(); });
+    await page.evaluate(() => { const t = document.querySelector('nav.tabbar button[data-anker="ma-tab-chat"]'); if (t) t.click(); });
     const brett = await abwarten(page, () => {
       const w = document.querySelector(".ma-anschlaege");
       if (!w) return null;
@@ -823,7 +827,7 @@ export const GESTE = {
       };
     }, null, 12);
     const glockeNachher = await page.evaluate(() => {
-      const t = [...document.querySelectorAll("nav.tabbar button")][2];
+      const t = document.querySelector('nav.tabbar button[data-anker="ma-tab-chat"]');
       const b = t && t.querySelector(".tab-badge");
       return b ? String(b.innerText).replace(/\s+/g, " ").trim() : null;
     });

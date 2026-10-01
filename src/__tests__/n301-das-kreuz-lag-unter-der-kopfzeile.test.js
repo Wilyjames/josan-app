@@ -282,10 +282,28 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
         if (readFileSync(p, "utf8").includes("createPortal")) portails.push(p.slice(RACINE.length + 1).split("\\").join("/"));
       }
     })(RACINE);
-    expect(portails, "un portail de plus se justifie par écrit, ici").toEqual(["components/DateiVorschau.jsx"]);
+    // ============================================================
+    //  01.10.2026 · LE SECOND PORTAIL, ET SA RAISON ÉCRITE (mission L5,
+    //  fusionnée dans v2-socle). `components/KundenModus.jsx` est le mode
+    //  client : le téléphone du Sakra dans la main du Bauüberwacher. Son voile
+    //  doit couvrir TOUT l'écran, menu et cloche compris, sinon le client
+    //  atteint ce qu'il ne doit pas toucher (concept LN digital v1 §3.5). Posé
+    //  plus bas dans l'arbre, un `position: fixed` se ferait recadrer par le
+    //  premier ancêtre à `transform` ou à `backdrop-filter`, exactement le
+    //  défaut de ce n°301 et de la cloche du 12.09. Il se pose donc sur
+    //  `document.body`, comme l'aperçu, et son en-tête cite le n°301. Vérifié
+    //  ici comme le premier : la cible est le corps, et la raison est écrite.
+    // ============================================================
+    expect(portails.sort(), "un portail de plus se justifie par écrit, ici")
+      .toEqual(["components/DateiVorschau.jsx", "components/KundenModus.jsx"]);
     const quelle = readFileSync(join(RACINE, "components", "DateiVorschau.jsx"), "utf8");
     expect(quelle, "le portail vise l'écran, pas un conteneur quelconque").toMatch(/createPortal\(\s*voile\s*,\s*document\.body\s*\)/);
     expect(quelle, "et il dit pourquoi").toMatch(/backdrop-filter/);
+    const kunde = readFileSync(join(RACINE, "components", "KundenModus.jsx"), "utf8");
+    expect(kunde, "le voile du mode client vise l'écran, pas un conteneur quelconque")
+      .toMatch(/createPortal\(\s*node\s*,\s*document\.body\s*\)/);
+    expect((kunde.match(/createPortal\(/g) || []).length, "un seul appel, celui du voile").toBe(1);
+    expect(kunde, "et il dit pourquoi").toMatch(/n°301/);
   });
 });
 

@@ -300,8 +300,15 @@ export default function LnwVorbereitung({
               const dok = neuesDokument({ id: "vorschau", ...v.entwurf });
               const pflicht = offenePflicht(dok);
               const offen = offeneErgaenzungen(dok);
-              const schon = dokumente.find((d) => d && d.zeitraum
-                && d.zeitraum.von === v.periode.von && d.zeitraum.bis === v.periode.bis);
+              // 01.10.2026 · clause 310, constats des sondes U : (1) la liste
+              // peut arriver `null` pendant qu'elle se lit, et le défaut `= []`
+              // ne couvre pas `null` : `.find` tombait. (2) L'appariement ne
+              // regardait que le Zeitraum : la préparation d'un AUTRE chantier
+              // de même période passait pour celle-ci. La Baustelle compte.
+              const liste = Array.isArray(dokumente) ? dokumente : [];
+              const schon = liste.find((d) => d && d.zeitraum
+                && d.zeitraum.von === v.periode.von && d.zeitraum.bis === v.periode.bis
+                && (!baustelleKey || !Array.isArray(d.baustellen) || d.baustellen.includes(baustelleKey)));
               return (
                 <div className="lnwv-periode" key={v.periode.von + "_" + v.periode.bis}
                   data-testid={"lnwv-periode-" + v.periode.von}>

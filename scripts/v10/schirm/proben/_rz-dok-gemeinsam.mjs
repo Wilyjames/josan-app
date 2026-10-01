@@ -241,14 +241,21 @@ export const WORTE = Object.freeze({
   rechteSektion: "SCHREIBRECHTE — WER DARF IN WELCHEM BEREICH SCHREIBEN",
   rechteZeile: "Dokumentation (erstellen & senden)",
   rechteStandard: "Standard",
-  //  La liste standard du domaine `dokumentation` (roles.js#SCHREIB_BEREICHE
-  //  l.942 : « chaque Abteilung » — les quatorze profils, sans exception),
-  //  rendue par les LIBELLÉS que la matrice affiche (DROLE_LABEL, roles.js l.19).
-  //  C'est elle qui dit à la recette du droit quand la case « Standard » peut
-  //  être cliquée sans rien détruire.
+  //  La liste standard du domaine `dokumentation` (roles.js#SCHREIB_BEREICHE :
+  //  « chaque Abteilung » — tous les profils, sans exception), rendue par les
+  //  LIBELLÉS que la matrice affiche (DROLE_LABEL). C'est elle qui dit à la
+  //  recette du droit quand la case « Standard » peut être cliquée sans rien
+  //  détruire.
+  //  01.10.2026 · QM1 — QUINZIÈME LIBELLÉ. Le Qualitätsmanagement entre ici
+  //  parce que la règle du domaine n'a pas changé : elle dit « chaque
+  //  Abteilung », et il en est une. Ce n'est pas une décision neuve, c'est la
+  //  même décision appliquée à un profil de plus. La copie suit la matrice ;
+  //  si elle s'en écartait, la recette du droit cliquerait « Standard » en
+  //  croyant ne rien détruire.
   rechteStandardRollen: ["Administrator", "Geschäftsführung", "Teamleiter", "Einsatzleitung",
     "Unterkunft", "Fahrgemeinschaft", "Statistiker", "Projektmanager", "Lohnbuchhaltung",
-    "Kraftstoff", "Fuhrpark", "Verwaltung", "Materialwirtschaft", "LN-Management"],
+    "Kraftstoff", "Fuhrpark", "Verwaltung", "Materialwirtschaft", "LN-Management",
+    "Qualitätsmanagement"],
   //  Les trois que `unentziehbar("dokumentation")` protège du coup (roles.js, Q9) :
   //  leurs cases sont `disabled` — une recette qui tenterait de les décocher
   //  mesurerait un clic sans effet.

@@ -3336,11 +3336,28 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
    éventuelle passe proprement à la ligne. */
 @media(max-width:760px){
  .sec-h{padding-right:6px}
+ /* 311 . le titre ne reclame plus la rangee ENTIERE : avec 1 1 100% il
+    poussait le pictogramme, qui est insecable, sur une ligne a lui tout seul.
+    Mesure du 01.10 a 375 px : .sec-n sur 32,3 px seul, puis le titre sur
+    347,6 px a la rangee suivante, et un en-tete de 122 px de haut (178 px a
+    320 px). La regle de base dit deja 1 1 auto : cette ligne etait la
+    surcharge, et c etait elle le defaut. La promesse du 18.07 (le titre
+    s affiche en ENTIER) tient toujours : elle est portee par white-space et
+    par overflow-wrap, pas par la pleine largeur. */
  .sec-h .sec-t{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
-   font-size:var(--fs-lg);flex:1 1 100%;padding-bottom:4px}
+   font-size:var(--fs-lg);flex:1 1 auto;padding-bottom:4px}
  .sec-h .sec-n{font-size:var(--fs-lg);padding:11px 4px 4px 14px}
- .sec-h>.grow{display:none}                 /* plus besoin du spacer : le titre prend toute la ligne */
- .sec-h button,.sec-h .btn,.sec-h .btn-ghost,.sec-h .btn-prim{margin:0 8px 8px auto!important}
+ .sec-h>.grow{display:none}  /* 311 . sur telephone c est le titre qui pousse, par son flex-grow */
+ /* 311 . UNE SEULE marge automatique pousse le groupe ; plusieurs le
+    DISPERSENT. Une marge auto absorbe l espace libre, et quand chaque bouton
+    en porte une, cet espace se PARTAGE entre elles. Mesure du 01.10 a 375 px :
+    Kategorien ordnen a x=57, Papierkorb a x=256, un trou de 65 px au milieu ;
+    a 320 px, trou de 37,4 px, et sur l en-tete a trois boutons le troisieme
+    partait seul a x=181,6, ni a gauche ni a droite. L auto ne va donc plus
+    qu au PREMIER. La marque de force disparait au passage : elle n avait plus
+    rien a battre, et l ecran du chat garde la sienne, plus specifique. */
+ .sec-h button,.sec-h .btn,.sec-h .btn-ghost,.sec-h .btn-prim{margin:0 8px 8px 0}
+ .sec-h button:first-of-type,.sec-h .btn:first-of-type,.sec-h .btn-ghost:first-of-type,.sec-h .btn-prim:first-of-type{margin-left:auto}
  .sec-h .wchip,.sec-h .conf-pill{margin:0 0 6px 14px}
 }
 
@@ -9435,6 +9452,75 @@ input[type=month].inp{width:calc(15ch + 44px)}
 [data-theme=dark] .ef-box-l{color:${C.primSoft}}
 [data-theme=dark] .ef-fuss{border-top-color:${C.shell3}}
 
+/* == REDESIGN-311-EF == l Entscheidungsfeld redessine, mesure avant et apres (fenetre 5, 01.10.2026)
+   ===================================================================
+   CE QUI A ETE MESURE, A L ECRAN, AVANT UNE SEULE LIGNE DE CSS.
+   A 375 px, page rechargee a la largeur : l en-tete COLLANT occupait
+   180 px des 812 px du telephone, la premiere carte 828 px — plus haute
+   que l ecran entier — et la file 9 742 px pour quinze faits. A 1440 px
+   la carte faisait 383 px et la file 3 996 px. Les dix fautes de l etalon
+   etaient structurellement absentes aux deux largeurs (aucun defilement
+   horizontal, aucun debordement, aucune pastille fendue, aucun mot coupe,
+   aucune cible sous 44 px) : ce bloc ne repare donc pas une casse, il
+   repare une DENSITE et une hierarchie.
+
+   TROIS CHANGEMENTS, CHACUN AVEC SA MESURE.
+
+   ① L EN-TETE COLLANT PERD SA PHRASE D AIDE (etalon 1.2). Elle valait
+      32 px sur 180, a chaque position de defilement, sur toutes les
+      largeurs. Elle n est pas perdue : elle passe en infobulle sur un
+      signe, et le composant la garde traduisible.
+
+   ② LA GRILLE DES FAITS SE MESURE ELLE-MEME. Les deux anciennes regles
+      de largeur (trois colonnes, puis deux sous 1020 px, puis une sous
+      430 px) sont remplacees par un plancher MESURE : le pire contenu
+      insecable de cet ecran demande 143 px (un jeton de preuve en
+      chasse fixe), sur vingt et une paires relevees. Le plancher est
+      pose a 152 px — le cran de quatre pixels juste au dessus — et
+      auto-fit choisit alors tout seul : six colonnes a 1 043 px, deux a
+      326 px (159 px par cellule, seize de marge), une seule en dessous
+      de 312 px de carte. Aucun seuil invente : c est la faute n° 8 de
+      l etalon, et le nombre vient de la mesure.
+      Gain mesure : 246 px de grille a 375 px, environ 116 apres.
+
+   ③ UN SEUL GESTE PRINCIPAL PAR CARTE (etalon 1.3). Quatre boutons de
+      meme poids ne disent plus lequel est le geste ; il y en avait
+      SOIXANTE sur cette page. Oeffnen devient le bouton plein (la classe
+      existait deja), les trois autres restent en creux. Au telephone ils
+      ne s empilent plus en colonne : le principal prend la ligne, les
+      trois autres se partagent la suivante — leurs largeurs minimales
+      font 112, 98 et 93 px, soit 319 avec les ecarts, pour 326 px de
+      carte. Plus etroit, ils passent a la ligne au lieu de deborder.
+      Gain mesure : 200 px d actions a 375 px, 96 apres.
+
+   CE QUE CE BLOC NE TOUCHE PAS : aucun data-anker, aucune couleur hors
+   de C.*, aucune cascade forcee, aucune ombre neuve. Il ne fait que de
+   la mise en page. Le mot de la cascade forcee n est pas ecrit ici, et
+   ce n est pas une coquetterie : le banc de ce bloc le COMPTE par un
+   grep sur le fichier, commentaires compris, et il a rougi la premiere
+   fois que je l ai ecrit en promettant de ne pas m en servir.
+   AUCUN ACCENT GRAVE : styles.js est un GABARIT.
+   =================================================================== */
+.ef-info{display:inline-block;margin-left:6px;vertical-align:baseline;
+ font-size:var(--fs-sm);font-weight:400;color:${C.slate};cursor:help}
+.ef-info:focus-visible{outline:2px solid ${C.prim};outline-offset:2px;border-radius:999px}
+
+.ef-gitter{grid-template-columns:repeat(auto-fit,minmax(152px,1fr))}
+@media(max-width:1020px){
+  .ef-gitter{grid-template-columns:repeat(auto-fit,minmax(152px,1fr))}
+}
+
+.ef-akt>.ef-btn-stark{font-weight:700}
+@media(max-width:430px){
+  /* Le principal prend sa ligne ; les trois autres se partagent la
+     suivante et passent a la ligne d elles-memes si la place manque. */
+  .ef-gitter{grid-template-columns:repeat(auto-fit,minmax(152px,1fr));gap:8px}
+  .ef-akt{flex-direction:row;flex-wrap:wrap}
+  .ef-akt>.ef-btn{width:auto;flex:1 1 auto}
+  .ef-akt>.ef-btn-stark{flex:1 1 100%}
+}
+/* ---- fin REDESIGN-311-EF ---- */
+
 /* ===================================================================
    == ANKER-P2-PHASEC == LES SIX ECRANS DE LA PHASE C, RAFFINES
    29.09.2026 — clause 228 du Wortlaut, section 4C du concept, posee sur
@@ -10748,13 +10834,40 @@ input[type=month].inp{width:calc(15ch + 44px)}
    prenait TOUTE la largeur (672 px pour un champ de 110 px) ; heure, Kunde,
    A-Nr. et numéros s'empilaient un par ligne. L'enveloppe suit désormais son
    champ ; le Kunde prend la place qui reste ; sous 600 px une colonne. */
-.k2-dayh>.gf,.k2-rech>.gf{display:inline-flex;width:auto;flex:0 1 auto;min-width:0}
-.k2-dayh>.gf>.k2-in,.k2-rech>.gf>.k2-in{width:100%}
-.k2-dayh>.gf:has(>.k2-in.t){flex:0 0 132px}
-.k2-dayh>.gf:has(>.k2-in.s){flex:0 1 130px}
-.k2-dayh>.k2-in.grow,.k2-dayh>.gf:has(>.k2-in.grow),.k2-dayh>[data-anker="k2-kunde"]{flex:1 1 200px;min-width:160px}
-.k2-rech>.gf{flex:1 1 150px;max-width:230px}
-@media (max-width:600px){.k2-dayh>.gf,.k2-dayh>.gf:has(>.k2-in.t),.k2-dayh>.gf:has(>.k2-in.s),.k2-dayh>[data-anker="k2-kunde"],.k2-rech>.gf{flex:1 1 100%;max-width:none}.k2-dayh .k2-in{min-height:var(--tap)}}
+/* (01.10 soir, Wortlaut 311) Chaque champ vit dans une case .k2-feld qui porte
+   son étiquette : l'enveloppe .gf suit la case. */
+.k2-feld{display:inline-flex;flex-direction:column;gap:3px;min-width:0;flex:0 1 150px}
+.k2-feld::before{content:attr(data-l);font-size:var(--fs-xxs);font-weight:var(--fw-zahl);letter-spacing:.06em;
+  text-transform:uppercase;color:var(--tx-muted);padding-left:2px;line-height:1.2}
+.k2-feld>.gf,.k2-feld>.gf>.k2-in,.k2-feld .k2-in{width:100%;min-width:0}
+.k2-feld-gross{flex:1 1 220px}
+.k2-dayh{align-items:flex-end}
+.k2-dayh>.k2-dn,.k2-dayh>.wchip,.k2-dayh>.linkbtn{align-self:center}
+.k2-rech{align-items:flex-end;gap:var(--sp-2)}
+.k2-rech>.k2-rech-t{display:none}
+.k2-rech>.k2-feld{flex:1 1 150px;max-width:230px}
+.k2-logi{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin:var(--sp-2) 0}
+.k2-logi>.k2-feld{flex:1 1 260px}
+.k2-strip.k2-zusatz{background:var(--flaeche-tief);border:1px solid var(--linie-weich);border-radius:12px;margin:var(--sp-2) 0;padding:var(--sp-2) var(--sp-3)}
+.k2-zusatz .linkbtn{margin-left:auto;border:1px solid var(--linie-weich);border-radius:999px;padding:0 14px;min-height:36px;background:var(--flaeche-hoch);font-weight:var(--fw-stark)}
+@media (max-width:600px){
+  .k2-dayh>.k2-feld{flex:1 1 calc(50% - 8px)}
+  /* l'heure et l'A-Nr. partagent une ligne ; le Kunde, plus long, passe dessous. */
+  .k2-dayh>.k2-feld-gross{flex-basis:100%;order:5}
+  .k2-dayh>.linkbtn,.k2-dayh>button{order:6}
+  /* Les bandeaux du corps : l'icône reste À CÔTÉ de son champ (elle tombait
+     seule sur sa ligne, l'orphelin que l'étalon nomme). */
+  .k2-strip:not(.k2-zusatz):not(.st-banner){display:grid;grid-template-columns:auto minmax(0,1fr);align-items:center;column-gap:10px;row-gap:var(--sp-2)}
+  .k2-strip:not(.k2-zusatz):not(.st-banner)>.k2-rechnr{max-width:none}
+  /* Les sept jours tiennent sur une ligne, 44 px chacun. */
+  .k2-days{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:2px;padding-left:var(--sp-2);padding-right:var(--sp-2)}
+  .k2-days>.daychip{width:auto;min-width:0;min-height:var(--tap);padding:0}
+  .k2-rech>.k2-feld{flex:1 1 calc(50% - 8px);max-width:none}
+  .k2-rech>.k2-feld:first-of-type{flex-basis:100%}
+  .k2-logi>.k2-feld{flex-basis:100%}
+  .k2-feld .k2-in{min-height:var(--tap)}
+  .k2-zusatz .linkbtn{margin-left:0;flex:1 1 100%;min-height:var(--tap)}
+}
 /* L'en-tête du Kasten garde le nom lisible : il passe à la ligne plutôt que
    d'écraser le nom du chantier, et le choix Eigentum prend sa propre ligne
    quand la place manque (mesuré à 800 px : le nom tombait à « Baustellen-Nan »). */
@@ -10768,7 +10881,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .bei-seg{display:inline-flex;gap:2px;padding:3px;border-radius:999px;background:var(--bd-soft);border:1px solid ${C.line}}
 .bei-seg-b{min-height:36px;padding:0 14px;border:0;border-radius:999px;background:transparent;color:inherit;font:inherit;font-size:var(--fs-sm);font-weight:700;cursor:pointer;transition:background .15s,color .15s,box-shadow .15s}
 .bei-seg-b:hover{background:var(--flaeche-hoch)}
-.bei-seg-b.on{background:linear-gradient(135deg,${C.primSoft},${C.prim});color:#12253D;box-shadow:var(--sh-1)}
+.bei-seg-b.on{background:${C.primSoft};color:${C.ink};box-shadow:var(--sh-1)}
 .bei-seg-b:focus-visible{outline:2px solid ${C.prim};outline-offset:2px}
 .bei-firma .bei-firma-f{min-height:36px;width:16ch}
 .bei-folge-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
@@ -10790,15 +10903,15 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .kauf-wert{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
 .kauf-wert .gf,.kauf-wert>.inp{flex:1 1 100%;min-width:0}
 .kauf-wert .inp{min-height:var(--tap);width:100%}
-.kauf-plan{font-weight:700;color:var(--tx-body);overflow-wrap:anywhere}
+.kauf-plan{font-weight:700;color:var(--tx-body);overflow-wrap:break-word}
 .kauf-leer{color:var(--tx-muted);font-size:var(--fs-sm)}
 .kauf-mini{font-size:var(--fs-xs);color:var(--tx-muted)}
 .kauf-kunde-f{flex:1 1 100%}
 /* L'explication derrière une ⓘ : infobulle au survol et au focus. */
-.kauf-info{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;font-size:13px;font-weight:700;color:var(--tx-muted);cursor:help;text-transform:none;letter-spacing:0}
-.kauf-info:hover,.kauf-info:focus-visible{color:${C.primDeep};background:${C.primPale};outline:none}
+.kauf-info{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;font-size:var(--fs-xs);font-weight:700;color:var(--tx-muted);cursor:help;text-transform:none;letter-spacing:0}
+.kauf-info:hover,.kauf-info:focus-visible{color:var(--tx-body);background:${C.primPale};outline:none}
 .kauf-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (max-width:600px){.kauf-grid{grid-template-columns:minmax(0,1fr)}.kauf-feld.breit{grid-column:auto}.kauf-wert .bei-seg{width:100%}.kauf-wert .bei-seg-b{flex:1 1 0;min-height:var(--tap)}}
+@media (max-width:600px){.kauf-grid{grid-template-columns:minmax(0,1fr)}.kauf-feld.breit{grid-column:auto}.kauf-wert .bei-seg{width:100%}.kauf-wert .bei-seg-b{flex:1 1 auto;min-width:0;min-height:var(--tap);padding:0 8px}}
 .bei-fehler{background:${C.redSoft};color:${C.red};border-radius:10px;padding:10px 12px;font-size:var(--fs-sm);font-weight:700;overflow-wrap:break-word}
 @media(max-width:430px){
  .bei-wahl>.chip-pick{width:100%;justify-content:flex-start}
@@ -12048,6 +12161,72 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .kp-akt>button{width:100%;min-height:var(--tap);justify-content:center}
 }
 /* ---- fin ANKER-S4-KOMPASS ---- */
+
+/* == REDESIGN-311-KP == le Kompass redessine, mesure avant et apres (fenetre 5, 01.10.2026)
+   ===================================================================
+   CE QUI A ETE MESURE, A L ECRAN, AVANT UNE SEULE LIGNE DE CSS. Trois
+   choses, et aucune n etait une opinion.
+
+   ① LE BOUTON DE 1 090 PIXELS POUR UN MOT DE 81. A 1 440 px, le bouton
+      Oeffnen de chaque tache occupait TOUTE la largeur de sa carte,
+      treize fois et demie la place que son libelle demande, dix-huit
+      fois de suite sur la page. La cause n est pas dans ce bloc : la
+      classe .btn-prim de la maison porte width:100%, parce qu elle a ete
+      dessinee pour le bouton unique d un formulaire. Dans une FILE, le
+      meme bouton revient a chaque ligne et la page devient un mur. On ne
+      touche donc pas a la classe de la maison — quinze ecrans s en
+      servent a bon droit : on la borne ICI, dans la file.
+      Au telephone elle garde sa pleine largeur : c est la regle du pouce,
+      et elle est juste quand il n y a qu une carte sous les yeux.
+
+   ② DIX-HUIT BARRES COLLANTES DANS UNE SEULE LISTE. Mesure au telephone :
+      la rangee d actions de CHAQUE carte etait position:sticky, bottom:0,
+      z-index:15, avec un fond opaque. La piece commune .aktionen-unten a
+      ete ecrite pour le PIED D UN ECRAN, ou il n y en a qu un ; le
+      Kompass l emprunte a l interieur d une carte REPETEE. Dix-huit pieds
+      d ecran empiles dans une liste qui defile, chacun peignant sa bande
+      par dessus la carte suivante. La rangee redevient ordinaire dans ce
+      composant, et seulement dans lui.
+
+   ③ LES REGLES MUETTES, LISIBLES AU LIEU D ETRE EN TAS. Vingt-deux
+      phrases se suivaient dans une rangee qui passe a la ligne : deux ou
+      trois par ligne, sans separation, impossible a parcourir. Elles ne
+      sont pas raccourcies et aucune ne disparait — un inconnu ne se
+      cache pas. Elles passent en colonnes, et la largeur d une colonne
+      est MESUREE : 412 px est la largeur a partir de laquelle aucune des
+      trente et une phrases relevees ne depasse deux lignes, trouvee par
+      un balayage au pixel de 160 a 760. Au bureau cela fait deux
+      colonnes ; au telephone une seule, et la hauteur n y gagne rien —
+      c est dit, plutot que promis.
+      LE PLANCHER EST BORNE PAR min(100%, …), et ce n est pas une
+      precaution : pose nu, il DEBORDAIT. Mesure au telephone, une colonne
+      de 412 px dans une boite de 311 — auto-fit ne descend jamais sous le
+      plancher qu on lui donne, il sort du cadre. La faute n° 4 de
+      l etalon, fabriquee par le remede d une autre.
+      Chaque phrase recoit aussi display:inline-block, ICI et pas sur la
+      classe partagee : une pilule en display:inline se fend en deux
+      moities d ovale quand elle passe a la ligne (faute n° 1 de
+      l etalon), et poser le remede sur la classe commune ajouterait deux
+      pixels de hauteur a dix-sept pilules qui n ont rien demande.
+
+   CE QUE CE BLOC NE TOUCHE PAS : aucun data-anker, aucune couleur, aucune
+   cascade forcee, aucune ombre, aucun degrade. Il borne trois pieces
+   communes a l interieur d un seul composant.
+   AUCUN ACCENT GRAVE : styles.js est un GABARIT.
+   =================================================================== */
+.kp .aktionen-unten{position:static;z-index:auto;background:none;
+ padding-bottom:0}
+.kp-akt>.btn-prim{width:auto}
+.kp .sm-stumm:has(.sm-stumm-punkt){display:grid;align-items:start;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,412px),1fr));gap:var(--sp-2) var(--sp-3)}
+.kp .sm-stumm:has(.sm-stumm-punkt)>.sm-stumm-t{grid-column:1/-1}
+.kp .sm-stumm-punkt{display:inline-block}
+
+@media(max-width:430px){
+ /* Le pouce garde sa pleine largeur : une carte a la fois sous les yeux. */
+ .kp-akt>.btn-prim{width:100%}
+}
+/* ---- fin REDESIGN-311-KP ---- */
 
 /* ---- fin ANKER-D5-MAPPE ---- */
 
@@ -13591,7 +13770,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .kmo-daten dt{color:${C.slate};font-size:var(--fs-sm)}
 .kmo-daten dd{margin:0;min-width:0;overflow-wrap:break-word}
 .kmo-seiten{display:flex;flex-direction:column;gap:var(--sp-2);align-items:stretch;min-width:0}
-.kmo-seite{display:block;width:100%;height:auto;border:1px solid ${C.line};border-radius:6px;background:#fff}
+.kmo-seite{display:block;width:100%;height:auto;border:1px solid ${C.line};border-radius:6px;background:${C.card}}
 .kmo-gross{overflow-x:auto}
 .kmo-gross .kmo-seite{width:200%;max-width:none}
 .kmo-feld{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
@@ -13636,7 +13815,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .sd-raster .sd-sek-h{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--t-klein);font-weight:var(--fw-zahl);
   letter-spacing:.06em;color:var(--tx-body);padding-bottom:var(--sp-2);border-bottom:1px solid var(--linie-weich)}
 .sd-zahl{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 7px;border-radius:999px;
-  background:${C.primPale};color:${C.primDeep};font-size:var(--fs-xs);letter-spacing:0}
+  background:${C.primPale};color:var(--tx-body);font-size:var(--fs-xs);letter-spacing:0}
 /* L'état vide : une ligne discrète, plus une boîte en pointillés de trois lignes. */
 .sd-raster .sd-leer{border:none;background:transparent;padding:var(--sp-1) 0;text-align:left;color:var(--tx-muted);font-size:var(--t-klein)}
 .sd-raster .hint{background:transparent;padding:0;font-size:var(--t-klein);color:var(--tx-muted)}
@@ -13658,5 +13837,29 @@ input[type=month].inp{width:calc(15ch + 44px)}
   .sd-raster>.sd-sek{border-radius:14px;padding:var(--sp-3)}
   .sd-raster .sd-neu{flex-direction:column;align-items:stretch}
   .sd-raster .sd-neu .btn-prim{width:100%}
+}
+
+/* == REDESIGN-311 · NACHWEIS-PANEL (fenêtre 6, 01.10.2026) ==
+   Dans la carte du Nachweis, les sous-sections ne sont plus des cartes dans
+   une carte : de simples bandes séparées par un filet, leur titre et leur
+   compte sur une ligne. Les explications vivent derrière une ⓘ. Au téléphone,
+   les champs du bloc Auftrag perdent leur boîte : le rembourrage ne
+   s'additionne plus et la valeur garde toute la largeur. */
+.sd-nachweis .nw{gap:0}
+.sd-nachweis .nw-sek{border:none;border-top:1px solid var(--linie-weich);border-radius:0;box-shadow:none;background:transparent;padding:0;margin:0}
+.sd-nachweis .nw-sek:first-of-type{border-top:none}
+.sd-nachweis .nw-sek-kopf{min-height:var(--tap);padding:var(--sp-2) 0;display:flex;align-items:center;gap:var(--sp-2);
+  font-size:var(--t-text);font-weight:var(--fw-stark);color:var(--tx-body);background:transparent;border:none}
+.sd-nachweis .nw-sek-kopf .n{margin-left:auto;display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:24px;
+  padding:0 8px;border-radius:999px;background:${C.primPale};color:var(--tx-body);font-size:var(--fs-xs);font-weight:var(--fw-zahl)}
+.sd-nachweis .nw-sek-b{padding:0 0 var(--sp-4)}
+.sd-nachweis .tbl th{font-size:var(--fs-xxs);letter-spacing:.06em}
+.sd-nachweis .tbl td{vertical-align:middle}
+.sd-nachweis .nw-erkl{margin-left:4px;vertical-align:middle}
+@media (max-width:600px){
+  .kauf-grid{gap:var(--sp-3)}
+  .kauf-feld{padding:0;border:none;background:transparent;box-shadow:none}
+  .kauf-feld:focus-within{box-shadow:none}
+  .sd-nachweis .nw-sek-b{padding-bottom:var(--sp-3)}
 }
 `;

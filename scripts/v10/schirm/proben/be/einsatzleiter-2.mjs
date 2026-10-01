@@ -1430,11 +1430,10 @@ async function arbeitsKasten(page, o, g, { offen = 0 } = {}) {
     if (!gelegt.ok) return { ok: false, grund: `le Kasten du lot « ${titel} » manque et ne peut pas etre pose : ${gelegt.grund}`, schritte };
     // Le nom s ecrit DANS le Kasten prouve neuf, vise par son id : si le
     // detail changeait entre la preuve et l ecriture, rien ne s ecrirait.
-    const wurzel = gelegt.id ? `#k2-detail #${gelegt.id}` : "#k2-detail";
-    const benannt = await feldSetzen(page, "input.k2-name", titel, { wurzel });
-    if (benannt !== true) {
-      return { ok: false, grund: `le Kasten neuf s est ouvert (${gelegt.id || "sans id"}) puis son champ « Baustellen-Name » (input.k2-name) a disparu avant d etre nomme ; #k2-detail rend maintenant ${JSON.stringify((await poseSicht(page, d)).detail)}`, schritte };
-    }
+    const benannt = await neuenKastenBenennen(page, o, d, gelegt, titel);
+    if (!benannt.ok) return { ok: false, grund: `le Kasten du lot « ${titel} » : ${benannt.grund}`, schritte };
+    if (benannt.wieder_geoeffnet) schritte.wieder_geoeffnet = true;
+    const wurzel = benannt.wurzel;
     await o.attendre(250);
     await feldVerlassen(page, "input.k2-name", { wurzel });
     await o.attendre(900);
@@ -1574,13 +1573,19 @@ const matZeilen = (page, ab) => page.evaluate((ab) => {
   const t = tg.querySelector("table.k2-team.k2-mat");
   if (!t) return [];
   return [...t.querySelectorAll("tbody tr")].map((tr, i) => {
-    const name = tr.querySelector('input[list="k2-matnames"]');
+    // 01.10.2026 (clause 310) : depuis le 30.09 (W5) le nom et l unite sont
+    // des NamensWahl (ancres k2-material / k2-einheit, App.jsx l.9068 et
+    // l.9083) et la Menge un GeduldigesFeld (ancre mat-menge). La datalist
+    // `k2-matnames` n existe plus. L ancien rang reste en repli.
     const mg = [...tr.querySelectorAll("input.mat-mg")];
+    const name = tr.querySelector('input[data-anker="k2-material-feld"]') || tr.querySelector('input[list="k2-matnames"]');
+    const menge = tr.querySelector('input[data-anker="mat-menge"]') || mg[0];
+    const einheit = tr.querySelector('input[data-anker="k2-einheit-feld"]') || mg[1];
     return {
       i,
       name: name ? name.value : "",
-      menge: mg[0] ? mg[0].value : "",
-      einheit: mg[1] ? mg[1].value : "",
+      menge: menge ? menge.value : "",
+      einheit: einheit ? einheit.value : "",
       marken: [...tr.querySelectorAll(".wchip")].map((c) => (c.innerText || "").replace(/\s+/g, " ").trim()).slice(0, 3),
     };
   });
@@ -1608,8 +1613,11 @@ const matSetzen = (page, ab, zeile, feld, wert) => page.evaluate(({ ab, zeile, f
   if (!t) return { ok: false, grund: "la table du Material n est pas rendue (aucune position sur ce jour)" };
   const tr = [...t.querySelectorAll("tbody tr")][zeile];
   if (!tr) return { ok: false, grund: `la position de Material n° ${zeile} manque` };
-  const el = feld === "name" ? tr.querySelector('input[list="k2-matnames"]')
-    : [...tr.querySelectorAll("input.mat-mg")][feld === "menge" ? 0 : 1];
+  // 01.10.2026 (clause 310) : par ANCRE (voir `matZeilen`), le rang en repli.
+  const mg = [...tr.querySelectorAll("input.mat-mg")];
+  const el = feld === "name" ? (tr.querySelector('input[data-anker="k2-material-feld"]') || tr.querySelector('input[list="k2-matnames"]'))
+    : feld === "menge" ? (tr.querySelector('input[data-anker="mat-menge"]') || mg[0])
+      : (tr.querySelector('input[data-anker="k2-einheit-feld"]') || mg[1]);
   if (!el) return { ok: false, grund: `le champ « ${feld} » manque a la position` };
   if (el.readOnly) return { ok: false, grund: `le champ « ${feld} » est en lecture seule : ce profil n ecrit pas le Material` };
   el.scrollIntoView({ block: "center", behavior: "instant" });
@@ -1617,6 +1625,11 @@ const matSetzen = (page, ab, zeile, feld, wert) => page.evaluate(({ ab, zeile, f
   Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, String(wert));
   el.dispatchEvent(new Event("input", { bubbles: true }));
   el.dispatchEvent(new Event("change", { bubbles: true }));
+  // LE BLUR ECRIT. Une NamensWahl n ecrit rien a la frappe (namenKern.js :
+  // « LA FRAPPE N'ÉCRIT PAS »), un GeduldigesFeld ne remet sa valeur qu a la
+  // perte du focus ou a Entree (`onCommit`) : sans ce blur, la position
+  // restait vide au rechargement.
+  el.blur();
   return { ok: true };
 }, { ab, zeile, feld, wert });
 
@@ -2023,8 +2036,13 @@ const tagFeld = (page, ab, was, wert) => page.evaluate(({ ab, was, wert }) => {
   const tg = [...document.querySelectorAll("#k2-detail .k2-day")][ab];
   if (!tg) return { ok: false, grund: `la section du jour n° ${ab} manque au Kasten` };
   const kopf = tg.querySelector(".k2-dayh") || tg;
+  // 01.10.2026 (clause 310) : le Kunde n est plus un `<input list=k2-kunden>`
+  // mais une NamensWahl (W5, 30.09 ; App.jsx l.8341, ancre « k2-kunde ») : son
+  // champ porte `data-anker="k2-kunde-feld"`, la frappe n ecrit rien et c est
+  // le blur qui resout (namenKern.js `abschliessen`). L ancien selecteur reste
+  // en repli pour un paquet d avant.
   const el = was === "anr" ? [...kopf.querySelectorAll("input.k2-in.s")].find((e) => !e.closest(".k2-rech"))
-    : was === "kunde" ? kopf.querySelector('input.k2-in[list="k2-kunden"]')
+    : was === "kunde" ? (kopf.querySelector('input[data-anker="k2-kunde-feld"]') || kopf.querySelector('input.k2-in[list="k2-kunden"]'))
       : kopf.querySelector("input.k2-in.t");
   if (!el) return { ok: false, grund: `le champ « ${was} » manque a l en-tete du jour` };
   if (wert == null) return { ok: true, wert: String(el.value || "") };
@@ -2038,9 +2056,42 @@ const tagFeld = (page, ab, was, wert) => page.evaluate(({ ab, was, wert }) => {
   return { ok: true, wert: String(el.value || "") };
 }, { ab, was, wert });
 
-/** Le Kundenstamm tel que la liste `#k2-kunden` le rend (App.jsx). */
-const kundenstamm = (page) => page.evaluate(() => [...document.querySelectorAll("#k2-kunden option")]
-  .map((x) => String(x.value || "").replace(/\s+/g, " ").trim()).filter(Boolean));
+/** Le Kundenstamm tel que l ecran le PROPOSE dans le champ Kunde du jour n°
+ *  `ab`. 01.10.2026 (clause 310) : la datalist `#k2-kunden` n existe plus
+ *  depuis le 30.09 (W5) ; la NamensWahl « k2-kunde » ouvre sa liste au focus
+ *  (`allesZeigen`, namenKern.js `oeffnen`) et la rend en
+ *  `[data-anker="k2-kunde-zeile"] .nwahl-nam`. On ne l ouvre que sur un champ
+ *  VIDE : le blur d un champ vide ne pose rien (`abschliessen`, cas `leer`
+ *  sans valeur d avant), alors que celui d un champ rempli REECRIRAIT sa
+ *  valeur. Rend `{ ok, namen }` ou `{ ok:false, grund }`. */
+async function kundenstamm(page, ab) {
+  const auf = await page.evaluate((ab) => {
+    const tg = [...document.querySelectorAll("#k2-detail .k2-day")][ab];
+    const kopf = tg ? (tg.querySelector(".k2-dayh") || tg) : null;
+    const el = kopf ? kopf.querySelector('input[data-anker="k2-kunde-feld"]') : null;
+    if (!el) return { ok: false, grund: "le champ Kunde (NamensWahl, data-anker=k2-kunde-feld) manque a l en-tete du jour" };
+    if (String(el.value || "").trim()) return { ok: false, grund: `le champ Kunde porte deja « ${el.value} » : sa liste ne s ouvre pas ici (le blur reecrirait la valeur)` };
+    if (el.readOnly || el.disabled) return { ok: false, grund: "le champ Kunde est en lecture seule pour ce profil" };
+    el.scrollIntoView({ block: "center", behavior: "instant" });
+    el.focus();
+    return { ok: true };
+  }, ab);
+  if (!auf.ok) return auf;
+  const liste = await bis(async () => {
+    const n = await page.evaluate(() => [...document.querySelectorAll('[data-anker="k2-kunde-liste"] [data-anker="k2-kunde-zeile"] .nwahl-nam')]
+      .map((x) => String(x.textContent || "").replace(/\s+/g, " ").trim()).filter(Boolean));
+    return n.length ? n : null;
+  }, { sekunden: 10, pas: 300 });
+  // Fermer sans rien poser : Echap, puis le blur d un champ resté vide.
+  await page.evaluate((ab) => {
+    const tg = [...document.querySelectorAll("#k2-detail .k2-day")][ab];
+    const el = tg ? tg.querySelector('input[data-anker="k2-kunde-feld"]') : null;
+    if (!el) return;
+    el.dispatchEvent(new KeyboardEvent("keydown", { key: "Escape", bubbles: true }));
+    el.blur();
+  }, ab).catch(() => {});
+  return liste.ok ? { ok: true, namen: liste.wert } : { ok: false, grund: `la liste du champ Kunde (data-anker=k2-kunde-liste) ne s est pas ouverte au focus en ${liste.s} s` };
+}
 
 /** La puce du jour `d` du Kasten ouvert : lue, et allumee si `klicken`. */
 const tagChip = (page, d, klicken) => page.evaluate(({ d, klicken }) => {
@@ -2064,6 +2115,39 @@ async function kastenAufTitel(page, o, titel, d) {
   return { ok: true, abschnitt: auf.abschnitt, karte: karten[0] };
 }
 
+/** 01.10.2026 (clause 310, semoir lnb-boxen) — NOMMER LE KASTEN NEUF, MEME
+ *  SI L APP L A REFERME ENTRE LA PREUVE ET L ECRITURE. Un `setOpenBi(null)`
+ *  tardif (la fin d une cascade de suppression, App.jsx l.7019 ; voir
+ *  `beKastenLoeschen`) peut refermer le detail apres que `kastenNeuOeffnen` l a
+ *  prouve neuf : le tour du 01.10 a laisse ainsi deux Kästen SANS NOM
+ *  (« — », 07:00-15:00) dans la colonne du lundi. Le bloc, lui, est pose et
+ *  ecrit. On le ROUVRE donc par sa carte fraiche, et on ne le nomme que si le
+ *  detail rouvert porte le MEME id (`kasten-<semaine>-<bloc>`) que celui
+ *  prouve neuf, un nom encore vide et la puce du jour allumee. Sinon rien
+ *  n est ecrit, et le motif dit ce que l ecran rend. */
+async function neuenKastenBenennen(page, o, d, gelegt, titel) {
+  const wurzelVon = (id) => (id ? `#k2-detail #${id}` : "#k2-detail");
+  const erst = await feldSetzen(page, "input.k2-name", titel, { wurzel: wurzelVon(gelegt.id) });
+  if (erst === true) return { ok: true, wurzel: wurzelVon(gelegt.id) };
+  const zu = await bis(async () => ((await poseSicht(page, d)).detail ? null : true), { sekunden: 15, pas: 300 });
+  if (!zu.ok) {
+    return { ok: false, grund: `le champ « Baustellen-Name » du Kasten neuf (${gelegt.id || "sans id"}) a disparu avant d etre ecrit, et #k2-detail rend maintenant ${JSON.stringify((await poseSicht(page, d)).detail)} : la recette n ecrit dans aucun autre Kasten` };
+  }
+  const auf = await frischeKarteOeffnen(page, d);
+  if (!auf.ok) return { ok: false, grund: `le Kasten neuf (${gelegt.id || "sans id"}) s est referme avant d etre nomme, et sa carte ne se rouvre pas : ${auf.grund}` };
+  const da = await bis(async () => {
+    const s = await poseSicht(page, d);
+    return s.detail && s.detail.name_feld ? s.detail : null;
+  }, { sekunden: 20, pas: 300 });
+  const det = da.wert || (await poseSicht(page, d)).detail;
+  if (!da.ok || !det || (gelegt.id && det.id !== gelegt.id) || det.name !== "" || det.tag_an !== true) {
+    return { ok: false, grund: `le Kasten neuf (${gelegt.id || "sans id"}) s est referme avant d etre nomme ; la carte fraiche rouverte n est pas prouvee etre lui (#k2-detail rend ${JSON.stringify(det)}) : rien n est ecrit` };
+  }
+  const zweit = await feldSetzen(page, "input.k2-name", titel, { wurzel: wurzelVon(det.id) });
+  return zweit === true ? { ok: true, wurzel: wurzelVon(det.id), wieder_geoeffnet: true }
+    : { ok: false, grund: `le Kasten neuf (${det.id || "sans id"}), rouvert, a encore perdu son champ « Baustellen-Name » avant d etre ecrit` };
+}
+
 /** Pose, s il manque, un Kasten nomme `titel` sur la colonne `d`, avec
  *  l horaire `uhrzeit`, et le relit dans la mosaique. EXPORTE : le lot
  *  einsatzleiter-4 pose ainsi son Kasten d essai du conducteur. */
@@ -2072,9 +2156,9 @@ export async function beKastenPosieren(page, o, g, titel, d, { uhrzeit = UHRZEIT
   if (vorhanden.length) return { ok: true, neu: false, karte: vorhanden[0] };
   const gelegt = await kastenNeuOeffnen(page, o, g, d);
   if (!gelegt.ok) return { ok: false, grund: `« ${titel} » ne peut pas etre pose : ${gelegt.grund}`, schritte: gelegt.schritte };
-  const wurzel = gelegt.id ? `#k2-detail #${gelegt.id}` : "#k2-detail";
-  const benannt = await feldSetzen(page, "input.k2-name", titel, { wurzel });
-  if (benannt !== true) return { ok: false, grund: `« ${titel} » : le champ « Baustellen-Name » du Kasten neuf a disparu avant d etre ecrit` };
+  const benannt = await neuenKastenBenennen(page, o, d, gelegt, titel);
+  if (!benannt.ok) return { ok: false, grund: `« ${titel} » : ${benannt.grund}` };
+  const wurzel = benannt.wurzel;
   await o.attendre(250);
   await feldVerlassen(page, "input.k2-name", { wurzel });
   await o.attendre(900);
@@ -2678,18 +2762,24 @@ async function beHubSichern(page, o, g) {
     // A L ECRAN avant d ecrire : si la liste ne le portait pas, l ecrire
     // ajouterait un Kunde que plus aucun ecran ne retire — on s en abstient, et
     // `hubPruefen` fera rougir le moyeu au lieu de laisser pm le decouvrir.
-    const stamm = await kundenstamm(page);
-    // Ce que la liste a VRAIMENT rendu, garde dans le releve. `hubPruefen`
-    // fait desormais rougir TOUT le moyeu quand le Kunde manque, et neuf
-    // profils attendent ce moyeu : si la datalist revenait vide (ecran pas
-    // encore monte, autre page), le refus ci-dessous serait juste mais
-    // illisible. Ici le tour dit de lui-meme ce qu il a lu.
-    r.kundenstamm = { anzahl: stamm.length, probe: stamm.slice(0, 12) };
-    const bekannt = stamm.some((x) => norm(x).toLowerCase() === norm(HUB_KUNDE).toLowerCase());
+    // 01.10.2026 (clause 310) : le champ se LIT d abord (ancre
+    // k2-kunde-feld) ; la liste du Kundenstamm ne s ouvre que sur un champ
+    // vide (voir `kundenstamm`). Le tour du 01.10 rendait « 0 » Kunde au
+    // Kundenstamm parce qu il lisait une datalist qui n existe plus.
     const kunde = await tagFeld(page, ab1.index, "kunde", null);
     if (kunde.ok && norm(kunde.wert) === norm(HUB_KUNDE)) r.kunde = "deja pose";
-    else if (bekannt) { r.schritte.kunde = await tagFeld(page, ab1.index, "kunde", HUB_KUNDE); r.kunde = "pose (deja au Kundenstamm)"; }
-    else r.kunde = `PAS POSE : « ${HUB_KUNDE} » n est pas dans la liste #k2-kunden de cet ecran, alors qu il est de KUNDEN_STANDARD (src/lib/stammdaten.js:4) — l ecrire l ajouterait au Kundenstamm par kundeMerken (App.jsx:4081), et aucun ecran ne l en retire. Rien n est ecrit`;
+    else if (kunde.ok && norm(kunde.wert)) r.kunde = `PAS POSE : le jeudi porte deja le Kunde « ${kunde.wert} », que le moyeu ne remplace pas`;
+    else {
+      const stamm = await kundenstamm(page, ab1.index);
+      // Ce que la liste a VRAIMENT rendu, garde dans le releve. `hubPruefen`
+      // fait rougir TOUT le moyeu quand le Kunde manque, et neuf profils
+      // attendent ce moyeu : ici le tour dit de lui-meme ce qu il a lu.
+      const namen = stamm.ok ? stamm.namen : [];
+      r.kundenstamm = { anzahl: namen.length, probe: namen.slice(0, 12), ...(stamm.ok ? {} : { grund: stamm.grund }) };
+      const bekannt = namen.some((x) => norm(x).toLowerCase() === norm(HUB_KUNDE).toLowerCase());
+      if (bekannt) { r.schritte.kunde = await tagFeld(page, ab1.index, "kunde", HUB_KUNDE); r.kunde = "pose (deja au Kundenstamm)"; }
+      else r.kunde = `PAS POSE : « ${HUB_KUNDE} » n est pas dans la liste du champ Kunde de cet ecran (${stamm.ok ? `${namen.length} nom(s) proposes` : stamm.grund}), alors qu il est de KUNDEN_STANDARD (src/lib/stammdaten.js:4) — l ecrire l ajouterait au Kundenstamm par kundeMerken, et aucun ecran ne l en retire. Rien n est ecrit`;
+    }
   } else r.schritte.anr = { ok: false, grund: ab1.grund };
   // ③ Vendredi : le second jour du meme Kasten, et m01 dessus.
   const chip = await tagChip(page, d2, true);
@@ -2814,6 +2904,9 @@ export async function beKastenLoeschen(page, o, g, titel, grundText) {
   if (!karten.length) return { ok: true, schon_weg: true };
   const auf = await kastenOeffnen(page, o, karten[0]);
   if (!auf.ok) return { ok: false, grund: auf.grund };
+  // 01.10.2026 (clause 310) : le guetteur est ARME avant le « × » ; c est lui
+  // qui entend la fin de la cascade (voir plus bas).
+  await toastsHorchen(page);
   await toastsHolen(page);
   const geklickt = await page.evaluate(() => {
     const k = document.querySelector("#k2-detail");
@@ -2831,7 +2924,28 @@ export async function beKastenLoeschen(page, o, g, titel, grundText) {
   const antwort = await frageAbschliessen(page, o, box, grundText, { zuSek: 60 });
   if (antwort.fehler.length) return { ok: false, grund: antwort.fehler.join(" ; ") };
   const weg = await bis(async () => ((await eigeneKarten(page, titel)).length ? null : true));
-  return weg.ok ? { ok: true, weg_nach_s: weg.s } : { ok: false, grund: `« ${titel} » est encore dans la mosaique ${weg.s} s apres la confirmation` };
+  if (!weg.ok) return { ok: false, grund: `« ${titel} » est encore dans la mosaique ${weg.s} s apres la confirmation` };
+  // 01.10.2026 (clause 310, semoir lnb-boxen) — LA CARTE PART AVANT LA FIN DE
+  // LA CASCADE. `delB` (src/legacy/App.jsx l.6955-7029) retire les blocs
+  // (`updateWeek`, l.7014) puis ATTEND encore deux lectures (`sGet`
+  // state:hinweise et state:ln, l.7015-7016) et les cloches (l.7017-7018)
+  // avant `setOpenBi(null)` (l.7019) et le toast « ✓ <titel> · … » (l.7020).
+  // Rendre la main des que la carte quitte la mosaique laissait la pose
+  // suivante ouvrir son Kasten neuf PENDANT ce reste : le `setOpenBi(null)`
+  // tardif le refermait, et le nom « disparaissait avant d etre ecrit » (tour
+  // du 01.10, deux boxes sur dix). On attend donc le FAIT de la fin : le toast
+  // qui porte le titre (litteral, hors tt()), ou le toast d erreur du `catch`
+  // (l.7025). Jamais une duree.
+  const ende = await bis(async () => {
+    const t = (await toastsHolen(page).catch(() => [])) || [];
+    const fehler = t.find((x) => x.typ === "err");
+    if (fehler) return { fehler: fehler.text };
+    const fertig = t.find((x) => x.typ !== "err" && norm(x.text).includes(norm(titel)) && !String(x.text || "").trim().startsWith("⏳"));
+    return fertig ? { fertig: fertig.text } : null;
+  }, { sekunden: 120, pas: 400 });
+  if (!ende.ok) return { ok: false, weg_nach_s: weg.s, grund: `« ${titel} » a quitte la mosaique, mais la cascade n a annonce ni sa fin (toast « ✓ ${titel} · … ») ni un echec en ${ende.s} s : la pose suivante pourrait etre refermee par son \`setOpenBi(null)\` tardif (App.jsx l.7019) ; rien n est pose apres` };
+  if (ende.wert.fehler) return { ok: false, weg_nach_s: weg.s, grund: `la cascade de « ${titel} » a echoue : « ${ende.wert.fehler} »` };
+  return { ok: true, weg_nach_s: weg.s, ende_nach_s: ende.s, ende: ende.wert.fertig };
 }
 
 export async function beHubAbbauen(page, o, g) {

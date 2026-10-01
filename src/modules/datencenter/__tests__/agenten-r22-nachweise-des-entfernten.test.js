@@ -28,6 +28,7 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { sammleDokumente, filtereDokumente, sortiereDokumente } from "../logic.js";
+import { qualisVon, qualisMit } from "../../../lib/qualisStand.js";
 
 const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
 const VERWALTUNG_REPO = readFileSync(
@@ -43,7 +44,14 @@ const einNachweis = () => ({
 
 describe("R22 · garde-fou du banc — la forme lue est bien celle qui est écrite", () => {
   it("ZertPflege écrit maId / name / ablauf / von, et rien d'autre", () => {
-    expect(APP).toContain('setQualis([...(qualis||[]),{id:uid(),maId,name:nn,ablauf:abl||"",fileId,fname,von:"Disposition"}]);');
+    // 01.10.2026 (mission B3, commit 04b96a64) : L'AJOUT PASSE PAR `qualisMit`,
+    // qui REFUSE (rend null) sur un registre pas encore lu au lieu de
+    // reecrire le magasin avec un seul element. L'objet ecrit, lui, est
+    // inchange au caractere pres : c'est lui que ce garde-fou epingle.
+    expect(APP).toContain('setQualis(qualisMit(qualis,{id:uid(),maId,name:nn,ablauf:abl||"",fileId,fname,von:"Disposition"}));');
+    expect(qualisMit([], { id: "q1", maId: "m1", name: "Sehtest G25", ablauf: "", von: "Disposition" }))
+      .toEqual([{ id: "q1", maId: "m1", name: "Sehtest G25", ablauf: "", von: "Disposition" }]);
+    expect(qualisMit(null, { id: "q1" }), "un registre pas lu ne recoit pas d'ajout").toBeNull();
     // Aucun champ `erstellt` n'est jamais posé sur un Nachweis.
     expect(APP).not.toContain("maId,name:nn,ablauf:abl||\"\",fileId,fname,erstellt");
   });
@@ -167,7 +175,15 @@ describe("R22 · A10 — le retrait atteint TOUTES les tables qui portent l'homm
   });
 
   it("l'écran des Nachweise ne montre que les hommes encore en liste", () => {
-    expect(APP).toContain("const list=(qualis||[]).filter(q=>q.maId===maId)");
+    // 01.10.2026 (mission B3, commit 04b96a64) : la liste passe par
+    // `qualisVon(qualis,maId)` ; le filtre par `maId` vit desormais dans
+    // lib/qualisStand.js. On epingle l'appel ET on joue le filtre : seul le
+    // porteur choisi dans le selecteur (peuple par `sd.mitarbeiter`) a ses
+    // pieces a l'ecran, et un registre pas lu rend null, jamais [].
+    expect(APP).toContain("const list=qualisVon(qualis,maId);");
+    const reg = [{ id: "a", maId: "m1" }, { id: "b", maId: "parti" }];
+    expect(qualisVon(reg, "m1").map((q) => q.id)).toEqual(["a"]);
+    expect(qualisVon(null, "m1")).toBeNull();
     expect(APP).toContain("{sd.mitarbeiter.map(m=><option key={m.id} value={m.id}>{m.name}</option>)}");
   });
 
