@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-01T13:26:58.835Z",
+ "erzeugtAm": "2026-10-01T13:57:08.578Z",
  "quelle": "scripts/v10/gardes/flex-zeilen-sweep.mjs",
  "vokabular": {
   "reihen": 325,
@@ -3012,7 +3012,7 @@
   {
    "art": "ohne_boden",
    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-   "zeile": 912,
+   "zeile": 917,
    "reihe": "ze-zeit",
    "spalte": "inp",
    "knoepfe": 1,
@@ -3021,7 +3021,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-   "zeile": 912,
+   "zeile": 917,
    "reihe": "ze-zeit",
    "spalte": "inp",
    "breite": "150px",
@@ -3030,7 +3030,7 @@
   {
    "art": "ohne_boden",
    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-   "zeile": 915,
+   "zeile": 920,
    "reihe": "ze-zeit",
    "spalte": "inp",
    "knoepfe": 1,
@@ -3039,7 +3039,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-   "zeile": 915,
+   "zeile": 920,
    "reihe": "ze-zeit",
    "spalte": "inp",
    "breite": "150px",
@@ -3048,7 +3048,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-   "zeile": 949,
+   "zeile": 954,
    "reihe": "ze-zeit",
    "spalte": "inp",
    "breite": "150px",
@@ -3057,7 +3057,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-   "zeile": 956,
+   "zeile": 961,
    "reihe": "ze-zeit",
    "spalte": "inp",
    "breite": "150px",
@@ -3066,7 +3066,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-   "zeile": 979,
+   "zeile": 984,
    "reihe": "ze-zeit",
    "spalte": "inp",
    "breite": "150px",
@@ -3075,7 +3075,7 @@
   {
    "art": "feste_breite",
    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
-   "zeile": 987,
+   "zeile": 992,
    "reihe": "ze-zeit",
    "spalte": "inp",
    "breite": "150px",
