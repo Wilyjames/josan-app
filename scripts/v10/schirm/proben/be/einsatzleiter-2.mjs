@@ -1430,11 +1430,10 @@ async function arbeitsKasten(page, o, g, { offen = 0 } = {}) {
     if (!gelegt.ok) return { ok: false, grund: `le Kasten du lot « ${titel} » manque et ne peut pas etre pose : ${gelegt.grund}`, schritte };
     // Le nom s ecrit DANS le Kasten prouve neuf, vise par son id : si le
     // detail changeait entre la preuve et l ecriture, rien ne s ecrirait.
-    const wurzel = gelegt.id ? `#k2-detail #${gelegt.id}` : "#k2-detail";
-    const benannt = await feldSetzen(page, "input.k2-name", titel, { wurzel });
-    if (benannt !== true) {
-      return { ok: false, grund: `le Kasten neuf s est ouvert (${gelegt.id || "sans id"}) puis son champ « Baustellen-Name » (input.k2-name) a disparu avant d etre nomme ; #k2-detail rend maintenant ${JSON.stringify((await poseSicht(page, d)).detail)}`, schritte };
-    }
+    const benannt = await neuenKastenBenennen(page, o, d, gelegt, titel);
+    if (!benannt.ok) return { ok: false, grund: `le Kasten du lot « ${titel} » : ${benannt.grund}`, schritte };
+    if (benannt.wieder_geoeffnet) schritte.wieder_geoeffnet = true;
+    const wurzel = benannt.wurzel;
     await o.attendre(250);
     await feldVerlassen(page, "input.k2-name", { wurzel });
     await o.attendre(900);
@@ -2064,6 +2063,39 @@ async function kastenAufTitel(page, o, titel, d) {
   return { ok: true, abschnitt: auf.abschnitt, karte: karten[0] };
 }
 
+/** 01.10.2026 (clause 310, semoir lnb-boxen) — NOMMER LE KASTEN NEUF, MEME
+ *  SI L APP L A REFERME ENTRE LA PREUVE ET L ECRITURE. Un `setOpenBi(null)`
+ *  tardif (la fin d une cascade de suppression, App.jsx l.7019 ; voir
+ *  `beKastenLoeschen`) peut refermer le detail apres que `kastenNeuOeffnen` l a
+ *  prouve neuf : le tour du 01.10 a laisse ainsi deux Kästen SANS NOM
+ *  (« — », 07:00-15:00) dans la colonne du lundi. Le bloc, lui, est pose et
+ *  ecrit. On le ROUVRE donc par sa carte fraiche, et on ne le nomme que si le
+ *  detail rouvert porte le MEME id (`kasten-<semaine>-<bloc>`) que celui
+ *  prouve neuf, un nom encore vide et la puce du jour allumee. Sinon rien
+ *  n est ecrit, et le motif dit ce que l ecran rend. */
+async function neuenKastenBenennen(page, o, d, gelegt, titel) {
+  const wurzelVon = (id) => (id ? `#k2-detail #${id}` : "#k2-detail");
+  const erst = await feldSetzen(page, "input.k2-name", titel, { wurzel: wurzelVon(gelegt.id) });
+  if (erst === true) return { ok: true, wurzel: wurzelVon(gelegt.id) };
+  const zu = await bis(async () => ((await poseSicht(page, d)).detail ? null : true), { sekunden: 15, pas: 300 });
+  if (!zu.ok) {
+    return { ok: false, grund: `le champ « Baustellen-Name » du Kasten neuf (${gelegt.id || "sans id"}) a disparu avant d etre ecrit, et #k2-detail rend maintenant ${JSON.stringify((await poseSicht(page, d)).detail)} : la recette n ecrit dans aucun autre Kasten` };
+  }
+  const auf = await frischeKarteOeffnen(page, d);
+  if (!auf.ok) return { ok: false, grund: `le Kasten neuf (${gelegt.id || "sans id"}) s est referme avant d etre nomme, et sa carte ne se rouvre pas : ${auf.grund}` };
+  const da = await bis(async () => {
+    const s = await poseSicht(page, d);
+    return s.detail && s.detail.name_feld ? s.detail : null;
+  }, { sekunden: 20, pas: 300 });
+  const det = da.wert || (await poseSicht(page, d)).detail;
+  if (!da.ok || !det || (gelegt.id && det.id !== gelegt.id) || det.name !== "" || det.tag_an !== true) {
+    return { ok: false, grund: `le Kasten neuf (${gelegt.id || "sans id"}) s est referme avant d etre nomme ; la carte fraiche rouverte n est pas prouvee etre lui (#k2-detail rend ${JSON.stringify(det)}) : rien n est ecrit` };
+  }
+  const zweit = await feldSetzen(page, "input.k2-name", titel, { wurzel: wurzelVon(det.id) });
+  return zweit === true ? { ok: true, wurzel: wurzelVon(det.id), wieder_geoeffnet: true }
+    : { ok: false, grund: `le Kasten neuf (${det.id || "sans id"}), rouvert, a encore perdu son champ « Baustellen-Name » avant d etre ecrit` };
+}
+
 /** Pose, s il manque, un Kasten nomme `titel` sur la colonne `d`, avec
  *  l horaire `uhrzeit`, et le relit dans la mosaique. EXPORTE : le lot
  *  einsatzleiter-4 pose ainsi son Kasten d essai du conducteur. */
@@ -2072,9 +2104,9 @@ export async function beKastenPosieren(page, o, g, titel, d, { uhrzeit = UHRZEIT
   if (vorhanden.length) return { ok: true, neu: false, karte: vorhanden[0] };
   const gelegt = await kastenNeuOeffnen(page, o, g, d);
   if (!gelegt.ok) return { ok: false, grund: `« ${titel} » ne peut pas etre pose : ${gelegt.grund}`, schritte: gelegt.schritte };
-  const wurzel = gelegt.id ? `#k2-detail #${gelegt.id}` : "#k2-detail";
-  const benannt = await feldSetzen(page, "input.k2-name", titel, { wurzel });
-  if (benannt !== true) return { ok: false, grund: `« ${titel} » : le champ « Baustellen-Name » du Kasten neuf a disparu avant d etre ecrit` };
+  const benannt = await neuenKastenBenennen(page, o, d, gelegt, titel);
+  if (!benannt.ok) return { ok: false, grund: `« ${titel} » : ${benannt.grund}` };
+  const wurzel = benannt.wurzel;
   await o.attendre(250);
   await feldVerlassen(page, "input.k2-name", { wurzel });
   await o.attendre(900);
@@ -2814,6 +2846,9 @@ export async function beKastenLoeschen(page, o, g, titel, grundText) {
   if (!karten.length) return { ok: true, schon_weg: true };
   const auf = await kastenOeffnen(page, o, karten[0]);
   if (!auf.ok) return { ok: false, grund: auf.grund };
+  // 01.10.2026 (clause 310) : le guetteur est ARME avant le « × » ; c est lui
+  // qui entend la fin de la cascade (voir plus bas).
+  await toastsHorchen(page);
   await toastsHolen(page);
   const geklickt = await page.evaluate(() => {
     const k = document.querySelector("#k2-detail");
@@ -2831,7 +2866,28 @@ export async function beKastenLoeschen(page, o, g, titel, grundText) {
   const antwort = await frageAbschliessen(page, o, box, grundText, { zuSek: 60 });
   if (antwort.fehler.length) return { ok: false, grund: antwort.fehler.join(" ; ") };
   const weg = await bis(async () => ((await eigeneKarten(page, titel)).length ? null : true));
-  return weg.ok ? { ok: true, weg_nach_s: weg.s } : { ok: false, grund: `« ${titel} » est encore dans la mosaique ${weg.s} s apres la confirmation` };
+  if (!weg.ok) return { ok: false, grund: `« ${titel} » est encore dans la mosaique ${weg.s} s apres la confirmation` };
+  // 01.10.2026 (clause 310, semoir lnb-boxen) — LA CARTE PART AVANT LA FIN DE
+  // LA CASCADE. `delB` (src/legacy/App.jsx l.6955-7029) retire les blocs
+  // (`updateWeek`, l.7014) puis ATTEND encore deux lectures (`sGet`
+  // state:hinweise et state:ln, l.7015-7016) et les cloches (l.7017-7018)
+  // avant `setOpenBi(null)` (l.7019) et le toast « ✓ <titel> · … » (l.7020).
+  // Rendre la main des que la carte quitte la mosaique laissait la pose
+  // suivante ouvrir son Kasten neuf PENDANT ce reste : le `setOpenBi(null)`
+  // tardif le refermait, et le nom « disparaissait avant d etre ecrit » (tour
+  // du 01.10, deux boxes sur dix). On attend donc le FAIT de la fin : le toast
+  // qui porte le titre (litteral, hors tt()), ou le toast d erreur du `catch`
+  // (l.7025). Jamais une duree.
+  const ende = await bis(async () => {
+    const t = (await toastsHolen(page).catch(() => [])) || [];
+    const fehler = t.find((x) => x.typ === "err");
+    if (fehler) return { fehler: fehler.text };
+    const fertig = t.find((x) => x.typ !== "err" && norm(x.text).includes(norm(titel)) && !String(x.text || "").trim().startsWith("⏳"));
+    return fertig ? { fertig: fertig.text } : null;
+  }, { sekunden: 120, pas: 400 });
+  if (!ende.ok) return { ok: false, weg_nach_s: weg.s, grund: `« ${titel} » a quitte la mosaique, mais la cascade n a annonce ni sa fin (toast « ✓ ${titel} · … ») ni un echec en ${ende.s} s : la pose suivante pourrait etre refermee par son \`setOpenBi(null)\` tardif (App.jsx l.7019) ; rien n est pose apres` };
+  if (ende.wert.fehler) return { ok: false, weg_nach_s: weg.s, grund: `la cascade de « ${titel} » a echoue : « ${ende.wert.fehler} »` };
+  return { ok: true, weg_nach_s: weg.s, ende_nach_s: ende.s, ende: ende.wert.fertig };
 }
 
 export async function beHubAbbauen(page, o, g) {

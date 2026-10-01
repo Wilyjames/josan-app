@@ -239,11 +239,13 @@ const erstLoginSchliessen = (page) => page.evaluate(() => {
   return { da: true };
 });
 
-/** L onglet Plan : le PREMIER bouton de `nav.tabbar` (son libelle est
- *  traduit, son rang non). */
+/** L onglet Plan, par son ANCRE `ma-tab-plan` (App.jsx l.17086-17091). Son
+ *  libelle est traduit, et son rang aussi a bouge : depuis le 30.09 le
+ *  PREMIER bouton est « Heute » (la Sakra-Mappe). 01.10.2026, clause 310. */
 const aufPlan = (page) => page.evaluate(() => {
-  const b = document.querySelectorAll("nav.tabbar button")[0];
-  if (!b) return { ok: false, grund: "aucune barre d onglets (nav.tabbar) : ce n est pas la coquille du Mitarbeiter" };
+  if (!document.querySelector("nav.tabbar")) return { ok: false, grund: "aucune barre d onglets (nav.tabbar) : ce n est pas la coquille du Mitarbeiter" };
+  const b = document.querySelector('nav.tabbar button[data-anker="ma-tab-plan"]');
+  if (!b) return { ok: false, grund: "la barre d onglets du Mitarbeiter ne porte aucun bouton d ancre « ma-tab-plan »" };
   if (!b.classList.contains("on")) b.click();
   return { ok: true };
 });
@@ -695,8 +697,10 @@ async function modalRaeumen(page) {
  *  un toast n est pas une preuve, il passe. */
 async function dispoFilOeffnen(page) {
   const ok = await page.evaluate(() => {
-    const t = document.querySelectorAll("nav.tabbar button")[2];
-    if (!t) return { ok: false, grund: "aucun onglet Chat (nav.tabbar, rang 2)" };
+    // 01.10.2026 (clause 310) : par l ANCRE ; le rang 2 est « Stunden » depuis
+    // que « Heute » est entre en tete de la barre (30.09).
+    const t = document.querySelector('nav.tabbar button[data-anker="ma-tab-chat"]');
+    if (!t) return { ok: false, grund: "aucun onglet Chat (nav.tabbar, ancre « ma-tab-chat »)" };
     if (!t.classList.contains("on")) t.click();
     return { ok: true };
   });

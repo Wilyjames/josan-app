@@ -49,18 +49,35 @@ export async function sessionMitarbeiter(page, o, sekunden = 25) {
   return { ok: false, grund: `aucun tabbar Mitarbeiter en ${sekunden}s — dernier écran lu : « ${dernier} »` };
 }
 
-/** Position fixe du tabbar (App.jsx l.13155) — jamais le libellé, traduit
- *  par Mitarbeiter. */
-export const MA_TAB_ANTRAEGE = 4;
+/** LES ONGLETS DU MITARBEITER, dans l ordre de la barre d aujourd hui
+ *  (src/legacy/App.jsx, `nav.tabbar` data-anker="ma-tabbar", l.17086-17091).
+ *  01.10.2026 (clause 310, semoir kraftstoff-saat) : « la position est fixe »
+ *  ne tenait plus. Le 30.09 (P5, clause 232 ; D5, clause 219) l onglet
+ *  « Heute » (la Sakra-Mappe) est entre EN TETE : le rang 4, qui etait les
+ *  Anträge, ouvrait « Mein Material », et la grille `.antr-btns` ne venait
+ *  jamais. Chaque bouton porte depuis la meme date son ancre
+ *  `data-anker="ma-tab-<id>"`, tiree de l ID de l onglet et jamais de son
+ *  libelle : c est elle qu on vise. Le rang ne sert plus que de repli pour
+ *  un paquet sans ancre, et il suit ce tableau. */
+export const MA_TAB_IDS = ["heute", "plan", "stunden", "chat", "material", "antr", "profil"];
+export const MA_TAB_ANTRAEGE = MA_TAB_IDS.indexOf("antr");
+
+/** `wohin` : l ID de l onglet (« antr », « profil » …) ou son rang dans
+ *  MA_TAB_IDS. Rend `{ id, idx }`, les deux faces du meme onglet. */
+export function maTabZiel(wohin) {
+  const id = typeof wohin === "string" ? wohin : MA_TAB_IDS[wohin];
+  return { id: id || "", idx: MA_TAB_IDS.indexOf(id) };
+}
 
 export async function maTabZu(page, idx = MA_TAB_ANTRAEGE) {
-  const ok = await page.evaluate((idx) => {
-    const b = document.querySelectorAll("nav.tabbar button")[idx];
+  const ok = await page.evaluate(({ id, idx }) => {
+    const b = document.querySelector(`nav.tabbar button[data-anker="ma-tab-${id}"]`)
+      || document.querySelectorAll("nav.tabbar button")[idx];
     if (!b) return false;
     b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return true;
-  }, idx);
+  }, maTabZiel(idx));
   await warten(1000);
   return ok;
 }

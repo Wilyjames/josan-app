@@ -315,6 +315,31 @@ async function zurSeite(page, o, gruppe, eintrag, vue) {
 /** Le n-ieme onglet d un `.seg2.wide` (position, jamais libelle). */
 const onglet = (page, idx) => klickSel(page, ".seg2.wide button", idx);
 
+/** Un onglet du cockpit Unterkunft, par son PICTOGRAMME (hors tt()). 01.10.2026
+ *  (clause 310) : la F2 du 30.09 a pose « 🧭 Entscheidung » EN TETE de la barre
+ *  (UnterkunftBereich.jsx l.337-341 : 🧭 📊 🏠 🏗 📄) ; la position 1 ouvrait
+ *  l Übersicht et la position 3 les Baustellen. Le clic est attendu par le FAIT
+ *  (l onglet porte `on` et le squelette est parti), jamais par une duree. */
+async function ukOnglet(page, bild, sek = 30) {
+  const fin = Date.now() + sek * 1000;
+  let geklickt = false, zuletzt = null;
+  for (;;) {
+    zuletzt = await page.evaluate(({ bild, geklickt }) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const bs = [...document.querySelectorAll(".uk-bereich .seg2.wide button")];
+      const b = bs.find((x) => n(x.textContent).startsWith(bild));
+      if (!b) return { da: false, rendus: bs.map((x) => n(x.textContent).slice(0, 24)) };
+      const an = /\bon\b/.test(b.className);
+      if (!an && !geklickt) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return { da: true, an: false, klick: true }; }
+      return { da: true, an, skel: !!document.querySelector(".uk-bereich .skel-karte") };
+    }, { bild, geklickt }).catch(() => null);
+    if (zuletzt && zuletzt.klick) geklickt = true;
+    if (zuletzt && zuletzt.an && !zuletzt.skel) return { ok: true };
+    if (Date.now() > fin) return { ok: false, lu: zuletzt };
+    await warten(400);
+  }
+}
+
 // ------------------------------------------------------------
 //  24.09.2026 — LES OUTILS DES LIGNES 5 ET 6 (Fahrgemeinschaft sur le moyeu,
 //  « Fahrer fehlt » seme puis retire). Attente par element, 240 s au plus.
@@ -1080,8 +1105,10 @@ export const GESTE = {
   "einsatzleiter-uk-bett-zuweisen": async (page, o, g) => {
     const nav = await zurSeite(page, o, "UNTERKUNFT & FAHRTEN", "Unterkunft", "unterkunft");
     if (!nav.ok) return { statut: "BLOCKED", lu: nav, grund: `ecran Unterkunft non atteint : ${nav.grund}` };
-    await onglet(page, 1);            // ② Unterkünfte (position, jamais libelle)
-    await warten(1500);
+    // ② Unterkünfte, par son pictogramme 🏠 (la position a bouge le 30.09).
+    const haeuserLa = await ukOnglet(page, "\u{1F3E0}");
+    if (!haeuserLa.ok) return { statut: "BLOCKED", lu: haeuserLa.lu,
+      grund: "l onglet « 🏠 Unterkünfte » du cockpit Unterkunft (.uk-bereich .seg2.wide) n est pas devenu actif en 30 s" };
 
     const nom = maName("m15");
     const von = "2026-10-08", bis = "2026-10-10";
@@ -1225,9 +1252,9 @@ export const GESTE = {
   "einsatzleiter-uk-vertraege": async (page, o, g) => {
     const nav = await zurSeite(page, o, "UNTERKUNFT & FAHRTEN", "Unterkunft", "unterkunft");
     if (!nav.ok) return { statut: "BLOCKED", lu: nav, grund: `ecran Unterkunft non atteint : ${nav.grund}` };
-    const ongletLa = await onglet(page, 3);     // ④ Verträge & Zahlungen
-    if (!ongletLa) return { statut: "BLOCKED", lu: null, grund: "le quatrieme onglet du module Unterkunft (.seg2.wide button, position 4) est absent" };
-    await warten(1800);
+    // ④ Verträge & Zahlungen, par son pictogramme 📄 (la position a bouge le 30.09).
+    const ongletLa = await ukOnglet(page, "\u{1F4C4}");
+    if (!ongletLa.ok) return { statut: "BLOCKED", lu: ongletLa.lu, grund: "l onglet « 📄 Verträge & Zahlungen » du cockpit Unterkunft (.uk-bereich .seg2.wide) n est pas devenu actif en 30 s" };
 
     const lu = await warteAuf(page, () => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
@@ -1258,7 +1285,7 @@ export const GESTE = {
 
     if (!lu) {
       return { statut: "BLOCKED", lu: { onglets: await page.evaluate(() => [...document.querySelectorAll(".seg2.wide button")].map((b) => (b.innerText || "").replace(/\s+/g, " ").trim())) },
-        grund: "aucune section « 📄 » (VERTRÄGE) apres le clic sur le quatrieme onglet : l ecran des contrats ne se monte pas" };
+        grund: "aucune section « 📄 » (VERTRÄGE) apres le clic sur l onglet « 📄 » : l ecran des contrats ne se monte pas" };
     }
     if (!lu.vertraege.length) {
       return { statut: "BLOCKED", lu,

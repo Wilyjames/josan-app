@@ -89,7 +89,7 @@ import { join, basename } from "node:path";
 import { letzterVerdikt } from "../../../kampagne/be-lauf.mjs";
 import { warten, eur, DATENSATZ, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
 import {
-  MA_TAB, maTab, chatEnvoyer, klickIcone,
+  MA_TAB, maTab, maTabZiel, chatEnvoyer, klickIcone,
   modalSelect, modalTextarea, modalDatum, modalSenden,
 } from "../_vt2609-frei-gemeinsam.mjs";
 import { toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
@@ -251,12 +251,15 @@ async function maDepart(page, o, idx, nom = "") {
   //  worker, voir `swRuhe`), l app revient sur son onglet d accueil : l onglet
   //  voulu est RECLIQUE des que la coquille est de nouveau la sans lui, et
   //  l ecran de chargement ne compte pas dans les 60 s (`bisNachLadeschirm`).
-  const aktiv = await bisNachLadeschirm(page, (i) => {
-    const b = document.querySelectorAll("nav.tabbar button")[i];
+  //  01.10.2026 (clause 310) : l onglet par son ANCRE `ma-tab-<id>` (le rang
+  //  a bouge le 30.09 avec « Heute » en tete ; voir MA_TAB_IDS).
+  const aktiv = await bisNachLadeschirm(page, ({ id, idx: i }) => {
+    const b = document.querySelector(`nav.tabbar button[data-anker="ma-tab-${id}"]`)
+      || document.querySelectorAll("nav.tabbar button")[i];
     if (b && b.classList.contains("on")) return { ok: true };
     if (b && !b.disabled) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); }
     return null;
-  }, 60, 400, idx);
+  }, 60, 400, maTabZiel(idx));
   if (!aktiv.ok) {
     const ecran = await page.evaluate(() => String((document.body && document.body.innerText) || "").replace(/\s+/g, " ").slice(0, 200)).catch(() => "");
     return { ok: false, grund: `l onglet ${nom || "#" + idx} (bouton ${idx + 1} de nav.tabbar) a ete clique mais n est pas devenu actif (classe « on ») en ${aktiv.s} s${aktiv.laedt ? " (l ecran de chargement etait encore la)" : ""}, l ecran montre : « ${ecran} »` };
@@ -843,12 +846,14 @@ async function grundrissWarten(page, sekunden, tabIdx) {
   const t0 = Date.now();
   let fin = t0 + sekunden * 1000;
   for (;;) {
-    const etat = await page.evaluate(({ tabIdx, sel }) => {
+    const etat = await page.evaluate(({ tabIdx, tabId, sel }) => {
       const grille = document.querySelector(".antr-btns");
       if (grille) return { ok: true, liste: !!document.querySelector(".antr-list .antr-item"), leer: !!document.querySelector(".empty") };
       if (document.querySelector(sel)) return { ok: false, laedt: true };
       if (tabIdx != null) {
-        const tab = document.querySelectorAll("nav.tabbar button")[tabIdx];
+        // 01.10.2026 (clause 310) : par l ANCRE de l onglet, le rang en repli.
+        const tab = document.querySelector(`nav.tabbar button[data-anker="ma-tab-${tabId}"]`)
+          || document.querySelectorAll("nav.tabbar button")[tabIdx];
         if (tab && !tab.classList.contains("on") && !tab.disabled) {
           tab.scrollIntoView({ block: "center", behavior: "instant" }); tab.click();
           return { ok: false, onglet_reclique: true };
@@ -858,7 +863,7 @@ async function grundrissWarten(page, sekunden, tabIdx) {
         .find((b) => String(b.innerText || "").trim().startsWith("‹"));
       if (zurueck && !zurueck.disabled) { zurueck.scrollIntoView({ block: "center", behavior: "instant" }); zurueck.click(); return { ok: false, zurueck: true }; }
       return { ok: false, zurueck: false, unterschirm: !!document.querySelector(".kf-bereich") };
-    }, { tabIdx, sel: LADESCHIRM }).catch(() => null);
+    }, { tabIdx: tabIdx == null ? null : maTabZiel(tabIdx).idx, tabId: tabIdx == null ? "" : maTabZiel(tabIdx).id, sel: LADESCHIRM }).catch(() => null);
     if (etat && etat.ok) return etat;
     // Une sonde qui tombe (navigation en cours) se lit « en chargement ».
     fin = fristNachLadeschirm(t0, sekunden, fin, !etat || !!etat.laedt);

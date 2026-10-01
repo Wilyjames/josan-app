@@ -931,26 +931,29 @@ async function formularGeschlossen(page, sekunden = 45) {
 // ============================================================
 //  COQUILLE MITARBEITER — MEIN FAHRZEUG
 // ============================================================
-/** L onglet n° `i` de `nav.tabbar` (0 Plan · 1 Stunden · 2 Chat · 3 Material ·
- *  4 Anträge · 5 Profil, App.jsx l.13600). Le libelle est traduit, le rang non.
- *  On mesure l EFFET : le bouton porte-t-il « on » ? */
-async function maReiter(page, i) {
-  const r = await page.evaluate((i) => {
-    const b = [...document.querySelectorAll("nav.tabbar button")][i];
-    if (!b) return { ok: false, grund: `aucun onglet n° ${i} dans \`nav.tabbar\`` };
+/** L onglet `id` de `nav.tabbar` (heute · plan · stunden · chat · material ·
+ *  antr · profil), vise par son ANCRE `data-anker="ma-tab-<id>"` (App.jsx
+ *  l.17086-17091). 01.10.2026 (clause 310) : on le visait par son rang (« le
+ *  libelle est traduit, le rang non ») ; le 30.09 « Heute » est entre en tete
+ *  et le rang 5 ouvrait les Anträge au lieu du Profil. L ancre vient de l ID
+ *  de l onglet, jamais de son libelle. On mesure l EFFET : « on ». */
+async function maReiter(page, id) {
+  const r = await page.evaluate((id) => {
+    const b = document.querySelector(`nav.tabbar button[data-anker="ma-tab-${id}"]`);
+    if (!b) return { ok: false, grund: `aucun onglet d ancre « ma-tab-${id} » dans \`nav.tabbar\`` };
     if (!b.classList.contains("on")) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); }
     return { ok: true };
-  }, i);
+  }, id);
   if (!r.ok) return r;
   for (let k = 0; k < 40; k++) {
-    const an = await page.evaluate((i) => {
-      const b = [...document.querySelectorAll("nav.tabbar button")][i];
+    const an = await page.evaluate((id) => {
+      const b = document.querySelector(`nav.tabbar button[data-anker="ma-tab-${id}"]`);
       return !!(b && b.classList.contains("on"));
-    }, i);
+    }, id);
     if (an) return { ok: true };
     await warten(400);
   }
-  return { ok: false, grund: `l onglet n° ${i} ne devient pas actif (la classe « on » reste ailleurs)` };
+  return { ok: false, grund: `l onglet « ma-tab-${id} » ne devient pas actif (la classe « on » reste ailleurs)` };
 }
 
 /** La section « MEIN FAHRZEUG », reconnue a son PICTOGRAMME `.sec-n` (« 🚗 »)
@@ -1926,7 +1929,7 @@ export const GESTE = {
           + "(MA_ANSICHT_SPERRWORT). Rejouer sous la vraie session d un Mitarbeiter" };
     }
     await toastsHorchen(page);
-    const reiter = await maReiter(page, 5);
+    const reiter = await maReiter(page, "profil");
     lu.reiter_profil = reiter;
     if (!reiter.ok) return { statut: "BLOCKED", lu, grund: `onglet Profil hors d atteinte : ${reiter.grund}` };
 
@@ -2181,7 +2184,7 @@ export const GESTE = {
           + `(${neu.schreibungen.inFlight} en attente) : la panne n est peut-etre pas arrivee au serveur` };
     }
     if (!neu.ok) return { statut: "FAIL", lu, grund: neu.grund };
-    await maReiter(page, 5);
+    await maReiter(page, "profil");
     lu.mein_fahrzeug_nachher = await maFahrzeugAbwarten(page);
     lu.relecture_grenze = "aucun ecran de la coquille du Mitarbeiter ne relit un Ereignis pose : ni liste, "
       + "ni statut, ni cloche (panneMelden notifie `dispo:fuhrpark`, jamais `ma:<id>`). La carte du cycle "
@@ -2222,7 +2225,7 @@ export const GESTE = {
           + "y sont `disabled` (MA_ANSICHT_SPERRWORT). Rejouer sous la vraie session d un Mitarbeiter" };
     }
     await toastsHorchen(page);
-    const reiter = await maReiter(page, 5);
+    const reiter = await maReiter(page, "profil");
     lu.reiter_profil = reiter;
     if (!reiter.ok) return { statut: "BLOCKED", lu, grund: `onglet Profil hors d atteinte : ${reiter.grund}` };
 
@@ -2407,7 +2410,7 @@ export const GESTE = {
           + "session d un Mitarbeiter" };
     }
     await toastsHorchen(page);
-    const reiter = await maReiter(page, 5);
+    const reiter = await maReiter(page, "profil");
     lu.reiter_profil = reiter;
     if (!reiter.ok) return { statut: "BLOCKED", lu, grund: `onglet Profil hors d atteinte : ${reiter.grund}` };
 
@@ -2618,7 +2621,7 @@ export const GESTE = {
     const neu1 = await neuLaden(page);
     lu.neu_geladen_1 = { ok: neu1.ok, schreibungen: neu1.schreibungen };
     if (!neu1.ok) return { statut: "FAIL", lu, grund: neu1.grund };
-    await maReiter(page, 5);
+    await maReiter(page, "profil");
     const nach1 = await maFahrzeugAbwarten(page);
     lu.mein_fahrzeug_nach_1 = nach1;
     if (nach1.laedt || nach1.abgelaufen) {
@@ -2656,7 +2659,7 @@ export const GESTE = {
     const neu2 = await neuLaden(page);
     lu.neu_geladen_2 = { ok: neu2.ok, schreibungen: neu2.schreibungen };
     if (!neu2.ok) return { statut: "FAIL", lu, grund: neu2.grund };
-    await maReiter(page, 5);
+    await maReiter(page, "profil");
     const nach2 = await maFahrzeugAbwarten(page);
     lu.mein_fahrzeug_nach_2 = nach2;
     if (nach2.laedt || nach2.abgelaufen) {
