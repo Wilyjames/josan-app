@@ -158,3 +158,6 @@ setzeSchreibBeobachter(beobachteSchreiben);
 import { installiereChunkNeuladung } from "./lib/neuladung.js";
 
 if (import.meta.env.PROD) installiereChunkNeuladung();
+// K2 (01.10.2026) : une piece ecrite par un module entre au registre du Datencenter.
+// Import dynamique : rien ne s ajoute au demarrage.
+import("./modules/datencenter/registerNachfuehrung.js").then((m) => m.registerNachfuehrerStarten({ weeksLesen: () => [], von: null }));

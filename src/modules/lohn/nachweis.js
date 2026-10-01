@@ -29,7 +29,7 @@ import { dayDate, isoDay } from "../../lib/dates.js";
 // aussi par l'autorité unique : un Stundennachweis vide n'est pas un mois sans
 // travail, c'est un nom qu'on n'a pas su reconnaître.
 import { gleicherName } from "../../lib/format.js";
-import { rateFor, zuschlaegeFuer, maByName, satzHerkunft, kategorienLohn, geldLinie, zuschlagPflicht, istEinsatz, ZUSCHLAG_DEF, zuschlagAusserKraftAm, regelStichtag, VMA_DEF, vmaRegelAm, vmaTagesSatz, vmaMonatLinie } from "../../lib/lohn.js";
+import { rateFor, zuschlaegeFuer, maByName, satzHerkunft, kategorienLohn, grundlohnAm, geldLinie, zuschlagPflicht, istEinsatz, ZUSCHLAG_DEF, zuschlagAusserKraftAm, regelStichtag, VMA_DEF, vmaRegelAm, vmaTagesSatz, vmaMonatLinie } from "../../lib/lohn.js";
 import { funktionsCode, funktionsLabel, funktionAnzeige, funktionenTeilen, abrechnungsCode, FUNKTIONS_KATALOG, ZEIT_KATEGORIEN, zeitKategorie } from "../../lib/funktionen.js";
 import { vertragMitVolumen, vertragsart, zuschlaegeErlaubt, azkMonat } from "../../lib/vertrag.js";
 // Z3 (clause 226) — la porte de lecture du Zeitbefund. Pure : ni magasin, ni
@@ -384,8 +384,20 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   // JOSAN-P0-004 : le barème du Zusatz se résout comme dans la PAIE — individuel
   // d'abord (`lohnRec.zusaetze[code]`), global ensuite. Auparavant le Nachweis
   // ne lisait que le global, et le Stundenzettel contredisait la fiche de paie.
-  const lohnRec = (sd.loehne || {})[ma.id] || {};
-  const grundsatz = Number(lohnRec.std || 0);
+  // 01.10.2026 · MISSION E2b (décision 43) — LE STUNDENZETTEL LIT LE BARÈME À
+  // LA DATE DE CHAQUE JOURNÉE, comme la paie (`lohnVoll`). L'euro se calcule
+  // journée par journée ; le taux IMPRIMÉ d'une ligne (Grundlohn, Zusatz d'un
+  // code) est celui de la DERNIÈRE journée du mois qui le porte, celui qui
+  // vaut encore à la fin du mois (même règle que la décision 39 pour les
+  // Zuschläge). Sans Kondition datée, `grundlohnAm` et `satzHerkunft` lisent
+  // le barème reçu tel quel : le document ne bouge pas d'un octet.
+  const tageIso = zeilen.map((z) => z.datum).filter(Boolean);
+  const monatsEnde = (() => {
+    const m = /^(\d{4})-(\d{2})$/.exec(String(monat || ""));
+    return m ? isoDay(new Date(+m[1], +m[2], 0)) : null;
+  })();
+  const letzterTag = tageIso.length ? tageIso[tageIso.length - 1] : monatsEnde;
+  const grundsatz = grundlohnAm(sd, ma.id, letzterTag);
   const einsatzStd = R2(zeilen.filter((z) => z.art === "einsatz").reduce((s, z) => s + z.std, 0));
   // n°64 (standard) + n°104 (réglable) : le Krank n'est PAYÉ qu'en Vollzeit,
   // sauf réglage contraire dans le panneau Vertragsart × catégorie
@@ -394,7 +406,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   // n°224 : la règle vit dans lib/lohn.js#kategorienLohn — UNE autorité que
   // le Lohn-Monat lit aussi. Deux documents, un moteur.
   const katLohn = kategorienLohn(sd, ma, zeilen
-    .filter((z) => z.art === "kategorie").map((z) => ({ kuerzel: z.als, stunden: z.std })));
+    .filter((z) => z.art === "kategorie").map((z) => ({ kuerzel: z.als, stunden: z.std, datum: z.datum })));
   const kategorieBezahlt = katLohn.stunden;
 
   // Grundlohn : TOUTES les heures payées (Einsätze + catégories payées).
@@ -463,16 +475,20 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   //  s'additionnent donc au centime à l'euro versé, ce qui est la seule
   //  promesse que ce document ait à tenir.
   // ============================================================
-  const herkunftVon = (als) => (ma.id ? satzHerkunft(sd, ma.id, als)
+  // E2b : la composition du taux au JOUR de la ligne (`datum`), jamais au jour
+  // où le document s'imprime.
+  const herkunftVon = (als, datum) => (ma.id ? satzHerkunft(sd, ma.id, als, datum)
     : { satz: grundsatz, grund: grundsatz, zusatz: 0 });
   let einsatzLohnExakt = 0;   // Σ (Grundlohn + Zusatz) × heures, par Einsatz
   const zusatzExakt = {};     // la part de Zusatz du même Σ, par code
+  const letzterTagJeCode = {}; // E2b : le jour qui donne son taux IMPRIMÉ au code
   for (const z of zeilen) {
     if (z.art !== "einsatz") continue;
     const h = (z.netMin || 0) / 60;
-    const hk = herkunftVon(z.als);
+    const hk = herkunftVon(z.als, z.datum);
     einsatzLohnExakt += h * hk.satz;
     if (z.code && hk.zusatz) zusatzExakt[z.code] = (zusatzExakt[z.code] || 0) + h * hk.zusatz;
+    if (z.code) letzterTagJeCode[z.code] = z.datum;
   }
   // LA ligne de Lohnart des Einsätze du mois — celle que la paie verse.
   const einsatzLohn = geldLinie(einsatzLohnExakt);
@@ -481,7 +497,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
     const std = zaehler.funktionen[f.code];
     // Le Zusatz IMPRIMÉ est celui que la paie applique : un taux explicite DIT
     // déjà le total, aucun supplément ne se pose par-dessus.
-    const zusatz = herkunftVon(funktionsLabel(f.code)).zusatz;
+    const zusatz = herkunftVon(funktionsLabel(f.code), letzterTagJeCode[f.code] || letzterTag).zusatz;
     if (std || zusatz) funktionsLinien[f.code] = { stunden: std, zusatz,
       summe: geldLinie(zusatzExakt[f.code] || 0) };
   }
@@ -540,7 +556,7 @@ export function nachweisMonat({ monat, name, sd, einsaetze = [], kategorien = []
   const zuschlagVersionen = { uez: new Map(), nz: new Map(), sz: new Map(), fz: new Map() };
   for (const z of zeilen) {
     if (z.art !== "einsatz") continue;
-    const satz = ma.id ? rateFor(sd, ma.id, z.als) : grundsatz;
+    const satz = ma.id ? rateFor(sd, ma.id, z.als, z.datum) : grundsatz;
     for (const t of z.zuTeile || []) {
       const v = zuschlagVersionen[t.spalte].get(t.prozent)
         || { prozent: t.prozent, stunden: 0, eur: 0 };

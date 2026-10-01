@@ -28,6 +28,7 @@ import DokumentPruefung from "./DokumentPruefung.jsx";
 // panneau d'ENSEMBLE (doublons, complétude, qualité, échéances) : celui-ci
 // s'ouvre sur une ligne et écrit ; l'autre lit tout le centre et n'écrit rien.
 import DokumentPruefDialog from "./DokumentPruefDialog.jsx";
+import DatencenterNachweisPaket from "./DatencenterNachweisPaket.jsx";
 
 const datumLabel = (iso) => {
   if (!iso) return "—";
@@ -473,6 +474,7 @@ export default function DatencenterView({ data, toast, drole = "" }) {
           toast={toast} />}
 
       {/* LÖSCH-PROTOKOLL (Wortlaut 40) : ce qui reste d'une suppression. */}
+      <div data-anker="datencenter.nachweis-paket-tor"><DatencenterNachweisPaket weeks={(data && data.weeks) || []} drole={drole} akteur={akteurPerson(verlaufAkteur())} einstellungen={(data && data.stammdaten) || null} /></div>
       {protokoll.length > 0 &&
         <section className="sec">
           <div className="sec-h"><span className="sec-n">🗑</span>

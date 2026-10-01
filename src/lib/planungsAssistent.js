@@ -272,7 +272,9 @@ export function kandidatScore(name, ctx = {}, { datum = null, tag = null, funkti
   const notenPunkte = (zuv && zuv.aktiv && m)
     ? notenBeitrag(zuv.werte && zuv.werte[m.id] != null ? zuv.werte[m.id] : zuv.median)
     : 0;
-  const satz = m ? rateFor(sd, m.id, funktion) : 0;
+  // E2b (décision 43) : le tarif d'un candidat se lit au barème du JOUR qu'on
+  // planifie (`datum`), celui que la paie appliquera à cette Schicht.
+  const satz = m ? rateFor(sd, m.id, funktion, datum) : 0;
   // n°321 : les trois cartes ci-dessous sont indexées PAR NOM et remplies
   // depuis le plan ; `name` arrive ici depuis les Stammdaten. Même autorité
   // des deux côtés, sinon la charge du mois, celle de la semaine et

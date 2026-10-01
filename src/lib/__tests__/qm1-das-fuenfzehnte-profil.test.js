@@ -70,6 +70,8 @@ const VUES = [
   // ouvert aux quinze ; mais c'est ICI qu'il compte vraiment, puisque le
   // Qualitätsmanagement est le seul profil dont ce registre est la matière.
   "abweichungen",
+  // Wortlaut 325 (01.10) : le Josan-Assistent, au socle commun lui aussi.
+  "assistent",
   "projekte",                                              // le cadre commandé, en lecture
   // La file, ouverte par la clause 287 : « Sa file s ouvre par defaut sur
   // Meine ». Elle reste UNE file, celle de tout le monde.
@@ -117,21 +119,24 @@ describe("QM1 ① le profil existe de bout en bout", () => {
   // 01.10.2026 · QM3 — L ATTERRISSAGE CHANGE, ET LA PREMISSE AUSSI.
   //
   //  Ce point tenait « postfach », tranche par le §18 du concept CONTRE la
-  //  proposition du §12. Son raisonnement etait : ce profil n a AUCUN ecran a
-  //  lui, « son poste de travail reel est le Baustellen-Postfach, d ou partent
-  //  ses trois ecrans ». Le meme jour, Wilfrid a demande ce qui manquait : « un
-  //  module qui guide le Qualitatsmanager a avoir un Ubersicht general de tt ce
-  //  qu il a a faire ». Ce module existe ; la premisse a cesse d etre vraie.
+  //  proposition du §12 : « son poste de travail reel est le
+  //  Baustellen-Postfach, d ou partent ses trois ecrans ».
   //
-  //  CE QUI NE CHANGE PAS, et ce point le tient toujours : le raisonnement
-  //  contre `projekte` reste entier, et `postfach` reste dans sa liste, juste
-  //  derriere, parce que l Audit-Probe et le Nachweis-Paket en partent.
-  it("il atterrit sur son Übersicht, et jamais sur le module des Projekte", () => {
-    expect(DROLE_START[QM]).toBe("qmcockpit");
-    expect(startAnsicht(QM)).toBe("qmcockpit");
-    expect(DISPO_ALLOW[QM][0], "et le repli allow[0] dit la même chose").toBe("qmcockpit");
+  //  01.10.2026 · QM3 — J AI FAIT ENTRER ICI « qmcockpit », ET JE L AI REMIS
+  //  OU IL ETAIT. Mon raisonnement : l Ubersicht demandee le meme jour par
+  //  Wilfrid faisait tomber la premisse du §18. Mais la clause 287 ne raisonne
+  //  pas, elle TRANCHE : « PREMIERE DECISION, L ECRAN D ATTERRISSAGE : c est
+  //  `postfach`, le Baustellen-Postfach », et la clause 286 donne au concept
+  //  force de loi. Wilfrid a demande un module qui le guide, il n a pas demande
+  //  a changer la porte par laquelle il entre.
+  //  CE POINT TIENT DONC LES DEUX : l atterrissage est celui de la clause, et
+  //  l Ubersicht existe, en TETE de sa liste de vues, a un clic de son menu.
+  it("il atterrit sur son Baustellen-Postfach, et jamais sur le module des Projekte", () => {
+    expect(DROLE_START[QM]).toBe("postfach");
+    expect(startAnsicht(QM)).toBe("postfach");
     expect(DROLE_START[QM], "projekte signerait ses gestes « Projektmanager »").not.toBe("projekte");
-    expect(DISPO_ALLOW[QM], "le Postfach reste son plan de travail").toContain("postfach");
+    expect(DISPO_ALLOW[QM], "le Postfach est son plan de travail").toContain("postfach");
+    expect(DISPO_ALLOW[QM][0], "et son Ubersicht ouvre sa liste").toBe("qmcockpit");
   });
 });
 
@@ -278,6 +283,10 @@ const SEIT_QM1 = Object.freeze([
   // cockpit, et la direction le lit parce que l Aufgabe 8 lui adresse le
   // rapport de qualite.
   "qmcockpit",
+  // Wortlaut 325 (01.10) : l'écran du Josan-Assistent, le collègue virtuel de
+  // CHAQUE profil. Ce qu'il répond se juge question par question, par le droit
+  // du profil (`lib/assistent/faktenraum.js`), jamais par l'entrée du menu.
+  "assistent",
 ]);
 
 describe("QM1 ⑥ personne d'autre n'a rien perdu", () => {
@@ -309,6 +318,11 @@ describe("QM1 ⑥ personne d'autre n'a rien perdu", () => {
     // Le cockpit du Qualitaetsmanagement : a lui, et a la direction parce que
     // l Aufgabe 8 lui adresse le rapport de qualite.
     qmcockpit: ["master", "chefin", "qm"],
+    // 01.10.2026 · clause 325 (fenetre 1) : l ecran du Josan-Assistent est le
+    // collegue virtuel de CHAQUE profil. Il entre au socle commun, donc aux
+    // quinze ; ce qu il repond, lui, se juge question par question par le
+    // droit du profil, et jamais par l entree du menu.
+    assistent: null,
   });
 
   it("les vues nées depuis QM1 vont au socle, ou à une liste NOMMÉE de profils", () => {

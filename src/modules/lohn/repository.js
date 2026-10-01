@@ -62,7 +62,10 @@ import { STAMMDATEN_KEY, LOHNSAETZE_KEY, darfLohnsaetze } from "../../lib/lohnsa
 // module PUR : la porte la DEMANDE, elle ne la recopie pas (même geste que
 // `maPlanbar` pour les documents et `offeneFaelleLesen` pour la Klärung).
 import { KONDITION_ART_LABEL, konditionFehler, normKondition, konditionSchluessel,
-  konditionAm, konditionMonat } from "./konditionen.js";
+  konditionAm, konditionMonat, konditionenAnwenden, konditionGeschlossenerMonat } from "./konditionen.js";
+// E2b : la liste des mois fermés, lue par la MÊME autorité que l'écran de
+// clôture (`geschlosseneMonate`), jamais recomptée ici.
+import { geschlosseneMonate } from "../abschluss/logic.js";
 
 export const LOHN_KONFIG_KEY = "state:lohnkonfig";
 
@@ -416,6 +419,21 @@ const konditionenInvalidiere = () => {
   catch { /* hors React */ }
 };
 
+/** E2b — LE MOIS CLOS QU'UNE VERSION CHANGERAIT, ou `null`.
+ *  `monatZu` ne regarde que le mois de la date d'effet ; une version vaut
+ *  pourtant jusqu'à la suivante de sa série. Posée au 15.08 sur un août
+ *  ouvert, elle réécrivait un septembre clos. Le refus nomme le mois et la
+ *  sortie (« Monat wieder öffnen », ou une date d'effet plus tardive). */
+const geschlossenGetroffen = async (alle, kondition, satz) => {
+  const m = konditionGeschlossenerMonat(alle, kondition,
+    geschlosseneMonate(await abschlussRepository.list()));
+  return m ? tt(satz).replace("{monat}", m) : null;
+};
+export const KONDITION_AENDERT_GESCHLOSSENEN_MONAT =
+  "Diese Version würde den geschlossenen Monat {monat} nachträglich ändern. Ein späteres Gültig ab wählen oder den Monat wieder öffnen.";
+export const RUECKNAHME_AENDERT_GESCHLOSSENEN_MONAT =
+  "Diese Rücknahme würde den geschlossenen Monat {monat} nachträglich ändern. Erst den Monat wieder öffnen.";
+
 const monatZu = async (monat) => {
   if (!clean(monat)) return null;
   const zu = await abschlussRepository.istGeschlossen(clean(monat));
@@ -760,7 +778,11 @@ const _lohnRepositoryRoh = {
    *  et `konditionenBefund` le distingue de « lu, aucune version ». */
   async konditionen() {
     const l = await sGet(LOHN_KONDITIONEN_KEY, null);
-    return Array.isArray(l) ? l : [];
+    const liste = Array.isArray(l) ? l : [];
+    // E2b : chaque lecture pose la liste au moteur de la paie, même geste que
+    // `anwenden` pour la case Ausfall. Le moteur ne lit jamais le magasin.
+    try { konditionenAnwenden(liste); } catch { /* hors app */ }
+    return liste;
   },
 
   async konditionenSetzen({ kondition, akteur, drole = null } = {}) {
@@ -775,6 +797,10 @@ const _lohnRepositoryRoh = {
     const zu = await monatZu(konditionMonat(neu.gueltigAb));
     if (zu) throw new Error(zu);
     const alle = await _lohnRepositoryRoh.konditionen();
+    // ② bis (E2b) : ni dans un mois clos, ni AVANT lui quand elle vaudrait
+    //    encore pendant ce mois. Un mois clos garde la photo de sa clôture.
+    const getroffen = await geschlossenGetroffen(alle, neu, KONDITION_AENDERT_GESCHLOSSENEN_MONAT);
+    if (getroffen) throw new Error(getroffen);
     const schluessel = konditionSchluessel(neu);
     // ③ DOUBLE CLIC : la même version, au même jour, ne se pose pas deux
     //    fois. La clé d'une version EST « série + jour » : deux saisies
@@ -785,7 +811,10 @@ const _lohnRepositoryRoh = {
     const rec = { ...neu,
       gesetztVon: akteurPerson(verlaufAkteur()) || akteurPerson(akteur) || tt("Lohnbuchhaltung"),
       gesetztAm: new Date().toISOString() };
-    await sSet(LOHN_KONDITIONEN_KEY, [...alle.filter((k) => k && k.id !== rec.id), rec]);
+    const neuListe = [...alle.filter((k) => k && k.id !== rec.id), rec];
+    await sSet(LOHN_KONDITIONEN_KEY, neuListe);
+    // E2b : la version neuve paie dès cet instant, sans attendre une relecture.
+    try { konditionenAnwenden(neuListe); } catch { /* hors app */ }
     konditionenInvalidiere();
     // ④ le témoin part APRÈS le fait, et ne défait jamais une écriture vraie.
     try {
@@ -820,10 +849,16 @@ const _lohnRepositoryRoh = {
     if (alt.zurueckgenommen) throw new Error(tt("Diese Kondition ist bereits zurückgenommen"));
     const zu = await monatZu(konditionMonat(alt.gueltigAb));
     if (zu) throw new Error(zu);
+    // E2b : reprendre une version rend ses jours à la précédente. Mêmes jours,
+    // même question que pour la poser.
+    const getroffen = await geschlossenGetroffen(alle, alt, RUECKNAHME_AENDERT_GESCHLOSSENEN_MONAT);
+    if (getroffen) throw new Error(getroffen);
     const wer = akteurPerson(verlaufAkteur()) || akteurPerson(akteur) || tt("Lohnbuchhaltung");
     const rec = { ...alt,
       zurueckgenommen: { am: new Date().toISOString(), von: wer, grund: clean(grund) } };
-    await sSet(LOHN_KONDITIONEN_KEY, alle.map((k) => (k && clean(k.id) === clean(id) ? rec : k)));
+    const neuListe = alle.map((k) => (k && clean(k.id) === clean(id) ? rec : k));
+    await sSet(LOHN_KONDITIONEN_KEY, neuListe);
+    try { konditionenAnwenden(neuListe); } catch { /* hors app */ }
     konditionenInvalidiere();
     try {
       await logEreignis({ domaene: "lohn", aktion: "lohn_kondition_zurueckgenommen",

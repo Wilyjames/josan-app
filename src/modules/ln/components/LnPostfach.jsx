@@ -1058,7 +1058,11 @@ export default function LnPostfach({
                   title={!rechte.abschluss.darf ? rechtGrund("abschluss")
                     : !kwDerAnsicht() ? tt("Ohne Kalenderwoche wird nichts abgeschlossen.")
                       : kwStand ? tt("Diese Woche ist bereits abgeschlossen — der Abschluss wird nicht zweimal geschrieben.")
+                        // 01.10.2026 · Wortlaut 330 (sonde lnp-r5) : le rappel « ni Freigabe
+                        // ni Monatsabschluss » n'était dit que sur le bouton ACTIF. Qui lit
+                        // un bouton grisé doit aussi savoir ce que la clôture N'EST PAS.
                         : !schliessbar.moeglich ? tt("Diese Woche lässt sich nicht abschließen: es bleiben Erwartungen offen, die keine genannte Ausnahme deckt.")
+                          + " " + tt("Der Abschluss ist dokumentarisch: weder eine Freigabe zur Rechnung noch ein Monatsabschluss.")
                           : tt("Die Woche dokumentarisch abschließen — das ist weder eine Freigabe zur Rechnung noch ein Monatsabschluss.")}
                   onClick={kwSchliessen}>
                   🔒 {tt("Woche dokumentarisch abschließen")}

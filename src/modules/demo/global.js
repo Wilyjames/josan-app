@@ -258,6 +258,11 @@ export const KOMPLETT_LEEREN = [
   // les identités se CALCULENT (`registerWurzel`), rien n'est à loger au
   // second étage.
   "state:dokumentregister", "state:dokumentregister_zeiger",
+  // 01.10.2026 · K2 : l'histoire du catalogue des exigences sert des
+  // DÉCISIONS saisies : une maison neuve n'en cite aucune (clause 209). Les
+  // exigences elles-mêmes restent, parce qu'elles se recalculent des types de
+  // la Verwaltung, qui sont du paramétrage.
+  "state:dokumentkatalog",
   // 30.09.2026 — Wortlaut 266 (L3) : les clôtures documentaires de semaine
   // du Leistungsnachweis-Postfach sont de la SAISIE. Une maison neuve n'a
   // clos aucune semaine, et citer la clôture d'avant ferait croire qu'un

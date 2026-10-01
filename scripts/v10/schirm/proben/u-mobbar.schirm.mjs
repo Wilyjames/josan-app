@@ -173,8 +173,11 @@ export const probe = {
       if (!tel.platz.dom || !tel.platz.boite || tel.platz.boite.h < tel.nav.boite.h - 2) return { statut: "FAIL", lu, grund: `mobbar-platz ne reserve pas la hauteur de la barre (${tel.platz.boite ? tel.platz.boite.h : "absente"} pour ${tel.nav.boite.h})` };
       if (!bur || !bur.nav) return { statut: "BLOCKED", lu, grund: `la lecture a 1280 px n a pas eu lieu (${bur && bur.grund})` };
       if ((bur.nav.boite && bur.nav.boite.rects > 0) || (bur.platz.boite && bur.platz.boite.rects > 0)) return { statut: "FAIL", lu, grund: "a 1280 px, la barre ou sa place a encore une boite" };
-      if (tel.knoepfe.length !== 5) return { statut: "FAIL", lu,
-        grund: `a 375 px la barre porte ${tel.knoepfe.length} boutons (${tel.knoepfe.map((k) => k.anker).join(", ")}), la recette en attend cinq. La decision « Q-barre mobile » du 01.10 (clause 301, App.jsx l.3862-3875 : anzahl 2 sous 430 px, plus « Mehr ») a remplace la regle des quatre ; la recette du registre est a reecrire. Le reste est relu : collee en bas, place reservee (${tel.platz.boite.h} px), aucune boite a 1280 px` };
+      // 01.10.2026 · decision « Q-barre mobile » (Wortlaut 301) : jusqu a 430 px,
+      // deux entrees et « Mehr ». Trois boutons, dont mobbar-mehr.
+      const mehr = tel.knoepfe.some((k) => k.anker === "mobbar-mehr");
+      if (tel.knoepfe.length !== 3 || !mehr) return { statut: "FAIL", lu,
+        grund: `a 375 px la barre porte ${tel.knoepfe.length} boutons (${tel.knoepfe.map((k) => k.anker).join(", ")}) ; la regle en veut trois, dont mobbar-mehr` };
       return { statut: "PASS", lu };
     });
 

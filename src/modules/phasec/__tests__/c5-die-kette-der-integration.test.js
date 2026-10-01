@@ -268,9 +268,11 @@ describe("C5 · CHAÎNE — section 4A : rien ne disparaît, deux chiffres s'ajo
     "fzfahrten", "fzversicherung", "fzkosten", "dokumente", "schulungen",
     "urlaubverw", "bestaetigungen", "kosten", "psakleidung", "medizinisch",
     "lohnauto", "lohn", "lohnmonat", "loehne", "speicher", "stamm", "projekte",
-    "abweichungen", "dokumentation", "verlauf", "diagnose", "konto", "showroom",
+    "abweichungen", "qmcockpit", "assistent", "dokumentation", "verlauf",
+    "diagnose", "konto", "showroom",
   ]);
-  const GROUPES_SOCLE = 16;
+  // Le socle a gagne le groupe ASSISTENT (clause 325) : dix-sept groupes.
+  const GROUPES_SOCLE = 17;
 
   it("aucune entrée du socle ne disparaît, et le menu ne peut que grandir", () => {
     const groupes = NAVG.match(/^ \["[A-ZÄÖÜ&\s]+",\[/gm) || [];
@@ -283,10 +285,13 @@ describe("C5 · CHAÎNE — section 4A : rien ne disparaît, deux chiffres s'ajo
     const codes = entrees.map((e) => /\["([a-z0-9]+)"/.exec(e)[1]);
     const perdues = SOCLE.filter((c) => !codes.includes(c));
     expect(perdues, `entrée(s) du menu disparue(s) : ${perdues.join(", ")}`).toEqual([]);
-    // Et les deux dernières arrivées, nommées : la file unique de D5, puis le
-    // registre des écarts de QM2.
+    // Et les dernières arrivées, nommées une par une : la file unique de D5,
+    // le registre des écarts de QM2, l Ubersicht du QM, et le Josan-Assistent
+    // de la clause 325.
     expect(NAVG).toContain('["entscheidungen","Entscheidungen"');
     expect(NAVG).toContain('["abweichungen","Abweichungen & Maßnahmen"');
+    expect(NAVG).toContain('["qmcockpit","QM-Übersicht"');
+    expect(NAVG).toContain('["assistent","Josan-Assistent"');
   });
 
   it("les entrées que la phase C touche existent, avec leur libellé d'origine", () => {

@@ -6980,3 +6980,136 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    des données. Le document est docs/KONZEPT-JOSAN-ASSISTENT-V2.md ; les
    étapes A à C de la version 1 restent la base technique et s'exécutent
    d'abord.]
+
+« le unterkunft entscheidung doit se faire automatiquement...le prüfung doit se faire tout seul...pas manuellement..u dois trouver une solution de tel en sorte que le prüfung se fasse automatiquement..en hintergrund » (dit à la fenêtre 2, relayé mot pour mot à la fenêtre 1)
+
+[→ (322) LA PRÜFUNG DE L'UNTERKUNFT-ENTSCHEIDUNG TOURNE TOUTE SEULE, EN
+   ARRIÈRE-PLAN. Mesuré par la fenêtre 2 : la Prüfung existe entièrement,
+   cent soixante lignes de logique dans un `useMemo` de `UnterkunftBereich`,
+   et rien ne s'exécute si personne n'ouvre l'écran : la règle est juste et
+   seul un humain qui regarde la fait tourner (le déclencheur manquant).
+   L'ordre s'exécute en trois temps : ① le calcul sort du rendu et devient
+   une fonction pure du module, l'écran l'appelant telle quelle (une source,
+   deux appelants) ; ② un Wächter, dans la forme que la maison a déjà pour
+   le Kraftstoff, le Material et les Abwesenheiten, tourne, écrit ce qu'il a
+   trouvé avec son heure et ses prémisses, pose les cloches en un lot et
+   retire celles dont le cas a disparu ; ③ ses déclencheurs : un plan qui
+   change, une demande de Tank, un lit qui bouge, un seuil qui bouge, et un
+   plancher périodique pour que le temps seul suffise. Tranché par la
+   fenêtre 1 (clause 317) : la Prüfung et la RECOMMANDATION sont
+   automatiques ; l'acte qui engage l'argent reste un clic humain, présenté
+   prêt à confirmer, parce que « rien ne se réserve ici » est la règle du
+   module depuis sa naissance. Si Wilfrid veut que l'app enregistre aussi la
+   décision seule quand la recommandation est sans ambiguïté, c'est une
+   ligne, et il le dira.]
+
+« erweitern et rend le konzept josan-assistanz plus efficasse..erweitern les question qu on peut poser... erweitern  le champ d action ..rend le concept a une autre dimension »
+
+[→ (323) LE CONCEPT DU JOSAN-ASSISTENT S'ÉTEND : PLUS DE QUESTIONS, UN CHAMP
+   D'ACTION PLUS LARGE, UNE AUTRE DIMENSION. La version 3
+   (docs/KONZEPT-JOSAN-ASSISTENT-V3.md) fait foi. Elle garde la version 2 et
+   l'étend sur trois axes. Ce qu'on peut DEMANDER : dix types de questions
+   (qui, quoi, où, quand, combien, pourquoi, comment, est-ce que, comparer,
+   et si) dans chacun des quatorze domaines de la maison, plus la recherche
+   universelle et le mode d'emploi tiré des manuels. Ce que l'assistant peut
+   FAIRE : naviguer, préparer, planifier, communiquer, créer, produire,
+   décider avec, mener une procédure, saisir à la voix ou par photo,
+   corriger ; trois niveaux d'engagement (montrer, préparer, exécuter après
+   confirmation), toujours par une porte de la maison, avec le droit de la
+   personne et la trace. Ce qu'il fait SANS QU'ON LE DEMANDE : le briefing,
+   les veilles personnelles (« sag mir, wenn … »), les alertes de
+   conséquence, les anomalies, le résumé. Trois modes, un seul assistant :
+   Fragen, Beauftragen, Wachen. Les lots A à K ; A à C dans la fenêtre 1.]
+
+« la reponse doit etre confortables..ecrite et vocale..on doit pouvoir bien lire la reponse..tout doit etre bien chic..que ca soit un assistant reel pour chaque profil...il doit etre commeun assistant , travailleur virtuelle »
+
+[→ (324) LA RÉPONSE DE L'ASSISTANT EST CONFORTABLE, ÉCRITE ET VOCALE, ET
+   L'ASSISTANT EST UN VRAI COLLÈGUE VIRTUEL POUR CHAQUE PROFIL. Reçu le
+   01.10.2026 à 18h32. Quatre exigences. Un : la réponse se LIT bien, une
+   phrase de synthèse en tête dans un corps de texte large, puis les faits
+   en lignes aérées, les personnes en cartes, la source et la limite en
+   petit dessous, jamais un bloc serré. Deux : elle s'ENTEND, chaque
+   réponse porte son bouton de lecture à voix haute, et la question se
+   dicte ; la voix dit la synthèse et les faits, pas les sources. Trois :
+   tout est CHIC, l'écran de l'assistant suit l'étalon du redesign (clause
+   311) sur l'ordinateur et sur le téléphone. Quatre : il se tient comme un
+   ASSISTANT RÉEL, un travailleur virtuel : il salue la personne par son
+   profil, parle à la première personne, dit ce qu'il a fait et ce qu'il
+   propose ensuite, pour chacun des seize profils avec ses exemples à lui.
+   Entre dans le lot B (l'écran) et le lot C (la voix) du concept version 3.]
+
+« continu donne moi le concept »
+
+[→ suite de la clause 324, le 01.10.2026 à 18h35 : le concept d'abord, le
+   code ensuite. Écrit : docs/KONZEPT-JOSAN-ASSISTENT-V4.md, qui fait foi.]
+
+« super implemente egalement ce concept »
+
+[→ (325) LE CONCEPT VERSION 4 DU JOSAN-ASSISTENT S'IMPLÉMENTE. Reçu le
+   01.10.2026 à 18h37. Le concept (docs/KONZEPT-JOSAN-ASSISTENT-V4.md) est
+   accepté et devient un ordre de travail : les lots A à D dans la fenêtre 1
+   (comprendre, la réponse confortable, la voix, l'écran et le tiroir pour
+   les seize profils), les lots E à M partagés entre les fenêtres.]
+
+« tu dois tout faire pour pouvoir semer les recettes toi meme..identifie le blocage et debloque le »
+
+[→ (326) LA FENÊTRE 1 SÈME ELLE-MÊME LES RECETTES SUR LE STAGING. Reçu le
+   01.10.2026 à 18h55, en réponse au point d'étape (« je ne peux pas semer le
+   staging moi-même, mes commandes de monde sont refusées »). L'ordre :
+   identifier le blocage, le lever, semer. Wilfrid autorise donc
+   explicitement l'écriture des données de semis sur le STAGING par cette
+   fenêtre. La production reste la main de Wilfrid.]
+
+« 2. Non le josan assistant doit pouvoir lire les disponibilite , les fonctions des mitarbeiter et repondre librement..ne doit pas se limiter a ce qui a deja ete planifier »
+
+[→ (327) LE JOSAN-ASSISTENT LIT LES DISPONIBILITÉS ET LES FONCTIONS DES
+   MITARBEITER, ET RÉPOND LIBREMENT. Reçu le 01.10.2026 à 19h25, en réponse
+   à la limite que j'avais laissée (« Wer kann » ne répondait que depuis le
+   Wochenplan). Trois exigences. Un : à « wer kann am … arbeiten », il ne
+   s'arrête pas à ce qui est planifié ; il dit qui PEUT travailler ce jour,
+   d'après la disponibilité déclarée, les absences, les fonctions et les
+   Nachweise de chacun. Deux : il répond sans exiger d'abord une fonction et
+   un horaire ; ces précisions affinent la réponse, elles ne la conditionnent
+   pas. Trois : il le fait partout, dans son écran comme dans le Wochenplan.
+   Trois états restent la règle : une disponibilité non déclarée se dit
+   « ohne Angabe », jamais « disponible ».]
+
+« J ai demander a une des fenetre d update le plannungsasistant et ce n a tjrs pas ete fait.. »
+
+[→ (328) LA MISE À JOUR DU PLANUNGSASSISTENT, DEMANDÉE À UNE FENÊTRE, N'EST
+   PAS FAITE. Reçu le 01.10.2026 à 19h16, avec une capture du téléphone
+   (19h14, Wochenplan KW 40, production) : « Planungsqualität : 1 ×
+   Entfernung nicht berechnet », « Entfernungs-Matrix : nichts zu berechnen,
+   keine Baustellen-Adresse hinterlegt, 60 / 86 mit Startadresse », « Barème :
+   Kein Barème hinterlegt, Standardgewichte », « Optimierbar 0 / 2 ». La
+   fenêtre 1 retrouve l'ordre d'origine dans le Wortlaut des autres fenêtres,
+   dit où il en est, et le fait exécuter.]
+
+« essaye de voir tt sur l ecran » ; « corrige et fait tout pour ouvrir le site »
+
+[→ (329) OUVRIR LE SITE ET TOUT VOIR À L'ÉCRAN. Reçu le 01.10.2026 au soir.
+   La fenêtre 1 n'a encore rien vu au navigateur de ce qu'elle a écrit
+   aujourd'hui (assistant, Planungsassistent) : elle trouve pourquoi le site
+   local ne s'ouvre pas, le corrige, et regarde chaque écran neuf.]
+
+« corrige tout et n oublie pas le seitenabdeckung et ce qui manque a nplementer »
+
+[→ (330) TOUT CORRIGER, SANS OUBLIER LA SEITENABDECKUNG NI CE QUI RESTE À
+   IMPLÉMENTER. Reçu le 01.10.2026 à 21h25, après l'annonce de dix-huit
+   fichiers rouges dans la chaîne. Trois choses, dans cet ordre : ① chaque
+   rouge de la chaîne se corrige (clause « un rouge se corrige sans
+   demander ») ; ② la Seitenabdeckung va à 100 % (clause 310) : la sonde de
+   l'onglet LNW, les deux recettes périmées, le semis U310 et sa purge, les
+   quatre défauts d'application trouvés par les sondes, puis le rejeu ; ③ ce
+   qui manque à implémenter se fait : les lots E à M du Josan-Assistent, le
+   bouton Nachweis-Paket de l'AKTE, les défauts relevés par les redesigns.]
+
+« corrige tt » ; « ce qui n a pas ete fait doit se faire »
+
+[→ (331) CE QUI N'A PAS ÉTÉ FAIT SE FAIT. Reçu le 01.10.2026 à 21h54, après le
+   point d'étape qui listait le reste. La liste devient l'ordre : le semis
+   U310 du staging et sa purge ; la colonne collante du Lager au téléphone ;
+   la table de la Zeiterfassung à 375 px ; les Schichten du jour de la
+   démonstration après 17 h ; la porte du Mitarbeiter pour signaler un écart ;
+   la suite du Josan-Assistent (briefing, Aufträge, questions par profil,
+   veilles) ; puis la chaîne, la bascule et le rejeu des sondes.]

@@ -54,7 +54,10 @@ describe("A · la distance que la maison connaît déjà", () => {
   });
 
   it("③ le cockpit lit la matrice du Wochenplan (relevée seulement) et la route des demandes", () => {
-    const src = readFileSync(new URL("../components/UnterkunftBereich.jsx", import.meta.url), "utf8");
+    // WORTLAUT 322 — la Prüfung a quitté le rendu pour `pruefung.js` (elle
+    // doit tourner SANS que personne ouvre l'écran). Le fait vérifié ici n'a
+    // pas changé ; seul le fichier qui le porte a changé.
+    const src = readFileSync(new URL("../pruefung.js", import.meta.url), "utf8");
     expect(src).toMatch(/planungsDistanz\(distanzMatrix/);
     expect(src).toMatch(/ausMatrix\.rankfaehig/);
     expect(src).toMatch(/kmEinfachAusAnfragen\(/);

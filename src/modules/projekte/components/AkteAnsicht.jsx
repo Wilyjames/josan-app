@@ -67,10 +67,10 @@ import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 // ------------------------------------------------------------
 import { auditProbe, probeMaengel } from "../../../lib/audit/probe.js";
 import { nichtkonformitaetenRepository, NK_QK, nkFuerProbe } from "../../../lib/audit/nichtkonformitaeten.js";
-import { leseDatencenter } from "../../../lib/dokument/leser.js";
-import { nachweisPaketErstellen } from "../../../lib/dokument/nachweisPaket.js";
+// K2 (01.10.2026, Wortlaut 330) : le paquet se prépare AVEC sa couverture.
+import { nachweisPaketVorbereiten } from "../../datencenter/nachweisPaketVorbereiten.js";
+import { DECKUNG_SATZ } from "../../../lib/dokument/deckung.js";
 import { nachweisPaketHerunterladen } from "../../../lib/dokument/geraet.js";
-import { datencenterRepository } from "../../datencenter/repository.js";
 // S1 — le registre des obligations et la couverture, purs, écrits pour être
 // appelés d'ici sans monter un DOM (lib/pflichten/index.js).
 import {
@@ -214,6 +214,7 @@ export default function AkteAnsicht({
   const verlaufQ = useQuery({ queryKey: ["eventlog"], queryFn: () => sGet(EVENTLOG_KEY, null) });
   const [probe, setProbe] = useState(null);
   const [paket, setPaket] = useState(null);
+  const [paketDeckung, setPaketDeckung] = useState(null);
   const [laeuft, setLaeuft] = useState("");
 
   // LES DOCUMENTS. Deux rattachements coexistent, et c'est voulu : un
@@ -390,16 +391,17 @@ export default function AkteAnsicht({
     try {
       const probeJetzt = probe || auditProbe({ ziel: probeZiel, zeitraum: probeZeitraum, quellen: probeQuellen() });
       if (!probe) setProbe(probeJetzt);
-      const quellen = await datencenterRepository.quellen();
-      const { eintraege, stand } = leseDatencenter({ quellen, weeks });
-      const m = await nachweisPaketErstellen({
-        eintraege, stand,
+      // K2 : la couverture MESURÉE fait tomber la lacune « deckung_nicht_bewertet »
+      // que l'ancien appel déclarait toujours. Le paquet porte les règles lues.
+      const r = await nachweisPaketVorbereiten({
         ziel: probeZiel,
         ziele: [probeZiel, ...((bund && bund.kaesten) || []).map((k) => ({ art: "kasten", id: k.key, bezeichnung: clean(k.title) }))],
-        zeitraum: probeZeitraum,
-        erstelltVon: null,
+        zeitraum: probeZeitraum, weeks,
         befunde: probeJetzt.befunde,
+        einstellungen: (data && data.stammdaten) || null,
       });
+      const m = r.manifest;
+      setPaketDeckung(r.deckung || null);
       setPaket(m);
       await nachweisPaketHerunterladen(m);
     } catch (e) {
@@ -686,9 +688,16 @@ export default function AkteAnsicht({
           <div className="akt-klein akt-quelle" data-anker="akte.audit-paket-stand">
             {tt("Nachweis-Paket vorbereitet")}: {paket.anzahl} {tt("Dokument(e)")}
             {" · "}{tt("Lücken")}: {paket.luecken.length}
-            {" · "}<span className="wchip amber">{tt("nicht vollständig")}</span>
+            {" · "}<span className={`wchip ${paket.vollstaendig ? "gruen" : "amber"}`}>
+              {paket.vollstaendig ? tt("vollständig") : tt("nicht vollständig")}</span>
+            {paketDeckung ? (
+              <div data-anker="akte.audit-paket-deckung">
+                {tt(DECKUNG_SATZ[paketDeckung.ergebnis] || paketDeckung.erklaerung)}
+                {paketDeckung.anteil ? ` · ${paketDeckung.anteil.gedeckt} / ${paketDeckung.anteil.anwendbar} ${tt("Schichten gedeckt")}` : ""}
+              </div>
+            ) : null}
             <div className="akt-hinweis" data-anker="akte.audit-paket-aussage">
-              {tt("Ein erfolgreicher Export ist kein vollständiges Dossier: die Anforderungsdeckung ist noch nicht bewertet.")}
+              {tt("Ein erfolgreicher Export ist kein vollständiges Dossier: vollständig ist ein Paket erst, wenn es keine Lücke mehr meldet.")}
             </div>
           </div>
         )}

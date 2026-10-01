@@ -177,11 +177,14 @@ export function quelleLesen(v) {
  *  vérifie qu'elle dit la même chose que l'originale. */
 export const BERICHT_ZIEL_JE_PROFIL = Object.freeze({
   chefin: "berichte", master: "berichte", teamleiter: "koord",
-  // 01.10.2026 · QM3 — le Qualitätsmanager n a ni `berichte` ni `koord`, et
-  // le rapport critique est une entrée de son espace des audits (§8 du
-  // concept, Aufgabe 6). Il le prend donc dans la file unique, le seul écran
-  // où il peut agir sur un fait sans ordonner à personne (clause 287).
-  qm: "entscheidungen",
+  // 01.10.2026 · QM3 — LE QUALITÄTSMANAGER N EST PAS ICI, ET C EST UN MANQUE
+  // QUI SE DIT. Son espace des audits (§8 du concept, Aufgabe 6) porte le
+  // rapport critique, mais il n a ni `berichte` ni `koord`, et le registre des
+  // écrans ne contient AUCUNE ancre de lecture d un rapport ailleurs. Lui
+  // donner une vue de repli reviendrait à fabriquer une ancre, et un geste
+  // qui ne mène nulle part est pire qu un geste absent. Le fait reste donc
+  // hors de sa portée, nommé comme tel par le banc de son Écran, et l ouverture
+  // d un écran de lecture pour lui est une décision de Wilfrid.
 });
 
 /** 01.10.2026 · S2 — LA VORSCHAU D'UNE ÉCHÉANCE SE LIT À DEUX ENDROITS.
@@ -701,6 +704,35 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     ziel: "abweichungen", besitzer: "qm",
     text: "Maßnahme zu einem Mangel ist überfällig",
     ursache: "Die vereinbarte Frist einer Korrektur- oder Vorbeugungsmaßnahme ist verstrichen, und ihre Durchführung ist nicht gemeldet.",
+  },
+  // · 01.10.2026 · K3 du Datencenter (concept v3 §10) : LA VEILLE DES DOCUMENTS ·
+  //
+  //  UNE RÈGLE, ET PAS SEPT. La veille connaît sept sortes d'anomalies
+  //  (doublon exact, doublon probable, pièce sans Zeiger, Zeiger vers rien,
+  //  version remplacée encore visée, retour à la mauvaise version, retour en
+  //  attente) ; elles posent UNE question, « les documents du Datencenter
+  //  sont-ils cohérents ? », et la sorte voyage dans le fait (`stand`), comme
+  //  les familles de `pflicht_vor_einsatz`.
+  //
+  //  ELLE NE DOUBLE AUCUNE AUTRE. `pflicht_vor_einsatz` demande si une
+  //  obligation est COUVERTE ; `ln_unterschrift_fehlt` si un Rücklauf est
+  //  COMPLET. Celle-ci demande si le registre est COHÉRENT : un doublon couvre
+  //  très bien une obligation, et c'est justement ce qui le rend invisible.
+  //
+  //  ELLE EST `info` : une incohérence du classement ne ferme aucune porte ; elle
+  //  se range et se résout. Son impact est `termin`, comme `kontrolle_offen` :
+  //  un dossier incohérent retarde le paquet de preuves.
+  //
+  //  SA CLÔTURE EST LA VEILLE RECALCULÉE (`ABSCHLUSS_BEDINGUNG`) : accepter la
+  //  tâche ne la ferme pas, seule la disparition du fait mesurée par une veille
+  //  qui a répondu la ferme, ou une décision nommée au registre des Akten.
+  {
+    regel: "dokument_auffaelligkeit", herkunft: "datencenter-k3",
+    quellen: ["dokumentAuffaelligkeiten"],
+    schwere: "info", ic: "🗂", impakt: "termin", schicht: "beleg",
+    ziel: "datencenter", besitzer: "teamleiter",
+    text: "Auffälligkeit in den Dokumenten des Datencenters",
+    ursache: "Die Dokumentenprüfung des Datencenters hat eine Dublette, einen Zeiger ohne Ziel, eine ersetzte Fassung in Gebrauch, einen Rücklauf zur falschen Fassung, einen offenen Rücklauf oder ein Dokument ohne Zuordnung gefunden.",
   },
 ]);
 

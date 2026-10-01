@@ -3357,6 +3357,19 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
   letter-spacing:.15px;text-transform:none;text-shadow:none;line-height:1.28;
   padding:12px 14px 12px 9px;white-space:normal;overflow-wrap:break-word;
   flex:1 1 auto;min-width:0}
+/* 311 . LE PLANCHER DE LA COLONNE DE TEXTE D UN EN-TETE. La regle de base
+   .sec-t pose min-width:0, qui retire le plancher naturel de CSS : la colonne
+   peut alors descendre SOUS son contenu minimal, et un mot long se coupe en
+   son milieu (faute n°3 de l etalon) ou la phrase s ecrit a la verticale
+   (faute n°2). Le balayage des rangees flex en compte 80 apres calibrage :
+   71 titres et 9 etiquettes, tous dans un .sec-h.
+   CE N EST PAS UNE CORRECTION, C EST UNE PREVENTION, et je le dis comme tel :
+   sur les quatre largeurs mesurees au navigateur le 01.10 (320, 375, 762,
+   1430), AUCUN titre n etait ecrase, et ce plancher y est donc INERTE. Il ne
+   mord que si des boutons assez larges viennent un jour serrer le titre. La
+   valeur est celle de l etalon pour cette faute, bornee a 100 % pour qu une
+   colonne passe a SA ligne au lieu de pousser la rangee hors de l ecran. */
+.sec-h>.sec-t{min-width:min(100%,18ch)}
 .sec-h .wchip,.sec-h .conf-pill{flex:0 0 auto}
 [data-theme=dark] .sec-h{background:linear-gradient(180deg,#1E2836,#18212D);border-bottom-color:#2A3543}
 [data-theme=dark] .sec-t{color:#EAF0F6}
@@ -3365,17 +3378,31 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 /* Mobile : le titre s'affiche EN ENTIER (fini l'ellipsis de V19) ; l'action
    éventuelle passe proprement à la ligne. */
 @media(max-width:760px){
- .sec-h{padding-right:6px}
+ /* 311 . le retrait de DROITE vaut celui de GAUCHE. Mesure du 01.10 a
+    375 px : le contenu commencait a 14,8 px du bord de la carte et finissait
+    a 6,8 px de l autre, pour un rayon d arrondi de 14 px. Le coin du dernier
+    bouton tombait donc DANS l arrondi, ce qui se lit comme un bouton coupe.
+    14 px est le retrait gauche deja pose par .sec-n, pas un nombre choisi. */
+ .sec-h{padding-right:14px}
  /* 311 . le titre ne reclame plus la rangee ENTIERE : avec 1 1 100% il
     poussait le pictogramme, qui est insecable, sur une ligne a lui tout seul.
     Mesure du 01.10 a 375 px : .sec-n sur 32,3 px seul, puis le titre sur
     347,6 px a la rangee suivante, et un en-tete de 122 px de haut (178 px a
-    320 px). La regle de base dit deja 1 1 auto : cette ligne etait la
-    surcharge, et c etait elle le defaut. La promesse du 18.07 (le titre
-    s affiche en ENTIER) tient toujours : elle est portee par white-space et
-    par overflow-wrap, pas par la pleine largeur. */
+    320 px). Mais 1 1 auto seul ne suffisait pas : mesure du meme jour, le
+    titre laissait alors assez de place pour UN bouton, qui venait se serrer
+    contre lui pendant que le second tombait seul a la ligne, colle au bord
+    arrondi de la carte. La base vaut donc la rangee MOINS la place du
+    pictogramme : le titre garde le pictogramme a cote de lui, et tous les
+    boutons descendent ENSEMBLE a la rangee suivante.
+    48 px est mesure, pas choisi : le plus large pictogramme releve dans
+    l app fait 44,8 px (32,3 et 40 px sur les deux autres releves), et 48 px
+    est le premier cran de huit au-dessus. Si un pictogramme passait un jour
+    cette largeur, le titre reprendrait sa propre rangee, ce qui est l etat
+    d avant et non une casse. La promesse du 18.07 (le titre s affiche en
+    ENTIER) tient toujours : elle est portee par white-space et par
+    overflow-wrap, pas par la pleine largeur. */
  .sec-h .sec-t{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
-   font-size:var(--fs-lg);flex:1 1 auto;padding-bottom:4px}
+   font-size:var(--fs-lg);flex:1 1 calc(100% - 48px);padding-bottom:4px}
  .sec-h .sec-n{font-size:var(--fs-lg);padding:11px 4px 4px 14px}
  .sec-h>.grow{display:none}  /* 311 . sur telephone c est le titre qui pousse, par son flex-grow */
  /* 311 . UNE SEULE marge automatique pousse le groupe ; plusieurs le
@@ -3384,9 +3411,12 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
     Kategorien ordnen a x=57, Papierkorb a x=256, un trou de 65 px au milieu ;
     a 320 px, trou de 37,4 px, et sur l en-tete a trois boutons le troisieme
     partait seul a x=181,6, ni a gauche ni a droite. L auto ne va donc plus
-    qu au PREMIER. La marque de force disparait au passage : elle n avait plus
+    qu au PREMIER. La gouttiere passe a GAUCHE pour la meme raison : quand une
+    rangee de boutons deborde, le premier de la rangee suivante se posait a
+    x=0, c est a dire sur le bord arrondi de la carte. A gauche, il garde ses
+    huit pixels. La marque de force disparait au passage : elle n avait plus
     rien a battre, et l ecran du chat garde la sienne, plus specifique. */
- .sec-h button,.sec-h .btn,.sec-h .btn-ghost,.sec-h .btn-prim{margin:0 8px 8px 0}
+ .sec-h button,.sec-h .btn,.sec-h .btn-ghost,.sec-h .btn-prim{margin:0 0 8px 8px}
  .sec-h button:first-of-type,.sec-h .btn:first-of-type,.sec-h .btn-ghost:first-of-type,.sec-h .btn-prim:first-of-type{margin-left:auto}
  .sec-h .wchip,.sec-h .conf-pill{margin:0 0 6px 14px}
 }
@@ -4906,7 +4936,12 @@ input[type=month].inp{width:calc(15ch + 44px)}
 @media(max-width:560px){.fgrid{grid-template-columns:1fr}.fgrid .f2{grid-column:1/-1}}
 @media(max-width:640px){.uk-akt button,.uk-akt .inp{min-height:44px}}
 .uk-akt select.inp{width:auto;max-width:100%}
-.sec-h>.lbl{display:flex;flex-direction:column;gap:3px;align-items:flex-start;margin:0 0 6px 14px;min-width:0}
+/* 311 . le plancher de l etiquette se pose ICI, et pas plus haut avec celui
+   du titre : cette regle vient APRES, a specificite egale, et reposait donc
+   le zero. C est le piege du Wortlaut 308, le meme jour et sur le meme
+   element. Neuf etiquettes etaient concernees, relevees par le balayage des
+   rangees flex apres son calibrage. */
+.sec-h>.lbl{display:flex;flex-direction:column;gap:3px;align-items:flex-start;margin:0 0 6px 14px;min-width:min(100%,18ch)}
 @media(max-width:760px){.sec-h>.lbl{flex:1 1 100%;margin:0 14px 6px}}
 /* KOMMUNIKATION (bestaetigung, durchfuehrung, abwesenheit, antraege, anschlaege, einsatzsteuerung) — la carte suit la grammaire commune ; ici ses complements */
 @media(max-width:620px){.tbl.tbl-karten td.abw-md{display:none}.tbl.tbl-karten td.b:first-child{position:static;background:transparent}.table-scroll.ts-karten{background-image:none}}
@@ -12067,7 +12102,17 @@ input[type=month].inp{width:calc(15ch + 44px)}
    se lit d une main. Il n a pas de version deux colonnes : sur un ordinateur
    il se contente de se borner a la mesure de lecture, et rien ne s etale.
    ============================================================ */
-.sm{display:flex;flex-direction:column;gap:var(--sp-3);
+/* 311 . LE CONTENEUR DE CET ECRAN S APPELAIT .sm, ET .sm EST DEJA LE
+   MODIFICATEUR  petit bouton  de la ligne 76. Meme nom, meme specificite,
+   et ce bloc vient plus tard : il GAGNAIT. Mesure du 01.10 au navigateur,
+   sur trois ecrans, 85 petits boutons : tous rendus avec padding-left et
+   padding-right a ZERO la ou la ligne 76 ecrit 9px 13px, tous en
+   flex-direction:column, tous bornes a max-width:666,2px. C est ce que
+   Wilfrid voyait comme un mot colle au bord de son bouton. Le conteneur
+   porte donc le prefixe de sa propre famille, .sm-mappe, et plus le nom nu
+   d un modificateur partage. Aucune surcharge n a ete posee : une surcharge
+   aurait laisse la collision en place pour la prochaine classe .sm. */
+.sm-mappe{display:flex;flex-direction:column;gap:var(--sp-3);
  max-width:var(--lese);margin:0 auto;
  padding-left:var(--sicher-links);padding-right:var(--sicher-rechts)}
 .sm-kopf{display:flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap;
@@ -12165,7 +12210,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 
 /* LE TELEPHONE GARDE LE DERNIER MOT (meme doctrine que P0). */
 @media(max-width:430px){
- .sm{gap:var(--sp-2)}
+ .sm-mappe{gap:var(--sp-2)}
  .sm-fakten{grid-template-columns:minmax(0,1fr);gap:0}
  .sm-fakten dd{margin-bottom:var(--sp-2)}
  .sm-s-zeit{margin-left:0}
@@ -13919,6 +13964,249 @@ input[type=month].inp{width:calc(15ch + 44px)}
 }
 /* ---- fin ANKER-L5-KUNDENMODUS ---- */
 
+/* ============================================================
+   WOCHENPLAN AU TELEPHONE, 01.10.2026. Ordre de Wilfrid : « c est vraiment
+   pas beau ce qui est la ... tu rend chaque ecran responsive ». Quatre
+   mesures a 375 px sur le sol de demonstration, chacune avec son avant et
+   son apres. Le balisage vit dans src/legacy/App.jsx, qui ne se touche pas :
+   tout se regle ici, et c est bien ici que sont les causes.
+   ============================================================ */
+
+/* 1 · L AVERTISSEMENT QUI CASSAIT LA CARTE, et la lecon tient en une phrase :
+   une regle ecrite POUR le telephone est ce qui defigurait le telephone.
+   Plus haut dans cette feuille, .wm-warn::after donne a lire l attribut
+   title parce qu une infobulle ne s ouvre pas au doigt. L intention est
+   juste et elle reste entiere. Mais le texte revele fait 223 px, .wm-warn
+   portait flex:0 0 auto, et la carte du telephone fait 104 px : le motif ne
+   tenait pas, overflow:hidden le rendait invisible, et les 65 debordements
+   de l ecran venaient tous de la.
+   Il prend desormais sa propre ligne, la rangee etant deja en flex-wrap, et
+   la croix reste en haut a droite par la propriete order. La coupure est
+   break-word et non anywhere : la boite ne tire pas sa largeur de son
+   contenu ici, donc anywhere n ajouterait rien et couperait dans les mots.
+   MESURE : .wm-top rendait 104 px de cadre pour 224 px de contenu, puis
+   104 pour 104. La carte passe de 378 a 412 px, prix d un motif lisible. */
+@media screen and (max-width:620px){
+ .wm-top>.wm-del{order:1}
+ .wm-warn{order:2;flex:1 1 100%;min-width:0;white-space:normal;overflow-wrap:break-word;line-height:1.3}
+}
+
+/* 2 · SEPT COLONNES SUR UN ECRAN DE 375 PX. La grille posait sept colonnes
+   de 152 px dans un cadre a defilement. Dans 152 px moins le rembourrage il
+   reste 104 px, et rien n y tenait : le nom d un collegue etait rendu dans
+   46 px et coupe sans point de suspension, l heure et le numero d ordre
+   sortaient de .wm-meta, le pied de carte debordait de 14 px.
+   J ai balaye la largeur de colonne au lieu d en inventer une : 152 px
+   donnent 55 defauts, 170 px en donnent 30, 210 px en donnent 16, 270 px
+   zero. Mais meme a 270 px, sept colonnes cote a cote restent un dessin de
+   bureau pose sur un telephone.
+   La reponse du telephone est un jour par rangee, sur toute la largeur. Le
+   defilement devient vertical, ce qui est le geste naturel de l appareil.
+   MESURE : 55 defauts puis zero ; la carte passe de 134 a 337 px, et plus
+   rien n est tronque. */
+@media screen and (max-width:620px){
+ .wm-grid{grid-template-columns:minmax(0,1fr);min-width:0;gap:10px}
+ .wm-scroll{overflow:visible}
+}
+
+/* 3 · LA BARRE D OUTILS EMPILEE. Les sept commandes de .plan-toolbar
+   prenaient chacune la largeur entiere, donc chacune sa propre ligne : six
+   barres identiques avant le moindre contenu. Le conteneur etait deja en
+   flex-wrap ; il ne manquait que de rendre aux commandes leur largeur
+   propre, pour qu elles se rangent a deux ou trois par rangee. Le geste
+   premier, « + Baustelle », garde la ligne entiere parce qu il est le seul
+   a la meriter.
+   MESURE : la barre passe de 408 a 356 px. */
+@media screen and (max-width:620px){
+ .plan-toolbar>.btn,.plan-toolbar>.btn-dark,.plan-toolbar>.btn-ghost,
+ .plan-toolbar>.btn-prim,.plan-toolbar>.conf-pill,.plan-toolbar>.addweek{
+  width:auto;flex:0 1 auto;min-width:0}
+ .plan-toolbar>.btn-dark{flex:1 1 100%}
+}
+
+/* 4 · LE PLAN ARRIVAIT APRES DEUX ECRANS DE TABLEAU DE BORD, et c est le
+   defaut que ma sonde ne mesurait pas. Huit bandeaux d analyse
+   (Planungsqualitaet, Entfernungs-Matrix, Bareme, Optimierbar,
+   Unterkunft-Faelle, Plan / Ist, Simulation, et le bandeau des montants)
+   plus la carte « Frage an Josan » tiennent en rangee sur un bureau et
+   deviennent une colonne sans fin sur un telephone. Il fallait faire
+   defiler 1775 px, soit 219 pour cent de la hauteur de l appareil, avant de
+   voir un seul jour.
+   Sur le telephone le plan passe devant et l analyse derriere. Rien n est
+   cache ni retire : l ordre seul change, et il change par la feuille, le
+   conteneur n ayant pas de classe (on le vise par :has, deja employe plus
+   haut dans ce fichier).
+   La regle est bornee a screen : le plan imprime garde son ordre.
+   MESURE : 1775 px avant le plan, puis 539 px, soit 66 pour cent. */
+@media screen and (max-width:620px){
+ .content>div:has(>.wm){display:flex;flex-direction:column}
+ .content>div:has(>.wm)>.plan-toolbar{order:1}
+ .content>div:has(>.wm)>.fsearch{order:2}
+ .content>div:has(>.wm)>.wm{order:3}
+ .content>div:has(>.wm)>*{order:4}
+}
+/* ---- fin WOCHENPLAN AU TELEPHONE ---- */
+
+/* ============================================================
+   WOCHENPLAN, LA CARTE ELLE MEME, AUX DEUX LARGEURS, 01.10.2026.
+   Ce bloc ne vit dans aucune requete de media : les quatre defauts qui
+   suivent se mesurent AUSSI sur un bureau de 1440 px, dans la feuille
+   livree, sans aucun essai pose.
+   ============================================================ */
+
+/* 5 · LE NOM DU CHANTIER S ECRIVAIT A LA VERTICALE, SUR LE BUREAU. Mesure a
+   1440 px : .wm-name recevait 34 px de boite pour le mot « Kaiserslautern »
+   qui en demande 93, et le nom tombait sur quatre lignes, une syllabe par
+   ligne. Six cartes sur seize.
+   LA CAUSE. Dans .wm-top, qui ne s enroulait pas, la pastille de statut et
+   la croix portent flex:0 0 auto : elles ne cedent rien. Le nom, lui, porte
+   flex:1 1 0 avec min-width:0, donc il est le SEUL a ceder, jusqu a 34 px.
+   Le texte le plus important de la carte etait le seul sacrifie.
+   LE REMEDE. min-width:min-content : la boite du nom ne descend jamais sous
+   son plus long mot. C est la pastille qui passe a la ligne, ce que la
+   rangee permet desormais.
+   CE N EST PAS LE DEFAUT DU 01.10 A 17 H 02, et il faut le dire : celui-la
+   vivait dans .drow .grow du Baustellen-Postfach et il est corrige. Celui-ci
+   est son jumeau, jamais mesure, sur un autre ecran.
+   MESURE : nom de 34 px puis 138 px ; six textes verticaux puis zero. */
+.wm-name{min-width:min-content}
+.wm-top{flex-wrap:wrap;row-gap:4px}
+
+/* 6 · LE NOM DU CLIENT REDUIT A DEUX PIXELS. Dans .wm-meta, qui ne
+   s enroulait pas non plus, l heure prend 70 px et le numero d ordre 45 px
+   sans jamais ceder. Dans 138 px il restait DEUX pixels au client : pas meme
+   la place des points de suspension, donc rien du tout. Le lecteur ne voyait
+   pas « InfraGo » et rien ne lui disait qu un nom manquait.
+   Une troncature avec ses points de suspension est une reponse honnete a un
+   texte trop long. Une boite de deux pixels n en est pas une : elle efface
+   sans le dire. La rangee s enroule, le client garde sa ligne.
+   MESURE : .wm-kunde de 2 px puis 39 px, « InfraGo » lisible en entier ;
+   onze debordements puis zero. La carte ne grandit pas. */
+.wm-meta{flex-wrap:wrap;row-gap:2px}
+
+/* 7 · TROIS CARTES SUR SEIZE ETAIENT ROGNEES PAR LE BAS, et ce defaut la
+   existait avant que je touche a quoi que ce soit : .wm-card imposait
+   height:186px, hauteur fixe, a un contenu de hauteur variable. Ce qui
+   depassait n etait pas montre, et aucun signe ne disait qu il manquait
+   quelque chose.
+   La hauteur devient un PLANCHER et non un plafond. Les cartes d une meme
+   colonne n ont plus toutes la meme taille : c est le prix, et il est juste,
+   parce qu une carte qui ment sur son contenu ne vaut pas une colonne bien
+   alignee.
+   MESURE : trois cartes rognees puis zero ; hauteurs de 186 a 286 px. */
+.wm-card{height:auto;min-height:186px}
+
+/* 8 · CE QUE CE BLOC M A APPRIS, et c est la raison de ces lignes. J avais
+   une variante qui rendait ZERO a mes cinq criteres et qui rendait l ecran
+   ILLISIBLE : en enroulant la rangee sans poser min-content, tous les noms
+   passaient a la verticale. Aucune de mes mesures ne le voyait, parce qu un
+   mot coupe proprement en fin de ligne ne deborde de rien.
+   C est le CLICHE qui l a montre. Un sixieme critere est donc ne : une boite
+   de texte plus etroite que son plus long mot, mesure dans sa propre police.
+   Une mesure qui rend zero ne prouve pas qu un ecran est beau. Elle prouve
+   qu elle n a pas regarde ce qui n allait pas. */
+/* ---- fin WOCHENPLAN, LA CARTE ---- */
+
+/* ============================================================
+   LE PLANCHER DU DOIGT, 01.10.2026. Balayage des 67 entrees du menu a
+   375 px : 827 commandes rendues sous 40 px de haut, sur neuf ecrans.
+   Cette feuille pose deja ce plancher a 294 endroits, un par un, classe par
+   classe. Ce qui manquait n etait pas une regle de plus mais LA regle : les
+   neuf ecrans fautifs n ont rien de commun sinon d avoir ete oublies.
+   ============================================================ */
+
+/* 9 · LES CHAMPS, LES LISTES ET LES ZONES DE TEXTE. Ils tombaient a 20, 30,
+   33 ou 35 px selon l ecran. Le plancher de la maison est --tap, 44 px, et
+   il vaut pour tous, pas pour ceux qu on a pense a nommer.
+   Les cases a cocher et les boutons radio sont exclus et traites plus bas :
+   un champ de saisie a 44 px reste un champ de saisie, une case a cocher de
+   44 px est une tache.
+   MESURE, avant puis apres : Material 32 commandes trop petites puis zero,
+   Wochenbilanz 14 puis zero, Kosten et Erloese 4 puis zero, Stammdaten 16
+   puis zero. Le prix en hauteur de page est nul ou negligeable :
+   Material ne bouge pas, Wochenbilanz gagne 77 px, Kosten et Erloese 44 px.
+   Aucun debordement ni texte vertical nouveau sur aucun des neuf ecrans, ni
+   sur les cinq ecrans sains verifies pour la regression. */
+@media screen and (max-width:620px){
+ .content input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=file]),
+ .content select,.content textarea{min-height:var(--tap)}
+}
+
+/* 10 · LES CASES A COCHER, ET LA LIMITE QUE JE NE FRANCHIS PAS. 755 cases et
+   boutons radio etaient rendus entre 13 et 22 px : la taille par defaut du
+   navigateur, jamais revue. Ils passent a 24 px, ce qui est le minimum des
+   regles d accessibilite pour une cible.
+   CE N EST PAS 44 PX, ET IL FAUT LE DIRE. La bonne maniere d atteindre
+   44 px est une zone de clic portee par l etiquette autour de la case, et
+   cette feuille la pose deja (voir label:has(> input[type=checkbox])). Mais
+   ces 755 cases ne sont pas dans une etiquette : leur parent est un div.
+   Les mettre dans une etiquette est un changement de BALISAGE, et le
+   balisage vit dans src/legacy/App.jsx, qui ne se touche pas. Je rends donc
+   ce que la feuille peut rendre, et je nomme ce qui manque plutot que de
+   laisser croire que la cible est a 44 px.
+   MESURE : Stammdaten 707 cases de 13 px puis 24 px, Kosten-Zuordnung 41 de
+   16 px puis 24 px, Lohn-Monat 5 de 22 px puis 24 px. Hauteur de page
+   inchangee sur les trois. */
+@media screen and (max-width:620px){
+ input[type=checkbox],input[type=radio]{min-width:24px;min-height:24px}
+ /* Une case qui porte DEJA son plancher de pouce le garde : cette regle
+    generale vient apres elle dans la feuille et la ramenait a 24 px. */
+ /* Wortlaut 307 : tout ce qui est modifie tient au telephone, la loi du pouce comprise. */
+ input.uke-chk{min-width:var(--tap);min-height:var(--tap)}
+}
+/* ---- fin LE PLANCHER DU DOIGT ---- */
+
+/* ============================================================
+   UNTERKUNFT, LA SUCHFICHE RENDUE DANS LA LARGEUR DE SON PROPRE TITRE.
+   01.10.2026, aux deux largeurs.
+   ============================================================ */
+
+/* 11 · UN BLOC DE TEXTE ECRASE A 76 PX, soit la largeur du mot
+   « Suchfiche ». La fiche de recherche d un logement tient dans un
+   depliant, et ce depliant est un element de rangee dans .uke-suche. Un
+   depliant ne demande a la rangee que la largeur de son RESUME, parce que
+   c est tout ce qu il montre quand il est ferme. Ouvert, il garde cette
+   largeur, et les cinq lignes de la fiche (destination, dates, personnes,
+   budget, besoins) s empilent dans une colonne de 76 px.
+   Sur le telephone cela donnait « Kaiserslautern » ecrit a la verticale.
+   Sur le BUREAU de 1440 px le defaut est le meme, et il ne se voyait a
+   aucun de mes criteres : le texte est preformate, donc il ne s enroulait
+   pas, il sortait simplement de sa boite sans que rien ne le signale.
+   Le depliant prend desormais sa propre rangee entiere, et le texte
+   preformate s enroule au lieu de filer tout droit.
+   MESURE : .uke-fiche de 76 px a 306 px a 375 px, et de 76 px a 1084 px a
+   1440 px ; deux textes verticaux puis zero, aucun debordement nouveau. */
+.uke-suche>details{flex:1 1 100%;min-width:0}
+.uke-fiche{white-space:pre-wrap;overflow-wrap:break-word;min-width:0}
+/* ---- fin UNTERKUNFT, LA SUCHFICHE ---- */
+
+/* ============================================================
+   LA BANDE « REIHENFOLGE DER VORSCHLAEGE » DU WOCHENPLAN, MESUREE A LA
+   DEMANDE DE LA FENETRE INTEGRATRICE (clause 306), 01.10.2026.
+   ============================================================ */
+
+/* 12 · LA LISTE DEROULANTE PLUS LARGE QUE SON PROPRE BANDEAU. A 375 px, le
+   bandeau rend 355 px, moins 24 px de rembourrage : il reste 329 px. Ses
+   quatre autres enfants font exactement 329. Le selecteur, lui, en fait 352,
+   parce qu il porte min-width:auto et que sa plus longue option (« Zuerst,
+   wer sich gemeldet hat ») lui donne ce minimum. Le bandeau debordait donc
+   de onze pixels.
+   Un selecteur dans un bandeau ne doit jamais etre plus large que lui : il
+   peut ceder, et ce qu il montre est tronque par le navigateur, pas perdu.
+   MESURE a 375 px : selecteur de 352 a 329 px, bandeau de 364 a 353 px de
+   contenu, un debordement sur l ecran puis zero. Hauteur de la bande
+   inchangee, 238 px.
+   A 1440 px, rien a corriger et rien de change : bande de 1142 sur 75 px,
+   selecteur de 330, bouton « Feinjustierung » de 86, la phrase tient sur une
+   seule ligne de 1112 px. Les deux ancres, barem.feinjustierung et
+   barem.satz, sont rendues aux deux largeurs. */
+.geld-banner>.k2-in{min-width:0;max-width:100%}
+/* ---- fin LA BANDE REIHENFOLGE ---- */
+
+
+
+
+
 /* == REDESIGN-311 · SCHICHT-DETAIL (fenêtre 6, 01.10.2026) ==
    Wortlaut 311 : « tout ce qui a ete programmer depui lundi est tellement
    moche en design ... tout ca doit etre redesigner d urgence ». L'étalon est
@@ -14213,7 +14501,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 /* ---- fin QM2-NK ---- */
 
 /* == QM3-QMU == l Ubersicht du Qualitaetsmanagement (fenetre 5, 01.10.2026)
-   ===================================================================
+   ============================================================
    CE QU IL HABILLE : modules/audit/components/QmUebersicht.jsx, l ecran
    que Wilfrid a demande le 01.10 — « un module qui guide le
    Qualitatsmanager a avoir un Ubersicht general de tt ce qu il a a
@@ -14325,4 +14613,255 @@ input[type=month].inp{width:calc(15ch + 44px)}
 [data-theme=dark] .qmu-stumm-p{background:var(--st-neutral-fl);color:var(--st-neutral)}
 [data-theme=dark] .qmu-btn{background:var(--flaeche);color:var(--tinte)}
 /* ---- fin QM3-QMU ---- */
+=======
+/* == REDESIGN-311 · KONDITIONEN (groupe B, 01.10.2026) ==
+   Wortlaut 311. Mesure avant (docs/AUTOPILOT/REDESIGN-311/konditionen/) :
+   le bouton Speichern faisait 1 118 px pour un mot, le jour du Stichtag se
+   lisait « Do., 01.10.20... » (la date rognee par son champ), Gueltig-ab
+   restait seul et etroit sur sa rangee, et trois boites se suivaient pour
+   lire un taux. Ici : deux colonnes au bureau, une au telephone, l aide du
+   titre derriere une info-bulle, les lectures du taux en une carte de
+   lignes, et le geste borne a sa taille. Le bloc ANKER-E2-KONDITIONEN
+   (et son banc) n est pas reecrit : ce bloc le complete. */
+.kge-kopf h3{display:flex;align-items:center;gap:var(--sp-1)}
+.kge-kopf h3 .kge-unter{margin:0;max-width:none;flex:none}
+.kge-kopf .kauf-info:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.kge-stichtag{min-width:min(100%,240px)}
+.kge-stichtag .datum-feld.inp,.kge-feld .datum-feld.inp{width:100%}
+.kge-gitter{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3) var(--sp-4)}
+.kge-gitter .kge-feld-breit{grid-column:auto}
+.kge-neu .inp{min-height:var(--tap)}
+.kge-proben{display:flex;flex-direction:column;border:1px solid var(--linie-weich);
+ border-radius:var(--r-s);background:var(--flaeche-tief);overflow:hidden}
+.kge-proben .kge-probe{border:none;border-radius:0;background:transparent;padding:var(--sp-2) var(--sp-3)}
+.kge-proben .kge-probe+.kge-probe{border-top:1px solid var(--linie-weich)}
+.kge-aktionen .btn-prim{width:auto;min-width:180px;padding:0 var(--sp-5)}
+@media (max-width:600px){
+ .kge-gitter{grid-template-columns:minmax(0,1fr)}
+ .kge-aktionen .btn-prim{width:100%}
+}
+/* ---- fin REDESIGN-311 · KONDITIONEN ---- */
+
+/* == REDESIGN-311 · SAKRA-MAPPE (groupe B, 01.10.2026) ==
+   Wortlaut 311. Mesure avant (docs/AUTOPILOT/REDESIGN-311/sakra/) : a
+   1440 px la Mappe tenait dans une colonne de 575 px au milieu de l ecran,
+   ses neuf sections empilees sans separation dans une seule carte, cinq
+   boites en pointilles de suite pour dire « nicht gemessen », une boite
+   dans la boite pour l en-tete de la vacation (§5, le Kompass du
+   Mitarbeiter), deux boutons de 38 px et le bouton du chat a 541 px. Ici :
+   au bureau la Mappe prend la largeur d un ecran de travail et ses
+   sections deviennent des cartes calmes en deux colonnes ; au telephone
+   une colonne, comme avant. Les sections muettes restent a leur place et
+   disent leur mot, mais sans fond. Aucune ancre ne bouge. */
+.sm-raster{display:block}
+.sm-raster>.sm-abs,.sm-raster>.sm-stumm{break-inside:avoid;margin:0 0 var(--sp-3)}
+.sm-raster>.sm-abs{padding:var(--sp-3);border-radius:var(--r-s);background:var(--flaeche-tief)}
+.sm-raster>.sm-stumm{padding:var(--sp-2) var(--sp-3);background:transparent;border:1px dashed var(--linie)}
+.sm-raster>:last-child{margin-bottom:0}
+.sm-kopfpunkte .sm-stumm{flex-direction:column;align-items:flex-start;gap:2px;padding:0;border:none;background:transparent}
+.sm-kopfpunkte .sm-stumm-punkt{padding:0;border-radius:0;background:transparent;color:var(--tx-body);font-size:var(--t-klein)}
+.sm-kopfpunkte .sm-stumm-t{color:var(--st-warn)}
+.sm-stumm-zeile .sm-stumm-punkt{display:inline-block;white-space:nowrap}
+.sm-akt>button{min-height:var(--tap);justify-content:center}
+.sm-akt>.btn-prim{width:auto;padding:0 var(--sp-5)}
+.sm-s-zeit{padding:2px 10px;border-radius:var(--r-voll);background:var(--akzent-weich)}
+@media (min-width:1000px){
+ .sm-mappe{max-width:min(1080px,100%)}
+ .sm-raster{columns:2;column-gap:var(--sp-3)}
+ .sm-fakten{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);gap:var(--sp-2) var(--sp-4)}
+}
+@media (max-width:430px){
+ .sm-akt>.btn-prim{width:100%}
+}
+/* ---- fin REDESIGN-311 · SAKRA-MAPPE ---- */
+
+/* == REDESIGN-311 · NACHTRAG DER ZEITERFASSUNG (groupe B, 01.10.2026) ==
+   Wortlaut 311, la case Abrechnung et son Nachtrag SEULEMENT (le reste de
+   la Zeiterfassung est a la fenetre 6). Mesure avant
+   (docs/AUTOPILOT/REDESIGN-311/nachtrag/) : des champs sans etiquette dont
+   le placeholder servait de nom, la phrase du Nachtrag glissee entre deux
+   champs, un formulaire teinte dans une ligne teintee (aucune separation),
+   et au telephone une carte de 485 px dans un cadre de 355. Ici : une
+   carte claire sur la ligne, chaque champ son etiquette au-dessus, la
+   phrase du Nachtrag en tete et dans sa couleur de statut, le geste
+   principal et Schliessen cote a cote, borne a la largeur du cadre. */
+.ze-abr-form{gap:var(--sp-3);padding:var(--sp-3);border:1px solid var(--linie-weich);
+ border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-1)}
+.ze-abr-form-nachtrag{border-left:3px solid var(--st-warn)}
+.ze-abr-feld{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.ze-abr-feld>select.inp,.ze-abr-feld .gf>input,.ze-abr-feld .gf>textarea{width:100%;min-height:var(--tap);box-sizing:border-box}
+.ze-abr-feld .gf>textarea{min-height:calc(var(--tap) * 2)}
+/* Au telephone la table de la Zeiterfassung prend la largeur max-content de
+   ses cases (mesure : 485 px avant, 580 px apres la premiere version, dans
+   un cadre de 329). Les champs, la phrase du Nachtrag et le choix de la
+   categorie ne pesent donc plus sur cette largeur (largeur nulle, plancher
+   a 100 %) : ils remplissent la case sans l elargir. */
+.ze-abr-form .ze-abr-form-kopf,.ze-abr-feld>select.inp,.ze-abr-feld .gf>input,.ze-abr-feld .gf>textarea{width:0;min-width:100%}
+.ze-abr-form-kopf{margin:0;padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);
+ background:var(--st-warn-fl);color:var(--st-warn);font-size:var(--t-klein);line-height:var(--lh-text)}
+/* Les deux boutons passent a la ligne plutot que d imposer leur somme
+   (146 + 85 + 8 px mesures) comme largeur minimale a la colonne : la
+   premiere version le faisait, et Praesenz et Durchfuehrung se rognaient. */
+.ze-abr-form-tat{flex-wrap:wrap;padding-top:var(--sp-1)}
+.ze-abr-form-tat>.btn-prim{flex:1 1 auto;width:auto;justify-content:center}
+.ze-abr-form-tat>.btn-ghost{flex:1 1 auto;justify-content:center}
+/* ---- fin REDESIGN-311 · NACHTRAG DER ZEITERFASSUNG ---- */
+
+/* == REDESIGN-311 · VERBRAUCHSART (groupe B, 01.10.2026) ==
+   Wortlaut 311. Mesure avant (docs/AUTOPILOT/REDESIGN-311/verbrauchsart/) :
+   a 1440 px, 36 pastilles « zaehlt als dauerhaft » sur 36 fendues en deux
+   moities d ovale (faute 1 de l etalon), le choix rogne en « Nicht
+   angegebe », 36 cibles de 34 px, et l indice de la categorie ecrit sur
+   quatre lignes dans une colonne de 140 px. Ici : une petite pile, le choix
+   a sa largeur naturelle et a 44 px, la pastille sur sa ligne en
+   inline-block (ciblee, jamais sur la classe partagee), l indice derriere
+   une info-bulle. */
+.mvb{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-1);margin-top:var(--sp-1);min-width:0}
+.mvb>select.inp{width:auto;max-width:100%;min-height:var(--tap);padding-right:32px}
+.mvb-zeile{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-1)}
+.mvb .wchip{display:inline-block;white-space:nowrap}
+.mvb .mlv-mini{display:block;max-width:24ch}
+.mvb-info:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+/* ---- fin REDESIGN-311 · VERBRAUCHSART ---- */
+
+/* == REDESIGN-311 · MACHBARKEIT (groupe B, 01.10.2026) ==
+   Wortlaut 311. Mesure avant (docs/AUTOPILOT/REDESIGN-311/machbarkeit/) :
+   un paragraphe d aide permanent de deux lignes en tete, seize aides
+   visibles, des etiquettes de deux lignes qui decalaient la grille
+   (alignement par le bas), deux boutons pleins navy, quatorze cibles sous
+   44 px a 1440 px (champs de 43, boutons de 36 et 39, depliants de 16), et
+   au telephone deux tableaux qui defilaient de cote. Ici : l aide derriere
+   une info-bulle, le formulaire en deux colonnes etiquette au-dessus, un
+   seul geste plein a la fois, les blocs du resultat en cartes, le tableau
+   du resultat en cartes au telephone. */
+.mbk .sec-h{align-items:center}
+.mbk .sec-h .sec-t{flex:0 1 auto;padding-right:var(--sp-1)}
+.mbk-info{margin-left:var(--sp-1)}
+.mbk-info:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.mbk .fgrid.mbk-anfrage{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:var(--sp-3) var(--sp-4);
+ padding:var(--sp-4);border:1px solid var(--linie-weich);border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-1)}
+.mbk .fgrid label{min-width:0}
+.mbk .fgrid .inp,.mbk .fgrid .datum-feld.inp{width:100%;min-height:var(--tap)}
+.mbk-funktion .kf-lt-akt{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:var(--sp-2);margin:0}
+.mbk .fakt.mbk-plus{grid-column:auto;justify-content:flex-start;align-self:end;margin:0}
+.mbk .fakt.mbk-plus>button{display:inline-flex;align-items:center;justify-content:center;margin:0;padding:0 var(--sp-4);white-space:nowrap}
+.mbk .fakt .btn-ghost.sm{min-height:var(--tap)}
+.mbk .fakt.mbk-tat{justify-content:flex-end;padding-top:var(--sp-2);border-top:1px solid var(--linie-weich)}
+.mbk .mbk-pruefen,.mbk .mbk-speichern{width:auto;min-height:var(--tap);padding:0 var(--sp-5);justify-content:center}
+.mbk .fns{font-size:var(--t-klein);color:var(--tx-muted);line-height:var(--lh-text)}
+.mbk-grenzen{margin:var(--sp-2) 0 0;padding:0 0 0 var(--sp-4);display:flex;flex-direction:column;gap:2px}
+.mbk-karte{padding:var(--sp-3) var(--sp-4);border:1px solid var(--linie-weich);border-radius:var(--r-m);background:var(--flaeche)}
+.mbk .fgrid.mbk-variante{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:var(--sp-3) var(--sp-4)}
+.mbk .mbk-tabelle td{vertical-align:top}
+/* Le cadre de la maison (.table-scroll) borne la hauteur a 62 vh, 70 vh au
+   telephone : mesure a 375 px, le resultat (899 px) defilait dans un cadre de
+   568 px a l interieur de la page qui defile (faute 6 de l etalon). Ici le
+   cadre ne borne plus la hauteur. */
+.mbk .table-scroll{max-height:none}
+.mbk summary{min-height:var(--tap);display:flex;align-items:center;cursor:pointer}
+.mbk .kf-chip{display:inline-block;white-space:nowrap}
+@media (max-width:600px){
+ .mbk .fgrid.mbk-anfrage,.mbk .fgrid.mbk-variante{grid-template-columns:minmax(0,1fr);padding:var(--sp-3)}
+ .mbk .fakt.mbk-plus{align-self:stretch}
+ .mbk .mbk-pruefen,.mbk .mbk-speichern{width:100%}
+ .mbk-tabelle,.mbk-tabelle tbody,.mbk-tabelle tr,.mbk-tabelle td{display:block;width:100%}
+ .mbk .table-scroll{overflow:visible}
+ .mbk .tbl{min-width:0;width:100%}
+ .mbk .tbl th,.mbk .tbl td{white-space:normal}
+ .mbk-tabelle thead{display:none}
+ .mbk-tabelle tr{padding:var(--sp-3) 0;border-bottom:1px solid var(--linie-weich)}
+ .mbk-tabelle td{padding:var(--sp-1) 0;border:none}
+ .mbk-tabelle td::before{content:attr(data-label);display:block;font-size:var(--t-mikro);font-weight:var(--fw-stark);
+  text-transform:uppercase;letter-spacing:.04em;color:var(--tx-muted)}
+}
+/* ---- fin REDESIGN-311 · MACHBARKEIT ---- */
+
+/* ---- S10 · 01.10.2026 — JOSAN-ASSISTENT (Wortlaut 324 et 325, concept
+   version 4, sections 2 et 4). La reponse confortable : une phrase de tete,
+   des blocs de faits, les reserves a part, les sources en petit. Aucune
+   couleur neuve : les jetons de la charte seulement, donc le sombre suit. ---- */
+.ja{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.ja-gross{max-width:860px;margin:0 auto;width:100%;gap:var(--sp-4)}
+.ja-buehne{display:flex;align-items:center;gap:var(--sp-3);min-width:0}
+.ja-buehne-t{min-width:0}
+.ja-titel{margin:0;font-size:var(--fs-3xl);line-height:1.2;font-weight:900;color:var(--tinte);overflow-wrap:break-word}
+.ja-beruf{margin:var(--sp-1) 0 0;font-size:var(--fs-lg);line-height:1.5;color:var(--tx-muted)}
+.ja-marke{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--akzent-weich);color:var(--akzent-tx);border:1px solid var(--akzent);font-weight:900;font-size:var(--fs-md)}
+.ja-marke-gross{width:52px;height:52px;font-size:var(--fs-3xl)}
+.ja-reiter{display:flex;gap:var(--sp-2);border-bottom:var(--bd);overflow-x:auto}
+.ja-reit{flex:0 0 auto;min-height:var(--tap);padding:0 var(--sp-3);border:none;background:transparent;color:var(--tx-muted);font:inherit;font-size:var(--fs-lg);font-weight:800;border-bottom:3px solid transparent;cursor:pointer}
+.ja-reit-an{color:var(--tinte);border-bottom-color:var(--akzent)}
+.ja-reit:focus-visible,.ja-btn:focus-visible,.ja-chip:focus-visible,.ja-ic:focus-visible,.ja-mehr:focus-visible,.ja-zeile-t:focus-visible{outline:none;box-shadow:var(--ring)}
+.ja-faden{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
+.ja-wechsel{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.ja-start-t{margin:0;font-size:var(--fs-xl);line-height:1.5;color:var(--tinte);max-width:62ch}
+.ja-frage{align-self:flex-end;display:flex;align-items:center;gap:var(--sp-2);max-width:88%;background:var(--akzent-weich);color:var(--tinte);border-radius:var(--r-m) var(--r-m) var(--sp-1) var(--r-m);padding:var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-4);min-width:0}
+.ja-frage-t{font-size:var(--fs-lg);line-height:1.5;font-weight:700;overflow-wrap:break-word;min-width:0}
+.ja-antwort{display:flex;flex-direction:column;gap:var(--sp-3);background:var(--flaeche);border:var(--bd);border-radius:var(--r-m);padding:var(--sp-4);box-shadow:var(--sh-1);min-width:0}
+.ja:not(.ja-gross) .ja-antwort{box-shadow:none;background:var(--flaeche-tief)}
+.ja-antwort-kopf{display:flex;align-items:center;gap:var(--sp-2);min-height:var(--tap)}
+.ja-wer{font-weight:900;color:var(--tinte);font-size:var(--fs-md)}
+.ja-zeit{color:var(--tx-muted);font-size:var(--fs-sm);font-variant-numeric:tabular-nums;margin-right:auto}
+.ja-kopf{margin:0;font-size:var(--fs-2xl);line-height:1.4;font-weight:800;color:var(--tinte);max-width:62ch;overflow-wrap:break-word}
+.ja-art-refus .ja-kopf,.ja-art-praezisierung .ja-kopf{font-size:var(--fs-xl)}
+.ja-bloecke{display:flex;flex-direction:column;gap:var(--sp-4)}
+.ja-block{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.ja-block-t{margin:0;display:flex;align-items:center;gap:var(--sp-2);font-size:var(--fs-sm);font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:var(--tx-muted)}
+.ja-zahl{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 var(--sp-2);border-radius:11px;background:var(--st-neutral-fl);color:var(--tinte);font-size:var(--fs-sm);font-variant-numeric:tabular-nums;letter-spacing:0}
+.ja-karten{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--sp-2)}
+.ja-karte{display:flex;flex-direction:column;gap:var(--sp-1);padding:var(--sp-3);border:var(--bd-soft);border-radius:var(--r-s);background:var(--flaeche-hoch);min-width:0}
+.ja-karte-kopf{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);min-width:0}
+.ja-name{font-size:var(--fs-lg);line-height:1.4;color:var(--tinte);overflow-wrap:break-word;min-width:0}
+.ja-pille{flex:0 0 auto;padding:2px var(--sp-2);border-radius:var(--r-s);background:var(--akzent-weich);color:var(--akzent-tx);font-size:var(--fs-sm);font-weight:800;white-space:nowrap}
+.ja-karte-z{font-size:var(--fs-md);line-height:1.5;color:var(--tx-muted);font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+.ja-namen{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.ja-nam{padding:var(--sp-1) var(--sp-3);border:var(--bd-soft);border-radius:var(--r-l);background:var(--flaeche-hoch);color:var(--tinte);font-size:var(--fs-lg);line-height:1.5}
+.ja-satz{margin:0;font-size:var(--fs-lg);line-height:1.5;color:var(--tinte);max-width:70ch;overflow-wrap:break-word}
+.ja-quelle{margin:0;font-size:var(--fs-sm);line-height:1.5;color:var(--tx-muted)}
+.ja-hinweise{display:flex;flex-direction:column;gap:var(--sp-1);padding:var(--sp-3);border-radius:var(--r-s);background:var(--st-warn-fl);border-left:3px solid var(--st-warn)}
+.ja-hinweise-t{margin:0;font-size:var(--fs-sm);font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:var(--tinte)}
+.ja-hinweis{margin:0;font-size:var(--fs-md);line-height:1.5;color:var(--tinte);max-width:70ch}
+.ja-rueck{display:flex;flex-direction:column;gap:var(--sp-2);padding-top:var(--sp-3);border-top:var(--bd-soft)}
+.ja-rueck-t{margin:0;font-size:var(--fs-xl);line-height:1.4;font-weight:800;color:var(--tinte)}
+.ja-chips,.ja-gesten{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.ja-chip{min-height:var(--tap);padding:0 var(--sp-4);border:1px solid var(--akzent);border-radius:var(--r-l);background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-lg);font-weight:700;cursor:pointer;text-align:left}
+.ja-chip:hover{background:var(--akzent-weich)}
+.ja-btn{min-height:var(--tap);padding:0 var(--sp-4);border:var(--bd);border-radius:var(--r-s);background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-lg);font-weight:800;cursor:pointer}
+.ja-btn:disabled{opacity:.5;cursor:default}
+.ja-btn-stark{background:var(--akzent);border-color:var(--akzent);color:var(--akzent-tinte)}
+.ja-ic{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:var(--tap);height:var(--tap);border:none;border-radius:50%;background:transparent;color:var(--tx-muted);font-size:var(--fs-xl);cursor:pointer}
+.ja-ic:hover{background:var(--flaeche-tief)}
+.ja-ic-an{color:var(--akzent-tx);background:var(--akzent-weich)}
+.ja-ic-gross{border:var(--bd);background:var(--flaeche)}
+.ja-mehr{align-self:flex-start;min-height:var(--tap);padding:0;border:none;background:transparent;color:var(--akzent-tx);font:inherit;font-size:var(--fs-md);font-weight:800;cursor:pointer}
+.ja-eingabe{display:flex;align-items:center;gap:var(--sp-2);min-width:0}
+.ja-gross .ja-eingabe{position:sticky;bottom:0;background:var(--flaeche);padding:var(--sp-2) 0}
+.ja-inp{flex:1 1 0;min-width:0;min-height:var(--tap)}
+.ja-fuss{margin:0;font-size:var(--fs-sm);line-height:1.5;color:var(--tx-muted)}
+.ja-ergebnis{margin:0;font-size:var(--fs-md);line-height:1.5;color:var(--tinte)}
+.ja-liste{display:flex;flex-direction:column;gap:var(--sp-1)}
+.ja-zeile{display:flex;align-items:center;gap:var(--sp-2);border-bottom:var(--bd-soft);min-width:0}
+.ja-zeile-t{flex:1 1 0;min-width:0;min-height:var(--tap);display:flex;flex-direction:column;justify-content:center;gap:2px;padding:var(--sp-2) 0;border:none;background:transparent;color:var(--tinte);font:inherit;font-size:var(--fs-lg);line-height:1.4;font-weight:700;text-align:left;cursor:pointer;overflow-wrap:break-word}
+.ja-zeile-s{font-size:var(--fs-sm);font-weight:400;color:var(--tx-muted);line-height:1.5}
+.ja-stumm{margin:0;padding:var(--sp-4);border-radius:var(--r-s);background:var(--flaeche-tief);color:var(--tx-muted);font-size:var(--fs-lg);line-height:1.5}
+.ja-zustimmung{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-4);border-radius:var(--r-s);background:var(--st-info-fl);border-left:3px solid var(--st-info)}
+.ja-zustimmung p{margin:0;font-size:var(--fs-lg);line-height:1.5;color:var(--tinte);max-width:70ch}
+@media(max-width:430px){
+ /* Au telephone le corps monte d un cran, les cartes prennent la largeur,
+    et les gestes se posent au pouce, pleine largeur. */
+ .ja-kopf{font-size:var(--fs-xl)}
+ .ja-titel{font-size:var(--fs-2xl)}
+ .ja-name,.ja-satz,.ja-nam,.ja-frage-t{font-size:var(--fs-xl)}
+ .ja-karte-z,.ja-hinweis{font-size:var(--fs-lg)}
+ .ja-karten{grid-template-columns:minmax(0,1fr)}
+ .ja-antwort{padding:var(--sp-3)}
+ .ja-gesten>.ja-btn{flex:1 1 100%}
+ .ja-frage{max-width:100%}
+}
+.ja-start{display:flex;flex-direction:column;gap:var(--sp-2)}
+.ja-beispiele{padding-bottom:var(--sp-1)}
+/* L6 : la bande de la Mappe hors ligne et sa ligne de Schicht (classes posees par le composant, definies ici). */
+.sm-unterwegs{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.uw-schicht{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+/* ---- fin S10 JOSAN-ASSISTENT ---- */
 `;

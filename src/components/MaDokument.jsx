@@ -35,19 +35,30 @@ import { useEffect, useMemo, useState } from "react";
 import { useQueryClient } from "@tanstack/react-query";
 import { tt } from "../i18n.js";
 import { clean } from "../lib/format.js";
-import { dokumentAblage, DOKUMENTE_QK, DOKUMENTE_KEY } from "../lib/dokument/ablage.js";
-import { ausstehendeSchreibungen } from "../lib/storage.js";
+import { dokumentAblage, DOKUMENTE_QK, DOKUMENTE_KEY, praesentierteEmpreinte } from "../lib/dokument/ablage.js";
+import { ausstehendeSchreibungen, frischGelesen, gelesenVersion, kontoAktuell } from "../lib/storage.js";
 import { versionsKette, refus } from "../lib/dokument/objekt.js";
 import { gabaritFuerDokument } from "../lib/dokument/gabarite.js";
 import { messeDokumentPdf, dokumentPdfDatenUrl } from "../lib/dokument/pdf.js";
 import { pdfAnsehen, pdfHerunterladen, pdfTeilen, linkOeffnen } from "../lib/dokument/geraet.js";
 import { dokumentBetreff, teilenText, whatsappLink, versandSperre } from "../lib/dokument/teilen.js";
-import { darfZoneUnterschreiben } from "../lib/dokument/unterschrift.js";
+import { darfZoneUnterschreiben, zonenVon } from "../lib/dokument/unterschrift.js";
 import { einsaetzeDesDokuments } from "../lib/sakra-mappe.js";
 import DokumentAnsicht from "../modules/dateien/components/DokumentAnsicht.jsx";
 // L5 · 01.10.2026 — le mode client (§3.5).
-import { kundenModusPruefen, kundenModusSitzung, kundenModusMerken, kundenModusSchreiben } from "../lib/dokument/kundenmodus.js";
+import {
+  kundenModusPruefen, kundenModusSitzung, kundenModusMerken, kundenModusSchreiben,
+  kundenModusGesteFehler, kundenZonen, wartetAufNetz, geraetHinweis,
+} from "../lib/dokument/kundenmodus.js";
 import KundenModus from "./KundenModus.jsx";
+// L6 · 01.10.2026 — le terrain sans réseau (concept LN digital §8) : le geste
+// pris hors ligne part dans la file de l'appareil, jamais à la porte, et
+// l'écran dit « lokal erfasst, nicht bestätigt » avec l'heure vraie du geste.
+import {
+  GESTE_ART, GESTE_STATUS, GESTE_STATUS_CHIP, GESTE_ART_LABEL, UNTERWEGS_EREIGNIS,
+  gesteErfassen, gesteGehtInDieFile, gestenLesen, zeitText,
+} from "../lib/unterwegs-mappe.js";
+import { inhaltSchluessel } from "../lib/dokument/unterwegs-sync.js";
 
 /** L'état vide de la maison : ce qui manque, POURQUOI, et le geste qui sort
  *  de là. Les trois pièces, jamais une phrase seule (P2). */
@@ -72,6 +83,10 @@ export default function MaDokument({
   // L5 · 01.10.2026 — la déconnexion éprouvée de l'hôte (AuthGate), sortie de
   // secours du mode client. Absente, le mode emploie `gastgeberAbmelden`.
   onAbmelden = null,
+  // L6 · 01.10.2026 — ce que l'hôte a lu (`anzeigeDokumente`). Absent, la
+  // décision « en file ou à la porte » se prend sur la lecture du magasin et
+  // l'état du navigateur seuls.
+  unterwegs = null,
 }) {
   const qc = useQueryClient();
   const [laeuft, setLaeuft] = useState(false);
@@ -79,6 +94,22 @@ export default function MaDokument({
   // Déclaré ICI, avant les retours anticipés : un hook posé après un `return`
   // ne se joue pas à chaque rendu.
   const [kunde, setKunde] = useState(null);
+  // L6 — les gestes de CE compte qui attendent sur l'appareil. `null` = la
+  // file n'est pas lisible ; `[]` = rien n'attend.
+  const [lokaleGesten, setLokaleGesten] = useState(() => gestenLesen({ konto: kontoAktuell() }));
+  useEffect(() => {
+    if (typeof window === "undefined" || typeof window.addEventListener !== "function") return undefined;
+    const neu = () => setLokaleGesten(gestenLesen({ konto: kontoAktuell() }));
+    window.addEventListener(UNTERWEGS_EREIGNIS, neu);
+    return () => window.removeEventListener(UNTERWEGS_EREIGNIS, neu);
+  }, []);
+  const quelle = unterwegs && typeof unterwegs === "object" ? unterwegs.quelle : null;
+  /** Le geste part-il dans la file de l'appareil ? Jugé AU GESTE, pas au rendu. */
+  const inDieFile = () => gesteGehtInDieFile({
+    quelle,
+    frisch: frischGelesen(DOKUMENTE_KEY),
+    online: typeof navigator === "undefined" || !navigator ? true : navigator.onLine !== false,
+  });
 
   // `null` = PAS ENCORE LU ; `[]` = lu et vide. La distinction est tout le
   // n°450 : « ce document n'existe plus » affirmé sur une lecture qui n'a pas
@@ -107,13 +138,34 @@ export default function MaDokument({
   // la vue EMPRUNTEE n'ouvre rien : y inscrire le nom du Mitarbeiter alors que
   // c'est un autre qui regarde serait un fait faux, ecrit par l'app elle-meme.
   const dokId = dokument && dokument.id ? dokument.id : null;
+  // L6 — SANS LECTURE FRAÎCHE, ON N'ÉCRIT PAS AU MAGASIN. La porte relirait le
+  // miroir (ou rien) et réécrirait le tableau entier sur cette base ; la règle
+  // est celle de l'archive du journal (24.09) : on n'ajoute qu'à une lecture
+  // fraîche. L'ouverture hors ligne n'est donc pas consignée (rapport L6, offen).
   useEffect(() => {
     if (!dokId || nurLesen) return;
+    if (gesteGehtInDieFile({ quelle, frisch: frischGelesen(DOKUMENTE_KEY), online: typeof navigator === "undefined" || !navigator ? true : navigator.onLine !== false })) return;
     dokumentAblage.geoeffnet(dokId, { von: clean(person && person.name), maId: (person && person.id) || null });
-  }, [dokId, nurLesen, person]);
+  }, [dokId, nurLesen, person, quelle]);
 
   const sag = (t) => { if (typeof toast === "function" && t) toast(t); };
   const frisch = () => qc.invalidateQueries({ queryKey: DOKUMENTE_QK });
+
+  // L6 — CE QUE LE GESTE EMPORTE DANS LA FILE (conception §7) : le document et
+  // sa version, l'empreinte du contenu VU, celle du PDF présenté, la révision
+  // de la lecture, la personne connectée, les Schichten, et l'heure de
+  // l'appareil AU GESTE. La révision est celle de la copie quand l'écran
+  // montre la copie : c'est sur elle que la personne a signé.
+  const gesteBasis = (d, g, eins, art, gesteAm) => {
+    const rev = quelle === "geraet" && unterwegs && unterwegs.mappe
+      ? unterwegs.mappe.revision : (() => { const r = gelesenVersion(DOKUMENTE_KEY); return r && r.v != null ? r.v : null; })();
+    return {
+      art, konto: kontoAktuell(), dokumentId: d.id, wurzel: d.wurzel || d.id, version: d.version,
+      inhaltSchluessel: inhaltSchluessel(d), pdfEmpreinte: praesentierteEmpreinte(d), revision: rev,
+      person, einsaetze: Array.isArray(eins) ? eins : null, betreff: dokumentBetreff(d, g),
+      gesteAm: clean(gesteAm) || new Date().toISOString(),
+    };
+  };
 
   // ============================================================
   //  L5 · 01.10.2026 — LE MODE CLIENT, RENDU AVANT TOUT LE RESTE.
@@ -142,6 +194,25 @@ export default function MaDokument({
             return pdfAnsehen(datei);
           }}
           onUnterschreiben={async ({ bild, kundenName, angaben, ereignisId, zeit }) => {
+            // L6 — SANS RÉSEAU, la règle du mode juge d'abord (le même juge que
+            // la porte), puis le geste part dans la file de l'appareil avec
+            // l'identifiant et l'heure que le mode a tirés au trait. Le client
+            // lit « lokal erfasst — nicht bestätigt » (la pastille de L5).
+            if (inDieFile()) {
+              const zonen = kundenZonen(k.gabarit);
+              const zone = (zonen && zonen.find((z) => z.id === k.sitzung.zone)) || { id: k.sitzung.zone };
+              const nein = kundenModusGesteFehler(k.sitzung, { dokumentId: k.sitzung.dokumentId, zone, person, ereignisId });
+              if (nein) return { refus: nein };
+              const r = gesteErfassen({
+                ...gesteBasis(k.dokument, k.gabarit, Array.isArray(einsaetze) ? einsaetze : k.einsaetze, GESTE_ART.UNTERSCHREIBEN, zeit),
+                ereignisId, zone: zone.id, zoneLabel: zone.label, bild, kundenName, angaben, kundenModus: k.sitzung,
+              });
+              if (r.refus) return r;
+              return {
+                ausstehend: true, lokal: true, wiederholung: r.wiederholung === true,
+                unterschrift: { zone: zone.id, name: kundenName, zeit, geraet: geraetHinweis(k.sitzung) },
+              };
+            }
             // La règle du mode, puis la porte du magasin, puis la file (§8) :
             // `kundenModusSchreiben` les enchaîne, et le banc L5 la joue
             // contre la vraie porte. Les Schichten sont celles de l'ouverture
@@ -236,15 +307,29 @@ export default function MaDokument({
   // §3.2 — le terrain signale un ecart, sans toucher une cellule.
   const korrekturAnfordernGeste = async (id2, o = {}) =>
     dokumentAblage.korrekturAnfordern(id2, { von: clean(person && person.name), art: "feld", gabarit, ...o });
+  // L6 — les signatures de CE document qui attendent encore sur l'appareil :
+  // le retour pris sans réseau les compte, pour que la confirmation exige un
+  // retour qui les couvre.
+  const eigeneGesten = Array.isArray(lokaleGesten)
+    ? lokaleGesten.filter((g) => g.dokumentId === dokument.id && g.status !== GESTE_STATUS.BESTAETIGT) : [];
   const zurueckAnManagerGeste = async (dokId) => {
     if (laeuft) return null;
+    if (inDieFile()) {
+      const wartend = eigeneGesten.filter((g) => g.art === GESTE_ART.UNTERSCHREIBEN && g.status === GESTE_STATUS.AUSSTEHEND).length;
+      const r = gesteErfassen({
+        ...gesteBasis(dokument, gabarit, einsaetze, GESTE_ART.ZURUECK),
+        unterschriftenZahl: (Array.isArray(dokument.unterschriften) ? dokument.unterschriften.length : 0) + wartend,
+      });
+      if (r.refus) { sag(r.refus.text); return r; }
+      return { ausstehend: true, lokal: true, geste: r.geste };
+    }
     setLaeuft(true);
     try {
       const r = await dokumentAblage.anManagerZurueck(dokId, gabarit,
         { von: clean(person && person.name) || null });
       frisch();
       if (r && r.refus) sag(r.refus.text);
-      return r;
+      return r && !r.refus ? { ...r, ausstehend: wartetAufNetz(ausstehendeSchreibungen(), DOKUMENTE_KEY) } : r;
     } finally { setLaeuft(false); }
   };
 
@@ -256,11 +341,27 @@ export default function MaDokument({
     unterschriftPruefen: (zone, o) =>
       darfZoneUnterschreiben(zone, person, dokument, einsaetze || [], o),
     onUnterschreiben: async (dokId, { zone, bild, kundenName = "" } = {}) => {
+      // L6 — SANS RÉSEAU : le droit sur la zone se juge ici (le même juge que
+      // la porte, qui le rejugera au retour du réseau), puis le geste part
+      // dans la file de l'appareil. Rien n'est appliqué à la fiche locale.
+      if (inDieFile()) {
+        const z = zonenVon(gabarit).find((x) => x.id === clean(zone)) || null;
+        const nein = darfZoneUnterschreiben(z, person, dokument, einsaetze || [], { kundenName });
+        if (nein) return { refus: nein };
+        const r = gesteErfassen({
+          ...gesteBasis(dokument, gabarit, einsaetze, GESTE_ART.UNTERSCHREIBEN),
+          zone: z.id, zoneLabel: z.label, bild, kundenName,
+        });
+        if (r.refus) return r;
+        return { ausstehend: true, lokal: true, geste: r.geste, wiederholung: r.wiederholung === true };
+      }
       const r = await dokumentAblage.unterschreiben(dokId, gabarit, {
         zone, bild, person, kundenName, einsaetze: einsaetze || [],
       });
       frisch();
-      return r;
+      // L6 — la règle de L5, étendue : « gespeichert » seulement quand la clé
+      // des documents a quitté la file P8 (`false`) ; `true` attend le réseau.
+      return r && !r.refus ? { ...r, ausstehend: wartetAufNetz(ausstehendeSchreibungen(), DOKUMENTE_KEY) } : r;
     },
     // ------------------------------------------------------------
     //  L5 · §3.5 — « BAUÜBERWACHER UNTERSCHREIBEN LASSEN ». Le geste du Sakra
@@ -285,6 +386,25 @@ export default function MaDokument({
 
   return (
     <div data-anker="ma-dokument" data-dokument={dokument.id}>
+      {/* L6 — §8 : « le défaut de réseau est visible avant le geste ». La
+          lecture de l'appareil porte sa date ; les gestes qui attendent pour
+          CE document sont nommés avec leur état et l'heure du geste. */}
+      {quelle === "geraet" &&
+        <p className="kmo-netz" role="status" data-anker="ma-dokument-ohne-netz">
+          {tt("Kein Netz: Unterschriften werden auf diesem Gerät erfasst und übertragen, sobald Netz da ist. Bis dahin sind sie nicht bestätigt.")}
+          {" · "}{tt("gelesen am")} {zeitText(unterwegs.gelesenAm) || tt("nicht bekannt")}
+        </p>}
+      {eigeneGesten.length > 0 &&
+        <ul className="sm-liste" data-anker="ma-dokument-unterwegs">
+          {eigeneGesten.map((g) => (
+            <li key={g.ereignisId} data-anker="ma-dokument-unterwegs-geste" data-status={g.status}>
+              <span className={`wchip ${g.status === GESTE_STATUS.AUSSTEHEND ? "amber" : "red"}`}>
+                {tt(GESTE_STATUS_CHIP[g.status] || g.status)}</span>
+              {` ${tt(GESTE_ART_LABEL[g.art] || g.art)}`}
+              {g.zoneLabel || g.zone ? ` · ${tt(g.zoneLabel || g.zone)}` : ""}
+              {` · ${tt("erfasst am")} ${zeitText(g.gesteAm) || tt("nicht bekannt")}`}
+            </li>))}
+        </ul>}
       <DokumentAnsicht
         dokument={dokument} kette={kette} gabarit={gabarit}
         /* Un Mitarbeiter ne réécrit pas un document : ni champ, ni version, ni

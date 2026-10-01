@@ -156,15 +156,34 @@ describe("⑧ aucun espace du concept ne reste hors de portée du Qualitätsmana
     expect(hors, `espace(s) sans aucune source visible : ${hors.join(", ")}`).toEqual([]);
   });
 
+  // LE SEUL FAIT QUI RESTE HORS DE SA PORTÉE, NOMMÉ AVEC SON MOTIF. Le rapport
+  //  critique arrive sur `berichte` pour la direction et sur `koord` pour le
+  //  Teamleiter ; le Qualitätsmanager n a ni l une ni l autre, et le registre
+  //  des écrans ne porte AUCUNE ancre de lecture d un rapport ailleurs. Lui
+  //  poser une vue de repli fabriquerait une ancre, donc un geste qui ne mène
+  //  nulle part. Ouvrir un écran de lecture pour lui est une décision de
+  //  Wilfrid ; le jour où elle sera prise, cette liste se videra.
+  const HORS_DE_PORTEE = Object.freeze({
+    bericht_kritisch: "aucune ancre de lecture d un rapport hors de `berichte` et `koord`",
+  });
+
   it("chaque règle de ses espaces arrive sur une vue que la matrice lui donne", () => {
     const vues = new Set(ansichtenVon("qm"));
     const perdues = [];
     for (const r of QM_RAEUME)
       for (const regel of r.regeln) {
+        if (HORS_DE_PORTEE[regel]) continue;
         const z = zielFuer(regel, "qm");
         if (!vues.has(z)) perdues.push(`${regel} → ${z}`);
       }
     expect(perdues, `règle(s) hors de sa portée : ${perdues.join(", ")}`).toEqual([]);
+  });
+
+  it("et la seule règle nommée hors de portée l est VRAIMENT — sinon la liste ment", () => {
+    const vues = new Set(ansichtenVon("qm"));
+    for (const [regel, motif] of Object.entries(HORS_DE_PORTEE))
+      expect(vues.has(zielFuer(regel, "qm")),
+        `« ${regel} » est désormais à sa portée : retirer la ligne (${motif})`).toBe(false);
   });
 
   it("le fait garde son IDENTIFIANT : c'est une adresse qui change, pas un second fait", () => {

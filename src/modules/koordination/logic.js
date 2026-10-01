@@ -1278,17 +1278,13 @@ export function berichtAufgabeVerweis(b, aufgabe) {
 //  part (`go()` filtre sur `allow` et ignore en silence ce qui n'y est pas).
 // ------------------------------------------------------------
 /** L'écran où CE profil lit les rapports remontés. */
-// 01.10.2026 . QM3 — LE QUALITAETSMANAGER PREND LE RAPPORT DANS LA FILE.
-//  Il n a ni `berichte` ni `koord`, et le rapport critique est une entree de
-//  son espace des audits (§8 du concept, Aufgabe 6). Il l ouvre donc dans la
-//  file unique, le seul ecran ou il agit sans ordonner (clause 287).
-//  CETTE TABLE ET `BERICHT_ZIEL_JE_PROFIL` (lib/entscheidungen.js) NE DOIVENT
-//  JAMAIS DIVERGER : un banc les compare entiere a entiere, et c est la lecon
-//  de `KOORD_ROLLEN`. Toute ligne ajoutee ici se pose aussi la-bas.
-export const BERICHT_ZIEL = {
-  chefin: "berichte", master: "berichte", teamleiter: "koord",
-  qm: "entscheidungen",
-};
+// CETTE TABLE ET `BERICHT_ZIEL_JE_PROFIL` (lib/entscheidungen.js) NE DOIVENT
+// JAMAIS DIVERGER : un banc les compare entiere a entiere, et c est la lecon
+// de `KOORD_ROLLEN`. Toute ligne ajoutee ici se pose aussi la-bas, ET une
+// ligne neuve exige une ANCRE REELLE au registre des ecrans : c est ce qui a
+// fait retirer le Qualitaetsmanager le 01.10, faute d un endroit ou il puisse
+// lire un rapport.
+export const BERICHT_ZIEL = { chefin: "berichte", master: "berichte", teamleiter: "koord" };
 // ------------------------------------------------------------
 //  04.09.2026 (14 h 30) · WILFRID — « le Bericht doit être ouvrable et
 //  CLIQUABLE ». Un bouton « 📖 Lesen » posé dans un coin de la carte laisse

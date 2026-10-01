@@ -52,6 +52,10 @@ import { materialKachel, offeneRueckgaben } from "../../material/logic.js";
 // 01.10.2026 · S2 (Wortlaut 274) — la lecture pure de la Vorschau d'une
 // échéance. Ce cockpit l'APPELLE ; il ne juge aucune validité lui-même.
 import { ablaufVorschau, vorschauQuelle } from "../../../lib/vorschauAblauf.js";
+// K2 et K3 (01.10.2026) : la file de decision recoit ENFIN un producteur pour
+// `pflicht_vor_einsatz`, et la veille des incoherences du Datencenter.
+import { personenDeckungsLage, pflichtVorEinsatzAusLage } from "../../datencenter/deckungLage.js";
+import { useDokumentAuffaelligkeiten } from "../../datencenter/veilleQuelle.js";
 // 03.09.2026 (17 h) · K-1677 — LE DOMICILE UNIQUE DU MOT DU RÉGIME CARBURANT.
 // `statistik/logic.js` est du calcul pur : ni écran, ni PDF, ni Excel, ni DATEV
 // dans son sillage. Les TROIS portes (ce cockpit, StatistikBereich,
@@ -167,6 +171,7 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
   const mat = useMaterial();
   const lt = useLeitstand({ enabled: true });
   const ub = useUnbestaetigt(week, { waState });
+  const dokVeille = useDokumentAuffaelligkeiten((data && data.weeks) || []);
 
   return useMemo(() => {
     let erloese = 0, lohn = 0, kraftstoff = 0, stundenJeName = new Map(), baustellen = new Map();
@@ -299,6 +304,8 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
       // fait). `vorschauQuelle` rend `undefined` de lui-meme quand rien n a ete
       // lu : les deux gardes disent la meme chose, et aucune ne ment.
       nachweisLaeuftAb: Array.isArray(qualis) ? vorschauQuelle(vorschau) : undefined,
+      pflichtVorEinsatz: pflichtVorEinsatzAusLage(personenDeckungsLage({ verwaltung: vw, mitarbeiter, weeks: (data && Array.isArray(data.weeks)) ? data.weeks : null, stammdaten: (data && data.stammdaten) || null, jetzt: new Date() })),
+      dokumentAuffaelligkeiten: dokVeille,
     });
 
     return {
@@ -312,7 +319,7 @@ function useGfZahlen({ data, fin, fuelwk, week, lnState, waState, mitarbeiter, q
       },
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [data, fin, fuelwk, week, lnState, waState, mitarbeiter, fp.kfzKosten, fp.fahrzeuge,
+  }, [data, fin, fuelwk, week, lnState, waState, mitarbeiter, dokVeille, fp.kfzKosten, fp.fahrzeuge,
       vw.kostenPositionen, vw.maDokumente, vw.dokumentTypen, vw.maFunktionen, lt.anfragen, ub.badge, ub.laedt, mat.inventar, mat.bewegungen, mat.rueckgaben,
       qualis]);
 }
