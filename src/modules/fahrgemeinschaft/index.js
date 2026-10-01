@@ -11,7 +11,7 @@ export {
   zusammenlegungsVorschlaege, leerfahrten, fahrtFehler,
   FG_STATUS, FG_REGELN_STANDARD, fgRegelnMitStandard,
   startpunktVon, umwegKm, ersparnisRechnen, scoreRechnen, fgAnalyse,
-  fgAktualitaet, fgWirksam, kraftstoffKonflikte, maFgStatusAm,
+  fgAktualitaet, fgWirksam, kraftstoffKonflikte, maFgStatusAm, rolleAufTagen,
   fgStatistik, fgFehler,
   // S-077 — la cascade d'une Schicht annulée sur les covoiturages du jour.
   nochGeplantNamen, fgStornoWirkung, stornoBetroffeneFgs, FG_STORNO_WIRKUNG,

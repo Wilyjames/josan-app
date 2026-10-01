@@ -339,7 +339,7 @@ import { wochenplanSignal } from "../modules/unterkunft/tankgeld.js";
 import { regelMitKraftstoff } from "../modules/unterkunft/entscheidung.js";
 import { unterkunftEntscheidungRegelnRepository } from "../modules/unterkunft/repository.js";
 import { kraftstoffRepository } from "../modules/kraftstoff/repository.js";
-import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, maFgStatusAm, kraftstoffKonflikte, FG_PROBLEM_EMPFAENGER } from "../modules/fahrgemeinschaft/index.js";
+import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, maFgStatusAm, kraftstoffKonflikte, rolleAufTagen, FG_PROBLEM_EMPFAENGER } from "../modules/fahrgemeinschaft/index.js";
 import { schichtBereitschaft, BEREITSCHAFT_FARBE, BEREITSCHAFT_WORT } from "../lib/bereitschaft.js";
 // §5.2 : ce qui est PRÊT avant la Schicht, ce qui est COMPLET après.
 import { abschlussAmpel, AMPEL_FARBE, AMPEL_WORT, ISTZEIT_PFLICHT_AB } from "../modules/durchfuehrung/abschluss.js";
@@ -5655,11 +5655,21 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const vonAdr=bett.andere&&clean(bett.andere.adresse)?clean(bett.andere.adresse):startVon(nmw);
     const dist=bAdr&&vonAdr?planungsDistanz(distanzMatrix,{art:MATRIX_ART.MA_BAU,von:vonAdr,nach:bAdr}):null;
     const m=maByName(data.stammdaten,nmw);
+    // 01.10.2026 — LE CARBURANT D'UN PASSAGER N'EST PAS LE SIEN (concept §8).
+    // La source est celle de la pastille F / M d'à côté : les
+    // Fahrgemeinschaften VALIDÉES. `fgQ.isSuccess` d'abord — sans la lecture
+    // on ne conclut pas qu'il conduit lui-même, et `rolleAufTagen` rend alors
+    // `gemessen: false`. Un covoiturage seulement PROPOSÉ ne compte pas :
+    // tant qu'il n'est pas validé, personne n'est monté dans la voiture de
+    // personne, et `kraftstoffKonflikte` compte déjà une dépense par véhicule.
+    const rolle=rolleAufTagen({fahrgemeinschaften:fgQ.isSuccess?fgListe:null,
+      vorschlaege:fgVorschlaegeListe,maIdOderName:nmw,tage:[tagIso],baustelle:bName});
     const sig=wochenplanSignal({weeks:data.weeks,anfragen:(ukTankQ.data&&ukTankQ.data.anfragen)||[],
       maId:(m&&m.id)||"",maName:nmw,baustelle:bName,tagIso,
       kmEinfach:dist&&dist.rankfaehig?dist.km:null,
       regeln:regelMitKraftstoff(ukEntRegelnQ.data,{verbrauchL100:+(data.stammdaten.verbrauch)||null,preisEurL:+(data.stammdaten.preis)||null}),
-      unterkunftVorhanden:bett.hier,unterkunftAndereBaustelle:bett.andere});
+      unterkunftVorhanden:bett.hier,unterkunftAndereBaustelle:bett.andere,
+      nurMitfahrer:rolle.gemessen&&rolle.nurMitfahrer});
     ukTankCache.set(k,sig);return sig;
   };
   // n°149 : `andere_baustelle` en AMBRE — ni vert (tout va bien), ni rouge

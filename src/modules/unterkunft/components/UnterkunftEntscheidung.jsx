@@ -196,12 +196,18 @@ export default function UnterkunftEntscheidung({
       // REVUE DU 30.09 : le coût d'un jour de route vient du Tank passé, sinon
       // de la distance × la règle de trajet ; « telle ou telle somme » AVANT
       // la première demande, et non après.
-      const kosten = tagesKosten({ verlaufProTag: f.tankProTag, kmEinfach: f.routeKm, regeln });
+      // 01.10.2026 — LE CARBURANT D'UN PASSAGER N'EST PAS LE SIEN (concept
+      // §8). `nurMitfahrer` ferme la branche « distance × règle », qui
+      // suppose qu'il conduit ; ses propres demandes de Tank, elles, restent
+      // un fait sur lui et gardent la priorité.
+      const nurMitfahrer = !!(f.fgRolle && f.fgRolle.gemessen && f.fgRolle.nurMitfahrer);
+      const kosten = tagesKosten({ verlaufProTag: f.tankProTag, kmEinfach: f.routeKm, regeln, nurMitfahrer });
       const signal = planSignal({ proTag: kosten.proTag, planTage: (f.tage || []).length,
         nachtSchicht: f.nachtSchicht === true, unterkunftVorhanden: f.vorhandeneUnterkunft || null,
         // 01.10.2026 — le lit d'un AUTRE chantier ne tait pas le signal : il
         // dit seulement d'où part la route (bettFuerBaustelle, logic.js).
-        unterkunftAndereBaustelle: f.andereUnterkunft || null, regeln });
+        unterkunftAndereBaustelle: f.andereUnterkunft || null,
+        kostenQuelle: kosten.quelle, regeln });
       const dossier = entscheidungFuerMitarbeiter({
         signal,
         mitarbeiterId: f.mitarbeiterId, mitarbeiterName: f.mitarbeiterName,
