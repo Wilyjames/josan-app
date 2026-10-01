@@ -152,10 +152,25 @@ describe("le balayage des rangées flex mesure, et le registre le garde", () => 
     // L'IDENTITÉ D'UN CAS EST SON LIEU, pas son étiquette : le neuvième
     // calibrage range désormais les CHAMPS à part des PHRASES, et un même cas
     // peut donc changer de famille sans avoir bougé d'un caractère.
-    const nom = (f) => `${f.datei}:${f.zeile}|${f.reihe}>${f.spalte}`;
+    //
+    // ET SON LIEU N'EST PAS SON NUMÉRO DE LIGNE. Mesuré le 02.10 : ce témoin
+    // a rougi sur le socle en annonçant deux cas « déplacés » qui n'avaient
+    // pas bougé d'un caractère ; les autres fenêtres avaient simplement
+    // ajouté des lignes PLUS HAUT dans `App.jsx`, et `8458` était devenu
+    // `8493`. Un garde qui rougit à chaque fusion d'autrui est un garde qu'on
+    // finit par ignorer, et c'est exactement le reproche que j'ai fait au
+    // critère de l'agent le matin même.
+    //
+    // Le lieu est donc le FICHIER, la RANGÉE, la COLONNE et le TEXTE de la
+    // ligne. Le texte survit à tout ajout au-dessus de lui, et il distingue
+    // deux cas du même couple dans le même fichier. S'il change, la ligne a
+    // changé en substance, et le garde a raison de le dire.
+    const nom = (f) => `${f.datei}|${f.reihe}>${f.spalte}|${(f.text || "").trim()}`;
     const vorher = new Set(alt.faelle.map(nom));
-    const neue = neu.faelle.filter((f) => !vorher.has(nom(f))).map(nom);
-    expect(neue, "le balayage paresseux invente ou déplace un cas").toEqual([]);
+    const neue = neu.faelle.filter((f) => !vorher.has(nom(f)))
+      .map((f) => `${f.datei}:${f.zeile} ${f.reihe}>${f.spalte}`);
+    expect(neue, "un cas apparaît ou change de rangée ; si c'est un calibrage, "
+      + "régénérer le registre DANS le même commit et dire lesquels").toEqual([]);
   });
 
   it("le registre s'écrit, pour que la prochaine fusion ait un point de comparaison", () => {
@@ -176,6 +191,10 @@ describe("le classement du texte, ligne par ligne", () => {
     ['<button className="btn-dark" onClick={addB}>{I.plus}<span>{tt("Baustelle")}</span></button>', "inhalt"],
     ['<span className="sec-t">{tt("DATENCENTER")}</span>', "inhalt"],
     ['<div className="grow" />', null],
+    // 02.10 : un libellé passé par une VARIABLE reste un libellé. Celui-ci
+    // était rangé parmi les champs, parce que le seul `tt(` littéral est dans
+    // l'attribut et que celui du contenu porte une variable.
+    ['<div className="mainbar-t" data-anker="x" title={tt(label)}>{tt(label)}</div>', "inhalt"],
   ];
 
   it("une phrase, un attribut, un signe seul et rien du tout se distinguent", () => {

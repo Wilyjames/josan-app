@@ -3471,6 +3471,234 @@
      ]
     }
    ]
+  },
+  {
+   "id": "qm-uebersicht",
+   "titel": "QM-Übersicht — les six espaces du concept, ranges depuis la file unique",
+   "geboren": "2026-10-01",
+   "klausel": "286 et 287 (le profil et ses limites), 311 (le telephone), 320 (l assistant)",
+   "phase": "QM3",
+   "datei": "src/modules/audit/components/QmUebersicht.jsx",
+   "profile": [
+    "qm",
+    "chefin",
+    "master"
+   ],
+   "tueren": [
+    {
+     "weg": "QUALITÄT > QM-Übersicht",
+     "sicht": "qmcockpit",
+     "wirt": "src/legacy/App.jsx",
+     "anker": [
+      "qmcockpit.tor"
+     ]
+    }
+   ],
+   "anker": [
+    "qm.schirm",
+    "qm.kopf",
+    "qm.summe",
+    "qm.summe.offen",
+    "qm.summe.stumm",
+    "qm.ungelesen",
+    "qm.raeume",
+    "qm.raum",
+    "qm.raum.offen",
+    "qm.raum.stumm",
+    "qm.raum.aufgaben",
+    "qm.raum.leer",
+    "qm.raum.ungelesen",
+    "qm.raum.ohne-quelle",
+    "qm.raum.stumm-liste",
+    "qm.stumm.punkt",
+    "qm.fakt",
+    "qm.fakt.anzahl",
+    "qm.fakt.oeffnen",
+    "qm.ausserhalb",
+    "qm.ungeordnet",
+    "qm.ungeordnet.punkt"
+   ],
+   "ankerGabarit": [],
+   "rezepte": [
+    {
+     "id": "qm-ue-r1",
+     "titel": "Un monde non lu n est pas un monde vide",
+     "gesten": [
+      "Ouvrir qm.schirm avant que la file ait repondu."
+     ],
+     "lesen": [
+      "qm.ungelesen porte « nicht gemessen ».",
+      "AUCUN qm.raum n est rendu : l ecran ne montre pas six espaces calmes qu il n a pas lus."
+     ]
+    },
+    {
+     "id": "qm-ue-r2",
+     "titel": "Les six espaces du §8, dans l ordre du concept, avec leurs Aufgaben",
+     "gesten": [
+      "Ouvrir qm.schirm avec le profil Qualitatsmanagement, la file lue."
+     ],
+     "lesen": [
+      "Six qm.raum, dans l ordre : einsatzbereitschaft, kontrollen, abweichungen, qualifikationen, audits, datenqualitaet.",
+      "Chaque qm.raum.aufgaben porte le ou les numeros d Aufgabe de son espace, chacun dans sa pastille.",
+      "Aucune phrase de qm.raum ne porte de chiffre : les comptes vivent dans qm.raum.offen et qm.raum.stumm."
+     ]
+    },
+    {
+     "id": "qm-ue-r3",
+     "titel": "Un zero et un inconnu ne se disent pas avec la meme phrase",
+     "gesten": [
+      "Rendre muette une source d un espace (ne pas lire kontrolleOffen), la file lue par ailleurs."
+     ],
+     "lesen": [
+      "L espace concerne porte qm.raum.ungelesen, et NON qm.raum.leer.",
+      "qm.raum.stumm porte le compte de SES propres sources muettes, en pastille pointillee.",
+      "qm.raum.stumm-liste nomme chaque source qui s est tue.",
+      "Un espace dont les sources ONT repondu et qui n a rien d ouvert porte bien qm.raum.leer : sans ce temoin, l ecran pourrait avoir cesse de dire qu il a lu."
+     ]
+    },
+    {
+     "id": "qm-ue-r4",
+     "titel": "Un espace hors de portee du profil se nomme, il ne se tait pas",
+     "gesten": [
+      "Ouvrir qm.schirm avec un profil qui n a AUCUNE des vues d un espace.",
+      "Au 01.10 le Qualitatsmanagement les a toutes (les six faits qui lui manquaient ont change d adresse, `zielJeProfil`) : le temoin se joue donc avec `lohn`, qui n a ni plan, ni material, ni unterkunft, ni ln."
+     ],
+     "lesen": [
+      "L espace porte qm.raum.ohne-quelle, et non qm.raum.leer : une porte fermee ne se montre pas comme une journee calme."
+     ]
+    },
+    {
+     "id": "qm-ue-r5",
+     "titel": "Ce que la file lui montre hors de ses six espaces, et les regles qu aucun espace ne range",
+     "gesten": [
+      "Ouvrir qm.schirm avec une file qui porte un fait hors des six espaces."
+     ],
+     "lesen": [
+      "qm.ausserhalb porte ce fait : un rangement qui cache son reste est un rangement qui ment.",
+      "qm.ungeordnet nomme les regles qu aucun espace ne range, chacune par qm.ungeordnet.punkt."
+     ]
+    },
+    {
+     "id": "qm-ue-r6",
+     "titel": "Un fait ouvert mene a l ecran ou il se traite",
+     "gesten": [
+      "Cliquer qm.fakt.oeffnen sur un fait d un espace."
+     ],
+     "lesen": [
+      "L ecran change pour la vue que la regle donne a CE profil, et le fait y est."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "ma-abweichung",
+   "titel": "Abweichung melden — la porte du Mitarbeiter, et ce qu il voit ensuite",
+   "geboren": "2026-10-01",
+   "klausel": "268 et 274 (le registre), 331 (ce qui n a pas ete fait se fait), 311 (le telephone d abord)",
+   "phase": "QM4",
+   "datei": "src/modules/audit/components/MaAbweichungMelden.jsx",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "tueren": [
+    {
+     "weg": "Mitarbeiter > Heute",
+     "sicht": "heute",
+     "wirt": "src/legacy/App.jsx",
+     "anker": [
+      "heute.abweichung.tor"
+     ]
+    }
+   ],
+   "anker": [
+    "ma.abweichung",
+    "ma.abweichung.zahl",
+    "ma.abweichung.oeffnen",
+    "ma.abweichung.panel",
+    "ma.abweichung.was",
+    "ma.abweichung.wo",
+    "ma.abweichung.wo-quelle",
+    "ma.abweichung.wann",
+    "ma.abweichung.text",
+    "ma.abweichung.foto",
+    "ma.abweichung.abbrechen",
+    "ma.abweichung.senden",
+    "ma.abweichung.meine",
+    "ma.abweichung.ungelesen",
+    "ma.abweichung.keine",
+    "ma.abweichung.fall",
+    "ma.abweichung.stand"
+   ],
+   "ankerGabarit": [],
+   "rezepte": [
+    {
+     "id": "ma-abw-r1",
+     "titel": "Le chantier de sa Schicht du jour est propose, et l ecran dit d ou il vient",
+     "gesten": [
+      "Ouvrir l onglet Heute un jour ou il a une Schicht, puis ma.abweichung.oeffnen.",
+      "Puis EFFACER le contenu de ma.abweichung.wo."
+     ],
+     "lesen": [
+      "ma.abweichung.wo porte le chantier de sa Schicht du jour.",
+      "ma.abweichung.wo-quelle est rendu et dit que la valeur vient de sa Schicht.",
+      "Apres l effacement, ma.abweichung.wo reste VIDE et ma.abweichung.wo-quelle disparait : une proposition qui revient des qu on la chasse est un champ qu on ne peut pas corriger. ma.abweichung.senden refuse alors, et son title nomme le chantier manquant."
+     ]
+    },
+    {
+     "id": "ma-abw-r2",
+     "titel": "Un signalement entre par la porte du registre, et revient avec son etat",
+     "gesten": [
+      "ma.abweichung.oeffnen, remplir ma.abweichung.was, verifier ma.abweichung.wo et ma.abweichung.wann, puis ma.abweichung.senden."
+     ],
+     "lesen": [
+      "Le panneau se ferme et ma.abweichung.fall porte le titre saisi.",
+      "ma.abweichung.stand porte data-stand=\"erfasst\" : l etat vient du module, pas de l ecran.",
+      "ma.abweichung.zahl monte d une unite."
+     ]
+    },
+    {
+     "id": "ma-abw-r3",
+     "titel": "Le bouton d envoi refuse, et il dit lequel de ses champs manque",
+     "gesten": [
+      "ma.abweichung.oeffnen, puis laisser ma.abweichung.was vide."
+     ],
+     "lesen": [
+      "ma.abweichung.senden est desactive, et son title nomme le champ qui manque."
+     ]
+    },
+    {
+     "id": "ma-abw-r4",
+     "titel": "Il ne voit que ce qu il a signale lui-meme",
+     "gesten": [
+      "Faire naitre un dossier avec un autre compte (un profil qui tient le domaine).",
+      "Rouvrir l onglet Heute avec le Mitarbeiter qui n a rien signale."
+     ],
+     "lesen": [
+      "ma.abweichung.keine est rendu : la liste a ete lue, et elle ne porte rien de LUI.",
+      "Le dossier d autrui n est PAS rendu, et ma.abweichung.ungelesen est absent."
+     ]
+    },
+    {
+     "id": "ma-abw-r5",
+     "titel": "Une liste non lue n est pas une liste vide",
+     "gesten": [
+      "Ouvrir l onglet Heute avant que la lecture du registre ait repondu."
+     ],
+     "lesen": [
+      "ma.abweichung.ungelesen porte « nicht gemessen » ; ma.abweichung.keine est ABSENT."
+     ]
+    },
+    {
+     "id": "ma-abw-r6",
+     "titel": "Le champ de la photo n existe que si l hote sait la ranger",
+     "gesten": [
+      "Ouvrir ma.abweichung.panel sans que la coque passe `onFoto`."
+     ],
+     "lesen": [
+      "ma.abweichung.foto est ABSENT : un bouton qui ne mene nulle part est pire qu un bouton absent."
+     ]
+    }
+   ]
   }
  ],
  "gemeinsameWirtAnker": [

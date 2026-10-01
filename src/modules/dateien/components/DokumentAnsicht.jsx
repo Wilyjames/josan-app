@@ -51,7 +51,7 @@
 //  aucune couleur en dur, aucun `!important`, une colonne sous 430 px, cibles
 //  de 44 px, mode sombre complet. Chaque texte passe par `tt()` (cinq langues).
 // ============================================================
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { clean } from "../../../lib/format.js";
@@ -66,6 +66,7 @@ import {
   DOKUMENT_ZUSTAENDE, Z_GESENDET, Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT,
 } from "../../../lib/dokument/objekt.js";
 import { normGabarit, unterschriftZeile } from "../../../lib/dokument/pdf.js";
+import { originalSchluessel } from "../../../lib/dokument/original/tabelle.js";
 import { versandSperre } from "../../../lib/dokument/teilen.js";
 // Wortlaut 260 — la signature dans l'app : les zones, leur état, le pad.
 import { zonenVon, unterschriftenStand, papierPflichten, RECHT_ART, GERAET_DES_SAKRA } from "../../../lib/dokument/unterschrift.js";
@@ -244,6 +245,38 @@ export default function DokumentAnsicht({
   const G = useMemo(() => normGabarit(gabarit), [gabarit]);
   const offen = useMemo(() => offeneErgaenzungen(dokument), [dokument]);
   const pflicht = useMemo(() => offenePflicht(dokument), [dokument]);
+
+  // ============================================================
+  //  02.10.2026 · Wortlaut 339 ④ — L'APERÇU MONTRE LE FORMULAIRE ORIGINAL.
+  //  « Aperçu à l'écran. Voulez-vous qu'il montre aussi le formulaire
+  //  original ? -formulaire original » (Wilfrid).
+  //
+  //  Un document qui sort sur un original (Checkliste, Kontrolle, les trois
+  //  Leistungsnachweise) OUVRE de lui-même la vue de sa pièce : les pages du
+  //  formulaire rempli, peintes par pdf.js, telles qu'elles descendront. La
+  //  vue reste fermable, et elle se rouvre quand le document change (une
+  //  valeur corrigée, une signature de plus) : on ne regarde pas un formulaire
+  //  d'avant le geste.
+  //
+  //  Elle passe par le MÊME fil que le bouton « PDF ansehen » (`onAnsehen`) :
+  //  sans ce fil, rien ne s'ouvre, et un refus de l'hôte ne s'affiche pas en
+  //  alerte à l'ouverture — le bouton, lui, le dira.
+  // ============================================================
+  const original = G ? originalSchluessel(G) : null;
+  const dokId = dokument ? dokument.id : null;
+  const dokStand = dokument
+    ? [dokument.version, dokument.geaendertAm || "", (dokument.unterschriften || []).length].join("|") : "";
+  useEffect(() => {
+    if (!original || !dokId || typeof onAnsehen !== "function") return undefined;
+    let lebt = true;
+    Promise.resolve().then(() => onAnsehen(dokId)).then((r) => {
+      if (lebt && r && !r.refus && Array.isArray(r.seiten)) setAnsicht(r);
+    }).catch(() => { /* la vue s'ouvre aussi par son bouton, qui dira le motif */ });
+    return () => { lebt = false; };
+    // `onAnsehen` change d'identité à chaque rendu de l'hôte : le suivre
+    // rouvrirait la vue sans fin. La vue suit le DOCUMENT.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [original, dokId, dokStand]);
 
   if (!dokument || !G) return null;
   const d = dokument;
@@ -903,7 +936,7 @@ export default function DokumentAnsicht({
       {ansicht &&
         <section className="dka-block dka-pdf" data-anker="dokument.pdf-ansicht" aria-label={tt("PDF-Ansicht")}>
           <div className="dka-pdf-kopf">
-            <h4>{tt("PDF-Ansicht")} · {ansicht.anzahl} {tt(ansicht.anzahl === 1 ? "Seite" : "Seiten")}</h4>
+            <h4>{tt(original ? "Formular im Original" : "PDF-Ansicht")} · {ansicht.anzahl} {tt(ansicht.anzahl === 1 ? "Seite" : "Seiten")}</h4>
             {typeof ansicht.herunterladen === "function" &&
               <button className="btn-prim" disabled={laeuft} onClick={ansichtHerunterladen}
                 data-anker="dokument.pdf-ansicht.herunterladen">📥 {tt("Diese Datei herunterladen")}</button>}

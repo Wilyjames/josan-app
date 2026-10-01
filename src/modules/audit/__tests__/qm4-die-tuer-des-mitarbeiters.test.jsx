@@ -133,6 +133,19 @@ describe("QM4 · KETTE — un signalement entre par la porte du registre", () =>
     expect(html).not.toContain('data-anker="ma.abweichung.keine"');
   });
 
+  it("et une requete FINIE qui ne rend pas une liste n est pas une liste vide non plus", () => {
+    // L'etat se lit sur la DONNEE, pas sur `isLoading` : une requete qui
+    // finirait sans rendre un tableau ferait annoncer « tu n'as rien signale »
+    // pour une liste que personne n'a lue.
+    for (const rien of [null, {}, "", 0]) {
+      const html = rendre({}, rien);
+      expect(html, `donnee ${JSON.stringify(rien)}`).toContain('data-anker="ma.abweichung.ungelesen"');
+      expect(html).not.toContain('data-anker="ma.abweichung.keine"');
+    }
+    // LE TEMOIN : avec un vrai tableau vide, l'ecran dit bien qu'il a lu.
+    expect(rendre({}, [])).toContain('data-anker="ma.abweichung.keine"');
+  });
+
   it("en lecture seule, la porte ne s'ouvre pas, et elle dit pourquoi", () => {
     const html = rendre({ nurLesen: true }, []);
     expect(html).toContain('data-anker="ma.abweichung.oeffnen"');

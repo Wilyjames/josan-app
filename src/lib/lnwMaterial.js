@@ -122,12 +122,50 @@ export const MATERIAL_STATUS = Object.freeze({
   ABBAU: "Abbau",
   AUFBAU_UND_ABBAU: "Aufbau und Abbau",
 });
-/** Les quatre statuts, dans l'ordre des manuels — la liste que l'écran propose. */
+/** Les quatre statuts des manuels, dans leur ordre — ceux que l'écran propose
+ *  EN PREMIER. Ce n'est plus la liste fermée des statuts possibles : voir
+ *  `statusVon` juste en dessous. */
 export const MATERIAL_STATI = Object.freeze(Object.values(MATERIAL_STATUS));
-/** Un statut posé, ou « » : une valeur hors des quatre s'efface, elle ne s'invente pas. */
+
+/** La longueur d'un statut. Un statut part sur un document facturé, dans une
+ *  colonne ou dans la remarque : ce n'est pas un champ de commentaire. */
+export const MATERIAL_STATUS_MAX = 40;
+
+/**
+ *  Un statut posé, NORMALISÉ — ou « » quand il n'y a rien à poser.
+ *
+ *  01.10.2026, Wilfrid : « dans le schicht detail nous devons pouvoir ajouter
+ *  nous meme les statuts que nous voulons..pas seulement choisir parmis une
+ *  liste predefinie ».
+ *
+ *  CE QUI CHANGE, ET CE QUI NE CHANGE PAS. Jusqu'ici cette porte refusait tout
+ *  ce qui n'était pas l'un des quatre statuts des manuels : « Vorhalten » et
+ *  « Lager » s'effaçaient en silence. Le Wortlaut ci-dessus lève cette
+ *  fermeture, et seulement elle. Les quatre restent les quatre, ils restent
+ *  proposés les premiers, et la déduction des manuels (`materialStatusAmTag`)
+ *  continue de poser l'un d'eux quand personne n'a rien écrit.
+ *
+ *  POURQUOI CE N'EST PAS « TOUT ACCEPTER ». La raison d'être de cette porte
+ *  n'était pas la liste, c'était la discipline : un statut part imprimé sur un
+ *  document facturé, donc il doit être ÉCRIT par la maison et jamais deviné.
+ *  Un texte vide, fait d'espaces ou de caractères de commande n'est pas écrit
+ *  par quelqu'un : il reste refusé. Les espaces intérieurs se replient, pour
+ *  que « Auf  bau » et « Auf bau » ne soient pas deux statuts différents dans
+ *  la liste de l'écran. Et la longueur est bornée, parce qu'une colonne de
+ *  formulaire n'est pas un champ de commentaire.
+ */
 export function statusVon(v) {
-  const s = String(v == null ? "" : v).trim();
-  return MATERIAL_STATI.includes(s) ? s : "";
+  const brut = String(v == null ? "" : v);
+  const s = [...brut].map((c) => (c.codePointAt(0) < 32 || c.codePointAt(0) === 127 ? " " : c)).join("").replace(/\s+/g, " ").trim();
+  if (!s) return "";
+  // LES QUATRE DES MANUELS GARDENT LEUR ECRITURE. Qui tape « aufbau » veut
+  // dire « Aufbau » : sans ce repli, la liste de l ecran finirait par proposer
+  // les deux comme deux statuts differents, et le document facture porterait
+  // l un ou l autre selon qui a tape. Ce repli ne vaut QUE pour les quatre ;
+  // un statut de la maison garde exactement l ecriture qu on lui a donnee.
+  const connu = MATERIAL_STATI.find((x) => x.toLowerCase() === s.toLowerCase());
+  if (connu) return connu;
+  return s.length > MATERIAL_STATUS_MAX ? s.slice(0, MATERIAL_STATUS_MAX).trim() : s;
 }
 /** Wortlaut 262 (30.09) : « dans le pannel du wochen plannung lorsqu on programme ces
  *  materiaux on doit pouvoir mettre le statut du materiel et cela doit ressortir dans
@@ -374,6 +412,67 @@ export function faMengen(z, { gemeldet = null, gemeldetMeter = null } = {}) {
 }
 
 // ------------------------------------------------------------
+//  LES MATERIELS QUI PORTENT UN STATUT (Wortlaut 262, repris le 01.10).
+// ------------------------------------------------------------
+/**
+ *  01.10.2026, Wilfrid : « ce nest que certain materiel qui doivent avoir les
+ *  statuts ». Le 30.09 il avait deja nomme lesquels, et ce sont ses mots qui
+ *  font la liste, pas une deduction de ma part :
+ *
+ *  « la precision du statut c est pour les FA( Feste absperrung) , ATWS,
+ *    sh2 Scheiben , Lf signae , EL6 , TD( Technische Detektion) »
+ *
+ *  SIX FAMILLES, ET C EST LE SEUL ENDROIT A MODIFIER quand une septieme
+ *  arrive. Chaque famille porte les mots qui la nomment : l identifiant du
+ *  catalogue quand il existe (fa, sh2) et le mot que le plan ecrit quand le
+ *  materiel vit hors catalogue (ATWS, EL6, TD).
+ *
+ *  LA COMPARAISON SE FAIT PAR MOT ENTIER, jamais par morceau. « fa » ne doit
+ *  pas attraper « Warnfackel », ni « td » attraper « Stdkontrolle ». Le nom se
+ *  replie d abord en minuscules, et tout ce qui n est ni lettre ni chiffre
+ *  devient une coupure : « Sh2-Scheiben » rend les mots « sh2 » et
+ *  « scheiben », « EL 6 » rend « el » et « 6 ».
+ */
+export const STATUS_MATERIALIEN = Object.freeze([
+  Object.freeze({ familie: "FA",   woerter: Object.freeze(["fa", "feste absperrung", "absperrung"]) }),
+  Object.freeze({ familie: "ATWS", woerter: Object.freeze(["atws"]) }),
+  Object.freeze({ familie: "Sh2",  woerter: Object.freeze(["sh2", "sh 2"]) }),
+  Object.freeze({ familie: "Lf",   woerter: Object.freeze(["lf", "lf signal", "lf signale"]) }),
+  Object.freeze({ familie: "EL6",  woerter: Object.freeze(["el6", "el 6"]) }),
+  Object.freeze({ familie: "TD",   woerter: Object.freeze(["td", "technische detektion"]) }),
+]);
+
+/** Le nom replie en mots : minuscules, et tout ce qui n est ni lettre ni
+ *  chiffre devient une coupure. Rend un tableau de mots, jamais une chaine :
+ *  c est ce qui permet de comparer par mot ENTIER. */
+function woerterVon(x) {
+  return String(x == null ? "" : x).toLowerCase().split(/[^a-z0-9]+/).filter(Boolean);
+}
+
+/**
+ *  `fuehrtStatus(bestellungOderName)` : ce materiel porte-t-il un statut ?
+ *
+ *  Rend `true` pour les six familles nommees par Wilfrid, `false` sinon. Une
+ *  commande entiere, un identifiant ou un nom libre entrent tous les trois :
+ *  une ligne du plan porte « ATWS » dans son nom et rien dans l identifiant du
+ *  catalogue.
+ */
+export function fuehrtStatus(x) {
+  const o = x && typeof x === "object" ? x : null;
+  const quellen = o ? [o.artikel, o.name] : [x];
+  const mots = [];
+  for (const q of quellen) for (const m of woerterVon(q)) mots.push(m);
+  if (!mots.length) return false;
+  const phrase = " " + mots.join(" ") + " ";
+  for (const f of STATUS_MATERIALIEN) {
+    for (const w of f.woerter) {
+      if (phrase.indexOf(" " + w + " ") >= 0) return true;
+    }
+  }
+  return false;
+}
+
+// ------------------------------------------------------------
 //  ① LE STATUT DU MATERIEL A UN JOUR (manuels, regle 1).
 // ------------------------------------------------------------
 /**
@@ -402,6 +501,21 @@ export function materialStatusAmTag(bestellung, tag) {
   // qui dit que le matériel est là et dans quel état. Sans statut posé, la
   // déduction des manuels garde la main.
   if (b.statusProTag && b.statusProTag[t]) return b.statusProTag[t];
+  // 01.10.2026 : ICI, RIEN NE FILTRE, ET C EST UNE DECISION PAYEE AU BANC.
+  // Wilfrid a dit « ce nest que certain materiel qui doivent avoir les
+  // statuts », et le Wortlaut 262 nomme lesquels (voir `STATUS_MATERIALIEN`).
+  // J ai d abord pose ce filtre ICI, dans le moteur qui ecrit le document.
+  // Onze lectures ont rougi, et elles avaient raison : les trois manuels
+  // disent le contraire pour ce qui s IMPRIME. « Alle an diesem Tag genutzten
+  // oder bestellten Materialarten stehen auf der Sakra-Zeile, jede in ihrer
+  // Spalte, und alle zusammen mit dem Status in der Bemerkung », et leur
+  // exemple porte « 2 x EG, 1 x WGH, Vorhaltung », deux materiels qui ne sont
+  // PAS dans les six familles.
+  // La restriction de Wilfrid et les manuels ne disent donc pas la meme chose,
+  // et ce n est pas a moi de trancher un document qui part chez le donneur
+  // d ordre. `fuehrtStatus` reste declaree et disponible pour l ECRAN du
+  // Schicht-Detail, ou la question est celle du geste a offrir. Le document,
+  // lui, suit les manuels tant que personne n a tranche.
   if (!b.von || !b.bis || !b.modus) return null;
   if (t < b.von || t > b.bis) return null;
   if (b.modus === MATERIAL_MODUS.TAEGLICH) return MATERIAL_STATUS.AUFBAU_UND_ABBAU;

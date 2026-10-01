@@ -17,11 +17,26 @@
 
 import { pdfjsLaden } from "../pdfjsLaden.js";
 
-/** La pièce `{ name, type, data }` (data URL) rendue en `Blob`. */
+/**
+ *  La pièce `{ name, type, data }` (data URL) rendue en `Blob`.
+ *
+ *  02.10.2026 — LE TÉLÉCHARGEMENT NE DESCENDAIT RIEN EN LIGNE. Cette fonction
+ *  lisait la data URL par `fetch(datei.data)`. Or la politique de sécurité de
+ *  l'application (`public/_headers`, `connect-src`) ne nomme pas `data:` : le
+ *  navigateur refusait la lecture (« Connecting to 'data:application/pdf…'
+ *  violates the following Content Security Policy directive »), la promesse
+ *  était rejetée, et ni « PDF herunterladen » ni le partage ne sortaient une
+ *  pièce. Mesuré le 01.10 sur le staging par la sonde u-dokument-ansicht :
+ *  « aucun PDF n est descendu en 45 s ». En développement, sans cette
+ *  politique, tout marchait : le défaut ne se voyait qu'en ligne.
+ *
+ *  La data URL se décode donc ICI, sans aucun appel réseau : `pdfOctets` lit
+ *  ses octets, et le `Blob` se construit d'eux. Ouvrir `data:` dans la
+ *  politique aurait élargi une porte pour contourner un détour inutile.
+ */
 async function alsBlob(datei) {
   if (!datei || !datei.data) throw new Error("Keine PDF-Datei erzeugt");
-  const antwort = await fetch(datei.data);
-  return antwort.blob();
+  return new Blob([pdfOctets(datei)], { type: datei.type || "application/pdf" });
 }
 
 /** La pièce rendue en `File`, pour la fenêtre de partage. */

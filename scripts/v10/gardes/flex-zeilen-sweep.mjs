@@ -160,21 +160,98 @@ const jsxDateien = (wo, aus = []) => {
   return aus;
 };
 
-const klassenVon = (zeile) => {
-  const m = /className="([^"]*)"/.exec(zeile);
-  return m ? m[1].split(/\s+/).filter(Boolean) : null;
-};
-
-/** La rangée qui contient cette ligne : la classe de rangée la plus proche
- *  AU-DESSUS, dans une fenêtre bornée. `null` quand on n'en trouve pas. */
-function reiheUeber(zeilen, i, reihen, fenster = 14) {
-  for (let k = i - 1; k >= 0 && k >= i - fenster; k--) {
-    const kl = klassenVon(zeilen[k]);
-    if (!kl) continue;
-    const treffer = kl.find((c) => reihen.has(c));
-    if (treffer) return { klasse: treffer, zeile: k + 1 };
+/**
+ *  DIXIEME CALIBRAGE, 01.10.2026, PRIS A LA BRANCHE DE L AGENT.
+ *
+ *  Cette fonction ne lisait qu un `className="..."` ecrit en toutes lettres.
+ *  Tout le reste etait compte comme NON LU : 380 lignes. Pire, une rangee
+ *  posee par une prop etalee (`{...drowProps(id)}`) etait INVISIBLE, si bien
+ *  que la recherche du parent allait chercher une rangee plus haut et
+ *  attribuait la colonne a la mauvaise. Mesure du 01.10 : cinq `.w150` de l
+ *  Unterkunft rendus sous `.fns` et `.sec-h`, alors que leur vraie rangee est
+ *  un `.drow` pose par un etalement, et que `.drow .w150{width:100%}` les
+ *  traite deja sous 560 px. Cinq accusations, et la MEME famille d erreur que
+ *  celle que j avais trouvee le matin dans l autre sens.
+ *
+ *  ON LIT DONC LES MOTS de chaque litteral de l expression : l union des
+ *  classes que l element peut porter. Une expression sans aucun litteral
+ *  (`className={x}`) reste NON LUE, jamais saine.
+ */
+const wort = (w) => /^[A-Za-z_][\w-]*$/.test(w);
+function literale(ausdruck) {
+  const aus = [];
+  // les gabarits : leurs parties fixes, puis les littéraux de leurs trous
+  const ohneGabarit = ausdruck.replace(/`([^`]*)`/g, (_, inhalt) => {
+    aus.push(inhalt.replace(/\$\{[^}]*\}/g, " "));
+    for (const t of inhalt.matchAll(/\$\{([^}]*)\}/g)) aus.push(...literale(t[1]));
+    return " ";
+  });
+  for (const m of ohneGabarit.matchAll(/"([^"]*)"|'([^']*)'/g)) aus.push(m[1] ?? m[2]);
+  return aus;
+}
+/** L expression entre accolades qui suit `className=`, bornée à la ligne. */
+function ausdruckAb(zeile, start) {
+  let tiefe = 0;
+  for (let k = start; k < zeile.length; k++) {
+    if (zeile[k] === "{") tiefe++;
+    if (zeile[k] === "}") { tiefe--; if (tiefe === 0) return zeile.slice(start + 1, k); }
   }
-  return null;
+  return zeile.slice(start + 1);
+}
+const woerterVon = (texte) => {
+  const w = [...new Set(texte.flatMap((t) => String(t).split(/\s+/)).filter(wort))];
+  return w.length ? w : null;
+};
+/** Les classes d une ligne. `quelle` (le fichier entier) sert aux props
+ *  étalées, dont la définition vit ailleurs dans le fichier. */
+export function klassenVon(zeile, quelle = null) {
+  const m = /className=("([^"]*)"|\{)/.exec(zeile);
+  if (m && m[2] !== undefined) return m[2].split(/\s+/).filter(Boolean);
+  if (m) return woerterVon(literale(ausdruckAb(zeile, m.index + "className=".length)));
+  // {...name(…)} ou {...name} sur une balise : la définition, dans ce fichier
+  const s = /<[A-Za-z][\w.]*\b[^>]*?\{\.\.\.([A-Za-z_$][\w$]*)/.exec(zeile);
+  if (!s || !quelle) return null;
+  const def = new RegExp(`(?:const|let|var|function)\\s+${s[1].replace(/\$/g, "\\$")}\\b`).exec(quelle);
+  if (!def) return null;
+  const stueck = quelle.slice(def.index, def.index + 800);
+  const texte = [...stueck.matchAll(/className:\s*("([^"]*)"|'([^']*)'|`([^`]*)`)/g)]
+    .map((x) => (x[2] ?? x[3] ?? (x[4] || "").replace(/\$\{[^}]*\}/g, " ")));
+  return woerterVon(texte);
+}
+
+
+/**
+ *  ONZIEME CALIBRAGE, 01.10.2026, PRIS A LA BRANCHE DE L AGENT.
+ *
+ *  Cet instrument cherchait  la classe de rangee la plus proche AU-DESSUS ,
+ *  dans une fenetre de quatorze lignes. Ce n est pas la meme chose qu un
+ *  ANCETRE : la ligne la plus proche au-dessus est souvent un FRERE, et la
+ *  colonne se trouvait alors rangee sous une rangee qui ne la contient pas.
+ *  On remonte donc les lignes MOINS indentees qui ouvrent une balise, ce qui
+ *  est la lecture qu un humain fait du JSX, et la cascade se resout sur la
+ *  pile ENTIERE au lieu du seul couple rangee-colonne : un selecteur a trois
+ *  morceaux ne se juge pas sur deux.
+ *
+ *  LA LIMITE EST ECRITE : la pile s arrete au FICHIER. Un ancetre pose par le
+ *  composant parent n y est pas, et aucune indentation ne le dira.
+ */
+export function ahnenUeber(zeilen, i, quelle = null, fenster = 80) {
+  const einzug = (z) => z.match(/^\s*/)[0].length;
+  let cur = einzug(zeilen[i]);
+  const ahnen = [];
+  for (let k = i - 1; k >= 0 && k >= i - fenster && cur > 0; k--) {
+    const z = zeilen[k];
+    const t = z.trim();
+    if (!t) continue;
+    const e = einzug(z);
+    if (e >= cur) continue;
+    if (/^(<\/|\)|\}|\/\/|\/\*|\*)/.test(t)) continue;
+    cur = e;
+    if (!/<[A-Za-z]/.test(z)) continue;
+    const kl = klassenVon(z, quelle);
+    if (kl) ahnen.unshift({ zeile: k + 1, klassen: kl });
+  }
+  return ahnen;
 }
 
 /** Y a-t-il un bouton dans la rangée, autour de cette ligne ? C'est lui qui
@@ -223,6 +300,13 @@ export const textArt = (zeile) => {
   const ohneAttribute = String(zeile).replace(
     /(?:title|placeholder|aria-label|alt|data-l)\s*=\s*\{?\s*tt\([^)]*\)\s*\}?/g, "");
   if (/tt\(\s*["'`]/.test(ohneAttribute) || /">[^<>{}]{12,}</.test(ohneAttribute)) return "inhalt";
+  // UN LIBELLE PASSE PAR UNE VARIABLE RESTE UN LIBELLE. Mesure du 02.10 :
+  // `<div className="mainbar-t" title={tt(label)}>{tt(label)}</div>` etait
+  // range parmi les CHAMPS, parce que le seul `tt(` litteral etait dans
+  // l attribut et que celui du CONTENU porte une variable. C est pourtant un
+  // titre : il enveloppe, il s ecrit a la verticale quand on l ecrase, et il
+  // se repare comme une phrase et non comme un champ.
+  if (/>\s*\{\s*tt\s*\(/.test(ohneAttribute)) return "inhalt";
   // LE CONTENU TIENT-IL EN UN SIGNE ? On le lit entre la fin de la balise
   // ouvrante et la fermeture, sur la ligne même. Les points de code se
   // comptent par l'itérateur : un pictogramme vaut souvent deux unités UTF-16,
@@ -287,17 +371,19 @@ const marke = (R) => {
  *  feuilles temoins : sans elle, deux feuilles partagent une reponse.
  */
 const MESS_CACHE = new Map();
-function messen(R, reihe, klassen, breite = 375) {
-  const liste = Array.isArray(klassen) ? klassen : [klassen];
-  const schluessel = `${marke(R)}|${reihe}|${liste.join(".")}|${breite}`;
+function messen(R, pile, breite = 375) {
+  // `pile` : la suite des listes de classes, des ancetres vers l element.
+  const stufen = pile.map((x) => (Array.isArray(x) ? x : [x]));
+  const schluessel = `${marke(R)}|${stufen.map((x) => x.join(".")).join(">")}|${breite}`;
   if (MESS_CACHE.has(schluessel)) return MESS_CACHE.get(schluessel);
   // TOUTES LES CLASSES DE L ELEMENT, ensemble : un element n a qu UN
   // `min-width`, resolu sur sa pile entiere. En resolvant classe par classe,
   // cet instrument accusait un element `class="sec-t no-print"` par sa classe
   // utilitaire alors que l autre lui donnait son plancher (cinquieme
   // calibrage).
-  const m = R.rechnen([{ tag: "div", classes: [reihe], attrs: {} },
-    { tag: "span", classes: liste, attrs: {} }], { breite });
+  const m = R.rechnen(stufen.map((classes, k) => ({
+    tag: k === stufen.length - 1 ? "span" : "div", classes, attrs: {},
+  })), { breite });
 
   // LE PLANCHER : le ZERO EXPLICITE, jamais l absence. Une colonne sans
   // `min-width` declare n a pas de defaut, parce que la valeur par defaut de
@@ -330,10 +416,14 @@ function balayage({ reihen, wachs, fest }, R) {
   for (const p of jsxDateien(SRC)) {
     gelesen++;
     const rel = relative(RACINE, p).replace(/\\/g, "/");
-    const zeilen = readFileSync(p, "utf8").split("\n");
+    // Le fichier ENTIER, et pas seulement ses lignes : une prop etalee a sa
+    // definition ailleurs dans le fichier, et sans elle la rangee reste
+    // invisible.
+    const quelle = readFileSync(p, "utf8");
+    const zeilen = quelle.split(String.fromCharCode(10));
     for (let i = 0; i < zeilen.length; i++) {
       const z = zeilen[i];
-      const kl = klassenVon(z);
+      const kl = klassenVon(z, quelle);
       if (!kl) {
         // UNE CLASSE CALCULÉE N'EST PAS UNE CLASSE SAINE : on la compte comme
         // non lue, jamais comme verte.
@@ -342,8 +432,13 @@ function balayage({ reihen, wachs, fest }, R) {
         }
         continue;
       }
-      const reihe = reiheUeber(zeilen, i, reihen);
-      if (!reihe) continue;
+      // LA PILE DECIDE, et le vocabulaire ne fait que trier. La rangee est
+      // l ancetre REEL le plus proche qui porte une classe de rangee.
+      const ahnen = ahnenUeber(zeilen, i, quelle);
+      const echt = [...ahnen].reverse().find((a) => a.klassen.some((c) => reihen.has(c)));
+      if (!echt) continue;
+      const reihe = { klasse: echt.klassen.find((c) => reihen.has(c)), zeile: echt.zeile };
+      const pile = [...ahnen.map((a) => a.klassen), kl];
 
       // ① la colonne qui pousse, sans plancher, à côté d'un bouton
       // UN ÉLÉMENT PORTE PLUSIEURS CLASSES, et il suffit que L UNE d elles
@@ -362,7 +457,7 @@ function balayage({ reihen, wachs, fest }, R) {
       const art = wachsende.length > 0 ? textArt(z) : null;
       const knoepfe = art ? buttonsUm(zeilen, i) : 0;
       const brauchtMessung = (art && knoepfe > 0) || !!starr;
-      const mass = brauchtMessung ? messen(R, reihe.klasse, kl) : null;
+      const mass = brauchtMessung ? messen(R, pile) : null;
 
       // ① la colonne qui pousse, sans plancher, à côté d'un bouton. Une PHRASE
       // et un CHAMP se rangent à part : ils ne se réparent pas pareil.
@@ -403,7 +498,7 @@ function balayage({ reihen, wachs, fest }, R) {
 export function pruefen(cssTexte, reihe, klassen) {
   const v = vokabular(cssTexte);
   const R = resolveur(cssTexte);
-  const m = messen(R, reihe, klassen);
+  const m = messen(R, [[reihe], klassen]);
   return {
     istReihe: v.reihen.has(reihe),
     kandidatWaechst: klassen.some((c) => v.wachs.has(c)),

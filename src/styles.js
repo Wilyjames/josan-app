@@ -4638,7 +4638,18 @@ tr.klickbar:focus-visible{outline:2px solid ${C.amber};outline-offset:-2px}
 .stk .kf-chip{font-size:var(--fs-xs);font-weight:600;letter-spacing:.02em;text-transform:none}
 .stk .sec-h .wchip{font-size:var(--fs-xs);font-weight:600;letter-spacing:.02em}
 /* ---- 04.09.2026 (13 h 55), Wilfrid : la saisie de date, premium et harmonieuse partout (composant DatumFeld) ---- */
-.datum-feld{position:relative;display:inline-flex;align-items:center;min-height:44px;min-width:11ch;cursor:pointer}
+/* 311 . LE CHAMP RESERVE ONZE CARACTERES, MAIS LE CALQUE N EN VOIT PAS LA
+   MOITIE. Le texte de la date est pose par un calque absolu (.datum-anzeige)
+   a 12 px du bord gauche et 40 px du bord droit, les 40 laissant la place a
+   l icone du calendrier. Un plancher de 11ch sur le CHAMP laisse donc au
+   texte 11ch moins 52 px. Mesure du 01.10 sur la porte du Nachweis-Paket du
+   Datencenter, balayage au pixel : le calque deborde de 36 px a toutes les
+   largeurs de 761 a 1400, et de 29 px de 280 a 375. Un debordement CONSTANT,
+   donc ce n est pas la mise en page qui serre le champ : c est le plancher
+   qui ne compte pas ses propres retraits. Les deux nombres sont deja dans la
+   feuille, on ne fait que les additionner, et on borne a 100 % pour qu un
+   champ ne pousse jamais sa rangee hors de l ecran. */
+.datum-feld{position:relative;display:inline-flex;align-items:center;min-height:44px;min-width:min(100%,calc(11ch + 52px));cursor:pointer}
 .datum-feld input[type=date]{color:transparent;caret-color:transparent;background:transparent;width:100%;cursor:pointer;font-variant-numeric:tabular-nums}
 .datum-feld input[type=date]{border:0;outline:none;box-shadow:none;padding:0;margin:0;font:inherit;min-height:44px;appearance:none;-webkit-appearance:none} /* 04.09 (16 h 10, Porte #3 a9-r08) : la cible du doigt est l input, pas le wrapper — 44 px sur lui aussi */ /* l input interieur : ni bordure ni hauteur propres — le wrapper .inp les porte */
 /* The native control fills the frame instead of adding its height to the frame's padding. */
@@ -6468,7 +6479,20 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .antrag-dispo-split>.sec:last-child{grid-column:auto}
 }
 @media(max-width:560px){
- .ub-main,.ub-rk-main,.bst-woche-txt,.nc-rueck-g,.nc-grund{min-width:0}
+ /* 311 . LES DEUX CHAMPS DES MITTEILUNGEN GARDENT LEUR INVITE. Cette ligne
+    mettait leur plancher a ZERO sous 560 px, pour que les rangees tiennent.
+    Un champ ne passe jamais a la ligne : il TRONQUE, et son invite est la
+    seule chose qui dise ce qu on attend de celui qui ecrit. Mesure du
+    01.10 a 375 px, texte plus rembourrage du champ :
+      Grund (Pflicht)                 117,5 + 26 = 144 px, soit 13,4 ch
+      Grund der Ablehnung (optional)  253,9 + 26 = 280 px, soit 26,1 ch
+    Les deux planchers sont bornes a 100 % : sur un ecran plus etroit que
+    l invite, le champ prend sa rangee au lieu de pousser la sienne hors de
+    l ecran. Les trois autres classes de cette ligne ne sont pas mesurees et
+    gardent leur zero. */
+ .ub-main,.ub-rk-main,.bst-woche-txt{min-width:0}
+ .nc-rueck-g{min-width:min(100%,14ch)}
+ .nc-grund{min-width:min(100%,27ch)}
  .ub-row{align-items:stretch}
  .ub-main{flex:1 1 100%;width:100%}
  .ub-btns{width:100%}
@@ -13388,7 +13412,6 @@ input[type=month].inp{width:calc(15ch + 44px)}
       des mots qui peuvent etre longs (les noms ecartes) : ils passent a la
       ligne au lieu d elargir l ecran. -- */
 .uke-lauf{display:flex;flex-direction:column;gap:2px;min-width:0;overflow-wrap:break-word}
-.uke-neubewertung{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;overflow-wrap:break-word}
 .uke-param{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
 .uke-param-auf{min-height:var(--tap);padding-left:var(--sp-3);padding-right:var(--sp-3);
  align-self:flex-start}
@@ -13520,6 +13543,10 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .wp-uk-grund{font-size:var(--t-klein);color:var(--tx-muted);line-height:1.25;overflow-wrap:break-word;white-space:normal;max-width:100%}
 .uke-motiv{margin:0;padding-left:var(--sp-4);font-size:var(--t-klein);color:var(--tx-body);
  overflow-wrap:break-word}
+/* 02.10.2026 : le bloc « Neu bewerten » d un cas de logement portait une
+   classe que la feuille ne definissait pas (banc design.klassen-existieren) :
+   la pastille, les motifs et l historique se posaient sans ecart. */
+.uke-neubewertung{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-2);min-width:0;overflow-wrap:break-word}
 .uke-beduerfnisse{display:flex;flex-wrap:wrap;gap:var(--sp-2);font-size:var(--t-klein)}
 .uke-beduerfnisse>.chk{min-height:var(--tap);display:flex;align-items:center;gap:var(--sp-1)}
 .uke-chk{min-width:var(--tap);min-height:var(--tap);margin:0}
@@ -14026,7 +14053,17 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .plan-toolbar>.btn,.plan-toolbar>.btn-dark,.plan-toolbar>.btn-ghost,
  .plan-toolbar>.btn-prim,.plan-toolbar>.conf-pill,.plan-toolbar>.addweek{
   width:auto;flex:0 1 auto;min-width:0}
- .plan-toolbar>.btn-dark{flex:1 1 100%}
+ /* 311 . le bouton qui ouvre une Baustelle garde son mot. Il prend deja sa
+    rangee entiere (flex:1 1 100%), donc ce plancher ne mord presque jamais ;
+    il mordra le jour ou la rangee se remplira.
+    LES SIX LANGUES ONT ETE MESUREES, et l allemand est le plus large :
+    Baustelle 93,7 px, Chantier 89,4, Budowa 85,2, Santiye 81,1, Santier
+    78,7, Site 57,8, rembourrage du bouton compris. Le plus large fait
+    10,5 ch, le plancher en pose 11.
+    (J avais d abord ecrit que ce libelle n avait aucune traduction : c etait
+    faux, elles vivent dans i18n.js et non dans i18n.auto.js, et je n avais
+    cherche que dans le second. Le plancher tenait, la raison etait fausse.) */
+ .plan-toolbar>.btn-dark{flex:1 1 100%;min-width:min(100%,11ch)}
 }
 
 /* 4 · LE PLAN ARRIVAIT APRES DEUX ECRANS DE TABLEAU DE BORD, et c est le
@@ -14049,6 +14086,13 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .content>div:has(>.wm)>.fsearch{order:2}
  .content>div:has(>.wm)>.wm{order:3}
  .content>div:has(>.wm)>*{order:4}
+ /* 02.10.2026 · Wortlaut 338 : « sur le tel le plannungsassistant vient apres
+    le planning ca doit rester en haut comme avant ». La regle ci-dessus
+    renvoie derriere le plan tout ce qu elle ne nomme pas ; le panneau du
+    Planungsassistent (clauses 332 et 333) est ne apres elle et tombait donc
+    en bas. Il n est pas un bandeau d analyse : c est l outil qui remplit le
+    plan. Il passe devant le plan, juste apres la barre. */
+ .content>div:has(>.wm)>.pa2{order:2}
 }
 /* ---- fin WOCHENPLAN AU TELEPHONE ---- */
 
@@ -15493,6 +15537,20 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
   .dz-leiste>label.fns>select.inp{flex:1 1 12ch;min-width:0;min-height:var(--tap)}
   .dz-tabelle .tbl select.inp.sm{width:100%;min-width:0;min-height:var(--tap)}
 }
+/* 311 . LES DEUX DATES DE LA PORTE DU NACHWEIS-PAKET. Mesure du 01.10 au
+   balayage au pixel : le calque de la date deborde de 14 et 18 px a toutes
+   les largeurs de 761 a 1400, et de 5 px de 280 a 375. Un debordement
+   CONSTANT : ce n est pas la mise en page qui serre, c est la rangee qui ne
+   laisse pas la place.
+   LE CHIFFRE, ET D OU IL VIENT. Le calque affiche  Datum waehlen  quand le
+   champ est vide, et non une date : mesure dans la porte, 89 px de texte
+   pour 75 et 71 px rendus. L invitation la plus large des six langues est le
+   FRANCAIS,  Choisir une date , mesure a 101,6 px la ou l allemand fait
+   88,8 px, soit un rapport de 1,144 ; dans la porte, le francais demande
+   donc 102 px. Plus les 52 px de retraits du calque (12 a gauche, 40 a
+   droite pour l icone), cela fait 154 px, et 160 est le cran de huit
+   au-dessus. */
+[data-anker="datencenter.nachweis-paket-tor"] .datum-feld{min-width:160px}
 /* ---- fin REDESIGN-311 · DATENCENTER ---- */
 
 /* == REDESIGN-311 · KUNDEN (reprise de la fenetre 3, 01.10.2026) ==

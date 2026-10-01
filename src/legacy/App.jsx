@@ -4804,7 +4804,7 @@ function Dispo(props){
             attend avec ce qui presse. L Übersicht est en tête de son groupe de
             menu, à un clic, et elle dit où il en est. SANS CETTE LIGNE, le
             menu portait une entrée que la coque ne rendait pas. */}
-        {view==="qmcockpit"&&<QmUebersicht welt={menueWelt} profil={drole} onGehZu={(v)=>go(v)}/>}
+        {view==="qmcockpit"&&<div data-anker="qmcockpit.tor"><QmUebersicht welt={menueWelt} profil={drole} onGehZu={(v)=>go(v)}/></div>}
         {/* n°105 : la Disposition se fait DIRECTEMENT dans l'app — créer une
             semaine est le chemin premier, l'Excel une simple option. */}
         {!data.weeks.length&&istAdmin(drole)&&<div className="import-banner no-print">
@@ -17283,7 +17283,7 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
       {/* 01.10.2026 · Wortlaut 331 — LA PORTE DU MITARBEITER POUR SIGNALER UN ECART.
           Le droit existait (la garde des portes laisse passer le Mitarbeiter),
           l ecran manquait. Il ne voit ensuite que ses propres signalements. */}
-      {tab==="heute"&&!maDokId&&<MaAbweichungMelden me={me} weeks={data.weeks} toast={toast} nurLesen={nurLesen}/>}
+      {tab==="heute"&&!maDokId&&<div data-anker="heute.abweichung.tor"><MaAbweichungMelden me={me} weeks={data.weeks} toast={toast} nurLesen={nurLesen}/></div>}
       {/* 30.09.2026 · M1 (Wortlaut 260, 263 ④⑤⑥) — LE DOCUMENT OUVERT PREND LA
           PLACE DE LA MAPPE. Sur un téléphone, deux écrans empilés font deux
           défilements et un pad qu'on perd de vue : la Mappe se retire pendant

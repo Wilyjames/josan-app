@@ -30,7 +30,7 @@ import {
   neuesDokument, neueVersion, zustandSetzen, rueckgabeHinterlegen,
   offenePflicht, ZU_ERGAENZEN_TEXT, Z_GESENDET,
 } from "../../../lib/dokument/objekt.js";
-import { messeDokumentPdf, dokumentPdfBytes } from "../../../lib/dokument/pdf.js";
+import { messeDokumentPdf, dokumentPdfBytes, dokumentPdfAusgabe } from "../../../lib/dokument/pdf.js";
 
 await import("jspdf");
 await import("jspdf-autotable");
@@ -122,15 +122,20 @@ describe("FWD — trois jours, vingt salariés", () => {
     const dok = neuesDokument({ id: "dok-p-fwd2", jetzt: "2026-09-30T06:00:00.000Z", ...v.entwurf });
     const gelesen = await pdfLesen(await dokumentPdfBytes(v.gabarit, dok, { erstelltAm: "30.09.2026" }));
 
-    // L'en-tête de gestion est répété sur CHAQUE feuille : neuf blocs.
-    for (let n = 1; n <= 9; n += 1) expect(gelesen.text).toContain(`Blatt ${n} von 9`);
+    // 02.10.2026 · Wortlaut 337 — la pièce sort sur le FORMULAIRE OFFICIEL :
+    // neuf feuilles, neuf pages de l'original, chacune avec son en-tête.
+    const a = await dokumentPdfAusgabe(v.gabarit, dok, { erstelltAm: "30.09.2026" });
+    expect(a.original).toBe("lnw-fwd");
+    expect(a.formularSeiten).toBe(9);
+    expect(gelesen.seiten.slice(0, 9).every((s) => s.join(" ").includes("zur SAP / IH-Nummer")),
+      "chaque feuille porte l'en-tête du formulaire").toBe(true);
     // Les trois dates couvertes ; chaque feuille porte le PREMIER jour qu'elle
     // contient (« Datum = erster Tag des Blattes », manuels corrigés).
     for (const d of ["28.09.2026", "29.09.2026", "30.09.2026"]) expect(gelesen.text).toContain(d);
     // Les vingt salariés, en capitales, chacun sur chaque date travaillée.
     for (const n of ["P-01 MUSTER", "P-10 MUSTER", "P-20 MUSTER"]) expect(gelesen.text).toContain(n);
     // Les libellés du formulaire, à la lettre.
-    expect(gelesen.text).toContain("Tagesnachweis/-Protokoll Personal");
+    expect(gelesen.text).toContain("Tagesnachweis/Protokoll");
     expect(gelesen.text).toContain("Auftragnehmer / Beauftragter des Auftragnehmers");
     expect(gelesen.text).toContain("zur SAP / IH-Nummer");
     // Et RIEN qui ressemble à une signature ou à un OK fabriqué.
@@ -224,10 +229,15 @@ describe("InfraGO — une nuit", () => {
     // manuels écrivent « Ein Blatt hat 10 Zeilen », et il n'y a plus de
     // question ouverte à afficher.
     expect(gelesen.text).not.toMatch(/zwölf Zeilen/);
-    expect(gelesen.text).toContain(TAGE_HINWEIS.slice(0, 20));
-    // Clause 233 et 238 ③ : la colonne se nomme GSM-R, et WGH et EB ont
-    // disparu du formulaire.
-    expect(gelesen.text).toContain("GSM-R");
+    // 02.10.2026 · Wortlaut 337 — le formulaire officiel imprime lui-même ses
+    // jours (« MO : Montag ») et sa colonne « GSMR ». WGH et EB y sont
+    // imprimées ; la maison n'y écrit rien (clause 238 ③).
+    expect(TAGE_HINWEIS).toContain("MO = Montag");
+    expect(gelesen.text).toContain("MO : Montag");
+    expect(gelesen.text).toContain("GSMR");
+    const a = await dokumentPdfAusgabe(v.gabarit, dok, { erstelltAm: "14.09.2026" });
+    expect(a.original).toBe("lnw-infrago");
+    expect(a.protokoll.geschrieben.map((g) => g.ort).filter((o) => /\.(wgh|eb)$/.test(o))).toEqual([]);
     expect(gelesen.text).not.toContain("GS/SR");
     // Aucun libellé du FWD ne s'est glissé sur la feuille InfraGO.
     expect(gelesen.text).not.toContain("Tagesnachweis");

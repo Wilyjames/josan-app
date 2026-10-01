@@ -712,34 +712,132 @@ export function dokumentDateiName(gabarit, dokument) {
   return `Josan_${teil}.pdf`;
 }
 
+// ------------------------------------------------------------
+//  ③ LA SORTIE. 01.10.2026 · Wortlaut 336 et 337 — « ils doivent remplir surle
+//  pdf original » ; « les leistungsnachweis font la meme chose...il nutilise
+//  pas le vorlage officiel..ca doit etre corriger ».
+//
+//  LE FAIT. Les quatre sorties ci-dessous traçaient TOUJOURS la feuille que la
+//  maison dessine (`baueDokumentPdf`) : mêmes rubriques que le formulaire de
+//  Wilfrid, autre mise en page, autre papier. La Baustellen-Checkliste, la
+//  Baustellenkontrolle et les trois Leistungsnachweise sortaient donc sur un
+//  document qui RESSEMBLAIT à l'original sans l'être.
+//
+//  CE QUI CHANGE. Un gabarit qui a un original (`original/index.js`) sort sur
+//  CE fichier, rempli à ses emplacements. Ce que le formulaire ne peut pas
+//  porter (la liste « Noch zu ergänzen », les annexes de la maison, un article
+//  sans ligne imprimée, un texte coupé faute de place) part sur une FEUILLE
+//  ANNEXE ajoutée après le formulaire et tracée par le moteur de la maison :
+//  rien n'est tu, et le formulaire reste celui de Wilfrid.
+//
+//  Un gabarit sans original sort comme avant. La MESURE (`messeDokumentPdf`)
+//  ne change pas : elle sert toujours l'aperçu et le jugement de l'écran.
+// ------------------------------------------------------------
+export const BEIBLATT_UNTERTITEL = "Beiblatt zur Vorbereitung · nicht Teil der Vorlage";
+export const GEKUERZT_TITEL = "Im Formular gekürzt · voller Wortlaut";
+
+/** Ce gabarit sort-il sur un original ? */
+export async function hatOriginal(gabarit) {
+  const { originalSchluessel } = await import("./original/index.js");
+  return !!originalSchluessel(gabarit);
+}
+
+/**
+ *  Les octets de la pièce qui SORT, et ce qu'on sait d'elle : `original` (le
+ *  formulaire qui la porte, ou `null`), `seiten`, `formularSeiten`,
+ *  `beiblattSeiten`, et `protokoll` (chaque texte posé sur l'original, et
+ *  ceux qui n'ont pas tenu dans leur case).
+ */
+export async function dokumentPdfAusgabe(gabarit, dokument, opt = {}) {
+  const { originalSchluessel, fuelleOriginal, anhaengen, druckenBeimOeffnen } = await import("./original/index.js");
+  const schluessel = originalSchluessel(gabarit);
+  if (!schluessel) {
+    const { doc, plan } = await baueDokumentPdf(gabarit, dokument, opt);
+    if (opt.drucken) doc.autoPrint();
+    return { bytes: new Uint8Array(doc.output("arraybuffer")), original: null, seiten: plan.seiten,
+      formularSeiten: 0, beiblattSeiten: 0, protokoll: null };
+  }
+  const { vorlageLaden } = await import("./original/laden.js");
+  const vorlage = opt.vorlage || await vorlageLaden(schluessel);
+  const r = await fuelleOriginal({ gabarit, dokument, vorlage });
+
+  const G = normGabarit(gabarit);
+  const D = normDokument(dokument);
+  const abschnitte = r.beiblatt.abschnitte.slice();
+  const tabellen = { ...D.tabellen, ...r.beiblatt.tabellen };
+  if (r.protokoll.gekuerzt.length) {
+    tabellen.im_formular_gekuerzt = r.protokoll.gekuerzt.map((g) => ({ seite: String(g.seite), text: g.text }));
+    abschnitte.push({ art: "tabelle", titel: GEKUERZT_TITEL, tabelle: "im_formular_gekuerzt",
+      spalten: [{ feld: "seite", label: "Seite", gewicht: 1 }, { feld: "text", label: "Wortlaut", gewicht: 9 }] });
+  }
+  let beiblattSeiten = 0;
+  if (abschnitte.length || offeneErgaenzungen(D).length) {
+    const blatt = { id: G.id, version: G.version, titel: G.titel, untertitel: BEIBLATT_UNTERTITEL,
+      quelle: G.quelle, querformat: false, kopf: G.kopf, abschnitte, unterschriften: null };
+    const { doc } = await baueDokumentPdf(blatt, { ...D, tabellen }, { erstelltAm: opt.erstelltAm });
+    beiblattSeiten = await anhaengen(r.pdf, new Uint8Array(doc.output("arraybuffer")));
+  }
+  if (opt.drucken) druckenBeimOeffnen(r.pdf);
+  // Sans flux d'objets : la pièce reste lisible par les lecteurs anciens, et
+  // pdf.js la relit sans avertissement.
+  const bytes = await r.pdf.save({ useObjectStreams: false });
+  return { bytes, original: schluessel, seiten: r.seiten + beiblattSeiten, formularSeiten: r.seiten,
+    beiblattSeiten, protokoll: r.protokoll };
+}
+
+function base64(bytes) {
+  if (typeof globalThis.Buffer !== "undefined") return globalThis.Buffer.from(bytes).toString("base64");
+  let roh = "";
+  for (let i = 0; i < bytes.length; i += 0x8000) roh += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
+  return btoa(roh);
+}
+
 /** Les octets — pour entrer dans le magasin ou une archive. */
 export async function dokumentPdfBytes(gabarit, dokument, opt = {}) {
-  const { doc } = await baueDokumentPdf(gabarit, dokument, opt);
-  return new Uint8Array(doc.output("arraybuffer"));
+  return (await dokumentPdfAusgabe(gabarit, dokument, opt)).bytes;
+}
+
+/**
+ *  La pièce prête à déposer, ET son nombre de pages RÉEL. Le plan mesuré
+ *  (`messeDokumentPdf`) compte les pages de la feuille que la maison dessine ;
+ *  une pièce sortie sur un original en a d'autres (le formulaire, puis la
+ *  feuille annexe). Qui range la pièce doit noter les siennes.
+ */
+export async function dokumentPdfDatei(gabarit, dokument, opt = {}) {
+  const a = await dokumentPdfAusgabe(gabarit, dokument, opt);
+  return {
+    datei: {
+      name: dokumentDateiName(gabarit, dokument),
+      type: "application/pdf",
+      data: "data:application/pdf;base64," + base64(a.bytes),
+    },
+    seiten: a.seiten, original: a.original, formularSeiten: a.formularSeiten, beiblattSeiten: a.beiblattSeiten,
+  };
 }
 
 /** La pièce prête à déposer (`lib/files.js#saveFile`) ou à faire voyager. */
 export async function dokumentPdfDatenUrl(gabarit, dokument, opt = {}) {
-  const { doc } = await baueDokumentPdf(gabarit, dokument, opt);
-  return {
-    name: dokumentDateiName(gabarit, dokument),
-    type: "application/pdf",
-    data: doc.output("datauristring"),
-  };
+  return (await dokumentPdfDatei(gabarit, dokument, opt)).datei;
 }
 
 /** Le téléchargement (navigateur). */
 export async function dokumentPdfHerunterladen(gabarit, dokument, opt = {}) {
-  const { doc } = await baueDokumentPdf(gabarit, dokument, opt);
-  doc.save(dokumentDateiName(gabarit, dokument));
+  const { bytes } = await dokumentPdfAusgabe(gabarit, dokument, opt);
+  const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
+  const a = document.createElement("a");
+  a.href = url;
+  a.download = dokumentDateiName(gabarit, dokument);
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 60_000);
   return true;
 }
 
 /** L'impression : la même pièce, ouverte dans la fenêtre d'impression. */
 export async function dokumentPdfDrucken(gabarit, dokument, opt = {}) {
-  const { doc } = await baueDokumentPdf(gabarit, dokument, opt);
-  doc.autoPrint();
-  const url = doc.output("bloburl");
+  const { bytes } = await dokumentPdfAusgabe(gabarit, dokument, { ...opt, drucken: true });
+  const url = URL.createObjectURL(new Blob([bytes], { type: "application/pdf" }));
   if (typeof window !== "undefined" && window.open) window.open(url, "_blank");
   return true;
 }

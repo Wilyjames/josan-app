@@ -34,7 +34,7 @@ import {
 } from "../../../lib/kunden.js";
 import { lnwVorbereiten } from "../../../lib/lnw.js";
 import { neuesDokument, ZU_ERGAENZEN_TEXT } from "../../../lib/dokument/objekt.js";
-import { messeDokumentPdf, dokumentPdfBytes } from "../../../lib/dokument/pdf.js";
+import { messeDokumentPdf, dokumentPdfBytes, dokumentPdfAusgabe } from "../../../lib/dokument/pdf.js";
 
 await import("jspdf");
 await import("jspdf-autotable");
@@ -173,16 +173,28 @@ describe("InfraGO — trois jours d'un même chantier, UN seul Nachweis", () => 
 
     const gelesen = await pdfLesen(await dokumentPdfBytes(v.gabarit, dok, { erstelltAm: "18.06.2026" }));
     expect(gelesen.text).toContain("Leistungsnachweis");
-    expect(gelesen.text).toContain("Blatt 1 von 2");
-    expect(gelesen.text).toContain("Blatt 2 von 2");
+    // 02.10.2026 · Wortlaut 337 — la pièce sort sur le FORMULAIRE OFFICIEL :
+    // une page de l'original par feuille, sans titre « Blatt n von m » ajouté.
+    const a = await dokumentPdfAusgabe(v.gabarit, dok, { erstelltAm: "18.06.2026" });
+    expect(a.original).toBe("lnw-infrago");
+    expect(a.formularSeiten, "deux feuilles, deux pages du formulaire").toBe(2);
     expect(gelesen.text).toContain("Einsatzort:");
+    expect(gelesen.text).toContain("*** Im Büro auszufüllen!!! ***");
     // Les trois écritures de la remarque, telles que le manuel les imprime.
     expect(gelesen.text).toContain("2 x EG, 1 x FA 350 m, Aufbau");
     expect(gelesen.text).toContain("2 x EG, 1 x FA 350 m, Vorhaltung");
     expect(gelesen.text).toContain("2 x EG, 1 x FA 350 m, Abbau");
     // Clause 233 et 238 ③.
-    expect(gelesen.text).toContain("GSM-R");
+    // Le formulaire imprime « GSMR » ; le nombre s'écrit dans SA colonne, sur
+    // la ligne de la Sakra, et WGH et EB restent vides (clause 238 ③).
+    const orte = a.protokoll.geschrieben.map((g) => g.ort);
+    expect(orte.filter((o) => /\.gsmr$/.test(o)).length, "un GSM-R par jour, sur la ligne de la Sakra").toBe(3);
+    expect(orte.filter((o) => /\.(wgh|eb|pkwKm|svs|nk|uez|nz|sz|fz|nr)$/.test(o)),
+      "WGH, EB et les colonnes du bureau restent vides").toEqual([]);
+    expect(orte.filter((o) => /lnNr/.test(o)), "la Leistungsnachweis-Nr. reste vide : le bureau l'attribue").toEqual([]);
     expect(gelesen.text).not.toContain("GS/SR");
+    // Aucune date étrangère dans la case de la Sakra (le résidu du vierge).
+    expect(gelesen.text).not.toContain("112.03.2026");
     // Clause 238 ② : les valeurs d'exemple ont disparu des colonnes du bureau.
     expect(gelesen.text).not.toMatch(/\b8,00\b/);
     expect(gelesen.text).not.toMatch(/\b1,00\b/);
@@ -226,14 +238,21 @@ describe("FWD et FSG — le même formulaire, deux Auftragnehmer", () => {
     const plan = await messeDokumentPdf(v.gabarit, dok);
     expect(plan.ueberlaeufe).toEqual([]);
     const gelesen = await pdfLesen(await dokumentPdfBytes(v.gabarit, dok, { erstelltAm: "18.06.2026" }));
-    expect(gelesen.text).toContain("Tagesnachweis/-Protokoll Personal");
+    // 02.10.2026 · Wortlaut 337 — le formulaire officiel FB B1-02-01.
+    const a = await dokumentPdfAusgabe(v.gabarit, dok, { erstelltAm: "18.06.2026" });
+    expect(a.original).toBe("lnw-fwd");
+    expect(gelesen.text).toContain("Tagesnachweis/Protokoll");
+    expect(gelesen.text).toContain("FB B1-02-01");
     expect(gelesen.text).toContain("Auftragnehmer / Beauftragter des Auftragnehmers");
     expect(gelesen.text).toContain("zur SAP / IH-Nummer");
     expect(gelesen.text).toContain("interne Nr. / Objektnr.");
     // Clauses 239 et 240 : la case existe sur le papier, la maison ne la nomme
     // plus et n'y écrit jamais rien — pas même « zu ergänzen ».
-    expect(gelesen.text).not.toMatch(/Bündelma/);
-    expect(gelesen.text).not.toMatch(/Tagesnachweis\/-Protokoll Personal Nr\./);
+    // Sur l'original, le LIBELLÉ est imprimé par le formulaire, une fois par
+    // feuille ; la maison n'écrit rien dans la case, ni dans « Nr. ».
+    expect(gelesen.text.split("Bündelmaßnahme zu:").length - 1, "le libellé du formulaire, et lui seul")
+      .toBe(a.formularSeiten);
+    expect(a.protokoll.geschrieben.map((g) => g.ort).filter((o) => /buendel|^nr$/i.test(o))).toEqual([]);
     // Le numéro du carnet FWD vaut sept chiffres sur la pièce mesurée : aucun
     // numéro de cette forme ne doit apparaître sur une feuille de la maison.
     expect(gelesen.text).not.toMatch(/\b2478386\b/);

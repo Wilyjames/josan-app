@@ -62,7 +62,10 @@ export default function MaAbweichungMelden({
 
   const [offen, setOffen] = useState(false);
   const [titel, setTitel] = useState("");
-  const [ort, setOrt] = useState("");
+  // `null` = il n a pas touche au champ, et la proposition du jour tient ;
+  // une CHAINE VIDE = il l a efface expres. Les confondre rendait le champ
+  // inversable : on le vidait, et la proposition revenait aussitot.
+  const [ort, setOrt] = useState(null);
   const [wann, setWann] = useState(heute);
   const [beschreibung, setBeschreibung] = useState("");
   const [foto, setFoto] = useState(null);
@@ -73,21 +76,28 @@ export default function MaAbweichungMelden({
   // `nkSichtbarFuer` demande à `akteurPerson` qui c'est, exactement comme la
   // saisie l'a écrit. Sans nom, elle ne rend rien — et c'est le bon sens du
   // tort : on ne montre rien plutôt que tout.
+  // 01.10.2026 — LES TROIS ÉTATS SE LISENT SUR LA DONNÉE, PAS SUR L'ÉTAT DE LA
+  //  REQUÊTE. `isLoading` et `isError` disent où en est le chargement ; ils ne
+  //  disent pas si la liste a été LUE. Un jour où la requête finirait sans
+  //  rendre un tableau, l'écran aurait annoncé « tu n'as rien signalé » pour
+  //  une liste que personne n'a lue — le quinzième faux vert de la maison.
+  //  `gelesen` est donc le FAIT : un tableau est arrivé.
+  const gelesen = Array.isArray(frage.data);
   const meine = useMemo(
-    () => nkSichtbarFuer(Array.isArray(frage.data) ? frage.data : [], { drole: "mitarbeiter", person: name }),
-    [frage.data, name],
+    () => nkSichtbarFuer(gelesen ? frage.data : [], { drole: "mitarbeiter", person: name }),
+    [gelesen, frage.data, name],
   );
 
   const vorschlag = useMemo(() => baustelleDesTages(weeks, name, heute), [weeks, name, heute]);
   const orte = useMemo(() => baustellenListe(weeks), [weeks]);
-  const ortWert = ort || vorschlag;
+  const ortWert = ort === null ? vorschlag : ort;
   const kannSenden = !!txt(titel) && !!txt(ortWert) && !!txt(wann) && !nurLesen;
   const grund = nurLesen ? "Nur-Lese-Modus: nichts wird geschrieben."
     : !txt(titel) ? "Was ist passiert? Dieses Feld ist noch leer."
       : !txt(ortWert) ? "Die Baustelle fehlt." : "Das Datum fehlt.";
 
   const schliessen = useCallback(() => {
-    setOffen(false); setTitel(""); setOrt(""); setWann(heute);
+    setOffen(false); setTitel(""); setOrt(null); setWann(heute);
     setBeschreibung(""); setFoto(null);
   }, [heute]);
 
@@ -158,7 +168,7 @@ export default function MaAbweichungMelden({
               {/* LE CHANTIER DU JOUR EST UNE PROPOSITION, PAS UNE DÉCISION :
                   il vient de SA Schicht, et il le dit, pour qu'une erreur de
                   plan ne devienne pas une erreur de signalement. */}
-              {vorschlag && !ort
+              {vorschlag && ort === null
                 ? <em className="mam-hint" data-anker="ma.abweichung.wo-quelle">
                   {tt("Aus deiner heutigen Schicht übernommen.")}</em>
                 : null}
@@ -199,7 +209,7 @@ export default function MaAbweichungMelden({
       {/* CE QU'IL A SIGNALÉ, ET RIEN D'AUTRE. Trois états, jamais un zéro
           inventé : non lu, lu et vide, lu. */}
       <div className="mam-liste" data-anker="ma.abweichung.meine">
-        {frage.isLoading || frage.isError
+        {!gelesen
           ? <p className="mam-leer" data-anker="ma.abweichung.ungelesen">{tt("nicht gemessen")}</p>
           : meine.length === 0
             ? <p className="mam-leer" data-anker="ma.abweichung.keine">

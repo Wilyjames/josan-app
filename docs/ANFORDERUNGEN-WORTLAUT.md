@@ -7175,3 +7175,131 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    donc retirée. Les trois enregistrements se posent par lui chez
    l'hébergeur du domaine de l'expéditeur ; la fenêtre 1 les relit d'ici
    dès qu'il le dit.]
+
+« je suis connecter sur strato dans le browser interne ..fait toi meme les einstellung qu il faut »
+
+[→ suite de la clause 335, le 01.10.2026 à 23h22. Wilfrid est connecté à son
+   espace Strato dans le navigateur intégré et demande à la fenêtre 1 de
+   poser elle-même les réglages. Le périmètre est celui déjà nommé, et rien
+   de plus : sur le domaine de l'expéditeur, un enregistrement SPF, DKIM
+   activé, un enregistrement DMARC en « p=none ». Aucun mot de passe n'est
+   saisi par la fenêtre ; aucun autre réglage du compte n'est touché.]
+
+« ok c est payer » ; « c tjrs rouge..laissons tomber.. » ; « on va travailler sur  le serveur des mail une autres fois »
+
+[→ suite de la clause 335, le 01.10.2026 à 23h33 : LE SERVEUR DES COURRIELS
+   EST REMIS À UNE AUTRE FOIS. État laissé, pour la reprise : l'envoi passe
+   par Strato (smtp.strato.de, expéditeur info@josyan.net) dans les deux
+   mondes ; le paquet Strato « Business Event Manufaktur » (n° 7344578), qui
+   porte josyan.net, était VERROUILLÉ pour facture impayée et l'est resté à
+   l'écran après le paiement de Wilfrid ; le domaine ne porte ni SPF, ni DKIM,
+   ni DMARC. Rien n'a été modifié chez Strato ni dans Supabase.]
+
+« est ce que pour le baustelle checkliste et le baustellekontrolle  le site a utiliser mes templates? » ; « ils doivent remplir surle pdf original »
+
+[→ (336) LA BAUSTELLEN-CHECKLISTE ET LA BAUSTELLENKONTROLLE SE REMPLISSENT SUR
+   LE PDF ORIGINAL DE WILFRID. Reçu le 01.10.2026 à 23h32. Aujourd'hui les
+   deux feuilles sont REDESSINÉES par l'application d'après ses gabarits
+   (mêmes rubriques, autre mise en page). L'ordre : la sortie est le fichier
+   de Wilfrid lui-même, rempli à ses emplacements, comme les
+   Leistungsnachweise le sont déjà sur leur Vorlage. Ce que l'application ne
+   sait pas reste vide sur le formulaire ; rien n'est coché ni signé à la
+   place d'un humain.]
+
+« les leistungsnachweis font la meme chose...il nutilise pas le vorlage officiel..ca doit etre corriger »
+
+[→ (337) LES LEISTUNGSNACHWEISE S'ÉCRIVENT SUR LA VORLAGE OFFICIELLE. Reçu le
+   01.10.2026 à 23h37. La clause 336 disait, à tort, que les
+   Leistungsnachweise étaient « déjà » remplis sur leur Vorlage : c'était
+   faux, l'application les REDESSINE elle aussi. Wilfrid le constate et
+   l'ordonne : comme la Checkliste et la Kontrolle, le Leistungsnachweis
+   sort sur le fichier officiel lui-même, rempli à ses emplacements.]
+
+« voici le formulaire vierge pour fwd et fsg C:\Users\wilfr\josan-app\.claude\worktrees\elated-booth-70bb23\docs\AUTOPILOT\V10\VORLAGEN\leer\Vorlage_LNW_FWD_LEER.pdf »
+
+[→ suite de la clause 337, le 01.10.2026 à 23h43. Wilfrid désigne le
+   formulaire vierge du FWD et du FSG : c'est sur ce fichier que le
+   Leistungsnachweis s'écrit. Mesuré : il est identique, octet pour octet,
+   au LNW_Tagesnachweis_Protokoll_Personal_TEMPLATE_LEER.pdf déjà rangé au
+   dépôt. Le vierge de l'InfraGO est en cours de fabrication dans le même
+   dossier, par la fenêtre 4.]
+
+« voici pour infrago » (avec le fichier C:\Users\wilfr\Downloads\ln_infrago.pdf) ; puis : « pour remplir rappel toi de tout les regles de remplissage avec les numero...et tout les anforderung quil faut respecter...pour les 3 type »
+
+[→ suite de la clause 337, le 01.10.2026. Wilfrid remet le formulaire vierge
+   de l'InfraGO (ln_infrago.pdf) et rappelle la règle : le remplissage sur
+   l'original respecte TOUTES les règles déjà posées pour les trois types
+   (InfraGO, FWD, FSG), repère par repère : les numéros 1 à 13 des trois
+   Vorlagen de la clause 314, la Sakra en tête, la ligne vide après chaque
+   jour, un jour jamais coupé, dix lignes par feuille, le matériel et la
+   remarque sur la seule ligne de la Sakra, les colonnes du bureau vides, la
+   Leistungsnachweis-Nr. vide, le Bauüberwacher au repère 12. Changer de
+   papier ne change aucune règle.]
+
+« rappel toi egalement pour la signature du leistungsnachweis ..etc » ; « une fenetre t a poser une question repond »
+
+[→ suite de la clause 337, le 01.10.2026. Le remplissage sur l'original
+   garde aussi TOUTES les règles de signature du Leistungsnachweis : on signe
+   dans l'app et toujours aussi sur le papier (260) ; le Bauüberwacher signe
+   au repère 12, sur l'appareil de la Sakra, quel que soit le type (263 ④) ;
+   la Sakra signe « Sachlich richtig durch SAKRA » sur l'InfraGO, et la case
+   « Firma und Name des SAKRA in Blockschrift » ne s'écrit qu'après sa
+   signature (263 ⑤) ; le supérieur signe « Firmenintern geprüft » sur le FWD
+   et le FSG ; chaque Mitarbeiter signe sa ligne à la main ; aucune
+   organisation déduite pour le client ; jamais une signature fabriquée.
+   Et l'ordre de répondre à la fenêtre qui attend.]
+
+« attention sur le tel le plannungsassistant vient apres le planning ca doit rester en haut comme avant... »
+
+[→ (338) AU TÉLÉPHONE, LE PLANUNGSASSISTENT RESTE EN HAUT, AVANT LE PLANNING,
+   COMME AVANT. Reçu le 02.10.2026. Constat de Wilfrid sur son téléphone :
+   depuis la refonte (clauses 332 et 333), le Planungsassistent s'affiche
+   APRÈS le planning. Sa place est en tête de l'écran, là où il était.]
+
+« du moins sur le telephone c est en bas..dan la version que j ai »
+
+[→ suite de la clause 338, le 02.10.2026 : sur le téléphone, dans la version
+   que Wilfrid a sous les yeux (celle de la bascule 2), le Planungsassistent
+   est EN BAS de l'écran. Il doit être en haut.]
+
+« pour la signature se faitelle sur l espace ou il yavais le 12?  le sakra signe il aussi? sur son type? peut on signer a la main directement? as tu respecter toutes les consigne des concepts pour les leistungsnachweis et cheklist et control..meme pour la signature? » ; « ya il tout les ecrans? »
+
+[→ suite de la clause 337, le 02.10.2026 : cinq questions de Wilfrid sur le
+   remplissage des originaux. La signature du Bauüberwacher tombe-t-elle à
+   l'emplacement du repère 12 ; la Sakra signe-t-elle aussi, sur son type ;
+   peut-on signer à la main directement ; toutes les consignes des concepts
+   (Leistungsnachweis, Checkliste, Kontrolle, signature comprise) sont-elles
+   tenues ; tous les écrans y sont-ils. La réponse se donne par ce qui a été
+   mesuré, et dit ce qui ne l'a pas été.]
+
+« InfraGO, date résiduelle. Votre vierge porte « Datum, Unterschrift: 112.03.2026 » efface cela toi mm fait attention aux lignes »
+
+[→ suite de la clause 337, le 02.10.2026 : Wilfrid ordonne à la fenêtre 1
+   d'EFFACER elle-même la date résiduelle « 112.03.2026 » du formulaire
+   vierge InfraGO, sans abîmer les traits du formulaire. Elle se retire donc
+   du fichier vierge lui-même, et non par un cache posé à chaque sortie.]
+
+« Statut du matériel dans la Bemerkung. […] Aujourd'hui le document suit les manuels. -OUI C EST OK » ; « Checkliste, matériel. Votre original a des lignes fixes ; un article sans ligne part sur une feuille annexe. […] -  exact » ; « InfraGO. Votre vierge a douze lignes et les colonnes WGH et EB ; je remplis dix lignes et laisse WGH et EB vides, selon vos règles. - exact » ; « Aperçu à l'écran. Voulez-vous qu'il montre aussi le formulaire original ? -formulaire original »
+
+[→ (339) QUATRE DÉCISIONS DE WILFRID SUR LES ORIGINAUX, reçues le 02.10.2026 à
+   00h55. ① Le statut du matériel dans la Bemerkung : le document suit les
+   MANUELS (tous les matériels avec leur statut), c'est accepté ; la question
+   ouverte de la fenêtre 4 est close. ② Checkliste : les lignes fixes de
+   l'original restent, un article sans ligne part sur la feuille annexe.
+   ③ InfraGO : dix lignes remplies sur les douze, WGH et EB vides.
+   ④ L'APERÇU À L'ÉCRAN MONTRE LE FORMULAIRE ORIGINAL, et non plus la mise en
+   page de la maison.]
+
+« donne moi le bilan general de tout les update concept , changement etc » ; « non les concept ab lundi »
+
+[→ demande de bilan, le 02.10.2026 vers 01h00 : le bilan des CONCEPTS reçus
+   depuis lundi 28.09 (clauses 219 à 339), ce qui est en ligne, ce qui est
+   fait sans l'être, ce qui reste. Rendu à l'écran, par concept.]
+
+« en attendant travaille sur ces point  La clé de production  notification push mitarbeiter Planungsassistent, lots E à I ; Josan-Assistent, lots restants , SMART, sept dimensions »
+
+[→ (340) EN ATTENDANT LA BASCULE, QUATRE CHANTIERS S'OUVRENT. Reçu le
+   02.10.2026 vers 01h15. ① La clé de production des notifications push des
+   Mitarbeiter. ② Le Planungsassistent, lots E à I du concept version 2.
+   ③ Le Josan-Assistent, lots restants du concept version 4. ④ Le concept
+   SMART, ses sept dimensions.]
