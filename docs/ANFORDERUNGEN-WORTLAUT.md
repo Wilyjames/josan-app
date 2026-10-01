@@ -7303,3 +7303,37 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    Mitarbeiter. ② Le Planungsassistent, lots E à I du concept version 2.
    ③ Le Josan-Assistent, lots restants du concept version 4. ④ Le concept
    SMART, ses sept dimensions.]
+
+« oui »
+
+[→ (341) LE RELEVÉ DE DISTANCE FAIT À L'ÉCRAN S'ENREGISTRE. Reçu le 02.10.2026
+   vers 01h25, en réponse à la question de la fenêtre 2 portée par la
+   fenêtre 1 : « Faut-il enregistrer ce relevé pour que la vérification
+   automatique s'en serve ? ». Le relevé fait par « Entfernung berechnen »
+   dans l'écran Unterkunft ne vit plus dans le seul état du composant : il
+   se range, et le tour automatique de la clause 322 le lit. Un dossier que
+   quelqu'un voit jugeable à l'écran l'est aussi pour la vérification.]
+
+« travaille sur le 2, 3, 4 maintenant.. »
+
+[→ suite de la clause 340, le 02.10.2026 vers 01h27 : les points 2, 3 et 4 se
+   font MAINTENANT, sans attendre la bascule : le Planungsassistent (lots E à
+   I), le Josan-Assistent (lots restants) et le concept SMART (la septième
+   dimension, la mémoire d'expérience).]
+
+« Tranche les decision selon tn vorschlag »
+
+[→ (342) LES DEUX DÉCISIONS OUVERTES SE TRANCHENT SELON LA PROPOSITION DE LA
+   FENÊTRE 1. Reçu le 02.10.2026 vers 01h32. ① Planungsassistent, lot I : PAS
+   de tiroir depuis le bas au téléphone. Le panneau reste en haut, avant le
+   plan (clause 338) ; une proposition par carte et les gestes à taille de
+   pouce tiennent lieu du lot. ② Josan-Assistent, lot M : l'indicateur
+   « hilfreich » compte L'APPAREIL, et il le dit en toutes lettres ; aucun
+   magasin de maison n'est créé pour lui.]
+
+« Programm tt des maintrnant n attend pas.. »
+
+[→ suite de la clause 340, le 02.10.2026 vers 01h36 : TOUT se programme dès
+   maintenant, sans attendre la fin de la chaîne ni la bascule. Les lots
+   restants du Planungsassistent et du Josan-Assistent s'écrivent tout de
+   suite, répartis entre la fenêtre 1 et les fenêtres voisines.]

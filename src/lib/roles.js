@@ -1570,6 +1570,25 @@ export const SCHREIB_BEREICHE = {
   //  pas répondu.
   // ------------------------------------------------------------
   kette: { label: "Handlungsketten", standard: ["master", "chefin", "einsatzleiter", "teamleiter"] },
+  // ------------------------------------------------------------
+  //  01.10.2026 · S6 — L'ERFAHRUNGSGEDÄCHTNIS (concept concret v1, §4 ;
+  //  concept « entreprise vivante » v1, §11 ; Wortlaut 268 et 274).
+  //
+  //  CE QUE CE DOMAINE GARDE : tenir une LEÇON, la clore avec son motif, la
+  //  rouvrir avec son motif (`lehrenRepository`, lib/erfahrung/repository.js).
+  //  Il ne garde AUCUN effet : une leçon propose un geste qui OUVRE (un
+  //  contact, une offre, une Checkliste) et n'écrit rien d'autre qu'elle-même.
+  //
+  //  LE STANDARD EST CELUI DU CONCEPT, MOT POUR MOT : « Le Teamleiter écrit
+  //  alors une leçon » (§4), plus la Geschäftsführung et l'Administrator qui
+  //  écrivent partout. C'est le choix le plus étroit qui tienne le texte.
+  //  QUI D'AUTRE écrit une leçon (le LN-Manager qui lit les retours, la
+  //  gestion des Unterkünfte qui fait le Rückblick, la Materialwirtschaft)
+  //  est une question posée à Wilfrid, pas tranchée ici ; la
+  //  Geschäftsführung peut de toute façon y ajouter un profil comme à tout
+  //  autre domaine, sans toucher au code.
+  // ------------------------------------------------------------
+  erfahrung: { label: "Erfahrungsgedächtnis (Lehren)", standard: ["master", "chefin", "teamleiter"] },
   //  vue « verlauf » — le journal ne se corrige que par une RICHTIGSTELLUNG,
   //  et seulement par ceux qui voient le journal entier.
   verlauf: { label: "Verlauf richtigstellen", standard: ["master", "chefin", "teamleiter"] },
