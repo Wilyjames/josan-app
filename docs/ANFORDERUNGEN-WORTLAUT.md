@@ -6145,3 +6145,21 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    poser avec la matrice des droits proposée). La fenêtre « Tagesbericht »
    n'est pas rouverte : sa liste des dix-huit updates est reprise dans le
    dossier (UPDATES-18-ETAT.md), rien d'autre n'en reste à faire.]
+
+« @"C:\Users\wilfr\josan-app\docs\AUTOPILOT\REPRISE-2026-10-01\PREMIERS-MESSAGES.md" execute » (01.10.2026, vers 05h15, Wilfrid, CEO, dans une fenêtre neuve de l'autre compte, le fichier des premiers messages des fenêtres rouvertes joint à l'ordre)
+
+[→ (278) UNE SEULE FENÊTRE EXÉCUTE LES PREMIERS MESSAGES, ET C'EST CELLE DE
+   L'INTÉGRATEUR. La fenêtre ouverte le 01.10 à 05h15 dans le dépôt principal
+   sur v2-socle prend le rôle de la fenêtre 1 (« JOSAN prompt updates ») et
+   exécute son message : le Wortlaut tenu mot pour mot, les missions, les
+   agents Opus 5 en arbres séparés deux à la fois, la fusion, les bancs et
+   les instruments, la chaîne, le déploiement des deux mondes, l'empreinte
+   servie. Les fenêtres 2, 3, 4 et 5 ne sont pas rouvertes : aucune autre
+   session ne tourne sur cette machine. Leur reste à faire passe donc à la
+   fenêtre 1, qui vérifie elle-même les deux WIP non vérifiés (fenêtre 2,
+   15c37d97, Unterkunft et Tankgeld ; fenêtre 4, 775f03c4, QM-Freigabe de la
+   Kontrolle) avant de les fusionner, pose le bouton « Nachweis-Paket » de la
+   fenêtre 3 par la mission S5 (un seul bouton), mène le concept du profil
+   Qualitätsmanager à son terme et écrit la mission QM1 (fenêtre 5). Rien de
+   ce qui appartient à Wilfrid ne se décide : ni la création du profil dans
+   roles.js, ni les droits, ni la conception, ni la production.]
