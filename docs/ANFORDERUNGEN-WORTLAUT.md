@@ -7042,3 +7042,11 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
 
 [→ suite de la clause 324, le 01.10.2026 à 18h40 : le concept d'abord, le
    code ensuite. Écrit : docs/KONZEPT-JOSAN-ASSISTENT-V4.md, qui fait foi.]
+
+« super implemente egalement ce concept »
+
+[→ (325) LE CONCEPT VERSION 4 DU JOSAN-ASSISTENT S'IMPLÉMENTE. Reçu le
+   01.10.2026 à 18h45. Le concept (docs/KONZEPT-JOSAN-ASSISTENT-V4.md) est
+   accepté et devient un ordre de travail : les lots A à D dans la fenêtre 1
+   (comprendre, la réponse confortable, la voix, l'écran et le tiroir pour
+   les seize profils), les lots E à M partagés entre les fenêtres.]
