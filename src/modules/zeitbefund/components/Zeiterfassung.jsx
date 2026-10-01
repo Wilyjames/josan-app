@@ -567,6 +567,11 @@ export default function Zeiterfassung({
   //  pas une destination.
   // ------------------------------------------------------------
   const wo = (ziel) => exportWo({ ziel, hatExport: !!onExport, ziele: exportZiele });
+  // 01.10.2026 · tranché par la fenêtre 1 : au Lohn-Monat (la porte qui a un
+  // mois), « An den Nachweis » renverrait au Lohn-Monat lui-même — un
+  // mensonge poli. Sans consommateur de `fuerNachweis`, le bouton n'y figure
+  // pas ; il reviendra avec son consommateur.
+  const nachweisKnopf = !(sicht === "lohn" && monat);
   const exportieren = (ziel) => {
     if (wo(ziel)) { sage(tt(wo(ziel)), "err"); return; }
     const daten = ziel === "nachweis"
@@ -660,11 +665,11 @@ export default function Zeiterfassung({
           <p className="schirm-sub schirm-lese">{tt(regel.zweck)}</p>
         </div>
         <div className="schirm-akt ze-akt">
-          <button type="button" className="btn-ghost" data-anker="ze-export-nachweis"
+          {nachweisKnopf && <button type="button" className="btn-ghost" data-anker="ze-export-nachweis"
             disabled={!!wo("nachweis") || befunde == null}
             title={wo("nachweis") ? tt(wo("nachweis"))
               : befunde == null ? tt("Noch nicht gemessen — es gibt nichts zu übergeben.") : ""}
-            onClick={() => exportieren("nachweis")}>{tt("An den Nachweis")}</button>
+            onClick={() => exportieren("nachweis")}>{tt("An den Nachweis")}</button>}
           <button type="button" className="btn-ghost" data-anker="ze-export-lnw"
             disabled={!!wo("lnw") || befunde == null}
             title={wo("lnw") ? tt(wo("lnw"))
@@ -677,7 +682,7 @@ export default function Zeiterfassung({
         {(() => {
           // Ce que cette porte ne fait pas, et OÙ cela se fait — écrit, pas
           // seulement au survol : au téléphone, un title ne se lit pas.
-          const ailleurs = [wo("nachweis"), wo("lnw"),
+          const ailleurs = [nachweisKnopf ? wo("nachweis") : "", wo("lnw"),
             onMonatAbschliessen ? "" : ABSCHLUSS_OHNE_ZIEL].filter(Boolean);
           return ailleurs.length ? (
             <p className="ze-wo" data-anker="ze-wo">

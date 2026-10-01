@@ -40,4 +40,11 @@ describe("clause 311 ③ — chaque porte dit où se fait ce qu'elle ne fait pas
     expect(bloc).toContain('exportZiele={["lnw"]}');
     expect(bloc).toMatch(/onExport=\{\(ziel, daten\) => \{[\s\S]*setSeg\("lnw"\)/);
   });
+
+  it("au Lohn-Monat, « An den Nachweis » n'existe pas : il renverrait à lui-même", () => {
+    const ecran = lies("../components/Zeiterfassung.jsx");
+    expect(ecran).toMatch(/const nachweisKnopf = !\(sicht === "lohn" && monat\);/);
+    expect(ecran).toMatch(/\{nachweisKnopf && <button[^>]*data-anker="ze-export-nachweis"/);
+    expect(ecran).toContain('nachweisKnopf ? wo("nachweis") : ""');
+  });
 });
