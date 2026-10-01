@@ -25,3 +25,25 @@ Tenu par la fenêtre 1. Chaque ligne vient du rapport d'un agent qui a lu la sou
 7. Registre : `ze-leer-ungemessen` n'a pas de porte (chaque mois de la barre a des semaines) ; `ma-dokument-weg` n'a aucun geste.
 8. Ancres manquantes : l'onglet « Büro » de LohnBereich (l.2249), la carte « Büro-Tag erfassen » (BueroTab l.561), le groupe « Ohne Baustelle ».
 9. Semis nécessaires : un chantier « U310 … » de la semaine courante avec ses personnes « U310 … » (une ligne offen, une anwesend, une abwesend, une sans Ist, une avec Ist 06:00 à 14:40, une Klärung offen, une Abwesenheit approuvée sans Schicht, une Schicht du jour dont le Sakra est U310) ; un salarié « U310 Buero » avec Konditionen, un Urlaub approuvé, un férié, une écriture à la main ; une Schicht U310 sans Treffpunkt, un LN InfraGO déposé sur une Schicht du jour avec une « 150 SA » et une « 100 SI » U310 ; un vrai compte Mitarbeiter U310 pour mad-r1 à mad-r3.
+
+## Groupe 3 (akte, baustellen-checkliste, kontrolle-vorbereiten, kunden, pflichten-deckung, stammdaten-kombinationen), 78d86ca9
+
+1. Registre : la porte « Wochenplan > Schicht-Details > Akte » n'existe pas ; la seule porte de l'AKTE est la carte du Baustellen-Postfach, dont les trois boutons n'ont pas d'ancre.
+2. Défaut d'écran, kunden-r3 : `kunden.version` et `kunden.bemerkung` (GeduldigesFeld) sont désactivés avec le title « Wird geprüft, wenn das Feld verlassen wird » au lieu du motif du droit.
+3. Défaut d'écran, kunden-r1 : un client présent seulement dans le plan, sans fiche, ne s'ouvre pas (`normKunde(undefined)` rend null).
+4. Défaut d'écran, akte-r3 : la colonne Woche n'a pas de repli « zu ergänzen ».
+5. Défaut d'écran, kontrolle-r9 : la phrase « Freigeben können » ne s'affiche que si le modèle n'est pas libéré ; sur un modèle libéré, l'autre profil ne lit pas qui peut libérer.
+6. Registre : akte-r9 dit que l'écran ne lit pas le Zeitbefund, les qualifications, l'Einweisung ni le Verlauf ; le code les lit depuis le 01.10.
+7. Registre : pfl-r3, l'état « aucune source n'a répondu » ne s'atteint pas par l'écran ; recette de banc d'unité.
+8. Sans porte de retour : créer une AKTE (checkliste-r2), enregistrer un brouillon (checkliste-r7, kontrolle-r4), créer une fiche Kunde (kunden-r6). Ces recettes restent BLOCKED tant qu'aucun retrait n'existe ou qu'un objet U310 laissé en place n'est pas accepté.
+9. Ancres manquantes : les tuiles de « Profil wählen », la boîte de confirmation.
+10. Semis : le compte du profil Master doit porter les rôles Statistiker et Verwaltung ; une A-Nummer sur un jour de B01 ; un chantier dont la grappe touche deux AKTEN ; un sigle sans code de fonction ; un client sans LNW-Typ et un gabarit FWD qui interdit un code ; un Nachweis « läuft ab » et un manquant.
+
+## Groupe 4 (ln-postfach, schicht-detail, nachweis-panel, import-vorschau, wochenplan x2, bericht-leser, wirtschaft, unterkunft-entscheidung, machbarkeit), 616b1158
+
+1. Défaut d'écran POSSIBLE, import-vorschau : dans l'état « leer », le bouton de confirmation est ACTIF (`darfBestaetigen([], {})` vaut true) : un « nichts zu importieren » confirmable. À mesurer et fermer.
+2. Registre : sd-r3 (les deux portes de la phase C ne se désactivent jamais depuis le Wochenplan, App.jsx passe toujours `baustelleKey`) ; sd-r4 confond « non câblé » et « sans personne » ; iv-r1 et iv-r2 visent des états jamais peints (laedt, ungelesen, fehler) ; ue-r2 cite les clés haus, lokal, fix alors que la source porte unterkunft, fahrt, offen ; bl-r3 et bl-r4 décrivent autre chose que ce que les ancres portent.
+3. Défaut d'écran, lnp-r5 : `kw-schliessen` ne porte son rappel que dans le title du bouton ACTIF ; radar non lu, le bouton n'est pas rendu du tout, au lieu d'être grisé avec son motif.
+4. Défaut d'écran, ue-r1 : une durée inconnue n'est jamais écrite « unbekannt » quand les km sont connus.
+5. Ancres manquantes : les champs de `machbarkeit.anfrage`, le dépliant des paramètres de l'Unterkunft (`.uke-param-auf`), les pastilles de situation du Postfach, les cartes de jour du Kasten (`.k2-day`) et les cartes du plan (`.wm-card`).
+6. Semis : un Kasten « U310 Probe » de la semaine courante (Sh2 ×2 sur trois jours, un jour InfraGO avec Sh2, EG, FA et GSM-R, un jour avec A-Nummer seule, un Kontakt ou Hinweis, un jour avec personne et un sans) ; une ligne ATWS au matériel ; deux LN U310 (27.09 au 01.10, 28.09 au 02.11), un scan non attribué, une Schicht passée sans constat ; deux rapports U310 (un lu, un jamais ouvert, ressemé à chaque tour) ; une Baustelle U310 à facture manquante ; un cas d'Unterkunft U310 éloigné avec une maison JOSAN ; un projet U310.
