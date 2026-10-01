@@ -56,6 +56,24 @@
 // ============================================================
 import { assurerAdministrator, aufDerMaison, naviZu, evaluateGeduldig } from "./_a9-navi.mjs";
 
+/** CE QU ON A VU, quand on n a pas trouve ce qu on cherchait. Lu sur le
+ *  CONTENU et jamais sur le corps : le menu vient en premier dans le DOM, et
+ *  un releve du corps rend le menu en croyant rendre l ecran (paye une fois le
+ *  01.10). Les feuilles de style sont retirees : `textContent` sur le corps
+ *  ramasse le CSS inline et noie le texte (piege releve par la fenetre 2 le
+ *  meme matin). */
+const VU = `(() => {
+  const z = document.querySelector(".content") || document.querySelector("main") || document.body;
+  const c = z.cloneNode(true);
+  for (const e of c.querySelectorAll("style, script, noscript, .side, .side-nav, nav.mobbar")) e.remove();
+  return {
+    zone: z.className || z.tagName,
+    boutons: z.querySelectorAll("button").length,
+    titres: [...z.querySelectorAll("button[title]")].map((x) => x.getAttribute("title")).filter(Boolean).slice(0, 10),
+    texte: (c.textContent || "").replace(/\s+/g, " ").trim().slice(0, 300),
+  };
+})()`;
+
 const TEL = { width: 375, height: 812, deviceScaleFactor: 1 };
 const BUREAU = { width: 1280, height: 900, deviceScaleFactor: 1 };
 
@@ -181,6 +199,36 @@ const MESURE_AUDIT = `(() => {
   };
 })()`;
 
+/** ATTENDRE LE FAIT, JAMAIS UNE DUREE (REZEPTE §7.7).
+ *
+ *  Paye le 01.10 sur ce meme sol : trois ecrans de la phase C rendaient encore
+ *  « Wird geladen … » quand la sonde cherchait son bouton, et elle a conclu
+ *  trois fois « rien a mesurer sur ce sol » — un vide du sol la ou il n y avait
+ *  qu une mesure prise trop tot. C est la quatrieme fois de la journee qu une
+ *  mesure devance ce qu elle mesure : apres un deploiement, apres un
+ *  redimensionnement, apres un changement de langue, et ici apres une
+ *  navigation.
+ *
+ *  Rend `{ pret, s, texte }` : `pret: false` apres le plafond n est PAS un
+ *  rouge, c est un ecran qui n a pas fini de se peindre, et la sonde le dit.
+ */
+async function inhaltAbwarten(page, o, sekunden = 20) {
+  const fin = Date.now() + sekunden * 1000;
+  let texte = "";
+  for (;;) {
+    texte = await page.evaluate(() => {
+      const z = document.querySelector(".content") || document.querySelector("main");
+      return z ? (z.textContent || "").replace(/\s+/g, " ").trim() : "";
+    });
+    const charge = /Wird geladen|Chargement|Loading|Yükleniyor|Wczytywanie|Se încarcă/i.test(texte);
+    if ((texte && !charge) || Date.now() > fin) {
+      return { pret: !!texte && !charge, s: Math.round((sekunden * 1000 - (fin - Date.now())) / 100) / 10,
+        texte: texte.slice(0, 120) };
+    }
+    await o.attendre(500);
+  }
+}
+
 /** Le premier bouton atteignable qui porte ce `data-anker`, clique a la
  *  FEUILLE : viser l emballage fait un clic qui ne touche rien
  *  ([[clic-sur-l-emballage]]). Rend le rectangle, pour qu un clic hors ecran
@@ -214,7 +262,15 @@ export const probe = {
     // ---------------------------------------------------------------
     //  ① LES ONGLETS DES LEISTUNGSNACHWEISE
     // ---------------------------------------------------------------
-    const versLn = await naviZu(page, o, "PLANUNG", "Leistungsnachweise");
+    // LA VUE, ET PAS LE LIBELLE. `naviZu` apparie le libelle apres avoir retire
+    // un badge NUMERIQUE en queue (`_a9-navi.mjs` l.233) — et seulement
+    // numerique. Or une entree dont le compte n a pas ete mesure porte un
+    // TIRET CADRATIN (`grp-alert-stumm`), et la comparaison echoue : la
+    // fenetre 2 l a mesure ce matin sur « Unterkunft », et mon premier tour
+    // sur « Berichte ». `data-view` est le seul nom unique du menu, et
+    // `naviZu` le prefere des qu on le lui donne. Les trois identifiants
+    // viennent de NAVG, lus et non devines.
+    const versLn = await naviZu(page, o, "PLANUNG", "Leistungsnachweise", { vue: "ln" });
     o.mesure("w270_navi_ln", versLn);
     o.ok(versLn.ok, `① l ecran des Leistungsnachweise s ouvre${versLn.ok ? "" : ` — ${versLn.grund}`}`);
     if (versLn.ok) {
@@ -276,20 +332,32 @@ export const probe = {
     // ---------------------------------------------------------------
     //  ② LE CHAMP DE FICHIER DU BERICHT-LESER
     // ---------------------------------------------------------------
-    const versBer = await naviZu(page, o, "GESCHÄFTSFÜHRUNG", "Berichte");
+    const versBer = await naviZu(page, o, "GESCHÄFTSFÜHRUNG", "Berichte", { vue: "berichte" });
     o.mesure("w270_navi_berichte", versBer);
     o.ok(versBer.ok, `② l ecran des Berichte s ouvre${versBer.ok ? "" : ` — ${versBer.grund}`}`);
     if (versBer.ok) {
+      const pret = await inhaltAbwarten(page, o);
+      o.mesure("w270_berichte_geladen", pret);
+      o.ok(pret.pret, `② l ecran des Berichte a fini de se peindre en ${pret.s} s`
+        + `${pret.pret ? "" : ` — il dit encore « ${pret.texte} »`}`);
       const ouvert = await page.evaluate(() => {
         const b = [...document.querySelectorAll("button")].find((x) => /📖/.test(x.textContent || ""));
-        if (!b) return { ok: false, grund: "aucun rapport a lire sur ce sol" };
+        if (!b) {
+          // CE QU ON A VU, et pas seulement ce qu on n a pas trouve : un
+          // « rien a mesurer » muet ne se distingue pas d une sonde qui
+          // cherche au mauvais endroit.
+          return { ok: false, grund: "aucun rapport a lire sur ce sol" };
+        }
         b.scrollIntoView({ block: "center", behavior: "instant" });
         b.click();
         return { ok: true };
       });
       o.mesure("w270_bericht_geoeffnet", ouvert);
       if (!ouvert.ok) {
-        o.ok(true, `② RIEN A MESURER ICI : ${ouvert.grund} — ce n est pas un defaut de l ecran`);
+        const vu = await evaluateGeduldig(page, VU);
+        o.mesure("w270_berichte_vu", vu);
+        o.ok(true, `② RIEN A MESURER ICI : ${ouvert.grund} — ce n est pas un defaut de l ecran`
+          + ` (l ecran porte ${vu.boutons} boutons ; debut : « ${String(vu.texte).slice(0, 90)} »)`);
       } else {
         await o.attendre(2000);
         const blr = await evaluateGeduldig(page, MESURE_BLR);
@@ -325,23 +393,32 @@ export const probe = {
     // ---------------------------------------------------------------
     //  ④ LA QM-FREIGABE ET ⑤ LA SECTION AUDIT-PROBE
     // ---------------------------------------------------------------
-    const versPost = await naviZu(page, o, "PLANUNG", "Baustellen-Postfach");
+    const versPost = await naviZu(page, o, "PLANUNG", "Baustellen-Postfach", { vue: "postfach" });
     o.mesure("w270_navi_postfach", versPost);
     o.ok(versPost.ok, `④ le Baustellen-Postfach s ouvre${versPost.ok ? "" : ` — ${versPost.grund}`}`);
     if (!versPost.ok) return;
 
     // ④ — la Kontrolle, en LECTURE : on n appuie sur aucun bouton de liberation.
+    const pretPost = await inhaltAbwarten(page, o);
+    o.mesure("w270_postfach_geladen", pretPost);
+    o.ok(pretPost.pret, `④ le Baustellen-Postfach a fini de se peindre en ${pretPost.s} s`
+      + `${pretPost.pret ? "" : ` — il dit encore « ${pretPost.texte} »`}`);
     const versKon = await page.evaluate(() => {
       const b = [...document.querySelectorAll("button")]
         .find((x) => /Baustellenkontrolle für diese Baustelle vorbereiten/.test(x.getAttribute("title") || ""));
-      if (!b) return { ok: false, grund: "aucune Baustelle avec une Kontrolle a preparer sur ce sol" };
+      if (!b) {
+        return { ok: false, grund: "aucune Baustelle avec une Kontrolle a preparer sur ce sol" };
+      }
       b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
       return { ok: true };
     });
     o.mesure("w270_kontrolle_geoeffnet", versKon);
     if (!versKon.ok) {
-      o.ok(true, `④ RIEN A MESURER ICI : ${versKon.grund} — ce n est pas un defaut de l ecran`);
+      const vu = await evaluateGeduldig(page, VU);
+      o.mesure("w270_kontrolle_vu", vu);
+      o.ok(true, `④ RIEN A MESURER ICI : ${versKon.grund} — ce n est pas un defaut de l ecran`
+        + ` (l ecran porte ${vu.boutons} boutons ; debut : « ${String(vu.texte).slice(0, 90)} »)`);
     } else {
       await o.attendre(2400);
       const fg = await evaluateGeduldig(page, MESURE_FREIGABE);
@@ -355,7 +432,7 @@ export const probe = {
         o.ok(!!fg.freigebenText || !!fg.zurueckText || !!fg.werText,
           "④ l ecran propose le geste a qui en a le droit, ou NOMME qui l a");
         if (fg.freigebenText) {
-          o.ok(/\\d/.test(fg.freigebenText),
+          o.ok(/[0-9]/.test(fg.freigebenText),
             `④ le bouton de liberation porte SA version (« ${fg.freigebenText} »)`);
         }
       }
@@ -368,14 +445,19 @@ export const probe = {
     const versAkte = await page.evaluate(() => {
       const b = [...document.querySelectorAll("button")]
         .find((x) => /Akte dieser Baustelle öffnen/.test(x.getAttribute("title") || ""));
-      if (!b) return { ok: false, grund: "aucune Baustelle avec une AKTE a ouvrir sur ce sol" };
+      if (!b) {
+        return { ok: false, grund: "aucune Baustelle avec une AKTE a ouvrir sur ce sol" };
+      }
       b.scrollIntoView({ block: "center", behavior: "instant" });
       b.click();
       return { ok: true };
     });
     o.mesure("w270_akte_geoeffnet", versAkte);
     if (!versAkte.ok) {
-      o.ok(true, `⑤ RIEN A MESURER ICI : ${versAkte.grund} — ce n est pas un defaut de l ecran`);
+      const vu = await evaluateGeduldig(page, VU);
+      o.mesure("w270_akte_vu", vu);
+      o.ok(true, `⑤ RIEN A MESURER ICI : ${versAkte.grund} — ce n est pas un defaut de l ecran`
+        + ` (l ecran porte ${vu.boutons} boutons ; debut : « ${String(vu.texte).slice(0, 90)} »)`);
       return;
     }
     await o.attendre(2400);
@@ -413,7 +495,7 @@ export const probe = {
       o.ok(nonEvaluees.every((z) => /nicht gelesen|wurden nicht|Eingangsdatum/i.test(z.ergebnis)),
         `⑤ chaque point NON EVALUE nomme la source qui manque (${JSON.stringify(nonEvaluees.map((z) => z.punkt))})`);
     }
-    o.ok(!!apres.bilanText && /\\d/.test(apres.bilanText),
+    o.ok(!!apres.bilanText && /[0-9]/.test(apres.bilanText),
       `⑤ le bilan compte les couverts, les ouverts et les non evalues (« ${apres.bilanText} »)`);
     o.ok(apres.sagtVollstaendig === false,
       "⑤ et la section ne dit JAMAIS « vollständig » : un export reussi n est pas un dossier complet");

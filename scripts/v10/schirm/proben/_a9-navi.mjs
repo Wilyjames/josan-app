@@ -230,7 +230,18 @@ async function naviZuEinmal(page, o, gruppe, eintrag, opts = {}) {
     // « ecran non atteint » — un rouge de cadre pris pour une session tombee.
     // Aucun libelle de menu ne finit par un chiffre : \s* retire le badge
     // dans les deux cas.
-    const nu = (s) => String(s || "").replace(/\s+/g, " ").trim().replace(/\s*\d+$/, "");
+    //
+    // 01.10.2026 — ET LE BADGE N EST PAS TOUJOURS UN CHIFFRE. Quand le compte
+    // n a PAS ETE MESURE, la pastille rend un TIRET (`grp-alert-stumm`,
+    // App.jsx l.2051, `gz.zahl == null`) : l entree se lit « Berichte — », et
+    // la comparaison echouait exactement comme elle echouait pour les chiffres
+    // avant le 17.09. Deux fenetres l ont paye le meme matin — « Unterkunft »
+    // pour l une, « Berichte » pour l autre — et chacune a d abord cru a une
+    // entree absente ou a un ecran non atteint. C est un ROUGE D INSTRUMENT,
+    // et il se corrige ici plutot que dans chaque sonde. La garde ne faiblit
+    // pas : aucun libelle de menu ne finit par un tiret, pas plus que par un
+    // chiffre, donc on retire un BADGE et jamais un mot.
+    const nu = (s) => String(s || "").replace(/\s+/g, " ").trim().replace(/\s*(?:\d+|[—–-])$/, "");
     const enTete = (d) => { const h = d.querySelector(".side-grp-h"); return h ? nu(h.innerText).toUpperCase() : ""; };
     const grpEl = [...document.querySelectorAll(".side-grp:not(.mvs-grp)")]
       .find((d) => enTete(d).includes(String(g || "").toUpperCase()));
@@ -281,7 +292,7 @@ async function naviZuEinmal(page, o, gruppe, eintrag, opts = {}) {
   //  duree (REZEPTE §7.7).
   // ============================================================
   // 17.09.2026 — meme correction que `nu` plus haut : le badge est colle.
-  const sansBadge = (s) => String(s || "").replace(/\s+/g, " ").trim().replace(/\s*\d+$/, "");
+  const sansBadge = (s) => String(s || "").replace(/\s+/g, " ").trim().replace(/\s*(?:\d+|[—–-])$/, "");
   const lireAktiv = () => page.evaluate(() => {
     const b = document.querySelector(".side-grp-items button.on");
     return b ? (b.innerText || "").replace(/\s+/g, " ").trim() : null;
