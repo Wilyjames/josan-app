@@ -709,7 +709,7 @@ export const FELD_ERKLAERUNG = Object.freeze({
     landet: "LNW Kopf · Spalten · Legende",
   }),
   anr: Object.freeze({
-    wozu: "Die A-Nummer der Baumaßnahme, aus den Stammdaten der Baustelle.",
+    wozu: "Die A-Nummer der Baumaßnahme, so wie sie an den Tagen des Baustellenkastens geplant ist.",
     landet: "LNW Kopf · Baumaßnahme (FWD) / Projekt (InfraGO)",
   }),
   ort: Object.freeze({
@@ -723,7 +723,7 @@ export const FELD_ERKLAERUNG = Object.freeze({
   // Clause 250 (3) : plus aucune forme a attendre — texte libre, saisi ici
   // meme, pendant la planification.
   interneNr: Object.freeze({
-    wozu: "Die interne Nr. / Objektnr. des Auftraggebers. Sie ist ein freier Text und wird während der Planung hier im Schicht-Detail eingetragen.",
+    wozu: "Die interne Nr. / Objektnr. des Auftraggebers. Sie ist ein freier Text und wird während der Planung im Baustellenkasten eingetragen.",
     landet: "LNW Kopf · interne Nr. / Objektnr.",
   }),
   // `buendel` n'a PLUS d'explication, parce qu'il n'a plus de champ à l'écran
@@ -747,11 +747,11 @@ export const FELD_ERKLAERUNG = Object.freeze({
     landet: "LNW Materialspalte oder Bemerkung · nur Sakra-Zeile",
   }),
   menge: Object.freeze({
-    wozu: "Die bestellte Menge der Baustelle. Meldet die Sakra mehr, ersetzt die gemeldete Menge sie und die Differenz wird benannt.",
+    wozu: "Die im Baustellenkasten geplante Menge, die größte über den Zeitraum. Meldet die Sakra mehr, ersetzt die gemeldete Menge sie und die Differenz wird benannt.",
     landet: "LNW Materialspalte · jeden Tag, an dem das Material da ist",
   }),
   zeitraum: Object.freeze({
-    wozu: "Von wann bis wann das Material bestellt ist. Daraus kommt der Status jedes Tages.",
+    wozu: "Die Tage, an denen das Material im Baustellenkasten geplant ist; aufeinanderfolgende Tage sind ein Zeitraum. Daraus kommt der Status jedes Tages.",
     landet: "LNW Bemerkung · Aufbau / Vorhaltung / Abbau",
   }),
   modus: Object.freeze({
@@ -791,7 +791,7 @@ export function feldErklaerung(feld) {
 }
 
 // ============================================================
-//  01.10.2026 · Wilfrid — LE MATÉRIEL DU NACHWEIS VIENT DU PLAN.
+//  01.10.2026 · Wortlaut 293 · Wilfrid — LE MATÉRIEL DU NACHWEIS VIENT DU PLAN.
 //
 //  « il ya bcp d information qui devait etre diectement übernomen dans le
 //  planning comme les mitarbeiter , le materiel usw...pourquoi faire une

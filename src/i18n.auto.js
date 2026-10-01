@@ -1,6 +1,11 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Die A-Nummer der Baumaßnahme, so wie sie an den Tagen des Baustellenkastens geplant ist.": "Le numéro A de la mesure, tel qu'il est planifié sur les jours du coffret de chantier.",
+    "Die interne Nr. / Objektnr. des Auftraggebers. Sie ist ein freier Text und wird während der Planung im Baustellenkasten eingetragen.": "Le n° interne / n° d'objet du donneur d'ordre. C'est un texte libre, inscrit pendant la planification dans le coffret de chantier.",
+    "Die im Baustellenkasten geplante Menge, die größte über den Zeitraum. Meldet die Sakra mehr, ersetzt die gemeldete Menge sie und die Differenz wird benannt.": "La quantité planifiée dans le coffret de chantier, la plus grande sur la période. Si la Sakra en déclare plus, la quantité déclarée la remplace et la différence est nommée.",
+    "Die Tage, an denen das Material im Baustellenkasten geplant ist; aufeinanderfolgende Tage sind ein Zeitraum. Daraus kommt der Status jedes Tages.": "Les jours où le matériel est planifié dans le coffret de chantier ; des jours qui se suivent forment une période. C'est d'elle que vient le statut de chaque jour.",
+    "Diese Nummer ist ein freier Text: sie wird während der Planung im Baustellenkasten eingetragen.": "Ce numéro est un texte libre : il s'inscrit pendant la planification dans le coffret de chantier.",
     "Auftrag und Nachweis": "Commande et justificatif",
     "Nummern": "Numéros",
     "Gilt für alle Tage dieser Baustelle. Das Schicht-Detail übernimmt diese Angaben und fragt sie nicht noch einmal ab.": "Vaut pour tous les jours de ce chantier. Le détail de la Schicht reprend ces indications et ne les redemande pas.",
@@ -10160,6 +10165,11 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    "Die A-Nummer der Baumaßnahme, so wie sie an den Tagen des Baustellenkastens geplant ist.": "The A number of the construction measure, as planned on the days of the construction site box.",
+    "Die interne Nr. / Objektnr. des Auftraggebers. Sie ist ein freier Text und wird während der Planung im Baustellenkasten eingetragen.": "The client's internal no. / object no. It is free text and is entered in the construction site box during planning.",
+    "Die im Baustellenkasten geplante Menge, die größte über den Zeitraum. Meldet die Sakra mehr, ersetzt die gemeldete Menge sie und die Differenz wird benannt.": "The quantity planned in the construction site box, the largest over the period. If the Sakra reports more, the reported quantity replaces it and the difference is named.",
+    "Die Tage, an denen das Material im Baustellenkasten geplant ist; aufeinanderfolgende Tage sind ein Zeitraum. Daraus kommt der Status jedes Tages.": "The days on which the material is planned in the construction site box; consecutive days form one period. The status of each day comes from it.",
+    "Diese Nummer ist ein freier Text: sie wird während der Planung im Baustellenkasten eingetragen.": "This number is free text: it is entered in the construction site box during planning.",
     "Auftrag und Nachweis": "Order and record",
     "Nummern": "Numbers",
     "Gilt für alle Tage dieser Baustelle. Das Schicht-Detail übernimmt diese Angaben und fragt sie nicht noch einmal ab.": "Applies to all days of this construction site. The shift detail takes over these details and does not ask for them again.",
@@ -20298,6 +20308,11 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    "Die A-Nummer der Baumaßnahme, so wie sie an den Tagen des Baustellenkastens geplant ist.": "Yapı tedbirinin A numarası, şantiye kutusunun günlerinde planlandığı şekliyle.",
+    "Die interne Nr. / Objektnr. des Auftraggebers. Sie ist ein freier Text und wird während der Planung im Baustellenkasten eingetragen.": "İş verenin dahili no. / nesne no. Serbest bir metindir ve planlama sırasında şantiye kutusuna girilir.",
+    "Die im Baustellenkasten geplante Menge, die größte über den Zeitraum. Meldet die Sakra mehr, ersetzt die gemeldete Menge sie und die Differenz wird benannt.": "Şantiye kutusunda planlanan miktar, dönem boyunca en büyüğü. Sakra daha fazlasını bildirirse bildirilen miktar onun yerine geçer ve fark belirtilir.",
+    "Die Tage, an denen das Material im Baustellenkasten geplant ist; aufeinanderfolgende Tage sind ein Zeitraum. Daraus kommt der Status jedes Tages.": "Malzemenin şantiye kutusunda planlandığı günler; art arda gelen günler bir dönemdir. Her günün durumu buradan gelir.",
+    "Diese Nummer ist ein freier Text: sie wird während der Planung im Baustellenkasten eingetragen.": "Bu numara serbest bir metindir: planlama sırasında şantiye kutusuna girilir.",
     "Auftrag und Nachweis": "Sipariş ve kanıt",
     "Nummern": "Numaralar",
     "Gilt für alle Tage dieser Baustelle. Das Schicht-Detail übernimmt diese Angaben und fragt sie nicht noch einmal ab.": "Bu şantiyenin tüm günleri için geçerlidir. Vardiya ayrıntısı bu bilgileri devralır ve tekrar sormaz.",
@@ -30436,6 +30451,11 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    "Die A-Nummer der Baumaßnahme, so wie sie an den Tagen des Baustellenkastens geplant ist.": "Numer A działania budowlanego, tak jak jest zaplanowany w dniach pudełka placu budowy.",
+    "Die interne Nr. / Objektnr. des Auftraggebers. Sie ist ein freier Text und wird während der Planung im Baustellenkasten eingetragen.": "Wewnętrzny nr / nr obiektu zleceniodawcy. To dowolny tekst, wpisywany podczas planowania w pudełku placu budowy.",
+    "Die im Baustellenkasten geplante Menge, die größte über den Zeitraum. Meldet die Sakra mehr, ersetzt die gemeldete Menge sie und die Differenz wird benannt.": "Ilość zaplanowana w pudełku placu budowy, największa w okresie. Jeśli Sakra zgłosi więcej, zgłoszona ilość ją zastępuje, a różnica zostaje nazwana.",
+    "Die Tage, an denen das Material im Baustellenkasten geplant ist; aufeinanderfolgende Tage sind ein Zeitraum. Daraus kommt der Status jedes Tages.": "Dni, w których materiał jest zaplanowany w pudełku placu budowy; kolejne dni tworzą jeden okres. Z niego wynika status każdego dnia.",
+    "Diese Nummer ist ein freier Text: sie wird während der Planung im Baustellenkasten eingetragen.": "Ten numer to dowolny tekst: wpisuje się go podczas planowania w pudełku placu budowy.",
     "Auftrag und Nachweis": "Zlecenie i potwierdzenie",
     "Nummern": "Numery",
     "Gilt für alle Tage dieser Baustelle. Das Schicht-Detail übernimmt diese Angaben und fragt sie nicht noch einmal ab.": "Obowiązuje we wszystkie dni tej budowy. Szczegóły zmiany przejmują te dane i nie pytają o nie ponownie.",
@@ -40581,6 +40601,11 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    "Die A-Nummer der Baumaßnahme, so wie sie an den Tagen des Baustellenkastens geplant ist.": "Numărul A al măsurii de construcție, așa cum este planificat în zilele cutiei de șantier.",
+    "Die interne Nr. / Objektnr. des Auftraggebers. Sie ist ein freier Text und wird während der Planung im Baustellenkasten eingetragen.": "Nr. intern / nr. de obiect al beneficiarului. Este un text liber și se trece în timpul planificării în cutia de șantier.",
+    "Die im Baustellenkasten geplante Menge, die größte über den Zeitraum. Meldet die Sakra mehr, ersetzt die gemeldete Menge sie und die Differenz wird benannt.": "Cantitatea planificată în cutia de șantier, cea mai mare pe perioadă. Dacă Sakra raportează mai mult, cantitatea raportată o înlocuiește și diferența este numită.",
+    "Die Tage, an denen das Material im Baustellenkasten geplant ist; aufeinanderfolgende Tage sind ein Zeitraum. Daraus kommt der Status jedes Tages.": "Zilele în care materialul este planificat în cutia de șantier; zilele consecutive formează o perioadă. Din ea rezultă starea fiecărei zile.",
+    "Diese Nummer ist ein freier Text: sie wird während der Planung im Baustellenkasten eingetragen.": "Acest număr este un text liber: se trece în timpul planificării în cutia de șantier.",
     "Auftrag und Nachweis": "Comandă și dovadă",
     "Nummern": "Numere",
     "Gilt für alle Tage dieser Baustelle. Das Schicht-Detail übernimmt diese Angaben und fragt sie nicht noch einmal ab.": "Se aplică tuturor zilelor acestui șantier. Detaliul turei preia aceste date și nu le mai cere încă o dată.",

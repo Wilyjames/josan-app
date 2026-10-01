@@ -330,20 +330,22 @@ schirme.push({
     {
       id: "nw-r1",
       titel: "Le statut du matériel en séjour",
-      gesten: ["Sur nw-material-neu, poser Sh2 ×2 du 15 au 20 en séjour, puis nw-material-add."],
+      // 01.10.2026 · Wortlaut 293 : le matériel se planifie au Baustellenkasten,
+      // le panneau le LIT (`materialAusPlan`).
+      gesten: ["Dans le Baustellenkasten, planifier Sh2 ×2 sur les six jours du 15 au 20, puis ouvrir le Schicht-Detail du 17."],
       lesen: ["nw-material-tbl porte la pastille « Vorhaltung » le 17 (« Aufbau » le 15, « Abbau » le 20) ; nw-vorschau-bemerkung porte « 2 x Sh2, Vorhaltung »."],
     },
     {
       id: "nw-r2",
       titel: "La colonne InfraGO est GSM-R, et GSM-R n'entre pas dans la remarque",
-      gesten: ["Poser la Vorlage InfraGO, commander Sh2 ×2, EG ×2, FA 1 × 350 m et GSM-R ×1."],
+      gesten: ["Dans le Baustellenkasten, poser la Vorlage InfraGO (kasten-auftrag) et planifier Sh2 ×2, EG ×2, FA 1 × 350 m et GSM-R ×1."],
       lesen: ["nw-vorschau-tbl porte les en-têtes « GSM-R | EG | Sh2 » et rien d'autre ; nw-vorschau-bemerkung porte « 2 x Sh2, 2 x EG, 1 x FA 350 m, Vorhaltung » sans GSM-R ; aucune section ne montre « Bündelmaßnahme »."],
     },
     {
       id: "nw-r3",
-      titel: "Le refus dit son motif",
-      gesten: ["Ouvrir nw-material-neu sans rien saisir, viser nw-material-add."],
-      lesen: ["nw-material-add est désactivé et son title dit « Ohne Material und ohne Menge gibt es nichts zu speichern »."],
+      titel: "Rien ne se ressaisit : le panneau lit le Kasten",
+      gesten: ["Ouvrir nw sur un Kasten dont le plan porte du matériel, un Kunde et une A-Nummer."],
+      lesen: ["nw-kasten montre le Kunde, la Vorlage et les numéros sans champ de saisie ; chaque ligne de nw-material-tbl dit « aus dem Plan » et n'a pas de ✕ ; aucun formulaire de matériel n'existe dans le panneau."],
     },
     {
       id: "nw-r4",

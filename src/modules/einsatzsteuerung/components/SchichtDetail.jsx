@@ -491,6 +491,12 @@ export default function SchichtDetail({
               </span>
               {!kTrancht && tTrancht && <Roh wert={eigentum} />}
             </div>
+            {wert !== EIGENTUM_WERT.UNBEKANNT && (
+              <div className="sd-zeile sd-eigentum" data-anker="schicht-detail.eigentum.folge">
+                <span className="sd-wert sd-eigentum-f">{tt("Personal, Material und Leistung")}</span>
+                <span className="wchip slate">{tt(EIGENTUM_LABEL[wert])}{firma ? " · " + firma : ""}</span>
+              </div>
+            )}
           </div>
         );
       })()}

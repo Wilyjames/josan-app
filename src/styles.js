@@ -10663,6 +10663,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .kauf-pfeil{margin-left:auto;color:var(--tx-muted);transition:transform .15s}
 .kauf:not([open]) .kauf-pfeil{transform:rotate(-90deg)}
 .kauf-b{margin-top:var(--sp-2)}
+.kauf-erkl{flex:1 1 100%}
 .bei-fehler{background:${C.redSoft};color:${C.red};border-radius:10px;padding:10px 12px;font-size:var(--fs-sm);font-weight:700;overflow-wrap:break-word}
 @media(max-width:430px){
  .bei-wahl>.chip-pick{width:100%;justify-content:flex-start}

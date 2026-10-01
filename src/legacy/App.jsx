@@ -4425,6 +4425,15 @@ function Dispo(props){
             lui, est unique par construction (`go(id)`, `view===id`) : on le
             descend dans le DOM. AUCUN rendu ne change — un attribut, pas un
             style, pas un mot, aucune clef de langue. */}
+        {/* 01.10.2026 · décision 49 (clause 289), mesurée par la fenêtre 4 :
+            sans parenthèse ni mot de compteur, les deux morceaux sont vides,
+            `filter(Boolean)` rend un tableau vide et le `title` était la
+            chaîne VIDE. À 375 px cinq libellés perdent leur fin et rien ne
+            rendait le nom entier nulle part. Le nom entier est le repli du
+            `title`, et il est TOUJOURS le nom accessible : le libellé ne se
+            raccourcit pas (règle n°60), il reste entier là où on le lit.
+            (Remonté ici le 01.10 depuis le corps de la boucle : le banc
+            konf2-s02 lit le bouton à moins de 800 caractères de la boucle.) */}
         <div className="side-grp-items" id={"menue-gruppe-b-"+grp}>{items.map(([id,lbl,ic])=>{
           // ⑥ « Les libellés nomment un objet, en allemand, sans parenthèse
           //    d'explication ; l'explication vit dans l'infobulle. » Rien
@@ -4432,13 +4441,6 @@ function Dispo(props){
           const{name,klammer}=ohneKlammer(lbl);
           const z=zaehler(id);const ztext=zaehlerAnzeige(z);const zwort=zaehlerWort(id);
           const titel=[klammer?tt(klammer):"",zwort].filter(Boolean).join(" — ");
-          // 01.10.2026 · décision 49 (clause 289), mesurée par la fenêtre 4 :
-          // sans parenthèse ni mot de compteur, les deux morceaux sont vides,
-          // `filter(Boolean)` rend un tableau vide et le `title` était la
-          // chaîne VIDE. À 375 px cinq libellés perdent leur fin et rien ne
-          // rendait le nom entier nulle part. Le nom entier est le repli du
-          // `title`, et il est TOUJOURS le nom accessible : le libellé ne se
-          // raccourcit pas (règle n°60), il reste entier là où on le lit.
           return(<button key={id} data-view={id} data-anker={"menue-eintrag-"+id}
             className={view===id?"on":""} title={titel||tt(name)} aria-label={tt(name)}
             onClick={()=>{if(go(id))setMenuOpen(false);}}>

@@ -2,7 +2,7 @@
 //  KastenAuftrag — LE KUNDE, LA VORLAGE ET LES NUMÉROS DU DONNEUR D'ORDRE,
 //  SAISIS UNE FOIS, AU BAUSTELLENKASTEN.
 //
-//  01.10.2026 · Wilfrid : « Nummer der auftragsgeber , materiel der
+//  01.10.2026 · Wortlaut 293 · Wilfrid : « Nummer der auftragsgeber , materiel der
 //  baustelle , teamdes tages doivent etre prise dan le baustellekaste ( la
 //  ou on einplannen...pas etre ecrit une deuxieme fois dans schichtsdetail) »
 //  et « le maxi de details doivent etre deja sur le baustelle kaste ».
@@ -25,8 +25,22 @@ import { tt } from "../../../i18n.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 import {
   VORLAGEN, AUFTRAGNEHMER, KOPF_FELDER, nachweisNormalisieren, vorlageSetzen, kopfSetzen,
+  feldErklaerung,
 } from "../../../lib/nachweis.js";
 import { KOPF_LABEL, vorlageDesKastens } from "../kastenAuftrag.js";
+
+/** « Wozu » et « Landet auf » d'un champ, les mêmes deux lignes que le
+ *  Schicht-Detail portait : le texte vit dans `lib/nachweis.js`. */
+function Erklaerung({ feld }) {
+  const e = feldErklaerung(feld);
+  if (!e) return null;
+  return (
+    <span className="field-hilfe nw-erkl kauf-erkl" data-anker={"kasten-auftrag.erkl." + feld}>
+      <span className="nw-erkl-wozu">{tt("Wozu")}: {tt(e.wozu)}</span>
+      <span className="nw-erkl-landet">{tt("Landet auf")}: {tt(e.landet)}</span>
+    </span>
+  );
+}
 
 export default function KastenAuftrag({
   nachweis = null,
@@ -74,27 +88,38 @@ export default function KastenAuftrag({
         {kunden.length > 0 && <span className="wchip slate">{tt("aus dem Plan")}</span>}
       </div>
 
+      {/* LA VORLAGE (Wortlaut 257, porté ici depuis le Schicht-Detail). Les
+          trois restent VISIBLES : déduites du Kunde, elles sont grisées AVEC
+          leur motif (S38), la source est nommée, et un choix fait à la main
+          contre le nom ne disparaît pas en silence. */}
       <div className="bei-zeile" data-anker="kasten-auftrag.vorlage">
         <span className="bei-label">{tt("Vorlage")}</span>
-        {v.abgeleitet.typ
-          ? <span className={"wchip " + (v.abgeleitet.quelle === "name" ? "amber" : "blue")}
+        <div className="bei-wahl" role="group" aria-label={tt("Vorlage")}>
+          {VORLAGEN.map((x) => (
+            <button key={x} data-anker={"kasten-auftrag.vorlage." + x} type="button"
+              className={"chip-pick" + (v.vorlage === x ? " on" : "")}
+              aria-pressed={v.vorlage === x ? "true" : "false"} disabled={lesen || !!v.abgeleitet.typ}
+              title={lesen ? tt("Dieser Monat ist abgeschlossen")
+                : v.abgeleitet.typ ? tt("Vorlage nach Kunde festgelegt") : tt("Vorlage wählen")}
+              onClick={() => aendern(() => vorlageSetzen(n, { vorlage: v.vorlage === x ? "" : x }))}>{x}</button>
+          ))}
+        </div>
+        {v.abgeleitet.typ &&
+          <span className={"wchip " + (v.abgeleitet.quelle === "name" ? "amber" : "blue")}
+            data-anker="kasten-auftrag.vorlage-quelle" data-quelle={v.abgeleitet.quelle || ""}
             title={v.abgeleitet.quelle === "name"
               ? tt("Vorlage aus dem Namen des Kunden abgeleitet — in den Kundenstammdaten bestätigen")
               : tt("Vorlage in den Kundenstammdaten gewählt")}>
             {v.abgeleitet.typ} · {v.abgeleitet.quelle === "name" ? tt("aus dem Kundennamen") : tt("aus den Kundenstammdaten")}
-          </span>
-          : (
-            <div className="bei-wahl" role="group" aria-label={tt("Vorlage")}>
-              {VORLAGEN.map((x) => (
-                <button key={x} type="button" className={"chip-pick" + (v.vorlage === x ? " on" : "")}
-                  aria-pressed={v.vorlage === x ? "true" : "false"} disabled={lesen}
-                  data-anker={"kasten-auftrag.vorlage." + x}
-                  title={lesen ? tt("Dieser Monat ist abgeschlossen") : tt("Vorlage wählen")}
-                  onClick={() => aendern(() => vorlageSetzen(n, { vorlage: v.vorlage === x ? "" : x }))}>{x}</button>
-              ))}
-            </div>
-          )}
-        {v.vorlage && <span className="bei-wert">{tt("Auftragnehmer")}: {AUFTRAGNEHMER[v.vorlage]}</span>}
+          </span>}
+        {v.abgeleitet.typ && v.vonHand && v.vonHand !== v.abgeleitet.typ &&
+          <span className="bei-wert" data-anker="kasten-auftrag.vorlage-vonhand">
+            {tt("Von Hand gewählt, doch der Kundenname entscheidet")}: {v.vonHand}
+          </span>}
+        <span className="bei-wert" data-anker="kasten-auftrag.auftragnehmer">
+          {tt("Auftragnehmer")}: {v.vorlage ? AUFTRAGNEHMER[v.vorlage] : tt("zu ergänzen")}
+        </span>
+        <Erklaerung feld="vorlage" />
       </div>
 
       <div className="bei-zeile" data-anker="kasten-auftrag.anr">
@@ -103,6 +128,7 @@ export default function KastenAuftrag({
           {anrs.length ? anrs.join(", ") : tt("Im Plan ist keine A-Nummer eingetragen.")}
         </span>
         {anrs.length > 0 && <span className="wchip slate">{tt("aus dem Plan")}</span>}
+        <Erklaerung feld="anr" />
       </div>
 
       {felder.map((f) => (
@@ -113,6 +139,7 @@ export default function KastenAuftrag({
             : <GeduldigesFeld className="inp" aria-label={tt(KOPF_LABEL[f])} placeholder={tt("zu ergänzen")}
               ankerName={"kasten-auftrag.kopf." + f} value={(n.kopf || {})[f] || ""}
               onCommit={(wert) => aendern(() => kopfSetzen(n, f, wert))} />}
+          <Erklaerung feld={f} />
         </div>
       ))}
       {fehler && <div className="bei-fehler" role="alert" data-anker="kasten-auftrag.fehler">{fehler}</div>}

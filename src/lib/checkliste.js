@@ -526,7 +526,7 @@ function istSchichtTag(b, d) {
 /**
  *  LA PROPRIÉTÉ D'UN JOUR.
  *
- *  01.10.2026 · Wilfrid : « si le eigentum der maßnahme est josan...tout doit
+ *  01.10.2026 · Wortlaut 293 · Wilfrid : « si le eigentum der maßnahme est josan...tout doit
  *  aller chez josan ( personal , material , leistung usw..) si c est une
  *  fremdfirma tout es pour la fremdfirma..donc ce menu n a pas sa place ».
  *
