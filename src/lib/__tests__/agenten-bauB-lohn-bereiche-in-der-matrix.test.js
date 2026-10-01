@@ -227,9 +227,18 @@ describe("④ AUCUN domaine preexistant n'a bouge d'un profil", () => {
     // `entscheidung`. La clause gardee ici ne bouge toujours pas d'un mot :
     // aucun domaine PREEXISTANT n'a change de profil, et la boucle ci-dessus
     // le verifie liste par liste.
+    // 01.10.2026 (fusions du jour, releve de la suite sur 6ed1c25b) : trois
+    // domaines de plus, et la clause gardee ici ne bouge toujours pas d'un
+    // mot : `dokument_archivieren` (decision 21-57 n°26, retirer un
+    // Leistungsnachweis de la circulation, Geschaeftsfuehrung et
+    // Administrator), `nichtkonformitaet_melden` et
+    // `nichtkonformitaet_abschluss` (Q13, Q14, fusion de QM1 23b5b61a). Le
+    // registre des ecarts se partage en trois actes comme `nachtrag` contre
+    // `nachtrag_entscheiden` ; aucun domaine PREEXISTANT n'a change de profil,
+    // et la boucle ci-dessus le verifie liste par liste.
     expect(Object.keys(SCHREIB_BEREICHE).length,
-      "dix-sept d'hier + les deux de C5 + `lohn` + `anschlaege` (S72) + `berichte_lesen` + `dokumentation` + les douze du 17.09 + `entscheidung_vorschlag` (23.09) + `tankbeleg_zuordnung` (24.09) + `ln_anforderung` (24.09) + `zeitbefund` (29.09) + `akte` (29.09, Wortlaut 243) + `dokument-senden` (30.09, Wortlaut 251) + `qm_freigabe` (30.09, Wortlaut 270) + `nichtkonformitaet` (S5) et `kette` (S3), les deux du 01.10")
-      .toBe(Object.keys(AVANT).length + NEU.length + 3 + 12 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1);
+      "dix-sept d'hier + les deux de C5 + `lohn` + `anschlaege` (S72) + `berichte_lesen` + `dokumentation` + les douze du 17.09 + `entscheidung_vorschlag` (23.09) + `tankbeleg_zuordnung` (24.09) + `ln_anforderung` (24.09) + `zeitbefund` (29.09) + `akte` (29.09, Wortlaut 243) + `dokument-senden` (30.09, Wortlaut 251) + `qm_freigabe` (30.09, Wortlaut 270) + `nichtkonformitaet` (S5) et `kette` (S3) + `dokument_archivieren`, `nichtkonformitaet_melden`, `nichtkonformitaet_abschluss`, les cinq du 01.10")
+      .toBe(Object.keys(AVANT).length + NEU.length + 3 + 12 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 3);
   });
 
   it("et rien du reste de la matrice n'a bouge : accueils et vues intacts", () => {
