@@ -1156,6 +1156,13 @@ const nkRegisterGemountet = appQuelle.includes("<NkRegister")
 // Tant qu elle manque, le registre ne l affirme pas.
 const maAbweichungGemountet = appQuelle.includes("<MaAbweichungMelden");
 
+// QM3 (01.10.2026) — L UBERSICHT DU QUALITAETSMANAGEMENT, l ecran que Wilfrid
+// a demande le meme jour : « un module qui guide le Qualitatsmanager a avoir
+// un Ubersicht general de tt ce qu il a a faire ». Meme regle que les deux
+// autres : il n entre que si la coque le monte.
+const qmUebersichtGemountet = appQuelle.includes("<QmUebersicht")
+  && appQuelle.includes('view==="qmcockpit"');
+
 // ------------------------------------------------------------
 //  K2 · 01.10.2026 : LE NACHWEIS-PAKET DEPUIS LE DATENCENTER.
 //
@@ -1212,6 +1219,14 @@ if (dcPaketGemountet) schirme.push({
 //  (la file de décision, l'Audit-Probe, la chronique de l'Abteilung) ; c'était
 //  l'écrivain qui manquait.
 // ------------------------------------------------------------
+const QM3_QMU = [
+  "qm.schirm", "qm.kopf", "qm.summe", "qm.summe.offen", "qm.summe.stumm",
+  "qm.ungelesen", "qm.raeume", "qm.raum", "qm.raum.offen", "qm.raum.stumm",
+  "qm.raum.aufgaben", "qm.raum.leer", "qm.raum.ungelesen", "qm.raum.ohne-quelle",
+  "qm.raum.stumm-liste", "qm.stumm.punkt", "qm.fakt", "qm.fakt.anzahl",
+  "qm.fakt.oeffnen", "qm.ausserhalb", "qm.ungeordnet", "qm.ungeordnet.punkt",
+];
+
 const QM4_MAM = [
   "ma.abweichung", "ma.abweichung.zahl", "ma.abweichung.oeffnen",
   "ma.abweichung.panel", "ma.abweichung.was", "ma.abweichung.wo",
@@ -1622,6 +1637,86 @@ if (!pflichtenGemountet) {
     + "monte pas AVEC sa source, le registre ne l'affirme pas. Relancer ce script après : "
     + "elle entrera seule.");
 }
+if (qmUebersichtGemountet) schirme.push({
+  id: "qm-uebersicht",
+  titel: "QM-Übersicht — les six espaces du concept, ranges depuis la file unique",
+  geboren: "2026-10-01",
+  klausel: "286 et 287 (le profil et ses limites), 311 (le telephone), 320 (l assistant)",
+  phase: "QM3",
+  datei: "src/modules/audit/components/QmUebersicht.jsx",
+  // A LUI, A LA DIRECTION ET A L ADMINISTRATEUR : c est le cockpit d un
+  // profil, comme gfcockpit. Il ne va pas au socle commun, et il ne doit pas.
+  profile: ["qm", "chefin", "master"],
+  tueren: [{
+    weg: "QUALITÄT > QM-Übersicht",
+    sicht: "qmcockpit", wirt: "src/legacy/App.jsx", anker: ["qm.schirm"],
+  }],
+  anker: QM3_QMU,
+  ankerGabarit: [],
+  rezepte: [
+    {
+      id: "qm-ue-r1",
+      titel: "Un monde non lu n est pas un monde vide",
+      gesten: ["Ouvrir qm.schirm avant que la file ait repondu."],
+      lesen: [
+        "qm.ungelesen porte « nicht gemessen ».",
+        "AUCUN qm.raum n est rendu : l ecran ne montre pas six espaces calmes qu il n a pas lus.",
+      ],
+    },
+    {
+      id: "qm-ue-r2",
+      titel: "Les six espaces du §8, dans l ordre du concept, avec leurs Aufgaben",
+      gesten: ["Ouvrir qm.schirm avec le profil Qualitatsmanagement, la file lue."],
+      lesen: [
+        "Six qm.raum, dans l ordre : einsatzbereitschaft, kontrollen, abweichungen, qualifikationen, audits, datenqualitaet.",
+        "Chaque qm.raum.aufgaben porte le ou les numeros d Aufgabe de son espace, chacun dans sa pastille.",
+        "Aucune phrase de qm.raum ne porte de chiffre : les comptes vivent dans qm.raum.offen et qm.raum.stumm.",
+      ],
+    },
+    {
+      id: "qm-ue-r3",
+      titel: "Un zero et un inconnu ne se disent pas avec la meme phrase",
+      gesten: [
+        "Rendre muette une source d un espace (ne pas lire kontrolleOffen), la file lue par ailleurs.",
+      ],
+      lesen: [
+        "L espace concerne porte qm.raum.ungelesen, et NON qm.raum.leer.",
+        "qm.raum.stumm porte le compte de SES propres sources muettes, en pastille pointillee.",
+        "qm.raum.stumm-liste nomme chaque source qui s est tue.",
+        "Un espace dont les sources ONT repondu et qui n a rien d ouvert porte bien qm.raum.leer : sans ce temoin, l ecran pourrait avoir cesse de dire qu il a lu.",
+      ],
+    },
+    {
+      id: "qm-ue-r4",
+      titel: "Un espace hors de portee du profil se nomme, il ne se tait pas",
+      gesten: [
+        "Ouvrir qm.schirm avec un profil qui n a AUCUNE des vues d un espace.",
+        "Au 01.10 le Qualitatsmanagement les a toutes (les six faits qui lui manquaient "
+        + "ont change d adresse, `zielJeProfil`) : le temoin se joue donc avec `lohn`, "
+        + "qui n a ni plan, ni material, ni unterkunft, ni ln.",
+      ],
+      lesen: [
+        "L espace porte qm.raum.ohne-quelle, et non qm.raum.leer : une porte fermee ne se montre pas comme une journee calme.",
+      ],
+    },
+    {
+      id: "qm-ue-r5",
+      titel: "Ce que la file lui montre hors de ses six espaces, et les regles qu aucun espace ne range",
+      gesten: ["Ouvrir qm.schirm avec une file qui porte un fait hors des six espaces."],
+      lesen: [
+        "qm.ausserhalb porte ce fait : un rangement qui cache son reste est un rangement qui ment.",
+        "qm.ungeordnet nomme les regles qu aucun espace ne range, chacune par qm.ungeordnet.punkt.",
+      ],
+    },
+    {
+      id: "qm-ue-r6",
+      titel: "Un fait ouvert mene a l ecran ou il se traite",
+      gesten: ["Cliquer qm.fakt.oeffnen sur un fait d un espace."],
+      lesen: ["L ecran change pour la vue que la regle donne a CE profil, et le fait y est."],
+    },
+  ],
+});
+
 if (maAbweichungGemountet) schirme.push({
   id: "ma-abweichung",
   titel: "Abweichung melden — la porte du Mitarbeiter, et ce qu il voit ensuite",
@@ -1701,6 +1796,12 @@ if (!nkRegisterGemountet) {
     + "(src/modules/audit/components/NkRegister.jsx), sa feuille, ses mots dans les six "
     + "langues et son banc a dix-sept cas aussi ; sa porte appartient a l'integrateur "
     + "(entree de menu et ligne d'hote). Relancer ce script apres : l'ecran entrera seul.");
+}
+if (!qmUebersichtGemountet) {
+  console.log("qm-uebersicht N'EST PAS au registre : " + APP_JSX + " ne monte pas encore "
+    + "<QmUebersicht> sous la vue « qmcockpit ». L ecran existe "
+    + "(src/modules/audit/components/QmUebersicht.jsx), sa feuille, ses mots dans les six "
+    + "langues et son banc a seize cas aussi. Relancer ce script apres : l ecran entrera seul.");
 }
 if (!maAbweichungGemountet) {
   console.log("ma-abweichung N'EST PAS au registre : " + APP_JSX + " ne monte pas encore "
