@@ -7175,3 +7175,33 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    donc retirée. Les trois enregistrements se posent par lui chez
    l'hébergeur du domaine de l'expéditeur ; la fenêtre 1 les relit d'ici
    dès qu'il le dit.]
+
+« je suis connecter sur strato dans le browser interne ..fait toi meme les einstellung qu il faut »
+
+[→ suite de la clause 335, le 01.10.2026 à 23h22. Wilfrid est connecté à son
+   espace Strato dans le navigateur intégré et demande à la fenêtre 1 de
+   poser elle-même les réglages. Le périmètre est celui déjà nommé, et rien
+   de plus : sur le domaine de l'expéditeur, un enregistrement SPF, DKIM
+   activé, un enregistrement DMARC en « p=none ». Aucun mot de passe n'est
+   saisi par la fenêtre ; aucun autre réglage du compte n'est touché.]
+
+« ok c est payer » ; « c tjrs rouge..laissons tomber.. » ; « on va travailler sur  le serveur des mail une autres fois »
+
+[→ suite de la clause 335, le 01.10.2026 à 23h33 : LE SERVEUR DES COURRIELS
+   EST REMIS À UNE AUTRE FOIS. État laissé, pour la reprise : l'envoi passe
+   par Strato (smtp.strato.de, expéditeur info@josyan.net) dans les deux
+   mondes ; le paquet Strato « Business Event Manufaktur » (n° 7344578), qui
+   porte josyan.net, était VERROUILLÉ pour facture impayée et l'est resté à
+   l'écran après le paiement de Wilfrid ; le domaine ne porte ni SPF, ni DKIM,
+   ni DMARC. Rien n'a été modifié chez Strato ni dans Supabase.]
+
+« est ce que pour le baustelle checkliste et le baustellekontrolle  le site a utiliser mes templates? » ; « ils doivent remplir surle pdf original »
+
+[→ (336) LA BAUSTELLEN-CHECKLISTE ET LA BAUSTELLENKONTROLLE SE REMPLISSENT SUR
+   LE PDF ORIGINAL DE WILFRID. Reçu le 01.10.2026 à 23h40. Aujourd'hui les
+   deux feuilles sont REDESSINÉES par l'application d'après ses gabarits
+   (mêmes rubriques, autre mise en page). L'ordre : la sortie est le fichier
+   de Wilfrid lui-même, rempli à ses emplacements, comme les
+   Leistungsnachweise le sont déjà sur leur Vorlage. Ce que l'application ne
+   sait pas reste vide sur le formulaire ; rien n'est coché ni signé à la
+   place d'un humain.]
