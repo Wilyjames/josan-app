@@ -6438,3 +6438,20 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    reste de l'app ; seul le TRAVAIL DE CARTE est posé. Les numéros 293 et 294
    sont réservés par la fenêtre 6 pour les deux ordres reçus sur le
    Schicht-Detail et le Baustellenkasten.]
+
+« tu dois egalement deja toucher les mission les missions S7, S8, L5, L3b, L6, B1, B3, K2, K3  la carte a carte R1 à R17 c est apres a la fin c est pas urgent » (01.10.2026, vers 14h05, Wilfrid, CEO, après l'inventaire des Anforderungen depuis lundi, dont le §5 listait ces neuf missions comme « pas touché »)
+
+[→ (296) LES NEUF MISSIONS ÉCRITES ET JAMAIS LANCÉES SE LANCENT, ET LA CARTE
+   R1 À R17 VIENT APRÈS, À LA FIN. S7 (Machbarkeit prüfen), S8 (Faktenraum et
+   assistant), L5 (le mode client dans la Mappe), L3b (le Postfach §7 à §13),
+   L6 (le LN hors ligne), B1 (les portes de dokumentAblage dans le corpus du
+   balayage), B3 (qualis sans marque de non-lu), K2 et K3 (le Datencenter,
+   domaines, couverture, comprendre et proposer) : toutes se lancent, deux
+   agents à la fois selon la mémoire libre, jamais sous 500 Mo, dans l'ordre
+   où la mémoire les permet et où les hôtes ne se heurtent pas. K2 et K3
+   reviennent à la fenêtre 3, qui tient le Datencenter ; sa décision ① (pas de
+   bascule de LECTURE vers les tables tant qu'aucun déversement n'est écrit et
+   compté) reste une mesure et non un veto : ce qui dans K2 et K3 ne dépend
+   pas de la bascule se construit maintenant, et la bascule elle-même reste
+   un ordre nommé de Wilfrid. La carte des réformes R1 à R17 passe en dernier,
+   après ces neuf, et n'est pas urgente (clause 295).]
