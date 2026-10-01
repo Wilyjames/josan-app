@@ -6902,3 +6902,23 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    pas réécrite, la règle du masque suffit pour la suite ; la phrase des
    936 € rendue deux fois sur la Wirtschaft reste, parce qu'elle est une
    garde de la clause 249.]
+
+« La capture restée dans l'historique du dépôt privé n'est pas réécrite ; la phrase des 936 € reste sur la Wirtschaft. Corrige..meme si je ne sais pas de quoi tu parle »
+
+[→ (318) LES DEUX CHOSES QUE LA FENÊTRE 1 AVAIT DÉCIDÉ DE LAISSER SE
+   CORRIGENT. Ce dont il s'agit : ① une capture d'écran du redesign
+   (tableau « Team des Tages », commit du Nachweis-Panel de 15h) montrait
+   deux noms de salariés réels ; elle a été remplacée par une image masquée,
+   mais l'ancienne reste lisible dans l'historique git du dépôt GitHub
+   (privé). La retirer exige de réécrire l'historique et de pousser en
+   force, ce qui casse les branches de toutes les fenêtres et de tous les
+   agents en cours. Ordre : corriger. Exécution : à la fin de la journée,
+   quand toutes les branches en cours sont fusionnées, en une seule
+   réécriture, puis chaque fenêtre repart de l'historique neuf ; d'ici là
+   aucune autre capture non masquée n'entre au dépôt (étalon, septième
+   preuve). ② sur l'écran Wirtschaft, la phrase sur les coûts seulement
+   répartis (936 € dans la démonstration) est écrite deux fois, une fois
+   dans la bande rouge des manques et une fois dans le verdict ; la garde
+   de la clause 249 (la complétude avant le mot déficit) reste, mais le
+   montant et la phrase ne se disent qu'une fois, dans la bande, et le
+   verdict y renvoie en quelques mots. Fenêtre 5.]
