@@ -913,6 +913,7 @@ export function tagesAntwort(p, welt) {
   const frei = liste === null ? null : liste
     .filter((m) => m && txt(m.name) && m.aktiv !== false && !m.archiviert && !m.ausgetreten)
     .map((m) => txt(m.name)).filter((n) => !drin.has(n.toLowerCase()) && !weg.has(n.toLowerCase()));
+  // Wortlaut 323 (« erweitern les question qu on peut poser ») et
   // Wortlaut 327 — QUI PEUT TRAVAILLER, au-delà de ce qui est planifié : pour
   // chaque personne ni planifiée ni absente, sa disponibilité DÉCLARÉE et les
   // fonctions que ses Nachweise couvrent ce jour-là. `null` quand la liste

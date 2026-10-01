@@ -483,7 +483,14 @@ describe("SEITEN-ABDECKUNG · ce que Result vaut", () => {
     // renommée dans le document) peindrait un vert qui ne se rattache à
     // AUCUNE ligne de l'écran : le geste serait joué, la case resterait
     // grise, et rien ne le dirait. On le dit ici.
-    const bekannt = new Set(FICHEN.map((f) => f.anker));
+    // 01.10.2026 · Wortlaut 310 et Wortlaut 330 : DEUX sources déclarées. Les 469 fiches
+    // du document, et les recettes des écrans nés après l'Abbildung
+    // (`schirme-nach-abbildung.json`), que les sondes U nomment par leur
+    // identifiant (« akte-r1 »). La garde ne connaissait que la première et
+    // rejetait les 130 recettes des écrans neufs dès que leurs preuves ont été
+    // rangées. Une ancre qui n'est dans AUCUNE des deux reste une invention.
+    const zweite = ZWEITE ? ZWEITE.schirme.flatMap((s) => (s.rezepte || []).map((r) => r.id)) : [];
+    const bekannt = new Set([...FICHEN.map((f) => f.anker), ...zweite]);
     const erfunden = [...GESTEN_NACH_ANKER.keys()].filter((a) => !bekannt.has(a));
     expect(erfunden, `ancres nommées par une recette et absentes du document : ${erfunden.slice(0, 8).join(", ")}`).toEqual([]);
   });

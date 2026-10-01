@@ -333,7 +333,7 @@ import { lnAnfrageRepository } from "../modules/ln/anfrageRepository.js";
 // et les deux portes du dossier.
 import { seedeDemoLn, seedeDemoLnManagement, seedeDemoSakraKanal, istSakra, istLnPflichtig, tankbelegDateien, lnManagementRepository, rechnungRepository, TANKBELEG_ZUORDNUNG_QK, LN_ESKALATION_SCHWELLE, lnAblehnungEskalieren, lnKey, klassischNurLesen, lnDossierRepository } from "../modules/ln/index.js";
 import { reTageDesBlocks, boxKey } from "../modules/ln/management.js";
-// 01.10.2026 · clause 305 (mission MENU-305) — les producteurs des sources du
+// 01.10.2026 · Wortlaut 305 (mission MENU-305) — les producteurs des sources du
 // Leistungsnachweis, des Nichtkonformitäten et du Material, lus par `menueWelt`.
 import { useLnMenueQuellen } from "../modules/ln/postfachLage.js";
 import { useNkQuellen } from "../lib/audit/nkLage.js";
@@ -1374,9 +1374,11 @@ export default function App({account,onSignOut}={}){
     // plan calculaient sur la valeur par défaut (sans majoration) pendant que
     // la ligne de paie, elle, appliquait la case. On l'applique ici, à la
     // source — comme le constat de Durchführung juste au-dessus.
-    setAusfallBezahltZuschlaege((await sGet(LOHN_KONFIG_KEY,{}))?.ausfallBezahltZuschlaege);
-    // E2b (01.10.2026) : les versions datees des Konditionen arrivent au moteur des le demarrage.
-    konditionenAnwenden(await sGet(LOHN_KONDITIONEN_KEY,[]));
+    // E2b (01.10.2026) : les versions datees des Konditionen arrivent au moteur des le
+    // demarrage. Les deux clefs de paie partent ENSEMBLE : un seul aller-retour, pas deux.
+    const[lohnKonfig,lohnKonditionen]=await Promise.all([sGet(LOHN_KONFIG_KEY,{}),sGet(LOHN_KONDITIONEN_KEY,[])]);
+    setAusfallBezahltZuschlaege(lohnKonfig?.ausfallBezahltZuschlaege);
+    konditionenAnwenden(lohnKonditionen);
     // 13.09.2026 — `normUi` INTERPOSE ICI DETRUISAIT LE STANDARD DE LA MAISON.
     // Il reconstruit un objet de CINQ champs (theme, lang, fs, fsProzent,
     // schrift) et laisse tomber `standard` ; `hausStandard` cherchait ensuite
@@ -16493,8 +16495,11 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
             <td><input className="inp cell" data-anker="stammdaten.kombinationen.kuerzel" value={k.kuerzel||""} placeholder="SAS/BE"
               onChange={e=>schreib({...k,kuerzel:e.target.value})}/></td>
             <td data-anker="stammdaten.kombinationen.erste">{wahl("erste")}</td><td data-anker="stammdaten.kombinationen.zweite">{wahl("zweite")}</td>
-            <td className="c"><input type="checkbox" data-anker="stammdaten.kombinationen.aktiv" checked={k.aktiv!==false}
-              onChange={e=>schreib({...k,aktiv:e.target.checked})}/></td>
+            {/* 01.10.2026 · Wortlaut 331 (mesure de la fenetre 4) : la SEULE case de la
+                maison sans etiquette. La cible d une case est son etiquette, que la
+                feuille porte a 44 px ; nue dans sa cellule, celle-ci restait a 24 px. */}
+            <td className="c"><label aria-label={tt("Aktiv")}><input type="checkbox" data-anker="stammdaten.kombinationen.aktiv" checked={k.aktiv!==false}
+              onChange={e=>schreib({...k,aktiv:e.target.checked})}/></label></td>
             <td><DatumFeld className="inp cell" data-anker="stammdaten.kombinationen.gueltigab" value={k.gueltigAb||""}
               onChange={e=>schreib({...k,gueltigAb:e.target.value})}/></td>
             {/* LE VERDICT SE LIT DANS SA PASTILLE, jamais dans la couleur d'un

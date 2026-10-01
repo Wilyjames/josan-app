@@ -239,7 +239,8 @@ describe("R06 · A12 — ce qui est DÉJÀ acquis, et qu'il ne faut pas défaire
     // porte a Wilfrid monte d une vue, et c est bien une vue de plus qui reste
     // ouverte jusqu a la fermeture de l onglet : ce que cette vue MONTRE, en
     // revanche, depend de `schreibRechte` relu a chaque geste, pas du menu.
-    expect(DISPO_ALLOW.lohn).toHaveLength(20);
+    // 01.10.2026 : 22, avec « abweichungen » (QM2) et « assistent » (Wortlaut 325), tous deux au socle commun.
+    expect(DISPO_ALLOW.lohn).toHaveLength(22);
     expect(DISPO_ALLOW.lohn).toContain("dokumentation");
     expect(DISPO_ALLOW.lohn).toContain("loehne");
     expect(DISPO_ALLOW.lohn).toContain("lohnmonat");

@@ -76,9 +76,23 @@ export default function KundenStammdaten({
     return alle.sort((a, b) => a.localeCompare(b));
   }, [stammdaten, liste]);
 
+  // 01.10.2026 · Wortlaut 330 (sonde kunden-r1) — UN CLIENT DU PLAN SANS FICHE
+  // S'OUVRE QUAND MÊME. La bannière « Ohne LNW-Typ » nomme cinq clients et
+  // offre de les ouvrir ; mais un client connu du seul plan n'a AUCUNE fiche
+  // rangée, `normKunde(undefined)` rendait `null`, et le clic n'ouvrait rien :
+  // on ne pouvait pas choisir le type de celui qui en avait le plus besoin.
+  // La fiche s'ouvre donc comme un BROUILLON au nom du client ; elle n'est
+  // rangée qu'au premier champ posé, par la même porte (`kundeSetzen`).
   const fiche = useMemo(
-    () => normKunde(liste.find((k) => clean(k.name).toLowerCase() === clean(offenerName).toLowerCase())),
-    [liste, offenerName],
+    () => {
+      const o = clean(offenerName);
+      if (!o) return null;
+      const gefunden = liste.find((k) => clean(k.name).toLowerCase() === o.toLowerCase());
+      if (gefunden) return normKunde(gefunden);
+      const imPlan = namen.find((n) => n.toLowerCase() === o.toLowerCase());
+      return imPlan ? normKunde({ name: imPlan }) : null;
+    },
+    [liste, offenerName, namen],
   );
   const ungeregelt = useMemo(
     () => namen.filter((n) => {

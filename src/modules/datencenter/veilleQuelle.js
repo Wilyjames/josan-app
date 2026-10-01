@@ -18,6 +18,9 @@
 //  (`stand.zielIndex`), plutôt que de crier « introuvable » sur une semaine
 //  simplement non chargée.
 // ============================================================
+// La MEME clef que le hook du Datencenter : son invalidation ciblee (hooks.js,
+// `useQuellenSynchron`) vaut donc aussi pour la veille, sans attendre le balayage.
+import { QUELLEN_QK } from "./hooks.js";
 import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { datencenterRepository } from "./repository.js";
@@ -40,7 +43,7 @@ export function auffaelligkeitenAusQuellen({ quellen = null, register = null, ze
 
 /** Le crochet du cockpit. */
 export function useDokumentAuffaelligkeiten(weeks = []) {
-  const q = useQuery({ queryKey: ["datencenter", "quellen"], queryFn: () => datencenterRepository.quellen() });
+  const q = useQuery({ queryKey: QUELLEN_QK, queryFn: () => datencenterRepository.quellen() });
   const r = useQuery({ queryKey: ["dokumentregister"], queryFn: () => registerRepository.liste() });
   const z = useQuery({ queryKey: ["dokumentregister", "zeiger"], queryFn: () => registerRepository.zeiger() });
   return useMemo(() => auffaelligkeitenAusQuellen({ quellen: q.data, register: r.data, zeiger: z.data, weeks }),

@@ -14149,6 +14149,10 @@ input[type=month].inp{width:calc(15ch + 44px)}
    inchangee sur les trois. */
 @media screen and (max-width:620px){
  input[type=checkbox],input[type=radio]{min-width:24px;min-height:24px}
+ /* Une case qui porte DEJA son plancher de pouce le garde : cette regle
+    generale vient apres elle dans la feuille et la ramenait a 24 px. */
+ /* Wortlaut 307 : tout ce qui est modifie tient au telephone, la loi du pouce comprise. */
+ input.uke-chk{min-width:var(--tap);min-height:var(--tap)}
 }
 /* ---- fin LE PLANCHER DU DOIGT ---- */
 
@@ -14495,6 +14499,169 @@ input[type=month].inp{width:calc(15ch + 44px)}
 [data-theme=dark] .nk-btn-stark{background:var(--akzent-weich)}
 [data-theme=dark] .nk-leer,[data-theme=dark] .nk-stumm{background:var(--flaeche-tief)}
 /* ---- fin QM2-NK ---- */
+
+/* == REDESIGN-311 · KONDITIONEN (groupe B, 01.10.2026) ==
+   Wortlaut 311. Mesure avant (docs/AUTOPILOT/REDESIGN-311/konditionen/) :
+   le bouton Speichern faisait 1 118 px pour un mot, le jour du Stichtag se
+   lisait « Do., 01.10.20... » (la date rognee par son champ), Gueltig-ab
+   restait seul et etroit sur sa rangee, et trois boites se suivaient pour
+   lire un taux. Ici : deux colonnes au bureau, une au telephone, l aide du
+   titre derriere une info-bulle, les lectures du taux en une carte de
+   lignes, et le geste borne a sa taille. Le bloc ANKER-E2-KONDITIONEN
+   (et son banc) n est pas reecrit : ce bloc le complete. */
+.kge-kopf h3{display:flex;align-items:center;gap:var(--sp-1)}
+.kge-kopf h3 .kge-unter{margin:0;max-width:none;flex:none}
+.kge-kopf .kauf-info:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.kge-stichtag{min-width:min(100%,240px)}
+.kge-stichtag .datum-feld.inp,.kge-feld .datum-feld.inp{width:100%}
+.kge-gitter{grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3) var(--sp-4)}
+.kge-gitter .kge-feld-breit{grid-column:auto}
+.kge-neu .inp{min-height:var(--tap)}
+.kge-proben{display:flex;flex-direction:column;border:1px solid var(--linie-weich);
+ border-radius:var(--r-s);background:var(--flaeche-tief);overflow:hidden}
+.kge-proben .kge-probe{border:none;border-radius:0;background:transparent;padding:var(--sp-2) var(--sp-3)}
+.kge-proben .kge-probe+.kge-probe{border-top:1px solid var(--linie-weich)}
+.kge-aktionen .btn-prim{width:auto;min-width:180px;padding:0 var(--sp-5)}
+@media (max-width:600px){
+ .kge-gitter{grid-template-columns:minmax(0,1fr)}
+ .kge-aktionen .btn-prim{width:100%}
+}
+/* ---- fin REDESIGN-311 · KONDITIONEN ---- */
+
+/* == REDESIGN-311 · SAKRA-MAPPE (groupe B, 01.10.2026) ==
+   Wortlaut 311. Mesure avant (docs/AUTOPILOT/REDESIGN-311/sakra/) : a
+   1440 px la Mappe tenait dans une colonne de 575 px au milieu de l ecran,
+   ses neuf sections empilees sans separation dans une seule carte, cinq
+   boites en pointilles de suite pour dire « nicht gemessen », une boite
+   dans la boite pour l en-tete de la vacation (§5, le Kompass du
+   Mitarbeiter), deux boutons de 38 px et le bouton du chat a 541 px. Ici :
+   au bureau la Mappe prend la largeur d un ecran de travail et ses
+   sections deviennent des cartes calmes en deux colonnes ; au telephone
+   une colonne, comme avant. Les sections muettes restent a leur place et
+   disent leur mot, mais sans fond. Aucune ancre ne bouge. */
+.sm-raster{display:block}
+.sm-raster>.sm-abs,.sm-raster>.sm-stumm{break-inside:avoid;margin:0 0 var(--sp-3)}
+.sm-raster>.sm-abs{padding:var(--sp-3);border-radius:var(--r-s);background:var(--flaeche-tief)}
+.sm-raster>.sm-stumm{padding:var(--sp-2) var(--sp-3);background:transparent;border:1px dashed var(--linie)}
+.sm-raster>:last-child{margin-bottom:0}
+.sm-kopfpunkte .sm-stumm{flex-direction:column;align-items:flex-start;gap:2px;padding:0;border:none;background:transparent}
+.sm-kopfpunkte .sm-stumm-punkt{padding:0;border-radius:0;background:transparent;color:var(--tx-body);font-size:var(--t-klein)}
+.sm-kopfpunkte .sm-stumm-t{color:var(--st-warn)}
+.sm-stumm-zeile .sm-stumm-punkt{display:inline-block;white-space:nowrap}
+.sm-akt>button{min-height:var(--tap);justify-content:center}
+.sm-akt>.btn-prim{width:auto;padding:0 var(--sp-5)}
+.sm-s-zeit{padding:2px 10px;border-radius:var(--r-voll);background:var(--akzent-weich)}
+@media (min-width:1000px){
+ .sm-mappe{max-width:min(1080px,100%)}
+ .sm-raster{columns:2;column-gap:var(--sp-3)}
+ .sm-fakten{grid-template-columns:auto minmax(0,1fr) auto minmax(0,1fr);gap:var(--sp-2) var(--sp-4)}
+}
+@media (max-width:430px){
+ .sm-akt>.btn-prim{width:100%}
+}
+/* ---- fin REDESIGN-311 · SAKRA-MAPPE ---- */
+
+/* == REDESIGN-311 · NACHTRAG DER ZEITERFASSUNG (groupe B, 01.10.2026) ==
+   Wortlaut 311, la case Abrechnung et son Nachtrag SEULEMENT (le reste de
+   la Zeiterfassung est a la fenetre 6). Mesure avant
+   (docs/AUTOPILOT/REDESIGN-311/nachtrag/) : des champs sans etiquette dont
+   le placeholder servait de nom, la phrase du Nachtrag glissee entre deux
+   champs, un formulaire teinte dans une ligne teintee (aucune separation),
+   et au telephone une carte de 485 px dans un cadre de 355. Ici : une
+   carte claire sur la ligne, chaque champ son etiquette au-dessus, la
+   phrase du Nachtrag en tete et dans sa couleur de statut, le geste
+   principal et Schliessen cote a cote, borne a la largeur du cadre. */
+.ze-abr-form{gap:var(--sp-3);padding:var(--sp-3);border:1px solid var(--linie-weich);
+ border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-1)}
+.ze-abr-form-nachtrag{border-left:3px solid var(--st-warn)}
+.ze-abr-feld{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.ze-abr-feld>select.inp,.ze-abr-feld .gf>input,.ze-abr-feld .gf>textarea{width:100%;min-height:var(--tap);box-sizing:border-box}
+.ze-abr-feld .gf>textarea{min-height:calc(var(--tap) * 2)}
+/* Au telephone la table de la Zeiterfassung prend la largeur max-content de
+   ses cases (mesure : 485 px avant, 580 px apres la premiere version, dans
+   un cadre de 329). Les champs, la phrase du Nachtrag et le choix de la
+   categorie ne pesent donc plus sur cette largeur (largeur nulle, plancher
+   a 100 %) : ils remplissent la case sans l elargir. */
+.ze-abr-form .ze-abr-form-kopf,.ze-abr-feld>select.inp,.ze-abr-feld .gf>input,.ze-abr-feld .gf>textarea{width:0;min-width:100%}
+.ze-abr-form-kopf{margin:0;padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);
+ background:var(--st-warn-fl);color:var(--st-warn);font-size:var(--t-klein);line-height:var(--lh-text)}
+/* Les deux boutons passent a la ligne plutot que d imposer leur somme
+   (146 + 85 + 8 px mesures) comme largeur minimale a la colonne : la
+   premiere version le faisait, et Praesenz et Durchfuehrung se rognaient. */
+.ze-abr-form-tat{flex-wrap:wrap;padding-top:var(--sp-1)}
+.ze-abr-form-tat>.btn-prim{flex:1 1 auto;width:auto;justify-content:center}
+.ze-abr-form-tat>.btn-ghost{flex:1 1 auto;justify-content:center}
+/* ---- fin REDESIGN-311 · NACHTRAG DER ZEITERFASSUNG ---- */
+
+/* == REDESIGN-311 · VERBRAUCHSART (groupe B, 01.10.2026) ==
+   Wortlaut 311. Mesure avant (docs/AUTOPILOT/REDESIGN-311/verbrauchsart/) :
+   a 1440 px, 36 pastilles « zaehlt als dauerhaft » sur 36 fendues en deux
+   moities d ovale (faute 1 de l etalon), le choix rogne en « Nicht
+   angegebe », 36 cibles de 34 px, et l indice de la categorie ecrit sur
+   quatre lignes dans une colonne de 140 px. Ici : une petite pile, le choix
+   a sa largeur naturelle et a 44 px, la pastille sur sa ligne en
+   inline-block (ciblee, jamais sur la classe partagee), l indice derriere
+   une info-bulle. */
+.mvb{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-1);margin-top:var(--sp-1);min-width:0}
+.mvb>select.inp{width:auto;max-width:100%;min-height:var(--tap);padding-right:32px}
+.mvb-zeile{display:flex;align-items:center;flex-wrap:wrap;gap:var(--sp-1)}
+.mvb .wchip{display:inline-block;white-space:nowrap}
+.mvb .mlv-mini{display:block;max-width:24ch}
+.mvb-info:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+/* ---- fin REDESIGN-311 · VERBRAUCHSART ---- */
+
+/* == REDESIGN-311 · MACHBARKEIT (groupe B, 01.10.2026) ==
+   Wortlaut 311. Mesure avant (docs/AUTOPILOT/REDESIGN-311/machbarkeit/) :
+   un paragraphe d aide permanent de deux lignes en tete, seize aides
+   visibles, des etiquettes de deux lignes qui decalaient la grille
+   (alignement par le bas), deux boutons pleins navy, quatorze cibles sous
+   44 px a 1440 px (champs de 43, boutons de 36 et 39, depliants de 16), et
+   au telephone deux tableaux qui defilaient de cote. Ici : l aide derriere
+   une info-bulle, le formulaire en deux colonnes etiquette au-dessus, un
+   seul geste plein a la fois, les blocs du resultat en cartes, le tableau
+   du resultat en cartes au telephone. */
+.mbk .sec-h{align-items:center}
+.mbk .sec-h .sec-t{flex:0 1 auto;padding-right:var(--sp-1)}
+.mbk-info{margin-left:var(--sp-1)}
+.mbk-info:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.mbk .fgrid.mbk-anfrage{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:var(--sp-3) var(--sp-4);
+ padding:var(--sp-4);border:1px solid var(--linie-weich);border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-1)}
+.mbk .fgrid label{min-width:0}
+.mbk .fgrid .inp,.mbk .fgrid .datum-feld.inp{width:100%;min-height:var(--tap)}
+.mbk-funktion .kf-lt-akt{display:grid;grid-template-columns:minmax(0,1fr) 88px;gap:var(--sp-2);margin:0}
+.mbk .fakt.mbk-plus{grid-column:auto;justify-content:flex-start;align-self:end;margin:0}
+.mbk .fakt.mbk-plus>button{display:inline-flex;align-items:center;justify-content:center;margin:0;padding:0 var(--sp-4);white-space:nowrap}
+.mbk .fakt .btn-ghost.sm{min-height:var(--tap)}
+.mbk .fakt.mbk-tat{justify-content:flex-end;padding-top:var(--sp-2);border-top:1px solid var(--linie-weich)}
+.mbk .mbk-pruefen,.mbk .mbk-speichern{width:auto;min-height:var(--tap);padding:0 var(--sp-5);justify-content:center}
+.mbk .fns{font-size:var(--t-klein);color:var(--tx-muted);line-height:var(--lh-text)}
+.mbk-grenzen{margin:var(--sp-2) 0 0;padding:0 0 0 var(--sp-4);display:flex;flex-direction:column;gap:2px}
+.mbk-karte{padding:var(--sp-3) var(--sp-4);border:1px solid var(--linie-weich);border-radius:var(--r-m);background:var(--flaeche)}
+.mbk .fgrid.mbk-variante{grid-template-columns:repeat(2,minmax(0,1fr));align-items:start;gap:var(--sp-3) var(--sp-4)}
+.mbk .mbk-tabelle td{vertical-align:top}
+/* Le cadre de la maison (.table-scroll) borne la hauteur a 62 vh, 70 vh au
+   telephone : mesure a 375 px, le resultat (899 px) defilait dans un cadre de
+   568 px a l interieur de la page qui defile (faute 6 de l etalon). Ici le
+   cadre ne borne plus la hauteur. */
+.mbk .table-scroll{max-height:none}
+.mbk summary{min-height:var(--tap);display:flex;align-items:center;cursor:pointer}
+.mbk .kf-chip{display:inline-block;white-space:nowrap}
+@media (max-width:600px){
+ .mbk .fgrid.mbk-anfrage,.mbk .fgrid.mbk-variante{grid-template-columns:minmax(0,1fr);padding:var(--sp-3)}
+ .mbk .fakt.mbk-plus{align-self:stretch}
+ .mbk .mbk-pruefen,.mbk .mbk-speichern{width:100%}
+ .mbk-tabelle,.mbk-tabelle tbody,.mbk-tabelle tr,.mbk-tabelle td{display:block;width:100%}
+ .mbk .table-scroll{overflow:visible}
+ .mbk .tbl{min-width:0;width:100%}
+ .mbk .tbl th,.mbk .tbl td{white-space:normal}
+ .mbk-tabelle thead{display:none}
+ .mbk-tabelle tr{padding:var(--sp-3) 0;border-bottom:1px solid var(--linie-weich)}
+ .mbk-tabelle td{padding:var(--sp-1) 0;border:none}
+ .mbk-tabelle td::before{content:attr(data-label);display:block;font-size:var(--t-mikro);font-weight:var(--fw-stark);
+  text-transform:uppercase;letter-spacing:.04em;color:var(--tx-muted)}
+}
+/* ---- fin REDESIGN-311 · MACHBARKEIT ---- */
+
 /* ---- S10 · 01.10.2026 — JOSAN-ASSISTENT (Wortlaut 324 et 325, concept
    version 4, sections 2 et 4). La reponse confortable : une phrase de tete,
    des blocs de faits, les reserves a part, les sources en petit. Aucune
@@ -14577,5 +14744,10 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .ja-gesten>.ja-btn{flex:1 1 100%}
  .ja-frage{max-width:100%}
 }
+.ja-start{display:flex;flex-direction:column;gap:var(--sp-2)}
+.ja-beispiele{padding-bottom:var(--sp-1)}
+/* L6 : la bande de la Mappe hors ligne et sa ligne de Schicht (classes posees par le composant, definies ici). */
+.sm-unterwegs{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.uw-schicht{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
 /* ---- fin S10 JOSAN-ASSISTENT ---- */
 `;

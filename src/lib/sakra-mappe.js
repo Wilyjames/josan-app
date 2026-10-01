@@ -106,10 +106,29 @@ export function schichtenHeute(data, name, jetzt = new Date()) {
   const n = txt(name);
   if (!n) return nichtGemessen();
   const heute = tagVon(jetzt);
-  // `nextShifts` part de MAINTENANT moins six heures : une Schicht de nuit
-  // commencée hier soir reste la Schicht de celui qui est encore dessus.
-  const liste = nextShifts(data, n, jetzt)
-    .filter((e) => tagVon(dayDate(e.monday, e.tag)) === heute);
+  // 01.10.2026 · Wortlaut 331 — LA SCHICHT DU JOUR RESTE LA SCHICHT DU JOUR
+  // JUSQU'À MINUIT. `nextShifts` part de MAINTENANT moins six heures : une
+  // Schicht de 08:00 disparaissait donc de la Mappe à 14 h 01, alors que
+  // l'homme était encore dessus jusqu'à 16 h, et à 17 h il ne pouvait plus
+  // ouvrir ni signer le Leistungsnachweis de sa journée (« Heute ist keine
+  // Schicht für dich geplant »). On interroge donc depuis HIER 00 h, et on
+  // garde : tout ce qui est daté d'aujourd'hui, quelle que soit l'heure, et
+  // la Schicht de nuit commencée hier qui n'est pas encore finie.
+  const tagBeginn = new Date(jetzt); tagBeginn.setHours(0, 0, 0, 0);
+  const gesternBeginn = new Date(tagBeginn); gesternBeginn.setDate(gesternBeginn.getDate() - 1);
+  const gestern = tagVon(gesternBeginn);
+  const minuten = (hm) => { const m = /^(\d{1,2})[:.](\d{2})/.exec(clean(hm)); return m ? (+m[1]) * 60 + (+m[2]) : null; };
+  const liste = nextShifts(data, n, new Date(gesternBeginn.getTime() + 6 * 36e5))
+    .filter((e) => {
+      const t = tagVon(dayDate(e.monday, e.tag));
+      if (t === heute) return true;
+      if (t !== gestern) return false;
+      const [von, bis] = splitUhrzeit(e.uhrzeit);
+      const v = minuten(von), b = minuten(bis);
+      if (v == null || b == null || b > v) return false;      // pas une Schicht de nuit
+      const ende = new Date(tagBeginn); ende.setHours(Math.floor(b / 60), b % 60, 0, 0);
+      return ende > jetzt;                                    // encore en cours
+    });
   return { gemessen: true, liste };
 }
 
@@ -129,11 +148,32 @@ export function zusatzDerSchicht(data, e) {
  * quand il est écrit — c'est le même fait, et l'homme sur la voie n'a pas à
  * savoir dans quel champ la Disposition l'a rangé.
  */
+/** L'Ansprechpartner du Kasten est un champ LIBRE : « Hr. Keller · 0170 1234567
+ *  · keller@beispiel.de ». Rendu tel quel dans le nom, la Mappe écrivait le
+ *  numéro DANS le nom et « keine Nummer hinterlegt » à côté (constat du
+ *  redesign 311, 01.10.2026, Wortlaut 330). On en tire le numéro et le
+ *  courriel quand ils s'y lisent ; ce qui reste est le nom. Rien n'est
+ *  deviné : sans suite de chiffres, pas de numéro. */
+export function ansprechpartnerZerlegen(roh) {
+  let rest = txt(roh);
+  const mailM = rest.match(/[^\s·,;/|]+@[^\s·,;/|]+/);
+  const mail = mailM ? mailM[0] : "";
+  if (mail) rest = rest.replace(mail, " ");
+  const telM = rest.match(/\+?\d[\d\s/().-]{5,}\d/);
+  const telefon = telM ? telM[0].replace(/\s+/g, " ").trim() : "";
+  if (telefon) rest = rest.replace(telM[0], " ");
+  const name = rest.replace(/\s*[·,;|]\s*/g, " ").replace(/\s+/g, " ").replace(/^[\s·,;:|/-]+|[\s·,;:|/-]+$/g, "").trim();
+  return { name: name || txt(roh), telefon, mail };
+}
+
 export function kontakteDerSchicht(e, zusatz) {
   const aus = [];
   const ap = txt(e && e.ap);
-  if (ap) aus.push({ name: ap, art: "ansprechpartner",
-    label: KONTAKT_LABEL.ansprechpartner, quelle: "kasten" });
+  if (ap) {
+    const z = ansprechpartnerZerlegen(ap);
+    aus.push({ name: z.name, art: "ansprechpartner", label: KONTAKT_LABEL.ansprechpartner,
+      quelle: "kasten", ...(z.telefon ? { telefon: z.telefon } : {}), ...(z.mail ? { mail: z.mail } : {}) });
+  }
   for (const k of (zusatz && Array.isArray(zusatz.kontakte) ? zusatz.kontakte : [])) {
     if (!k) continue;
     const art = txt(k.art);

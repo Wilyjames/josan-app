@@ -7091,3 +7091,25 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    La fenêtre 1 n'a encore rien vu au navigateur de ce qu'elle a écrit
    aujourd'hui (assistant, Planungsassistent) : elle trouve pourquoi le site
    local ne s'ouvre pas, le corrige, et regarde chaque écran neuf.]
+
+« corrige tout et n oublie pas le seitenabdeckung et ce qui manque a nplementer »
+
+[→ (330) TOUT CORRIGER, SANS OUBLIER LA SEITENABDECKUNG NI CE QUI RESTE À
+   IMPLÉMENTER. Reçu le 01.10.2026 à 21h25, après l'annonce de dix-huit
+   fichiers rouges dans la chaîne. Trois choses, dans cet ordre : ① chaque
+   rouge de la chaîne se corrige (clause « un rouge se corrige sans
+   demander ») ; ② la Seitenabdeckung va à 100 % (clause 310) : la sonde de
+   l'onglet LNW, les deux recettes périmées, le semis U310 et sa purge, les
+   quatre défauts d'application trouvés par les sondes, puis le rejeu ; ③ ce
+   qui manque à implémenter se fait : les lots E à M du Josan-Assistent, le
+   bouton Nachweis-Paket de l'AKTE, les défauts relevés par les redesigns.]
+
+« corrige tt » ; « ce qui n a pas ete fait doit se faire »
+
+[→ (331) CE QUI N'A PAS ÉTÉ FAIT SE FAIT. Reçu le 01.10.2026 à 21h54, après le
+   point d'étape qui listait le reste. La liste devient l'ordre : le semis
+   U310 du staging et sa purge ; la colonne collante du Lager au téléphone ;
+   la table de la Zeiterfassung à 375 px ; les Schichten du jour de la
+   démonstration après 17 h ; la porte du Mitarbeiter pour signaler un écart ;
+   la suite du Josan-Assistent (briefing, Aufträge, questions par profil,
+   veilles) ; puis la chaîne, la bascule et le rejeu des sondes.]

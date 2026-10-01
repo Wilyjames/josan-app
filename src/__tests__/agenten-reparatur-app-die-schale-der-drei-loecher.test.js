@@ -164,7 +164,8 @@ describe("② R06 · A12 — la session vivante perd le menu ET les domaines d'�
   it("MESURE — le coût est le même qu'à 15 h : 20 vues (19, plus « dokumentation » depuis le 11.09.2026, Wortlaut 189), et `abschluss` dedans", () => {
     // 11.09.2026 — « CHAQUE Abteilung doit pouvoir télécharger une documentation » :
     // la vue `dokumentation` entre au socle commun (STATS_BASE), donc chez le Lohn aussi.
-    expect(DISPO_ALLOW.lohn).toHaveLength(20);
+    // 01.10.2026 : 22, avec « abweichungen » (QM2) et « assistent » (Wortlaut 325), tous deux au socle commun.
+    expect(DISPO_ALLOW.lohn).toHaveLength(22);
     expect(DISPO_ALLOW.lohn).toContain("dokumentation");
     expect(darfSchreiben("abschluss", "lohn")).toBe(true);
     // C'est ce domaine-là qui fige la photo de la paie.

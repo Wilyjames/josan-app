@@ -22,6 +22,7 @@ import { nachweisPaketVorbereiten } from "../nachweisPaketVorbereiten.js";
 import { nachweisPaketHerunterladen } from "../../../lib/dokument/geraet.js";
 import { DECKUNG_SATZ } from "../../../lib/dokument/deckung.js";
 import { berlinDatum } from "../../../lib/dates.js";
+import DatumFeld from "../../../components/DatumFeld.jsx";
 
 export default function DatencenterNachweisPaket({ weeks = null, drole = null, akteur = null, einstellungen = null }) {
   const kaesten = useMemo(() => (kaestenAusWochen(weeks) || []).filter((k) => k.titel), [weeks]);
@@ -68,11 +69,11 @@ export default function DatencenterNachweisPaket({ weeks = null, drole = null, a
         </label>
         <label className="akt-klein">
           {tt("von")}{" "}
-          <input type="date" value={von} onChange={(e) => setVon(e.target.value)} data-anker="datencenter.nachweis-paket.von" />
+          <DatumFeld value={von} onChange={(e) => setVon(e.target.value)} data-anker="datencenter.nachweis-paket.von" />
         </label>
         <label className="akt-klein">
           {tt("bis")}{" "}
-          <input type="date" value={bis} onChange={(e) => setBis(e.target.value)} data-anker="datencenter.nachweis-paket.bis" />
+          <DatumFeld value={bis} onChange={(e) => setBis(e.target.value)} data-anker="datencenter.nachweis-paket.bis" />
         </label>
         <button type="button" className="akt-mehr" data-anker="datencenter.nachweis-paket.vorbereiten"
           onClick={vorbereiten} disabled={!!grund || laeuft}

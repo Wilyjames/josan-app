@@ -1,6 +1,16 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "Fahrzeit unbekannt": "durée du trajet inconnue",
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "Der Abschluss ist dokumentarisch: weder eine Freigabe zur Rechnung noch ein Monatsabschluss.": "La clôture est documentaire : ni une Freigabe zur Rechnung ni une clôture du mois.",
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "QUALITÄT": "QUALITÉ",
+    "Bitte zuerst die Pflichtfelder ausfüllen.": "Veuillez d'abord remplir les champs obligatoires.",
+    "Personalakte (P-) purgieren?": "Purger la Personalakte (P-) ?",
+    "C4: zwei Lebenszyklen, nachweiseArchivieren schreibt in state:qualis": "C4 : deux cycles de vie, nachweiseArchivieren écrit dans state:qualis",
+    "C10: keine Belegablage im Modul, nichts zu migrieren": "C10 : aucun rangement de pièces dans le module, rien à migrer",
     "Neue Fassung des Anforderungskatalogs festgehalten": "Nouvelle version du catalogue des exigences consignée",
     "Zuordnungsvorschläge erzeugt": "Propositions de rattachement produites",
     "Die Deckung wurde nicht gelesen.": "La couverture n'a pas été lue.",
@@ -11013,6 +11023,16 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "Fahrzeit unbekannt": "travel time unknown",
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "Der Abschluss ist dokumentarisch: weder eine Freigabe zur Rechnung noch ein Monatsabschluss.": "The closing is documentary: neither a release for invoicing nor a month-end closing.",
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "QUALITÄT": "QUALITY",
+    "Bitte zuerst die Pflichtfelder ausfüllen.": "Please fill in the required fields first.",
+    "Personalakte (P-) purgieren?": "Purge the personnel file (P-)?",
+    "C4: zwei Lebenszyklen, nachweiseArchivieren schreibt in state:qualis": "C4: two life cycles, nachweiseArchivieren writes to state:qualis",
+    "C10: keine Belegablage im Modul, nichts zu migrieren": "C10: no document storage in the module, nothing to migrate",
     "Neue Fassung des Anforderungskatalogs festgehalten": "New version of the requirements catalogue recorded",
     "Zuordnungsvorschläge erzeugt": "Assignment proposals generated",
     "Die Deckung wurde nicht gelesen.": "The coverage was not read.",
@@ -22004,6 +22024,16 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "Fahrzeit unbekannt": "yolculuk süresi bilinmiyor",
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "Der Abschluss ist dokumentarisch: weder eine Freigabe zur Rechnung noch ein Monatsabschluss.": "Kapanış belgeseldir: ne fatura için onay ne de ay kapanışı.",
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "QUALITÄT": "KALİTE",
+    "Bitte zuerst die Pflichtfelder ausfüllen.": "Lütfen önce zorunlu alanları doldurun.",
+    "Personalakte (P-) purgieren?": "Personel dosyası (P-) temizlensin mi?",
+    "C4: zwei Lebenszyklen, nachweiseArchivieren schreibt in state:qualis": "C4: iki yaşam döngüsü, nachweiseArchivieren state:qualis içine yazar",
+    "C10: keine Belegablage im Modul, nichts zu migrieren": "C10: modülde belge arşivi yok, taşınacak bir şey yok",
     "Neue Fassung des Anforderungskatalogs festgehalten": "Gereksinim kataloğunun yeni sürümü kaydedildi",
     "Zuordnungsvorschläge erzeugt": "Eşleştirme önerileri oluşturuldu",
     "Die Deckung wurde nicht gelesen.": "Kapsam okunmadı.",
@@ -32996,6 +33026,16 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "Fahrzeit unbekannt": "czas przejazdu nieznany",
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "Der Abschluss ist dokumentarisch: weder eine Freigabe zur Rechnung noch ein Monatsabschluss.": "Zamknięcie jest dokumentacyjne: ani zwolnienie do faktury, ani zamknięcie miesiąca.",
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "QUALITÄT": "JAKOŚĆ",
+    "Bitte zuerst die Pflichtfelder ausfüllen.": "Najpierw wypełnij pola obowiązkowe.",
+    "Personalakte (P-) purgieren?": "Wyczyścić akta osobowe (P-)?",
+    "C4: zwei Lebenszyklen, nachweiseArchivieren schreibt in state:qualis": "C4: dwa cykle życia, nachweiseArchivieren zapisuje do state:qualis",
+    "C10: keine Belegablage im Modul, nichts zu migrieren": "C10: brak archiwum dokumentów w module, nic do migracji",
     "Neue Fassung des Anforderungskatalogs festgehalten": "Odnotowano nową wersję katalogu wymagań",
     "Zuordnungsvorschläge erzeugt": "Utworzono propozycje przypisania",
     "Die Deckung wurde nicht gelesen.": "Pokrycie nie zostało odczytane.",
@@ -43994,6 +44034,16 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "Fahrzeit unbekannt": "durata călătoriei necunoscută",
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "Der Abschluss ist dokumentarisch: weder eine Freigabe zur Rechnung noch ein Monatsabschluss.": "Închiderea este documentară: nici eliberare pentru factură, nici închidere de lună.",
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "QUALITÄT": "CALITATE",
+    "Bitte zuerst die Pflichtfelder ausfüllen.": "Completați mai întâi câmpurile obligatorii.",
+    "Personalakte (P-) purgieren?": "Ștergeți dosarul de personal (P-)?",
+    "C4: zwei Lebenszyklen, nachweiseArchivieren schreibt in state:qualis": "C4: două cicluri de viață, nachweiseArchivieren scrie în state:qualis",
+    "C10: keine Belegablage im Modul, nichts zu migrieren": "C10: nicio arhivă de documente în modul, nimic de migrat",
     "Neue Fassung des Anforderungskatalogs festgehalten": "Noua versiune a catalogului de cerințe a fost consemnată",
     "Zuordnungsvorschläge erzeugt": "Propuneri de atribuire generate",
     "Die Deckung wurde nicht gelesen.": "Acoperirea nu a fost citită.",

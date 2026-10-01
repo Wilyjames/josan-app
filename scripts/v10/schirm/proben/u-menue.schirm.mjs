@@ -212,9 +212,13 @@ export const probe = {
       if (!ungemessen.length) return { statut: "BLOCKED", lu, grund: "aucune entree du menu ne se dit « Nicht gemessen » sur cet ecran : chaque module a ete lu" };
       const titreFaux = ungemessen.filter((e) => e.title !== TITEL_UNGEMESSEN);
       if (titreFaux.length) return { statut: "FAIL", lu, grund: `une entree non mesuree porte un autre title (« ${titreFaux[0].title} »)` };
-      const tiret = stummPastillen.find((p) => (p.badge || p.alert) && /^[—–-]$/.test((p.badge || p.alert).text));
-      if (!tiret) return { statut: "FAIL", lu,
-        grund: `aucun compteur ne porte de tiret gris : ${ungemessen.length} entree(s) disent « Nicht gemessen » dans leur title et aucun zero n est ecrit, mais la pastille « — » n existe plus depuis le Wortlaut 294 du 01.10 (lib/menue.js, zaehlerAnzeige rend null pour un compte inconnu). La recette du registre decrit l ecran d avant : a reecrire` };
+      // 01.10.2026 · Wortlaut 294 et 330 : la pastille « — » n existe plus
+      // (lib/menue.js, zaehlerAnzeige rend null pour un compte inconnu). Une
+      // entree non mesuree ne porte donc AUCUNE pastille : en trouver une,
+      // tiret ou chiffre, est le defaut.
+      const mitPastille = ungemessen.filter((e) => e.badge);
+      if (mitPastille.length) return { statut: "FAIL", lu,
+        grund: `une entree non mesuree porte encore une pastille (${JSON.stringify(mitPastille.slice(0, 3))})` };
       return { statut: "PASS", lu };
     });
 
