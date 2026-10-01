@@ -509,9 +509,15 @@ export function ablaufVorschau({
   qualis = null, dokumente = null, pflichten = null,
   jetzt = null, horizontTage = null,
 } = {}) {
-  const horizontJe = Number.isFinite(Number(horizontTage))
-    ? Math.trunc(Number(horizontTage))
-    : vorschauHorizont(sd);
+  // `Number(null)` VAUT ZÉRO, ET C'EST UN PIÈGE MESURÉ : un appelant qui ne
+  // passe pas d'horizon recevait une fenêtre de zéro jour, donc « rien
+  // n'arrive à échéance » — un faux vert parfait. L'absence se teste avant la
+  // conversion, jamais après.
+  const horizontJe = (horizontTage === null || horizontTage === undefined || horizontTage === "")
+    ? vorschauHorizont(sd)
+    : (Number.isFinite(Number(horizontTage))
+      ? Math.max(VORSCHAU_HORIZONT_MIN, Math.trunc(Number(horizontTage)))
+      : vorschauHorizont(sd));
   const f = fenster(jetzt, horizontJe);
   const fehlendeQuellen = [];
   if (!Array.isArray(weeks)) fehlendeQuellen.push("weeks");
