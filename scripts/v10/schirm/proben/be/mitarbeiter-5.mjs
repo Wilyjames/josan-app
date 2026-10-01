@@ -199,11 +199,13 @@ function restauriertNach(stand, iso) {
  *  porte une autre vient d une sequence d avant : il ne prouve rien ici. */
 const sequenzSha = (stand) => String((stand && stand.schluss && stand.schluss.photo_sha) || (stand && stand.sha256) || "");
 
-/** Position fixe de l'onglet Profil dans le tabbar du Mitarbeiter (grep
- *  App.jsx : `<nav className="tabbar">` — Plan, Stunden, Chat, Material,
- *  Anträge, Profil : six tuiles, et AUCUNE n'ouvre les Stammdaten ni le mode
- *  démo). */
-const MA_TAB_PROFIL = 5;
+/** L'onglet Profil du tabbar du Mitarbeiter, par son ANCRE (App.jsx
+ *  l.17086-17091 : `data-anker="ma-tab-<id>"` — Heute, Plan, Stunden, Chat,
+ *  Material, Anträge, Profil : sept tuiles, et AUCUNE n'ouvre les Stammdaten
+ *  ni le mode démo). 01.10.2026 (clause 310) : la « position fixe » 5 ouvrait
+ *  les Anträge depuis que « Heute » est entré en tête le 30.09. Le rang ne
+ *  reste qu'en repli pour un paquet sans ancre. */
+const MA_TAB_PROFIL = { id: "profil", idx: 6 };
 
 /** LES SIX LANGUES DU BANDEAU DE MISE À JOUR.
  *
@@ -335,8 +337,9 @@ async function warteAufWahl(page, sel, { da = true, sekunden = 15, pas = 400 } =
  *     fait qu'un clic a été posé. */
 async function profilFelder(page) {
   try {
-    const ok = await page.evaluate((idx) => {
-      const b = document.querySelectorAll("nav.tabbar button")[idx];
+    const ok = await page.evaluate(({ id, idx }) => {
+      const b = document.querySelector(`nav.tabbar button[data-anker="ma-tab-${id}"]`)
+        || document.querySelectorAll("nav.tabbar button")[idx];
       if (!b) return false;
       // behavior:"instant" — la feuille de styles pose `html{scroll-behavior:smooth}`
       // (grep src/styles.js) : elle ANIME le défilement, et une mesure prise
@@ -345,8 +348,19 @@ async function profilFelder(page) {
       b.click();
       return true;
     }, MA_TAB_PROFIL);
-    if (!ok) return { onglet_geoeffnet: false, geklickt: false, grund: "aucune tuile n°5 dans le tabbar" };
-    await warten(1400);
+    if (!ok) return { onglet_geoeffnet: false, geklickt: false, grund: "aucune tuile « ma-tab-profil » dans le tabbar" };
+    // Le FAIT, pas une durée : l'onglet Profil porte `on` (20 s au plus).
+    let profilAn = false;
+    for (let i = 0; i < 50 && !profilAn; i++) {
+      profilAn = await page.evaluate(({ id, idx }) => {
+        const b = document.querySelector(`nav.tabbar button[data-anker="ma-tab-${id}"]`)
+          || document.querySelectorAll("nav.tabbar button")[idx];
+        return !!(b && b.classList.contains("on"));
+      }, MA_TAB_PROFIL).catch(() => false);
+      if (!profilAn) await warten(400);
+    }
+    if (!profilAn) return { onglet_geoeffnet: false, geklickt: true, grund: "l onglet « ma-tab-profil » a ete clique mais ne porte pas « on » apres 20 s" };
+    await warten(600);
     const felder = await page.evaluate(() => {
       const f = [...document.querySelectorAll(".macontent input")]
         .filter((i) => !["checkbox", "radio", "file", "hidden", "password", "submit", "button"].includes(i.type));
@@ -363,6 +377,8 @@ async function profilFelder(page) {
     // se DIT : un relevé qui se tait sur sa propre remise en état est justement
     // la faute que ce lot a corrigée partout ailleurs le 23.09.
     try {
+      // La première tuile est l'onglet d'ARRIVÉE (« Heute » depuis le 30.09,
+      // `useState("heute")`) : c'est l'écran tel qu'on l'a trouvé.
       await page.evaluate(() => {
         const b = document.querySelectorAll("nav.tabbar button")[0];
         if (b) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); }

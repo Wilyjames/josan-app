@@ -1522,9 +1522,10 @@ export const GESTE = {
     const nav = await zuAnsicht(page, o, "UNTERKUNFT & FAHRTEN", "Unterkunft", "unterkunft");
     if (!nav.ok) return { statut: "BLOCKED", lu: { aktiv: nav.aktiv }, grund: nav.grund };
 
-    //  Les quatre onglets du cockpit sont dans un ordre FIXE (UnterkunftBereich,
-    //  chercher la table des quatre onglets : Übersicht, Unterkünfte, Baustellen, Verträge & Zahlungen).
-    //  On vise l index 3 et on rend le libelle lu, quel qu il soit.
+    //  01.10.2026 (clause 310) : l ordre n est PAS fixe. La F2 du 30.09 a pose
+    //  « 🧭 Entscheidung » en tete (UnterkunftBereich.jsx l.337-341 : 🧭 📊 🏠
+    //  🏗 📄) et l index 3 ouvrait les Baustellen. On vise le PICTOGRAMME 📄
+    //  (hors tt(), jamais traduit) et on rend le libelle lu.
     const reiterDa = await aufFaktWarten(page, (p) => p.evaluate(() => document.querySelectorAll(".uk-bereich .seg2 button").length >= 4), 30, 700);
     if (!reiterDa.ok) {
       return { statut: "BLOCKED",
@@ -1534,13 +1535,20 @@ export const GESTE = {
     const reiter = await page.evaluate(() => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const bs = [...document.querySelectorAll(".uk-bereich .seg2 button")];
-      const b = bs[3];
-      if (!b) return { ok: false, grund: "l onglet d index 3 (Verträge & Zahlungen) n existe pas", reiter: bs.map((x) => n(x.innerText)) };
-      b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
-      return { ok: true, label: n(b.innerText), reiter: bs.map((x) => n(x.innerText)) };
+      const b = bs.find((x) => n(x.textContent).startsWith("\u{1F4C4}"));
+      if (!b) return { ok: false, grund: "aucun onglet « 📄 » (Verträge & Zahlungen) dans la barre du cockpit", reiter: bs.map((x) => n(x.textContent)) };
+      if (!b.classList.contains("on")) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); }
+      return { ok: true, label: n(b.textContent), reiter: bs.map((x) => n(x.textContent)) };
     });
     if (!reiter.ok) return { statut: "BLOCKED", lu: { aktiv: nav.aktiv, reiter: reiter.reiter }, grund: reiter.grund };
-    await warten(1500);
+    //  Le FAIT, pas une duree : l onglet 📄 porte `on` et le squelette est parti.
+    const reiterAn = await aufFaktWarten(page, (p) => p.evaluate(() => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const b = [...document.querySelectorAll(".uk-bereich .seg2 button")].find((x) => n(x.textContent).startsWith("\u{1F4C4}"));
+      return !!(b && b.classList.contains("on")) && !document.querySelector(".uk-bereich .skel-karte");
+    }), 30, 500);
+    if (!reiterAn.ok) return { statut: "BLOCKED", lu: { aktiv: nav.aktiv, reiter: reiter.reiter },
+      grund: "l onglet « 📄 Verträge & Zahlungen » a ete clique mais n est pas devenu actif (ou le cockpit est reste sur son squelette) en 30 s" };
 
     //  La vue des contrats se repere par le pictogramme 📄 de son en-tete.
     const lesen = () => page.evaluate(() => {
