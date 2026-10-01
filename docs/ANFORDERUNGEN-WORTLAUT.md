@@ -6216,7 +6216,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    simultanés suit donc la mémoire libre, mesurée et écrite, jamais un nombre
    décidé d'avance.]
 
-« 5. on est entrain de le creer normailement une fenetre devrais travailler dessus.. 6. oui personne a part entiere rien avoir avec le teamleiter...j ai tout preciser dans le concept.  7. passe egalment pat lui . 9. oui 10. teamleiter , admin et geschäftführer. 8.non . Attention le qualitätsmanager n est pas le teamleiter..tout ces roles et ses droit sont exactement decrit dans le concept. 11..selon ton vorschlag » (01.10.2026, vers 10h20, Wilfrid, CEO, en réponse aux sept questions du §21 du concept du Qualitätsmanager, posées en liste numérotée par la fenêtre 1)
+« 5. on est entrain de le creer normailement une fenetre devrais travailler dessus.. 6. oui personne a part entiere rien avoir avec le teamleiter...j ai tout preciser dans le concept.  7. passe egalment pat lui . 9. oui 10. teamleiter , admin et geschäftführer. 8.non . Attention le qualitätsmanager n est pas le teamleiter..tout ces roles et ses droit sont exactement decrit dans le concept. 11..selon ton vorschlag » (01.10.2026, vers 10h15, Wilfrid, CEO, en réponse aux sept questions du §21 du concept du Qualitätsmanager, posées en liste numérotée par la fenêtre 1)
 
 [→ (286) LE PROFIL QUALITÄTSMANAGER EST TRANCHÉ, ET LE CONCEPT FAIT FOI POUR
    LE RESTE. Les numéros de Wilfrid sont ceux de la LISTE NUMÉROTÉE que la
@@ -6250,7 +6250,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    cloche adressée à un profil que la Dispo ne connaît pas n'atterrit chez
    personne.]
 
-« repond a ces question selon ton vorschlg..mais tu dois savoir que le Qualitatmanager n est pas un teamleiter..il ne donne pas d ordre il vorschlagen ..il n est pas teamleiter...ses droit et limites seresume au concept..le reste tranche selon  le concept..et s il ya des decision prend selon tes vorschlag » (01.10.2026, vers 10h40, Wilfrid, CEO, sur les deux questions restées ouvertes après la clause 286 : l'écran d'atterrissage du Qualitätsmanager, et la portée de la réponse (10) sur la file de décision)
+« repond a ces question selon ton vorschlg..mais tu dois savoir que le Qualitatmanager n est pas un teamleiter..il ne donne pas d ordre il vorschlagen ..il n est pas teamleiter...ses droit et limites seresume au concept..le reste tranche selon  le concept..et s il ya des decision prend selon tes vorschlag » (01.10.2026, vers 10h21, Wilfrid, CEO, sur les deux questions restées ouvertes après la clause 286 : l'écran d'atterrissage du Qualitätsmanager, et la portée de la réponse (10) sur la file de décision)
 
 [→ (287) LE QUALITÄTSMANAGER PROPOSE, IL N'ORDONNE PAS, ET LE CONCEPT TRANCHE
    LE RESTE. Wilfrid délègue les deux questions restantes, avec une borne qui
@@ -6288,7 +6288,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    ils voient ». Ni seconde file, ni seconde table de droits, ni copie de la
    liste des vues dans un filtre.]
 
-« il ya rien a repondre a l DB...j etais juste entrain de demander quel sont les reforme a faire dans l app pour tenir les 19 point c est tout...il ya ren a repondre a la DB » (01.10.2026, vers 11h00, Wilfrid, CEO, en réponse aux décisions 12 à 20 de la liste de la fenêtre 1, dont cinq portaient sur une déclaration à envoyer à la Deutsche Bahn)
+« il ya rien a repondre a l DB...j etais juste entrain de demander quel sont les reforme a faire dans l app pour tenir les 19 point c est tout...il ya ren a repondre a la DB » (01.10.2026, vers 10h24, Wilfrid, CEO, en réponse aux décisions 12 à 20 de la liste de la fenêtre 1, dont cinq portaient sur une déclaration à envoyer à la Deutsche Bahn)
 
 [→ (288) IL N'Y A AUCUNE DÉCLARATION À ENVOYER À LA DEUTSCHE BAHN, ET IL N'Y
    EN A JAMAIS EU. La demande de Wilfrid était, et reste, une seule chose :
@@ -6318,7 +6318,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    référence du § 3 ArbZG et qui détient la dérogation du § 14, et qui peut
    SAISIR une non-conformité, qui n'est pas qui peut la clore.]
 
-« de 21 a 57 tu tranche selon ton vorschlag » (01.10.2026, vers 11h15, Wilfrid, CEO, sur les trente-sept décisions restantes de la liste de la fenêtre 1 : le Leistungsnachweis digital, l'argent et les règles de la maison, les menus et la conception)
+« de 21 a 57 tu tranche selon ton vorschlag » (01.10.2026, vers 10h29, Wilfrid, CEO, sur les trente-sept décisions restantes de la liste de la fenêtre 1 : le Leistungsnachweis digital, l'argent et les règles de la maison, les menus et la conception)
 
 [→ (289) LES TRENTE-SEPT DÉCISIONS SONT PRISES, ÉCRITES, ET CHACUNE DIT SON
    PRIX DE RETOUR. Elles vivent dans `docs/DECISIONS-21-57-TRANCHEES-2026-10-01.md`,
@@ -6352,7 +6352,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    du retour en arrière. C'est la condition sous laquelle une délégation de
    cette taille se prend sans trahir celui qui la donne.]
 
-« Le concept smart : garder les dix-sept dimensions, ou revenir aux sept. garder les sept..version 1 » (01.10.2026, vers 11h30, Wilfrid, CEO, renversant la décision 57 que la fenêtre 1 venait de prendre sur délégation)
+« Le concept smart : garder les dix-sept dimensions, ou revenir aux sept. garder les sept..version 1 » (01.10.2026, vers 10h34, Wilfrid, CEO, renversant la décision 57 que la fenêtre 1 venait de prendre sur délégation)
 
 [→ (290) LE CONCEPT SMART REVIENT À SES SEPT DIMENSIONS, ET C'EST LA VERSION 1
    QUI FAIT FOI. La fenêtre 1 avait tranché l'inverse une heure plus tôt, en
@@ -6384,7 +6384,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    s'était trompé : la fiche porte la réponse de Wilfrid et dit pourquoi la
    précédente était fausse, au lieu d'être réécrite en silence.]
 
-« ok gere tout et execute tout...tu peut lancer les agent sonnet 5.5 et opus 5  si u le juges neccessaire » (01.10.2026, vers 12h00, Wilfrid, CEO, après l'état des dix-huit updates et des sept concepts rendu par la fenêtre 1)
+« ok gere tout et execute tout...tu peut lancer les agent sonnet 5.5 et opus 5  si u le juges neccessaire » (01.10.2026, vers 11h29, Wilfrid, CEO, après l'état des dix-huit updates et des sept concepts rendu par la fenêtre 1)
 
 [→ (291) LA FENÊTRE 1 GÈRE TOUT ET EXÉCUTE TOUT, ET ELLE LANCE LES AGENTS
    QU'ELLE JUGE NÉCESSAIRES. La délégation est entière sur l'exécution : les
@@ -6410,7 +6410,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    contrôle ① de `migrations-wache.mjs` à réécrire, parce que le registre
    qu'il lit est mort depuis le 13.09 ; `schema-vergleich.mjs` dans la chaîne.]
 
-« corrige fait tt le neccessaire pour tt corriger » (01.10.2026, vers 13h10, Wilfrid, CEO, en réponse aux trois points que la fenêtre 1 lui avait remis : M1 sans mesure, la preuve d'écran en production refusée à la fenêtre 2, la chaîne push posée à deux objets sur dix-neuf)
+« corrige fait tt le neccessaire pour tt corriger » (01.10.2026, vers 11h56, Wilfrid, CEO, en réponse aux trois points que la fenêtre 1 lui avait remis : M1 sans mesure, la preuve d'écran en production refusée à la fenêtre 2, la chaîne push posée à deux objets sur dix-neuf)
 
 [→ (292) LES TROIS POINTS SE CORRIGENT, ET LA FENÊTRE 1 FAIT CE QU'IL FAUT
    POUR CHACUN. L'ordre couvre nommément les trois actes qui attendaient :
@@ -6426,7 +6426,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    refuse se remet à Wilfrid avec sa commande exacte, comme ce matin pour les
    quatre migrations ; et rien ne se pose en production avant le staging.]
 
-« non laisse la db c est pas urgent » (01.10.2026, vers 14h00, Wilfrid, CEO, à la fenêtre 3, qui venait de recevoir son « oui prends la carte R1 à R17 » et l'avait commencée ; rapporté mot pour mot par la fenêtre 3 à la fenêtre 1, qui l'inscrit)
+« non laisse la db c est pas urgent » (01.10.2026, vers 12h08, Wilfrid, CEO, à la fenêtre 3, qui venait de recevoir son « oui prends la carte R1 à R17 » et l'avait commencée ; rapporté mot pour mot par la fenêtre 3 à la fenêtre 1, qui l'inscrit)
 
 [→ (295) LA CARTE DES RÉFORMES R1 À R17 N'EST PAS URGENTE ET SE LAISSE. Le
    « oui » donné quelques minutes plus tôt est retiré par le même, et la
@@ -6439,7 +6439,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    sont réservés par la fenêtre 6 pour les deux ordres reçus sur le
    Schicht-Detail et le Baustellenkasten.]
 
-« tu dois egalement deja toucher les mission les missions S7, S8, L5, L3b, L6, B1, B3, K2, K3  la carte a carte R1 à R17 c est apres a la fin c est pas urgent » (01.10.2026, vers 14h05, Wilfrid, CEO, après l'inventaire des Anforderungen depuis lundi, dont le §5 listait ces neuf missions comme « pas touché »)
+« tu dois egalement deja toucher les mission les missions S7, S8, L5, L3b, L6, B1, B3, K2, K3  la carte a carte R1 à R17 c est apres a la fin c est pas urgent » (01.10.2026, vers 12h09, Wilfrid, CEO, après l'inventaire des Anforderungen depuis lundi, dont le §5 listait ces neuf missions comme « pas touché »)
 
 [→ (296) LES NEUF MISSIONS ÉCRITES ET JAMAIS LANCÉES SE LANCENT, ET LA CARTE
    R1 À R17 VIENT APRÈS, À LA FIN. S7 (Machbarkeit prüfen), S8 (Faktenraum et
@@ -6456,7 +6456,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    un ordre nommé de Wilfrid. La carte des réformes R1 à R17 passe en dernier,
    après ces neuf, et n'est pas urgente (clause 295).]
 
-« tout doit se faire en parallele..meme avec des agents sonnet 5,5 ou opus 5 » (01.10.2026, vers 14h10, Wilfrid, CEO, après la clause 296, pendant que la machine portait 486 Mo libres et dix-huit processus node)
+« tout doit se faire en parallele..meme avec des agents sonnet 5,5 ou opus 5 » (01.10.2026, vers 12h10, Wilfrid, CEO, après la clause 296, pendant que la machine portait 486 Mo libres et dix-huit processus node)
 
 [→ (297) TOUT SE FAIT EN PARALLÈLE, PAR DES AGENTS SONNET 5.5 OU OPUS 5. Les
    neuf missions de la clause 296 ne s'enchaînent pas, elles se lancent
@@ -6470,7 +6470,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    créneau de mémoire quand elle ne l'est pas ; dans les deux cas rien ne
    pousse, et la fenêtre 1 seule fusionne.]
 
-« mm les vingt deux des trente sept décisions déléguées, et deux branches de correctif prêtes depuis le 29 et le 30.09, jamais jugées. doivent etre faite n parrallele..u peux partager le boulot aux autre fenetres ..ils peuvent utiliser des agent sonnet 5.5 ou opus.. tout ce qui n a pas encore ete toucher doit etre fait...en parrallele » (01.10.2026, vers 14h15, Wilfrid, CEO, en lisant le §5 de l'inventaire des Anforderungen)
+« mm les vingt deux des trente sept décisions déléguées, et deux branches de correctif prêtes depuis le 29 et le 30.09, jamais jugées. doivent etre faite n parrallele..u peux partager le boulot aux autre fenetres ..ils peuvent utiliser des agent sonnet 5.5 ou opus.. tout ce qui n a pas encore ete toucher doit etre fait...en parrallele » (01.10.2026, vers 12h12, Wilfrid, CEO, en lisant le §5 de l'inventaire des Anforderungen)
 
 [→ (298) TOUT CE QUI N'A PAS ÉTÉ TOUCHÉ SE FAIT, EN PARALLÈLE, ET LE TRAVAIL
    SE PARTAGE ENTRE LES FENÊTRES, QUI PEUVENT LANCER DES AGENTS. Les vingt-deux
@@ -6491,7 +6491,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    seule fusionne. Les décisions 24, 25, 33, 34, 45, 53 ne demandent aucun
    code et sont tenues telles quelles.]
 
-« peut on faire certain autre tache d un autre ordi? » puis « en mme temps que cet ordi..je me connecte avec ce compte dans un autre ordi..qui a assez de ram...pour departager le boulot » (01.10.2026, vers 14h20, Wilfrid, CEO, pendant que la première machine portait moins de 500 Mo libres)
+« peut on faire certain autre tache d un autre ordi? » puis « en mme temps que cet ordi..je me connecte avec ce compte dans un autre ordi..qui a assez de ram...pour departager le boulot » (01.10.2026, vers 12h15, Wilfrid, CEO, pendant que la première machine portait moins de 500 Mo libres)
 
 [→ (299) UN DEUXIÈME ORDINATEUR PARTAGE LE TRAVAIL, AVEC LE MÊME COMPTE, EN
    MÊME TEMPS. Ce qui s'y fait : la chaîne complète que la première machine ne
