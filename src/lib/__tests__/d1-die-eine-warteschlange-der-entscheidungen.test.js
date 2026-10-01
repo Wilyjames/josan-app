@@ -113,6 +113,12 @@ function weltAC23(zusatz = {}) {
     lnUnterschriftFehlt: [],
     lnRuecklaufZuPruefen: [],
     lnZuordnungAbweichung: [],
+    // 01.10.2026 · S1 (Wortlaut 274) — LA VINGT-DEUXIÈME SOURCE. Même raison
+    // que les six du Postfach : un monde entièrement mesuré répond à TOUTES les
+    // sources, et une liste vide EST une réponse — « aucune obligation n'est
+    // découverte avant une affectation ». L'oublier ici rendrait
+    // « nicht gemessen » et le banc du tri le dirait aussitôt.
+    pflichtVorEinsatz: [],
     akten: [],
     ...zusatz,
   };
@@ -136,12 +142,24 @@ describe("① la file reprend les huit sortes d'eskalationen et ferme les huit m
   // aucune règle, elle entre comme SOURCE de `ln_fehlt`. Le compte reste
   // exact et fermé ; ce qui change, c'est sa valeur, et chaque règle neuve
   // doit DIRE d'où elle vient, sinon ce banc rougit.
-  it("vingt et une règles, pas une de plus, pas une de moins", () => {
-    expect(ENTSCHEIDUNG_REGELN.length).toBe(21);
+  // 01.10.2026 · S1 (Wortlaut 274) — VINGT-DEUX. Le registre des obligations
+  // ajoute UNE règle, `pflicht_vor_einsatz`, et pas six : ses six familles
+  // d'obligations produisent UN seul fait (« une obligation applicable n'est
+  // pas couverte avant une affectation »), et la famille voyage dans la ligne.
+  // La garde ne faiblit pas, elle se précise : le code neuf est nommé ici, sa
+  // provenance est exigée, et une seconde règle du registre arrivée par
+  // accident rougirait toujours.
+  it("vingt-deux règles, pas une de plus, pas une de moins", () => {
+    expect(ENTSCHEIDUNG_REGELN.length).toBe(22);
     const codes = ENTSCHEIDUNG_REGELN.map((r) => r.regel);
-    expect(new Set(codes).size, "deux règles portent le même code").toBe(21);
+    expect(new Set(codes).size, "deux règles portent le même code").toBe(22);
     expect(codes, "la règle de l'update 16 manque")
       .toContain("lohn_abrechnung_ungesehen");
+    // La règle du registre des obligations : UNE, nommée, et qui dit d'où elle
+    // vient. Une deuxième `wortlaut-274` serait une seconde vérité.
+    const registre = ENTSCHEIDUNG_REGELN.filter((r) => r.herkunft === "wortlaut-274");
+    expect(registre.map((r) => r.regel)).toEqual(["pflicht_vor_einsatz"]);
+    expect(regelVon("pflicht_vor_einsatz").quellen).toEqual(["pflichtVorEinsatz"]);
     // Les cinq du Postfach, nommées une par une : une sixième arrivée par
     // accident ne passerait pas.
     const postfach = ENTSCHEIDUNG_REGELN.filter((r) => r.herkunft === "wortlaut-266");
@@ -254,9 +272,9 @@ describe("② une source muette dit « nicht gemessen », jamais zéro", () => {
     expect(quelleLesen([]).art).toBe("liste");
   });
 
-  it("un monde vide rend VINGT ET UNE « nicht gemessen », et aucun fait", () => {
+  it("un monde vide rend VINGT-DEUX « nicht gemessen », et aucun fait", () => {
     const f = entscheidungen({ jetzt: JETZT });
-    expect(f.length).toBe(21);
+    expect(f.length).toBe(22);
     expect(f.every((e) => e.nichtGemessen)).toBe(true);
     expect(f.every((e) => e.anzahl === null)).toBe(true);
     for (const e of f) expect(e.text).toContain(NICHT_GEMESSEN);

@@ -357,8 +357,13 @@ function pflichtenDokumente({ objekt, taetigkeit, zeitraum, quellen, jetzt }) {
         einheit: "Person", tage: null, sids: null },
       regel: regelVonDomaene({
         quelle: "src/modules/verwaltung/logic.js",
-        bezeichnung: t.pflicht ? "Pflichtnachweis für alle Funktionen"
-          : "Voraussetzung für bestimmte Funktionen",
+        // LE NOM D'UNE RÈGLE EST TECHNIQUE, PAS UNE PHRASE D'ÉCRAN. Il nomme
+        // le CHAMP du domaine qui décide — c'est ce qu'un lecteur de l'audit
+        // doit pouvoir retrouver dans le code. Aucun écran ne le peint : la
+        // phrase que l'usager lit vient de `DECKUNG_SATZ`, traduite en six
+        // langues. Une prose allemande ici finirait affichée un jour.
+        bezeichnung: t.pflicht ? "dokumentTyp.pflicht"
+          : "dokumentTyp.voraussetzungFuerFunktionen",
         autoritaet,
         bedingungen: t.pflicht ? ["pflicht"]
           : betroffeneFunktionen(t, fnArg === undefined ? null : fnArg),
@@ -419,7 +424,7 @@ function pflichtenQualifikation({ objekt, taetigkeit, zeitraum, quellen, jetzt }
         einheit: "Funktion", tage: null, sids: null },
       regel: regelVonDomaene({
         quelle: "src/lib/planungsAssistent.js",
-        bezeichnung: "FUNKTION_SCHEIN",
+        bezeichnung: "planungsAssistent.FUNKTION_SCHEIN",
         bedingungen: noetig ? [...noetig] : [],
       }),
       nachweisVerlangt: noetig
@@ -473,7 +478,7 @@ function pflichtenUnterweisung({ objekt, taetigkeit, zeitraum, quellen, jetzt })
         einheit: "Unterweisung", tage: null, sids: null },
       regel: regelVonDomaene({
         quelle: "src/lib/unterweisung-stand.js",
-        bezeichnung: "unterweisungStand",
+        bezeichnung: "unterweisungStand.ablaufAm",
         bedingungen: [st.stand],
       }),
       nachweisVerlangt: { art: PFLICHT_ART.UNTERWEISUNG, id, titel: titel || null,
@@ -495,7 +500,7 @@ function pflichtenUnterweisung({ objekt, taetigkeit, zeitraum, quellen, jetzt })
  *  déjà les attentes (et `null` quand le plan n'a pas été lu) ; `deckung` rend
  *  déjà leur état. On les reçoit, et on les traduit dans la forme du §4 — une
  *  seconde lecture divergerait au premier correctif du Postfach. */
-function pflichtenLeistungsnachweis({ zeitraum, quellen }) {
+function pflichtenLeistungsnachweis({ quellen }) {
   const grenzen = [];
   const erwartungen = LISTE(quellen.lnErwartungen);
   if (erwartungen === null) {
@@ -635,7 +640,7 @@ function pflichtenCheckliste({ objekt, zeitraum, quellen }) {
         einheit: "Checkliste", tage: null, sids: null },
       regel: regelVonDomaene({
         quelle: "src/lib/checkliste.js",
-        bezeichnung: "Checkliste der AKTE (Klausel 235)",
+        bezeichnung: "checkliste.akte (Klausel 235)",
       }),
       nachweisVerlangt: { art: PFLICHT_ART.CHECKLISTE, gesamt, offen },
       frist: iso(c.frist) ? { am: iso(c.frist), grund: "checkliste" } : null,
