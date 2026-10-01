@@ -25,6 +25,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { writeFileSync, mkdirSync } from "node:fs";
+import process from "node:process";
 import { join, dirname } from "node:path";
 import { fileURLToPath } from "node:url";
 import { liste as leserListe, fuerObjekt } from "../../../lib/dokument/leser.js";
