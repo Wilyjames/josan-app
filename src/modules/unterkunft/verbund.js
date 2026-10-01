@@ -41,7 +41,12 @@
 //  rend un FAIT que chaque dossier affiche à côté des siens, et il le nomme
 //  comme tel pour que personne n'additionne deux fois les mêmes 500 €.
 // ============================================================
-import { clean, gleicherName } from "../../lib/format.js";
+// `euro` et pas un montant composé à la main : règle n°91. Un montant écrit
+// à la main finit par sortir avec un point décimal ou sans son espace, selon
+// l'endroit, et un montant mal écrit dans une phrase qui parle d'argent se
+// lit comme une erreur de calcul. C'est le banc n91-euro-in-den-texten qui
+// m'a repris, sur ce fichier même, le jour où je l'ai écrit.
+import { clean, euro, gleicherName } from "../../lib/format.js";
 import { naehe } from "../../lib/geo.js";
 import { betragDerAnfrage, rund2 } from "../kraftstoff/logic.js";
 import { tageInFolge } from "./entscheidung.js";
@@ -198,7 +203,7 @@ export function verbundSignal({ verbund = null, tankEuro = null, regeln = null }
   const kosten = betrag != null && betrag >= P.tankAufmerksamkeitAbEuro
     && tage >= P.tankAufmerksamkeitAbTagen;
   if (kosten)
-    gruende.push(`Tank über den ganzen Einsatz (${wo}): ${betrag.toFixed(2).replace(".", ",")} €`
+    gruende.push(`Tank über den ganzen Einsatz (${wo}): ${euro(betrag)}`
       + ` für ${tage} Tag(e) — je Baustelle einzeln bleibt jeder Betrag unter der Schwelle`);
   const aktiv = ruhe || kosten;
   const stark = aktiv && (ruhe || (betrag != null && betrag >= P.tankHochAbEuro));
