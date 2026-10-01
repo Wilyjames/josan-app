@@ -20,13 +20,27 @@ Condition d'un oui plus tard, et elle est entière : les deux mondes alignés ; 
 
 *Prix du retour :* une ligne dans `app_config.read_from`. La décision est bon marché à défaire, c'est son application qui coûte.
 
-## 2. Le désalignement des deux mondes
+## 2. Le désalignement des deux mondes — RÉPARÉ le 01.10.2026
 
-**Le staging reçoit les trois migrations manquantes avant tout autre pas sur ces tables, et rien d'autre ne se décide sur elles d'ici là.** Un staging qui ne porte pas la table qu'on prétend éprouver ne prouve rien : toute recette documentaire du registre y serait un faux vert.
+**Le staging reçoit les trois migrations manquantes avant tout autre pas sur ces tables.** Un staging qui ne porte pas la table qu'on prétend éprouver ne prouve rien : toute recette documentaire du registre y serait un faux vert.
 
-Je ne les applique pas moi-même, et ce n'est pas une prudence de forme : appliquer une migration sur un monde est une écriture, elle appartient à Wilfrid, et mon instruction d'ouverture l'interdit sur TOUS les mondes. Les trois fichiers sont prêts dans `supabase/migrations/` et chacun porte sa propre vérification.
+**C'est fait, sur l'ordre exprès de Wilfrid (« applique les trois migrations sur staging »), et par la porte de la maison** : `scripts/v10/balayage/migration-anwenden.mjs`, qui n'écrit rien sans le mot `--anwenden`. Les trois tables viennent en réalité de DEUX fichiers, et c'est une précision qui compte pour qui relira : `20260930120000_ln_postfach_abschluesse.sql`, puis `20261001010000_dokumentregister_tabellen_und_klassen.sql`, dans l'ordre de leurs horodatages. Chacun a été passé d'abord à blanc.
 
-*Prix du retour :* aucun. Une table additive de plus sur le staging n'enlève rien à personne, et aucune ne déverse quoi que ce soit.
+Relu par le SCHÉMA et non par la parole de l'outil, après chaque pose : les deux mondes portent désormais 222 tables chacun, les mêmes seize règles sur les trois tables, les mêmes dix index, les mêmes six politiques, la même classe `betrieb` avec la même clé KV d'origine, zéro ligne partout, et aucune table sans classe dans aucun des deux. `schema-vergleich.mjs` rend 0 : **les deux mondes s'accordent**.
+
+*Prix du retour :* aucun. Une table additive n'enlève rien à personne et ne déverse rien.
+
+## 7. Le registre des migrations est abandonné depuis le 13.09, dans les DEUX mondes
+
+**Il ne vaut plus comme preuve, et il ne faut pas le rafistoler.** Mesuré le 01.10 : `supabase_migrations.schema_migrations` s'arrête au 13.09.2026 des deux côtés, et les deux registres ne se ressemblent même pas (71 lignes en production, 97 en staging). Depuis deux semaines et demie, toute migration posée par l'outil de la maison manque à ce registre — le mien compris, et celles de ce matin aussi, avant moi.
+
+Ce n'est donc pas un accident d'aujourd'hui : c'est l'explication mécanique de « le registre ment ». Il dit ce que l'ancienne chaîne y écrivait, pas ce que la base porte.
+
+**Ce qui est décidé :** rien n'est inséré dans ce registre. Y écrire les lignes manquantes ferait croire que la chaîne officielle les a posées, c'est-à-dire fabriquerait une histoire pour faire taire un contrôle. La preuve d'une migration est son SCHÉMA, et la comparaison des deux mondes (décision 6) remplace le registre dans ce rôle.
+
+**Ce qui reste à décider, et qui n'est pas de ce concept :** la garde `scripts/v10/balayage/migrations-wache.mjs` lit ce registre pour son contrôle ①. Tant qu'il est mort, ce contrôle ne mesure rien. C'est à la fenêtre intégratrice d'en faire une mission, pas à moi de la bricoler au passage.
+
+*Prix du retour :* sans objet, rien n'est posé.
 
 ## 3. L'ordre des domaines de K2
 
@@ -60,4 +74,6 @@ Il ne répare rien, et c'est voulu : une comparaison qui corrigerait ce qu'elle 
 
 ## Ce qui reste à Wilfrid, et à lui seul
 
-Appliquer les trois migrations au staging (décision 2), parce que c'est une écriture sur un monde. Et dire, quand son conseil aura répondu, les durées de conservation de la décision 5.
+Dire, quand son conseil aura répondu, les durées de conservation de la décision 5. La décision 2 est exécutée : il l'a ordonnée le 01.10 et le staging porte les trois tables.
+
+Et la production garde sa règle : aucune migration ne s'y pose sans lui. Rien n'y a été écrit aujourd'hui par cette fenêtre, ni une table, ni une ligne, ni un réglage — elle n'a été que LUE.
