@@ -73,9 +73,16 @@ export default function MaAbweichungMelden({
   // `nkSichtbarFuer` demande à `akteurPerson` qui c'est, exactement comme la
   // saisie l'a écrit. Sans nom, elle ne rend rien — et c'est le bon sens du
   // tort : on ne montre rien plutôt que tout.
+  // 01.10.2026 — LES TROIS ÉTATS SE LISENT SUR LA DONNÉE, PAS SUR L'ÉTAT DE LA
+  //  REQUÊTE. `isLoading` et `isError` disent où en est le chargement ; ils ne
+  //  disent pas si la liste a été LUE. Un jour où la requête finirait sans
+  //  rendre un tableau, l'écran aurait annoncé « tu n'as rien signalé » pour
+  //  une liste que personne n'a lue — le quinzième faux vert de la maison.
+  //  `gelesen` est donc le FAIT : un tableau est arrivé.
+  const gelesen = Array.isArray(frage.data);
   const meine = useMemo(
-    () => nkSichtbarFuer(Array.isArray(frage.data) ? frage.data : [], { drole: "mitarbeiter", person: name }),
-    [frage.data, name],
+    () => nkSichtbarFuer(gelesen ? frage.data : [], { drole: "mitarbeiter", person: name }),
+    [gelesen, frage.data, name],
   );
 
   const vorschlag = useMemo(() => baustelleDesTages(weeks, name, heute), [weeks, name, heute]);
@@ -199,7 +206,7 @@ export default function MaAbweichungMelden({
       {/* CE QU'IL A SIGNALÉ, ET RIEN D'AUTRE. Trois états, jamais un zéro
           inventé : non lu, lu et vide, lu. */}
       <div className="mam-liste" data-anker="ma.abweichung.meine">
-        {frage.isLoading || frage.isError
+        {!gelesen
           ? <p className="mam-leer" data-anker="ma.abweichung.ungelesen">{tt("nicht gemessen")}</p>
           : meine.length === 0
             ? <p className="mam-leer" data-anker="ma.abweichung.keine">
