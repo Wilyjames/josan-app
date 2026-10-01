@@ -1,5 +1,13 @@
 # Mission K2 — Les domaines entrent au registre, et la couverture devient un moteur (phase K2 du concept v3)
 
+## À lire avant tout le reste : une proposition n'est pas un fait
+
+Aujourd'hui, AUCUNE proposition de rattachement n'est fabriquée par l'app. La file de confirmation existe depuis K1 et elle est vide : un Zeiger n'arrive dans cet état que si quelqu'un le pose lui-même avec `herkunft: "vorschlag"`. Tout rattachement que le registre porte en ce moment est un fait déjà saisi par un humain dans sa source (`herkunft: "quelle"`, `bestaetigt: true`).
+
+Le jour où K2 — ou K3 — produira des propositions, celui qui les lit doit savoir, à l'écran comme dans un export, qu'il lit une PROPOSITION et non un fait. Le modèle le refuse déjà et ne doit jamais être contourné : un Zeiger `bestaetigt: false` ne compte dans AUCUNE couverture, et `zeigerBeweisend(z)` (ouvert ET confirmé) est la seule porte d'entrée d'un Zeiger dans un calcul de preuve. Ne refiltre pas toi-même, et n'additionne jamais une proposition à une preuve « en attendant ».
+
+Ce qui en découle pour cette mission : une couverture qui deviendrait « couverte » grâce à une proposition non confirmée serait un faux vert, et c'est le défaut le plus grave que K2 puisse produire. Un paquet d'audit s'appuierait dessus.
+
 ## Ce qui fait foi
 Wortlaut 267 (« le datacenter … est la source de tout les document de tout les abteilung .. chaque autre abteilung n ont plus a faire des copie particulier mais pointe juste leur zeiger dans le document sur le datencenter »), 268 (l'app propose et prévient, l'humain décide, rien n'est inventé), 274, 276. Texte : `docs/KONZEPT-DATENCENTER-2026-09-30.md`, version 3, §8 (le moteur de couverture), §5 (le modèle), §13 (la phase K2 et sa condition de sortie). Lis-le EN ENTIER avant d'écrire une ligne, puis le concept DB (`docs/KONZEPT-DB-VERPFLICHTUNGSERKLAERUNG-2026-09-30.md`, R1, R5, R7, R8, R13, R16), parce que la couverture est ce qui permettra à un Nachweis-Paket de dire autre chose que « Deckung nicht bewertet ».
 
