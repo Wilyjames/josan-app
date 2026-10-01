@@ -11889,7 +11889,17 @@ input[type=month].inp{width:calc(15ch + 44px)}
    se lit d une main. Il n a pas de version deux colonnes : sur un ordinateur
    il se contente de se borner a la mesure de lecture, et rien ne s etale.
    ============================================================ */
-.sm{display:flex;flex-direction:column;gap:var(--sp-3);
+/* 311 . LE CONTENEUR DE CET ECRAN S APPELAIT .sm, ET .sm EST DEJA LE
+   MODIFICATEUR  petit bouton  de la ligne 76. Meme nom, meme specificite,
+   et ce bloc vient plus tard : il GAGNAIT. Mesure du 01.10 au navigateur,
+   sur trois ecrans, 85 petits boutons : tous rendus avec padding-left et
+   padding-right a ZERO la ou la ligne 76 ecrit 9px 13px, tous en
+   flex-direction:column, tous bornes a max-width:666,2px. C est ce que
+   Wilfrid voyait comme un mot colle au bord de son bouton. Le conteneur
+   porte donc le prefixe de sa propre famille, .sm-mappe, et plus le nom nu
+   d un modificateur partage. Aucune surcharge n a ete posee : une surcharge
+   aurait laisse la collision en place pour la prochaine classe .sm. */
+.sm-mappe{display:flex;flex-direction:column;gap:var(--sp-3);
  max-width:var(--lese);margin:0 auto;
  padding-left:var(--sicher-links);padding-right:var(--sicher-rechts)}
 .sm-kopf{display:flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap;
@@ -11987,7 +11997,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 
 /* LE TELEPHONE GARDE LE DERNIER MOT (meme doctrine que P0). */
 @media(max-width:430px){
- .sm{gap:var(--sp-2)}
+ .sm-mappe{gap:var(--sp-2)}
  .sm-fakten{grid-template-columns:minmax(0,1fr);gap:0}
  .sm-fakten dd{margin-bottom:var(--sp-2)}
  .sm-s-zeit{margin-left:0}

@@ -124,7 +124,7 @@ export default function SakraMappe({
   // ou la personne n'a pas de dossier. On ne rend PAS « aucune Schicht ».
   if (!mappe || mappe.gemessen !== true) {
     return (
-      <div className="sm" data-anker="sakra-mappe">
+      <div className="sm-mappe" data-anker="sakra-mappe">
         <div className="sm-kopf" data-anker="sakra-mappe-kopf">
           <h2 className="sm-titel">{tt("Heute")}</h2>
           {name ? <span className="sm-name">{name}</span> : null}
@@ -137,7 +137,7 @@ export default function SakraMappe({
   const gehe = (ziel) => { if (typeof onGehZu === "function") onGehZu(ziel); };
 
   return (
-    <div className="sm" data-anker="sakra-mappe">
+    <div className="sm-mappe" data-anker="sakra-mappe">
       <div className="sm-kopf" data-anker="sakra-mappe-kopf">
         <h2 className="sm-titel">{tt("Heute")}</h2>
         <span className="sm-datum" data-anker="sakra-mappe-datum">{jetztText || berlinDatum(mappe.tag)}</span>

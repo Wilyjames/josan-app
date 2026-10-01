@@ -151,10 +151,19 @@ describe("Wortlaut 311 ② · un seul `auto` pousse le groupe, au lieu de le dis
     // AVANT moi, d'une règle `.sm` qui n'a rien à voir avec les en-têtes (voir
     // le banc de la collision de classes). L'invariant est que le vainqueur
     // ne soit aucune de mes deux règles.
+    // `durch` rend `null` quand AUCUNE règle ne gagne, et c'est le cas depuis
+    // que la collision de `.sm` est levée : avant, le conteneur d'écran nommé
+    // `.sm` donnait une marge automatique à tous les petits boutons de l'app,
+    // même sur ordinateur. On accepte donc les deux : pas de vainqueur, ou un
+    // vainqueur qui n'est aucune de mes règles.
+    const horsDeMoi = (q, ou) => {
+      if (q === null || q === undefined) return;
+      expect(String(q), ou).not.toMatch(/sec-h/);
+    };
     for (const breite of GRANDS) {
       const m = gagnant([TETE, btn(["btn-ghost", "sm"], true)], breite);
-      expect(R.durch(m, "margin-left"), `à ${breite} px`).not.toMatch(/sec-h/);
-      expect(R.durch(gagnant([TETE, TITRE], breite), "flex"), `à ${breite} px`).not.toMatch(/sec-h/);
+      horsDeMoi(R.durch(m, "margin-left"), `marge du bouton à ${breite} px`);
+      horsDeMoi(R.durch(gagnant([TETE, TITRE], breite), "flex"), `flex du titre à ${breite} px`);
     }
     // et le spacer, lui, n'est caché que sur téléphone
     for (const breite of TELEPHONES) {
