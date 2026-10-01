@@ -181,7 +181,8 @@ describe("§14.2 · les moteurs transversaux, un chacun", () => {
 
   it("les cinq moteurs exposés ici répondent", () => {
     expect(rechteDienst.darf("plan", "master")).toBe(true);
-    expect(rechteDienst.fehler("plan", "lohn")).toMatch(/plan/);
+    // 01.10.2026 · clause 310 ④ : le refus nomme le domaine par le NOM de son écran (libellé de la matrice), plus par son identifiant technique.
+    expect(rechteDienst.fehler("plan", "lohn")).toContain("„Einsatztabelle“");
     expect(rechteDienst.fehler("plan", "master")).toBe(null);
     expect(typeof verlaufDienst.schreibe).toBe("function");
     expect(typeof meldungsDienst.zurueckziehen).toBe("function");
@@ -191,6 +192,6 @@ describe("§14.2 · les moteurs transversaux, un chacun", () => {
 
   it("un refus de droit nomme le profil ET le domaine — sinon il faut deviner", () => {
     expect(rechteDienst.fehler("bestaetigung", "lohn"))
-      .toBe("Lohnbuchhaltung darf im Bereich „bestaetigung“ nicht schreiben");
+      .toBe("Lohnbuchhaltung darf im Bereich „Bestätigungen (stellvertretend)“ nicht schreiben");
   });
 });

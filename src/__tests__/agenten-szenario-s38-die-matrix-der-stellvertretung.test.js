@@ -116,7 +116,8 @@ describe("S38 ② les trois portes de la Bestätigung lisent la surcharge", () =
       const fehler = await def.rechte({ ...ctx, schreibRechte: OHNE }, rechteDienst);
       expect(fehler).toBeTruthy();
       expect(fehler).toContain("Teamleiter");
-      expect(fehler).toContain("bestaetigung");
+      // 01.10.2026 · clause 310 ④ : le refus nomme le domaine par le NOM de son écran (libellé de la matrice), plus par son identifiant technique.
+      expect(fehler).toContain("„Bestätigungen (stellvertretend)“");
     });
 
     it(`${name} : APRÈS l'octroi, la porte s'ouvre — c'est la promesse de 07 h 57`, async () => {
@@ -249,7 +250,7 @@ describe("S38 ⑤ le refus parle au bouton, à l'écran et au réseau", () => {
 
   it("la réponse réseau, elle, parlait déjà — et elle nomme le domaine", () => {
     expect(rechteDienst.fehler("bestaetigung", "teamleiter", OHNE))
-      .toContain("Bereich „bestaetigung“");
+      .toContain("Bereich „Bestätigungen (stellvertretend)“");
     expect(rechteDienst.fehler("bestaetigung", "teamleiter", NACH_OKTROI)).toBeNull();
   });
 });
