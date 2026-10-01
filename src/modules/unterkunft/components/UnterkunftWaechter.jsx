@@ -37,17 +37,19 @@
 //  doublon de la PORTE (le dernier mot, même entre deux onglets).
 // ============================================================
 import { useEffect, useRef } from "react";
-import { useQuery } from "@tanstack/react-query";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import {
   unterkunftRepository, unterkunftZuordnungRepository,
-  unterkunftEntscheidungRepository, unterkunftEntscheidungRegelnRepository, UNTERKUNFT_QK,
+  unterkunftEntscheidungRepository, unterkunftEntscheidungRegelnRepository,
+  UNTERKUNFT_QK,
 } from "../repository.js";
 import { kraftstoffRepository } from "../../kraftstoff/repository.js";
 import { fahrgemeinschaftenRepository, fgVorschlagRepository } from "../../fahrgemeinschaft/repository.js";
 import { distanzRepository, DISTANZ_QK } from "../../einsatzsteuerung/repository.js";
 import { notificationsRepository } from "../../notifications/repository.js";
-import { pruefungLauf, kandidatSchluessel, PRUEFUNG_AKTEUR } from "../pruefung.js";
+import { pruefungLauf, kandidatSchluessel, PRUEFUNG_AKTEUR,
+  laufFassen, UNTERKUNFT_LAUF_QK } from "../pruefung.js";
 import { regelMitKraftstoff } from "../entscheidung.js";
 import { useVerbrauchEinstellungen } from "../../fuhrpark/hooks.js";
 
@@ -83,6 +85,7 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
     queryFn: () => distanzRepository.lesen(), enabled: !!aktiv });
   const verbrauch = useVerbrauchEinstellungen();
 
+  const qc = useQueryClient();
   const getan = useRef(new Set());
   const zuletzt = useRef("");
 
@@ -108,7 +111,18 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
       fgVorschlaege: (qFgV.isSuccess && qFgV.data) || [],
     });
 
-    // UN TOUR QUI N'A RIEN LU NE FAIT RIEN, et c'est la couche pure qui le dit.
+    // LE TOUR SE DIT, MEME QUAND IL NE FAIT RIEN — et surtout quand il ne
+    // fait rien. Trouve a l ecran le 01.10 a 23 h 30 : sans cela, « aucun
+    // candidat inscrit » ne se distingue pas de « le veilleur n a pas
+    // tourne », et le compte rendu que j avais bati mourait dans cette
+    // fonction. La porte ecrase l etat courant et n ecrit PAS au Verlauf : le
+    // registre des actes humains ne doit pas etre noye par le battement d une
+    // machine. 02.10 : il ne va plus dans un MAGASIN non plus — trois gardes
+    // de la maison l ont refuse, et elles avaient raison (voir la note de
+    // repository.js). Il vit dans le cache de session, aussi longtemps que le
+    // fait qu il rapporte.
+    qc.setQueryData(UNTERKUNFT_LAUF_QK, laufFassen(lauf));
+    // UN TOUR QUI N A RIEN LU NE FAIT RIEN, et c est la couche pure qui le dit.
     if (!lauf.praemissen.tragfaehig || kandidatenAlle === null) return;
 
     // LA SIGNATURE DU MONDE : sans elle, chaque écriture relance l'effet, qui
@@ -164,7 +178,7 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
       await notificationsRepository.raeumeAuf({ praefix: UK_PRUEFUNG_PRAEFIX,
         typen: ["unterkunft_pruefung_kandidat"], sollIds: lot.map((n) => n.id) });
     })().catch((e) => console.warn("[unterkunft] Prüfung im Hintergrund", e));
-  }, [aktiv, weeks, mitarbeiter, baustellenAdr, kraftstoffWerte, verbrauch,
+  }, [qc, aktiv, weeks, mitarbeiter, baustellenAdr, kraftstoffWerte, verbrauch,
     qU.isSuccess, qU.data, qZ.isSuccess, qZ.data, qK.isSuccess, qK.data,
     qR.isSuccess, qR.data, qLt.isSuccess, qLt.data, qD.isSuccess, qD.data,
     qFg.isSuccess, qFg.data, qFgV.isSuccess, qFgV.data]);

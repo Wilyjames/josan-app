@@ -30,35 +30,17 @@
 import { useState, useRef } from "react";
 import {
   geoTakt, geoFortschritt, fehlendeStrecken, GEO_ERGEBNIS, GEO_PAUSE_MS,
-  DISTANZ_QUELLE, DISTANZ_LAGE,
+  DISTANZ_QUELLE,
 } from "../logic.js";
 import { distanzRepository } from "../repository.js";
-import { geocode, hav } from "../../../lib/geo.js";
+import { holenMitQuelle } from "../strecke-holen.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 import DistanzKorrektur from "./DistanzKorrektur.jsx";
 
-/** Une distance, ET SA SOURCE. C'est la seule différence avec `distanceKm`,
- *  et c'est toute la différence. */
-async function holenMitQuelle(strecke) {
-  const A = await geocode(strecke.von);
-  if (!A) return { km: null, grund: "Startadresse nicht gefunden" };
-  const B = await geocode(strecke.nach);
-  if (!B) return { km: null, grund: "Zieladresse nicht gefunden" };
-  try {
-    const r = await fetch("https://router.project-osrm.org/route/v1/driving/"
-      + `${A.lon},${A.lat};${B.lon},${B.lat}?overview=false`);
-    const j = await r.json();
-    if (j && j.routes && j.routes[0]) {
-      return { km: Math.round(j.routes[0].distance / 100) / 10,
-        quelle: DISTANZ_QUELLE.ROUTE, lage: DISTANZ_LAGE[DISTANZ_QUELLE.ROUTE] };
-    }
-  } catch { /* on retombe, mais on le DIT */ }
-  // Le repli. Il donne un nombre utilisable — il ne donne pas le droit de
-  // classer quelqu'un devant un autre, et la case le porte.
-  return { km: Math.round(hav(A, B) * 1.3 * 10) / 10,
-    quelle: DISTANZ_QUELLE.LUFTLINIE, lage: DISTANZ_LAGE[DISTANZ_QUELLE.LUFTLINIE] };
-}
-
+// `holenMitQuelle` a quitte ce fichier le 02.10 (clause 341) : l ecran
+// Unterkunft a besoin du MEME savoir pour enregistrer le releve qu un homme
+// y demande, et deux copies d un meme fait divergent au premier correctif.
+// Il vit maintenant dans ../strecke-holen.js, avec son en-tete d origine.
 const mmss = (s) => `${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`;
 
 export default function GeoLauf({ matrix, mitarbeiter, baustellen, tt, toast, onErfassen,

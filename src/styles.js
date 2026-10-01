@@ -13437,6 +13437,10 @@ input[type=month].inp{width:calc(15ch + 44px)}
 
 /* -- LES PARAMETRES DE LA CLAUSE 224. Chaque chiffre porte sa marque ;
       un seul geste les ouvre, et il fait 44 px. -- */
+/* -- WORTLAUT 322 : le bandeau du dernier tour automatique. En colonne, avec
+      des mots qui peuvent etre longs (les noms ecartes) : ils passent a la
+      ligne au lieu d elargir l ecran. -- */
+.uke-lauf{display:flex;flex-direction:column;gap:2px;min-width:0;overflow-wrap:break-word}
 .uke-param{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
 .uke-param-auf{min-height:var(--tap);padding-left:var(--sp-3);padding-right:var(--sp-3);
  align-self:flex-start}
@@ -13571,7 +13575,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 /* 02.10.2026 : le bloc « Neu bewerten » d un cas de logement portait une
    classe que la feuille ne definissait pas (banc design.klassen-existieren) :
    la pastille, les motifs et l historique se posaient sans ecart. */
-.uke-neubewertung{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-2);min-width:0}
+.uke-neubewertung{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-2);min-width:0;overflow-wrap:break-word}
 .uke-beduerfnisse{display:flex;flex-wrap:wrap;gap:var(--sp-2);font-size:var(--t-klein)}
 .uke-beduerfnisse>.chk{min-height:var(--tap);display:flex;align-items:center;gap:var(--sp-1)}
 .uke-chk{min-width:var(--tap);min-height:var(--tap);margin:0}
@@ -14105,20 +14109,14 @@ input[type=month].inp{width:calc(15ch + 44px)}
    haut dans ce fichier).
    La regle est bornee a screen : le plan imprime garde son ordre.
    MESURE : 1775 px avant le plan, puis 539 px, soit 66 pour cent. */
-@media screen and (max-width:620px){
- .content>div:has(>.wm){display:flex;flex-direction:column}
- .content>div:has(>.wm)>.plan-toolbar{order:1}
- .content>div:has(>.wm)>.fsearch{order:2}
- .content>div:has(>.wm)>.wm{order:3}
- .content>div:has(>.wm)>*{order:4}
- /* 02.10.2026 · Wortlaut 338 : « sur le tel le plannungsassistant vient apres
-    le planning ca doit rester en haut comme avant ». La regle ci-dessus
-    renvoie derriere le plan tout ce qu elle ne nomme pas ; le panneau du
-    Planungsassistent (clauses 332 et 333) est ne apres elle et tombait donc
-    en bas. Il n est pas un bandeau d analyse : c est l outil qui remplit le
-    plan. Il passe devant le plan, juste apres la barre. */
- .content>div:has(>.wm)>.pa2{order:2}
-}
+/* 02.10.2026 · Wortlaut 344 : « tout l ensemble doit etre en haut du planning
+   sur le tel ». La regle qui se tenait ici rangeait, au telephone, le plan
+   devant et l analyse derriere (order 1 a 4 sur les enfants du conteneur).
+   Wilfrid l a vue sur son telephone et la refuse : la carte Frage an Josan,
+   la Planungsqualitaet, la Entfernungs-Matrix, la correction de distance, la
+   Reihenfolge der Vorschlaege et le Planungsassistent se montrent AVANT le
+   plan, dans l ordre du document, comme avant. La regle est RETIREE, pas
+   inversee : aucun ordre n est force, le telephone suit le bureau. */
 /* ---- fin WOCHENPLAN AU TELEPHONE ---- */
 
 /* ============================================================
@@ -14466,6 +14464,150 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .dz-tabelle .tbl td.b{overflow-wrap:anywhere}
 }
 /* ---- fin LE NOM DE FICHIER DU DATENCENTER ---- */
+
+/* ============================================================
+   LE CHAMP QUI SORTAIT DE L ECRAN, 02.10.2026. Capture de Wilfrid sur le
+   Baustellen-Postfach au telephone : « c est une catastrophe ».
+   ============================================================ */
+
+/* 19 · UN PLANCHER DE 257 PX DANS UNE RANGEE DE 209. Le champ de la note,
+   .inp.w-text, porte min-width:24ch depuis la ligne 116 de cette feuille.
+   Vingt-quatre caracteres font 257 px. Quand la pastille du chantier est
+   COURTE, la rangee ne s enroule pas, l etiquette ne recoit que 209 px, et le
+   champ refuse de descendre sous son plancher : il finit a 401 px pour une
+   rangee qui s arrete a 352. Quarante-neuf pixels hors de l ecran, et l invite
+   « z. B. Zustand bei Ankunft, Absperrung » coupee en plein mot.
+   MESURE DE LA CONDITION, parce qu elle ne se voit pas toujours : avec un nom
+   de chantier LONG la rangee s enroule et rien ne deborde. C est la pastille
+   courte qui declenche le defaut. Je l ai reproduit en raccourcissant la
+   pastille a la main, comme sur la capture : 401 px de bord droit, puis 352.
+   DEUX REGLES, ET LA SECONDE EST CELLE QUI REND L ECRAN CALME.
+   Le plancher d abord : un champ qui doit tenir dans son conteneur ne peut pas
+   porter un minimum plus large que le telephone. La maison le savait deja pour
+   UN ecran (.taa-f .inp.w-text, min-width:0, ligne 4807) ; c est la regle
+   generale qui manquait, et c est la quatrieme fois aujourd hui qu un remede
+   juste attendait d etre recopie au lieu d etre pose une fois.
+   La pastille ensuite : elle prend sa propre ligne, et le champ retrouve la
+   largeur entiere au lieu des 209 px qui lui restaient. Elle se lit alors
+   comme une bande de contexte qui nomme le chantier, ce qu elle est.
+   MESURE a 375 px : le champ passe de 257 px deborde a 330 px dans sa rangee ;
+   zero debordement sur l ecran. */
+@media screen and (max-width:620px){
+ .inp.w-text{min-width:0}
+ .feld-reihe>.wchip{flex:1 1 100%}
+}
+/* ---- fin LE CHAMP QUI SORTAIT DE L ECRAN ---- */
+
+/* 20 · LA PETITE ECRITURE QUI CRIAIT PLUS FORT QUE LE TITRE. Wilfrid, devant
+   le meme ecran : « ce n est pas raffinee et harmonieux c est trop grossier ».
+   LA MESURE. Sur ce seul ecran, 49 elements .fns s affichaient en QUATRE
+   tailles : 11,5, 12, 14 et 16 px. La note du bas, « Das Foto gehoert zu
+   DIESER Baustelle », faisait 16 px : plus grosse que le titre de la section
+   (15 px) et que tous les boutons. La ligne la moins importante criait le plus
+   fort, et c est cela qui se lit comme « grossier » : la hierarchie inversee.
+   LA CAUSE, ligne 385 de cette feuille : .fns ne pose QUE la couleur. La
+   « fine ecriture » n a jamais eu de taille, elle herite de l ambiante, qui
+   vaut 16 px sur un telephone. Elle valait donc ce que valait son voisinage,
+   d ou les quatre tailles pour une seule classe.
+   Elle recoit sa taille. Les endroits qui lui en donnent deja une, plus
+   precis, gardent la leur : ce bloc ne leur enleve rien.
+   MESURE : quatre tailles puis trois, et les six elements de 16 px et les
+   trente de 14 px descendent a 12. */
+.fns{font-size:var(--fs-xs);line-height:1.45}
+
+/* 21 · LE SELECTEUR QUI S EMPILAIT EN MARCHES. Les quatre choix du document
+   (Leistungsnachweis, Rechnung, Tankbeleg, Foto) prenaient 192, 126, 180 et
+   137 px : deux rangees inegales, qui se lisent comme un empilement et non
+   comme un choix. Cent pixels de chrome avant le premier champ.
+   Les cases deviennent EGALES, deux par rangee. Rien n est raccourci : les
+   mots de la maison restent entiers, c est la grille qui range. La hauteur ne
+   change pas (44 px, le plancher du doigt), mais l oeil y lit quatre choix de
+   meme rang au lieu d un escalier.
+   MESURE a 375 px : 192/126/180/137 px, puis 158 px pour les quatre. */
+@media screen and (max-width:620px){
+ .sec-b>.seg{gap:6px;padding:4px}
+ .sec-b>.seg>button{flex:1 1 calc(50% - 6px);min-width:0;font-size:var(--fs-sm);
+  padding-left:6px;padding-right:6px}
+}
+/* ---- fin LA PETITE ECRITURE ET LE SELECTEUR ---- */
+
+/* 22 · LES MENUS DE CHAQUE MODULE, EN GRILLE AU LIEU D UN ESCALIER.
+   Wilfrid : « meme les menus de chaque modules..corrige tout les modules,
+   menu, texte ».
+   LA MESURE, a 375 px, avant. Le menu du Material prenait 191 px sur QUATRE
+   rangees, avec des cases de 133 a 349 px : un escalier. Unterkunft, 144 px
+   sur trois rangees, de 173 a 349. Lohn-Monat, de 157 a 189. Chaque menu
+   dessinait une marche differente, et c est cela qui se lit comme du
+   desordre : non pas la hauteur, mais l IRREGULARITE.
+   LA GRILLE. Les cases deviennent egales et la rangee en place autant que la
+   largeur permet. Rien n est raccourci : les mots de la maison restent
+   entiers, c est la grille qui range. La borne de 96 px laisse trois colonnes
+   a 375 px, soit 112 px par case.
+   MESURE, apres : Material 191 px et quatre rangees deviennent 130 px et
+   DEUX ; Unterkunft 144 et trois deviennent 133 et deux ; Lohn-Monat passe de
+   97 a 116, Kosten et Erloese de 97 a 102. Les deux derniers paient quelques
+   pixels, et c est le prix de la regularite. Aucun mot coupe, aucun
+   debordement sur les cinq ecrans mesures.
+   L ONGLET QUI DEFILE RESTE A PART. La classe ln-reiter porte les treize
+   onglets des Leistungsnachweise dans une bande qui defile, posee le 30.09
+   avec sa raison. Elle est nommement exclue : une grille y mettrait treize
+   cases sur cinq rangees, ce que cette bande evitait justement.
+   ET UNE FAUTE DE MA SONDE, corrigee en route. Elle a accuse
+   « Mitarbeiter-Verlauf » d etre un mot ecrase dans 112 px. Un trait d union
+   est une occasion de coupure, et le navigateur s en sert : le mot se coupe
+   proprement en deux. Le plus long morceau se mesure entre espaces ET traits,
+   pas entre espaces seuls. */
+@media screen and (max-width:620px){
+ .seg2:not(.ln-reiter){display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));
+  gap:6px;padding:4px}
+ .seg2:not(.ln-reiter)>button{min-width:0;white-space:normal;
+  padding-left:8px;padding-right:8px;font-size:var(--fs-sm)}
+}
+/* ---- fin LES MENUS DE CHAQUE MODULE ---- */
+
+/* 23 · LA CELLULE EN FICHE QUI DEBORDAIT DE SON ETIQUETTE. Balayage des 64
+   entrees : vingt-deux cellules debordaient sur quatre ecrans, toutes de la
+   meme facon. Material-QR dix-huit, Kfz-Kosten deux, Auto et Mitarbeiter une,
+   Fuehrerscheine une.
+   LA CAUSE, mesuree sur une cellule. En mode fiche, une cellule est une
+   rangee flexible : son etiquette est un ::before qui prend 38 pour cent,
+   puis viennent les valeurs. Pour « 📦 Absperrgitter (Bauzaun) », l etiquette
+   prend 64 px, les ecarts 22, et il reste moins que le plus long mot de la
+   valeur. La rangee ne pouvant pas passer a la ligne, la valeur sort.
+   Elle peut desormais passer a la ligne. Une cellule qui tient garde sa
+   rangee ; celle qui ne tient pas met sa valeur SOUS son etiquette, ce qui
+   est la forme naturelle d une fiche.
+   MESURE : vingt-deux debordements puis zero sur les quatre ecrans. La
+   hauteur croit de trois pour cent sur Material-QR, et de rien ailleurs. */
+@media screen and (max-width:620px){
+ .tbl-karten .tbl td{flex-wrap:wrap}
+}
+
+/* 24 · DIX IDENTIFIANTS TECHNIQUES ECRITS A LA VERTICALE. Sur les
+   Entscheidungen, des noms de champ comme « pflichtVorEinsatz » ou
+   « dokumentAuffaelligkeiten » tenaient dans 122 px et se coupaient en plein
+   milieu. Ce ne sont ni des mots de la langue, qu on ne coupe pas, ni des
+   noms de fichier, qu on peut couper n importe ou : ce sont des identifiants
+   en casse chameau, qu aucune regle CSS ne sait couper a ses bosses.
+   LA CAUSE N EST PAS LE MOT, C EST SON LOGEMENT. La liste des champs est une
+   grille de DEUX colonnes de 159 px, gardee telle quelle sur un ecran de
+   375 px. Meme famille que le Wochenplan : un dessin de bureau pose sur un
+   telephone.
+   DEUX REMEDES MESURES, ET LE MOINS CHER GAGNE. Passer toute la grille sur
+   une colonne efface les dix defauts mais fait grandir la page de VINGT pour
+   cent (23 757 px a 28 637). Ne faire passer sur toute la largeur que les
+   paires qui PORTENT un identifiant donne le meme zero pour quatre pour cent
+   (24 689 px). Les autres paires gardent leurs deux colonnes.
+   MESURE : dix textes verticaux puis zero ; la boite de l identifiant passe
+   de 122 a 143 px ; aucun debordement. */
+@media screen and (max-width:620px){
+ .ef-gitter>.ef-paar:has(.ef-mono){grid-column:1 / -1}
+}
+/* ---- fin LES CELLULES EN FICHE ET LES IDENTIFIANTS ---- */
+
+
+
+
 
 
 
@@ -15747,7 +15889,11 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
 .pa2-block{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
 .pa2-block+.pa2-block{padding-top:var(--sp-3);border-top:var(--bd-soft)}
 .pa2-block-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
-.pa2-block-t{flex:1 1 200px;margin:0;font-size:var(--fs-lg);font-weight:800;color:var(--tinte)}
+/* la base de 200 px ne vaut que dans la rangee du bandeau : posee sur le
+   titre seul, enfant d un bloc en colonne, elle devenait une HAUTEUR de
+   200 px (mesure a l ecran le 02.10 : titre de 200 px sur la barre d equite). */
+.pa2-block-t{margin:0;font-size:var(--fs-lg);font-weight:800;color:var(--tinte)}
+.pa2-block-kopf>.pa2-block-t{flex:1 1 200px}
 .pa2-var{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3)}
 .pa2-zahlen{margin:0;display:flex;flex-direction:column;gap:2px}
 .pa2-zahlen>div{display:flex;align-items:baseline;justify-content:space-between;gap:var(--sp-3);min-width:0}
@@ -15767,9 +15913,33 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
  .pa2-var{grid-template-columns:minmax(0,1fr)}
  .pa2-ersatz-btn{margin-left:0;width:100%}
  .pa2-satz>.pa2-btn{width:100%}
+ /* quatre onglets ne tiennent pas sur 355 px : le dernier sortait de
+    l ecran, a atteindre en faisant defiler la bande (mesure le 02.10 :
+    « Einstellungen » de 346 a 472 px). Deux rangees de deux, toutes visibles. */
+ .pa2-reiter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));overflow-x:visible}
+ .pa2-reit{justify-content:center;min-width:0}
  .pa2-block-kopf>.pa2-btn{width:100%}
  .pa2-balken>li{grid-template-columns:minmax(0,1fr) auto}
  .pa2-balken-b{grid-column:1 / -1;grid-row:2}
+}
+/* 02.10.2026 · Wortlaut 343 : LE TIROIR DU TELEPHONE (lot I du concept).
+   Au bureau le corps du panneau est toujours la, et ni la poignee ni la
+   tete du tiroir n existent. Au telephone l entree reste en haut, avant le
+   plan (Wortlaut 338), et le corps monte du bas au toucher : le plan n est
+   plus repousse d un ecran entier par la liste (mesure le 02.10 : panneau
+   de 878 px, plan a 1514 px). Ouvert, le tiroir passe DEVANT la barre du
+   bas de l app, comme une boite : il se ferme par son bouton ou son voile. */
+.pa2-koerper{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.pa2-griff,.pa2-tiroir-kopf,.pa2-schleier{display:none}
+@media screen and (max-width:620px){
+ .pa2-griff{display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-2);flex:1 1 100%}
+ .pa2-koerper{display:none}
+ .pa2-koerper.pa2-auf{display:flex;position:fixed;left:0;right:0;bottom:0;z-index:60;max-height:86vh;overflow-y:auto;
+  padding:var(--sp-3) var(--sp-3) calc(var(--sp-4) + env(safe-area-inset-bottom,0px));background:var(--flaeche);
+  border-top:var(--bd);border-radius:var(--r-l) var(--r-l) 0 0;overscroll-behavior:contain}
+ .pa2-schleier{display:block;position:fixed;left:0;right:0;top:0;bottom:0;z-index:59;background:rgba(16,19,25,.55)}
+ .pa2-tiroir-kopf{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);position:sticky;top:0;z-index:1;
+  padding-bottom:var(--sp-2);background:var(--flaeche);border-bottom:var(--bd-soft);font-size:var(--fs-lg);color:var(--tinte)}
 }
 @media print{.pa2{display:none}}
 /* ---- fin P2 PLANUNGSASSISTENT ---- */

@@ -1,0 +1,307 @@
+// ============================================================
+//  LOT L · 02.10.2026 — « WIE MACHE ICH … ? », RÉPONDU DEPUIS LES MANUELS.
+//  (Concept version 4, lots, lettre L. Ordre de la fenêtre intégratrice,
+//   clause 340 : « l'assistant cite, il n'invente pas une marche à suivre ».)
+//
+//  CE QUE CE FICHIER FAIT, ET LA LIGNE QU'IL NE FRANCHIT PAS. Il cherche
+//  dans l'index des manuels et rend les SECTIONS qui répondent, avec le nom
+//  du manuel et celui de la section. Il ne rédige aucune marche à suivre, il
+//  ne résume aucun manuel, il ne récite aucun texte : il cite et il ouvre la
+//  bonne page. Un assistant qui réécrit un manuel finit par le contredire.
+//
+//  QUAND IL NE TROUVE RIEN, IL LE DIT. Rien ne se rend « au plus proche » :
+//  une section qui ne partage aucun mot avec la question n'est pas une
+//  réponse approchante, c'est une autre réponse. L'assistant dit alors qu'il
+//  n'a rien trouvé, en nommant le nombre de manuels qu'il a lus — pour qu'on
+//  sache qu'il a cherché, et où.
+//
+//  LES SIX LANGUES. Les manuels de la maison sont écrits en FRANÇAIS et en
+//  ALLEMAND : une question dans l'une de ces deux langues rencontre leurs
+//  mots directement. Pour les quatre autres, un PONT déclaré traduit les mots
+//  les plus courants d'une question vers les mots des manuels. Ce pont est
+//  une donnée, courte et lisible, qu'on allonge quand une question manque sa
+//  cible. Il n'y a pas de traduction automatique ici : rien ne sort de la
+//  maison, et un mot deviné vaut moins qu'un mot déclaré.
+// ============================================================
+import { ABSCHNITTE, HANDBUECHER } from "./handbuchIndex.js";
+import { woerterVon, wortNormal } from "./worte.js";
+
+/**
+ *  LE NOM DES MANUELS.
+ *
+ *  Les trente-cinq manuels portent TOUS le même `h1` (« Notice
+ *  d'utilisation »), qui ne les distingue donc pas. Leur identité est leur
+ *  fichier, et c'est lui que l'écran ouvre. Cette table donne à chacun le nom
+ *  sous lequel la maison le désigne ; un fichier absent de la table se cite
+ *  par son nom de fichier, jamais par un nom inventé.
+ */
+export const HANDBUCH_NAME = Object.freeze({
+  administrator: "Administrator",
+  einsatzleiter: "Einsatzleiter",
+  fahrgemeinschaft: "Fahrgemeinschaft",
+  fuhrpark: "Fuhrpark",
+  geschaeftsfuehrung: "Geschäftsführung",
+  "guide-general": "Allgemeine Einführung",
+  kraftstoff: "Kraftstoff",
+  lnb: "Lohnbuchhaltung",
+  lohn: "Lohn",
+  material: "Material",
+  mitarbeiter: "Mitarbeiter",
+  "mitarbeiter-de": "Mitarbeiter (deutsch)",
+  projektmanager: "Projektmanager",
+  sakra: "Sakra",
+  statistiker: "Statistiker",
+  teamleiter: "Teamleiter",
+  unterkunft: "Unterkunft",
+  verwaltung: "Verwaltung",
+  unterweisungen: "Unterweisungen (Übersicht)",
+});
+
+/**
+ *  LA DATE D'UN MANUEL, et pourquoi elle voyage avec chaque citation.
+ *
+ *  02.10.2026, Wilfrid : « ils sont deja vieux.. l app a eu tellement d
+ *  update entre temps », puis « Les manuels ne sont plus adapter a la version
+ *  de l app actuelle ». Mesure du jour : dix-huit manuels datent du
+ *  09.08.2026, dix-sept du 12.09.2026, et `src/` a reçu 1678 commits depuis
+ *  le 9 août.
+ *
+ *  Un manuel vieux n'est pas un manuel faux : il dit ce que la maison faisait
+ *  à sa date. Ce qui serait faux, c'est de le citer comme s'il décrivait
+ *  l'app d'aujourd'hui. Chaque citation porte donc sa date, et la réponse
+ *  porte sa réserve. L'assistant ne cache pas l'âge de ce qu'il cite.
+ */
+export function handbuchStand(stamm) {
+  const h = HANDBUECHER.find((x) => x.h === stamm);
+  return (h && h.stand) || null;
+}
+
+/** Le nom d'un manuel, ou son fichier quand la table ne le nomme pas. */
+export function handbuchName(stamm) {
+  const s = String(stamm == null ? "" : stamm).trim();
+  if (!s) return "";
+  if (HANDBUCH_NAME[s]) return HANDBUCH_NAME[s];
+  // les Unterweisungen portent leur profil dans leur nom de fichier
+  const u = /^unterweisung-(.+)$/.exec(s);
+  if (u) return "Unterweisung " + (HANDBUCH_NAME[u[1]] || u[1]);
+  return s;
+}
+
+/**
+ *  LE PONT DES LANGUES — déclaré, court, extensible.
+ *
+ *  Clé : un mot replié tel qu'une question peut l'écrire. Valeur : les mots
+ *  des manuels qu'il désigne.
+ *
+ *  L'ALLEMAND ET LE FRANÇAIS EN FONT PARTIE, et c'est le banc qui me l'a
+ *  appris. J'avais écrit ici qu'ils n'en avaient pas besoin « puisque ce sont
+ *  les langues des manuels ». C'est faux : chaque manuel est écrit dans UNE
+ *  langue, pas dans les deux. Le Fuhrpark est en français, et « Fahrzeug »
+ *  ne l'atteignait pas. Un pont entre les deux langues de la maison est donc
+ *  aussi nécessaire qu'un pont depuis les quatre autres.
+ */
+export const SPRACHBRUECKE = Object.freeze({
+  // les deux langues des manuels, l'une vers l'autre
+  fahrzeug: ["vehicule", "fuhrpark"],
+  vehicule: ["fahrzeug", "fuhrpark"],
+  mitarbeiter: ["collaborateur", "salarie"],
+  collaborateur: ["mitarbeiter"],
+  lohn: ["paie", "salaire"],
+  paie: ["lohn"],
+  salaire: ["lohn"],
+  urlaub: ["conge", "conges", "absences"],
+  conge: ["urlaub"],
+  baustelle: ["chantier"],
+  chantier: ["baustelle"],
+  unterkunft: ["logement", "hebergement"],
+  logement: ["unterkunft"],
+  kraftstoff: ["carburant"],
+  carburant: ["kraftstoff"],
+  dokument: ["document", "piece"],
+  document: ["dokument"],
+  rechnung: ["facture"],
+  facture: ["rechnung"],
+  stunden: ["heures"],
+  heures: ["stunden"],
+  bildschirm: ["ecran"],
+  ecran: ["bildschirm"],
+  erstellen: ["creer", "anlegen"],
+  creer: ["erstellen", "anlegen"],
+  anlegen: ["creer", "erstellen"],
+  // faire / créer
+  make: ["faire", "creer", "erstellen", "anlegen"],
+  create: ["creer", "erstellen", "anlegen"],
+  yapmak: ["faire", "machen"],
+  zrobic: ["faire", "machen"],
+  face: ["faire", "machen"],
+  // les objets de la maison
+  payroll: ["lohn", "paie", "salaire"],
+  salary: ["lohn", "salaire"],
+  maas: ["lohn", "salaire"],
+  placa: ["lohn", "salaire"],
+  salariu: ["lohn", "salaire"],
+  holiday: ["urlaub", "conge", "conges"],
+  leave: ["urlaub", "conge"],
+  izin: ["urlaub", "conge"],
+  urlop: ["urlaub", "conge"],
+  concediu: ["urlaub", "conge"],
+  vehicle: ["fahrzeug", "vehicule", "fuhrpark"],
+  arac: ["fahrzeug", "vehicule"],
+  pojazd: ["fahrzeug", "vehicule"],
+  vehicul: ["fahrzeug", "vehicule"],
+  employee: ["mitarbeiter", "collaborateur"],
+  worker: ["mitarbeiter", "collaborateur"],
+  calisan: ["mitarbeiter", "collaborateur"],
+  pracownik: ["mitarbeiter", "collaborateur"],
+  angajat: ["mitarbeiter", "collaborateur"],
+  material: ["material", "materiel"],
+  malzeme: ["material", "materiel"],
+  materia: ["material", "materiel"],
+  fuel: ["kraftstoff", "carburant"],
+  yakit: ["kraftstoff", "carburant"],
+  paliwo: ["kraftstoff", "carburant"],
+  combustibil: ["kraftstoff", "carburant"],
+  accommodation: ["unterkunft", "logement"],
+  konaklama: ["unterkunft", "logement"],
+  zakwaterowanie: ["unterkunft", "logement"],
+  cazare: ["unterkunft", "logement"],
+  belge: ["dokument", "document"],
+  dokumenty: ["dokument", "document"],
+  schedule: ["plan", "wochenplan", "planung"],
+  plan: ["plan", "wochenplan", "planung"],
+});
+
+/**
+ *  LES MOTS D'UNE QUESTION, repliés et élargis par le pont.
+ *
+ *  Le mot d'origine est GARDÉ à côté de sa traduction : une question
+ *  anglaise peut citer un mot allemand au milieu (« how do I create a
+ *  Leistungsnachweis ? »), et ce mot-là doit rencontrer l'index.
+ */
+export function frageWoerter(frage) {
+  const base = woerterVon(frage, 24);
+  const out = new Set(base);
+  for (const w of base) {
+    const pont = SPRACHBRUECKE[w];
+    if (pont) for (const p of pont) out.add(wortNormal(p));
+  }
+  return [...out];
+}
+
+/**
+ *  CHERCHER DANS LES MANUELS.
+ *
+ *  @param frage     la question, dans n'importe laquelle des six langues.
+ *  @param opt.max   combien de sections au plus (3 par défaut : au-delà,
+ *                   l'assistant noie la réponse qu'il devait éclairer).
+ *  @param opt.handbuch  un manuel précis, pour chercher dans celui-là seul.
+ *  @returns `[]` quand rien ne correspond — jamais une section « proche ».
+ *           Sinon, par ordre de correspondance décroissante :
+ *           `{ handbuch, name, titel, anker, treffer, woerter }`
+ *            · `treffer` — le nombre de mots de la question retrouvés ;
+ *            · `woerter` — lesquels, pour que l'écran puisse le montrer et
+ *                          qu'on puisse juger la réponse au lieu de la croire.
+ */
+export function handbuchSuche(frage, { max = 3, handbuch = null } = {}) {
+  const q = frageWoerter(frage);
+  if (!q.length) return [];
+  const nur = handbuch ? String(handbuch).trim() : null;
+  const scores = [];
+  for (const a of ABSCHNITTE) {
+    if (nur && a.h !== nur) continue;
+    const titelWoerter = woerterVon(a.t, 12);
+    // Le manuel LUI-MÊME est un mot : « Lohn » demandé, le manuel « lohn »
+    // répond mieux qu'une section d'un autre manuel qui mentionne le mot en
+    // passant. Sans ce poids, une question d'un seul mot rendait les sections
+    // dans l'ordre alphabétique de leur titre, ce qui n'est pas une réponse.
+    const hefWoerter = woerterVon(a.h + " " + handbuchName(a.h), 6);
+    let punkte = 0;
+    const gefunden = [];
+    for (const w of q) {
+      const imTitel = titelWoerter.includes(w);
+      const imHeft = hefWoerter.includes(w);
+      const imText = a.w.includes(w);
+      if (!imTitel && !imHeft && !imText) continue;
+      gefunden.push(w);
+      // TROIS POIDS, ET CHACUN DIT AUTRE CHOSE. Dans le titre : la section
+      // PARLE de cela. Dans le nom du manuel : le manuel ENTIER parle de
+      // cela. Dans le corps seul : elle le mentionne en passant.
+      punkte += (imTitel ? 3 : 0) + (imHeft ? 2 : 0) + (imText ? 1 : 0);
+    }
+    if (!punkte) continue;
+    scores.push({
+      handbuch: a.h, name: handbuchName(a.h), titel: a.t, anker: a.a || null,
+      treffer: gefunden.length, punkte, woerter: gefunden,
+    });
+  }
+  scores.sort((x, y) => (y.punkte - x.punkte) || (y.treffer - x.treffer) || x.titel.localeCompare(y.titel));
+  return scores.slice(0, Math.max(1, max)).map(({ punkte, ...r }) => { void punkte; return r; });
+}
+
+/**
+ *  CE QUE L'ASSISTANT DIT — des phrases allemandes, que l'écran traduit.
+ *
+ *  Il cite : manuel, section. Il ne raconte pas le contenu. La `quelle` de
+ *  chaque phrase porte de quoi ouvrir la page, et le geste est une
+ *  navigation vers le manuel, pas une recopie.
+ */
+export function handbuchSaetze(treffer, frage) {
+  const t = Array.isArray(treffer) ? treffer : [];
+  const f = String(frage == null ? "" : frage).trim();
+  if (!t.length) {
+    return [{
+      grenze: true,
+      text: `In den ${HANDBUECHER.length} Handbüchern des Hauses steht nichts, was zu dieser Frage passt`
+        + (f ? ` („${f}“).` : ".")
+        + " Ich schreibe keine Anleitung, die dort nicht steht.",
+    }];
+  }
+  const s = [{
+    text: t.length === 1
+      ? "Dazu steht etwas in einem Handbuch des Hauses."
+      : `Dazu steht etwas in ${t.length} Abschnitten der Handbücher.`,
+  }];
+  const stände = new Set();
+  for (const x of t) {
+    const stand = handbuchStand(x.handbuch);
+    if (stand) stände.add(stand);
+    s.push({
+      text: `${x.name}, Abschnitt „${x.titel}“${stand ? ` (Stand ${stand})` : ""}.`,
+      quelle: `Handbuch ${x.handbuch}${x.anker ? "#" + x.anker : ""}`,
+    });
+  }
+  s.push({
+    grenze: true,
+    text: "Ich zitiere die Handbücher; den Wortlaut liest du dort.",
+  });
+  // LA RÉSERVE QUI COMPTE LE PLUS AUJOURD'HUI. Les manuels sont plus vieux
+  // que l'application. Une citation qui tairait cela ferait passer une
+  // ancienne marche à suivre pour la bonne.
+  const liste = [...stände].sort();
+  if (liste.length) {
+    s.push({
+      grenze: true,
+      text: liste.length === 1
+        ? `Dieses Handbuch ist vom ${liste[0]}. Die App hat sich seitdem geändert: was dort steht, kann veraltet sein.`
+        : `Diese Handbücher sind vom ${liste.join(" und vom ")}. Die App hat sich seitdem geändert: was dort steht, kann veraltet sein.`,
+    });
+  }
+  return s;
+}
+
+/**
+ *  LA PORTE : ouvrir le manuel à sa section, au format de `geste.js`.
+ *
+ *  Sans section, pas de porte : on n'ouvre pas un manuel « au hasard » parce
+ *  qu'une question a été posée.
+ */
+export function handbuchGeste(treffer) {
+  const x = Array.isArray(treffer) ? treffer[0] : null;
+  if (!x) return null;
+  return {
+    art: "navigation",
+    ziel: "handbuch:" + x.handbuch + (x.anker ? "#" + x.anker : ""),
+    handbuch: x.handbuch,
+    anker: x.anker,
+  };
+}

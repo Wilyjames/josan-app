@@ -86,7 +86,7 @@ import { tankParameterMarken, TANK_PARAM_TEXT } from "../tankgeld.js";
 // Concept §8 : plusieurs Baustellen proches appartenant au même séjour.
 // WORTLAUT 322 — le signal d'un cas, UNE seule écriture pour l'écran et pour
 // le veilleur d'arrière-plan.
-import { signalFuerFall } from "../pruefung.js";
+import { signalFuerFall, UNTERKUNFT_LAUF_QK } from "../pruefung.js";
 // CONCEPT §8 — ce qui a changé depuis qu'une décision a été prise.
 import { neubewertung } from "../neubewertung.js";
 // WORTLAUT 271 : la mémoire des bons logements, et le bilan prévu contre réel.
@@ -94,7 +94,8 @@ import { bekannteUnterkuenfte, prognoseAusDossier, istBilanz, bilanzGesamt, NAEH
 // 01.10.2026 · S6 — la carte « Erfahrung » (leçons de la maison, §4).
 import ErfahrungAbschnitt from "../../erfahrung/components/ErfahrungAbschnitt.jsx";
 import { kundeFuerBaustelle } from "../../../lib/erfahrung/lesen.js";
-import { heuteIso, berlinDatum } from "../../../lib/dates.js";
+// `berlinZeit` sert a la banniere du tour automatique (clause 322).
+import { heuteIso, berlinDatum, berlinZeit } from "../../../lib/dates.js";
 
 // ------------------------------------------------------------
 //  01.10.2026 · CLAUSE 307 — UN JOUR SE MONTRE AU FORMAT DE LA MAISON.
@@ -222,6 +223,16 @@ export default function UnterkunftEntscheidung({
   // les valeurs de Kraftstoff. Une seule source, aucun second calcul.
   const regeln = qP.isSuccess ? regelMitKraftstoff(qP.data, kraftstoffWerte) : null;
 
+  // WORTLAUT 322 — LE DERNIER TOUR DE LA PRUFUNG AUTOMATIQUE, LU ET MONTRE.
+  // Sans cette ligne, un ecran vide ne dit pas s il n y a rien a examiner ou
+  // si la machine n a rien pu lire.
+  // LE DERNIER TOUR DU VEILLEUR, lu dans le cache de session où il le pose.
+  // `queryFn` ne rend rien : il n'y a RIEN à aller chercher, et c'est juste —
+  // tant qu'aucun tour n'a eu lieu dans cette session, la bannière se tait au
+  // lieu d'affirmer un passage qui n'a pas eu lieu.
+  const qLauf = useQuery({ queryKey: UNTERKUNFT_LAUF_QK,
+    queryFn: () => null, staleTime: Infinity, gcTime: Infinity });
+  const letzterLauf = qLauf.isSuccess && qLauf.data && qLauf.data.am ? qLauf.data : null;
   const marken = useMemo(() => [...parameterMarken(regeln), ...tankParameterMarken(regeln)], [regeln]);
   const alleBestaetigt = marken.every((m) => m.marke === "bestaetigt");
   // DÉCISION 37 — l'état de la confirmation et la qualité de l'acteur se
@@ -449,6 +460,39 @@ export default function UnterkunftEntscheidung({
         </span>
       </div>
 
+      {/* ============================================================
+          WORTLAUT 322 — CE QUE LA PRÜFUNG AUTOMATIQUE A FAIT, ET CE QU'ELLE A
+          ÉCARTÉ.
+
+          TROUVÉ À L'ÉCRAN le 01.10 à 23 h 30, en cherchant la preuve que le
+          veilleur travaille : rien ne se voyait. Un écran sans candidat ne
+          distinguait pas deux situations opposées, « la machine a tourné et
+          s'est abstenue à juste titre » et « la machine n'a pas tourné ». Et
+          le compte rendu que j'avais bâti mourait dans la fonction du
+          veilleur : ma règle favorite retournée contre moi, juste et appelée
+          par personne.
+
+          Le bandeau porte donc l'heure du dernier tour, ce qu'il a lu, ce
+          qu'il a inscrit et retiré, et ce qu'il a écarté AVEC les causes et
+          les noms. Un manque devient visible au lieu de passer pour un calme.
+          ============================================================ */}
+      {letzterLauf && (
+        <div className="uke-lauf hint" data-anker="unterkunft-entscheidung.pruefung-lauf">
+          <span>{`${tt("Automatische Prüfung")}: ${berlinZeit(letzterLauf.am)}`}</span>
+          <span>{letzterLauf.gelesen
+            ? `${letzterLauf.faelle} ${tt("Fälle geprüft")} · ${letzterLauf.angelegt} ${tt("neu")}`
+              + ` · ${letzterLauf.entfernt} ${tt("entfernt")}`
+            : `${tt("nicht gelesen")}: ${(letzterLauf.fehlt || []).join(", ")}`}</span>
+          {(letzterLauf.bericht || []).length > 0 && (
+            <span data-anker="unterkunft-entscheidung.pruefung-lauf.uebergangen">
+              {`${tt("Übergangen")}: `}
+              {letzterLauf.bericht
+                .map((b) => `${tt(b.text)} (${b.anzahl}: ${b.namen.join(", ")})`)
+                .join(" · ")}
+            </span>
+          )}
+        </div>
+      )}
       {/* LES PARAMÈTRES DE LA CLAUSE 224, ET LEUR MARQUE. Tant que JOSAN n'a
           rien confirmé, chaque chiffre porte « Vorschlag ». */}
       <section className="uke-param" data-anker="unterkunft-entscheidung.parameter">
@@ -646,9 +690,19 @@ export default function UnterkunftEntscheidung({
                   data-anker="unterkunft-entscheidung.fall.stand" title={tt(STAND_TEXT[d.stand] || d.stand)}>
                   {tt(ORIENTIERUNG_TEXT[d.orientierung] || STAND_TEXT[d.stand] || d.stand)}
                 </span>
+                {/* QUI A POSÉ CETTE FICHE — corrigé le 02.10, mesuré à l'écran.
+                    Cette pastille disait « von Hand » pour TOUTE fiche, y compris
+                    celle que la Prüfung automatique venait d'écrire. C'est le
+                    contraire de la clause 322 : Wilfrid veut que la machine
+                    sélectionne et qu'un homme examine ENSUITE, et l'examen
+                    commence par savoir qui propose. Pire, le travail de la
+                    machine était attribué à un collègue. La source est portée
+                    par la fiche (`quelle`), elle n'est pas devinée ici. */}
                 {d.manuell && (
                   <span className="wchip slate" data-anker="unterkunft-entscheidung.fall.manuell"
-                    title={d.manuell.grund || ""}>{tt("von Hand")}</span>
+                    title={[d.manuell.grund, d.manuell.angelegtVon].filter(Boolean).join(" — ")}>
+                    {tt(String(d.manuell.quelle || "") === "automatisch"
+                      ? "Automatische Prüfung" : "von Hand")}</span>
                 )}
               </header>
               {d.motiv && d.motiv.length > 0 && (

@@ -10,6 +10,10 @@ let LANG="de";
 const LANGS=[["de","Deutsch"],["fr","Français"],["en","English"],["tr","Türkçe"],["pl","Polski"],["ro","Română"]];
 const I18N={};
 I18N.fr={
+"ohne Status":"sans statut",
+"Eigener Status":"Statut personnalisé",
+"Hinzufügen":"Ajouter",
+"Dieses Material steht mit seiner Menge, aber ohne Statuswort":"Ce matériel figure avec sa quantité, mais sans mot de statut",
 "Adressen":"Adresses","BAUSTELLEN-ADRESSEN":"ADRESSES DES CHANTIERS","Adressen erfasst":"adresses saisies",
 "Vollständige Adresse je Baustelle (Straße, PLZ, Ort) → genauere km-Schätzung. Gilt für ALLE Wochen, auch künftige.":"Adresse complète par chantier (rue, CP, ville) → estimation km plus précise. Vaut pour TOUTES les semaines, même futures.",
 "Vollständige Adresse (Straße Nr., PLZ Ort)":"Adresse complète (rue n°, CP ville)",
@@ -494,6 +498,10 @@ I18N.fr={
 "Zu jeder Schicht, in der du Sakra bist, wird dein Leistungsnachweis angefordert. Lade ein Foto oder PDF hoch; das LN-Management prüft und hakt den LN auf der Baustelle ab.":"Pour chaque vacation où tu es Sakra, ton attestation de prestation est demandée. Téléverse une photo ou un PDF ; le LN-Management vérifie et coche le LN sur le chantier."
 };
 I18N.en={
+"ohne Status":"no status",
+"Eigener Status":"Own status",
+"Hinzufügen":"Add",
+"Dieses Material steht mit seiner Menge, aber ohne Statuswort":"This material appears with its quantity, but without a status word",
 "Adressen":"Addresses","BAUSTELLEN-ADRESSEN":"SITE ADDRESSES","Adressen erfasst":"addresses entered",
 "Vollständige Adresse je Baustelle (Straße, PLZ, Ort) → genauere km-Schätzung. Gilt für ALLE Wochen, auch künftige.":"Full address per site (street, ZIP, city) → more accurate km estimate. Applies to ALL weeks, including future ones.",
 "Vollständige Adresse (Straße Nr., PLZ Ort)":"Full address (street no., ZIP city)",
@@ -944,6 +952,10 @@ I18N.en={
 "Zu jeder Schicht, in der du Sakra bist, wird dein Leistungsnachweis angefordert. Lade ein Foto oder PDF hoch; das LN-Management prüft und hakt den LN auf der Baustelle ab.":"For every shift where you are Sakra, your performance record is requested. Upload a photo or PDF; LN management reviews it and checks the LN on the site."
 };
 I18N.tr={
+"ohne Status":"durum yok",
+"Eigener Status":"Kendi durum",
+"Hinzufügen":"Ekle",
+"Dieses Material steht mit seiner Menge, aber ohne Statuswort":"Bu malzeme miktarıyla görünür, ancak durum kelimesi olmadan",
 "Adressen":"Adresler","BAUSTELLEN-ADRESSEN":"ŞANTİYE ADRESLERİ","Adressen erfasst":"adres girildi",
 "Vollständige Adresse je Baustelle (Straße, PLZ, Ort) → genauere km-Schätzung. Gilt für ALLE Wochen, auch künftige.":"Şantiye başına tam adres (sokak, posta kodu, şehir) → daha doğru km tahmini. TÜM haftalar için geçerlidir, gelecek dahil.",
 "Vollständige Adresse (Straße Nr., PLZ Ort)":"Tam adres (sokak no, posta kodu şehir)",
@@ -1302,6 +1314,10 @@ I18N.tr={
 "Datei nicht gefunden":"Dosya bulunamadı"
 };
 I18N.pl={
+"ohne Status":"bez statusu",
+"Eigener Status":"Własny status",
+"Hinzufügen":"Dodaj",
+"Dieses Material steht mit seiner Menge, aber ohne Statuswort":"Ten materiał występuje z ilością, ale bez słowa statusu",
 "Adressen":"Adresy","BAUSTELLEN-ADRESSEN":"ADRESY BUDÓW","Adressen erfasst":"adresów wprowadzono",
 "Vollständige Adresse je Baustelle (Straße, PLZ, Ort) → genauere km-Schätzung. Gilt für ALLE Wochen, auch künftige.":"Pełny adres na budowę (ulica, kod, miasto) → dokładniejsze oszacowanie km. Dotyczy WSZYSTKICH tygodni, także przyszłych.",
 "Vollständige Adresse (Straße Nr., PLZ Ort)":"Pełny adres (ulica nr, kod miasto)",
@@ -1660,6 +1676,10 @@ I18N.pl={
 "Datei nicht gefunden":"Nie znaleziono pliku"
 };
 I18N.ro={
+"ohne Status":"fără status",
+"Eigener Status":"Status propriu",
+"Hinzufügen":"Adaugă",
+"Dieses Material steht mit seiner Menge, aber ohne Statuswort":"Acest material apare cu cantitatea sa, dar fără cuvântul de status",
 "Adressen":"Adrese","BAUSTELLEN-ADRESSEN":"ADRESE ȘANTIERE","Adressen erfasst":"adrese introduse",
 "Vollständige Adresse je Baustelle (Straße, PLZ, Ort) → genauere km-Schätzung. Gilt für ALLE Wochen, auch künftige.":"Adresă completă pe șantier (stradă, cod poștal, oraș) → estimare km mai precisă. Valabil pentru TOATE săptămânile, inclusiv viitoare.",
 "Vollständige Adresse (Straße Nr., PLZ Ort)":"Adresă completă (stradă nr., cod oraș)",
