@@ -16,6 +16,7 @@
 //  setStammdaten) — app = source unique. N'altère pas le Lohn v1.
 // ============================================================
 import { meldeLohnDivergenz } from "../../../lib/sentinelle.js";
+import { NUR_SUIVI_ROLLEN } from "../rechte.js";
 import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
@@ -2067,14 +2068,6 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
 // ============================================================
 //  Écran — onglets internes
 // ============================================================
-/** LES PROFILS QUI NE VOIENT QUE LE SUIVI de ce module, et rien d'autre : pas
- *  de Nachweis, pas d'Abzüge, pas de Klärung, pas de Konditionen, et pas le
- *  Prüfassistent complet dont les destinations leur sont fermées.
- *  L'Einsatzleitung depuis le bloc 15 ; le Qualitätsmanagement depuis le
- *  01.10.2026, parce qu'il lit la paie pour signaler ce qui manque et non pour
- *  la traiter. Le banc `pruefassistent.erreichbar` lit CETTE liste. */
-export const NUR_SUIVI_ROLLEN = ["einsatzleiter", "qm"];
-
 export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drole, goto, onZiel, lnState = {},
   // I1 · update 16 : la carte des Befunds descend de App.jsx avec le sidecar
   // (`state:zeitbefunde`). Sans elle, cet ecran paie la PROPOSITION du systeme
