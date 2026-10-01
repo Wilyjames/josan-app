@@ -8631,6 +8631,28 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .akt-tab th{text-align:left;background:${C.shell};color:${C.primSoft};padding:6px 8px;font-weight:700}
 .akt-tab td{padding:6px 8px;border-bottom:1px solid ${C.lineSoft};color:${C.ink};vertical-align:top}
 .akt-num{text-align:right}
+/* 01.10.2026 . UNE PASTILLE FENDUE EN DEUX MOITIES D OVALE.
+   Mesure a 480 px : quatre pastilles sur quarante-quatre se cassaient sur
+   deux lignes, trois « NICHT BEWERTET » de la table et le « NICHT
+   VOLLSTAENDIG » du Nachweis-Paket. Un span inline se fragmente, et
+   box-decoration-break vaut slice : chaque moitie recoit la moitie de la
+   pilule. L avertissement le plus important de la section se lisait donc en
+   deux morceaux, dans un ovale coupe.
+
+   LA FENTE N ARRIVE PAS A TOUTES LES LARGEURS, et c est pour cela qu elle
+   avait echappe a la revue : balayage au pixel, elle vit entre 213 et 270 px
+   de conteneur, puis entre 411 et 498. A 375 px le conteneur mesure 334 et
+   passe entre les deux. C etait un intervalle heureux, pas une garde.
+
+   inline-block empeche la fragmentation : la pilule entoure son texte replie
+   au lieu d etre coupee. La regle reste CIBLEE : posee sur .wchip elle-meme,
+   elle ferait gagner deux pixels de hauteur aux dix-sept pastilles inline de
+   cette seule page et jusqu a neuf a leurs parents, parce qu un padding
+   vertical pousse la ligne en inline-block et pas en inline. Ce choix la
+   appartient a qui tient .wchip, pas a cet ecran. La maison a d ailleurs deja
+   fait le meme geste localement pour .k2-mat td.c .wchip, au 11.09. */
+[data-anker="akte.audit-zeilen"] .wchip,
+[data-anker="akte.audit-paket-stand"] .wchip{display:inline-block}
 .akt-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
 .akt-liste li{display:flex;flex-direction:column;gap:2px;border-left:3px solid ${C.line};padding-left:10px}
 .akt-liste li.akt-pflicht{border-left-color:${C.red}}
@@ -9802,6 +9824,17 @@ input[type=month].inp{width:calc(15ch + 44px)}
     c est pour cela qu elle existe. */
  [data-anker="akte.audit-zeilen"] th,
  [data-anker="akte.audit-zeilen"] td{padding:var(--sp-1)}
+ /* ET LA PASTILLE RENDUE ENTIERE RE-ELARGISSAIT LA COLONNE. Le display
+    inline-block pose plus haut, qui empeche la pilule d etre fendue en deux,
+    fait de la pastille une boite dont la largeur minimale est son plus long
+    mot PLUS son rembourrage : 74 px deviennent 82, la colonne Stand passe de
+    90 a 98, et la table redebordait de 7 px. Une reparation qui en casse une
+    autre ne vaut rien, et seule la mesure des deux ensemble le dit. Le
+    rembourrage horizontal de la pastille descend donc ici aussi, et il la
+    ramene a ses 74 px : la pilule reste entiere ET la colonne ne bouge plus.
+    Mesure a 375 px : manque 0, aucune pastille fendue. La pastille du
+    Nachweis-Paket n est PAS touchee, elle ne vit dans aucune colonne. */
+ [data-anker="akte.audit-zeilen"] .wchip{padding:3px 4px}
  /* La ligne d un Kunde et son geste prennent la largeur. */
  .kst-neu{flex-direction:column;align-items:stretch}
  .kst-neu .btn-ghost{width:100%;justify-content:center}
