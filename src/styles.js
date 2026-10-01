@@ -9051,7 +9051,16 @@ input[type=month].inp{width:calc(15ch + 44px)}
    les raccourcir. Le libelle passe donc sur deux lignes, coupe a la cesure
    de la langue de l app (hyphens lit le lang de la page, que i18n.js pose a
    chaque changement de langue) ; un navigateur sans dictionnaire pour
-   cette langue coupe le mot sans trait plutot que d en cacher la fin. Les
+   cette langue coupe le mot sans trait plutot que d en cacher la fin, et
+   c est « break-word » qui porte ce secours, jamais « anywhere » : la garde
+   du 13.09 (v10.ein-wort-bricht-nicht-in-der-mitte) reserve « anywhere » aux
+   seules regles qui portent un jeton insecable, parce qu il ramene la largeur
+   MINIMALE de la boite a un caractere - le defaut « GESPERR / T FUR / BUEP »
+   que Wilfrid a fait corriger partout. Ici les deux valeurs rendent la meme
+   coupure, parce que .mobbar button porte deja flex:1 1 0 et min-width:0 :
+   la largeur du bouton ne vient pas de son contenu, et le mot trop long est
+   coupe dans les deux cas. « break-word » est donc le meme rendu sans la
+   largeur minimale d un caractere. Les
    deux lignes sont TOUJOURS reservees : la barre garde sa hauteur quand la
    vue ouverte change, et les pictogrammes restent sur une meme ligne. Les
    deux lignes restent un plafond : seul un libelle qui en demanderait
@@ -9059,7 +9068,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
    et il la perd en fin de seconde ligne, jamais au milieu de son premier
    mot. La barre mesure 61,5 px et .mobbar-platz lui en reserve 64. */
 .mobbar button span{max-width:100%;overflow:hidden;white-space:normal;text-align:center;
- -webkit-hyphens:auto;hyphens:auto;overflow-wrap:anywhere;
+ -webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;
  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
  min-height:calc(2em * var(--lh-eng))}
 

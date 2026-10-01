@@ -155,10 +155,52 @@ describe("③ La barre mobile lit ses libellés en entier", () => {
     expect(roh(m, "white-space")).toBe("normal");
     expect(roh(m, "hyphens")).toBe("auto");
     expect(roh(m, "-webkit-hyphens"), "Safari, donc l'app iOS").toBe("auto");
-    expect(roh(m, "overflow-wrap"), "sans dictionnaire, le mot se coupe au lieu de disparaître").toBe("anywhere");
+    // 01.10.2026 — CETTE LIGNE DISAIT « anywhere », ET ELLE AVAIT TORT. La
+    // chaîne sur 16bcff1c l'a dit : la garde du 13.09
+    // (v10.ein-wort-bricht-nicht-in-der-mitte) réserve « anywhere » aux
+    // seules règles qui portent un jeton insécable, parce qu'il ramène la
+    // largeur MINIMALE de la boîte à UN caractère — le défaut
+    // « GESPERR / T FÜR / BÜP » que Wilfrid a fait corriger partout. Le
+    // secours voulu par la clause 270 ③ (couper plutôt que cacher la fin,
+    // quand le navigateur n'a pas de dictionnaire pour la langue) est porté
+    // par « break-word », qui coupe le même mot au même endroit SANS cette
+    // largeur minimale. Ce n'est pas un compromis mais le même rendu : le
+    // test suivant le prouve par la feuille, pas par l'idée.
+    expect(roh(m, "overflow-wrap"), "le secours de la clause ③ sans la largeur minimale d'un caractère").toBe("break-word");
     expect(roh(m, "text-overflow")).toBeNull();
     expect(roh(m, "-webkit-line-clamp"), "deux lignes restent le plafond").toBe("2");
     expect(roh(m, "text-align")).toBe("center");
+  });
+
+  it("« break-word » coupe le même mot qu'« anywhere » : le bouton ne tire pas sa largeur du texte", () => {
+    // Ce qui rend les deux valeurs équivalentes ICI est une mesure, pas une
+    // opinion : le bouton est un élément flexible à base nulle qui a renoncé
+    // à sa largeur minimale automatique. Sa largeur vient donc de la barre
+    // (un cinquième de 375 px), jamais du plus long mot ; et le libellé est
+    // borné à cette largeur. Un mot plus long qu'elle ne peut être placé sur
+    // aucune ligne à lui seul : « break-word » le coupe, exactement comme
+    // « anywhere » l'aurait fait. Si un jour .mobbar button reprenait sa
+    // largeur minimale automatique, ce test tomberait AVANT que la barre ne
+    // déborde à l'écran.
+    const b = mes(R, 375, el("div", "shell"), el("nav", "mobbar", "no-print"), el("button"));
+    expect(roh(b, "flex"), "base nulle : la largeur vient du partage, pas du contenu").toBe("1 1 0");
+    expect(roh(b, "min-width"), "sans ce 0, la largeur minimale du contenu pousserait le bouton").toBe("0");
+    expect(roh(label(R, 375), "max-width"), "le libellé est borné à la largeur du bouton").toBe("100%");
+    // Le résolveur éclate les raccourcies : « overflow » se lit sur ses deux axes.
+    expect(roh(label(R, 375), "overflow-x"), "ce qui dépasse les deux lignes est caché, pas rendu").toBe("hidden");
+    expect(roh(label(R, 375), "overflow-y")).toBe("hidden");
+    // La césure de la LANGUE, elle, dépend du lang de la racine : i18n.js le
+    // pose à chaque changement de langue, et le banc
+    // n348-das-html-lang-folgt-der-sprache le garde pour les six langues.
+    expect(css).toContain("-webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;");
+  });
+
+  it("TÉMOIN — « anywhere » est bien le mot interdit, et la garde du 13.09 le nomme", () => {
+    const garde = LIRE("src/__tests__/v10.ein-wort-bricht-nicht-in-der-mitte.test.js");
+    expect(garde, "la garde existe et nomme la liste fermée").toContain("JETONS_INSECABLES");
+    expect(garde).not.toContain(".mobbar button span");
+    const R0 = avant("hyphens:auto;overflow-wrap:break-word;", "hyphens:auto;overflow-wrap:anywhere;");
+    expect(roh(label(R0, 375), "overflow-wrap"), "la feuille d'avant retrouve le mot interdit").toBe("anywhere");
   });
 
   it("les deux lignes sont réservées : la barre garde sa hauteur quand la vue ouverte change", () => {
