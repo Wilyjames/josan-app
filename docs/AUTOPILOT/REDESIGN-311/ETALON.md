@@ -1,0 +1,69 @@
+# L'étalon du redessin (clause 311)
+
+Wilfrid, le 01.10.2026 : « tout ce qui a ete programmer depui lundi est tellement moche en design que ca soit sur l ordinateur ou sur e tel..tout ca doit etre redesigner d urgence... ».
+
+Cette page dit ce qui fait qu'un écran de cette maison est beau, de façon **vérifiable**. Elle ne remplace pas `docs/DESIGN-PREMIUM.md`, qui reste la charte : elle en tire ce qui se décide en dessinant, et elle y ajoute ce que les écrans nés depuis lundi ont réellement raté, mesuré et non supposé.
+
+Deux choses la fondent. La charte, et **un écran que Wilfrid a approuvé aujourd'hui au navigateur** (« c top ») : l'en-tête du Baustellenkasten refait par la fenêtre 6 (`k2-head`, `482237e1`). Quand une règle ci-dessous est illustrée par cet écran, c'est dit.
+
+---
+
+## 1. Ce qu'on voit en premier
+
+1. **Un titre, une décision.** Un panneau porte un titre et **une** action principale. L'étalon : l'en-tête ne garde que le nom du chantier, puis une seule ligne « MASSNAHME, sa pastille d'état, son sélecteur ». Tout le reste est descendu dans l'écran de détail.
+2. **Ce qui explique sort de la vue.** Les phrases d'aide grises sous chaque champ deviennent une infobulle (`title`, ou un ⓘ). L'étalon en a retiré quatre d'un coup, dont « Gilt für alle Tage… ». Une aide permanente est un bruit permanent.
+3. **Un seul bouton principal par panneau.** Les autres sont `btn-ghost`. Deux boutons pleins côte à côte ne disent plus lequel est le geste.
+4. **Un statut vit dans sa pastille**, jamais dans la couleur d'un bouton voisin. C'est la charte 4B.6, et c'est le faux vert du pictogramme (12.09).
+5. **Un inconnu s'écrit.** « zu ergänzen », « nicht gemessen », « nicht bewertet », jamais un tiret muet et jamais zéro.
+
+## 2. La densité et l'espacement
+
+1. L'espacement vient des jetons : `--sp-2` dans un groupe, `--sp-3` dans une carte, `--sp-4` entre deux cartes. Aucun nombre écrit à la main.
+2. **Des cartes, pas des empilements de bordures.** Un bloc se pose sur `--flaeche` avec un bord `--linie-weich` et un rayon de la charte. Trois bordures qui se touchent font une grille de prison.
+3. **Les formulaires en grille, étiquette au-dessus.** L'étalon : deux colonnes, cases sur `--flaeche-hoch`, bord `--bd-soft`, focus `--ring`. Au téléphone, une colonne.
+4. Une colonne de texte suivi ne dépasse pas `--lese` (76 caractères).
+
+## 3. Le téléphone, qui n'est pas une réduction
+
+Les cinq points suivants se mesurent, et chacun a sa commande.
+
+1. **Une colonne**, en-tête collé, actions au pouce.
+2. **Cibles de 44 px** (`--tap`). Mesure : `getBoundingClientRect().height` du contrôle, pas la hauteur du texte.
+3. **Aucun défilement horizontal de la page** : `document.documentElement.scrollWidth <= innerWidth`.
+4. **Rien ne déborde de son cadre** : pour chaque conteneur, `scrollWidth <= clientWidth + 1`.
+5. **Aucun mot coupé en son milieu.** Mesure : sur le nœud texte, `document.createRange().selectNodeContents(n).getClientRects()`. Plus d'un rectangle pour un texte **sans espace ni trait d'union** est une coupure illicite. Compter les lignes ne suffit pas : une boîte à hauteur réservée en rend deux même quand le texte en occupe une.
+
+## 4. Les dix fautes vues depuis lundi
+
+Chacune a été mesurée sur un écran réel le 01.10. Elles ne sont pas des avis.
+
+1. **La pastille fendue en deux moitiés d'ovale.** Un `span` en `display:inline` se fragmente, et `box-decoration-break` vaut `slice` : chaque moitié reçoit la moitié de la pilule. Mesuré : quatre pastilles sur quarante-quatre à 480 px. Remède : `display:inline-block`, ciblé, car posé sur la classe partagée il ajoute deux pixels de hauteur à dix-sept pastilles.
+2. **Le texte qui s'écrit à la verticale.** Une colonne en `flex:1` avec `min-width:0` à côté d'un voisin qui garde sa largeur naturelle. Mesuré : 82 px de large pour 18 lignes à 320 px, et le texte recevait exactement « largeur de la rangée moins 192 px » sur 111 largeurs balayées. Remède : un plancher, `min-width:min(100%,18ch)`.
+3. **Le mot coupé en son milieu.** `overflow-wrap:break-word` sur un libellé d'**un seul mot** plus large que sa boîte. Mesuré : « Entscheidu / ngen », deux rectangles de 85,8 et 7,3 px. La règle n'était pas fausse, elle était incomplète : son auteur l'avait mesurée sur cinq libellés à **plusieurs** mots.
+4. **La table qui déborde de peu.** Un mot allemand long fixe la largeur minimale de deux colonnes à la fois. Mesuré : 23 px de trop, et la table voisine à quatre colonnes tenait dans la même place. Remède mesuré : le rembourrage, qui ne coupe aucun mot. `break-word` et `hyphens:auto` n'y changent **rien**, seul `anywhere` abaisse cette largeur, et il rouvre la faute n° 3.
+5. **Le bouton sans son motif, et le libellé sans son nom entier.** Mesuré : `title` **vide** sur les entrées du menu, parce que les deux morceaux qui le composaient étaient vides et que `filter(Boolean)` rendait un tableau vide. Un contrôle désactivé sans phrase, ou un texte coupé sans `title`, sont deux interdits de la charte.
+6. **Le double défilement imbriqué.** Un cadre à `max-height` et `overflow:auto` dans une page qui défile déjà : au doigt, on ne sait plus ce qu'on fait glisser. Mesuré : table de 873 px dans un cadre de 502 à 375 px.
+7. **Le rembourrage qui s'ajoute à la hauteur.** En `inline`, un `padding` vertical ne pousse pas la ligne ; en `inline-block`, si. Mesuré : dix-sept pastilles gagnant deux pixels, et leurs parents jusqu'à neuf.
+8. **La marge inventée qui avale le cas à corriger.** Un seuil posé « pour la sécurité » à 380 px couvrait 375 px, c'est-à-dire la largeur du défaut à réparer. Un seuil se **mesure** : celui-là valait 366.
+9. **Le seuil absolu dans une mesure.** Chercher « une boîte de moins de 110 px » cache le défaut dès que la boîte en fait 137. Le critère juste est un **rapport** : moins de 60 % de sa rangée et plus de six lignes.
+10. **Le libellé de menu raccourci par la machine.** Un nom de vue ne se coupe pas et ne reçoit pas d'ellipse (clause 270 ③). Quand la place manque, c'est le **nombre d'entrées** qui cède, jamais le mot : mesuré, la barre est passée de cinq à trois cases, et aucun cran de la charte n'aurait suffi (il aurait fallu 9,4 px pour un plus petit cran à 11).
+
+## 5. Les interdits, rappelés parce qu'ils sont enfreints
+
+1. Aucune couleur en dur hors d'un jeton. Le plafond est à **1 765** et il est déjà dépassé d'un : rien de neuf n'entre.
+2. Aucun `!important` neuf (plafond 103), aucun dégradé décoratif neuf (plafond 182), aucune ombre au-delà de `--sh-3`.
+3. Aucun `outline:none` sans anneau de remplacement.
+4. **Aucun `data-anker` déplacé ni renommé.** Ils portent les recettes de la clause 310, et quatre fenêtres écrivent des sondes dessus en ce moment. Redessiner, c'est changer la mise en page, pas les prises.
+
+## 6. La preuve qu'un écran est fini
+
+Un écran n'est pas redessiné tant que les six points suivants ne sont pas rendus, dans `docs/AUTOPILOT/REDESIGN-311/<écran>/`.
+
+1. Deux captures **avant**, à 1440 px et à 375 px.
+2. Deux captures **après**, aux mêmes largeurs.
+3. La page **rechargée à la largeur**, jamais seulement redimensionnée : une requête de média ne suit pas toujours un redimensionnement, et on mesure alors l'état de la largeur précédente.
+4. **Deux mesures concordantes** par largeur. Une mesure seule attrape un à-coup de la machine.
+5. Le balayage du conteneur **au pixel** quand le défaut peut vivre dans un intervalle : trois largeurs passent entre deux plages et ne voient rien. Cinq cents itérations coûtent moins qu'un redimensionnement.
+6. Le compte des ancres **inchangé** avant et après.
+
+Rien ne se dit beau sans avoir été regardé.
