@@ -47,7 +47,8 @@ import { istNachtschicht, tageZwischen, entscheidungFuerMitarbeiter } from "./en
 import { tankProTagAusVerlauf, kmEinfachAusAnfragen, tagesKosten, planSignal } from "./tankgeld.js";
 import { verbundSignal } from "./verbund.js";
 import { rolleAufTagen } from "../fahrgemeinschaft/logic.js";
-import { planungsDistanz, MATRIX_ART } from "../einsatzsteuerung/logic.js";
+import { planungsDistanz, MATRIX_ART, darfRanken, distanzLage }
+  from "../einsatzsteuerung/logic.js";
 import { baustellenAdresse } from "../../lib/baustellen-adresse.js";
 
 /** Les jours planifiés par homme et par Baustelle, avec la nuit.
@@ -181,7 +182,16 @@ export function faelleAusPlan({
       ? planungsDistanz(distanzMatrix, { art: MATRIX_ART.MA_BAU, von: start, nach: adr }) : null;
     const ausAnfrage = tankAnfragen ? kmEinfachAusAnfragen({ anfragen: tankAnfragen,
       maId: (ma && ma.id) || "", maName: e.name, baustelle: e.baustelle }) : null;
-    const routeKm = gem ? gem.km
+    // LE RELEVÉ À LA MAIN SUBIT LA MÊME RÈGLE QUE LA MATRICE — 02.10,
+    // clause 341. Il passait devant tout, sans qu'on regarde d'où il venait :
+    // OSRM muet, `holenMitQuelle` retombe sur la ligne droite ×1,3, et cette
+    // devinette décidait à l'écran de qui a besoin d'un lit, pendant que le
+    // tour automatique la refusait (`darfRanken`). Les deux disent maintenant
+    // la même chose. Une mesure sans source déclarée n'est pas promue :
+    // `distanzLage` rend « unbekannt », et l'inconnu ne décide pas.
+    const gemRank = gem && gem.km != null
+      && darfRanken(gem.lage || distanzLage(gem.quelle));
+    const routeKm = gemRank ? gem.km
       : (ausMatrix && ausMatrix.rankfaehig && ausMatrix.km != null ? ausMatrix.km : ausAnfrage);
     const verlauf = tankAnfragen
       ? tankProTagAusVerlauf({ anfragen: tankAnfragen, weeks: weeks || [],
