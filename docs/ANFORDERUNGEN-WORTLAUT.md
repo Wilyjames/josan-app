@@ -7002,3 +7002,21 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    module depuis sa naissance. Si Wilfrid veut que l'app enregistre aussi la
    décision seule quand la recommandation est sans ambiguïté, c'est une
    ligne, et il le dira.]
+
+« erweitern et rend le konzept josan-assistanz plus efficasse..erweitern les question qu on peut poser... erweitern  le champ d action ..rend le concept a une autre dimension »
+
+[→ (323) LE CONCEPT DU JOSAN-ASSISTENT S'ÉTEND : PLUS DE QUESTIONS, UN CHAMP
+   D'ACTION PLUS LARGE, UNE AUTRE DIMENSION. La version 3
+   (docs/KONZEPT-JOSAN-ASSISTENT-V3.md) fait foi. Elle garde la version 2 et
+   l'étend sur trois axes. Ce qu'on peut DEMANDER : dix types de questions
+   (qui, quoi, où, quand, combien, pourquoi, comment, est-ce que, comparer,
+   et si) dans chacun des quatorze domaines de la maison, plus la recherche
+   universelle et le mode d'emploi tiré des manuels. Ce que l'assistant peut
+   FAIRE : naviguer, préparer, planifier, communiquer, créer, produire,
+   décider avec, mener une procédure, saisir à la voix ou par photo,
+   corriger ; trois niveaux d'engagement (montrer, préparer, exécuter après
+   confirmation), toujours par une porte de la maison, avec le droit de la
+   personne et la trace. Ce qu'il fait SANS QU'ON LE DEMANDE : le briefing,
+   les veilles personnelles (« sag mir, wenn … »), les alertes de
+   conséquence, les anomalies, le résumé. Trois modes, un seul assistant :
+   Fragen, Beauftragen, Wachen. Les lots A à K ; A à C dans la fenêtre 1.]
