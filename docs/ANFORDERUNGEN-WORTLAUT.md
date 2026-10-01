@@ -6409,3 +6409,19 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    confrontation de R1 à R17 à l'app, écart par écart, en missions ; le
    contrôle ① de `migrations-wache.mjs` à réécrire, parce que le registre
    qu'il lit est mort depuis le 13.09 ; `schema-vergleich.mjs` dans la chaîne.]
+
+« corrige fait tt le neccessaire pour tt corriger » (01.10.2026, vers 13h10, Wilfrid, CEO, en réponse aux trois points que la fenêtre 1 lui avait remis : M1 sans mesure, la preuve d'écran en production refusée à la fenêtre 2, la chaîne push posée à deux objets sur dix-neuf)
+
+[→ (292) LES TROIS POINTS SE CORRIGENT, ET LA FENÊTRE 1 FAIT CE QU'IL FAUT
+   POUR CHACUN. L'ordre couvre nommément les trois actes qui attendaient :
+   ① une écriture sur le PLAN du staging pour que le monde de campagne porte
+   une Schicht le jour même sur la Baustelle qui porte la préparation semée,
+   et M1 rejoué ensuite ; ② la preuve d'écran en PRODUCTION, en lecture seule,
+   par le profil de couloir, si la garde de la session de la fenêtre 1 la
+   laisse passer, et sinon le constat que les deux sessions la refusent et la
+   commande à Wilfrid ; ③ la chaîne push posée dans les deux mondes, staging
+   d'abord puis production, par la porte de la maison qui lit le fichier et
+   relit le monde. Ce que l'ordre ne déplace pas : une garde de session ne se
+   contourne par aucune autre main, donc ce que la session de la fenêtre 1
+   refuse se remet à Wilfrid avec sa commande exacte, comme ce matin pour les
+   quatre migrations ; et rien ne se pose en production avant le staging.]
