@@ -70,6 +70,10 @@ export const ERLAUBTE_PREFIXE = [
   // que la quatrième récidive n'ait pas lieu : le verrou d'un téléphone tendu
   // à un client (concept LN digital §3.5).
   KUNDENMODUS_KEY,        // le mode client est ouvert sur cet appareil
+  // 01.10.2026 · L6 — née avec le LN hors ligne et inscrite LE MÊME JOUR : la
+  // Mappe du jour, la file des gestes sans réseau et leur panier
+  // (lib/geraete-schluessel.js, UNTERWEGS_*).
+  "unterwegs:",           // le terrain sans réseau (concept LN digital §8)
 ];
 /** Anciennes clés d'avant la bascule KV — leur présence appelle une migration. */
 export const LEGACY_PREFIXE = ["josan_", "jw_", "v15_", "plan_"];

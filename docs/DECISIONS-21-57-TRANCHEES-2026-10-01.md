@@ -250,3 +250,11 @@ Le plan est `docs/AUTOPILOT/SEITENABDECKUNG-310/PLAN-42.md` : une fiche par fonc
 **Personalakte (une fonction).** Une semence de vérification marquée P-* dépose une pièce à l'ancien format pour une personne d'essai, la migration la déplace, la purge la retire. L'application ne change pas.
 **Bouton « Auswahl zurücksetzen » de la Kosten-Zuordnung.** Non : la séquence finale suffit.
 La séquence finale elle-même (Werksreset, restaurations, suppression de compte) se joue sur le staging seulement, en dernier, quand tout le reste est PASS, par `be-schluss.mjs` avec sa photo A : c'est l'ordre du 23.09, il tient.
+
+## Q-322 · Le signal de repos et la distance (fenêtre 2, 01.10.2026, 19h)
+
+Question : faut-il que `planSignal` exige lui-même un trajet long pour la famille « ruhe », puisque le concept §2 dit « trajets longs répétés » ?
+
+Tranché par la fenêtre 1 (clause 317) : non, pas maintenant. La garde reste du côté de la SÉLECTION automatique (clause 322) : le veilleur n'inscrit un candidat au logement que si la question a un objet, par l'un des trois faits que la maison mesure déjà, sans aucun seuil neuf. `planSignal`, le repère du Wochenplan et la Freigabe ne changent pas : l'écran continue de tout montrer, c'est l'inscription automatique qui se tait. Un homme dont le domicile est inconnu n'est pas inscrit ; il est nommé « Wohnort unbekannt » dans le compte rendu du tour, pour que le manque se voie.
+
+Motif : changer `planSignal` toucherait un seuil tranché par la clause 273 et deux écrans hors de la région de la fenêtre 2. Si Wilfrid veut que le repère lui-même exige un trajet long, c'est une ligne, et il le dira.

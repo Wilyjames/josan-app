@@ -7002,3 +7002,85 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    module depuis sa naissance. Si Wilfrid veut que l'app enregistre aussi la
    décision seule quand la recommandation est sans ambiguïté, c'est une
    ligne, et il le dira.]
+
+« erweitern et rend le konzept josan-assistanz plus efficasse..erweitern les question qu on peut poser... erweitern  le champ d action ..rend le concept a une autre dimension »
+
+[→ (323) LE CONCEPT DU JOSAN-ASSISTENT S'ÉTEND : PLUS DE QUESTIONS, UN CHAMP
+   D'ACTION PLUS LARGE, UNE AUTRE DIMENSION. La version 3
+   (docs/KONZEPT-JOSAN-ASSISTENT-V3.md) fait foi. Elle garde la version 2 et
+   l'étend sur trois axes. Ce qu'on peut DEMANDER : dix types de questions
+   (qui, quoi, où, quand, combien, pourquoi, comment, est-ce que, comparer,
+   et si) dans chacun des quatorze domaines de la maison, plus la recherche
+   universelle et le mode d'emploi tiré des manuels. Ce que l'assistant peut
+   FAIRE : naviguer, préparer, planifier, communiquer, créer, produire,
+   décider avec, mener une procédure, saisir à la voix ou par photo,
+   corriger ; trois niveaux d'engagement (montrer, préparer, exécuter après
+   confirmation), toujours par une porte de la maison, avec le droit de la
+   personne et la trace. Ce qu'il fait SANS QU'ON LE DEMANDE : le briefing,
+   les veilles personnelles (« sag mir, wenn … »), les alertes de
+   conséquence, les anomalies, le résumé. Trois modes, un seul assistant :
+   Fragen, Beauftragen, Wachen. Les lots A à K ; A à C dans la fenêtre 1.]
+
+« la reponse doit etre confortables..ecrite et vocale..on doit pouvoir bien lire la reponse..tout doit etre bien chic..que ca soit un assistant reel pour chaque profil...il doit etre commeun assistant , travailleur virtuelle »
+
+[→ (324) LA RÉPONSE DE L'ASSISTANT EST CONFORTABLE, ÉCRITE ET VOCALE, ET
+   L'ASSISTANT EST UN VRAI COLLÈGUE VIRTUEL POUR CHAQUE PROFIL. Reçu le
+   01.10.2026 à 18h32. Quatre exigences. Un : la réponse se LIT bien, une
+   phrase de synthèse en tête dans un corps de texte large, puis les faits
+   en lignes aérées, les personnes en cartes, la source et la limite en
+   petit dessous, jamais un bloc serré. Deux : elle s'ENTEND, chaque
+   réponse porte son bouton de lecture à voix haute, et la question se
+   dicte ; la voix dit la synthèse et les faits, pas les sources. Trois :
+   tout est CHIC, l'écran de l'assistant suit l'étalon du redesign (clause
+   311) sur l'ordinateur et sur le téléphone. Quatre : il se tient comme un
+   ASSISTANT RÉEL, un travailleur virtuel : il salue la personne par son
+   profil, parle à la première personne, dit ce qu'il a fait et ce qu'il
+   propose ensuite, pour chacun des seize profils avec ses exemples à lui.
+   Entre dans le lot B (l'écran) et le lot C (la voix) du concept version 3.]
+
+« continu donne moi le concept »
+
+[→ suite de la clause 324, le 01.10.2026 à 18h35 : le concept d'abord, le
+   code ensuite. Écrit : docs/KONZEPT-JOSAN-ASSISTENT-V4.md, qui fait foi.]
+
+« super implemente egalement ce concept »
+
+[→ (325) LE CONCEPT VERSION 4 DU JOSAN-ASSISTENT S'IMPLÉMENTE. Reçu le
+   01.10.2026 à 18h37. Le concept (docs/KONZEPT-JOSAN-ASSISTENT-V4.md) est
+   accepté et devient un ordre de travail : les lots A à D dans la fenêtre 1
+   (comprendre, la réponse confortable, la voix, l'écran et le tiroir pour
+   les seize profils), les lots E à M partagés entre les fenêtres.]
+
+« tu dois tout faire pour pouvoir semer les recettes toi meme..identifie le blocage et debloque le »
+
+[→ (326) LA FENÊTRE 1 SÈME ELLE-MÊME LES RECETTES SUR LE STAGING. Reçu le
+   01.10.2026 à 18h55, en réponse au point d'étape (« je ne peux pas semer le
+   staging moi-même, mes commandes de monde sont refusées »). L'ordre :
+   identifier le blocage, le lever, semer. Wilfrid autorise donc
+   explicitement l'écriture des données de semis sur le STAGING par cette
+   fenêtre. La production reste la main de Wilfrid.]
+
+« 2. Non le josan assistant doit pouvoir lire les disponibilite , les fonctions des mitarbeiter et repondre librement..ne doit pas se limiter a ce qui a deja ete planifier »
+
+[→ (327) LE JOSAN-ASSISTENT LIT LES DISPONIBILITÉS ET LES FONCTIONS DES
+   MITARBEITER, ET RÉPOND LIBREMENT. Reçu le 01.10.2026 à 19h25, en réponse
+   à la limite que j'avais laissée (« Wer kann » ne répondait que depuis le
+   Wochenplan). Trois exigences. Un : à « wer kann am … arbeiten », il ne
+   s'arrête pas à ce qui est planifié ; il dit qui PEUT travailler ce jour,
+   d'après la disponibilité déclarée, les absences, les fonctions et les
+   Nachweise de chacun. Deux : il répond sans exiger d'abord une fonction et
+   un horaire ; ces précisions affinent la réponse, elles ne la conditionnent
+   pas. Trois : il le fait partout, dans son écran comme dans le Wochenplan.
+   Trois états restent la règle : une disponibilité non déclarée se dit
+   « ohne Angabe », jamais « disponible ».]
+
+« J ai demander a une des fenetre d update le plannungsasistant et ce n a tjrs pas ete fait.. »
+
+[→ (328) LA MISE À JOUR DU PLANUNGSASSISTENT, DEMANDÉE À UNE FENÊTRE, N'EST
+   PAS FAITE. Reçu le 01.10.2026 à 19h16, avec une capture du téléphone
+   (19h14, Wochenplan KW 40, production) : « Planungsqualität : 1 ×
+   Entfernung nicht berechnet », « Entfernungs-Matrix : nichts zu berechnen,
+   keine Baustellen-Adresse hinterlegt, 60 / 86 mit Startadresse », « Barème :
+   Kein Barème hinterlegt, Standardgewichte », « Optimierbar 0 / 2 ». La
+   fenêtre 1 retrouve l'ordre d'origine dans le Wortlaut des autres fenêtres,
+   dit où il en est, et le fait exécuter.]

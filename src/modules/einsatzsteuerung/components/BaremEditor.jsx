@@ -23,22 +23,12 @@
 import { useState } from "react";
 import {
   GEWICHT_SCHLUESSEL, gfEinstellungPruefen, gewichteFuer, baremId,
-  STRATEGIE,
+  STRATEGIE, GEWICHT_LABEL,
 } from "../logic.js";
 
-/** Les libellés des poids. En allemand, comme tout le reste de la logique —
- *  `tt` les traduit à l'affichage. */
-const LABEL = {
-  willArbeiten: "Will arbeiten",
-  note: "Note",
-  satz: "Stundensatz",
-  monatsLast: "Monatslast",
-  zertifikatExpiriert: "Zertifikat abgelaufen",
-  arbzgWarnung: "ArbZG-Warnung",
-  wochenLastMax: "Wochenlast überschritten",
-  wochenLast: "Wochenlast",
-  bereitsGeplant: "Bereits eingeplant",
-};
+// 01.10.2026 · clause 306 : les libellés des poids vivent dans `logic.js`
+// (`GEWICHT_LABEL`), en mots de métier, et servent aussi la phrase d'après.
+const LABEL = GEWICHT_LABEL;
 
 export default function BaremEditor({ basis, wer, tt, onSpeichern, onAbbrechen }) {
   const start = basis || gewichteFuer(STRATEGIE.AUSGEWOGEN);
@@ -81,9 +71,9 @@ export default function BaremEditor({ basis, wer, tt, onSpeichern, onAbbrechen }
   return (
     <div className="geld-banner no-print reihe gb-fokus gb-gold" id="barem-editor"
       >
-      <b>{tt("Eigenes Barème")}</b>
+      <b>{tt("Eigene Gewichtung")}</b>
       <span className="fns gb-note" style={{ flexBasis: "100%" }}>
-        {tt("Ändert nur die Reihenfolge der Vorschläge — nie die Sperren")}
+        {tt("Je größer die Zahl, desto stärker zählt der Punkt; ein Minus schiebt nach hinten. Ändert nur die Reihenfolge der Vorschläge — nie die Sperren.")}
       </span>
 
       {GEWICHT_SCHLUESSEL.map((k) => (

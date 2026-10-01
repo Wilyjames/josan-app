@@ -15,6 +15,9 @@ import { isoDay, heuteIso, monthKey, revDate } from "../../lib/dates.js";
 import { entscheidungFehler, entscheidungMonat, parameterMitStandard, bestaetigerPruefen,
   FAHRT_REGELN, UNTERKUNFT_SCHRITTE, schrittFehler, kandidatFehler, SCHRITT_TEXT } from "./entscheidung.js";
 import { TANK_PRUEFUNG_FELDER } from "./tankgeld.js";
+// WORTLAUT 322 : la source d'un candidat (la machine ou une main) a UNE liste,
+// et c'est celle de la Prüfung — la porte n'en tient pas une seconde.
+import { KANDIDAT_QUELLEN } from "./pruefung.js";
 import { unterkunftFehler, deckt, tagVorher, kapazitaetsBilanz,
   zuordnungFehler, anteilSummeFehler, vertragFehler, zahlungFehler, regelnMitStandard, monateVon,
   vertragBezeichnung,
@@ -1609,6 +1612,18 @@ const _entscheidungen = {
       grund: clean(daten.grund),
       angelegtVon: clean(akteur) || null,
       angelegtAm: isoDay(new Date()),
+      // WORTLAUT 322 — QUI A SÉLECTIONNÉ. « le prüfung se fait
+      // automatiquement et selectionne les canditats.. ensuite un examen se
+      // fait humainement. » Un candidat inscrit par la Prüfung doit se
+      // reconnaître, pour trois raisons qui comptent toutes :
+      //  · l'homme qui ouvre la liste sait ce qu'il examine et ce qu'il a
+      //    lui-même posé ;
+      //  · le tour suivant ne retire QUE ses propres inscriptions, jamais le
+      //    travail d'une main ;
+      //  · et la trace ne laisse pas croire qu'une personne a jugé.
+      // Le défaut est « hand » : une inscription dont la source n'est pas dite
+      // est tenue pour humaine, donc la machine n'y touche pas.
+      quelle: KANDIDAT_QUELLEN.includes(clean(daten.quelle)) ? clean(daten.quelle) : "hand",
       entfernt: false,
     };
     await entscheidungSchreiben({ kandidaten: [...alle, k] });
