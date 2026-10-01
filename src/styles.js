@@ -9127,9 +9127,51 @@ input[type=month].inp{width:calc(15ch + 44px)}
    le reste que la clause 270 ③ accepte. La barre mesure 58 px une fois la
    police chargee (61,8 px avant), et .mobbar-platz lui en reserve 64. */
 .mobbar button span{max-width:100%;overflow:hidden;white-space:normal;text-align:center;
- -webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;
+ -webkit-hyphens:auto;hyphens:auto;
  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
  min-height:calc(2em * var(--lh-eng))}
+/* 01.10.2026 . clause 307, partie ② . UN LIBELLE SE COUPE A SON TRAIT D UNION
+   ET NULLE PART AILLEURS.
+   Ce qui etait ecrit ici, overflow-wrap:break-word, a ete mesure sur CINQ
+   libelles a plusieurs mots, langue par langue, et le commentaire ci-dessus
+   le dit : « jamais au milieu de leur premier mot ». Il avait raison pour
+   ces cinq la. Un libelle d UN SEUL mot plus large que son bouton n etait pas
+   du lot, et break-word le casse : la capture de Wilfrid rend
+   « Entscheidu / ngen », mesure a 375 px en deux rectangles de 85,8 et 7,3 px.
+   Sans cette declaration, la coupure n a plus lieu qu aux points licites, et
+   le trait d union en est un : « Baustellen- / Postfach » reste un libelle
+   ENTIER, ce que la clause 270 ③ exige.
+   LA CESURE N EST PAS UN REMEDE, mesuree aussi : hyphens:auto est garde
+   pour les navigateurs qui portent un dictionnaire allemand, mais il n opere
+   PAS dans celui de la maison, pas plus que word-break:keep-all. La place
+   vient donc du nombre d entrees (partie ①, anzahl suit la largeur), pas de
+   la typographie : la partie ③ qui voulait un cran plus petit a ete retiree
+   parce que le plus petit cran de la charte est 11 px et qu il en faudrait
+   9,4. */
+/* -- ET LE FILET SOUS 380 PX, parce que l allemand ne tient pas partout.
+   Mesure des six langues sur les 68 libelles du menu, plus long morceau
+   indivisible : allemand 117,8 px (« Leistungsnachweise »), francais 90,3,
+   polonais 82,5, anglais 81,7, turc 81,3, roumain 68,6. L allemand decide
+   donc seul. Avec trois cases, la place utile vaut largeur/3 moins 4 px de
+   rembourrage : 139,3 px a 430, 121 a 375, et seulement 102,7 a 320. Le
+   calcul donne 366 px comme largeur ou le pire libelle passe, et le filet est
+   donc pose JUSTE EN DESSOUS, a 370. Il a d abord ete ecrit a 380 : c etait
+   une faute, puisque 380 couvre 375, c est a dire exactement la largeur de la
+   capture de Wilfrid, celle que la partie ② doit reparer. Le banc l a vu
+   avant la livraison. Une marge de securite qui avale le cas a corriger
+   n est pas une marge, c est une annulation.
+   A 370 px la place utile vaut 119,3 px pour un pire libelle de 117,8 : la
+   marge est mince, et le temps du chargement de la police elle peut manquer
+   (le commentaire du dessus mesure 58 px contre 61,8 avant chargement, six
+   pour cent). Ce risque la est TRANSITOIRE et dure le temps d un rendu ; le
+   filet, lui, couvre le cas permanent.
+   SOUS CE SEUIL, MIEUX VAUT UN MOT COUPE QU UN MOT TRONQUE : la regle porte
+   overflow:hidden, donc sans ce filet quatre libelles allemands seraient
+   rognes SANS AUCUN SIGNE, ce que la clause 270 ③ refuse plus durement
+   encore qu une coupure. -- */
+@media(max-width:370px){
+ .mobbar button span{overflow-wrap:break-word}
+}
 
 /* -- 11 bis · LE PIED D ACTIONS D UN ECRAN. Sur ordinateur, une rangee
       alignee a droite au bout du formulaire ; au telephone, une colonne
