@@ -35,18 +35,44 @@ import { refKey } from "../ln/klaerung.js";
 import { praesenzMeta, wasFehlt, offeneNamen, KANAELE } from "./logic.js";
 import { zurueckInAlteSchluessel } from "./adapter.js";
 import { doppelwert } from "./abrechnung.js";
+import { rateFor } from "../../lib/lohn.js";
 
 /** Le taux horaire, en centimes, de la personne d'un Zeitbefund — `null`
  *  quand la table n'a pas été donnée, ou quand elle ne connaît pas cette
  *  personne. Les deux se lisent « unbekannt », et JAMAIS « 0 » : un écart
  *  chiffré à 0,00 € se lirait « ça ne coûte rien », ce qui est un mensonge
  *  quand la vérité est « on ne sait pas encore ». */
+//  01.10.2026 · MISSION E2b (décision 43, et décision 40 pour le Nachtrag) :
+//  la table peut aussi être une FONCTION `(maId, tag) → centimes | null`, que
+//  l'hôte bâtit sur `rateFor(sd, maId, "", tag)`. L'écart d'un décompte, et
+//  le taux que la porte du Nachtrag range avec lui (`satzCentProStunde`), se
+//  lisent alors au barème du JOUR DE LA SCHICHT (`zb.tag`), jamais à celui
+//  du jour où la Geschäftsführung rattrape. La forme objet d'hier reste lue
+//  telle quelle : un taux par personne, sans date.
 export function satzFuer(saetzeCent, zb) {
-  if (!saetzeCent || typeof saetzeCent !== "object") return null;
+  if (!saetzeCent || (typeof saetzeCent !== "object" && typeof saetzeCent !== "function")) return null;
   const maId = zb && zb.person ? zb.person.maId : null;
   if (!maId) return null;
-  const v = saetzeCent[maId];
+  const v = typeof saetzeCent === "function"
+    ? saetzeCent(maId, zb && zb.tag ? zb.tag : null)
+    : saetzeCent[maId];
   return (typeof v === "number" && Number.isFinite(v) && v >= 0) ? v : null;
+}
+
+/** LA TABLE DATÉE que l'hôte passe à la Zeiterfassung : le Grundlohn d'un
+ *  homme au jour de la Schicht, en centimes, ou `null` (homme inconnu, ou
+ *  sans Grundlohn : ZÉRO N'EST PAS UN TAUX, l'écran écrit « unbekannt »).
+ *  `rateFor` reçoit le jour : sans Kondition datée, c'est exactement le
+ *  nombre de la table d'hier. */
+export function saetzeCentAm(sd) {
+  const liste = sd && Array.isArray(sd.mitarbeiter) ? sd.mitarbeiter : null;
+  if (!liste) return null;
+  const bekannt = new Set(liste.filter((m) => m && m.id).map((m) => m.id));
+  return (maId, tag) => {
+    if (!bekannt.has(maId)) return null;
+    const satz = rateFor(sd, maId, "", tag || undefined);
+    return (typeof satz === "number" && Number.isFinite(satz) && satz > 0) ? Math.round(satz * 100) : null;
+  };
 }
 
 // ------------------------------------------------------------
