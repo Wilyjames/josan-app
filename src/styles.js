@@ -10798,7 +10798,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .kauf-info{display:inline-flex;align-items:center;justify-content:center;width:22px;height:22px;border-radius:999px;font-size:13px;font-weight:700;color:var(--tx-muted);cursor:help;text-transform:none;letter-spacing:0}
 .kauf-info:hover,.kauf-info:focus-visible{color:${C.primDeep};background:${C.primPale};outline:none}
 .kauf-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
-@media (max-width:600px){.kauf-grid{grid-template-columns:minmax(0,1fr)}.kauf-feld.breit{grid-column:auto}.kauf-wert .bei-seg{width:100%}.kauf-wert .bei-seg-b{flex:1 1 0;min-height:var(--tap)}}
+@media (max-width:600px){.kauf-grid{grid-template-columns:minmax(0,1fr)}.kauf-feld.breit{grid-column:auto}.kauf-wert .bei-seg{width:100%}.kauf-wert .bei-seg-b{flex:1 1 auto;min-width:0;min-height:var(--tap);padding:0 8px}}
 .bei-fehler{background:${C.redSoft};color:${C.red};border-radius:10px;padding:10px 12px;font-size:var(--fs-sm);font-weight:700;overflow-wrap:break-word}
 @media(max-width:430px){
  .bei-wahl>.chip-pick{width:100%;justify-content:flex-start}
