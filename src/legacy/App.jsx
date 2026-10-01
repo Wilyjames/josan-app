@@ -3837,7 +3837,13 @@ function Dispo(props){
    *  « Mehr » qui ouvre le tiroir complet. La vue ouverte en fait toujours
    *  partie — sinon la barre s'annoncerait sur « Mehr » pendant qu'un autre
    *  écran est affiché, et ce serait le faux vert du pictogramme, en bas. */
-  const MOBBAR=useMemo(()=>mobbarAnsichten(NAVS,nutzung,{aktuell:view,anzahl:4}),
+  const MOBBAR=useMemo(()=>mobbarAnsichten(NAVS,nutzung,{aktuell:view,
+    // 01.10.2026 · décision « Q-barre mobile » (clause 301) : TROIS boutons
+    // plus « Mehr ». À 375 px quatre cases font 71 px, et « Entscheidungen »
+    // (93 px) cassait au milieu du mot ; à trois cases chaque bouton reçoit
+    // 94 px. Le quatrième libellé le moins utilisé descend sous « Mehr » par
+    // la règle d usage de mobbarAnsichten, et jamais par une liste écrite ici.
+    anzahl:3}),
     [NAVS,nutzung,view]);
   // P5 : au changement de rôle (démo DemoRolePicker), la vue courante peut ne
   // plus être autorisée — on la ramène sur la 1re vue du rôle (pas de contenu
