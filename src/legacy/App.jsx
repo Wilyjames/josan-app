@@ -376,7 +376,10 @@ import { anwesenAuftrag, istAuftrag, einzelneAenderung } from "../modules/zeitbe
 // ============================================================
 import { befundKarte, karteOder } from "../modules/zeitbefund/leser.js";
 import { ZEITBEFUND_KEY } from "../modules/zeitbefund/logic.js";
-import { entscheidungsQuelleAbrechnung, ungeseheneAbrechnungen,
+// `ungeseheneAbrechnungen` n'est PAS importée ici : la liste nommée est lue par
+// la Zeiterfassung, qui tient déjà ses Zeitbefunde composés ; ce fichier n'a
+// besoin que de la FORME que la file unique sait lire.
+import { entscheidungsQuelleAbrechnung,
   wochenMitAbrechnung } from "../modules/zeitbefund/abrechnung.js";
 import { zeitbefundAus } from "../modules/zeitbefund/adapter.js";
 import { abwesenheitsImpakt, schichtAenderungsImpakt } from "../lib/impakt.js";
@@ -2132,6 +2135,47 @@ export default function App({account,onSignOut}={}){
     return t;
   },[data&&data.stammdaten]);
   // ============================================================
+  //  01.10.2026 · I1 (update 16, clause 222) — LA FILE UNIQUE REÇOIT SA
+  //  SOURCE. Jusqu'ici la règle `lohn_abrechnung_ungesehen` existait, son
+  //  texte existait, sa source pure existait — et personne ne l'appelait. La
+  //  file disait donc « nicht gemessen » pour les trois regards que la clause
+  //  222 nomme. C'était vrai, et c'était tout le défaut.
+  //
+  //  ON NE COMPOSE PAS TOUT LE PLAN. `ungeseheneAbrechnungen` lit des
+  //  Zeitbefunde COMPOSÉS (un écart se dit avec la personne et le chantier à
+  //  côté), mais composer les cinquante semaines du plan à chaque rendu
+  //  paierait un travail dont on sait d'avance qu'il ne rendra rien
+  //  ([[tout-en-fonction-de-la-ram]]). Le sidecar SAIT où regarder : chaque
+  //  entrée porte son `ort.weekTag`, et `wochenMitAbrechnung` rend ces
+  //  semaines-là, elles seules.
+  //
+  //  TROIS SILENCES, TROIS RÉPONSES DIFFÉRENTES.
+  //  · Sidecar non lu (`null`) → `null` : la file écrit « nicht gemessen ».
+  //  · Sidecar lu, aucune semaine décomptée → `[]` : « aucun écart », et c'est
+  //    un fait mesuré, pas un inconnu. `null` ≠ `[]`, ici comme ailleurs.
+  //  · Une semaine nommée par le sidecar MANQUE au plan → `null`. Un décompte
+  //    orphelin n'a plus d'Einsatz, donc ni personne ni chantier : on ne peut
+  //    pas le LISTER. Rendre la liste amputée afficherait « 3 écarts » quand
+  //    il y en a quatre — un inconnu montré comme un fait
+  //    ([[ein-unbekanntes-als-tatsache-zeigen]]), dans le sens qui rassure, le
+  //    pire des deux. La file dit alors qu'elle n'a pas mesuré, et le cas est
+  //    nommé à Wilfrid dans le rapport.
+  // ============================================================
+  const lohnAbrechnungUngesehen=useMemo(()=>{
+    const tags=wochenMitAbrechnung(zeitbefunde);
+    if(tags==null)return null;
+    if(!tags.length)return [];
+    const wochen=(data&&data.weeks)||null;
+    if(wochen==null)return null;
+    const befunde=[];
+    for(const t of tags){
+      const w=wochen.find((x)=>x&&x.tag===t);
+      if(!w)return null;
+      befunde.push(...zeitbefundAus({anwesen,ist,durchfuehrung,antraege,conf:conf2,
+        week:w,zusatz:zeitbefunde}));}
+    return entscheidungsQuelleAbrechnung(befunde);
+  },[zeitbefunde,data&&data.weeks,anwesen,ist,durchfuehrung,antraege,conf2]);
+  // ============================================================
   //  13.08 · DÉFAUT n°131 — « ELLE EXISTE DÉJÀ », ET C'ÉTAIT FAUX.
   //
   //  TEST 9 (planification longue durée) demande d'aller jusqu'à cent ans.
@@ -2601,7 +2645,12 @@ export default function App({account,onSignOut}={}){
     // décompte du Lohn-Manager ; `zeitbefunde` reste à côté pour les écrans
     // qui doivent LISTER les écarts (clôture, file unique), pas seulement
     // compter des heures. `null` = pas encore lu, jamais `{}`.
-    befund,zeitbefunde,saetzeCent};
+    befund,zeitbefunde,saetzeCent,
+    // I1 (update 16, clause 222) — la source de la file unique, composée une
+    // seule fois ici. Elle descend jusqu'au compteur du menu ET jusqu'à
+    // GfCockpit : deux lecteurs, un seul calcul, donc jamais deux comptes du
+    // même écart.
+    lohnAbrechnungUngesehen};
 
   setActiveLang((screen==="ma"&&session?.name)
     // n°322 : la LANGUE de l'homme se perdait sur une espace — il lisait son
@@ -3875,7 +3924,13 @@ function Dispo(props){
     // Les Nachweise manquants de la semaine ouverte : le même calcul que le
     // badge `ln` d'avant, rendu à la file sous son nom.
     lnFehlt:week?lnOffen:undefined,
-  }),[week,ub.laedt,ub.badge,lnOffen]);
+    // 01.10.2026 · I1 (update 16) — les écarts du Lohn-Manager que les trois
+    // n'ont pas tous vus. La coque ne les RECOMPOSE pas : elle reçoit la même
+    // liste que GfCockpit, bâtie une fois dans l'App. `null` traverse tel quel
+    // et la file écrit « nicht gemessen » — c'est `undefined` qui ferait
+    // disparaître l'entrée sans un mot.
+    lohnAbrechnungUngesehen:props.lohnAbrechnungUngesehen,
+  }),[week,ub.laedt,ub.badge,lnOffen,props.lohnAbrechnungUngesehen]);
   const fileZaehler=useMemo(()=>zaehlerFuerMenue(drole,menueWelt),[drole,menueWelt]);
   const fileUnvollstaendig=useMemo(()=>zaehlerUnvollstaendig(drole,menueWelt),[drole,menueWelt]);
   // Les badges d'avant, sous forme de table : la file a le dernier mot là où
@@ -4807,7 +4862,8 @@ function Dispo(props){
             benutzerVorname={dispoVorname(props.account?.email,props.dispoProfiles)}
             mitarbeiter={data.stammdaten.mitarbeiter} data={data} fin={props.fin} fuelwk={props.fuelwk}
             week={week} lnState={props.lnState} waState={props.waState} goto={go}
-            istErreichbar={(v)=>allow.includes(v)}/>}
+            istErreichbar={(v)=>allow.includes(v)}
+            lohnAbrechnungUngesehen={props.lohnAbrechnungUngesehen}/>}
         {/* 30.09.2026 · D5 — L'AUFGABE-PANEL REMPLACE LE DÉPLIANT DE MEINE
             AUFGABEN (F6, section 5 n°10). L'entrée de menu ne bouge pas d'une
             lettre (n°60) : c'est le CONTENU de la vue qui change.
@@ -13007,11 +13063,23 @@ function printLohnabrechnung(data,sd,name,mk,ist,sagen,kategorien,befund=null){
 // par `{...props}`, ils ne sont donc demandés à personne de plus.
 function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist,antraege,drole,
   anwesen=null,durchfuehrung=null,conf2=null,
-  // I1 (update 16, Wortlaut 222) — LA CARTE DES BEFUNDS ET LE SIDECAR BRUT.
-  // `befund` porte le décompte à l'euro ; `zeitbefunde` sert à LISTER les
-  // écarts que les trois n'ont pas encore vus au panneau de clôture. `null`
-  // des deux côtés = pas encore lu, jamais `{}`.
-  befund=null,zeitbefunde=null,
+  // I1 (update 16, Wortlaut 222) — LA CARTE DES BEFUNDS. Elle porte le
+  // décompte du Lohn-Manager, à l'euro. `null` = pas encore lu, jamais `{}`.
+  //
+  // LE SIDECAR BRUT N'ENTRE PAS ICI, ET CE N'EST PAS UN OUBLI. Le WIP du
+  // 30.09 l'avait mis dans cette signature pour que la bande de clôture
+  // puisse lister les écarts non vus. Il n'y a jamais servi, et il ne doit pas
+  // servir : sous le nom `zeitbefunde`, l'App tient le SIDECAR BRUT
+  // (`state:zeitbefunde`, provenances et corrections, indexé par Einsatz),
+  // alors que la prop `zeitbefunde` de la Zeiterfassung (l. 95) désigne une
+  // liste de Zeitbefunde DÉJÀ COMPOSÉS. Le même mot, deux choses — passer
+  // l'un pour l'autre n'aurait pas levé d'erreur : l'écran aurait court-
+  // circuité sa recomposition avec un objet qui n'a ni `tag` ni `person`, et
+  // la grille se serait vidée en silence. La bande de clôture lit donc les
+  // Zeitbefunde que la Zeiterfassung compose elle-même (l. 161), et le
+  // sidecar la rejoint par sa propre requête (`zusatzQ`, même clé de cache,
+  // une seule lecture du magasin).
+  befund=null,
   // I1 (update 16) — le taux horaire en centimes, {maId: cent}. `null` = pas
   // donné : l'écart s'écrit alors en minutes seules et les euros disent
   // « unbekannt », jamais « 0,00 € ».
