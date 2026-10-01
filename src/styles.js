@@ -14323,8 +14323,8 @@ input[type=month].inp{width:calc(15ch + 44px)}
    ecrans gardent leur or. */
 .kvb-wahl .chip-pick.on{background:${C.primPale};color:var(--tx-gold);
  border-color:${C.primSoft}}
-[data-theme=dark] .kvb-wahl .chip-pick.on{background:rgba(194,154,75,.14);
- color:#E7CE8E;border-color:rgba(194,154,75,.4)}
+[data-theme=dark] .kvb-wahl .chip-pick.on{background:var(--akzent-weich);
+ color:var(--akzent-tx);border-color:var(--akzent)}
 /* ---- fin LE PANNEAU DE LA QM-FREIGABE ---- */
 
 /* 17 · LA DATE QUI SORTAIT DE SA CELLULE, DANS LE MATERIAL. Cinq cellules de

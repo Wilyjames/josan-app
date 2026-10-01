@@ -1,9 +1,9 @@
 {
- "erzeugtAm": "2026-10-01T20:11:55.937Z",
+ "erzeugtAm": "2026-10-01T20:28:33.558Z",
  "quelle": "scripts/v10/gardes/flex-zeilen-sweep.mjs",
  "vokabular": {
-  "reihen": 360,
-  "wachsend": 181,
+  "reihen": 364,
+  "wachsend": 183,
   "festeBreiten": 11
  },
  "summe": {
@@ -11,9 +11,9 @@
   "feldOhneBoden": 5,
   "ohneBelang": 1,
   "festeBreite": 7,
-  "nichtGelesen": 380,
+  "nichtGelesen": 381,
   "dateien": 4,
-  "gelesene": 166
+  "gelesene": 167
  },
  "proDatei": {
   "src/legacy/App.jsx": 2,
@@ -25,7 +25,7 @@
   {
    "art": "ohne_belang",
    "datei": "src/legacy/App.jsx",
-   "zeile": 5545,
+   "zeile": 5546,
    "reihe": "wm-top",
    "spalte": "wm-warn",
    "knoepfe": 1,
@@ -35,7 +35,7 @@
   {
    "art": "feld_ohne_boden",
    "datei": "src/legacy/App.jsx",
-   "zeile": 8458,
+   "zeile": 8459,
    "reihe": "k2-rech",
    "spalte": "k2-feld",
    "knoepfe": 1,
@@ -44,7 +44,7 @@
   {
    "art": "ohne_boden",
    "datei": "src/legacy/App.jsx",
-   "zeile": 9325,
+   "zeile": 9326,
    "reihe": "plan-toolbar",
    "spalte": "btn-dark",
    "knoepfe": 6,
