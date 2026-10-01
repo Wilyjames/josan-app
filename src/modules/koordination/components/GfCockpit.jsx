@@ -11,6 +11,12 @@
 //    · berichte  — Berichte, die die Abteilungen hochmelden
 // ============================================================
 import { useMemo, useRef, useState } from "react";
+import { useQuery } from "@tanstack/react-query";
+// 01.10.2026 · S5 (concept DB, R13) — LE REGISTRE DES NICHTKONFORMITÄTEN DANS
+// LA FILE. Deux règles de `lib/entscheidungen.js` lisent ces deux sources ; une
+// règle que personne n'alimente dirait « nicht gemessen » pour toujours, et ce
+// serait le défaut qu'elle vient de fermer, une marche plus haut.
+import { nichtkonformitaetenRepository, NK_QK, nkOffeneSchritte } from "../../../lib/audit/nichtkonformitaeten.js";
 import { tt, activeLocale } from "../../../i18n.js";
 import { euro, clean } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
@@ -1014,6 +1020,12 @@ export default function GfCockpit({ view, toast, akteur = "chefin", benutzerVorn
   //  TANT QUE LE MAGASIN CHARGE, ON NE COMPTE PAS : `ko.todos` vaut `[]`
   //  pendant la lecture, et en tirer « 0 en retard » serait le n°450.
   // ============================================================
+  // `undefined` tant que la lecture n'a pas eu lieu : la file dira « nicht
+  // gemessen », jamais zéro.
+  const nkQ = useQuery({ queryKey: NK_QK, queryFn: () => nichtkonformitaetenRepository.liste() });
+  const nkOffen = useMemo(
+    () => (nkQ.data === undefined ? null : nkOffeneSchritte(nkQ.data || [], { jetzt: new Date().toISOString() })),
+    [nkQ.data]);
   const welt = useMemo(() => weltFuerKoordination({
     ...zahlen.welt,
     jetzt: new Date().toISOString(),
@@ -1028,7 +1040,9 @@ export default function GfCockpit({ view, toast, akteur = "chefin", benutzerVorn
     // magasins de la saisie — exactement comme les deux sources des tâches
     // vingt lignes plus haut.
     lohnAbrechnungUngesehen,
-  }), [zahlen.welt, ko.laedt, ko.todos, ko.entscheidungen, lohnAbrechnungUngesehen]);
+    nkWirksamkeitOffen: nkOffen ? nkOffen.wirksamkeitOffen : undefined,
+    nkFristUeberschritten: nkOffen ? nkOffen.fristUeberschritten : undefined,
+  }), [zahlen.welt, ko.laedt, ko.todos, ko.entscheidungen, lohnAbrechnungUngesehen, nkOffen]);
   if (ko.laedt) return <CockpitSkelett />;
 
   switch (view) {

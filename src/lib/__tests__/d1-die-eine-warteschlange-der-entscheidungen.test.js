@@ -127,6 +127,16 @@ function weltAC23(zusatz = {}) {
     // L'oublier ici rendrait « nicht gemessen » et le banc du tri le dirait.
     pflichtVorEinsatz: [],
     nachweisLaeuftAb: [],
+    // 01.10.2026 · S5 (concept DB, R13) — LES VINGT-QUATRIÈME ET
+    // VINGT-CINQUIÈME SOURCES. Le registre des Nichtkonformitäten ouvre DEUX
+    // règles, et c'est la règle de ce fichier qui l'exige : deux questions
+    // différentes font deux règles. « Un écart constaté attend sa vérification
+    // d'efficacité » attend un VÉRIFICATEUR ; « une mesure corrective a dépassé
+    // son échéance » attend CELUI QUI DEVAIT AGIR. Les fondre aurait mis deux
+    // actions sous une phrase, et la file aurait demandé à quelqu'un de faire
+    // ce qui ne le regarde pas.
+    nkWirksamkeitOffen: [],
+    nkFristUeberschritten: [],
     akten: [],
     ...zusatz,
   };
@@ -162,10 +172,17 @@ describe("① la file reprend les huit sortes d'eskalationen et ferme les huit m
   // une seconde règle, il change la PHRASE du même fait (`textJeStand`). Et
   // elle ne double pas `ma_nicht_planbar` : celle-là ne juge que le jour même
   // et ne rend qu'un compte, celle-ci nomme des vacations FUTURES.
-  it("vingt-trois règles, pas une de plus, pas une de moins", () => {
-    expect(ENTSCHEIDUNG_REGELN.length).toBe(23);
+  // 01.10.2026 · S5 (concept DB, R13) — VINGT-CINQ. Le registre des
+  // Nichtkonformitäten ajoute DEUX règles, et la garde ne faiblit pas : elle
+  // exige que chacune nomme SA question, comme S1 et S2 ont dû le faire. « Un
+  // écart constaté attend sa vérification d'efficacité » n'est ni « une
+  // obligation n'est pas couverte » ni « une pièce expire avant une vacation » ;
+  // « une mesure corrective a dépassé son échéance » n'est aucune des trois. Une
+  // troisième règle du registre arrivée par accident rougirait toujours.
+  it("vingt-cinq règles, pas une de plus, pas une de moins", () => {
+    expect(ENTSCHEIDUNG_REGELN.length).toBe(25);
     const codes = ENTSCHEIDUNG_REGELN.map((r) => r.regel);
-    expect(new Set(codes).size, "deux règles portent le même code").toBe(23);
+    expect(new Set(codes).size, "deux règles portent le même code").toBe(25);
     expect(codes, "la règle de la Vorschau manque").toContain("nachweis_laeuft_ab");
     expect(codes, "la règle de l'update 16 manque")
       .toContain("lohn_abrechnung_ungesehen");
@@ -310,9 +327,9 @@ describe("② une source muette dit « nicht gemessen », jamais zéro", () => {
     expect(quelleLesen([]).art).toBe("liste");
   });
 
-  it("un monde vide rend VINGT-TROIS « nicht gemessen », et aucun fait", () => {
+  it("un monde vide rend VINGT-CINQ « nicht gemessen », et aucun fait", () => {
     const f = entscheidungen({ jetzt: JETZT });
-    expect(f.length).toBe(23);
+    expect(f.length).toBe(25);
     expect(f.every((e) => e.nichtGemessen)).toBe(true);
     expect(f.every((e) => e.anzahl === null)).toBe(true);
     for (const e of f) expect(e.text).toContain(NICHT_GEMESSEN);

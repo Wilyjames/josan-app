@@ -34,8 +34,11 @@ import { SCHREIB_BEREICHE } from "../../roles.js";
 import { AKTION_LABEL } from "../../../modules/verlauf/aktionen.js";
 import {
   nichtkonformitaetenRepository as REG, NK_KEY, NK_HERKUNFT, NK_REFUS,
-  nkStatus, nkFehlendeSchritte, nkFuerProbe, NK_MELDEN_AN,
+  nkStatus, nkFehlendeSchritte, nkFuerProbe, NK_MELDEN_AN, nkOffeneSchritte,
 } from "../nichtkonformitaeten.js";
+import { readFileSync } from "node:fs";
+import { ENTSCHEIDUNG_REGELN } from "../../entscheidungen.js";
+import { unbekannteQuellen } from "../../../modules/koordination/sichten.js";
 import { auditProbe } from "../probe.js";
 
 const ZIEL = { art: "akte", id: "AKTE-2026-0042", bezeichnung: "Musterstadt Hbf" };
@@ -353,7 +356,136 @@ describe("CHAÎNE · les six étapes, et la clôture qui se refuse", () => {
 });
 
 // ============================================================
-describe("CHAÎNE · le registre relu par l'Audit-Probe", () => {
+describe("CHAÎNE · entre la correction et la vérification, quelqu un est prévenu", () => {
+  // LE TROU QUE LA FENÊTRE 5 A TROUVÉ LE 01.10 en passant la déclaration au
+  // crible : le registre prévenait à la SAISIE et à l EFFICACITÉ VÉRIFIÉE, et
+  // rien entre les deux. La porte était juste et le processus n existait pas.
+  // Un auditeur ne lit pas le code : il demande qui vous prévient.
+
+  it("une correction déclarée SONNE, chez ceux que la matrice désigne", async () => {
+    const { nichtkonformitaet: n } = await erfassen();
+    const m = await REG.massnahmeHinzufuegen({ id: n.id, text: "Gerät ersetzen", verantwortlich: "Theo Muster", frist: "2026-10-10" });
+    await REG.korrekturMelden({ id: n.id, massnahmeId: m.massnahme.id, jetzt: T(3) });
+    const glocken = (await notificationsRepository.meldungenVomTyp(["nichtkonformitaet"]))
+      .filter((g) => g.titel === "Wirksamkeit prüfen");
+    expect(glocken.map((g) => g.an), "pas chez celle qui a déclaré").toEqual(["dispo:teamleiter"]);
+    expect(glocken[0].text).toMatch(/Wirksamkeit noch nicht geprüft/);
+  });
+
+  it("LA CLOCHE DIT LE FAIT UNE FOIS : la même correction ne sonne pas deux fois", async () => {
+    const { nichtkonformitaet: n } = await erfassen();
+    const m = await REG.massnahmeHinzufuegen({ id: n.id, text: "x", verantwortlich: "Theo Muster", frist: "2026-10-10" });
+    await REG.korrekturMelden({ id: n.id, massnahmeId: m.massnahme.id, jetzt: T(3) });
+    const encore = await REG.korrekturMelden({ id: n.id, massnahmeId: m.massnahme.id, jetzt: T(4) });
+    expect(encore.refus.code, "le second appui est refusé plus haut").toBe("schon_gemeldet");
+    const glocken = (await notificationsRepository.meldungenVomTyp(["nichtkonformitaet"]))
+      .filter((g) => g.titel === "Wirksamkeit prüfen");
+    expect(glocken, "une seule cloche pour un seul fait").toHaveLength(1);
+  });
+
+  it("LA FILE PORTE L ÉTAT tant qu il dure, et elle ne se dédouble pas pour le même écart", async () => {
+    const { nichtkonformitaet: n } = await erfassen();
+    const m1 = await REG.massnahmeHinzufuegen({ id: n.id, text: "Gerät ersetzen", verantwortlich: "Theo Muster", frist: "2026-10-10" });
+    const m2 = await REG.massnahmeHinzufuegen({ id: n.id, art: "vorbeugung", text: "Prüfplan", verantwortlich: "Theo Muster", frist: "2026-10-12" });
+    await REG.korrekturMelden({ id: n.id, massnahmeId: m1.massnahme.id, jetzt: T(3) });
+    await REG.korrekturMelden({ id: n.id, massnahmeId: m2.massnahme.id, jetzt: T(3) });
+    const offen = nkOffeneSchritte(await REG.liste(), { jetzt: "2026-10-05T08:00:00.000Z" });
+    expect(offen.wirksamkeitOffen, "deux corrections, UN seul écart, UNE seule entrée")
+      .toEqual([{ id: n.id, titel: "GSM-R-Gerät fehlte bei der Kontrolle", ziel: ZIEL }]);
+  });
+
+  it("une efficacité CONFIRMÉE sort de la file ; une efficacité vérifiée NON EFFICACE n y attend plus de vérification", async () => {
+    const { nichtkonformitaet: n } = await erfassen();
+    const m = await REG.massnahmeHinzufuegen({ id: n.id, text: "x", verantwortlich: "Theo Muster", frist: "2026-10-10" });
+    await REG.korrekturMelden({ id: n.id, massnahmeId: m.massnahme.id, jetzt: T(3) });
+    await REG.wirksamkeitPruefen({ id: n.id, wirksam: false, nachweis: "Zweite Kontrolle", jetzt: T(4) });
+    expect(nkOffeneSchritte(await REG.liste(), { jetzt: "2026-10-05T08:00:00.000Z" }).wirksamkeitOffen,
+      "vérifiée non efficace : le dossier attend une mesure qui agit, pas une vérification").toEqual([]);
+    await REG.wirksamkeitPruefen({ id: n.id, wirksam: true, nachweis: "Dritte Kontrolle", jetzt: T(5) });
+    expect(nkOffeneSchritte(await REG.liste(), { jetzt: "2026-10-05T08:00:00.000Z" }).wirksamkeitOffen).toEqual([]);
+  });
+
+  it("UNE ÉCHÉANCE DÉPASSÉE se signale, avec son responsable et sa date", async () => {
+    const { nichtkonformitaet: n } = await erfassen();
+    await REG.massnahmeHinzufuegen({ id: n.id, text: "Gerät ersetzen", verantwortlich: "Theo Muster", frist: "2026-10-03", jetzt: T(2) });
+    const avant = nkOffeneSchritte(await REG.liste(), { jetzt: "2026-10-02T08:00:00.000Z" });
+    expect(avant.fristUeberschritten, "la veille, rien n est en retard").toEqual([]);
+    const apres = nkOffeneSchritte(await REG.liste(), { jetzt: "2026-10-05T08:00:00.000Z" });
+    expect(apres.fristUeberschritten).toHaveLength(1);
+    expect(apres.fristUeberschritten[0]).toMatchObject({
+      id: n.id, verantwortlich: "Theo Muster", frist: "2026-10-03",
+    });
+  });
+
+  it("une mesure DÉCLARÉE FAITE ou RETIRÉE n est plus en retard, et une mesure sans date ne l est jamais", async () => {
+    const { nichtkonformitaet: n } = await erfassen();
+    const a = await REG.massnahmeHinzufuegen({ id: n.id, text: "A", verantwortlich: "Theo Muster", frist: "2026-10-03" });
+    const b = await REG.massnahmeHinzufuegen({ id: n.id, text: "B", verantwortlich: "Theo Muster", frist: "2026-10-03" });
+    await REG.korrekturMelden({ id: n.id, massnahmeId: a.massnahme.id, jetzt: T(3) });
+    await REG.massnahmeZurueckziehen({ id: n.id, massnahmeId: b.massnahme.id, grund: "Doppelt", jetzt: T(3) });
+    expect(nkOffeneSchritte(await REG.liste(), { jetzt: "2026-10-05T08:00:00.000Z" }).fristUeberschritten).toEqual([]);
+  });
+
+  it("un dossier CLOS ne demande plus rien", async () => {
+    const { nichtkonformitaet: n } = await erfassen();
+    const m = await REG.massnahmeHinzufuegen({ id: n.id, text: "x", verantwortlich: "Theo Muster", frist: "2026-10-03" });
+    await REG.korrekturMelden({ id: n.id, massnahmeId: m.massnahme.id, jetzt: T(3) });
+    await REG.wirksamkeitPruefen({ id: n.id, wirksam: true, nachweis: "Foto", jetzt: T(4) });
+    await REG.schliessen({ id: n.id, jetzt: T(5) });
+    expect(nkOffeneSchritte(await REG.liste(), { jetzt: "2026-10-05T08:00:00.000Z" }))
+      .toMatchObject({ wirksamkeitOffen: [], fristUeberschritten: [] });
+  });
+
+  it("LE REGISTRE NON LU rend null, jamais deux listes vides", () => {
+    expect(nkOffeneSchritte(null, { jetzt: "2026-10-05T08:00:00.000Z" })).toBeNull();
+    expect(nkOffeneSchritte([], { jetzt: "2026-10-05T08:00:00.000Z" }))
+      .toMatchObject({ wirksamkeitOffen: [], fristUeberschritten: [] });
+  });
+
+  it("UNE RÈGLE SANS LECTEUR SERAIT LE MÊME DÉFAUT, UNE MARCHE PLUS HAUT", () => {
+    // Mesuré, pas supposé : les deux écrans qui bâtissent le monde de la file
+    // nomment les deux sources. Sans cela, les règles diraient « nicht
+    // gemessen » pour toujours — une règle juste que rien n appelle, ce que ce
+    // travail vient précisément de fermer un étage plus bas.
+    const ecrans = [
+      "src/modules/koordination/components/GfCockpit.jsx",
+      "src/modules/koordination/components/TeamleiterBereich.jsx",
+    ];
+    for (const f of ecrans) {
+      const src = readFileSync(f, "utf8");
+      expect(src, `${f} bâtit le monde`).toMatch(/weltFuerKoordination\(/);
+      expect(src, `${f} nomme nkWirksamkeitOffen`).toMatch(/nkWirksamkeitOffen:/);
+      expect(src, `${f} nomme nkFristUeberschritten`).toMatch(/nkFristUeberschritten:/);
+      // ET IL LIT VRAIMENT LE REGISTRE : une clé posée à `undefined` sans
+      // lecture rendrait « nicht gemessen » en silence.
+      expect(src, `${f} lit le registre`).toMatch(/nichtkonformitaetenRepository\.liste\(\)/);
+      expect(src, `${f} passe par la lecture pure`).toMatch(/nkOffeneSchritte\(/);
+    }
+    // Et les deux noms sont ceux que les règles lisent : une source mal nommée
+    // se lirait comme une absence, sans que rien ne le dise.
+    expect(unbekannteQuellen({ nkWirksamkeitOffen: [], nkFristUeberschritten: [] })).toEqual([]);
+  });
+
+  it("les deux règles de la file existent, et chacune nomme SA question", () => {
+    const r1 = ENTSCHEIDUNG_REGELN.find((r) => r.regel === "nk_wirksamkeit_offen");
+    const r2 = ENTSCHEIDUNG_REGELN.find((r) => r.regel === "nk_frist_ueberschritten");
+    expect(r1).toBeTruthy();
+    expect(r2).toBeTruthy();
+    expect(r1.quellen).toEqual(["nkWirksamkeitOffen"]);
+    expect(r2.quellen).toEqual(["nkFristUeberschritten"]);
+    // Deux questions, donc deux gravités et deux phrases : les fondre aurait
+    // mis deux actions sous une seule.
+    expect(r1.schwere).toBe("rot");
+    expect(r2.schwere).toBe("orange");
+    expect(r1.text).not.toBe(r2.text);
+    // Le propriétaire vient de la matrice du domaine, pas d une seconde liste.
+    expect(r1.besitzer).toBe("teamleiter");
+    expect(r2.besitzer).toBe("teamleiter");
+  });
+});
+
+// ============================================================
+describe("CHAÎNE · le registre relu par l Audit-Probe", () => {
   it("un Mangel corrigé mais non vérifié rend la ligne « Baustellenkontrolle » OUVERTE", async () => {
     const { nichtkonformitaet: n } = await erfassen();
     const m = await REG.massnahmeHinzufuegen({ id: n.id, text: "Gerät ersetzen", verantwortlich: "Theo Muster", frist: "2026-10-10" });

@@ -507,6 +507,51 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
       },
     },
   },
+  // ------------------------------------------------------------
+  //  01.10.2026 · S5 — LE REGISTRE DES NICHTKONFORMITÄTEN ENTRE DANS LA FILE
+  //  (concept DB, R13 ; déclaration due le 13.10.2026).
+  //
+  //  POURQUOI DEUX RÈGLES ET PAS UNE. La table porte déjà deux règles nées le
+  //  même matin de la clause 274, et le banc garde désormais qu'elles ne
+  //  répondent pas à la même question. Les deux ci-dessous nomment donc
+  //  chacune la sienne, et elles sont bien distinctes :
+  //    · « un écart constaté attend sa vérification d'efficacité » — la
+  //      correction est DÉCLARÉE, personne n'a encore vérifié qu'elle a agi ;
+  //    · « une mesure corrective a dépassé son échéance » — la date convenue
+  //      est passée et rien n'est déclaré fait.
+  //  Elles n'appellent ni le même geste ni forcément la même personne : la
+  //  première attend un vérificateur, la seconde attend celui qui devait agir.
+  //  Les fondre en une seule aurait mis deux actions sous une seule phrase,
+  //  et la file aurait dit à quelqu'un de faire ce qui ne le regarde pas.
+  //
+  //  POURQUOI ELLES EXISTENT. Le registre prévenait à la saisie et à
+  //  l'efficacité vérifiée, et rien entre les deux : la porte était juste et
+  //  le processus n'existait pas (trouvé par la fenêtre 5 le 01.10 en passant
+  //  la déclaration au crible). La cloche de `korrekturMelden` dit le fait UNE
+  //  fois ; ces deux règles portent l'ÉTAT, tant qu'il dure. Un même écart ne
+  //  fait pas deux tâches : la cloche et la file ne disent pas la même chose.
+  //
+  //  LE PROPRIÉTAIRE est le Teamleiter, l'un des trois profils que la matrice
+  //  nomme pour le domaine `nichtkonformitaet` ; ce n'est pas une seconde
+  //  liste, c'est la même. La cible est le Postfach, qui porte déjà la section
+  //  « Audit-Probe » de l'AKTE : la file mène là où le dossier se lit.
+  // ------------------------------------------------------------
+  {
+    regel: "nk_wirksamkeit_offen", herkunft: "konzept-db-r13",
+    quellen: ["nkWirksamkeitOffen"],
+    schwere: "rot", ic: "🔎", impakt: "sicherheit", schicht: "befund",
+    ziel: "postfach", besitzer: "teamleiter",
+    text: "Korrektur gemeldet — Wirksamkeit prüfen",
+    ursache: "Für einen festgestellten Mangel ist eine Korrektur gemeldet; dass sie gewirkt hat, hat noch niemand geprüft.",
+  },
+  {
+    regel: "nk_frist_ueberschritten", herkunft: "konzept-db-r13",
+    quellen: ["nkFristUeberschritten"],
+    schwere: "orange", ic: "⏰", impakt: "termin", schicht: "befund",
+    ziel: "postfach", besitzer: "teamleiter",
+    text: "Maßnahme zu einem Mangel ist überfällig",
+    ursache: "Die vereinbarte Frist einer Korrektur- oder Vorbeugungsmaßnahme ist verstrichen, und ihre Durchführung ist nicht gemeldet.",
+  },
 ]);
 
 // `kontrolle_offen` porte un impact qui n'est pas dans la liste fermée : on
