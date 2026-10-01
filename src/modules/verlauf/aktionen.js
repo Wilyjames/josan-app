@@ -178,17 +178,18 @@ export const AKTION_LABEL = {
   ausgangsdokument_korrektur_angefordert: "Korrektur am Leistungsnachweis angefordert",
   ausgangsdokument_abgelehnt: "Ausgangsdokument abgelehnt",
   // 01.10.2026 · concept LN digital, palier 2 « Tenir le dossier de confiance ».
-  // CINQ CODES NEUFS, et chacun est un FAIT que personne ne doit pouvoir
-  // reconstituer par déduction : la libération du manager et son retrait
-  // (§3.3), la demande de correction du terrain ou du client (§3.2, §3.5),
-  // l'ouverture constatée dans l'app et le téléchargement effectué (§3.4 : les
-  // quatre événements de circulation sont séparés, et aucun ne se déduit d'un
-  // autre). L'envoi et le partage gardent leur code `…_gesendet`, qui porte
-  // déjà son `weg` dans ses détails : un code par chemin aurait fait deux
-  // vérités pour un même acte.
-  ausgangsdokument_freigegeben: "Leistungsnachweis zur Unterschrift freigegeben",
+  // TROIS CODES DE PLUS, et chacun est un FAIT que personne ne doit pouvoir
+  // reconstituer par déduction : le RETRAIT de la libération (§3.3 : « une
+  // modification ultérieure du brouillon retire cette libération »), l'ouverture
+  // constatée dans l'app et le téléchargement effectué (§3.4 : les quatre
+  // événements de circulation sont séparés, et aucun ne se déduit d'un autre).
+  //
+  // TROIS, ET PAS CINQ : la libération et la correction demandée ont DÉJÀ leur
+  // code, posé par le Wortlaut 266 juste au-dessus. Les réécrire aurait donné
+  // deux codes au même acte, et l'écran du Verlauf aurait montré deux lignes
+  // différentes pour un seul geste. L'envoi et le partage gardent de même leur
+  // `…_gesendet`, qui porte son `weg` dans ses détails.
   ausgangsdokument_freigabe_zurueck: "Freigabe zur Unterschrift zurückgenommen",
-  ausgangsdokument_korrektur_angefordert: "Korrektur am Leistungsnachweis angefordert",
   ausgangsdokument_geoeffnet: "Ausgangsdokument in der App geöffnet",
   ausgangsdokument_heruntergeladen: "Ausgangsdokument als PDF heruntergeladen",
   // 29.09 · F1 — la porte du registre des AKTE (projekte/repository.js, aktenRepository).

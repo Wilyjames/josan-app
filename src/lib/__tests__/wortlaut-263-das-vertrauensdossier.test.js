@@ -171,6 +171,27 @@ const signe = (dok, gabarit, zone, person, opt = {}) =>
     ...opt,
   });
 
+// ------------------------------------------------------------
+//  LA LIBERATION ET LA DEMANDE DE CORRECTION SONT DES DECISIONS (Wortlaut 266),
+//  et ce banc les fabrique comme la porte les ecrit : par `entscheidungEintrag`,
+//  dans la liste `entscheidungen` de la version. Les fabriquer autrement
+//  prouverait une forme que personne n'ecrit.
+// ------------------------------------------------------------
+const freigabeDec = ({ von = "Frida Muster", am = JETZT, version = 1, dateiId = "dokp-1", empreinte = "abc", pruefungen = null, grund = "" } = {}) =>
+  O.entscheidungEintrag({
+    art: O.D_FREIGABE, am, von, version, grund,
+    beweise: pruefungen || [...V.FREIGABE_PRUEFUNGEN],
+    nachher: { dateiId, empreinte },
+  });
+const zurueckDec = ({ von = "Frida Muster", am = SPAETER, version = 1 } = {}) =>
+  O.entscheidungEintrag({ art: O.D_FREIGABE_ZURUECK, am, von, version, grund: "Nach der Freigabe geaendert" });
+const anfrageDec = ({ art = "feld", von = "Berta Muster", am = JETZT, version = 1, zellen = null, grund = "Pause falsch" } = {}) =>
+  O.entscheidungEintrag({ art: O.D_KORREKTUR, am, von, version, grund, anfrageArt: art, zellen });
+const annahmeDec = ({ von = "Frida Muster", am = SPAETER, version = 1, beweise = ["unterschrift:sakra"] } = {}) =>
+  O.entscheidungEintrag({ art: O.D_ANGENOMMEN, am, von, version, beweise, grund: "" });
+/** Le document avec ces decisions posees, sous la forme normale du magasin. */
+const mitDec = (dok, ...dec) => O.normDokument({ ...dok, entscheidungen: dec.filter(Boolean) });
+
 // ============================================================
 //  UNITÉ ① — LE CONTRAT DE COMPLÉTUDE DES TROIS MODÈLES (§4).
 // ============================================================
@@ -367,7 +388,7 @@ describe("UNITÉ · §3.3 — « Zur Unterschrift freigeben » : quatre vérific
     const { gabarit, dok } = lnw(LNW_INFRAGO);
     const mitLuecke = { ...dok, zuErgaenzen: [{ feld: "projektNr", label: "Projekt-Nr.:", pflicht: true, grund: "aus dem Plan nicht bekannt" }] };
     const r = V.freigabePruefen(mitLuecke, gabarit, { plan: PLAN_OK(gabarit), einsaetze: EINS(), empfaenger: LESER });
-    expect(r.refus.code).toBe("freigabe_pflichtangaben_offen");
+    expect(r.refus.code).toBe("pflichtfelder_offen");
     expect(r.refus.pruefung).toBe(V.FREIGABE_PRUEFUNG.PFLICHT);
     expect(r.refus.felder).toEqual(["Projekt-Nr.:"]);
   });
@@ -463,15 +484,15 @@ describe("UNITÉ · §3.3 — « Zur Unterschrift freigeben » : quatre vérific
     const ok = V.freigabePruefen(dok, gabarit, { plan: PLAN_OK(gabarit), einsaetze: EINS(), empfaenger: LESER });
     expect(ok.refus).toBeUndefined();
     expect(ok.pruefungen).toEqual([...V.FREIGABE_PRUEFUNGEN]);
-    const f = V.freigabeEintrag({ von: "Frida Muster", am: JETZT, version: 1, dateiId: "dokp-1", empreinte: "abc", pruefungen: ok.pruefungen });
-    const mit = { ...dok, freigabe: f };
+    const f = freigabeDec({ pruefungen: ok.pruefungen });
+    const mit = mitDec(dok, f);
     expect(V.istFreigegeben(mit)).toBe(true);
     expect(V.freigabeStand(mit).label).toBe(V.BEREIT_ZUR_UNTERSCHRIFT);
-    // Une décision incomplète n'est pas une décision : sans auteur, sans heure,
-    // sans version ou sans pièce contrôlée, elle ne se range pas.
-    expect(V.freigabeEintrag({ am: JETZT, version: 1, dateiId: "x" })).toBeNull();
-    expect(V.freigabeEintrag({ von: "Frida Muster", version: 1, dateiId: "x" })).toBeNull();
-    expect(V.freigabeEintrag({ von: "Frida Muster", am: JETZT, version: 1 })).toBeNull();
+    // Une décision incomplète n'est pas une décision : sans auteur ou sans
+    // heure, `entscheidungEintrag` ne la range pas — et la porte le dit alors
+    // par `ohne_person` au lieu d'écrire une libération que personne n'a signée.
+    expect(O.entscheidungEintrag({ art: O.D_FREIGABE, am: JETZT, version: 1 })).toBeNull();
+    expect(O.entscheidungEintrag({ art: O.D_FREIGABE, von: "Frida Muster", version: 1 })).toBeNull();
     // Une version déjà libérée ne se libère pas deux fois, et le refus nomme qui.
     const nochmal = V.freigabePruefen(mit, gabarit, { plan: PLAN_OK(gabarit), einsaetze: EINS(), empfaenger: LESER });
     expect(nochmal.refus.code).toBe("freigabe_schon_erteilt");
@@ -480,8 +501,7 @@ describe("UNITÉ · §3.3 — « Zur Unterschrift freigeben » : quatre vérific
 
   it("une libération ne vaut QUE pour SA version — c'est tout le point du §6.1", () => {
     const { dok } = lnw(LNW_INFRAGO);
-    const f = V.freigabeEintrag({ von: "Frida Muster", am: JETZT, version: 1, dateiId: "dokp-1" });
-    const v2 = O.normDokument({ ...dok, version: 2, freigabe: f });
+    const v2 = O.normDokument({ ...dok, version: 2, entscheidungen: [freigabeDec({ version: 1 })] });
     expect(V.freigabeStand(v2), "une libération de v1 vaut pour v2").toBeNull();
     expect(V.istFreigegeben(v2)).toBe(false);
   });
@@ -489,10 +509,18 @@ describe("UNITÉ · §3.3 — « Zur Unterschrift freigeben » : quatre vérific
   it("le retrait se trace, et retirer ce qui n'existe pas n'est pas un refus", () => {
     const { dok } = lnw(LNW_INFRAGO);
     expect(V.freigabeZuruecknehmen(dok, { am: JETZT, von: "Frida Muster" }), "un retrait inventé").toBeNull();
-    const mit = { ...dok, freigabe: V.freigabeEintrag({ von: "Frida Muster", am: JETZT, version: 1, dateiId: "dokp-1" }) };
+    const mit = mitDec(dok, freigabeDec());
     const r = V.freigabeZuruecknehmen(mit, { am: SPAETER, von: "Frida Muster", grund: "Korrektur nach dem Versand" });
-    expect(r.dokument.freigabe).toBeNull();
+    // LA DÉCISION N'EST PAS EFFACÉE : elle est suivie d'un retrait, et c'est la
+    // DERNIÈRE des deux qui décide. L'histoire reste entière.
+    expect(r.dokument.entscheidungen.length).toBe(2);
+    expect(r.dokument.entscheidungen[0].art).toBe(O.D_FREIGABE);
+    expect(r.dokument.entscheidungen[1].art).toBe(O.D_FREIGABE_ZURUECK);
+    expect(V.freigabeStand(r.dokument), "la libération vaut encore après son retrait").toBeNull();
     expect(r.freigabe.von).toBe("Frida Muster");
+    // Et une nouvelle libération après le retrait vaut de nouveau.
+    const wieder = mitDec(dok, freigabeDec(), zurueckDec(), freigabeDec({ am: "2026-10-07T11:00:00.000Z" }));
+    expect(V.istFreigegeben(wieder)).toBe(true);
     expect(r.dokument.verlauf[r.dokument.verlauf.length - 1])
       .toMatchObject({ am: SPAETER, wer: "Frida Muster", grund: "Korrektur nach dem Versand" });
   });
@@ -501,23 +529,27 @@ describe("UNITÉ · §3.3 — « Zur Unterschrift freigeben » : quatre vérific
     const { dok } = lnw(LNW_INFRAGO);
     const voll = O.normDokument({
       ...dok,
-      freigabe: V.freigabeEintrag({ von: "Frida Muster", am: JETZT, version: 1, dateiId: "dokp-1" }),
+      entscheidungen: [freigabeDec(), anfrageDec()],
       verteilt: V.verteiltEintrag({ am: JETZT, von: "Frida Muster", dateiId: "dokp-1", weg: "app" }),
       umlauf: [V.umlaufEintrag({ art: V.UMLAUF_ART.GESENDET, am: JETZT, von: "Frida Muster", version: 1 })],
-      korrekturAnfragen: [V.korrekturAnfrageEintrag({ art: "feld", von: "Berta Muster", am: JETZT, version: 1, grund: "Pause falsch" })],
       rueckmeldung: { am: JETZT, von: "Berta Muster", dateiId: "dokp-9", version: 1, unterschriften: 2 },
       sammelverantwortlicher: { name: "Berta Muster", maId: "ma-berta", drole: null, grund: "schicht" },
     });
     const r = O.neueVersion(voll, { id: "lnw-l4-v2", jetzt: SPAETER, von: "Frida Muster" });
     expect(r.refus).toBeUndefined();
-    for (const feld of ["freigabe", "verteilt", "umlauf", "korrekturAnfragen", "rueckmeldung", "sammelverantwortlicher"]) {
+    for (const feld of ["verteilt", "umlauf", "rueckmeldung", "sammelverantwortlicher"]) {
       expect(r.dokument[feld], `v2 a hérité de ${feld}`).toBeNull();
     }
+    // Les DÉCISIONS repartent à vide : une libération, une acceptation ou une
+    // correction demandée portaient sur la version précédente.
+    expect(r.dokument.entscheidungen, "v2 a hérité des décisions").toEqual([]);
+    expect(V.freigabeStand(r.dokument)).toBeNull();
+    expect(V.korrekturAnfragen(r.dokument)).toEqual([]);
     expect(r.dokument.unterschriften).toEqual([]);
     expect(r.dokument.ausgabe).toBeNull();
     expect(r.dokument.rueckgabe).toBeNull();
     // Et la version de départ n'est pas touchée.
-    expect(voll.freigabe).not.toBeNull();
+    expect(V.istFreigegeben(voll)).toBe(true);
   });
 });
 
@@ -671,44 +703,55 @@ describe("UNITÉ · §3.4 — quatre faits distincts, et rien n'est déduit", ()
 // ============================================================
 describe("UNITÉ · §3.2 et §3.5 — trois motifs, et « Auf Papier unterschreiben » n'est pas un refus", () => {
   it("une demande sans motif n'est pas une demande ; une sorte inconnue non plus", () => {
-    expect(V.korrekturAnfrageEintrag({ art: "feld", von: "Berta Muster", am: JETZT })).toBeNull();
-    expect(V.korrekturAnfrageEintrag({ art: "feld", von: "Berta Muster", grund: "x" })).toBeNull();
-    expect(V.korrekturAnfrageEintrag({ art: "telefon", von: "Berta Muster", am: JETZT, grund: "x" })).toBeNull();
+    const dec = (o) => O.entscheidungEintrag({ art: O.D_KORREKTUR, version: 1, ...o });
+    // Sans motif : l'entrée se range (c'est une décision), mais ce n'est pas une
+    // DEMANDE — et la porte, elle, la refuse par `ohne_genannten_mangel`.
+    expect(V.korrekturAnfrageAusEntscheidung(dec({ anfrageArt: "feld", von: "Berta Muster", am: JETZT }))).toBeNull();
+    // Sans heure : ce n'est même pas une décision.
+    expect(dec({ anfrageArt: "feld", von: "Berta Muster", grund: "x" })).toBeNull();
+    // Une sorte de demande inconnue ne se lit pas comme une demande.
+    expect(V.korrekturAnfrageAusEntscheidung(dec({ anfrageArt: "telefon", von: "Berta Muster", am: JETZT, grund: "x" }))).toBeNull();
+    // Et une décision d'une AUTRE sorte n'en est pas une non plus.
+    expect(V.korrekturAnfrageAusEntscheidung(freigabeDec())).toBeNull();
   });
 
   it("le terrain et le client ouvrent une tâche ; le choix du papier n'en ouvre AUCUNE", () => {
-    const basis = { von: "Berta Muster", am: JETZT, version: 1, grund: "Pause stimmt nicht" };
-    const feld = V.korrekturAnfrageEintrag({ ...basis, art: V.KORREKTUR_ANFRAGE_ART.FELD });
-    const kunde = V.korrekturAnfrageEintrag({ ...basis, art: V.KORREKTUR_ANFRAGE_ART.KUNDE, von: KUNDE_NAME });
-    const papier = V.korrekturAnfrageEintrag({ ...basis, art: V.KORREKTUR_ANFRAGE_ART.PAPIER, grund: "Der Bauüberwacher unterschreibt auf Papier" });
+    const lis = (o) => V.korrekturAnfrageAusEntscheidung(anfrageDec(o));
+    const feld = lis({ art: V.KORREKTUR_ANFRAGE_ART.FELD, grund: "Pause stimmt nicht" });
+    const kunde = lis({ art: V.KORREKTUR_ANFRAGE_ART.KUNDE, von: KUNDE_NAME, grund: "Pause stimmt nicht" });
+    const manager = lis({ art: V.KORREKTUR_ANFRAGE_ART.MANAGER, von: "Frida Muster", grund: "Die Pause fehlt" });
+    const papier = lis({ art: V.KORREKTUR_ANFRAGE_ART.PAPIER, grund: "Der Bauüberwacher unterschreibt auf Papier" });
     expect(feld.aufgabe).toBe(true);
     expect(kunde.aufgabe).toBe(true);
+    // La demande du MANAGER (Wortlaut 266) est une tâche aussi — dans l'autre
+    // sens : c'est le terrain qui doit agir.
+    expect(manager.aufgabe).toBe(true);
     expect(papier.aufgabe, "le choix du papier ouvre une tâche de correction").toBe(false);
     // ET AUCUN DES TROIS N'EST UN REFUS DE LA PRESTATION.
-    for (const a of [feld, kunde, papier]) expect(a.keineLeistungsablehnung).toBe(true);
+    for (const a of [feld, kunde, manager, papier]) expect(a.keineLeistungsablehnung).toBe(true);
   });
 
   it("une demande qui ne nomme aucune cellule reste une demande ; `null` et `[]` ne disent pas la même chose", () => {
-    const basis = { art: "feld", von: "Berta Muster", am: JETZT, version: 1, grund: "Alles falsch" };
-    expect(V.korrekturAnfrageEintrag(basis).zellen, "une liste vide a remplacé l'inconnu").toBeNull();
-    expect(V.korrekturAnfrageEintrag({ ...basis, zellen: [] }).zellen).toEqual([]);
-    const mit = V.korrekturAnfrageEintrag({ ...basis, zellen: [{ tabelle: "blatt1", zeile: 0, feld: "pause" }] });
-    expect(mit.zellen).toEqual([{ tabelle: "blatt1", zeile: 0, feld: "pause" }]);
+    const lis = (o) => V.korrekturAnfrageAusEntscheidung(anfrageDec({ grund: "Alles falsch", ...o }));
+    expect(lis({}).zellen, "une liste vide a remplacé l'inconnu").toBeNull();
+    expect(lis({ zellen: [] }).zellen).toEqual([]);
+    expect(lis({ zellen: [{ tabelle: "blatt1", zeile: 0, feld: "pause" }] }).zellen)
+      .toEqual([{ tabelle: "blatt1", zeile: 0, feld: "pause" }]);
   });
 
   it("les demandes de la version se lisent, et seules celles qui attendent une décision sont des tâches", () => {
     const { dok } = lnw(LNW_INFRAGO);
-    expect(V.korrekturAnfragen(dok), "une liste vide a remplacé l'inconnu").toBeNull();
-    expect(V.korrekturAnfragenOffen(dok)).toBeNull();
-    const mit = O.normDokument({
-      ...dok,
-      korrekturAnfragen: [
-        V.korrekturAnfrageEintrag({ art: "feld", von: "Berta Muster", am: JETZT, version: 1, grund: "Pause falsch" }),
-        V.korrekturAnfrageEintrag({ art: "papier", von: KUNDE_NAME, am: JETZT, version: 1, grund: "Auf Papier" }),
-        // Une demande posée sur une AUTRE version ne parle pas de celle-ci.
-        V.korrekturAnfrageEintrag({ art: "feld", von: "Cem Muster", am: JETZT, version: 2, grund: "Andere Fassung" }),
-      ],
-    });
+    // Un document SANS décision n'a aucune demande, et c'est une réponse : la
+    // liste des décisions est toujours lue (`[]` par construction du modèle).
+    expect(V.korrekturAnfragen(dok)).toEqual([]);
+    expect(V.korrekturAnfragenOffen(dok)).toEqual([]);
+    // Un document qu'on n'a PAS lu, lui, rend `null`.
+    expect(V.korrekturAnfragen(null)).toBeNull();
+    const mit = mitDec(dok,
+      anfrageDec({ art: "feld" }),
+      anfrageDec({ art: "papier", von: KUNDE_NAME, grund: "Auf Papier" }),
+      // Une demande posée sur une AUTRE version ne parle pas de celle-ci.
+      anfrageDec({ art: "feld", von: "Cem Muster", version: 2, grund: "Andere Fassung" }));
     expect(V.korrekturAnfragen(mit).length).toBe(2);
     expect(V.korrekturAnfragenOffen(mit).map((a) => a.art)).toEqual(["feld"]);
   });
@@ -827,10 +870,7 @@ describe("UNITÉ · §5 — les cinq dimensions, leur preuve, et la phrase qui e
 
   it("la libération se lit dans la dimension du contenu, avec sa PREUVE", () => {
     const { gabarit, dok } = lnw(LNW_INFRAGO);
-    const mit = {
-      ...dok,
-      freigabe: V.freigabeEintrag({ von: "Frida Muster", am: JETZT, version: 1, dateiId: "dokp-1", empreinte: "abc" }),
-    };
+    const mit = mitDec(dok, freigabeDec());
     const D = V.dokumentDimensionen(mit, gabarit, EINS());
     expect(D.inhalt.lage).toBe("freigegeben");
     expect(D.inhalt.nachweis).toMatchObject({ von: "Frida Muster", am: JETZT, version: 1, dateiId: "dokp-1", empreinte: "abc" });
@@ -840,20 +880,52 @@ describe("UNITÉ · §5 — les cinq dimensions, leur preuve, et la phrase qui e
 
   it("une demande de correction prend la tête de la prochaine action, et un papier demandé N'EN EST PAS UNE", () => {
     const { gabarit, dok } = lnw(LNW_INFRAGO);
-    const mitFeld = O.normDokument({
-      ...dok,
-      korrekturAnfragen: [V.korrekturAnfrageEintrag({ art: "feld", von: "Berta Muster", am: JETZT, version: 1, grund: "Pause falsch" })],
-    });
+    const mitFeld = mitDec(dok, anfrageDec({ art: "feld" }));
     const D1 = V.dokumentDimensionen(mitFeld, gabarit, EINS());
     expect(D1.kontrolle.lage).toBe("korrektur_angefordert");
     expect(V.naechsteAktion(D1)).toBe(V.NAECHSTE_AKTION.KORREKTUR_ENTSCHEIDEN);
-    const mitPapier = O.normDokument({
-      ...dok,
-      korrekturAnfragen: [V.korrekturAnfrageEintrag({ art: "papier", von: KUNDE_NAME, am: JETZT, version: 1, grund: "Auf Papier" })],
-    });
+    const mitPapier = mitDec(dok, anfrageDec({ art: "papier", von: KUNDE_NAME, grund: "Auf Papier" }));
     const D2 = V.dokumentDimensionen(mitPapier, gabarit, EINS());
     expect(D2.kontrolle.lage, "le papier demandé est devenu une correction").not.toBe("korrektur_angefordert");
     expect(V.naechsteAktion(D2)).not.toBe(V.NAECHSTE_AKTION.KORREKTUR_ENTSCHEIDEN);
+  });
+
+  it("UNE SIGNATURE COMPLÈTE N'EST PAS UNE ACCEPTATION : seule la décision du manager l'est (§3.6)", () => {
+    const { gabarit, dok } = lnw(LNW_INFRAGO);
+    let r = signe(dok, gabarit, "sakra", BERTA);
+    // Le client DÉCLARE son organisation : sa Blockschrift se remplit, et le
+    // dossier n'a plus d'obligation manuscrite ouverte. Sans cette déclaration,
+    // c'est le papier qui passerait devant (le cas d'à côté le mesure).
+    r = signe(r.dokument, gabarit, "auftraggeber", BERTA, {
+      kundenName: KUNDE_NAME, angaben: { name: KUNDE_NAME, organisation: "Beispiel Bahn GmbH" },
+    });
+    // Le document est passé « unterschrieben » par la route de l'app. C'est
+    // juste, et ce n'est PAS une acceptation : « Une signature complète ne
+    // déclenche ni acceptation du manager ni facturation automatique. »
+    expect(r.dokument.zustand).toBe(O.Z_UNTERSCHRIEBEN);
+    const ohne = V.dokumentDimensionen(r.dokument, gabarit, EINS());
+    expect(ohne.kontrolle.lage, "l'état a été lu comme une acceptation").toBe("zu_pruefen");
+    // Sur l'InfraGO, aucune obligation manuscrite ne reste : la prochaine action
+    // est donc bien le regard du manager. (Sur le FWD, c'est le papier qui passe
+    // devant — voir le cas plus haut.)
+    expect(ohne.unterschriften.lage).toBe("papier_geprueft");
+    expect(V.naechsteAktion(ohne)).toBe(V.NAECHSTE_AKTION.RUECKGABE_PRUEFEN);
+    // La DÉCISION du manager, elle, l'accepte — et elle NOMME les preuves
+    // examinées (Wortlaut 266 : « l'acceptation identifie la version et les
+    // preuves examinées »).
+    const mit = V.dokumentDimensionen(
+      mitDec(r.dokument, annahmeDec({ beweise: ["unterschrift:sakra", "unterschrift:auftraggeber"] })),
+      gabarit, EINS());
+    expect(mit.kontrolle.lage).toBe("angenommen");
+    expect(mit.kontrolle.nachweis.von).toBe("Frida Muster");
+    expect(mit.kontrolle.nachweis.beweise).toEqual(["unterschrift:sakra", "unterschrift:auftraggeber"]);
+    expect(V.naechsteAktion(mit), "un dossier accepté réclame encore une action").toBeNull();
+    // Et une correction demandée APRÈS l'acceptation la rouvre : « une
+    // acceptation affectée est à réexaminer », elle ne disparaît pas.
+    const wieder = V.dokumentDimensionen(
+      mitDec(r.dokument, annahmeDec(), anfrageDec({ am: "2026-10-07T12:00:00.000Z", art: "manager", von: "Frida Muster", grund: "Seite 2 fehlt" })),
+      gabarit, EINS());
+    expect(wieder.kontrolle.lage).toBe("korrektur_angefordert");
   });
 
   it("une dimension qu'on n'a pas pu mesurer le DIT, et un document inconnu rend `null`", () => {
@@ -898,14 +970,21 @@ describe("UNITÉ · six langues — aucune phrase du dossier de confiance ne res
   for (const l of LANGS) {
     it(`${l} : chaque motif de refus du palier 2 est traduit`, () => {
       const codes = [
-        "freigabe_pflichtangaben_offen", "freigabe_funktion_ohne_zuordnung",
+        "freigabe_funktion_ohne_zuordnung",
         "freigabe_ohne_pdf_mass", "freigabe_pdf_laeuft_ueber",
         "freigabe_ohne_unterschriftsplatz", "freigabe_zone_ohne_person",
         "freigabe_ohne_papierweg", "freigabe_nicht_erteilt", "freigabe_schon_erteilt",
         "zustaendige_person_fehlt", "sammelverantwortlicher_nicht_berechtigt",
-        "revision_veraltet", "ereignis_ohne_kennung", "korrektur_ohne_grund",
-        "korrektur_unbekannte_art", "umlauf_unbekannte_art", "umlauf_ohne_person",
-        "umlauf_ohne_zeit",
+        "ereignis_ohne_kennung", "korrektur_unbekannte_art",
+        "umlauf_unbekannte_art", "umlauf_ohne_person", "umlauf_ohne_zeit",
+        // CONVERGENCE DU 01.10 : trois motifs du palier 2 ont été RETIRÉS,
+        // parce que la maison en avait déjà le code — `pflichtfelder_offen`
+        // depuis F4, `revision_kollision` et `ohne_genannten_mangel` depuis le
+        // Wortlaut 266. Deux codes pour un fait sont deux vérités, et ce sont
+        // les siens que les portes emploient. Ils sont nommés ici pour que le
+        // banc garde leurs six langues, et pour qu'un quatrième doublon posé un
+        // jour par distraction se voie.
+        "pflichtfelder_offen", "revision_kollision", "ohne_genannten_mangel",
       ];
       const ohne = codes.filter((c) => {
         const text = O.DOKUMENT_REFUS[c];
@@ -986,14 +1065,25 @@ describe("CHAÎNE · §3.3 — la libération passe la porte, et une correction 
     const W = welt();
     vi.resetModules();
     const { dokumentAblage, dok, gabarit } = await abgelegt();
-    const r = await dokumentAblage.freigeben(dok.id, gabarit, FREI);
+    const r = await dokumentAblage.freigeben(dok.id, { ...FREI, gabarit });
     expect(r.refus).toBeUndefined();
     expect(r.label).toBe("Bereit zur Unterschrift");
     const g = W.dok(dok.id);
-    expect(g.freigabe.von).toBe("Frida Muster");
-    expect(g.freigabe.version).toBe(1);
-    expect(g.freigabe.dateiId).toBe(g.ausgabe.dateiId);
-    expect(g.freigabe.pruefungen.length).toBe(4);
+    // LA DÉCISION EST DANS LA LISTE DES DÉCISIONS (Wortlaut 266), pas dans un
+    // champ à elle : un seul endroit pour un fait.
+    expect(g.entscheidungen.map((e) => e.art)).toEqual([O.D_FREIGABE]);
+    const f = V.freigabeStand(g);
+    expect(f.von).toBe("Frida Muster");
+    expect(f.version).toBe(1);
+    expect(f.dateiId).toBe(g.ausgabe.dateiId);
+    // LES QUATRE VÉRIFICATIONS SONT INSCRITES comme preuves examinées : c'est ce
+    // qui distingue « un manager a cliqué » de « un manager a vu, et voici quoi ».
+    expect(f.pruefungen).toEqual([...V.FREIGABE_PRUEFUNGEN]);
+    // Et un second appel ne libère pas deux fois : il rend la décision qui existe.
+    const nochmal = await dokumentAblage.freigeben(dok.id, { ...FREI, gabarit });
+    expect(nochmal.refus).toBeUndefined();
+    expect(nochmal.unveraendert).toBe(true);
+    expect(W.dok(dok.id).entscheidungen.length, "une seconde libération a été écrite").toBe(1);
     // LES SEPT ÉTATS RESTENT LES SEPT : la libération ne déplace pas l'état.
     expect(g.zustand).toBe(dok.zustand);
     expect(O.DOKUMENT_ZUSTAENDE).toContain(g.zustand);
@@ -1002,7 +1092,7 @@ describe("CHAÎNE · §3.3 — la libération passe la porte, et une correction 
     const datei = await getFile(g.ausgabe.dateiId);
     const { sha256VonDatenUrl } = await import("../dokument/empreinte.js");
     expect(g.ausgabe.empreinte).toBe(await sha256VonDatenUrl(datei.data));
-    expect(g.freigabe.empreinte).toBe(g.ausgabe.empreinte);
+    expect(f.empreinte).toBe(g.ausgabe.empreinte);
   });
 
   it("une Pflichtangabe ouverte refuse AVANT de tirer la moindre pièce", async () => {
@@ -1011,26 +1101,31 @@ describe("CHAÎNE · §3.3 — la libération passe la porte, et une correction 
     const { dokumentAblage, dok, gabarit } = await abgelegt();
     const mitLuecke = { ...dok, zuErgaenzen: [{ feld: "projektNr", label: "Projekt-Nr.:", pflicht: true, grund: "nicht bekannt" }] };
     await dokumentAblage.speichern(mitLuecke);
-    const r = await dokumentAblage.freigeben(dok.id, gabarit, FREI);
-    expect(r.refus.code).toBe("freigabe_pflichtangaben_offen");
+    const r = await dokumentAblage.freigeben(dok.id, { ...FREI, gabarit });
+    expect(r.refus.code).toBe("pflichtfelder_offen");
     // Aucun artefact orphelin : rien n'a été rangé.
     expect(W.dok(dok.id).ausgabe, "un PDF a été tiré malgré le refus").toBeNull();
-    expect(W.dok(dok.id).freigabe).toBeNull();
+    expect(V.freigabeStand(W.dok(dok.id))).toBeNull();
   });
 
   it("une correction après la libération la RETIRE, et le Verlauf la nomme", async () => {
     const W = welt();
     vi.resetModules();
     const { dokumentAblage, dok, gabarit } = await abgelegt();
-    expect((await dokumentAblage.freigeben(dok.id, gabarit, FREI)).refus).toBeUndefined();
-    expect(W.dok(dok.id).freigabe).not.toBeNull();
+    expect((await dokumentAblage.freigeben(dok.id, { ...FREI, gabarit })).refus).toBeUndefined();
+    expect(V.istFreigegeben(W.dok(dok.id))).toBe(true);
     const k = await dokumentAblage.korrigieren(dok.id, gabarit, {
       aenderungen: [{ art: "zelle", tabelle: "blatt1", zeile: 0, feld: "pause", wert: "45" }],
       von: "Frida Muster",
     });
     expect(k.refus).toBeUndefined();
     expect(k.freigabeZurueckgenommen).not.toBeNull();
-    expect(W.dok(dok.id).freigabe, "la libération a survécu à la correction").toBeNull();
+    // LE RETRAIT N'EFFACE PAS LA DÉCISION : il en ajoute une. « Une décision ne
+    // s'efface pas » — l'histoire reste entière, et c'est la DERNIÈRE des deux
+    // qui décide.
+    const nach = W.dok(dok.id);
+    expect(nach.entscheidungen.map((e) => e.art)).toEqual([O.D_FREIGABE, O.D_FREIGABE_ZURUECK]);
+    expect(V.freigabeStand(nach), "la libération a survécu à la correction").toBeNull();
     await journalFertig();
     const verlauf = W.lies("state:eventlog") || [];
     const codes = verlauf.map((v) => v.aktion);
@@ -1047,7 +1142,7 @@ describe("CHAÎNE · §3.3 — la libération passe la porte, et une correction 
     const a = await dokumentAblage.entwurfAnlegen({
       vorlage: g.id, vorlageVersion: g.version, baustelle: "2026-10-05|0", von: "Frida Muster",
     });
-    const r = await dokumentAblage.freigeben(a.dokument.id, g, FREI);
+    const r = await dokumentAblage.freigeben(a.dokument.id, { ...FREI, gabarit: g });
     expect(r.refus.code).toBe("kein_leistungsnachweis");
   });
 });
@@ -1057,7 +1152,7 @@ describe("CHAÎNE · §3.3 et §6.1 — une version partie ne se réécrit plus 
     const W = welt();
     vi.resetModules();
     const { dokumentAblage, dok, gabarit } = await abgelegt();
-    expect((await dokumentAblage.freigeben(dok.id, gabarit, FREI)).refus).toBeUndefined();
+    expect((await dokumentAblage.freigeben(dok.id, { ...FREI, gabarit })).refus).toBeUndefined();
     const s = await dokumentAblage.versenden(dok.id, gabarit, {
       empfaenger: LESER, von: "Frida Muster",
       sammelverantwortlicher: "Berta Muster", einsaetze: EINS(), profile: PROFILE,
@@ -1083,14 +1178,18 @@ describe("CHAÎNE · §3.3 et §6.1 — une version partie ne se réécrit plus 
     // v1 est intacte, cellule par cellule, et son PDF reste rangé.
     expect(nachher.tabellen.blatt1[0].pause, "la version partie a été réécrite").toBe(v1.tabellen.blatt1[0].pause);
     expect(nachher.ausgabe.dateiId).toBe(v1.ausgabe.dateiId);
-    expect(nachher.freigabe).not.toBeNull();
+    // Et sa libération vaut toujours : elle portait sur CE contenu-là, qui n'a
+    // pas bougé. Ce n'est pas une version corrigée, c'est la version partie.
+    expect(V.istFreigegeben(nachher), "la libération de la version partie a été retirée").toBe(true);
     // v2 porte la correction, et rien de ce qui appartenait à v1.
     const v2 = W.alle().find((x) => x.wurzel === dok.id && x.version === 2);
     expect(v2.tabellen.blatt1[0].pause).toBe("45");
     expect(v2.vorgaenger).toBe(dok.id);
-    for (const feld of ["freigabe", "verteilt", "umlauf", "rueckmeldung", "sammelverantwortlicher", "ausgabe"]) {
+    for (const feld of ["verteilt", "umlauf", "rueckmeldung", "sammelverantwortlicher", "ausgabe"]) {
       expect(v2[feld], `v2 a hérité de ${feld}`).toBeNull();
     }
+    expect(v2.entscheidungen, "v2 a hérité des décisions de v1").toEqual([]);
+    expect(V.freigabeStand(v2)).toBeNull();
     expect(v2.unterschriften).toEqual([]);
     // Le PDF de v1 est toujours retrouvable TEL QU'IL EST PARTI.
     const { getFile } = await import("../files.js");
@@ -1181,7 +1280,7 @@ describe("CHAÎNE · §3.6 et §6.3 — une seule signature par zone, un seul re
     const r = await dokumentAblage.unterschreiben(dok.id, gabarit, {
       zone: "sakra", bild: STRICH, person: BERTA, einsaetze, ereignisId: "ev-1", zeit: JETZT, revision: rev,
     });
-    expect(r.refus.code).toBe("revision_veraltet");
+    expect(r.refus.code).toBe("revision_kollision");
     expect(r.refus.erwartet).toBe(rev.v);
     expect(r.refus.aktuell).toBeGreaterThan(rev.v);
     // Relue, la révision laisse passer.
@@ -1196,7 +1295,7 @@ describe("CHAÎNE · §3.6 et §6.3 — une seule signature par zone, un seul re
     const W = welt();
     vi.resetModules();
     const { dokumentAblage, dok, gabarit, einsaetze } = await abgelegt();
-    const f = await dokumentAblage.freigeben(dok.id, gabarit, FREI);
+    const f = await dokumentAblage.freigeben(dok.id, { ...FREI, gabarit });
     expect(f.refus).toBeUndefined();
     const r = await dokumentAblage.unterschreiben(dok.id, gabarit, {
       zone: "sakra", bild: STRICH, person: BERTA, einsaetze, ereignisId: "ev-1", zeit: JETZT,
@@ -1299,7 +1398,7 @@ describe("CHAÎNE · §3.2, §3.4 et §3.5 — la demande de correction et le re
     vi.resetModules();
     const { dokumentAblage, dok, gabarit } = await abgelegt();
     const vorher = JSON.stringify(W.dok(dok.id).tabellen);
-    const r = await dokumentAblage.korrekturAnfordern(dok.id, gabarit, {
+    const r = await dokumentAblage.korrekturAnfordern(dok.id, { gabarit,
       von: "Berta Muster", art: "feld", grund: "Die Pause am Montag stimmt nicht",
       zellen: [{ tabelle: "blatt1", zeile: 0, feld: "pause" }],
     });
@@ -1307,11 +1406,13 @@ describe("CHAÎNE · §3.2, §3.4 et §3.5 — la demande de correction et le re
     expect(r.aufgabe).toBe(true);
     const g = W.dok(dok.id);
     expect(JSON.stringify(g.tabellen), "une cellule a été réécrite par une demande").toBe(vorher);
-    expect(g.korrekturAnfragen.length).toBe(1);
-    expect(g.korrekturAnfragen[0]).toMatchObject({
+    expect(g.entscheidungen.map((e) => e.art)).toEqual([O.D_KORREKTUR]);
+    const alle = V.korrekturAnfragen(g);
+    expect(alle.length).toBe(1);
+    expect(alle[0]).toMatchObject({
       art: "feld", von: "Berta Muster", version: 1, grund: "Die Pause am Montag stimmt nicht",
     });
-    expect(g.korrekturAnfragen[0].zellen).toEqual([{ tabelle: "blatt1", zeile: 0, feld: "pause" }]);
+    expect(alle[0].zellen).toEqual([{ tabelle: "blatt1", zeile: 0, feld: "pause" }]);
     await journalFertig();
     const spur = (W.lies("state:eventlog") || []).find((v) => v.aktion === "ausgangsdokument_korrektur_angefordert");
     expect(spur.details).toMatchObject({ art: "feld", wer: "Berta Muster", aufgabe: true });
@@ -1321,15 +1422,15 @@ describe("CHAÎNE · §3.2, §3.4 et §3.5 — la demande de correction et le re
     welt();
     vi.resetModules();
     const { dokumentAblage, dok, gabarit } = await abgelegt();
-    expect((await dokumentAblage.korrekturAnfordern(dok.id, gabarit, { von: "Berta Muster", grund: "" })).refus.code)
-      .toBe("korrektur_ohne_grund");
+    expect((await dokumentAblage.korrekturAnfordern(dok.id, { gabarit, von: "Berta Muster", grund: "" })).refus.code)
+      .toBe("ohne_genannten_mangel");
     // Un LIBELLÉ DE PROFIL n'est pas quelqu'un (n°159) : la porte le refuse.
-    expect((await dokumentAblage.korrekturAnfordern(dok.id, gabarit, { von: "Einsatzleitung", grund: "x" })).refus.code)
+    expect((await dokumentAblage.korrekturAnfordern(dok.id, { gabarit, von: "Einsatzleitung", grund: "x" })).refus.code)
       .toBe("ohne_person");
-    expect((await dokumentAblage.korrekturAnfordern(dok.id, gabarit, {
+    expect((await dokumentAblage.korrekturAnfordern(dok.id, { gabarit,
       von: "Berta Muster", grund: "x", zellen: [{ tabelle: "blatt9", zeile: 0, feld: "pause" }],
     })).refus.code).toBe("unbekannte_tabelle");
-    expect((await dokumentAblage.korrekturAnfordern(dok.id, gabarit, {
+    expect((await dokumentAblage.korrekturAnfordern(dok.id, { gabarit,
       von: "Berta Muster", grund: "x", zellen: [{ tabelle: "blatt1", zeile: 0, feld: "gibtesnicht" }],
     })).refus.code).toBe("unbekannte_spalte");
   });
@@ -1338,7 +1439,7 @@ describe("CHAÎNE · §3.2, §3.4 et §3.5 — la demande de correction et le re
     const W = welt();
     vi.resetModules();
     const { dokumentAblage, dok, gabarit } = await abgelegt();
-    const r = await dokumentAblage.korrekturAnfordern(dok.id, gabarit, {
+    const r = await dokumentAblage.korrekturAnfordern(dok.id, { gabarit,
       von: KUNDE_NAME, art: "papier", grund: "Der Bauüberwacher unterschreibt auf Papier",
     });
     expect(r.refus).toBeUndefined();
@@ -1347,7 +1448,7 @@ describe("CHAÎNE · §3.2, §3.4 et §3.5 — la demande de correction et le re
     const offen = V.korrekturAnfragenOffen(g);
     expect(offen, "le choix du papier est devenu une tâche").toEqual([]);
     // Et ce n'est pas un refus de la prestation.
-    expect(g.korrekturAnfragen[0].keineLeistungsablehnung).toBe(true);
+    expect(V.korrekturAnfragen(g)[0].keineLeistungsablehnung).toBe(true);
     expect(g.zustand, "le choix du papier a refusé le document").not.toBe("abgelehnt");
   });
 
@@ -1426,11 +1527,7 @@ describe("RENDU · DokumentAnsicht — le bouton, ses motifs, les pastilles et l
 
   it("une version libérée porte « Bereit zur Unterschrift » dans SA pastille, et le bouton disparaît", async () => {
     const { gabarit, dok } = lnw(LNW_INFRAGO);
-    const mit = {
-      ...dok,
-      freigabe: V.freigabeEintrag({ von: "Frida Muster", am: JETZT, version: 1, dateiId: "dokp-1", empreinte: "abc" }),
-    };
-    const html = await peins(basis(mit, gabarit));
+    const html = await peins(basis(mitDec(dok, freigabeDec()), gabarit));
     expect(html).toContain('data-testid="dka-freigabe"');
     expect(html).toContain("Bereit zur Unterschrift");
     expect(html, "le bouton de libération est resté sur une version libérée")
@@ -1480,13 +1577,9 @@ describe("RENDU · DokumentAnsicht — le bouton, ses motifs, les pastilles et l
 
   it("les demandes de correction reçues sont peintes, et le choix du papier porte SA phrase", async () => {
     const { gabarit, dok } = lnw(LNW_INFRAGO);
-    const mit = O.normDokument({
-      ...dok,
-      korrekturAnfragen: [
-        V.korrekturAnfrageEintrag({ art: "feld", von: "Berta Muster", am: JETZT, version: 1, grund: "Pause falsch" }),
-        V.korrekturAnfrageEintrag({ art: "papier", von: KUNDE_NAME, am: JETZT, version: 1, grund: "Auf Papier" }),
-      ],
-    });
+    const mit = mitDec(dok,
+      anfrageDec({ art: "feld" }),
+      anfrageDec({ art: "papier", von: KUNDE_NAME, grund: "Auf Papier" }));
     const html = await peins(basis(mit, gabarit));
     expect(html).toContain('data-testid="dka-korrekturanfragen"');
     expect(html).toContain('data-art="feld"');

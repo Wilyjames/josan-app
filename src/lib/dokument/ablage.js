@@ -85,6 +85,12 @@ import {
 // §6.2, nachtrag 3 — l'empreinte du contenu PRÉSENTÉ est celle du PDF tiré,
 // pesée UNE fois au moment où on le range, jamais un second hachage ailleurs.
 import { sha256VonDatenUrl } from "./empreinte.js";
+// 01.10.2026 — LE GABARIT SE RECONSTRUIT DEPUIS LE DOCUMENT, et c est ce qui
+// permet à `freigeben` de garder la signature que l agent L3 lui avait donnée
+// (`freigeben(id, { von, grund })`) tout en MESURANT le PDF : l appelant n a pas
+// à porter le gabarit pour que les quatre vérifications du §3.3 aient lieu.
+// Aucun cycle : `gabarite.js` ne lit ni cette porte ni le magasin.
+import { gabaritFuerDokument } from "./gabarite.js";
 import { istLnwVorlage, istLeistungsnachweisVorlage, LNW_PAPIER_VORLAGE, LNW_VORLAGE_ID, LNW_TYPEN } from "../lnwVordruck.js";
 import { profileMitAnsicht } from "../roles.js";
 import { notificationsRepository } from "../../modules/notifications/repository.js";
@@ -722,7 +728,7 @@ const _ablageRoh = {
    *  manager a vu CE PDF-là, et voici ce qui a été vérifié ».
    *  ============================================================
    */
-  async freigeben(id, gabarit, { von = null, grund = "", einsaetze = null, empfaenger = null, profile = null } = {}) {
+  async freigeben(id, { von = null, grund = "", gabarit = null, einsaetze = null, empfaenger = null, profile = null } = {}) {
     const nein = wache("freigeben");
     if (nein) return { refus: refus("keine_berechtigung", { grund: nein }) };
     const liste = await lies();
@@ -741,15 +747,21 @@ const _ablageRoh = {
     // LA MESURE D'ABORD, et un moteur qui tombe est un refus NOMMÉ : sans
     // mesure, pas de libération (« Le manager voit le PDF complet avant de
     // confirmer »). Un `catch` muet rendrait la vérification ② inerte.
+    // LE GABARIT : celui que l appelant donne, sinon celui que le DOCUMENT
+    // dicte. Les deux voies mènent à la même feuille (`gabaritFuerDokument` le
+    // reconstruit de `vorlage`, `vorlageVersion` et des tables) ; ce qui compte,
+    // c est qu il y en ait un — sans lui, rien ne se mesure, et sans mesure rien
+    // ne se libère.
+    const G = gabarit || gabaritFuerDokument(dok);
     let plan;
-    try { plan = await messeDokumentPdf(gabarit, dok); }
+    try { plan = await messeDokumentPdf(G, dok); }
     catch (e) {
       return { refus: refus("freigabe_ohne_pdf_mass", { grund: (e && e.message) || String(e) }) };
     }
-    const geprueft = freigabePruefen(dok, gabarit, { plan, einsaetze, empfaenger, profile });
+    const geprueft = freigabePruefen(dok, G, { plan, einsaetze, empfaenger, profile });
     if (geprueft.refus) return geprueft;
 
-    const tirage = await pdfAblegen(gabarit, dok, { von, plan });
+    const tirage = await pdfAblegen(G, dok, { von, plan });
     const person = akteurPerson(von);
     const eintrag = entscheidungEintrag({
       art: D_FREIGABE, am: new Date().toISOString(), von: person || "", version: dok.version, grund,
@@ -832,7 +844,7 @@ const _ablageRoh = {
    *  HORS DU CHAMP DU GATE SWEEP, comme `unterschreiben`.
    *  ============================================================
    */
-  async korrekturAnfordern(id, gabarit = null, { von = null, art = KORREKTUR_ANFRAGE_ART.MANAGER, zellen = null, grund = "" } = {}) {
+  async korrekturAnfordern(id, { von = null, art = KORREKTUR_ANFRAGE_ART.MANAGER, zellen = null, grund = "", gabarit = null } = {}) {
     const a = String(art || "").trim();
     if (!Object.values(KORREKTUR_ANFRAGE_ART).includes(a)) {
       return { refus: refus("korrektur_unbekannte_art", { art: a || null }) };
@@ -851,7 +863,7 @@ const _ablageRoh = {
     if (!person) return { refus: refus("ohne_person", { von: von == null ? null : String(von) }) };
     if (!String(grund || "").trim()) return { refus: refus("ohne_genannten_mangel", { art: a }) };
     if (Array.isArray(zellen) && zellen.length) {
-      const G = normGabaritFuerAnfrage(gabarit);
+      const G = normGabaritFuerAnfrage(gabarit || gabaritFuerDokument(dok));
       if (!G.length) return { refus: refus("unbekannte_tabelle", { tabelle: null, gelesen: null }) };
       for (const z of zellen) {
         const t = String((z && z.tabelle) || "").trim();

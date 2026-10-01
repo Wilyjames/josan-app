@@ -181,9 +181,11 @@ export default function DokumentAnsicht({
   //  un geste sans fil n'est pas affiché grisé : il n'est pas là (audit des
   //  gestes morts). Ce qui est affiché grisé porte TOUJOURS son motif (S38).
   //
-  //  · onFreigeben(id, { einsaetze, empfaenger, profile })
-  //      → { refus } | { freigabe, label } — §3.3, la libération explicite.
-  //  · onKorrekturAnfordern(id, { art, zellen, grund })
+  //  · onFreigeben(id, { von, gabarit, einsaetze, empfaenger, profile })
+  //      → { refus } | { freigabe, label } — §3.3, la libération explicite. La
+  //      forme est celle de `dokumentAblage.freigeben` : un seul objet, et le
+  //      gabarit dedans, pour que l'hôte n'ait qu'à passer la main.
+  //  · onKorrekturAnfordern(id, { von, art, zellen, grund, gabarit })
   //      → { refus } | { anfrage } — §3.2 et §3.5, les deux demandes.
   //  · sammelKandidaten : les personnes qui peuvent répondre de la collecte
   //      (§3.4), telles que `vertrauen.js#sammelKandidaten` les rend, ou `null`
@@ -407,7 +409,7 @@ export default function DokumentAnsicht({
       okLabel: tt("Jetzt freigeben"),
     });
     if (!ja) return;
-    const r = onFreigeben && await onFreigeben(d.id, { einsaetze, empfaenger, profile });
+    const r = onFreigeben && await onFreigeben(d.id, { gabarit: G, einsaetze, empfaenger, profile, von: akteur });
     if (melde(r)) return;
     toast && toast(tt(BEREIT_ZUR_UNTERSCHRIFT));
   });
@@ -425,7 +427,7 @@ export default function DokumentAnsicht({
     });
     if (!a || !a.ok) return;
     const r = onKorrekturAnfordern && await onKorrekturAnfordern(d.id, {
-      art: KORREKTUR_ANFRAGE_ART.FELD, grund: clean(a.text), von: akteur,
+      art: KORREKTUR_ANFRAGE_ART.FELD, grund: clean(a.text), von: akteur, gabarit: G,
     });
     if (melde(r)) return;
     toast && toast(tt("Korrektur angefordert — der Leistungsnachweis-Manager entscheidet."));

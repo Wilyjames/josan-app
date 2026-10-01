@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Vom Manager: Korrektur angefordert": "Du manager : correction demandée",
     "Freigabe zurückgenommen: der Entwurf wurde nach der Freigabe geändert": "Libération retirée : le brouillon a été modifié après la libération",
     "Korrektur nach dem Versand": "Correction après l'envoi",
     // 01.10.2026 · L4 — le dossier de confiance du Leistungsnachweis
@@ -9887,6 +9888,7 @@ export default {
     "Dass Dateien mit Prüfsummenstand „nachgerechnet“ dem Stand bei Ablage entsprechen.": "Que les fichiers au statut d'empreinte « nachgerechnet » correspondent à leur état au dépôt.",
   },
   "en": {
+    "Vom Manager: Korrektur angefordert": "From the manager: correction requested",
     "Freigabe zurückgenommen: der Entwurf wurde nach der Freigabe geändert": "Release withdrawn: the draft was changed after the release",
     "Korrektur nach dem Versand": "Correction after sending",
     // 01.10.2026 · L4 — le dossier de confiance du Leistungsnachweis
@@ -19752,6 +19754,7 @@ export default {
     "Dass Dateien mit Prüfsummenstand „nachgerechnet“ dem Stand bei Ablage entsprechen.": "That files with checksum status “nachgerechnet” match their state at filing.",
   },
   "tr": {
+    "Vom Manager: Korrektur angefordert": "Yöneticiden: düzeltme istendi",
     "Freigabe zurückgenommen: der Entwurf wurde nach der Freigabe geändert": "Açma geri alındı: taslak açıldıktan sonra değiştirildi",
     "Korrektur nach dem Versand": "Gönderimden sonra düzeltme",
     // 01.10.2026 · L4 — le dossier de confiance du Leistungsnachweis
@@ -29617,6 +29620,7 @@ export default {
     "Dass Dateien mit Prüfsummenstand „nachgerechnet“ dem Stand bei Ablage entsprechen.": "Sağlama toplamı durumu „nachgerechnet“ olan dosyaların dosyalama anındaki durumla aynı olduğu.",
   },
   "pl": {
+    "Vom Manager: Korrektur angefordert": "Od menedżera: zgłoszono korektę",
     "Freigabe zurückgenommen: der Entwurf wurde nach der Freigabe geändert": "Zwolnienie wycofane: projekt zmieniono po zwolnieniu",
     "Korrektur nach dem Versand": "Korekta po wysłaniu",
     // 01.10.2026 · L4 — le dossier de confiance du Leistungsnachweis
@@ -39489,6 +39493,7 @@ export default {
     "Dass Dateien mit Prüfsummenstand „nachgerechnet“ dem Stand bei Ablage entsprechen.": "Że pliki o stanie sumy kontrolnej „nachgerechnet” odpowiadają stanowi w chwili złożenia.",
   },
   "ro": {
+    "Vom Manager: Korrektur angefordert": "De la manager: corectare solicitată",
     "Freigabe zurückgenommen: der Entwurf wurde nach der Freigabe geändert": "Eliberare retrasă: ciorna a fost modificată după eliberare",
     "Korrektur nach dem Versand": "Corectare după trimitere",
     // 01.10.2026 · L4 — le dossier de confiance du Leistungsnachweis
