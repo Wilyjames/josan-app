@@ -42,7 +42,10 @@ function gelesen() {
   if (start < 0) throw new Error("quellen() introuvable dans repository.js");
   // La fonction s'arrête à la première méthode suivante du même objet.
   const rest = repo.slice(start + 1);
-  const ende = rest.search(/\n  (?:async )?[a-zA-Z_]+\s*\([^)]*\)\s*\{/);
+  // 01.10.2026 : deux espaces littéraux dans un motif se lisent mal et l'outil
+  // de lint les refuse (no-regex-spaces). La quantité s'écrit, et le motif ne
+  // change pas d'un caractère.
+  const ende = rest.search(/\n {2}(?:async )?[a-zA-Z_]+\s*\([^)]*\)\s*\{/);
   const corps = ende > 0 ? rest.slice(0, ende) : rest;
   const lit = Array.from(corps.matchAll(/sGet\(\s*"([a-z]+:[a-z_]+)"/g), (x) => x[1]);
   const konst = Array.from(corps.matchAll(/sGet\(\s*([A-Z_]+_KEY)\b/g), (x) => x[1]);
