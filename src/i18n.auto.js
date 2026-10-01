@@ -1,6 +1,10 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Dieselbe Nichtkonformität ist für dieses Objekt schon offen: sie wird nicht ein zweites Mal erfasst.": "La même non-conformité est déjà ouverte pour cet objet : elle n'est pas saisie une deuxième fois.",
+    "Diese Maßnahme ist bereits zurückgezogen.": "Cette mesure est déjà retirée.",
+    "Ohne Grund: warum wird die Maßnahme zurückgezogen?": "Sans motif : pourquoi la mesure est-elle retirée ?",
+    "Maßnahme zurückgezogen": "Mesure retirée",
     "Die Quelle dieser Datei ist verschwunden (Archiv eines gelöschten Kastens): sie wird über ihre Position NICHT wieder verbunden.": "La source de ce fichier a disparu (archive d'une boîte supprimée) : il n'est PAS relié de nouveau par sa position.",
     "Kein Zuordnungspunkt: niemand weist dieses Dokument einem Objekt zu.": "Aucun point de rattachement : personne n'affecte ce document à un objet.",
     "Kein bekannter Leistungszeitraum: er wird nicht aus dem Ablagetag abgeleitet.": "Aucune période de prestation connue : elle n'est pas déduite du jour de dépôt.",
@@ -9727,6 +9731,10 @@ export default {
     "Dass Dateien mit Prüfsummenstand „nachgerechnet“ dem Stand bei Ablage entsprechen.": "Que les fichiers au statut d'empreinte « nachgerechnet » correspondent à leur état au dépôt.",
   },
   "en": {
+    "Dieselbe Nichtkonformität ist für dieses Objekt schon offen: sie wird nicht ein zweites Mal erfasst.": "The same non-conformity is already open for this object: it is not recorded a second time.",
+    "Diese Maßnahme ist bereits zurückgezogen.": "This action has already been withdrawn.",
+    "Ohne Grund: warum wird die Maßnahme zurückgezogen?": "Without a reason: why is the action being withdrawn?",
+    "Maßnahme zurückgezogen": "Action withdrawn",
     "Die Quelle dieser Datei ist verschwunden (Archiv eines gelöschten Kastens): sie wird über ihre Position NICHT wieder verbunden.": "This file's source has disappeared (archive of a deleted box): it is NOT reconnected through its position.",
     "Kein Zuordnungspunkt: niemand weist dieses Dokument einem Objekt zu.": "No attachment point: nobody assigns this document to an object.",
     "Kein bekannter Leistungszeitraum: er wird nicht aus dem Ablagetag abgeleitet.": "No known service period: it is not derived from the filing day.",
@@ -19432,6 +19440,10 @@ export default {
     "Dass Dateien mit Prüfsummenstand „nachgerechnet“ dem Stand bei Ablage entsprechen.": "That files with checksum status “nachgerechnet” match their state at filing.",
   },
   "tr": {
+    "Dieselbe Nichtkonformität ist für dieses Objekt schon offen: sie wird nicht ein zweites Mal erfasst.": "Aynı uygunsuzluk bu nesne için zaten açık: ikinci kez kaydedilmez.",
+    "Diese Maßnahme ist bereits zurückgezogen.": "Bu önlem zaten geri çekildi.",
+    "Ohne Grund: warum wird die Maßnahme zurückgezogen?": "Gerekçesiz: önlem neden geri çekiliyor?",
+    "Maßnahme zurückgezogen": "Önlem geri çekildi",
     "Die Quelle dieser Datei ist verschwunden (Archiv eines gelöschten Kastens): sie wird über ihre Position NICHT wieder verbunden.": "Bu dosyanın kaynağı kayboldu (silinmiş bir kutunun arşivi): konumu üzerinden yeniden bağlanmaz.",
     "Kein Zuordnungspunkt: niemand weist dieses Dokument einem Objekt zu.": "Bağlantı noktası yok: bu belgeyi hiç kimse bir nesneye atamıyor.",
     "Kein bekannter Leistungszeitraum: er wird nicht aus dem Ablagetag abgeleitet.": "Bilinen hizmet dönemi yok: dosyalama gününden türetilmez.",
@@ -29137,6 +29149,10 @@ export default {
     "Dass Dateien mit Prüfsummenstand „nachgerechnet“ dem Stand bei Ablage entsprechen.": "Sağlama toplamı durumu „nachgerechnet“ olan dosyaların dosyalama anındaki durumla aynı olduğu.",
   },
   "pl": {
+    "Dieselbe Nichtkonformität ist für dieses Objekt schon offen: sie wird nicht ein zweites Mal erfasst.": "Ta sama niezgodność jest już otwarta dla tego obiektu: nie zostanie zapisana po raz drugi.",
+    "Diese Maßnahme ist bereits zurückgezogen.": "To działanie zostało już wycofane.",
+    "Ohne Grund: warum wird die Maßnahme zurückgezogen?": "Bez powodu: dlaczego działanie jest wycofywane?",
+    "Maßnahme zurückgezogen": "Działanie wycofane",
     "Die Quelle dieser Datei ist verschwunden (Archiv eines gelöschten Kastens): sie wird über ihre Position NICHT wieder verbunden.": "Źródło tego pliku zniknęło (archiwum usuniętej skrzynki): NIE jest ponownie łączony przez swoją pozycję.",
     "Kein Zuordnungspunkt: niemand weist dieses Dokument einem Objekt zu.": "Brak punktu przypisania: nikt nie przypisuje tego dokumentu do obiektu.",
     "Kein bekannter Leistungszeitraum: er wird nicht aus dem Ablagetag abgeleitet.": "Brak znanego okresu świadczenia: nie jest wyprowadzany z dnia złożenia.",
@@ -38849,6 +38865,10 @@ export default {
     "Dass Dateien mit Prüfsummenstand „nachgerechnet“ dem Stand bei Ablage entsprechen.": "Że pliki o stanie sumy kontrolnej „nachgerechnet” odpowiadają stanowi w chwili złożenia.",
   },
   "ro": {
+    "Dieselbe Nichtkonformität ist für dieses Objekt schon offen: sie wird nicht ein zweites Mal erfasst.": "Aceeași neconformitate este deja deschisă pentru acest obiect: nu se înregistrează a doua oară.",
+    "Diese Maßnahme ist bereits zurückgezogen.": "Această măsură a fost deja retrasă.",
+    "Ohne Grund: warum wird die Maßnahme zurückgezogen?": "Fără motiv: de ce se retrage măsura?",
+    "Maßnahme zurückgezogen": "Măsură retrasă",
     "Die Quelle dieser Datei ist verschwunden (Archiv eines gelöschten Kastens): sie wird über ihre Position NICHT wieder verbunden.": "Sursa acestui fișier a dispărut (arhiva unei casete șterse): NU este reconectat prin poziția sa.",
     "Kein Zuordnungspunkt: niemand weist dieses Dokument einem Objekt zu.": "Niciun punct de atribuire: nimeni nu atribuie acest document unui obiect.",
     "Kein bekannter Leistungszeitraum: er wird nicht aus dem Ablagetag abgeleitet.": "Nicio perioadă de prestație cunoscută: nu este dedusă din ziua depunerii.",
