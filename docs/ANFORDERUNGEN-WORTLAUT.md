@@ -6754,7 +6754,7 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
 « le seitenabdeckung doit etre a 100% verifie les ecran manquant et fait tt pour etre a 100% »
 
 [→ (310) LA SEITEN-ABDECKUNG REND 100 %, LES ÉCRANS NÉS APRÈS L'ABBILDUNG
-   COMPRIS. Mesuré le 01.10 à 16h : 600 fonctions au registre, 427 PASS,
+   COMPRIS. Mesuré le 01.10 à 15h10 : 600 fonctions au registre, 427 PASS,
    42 FAIL, 131 « nicht gespielt », quote 71,2 %. Les 469 fonctions du
    document des 191 pages en portent 427 vertes et 42 rouges (master 19,
    kraftstoff 9, mitarbeiter 4, lohn 2, lnb 2, et un chacun pour
