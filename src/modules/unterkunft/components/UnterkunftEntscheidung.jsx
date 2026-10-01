@@ -740,7 +740,19 @@ export default function UnterkunftEntscheidung({
                   ))}
                 </div>
                 <details data-anker="unterkunft-entscheidung.fall.suche.fiche">
-                  <summary>{tt("Suchfiche")}</summary>
+                  {/* 01.10.2026 — LA LOI DU POUCE, MESURÉE AU NAVIGATEUR.
+                      Ce dépliant faisait 19 px de haut au téléphone, là où son
+                      frère de trois cents lignes plus haut (« Kandidat von
+                      Hand eintragen ») en fait 44 : celui-là porte la règle
+                      `.uke-neu>summary{min-height:var(--tap)}`, celui-ci n'en
+                      avait aucune. Rien ne l'avait vu parce que l'instrument
+                      de la loi du pouce ne mesure que `button, a[href],
+                      input, select, textarea, [role=button]` — un `<summary>`
+                      est une cible que le doigt touche et qu'aucune sonde ne
+                      compte. La hauteur se donne en CSS, comme chez le frère,
+                      et non par une classe de pastille : la correction est la
+                      taille de la cible, pas un changement d'allure. */}
+                  <summary className="uke-fiche-auf">{tt("Suchfiche")}</summary>
                   <pre className="uke-fiche">{fiche}</pre>
                   <button type="button" className="btn-ghost"
                     onClick={() => {
