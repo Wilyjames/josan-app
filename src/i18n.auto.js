@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Kalenderwoche dokumentarisch geschlossen": "Semaine civile clôturée au plan documentaire",
+    "Kalenderwoche wieder geöffnet": "Semaine civile réouverte",
     "Das Eingangsdatum der Nachweise wird nicht gef\u00fchrt: ob ein Nachweis am Tag der Einteilung vorlag, ist nicht belegbar.": "La date d'arrivée des preuves n'est pas enregistrée : on ne peut pas établir qu'une preuve était là le jour de l'affectation.",
     "ohne bekanntes Eingangsdatum: nicht belegbar, dass der Nachweis am Tag der Einteilung vorlag": "sans date d'arrivée connue : impossible d'établir que la preuve était là le jour de l'affectation",
     // 01.10.2026 · S1 (Wortlaut 274) — le registre des obligations, la couverture et ses sept résultats.
@@ -9847,6 +9849,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    "Kalenderwoche dokumentarisch geschlossen": "Calendar week closed for documents",
+    "Kalenderwoche wieder geöffnet": "Calendar week reopened",
     "Das Eingangsdatum der Nachweise wird nicht gef\u00fchrt: ob ein Nachweis am Tag der Einteilung vorlag, ist nicht belegbar.": "The date records were received is not kept: it cannot be established that a record was there on the day of the assignment.",
     "ohne bekanntes Eingangsdatum: nicht belegbar, dass der Nachweis am Tag der Einteilung vorlag": "with no known date of receipt: cannot establish the record was there on the day of the assignment",
     // 01.10.2026 · S1 (Wortlaut 274) — le registre des obligations, la couverture et ses sept résultats.
@@ -19672,6 +19676,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    "Kalenderwoche dokumentarisch geschlossen": "Takvim haftası belge olarak kapatıldı",
+    "Kalenderwoche wieder geöffnet": "Takvim haftası yeniden açıldı",
     "Das Eingangsdatum der Nachweise wird nicht gef\u00fchrt: ob ein Nachweis am Tag der Einteilung vorlag, ist nicht belegbar.": "Belgelerin geliş tarihi tutulmuyor: bir belgenin görevlendirme gününde mevcut olduğu kanıtlanamaz.",
     "ohne bekanntes Eingangsdatum: nicht belegbar, dass der Nachweis am Tag der Einteilung vorlag": "geliş tarihi bilinmiyor: belgenin görevlendirme gününde mevcut olduğu kanıtlanamaz",
     // 01.10.2026 · S1 (Wortlaut 274) — le registre des obligations, la couverture et ses sept résultats.
@@ -29497,6 +29503,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    "Kalenderwoche dokumentarisch geschlossen": "Tygodzień kalendarzowy zamknięty dokumentacyjnie",
+    "Kalenderwoche wieder geöffnet": "Tygodzień kalendarzowy ponownie otwarty",
     "Das Eingangsdatum der Nachweise wird nicht gef\u00fchrt: ob ein Nachweis am Tag der Einteilung vorlag, ist nicht belegbar.": "Data wpływu dowodów nie jest zapisywana: nie można wykazać, że dowód był dostępny w dniu przydziału.",
     "ohne bekanntes Eingangsdatum: nicht belegbar, dass der Nachweis am Tag der Einteilung vorlag": "bez znanej daty wpływu: nie da się wykazać, że dowód był dostępny w dniu przydziału",
     // 01.10.2026 · S1 (Wortlaut 274) — le registre des obligations, la couverture et ses sept résultats.
@@ -39329,6 +39337,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    "Kalenderwoche dokumentarisch geschlossen": "Săptămâna calendaristică închisă documentar",
+    "Kalenderwoche wieder geöffnet": "Săptămâna calendaristică redeschisă",
     "Das Eingangsdatum der Nachweise wird nicht gef\u00fchrt: ob ein Nachweis am Tag der Einteilung vorlag, ist nicht belegbar.": "Data intrării dovezilor nu este păstrată: nu se poate stabili că o dovadă era disponibilă în ziua repartizării.",
     "ohne bekanntes Eingangsdatum: nicht belegbar, dass der Nachweis am Tag der Einteilung vorlag": "fără dată de intrare cunoscută: nu se poate stabili că dovada era disponibilă în ziua repartizării",
     // 01.10.2026 · S1 (Wortlaut 274) — le registre des obligations, la couverture et ses sept résultats.
