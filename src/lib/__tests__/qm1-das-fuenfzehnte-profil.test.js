@@ -66,6 +66,8 @@ const VUES = [
   // ouvert aux quinze ; mais c'est ICI qu'il compte vraiment, puisque le
   // Qualitätsmanagement est le seul profil dont ce registre est la matière.
   "abweichungen",
+  // Wortlaut 325 (01.10) : le Josan-Assistent, au socle commun lui aussi.
+  "assistent",
   "projekte",                                              // le cadre commandé, en lecture
   "ln", "bestaetigungen",                                  // la couverture et le confirmé
   "material", "fzliste", "unterkunft", "fahrgemeinschaft", "fuel", // les faits traversés
@@ -236,6 +238,10 @@ const SEIT_QM1 = Object.freeze([
   // porte n'est pas un droit. Ce que chacun y voit reste borné par
   // `nkSichtbarFuer`, dans le module, et ses gestes par `torWache`.
   "abweichungen",
+  // Wortlaut 325 (01.10) : l'écran du Josan-Assistent, le collègue virtuel de
+  // CHAQUE profil. Ce qu'il répond se juge question par question, par le droit
+  // du profil (`lib/assistent/faktenraum.js`), jamais par l'entrée du menu.
+  "assistent",
 ]);
 
 describe("QM1 ⑥ personne d'autre n'a rien perdu", () => {

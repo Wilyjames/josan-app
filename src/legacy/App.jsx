@@ -3128,6 +3128,9 @@ const NAVG=[
  // complet (l'ancienne mosaïque semaine s'édite dans le Wochenplan, #10).
  // n°60 (04.08) : « restaure les menu d avant..Material /material qr..remets la
  // version comme c etait » — les DEUX entrées reviennent, à l'identique.
+ // 01.10.2026 · Wortlaut 325 — LE JOSAN-ASSISTENT, le collegue virtuel de chaque
+ // profil (concept version 4). En tete du menu : c est a lui qu on parle d abord.
+ ["ASSISTENT",[["assistent","Josan-Assistent",I.chat]]],
  ["PLANUNG",[["plan","Wochenplan",I.plan],["quartal","Wochen-Übersicht",I.grid],["bilanz","Wochenbilanz",I.rows],["postfach","Baustellen-Postfach",I.box],["datencenter","Datencenter",I.box],["fuel","Kraftstoff",I.fuel],["material","Material",I.box],["matverfolgung","Material-QR",I.qr],["ln","Leistungsnachweise",I.check],["notation","Notation & Stellungnahme",I.alert]]],
  ["KOMMUNIKATION",[["wa","WhatsApp",I.send],["unbest","Bestätigungen",I.clock],["durchfuehrung","Durchführung",I.check],["msgs","Mitteilungen",I.mail],["antr","Anträge",I.inbox],["abwesenheiten","Abwesenheiten",I.users]]],
  // P6 (Wortlaut §25) : réception des fichiers classés — chaque profil Dispo voit
@@ -5003,6 +5006,16 @@ function Dispo(props){
             « Projektmanager » pour tout le monde sauf la direction, jusque dans
             les champs stockés d'un Nachtrag). Le nom vient d'ici, de la même
             source que les zones de signature de la Phase C (l. 4120). */}
+        {/* 01.10.2026 · Wortlaut 324 et 325 — L ECRAN DU JOSAN-ASSISTENT. Le meme
+            composant que le champ du Wochenplan, en grand : salutation, fil,
+            favoris, historique, voix. `ctxFuer` vaut null ici : le contexte du
+            Planungsassistent vit dans le Wochenplan, et « wer kann » le dit
+            (« nicht gelesen ») au lieu de classer des candidats sans lui. */}
+        {view==="assistent"&&<div data-anker="assistent.tor"><AssistentFrage gross sprache={LANG}
+          kontext={{drole,person:{name:akteurPerson(verlaufAkteur())||"",maId:""}}}
+          welt={()=>({data,ctxFuer:null,verfuegbarGelesen:false,lnState:props.lnState,
+            antraege:Array.isArray(antraege)?antraege:null,kunden:null,zeitbefunde:null,ersatzKette:false})}
+          tueren={{sende:(n)=>notificationsRepository.sende(n),logEreignis,gehZu:(z)=>{oeffneZiel(z);}}}/></div>}
         {view==="abweichungen"&&<div data-anker="abweichungen.tor"><NkRegister drole={drole}
           person={akteurPerson(verlaufAkteur())?{name:akteurPerson(verlaufAkteur())}:null}
           schreibRechte={(data.stammdaten&&data.stammdaten.schreibrechte)||null}
@@ -9381,9 +9394,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       </div>);})()}
     {/* S8 — « Frage an Josan » : trois questions reconnues, répondues par les
         fonctions qui servent déjà cet écran ; aucun modèle, rien ne sort de la maison. */}
-    <AssistentFrage sprache={LANG} beispiele={["wer_kann","ln_vorbereiten"]}
+    <AssistentFrage sprache={LANG} beispiele={["tageslage","wer_kann","ln_vorbereiten"]}
       kontext={{drole,person:{name:akteurPerson(verlaufAkteur())||"",maId:""}}}
-      welt={()=>({data,ctxFuer:assistCtx,verfuegbarGelesen:verf!=null,lnState,kunden:null,zeitbefunde:null,ersatzKette:false})}
+      welt={()=>({data,ctxFuer:assistCtx,verfuegbarGelesen:verf!=null,lnState,antraege:Array.isArray(antraege)?antraege:null,kunden:null,zeitbefunde:null,ersatzKette:false})}
       tueren={{sende:(n)=>notificationsRepository.sende(n),logEreignis,gehZu:(z)=>{if(oeffneZiel)oeffneZiel(z);}}}/>
     {/* U1.4 — PLANUNGSQUALITAET, EN NOMBRES. Chaque ligne dit combien de
         SCHICHTEN reparer et lesquelles ; un clic ouvre la premiere. Jamais

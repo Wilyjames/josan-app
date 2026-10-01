@@ -14181,4 +14181,87 @@ input[type=month].inp{width:calc(15ch + 44px)}
 [data-theme=dark] .nk-btn-stark{background:var(--akzent-weich)}
 [data-theme=dark] .nk-leer,[data-theme=dark] .nk-stumm{background:var(--flaeche-tief)}
 /* ---- fin QM2-NK ---- */
+/* ---- S10 · 01.10.2026 — JOSAN-ASSISTENT (Wortlaut 324 et 325, concept
+   version 4, sections 2 et 4). La reponse confortable : une phrase de tete,
+   des blocs de faits, les reserves a part, les sources en petit. Aucune
+   couleur neuve : les jetons de la charte seulement, donc le sombre suit. ---- */
+.ja{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.ja-gross{max-width:860px;margin:0 auto;width:100%;gap:var(--sp-4)}
+.ja-buehne{display:flex;align-items:center;gap:var(--sp-3);min-width:0}
+.ja-buehne-t{min-width:0}
+.ja-titel{margin:0;font-size:var(--fs-3xl);line-height:1.2;font-weight:900;color:var(--tinte);overflow-wrap:break-word}
+.ja-beruf{margin:var(--sp-1) 0 0;font-size:var(--fs-lg);line-height:1.5;color:var(--tx-muted)}
+.ja-marke{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:var(--akzent-weich);color:var(--akzent-tx);border:1px solid var(--akzent);font-weight:900;font-size:var(--fs-md)}
+.ja-marke-gross{width:52px;height:52px;font-size:var(--fs-3xl)}
+.ja-reiter{display:flex;gap:var(--sp-2);border-bottom:var(--bd);overflow-x:auto}
+.ja-reit{flex:0 0 auto;min-height:var(--tap);padding:0 var(--sp-3);border:none;background:transparent;color:var(--tx-muted);font:inherit;font-size:var(--fs-lg);font-weight:800;border-bottom:3px solid transparent;cursor:pointer}
+.ja-reit-an{color:var(--tinte);border-bottom-color:var(--akzent)}
+.ja-reit:focus-visible,.ja-btn:focus-visible,.ja-chip:focus-visible,.ja-ic:focus-visible,.ja-mehr:focus-visible,.ja-zeile-t:focus-visible{outline:none;box-shadow:var(--ring)}
+.ja-faden{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
+.ja-wechsel{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.ja-start-t{margin:0;font-size:var(--fs-xl);line-height:1.5;color:var(--tinte);max-width:62ch}
+.ja-frage{align-self:flex-end;display:flex;align-items:center;gap:var(--sp-2);max-width:88%;background:var(--akzent-weich);color:var(--tinte);border-radius:var(--r-m) var(--r-m) var(--sp-1) var(--r-m);padding:var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-4);min-width:0}
+.ja-frage-t{font-size:var(--fs-lg);line-height:1.5;font-weight:700;overflow-wrap:break-word;min-width:0}
+.ja-antwort{display:flex;flex-direction:column;gap:var(--sp-3);background:var(--flaeche);border:var(--bd);border-radius:var(--r-m);padding:var(--sp-4);box-shadow:var(--sh-1);min-width:0}
+.ja:not(.ja-gross) .ja-antwort{box-shadow:none;background:var(--flaeche-tief)}
+.ja-antwort-kopf{display:flex;align-items:center;gap:var(--sp-2);min-height:var(--tap)}
+.ja-wer{font-weight:900;color:var(--tinte);font-size:var(--fs-md)}
+.ja-zeit{color:var(--tx-muted);font-size:var(--fs-sm);font-variant-numeric:tabular-nums;margin-right:auto}
+.ja-kopf{margin:0;font-size:var(--fs-2xl);line-height:1.4;font-weight:800;color:var(--tinte);max-width:62ch;overflow-wrap:break-word}
+.ja-art-refus .ja-kopf,.ja-art-praezisierung .ja-kopf{font-size:var(--fs-xl)}
+.ja-bloecke{display:flex;flex-direction:column;gap:var(--sp-4)}
+.ja-block{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.ja-block-t{margin:0;display:flex;align-items:center;gap:var(--sp-2);font-size:var(--fs-sm);font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:var(--tx-muted)}
+.ja-zahl{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 var(--sp-2);border-radius:11px;background:var(--st-neutral-fl);color:var(--tinte);font-size:var(--fs-sm);font-variant-numeric:tabular-nums;letter-spacing:0}
+.ja-karten{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:var(--sp-2)}
+.ja-karte{display:flex;flex-direction:column;gap:var(--sp-1);padding:var(--sp-3);border:var(--bd-soft);border-radius:var(--r-s);background:var(--flaeche-hoch);min-width:0}
+.ja-karte-kopf{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);min-width:0}
+.ja-name{font-size:var(--fs-lg);line-height:1.4;color:var(--tinte);overflow-wrap:break-word;min-width:0}
+.ja-pille{flex:0 0 auto;padding:2px var(--sp-2);border-radius:var(--r-s);background:var(--akzent-weich);color:var(--akzent-tx);font-size:var(--fs-sm);font-weight:800;white-space:nowrap}
+.ja-karte-z{font-size:var(--fs-md);line-height:1.5;color:var(--tx-muted);font-variant-numeric:tabular-nums;overflow-wrap:break-word}
+.ja-namen{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.ja-nam{padding:var(--sp-1) var(--sp-3);border:var(--bd-soft);border-radius:var(--r-l);background:var(--flaeche-hoch);color:var(--tinte);font-size:var(--fs-lg);line-height:1.5}
+.ja-satz{margin:0;font-size:var(--fs-lg);line-height:1.5;color:var(--tinte);max-width:70ch;overflow-wrap:break-word}
+.ja-quelle{margin:0;font-size:var(--fs-sm);line-height:1.5;color:var(--tx-muted)}
+.ja-hinweise{display:flex;flex-direction:column;gap:var(--sp-1);padding:var(--sp-3);border-radius:var(--r-s);background:var(--st-warn-fl);border-left:3px solid var(--st-warn)}
+.ja-hinweise-t{margin:0;font-size:var(--fs-sm);font-weight:900;letter-spacing:.5px;text-transform:uppercase;color:var(--tinte)}
+.ja-hinweis{margin:0;font-size:var(--fs-md);line-height:1.5;color:var(--tinte);max-width:70ch}
+.ja-rueck{display:flex;flex-direction:column;gap:var(--sp-2);padding-top:var(--sp-3);border-top:var(--bd-soft)}
+.ja-rueck-t{margin:0;font-size:var(--fs-xl);line-height:1.4;font-weight:800;color:var(--tinte)}
+.ja-chips,.ja-gesten{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
+.ja-chip{min-height:var(--tap);padding:0 var(--sp-4);border:1px solid var(--akzent);border-radius:var(--r-l);background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-lg);font-weight:700;cursor:pointer;text-align:left}
+.ja-chip:hover{background:var(--akzent-weich)}
+.ja-btn{min-height:var(--tap);padding:0 var(--sp-4);border:var(--bd);border-radius:var(--r-s);background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-lg);font-weight:800;cursor:pointer}
+.ja-btn:disabled{opacity:.5;cursor:default}
+.ja-btn-stark{background:var(--akzent);border-color:var(--akzent);color:var(--akzent-tinte)}
+.ja-ic{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:var(--tap);height:var(--tap);border:none;border-radius:50%;background:transparent;color:var(--tx-muted);font-size:var(--fs-xl);cursor:pointer}
+.ja-ic:hover{background:var(--flaeche-tief)}
+.ja-ic-an{color:var(--akzent-tx);background:var(--akzent-weich)}
+.ja-ic-gross{border:var(--bd);background:var(--flaeche)}
+.ja-mehr{align-self:flex-start;min-height:var(--tap);padding:0;border:none;background:transparent;color:var(--akzent-tx);font:inherit;font-size:var(--fs-md);font-weight:800;cursor:pointer}
+.ja-eingabe{display:flex;align-items:center;gap:var(--sp-2);min-width:0}
+.ja-gross .ja-eingabe{position:sticky;bottom:0;background:var(--flaeche);padding:var(--sp-2) 0}
+.ja-inp{flex:1 1 0;min-width:0;min-height:var(--tap)}
+.ja-fuss{margin:0;font-size:var(--fs-sm);line-height:1.5;color:var(--tx-muted)}
+.ja-ergebnis{margin:0;font-size:var(--fs-md);line-height:1.5;color:var(--tinte)}
+.ja-liste{display:flex;flex-direction:column;gap:var(--sp-1)}
+.ja-zeile{display:flex;align-items:center;gap:var(--sp-2);border-bottom:var(--bd-soft);min-width:0}
+.ja-zeile-t{flex:1 1 0;min-width:0;min-height:var(--tap);display:flex;flex-direction:column;justify-content:center;gap:2px;padding:var(--sp-2) 0;border:none;background:transparent;color:var(--tinte);font:inherit;font-size:var(--fs-lg);line-height:1.4;font-weight:700;text-align:left;cursor:pointer;overflow-wrap:break-word}
+.ja-zeile-s{font-size:var(--fs-sm);font-weight:400;color:var(--tx-muted);line-height:1.5}
+.ja-stumm{margin:0;padding:var(--sp-4);border-radius:var(--r-s);background:var(--flaeche-tief);color:var(--tx-muted);font-size:var(--fs-lg);line-height:1.5}
+.ja-zustimmung{display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-4);border-radius:var(--r-s);background:var(--st-info-fl);border-left:3px solid var(--st-info)}
+.ja-zustimmung p{margin:0;font-size:var(--fs-lg);line-height:1.5;color:var(--tinte);max-width:70ch}
+@media(max-width:430px){
+ /* Au telephone le corps monte d un cran, les cartes prennent la largeur,
+    et les gestes se posent au pouce, pleine largeur. */
+ .ja-kopf{font-size:var(--fs-xl)}
+ .ja-titel{font-size:var(--fs-2xl)}
+ .ja-name,.ja-satz,.ja-nam,.ja-frage-t{font-size:var(--fs-xl)}
+ .ja-karte-z,.ja-hinweis{font-size:var(--fs-lg)}
+ .ja-karten{grid-template-columns:minmax(0,1fr)}
+ .ja-antwort{padding:var(--sp-3)}
+ .ja-gesten>.ja-btn{flex:1 1 100%}
+ .ja-frage{max-width:100%}
+}
+/* ---- fin S10 JOSAN-ASSISTENT ---- */
 `;

@@ -33,6 +33,7 @@
 // ============================================================
 import { clean, slug } from "../format.js";
 import { dayDate, isoDay, isoWeek } from "../dates.js";
+import { weekEinsaetze } from "../woche.js";
 import { maByName } from "../lohn.js";
 import { FUNKTIONS_KATALOG, funktionsCode, normFunktion } from "../funktionen.js";
 import { naehe } from "../geo.js";
@@ -56,6 +57,9 @@ export const FRAGE = Object.freeze({
   WER_KANN: "wer_kann",
   LN_VORBEREITEN: "ln_vorbereiten",
   WAS_FEHLT: "was_fehlt",
+  // 01.10.2026 · Wortlaut 320 — LA JOURNÉE : qui travaille, qui est libre, qui
+  // manque. Une date seule suffit pour la poser.
+  TAGESLAGE: "tageslage",
 });
 
 // ------------------------------------------------------------
@@ -103,16 +107,63 @@ export const MOTIVE = Object.freeze({
     pl: /\b(czego|co)\s+(mi\s+)?brakuje\b/,
     ro: /\bce\s+(imi\s+)?lipseste\b/,
   }),
+  // « wer arbeitet / ist eingeplant / ist frei / fehlt / ist krank » : le mot
+  // interrogatif et un verbe de la journée, dans n'importe quel ordre.
+  [FRAGE.TAGESLAGE]: Object.freeze({
+    de: /\bwer\b.*\b(arbeitet|arbeiten|eingeplant|geplant|frei|fehlt|fehlen|krank|urlaub|abwesend|da ist|im einsatz)\b/,
+    fr: /\bqui\b.*\b(travaille\w*|est planifie\w*|est libre|manque|est malade|est absent\w*|en conge)\b/,
+    en: /\bwho\b.*\b(works?|is working|is planned|is free|is missing|is sick|is absent|is off)\b/,
+    tr: /\bkim\b.*\b(calisiyor|planli|bos|eksik|hasta|izinli)\b/,
+    pl: /\bkto\b.*\b(pracuje|jest zaplanowany|jest wolny|brakuje|jest chory|na urlopie)\b/,
+    ro: /\bcine\b.*\b(lucreaza|este planificat|este liber|lipseste|este bolnav|in concediu)\b/,
+  }),
 });
+
+/** Le mot interrogatif « qui », par langue : avec une DATE, il suffit à poser
+ *  la question de la journée (Wortlaut 320 : « Wer am von 02.october 2026 »). */
+export const WER_WORT = Object.freeze({
+  de: /\bwer\b/, fr: /\bqui\b/, en: /\bwho\b/, tr: /\bkim\b/, pl: /\bkto\b/, ro: /\bcine\b/,
+});
+
+/** Les jours relatifs, texte normalisé : décalage en jours depuis aujourd'hui. */
+const RELATIV = Object.freeze([
+  [/\b(ubermorgen|uebermorgen|apres[- ]demain|day after tomorrow|obur gun|pojutrze|poimaine)\b/, 2],
+  [/\b(morgen|demain|tomorrow|yarin|jutro|maine)\b/, 1],
+  [/\b(heute|aujourd'?hui|today|bugun|dzis|dzisiaj|azi|astazi)\b/, 0],
+]);
+
+/** Le jour relatif de la question, en ISO, ou `null`. `jetzt` vient de l'hôte
+ *  (`welt.jetzt`) ; sans lui, l'heure de l'appareil. */
+export function relativesDatum(text, jetzt = null) {
+  const n = normalisieren(text);
+  for (const [re, plus] of RELATIV) {
+    if (re.test(n)) {
+      const d = jetzt instanceof Date && !isNaN(jetzt) ? new Date(jetzt) : new Date();
+      d.setHours(12, 0, 0, 0);
+      d.setDate(d.getDate() + plus);
+      return isoDay(d);
+    }
+  }
+  return null;
+}
 
 /** La question reconnue et la langue dans laquelle elle a été posée, ou
  *  `null` : aucune question connue. Jamais une devinette. */
 export function frageErkennen(text) {
   const n = normalisieren(text);
   if (!n.trim()) return null;
-  for (const id of [FRAGE.LN_VORBEREITEN, FRAGE.WER_KANN, FRAGE.WAS_FEHLT]) {
+  for (const id of [FRAGE.LN_VORBEREITEN, FRAGE.WER_KANN, FRAGE.WAS_FEHLT, FRAGE.TAGESLAGE]) {
     for (const sprache of SPRACHEN) {
       if (MOTIVE[id][sprache].test(n)) return { id, sprache };
+    }
+  }
+  // Wortlaut 320 — LE MOT ET LA DATE SUFFISENT. « Wer am von 02.october 2026 »
+  // ne porte aucun verbe : le « qui » de la langue et un jour (écrit ou
+  // relatif) posent la question de la journée. Rien n'est deviné : sans date,
+  // la question reste inconnue.
+  for (const sprache of SPRACHEN) {
+    if (WER_WORT[sprache].test(n) && (datumAus(text) || RELATIV.some(([re]) => re.test(n)))) {
+      return { id: FRAGE.TAGESLAGE, sprache, nurWortUndDatum: true };
     }
   }
   return null;
@@ -327,7 +378,12 @@ export const REFUS = Object.freeze({
   nicht_erkannt: {
     code: "nicht_erkannt",
     text: "Diese Frage kenne ich nicht.",
-    ausgang: "Bekannt sind drei Fragen: wer eine Schicht übernehmen kann, die Leistungsnachweise einer KW vorbereiten, was für deine Schicht fehlt.",
+    ausgang: "Bekannt sind vier Fragen: wer an einem Tag arbeitet, frei ist oder fehlt; wer eine Schicht übernehmen kann; die Leistungsnachweise einer KW vorbereiten; was für deine Schicht fehlt.",
+  },
+  kein_recht_plan: {
+    code: "kein_recht",
+    text: "Diese Frage ist für dein Profil nicht freigegeben.",
+    ausgang: "Wer die Ansicht Wochenplan hat, kann sie stellen.",
   },
   kein_recht_planung: {
     code: "kein_recht",
@@ -348,6 +404,7 @@ export const REFUS = Object.freeze({
 
 const darfPlanen = (k) => (k && DISPO_PLAN_SCHREIBT.includes(txt(k.drole)) ? null : REFUS.kein_recht_planung);
 const darfLn = (k) => (k && ansichtenVon(txt(k.drole)).includes("ln") ? null : REFUS.kein_recht_ln);
+const darfPlanLesen = (k) => (k && ansichtenVon(txt(k.drole)).includes("plan") ? null : REFUS.kein_recht_plan);
 const personVon = (k) => (k && k.person && txt(k.person.name) ? { name: txt(k.person.name), maId: txt(k.person.maId) } : null);
 const darfSchicht = (k) => (personVon(k) ? null : REFUS.keine_person);
 
@@ -722,6 +779,84 @@ function schichtAntwort(person, welt) {
 }
 
 // ------------------------------------------------------------
+//  ⑥ bis · Wortlaut 320 — LA JOURNÉE : qui travaille, qui est libre, qui
+//  manque. Tout vient du plan chargé (`weekEinsaetze`), de la liste des
+//  Mitarbeiter et des Anträge ; trois états pour chaque source.
+// ------------------------------------------------------------
+function tagesParameter(text, welt) {
+  const weeks = wochenVon(welt);
+  const d = datumAus(text);
+  const fehlend = [];
+  let datum = null, jahrQuelle = null;
+  if (d) {
+    let jahr = d.jahr;
+    jahrQuelle = jahr != null ? "frage" : null;
+    if (jahr == null) { jahr = jahrAusWochen(weeks, d.monat, d.tag); if (jahr != null) jahrQuelle = "wochen"; }
+    if (jahr == null) fehlend.push("jahr");
+    else datum = `${jahr}-${String(d.monat).padStart(2, "0")}-${String(d.tag).padStart(2, "0")}`;
+  } else {
+    datum = relativesDatum(text, welt && welt.jetzt);
+    if (datum) jahrQuelle = "relativ"; else fehlend.push("datum");
+  }
+  return { werte: { datum, jahrQuelle }, fehlend };
+}
+
+const ABWESENHEIT_TYP = ["urlaub", "krank"];
+const ABWESENHEIT_STATUS = ["genehmigt", "eingereicht", "in_pruefung"];
+
+/** La journée demandée. `geplant` : les personnes planifiées (non stornées) ;
+ *  `frei` : les Mitarbeiter de la liste qui ne le sont pas, ou `null` si la
+ *  liste n'est pas lue ; `abwesend` : les absences qui couvrent le jour, ou
+ *  `null` si les Anträge ne sont pas lus. */
+export function tagesAntwort(p, welt) {
+  const weeks = wochenVon(welt);
+  const basis = { frage: FRAGE.TAGESLAGE, ...p };
+  if (!weeks) return { ...basis, gemessen: false, grund: "plan_ungelesen" };
+  const fund = wocheFuerDatum(weeks, p.datum);
+  if (!fund) return { ...basis, gemessen: false, grund: "woche_nicht_geladen" };
+  const geplant = weekEinsaetze(fund.week)
+    .filter((e) => e && e.tag === fund.tag && txt(e.name) && txt(e.status) !== "Storniert")
+    .map((e) => ({ name: txt(e.name), funktion: txt(e.funktion), baustelle: txt(e.baustelle),
+      von: txt(e.von), bis: txt(e.bis), weekTag: e.weekTag }));
+  const drin = new Set(geplant.map((x) => x.name.toLowerCase()));
+  const sd = welt && welt.data && welt.data.stammdaten ? welt.data.stammdaten : null;
+  const liste = sd && Array.isArray(sd.mitarbeiter) ? sd.mitarbeiter : null;
+  const antraege = welt && Array.isArray(welt.antraege) ? welt.antraege : null;
+  const abwesend = antraege === null ? null : antraege
+    .filter((a) => a && ABWESENHEIT_TYP.includes(txt(a.typ)) && ABWESENHEIT_STATUS.includes(txt(a.status)) && txt(a.von))
+    .filter((a) => String(a.von).slice(0, 10) <= p.datum && String(a.bis || a.von).slice(0, 10) >= p.datum)
+    .map((a) => ({ name: txt(a.name), typ: txt(a.typ), genehmigt: txt(a.status) === "genehmigt",
+      geplant: drin.has(txt(a.name).toLowerCase()) }));
+  // Qui est en congé ou malade APPROUVÉ n'est pas « libre » : il sort de la
+  // liste. Une absence seulement demandée ne retire personne (rien n'est
+  // décidé), et des Anträge non lus ne retirent personne non plus.
+  const weg = new Set((abwesend || []).filter((x) => x.genehmigt).map((x) => x.name.toLowerCase()));
+  const frei = liste === null ? null : liste
+    .filter((m) => m && txt(m.name) && m.aktiv !== false && !m.archiviert && !m.ausgetreten)
+    .map((m) => txt(m.name)).filter((n) => !drin.has(n.toLowerCase()) && !weg.has(n.toLowerCase()));
+  const zeiten = [...new Set(geplant.filter((x) => x.von && x.bis).map((x) => `${x.von}-${x.bis}`))];
+  return { ...basis, gemessen: true, weekTag: fund.week.tag, geplant, frei, abwesend, zeiten, gesten: [
+    { id: "wochenplan_oeffnen", art: "navigation", label: "Wochenplan öffnen", ziel: { view: "plan", weekTag: fund.week.tag } },
+  ] };
+}
+
+/** Les propositions cliquables pour compléter une question incomplète : le
+ *  texte à AJOUTER à la question. Les horaires viennent des Schichten du
+ *  jour, les fonctions du catalogue de la maison. */
+export function vorschlaegeFuer(fehlend, teil) {
+  const f = new Set(fehlend || []);
+  const out = [];
+  if (f.has("uhrzeit")) {
+    for (const z of ((teil && teil.zeiten) || []).slice(0, 4)) out.push({ art: "uhrzeit", text: z.replace("-", "–"), einsetzen: ` ${z}` });
+  }
+  if (f.has("funktion")) {
+    const sigel = [...new Set(FUNKTIONS_KATALOG.map((x) => txt(x.kuerzel)).filter(Boolean))].slice(0, 8);
+    for (const s of sigel) out.push({ art: "funktion", text: s, einsetzen: ` ${s}` });
+  }
+  return out;
+}
+
+// ------------------------------------------------------------
 //  ⑦ LE REGISTRE — une entrée par question : ses paramètres, son droit, sa
 //  fonction qui répond. Un banc lit ce registre ; l'écran aussi.
 // ------------------------------------------------------------
@@ -749,6 +884,14 @@ export const FRAGEN = Object.freeze({
     pflicht: [],
     quelle: "sakra-mappe.sakraMappe",
     darf: darfSchicht,
+  }),
+  [FRAGE.TAGESLAGE]: Object.freeze({
+    id: FRAGE.TAGESLAGE,
+    beispiel: "Wer arbeitet am 2. Oktober?",
+    parameter: ["datum"],
+    pflicht: ["datum", "jahr"],
+    quelle: "woche.weekEinsaetze",
+    darf: darfPlanLesen,
   }),
 });
 
@@ -782,9 +925,23 @@ export function frageStellen(text, kontext = null, welt = null) {
   if (erk.id === FRAGE.WAS_FEHLT) {
     return { ...kopf, parameter: {}, antwort: schichtAntwort(personVon(kontext), welt) };
   }
+  if (erk.id === FRAGE.TAGESLAGE) {
+    const tp = tagesParameter(text, welt);
+    if (tp.fehlend.length) {
+      return { ...kopf, parameter: tp.werte, fehlend: tp.fehlend, praezisierung: praezisierungFuer(tp.fehlend) };
+    }
+    return { ...kopf, parameter: tp.werte, antwort: tagesAntwort(tp.werte, welt) };
+  }
   const p = erk.id === FRAGE.WER_KANN ? werKannParameter(text, welt) : lnParameter(text, welt);
   if (p.fehlend.length) {
-    return { ...kopf, parameter: p.werte, fehlend: p.fehlend, praezisierung: praezisierungFuer(p.fehlend) };
+    // Wortlaut 320 — CE QU'ON SAIT D'ABORD. Le jour est connu, la fonction ou
+    // l'heure manque : la journée se dit, puis la précision se demande, avec
+    // des propositions à cliquer. Sans droit de lire le plan, rien de plus
+    // que la précision.
+    const teil = erk.id === FRAGE.WER_KANN && p.werte.datum && !darfPlanLesen(kontext)
+      ? tagesAntwort({ datum: p.werte.datum, jahrQuelle: p.werte.jahrQuelle }, welt) : null;
+    return { ...kopf, parameter: p.werte, fehlend: p.fehlend, praezisierung: praezisierungFuer(p.fehlend),
+      teilantwort: teil, vorschlaege: vorschlaegeFuer(p.fehlend, teil) };
   }
   const antwort = erk.id === FRAGE.WER_KANN ? werKannAntwort(p.werte, welt) : lnAntwort(p.werte, welt);
   return { ...kopf, parameter: p.werte, antwort };

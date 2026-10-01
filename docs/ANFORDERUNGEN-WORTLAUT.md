@@ -7040,13 +7040,22 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
 
 « continu donne moi le concept »
 
-[→ suite de la clause 324, le 01.10.2026 à 18h40 : le concept d'abord, le
+[→ suite de la clause 324, le 01.10.2026 à 18h35 : le concept d'abord, le
    code ensuite. Écrit : docs/KONZEPT-JOSAN-ASSISTENT-V4.md, qui fait foi.]
 
 « super implemente egalement ce concept »
 
 [→ (325) LE CONCEPT VERSION 4 DU JOSAN-ASSISTENT S'IMPLÉMENTE. Reçu le
-   01.10.2026 à 18h45. Le concept (docs/KONZEPT-JOSAN-ASSISTENT-V4.md) est
+   01.10.2026 à 18h37. Le concept (docs/KONZEPT-JOSAN-ASSISTENT-V4.md) est
    accepté et devient un ordre de travail : les lots A à D dans la fenêtre 1
    (comprendre, la réponse confortable, la voix, l'écran et le tiroir pour
    les seize profils), les lots E à M partagés entre les fenêtres.]
+
+« tu dois tout faire pour pouvoir semer les recettes toi meme..identifie le blocage et debloque le »
+
+[→ (326) LA FENÊTRE 1 SÈME ELLE-MÊME LES RECETTES SUR LE STAGING. Reçu le
+   01.10.2026 à 18h55, en réponse au point d'étape (« je ne peux pas semer le
+   staging moi-même, mes commandes de monde sont refusées »). L'ordre :
+   identifier le blocage, le lever, semer. Wilfrid autorise donc
+   explicitement l'écriture des données de semis sur le STAGING par cette
+   fenêtre. La production reste la main de Wilfrid.]
