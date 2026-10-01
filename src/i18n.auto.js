@@ -5,6 +5,9 @@ export default {
     "Der Nachweis wird im Lohn-Monat übergeben.": "Le Nachweis se remet dans le Lohn-Monat.",
     "Die LNW-Vorbereitung liegt im LN-Management.": "La préparation LNW se trouve dans le LN-Management.",
     "Ohne freigegebenes Ist, nach Plan": "Sans Ist validé, selon le plan",
+    // 01.10.2026 · clause 305 (MENU-305) : deux conditions de clôture du Kompass, alignées sur leur source.
+    "Die Ablehnung ist ausgeräumt: eine neue Fassung ist eingegangen oder angenommen.": "Le refus est levé : une nouvelle version est arrivée ou a été acceptée.",
+    "Die Übergabe ist gebucht: eine Ausgabe an diese Person, für diese Ausrüstung, nach der Meldung. Bei einem Engpass aus dem Plan: Lager oder Baustelle decken die geplante Menge.": "La remise est enregistrée : une sortie à cette personne, pour cet équipement, après le signalement. Pour une pénurie issue du plan : le Lager ou le chantier couvrent la quantité prévue.",
     "auch als": "aussi comme",
     "Auf dieser Schicht zweimal eingeteilt — die Präsenz gilt einmal": "Affecté deux fois sur cette Schicht — la présence ne compte qu'une fois",
     "Nicht zurückgenommen": "Non repris",
@@ -10689,6 +10692,9 @@ export default {
     "Der Nachweis wird im Lohn-Monat übergeben.": "The Nachweis is handed over in the Lohn-Monat.",
     "Die LNW-Vorbereitung liegt im LN-Management.": "The LNW preparation is in LN-Management.",
     "Ohne freigegebenes Ist, nach Plan": "Without released actual time, per plan",
+    // 01.10.2026 · clause 305 (MENU-305) : two Kompass closure conditions, aligned with their source.
+    "Die Ablehnung ist ausgeräumt: eine neue Fassung ist eingegangen oder angenommen.": "The rejection is cleared: a new version has been received or accepted.",
+    "Die Übergabe ist gebucht: eine Ausgabe an diese Person, für diese Ausrüstung, nach der Meldung. Bei einem Engpass aus dem Plan: Lager oder Baustelle decken die geplante Menge.": "The handover is booked: an issue to this person, for this equipment, after the report. For a shortage from the plan: the warehouse or the site covers the planned quantity.",
     "auch als": "also as",
     "Auf dieser Schicht zweimal eingeteilt — die Präsenz gilt einmal": "Assigned twice on this shift — presence counts once",
     "Nicht zurückgenommen": "Not withdrawn",
@@ -21352,6 +21358,9 @@ export default {
     "Der Nachweis wird im Lohn-Monat übergeben.": "Nachweis, Lohn-Monat bölümünde teslim edilir.",
     "Die LNW-Vorbereitung liegt im LN-Management.": "LNW hazırlığı LN-Management bölümündedir.",
     "Ohne freigegebenes Ist, nach Plan": "Onaylı gerçek süre yok, plana göre",
+    // 01.10.2026 · clause 305 (MENU-305) : Kompass kapanış koşulları, kaynaklarıyla uyumlu.
+    "Die Ablehnung ist ausgeräumt: eine neue Fassung ist eingegangen oder angenommen.": "Ret giderildi: yeni bir sürüm geldi veya kabul edildi.",
+    "Die Übergabe ist gebucht: eine Ausgabe an diese Person, für diese Ausrüstung, nach der Meldung. Bei einem Engpass aus dem Plan: Lager oder Baustelle decken die geplante Menge.": "Teslim kaydedildi: bu kişiye, bu ekipman için, bildirimden sonra bir çıkış. Plandan kaynaklanan bir eksiklikte: depo veya şantiye planlanan miktarı karşılıyor.",
     "auch als": "ayrıca şu olarak",
     "Auf dieser Schicht zweimal eingeteilt — die Präsenz gilt einmal": "Bu vardiyada iki kez görevlendirildi — devam bir kez sayılır",
     "Nicht zurückgenommen": "Geri alınmadı",
@@ -32016,6 +32025,9 @@ export default {
     "Der Nachweis wird im Lohn-Monat übergeben.": "Nachweis przekazuje się w Lohn-Monat.",
     "Die LNW-Vorbereitung liegt im LN-Management.": "Przygotowanie LNW znajduje się w LN-Management.",
     "Ohne freigegebenes Ist, nach Plan": "Bez zatwierdzonego czasu rzeczywistego, wg planu",
+    // 01.10.2026 · clause 305 (MENU-305) : dwa warunki zamknięcia Kompassu, zgodne ze swoim źródłem.
+    "Die Ablehnung ist ausgeräumt: eine neue Fassung ist eingegangen oder angenommen.": "Odrzucenie zostało usunięte: wpłynęła nowa wersja lub została przyjęta.",
+    "Die Übergabe ist gebucht: eine Ausgabe an diese Person, für diese Ausrüstung, nach der Meldung. Bei einem Engpass aus dem Plan: Lager oder Baustelle decken die geplante Menge.": "Wydanie jest zaksięgowane: wydanie tej osobie, dla tego sprzętu, po zgłoszeniu. Przy braku wynikającym z planu: magazyn lub budowa pokrywa planowaną ilość.",
     "auch als": "także jako",
     "Auf dieser Schicht zweimal eingeteilt — die Präsenz gilt einmal": "Przydzielony dwa razy na tej zmianie — obecność liczy się raz",
     "Nicht zurückgenommen": "Nie wycofano",
@@ -42686,6 +42698,9 @@ export default {
     "Der Nachweis wird im Lohn-Monat übergeben.": "Nachweis se predă în Lohn-Monat.",
     "Die LNW-Vorbereitung liegt im LN-Management.": "Pregătirea LNW se află în LN-Management.",
     "Ohne freigegebenes Ist, nach Plan": "Fără timp real aprobat, conform planului",
+    // 01.10.2026 · clause 305 (MENU-305) : două condiții de închidere ale Kompass, aliniate la sursa lor.
+    "Die Ablehnung ist ausgeräumt: eine neue Fassung ist eingegangen oder angenommen.": "Respingerea este înlăturată: a sosit o versiune nouă sau a fost acceptată.",
+    "Die Übergabe ist gebucht: eine Ausgabe an diese Person, für diese Ausrüstung, nach der Meldung. Bei einem Engpass aus dem Plan: Lager oder Baustelle decken die geplante Menge.": "Predarea este înregistrată: o ieșire către această persoană, pentru acest echipament, după raportare. La o lipsă din plan: depozitul sau șantierul acoperă cantitatea planificată.",
     "auch als": "și ca",
     "Auf dieser Schicht zweimal eingeteilt — die Präsenz gilt einmal": "Repartizat de două ori pe această tură — prezența contează o singură dată",
     "Nicht zurückgenommen": "Nu a fost retras",

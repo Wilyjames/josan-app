@@ -193,6 +193,27 @@ export function nkOffeneSchritte(alle, { jetzt = null } = {}) {
   return { wirksamkeitOffen, fristUeberschritten, stichtag: heute };
 }
 
+/**
+ *  01.10.2026 · CLAUSE 305 (mission MENU-305) : LES DEUX SOURCES DE LA FILE,
+ *  SOUS LEUR NOM.
+ *
+ *  Les deux cockpits écrivent chacun
+ *  `nkQ.data === undefined ? null : nkOffeneSchritte(nkQ.data || [], …)`, et la
+ *  coque du menu n'écrivait rien : les deux règles `nk_*` y disaient
+ *  « nicht gemessen » pour toujours. Cette fonction est le calcul de
+ *  `nkOffeneSchritte`, rendu sous les deux clés que la file lit, sans second
+ *  compte. Une liste non lue (`undefined`, `null`, ou ce qui n'est pas une
+ *  liste) rend deux `undefined` : la clé reste ABSENTE du monde et la file
+ *  écrit « nicht gemessen ». Elle ne devient jamais une liste vide.
+ *
+ *  @returns {{nkWirksamkeitOffen:Array|undefined, nkFristUeberschritten:Array|undefined}}
+ */
+export function nkQuellen(alle, { jetzt = null } = {}) {
+  const s = nkOffeneSchritte(alle, { jetzt });
+  if (s === null) return { nkWirksamkeitOffen: undefined, nkFristUeberschritten: undefined };
+  return { nkWirksamkeitOffen: s.wirksamkeitOffen, nkFristUeberschritten: s.fristUeberschritten };
+}
+
 /** Ce que l'Audit-Probe lit. Elle ne connaît pas le modèle complet : elle lit
  *  trois choses, et c'est volontaire. « Correction déclarée » et « efficacité
  *  vérifiée » y restent deux colonnes distinctes. */
