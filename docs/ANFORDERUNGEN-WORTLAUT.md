@@ -7128,3 +7128,13 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    conflits réparés sur place, deux variantes comparées, les adresses
    manquantes en file de travail, et l'entrée par le Josan-Assistent. Il
    attend l'accord de Wilfrid avant exécution (Wortlaut 274).]
+
+« nn c est top »
+
+[→ (333) LE CONCEPT VERSION 2 DU PLANUNGSASSISTENT EST ACCEPTÉ, SANS
+   CHANGEMENT. Reçu le 01.10.2026 au soir, en réponse à « dites-moi si le
+   concept vous convient ou ce qu'il faut y changer ». Lu comme : non, rien
+   à changer, c'est très bien. Le concept
+   (docs/KONZEPT-PLANUNGSASSISTENT-V2.md) devient un ordre de travail ; les
+   lots A à D d'abord (le panneau unique, « Zu tun », « Woche vorschlagen »
+   en brouillon, les raisons en phrases).]

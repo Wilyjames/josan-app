@@ -2,6 +2,18 @@
 export default {
   "fr": {
     // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "hat sich für den Tag gemeldet": "s'est proposé pour ce jour",
+    "ohne Meldung für den Tag": "sans déclaration pour ce jour",
+    "Nachweis gültig": "Nachweis valable",
+    "Ruhezeit eingehalten": "repos respecté",
+    "{stunden} h Ruhe zur nächsten Schicht": "{stunden} h de repos jusqu'à la Schicht voisine",
+    "ohne gültigen Nachweis für diese Funktion": "sans Nachweis valable pour cette fonction",
+    "nur {stunden} h Ruhe": "seulement {stunden} h de repos",
+    "Niemand ist an diesem Tag frei.": "Personne n'est libre ce jour-là.",
+    "Niemand mit gültigem Nachweis für diese Funktion ist frei.": "Personne ayant un Nachweis valable pour cette fonction n'est libre.",
+    "Wer frei ist, hätte zu wenig Ruhezeit.": "Ceux qui sont libres auraient trop peu de repos.",
+    "{zahl} Personen schließt die Planungsregel aus.": "La règle de planification exclut {zahl} personnes.",
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
     "Das Wichtigste für heute": "L'essentiel pour aujourd'hui",
     // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
     "Fahrzeit unbekannt": "durée du trajet inconnue",
@@ -11026,6 +11038,18 @@ export default {
   },
   "en": {
     // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "hat sich für den Tag gemeldet": "volunteered for the day",
+    "ohne Meldung für den Tag": "no statement for the day",
+    "Nachweis gültig": "certificate valid",
+    "Ruhezeit eingehalten": "rest time respected",
+    "{stunden} h Ruhe zur nächsten Schicht": "{stunden} h rest to the neighbouring shift",
+    "ohne gültigen Nachweis für diese Funktion": "without a valid certificate for this function",
+    "nur {stunden} h Ruhe": "only {stunden} h rest",
+    "Niemand ist an diesem Tag frei.": "Nobody is free on this day.",
+    "Niemand mit gültigem Nachweis für diese Funktion ist frei.": "Nobody with a valid certificate for this function is free.",
+    "Wer frei ist, hätte zu wenig Ruhezeit.": "Those who are free would have too little rest.",
+    "{zahl} Personen schließt die Planungsregel aus.": "The planning rule excludes {zahl} people.",
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
     "Das Wichtigste für heute": "The essentials for today",
     // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
     "Fahrzeit unbekannt": "travel time unknown",
@@ -22028,6 +22052,18 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "hat sich für den Tag gemeldet": "o gün için gönüllü oldu",
+    "ohne Meldung für den Tag": "o gün için bildirim yok",
+    "Nachweis gültig": "belge geçerli",
+    "Ruhezeit eingehalten": "dinlenme süresine uyuldu",
+    "{stunden} h Ruhe zur nächsten Schicht": "komşu vardiyaya {stunden} sa dinlenme",
+    "ohne gültigen Nachweis für diese Funktion": "bu görev için geçerli belgesi yok",
+    "nur {stunden} h Ruhe": "yalnızca {stunden} sa dinlenme",
+    "Niemand ist an diesem Tag frei.": "Bu gün kimse boş değil.",
+    "Niemand mit gültigem Nachweis für diese Funktion ist frei.": "Bu görev için geçerli belgesi olan kimse boş değil.",
+    "Wer frei ist, hätte zu wenig Ruhezeit.": "Boş olanların dinlenme süresi yetersiz kalır.",
+    "{zahl} Personen schließt die Planungsregel aus.": "Planlama kuralı {zahl} kişiyi dışlıyor.",
     // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
     "Das Wichtigste für heute": "Bugün için en önemlisi",
     // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
@@ -33032,6 +33068,18 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "hat sich für den Tag gemeldet": "zgłosił się na ten dzień",
+    "ohne Meldung für den Tag": "bez zgłoszenia na ten dzień",
+    "Nachweis gültig": "uprawnienie ważne",
+    "Ruhezeit eingehalten": "odpoczynek zachowany",
+    "{stunden} h Ruhe zur nächsten Schicht": "{stunden} h odpoczynku do sąsiedniej zmiany",
+    "ohne gültigen Nachweis für diese Funktion": "bez ważnego uprawnienia do tej funkcji",
+    "nur {stunden} h Ruhe": "tylko {stunden} h odpoczynku",
+    "Niemand ist an diesem Tag frei.": "Tego dnia nikt nie jest wolny.",
+    "Niemand mit gültigem Nachweis für diese Funktion ist frei.": "Nikt z ważnym uprawnieniem do tej funkcji nie jest wolny.",
+    "Wer frei ist, hätte zu wenig Ruhezeit.": "Wolne osoby miałyby za mało odpoczynku.",
+    "{zahl} Personen schließt die Planungsregel aus.": "Reguła planowania wyklucza {zahl} osób.",
     // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
     "Das Wichtigste für heute": "Najważniejsze na dziś",
     // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
@@ -44042,6 +44090,18 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
+    "hat sich für den Tag gemeldet": "s-a oferit pentru această zi",
+    "ohne Meldung für den Tag": "fără declarație pentru această zi",
+    "Nachweis gültig": "atestat valabil",
+    "Ruhezeit eingehalten": "odihnă respectată",
+    "{stunden} h Ruhe zur nächsten Schicht": "{stunden} h odihnă până la tura vecină",
+    "ohne gültigen Nachweis für diese Funktion": "fără atestat valabil pentru această funcție",
+    "nur {stunden} h Ruhe": "doar {stunden} h odihnă",
+    "Niemand ist an diesem Tag frei.": "Nimeni nu este liber în această zi.",
+    "Niemand mit gültigem Nachweis für diese Funktion ist frei.": "Nimeni cu atestat valabil pentru această funcție nu este liber.",
+    "Wer frei ist, hätte zu wenig Ruhezeit.": "Cei liberi ar avea prea puțină odihnă.",
+    "{zahl} Personen schließt die Planungsregel aus.": "Regula de planificare exclude {zahl} persoane.",
     // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.
     "Das Wichtigste für heute": "Esențialul pentru azi",
     // 01.10.2026 · S10 (Wortlaut 320, 324, 325) — le Josan-Assistent : la journee, la reponse confortable, la voix, le poste par profil.

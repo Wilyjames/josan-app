@@ -1,0 +1,264 @@
+// ============================================================
+//  P2 · 01.10.2026 — LE PLANUNGSASSISTENT PROPOSE UN PLAN, PAS UNE LISTE.
+//  (Wortlaut 332 et Wortlaut 333 ; docs/KONZEPT-PLANUNGSASSISTENT-V2.md,
+//   sections 3 à 6, lots B, C et D.)
+//
+//  CE QUE CE FICHIER EST : PUR. Ni React, ni magasin, ni réseau. Il reçoit la
+//  semaine et le contexte que l'hôte passe déjà à son Planungsassistent, et
+//  rend deux choses :
+//   · `zuTun`           — ce que la semaine demande : les postes ouverts, et
+//                         les affectations que la porte refuserait AUJOURD'HUI
+//                         (congé, formation, pièce échue), avec son motif ;
+//   · `wochenVorschlag` — un BROUILLON : pour chaque poste ouvert, la personne
+//                         proposée, pourquoi elle, qui vient après, et pourquoi
+//                         un poste reste vide.
+//
+//  TROIS RÈGLES.
+//   ① LA PORTE DÉCIDE SEULE. Les candidats viennent de `kandidatenBefund`,
+//     donc de `tuerLage`, donc de `darfEingeplantWerden` : la même liste, le
+//     même ordre et les mêmes refus que l'écran. Ce fichier ne desserre rien.
+//   ② IL N'ÉCRIT RIEN. Le brouillon se pose sur une COPIE de la semaine, pour
+//     qu'un homme proposé lundi de nuit ne soit pas proposé mardi matin. La
+//     semaine reçue n'est jamais touchée ; c'est l'hôte qui écrit, après le
+//     oui, par sa propre porte.
+//   ③ RIEN N'EST INVENTÉ. Un poste sans candidat reste vide et dit pourquoi ;
+//     une raison naît d'un fait lu (déclaration, titre, repos mesuré), jamais
+//     d'une phrase rassurante. Un repos qui ne se mesure pas ne se dit pas
+//     « eingehalten ».
+// ============================================================
+import { kandidatenBefund, qualifikationFuer } from "../planungsAssistent.js";
+import { darfEingeplantWerden, sperrText, personDerZelle } from "../../modules/einsatzsteuerung/logic.js";
+import { ruheFuerAnfrage } from "../assistent/faktenraum.js";
+import { dayDate, isoDay } from "../dates.js";
+import { clean, splitUhrzeit } from "../format.js";
+import { maByName } from "../lohn.js";
+
+const STORNIERT = "Storniert";
+
+/** Combien de personnes suivantes le brouillon garde à portée de doigt. */
+export const ALTERNATIVEN = 3;
+
+/** Les jours d'un Kasten qui portent vraiment une Schicht. */
+const tagAktiv = (b, d) => {
+  const D = (b && b.days && b.days[d]) || {};
+  if (clean(D.status) === STORNIERT) return false;
+  return !!(clean(D.uhrzeit) || clean(D.kunde) || clean(D.anr) || (b.titles && clean(b.titles[d])));
+};
+
+/**
+ *  LES POSTES OUVERTS : une ligne qui porte une FONCTION et aucun nom, sur un
+ *  jour actif. Triés par jour, puis par Kasten, puis par ligne : c'est l'ordre
+ *  dans lequel le brouillon se remplit.
+ *
+ *  @param tage  les jours à regarder (index 0…6) ; `null` = toute la semaine.
+ */
+export function offenePosten(week, { tage = null } = {}) {
+  const out = [];
+  if (!week || !Array.isArray(week.blocks)) return out;
+  const erlaubt = Array.isArray(tage) ? new Set(tage) : null;
+  for (let d = 0; d < 7; d++) {
+    if (erlaubt && !erlaubt.has(d)) continue;
+    week.blocks.forEach((b, bi) => {
+      if (!b || !tagAktiv(b, d)) return;
+      (b.pers || []).forEach((p, pi) => {
+        const z = (p && p.perDay && p.perDay[d]) || {};
+        if (!clean(z.funktion) || clean(z.gemeldet) || clean(z.abgerechnet)) return;
+        const D = (b.days && b.days[d]) || {};
+        const [von, bis] = splitUhrzeit(D.uhrzeit);
+        out.push({
+          bi, pi, d,
+          datum: week.monday ? isoDay(dayDate(week.monday, d)) : null,
+          funktion: clean(z.funktion),
+          baustelle: clean((b.titles && b.titles[d]) || ""),
+          adresse: clean(b.addr) || null,
+          uhrzeit: clean(D.uhrzeit), von: von || "", bis: bis || "",
+        });
+      });
+    });
+  }
+  return out;
+}
+
+/** La semaine COPIÉE jusqu'aux cellules : le brouillon s'y pose, l'original
+ *  ne bouge pas. */
+function kopie(week) {
+  return { ...week, blocks: (week.blocks || []).map((b) => (b ? {
+    ...b, pers: (b.pers || []).map((p) => (p ? { ...p, perDay: (p.perDay || []).map((z) => ({ ...(z || null) })) } : p)),
+  } : b)) };
+}
+
+/** Pourquoi un poste reste vide. Des codes ; les phrases sont plus bas. */
+export const OFFEN_GRUND = Object.freeze({
+  NIEMAND_FREI: "niemand_frei",
+  KEIN_NACHWEIS: "kein_nachweis",
+  RUHE: "ruhe",
+});
+
+/** Pourquoi un candidat a été passé. */
+export const UEBERGANGEN = Object.freeze({ NACHWEIS: "nachweis", RUHE: "ruhe" });
+
+/** Les FAITS d'une proposition : ce qui a été lu, pas ce qui a été pesé. */
+function fakten(name, posten, ctx, ruhe) {
+  const m = maByName((ctx && ctx.sd) || {}, name);
+  const schein = qualifikationFuer(ctx ? ctx.qualis : null, name, posten.funktion,
+    posten.datum ? new Date(`${posten.datum}T12:00:00`) : null, m && m.id);
+  const gemeldet = ctx && typeof ctx.verfuegbar === "function" ? clean(ctx.verfuegbar(name)) : null;
+  return {
+    gemeldet: gemeldet === null ? null : gemeldet === "plus",   // null = non lu
+    schein,                                                      // ja | unbekannt | ungelesen | …
+    ruheMinuten: ruhe && ruhe.gemessen ? ruhe.minuten : undefined, // undefined = non mesuré
+    ruheGemessen: !!(ruhe && ruhe.gemessen),
+  };
+}
+
+/**
+ *  LE BROUILLON DE LA SEMAINE.
+ *
+ *  @param week     la semaine affichée (jamais modifiée).
+ *  @param ctxFuer  `(Date) => ctx` : le contexte du Planungsassistent de l'hôte.
+ *  @param gewichte l'ordre des propositions en vigueur (ou `null`).
+ *  @param tage     les jours à proposer ; `null` = toute la semaine.
+ *  @returns `{ gemessen, zeilen, zahl:{offen, vorgeschlagen, leer} }`, ou
+ *           `{ gemessen:false, grund }` quand le plan ou le contexte manque.
+ */
+export function wochenVorschlag({ week = null, ctxFuer = null, gewichte = null, tage = null } = {}) {
+  if (!week || !Array.isArray(week.blocks)) return { gemessen: false, grund: "plan_ungelesen" };
+  if (typeof ctxFuer !== "function") return { gemessen: false, grund: "kontext_ungelesen" };
+  const sim = kopie(week);
+  const zeilen = [];
+  for (const posten of offenePosten(sim, { tage })) {
+    const dd = dayDate(week.monday, posten.d);
+    const ctx = ctxFuer(dd);
+    const befund = kandidatenBefund(sim, posten.d, ctx, { funktion: posten.funktion, adresse: posten.adresse, gewichte });
+    const hinten = new Set((befund.nachgereiht && befund.nachgereiht.namen) || []);
+    const abgelaufen = new Set(befund.abgelaufen || []);
+    const passend = [];
+    const uebergangen = [];
+    for (const name of befund.kandidaten) {
+      // Passé derrière faute de titre, ou titre échu : on ne PROPOSE pas
+      // quelqu'un que le titre a fait reculer. Il reste dans la liste de
+      // l'écran ; ici il est nommé avec sa cause.
+      if (hinten.has(name) || abgelaufen.has(name)) { uebergangen.push({ name, grund: UEBERGANGEN.NACHWEIS }); continue; }
+      const ruhe = posten.von && posten.bis
+        ? ruheFuerAnfrage(sim, posten.d, { name, von: posten.von, bis: posten.bis, funktion: posten.funktion, ort: posten.baustelle })
+        : null;
+      if (ruhe && ruhe.verstoss) { uebergangen.push({ name, grund: UEBERGANGEN.RUHE, minuten: ruhe.minuten }); continue; }
+      passend.push({ name, fakten: fakten(name, posten, ctx, ruhe) });
+      if (passend.length > ALTERNATIVEN) break;
+    }
+    const erste = passend[0] || null;
+    let offenGrund = null;
+    if (!erste) {
+      offenGrund = !befund.kandidaten.length ? OFFEN_GRUND.NIEMAND_FREI
+        : uebergangen.every((u) => u.grund === UEBERGANGEN.NACHWEIS) ? OFFEN_GRUND.KEIN_NACHWEIS
+          : OFFEN_GRUND.RUHE;
+    } else {
+      // Le brouillon se pose sur la COPIE : le poste suivant voit cet homme pris.
+      const zelle = sim.blocks[posten.bi].pers[posten.pi].perDay[posten.d];
+      zelle.gemeldet = erste.name;
+      const m = maByName((ctx && ctx.sd) || {}, erste.name);
+      if (m && m.id) zelle.maId = m.id;
+    }
+    zeilen.push({
+      ...posten,
+      vorschlag: erste ? erste.name : null,
+      fakten: erste ? erste.fakten : null,
+      alternativen: passend.slice(1, 1 + ALTERNATIVEN),
+      uebergangen,
+      gesperrt: befund.gesperrt ? befund.gesperrt.anzahl : 0,
+      offenGrund,
+    });
+  }
+  const vorgeschlagen = zeilen.filter((z) => z.vorschlag).length;
+  return { gemessen: true, zeilen, zahl: { offen: zeilen.length, vorgeschlagen, leer: zeilen.length - vorgeschlagen } };
+}
+
+// ------------------------------------------------------------
+//  « ZU TUN » — ce que la semaine demande, dans l'ordre du calendrier.
+// ------------------------------------------------------------
+export const ZU_TUN = Object.freeze({ OFFEN: "offen", TUER: "tuer" });
+
+/**
+ *  @param tuerKontext  le contexte de la porte unique (celui de l'hôte) ;
+ *                      sans lui, les refus ne sont PAS mesurés et la liste le
+ *                      dit (`tuerGemessen: false`), au lieu de se dire propre.
+ *  @returns `{ gemessen, punkte:[…], zahl:{offen, tuer}, tuerGemessen }`
+ */
+export function zuTun({ week = null, stammdaten = null, tuerKontext = null, t = (x) => x } = {}) {
+  if (!week || !Array.isArray(week.blocks)) return { gemessen: false, grund: "plan_ungelesen" };
+  const punkte = offenePosten(week).map((p) => ({ art: ZU_TUN.OFFEN, ...p }));
+  const tuerGemessen = !!tuerKontext;
+  if (tuerGemessen) {
+    for (let d = 0; d < 7; d++) {
+      const dd = dayDate(week.monday, d);
+      week.blocks.forEach((b, bi) => {
+        if (!b || !tagAktiv(b, d)) return;
+        (b.pers || []).forEach((p, pi) => {
+          const z = (p && p.perDay && p.perDay[d]) || {};
+          const name = clean(z.abgerechnet) || clean(z.gemeldet);
+          if (!name) return;
+          const ma = personDerZelle(stammdaten, z).ma;
+          const u = darfEingeplantWerden(ma, { datum: dd, funktion: clean(z.funktion), name, zweitfunktion: clean(z.zweitfunktion) || "" }, tuerKontext);
+          if (u && u.erlaubt === false) {
+            punkte.push({ art: ZU_TUN.TUER, bi, pi, d, datum: isoDay(dd), name, funktion: clean(z.funktion),
+              baustelle: clean((b.titles && b.titles[d]) || ""), grund: sperrText(u.gruende, t), gruende: u.gruende });
+          }
+        });
+      });
+    }
+  }
+  punkte.sort((a, b) => (a.d - b.d) || (a.bi - b.bi) || (a.pi - b.pi));
+  return { gemessen: true, punkte, tuerGemessen,
+    zahl: { offen: punkte.filter((x) => x.art === ZU_TUN.OFFEN).length, tuer: punkte.filter((x) => x.art === ZU_TUN.TUER).length } };
+}
+
+// ------------------------------------------------------------
+//  LES RAISONS, EN PHRASES (concept section 5). Des gabarits allemands, que
+//  l'écran traduit ; les valeurs se posent après la traduction.
+// ------------------------------------------------------------
+export const VORSCHLAG_SATZ = Object.freeze({
+  gemeldet: "hat sich für den Tag gemeldet",
+  nicht_gemeldet: "ohne Meldung für den Tag",
+  schein_ja: "Nachweis gültig",
+  ruhe_ok: "Ruhezeit eingehalten",
+  ruhe_stunden: "{stunden} h Ruhe zur nächsten Schicht",
+  uebergangen_nachweis: "ohne gültigen Nachweis für diese Funktion",
+  uebergangen_ruhe: "nur {stunden} h Ruhe",
+  offen_niemand_frei: "Niemand ist an diesem Tag frei.",
+  offen_kein_nachweis: "Niemand mit gültigem Nachweis für diese Funktion ist frei.",
+  offen_ruhe: "Wer frei ist, hätte zu wenig Ruhezeit.",
+  gesperrt: "{zahl} Personen schließt die Planungsregel aus.",
+});
+
+const stunden = (minuten) => String(Math.round((minuten / 60) * 10) / 10).replace(".", ",");
+const fuellen = (s, w) => String(s).replace(/\{([a-z]+)\}/g, (m, k) => (w && w[k] != null ? String(w[k]) : m));
+
+/** Les raisons d'une proposition : une liste de morceaux `{ schluessel, werte }`
+ *  et leur texte. Seuls les faits LUS y entrent. */
+export function vorschlagGruende(f, t = (x) => x) {
+  const out = [];
+  const satz = (schluessel, werte = null) => out.push({ schluessel, werte, text: fuellen(t(VORSCHLAG_SATZ[schluessel]), werte) });
+  if (!f) return out;
+  if (f.gemeldet === true) satz("gemeldet");
+  else if (f.gemeldet === false) satz("nicht_gemeldet");
+  if (f.schein === "ja") satz("schein_ja");
+  if (f.ruheGemessen) {
+    if (f.ruheMinuten == null) satz("ruhe_ok");
+    else satz("ruhe_stunden", { stunden: stunden(f.ruheMinuten) });
+  }
+  return out;
+}
+
+/** Pourquoi un candidat est passé. */
+export function uebergangenText(u, t = (x) => x) {
+  if (!u) return "";
+  if (u.grund === UEBERGANGEN.RUHE) return fuellen(t(VORSCHLAG_SATZ.uebergangen_ruhe), { stunden: stunden(u.minuten || 0) });
+  return t(VORSCHLAG_SATZ.uebergangen_nachweis);
+}
+
+/** Pourquoi un poste reste vide. */
+export function offenText(z, t = (x) => x) {
+  if (!z || !z.offenGrund) return "";
+  const k = { [OFFEN_GRUND.NIEMAND_FREI]: "offen_niemand_frei", [OFFEN_GRUND.KEIN_NACHWEIS]: "offen_kein_nachweis", [OFFEN_GRUND.RUHE]: "offen_ruhe" }[z.offenGrund];
+  return t(VORSCHLAG_SATZ[k]);
+}
