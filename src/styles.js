@@ -13384,6 +13384,10 @@ input[type=month].inp{width:calc(15ch + 44px)}
 
 /* -- LES PARAMETRES DE LA CLAUSE 224. Chaque chiffre porte sa marque ;
       un seul geste les ouvre, et il fait 44 px. -- */
+/* -- WORTLAUT 322 : le bandeau du dernier tour automatique. En colonne, avec
+      des mots qui peuvent etre longs (les noms ecartes) : ils passent a la
+      ligne au lieu d elargir l ecran. -- */
+.uke-lauf{display:flex;flex-direction:column;gap:2px;min-width:0;overflow-wrap:break-word}
 .uke-param{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
 .uke-param-auf{min-height:var(--tap);padding-left:var(--sp-3);padding-right:var(--sp-3);
  align-self:flex-start}

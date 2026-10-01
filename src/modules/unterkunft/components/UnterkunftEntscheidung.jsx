@@ -71,7 +71,7 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 import { euro, clean } from "../../../lib/format.js";
 import {
   unterkunftEntscheidungRepository, unterkunftEntscheidungRegelnRepository,
-  unterkunftZuordnungRepository,
+  unterkunftZuordnungRepository, unterkunftPruefungRepository, UNTERKUNFT_PRUEFUNG_KEY,
 } from "../repository.js";
 import {
   entscheidungFuerMitarbeiter, entscheidungenSortieren, parameterMarken,
@@ -91,7 +91,7 @@ import { signalFuerFall } from "../pruefung.js";
 import { neubewertung } from "../neubewertung.js";
 // WORTLAUT 271 : la mémoire des bons logements, et le bilan prévu contre réel.
 import { bekannteUnterkuenfte, prognoseAusDossier, istBilanz, bilanzGesamt, NAEHE_TEXT } from "../erfahrung.js";
-import { heuteIso, berlinDatum } from "../../../lib/dates.js";
+import { heuteIso, berlinDatum, berlinZeit } from "../../../lib/dates.js";
 
 // ------------------------------------------------------------
 //  01.10.2026 · CLAUSE 307 — UN JOUR SE MONTRE AU FORMAT DE LA MAISON.
@@ -219,6 +219,12 @@ export default function UnterkunftEntscheidung({
   // les valeurs de Kraftstoff. Une seule source, aucun second calcul.
   const regeln = qP.isSuccess ? regelMitKraftstoff(qP.data, kraftstoffWerte) : null;
 
+  // WORTLAUT 322 — LE DERNIER TOUR DE LA PRUFUNG AUTOMATIQUE, LU ET MONTRE.
+  // Sans cette ligne, un ecran vide ne dit pas s il n y a rien a examiner ou
+  // si la machine n a rien pu lire.
+  const qLauf = useQuery({ queryKey: [UNTERKUNFT_PRUEFUNG_KEY],
+    queryFn: () => unterkunftPruefungRepository.lesen() });
+  const letzterLauf = qLauf.isSuccess && qLauf.data && qLauf.data.am ? qLauf.data : null;
   const marken = useMemo(() => [...parameterMarken(regeln), ...tankParameterMarken(regeln)], [regeln]);
   const alleBestaetigt = marken.every((m) => m.marke === "bestaetigt");
   // DÉCISION 37 — l'état de la confirmation et la qualité de l'acteur se
@@ -446,6 +452,39 @@ export default function UnterkunftEntscheidung({
         </span>
       </div>
 
+      {/* ============================================================
+          WORTLAUT 322 — CE QUE LA PRÜFUNG AUTOMATIQUE A FAIT, ET CE QU'ELLE A
+          ÉCARTÉ.
+
+          TROUVÉ À L'ÉCRAN le 01.10 à 23 h 30, en cherchant la preuve que le
+          veilleur travaille : rien ne se voyait. Un écran sans candidat ne
+          distinguait pas deux situations opposées, « la machine a tourné et
+          s'est abstenue à juste titre » et « la machine n'a pas tourné ». Et
+          le compte rendu que j'avais bâti mourait dans la fonction du
+          veilleur : ma règle favorite retournée contre moi, juste et appelée
+          par personne.
+
+          Le bandeau porte donc l'heure du dernier tour, ce qu'il a lu, ce
+          qu'il a inscrit et retiré, et ce qu'il a écarté AVEC les causes et
+          les noms. Un manque devient visible au lieu de passer pour un calme.
+          ============================================================ */}
+      {letzterLauf && (
+        <div className="uke-lauf hint" data-anker="unterkunft-entscheidung.pruefung-lauf">
+          <span>{`${tt("Automatische Prüfung")}: ${berlinZeit(letzterLauf.am)}`}</span>
+          <span>{letzterLauf.gelesen
+            ? `${letzterLauf.faelle} ${tt("Fälle geprüft")} · ${letzterLauf.angelegt} ${tt("neu")}`
+              + ` · ${letzterLauf.entfernt} ${tt("entfernt")}`
+            : `${tt("nicht gelesen")}: ${(letzterLauf.fehlt || []).join(", ")}`}</span>
+          {(letzterLauf.bericht || []).length > 0 && (
+            <span data-anker="unterkunft-entscheidung.pruefung-lauf.uebergangen">
+              {`${tt("Übergangen")}: `}
+              {letzterLauf.bericht
+                .map((b) => `${tt(b.text)} (${b.anzahl}: ${b.namen.join(", ")})`)
+                .join(" · ")}
+            </span>
+          )}
+        </div>
+      )}
       {/* LES PARAMÈTRES DE LA CLAUSE 224, ET LEUR MARQUE. Tant que JOSAN n'a
           rien confirmé, chaque chiffre porte « Vorschlag ». */}
       <section className="uke-param" data-anker="unterkunft-entscheidung.parameter">

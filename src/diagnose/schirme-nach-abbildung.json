@@ -2366,6 +2366,8 @@
     "unterkunft-entscheidung.fall.neubewertung",
     "unterkunft-entscheidung.fall.neubewertung.historie",
     "unterkunft-entscheidung.fall.neubewertung.ungeprueft",
+    "unterkunft-entscheidung.pruefung-lauf",
+    "unterkunft-entscheidung.pruefung-lauf.uebergangen",
     "unterkunft-entscheidung.regel-kraftstoff"
    ],
    "ankerGabarit": [

@@ -41,7 +41,8 @@ import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import {
   unterkunftRepository, unterkunftZuordnungRepository,
-  unterkunftEntscheidungRepository, unterkunftEntscheidungRegelnRepository, UNTERKUNFT_QK,
+  unterkunftEntscheidungRepository, unterkunftEntscheidungRegelnRepository,
+  unterkunftPruefungRepository, UNTERKUNFT_QK,
 } from "../repository.js";
 import { kraftstoffRepository } from "../../kraftstoff/repository.js";
 import { fahrgemeinschaftenRepository, fgVorschlagRepository } from "../../fahrgemeinschaft/repository.js";
@@ -108,7 +109,16 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
       fgVorschlaege: (qFgV.isSuccess && qFgV.data) || [],
     });
 
-    // UN TOUR QUI N'A RIEN LU NE FAIT RIEN, et c'est la couche pure qui le dit.
+    // LE TOUR SE GARDE, MEME QUAND IL NE FAIT RIEN — et surtout quand il ne
+    // fait rien. Trouve a l ecran le 01.10 a 23 h 30 : sans cela, « aucun
+    // candidat inscrit » ne se distingue pas de « le veilleur n a pas
+    // tourne », et le compte rendu que j avais bati mourait dans cette
+    // fonction. La porte ecrase l etat courant et n ecrit PAS au Verlauf : le
+    // registre des actes humains ne doit pas etre noye par le battement d une
+    // machine.
+    unterkunftPruefungRepository.merken(lauf)
+      .catch((e) => console.warn("[unterkunft] Prüfung merken", e));
+    // UN TOUR QUI N A RIEN LU NE FAIT RIEN, et c est la couche pure qui le dit.
     if (!lauf.praemissen.tragfaehig || kandidatenAlle === null) return;
 
     // LA SIGNATURE DU MONDE : sans elle, chaque écriture relance l'effet, qui

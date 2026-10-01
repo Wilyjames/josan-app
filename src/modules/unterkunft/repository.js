@@ -2006,3 +2006,61 @@ export async function unterkunftProblemMelden({ unterkunftId, text }, akteur) {
       text: clean(text), ziel: { view: "unterkunft" } });
   return true;
 }
+
+// ------------------------------------------------------------
+//  WORTLAUT 322 — LE DERNIER TOUR DE LA PRÜFUNG, VISIBLE.
+//
+//  LE DÉFAUT QUE J'AI TROUVÉ À L'ÉCRAN, le 01.10 à 23 h 30, en cherchant la
+//  preuve que le veilleur travaille : RIEN NE SE VOYAIT. Aucun candidat
+//  inscrit, aucune trace, et donc aucun moyen de distinguer deux situations
+//  opposées :
+//   · le veilleur a tourné et s'est ABSTENU à juste titre (personne du monde
+//     de démonstration n'a d'adresse de chantier, donc la question n'a pas
+//     d'objet) ;
+//   · le veilleur n'a PAS tourné du tout.
+//
+//  J'avais bâti le compte rendu que la fenêtre intégratrice avait demandé
+//  (« ce que le tour écarte, il le NOMME »), et je l'avais laissé mourir dans
+//  la mémoire du veilleur. C'est mon propre reproche favori : la règle est
+//  juste, et rien ne l'appelle.
+//
+//  Ce que cette porte garde est donc un ÉTAT, pas un acte : l'heure du dernier
+//  tour, ce qu'il a pu lire, ce qu'il a inscrit, retiré, et écarté avec les
+//  causes. Elle n'écrit PAS au Verlauf : un veilleur passe toutes les
+//  secondes, et le registre des actes humains ne doit pas être noyé par le
+//  battement d'une machine.
+// ------------------------------------------------------------
+export const UNTERKUNFT_PRUEFUNG_KEY = "state:unterkunft_pruefung";
+
+const _pruefung = {
+  async lesen() {
+    const r = await sGet(UNTERKUNFT_PRUEFUNG_KEY, {});
+    return r && typeof r === "object" ? r : {};
+  },
+  /** Le dernier tour, écrasé à chaque passage : c'est un ÉTAT courant, pas un
+   *  journal. Garder l'historique des tours d'une machine ferait grossir le
+   *  magasin sans que personne ne le lise jamais. */
+  async merken(lauf) {
+    const l = lauf && typeof lauf === "object" ? lauf : {};
+    const neu = {
+      am: clean(l.am) || new Date().toISOString(),
+      gelesen: !!(l.praemissen && l.praemissen.tragfaehig),
+      fehlt: Array.isArray(l.praemissen && l.praemissen.fehlt) ? l.praemissen.fehlt : [],
+      faelle: Array.isArray(l.faelle) ? l.faelle.length : 0,
+      angelegt: Array.isArray(l.anlegen) ? l.anlegen.length : 0,
+      entfernt: Array.isArray(l.entfernen) ? l.entfernen.length : 0,
+      // Le compte rendu, avec ses causes et ses noms : c'est lui qui rend un
+      // manque visible au lieu de le laisser passer pour un silence.
+      bericht: Array.isArray(l.bericht) ? l.bericht.map((b) => ({
+        grund: clean(b.grund), text: clean(b.text),
+        anzahl: Number(b.anzahl) || 0,
+        namen: Array.isArray(b.namen) ? b.namen.map((n) => clean(n)).filter(Boolean) : [],
+      })) : [],
+    };
+    await sSet(UNTERKUNFT_PRUEFUNG_KEY, neu);
+    queryClient.invalidateQueries({ queryKey: [UNTERKUNFT_PRUEFUNG_KEY] });
+    return neu;
+  },
+};
+export const unterkunftPruefungRepository =
+  seriellesRepository(UNTERKUNFT_PRUEFUNG_KEY, _pruefung, { nurLesen: ["lesen"] });

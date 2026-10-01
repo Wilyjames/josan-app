@@ -101,6 +101,12 @@ export const UNTERKUNFT_ENTSCHEIDUNG_ANKER = Object.freeze([
   "unterkunft-entscheidung.fall.neubewertung",
   "unterkunft-entscheidung.fall.neubewertung.historie",
   "unterkunft-entscheidung.fall.neubewertung.ungeprueft",
+  // WORTLAUT 322 — le bandeau du dernier tour automatique : son heure, ce
+  // qu il a lu, et ce qu il a ecarte avec ses causes. Sans lui, un ecran sans
+  // candidat ne disait pas si la machine s etait abstenue ou n avait pas
+  // tourne.
+  "unterkunft-entscheidung.pruefung-lauf",
+  "unterkunft-entscheidung.pruefung-lauf.uebergangen",
   "unterkunft-entscheidung.regel-kraftstoff",
 ]);
 
