@@ -80,10 +80,13 @@ const ZU_ERGAENZEN = "zu ergänzen";
 function Erklaerung({ feld }) {
   const e = feldErklaerung(feld);
   if (!e) return null;
+  // 01.10.2026 · Wortlaut 311 — l'explication passe derrière une ⓘ (infobulle
+  // au survol et au focus, texte gardé pour le lecteur d'écran) : répétée en
+  // deux lignes sous chaque ligne du tableau Team, elle noyait le contenu.
+  const text = tt("Wozu") + ": " + tt(e.wozu) + "\n" + tt("Landet auf") + ": " + tt(e.landet);
   return (
-    <span className="field-hilfe nw-erkl" data-anker={"nw-erkl-" + feld}>
-      <span className="nw-erkl-wozu">{tt("Wozu")}: {tt(e.wozu)}</span>
-      <span className="nw-erkl-landet">{tt("Landet auf")}: {tt(e.landet)}</span>
+    <span className="kauf-info nw-erkl" data-anker={"nw-erkl-" + feld} tabIndex={0} title={text} aria-label={text}>
+      ⓘ<span className="kauf-sr"><span className="nw-erkl-wozu">{tt("Wozu")}: {tt(e.wozu)}</span><span className="nw-erkl-landet">{tt("Landet auf")}: {tt(e.landet)}</span></span>
     </span>
   );
 }
