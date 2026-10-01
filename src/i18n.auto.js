@@ -1,6 +1,9 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 01.10.2026 · audit de rendu : l'article et le projet pas lus se disent (MaterialVerbrauchsart, MachbarkeitPanel).
+    "Artikel nicht gelesen: Verbrauchsart unbekannt": "Article non lu : type de consommation inconnu",
+    "Projekt nicht gelesen: die Machbarkeit lässt sich nicht prüfen": "Projet non lu : la faisabilité ne peut pas être vérifiée",
     // 01.10.2026 · audit S38 : le motif du bouton « Variante speichern » (MachbarkeitPanel).
     "Erst eine Variante wählen": "Choisissez d'abord une variante",
     // 01.10.2026 · QM1 — le quinzième profil et les segments de sa fiche.
@@ -10643,6 +10646,9 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 01.10.2026 · audit de rendu : l'article et le projet pas lus se disent (MaterialVerbrauchsart, MachbarkeitPanel).
+    "Artikel nicht gelesen: Verbrauchsart unbekannt": "Item not read: consumption type unknown",
+    "Projekt nicht gelesen: die Machbarkeit lässt sich nicht prüfen": "Project not read: feasibility cannot be checked",
     // 01.10.2026 · audit S38 : le motif du bouton « Variante speichern » (MachbarkeitPanel).
     "Erst eine Variante wählen": "Choose a variant first",
     // 01.10.2026 · QM1 — le quinzième profil et les segments de sa fiche.
@@ -21264,6 +21270,9 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 01.10.2026 · audit de rendu : l'article et le projet pas lus se disent (MaterialVerbrauchsart, MachbarkeitPanel).
+    "Artikel nicht gelesen: Verbrauchsart unbekannt": "Malzeme okunmadı: tüketim türü bilinmiyor",
+    "Projekt nicht gelesen: die Machbarkeit lässt sich nicht prüfen": "Proje okunmadı: uygulanabilirlik kontrol edilemiyor",
     // 01.10.2026 · audit S38 : le motif du bouton « Variante speichern » (MachbarkeitPanel).
     "Erst eine Variante wählen": "Önce bir varyant seçin",
     // 01.10.2026 · QM1 — le quinzième profil et les segments de sa fiche.
@@ -31886,6 +31895,9 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 01.10.2026 · audit de rendu : l'article et le projet pas lus se disent (MaterialVerbrauchsart, MachbarkeitPanel).
+    "Artikel nicht gelesen: Verbrauchsart unbekannt": "Artykuł nie został odczytany: rodzaj zużycia nieznany",
+    "Projekt nicht gelesen: die Machbarkeit lässt sich nicht prüfen": "Projekt nie został odczytany: nie można sprawdzić wykonalności",
     // 01.10.2026 · audit S38 : le motif du bouton « Variante speichern » (MachbarkeitPanel).
     "Erst eine Variante wählen": "Najpierw wybierz wariant",
     // 01.10.2026 · QM1 — le quinzième profil et les segments de sa fiche.
@@ -42514,6 +42526,9 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 01.10.2026 · audit de rendu : l'article et le projet pas lus se disent (MaterialVerbrauchsart, MachbarkeitPanel).
+    "Artikel nicht gelesen: Verbrauchsart unbekannt": "Articol necitit: tipul de consum este necunoscut",
+    "Projekt nicht gelesen: die Machbarkeit lässt sich nicht prüfen": "Proiect necitit: fezabilitatea nu poate fi verificată",
     // 01.10.2026 · audit S38 : le motif du bouton « Variante speichern » (MachbarkeitPanel).
     "Erst eine Variante wählen": "Alegeți mai întâi o variantă",
     // 01.10.2026 · QM1 — le quinzième profil et les segments de sa fiche.

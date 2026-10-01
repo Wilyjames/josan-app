@@ -35,6 +35,9 @@ import DatumFeld from "../../../components/DatumFeld.jsx";
 
 export { MACHBARKEIT_WIRT_ANKER };
 
+/** La phrase du panneau quand la fiche du projet n'est pas lue. */
+export const PROJEKT_UNGELESEN_TEXT = "Projekt nicht gelesen: die Machbarkeit lässt sich nicht prüfen";
+
 const CHIP = { gedeckt: "gruen", zu_bestaetigen: "orange", luecke: "rot", nicht_beurteilbar: "grau", kein: "grau" };
 const STAND_WORT = {
   gedeckt: "Gedeckt", zu_bestaetigen: "Zu bestätigen", luecke: "Lücke",
@@ -91,6 +94,20 @@ export default function MachbarkeitPanel({
   const [lauf, setLauf] = useState(null); // { auftrag, jetzt } — l'Anfrage figée au clic
   const darfSpeichern = rolleDarf("projekte", drole, schreibRechteAktuell());
   const darfAnnehmen = rolleDarf("nachtrag_entscheiden", drole, schreibRechteAktuell());
+  // 01.10.2026 · audit de rendu : sans fiche de projet lue, le panneau tombait
+  // (« reading 'varianten' »). Il DIT qu'il n'a pas de projet au lieu de
+  // simuler sur un objet vide : aucune Anfrage, aucune variante devinée.
+  if (!projekt || typeof projekt !== "object" || Array.isArray(projekt)) {
+    return (
+      <section className="sec" data-anker="machbarkeit.panel">
+        <div className="sec-h"><span className="sec-n">🧭</span>
+          <span className="sec-t">{tt("MACHBARKEIT PRÜFEN")}</span></div>
+        <div className="sec-b">
+          <div className="hint" data-anker="machbarkeit.projekt-ungelesen">{tt(PROJEKT_UNGELESEN_TEXT)}</div>
+        </div>
+      </section>
+    );
+  }
   const varianten = Array.isArray(projekt.varianten) ? projekt.varianten : [];
   const set = (patch) => setForm((f) => ({ ...f, ...patch }));
   const codes = form.funktionen.map((x) => x.code).filter(Boolean);
