@@ -391,6 +391,12 @@ export const AKTION_LABEL = {
   // délégation à une Abteilung, fermeture par une décision nommée. Nommés ici
   // dès leur naissance, avec leurs cinq langues, plutôt qu'après coup — un
   // code sans libellé retombe sur le repli brut, hors de tt() (K-1676).
+  // 01.10.2026 · S4 (Wortlaut 274, §9) — LE REPORT ET LE REFUS MOTIVÉ. Ni
+  // l'un ni l'autre ne ferme le fait : les deux libellés le disent, pour que
+  // personne ne lise « abgelehnt » comme une clôture au journal.
+  entscheidung_vertagt: "Entscheidung vertagt — bleibt offen",
+  entscheidung_abgelehnt: "Entscheidung mit Grund abgelehnt — Pflicht bleibt",
+  entscheidung_aufschub_zurueckgenommen: "Vertagung oder Ablehnung zurückgenommen",
   entscheidung_delegiert: "Entscheidung delegiert",
   entscheidung_geschlossen: "Entscheidung mit Grund geschlossen",
   entscheidung_status: "Status der Entscheidung geändert",
