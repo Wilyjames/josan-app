@@ -522,6 +522,23 @@ export function umlaufStand(dokument) {
 export const KORREKTUR_ANFRAGE_ART = Object.freeze({ FELD: "feld", KUNDE: "kunde", PAPIER: "papier" });
 const ANFRAGE_ARTEN = Object.freeze(Object.values(KORREKTUR_ANFRAGE_ART));
 
+/** Le titre de chaque motif, tel qu'un écran le montre. Le choix du papier
+ *  porte le SIEN, pour que personne ne le lise comme une demande de correction
+ *  ni comme un refus de la prestation (§3.5). Tenu par un banc, comme
+ *  `DIMENSION_LABEL`, et pour la même raison. */
+export const KORREKTUR_ANFRAGE_LABEL = Object.freeze({
+  [KORREKTUR_ANFRAGE_ART.FELD]: "Vom Feld: Angaben stimmen nicht",
+  [KORREKTUR_ANFRAGE_ART.KUNDE]: "Vom Kunden: Korrektur angefordert",
+  [KORREKTUR_ANFRAGE_ART.PAPIER]: "Auf Papier unterschreiben",
+});
+
+/** Les deux phrases qui disent si une demande attend une DÉCISION, ou si elle
+ *  ne fait que changer le chemin. */
+export const KORREKTUR_ANFRAGE_LAGE = Object.freeze({
+  aufgabe: "Entscheidung des Managers offen",
+  kanal: "Kein Leistungsabbruch — nur der Weg ändert sich",
+});
+
 export function korrekturAnfrageEintrag({ art = null, von = null, am = null, version = null, zellen = null, grund = "" } = {}) {
   const a = txt(art);
   if (!ANFRAGE_ARTEN.includes(a)) return null;
@@ -694,6 +711,27 @@ export const DIMENSION_SATZ = Object.freeze({
   "kontrolle.angenommen": "Vom Manager angenommen",
   "kontrolle.abgelehnt": "Abgelehnt",
   "kontrolle.nicht_gemessen": "Kontrolle nicht gemessen",
+});
+
+/**
+ *  LE TITRE DE CHAQUE DIMENSION, et pourquoi il vit ICI et non dans l'écran.
+ *
+ *  Trois lecteurs montreront ces cinq lignes : l'écran de la Disposition, le
+ *  Postfach du LN, la Mappe de la Sakra. Trois tables auraient divergé au
+ *  premier mot changé. Et surtout : une table de phrases allemandes posée dans
+ *  un fichier `.jsx` échappe au garde des langues, qui ne voit que les `tt("…")`
+ *  littéraux — c'est le défaut n°336 exactement (« le gardien ne voyait que les
+ *  clés littérales »). Ici, elles sont tenues par un banc qui les énumère.
+ *
+ *  Ce qui reste à l'écran, c'est la COULEUR de la pastille : un fait
+ *  d'affichage, qu'un rapport sans écran n'a pas à connaître.
+ */
+export const DIMENSION_LABEL = Object.freeze({
+  inhalt: "Inhalt des Dokuments",
+  unterschriften: "Unterschriften",
+  umlauf: "Umlauf",
+  rueckgabe: "Rückgabe",
+  kontrolle: "Kontrolle durch den Manager",
 });
 
 /** La phrase du CLIENT et celle du CONTRÔLE INTERNE, nommées à part : la
@@ -888,6 +926,21 @@ export const NAECHSTE_AKTION = Object.freeze({
   UNTERSCHREIBEN_LASSEN: "unterschreiben_lassen", PAPIER: "papier_einsammeln",
   RUECKGABE_PRUEFEN: "rueckgabe_pruefen", KORREKTUR_ENTSCHEIDEN: "korrektur_entscheiden",
   PRUEFEN: "pruefen",
+});
+
+/** La phrase de chaque prochaine action, et celle qui dit qu'il n'y en a pas.
+ *  `nichts` est une entrée à part entière : « rien à faire » doit se dire, sinon
+ *  l'écran laisserait un blanc que le lecteur prendrait pour un oubli. */
+export const NAECHSTE_AKTION_SATZ = Object.freeze({
+  [NAECHSTE_AKTION.ERGAENZEN]: "Die fehlenden Pflichtangaben ergänzen",
+  [NAECHSTE_AKTION.FREIGEBEN]: "Die Fassung zur Unterschrift freigeben",
+  [NAECHSTE_AKTION.SENDEN]: "An die zuständige Person senden",
+  [NAECHSTE_AKTION.UNTERSCHREIBEN_LASSEN]: "Die offenen Zonen unterschreiben lassen",
+  [NAECHSTE_AKTION.PAPIER]: "Die handschriftlichen Pflichten auf dem Papier einsammeln",
+  [NAECHSTE_AKTION.RUECKGABE_PRUEFEN]: "Die Rückgabe prüfen",
+  [NAECHSTE_AKTION.KORREKTUR_ENTSCHEIDEN]: "Über die angeforderte Korrektur entscheiden",
+  [NAECHSTE_AKTION.PRUEFEN]: "Den Stand prüfen",
+  nichts: "Nichts offen",
 });
 
 export function naechsteAktion(dimensionen) {

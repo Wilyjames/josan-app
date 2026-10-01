@@ -81,7 +81,8 @@ import {
   dokumentDimensionen, freigabePruefen, freigabePflichtPruefen,
   freigabeStand, umlaufStand, korrekturAnfragen, naechsteAktion,
   BEREIT_ZUR_UNTERSCHRIFT, KORREKTUR_ANFRAGE_ART, UMLAUF_ART,
-  NAECHSTE_AKTION, NICHT_GEMESSEN,
+  NAECHSTE_AKTION_SATZ, NICHT_GEMESSEN,
+  DIMENSION_LABEL, KORREKTUR_ANFRAGE_LABEL, KORREKTUR_ANFRAGE_LAGE,
 } from "../../../lib/dokument/vertrauen.js";
 // Wortlaut 263 ② — la correction à la main du Leistungsnachweis-Manager. La
 // RÈGLE (ce qui se corrige) vit dans `lib/dokument/korrektur.js` ; l'écran de
@@ -109,20 +110,21 @@ const chipVon = (z) => ZUSTAND_CHIP[z] || "slate";
 //  01.10.2026 · concept LN digital §5 — CE QUE L'ÉCRAN AJOUTE AUX DIMENSIONS,
 //  ET CE QU'IL N'AJOUTE PAS.
 //
-//  La SITUATION et sa PHRASE viennent de `vertrauen.js` : l'écran ne les
-//  réécrit pas. Ce qui est à lui, c'est le TITRE de chaque dimension et la
-//  COULEUR de sa pastille — deux choses d'affichage, qu'un lecteur sans écran
-//  (le Postfach, un rapport) n'a pas à connaître.
+//  LA SITUATION, SA PHRASE ET LE TITRE de chaque dimension viennent de
+//  `vertrauen.js` : l'écran ne les réécrit pas, et il n'en garde même pas une
+//  copie. Une table de phrases allemandes posée dans un fichier `.jsx` échappe
+//  au garde des cinq langues, qui ne voit que les `tt("…")` littéraux — c'est le
+//  n°336 exactement. Là-bas, un banc les énumère, phrase par phrase.
+//
+//  Ce qui est à l'écran, et à lui seul : la COULEUR de la pastille. Un fait
+//  d'affichage, qu'un lecteur sans écran (le Postfach, un rapport) n'a pas à
+//  connaître.
 //
 //  La couleur suit la pastille, jamais le bouton (charte 4B point 6, « faux
 //  vert du pictogramme ») : `slate` pour ce qui n'a pas été mesuré, et surtout
 //  pas vert — un inconnu peint en vert est la pire des quinze formes du faux
 //  vert.
 // ============================================================
-const DIM_LABEL = {
-  inhalt: "Inhalt des Dokuments", unterschriften: "Unterschriften", umlauf: "Umlauf",
-  rueckgabe: "Rückgabe", kontrolle: "Kontrolle durch den Manager",
-};
 const DIM_FARBE = {
   "entwurf": "slate", "zu_ergaenzen": "amber", "freigegeben": "green", "ersetzt": "slate",
   "zone_offen": "amber", "digital_erfasst": "blue", "papier_zu_pruefen": "amber", "papier_geprueft": "green",
@@ -133,29 +135,7 @@ const DIM_FARBE = {
 };
 const DIM_CHIP = (lage) => DIM_FARBE[lage] || "slate";
 
-/** La phrase de la prochaine action utile. Le CODE vient de la règle pure ; la
- *  phrase est d'écran, et elle passe par `tt()` comme le reste. */
-const AKTION_SATZ = {
-  [NAECHSTE_AKTION.ERGAENZEN]: "Die fehlenden Pflichtangaben ergänzen",
-  [NAECHSTE_AKTION.FREIGEBEN]: "Die Fassung zur Unterschrift freigeben",
-  [NAECHSTE_AKTION.SENDEN]: "An die zuständige Person senden",
-  [NAECHSTE_AKTION.UNTERSCHREIBEN_LASSEN]: "Die offenen Zonen unterschreiben lassen",
-  [NAECHSTE_AKTION.PAPIER]: "Die handschriftlichen Pflichten auf dem Papier einsammeln",
-  [NAECHSTE_AKTION.RUECKGABE_PRUEFEN]: "Die Rückgabe prüfen",
-  [NAECHSTE_AKTION.KORREKTUR_ENTSCHEIDEN]: "Über die angeforderte Korrektur entscheiden",
-  [NAECHSTE_AKTION.PRUEFEN]: "Den Stand prüfen",
-  nichts: "Nichts offen",
-};
 const NAECHSTE_SATZ = (D) => naechsteAktion(D);
-
-/** Les trois motifs d'une demande de correction, nommés à l'écran. Le choix du
- *  papier n'est PAS une demande de correction : il porte son propre titre, pour
- *  que personne ne le lise comme un refus de la prestation (§3.5). */
-const ANFRAGE_LABEL = {
-  [KORREKTUR_ANFRAGE_ART.FELD]: "Vom Feld: Angaben stimmen nicht",
-  [KORREKTUR_ANFRAGE_ART.KUNDE]: "Vom Kunden: Korrektur angefordert",
-  [KORREKTUR_ANFRAGE_ART.PAPIER]: "Auf Papier unterschreiben",
-};
 
 /** La mention d'une signature du client, traduite : « auf dem Gerät des Sakra »
  *  suivi du NOM de la Sakra, qui, lui, ne se traduit pas (Wortlaut 260). */
@@ -624,7 +604,13 @@ export default function DokumentAnsicht({
             data-anker="dokument.freigeben" data-testid="dka-freigeben"
             title={freigabeGrund ? tt(freigabeGrund)
               : tt("Geprüft werden: Pflichtangaben und Funktionen, das Maß des PDF, die Empfänger und die Rechte jeder Zone, und der Weg über das Papier.")}>
-            ✔ {tt("Zur Unterschrift freigeben")}</button>}
+            {/* PAS UNE COCHE. Le banc de la charte interdit les coches sur
+                cet écran, et il a raison bien au-delà du style : une coche
+                posée à côté d'un geste se lit comme une case cochée du
+                formulaire, et cet écran « ne coche aucune case ». Un cadenas
+                qui s'ouvre dit ce que le geste fait — il libère —, sans rien
+                attester. */}
+            🔓 {tt("Zur Unterschrift freigeben")}</button>}
         {/* §3.2 — le terrain signale un écart. Le geste n'existe que si l'hôte
             câble la porte, et sur un Leistungsnachweis seulement. */}
         {onKorrekturAnfordern && istLnw &&
@@ -712,7 +698,7 @@ export default function DokumentAnsicht({
           <ul className="dka-liste">
             {["inhalt", "unterschriften", "umlauf", "rueckgabe", "kontrolle"].map((k) => (
               <li key={"dim-" + k} data-dimension={k} data-lage={dimensionen[k].lage}>
-                <span className="dka-e-label">{tt(DIM_LABEL[k])}</span>
+                <span className="dka-e-label">{tt(DIMENSION_LABEL[k])}</span>
                 <span className={"wchip " + DIM_CHIP(dimensionen[k].lage)}>{tt(dimensionen[k].satz)}</span>
               </li>
             ))}
@@ -720,7 +706,7 @@ export default function DokumentAnsicht({
           {/* La prochaine action utile est un CODE côté règle ; l'écran choisit
               sa phrase. `null` = il n'y a rien à faire, et on le dit aussi. */}
           <p className="dka-hinweis" data-testid="dka-naechste-aktion">
-            {tt("Nächster nützlicher Schritt")}: {tt(AKTION_SATZ[dimensionen.kontrolle.lage === "angenommen"
+            {tt("Nächster nützlicher Schritt")}: {tt(NAECHSTE_AKTION_SATZ[dimensionen.kontrolle.lage === "angenommen"
               ? "nichts" : (NAECHSTE_SATZ(dimensionen) || "nichts")])}
           </p>
         </section>}
@@ -805,9 +791,9 @@ export default function DokumentAnsicht({
           <ul className="dka-liste">
             {anfragen.map((a, i) => (
               <li key={"ka-" + i} data-art={a.art}>
-                <span className="dka-e-label">{tt(ANFRAGE_LABEL[a.art])}</span>
+                <span className="dka-e-label">{tt(KORREKTUR_ANFRAGE_LABEL[a.art])}</span>
                 <span className={"wchip " + (a.aufgabe ? "amber" : "slate")}>
-                  {tt(a.aufgabe ? "Entscheidung des Managers offen" : "Kein Leistungsabbruch — nur der Weg ändert sich")}</span>
+                  {tt(a.aufgabe ? KORREKTUR_ANFRAGE_LAGE.aufgabe : KORREKTUR_ANFRAGE_LAGE.kanal)}</span>
                 {a.von && <span className="dka-e-grund">{clean(a.von)}</span>}
                 {a.am && <span className="dka-e-grund">{berlinDatum(a.am)}</span>}
                 <span className="dka-e-grund">{clean(a.grund)}</span>
