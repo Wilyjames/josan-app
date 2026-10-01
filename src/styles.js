@@ -3335,12 +3335,46 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 /* Mobile : le titre s'affiche EN ENTIER (fini l'ellipsis de V19) ; l'action
    éventuelle passe proprement à la ligne. */
 @media(max-width:760px){
- .sec-h{padding-right:6px}
+ /* 311 . le retrait de DROITE vaut celui de GAUCHE. Mesure du 01.10 a
+    375 px : le contenu commencait a 14,8 px du bord de la carte et finissait
+    a 6,8 px de l autre, pour un rayon d arrondi de 14 px. Le coin du dernier
+    bouton tombait donc DANS l arrondi, ce qui se lit comme un bouton coupe.
+    14 px est le retrait gauche deja pose par .sec-n, pas un nombre choisi. */
+ .sec-h{padding-right:14px}
+ /* 311 . le titre ne reclame plus la rangee ENTIERE : avec 1 1 100% il
+    poussait le pictogramme, qui est insecable, sur une ligne a lui tout seul.
+    Mesure du 01.10 a 375 px : .sec-n sur 32,3 px seul, puis le titre sur
+    347,6 px a la rangee suivante, et un en-tete de 122 px de haut (178 px a
+    320 px). Mais 1 1 auto seul ne suffisait pas : mesure du meme jour, le
+    titre laissait alors assez de place pour UN bouton, qui venait se serrer
+    contre lui pendant que le second tombait seul a la ligne, colle au bord
+    arrondi de la carte. La base vaut donc la rangee MOINS la place du
+    pictogramme : le titre garde le pictogramme a cote de lui, et tous les
+    boutons descendent ENSEMBLE a la rangee suivante.
+    48 px est mesure, pas choisi : le plus large pictogramme releve dans
+    l app fait 44,8 px (32,3 et 40 px sur les deux autres releves), et 48 px
+    est le premier cran de huit au-dessus. Si un pictogramme passait un jour
+    cette largeur, le titre reprendrait sa propre rangee, ce qui est l etat
+    d avant et non une casse. La promesse du 18.07 (le titre s affiche en
+    ENTIER) tient toujours : elle est portee par white-space et par
+    overflow-wrap, pas par la pleine largeur. */
  .sec-h .sec-t{white-space:normal!important;overflow:visible!important;text-overflow:clip!important;
-   font-size:var(--fs-lg);flex:1 1 100%;padding-bottom:4px}
+   font-size:var(--fs-lg);flex:1 1 calc(100% - 48px);padding-bottom:4px}
  .sec-h .sec-n{font-size:var(--fs-lg);padding:11px 4px 4px 14px}
- .sec-h>.grow{display:none}                 /* plus besoin du spacer : le titre prend toute la ligne */
- .sec-h button,.sec-h .btn,.sec-h .btn-ghost,.sec-h .btn-prim{margin:0 8px 8px auto!important}
+ .sec-h>.grow{display:none}  /* 311 . sur telephone c est le titre qui pousse, par son flex-grow */
+ /* 311 . UNE SEULE marge automatique pousse le groupe ; plusieurs le
+    DISPERSENT. Une marge auto absorbe l espace libre, et quand chaque bouton
+    en porte une, cet espace se PARTAGE entre elles. Mesure du 01.10 a 375 px :
+    Kategorien ordnen a x=57, Papierkorb a x=256, un trou de 65 px au milieu ;
+    a 320 px, trou de 37,4 px, et sur l en-tete a trois boutons le troisieme
+    partait seul a x=181,6, ni a gauche ni a droite. L auto ne va donc plus
+    qu au PREMIER. La gouttiere passe a GAUCHE pour la meme raison : quand une
+    rangee de boutons deborde, le premier de la rangee suivante se posait a
+    x=0, c est a dire sur le bord arrondi de la carte. A gauche, il garde ses
+    huit pixels. La marque de force disparait au passage : elle n avait plus
+    rien a battre, et l ecran du chat garde la sienne, plus specifique. */
+ .sec-h button,.sec-h .btn,.sec-h .btn-ghost,.sec-h .btn-prim{margin:0 0 8px 8px}
+ .sec-h button:first-of-type,.sec-h .btn:first-of-type,.sec-h .btn-ghost:first-of-type,.sec-h .btn-prim:first-of-type{margin-left:auto}
  .sec-h .wchip,.sec-h .conf-pill{margin:0 0 6px 14px}
 }
 
