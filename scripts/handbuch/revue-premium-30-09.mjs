@@ -31,6 +31,7 @@ import { dirname, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 import process from "node:process";
 import { maskieren, MASK_CSS, VERBOTEN } from "./maskieren.mjs";
+import { readFileSync as lireMasque } from "node:fs";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const CHROMES = [
@@ -122,6 +123,13 @@ const BREITEN = (() => {
 })();
 const THEMEN = [{ name: "hell", attr: "light" }, { name: "dunkel", attr: "dark" }];
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
+
+/** Le masque des NOMS, lu une fois depuis son fichier et joue dans la page.
+ *  Il vit a cote (`maskieren-im-fenster.js`) pour que les fenetres qui
+ *  mesurent a la main puissent le coller tel quel dans leur console : une
+ *  regle recopiee a deux endroits finit toujours par diverger. */
+const NAMEN_MASKE = lireMasque(new URL("./maskieren-im-fenster.js", import.meta.url), "utf8")
+  + "; window.__maskieren();";
 
 // Ce qui est vrai dans l'instant et faux dans une revue : la barre de démo,
 // les toasts. Le masque de la maison s'y ajoute.
@@ -376,6 +384,18 @@ async function knipsen(page, s, b, t, eintrag) {
   await sleep(350);
   await page.evaluate(() => document.body.classList.add("shot"));
   await maskieren(page);
+  // 01.10.2026 . clause 311 . LES NOMS DE PERSONNES REELLES, qui ne sont PAS
+  // couverts par le masque de la maison : `maskieren.mjs` vide les colonnes
+  // sensibles (« gemeldet als », « abgerechnet »), il ne touche pas aux noms.
+  // Or `src/lib/demoData.js` en porte CINQ qui sont reels, et une capture de
+  // la campagne les a montres le 01.10 dans le tableau « Team des Tages ».
+  //
+  // Il est pose ICI et non laisse a l appelant, parce qu un masque qu il faut
+  // penser a poser sera oublie : il se remet apres CHAQUE navigation, et une
+  // seule photo prise avant lui suffit a mettre un nom dans l histoire du
+  // depot, ou il reste meme apres remplacement du fichier.
+  const remplaces = await page.evaluate(NAMEN_MASKE);
+  if (remplaces > 0) eintrag.maskiert = (eintrag.maskiert || 0) + remplaces;
   const r = await reste(page);
   const datei = `${s.id}_${b.w}_${t.name}.png`;
   if (r.length) {
