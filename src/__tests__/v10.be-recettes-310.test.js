@@ -203,3 +203,30 @@ describe("point 4 · master-3 : la matrice par libelle, les traces du Verlauf at
     expect(JSON.stringify(u)).not.toContain("@");
   });
 });
+
+describe("point 5 · master-4 : pas de rechargement avant le fait de la reouverture", () => {
+  const SRC = LOT("master-4.mjs");
+  const APP = lies("src", "modules", "abschluss", "components", "MonatsAbschluss.jsx");
+  const c = anker(SRC, "master-mois-reouvrir");
+
+  it("l ecran rend le fait : le toast de la porte puis laden() (panneau 🔒 vers 📋)", () => {
+    expect(APP).toMatch(/await abschlussRepository\.oeffnen\([\s\S]{0,200}toast && toast\(tt\("Monat wieder geöffnet"\)\);[\s\S]{0,120}laden\(\);/);
+  });
+
+  it("le guetteur de toasts est arme avant le OUI ; le panneau ouvert (ou un toast err) est attendu AVANT tout rechargement", () => {
+    const horchen = c.indexOf("await toastsHorchen(page)");
+    const ja = c.indexOf("const ja = await page.evaluate(");
+    const fakt = c.indexOf("const fakt = await aufFaktWarten(page,");
+    const reload = c.indexOf("await page.reload(");
+    expect(horchen).toBeGreaterThan(0);
+    expect(ja).toBeGreaterThan(horchen);
+    expect(fakt).toBeGreaterThan(ja);
+    expect(reload).toBeGreaterThan(fakt);
+    const corps = c.slice(fakt, reload);
+    expect(corps).toMatch(/!l\.geschlossen/);
+    expect(corps).toMatch(/x\.typ === "err"/);
+    expect(corps).toMatch(/}, 900, 2000\);/);
+    // sans le fait, on ne recharge PAS : BLOCKED qui le dit
+    expect(corps).toMatch(/if \(!fakt\.ok\) \{\s*return \{ statut: "BLOCKED"/);
+  });
+});

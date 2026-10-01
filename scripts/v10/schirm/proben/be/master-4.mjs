@@ -914,6 +914,11 @@ export const GESTE = {
       const klickUhr = await seitenMinute(page);
       standSchreiben({ monat_oeffnen: { monat: cle, grund, klick: klickUhr, phase: "vor_klick",
         wh_vor: scharf.wh, rg_vor: scharf.rg, wo_vor: scharf.wo, exakt: true, panel_vorher: scharf.summen.werte } });
+      // Le guetteur de toasts est arme et vide AVANT le OUI : le toast de la
+      // porte (« Monat wieder geöffnet », ou son refus « err ») fait partie du
+      // fait attendu plus bas.
+      await toastsHorchen(page).catch(() => null);
+      await toastsHolen(page).catch(() => []);
       const ja = await page.evaluate(() => {
         const b = document.querySelector(".modal.frage-box") || document.querySelector(".frage-box");
         const k = b && b.querySelector(".m-actions button.btn-prim");
@@ -930,6 +935,42 @@ export const GESTE = {
       if (!zu.ok) {
         return { statut: "FAIL", lu: { monat: cle, frage: frageGelesen },
           grund: "la question « Monat wieder öffnen » ne se referme pas apres le OUI : la porte n a pas repondu" };
+      }
+      // 01.10.2026 (clause 310, PLAN-42 fiche 41) : PAS DE RECHARGEMENT AVANT LE
+      // FAIT DE LA REOUVERTURE.
+      //
+      // MESURE (fenetre du 26.09) : FAIL « 2026-09 porte encore 🔒 apres le OUI
+      // et le rechargement », `hatSicherung: false`, la ligne de Verlauf restee
+      // a 5. La porte `abschlussRepository.oeffnen` (abschluss/repository.js
+      // l.302 a 391) PHOTOGRAPHIE toute la maison (`monatOeffnenSicherung`,
+      // 105,6 Mo ce jour-la) AVANT d ecrire le statut et sa ligne ; pendant la
+      // collecte, aucune ecriture n est en vol, et `schreibungenAbwarten`
+      // rendait la main tout de suite : le rechargement a tue la porte avant
+      // son `sSet`. Ni la photo du mois, ni le statut, ni la trace.
+      //
+      // Le FAIT, ici, est celui que l ecran rend quand la porte a fini
+      // (MonatsAbschluss.jsx l.228 a 233) : le toast « Monat wieder geöffnet »
+      // puis `laden()`, qui fait passer le panneau de 🔒 a 📋. On l attend SUR
+      // PLACE, sans quitter la page, borne a 15 min (la photo d une maison de
+      // cent megaoctets). Un toast « err » arrete l attente et se rapporte tel
+      // quel. Le rechargement ne vient qu apres, pour demander au serveur s il
+      // a garde.
+      const toastsNachJa = [];
+      const fakt = await aufFaktWarten(page, async (p) => {
+        const t = await toastsHolen(p).catch(() => []);
+        toastsNachJa.push(...t);
+        if (toastsNachJa.some((x) => x && x.typ === "err")) return { fehler: true };
+        const l = await abschlussLage(p).catch(() => null);
+        return l && !l.geschlossen ? { offen: true, zeichen: l.zeichen } : null;
+      }, 900, 2000);
+      const fehlerToast = toastsNachJa.find((x) => x && x.typ === "err") || null;
+      if (fehlerToast) {
+        return { statut: "FAIL", lu: { monat: cle, frage: frageGelesen, toasts: toastsNachJa.slice(0, 6) },
+          grund: `la porte de reouverture a refuse apres le OUI : « ${String(fehlerToast.text || "").slice(0, 200)} »` };
+      }
+      if (!fakt.ok) {
+        return { statut: "BLOCKED", lu: { monat: cle, frage: frageGelesen, toasts: toastsNachJa.slice(0, 6), lage: await abschlussLage(page).catch(() => null) },
+          grund: `le panneau de ${cle} porte encore 🔒 et aucun toast de la porte n est venu 15 min apres le OUI : la reouverture travaille peut-etre encore (photo de la maison). La page n a PAS ete rechargee, pour ne pas la tuer ; relire le panneau de ${cle} a la main avant toute suite` };
       }
       const schreib = await schreibungenAbwarten(page, 240);
       if (schreib && schreib.ok === false) {
@@ -953,6 +994,7 @@ export const GESTE = {
         pflicht_grund: pflicht, frage: frageGelesen,
         nachher: lageNach && { zeichen: lageNach.zeichen, chip: lageNach.chip, geschlossen: lageNach.geschlossen, hatSicherung: lageNach.hatSicherung },
         verlauf: { code: "lohn_monat_wieder_geoeffnet", vorher: scharf.wo, nachher: woNach.zahl, exakt: woNach.exakt, oberste: (woNach.zeilen || [])[0] || null },
+        fakt_vor_dem_neuladen: { gewartet_s: fakt.sekunden ?? null, zeichen: fakt.wert && fakt.wert.zeichen, toasts: toastsNachJa.map((t) => t.text).slice(0, 4) },
         nie_geschlossen: `ce lot ne referme jamais ${cle} : le retour est master-backup-mois-reouvert (JOSAN_BE_MONAT_RUECKGAENGIG=1), qui restaure la photo posee par CETTE reouverture`,
       };
       if (!nach.ok || !lageNach) return { statut: "BLOCKED", lu, grund: `le panneau de ${cle} n a pas pu etre relu apres le rechargement : ${nach.grund || "panneau absent"}` };
