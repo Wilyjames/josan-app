@@ -2,7 +2,7 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-10-01 06:32.
+Compile le 2026-10-01 06:40.
 
 ## Le compte
 
@@ -290,7 +290,7 @@ Modules de src/modules sans UNE citation du Wortlaut :
 | 264 | L'EINSATZLEITER A ACCÈS À TOUT CE QUI CONCERNE LE MATÉRIEL. Toutes | — | 1 | — |
 | 265 | TOUT CE QUI EST FAIT ET VERT SE DÉPLOIE EN STAGING ET EN PRODUCTION, | — | 0 | — |
 | 266 | UN LEISTUNGSNACHWEIS-POSTFACH, TRIÉ PAR JOUR, SEMAINE, MOIS OU | — | 19 | — |
-| 267 | LE DATENCENTER EST LA SOURCE UNIQUE DE TOUS LES DOCUMENTS DE TOUTES | — | 2 | — |
+| 267 | LE DATENCENTER EST LA SOURCE UNIQUE DE TOUS LES DOCUMENTS DE TOUTES | — | 4 | — |
 | 268 | L'APPLICATION ENTIÈRE EST ORIENTÉE « SMART » : ELLE MITDENKT AVEC | — | 0 | — |
 | 269 | LE MODULE UNTERKUNFT EST LIÉ AU CARBURANT : AVANT DE PAYER LE | — | 9 | — |
 | 270 | LES QUATRE DÉCISIONS DE LA REVUE PREMIUM DU 30.09. Pour les trois | — | 20 | — |

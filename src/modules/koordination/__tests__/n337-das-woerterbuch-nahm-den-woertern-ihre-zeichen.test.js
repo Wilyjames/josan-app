@@ -1045,7 +1045,19 @@ const PORTEURS_L209 = [
 // 30.09.2026 — la digue baisse : les traductions saisies sans leurs signes
 // (unites, Cerceve, Nieprawidlowa, cofnieta, leza/dlugo, czesciowa, Data
 // invalida, Incheiati, finante, unitati, Urmatorul, parasesc) les ont retrouvés.
-const PLAFOND = { fr: 9, tr: 15, pl: 8, ro: 5 };
+//
+// 01.10.2026 — elle baisse encore, et c'est le turc qui descend : 15 → 13. Les
+// mille deux cents clés arrivées ce matin (R13, l'ArbZG, les obligations, le
+// Nachweis-Paket, le Tankgeld) ont fait déborder le polonais et le roumain, et
+// trois valeurs étaient en cause. Deux étaient de vrais signes manquants,
+// « Rozwiazanie » et « odmowa przyjecia » ; la troisième était une traduction
+// FAUSSE, « Harta din centrul de date » (la carte) pour « Aus Datencenter
+// zuordnen » (attribuer depuis le centre de données), devenue « Atribuie din
+// centrul de date ». La digue ne monte jamais : elle a donc été réécrite vers le
+// bas par scripts/reprise/n337-plafond.mjs, qui liste les candidats et laisse le
+// jugement à une main humaine — les majuscules turques (HAFTALIK, SIRASI) et les
+// impératifs polonais (Odpowiedz) n'ont PAS de signes à retrouver.
+const PLAFOND = { fr: 9, tr: 13, pl: 8, ro: 5 };
 
 const GF = path.resolve(process.cwd(), "src/modules/koordination/components/GfCockpit.jsx");
 const GF_SOURCE = fs.readFileSync(GF, "utf8");

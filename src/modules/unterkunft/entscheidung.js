@@ -776,6 +776,12 @@ function entscheidungKern({
   andereUnterkunft = null,
   freiePlaetze = null,
   heute = "",
+  // 01.10.2026 — LE SÉJOUR, quand il court sur plusieurs Baustellen proches
+  // (concept §8, `verbund.js`). Il voyage avec le dossier pour que l'écran
+  // puisse dire combien de jours d'affilée l'homme est loin de chez lui, là
+  // où ce dossier là n'en voit qu'un bout. Il ne change aucun calcul de ce
+  // dossier : c'est le signal, construit par l'appelant, qui porte le jugement.
+  verbund = null,
   regeln = null,
 } = {}) {
   const P = parameterMitStandard(regeln);
@@ -799,6 +805,10 @@ function entscheidungKern({
       ? { name: clean(andereUnterkunft.name || andereUnterkunft.id),
         id: clean(andereUnterkunft.id) || null,
         baustelle: clean(andereUnterkunft.baustelle) }
+      : null,
+    verbund: verbund && Array.isArray(verbund.baustellen) && verbund.baustellen.length > 1
+      ? { baustellen: [...verbund.baustellen], tage: [...(verbund.tage || [])],
+        folge: verbund.folge || tageInFolge(verbund.tage || []), naehe: clean(verbund.naehe) || null }
       : null,
   };
 

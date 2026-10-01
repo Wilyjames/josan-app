@@ -43,6 +43,8 @@ import { distanzRepository, DISTANZ_QK } from "../../einsatzsteuerung/repository
 // confirmé. Pas de second magasin, pas de second avis.
 import { fahrgemeinschaftenRepository, fgVorschlagRepository } from "../../fahrgemeinschaft/repository.js";
 import { rolleAufTagen } from "../../fahrgemeinschaft/logic.js";
+// Concept §8 : plusieurs Baustellen proches appartenant au même séjour.
+import { verbundeBilden, verbundVon, verbundTank } from "../verbund.js";
 import { planungsDistanz, MATRIX_ART } from "../../einsatzsteuerung/logic.js";
 // WORTLAUT 273 ② : la consommation programmée du Fuhrpark, la même que
 // lit la demande de carburant (KraftstoffAnfrage).
@@ -276,6 +278,31 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
     });
   }, [weeks, mitarbeiter, baustellenAdr, unterkuenfte, zuordnungen, gemessen, tankAnfragen, kandidaten, distanzMatrix, fgListe, fgVorschlaege]);
 
+  // ============================================================
+  //  01.10.2026 — PLUSIEURS BAUSTELLEN PROCHES, UN SEUL SÉJOUR (concept §8).
+  //
+  //  Le groupement se fait APRÈS la construction des dossiers, parce qu'il a
+  //  besoin de les voir TOUS pour un même homme. Il n'en fusionne aucun :
+  //  chaque dossier garde sa Baustelle, sa décision et sa Zuordnung, et reçoit
+  //  en plus le FAIT du séjour. Mesuré avant d'être écrit : deux et trois jours
+  //  sur deux chantiers du même code postal n'atteignaient ni le seuil de
+  //  repos (cinq jours) ni celui de l'urgence (400 € dans la semaine) ; vus
+  //  d'un bloc, cinq jours et 500 €.
+  // ============================================================
+  const faelleMitVerbund = useMemo(() => {
+    const verbunde = verbundeBilden({ faelle, baustellenAdr });
+    if (!verbunde.length) return faelle;
+    return faelle.map((f) => {
+      const v = verbundVon(verbunde, f);
+      if (!v) return f;
+      // Le Tank de TOUT le séjour : `null` tant que les demandes n'ont pas
+      // été lues, et `null` n'est pas « zéro euro ».
+      const t = verbundTank({ verbund: v, anfragen: tankAnfragen, weeks,
+        maId: f.mitarbeiterId, maName: f.mitarbeiterName });
+      return { ...f, verbund: v, verbundTank: t ? t.summe : null };
+    });
+  }, [faelle, baustellenAdr, tankAnfragen, weeks]);
+
   /** La mesure d'UN itinéraire, sur demande. Un échec ne fabrique pas un
    *  chiffre : il laisse `unbekannt` et le dit. */
   const messen = async (fall) => {
@@ -319,7 +346,7 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
         </div>}
 
       {alleGeladen && seg === "entscheidung" &&
-        <UnterkunftEntscheidung faelle={faelle} unterkuenfte={unterkuenfte}
+        <UnterkunftEntscheidung faelle={faelleMitVerbund} unterkuenfte={unterkuenfte}
           messen={messen} toast={toast} akteur={akteur} geladen={alleGeladen}
           mitarbeiterNamen={(mitarbeiter || []).map((m) => m && m.name).filter(Boolean)}
           baustellenNamen={(baustellen || []).map((b) => (typeof b === "string" ? b : b && (b.name || b.titel))).filter(Boolean)}
