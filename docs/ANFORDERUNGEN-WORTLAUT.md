@@ -7194,3 +7194,14 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    porte josyan.net, était VERROUILLÉ pour facture impayée et l'est resté à
    l'écran après le paiement de Wilfrid ; le domaine ne porte ni SPF, ni DKIM,
    ni DMARC. Rien n'a été modifié chez Strato ni dans Supabase.]
+
+« est ce que pour le baustelle checkliste et le baustellekontrolle  le site a utiliser mes templates? » ; « ils doivent remplir surle pdf original »
+
+[→ (336) LA BAUSTELLEN-CHECKLISTE ET LA BAUSTELLENKONTROLLE SE REMPLISSENT SUR
+   LE PDF ORIGINAL DE WILFRID. Reçu le 01.10.2026 à 23h40. Aujourd'hui les
+   deux feuilles sont REDESSINÉES par l'application d'après ses gabarits
+   (mêmes rubriques, autre mise en page). L'ordre : la sortie est le fichier
+   de Wilfrid lui-même, rempli à ses emplacements, comme les
+   Leistungsnachweise le sont déjà sur leur Vorlage. Ce que l'application ne
+   sait pas reste vide sur le formulaire ; rien n'est coché ni signé à la
+   place d'un humain.]
