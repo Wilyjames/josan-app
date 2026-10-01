@@ -345,7 +345,7 @@ async function reexamenMelden(o, g, grund, dokumente) {
   const dok = dokumente.map(normDokument).find((d) => d && d.id === g.dokumentId) || null;
   let betreff = txt(g.betreff);
   if (!betreff && dok) { try { betreff = dokumentBetreff(dok, o.gabaritFuer(dok)); } catch { betreff = ""; } }
-  let drolen = [];
+  let drolen;
   try { drolen = o.drolen(); } catch { drolen = []; }
   const meldungen = reexamenMeldungen(g, grund, { drolen, betreff });
   let gemeldet = 0;

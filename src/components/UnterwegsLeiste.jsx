@@ -131,7 +131,9 @@ export default function UnterwegsLeiste({ unterwegs = null, mappe = null, name =
       mappe, dokumente: liveDokumente, konto: kontoAktuell(), name, maId,
       jetzt: new Date(), revision: gelesenVersion(DOKUMENTE_KEY),
     });
-    setKopie(r);
+    // Le disque est écrit ici (le système extérieur) ; l'écran l'apprend au
+    // tour suivant, pas dans le corps de l'effet.
+    Promise.resolve().then(() => { if (lebt.current) setKopie(r); });
     if (r.gespeichert) pdfVorladen();
   }, [quelle, liveDokumente, mappe, name, maId]);
 
@@ -155,11 +157,14 @@ export default function UnterwegsLeiste({ unterwegs = null, mappe = null, name =
   useEffect(() => {
     if (!sync) return undefined;
     const g = gestenLesen({ konto: kontoAktuell() });
-    if (Array.isArray(g) && g.some((x) => x.status === GESTE_STATUS.AUSSTEHEND)) uebertragen();
-    if (typeof window === "undefined" || typeof window.addEventListener !== "function") return undefined;
+    const start = Array.isArray(g) && g.some((x) => x.status === GESTE_STATUS.AUSSTEHEND)
+      ? setTimeout(() => { uebertragen(); }, 0) : null;
+    if (typeof window === "undefined" || typeof window.addEventListener !== "function") {
+      return () => { if (start) clearTimeout(start); };
+    }
     const an = () => { uebertragen(); };
     window.addEventListener("online", an);
-    return () => window.removeEventListener("online", an);
+    return () => { if (start) clearTimeout(start); window.removeEventListener("online", an); };
   }, [sync, uebertragen]);
 
   const verwerfenBestaetigen = async () => {

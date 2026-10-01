@@ -411,10 +411,11 @@ export default function DokumentAnsicht({
     setZeichnen(null);
     // L6 — « gespeichert » seulement sur ce que le serveur a pris : un geste en
     // file (appareil sans réseau, ou clé encore dans la file P8) se dit tel.
-    const m = gesteMeldung(r, "unterschreiben", r && r.vollstaendig
-      ? "Alle Zonen unterschrieben — das Dokument ist abgeschlossen."
-      : "Unterschrift gespeichert.");
-    toast && (m.art ? toast(tt(m.text), m.art) : toast(tt(m.text)));
+    const m = gesteMeldung(r, "unterschreiben", null);
+    if (toast && m.art) toast(tt(m.text), m.art);
+    else if (toast) toast(r && r.vollstaendig
+      ? tt("Alle Zonen unterschrieben — das Dokument ist abgeschlossen.")
+      : tt("Unterschrift gespeichert."));
   });
 
   // Wortlaut 263 ⑥ — le geste explicite du receveur. La porte tire le PDF
