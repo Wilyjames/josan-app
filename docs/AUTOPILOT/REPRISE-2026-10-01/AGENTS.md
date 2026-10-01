@@ -46,3 +46,14 @@ L3 réveillé + L4 ; puis I1 + I2 réveillés ; puis S1 + S2 ; puis S3 + S4 ; pu
 
 ## Anciens agents (branches poussées, pour mémoire)
 `worktree-wf_44923df2-0af-1` (L2 avant panne réseau, bfa7097a), `worktree-wf_44923df2-0af-2` (W5 reprise 3, 4911c968), `worktree-wf_d87d08a6-cf5-2` (W5 reprise, a60b60b7), `worktree-wf_e8c88ec3-897-1` (W5 coupé par plafond, cff22542), `hotfix-229-nachweis` (70b997d6, prêt, jamais déployé : à juger), `hotfix-249-abgerechnet` (15754822).
+
+## Ajouts du 01.10 (fenêtre 1 rouverte, clauses 278 à 281)
+
+| Agent | Mission | État |
+|---|---|---|
+| L3, I1 | leurs missions de reprise | RELANCÉS le 01.10 à 05h45 depuis leurs branches et leurs WIP (Opus 5, deux à la fois) |
+| I2 | `mission-i2-reprise.md` | attend le créneau suivant (deux agents à la fois, rien sous 500 Mo libres) |
+| QM1 | `mission-qm1-profil-qualitaetsmanager.md` | ÉCRITE et complétée par la mesure de la fenêtre 5 (sections 17 à 21 du concept). **Hors vagues** : elle commence par « À NE LANCER QU'APRÈS LE OUI DE WILFRID » (sept questions au §21 du concept), donc elle n'entre dans aucune vague du workflow et se lance seule, le jour de ce oui. Ordre contraint dans la mission : la matrice avant les cloches, parce qu'une cloche adressée à un profil que `DISPO_ALLOW` ne connaît pas n'atterrit chez personne |
+| F3 | `mission-f3-stammdaten-zeilenweise.md` | ÉCRITE le 01.10 (update 14, la dernière part entière des dix-huit) : l'écriture ligne par ligne, le message de collision qui nomme la ligne, le drapeau par domaine, le déversement rejoué deux fois, la preuve à l'écran. À placer après la vague B (I1 et I2 sont dans App.jsx) |
+| K1 | `mission-k1-datencenter.md` | PRISE PAR LA FENÊTRE 3 le 01.10 : elle livre d'abord la couche sans écran du Nachweis-Paket, puis K1. La vague H ne porte donc plus que G1, sans quoi le registre de K1 s'écrirait deux fois |
+| S5 | `mission-s5-audit-probe-nachweis-paket.md` | garde le bouton d'écran (« Audit-Probe » et « Nachweis-Paket vorbereiten ») : un seul bouton, et c'est le sien. Au lancement, lui donner l'API de la couche livrée par la fenêtre 3 |

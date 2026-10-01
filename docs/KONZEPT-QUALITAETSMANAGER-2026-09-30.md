@@ -257,6 +257,8 @@ La qualité cesse d'être un travail que chacun fait dans son coin pour devenir 
 
 ## 16. La seule décision qui reste, et à qui elle appartient
 
+**La liste à lire est celle du §21, pas celle-ci.** Les quatre questions ci-dessous ont été posées le 01.10 au matin ; la mesure dans le code en a ajouté trois (le groupe de menu, le masque du médical, la propriété des règles de la file) et le §21 les réunit toutes les sept. Ce tableau reste pour la trace, afin qu'on voie ce qui a été demandé d'abord.
+
 Créer ou non le profil appartient à Wilfrid, et rien n'est inscrit dans `src/lib/roles.js` avant son oui. La proposition ci-dessus est complète pour qu'il puisse répondre d'un mot, et quatre points méritent sa réponse en même temps.
 
 | Question | Ce que la proposition dit, s'il ne tranche pas autrement |
