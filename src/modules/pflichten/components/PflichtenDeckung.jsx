@@ -32,7 +32,6 @@ import {
   pflichtenFuer, deckungenVon, deckungsScore, offeneEntscheidungen,
   DECKUNG, DECKUNG_SATZ, PFLICHT_ART, GRENZE,
 } from "../../../lib/pflichten/index.js";
-import { PFLICHTEN_ZEILE_ANKER, PFLICHTEN_GESTE_ANKER } from "../anker.js";
 
 /** La couleur de la pastille, par résultat. `nicht_bewertet` est BLEU — ni vert
  *  (ce serait un faux vert) ni rouge (ce serait un reproche). */
@@ -203,7 +202,7 @@ export default function PflichtenDeckung({
               || tt(ART_WORT[p.art] || "Nachweis");
             return (
               <div key={p.id} className={"kf-item " + FARBE[d.ergebnis]}
-                data-anker={PFLICHTEN_ZEILE_ANKER + i}>
+                data-anker={"pflichten.zeile-" + i}>
                 <div className="kf-item-h">
                   <b className="kf-item-t">{tt(ART_WORT[p.art] || "Nachweis")} · {nom}</b>
                   {/* LE STATUT DANS SA PASTILLE. */}
@@ -245,7 +244,7 @@ export default function PflichtenDeckung({
                 {!!onNachweisAnlegen && p.art === PFLICHT_ART.DOKUMENT
                   && d.ergebnis !== DECKUNG.GEDECKT && (
                   <div className="kf-lt-akt no-print" style={{ marginTop: 6 }}>
-                    <button className="btn-ghost sm" data-anker={PFLICHTEN_GESTE_ANKER + i}
+                    <button className="btn-ghost sm" data-anker={"pflichten.geste-" + i}
                       onClick={() => onNachweisAnlegen(p)}>
                       ＋ {tt("Nachweis hinzufügen")}
                     </button>

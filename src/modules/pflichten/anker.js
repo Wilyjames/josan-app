@@ -34,6 +34,23 @@ export const PFLICHTEN_ANKER = Object.freeze([
   "pflichten.nicht-gemessen", // la ligne qui remplace la liste quand rien n'a répondu
 ]);
 
-/** Le préfixe d'une ancre de ligne, suivi de son rang. */
+/** Le préfixe d'une ancre de ligne, suivi de son rang.
+ *
+ *  IL EST ÉCRIT DEUX FOIS, ET C'EST VOULU. Le composant pose le littéral
+ *  (`data-anker={"pflichten.zeile-" + i}`), parce que le juge du registre
+ *  (`src/__tests__/schirme-nach-abbildung.test.js`) exige de retrouver le
+ *  préfixe DANS le fichier de l'écran : un gabarit composé depuis une constante
+ *  importée serait invisible à son `grep`, et le registre promettrait une prise
+ *  que rien ne prouve. C'est la même convention que
+ *  `ln-postfach.achse-` (`LnPostfach.jsx`, l. 598).
+ *
+ *  La copie est GARDÉE : le banc de rendu croise ces deux constantes avec les
+ *  littéraux de la source, et rougit le jour où l'une des deux bouge seule.
+ *
+ *  `pflichten.wirt` N'EST PAS DANS LA LISTE DU DESSUS. C'est l'ancre de la
+ *  PORTE, posée par l'hôte (`VerwaltungBereich.jsx`) et non par cette lecture :
+ *  le juge du registre interdit qu'une même ancre serve des deux côtés, et il a
+ *  raison — on ne saurait plus si une recette a ouvert l'écran ou l'a lu. */
 export const PFLICHTEN_ZEILE_ANKER = "pflichten.zeile-";
 export const PFLICHTEN_GESTE_ANKER = "pflichten.geste-";
+export const PFLICHTEN_WIRT_ANKER = "pflichten.wirt";

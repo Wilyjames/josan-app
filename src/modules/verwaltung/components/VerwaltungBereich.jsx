@@ -916,6 +916,11 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRue
           personne l'ait choisi ; ici le type vient de la ligne que l'opérateur
           a sous les yeux et sur laquelle il a cliqué.
           ============================================================ */}
+      {/* L'ANCRE DE LA PORTE EST POSÉE PAR L'HÔTE, pas par la lecture : le juge
+          du registre interdit qu'une même ancre serve d'ancre d'écran ET
+          d'ancre de porte, et il a raison — sinon une recette ne saurait plus
+          si elle a ouvert l'écran ou si elle l'a lu. */}
+      <div data-anker="pflichten.wirt">
       <PflichtenDeckung
         objekt={pflichtObjekt}
         taetigkeit={fn}
@@ -926,6 +931,7 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRue
           ausgestelltAm: "", ablaufAm: "", notiz: "",
         })}
       />
+      </div>
 
       <div className="kf-lt-akt no-print" style={{ marginBottom: 8 }}>
         {/* 05.09.2026, S21 — le TYPE non plus ne se choisit pas tout seul.

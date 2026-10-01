@@ -23,7 +23,8 @@ import { describe, it, expect, afterEach } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import PflichtenDeckung from "../components/PflichtenDeckung.jsx";
-import { PFLICHTEN_ANKER, PFLICHTEN_ZEILE_ANKER, PFLICHTEN_GESTE_ANKER } from "../anker.js";
+import { PFLICHTEN_ANKER, PFLICHTEN_ZEILE_ANKER, PFLICHTEN_GESTE_ANKER,
+  PFLICHTEN_WIRT_ANKER } from "../anker.js";
 import { setActiveLang } from "../../../i18n.js";
 import { DECKUNG_SATZ, DECKUNG } from "../../../lib/pflichten/index.js";
 
@@ -76,6 +77,27 @@ describe("① les ancres, dans les deux sens", () => {
     const html = peindre({ ...MESURE, onNachweisAnlegen: () => {} });
     expect(html).toContain('data-anker="' + PFLICHTEN_ZEILE_ANKER + '0"');
     expect(html).toContain('data-anker="' + PFLICHTEN_GESTE_ANKER + '0"');
+  });
+
+  it("LA COPIE DU PRÉFIXE EST GARDÉE : la source et la constante disent le même mot", () => {
+    // Le composant écrit le préfixe EN CLAIR, parce que le juge du registre
+    // (`schirme-nach-abbildung`) le cherche dans le fichier de l'écran et ne
+    // suit pas une constante importée. Deux copies divergeraient en silence ;
+    // ce cas-ci est le seul endroit où elles se rencontrent.
+    const src = fs.readFileSync(path.resolve(process.cwd(), "src", "modules", "pflichten",
+      "components", "PflichtenDeckung.jsx"), "utf8");
+    for (const p of [PFLICHTEN_ZEILE_ANKER, PFLICHTEN_GESTE_ANKER]) {
+      expect(src, `le préfixe ${p} n'est pas écrit en clair dans l'écran`)
+        .toContain(`data-anker={"${p}" + i}`);
+    }
+    // Et l'ancre de la porte est posée par l'HÔTE, jamais par cette lecture.
+    expect(src, "la lecture pose l'ancre de sa propre porte")
+      .not.toContain(PFLICHTEN_WIRT_ANKER);
+    expect(PFLICHTEN_ANKER, "l'ancre de porte ne doit pas être aussi une ancre d'écran")
+      .not.toContain(PFLICHTEN_WIRT_ANKER);
+    const hote = fs.readFileSync(path.resolve(process.cwd(), "src", "modules", "verwaltung",
+      "components", "VerwaltungBereich.jsx"), "utf8");
+    expect(hote).toContain(`data-anker="${PFLICHTEN_WIRT_ANKER}"`);
   });
 });
 

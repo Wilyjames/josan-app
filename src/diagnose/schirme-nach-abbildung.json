@@ -2472,6 +2472,81 @@
      ]
     }
    ]
+  },
+  {
+   "id": "pflichten-deckung",
+   "titel": "Pflichten und Deckung — ce qu'il faut établir, avant quand, et qui le valide",
+   "geboren": "2026-10-01",
+   "klausel": "274 (le concept « entreprise vivante » v1, §4, §5, §15), 232 (ancres et recette)",
+   "phase": "S · S1 (le registre des obligations et la couverture)",
+   "datei": "src/modules/pflichten/components/PflichtenDeckung.jsx",
+   "profile": [
+    "verwaltung",
+    "chefin",
+    "master"
+   ],
+   "tueren": [
+    {
+     "weg": "VERWALTUNG > Mitarbeiter-Dokumente > une personne > sous « Funktions-Lage »",
+     "sicht": "dokumente",
+     "wirt": "src/modules/verwaltung/components/VerwaltungBereich.jsx",
+     "anker": [
+      "pflichten.wirt"
+     ]
+    }
+   ],
+   "anker": [
+    "pflichten.deckung",
+    "pflichten.kopf",
+    "pflichten.liste",
+    "pflichten.grenzen",
+    "pflichten.offen",
+    "pflichten.nicht-gemessen"
+   ],
+   "ankerGabarit": [
+    {
+     "praefix": "pflichten.zeile-",
+     "beispiel": "pflichten.zeile-0",
+     "was": "une obligation de la liste, une par entrée rendue"
+    },
+    {
+     "praefix": "pflichten.geste-",
+     "beispiel": "pflichten.geste-0",
+     "was": "le geste d'une ligne — posé SEULEMENT là où l'hôte en fournit un (S38)"
+    }
+   ],
+   "rezepte": [
+    {
+     "id": "pfl-r1",
+     "titel": "Une pièce qui expire avant la vacation se lit « échue » pour cette vacation",
+     "gesten": [
+      "Ouvrir le dossier d'une personne dont un Nachweis obligatoire expire dans quelques jours, et lire pflichten.deckung puis pflichten.zeile-0."
+     ],
+     "lesen": [
+      "La ligne porte sa pastille et la phrase du §5 ; l'échéance et la stelle de libération sont nommées, ou leur absence est dite (« Keine Frist im Fachbereich hinterlegt. », « Freigebende Stelle noch nicht benannt. ») ; pflichten.kopf dit le périmètre, les non évalués et les bloquants, et n'affiche AUCUN pourcentage."
+     ]
+    },
+    {
+     "id": "pfl-r2",
+     "titel": "Le geste ouvre le formulaire sur LE type que la ligne nomme (S38)",
+     "gesten": [
+      "Sur une ligne qui n'est pas « gedeckt », presser pflichten.geste-0, puis regarder le champ « Dokumenttyp » du formulaire de dépôt."
+     ],
+     "lesen": [
+      "Le formulaire s'ouvre avec le type de la ligne déjà choisi, et aucun autre champ prérempli ; sur une ligne « gedeckt », aucun bouton n'est offert — un bouton sans effet n'est pas posé."
+     ]
+    },
+    {
+     "id": "pfl-r3",
+     "titel": "Une source non lue produit une limite lisible, jamais un faux zéro",
+     "gesten": [
+      "Ouvrir le dossier d'une personne avant que le magasin des documents ait répondu, puis d'une personne dont aucune Unterweisung n'est chargée."
+     ],
+     "lesen": [
+      "pflichten.nicht-gemessen dit « Nicht gemessen: keine der befragten Quellen hat geantwortet. Das ist keine Null. » et la liste n'est PAS affichée vide ; pflichten.grenzen nomme chaque source muette ; pflichten.offen compte les décisions du §16 à part, sous « Noch zu entscheiden (nicht zu beheben) »."
+     ]
+    }
+   ]
   }
  ],
  "gemeinsameWirtAnker": [
