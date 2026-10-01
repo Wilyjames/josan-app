@@ -366,26 +366,21 @@ describe("② chaque entrée rendue porte les sept choses que le concept exige",
     for (const q of ["problemSchichten", "lnFehlt", "lnAbgelehnt2x", "einweisungFehlt",
       "kontrolleOffen", "abwesenheitOffen", "materialNichtBereit", "unterkunftFehlt",
       "berichtKritisch", "todosBlockiert",
-      // 01.10.2026 — CE CAS ÉTAIT ROUGE SUR LA TÊTE AVANT S1, et pour une
-      // bonne raison : la fusion de L3 (Wortlaut 266) a ajouté CINQ sources au
+      // 01.10.2026 — CE CAS ÉTAIT ROUGE SUR LA TÊTE AVANT S1 ET S2, et pour une
+      // bonne raison : la fusion de L3 (Wortlaut 266) a ajouté SIX sources au
       // Postfach, et ce monde n'en nommait aucune. Le radar avait raison de
-      // refuser de dire « Keine Eskalation » — cinq sources s'étaient tues.
-      // Les voici, plus celle du registre des obligations (S1, Wortlaut 274) :
-      // « un monde entièrement mesuré » doit répondre à TOUTES les sources, et
+      // refuser de dire « Keine Eskalation » : six sources s'étaient tues, et le
+      // Teamleiter atteint pourtant la vue « ln ». « Tout mesuré » n'était plus
+      // vrai. La garde ne faiblit donc pas, c'est le MONDE qui se complète, et
       // une liste vide EST une réponse.
+      //
+      // Les deux agents du 01.10 ont réparé ce même rouge chacun de son côté, et
+      // chacun a ajouté SA source à la fin : la fusion garde les deux listes en
+      // une seule, sans doublon. Celle du registre des obligations (S1) et celle
+      // de la Vorschau d'une échéance (S2) sont les deux dernières.
       "lnScanOhneZuordnung", "lnFreigabeOhneEmpfaenger", "lnUnterschriftFehlt",
       "lnRuecklaufZuPruefen", "lnZuordnungAbweichung", "lnLeistungOhneNachweis",
-      "pflichtVorEinsatz"]) tout[q] = [];
-      // 01.10.2026 · S2 — LE ROUGE QUE CE BANC PORTAIT DEPUIS LE 30.09, et il
-      // n'est pas de la Vorschau. Les six sources du Leistungsnachweis-Postfach
-      // (Wortlaut 266) sont entrées dans la file ; ce monde-ci ne les écrivait
-      // pas, et le Teamleiter atteint pourtant la vue « ln ». « Tout mesuré »
-      // n'était donc plus vrai, et l'assertion « Keine Eskalation » tombait.
-      // La garde ne faiblit pas : le monde se complète, et la septième source
-      // ajoutée ici est celle de la Vorschau — une liste vide EST une réponse.
-      "lnLeistungOhneNachweis", "lnScanOhneZuordnung", "lnFreigabeOhneEmpfaenger",
-      "lnUnterschriftFehlt", "lnRuecklaufZuPruefen", "lnZuordnungAbweichung",
-      "nachweisLaeuftAb"]) tout[q] = [];
+      "pflichtVorEinsatz", "nachweisLaeuftAb"]) tout[q] = [];
     for (const q of ["bestaetigungOffen", "kraftstoffOffen", "belegeFehlen",
       "maNichtPlanbar", "todosUeberfaellig",
       // 30.09.2026 · E4 (update 16, Wortlaut 222) : le décompte du Lohn-Manager
