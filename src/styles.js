@@ -14405,4 +14405,84 @@ input[type=month].inp{width:calc(15ch + 44px)}
  [data-anker="kontrolle.tage"] .kvb-tag small{white-space:nowrap}
  .kvb>.kvb-akt>.btn-prim{width:100%}
 }
+
+/* == REDESIGN-311 · BUERO-KALENDER (groupe A, 01.10.2026) ==
+   Mesure avant (docs/AUTOPILOT/REDESIGN-311/buero-kalender/MESURES.md) :
+   l en-tete « collant » ne collait pas (-409 px apres 500 px de defilement)
+   et le pied d actions non plus, parce que .sec, .sec-b et .content sont des
+   conteneurs de defilement qui ne defilent pas ; « Monat uebernehmen » etire
+   sur 1 076 px ; deux phrases d aide alignees a droite ; « Klicks
+   zuruecknehmen » a 36 px ; au telephone la barre d outils en desordre.
+   Les ancres ne bougent pas, la grille garde UNE colonne au telephone (banc
+   z5), et le reste de l app ne change pas : le detourage est pose sur les
+   seuls ancetres qui portent ce calendrier. */
+/* overflow:clip coupe comme hidden SANS faire de conteneur de defilement :
+   le pied colle enfin au bas de la fenetre. Borne a l ecran par :has. */
+.content:has([data-anker="bk"]),.sec:has([data-anker="bk"]),.sec:has([data-anker="bk"])>.sec-b{overflow-x:clip;overflow-y:visible}
+/* L en-tete ne pretend plus coller : il ne le pouvait pas sous la barre de
+   l app, et il porte le choix de la personne, qu on fait une fois. */
+[data-anker="bk-kopf"]{position:static;background:transparent}
+.bk-kopf-t{flex-direction:row;align-items:center;flex-wrap:wrap;gap:var(--sp-1)}
+/* La i (meme dessin que la Checkliste) : le texte reste dans l element. */
+.bk-info{position:relative;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+ width:var(--tap);height:var(--tap);min-height:var(--tap);max-width:none;margin:0;padding:0;
+ background:transparent;border:0;border-radius:var(--r-voll);font-size:0;line-height:0;cursor:help}
+.bk-info::before{content:"i";display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;
+ border-radius:var(--r-voll);border:1px solid var(--linie-stark);background:var(--flaeche);color:var(--tx-muted);
+ font-size:var(--t-klein);font-weight:var(--fw-stark);font-style:italic;line-height:1}
+.bk-info:hover::before,.bk-info:focus-visible::before{color:var(--tinte);border-color:var(--akzent)}
+.bk-info:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.bk-info::after{content:attr(data-info);display:none;position:absolute;top:calc(100% + var(--sp-1));left:0;z-index:16;
+ width:max-content;max-width:min(360px,78vw);padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);
+ background:var(--tinte);color:var(--flaeche);box-shadow:var(--sh-3);text-align:left;white-space:normal;
+ font-size:var(--t-klein);font-weight:var(--fw-text);font-style:normal;line-height:var(--lh-text)}
+.bk-info:hover::after,.bk-info:focus::after{display:block}
+[data-anker="bk-aktionen"]>.bk-info::after{top:auto;bottom:calc(100% + var(--sp-1));left:auto;right:0}
+/* Une case ne coupe plus son etat a l ellipse. Balaye au pixel : sous 873 px
+   de carte (une fenetre de bureau de 1 024 a 1 180 px), « NACH VERTRAG » et
+   « aus dem Vertrag » se coupaient en « NACH VERTR... », sans title (interdit
+   5 de la charte). Ils passent a la ligne entre leurs mots. */
+[data-anker="bk-gitter"] .bk-tag .wchip,[data-anker="bk-gitter"] .bk-tag-q{white-space:normal;overflow:visible;text-overflow:clip}
+/* L outil : chaque geste au pouce, « zuruecknehmen » compris. */
+[data-anker="bk-werkzeug"] .btn-ghost{min-height:var(--tap)}
+/* La phrase sur ce qu un clic n est pas : au-dessus du pied, a gauche, en
+   ligne calme. Le pied : la i et le geste, a droite, a sa largeur. */
+[data-anker="bk-hinweis-abwesenheit"]{display:block;margin-top:var(--sp-2)}
+[data-anker="bk-aktionen"]>.btn-prim{width:auto;padding:0 var(--sp-5);min-height:var(--tap);font-size:var(--t-text)}
+/* LE MOIS SE COUCHE QUAND LA CARTE NE TIENT PLUS SEPT CASES LISIBLES. Balaye
+   au pixel : sous 648 px de carte (une tablette, une fenetre etroite), le mot
+   « Vertrag » se coupait en son milieu dans les cases. La borne est celle de
+   la CARTE, pas de la fenetre (requete de conteneur) : la grille prend alors
+   la forme du telephone, une case par ligne, son jour de semaine ecrit. */
+.bk{container-type:inline-size;container-name:bk}
+/* Les selecteurs passent par les ancres : le resolveur hors ligne des bancs
+   ne lit pas la condition d une requete de conteneur et appliquerait ces
+   regles a toutes les largeurs (mesure : les deux cas de z5 rougissaient a
+   1280 px). Au navigateur la condition joue, et la carte de 1280 px garde
+   ses sept colonnes. */
+@container bk (max-width:616px){
+ [data-anker="bk-wochentage"],[data-anker="bk-gitter"] .bk-luecke{display:none}
+ [data-anker="bk-gitter"]{grid-template-columns:minmax(0,1fr)}
+ [data-anker="bk-gitter"] .bk-tag{flex-direction:row;align-items:center;flex-wrap:wrap;min-height:var(--tap);gap:var(--sp-2)}
+ [data-anker="bk-gitter"] .bk-tag-kopf{width:auto}
+ [data-anker="bk-gitter"] .bk-tag-wt{display:inline}
+ [data-anker="bk-gitter"] .bk-tag-std{margin-left:auto}
+ [data-anker="bk-gitter"] .bk-tag-q{flex:1 1 100%}
+}
+@media (max-width:430px){
+ /* La barre d outils en grille : le libelle sur sa ligne, cinq exceptions et
+    la demi-journee en trois colonnes, le retour en arriere en pleine largeur. */
+ [data-anker="bk-werkzeug"]{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-2)}
+ [data-anker="bk-werkzeug"]>.bk-wz-t{grid-column:1/-1}
+ [data-anker="bk-werkzeug"]>.grow{display:none}
+ [data-anker="bk-werkzeug"]>.chip-pick{width:100%;padding-left:var(--sp-1);padding-right:var(--sp-1);white-space:normal;line-height:var(--lh-eng)}
+ [data-anker="bk-werkzeug"]>.btn-ghost{grid-column:1/-1;justify-content:center;width:100%}
+ /* Le pied colle au-dessus de la barre mobile, sur la surface de la carte.
+    Mesure : la barre rend 62 px (cible, rembourrage, liseret), --mobbar-h en
+    dit 52 et le pied passait 10 px dessous. --mobbar-raum (60) plus un pas. */
+ [data-anker="bk-aktionen"]{bottom:calc(var(--mobbar-raum) + var(--sp-1) + var(--sicher-unten));background:var(--flaeche);
+  box-shadow:0 var(--sp-1) 0 var(--flaeche);
+  flex-direction:row;flex-wrap:nowrap;align-items:center}
+ [data-anker="bk-aktionen"]>.btn-prim{flex:1 1 0;width:auto}
+}
 `;
