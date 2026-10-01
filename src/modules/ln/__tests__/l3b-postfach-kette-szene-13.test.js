@@ -12,7 +12,7 @@
 //
 //  CE QU'IL NE PROUVE PAS. Un banc n'est pas un navigateur : aucun clic,
 //  aucun pixel. Les recettes de l'écran sont écrites au registre
-//  (`scripts/v10/register-schirme-p5.mjs`, lnp-r5 et lnp-r6).
+//  (`scripts/v10/register-schirme-p5.mjs`, lnp-r6 à lnp-r9).
 //
 //  FIXTURES INVENTÉES : « Baustelle Muster A », « Baustelle Beispiel B »,
 //  « Muster Manager ». Aucune donnée réelle.

@@ -2528,7 +2528,33 @@
     "ln-postfach.kw-schliessen",
     "ln-postfach.vorschau",
     "ln-postfach.vorschau-schliessen",
-    "ln-postfach.vorschau-laden"
+    "ln-postfach.vorschau-laden",
+    "ln-postfach.aufgabe",
+    "ln-postfach.aufgabe-erwartung",
+    "ln-postfach.prio",
+    "ln-postfach.prio-form",
+    "ln-postfach.prio-stufe",
+    "ln-postfach.prio-grund",
+    "ln-postfach.prio-speichern",
+    "ln-postfach.archivieren",
+    "ln-postfach.vorschlaege",
+    "ln-postfach.vorschlag-uebernehmen",
+    "ln-postfach.referenz",
+    "ln-postfach.referenz-waehlen",
+    "ln-postfach.fortsetzungen",
+    "ln-postfach.uebergang",
+    "ln-postfach.erw-grund",
+    "ln-postfach.erw-bestaetigen",
+    "ln-postfach.erw-zuruecknehmen",
+    "ln-postfach.ausnahme-setzen",
+    "ln-postfach.ausnahme-zuruecknehmen",
+    "ln-postfach.entfallen",
+    "ln-postfach.nachpruefung",
+    "ln-postfach.kw-oeffnen",
+    "ln-postfach.pruefen-hinweise",
+    "ln-postfach.anfrage",
+    "ln-postfach.anfrage-text",
+    "ln-postfach.anfrage-kopieren"
    ],
    "ankerGabarit": [
     {
@@ -2555,7 +2581,7 @@
       "Passer à ln-postfach.sicht-zeitraum, presser ln-postfach.achse-tag, puis ln-postfach.achse-woche sur un LN du 27.09 au 01.10."
      ],
      "lesen": [
-      "En « Pro Tag », cinq groupes portent le même dossier et chacun montre la période entière ; en « Pro Woche », un seul groupe (KW 39) avec la mention « bis 2026-KW40 » ; le compte du groupe et le total disent 1, pas 5."
+      "En « Pro Tag », cinq groupes : le premier porte la ligne du dossier, les quatre suivants une RÉFÉRENCE (ln-postfach.referenz) qui montre la période entière ; en « Pro Woche », la KW 39 porte la ligne avec « bis 2026-KW40 » et la KW 40 une référence « In der Vorwoche begonnen » (décision 30) ; le compte de chaque groupe ne compte que ce qu'il porte, et le total dit 1, pas 5."
      ]
     },
     {
@@ -2586,6 +2612,46 @@
      ],
      "lesen": [
       "ln-postfach.deckung dit « nicht gemessen » et nomme la source muette ; ln-postfach.deckung-quote ne montre AUCUN pourcentage ; ln-postfach.kw-schliessen est grisé et son title dit pourquoi — et il rappelle que cette clôture n'est ni une autorisation de facturer ni un Monatsabschluss."
+     ]
+    },
+    {
+     "id": "lnp-r6",
+     "titel": "Décision 30 : une pièce à cheval vit dans le groupe de son début, et chaque groupe traversé porte une référence non comptée",
+     "gesten": [
+      "Sur un LN du 28.09 au 02.11, passer à ln-postfach.sicht-zeitraum et presser ln-postfach.achse-monat ; presser ensuite ln-postfach.referenz-waehlen dans le groupe de novembre."
+     ],
+     "lesen": [
+      "Septembre porte la ligne avec ses gestes et « bis 2026-11 » ; octobre porte une référence « Im Vormonat begonnen », novembre une référence « In einer früheren Periode begonnen » ; chaque groupe traversé dit « 1 Verweise aus einer früheren Periode — nicht mitgezählt » et « 0 Leistungsnachweise » ; la barre du haut dit 1 ; la référence n'a AUCUN bouton d'action, et son clic ouvre l'aperçu du même dossier."
+     ]
+    },
+    {
+     "id": "lnp-r7",
+     "titel": "Le radar : le plan ne fait aucune obligation ; le constat ou la confirmation motivée du manager en fait une",
+     "gesten": [
+      "Ouvrir ln-postfach.sicht-deckung sur une semaine planifiée sans constat de Durchführung ; presser ln-postfach.erw-bestaetigen sans motif, puis écrire un motif dans ln-postfach.erw-grund et presser ln-postfach.erw-bestaetigen ; presser enfin ln-postfach.erw-zuruecknehmen avec un motif."
+     ],
+     "lesen": [
+      "Avant : chaque Schicht dit « Zu bestätigen » et « noch offen » reste 0. Sans motif, le bouton est grisé et son title le dit. Après : la Schicht dit « Vom Manager bestätigt » avec le nom de la personne, « Leistungsnachweis fehlt », et « noch offen » vaut 1 ; une ligne apparaît dans ln-postfach.zutun (ln-postfach.aufgabe-erwartung, « Priorität hoch ») ; après le retrait, la Schicht redevient « Zu bestätigen » et le Verlauf porte la confirmation PUIS son retrait."
+     ]
+    },
+    {
+     "id": "lnp-r8",
+     "titel": "La file du Postfach est la file générale : même tâche, priorité motivée, aucune échéance inventée",
+     "gesten": [
+      "Dans ln-postfach.zutun, sur une ligne qui porte ln-postfach.aufgabe, presser ln-postfach.prio, choisir « Priorität niedrig » dans ln-postfach.prio-stufe, écrire un motif dans ln-postfach.prio-grund et presser ln-postfach.prio-speichern ; ouvrir ensuite la file de décision de la Geschäftsführung."
+     ],
+     "lesen": [
+      "La ligne dit « Vom Manager gesetzt » avec le motif et le nom ; « Keine Frist bekannt » reste écrit ; la file de la Geschäftsführung montre la MÊME tâche (même règle, même dossier) au lieu de « nicht gemessen » pour les règles du Postfach ; ln-postfach.archivieren reste grisé et son title nomme ce qui empêche (semaine non close, tâche ouverte)."
+     ]
+    },
+    {
+     "id": "lnp-r9",
+     "titel": "La scène du §13, rejouée sur un monde inventé",
+     "gesten": [
+      "Déposer un scan par ln-postfach.papier-anlegen le 30.09 ; le ranger par ln-postfach.zuordnen sur « Baustelle Muster A » du 27.09 au 01.10, modèle InfraGO ; ouvrir le Baustellen-Postfach de ce chantier ; presser ln-postfach.waehlen pour lire ln-postfach.pruefen-hinweise et ln-postfach.anfrage ; presser ln-postfach.annehmen ; réaffecter enfin vers « Baustelle Beispiel B »."
+     ],
+     "lesen": [
+      "Avant le rangement, la ligne est sous sa réception et « Nicht zugeordnet ». Après : le même dossier dans les deux Postfächer, cinq jours (une ligne, quatre références), KW 39 « bis 2026-KW40 », septembre « bis 2026-10 », total 1 ; la ligne dit « Papier erhalten », « Unterschrift fehlt », et l'aperçu « Auf dem Papier zu prüfen » ; la demande préparée nomme le dossier et les zones. Après l'acceptation, l'attente du chantier A est « Gedeckt und angenommen ». Après la réaffectation, le PDF est le même, « Annahme nach Umordnung erneut zu prüfen » s'affiche, le chantier A ne montre plus le dossier et son attente redevient « Leistungsnachweis fehlt »."
      ]
     }
    ]
