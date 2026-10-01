@@ -1079,6 +1079,10 @@ export const AKTION_LABEL = {
   material_verbrauch_erfasst: "Verbrauch bestätigt",
   material_verbrauch_zurueckgenommen: "Bestätigter Verbrauch zurückgenommen",
   material_verlust: "Material als verloren gemeldet",
+  // 01.10.2026 · S7 — « Machbarkeit prüfen » : la variante tracée au projet.
+  machbarkeit_variante_gespeichert: "Machbarkeit: Variante gespeichert",
+  machbarkeit_variante_angenommen: "Machbarkeit: Auftrag unter Bedingungen angenommen",
+  machbarkeit_variante_verworfen: "Machbarkeit: Variante verworfen",
   // S98 (05.09.2026) — la relance 168 h a sa RÉPONSE : « oui, encore
   // d'actualité ». Elle ne clôt aucun séjour (règle 15) ; elle repousse
   // l'échéance de la prochaine question, et cela se relit.
