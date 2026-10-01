@@ -52,7 +52,7 @@ import { torWache } from "../torwache.js";
 // qui a demandé une correction, qui a ouvert, qui a rendu — passe par
 // `akteurPerson`, exactement comme `modules/projekte/repository.js` depuis le
 // 01.10 : « Nachtrag décidé par Frida » n'est pas « décidé par la Disposition ».
-import { logEreignis, akteurPerson } from "../verlauf.js";
+import { logEreignis, akteurPerson, verlaufAkteur } from "../verlauf.js";
 import { saveFile } from "../files.js";
 import { clean, uid } from "../format.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -92,7 +92,7 @@ import { sha256VonDatenUrl } from "./empreinte.js";
 // Aucun cycle : `gabarite.js` ne lit ni cette porte ni le magasin.
 import { gabaritFuerDokument } from "./gabarite.js";
 import { istLnwVorlage, istLeistungsnachweisVorlage, LNW_PAPIER_VORLAGE, LNW_VORLAGE_ID, LNW_TYPEN } from "../lnwVordruck.js";
-import { profileMitAnsicht } from "../roles.js";
+import { profileMitAnsicht, istProfil } from "../roles.js";
 import { notificationsRepository } from "../../modules/notifications/repository.js";
 
 /** Wortlaut 263 ⑥ : le « Leistungsnachweis-Manager » n'est pas un profil —
@@ -1087,14 +1087,38 @@ const _ablageRoh = {
    *
    *  Q-B1 — LE DROIT SUIT LE FAIT, et l'instrument le lit comme tel : la
    *  porte refuse tant que le document ne porte aucune signature
-   *  (`rueckmeldungVorbereiten`). Qui, parmi les porteurs de l'app, peut
-   *  rendre : question de droit laissée à Wilfrid (rapport B1b, offen).
+   *  (`rueckmeldungVorbereiten`).
+   *
+   *  01.10.2026 · Wortlaut 312 — QUI PEUT RENDRE. Wilfrid a tranché (« fait
+   *  selon ton vorschlag ») : celui qui a REÇU le document (il l'a ouvert, la
+   *  circulation le nomme), celui qui l'a SIGNÉ, ou un profil qui tient les
+   *  documents de la maison (la garde du domaine, celle de `freigeben`).
+   *  Tout autre porteur de l'app est refusé avec son motif, et un geste sans
+   *  personne nommée aussi : un retour anonyme n'est le retour de personne.
    *  @recht-folgt-tatsache unterschriften
    */
   async anManagerZurueck(id, gabarit, { von = null } = {}) {
     const liste = await lies();
     const dok = liste.find((d) => d.id === String(id || "").trim());
     if (!dok) return { refus: refus("unbekanntes_dokument", { id: String(id || "").trim() }) };
+    {
+      const wer = akteurPerson(von);
+      const d0 = normDokument(dok);
+      const gleich = (n) => !!wer && typeof n === "string" && n.trim().toLowerCase() === wer.trim().toLowerCase();
+      const signiert = !!d0 && d0.unterschriften.some((u) => gleich(u.name) || gleich(u.von));
+      const erhalten = !!d0 && Array.isArray(d0.umlauf) && d0.umlauf.some((e) => gleich(e.von));
+      // La garde se TAIT devant une session de Mitarbeiter et hors session
+      // (torwache.js) : « elle ne refuse pas » ne veut donc pas dire « il
+      // tient le domaine ». On exige un PROFIL de la Disposition, et que ce
+      // profil passe la garde du domaine.
+      const sitzung = verlaufAkteur();
+      const drole = sitzung && sitzung.drole ? String(sitzung.drole).trim() : "";
+      const haelt = !!drole && istProfil(drole) && !wache("freigeben");
+      // Sans aucune signature, le refus appartient à la règle d'en dessous
+      // (« ohne_unterschrift_kein_rueckweg ») : elle dit la vraie raison.
+      const signe = !!d0 && d0.unterschriften.length > 0;
+      if (signe && !haelt && !signiert && !erhalten) return { refus: refus("rueckweg_nur_beteiligte") };
+    }
     const r = await rueckmeldungVorbereiten(dok, gabarit, { von });
     if (r.refus) return r;
     // §3.6 — « Un nouvel essai réseau ou l'emploi du bouton après le retour
