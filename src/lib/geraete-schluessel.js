@@ -42,6 +42,15 @@ export const PROFIL_OFFLINE_KEY = "josan_profil_offline";
  *  diagnose la dénonçait comme une intruse (« 1 Schlüssel außerhalb des
  *  Schemas »), exactement la récidive que ce module existe pour empêcher. */
 export const PUSH_INHABER_KEY = "josan:push:inhaber";
+/** 01.10.2026 · L5, concept LN digital §3.5 — LE MODE CLIENT EST OUVERT SUR
+ *  CET APPAREIL. Ni une décision ni une copie : un VERROU. Le téléphone est
+ *  dans la main d'un client, et un rechargement (le geste « tirer pour
+ *  rafraîchir » d'un téléphone suffit) ne doit pas lui rendre le profil du
+ *  Sakra. La clé dit quel document était présenté et pour quel Sakra ; seule
+ *  la sortie du mode (le Sakra se reconnecte, ou se déconnecte) l'efface.
+ *  Elle n'est PAS du cache : vider le cache de l'app ne lève pas un verrou,
+ *  et `wirdVomCacheGeleert` le sait déjà, puisqu'il ne nomme que ce qui part. */
+export const KUNDENMODUS_KEY = "josan:kundenmodus";
 
 /** Ce que le poste a DÉCIDÉ — rien d'autre ne le garde. */
 export const EINSTELLUNGEN_DES_GERAETS = [UI_LOKAL_KEY, LOGIN_SPRACHE_KEY];

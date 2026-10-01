@@ -42,7 +42,7 @@ import { gleicherName } from "../format.js";
 import { kombiAusText } from "../funktionen.js";
 import {
   normDokument, offenePflicht, refus,
-  Z_UNTERSCHRIEBEN, Z_ARCHIVIERT, Z_ABGELEHNT,
+  Z_UNTERSCHRIEBEN, Z_ARCHIVIERT, Z_ABGELEHNT, UNTERSCHRIFT_MODUS_KUNDE,
 } from "./objekt.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
@@ -177,6 +177,69 @@ export function personenMitCodes(einsaetze, codes) {
 }
 
 /**
+ *  01.10.2026 · DÉCISION 23 (docs/DECISIONS-21-57-TRANCHEES-2026-10-01.md),
+ *  **DROIT** — « La liste des hôtes ne s'étend pas, et le refus devient
+ *  utilisable. » La zone `kunde` refusait en nommant la règle ; elle nomme
+ *  maintenant AUSSI la sortie. La liste reste celle des quatre codes : ce
+ *  fichier n'ajoute AUCUN hôte, il dit où l'on peut aller.
+ *
+ *  Trois situations, et elles ne se disent pas pareil :
+ *   · `ungelesen`  les Schichten n'ont pas été lues (`einsaetze` n'est pas une
+ *                  liste). Dire « personne n'a le code » serait un inconnu
+ *                  montré comme un fait : on dit qu'on ne sait pas ;
+ *   · `kein_sakra` lues, et personne n'y porte 150, 175, 325 ou 350 : le
+ *                  client ne peut signer sur aucun appareil de la maison, le
+ *                  papier reste ouvert ;
+ *   · `anderer`    il y a une Sakra, et ce n'est pas l'appareil qu'on tient :
+ *                  le refus nomme les personnes, et le papier.
+ *  Dans les trois cas `papier: true` — la signature sur papier ne se ferme
+ *  jamais (Wortlaut 260 : « on doit aussi pouvoir signer sur la version
+ *  papier »).
+ */
+export const KUNDE_AUSWEG_SATZ = Object.freeze({
+  ungelesen: "Die Schichten dieses Dokuments sind noch nicht gelesen — wer das Gerät für den Kunden halten darf, ist noch unbekannt. Auf Papier bleibt die Unterschrift offen.",
+  kein_sakra: "Auf den Schichten dieses Dokuments steht niemand mit dem Code 150, 175, 325 oder 350 — der Kunde unterschreibt auf Papier.",
+  anderer: "Der Kunde unterschreibt auf dem Gerät des Sakra dieser Schichten — oder auf Papier.",
+});
+
+function kundeAusweg(einsaetze, sakras) {
+  const lage = !Array.isArray(einsaetze) ? "ungelesen" : sakras.length ? "anderer" : "kein_sakra";
+  return { lage, papier: true, text: KUNDE_AUSWEG_SATZ[lage] };
+}
+
+/**
+ *  01.10.2026 · L5, concept LN digital §3.5 — CE QUE LA PORTE JUGE EN PLUS
+ *  QUAND LE TÉLÉPHONE EST DANS LA MAIN DU CLIENT.
+ *
+ *  `sitzung` est celle que `kundenModusSitzung` (kundenmodus.js) a figée à
+ *  l'ouverture : le document présenté, la zone du client, le Sakra qui tenait
+ *  l'appareil. Rend `null` ou un refus nommé. Vit ICI et non dans
+ *  kundenmodus.js parce que la porte pure (`unterschreiben`, plus bas)
+ *  l'appelle, et que kundenmodus.js importe ce fichier : l'inverse ferait un
+ *  cycle.
+ *
+ *  Ce qui lance la règle : `unterschreiben` quand l'appelant passe
+ *  `kundenModus` — c'est-à-dire `dokumentAblage.unterschreiben`, appelé par
+ *  l'écran KundenModus. Qui reçoit le refus : cet écran, qui le montre sous le
+ *  pad et garde le trait (§3.5 : « le trait reste récupérable »).
+ */
+export function kundenModusGesteFehler(sitzung, { dokumentId = "", zone = null, person = null } = {}) {
+  if (!sitzung || typeof sitzung !== "object") return refus("kundenmodus_anderes_dokument", { dokument: txt(dokumentId) || null });
+  if (txt(dokumentId) !== txt(sitzung.dokumentId)) {
+    return refus("kundenmodus_anderes_dokument", { dokument: txt(dokumentId) || null, vorgelegt: txt(sitzung.dokumentId) || null });
+  }
+  const zid = zone && typeof zone === "object" ? txt(zone.id) : txt(zone);
+  const istKunde = !!(zone && typeof zone === "object" && zone.recht && zone.recht.art === RECHT_ART.KUNDE);
+  if (!istKunde || zid !== txt(sitzung.zone)) {
+    return refus("kundenmodus_nur_kundenzone", { zone: zid || null, kundenzone: txt(sitzung.zone) || null });
+  }
+  if (!gleicherName(txt(person && person.name), txt(sitzung.gastgeber))) {
+    return refus("kundenmodus_anderer_gastgeber", { gastgeber: txt(sitzung.gastgeber) || null });
+  }
+  return null;
+}
+
+/**
  *  LE DROIT D'UNE PERSONNE SUR UNE ZONE. `null` = elle peut signer ; sinon un
  *  refus NOMMÉ, qui dit aussi, quand il le peut, qui a le droit.
  *    zone      une zone de `zonenVon`
@@ -222,7 +285,12 @@ export function darfZoneUnterschreiben(zone, person, dokument, einsaetze = [], {
   }
   if (r.art === RECHT_ART.KUNDE) {
     const sakras = personenMitCodes(einsaetze, SAKRA_CODES);
-    if (!sakras.some((n) => gleicherName(n, name))) return refus("nicht_zustaendig", { zone: zone.id, personen: sakras });
+    if (!sakras.some((n) => gleicherName(n, name))) {
+      return refus("nicht_zustaendig", {
+        zone: zone.id, personen: sakras, codes: [...SAKRA_CODES],
+        ausweg: kundeAusweg(einsaetze, sakras),
+      });
+    }
     return txt(kundenName) ? null : refus("kunde_ohne_name", { zone: zone.id });
   }
   return refus("zone_nur_papier", { zone: zone.id });
@@ -365,11 +433,35 @@ export function unterschreiben(dokument, zonen, {
   // et l'idempotence par l'identifiant d'événement.
   ereignisId = "", empfangAm = "", inhaltEmpreinte = "", angaben = null,
   papier = null,
+  // 01.10.2026 · L5, §3.5 — la session du mode client, ou `null` hors du mode.
+  kundenModus = null,
 } = {}) {
   const d = normDokument(dokument);
   if (!d) return { refus: refus("unbekanntes_dokument") };
   const z = (Array.isArray(zonen) ? zonen : []).find((x) => x.id === txt(zone)) || null;
   if (!z) return { refus: refus("zone_unbekannt", { zone: txt(zone) }) };
+  // ------------------------------------------------------------
+  //  01.10.2026 · L5, §3.5 et §6.3 — DANS LE MODE CLIENT, L'IDENTIFIANT
+  //  D'ÉVÉNEMENT EST OBLIGATOIRE, et la porte juge le document, la zone et
+  //  l'hôte de la session AVANT tout le reste.
+  //
+  //  Pourquoi obligatoire ici et pas ailleurs (offen ⑥ du rapport L4) : hors
+  //  du mode, une signature sans identifiant ne fabrique jamais une seconde
+  //  signature (`zone_schon_unterschrieben` l'arrête) ; elle rend seulement un
+  //  refus énigmatique au second essai. Dans le mode, ce refus tomberait sous
+  //  les yeux du CLIENT, qui croirait sa signature perdue et la redessinerait.
+  //  Le mode est donc le seul chemin où l'idempotence n'est pas un confort
+  //  mais la promesse faite à quelqu'un qui ne connaît pas l'app.
+  //
+  //  L'ordre compte : l'identifiant d'abord (sans lui, rien ne peut être
+  //  repris), puis la session (un rejeu du MÊME geste la passe forcément),
+  //  puis l'idempotence plus bas.
+  // ------------------------------------------------------------
+  if (kundenModus) {
+    if (!txt(ereignisId)) return { refus: refus("ereignis_ohne_kennung", { zone: z.id }) };
+    const nein = kundenModusGesteFehler(kundenModus, { dokumentId: d.id, zone: z, person });
+    if (nein) return { refus: nein };
+  }
   // ------------------------------------------------------------
   //  §6.3 — « Un double clic ou un nouvel essai identique reprend le MÊME
   //  événement ; il ne fabrique pas une seconde signature. » Le test vient
@@ -411,6 +503,9 @@ export function unterschreiben(dokument, zonen, {
     // §4 — les données que le CLIENT a déclarées, et seulement pour lui : un
     // compte de la maison porte déjà son nom et son identifiant stable.
     angaben: kunde ? angaben : null,
+    // L5 — le chemin du geste, posé par la porte et jamais par l'appelant : un
+    // `modus` passé à la main ne vaut rien sans la session que la porte a jugée.
+    modus: kunde && kundenModus ? UNTERSCHRIFT_MODUS_KUNDE : null,
   };
   const neu = normDokument({ ...d, unterschriften: [...d.unterschriften, eintrag], geaendertAm: txt(zeit) });
   const stand = unterschriftenStand(neu, zonen, { papier });

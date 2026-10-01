@@ -36,7 +36,7 @@ import { useQueryClient } from "@tanstack/react-query";
 import { tt } from "../i18n.js";
 import { clean } from "../lib/format.js";
 import { dokumentAblage, DOKUMENTE_QK } from "../lib/dokument/ablage.js";
-import { versionsKette } from "../lib/dokument/objekt.js";
+import { versionsKette, refus } from "../lib/dokument/objekt.js";
 import { gabaritFuerDokument } from "../lib/dokument/gabarite.js";
 import { messeDokumentPdf, dokumentPdfDatenUrl } from "../lib/dokument/pdf.js";
 import { pdfAnsehen, pdfHerunterladen, pdfTeilen, linkOeffnen } from "../lib/dokument/geraet.js";
@@ -44,6 +44,9 @@ import { dokumentBetreff, teilenText, whatsappLink, versandSperre } from "../lib
 import { darfZoneUnterschreiben } from "../lib/dokument/unterschrift.js";
 import { einsaetzeDesDokuments } from "../lib/sakra-mappe.js";
 import DokumentAnsicht from "../modules/dateien/components/DokumentAnsicht.jsx";
+// L5 · 01.10.2026 — le mode client (§3.5).
+import { kundenModusPruefen, kundenModusSitzung, kundenModusMerken } from "../lib/dokument/kundenmodus.js";
+import KundenModus from "./KundenModus.jsx";
 
 /** L'état vide de la maison : ce qui manque, POURQUOI, et le geste qui sort
  *  de là. Les trois pièces, jamais une phrase seule (P2). */
@@ -65,9 +68,16 @@ function Leer({ anker, text, grund, onSchliessen }) {
 export default function MaDokument({
   id = "", dokumente = null, data = null, person = null,
   nurLesen = false, toast = null, onOeffnen = null, onSchliessen = null,
+  // L5 · 01.10.2026 — la déconnexion éprouvée de l'hôte (AuthGate), sortie de
+  // secours du mode client. Absente, le mode emploie `gastgeberAbmelden`.
+  onAbmelden = null,
 }) {
   const qc = useQueryClient();
   const [laeuft, setLaeuft] = useState(false);
+  // L5 · §3.5 — le mode client : `null` fermé, sinon { sitzung, zone, felder }.
+  // Déclaré ICI, avant les retours anticipés : un hook posé après un `return`
+  // ne se joue pas à chaque rendu.
+  const [kunde, setKunde] = useState(null);
 
   // `null` = PAS ENCORE LU ; `[]` = lu et vide. La distinction est tout le
   // n°450 : « ce document n'existe plus » affirmé sur une lecture qui n'a pas
@@ -103,6 +113,56 @@ export default function MaDokument({
 
   const sag = (t) => { if (typeof toast === "function" && t) toast(t); };
   const frisch = () => qc.invalidateQueries({ queryKey: DOKUMENTE_QK });
+
+  // ============================================================
+  //  L5 · 01.10.2026 — LE MODE CLIENT, RENDU AVANT TOUT LE RESTE.
+  //
+  //  Il passe AVANT les retours anticipés : une relecture du magasin pendant
+  //  que le client tient le téléphone (la porte invalide la requête après la
+  //  signature) peut rendre un instant `dokumente === null`, et l'écran
+  //  « Wird geladen » démonterait le voile sous les doigts du client. Le mode
+  //  porte donc la version PRÉSENTÉE, figée à l'ouverture (`kunde.dokument`,
+  //  `kunde.gabarit`) : c'est elle que le client lit et signe, et la porte
+  //  rejuge le document réel au moment du geste.
+  //
+  //  Aucune cloche, aucun toast pendant le mode : `sag` n'est jamais appelé
+  //  d'ici. Le client ne voit que ce que le mode lui montre.
+  // ============================================================
+  if (kunde) {
+    const k = kunde;
+    const zuSakra = () => { setKunde(null); frisch(); };
+    return (
+      <div data-anker="ma-dokument" data-dokument={k.sitzung.dokumentId} data-kundenmodus="offen">
+        <KundenModus
+          sitzung={k.sitzung} dokument={dokument || k.dokument} zone={k.zone} felder={k.felder}
+          onAnsehen={async () => {
+            const plan = await messeDokumentPdf(k.gabarit, k.dokument);
+            const datei = await dokumentPdfDatenUrl(k.gabarit, k.dokument, { plan });
+            return pdfAnsehen(datei);
+          }}
+          onUnterschreiben={async ({ bild, kundenName, angaben, ereignisId, zeit }) => {
+            const r = await dokumentAblage.unterschreiben(k.sitzung.dokumentId, k.gabarit, {
+              zone: k.sitzung.zone, bild, person, kundenName, einsaetze: einsaetze || k.einsaetze || [],
+              angaben, ereignisId, zeit, kundenModus: k.sitzung,
+            });
+            frisch();
+            return r;
+          }}
+          onKorrektur={async ({ art, grund, von }) => {
+            const r = await dokumentAblage.korrekturAnfordern(k.sitzung.dokumentId, {
+              von, art, grund, gabarit: k.gabarit, imAuftragVon: clean(person && person.name) || null,
+            });
+            frisch();
+            return r;
+          }}
+          gastgeberPruefen={async (pw) => (await import("../lib/kundenmodus-gastgeber.js")).gastgeberPruefen(pw)}
+          onAbmelden={typeof onAbmelden === "function" ? onAbmelden
+            : async () => { await (await import("../lib/kundenmodus-gastgeber.js")).gastgeberAbmelden(); }}
+          onVerlassen={zuSakra}
+        />
+      </div>
+    );
+  }
 
   if (alle === null) return (
     <Leer anker="ma-dokument-ungelesen"
@@ -185,15 +245,36 @@ export default function MaDokument({
   // pour la personne elle-même. Le droit suit la ZONE : il se juge avant le
   // clic (pour que la zone dise pourquoi elle refuse), puis la porte le rejuge
   // au moment du geste. Aucun domaine de la matrice.
+  //
+  // L5 · décision 23 — `einsaetze` passe TEL QUEL au jugement : `null` (plan
+  // non lu) n'est pas `[]` (lu, personne), et le refus de la zone du client ne
+  // dit pas la même sortie dans les deux cas.
   const unterschriftFaeden = nurLesen ? {} : {
     unterschriftPruefen: (zone, o) =>
-      darfZoneUnterschreiben(zone, person, dokument, einsaetze || [], o),
+      darfZoneUnterschreiben(zone, person, dokument, einsaetze, o),
     onUnterschreiben: async (dokId, { zone, bild, kundenName = "" } = {}) => {
       const r = await dokumentAblage.unterschreiben(dokId, gabarit, {
         zone, bild, person, kundenName, einsaetze: einsaetze || [],
       });
       frisch();
       return r;
+    },
+    // ------------------------------------------------------------
+    //  L5 · §3.5 — « BAUÜBERWACHER UNTERSCHREIBEN LASSEN ». Le geste du Sakra
+    //  qui tend son téléphone. La règle (`kundenModusPruefen`) juge : une zone
+    //  client existe, elle est ouverte, l'appareil est celui d'un Sakra de ces
+    //  Schichten ; son refus revient à l'écran du document avec sa sortie
+    //  (décision 23). Sinon la session se fige, le verrou de l'appareil se
+    //  pose, et le mode prend tout l'écran.
+    // ------------------------------------------------------------
+    onKundenModus: async () => {
+      const r = kundenModusPruefen({ dokument, gabarit, person, einsaetze });
+      if (r.refus) return r;
+      const sitzung = kundenModusSitzung({ dokument, zone: r.zone, person, am: new Date().toISOString() });
+      if (!sitzung) return { refus: refus("ohne_person") };
+      kundenModusMerken(sitzung);
+      setKunde({ sitzung, zone: r.zone, felder: r.felder, dokument, gabarit, einsaetze });
+      return { sitzung };
     },
   };
 
