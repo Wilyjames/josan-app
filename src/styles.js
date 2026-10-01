@@ -14047,8 +14047,14 @@ input[type=month].inp{width:calc(15ch + 44px)}
   width:auto;flex:0 1 auto;min-width:0}
  /* 311 . le bouton qui ouvre une Baustelle garde son mot. Il prend deja sa
     rangee entiere (flex:1 1 100%), donc ce plancher ne mord presque jamais ;
-    il mordra le jour ou la rangee se remplira. Mesure du 01.10 a 375 px :
-    98,3 px pour le bouton entier, rembourrage compris, soit 10,2 ch. */
+    il mordra le jour ou la rangee se remplira.
+    LES SIX LANGUES ONT ETE MESUREES, et l allemand est le plus large :
+    Baustelle 93,7 px, Chantier 89,4, Budowa 85,2, Santiye 81,1, Santier
+    78,7, Site 57,8, rembourrage du bouton compris. Le plus large fait
+    10,5 ch, le plancher en pose 11.
+    (J avais d abord ecrit que ce libelle n avait aucune traduction : c etait
+    faux, elles vivent dans i18n.js et non dans i18n.auto.js, et je n avais
+    cherche que dans le second. Le plancher tenait, la raison etait fausse.) */
  .plan-toolbar>.btn-dark{flex:1 1 100%;min-width:min(100%,11ch)}
 }
 
