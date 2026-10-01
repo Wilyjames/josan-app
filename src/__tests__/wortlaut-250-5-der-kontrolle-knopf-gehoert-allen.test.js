@@ -66,9 +66,14 @@ describe("Wortlaut 250 (5) — le bouton de la Baustellenkontrolle est ouvert a 
     const noms = Object.keys(SCHREIB_BEREICHE);
     expect(noms.length, "la matrice est bien lue").toBeGreaterThan(30);
     expect(noms.filter((n) => /kontroll/i.test(n)), "aucun domaine de la Kontrolle").toEqual([]);
-    // Et la maison compte bien quatorze profils : « tout le monde » en a un
-    // nombre, il n est pas une figure de style.
-    expect(ALLE_PROFILE.length).toBe(14);
+    // Et la maison compte bien QUINZE profils : « tout le monde » en a un
+    // nombre, il n est pas une figure de style. Quatorze jusqu au 01.10.2026 ;
+    // le quinzieme est le Qualitatsmanagement, cree par Wilfrid (Wortlaut 286).
+    // Ce compte se releve quand la maison change, et il ne se relache pas en
+    // `toBeGreaterThan` : un nombre tenu est ce qui fait remarquer un profil
+    // ajoute par megarde.
+    expect(ALLE_PROFILE.length).toBe(15);
+    expect(ALLE_PROFILE, "le quinzieme est nomme").toContain("qm");
   });
 
   for (const [wo, datei] of HOTES) {

@@ -10,13 +10,36 @@ export const ROLLEN_DEF={chefin:"",teamleiter:"",einsatzleiter:"",statistiker:""
 // ÉCRANS partagés entre Einsatzleitung, Verwaltung et Fuhrpark ; ils
 // deviennent des MÉTIERS, avec quelqu'un qui en répond. Placés juste après
 // l'Einsatzleitung : ce sont ses deux satellites d'exploitation.
-export const DROLE_ORDER=["chefin","teamleiter","einsatzleiter","unterkunft","fahrgemeinschaft","statistiker","projektmanager","lohn","kraftstoff","fuhrpark","verwaltung","material","lnb"];
+export const DROLE_ORDER=["chefin","teamleiter","einsatzleiter","unterkunft","fahrgemeinschaft","statistiker","projektmanager","lohn","kraftstoff","fuhrpark","verwaltung","material","lnb","qm"];
 // P3→P5 : « Kraftstoff » et « Fuhrpark » sont deux profils DISTINCTS (Wortlaut
 // 17.07 : « fuhrpark est un profil a lui tt seul il ne doit pas etre melanger a
 // krafstoff »). Décision 18.07 : les 3 nouveaux profils = Teamleiter / Verwaltung
 // / Fuhrpark ; « Controlling » est renommé « Statistiker » (Wortlaut : « tu vas
 // changer u vs mettre statistiker »). Einsatzleiter = Einsatzplaner (un seul profil).
-export const DROLE_LABEL={master:"Administrator",chefin:"Geschäftsführung",teamleiter:"Teamleiter",einsatzleiter:"Einsatzleitung",statistiker:"Statistiker",kraftstoff:"Kraftstoff",fuhrpark:"Fuhrpark",verwaltung:"Verwaltung",lohn:"Lohnbuchhaltung",material:"Materialwirtschaft",lnb:"LN-Management",projektmanager:"Projektmanager",unterkunft:"Unterkunft",fahrgemeinschaft:"Fahrgemeinschaft"};
+// ============================================================
+//  01.10.2026 · WORTLAUT 286 ET 287 — LE QUINZIÈME PROFIL.
+//
+//  Wilfrid a tranché : « on est entrain de le creer », « oui personne a part
+//  entiere rien avoir avec le teamleiter », et l'avertissement qui commande
+//  tout ce bloc : « Attention le qualitätsmanager n est pas le teamleiter..
+//  tout ces roles et ses droit sont exactement decrit dans le concept. »
+//  Puis (287) : « il ne donne pas d ordre il vorschlagen ».
+//
+//  CE QUE CELA INTERDIT, ET C'EST UNE CONSIGNE CONTRE UNE TENTATION PRÉCISE :
+//  copier la ligne du Teamleiter et l'ajuster. Chaque droit de ce profil est
+//  lu dans `docs/KONZEPT-QUALITAETSMANAGER-2026-09-30.md`, section par
+//  section, et rien n'est déduit d'un profil voisin. Là où le concept se
+//  taisait, le trou a été RELEVÉ et rendu à Wilfrid, jamais comblé en silence
+//  ni fermé par prudence : un refus silencieux est ce que cette maison traque.
+//
+//  « IL PROPOSE, IL N'ORDONNE PAS » se lit dans la matrice et pas seulement
+//  dans le concept : trois écritures, et pas une de plus, aucune qui décide à
+//  la place d'une Abteilung. Il libère un modèle, il ouvre un dossier d'écart,
+//  il prépare une pièce de preuve. Il ne détermine ni salaire, ni tarif, ni
+//  affectation, ni sanction (concept §7), et il ne règle aucune règle de la
+//  file de décision (Wortlaut 286, réponse 10).
+// ============================================================
+export const DROLE_LABEL={master:"Administrator",chefin:"Geschäftsführung",teamleiter:"Teamleiter",einsatzleiter:"Einsatzleitung",statistiker:"Statistiker",kraftstoff:"Kraftstoff",fuhrpark:"Fuhrpark",verwaltung:"Verwaltung",lohn:"Lohnbuchhaltung",material:"Materialwirtschaft",lnb:"LN-Management",projektmanager:"Projektmanager",unterkunft:"Unterkunft",fahrgemeinschaft:"Fahrgemeinschaft",qm:"Qualitätsmanagement"};
 // ------------------------------------------------------------
 //  L'ICÔNE D'UN PROFIL DIT SON MÉTIER (10.08.2026).
 //
@@ -35,7 +58,7 @@ export const DROLE_LABEL={master:"Administrator",chefin:"Geschäftsführung",tea
 //  Une icône par profil, jamais deux fois la même : c'est ce qui la rend
 //  reconnaissable d'un coup d'œil (garde-fou dans roles.test.js).
 // ------------------------------------------------------------
-export const DROLE_IC={master:"👑",chefin:"💼",teamleiter:"🎯",einsatzleiter:"🧭",statistiker:"📊",lohn:"💶",kraftstoff:"⛽",fuhrpark:"🚐",verwaltung:"🪪",material:"📦",lnb:"✅",projektmanager:"📐",unterkunft:"🏠",fahrgemeinschaft:"🚗"};
+export const DROLE_IC={master:"👑",chefin:"💼",teamleiter:"🎯",einsatzleiter:"🧭",statistiker:"📊",lohn:"💶",kraftstoff:"⛽",fuhrpark:"🚐",verwaltung:"🪪",material:"📦",lnb:"✅",projektmanager:"📐",unterkunft:"🏠",fahrgemeinschaft:"🚗",qm:"🔍"};
 export const DROLE_DESC={chefin:"voller Zugriff (wie Master)",teamleiter:"Koordination · Aufgaben zuweisen & überwachen · Eskalationen · Sakra-Kanal · Verlauf global",
   // ============================================================
   //  12.08 · DÉFAUT n°107 — LA FICHE ANNONÇAIT MOINS QUE LE PROFIL NE PEUT.
@@ -64,7 +87,16 @@ export const DROLE_DESC={chefin:"voller Zugriff (wie Master)",teamleiter:"Koordi
   lnb:"Leistungsnachweise prüfen & verwalten",
   projektmanager:"Projekte je Kunde/Projekt-Nr · Budget & Soll einstellen · Soll/Ist je KW/Monat/Jahr · Nachträge erkennen, einreichen, exportieren",
   unterkunft:"Unterkünfte · Belegung & Kapazität · Verträge & Zahlungen · Leerstand · Wochenplan (Lesen) · Abwesenheiten",
-  fahrgemeinschaft:"Fahrgemeinschaften vorschlagen & bestätigen · Startpunkt Unterkunft · Fahrzeugliste (Lesen) · Wochenplan (Lesen)"};
+  fahrgemeinschaft:"Fahrgemeinschaften vorschlagen & bestätigen · Startpunkt Unterkunft · Fahrzeugliste (Lesen) · Wochenplan (Lesen)",
+  // 01.10.2026 · Wortlaut 286 et 287. La fiche COMMENCE par l'écran
+  // d'atterrissage (règle n°156), et le premier mot de celle-ci est donc le
+  // Baustellen-Postfach, tranché par le §18 du concept contre la proposition
+  // de son §12. Chaque segment qui suit est une Aufgabe du concept et non une
+  // vue de plus : la libération des modèles (Aufgabe 1), les contrôles de
+  // chantier (3), les écarts et leurs mesures (4 et 5), la qualité des
+  // données (9). Aucun segment ne promet un pouvoir : « il ne donne pas
+  // d'ordre il vorschlagen ».
+  qm:"Baustellen-Postfach · Audit-Probe & Nachweis-Paket · Baustellenkontrollen · Abweichungen & Maßnahmen · QM-Freigabe der Vorlagen · Datenqualität · Berichte"};
 // Identité d'un accès Disposition (pour messagerie & Showroom) — clés par e-mail
 export function dpAvatarId(email){return "d:"+emLow(email);}       // clé photo réutilisant le mécanisme foto:
 export function dispoName(email,dispoProfiles,konten){
@@ -303,7 +335,58 @@ export const DISPO_ALLOW={
  lnb:[...STATS_BASE,"ln","speicher","msgs","todos","konto","showroom"],
  // n°108 : le Projektmanager — Projekte & Nachträge + le socle commun.
  // « projekte » en TÊTE : c'est sa vue d'atterrissage (allow[0]).
- projektmanager:["projekte",...STATS_BASE,"rentab","msgs","todos","konto","showroom"]};
+ projektmanager:["projekte",...STATS_BASE,"rentab","msgs","todos","konto","showroom"],
+ // ------------------------------------------------------------
+ //  01.10.2026 · LE QUALITÄTSMANAGEMENT — LU DANS LE CONCEPT, SECTION PAR
+ //  SECTION, ET JAMAIS DÉDUIT D'UN PROFIL VOISIN (Wortlaut 286).
+ //
+ //  `postfach` EN TÊTE, donc écran d'atterrissage (n°156). Tranché par le §18
+ //  du concept CONTRE la proposition de son §12 : les trois portes de son
+ //  travail, l'AKTE, la Checkliste et « Kontrolle vorbereiten », sont des
+ //  boutons de la carte du chantier dans le Baustellen-Postfach, tandis que
+ //  `projekte` montrerait le cadre contractuel et les montants des avenants
+ //  que le §11 lui ferme, et y signerait ses gestes « Projektmanager ».
+ //  `postfach` est retiré du socle pour n'y figurer qu'une fois : une vue en
+ //  double ne casse rien, mais une liste qui se répète ne se relit pas.
+ //
+ //  CE QUE CHAQUE VUE FAIT LÀ, par le concept : `projekte` en LECTURE pour la
+ //  concordance du plan, du constat, du nachweis et de la facture (Aufgabe 6) ;
+ //  `entscheidungen` pour lire la file par son périmètre (§12 rang 2 ; il n'y
+ //  règle aucune règle, Wortlaut 286 réponse 10) ; `dokumentation` et
+ //  `datencenter` pour l'audit documentaire et les empreintes ; `ln` pour la
+ //  couverture et les divergences ; `plan`, `durchfuehrung` et `bestaetigungen`
+ //  pour les trois états que le §9 interdit de confondre ; `dokumente` et
+ //  `schulungen` pour la validité des pièces à la date de la prestation, avec
+ //  le masque du médical (Wortlaut 286 réponse 9) ; `material`, `fzliste`,
+ //  `unterkunft`, `fahrgemeinschaft` et `fuel` pour les faits qu'un même écart
+ //  traverse (exemple transversal du §6) ; `berichte` pour ce qui monte et pour
+ //  le sien ; `verlauf` pour l'analyse de cause ; `msgs` pour son périmètre.
+ //
+ //  CE QUI N'Y EST PAS, ET POURQUOI, car un refus doit dire son motif :
+ //  `medizinisch` (le contenu reste à la Verwaltung, §19) ; `lohn`, `lohnauto`,
+ //  `lohnmonat`, `loehne` (« Il NE VOIT PAS la paie », réponse 8) ; `rentab`,
+ //  `statzuord`, `statkosten`, `defizit` (les tarifs et la Kosten-Zuordnung,
+ //  fermés par le §11) ; `diagnose` et `stamm` (§12, nommés) ; `koord`,
+ //  `todosall`, `ziele`, `ueberwachung` (ce sont les vues du Teamleiter, et le
+ //  concept ne les lui donne pas : « il ne donne pas d'ordre ») ;
+ //  `matverfolgung`, que le §12 ne nomme pas et que je n'ajoute donc pas.
+ //
+ //  TROIS VUES QUE LE CONCEPT NE NOMME NI EN OUVERTURE NI EN FERMETURE, et qui
+ //  sont relevées à Wilfrid au lieu d'être comblées en silence ou fermées par
+ //  prudence : `todos`, `konto` et `showroom`. Les quatorze autres profils les
+ //  portent tous ; `konto` est l'écran de son propre compte, celui vers lequel
+ //  `startAnsicht` replie même un compte sans profil. Les fermer ferait de lui
+ //  le seul homme de la maison sans accès à son propre compte, ce qui serait
+ //  une déduction aussi forte que l'inverse. Elles sont donc ouvertes, dites
+ //  ici, et rendues à Wilfrid dans le rapport. Même remarque pour `quartal`,
+ //  `bilanz` et `monat`, qui viennent du socle et que le §12 ne nomme pas,
+ //  mais dont le §20 suppose l'accès puisqu'il règle les blocs de la
+ //  Wochenbilanz pour ce profil.
+ // ------------------------------------------------------------
+ qm:["postfach",...STATS_BASE.filter((v)=>v!=="postfach"),"projekte","entscheidungen",
+     "ln","durchfuehrung","bestaetigungen","dokumente","schulungen",
+     "material","fzliste","unterkunft","fahrgemeinschaft","fuel",
+     "berichte","verlauf","msgs","todos","konto","showroom"]};
 
 // ------------------------------------------------------------
 //  R06 · « Le validateur des droits accepte des profils qui n'existent que
@@ -383,7 +466,13 @@ export const DROLE_START={
   fuhrpark:"fzliste",              // Fahrzeugliste
   verwaltung:"dokumente",          // Dokumente & Scheine
   material:"material",             // Material je Woche
-  lnb:"ln"};                       // Leistungsnachweise
+  lnb:"ln",                        // Leistungsnachweise
+  // 01.10.2026 · Wortlaut 287, première décision : le Baustellen-Postfach, et
+  // non le module des Projekte. Tranché par le §18 du concept CONTRE la
+  // proposition de son §12, et tranché par la mesure : c'est la carte du
+  // chantier qui porte les trois portes de son travail, et `projekte`
+  // signerait ses gestes « Projektmanager ».
+  qm:"postfach"};
 /** L'écran sur lequel ce profil ouvre l'app. Toujours un écran qu'il a le droit de voir. */
 export function startAnsicht(drole){
   // R06 (02.09.2026, agents) : `DISPO_ALLOW["constructor"]` rendait une
@@ -669,7 +758,16 @@ export const BILANZ_SECS={
  verwaltung:[...BILANZ_SOCKEL],
  material:[...BILANZ_SOCKEL,"06"].sort(),
  lnb:[...BILANZ_SOCKEL,"07","08"].sort(),
- projektmanager:[...BILANZ_SOCKEL]};
+ projektmanager:[...BILANZ_SOCKEL],
+ // 01.10.2026 · §20 du concept, et la table que sa section 14 avait oubliée :
+ // un profil absent d'ici lit ZÉRO bloc, parce que « un profil non tranché
+ // n'est pas un profil autorisé ». Le socle, plus le bloc du matériel actif,
+ // plus les deux blocs qui SONT son Aufgabe 6, « sans Leistungsnachweis » et
+ // « sans libération de facture ». Jamais le bloc 04, le seul de cet écran qui
+ // affiche des euros : il va au carburant et au parc, et « il NE VOIT PAS la
+ // paie » (Wortlaut 286, réponse 8). C'est donc le niveau du LN-Management
+ // augmenté du bloc du matériel, et non celui du Teamleiter.
+ qm:[...BILANZ_SOCKEL,"06","07","08"].sort()};
 /** Les blocs de la Wochenbilanz qu'un profil a le droit de lire. Un nom que
  *  la matrice ne connaît pas (profil vidé, espace collée depuis un tableau,
  *  `toString` — R06) ne reçoit RIEN : le repli n'est plus le plus large des
@@ -700,7 +798,15 @@ export const TOPIC_C={allgemein:"#31598A",problem:"#8B1E1E",lohn:"#8F7434",kraft
 // la seule part que le banc laisse à Wilfrid, et elle se change ici, en un mot.
 export const ROLE_TOPICS={master:Object.keys(TOPICS),chefin:Object.keys(TOPICS),teamleiter:Object.keys(TOPICS),
  einsatzleiter:["allgemein","problem"],unterkunft:["allgemein","problem"],fahrgemeinschaft:["allgemein","problem"],
- lohn:["lohn"],kraftstoff:["kraftstoff"],fuhrpark:["allgemein","problem"],verwaltung:["allgemein","problem"],material:["material"],statistiker:[],lnb:["ln"],projektmanager:["allgemein","problem"]};
+ lohn:["lohn"],kraftstoff:["kraftstoff"],fuhrpark:["allgemein","problem"],verwaltung:["allgemein","problem"],material:["material"],statistiker:[],lnb:["ln"],projektmanager:["allgemein","problem"],
+ // 01.10.2026 · le §14 du concept demande « au moins `problem` et
+ // `allgemein` », et il n'en nomme pas d'autre. Ce sont donc ceux-là, et pas
+ // le jeu complet du Teamleiter : le fil `lohn` est le fil de PAIE de chaque
+ // salarié, et « il NE VOIT PAS la paie ». Les fils `kraftstoff`, `material`
+ // et `ln` ne lui sont pas ouverts non plus, parce que le concept ne les
+ // nomme pas et qu'il LIT ces modules sans y parler à leur place : il
+ // propose, il n'ordonne pas (Wortlaut 287).
+ qm:["allgemein","problem"]};
 // ------------------------------------------------------------
 //  03.09.2026 · R06/A1 — LE DERNIER REPLI QUI DONNAIT TOUT A UN INCONNU.
 //
@@ -1239,7 +1345,13 @@ export const SCHREIB_BEREICHE = {
   //  `offiziellerExportPruefen`). La porte est `qmFreigabeRepository`
   //  (modules/projekte/qmFreigabe.js), et elle ne juge que ce domaine. La
   //  Geschäftsführung peut y ajouter un profil, comme à tout autre domaine.
-  qm_freigabe: { label: "QM-Freigabe der Vorlagen", standard: ["master", "chefin", "teamleiter"] },
+  //  01.10.2026 · Wortlaut 286, réponse 7 : « passe egalment pat lui ». Le
+  //  Qualitätsmanagement REJOINT les trois profils de la clause 270 ④ au lieu
+  //  de les remplacer : retirer un droit déjà en ligne demanderait une raison,
+  //  et Wilfrid n'en a donné aucune. C'est la seule écriture de ce profil qui
+  //  existait avant lui ; les deux autres (le registre des écarts et la pièce
+  //  de preuve) sont nées avec sa mission.
+  qm_freigabe: { label: "QM-Freigabe der Vorlagen", standard: ["master", "chefin", "teamleiter", "qm"] },
   //  01.10.2026 · S5 — LE REGISTRE DES NICHTKONFORMITÄTEN (concept DB, R13,
   //  déclaration due le 13.10). « Toute non-conformité, d'où qu'elle vienne
   //  […] entre dans un seul registre » : la saisie, l'évaluation, les

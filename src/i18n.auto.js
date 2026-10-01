@@ -1,6 +1,11 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 01.10.2026 · QM1 — le quinzième profil et les segments de sa fiche.
+    "Qualitätsmanagement": "Management de la qualité",
+    "Audit-Probe & Nachweis-Paket": "Examen d'audit & paquet de preuves",
+    "Baustellenkontrollen": "Contrôles de chantier",
+    "Abweichungen & Maßnahmen": "Écarts & mesures",
     "Korrektur gemeldet \u2014 Wirksamkeit pr\u00fcfen": "Correction déclarée — vérifier l'efficacité",
     "F\u00fcr einen festgestellten Mangel ist eine Korrektur gemeldet; dass sie gewirkt hat, hat noch niemand gepr\u00fcft.": "Une correction est déclarée pour un défaut constaté ; personne n'a encore vérifié qu'elle a agi.",
     "Ma\u00dfnahme zu einem Mangel ist \u00fcberf\u00e4llig": "Mesure liée à un défaut en retard",
@@ -10056,6 +10061,11 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 01.10.2026 · QM1 — le quinzième profil et les segments de sa fiche.
+    "Qualitätsmanagement": "Quality management",
+    "Audit-Probe & Nachweis-Paket": "Audit sample & evidence package",
+    "Baustellenkontrollen": "Site inspections",
+    "Abweichungen & Maßnahmen": "Deviations & measures",
     "Korrektur gemeldet \u2014 Wirksamkeit pr\u00fcfen": "Correction reported — check effectiveness",
     "F\u00fcr einen festgestellten Mangel ist eine Korrektur gemeldet; dass sie gewirkt hat, hat noch niemand gepr\u00fcft.": "A correction has been reported for a recorded defect; nobody has yet checked that it worked.",
     "Ma\u00dfnahme zu einem Mangel ist \u00fcberf\u00e4llig": "Action for a defect is overdue",
@@ -20090,6 +20100,11 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 01.10.2026 · QM1 — le quinzième profil et les segments de sa fiche.
+    "Qualitätsmanagement": "Kalite yönetimi",
+    "Audit-Probe & Nachweis-Paket": "Denetim örneklemesi & kanıt paketi",
+    "Baustellenkontrollen": "Şantiye denetimleri",
+    "Abweichungen & Maßnahmen": "Sapmalar & önlemler",
     "Korrektur gemeldet \u2014 Wirksamkeit pr\u00fcfen": "Düzeltme bildirildi — etkinliği kontrol et",
     "F\u00fcr einen festgestellten Mangel ist eine Korrektur gemeldet; dass sie gewirkt hat, hat noch niemand gepr\u00fcft.": "Tespit edilen bir eksiklik için düzeltme bildirildi; işe yaradığını henüz kimse kontrol etmedi.",
     "Ma\u00dfnahme zu einem Mangel ist \u00fcberf\u00e4llig": "Bir eksikliğe ilişkin önlem gecikti",
@@ -30124,6 +30139,11 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 01.10.2026 · QM1 — le quinzième profil et les segments de sa fiche.
+    "Qualitätsmanagement": "Zarządzanie jakością",
+    "Audit-Probe & Nachweis-Paket": "Próba audytowa & pakiet dowodowy",
+    "Baustellenkontrollen": "Kontrole budowy",
+    "Abweichungen & Maßnahmen": "Odstępstwa & działania",
     "Korrektur gemeldet \u2014 Wirksamkeit pr\u00fcfen": "Zgłoszono korektę — sprawdź skuteczność",
     "F\u00fcr einen festgestellten Mangel ist eine Korrektur gemeldet; dass sie gewirkt hat, hat noch niemand gepr\u00fcft.": "Dla stwierdzonej wady zgłoszono korektę; nikt jeszcze nie sprawdził, czy zadziałała.",
     "Ma\u00dfnahme zu einem Mangel ist \u00fcberf\u00e4llig": "Działanie dotyczące wady jest zaległe",
@@ -40165,6 +40185,11 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 01.10.2026 · QM1 — le quinzième profil et les segments de sa fiche.
+    "Qualitätsmanagement": "Managementul calității",
+    "Audit-Probe & Nachweis-Paket": "Eșantion de audit & pachet de dovezi",
+    "Baustellenkontrollen": "Controale de șantier",
+    "Abweichungen & Maßnahmen": "Abateri & măsuri",
     "Korrektur gemeldet \u2014 Wirksamkeit pr\u00fcfen": "Corecție raportată — verifică eficacitatea",
     "F\u00fcr einen festgestellten Mangel ist eine Korrektur gemeldet; dass sie gewirkt hat, hat noch niemand gepr\u00fcft.": "Pentru o deficiență constatată s-a raportat o corecție; nimeni nu a verificat încă dacă a avut efect.",
     "Ma\u00dfnahme zu einem Mangel ist \u00fcberf\u00e4llig": "Măsura pentru o deficiență este în întârziere",

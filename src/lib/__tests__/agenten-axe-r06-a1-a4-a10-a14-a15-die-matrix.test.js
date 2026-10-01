@@ -427,7 +427,8 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // « Statistiker, Unterkunft, Fahrgemeinschaft … Datencenter, Todos, Diagnose »
     for (const m of ["Unterkunft", "Fahrgemeinschaft", "Datencenter", "Diagnose"]) expect(t).toContain(m);
     expect(istProfil("unterkunft") && istProfil("fahrgemeinschaft") && istProfil("projektmanager")).toBe(true);
-    expect(PROFILE).toHaveLength(14);
+    // 01.10.2026 : quinze depuis la creation du Qualitatsmanagement (Wortlaut 286).
+    expect(PROFILE).toHaveLength(15);
   });
 
   it("(139) §14.2 — LA MATRICE TENAIT EN TROIS DOMAINES ; elle en porte quinze, tous reglables", () => {
@@ -557,7 +558,8 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
       schreibt: BEREICHE.filter((b) => darfSchreiben(b, p)).length,
       bilanz: bilanzAbschnitte(p).length, themen: ROLE_TOPICS[p].length,
     }));
-    expect(audit).toHaveLength(14);
+    // 01.10.2026 : quinze profils auditables, le Qualitatsmanagement compris.
+    expect(audit).toHaveLength(15);
     for (const a of audit) expect(a.vues, a.profil).toBeGreaterThan(0);
     // l Administrator ecrit partout ; personne d autre
     // (03.09.2026, R21 : quinze domaines depuis l entree de `dateien` ;
