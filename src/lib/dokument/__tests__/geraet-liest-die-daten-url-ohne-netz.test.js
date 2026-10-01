@@ -18,7 +18,7 @@ import { alsDatei, pdfOctets } from "../geraet.js";
 
 const OCTETS = Uint8Array.from([37, 80, 68, 70, 45, 49, 46, 55, 10, 0, 255, 128, 7]);   // « %PDF-1.7 » puis du binaire
 const DATEI = { name: "Josan_Probe_v1.pdf", type: "application/pdf",
-  data: "data:application/pdf;base64," + Buffer.from(OCTETS).toString("base64") };
+  data: "data:application/pdf;base64," + globalThis.Buffer.from(OCTETS).toString("base64") };
 
 afterEach(() => { vi.restoreAllMocks(); });
 
