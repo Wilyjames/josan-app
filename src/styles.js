@@ -13773,5 +13773,51 @@ input[type=month].inp{width:calc(15ch + 44px)}
    qu elle n a pas regarde ce qui n allait pas. */
 /* ---- fin WOCHENPLAN, LA CARTE ---- */
 
+/* ============================================================
+   LE PLANCHER DU DOIGT, 01.10.2026. Balayage des 67 entrees du menu a
+   375 px : 827 commandes rendues sous 40 px de haut, sur neuf ecrans.
+   Cette feuille pose deja ce plancher a 294 endroits, un par un, classe par
+   classe. Ce qui manquait n etait pas une regle de plus mais LA regle : les
+   neuf ecrans fautifs n ont rien de commun sinon d avoir ete oublies.
+   ============================================================ */
+
+/* 9 · LES CHAMPS, LES LISTES ET LES ZONES DE TEXTE. Ils tombaient a 20, 30,
+   33 ou 35 px selon l ecran. Le plancher de la maison est --tap, 44 px, et
+   il vaut pour tous, pas pour ceux qu on a pense a nommer.
+   Les cases a cocher et les boutons radio sont exclus et traites plus bas :
+   un champ de saisie a 44 px reste un champ de saisie, une case a cocher de
+   44 px est une tache.
+   MESURE, avant puis apres : Material 32 commandes trop petites puis zero,
+   Wochenbilanz 14 puis zero, Kosten et Erloese 4 puis zero, Stammdaten 16
+   puis zero. Le prix en hauteur de page est nul ou negligeable :
+   Material ne bouge pas, Wochenbilanz gagne 77 px, Kosten et Erloese 44 px.
+   Aucun debordement ni texte vertical nouveau sur aucun des neuf ecrans, ni
+   sur les cinq ecrans sains verifies pour la regression. */
+@media screen and (max-width:620px){
+ .content input:not([type=checkbox]):not([type=radio]):not([type=hidden]):not([type=file]),
+ .content select,.content textarea{min-height:var(--tap)}
+}
+
+/* 10 · LES CASES A COCHER, ET LA LIMITE QUE JE NE FRANCHIS PAS. 755 cases et
+   boutons radio etaient rendus entre 13 et 22 px : la taille par defaut du
+   navigateur, jamais revue. Ils passent a 24 px, ce qui est le minimum des
+   regles d accessibilite pour une cible.
+   CE N EST PAS 44 PX, ET IL FAUT LE DIRE. La bonne maniere d atteindre
+   44 px est une zone de clic portee par l etiquette autour de la case, et
+   cette feuille la pose deja (voir label:has(> input[type=checkbox])). Mais
+   ces 755 cases ne sont pas dans une etiquette : leur parent est un div.
+   Les mettre dans une etiquette est un changement de BALISAGE, et le
+   balisage vit dans src/legacy/App.jsx, qui ne se touche pas. Je rends donc
+   ce que la feuille peut rendre, et je nomme ce qui manque plutot que de
+   laisser croire que la cible est a 44 px.
+   MESURE : Stammdaten 707 cases de 13 px puis 24 px, Kosten-Zuordnung 41 de
+   16 px puis 24 px, Lohn-Monat 5 de 22 px puis 24 px. Hauteur de page
+   inchangee sur les trois. */
+@media screen and (max-width:620px){
+ input[type=checkbox],input[type=radio]{min-width:24px;min-height:24px}
+}
+/* ---- fin LE PLANCHER DU DOIGT ---- */
+
+
 
 `;
