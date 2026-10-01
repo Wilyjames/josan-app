@@ -1,0 +1,373 @@
+// ============================================================
+//  S5 · 01.10.2026 — L'AUDIT-PROBE : SIX POINTS EXAMINÉS, ET CE QU'ON NE
+//  SAIT PAS DIRE.
+//  (Concept concret FR v1 §7 « Compliance-Radar » ; concept « entreprise
+//  vivante » v1 §12 ; concept DB R13 et R16, déclaration due le 13.10.2026.
+//  Versions 1 seules, Wortlaut 274.)
+//
+//  CE QUE WILFRID A DEMANDÉ. Le Teamleiter lance « Audit-Probe — A-9001 —
+//  période choisie », et l'app construit un examen documentaire en six
+//  lignes : prestations réalisées, couverture LN, qualifications à la date
+//  des prestations, Einweisung, Baustellenkontrolle, historique. Chaque
+//  ligne porte son résultat, ses sources et le geste qui ouvre l'objet : en
+//  cliquant sur « une Schicht reste ouverte », le Teamleiter arrive dans le
+//  LN concerné.
+//
+//  LA RÈGLE QUI TIENT TOUT CE FICHIER. Une source NON LUE rend « non
+//  évalué », jamais un faux « conforme ». C'est la règle de la maison dans
+//  sa forme la plus coûteuse à tenir : il est plus facile d'écrire « rien à
+//  signaler » quand on n'a rien lu. Trois états, donc, et ils ne se
+//  confondent jamais :
+//    `gedeckt: true`   le point est couvert, et on dit par quoi ;
+//    `gedeckt: false`  le point est OUVERT, et on dit quoi manque ;
+//    `gedeckt: null`   le point n'a PAS ÉTÉ ÉVALUÉ, et on dit quelle source
+//                      a manqué.
+//  `null` et `[]` ne disent donc jamais la même chose dans les sources :
+//  `null` est « pas lu », `[]` est « lu, et vide ».
+//
+//  CE QUE L'AUDIT-PROBE NE DIT PAS. Elle prépare une revue interne sur un
+//  périmètre nommé avec les lacunes connues ; elle ne garantit pas le
+//  résultat d'un audit externe (§12). Et elle ne déclare JAMAIS un dossier
+//  complet : la couverture des exigences est de K2, et le Nachweis-Paket
+//  porte `vollstaendig: false` tant qu'elle n'existe pas.
+//
+//  RIEN N'EST LU ICI, RIEN N'EST ÉCRIT. Ce fichier est pur : il reçoit des
+//  listes déjà lues par l'hôte (`lib/audit/quellen.js` les tire des magasins)
+//  et rend un objet. Un banc n'a donc besoin d'aucun magasin, et la probe se
+//  rejoue à l'identique sur les mêmes entrées.
+// ============================================================
+
+const txt = (v) => (v == null ? "" : String(v).trim());
+const istListe = (v) => Array.isArray(v);
+
+/** Les six points, dans l'ordre du tableau du §7. La clé ne change jamais
+ *  (elle sert aux bancs, au manifeste et aux ancres d'écran) ; le libellé est
+ *  en allemand, la langue des libellés de la maison, et i18n le traduit. */
+export const PROBE_PUNKTE = Object.freeze([
+  { punkt: "leistungen", titel: "Erbrachte Leistungen" },
+  { punkt: "ln_deckung", titel: "LN-Deckung" },
+  { punkt: "qualifikationen", titel: "Qualifikationen zum Zeitpunkt der Leistungen" },
+  { punkt: "einweisung", titel: "Einweisung" },
+  { punkt: "kontrolle", titel: "Baustellenkontrolle" },
+  { punkt: "verlauf", titel: "Verlauf" },
+]);
+
+/** La phrase que porte un point non évalué. Elle nomme la source qui a
+ *  manqué : « non évalué » sans motif ne se relit pas six mois plus tard. */
+export const PROBE_UNBEWERTET = {
+  schichten: "Der Dienstplan dieses Zeitraums wurde nicht gelesen.",
+  lnDeckung: "Die LN-Deckung wurde nicht gelesen.",
+  qualifikationen: "Die Qualifikationen wurden nicht gelesen.",
+  einweisungen: "Die Einweisungsnachweise wurden nicht gelesen.",
+  kontrollen: "Die Baustellenkontrollen wurden nicht gelesen.",
+  nichtkonformitaeten: "Das Nichtkonformitätenregister wurde nicht gelesen.",
+  verlauf: "Der Verlauf wurde nicht gelesen.",
+};
+
+/** Le geste qui ouvre l'objet d'une ligne. L'écran le traduit en navigation ;
+ *  ce fichier ne connaît aucun écran. */
+const geste = (art, id, text) => (id ? { art, id: txt(id), text: txt(text) || null } : null);
+
+/** Une ligne de l'examen. `gedeckt` est le seul jugement ; tout le reste est
+ *  du texte et des identifiants. */
+function zeile({ punkt, titel, gedeckt, ergebnis, quellen = [], gesten = [], zahlen = null, fehlendeQuelle = null }) {
+  return {
+    punkt, titel,
+    gedeckt: gedeckt === true ? true : gedeckt === false ? false : null,
+    ergebnis: txt(ergebnis) || null,
+    // Les ids des objets lus : un résultat sans ses sources ne se vérifie pas.
+    quellen: quellen.map(txt).filter(Boolean),
+    // Zéro, un ou plusieurs gestes : « en cliquant sur “une Schicht reste
+    // ouverte”, le Teamleiter arrive dans le LN concerné ».
+    gesten: gesten.filter(Boolean),
+    zahlen,
+    fehlendeQuelle: fehlendeQuelle || null,
+  };
+}
+
+/** Le point qu'on n'a pas pu évaluer, avec le nom de la source qui a manqué. */
+const nichtBewertet = (punkt, titel, quelle) => zeile({
+  punkt, titel, gedeckt: null,
+  ergebnis: PROBE_UNBEWERTET[quelle] || "Eine Quelle wurde nicht gelesen.",
+  fehlendeQuelle: quelle,
+});
+
+// ------------------------------------------------------------
+//  ① LES PRESTATIONS RÉALISÉES.
+//  « Cinq Schichten constatées ». Une Schicht PLANIFIÉE n'est pas une
+//  prestation constatée : le constat vient du Zeitbefund. Une Schicht dont
+//  le constat est inconnu ne compte donc ni comme réalisée ni comme non
+//  réalisée, et la ligne le dit au lieu de les additionner.
+// ------------------------------------------------------------
+function punktLeistungen(schichten) {
+  const def = PROBE_PUNKTE[0];
+  if (!istListe(schichten)) return nichtBewertet(def.punkt, def.titel, "schichten");
+  const festgestellt = schichten.filter((s) => s && s.festgestellt === true);
+  const offen = schichten.filter((s) => s && s.festgestellt !== true && s.festgestellt !== false);
+  const teile = [`${festgestellt.length} Schicht(en) festgestellt`];
+  if (offen.length) teile.push(`${offen.length} ohne Feststellung`);
+  return zeile({
+    punkt: def.punkt, titel: def.titel,
+    // Des prestations constatées sont un FAIT, pas une conformité : la ligne
+    // est « couverte » quand chaque Schicht du périmètre porte son constat.
+    gedeckt: schichten.length > 0 && offen.length === 0,
+    ergebnis: schichten.length ? teile.join(" · ") : "Keine Schicht in diesem Zeitraum.",
+    quellen: schichten.map((s) => s && s.sid),
+    gesten: offen.slice(0, 20).map((s) => geste("schicht", s.sid, "Schicht ohne Feststellung")),
+    zahlen: { gesamt: schichten.length, festgestellt: festgestellt.length, ohneFeststellung: offen.length },
+  });
+}
+
+// ------------------------------------------------------------
+//  ② LA COUVERTURE LN.
+//  « Quatre Schichten couvertes par des versions acceptées ; une reste
+//  ouverte ». Une Schicht sans ligne de couverture n'est pas « ouverte » :
+//  elle est INCONNUE, et c'est une troisième chose. Le geste mène au LN.
+// ------------------------------------------------------------
+function punktLnDeckung(schichten, lnDeckung) {
+  const def = PROBE_PUNKTE[1];
+  if (!istListe(lnDeckung)) return nichtBewertet(def.punkt, def.titel, "lnDeckung");
+  const jeSid = new Map();
+  for (const d of lnDeckung) if (d && txt(d.sid)) jeSid.set(txt(d.sid), d);
+  const sids = istListe(schichten) ? schichten.map((s) => txt(s && s.sid)).filter(Boolean) : [...jeSid.keys()];
+  const akzeptiert = [];
+  const offen = [];
+  const unbekannt = [];
+  for (const sid of sids) {
+    const d = jeSid.get(sid);
+    if (!d) { unbekannt.push(sid); continue; }
+    if (d.status === "akzeptiert") akzeptiert.push(d);
+    else offen.push(d);
+  }
+  const teile = [`${akzeptiert.length} Schicht(en) durch akzeptierte Versionen gedeckt`];
+  if (offen.length) teile.push(`${offen.length} offen`);
+  if (unbekannt.length) teile.push(`${unbekannt.length} ohne bekannte Deckung`);
+  return zeile({
+    punkt: def.punkt, titel: def.titel,
+    // Inconnu n'est pas couvert, et inconnu n'est pas non plus « ouvert » :
+    // tant qu'une Schicht n'a pas de ligne, le point reste NON ÉVALUÉ.
+    gedeckt: unbekannt.length ? null : offen.length === 0 && sids.length > 0,
+    ergebnis: sids.length ? teile.join(" · ") : "Keine Schicht zu decken.",
+    quellen: [...akzeptiert, ...offen].map((d) => d.lnId || d.sid),
+    gesten: offen.slice(0, 20).map((d) => geste("ln", d.lnId || d.sid, "Eine Schicht bleibt offen")),
+    zahlen: { gesamt: sids.length, akzeptiert: akzeptiert.length, offen: offen.length, ohneDeckung: unbekannt.length },
+    fehlendeQuelle: unbekannt.length ? "lnDeckung" : null,
+  });
+}
+
+// ------------------------------------------------------------
+//  ③ LES QUALIFICATIONS À LA DATE DES PRESTATIONS.
+//  « Une pièce reçue tard : situation au moment de l'affectation à
+//  examiner ». Le concept ne dit PAS « non conforme » : il dit à examiner,
+//  et la ligne garde ce mot. Une pièce valable aujourd'hui ne prouve rien
+//  sur le jour de la Schicht ; une pièce ENTRÉE après ce jour-là laisse la
+//  question ouverte, et c'est l'humain qui tranche.
+// ------------------------------------------------------------
+function punktQualifikationen(qualifikationen) {
+  const def = PROBE_PUNKTE[2];
+  if (!istListe(qualifikationen)) return nichtBewertet(def.punkt, def.titel, "qualifikationen");
+  const spaet = qualifikationen.filter((q) => q && q.spaetEingegangen === true);
+  const ungueltig = qualifikationen.filter((q) => q && q.gueltigAmTag === false);
+  const unbekannt = qualifikationen.filter((q) => q && q.gueltigAmTag !== true && q.gueltigAmTag !== false);
+  const teile = [];
+  if (ungueltig.length) teile.push(`${ungueltig.length} Nachweis(e) am Tag der Leistung nicht gültig`);
+  if (spaet.length) teile.push(`${spaet.length} Nachweis(e) spät eingegangen: Lage zum Zeitpunkt der Einteilung zu prüfen`);
+  if (unbekannt.length) teile.push(`${unbekannt.length} ohne bekannte Gültigkeit`);
+  if (!teile.length) teile.push(`${qualifikationen.length} Nachweis(e) am Tag der Leistung gültig`);
+  return zeile({
+    punkt: def.punkt, titel: def.titel,
+    gedeckt: unbekannt.length ? null : (ungueltig.length === 0 && spaet.length === 0),
+    ergebnis: qualifikationen.length ? teile.join(" · ") : "Keine Qualifikation zu prüfen.",
+    quellen: qualifikationen.map((q) => q.dokumentId || q.personId),
+    gesten: [...ungueltig, ...spaet].slice(0, 20)
+      .map((q) => geste("person", q.personId, q.gueltigAmTag === false
+        ? "Nachweis am Tag der Leistung nicht gültig" : "Nachweis spät eingegangen")),
+    zahlen: {
+      gesamt: qualifikationen.length, nichtGueltig: ungueltig.length,
+      spaet: spaet.length, ohneGueltigkeit: unbekannt.length,
+    },
+    fehlendeQuelle: unbekannt.length ? "qualifikationen" : null,
+  });
+}
+
+// ------------------------------------------------------------
+//  ④ L'EINWEISUNG.
+//  « Une preuve non rattachée ». Une Einweisung dont l'app ne sait rien
+//  n'est pas une Einweisung manquante : le gabarit de la Kontrolle le dit
+//  déjà pour son propre compte (« Zur Einweisung ist kein Stand
+//  hinterlegt »). La ligne distingue donc la preuve ABSENTE de la preuve
+//  INCONNUE.
+// ------------------------------------------------------------
+function punktEinweisung(einweisungen) {
+  const def = PROBE_PUNKTE[3];
+  if (!istListe(einweisungen)) return nichtBewertet(def.punkt, def.titel, "einweisungen");
+  const ohneNachweis = einweisungen.filter((e) => e && e.nachweisId === null);
+  const unbekannt = einweisungen.filter((e) => e && e.nachweisId === undefined);
+  const mit = einweisungen.filter((e) => e && txt(e.nachweisId));
+  const teile = [];
+  if (mit.length) teile.push(`${mit.length} Nachweis(e) zugeordnet`);
+  if (ohneNachweis.length) teile.push(`${ohneNachweis.length} Nachweis(e) nicht zugeordnet`);
+  if (unbekannt.length) teile.push(`${unbekannt.length} ohne hinterlegten Stand`);
+  return zeile({
+    punkt: def.punkt, titel: def.titel,
+    gedeckt: unbekannt.length ? null : (ohneNachweis.length === 0 && einweisungen.length > 0),
+    ergebnis: einweisungen.length ? teile.join(" · ") : "Keine Einweisung in diesem Zeitraum.",
+    quellen: einweisungen.map((e) => e.nachweisId || e.sid),
+    gesten: ohneNachweis.slice(0, 20).map((e) => geste("schicht", e.sid, "Ein Nachweis ist nicht zugeordnet")),
+    zahlen: { gesamt: einweisungen.length, zugeordnet: mit.length, ohneNachweis: ohneNachweis.length, ohneStand: unbekannt.length },
+    fehlendeQuelle: unbekannt.length ? "einweisungen" : null,
+  });
+}
+
+// ------------------------------------------------------------
+//  ⑤ LA BAUSTELLENKONTROLLE.
+//  « Un Mangel ouvert ; correction déclarée, efficacité non encore
+//  vérifiée ». C'est la ligne qui porte toute la doctrine de R13 : une
+//  CORRECTION DÉCLARÉE n'est pas une EFFICACITÉ VÉRIFIÉE, et les deux ne se
+//  comptent jamais ensemble. Un Mangel dont la correction est déclarée mais
+//  dont personne n'a vérifié l'effet reste OUVERT pour cette ligne.
+// ------------------------------------------------------------
+function punktKontrolle(nichtkonformitaeten, kontrollen) {
+  const def = PROBE_PUNKTE[4];
+  if (!istListe(nichtkonformitaeten)) return nichtBewertet(def.punkt, def.titel, "nichtkonformitaeten");
+  const offen = nichtkonformitaeten.filter((n) => n && n.wirksamkeitGeprueft !== true);
+  const korrigiertOhnePruefung = offen.filter((n) => n.korrekturGemeldet === true);
+  const ohneMassnahme = offen.filter((n) => n.korrekturGemeldet !== true);
+  const geschlossen = nichtkonformitaeten.filter((n) => n && n.wirksamkeitGeprueft === true);
+  const teile = [];
+  if (ohneMassnahme.length) teile.push(`${ohneMassnahme.length} Mangel offen`);
+  if (korrigiertOhnePruefung.length) {
+    teile.push(`${korrigiertOhnePruefung.length} Korrektur gemeldet, Wirksamkeit noch nicht geprüft`);
+  }
+  if (geschlossen.length) teile.push(`${geschlossen.length} mit geprüfter Wirksamkeit`);
+  if (!teile.length) teile.push("Kein Mangel erfasst.");
+  // Une Kontrolle NON LUE ne change pas le jugement du registre, mais elle
+  // s'écrit : un registre vide parce que personne n'a contrôlé n'est pas un
+  // registre vide parce que tout allait bien.
+  const ohneKontrolle = !istListe(kontrollen) ? null : kontrollen.length === 0;
+  return zeile({
+    punkt: def.punkt, titel: def.titel,
+    gedeckt: offen.length === 0 && (ohneKontrolle === false || nichtkonformitaeten.length > 0),
+    ergebnis: ohneKontrolle === true && !nichtkonformitaeten.length
+      ? "Keine Baustellenkontrolle in diesem Zeitraum: kein Mangel bedeutet hier nicht, dass keiner besteht."
+      : teile.join(" · "),
+    quellen: nichtkonformitaeten.map((n) => n.id),
+    gesten: offen.slice(0, 20).map((n) => geste("nichtkonformitaet", n.id, n.korrekturGemeldet === true
+      ? "Korrektur gemeldet, Wirksamkeit nicht geprüft" : "Mangel offen")),
+    zahlen: {
+      gesamt: nichtkonformitaeten.length, offen: ohneMassnahme.length,
+      korrekturGemeldet: korrigiertOhnePruefung.length, wirksamkeitGeprueft: geschlossen.length,
+      kontrollen: istListe(kontrollen) ? kontrollen.length : null,
+    },
+    fehlendeQuelle: istListe(kontrollen) ? null : "kontrollen",
+  });
+}
+
+// ------------------------------------------------------------
+//  ⑥ L'HISTORIQUE.
+//  « Décisions et versions disponibles pour les objets lus ». Cette ligne ne
+//  juge aucune décision : elle dit si l'on POURRAIT les relire. Un historique
+//  vide pour un périmètre où des gestes ont eu lieu est un signal, pas une
+//  conformité.
+// ------------------------------------------------------------
+function punktVerlauf(verlauf) {
+  const def = PROBE_PUNKTE[5];
+  if (!istListe(verlauf)) return nichtBewertet(def.punkt, def.titel, "verlauf");
+  return zeile({
+    punkt: def.punkt, titel: def.titel,
+    gedeckt: verlauf.length > 0,
+    ergebnis: verlauf.length
+      ? `${verlauf.length} Eintrag/Einträge zu den gelesenen Objekten verfügbar`
+      : "Kein Verlaufseintrag zu den gelesenen Objekten: Entscheidungen und Versionen sind hier nicht nachlesbar.",
+    quellen: verlauf.map((e) => e && (e.id || e.ref)).filter(Boolean).slice(0, 50),
+    zahlen: { gesamt: verlauf.length },
+  });
+}
+
+/**
+ *  L'EXAMEN COMPLET.
+ *
+ *  @param ziel      `{ art, id, bezeichnung }` — l'objet nommé (une AKTE).
+ *  @param zeitraum  `{ von, bis }` en jours ISO, ou `null`.
+ *  @param quellen   ce que l'hôte a lu, chaque clé pouvant être `null` pour
+ *                   « pas lue » :
+ *                     schichten           [{ sid, tag, festgestellt }]
+ *                     lnDeckung           [{ sid, lnId, status }]
+ *                     qualifikationen     [{ personId, dokumentId, gueltigAmTag, spaetEingegangen }]
+ *                     einweisungen        [{ sid, nachweisId }]  (`null` = absente, absent = inconnue)
+ *                     kontrollen          [{ id }]
+ *                     nichtkonformitaeten [{ id, korrekturGemeldet, wirksamkeitGeprueft }]
+ *                     verlauf             [{ id }]
+ *  @param jetzt     l'horodatage, passé par l'appelant : un banc ne lit
+ *                   jamais l'horloge.
+ *
+ *  Rend `{ art, modellVersion, ziel, zeitraum, erstelltAm, erstelltVon,
+ *  zeilen, bilanz, befunde }`. `befunde` est la forme que
+ *  `nachweisPaketErstellen` attend : le paquet ne réinterprète rien.
+ */
+export const PROBE_ART = "josan-audit-probe";
+export const PROBE_MODELL_VERSION = 1;
+
+export function auditProbe({ ziel = null, zeitraum = null, quellen = null, erstelltVon = null, jetzt = null } = {}) {
+  const art = txt(ziel && ziel.art);
+  const id = txt(ziel && ziel.id);
+  if (!art || !id) throw new Error("Audit-Probe: Ziel fehlt (art und id).");
+  // `quellen` absent n'est PAS un objet vide : c'est « rien n'a été lu », et
+  // les six lignes doivent le dire. Un `|| {}` rendrait la probe muette.
+  const q = quellen && typeof quellen === "object" ? quellen : {};
+  const lesen = (k) => (Object.prototype.hasOwnProperty.call(q, k) ? q[k] : null);
+
+  const zeilen = [
+    punktLeistungen(lesen("schichten")),
+    punktLnDeckung(lesen("schichten"), lesen("lnDeckung")),
+    punktQualifikationen(lesen("qualifikationen")),
+    punktEinweisung(lesen("einweisungen")),
+    punktKontrolle(lesen("nichtkonformitaeten"), lesen("kontrollen")),
+    punktVerlauf(lesen("verlauf")),
+  ];
+
+  const bilanz = {
+    gedeckt: zeilen.filter((z) => z.gedeckt === true).length,
+    offen: zeilen.filter((z) => z.gedeckt === false).length,
+    nichtBewertet: zeilen.filter((z) => z.gedeckt === null).length,
+    gesamt: zeilen.length,
+  };
+
+  return {
+    art: PROBE_ART,
+    modellVersion: PROBE_MODELL_VERSION,
+    ziel: { art, id, bezeichnung: txt(ziel.bezeichnung) || null },
+    zeitraum: zeitraum ? { von: zeitraum.von || null, bis: zeitraum.bis || null } : null,
+    erstelltAm: jetzt || new Date().toISOString(),
+    erstelltVon: txt(erstelltVon) || null,
+    zeilen,
+    bilanz,
+    // Ce que le Nachweis-Paket attend (`befunde`) : le paquet lit `gedeckt`
+    // et recopie le reste. Il ne rejuge rien, et il ne peut donc pas
+    // contredire l'examen.
+    befunde: zeilen.map((z) => ({
+      punkt: z.punkt, ergebnis: z.ergebnis, gedeckt: z.gedeckt,
+      text: z.titel, quellen: z.quellen,
+    })),
+  };
+}
+
+/**
+ *  LE BORDEREAU DES MANQUES : les lignes qui ne sont pas couvertes, dans
+ *  l'ordre du tableau, avec la raison de chacune. C'est ce que l'écran
+ *  affiche sous le paquet et ce que le concept appelle « un bordereau des
+ *  manques » : « Il n'obtient pas un dossier déclaré complet parce que
+ *  l'export a réussi ».
+ */
+export function probeMaengel(probe) {
+  const zeilen = probe && istListe(probe.zeilen) ? probe.zeilen : [];
+  return zeilen
+    .filter((z) => z.gedeckt !== true)
+    .map((z) => ({
+      punkt: z.punkt, titel: z.titel,
+      art: z.gedeckt === false ? "offen" : "nicht_bewertet",
+      ergebnis: z.ergebnis,
+      fehlendeQuelle: z.fehlendeQuelle,
+      gesten: z.gesten,
+    }));
+}
