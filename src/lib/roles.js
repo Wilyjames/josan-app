@@ -371,7 +371,31 @@ export const DISPO_ALLOW={
  //  concept ne les lui donne pas : « il ne donne pas d'ordre ») ;
  //  `matverfolgung`, que le §12 ne nomme pas et que je n'ajoute donc pas.
  //
- //  ET `verlauf`, QUI EST LE SEUL CONFLIT RÉEL DE CETTE LISTE, retiré et rendu
+ //  QUATRE VUES QUE LE §12 PROPOSAIT ET QUE DES DÉCISIONS ANTÉRIEURES FERMENT.
+ //  Je les retire toutes les quatre, et la règle que j'applique est la même à
+ //  chaque fois : le §12 est une section de PROPOSITION écrite le 01.10, pas la
+ //  version 1 du concept qui fait foi, et une proposition n'étend pas un
+ //  cloisonnement décidé. Chacune est rendue à Wilfrid, et chacune est un mot
+ //  dans cette liste s'il la veut.
+ //
+ //   · `entscheidungen` — réservée au master et à la Geschäftsführung ; le
+ //     commentaire de cette matrice dit déjà qu'ouvrir cette vue à un profil de
+ //     plus ferait paraître chez lui le groupe « GESCHÄFTSFÜHRUNG » avec une
+ //     seule entrée, « et le n°60 la réserve à Wilfrid ». Le dessin tient sans
+ //     elle, et même mieux : une règle de la file peut le nommer PROPRIÉTAIRE
+ //     d'un fait (Wortlaut 287) sans qu'il voie la file, et ce sont la
+ //     Geschäftsführung et le Teamleiter qui la lisent par le filtre
+ //     « Qualität ». C'est exactement « il propose, ils voient ».
+ //   · `berichte` — la direction seule, mesuré par `audit.kommunikation-rechte`
+ //     (« gfcockpit et berichte restent à la direction »). Son Aufgabe 8 n'est
+ //     pas perdue : il DÉPOSE son Bericht et le relit par le flux des
+ //     Abteilungen, ce que le banc `agenten-jede-abteilung-meldet` mesure pour
+ //     lui depuis qu'il est dans `KOORD_ROLLEN`.
+ //   · `durchfuehrung` — réservée à ceux qui planifient, surveillent ou paient.
+ //     Sa comparaison du plan et du constat (Aufgabe 6) passe par `plan`, par
+ //     `ln` et par les deux blocs 07 et 08 de la Wochenbilanz, qui disent
+ //     précisément ce qui est sans Leistungsnachweis et sans libération.
+ //   · `verlauf`, et c'était le conflit le plus net, retiré et rendu
  //  à Wilfrid. Le §12 du concept, qui est une section de PROPOSITION écrite le
  //  01.10 et non la version 1 qui fait foi, le donnait au neuvième rang pour
  //  l'analyse de cause. Mais la vue du journal entier est un cloisonnement
@@ -422,11 +446,11 @@ export const DISPO_ALLOW={
  //  vorschlagen » (Wortlaut 287), et le concept §7 le dit aussi, « le QM ne
  //  détermine pas les salaires ».
  // ------------------------------------------------------------
- qm:["postfach",...STATS_BASE.filter((v)=>v!=="postfach"),"projekte","entscheidungen",
-     "ln","durchfuehrung","bestaetigungen","dokumente","schulungen",
+ qm:["postfach",...STATS_BASE.filter((v)=>v!=="postfach"),"projekte",
+     "ln","bestaetigungen","dokumente","schulungen",
      "material","fzliste","unterkunft","fahrgemeinschaft","fuel",
      "lohnauto","loehne",
-     "berichte","msgs","todos","konto","showroom"]};
+     "msgs","todos","konto","showroom"]};
 
 // ------------------------------------------------------------
 //  R06 · « Le validateur des droits accepte des profils qui n'existent que
