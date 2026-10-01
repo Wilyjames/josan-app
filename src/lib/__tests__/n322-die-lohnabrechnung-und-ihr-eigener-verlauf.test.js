@@ -241,6 +241,10 @@ describe("n°322 · UNIT ③ — l'écran legacy pose désormais la même questi
       "x.name===name",
       // — listes bâties sur LEUR PROPRE source : élargir fusionnerait des lignes.
       "e.name===cur", "e.name===n", "e.name===sakName",
+      // — W5 (clause 241, 30.09) : la personne EFFECTIVE d'une autre ligne du
+      //   même Kasten, comparée au nom retiré ; l'id est comparé juste à côté
+      //   (`clean(eff.maId)===id`), le nom n'est que le repli des lignes sans id.
+      "eff.name===n",
       // — ce ne sont pas des hommes : des règles de Zuschlag, des postes de coûts.
       "x.name===KOSTEN_LABEL[KOSTEN_ART.KRAFTSTOFF]", "x.name===z",
     ];

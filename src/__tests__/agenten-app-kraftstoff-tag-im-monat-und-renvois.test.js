@@ -109,22 +109,27 @@ describe("Q23 · le carburant se range par jour, pas par le lundi", () => {
 // ------------------------------------------------------------
 describe("renvoi (b) · le retrait d'une Schicht se notifie par ID", () => {
   it("`meldeEntfernt` prend l'id, et `maByName` n'est plus qu'un repli", () => {
-    expect(APP).toContain("const meldeEntfernt=(bi,pi,d,altName,altId)=>{");
+    // 30.09.2026 (W5, clauses 241/242) : un troisième argument, le MOTIF du
+    // retrait (`entzugGrund`) ; l'id voyage toujours en cinquième position.
+    expect(APP).toContain("const meldeEntfernt=(bi,pi,d,altName,altId,grund)=>{");
     expect(APP).toContain("const id=clean(altId)||maByName(data.stammdaten,clean(altName))?.id;if(!id)return;");
     // L'ancienne ligne — le nom seul — n'existe plus.
     expect(APP).not.toContain("const id=maByName(data.stammdaten,clean(altName))?.id;if(!id)return;");
   });
 
   it("les quatre appelants transmettent l'identifiant", () => {
-    // (1) la cellule jugee par `zellenEntscheidung`, qui rend deja `entferntId`
-    expect(APP).toContain("meldeEntfernt(bi,pi,d,e.entfernt,e.entferntId);");
+    // 30.09.2026 (W5, clause 241 ①) : les quatre appelants passent par la
+    // personne EFFECTIVE de la cellule (`effektiveZelle` : abgerechnet || gemeldet),
+    // nom ET id ; la règle (l'id voyage) est la même, la forme a changé.
+    // (1) le changement de personne dans la cellule, avec le motif du retrait
+    expect(APP).toContain("meldeEntfernt(bi,pi,d,p.name,p.maId,entzugGrund(wechsel));");
     // (2) la corbeille de la cellule
-    expect(APP).toContain("meldeEntfernt(bi,pi,d,zelle.gemeldet,clean(zelle.maId)||clean(zelle.abMaId));");
+    expect(APP).toContain("meldeEntfernt(bi,pi,d,eff.name,eff.maId);");
     // (3) la desactivation d'un jour entier
     expect(APP).toContain("betroffen.forEach(x=>meldeEntfernt(bi,x.pi,d,x.nm,x.id));}");
-    expect(APP).toContain("id:clean(p.perDay[d]&&(p.perDay[d].maId||p.perDay[d].abMaId))})).filter(x=>x.nm);");
+    expect(APP).toContain("return{pi,nm:eff.name,id:eff.maId};}).filter(x=>x.nm);");
     // (4) la suppression d'un bloc
-    expect(APP).toContain("if(nm)meldeEntfernt(bi,pi,d,nm,clean(p.perDay[d]&&(p.perDay[d].maId||p.perDay[d].abMaId)));});");
+    expect(APP).toContain("if(eff.name)meldeEntfernt(bi,pi,d,eff.name,eff.maId);});");
     // Plus AUCUN appel a quatre arguments ne subsiste.
     expect(APP.match(/meldeEntfernt\([^)]*\)/g).filter((c) => c.split(",").length < 5 && !c.includes("=>"))).toEqual([]);
   });

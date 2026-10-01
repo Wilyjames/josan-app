@@ -6024,6 +6024,37 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    de la maison reste : l'app calcule, signale et propose, rien n'est inventé,
    l'humain décide et son choix se trace.]
 
+« 1. selon ton vorschlag  2. selon ton vorschlag , 3.selon ton vorschlag . 4. teamleiter , geschaftführen , administrateur » (30.09.2026, au soir, Wilfrid, CEO, répondant aux quatre points que la revue premium du 30.09 lui laissait : les onglets des Leistungsnachweise sur cinq lignes à 375 px ; le champ de fichier natif du Bericht-Leser ; les libellés coupés de la barre mobile ; qui donne la libération QM du modèle de Kontrolle, et où l'enregistrer dans l'app)
+
+[→ (270) LES QUATRE DÉCISIONS DE LA REVUE PREMIUM DU 30.09. Pour les trois
+   premiers points, la revue n'avait écrit que le constat : la proposition
+   est formulée sur ce que la maison fait déjà, puis appliquée.
+   ① LES ONGLETS DES LEISTUNGSNACHWEISE. Au téléphone (sous 430 px), une
+   seule ligne qui défile dans son cadre, comme les filtres des Aufgaben ;
+   l'onglet ouvert est ramené dans le cadre quand il change, par un doigt,
+   par la cloche ou par un lien de l'écran, et seule la rangée défile, jamais
+   la page. Au bureau, rien ne change.
+   ② LE CHAMP DE FICHIER DU BERICHT-LESER. Un bouton de la maison
+   (« Dateien wählen ») ouvre le champ du navigateur, qui reste caché pour
+   recevoir les fichiers ; les fichiers choisis se lisent dessous, chacun
+   avec son nom, et un refus dit toujours son motif.
+   ③ LES LIBELLÉS DE LA BARRE MOBILE. Le libellé entier, sur deux lignes au
+   plus, coupé à la césure de la langue de l'app, sans points de
+   suspension. La règle n°60 interdit de raccourcir un libellé du menu : il
+   n'est donc pas raccourci. Les deux lignes restent réservées, pour que la
+   barre garde sa hauteur quelle que soit la vue ouverte.
+   ④ LA QM-FREIGABE DU MODÈLE DE KONTROLLE est donnée par le Teamleiter, la
+   Geschäftsführung et l'Administrator (le domaine « qm_freigabe » de la
+   matrice, que la Geschäftsführung règle comme les autres). Elle
+   s'enregistre dans l'app, dans l'écran de la Kontrolle, pour UNE version
+   du modèle, avec le jour et la personne ; elle se retire avec un motif ;
+   les deux gestes passent au Verlauf et sonnent chez la Geschäftsführung et
+   le Teamleiter. Un Kontrollbogen préparé après elle n'a plus le manque
+   obligatoire « QM-Freigabe der Vorlage » : il part dans l'app et s'y
+   signe ; un bogen préparé avant elle se prépare à nouveau. C'est la
+   première pièce du processus « Freigabe » du registre QM que le concept DB
+   nomme (R11 et R14).]
+
 « ajoute a mon concept le 4. et le 5..et execute le » (30.09.2026, au soir, Wilfrid, CEO, en réponse aux cinq améliorations proposées pour le concept Unterkunft et Tankgeld, docs/KONZEPT-UNTERKUNFT-TANKGELD-2026-09-30.md) « les agnet sont tomber acouse de lalimite du nutzung par de ram.j ai tt fermer .va y » (même soir, Wilfrid)
 
 [→ (271) DEUX AJOUTS AU CONCEPT UNTERKUNFT ET TANKGELD, À EXÉCUTER.
@@ -6079,3 +6110,56 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    fenêtre. Le concept smart à dix-sept dimensions n'est pas visé : ses sept
    premières ont été gardées par Wilfrid (« je garde les 7 ») et les dix
    suivantes ajoutées sur son ordre (« mais ajoute d autre »).]
+
+« je vais me connecter tout a l heure dans mon autre compte..et continuer le travail fait sur toutes les fenetres...donc il faut peut etre commité...tout ce qui ce fait tout les concept et les update...comit ou fait tout pour que de mon autre compteje peux tout continuer ou tu as arreter » (01.10.2026, vers 00h00, Wilfrid, CEO)
+
+[→ (275) TOUT EST COMMITÉ ET POUSSÉ POUR LA REPRISE DEPUIS L'AUTRE COMPTE.
+   La tête v2-socle, les branches des agents en vol et celles des fenêtres
+   voisines sont poussées sur origin ; les missions, les scripts de fusion
+   et la chaîne de déploiement quittent le dossier temporaire de la session
+   pour le dépôt (docs/AUTOPILOT/REPRISE-2026-10-01.md et son dossier) ;
+   un document de reprise dit où chaque chantier s'est arrêté, ce qui est
+   en ligne, ce qui attend une décision. Rien ne reste dans une mémoire de
+   session que l'autre compte ne verrait pas.]
+
+« ds le dossier de reprise tout ces concept doive etre executer » (01.10.2026, vers 04h55, Wilfrid, CEO, après la liste des sept concepts donnés le 30.09 à la fenêtre 1 : LN digital et signature, Leistungsnachweis-Postfach, lettre DB du 29.09, Datencenter source unique, app smart à dix-sept dimensions, Josan entreprise vivante, les sept dimensions concret)
+
+[→ (276) TOUS LES CONCEPTS DONNÉS LE 30.09 S'EXÉCUTENT, ET LE DOSSIER DE
+   REPRISE EN PORTE LE PLAN. Chacun des sept concepts (et les deux passés par
+   la fenêtre 1 : Unterkunft et Tankgeld, Qualitätsmanager une fois le profil
+   décidé) a dans docs/AUTOPILOT/REPRISE-2026-10-01 ses missions, jusqu'au
+   dernier palier : LN digital (L4, L5, L6), Postfach (L3 et ses paliers
+   suivants), DB (S5 et G1 : registre des non-conformités, Nachweis-Paket,
+   texte de la déclaration du 13.10), Datencenter (K1 à K3), entreprise
+   vivante et sept dimensions (S1 à S8), smart dix-sept dimensions (S9 à
+   S12 pour les dimensions 8 à 17). Les versions 1 font foi (274) ; l'ordre
+   des vagues est celui du workflow de reprise ; chaque vague fusionnée passe
+   par la chaîne et se déploie (265).]
+
+« modifie biensur que je veux continuer les concepts enleve le tagesbericht » (01.10.2026, vers 05h10, Wilfrid, CEO, à propos des premiers messages à coller dans les fenêtres rouvertes : la fenêtre 5 « Profil Qualitätsmanager » et la fenêtre 6 « Tagesbericht »)
+
+[→ (277) LES CONCEPTS CONTINUENT, LE TAGESBERICHT EST RETIRÉ. Le concept du
+   profil Qualitätsmanager se continue comme les autres (fenêtre 5 : le
+   concept est mené à son terme et sa mission d'exécution est écrite ; la
+   création du profil dans la matrice reste la décision de Wilfrid, à lui
+   poser avec la matrice des droits proposée). La fenêtre « Tagesbericht »
+   n'est pas rouverte : sa liste des dix-huit updates est reprise dans le
+   dossier (UPDATES-18-ETAT.md), rien d'autre n'en reste à faire.]
+
+« @"C:\Users\wilfr\josan-app\docs\AUTOPILOT\REPRISE-2026-10-01\PREMIERS-MESSAGES.md" execute » (01.10.2026, vers 05h15, Wilfrid, CEO, dans une fenêtre neuve de l'autre compte, le fichier des premiers messages des fenêtres rouvertes joint à l'ordre)
+
+[→ (278) UNE SEULE FENÊTRE EXÉCUTE LES PREMIERS MESSAGES, ET C'EST CELLE DE
+   L'INTÉGRATEUR. La fenêtre ouverte le 01.10 à 05h15 dans le dépôt principal
+   sur v2-socle prend le rôle de la fenêtre 1 (« JOSAN prompt updates ») et
+   exécute son message : le Wortlaut tenu mot pour mot, les missions, les
+   agents Opus 5 en arbres séparés deux à la fois, la fusion, les bancs et
+   les instruments, la chaîne, le déploiement des deux mondes, l'empreinte
+   servie. Les fenêtres 2, 3, 4 et 5 ne sont pas rouvertes : aucune autre
+   session ne tourne sur cette machine. Leur reste à faire passe donc à la
+   fenêtre 1, qui vérifie elle-même les deux WIP non vérifiés (fenêtre 2,
+   15c37d97, Unterkunft et Tankgeld ; fenêtre 4, 775f03c4, QM-Freigabe de la
+   Kontrolle) avant de les fusionner, pose le bouton « Nachweis-Paket » de la
+   fenêtre 3 par la mission S5 (un seul bouton), mène le concept du profil
+   Qualitätsmanager à son terme et écrit la mission QM1 (fenêtre 5). Rien de
+   ce qui appartient à Wilfrid ne se décide : ni la création du profil dans
+   roles.js, ni les droits, ni la conception, ni la production.]

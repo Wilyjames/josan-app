@@ -95,7 +95,10 @@ describe("K-1907 · le miroir : la boite rendue porte bien ce que le jugement li
 
   it("la boite est un dialogue modal, avec un champ de saisie", () => {
     expect(html).toMatch(/role="dialog"/);
-    expect(html).toMatch(/class="modal-bg"/);
+    // 30.09.2026 : `frage-bg` s'ajoute, qui pose la question au-dessus du
+    // voile de la phase C (styles.js, .modal-bg.frage-bg) ; l'enveloppe reste
+    // `.modal-bg` avec son rôle, que le jugement lit.
+    expect(html).toMatch(/class="modal-bg frage-bg"/);
     expect(html).toMatch(/<textarea/);
   });
 

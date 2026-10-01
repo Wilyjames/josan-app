@@ -2559,6 +2559,20 @@ button.kf-item-z-klick:hover .kf-spring{opacity:.9}
 .ln-verlauf{display:flex;flex-direction:column;gap:2px}
 .ln-vrow{display:flex;align-items:center;gap:10px;padding:8px 2px;border-bottom:1px solid ${C.lineSoft};font-size:var(--fs-md)}
 .seg2.wrap{flex-wrap:wrap}
+/* 30.09.2026 · Wortlaut 270 ① — LES ONGLETS DES LEISTUNGSNACHWEISE TIENNENT
+   SUR UNE LIGNE AU TELEPHONE. La revue premium du 30.09 les a photographies
+   a 375 px sur cinq lignes, avant le moindre contenu. Sous 430 px la rangee
+   defile dans son cadre, comme les filtres des Aufgaben (.aufg-filter), et
+   l ecran ramene l onglet ouvert au milieu (LnManagementView, reiterRef).
+   Le selecteur porte trois classes parce que deux regles plus fortes ou
+   plus tardives l emporteraient sinon : .seg2.wrap juste au-dessus, et
+   .seg2 button{flex:1 1 auto} du bloc telephone. Au bureau, rien ne
+   change : la rangee revient a la ligne comme avant. */
+@media(max-width:430px){
+ .seg2.wrap.ln-reiter{flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-x:contain;
+  scrollbar-width:thin;max-width:100%}
+ .seg2.wrap.ln-reiter>button{flex:none}
+}
 [data-theme=dark] .ln-card{background:#151B24;border-color:#232C39}
 [data-theme=dark] .ln-panel{background:#1B222D;border-color:#2E3947}
 [data-theme=dark] .ln-card-t,[data-theme=dark] .ln-panel-t{color:#D8DFE9}
@@ -4522,8 +4536,11 @@ tr.klickbar:focus-visible{outline:2px solid ${C.amber};outline-offset:-2px}
 .datum-feld input[type=date]{color:transparent;caret-color:transparent;background:transparent;width:100%;cursor:pointer;font-variant-numeric:tabular-nums}
 .datum-feld input[type=date]{border:0;outline:none;box-shadow:none;padding:0;margin:0;font:inherit;min-height:44px;appearance:none;-webkit-appearance:none} /* 04.09 (16 h 10, Porte #3 a9-r08) : la cible du doigt est l input, pas le wrapper — 44 px sur lui aussi */ /* l input interieur : ni bordure ni hauteur propres — le wrapper .inp les porte */
 /* The native control fills the frame instead of adding its height to the frame's padding. */
-.datum-feld.inp input[type=date]{position:absolute;inset:0;width:100%;height:100%;min-height:0;
+.datum-feld.inp input[type=date]{position:absolute;inset:0;width:100%;height:100%;min-height:44px;
   min-width:0;padding:0;padding-inline:inherit;border-radius:inherit;box-sizing:border-box}
+/* 01.10.2026 : min-height 44px et non 0 — l'input absolu remplit un cadre qui fait déjà 44 px,
+   la valeur ne change rien à l'écran ; mais la cible du doigt se MESURE sur l'input (loi du
+   pouce, banc F2 ⑥ à 375 px), et « 100 % d'un parent » ne se calcule pas hors navigateur. */
 .datum-feld input[type=date]:focus{color:inherit;background:#fff}
 .datum-feld input[type=date]::-webkit-calendar-picker-indicator{opacity:0;cursor:pointer}
 .datum-feld input:focus ~ .datum-anzeige,.datum-feld input:focus ~ .datum-icon{opacity:0}
@@ -6596,6 +6613,12 @@ input[type=month].inp{width:calc(15ch + 44px)}
      vivaient EN LIGNE dans le JSX — des paddings hors echelle que personne
      ne pouvait relire ni reprendre en theme sombre. */
 .frage-box{max-width:460px;width:92vw}
+/* 30.09.2026 — LA QUESTION AU-DESSUS DE TOUT VOILE DE CONTENU. Elle vivait
+   au niveau de .modal-bg (50) : le voile de la phase C (60), l apercu d un
+   fichier (120) et .k2-modal (1000) la couvraient, et la question posee
+   depuis eux restait derriere, invisible. Elle passe au-dessus d eux, et
+   reste sous le tiroir du telephone et ses voiles (8500 et plus). */
+.modal-bg.frage-bg{z-index:1100}
 .frage-b{padding:var(--sp-1) 22px 0}
 .frage-t{margin:var(--sp-2) 0 0;font-size:var(--fs-lg);line-height:1.5}
 .frage-det{margin-top:var(--sp-3);white-space:pre-line}
@@ -8400,6 +8423,13 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .kvb-e-grund{color:${C.slate};font-size:var(--fs-sm)}
 .kvb-akt{display:flex;gap:8px;flex-wrap:wrap}
 .kvb-akt>button{min-height:44px}
+/* Wortlaut 270 ④ : les gestes de la QM-Freigabe, sous le Vorlagenstand. Une
+   rangee a elle, et non .kvb-akt : celle-ci est le PIED de l ecran (filet,
+   rembourrage, bande collee au bas), et le geste de l ecran reste
+   « Kontrollbogen vorbereiten ». Libérer est un acte rare du QM : un bouton
+   secondaire, a sa largeur au bureau, sur la ligne au pouce. */
+.kvb-freigabe{display:flex;gap:8px;flex-wrap:wrap;margin-top:8px}
+.kvb-freigabe>button{min-height:var(--tap)}
 /* L'apercu du document vit dans son propre cadre : .dka apporte deja le sien,
    on ne lui en ajoute pas un second. */
 .kvb-dok{padding-top:14px}
@@ -8410,6 +8440,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
   .kvb-label{flex:1 1 auto}
   .kvb-akt,.kvb-wahl{flex-direction:column;align-items:stretch}
   .kvb-akt>button,.kvb-wahl .chip-pick{width:100%;justify-content:center}
+  .kvb-freigabe>button{width:100%;justify-content:center}
   .kvb-tage{display:grid;grid-template-columns:1fr;gap:6px}
   .kvb-tag{width:100%}
 }
@@ -9013,7 +9044,24 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .mobbar button.on{color:var(--akzent)}
 .mobbar button .mobbar-n{min-width:16px;padding:0 4px;border-radius:var(--r-voll);
  background:var(--st-gefahr);color:var(--st-voll-tx);font-size:var(--t-mikro);font-weight:var(--fw-zahl)}
-.mobbar button span{max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 30.09.2026 · Wortlaut 270 ③ — LE LIBELLE ENTIER, PLUS DE POINTS DE
+   SUSPENSION. La revue premium du 30.09 lisait « Entscheid… » et
+   « Zahlen-C… » : a 375 px un bouton laisse 71 px au texte, et 40 des 63
+   libelles allemands du menu en demandent plus. La regle n°60 interdit de
+   les raccourcir. Le libelle passe donc sur deux lignes, coupe a la cesure
+   de la langue de l app (hyphens lit le lang de la page, que i18n.js pose a
+   chaque changement de langue) ; un navigateur sans dictionnaire pour
+   cette langue coupe le mot sans trait plutot que d en cacher la fin. Les
+   deux lignes sont TOUJOURS reservees : la barre garde sa hauteur quand la
+   vue ouverte change, et les pictogrammes restent sur une meme ligne. Les
+   deux lignes restent un plafond : seul un libelle qui en demanderait
+   trois (quelques longues phrases en francais et en roumain) perd sa fin,
+   et il la perd en fin de seconde ligne, jamais au milieu de son premier
+   mot. La barre mesure 61,5 px et .mobbar-platz lui en reserve 64. */
+.mobbar button span{max-width:100%;overflow:hidden;white-space:normal;text-align:center;
+ -webkit-hyphens:auto;hyphens:auto;overflow-wrap:anywhere;
+ display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
+ min-height:calc(2em * var(--lh-eng))}
 
 /* -- 11 bis · LE PIED D ACTIONS D UN ECRAN. Sur ordinateur, une rangee
       alignee a droite au bout du formulaire ; au telephone, une colonne
@@ -11163,7 +11211,11 @@ input[type=month].inp{width:calc(15ch + 44px)}
       garde SA ligne et SA phrase : un bandeau unique dirait « une erreur »
       sans dire laquelle. -- */
 .blr-neu{margin-top:var(--sp-3)}
-.blr-neu .inp[type=file]{min-height:var(--tap);padding:var(--sp-2)}
+/* Wortlaut 270 ② (30.09) : le champ natif du navigateur laisse la place au
+   bouton de la maison. Le champ reste pour recevoir les fichiers, hors de la
+   vue ; le bouton garde sa largeur au bureau et prend la ligne au pouce. */
+.blr-datei-in{display:none}
+.blr-neu .blr-datei-knopf{min-height:var(--tap);align-self:flex-start}
 .blr-entwurf{margin-top:var(--sp-2)}
 .blr-entwurf-n{flex:1;min-width:0;overflow:hidden;text-overflow:ellipsis;
  white-space:nowrap}
@@ -11232,6 +11284,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .blr-aufg-wahl{min-width:0;width:100%}
  .blr-aufg-akt button{width:100%}
  .blr-neu-akt button{width:100%}
+ .blr-neu .blr-datei-knopf{align-self:stretch}
  .blr-hist-z{min-width:0}
  .blr-griff{display:none}
  .blr-befehle{flex-direction:column;align-items:stretch;

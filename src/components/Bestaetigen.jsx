@@ -66,8 +66,14 @@ export default function Bestaetigen({
     catch { setKopiert(false); }
   };
 
+  // 30.09.2026 — LA QUESTION PASSAIT SOUS LE VOILE QUI LA POSAIT. Le voile de
+  // la phase C (.phc-voile, z 60 depuis le 29.09) couvre .modal-bg (z 50) :
+  // « In der App senden », « Neue Version anlegen », un changement d'état de
+  // DokumentAnsicht, et la QM-Freigabe de la Kontrolle ouvraient leur question
+  // DERRIÈRE lui, invisible et sans réponse possible (mesuré au navigateur,
+  // Wortlaut 270 ④). `frage-bg` la pose au-dessus de tout voile de contenu.
   return (
-    <div className="modal-bg" role="dialog" aria-modal="true"
+    <div className="modal-bg frage-bg" role="dialog" aria-modal="true"
       onClick={(e) => !geheimnis && e.target === e.currentTarget && onAbbrechen && onAbbrechen()}>
       <div className="modal frage-box">
         <div className="modal-h">

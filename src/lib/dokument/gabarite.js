@@ -72,6 +72,23 @@ function lnwBlaetterAusDokument(dok) {
 }
 
 /**
+ *  30.09.2026 · Wortlaut 270 ④ — LA QM-FREIGABE TELLE QUE LA FEUILLE L'A
+ *  PRÉPARÉE. Un Kontrollbogen préparé sous une libération porte le champ
+ *  `qm_freigabe` (« Version 2.0 · 30.09.2026 · Name », lib/kontrolle.js) ;
+ *  préparé sans elle, il porte le manque du même nom. On relit LE DOCUMENT,
+ *  jamais le magasin d'aujourd'hui : une feuille réimprimée demain dit ce qui
+ *  était vrai quand elle a été préparée. Ce gabarit valait toujours
+ *  `kontrolleGabarit(null)` : chaque Kontrollbogen rangé se serait imprimé
+ *  « QM-Freigabe offen », libération ou non.
+ */
+function kontrolleFreigabeAusDokument(dok) {
+  const f = dok && dok.felder ? dok.felder.qm_freigabe : null;
+  const wert = f && typeof f === "object" ? txt(f.wert) : txt(f);
+  const m = /^Version\s+(\S+)/.exec(wert);
+  return m ? { version: m[1] } : null;
+}
+
+/**
  *  Le gabarit d'un document rangé, ou `null` quand son modèle n'est pas
  *  connu ici. `null` n'est jamais remplacé par un gabarit « générique » :
  *  un papier imprimé sur le mauvais modèle serait un autre document.
@@ -80,7 +97,7 @@ export function gabaritFuerDokument(dok) {
   const v = txt(dok && dok.vorlage);
   if (!v) return null;
   if (v === CHECKLISTE_VORLAGE) return checklisteGabarit(jahrDesZeitraums(dok));
-  if (v === KONTROLLE_VORLAGE_ID) return kontrolleGabarit(null);
+  if (v === KONTROLLE_VORLAGE_ID) return kontrolleGabarit(kontrolleFreigabeAusDokument(dok));
   const typ = LNW_TYP_VON_ID[v];
   if (typ) {
     const blaetter = lnwBlaetterAusDokument(dok);

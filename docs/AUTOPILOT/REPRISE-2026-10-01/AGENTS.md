@@ -1,0 +1,48 @@
+# Les agents : état, branches, et comment les réveiller depuis un autre compte
+
+Règles de tous les agents (missions dans `missions/`) : Opus 5 (`model: 'claude-opus-5'`), arbre séparé (`isolation: 'worktree'`), jamais `git push`, commits fréquents en français, WIP nommé si une limite approche, jamais `src/legacy/App.jsx` sauf les intégrateurs (I1, I2) ou la fenêtre 1 qui pose les lignes que l'agent écrit dans son rapport (avant / après, mesurées), aucune donnée personnelle (noms inventés « … Muster », « … Beispiel », chantier « Musterstadt »), gardes jamais affaiblies, `x || {}` interdit, `null` ≠ `[]`, S38, six langues, Gate Sweep zéro rouge, bancs ciblés seulement (RAM 7,2 Go : deux agents à la fois, rien sous 500 Mo libres). Le plafond de dépense mensuel a coupé trois agents le 01.10 vers 00h05 ; il se remet à zéro à 3h30 (Europe/Berlin).
+
+## Réveiller un agent coupé
+1. `git fetch origin` ; la branche de l'agent est sur origin (tableau ci-dessous).
+2. Ouvrir un arbre : `git worktree add C:\Users\wilfr\AppData\Local\Temp\<nom> <branche>` (ou réutiliser `.claude/worktrees/<id>` s'il existe encore : ces dossiers sont dans le dépôt principal, hors git, et peuvent avoir disparu sur une autre machine).
+3. Lancer un agent avec la mission d'origine PLUS cette consigne de reprise : « Tu reprends l'agent <X> exactement où il s'est arrêté : lis `git log -5` et `git show --stat HEAD` de ta branche (le dernier commit est un WIP posé par l'intégrateur, non vérifié), relis ta mission en entier, vérifie l'état des bancs ciblés de ta région, puis continue. Fusionne d'abord `origin/v2-socle` dans ta branche (union sur i18n.auto.js et styles.js, dédoublonner, postcss). Jamais de push. » Le script de workflow correspondant est dans `workflows/` (constante `S` = dossier des missions dans le dépôt).
+4. À la livraison : rapport structuré (branche, sha, fichiers, bancs, api, offen, resume) ; la fenêtre 1 fusionne (merge-tree d'abord), rejoue bancs et instruments, régénère les JSON, pousse.
+
+## État au 01.10, 00h20
+
+| Agent | Mission | Branche (origin) | Sha | État et reste |
+|---|---|---|---|---|
+| L2 | `mission-l2-ln-digital.md`, `mission-l2-reprise.md` | `worktree-wf_d87d08a6-cf5-1` | 18d4b99d | LIVRÉ, fusionné (814bf4b1). Rapport `docs/AUTOPILOT/PHASE-L/RAPPORT-L2.md`, cinq décisions pour Wilfrid. |
+| W5 | `mission-w5-reprise-2.md`, `mission-w5-reprise-3.md` | `worktree-wf_10be9656-cf4-1` | 3371a662 | LIVRÉ, fusionné (808cf5a3). Ouvert : registre `abbildung-seiten.json` (décision Wilfrid) ; banc de source qui parse chaque écran ajouté. |
+| M1 | `mission-m1-sakra-mappe-unterschrift.md` (+ nachtrag : fil `onZurueckAnManager`) | `worktree-wf_10be9656-cf4-2` | 48577cb0 | LIVRÉ, fusionné (80b16ddf), ses quatre gestes posés dans App.jsx (953fa6d6). Ouvert : preuve d'écran sur staging (pad, Mappe qui se retire, LNW à 375 px, retour au manager) ; Postfach du Mitarbeiter (263 ③, mission à part) ; partage WhatsApp tracé ou non (Wilfrid) ; `sakra-mappe.js` derrière `faul`. |
+| L3 | `mission-l3-ln-postfach.md` (paliers 1 et 2 du concept Postfach enrichi) | `worktree-wf_ec874c74-53e-1` | 51a21547 (WIP) | COUPÉ. Commits : 08f87376 (palier 1, source unique), b7b166e1 (paliers 1 et 2 : portes du rangement et du contrôle), bdf5e3e7 (banc de chaîne contre le vrai storage.js), c9ee436a (écran du Postfach et même lecture dans le Baustellen-Postfach), 51a21547 WIP (section LN du Baustellen-Postfach, banc de rendu `wortlaut-266-postfach-rendu`, registre des écrans, WORTLAUT-ABDECKUNG). Reste : finir l'écran et le banc de rendu, les quatre tris (Tag/Woche/Monat/Jahr), la lecture « Deckung », l'inscription au registre des écrans, le rapport ; la convergence avec `dokumentLeser` (K0) à la fusion. |
+| I1 | `mission-i1-lohn-e2-e4.md` | `worktree-wf_10be9656-cf4-3` | 892d0e47 (WIP) | COUPÉ. E4 câblé dans App.jsx (8d1a2a52, update 16, Wortlaut 222) ; WIP : `Zeiterfassung.jsx`, `styles.js`. Reste : E2 (ce que la mission nomme), vérification, rapport. Base ancienne (e21fc26c) : fusionner v2-socle d'abord. |
+| I2 | `mission-i2-ln-material-verwaltung-e3-f1-w7.md` | `worktree-wf_10be9656-cf4-4` | fc104f0f (WIP) | COUPÉ. E3 câblé (d60514a0, update 11 : le LN-Dossier entre dans l'écran) ; WIP : F1 (Material) dans App.jsx et `material/index.js`, i18n. Reste : F1, W7, vérification, rapport. Base c641de80 : fusionner v2-socle d'abord. |
+| L4 | `mission-l4-ln-vertrauensdossier.md` (+ nachtrag : six optimisations), `workflows/workflow-l4.js` | aucune | aucun | JAMAIS LANCÉ (RAM). Palier 2 du concept LN digital : libération explicite « Bereit zur Unterschrift », version distribuée conservée, contrat de complétude par modèle, preuves serveur et idempotence, demandes de correction, responsable de collecte, événements de circulation, `dokumentDimensionen`. |
+| S1 | `mission-s1-pflichten-und-deckung.md` | aucune | aucun | JAMAIS LANCÉ. Registre des obligations et couverture (concept « entreprise vivante » v1, §4, §5, §14 étape 2, §15). |
+| S2 | `mission-s2-vorschau-ablauf.md` | aucune | aucun | JAMAIS LANCÉ. Vorschau : pièce à échéance → vacations affectées, Bedarfsprognose (concept concret v1 §2, entreprise vivante §8). |
+| S3 | `mission-s3-kette-abwesenheit.md` | aucune | aucun | JAMAIS LANCÉ. Handlungskette « Ersatz vorbereiten » (concret v1 §6, entreprise vivante §10). |
+| S4 | `mission-s4-kompass-nicht-erhalten.md` | aucune | aucun | JAMAIS LANCÉ. Kompass par rôle et « Nicht erhalten » depuis la Mappe (concret v1 §5, entreprise vivante §9). |
+| S5 | `mission-s5-audit-probe-nachweis-paket.md` | aucune | aucun | ÉCRIT (01.10, 04h30), jamais lancé. Audit-Probe et Nachweis-Paket (concret v1 §7, entreprise vivante §7 et §12, DB R13/R16), sur K0. |
+| S6 | `mission-s6-erfahrungsgedaechtnis.md` | aucune | aucun | ÉCRIT, jamais lancé. Leçons et statistiques avec périmètre (concret v1 §4, entreprise vivante §11). |
+| S7 | `mission-s7-machbarkeit-pruefen.md` | aucune | aucun | ÉCRIT, jamais lancé. « Machbarkeit prüfen » pur, options A/B/C, variante tracée (concret v1 §1, entreprise vivante §8). |
+| S8 | `mission-s8-faktenraum-assistent.md` | aucune | aucun | ÉCRIT, jamais lancé. Faktenraum et formulation déterministe en six langues, sans modèle (concret v1 §3, entreprise vivante §11). |
+| L3, I1, I2 (reprise) | `mission-l3-reprise.md`, `mission-i1-reprise.md`, `mission-i2-reprise.md` | leurs branches | leurs WIP | Missions de REPRISE écrites : reset sur la branche, lecture du WIP, fusion de v2-socle d'abord, puis la mission d'origine. |
+| L5 | `mission-l5-kundenmodus.md` | aucune | aucun | ÉCRIT (01.10, 05h). Le mode client dans MaDokument (LN digital v1 §3.5, Wortlaut 260, 263 ④). |
+| L3b | `mission-l3b-postfach-folgepaliers.md` | aucune | aucun | ÉCRIT. Postfach v1 §7 à §13 (radar des LN attendus, file commune, raisons, gestes, vues et droits, passerelle, scène). |
+| K1 | `mission-k1-datencenter.md` | aucune | aucun | ÉCRIT. Datencenter v3 phase K1 (modèle, migration en fichier, portes, semis, passerelle). |
+| G1 | `mission-g1-db-erklaerung.md` | aucune | aucun | ÉCRIT. Texte de la déclaration DB du 13.10 pour Wilfrid, matrice preuve ↔ exigence, missions de la phase G. |
+| L6 | `mission-l6-offline-ln.md` | aucune | aucun | ÉCRIT. LN digital palier 4, hors ligne (stockage local conçu d'abord). |
+| S9 | `mission-s9-echtzeit-resilienz.md` | aucune | aucun | ÉCRIT. Smart dimensions 8 (temps réel, « Ich bin da », Notfall) et 14 (résilience). |
+| S10 | `mission-s10-wissen-sprache-fuersorge.md` | aucune | aucun | ÉCRIT. Smart dimensions 9, 10, 12. |
+| S11 | `mission-s11-kunden-finanz.md` | aucune | aucun | ÉCRIT. Smart dimensions 11 et 13. |
+| S12 | `mission-s12-hygiene-vernetzung-nachhaltigkeit.md` | aucune | aucun | ÉCRIT. Smart dimensions 15, 16, 17. |
+
+**Script prêt** : `workflows/workflow-reprise-01-10.js` (onze vagues : A = L3 reprise + L4 ; B = I1 + I2 reprise ; C = S1 + S2 ; D = S3 + S4 ; E = S5 + S6 ; F = S7 + S8 ; G = L5 + L3b ; H = K1 + G1 ; I = L6 + S9 ; J = S10 + S11 ; K = S12). Wortlaut 276 : tous les concepts s'exécutent. Le lancer d'une traite est possible mais chaque vague mérite une fusion et une chaîne avant la suivante : lancer vague par vague (copier le script et garder une seule `phase`) si l'on veut déployer entre deux.
+| L5 | à écrire | | | Mode client protégé dans `MaDokument` (le client signe sur l'appareil du Sakra), après M1 vérifié sur staging. |
+
+## Ordre de lancement recommandé (deux à la fois)
+L3 réveillé + L4 ; puis I1 + I2 réveillés ; puis S1 + S2 ; puis S3 + S4 ; puis S5 + S6 ; puis S7 + S8 ; L5 quand M1 est prouvé à l'écran. Après chaque vague : fusion, bancs ciblés + instruments (`gate-sweep.mjs --rot`, `register-schirme-p5.mjs`, i18n.coverage/doublons/logik, postcss), push, et la chaîne complète dès qu'une tête est verte (clause 265).
+
+## Anciens agents (branches poussées, pour mémoire)
+`worktree-wf_44923df2-0af-1` (L2 avant panne réseau, bfa7097a), `worktree-wf_44923df2-0af-2` (W5 reprise 3, 4911c968), `worktree-wf_d87d08a6-cf5-2` (W5 reprise, a60b60b7), `worktree-wf_e8c88ec3-897-1` (W5 coupé par plafond, cff22542), `hotfix-229-nachweis` (70b997d6, prêt, jamais déployé : à juger), `hotfix-249-abgerechnet` (15754822).

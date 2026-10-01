@@ -61,6 +61,10 @@ import { useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
+// 01.10.2026 : aucun écran ne rend un champ de date natif nu (banc
+// agenten-datumfeld) — l'ouvrier lirait « tt.mm.jjjj » ; DatumFeld garde la
+// même `value` ISO et le même `onChange(e)`.
+import DatumFeld from "../../../components/DatumFeld.jsx";
 import { euro, clean } from "../../../lib/format.js";
 import {
   unterkunftEntscheidungRepository, unterkunftEntscheidungRegelnRepository,
@@ -454,12 +458,12 @@ export default function UnterkunftEntscheidung({
           </label>
           <label className="uke-feld">
             <span>{tt("von")}</span>
-            <input className="inp" type="date" value={neu.von}
+            <DatumFeld className="inp" value={neu.von}
               onChange={(ev) => setNeu((n) => ({ ...n, von: ev.target.value }))} />
           </label>
           <label className="uke-feld">
             <span>{tt("bis")}</span>
-            <input className="inp" type="date" value={neu.bis}
+            <DatumFeld className="inp" value={neu.bis}
               onChange={(ev) => setNeu((n) => ({ ...n, bis: ev.target.value }))} />
           </label>
           <label className="uke-feld">
@@ -844,7 +848,7 @@ export default function UnterkunftEntscheidung({
                   </label>
                   <label className="uke-feld" data-anker="unterkunft-entscheidung.fall.angebot.geprueft">
                     <span>{tt("Geprüft am")}</span>
-                    <input className="inp" type="date" value={ang.geprueftAm || ""}
+                    <DatumFeld className="inp" value={ang.geprueftAm || ""}
                       onChange={(ev) => setzeAngebot(k, "geprueftAm", ev.target.value)} />
                   </label>
                   {/* Le motif du choix (concept §3 et §5) : obligatoire si
