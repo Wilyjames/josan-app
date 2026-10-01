@@ -350,14 +350,30 @@ describe("Une liste qui contient tout le monde ne protège personne", () => {
   });
 
   it("la garde n'invente AUCUN seuil : elle ne lit que des faits déjà mesurés", () => {
+    // CE CAS S'EST CASSÉ TOUT SEUL, et c'est la leçon du jour. Il tranchait le
+    // source entre deux littéraux, dont « if (!objekt) continue; » — que j'ai
+    // modifié deux commits plus tard en ajoutant le compte rendu. `indexOf`
+    // rendait alors −1, la tranche prenait TOUT le fichier, et le cas rougissait
+    // sur des chiffres qui n'étaient pas dans la garde. Un banc qui pince une
+    // position dans un fichier se casse au premier déplacement.
+    //
+    // Il s'ancre maintenant sur l'EXPRESSION elle-même, et il porte son témoin :
+    // si l'ancre disparaît, le cas le dit au lieu de passer à vide.
     const src = readFileSync(new URL("../pruefung.js", import.meta.url), "utf8");
-    const bloc = src.slice(src.indexOf("LA QUESTION DU LOGEMENT DOIT AVOIR UN OBJET"),
-      src.indexOf("if (!objekt) continue;"));
-    // Aucun nombre en dur dans la garde — la faute n° 8 de l'étalon (« la
-    // marge inventée »). Les seuls chiffres admis sont ceux des commentaires
-    // qui citent une mesure.
-    const code = bloc.split("\n").filter((l) => !l.trim().startsWith("//")).join("\n");
-    expect(code).not.toMatch(/[0-9]/);
+    const lignes = src.split("\n");
+    const i = lignes.findIndex((l) => l.includes("const objekt ="));
+    expect(i, "l'expression de la garde est introuvable : ce cas ne mesure plus rien")
+      .toBeGreaterThan(-1);
+    const j = lignes.findIndex((l, n) => n > i && l.includes("if (!objekt)"));
+    expect(j, "la fin de l'expression est introuvable").toBeGreaterThan(i);
+    const expr = lignes.slice(i, j).join("\n");
+    // Le témoin : la garde lit bien les TROIS faits mesurés, et rien d'autre.
+    expect(expr).toMatch(/stand === "kandidat"/);
+    expect(expr).toMatch(/familien\.includes\("kosten"\)/);
+    expect(expr).toMatch(/plzStufe/);
+    // Et aucun nombre en dur — la faute n° 8 de l'étalon, la marge inventée.
+    expect(expr.split("\n").filter((l) => !l.trim().startsWith("//")).join("\n"))
+      .not.toMatch(/[0-9]/);
   });
 });
 
