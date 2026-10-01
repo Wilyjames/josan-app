@@ -10605,7 +10605,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
       ziel:{view:"abwesenheiten"}}).catch(()=>{});
     toast(`⚠ ${betroffen.length} ${tt("geplante Schicht(en) — Einsatzleitung muss freigeben")}`,"warn");};
     verwaltungRepository.urlaubVerbuchen({maId:m.id,antragId:a.id,von:a.von,bis:a.bis,
-      akteur:DROLE_LABEL[drole]||"Verwaltung"})
+      akteur:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Verwaltung"})
       .then(r=>{if(r.tage>0)toast(`🏖 ${r.tage} ${tt("Urlaubstag(e) vom Konto abgezogen")}`);
         // n°217 : deux Anträge chevauchants — les jours déjà comptés ne se
         // recomptent pas, et l'écran le DIT au lieu de se taire.
@@ -10723,7 +10723,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
     if(setMsgs&&data){const m=maByName(data.stammdaten,teName);const L=(m&&m.sprache)||"de";
       const lbl=(ANTRAG_META[teTyp]&&ANTRAG_META[teTyp].label)||"Antrag";
       setMsgs([...(msgs||[]),{id:uid(),maId:m?m.id:teName,name:teName,from:"dispo",
-        von:DROLE_LABEL[drole]||"Disposition",topic:"allgemein",
+        von:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Disposition",topic:"allgemein",
         text:(sofort?"✅ ":"⏳ ")+ttFor(L,lbl)+" — "+ttFor(L,sofort?"telefonisch erfasst":"erfasst, wartet auf Entscheidung"),
         ts:jetzt,rd:false,rm:false}]);}
     setTeName("");setTeVon("");setTeBis("");setTeNotiz("");setTeOffen(false);
@@ -10827,7 +10827,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
         // elle est ecrite noir sur blanc par le geste qui vient d'avoir lieu :
         // la demande passe de « genehmigt » au statut choisi.
         const r=await verwaltungRepository.urlaubStornieren({maId:m0.id,antragId:a.id,
-          akteur:DROLE_LABEL[drole]||"Verwaltung",
+          akteur:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Verwaltung",
           grund:`Antrag ${status||"storniert"} — Urlaub zurückgebucht`})
           .catch(e=>{console.warn("[urlaub] Storno",e);toast("Rückbuchung fehlgeschlagen — das Konto wurde NICHT geändert","err");return null;});
         stornoSatz=r&&r.tage>0?`Antrag storniert — Tage zurückgebucht: ${r.tage}`
@@ -10874,7 +10874,7 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
       // libre est le chantier de la décision 23, pas de cette ligne.
       const txt=sm.zeichen+" "+ttFor(L,lbl)+" — "+ttFor(L,sm.label)
         +(status==="rueckfrage"&&grund?" · "+grund:"");
-      setMsgs([...(msgs||[]),{id:uid(),maId:m?m.id:a.name,name:a.name,from:"dispo",von:DROLE_LABEL[drole]||"Disposition",topic:"allgemein",text:txt,ts:new Date().toISOString(),rd:false,rm:false}]);}};
+      setMsgs([...(msgs||[]),{id:uid(),maId:m?m.id:a.name,name:a.name,from:"dispo",von:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Disposition",topic:"allgemein",text:txt,ts:new Date().toISOString(),rd:false,rm:false}]);}};
   const openAU=async(a)=>{const f=await getFile(a.fileId);
     if(!f)return toast(tt("Datei nicht gefunden"),"err");
     downloadDataUrl(f.name||("AU_"+a.name+".jpg"),f.data);setSeenAU(v=>new Set(v).add(a.id));};
@@ -11088,8 +11088,8 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles}){
   const send=()=>{const t=clean(txt);if(!t||!sel)return;
     const ma=mas.find(m=>m.id===sel);
     const mid=uid();
-    setMsgs([...msgs,{id:mid,maId:sel,name:ma?.name||"",from:"dispo",von:DROLE_LABEL[drole]||"Disposition",topic,text:t,ts:new Date().toISOString(),rd:true,rm:false}]);
-    laeute([mitteilungNotif(sel,{msgId:mid,text:t,von:DROLE_LABEL[drole]||"Disposition",thema:TOPICS[topic]||""})]);
+    setMsgs([...msgs,{id:mid,maId:sel,name:ma?.name||"",from:"dispo",von:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Disposition",topic,text:t,ts:new Date().toISOString(),rd:true,rm:false}]);
+    laeute([mitteilungNotif(sel,{msgId:mid,text:t,von:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Disposition",thema:TOPICS[topic]||""})]);
     setTxt("");};
   const broadcast=async()=>{const t=clean(txt);
     if(!t)return toast(tt("Erst unten den Text eingeben — er geht an ALLE Mitarbeiter"),"warn");
@@ -11100,7 +11100,7 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles}){
       details:`„${t}"\n\n${tt("Eine gesendete Mitteilung kann nicht zurückgenommen werden.")}`,
       wort:tt("SENDEN"),okLabel:tt("Senden")}))return;
     const now=new Date().toISOString();
-    const neue=mas.map(m=>({id:uid(),maId:m.id,name:m.name,from:"dispo",von:DROLE_LABEL[drole]||"Disposition",topic,text:t,ts:now,rd:true,rm:false}));
+    const neue=mas.map(m=>({id:uid(),maId:m.id,name:m.name,from:"dispo",von:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Disposition",topic,text:t,ts:now,rd:true,rm:false}));
     setMsgs([...msgs,...neue]);
     // Une diffusion à TOUTE la maison sans cloche n'atteignait activement
     // personne : chacun devait ouvrir l'onglet pour la découvrir.
@@ -11773,7 +11773,7 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
     const wo=`${r.title} · ${ttFor(L,DAYS[r.d])}${r.dd?" "+dateLabel(r.dd):""}`;
     const text=ok?`✅ ${ttFor(L,"Dein Leistungsnachweis wurde geprüft und akzeptiert")} · ${wo} — ${ttFor(L,"danke!")}`
                  :`❌ ${ttFor(L,"Dein Leistungsnachweis wurde abgelehnt")} · ${wo}${motiv?`: ${motiv}`:""} — ${ttFor(L,"bitte neu hochladen.")}`;
-    setMsgs([...msgs,{id:uid(),maId:m.id,name:m.name,from:"dispo",von:DROLE_LABEL[drole]||"LN-Management",topic:"ln",
+    setMsgs([...msgs,{id:uid(),maId:m.id,name:m.name,from:"dispo",von:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"LN-Management",topic:"ln",
       text,ts:new Date().toISOString(),rd:true,rm:false}]);};
   // ÉCRITURE ② — « per WhatsApp erhalten ».
   const waErhalten=(r)=>{if(nurLesenStop(r))return;
