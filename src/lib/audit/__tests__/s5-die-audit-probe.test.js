@@ -168,6 +168,28 @@ describe("UNITÉ · une source non lue rend « non évalué », jamais « confor
     expect(z.zahlen.ohneGueltigkeit).toBe(1);
   });
 
+  it("une pièce dont on ignore QUAND elle est arrivée ne fait pas passer la ligne au vert", () => {
+    // C'est précisément ce que la lettre de la DB reproche : une affectation
+    // faite alors que le titre n'était pas encore là. Si la maison n'enregistre
+    // pas la date de dépôt, on ne peut pas dire qu'il y était — et un silence
+    // ne vaut pas une preuve.
+    const z = zeileVon(probe({ ...VOLLE_QUELLEN, qualifikationen: [
+      { personId: "P-MUSTER-1", dokumentId: "DOK-Q1", gueltigAmTag: true },
+    ] }), "qualifikationen");
+    expect(z.gedeckt).toBeNull();
+    expect(z.zahlen).toMatchObject({ gesamt: 1, nichtGueltig: 0, spaet: 0, ohneGueltigkeit: 0, ohneEingangsdatum: 1 });
+    expect(z.fehlendeQuelle).toBe("eingangsdatum");
+    expect(z.ergebnis).toMatch(/Eingangsdatum/);
+  });
+
+  it("la même pièce avec sa date d'entrée connue et à l'heure : la ligne se couvre", () => {
+    const z = zeileVon(probe({ ...VOLLE_QUELLEN, qualifikationen: [
+      { personId: "P-MUSTER-1", dokumentId: "DOK-Q1", gueltigAmTag: true, spaetEingegangen: false },
+    ] }), "qualifikationen");
+    expect(z.gedeckt).toBe(true);
+    expect(z.zahlen.ohneEingangsdatum).toBe(0);
+  });
+
   it("une Einweisung sans stand hinterlegt n'est pas une Einweisung manquante", () => {
     const ohneStand = zeileVon(probe({ ...VOLLE_QUELLEN, einweisungen: [{ sid: SCHICHTEN[0].sid }] }), "einweisung");
     const ohneNachweis = zeileVon(probe({ ...VOLLE_QUELLEN, einweisungen: [{ sid: SCHICHTEN[0].sid, nachweisId: null }] }), "einweisung");

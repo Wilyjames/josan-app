@@ -44,12 +44,12 @@ const istListe = (v) => Array.isArray(v);
  *  (elle sert aux bancs, au manifeste et aux ancres d'écran) ; le libellé est
  *  en allemand, la langue des libellés de la maison, et i18n le traduit. */
 export const PROBE_PUNKTE = Object.freeze([
-  { punkt: "leistungen", titel: "Erbrachte Leistungen" },
-  { punkt: "ln_deckung", titel: "LN-Deckung" },
-  { punkt: "qualifikationen", titel: "Qualifikationen zum Zeitpunkt der Leistungen" },
-  { punkt: "einweisung", titel: "Einweisung" },
-  { punkt: "kontrolle", titel: "Baustellenkontrolle" },
-  { punkt: "verlauf", titel: "Verlauf" },
+  { punkt: "leistungen", bezeichnung: "Erbrachte Leistungen" },
+  { punkt: "ln_deckung", bezeichnung: "LN-Deckung" },
+  { punkt: "qualifikationen", bezeichnung: "Qualifikationen zum Zeitpunkt der Leistungen" },
+  { punkt: "einweisung", bezeichnung: "Einweisung" },
+  { punkt: "kontrolle", bezeichnung: "Baustellenkontrolle" },
+  { punkt: "verlauf", bezeichnung: "Verlauf" },
 ]);
 
 /** La phrase que porte un point non évalué. Elle nomme la source qui a
@@ -62,6 +62,9 @@ export const PROBE_UNBEWERTET = {
   feststellungen: "Die Feststellungen (Zeitbefund) wurden für diesen Zeitraum nicht gelesen.",
   lnDeckung: "Die LN-Deckung wurde nicht gelesen.",
   qualifikationen: "Die Qualifikationen wurden nicht gelesen.",
+  // La validité est connue, le JOUR DU DÉPÔT ne l'est pas : la maison
+  // n'enregistre pas quand un Schein est arrivé.
+  eingangsdatum: "Das Eingangsdatum der Nachweise wird nicht geführt: ob ein Nachweis am Tag der Einteilung vorlag, ist nicht belegbar.",
   einweisungen: "Die Einweisungsnachweise wurden nicht gelesen.",
   kontrollen: "Die Baustellenkontrollen wurden nicht gelesen.",
   nichtkonformitaeten: "Das Nichtkonformitätenregister wurde nicht gelesen.",
@@ -74,7 +77,7 @@ const geste = (art, id, text) => (id ? { art, id: txt(id), text: txt(text) || nu
 
 /** Une ligne de l'examen. `gedeckt` est le seul jugement ; tout le reste est
  *  du texte et des identifiants. */
-function zeile({ punkt, titel, gedeckt, teile = [], quellen = [], gesten = [], zahlen = null, fehlendeQuelle = null }) {
+function zeile({ punkt, bezeichnung, gedeckt, teile = [], quellen = [], gesten = [], zahlen = null, fehlendeQuelle = null }) {
   // LES MORCEAUX, ET POURQUOI ILS NE SONT PAS UNE PHRASE. Un résultat écrit
   // d'un bloc (« 4 Schicht(en) durch akzeptierte Versionen gedeckt · 1
   // offen ») ne se traduit JAMAIS : `tt()` cherche une clé exacte, et une
@@ -85,7 +88,7 @@ function zeile({ punkt, titel, gedeckt, teile = [], quellen = [], gesten = [], z
   const stuecke = teile.filter(Boolean);
   const ergebnis = stuecke.map((t) => (t.zahl == null ? t.text : `${t.zahl} ${t.text}`)).join(" · ");
   return {
-    punkt, titel,
+    punkt, bezeichnung,
     gedeckt: gedeckt === true ? true : gedeckt === false ? false : null,
     teile: stuecke,
     ergebnis: txt(ergebnis) || null,
@@ -100,8 +103,8 @@ function zeile({ punkt, titel, gedeckt, teile = [], quellen = [], gesten = [], z
 }
 
 /** Le point qu'on n'a pas pu évaluer, avec le nom de la source qui a manqué. */
-const nichtBewertet = (punkt, titel, quelle) => zeile({
-  punkt, titel, gedeckt: null,
+const nichtBewertet = (punkt, bezeichnung, quelle) => zeile({
+  punkt, bezeichnung, gedeckt: null,
   teile: [{ zahl: null, text: PROBE_UNBEWERTET[quelle] || "Eine Quelle wurde nicht gelesen." }],
   fehlendeQuelle: quelle,
 });
@@ -115,14 +118,14 @@ const nichtBewertet = (punkt, titel, quelle) => zeile({
 // ------------------------------------------------------------
 function punktLeistungen(schichten) {
   const def = PROBE_PUNKTE[0];
-  if (!istListe(schichten)) return nichtBewertet(def.punkt, def.titel, "schichten");
+  if (!istListe(schichten)) return nichtBewertet(def.punkt, def.bezeichnung, "schichten");
   const festgestellt = schichten.filter((s) => s && s.festgestellt === true);
   const offen = schichten.filter((s) => s && s.festgestellt !== true && s.festgestellt !== false);
   const teile = [{ zahl: festgestellt.length, text: "Schicht(en) festgestellt" }];
   if (offen.length) teile.push({ zahl: offen.length, text: "ohne Feststellung" });
   if (offen.length) teile.push({ zahl: null, text: PROBE_UNBEWERTET.feststellungen });
   return zeile({
-    punkt: def.punkt, titel: def.titel,
+    punkt: def.punkt, bezeichnung: def.bezeichnung,
     // Des prestations constatées sont un FAIT, pas une conformité : la ligne
     // est « couverte » quand chaque Schicht du périmètre porte son constat.
     // ET UNE SCHICHT DONT LE CONSTAT EST INCONNU NE REND PAS LA LIGNE
@@ -148,7 +151,7 @@ function punktLeistungen(schichten) {
 // ------------------------------------------------------------
 function punktLnDeckung(schichten, lnDeckung) {
   const def = PROBE_PUNKTE[1];
-  if (!istListe(lnDeckung)) return nichtBewertet(def.punkt, def.titel, "lnDeckung");
+  if (!istListe(lnDeckung)) return nichtBewertet(def.punkt, def.bezeichnung, "lnDeckung");
   const jeSid = new Map();
   for (const d of lnDeckung) if (d && txt(d.sid)) jeSid.set(txt(d.sid), d);
   const sids = istListe(schichten) ? schichten.map((s) => txt(s && s.sid)).filter(Boolean) : [...jeSid.keys()];
@@ -165,7 +168,7 @@ function punktLnDeckung(schichten, lnDeckung) {
   if (offen.length) teile.push({ zahl: offen.length, text: "offen" });
   if (unbekannt.length) teile.push({ zahl: unbekannt.length, text: "ohne bekannte Deckung" });
   return zeile({
-    punkt: def.punkt, titel: def.titel,
+    punkt: def.punkt, bezeichnung: def.bezeichnung,
     // Inconnu n'est pas couvert, et inconnu n'est pas non plus « ouvert » :
     // tant qu'une Schicht n'a pas de ligne, le point reste NON ÉVALUÉ.
     gedeckt: unbekannt.length ? null : offen.length === 0 && sids.length > 0,
@@ -187,18 +190,28 @@ function punktLnDeckung(schichten, lnDeckung) {
 // ------------------------------------------------------------
 function punktQualifikationen(qualifikationen) {
   const def = PROBE_PUNKTE[2];
-  if (!istListe(qualifikationen)) return nichtBewertet(def.punkt, def.titel, "qualifikationen");
+  if (!istListe(qualifikationen)) return nichtBewertet(def.punkt, def.bezeichnung, "qualifikationen");
   const spaet = qualifikationen.filter((q) => q && q.spaetEingegangen === true);
   const ungueltig = qualifikationen.filter((q) => q && q.gueltigAmTag === false);
   const unbekannt = qualifikationen.filter((q) => q && q.gueltigAmTag !== true && q.gueltigAmTag !== false);
+  // ET LA DATE D'ENTRÉE QUE PERSONNE N'A. Une pièce dont on ne sait pas QUAND
+  // elle est arrivée ne permet pas de dire qu'elle était là le jour de
+  // l'affectation — et c'est exactement ce que la lettre de la DB reproche.
+  // Un `spaetEingegangen` ni vrai ni faux est donc un INCONNU qui compte,
+  // jamais un silence qui laisserait la ligne passer au vert. Le jour où la
+  // maison enregistrera la date de dépôt d'un titre, ce compte tombera à zéro
+  // tout seul ; tant qu'il ne l'est pas, il nomme un manque de données.
+  const ohneEingang = qualifikationen.filter((q) => q
+    && q.gueltigAmTag !== false && q.spaetEingegangen !== true && q.spaetEingegangen !== false);
   const teile = [];
   if (ungueltig.length) teile.push({ zahl: ungueltig.length, text: "Nachweis(e) am Tag der Leistung nicht gültig" });
   if (spaet.length) teile.push({ zahl: spaet.length, text: "Nachweis(e) spät eingegangen: Lage zum Zeitpunkt der Einteilung zu prüfen" });
   if (unbekannt.length) teile.push({ zahl: unbekannt.length, text: "ohne bekannte Gültigkeit" });
+  if (ohneEingang.length) teile.push({ zahl: ohneEingang.length, text: "ohne bekanntes Eingangsdatum: nicht belegbar, dass der Nachweis am Tag der Einteilung vorlag" });
   if (!teile.length) teile.push({ zahl: qualifikationen.length, text: "Nachweis(e) am Tag der Leistung gültig" });
   return zeile({
-    punkt: def.punkt, titel: def.titel,
-    gedeckt: unbekannt.length ? null : (ungueltig.length === 0 && spaet.length === 0),
+    punkt: def.punkt, bezeichnung: def.bezeichnung,
+    gedeckt: (unbekannt.length || ohneEingang.length) ? null : (ungueltig.length === 0 && spaet.length === 0),
     teile: qualifikationen.length ? teile : [{ zahl: null, text: "Keine Qualifikation zu prüfen." }],
     quellen: qualifikationen.map((q) => q.dokumentId || q.personId),
     gesten: [...ungueltig, ...spaet].slice(0, 20)
@@ -207,8 +220,10 @@ function punktQualifikationen(qualifikationen) {
     zahlen: {
       gesamt: qualifikationen.length, nichtGueltig: ungueltig.length,
       spaet: spaet.length, ohneGueltigkeit: unbekannt.length,
+      ohneEingangsdatum: ohneEingang.length,
     },
-    fehlendeQuelle: unbekannt.length ? "qualifikationen" : null,
+    fehlendeQuelle: unbekannt.length ? "qualifikationen"
+      : (ohneEingang.length ? "eingangsdatum" : null),
   });
 }
 
@@ -222,7 +237,7 @@ function punktQualifikationen(qualifikationen) {
 // ------------------------------------------------------------
 function punktEinweisung(einweisungen) {
   const def = PROBE_PUNKTE[3];
-  if (!istListe(einweisungen)) return nichtBewertet(def.punkt, def.titel, "einweisungen");
+  if (!istListe(einweisungen)) return nichtBewertet(def.punkt, def.bezeichnung, "einweisungen");
   const ohneNachweis = einweisungen.filter((e) => e && e.nachweisId === null);
   const unbekannt = einweisungen.filter((e) => e && e.nachweisId === undefined);
   const mit = einweisungen.filter((e) => e && txt(e.nachweisId));
@@ -231,7 +246,7 @@ function punktEinweisung(einweisungen) {
   if (ohneNachweis.length) teile.push({ zahl: ohneNachweis.length, text: "Nachweis(e) nicht zugeordnet" });
   if (unbekannt.length) teile.push({ zahl: unbekannt.length, text: "ohne hinterlegten Stand" });
   return zeile({
-    punkt: def.punkt, titel: def.titel,
+    punkt: def.punkt, bezeichnung: def.bezeichnung,
     gedeckt: unbekannt.length ? null : (ohneNachweis.length === 0 && einweisungen.length > 0),
     teile: einweisungen.length ? teile : [{ zahl: null, text: "Keine Einweisung in diesem Zeitraum." }],
     quellen: einweisungen.map((e) => e.nachweisId || e.sid),
@@ -251,7 +266,7 @@ function punktEinweisung(einweisungen) {
 // ------------------------------------------------------------
 function punktKontrolle(nichtkonformitaeten, kontrollen) {
   const def = PROBE_PUNKTE[4];
-  if (!istListe(nichtkonformitaeten)) return nichtBewertet(def.punkt, def.titel, "nichtkonformitaeten");
+  if (!istListe(nichtkonformitaeten)) return nichtBewertet(def.punkt, def.bezeichnung, "nichtkonformitaeten");
   const offen = nichtkonformitaeten.filter((n) => n && n.wirksamkeitGeprueft !== true);
   const korrigiertOhnePruefung = offen.filter((n) => n.korrekturGemeldet === true);
   const ohneMassnahme = offen.filter((n) => n.korrekturGemeldet !== true);
@@ -268,7 +283,7 @@ function punktKontrolle(nichtkonformitaeten, kontrollen) {
   // registre vide parce que tout allait bien.
   const ohneKontrolle = !istListe(kontrollen) ? null : kontrollen.length === 0;
   return zeile({
-    punkt: def.punkt, titel: def.titel,
+    punkt: def.punkt, bezeichnung: def.bezeichnung,
     gedeckt: offen.length === 0 && (ohneKontrolle === false || nichtkonformitaeten.length > 0),
     teile: ohneKontrolle === true && !nichtkonformitaeten.length
       ? [{ zahl: null, text: "Keine Baustellenkontrolle in diesem Zeitraum: kein Mangel bedeutet hier nicht, dass keiner besteht." }]
@@ -294,9 +309,9 @@ function punktKontrolle(nichtkonformitaeten, kontrollen) {
 // ------------------------------------------------------------
 function punktVerlauf(verlauf) {
   const def = PROBE_PUNKTE[5];
-  if (!istListe(verlauf)) return nichtBewertet(def.punkt, def.titel, "verlauf");
+  if (!istListe(verlauf)) return nichtBewertet(def.punkt, def.bezeichnung, "verlauf");
   return zeile({
-    punkt: def.punkt, titel: def.titel,
+    punkt: def.punkt, bezeichnung: def.bezeichnung,
     gedeckt: verlauf.length > 0,
     teile: verlauf.length
       ? [{ zahl: verlauf.length, text: "Eintrag/Einträge zu den gelesenen Objekten verfügbar" }]
@@ -369,7 +384,7 @@ export function auditProbe({ ziel = null, zeitraum = null, quellen = null, erste
     // contredire l'examen.
     befunde: zeilen.map((z) => ({
       punkt: z.punkt, ergebnis: z.ergebnis, gedeckt: z.gedeckt,
-      text: z.titel, quellen: z.quellen,
+      text: z.bezeichnung, quellen: z.quellen,
     })),
   };
 }
@@ -386,7 +401,7 @@ export function probeMaengel(probe) {
   return zeilen
     .filter((z) => z.gedeckt !== true)
     .map((z) => ({
-      punkt: z.punkt, titel: z.titel,
+      punkt: z.punkt, bezeichnung: z.bezeichnung,
       art: z.gedeckt === false ? "offen" : "nicht_bewertet",
       teile: z.teile,
       ergebnis: z.ergebnis,

@@ -1,6 +1,10 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 01.10.2026 — les deux libellés de la clôture documentaire d'une
+    // semaine, qui n'avaient aucune traduction nulle part (i18n.logik).
+    "Kalenderwoche dokumentarisch geschlossen": "Semaine civile close sur le plan documentaire",
+    "Kalenderwoche wieder geöffnet": "Semaine civile réouverte",
     // 01.10.2026 · G4 — la conservation. Rien ne se supprime : ces textes
     // disent une durée et un état, jamais une suppression.
     "Aufbewahrungsfrist nicht festgelegt: diese Unterlage wird unverändert aufbewahrt.": "Durée de conservation non fixée : cette pièce est conservée en l'état.",
@@ -13,6 +17,8 @@ export default {
     "Kein höchstes Alter festgelegt: das Alter der Sicherung wird gezeigt und nicht bewertet.": "Aucun âge maximal fixé : l'âge de la sauvegarde est montré et non jugé.",
     "Die letzte Sicherung liegt innerhalb des festgelegten Alters.": "La dernière sauvegarde est dans l'âge fixé.",
     "Die letzte Sicherung ist älter als festgelegt.": "La dernière sauvegarde est plus ancienne que l'âge fixé.",
+    "Das Eingangsdatum der Nachweise wird nicht gef\u00fchrt: ob ein Nachweis am Tag der Einteilung vorlag, ist nicht belegbar.": "La date d'arrivée des preuves n'est pas enregistrée : on ne peut pas établir qu'une preuve était là le jour de l'affectation.",
+    "ohne bekanntes Eingangsdatum: nicht belegbar, dass der Nachweis am Tag der Einteilung vorlag": "sans date d'arrivée connue : impossible d'établir que la preuve était là le jour de l'affectation",
     // 01.10.2026 · S1 (Wortlaut 274) — le registre des obligations, la couverture et ses sept résultats.
     "Pflicht nicht gedeckt vor dem Einsatz": "Obligation non couverte avant la mission",
     "Eine anwendbare Pflicht ist für den Bedarfszeitraum nicht gedeckt: der Nachweis fehlt, ist abgelaufen oder steht im Konflikt.": "Une obligation applicable n'est pas couverte pour la période du besoin : la preuve manque, est échue ou est en conflit.",
@@ -9812,8 +9818,55 @@ export default {
     "Die Identität eines Unterzeichners.": "L'identité d'un signataire.",
     "Dass alle Anforderungen erfüllt sind, solange die Deckung nicht bewertet ist.": "Que toutes les exigences sont remplies, tant que la couverture n'est pas évaluée.",
     "Dass Dateien mit Prüfsummenstand „nachgerechnet“ dem Stand bei Ablage entsprechen.": "Que les fichiers au statut d'empreinte « nachgerechnet » correspondent à leur état au dépôt.",
+  // 01.10.2026 · S2 (Wortlaut 274) — LA VORSCHAU D'UNE ÉCHÉANCE ET LA
+  // BEDARFSPROGNOSE : la règle de la file, les trois actions du §2, les
+  // trois états du renouvellement et le tableau par KW et par fonction.
+    "Nachweis läuft vor einer geplanten Schicht ab": "Un justificatif expire avant une vacation planifiée",
+    "Die Gültigkeit des Nachweises endet vor geplanten Schichten, und die Erneuerung ist nicht dokumentiert.": "La validité du justificatif se termine avant des vacations planifiées, et le renouvellement n'est pas documenté.",
+    "Gültigkeit eines Nachweises ist unbekannt — geplante Schichten betroffen": "La validité d'un justificatif est inconnue — des vacations planifiées sont concernées",
+    "Ob der Nachweis die geplanten Schichten deckt, ist nicht bekannt: die Quelle, die Person oder das Ablaufdatum wurde nicht gelesen.": "On ne sait pas si le justificatif couvre les vacations planifiées : la source, la personne ou la date d'échéance n'a pas été lue.",
+    "Erneuerung prüfen": "Examiner le renouvellement",
+    "Ersatz für diese Schichten suchen": "Chercher des remplaçants pour ces vacations",
+    "Betroffene Einsätze öffnen": "Ouvrir les affectations concernées",
+    "Vorschau: Horizont in Tagen": "Prévision : horizon en jours",
+    "Die Einsatzleitung muss einen Ersatz vorbereiten, falls die Erneuerung diese Tage nicht deckt.": "L'Einsatzleitung doit préparer une solution de remplacement si le renouvellement ne couvre pas ces dates.",
+    "Die Erneuerung ist nicht dokumentiert.": "Le renouvellement n'est pas documenté.",
+    "Ob erneuert wurde, ist nicht bekannt.": "On ne sait pas s'il y a eu renouvellement.",
+    "Eine Erneuerung liegt vor — sie ist noch nicht geprüft.": "Un renouvellement existe — il n'est pas encore contrôlé.",
+    "Die Quelle dieser Nachweise wurde nicht gelesen.": "La source de ces justificatifs n'a pas été lue.",
+    "Das Ablaufdatum ist nicht lesbar.": "La date d'échéance n'est pas lisible.",
+    "Bedarf": "Besoin",
+    "Bedarfsprognose": "Prévision des besoins",
+    "Bestätigter Bedarf": "Besoin confirmé",
+    "Mobilisierbare Kapazität": "Capacité mobilisable",
+    "Defizit": "Déficit",
+    "Keine geplante Schulung bekannt": "Aucune formation planifiée connue",
+    "Wer ist ausgenommen, und warum": "Qui est exclu, et pourquoi",
+    "Diese Schulung kann die Kapazität ab dem genannten Tag verbessern. Sie deckt das Defizit dieser Woche nicht.": "Cette formation peut améliorer la capacité à partir du jour indiqué. Elle ne couvre pas le déficit de cette semaine.",
+    "Für diese Woche bereits qualifizierte Personen oder eine Fremdleistung prüfen.": "Pour cette semaine, examiner des personnes déjà qualifiées ou une prestation externe.",
+    "Vorschau — Nachweise mit Ablauf": "Prévision — justificatifs avec échéance",
+    "Betroffene Schichten": "Vacations concernées",
+    "Nichts läuft in diesem Horizont ab.": "Rien n'arrive à échéance dans cet horizon.",
+    "Nicht gelesen — diese Vorschau hat ihre Quellen nicht gelesen.": "Non lu — cette prévision n'a pas lu ses sources.",
+    "Horizont": "Horizon",
+    "Verantwortlich: Verwaltung": "Responsable : Verwaltung",
+    "Erneuerung": "Renouvellement",
+  // 01.10.2026 · S2 (Wortlaut 274) — les mots des deux écrans : les motifs
+  // d'exclusion de la Bedarfsprognose et les vacations touchées de la file.
+    "anderweitig eingeplant": "affecté ailleurs",
+    "Verfügbarkeit nicht erklärt": "disponibilité non déclarée",
+    "Verfügbarkeit nicht gelesen": "disponibilité non lue",
+    "weitere betroffen": "autres concernés",
+    "Nachweis fehlt, abgelaufen oder nicht kontrolliert": "justificatif manquant, expiré ou non contrôlé",
+    "Der Bezug dieser Schulung zu dieser Funktion ist nicht erfasst.": "Le lien entre cette formation et cette fonction n'est pas enregistré.",
+    "Diese Personen sind nicht mitgezählt: ihre Verfügbarkeit ist nicht erklärt oder nicht gelesen.": "Ces personnes ne sont pas comptées : leur disponibilité n'est pas déclarée ou n'a pas été lue.",
+    "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 01.10.2026 — les deux libellés de la clôture documentaire d'une
+    // semaine, qui n'avaient aucune traduction nulle part (i18n.logik).
+    "Kalenderwoche dokumentarisch geschlossen": "Calendar week closed for documentation",
+    "Kalenderwoche wieder geöffnet": "Calendar week reopened",
     // 01.10.2026 · G4 — la conservation. Rien ne se supprime : ces textes
     // disent une durée et un état, jamais une suppression.
     "Aufbewahrungsfrist nicht festgelegt: diese Unterlage wird unverändert aufbewahrt.": "Retention period not set: this record is kept unchanged.",
@@ -9826,6 +9879,8 @@ export default {
     "Kein höchstes Alter festgelegt: das Alter der Sicherung wird gezeigt und nicht bewertet.": "No maximum age set: the backup's age is shown and not judged.",
     "Die letzte Sicherung liegt innerhalb des festgelegten Alters.": "The last backup is within the set age.",
     "Die letzte Sicherung ist älter als festgelegt.": "The last backup is older than set.",
+    "Das Eingangsdatum der Nachweise wird nicht gef\u00fchrt: ob ein Nachweis am Tag der Einteilung vorlag, ist nicht belegbar.": "The date records were received is not kept: it cannot be established that a record was there on the day of the assignment.",
+    "ohne bekanntes Eingangsdatum: nicht belegbar, dass der Nachweis am Tag der Einteilung vorlag": "with no known date of receipt: cannot establish the record was there on the day of the assignment",
     // 01.10.2026 · S1 (Wortlaut 274) — le registre des obligations, la couverture et ses sept résultats.
     "Pflicht nicht gedeckt vor dem Einsatz": "Obligation not covered before the assignment",
     "Eine anwendbare Pflicht ist für den Bedarfszeitraum nicht gedeckt: der Nachweis fehlt, ist abgelaufen oder steht im Konflikt.": "An applicable obligation is not covered for the period of need: the proof is missing, expired or in conflict.",
@@ -19604,8 +19659,55 @@ export default {
     "Die Identität eines Unterzeichners.": "The identity of a signatory.",
     "Dass alle Anforderungen erfüllt sind, solange die Deckung nicht bewertet ist.": "That all requirements are met, as long as coverage has not been assessed.",
     "Dass Dateien mit Prüfsummenstand „nachgerechnet“ dem Stand bei Ablage entsprechen.": "That files with checksum status “nachgerechnet” match their state at filing.",
+  // 01.10.2026 · S2 (Wortlaut 274) — LA VORSCHAU D'UNE ÉCHÉANCE ET LA
+  // BEDARFSPROGNOSE : la règle de la file, les trois actions du §2, les
+  // trois états du renouvellement et le tableau par KW et par fonction.
+    "Nachweis läuft vor einer geplanten Schicht ab": "A certificate expires before a planned shift",
+    "Die Gültigkeit des Nachweises endet vor geplanten Schichten, und die Erneuerung ist nicht dokumentiert.": "The certificate's validity ends before planned shifts, and the renewal is not documented.",
+    "Gültigkeit eines Nachweises ist unbekannt — geplante Schichten betroffen": "A certificate's validity is unknown — planned shifts are affected",
+    "Ob der Nachweis die geplanten Schichten deckt, ist nicht bekannt: die Quelle, die Person oder das Ablaufdatum wurde nicht gelesen.": "Whether the certificate covers the planned shifts is not known: the source, the person or the expiry date was not read.",
+    "Erneuerung prüfen": "Review the renewal",
+    "Ersatz für diese Schichten suchen": "Find replacements for these shifts",
+    "Betroffene Einsätze öffnen": "Open the affected assignments",
+    "Vorschau: Horizont in Tagen": "Forecast: horizon in days",
+    "Die Einsatzleitung muss einen Ersatz vorbereiten, falls die Erneuerung diese Tage nicht deckt.": "Dispatch management must prepare a replacement if the renewal does not cover these dates.",
+    "Die Erneuerung ist nicht dokumentiert.": "The renewal is not documented.",
+    "Ob erneuert wurde, ist nicht bekannt.": "Whether it was renewed is not known.",
+    "Eine Erneuerung liegt vor — sie ist noch nicht geprüft.": "A renewal exists — it has not been checked yet.",
+    "Die Quelle dieser Nachweise wurde nicht gelesen.": "The source of these certificates was not read.",
+    "Das Ablaufdatum ist nicht lesbar.": "The expiry date is not readable.",
+    "Bedarf": "Demand",
+    "Bedarfsprognose": "Demand forecast",
+    "Bestätigter Bedarf": "Confirmed demand",
+    "Mobilisierbare Kapazität": "Mobilizable capacity",
+    "Defizit": "Deficit",
+    "Keine geplante Schulung bekannt": "No planned training known",
+    "Wer ist ausgenommen, und warum": "Who is excluded, and why",
+    "Diese Schulung kann die Kapazität ab dem genannten Tag verbessern. Sie deckt das Defizit dieser Woche nicht.": "This training can improve capacity from the stated day. It does not cover this week's deficit.",
+    "Für diese Woche bereits qualifizierte Personen oder eine Fremdleistung prüfen.": "For this week, consider already qualified people or an external service.",
+    "Vorschau — Nachweise mit Ablauf": "Forecast — certificates with an expiry",
+    "Betroffene Schichten": "Affected shifts",
+    "Nichts läuft in diesem Horizont ab.": "Nothing expires within this horizon.",
+    "Nicht gelesen — diese Vorschau hat ihre Quellen nicht gelesen.": "Not read — this forecast has not read its sources.",
+    "Horizont": "Horizon",
+    "Verantwortlich: Verwaltung": "Responsible: administration",
+    "Erneuerung": "Renewal",
+  // 01.10.2026 · S2 (Wortlaut 274) — les mots des deux écrans : les motifs
+  // d'exclusion de la Bedarfsprognose et les vacations touchées de la file.
+    "anderweitig eingeplant": "assigned elsewhere",
+    "Verfügbarkeit nicht erklärt": "availability not declared",
+    "Verfügbarkeit nicht gelesen": "availability not read",
+    "weitere betroffen": "others affected",
+    "Nachweis fehlt, abgelaufen oder nicht kontrolliert": "certificate missing, expired or unchecked",
+    "Der Bezug dieser Schulung zu dieser Funktion ist nicht erfasst.": "The link between this training and this function is not recorded.",
+    "Diese Personen sind nicht mitgezählt: ihre Verfügbarkeit ist nicht erklärt oder nicht gelesen.": "These people are not counted: their availability is not declared or was not read.",
+    "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 01.10.2026 — les deux libellés de la clôture documentaire d'une
+    // semaine, qui n'avaient aucune traduction nulle part (i18n.logik).
+    "Kalenderwoche dokumentarisch geschlossen": "Takvim haftası belge açısından kapatıldı",
+    "Kalenderwoche wieder geöffnet": "Takvim haftası yeniden açıldı",
     // 01.10.2026 · G4 — la conservation. Rien ne se supprime : ces textes
     // disent une durée et un état, jamais une suppression.
     "Aufbewahrungsfrist nicht festgelegt: diese Unterlage wird unverändert aufbewahrt.": "Saklama süresi belirlenmedi: bu belge olduğu gibi saklanır.",
@@ -19618,6 +19720,8 @@ export default {
     "Kein höchstes Alter festgelegt: das Alter der Sicherung wird gezeigt und nicht bewertet.": "Azami yaş belirlenmedi: yedeğin yaşı gösterilir, değerlendirilmez.",
     "Die letzte Sicherung liegt innerhalb des festgelegten Alters.": "Son yedek belirlenen yaş içinde.",
     "Die letzte Sicherung ist älter als festgelegt.": "Son yedek belirlenenden daha eski.",
+    "Das Eingangsdatum der Nachweise wird nicht gef\u00fchrt: ob ein Nachweis am Tag der Einteilung vorlag, ist nicht belegbar.": "Belgelerin geliş tarihi tutulmuyor: bir belgenin görevlendirme gününde mevcut olduğu kanıtlanamaz.",
+    "ohne bekanntes Eingangsdatum: nicht belegbar, dass der Nachweis am Tag der Einteilung vorlag": "geliş tarihi bilinmiyor: belgenin görevlendirme gününde mevcut olduğu kanıtlanamaz",
     // 01.10.2026 · S1 (Wortlaut 274) — le registre des obligations, la couverture et ses sept résultats.
     "Pflicht nicht gedeckt vor dem Einsatz": "Görev öncesi yükümlülük karşılanmadı",
     "Eine anwendbare Pflicht ist für den Bedarfszeitraum nicht gedeckt: der Nachweis fehlt, ist abgelaufen oder steht im Konflikt.": "Geçerli bir yükümlülük, ihtiyaç dönemi için karşılanmıyor: belge eksik, süresi geçmiş veya çelişkili.",
@@ -29396,8 +29500,55 @@ export default {
     "Die Identität eines Unterzeichners.": "Bir imzacının kimliği.",
     "Dass alle Anforderungen erfüllt sind, solange die Deckung nicht bewertet ist.": "Karşılama değerlendirilmediği sürece tüm gereksinimlerin karşılandığı.",
     "Dass Dateien mit Prüfsummenstand „nachgerechnet“ dem Stand bei Ablage entsprechen.": "Sağlama toplamı durumu „nachgerechnet“ olan dosyaların dosyalama anındaki durumla aynı olduğu.",
+  // 01.10.2026 · S2 (Wortlaut 274) — LA VORSCHAU D'UNE ÉCHÉANCE ET LA
+  // BEDARFSPROGNOSE : la règle de la file, les trois actions du §2, les
+  // trois états du renouvellement et le tableau par KW et par fonction.
+    "Nachweis läuft vor einer geplanten Schicht ab": "Bir belge planlanan bir vardiyadan önce sona eriyor",
+    "Die Gültigkeit des Nachweises endet vor geplanten Schichten, und die Erneuerung ist nicht dokumentiert.": "Belgenin geçerliliği planlanan vardiyalardan önce sona eriyor ve yenileme belgelenmemiş.",
+    "Gültigkeit eines Nachweises ist unbekannt — geplante Schichten betroffen": "Bir belgenin geçerliliği bilinmiyor — planlanan vardiyalar etkileniyor",
+    "Ob der Nachweis die geplanten Schichten deckt, ist nicht bekannt: die Quelle, die Person oder das Ablaufdatum wurde nicht gelesen.": "Belgenin planlanan vardiyaları kapsayıp kapsamadığı bilinmiyor: kaynak, kişi veya son geçerlilik tarihi okunmadı.",
+    "Erneuerung prüfen": "Yenilemeyi incele",
+    "Ersatz für diese Schichten suchen": "Bu vardiyalar için yedek ara",
+    "Betroffene Einsätze öffnen": "İlgili görevlendirmeleri aç",
+    "Vorschau: Horizont in Tagen": "Öngörü: gün cinsinden ufuk",
+    "Die Einsatzleitung muss einen Ersatz vorbereiten, falls die Erneuerung diese Tage nicht deckt.": "Yenileme bu tarihleri kapsamıyorsa görevlendirme yönetimi bir yedek hazırlamalıdır.",
+    "Die Erneuerung ist nicht dokumentiert.": "Yenileme belgelenmemiş.",
+    "Ob erneuert wurde, ist nicht bekannt.": "Yenilenip yenilenmediği bilinmiyor.",
+    "Eine Erneuerung liegt vor — sie ist noch nicht geprüft.": "Bir yenileme var — henüz kontrol edilmedi.",
+    "Die Quelle dieser Nachweise wurde nicht gelesen.": "Bu belgelerin kaynağı okunmadı.",
+    "Das Ablaufdatum ist nicht lesbar.": "Son geçerlilik tarihi okunamıyor.",
+    "Bedarf": "İhtiyaç",
+    "Bedarfsprognose": "İhtiyaç tahmini",
+    "Bestätigter Bedarf": "Onaylanmış ihtiyaç",
+    "Mobilisierbare Kapazität": "Harekete geçirilebilir kapasite",
+    "Defizit": "Açık",
+    "Keine geplante Schulung bekannt": "Bilinen planlı eğitim yok",
+    "Wer ist ausgenommen, und warum": "Kim hariç tutuldu ve neden",
+    "Diese Schulung kann die Kapazität ab dem genannten Tag verbessern. Sie deckt das Defizit dieser Woche nicht.": "Bu eğitim belirtilen günden itibaren kapasiteyi artırabilir. Bu haftanın açığını kapatmaz.",
+    "Für diese Woche bereits qualifizierte Personen oder eine Fremdleistung prüfen.": "Bu hafta için hâlihazırda yetkili kişileri veya bir dış hizmeti değerlendirin.",
+    "Vorschau — Nachweise mit Ablauf": "Öngörü — süresi dolan belgeler",
+    "Betroffene Schichten": "Etkilenen vardiyalar",
+    "Nichts läuft in diesem Horizont ab.": "Bu ufuk içinde hiçbir şeyin süresi dolmuyor.",
+    "Nicht gelesen — diese Vorschau hat ihre Quellen nicht gelesen.": "Okunmadı — bu öngörü kaynaklarını okumadı.",
+    "Horizont": "Ufuk",
+    "Verantwortlich: Verwaltung": "Sorumlu: idare",
+    "Erneuerung": "Yenileme",
+  // 01.10.2026 · S2 (Wortlaut 274) — les mots des deux écrans : les motifs
+  // d'exclusion de la Bedarfsprognose et les vacations touchées de la file.
+    "anderweitig eingeplant": "başka yere planlandı",
+    "Verfügbarkeit nicht erklärt": "uygunluk bildirilmedi",
+    "Verfügbarkeit nicht gelesen": "uygunluk okunmadı",
+    "weitere betroffen": "diğer etkilenenler",
+    "Nachweis fehlt, abgelaufen oder nicht kontrolliert": "belge eksik, süresi dolmuş veya kontrol edilmemiş",
+    "Der Bezug dieser Schulung zu dieser Funktion ist nicht erfasst.": "Bu eğitimin bu işlevle bağlantısı kayıtlı değil.",
+    "Diese Personen sind nicht mitgezählt: ihre Verfügbarkeit ist nicht erklärt oder nicht gelesen.": "Bu kişiler sayılmadı: uygunlukları bildirilmemiş veya okunmamış.",
+    "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 01.10.2026 — les deux libellés de la clôture documentaire d'une
+    // semaine, qui n'avaient aucune traduction nulle part (i18n.logik).
+    "Kalenderwoche dokumentarisch geschlossen": "Tydzień kalendarzowy zamknięty dokumentacyjnie",
+    "Kalenderwoche wieder geöffnet": "Tydzień kalendarzowy ponownie otwarty",
     // 01.10.2026 · G4 — la conservation. Rien ne se supprime : ces textes
     // disent une durée et un état, jamais une suppression.
     "Aufbewahrungsfrist nicht festgelegt: diese Unterlage wird unverändert aufbewahrt.": "Okres przechowywania nieustalony: ten dokument jest przechowywany bez zmian.",
@@ -29410,6 +29561,8 @@ export default {
     "Kein höchstes Alter festgelegt: das Alter der Sicherung wird gezeigt und nicht bewertet.": "Nie ustalono maksymalnego wieku: wiek kopii jest pokazywany, a nie oceniany.",
     "Die letzte Sicherung liegt innerhalb des festgelegten Alters.": "Ostatnia kopia zapasowa mieści się w ustalonym wieku.",
     "Die letzte Sicherung ist älter als festgelegt.": "Ostatnia kopia zapasowa jest starsza niż ustalono.",
+    "Das Eingangsdatum der Nachweise wird nicht gef\u00fchrt: ob ein Nachweis am Tag der Einteilung vorlag, ist nicht belegbar.": "Data wpływu dowodów nie jest zapisywana: nie można wykazać, że dowód był dostępny w dniu przydziału.",
+    "ohne bekanntes Eingangsdatum: nicht belegbar, dass der Nachweis am Tag der Einteilung vorlag": "bez znanej daty wpływu: nie da się wykazać, że dowód był dostępny w dniu przydziału",
     // 01.10.2026 · S1 (Wortlaut 274) — le registre des obligations, la couverture et ses sept résultats.
     "Pflicht nicht gedeckt vor dem Einsatz": "Obowiązek niespełniony przed wyjazdem",
     "Eine anwendbare Pflicht ist für den Bedarfszeitraum nicht gedeckt: der Nachweis fehlt, ist abgelaufen oder steht im Konflikt.": "Obowiązujący wymóg nie jest spełniony dla okresu zapotrzebowania: dowód brakuje, wygasł lub jest sprzeczny.",
@@ -39195,8 +39348,55 @@ export default {
     "Die Identität eines Unterzeichners.": "Tożsamość osoby podpisującej.",
     "Dass alle Anforderungen erfüllt sind, solange die Deckung nicht bewertet ist.": "Że wszystkie wymagania są spełnione, dopóki pokrycie nie zostało ocenione.",
     "Dass Dateien mit Prüfsummenstand „nachgerechnet“ dem Stand bei Ablage entsprechen.": "Że pliki o stanie sumy kontrolnej „nachgerechnet” odpowiadają stanowi w chwili złożenia.",
+  // 01.10.2026 · S2 (Wortlaut 274) — LA VORSCHAU D'UNE ÉCHÉANCE ET LA
+  // BEDARFSPROGNOSE : la règle de la file, les trois actions du §2, les
+  // trois états du renouvellement et le tableau par KW et par fonction.
+    "Nachweis läuft vor einer geplanten Schicht ab": "Dokument traci ważność przed zaplanowaną zmianą",
+    "Die Gültigkeit des Nachweises endet vor geplanten Schichten, und die Erneuerung ist nicht dokumentiert.": "Ważność dokumentu kończy się przed zaplanowanymi zmianami, a odnowienie nie jest udokumentowane.",
+    "Gültigkeit eines Nachweises ist unbekannt — geplante Schichten betroffen": "Ważność dokumentu jest nieznana — dotyczy to zaplanowanych zmian",
+    "Ob der Nachweis die geplanten Schichten deckt, ist nicht bekannt: die Quelle, die Person oder das Ablaufdatum wurde nicht gelesen.": "Nie wiadomo, czy dokument obejmuje zaplanowane zmiany: źródło, osoba lub data ważności nie zostały odczytane.",
+    "Erneuerung prüfen": "Sprawdź odnowienie",
+    "Ersatz für diese Schichten suchen": "Szukaj zastępstwa dla tych zmian",
+    "Betroffene Einsätze öffnen": "Otwórz powiązane przydziały",
+    "Vorschau: Horizont in Tagen": "Prognoza: horyzont w dniach",
+    "Die Einsatzleitung muss einen Ersatz vorbereiten, falls die Erneuerung diese Tage nicht deckt.": "Kierownictwo dyspozycji musi przygotować zastępstwo, jeśli odnowienie nie obejmuje tych dni.",
+    "Die Erneuerung ist nicht dokumentiert.": "Odnowienie nie jest udokumentowane.",
+    "Ob erneuert wurde, ist nicht bekannt.": "Nie wiadomo, czy nastąpiło odnowienie.",
+    "Eine Erneuerung liegt vor — sie ist noch nicht geprüft.": "Odnowienie istnieje — nie zostało jeszcze sprawdzone.",
+    "Die Quelle dieser Nachweise wurde nicht gelesen.": "Źródło tych dokumentów nie zostało odczytane.",
+    "Das Ablaufdatum ist nicht lesbar.": "Data ważności jest nieczytelna.",
+    "Bedarf": "Potrzeba",
+    "Bedarfsprognose": "Prognoza potrzeb",
+    "Bestätigter Bedarf": "Potwierdzona potrzeba",
+    "Mobilisierbare Kapazität": "Dostępna zdolność",
+    "Defizit": "Deficyt",
+    "Keine geplante Schulung bekannt": "Brak znanego zaplanowanego szkolenia",
+    "Wer ist ausgenommen, und warum": "Kto jest wykluczony i dlaczego",
+    "Diese Schulung kann die Kapazität ab dem genannten Tag verbessern. Sie deckt das Defizit dieser Woche nicht.": "To szkolenie może poprawić zdolność od wskazanego dnia. Nie pokrywa deficytu tego tygodnia.",
+    "Für diese Woche bereits qualifizierte Personen oder eine Fremdleistung prüfen.": "Na ten tydzień rozważ osoby już wykwalifikowane lub usługę zewnętrzną.",
+    "Vorschau — Nachweise mit Ablauf": "Prognoza — dokumenty z terminem ważności",
+    "Betroffene Schichten": "Objęte zmiany",
+    "Nichts läuft in diesem Horizont ab.": "W tym horyzoncie nic nie traci ważności.",
+    "Nicht gelesen — diese Vorschau hat ihre Quellen nicht gelesen.": "Nie odczytano — ta prognoza nie odczytała swoich źródeł.",
+    "Horizont": "Horyzont",
+    "Verantwortlich: Verwaltung": "Odpowiedzialny: administracja",
+    "Erneuerung": "Odnowienie",
+  // 01.10.2026 · S2 (Wortlaut 274) — les mots des deux écrans : les motifs
+  // d'exclusion de la Bedarfsprognose et les vacations touchées de la file.
+    "anderweitig eingeplant": "przydzielony w innym miejscu",
+    "Verfügbarkeit nicht erklärt": "dostępność niezgłoszona",
+    "Verfügbarkeit nicht gelesen": "dostępność nieodczytana",
+    "weitere betroffen": "innych objętych",
+    "Nachweis fehlt, abgelaufen oder nicht kontrolliert": "dokument brakujący, przedawniony lub niesprawdzony",
+    "Der Bezug dieser Schulung zu dieser Funktion ist nicht erfasst.": "Powiązanie tego szkolenia z tą funkcją nie jest zapisane.",
+    "Diese Personen sind nicht mitgezählt: ihre Verfügbarkeit ist nicht erklärt oder nicht gelesen.": "Te osoby nie są liczone: ich dostępność nie jest zgłoszona lub nie została odczytana.",
+    "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 01.10.2026 — les deux libellés de la clôture documentaire d'une
+    // semaine, qui n'avaient aucune traduction nulle part (i18n.logik).
+    "Kalenderwoche dokumentarisch geschlossen": "Săptămâna calendaristică închisă documentar",
+    "Kalenderwoche wieder geöffnet": "Săptămâna calendaristică redeschisă",
     // 01.10.2026 · G4 — la conservation. Rien ne se supprime : ces textes
     // disent une durée et un état, jamais une suppression.
     "Aufbewahrungsfrist nicht festgelegt: diese Unterlage wird unverändert aufbewahrt.": "Perioada de păstrare nu este stabilită: acest document se păstrează neschimbat.",
@@ -39209,6 +39409,8 @@ export default {
     "Kein höchstes Alter festgelegt: das Alter der Sicherung wird gezeigt und nicht bewertet.": "Nicio vârstă maximă stabilită: vârsta copiei este arătată, nu judecată.",
     "Die letzte Sicherung liegt innerhalb des festgelegten Alters.": "Ultima copie de siguranță se află în vârsta stabilită.",
     "Die letzte Sicherung ist älter als festgelegt.": "Ultima copie de siguranță este mai veche decât s-a stabilit.",
+    "Das Eingangsdatum der Nachweise wird nicht gef\u00fchrt: ob ein Nachweis am Tag der Einteilung vorlag, ist nicht belegbar.": "Data intrării dovezilor nu este păstrată: nu se poate stabili că o dovadă era disponibilă în ziua repartizării.",
+    "ohne bekanntes Eingangsdatum: nicht belegbar, dass der Nachweis am Tag der Einteilung vorlag": "fără dată de intrare cunoscută: nu se poate stabili că dovada era disponibilă în ziua repartizării",
     // 01.10.2026 · S1 (Wortlaut 274) — le registre des obligations, la couverture et ses sept résultats.
     "Pflicht nicht gedeckt vor dem Einsatz": "Obligație neacoperită înaintea misiunii",
     "Eine anwendbare Pflicht ist für den Bedarfszeitraum nicht gedeckt: der Nachweis fehlt, ist abgelaufen oder steht im Konflikt.": "O obligație aplicabilă nu este acoperită pentru perioada necesară: dovada lipsește, a expirat sau este în conflict.",
@@ -48987,5 +49189,48 @@ export default {
     "Die Identität eines Unterzeichners.": "Identitatea unui semnatar.",
     "Dass alle Anforderungen erfüllt sind, solange die Deckung nicht bewertet ist.": "Că toate cerințele sunt îndeplinite, cât timp acoperirea nu este evaluată.",
     "Dass Dateien mit Prüfsummenstand „nachgerechnet“ dem Stand bei Ablage entsprechen.": "Că fișierele cu starea sumei de control „nachgerechnet” corespund stării de la depunere.",
+  // 01.10.2026 · S2 (Wortlaut 274) — LA VORSCHAU D'UNE ÉCHÉANCE ET LA
+  // BEDARFSPROGNOSE : la règle de la file, les trois actions du §2, les
+  // trois états du renouvellement et le tableau par KW et par fonction.
+    "Nachweis läuft vor einer geplanten Schicht ab": "Un document expiră înainte de o tură planificată",
+    "Die Gültigkeit des Nachweises endet vor geplanten Schichten, und die Erneuerung ist nicht dokumentiert.": "Valabilitatea documentului se încheie înainte de ture planificate, iar reînnoirea nu este documentată.",
+    "Gültigkeit eines Nachweises ist unbekannt — geplante Schichten betroffen": "Valabilitatea unui document este necunoscută — ture planificate sunt afectate",
+    "Ob der Nachweis die geplanten Schichten deckt, ist nicht bekannt: die Quelle, die Person oder das Ablaufdatum wurde nicht gelesen.": "Nu se știe dacă documentul acoperă turele planificate: sursa, persoana sau data expirării nu a fost citită.",
+    "Erneuerung prüfen": "Verifică reînnoirea",
+    "Ersatz für diese Schichten suchen": "Caută înlocuitori pentru aceste ture",
+    "Betroffene Einsätze öffnen": "Deschide alocările vizate",
+    "Vorschau: Horizont in Tagen": "Previziune: orizont în zile",
+    "Die Einsatzleitung muss einen Ersatz vorbereiten, falls die Erneuerung diese Tage nicht deckt.": "Conducerea operațională trebuie să pregătească un înlocuitor dacă reînnoirea nu acoperă aceste zile.",
+    "Die Erneuerung ist nicht dokumentiert.": "Reînnoirea nu este documentată.",
+    "Ob erneuert wurde, ist nicht bekannt.": "Nu se știe dacă a fost reînnoit.",
+    "Eine Erneuerung liegt vor — sie ist noch nicht geprüft.": "Există o reînnoire — nu a fost încă verificată.",
+    "Die Quelle dieser Nachweise wurde nicht gelesen.": "Sursa acestor documente nu a fost citită.",
+    "Das Ablaufdatum ist nicht lesbar.": "Data expirării nu este lizibilă.",
+    "Bedarf": "Necesar",
+    "Bedarfsprognose": "Prognoza necesarului",
+    "Bestätigter Bedarf": "Necesar confirmat",
+    "Mobilisierbare Kapazität": "Capacitate mobilizabilă",
+    "Defizit": "Deficit",
+    "Keine geplante Schulung bekannt": "Nicio instruire planificată cunoscută",
+    "Wer ist ausgenommen, und warum": "Cine este exclus și de ce",
+    "Diese Schulung kann die Kapazität ab dem genannten Tag verbessern. Sie deckt das Defizit dieser Woche nicht.": "Această instruire poate îmbunătăți capacitatea de la ziua indicată. Nu acoperă deficitul acestei săptămâni.",
+    "Für diese Woche bereits qualifizierte Personen oder eine Fremdleistung prüfen.": "Pentru această săptămână, analizați persoane deja calificate sau o prestație externă.",
+    "Vorschau — Nachweise mit Ablauf": "Previziune — documente cu expirare",
+    "Betroffene Schichten": "Ture afectate",
+    "Nichts läuft in diesem Horizont ab.": "Nimic nu expiră în acest orizont.",
+    "Nicht gelesen — diese Vorschau hat ihre Quellen nicht gelesen.": "Necitit — această previziune nu a citit sursele.",
+    "Horizont": "Orizont",
+    "Verantwortlich: Verwaltung": "Responsabil: administrație",
+    "Erneuerung": "Reînnoire",
+  // 01.10.2026 · S2 (Wortlaut 274) — les mots des deux écrans : les motifs
+  // d'exclusion de la Bedarfsprognose et les vacations touchées de la file.
+    "anderweitig eingeplant": "alocat în altă parte",
+    "Verfügbarkeit nicht erklärt": "disponibilitate nedeclarată",
+    "Verfügbarkeit nicht gelesen": "disponibilitate necitită",
+    "weitere betroffen": "altele afectate",
+    "Nachweis fehlt, abgelaufen oder nicht kontrolliert": "document lipsă, expirat sau necontrolat",
+    "Der Bezug dieser Schulung zu dieser Funktion ist nicht erfasst.": "Legătura dintre această instruire și această funcție nu este înregistrată.",
+    "Diese Personen sind nicht mitgezählt: ihre Verfügbarkeit ist nicht erklärt oder nicht gelesen.": "Aceste persoane nu sunt numărate: disponibilitatea lor nu este declarată sau nu a fost citită.",
+    "Nachweise, die vor einer geplanten Schicht ablaufen": "Documente care expiră înainte de o tură planificată",
   }
 };

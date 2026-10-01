@@ -70,6 +70,10 @@ import { leseDatencenter } from "../../../lib/dokument/leser.js";
 import { nachweisPaketErstellen } from "../../../lib/dokument/nachweisPaket.js";
 import { nachweisPaketHerunterladen } from "../../../lib/dokument/geraet.js";
 import { datencenterRepository } from "../../datencenter/repository.js";
+// S1 — le registre des obligations et la couverture, purs, écrits pour être
+// appelés d'ici sans monter un DOM (lib/pflichten/index.js).
+import { qualifikationenFuerProbe } from "../../../lib/audit/quellen.js";
+import { QUALIS_KEY } from "../../verwaltung/repository.js";
 // Les compteurs d'AKTE vivent au carnet des documentations, pas dans une clé
 // une clé « dienste » qui n'existe pas (voir PhaseCSchirme.jsx).
 import { DOKUMENTATIONEN_KEY } from "../../dokumentation/archiv.js";
@@ -187,6 +191,9 @@ export default function AkteAnsicht({
   //  de rendre un registre vide (n°450).
   // ------------------------------------------------------------
   const nkQ = useQuery({ queryKey: NK_QK, queryFn: () => nichtkonformitaetenRepository.liste() });
+  // LES QUALIFICATIONS À LA DATE DES PRESTATIONS. `undefined` veut dire PAS
+  // ENCORE LU, et la probe l'écrira « nicht bewertet » (n°450).
+  const qualisQ = useQuery({ queryKey: ["qualis"], queryFn: () => sGet(QUALIS_KEY, null) });
   const [probe, setProbe] = useState(null);
   const [paket, setPaket] = useState(null);
   const [laeuft, setLaeuft] = useState("");
@@ -294,6 +301,21 @@ export default function AkteAnsicht({
       }));
     }
     if (kontrollen !== null) q.kontrollen = kontrollen.map((d) => ({ id: d.id }));
+    // La ligne des qualifications passe par le registre des obligations (S1) :
+    // `lib/audit/quellen.js` appelle `pflichtenFuer` et `deckungVon`, et dit
+    // pourquoi le jugement n'est pas écrit ici.
+    if (qualisQ.data !== undefined) {
+      // `qualifikationenFuerProbe` rend `null` quand rien ne peut être évalué
+      // (pas d'équipe, pas de période). On ne pose alors PAS la clé : la probe
+      // dirait « la source n'a pas été lue », ce qui serait faux — elle l'a
+      // été, c'est le périmètre qui manque. Une clé absente et une clé à `null`
+      // ne racontent pas la même chose.
+      const quali = qualifikationenFuerProbe({
+        team: (bund && Array.isArray(bund.team)) ? bund.team : null,
+        qualis: qualisQ.data, zeitraum: probeZeitraum,
+      });
+      if (quali) q.qualifikationen = quali;
+    }
     if (nkQ.data !== undefined) {
       q.nichtkonformitaeten = nkFuerProbe(nkQ.data || [], { ziel: probeZiel, zeitraum: probeZeitraum });
     }
@@ -555,7 +577,7 @@ export default function AkteAnsicht({
                         // par une boucle y entreraient sans que personne les
                         // ait nommées.
                         <tr key={z.punkt} data-punkt={z.punkt}>
-                          <td>{tt(z.titel)}</td>
+                          <td>{tt(z.bezeichnung)}</td>
                           <td><span className={`wchip ${chip.klasse}`}>{tt(chip.wort)}</span></td>
                           {/* LE RÉSULTAT SE COMPOSE, il ne se traduit pas
                               d'un bloc : `tt()` cherche une clé exacte, et une
@@ -587,7 +609,7 @@ export default function AkteAnsicht({
                 <ul className="akt-liste" data-anker="akte.audit-maengel">
                   {probeMaengel(probe).map((m) => (
                     <li key={m.punkt} className={m.art === "offen" ? "akt-pflicht" : ""}>
-                      <span className="akt-e-label">{tt(m.titel)}</span>
+                      <span className="akt-e-label">{tt(m.bezeichnung)}</span>
                       <span className="akt-e-grund">
                         {m.art === "offen" ? tt("offen") : tt("nicht bewertet")}
                         {(m.teile || []).map((t, i) => (
