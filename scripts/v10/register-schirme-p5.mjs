@@ -116,14 +116,12 @@ const ZUSATZ_ANKER = {
     // Wortlaut 263 ⑥ — le LN signé revient au Leistungsnachweis-Manager.
     "dokument.zurueck-an-manager",
     // 01.10.2026 · concept LN digital, palier 2 « Tenir le dossier de
-    // confiance ». Six ancres : le geste de libération (§3.3), la demande de
-    // correction du terrain (§3.2), les cinq dimensions et la synthèse à
-    // l'ouverture (§5, §3.1), les quatre faits de circulation (§3.4), les
-    // demandes reçues, et le choix du responsable de collecte (§3.4).
-    "dokument.freigeben", "dokument.korrektur-anfordern",
-    "dokument.dimensionen", "dokument.synthese",
-    "dokument.umlauf", "dokument.korrekturanfragen",
-    "dokument.sammelverantwortlicher",
+    // confiance ». LES SEPT ANCRES DE CE PALIER NE SONT PAS ICI, et ce n'est
+    // pas un oubli. `src/modules/phasec/anker.js` les déclare déjà (l. 185 à
+    // 192) avec leur type et leur phrase ; les répéter ici les faisait entrer
+    // DEUX FOIS au registre, et le contrôle « aucune ancre d'écran n'est citée
+    // deux fois » rougissait sur sept d'entre elles. Cette table ne porte que
+    // les ancres que la source primaire ignore.
   ],
 };
 
@@ -136,7 +134,9 @@ const ZUSATZ_REZEPT = {
     "Sur un Leistungsnachweis InfraGO reçu, ouvrir dokument.unterschrift-oeffnen de la zone SAKRA, tracer dans dokument.unterschrift-pad, puis dokument.unterschrift-speichern : la zone porte le nom et l'heure ; une zone qui n'est pas la sienne reste fermée AVEC son motif (Wortlaut 260).",
     "Sur ce même document, avant toute signature, dokument.zurueck-an-manager est grisé ET son title dit « Ohne Unterschrift geht nichts an den Leistungsnachweis-Manager zurück. » ; après la signature, le cliquer renvoie le PDF signé et la cloche part chez chaque profil qui tient la vue « ln » (Wortlaut 263 ⑥).",
     "Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben est grisé ET son title nomme la vérification qui refuse ; après avoir complété, le cliquer pose « Bereit zur Unterschrift » dans sa pastille, avec le nom de qui a libéré et l'heure (concept LN digital §3.3).",
-    "Puis changer une cellule par dokument.bearbeiten : la pastille « Bereit zur Unterschrift » DISPARAÎT, et le Verlauf porte « Freigabe zur Unterschrift zurückgenommen » (§3.3).",
+    // 01.10.2026 — même correction que la recette r9 : on nomme l'ancre
+    // d'ÉCRAN qu'on observe, pas l'ancre de porte du bouton.
+    "Puis changer une cellule par le bouton de correction : dans dokument.kopf la pastille « Bereit zur Unterschrift » DISPARAÎT, et le Verlauf porte « Freigabe zur Unterschrift zurückgenommen » (§3.3).",
     "dokument.synthese porte quatre lignes au-dessus de l'aperçu — Pflichtangaben manquantes, lignes sans fonction du vordruck, écarts signalés par le terrain, signatures exigées par la vorlage — et dokument.dimensionen les résume en une phrase (« Kunde unterschrieben — interne Kontrolle fehlt ») avec les cinq dimensions et la prochaine action utile (§3.1, §5).",
     "dokument.umlauf montre les QUATRE faits séparés ; celui qui n'a pas été observé porte « nicht beobachtet », et le partage dit « angefragt », jamais « zugestellt » (§3.4).",
     "Dans la rangée d'envoi, dokument.sammelverantwortlicher propose la Sakra de chaque Schicht et les profils habilités, sans présélection ; sans candidat admissible, il montre « Zuständige Person fehlt » et renvoie au papier (§3.4).",

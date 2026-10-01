@@ -668,14 +668,7 @@
     "dokument.unterschrift-pad",
     "dokument.unterschrift-speichern",
     "dokument.unterschrift-abbrechen",
-    "dokument.zurueck-an-manager",
-    "dokument.freigeben",
-    "dokument.korrektur-anfordern",
-    "dokument.dimensionen",
-    "dokument.synthese",
-    "dokument.umlauf",
-    "dokument.korrekturanfragen",
-    "dokument.sammelverantwortlicher"
+    "dokument.zurueck-an-manager"
    ],
    "ankerGabarit": [],
    "rezepte": [
@@ -761,12 +754,12 @@
     },
     {
      "id": "dokument-ansicht-r9",
-     "titel": "Changer ensuite une cellule par dokument.bearbeiten",
+     "titel": "Changer ensuite une cellule par le bouton de correction",
      "gesten": [
-      "Changer ensuite une cellule par dokument.bearbeiten : la pastille « Bereit zur Unterschrift » disparaît, et le Verlauf porte « Freigabe zur Unterschrift zurückgenommen »."
+      "Changer ensuite une cellule par le bouton de correction : dans dokument.kopf la pastille « Bereit zur Unterschrift » disparaît, et le Verlauf porte « Freigabe zur Unterschrift zurückgenommen »."
      ],
      "lesen": [
-      "Changer ensuite une cellule par dokument.bearbeiten : la pastille « Bereit zur Unterschrift » disparaît, et le Verlauf porte « Freigabe zur Unterschrift zurückgenommen »."
+      "Changer ensuite une cellule par le bouton de correction : dans dokument.kopf la pastille « Bereit zur Unterschrift » disparaît, et le Verlauf porte « Freigabe zur Unterschrift zurückgenommen »."
      ]
     },
     {
@@ -891,12 +884,12 @@
     },
     {
      "id": "dokument-ansicht-r22",
-     "titel": "Puis changer une cellule par dokument.bearbeiten",
+     "titel": "Puis changer une cellule par le bouton de correction",
      "gesten": [
-      "Puis changer une cellule par dokument.bearbeiten : la pastille « Bereit zur Unterschrift » DISPARAÎT, et le Verlauf porte « Freigabe zur Unterschrift zurückgenommen » (§3.3)."
+      "Puis changer une cellule par le bouton de correction : dans dokument.kopf la pastille « Bereit zur Unterschrift » DISPARAÎT, et le Verlauf porte « Freigabe zur Unterschrift zurückgenommen » (§3.3)."
      ],
      "lesen": [
-      "Puis changer une cellule par dokument.bearbeiten : la pastille « Bereit zur Unterschrift » DISPARAÎT, et le Verlauf porte « Freigabe zur Unterschrift zurückgenommen » (§3.3)."
+      "Puis changer une cellule par le bouton de correction : dans dokument.kopf la pastille « Bereit zur Unterschrift » DISPARAÎT, et le Verlauf porte « Freigabe zur Unterschrift zurückgenommen » (§3.3)."
      ]
     },
     {
