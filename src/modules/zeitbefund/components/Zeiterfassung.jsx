@@ -159,7 +159,12 @@ export default function Zeiterfassung({
   // Lu pour DIRE, jamais pour décider : la porte relit le mois elle-même. Tant
   // que la lecture n'a rien rendu, `monatZu` répond `null` (« nicht gelesen »)
   // et l'écran ne prétend ni « ouvert » ni « clos ».
-  const abschlussQ = useQuery({ queryKey: ["zeitbefund", "abschluesse"],
+  // 01.10.2026 · invalidation ciblée (n°39, n°114) : la clé est celle de
+  // l'ÉCRIVAIN. `abschlussRepository.schliessen` / `oeffnen` invalident
+  // ["abschluss"] ; sous ["zeitbefund", "abschluesse"], un mois clos à
+  // l'instant restait « ouvert » ici jusqu'au balayage global des 15 s. Même
+  // clé et même lecture que DurchfuehrungBoard : une seule copie en cache.
+  const abschlussQ = useQuery({ queryKey: ["abschluss"],
     queryFn: () => abschlussRepository.list() });
   const monatZu = (tag) => {
     const S = abschlussQ.data;
