@@ -1,6 +1,17 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 01.10.2026 — les huit phrases des cloches de la chaîne de remplacement
+    // (S3). Elles étaient arrivées comme des CODES que rien ne composait ; le
+    // banc n°163 ⑫ l'a dit, et une cloche parle la langue de son lecteur.
+    "Ersatzschicht — bitte bestätigen": "Vacation de remplacement — à confirmer",
+    "Du bist als Ersatz für eine Schicht eingeplant. Bitte bestätige sie.": "Tu es prévu comme remplaçant sur une vacation. Merci de la confirmer.",
+    "Ersatz eingeplant": "Remplaçant prévu",
+    "Für eine gemeldete Abwesenheit wurde ein Ersatz eingeplant.": "Un remplaçant a été prévu pour une absence signalée.",
+    "Freigabe für einen Ketten-Schritt nötig": "Libération nécessaire pour une étape de chaîne",
+    "Ein Schritt einer Handlungskette wartet auf eine Freigabe.": "Une étape d'une chaîne d'action attend une libération.",
+    "Unterkunft und Fahrt für den Ersatz prüfen": "Vérifier l'hébergement et le trajet du remplaçant",
+    "Kunden über den Personalwechsel informieren": "Informer le client du changement de personnel",
     "Korrektur gemeldet \u2014 Wirksamkeit pr\u00fcfen": "Correction déclarée — vérifier l'efficacité",
     "F\u00fcr einen festgestellten Mangel ist eine Korrektur gemeldet; dass sie gewirkt hat, hat noch niemand gepr\u00fcft.": "Une correction est déclarée pour un défaut constaté ; personne n'a encore vérifié qu'elle a agi.",
     "Ma\u00dfnahme zu einem Mangel ist \u00fcberf\u00e4llig": "Mesure liée à un défaut en retard",
@@ -10056,6 +10067,17 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 01.10.2026 — les huit phrases des cloches de la chaîne de remplacement
+    // (S3). Elles étaient arrivées comme des CODES que rien ne composait ; le
+    // banc n°163 ⑫ l'a dit, et une cloche parle la langue de son lecteur.
+    "Ersatzschicht — bitte bestätigen": "Replacement shift — please confirm",
+    "Du bist als Ersatz für eine Schicht eingeplant. Bitte bestätige sie.": "You are scheduled as a replacement for a shift. Please confirm it.",
+    "Ersatz eingeplant": "Replacement scheduled",
+    "Für eine gemeldete Abwesenheit wurde ein Ersatz eingeplant.": "A replacement has been scheduled for a reported absence.",
+    "Freigabe für einen Ketten-Schritt nötig": "Release needed for a chain step",
+    "Ein Schritt einer Handlungskette wartet auf eine Freigabe.": "A step of an action chain is waiting for a release.",
+    "Unterkunft und Fahrt für den Ersatz prüfen": "Check accommodation and travel for the replacement",
+    "Kunden über den Personalwechsel informieren": "Inform the customer about the staff change",
     "Korrektur gemeldet \u2014 Wirksamkeit pr\u00fcfen": "Correction reported — check effectiveness",
     "F\u00fcr einen festgestellten Mangel ist eine Korrektur gemeldet; dass sie gewirkt hat, hat noch niemand gepr\u00fcft.": "A correction has been reported for a recorded defect; nobody has yet checked that it worked.",
     "Ma\u00dfnahme zu einem Mangel ist \u00fcberf\u00e4llig": "Action for a defect is overdue",
@@ -20090,6 +20112,17 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 01.10.2026 — les huit phrases des cloches de la chaîne de remplacement
+    // (S3). Elles étaient arrivées comme des CODES que rien ne composait ; le
+    // banc n°163 ⑫ l'a dit, et une cloche parle la langue de son lecteur.
+    "Ersatzschicht — bitte bestätigen": "Yedek vardiya — lütfen onayla",
+    "Du bist als Ersatz für eine Schicht eingeplant. Bitte bestätige sie.": "Bir vardiya için yedek olarak planlandın. Lütfen onayla.",
+    "Ersatz eingeplant": "Yedek planlandı",
+    "Für eine gemeldete Abwesenheit wurde ein Ersatz eingeplant.": "Bildirilen bir devamsızlık için yedek planlandı.",
+    "Freigabe für einen Ketten-Schritt nötig": "Zincir adımı için onay gerekli",
+    "Ein Schritt einer Handlungskette wartet auf eine Freigabe.": "Bir eylem zincirinin adımı onay bekliyor.",
+    "Unterkunft und Fahrt für den Ersatz prüfen": "Yedek için konaklama ve yolculuğu kontrol et",
+    "Kunden über den Personalwechsel informieren": "Müşteriyi personel değişikliği hakkında bilgilendir",
     "Korrektur gemeldet \u2014 Wirksamkeit pr\u00fcfen": "Düzeltme bildirildi — etkinliği kontrol et",
     "F\u00fcr einen festgestellten Mangel ist eine Korrektur gemeldet; dass sie gewirkt hat, hat noch niemand gepr\u00fcft.": "Tespit edilen bir eksiklik için düzeltme bildirildi; işe yaradığını henüz kimse kontrol etmedi.",
     "Ma\u00dfnahme zu einem Mangel ist \u00fcberf\u00e4llig": "Bir eksikliğe ilişkin önlem gecikti",
@@ -30124,6 +30157,17 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 01.10.2026 — les huit phrases des cloches de la chaîne de remplacement
+    // (S3). Elles étaient arrivées comme des CODES que rien ne composait ; le
+    // banc n°163 ⑫ l'a dit, et une cloche parle la langue de son lecteur.
+    "Ersatzschicht — bitte bestätigen": "Zmiana zastępcza — proszę potwierdzić",
+    "Du bist als Ersatz für eine Schicht eingeplant. Bitte bestätige sie.": "Jesteś zaplanowany jako zastępstwo na zmianie. Proszę potwierdź.",
+    "Ersatz eingeplant": "Zaplanowano zastępstwo",
+    "Für eine gemeldete Abwesenheit wurde ein Ersatz eingeplant.": "Dla zgłoszonej nieobecności zaplanowano zastępstwo.",
+    "Freigabe für einen Ketten-Schritt nötig": "Wymagane zatwierdzenie kroku łańcucha",
+    "Ein Schritt einer Handlungskette wartet auf eine Freigabe.": "Krok łańcucha działań czeka na zatwierdzenie.",
+    "Unterkunft und Fahrt für den Ersatz prüfen": "Sprawdź zakwaterowanie i dojazd zastępstwa",
+    "Kunden über den Personalwechsel informieren": "Poinformuj klienta o zmianie personelu",
     "Korrektur gemeldet \u2014 Wirksamkeit pr\u00fcfen": "Zgłoszono korektę — sprawdź skuteczność",
     "F\u00fcr einen festgestellten Mangel ist eine Korrektur gemeldet; dass sie gewirkt hat, hat noch niemand gepr\u00fcft.": "Dla stwierdzonej wady zgłoszono korektę; nikt jeszcze nie sprawdził, czy zadziałała.",
     "Ma\u00dfnahme zu einem Mangel ist \u00fcberf\u00e4llig": "Działanie dotyczące wady jest zaległe",
@@ -40165,6 +40209,17 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 01.10.2026 — les huit phrases des cloches de la chaîne de remplacement
+    // (S3). Elles étaient arrivées comme des CODES que rien ne composait ; le
+    // banc n°163 ⑫ l'a dit, et une cloche parle la langue de son lecteur.
+    "Ersatzschicht — bitte bestätigen": "Tură de înlocuire — te rugăm să confirmi",
+    "Du bist als Ersatz für eine Schicht eingeplant. Bitte bestätige sie.": "Ești planificat ca înlocuitor pentru o tură. Te rugăm să o confirmi.",
+    "Ersatz eingeplant": "Înlocuitor planificat",
+    "Für eine gemeldete Abwesenheit wurde ein Ersatz eingeplant.": "Pentru o absență raportată a fost planificat un înlocuitor.",
+    "Freigabe für einen Ketten-Schritt nötig": "Este necesară aprobarea unui pas din lanț",
+    "Ein Schritt einer Handlungskette wartet auf eine Freigabe.": "Un pas al unui lanț de acțiuni așteaptă o aprobare.",
+    "Unterkunft und Fahrt für den Ersatz prüfen": "Verifică cazarea și deplasarea înlocuitorului",
+    "Kunden über den Personalwechsel informieren": "Informează clientul despre schimbarea de personal",
     "Korrektur gemeldet \u2014 Wirksamkeit pr\u00fcfen": "Corecție raportată — verifică eficacitatea",
     "F\u00fcr einen festgestellten Mangel ist eine Korrektur gemeldet; dass sie gewirkt hat, hat noch niemand gepr\u00fcft.": "Pentru o deficiență constatată s-a raportat o corecție; nimeni nu a verificat încă dacă a avut efect.",
     "Ma\u00dfnahme zu einem Mangel ist \u00fcberf\u00e4llig": "Măsura pentru o deficiență este în întârziere",
