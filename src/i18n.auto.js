@@ -1,6 +1,23 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 01.10.2026 · G2 — la règle du temps de travail. Aucun de ces textes ne
+    // porte de chiffre (tt() ne coupe pas sur un nombre) et aucun ne cite un
+    // paragraphe tant que le conseil juridique ne l'a pas relu.
+    "Mehr als zehn Stunden an einem Tag": "Plus de dix heures sur une même journée",
+    "Mehr als acht Stunden an einem Tag, und der Durchschnitt trägt es nicht": "Plus de huit heures sur une même journée, et la moyenne ne le porte pas",
+    "Weniger als elf Stunden Ruhe zwischen zwei Schichten": "Moins de onze heures de repos entre deux services",
+    "Nachtarbeit über der Grenze": "Travail de nuit au-delà de la limite",
+    "Durchschnitt nicht bewertet: Ausgleichszeitraum nicht gewählt": "Moyenne non évaluée : la période de compensation n'est pas choisie",
+    "Durchschnitt nicht bewertet: der Zeitraum wurde nicht gelesen": "Moyenne non évaluée : la période n'a pas été lue",
+    "Nachtarbeit nicht bewertet: Regel nicht gewählt": "Travail de nuit non évalué : la règle n'est pas choisie",
+    "Nicht bewertet: die Schichten dieser Person wurden nicht gelesen": "Non évalué : les services de cette personne n'ont pas été lus",
+    "Die Arbeitszeit-Sperre ist nicht eingeschaltet: dieser Befund warnt und sperrt nicht": "Le verrou du temps de travail n'est pas activé : ce constat avertit et ne bloque pas",
+    "Ohne Befund gibt es keine Ausnahme.": "Sans constat, il n'y a pas d'exception.",
+    "Eine Ausnahme braucht ihre schriftliche Begründung.": "Une exception exige sa justification écrite.",
+    "Eine Ausnahme braucht die Angabe ihrer Rechtsgrundlage.": "Une exception exige l'indication de sa base légale.",
+    "Eine Ausnahme braucht die Person, die sie verantwortet.": "Une exception exige la personne qui en répond.",
+    "Was nicht bewertet ist, wird nicht ausgenommen: zuerst messen.": "Ce qui n'est pas évalué ne s'excepte pas : mesurer d'abord.",
     "Die Quelle dieser Datei ist verschwunden (Archiv eines gelöschten Kastens): sie wird über ihre Position NICHT wieder verbunden.": "La source de ce fichier a disparu (archive d'une boîte supprimée) : il n'est PAS relié de nouveau par sa position.",
     "Kein Zuordnungspunkt: niemand weist dieses Dokument einem Objekt zu.": "Aucun point de rattachement : personne n'affecte ce document à un objet.",
     "Kein bekannter Leistungszeitraum: er wird nicht aus dem Ablagetag abgeleitet.": "Aucune période de prestation connue : elle n'est pas déduite du jour de dépôt.",
@@ -9727,6 +9744,23 @@ export default {
     "Dass Dateien mit Prüfsummenstand „nachgerechnet“ dem Stand bei Ablage entsprechen.": "Que les fichiers au statut d'empreinte « nachgerechnet » correspondent à leur état au dépôt.",
   },
   "en": {
+    // 01.10.2026 · G2 — la règle du temps de travail. Aucun de ces textes ne
+    // porte de chiffre (tt() ne coupe pas sur un nombre) et aucun ne cite un
+    // paragraphe tant que le conseil juridique ne l'a pas relu.
+    "Mehr als zehn Stunden an einem Tag": "More than ten hours in one day",
+    "Mehr als acht Stunden an einem Tag, und der Durchschnitt trägt es nicht": "More than eight hours in one day, and the average does not carry it",
+    "Weniger als elf Stunden Ruhe zwischen zwei Schichten": "Less than eleven hours of rest between two shifts",
+    "Nachtarbeit über der Grenze": "Night work above the limit",
+    "Durchschnitt nicht bewertet: Ausgleichszeitraum nicht gewählt": "Average not assessed: the balancing period has not been chosen",
+    "Durchschnitt nicht bewertet: der Zeitraum wurde nicht gelesen": "Average not assessed: the period was not read",
+    "Nachtarbeit nicht bewertet: Regel nicht gewählt": "Night work not assessed: the rule has not been chosen",
+    "Nicht bewertet: die Schichten dieser Person wurden nicht gelesen": "Not assessed: this person's shifts were not read",
+    "Die Arbeitszeit-Sperre ist nicht eingeschaltet: dieser Befund warnt und sperrt nicht": "The working time lock is not switched on: this finding warns and does not block",
+    "Ohne Befund gibt es keine Ausnahme.": "Without a finding there is no exception.",
+    "Eine Ausnahme braucht ihre schriftliche Begründung.": "An exception requires its written justification.",
+    "Eine Ausnahme braucht die Angabe ihrer Rechtsgrundlage.": "An exception requires its legal basis to be stated.",
+    "Eine Ausnahme braucht die Person, die sie verantwortet.": "An exception requires the person who answers for it.",
+    "Was nicht bewertet ist, wird nicht ausgenommen: zuerst messen.": "What is not assessed is not excepted: measure first.",
     "Die Quelle dieser Datei ist verschwunden (Archiv eines gelöschten Kastens): sie wird über ihre Position NICHT wieder verbunden.": "This file's source has disappeared (archive of a deleted box): it is NOT reconnected through its position.",
     "Kein Zuordnungspunkt: niemand weist dieses Dokument einem Objekt zu.": "No attachment point: nobody assigns this document to an object.",
     "Kein bekannter Leistungszeitraum: er wird nicht aus dem Ablagetag abgeleitet.": "No known service period: it is not derived from the filing day.",
@@ -19432,6 +19466,23 @@ export default {
     "Dass Dateien mit Prüfsummenstand „nachgerechnet“ dem Stand bei Ablage entsprechen.": "That files with checksum status “nachgerechnet” match their state at filing.",
   },
   "tr": {
+    // 01.10.2026 · G2 — la règle du temps de travail. Aucun de ces textes ne
+    // porte de chiffre (tt() ne coupe pas sur un nombre) et aucun ne cite un
+    // paragraphe tant que le conseil juridique ne l'a pas relu.
+    "Mehr als zehn Stunden an einem Tag": "Bir günde on saatten fazla",
+    "Mehr als acht Stunden an einem Tag, und der Durchschnitt trägt es nicht": "Bir günde sekiz saatten fazla ve ortalama bunu taşımıyor",
+    "Weniger als elf Stunden Ruhe zwischen zwei Schichten": "İki vardiya arasında on bir saatten az dinlenme",
+    "Nachtarbeit über der Grenze": "Sınırın üzerinde gece çalışması",
+    "Durchschnitt nicht bewertet: Ausgleichszeitraum nicht gewählt": "Ortalama değerlendirilmedi: denkleştirme dönemi seçilmedi",
+    "Durchschnitt nicht bewertet: der Zeitraum wurde nicht gelesen": "Ortalama değerlendirilmedi: dönem okunmadı",
+    "Nachtarbeit nicht bewertet: Regel nicht gewählt": "Gece çalışması değerlendirilmedi: kural seçilmedi",
+    "Nicht bewertet: die Schichten dieser Person wurden nicht gelesen": "Değerlendirilmedi: bu kişinin vardiyaları okunmadı",
+    "Die Arbeitszeit-Sperre ist nicht eingeschaltet: dieser Befund warnt und sperrt nicht": "Çalışma süresi kilidi açık değil: bu tespit uyarır, engellemez",
+    "Ohne Befund gibt es keine Ausnahme.": "Tespit olmadan istisna olmaz.",
+    "Eine Ausnahme braucht ihre schriftliche Begründung.": "Bir istisna yazılı gerekçesini gerektirir.",
+    "Eine Ausnahme braucht die Angabe ihrer Rechtsgrundlage.": "Bir istisna, hukuki dayanağının belirtilmesini gerektirir.",
+    "Eine Ausnahme braucht die Person, die sie verantwortet.": "Bir istisna, sorumluluğunu taşıyan kişiyi gerektirir.",
+    "Was nicht bewertet ist, wird nicht ausgenommen: zuerst messen.": "Değerlendirilmeyen şey istisna edilmez: önce ölçün.",
     "Die Quelle dieser Datei ist verschwunden (Archiv eines gelöschten Kastens): sie wird über ihre Position NICHT wieder verbunden.": "Bu dosyanın kaynağı kayboldu (silinmiş bir kutunun arşivi): konumu üzerinden yeniden bağlanmaz.",
     "Kein Zuordnungspunkt: niemand weist dieses Dokument einem Objekt zu.": "Bağlantı noktası yok: bu belgeyi hiç kimse bir nesneye atamıyor.",
     "Kein bekannter Leistungszeitraum: er wird nicht aus dem Ablagetag abgeleitet.": "Bilinen hizmet dönemi yok: dosyalama gününden türetilmez.",
@@ -29137,6 +29188,23 @@ export default {
     "Dass Dateien mit Prüfsummenstand „nachgerechnet“ dem Stand bei Ablage entsprechen.": "Sağlama toplamı durumu „nachgerechnet“ olan dosyaların dosyalama anındaki durumla aynı olduğu.",
   },
   "pl": {
+    // 01.10.2026 · G2 — la règle du temps de travail. Aucun de ces textes ne
+    // porte de chiffre (tt() ne coupe pas sur un nombre) et aucun ne cite un
+    // paragraphe tant que le conseil juridique ne l'a pas relu.
+    "Mehr als zehn Stunden an einem Tag": "Więcej niż dziesięć godzin w jednym dniu",
+    "Mehr als acht Stunden an einem Tag, und der Durchschnitt trägt es nicht": "Więcej niż osiem godzin w jednym dniu, a średnia tego nie znosi",
+    "Weniger als elf Stunden Ruhe zwischen zwei Schichten": "Mniej niż jedenaście godzin odpoczynku między dwiema zmianami",
+    "Nachtarbeit über der Grenze": "Praca nocna powyżej limitu",
+    "Durchschnitt nicht bewertet: Ausgleichszeitraum nicht gewählt": "Średnia nieoceniona: okres rozliczeniowy nie został wybrany",
+    "Durchschnitt nicht bewertet: der Zeitraum wurde nicht gelesen": "Średnia nieoceniona: okres nie został odczytany",
+    "Nachtarbeit nicht bewertet: Regel nicht gewählt": "Praca nocna nieoceniona: reguła nie została wybrana",
+    "Nicht bewertet: die Schichten dieser Person wurden nicht gelesen": "Nieocenione: zmiany tej osoby nie zostały odczytane",
+    "Die Arbeitszeit-Sperre ist nicht eingeschaltet: dieser Befund warnt und sperrt nicht": "Blokada czasu pracy nie jest włączona: to ustalenie ostrzega i nie blokuje",
+    "Ohne Befund gibt es keine Ausnahme.": "Bez ustalenia nie ma wyjątku.",
+    "Eine Ausnahme braucht ihre schriftliche Begründung.": "Wyjątek wymaga pisemnego uzasadnienia.",
+    "Eine Ausnahme braucht die Angabe ihrer Rechtsgrundlage.": "Wyjątek wymaga wskazania podstawy prawnej.",
+    "Eine Ausnahme braucht die Person, die sie verantwortet.": "Wyjątek wymaga osoby, która za niego odpowiada.",
+    "Was nicht bewertet ist, wird nicht ausgenommen: zuerst messen.": "To, co nie zostało ocenione, nie jest wyjątkiem: najpierw zmierz.",
     "Die Quelle dieser Datei ist verschwunden (Archiv eines gelöschten Kastens): sie wird über ihre Position NICHT wieder verbunden.": "Źródło tego pliku zniknęło (archiwum usuniętej skrzynki): NIE jest ponownie łączony przez swoją pozycję.",
     "Kein Zuordnungspunkt: niemand weist dieses Dokument einem Objekt zu.": "Brak punktu przypisania: nikt nie przypisuje tego dokumentu do obiektu.",
     "Kein bekannter Leistungszeitraum: er wird nicht aus dem Ablagetag abgeleitet.": "Brak znanego okresu świadczenia: nie jest wyprowadzany z dnia złożenia.",
@@ -38849,6 +38917,23 @@ export default {
     "Dass Dateien mit Prüfsummenstand „nachgerechnet“ dem Stand bei Ablage entsprechen.": "Że pliki o stanie sumy kontrolnej „nachgerechnet” odpowiadają stanowi w chwili złożenia.",
   },
   "ro": {
+    // 01.10.2026 · G2 — la règle du temps de travail. Aucun de ces textes ne
+    // porte de chiffre (tt() ne coupe pas sur un nombre) et aucun ne cite un
+    // paragraphe tant que le conseil juridique ne l'a pas relu.
+    "Mehr als zehn Stunden an einem Tag": "Mai mult de zece ore într-o zi",
+    "Mehr als acht Stunden an einem Tag, und der Durchschnitt trägt es nicht": "Mai mult de opt ore într-o zi, iar media nu o susține",
+    "Weniger als elf Stunden Ruhe zwischen zwei Schichten": "Mai puțin de unsprezece ore de odihnă între două ture",
+    "Nachtarbeit über der Grenze": "Muncă de noapte peste limită",
+    "Durchschnitt nicht bewertet: Ausgleichszeitraum nicht gewählt": "Media neevaluată: perioada de compensare nu a fost aleasă",
+    "Durchschnitt nicht bewertet: der Zeitraum wurde nicht gelesen": "Media neevaluată: perioada nu a fost citită",
+    "Nachtarbeit nicht bewertet: Regel nicht gewählt": "Munca de noapte neevaluată: regula nu a fost aleasă",
+    "Nicht bewertet: die Schichten dieser Person wurden nicht gelesen": "Neevaluat: turele acestei persoane nu au fost citite",
+    "Die Arbeitszeit-Sperre ist nicht eingeschaltet: dieser Befund warnt und sperrt nicht": "Blocarea timpului de lucru nu este activată: această constatare avertizează și nu blochează",
+    "Ohne Befund gibt es keine Ausnahme.": "Fără o constatare nu există excepție.",
+    "Eine Ausnahme braucht ihre schriftliche Begründung.": "O excepție necesită justificarea sa scrisă.",
+    "Eine Ausnahme braucht die Angabe ihrer Rechtsgrundlage.": "O excepție necesită indicarea bazei sale legale.",
+    "Eine Ausnahme braucht die Person, die sie verantwortet.": "O excepție necesită persoana care răspunde pentru ea.",
+    "Was nicht bewertet ist, wird nicht ausgenommen: zuerst messen.": "Ceea ce nu este evaluat nu se exceptează: măsurați mai întâi.",
     "Die Quelle dieser Datei ist verschwunden (Archiv eines gelöschten Kastens): sie wird über ihre Position NICHT wieder verbunden.": "Sursa acestui fișier a dispărut (arhiva unei casete șterse): NU este reconectat prin poziția sa.",
     "Kein Zuordnungspunkt: niemand weist dieses Dokument einem Objekt zu.": "Niciun punct de atribuire: nimeni nu atribuie acest document unui obiect.",
     "Kein bekannter Leistungszeitraum: er wird nicht aus dem Ablagetag abgeleitet.": "Nicio perioadă de prestație cunoscută: nu este dedusă din ziua depunerii.",
