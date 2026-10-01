@@ -6565,3 +6565,14 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    neuf se relancent dans cet ordre, ici ou là-bas : D-LOHN, L5, L3b, S7, S8,
    D-MATERIAL, D-VORSCHAU, B3, L6, et B1 avec la décision prise sous la
    clause 301 (le plan de l'agent, les quinze gardes conservées).]
+
+« ne regarde plus la limite du plancher tu peux la fixer a 200 » (01.10.2026, 13h25 à l'horloge de la machine, Wilfrid, CEO, après que neuf agents ont été arrêtés sous le plancher de 500 Mo de la clause 285)
+
+[→ (302) LE PLANCHER DE MÉMOIRE PASSE DE 500 À 200 MO. La clause 285 garde sa
+   forme, le compte des agents suit la mémoire libre mesurée avant chaque
+   lancement, et seule la valeur change : rien ne se lance sous 200 Mo, et
+   au-dessus la fenêtre 1 lance. Ce que la journée a mesuré reste écrit à
+   côté, pour que la valeur soit choisie en connaissance : à 52 Mo la fenêtre
+   2 ne pouvait plus ni bâtir ni mesurer, et un agent qui tombe par manque de
+   mémoire laisse un arbre à relire ; d'où la règle du WIP nommé avant tout
+   arrêt, qui ne change pas.]
