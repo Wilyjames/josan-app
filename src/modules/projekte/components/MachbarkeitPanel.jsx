@@ -114,23 +114,29 @@ export default function MachbarkeitPanel({
 
   const pruefen = () => setLauf({ auftrag: auftragAus(projekt, form), jetzt: new Date().toISOString() });
 
+  // Clause 311 : l'explication du panneau quitte la vue (une ⓘ à côté du
+  // titre) ; les étiquettes longues gardent leur phrase entière en infobulle
+  // et se réduisent à leur nom ; un seul geste plein à la fois — « prüfen »
+  // avant la simulation, « Variante speichern » après.
+  const intro = tt("Simulation vor der Annahme eines Auftrags: Wochenplan, Funktionen und Nachweise, Abwesenheiten, Material, Unterkünfte und die erfassten Kosten. Josan schlägt Optionen vor — entscheiden und annehmen tut ein Mensch.");
   return (
-    <section className="sec" data-anker="machbarkeit.panel">
+    <section className="sec mbk" data-anker="machbarkeit.panel">
       <div className="sec-h"><span className="sec-n">🧭</span>
-        <span className="sec-t">{tt("MACHBARKEIT PRÜFEN")}</span></div>
+        <span className="sec-t">{tt("MACHBARKEIT PRÜFEN")}</span>
+        <span className="kauf-info mbk-info" tabIndex={0} title={intro} aria-label={intro}>ⓘ</span></div>
       <div className="sec-b">
-        <div className="hint">{tt("Simulation vor der Annahme eines Auftrags: Wochenplan, Funktionen und Nachweise, Abwesenheiten, Material, Unterkünfte und die erfassten Kosten. Josan schlägt Optionen vor — entscheiden und annehmen tut ein Mensch.")}</div>
-        <div className="fgrid no-print pj-abstand" data-anker="machbarkeit.anfrage">
+        <div className="fgrid mbk-anfrage no-print" data-anker="machbarkeit.anfrage">
           <label>{tt("Baustelle")}
             <input className="inp" value={form.baustelle} onChange={(e) => set({ baustelle: e.target.value })} /></label>
+          <label title={tt("Uhrzeit (z. B. 22:00-06:00)")}>{tt("Uhrzeit")}
+            <input className="inp" value={form.uhrzeit} placeholder="22:00-06:00"
+              onChange={(e) => set({ uhrzeit: e.target.value })} /></label>
           <label>{tt("von")}
             <DatumFeld className="inp" value={form.von} onChange={(e) => set({ von: e.target.value })} /></label>
           <label>{tt("bis")}
             <DatumFeld className="inp" value={form.bis} onChange={(e) => set({ bis: e.target.value })} /></label>
-          <label>{tt("Uhrzeit (z. B. 22:00-06:00)")}
-            <input className="inp" value={form.uhrzeit} onChange={(e) => set({ uhrzeit: e.target.value })} /></label>
           {form.funktionen.map((x, i) => (
-            <label key={"f" + i}>{tt("Funktion je Schicht")}
+            <label key={"f" + i} className="mbk-funktion">{tt("Funktion je Schicht")}
               <span className="kf-lt-akt">
                 <select className="inp" value={x.code} onChange={(e) => set({ funktionen: form.funktionen.map((y, j) => j === i ? { ...y, code: e.target.value } : y) })}>
                   <option value="">{tt("— wählen —")}</option>
@@ -139,11 +145,11 @@ export default function MachbarkeitPanel({
                 <input className="inp w-kurz" type="number" min="1" value={x.anzahl} title={tt("Anzahl")}
                   onChange={(e) => set({ funktionen: form.funktionen.map((y, j) => j === i ? { ...y, anzahl: e.target.value } : y) })} />
               </span></label>))}
-          <div className="fakt">
+          <div className="fakt mbk-plus">
             <button className="btn-ghost sm" onClick={() => set({ funktionen: [...form.funktionen, { code: "", anzahl: "1" }] })}>➕ {tt("Funktion")}</button>
           </div>
-          <label>{tt("Material (Name: Menge, Komma)")}
-            <input className="inp" defaultValue={form.material.map((m) => `${m.name}: ${m.menge}`).join(", ")}
+          <label title={tt("Material (Name: Menge, Komma)")}>{tt("Material")}
+            <input className="inp" placeholder="ATWS: 1" defaultValue={form.material.map((m) => `${m.name}: ${m.menge}`).join(", ")}
               onBlur={(e) => set({ material: e.target.value.split(",").map((s) => {
                 const [n, q] = s.split(":"); return { name: (n || "").trim(), menge: (q || "").trim() };
               }).filter((m) => m.name) })} /></label>
@@ -155,10 +161,11 @@ export default function MachbarkeitPanel({
             <input className="inp" type="number" value={form.entfernungKm} onChange={(e) => set({ entfernungKm: e.target.value })} /></label>
           <label>{tt("Kosten ohne Mobilität (€)")}
             <input className="inp" type="number" value={form.kostenOhneMobilitaetEuro} onChange={(e) => set({ kostenOhneMobilitaetEuro: e.target.value })} /></label>
-          <label>{tt("Unterkunft €/Nacht (leer = aus dem Angebot)")}
-            <input className="inp" type="number" value={form.preisProNachtEuro} onChange={(e) => set({ preisProNachtEuro: e.target.value })} /></label>
-          <div className="fakt">
-            <button className="btn-dark" data-anker="machbarkeit.pruefen" onClick={pruefen}>
+          <label title={tt("Unterkunft €/Nacht (leer = aus dem Angebot)")}>{tt("Unterkunft €/Nacht")}
+            <input className="inp" type="number" value={form.preisProNachtEuro} placeholder={tt("aus dem Angebot")}
+              onChange={(e) => set({ preisProNachtEuro: e.target.value })} /></label>
+          <div className="fakt mbk-tat">
+            <button className={lauf ? "btn-ghost mbk-pruefen" : "btn-prim mbk-pruefen"} data-anker="machbarkeit.pruefen" onClick={pruefen}>
               🧭 {lauf ? tt("Erneut prüfen") : tt("Machbarkeit prüfen")}</button>
           </div>
         </div>
@@ -229,29 +236,29 @@ export function MachbarkeitSimulation({ lauf, projekt, weeks, sd, verf, antraege
         {st.fehlendeQuellen.map((q) => <span key={q} className="kf-chip orange">{tt("Nicht gelesen")}: {tt(QUELLEN[q] || q)}</span>)}
         {st.unlesbareNaechte.length > 0 && <span className="kf-chip rot">{tt("Unlesbare Daten")}: {st.unlesbareNaechte.join(", ")}</span>}
       </div>
-      {st.grenzen.map((g) => <div key={g} className="fns">ⓘ {tt(g)}</div>)}
+      {st.grenzen.length > 0 && <ul className="mbk-grenzen">{st.grenzen.map((g) => <li key={g} className="fns">{tt(g)}</li>)}</ul>}
 
       {ergebnis.zeilen === null
         ? <div className="hint">{tt("Kein Ergebnis: Zeitraum, Funktionen, Wochenplan oder Stammdaten fehlen — ohne sie lässt sich nichts gegenüberstellen.")}</div>
         : <>
           <div className="table-scroll pj-abstand" data-anker="machbarkeit.tabelle">
-            <table className="tbl"><thead><tr>
+            <table className="tbl mbk-tabelle"><thead><tr>
               <th>{tt("Geprüfter Punkt")}</th><th>{tt("Ergebnis")}</th><th>{tt("Je Nacht")}</th>
             </tr></thead><tbody>
               {ergebnis.zeilen.map((z, i) => (
                 <tr key={i} data-anker={`machbarkeit.zeile-${i}`}>
-                  <td><b>{z.art === "funktion" ? z.label : tt(ZEILEN_TITEL[z.art])}</b>
+                  <td data-label={tt("Geprüfter Punkt")}><b>{z.art === "funktion" ? z.label : tt(ZEILEN_TITEL[z.art])}</b>
                     {z.art === "funktion" && <span className="fns">{" " + tt("×") + " " + z.anzahl}</span>}</td>
-                  <td><span className={"kf-chip " + CHIP[z.status]}>{tt(STAND_WORT[z.status])}</span>{" "}{tt(z.text)}
+                  <td data-label={tt("Ergebnis")}><span className={"kf-chip " + CHIP[z.status]}>{tt(STAND_WORT[z.status])}</span>{" "}{tt(z.text)}
                     {Array.isArray(z.vorbehalt) && z.vorbehalt.length > 0 &&
                       <div className="fns">{tt("Nicht gelesen")}: {z.vorbehalt.map((q) => tt(QUELLEN[q] || q)).join(", ")}</div>}</td>
-                  <td><ZeileDetail z={z} /></td>
+                  <td data-label={tt("Je Nacht")}><ZeileDetail z={z} /></td>
                 </tr>))}
             </tbody></table>
           </div>
           <Optionen ergebnis={ergebnis} />
           <Wirtschaft w={ergebnis.wirtschaft} />
-          {darfSpeichern && <div className="fgrid no-print pj-abstand" data-anker="machbarkeit.variante">
+          {darfSpeichern && <div className="fgrid no-print pj-abstand mbk-karte mbk-variante" data-anker="machbarkeit.variante">
             <label>{tt("Variante")}
               <select className="inp" value={option} onChange={(e) => setOption(e.target.value)}>
                 <option value="">{tt("— wählen —")}</option>
@@ -262,7 +269,7 @@ export function MachbarkeitSimulation({ lauf, projekt, weeks, sd, verf, antraege
             <div className="fakt">
               {/* 01.10.2026 · audit S38 : le bouton refuse pour trois raisons ;
                   l'infobulle nomme celle qui le retient, dans l'ordre où elles jouent. */}
-              <button className="btn-dark" data-anker="machbarkeit.variante.speichern" disabled={laeuft || !option || !grund.trim()}
+              <button className="btn-prim mbk-speichern" data-anker="machbarkeit.variante.speichern" disabled={laeuft || !option || !grund.trim()}
                 title={laeuft ? tt("Wird gespeichert …") : !option ? tt("Erst eine Variante wählen") : !grund.trim() ? tt("Grund ist Pflicht") : ""}
                 onClick={speichern}>{tt("Variante speichern")}</button>
             </div>
@@ -314,7 +321,7 @@ function Optionen({ ergebnis }) {
   const o = ergebnis.optionen;
   if (!o || !o.luecken.length) return null;
   return (
-    <div className="kf-liste pj-abstand" data-anker="machbarkeit.optionen">
+    <div className="kf-liste pj-abstand mbk-karte" data-anker="machbarkeit.optionen">
       <b className="kf-item-t">{tt("Optionen für die offenen Nächte")}</b>
       <div data-anker="machbarkeit.option-A">
         <b>{tt("Option A")}</b> — {tt(MACHBARKEIT_TEXT.OPTION_A)}
@@ -348,7 +355,7 @@ function Wirtschaft({ w }) {
   const felder = ["erloes", "kosten", "fahrten", "uebernachtung"];
   const zeile = (spalte, feld) => w.spalten[spalte].zeilen.find((z) => z.feld === feld);
   return (
-    <div className="pj-abstand" data-anker="machbarkeit.wirtschaft">
+    <div className="pj-abstand mbk-karte" data-anker="machbarkeit.wirtschaft">
       <b className="kf-item-t">{tt("Wirtschaft: Pendeln oder Unterkunft")}</b>
       <div className="table-scroll">
         <table className="tbl"><thead><tr>
