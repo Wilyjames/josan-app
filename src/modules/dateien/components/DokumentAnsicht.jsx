@@ -57,6 +57,9 @@ import { frage } from "../../../lib/frage.js";
 import { clean } from "../../../lib/format.js";
 import { berlinDatum } from "../../../lib/dates.js";
 import { prepFile } from "../../../lib/files.js";
+// 01.10.2026 · décision 39 — la phrase et l'écriture des nombres du moteur du
+// matériel (fichier pur, sans import : il n'alourdit pas ce morceau).
+import { UNTERSCHREITUNG_HINWEIS, zahlSchreiben } from "../../../lib/lnwMaterial.js";
 import {
   ZU_ERGAENZEN_TEXT, feldText, offeneErgaenzungen, offenePflicht,
   istEingefroren, uebergangPruefen, DOKUMENT_REFUS,
@@ -261,6 +264,13 @@ export default function DokumentAnsicht({
   // l'ouverture (§3.1), à côté des champs manquants.
   const feldAnfragen = anfragen === null ? null
     : anfragen.filter((a) => a.art === KORREKTUR_ANFRAGE_ART.FELD);
+  // DÉCISION 39 — le confirmé SOUS la commande, tel que le brouillon l'a
+  // relevé (`lnw.js#lnwEntwurf`, table `material_unterschreitung`). Le
+  // document imprime la commande ; la synthèse dit l'écart, avec les deux
+  // nombres. Table absente = le brouillon n'a reçu aucune quantité
+  // confirmée : « nicht gemessen », jamais zéro.
+  const unterschreitung = d.tabellen && Array.isArray(d.tabellen.material_unterschreitung)
+    ? d.tabellen.material_unterschreitung : null;
   // Wortlaut 263 ② — la correction à la main : offerte seulement si l'hôte
   // câble la porte, si le profil écrit les documents, et si la règle pure dit
   // oui (un Leistungsnachweis, ni figé ni déjà attesté par une signature).
@@ -784,6 +794,18 @@ export default function DokumentAnsicht({
               <span className="dka-e-label">{tt("Vom Feld gemeldete Abweichungen")}</span>
               <span className={"wchip " + (feldAnfragen === null ? "slate" : feldAnfragen.length ? "amber" : "green")}>
                 {feldAnfragen === null ? tt(NICHT_GEMESSEN) : feldAnfragen.length}</span>
+            </li>
+            <li data-testid="dka-synthese-unterschreitung">
+              <span className="dka-e-label">{tt(UNTERSCHREITUNG_HINWEIS)}</span>
+              <span className={"wchip " + (unterschreitung === null ? "slate" : unterschreitung.length ? "amber" : "green")}>
+                {unterschreitung === null ? tt(NICHT_GEMESSEN) : unterschreitung.length}</span>
+              {!!(unterschreitung && unterschreitung.length) &&
+                <span className="dka-e-grund">{unterschreitung.map((u) => {
+                  const e = u.einheit === "m" || u.einheit === "h" ? " " + u.einheit : "";
+                  const tag = String(u.tag || "").split("-").reverse().join(".");
+                  return `${u.kuerzel || u.artikel} ${tag}: ${zahlSchreiben(u.bestellt)}${e} ${tt("bestellt")}, `
+                    + `${zahlSchreiben(u.gemeldet)}${e} ${tt("bestätigt")}`;
+                }).join(" · ")}</span>}
             </li>
             <li data-testid="dka-synthese-zonen">
               <span className="dka-e-label">{tt("Unterschriften, die die Vorlage verlangt")}</span>
