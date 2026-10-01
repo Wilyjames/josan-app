@@ -6177,3 +6177,29 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    (elle seule fusionne, pousse et déploie). Les fenêtres ne poussent pas et ne
    fusionnent pas : elles remettent branche et sha à la fenêtre 1, adressée par
    son titre « JOSAN prompt updates ».]
+
+« reprend le boulot ou c etait ..n oublie pas le gatesweep et le seitenabdeckung...les agent sonnet 5.5 et opus 5 peuvent etre lancer si neccessaire » (01.10.2026, vers 05h35, Wilfrid, CEO, après avoir ouvert les quatre fenêtres voisines)
+
+[→ (280) LE TRAVAIL REPREND, LES DEUX REGISTRES SE RÉGÉNÈRENT, LES AGENTS SONT
+   PERMIS. Toute tête qui part se fait précéder de la régénération de
+   src/diagnose/gate-sweep.json et de src/diagnose/seiten-abdeckung.json (plus
+   schirme-nach-abbildung.json), jamais d'un registre plus pauvre que le
+   commité ; la chaîne les compare déjà et garde le meilleur. Les agents de
+   fond sont permis quand ils sont nécessaires, en Sonnet 5.5 ou en Opus 5
+   (`model` toujours nommé), deux à la fois, en arbres séparés, sans push, et
+   jamais sous 500 Mo de mémoire libre.]
+
+« restarten les agents de l ancien job..reprend les 18 updates concept usw..et continu ou la fenetre s est arreter.. » (01.10.2026, vers 05h40, Wilfrid, CEO)
+
+[→ (281) LES AGENTS COUPÉS REPARTENT, ET LE PLAN REPREND LÀ OÙ IL S'EST
+   ARRÊTÉ. Les trois agents que le plafond de dépense a coupés le 01.10 vers
+   00h05 repartent de leur branche et de leur WIP : L3 (Leistungsnachweis-
+   Postfach, 51a21547), I1 (Lohn E2/E4, 892d0e47), I2 (LN, Material,
+   Verwaltung E3/F1/W7, fc104f0f), chacun fusionnant d'abord v2-socle dans son
+   arbre. Puis les vagues continuent dans l'ordre du dossier de reprise (L4,
+   S1 à S12, L5, L3b, L6, K1, G1), deux agents à la fois. Les dix-huit updates
+   du concept de professionnalisation reprennent par leurs hôtes dans App.jsx
+   (updates 10, 11, 12 et 16 : c'est le travail de I1 et I2) et par F3 (les
+   Stammdaten côté base derrière un drapeau, update 14), qui devient une
+   mission à écrire. La fenêtre 1 reste l'intégratrice : elle seule fusionne,
+   pousse et déploie.]
