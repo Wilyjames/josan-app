@@ -57,7 +57,7 @@ import {
   nachweisMaterial, planStatusSetzen,
   sakraSetzen, gemeldetSetzen, bemerkungLnwSetzen, lnwBuchstabeSetzen,
   sakraVorschlag, buchstabeFuer, zahlSchreiben,
-  vorschauStatusAmTag, vorschauSakraZeile, feldErklaerung,
+  vorschauStatusAmTag, vorschauSakraZeile, feldErklaerung, vorlageHatPersonalnummer,
 } from "../../../lib/nachweis.js";
 
 const MODUS_LABEL = {
@@ -77,15 +77,28 @@ const ZU_ERGAENZEN = "zu ergänzen";
  *  Un champ SANS explication n'en recoit pas une generique : rien ne
  *  s'affiche, et cela se voit. Une phrase creuse cacherait le manque.
  */
-function Erklaerung({ feld }) {
-  const e = feldErklaerung(feld);
+// Wortlaut 313 : l explication parle de LA Vorlage du Kasten, ou se tait.
+function Erklaerung({ feld, vorlage = null }) {
+  const e = feldErklaerung(feld, vorlage);
   if (!e) return null;
+  // 01.10.2026 · Wortlaut 311 — l'explication passe derrière une ⓘ (infobulle
+  // au survol et au focus, texte gardé pour le lecteur d'écran) : répétée en
+  // deux lignes sous chaque ligne du tableau Team, elle noyait le contenu.
+  const text = tt("Wozu") + ": " + tt(e.wozu) + "\n" + tt("Landet auf") + ": " + tt(e.landet);
   return (
-    <span className="field-hilfe nw-erkl" data-anker={"nw-erkl-" + feld}>
-      <span className="nw-erkl-wozu">{tt("Wozu")}: {tt(e.wozu)}</span>
-      <span className="nw-erkl-landet">{tt("Landet auf")}: {tt(e.landet)}</span>
+    <span className="kauf-info nw-erkl" data-anker={"nw-erkl-" + feld} tabIndex={0} title={text} aria-label={text}>
+      ⓘ<span className="kauf-sr"><span className="nw-erkl-wozu">{tt("Wozu")}: {tt(e.wozu)}</span><span className="nw-erkl-landet">{tt("Landet auf")}: {tt(e.landet)}</span></span>
     </span>
   );
+}
+
+/** 01.10.2026 · Wortlaut 311 — une date du plan, telle que la maison
+ *  l'écrit (28.09.26), jamais l'ISO de stockage : la forme ISO se coupait
+ *  après son trait d'union au téléphone (mesure de la fenêtre 2). La valeur
+ *  stockée ne change pas ; seul l'affichage la traduit. */
+function kurzDatum(iso) {
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(iso || ""));
+  return m ? m[3] + "." + m[2] + "." + m[1].slice(2) : String(iso || "");
 }
 
 /** Une section repliable. `<details>` est natif : il se replie sans un octet
@@ -182,6 +195,7 @@ export default function NachweisPanel({
   const abgeleitet = vk.abgeleitet;
   const vorlage = vk.vorlage;
   const spalten = spaltenVorlage(vorlage);
+  const hatPnr = vorlageHatPersonalnummer(vorlage);
   // 01.10.2026 · Wilfrid : « le buchstabe doit etre pris de comment on remplit
   // les LN il ya tout ca en fonction des templates ». LA LETTRE SE LIT DANS LA
   // LÉGENDE DU GABARIT (`ROLLEN_MAPPING`, lib/kunden.js), par la fonction de la
@@ -267,7 +281,7 @@ export default function NachweisPanel({
           </div>
         )}
         {material.length > 0 && (
-          <div className="tbl-wrap nw-mat-wrap">
+          <div className="tbl-wrap nw-mat-wrap nw-karten">
             <table className="tbl nw-mat" data-anker="nw-material-tbl">
               <thead>
                 <tr>
@@ -308,12 +322,12 @@ export default function NachweisPanel({
                           </span>
                         )}
                       </td>
-                      <td className="num">
+                      <td className="num" data-label={tt("Menge")}>
                         {m.menge == null ? tt(ZU_ERGAENZEN) : zahlSchreiben(m.menge) + (m.einheit === "m" ? " m" : m.einheit === "h" ? " h" : "")}
                       </td>
-                      <td>{m.von && m.bis ? (m.von === m.bis ? m.von : m.von + " → " + m.bis) : <span className="nw-offen">{tt(ZU_ERGAENZEN)}</span>}
+                      <td data-label={tt("Zeitraum")}>{m.von && m.bis ? (m.von === m.bis ? kurzDatum(m.von) : kurzDatum(m.von) + " → " + kurzDatum(m.bis)) : <span className="nw-offen">{tt(ZU_ERGAENZEN)}</span>}
                         {m.modus && !ausPlan ? <span className="nw-mini">{tt(MODUS_LABEL[m.modus])}</span> : null}</td>
-                      <td>
+                      <td data-label={tt("Heute")}>
                         {st
                           ? <span className={"wchip " + (st === "Abbau" ? "amber" : st === "Aufbau" ? "blue" : "slate")}
                               title={gesetzt ? tt("von der Einsatzleitung gesetzt") : tt("automatisch (aus dem Zeitraum)")}>{st}{gesetzt ? " ✎" : ""}</span>
@@ -337,12 +351,12 @@ export default function NachweisPanel({
                                 title={tt("Status für diesen Tag setzen: er schlägt den aus dem Zeitraum abgeleiteten Status")}
                                 onClick={() => statusSetzen(gesetzt === x ? "" : x)}>{x}</button>
                             ))}
-                            <Erklaerung feld="status" />
+                            <Erklaerung vorlage={vorlage} feld="status" />
                           </div>
                         )}
                       </td>
                       {!lesen && (
-                        <td>
+                        <td className="nw-weg-zelle">
                           {/* Une ligne du plan se retire dans le plan du Kasten ;
                               seule une ligne saisie ici autrefois se retire ici. */}
                           {!ausPlan && (
@@ -376,14 +390,16 @@ export default function NachweisPanel({
           </div>
         )}
         {personen.length > 0 && (
-          <div className="tbl-wrap">
+          <div className="tbl-wrap nw-karten">
             <table className="tbl nw-team-tbl" data-anker="nw-team-tbl">
               <thead>
                 <tr>
                   <th>{tt("Mitarbeiter")}</th>
                   <th>{tt("Sakra")}</th>
                   <th>{tt("Buchstabe")}</th>
-                  <th>{tt("Personalnummer")}</th>
+                  {/* Wortlaut 313 : InfraGO n a pas de colonne Personalnummer, elle
+                      ne se montre donc pas ; une Vorlage inconnue la garde (null). */}
+                  {hatPnr !== false && <th>{tt("Personalnummer")} <Erklaerung feld="personalnummer" vorlage={vorlage} /></th>}
                 </tr>
               </thead>
               <tbody>
@@ -426,7 +442,7 @@ export default function NachweisPanel({
                         <span className="nw-name">{p.name || tt(ZU_ERGAENZEN)}</span>
                         <span className="nw-mini">{p.funktion || tt(ZU_ERGAENZEN)}</span>
                       </td>
-                      <td>
+                      <td data-label={tt("Sakra")}>
                         {/* Un geste se mesure par son EFFET dans le magasin :
                             ce bouton pose `lnw.sakra`, et la pastille voisine le
                             relit. Le bouton, lui, ne dit aucun statut. */}
@@ -443,7 +459,7 @@ export default function NachweisPanel({
                           </span>
                         )}
                       </td>
-                      <td>
+                      <td data-label={tt("Buchstabe")}>
                         {lesen
                           ? <span className="nw-wert">{b.buchstabe || tt(ZU_ERGAENZEN)}</span>
                           : <input className="inp nw-buchstabe" maxLength={1} value={p.lnwBuchstabe || ""}
@@ -462,13 +478,12 @@ export default function NachweisPanel({
                             : <span className="nw-offen" title={tt(b.grund)}>{tt(b.grund)}</span>}
                         </span>
                       </td>
-                      <td>
+                      {hatPnr !== false && <td data-label={tt("Personalnummer")}>
                         {/* LECTURE SEULE, et c'est une regle : la Personalnummer vit
                             dans le profil. L'ecrire ici en ferait une deuxieme
                             verite, qui divergerait au premier profil corrige. */}
                         <span className="nw-wert">{p.personalnummer || tt(ZU_ERGAENZEN)}</span>
-                        <Erklaerung feld="personalnummer" />
-                      </td>
+                      </td>}
                     </tr>
                   );
                 })}
@@ -494,7 +509,7 @@ export default function NachweisPanel({
             const g = (l.gemeldet || []).find((x) => x.artikel === m.artikel);
             return (
               <label key={i} className="field nw-meld-z" data-anker={"nw-meldung-" + i}>
-                <span className="lbl">{kuerzel} · {tt("geplant")} {m.menge == null ? tt(ZU_ERGAENZEN) : zahlSchreiben(m.menge)}</span>
+                <span className="lbl">{kuerzel} · {tt("geplant")} {m.menge == null ? tt(ZU_ERGAENZEN) : zahlSchreiben(m.menge)} <Erklaerung vorlage={vorlage} feld="gemeldet" /></span>
                 {lesen
                   ? <span className="nw-wert">{g ? zahlSchreiben(g.menge) : tt("nicht gemeldet")}</span>
                   : <GeduldigesFeld className="inp num" inputMode="decimal"
@@ -502,19 +517,17 @@ export default function NachweisPanel({
                     value={g && g.menge != null ? zahlSchreiben(g.menge) : ""}
                     aria-label={tt("Gemeldete Menge")} placeholder={tt("nicht gemeldet")}
                     onCommit={(v) => lnwAendern(() => gemeldetSetzen(lnw, m.artikel, v))} />}
-                <Erklaerung feld="gemeldet" />
               </label>
             );
           })}
         <label className="field" data-anker="nw-meldung-bem">
-          <span className="lbl">{tt("Bemerkung für den Nachweis")}</span>
+          <span className="lbl">{tt("Bemerkung für den Nachweis")} <Erklaerung vorlage={vorlage} feld="bemerkung" /></span>
           {lesen
             ? <span className="nw-wert">{l.bemerkung || tt(ZU_ERGAENZEN)}</span>
             : <GeduldigesFeld className="inp" mehrzeilig rows={2} value={l.bemerkung || ""}
               aria-label={tt("Bemerkung für den Nachweis")} placeholder={tt(ZU_ERGAENZEN)}
               data-anker="nw-meldung-bem-f" ankerName="nw-meldung-bem-f"
               onCommit={(v) => lnwAendern(() => bemerkungLnwSetzen(lnw, v))} />}
-          <Erklaerung feld="bemerkung" />
         </label>
       </Sektion>
 
@@ -539,7 +552,7 @@ export default function NachweisPanel({
           <span><b>{tt("Auftragnehmer")}</b>: {zeile.auftragnehmer || tt(ZU_ERGAENZEN)}</span>
           <span><b>{tt("Auftraggeber")}</b>: {zeile.auftraggeber || tt(ZU_ERGAENZEN)}</span>
         </div>
-        <div className="tbl-wrap">
+        <div className="tbl-wrap nw-karten">
           <table className="tbl nw-vor" data-anker="nw-vorschau-tbl">
             <thead>
               <tr>
@@ -557,20 +570,21 @@ export default function NachweisPanel({
             <tbody>
               <tr data-anker="nw-vorschau-sakra">
                 <td>{zeile.name || <span className="nw-offen">{tt(ZU_ERGAENZEN)}</span>}</td>
-                <td>{zeile.datum ? zeile.datum + "." : <span className="nw-offen">{tt(ZU_ERGAENZEN)}</span>}</td>
-                <td>{zeile.tag || ""}</td>
-                <td>{zeile.von || <span className="nw-offen">{tt(ZU_ERGAENZEN)}</span>}</td>
-                <td>{zeile.bis || <span className="nw-offen">{tt(ZU_ERGAENZEN)}</span>}</td>
+                <td data-label={tt("Datum")}>{zeile.datum ? zeile.datum + "." : <span className="nw-offen">{tt(ZU_ERGAENZEN)}</span>}</td>
+                <td data-label={tt("Tag")}>{zeile.tag || ""}</td>
+                <td data-label={tt("von")}>{zeile.von || <span className="nw-offen">{tt(ZU_ERGAENZEN)}</span>}</td>
+                <td data-label={tt("bis")}>{zeile.bis || <span className="nw-offen">{tt(ZU_ERGAENZEN)}</span>}</td>
                 {/* `null` n'est pas `0` : une pause qu'on n'a pas pu calculer dit
                     « nicht gemessen », elle n'annonce pas zero minute. */}
-                <td className="num">{zeile.pause == null ? tt("nicht gemessen") : String(zeile.pause)}</td>
-                <td>{zeile.buchstabe || <span className="nw-offen">{tt(ZU_ERGAENZEN)}</span>}</td>
+                <td className="num" data-label={tt("Pause")}>{zeile.pause == null ? tt("nicht gemessen") : String(zeile.pause)}</td>
+                <td data-label={tt("Buchstabe")}>{zeile.buchstabe || <span className="nw-offen">{tt(ZU_ERGAENZEN)}</span>}</td>
                 {zeile.spalten.map((s) => (
-                  <td key={s.id} className="num" data-anker={"nw-vorschau-sp-" + s.id}>
+                  <td key={s.id} className="num" data-label={(spalten.find((x) => x.id === s.id) || {}).kopf || s.id}
+                    data-anker={"nw-vorschau-sp-" + s.id}>
                     {s.wert == null ? "" : zahlSchreiben(s.wert)}
                   </td>
                 ))}
-                <td className="nw-bem" data-anker="nw-vorschau-bemerkung">{zeile.bemerkung}</td>
+                <td className="nw-bem" data-label={tt("Bemerkungen")} data-anker="nw-vorschau-bemerkung">{zeile.bemerkung}</td>
               </tr>
             </tbody>
           </table>

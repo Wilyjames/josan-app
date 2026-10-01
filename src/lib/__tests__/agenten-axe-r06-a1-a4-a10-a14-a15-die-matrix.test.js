@@ -240,6 +240,15 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
       // le Baustellen-Postfach et depuis le Schicht-Detail du Wochenplan : les
       // deux memes ecrans que « akte », et les trois profils les voient.
       qm_freigabe: ["postfach", "plan"],
+      // 01.10.2026, decision 21-57 n°26 : archiver un Leistungsnachweis
+      // (Geschaeftsfuehrung et Administrator). Le geste vit dans la
+      // Dokument-Ansicht de la phase C (PhaseCSchirme.jsx, `kannArchivieren`
+      // passe a DokumentAnsicht.jsx `darfArchivieren`), qui s ouvre depuis le
+      // Baustellen-Postfach et depuis le Schicht-Detail du Wochenplan : les
+      // deux memes ecrans que « dokument-senden ». Les deux profils les voient,
+      // la clause ci-dessous le verifie d elle-meme : c est le banc qui
+      // retardait, pas un domaine sans ecran.
+      dokument_archivieren: ["postfach", "plan"],
       // 01.10.2026, S5 — tenir le registre des Nichtkonformitaeten (concept DB
       // R13, declaration due le 13.10), Teamleiter, Geschaeftsfuehrung et
       // Administrator. Le geste vit dans la section « Audit-Probe » de l ecran
@@ -518,7 +527,15 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // pas la meme chose se partagent en trois domaines, comme `nachtrag`
     // contre `nachtrag_entscheiden`. Signaler est a tous, evaluer au
     // Qualitaetsmanagement, clore aux trois decideurs.
-    expect(BEREICHE.length).toBe(46);
+    // 01.10.2026 (fusions du jour, releve de la suite sur 6ed1c25b) :
+    // quarante-sept, + `dokument_archivieren` (decision 21-57 n°26). Le chiffre
+    // monte parce qu une regle juste que rien n appelait recoit son domaine,
+    // ETROIT expres : la Geschaeftsfuehrung et l Administrator seuls, et il ne
+    // se confond pas avec `dateien`.
+    expect(BEREICHE.length).toBe(47);
+    expect(BEREICHE).toContain("dokument_archivieren");
+    expect(BEREICHE).toContain("nichtkonformitaet_melden");
+    expect(BEREICHE).toContain("nichtkonformitaet_abschluss");
     expect(BEREICHE).toContain("kette");
     expect(BEREICHE).toContain("nichtkonformitaet");
     expect(BEREICHE).toContain("qm_freigabe");
@@ -597,10 +614,13 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // 30.09.2026 au soir : quarante-deux depuis `qm_freigabe` (Wortlaut 270).
     // 01.10.2026 : quarante-trois depuis `nichtkonformitaet` (concept DB R13).
     // 01.10.2026, S3 : quarante-quatre depuis `kette` (les Handlungsketten).
-    expect(audit.find((a) => a.profil === "master").schreibt).toBe(46);
-    // Les deux qui ecrivent PARTOUT sont donc a 44, et ce sont toujours les memes deux.
-    // 01.10.2026 : quarante-six domaines, et la clause ne bouge pas d un mot.
-    expect(audit.filter((a) => a.schreibt === 46).map((a) => a.profil)).toEqual(["master", "chefin"]);
+    // 01.10.2026 (fusions du jour) : quarante-six puis quarante-sept, avec
+    // `nichtkonformitaet_melden`, `nichtkonformitaet_abschluss` (Q13, Q14) et
+    // `dokument_archivieren` (decision 21-57 n°26), meme clause.
+    expect(audit.find((a) => a.profil === "master").schreibt).toBe(47);
+    // Les deux qui ecrivent PARTOUT sont donc a 47, et ce sont toujours les memes deux.
+    // 01.10.2026 : quarante-sept domaines, et la clause ne bouge pas d un mot.
+    expect(audit.filter((a) => a.schreibt === 47).map((a) => a.profil)).toEqual(["master", "chefin"]);
     // …et personne d autre ne s en approche : le troisieme au classement reste
     // loin derriere,  ne lui ayant valu qu UN domaine de plus.
     // 29.09.2026, update 17 : le Teamleiter passe de vingt-deux a vingt-trois
@@ -641,6 +661,9 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // 01.10.2026 : quarante-six domaines, donc deux tiers = 30,67. Le
     // troisieme profil en porte trente : la PROPORTION est la garde, et la
     // borne absolue suit le don, comme elle l a toujours fait ici.
+    // 01.10.2026 (fusions du jour) : quarante-sept, deux tiers = 31,33.
+    // `dokument_archivieren` ne va qu a la Geschaeftsfuehrung et a
+    // l Administrator : le troisieme reste a trente, la borne ne bouge pas.
     expect(dritter).toBeLessThan(31);
     // La clause ecrite en PROPORTION, pour qu elle ne se relache plus a chaque
     // domaine neuf : le troisieme reste sous les deux tiers du premier.

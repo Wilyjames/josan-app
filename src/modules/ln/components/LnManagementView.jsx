@@ -1228,6 +1228,18 @@ export default function LnManagementView(props) {
               durchfuehrung={props.durchfuehrung != null ? props.durchfuehrung : null}
               antraege={props.antraege != null ? props.antraege : null}
               conf={props.conf2 != null ? props.conf2 : null}
+              // 01.10.2026 · clause 311, constat ③ : la porte LN remet à SA
+              // LNW-Vorbereitung — l'onglet qui lit déjà les mêmes Zeitbefunde.
+              // Remettre, c'est donc l'ouvrir, et dire ce qui y retombera sur
+              // le plan. Le Nachweis du mois reste au Lohn-Monat.
+              exportZiele={["lnw"]}
+              onExport={(ziel, daten) => {
+                if (ziel !== "lnw") return;
+                setSeg("lnw");
+                const n = (daten && daten.offen ? daten.offen.length : 0)
+                  + (daten && daten.nichtFreigegeben ? daten.nichtFreigegeben.length : 0);
+                if (n && toast) toast(`${tt("Ohne freigegebenes Ist, nach Plan")}: ${n}`);
+              }}
               toast={toast}/>
           </div>
         </Sec>}

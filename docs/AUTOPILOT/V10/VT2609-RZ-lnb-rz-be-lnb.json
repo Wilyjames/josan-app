@@ -1,5 +1,5 @@
 {
-  "joue_le": "2026-09-25T05:53:18.608Z",
+  "joue_le": "2026-10-01T13:42:06.409Z",
   "rapport": "VT2609-RZ-lnb-rz-be-lnb.json",
   "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-lnb --filtre rz-be-lnb",
   "base": "https://josan-app-staging.josan-cockpit.workers.dev",
@@ -25,25 +25,17 @@
         },
         {
           "ok": false,
-          "phrase": "BE|lnb|lnb-rechnung-manuel-zeitraum-anr · Rechnung › Zuordnen manuell / par Leistungszeitraum / par A-Nummer / a : BLOCKED — aucune ligne ZUGEORDNET marquee « BE-EL2 » a l onglet Rechnungen de la semaine KW 41 · 05.10-11.10.26 : les quatre gestes de l ancre (Manuell, Leistungszeitraum, A-Nummer, « ✕ Zuordnung aufheben ») ne se jouent PAS sur un chantier de la campagne. (a) CE QUE LE REFAIRE ECRIRAIT DE NEUF, champ par champ : le mode Manuell passe par « const rechnungManuellZuordnen » (src/modules/ln/hooks.js) qui appelle « async bestaetigen( » (src/modules/ln/rechnungRepository.js) — celle-ci compose un rec neuf « manuell: true, von: akteur || \"LN-Management\", ts: new Date().toISOString() » et ecrit « const neu = { ...(z || {}), [key]: rec } » : « bestaetigt », l acteur de la campagne, son « ts » et ses champs « zeitraum » / « zr_von » / « zr_bis » / « anr » sont perdus ; les modes A-Nummer et Leistungszeitraum passent par « async zeitraumZuordnen( », qui ecrit le meme rec neuf et appelle « meldeZuordnung » : deux cloches partent a la chefin et au projektmanager, signees de la sonde. Le mode Manuell pose en outre le haken RE sur TOUS les jours zählenden du Kasten (src/modules/ln/hooks.js, ancre « const setRechnung »), ceux qui n en portaient pas compris. Et « ✕ Zuordnung aufheben » ne defait pas cela : « const rechnungAufheben » ecrit la semaine puis appelle « async aufheben( », qui commence par « if (!clean(grund)) throw new Error(\"Grund ist Pflicht\") » alors qu aucun de ses quatre appelants ne lui passe de grund — la fiche d audit est indelebile depuis l ecran. La destruction se VERRAIT : la ligne ZUGEORDNET rend « · bestätigt|manuell · <acteur> » (src/modules/ln/components/RechnungAbgleich.jsx, ancre « e.bestaetigt && e.zrec ») et lit aujourd hui : « VT2609-B07 Kaiserslautern NR. RE-VT2609-9007 18700,00 € · im Register · manuell · LN-Management RE ✓ ✕ aufheben » | « VT2609-B05 Darmstadt NR. RE-VT2609-9005 21000,00 € · im Register · manuell · LN-Management RE ✓ ✕ aufheben » | « VT2609-B03 Karlsruhe NR. RE-VT2609-9003-N1 2600,00 € · im Register · manuell · LN-Management RE ✓ ✕ aufheben ». (b) PRECONDITION QUI RENDRAIT LE GESTE JOUABLE — un Kasten fabrique et marque par les lots BE (titre portant « BE-EL2 »), ET une ligne du Rechnungsausgang qui ne touche QUE lui, par son A-Nummer ou par son titre exact. Les deux ensemble, sans quoi l ecran n offre pas le geste : src/modules/ln/rechnung.js ne classe un Kasten « vorschlag » que si « valide.length === 1 » (branche « klasse: \"vorschlag\" »), et « const istMultiChantier » ecarte toute facture dont la ligne du registre touche deux Kästen ; sans aucune ligne au registre le Kasten tombe en « offen » et n offre aucun des trois boutons. (c) QUI LA POSE (24.09.2026) — le Kasten : « BE-EL2 LNB-Rechnung <jour> », seul le dimanche de la semaine du geste, A-Nummer BE-LNB-A1, pose par le semoir SAAT « lnb-boxen » du lot einsatzleiter-2. La ligne du registre (BE-LNB-RE1) : dans la FENETRE de la sequence finale seulement (fragment docs/AUTOPILOT/VT2609/BE-SCHLUSS.d/lnb.json, compte chefin, JOSAN_V10_SCHLUSSSEQUENZ=spielen) — la seule porte qui ecrit « state:rechnreg » est le televersement du Rechnungsausgang (src/legacy/App.jsx, ancre « const upReg »), et elle REMPLACE le registre entier (« setRechnreg({ stand: ..., rows }) » apres « parseRegister ») ; hors fenetre elle effacerait celui de la campagne, dans la fenetre la restauration de la photo A le rend."
+          "phrase": "BE|lnb|lnb-tankbeleg · Tankbelege › Zuordnen (manuell / Zeitraum / A-Nr), freigeben / verwerf : FAIL — mode « Leistungszeitraum » de la fiche de Zuordnung : « Zuordnen » clique et la porte a repondu « Tankbeleg per Zeitraum → 43 Baustellen ✓ » apres 12.6 s, mais l ecran ne relit pas le fait 90 s apres — aucune ligne du Tankbeleg d essai ne relit sa nouvelle note « BE-LNB3 TB 2026-10-07 zeitraum » (lue : « aucune », 0 Kasten/Kästen)"
         },
         {
           "ok": false,
-          "phrase": "BE|lnb|lnb-tankbeleg · Tankbelege › Zuordnen (manuell / Zeitraum / A-Nr), freigeben / verwerf : FAIL — mode « Leistungszeitraum » de la fiche de Zuordnung : « Zuordnen » clique et la porte a repondu « Tankbeleg per Zeitraum → 43 Baustellen ✓ » apres 7.4 s, mais l ecran ne relit pas le fait 90 s apres — aucune ligne du Tankbeleg d essai ne relit sa nouvelle note « BE-LNB3 TB 2026-10-07 zeitraum » (lue : « aucune », 0 Kasten/Kästen)"
-        },
-        {
-          "ok": false,
-          "phrase": "BE|lnb|lnb-postfach-dokument · Baustellen-Postfach › Dokument hinzufügen (LN / Rechnung / Tankbeleg u : BLOCKED — UNE des trois portes de l ancre est posee et relue — ⛽ Tankbeleg, sur une piece que le lot a fabriquee et reprise. Les DEUX autres ne se jouent pas, et chacune nomme ce qu elle ecrirait de neuf. ✅ LEISTUNGSNACHWEIS : son depot ecrit trois fois (rec du jour remplace par setRec, box du chantier reecrite par boxManuellZuordnen, hakens LN coches) et l ecran n en defait AUCUNE — « 🗑 LN entfernen » efface les LN de TOUS les jours du chantier. aucun jour d Einsatz de « VT2609-B01 Frankfurt » n est vierge : tous portent deja un haken LN, une piece, un Status ou une provenance. Deposer la ecraserait le rec du jour en entier (lnHochladen fait un setRec complet : src/modules/ln/managementRepository.js, ancres « lnHochladen » et « setRec ») — statut, motif de refus, nom du Sakra et pointeur dateiPapierkorb compris. Ce qu il manque : un chantier jetable (hors campagne VT2609) avec au moins un jour d Einsatz — c est la box « BE-EL2 LNB-Postfach 2026-10-07 » (semoir lnb-boxen, vierge, qu aucun tour ne touche) ; les trois portes s y jouent dans la fenetre de la sequence finale (BE-SCHLUSS.d/lnb.json), ou la restauration de la photo A retire le depot. Hors fenetre, la seule porte d ecran qui retire un Leistungsnachweis les efface tous. 🧾 RECHNUNG : la porte 🧾 s ouvre et annonce « 🎯 3 BAUSTELLEN », mais le lot ne la CLIQUE pas : « VT2609-B01 Frankfurt » est un objet de la campagne (son en-tete porte « 🧾 RE-VT2609-9001 »), pas un Kasten marque « BE-EL2 ». (a) CE QUE LE CLIC ECRIRAIT DE NEUF, champ par champ : « const addRechnung » appelle « rechnungRepository.zeitraumZuordnen » (src/modules/ln/rechnungRepository.js, ancre « async zeitraumZuordnen( »), qui ecrit « neu[key] = { nr, betrag, bestaetigt: true, manuell: true, zeitraum: true, von: akteur || \"LN-Management\", ts } » : l acteur de la SONDE et le jour du lauf remplacent l acteur et la date de la campagne, et les champs que la fiche portait (« zr_von », « zr_bis », « anr », ou l absence de « manuell ») disparaissent. Puis « meldeZuordnung » envoie DEUX cloches, a la chefin et au projektmanager, signees de la sonde. La garde « alleDa » ne rend avant d ecrire que si la cle du Kasten porte deja ce numero « bestaetigt » — et cette fiche ne se lit pas depuis le Postfach : sa trace (« · bestätigt · <acteur> », src/modules/ln/components/RechnungAbgleich.jsx, ancre « e.bestaetigt && e.zrec ») vit sur la ligne ZUGEORDNET du LN-Management, ou un titre ne designe pas un Kasten. Rien ne defait cela ensuite : « async aufheben( » commence par « if (!clean(grund)) throw new Error(\"Grund ist Pflicht\") » et aucun de ses quatre appelants ne lui passe de grund. Ce qu il manque : (b) PRECONDITION QUI RENDRAIT LE GESTE JOUABLE — un Kasten fabrique et marque par les lots BE (titre portant « BE-EL2 »), ET une ligne du Rechnungsausgang qui ne touche QUE lui, par son A-Nummer ou par son titre exact. Les deux ensemble, sans quoi l ecran n offre pas le geste : src/modules/ln/rechnung.js ne classe un Kasten « vorschlag » que si « valide.length === 1 » (branche « klasse: \"vorschlag\" »), et « const istMultiChantier » ecarte toute facture dont la ligne du registre touche deux Kästen ; sans aucune ligne au registre le Kasten tombe en « offen » et n offre aucun des trois boutons. (c) QUI LA POSE (24.09.2026) — le Kasten : « BE-EL2 LNB-Rechnung <jour> », seul le dimanche de la semaine du geste, A-Nummer BE-LNB-A1, pose par le semoir SAAT « lnb-boxen » du lot einsatzleiter-2. La ligne du registre (BE-LNB-RE1) : dans la FENETRE de la sequence finale seulement (fragment docs/AUTOPILOT/VT2609/BE-SCHLUSS.d/lnb.json, compte chefin, JOSAN_V10_SCHLUSSSEQUENZ=spielen) — la seule porte qui ecrit « state:rechnreg » est le televersement du Rechnungsausgang (src/legacy/App.jsx, ancre « const upReg »), et elle REMPLACE le registre entier (« setRechnreg({ stand: ..., rows }) » apres « parseRegister ») ; hors fenetre elle effacerait celui de la campagne, dans la fenetre la restauration de la photo A le rend. Ici la meme precondition se lit au Postfach : un dossier dont le titre porte « BE-EL2 » ET une Rechnungs-Nr. a lui, avec au moins un jour d Einsatz portant deja son haken RE."
-        },
-        {
-          "ok": false,
-          "phrase": "10 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
+          "phrase": "12 erreur(s) console qu'aucune declaration n'attendait — la premiere : Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen"
         }
       ],
       "mesures": {
         "build_beim_start": {
-          "serviert": "BKm7GcEu",
-          "seite": "BKm7GcEu",
+          "serviert": null,
+          "seite": "FVMdxoLn",
           "nachgeladen": 0
         },
         "sprache": {
@@ -57,23 +49,23 @@
           "navigiert": false,
           "s": 0.1,
           "stand": {
-            "seite": "BKm7GcEu",
-            "marke": "muxti0ir3inl4",
-            "servi": "BKm7GcEu",
+            "seite": "FVMdxoLn",
+            "marke": "muxti7kgaesq5",
+            "servi": "FVMdxoLn",
             "sw": "da",
             "aktiv": true,
             "installing": false,
             "waiting": false,
-            "build": "BKm7GcEu",
+            "build": "FVMdxoLn",
             "kontrolliert": true
           },
-          "servi": "BKm7GcEu",
-          "wie": "service worker au build de la page (BKm7GcEu)"
+          "servi": "FVMdxoLn",
+          "wie": "service worker au build de la page (FVMdxoLn)"
         },
         "ladewache_geschlossen": {
           "geschlossen": true,
           "wo": "anfang",
-          "seit_navigation_ms": 6557,
+          "seit_navigation_ms": 10323,
           "geprueft": 1,
           "x": 242,
           "y": 75,
@@ -87,7 +79,7 @@
         },
         "bloc-be": {
           "profil": "lnb",
-          "gefragt": 4,
+          "gefragt": 2,
           "bekannt": 25
         },
         "geste:BE|lnb|lnb-rechnung-abgleich": {
@@ -149,38 +141,6 @@
             "lnb-rechnung-abgleich"
           ]
         },
-        "geste:BE|lnb|lnb-rechnung-manuel-zeitraum-anr": {
-          "statut": "BLOCKED",
-          "lu": {
-            "woche": "KW 41 · 05.10-11.10.26",
-            "zugeordnet_vorher": [
-              "VT2609-B07 Kaiserslautern · RE-VT2609-9007",
-              "VT2609-B05 Darmstadt · RE-VT2609-9005",
-              "VT2609-B03 Karlsruhe · RE-VT2609-9003-N1"
-            ],
-            "zugeordnet_mit_pruefspur": [
-              "VT2609-B07 Kaiserslautern NR. RE-VT2609-9007 18700,00 € · im Register · manuell · LN-Management RE ✓ ✕ aufheben",
-              "VT2609-B05 Darmstadt NR. RE-VT2609-9005 21000,00 € · im Register · manuell · LN-Management RE ✓ ✕ aufheben",
-              "VT2609-B03 Karlsruhe NR. RE-VT2609-9003-N1 2600,00 € · im Register · manuell · LN-Management RE ✓ ✕ aufheben"
-            ],
-            "kpi": {
-              "OHNE LN": "39",
-              "OHNE RE": "42",
-              "ZU PRÜFEN": "2",
-              "KOMPLETT (LN & RE)": "0/45",
-              "ZUGEORDNET": "3/43",
-              "VORSCHLÄGE (1:1)": "0",
-              "MANUELL (STORNO/SAMMEL)": "23",
-              "ABGELEHNT": "0",
-              "OHNE RECHNUNG": "17"
-            },
-            "eigene_kaesten": []
-          },
-          "grund": "aucune ligne ZUGEORDNET marquee « BE-EL2 » a l onglet Rechnungen de la semaine KW 41 · 05.10-11.10.26 : les quatre gestes de l ancre (Manuell, Leistungszeitraum, A-Nummer, « ✕ Zuordnung aufheben ») ne se jouent PAS sur un chantier de la campagne. (a) CE QUE LE REFAIRE ECRIRAIT DE NEUF, champ par champ : le mode Manuell passe par « const rechnungManuellZuordnen » (src/modules/ln/hooks.js) qui appelle « async bestaetigen( » (src/modules/ln/rechnungRepository.js) — celle-ci compose un rec neuf « manuell: true, von: akteur || \"LN-Management\", ts: new Date().toISOString() » et ecrit « const neu = { ...(z || {}), [key]: rec } » : « bestaetigt », l acteur de la campagne, son « ts » et ses champs « zeitraum » / « zr_von » / « zr_bis » / « anr » sont perdus ; les modes A-Nummer et Leistungszeitraum passent par « async zeitraumZuordnen( », qui ecrit le meme rec neuf et appelle « meldeZuordnung » : deux cloches partent a la chefin et au projektmanager, signees de la sonde. Le mode Manuell pose en outre le haken RE sur TOUS les jours zählenden du Kasten (src/modules/ln/hooks.js, ancre « const setRechnung »), ceux qui n en portaient pas compris. Et « ✕ Zuordnung aufheben » ne defait pas cela : « const rechnungAufheben » ecrit la semaine puis appelle « async aufheben( », qui commence par « if (!clean(grund)) throw new Error(\"Grund ist Pflicht\") » alors qu aucun de ses quatre appelants ne lui passe de grund — la fiche d audit est indelebile depuis l ecran. La destruction se VERRAIT : la ligne ZUGEORDNET rend « · bestätigt|manuell · <acteur> » (src/modules/ln/components/RechnungAbgleich.jsx, ancre « e.bestaetigt && e.zrec ») et lit aujourd hui : « VT2609-B07 Kaiserslautern NR. RE-VT2609-9007 18700,00 € · im Register · manuell · LN-Management RE ✓ ✕ aufheben » | « VT2609-B05 Darmstadt NR. RE-VT2609-9005 21000,00 € · im Register · manuell · LN-Management RE ✓ ✕ aufheben » | « VT2609-B03 Karlsruhe NR. RE-VT2609-9003-N1 2600,00 € · im Register · manuell · LN-Management RE ✓ ✕ aufheben ». (b) PRECONDITION QUI RENDRAIT LE GESTE JOUABLE — un Kasten fabrique et marque par les lots BE (titre portant « BE-EL2 »), ET une ligne du Rechnungsausgang qui ne touche QUE lui, par son A-Nummer ou par son titre exact. Les deux ensemble, sans quoi l ecran n offre pas le geste : src/modules/ln/rechnung.js ne classe un Kasten « vorschlag » que si « valide.length === 1 » (branche « klasse: \"vorschlag\" »), et « const istMultiChantier » ecarte toute facture dont la ligne du registre touche deux Kästen ; sans aucune ligne au registre le Kasten tombe en « offen » et n offre aucun des trois boutons. (c) QUI LA POSE (24.09.2026) — le Kasten : « BE-EL2 LNB-Rechnung <jour> », seul le dimanche de la semaine du geste, A-Nummer BE-LNB-A1, pose par le semoir SAAT « lnb-boxen » du lot einsatzleiter-2. La ligne du registre (BE-LNB-RE1) : dans la FENETRE de la sequence finale seulement (fragment docs/AUTOPILOT/VT2609/BE-SCHLUSS.d/lnb.json, compte chefin, JOSAN_V10_SCHLUSSSEQUENZ=spielen) — la seule porte qui ecrit « state:rechnreg » est le televersement du Rechnungsausgang (src/legacy/App.jsx, ancre « const upReg »), et elle REMPLACE le registre entier (« setRechnreg({ stand: ..., rows }) » apres « parseRegister ») ; hors fenetre elle effacerait celui de la campagne, dans la fenetre la restauration de la photo A le rend.",
-          "be": [
-            "lnb-rechnung-manuel-zeitraum-anr"
-          ]
-        },
         "navi_wahl_planung_baustellen_postfach": {
           "wo": "gruppe",
           "imGruppe": 6,
@@ -213,7 +173,7 @@
               "bestaetigt_mit": "Zuordnung aufheben",
               "karte": "⛽ — BELEG 0,07 € OHNE KASTEN 🛠 Baustellenkasten zuordnen ⬇ öffnen 🗑 Datei löschen",
               "notiz_weg": true,
-              "dauer_s": 3.1
+              "dauer_s": 3.3
             },
             "knopfe_der_karte": [
               "🛠 Baustellenkasten zuordnen",
@@ -232,7 +192,7 @@
               "kasten_cle": "05.10-11.10.26|14",
               "notiz": "BE-LNB3 TB 2026-10-07 manuell",
               "zeile": "⛽ — 0,07 € 📝 „BE-LNB3 TB 2026-10-07 manuell“ ✎ ändern ⬇ öffnen ✕ aufheben",
-              "dauer_s": 1.2
+              "dauer_s": 6.8
             },
             "fiche": {
               "da": true,
@@ -283,13 +243,13 @@
                 "🛠 BE-EL2 LNB-POSTFACH 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-RECHNUNG 2026-10-07 · 1 TAGE",
                 "🛠 BAUSTELLE 33 · 1 TAGE",
-                "🛠 BE-EL2 LNB-ERHALTEN 2026-10-07 · 1 TAGE",
-                "🛠 BE-EL2 LNB-AKZEPTIEREN 2026-10-07 · 1 TAGE",
+                "🛠 BAUSTELLE 34 · 1 TAGE",
                 "🛠 BE-EL2 LNB-ZURUECKNEHMEN 2026-10-07 · 1 TAGE",
-                "🛠 BE-EL2 LNB-ENTKOPPELN 2026-10-07 · 1 TAGE",
+                "🛠 BAUSTELLE 36 · 1 TAGE",
                 "🛠 BE-EL2 LNB-TAG-QUELLE 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-TAG-ZIEL 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-HOCHLADEN 2026-10-07 · 1 TAGE",
+                "🛠 BE-EL2 LNB-ERHALTEN 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-AUFHEBEN 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-BOX-QUELLE 2026-10-07 · 1 TAGE",
                 "🛠 BE-EL2 LNB-BOX-ZIEL 2026-10-07 · 1 TAGE"
@@ -301,87 +261,20 @@
               {
                 "typ": "ok",
                 "text": "Tankbeleg per Zeitraum → 43 Baustellen ✓",
-                "zeit": 1791360069004
+                "zeit": 1791360095436
               }
             ],
             "aufgeraeumt": "rerattachee au Kasten d essai, puis 🗑 du dossier confirme"
           },
-          "grund": "mode « Leistungszeitraum » de la fiche de Zuordnung : « Zuordnen » clique et la porte a repondu « Tankbeleg per Zeitraum → 43 Baustellen ✓ » apres 7.4 s, mais l ecran ne relit pas le fait 90 s apres — aucune ligne du Tankbeleg d essai ne relit sa nouvelle note « BE-LNB3 TB 2026-10-07 zeitraum » (lue : « aucune », 0 Kasten/Kästen)",
+          "grund": "mode « Leistungszeitraum » de la fiche de Zuordnung : « Zuordnen » clique et la porte a repondu « Tankbeleg per Zeitraum → 43 Baustellen ✓ » apres 12.6 s, mais l ecran ne relit pas le fait 90 s apres — aucune ligne du Tankbeleg d essai ne relit sa nouvelle note « BE-LNB3 TB 2026-10-07 zeitraum » (lue : « aucune », 0 Kasten/Kästen)",
           "be": [
             "lnb-tankbeleg"
-          ]
-        },
-        "geste:BE|lnb|lnb-postfach-dokument": {
-          "statut": "BLOCKED",
-          "lu": {
-            "dossier": "VT2609-B01 Frankfurt",
-            "kopf": [
-              "OFFEN"
-            ],
-            "tag_des_laufs": "Mi 07.10.26",
-            "tage_ohne_ln": [
-              "Mi 07.10.26"
-            ],
-            "tage_unberuehrt": [],
-            "schritte": {
-              "onglets": [
-                "✅ Leistungsnachweis",
-                "🧾 Rechnung",
-                "⛽ Tankbeleg"
-              ],
-              "foto_nicht_erlaubt": true,
-              "leistungsnachweis": {
-                "gespielt": false,
-                "onglet": "✅ Leistungsnachweis",
-                "ziel": "VT2609-B01 Frankfurt",
-                "tag_unberuehrt": null,
-                "zeitraum": null,
-                "panel": {
-                  "ziele": "🎯 3 BAUSTELLEN",
-                  "zieleAnzahl": 3,
-                  "zieleTitel": "VT2609-B01 Frankfurt, VT2609-B01 Frankfurt, VT2609-B01 Frankfurt",
-                  "hinweise": [
-                    "PDF oder Foto des Leistungsnachweises hochladen — LN wird für den Zeitraum als „liegt vor“ markiert."
-                  ],
-                  "datei_feld_da": true
-                },
-                "grund": "aucun jour d Einsatz de « VT2609-B01 Frankfurt » n est vierge : tous portent deja un haken LN, une piece, un Status ou une provenance. Deposer la ecraserait le rec du jour en entier (lnHochladen fait un setRec complet : src/modules/ln/managementRepository.js, ancres « lnHochladen » et « setRec ») — statut, motif de refus, nom du Sakra et pointeur dateiPapierkorb compris.",
-                "was_fehlt": "un chantier jetable (hors campagne VT2609) avec au moins un jour d Einsatz — c est la box « BE-EL2 LNB-Postfach 2026-10-07 » (semoir lnb-boxen, vierge, qu aucun tour ne touche) ; les trois portes s y jouent dans la fenetre de la sequence finale (BE-SCHLUSS.d/lnb.json), ou la restauration de la photo A retire le depot. Hors fenetre, la seule porte d ecran qui retire un Leistungsnachweis les efface tous.",
-                "zusatz": "le panneau vise 3 chantiers a la fois (« VT2609-B01 Frankfurt, VT2609-B01 Frankfurt, VT2609-B01 Frankfurt ») : un depot en toucherait plusieurs d un coup."
-              },
-              "rechnung": {
-                "gespielt": false,
-                "onglet": "🧾 Rechnung",
-                "ziel": "VT2609-B01 Frankfurt",
-                "ziele": "🎯 3 BAUSTELLEN",
-                "zieleAnzahl": 3,
-                "eigener_kasten": false,
-                "nummer_am_kopf": "RE-VT2609-9001",
-                "tag_mit_re": null,
-                "tage": [
-                  "Mi 07.10.26"
-                ],
-                "grund": "la porte 🧾 s ouvre et annonce « 🎯 3 BAUSTELLEN », mais le lot ne la CLIQUE pas : « VT2609-B01 Frankfurt » est un objet de la campagne (son en-tete porte « 🧾 RE-VT2609-9001 »), pas un Kasten marque « BE-EL2 ». (a) CE QUE LE CLIC ECRIRAIT DE NEUF, champ par champ : « const addRechnung » appelle « rechnungRepository.zeitraumZuordnen » (src/modules/ln/rechnungRepository.js, ancre « async zeitraumZuordnen( »), qui ecrit « neu[key] = { nr, betrag, bestaetigt: true, manuell: true, zeitraum: true, von: akteur || \"LN-Management\", ts } » : l acteur de la SONDE et le jour du lauf remplacent l acteur et la date de la campagne, et les champs que la fiche portait (« zr_von », « zr_bis », « anr », ou l absence de « manuell ») disparaissent. Puis « meldeZuordnung » envoie DEUX cloches, a la chefin et au projektmanager, signees de la sonde. La garde « alleDa » ne rend avant d ecrire que si la cle du Kasten porte deja ce numero « bestaetigt » — et cette fiche ne se lit pas depuis le Postfach : sa trace (« · bestätigt · <acteur> », src/modules/ln/components/RechnungAbgleich.jsx, ancre « e.bestaetigt && e.zrec ») vit sur la ligne ZUGEORDNET du LN-Management, ou un titre ne designe pas un Kasten. Rien ne defait cela ensuite : « async aufheben( » commence par « if (!clean(grund)) throw new Error(\"Grund ist Pflicht\") » et aucun de ses quatre appelants ne lui passe de grund.",
-                "was_fehlt": "(b) PRECONDITION QUI RENDRAIT LE GESTE JOUABLE — un Kasten fabrique et marque par les lots BE (titre portant « BE-EL2 »), ET une ligne du Rechnungsausgang qui ne touche QUE lui, par son A-Nummer ou par son titre exact. Les deux ensemble, sans quoi l ecran n offre pas le geste : src/modules/ln/rechnung.js ne classe un Kasten « vorschlag » que si « valide.length === 1 » (branche « klasse: \"vorschlag\" »), et « const istMultiChantier » ecarte toute facture dont la ligne du registre touche deux Kästen ; sans aucune ligne au registre le Kasten tombe en « offen » et n offre aucun des trois boutons. (c) QUI LA POSE (24.09.2026) — le Kasten : « BE-EL2 LNB-Rechnung <jour> », seul le dimanche de la semaine du geste, A-Nummer BE-LNB-A1, pose par le semoir SAAT « lnb-boxen » du lot einsatzleiter-2. La ligne du registre (BE-LNB-RE1) : dans la FENETRE de la sequence finale seulement (fragment docs/AUTOPILOT/VT2609/BE-SCHLUSS.d/lnb.json, compte chefin, JOSAN_V10_SCHLUSSSEQUENZ=spielen) — la seule porte qui ecrit « state:rechnreg » est le televersement du Rechnungsausgang (src/legacy/App.jsx, ancre « const upReg »), et elle REMPLACE le registre entier (« setRechnreg({ stand: ..., rows }) » apres « parseRegister ») ; hors fenetre elle effacerait celui de la campagne, dans la fenetre la restauration de la photo A le rend. Ici la meme precondition se lit au Postfach : un dossier dont le titre porte « BE-EL2 » ET une Rechnungs-Nr. a lui, avec au moins un jour d Einsatz portant deja son haken RE."
-              },
-              "tankbeleg": {
-                "onglet": "⛽ Tankbeleg",
-                "notiz": "BE-LNB3 POSTFACH 2026-10-07",
-                "ziele": "🎯 3 BAUSTELLEN",
-                "zeile": "⛽ — 0,07 € 📝 „BE-LNB3 POSTFACH 2026-10-07 · Einsatzzeitraum 07.10.26 – 07.10.26“ · LN-Management · 07.10.26 📎 öffnen 🗑",
-                "dauer_s": 0
-              }
-            },
-            "aufgeraeumt": "🗑 du dossier, question confirmee",
-            "weltnotiz": "AUCUN OBJET DE LA CAMPAGNE N A ETE ECRIT PAR CETTE ANCRE. La porte 🧾 a ete ouverte, sa cible choisie et son panneau relu, mais PAS cliquee : le clic aurait remplace la fiche d audit du Kasten par un rec de la sonde et fait sonner deux cloches (le detail, champ par champ, est dans « lu.schritte.rechnung.grund »). La seule ecriture jouee est le depot du Tankbeleg d essai (0,07 €, note « BE-LNB3 POSTFACH 2026-10-07 ») — un objet que le lot fabrique lui-meme — et il est reparti par le 🗑 du dossier, qui defait les trois choses a la fois. AUCUN Leistungsnachweis n a ete depose : le lot ne joue pas une porte dont l ecran ne defait pas l ecriture."
-          },
-          "grund": "UNE des trois portes de l ancre est posee et relue — ⛽ Tankbeleg, sur une piece que le lot a fabriquee et reprise. Les DEUX autres ne se jouent pas, et chacune nomme ce qu elle ecrirait de neuf. ✅ LEISTUNGSNACHWEIS : son depot ecrit trois fois (rec du jour remplace par setRec, box du chantier reecrite par boxManuellZuordnen, hakens LN coches) et l ecran n en defait AUCUNE — « 🗑 LN entfernen » efface les LN de TOUS les jours du chantier. aucun jour d Einsatz de « VT2609-B01 Frankfurt » n est vierge : tous portent deja un haken LN, une piece, un Status ou une provenance. Deposer la ecraserait le rec du jour en entier (lnHochladen fait un setRec complet : src/modules/ln/managementRepository.js, ancres « lnHochladen » et « setRec ») — statut, motif de refus, nom du Sakra et pointeur dateiPapierkorb compris. Ce qu il manque : un chantier jetable (hors campagne VT2609) avec au moins un jour d Einsatz — c est la box « BE-EL2 LNB-Postfach 2026-10-07 » (semoir lnb-boxen, vierge, qu aucun tour ne touche) ; les trois portes s y jouent dans la fenetre de la sequence finale (BE-SCHLUSS.d/lnb.json), ou la restauration de la photo A retire le depot. Hors fenetre, la seule porte d ecran qui retire un Leistungsnachweis les efface tous. 🧾 RECHNUNG : la porte 🧾 s ouvre et annonce « 🎯 3 BAUSTELLEN », mais le lot ne la CLIQUE pas : « VT2609-B01 Frankfurt » est un objet de la campagne (son en-tete porte « 🧾 RE-VT2609-9001 »), pas un Kasten marque « BE-EL2 ». (a) CE QUE LE CLIC ECRIRAIT DE NEUF, champ par champ : « const addRechnung » appelle « rechnungRepository.zeitraumZuordnen » (src/modules/ln/rechnungRepository.js, ancre « async zeitraumZuordnen( »), qui ecrit « neu[key] = { nr, betrag, bestaetigt: true, manuell: true, zeitraum: true, von: akteur || \"LN-Management\", ts } » : l acteur de la SONDE et le jour du lauf remplacent l acteur et la date de la campagne, et les champs que la fiche portait (« zr_von », « zr_bis », « anr », ou l absence de « manuell ») disparaissent. Puis « meldeZuordnung » envoie DEUX cloches, a la chefin et au projektmanager, signees de la sonde. La garde « alleDa » ne rend avant d ecrire que si la cle du Kasten porte deja ce numero « bestaetigt » — et cette fiche ne se lit pas depuis le Postfach : sa trace (« · bestätigt · <acteur> », src/modules/ln/components/RechnungAbgleich.jsx, ancre « e.bestaetigt && e.zrec ») vit sur la ligne ZUGEORDNET du LN-Management, ou un titre ne designe pas un Kasten. Rien ne defait cela ensuite : « async aufheben( » commence par « if (!clean(grund)) throw new Error(\"Grund ist Pflicht\") » et aucun de ses quatre appelants ne lui passe de grund. Ce qu il manque : (b) PRECONDITION QUI RENDRAIT LE GESTE JOUABLE — un Kasten fabrique et marque par les lots BE (titre portant « BE-EL2 »), ET une ligne du Rechnungsausgang qui ne touche QUE lui, par son A-Nummer ou par son titre exact. Les deux ensemble, sans quoi l ecran n offre pas le geste : src/modules/ln/rechnung.js ne classe un Kasten « vorschlag » que si « valide.length === 1 » (branche « klasse: \"vorschlag\" »), et « const istMultiChantier » ecarte toute facture dont la ligne du registre touche deux Kästen ; sans aucune ligne au registre le Kasten tombe en « offen » et n offre aucun des trois boutons. (c) QUI LA POSE (24.09.2026) — le Kasten : « BE-EL2 LNB-Rechnung <jour> », seul le dimanche de la semaine du geste, A-Nummer BE-LNB-A1, pose par le semoir SAAT « lnb-boxen » du lot einsatzleiter-2. La ligne du registre (BE-LNB-RE1) : dans la FENETRE de la sequence finale seulement (fragment docs/AUTOPILOT/VT2609/BE-SCHLUSS.d/lnb.json, compte chefin, JOSAN_V10_SCHLUSSSEQUENZ=spielen) — la seule porte qui ecrit « state:rechnreg » est le televersement du Rechnungsausgang (src/legacy/App.jsx, ancre « const upReg »), et elle REMPLACE le registre entier (« setRechnreg({ stand: ..., rows }) » apres « parseRegister ») ; hors fenetre elle effacerait celui de la campagne, dans la fenetre la restauration de la photo A le rend. Ici la meme precondition se lit au Postfach : un dossier dont le titre porte « BE-EL2 » ET une Rechnungs-Nr. a lui, avec au moins un jour d Einsatz portant deja son haken RE.",
-          "be": [
-            "lnb-postfach-dokument"
           ]
         }
       },
       "console_erreurs": [
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
+        "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/divergenz_setzen",
         "Failed to load resource: the server responded with a status of 403 () @ https://sbiwnyrmfroabvnbjslj.supabase.co/rest/v1/rpc/baustellen_loeschlauf_oeffnen",
@@ -427,7 +320,7 @@
   "sitzung_befund": {
     "lebt": true,
     "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
-    "echeance": "2026-09-25T06:29:05.000Z",
+    "echeance": "2026-10-01T14:38:31.000Z",
     "perime": false,
     "relevable": true,
     "motif": "jeton encore valide"

@@ -95,6 +95,12 @@ const tagText = (iso) => {
   return Number.isNaN(d.getTime()) ? String(iso) : dateLabel(d);
 };
 
+/** 01.10.2026 · clause 311 — LE JOUR D'UNE SCHICHT, LISIBLE. Une date quand la
+ *  source en porte une ; sinon le jour de la semaine, qui est un mot et se
+ *  traduit. Jamais l'indice brut : la carte affichait « Frist 01.01.00 » parce
+ *  qu'un lundi, numéroté zéro, était lu comme une date. */
+const schichtTag = (e) => (e.tag ? tagText(e.tag) : (e.wochentag ? tt(e.wochentag) : ""));
+
 /** Une valeur absente s'ÉCRIT, elle ne se devine pas. */
 function Wert({ wert }) {
   const v = clean(wert);
@@ -289,8 +295,8 @@ function Zeile({
         <Paar dt="Baustelle"><Wert wert={e.baustelle} /></Paar>
         <Paar dt="Schicht">
           {e.sid
-            ? <span className="ef-mono">{e.sid}{e.tag ? ` · ${tagText(e.tag)}` : ""}</span>
-            : <Wert wert={e.tag ? tagText(e.tag) : ""} />}
+            ? <span className="ef-mono">{e.sid}{schichtTag(e) ? ` · ${schichtTag(e)}` : ""}</span>
+            : <Wert wert={schichtTag(e)} />}
         </Paar>
         <Paar dt="Frist"><Wert wert={e.frist ? tagText(e.frist) : ""} /></Paar>
         <Paar dt="Verantwortlich">
@@ -320,9 +326,14 @@ function Zeile({
         : null}
 
       <div className="ef-akt">
+        {/* 01.10.2026 · clause 311 — UN SEUL GESTE PRINCIPAL (étalon §1.3).
+            Quatre boutons de même poids ne disaient plus lequel est le geste,
+            et il y en avait soixante sur cette page. Ouvrir l'écran où le fait
+            se traite est le geste ; prendre, déléguer et fermer restent en
+            creux à côté. La classe pleine existait déjà. */}
         <button
           type="button"
-          className="ef-btn"
+          className="ef-btn ef-btn-stark"
           disabled={!kannGehen}
           title={e.nichtGemessen
             ? tt("Nicht gemessen — die Quelle hat nicht geantwortet; hier ist nichts zu öffnen.")
@@ -539,11 +550,19 @@ export default function Entscheidungsfeld({
   return (
     <div className="ef">
       <header className="ef-kopf">
+        {/* 01.10.2026 · clause 311 — CE QUI EXPLIQUE SORT DE LA VUE (étalon §1.2).
+            Mesuré : cette phrase valait 32 px sur les 180 px de l'en-tête
+            COLLANT, à chaque position de défilement du téléphone. Elle n'est
+            pas perdue — elle passe en infobulle, reste traduisible, et le
+            signe qui la porte se prend au clavier. */}
         <div className="ef-kopf-t">
-          <h3 className="ef-h3">{tt("Entscheidungen")}</h3>
-          <p className="ef-sub">
-            {tt("Ein Fakt, eine Regel, ein Besitzer — dieselbe Anomalie bleibt überall derselbe Fakt.")}
-          </p>
+          <h3 className="ef-h3">
+            {tt("Entscheidungen")}
+            <span className="ef-info" tabIndex={0} role="note"
+              title={tt("Ein Fakt, eine Regel, ein Besitzer — dieselbe Anomalie bleibt überall derselbe Fakt.")}>
+              ⓘ
+            </span>
+          </h3>
         </div>
         <nav className="ef-filter" aria-label={tt("Entscheidungen filtern")}>
           {FILTER.map((f) => (

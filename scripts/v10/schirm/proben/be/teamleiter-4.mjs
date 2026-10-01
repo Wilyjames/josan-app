@@ -411,7 +411,10 @@ const tagFeldSetzen = (page, abschnitt, was, wert) => page.evaluate(({ abschnitt
   const tg = [...document.querySelectorAll("#k2-detail .k2-day")][abschnitt];
   if (!tg) return { ok: false, grund: `la section du jour n° ${abschnitt} manque au Kasten` };
   const el = was === "uhrzeit" ? tg.querySelector("input.k2-in.t")
-    : was === "kunde" ? [...tg.querySelectorAll("input.k2-in")].find((e) => e.getAttribute("list") === "k2-kunden")
+    // 01.10.2026 (clause 310) : le Kunde est une NamensWahl depuis le 30.09
+    // (ancre k2-kunde-feld) ; la datalist k2-kunden n existe plus.
+    : was === "kunde" ? (tg.querySelector('input[data-anker="k2-kunde-feld"]')
+      || [...tg.querySelectorAll("input.k2-in")].find((e) => e.getAttribute("list") === "k2-kunden"))
       : [...tg.querySelectorAll("input.k2-in.s")].filter((e) => !e.closest(".k2-rech"))[0];
   if (!el) return { ok: false, grund: `le champ « ${was} » manque à l'en-tête du jour` };
   if (el.readOnly || el.disabled) {

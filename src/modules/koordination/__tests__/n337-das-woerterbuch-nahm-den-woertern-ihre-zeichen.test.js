@@ -846,6 +846,13 @@ const INTACTS_L209 = [
   // l instrumental « wykonawcą ». Les deux formes sont correctes ; c est une
   // innocente de plus, pas une valeur dont on aurait retire les signes.
   ["pl", "Auftragnehmer", "Wykonawca"],
+  // 01.10 (missions S8 et L5) : NEUF, deux innocentes de plus, jugées à la main.
+  // « Jaka funkcja? » est un nominatif juste (« jaką » est l accusatif, que
+  // d autres phrases emploient) ; « executa » est l infinitif roumain après
+  // « poate » (« execută » est le présent). Leur ajouter un signe les rendrait
+  // FAUSSES ; les reformuler pour passer sous le plafond maquillerait la mesure.
+  ["pl", "Welche Funktion?", "Jaka funkcja?"],
+  ["ro", "Dieser Bildschirm kann diesen Schritt nicht ausführen.", "Acest ecran nu poate executa acest pas."],
   ["tr", "Optimierbar", "Optimize edilebilir"], // NEUF — le detecteur voit la MAJUSCULE `OPTİMİZE` ailleurs ; `optimize` minuscule est juste
   ["tr", "Nicht optimiert", "Optimize edilmedi"], // NEUF — meme raison
   ["tr", "Fristen", "Son teslim tarihleri"], // NEUF — `tarihleri` est juste ; `TARİHLERİ` est sa majuscule
@@ -1057,7 +1064,13 @@ const PORTEURS_L209 = [
 // bas par scripts/reprise/n337-plafond.mjs, qui liste les candidats et laisse le
 // jugement à une main humaine — les majuscules turques (HAFTALIK, SIRASI) et les
 // impératifs polonais (Odpowiedz) n'ont PAS de signes à retrouver.
-const PLAFOND = { fr: 9, tr: 13, pl: 8, ro: 5 };
+// 01.10.2026 : LE SEUL CAS OÙ LA DIGUE MONTE. Le compte inclut les innocentes
+// jugées (INTACTS_L209) ; deux y sont entrées aujourd hui, « Jaka funkcja? »
+// et « Acest ecran nu poate executa acest pas. », justes sans signe. Le
+// plafond suit donc d une unité en polonais et en roumain, et seulement pour
+// elles : une valeur qui a PERDU ses signes ne s inscrit pas, elle se corrige
+// (le turc « bağlanacak », corrigé le même jour, est resté à 13).
+const PLAFOND = { fr: 9, tr: 13, pl: 9, ro: 6 };
 
 const GF = path.resolve(process.cwd(), "src/modules/koordination/components/GfCockpit.jsx");
 const GF_SOURCE = fs.readFileSync(GF, "utf8");

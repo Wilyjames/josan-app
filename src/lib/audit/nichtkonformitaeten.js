@@ -54,7 +54,7 @@ import { sGet, sSet, seriellesRepository } from "../storage.js";
 import { torWache } from "../torwache.js";
 import { logEreignis, akteurPerson, verlaufAkteur } from "../verlauf.js";
 import { clean } from "../format.js";
-import { DROLE_LABEL } from "../roles.js";
+import { DROLE_LABEL, darfSchreiben } from "../roles.js";
 import { notificationsRepository } from "../../modules/notifications/repository.js";
 
 export const NK_KEY = "state:nichtkonformitaeten";
@@ -111,6 +111,13 @@ export const NK_REFUS = {
   wirksamkeit_fehlgeschlagen: "Die geprüfte Maßnahme war nicht wirksam: das Dossier bleibt offen, bis eine neue Maßnahme wirkt.",
   schon_geschlossen: "Dieses Dossier ist bereits geschlossen.",
   ohne_grund: "Ohne Grund: warum wird das Dossier wieder geöffnet?",
+  //  01.10.2026 · QM2 — LE REFUS DE DROIT PREND LA MÊME FORME QUE LES AUTRES.
+  //  Sans lui, la garde du dépôt LÈVE une exception pendant que les vingt et
+  //  un refus ci-dessus se RENDENT : l'écran aurait eu deux manières de
+  //  recevoir un non, et la seconde l'aurait fait tomber. Le motif précis de
+  //  la garde (quel profil, quel domaine) voyage dans `grund`, parce qu'un
+  //  refus sans motif n'apprend rien.
+  keine_berechtigung: "Keine Berechtigung für diesen Schritt.",
 };
 
 export const nkRefus = (code, extra) => ({ refus: { code, text: NK_REFUS[code], ...(extra || null) } });
@@ -193,9 +200,58 @@ export function nkOffeneSchritte(alle, { jetzt = null } = {}) {
   return { wirksamkeitOffen, fristUeberschritten, stichtag: heute };
 }
 
+/**
+ *  01.10.2026 · CLAUSE 305 (mission MENU-305) : LES DEUX SOURCES DE LA FILE,
+ *  SOUS LEUR NOM.
+ *
+ *  Les deux cockpits écrivent chacun
+ *  `nkQ.data === undefined ? null : nkOffeneSchritte(nkQ.data || [], …)`, et la
+ *  coque du menu n'écrivait rien : les deux règles `nk_*` y disaient
+ *  « nicht gemessen » pour toujours. Cette fonction est le calcul de
+ *  `nkOffeneSchritte`, rendu sous les deux clés que la file lit, sans second
+ *  compte. Une liste non lue (`undefined`, `null`, ou ce qui n'est pas une
+ *  liste) rend deux `undefined` : la clé reste ABSENTE du monde et la file
+ *  écrit « nicht gemessen ». Elle ne devient jamais une liste vide.
+ *
+ *  @returns {{nkWirksamkeitOffen:Array|undefined, nkFristUeberschritten:Array|undefined}}
+ */
+export function nkQuellen(alle, { jetzt = null } = {}) {
+  const s = nkOffeneSchritte(alle, { jetzt });
+  if (s === null) return { nkWirksamkeitOffen: undefined, nkFristUeberschritten: undefined };
+  return { nkWirksamkeitOffen: s.wirksamkeitOffen, nkFristUeberschritten: s.fristUeberschritten };
+}
+
 /** Ce que l'Audit-Probe lit. Elle ne connaît pas le modèle complet : elle lit
  *  trois choses, et c'est volontaire. « Correction déclarée » et « efficacité
  *  vérifiée » y restent deux colonnes distinctes. */
+/** CE QU'UN PROFIL VOIT DU REGISTRE.
+ *
+ *  01.10.2026 · QM2, décision relayée par la fenêtre intégratrice : l'écran du
+ *  registre s'ouvre aux QUINZE profils, parce que signaler est ouvert à tous
+ *  et qu'un geste caché dans un autre écran serait moins franc. Mais voir le
+ *  registre entier n'est pas signaler : les onze qui ne peuvent que signaler
+ *  ne voient que ce qu'ils ont eux-mêmes signalé.
+ *
+ *  POURQUOI LA RÈGLE VIT ICI ET PAS DANS L'ÉCRAN. Un second juge dans un
+ *  composant diverge du premier au premier correctif ; et la chronique, la
+ *  file de décision et l'Audit-Probe lisent le registre ENTIER par `liste()`,
+ *  chacune derrière sa propre vue. Cette fonction est la seule qui restreint,
+ *  elle est pure, et elle se joue sans DOM.
+ *
+ *  SANS PERSONNE NOMMÉE, ON NE MONTRE RIEN plutôt que tout : une session sans
+ *  acteur n'est pas une session qui a tous les droits.
+ *
+ *  Elle ne remplace AUCUNE garde d'écriture : les onze restent refusés à la
+ *  porte d'évaluation, et c'est `torWache` qui le dit, pas elle.
+ */
+export function nkSichtbarFuer(alle, { drole = "", person = null, schreibRechte = null } = {}) {
+  const liste0 = liste(alle);
+  if (darfSchreiben("nichtkonformitaet", txt(drole), schreibRechte)) return liste0;
+  const wer = txt(person);
+  if (!wer) return [];
+  return liste0.filter((n) => n && txt(n.erfasstVon) === wer);
+}
+
 export function nkFuerProbe(alle, { ziel = null, zeitraum = null } = {}) {
   const art = txt(ziel && ziel.art);
   const id = txt(ziel && ziel.id);
@@ -236,9 +292,27 @@ async function spure(e) {
   catch (err) { console.warn("[nichtkonformitaet] Verlauf", err); }
 }
 
-/** Qui la cloche prévient. Le Qualitätsmanager y entrera le jour où le profil
- *  existera dans la matrice ; aujourd'hui sa cloche se perdrait en silence. */
-export const NK_MELDEN_AN = Object.freeze(["teamleiter", "chefin"]);
+/** Qui la cloche prévient.
+ *
+ *  01.10.2026 · QM2 — LE JOUR EST ARRIVÉ. Ce commentaire disait, le matin
+ *  même : « Le Qualitätsmanager y entrera le jour où le profil existera dans
+ *  la matrice ; aujourd'hui sa cloche se perdrait en silence. » Le profil
+ *  existe depuis QM1, il est dans `DISPO_ALLOW`, et l'écran du registre lui
+ *  donne un endroit où atterrir. Il entre donc, et c'est la raison même de ce
+ *  profil : ce qui attend une vérification d'efficacité est sa matière.
+ *
+ *  CE N'EST PAS UNE CLOCHE DE PLUS. C'est le MÊME lot avec un destinataire de
+ *  plus : `melde` parcourt cette liste une seule fois, l'identifiant reste
+ *  déterministe et porte le destinataire (`<id>:<profil>`), et celui qui AGIT
+ *  ne se prévient pas lui-même. Personne ne sonne deux fois. */
+export const NK_MELDEN_AN = Object.freeze(["teamleiter", "chefin", "qm"]);
+
+/** L'écran où une cloche du registre atterrit.
+ *
+ *  Elles visaient `postfach`, qui ne montre pas le registre : la cloche menait
+ *  à un écran où le fait n'est pas. Depuis QM2 elles visent le registre
+ *  lui-même, et le lecteur voit le dossier dont on lui parle. */
+export const NK_ZIEL_VIEW = "abweichungen";
 
 async function melde(n, rolle) {
   for (const an of NK_MELDEN_AN) {
@@ -312,7 +386,7 @@ const _nkRoh = {
       id: `nk:${n.id}`, typ: "nichtkonformitaet", prioritaet: "wichtig",
       titel: "Nichtkonformität erfasst",
       text: `${n.titel} · ${NK_HERKUNFT[h]}${n.ziel.bezeichnung ? " · " + n.ziel.bezeichnung : ""}`,
-      ziel: { view: "postfach" },
+      ziel: { view: NK_ZIEL_VIEW, anker: "nk.dossier", nk: n.id },
     }, rolle);
     return { art: "erfasst", nichtkonformitaet: { ...n, status: nkStatus(n) } };
   },
@@ -486,7 +560,7 @@ const _nkRoh = {
           id: `nk-korrektur:${n.id}:${mid}`, typ: "nichtkonformitaet", prioritaet: "wichtig",
           titel: "Wirksamkeit prüfen",
           text: `${n.titel} · Korrektur gemeldet, Wirksamkeit noch nicht geprüft`,
-          ziel: { view: "postfach" },
+          ziel: { view: NK_ZIEL_VIEW, anker: "nk.dossier", nk: n.id },
         },
       };
     });
@@ -529,7 +603,7 @@ const _nkRoh = {
           prioritaet: w ? "info" : "wichtig",
           titel: w ? "Wirksamkeit bestätigt" : "Maßnahme nicht wirksam",
           text: `${n.titel}${selbst ? " · von derselben Person geprüft, die die Korrektur gemeldet hat" : ""}`,
-          ziel: { view: "postfach" },
+          ziel: { view: NK_ZIEL_VIEW, anker: "nk.dossier", nk: n.id },
         },
       };
     });
@@ -586,5 +660,41 @@ async function aendern(id, von, drole, jetzt, machen) {
   };
 }
 
+// ------------------------------------------------------------
+//  01.10.2026 · QM2 — LA GARDE NE LISAIT QU'UN DROIT SUR TROIS.
+//
+//  CE QUI A ÉTÉ MESURÉ. La matrice porte TROIS domaines pour ce registre
+//  depuis ce matin, avec trois listes différentes et voulues :
+//    · `nichtkonformitaet_melden`      — SIGNALER, les quinze profils ;
+//    · `nichtkonformitaet`             — ÉVALUER et agir, quatre ;
+//    · `nichtkonformitaet_abschluss`   — CLORE et rouvrir, trois.
+//  La garde du dépôt, elle, nommait `nichtkonformitaet` pour les ONZE portes.
+//  Deux torts en découlaient, dans les deux sens :
+//    · onze profils qui ont le droit de SIGNALER étaient refusés à la porte ;
+//    · le Qualitätsmanagement, qui ne doit PAS clore, pouvait clore et
+//      rouvrir — exactement ce que le cloisonnement écrit le matin refuse.
+//
+//  POURQUOI PERSONNE NE L'AVAIT VU. Aucun écran n'appelle encore ces portes :
+//  le tort était inerte. Il cesse de l'être au moment où l'écran du registre
+//  les branche, et c'est pour cela qu'il se ferme AVANT lui et pas après.
+//
+//  AUCUN DROIT NEUF N'EST CRÉÉ ICI. Les trois domaines existaient déjà, avec
+//  leurs listes ; la garde cesse simplement d'en ignorer deux. C'est à cela
+//  que sert l'option `je` de `torWache`, et la maison s'en sert déjà ailleurs
+//  (ln/anfrageRepository.js, ln/managementRepository.js).
+// ------------------------------------------------------------
 export const nichtkonformitaetenRepository = seriellesRepository(NK_KEY, _nkRoh,
-  { nurLesen: ["liste"], wache: torWache("nichtkonformitaet") });
+  {
+    nurLesen: ["liste"],
+    wache: torWache("nichtkonformitaet", {
+      je: {
+        erfassen: "nichtkonformitaet_melden",
+        schliessen: "nichtkonformitaet_abschluss",
+        wiedereroeffnen: "nichtkonformitaet_abschluss",
+      },
+    }),
+    //  Le refus de droit se REND, comme les vingt et un autres, au lieu de
+    //  lever. Même forme, donc un seul chemin dans l'écran qui appellera ces
+    //  portes. C'est l'idiome de `lib/dokument/ablage.js`.
+    verweigert: (grund) => nkRefus("keine_berechtigung", { grund }),
+  });

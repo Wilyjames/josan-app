@@ -3806,15 +3806,89 @@ export const STRATEGIE = {
   AUSGEWOGEN: "ausgewogen",
   GUENSTIG: "guenstig",
   WENIGSTE_AENDERUNGEN: "wenigste_aenderungen",
+  // 01.10.2026 · clause 306 — LE BARÈME ÉLARGI. « Les choix couvrent ce qu'un
+  // planificateur veut vraiment obtenir. » Les trois premiers couvraient le
+  // coût et la stabilité du plan ; ni le volontariat, ni l'expérience, ni le
+  // partage de la charge n'avaient de choix, alors que les poids existaient
+  // déjà. Aucune clé neuve n'est inventée : les trois nouvelles déplacent des
+  // poids que `GEWICHT_SCHLUESSEL` autorise déjà.
+  FREIWILLIGE: "freiwillige",
+  ERFAHRUNG: "erfahrung",
+  LAST_TEILEN: "last_teilen",
   BENUTZERDEFINIERT: "benutzerdefiniert",
 };
 
+// ------------------------------------------------------------
+//  01.10.2026 · clause 306 — CHAQUE CHOIX DIT CE QU'IL FAIT, EN MÉTIER.
+//
+//  Wilfrid, mot pour mot : « il faut juste simplifier les touches … que les
+//  commandes soient plus intuitives plus modernes et raffinées », et sur les
+//  anciens libellés : « Wenigste Änderungen ne se comprend pas »,
+//  « Benutzerdefiniert est trop compliqué ».
+//
+//  J'AI MESURÉ LES POIDS AVANT DE RENOMMER, parce qu'un libellé qui promet
+//  autre chose que le poids est pire que le mot technique. Deux chiffres
+//  tiennent toute la table (poids de base dans `lib/planungsAssistent.js`) :
+//    · `willArbeiten` vaut 100 : s'être déclaré volontaire est le fait le plus
+//      lourd du classement de base.
+//    · `satz` vaut -0,6 par euro. En « Günstig » il passe à -1,8, donc un
+//      écart de 56 €/h annule le volontariat ; en base il en faudrait 167.
+//      Le libellé doit donc dire que le tarif PASSE DEVANT, et non qu'il
+//      « compte un peu plus ».
+//    · `bereitsGeplant` vaut 120 en « Wenigste Änderungen — PLUS que le
+//      volontariat. Être déjà prévu l'emporte donc sur s'être proposé, et le
+//      libellé doit le dire au planificateur avant qu'il ne le découvre.
+//
+//  LE LIBELLÉ EST COURT, LA PHRASE EST À CÔTÉ. Un menu déroulant dont chaque
+//  ligne fait trente mots ne se lit pas ; `STRATEGIE_SATZ` porte la phrase de
+//  métier, que l'hôte montre sous le choix.
+// ------------------------------------------------------------
 export const STRATEGIE_LABEL = {
   [STRATEGIE.AUSGEWOGEN]: "Ausgewogen",
-  [STRATEGIE.GUENSTIG]: "Günstig",
-  [STRATEGIE.WENIGSTE_AENDERUNGEN]: "Wenigste Änderungen",
-  [STRATEGIE.BENUTZERDEFINIERT]: "Benutzerdefiniert",
+  [STRATEGIE.GUENSTIG]: "Zuerst die günstigsten Stundensätze",
+  [STRATEGIE.WENIGSTE_AENDERUNGEN]: "Den bestehenden Plan möglichst wenig ändern",
+  [STRATEGIE.FREIWILLIGE]: "Zuerst, wer sich gemeldet hat",
+  [STRATEGIE.ERFAHRUNG]: "Zuerst die erfahrensten Leute",
+  [STRATEGIE.LAST_TEILEN]: "Die Arbeit gleichmäßig verteilen",
+  [STRATEGIE.BENUTZERDEFINIERT]: "Eigene Gewichtung",
 };
+
+/** CE QUE LE CHOIX VA FAIRE, dit avant le geste et en une phrase de métier.
+ *
+ *  « Chaque commande explique ce qu'elle va faire AVANT. » Les nombres y sont
+ *  parce qu'ils sont la seule manière honnête de dire à quel point un critère
+ *  passe devant les autres : « compte un peu plus » ne se vérifie pas, « un
+ *  écart de 56 €/h l'emporte sur le volontariat » se vérifie. */
+export const STRATEGIE_SATZ = {
+  [STRATEGIE.AUSGEWOGEN]:
+    "Die übliche Abwägung des Hauses: Bereitschaft, Bewertung, Stundensatz und schon geleistete Zeit zählen nebeneinander. Nichts wird besonders betont.",
+  [STRATEGIE.GUENSTIG]:
+    "Der Stundensatz wiegt dreimal so schwer. Ein Unterschied von rund 56 €/h wiegt dann schwerer als eine Meldung „ich will arbeiten“.",
+  [STRATEGIE.WENIGSTE_AENDERUNGEN]:
+    "Wer für diesen Tag schon eingeplant ist, bleibt stehen — stärker noch als eine Meldung „ich will arbeiten“. Weniger Rückfragen, weniger umgestellte Leben.",
+  [STRATEGIE.FREIWILLIGE]:
+    "Wer sich für den Tag gemeldet hat, steht doppelt so weit vorn. Stundensatz und Bewertung entscheiden erst danach.",
+  [STRATEGIE.ERFAHRUNG]:
+    "Die Leistungsbewertung wiegt dreimal so schwer. Bei gleicher Bereitschaft geht der erfahrenere Mensch vor.",
+  [STRATEGIE.LAST_TEILEN]:
+    "Schon geleistete Stunden des Monats und der Woche wiegen dreimal so schwer. Wer viel gearbeitet hat, rückt nach hinten, damit sich die Arbeit verteilt.",
+  [STRATEGIE.BENUTZERDEFINIERT]:
+    "Die Gewichte werden von Hand gesetzt. Nur für den Fall, dass keine der Vorgaben passt.",
+};
+
+/** L'ORDRE DE LA LISTE, ET LE RÉGLAGE FIN DERRIÈRE. « Moins de commandes et
+ *  le réglage fin derrière, jamais devant » : `BENUTZERDEFINIERT` n'est pas
+ *  dans cette liste, et l'hôte l'ouvre par un geste séparé. La liste est
+ *  EXPORTÉE pour qu'un écran cesse de la recopier à la main — c'est ce qui
+ *  empêche qu'un choix neuf existe dans la logique sans porte à l'écran. */
+export const STRATEGIE_REIHENFOLGE = [
+  STRATEGIE.AUSGEWOGEN,
+  STRATEGIE.FREIWILLIGE,
+  STRATEGIE.ERFAHRUNG,
+  STRATEGIE.GUENSTIG,
+  STRATEGIE.LAST_TEILEN,
+  STRATEGIE.WENIGSTE_AENDERUNGEN,
+];
 
 /** LES CLÉS AUTORISÉES, et rien d'autre. C'est cette liste qui empêche une
  *  stratégie de toucher autre chose que des nombres de classement. */
@@ -3859,6 +3933,28 @@ export const strategieGewichte = () => ({
   // Preferer qui est deja la : moins de confirmations a redemander, moins de
   // vies bousculees. C'est le seul jeu qui utilise le poids neuf.
   [STRATEGIE.WENIGSTE_AENDERUNGEN]: { ...gewichteBasis(), bereitsGeplant: 120 },
+  // 01.10.2026 . clause 306 — LES TROIS CHOIX NEUFS DEPLACENT DES POIDS QUI
+  // EXISTAIENT DEJA. Aucune cle n est inventee, aucune garde n est touchee :
+  // `STRATEGIE_UNANTASTBAR` reste hors d atteinte, et le verrou
+  // `darfEingeplantWerden` ne se pondere pas.
+  //
+  // Le facteur TROIS n est pas choisi au hasard : c est celui que « Guenstig »
+  // emploie depuis le debut, mesure et vecu. Prendre le meme partout rend les
+  // choix comparables entre eux, et chaque phrase de `STRATEGIE_SATZ` peut
+  // alors dire « dreimal so schwer » sans mentir.
+  //
+  // L arrondi a la source vaut ici comme pour `satz` : `-0.02 * 3` vaut
+  // `-0.060000000000000005` en virgule flottante, et `baremId` est DERIVE des
+  // valeurs. Une bavure dans l empreinte discrediterait la trace qu on relira
+  // dans six mois pour expliquer un classement.
+  [STRATEGIE.FREIWILLIGE]: { ...gewichteBasis(), willArbeiten: GEWICHT.willArbeiten * 2 },
+  [STRATEGIE.ERFAHRUNG]: { ...gewichteBasis(), note: GEWICHT.note * 3 },
+  [STRATEGIE.LAST_TEILEN]: {
+    ...gewichteBasis(),
+    monatsLast: Math.round(GEWICHT.monatsLast * 3 * 1000) / 1000,
+    wochenLast: Math.round(GEWICHT.wochenLast * 3 * 1000) / 1000,
+    wochenLastMax: Math.round(GEWICHT.wochenLastMax * 3 * 1000) / 1000,
+  },
 });
 
 /** Les poids d'une stratégie. `Benutzerdefiniert` part de la base et
@@ -4094,7 +4190,7 @@ export const sperreBleibtSperre = (grund, gewichte) => {
 export function baremAnzeige(historie = [], heute = "", tt = (x) => x) {
   const aktiv = baremAm(historie, heute);
   if (!aktiv) {
-    return { aktiv: null, text: tt("Kein Barème hinterlegt — Standardgewichte"),
+    return { aktiv: null, text: tt("Noch nichts gewählt: es gilt die übliche Abwägung"),
       strategie: STRATEGIE.AUSGEWOGEN, seit: "", wer: "" };
   }
   const label = tt(STRATEGIE_LABEL[aktiv.strategie] || aktiv.strategie);
@@ -4143,13 +4239,49 @@ export function baremWechsel({ von = null, nach = null, wer = "", abIso = "" } =
 
 /** L'annonce, en une phrase : ce qui a bougé, de combien, par qui.
  *  Les libellés passent par `tt` ; les nombres n'en ont pas besoin. */
+/** 01.10.2026 · clause 306 — LES POIDS, PAR LEUR NOM DE MÉTIER. Un seul
+ *  endroit : l'éditeur du réglage fin et la phrase d'après les lisent ici. */
+export const GEWICHT_LABEL = {
+  willArbeiten: "Meldung „ich will arbeiten“",
+  note: "Leistungsbewertung",
+  satz: "Stundensatz",
+  monatsLast: "Stunden im Monat",
+  zertifikatExpiriert: "Abgelaufener Nachweis",
+  arbzgWarnung: "Warnung zur Arbeitszeit",
+  wochenLastMax: "Wochenstunden überschritten",
+  wochenLast: "Stunden in der Woche",
+  bereitsGeplant: "Schon eingeplant",
+};
+
+/** Ce qu'un poids est devenu, en un mot de métier : il pèse PLUS, MOINS, il
+ *  ne compte PLUS, ou il compte DÉSORMAIS. On compare les valeurs absolues :
+ *  « -1,8 » pèse plus que « -0,6 », quel que soit son signe. */
+export function gewichtRichtung(von, nach) {
+  const a = Math.abs(Number(von) || 0), b = Math.abs(Number(nach) || 0);
+  if (a === b) return "gleich";
+  if (b === 0) return "aus";
+  if (a === 0) return "neu";
+  return b > a ? "staerker" : "schwaecher";
+}
+export const RICHTUNG_TEXT = {
+  staerker: "zählt stärker", schwaecher: "zählt schwächer",
+  aus: "zählt nicht mehr", neu: "zählt jetzt mit", gleich: "unverändert",
+};
+
+/** CE QUE LE GESTE A FAIT, en phrase de métier (clause 306 ② : « ce qu'elle a
+ *  fait après »). Avant : « satz -1.8 → -0.6 », que seul l'auteur du code
+ *  lisait. Maintenant : « Stundensatz zählt schwächer ». Les nombres restent
+ *  dans l'historique, pour le jour d'une contestation ; ils ne sont plus ce
+ *  qu'on lit d'abord. */
 export function baremWechselText(eintrag, tt = (x) => x) {
   const e = eintrag || null;
   if (!e) return "";
   const kopf = `${tt(STRATEGIE_LABEL[e.strategie] || e.strategie)} · ${e.abIso} · ${e.wer}`;
   if (e.ohneWirkung) return `${kopf} — ${tt("keine Auswirkung auf die Reihenfolge")}`;
   if (!e.geaendert.length) return kopf;
-  const det = e.geaendert.map((g) => `${g.schluessel} ${g.von} → ${g.nach}`).join(" · ");
+  const det = e.geaendert
+    .map((g) => `${tt(GEWICHT_LABEL[g.schluessel] || g.schluessel)} ${tt(RICHTUNG_TEXT[gewichtRichtung(g.von, g.nach)])}`)
+    .join(" · ");
   return `${kopf} — ${det}`;
 }
 

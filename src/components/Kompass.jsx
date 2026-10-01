@@ -39,6 +39,10 @@ function Aufgabe({ a, onGehZu, onVertagen, onAblehnen }) {
   const refus = a.aufschub && a.aufschub.ablehnungen ? a.aufschub.ablehnungen : null;
   const letzterRefus = a.aufschub ? a.aufschub.abgelehnt : null;
   const vertagt = a.aufschub ? a.aufschub.vertagt : null;
+  const namen = [...new Set([
+    a.baustelle, a.tag || (a.wochentag ? tt(a.wochentag) : null), a.person,
+    ...(a.objekte || []),
+  ].filter(Boolean))];
   return (
     <li className={"kp-a kp-" + (a.schwere || "info")} data-anker="kompass-aufgabe"
       data-regel={a.regel} data-entscheidung={a.id}>
@@ -49,11 +53,16 @@ function Aufgabe({ a, onGehZu, onVertagen, onAblehnen }) {
           ? <span className="sm-chip" data-anker="kompass-aufgabe-anzahl">{a.anzahl}</span>
           : null}
       </div>
-      {/* LES NOMS VOYAGENT HORS DU TEXTE : un chantier ne se traduit pas. */}
-      {(a.baustelle || a.person || (a.objekte && a.objekte.length))
+      {/* LES NOMS VOYAGENT HORS DU TEXTE : un chantier ne se traduit pas.
+          01.10.2026 · clause 311 — DEUX FOIS LE MÊME NOM N'EN FAIT PAS DEUX.
+          La carte lisait « Karlsruhe Gbf · 0 · Karlsruhe Gbf » : le chantier
+          une fois par son champ, une fois par la liste des objets, et entre
+          les deux un indice de jour pris pour une date. Le jour arrive
+          maintenant sous son nom (`wochentag`, traduisible), et la ligne ne
+          garde qu'une fois chaque nom. */}
+      {namen.length
         ? <div className="kp-a-namen" data-anker="kompass-aufgabe-namen">
-          {[a.baustelle, a.tag, a.person, ...(a.objekte || [])]
-            .filter(Boolean).join(" · ")}
+          {namen.join(" · ")}
         </div>
         : null}
       <dl className="kp-a-felder">

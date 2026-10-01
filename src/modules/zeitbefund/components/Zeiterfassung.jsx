@@ -35,6 +35,7 @@
 // ============================================================
 import { useEffect, useMemo, useState, useRef } from "react";
 import { useQuery } from "@tanstack/react-query";
+import { sGet } from "../../../lib/storage.js";
 import { tt } from "../../../i18n.js";
 import { clean, euro } from "../../../lib/format.js";
 import { frage } from "../../../lib/frage.js";
@@ -56,6 +57,7 @@ import {
   historieVon, abschlussHindernis, abschlussSperrGrund,
   fuerNachweis, fuerLnwVorbereitung, satzFuer,
   kastenAnwesendAuftrag, kastenNachPlanAuftrag, kastenDurchfuehrungAuftrag,
+  exportWo, ABSCHLUSS_OHNE_ZIEL,
 } from "../zeiterfassung.js";
 // 30.09.2026 · update 16 (clauses 222 et 223) — le décompte du Lohn-Manager.
 import { ABRECHNUNG_KATEGORIEN, BLICK_ROLLEN, abrechnungFehler,
@@ -108,6 +110,9 @@ export default function Zeiterfassung({
   // « on ne sait pas encore ».
   saetzeCent = null,
   onExport = null, onMonatAbschliessen = null, onKlaerung = null, toast = null,
+  // Les sorties que l'hôte sait recevoir (`["lnw"]` au LN-Management) ;
+  // `null` = toutes celles qu'`onExport` reçoit.
+  exportZiele = null,
 }) {
   const regel = sichtRegel(sicht);
   const darf = rechteDienst.darf("zeitbefund", drole, schreibRechte);
@@ -155,11 +160,41 @@ export default function Zeiterfassung({
 
   // ---- le sidecar : provenances et corrections ----
   const zusatzQ = useQuery({ queryKey: ZEITBEFUND_QK, queryFn: () => zeitbefundRepository.list() });
+  // ---- 01.10.2026 · clause 311 : la ligne qui ne relisait pas son état ----
+  // Mesuré en démonstration : « Gespeichert. » s'affiche, la ligne reste
+  // « noch offen ». Le dépôt écrit `state:anwesen`, `state:ist` et
+  // `state:durchfuehrung` dans le stockage, mais l'écran lisait les copies que
+  // l'hôte tient dans son état React, et seuls les écrivains de l'hôte les
+  // relisent. L'écran relit donc lui-même les trois magasins, sous la clé que
+  // CHAQUE écriture du dépôt invalide (`invalidiere`). La copie de l'hôte ne
+  // sert que tant que la relecture n'a rien rendu. Une relecture qui a rendu
+  // un objet EST une lecture : elle vaut aussi quand l'hôte ne passait rien
+  // (mesuré : la porte Durchführung recevait `durchfuehrung = null`, l'hôte
+  // ne le lui transmettait pas, et le constat posé restait invisible). Un
+  // magasin absent du stockage laisse la valeur de l'hôte, `null` compris.
+  const magazineQ = useQuery({ queryKey: [...ZEITBEFUND_QK, "magazine"],
+    queryFn: async () => {
+      const [a, i, d] = await Promise.all([sGet("state:anwesen", null),
+        sGet("state:ist", null), sGet("state:durchfuehrung", null)]);
+      return { anwesen: a, ist: i, durchfuehrung: d };
+    } });
+  const frisch = (prop, schluessel) => {
+    const m = magazineQ.data && magazineQ.data[schluessel];
+    return m && typeof m === "object" ? m : prop;
+  };
+  const anwesenL = frisch(anwesen, "anwesen");
+  const istL = frisch(ist, "ist");
+  const durchfuehrungL = frisch(durchfuehrung, "durchfuehrung");
   // ---- 01.10.2026 · décision 40 : quels mois sont clos ? ----
   // Lu pour DIRE, jamais pour décider : la porte relit le mois elle-même. Tant
   // que la lecture n'a rien rendu, `monatZu` répond `null` (« nicht gelesen »)
   // et l'écran ne prétend ni « ouvert » ni « clos ».
-  const abschlussQ = useQuery({ queryKey: ["zeitbefund", "abschluesse"],
+  // 01.10.2026 · invalidation ciblée (n°39, n°114) : la clé est celle de
+  // l'ÉCRIVAIN. `abschlussRepository.schliessen` / `oeffnen` invalident
+  // ["abschluss"] ; sous ["zeitbefund", "abschluesse"], un mois clos à
+  // l'instant restait « ouvert » ici jusqu'au balayage global des 15 s. Même
+  // clé et même lecture que DurchfuehrungBoard : une seule copie en cache.
+  const abschlussQ = useQuery({ queryKey: ["abschluss"],
     queryFn: () => abschlussRepository.list() });
   const monatZu = (tag) => {
     const S = abschlussQ.data;
@@ -191,17 +226,18 @@ export default function Zeiterfassung({
     // semaine est vide : ils disent que l'hôte n'a encore rien passé. Rendre
     // une grille de « offen » sur ce silence-là serait le n°450 une seconde
     // fois, à l'échelle d'un écran entier.
-    if (anwesen == null && ist == null && durchfuehrung == null && antraege == null)
+    if (anwesenL == null && istL == null && durchfuehrungL == null && antraege == null)
       return null;
     const zusatz = zusatzQ.data || null;
     const out = [];
     for (const w of wochenListe) {
-      out.push(...zeitbefundAus({ anwesen, ist, durchfuehrung, antraege, conf,
+      out.push(...zeitbefundAus({ anwesen: anwesenL, ist: istL,
+        durchfuehrung: durchfuehrungL, antraege, conf,
         week: w, zusatz }));
     }
     const m = String(monat || "").slice(0, 7);
     return m ? out.filter((z) => String(z.tag || "").slice(0, 7) === m) : out;
-  }, [zeitbefunde, wochenListe, anwesen, ist, durchfuehrung, antraege, conf,
+  }, [zeitbefunde, wochenListe, anwesenL, istL, durchfuehrungL, antraege, conf,
     zusatzQ.data, monat]);
 
   const hindernis = sichtHindernis({ sicht, heute: heuteIso, eigenesTeam });
@@ -497,9 +533,14 @@ export default function Zeiterfassung({
       return;
     }
     const grund = clean(g.text);
+    // 01.10.2026 · clause 310, constat ② : le retrait « nach Plan » rend les
+    // lignes qu'il a SAUTÉES (`uebersprungen`, avec leur motif), et l'écran
+    // disait « Zurückgenommen. » sans les nommer. Elles se disent maintenant.
+    let uebersprungen = [];
     if (e.art === "nach_plan") {
-      await zeitbefundRepository.kastenNachPlanZuruecknehmen({ eintraege: e.eintraege,
+      const r = await zeitbefundRepository.kastenNachPlanZuruecknehmen({ eintraege: e.eintraege,
         akteur, rolle: drole, grund });
+      uebersprungen = (r && Array.isArray(r.uebersprungen)) ? r.uebersprungen : [];
     } else if (e.art === "qualifizierung") {
       for (const z of e.zeilen || []) {
         await zeitbefundRepository.qualifizierungZuruecknehmen({ sid: z.sid, tag: z.tag,
@@ -510,7 +551,12 @@ export default function Zeiterfassung({
         akteur, rolle: drole, grund });
     }
     setRuecknahmen((l) => l.filter((x) => x.ts !== e.ts));
-    sage(tt("Zurückgenommen."));
+    if (uebersprungen.length) {
+      sage(tt("Zurückgenommen.") + " " + tt("Nicht zurückgenommen") + ": "
+        + uebersprungen.map((u) => u.name + " (" + tt(u.grund) + ")").join(", "), "warn");
+    } else {
+      sage(tt("Zurückgenommen."));
+    }
   });
 
   // ------------------------------------------------------------
@@ -520,11 +566,14 @@ export default function Zeiterfassung({
   //  (`onExport`). Sans hôte, le bouton REFUSE et dit pourquoi — il n'invente
   //  pas une destination.
   // ------------------------------------------------------------
+  const wo = (ziel) => exportWo({ ziel, hatExport: !!onExport, ziele: exportZiele });
+  // 01.10.2026 · tranché par la fenêtre 1 : au Lohn-Monat (la porte qui a un
+  // mois), « An den Nachweis » renverrait au Lohn-Monat lui-même — un
+  // mensonge poli. Sans consommateur de `fuerNachweis`, le bouton n'y figure
+  // pas ; il reviendra avec son consommateur.
+  const nachweisKnopf = !(sicht === "lohn" && monat);
   const exportieren = (ziel) => {
-    if (!onExport) {
-      sage(tt("Dieser Schirm ist ohne Ziel eingebunden — es gibt nichts zu übergeben."), "err");
-      return;
-    }
+    if (wo(ziel)) { sage(tt(wo(ziel)), "err"); return; }
     const daten = ziel === "nachweis"
       ? fuerNachweis(befunde, { monat })
       : fuerLnwVorbereitung(befunde);
@@ -616,20 +665,31 @@ export default function Zeiterfassung({
           <p className="schirm-sub schirm-lese">{tt(regel.zweck)}</p>
         </div>
         <div className="schirm-akt ze-akt">
-          <button type="button" className="btn-ghost" data-anker="ze-export-nachweis"
-            disabled={!onExport || befunde == null}
-            title={!onExport ? tt("Dieser Schirm ist ohne Ziel eingebunden — es gibt nichts zu übergeben.")
+          {nachweisKnopf && <button type="button" className="btn-ghost" data-anker="ze-export-nachweis"
+            disabled={!!wo("nachweis") || befunde == null}
+            title={wo("nachweis") ? tt(wo("nachweis"))
               : befunde == null ? tt("Noch nicht gemessen — es gibt nichts zu übergeben.") : ""}
-            onClick={() => exportieren("nachweis")}>{tt("An den Nachweis")}</button>
+            onClick={() => exportieren("nachweis")}>{tt("An den Nachweis")}</button>}
           <button type="button" className="btn-ghost" data-anker="ze-export-lnw"
-            disabled={!onExport || befunde == null}
-            title={!onExport ? tt("Dieser Schirm ist ohne Ziel eingebunden — es gibt nichts zu übergeben.")
+            disabled={!!wo("lnw") || befunde == null}
+            title={wo("lnw") ? tt(wo("lnw"))
               : befunde == null ? tt("Noch nicht gemessen — es gibt nichts zu übergeben.") : ""}
             onClick={() => exportieren("lnw")}>{tt("An die LNW-Vorbereitung")}</button>
           <button type="button" className="btn-prim" data-anker="ze-abschluss"
             disabled={!!abschlussSperre} title={abschlussSperre}
             onClick={abschliessen}>{tt("Monat abschließen")}</button>
         </div>
+        {(() => {
+          // Ce que cette porte ne fait pas, et OÙ cela se fait — écrit, pas
+          // seulement au survol : au téléphone, un title ne se lit pas.
+          const ailleurs = [nachweisKnopf ? wo("nachweis") : "", wo("lnw"),
+            onMonatAbschliessen ? "" : ABSCHLUSS_OHNE_ZIEL].filter(Boolean);
+          return ailleurs.length ? (
+            <p className="ze-wo" data-anker="ze-wo">
+              {ailleurs.map((t) => <span key={t}>{tt(t)}</span>)}
+            </p>
+          ) : null;
+        })()}
       </header>
 
       {/* ============================================================
@@ -867,6 +927,17 @@ function ZeiterfassungZeile({ z, darf, refus, laeuft, sicht, zelle, setZelle,
   const [von, setVon] = useState((z.ist && z.ist.von) || "");
   const [bis, setBis] = useState((z.ist && z.ist.bis) || "");
   const [grund, setGrund] = useState(z.praesenz.grund || "");
+  // 01.10.2026 · Wortlaut 311, constat ① de la clause 310 (VÉRIFIÉ À L'ÉCRAN :
+  // build de démonstration, porte Durchführung › « zeit ») — LE VERROU MORT.
+  // Choisir « abwesend » appelait la porte avec un motif vide ; la porte
+  // refusait (« Grund ist Pflicht »), la liste revenait à l'état d'avant, et
+  // le champ du motif n'apparaissait QUE sur une ligne déjà « abwesend » :
+  // aucune absence ne pouvait être posée par cet écran. Désormais le choix
+  // « abwesend » OUVRE le champ sans rien écrire, et c'est le motif saisi qui
+  // pose l'absence par la même porte. Aucune règle n'est assouplie : sans
+  // motif, rien ne part.
+  const [abwesendOffen, setAbwesendOffen] = useState(false);
+  const zeigtAbwesend = z.praesenz.status === "abwesend" || abwesendOffen;
   // L'état dérivé se repose quand la ligne change de valeur en magasin, sans
   // effet : schéma « état dérivé du rendu précédent » (doc React), le même que
   // PraesenzKontrolle emploie depuis le 10.09.
@@ -905,6 +976,12 @@ function ZeiterfassungZeile({ z, darf, refus, laeuft, sicht, zelle, setZelle,
       <td className="ze-plan" data-label={tt("Plan")}>
         {zPlan || <span className="ze-unbekannt">{tt("nicht geplant")}</span>}
         {z.plan && z.plan.funktion ? <span className="ze-funktion">{z.plan.funktion}</span> : null}
+        {Array.isArray(z.weitereFunktionen) && z.weitereFunktionen.length ? (
+          <span className="wchip amber ze-chip" data-anker="ze-doppelt-eingeteilt"
+            title={tt("Auf dieser Schicht zweimal eingeteilt — die Präsenz gilt einmal")}>
+            {tt("auch als")} {z.weitereFunktionen.join(", ")}
+          </span>
+        ) : null}
       </td>
       <td className={`ze-ist${aktiv("ist")}`} data-label={tt("Ist")}>
         <div className="ze-zeit" data-zelle={zid("ist")} tabIndex={0}
@@ -946,21 +1023,35 @@ function ZeiterfassungZeile({ z, darf, refus, laeuft, sicht, zelle, setZelle,
         </span>
         <div className="ze-zeit" data-zelle={zid("praesenz")} tabIndex={0}
           onFocus={() => setZelle(zid("praesenz"))}>
-          <select className="inp ze-inp" value={z.praesenz.status} aria-label={tt("Präsenz")}
+          <select className="inp ze-inp" value={abwesendOffen ? "abwesend" : z.praesenz.status} aria-label={tt("Präsenz")}
             data-anker="ze-praesenz-wahl" disabled={!!sperrGrund || laeuft} title={sperrGrund}
-            onChange={(e) => onPraesenz(z, e.target.value, grund)}>
+            onChange={(e) => {
+              const wert = e.target.value;
+              // « abwesend » sans motif n'écrit rien : il ouvre le champ du motif.
+              if (wert === "abwesend" && !clean(grund) && sicht !== "sakra") { setAbwesendOffen(true); return; }
+              setAbwesendOffen(false);
+              onPraesenz(z, wert, grund);
+            }}>
             {PRAESENZ_STATUS.map((s) =>
               <option key={s} value={s}>{tt(praesenzMeta(s).wort)}</option>)}
           </select>
-          {z.praesenz.status === "abwesend" && sicht !== "sakra" ? (
-            <input className="inp ze-inp" value={grund} data-anker="ze-praesenz-grund"
+          {zeigtAbwesend && sicht !== "sakra" ? (
+            <input className="inp ze-inp" value={grund} data-anker="ze-praesenz-grund" autoFocus={abwesendOffen}
               aria-label={tt("Grund")} placeholder={tt("Grund (Pflicht)")}
               disabled={!!sperrGrund || laeuft} title={sperrGrund}
               onChange={(e) => setGrund(e.target.value)}
-              onBlur={() => clean(grund) && clean(grund) !== clean(z.praesenz.grund)
-                && onPraesenz(z, "abwesend", grund)} />
+              onBlur={() => {
+                if (!clean(grund) || clean(grund) === clean(z.praesenz.grund)) return;
+                setAbwesendOffen(false);
+                onPraesenz(z, "abwesend", grund);
+              }} />
           ) : null}
         </div>
+        {abwesendOffen && !clean(grund) ? (
+          <span className="field-hilfe" data-anker="ze-praesenz-grund-hinweis">
+            {tt("Grund eintragen — erst dann wird die Abwesenheit gesetzt.")}
+          </span>
+        ) : null}
         {z.praesenz.status === "abwesend" && !clean(z.praesenz.grund) ? (
           <span className="field-fehler" data-anker="ze-ohne-befund">
             {tt("Abwesend ohne Grund ist kein Befund.")}

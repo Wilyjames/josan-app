@@ -309,19 +309,44 @@ describe("④ l'écran est dessiné : téléphone, bureau, deux thèmes", () => 
     expect(regel(".ef-kopf")).toContain("position:sticky");
   });
 
-  it("sous 430 px : une colonne, actions en bas et pleine largeur, zones sûres", () => {
+  // 01.10.2026 · CLAUSE 311 — CE BANC LIT DESORMAIS LA REGLE QUI GAGNE.
+  //
+  //  Il lisait la PREMIERE occurrence d'un sélecteur dans la feuille. Tant
+  //  qu'une seule règle existait, première et effective étaient la même ; le
+  //  redessin en a posé une seconde, plus bas, et ce banc est resté vert en
+  //  décrivant un écran qui n'existait plus. Un banc qui décrit l'ancien écran
+  //  est pire qu'un banc absent : il certifie.
+  //
+  //  Ce qu'il tient maintenant : la DERNIÈRE règle du sélecteur, celle que la
+  //  cascade applique, et la raison de ce qu'elle dit.
+  const regelLetzte = (sel) => {
+    const re = new RegExp(sel.replace(/[.*+?^${}()|[\]\\]/g, "\\$&") + "\\{([^}]*)\\}", "g");
+    const alle = [...CSS.matchAll(re)];
+    expect(alle.length, `règle ${sel} absente de src/styles.js`).toBeGreaterThan(0);
+    return alle[alle.length - 1][1];
+  };
+
+  it("sous 430 px : les faits en deux colonnes mesurées, un seul geste plein, zones sûres", () => {
     const i = CSS.indexOf("@media(max-width:430px){");
     expect(i, "aucune rupture téléphone dans le bloc D1").toBeGreaterThan(0);
     const j = CSS.indexOf(".ef-fuss{padding-bottom:env(safe-area-inset-bottom)}");
     expect(j, "les zones sûres du téléphone ne sont pas tenues").toBeGreaterThan(0);
-    const bloc = bisNaechsterBlock(CSS);
-    const tel = bloc.slice(bloc.indexOf("@media(max-width:430px){"));
-    expect(tel, "la grille ne passe pas en une colonne")
-      .toContain(".ef-gitter{grid-template-columns:1fr");
-    expect(tel, "les actions ne passent pas en colonne")
-      .toContain(".ef-akt{flex-direction:column;align-items:stretch}");
-    expect(tel, "les boutons ne prennent pas la largeur")
-      .toContain(".ef-akt>.ef-btn{width:100%}");
+    // La grille ne se fige plus à une colonne : elle porte un PLANCHER mesuré
+    // (143 px de pire contenu insécable, relevé sur vingt et une paires de cet
+    // écran, arrondi au cran de quatre pixels au dessus) et laisse auto-fit
+    // compter. A 375 px cela fait deux colonnes de 159 px, mesurées au
+    // navigateur ; sous 312 px de carte, une seule, sans qu'un seuil ait été
+    // inventé pour cela.
+    expect(regelLetzte(".ef-gitter"), "le plancher mesuré de la grille a disparu")
+      .toContain("repeat(auto-fit,minmax(152px,1fr))");
+    // Les actions ne s'empilent plus en quatre : le geste principal prend sa
+    // ligne, les trois autres se partagent la suivante.
+    expect(regelLetzte(".ef-akt"), "les actions sont revenues en colonne")
+      .toContain("flex-direction:row");
+    expect(regelLetzte(".ef-akt>.ef-btn"), "un bouton secondaire reprend toute la largeur")
+      .toContain("flex:1 1 auto");
+    expect(regelLetzte(".ef-akt>.ef-btn-stark"), "le geste principal ne prend plus sa ligne")
+      .toContain("flex:1 1 100%");
   });
 
   it("les cibles font 44 px, et rien ne déborde à l'horizontale", () => {
@@ -341,7 +366,11 @@ describe("④ l'écran est dessiné : téléphone, bureau, deux thèmes", () => 
 
   it("le bureau a sa largeur de lecture, sa densité et son focus visible", () => {
     expect(regel(".ef")).toContain("max-width:1080px");
-    expect(regel(".ef-gitter")).toContain("repeat(3,minmax(0,1fr))");
+    // 01.10.2026 · clause 311 — la densité du bureau ne se fixe plus à trois
+    // colonnes : le même plancher mesuré en donne SIX à 1 043 px de grille,
+    // vérifié au navigateur (158,9 px par colonne). Trois était un nombre
+    // choisi ; six est un nombre compté.
+    expect(regelLetzte(".ef-gitter")).toContain("repeat(auto-fit,minmax(152px,1fr))");
     expect(CSS).toContain(".ef-btn:focus-visible{outline:2px solid");
     expect(CSS).toContain(".ef-f:focus-visible{outline:2px solid");
     expect(CSS).toContain(".ef-btn:hover:not(:disabled)");

@@ -79,8 +79,8 @@ export function lohnRolleFehler(bereich, drole, schreibRechte) {
 //  Bestätigungen et au carburant, et un profil qui ne les atteint pas verrait
 //  des clics qui promettent sans rien faire (banc `pruefassistent.erreichbar`).
 //
-//  L'Einsatzleitung depuis le bloc 15. Le Qualitätsmanagement depuis la
-//  clause 309, parce qu'il lit la paie pour SIGNALER ce qui manque et non pour
+//  L'Einsatzleitung depuis le bloc 15. Le Qualitätsmanagement depuis le
+//  Wortlaut 309, parce qu'il lit la paie pour SIGNALER ce qui manque et non pour
 //  la traiter : le suivi est exactement là où un taux absent se voit.
 //
 //  ELLE VIT ICI ET PAS DANS L'ÉCRAN, pour deux raisons qui vont dans le même

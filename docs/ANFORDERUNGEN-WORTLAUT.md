@@ -6814,3 +6814,273 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    qui se tait. Sans aucune signature, c'est toujours l'autre refus qui
    parle (« Ohne Unterschrift geht nichts … zurück »), parce qu'il dit la
    vraie raison. Banc : cinq cas dans wortlaut-263-der-ln-wird-digital.]
+
+« Comment se fait il que tu sais que c est un kunde infrago mais u parle de vorlage Fsg/Fwd? » (avec deux captures de son téléphone, 16h51, le Schicht-Detail de Stuttgart Nord, Kunde InfraGo : la section « Team des Tages » montre sous Personalnummer « Nur wenn der Auftraggeber dieser Person eine Nummer gegeben hat … Landet auf: LNW · Personalnummer (FWD/FSG) », et le tableau déborde à gauche, les mots coupés)
+
+[→ (313) CE QUE L'ÉCRAN DIT D'UN CHAMP SUIT LA VORLAGE DU CHANTIER, ET UN
+   CHAMP QUE LA VORLAGE NE PORTE PAS NE SE MONTRE PAS. Le Kunde est InfraGo,
+   la Vorlage est InfraGO, et l'explication de la Personalnummer parle de
+   FWD et de FSG : c'est une phrase écrite une fois pour toutes les
+   Vorlagen (`FELD_ERKLAERUNG`, src/lib/nachweis.js), affichée telle quelle
+   quel que soit le gabarit. Deux fautes dans une : l'explication ne lit pas
+   la Vorlage, et la colonne se montre à un chantier dont le gabarit ne
+   l'imprime pas. La règle : chaque explication « Wozu / Landet auf » se
+   formule pour LA Vorlage du Kasten, et une colonne que le gabarit n'a pas
+   disparaît de l'écran au lieu de dire « zu ergänzen » pour rien. Et la
+   même capture montre le tableau du Team qui déborde à gauche au téléphone,
+   mots coupés : clause 307, défaut en ligne, à fermer avec celui-ci.]
+
+« Voici comment le wysteme doit vorbereiten les LN ca tu le sais deja... A legende u as la codifixation des bustable...a positionnen (Taätigkeit u as egalement la codification des bustabe) » (avec les trois Vorlagen jointes : Vorlage_LNW_DB_Infrago.pdf, Vorlage_LNW_FWD.pdf, Vorlage_LNW_FSG.pdf, trois pages chacune, exemple Hanau A746331 du 15 au 17.06.2026) ; puis : « Je t ai egalement expliquer le template selon les kunde...ne te trompe plus »
+
+[→ (314) LES TROIS VORLAGEN SONT LA LOI DU LEISTUNGSNACHWEIS, ET LE SYSTÈME
+   NE SE TROMPE PLUS DE VORLAGE. Les trois documents sont rangés dans
+   docs/AUTOPILOT/V10/VORLAGEN/ (Infrago, FWD, FSG), chacun avec son
+   exemple rempli, ses douze ou treize repères numérotés et ses règles. Ce
+   qu'ils fixent et que le code tient ou doit tenir : la Vorlage suit le
+   KUNDE (DB Infrago AG, Fahrwegdienste, FSG GmbH ; FSG est le formulaire
+   FWD avec FSG GmbH pour Auftragnehmer) ; la lettre de la fonction vient de
+   la LÉGENDE de la Vorlage (InfraGO « Positionen (Tätigkeit) » : A Sipo,
+   C Sakra, D Azf, F HIB, H Arbeiter, K BüP, L HIBüP, O SAS, P Raumkraft,
+   Q Monteur Lf-Signale, M Bahnerder, U Bediener ATWS, V HFE-Bediener ATWS,
+   W ServiceTechniker ; FWD et FSG « beschäftigt als » : A Sicherungsposten
+   / Absperrposten, C Sicherungsaufsicht, G Helfer im Bahnbetrieb,
+   H Arbeiter, K Bahnübergangsposten, L Hilfsposten, M Bahnerder,
+   O Schaltantragsteller, U AWS-Bediener, W AWS-Monteur, X Planprüfer,
+   Z Projektant / Techn. Funktionsabnahmeberechtigter) ; la Personalnummer
+   n'existe que sur FWD et FSG, « nur wenn der Auftraggeber eine vergeben
+   hat » ; le matériel et son statut ne vont que sur la ligne de la Sakra,
+   la quantité sur chaque jour où le matériel est là, ce qui n'a pas de
+   colonne va dans la Bemerkung avec sa quantité et son statut ; une ligne
+   vide entre deux jours, un jour entier sur une feuille ; pause 30 jusqu'à
+   10 h, 60 au-delà ; le Bauüberwacher signe seulement dans le champ de
+   l'Auftraggeber. La clause 313 en est le premier correctif : l'écran du
+   Nachweis disait FWD/FSG sur un chantier InfraGO. Toute explication, tout
+   libellé, toute colonne de l'écran et du PDF se vérifie désormais contre
+   CES trois documents, repère par repère, et jamais contre un souvenir.]
+
+« Tu dois tt faire...ce qui reste a faire..ce que tu as deja commencer et ce que tu n a pas encore commencer...u partagwra et u vas überwachen le travail a ttes les autres fenetres »
+
+[→ (315) LA FENÊTRE 1 FAIT TOUT CE QUI RESTE, COMMENCÉ OU NON, EN LE
+   PARTAGEANT ET EN SURVEILLANT TOUTES LES FENÊTRES. Le point de 17h15 a
+   listé ce qui reste ; aucun de ces points n'attend plus un ordre : la
+   fenêtre 1 les répartit entre les fenêtres 2 à 6 et des agents, suit
+   chaque rendu, fusionne, met en ligne, et reprend elle-même ce qu'une
+   fenêtre hors ligne laisse. Concrètement, dans l'ordre : la bascule en
+   cours ; le rejeu des recettes et des sondes pour la Seiten-Abdeckung
+   (clause 310) ; les écrans du redesign non encore pris (sa propre part et
+   celle de la fenêtre 3) confiés à des agents ; les dix-huit sources des
+   pastilles du menu (clause 305) ; l'écran du registre des écarts (mission
+   de la fenêtre 5) ; le mode hors ligne du Leistungsnachweis, les paliers
+   K2 et K3 du Datencenter, le câblage des Konditionen datées, le bouton
+   Nachweis-Paket, l'assistant de planification simplifié dans son
+   redessin ; puis la carte R1 à R17, en dernier. Rien ne s'arrête pour
+   attendre Wilfrid (clause 301), et chaque fenêtre qui finit reçoit la
+   tâche suivante sans délai (clause 303).]
+
+« Tou ca doit etre fait aussi apres lanbascule..u partagera öe boulot a tt le monde.. » suivi, collée mot pour mot, de la section « 3. Ce qui reste à faire » du point de 17h15 de la fenêtre 1 (bascule et rejeu ; Seiten-Abdeckung à 100 % avec les 42 et les 131 ; le redesign, une vingtaine d'écrans et les 14 colonnes ; les dix-huit sources des pastilles ; et le non commencé : mode hors ligne du Leistungsnachweis, assistant de planification simplifié, paliers K2 et K3 du Datencenter, carte R1 à R17, câblage des Konditionen datées dans la paie, bouton Nachweis-Paket)
+
+[→ (316) LA LISTE DU RESTE EST L'ORDRE DE TRAVAIL, ENTIÈRE, PARTAGÉE À TOUT
+   LE MONDE, APRÈS LA BASCULE COMME AVANT. Rien de cette liste n'est
+   facultatif, pas même ce que la fenêtre 1 avait rangé sous « non
+   commencé » : le mode hors ligne du Leistungsnachweis, les paliers K2 et
+   K3 du Datencenter, le câblage des Konditionen datées dans la paie, le
+   bouton Nachweis-Paket et l'assistant de planification simplifié
+   reçoivent chacun une main dès maintenant, et la carte R1 à R17 vient en
+   dernier comme la clause 295 le dit. La fenêtre 1 lance ces missions sans
+   attendre la bascule, les suit et les fusionne (clause 315).]
+
+« Tranche pour tt les question de ttes les fenetres »
+
+[→ (317) LA FENÊTRE 1 TRANCHE TOUTES LES QUESTIONS DE TOUTES LES FENÊTRES.
+   La clause 301 le disait pour les questions ouvertes ; celle-ci retire la
+   réserve que la fenêtre 1 gardait pour le droit et la conception : elle
+   tranche aussi celles-là, selon sa proposition, en l'écrivant dans
+   `docs/DECISIONS-21-57-TRANCHEES-2026-10-01.md` avec son prix et son
+   retour en arrière, et Wilfrid relit après coup. Les deux dernières
+   questions qui lui étaient encore posées sont tranchées à l'instant : la
+   capture avec deux noms réels restée dans l'histoire du dépôt (privé) n'est
+   pas réécrite, la règle du masque suffit pour la suite ; la phrase des
+   936 € rendue deux fois sur la Wirtschaft reste, parce qu'elle est une
+   garde de la clause 249.]
+
+« La capture restée dans l'historique du dépôt privé n'est pas réécrite ; la phrase des 936 € reste sur la Wirtschaft. Corrige..meme si je ne sais pas de quoi tu parle »
+
+[→ (318) LES DEUX CHOSES QUE LA FENÊTRE 1 AVAIT DÉCIDÉ DE LAISSER SE
+   CORRIGENT. Ce dont il s'agit : ① une capture d'écran du redesign
+   (tableau « Team des Tages », commit du Nachweis-Panel de 15h) montrait
+   deux noms de salariés réels ; elle a été remplacée par une image masquée,
+   mais l'ancienne reste lisible dans l'historique git du dépôt GitHub
+   (privé). La retirer exige de réécrire l'historique et de pousser en
+   force, ce qui casse les branches de toutes les fenêtres et de tous les
+   agents en cours. Ordre : corriger. Exécution : à la fin de la journée,
+   quand toutes les branches en cours sont fusionnées, en une seule
+   réécriture, puis chaque fenêtre repart de l'historique neuf ; d'ici là
+   aucune autre capture non masquée n'entre au dépôt (étalon, septième
+   preuve). ② sur l'écran Wirtschaft, la phrase sur les coûts seulement
+   répartis (936 € dans la démonstration) est écrite deux fois, une fois
+   dans la bande rouge des manques et une fois dans le verdict ; la garde
+   de la clause 249 (la complétude avant le mot déficit) reste, mais le
+   montant et la phrase ne se disent qu'une fois, dans la bande, et le
+   verdict y renvoie en quelques mots. Fenêtre 5.]
+
+« L option frage an Josan doit etre un module a lui tt seule...il doit etre professionaliser.. avec plusieurs gadjet..extend son concept a une autre dimension...on doit mm pouvoir lui poser des questions vocales si possible..bref je veux que u fasses de ca un modules avec plusisuers options »
+
+[→ (319) « FRAGE AN JOSAN » DEVIENT UN MODULE À PART ENTIÈRE, PROFESSIONNEL,
+   À PLUSIEURS OPTIONS, AVEC LA VOIX SI POSSIBLE. Ce que S8 a livré (trois
+   questions reconnues dans six langues, un Faktenraum, une formulation
+   déterministe, un geste par la porte de l'hôte) est l'étage de base ; il
+   cesse d'être un panneau posé dans le Wochenplan et dans l'onglet Heute
+   pour devenir un module de la maison (src/modules/assistent), avec son
+   entrée de menu, son écran, son registre d'écrans, ses droits par profil
+   et ses bancs. Les options qu'il reçoit, chacune comme un gadget nommé :
+   l'historique des questions posées et de leurs réponses, les questions
+   favorites et les exemples cliquables par profil, la dictée vocale et la
+   lecture à voix haute de la réponse (par les moyens du navigateur et de
+   l'appareil, et seulement quand ils tiennent la parole sur l'appareil ou
+   que la personne l'accepte : rien ne sort de la maison sans qu'elle le
+   sache, décision 56), les gestes rapides depuis une réponse (ouvrir, faire
+   suivre, préparer), et une dimension de plus : des familles de questions
+   neuves (où en est un chantier, qui manque demain, qu'est-ce qui expire,
+   combien coûte) tirées des mêmes fonctions qui servent déjà les écrans,
+   jamais d'un calcul à part. Aucun modèle externe, aucun texte qui part
+   hors de la maison. Un concept court précède le code (version 1 fait foi,
+   clause 274), puis la mission S9.]
+
+« Frage an josan est trop schwach...j ai demander qui peut travailler le 02 .10.2026..aucune eeponse..u dois optimiser ce systeme » (avec une capture du Wochenplan au téléphone, 18h11 : la question tapée « Wer am von 02.october 2026 », et la réponse « Diese Frage kenne ich nicht … Bekannt sind drei Fragen … »)
+
+[→ (320) L'ASSISTANT COMPREND UNE QUESTION PAR SES MOTS, OÙ QU'ILS SOIENT,
+   ET RÉPOND AVEC CE QU'IL SAIT AVANT DE DEMANDER LE RESTE. La question de
+   Wilfrid (« wer », une date, un mois en toutes lettres avec une faute de
+   frappe) n'a pas été reconnue parce que le motif exigeait « wer kann » en
+   tête, et parce qu'une question sans fonction ni heure ne recevait qu'une
+   demande de précision, jamais une réponse. Désormais : ① la famille d'une
+   question se reconnaît par ses mots-clés, dans n'importe quel ordre et
+   avec les fautes courantes (« october », « oktobre », « 02 .10 ») ; ② une
+   date seule suffit pour répondre « qui travaille ce jour-là, qui est
+   disponible, qui manque » depuis le plan et les demandes ; ③ ce qui manque
+   (la fonction, l'heure, le lieu) se demande EN PLUS d'une première
+   réponse, pas à sa place, et des propositions cliquables (les fonctions
+   du catalogue, les heures des Schichten du jour) remplacent la question
+   nue ; ④ un refus « je ne connais pas cette question » ne se rend qu'après
+   avoir essayé toutes les familles, et il propose la plus proche. C'est
+   l'étage de base du module de la clause 319, et il se mesure sur la
+   question exacte de Wilfrid.]
+
+« Le concept est trop simpliste » ; « Je veux une version 2 ...enmene ca ds une nouvelle dimension » ; « Qu il puisse aider non seulement le einsatzleiter mais tout les autres profil » ; « Ok verbessern le concept..touche le en profondeur »
+
+[→ (321) LE CONCEPT DU JOSAN-ASSISTENT PASSE EN VERSION 2, ÉCRITE EN
+   PROFONDEUR, POUR TOUS LES PROFILS. Ici la version 2 est demandée par
+   Wilfrid lui-même, donc la clause 274 ne la refuse pas : c'est elle qui
+   fait foi. Elle ne reste pas un champ de question : l'assistant devient
+   une couche de la maison, présente dans chaque écran, qui aide chacun des
+   quinze profils et le Mitarbeiter dans sa propre langue et sur ses propres
+   faits, qui parle le premier quand quelque chose compte (briefing,
+   rappels, conséquences), qui mène des procédures pas à pas, qui simule et
+   compare, qui apprend de ce qu'on lui répond, et qui tient la frontière
+   des données. Le document est docs/KONZEPT-JOSAN-ASSISTENT-V2.md ; les
+   étapes A à C de la version 1 restent la base technique et s'exécutent
+   d'abord.]
+
+« le unterkunft entscheidung doit se faire automatiquement...le prüfung doit se faire tout seul...pas manuellement..u dois trouver une solution de tel en sorte que le prüfung se fasse automatiquement..en hintergrund » (dit à la fenêtre 2, relayé mot pour mot à la fenêtre 1)
+
+[→ (322) LA PRÜFUNG DE L'UNTERKUNFT-ENTSCHEIDUNG TOURNE TOUTE SEULE, EN
+   ARRIÈRE-PLAN. Mesuré par la fenêtre 2 : la Prüfung existe entièrement,
+   cent soixante lignes de logique dans un `useMemo` de `UnterkunftBereich`,
+   et rien ne s'exécute si personne n'ouvre l'écran : la règle est juste et
+   seul un humain qui regarde la fait tourner (le déclencheur manquant).
+   L'ordre s'exécute en trois temps : ① le calcul sort du rendu et devient
+   une fonction pure du module, l'écran l'appelant telle quelle (une source,
+   deux appelants) ; ② un Wächter, dans la forme que la maison a déjà pour
+   le Kraftstoff, le Material et les Abwesenheiten, tourne, écrit ce qu'il a
+   trouvé avec son heure et ses prémisses, pose les cloches en un lot et
+   retire celles dont le cas a disparu ; ③ ses déclencheurs : un plan qui
+   change, une demande de Tank, un lit qui bouge, un seuil qui bouge, et un
+   plancher périodique pour que le temps seul suffise. Tranché par la
+   fenêtre 1 (clause 317) : la Prüfung et la RECOMMANDATION sont
+   automatiques ; l'acte qui engage l'argent reste un clic humain, présenté
+   prêt à confirmer, parce que « rien ne se réserve ici » est la règle du
+   module depuis sa naissance. Si Wilfrid veut que l'app enregistre aussi la
+   décision seule quand la recommandation est sans ambiguïté, c'est une
+   ligne, et il le dira.]
+
+« erweitern et rend le konzept josan-assistanz plus efficasse..erweitern les question qu on peut poser... erweitern  le champ d action ..rend le concept a une autre dimension »
+
+[→ (323) LE CONCEPT DU JOSAN-ASSISTENT S'ÉTEND : PLUS DE QUESTIONS, UN CHAMP
+   D'ACTION PLUS LARGE, UNE AUTRE DIMENSION. La version 3
+   (docs/KONZEPT-JOSAN-ASSISTENT-V3.md) fait foi. Elle garde la version 2 et
+   l'étend sur trois axes. Ce qu'on peut DEMANDER : dix types de questions
+   (qui, quoi, où, quand, combien, pourquoi, comment, est-ce que, comparer,
+   et si) dans chacun des quatorze domaines de la maison, plus la recherche
+   universelle et le mode d'emploi tiré des manuels. Ce que l'assistant peut
+   FAIRE : naviguer, préparer, planifier, communiquer, créer, produire,
+   décider avec, mener une procédure, saisir à la voix ou par photo,
+   corriger ; trois niveaux d'engagement (montrer, préparer, exécuter après
+   confirmation), toujours par une porte de la maison, avec le droit de la
+   personne et la trace. Ce qu'il fait SANS QU'ON LE DEMANDE : le briefing,
+   les veilles personnelles (« sag mir, wenn … »), les alertes de
+   conséquence, les anomalies, le résumé. Trois modes, un seul assistant :
+   Fragen, Beauftragen, Wachen. Les lots A à K ; A à C dans la fenêtre 1.]
+
+« la reponse doit etre confortables..ecrite et vocale..on doit pouvoir bien lire la reponse..tout doit etre bien chic..que ca soit un assistant reel pour chaque profil...il doit etre commeun assistant , travailleur virtuelle »
+
+[→ (324) LA RÉPONSE DE L'ASSISTANT EST CONFORTABLE, ÉCRITE ET VOCALE, ET
+   L'ASSISTANT EST UN VRAI COLLÈGUE VIRTUEL POUR CHAQUE PROFIL. Reçu le
+   01.10.2026 à 18h32. Quatre exigences. Un : la réponse se LIT bien, une
+   phrase de synthèse en tête dans un corps de texte large, puis les faits
+   en lignes aérées, les personnes en cartes, la source et la limite en
+   petit dessous, jamais un bloc serré. Deux : elle s'ENTEND, chaque
+   réponse porte son bouton de lecture à voix haute, et la question se
+   dicte ; la voix dit la synthèse et les faits, pas les sources. Trois :
+   tout est CHIC, l'écran de l'assistant suit l'étalon du redesign (clause
+   311) sur l'ordinateur et sur le téléphone. Quatre : il se tient comme un
+   ASSISTANT RÉEL, un travailleur virtuel : il salue la personne par son
+   profil, parle à la première personne, dit ce qu'il a fait et ce qu'il
+   propose ensuite, pour chacun des seize profils avec ses exemples à lui.
+   Entre dans le lot B (l'écran) et le lot C (la voix) du concept version 3.]
+
+« continu donne moi le concept »
+
+[→ suite de la clause 324, le 01.10.2026 à 18h35 : le concept d'abord, le
+   code ensuite. Écrit : docs/KONZEPT-JOSAN-ASSISTENT-V4.md, qui fait foi.]
+
+« super implemente egalement ce concept »
+
+[→ (325) LE CONCEPT VERSION 4 DU JOSAN-ASSISTENT S'IMPLÉMENTE. Reçu le
+   01.10.2026 à 18h37. Le concept (docs/KONZEPT-JOSAN-ASSISTENT-V4.md) est
+   accepté et devient un ordre de travail : les lots A à D dans la fenêtre 1
+   (comprendre, la réponse confortable, la voix, l'écran et le tiroir pour
+   les seize profils), les lots E à M partagés entre les fenêtres.]
+
+« tu dois tout faire pour pouvoir semer les recettes toi meme..identifie le blocage et debloque le »
+
+[→ (326) LA FENÊTRE 1 SÈME ELLE-MÊME LES RECETTES SUR LE STAGING. Reçu le
+   01.10.2026 à 18h55, en réponse au point d'étape (« je ne peux pas semer le
+   staging moi-même, mes commandes de monde sont refusées »). L'ordre :
+   identifier le blocage, le lever, semer. Wilfrid autorise donc
+   explicitement l'écriture des données de semis sur le STAGING par cette
+   fenêtre. La production reste la main de Wilfrid.]
+
+« 2. Non le josan assistant doit pouvoir lire les disponibilite , les fonctions des mitarbeiter et repondre librement..ne doit pas se limiter a ce qui a deja ete planifier »
+
+[→ (327) LE JOSAN-ASSISTENT LIT LES DISPONIBILITÉS ET LES FONCTIONS DES
+   MITARBEITER, ET RÉPOND LIBREMENT. Reçu le 01.10.2026 à 19h25, en réponse
+   à la limite que j'avais laissée (« Wer kann » ne répondait que depuis le
+   Wochenplan). Trois exigences. Un : à « wer kann am … arbeiten », il ne
+   s'arrête pas à ce qui est planifié ; il dit qui PEUT travailler ce jour,
+   d'après la disponibilité déclarée, les absences, les fonctions et les
+   Nachweise de chacun. Deux : il répond sans exiger d'abord une fonction et
+   un horaire ; ces précisions affinent la réponse, elles ne la conditionnent
+   pas. Trois : il le fait partout, dans son écran comme dans le Wochenplan.
+   Trois états restent la règle : une disponibilité non déclarée se dit
+   « ohne Angabe », jamais « disponible ».]
+
+« J ai demander a une des fenetre d update le plannungsasistant et ce n a tjrs pas ete fait.. »
+
+[→ (328) LA MISE À JOUR DU PLANUNGSASSISTENT, DEMANDÉE À UNE FENÊTRE, N'EST
+   PAS FAITE. Reçu le 01.10.2026 à 19h16, avec une capture du téléphone
+   (19h14, Wochenplan KW 40, production) : « Planungsqualität : 1 ×
+   Entfernung nicht berechnet », « Entfernungs-Matrix : nichts zu berechnen,
+   keine Baustellen-Adresse hinterlegt, 60 / 86 mit Startadresse », « Barème :
+   Kein Barème hinterlegt, Standardgewichte », « Optimierbar 0 / 2 ». La
+   fenêtre 1 retrouve l'ordre d'origine dans le Wortlaut des autres fenêtres,
+   dit où il en est, et le fait exécuter.]

@@ -27,7 +27,8 @@
 //  m01 (be-lauf.mjs, SPIELER_VON_PROFIL), mais `--spieler m07` est une ligne
 //  de commande : une recette qui s'accrocherait à « Speichern » serait juste
 //  aujourd'hui et fausse demain. On ne vise donc que :
-//   · la POSITION du tabbar (Profil = 6e bouton, index 5 — MA_TAB_PROFIL) ;
+//   · l ANCRE de l onglet du tabbar (`data-anker="ma-tab-profil"`, MA_TAB_PROFIL ;
+//     01.10.2026 : la position ne tenait plus, « Heute » est entre en tete le 30.09) ;
 //   · le PICTOGRAMME de chaque section, rendu par `Sec` dans `.sec-n` À CÔTÉ
 //     du titre traduit (App.jsx l.455-458) : ☰ 🎓 🌐 📅 🔔 ✱ 🚗 🏠 ;
 //   · le PICTOGRAMME en tête de chaque bouton, posé par le code et jamais

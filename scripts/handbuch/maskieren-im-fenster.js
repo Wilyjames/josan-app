@@ -24,6 +24,9 @@
 //      de production, la liste des noms est fausse : il faut une autre source,
 //      ou ne pas capturer du tout ;
 //    · il ne touche pas les initiales des pastilles d'avatar (« FN », « DH ») ;
+//    · il rend un COMPTE par famille (namen, vornamen, telefon, mail,
+//      spalten), pas un seul nombre : un masque qui ne compte rien ne prouve
+//      pas qu'il a regardé ;
 //    · la liste des noms vient de `src/lib/demoData.js` et doit être relue
 //      quand ce fichier change.
 //
@@ -32,23 +35,40 @@
 window.__maskieren = () => {
   const NAMEN = ["Daniel Hebinger", "Franck Nami", "Teddy Noumsi", "Mesut Akbas", "Bertan Bogazkaya"];
   const ERS = NAMEN.map((_, i) => "Person " + "ABCDEFGHIJ"[i]);
+  // 01.10.2026 (mesure de la fenêtre 5) : les PRÉNOMS du bureau de
+  // demoData.js (dispoprofiles), dont celui de la page d'accueil
+  // (« Guten Tag, … »). Remplacés en MOT ENTIER, jamais au milieu d'un mot.
+  const VORNAMEN = ["Wilfrid", "Annie", "Thierry", "Medard", "Leo"];
+  const VORN_ERS = VORNAMEN.map((_, i) => "Büro " + "ABCDEFGHIJ"[i]);
+  // Les téléphones (+49 …, 0151 …) et les adresses de courriel, qui nomment
+  // une personne aussi sûrement que son nom.
+  const TEL = /(\+49[\s\d/-]{6,}\d|\b0\d{2,4}[\s/-]?\d{4,8}\b)/g;
+  const MAIL = /[\w.+-]+@[\w-]+(\.[\w-]+)+/g;
   const VERB = ["gemeldet als", "abgerechnet als", "aufenthalt", "arbeitserlaubnis"];
-  let n = 0;
+  const zahl = { namen: 0, vornamen: 0, telefon: 0, mail: 0, spalten: 0 };
   const ersetze = (t) => {
     let r = t;
     NAMEN.forEach((x, i) => {
-      if (r.includes(x)) r = r.split(x).join(ERS[i]);
+      if (r.includes(x)) { r = r.split(x).join(ERS[i]); zahl.namen++; }
       const teile = x.split(" ");
       const rev = teile[1] + ", " + teile[0];
-      if (r.includes(rev)) r = r.split(rev).join(ERS[i]);
+      if (r.includes(rev)) { r = r.split(rev).join(ERS[i]); zahl.namen++; }
     });
+    VORNAMEN.forEach((x, i) => {
+      const re = new RegExp("(^|[^\\p{L}])" + x + "(?![\\p{L}])", "gu");
+      if (re.test(r)) { r = r.replace(re, (m, vor) => vor + VORN_ERS[i]); zahl.vornamen++; }
+    });
+    if (MAIL.test(r)) { r = r.replace(MAIL, "Mail ···"); zahl.mail++; }
+    MAIL.lastIndex = 0;
+    if (TEL.test(r)) { r = r.replace(TEL, "Tel. ···"); zahl.telefon++; }
+    TEL.lastIndex = 0;
     return r;
   };
   const w = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
   let k;
   while ((k = w.nextNode())) {
     const r = ersetze(k.nodeValue);
-    if (r !== k.nodeValue) { k.nodeValue = r; n++; }
+    if (r !== k.nodeValue) k.nodeValue = r;
   }
   // 01.10.2026 . REACT RESTAURE LA VALEUR D UN CHAMP, et c est pourquoi le
   // remplacement seul ne suffit pas ici. Ecrire `i.value` marche jusqu au
@@ -59,15 +79,20 @@ window.__maskieren = () => {
   // Le champ est donc AUSSI rendu transparent. La transparence, elle, ne vient
   // pas de l etat de React : elle tient jusqu a la photo. Les deux ensemble,
   // parce que le remplacement protege si le champ reste tel quel et que la
-  // transparence protege s il est reecrit. (Constat de la fenetre 6.)
+  // transparence protege s il est reecrit. (Constat de la fenetre 6 ; fusion
+  // des deux ecritures, fenetres 4 et 6, par la fenetre 1 : le placeholder et
+  // la marque data-maskiert viennent de la 6, le selecteur et le compte de la 4.)
   document.querySelectorAll("input,textarea").forEach((i) => {
     const r = ersetze(i.value);
     if (r !== i.value) {
       i.value = r;
       i.style.setProperty("color", "transparent", "important");
       i.style.setProperty("text-shadow", "none", "important");
+      i.setAttribute("data-maskiert", "1");
       n++;
     }
+    const p = ersetze(i.placeholder || "");
+    if (p !== (i.placeholder || "")) { i.placeholder = p; n++; }
   });
   // Le MEME defaut vit ici : `o.text` est aussi restaurable par React, et
   // l option CHOISIE s affiche dans le selecteur ferme. Meme remede, et il
@@ -91,10 +116,12 @@ window.__maskieren = () => {
     ths.forEach((th, i) => { if (VERB.some((v) => norm(th.textContent).includes(v))) idx.push(i); });
     for (const row of t.rows) {
       for (const i of idx) {
-        if (row.cells[i]) { row.cells[i].style.setProperty("visibility", "hidden", "important"); n++; }
+        if (row.cells[i]) { row.cells[i].style.setProperty("visibility", "hidden", "important"); zahl.spalten++; }
       }
     }
   }
-  return n;
+  // Le compte des remplacements, par famille : un masque qui ne compte rien
+  // ne prouve pas qu'il a regardé.
+  return zahl;
 };
 window.__maskieren();

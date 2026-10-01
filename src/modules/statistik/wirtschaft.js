@@ -746,10 +746,28 @@ export function defizitUrteil({ ergebnis = null, vollstaendig = null } = {}) {
     return { urteil: "kein_defizit", wort: "Kein Defizit",
       satz: `Ergebnis ${euro(ergebnis)}.`,
       darfDefizitHeissen: v.darfDefizitHeissen, vollstaendigkeit: v };
+  // ------------------------------------------------------------
+  //  01.10.2026 · WORTLAUT 318, « corrige » — LA MÊME PHRASE NE SE DIT PAS
+  //  DEUX FOIS SUR LE MÊME ÉCRAN.
+  //
+  //  MESURÉ AU NAVIGATEUR avant cette ligne : la phrase des lacunes était
+  //  rendue DEUX fois sur l'écran de la Wirtschaft — compte relevé dans le
+  //  texte de la page, pas estimé à l'œil : une fois dans la bande rouge des
+  //  manques, une fois ici, recopiée avec son montant. Au téléphone cela
+  //  coûtait trois lignes sur les sept de la boîte du verdict.
+  //
+  //  CE QUI NE CHANGE PAS, ET C'EST L'ESSENTIEL. La garde de la clause 249 —
+  //  la complétude avant le mot « déficit » — reste entière : le verrou
+  //  `darfDefizitHeissen` est intact, le mot reste « vermutet », et la
+  //  CONDITION de sa levée est toujours dite. C'est la bande rouge qui porte
+  //  le détail des lacunes, et le verdict y renvoie en quelques mots au lieu
+  //  de la réciter. Rien n'est retiré à l'écran : la même information s'y lit
+  //  une fois au lieu de deux.
+  // ------------------------------------------------------------
   if (!v.darfDefizitHeissen)
     return { urteil: "defizit_vermutet", wort: "Defizit vermutet",
-      satz: `Rechnerisch ${euro(ergebnis)} — aber das Bild ist nicht vollständig: ${v.grund}.`
-        + " Erst wenn diese Lücken geschlossen sind, ist es ein bestätigtes Defizit.",
+      satz: `Rechnerisch ${euro(ergebnis)} — aber das Bild ist nicht vollständig.`
+        + " Erst wenn die oben genannten Lücken geschlossen sind, ist es ein bestätigtes Defizit.",
       darfDefizitHeissen: false, vollstaendigkeit: v };
   return { urteil: "defizit_bestaetigt", wort: "Defizit bestätigt",
     satz: `Defizit ${euro(Math.abs(ergebnis))} bei ${prozent(v.prozent)} Datenvollständigkeit.`,
