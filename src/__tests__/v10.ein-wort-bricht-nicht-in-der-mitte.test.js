@@ -91,6 +91,12 @@ const JETONS_INSECABLES = {
   ".wis-formel": "la formule d'un calcul de la Wirtschaft (E1), écrite en symboles",
   ".wis-stufe-zahl": "un montant à chiffres tabulaires (E1), jamais un mot",
   ".uke-formel": "la formule d'une décision de logement (F2 : « 4000 km × 0,30 €/km »)",
+  // 01.10.2026 · clause 311 (fenêtre 4, bornée par la fenêtre 1). Le nom d'un
+  // FICHIER du Datencenter, sous 620 px : un identifiant, jamais un mot de la
+  // langue. La règle est bornée à `.dz-tabelle` ; écrite sur `.tbl td.b` seul,
+  // elle aurait pris la première cellule de tous les tableaux, noms de
+  // personnes compris.
+  ".dz-tabelle .tbl td.b": "le nom d'un fichier du Datencenter",
 };
 
 describe("aucune règle de mots ne coupe n'importe où", () => {
