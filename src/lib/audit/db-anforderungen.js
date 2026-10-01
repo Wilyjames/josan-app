@@ -55,6 +55,24 @@ export const DB_STAND_TEXT = Object.freeze({
 export const DB_PHASE = Object.freeze({ G: "G", H: "H", I: "I" });
 
 // ------------------------------------------------------------
+//  UNE RÉFORME SANS TITULAIRE N'EST PAS UNE RÉFORME DATÉE (01.10.2026).
+//
+//  Une promesse portée par une mission écrite se date ; une promesse que
+//  personne ne porte ne se date pas, et l'écrire avec un terme serait la
+//  troisième sorte de faux vert de cette maison : non pas un fait inventé,
+//  non pas un vert sur un désastre, mais un ENGAGEMENT sans quelqu'un
+//  derrière. `traeger` nomme donc ce qui porte le point, et `null` dit que
+//  personne ne le porte — auquel cas `dbBefund` refuse la phase.
+//
+//  Mesuré ce jour : R14 (plan d'audit, rapport signé, Managementbewertung)
+//  n'a pas de titulaire. La mission S5 porte R13 et R16 et ne le porte pas ;
+//  le titulaire proposé est le profil Qualitätsmanagement, qui n'existera
+//  que si Wilfrid le crée. Devant la Deutsche Bahn, cela s'écrit tel quel.
+// ------------------------------------------------------------
+export const DB_OHNE_TRAEGER =
+  "Für diesen Punkt ist bisher niemand benannt: er wird in dieser Erhebung ohne Termin geführt.";
+
+// ------------------------------------------------------------
 //  LES SOURCES DE PREUVE, NOMMÉES UNE SEULE FOIS.
 //
 //  Chaque clé est un endroit de l'app dont l'appelant sait dire s'il l'a lu.
@@ -72,6 +90,11 @@ export const DB_QUELLEN = Object.freeze({
   qm_freigabe: "QM-Freigabe einer Vorlagenversion, mit Rücknahme unter Pflichtgrund.",
   kontrolle: "Baustellenkontrolle: Vorbereitung, Mängel, Unterschriftszonen, Versionen.",
   leistungsnachweis: "Leistungsnachweis: aus Planung und Feststellung, mit Stand und Abnahme.",
+  // 01.10.2026, nachmittags : le Postfach des Leistungsnachweise est entré sur
+  // la tête (clause 266). `deckung()` porte un drapeau `gemessen` : une
+  // couverture non mesurée ne se lit pas comme une couverture complète, et une
+  // semaine ne se ferme pas sur elle. C'est la même clause que la nôtre.
+  ln_deckung: "Deckung der Leistungsnachweise je Woche, mit der Angabe, ob sie gemessen wurde.",
   zeitbefund: "Zeiterfassung: die festgestellten Stunden neben der Planung.",
   planung_arbzg: "Arbeitszeithinweise der Planung (mehr als zehn Stunden, Ruhezeit).",
   qualifikation: "Urteil je Person, Funktion und Tag: vorhanden, fehlt, abgelaufen, nicht hinterlegt.",
@@ -139,13 +162,13 @@ export const DB_ANFORDERUNGEN = Object.freeze([
     code: "M1", art: "massnahme",
     titel: "Alle Leistungen vollständig, wahrheitsgemäß, nachvollziehbar und prüfbar dokumentieren.",
     erklaert: DB_STAND.vorhanden, reformen: Object.freeze(["R8"]), phase: DB_PHASE.H,
-    quellen: Object.freeze(["leistungsnachweis", "zeitbefund", "verlauf", "datencenter", "kontrolle"]),
+    quellen: Object.freeze(["leistungsnachweis", "ln_deckung", "zeitbefund", "verlauf", "datencenter", "kontrolle"]),
   }),
   Object.freeze({
     code: "M2", art: "massnahme",
     titel: "Nur vertragskonforme Leistungen abrechnen.",
     erklaert: DB_STAND.teilweise, reformen: Object.freeze(["R9"]), phase: DB_PHASE.H,
-    quellen: Object.freeze(["rechnung_abgleich", "leistungsnachweis"]),
+    quellen: Object.freeze(["rechnung_abgleich", "leistungsnachweis", "ln_deckung"]),
   }),
   Object.freeze({
     // Le point le plus faible, et il se dit tel quel : la conservation n'est
@@ -214,6 +237,35 @@ export const DB_ANFORDERUNGEN = Object.freeze([
   }),
 ]);
 
+// ------------------------------------------------------------
+//  QUI PORTE CHAQUE POINT. Une entrée par code, et le banc refuse qu'un code
+//  manque ou qu'un code inconnu s'y glisse : c'est ce qui empêche cette
+//  seconde table de divergeer de la première. `null` veut dire que personne
+//  n'est nommé, et `dbBefund` retire alors la phase du constat.
+// ------------------------------------------------------------
+export const DB_TRAEGER = Object.freeze({
+  V1: "Arbeitspaket R1, Phase H",
+  V2: "Arbeitspaket R2, Phase G",
+  V3: "Arbeitspaket R4, Phase H",
+  V4: "Organisation (Erfassung des Qualifikationsregisters) und Arbeitspaket R6",
+  V5: "Arbeitspaket R7, Phase H",
+  M1: "Arbeitspaket R8, Phase H",
+  M2: "Arbeitspaket R9, Phase H",
+  M3: "Organisation (Sicherung und Fristen) und Arbeitspaket R10",
+  M4: "Arbeitspaket R11, Phase H",
+  M5: "Arbeitspaket R12, Phase H",
+  M6: "Auftrag S5, in Arbeit seit dem 01.10.2026",
+  M7: "Auftrag S5, in Arbeit seit dem 01.10.2026",
+  // Mesuré le 01.10 : personne. Le plan d'audit et la Managementbewertung
+  // (R14) ne sont portés par aucune mission, et le titulaire proposé est un
+  // profil qui n'existe pas encore.
+  M8: null,
+  M9: "Organisation (Zuständigkeitsmatrix in den Stammdaten)",
+  M10: "Vorhanden, keine Zusage offen",
+  M11: "Auftrag S5, Bedienung des Nachweis-Pakets",
+  M12: "Arbeitspaket R17, Phase H",
+});
+
 const INDEX = new Map(DB_ANFORDERUNGEN.map((a) => [a.code, a]));
 
 /** Le point de la lettre, ou `null` pour un code que la lettre ne porte pas.
@@ -252,9 +304,17 @@ export function dbBefund(code, gelesen) {
   const hat = gelesenSet(gelesen);
   const gelesene = a.quellen.filter((q) => hat.has(q));
   const ungelesene = a.quellen.filter((q) => !hat.has(q));
+  // Le titulaire, et la conséquence s'il n'y en a pas : une promesse que
+  // personne ne porte perd sa phase. Elle ne devient pas fausse, elle devient
+  // SANS TERME, et le constat le dit par `hinweis`.
+  const traeger = Object.prototype.hasOwnProperty.call(DB_TRAEGER, a.code)
+    ? DB_TRAEGER[a.code] : null;
   const basis = {
     code: a.code, art: a.art, titel: a.titel,
-    erklaert: a.erklaert, reformen: a.reformen, phase: a.phase,
+    erklaert: a.erklaert, reformen: a.reformen,
+    phase: traeger ? a.phase : null,
+    traeger,
+    ...(traeger ? {} : { hinweis: DB_OHNE_TRAEGER }),
     quellen: a.quellen, gelesen: Object.freeze(gelesene), ungelesen: Object.freeze(ungelesene),
   };
   // Aucune source lue : « nicht bewertet », et pas l'état déclaré. C'est la
@@ -284,10 +344,22 @@ export function dbZaehler(gelesen) {
   return Object.freeze(out);
 }
 
-/** Les points qu'une phase doit livrer, dans l'ordre de la lettre. */
+/** Les points qu'une phase doit livrer, dans l'ordre de la lettre. Un point
+ *  que personne ne porte n'est d'AUCUNE phase : l'inscrire dans la phase G
+ *  ferait croire à un terme que rien ne tient. `dbOhneTraeger` les nomme. */
 export function dbPhase(phase) {
   const p = String(phase || "");
-  return Object.freeze(DB_ANFORDERUNGEN.filter((a) => a.phase === p).map((a) => a.code));
+  return Object.freeze(DB_ANFORDERUNGEN
+    .filter((a) => a.phase === p
+      && Object.prototype.hasOwnProperty.call(DB_TRAEGER, a.code) && DB_TRAEGER[a.code])
+    .map((a) => a.code));
+}
+
+/** Les points que personne ne porte. Vide est une bonne nouvelle, et c'est
+ *  la seule liste de ce fichier dont on souhaite qu'elle le soit. */
+export function dbOhneTraeger() {
+  return Object.freeze(DB_CODES.filter((c) =>
+    !(Object.prototype.hasOwnProperty.call(DB_TRAEGER, c) && DB_TRAEGER[c])));
 }
 
 /** Ce que cette matrice démontre, et ce qu'elle ne permet pas de conclure.

@@ -84,7 +84,7 @@ Zugesagt mit Datum: ein Eignungs-Cockpit je Person, das die Eignungsfristen, die
 
 ### M1, vollständige, wahrheitsgemäße, nachvollziehbare und prüfbare Dokumentation der Leistungen
 
-Vorhanden: der Leistungsnachweis entsteht aus der Planung und der Feststellung, verlässt das Haus nicht, solange er den Stand "geplant" trägt, führt die Abrechnungsfunktion je Person und das bestätigte Material; die Checkliste und die Kontrolle sind versionierte Dokumente, die im System oder auf Papier unterschrieben werden; der Verlauf hält jeden Vorgang mit Person, Zeitpunkt, Vorzustand, Nachzustand, Begründung und Dateien fest; das PDF wird vor dem Schreiben vermessen und nach dem Schreiben erneut gelesen.
+Vorhanden: der Leistungsnachweis entsteht aus der Planung und der Feststellung, verlässt das Haus nicht, solange er den Stand "geplant" trägt, führt die Abrechnungsfunktion je Person und das bestätigte Material; seit dem 01.10.2026 führt das Postfach der Leistungsnachweise zusätzlich die Deckung je Woche, also welche erwarteten Nachweise vorliegen und welche offen sind, wobei das System dabei festhält, ob die Deckung überhaupt gemessen wurde, und eine Woche nicht als abgeschlossen gilt, solange sie nicht gemessen ist; die Checkliste und die Kontrolle sind versionierte Dokumente, die im System oder auf Papier unterschrieben werden; der Verlauf hält jeden Vorgang mit Person, Zeitpunkt, Vorzustand, Nachzustand, Begründung und Dateien fest; das PDF wird vor dem Schreiben vermessen und nach dem Schreiben erneut gelesen.
 
 Zugesagt mit Datum: ein Vollständigkeits-Wächter je Schicht, der jede vergangene Schicht an dem misst, was ihr fehlt, und das Fehlende nach Ablauf einer Frist zu einer Nichtkonformität macht, bis zum [Datum, Phase H].
 
@@ -126,7 +126,9 @@ Zugesagt mit Datum: die Josan GmbH sagt zu, bis zum [Datum, Phase G] ein einzige
 
 Nicht im System vorhanden, offen ausgesprochen: die internen Audits des Innendienstes aus dem August 2026 liegen in Papierform vor; im Cockpit besteht heute kein Auditmodul. Die technischen Prüfungen des Systems selbst, nämlich die Systemdiagnose und die Prüfung der Türen, sind keine Audits des Qualitätsmanagementsystems und werden hier nicht als solche ausgegeben.
 
-Zugesagt mit Datum: ein Auditplan für das Jahr und ein erster datierter interner Audit bis zum [Datum, Phase G]; das Auditmodul mit Prüflisten je Prozess, mit der Durchführung im System, mit der Überführung jeder Feststellung in das Register der Nichtkonformitäten und mit dem im System unterschriebenen Auditbericht, sowie die vierteljährliche Managementbewertung, die aus dem System zusammengestellt wird und die Entscheidungen der Geschäftsführung mit Unterschrift im System trägt, bis zum [Datum, Phase H].
+Dieser Punkt ist der einzige, für den die Josan GmbH heute kein Datum nennt, und sie sagt auch warum. Ein Auditplan, ein unterschriebener Auditbericht und eine vierteljährliche Managementbewertung setzen eine benannte Person voraus, die den Plan führt und den Bericht verantwortet. Diese Person ist noch nicht benannt. Die Josan GmbH hält es für richtiger, dies zu sagen, als einen Termin zu nennen, hinter dem niemand steht.
+
+Was die Josan GmbH zusagt, ist daher zweistufig und in dieser Reihenfolge: die Benennung des Qualitätsmanagementbeauftragten als Verantwortlichen für den Auditplan und die Managementbewertung bis zum [Datum, Entscheidung der Geschäftsführung]; sodann, binnen [Frist] nach dieser Benennung, der Auditplan für das Jahr und ein erster datierter interner Audit, und binnen [Frist] das Auditmodul mit Prüflisten je Prozess, mit der Durchführung im System, mit der Überführung jeder Feststellung in das Register der Nichtkonformitäten und mit dem im System unterschriebenen Auditbericht sowie der vierteljährlichen Managementbewertung, die aus dem System zusammengestellt wird und die Entscheidungen der Geschäftsführung mit Unterschrift im System trägt.
 
 ### M9, klar festgelegte und überwachte Verantwortlichkeiten und Befugnisse
 
@@ -158,7 +160,7 @@ Die Josan GmbH nennt die offenen Punkte zusammenhängend, damit diese Erklärung
 | Das strenge Sperrregime bei fehlender Unterlage ist nicht in Betrieb | V4 | Inbetriebnahme nach vollständiger Erfassung des Qualifikationsregisters bis zum [Datum, Phase G] |
 | Ein einziges Register der Nichtkonformitäten besteht nicht | M6, M7, und die Regel Ihres Schreibens zur Behandlung jedes Verstoßes | Inbetriebnahme mit sechs Schritten bis zum [Datum, Phase G] |
 | Die revisionssichere Aufbewahrung ist nicht erreicht, und die tägliche externe Sicherung ist derzeit nicht aktiv | M3 | Sicherung, Aufbewahrungsfristen und Entfernung des Wartungswerkzeugs bis zum [Datum, Phase G]; Prüfwertkette und Archivausleitung bis zum [Datum, Phase H] |
-| Es besteht kein Auditmodul und keine im System zusammengestellte Managementbewertung | M8 | Auditplan und erster datierter interner Audit bis zum [Datum, Phase G]; Modul und Managementbewertung bis zum [Datum, Phase H] |
+| Es besteht kein Auditmodul und keine im System zusammengestellte Managementbewertung, und für beide ist niemand benannt | M8 | Zuerst die Benennung des Verantwortlichen bis zum [Datum]; die Termine für Auditplan, Modul und Managementbewertung werden an diese Benennung geknüpft und nicht vorher genannt |
 | Das Nachweis-Paket hat seine Berechnung, aber noch keine Bedienung | M10, M11 | Bedienung im Schirm der Baustelle bis zum [Datum, Phase G] |
 | Der Prozess der Meldung an den Auftraggeber ist nicht im System abgebildet | M12 und die Informationspflicht | Umsetzung bis zum [Datum, Phase H] |
 | Eine Unterweisung, die nicht bestätigt ist, wird angezeigt und sperrt nicht | V2 | Diese Wirkung ist eine bewusste Entscheidung des Hauses, weil eine Benennung keine Verurteilung ist; eine Änderung wird von der Geschäftsführung entschieden und ist in dieser Erklärung nicht zugesagt |
@@ -177,6 +179,8 @@ Diese drei Punkte sind nicht Teil des Briefes. Sie stehen hier, weil der Brief o
 
 **Die Reihenfolge der Phase G.** Bis zum 13.10.2026 bleiben zwölf Tage. Die Arbeitspakete der Phase G sind nicht gleich teuer und nicht gleich schwer. Vorschlag in der Reihenfolge des Nutzens je Tag: zuerst das Register der Nichtkonformitäten, weil Ihr Schreiben es ausdrücklich verlangt und weil ohne es die Zusage zu M6 und M7 leer bleibt; dann die Sperre der Arbeitszeit, weil sie die Zusage P7 aus dem August mechanisch macht; dann die Bedienung des Nachweis-Pakets, weil die Berechnung bereits vorliegt und nur die Bedienung fehlt; dann die Zuständigkeitsmatrix und die Aufbewahrungsfristen, die geschrieben und nicht programmiert werden; dann die Wiederaufnahme der täglichen Sicherung und die Entfernung des Wartungswerkzeugs; und zuletzt der Auditplan mit dem ersten datierten internen Audit, der eine Terminentscheidung und keine Entwicklung ist. Was bis zum 13.10. nicht fertig wird, wird in der Erklärung als Zusage mit Datum geführt und nicht als Zustand.
 
+Eine Entscheidung geht diesen Arbeitspaketen voraus und kostet nichts als einen Namen: die Benennung des Qualitätsmanagementbeauftragten. Ohne sie bleibt M8 der einzige Punkt der Erklärung ohne Termin, weil ein Auditplan und ein unterschriebener Auditbericht eine verantwortliche Person voraussetzen. Mit ihr wird M8 von einem offenen Punkt zu einer datierten Zusage. Die Josan GmbH empfiehlt daher, diese Benennung vor der Absendung der Erklärung zu treffen; sie ist die billigste und die wirksamste der Entscheidungen dieser Liste.
+
 **Wer unterzeichnet.** Die Erklärung ist von der Geschäftsführung zu unterzeichnen. Dieser Entwurf enthält weder eine Unterschrift noch ein Unterzeichnungsdatum, und beides wird nicht vorbereitet, sondern von der unterzeichnenden Person selbst gesetzt.
 
 ## Anlage 1, Nachweismatrix
@@ -190,14 +194,14 @@ Die Matrix führt jeden Punkt Ihres Schreibens in genau einem der drei Zustände
 | V3 | überwiegend vorhanden | eine Quelle der Lohnabrechnung, Satz zum Stichtag, DATEV, Nachberechnung mit Grund und vier Augen; Pflichten-Kalender und Mindestlohnprüfung zugesagt |
 | V4 | überwiegend vorhanden | Urteil je Person, Funktion und Tag mit vier Ergebnissen, Ablehnung mit Nennung der Unterlage und des Datums, Stand der Einweisung; strenges Regime und Freigabe vor Ersteinsatz zugesagt |
 | V5 | teilweise vorhanden | Fristen der Unterlagen und ihre Anzeige, Bewertung mit Trennung von Feststellung und Verantwortung; Eignungs-Cockpit zugesagt |
-| M1 | vorhanden | Leistungsnachweis aus Planung und Feststellung, versionierte Dokumente, Verlauf mit Person, Zeit, Vorzustand, Nachzustand und Grund, PDF nach dem Schreiben erneut gelesen |
+| M1 | vorhanden | Leistungsnachweis aus Planung und Feststellung, Deckung je Woche mit der Angabe, ob sie gemessen wurde, versionierte Dokumente, Verlauf mit Person, Zeit, Vorzustand, Nachzustand und Grund, PDF nach dem Schreiben erneut gelesen |
 | M2 | teilweise vorhanden | Abgleich Rechnung und Baustelle, Rechnungsregister, Abnahme durch das Nachweis-Management; Rechnungs-Freigabe zugesagt |
 | M3 | nicht erreicht | Prüfwert je Dokument, Datencenter als einzige Quelle, Archiv des Verlaufs, keine Löschgeste in der Anwendung; Sicherung, Fristen und Prüfwertkette zugesagt |
 | M4 | teilweise vorhanden | Zustände der Dokumente, QM-Freigabe der Vorlage seit dem 01.10.2026 im Betrieb, vierzig Schreibbereiche, vier Augen beim Nachweis; QM-Prozessregister zugesagt |
 | M5 | teilweise vorhanden | Befunde mit Ursache, Wirkung, Frist und Wirksamkeit, eine Entscheidungsliste mit sechzehn Regeln; Risikoregister zugesagt |
 | M6 | nicht vorhanden als Register | Mängel, Ereignisse, Klärung und Befunde bestehen verteilt; ein Register mit sechs Schritten zugesagt, Phase G |
 | M7 | teilweise vorhanden | Wirksamkeit vor und nach der Maßnahme bei den Befunden; die Trennung von erklärter Korrektur und geprüfter Wirksamkeit wird mit dem Register zugesagt |
-| M8 | nicht vorhanden | Audits vom August in Papierform; Auditplan und erster Audit zugesagt, Phase G, Modul und Managementbewertung zugesagt, Phase H |
+| M8 | nicht vorhanden, und ohne Termin | Audits vom August in Papierform; kein Auditmodul im System; für den Auditplan und die Managementbewertung ist bisher niemand benannt, daher wird dieser Punkt ohne Termin geführt, bis die Benennung erfolgt ist |
 | M9 | überwiegend vorhanden | vierzehn Profile, vierzig Schreibbereiche, nicht entziehbarer Administrator, Verweigerung mit Grund im Verlauf, vier Augen, Trennung von Schulung, Zahlung und Freigabe; Zuständigkeitsmatrix zugesagt |
 | M10 | vorhanden | PDF jedes Dokuments, Datencenter, Dossier der Baustelle als Archiv mit Inhaltsverzeichnis, das auch das Fehlende benennt, DATEV, Betriebstagebuch |
 | M11 | teilweise vorhanden | Berechnung des Nachweis-Pakets mit Prüfwerten und erklärten Lücken seit dem 01.10.2026; die Bedienung ist zugesagt, Phase G, der Lesezugang für Auditoren Phase H |
