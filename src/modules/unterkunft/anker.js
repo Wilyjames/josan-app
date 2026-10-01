@@ -108,8 +108,19 @@ export const UNTERKUNFT_ENTSCHEIDUNG_GABARIT = Object.freeze([
   { praefix: "unterkunft-entscheidung.parameter.", was: "une valeur composée à l'exécution" },
 ]);
 
-/** La vue d'ensemble : les quatre chiffres-clés et les trois panneaux. */
+/** La vue d'ensemble : les quatre chiffres-clés, les trois panneaux, et ses
+ *  DEUX gestes.
+ *
+ *  Les gestes ont été ancrés dans un second temps, et la raison vaut d'être
+ *  écrite : une recette qui dit « cliquer la ligne d'alerte » sans pouvoir la
+ *  NOMMER n'est pas jouable. Un écran se mesure par ses zones ET par ses
+ *  gestes. */
 export const UNTERKUNFT_UEBERSICHT_ANKER = Object.freeze([
+  // Le geste : la ligne d'alerte mène à la maison concernée. Elle porte son
+  // ancre dans ses DEUX états — ouvrable (role="button") ou simple texte —
+  // pour que la garde « aucune ligne d'alerte muette » reste mesurable.
+  "unterkunft.uebersicht.alarm",
+  "unterkunft.uebersicht.nachfassen.geste", // « ⏰ Noch aktuell » : une question, pas une résiliation
   "unterkunft.uebersicht.kennzahl.fristen", // les contrats dont l'échéance approche
   "unterkunft.uebersicht.kennzahl.kapazitaet", // places occupées sur places totales
   "unterkunft.uebersicht.kennzahl.leerstand", // ce qui est payé et inhabité
@@ -121,7 +132,8 @@ export const UNTERKUNFT_UEBERSICHT_ANKER = Object.freeze([
   "unterkunft.uebersicht.verluste", // coûte pour rien, loyers ouverts, échéances
 ]);
 
-/** Les logements : la liste des cartes et la porte de création. */
+/** Les logements : la liste des cartes, les six gestes d'une carte, les trois
+ *  gestes qui enregistrent, et la porte de création. */
 export const UNTERKUNFT_HAEUSER_ANKER = Object.freeze([
   "unterkunft.haeuser", // l'écran entier
   "unterkunft.haeuser.fokus", // la ligne « ouvert depuis la vue d'ensemble »
@@ -129,6 +141,18 @@ export const UNTERKUNFT_HAEUSER_ANKER = Object.freeze([
   "unterkunft.haeuser.leer", // l'état vide
   "unterkunft.haeuser.neu", // le bloc de création
   "unterkunft.haeuser.neu.anlegen", // le geste qui crée
+  // LES SIX GESTES D'UNE CARTE. Ils n'existent que pour qui a le droit
+  // d'écrire (A1, 03.09) : leur absence est un FAIT à mesurer, pas un manque.
+  "unterkunft.haeuser.karte.aendern", // ✏️ corriger ce qui a été saisi (n°176)
+  "unterkunft.haeuser.karte.einquartieren", // + loger quelqu'un
+  "unterkunft.haeuser.karte.zahlung", // 💶 saisir un paiement (propose le RESTE, S54)
+  "unterkunft.haeuser.karte.km", // 🌍 calculer la distance au chantier
+  "unterkunft.haeuser.karte.status", // le statut se DÉCIDE (concept §5A)
+  "unterkunft.haeuser.karte.loeschen", // supprimer, en nommant la maison (n°124)
+  // ET LES TROIS GESTES QUI ÉCRIVENT VRAIMENT, dans leur formulaire.
+  "unterkunft.haeuser.aendern.speichern",
+  "unterkunft.haeuser.belegen.speichern",
+  "unterkunft.haeuser.zahlung.speichern",
 ]);
 
 /** Les cinq onglets du module, par où chaque écran s'ouvre. */

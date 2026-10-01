@@ -2441,6 +2441,8 @@
     }
    ],
    "anker": [
+    "unterkunft.uebersicht.alarm",
+    "unterkunft.uebersicht.nachfassen.geste",
     "unterkunft.uebersicht.kennzahl.fristen",
     "unterkunft.uebersicht.kennzahl.kapazitaet",
     "unterkunft.uebersicht.kennzahl.leerstand",
@@ -2470,6 +2472,26 @@
      ],
      "lesen": [
       "sans logement, unterkunft.uebersicht.leer porte sa phrase et son icône, et aucun panneau ne s'ouvre ; avec la démo, unterkunft.uebersicht.optimierung, .verluste et .nachfassen portent chacun le compte de TOUTES leurs sources (n°103) ."
+     ]
+    },
+    {
+     "id": "uu-r3",
+     "titel": "Une ligne d'alerte est une PORTE, et une ligne qui ne mène nulle part n'en a pas l'air",
+     "gesten": [
+      "Cliquer une unterkunft.uebersicht.alarm (ou Entrée / Espace dessus, elle porte role=button et tabIndex)."
+     ],
+     "lesen": [
+      "l'onglet passe à « Unterkünfte » sur la maison nommée, et unterkunft.haeuser.fokus dit « Aus der Übersicht geöffnet » avec son nom et sa porte de sortie « alle Unterkünfte zeigen » ; une maison supprimée entre-temps ne vide pas l'écran, la liste entière revient (C-10) ; une ligne SANS identifiant de maison garde la classe .drow seule, sans role=button — un bouton qui ne fait rien est pire que pas de bouton."
+     ]
+    },
+    {
+     "id": "uu-r4",
+     "titel": "« Noch aktuell » est une QUESTION, pas une résiliation, et un lit libre ne demande rien",
+     "gesten": [
+      "Dans unterkunft.uebersicht.nachfassen, presser unterkunft.uebersicht.nachfassen.geste sur une ligne « fällig »."
+     ],
+     "lesen": [
+      "le toast dit « ✓ Belegung nachgefasst — weiterhin aktuell » ; le bouton reste inactif pendant l'écriture (une seule relance à la fois) ; l'occupation n'est ni déplacée ni clôturée, et la ligne repart de la relance suivante (toutes les NACHFASS_STUNDEN) ; les lignes « stumm » portent « frei, keine Nachfrage » et AUCUN bouton — un lit libre ne se fait pas demander s'il est encore occupé."
      ]
     }
    ]
@@ -2503,7 +2525,16 @@
     "unterkunft.haeuser.karte",
     "unterkunft.haeuser.leer",
     "unterkunft.haeuser.neu",
-    "unterkunft.haeuser.neu.anlegen"
+    "unterkunft.haeuser.neu.anlegen",
+    "unterkunft.haeuser.karte.aendern",
+    "unterkunft.haeuser.karte.einquartieren",
+    "unterkunft.haeuser.karte.zahlung",
+    "unterkunft.haeuser.karte.km",
+    "unterkunft.haeuser.karte.status",
+    "unterkunft.haeuser.karte.loeschen",
+    "unterkunft.haeuser.aendern.speichern",
+    "unterkunft.haeuser.belegen.speichern",
+    "unterkunft.haeuser.zahlung.speichern"
    ],
    "rezepte": [
     {
@@ -2523,7 +2554,67 @@
       "Ouvrir l'écran sans droit d'écriture, puis avec ; ouvrir un monde sans logement."
      ],
      "lesen": [
-      "sans droit, unterkunft.haeuser.neu n'existe pas ; avec, unterkunft.haeuser.neu.anlegen porte son nom et refuse une fiche incomplète en le disant ; sans logement, unterkunft.haeuser.leer porte sa phrase au lieu d'une page blanche."
+      "sans droit, unterkunft.haeuser.neu n'existe pas ; avec, unterkunft.haeuser.neu.anlegen porte son nom et refuse une fiche incomplète en le disant (le toast porte le motif du refus, jamais un échec muet) ; au succès, « Unterkunft angelegt ✓ » et la fiche se vide ; sans logement, unterkunft.haeuser.leer porte sa phrase au lieu d'une page blanche."
+     ]
+    },
+    {
+     "id": "uh-r3",
+     "titel": "Ce qu'on peut saisir, on peut le corriger — et seuls les champs CHANGÉS partent",
+     "gesten": [
+      "Presser unterkunft.haeuser.karte.aendern, modifier un seul champ, puis unterkunft.haeuser.aendern.speichern ; recommencer sans rien changer."
+     ],
+     "lesen": [
+      "le toast dit « Unterkunft geändert ✓ » suivi du NOMBRE de champs partis, et il vaut 1 quand un seul a bougé (le patch ne porte que les différences, nombres comparés comme nombres et textes élagués) ; sans aucune différence, « Nichts geändert » et aucune écriture au Verlauf ; le second appui sur karte.aendern referme le formulaire (n°176)."
+     ]
+    },
+    {
+     "id": "uh-r4",
+     "titel": "Loger quelqu'un : le nom s'écrit librement, le double lit AVERTIT et ne refuse pas",
+     "gesten": [
+      "Presser unterkunft.haeuser.karte.einquartieren, écrire un nom de Mitarbeiter connu AVEC un espace en trop, choisir un lit déjà occupé sur la même période, puis unterkunft.haeuser.belegen.speichern."
+     ],
+     "lesen": [
+      "l'espace en trop ne fait pas tomber l'homme dans la branche « sans compte » : son identifiant est gardé (gleicherName, n°319), donc sa cloche de logement lui parvient ; un lit déjà pris rend un toast « warn » qui NOMME le lit et les conflits, et l'occupation est tout de même écrite — elle n'est pas refusée (le conflit se dit, il ne bloque pas) ; un conflit de MAISON passe devant celui du lit ; sans conflit, « Belegt ✓ » suivi, s'il existe, du coût que l'acte entraîne."
+     ]
+    },
+    {
+     "id": "uh-r5",
+     "titel": "Un paiement propose le RESTE du mois, jamais le loyer entier, et zéro est un message",
+     "gesten": [
+      "Sur un mois déjà réglé en partie, presser unterkunft.haeuser.karte.zahlung, lire le montant proposé, changer de mois, puis unterkunft.haeuser.zahlung.speichern."
+     ],
+     "lesen": [
+      "le montant proposé est le RESTE du mois (restMieteFuerMonat, la même autorité que zahlungsStand) et jamais u.kostenMonat — un mois réglé à 900,00 € sur 1 600,00 € propose 700,00 €, pas 1 600,00 € (S54) ; un mois soldé propose 0, et ce zéro est le seul message vrai ; changer de mois change le montant ; au succès « Zahlung erfasst ✓ », et l'échéance existante est RENSEIGNÉE plutôt que doublée."
+     ]
+    },
+    {
+     "id": "uh-r6",
+     "titel": "La distance se calcule, et un calcul qui échoue dit pourquoi",
+     "gesten": [
+      "Presser unterkunft.haeuser.karte.km sur une maison dont l'adresse et la Baustelle sont renseignées, puis sur une maison sans adresse."
+     ],
+     "lesen": [
+      "au succès, le toast dit « Entfernung berechnet: » suivi des km, et la fiche porte la valeur ; à l'échec, le toast porte le MOTIF en « err » et la valeur précédente reste — jamais un zéro à la place d'un inconnu."
+     ]
+    },
+    {
+     "id": "uh-r7",
+     "titel": "Le statut se DÉCIDE, et « Voll » se reconnaît tout seul",
+     "gesten": [
+      "Changer unterkunft.haeuser.karte.status pour « Nicht verfügbar », puis remplir la maison jusqu'à sa capacité sans toucher au statut."
+     ],
+     "lesen": [
+      "le choix écrit et le toast dit « Status gesetzt ✓ » ; le champ porte son étiquette « Status » visible (et pas seulement un title, invisible au doigt) ; une maison pleine se lit « Voll » sans que personne l'ait décidé, et la pastille de la carte écrit le nombre qui fait sa couleur, places réservées comprises (n°99)."
+     ]
+    },
+    {
+     "id": "uh-r8",
+     "titel": "Supprimer nomme la maison, exige le mot, et ne ment pas sur ce qui part",
+     "gesten": [
+      "Presser unterkunft.haeuser.karte.loeschen et lire la question avant de répondre."
+     ],
+     "lesen": [
+      "la question NOMME la maison, se marque dangereuse et exige le mot (n°124) ; son texte dit ce qui part vraiment : les contrats NE partent pas avec elle (n°125 c), et l'écran Verträge le dit de son côté ; annuler ne touche à rien."
      ]
     }
    ]

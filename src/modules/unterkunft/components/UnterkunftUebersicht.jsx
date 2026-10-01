@@ -143,7 +143,8 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
    *  et si quelqu'un sait l'ouvrir. Sans les deux, elle reste du texte :
    *  un `role="button"` qui ne fait rien est pire que pas de bouton. */
   const drowProps = (hausId) => (oeffneHaus && hausId
-    ? { className: "drow klickbar", title: tt("Öffnen — die Unterkunft, ihre Belegung und ihre Zahlungen"),
+    ? { className: "drow klickbar",
+      title: tt("Öffnen — die Unterkunft, ihre Belegung und ihre Zahlungen"),
       ...klickbar(() => oeffneHaus(hausId)) }
     : { className: "drow" });
   const monat = monthKey(new Date());
@@ -635,7 +636,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
           <div className="sec-b">
             <div className="hint">{tt("Vorschläge, keine Entscheidungen: zusammenlegen, kündigen oder so lassen — die Verwaltung entscheidet.")}</div>
             {kuendigungen.map((k) => (
-              <div key={"k" + k.unterkunftId} {...drowProps(k.unterkunftId)}>
+              <div key={"k" + k.unterkunftId} data-anker="unterkunft.uebersicht.alarm" {...drowProps(k.unterkunftId)}>
                 <span className="w150"><span className={"wchip " + (k.verpasst ? "red" : k.dringend ? "amber" : "blue")}>
                   {k.verpasst ? tt("Frist verpasst") : tt("kündigen?")}</span></span>
                 <span className="grow"><b>{k.name}</b>{" "}
@@ -645,7 +646,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
                   <span className="mono b">{euro(k.unnoetigKosten)} {tt("unnötig")}</span>}
               </div>))}
             {zusammen.slice(0, 5).map((z, i) => (
-              <div key={"z" + i} {...drowProps(z.vonId)}>
+              <div key={"z" + i} data-anker="unterkunft.uebersicht.alarm" {...drowProps(z.vonId)}>
                 <span className="w150"><span className="wchip green">{tt("zusammenlegen?")}</span></span>
                 <span className="grow"><b>{z.vonName}</b>{" "}
                   <span className="fns">{ohneNamen(ohneStueck(z.text,
@@ -658,7 +659,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
             {zusammen.length > 5 &&
               <div className="hint">… {zusammen.length - 5} {tt("weitere Vorschläge zum Zusammenlegen")}</div>}
             {scores.map(({ u, s }) => (
-              <div key={"s" + u.id} {...drowProps(u.id)}>
+              <div key={"s" + u.id} data-anker="unterkunft.uebersicht.alarm" {...drowProps(u.id)}>
                 {/* n°106 : « überplant » est rouge comme « überbelegt » —
                     c'est un conflit de places, pas une proposition d'économie. */}
                 <span className="w150"><span className={"wchip " + (s.stufe === "ueberbelegt" || s.stufe === "ueberplant" ? "red"
@@ -679,7 +680,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
             {faelligkeiten.map(({ z, status }) => {
               const haus = unterkuenfte.find((u) => u.id === z.unterkunftId);
               return (
-                <div key={"z" + z.id} {...drowProps(z.unterkunftId)}>
+                <div key={"z" + z.id} data-anker="unterkunft.uebersicht.alarm" {...drowProps(z.unterkunftId)}>
                   <span className="w150"><span className={"wchip " + (status === "Überfällig" ? "red" : status === "In Klärung" ? "amber" : "blue")}>{tt(status)}</span></span>
                   <span className="grow"><b>{haus ? haus.name : "—"}</b>{" "}
                     <span className="fns">{z.monat || z.faelligAm}</span></span>
@@ -687,7 +688,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
                 </div>);
             })}
             {vertragsAlarm.map((a, i) => (
-              <div key={"v" + i} {...drowProps((a.haus && a.haus.id) || a.v.unterkunftId)}>
+              <div key={"v" + i} data-anker="unterkunft.uebersicht.alarm" {...drowProps((a.haus && a.haus.id) || a.v.unterkunftId)}>
                 <span className="w150"><span className={"wchip " + (a.tage <= 14 ? "red" : "amber")}>
                   {a.art === "ablauf" ? tt("Vertrag endet") : tt("Kündigungsfrist")}</span></span>
                 <span className="grow"><b>{a.haus ? a.haus.name : a.v.unterkunftId}</b>{" "}
@@ -697,14 +698,14 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
                 <span className="mono b">{a.tage} {tt("Tage")}</span>
               </div>))}
             {rueckstaende.map(({ u, stand }) => (
-              <div key={"r" + u.id} {...drowProps(u.id)}>
+              <div key={"r" + u.id} data-anker="unterkunft.uebersicht.alarm" {...drowProps(u.id)}>
                 <span className="w150"><span className="wchip red">{tt("Miete offen")}</span></span>
                 <span className="grow"><b>{u.name}</b>{" "}
                   <span className="fns">{stand.zeilen.filter((z) => z.status !== "bezahlt").map((z) => z.monat).join(" · ")}</span></span>
                 <span className="mono b">{euro(stand.summeOffen)} {tt("offen")}</span>
               </div>))}
             {funde.map((f, i) => (
-              <div key={i} {...drowProps(f.unterkunftId)}>
+              <div key={i} data-anker="unterkunft.uebersicht.alarm" {...drowProps(f.unterkunftId)}>
                 <span className="w150"><span className={"wchip " + (f.typ === "leer" || f.typ === "vertrag_abgelaufen" || f.typ === "nutzlos" ? "red" : "amber")}>
                   {f.typ === "leer" ? tt("leer") : f.typ === "unterbelegt" ? tt("unterbelegt")
                     : f.typ === "unnoetig" ? tt("unnötig") : f.typ === "nutzlos" ? tt("nutzlos")
@@ -719,7 +720,7 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
                 quelles nuits, sinon « doppelt » se lit comme « ce soir » et on
                 cherche un problème qui n'a pas encore commencé. */}
             {doppel.map((d, i) => (
-              <div key={"d" + i} {...drowProps((unterkuenfte.find((u) => u.name === d.orte[0]) || {}).id)}>
+              <div key={"d" + i} data-anker="unterkunft.uebersicht.alarm" {...drowProps((unterkuenfte.find((u) => u.name === d.orte[0]) || {}).id)}>
                 <span className="w150"><span className="wchip red">
                   {d.kuenftig ? tt("doppelt geplant") : tt("doppelt")}</span></span>
                 <span className="grow"><b>{d.ma}</b>{" "}
@@ -769,7 +770,8 @@ export default function UnterkunftUebersicht({ unterkuenfte = [], zuordnungen = 
                     <span className="mono b">{z.faellig
                       ? `${tt("seit")} ${z.faelligAm}`
                       : `${tt("in")} ${z.tageBisFaellig} ${tt("Tagen")}`}</span>
-                    <button className="btn-ghost" disabled={nachfassLaeuft === z.belegungId}
+                    <button className="btn-ghost" data-anker="unterkunft.uebersicht.nachfassen.geste"
+                      disabled={nachfassLaeuft === z.belegungId}
                       onClick={() => nachfassen(u.id, z)}>
                       ⏰ {tt("Noch aktuell")}</button>
                   </div>))}
