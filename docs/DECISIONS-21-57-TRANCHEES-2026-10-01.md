@@ -173,3 +173,45 @@ Ce qui reste, les sept : le jumeau numérique, les horizons, l'assistant qui par
 Ce qui tombe, les dix, et avec elles les missions S9, S10, S11 et S12, dont aucune n'avait été lancée.
 
 Retour en arrière : sans objet. Les huit missions qui restent sont toutes dans les sept.
+
+---
+
+## Les questions ouvertes du 01.10, tranchées sur l'absence de Wilfrid (clause 301)
+
+Tranchées à 13h00 par la fenêtre 1, sur l'ordre « tranche tout selon tes Vorschlag… le travail ne doit plus s'arrêter ». Même forme que les trente-sept : la décision, sa raison, le geste du retour.
+
+### Q12. Le titulaire de R14 (plan d'audit, rapport signé, Managementbewertung)
+**Le Qualitätsmanager.** Il existe (286 ①), il est une personne à part (286 ②), la QM-Freigabe passe par lui (286 ③) : le plan d'audit est son outil premier. Il PROPOSE le plan et le rapport ; la Managementbewertung reste signée par la Geschäftsführung, parce qu'il n'ordonne pas (287).
+Retour : une ligne de la matrice.
+
+### Q13. Le domaine des non-conformités si le profil existe
+**Le Qualitätsmanager devient titulaire de l'évaluation et des mesures ; les trois profils actuels (Teamleiter, Geschäftsführung, Administrator) gardent la lecture et la CLÔTURE.** Cohérent avec 286 ③ et 287 : clore un écart est une décision, et il ne décide pas ; évaluer, analyser les causes, proposer les mesures, c'est son métier.
+Retour : deux lignes de la matrice.
+
+### Q14. Qui peut SAISIR une non-conformité
+**Tout profil peut signaler.** Le concept DB nomme le signalement d'un collaborateur et la réclamation d'un client comme origines d'un écart ; si seuls trois profils saisissent, un Mitarbeiter qui voit un défaut n'a aucune porte et l'écart n'existe que si un chef le retape. La saisie crée un écart « gemeldet » sans évaluation ; l'évaluation est au Qualitätsmanager (Q13), la clôture aux trois décideurs.
+Retour : la liste des profils de la porte `melden`.
+
+### Q18. R3 : une Unterweisung échue bloque-t-elle la planification
+**Elle AVERTIT, elle ne bloque pas, et le concept DB se corrige.** C'est la décision explicite du cahier (scénario S62 : « nommer n'est pas condamner », et la signature d'échec nommée est précisément qu'elle se mette à bloquer). Une Unterweisung manquante est une faute d'organisation à corriger le jour même, pas une pièce d'aptitude périmée ; bloquer la planification pour elle laisserait un chantier sans équipe pour un oubli de signature. Le registre des non-conformités reçoit l'écart quand elle reste échue après la Schicht.
+Retour : la marque « refuser » à la place de « avertir » dans la règle.
+
+### Q20. La période de référence du § 3 ArbZG, et qui détient la dérogation du § 14
+**Vingt-quatre semaines, et la Geschäftsführung.** La loi offre deux périodes de référence pour la moyenne de huit heures, six mois civils ou vingt-quatre semaines ; la seconde glisse avec le plan et se mesure sur n'importe quel jour, la première dépend d'un calendrier que personne ne regarde en planifiant. La dérogation du § 14 est une décision d'employeur : la Geschäftsführung, avec motif écrit et base légale, tracée au Verlauf, comme le concept le demandait.
+Retour : deux paramètres.
+
+### Q-Datencenter ①. La bascule de lecture vers les tables
+**NON, pour aucun domaine, tant qu'aucun déversement n'est écrit et compté.** C'est la recommandation mesurée de la fenêtre 3 et je la fais mienne : les tables sont vides dans les deux mondes, et l'agent F3 a montré que basculer la paie aurait effacé tous les taux de l'écran sans une erreur. K2 construit la couverture ; la bascule viendra domaine par domaine, la paie en dernier, chacun après son déversement compté.
+Retour : un drapeau par domaine, déjà prévu.
+
+### Q-fenêtre 4. Le geste de QM-Freigabe au navigateur sur le staging (libérer puis retirer, avec motif)
+**OUI sur le staging, qui porte le monde de campagne ; JAMAIS sur la production.** La clause 301 remet les mondes à la fenêtre 1 et permet une écriture de mesure sur le monde de campagne ; une preuve d'écran qui n'écrit jamais ne prouve que la moitié d'un geste. La fenêtre 4 nomme le résidu dans son rapport.
+Retour : sans objet.
+
+### Q-M1. Les trois gestes de la Sakra sur le staging
+**On continue de lire avant d'écrire.** Les trois conditions connues sont mesurées et tenues, et la Mappe reste vide : il manque une condition que le code porte et que personne n'a encore lue. La prochaine mesure lit la clé `baustelle` et le `zeitraum` du document semé par le Postfach, puis la Mappe se rejoue. Aucune écriture supplémentaire avant cette lecture.
+Retour : sans objet.
+
+### Q-push. Le réglage de chaque monde (marche trois)
+**Le staging se règle maintenant par `push-uhr-stellen.mjs staging --anwenden`, la production seulement après une sonde réussie sur le staging et un appareil Muster qui reçoit un avis.** Le push vivant dans les deux mondes est l'ordre (300) ; l'ordre des marches est la prudence que le fichier de l'horloge écrit lui-même.
+Retour : l'interrupteur `push_uhr.aktiv`, par le même outil.

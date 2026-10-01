@@ -6527,3 +6527,52 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    staging porte le monde de campagne VT2609, la production les vraies
    données), et un déversement de l'un vers l'autre est un ordre nommé à part,
    jamais une conséquence de celui-ci.]
+
+« s il ya des question ouverte quelqu en soit la fenetre...tranche tout selon tes vorschlag....le travail ne doit plus s aretter parcequ on attend une decision venant de moi...les powershel t dois les faire toi meme..et je m abscente » (01.10.2026, 12h58 à l'horloge de la machine, Wilfrid, CEO, avant de s'absenter, après la pose de la chaîne push et de son horloge dans les deux mondes)
+
+[→ (301) TOUTE QUESTION OUVERTE, DANS TOUTES LES FENÊTRES, SE TRANCHE SELON
+   LA PROPOSITION DE LA FENÊTRE 1 ; LE TRAVAIL NE S'ARRÊTE PLUS POUR ATTENDRE
+   WILFRID ; ET LES COMMANDES SUR LES MONDES SONT LA MAIN DE LA FENÊTRE 1.
+   Trois choses. ① Les décisions : la fenêtre 1 tranche, écrit chacune avec
+   sa raison et son prix de retour dans `docs/DECISIONS-21-57-TRANCHEES-2026-10-01.md`
+   (section « Les questions ouvertes du 01.10, tranchées sur l'absence de
+   Wilfrid »), et les fenêtres exécutent sans attendre ; ce qui est tranché
+   ainsi se renverse d'un mot à son retour. ② Les mondes : les commandes
+   PowerShell sur le staging et la production (migrations, réglages de
+   l'horloge push, lectures du schéma) deviennent la main de la fenêtre 1,
+   avec les mêmes règles que pour sa main : staging avant production, chaque
+   pose relue par le catalogue, un fichier et jamais un SQL écrit à la volée,
+   et aucune écriture de DONNÉES de production ; une écriture sur le monde de
+   campagne du staging nécessaire à une mesure est permise par cet ordre et
+   nommée dans son rapport. Si la garde de la session de la fenêtre 1 refuse
+   une de ces commandes, elle le dit et la commande attend le retour de
+   Wilfrid ou le second ordinateur, sans passer par une autre main. ③ Rien
+   n'attend : une mission qui bute sur une décision prend celle de la section
+   citée et continue.]
+
+[→ (297 bis, correction de la fenêtre 1, 13h10 à l'horloge de la machine) LA
+   VOIE « DISTANTE » N'ÉTAIT PAS DISTANTE. Les onze agents lancés sous la
+   clause 297 avec l'isolement « distant » ont été ouverts par l'outil en
+   arbres LOCAUX, sans le dire : quatorze arbres d'agents sur cette machine, et
+   la mémoire est tombée de 769 à 52 Mo en moins d'une heure. Neuf ont été
+   arrêtés à 13h05 (L6, B3, D-VORSCHAU, D-MATERIAL, L3b, L5, S8, S7, D-LOHN)
+   pour protéger la bascule de la fenêtre 6 ; B1 s'était arrêté de lui-même
+   devant deux refus de sa garde, et H-229 a rendu son verdict (le correctif
+   229 est périmé, tout est déjà dans v2-socle). La clause 297 reste l'ordre :
+   tout en parallèle. Ce qui change est le MOYEN : sur cette machine, un agent
+   par créneau de deux gigaoctets, jamais sous 500 Mo ; le parallèle réel vient
+   du second ordinateur (clause 299), où les agents locaux ont la mémoire. Les
+   neuf se relancent dans cet ordre, ici ou là-bas : D-LOHN, L5, L3b, S7, S8,
+   D-MATERIAL, D-VORSCHAU, B3, L6, et B1 avec la décision prise sous la
+   clause 301 (le plan de l'agent, les quinze gardes conservées).]
+
+« ne regarde plus la limite du plancher tu peux la fixer a 200 » (01.10.2026, 13h25 à l'horloge de la machine, Wilfrid, CEO, après que neuf agents ont été arrêtés sous le plancher de 500 Mo de la clause 285)
+
+[→ (302) LE PLANCHER DE MÉMOIRE PASSE DE 500 À 200 MO. La clause 285 garde sa
+   forme, le compte des agents suit la mémoire libre mesurée avant chaque
+   lancement, et seule la valeur change : rien ne se lance sous 200 Mo, et
+   au-dessus la fenêtre 1 lance. Ce que la journée a mesuré reste écrit à
+   côté, pour que la valeur soit choisie en connaissance : à 52 Mo la fenêtre
+   2 ne pouvait plus ni bâtir ni mesurer, et un agent qui tombe par manque de
+   mémoire laisse un arbre à relire ; d'où la règle du WIP nommé avant tout
+   arrêt, qui ne change pas.]

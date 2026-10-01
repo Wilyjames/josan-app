@@ -21,3 +21,7 @@ Staging : chaîne posée, horloge désactivée, cohérent et inerte. Production 
 ## Ce que l'épisode apprend
 
 Une relecture par l'outil n'est pas une preuve ; le catalogue l'est. Une heure dans un récit se lit sur une horloge, jamais ne s'estime : la fenêtre 1 avait écrit « posé à 13h25 » alors que la machine marquait 12:23, et douze clauses du Wortlaut ont dû être corrigées par l'horloge des commits. Et un journal que personne ne lit peut porter mille quatre cent quarante échecs par jour sans qu'une panne soit visible : c'est pire qu'une panne.
+
+## Complément mesuré à 10:49 UTC (fenêtre 3, heure prise sur `now()` de chaque monde)
+
+Production : chaîne et horloge posées, dix fonctions `push_*`, tic vert à 10:44, 10:45 et 10:46 UTC, aucun échec, `push_uhr.aktiv` faux, adresse de dispatch vide, zéro appareil dans `push_subscriptions`. Staging : chaîne et horloge posées, tic qui rend « aus », `aktiv` faux, adresse vide, zéro appareil, et les vingt-deux échecs de 10:01 à 10:28 UTC pendant la fenêtre où l'horloge tournait sans sa chaîne. Le push est posé et ÉTEINT partout : rien ne part, rien ne peut partir, et les deux mondes ne divergent plus sur ce sujet. La marche trois (le réglage de chaque monde par `push-uhr-stellen.mjs`, une sonde réussie, l'interrupteur) est la suivante, staging d'abord.
