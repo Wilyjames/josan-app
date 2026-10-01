@@ -325,6 +325,8 @@ import { FuhrparkWaechter, FahrzeugProtokollSheet, useFuhrpark, fuehrerscheinSta
 import { seedeDemoVerwaltung, useVerwaltung, maPlanbarFuerEinsaetze } from "../modules/verwaltung/index.js";
 // Cahier §9 (Bloc 3) : les deux modules qui n'existaient pas.
 import { unterkunftRepository, UNTERKUNFT_QK, maUnterkunftAm, maHausStatus,
+  // 01.10.2026 : le lit se lit AVEC sa Baustelle (voir tankSignalVon).
+  bettFuerBaustelle,
   unterkunftFuerBaustelle, unterkunftPasstZuBaustelle,
   unterkunftRegelnRepository, unterkunftProblemMelden, UNTERKUNFT_PROBLEM_EMPFAENGER, REGELN_STANDARD,
   unterkunftZuordnungRepository, kapazitaetsBilanz,
@@ -5635,17 +5637,29 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const ukTankQ=useQuery({queryKey:["kraftstoff","leitstand"],queryFn:()=>kraftstoffRepository.leitstand()});
   const ukEntRegelnQ=useQuery({queryKey:["unterkunft","entscheidung-regeln"],queryFn:()=>unterkunftEntscheidungRegelnRepository.lesen()});
   const ukTankCache=useMemo(()=>new Map(),[data.weeks,ukTankQ.data,ukEntRegelnQ.data,distQ.data,data.stammdaten,ukQ.data]);
-  const tankSignalVon=(nmw,bName,bAdr,tagIso,uh)=>{
+  const tankSignalVon=(nmw,bName,bAdr,tagIso)=>{
     if(!nmw||!bName||!tagIso||!ukTankQ.isSuccess||!ukEntRegelnQ.isSuccess)return null;
     const k=nmw+"\u0000"+bName+"\u0000"+tagIso;
     if(ukTankCache.has(k))return ukTankCache.get(k);
-    const dist=bAdr?planungsDistanz(distanzMatrix,{art:MATRIX_ART.MA_BAU,von:startVon(nmw),nach:bAdr}):null;
+    // 01.10.2026 — LE LIT SE LIT AVEC SA BAUSTELLE. Ce repère recevait le lit
+    // que `maUnterkunftAm` trouvait, quelle que soit la Baustelle à laquelle
+    // il est rattaché : un homme logé pour le chantier A et planifié sur le
+    // chantier B n'avait pas de repère, alors qu'il fait la route tous les
+    // jours. La colonne 🏠 d'à côté le sait depuis le n°149 ; ce repère-ci ne
+    // le savait pas. `bettFuerBaustelle` sépare les deux faits une fois pour
+    // les trois écrans de la clause 269.
+    const bett=bettFuerBaustelle(unterkuenfte,nmw,tagIso,bName);
+    // ET SON DÉPART SUIT SON LIT : s'il dort dans un logement (pour un autre
+    // chantier), sa route part de là, pas de son domicile. Sans ça, le repère
+    // chiffre une route que personne ne fait.
+    const vonAdr=bett.andere&&clean(bett.andere.adresse)?clean(bett.andere.adresse):startVon(nmw);
+    const dist=bAdr&&vonAdr?planungsDistanz(distanzMatrix,{art:MATRIX_ART.MA_BAU,von:vonAdr,nach:bAdr}):null;
     const m=maByName(data.stammdaten,nmw);
     const sig=wochenplanSignal({weeks:data.weeks,anfragen:(ukTankQ.data&&ukTankQ.data.anfragen)||[],
       maId:(m&&m.id)||"",maName:nmw,baustelle:bName,tagIso,
       kmEinfach:dist&&dist.rankfaehig?dist.km:null,
       regeln:regelMitKraftstoff(ukEntRegelnQ.data,{verbrauchL100:+(data.stammdaten.verbrauch)||null,preisEurL:+(data.stammdaten.preis)||null}),
-      unterkunftVorhanden:uh?uh.unterkunft:null});
+      unterkunftVorhanden:bett.hier,unterkunftAndereBaustelle:bett.andere});
     ukTankCache.set(k,sig);return sig;
   };
   // n°149 : `andere_baustelle` en AMBRE — ni vert (tout va bien), ni rouge
@@ -8566,8 +8580,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                   {/* Wortlaut 269 ③ / 273 ③ : le planning PRÉVIENT. Un signe, ses
                       raisons dans l'infobulle et en toutes lettres, aucun blocage ;
                       la décision se prend dans Unterkunft → Entscheidung. */}
-                  {(()=>{const uh3=nmw&&dd?maUnterkunftAm(unterkuenfte,nmw,dd):null;
-                    const sig=tankSignalVon(nmw,title,b.addr,dd?isoDay(dd):"",uh3);
+                  {(()=>{const sig=tankSignalVon(nmw,title,b.addr,dd?isoDay(dd):"");
                     if(!sig||!sig.aktiv)return null;
                     return<span className={"wchip "+(sig.stufe==="hoch"?"red":"amber")} style={{marginLeft:3}}
                       data-anker="wochenplan.unterkunft-pruefen"

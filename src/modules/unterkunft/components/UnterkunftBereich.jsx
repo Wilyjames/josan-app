@@ -15,9 +15,12 @@ import { tt } from "../../../i18n.js";
 import { unterkunftRepository, unterkunftZuordnungRepository,
   unterkunftVertragRepository, unterkunftZahlungRepository,
   unterkunftRegelnRepository, unterkunftEntscheidungRepository, UNTERKUNFT_QK } from "../repository.js";
-import { REGELN_STANDARD, maUnterkunftAm, kapazitaetsBilanz, unterkunftStatus } from "../logic.js";
+// 01.10.2026 — `bettFuerBaustelle` remplace `maUnterkunftAm` NU : un lit
+// rattaché à un AUTRE chantier n'est pas un lit ici, et cet écran le prenait
+// pour tel (le dossier sortait en « Unterkunft vorhanden » sans comparaison).
+import { REGELN_STANDARD, bettFuerBaustelle, kapazitaetsBilanz, unterkunftStatus } from "../logic.js";
 import { niemandVorOrt } from "../../../lib/woche.js";
-import { gleicherName } from "../../../lib/format.js";
+import { clean, gleicherName } from "../../../lib/format.js";
 import { dayDate, isoDay, heuteIso } from "../../../lib/dates.js";
 import { naehe, distanceKm } from "../../../lib/geo.js";
 // F2 (update 13, Wortlaut 219) : la Schicht de nuit se lit dans l'horaire du
@@ -197,10 +200,23 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
     }
     return [...je.values()].map((e) => {
       const ma = mitarbeiter.find((x) => gleicherName(x.name, e.name)) || null;
-      const start = (ma && ma.start) || "";
       const adr = baustellenAdr[e.baustelle] || "";
       const tage = [...e.tage].sort();
-      const hat = maUnterkunftAm(unterkuenfte, (ma && ma.id) || e.name, tage[0] || heute);
+      // 01.10.2026 — LE LIT SE LIT AVEC SA BAUSTELLE. `maUnterkunftAm` nu
+      // rendait un lit rattaché à un AUTRE chantier, et le dossier sortait en
+      // « Unterkunft vorhanden » sans qu'aucune comparaison ait lieu : le cas
+      // que la clause 269 vise, précisément. `bettFuerBaustelle` sépare les
+      // deux faits (logic.js) et la colonne 🏠 du Wochenplan les sépare déjà
+      // depuis le n°149.
+      const bett = bettFuerBaustelle(unterkuenfte, (ma && ma.id) || e.name, tage[0] || heute, e.baustelle);
+      // LE POINT DE DÉPART SUIT L'HOMME, PAS SA FICHE. S'il dort déjà dans un
+      // logement (pour un autre chantier), sa route quotidienne part de là —
+      // mesurer depuis son domicile comparerait deux routes dont aucune n'est
+      // la sienne. C'est le cas « départ depuis une Unterkunft actuelle » que
+      // le concept du 30.09 laissait ouvert en §8, et c'est la même règle que
+      // la Fahrgemeinschaft applique déjà (`startpunktVon`).
+      const startQuelle = bett.andere && clean(bett.andere.adresse) ? "unterkunft" : "wohnort";
+      const start = startQuelle === "unterkunft" ? clean(bett.andere.adresse) : ((ma && ma.start) || "");
       const mess = gemessen[`${e.baustelle}\u0000${e.name}`] || null;
       // LA DISTANCE, sans bouton quand elle existe déjà : la mesure faite ici
       // d'abord, puis la matrice du Wochenplan si elle est RELEVÉE (une
@@ -222,13 +238,16 @@ export default function UnterkunftBereich({ mitarbeiter = [], baustellen = [],
         baustelle: e.baustelle, tage, nachtSchicht: e.nacht === true,
         routeKm, routeMinuten: null,
         plzStufe: (start && adr) ? (naehe(start, adr).stufe || "") : "",
-        vorhandeneUnterkunft: hat ? hat.unterkunft : null,
+        vorhandeneUnterkunft: bett.hier,
+        andereUnterkunft: bett.andere,
         freiePlaetze: freie, heute,
         tankProTag: verlauf.proTag, tankTage: verlauf.tage,
         manuell: e.manuell || null,
         // L'adresse de départ NE SORT PAS d'ici : elle sert à mesurer, et la
-        // mesure rend un nombre de kilomètres, jamais une adresse.
-        _start: start, _ziel: adr,
+        // mesure rend un nombre de kilomètres, jamais une adresse. La SOURCE
+        // du départ, elle, se dit — « depuis le logement » n'est pas une
+        // adresse, c'est le fait qui explique le chiffre.
+        _start: start, _ziel: adr, startQuelle,
       };
     });
   }, [weeks, mitarbeiter, baustellenAdr, unterkuenfte, zuordnungen, gemessen, tankAnfragen, kandidaten, distanzMatrix]);

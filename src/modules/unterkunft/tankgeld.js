@@ -278,7 +278,7 @@ export function tankVergleich({ proTag = null, planTage = 0, nachtSchicht = fals
  *  Sans Tank connu, la famille Coût se tait (on ne devine pas un montant) ;
  *  la famille Repos parle quand même, parce que les jours se comptent. */
 export function planSignal({ proTag = null, planTage = 0, nachtSchicht = false,
-  unterkunftVorhanden = null, regeln = null } = {}) {
+  unterkunftVorhanden = null, unterkunftAndereBaustelle = null, regeln = null } = {}) {
   const P = tankParameter(regeln);
   const t = Math.trunc(Number(planTage)) || 0;
   const vergleich = tankVergleich({ proTag, planTage: t, nachtSchicht });
@@ -288,6 +288,15 @@ export function planSignal({ proTag = null, planTage = 0, nachtSchicht = false,
   if (kosten)
     gruende.push(`täglich pendeln ≈ ${euro(vergleich.pendelnEuro)} für ${t} Tage`
       + (vergleich.lohntBisEuro > 0 ? ` ; Unterkunft lohnt sich bis ${euro(vergleich.lohntBisEuro)}` : ""));
+  // 01.10.2026 — UN LIT AILLEURS N'EST PAS UN LIT ICI (logic.js,
+  // `bettFuerBaustelle`). Il ne tait donc NI le signal de coût NI celui de
+  // repos : l'homme fait bien la route chaque jour, seulement il la fait
+  // depuis ce lit-là. Le fait se dit, parce qu'il déplace le point de départ
+  // de la comparaison — et il ne porte aucun reproche.
+  if (unterkunftAndereBaustelle && t > 0 && (kosten || t >= P.ruheHinweisAbTagenInFolge))
+    gruende.push("Unterkunft vorhanden, aber für eine andere Baustelle"
+      + `${clean(unterkunftAndereBaustelle.baustelle) ? ` (${clean(unterkunftAndereBaustelle.baustelle)})` : ""}`
+      + " — die Fahrt beginnt dort, nicht zu Hause");
   const ruhe = !unterkunftVorhanden && t >= P.ruheHinweisAbTagenInFolge;
   if (ruhe)
     gruende.push(t >= 7
@@ -335,7 +344,8 @@ export function tagesKosten({ verlaufProTag = null, kmEinfach = null, regeln = n
  *  contient ce jour, et le même `planSignal` que l'onglet Entscheidung. Il
  *  ne bloque rien ; il dit pourquoi regarder. */
 export function wochenplanSignal({ weeks = [], anfragen = [], maId = "", maName = "", baustelle = "",
-  tagIso = "", kmEinfach = null, regeln = null, unterkunftVorhanden = null } = {}) {
+  tagIso = "", kmEinfach = null, regeln = null,
+  unterkunftVorhanden = null, unterkunftAndereBaustelle = null } = {}) {
   const plan = planTageAufBaustelle({ weeks, maName, baustelle });
   const folge = tageInFolge(plan.tage);
   const bloc = folge.bloecke.find((b) => b.von <= tagIso && tagIso <= b.bis) || null;
@@ -344,7 +354,7 @@ export function wochenplanSignal({ weeks = [], anfragen = [], maId = "", maName 
   const verlauf = tankProTagAusVerlauf({ anfragen, weeks, maId, maName, baustelle });
   const kosten = tagesKosten({ verlaufProTag: verlauf.proTag, kmEinfach, regeln });
   const s = planSignal({ proTag: kosten.proTag, planTage: tage, nachtSchicht: plan.nacht === true,
-    unterkunftVorhanden, regeln });
+    unterkunftVorhanden, unterkunftAndereBaustelle, regeln });
   return { ...s, tage, von: bloc.von, bis: bloc.bis, kostenQuelle: kosten.quelle };
 }
 
@@ -365,12 +375,19 @@ export const TANK_STUFEN = Object.freeze(["keine", "hinweis", "hoch"]);
  *
  *  `entscheidung` : une Unterkunft-Entscheidung déjà prise pour cet homme sur
  *  cette Baustelle. Si la Dispo a déjà comparé et choisi la route, le
- *  contrôle est FAIT, avec son nom et sa date : on ne le redemande pas. */
+ *  contrôle est FAIT, avec son nom et sa date : on ne le redemande pas.
+ *
+ *  `unterkunftVorhanden` est le lit qu'il a POUR CETTE Baustelle, et rien
+ *  d'autre. `unterkunftAndereBaustelle` est celui qu'il a ailleurs : il ne
+ *  tait aucun signal et ne porte aucun reproche (logic.js,
+ *  `bettFuerBaustelle`). Les deux ne se confondent jamais — c'est la
+ *  correction du 01.10. */
 export function tankUnterkunftPruefung({ anfrage = null, anfragen = [], weeks = [],
-  unterkunftVorhanden = null, entscheidung = null, regeln = null } = {}) {
+  unterkunftVorhanden = null, unterkunftAndereBaustelle = null,
+  entscheidung = null, regeln = null } = {}) {
   const P = tankParameter(regeln);
   const leer = { aktiv: false, stufe: "keine", gruende: [], tank: null, plan: null,
-    vergleich: null, ruhe: null, vorhanden: null, geprueft: null, baustelle: "" };
+    vergleich: null, ruhe: null, vorhanden: null, andereBaustelle: null, geprueft: null, baustelle: "" };
   if (!anfrage || anfrage.besonderheit || anfrage.status === "abgelehnt") return leer;
   const maId = clean(anfrage.maId), maName = clean(anfrage.name);
   const baustelle = tankBaustelle(anfrage);
@@ -414,6 +431,19 @@ export function tankUnterkunftPruefung({ anfrage = null, anfragen = [], weeks = 
 
   const vorhanden = unterkunftVorhanden
     ? clean(unterkunftVorhanden.name || unterkunftVorhanden.id) || "Unterkunft" : null;
+  // 01.10.2026 — LE LIT D'UN AUTRE CHANTIER NE PORTE AUCUN REPROCHE. Il se
+  // nomme, parce qu'il déplace le point de départ de la route ; il n'entre
+  // PAS dans la contradiction ci-dessous. Avant cette correction, l'écran
+  // écrivait « trotzdem Tank » à un homme qui n'a pas de lit ici : un
+  // reproche faux, sur une décision d'argent, devant celui qui libère.
+  const andereBaustelle = unterkunftAndereBaustelle
+    ? { name: clean(unterkunftAndereBaustelle.name || unterkunftAndereBaustelle.id) || "Unterkunft",
+      baustelle: clean(unterkunftAndereBaustelle.baustelle) }
+    : null;
+  if (andereBaustelle)
+    gruende.push(`Unterkunft vorhanden (${andereBaustelle.name}), aber für eine andere Baustelle`
+      + `${andereBaustelle.baustelle ? ` (${andereBaustelle.baustelle})` : ""}`
+      + " — die Fahrt beginnt dort, nicht zu Hause; das ist kein Vorwurf");
   // REVUE DU 30.09 (« update et corrige ») : un homme logé fait des TRAJETS
   // LOCAUX, Unterkunft ↔ Baustelle, et le concept les prévoit (§7 « Lokale
   // Fahrten »). Deux petites demandes ne sont donc pas une contradiction ;
@@ -450,7 +480,8 @@ export function tankUnterkunftPruefung({ anfrage = null, anfragen = [], weeks = 
     aktivEnd = true; stufeEnd = "hoch";
   }
 
-  return { aktiv: aktivEnd, stufe: stufeEnd, gruende, tank, plan, vergleich, ruhe, vorhanden, geprueft,
+  return { aktiv: aktivEnd, stufe: stufeEnd, gruende, tank, plan, vergleich, ruhe, vorhanden,
+    andereBaustelle, geprueft,
     widerspruch: widerspruch || mission.ueberBudget, baustelle, parameter: P, mission };
 }
 

@@ -198,7 +198,10 @@ export default function UnterkunftEntscheidung({
       // la première demande, et non après.
       const kosten = tagesKosten({ verlaufProTag: f.tankProTag, kmEinfach: f.routeKm, regeln });
       const signal = planSignal({ proTag: kosten.proTag, planTage: (f.tage || []).length,
-        nachtSchicht: f.nachtSchicht === true, unterkunftVorhanden: f.vorhandeneUnterkunft || null, regeln });
+        nachtSchicht: f.nachtSchicht === true, unterkunftVorhanden: f.vorhandeneUnterkunft || null,
+        // 01.10.2026 — le lit d'un AUTRE chantier ne tait pas le signal : il
+        // dit seulement d'où part la route (bettFuerBaustelle, logic.js).
+        unterkunftAndereBaustelle: f.andereUnterkunft || null, regeln });
       const dossier = entscheidungFuerMitarbeiter({
         signal,
         mitarbeiterId: f.mitarbeiterId, mitarbeiterName: f.mitarbeiterName,
@@ -212,6 +215,7 @@ export default function UnterkunftEntscheidung({
           stornoEuro: zahlOderNull(ang.storno) || 0,
         },
         vorhandeneUnterkunft: f.vorhandeneUnterkunft || null,
+        andereUnterkunft: f.andereUnterkunft || null,
         freiePlaetze: f.freiePlaetze == null ? null : f.freiePlaetze,
         heute: f.heute || "", regeln,
       });
@@ -566,6 +570,19 @@ export default function UnterkunftEntscheidung({
                     </span>
                     {d.entfernung.stufe && !d.entfernung.km.bekannt
                       ? <span className="hint">{` (${tt("PLZ-Heuristik")}: ${d.entfernung.stufe})`}</span> : null}
+                    {/* 01.10.2026 — D'OÙ PART CETTE ROUTE. Un chiffre de
+                        kilomètres ne dit pas d'où on compte. Quand l'homme
+                        dort déjà dans un logement (pour un autre chantier),
+                        la route part de là, et celui qui décide doit le lire
+                        sur la même ligne que le chiffre — sinon il croit lire
+                        la route depuis le domicile. Aucune adresse n'est
+                        affichée : le FAIT, jamais le domicile de personne. */}
+                    {d.andereUnterkunft && (
+                      <span className="hint" data-anker="unterkunft-entscheidung.fall.start-unterkunft">
+                        {` (${tt("ab der Unterkunft")} ${d.andereUnterkunft.name}`
+                          + `${d.andereUnterkunft.baustelle ? `, ${tt("Baustelle")} ${d.andereUnterkunft.baustelle}` : ""})`}
+                      </span>
+                    )}
                     {typeof messen === "function" && !d.entfernung.km.bekannt && (
                       <button type="button" className="btn-ghost uke-messen"
                         data-anker="unterkunft-entscheidung.fall.messen"
