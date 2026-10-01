@@ -7138,3 +7138,13 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    (docs/KONZEPT-PLANUNGSASSISTENT-V2.md) devient un ordre de travail ; les
    lots A à D d'abord (le panneau unique, « Zu tun », « Woche vorschlagen »
    en brouillon, les raisons en phrases).]
+
+« tu doisabsolument rendre le seitenabdeckung a 100% de vert »
+
+[→ (334) LA SEITENABDECKUNG REND 100 % DE VERT, ABSOLUMENT. Reçu le 01.10.2026
+   à 22h58, après la bascule de 22h55. L'état de départ, lu dans
+   src/diagnose/seiten-abdeckung.json : 632 fonctions, 470 PASS, 129 FAIL ou
+   bloquées, 33 jamais jouées (74,4 %). L'ordre vaut pour les 632 : chaque
+   rouge se corrige ou se rejoue, chaque « bloqué » reçoit la donnée ou la
+   porte qui lui manque, et aucune ligne ne devient verte sans avoir été
+   jouée à l'écran sur le staging.]
