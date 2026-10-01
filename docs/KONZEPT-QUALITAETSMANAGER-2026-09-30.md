@@ -267,3 +267,101 @@ Créer ou non le profil appartient à Wilfrid, et rien n'est inscrit dans `src/l
 | Voit-il la paie ? | Non : il voit qu'un taux a été appliqué hors de sa date d'effet, pas le montant payé à la personne |
 
 La mission d'exécution est écrite et attend ce oui : `docs/AUTOPILOT/REPRISE-2026-10-01/missions/mission-qm1-profil-qualitaetsmanager.md`. Elle ne s'exécute qu'après lui, et elle ne touche à la matrice qu'avec lui.
+
+# Complément mesuré, écrit le 01.10.2026 par la fenêtre 5
+
+Les sections 10 à 16 ci-dessus ont été écrites par la fenêtre intégratrice le 01.10 vers 05h30. Les sections qui suivent les complètent sur les trois points qu'elle a nommés elle-même comme restés courts, et elles le font par la mesure du code, non par la proposition : la file de décision et son périmètre, l'écran d'atterrissage et ce qu'il montre le matin, et le sens exact du mot « statut » pour la lecture du médical. Elles ajoutent deux tables que la section 14 ne nomme pas et qui décideraient du profil sans qu'on les ait vues, et elles rassemblent en une seule liste les questions qui attendent Wilfrid.
+
+## 17. La file de décision porte déjà un périmètre, et ce périmètre est la liste des vues
+
+La section 12 propose la file de décision au deuxième rang, « lue par son périmètre qualité », sans dire comment la file porte un périmètre. Elle en porte un, et il est entièrement mesuré.
+
+| Ce qui existe | Où | Ce que cela veut dire |
+| --- | --- | --- |
+| `entscheidungenFuer(profil, welt)` ne garde une entrée que si l'écran propriétaire de la règle (`ziel`) figure dans `ansichtenVon(profil)` | `src/lib/entscheidungen.js` | Le périmètre d'un profil dans la file EST sa liste de vues. Il n'y a pas de seconde table de droits, et le code écrit pourquoi : « un second tableau de droits aurait divergé du premier au premier correctif ; c'est exactement ce que `KOORD_ROLLEN` a coûté à cette maison » |
+| Chaque règle porte un `besitzer`, le profil responsable du fait | `ENTSCHEIDUNG_REGELN`, seize règles | Le responsable est déjà une donnée de la règle, pas une interprétation de l'écran |
+| L'écran offre quatre filtres, « Alle », « Kritisch », « Meine » et « nicht gemessen », et « Meine » vaut exactement `e.besitzer === profil` | `Entscheidungsfeld.jsx` | Le filtre par responsable existe déjà, pour tous les profils |
+| Un paramètre `startFilter` permet d'ouvrir la file sur un filtre choisi, et une valeur inconnue est ignorée | `Entscheidungsfeld.jsx` | Une cloche, un compteur ou un menu peuvent envoyer le QM sur sa file avec sa question déjà posée |
+
+Mesure des conséquences, avec la liste de vues de la section 12. Douze des seize règles de la file ont pour écran propriétaire une vue de cette liste, parce que le QM lit presque tout : les deux règles de la planification, les deux des Leistungsnachweise, les deux du carburant, les deux des documents, celle du matériel, celle de l'hébergement, celle des rapports et celle de la Durchführung. Les quatre qui resteraient dehors sont celle des Schichten non confirmées, les deux des tâches de toutes les Abteilungen, et celle des absences. Il recevrait donc la file la plus large de la maison après celle de la direction, et dans cette file le filtre « Meine » lui rendrait zéro entrée, parce qu'aucune des seize règles ne porte aujourd'hui `besitzer: "qm"`. Le profil le plus chargé de faits serait le seul sans un seul fait à lui.
+
+Un fait de cette mesure mérite d'être lu deux fois, parce qu'il décide de la section 19. La seule règle de la file qui soit littéralement l'Aufgabe 3 du QM, « Kontrolle zu vervollständigen », a pour propriétaire la Verwaltung et pour écran propriétaire l'écran des pièces. Si cet écran se ferme au QM, il perd dans sa file le seul fait de contrôle qui existe aujourd'hui. Et son propriétaire ne se déplace pas vers le QM : ce serait retirer une entrée de la file « Meine » de la Verwaltung, donc faire perdre un fait à un profil existant, ce que la mission d'exécution interdit. Le QM lit donc cette règle par sa vue, et ses propres règles sont celles que la mission S5 lui donne.
+
+Ce que la file demande exactement, et rien de plus :
+
+| Ce qu'il faut | Pourquoi, et ce que cela coûte |
+| --- | --- |
+| Des règles de qualité qui le nomment propriétaire : libération de modèle attendue ou périmée, écart ouvert, correction déclarée mais non vérifiée, échéance d'écart dépassée, pièce échue sur une Schicht constatée | C'est la seule manière de remplir le filtre « Meine » existant. Chaque règle nouvelle entre dans `ENTSCHEIDUNG_REGELN` avec son `besitzer: "qm"`, son `ziel` pris dans sa liste de vues, sa gravité et son impact, comme les seize autres. Les sources de ces règles viennent de la mission S5 : sans elle, les règles n'ont rien à lire, et le concept le dit au lieu d'afficher une file vide |
+| Son ouverture par défaut sur « Meine » plutôt que sur « Alle » | Le paramètre existe et n'est posé par personne aujourd'hui. Pour le QM, « Meine » est le filtre qualité : le même code, la même liste, une seule file. La file reste entière d'un clic, et la clause 219 n'est pas touchée |
+| Un cinquième filtre « Qualität », défini comme les entrées dont le propriétaire est le QM, pour la Geschäftsführung et le Teamleiter | Sans lui, la direction verrait les faits de qualité mêlés aux autres sans pouvoir les lire ensemble. Pour le QM lui-même, ce filtre serait le doublon de « Meine » : il ne paraît donc pas chez lui |
+
+Ce qu'il ne faut pas faire, et la raison est écrite dans le code : ni une seconde file, ni une seconde table de droits, ni une copie de la liste des vues dans un filtre. Le périmètre se lit là où il est déjà, et un filtre qui recopierait la matrice divergerait d'elle au premier correctif.
+
+## 18. Son écran d'atterrissage : la mesure contredit la proposition de la section 12
+
+La section 12 propose `projekte` comme écran d'atterrissage, avec l'argument que « la Baustellenkontrolle, l'Audit-Probe et le Nachweis-Paket vivent là ». La mesure dit autre chose, et il vaut mieux le dire avant que Wilfrid réponde.
+
+| Ce qui a été mesuré | Fichier |
+| --- | --- |
+| Les trois portes du dossier d'un chantier, « Akte », « Checkliste » et « Kontrolle vorbereiten », sont des boutons de la carte du chantier dans le Baustellen-Postfach, donc dans la vue `postfach` | `src/modules/dateien/components/BaustellenPostfach.jsx` |
+| L'écran de l'AKTE, celui de la Checkliste et celui de la Kontrolle sont des écrans de Phase C ouverts par ces boutons, et non des onglets de la vue `projekte` | `src/modules/phasec/PhaseCSchirme.jsx` |
+| La vue `projekte` rend le module des Projekte et des Nachträge : budget, Soll contre Ist, candidats au Nachtrag, registre des Baustellen par client | `src/modules/projekte/components/ProjekteBereich.jsx` |
+| Dans cette vue, le signataire de tout geste est écrit en dur : Administrator pour le master, Geschäftsführung pour la direction, et « Projektmanager » pour tous les autres profils | même fichier, première ligne du composant |
+
+Trois faits en découlent. Le premier est que `projekte` montre au QM, en haut de son écran, le cadre contractuel et les montants des avenants, c'est-à-dire exactement ce que la section 11 lui ferme. Le deuxième est qu'un geste qu'il y poserait serait signé « Projektmanager », ce qui est une signature fausse au sens de la règle de la maison sur les signataires. Le troisième est que son poste de travail réel, celui qui ouvre ses trois écrans, est le Baustellen-Postfach, qui appartient déjà à tous les profils par le socle des statistiques.
+
+La fenêtre 5 propose donc `postfach` comme écran d'atterrissage, et garde `projekte` dans sa liste en lecture, à un rang plus bas, pour l'Aufgabe 6 : la concordance entre le plan, la réalisation, le Leistungsnachweis et la facture a besoin du cadre commandé. L'argument de la section 12, « le QM commence sa journée sur un chantier, pas sur une liste d'alertes », est juste et il est conservé : le Baustellen-Postfach est précisément l'écran d'un chantier.
+
+Ce que le QM lit en haut de cet écran le matin, sans qu'un seul élément soit à construire, parce que la carte du chantier les porte déjà : le nom du chantier avec ses numéros, son client et sa période ; la pastille qui dit si les Leistungsnachweise et les factures de ce chantier sont complets ou encore ouverts ; le numéro de facture quand il existe ; le téléchargement du dossier entier avec son inventaire, qui nomme ce dont le fichier a disparu ; et les trois boutons de ses écrans, chacun disant son motif de refus avant le clic quand la clé du chantier manque. Ce que la mission d'exécution ajoute à cette carte, et rien d'autre : le bouton de l'Audit-Probe et celui du Nachweis-Paket que la mission S5 construit, au même endroit que les trois autres, pour que les cinq gestes du même dossier se lisent sur la même ligne.
+
+## 19. La lecture du médical : le mot « statut » nommé, et la fuite qui est ailleurs
+
+La section 12 écrit « `medizinisch` (statut seulement) » sans dire quel statut. La mesure montre trois étages distincts, et que la pièce sensible ne se trouve pas là où la section 12 la cherche.
+
+| Étage | Ce qu'il montre, mesuré | Où |
+| --- | --- | --- |
+| Le jugement par fonction et par date | Quatre mots et rien d'autre : « ja », « fehlt », « abgelaufen », « unbekannt ». Il ne porte aucun nom de pièce, et sa table des exigences ne contient que des titres d'exploitation (SIPO, SAKRA, ATWS et les onze autres), jamais une catégorie médicale | `qualifikationFuer`, `src/lib/planungsAssistent.js` |
+| Le jugement de planifiabilité | Un booléen et ses motifs ; chaque motif nomme le TYPE de la pièce et la date depuis laquelle elle est périmée. Quand la pièce est une visite obligatoire, le motif nomme donc cette visite pour une personne nommée | `maPlanbar`, `src/modules/verwaltung/logic.js` |
+| Le contenu | La pièce elle-même, ouverte par un geste tracé au protocole d'accès, avec son registre dans l'écran | `medizinischOeffnen`, écran `medizinisch` |
+
+Le fait qui compte, et que la section 12 ne pouvait pas voir sans mesurer : l'écran `medizinisch` garde bien son contenu derrière un accès tracé, mais l'écran `dokumente`, lui, affiche le NOM du type médical à côté du nom de la personne et de son échéance, en ne cachant que le contenu. Ouvrir `dokumente` au QM, comme la section 12 le propose au sixième rang, lui donnerait donc les noms des visites médicales de personnes nommées, sans même lui donner `medizinisch`. La porte que l'on croyait fermer était déjà ouverte à côté.
+
+La fenêtre 5 propose ceci, et le nomme comme une décision de droit qui appartient à Wilfrid :
+
+| Décision | Ce que la proposition dit |
+| --- | --- |
+| L'écran `medizinisch` | Hors de sa liste, entièrement. Le contenu et son protocole d'accès restent à la Verwaltung, et le QM n'a aucune Aufgabe qui demande de lire une pièce médicale |
+| Le statut qu'il lit | Les quatre mots du premier étage, par personne, par fonction et à la date de la prestation examinée. C'est exactement ce que ses Aufgaben 2 et 9 demandent, et cela ne traverse jamais une catégorie médicale |
+| L'écran `dokumente` | Ouvert avec un masque, ou fermé. Avec le masque, un motif portant sur une pièce de catégorie médicale se lit « Pflichtuntersuchung, périmée depuis le … » : il garde la date, qui est le fait dont le QM a besoin pour signaler un prérequis ouvert, et il perd le nom de la visite, qui ne le regarde pas. Sans le masque, l'écran se ferme, et le QM lit le prérequis ouvert par le seul statut, sans sa date |
+| Le coût du masque | Une fonction pure à côté du jugement de planifiabilité, son banc et son témoin, et son emploi dans les écrans que le QM atteint. La catégorie à tester existe déjà dans le code (`istMedizinisch`) |
+
+La fenêtre 5 recommande le masque avec sa date, parce que l'exemple de la section 3 que ce profil doit savoir traiter est précisément « le justificatif expire le 6 octobre » : sans la date, il signale un manque qu'il ne peut pas situer dans le temps.
+
+## 20. Deux tables que la section 14 ne nomme pas, et un ordre à respecter
+
+La section 14 liste onze endroits à toucher. Deux autres décident du profil, et un profil créé sans elles serait un profil qui s'ouvre sur des écrans vides.
+
+| Table | Ce qui se passe si on l'oublie | Ce que la fenêtre 5 propose |
+| --- | --- | --- |
+| `BILANZ_SECS` (`src/lib/roles.js`) | La Wochenbilanz découpe ses neuf blocs par profil, et le code écrit la doctrine : « un profil non tranché n'est pas un profil autorisé », donc un profil absent de la table lit ZÉRO bloc. Le QM ouvrirait la Wochenbilanz sur un écran vide, alors que la section 14 annonce « le niveau de statistiques, lecture » sans nommer la table | Le socle commun (la semaine, les heures par fonction, les gens, les Einsätze du jour, les doubles), plus le bloc du matériel actif, plus les deux blocs qui sont littéralement son Aufgabe 6 : « sans Leistungsnachweis » et « sans libération de facture ». Jamais le bloc 04, le seul de cet écran qui affiche des euros, qui va au carburant et au parc et à personne d'autre. Autrement dit le niveau du LN-Management, augmenté du bloc du matériel |
+| Le groupe de menu de la vue `entscheidungen` | Dans la barre latérale, la file de décision appartient au groupe « GESCHÄFTSFÜHRUNG », avec le Zahlen-Cockpit et les Berichte. Le QM, recevant la file et les Berichte, lirait donc dans son menu un groupe intitulé « DIRECTION » contenant deux entrées. Il n'est pas la direction | Ou bien ce groupe paraît tel quel chez lui, et il faut le dire à Wilfrid, parce qu'un menu est un menu ; ou bien ces deux entrées rejoignent un groupe qui porte son métier. Déplacer une entrée de menu est une refonte de menu, et la règle de la maison la réserve à Wilfrid : la fenêtre 5 ne choisit pas, elle pose la question |
+
+Une troisième liste, écrite en dur et longue d'une ligne, se trouve dans la porte de la QM-Freigabe elle-même : `QM_FREIGABE_MELDEN_AN` ne contient que la Geschäftsführung et le Teamleiter, et la cloche saute celui qui vient de faire le geste. Le QM doit y entrer, sinon il n'apprendrait jamais qu'un autre a libéré ou retiré la libération d'un modèle, ce qui est exactement la cloche que la section 13 lui promet au titre de son Aufgabe 1. La porte, elle, n'a aucune liste de profils à corriger : elle juge par le domaine de la matrice, et ajouter le QM au domaine suffit à lui ouvrir le geste.
+
+Un fait de cette même porte confirme l'arbitrage de la section 18 sans avoir été cherché pour cela : la cloche de la QM-Freigabe, construite hier et en ligne, envoie déjà son lecteur sur le Baustellen-Postfach. La maison traite donc déjà cet écran comme celui de la libération des modèles.
+
+Un ordre d'exécution, enfin, mesuré et contraignant. La livraison des cloches ne peut pas précéder la création du profil : le contrôle qui juge une adresse de cloche (`istDispoZiel`) demande à la matrice des vues si le profil existe, et une cloche adressée à un profil inconnu n'atterrit chez PERSONNE, pas même chez l'Administrator. Une cloche de qualité posée avant le nom du profil serait donc perdue sans un mot d'erreur.
+
+## 21. Les questions qui attendent Wilfrid, en une seule liste
+
+Cette liste remplace celle de la section 16 et la contient : quatre questions y étaient déjà, trois s'y ajoutent par la mesure. Rien n'est inscrit dans `src/lib/roles.js` avant la réponse, et le numéro 282 du Wortlaut est réservé pour elle.
+
+| Question | Ce que la proposition dit, s'il ne tranche pas autrement |
+| --- | --- |
+| Le profil existe-t-il ? | Quinzième profil, nommé `qm`, libellé « Qualitätsmanagement » |
+| Est-ce une personne, ou une seconde fonction du Teamleiter ? | Un profil à part, attribuable à quelqu'un, qui peut être au premier jour la même personne que le Teamleiter comme Zweitfunktion, puisqu'un profil n'est pas une paie |
+| La QM-Freigabe reste-t-elle aux trois profils actuels ? | Oui, et le QM les rejoint : retirer un droit déjà en ligne demanderait une raison, et le domaine reste réglable |
+| Voit-il la paie ? | Non. Il voit qu'un taux a été appliqué hors de sa date d'effet, jamais le montant payé à une personne |
+| Sur quel écran ouvre-t-il l'app ? | Le Baustellen-Postfach, qui porte les trois boutons de ses écrans, et non le module des Projekte, dont le contenu lui est fermé et dont les gestes seraient signés « Projektmanager » (section 18) |
+| Que lit-il du dossier des pièces ? | L'écran des pièces, avec les visites obligatoires masquées quant à leur nom et conservées quant à leur date ; l'écran médical jamais (section 19) |
+| Dans quel groupe du menu paraissent sa file de décision et ses rapports ? | La question reste ouverte : le groupe actuel s'intitule « DIRECTION », et déplacer une entrée de menu appartient à Wilfrid (section 20) |
