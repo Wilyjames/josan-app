@@ -46,8 +46,6 @@ const KASTEN_B = { key: "27.09-03.10.26|1", weekTag: "27.09-03.10.26", bi: 1,
   titel: "Baustelle Beispiel B", kunde: "Kunde Beispiel", anr: "A-108",
   tage: { 0: "2026-09-27", 1: "2026-09-28" } };
 
-const STRICH = "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNkYPhfDwAChwGA60e6kgAAAABJRU5ErkJggg==";
-
 /** Le VRAI magasin de la maison, en mémoire, avec sa collision de version. */
 function welt() {
   const tisch = new Map();

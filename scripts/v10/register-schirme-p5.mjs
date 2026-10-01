@@ -748,6 +748,124 @@ schirme.push({
   ],
 });
 
+// ============================================================
+//  30.09.2026 · WORTLAUT 266 (mission L3) — LE LEISTUNGSNACHWEIS-POSTFACH.
+//
+//  Il entre au registre comme écran à part entière, avec sa porte (l'onglet
+//  « Postfach » de LN-Management, ancré sur le bouton et non sur son libellé)
+//  et sa SECONDE porte : la section « Leistungsnachweise » du Baustellen-
+//  Postfach, qui monte le MÊME composant restreint au chantier.
+//
+//  SES ANCRES VIENNENT DE SA SOURCE, pas de la mémoire : `LnPostfach.jsx` les
+//  porte en clair, et le banc de rendu (`wortlaut-266-postfach-rendu`) les
+//  relit une par une. Celles qui ne paraissent qu'après un geste (le
+//  formulaire de Zuordnung, le dépôt d'un scan, l'aperçu PDF, les quatre axes
+//  de tri, la vue Deckung) y sont aussi : elles existent en clair dans le
+//  fichier de leur écran, ce qui est justement ce que la seconde source du
+//  registre demande.
+// ============================================================
+schirme.push({
+  id: "ln-postfach",
+  titel: "Leistungsnachweis-Postfach — un seul endroit, quatre tris, une seule Zuordnung",
+  geboren: "2026-09-30",
+  klausel: "266 (le Postfach), 263 (le LN digital), 228 (le rendu), 232 (ancres et recette)",
+  phase: "L · L3 (la source unique, les portes, l'écran)",
+  datei: "src/modules/ln/components/LnPostfach.jsx",
+  profile: ["lnb", "einsatzleiter", "teamleiter", "verwaltung", "chefin", "master"],
+  tueren: [
+    {
+      weg: "PLANUNG > Leistungsnachweise > onglet « Postfach »",
+      sicht: "ln", wirt: "src/modules/ln/components/LnManagementView.jsx",
+      anker: ["ln-volet-postfach"],
+    },
+    {
+      weg: "DATEN > Baustellen-Postfach > un chantier > section « LEISTUNGSNACHWEIS-POSTFACH »",
+      sicht: "dateien", wirt: "src/modules/dateien/components/BaustellenPostfach.jsx",
+      anker: ["bau-postfach-ln"],
+    },
+  ],
+  anker: [
+    "ln-postfach", "ln-postfach.sichten", "ln-postfach.sicht-zutun",
+    "ln-postfach.sicht-zeitraum", "ln-postfach.sicht-deckung",
+    "ln-postfach.quellen", "ln-postfach.zahlen", "ln-postfach.filter",
+    "ln-postfach.suche", "ln-postfach.filter-modell", "ln-postfach.filter-traeger",
+    "ln-postfach.filter-kontrolle", "ln-postfach.filter-von", "ln-postfach.filter-bis",
+    "ln-postfach.refus", "ln-postfach.neu", "ln-postfach.papier-anlegen",
+    "ln-postfach.papier-form", "ln-postfach.papier-herkunft", "ln-postfach.papier-datei",
+    "ln-postfach.zutun", "ln-postfach.zeile", "ln-postfach.waehlen",
+    "ln-postfach.lage", "ln-postfach.oeffnen", "ln-postfach.zuordnen",
+    "ln-postfach.freigeben", "ln-postfach.annehmen", "ln-postfach.korrektur",
+    "ln-postfach.zuordnen-form", "ln-postfach.zu-baustelle", "ln-postfach.zu-von",
+    "ln-postfach.zu-bis", "ln-postfach.zu-modell", "ln-postfach.zu-grund",
+    "ln-postfach.zu-speichern", "ln-postfach.zu-abbrechen",
+    "ln-postfach.achsen",
+    "ln-postfach.zeitraum", "ln-postfach.gruppe", "ln-postfach.ohne-zeitraum",
+    "ln-postfach.deckung", "ln-postfach.deckung-quote", "ln-postfach.erwartung",
+    "ln-postfach.ueberschneidung", "ln-postfach.kw-schliessen",
+    "ln-postfach.vorschau", "ln-postfach.vorschau-schliessen", "ln-postfach.vorschau-laden",
+  ],
+  ankerGabarit: [
+    // Les quatre axes du tri sont posés par une BOUCLE sur la liste des axes
+    // (`ACHSEN`, modules/ln/postfach.js) : leur attribut se compose à
+    // l'exécution, et une ancre littérale écrite ici viserait dans le vide.
+    // Le gabarit dit la forme, et la recette lnp-r2 vise un exemplaire réel.
+    { praefix: "ln-postfach.achse-", beispiel: "ln-postfach.achse-woche",
+      was: "un axe du tri temporel, un par entrée de ACHSEN : tag, woche, monat, jahr" },
+  ],
+  rezepte: [
+    {
+      id: "lnp-r1",
+      titel: "L'osmose : rangé d'un côté, rangé de l'autre, sans double saisie",
+      gesten: [
+        "Dans ln-postfach, prendre un Leistungsnachweis marqué « Nicht zugeordnet », presser ln-postfach.zuordnen, choisir ln-postfach.zu-baustelle, poser ln-postfach.zu-von et ln-postfach.zu-bis, puis ln-postfach.zu-speichern ; ouvrir ensuite DATEN > Baustellen-Postfach sur CE chantier.",
+      ],
+      lesen: [
+        "La section « LEISTUNGSNACHWEIS-POSTFACH » du chantier montre le MÊME dossier, avec la même période et la même version, sans qu'on ait rien saisi là-bas ; le Verlauf porte « Leistungsnachweis zugeordnet » avec l'avant, l'après et l'écran d'origine.",
+      ],
+    },
+    {
+      id: "lnp-r2",
+      titel: "Un LN de cinq jours se lit sous chacun de ses jours, et il compte UNE fois",
+      gesten: [
+        "Passer à ln-postfach.sicht-zeitraum, presser ln-postfach.achse-tag, puis ln-postfach.achse-woche sur un LN du 27.09 au 01.10.",
+      ],
+      lesen: [
+        "En « Pro Tag », cinq groupes portent le même dossier et chacun montre la période entière ; en « Pro Woche », un seul groupe (KW 39) avec la mention « bis 2026-KW40 » ; le compte du groupe et le total disent 1, pas 5.",
+      ],
+    },
+    {
+      id: "lnp-r3",
+      titel: "Un scan sans période se range sous sa réception, marqué, et il réclame son rangement",
+      gesten: [
+        "Presser ln-postfach.papier-anlegen, écrire une provenance dans ln-postfach.papier-herkunft, déposer un PDF par ln-postfach.papier-datei, puis regarder ln-postfach.zutun et ln-postfach.sicht-zeitraum.",
+      ],
+      lesen: [
+        "La ligne porte « Nicht zugeordnet », « Empfangsdatum — Leistungszeitraum ungeklärt » et « Vorlage unbekannt » ; sa prochaine action est « Zuordnen … » ; en « Pro Tag » elle apparaît sous la date de RÉCEPTION avec sa marque, jamais sous une période inventée.",
+      ],
+    },
+    {
+      id: "lnp-r4",
+      titel: "Réaffecter un LN accepté conserve son PDF et rouvre le réexamen",
+      gesten: [
+        "Sur un LN accepté, presser ln-postfach.zuordnen, choisir une AUTRE ln-postfach.zu-baustelle, écrire un motif dans ln-postfach.zu-grund, puis ln-postfach.zu-speichern ; ouvrir ensuite ln-postfach.waehlen pour l'aperçu.",
+      ],
+      lesen: [
+        "La ligne garde la pastille « Angenommen » ET gagne « Annahme nach Umordnung erneut zu prüfen » ; ln-postfach.annehmen est grisé avec « Diese Fassung ist bereits angenommen … » (S38) ; ln-postfach.vorschau montre le MÊME PDF qu'avant, avec l'A-Nummer d'origine, et l'écart de chantier se lit sur la ligne.",
+      ],
+    },
+    {
+      id: "lnp-r5",
+      titel: "Un inconnu ne s'écrit jamais zéro, et la clôture d'une semaine ne se fait pas toute seule",
+      gesten: [
+        "Ouvrir ln-postfach.sicht-deckung sans que les Schichten du radar aient été lues, puis poser une date dans ln-postfach.filter-von et regarder ln-postfach.kw-schliessen.",
+      ],
+      lesen: [
+        "ln-postfach.deckung dit « nicht gemessen » et nomme la source muette ; ln-postfach.deckung-quote ne montre AUCUN pourcentage ; ln-postfach.kw-schliessen est grisé et son title dit pourquoi — et il rappelle que cette clôture n'est ni une autorisation de facturer ni un Monatsabschluss.",
+      ],
+    },
+  ],
+});
+
 // ------------------------------------------------------------
 //  ÉCRITURE — les deux écrans de Z4 restent en tête, intacts.
 // ------------------------------------------------------------

@@ -1168,7 +1168,11 @@ export default function BaustellenPostfach(props) {
               rien. La table ci-dessus reste : elle dit le haken LN/RE du plan,
               jour par jour, ce qui n'est pas la même question.
               ============================================================ */}
-          <h4 className="ln-h4">{tt("LEISTUNGSNACHWEIS-POSTFACH")}</h4>
+          {/* L'ANCRE DE LA PORTE, ET ELLE EST À ELLE. Le registre des écrans
+              refuse qu'une ancre d'écran serve aussi d'ancre de porte : une
+              recette qui vise l'entrée doit pouvoir la distinguer de ce qui
+              est dedans. Celle-ci nomme le volet de CE chantier. */}
+          <h4 className="ln-h4" data-anker="bau-postfach-ln">{tt("LEISTUNGSNACHWEIS-POSTFACH")}</h4>
           <LnPostfach
             data={data}
             /* `lnState` arrive en prop de cet écran avec `{}` pour défaut ;
