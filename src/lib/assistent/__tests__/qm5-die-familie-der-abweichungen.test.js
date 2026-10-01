@@ -106,6 +106,17 @@ describe("QM5 · UNIT — trois états, et jamais un zéro inventé", () => {
     expect(b.offen, "un chantier inconnu ne rend pas TOUT").toEqual([]);
   });
 
+  it("et un filtre d'UNE OU DEUX LETTRES ne filtre pas tout en faisant semblant", () => {
+    // Le morceau au milieu d'un nom ne vaut qu'à partir de trois lettres :
+    // « a » trouverait les deux chantiers, et la réponse dirait « à a, deux
+    // écarts sont ouverts » pour un filtre qui n'a rien filtré.
+    expect(abweichungenAntwort({ drole: "qm", ort: "a" }, welt(REGISTRE)).offen).toEqual([]);
+    expect(abweichungenAntwort({ drole: "qm", ort: "st" }, welt(REGISTRE)).offen).toEqual([]);
+    // LE TÉMOIN : trois lettres, et le morceau compte de nouveau.
+    expect(abweichungenAntwort({ drole: "qm", ort: "Alp" }, welt(REGISTRE)).offen)
+      .toHaveLength(1);
+  });
+
   it("CE QU'UNE PERSONNE VOIT vient du module, pas de l'assistant", () => {
     // Un profil qui ne peut que signaler ne voit que SES dossiers : la borne
     // est `nkSichtbarFuer`, la même que les deux écrans du registre.

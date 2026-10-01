@@ -1001,7 +1001,13 @@ function ortPasst(frageOrt, zielName) {
   const b = slug(txt(zielName));
   if (!a) return true;
   if (!b) return false;
-  return b === a || b.startsWith(a + "-") || a.startsWith(b + "-") || b.includes(a);
+  // L'ÉGALITÉ ET LE DÉBUT SE SUFFISENT À EUX-MÊMES : « Musterstadt » trouve
+  //  « Musterstadt Hbf », et l'inverse aussi. Le MORCEAU au milieu d'un nom ne
+  //  vaut qu'à partir de trois lettres : « a » trouverait tous les chantiers
+  //  de la maison, et la réponse dirait « à a, trois écarts sont ouverts »
+  //  pour un filtre qui n'a rien filtré.
+  return b === a || b.startsWith(a + "-") || a.startsWith(b + "-")
+    || (a.length >= 3 && b.includes(a));
 }
 
 /** Un dossier, réduit à ce qu'une réponse en dit. */
