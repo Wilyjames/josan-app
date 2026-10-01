@@ -1,5 +1,9 @@
 | N° | Date | Clause (titre) | Preuve |
 |---:|---|---|---|
+| 1 |  | À LA FIN (P8) : REDESIGNER la barre de menu et la barre de navigation de TOUS les profils — rendu chic et raffiné, cohérent, premium, sur… | prouvée (code, bancs ou dossier) |
+| 1 |  | ASSISTANT DE PLANIFICATION : à la planification, l'app propose au Einsatzleiter un VORSCHLAG de candidats pour une fonction, classés/filt… | prouvée (code, bancs ou dossier) |
+| 1 |  | AGRANDIR un peu le logo (sidebar). | prouvée (code, bancs ou dossier) |
+| 1 |  | LOGO EN BLANC : mettre les DESSINS et ÉCRITURES du logo en BLANC (au lieu d'or) — dans l'écran de CHARGEMENT (geladen) ET dans la NAVIGAT… | prouvée (code, bancs ou dossier) |
 | 1 | 23.07 | FÜHRERSCHEIN-DATENBANK : base qui vérifie le permis de CHAQUE Mitarbeiter (n°, classe, validité) — contrôle avant Zuordnung d'un véhicule. | prouvée (code, bancs ou dossier) |
 | 5 | 23.07 | FAHRZEUG-QR SELF-SERVICE : le Mitarbeiter peut PRENDRE la voiture quand le Fuhrpark-Manager n'est PAS là — par QR CODE, sur le MODÈLE du … | prouvée (code, bancs ou dossier) |
 | 6 | 23.07 | UPLOAD ÜBERGABEPROTOKOLL À LA ZUORDNUNG : à l'endroit où l'on ASSIGNE les voitures aux Mitarbeiter, pouvoir UPLOADER un Übergabe-Protokol… | prouvée (code, bancs ou dossier) |
@@ -226,8 +230,8 @@
 | 238 | 29.09 | LE LEISTUNGSNACHWEIS INFRAGO, CORRIGÉ PAR WILFRID. | prouvée (code, bancs ou dossier) |
 | 239 | 29.09 | FWD ET FSG : LA REMARQUE PREND LE DÉBORDEMENT DU MATÉRIEL, ET « BÜNDELMASSNAHME ZU » N'EST PAS RENSEIGNÉ. | prouvée (code, bancs ou dossier) |
 | 240 | 29.09 | LE POINT 12 DES MANUELS FWD ET FSG EST RETIRÉ ; TOUS LES DOCUMENTS SONT CORRIGÉS ET LE SYSTÈME PROGRAMMÉ EN CONSÉQUENCE. | prouvée (code, bancs ou dossier) |
-| 241 | 29.09 | LA PLANIFICATION DES SCHICHTEN : LA CLOCHE VA AUX « ABGERECHNET ALS », PLUSIEURS PLANIFICATEURS SANS COLLISION, LE CONFORT ET | sans preuve au 30.09 22h48 |
-| 242 | 29.09 | « ABGERECHNET ALS » VIDE VAUT « WIE GEMELDET ». | sans preuve au 30.09 22h48 |
+| 241 | 29.09 | LA PLANIFICATION DES SCHICHTEN : LA CLOCHE VA AUX « ABGERECHNET ALS », PLUSIEURS PLANIFICATEURS SANS COLLISION, LE CONFORT ET | prouvée (code, bancs ou dossier) |
+| 242 | 29.09 | « ABGERECHNET ALS » VIDE VAUT « WIE GEMELDET ». | prouvée (code, bancs ou dossier) |
 | 243 | 29.09 | LE BOUTON « AKTE ANLEGEN » S'AFFICHE POUR TOUT LE MONDE. | prouvée (code, bancs ou dossier) |
 | 244 | 29.09 | LE DÉPÔT DU BROUILLON DE LA CHECKLISTE AU BAUSTELLEN-POSTFACH EST BRANCHÉ. | prouvée (code, bancs ou dossier) |
 | 245 | 29.09 | LE NOM DU MITARBEITER SUR TOUS LES GABARITS VIENT DE LA COLONNE « ABGERECHNET ALS ». | prouvée (code, bancs ou dossier) |
@@ -251,12 +255,18 @@
 | 264 | 30.09 | L'EINSATZLEITER A ACCÈS À TOUT CE QUI CONCERNE LE MATÉRIEL. | prouvée (code, bancs ou dossier) |
 | 265 | 30.09 | TOUT CE QUI EST FAIT ET VERT SE DÉPLOIE EN STAGING ET EN PRODUCTION, MAINTENANT. | sans preuve au 30.09 22h48 |
 | 266 | 30.09 | UN LEISTUNGSNACHWEIS-POSTFACH, TRIÉ PAR JOUR, SEMAINE, MOIS OU ANNÉE, COMPLÈTEMENT LIÉ AU BAUSTELLEN-POSTFACH — SUR CONCEPT. | sans preuve au 30.09 22h48 |
-| 267 | 30.09 | LE DATENCENTER EST LA SOURCE UNIQUE DE TOUS LES DOCUMENTS DE TOUTES LES ABTEILUNGEN, ET IL DEVIENT INTELLIGENT. | sans preuve au 30.09 22h48 |
+| 267 | 30.09 | LE DATENCENTER EST LA SOURCE UNIQUE DE TOUS LES DOCUMENTS DE TOUTES LES ABTEILUNGEN, ET IL DEVIENT INTELLIGENT. | prouvée (code, bancs ou dossier) |
 | 268 | 30.09 | L'APPLICATION ENTIÈRE EST ORIENTÉE « SMART » : ELLE MITDENKT AVEC L'USAGER. | sans preuve au 30.09 22h48 |
 | 269 | 09.08 | LE MODULE UNTERKUNFT EST LIÉ AU CARBURANT : AVANT DE PAYER LE TANKGELD D'UN TRAJET QUOTIDIEN, ON COMPARE AVEC UNE UNTERKUNFT SUR PLACE. | prouvée (code, bancs ou dossier) |
 | 270 | 30.09 | LES QUATRE DÉCISIONS DE LA REVUE PREMIUM DU 30.09. | prouvée (code, bancs ou dossier) |
 | 271 | 30.09 | DEUX AJOUTS AU CONCEPT UNTERKUNFT ET TANKGELD, À EXÉCUTER. | prouvée (code, bancs ou dossier) |
-| 272 | 30.09 | LE TEMPS DE TRAJET N'EST PAS PAYÉ COMME TEMPS DE TRAVAIL. | prouvée (code, bancs ou dossier) |
+| 272 | 30.09 | LE TEMPS DE TRAJET N'EST PAS PAYÉ COMME TEMPS DE TRAVAIL. | sans preuve au 30.09 22h48 |
 | 273 | 30.09 | QUATRE DÉCISIONS DU CONCEPT UNTERKUNFT ET TANKGELD, TRANCHÉES SELON LA PROPOSITION. | prouvée (code, bancs ou dossier) |
-| 274 | 30.09 | LES VERSIONS 1 FONT FOI, LES VERSIONS 2 SONT REFUSÉES. | prouvée (code, bancs ou dossier) |
+| 274 | 30.09 | LES VERSIONS 1 FONT FOI, LES VERSIONS 2 SONT REFUSÉES. | sans preuve au 30.09 22h48 |
 | 275 | 01.10 | TOUT EST COMMITÉ ET POUSSÉ POUR LA REPRISE DEPUIS L'AUTRE COMPTE. | prouvée (code, bancs ou dossier) |
+| 276 | 01.10 | TOUS LES CONCEPTS DONNÉS LE 30.09 S'EXÉCUTENT, ET LE DOSSIER DE REPRISE EN PORTE LE PLAN. | prouvée (code, bancs ou dossier) |
+| 277 | 01.10 | LES CONCEPTS CONTINUENT, LE TAGESBERICHT EST RETIRÉ. | prouvée (code, bancs ou dossier) |
+| 278 | 01.10 | UNE SEULE FENÊTRE EXÉCUTE LES PREMIERS MESSAGES, ET C'EST CELLE DE L'INTÉGRATEUR. | prouvée (code, bancs ou dossier) |
+| 279 | 01.10 | LES FENÊTRES VOISINES SE ROUVRENT. | prouvée (code, bancs ou dossier) |
+| 280 | 01.10 | LE TRAVAIL REPREND, LES DEUX REGISTRES SE RÉGÉNÈRENT, LES AGENTS SONT PERMIS. | prouvée (code, bancs ou dossier) |
+| 281 | 01.10 | LES AGENTS COUPÉS REPARTENT, ET LE PLAN REPREND LÀ OÙ IL S'EST ARRÊTÉ. | prouvée (code, bancs ou dossier) |
