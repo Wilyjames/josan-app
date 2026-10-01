@@ -316,6 +316,11 @@ export function pruefHinweise(dossier, { kaesten = null } = {}) {
  */
 export function anfrageEntwurf(dossier) {
   if (!dossier) return null;
+  // Un dossier ACCEPTÉ (et dont l'acceptation tient) n'appelle plus de
+  // demande : le manager a jugé les preuves suffisantes, et relancer après sa
+  // décision la contredirait sans motif. Une acceptation à réexaminer, elle,
+  // rouvre la question.
+  if (dossier.kontrolle && dossier.kontrolle.stand === KONTROLLE_ANGENOMMEN && !dossier.neuPruefen) return null;
   const manko = [];
   const v = dossier.nachweise && dossier.nachweise.vollstaendigkeit;
   if (v && v.gemessen && Array.isArray(v.offenImApp) && v.offenImApp.length) {
