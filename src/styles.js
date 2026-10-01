@@ -14136,14 +14136,23 @@ input[type=month].inp{width:calc(15ch + 44px)}
    boutons radio etaient rendus entre 13 et 22 px : la taille par defaut du
    navigateur, jamais revue. Ils passent a 24 px, ce qui est le minimum des
    regles d accessibilite pour une cible.
-   CE N EST PAS 44 PX, ET IL FAUT LE DIRE. La bonne maniere d atteindre
-   44 px est une zone de clic portee par l etiquette autour de la case, et
-   cette feuille la pose deja (voir label:has(> input[type=checkbox])). Mais
-   ces 755 cases ne sont pas dans une etiquette : leur parent est un div.
-   Les mettre dans une etiquette est un changement de BALISAGE, et le
-   balisage vit dans src/legacy/App.jsx, qui ne se touche pas. Je rends donc
-   ce que la feuille peut rendre, et je nomme ce qui manque plutot que de
-   laisser croire que la cible est a 44 px.
+   LA CASE N EST PAS LA CIBLE, ET JE L AI DIT FAUX UNE PREMIERE FOIS.
+   J avais ecrit ici que ces 755 cases avaient un div pour parent et qu il
+   fallait donc toucher au balisage pour atteindre 44 px. C etait faux, et
+   je l avais SUPPOSE au lieu de le mesurer. La cible d une case a cocher,
+   ce n est pas la case : c est l etiquette qui la porte, et cette feuille
+   lui donne deja 44 px (label:has(> input[type=checkbox])).
+   MESURE, apres coup, ecran par ecran : sur Stammdaten les 707 cases sont
+   dans une etiquette .lbl dont la zone de clic fait 330 sur 54 px. Sur
+   Kosten-Zuordnung, Lohn-Monat, Abwesenheiten, Dokumentation, le
+   Baustellen-Postfach, le Wochenplan et les Stundenloehne, toutes les cases
+   ont deja leur zone de 44 px.
+   UNE SEULE case de toute l application balayee n en a pas :
+   stammdaten.kombinationen.aktiv, zone de 24 sur 24 px, parent TD.c,
+   App.jsx ligne 16498. Celle-la seule demande une etiquette autour d elle,
+   donc un changement de balisage, donc App.jsx, qui ne se touche pas ici.
+   Les 24 px poses ci-dessous restent justes pour TOUTES les cases : ils
+   agrandissent le dessin de la case, ce que la zone de clic ne fait pas.
    MESURE : Stammdaten 707 cases de 13 px puis 24 px, Kosten-Zuordnung 41 de
    16 px puis 24 px, Lohn-Monat 5 de 22 px puis 24 px. Hauteur de page
    inchangee sur les trois. */
