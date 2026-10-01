@@ -77,11 +77,26 @@ describe("② un libellé composé se coupe à son trait d'union, et nulle part 
     // qu'aux points de césure naturels, et le trait d'union en est un. C'est
     // ce qui rend « Baustellen- / Postfach » licite et « Entscheidu / ngen »
     // impossible — la distinction exacte du défaut n°303.
-    for (const breite of [320, 375]) {
-      expect(val("overflow-wrap", breite), `overflow-wrap à ${breite}`).not.toBe("break-word");
-      expect(val("overflow-wrap", breite), `overflow-wrap à ${breite}`).not.toBe("anywhere");
-      expect(val("word-break", breite), `word-break à ${breite}`).not.toBe("break-all");
+    // LA MESURE A CORRIGÉ CE CAS, et voici pourquoi il ne vaut qu'au-dessus de
+    // 380 px. Les 68 libellés du menu ont été mesurés dans les SIX langues,
+    // plus long morceau indivisible : allemand 117,8 px (« Leistungsnachweise »),
+    // français 90,3, polonais 82,5, anglais 81,7, turc 81,3, roumain 68,6.
+    // L'allemand décide seul. Avec trois cases, la place utile vaut 121 px à
+    // 375 et seulement 102,7 à 320 : quatre libellés allemands n'y tiennent pas,
+    // et la règle porte `overflow:hidden`. Sans filet, ils seraient ROGNÉS SANS
+    // AUCUN SIGNE sous cette largeur, ce que la clause 270 ③ refuse plus
+    // durement encore qu'une coupure. Le filet est donc voulu, et ce cas le
+    // vérifie des deux côtés du seuil au lieu de l'ignorer.
+    for (const prop of ["overflow-wrap", "word-break"]) {
+      const v = val(prop, 430);
+      expect(v, `${prop} à 430 px`).not.toBe("break-word");
+      expect(v, `${prop} à 430 px`).not.toBe("anywhere");
+      expect(v, `${prop} à 430 px`).not.toBe("break-all");
     }
+    expect(val("overflow-wrap", 375), "à 375 px la coupure au milieu d'un mot doit avoir cessé")
+      .not.toBe("break-word");
+    expect(val("overflow-wrap", 320), "sous 380 px le filet doit Être là : un mot rogné sans signe est pire")
+      .toBe("break-word");
   });
 
   it("TÉMOIN — le résolveur lit bien cette propriété sur cette pile", () => {
