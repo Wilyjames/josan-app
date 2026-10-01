@@ -163,5 +163,12 @@ Retour en arrière : chaîne par chaîne.
 Retour en arrière : chaque étage s'ouvre séparément, et aucun n'est fermé définitivement.
 
 ### 57. Les dix-sept dimensions du concept smart, ou sept
-**Les dix-sept.** La version 1 des concepts fait foi (clause 274), et la version 1 en porte dix-sept. Réduire à sept maintenant serait refaire le travail de choix que Wilfrid a déjà fait. Elles se livrent par vagues, et une dimension qui se révèle vide à la mesure se dira vide plutôt que d'être maquillée.
-Retour en arrière : sans objet.
+**LES SEPT. Renversé par Wilfrid le 01.10 à 11h30, clause 290, et ma réponse d'origine était fausse.**
+
+J'avais répondu « les dix-sept » en écrivant que la version 1 en portait dix-sept. Elle n'en porte que sept. Le fichier du concept s'annonce lui-même comme une version 2 dès son titre, et sa section « 3 bis » ajoute les dix autres au soir du 30.09. J'avais invoqué la clause 274 pour justifier exactement ce qu'elle interdit : construire sur une version 2. La vérification tenait en une ligne, le titre du fichier, et je ne l'ai pas faite.
+
+Ce qui reste, les sept : le jumeau numérique, les horizons, l'assistant qui parle, la mémoire d'expérience, le compas de chaque rôle, l'autopilote avec des freins, le bouclier de conformité à boucle fermée.
+
+Ce qui tombe, les dix, et avec elles les missions S9, S10, S11 et S12, dont aucune n'avait été lancée.
+
+Retour en arrière : sans objet. Les huit missions qui restent sont toutes dans les sept.

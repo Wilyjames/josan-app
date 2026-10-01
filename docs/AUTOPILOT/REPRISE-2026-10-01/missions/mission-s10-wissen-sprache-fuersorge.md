@@ -1,3 +1,5 @@
+> **MISSION ABANDONNÉE le 01.10.2026, clause 290.** Wilfrid est revenu aux SEPT dimensions du concept smart, celles de la version 1 ; les dix dimensions ajoutées au soir du 30.09 tombent, et cette mission avec elles. Elle n'a jamais été lancée. Le fichier reste au dépôt pour que personne ne la réécrive un jour sans savoir qu'elle avait été écartée. Ne pas l'exécuter.
+
 # Mission S10 — Dimensions 9, 10 et 12 du concept smart : le savoir sur le téléphone (« Wissen »), le pont des langues (« Sprach-Brücke »), le soin des personnes (« Fürsorge »)
 
 ## Ce qui fait foi

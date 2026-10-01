@@ -1,3 +1,5 @@
+> **MISSION ABANDONNÉE le 01.10.2026, clause 290.** Wilfrid est revenu aux SEPT dimensions du concept smart, celles de la version 1 ; les dix dimensions ajoutées au soir du 30.09 tombent, et cette mission avec elles. Elle n'a jamais été lancée. Le fichier reste au dépôt pour que personne ne la réécrive un jour sans savoir qu'elle avait été écartée. Ne pas l'exécuter.
+
 # Mission S12 — Dimensions 15, 16 et 17 du concept smart : l'hygiène des données (« Datenhygiene »), la maison connectée (« Vernetzung »), la durabilité (« Nachhaltigkeit »)
 
 ## Ce qui fait foi

@@ -6351,3 +6351,35 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    AUCUNE N'EST IRRÉVERSIBLE, et le document écrit pour chacune le geste exact
    du retour en arrière. C'est la condition sous laquelle une délégation de
    cette taille se prend sans trahir celui qui la donne.]
+
+« Le concept smart : garder les dix-sept dimensions, ou revenir aux sept. garder les sept..version 1 » (01.10.2026, vers 11h30, Wilfrid, CEO, renversant la décision 57 que la fenêtre 1 venait de prendre sur délégation)
+
+[→ (290) LE CONCEPT SMART REVIENT À SES SEPT DIMENSIONS, ET C'EST LA VERSION 1
+   QUI FAIT FOI. La fenêtre 1 avait tranché l'inverse une heure plus tôt, en
+   croyant que la version 1 portait les dix-sept : elle n'en porte que sept. Le
+   fichier `docs/KONZEPT-SMART-MITDENKEN-2026-09-30.md` s'annonce lui-même
+   comme une version 2 dès son titre, et sa section « 3 bis » ajoute dix
+   dimensions au soir du 30.09. Ce sont ces dix qui tombent. La clause (274)
+   s'applique sans exception, y compris à un ajout que Wilfrid avait fait
+   lui-même : la version 1 fait foi.
+   CE QUI RESTE, LES SEPT : le jumeau numérique, les horizons, l'assistant qui
+   parle, la mémoire d'expérience, le compas de chaque rôle, l'autopilote avec
+   des freins, et le bouclier de conformité à boucle fermée.
+   CE QUI TOMBE, LES DIX : la situation en temps réel, le savoir sur le
+   téléphone, le pont des langues, le radar des clients, le soin des personnes,
+   le compas de l'argent, la résilience, l'hygiène des données, la maison
+   connectée et la durabilité.
+   QUATRE MISSIONS CESSENT D'EXISTER, et aucune n'avait été lancée : S9
+   (temps réel et résilience), S10 (savoir, langues, soin), S11 (clients et
+   finance), S12 (hygiène, maison connectée, durabilité). Leurs fichiers
+   restent au dépôt, marqués comme abandonnés avec la date et le motif, parce
+   qu'une mission effacée se réécrit un jour par quelqu'un qui ne saura pas
+   qu'elle avait été écartée. Les vagues I, J et K du script de reprise
+   tombent avec elles, et la vague I ne garde que L6.
+   LES HUIT QUI RESTENT SONT TOUTES DANS LES SEPT : S1 et S5 pour le bouclier
+   de conformité, S2 pour les horizons, S3 pour l'autopilote, S4 pour le
+   compas, S6 pour la mémoire d'expérience, S7 pour le jumeau, S8 pour
+   l'assistant. Rien de ce qui est déjà livré ou en vol n'est touché.
+   ET LA DÉCISION 57 EST CORRIGÉE DANS SON DOCUMENT, par la main de celui qui
+   s'était trompé : la fiche porte la réponse de Wilfrid et dit pourquoi la
+   précédente était fausse, au lieu d'être réécrite en silence.]
