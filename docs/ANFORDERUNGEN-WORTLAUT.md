@@ -6426,6 +6426,49 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    refuse se remet à Wilfrid avec sa commande exacte, comme ce matin pour les
    quatre migrations ; et rien ne se pose en production avant le staging.]
 
+« je ne suis pas satisfait comment le schichtdetail a ete programmer... il ya bcp d information qui devait etre diectement übernomen dans le planning comme les mitarbeiter , le materiel usw...pourquoi faire une repetion et entrer les info dans le planning et encore dans le schicht details?. le maxi de details doivent etre deja sur le baustelle kaste.,,,et ce n est que les informations complementaire qui doivent figurer dans le schichtdetail..quand on choisi eigentum der maßnahme ca ne fnctionne pas...Nummer der auftragsgeber , materiel der baustelle , teamdes tages doivent etre prise dan le baustellekaste ( la ou on einplannen...pas etre ecrit une deuxieme fois dans schichtsdetail),,si le eigentum der maßnahme est josan...tout doit aller chez josan ( personal , material , leistung usw..) si c est une fremdfirma tout es pour la fremdfirma..donc ce menu n a pas sa place..corrige et ameliore la dispositiion du baustellekaste et du schicht detail..il ya enormenemt de bug. » (01.10.2026, Wilfrid, CEO, avec une capture du menu Eigentum du Schicht-Detail : Maßnahme, Personal, Material et Leistung, chacun sur « unbekannt »)
+
+[→ (293) LE BAUSTELLENKASTEN PORTE LE MAXIMUM, LE SCHICHT-DETAIL NE GARDE QUE
+   LE COMPLÉMENTAIRE. Fenêtre « Schichtdetail et Baustellekaste
+   restructuration », branche schicht-kasten-6.
+   L'EIGENTUM DER MASSNAHME se pose UNE fois, au Baustellenkasten. Josan
+   entraîne Personal, Material et Leistung chez Josan ; Fremdfirma les
+   entraîne chez la Fremdfirma. Le menu à quatre lignes du Schicht-Detail est
+   retiré : il se lit seulement. La règle `tagEigentum` (lib/checkliste.js)
+   change en conséquence : le Kasten décide dès qu'il tranche, et une marque
+   de jour importée de la Dispo-Mappe ne parle que si le Kasten se tait. La
+   clause 254 qui faisait primer le jour tombe avec ce texte.
+   « CA NE FONCTIONNE PAS », mesuré : le choix s'enregistrait, mais choisir la
+   Maßnahme laissait Personal, Material et Leistung sur « unbekannt », et un
+   jour tranché au Schicht-Detail battait le Kasten.
+   LES NUMÉROS DU DONNEUR D'ORDRE, LE KUNDE ET LA VORLAGE se saisissent dans
+   un bloc neuf du Kasten, « Auftrag und Nachweis ». Le Kunde et l'A-Nummer se
+   lisent dans les jours du plan et ne se ressaisissent plus. Défaut trouvé en
+   chemin : l'écran LNW ne lisait PAS les numéros saisis au Schicht-Detail, un
+   numéro tapé n'arrivait donc jamais sur le Nachweis ; il les lit désormais.
+   LE MATÉRIEL DU NACHWEIS se lit dans le matériel planifié au Kasten
+   (`materialAusPlan`, lib/nachweis.js) : des jours qui se suivent font une
+   commande, sa quantité est la plus grande planifiée, le statut posé à la
+   main pour un jour reste possible. Le formulaire « Material hinzufügen » du
+   Schicht-Detail est retiré ; les lignes saisies là avant ce jour restent et
+   se nomment.
+   L'ÉQUIPE DU JOUR vient du Kasten ; au Schicht-Detail restent la Sakra du
+   jour et la lettre du gabarit, les contacts, les consignes, l'Einweisung,
+   l'Art der Arbeit, Betra et SiPla (Wortlaut 247) et les remarques.]
+
+« les notification sur les menu ne fonctionne plus.le code est il casser? » puis « en production, toutes les pastilles, vas-y corrige tout » et « pastille de notification..en production..sur le stagin j ai po verifier » (01.10.2026, Wilfrid, CEO)
+
+[→ (294) LES PASTILLES DU MENU COMPTENT LES CAS, ET LE TIRET GRIS PERMANENT
+   S'ÉTEINT. Commit 3cf66fca, poussé par la fenêtre 1, à mettre en ligne à la
+   prochaine bascule (la production portait cc63a545 au moment du commit).
+   Mesuré dans Node sur le vrai code, six profils : `zaehlerFuerMenue`
+   comptait les ENTRÉES de la file, si bien qu'une source qui ne rend qu'un
+   compte écrivait « 1 » pour sept Schichten non confirmées et « 1 » pour
+   quatre LN manquants ; et huit menus que la barre ne mesure pas portaient un
+   « — » gris permanent, sur l'entrée et sur son groupe. Le compteur additionne
+   désormais `anzahl`, et l'inconnu n'a plus de pastille (jamais « 0 » pour
+   autant ; l'infobulle garde « Nicht gemessen »).]
+
 « non laisse la db c est pas urgent » (01.10.2026, vers 14h00, Wilfrid, CEO, à la fenêtre 3, qui venait de recevoir son « oui prends la carte R1 à R17 » et l'avait commencée ; rapporté mot pour mot par la fenêtre 3 à la fenêtre 1, qui l'inscrit)
 
 [→ (295) LA CARTE DES RÉFORMES R1 À R17 N'EST PAS URGENTE ET SE LAISSE. Le
