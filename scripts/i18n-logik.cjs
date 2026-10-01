@@ -19,6 +19,13 @@ const CIBLE = path.resolve(__dirname, "..", "src", "i18n.auto.js");
 
 // de → [fr, en, tr, pl, ro]
 const T = {
+  // ---- 01.10.2026 · les deux gestes du Leistungsnachweis-Postfach (Wortlaut 266).
+  //  Ils sont emis par la porte du Postfach et rendus au Verlauf : sans ces cinq
+  //  langues ils sortaient en allemand chez un lecteur roumain, ce qui EST le
+  //  defaut K-1676. La semaine se clot DOCUMENTAIREMENT (les pieces sont rangees),
+  //  ce n est pas une cloture comptable, et les traductions le disent.
+  "Kalenderwoche dokumentarisch geschlossen": ["Semaine civile clôturée au plan documentaire", "Calendar week closed for documents", "Takvim haftası belge olarak kapatıldı", "Tygodzień kalendarzowy zamknięty dokumentacyjnie", "Săptămâna calendaristică închisă documentar"],
+  "Kalenderwoche wieder geöffnet": ["Semaine civile réouverte", "Calendar week reopened", "Takvim haftası yeniden açıldı", "Tygodzień kalendarzowy ponownie otwarty", "Săptămâna calendaristică redeschisă"],
   // ---- n°101 : la position d'une Zuordnung dans le temps ----
   "bevorstehend": ["à venir", "upcoming", "yaklaşan", "nadchodzące", "viitoare"],
   // ---- lib/befehle.metier.js — les actes métier et leurs conséquences ----
