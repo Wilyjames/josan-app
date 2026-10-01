@@ -59,6 +59,17 @@ export const TANK_PRUEFUNG_STANDARD = Object.freeze({
   tankAufmerksamkeitAbTagen: 2,
   tankHochAbEuro: 400,
   ruheHinweisAbTagenInFolge: 5,
+  // DÉCISION 47 du 01.10.2026 — LE REPOS D'UN PASSAGER.
+  // « Il se déclenche, à un seuil plus élevé que pour un conducteur, et sa
+  // phrase dit qu'il est passager. Trois heures de route par jour fatiguent
+  // un passager, mais pas comme celui qui tient le volant. Le supprimer
+  // nierait la fatigue, le garder identique prêterait au passager un volant
+  // qu'il n'a pas. Le seuil en jours est un paramètre, et son défaut est le
+  // double de celui du conducteur. »
+  // Le paramètre est le FACTEUR et non un second nombre de jours : ainsi,
+  // changer le seuil du conducteur déplace celui du passager avec lui, et
+  // les deux ne peuvent pas se contredire. Retour en arrière : poser 1.
+  ruheMitfahrerFaktor: 2,
 });
 
 export const TANK_PRUEFUNG_FELDER = Object.freeze(Object.keys(TANK_PRUEFUNG_STANDARD));
@@ -69,6 +80,7 @@ export const TANK_PARAM_TEXT = Object.freeze({
   tankAufmerksamkeitAbTagen: "Tankgeld-Hinweis ab (Tage)",
   tankHochAbEuro: "Tankgeld dringend ab (€ je Woche)",
   ruheHinweisAbTagenInFolge: "Ruhe-Hinweis ab (Tage täglich pendeln in Folge)",
+  ruheMitfahrerFaktor: "Ruhe-Hinweis für Mitfahrer: Faktor auf die Tage (Entscheidung 47)",
 });
 
 /** Les seuils lus dans les règles de la décision Unterkunft (la même clé,
@@ -304,19 +316,34 @@ export function planSignal({ proTag = null, planTage = 0, nachtSchicht = false,
   if (kostenQuelle === "mitfahrer" && t > 0)
     gruende.push("Mitfahrer: der Kraftstoff gehört zur Fahrt des Fahrers"
       + " — für ihn entsteht kein eigener Fahrtpreis");
-  const ruhe = !unterkunftVorhanden && t >= P.ruheHinweisAbTagenInFolge;
+  // DÉCISION 47 du 01.10.2026 — LE SEUIL DU PASSAGER EST PLUS HAUT, PAS ABSENT.
+  // « Trois heures de route par jour fatiguent un passager, mais pas comme
+  // celui qui tient le volant. Le supprimer nierait la fatigue, le garder
+  // identique prêterait au passager un volant qu'il n'a pas. » Le facteur est
+  // un paramètre (défaut 2), appliqué au seuil du conducteur : les deux
+  // seuils ne peuvent donc pas se contredire, et changer celui du conducteur
+  // déplace celui du passager avec lui.
+  const ruheSchwelle = kostenQuelle === "mitfahrer"
+    ? Math.max(1, Math.round(P.ruheHinweisAbTagenInFolge * (Number(P.ruheMitfahrerFaktor) || 1)))
+    : P.ruheHinweisAbTagenInFolge;
+  const ruhe = !unterkunftVorhanden && t >= ruheSchwelle;
   // 01.10.2026 — LE MOT JUSTE POUR UN PASSAGER. La clause 269 ④ parle de
   // celui qui CONDUIT (« un Mitarbeiter ne conduit pas du lundi au dimanche,
   // chaque jour, aller et retour »). Écrire « fahren » à un passager lui prête
-  // un volant qu'il n'a pas. Le signal se déclenche encore — les jours loin de
-  // chez lui sont les mêmes —, mais il dit ce qui est vrai. QUE ce signal
-  // doive se déclencher du tout pour un passager est une question de
-  // conception, posée à Wilfrid, pas tranchée ici.
+  // un volant qu'il n'a pas.
+  //
+  // LA QUESTION QUE CE COMMENTAIRE LAISSAIT OUVERTE EST TRANCHÉE. J'avais
+  // écrit ici « que ce signal doive se déclencher du tout pour un passager
+  // est une question de conception, posée à Wilfrid, pas tranchée ici ».
+  // Elle l'est : décision 47, « il se déclenche, à un seuil plus élevé que
+  // pour un conducteur, et sa phrase dit qu'il est passager ». Un commentaire
+  // qui dit « ouvert » quand c'est décidé est une fausse affirmation dans le
+  // code, et elle ferait hésiter la prochaine main.
   const alsMitfahrer = kostenQuelle === "mitfahrer";
   if (ruhe)
     gruende.push(alsMitfahrer
       ? `${t} Tage in Folge täglich hin und zurück, als Mitfahrer: er fährt nicht selbst,`
-        + " die Zeit von zu Hause weg bleibt dieselbe"
+        + ` die Zeit von zu Hause weg bleibt dieselbe (Schwelle für Mitfahrer: ${ruheSchwelle} Tage)`
       : (t >= 7
         ? `${t} Tage in Folge täglich hin und zurück: von Montag bis Sonntag fahren`
         : `${t} Tage in Folge täglich hin und zurück: Ruhe des Mitarbeiters prüfen`));
@@ -355,6 +382,10 @@ export function planSignal({ proTag = null, planTage = 0, nachtSchicht = false,
   ].filter(Boolean).join(" · ");
   return { aktiv, stark, stufe: !aktiv ? "keine" : (stark ? "hoch" : "hinweis"), kurz,
     mitfahrer: alsMitfahrer,
+    // Le seuil de repos RÉELLEMENT appliqué, rendu pour qu'un banc le juge et
+    // pour que l'écran puisse le dire. Un seuil qu'on ne peut pas lire ne se
+    // vérifie pas (décision 47).
+    ruheSchwelle,
     familien: [kosten ? "kosten" : null, ruhe ? "ruhe" : null].filter(Boolean),
     gruende, vergleich };
 }
