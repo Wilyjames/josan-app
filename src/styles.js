@@ -13854,4 +13854,43 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .ze-wo span{overflow-wrap:break-word;min-width:0}
 .ze-wo span::before{content:"→ "}
 /* ---- fin REDESIGN-311 · ZEITERFASSUNG OU ---- */
+/* == REDESIGN-311 · NACHWEIS, TROIS TABLEAUX EN CARTES AU TELEPHONE (fenetre 6, 01.10.2026) ==
+   Mesure de Wilfrid sur son telephone (Schicht-Detail, Kunde InfraGO) : Team des
+   Tages debordait, mots coupes, colonne Buchstabe hors champ. La regle generale
+   (.tbl-wrap table min-width:max-content sous 760 px) donne un defilement
+   horizontal dans une modale de 375 px. Sous 760 px, Team des Tages, Material
+   der Baustelle et So steht es auf dem Nachweis deviennent des cartes : une par
+   ligne, l intitule porte par data-label, plus rien ne depasse en largeur. */
+@media(max-width:760px){
+ .nw-sek .tbl-wrap.nw-karten{overflow:visible;max-height:none}
+ .nw-karten .nw-weg-zelle:empty{display:none}
+ .nw-karten table.tbl{min-width:0;width:100%}
+ .nw-karten .tbl,.nw-karten .tbl tbody,.nw-karten .tbl tr,.nw-karten .tbl td{display:block;width:auto}
+ .nw-karten .tbl thead{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}
+ .nw-karten .tbl tr{border:1px solid var(--linie);border-radius:var(--r-m);
+  background:var(--flaeche);padding:var(--sp-2) var(--sp-3);margin-bottom:var(--sp-2)}
+ .nw-karten .tbl td,.nw-karten .tbl tr:hover td{border:0;padding:var(--sp-1) 0;text-align:left;background:transparent}
+ .nw-karten .tbl td[data-label]{display:flex;align-items:center;justify-content:space-between;
+  flex-wrap:wrap;gap:var(--sp-1) var(--sp-3)}
+ .nw-karten .tbl td[data-label]::before{content:attr(data-label);flex:0 0 auto;
+  font-size:var(--t-mikro);font-weight:var(--fw-stark);text-transform:uppercase;
+  letter-spacing:.04em;color:var(--tx-muted)}
+ .nw-karten .tbl td[data-label]>*{min-width:0;overflow-wrap:break-word}
+ .nw-karten .tbl td[data-label]>.nw-mini{flex:1 0 100%;text-align:left}
+ .nw-karten .tbl td:first-child{padding-bottom:var(--sp-2);margin-bottom:var(--sp-1);
+  border-bottom:1px solid var(--linie-weich)}
+ .nw-karten .tbl td.nw-bem{display:block;max-width:none;white-space:normal}
+ .nw-karten .tbl td.nw-bem::before{display:block;margin-bottom:var(--sp-1)}
+ .nw-karten .nw-weg-zelle{display:flex;justify-content:flex-end}
+ .nw-karten .nw-buchstabe{width:6ch;min-width:6ch;text-align:center}
+ /* la carte n a pas de rayures : celles du tableau (lignes paires) marquaient
+    une carte sur deux d un fond gris sans raison */
+ .nw-karten .tbl tbody tr:nth-child(n) td{background:transparent}
+ .nw-karten .tbl td[data-label]>.chip-pick{flex:0 0 auto;width:auto;min-width:12ch;justify-content:center}
+ .nw-karten .tbl td[data-label]>.nw-vorschlag{flex:0 0 auto}
+ /* une colonne vide du formulaire reste vide sur le papier ; la carte le dit
+    par un tiret discret au lieu d un intitule sans valeur */
+ .nw-karten .tbl td.num[data-label]:empty::after{content:"–";color:var(--tx-muted)}
+}
+/* ---- fin REDESIGN-311 · NACHWEIS CARTES ---- */
 `;
