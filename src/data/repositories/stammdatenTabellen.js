@@ -398,6 +398,44 @@ export function ficheAusZeile(row) {
   return fiche;
 }
 
+/** LA LIGNE D'UN DEPART, et elle est la COPIE EXACTE de ce que
+ *  `uebernahme_stammdaten()` ecrit (migration 20260929004000, bloc ②).
+ *
+ *  POURQUOI A L'IDENTIQUE, et non « mieux ». Le deversement se rejoue avant
+ *  chaque bascule. Si l'application ecrivait un depart autrement que la
+ *  fonction SQL, le second passage du deversement CHANGERAIT la ligne — et
+ *  une recette qui change quelque chose au second passage n'est pas
+ *  idempotente, ce que la maison a deja paye deux fois. On copie donc la
+ *  regle du SQL, y compris sa convention de `getragene_felder` (`datum`, le
+ *  nom du champ DU REGISTRE, et non `austritt`, le nom de la colonne) : la
+ *  divergence est MESUREE et dite dans le rapport, elle n'est pas corrigee
+ *  d'un seul cote.
+ *
+ *  `sd_text` accepte toute chaine, y compris vide : un `personalnr: ""` du
+ *  registre entre donc en colonne et compte comme porte. Cette fonction fait
+ *  pareil, pour la meme raison. */
+export function austrittZeileBauen(ref, eintrag) {
+  const e = eintrag || {};
+  const name = typeof e.name === "string" ? e.name : null;
+  if (!clean(name)) throw new Error("austritt: name fehlt (" + ref + ")");
+  const genommen = ["name"];
+  const row = { source_key: maQuelle(ref), name, aktiv: false, planbar: false };
+  if (istNackterTag(e.datum)) { row.austritt = e.datum; genommen.push("datum"); }
+  for (const feld of ["personalnr", "steuerklasse", "vertrag"]) {
+    if (typeof e[feld] === "string") { row[feld] = e[feld]; genommen.push(feld); }
+  }
+  const rest = {};
+  for (const [k, v] of Object.entries(e)) if (!genommen.includes(k)) rest[k] = v;
+  row.weitere = Object.keys(rest).length ? rest : null;
+  row.getragene_felder = genommen;
+  return row;
+}
+
+/** Une personne qui part : sa ligne s'eteint, elle ne disparait pas. */
+export async function austrittZeileSchreiben(ref, eintrag) {
+  await zeileSchreiben("mitarbeiter", austrittZeileBauen(ref, eintrag), "source_key");
+}
+
 export function lohnsatzZeileBauen(z) {
   return {
     source_key: lohnsatzQuelle(z.ref, z.art, z.funktion),

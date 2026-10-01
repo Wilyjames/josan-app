@@ -12,6 +12,11 @@ export default {
     "Ein Schritt einer Handlungskette wartet auf eine Freigabe.": "Une étape d'une chaîne d'action attend une libération.",
     "Unterkunft und Fahrt für den Ersatz prüfen": "Vérifier l'hébergement et le trajet du remplaçant",
     "Kunden über den Personalwechsel informieren": "Informer le client du changement de personnel",
+    // 01.10.2026 · F3 (update 14) — le refus d'écriture nomme désormais la
+    // LIGNE, et une ligne de `lohn_funktionszusaetze` se dit par le nom de sa
+    // table (`lib/kollisionsText.js`, FESTE_TABELLEN). « Stundenlöhne » et
+    // « Mitarbeiter » existaient déjà ; celui-ci manquait.
+    "Funktionszuschläge": "Suppléments de fonction",
     "Korrektur gemeldet \u2014 Wirksamkeit pr\u00fcfen": "Correction déclarée — vérifier l'efficacité",
     "F\u00fcr einen festgestellten Mangel ist eine Korrektur gemeldet; dass sie gewirkt hat, hat noch niemand gepr\u00fcft.": "Une correction est déclarée pour un défaut constaté ; personne n'a encore vérifié qu'elle a agi.",
     "Ma\u00dfnahme zu einem Mangel ist \u00fcberf\u00e4llig": "Mesure liée à un défaut en retard",
@@ -10078,6 +10083,11 @@ export default {
     "Ein Schritt einer Handlungskette wartet auf eine Freigabe.": "A step of an action chain is waiting for a release.",
     "Unterkunft und Fahrt für den Ersatz prüfen": "Check accommodation and travel for the replacement",
     "Kunden über den Personalwechsel informieren": "Inform the customer about the staff change",
+    // 01.10.2026 · F3 (update 14) — le refus d'écriture nomme désormais la
+    // LIGNE, et une ligne de `lohn_funktionszusaetze` se dit par le nom de sa
+    // table (`lib/kollisionsText.js`, FESTE_TABELLEN). « Stundenlöhne » et
+    // « Mitarbeiter » existaient déjà ; celui-ci manquait.
+    "Funktionszuschläge": "Function supplements",
     "Korrektur gemeldet \u2014 Wirksamkeit pr\u00fcfen": "Correction reported — check effectiveness",
     "F\u00fcr einen festgestellten Mangel ist eine Korrektur gemeldet; dass sie gewirkt hat, hat noch niemand gepr\u00fcft.": "A correction has been reported for a recorded defect; nobody has yet checked that it worked.",
     "Ma\u00dfnahme zu einem Mangel ist \u00fcberf\u00e4llig": "Action for a defect is overdue",
@@ -20123,6 +20133,11 @@ export default {
     "Ein Schritt einer Handlungskette wartet auf eine Freigabe.": "Bir eylem zincirinin adımı onay bekliyor.",
     "Unterkunft und Fahrt für den Ersatz prüfen": "Yedek için konaklama ve yolculuğu kontrol et",
     "Kunden über den Personalwechsel informieren": "Müşteriyi personel değişikliği hakkında bilgilendir",
+    // 01.10.2026 · F3 (update 14) — le refus d'écriture nomme désormais la
+    // LIGNE, et une ligne de `lohn_funktionszusaetze` se dit par le nom de sa
+    // table (`lib/kollisionsText.js`, FESTE_TABELLEN). « Stundenlöhne » et
+    // « Mitarbeiter » existaient déjà ; celui-ci manquait.
+    "Funktionszuschläge": "Fonksiyon ek ödemeleri",
     "Korrektur gemeldet \u2014 Wirksamkeit pr\u00fcfen": "Düzeltme bildirildi — etkinliği kontrol et",
     "F\u00fcr einen festgestellten Mangel ist eine Korrektur gemeldet; dass sie gewirkt hat, hat noch niemand gepr\u00fcft.": "Tespit edilen bir eksiklik için düzeltme bildirildi; işe yaradığını henüz kimse kontrol etmedi.",
     "Ma\u00dfnahme zu einem Mangel ist \u00fcberf\u00e4llig": "Bir eksikliğe ilişkin önlem gecikti",
@@ -30168,6 +30183,11 @@ export default {
     "Ein Schritt einer Handlungskette wartet auf eine Freigabe.": "Krok łańcucha działań czeka na zatwierdzenie.",
     "Unterkunft und Fahrt für den Ersatz prüfen": "Sprawdź zakwaterowanie i dojazd zastępstwa",
     "Kunden über den Personalwechsel informieren": "Poinformuj klienta o zmianie personelu",
+    // 01.10.2026 · F3 (update 14) — le refus d'écriture nomme désormais la
+    // LIGNE, et une ligne de `lohn_funktionszusaetze` se dit par le nom de sa
+    // table (`lib/kollisionsText.js`, FESTE_TABELLEN). « Stundenlöhne » et
+    // « Mitarbeiter » existaient déjà ; celui-ci manquait.
+    "Funktionszuschläge": "Dodatki funkcyjne",
     "Korrektur gemeldet \u2014 Wirksamkeit pr\u00fcfen": "Zgłoszono korektę — sprawdź skuteczność",
     "F\u00fcr einen festgestellten Mangel ist eine Korrektur gemeldet; dass sie gewirkt hat, hat noch niemand gepr\u00fcft.": "Dla stwierdzonej wady zgłoszono korektę; nikt jeszcze nie sprawdził, czy zadziałała.",
     "Ma\u00dfnahme zu einem Mangel ist \u00fcberf\u00e4llig": "Działanie dotyczące wady jest zaległe",
@@ -40220,6 +40240,11 @@ export default {
     "Ein Schritt einer Handlungskette wartet auf eine Freigabe.": "Un pas al unui lanț de acțiuni așteaptă o aprobare.",
     "Unterkunft und Fahrt für den Ersatz prüfen": "Verifică cazarea și deplasarea înlocuitorului",
     "Kunden über den Personalwechsel informieren": "Informează clientul despre schimbarea de personal",
+    // 01.10.2026 · F3 (update 14) — le refus d'écriture nomme désormais la
+    // LIGNE, et une ligne de `lohn_funktionszusaetze` se dit par le nom de sa
+    // table (`lib/kollisionsText.js`, FESTE_TABELLEN). « Stundenlöhne » et
+    // « Mitarbeiter » existaient déjà ; celui-ci manquait.
+    "Funktionszuschläge": "Sporuri de funcție",
     "Korrektur gemeldet \u2014 Wirksamkeit pr\u00fcfen": "Corecție raportată — verifică eficacitatea",
     "F\u00fcr einen festgestellten Mangel ist eine Korrektur gemeldet; dass sie gewirkt hat, hat noch niemand gepr\u00fcft.": "Pentru o deficiență constatată s-a raportat o corecție; nimeni nu a verificat încă dacă a avut efect.",
     "Ma\u00dfnahme zu einem Mangel ist \u00fcberf\u00e4llig": "Măsura pentru o deficiență este în întârziere",
