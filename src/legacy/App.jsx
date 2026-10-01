@@ -330,6 +330,13 @@ import { unterkunftRepository, UNTERKUNFT_QK, maUnterkunftAm, maHausStatus,
   unterkunftZuordnungRepository, kapazitaetsBilanz,
   // n°254 : le terme du contrat ne se lit plus dans la fiche.
   unterkunftVertragRepository, vertragsHinweis } from "../modules/unterkunft/index.js";
+// Wortlaut 269 ③ et 273 ③ : le Wochenplan PRÉVIENT (⛽ à côté de la 🏠) quand
+// la route tous les jours coûte ou fatigue trop ; le même jugement que
+// l'onglet Unterkunft → Entscheidung, lu par ses fonctions, sans copie.
+import { wochenplanSignal } from "../modules/unterkunft/tankgeld.js";
+import { regelMitKraftstoff } from "../modules/unterkunft/entscheidung.js";
+import { unterkunftEntscheidungRegelnRepository } from "../modules/unterkunft/repository.js";
+import { kraftstoffRepository } from "../modules/kraftstoff/repository.js";
 import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, maFgStatusAm, kraftstoffKonflikte, FG_PROBLEM_EMPFAENGER } from "../modules/fahrgemeinschaft/index.js";
 import { schichtBereitschaft, BEREITSCHAFT_FARBE, BEREITSCHAFT_WORT } from "../lib/bereitschaft.js";
 // §5.2 : ce qui est PRÊT avant la Schicht, ce qui est COMPLET après.
@@ -5614,6 +5621,28 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // nicht notwendig. Le seuil de « loin » vient des Regeln réglables.
   const ukRegelnQ=useQuery({queryKey:["unterkunft","regeln"],queryFn:()=>unterkunftRegelnRepository.lesen()});
   const ukRegeln=ukRegelnQ.data||REGELN_STANDARD;
+  // Wortlaut 273 ③ (« le planning prévient, sans bloquer ») et concept du
+  // 30.09 §9 (« Le Wochenplan affiche un indicateur simple »). Les demandes de
+  // Tank par la MÊME clé que le Leitstand, les seuils et la règle par les
+  // mêmes portes que l'onglet Entscheidung, la distance par la matrice déjà
+  // lue plus haut (seulement relevée : une distance devinée ne juge pas).
+  // Un cache par rendu des données : un homme, une Baustelle, un jour.
+  const ukTankQ=useQuery({queryKey:["kraftstoff","leitstand"],queryFn:()=>kraftstoffRepository.leitstand()});
+  const ukEntRegelnQ=useQuery({queryKey:["unterkunft","entscheidung-regeln"],queryFn:()=>unterkunftEntscheidungRegelnRepository.lesen()});
+  const ukTankCache=useMemo(()=>new Map(),[data.weeks,ukTankQ.data,ukEntRegelnQ.data,distQ.data,data.stammdaten,ukQ.data]);
+  const tankSignalVon=(nmw,bName,bAdr,tagIso,uh)=>{
+    if(!nmw||!bName||!tagIso||!ukTankQ.isSuccess||!ukEntRegelnQ.isSuccess)return null;
+    const k=nmw+"\u0000"+bName+"\u0000"+tagIso;
+    if(ukTankCache.has(k))return ukTankCache.get(k);
+    const dist=bAdr?planungsDistanz(distanzMatrix,{art:MATRIX_ART.MA_BAU,von:startVon(nmw),nach:bAdr}):null;
+    const m=maByName(data.stammdaten,nmw);
+    const sig=wochenplanSignal({weeks:data.weeks,anfragen:(ukTankQ.data&&ukTankQ.data.anfragen)||[],
+      maId:(m&&m.id)||"",maName:nmw,baustelle:bName,tagIso,
+      kmEinfach:dist&&dist.rankfaehig?dist.km:null,
+      regeln:regelMitKraftstoff(ukEntRegelnQ.data,{verbrauchL100:+(data.stammdaten.verbrauch)||null,preisEurL:+(data.stammdaten.preis)||null}),
+      unterkunftVorhanden:uh?uh.unterkunft:null});
+    ukTankCache.set(k,sig);return sig;
+  };
   // n°149 : `andere_baustelle` en AMBRE — ni vert (tout va bien), ni rouge
   // (il manque un lit). Il en a un ; il est ailleurs. C'est un fait à voir,
   // pas une faute à sanctionner : un logement peut servir deux chantiers
@@ -8528,7 +8557,16 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                   {(()=>{const uh2=nmw&&dd?maUnterkunftAm(unterkuenfte,nmw,dd):null;
                     if(!uh2||unterkunftPasstZuBaustelle(uh2.unterkunft,title))return null;
                     return<span className="wchip amber" style={{marginLeft:3}}
-                      title={tt("Unterkunft gehört zu einer anderen Baustelle")}>⚠ {uh2.unterkunft.baustelle}</span>;})()}</td>
+                      title={tt("Unterkunft gehört zu einer anderen Baustelle")}>⚠ {uh2.unterkunft.baustelle}</span>;})()}
+                  {/* Wortlaut 269 ③ / 273 ③ : le planning PRÉVIENT. Un signe, ses
+                      raisons dans l'infobulle et en toutes lettres, aucun blocage ;
+                      la décision se prend dans Unterkunft → Entscheidung. */}
+                  {(()=>{const uh3=nmw&&dd?maUnterkunftAm(unterkuenfte,nmw,dd):null;
+                    const sig=tankSignalVon(nmw,title,b.addr,dd?isoDay(dd):"",uh3);
+                    if(!sig||!sig.aktiv)return null;
+                    return<span className={"wchip "+(sig.stufe==="hoch"?"red":"amber")} style={{marginLeft:3}}
+                      data-anker="wochenplan.unterkunft-pruefen"
+                      title={[tt("Tankgeld oder Unterkunft prüfen"),...sig.gruende].join(" · ")}>⛽ {tt("Unterkunft prüfen")}</span>;})()}</td>
                 <td className="c k2-auto"><input type="checkbox" checked={isX(pd.auto)} disabled={nurLesen&&!kannAuto} onChange={e=>setP(bi,pi,d,"auto",e.target.checked?"X":"")}/>{(()=>{
                   // Konzept FG §20 : Fahrer / Mitfahrer / Problem, à côté du Auto-Häkchen.
                   const c=fgChipVon(nmw,dd);
