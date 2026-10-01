@@ -13625,10 +13625,14 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .sd-phasec .sd-mehr{min-height:40px;font-size:var(--t-klein);font-weight:var(--fw-stark)}
 .sd-phasec .sd-hinweis{flex:1 1 100%}
 /* Les sections deviennent des cartes, rangées en deux colonnes au bureau. */
-.sd-raster{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-3);align-items:start}
-.sd-raster>.sd-sek{border:1px solid var(--linie-weich);border-radius:16px;
+/* Deux colonnes qui s'équilibrent d'elles-mêmes (multicolonne) : une carte
+   courte ne laisse plus de trou sous elle pendant que sa voisine continue
+   (remarque de regard de la fenêtre 1 sur « Eigentum »). Le Nachweis, large,
+   traverse les deux colonnes. */
+.sd-raster{display:block;columns:2;column-gap:var(--sp-3)}
+.sd-raster>.sd-sek{break-inside:avoid;margin:0 0 var(--sp-3);border:1px solid var(--linie-weich);border-radius:16px;
   padding:var(--sp-3) var(--sp-4) var(--sp-4);background:var(--flaeche-hoch);box-shadow:var(--sh-1);gap:var(--sp-2)}
-.sd-raster>.sd-nachweis{grid-column:1 / -1;order:10}
+.sd-raster>.sd-nachweis{column-span:all;margin-bottom:0}
 .sd-raster .sd-sek-h{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--t-klein);font-weight:var(--fw-zahl);
   letter-spacing:.06em;color:var(--tx-body);padding-bottom:var(--sp-2);border-bottom:1px solid var(--linie-weich)}
 .sd-zahl{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:22px;padding:0 7px;border-radius:999px;
@@ -13641,13 +13645,16 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .sd-raster .sd-neu .inp{min-height:var(--tap)}
 .sd-raster .sd-neu .btn-prim{min-height:var(--tap);padding:0 18px;border-radius:var(--r-knopf)}
 .sd-raster .sd-neu .btn-prim:disabled{background:var(--flaeche-tief);color:var(--tx-muted);border:1px solid var(--linie-weich);box-shadow:none;opacity:1}
-@media (max-width:1100px){.sd-raster{grid-template-columns:minmax(0,1fr)}}
+@media (max-width:1100px){.sd-raster{columns:1}}
 @media (max-width:600px){
   .modal-weit:has(.sd){width:100%;max-width:100%}
   .sd-kopf-t{flex:1 1 0;order:1}
   .sd-kopf .sd-x{order:2}
-  .sd-phasec{order:3;flex:1 1 100%;flex-wrap:nowrap;margin-left:0}
-  .sd-phasec .sd-mehr{flex:1 1 0;min-width:0;min-height:var(--tap);padding:0 var(--sp-2)}
+  /* Remarque de regard de la fenêtre 1 : les deux portes tiennent côte à
+     côte (mesuré : 161 + 100 + 8 px dans 299) ; une règle plus ancienne les
+     empilait en colonne. */
+  .sd-kopf .sd-phasec{order:3;flex:1 1 100%;flex-direction:row;flex-wrap:nowrap;margin-left:0}
+  .sd-phasec .sd-mehr{flex:1 1 max-content;min-width:0;min-height:var(--tap);padding:0 var(--sp-3);white-space:nowrap}
   .sd-raster>.sd-sek{border-radius:14px;padding:var(--sp-3)}
   .sd-raster .sd-neu{flex-direction:column;align-items:stretch}
   .sd-raster .sd-neu .btn-prim{width:100%}
