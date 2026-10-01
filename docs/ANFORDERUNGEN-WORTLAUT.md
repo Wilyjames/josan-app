@@ -6888,3 +6888,17 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    reçoivent chacun une main dès maintenant, et la carte R1 à R17 vient en
    dernier comme la clause 295 le dit. La fenêtre 1 lance ces missions sans
    attendre la bascule, les suit et les fusionne (clause 315).]
+
+« Tranche pour tt les question de ttes les fenetres »
+
+[→ (317) LA FENÊTRE 1 TRANCHE TOUTES LES QUESTIONS DE TOUTES LES FENÊTRES.
+   La clause 301 le disait pour les questions ouvertes ; celle-ci retire la
+   réserve que la fenêtre 1 gardait pour le droit et la conception : elle
+   tranche aussi celles-là, selon sa proposition, en l'écrivant dans
+   `docs/DECISIONS-21-57-TRANCHEES-2026-10-01.md` avec son prix et son
+   retour en arrière, et Wilfrid relit après coup. Les deux dernières
+   questions qui lui étaient encore posées sont tranchées à l'instant : la
+   capture avec deux noms réels restée dans l'histoire du dépôt (privé) n'est
+   pas réécrite, la règle du masque suffit pour la suite ; la phrase des
+   936 € rendue deux fois sur la Wirtschaft reste, parce qu'elle est une
+   garde de la clause 249.]
