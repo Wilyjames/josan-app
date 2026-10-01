@@ -9063,10 +9063,18 @@ input[type=month].inp{width:calc(15ch + 44px)}
    largeur minimale d un caractere. Les
    deux lignes sont TOUJOURS reservees : la barre garde sa hauteur quand la
    vue ouverte change, et les pictogrammes restent sur une meme ligne. Les
-   deux lignes restent un plafond : seul un libelle qui en demanderait
-   trois (quelques longues phrases en francais et en roumain) perd sa fin,
-   et il la perd en fin de seconde ligne, jamais au milieu de son premier
-   mot. La barre mesure 61,5 px et .mobbar-platz lui en reserve 64. */
+   deux lignes restent un plafond, et voici ce que ce plafond coute,
+   MESURE au navigateur le 01.10 a 375 px sur les 68 libelles du menu, dans
+   les six langues (408 mesures) : allemand 33 libelles sur une ligne, 34 sur
+   deux, UN seul qui en demanderait trois ou plus (« Notation &
+   Stellungnahme », quatre lignes) ; francais 29/39 et AUCUN ; anglais 39/29
+   et aucun ; turc 38/30 et aucun ; polonais 32/33 et deux (« Skrzynka
+   pocztowa pojazdu », « Dokumenty i zaswiadczenia ») ; roumain 34/32 et deux
+   (« Privire de ansamblu pe saptamani », « Procese-verbale de predare »).
+   Ces cinq-la perdent leur fin, en fin de seconde ligne, jamais au milieu de
+   leur premier mot ; rien dans la barre ne rend alors le nom entier, et c est
+   le reste que la clause 270 ③ accepte. La barre mesure 58 px une fois la
+   police chargee (61,8 px avant), et .mobbar-platz lui en reserve 64. */
 .mobbar button span{max-width:100%;overflow:hidden;white-space:normal;text-align:center;
  -webkit-hyphens:auto;hyphens:auto;overflow-wrap:break-word;
  display:-webkit-box;-webkit-box-orient:vertical;-webkit-line-clamp:2;
