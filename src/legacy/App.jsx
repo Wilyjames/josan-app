@@ -1662,7 +1662,14 @@ export default function App({account,onSignOut}={}){
     spiegelSchreiben("state:fuelwk",v,{vorher:fuelwk,anwenden:setFuelwkS});};
   const setLohnAb=(v)=>{setLohnAbS(v);spiegelSchreiben("state:lohnabschluss",v);};
   const setAbschluss=(v)=>{setAbschlussS(v);spiegelSchreiben("state:abschluss",v);};
-  const setQualis=(v)=>{setQualisS(v);spiegelSchreiben("state:qualis",v);};
+  // 01.10.2026 · LES TITRES ONT MAINTENANT UN LECTEUR PAR CACHE, DONC UN
+  //  ÉCRIVAIN QUI LE PRÉVIENT. L'écran de l'AKTE lit `["qualis"]` par sa propre
+  //  requête depuis que l'Audit-Probe juge les qualifications à la date des
+  //  prestations. Sans cette invalidation, un Schein ajouté ici n'apparaissait
+  //  là-bas qu'au balayage global des quinze secondes : « immédiatement » ne
+  //  veut pas dire « dans un quart de minute » (n°39).
+  const setQualis=(v)=>{setQualisS(v);spiegelSchreiben("state:qualis",v);
+    try{queryClient.invalidateQueries({queryKey:["qualis"]});}catch{/* hors React */}};
   const setRechnreg=(v)=>{setRechnregS(v);spiegelSchreiben("state:rechnreg",v);};
   const setLnState=(v)=>{setLnStateS(v);spiegelSchreiben("state:ln",v);};
   // ============================================================
