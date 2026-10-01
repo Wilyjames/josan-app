@@ -1,0 +1,201 @@
+// ============================================================
+//  QM3 · 01.10.2026 — L'ÜBERSICHT DU QUALITÄTSMANAGER, À DEUX ÉTAGES.
+//
+//  CE QUE WILFRID A DEMANDÉ, le 01.10 : « Il manque un module dans ce profil
+//  qui guide le Qualitatsmanager a avoir un übersicht general de tt ce qu il a
+//  a faire…il doit avoir en quelque sorte un Qm assistant ..qui le guide dans
+//  son analyse ». L'écran ne calcule rien de neuf : il RANGE la file unique
+//  dans les six espaces fonctionnels du §8 du concept.
+//
+//  UNIT — ce que le rangement tient tout seul :
+//   ① un monde non lu rend `null`, et jamais une liste vide ;
+//   ② chaque règle de la file est rangée, ou bien NOMMÉE comme non rangée —
+//      aucune ne se perd entre les deux ;
+//   ③ aucune règle n'habite deux espaces : un fait compterait double ;
+//   ④ un inconnu n'entre pas dans le compte des faits ouverts, et il reste
+//      attaché à l'espace dont la source s'est tue.
+//
+//  KETTE — ce que l'écran rend, et le défaut mesuré le jour même :
+//   ⑤ une pièce dont la source n'a pas répondu ne dit PLUS « rien n'est
+//      ouvert ». Mesuré au navigateur le 01.10 à 375 px :
+//      « Baustellenkontrollen » affichait zéro et la phrase « Gelesen: in
+//      diesem Raum steht nichts offen. » alors que sa seule règle,
+//      `kontrolle_offen`, n'avait pas été mesurée ;
+//   ⑥ le témoin positif : une pièce dont les sources ONT répondu et qui n'a
+//      rien d'ouvert dit bien « Gelesen » — sans quoi ⑤ passerait aussi sur un
+//      écran qui ne dirait plus jamais rien ;
+//   ⑦ les nombres vivent dans leur pastille, jamais dans une phrase.
+//
+//  CE QU'IL NE PROUVE PAS, ET IL LE DIT : un banc n'est pas un navigateur. Les
+//  rectangles de cet écran ont été mesurés à part, au navigateur, en 1440 et
+//  en 375 (docs/AUTOPILOT/REDESIGN-311/qm-uebersicht/MESURES.md) ; ici, rien
+//  n'est mesuré en pixels.
+//
+//  MONDE INVENTÉ : aucune source ne porte de fait, et aucun nom de personne
+//  ni de chantier n'entre dans ce banc.
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { renderToStaticMarkup } from "react-dom/server";
+import QmUebersicht from "../components/QmUebersicht.jsx";
+import { qmLage, QM_RAEUME, qmUngeordneteRegeln } from "../qmLage.js";
+import { ENTSCHEIDUNG_REGELN } from "../../../lib/entscheidungen.js";
+
+const JETZT = "2026-10-01T08:00:00.000Z";
+
+/** Un monde où TOUTES les sources ont répondu, et où une seule porte un fait.
+ *  `ohne` retire des clés : ce qui est retiré n'est pas vide, il est NON LU. */
+function welt(ohne = []) {
+  const w = {
+    jetzt: JETZT,
+    problemSchichten: [], lnFehlt: [], lnAbgelehnt2x: [], schichtUnbestaetigt: [],
+    kraftstoffOffen: 0, belegeFehlen: 0, maNichtPlanbar: 0, todosUeberfaellig: 0,
+    kontrolleOffen: [], abwesenheitOffen: [], materialNichtBereit: [],
+    unterkunftFehlt: [], berichtKritisch: [], todosBlockiert: [],
+    einweisungFehlt: [], akten: [],
+  };
+  for (const k of ohne) delete w[k];
+  return w;
+}
+
+const rendern = (w) => renderToStaticMarkup(
+  <QmUebersicht welt={w} profil="qm" onGehZu={() => {}} />);
+
+// ------------------------------------------------------------
+//  UNIT — LE RANGEMENT
+// ------------------------------------------------------------
+describe("① un monde non lu ne devient jamais un monde vide", () => {
+  it("sans monde, la Lage est nulle — l'écran dira « nicht gemessen »", () => {
+    expect(qmLage(null, { profil: "qm" })).toBeNull();
+    expect(qmLage(undefined, { profil: "qm" })).toBeNull();
+  });
+
+  it("avec un monde, elle existe et porte les six espaces du concept", () => {
+    const l = qmLage(welt(), { profil: "qm" });
+    expect(l).toBeTruthy();
+    expect(l.raeume.map((r) => r.code))
+      .toEqual(QM_RAEUME.map((r) => r.code));
+    expect(l.raeume).toHaveLength(6);
+  });
+});
+
+describe("② et ③ chaque règle est rangée une fois, ou nommée comme non rangée", () => {
+  it("aucune règle de la file ne se perd entre les deux listes", () => {
+    const rangees = new Set(QM_RAEUME.flatMap((r) => r.regeln));
+    const hors = new Set(qmUngeordneteRegeln());
+    const perdues = ENTSCHEIDUNG_REGELN
+      .map((r) => r.regel)
+      .filter((regel) => !rangees.has(regel) && !hors.has(regel));
+    expect(perdues, `règle(s) ni rangée(s) ni nommée(s) : ${perdues.join(", ")}`)
+      .toEqual([]);
+  });
+
+  it("le témoin : les deux listes ne sont pas vides, sinon la première passerait seule", () => {
+    expect(QM_RAEUME.flatMap((r) => r.regeln).length).toBeGreaterThan(10);
+    expect(ENTSCHEIDUNG_REGELN.length).toBeGreaterThan(10);
+  });
+
+  it("aucune règle n'habite deux espaces — un fait compterait double", () => {
+    const vu = new Map();
+    const doubles = [];
+    for (const r of QM_RAEUME)
+      for (const regel of r.regeln) {
+        if (vu.has(regel)) doubles.push(`${regel} (${vu.get(regel)} et ${r.code})`);
+        else vu.set(regel, r.code);
+      }
+    expect(doubles, doubles.join(" | ")).toEqual([]);
+  });
+});
+
+describe("④ un inconnu ne se déguise pas en zéro", () => {
+  // `einweisungFehlt` nourrit « Einsatzbereitschaft » et arrive sur la vue
+  // `plan`, que le Qualitätsmanager a : c'est donc une source qu'il VOIT, et
+  // dont on peut mesurer le silence sans sortir de son profil.
+  it("une source non lue ne monte pas dans le compte des faits ouverts", () => {
+    const l = qmLage(welt(["einweisungFehlt"]), { profil: "qm" });
+    const raum = l.raeume.find((r) => r.code === "einsatzbereitschaft");
+    expect(raum.offen).toBe(0);
+    expect(raum.eigeneStumme.length).toBeGreaterThan(0);
+    expect(raum.eigeneStumme.every((e) => e.nichtGemessen)).toBe(true);
+  });
+
+  it("et quand la source répond, l'espace n'a plus de muette", () => {
+    const raum = qmLage(welt(), { profil: "qm" })
+      .raeume.find((r) => r.code === "einsatzbereitschaft");
+    expect(raum.offen).toBe(0);
+    expect(raum.eigeneStumme).toEqual([]);
+  });
+});
+
+// ------------------------------------------------------------
+//  ⑧ CE QUE LA MESURE A TROUVÉ EN CHEMIN, ET QUI N'EST PAS À MOI À TRANCHER.
+//
+//  Pour le profil `qm`, la file retire TOUTES les règles de deux de ses six
+//  espaces : « Baustellenkontrollen » (`kontrolle_offen`) et
+//  « Qualifikationen » (`ma_nicht_planbar`, `nachweis_laeuft_ab`,
+//  `pflicht_vor_einsatz`) arrivent sur la vue `dokumente`, qui n'est pas dans
+//  sa liste. Ce sont pourtant les Aufgaben 2 et 3 du §8 du concept.
+//
+//  CE BANC NE DEMANDE PAS QU'ON LUI OUVRE LA VUE : qui a le droit est une
+//  décision de Wilfrid. Il demande seulement que l'écran ne fasse pas passer
+//  une porte fermée pour une journée calme. Le jour où la vue sera ouverte,
+//  `ohneQuelle` tombera tout seul et ce point suivra, sans retouche.
+// ------------------------------------------------------------
+describe("⑧ un espace hors de portée se nomme, il ne se tait pas", () => {
+  it("les espaces sans aucune source visible par le profil sont nommés", () => {
+    const l = qmLage(welt(), { profil: "qm" });
+    const hors = l.raeume.filter((r) => r.ohneQuelle).map((r) => r.code);
+    expect(hors, "aucun espace hors de portée : la mesure du 01.10 disait le contraire")
+      .toContain("kontrollen");
+    expect(hors).toContain("qualifikationen");
+  });
+
+  it("TÉMOIN POSITIF — un profil qui VOIT ces règles n'a aucun espace hors de portée", () => {
+    const l = qmLage(welt(), { profil: "master" });
+    expect(l.raeume.filter((r) => r.ohneQuelle).map((r) => r.code)).toEqual([]);
+  });
+
+  it("l'écran le dit avec ses mots, et pas avec ceux du calme", () => {
+    const html = rendern(welt());
+    expect(html).toContain('data-anker="qm.raum.ohne-quelle"');
+  });
+});
+
+// ------------------------------------------------------------
+//  KETTE — L'ÉCRAN
+// ------------------------------------------------------------
+describe("⑤ et ⑥ un zéro et un inconnu ne se disent pas avec la même phrase", () => {
+  it("source muette : l'écran dit qu'il n'a PAS lu, et nomme la source", () => {
+    const html = rendern(welt(["einweisungFehlt"]));
+    expect(html).toContain('data-anker="qm.raum.ungelesen"');
+    expect(html).toContain('data-anker="qm.raum.stumm-liste"');
+  });
+
+  it("TÉMOIN POSITIF — sources lues et rien d'ouvert : l'écran dit « Gelesen »", () => {
+    const html = rendern(welt());
+    expect(html, "l'écran ne dit plus jamais qu'il a lu")
+      .toContain('data-anker="qm.raum.leer"');
+  });
+
+  it("l'écran existe vraiment, avec ses six pièces et son en-tête", () => {
+    const html = rendern(welt());
+    expect(html).toContain('data-anker="qm.schirm"');
+    expect(html).toContain('data-anker="qm.kopf"');
+    expect([...html.matchAll(/data-anker="qm\.raum"/g)]).toHaveLength(6);
+  });
+
+  it("sans monde, l'écran écrit « nicht gemessen » et ne montre aucune pièce", () => {
+    const html = renderToStaticMarkup(<QmUebersicht welt={null} profil="qm" />);
+    expect(html).toContain("nicht gemessen");
+    expect(html).not.toContain('data-anker="qm.raum"');
+  });
+});
+
+describe("⑦ un nombre vit dans sa pastille, jamais dans une phrase", () => {
+  it("aucune phrase d'espace ne porte de chiffre", () => {
+    const html = rendern(welt(["einweisungFehlt"]));
+    const phrases = [...html.matchAll(/class="qmu-raum-s"[^>]*>([^<]*)</g)].map((m) => m[1]);
+    expect(phrases.length, "les phrases ont disparu de l'écran").toBe(6);
+    for (const p of phrases)
+      expect(/\d/.test(p), `« ${p} » porte un nombre dans une phrase`).toBe(false);
+  });
+});

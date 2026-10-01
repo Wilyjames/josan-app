@@ -26,7 +26,8 @@
 //  tel et il ne compte pas comme une tâche ouverte : il compte comme une
 //  source qui n'a pas répondu, et l'espace le dit avec ses mots.
 // ============================================================
-import { entscheidungenFuer, ENTSCHEIDUNG_REGELN } from "../../lib/entscheidungen.js";
+import { entscheidungenFuer, ENTSCHEIDUNG_REGELN, zielFuer } from "../../lib/entscheidungen.js";
+import { ansichtenVon } from "../../lib/roles.js";
 
 /** Les six espaces fonctionnels du §8 du concept, dans son ordre, avec les
  *  Aufgaben du §2 qu'ils servent. Les libellés sont ceux du concept. */
@@ -122,7 +123,12 @@ export function qmUngeordneteRegeln() {
  */
 export function qmLage(welt, { profil = "qm" } = {}) {
   if (!welt || typeof welt !== "object") return null;
-  const alle = entscheidungenFuer(text(profil) || "qm", welt);
+  const prof = text(profil) || "qm";
+  const alle = entscheidungenFuer(prof, welt);
+  // La MEME source de verite que la file : la vue d'arrivee de la regle pour
+  // ce profil, et la liste de vues que la matrice lui donne. Rien n'est
+  // recopie ici.
+  const erreichbar = new Set(ansichtenVon(prof));
 
   const parRaum = new Map(QM_RAEUME.map((r) => [r.code, []]));
   const stumme = [];
@@ -140,10 +146,33 @@ export function qmLage(welt, { profil = "qm" } = {}) {
     // L'espace de la qualité des données prend les sources muettes : elles
     // SONT sa matière, et non un défaut de mesure de l'écran.
     const stummeHier = r.nimmtStumme ? stumme : [];
+    // 01.10.2026 · QM3 — MESURÉ À L'ÉCRAN, ET CORRIGÉ LE JOUR MÊME.
+    //  « Baustellenkontrollen » affichait zéro et la phrase « Gelesen: in
+    //  diesem Raum steht nichts offen. » alors que sa SEULE règle,
+    //  `kontrolle_offen`, n'avait pas été mesurée : la phrase affirmait une
+    //  lecture qui n'avait pas eu lieu. Chaque espace sait donc désormais
+    //  lesquelles de SES PROPRES sources se sont tues. Elles restent comptées
+    //  une seule fois dans `offen` — elles n'y entrent pas du tout.
+    const eigeneStumme = stumme.filter((e) => RAUM_JE_REGEL.get(e.regel) === r.code);
+    // 01.10.2026 · QM3 — UN ESPACE SANS AUCUNE SOURCE VISIBLE PAR CE PROFIL
+    //  NE DIT PAS « rien n'est ouvert ». Mesuré le 01.10 : pour le
+    //  Qualitätsmanager, les trois règles de « Qualifikationen » et la seule
+    //  de « Baustellenkontrollen » visent la vue `dokumente`, qui n'est pas
+    //  dans sa liste ; la file les lui retire donc TOUTES, et ces deux espaces
+    //  du §8 du concept restaient vides quoi qu'il arrive. Un écran qui
+    //  afficherait là « rien n'est ouvert » dirait du droit qu'il est du
+    //  calme. L'écran le nomme ; QUI A LE DROIT RESTE À WILFRID.
+    const quellen = r.regeln.filter((regel) => erreichbar.has(zielFuer(regel, prof)));
     return {
       code: r.code, wort: r.wort, satz: r.satz, aufgaben: r.aufgaben,
       fakten,
       stumm: stummeHier,
+      eigeneStumme,
+      // Les règles de cet espace que la file peut encore montrer a CE profil.
+      // Vide : l'espace est hors de sa portée, ce qui n'est pas un zéro.
+      quellen,
+      ohneQuelle: quellen.length === 0 && !r.nimmtStumme,
+      nimmtStumme: !!r.nimmtStumme,
       // Le compte des faits OUVERTS. Un inconnu n'y entre pas : il a sa propre
       // ligne, parce qu'une source qui se tait n'est pas une tâche faite.
       offen: fakten.length,

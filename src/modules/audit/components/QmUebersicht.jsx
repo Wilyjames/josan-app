@@ -96,8 +96,14 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
                   <div className="qmu-raum-kopf">
                     <b className="qmu-raum-t">{tt(r.wort)}</b>
                     <span className="qmu-z" data-anker="qm.raum.offen">{r.offen}</span>
-                    {r.ungemessen
-                      ? <span className="qmu-z qmu-z-stumm" data-anker="qm.raum.stumm">{r.ungemessen}</span>
+                    {/* 01.10.2026 · QM3 — LA PASTILLE POINTILLÉE EST CELLE DE
+                        L'ESPACE. Elle portait la silence de la maison entière
+                        (et donc zéro partout sauf dans un espace) ; elle porte
+                        maintenant les sources de CET espace qui n'ont pas
+                        répondu, pour que son zéro ne passe pas pour un calme. */}
+                    {(r.nimmtStumme ? r.ungemessen : r.eigeneStumme.length)
+                      ? <span className="qmu-z qmu-z-stumm" data-anker="qm.raum.stumm">
+                        {r.nimmtStumme ? r.ungemessen : r.eigeneStumme.length}</span>
                       : null}
                   </div>
                   <p className="qmu-raum-s">{tt(r.satz)}</p>
@@ -114,12 +120,26 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
                     ? <ul className="qmu-liste">
                       {r.fakten.map((e) => <Fakt key={e.id} e={e} onGehZu={onGehZu} />)}
                     </ul>
-                    : <p className="qmu-leer" data-anker="qm.raum.leer">
-                      {tt("Gelesen: in diesem Raum steht nichts offen.")}</p>}
-                  {r.ungemessen
+                    /* UN ZÉRO ET UN INCONNU NE SE DISENT PAS AVEC LA MÊME
+                       PHRASE. Si les sources de l'espace se sont tues, l'écran
+                       le dit ; il ne déclare pas une lecture qu'il n'a pas
+                       faite. Mesuré le 01.10 sur « Baustellenkontrollen ». */
+                    : r.ohneQuelle
+                      /* NI UN ZÉRO NI UN INCONNU : UN ESPACE HORS DE PORTÉE.
+                         Aucune règle de cet espace n'arrive sur une vue de ce
+                         profil. Le dire est la seule forme honnête ; l'ouvrir
+                         serait une décision de droit, et elle est à Wilfrid. */
+                      ? <p className="qmu-leer" data-anker="qm.raum.ohne-quelle">
+                        {tt("Keine Quelle für dieses Profil: dieser Raum wird von keiner sichtbaren Regel gespeist.")}</p>
+                      : r.eigeneStumme.length
+                        ? <p className="qmu-leer" data-anker="qm.raum.ungelesen">
+                          {tt("Nicht gelesen: die Quellen dieses Raums haben nicht geantwortet.")}</p>
+                        : <p className="qmu-leer" data-anker="qm.raum.leer">
+                          {tt("Gelesen: in diesem Raum steht nichts offen.")}</p>}
+                  {(r.nimmtStumme ? r.stumm : r.eigeneStumme).length
                     ? <div className="qmu-stumm" data-anker="qm.raum.stumm-liste">
                       <span className="qmu-stumm-t">{tt("Quellen ohne Antwort")}</span>
-                      {r.stumm.map((e) => (
+                      {(r.nimmtStumme ? r.stumm : r.eigeneStumme).map((e) => (
                         <span key={e.id} className="qmu-stumm-p" data-anker="qm.stumm.punkt"
                           data-regel={e.regel}>{tt(e.text)}</span>
                       ))}

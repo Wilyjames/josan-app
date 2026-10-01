@@ -14305,7 +14305,16 @@ input[type=month].inp{width:calc(15ch + 44px)}
 @media(max-width:430px){
  /* UNE colonne, et le geste au pouce prend la ligne. */
  .qmu-raeume{grid-template-columns:1fr}
- .qmu-f{flex-direction:column;align-items:stretch}
+ /* 01.10.2026 . QM3 — MESURE AU TELEPHONE, 375 px : LE RENVOI A LA LIGNE
+    D UNE COLONNE RENVOIE A LA COLONNE SUIVANTE. La regle de base porte
+    flex-wrap:wrap pour la disposition en LIGNE ; en passant en colonne, ce
+    wrap-la ne descend pas le contenu, il ouvre une DEUXIEME COLONNE a cote.
+    Mesure : le nom du chantier et le bouton Offnen etaient poses a 502 px
+    dans une carte qui finit a 365, donc hors du cadre et hors d atteinte du
+    pouce, sans meme une barre de defilement pour le dire. En colonne, le
+    renvoi se coupe, et la base d un enfant ne commande plus sa hauteur. */
+ .qmu-f{flex-direction:column;align-items:stretch;flex-wrap:nowrap}
+ .qmu-f-t,.qmu-f-n,.qmu-f-ic{flex:0 0 auto;max-width:100%}
  .qmu-btn{width:100%}
 }
 

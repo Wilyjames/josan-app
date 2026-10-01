@@ -34,6 +34,7 @@
 import { useCallback, useMemo, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
+import DatumFeld from "../../../components/DatumFeld.jsx";
 import { darfSchreiben, SCHREIB_BEREICHE } from "../../../lib/roles.js";
 import {
   nichtkonformitaetenRepository as REGISTER, NK_QK, NK_HERKUNFT, NK_SCHWERE,
@@ -432,7 +433,13 @@ function Feld({ label, children, anker = null }) {
   );
 }
 
-function PanelRahmen({ anker, titel, busy, onAbbrechen, onSenden, senden, kannSenden = true, children }) {
+// 01.10.2026 · QM3 — UN BOUTON QUI REFUSE DIT POURQUOI (S38).
+//  Le panneau posait `disabled={busy || !kannSenden}` sans un mot : l'écran
+//  gelait le bouton et laissait le lecteur chercher lequel de ses champs
+//  manquait. Chaque appelant nomme donc son motif, et le motif n'apparaît que
+//  pour le refus de RÈGLE : l'attente d'un envoi en cours (`busy`) est
+//  passagère, et une attente n'est pas un refus.
+function PanelRahmen({ anker, titel, busy, onAbbrechen, onSenden, senden, kannSenden = true, grund = "", children }) {
   return (
     <div className="nk-panel" data-anker={anker}>
       <b className="nk-panel-t">{tt(titel)}</b>
@@ -441,7 +448,8 @@ function PanelRahmen({ anker, titel, busy, onAbbrechen, onSenden, senden, kannSe
         <button type="button" className="nk-btn" onClick={onAbbrechen} disabled={busy}
           data-anker="nk.panel.abbrechen">{tt("Abbrechen")}</button>
         <button type="button" className="nk-btn nk-btn-stark" onClick={onSenden}
-          disabled={busy || !kannSenden} data-anker="nk.panel.senden">{tt(senden)}</button>
+          disabled={busy || !kannSenden} title={kannSenden ? "" : tt(grund)}
+          data-anker="nk.panel.senden">{tt(senden)}</button>
       </div>
     </div>
   );
@@ -466,7 +474,7 @@ function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrechen, on
     return (
       <PanelRahmen anker="nk.panel.bewerten" titel="Bewerten" senden="Bewertung festhalten"
         busy={busy} onAbbrechen={onAbbrechen}
-        kannSenden={!!schwere && wesentlich !== ""}
+        kannSenden={!!schwere && wesentlich !== ""} grund="Schwere und Wesentlichkeit fehlen."
         onSenden={() => onPorte("bewerten", {
           id, schwere, wesentlich: wesentlich === "ja", begruendung,
         })}>
@@ -495,6 +503,7 @@ function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrechen, on
     return (
       <PanelRahmen anker="nk.panel.sofort" titel="Sofortmaßnahme" senden="Festhalten"
         busy={busy} onAbbrechen={onAbbrechen} kannSenden={!!eins.trim()}
+        grund="Das Feld ist noch leer."
         onSenden={() => onPorte("sofortmassnahme", { id, text: eins })}>
         <Feld label="Was wurde sofort getan?" anker="nk.panel.sofort-text">
           <textarea className="nk-inp" rows={2} value={eins} onChange={(e) => setEins(e.target.value)} />
@@ -507,6 +516,7 @@ function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrechen, on
     return (
       <PanelRahmen anker="nk.panel.ursache" titel="Ursachenanalyse" senden="Ursachen festhalten"
         busy={busy} onAbbrechen={onAbbrechen} kannSenden={warum.some((w) => w.trim())}
+        grund="Keine Ursache genannt."
         onSenden={() => onPorte("ursacheFesthalten", {
           id, warum: warum.map((w) => w.trim()).filter(Boolean), ergebnis,
         })}>
@@ -529,6 +539,7 @@ function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrechen, on
       <PanelRahmen anker="nk.panel.massnahme" titel="Maßnahme hinzufügen" senden="Maßnahme festhalten"
         busy={busy} onAbbrechen={onAbbrechen}
         kannSenden={!!eins.trim() && !!verantwortlich.trim() && !!frist}
+        grund="Maßnahme, Verantwortlicher oder Frist fehlt."
         onSenden={() => onPorte("massnahmeHinzufuegen", {
           id, art, text: eins, verantwortlich, frist,
         })}>
@@ -548,7 +559,12 @@ function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrechen, on
           </datalist>
         </Feld>
         <Feld label="Frist" anker="nk.panel.frist">
-          <input className="nk-inp" type="date" value={frist} onChange={(e) => setFrist(e.target.value)} />
+          {/* 01.10.2026 · QM3 — LA DATE PASSE PAR LE CHAMP DE LA MAISON.
+              J'avais posé un `input` de date nu : il rend le calendrier du
+              navigateur, qui n'affiche ni la forme allemande ni le repli des
+              appareils qui n'ont pas ce type. DatumFeld est le seul endroit du
+              dépôt où une date se saisit, et la chaîne du banc le tient. */}
+          <DatumFeld className="nk-inp" value={frist} onChange={(e) => setFrist(e.target.value)} />
         </Feld>
       </PanelRahmen>
     );
@@ -573,6 +589,7 @@ function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrechen, on
     return (
       <PanelRahmen anker="nk.panel.zuruecknehmen" titel="Maßnahme zurückziehen" senden="Zurückziehen"
         busy={busy} onAbbrechen={onAbbrechen} kannSenden={!!eins.trim()}
+        grund="Das Feld ist noch leer."
         onSenden={() => onPorte("massnahmeZurueckziehen", { id, massnahmeId, grund: eins })}>
         <Feld label="Grund" anker="nk.panel.ruecknahmegrund">
           <textarea className="nk-inp" rows={2} value={eins} onChange={(e) => setEins(e.target.value)} />
@@ -585,6 +602,7 @@ function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrechen, on
     return (
       <PanelRahmen anker="nk.panel.wirksamkeit" titel="Wirksamkeit prüfen" senden="Prüfung festhalten"
         busy={busy} onAbbrechen={onAbbrechen} kannSenden={wirksam !== "" && !!nachweis.trim()}
+        grund="Urteil oder Nachweis fehlt."
         onSenden={() => onPorte("wirksamkeitPruefen", {
           id, wirksam: wirksam === "ja", nachweis, text: eins,
         })}>
@@ -625,6 +643,7 @@ function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrechen, on
     return (
       <PanelRahmen anker="nk.panel.wiedereroeffnen" titel="Wieder öffnen" senden="Wieder öffnen"
         busy={busy} onAbbrechen={onAbbrechen} kannSenden={!!eins.trim()}
+        grund="Das Feld ist noch leer."
         onSenden={() => onPorte("wiedereroeffnen", { id, grund: eins })}>
         <Feld label="Grund" anker="nk.panel.oeffnungsgrund">
           <textarea className="nk-inp" rows={2} value={eins} onChange={(e) => setEins(e.target.value)} />
@@ -665,6 +684,7 @@ function ErfassenPanel({ baustellen, mitarbeiter, busy, onAbbrechen, onErfassen 
     <PanelRahmen anker="nk.panel.erfassen" titel="Abweichung erfassen" senden="Erfassen"
       busy={busy} onAbbrechen={onAbbrechen}
       kannSenden={!!herkunft && !!titel.trim() && !!zielId.trim()}
+      grund="Herkunft, Titel oder Ziel fehlt."
       onSenden={() => onErfassen({
         herkunft, ziel: { art: zielArt, id: zielId, bezeichnung }, titel, beschreibung,
       })}>
