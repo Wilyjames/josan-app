@@ -300,7 +300,10 @@ function aufgabeVon(e, profil, aufschub) {
     abschluss: bedingung,
     abschlussFehlt: !bedingung,
     // Le contexte du fait, tel que la file le porte. Rien n'est recalculé.
-    baustelle: e.baustelle, sid: e.sid, tag: e.tag, beginn: e.beginn,
+    // 01.10.2026 · clause 311 — `wochentag` voyage à côté de `tag`, et non
+    // dedans : une date est une date, un jour de semaine est un mot.
+    baustelle: e.baustelle, sid: e.sid, tag: e.tag, wochentag: e.wochentag,
+    beginn: e.beginn,
     person: e.person, grund: e.grund, stand: e.stand,
     anzahl: e.anzahl, objekte: e.objekte, betroffen: e.betroffen,
     nichtGemessen: e.nichtGemessen === true,
