@@ -6663,3 +6663,29 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    pastilles du menu) est en route dans la bascule de la fenêtre 6 et dans la
    source des absences posée par la fenêtre 1 ; elle n'est pas encore en
    ligne, et la fenêtre 1 le dit au lieu de le laisser croire.]
+
+« synchronise toi avec la fenetre principal » ; « tout ce qui a été programmé depuis lundi doit être responsive au téléphone, plus les polices, les CSS cassés et les formatages hors d'ordre » ; puis, avec une capture du Baustellen-Postfach au téléphone : « Ca par exemple c est une honte » et « il y a tellement d endroit dans l app avec le meme defaut... c est deprimant » (01.10.2026, vers 14h30 à l'horloge de la machine, Wilfrid, CEO, à la fenêtre 3, rapporté mot pour mot par elle à la fenêtre 1, qui l'inscrit)
+
+[→ (308) CE QUI PARAÎT SOIXANTE ENDROITS EST UNE LIGNE, ET UN INSTRUMENT LA
+   TROUVERA PARTOUT. La capture montre une phrase du Baustellen-Postfach
+   écrasée en une colonne d'un caractère, coupée au milieu des mots, pendant
+   que les deux boutons voisins gardent toute leur largeur. Cause mesurée par
+   la fenêtre 3 dans `src/styles.js` ligne 372 : `.grow{flex:1}` puis
+   `.drow .grow{min-width:0}`. Posé le 04.09 pour qu'un nom de fichier sans
+   espace ne déborde plus, ce plancher à zéro laisse la colonne de texte se
+   comprimer jusqu'à une lettre dès que ses voisins sont larges ; jugé sur un
+   nom de fichier, jamais sur une phrase. Trente et un composants emploient
+   `.drow`, deux cent soixante et onze `grow` : un seul défaut, vu partout.
+   La correction, une ligne, écrite par la fenêtre 3 avec son banc hors ligne
+   et son témoin positif : `.drow .grow{min-width:min(100%,18ch);overflow-wrap:anywhere}`,
+   qui garde l'acquis du 04.09 et retire le défaut. Puis l'instrument
+   `scripts/v10/gardes/flex-zeilen-sweep.mjs`, à côté du Gate Sweep : il
+   balaye la source, ligne flex par ligne flex, texte voisin d'un bouton sans
+   plancher et largeurs fixes dans un conteneur flexible, et rend une liste
+   par composant et un registre, sans corriger et sans dire « vert » pour ce
+   qu'il ne regarde pas. La fenêtre 4 prouve ensuite à l'écran, 375 et 320 px,
+   avant et après. Ce que la clause 307 ordonne pour tout ce qui est modifié
+   depuis lundi s'exécute par cette mesure et non à l'œil, et les quatre
+   bancs responsive et cascade de la maison, verts, ne regardaient pas
+   l'intérieur d'une ligne flex : un vert qui ne regarde pas l'endroit du
+   défaut n'est pas un vert.]
