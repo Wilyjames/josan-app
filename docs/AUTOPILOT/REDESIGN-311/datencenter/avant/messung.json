@@ -1,0 +1,289 @@
+{
+ "ecran": "datencenter",
+ "phase": "avant",
+ "gemessenAm": "2026-10-01T16:54:11.567Z",
+ "breiten": {
+  "375": {
+   "lauf1": {
+    "breite": 375,
+    "hscroll": false,
+    "hoehe": 10601,
+    "doppelRollen": 0,
+    "doppelRollenBeispiele": [],
+    "ueberlauf": 4,
+    "defileurs": 1,
+    "ueberlaufBeispiele": [
+     {
+      "el": "div.table-scroll.tbl-karten",
+      "um": 9,
+      "defileur": true
+     },
+     {
+      "el": "table.tbl",
+      "um": 9,
+      "defileur": false
+     },
+     {
+      "el": "tbody",
+      "um": 9,
+      "defileur": false
+     },
+     {
+      "el": "tr",
+      "um": 10,
+      "defileur": false
+     },
+     {
+      "el": "td.b",
+      "um": 22,
+      "defileur": false
+     }
+    ],
+    "ziele": 150,
+    "zieleUnter44": 0,
+    "zieleBeispiele": [],
+    "woerterGeschnitten": 0,
+    "woerterBeispiele": [],
+    "senkrecht": 0,
+    "senkrechtBeispiele": [],
+    "pastillesFendues": 0,
+    "anker": 0,
+    "btnPrim": 0,
+    "hilfenRepliees": 0,
+    "hilfenPermanent": 1,
+    "hilfenHoehe": 161,
+    "ersteDatenzeileAb": 1159
+   },
+   "lauf2": {
+    "breite": 375,
+    "hscroll": false,
+    "hoehe": 10601,
+    "doppelRollen": 0,
+    "doppelRollenBeispiele": [],
+    "ueberlauf": 4,
+    "defileurs": 1,
+    "ueberlaufBeispiele": [
+     {
+      "el": "div.table-scroll.tbl-karten",
+      "um": 9,
+      "defileur": true
+     },
+     {
+      "el": "table.tbl",
+      "um": 9,
+      "defileur": false
+     },
+     {
+      "el": "tbody",
+      "um": 9,
+      "defileur": false
+     },
+     {
+      "el": "tr",
+      "um": 10,
+      "defileur": false
+     },
+     {
+      "el": "td.b",
+      "um": 22,
+      "defileur": false
+     }
+    ],
+    "ziele": 150,
+    "zieleUnter44": 0,
+    "zieleBeispiele": [],
+    "woerterGeschnitten": 0,
+    "woerterBeispiele": [],
+    "senkrecht": 0,
+    "senkrechtBeispiele": [],
+    "pastillesFendues": 0,
+    "anker": 0,
+    "btnPrim": 0,
+    "hilfenRepliees": 0,
+    "hilfenPermanent": 1,
+    "hilfenHoehe": 161,
+    "ersteDatenzeileAb": 1159,
+    "fegen": {
+     "von": 280,
+     "bis": 375,
+     "largeursFautives": 96,
+     "premieres": [
+      {
+       "b": 280,
+       "ueber": 8,
+       "coupe": 6
+      },
+      {
+       "b": 281,
+       "ueber": 8,
+       "coupe": 6
+      },
+      {
+       "b": 282,
+       "ueber": 6,
+       "coupe": 6
+      },
+      {
+       "b": 283,
+       "ueber": 6,
+       "coupe": 6
+      },
+      {
+       "b": 284,
+       "ueber": 6,
+       "coupe": 6
+      },
+      {
+       "b": 285,
+       "ueber": 6,
+       "coupe": 6
+      },
+      {
+       "b": 286,
+       "ueber": 6,
+       "coupe": 6
+      },
+      {
+       "b": 287,
+       "ueber": 6,
+       "coupe": 6
+      }
+     ]
+    }
+   },
+   "einig": true
+  },
+  "1440": {
+   "lauf1": {
+    "breite": 1440,
+    "hscroll": false,
+    "hoehe": 1059,
+    "doppelRollen": 1,
+    "doppelRollenBeispiele": [
+     "div.table-scroll.tbl-karten 558/1599px"
+    ],
+    "ueberlauf": 1,
+    "defileurs": 0,
+    "ueberlaufBeispiele": [
+     {
+      "el": "select.inp.sm",
+      "um": 13,
+      "defileur": false
+     }
+    ],
+    "ziele": 150,
+    "zieleUnter44": 149,
+    "zieleBeispiele": [
+     "button.btn-ghost.sm.no-print.dz-kopf 36.0px",
+     "button.btn-ghost.sm.no-print.dz-kopf 36.0px",
+     "button.btn-ghost.sm.fp-typ-on 36.0px",
+     "button.btn-ghost.sm 36.0px",
+     "button.btn-ghost.sm 36.0px",
+     "input.inp.search 43.0px",
+     "button.btn-ghost.sm 35.0px",
+     "button.btn-ghost.sm.fp-typ-on 35.0px"
+    ],
+    "woerterGeschnitten": 0,
+    "woerterBeispiele": [],
+    "senkrecht": 0,
+    "senkrechtBeispiele": [],
+    "pastillesFendues": 11,
+    "anker": 0,
+    "btnPrim": 0,
+    "hilfenRepliees": 0,
+    "hilfenPermanent": 1,
+    "hilfenHoehe": 57,
+    "ersteDatenzeileAb": 418
+   },
+   "lauf2": {
+    "breite": 1440,
+    "hscroll": false,
+    "hoehe": 1059,
+    "doppelRollen": 1,
+    "doppelRollenBeispiele": [
+     "div.table-scroll.tbl-karten 558/1599px"
+    ],
+    "ueberlauf": 1,
+    "defileurs": 0,
+    "ueberlaufBeispiele": [
+     {
+      "el": "select.inp.sm",
+      "um": 13,
+      "defileur": false
+     }
+    ],
+    "ziele": 150,
+    "zieleUnter44": 149,
+    "zieleBeispiele": [
+     "button.btn-ghost.sm.no-print.dz-kopf 36.0px",
+     "button.btn-ghost.sm.no-print.dz-kopf 36.0px",
+     "button.btn-ghost.sm.fp-typ-on 36.0px",
+     "button.btn-ghost.sm 36.0px",
+     "button.btn-ghost.sm 36.0px",
+     "input.inp.search 43.0px",
+     "button.btn-ghost.sm 35.0px",
+     "button.btn-ghost.sm.fp-typ-on 35.0px"
+    ],
+    "woerterGeschnitten": 0,
+    "woerterBeispiele": [],
+    "senkrecht": 0,
+    "senkrechtBeispiele": [],
+    "pastillesFendues": 11,
+    "anker": 0,
+    "btnPrim": 0,
+    "hilfenRepliees": 0,
+    "hilfenPermanent": 1,
+    "hilfenHoehe": 57,
+    "ersteDatenzeileAb": 418,
+    "fegen": {
+     "von": 761,
+     "bis": 1400,
+     "largeursFautives": 443,
+     "premieres": [
+      {
+       "b": 761,
+       "ueber": 27,
+       "coupe": 0
+      },
+      {
+       "b": 762,
+       "ueber": 27,
+       "coupe": 0
+      },
+      {
+       "b": 763,
+       "ueber": 27,
+       "coupe": 0
+      },
+      {
+       "b": 764,
+       "ueber": 27,
+       "coupe": 0
+      },
+      {
+       "b": 765,
+       "ueber": 27,
+       "coupe": 0
+      },
+      {
+       "b": 766,
+       "ueber": 27,
+       "coupe": 0
+      },
+      {
+       "b": 767,
+       "ueber": 27,
+       "coupe": 0
+      },
+      {
+       "b": 768,
+       "ueber": 27,
+       "coupe": 0
+      }
+     ]
+    }
+   },
+   "einig": true
+  }
+ }
+}

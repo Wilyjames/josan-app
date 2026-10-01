@@ -1,36 +1,39 @@
 {
- "erzeugtAm": "2026-10-01T19:32:26.623Z",
+ "erzeugtAm": "2026-10-01T20:11:55.937Z",
  "quelle": "scripts/v10/gardes/flex-zeilen-sweep.mjs",
  "vokabular": {
-  "reihen": 359,
+  "reihen": 360,
   "wachsend": 181,
   "festeBreiten": 11
  },
  "summe": {
-  "ohneBoden": 7,
-  "festeBreite": 1,
-  "nichtGelesen": 379,
+  "ohneBoden": 1,
+  "feldOhneBoden": 5,
+  "ohneBelang": 1,
+  "festeBreite": 7,
+  "nichtGelesen": 380,
   "dateien": 4,
   "gelesene": 166
  },
  "proDatei": {
-  "src/legacy/App.jsx": 3,
+  "src/legacy/App.jsx": 2,
   "src/modules/notifications/components/NotificationCenter.jsx": 2,
-  "src/modules/unterkunft/components/UnterkunftUebersicht.jsx": 1,
+  "src/modules/unterkunft/components/UnterkunftUebersicht.jsx": 7,
   "src/modules/zeitbefund/components/Zeiterfassung.jsx": 2
  },
  "faelle": [
   {
-   "art": "ohne_boden",
+   "art": "ohne_belang",
    "datei": "src/legacy/App.jsx",
    "zeile": 5545,
    "reihe": "wm-top",
    "spalte": "wm-warn",
    "knoepfe": 1,
-   "text": "{c.warn&&<span className=\"wm-warn\" title={tt(\"Hinweis: Zertifikat / Arbeitszeit prüfen\")}>"
+   "text": "{c.warn&&<span className=\"wm-warn\" title={tt(\"Hinweis: Zertifikat / Arbeitszeit prüfen\")}>",
+   "urteil": "sans objet : le contenu tient en un signe, il ne s ecrase pas"
   },
   {
-   "art": "ohne_boden",
+   "art": "feld_ohne_boden",
    "datei": "src/legacy/App.jsx",
    "zeile": 8458,
    "reihe": "k2-rech",
@@ -48,7 +51,7 @@
    "text": "{!nurLesen&&<button className=\"btn-dark\" onClick={addB}>{I.plus}<span>{tt(\"Baustelle\")}</s"
   },
   {
-   "art": "ohne_boden",
+   "art": "feld_ohne_boden",
    "datei": "src/modules/notifications/components/NotificationCenter.jsx",
    "zeile": 86,
    "reihe": "nc-rueck",
@@ -57,13 +60,31 @@
    "text": "<input className=\"inp nc-rueck-g\" placeholder={tt(\"Grund (Pflicht)\")}"
   },
   {
-   "art": "ohne_boden",
+   "art": "feld_ohne_boden",
    "datei": "src/modules/notifications/components/NotificationCenter.jsx",
    "zeile": 249,
    "reihe": "nc-aktionen",
    "spalte": "inp",
    "knoepfe": 1,
    "text": "<input className=\"inp nc-grund\" placeholder={tt(\"Grund der Ablehnung (optional)\")}"
+  },
+  {
+   "art": "feste_breite",
+   "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
+   "zeile": 650,
+   "reihe": "fns",
+   "spalte": "w150",
+   "breite": "150px",
+   "text": "<span className=\"w150\"><span className=\"wchip green\">{tt(\"zusammenlegen?\")}</span></span>"
+  },
+  {
+   "art": "feste_breite",
+   "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
+   "zeile": 665,
+   "reihe": "fns",
+   "spalte": "w150",
+   "breite": "150px",
+   "text": "<span className=\"w150\"><span className={\"wchip \" + (s.stufe === \"ueberbelegt\" || s.stufe ="
   },
   {
    "art": "feste_breite",
@@ -75,7 +96,43 @@
    "text": "<span className=\"w150\"><span className={\"wchip \" + (status === \"Überfällig\" ? \"red\" : stat"
   },
   {
-   "art": "ohne_boden",
+   "art": "feste_breite",
+   "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
+   "zeile": 692,
+   "reihe": "fns",
+   "spalte": "w150",
+   "breite": "150px",
+   "text": "<span className=\"w150\"><span className={\"wchip \" + (a.tage <= 14 ? \"red\" : \"amber\")}>"
+  },
+  {
+   "art": "feste_breite",
+   "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
+   "zeile": 702,
+   "reihe": "fns",
+   "spalte": "w150",
+   "breite": "150px",
+   "text": "<span className=\"w150\"><span className=\"wchip red\">{tt(\"Miete offen\")}</span></span>"
+  },
+  {
+   "art": "feste_breite",
+   "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
+   "zeile": 709,
+   "reihe": "fns",
+   "spalte": "w150",
+   "breite": "150px",
+   "text": "<span className=\"w150\"><span className={\"wchip \" + (f.typ === \"leer\" || f.typ === \"vertrag"
+  },
+  {
+   "art": "feste_breite",
+   "datei": "src/modules/unterkunft/components/UnterkunftUebersicht.jsx",
+   "zeile": 724,
+   "reihe": "fns",
+   "spalte": "w150",
+   "breite": "150px",
+   "text": "<span className=\"w150\"><span className=\"wchip red\">"
+  },
+  {
+   "art": "feld_ohne_boden",
    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
    "zeile": 989,
    "reihe": "ze-zeit",
@@ -84,7 +141,7 @@
    "text": "<input className=\"inp ze-inp\" type=\"time\" value={von} aria-label={tt(\"Ist von\")}"
   },
   {
-   "art": "ohne_boden",
+   "art": "feld_ohne_boden",
    "datei": "src/modules/zeitbefund/components/Zeiterfassung.jsx",
    "zeile": 992,
    "reihe": "ze-zeit",
