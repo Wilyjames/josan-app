@@ -694,6 +694,304 @@ async function verlaufSuchen(page, o, text) {
 // ============================================================
 //  LA TABLE DES GESTES
 // ============================================================
+// ============================================================
+//  01.10.2026 (clause 310, decision Q-310) — LA SEMENCE PERSONALAKTE, PAR
+//  LE PANNEAU `?saat=1`.
+//
+//  Le panneau vit dans le Wochenplan (App.jsx, `saatSichtbar(drole)&&
+//  <SaatPanel …/>` : master ET `?saat=1`). Ses deux boutons « Personalakte
+//  säen (P-) » et « Personalakte purgieren (P-) » ne passent pas par tt() (un
+//  outil de verification, hors du perimetre i18n : i18n.coverage.test.js,
+//  SAAT_DATEIEN) ; le compte rendu `.gb-note` du panneau dit le resultat, et
+//  le motif d un refus vient de saat.js tel quel. On y va par l URL, on en
+//  ressort par l URL : la page ne garde pas `?saat=1` pour la suite.
+// ============================================================
+const SAAT_PLAN = { gruppe: "PLANUNG", eintrag: "Wochenplan", vue: "plan" };
+const saatPanelLesen = (page) => page.evaluate(() => {
+  const n = (x) => String(x || "").replace(/\s+/g, " ").trim();
+  const p = document.querySelector("#saat-panel");
+  if (!p) return { da: false };
+  return { da: true, knoepfe: [...p.querySelectorAll("button.linkbtn")].map((b) => ({ text: n(b.textContent), aus: !!b.disabled })),
+    bericht: [...p.querySelectorAll(".gb-note > div")].map((d) => n(d.textContent).replace(/^·\s*/, "")) };
+}).catch(() => ({ da: false }));
+async function saatUrl(page, o, an) {
+  let url;
+  try { url = new URL(page.url()); } catch { return { ok: false, grund: `l adresse de la page ne se lit pas (« ${page.url()} »)` }; }
+  if (an) url.searchParams.set("saat", "1"); else url.searchParams.delete("saat");
+  await page.goto(url.toString(), { waitUntil: "domcontentloaded", timeout: 90000 }).catch(() => null);
+  const debout = await nachDemNeuladen(page, o);
+  return debout.ok ? { ok: true } : { ok: false, grund: debout.grund };
+}
+async function saatPanelKlick(page, o, beginn, { bestaetigen = false } = {}) {
+  const auf = await saatUrl(page, o, true);
+  if (!auf.ok) return { ok: false, grund: `la page ne remonte pas avec ?saat=1 : ${auf.grund}` };
+  const nav = await zuAnsicht(page, o, SAAT_PLAN);
+  if (!nav.ok) return { ok: false, grund: `Wochenplan hors d atteinte : ${nav.grund}` };
+  const da = await aufFaktWarten(page, async (p) => { const l = await saatPanelLesen(p); return l.da ? l : null; }, 40, 600);
+  if (!da.ok) return { ok: false, grund: "le panneau de semis (#saat-panel) n est pas rendu au Wochenplan sous ?saat=1 : ce compte n est pas master, ou la garde saatSichtbar a change" };
+  const klick = await page.evaluate((beginn) => {
+    const n = (x) => String(x || "").replace(/\s+/g, " ").trim();
+    const b = [...document.querySelectorAll("#saat-panel button.linkbtn")].find((x) => n(x.textContent).startsWith(beginn));
+    if (!b || b.disabled) return false;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
+  }, beginn).catch(() => false);
+  if (!klick) return { ok: false, grund: `le panneau n offre pas le bouton « ${beginn}… » (ou il est ferme)` };
+  if (bestaetigen) {
+    const box = await frageAbwarten(page, 15);
+    if (!box.ok) return { ok: false, grund: `« ${beginn}… » n ouvre pas la boite de la maison en 15 s` };
+    await page.evaluate(() => { const k = document.querySelector(".frage-box .m-actions button.btn-prim"); if (k && !k.disabled) k.click(); }).catch(() => null);
+  }
+  // LE FAIT : une ligne du compte rendu qui nomme la Personalakte (le
+  // panneau vide son compte rendu au debut de chaque geste).
+  const fertig = await aufFaktWarten(page, async (p) => {
+    const l = await saatPanelLesen(p);
+    const z = (l.bericht || []).find((x) => /Personalakte|FEHLER/.test(x));
+    return z ? { zeile: z, bericht: l.bericht } : null;
+  }, 120, 800);
+  const raus = await saatUrl(page, o, false);
+  return { ok: fertig.ok, zeile: fertig.wert && fertig.wert.zeile, bericht: fertig.wert && fertig.wert.bericht, zurueck: raus.ok,
+    grund: fertig.ok ? null : `« ${beginn}… » a ete clique et le panneau n a rien rapporte en 120 s` };
+}
+/** Semer la piece P- a l ancien format. Rend { ok, wie, bericht } ou un refus. */
+async function akteSaatPosieren(page, o) {
+  const r = await saatPanelKlick(page, o, "Personalakte säen");
+  if (!r.ok) return { ok: false, grund: `semence Personalakte : ${r.grund}`, bericht: r.bericht };
+  if (!r.zurueck) return { ok: false, grund: "semence Personalakte posee, mais la page ne revient pas sans ?saat=1", bericht: r.bericht };
+  if (/^Personalakte .* : 1 Dokument im alten Format/.test(r.zeile)) return { ok: true, wie: "semee a l instant", bericht: r.bericht };
+  // Refus de saat.js, motifs non traduits : la piece deja a l ANCIEN format
+  // (un tour d avant l a semee et personne n a ouvert l ecran Verwaltung)
+  // se mesure ; une piece deja MIGREE non purgee ne se mesure pas.
+  if (/deja dans state:verwaltung/.test(r.zeile)) return { ok: true, wie: "deja semee a l ancien format (tour precedent, non encore migree)", bericht: r.bericht };
+  return { ok: false, statut: "BLOCKED", bericht: r.bericht,
+    grund: `la semence Personalakte refuse : « ${r.zeile} ». Si la piece a deja ete migree sans etre purgee, la purger au panneau ?saat=1 (« Personalakte purgieren (P-) ») puis rejouer` };
+}
+/** Retirer la piece P- des deux cles. Rend { ok, zeile } (jamais un verdict). */
+async function akteSaatRaeumen(page, o) {
+  const r = await saatPanelKlick(page, o, "Personalakte purgieren", { bestaetigen: true });
+  return { ok: !!(r.ok && /^Personalakte purgiert:/.test(r.zeile || "")), zeile: r.zeile || null, zurueck: r.zurueck, grund: r.grund };
+}
+
+/** LE CORPS DE master-personalakte-trennen (voir son en-tete dans GESTE). */
+async function personalakteMessen(page, o, saat) {
+  const CODE = "personalakte_getrennt";
+
+    // ① L ETAT DU JOURNAL AVANT LE MONTAGE. On part du Verlauf : ainsi le
+    //    montage de l onglet qui suit est un montage NEUF, et non celui qu on
+    //    aurait deja provoque en allant y lire d abord.
+    //
+    //    ON NE RETIENT PAS UN CARDINAL. Le compte du Verlauf est celui de la
+    //    FENETRE VIVE, qui tient 500 entrees (lib/verlauf.js l.32 et l.138) :
+    //    ce qui en sort part aux archives, sous une autre clef, et ne se voit
+    //    qu une fois l archive depliee. Une eviction ferait tomber la
+    //    difference de deux cardinaux sous zero et la recette accuserait l app
+    //    d avoir perdu une trace qui est simplement rangee ; et
+    //    symetriquement, elle masquerait un vrai +1. On retient donc
+    //    l INSTANT, et les lignes DEJA VUES.
+    const vorher = await verlaufSuchen(page, o, CODE);
+    if (!vorher.ok) {
+      return { statut: "BLOCKED", lu: { schritt: "journal avant", fehler: vorher.grund },
+        grund: `l ecran Verlauf n a pas pu etre lu avant le montage : ${vorher.grund} — sans cette mesure, un « rien n a bouge » ne prouverait rien` };
+    }
+    const stempel = await berlinStempel(page);
+    const schwelle = stempelZahl(stempel);
+    if (schwelle == null) {
+      return { statut: "BLOCKED", lu: { schritt: "instant de reference", gelesen: stempel },
+        grund: `l instant de reference n a pas pu etre pris dans la forme de berlinZeit (« ${stempel} ») : sans lui, une ligne neuve ne se distingue pas d une ancienne, et seul un cardinal resterait — ce que la fenetre vive de 500 entrees interdit` };
+    }
+    // Les lignes deja a l ecran AVANT le montage, reconnues a leur horodatage
+    // ET a leur texte : c est ce qui leve l ambiguite de la minute (l ecran ne
+    // rend pas les secondes).
+    const schonGesehen = new Set((vorher.zeilen || []).map((z) => `${z.zeit}|${z.ganz}`));
+
+    // ② LE MONTAGE NEUF de l onglet « Dokumente & Scheine » : c est lui, et
+    //    lui seul, qui declenche la migration.
+    const nav = await zuAnsicht(page, o, SCHIRM.dokumente);
+    if (!nav.ok) {
+      return { statut: "BLOCKED", lu: { schritt: "ecran Verwaltung", aktiv: nav.aktiv, journal_vorher: { zahl: vorher.zahl } },
+        grund: nav.grund };
+    }
+    const gerendert = await aufFaktWarten(page, (p) => p.evaluate(() => {
+      const radars = !!document.querySelector(".vw-grid2");
+      const zeilen = document.querySelectorAll("tr.vw-ma-zeile").length;
+      return radars || zeilen ? { radars, zeilen } : null;
+    }), 60, 800);
+    if (!gerendert.ok) {
+      return { statut: "BLOCKED",
+        lu: { schritt: "rendu de l onglet", sektionen: await sektionsTitel(page), schirm: await schirmText(page, 900) },
+        grund: "l entree « Dokumente & Scheine » est active mais l onglet n a rendu ni ses deux radars (.vw-grid2) ni la table ÜBERSICHT (tr.vw-ma-zeile) en 60 s : le declencheur de la migration (useEffect de DokumenteTab) n a donc pas pu partir" };
+    }
+
+    // ③ ON LAISSE LA MIGRATION ALLER JUSQU AU BOUT. Si elle ecrit, l ecriture
+    //    doit etre PARTIE avant qu on juge (§7.16) : une sonde qui rend son
+    //    verdict pendant que la file tient encore la mesure efface sa preuve.
+    const schreibungen = await schreibungenAbwarten(page, 60);
+    await warten(1500);
+
+    const schirmLage = await page.evaluate(() => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const sekTitel = [...document.querySelectorAll(".sec-t")].map((x) => n(x.innerText)).slice(0, 12);
+      const zeilen = [...document.querySelectorAll("tr.vw-ma-zeile")];
+      return {
+        sektionen: sekTitel,
+        radars: [...document.querySelectorAll(".vw-grid2 .sec")].map((s) => n((s.querySelector(".sec-t") || {}).innerText)),
+        mitarbeiter_zeilen: zeilen.length,
+        typen_zeilen: document.querySelectorAll("table.tbl.vw-tbl tbody tr").length,
+        status_pastillen: document.querySelectorAll("table .kf-chip, .vw-tbl .kf-chip").length,
+      };
+    });
+    if (!schirmLage.mitarbeiter_zeilen) {
+      return { statut: "FAIL",
+        lu: { schritt: "lecture reunie", schirm: schirmLage, journal_vorher: { zahl: vorher.zahl }, schreibungen },
+        grund: "l onglet est rendu mais la table ÜBERSICHT ne porte aucune ligne (tr.vw-ma-zeile) : la lecture reunie `uebersicht()` ne rend rien, alors que le staging porte les quinze Mitarbeiter de la campagne" };
+    }
+
+    // ④ LA PART SENSIBLE EST-ELLE RECOLLEE POUR UN ROLE QUI Y A DROIT ?
+    //    On ouvre le tiroir d UN homme : `setMaId`, un simple choix, aucune
+    //    ecriture. On ne clique NI ✎ NI 🗑 NI un bouton de controle, et on ne
+    //    rapporte ni nom de fichier ni texte de note : des COMPTES et des
+    //    BOOLEENS (consigne de masquage du 10.09).
+    //
+    //    ET ON LIT DANS LE TIROIR, PAS DANS LA PAGE. La lecture cherchait
+    //    `.kf-liste .kf-item` dans le `document` entier : les cartes des DEUX
+    //    radars de l onglet (VerwaltungBereich.jsx l.155 et l.207) entraient
+    //    dans le compte, le 🔒 d un motif de NON-PLANIFIABILITE se comptait
+    //    comme une piece medicale verrouillee, et `.empty.vw-leer` etait vrai
+    //    des qu un etat vide QUELCONQUE de l ecran paraissait — jamais parce
+    //    que le tiroir etait vide. On s ancre donc dans la `section.sec` du
+    //    tiroir, reperee a son pictogramme 🗄 (l.241, que rien ne traduit), et
+    //    on exclut de son contenu la liste des fonctions
+    //    (`[data-testid="funktions-lage"]`, l.833) et la corbeille repliee
+    //    (`details.vw-archiv`, l.947).
+    const gewaehlt = await page.evaluate(() => {
+      const tr = document.querySelector("tr.vw-ma-zeile");
+      if (!tr) return null;
+      tr.scrollIntoView({ block: "center", behavior: "instant" });
+      const r = tr.getBoundingClientRect();
+      if (r.width === 0 || r.height === 0) return { ok: false, grund: "la premiere ligne de la table n a aucune surface a l ecran" };
+      tr.click();
+      return { ok: true };
+    });
+    let kasten = null;
+    if (gewaehlt && gewaehlt.ok) {
+      const k = await aufFaktWarten(page, (p) => p.evaluate(() => {
+        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const tr = document.querySelector("tr.vw-ma-zeile.on");
+        if (!tr) return null;
+        // Le tiroir : la section dont le pictogramme est 🗄 (le registre des
+        // types porte 🗂, les radars 🚫 et ⏳).
+        const sec = [...document.querySelectorAll("section.sec")].find((s) => {
+          const ic = s.querySelector(".sec-h > .sec-n");
+          return ic && n(ic.innerText).indexOf("🗄") === 0;
+        });
+        if (!sec) return null;
+        const karten = [...sec.querySelectorAll(".kf-liste > .kf-item")]
+          .filter((c) => !c.closest("[data-testid=\"funktions-lage\"]") && !c.closest("details.vw-archiv"));
+        const zeichen = (c, z) => [...c.querySelectorAll(".kf-item-g")]
+          .some((g) => n(g.innerText).indexOf(z) === 0);
+        const lage = {
+          zeile_markiert: true,
+          kasten_gefunden: true,
+          karten: karten.length,
+          // 📝 est le signe de la NOTE, qui vit dans la Personalakte et n est
+          // recollee que pour un role qui la lit. On compte le signe, jamais
+          // ce qu il precede.
+          mit_notiz: karten.filter((c) => zeichen(c, "📝")).length,
+          medizinisch_verschlossen: karten.filter((c) => zeichen(c, "🔒")).length,
+          // L etat vide DE CE TIROIR, jamais celui d un radar de l onglet.
+          leer: !!sec.querySelector(".empty.vw-leer"),
+          // « Erst einen Mitarbeiter wählen » : la section est la, mais le
+          // tiroir n est pas ouvert — ce n est pas un tiroir vide.
+          niemand_gewaehlt: !!sec.querySelector(".sec-b > .hint") && !sec.querySelector(".kf-liste"),
+        };
+        // On n arrete pas l attente sur un tiroir qui n a pas encore parle :
+        // un rendu saisi entre deux commits React se lirait comme un tiroir
+        // muet, et le BLOCKED serait un rouge d instrument.
+        return lage.karten || lage.leer || lage.niemand_gewaehlt ? lage : null;
+      }), 20, 600);
+      kasten = k.ok ? k.wert : { zeile_markiert: false, kasten_gefunden: false,
+        grund: "en 20 s, la ligne n a pas pris la classe .on, ou la section du tiroir (pictogramme 🗄) est absente, ou elle n a rendu ni piece ni etat vide" };
+    } else {
+      kasten = { zeile_markiert: false, kasten_gefunden: false,
+        grund: (gewaehlt && gewaehlt.grund) || "aucune ligne tr.vw-ma-zeile a choisir" };
+    }
+    // LA LECTURE ④ EST UNE CONDITION, PAS UNE LIGNE DE RAPPORT. Un tiroir qui
+    // ne rend NI carte NI son propre etat vide n a rien dit : on ne peut alors
+    // affirmer ni que la part sensible est recollee, ni le contraire. On ne
+    // fixe en revanche AUCUN seuil sur le nombre de notes : un homme dont
+    // aucune piece ne porte de note est un cas normal, pas un defaut.
+    const kastenLesbar = !!(kasten && kasten.kasten_gefunden && !kasten.niemand_gewaehlt
+      && (kasten.karten > 0 || kasten.leer));
+    if (!kastenLesbar) {
+      return { statut: "BLOCKED",
+        lu: { schritt: "tiroir d un homme", schirm: schirmLage, unterlagenkasten: kasten,
+          journal_vorher: { zahl: vorher.zahl }, schreibungen },
+        grund: `le tiroir (« UNTERLAGENKASTEN », section 🗄) n a rendu ni piece ni son etat vide apres le choix d un homme : ${(kasten && kasten.grund) || "la section est presente mais muette"} — la recollement de la part sensible pour un role qui a personal.select ne se mesure donc pas a cet ecran` };
+    }
+
+    // ⑤ LE JOURNAL APRES — ON COMPTE LES LIGNES NEUVES, JAMAIS UN CARDINAL.
+    const nachher = await verlaufSuchen(page, o, CODE);
+    if (!nachher.ok) {
+      return { statut: "FAIL",
+        lu: { schritt: "journal apres", schirm: schirmLage, unterlagenkasten: kasten, journal_vorher: { zahl: vorher.zahl }, schreibungen, fehler: nachher.grund },
+        grund: `l ecran Verlauf a ete lu AVANT le montage mais pas apres (${nachher.grund}) : la moitie de la mesure manque` };
+    }
+
+    // Neuve = son horodatage n est pas anterieur a l instant de reference ET
+    // on ne l avait pas deja a l ecran avant le montage. L ecran ne rend pas
+    // les secondes : c est la seconde condition qui leve l ambiguite de la
+    // minute. Les lignes illisibles (horodatage hors forme) sont NOMMEES, pas
+    // comptees — un format qui ne colle pas n est pas une absence.
+    const unlesbar = [];
+    const neueZeilen = (nachher.zeilen || []).filter((z) => {
+      const t = stempelZahl(z.zeit);
+      if (t == null) { unlesbar.push(z.zeit); return false; }
+      return t >= schwelle && !schonGesehen.has(`${z.zeit}|${z.ganz}`);
+    });
+    const neueZeile = neueZeilen[0] || null;
+
+    const lu = {
+      ausloeser: "montage de l onglet « Dokumente & Scheine » (useEffect de DokumenteTab) — aucun bouton, la fiche le dit elle-meme",
+      schirm: schirmLage,
+      unterlagenkasten: kasten,
+      teil_wieder_zusammen: kasten.karten
+        ? `${kasten.mit_notiz} piece(s) sur ${kasten.karten} portent une note (📝, elle vient de la Personalakte), ${kasten.medizinisch_verschlossen} sont medicales (🔒)`
+        : "le tiroir de cet homme dit lui-meme qu il ne porte aucune piece",
+      bezugs_zeitpunkt: stempel,
+      journal_vorher: { zahl: vorher.zahl, text: vorher.zahlText, stabil: vorher.stabil, letzte: (vorher.zeilen || [])[0] || null },
+      journal_nachher: { zahl: nachher.zahl, text: nachher.zahlText, stabil: nachher.stabil, letzte: (nachher.zeilen || [])[0] || null },
+      zahlen_sind_kein_urteil: "les deux `zahl` ci-dessus sont ceux de la FENETRE VIVE du journal (500 entrees, lib/verlauf.js l.32) : ils ne servent qu au rapport, et jamais au verdict — ce qui sort de la fenetre part aux archives, sous une autre clef",
+      neue_zeilen: neueZeilen.length,
+      neue_zeile: neueZeile,
+      unlesbare_zeitstempel: unlesbar.length ? unlesbar : null,
+      akteur_der_spur: neueZeile ? neueZeile.wer : null,
+      schreibungen,
+      nicht_am_bildschirm: "que `state:verwaltung` ne porte plus la part sensible (dateiId, fname, notiz, acces medicaux) ne se lit dans AUCUNE vue : aucune ecriture n en rend le contenu. Ce point reste au banc, il n est pas mesure ici",
+      matiere_semee: saat ? { wie: saat.wie, bericht: saat.bericht } : null,
+      warum_eine_saat: "aucune porte d ecran n alimente plus `state:verwaltung` en matiere sensible depuis le n°403 (`dokumentSpeichern` separe a l ecriture). Decision Q-310 : la semence P- du panneau `?saat=1` (saat.js, personalakteSaen) depose UNE piece a l ancien format pour une personne d essai ; la migration la deplace, la purge (personalaktePurgieren) la retire",
+    };
+
+    if (neueZeilen.length > 1) {
+      return { statut: "FAIL", lu,
+        grund: `un seul montage a pose ${neueZeilen.length} lignes « ${CODE} » : la migration n est pas idempotente comme la fiche l annonce` };
+    }
+    if (!neueZeilen.length) {
+      // LE BORD DE LA FICHE N A PAS DE TEMOIN. `{verschoben:0}` sort de la
+      // porte SANS ECRIRE (verwaltung/repository.js l.448) : pas de toast,
+      // pas de ligne, pas de compteur. Un journal inchange est donc
+      // exactement ce que la recette lirait si `vw.personalakteTrennen`
+      // n existait plus, si le useEffect etait tombe, ou si la promesse
+      // s etait eteinte dans son `.catch(()=>{})`. On ne rend pas vert un
+      // monde ou la fonction aurait disparu.
+      return { statut: "BLOCKED", lu,
+        grund: `aucune ligne « ${CODE} » neuve depuis ${stempel} : la migration n a rien eu a deplacer, ce qui est le bord que la fiche annonce ({verschoben:0}) — mais ce bord n a AUCUN temoin a l ecran, la porte rendant {verschoben:0} sans ecrire (verwaltung/repository.js l.448). Un journal inchange est indiscernable d une migration qui ne partirait plus du tout (facade sans \`personalakteTrennen\`, useEffect retire, promesse eteinte dans son .catch). Or la semence P- etait posee juste avant (${saat ? saat.wie : "?"}) : la piece a l ancien format aurait du etre deplacee a ce montage. Soit une autre session a ouvert l ecran Verwaltung entre la semence et ce montage (la ligne serait alors anterieure a l instant de reference), soit la migration n est pas partie : relire le Verlauf a la main` };
+    }
+    if (!neueZeile.wer || neueZeile.wer.toLowerCase().indexOf("system") < 0) {
+      return { statut: "FAIL", lu,
+        grund: `la ligne neuve « ${CODE} » porte l acteur « ${neueZeile.wer || "—"} » : la fiche exige l acteur litteral « System », jamais le nom du profil connecte` };
+    }
+    return { statut: "PASS", lu };
+}
+
 export const GESTE = {
 
   // ==========================================================
@@ -1076,221 +1374,17 @@ export const GESTE = {
   // ==========================================================
   "master-personalakte-trennen": async (page, o) => {
     await anfangLot(page);
-    const CODE = "personalakte_getrennt";
-
-    // ① L ETAT DU JOURNAL AVANT LE MONTAGE. On part du Verlauf : ainsi le
-    //    montage de l onglet qui suit est un montage NEUF, et non celui qu on
-    //    aurait deja provoque en allant y lire d abord.
-    //
-    //    ON NE RETIENT PAS UN CARDINAL. Le compte du Verlauf est celui de la
-    //    FENETRE VIVE, qui tient 500 entrees (lib/verlauf.js l.32 et l.138) :
-    //    ce qui en sort part aux archives, sous une autre clef, et ne se voit
-    //    qu une fois l archive depliee. Une eviction ferait tomber la
-    //    difference de deux cardinaux sous zero et la recette accuserait l app
-    //    d avoir perdu une trace qui est simplement rangee ; et
-    //    symetriquement, elle masquerait un vrai +1. On retient donc
-    //    l INSTANT, et les lignes DEJA VUES.
-    const vorher = await verlaufSuchen(page, o, CODE);
-    if (!vorher.ok) {
-      return { statut: "BLOCKED", lu: { schritt: "journal avant", fehler: vorher.grund },
-        grund: `l ecran Verlauf n a pas pu etre lu avant le montage : ${vorher.grund} — sans cette mesure, un « rien n a bouge » ne prouverait rien` };
-    }
-    const stempel = await berlinStempel(page);
-    const schwelle = stempelZahl(stempel);
-    if (schwelle == null) {
-      return { statut: "BLOCKED", lu: { schritt: "instant de reference", gelesen: stempel },
-        grund: `l instant de reference n a pas pu etre pris dans la forme de berlinZeit (« ${stempel} ») : sans lui, une ligne neuve ne se distingue pas d une ancienne, et seul un cardinal resterait — ce que la fenetre vive de 500 entrees interdit` };
-    }
-    // Les lignes deja a l ecran AVANT le montage, reconnues a leur horodatage
-    // ET a leur texte : c est ce qui leve l ambiguite de la minute (l ecran ne
-    // rend pas les secondes).
-    const schonGesehen = new Set((vorher.zeilen || []).map((z) => `${z.zeit}|${z.ganz}`));
-
-    // ② LE MONTAGE NEUF de l onglet « Dokumente & Scheine » : c est lui, et
-    //    lui seul, qui declenche la migration.
-    const nav = await zuAnsicht(page, o, SCHIRM.dokumente);
-    if (!nav.ok) {
-      return { statut: "BLOCKED", lu: { schritt: "ecran Verwaltung", aktiv: nav.aktiv, journal_vorher: { zahl: vorher.zahl } },
-        grund: nav.grund };
-    }
-    const gerendert = await aufFaktWarten(page, (p) => p.evaluate(() => {
-      const radars = !!document.querySelector(".vw-grid2");
-      const zeilen = document.querySelectorAll("tr.vw-ma-zeile").length;
-      return radars || zeilen ? { radars, zeilen } : null;
-    }), 60, 800);
-    if (!gerendert.ok) {
-      return { statut: "BLOCKED",
-        lu: { schritt: "rendu de l onglet", sektionen: await sektionsTitel(page), schirm: await schirmText(page, 900) },
-        grund: "l entree « Dokumente & Scheine » est active mais l onglet n a rendu ni ses deux radars (.vw-grid2) ni la table ÜBERSICHT (tr.vw-ma-zeile) en 60 s : le declencheur de la migration (useEffect de DokumenteTab) n a donc pas pu partir" };
-    }
-
-    // ③ ON LAISSE LA MIGRATION ALLER JUSQU AU BOUT. Si elle ecrit, l ecriture
-    //    doit etre PARTIE avant qu on juge (§7.16) : une sonde qui rend son
-    //    verdict pendant que la file tient encore la mesure efface sa preuve.
-    const schreibungen = await schreibungenAbwarten(page, 60);
-    await warten(1500);
-
-    const schirmLage = await page.evaluate(() => {
-      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const sekTitel = [...document.querySelectorAll(".sec-t")].map((x) => n(x.innerText)).slice(0, 12);
-      const zeilen = [...document.querySelectorAll("tr.vw-ma-zeile")];
-      return {
-        sektionen: sekTitel,
-        radars: [...document.querySelectorAll(".vw-grid2 .sec")].map((s) => n((s.querySelector(".sec-t") || {}).innerText)),
-        mitarbeiter_zeilen: zeilen.length,
-        typen_zeilen: document.querySelectorAll("table.tbl.vw-tbl tbody tr").length,
-        status_pastillen: document.querySelectorAll("table .kf-chip, .vw-tbl .kf-chip").length,
-      };
-    });
-    if (!schirmLage.mitarbeiter_zeilen) {
-      return { statut: "FAIL",
-        lu: { schritt: "lecture reunie", schirm: schirmLage, journal_vorher: { zahl: vorher.zahl }, schreibungen },
-        grund: "l onglet est rendu mais la table ÜBERSICHT ne porte aucune ligne (tr.vw-ma-zeile) : la lecture reunie `uebersicht()` ne rend rien, alors que le staging porte les quinze Mitarbeiter de la campagne" };
-    }
-
-    // ④ LA PART SENSIBLE EST-ELLE RECOLLEE POUR UN ROLE QUI Y A DROIT ?
-    //    On ouvre le tiroir d UN homme : `setMaId`, un simple choix, aucune
-    //    ecriture. On ne clique NI ✎ NI 🗑 NI un bouton de controle, et on ne
-    //    rapporte ni nom de fichier ni texte de note : des COMPTES et des
-    //    BOOLEENS (consigne de masquage du 10.09).
-    //
-    //    ET ON LIT DANS LE TIROIR, PAS DANS LA PAGE. La lecture cherchait
-    //    `.kf-liste .kf-item` dans le `document` entier : les cartes des DEUX
-    //    radars de l onglet (VerwaltungBereich.jsx l.155 et l.207) entraient
-    //    dans le compte, le 🔒 d un motif de NON-PLANIFIABILITE se comptait
-    //    comme une piece medicale verrouillee, et `.empty.vw-leer` etait vrai
-    //    des qu un etat vide QUELCONQUE de l ecran paraissait — jamais parce
-    //    que le tiroir etait vide. On s ancre donc dans la `section.sec` du
-    //    tiroir, reperee a son pictogramme 🗄 (l.241, que rien ne traduit), et
-    //    on exclut de son contenu la liste des fonctions
-    //    (`[data-testid="funktions-lage"]`, l.833) et la corbeille repliee
-    //    (`details.vw-archiv`, l.947).
-    const gewaehlt = await page.evaluate(() => {
-      const tr = document.querySelector("tr.vw-ma-zeile");
-      if (!tr) return null;
-      tr.scrollIntoView({ block: "center", behavior: "instant" });
-      const r = tr.getBoundingClientRect();
-      if (r.width === 0 || r.height === 0) return { ok: false, grund: "la premiere ligne de la table n a aucune surface a l ecran" };
-      tr.click();
-      return { ok: true };
-    });
-    let kasten = null;
-    if (gewaehlt && gewaehlt.ok) {
-      const k = await aufFaktWarten(page, (p) => p.evaluate(() => {
-        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-        const tr = document.querySelector("tr.vw-ma-zeile.on");
-        if (!tr) return null;
-        // Le tiroir : la section dont le pictogramme est 🗄 (le registre des
-        // types porte 🗂, les radars 🚫 et ⏳).
-        const sec = [...document.querySelectorAll("section.sec")].find((s) => {
-          const ic = s.querySelector(".sec-h > .sec-n");
-          return ic && n(ic.innerText).indexOf("🗄") === 0;
-        });
-        if (!sec) return null;
-        const karten = [...sec.querySelectorAll(".kf-liste > .kf-item")]
-          .filter((c) => !c.closest("[data-testid=\"funktions-lage\"]") && !c.closest("details.vw-archiv"));
-        const zeichen = (c, z) => [...c.querySelectorAll(".kf-item-g")]
-          .some((g) => n(g.innerText).indexOf(z) === 0);
-        const lage = {
-          zeile_markiert: true,
-          kasten_gefunden: true,
-          karten: karten.length,
-          // 📝 est le signe de la NOTE, qui vit dans la Personalakte et n est
-          // recollee que pour un role qui la lit. On compte le signe, jamais
-          // ce qu il precede.
-          mit_notiz: karten.filter((c) => zeichen(c, "📝")).length,
-          medizinisch_verschlossen: karten.filter((c) => zeichen(c, "🔒")).length,
-          // L etat vide DE CE TIROIR, jamais celui d un radar de l onglet.
-          leer: !!sec.querySelector(".empty.vw-leer"),
-          // « Erst einen Mitarbeiter wählen » : la section est la, mais le
-          // tiroir n est pas ouvert — ce n est pas un tiroir vide.
-          niemand_gewaehlt: !!sec.querySelector(".sec-b > .hint") && !sec.querySelector(".kf-liste"),
-        };
-        // On n arrete pas l attente sur un tiroir qui n a pas encore parle :
-        // un rendu saisi entre deux commits React se lirait comme un tiroir
-        // muet, et le BLOCKED serait un rouge d instrument.
-        return lage.karten || lage.leer || lage.niemand_gewaehlt ? lage : null;
-      }), 20, 600);
-      kasten = k.ok ? k.wert : { zeile_markiert: false, kasten_gefunden: false,
-        grund: "en 20 s, la ligne n a pas pris la classe .on, ou la section du tiroir (pictogramme 🗄) est absente, ou elle n a rendu ni piece ni etat vide" };
-    } else {
-      kasten = { zeile_markiert: false, kasten_gefunden: false,
-        grund: (gewaehlt && gewaehlt.grund) || "aucune ligne tr.vw-ma-zeile a choisir" };
-    }
-    // LA LECTURE ④ EST UNE CONDITION, PAS UNE LIGNE DE RAPPORT. Un tiroir qui
-    // ne rend NI carte NI son propre etat vide n a rien dit : on ne peut alors
-    // affirmer ni que la part sensible est recollee, ni le contraire. On ne
-    // fixe en revanche AUCUN seuil sur le nombre de notes : un homme dont
-    // aucune piece ne porte de note est un cas normal, pas un defaut.
-    const kastenLesbar = !!(kasten && kasten.kasten_gefunden && !kasten.niemand_gewaehlt
-      && (kasten.karten > 0 || kasten.leer));
-    if (!kastenLesbar) {
-      return { statut: "BLOCKED",
-        lu: { schritt: "tiroir d un homme", schirm: schirmLage, unterlagenkasten: kasten,
-          journal_vorher: { zahl: vorher.zahl }, schreibungen },
-        grund: `le tiroir (« UNTERLAGENKASTEN », section 🗄) n a rendu ni piece ni son etat vide apres le choix d un homme : ${(kasten && kasten.grund) || "la section est presente mais muette"} — la recollement de la part sensible pour un role qui a personal.select ne se mesure donc pas a cet ecran` };
-    }
-
-    // ⑤ LE JOURNAL APRES — ON COMPTE LES LIGNES NEUVES, JAMAIS UN CARDINAL.
-    const nachher = await verlaufSuchen(page, o, CODE);
-    if (!nachher.ok) {
-      return { statut: "FAIL",
-        lu: { schritt: "journal apres", schirm: schirmLage, unterlagenkasten: kasten, journal_vorher: { zahl: vorher.zahl }, schreibungen, fehler: nachher.grund },
-        grund: `l ecran Verlauf a ete lu AVANT le montage mais pas apres (${nachher.grund}) : la moitie de la mesure manque` };
-    }
-
-    // Neuve = son horodatage n est pas anterieur a l instant de reference ET
-    // on ne l avait pas deja a l ecran avant le montage. L ecran ne rend pas
-    // les secondes : c est la seconde condition qui leve l ambiguite de la
-    // minute. Les lignes illisibles (horodatage hors forme) sont NOMMEES, pas
-    // comptees — un format qui ne colle pas n est pas une absence.
-    const unlesbar = [];
-    const neueZeilen = (nachher.zeilen || []).filter((z) => {
-      const t = stempelZahl(z.zeit);
-      if (t == null) { unlesbar.push(z.zeit); return false; }
-      return t >= schwelle && !schonGesehen.has(`${z.zeit}|${z.ganz}`);
-    });
-    const neueZeile = neueZeilen[0] || null;
-
-    const lu = {
-      ausloeser: "montage de l onglet « Dokumente & Scheine » (useEffect de DokumenteTab) — aucun bouton, la fiche le dit elle-meme",
-      schirm: schirmLage,
-      unterlagenkasten: kasten,
-      teil_wieder_zusammen: kasten.karten
-        ? `${kasten.mit_notiz} piece(s) sur ${kasten.karten} portent une note (📝, elle vient de la Personalakte), ${kasten.medizinisch_verschlossen} sont medicales (🔒)`
-        : "le tiroir de cet homme dit lui-meme qu il ne porte aucune piece",
-      bezugs_zeitpunkt: stempel,
-      journal_vorher: { zahl: vorher.zahl, text: vorher.zahlText, stabil: vorher.stabil, letzte: (vorher.zeilen || [])[0] || null },
-      journal_nachher: { zahl: nachher.zahl, text: nachher.zahlText, stabil: nachher.stabil, letzte: (nachher.zeilen || [])[0] || null },
-      zahlen_sind_kein_urteil: "les deux `zahl` ci-dessus sont ceux de la FENETRE VIVE du journal (500 entrees, lib/verlauf.js l.32) : ils ne servent qu au rapport, et jamais au verdict — ce qui sort de la fenetre part aux archives, sous une autre clef",
-      neue_zeilen: neueZeilen.length,
-      neue_zeile: neueZeile,
-      unlesbare_zeitstempel: unlesbar.length ? unlesbar : null,
-      akteur_der_spur: neueZeile ? neueZeile.wer : null,
-      schreibungen,
-      nicht_am_bildschirm: "que `state:verwaltung` ne porte plus la part sensible (dateiId, fname, notiz, acces medicaux) ne se lit dans AUCUNE vue : aucune ecriture n en rend le contenu. Ce point reste au banc, il n est pas mesure ici",
-      warum_kein_verschoben_groesser_null_fabriziert: "aucune porte d ecran n alimente plus `state:verwaltung` en matiere sensible depuis le n°403 : `dokumentSpeichern` separe deja a l ecriture et `medizinischOeffnen` ecrit son journal directement dans la Personalakte. Fabriquer du travail pour la migration exigerait d ecrire dans la base, ce que le contrat interdit",
-    };
-
-    if (neueZeilen.length > 1) {
-      return { statut: "FAIL", lu,
-        grund: `un seul montage a pose ${neueZeilen.length} lignes « ${CODE} » : la migration n est pas idempotente comme la fiche l annonce` };
-    }
-    if (!neueZeilen.length) {
-      // LE BORD DE LA FICHE N A PAS DE TEMOIN. `{verschoben:0}` sort de la
-      // porte SANS ECRIRE (verwaltung/repository.js l.448) : pas de toast,
-      // pas de ligne, pas de compteur. Un journal inchange est donc
-      // exactement ce que la recette lirait si `vw.personalakteTrennen`
-      // n existait plus, si le useEffect etait tombe, ou si la promesse
-      // s etait eteinte dans son `.catch(()=>{})`. On ne rend pas vert un
-      // monde ou la fonction aurait disparu.
-      return { statut: "BLOCKED", lu,
-        grund: `aucune ligne « ${CODE} » neuve depuis ${stempel} : la migration n a rien eu a deplacer, ce qui est le bord que la fiche annonce ({verschoben:0}) — mais ce bord n a AUCUN temoin a l ecran, la porte rendant {verschoben:0} sans ecrire (verwaltung/repository.js l.448). Un journal inchange est indiscernable d une migration qui ne partirait plus du tout (facade sans \`personalakteTrennen\`, useEffect retire, promesse eteinte dans son .catch). CE QUI MANQUE pour un vert : un montage qui ait vraiment de la matiere sensible a deplacer — et il ne s en fabrique pas a l ecran, aucune porte n alimentant plus \`state:verwaltung\` en matiere sensible depuis le n°403` };
-    }
-    if (!neueZeile.wer || neueZeile.wer.toLowerCase().indexOf("system") < 0) {
-      return { statut: "FAIL", lu,
-        grund: `la ligne neuve « ${CODE} » porte l acteur « ${neueZeile.wer || "—"} » : la fiche exige l acteur litteral « System », jamais le nom du profil connecte` };
-    }
-    return { statut: "PASS", lu };
+    // 01.10.2026 (clause 310, decision Q-310) : LA MATIERE A DEPLACER, SEMEE
+    // PAR LE PANNEAU `?saat=1` (saat.js, 6 bis), retiree apres la mesure.
+    const saat = await akteSaatPosieren(page, o);
+    if (!saat.ok) return { statut: saat.statut || "BLOCKED", lu: { saat }, grund: saat.grund };
+    await anfangLot(page);
+    const r = await personalakteMessen(page, o, saat);
+    // RETIRER SON PROPRE OBJET D ESSAI ne conditionne pas le verdict (memoire
+    // « un PASS qui commente le desastre ») : la piece P- n appartient pas au
+    // monde. Un echec du retrait se DIT dans `lu`, et le tour suivant le
+    // reconnait (la semence refuse de semer sur une piece migree non purgee).
+    const putz = await akteSaatRaeumen(page, o);
+    return { ...r, lu: { ...(r.lu || {}), saat, aufgeraeumt: putz } };
   },
 };
