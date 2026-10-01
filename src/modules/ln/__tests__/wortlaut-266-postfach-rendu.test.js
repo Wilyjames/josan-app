@@ -43,7 +43,7 @@ vi.mock("@tanstack/react-query", () => ({
 
 const { default: LnPostfach } = await import("../components/LnPostfach.jsx");
 const { setActiveLang } = await import("../../../i18n.js");
-const { LNW_VORLAGE_ID } = await import("../../../lib/lnwVordruck.js");
+const { LNW_VORLAGE_ID, LNW_PAPIER_VORLAGE } = await import("../../../lib/lnwVordruck.js");
 
 afterEach(() => { setActiveLang("de"); });
 
@@ -85,31 +85,89 @@ function rendre(props = {}, dokumente = [DOK]) {
 const ANKER_IM_CODE = [...JSX.matchAll(/data-anker=(?:"([^"]+)"|\{"([^"]+)"\})/g)]
   .map((m) => m[1] || m[2]);
 
-/** Celles qui n'apparaissent QUE sur un geste. Un banc hors ligne ne clique
- *  pas : leur preuve est la recette, pas ce rendu-ci. */
+/** CELLES QUI N'APPARAISSENT QU'APRÈS UN CLIC — et il n'y en a que celles-là.
+ *  Un formulaire fermé, un aperçu non ouvert, un refus qu'aucune porte n'a
+ *  encore prononcé : `renderToStaticMarkup` ne clique sur rien, donc leur
+ *  preuve est la recette du registre, pas ce banc.
+ *
+ *  CE QUI N'EST PLUS EXCUSÉ ICI. Les quatre tris et la vue « Deckung »
+ *  l'étaient, au motif qu'il fallait presser un onglet. C'était un faux vert :
+ *  le concept §3 dit que « Par période » reste accessible DIRECTEMENT, l'écran
+ *  porte donc `sichtAnfang` et `achseAnfang`, et ces lectures se rendent ici
+ *  pour de vrai (voir les deux describe du bas). */
 const NUR_NACH_GESTE = new Set([
   "ln-postfach.zuordnen-form", "ln-postfach.zu-baustelle", "ln-postfach.zu-von",
   "ln-postfach.zu-bis", "ln-postfach.zu-modell", "ln-postfach.zu-grund",
   "ln-postfach.zu-speichern", "ln-postfach.zu-abbrechen",
   "ln-postfach.papier-form", "ln-postfach.papier-herkunft", "ln-postfach.papier-datei",
   "ln-postfach.vorschau", "ln-postfach.vorschau-schliessen", "ln-postfach.vorschau-laden",
-  "ln-postfach.gruppe", "ln-postfach.zeitraum", "ln-postfach.achsen",
-  "ln-postfach.achse-tag", "ln-postfach.achse-woche", "ln-postfach.achse-monat",
-  "ln-postfach.achse-jahr", "ln-postfach.ohne-zeitraum",
+  "ln-postfach.refus",
+]);
+
+/** CELLES QUI VIVENT DANS UNE AUTRE LECTURE, ou sous un autre état de source.
+ *  Elles ne paraissent pas dans « Zu tun » sur un monde complet, et c'est leur
+ *  seule raison : chacune est mesurée plus bas, dans un test qui la nomme. Le
+ *  dernier test de ce bloc VÉRIFIE cette promesse, pour que la liste ne puisse
+ *  pas servir d'excuse muette. */
+const ANDERE_LESUNG = new Set([
+  "ln-postfach.achsen", "ln-postfach.achse-tag", "ln-postfach.achse-woche",
+  "ln-postfach.achse-monat", "ln-postfach.achse-jahr",
+  "ln-postfach.zeitraum", "ln-postfach.gruppe", "ln-postfach.ohne-zeitraum",
   "ln-postfach.deckung", "ln-postfach.deckung-quote", "ln-postfach.erwartung",
   "ln-postfach.ueberschneidung", "ln-postfach.kw-schliessen",
-  "ln-postfach.refus", "ln-postfach.quellen",
+  "ln-postfach.quellen",
 ]);
 
 describe("RENDU · Wortlaut 266 — l'écran porte ses ancres", () => {
   it("la vue « Zu tun » s'ouvre la première et porte les ancres de son étage", () => {
     const html = rendre();
     for (const a of ANKER_IM_CODE) {
-      if (NUR_NACH_GESTE.has(a)) continue;
+      if (NUR_NACH_GESTE.has(a) || ANDERE_LESUNG.has(a)) continue;
       expect(html, `l'ancre ${a} ne se peint pas`).toContain(`data-anker="${a}"`);
     }
     expect(html).toContain('data-anker="ln-postfach.zutun"');
     expect(html).not.toContain('data-anker="ln-postfach.zeitraum"');
+  });
+
+  it("aucune ancre n'est excusée sans être RENDUE quelque part dans ce banc", () => {
+    // Une liste d'exclusion est le meilleur endroit pour cacher un manque.
+    // Celle-ci se paie : chaque ancre qu'on y inscrit doit se PEINDRE dans au
+    // moins un des mondes que ce banc rend. On ne cherche pas le texte du
+    // fichier (une assertion peut se composer et échapper à la recherche) : on
+    // rend les lectures et on regarde.
+    const welten = [
+      // « Zu tun » sur une source muette : la bannière des sources.
+      rendre({ lnState: null }),
+      // Les quatre axes de « Nach Zeitraum », sur un LN qui déborde.
+      ...["tag", "woche", "monat", "jahr"].map(
+        (a) => rendre({ sichtAnfang: "zeitraum", achseAnfang: a })),
+      // Un dossier que rien ne permet de ranger : le groupe à part.
+      rendre({ sichtAnfang: "zeitraum" },
+        [{ ...DOK, zeitraum: null, erstelltAm: null, empfangAm: null, rueckgabe: null }]),
+      // « Deckung », avec deux LN sur la même prestation confirmée.
+      rendre({ sichtAnfang: "deckung", schichten: [{
+        sid: "s-muster-0", datum: "2026-09-28", baustelleKey: "27.09-03.10.26|0",
+        baustelle: "Baustelle Muster A", bestaetigt: true, storniert: false }] },
+      [DOK, { ...DOK, id: "dok-r0", wurzel: "dok-r0" }]),
+    ];
+    const nichtGemessen = [...ANDERE_LESUNG].filter(
+      (a) => !welten.some((h) => h.includes(`data-anker="${a}"`)));
+    expect(nichtGemessen, "ces ancres sont excusées sans preuve").toEqual([]);
+    // Et les deux listes ne se recouvrent pas : une ancre a UNE raison.
+    const beide = [...ANDERE_LESUNG].filter((a) => NUR_NACH_GESTE.has(a));
+    expect(beide, "ces ancres portent deux excuses").toEqual([]);
+    // Toute ancre excusée doit exister dans la SOURCE de l'écran : une
+    // exclusion sur une ancre disparue mentirait sans que rien ne bronche.
+    // Les quatre axes du tri, eux, sont posés par une BOUCLE : leur attribut
+    // se COMPOSE à l'exécution (`data-anker={"ln-postfach.achse-" + a}`), et
+    // aucune ancre littérale ne les porte. On lit donc aussi les PRÉFIXES que
+    // le fichier compose, comme le registre le fait avec son `ankerGabarit`.
+    const PRAEFIXE = [...JSX.matchAll(/data-anker=\{"([^"]+)"\s*\+/g)].map((m) => m[1]);
+    expect(PRAEFIXE, "aucun préfixe composé : la boucle des axes a disparu").not.toEqual([]);
+    const verschwunden = [...NUR_NACH_GESTE, ...ANDERE_LESUNG]
+      .filter((a) => !ANKER_IM_CODE.includes(a)
+        && !PRAEFIXE.some((p) => a.startsWith(p) && a.length > p.length));
+    expect(verschwunden, "ces ancres n'existent plus dans l'écran").toEqual([]);
   });
 
   it("chaque ancre déclarée est UNIQUE dans le fichier — aucune n'est écrite deux fois pour deux choses", () => {
@@ -246,6 +304,286 @@ describe("RENDU · Wortlaut 266 — les cinq langues", () => {
     // Le tri par semaine n'est pas ouvert ici ; ce qui compte est que le
     // libellé de l'axe soit traduit et que le sigle reste intact ailleurs.
     expect(html).toContain('data-anker="ln-postfach.sicht-zeitraum"');
+  });
+});
+
+// ============================================================
+//  LES QUATRE TRIS — Tag, Woche, Monat, Jahr (concept §6).
+//  Les quatre mots de Wilfrid : « le sortierung pourra se faire pro tag ,
+//  pro woche , pro monat ou pro jahr ».
+// ============================================================
+describe("RENDU · Wortlaut 266 — les quatre tris se rendent, et ils comptent juste", () => {
+  /** Combien de fois le rendu pose cette ancre. */
+  const combien = (html, a) => html.split(`data-anker="${a}"`).length - 1;
+
+  /** Le LN du concept §13 : du 27.09 au 01.10.2026. Cinq jours, deux KW ISO,
+   *  deux mois, une seule identité. */
+  const FUENF_TAGE = DOK;
+  /** Celui qui franchit l'année : du 31.12.2026 au 05.01.2027. Sa KW de début
+   *  est 2026-KW53, sa KW de fin 2027-KW01 — l'année ISO change. */
+  const JAHRESWECHSEL = {
+    ...DOK, id: "dok-r2", wurzel: "dok-r2",
+    baustelle: "28.12-03.01.27|0",
+    zeitraum: { von: "2026-12-31", bis: "2027-01-05" },
+    felder: { anr: { wert: "A-MUSTER-208", schicht: "plan" },
+      lnNr: { wert: "LN-MUSTER-0002", schicht: "plan" } },
+  };
+
+  const parZeitraum = (achse, dokumente) =>
+    rendre({ sichtAnfang: "zeitraum", achseAnfang: achse }, dokumente);
+
+  it("l'écran s'ouvre DIRECTEMENT sur « Nach Zeitraum », et les quatre axes sont là", () => {
+    const html = parZeitraum("tag", [FUENF_TAGE]);
+    expect(html).toContain('data-anker="ln-postfach.zeitraum"');
+    expect(html).toContain('data-anker="ln-postfach.achsen"');
+    for (const a of ["tag", "woche", "monat", "jahr"]) {
+      expect(html, `l'axe ${a} manque`).toContain(`data-anker="ln-postfach.achse-${a}"`);
+    }
+    // L'axe demandé est celui qui est pressé, et un seul l'est.
+    const presse = [...html.matchAll(/data-anker="ln-postfach\.achse-(\w+)"[^>]*aria-pressed="true"/g)]
+      .map((m) => m[1]);
+    expect(presse).toEqual(["tag"]);
+    // Et la vue « Zu tun » a cédé la place : deux listes ne s'empilent pas.
+    expect(html).not.toContain('data-anker="ln-postfach.zutun"');
+  });
+
+  it("un mot d'axe inconnu retombe sur « Woche » — une faute d'appel ne vide pas l'écran", () => {
+    const html = rendre({ sichtAnfang: "zeitraum", achseAnfang: "quartal" }, [FUENF_TAGE]);
+    const presse = [...html.matchAll(/data-anker="ln-postfach\.achse-(\w+)"[^>]*aria-pressed="true"/g)]
+      .map((m) => m[1]);
+    expect(presse).toEqual(["woche"]);
+    expect(html).toContain('data-anker="ln-postfach.gruppe"');
+  });
+
+  it("une lecture inconnue retombe sur « Zu tun », elle n'ouvre pas le vide", () => {
+    const html = rendre({ sichtAnfang: "irgendwas" }, [FUENF_TAGE]);
+    expect(html).toContain('data-anker="ln-postfach.zutun"');
+    expect(html).not.toContain('data-anker="ln-postfach.zeitraum"');
+  });
+
+  it("PRO TAG : cinq groupes portent le même LN, chacun montre la période ENTIÈRE, et le total dit UN", () => {
+    const html = parZeitraum("tag", [FUENF_TAGE]);
+    expect(combien(html, "ln-postfach.gruppe"), "il n'y a pas cinq jours").toBe(5);
+    // Une RÉFÉRENCE sous chaque jour, jamais une copie : cinq lignes pour une
+    // seule identité racine.
+    expect(combien(html, "ln-postfach.zeile")).toBe(5);
+    // Chaque ligne montre la période entière, pas le seul jour du groupe.
+    expect(combien(html, "ln-postfach.lage")).toBe(5);
+    // LE COMPTE TRANSVERSAL RESTE UN. C'est le piège de ce tri.
+    expect(html).toContain("<b>1</b>Leistungsnachweise");
+    // Et chaque groupe compte une fois, pas cinq.
+    expect(html).not.toContain("5 Leistungsnachweise");
+  });
+
+  it("PRO WOCHE : un seul groupe, celui du début, avec « bis » l'autre KW", () => {
+    const html = parZeitraum("woche", [FUENF_TAGE]);
+    expect(combien(html, "ln-postfach.gruppe")).toBe(1);
+    expect(combien(html, "ln-postfach.zeile")).toBe(1);
+    expect(html).toContain("2026-KW39");
+    expect(html).toContain("2026-KW40");
+    expect(html).toContain("<b>1</b>Leistungsnachweise");
+  });
+
+  it("PRO WOCHE : au changement d'ANNÉE ISO, le « bis » porte l'année, pas seulement la semaine", () => {
+    const html = parZeitraum("woche", [JAHRESWECHSEL]);
+    expect(combien(html, "ln-postfach.gruppe")).toBe(1);
+    // Le groupe principal est la KW du début, dans SON année ISO…
+    expect(html).toContain("2026-KW53");
+    // … et le débordement nomme l'année ISO suivante. Sans elle, « bis KW 01 »
+    // se lirait comme un retour en arrière de cinquante-deux semaines.
+    expect(html).toContain("2027-KW01");
+  });
+
+  it("PRO MONAT : le mois du début, avec le mois suivant en « bis »", () => {
+    const html = parZeitraum("monat", [FUENF_TAGE]);
+    expect(combien(html, "ln-postfach.gruppe")).toBe(1);
+    expect(html).toContain("2026-09");
+    expect(html).toContain("2026-10");
+  });
+
+  it("PRO JAHR : une année civile, et l'année de fin indiquée quand le LN la franchit", () => {
+    // Celui de cinq jours ne franchit pas l'année : un seul mot, aucun « bis ».
+    const eins = parZeitraum("jahr", [FUENF_TAGE]);
+    expect(combien(eins, "ln-postfach.gruppe")).toBe(1);
+    expect(eins).toContain(">2026<");
+    // Celui du 31.12 au 05.01 la franchit : l'année de fin est écrite.
+    const zwei = parZeitraum("jahr", [JAHRESWECHSEL]);
+    expect(zwei).toContain(">2026<");
+    expect(zwei).toContain("2027");
+  });
+
+  it("les deux LN ensemble : chaque axe les range sans jamais les dupliquer", () => {
+    // Tag : 5 jours + 6 jours = 11 groupes. Woche : KW39 et KW53. Monat :
+    // septembre et décembre. Jahr : UN SEUL groupe, « 2026 » — les deux LN
+    // COMMENCENT en 2026, et le groupe principal est celui du début (§6).
+    // C'est le compte transversal, et non le nombre de groupes, qui dit deux.
+    for (const [achse, gruppen] of [["tag", 11], ["woche", 2], ["monat", 2], ["jahr", 1]]) {
+      const html = parZeitraum(achse, [FUENF_TAGE, JAHRESWECHSEL]);
+      expect(combien(html, "ln-postfach.gruppe"), `axe ${achse}`).toBe(gruppen);
+      // DEUX identités, quel que soit le nombre de groupes qui les montrent.
+      expect(html, `axe ${achse} : le total transversal`).toContain("<b>2</b>Leistungsnachweise");
+    }
+  });
+
+  it("un scan sans période se range sous sa RÉCEPTION, marqué, et jamais sous une période inventée", () => {
+    // LE VORDRUCK DU PAPIER-LN, et non `null` : un document sans vordruck
+    // n'est pas un Leistungsnachweis et n'entre pas dans ce Postfach (c'est
+    // `istLeistungsnachweisVorlage` qui le dit). Le scan reçu, lui, a le sien
+    // — celui qui DIT que son modèle attend une confirmation humaine (§2.3).
+    const scan = {
+      ...DOK, id: "dok-r3", wurzel: "dok-r3", baustelle: null, zeitraum: null,
+      vorlage: LNW_PAPIER_VORLAGE, vorlageVersion: null, felder: {},
+      eingang: { am: "2026-09-30T06:00:00.000Z", herkunft: "Post Muster" },
+      rueckgabe: null,
+    };
+    const html = parZeitraum("tag", [scan]);
+    expect(html).toContain("Empfangsdatum — Leistungszeitraum ungeklärt");
+    expect(html).toContain("Leistungszeitraum ungeklärt");
+    expect(html).toContain("Vorlage unbekannt");
+    expect(html).toContain("Nicht zugeordnet");
+    // UN SEUL groupe : celui de la réception. Aucune période n'est fabriquée.
+    expect(combien(html, "ln-postfach.gruppe")).toBe(1);
+  });
+
+  it("sans période ET sans réception, le dossier ne disparaît pas : il est compté à part", () => {
+    const nackt = {
+      ...DOK, id: "dok-r4", wurzel: "dok-r4", baustelle: null, zeitraum: null,
+      erstelltAm: null, empfangAm: null, rueckgabe: null,
+    };
+    const html = parZeitraum("woche", [nackt]);
+    expect(html).toContain('data-anker="ln-postfach.ohne-zeitraum"');
+    expect(html).toContain("Ohne Zeitraum und ohne Empfangsdatum");
+    // Il est LÀ : un dossier qu'on ne sait pas ranger ne s'efface pas.
+    expect(combien(html, "ln-postfach.zeile")).toBe(1);
+  });
+
+  it("une lecture réussie sans résultat se distingue d'une source muette", () => {
+    const leer = parZeitraum("woche", []);
+    expect(leer).toContain("Kein Leistungsnachweis in diesem Bereich.");
+    expect(leer).toContain("Die Lesung ist gelungen und hat nichts gefunden.");
+    expect(leer).not.toContain("nicht gemessen");
+
+    const stumm = rendre({ sichtAnfang: "zeitraum", lnState: null }, []);
+    expect(stumm).toContain("nicht gemessen");
+    expect(stumm).toContain('data-anker="ln-postfach.quellen"');
+    expect(stumm).not.toContain("Die Lesung ist gelungen und hat nichts gefunden.");
+  });
+});
+
+// ============================================================
+//  LA LECTURE « DECKUNG » (concept §7). Lecture SEULE, et un taux qui reste
+//  « nicht gemessen » tant que l'unité du LN par client n'est pas décidée.
+// ============================================================
+describe("RENDU · Wortlaut 266 — Deckung : ce qui devait être documenté", () => {
+  const SCHICHT = (sid, datum, bestaetigt, extra = {}) => ({
+    sid, datum, baustelleKey: "27.09-03.10.26|0", baustelle: "Baustelle Muster A",
+    bestaetigt, storniert: false, ...extra,
+  });
+  const deckung = (props = {}, dokumente = [DOK]) =>
+    rendre({ sichtAnfang: "deckung", ...props }, dokumente);
+
+  it("sans les Schichten du radar, la vue dit « nicht gemessen » et nomme sa source muette", () => {
+    const html = deckung({ schichten: null });
+    expect(html).toContain('data-anker="ln-postfach.deckung"');
+    expect(html).toContain("nicht gemessen");
+    expect(html).toContain("Die Schichten des Radars sind nicht gelesen — es wird keine Null geschrieben.");
+    // AUCUN chiffre de couverture, et pas de bouton de clôture : on ne clôt
+    // pas une semaine sur une lecture qui n'a pas eu lieu.
+    expect(html).not.toContain('data-anker="ln-postfach.deckung-quote"');
+    expect(html).not.toContain('data-anker="ln-postfach.kw-schliessen"');
+  });
+
+  it("une Schicht seulement PLANIFIÉE est visible, et elle n'est pas une obligation", () => {
+    const html = deckung({ schichten: [SCHICHT("s-muster-1", "2026-09-28", false)] }, []);
+    expect(html).toContain('data-anker="ln-postfach.erwartung"');
+    expect(html).toContain("Zu bestätigen");
+    // Elle ne compte pas comme un manque : « noch offen » reste à zéro.
+    expect(html).toContain("<b>0</b>noch offen");
+    expect(html).not.toContain("Leistungsnachweis fehlt");
+  });
+
+  it("une Schicht CONFIRMÉE sans LN dit « Leistungsnachweis fehlt », et bloque la clôture", () => {
+    const html = deckung({ schichten: [SCHICHT("s-muster-2", "2026-11-02", true)] }, []);
+    expect(html).toContain("Leistungsnachweis fehlt");
+    expect(html).toContain("kein Leistungsnachweis");
+    expect(html).toContain("<b>1</b>noch offen");
+    expect(html).toContain('data-anker="ln-postfach.kw-schliessen"');
+    // ET LE BOUTON REFUSE. Son motif, ici, est la semaine non désignée : ce
+    // contrôle passe AVANT celui des attentes ouvertes, et aucune borne de
+    // période n'est posée dans ce monde. Le motif « es bleiben Erwartungen
+    // offen » exige qu'une date soit tapée dans le filtre, donc un clic : il
+    // est dû à la recette lnp-r5, pas à ce rendu.
+    const i = html.indexOf('data-anker="ln-postfach.kw-schliessen"');
+    expect(html.slice(i, i + 300)).toContain("Ohne Kalenderwoche wird nichts abgeschlossen.");
+    expect(html.slice(i - 400, i + 200)).toContain("disabled");
+  });
+
+  it("une Schicht STORNIERT n'attend aucun Nachweis — elle n'entre pas au radar", () => {
+    const html = deckung({ schichten: [
+      SCHICHT("s-muster-3", "2026-09-28", true, { storniert: true }),
+    ] }, []);
+    expect(html).not.toContain('data-anker="ln-postfach.erwartung"');
+    expect(html).toContain("<b>0</b>noch offen");
+  });
+
+  it("le TAUX reste « nicht gemessen », et la phrase dit pourquoi — jamais un pourcentage", () => {
+    const html = deckung({ schichten: [SCHICHT("s-muster-4", "2026-09-28", true)] });
+    expect(html).toContain('data-anker="ln-postfach.deckung-quote"');
+    expect(html).toContain("Die Einheit des Leistungsnachweises je Kunde und Vorlage ist noch nicht festgelegt — ein Prozentsatz wäre hier eine Erfindung.");
+    // Aucun pourcentage nulle part dans cette lecture.
+    expect(html).not.toMatch(/\d+(?:[.,]\d+)?\s*%/);
+  });
+
+  it("un LN reçu mais pas accepté ne couvre pas : la prestation attend le contrôle", () => {
+    // Le LN du 27.09 au 01.10 porte un Rücklauf papier, aucune acceptation.
+    const html = deckung({ schichten: [SCHICHT("s-muster-5", "2026-09-28", true)] });
+    expect(html).toContain("Prüfung erwartet");
+    expect(html).toContain("gedeckt durch 1");
+    // Reçu n'est pas accepté : la Schicht reste ouverte, et la clôture bloque.
+    expect(html).toContain("<b>0</b>gedeckt und angenommen");
+    expect(html).toContain("<b>1</b>noch offen");
+  });
+
+  it("DEUX LN qui revendiquent la MÊME prestation : une alerte, aucune fusion, aucun double compte", () => {
+    const zwei = { ...DOK, id: "dok-r5", wurzel: "dok-r5",
+      felder: { anr: { wert: "A-104", schicht: "plan" },
+        lnNr: { wert: "LN-MUSTER-0003", schicht: "plan" } } };
+    const html = deckung({ schichten: [SCHICHT("s-muster-6", "2026-09-28", true)] }, [DOK, zwei]);
+    expect(html).toContain('data-anker="ln-postfach.ueberschneidung"');
+    expect(html).toContain("Zwei Leistungsnachweise beanspruchen dieselbe Leistung");
+    // UNE attente, pas deux : le chevauchement ne se compte pas deux fois.
+    expect(html.split('data-anker="ln-postfach.erwartung"').length - 1).toBe(1);
+    expect(html).toContain("gedeckt durch 2");
+  });
+
+  it("la clôture se refuse sans semaine désignée, et elle dit ce qu'elle n'est PAS", () => {
+    const html = deckung({ schichten: [] }, []);
+    expect(html).toContain('data-anker="ln-postfach.kw-schliessen"');
+    // Aucune borne `von` posée : aucune semaine n'est désignée.
+    expect(html).toContain("Ohne Kalenderwoche wird nichts abgeschlossen.");
+    const i = html.indexOf('data-anker="ln-postfach.kw-schliessen"');
+    expect(html.slice(i - 400, i + 200)).toContain("disabled");
+  });
+
+  it("la vue Deckung n'offre AUCUN geste d'écriture sur un dossier : elle est en lecture seule", () => {
+    const html = deckung({ schichten: [SCHICHT("s-muster-7", "2026-09-28", true)] });
+    for (const a of ["ln-postfach.annehmen", "ln-postfach.korrektur", "ln-postfach.zuordnen"]) {
+      expect(html, `${a} ne doit pas paraître dans Deckung`).not.toContain(`data-anker="${a}"`);
+    }
+    // Sa seule décision est la clôture documentaire, et elle est nommée.
+    expect(html).toContain('data-anker="ln-postfach.kw-schliessen"');
+  });
+
+  it("les trois lectures parlent les cinq langues, pas seulement « Zu tun »", () => {
+    for (const l of LANGUES) {
+      setActiveLang(l);
+      const z = rendre({ sichtAnfang: "zeitraum", achseAnfang: "woche" }, [DOK]);
+      expect(z, `${l} : le libellé de l'axe reste en allemand`).not.toContain(">Pro Woche<");
+      const d = deckung({ schichten: [SCHICHT("s-muster-8", "2026-09-28", true)] });
+      expect(d, `${l} : le mot du radar reste en allemand`).not.toContain(">Deckungsgrad<");
+      // Le sigle KW ne se traduit pas : il reste tel quel dans la clé.
+      expect(z, `${l} : le sigle KW a été traduit`).toContain("2026-KW39");
+    }
   });
 });
 

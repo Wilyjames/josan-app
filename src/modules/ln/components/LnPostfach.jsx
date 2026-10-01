@@ -72,6 +72,9 @@ import { kaestenAusWochen } from "../postfachAdapter.js";
 const SICHT_ZUTUN = "zutun";
 const SICHT_ZEITRAUM = "zeitraum";
 const SICHT_DECKUNG = "deckung";
+/** Les trois lectures, dans l'ordre où elles se présentent. La liste sert de
+ *  GARDE à la lecture d'entrée : ce qui n'y est pas n'ouvre rien. */
+const SICHTEN = Object.freeze([SICHT_ZUTUN, SICHT_ZEITRAUM, SICHT_DECKUNG]);
 
 /** Le libellé d'une axe de tri. Les quatre mots de Wilfrid, dans son ordre. */
 const ACHSE_LABEL = { tag: "Pro Tag", woche: "Pro Woche", monat: "Pro Monat", jahr: "Pro Jahr" };
@@ -113,6 +116,13 @@ export default function LnPostfach({
   // Monté DANS le Baustellen-Postfach : la lecture est restreinte au
   // chantier, et la Zuordnung est préremplie par lui.
   baustelleKey = "", eingebettet = false,
+  // LA LECTURE PAR LAQUELLE L'ÉCRAN S'OUVRE, ET SON AXE. « À traiter » ouvre
+  // en premier pour le manager, « mais "Par période" reste accessible
+  // directement » (concept §3) : un appelant peut donc désigner la lecture et
+  // l'axe d'entrée, et c'est aussi ce qui rend ces trois lectures mesurables
+  // hors d'un navigateur. UN MOT INCONNU NE VIDE PAS L'ÉCRAN : il retombe sur
+  // le défaut, parce qu'une faute d'appel ne doit pas se lire comme une panne.
+  sichtAnfang = "", achseAnfang = "",
   toast,
 }) {
   const qc = useQueryClient();
@@ -125,8 +135,10 @@ export default function LnPostfach({
     try { qc.invalidateQueries({ queryKey: LN_POSTFACH_QK }); } catch { /* hors React */ }
   };
 
-  const [sicht, setSicht] = useState(SICHT_ZUTUN);
-  const [achse, setAchse] = useState(ACHSE_WOCHE);
+  const [sicht, setSicht] = useState(
+    SICHTEN.includes(sichtAnfang) ? sichtAnfang : SICHT_ZUTUN);
+  const [achse, setAchse] = useState(
+    ACHSEN.includes(achseAnfang) ? achseAnfang : ACHSE_WOCHE);
   const [suche, setSuche] = useState("");
   const [fModell, setFModell] = useState("");
   const [fTraeger, setFTraeger] = useState("");
