@@ -396,7 +396,20 @@ import { saatSichtbar } from "../modules/einsatzsteuerung/saat.js";
 import { seedeDemoFahrgemeinschaft } from "../modules/fahrgemeinschaft/repository.js";
 import { seedeDemoBuero } from "../modules/lohn/buero.js";
 import { vmaRegel, kategorienAusDaten, kategorienVerlauf } from "../modules/lohn/nachweis.js";
-import { KATEGORIE_LOHNART } from "../modules/lohn/logic.js";
+import { KATEGORIE_LOHNART, normLohnKonfig } from "../modules/lohn/logic.js";
+// ------------------------------------------------------------
+//  01.10.2026 · I1 (update 10, Wortlaut 219) — L'AGRÉGATEUR UNIQUE DU MOIS.
+//
+//  `lohnMonatEinheitlich` n'est pas un troisième agrégateur : il appelle
+//  `berechneLohnMonat` — le seul — et rend sa sortie DANS LA FORME que cette
+//  vue legacy lit déjà. `LOHN_EINGAENGE` porte les responsabilités exclusives
+//  des quatre entrées, que l'update 10 demande d'AFFICHER et pas seulement de
+//  tenir. Par leurs CHEMINS, jamais par `modules/lohn/index.js` : la l.429
+//  l'importe en dur pour `seedeDemoLohn`, et tout ce qui passe par lui entre
+//  dans le morceau de démarrage (rapport E2, « ce qui reste ouvert » n°6).
+// ------------------------------------------------------------
+import { LOHN_EINGAENGE, lohnMonatEinheitlich } from "../modules/lohn/einheit.js";
+import { useLohnKonfig } from "../modules/lohn/hooks.js";
 import { LOHN_KONFIG_KEY } from "../modules/lohn/repository.js";
 // 24.09.2026 — la porte ETROITE des bulletins du salarie (voir le fichier).
 import { meineLohnabrechnungen, abrechnungenAnzeigen } from "../modules/lohn/meineAbrechnungen.js";
@@ -490,6 +503,12 @@ const UnterkunftBereich=faul(()=>import("../modules/unterkunft/components/Unterk
 const FahrgemeinschaftBereich=faul(()=>import("../modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx"));
 const StatistikBereich=faul(()=>import("../modules/statistik/components/StatistikBereich.jsx"));
 const LohnBereich=faul(()=>import("../modules/lohn/components/LohnBereich.jsx"));
+// UPDATE 10 · 01.10.2026 (clause 219) — « Konditionen mit Gültig-ab ». Par son
+// CHEMIN, jamais par `modules/lohn/index.js` : la l.429 importe ce baril en dur
+// pour `seedeDemoLohn`, et tout composant qu'il réexporte entre dans le morceau
+// de démarrage — son `faul` deviendrait sans effet, comme le build le dit déjà
+// pour LohnBereich (rapport E2, « ce qui reste ouvert » n°6).
+const KonditionenGueltigAb=faul(()=>import("../modules/lohn/components/KonditionenGueltigAb.jsx"));
 const TeamleiterBereich=faul(()=>import("../modules/koordination/components/TeamleiterBereich.jsx"));
 const GfCockpit=faul(()=>import("../modules/koordination/components/GfCockpit.jsx"));
 const TodoEcke=faul(()=>import("../modules/todo/components/TodoEcke.jsx"));
@@ -11085,6 +11104,10 @@ function LohnView({data,lohn,setLohn,toast}){
   const[q,setQ]=useState("");
   const passt=(n)=>!q||String(n||"").toLowerCase().includes(q.toLowerCase());
   return(<div>
+    {/* UPDATE 10 : ce que cette entrée fait seule — « Lohnzettel » et « Zugang
+        für Mitarbeiter ». Elle ne CALCULE rien : c'est « Lohn (automatisch) »
+        qui calcule, et le dire ici est tout l'objet de la bande. */}
+    <LohnZustaendig view="lohn"/>
     {/* 04.09 (ronde responsive) : `.inp.search` borne deja la largeur (280 px)
         et retombe a 100 % sous 390 px — le maxWidth en px doublait la regle
         et empechait le champ de prendre la ligne sur telephone. */}
@@ -11415,11 +11438,64 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
             <td className="r fns">{zus?`±${zus}`:"—"}</td>
             <td className="r no-print"><button className="edp-del" onClick={()=>waiseEntfernen(id)}>{tt("Entfernen")}</button></td></tr>);})}
         </tbody></table></div></Sec>}</>);}
+// ============================================================
+//  01.10.2026 · I1 (update 10, Wortlaut 219) — CE QUE CETTE ENTRÉE FAIT, ET
+//  QU'AUCUNE AUTRE NE FAIT.
+//
+//  Le concept, mot pour mot : « Les quatre entrées restent (n°60) avec des
+//  responsabilités exclusives AFFICHÉES. » Elles étaient tenues
+//  (`LOHN_EINGAENGE`) et prouvées uniques par le banc
+//  (`doppelteZustaendigkeiten` rend zéro doublon) — mais nulle part écrites à
+//  l'écran. Quatre entrées de menu qui se ressemblent et ne disent pas ce qui
+//  les sépare, c'est la raison pour laquelle la maison en a ouvert deux pour
+//  le même mois et a fini avec deux chiffres.
+//
+//  UNE SEULE SOURCE POUR LA PHRASE comme pour le calcul : la table du module.
+//  Un libellé recopié ici aurait divergé au premier changement de périmètre,
+//  et le banc n'aurait rien vu — il juge la table, pas le texte peint.
+//
+//  `null` SI LA VUE N'EST PAS DANS LA TABLE. Pas de bande vide, pas de titre
+//  seul : une entrée inconnue ne reçoit rien, et le banc de la table
+//  l'attraperait avant l'écran.
+// ============================================================
+function LohnZustaendig({view}){
+  const e=LOHN_EINGAENGE.find((x)=>x.view===view);
+  if(!e)return null;
+  return(<div className="hint" data-anker={`lohn-zustaendig-${view}`}>
+    <b>{tt(e.titel)}</b>{` — ${tt("Zuständig hier")}: `}
+    {e.zustaendig.map((z)=>tt(z)).join(" · ")}</div>);}
+
 function LohnSaetzeView(props){return(<div>
+  <LohnZustaendig view="loehne"/>
   {/* S08 (05.09, KONF2) : le deep-link du Prüfassistent traverse — la vue ne
       choisit pas l'homme, elle le transmet. */}
   <LohnSaetze data={props.data} setStammdaten={props.setStammdaten} satzZiel={props.satzZiel}/>
-  <div className="hint">{tt("Änderungen wirken sofort auf alle Verdienst-Schätzungen (Monat & Statistik). Der Mitarbeiter sieht nur seine Netto-Arbeitsstunden — nie Geldbeträge.")}</div></div>);}
+  <div className="hint">{tt("Änderungen wirken sofort auf alle Verdienst-Schätzungen (Monat & Statistik). Der Mitarbeiter sieht nur seine Netto-Arbeitsstunden — nie Geldbeträge.")}</div>
+  {/* ============================================================
+      01.10.2026 · I1 (update 10, Wortlaut 219) — « KONDITIONEN MIT GÜLTIG-AB »
+      ENTRE SOUS LES STUNDENLÖHNE, ET NE RETIRE RIEN.
+
+      LE DÉFAUT QU'IL FERME. L'onglet au-dessus écrit `sd.loehne` par
+      `setStammdaten`, SANS PORTE et SANS DATE D'EFFET : un Grundlohn porté de
+      15,00 à 16,50 € le 3 octobre changeait aussi SEPTEMBRE pour tout lecteur
+      qui rejouait le mois — alors que les règles de Zuschlag ont une date
+      d'effet depuis le 05.09, et le régime VMA aussi. L'écran neuf donne au
+      taux la même mémoire, avec sa porte, son droit, sa trace et son motif de
+      reprise.
+
+      IL S'AJOUTE, IL NE REMPLACE PAS. Tant que personne n'a posé de version
+      datée, `loehneAm` rend `sd.loehne` LUI-MÊME — prouvé par identité de
+      référence au banc e2-konditionen-mit-gueltig-ab : pas un centime ne bouge
+      pour une maison qui n'ouvre jamais cet écran. C'est ce qui permet de le
+      monter sans migration et sans bascule.
+
+      POURQUOI ICI ET PAS À LA LIGNE DE LA VUE. Cette fonction EST la vue
+      « loehne » ; poser l'écran dans son corps plutôt que d'ouvrir un fragment
+      au point de montage (l. 4751) laisse cette ligne-là intacte — I2 travaille
+      dans le même fichier, et une ligne de routage non touchée est une ligne
+      qui ne peut pas entrer en conflit.
+      ============================================================ */}
+  <KonditionenGueltigAb sd={props.data.stammdaten} drole={props.drole} toast={props.toast}/></div>);}
 
 // ---------- LEISTUNGSNACHWEISE (Sakra lädt hoch · LN-Management prüft) ----------
 const lnKey=(tag,bi,d)=>`${tag}|${bi}|${d}`;
@@ -13208,74 +13284,88 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
   //  (`abM[id]`, `pnr` de repli) : les déplacer aurait changé la clef de
   //  la case « abgerechnet » déjà posée — une libération de salaire ne
   //  se déplace pas pour un défaut d'affichage.
+  //
+  //  01.10.2026 · I1 (update 10) — LA TABLE `stammName` A DISPARU D'ICI, ET LA
+  //  RÈGLE CI-DESSUS EST INTACTE. Elle ne faisait que retrouver le nom des
+  //  Stammdaten depuis la clé ; `berechneLohnMonat` pose exactement la même
+  //  question (`lohnStamm`, logic.js l. 285) et rend `A.name` déjà juste —
+  //  avec, en plus, l'identifiant d'un homme PARTI, que `maByName` perdait le
+  //  jour du départ (S15). La règle du n°321 vit donc à UN endroit au lieu de
+  //  deux : c'est ce que l'update 10 demande, et c'est le seul moyen que les
+  //  deux écrans cessent de pouvoir diverger sur la casse d'un nom.
   // ============================================================
-  const stammName=useMemo(()=>{const k={};
-    for(const ma of sd.mitarbeiter||[])if(ma&&ma.name)k[namensSchluessel(ma.name)]=ma.name;
-    return k;},[sd]);
-  const rows=useMemo(()=>{const m={};
-    // n°377 : une seule porte d'entrée dans la carte, et elle inscrit le
-    // nom à montrer en même temps que la clé qui l'indexe.
-    const eintrag=(nK,roh)=>{const A=m[nK]=m[nK]||{nom:stammName[nK]||clean(roh)||nK,count:0,net:0,grund:0,zu:0,brutto:0,noRate:0,rows:[],zuschlaege:{}};
-      if(!A.nom||A.nom===nK)A.nom=stammName[nK]||clean(roh)||nK;
-      return A;};
-    list.forEach(e=>{const L=lohnVoll(sd,e,e.date,befundKarteHier.istFuer(e));
-      // n°321 : le jumeau legacy du défaut mesuré au module. Cette carte est
-      // remplie ICI avec le nom de la CELLULE et, vingt lignes plus bas, avec
-      // celui des STAMMDATEN (`m[ma.name]`) : une espace de différence, et les
-      // absences PAYÉES du mois atterrissaient sur une seconde ligne.
-      const nK=namensSchluessel(e.name);
-      const A=eintrag(nK,e.name);
-      // n°195 : les heures affichees doivent etre CELLES QUI SONT PAYEES.
-      // `L.net` = les minutes que `lohnVoll` a effectivement retenues (le REEL
-      // quand une Ist-Zeit existe, le plan sinon) ; `e.net` est toujours le
-      // plan. Ecrire `e.net` ici mettait la colonne NETTO H en contradiction
-      // avec le GRUNDLOHN de la MEME ligne — et l entete de l ecran affirme
-      // pourtant « Grundlohn = Netto-Stunden × Stundenlohn je Funktion ».
-      A.count++;A.net+=L.net;A.grund+=L.grund;A.zu+=L.zu.sum;A.brutto+=L.total;
-      // n°230 : les euros de Zuschlag du MOIS s agregent ici, par Lohnart —
-      // `datev()` les recomposait pour lui seul, et personne n arrondissait la
-      // ligne. Ils restent EXACTS jusqu a la passe de cloture ci-dessous.
-      // n°292 : le numero de Lohnart de la regle voyage avec l euro agrege.
-      (L.zu.list||[]).forEach(z=>{const zz=A.zuschlaege[z.name]||(A.zuschlaege[z.name]={name:z.name,lohnart:z.lohnart,h:0,eur:0});
-        if(zz.lohnart==null&&z.lohnart!=null)zz.lohnart=z.lohnart;
-        zz.h+=z.h;zz.eur+=z.eur;});
-      if(!L.rate)A.noRate++;
-      A.rows.push({...e,L});});
-    // n°224 (TEST 45) : les catégories PAYÉES (UP/Krank/Urlaub/Feiertag) entrent
-    // AUSSI ici — même pont (kategorienAusDaten) et même moteur (kategorienLohn)
-    // que le module et le Nachweis. Sans elles, cet écran et son DATEV disaient
-    // 135,00 € pendant que le Stundenzettel du même mois payait 999,00 €.
+  // ============================================================
+  //  01.10.2026 · I1 (update 10, Wortlaut 219) — CETTE VUE N'AGRÈGE PLUS LE
+  //  MOIS : ELLE LE LIT.
+  //
+  //  CE QUI ÉTAIT ICI. Soixante-trois lignes qui rappelaient `lohnVoll` par
+  //  Einsatz, refaisaient la carte du mois, refaisaient les Zuschläge par
+  //  Lohnart, refaisaient l'arrondi — puis alimentaient leurs propres CSV et
+  //  DATEV. `berechneLohnMonat` faisait déjà exactement cela, pour l'entrée
+  //  « Lohn (automatisch) ». Deux agrégateurs pour un seul mois, et SEPT faits
+  //  manquaient au second, dont deux sont de l'argent (rapport E2, ③) :
+  //    · `vma` / `vmaTage` / `vmaLohnart` — la ligne du Verpflegungsmehraufwand
+  //      (Lohnart 1005). Sur un mois où le régime est ouvert, les deux écrans
+  //      du MÊME mois ne versaient pas la même somme, et le fichier DATEV de
+  //      celui-ci n'avait pas la ligne ;
+  //    · `bruttoGerundet` — l'arrondi de Brutto réglé aux Konditionen, que
+  //      cette vue ne lisait pas ;
+  //    · `maId` — le module tient l'identifiant des Stammdaten même pour un
+  //      homme parti (S15) ; ici on en fabriquait un de repli depuis la CLÉ ;
+  //    · `ausfallMin`, `istCount`, `einsatzStd`, `katTage`.
+  //
+  //  CE QUI NE CHANGE PAS D'UN EURO, ET POURQUOI C'EST MESURÉ.
+  //  · `konfig` EST LA VRAIE. Sans elle, `normLohnKonfig(undefined)` aurait
+  //    rendu `ausfallBezahltZuschlaege:false` alors que la maison peut avoir
+  //    coché la case : l'écart du n°233 (63,29 € sur UNE Schicht) se serait
+  //    rouvert, dans l'autre sens. Elle vient du MÊME hook que l'entrée
+  //    « Lohn (automatisch) » (`useLohnKonfig`), donc du même magasin.
+  //  · `statusMap:null` EST VOULU. `zaehltMit` ne gate sur « bestätigt » que
+  //    s'il REÇOIT une statusMap ; cette vue applique déjà son propre filtre
+  //    (`nurOk`, l. 13196) en construisant `list`. Lui passer une seconde
+  //    porte aurait retiré des heures que la première laisse passer.
+  //  · `befund` DESCEND. `berechneLohnMonat` fait `karteOder(befund,{ist})` :
+  //    sans lui, l'agrégateur relirait `state:ist` tout seul et la paie
+  //    remontrerait la PROPOSITION du système au lieu du décompte du
+  //    Lohn-Manager — l'update 16 défait par l'update 10, sur la même ligne.
+  //  · `brutto` RESTE `brutto`. L'écran ne lit pas `bruttoGerundet` : le
+  //    réglage d'arrondi arrive dans la carte sans changer ce qui est peint.
+  //
+  //  LE NOM À MONTRER vient maintenant du module, qui applique la même règle
+  //  du n°321 (la clé indexe, les Stammdaten nomment) : la table `stammName`
+  //  de cette vue n'avait plus de lecteur et part avec le bloc — voir le
+  //  paragraphe du n°377 ci-dessus, qui reste la loi.
+  //
+  //  LES CATÉGORIES PAYÉES passent par le MÊME pont qu'avant
+  //  (`kategorienAusDaten`) et le même moteur (`kategorienLohn`, dans le
+  //  module) : seule la BOUCLE déménage. Carte indexée par
+  //  `namensSchluessel`, comme `LohnBereich.jsx:346` — le n°321 veut la clé
+  //  des deux côtés du pont.
+  // ============================================================
+  const kf=useLohnKonfig();
+  const kfg=useMemo(()=>normLohnKonfig(kf.konfig),[kf.konfig]);
+  const katsJeMa=useMemo(()=>{
+    const map=new Map();
     for(const ma of sd.mitarbeiter||[]){
+      if(!ma||!ma.name)continue;
       const kats=kategorienAusDaten({monat:mk,ma,antraege:antraege||[],
         schulungen:(vwLohn&&vwLohn.schulungen)||[],
         feiertage:(sd.zuschlaege&&sd.zuschlaege.feiertage)||[],einsaetze:all});
-      if(!kats.length)continue;
-      const kl=kategorienLohn(sd,ma,kats);
-      if(!kl.stunden&&!Object.keys(kl.je).length)continue;
-      // n°321 : la SECONDE porte de la même carte — même autorité sur la clé.
-      const nK=namensSchluessel(ma.name);
-      const A=eintrag(nK,ma.name);
-      A.katStunden=kl.stunden;A.katBetrag=kl.betrag;A.katJe=kl.je;}
-    // n282 : le bloc UZ du n229 est RETIRE de cet ecran aussi. Wilfrid,
-    // 19.08 (Wortlaut 154) : « les heures supplementaire vont au compteur » ·
-    // « et sont considerer le moi d apres ». Le regime « UZ ausbezahlt (+%) »
-    // n existe plus ; l excedent part au compte AZK et compte le mois suivant.
-    // Cet ecran et SES exports CSV/DATEV n ont donc plus de majoration a taire.
-    // n°230 : L ARRONDI, UNE SEULE FOIS, SUR LA LIGNE DE LOHNART DU MOIS.
-    // Cet ecran additionnait les euros EXACTS des Einsaetze et n arrondissait
-    // qu a l affichage, pendant que son propre DATEV arrondissait CHAQUE ligne
-    // ecrite : 355,79 € au Stundenzettel et dans le fichier du Steuerberater,
-    // 355,78 € a l ecran, au CSV, au PDF et a l Excel. Meme autorite que le
-    // module (`lib/lohn.js#geldLinie`) : un total n est que la somme de ses
-    // lignes deja arrondies. Les euros par Einsatz (`A.rows[].L`) restent
-    // exacts — ce sont des details de calcul, pas des lignes d argent.
-    for(const A of Object.values(m)){
-      for(const z of Object.values(A.zuschlaege||{}))z.eur=geldLinie(z.eur);
-      A.grund=geldLinie(A.grund);
-      A.zu=geldLinie(Object.values(A.zuschlaege||{}).reduce((s,z)=>s+z.eur,0));
-      A.brutto=geldLinie(A.grund+A.zu+(A.katBetrag||0));}
-    return m;},[list,sd,ist,antraege,vwLohn,mk,all,stammName]);
-  const tot=Object.values(rows).reduce((s,v)=>({net:s.net+v.net,grund:s.grund+v.grund,zu:s.zu+v.zu,brutto:s.brutto+v.brutto,count:s.count+v.count}),{net:0,grund:0,zu:0,brutto:0,count:0});
+      if(kats.length)map.set(namensSchluessel(ma.name),kats);}
+    return map;
+  },[sd,mk,antraege,vwLohn,all]);
+  const einheit=useMemo(()=>lohnMonatEinheitlich({einsaetze:list,sd,konfig:kfg,ist,
+    monat:mk,statusMap:null,kategorienJeMa:katsJeMa,befund}),
+    [list,sd,kfg,ist,mk,katsJeMa,befund]);
+  const rows=einheit.karte;
+  // 01.10.2026 · I1 (update 10) — LE TOTAL EST LU, PLUS RECOMPOSÉ. Il venait
+  // d'un `reduce` sur la carte : une seconde addition des mêmes lignes, qui
+  // pouvait s'écarter de `res.summe` au centime dès que l'une des deux passait
+  // par un arrondi que l'autre ignorait. `lohnMonatSumme` le prend sur
+  // `res.summe` — et il porte `vma` et `vmaTage` avec lui, qu'aucun total de
+  // cet écran ne disait jusqu'ici. `gemessen` distingue « rien à additionner »
+  // de « rien mesuré » ; la barre lit les mêmes cinq champs qu'avant.
+  const tot=einheit.tot;
   const abM=lohnAb[mk]||{};
   const toggleAb=(name)=>{const id=maByName(sd,name)?.id||name;
     // AUDIT 06.08 (JOSAN-P1-047) — la case « abgerechnet » EST la libération du
@@ -13483,6 +13573,11 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
     <span className="mp-l" title={mk}>{monthLabel(mk)}</span>
     <button title={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):undefined} aria-label={mi>=0&&mi<months.length-1?monthLabel(months[mi+1]):undefined} onClick={()=>setMk(months[Math.min(months.length-1,mi+1)])} disabled={mi<0||mi>=months.length-1}>›</button></div>);
   return(<div>
+    {/* UPDATE 10 : « Unteransicht derselben Berechnung ». C'est le mot le plus
+        important des quatre bandes : cet écran ne tient PAS un second calcul
+        du mois — il lit celui de « Lohn (automatisch) », depuis que le `rows`
+        de soixante-trois lignes a laissé la place à `lohnMonatEinheitlich`. */}
+    <LohnZustaendig view="lohnmonat"/>
     <div className="plan-toolbar no-print">
       <div className="seg2">
         <button className={seg==="alle"?"on":""} onClick={()=>setSeg("alle")}>{tt("Alle Mitarbeiter")}</button>
