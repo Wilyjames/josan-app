@@ -1054,6 +1054,13 @@ export const AKTION_LABEL = {
   kosten_zuordnungen_entschieden: "Kosten-Zuordnungen entschieden",
   ln_entkoppelt: "Leistungsnachweis entkoppelt",
   material_schaden: "Material beschädigt gemeldet",
+  // 01.10.2026 · S4 (Wortlaut 268 §5) — « NICHT ERHALTEN » : le manque dit
+  // depuis la voie, et son retrait. Le premier ouvre une tâche chez la
+  // Materialverwaltung ; le second la retire avec son motif. Sans libellé,
+  // l'écran qui prouve « qui a fait quoi » redirait le QUOI en allemand
+  // bricolé (K-1676).
+  material_nicht_erhalten_gemeldet: "Material nicht erhalten gemeldet",
+  material_nicht_erhalten_zurueckgezogen: "Meldung „Material nicht erhalten“ zurückgezogen",
   // 30.09.2026 · F1 (update 12, Wortlaut 219) — LE FAIT CONFIRMÉ, ET SON
   // RETRAIT. Ces deux codes-là ne sont pas des détails de journal : ce sont
   // les seuls qui disent qu'un matériel a SERVI. L'IST de la Checkliste et la

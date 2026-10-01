@@ -35,6 +35,14 @@ export {
   istWert, istJeArtikel, istFuer, IST_UNBEKANNT, IST_OHNE_VERBRAUCH,
   verbrauchAlsGemeldet, stornoWirkung, verbrauchFehler, stornoGrundFehler,
 } from "./bewegung.js";
+// 01.10.2026 · S4 (Wortlaut 268 §5) — « Nicht erhalten » : le juge pur du
+// manque signalé depuis la voie, et la source qu'il donne à la file unique.
+export {
+  NICHT_ERHALTEN_FEHLER, NICHT_ERHALTEN_STAND, STAND_JE_EIGENTUM,
+  eigentumWertVon, materialEigentum, nichtErhaltenSchluessel, nichtErhaltenFehler,
+  meldungLesen, uebergabeFuer, meldungStand, offeneMeldungen,
+  materialNichtErhaltenQuelle,
+} from "./nichterhalten.js";
 export { materialRepository, materialBackend, seedeDemoMaterial, MATERIAL_KEY } from "./repository.js";
 export { useMaterial } from "./hooks.js";
 export { default as MaterialVerfolgung } from "./components/MaterialVerfolgung.jsx";
