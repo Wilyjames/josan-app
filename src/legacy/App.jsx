@@ -13403,7 +13403,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
                 le texte du fichier, que la valeur sélectionnée porte bien le
                 choix HUMAIN (`m.status`) et non le statut deviné. Le verrou
                 d'écriture se pose APRÈS, il n'a rien à dire sur la provenance. */}
-            <td><select className="inp cell" data-anker="mat.position-status" value={m.status||""} disabled={!kannMaterial} onChange={e=>setPlanMaterial(bi,mi,"status",e.target.value)}>
+            <td><select className="inp cell" value={m.status||""} data-anker="mat.position-status" disabled={!kannMaterial} onChange={e=>setPlanMaterial(bi,mi,"status",e.target.value)}>
               <option value="">{tt("Automatisch")}: {tt(auto.status)}</option>{MAT_STATUS.filter(Boolean).map(s=><option key={s} value={s}>{tt(s)}</option>)}</select>
               {!m.status&&<span className="fns">{tt("QR ·")} {tt(auto.status)}</span>}</td>
             <td><StabilesFeld className="inp cell" readOnly={!kannMaterial} value={m.standort||""} placeholder={auto.standort||tt("Standort")} onChange={e=>setPlanMaterial(bi,mi,"standort",e.target.value)}/></td>
@@ -19110,7 +19110,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
             <span className="vd-s">{v==="nein"?"✕":v==="plus"?"✚":"✓"}</span></button>);})}
       </div>
       <div className="hint" style={{marginTop:8}}>{tt("✓ frei · ✚ möchte gern zusätzlich arbeiten · ✕ nicht verfügbar. Kein Ersatz für einen Urlaubsantrag!")}</div></Sec>
-    {!viewAs&&<Sec anker="ma-profil.benachrichtigungen" n="🔔" t={tt("BENACHRICHTIGUNGEN")}
+    {!viewAs&&<Sec n="🔔" t={tt("BENACHRICHTIGUNGEN")} anker="ma-profil.benachrichtigungen"
       sub={tt("Push aufs Handy — Schicht-Zuweisungen, Änderungen und Erinnerungen, auch bei geschlossener App.")}>
       <PushOptIn toast={toast}/></Sec>}
     {!viewAs&&<Sec n="✱" t={tt("Passwort ändern")}>

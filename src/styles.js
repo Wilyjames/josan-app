@@ -16186,7 +16186,7 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
  .tut-kap-text{gap:2px}
  .tut-kap-modul{font-size:var(--fs-xs);letter-spacing:.1em}
  .tut-kap-kopf{gap:var(--sp-1) var(--sp-2)}
- .tut-kap-t{min-width:0;font-size:var(--fs-lg);line-height:1.3}
+ .tut-kap-t{font-size:var(--fs-lg);line-height:1.3}
  .tut-pille{padding:0 var(--sp-2);line-height:18px;font-size:var(--fs-xs)}
  .tut-kap-wozu{font-size:var(--fs-sm);line-height:1.45}
  .tut-kap-lernt{font-size:var(--fs-sm);line-height:1.4}

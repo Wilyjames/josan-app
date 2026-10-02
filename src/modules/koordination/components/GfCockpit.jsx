@@ -867,7 +867,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
                   {/* Chaque bouton STOPPE la propagation : sinon le clic
                       remonterait à la carte et ouvrirait une SECONDE boîte
                       par-dessus la première (et le 🗑 ouvrirait en effaçant). */}
-                  <button className="linkbtn" data-anker="gf.bericht-lesen" onClick={(e) => { e.stopPropagation(); lesen(b); }}>📖 {tt("Lesen")}</button>
+                  <span data-anker="gf.bericht-lesen"><button className="linkbtn" onClick={(e) => { e.stopPropagation(); lesen(b); }}>📖 {tt("Lesen")}</button></span>
                 </div>
               </div>
             ))}
