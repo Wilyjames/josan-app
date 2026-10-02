@@ -281,14 +281,44 @@ describe("K · chaîne — le vrai producteur, et sa vraie forme", () => {
     expect(e.uebernommen + e.offen + e.ohneFunktion).toBe(e.posten);
   });
 
-  it("et les kilomètres du VRAI producteur ne sont toujours pas calculés", () => {
-    // Si la maison se met à les mesurer, ce test rougit et on vient le lire :
-    // c'est exactement ce qu'on veut, parce que la phrase de l'écran change.
+  it("ce producteur n'expose AUCUN coût, et le module le dit au lieu de compter zéro", () => {
+    // LE DÉFAUT QUE CET ÉTAGE A ATTRAPÉ LE 02.10. Mon adaptateur lisait
+    // `zeile.kosten` par ressemblance avec `ersatzVorschlag`, qui en pose un
+    // pour UN poste. Les lignes de `wasWaereWenn` n'en ont pas : en service,
+    // chaque reprise aurait compté ZÉRO minute, et mes doublures ne pouvaient
+    // pas le voir parce qu'elles inventaient le champ qu'elles doublaient.
     const brut = wasWaereWenn({ week: woche(), ctxFuer: W.ctxFuer, ohne: "Adel Muster" });
-    const e = ohnePersonLesen(brut);
     const reprises = (brut.zeilen || []).filter((z) => z && z.vorschlag);
-    if (!reprises.length) expect(e.uebernommen).toBe(0);
-    else expect(e.nichtBerechnet).toEqual(["km", "naechte"]);
+    expect(reprises.length, "aucune reprise : cet etage ne prouverait rien").toBeGreaterThan(0);
+    // La forme, lue chez le producteur et non supposée.
+    for (const z of reprises) {
+      expect(z.kosten, "le producteur expose un cout : relire le module").toBeUndefined();
+      expect(z.uhrzeit, "une ligne sans son horaire").toBeTruthy();
+    }
+    const e = ohnePersonLesen(brut);
+    expect(e.kostenGelesen).toBe(0);
+    expect(e.ohneKosten).toBe(reprises.length);
+    expect(e.minuten, "des minutes annoncees alors qu'aucun cout n'est lu").toBe(null);
+    expect(e.nichtBerechnet, "une liste vide se lirait « tout est calcule »").toBe(null);
+    expect(e.vollstaendig, "complet alors qu'aucun cout n'est mesure").toBe(false);
+  });
+
+  it("si la maison se met à mesurer ce coût, ce banc rougit et on vient le lire", () => {
+    // La même simulation, dont on pose le coût à la main comme `ersatzVorschlag`
+    // le ferait : le module le lit alors, et nomme les champs encore nuls. Le
+    // jour où le producteur le fournit, le test d'à côté tombe et celui-ci
+    // devient la vérité — c'est voulu, parce que la phrase de l'écran change.
+    const brut = wasWaereWenn({ week: woche(), ctxFuer: W.ctxFuer, ohne: "Adel Muster" });
+    const avecKosten = {
+      ...brut,
+      zeilen: (brut.zeilen || []).map((z) => (z && z.vorschlag
+        ? { ...z, kosten: { minuten: 480, wocheVorher: 0, wocheNachher: 480, km: null, naechte: null } } : z)),
+    };
+    const e = ohnePersonLesen(avecKosten);
+    expect(e.kostenGelesen).toBe(e.uebernommen);
+    expect(e.ohneKosten).toBe(0);
+    expect(e.minuten).toBe(480 * e.uebernommen);
+    expect(e.nichtBerechnet).toEqual(["km", "naechte"]);
   });
 
   it("les deux variantes du VRAI producteur se lisent, chiffres compris", () => {

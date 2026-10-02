@@ -60,8 +60,9 @@ export const GRUND = Object.freeze({
   KEIN_RECHT: "kein_recht",
 });
 
-const txt = (x) => (typeof x === "string" ? x.trim() : "");
-const zahl = (x) => (Number.isFinite(+x) ? +x : null);
+// Lus chez leur source unique : trois copies de `zahl` rendaient ZERO pour
+// `null`, parce que `+null === 0`. Voir `zahlen.js`, qui porte la raison.
+import { zahl, txt } from "./zahlen.js";
 
 /** Une moitié NON LUE, avec son motif et la source qu'il faudrait ouvrir. */
 const ungelesen = (titel, grund, quelle) => ({

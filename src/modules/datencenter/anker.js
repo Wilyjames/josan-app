@@ -19,3 +19,22 @@ export const DC_PAKET_ANKER = Object.freeze([
 
 /** Le composant que l'hôte doit monter pour que la porte existe. */
 export const DC_PAKET_BAUTEIL = "DatencenterNachweisPaket";
+
+/**
+ *  L'ANCRE DE LA PORTE, celle de la ligne d'hôte, et elle manquait ici —
+ *  02.10.2026.
+ *
+ *  Ce fichier existe pour que les ancres soient déclarées UNE fois : « une liste
+ *  recopiée dans le générateur aurait pris du retard au premier renommage ». Or
+ *  `datencenter.nachweis-paket-tor` était écrite en dur à trois endroits :
+ *  l'hôte (`DatencenterView.jsx`), la feuille (`styles.js`) et le générateur
+ *  (`scripts/v10/register-schirme-p5.mjs`, dans `tueren[].anker`). C'était donc
+ *  la SEULE ancre de ce panneau à échapper à la règle du fichier, et précisément
+ *  celle dont le métier est de prouver que le panneau est MONTÉ : renommée d'un
+ *  côté, le générateur aurait visé le vide, le panneau aurait quitté le registre
+ *  des écrans, et rien n'aurait rougi.
+ *
+ *  La feuille, elle, continue de la nommer en clair : du CSS ne lit pas une
+ *  constante. C'est l'exception qu'on accepte, et elle est dite ici.
+ */
+export const DC_PAKET_TOR = "datencenter.nachweis-paket-tor";

@@ -49,8 +49,9 @@ export const MINDEST_PUNKTE = 5;
 /** Le seuil par défaut, en écarts médians. Il est NOMMÉ dans le résultat. */
 export const SCHWELLE = 3;
 
-const zahl = (x) => (Number.isFinite(+x) ? +x : null);
-const txt = (x) => (typeof x === "string" ? x.trim() : "");
+// Lus chez leur source unique : trois copies de `zahl` rendaient ZERO pour
+// `null`, parce que `+null === 0`. Voir `zahlen.js`, qui porte la raison.
+import { zahl, txt } from "./zahlen.js";
 
 /** La médiane d'une liste de nombres déjà triée. */
 const medianVon = (tri) => {

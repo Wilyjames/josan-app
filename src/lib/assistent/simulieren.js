@@ -11,16 +11,24 @@
 //  réponse d'assistant : des clés, des nombres, et pour chaque nombre sa
 //  source.
 //
-//  LE DÉFAUT QU'IL EXISTE POUR EMPÊCHER. Les deux producteurs rendent
-//  `km: null` et `naechte: null`, et leur en-tête le dit en toutes lettres :
-//  « ce fichier n'a ni la matrice des distances ni les cas de logement, et il
-//  ne les invente pas ». Une simulation de coût qui additionnerait ces champs
-//  afficherait « 0 km », et « aucun kilomètre » est un MENSONGE là où la
-//  vérité est « pas calculé ». Ce module ne somme donc jamais un champ nul :
-//  il le NOMME dans `nichtBerechnet`, et il le nomme en le LISANT plutôt qu'en
+//  LE DÉFAUT QU'IL EXISTE POUR EMPÊCHER. `wochenLots.js` écrit en toutes
+//  lettres dans son en-tête : « ce fichier n'a ni la matrice des distances ni
+//  les cas de logement, et il ne les invente pas ». Là où il expose un coût
+//  (`variantenVergleich` par `zahlen`, `ersatzVorschlag` par `kosten`), il met
+//  donc `km: null` et `naechte: null`. Une simulation qui additionnerait ces
+//  champs afficherait « 0 km », et « aucun kilomètre » est un MENSONGE là où la
+//  vérité est « pas calculé ». Ce module ne somme donc jamais un champ nul : il
+//  le NOMME dans `nichtBerechnet`, et il le nomme en le LISANT plutôt qu'en
 //  portant sa propre liste. Le jour où la maison mesurera les kilomètres, ce
 //  module cessera tout seul de dire qu'ils manquent ; une liste écrite ici
 //  aurait menti dans l'autre sens, et personne ne l'aurait vue.
+//
+//  ET UN CRAN PLUS LOIN, APPRIS AU BANC : `wasWaereWenn` n'expose AUCUN coût.
+//  Ses lignes portent l'horaire du poste, jamais ses minutes. « Le champ est
+//  nul » et « le producteur ne mesure pas » sont deux absences différentes, et
+//  ce module les sépare : `ohneKosten` compte les reprises sans coût lu, et
+//  `nichtBerechnet` vaut `null` — pas `[]` — quand aucun coût n'a été lu, parce
+//  qu'une liste vide se lirait « tout est calculé ».
 //
 //  TROIS ÉTATS, et le troisième est celui qui coûte cher à oublier :
 //   ① pas mesuré, avec son motif (`gemessen: false`, `grund`) ;
@@ -61,8 +69,9 @@ const QUELLE = Object.freeze({
   [ART.VARIANTEN]: "planung/wochenLots.variantenVergleich",
 });
 
-const zahl = (x) => (Number.isFinite(+x) ? +x : null);
-const txt = (x) => (typeof x === "string" ? x.trim() : "");
+// Lus chez leur source unique : trois copies de `zahl` rendaient ZÉRO pour
+// `null`, parce que `+null === 0`. Voir `zahlen.js`, qui porte la raison.
+import { zahl, txt, zahlOder0 } from "./zahlen.js";
 
 /**
  *  LES CHAMPS QUE LE PRODUCTEUR N'A PAS CALCULÉS, lus chez lui.
@@ -105,7 +114,7 @@ export function ohnePersonLesen(r) {
   if (!r || typeof r !== "object") return ungelesen(art, GRUND.NICHT_GELESEN);
   if (r.gemessen !== true) return ungelesen(art, txt(r.grund) || GRUND.NICHT_GELESEN);
 
-  const posten = zahl(r.posten) || 0;
+  const posten = zahlOder0(r.posten);
   const z = (r && r.zahl) || null;
   // La porte du producteur rend toujours `zahl` quand il a mesuré. Si elle
   // manque, on ne complète pas par des zéros : on dit qu'on n'a pas lu.
@@ -119,53 +128,69 @@ export function ohnePersonLesen(r) {
     return { ...ungelesen(art, GRUND.NICHTS_ZU_VERTRETEN), ohne: txt(r.ohne) || null, posten: 0 };
   }
 
-  const uebernommen = zahl(z.uebernommen) || 0;
-  const offen = zahl(z.offen) || 0;
-  const ohneFunktion = zahl(z.ohneFunktion) || 0;
+  const uebernommen = zahlOder0(z.uebernommen);
+  const offen = zahlOder0(z.offen);
+  const ohneFunktion = zahlOder0(z.ohneFunktion);
 
   // LES HEURES D'UN REMPLAÇANT, quand le producteur les a mises dans la ligne.
   // `kosten` vaut `null` sur une ligne que personne ne reprend, et ses champs
   // `km` et `naechte` valent `null` : non calculés. On relève les deux faits
   // sans en inventer un troisième.
+  // CE PRODUCTEUR NE MESURE PAS LE COÛT, et c'est le banc à deux étages qui me
+  // l'a appris le 02.10 : une ligne de `wasWaereWenn` porte `bi`, `pi`, `d`,
+  // `datum`, `funktion`, `baustelle`, `adresse`, `uhrzeit`, `von`, `bis`,
+  // `vorschlag`, `fakten`, `alternativen`, `uebergangen`, `gesperrt` et
+  // `offenGrund` — et AUCUN `kosten`. C'est `ersatzVorschlag` qui en pose un,
+  // pour UN poste. J'avais lu `zeile.kosten` ici par ressemblance avec le
+  // voisin, et en service cela aurait compté zéro minute sur chaque reprise.
+  //
+  // On lit donc le coût QUAND IL EST LÀ, et on dit qu'il n'est pas mesuré
+  // quand il n'y est pas. Déduire les minutes de `uhrzeit` serait recalculer
+  // au lieu de lire, et un nombre recalculé cesse de porter sa source : la
+  // maison déduit des minutes NETTES, pause ôtée, et j'ai déjà rendu 960 là
+  // où elle comptait 900.
   const zeilen = Array.isArray(r.zeilen) ? r.zeilen : [];
-  let minuten = 0, ohneUhrzeit = 0;
+  let minuten = 0, ohneUhrzeit = 0, mitKosten = 0, ohneKosten = 0;
   const fehlende = new Set();
   for (const zeile of zeilen) {
     if (!zeile || !zeile.vorschlag) continue;
     const k = zeile.kosten || null;
-    if (!k) { ohneUhrzeit += 1; continue; }
+    if (!k) { ohneKosten += 1; continue; }
+    mitKosten += 1;
     const m = zahl(k.minuten);
-    if (m == null) ohneUhrzeit += 1; else minuten += m;
+    if (m === null) ohneUhrzeit += 1; else minuten += m;
     for (const f of nichtBerechnet(k, ["km", "naechte"]) || []) fehlende.add(f);
   }
 
-  // LES TROIS CAS DES MINUTES, et ils ne se disent pas du même mot :
-  //  · personne n'a repris de poste : il n'y a AUCUNE mesure de coût à faire,
-  //    et `null` le dit. Un `0` se lirait « reprendre ces postes ne coûte
-  //    rien », ce qui est faux : rien n'a été repris.
-  //  · des postes repris, tous avec leur horaire : la somme, et `vollstaendig`.
-  //  · des postes repris dont aucun horaire ne se lit : `null` encore, parce
-  //    qu'une somme de rien vaut zéro et que zéro serait un mensonge.
+  // QUATRE CAS DES MINUTES, et aucun ne se dit du même mot :
+  //  · personne n'a repris de poste : il n'y a AUCUNE mesure à faire, et
+  //    `null` le dit. Un `0` se lirait « reprendre ces postes ne coûte rien »,
+  //    ce qui est faux : rien n'a été repris.
+  //  · le producteur ne porte aucun coût (le cas de `wasWaereWenn`) : `null`
+  //    encore, et `ohneKosten` nomme combien de reprises sont concernées.
+  //  · des postes repris avec leur coût, tous horaires lus : la somme.
+  //  · des postes repris dont AUCUN horaire ne se lit : `null`, parce qu'une
+  //    somme de rien vaut zéro et que zéro serait un mensonge.
   // Un total PARTIEL (certains horaires lus, d'autres non) se rend tel quel,
   // avec `ohneUhrzeit` et `vollstaendig: false` pour le qualifier : c'est la
   // convention de la maison, celle de `stundenJePerson`.
-  const keineMessung = uebernommen === 0 || (ohneUhrzeit > 0 && minuten === 0);
+  const keineMessung = uebernommen === 0 || mitKosten === 0 || (ohneUhrzeit > 0 && minuten === 0);
 
   return {
     art, gemessen: true, quelle: QUELLE[art],
     ohne: txt(r.ohne) || null,
     posten, uebernommen, offen, ohneFunktion,
     minuten: keineMessung ? null : minuten,
-    ohneUhrzeit,
+    ohneUhrzeit, ohneKosten, kostenGelesen: mitKosten,
     // COMPLET veut dire : tout poste repris a son horaire, et rien n'est resté
     // sans fonction. Un poste ouvert ne rend PAS la mesure incomplète : c'est
     // un résultat, et un résultat franc.
-    vollstaendig: ohneUhrzeit === 0 && ohneFunktion === 0,
-    // ET ICI AUSSI, `null` N'EST PAS UNE LISTE VIDE. Personne n'ayant repris
-    // de poste, il n'y a aucun coût à calculer : une liste vide se lirait
-    // « tout est calculé », alors que rien ne l'a été. C'est la règle que ce
-    // module existe pour tenir ; elle vaut d'abord contre lui-même.
-    nichtBerechnet: uebernommen === 0 ? null : [...fehlende].sort(),
+    vollstaendig: ohneUhrzeit === 0 && ohneFunktion === 0 && ohneKosten === 0,
+    // ET ICI AUSSI, `null` N'EST PAS UNE LISTE VIDE. Sans aucun coût lu, il n'y
+    // a pas de champ dont on puisse dire qu'il manque : une liste vide se
+    // lirait « tout est calculé », alors que rien ne l'a été. C'est la règle
+    // que ce module existe pour tenir ; elle vaut d'abord contre lui-même.
+    nichtBerechnet: mitKosten === 0 ? null : [...fehlende].sort(),
   };
 }
 
@@ -231,7 +256,7 @@ function lesenVarianten(liste) {
       leer: z ? zahl(z.leer) : null,
       personen: z ? zahl(z.personen) : null,
       minuten: z ? zahl(z.minuten) : null,
-      ungemessen: z ? (zahl(z.ungemessen) || 0) : 0,
+      ungemessen: z ? zahlOder0(z.ungemessen) : 0,
       spanne: z ? zahl(z.spanne) : null,
       gelesen: !!z,
       nichtBerechnet: nichtBerechnet(z, ["km", "naechte", "spanne"]),

@@ -49,6 +49,30 @@ import { ttFor, uebersetzungenEinmischen } from "../../../i18n.js";
 /** Les cinq langues que la maison tient à côté de l'allemand. */
 const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 
+/**
+ *  LES MOTS QUI S'ÉCRIVENT PAREIL, NOMMÉS UN PAR UN AVEC LEUR RAISON.
+ *
+ *  Ce banc juge « traduit » par « ce que `tt()` rend diffère de l'allemand ».
+ *  C'est juste pour une phrase, et faux pour un mot international : « Tutorial »
+ *  s'écrit ainsi en français, en anglais et en roumain, et « Administrator »
+ *  en polonais. Les déclarer absents serait un faux rouge, et relever le
+ *  critère (par exemple « au moins la moitié des phrases ») lui ferait perdre
+ *  ses dents sur TOUT le Tutorial.
+ *
+ *  ON NOMME DONC LE MOT, avec sa langue et son motif, comme le fait
+ *  `MOTS_LEGITIMES` de la digue n337. Un mot nommé ne perd ses dents que sur
+ *  lui-même ; toute ligne ajoutée ici porte son motif écrit.
+ */
+const GLEICHLAUT = {
+  // « Tutorial » est le mot employé tel quel dans ces trois langues.
+  fr: new Set(["Tutorial"]),
+  en: new Set(["Tutorial"]),
+  ro: new Set(["Tutorial"]),
+  // « Administrator » s'écrit de la même façon en polonais.
+  pl: new Set(["Administrator"]),
+};
+const gleichlautErlaubt = (lg, t) => (GLEICHLAUT[lg] || new Set()).has(t);
+
 let TEXTE = null;
 beforeAll(async () => {
   // Le tableau auto n'est pas fusionné tout seul dans un banc : la maison
@@ -87,11 +111,39 @@ describe("Tutorial · chaque phrase affichée SORT du dictionnaire", () => {
   for (const lg of LANGUES) {
     it(`aucune phrase ne reste en allemand en « ${lg} »`, () => {
       // La différence avec une recherche de clé : ici c'est `tt()` qui parle.
-      const manquantes = TEXTE.filter((t) => ttFor(lg, t) === t).map((t) => t.slice(0, 64));
+      const manquantes = TEXTE
+        .filter((t) => ttFor(lg, t) === t && !gleichlautErlaubt(lg, t))
+        .map((t) => t.slice(0, 64));
       expect(manquantes, `phrases que tt() rend en allemand (${lg}) :\n  ` + manquantes.join("\n  "))
         .toEqual([]);
     });
   }
+
+  it("la liste des mots identiques ne peut jamais avaler une PHRASE", () => {
+    // UNE LISTE D'EXCLUSION DEVIENT UN TROU si rien ne la borne. Deux bornes :
+    // un seul mot, et pas de ponctuation. « Tutorial » peut y entrer, « Wähle
+    // zuerst die Baustelle » ne pourra jamais.
+    for (const [lg, mots] of Object.entries(GLEICHLAUT)) {
+      for (const m of mots) {
+        expect(m.split(/\s+/).length, `${lg} : « ${m} » n'est pas un seul mot`).toBe(1);
+        expect(/[.,;:!?]/.test(m), `${lg} : « ${m} » porte de la ponctuation`).toBe(false);
+      }
+    }
+  });
+
+  it("et chaque mot nommé est encore VRAI : sinon la ligne se retire", () => {
+    // Une exception périmée est une dent en moins pour rien. Si la maison
+    // traduit un jour « Tutorial » en français, cette attente tombe et on vient
+    // retirer la ligne — au lieu de la laisser couvrir autre chose.
+    const morts = [];
+    for (const [lg, mots] of Object.entries(GLEICHLAUT)) {
+      for (const m of mots) {
+        if (!TEXTE.includes(m)) morts.push(`${lg} : « ${m} » n'est plus affiche par le Tutorial`);
+        else if (ttFor(lg, m) !== m) morts.push(`${lg} : « ${m} » est maintenant traduit`);
+      }
+    }
+    expect(morts, `lignes a retirer de GLEICHLAUT : ${morts.join(" | ")}`).toEqual([]);
+  });
 
   it("et aucune traduction n'est vide : une chaîne vide efface la phrase", () => {
     const vides = [];
