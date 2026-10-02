@@ -12468,6 +12468,46 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .kp-a>.kp-akt{grid-column:2;grid-row:1/span 3;margin:0;padding:0;align-self:center}
  .kp-akt>.btn-prim{min-height:36px}
 }
+
+/* ============================================================
+   02.10.2026 - LA COLONNE DES ACTIONS MANGEAIT LE TEXTE DE LA CARTE.
+
+   LE FAIT, mesure sur le Kompass du LN a 975 px de large. Une carte a trois
+   boutons (" Kontakt fuer die Unterschrift bestaetigen ", " Quelle oeffnen ",
+   " Mit Grund schliessen ") rendait ses colonnes a 241 px et 578 px : les
+   ACTIONS prenaient les deux tiers de la carte, et la valeur " Kunde: InfraGo "
+   n avait plus que 82 px. Plus etroit encore, la colonne du texte tombe a ZERO
+   et " Kunde: InfraGo " s ecrit UNE LETTRE PAR LIGNE, sur 198 px de haut.
+   La carte voisine, sans bouton, etait saine (819 px et 0) : le defaut ne se
+   voit donc que la ou il y a des actions, et seulement a certaines largeurs.
+
+   LA CAUSE. La colonne 2 vaut " auto ", c est-a-dire la largeur de son
+   contenu, et rien ne la borne. Trois boutons cote a cote font pres de 600 px,
+   que la grille leur accorde avant de laisser le reste au texte. " minmax(0,1fr) "
+   sur la colonne 1 autorise justement cette colonne a descendre jusqu a zero.
+
+   LE REMEDE, EN DEUX TEMPS, parce qu une seule des deux moities ne suffit pas.
+    1. Le texte recoit un PLANCHER : minmax(14rem,1fr). La colonne 1 ne peut
+       plus descendre sous 224 px, donc une valeur ne se brise plus en lettres.
+    2. Les actions recoivent un PLAFOND qui suit la carte : min(320px,38%).
+       Les deux ensemble tiennent dans toute carte au-dessus de 362 px, et les
+       boutons passent a la ligne au lieu de pousser le texte dehors.
+
+   LE PLAFOND SE POSE SUR LA PISTE, PAS SEULEMENT SUR L ELEMENT. Premiere
+   ecriture de ce bloc, mesuree : le max-width sur .kp-akt a bien ramene le
+   BLOC d actions de 578 px a 217, et pourtant la COLONNE tenait toujours
+   569 px et la valeur 90. Une piste " auto " se dimensionne sur le max-content
+   de son contenu AVANT que le 1fr voisin ne reprenne le reste : trois boutons
+   cote a cote valent 569 px de max-content, et borner l element ne borne pas
+   la piste qui le contient. La colonne porte donc elle-meme le plafond.
+   Jetons et unites relatives seulement, aucune couleur, aucun degrade.
+   AUCUN ACCENT GRAVE : styles.js est un GABARIT.
+   ============================================================ */
+@media(min-width:431px){
+ .kp-a{grid-template-columns:minmax(14rem,1fr) min(320px,38%)}
+ .kp-a>.kp-akt{max-width:100%;display:flex;flex-wrap:wrap;
+  gap:var(--sp-2);justify-content:flex-end}
+}
 /* ---- fin REDESIGN-311-KP ---- */
 
 /* ---- fin ANKER-D5-MAPPE ---- */
