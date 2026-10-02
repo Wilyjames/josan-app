@@ -69,7 +69,10 @@ export function ersetze(text) {
 
 function dateien(dir, out = []) {
   for (const e of fs.readdirSync(dir, { withFileTypes: true })) {
-    if (e.name === "node_modules") continue;
+    // `src/diagnose` porte des registres RÉGÉNÉRÉS par la chaîne à partir des
+    // recettes d'écran du staging, qui nomment les personnes de CE sol : les
+    // réécrire ici serait défait au tour suivant, et fausserait le registre.
+    if (e.name === "node_modules" || (e.name === "diagnose" && dir === SRC)) continue;
     const p = path.join(dir, e.name);
     if (e.isDirectory()) dateien(p, out);
     else if (/\.(js|jsx|mjs|json|css|md|txt)$/.test(e.name)) out.push(p);
