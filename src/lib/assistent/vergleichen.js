@@ -214,7 +214,9 @@ export function vergleichen(p, welt, lots = null) {
       .map((s) => ({ titel: s.titel, grund: s.grund, quelle: s.quelle })),
     // Un seul geste, et il n'écrit rien.
     gesten: vergleichbar ? [{ id: "vergleich_oeffnen", art: "navigation",
-      label: "Statistik öffnen", ziel: { view: "statistik" } }] : [],
+      // 02.10.2026 : la vue s appelle « monat » (Monat & Statistik) ; « statistik »
+    // ne designait aucun ecran (banc des cibles de cloche).
+    label: "Statistik öffnen", ziel: { view: "monat" } }] : [],
   };
 }
 

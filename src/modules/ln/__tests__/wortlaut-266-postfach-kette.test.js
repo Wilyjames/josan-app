@@ -207,6 +207,15 @@ describe("CHAÎNE · Wortlaut 266 — l'osmose : rangé d'un côté, rangé de l
     const { dokumentAblage, dok } = await papier();
     const gelesen = dok.geaendertAm;
 
+    // 02.10.2026 — LA RÉVISION EST UN INSTANT À LA MILLISECONDE. Deux chaînes de
+    // la nuit ont rougi ici : quand le rangement « de l'autre » tombait dans la
+    // MÊME milliseconde que la création du papier, sa révision était identique
+    // à celle qui avait été lue, et aucune collision n'existait à refuser. Le
+    // banc laisse donc passer l'horloge, comme deux personnes le font. La
+    // limite est celle de la règle, pas du banc : deux écritures dans la même
+    // milliseconde ne se distinguent pas par `geaendertAm`.
+    await new Promise((r) => setTimeout(r, 5));
+
     // Quelqu'un d'autre range entre-temps.
     await dokumentAblage.zuordnen(dok.id, {
       baustelle: KASTEN_A.key, zeitraum: { von: "2026-09-27", bis: "2026-09-27" },

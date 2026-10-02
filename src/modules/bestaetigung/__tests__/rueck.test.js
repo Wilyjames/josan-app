@@ -76,9 +76,9 @@ describe("unbestaetigteZeilen — qui doit encore répondre", () => {
     // la puce « n abgelehnt » comme la proposition de remplaçants n'avaient
     // plus aucun chemin pour s'afficher.
     expect(namen, "un refus reste à traiter — il faut un remplaçant").toContain("Milan Alder");
-    const mesutZ = zeilen.find((z) => z.name === "Milan Alder");
-    expect(mesutZ.abgelehnt.length, "et le board sait dire combien").toBeGreaterThan(0);
-    expect(mesutZ.wartend, "on n'attend plus sa réponse : il a répondu").toBe(0);
+    const milanZ = zeilen.find((z) => z.name === "Milan Alder");
+    expect(milanZ.abgelehnt.length, "et le board sait dire combien").toBeGreaterThan(0);
+    expect(milanZ.wartend, "on n'attend plus sa réponse : il a répondu").toBe(0);
     const fabian = zeilen.find((z) => z.name === "Fabian Nack");
     expect(fabian.offen).toHaveLength(2);
     expect(fabian.gesendetAm).toBeNull(); // plan jamais envoyé (state:wa vide)

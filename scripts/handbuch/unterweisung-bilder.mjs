@@ -36,7 +36,12 @@ const CHROMES = [
 const CHROME = process.env.CHROME_PATH || CHROMES.find((c) => existsSync(c));
 const BASE = process.env.JOSAN_URL || "http://localhost:5173";
 const OUT = process.argv[2] || resolve(ICI, "../../docs/handbuch/bilder");
-const PERSONNE = process.env.JOSAN_MA || "Daniel Hebinger";
+// 02.10.2026 · Wortlaut 350 — les cinq noms de la démonstration sont devenus
+// inventés (`scripts/demo/namen-ersetzen.mjs`). Ce script vise la DÉMO
+// (`?dev=dispo`, plus bas) et non le sol de staging : l'ancien nom n'y existe
+// plus. C'est la MÊME personne, renommée ; la ligne 189 sort en rouge si elle
+// change encore.
+const PERSONNE = process.env.JOSAN_MA || "Dorian Hellmann";
 
 const TEL = { width: 430, height: 900, deviceScaleFactor: 2.5 };
 const BUREAU = { width: 1600, height: 1000, deviceScaleFactor: 1.5 };

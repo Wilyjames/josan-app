@@ -131,7 +131,7 @@ describe("n°319 · UNIT — une seule réponse à « est-ce le même homme ? »
   it("② LA SÉMANTIQUE, ÉLARGIE PAR DÉCISION — espaces ET casse (n°345, Wortlaut 169)", () => {
     // Ce que la convention du module dit déjà : les espaces ne comptent pas.
     expect(gleicherName("Dorian  Hellmann", "Dorian Hellmann")).toBe(true);
-    expect(gleicherName("\tDaniel Hellmann\n", "Dorian Hellmann")).toBe(true);
+    expect(gleicherName("\tDorian Hellmann\n", "Dorian Hellmann")).toBe(true);
     // n°345 (Wortlaut 169, décision de Wilfrid du 26.08, Q15 branche a) :
     // le métier A tranché — la casse ne sépare plus. Ni surnom ni autre
     // homme, toujours pas.

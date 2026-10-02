@@ -15965,7 +15965,7 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
 .tut-halo{position:fixed;z-index:9601;border:3px solid var(--akzent);border-radius:var(--r-s);box-shadow:0 0 0 4px var(--akzent-weich);pointer-events:none;animation:tut-puls 1.6s ease-in-out infinite}
 .tut-halo-frei{border-style:dashed}
 .tut-vitre{position:fixed;z-index:9602;background:transparent}
-.tut-finger{position:fixed;z-index:9603;font-size:34px;line-height:1;pointer-events:none;transform:translate(-20%,10%);animation:tut-tipp 1.4s ease-in-out infinite}
+.tut-finger{position:fixed;z-index:9603;font-size:var(--fs-2xl);scale:1.5;line-height:1;pointer-events:none;transform:translate(-20%,10%);animation:tut-tipp 1.4s ease-in-out infinite}
 .tut-finger-wischen{animation-name:tut-wisch}
 .tut-finger-tut{animation-duration:.7s}
 @keyframes tut-puls{0%,100%{box-shadow:0 0 0 4px var(--akzent-weich)}50%{box-shadow:0 0 0 10px var(--akzent-weich)}}
@@ -16120,4 +16120,154 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
 [data-theme=dark] .jaa-btn,[data-theme=dark] .jar-btn{background:var(--flaeche);color:var(--tinte)}
 [data-theme=dark] .jaa-btn-stark,[data-theme=dark] .jar-btn-an{background:var(--akzent-weich)}
 /* ---- fin LOT-F-M ---- */
+
+/* ============================================================
+   S10 bis . 02.10.2026 - LE JOSAN-ASSISTENT, LA HIERARCHIE REMISE A L ENDROIT.
+
+   Ordre de Wilfrid : " Le module josan-assistant est tres moche...rend ca
+   harmonieux rafinné..corrige les tailles etc etc ".
+
+   CE QUI N ETAIT PAS LE DEFAUT, ET QU IL FAUT DIRE D ABORD. L ecran est
+   techniquement sain : mesure a 1440 et a 375, zero debordement, zero texte
+   plus etroit que son plus long mot, zero cible sous 44 px, aucun defilement
+   horizontal. Rien n est casse. Ce qui est en cause est la TYPOGRAPHIE, et
+   elle se mesure aussi.
+
+   LE DEFAUT, MESURE AUX DEUX LARGEURS : LA SALUTATION PASSE DEVANT LA REPONSE.
+     a 1440 : .ja-titel (" Guten Morgen, ... ") rend 22 px, et .ja-kopf, qui
+              porte LA REPONSE, rend 19 px ;
+     a 375  : .ja-titel rend 19 px, et .ja-kopf tombe a 17 px, exactement la
+              taille de .ja-name, de .ja-satz et du champ de saisie.
+   Au telephone la phrase la plus importante de l ecran n a donc AUCUNE
+   distinction : elle a la taille d une ligne de liste. Et aux deux largeurs,
+   le bonjour est plus gros que ce qu on est venu lire. C est cela qui donne
+   l impression de plat : sept tailles entre 10 et 22 px, et la plus grosse
+   posee sur ce qui compte le moins.
+
+   CE QUE CE BLOC FAIT, et rien d autre.
+    1. La reponse devient le plus gros texte de l ecran, la salutation recule
+       d un cran. Les deux echangent leur jeton, aux deux largeurs.
+    2. Au telephone, les lignes de LISTE cessent de concurrencer la reponse :
+       elles reviennent a --fs-lg. La PROSE (.ja-satz) et la question qu on a
+       soi-meme posee (.ja-frage-t) gardent --fs-xl : on les lit, on ne les
+       balaie pas. L echelle devient 19 / 17 / 15 / 13, quatre crans nets au
+       lieu de sept crans confondus.
+    3. Une phrase ne descend plus sous le plancher de lecture. .jar-kz-q
+       portait --t-mikro, c est-a-dire --fs-xxs, et rendait 11,5 px pour une
+       PHRASE entiere (" Noch nichts beurteilt. Diese Zahl zaehlt dieses
+       Geraet. "). Un libelle de deux mots peut vivre a cette taille, pas une
+       phrase : elle passe a --fs-xs.
+    4. La rangee des onglets se range en DEUX COLONNES au telephone au lieu
+       de 3 + 1. Elle se replie deja, et ce repli est un choix mesure du jour
+       que ce bloc ne defait pas : a quatre onglets le contenu fait 409 px
+       dans 330, et un onglet hors cadre est une porte qu on ne voit pas. Mais
+       3 + 1 laisse le quatrieme seul sur sa ligne ; deux colonnes egales
+       donnent le meme nombre de lignes, des cibles plus larges, et la meme
+       forme que .pa2-reiter emploie deja au telephone. La hauteur ne change
+       pas, la raggedness disparait.
+
+   AUCUNE COULEUR NEUVE, aucun pixel en dur : les jetons de la charte
+   seulement, donc le theme sombre suit sans une ligne de plus.
+   AUCUN ACCENT GRAVE : styles.js est un GABARIT.
+   ============================================================ */
+/* 1 . LA REPONSE PASSE DEVANT LA SALUTATION, aux deux largeurs. */
+.ja-titel{font-size:var(--fs-2xl)}
+.ja-kopf{font-size:var(--fs-3xl)}
+
+@media (max-width:430px){
+ /* 1 bis . le meme echange au telephone, un cran plus bas chacun. */
+ .ja-titel{font-size:var(--fs-xl)}
+ .ja-kopf{font-size:var(--fs-2xl)}
+ /* 2 . les lignes de LISTE reculent ; la prose et sa propre question restent. */
+ .ja-name,.ja-nam{font-size:var(--fs-lg)}
+ /* 4 . deux colonnes egales plutot que trois onglets et un orphelin. */
+ .ja-reiter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-1) var(--sp-2)}
+ .ja-reiter>.ja-reit{width:100%;padding:0 var(--sp-2);text-align:center}
+}
+/* 3 . une phrase ne descend pas sous le plancher de lecture. */
+.jar-kz-q{font-size:var(--fs-xs)}
+/* ---- fin S10 bis JOSAN-ASSISTENT ---- */
+
+/* ============================================================
+   UK bis . 02.10.2026 - L UNTERKUNFT, UN CAS QUI TIENT A L ECRAN.
+
+   Ordre de Wilfrid : " Meme le module unterkunft doit etre rafinée..sur le
+   tel comme sur l ordi ".
+
+   CE QUI N ETAIT PAS LE DEFAUT. Mesure a 375 px : zero debordement, zero
+   boite plus etroite que son plus long mot, zero cible sous 44 px, aucune
+   pastille fendue. Rien n est casse ici non plus.
+
+   LE DEFAUT, MESURE : LA LONGUEUR. L onglet Entscheidung rend 66 309 px de
+   haut au telephone, soit QUATRE-VINGT-UN ecrans. Vingt-deux cas, 3 444 px
+   chacun, c est-a-dire quatre ecrans et demi par cas. On ne parcourt pas une
+   liste pareille, on s y perd.
+
+   OU PASSE LA HAUTEUR D UN CAS, et c est la mesure qui l a dit, pas l oeil :
+     .uke-fakten   1 050 px pour HUIT faits   . 131 px par fait
+     .uke-angebot  1 025 px pour QUATORZE champs
+     section.kp      444 px
+     .uke-suche      376 px
+     .uke-akt        261 px
+     le reste        171 px
+   Les deux grilles font 2 075 px sur 3 444, soit SOIXANTE POUR CENT du cas.
+
+   POURQUOI ELLES SONT SI HAUTES, et c est a deux doigts : elles retombent a
+   UNE SEULE COLONNE. Dans les 329,6 px du cadre, .uke-fakten demande des
+   colonnes de 240 px minimum (deux en demanderaient 480) et .uke-angebot des
+   colonnes de 180 (deux en demanderaient 360). Il manque TRENTE PIXELS a la
+   seconde pour tenir en deux colonnes. Un fait est un libelle et une valeur ;
+   il n a pas besoin de 330 px de large, il avait juste besoin qu on le lui
+   demande.
+
+   CE QUE CE BLOC FAIT.
+    1. Au telephone, les deux grilles tiennent en DEUX colonnes. Le minimum
+       descend a 148 px, mesure sur le cadre : 2 x 148 plus le pas de 12 font
+       308, et le cadre en offre 329,6. La marge est de 21 px, pas de un.
+    2. Le titre d un cas cesse d etre plus petit que les libelles qui le
+       suivent. .uke-fall-wer rendait 15 px quand .uke-param-name et
+       .uke-wert rendent 16 : ce qu on PARCOURT etait plus petit que le detail
+       qu on lit ensuite. Il passe a --fs-xl, entre le titre de l ecran (19)
+       et le detail (16).
+    3. La fiche de recherche cesse d etre sous le plancher de lecture.
+       .uke-fiche rendait 11,5 px pour un BLOC de texte, quand les autres
+       textes du module rendent 13. Elle les rejoint. Un libelle en capitales
+       vit a 11,5 px ; un paragraphe, non.
+
+   LA MESURE QUI JUGERA CE BLOC est celle des memes criteres apres coup : si
+   deux colonnes rendent une boite plus etroite que son plus long mot, la
+   sonde le dira et le bloc sera faux. C est pour cela que le minimum est pose
+   a 148 et non au plus juste.
+
+   AUCUNE COULEUR NEUVE, aucun pixel en dur hors des deux minimums de grille,
+   qui sont une mesure et non un gout. AUCUN ACCENT GRAVE.
+   ============================================================ */
+/* 2 . ce qu on parcourt passe devant le detail qu on lit. */
+.uke-fall-wer{font-size:var(--fs-xl)}
+/* 3 . un paragraphe ne vit pas sous le plancher de lecture. */
+.uke-fiche{font-size:var(--fs-sm)}
+
+/* 1 . LES DEUX COLONNES SONT RETIREES, ET LA MESURE RESTE POSEE ICI.
+   J avais mis .uke-fakten et .uke-angebot en deux colonnes sous 430 px. Le
+   banc f2-unterkunft-entscheidung-rendu, epreuve ⑦, exige UNE colonne a
+   375 px : c est une decision de la fenetre qui tient ce module, pas un
+   oubli. Je ne passe pas devant une decision d une autre fenetre, et je ne
+   touche surtout pas a son banc pour faire passer la mienne.
+
+   CE QUE LA MESURE DIT, pour que la question se tranche sur des chiffres et
+   non sur un gout. A 375 px, l onglet Entscheidung rend 66 309 px de haut,
+   quatre-vingt-un ecrans, vingt-deux cas de 3 444 px. Dans un cas :
+     .uke-fakten   1 050 px pour huit faits
+     .uke-angebot  1 025 px pour quatorze champs
+   soit 2 075 px sur 3 444, SOIXANTE POUR CENT du cas, parce que les deux
+   grilles retombent a une colonne. En deux colonnes de 148 px le cas tombait
+   a 2 908 px et l onglet a 57 693, les quatre criteres restant a zero (une
+   seule cellule demandait la rangee entiere, celle qui porte la mention
+   " Wirtschaftlichkeitsgrenze: 24,87 EUR pro Nacht ", dont un mot fait 159 px
+   a lui seul).
+
+   A la fenetre du module et a Wilfrid de dire si quatre-vingt-un ecrans valent
+   mieux que soixante et onze. Si la reponse est oui, ces lignes restent
+   mortes et la mesure explique pourquoi. */
+/* ---- fin UK bis UNTERKUNFT ---- */
 `;

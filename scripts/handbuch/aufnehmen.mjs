@@ -211,7 +211,11 @@ async function main() {
 
   // ---------- Mitarbeiter (le même compte porte une Schicht Sakra 150 SA) ----------
   if (!NUR || NUR.includes("ma")) {
-    const personne = "Daniel Hebinger";
+    // 02.10.2026 · Wortlaut 350 — les cinq noms de la démonstration sont
+    // devenus inventés (`scripts/demo/namen-ersetzen.mjs`). Ce script vise la
+    // DÉMO (`?dev=dispo`) et non le sol de staging : l'ancien nom n'y existe
+    // plus. C'est la MÊME personne, renommée.
+    const personne = "Dorian Hellmann";
     await setLangue(page, "de");
     await page.evaluate(() => document.querySelector(".drp-btn")?.click());
     await sleep(300);
@@ -219,6 +223,17 @@ async function main() {
       const b = [...document.querySelectorAll(".drp-item")].find((x) => x.textContent.trim().endsWith(n));
       if (!b) return false; b.click(); return true;
     }, personne);
+    // 02.10.2026 — UN CHAPITRE QUI DISPARAIT EN SILENCE. Sans personne
+    // trouvée, ce `if` sautait tout le chapitre Mitarbeiter : le manuel
+    // sortait sans ses planches et le script finissait en vert. C'est
+    // exactement ce qui serait arrivé au renommage du jour. Il le DIT
+    // maintenant, et le code de sortie le porte.
+    if (!ok) {
+      console.error(`ROUGE : profil introuvable dans la démonstration : « ${personne} ».`
+        + " Le chapitre Mitarbeiter n'a PAS été capturé."
+        + " (Les noms de la démonstration changent par scripts/demo/namen-ersetzen.mjs.)");
+      process.exitCode = 1;
+    }
     if (ok) {
       await sleep(1800);
       // la vue Mitarbeiter suit la langue du collaborateur, pas celle de ui :
