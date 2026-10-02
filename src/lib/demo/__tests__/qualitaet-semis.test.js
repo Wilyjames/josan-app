@@ -80,6 +80,29 @@ describe("le semis de la qualité — ce qu'il pose", () => {
     }
   });
 
+  it("ACCORD AVEC LA FENÊTRE 4 : les deux dossiers de Kontrolle prennent les chantiers nommés, et seulement s'ils existent", async () => {
+    // Le monde du banc ne porte NI « Kaiserslautern Hbf » NI « Mannheim Rbf » :
+    // le semis retombe donc sur le rang, et ne nomme aucun chantier que ce
+    // monde-là ne porte pas. C'est le témoin négatif de l'accord.
+    await seede(LAGE);
+    const liste = await REGISTER.liste();
+    const orte = new Set(["Musterstadt Hbf", "Alpha Nord", "Beta Süd", "Gamma West", "Delta Ost"]);
+    for (const n of liste.filter((x) => x.herkunft.art === "kontrolle"))
+      expect(orte.has(n.ziel.bezeichnung), `« ${n.ziel.bezeichnung} » n'est pas de ce monde`).toBe(true);
+  });
+
+  it("et quand le monde PORTE ces chantiers, ce sont eux que les deux dossiers prennent", async () => {
+    const avec = {
+      ...LAGE,
+      w0: woche("2026-09-21", ["Kaiserslautern Hbf", "", "Mannheim Rbf", "", "Alpha Nord", "", ""]),
+    };
+    await seede(avec);
+    const kon = (await REGISTER.liste()).filter((n) => n.herkunft.art === "kontrolle");
+    const parRef = Object.fromEntries(kon.map((n) => [n.herkunft.ref, n.ziel.bezeichnung]));
+    expect(parRef["KON-DEMO-1"]).toBe("Kaiserslautern Hbf");
+    expect(parRef["KON-DEMO-2"]).toBe("Mannheim Rbf");
+  });
+
   it("la libération du modèle de la Kontrolle est posée, datée, et sans signature fabriquée", async () => {
     await seede(LAGE);
     const fg = await sGet(QM_FREIGABEN_KEY, null);
