@@ -238,7 +238,9 @@ describe("④ AUCUN domaine preexistant n'a bouge d'un profil", () => {
     // et la boucle ci-dessus le verifie liste par liste.
     expect(Object.keys(SCHREIB_BEREICHE).length,
       "dix-sept d'hier + les deux de C5 + `lohn` + `anschlaege` (S72) + `berichte_lesen` + `dokumentation` + les douze du 17.09 + `entscheidung_vorschlag` (23.09) + `tankbeleg_zuordnung` (24.09) + `ln_anforderung` (24.09) + `zeitbefund` (29.09) + `akte` (29.09, Wortlaut 243) + `dokument-senden` (30.09, Wortlaut 251) + `qm_freigabe` (30.09, Wortlaut 270) + `nichtkonformitaet` (S5) et `kette` (S3) + `dokument_archivieren`, `nichtkonformitaet_melden`, `nichtkonformitaet_abschluss`, les cinq du 01.10")
-      .toBe(Object.keys(AVANT).length + NEU.length + 3 + 12 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 3);
+      // 02.10.2026 (S6, fusion de fd2c8a05) : + `erfahrung`, un domaine NEUF ;
+      // aucun domaine preexistant n a change de profil.
+      .toBe(Object.keys(AVANT).length + NEU.length + 3 + 12 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 3 + 1);
   });
 
   it("et rien du reste de la matrice n'a bouge : accueils et vues intacts", () => {

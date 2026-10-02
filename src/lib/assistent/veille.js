@@ -257,7 +257,9 @@ export function glockenFuerWachen(eingetreten = [], { an = "" } = {}) {
       prioritaet: "mittel",
       titel: "Deine Wache ist eingetreten",
       text: [txt(w.text), txt(w.gesehen)].filter(Boolean).join(" — "),
-      ziel: { tab: "assistent", bereich: "wachen", wache: txt(w.id) },
+      // 02.10.2026 : l onglet « assistent » n existe pas ; le champ de l assistant
+      // vit sur l onglet « heute » (le banc des cibles de cloche l a relevé).
+      ziel: { tab: "heute", bereich: "wachen", wache: txt(w.id) },
     }));
 }
 

@@ -7383,3 +7383,18 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    FAÇON SIMPLE à quoi sert chaque module et comment on l'utilise, avec des
    animations, et avec assez de soin pour que l'utilisateur comprenne
    facilement. Module par module, pas seulement écran par écran.]
+
+« Le concept tutorial est super programme »
+
+[→ (347) LE CONCEPT DU TUTORIAL, VERSION 1, EST ACCEPTÉ ET SE PROGRAMME. Reçu
+   le 02.10.2026 vers 02h20. docs/KONZEPT-TUTORIAL-V1.md fait foi tel quel :
+   lots A à G, les lots A à D d'abord (le moteur, l'onglet et sa page
+   d'accueil, le Mitarbeiter, l'Einsatzleiter), puis les quatorze autres
+   profils partagés entre les fenêtres.]
+
+« Et stp inclu dans la chaine..il faut que la planification soit orienter vers l horizontal..comme avant..acti c est a la vertical...avec le nombre de baustelle..ca fera des lignes verticales interminables...corrige vela et fait egalement passer cela ds la chaine »
+
+[→ (348) LE PLAN SE LIT À L'HORIZONTALE, COMME AVANT. Reçu le 02.10.2026 vers
+   02h45. Aujourd'hui la planification s'empile à la verticale ; avec le nombre
+   de Baustellen cela fait des colonnes sans fin. À corriger, et à faire passer
+   dans la chaîne en cours de préparation.]

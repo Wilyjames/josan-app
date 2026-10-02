@@ -14065,9 +14065,19 @@ input[type=month].inp{width:calc(15ch + 44px)}
    defilement devient vertical, ce qui est le geste naturel de l appareil.
    MESURE : 55 defauts puis zero ; la carte passe de 134 a 337 px, et plus
    rien n est tronque. */
+/* 02.10.2026 · Wortlaut 348 : « il faut que la planification soit orienter
+   vers l horizontal..comme avant..acti c est a la vertical...avec le nombre
+   de baustelle..ca fera des lignes verticales interminables ». La regle qui
+   se tenait ici posait un jour par rangee : sept jours empiles, chacun avec
+   toutes ses Baustellen, donc une colonne sans fin. Wilfrid la refuse.
+   Le plan reprend son sens d avant : sept colonnes cote a cote, dans leur
+   cadre a defilement horizontal (la regle de base, plus haut, le pose deja).
+   Ce qui reste de la mesure du 01.10 est la LARGEUR : a 152 px rien ne
+   tenait (55 defauts), a 270 px plus rien n est tronque. La colonne fait
+   donc 270 px, et chaque jour s arrete au bord de l ecran quand on glisse. */
 @media screen and (max-width:620px){
- .wm-grid{grid-template-columns:minmax(0,1fr);min-width:0;gap:10px}
- .wm-scroll{overflow:visible}
+ .wm-grid{grid-template-columns:repeat(7,270px);min-width:max-content;gap:10px}
+ .wm-grid>*{scroll-snap-align:start}
 }
 
 /* 3 · LA BARRE D OUTILS EMPILEE. Les sept commandes de .plan-toolbar
@@ -15904,7 +15914,7 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
 .pa2-balken>li{display:grid;grid-template-columns:minmax(0,14ch) minmax(40px,1fr) auto;align-items:center;gap:var(--sp-2);min-width:0}
 .pa2-balken-n{font-size:var(--fs-md);font-weight:700;color:var(--tinte);overflow-wrap:break-word;min-width:0}
 .pa2-balken-b{display:flex;height:10px;border-radius:5px;background:var(--flaeche-tief);overflow:hidden}
-.pa2-balken-v{background:var(--tx-muted)}
+.pa2-balken-v{background:var(--st-neutral)}
 .pa2-balken-p{background:var(--akzent)}
 .pa2-balken-z{font-size:var(--fs-sm);font-variant-numeric:tabular-nums;color:var(--tx-body);white-space:nowrap}
 .pa2-wahl{flex:1 1 180px;min-width:min(100%,16ch);min-height:var(--tap);padding:0 var(--sp-3);border:var(--bd);border-radius:var(--r-s);
