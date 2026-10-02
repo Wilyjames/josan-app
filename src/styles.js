@@ -52,7 +52,7 @@ export const css=`
   box-shadow:0 22px 52px -18px rgba(0,0,0,.6),inset 0 0 0 1px rgba(194,154,75,.32);
   animation:bootfloat 2.8s ease-in-out infinite}
 .boot-mark{display:flex;flex-direction:column;align-items:center;gap:4px}
-.boot-mark b{color:#EFE6CE;font-weight:900;font-size:var(--fs-3xl);letter-spacing:8px}
+.boot-mark b{color:var(--nacht-creme);font-weight:900;font-size:var(--fs-3xl);letter-spacing:8px}
 .boot-mark i{color:${C.prim};font-style:normal;font-weight:800;font-size:var(--fs-xs);letter-spacing:9px}
 .boot-bar{width:158px;height:3px;border-radius:3px;background:rgba(194,154,75,.16);overflow:hidden}
 .boot-bar span{display:block;height:100%;width:42%;border-radius:3px;
@@ -1746,7 +1746,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .side-nav button.on{color:#EBD79A}
 [data-theme=dark] .side-nav button.on:before{background:#C29A4B}
 [data-theme=dark] .mainbar{background:rgba(15,19,26,.92);border-bottom:1px solid rgba(194,154,75,.18)}
-[data-theme=dark] .mainbar-t{color:#EFE6CE}
+[data-theme=dark] .mainbar-t{color:var(--nacht-creme)}
 [data-theme=dark] .sec-h:after{opacity:1;height:3px}
 [data-theme=dark] .kv{color:#F1E7CD}
 [data-theme=dark] .kl{color:#9aa6b4}
@@ -1899,7 +1899,7 @@ img,svg,canvas,video{max-width:100%;height:auto}
 [data-theme=dark] .fsearch-fbtn,[data-theme=dark] .fsearch-x,[data-theme=dark] .fsearch-chk{background:#151B24;border-color:#303C4C;color:#C4CEDA}
 [data-theme=dark] .fsearch-fbtn.on{background:rgba(194,154,75,.16);border-color:rgba(194,154,75,.5);color:#E7D9B6}
 /* — Wochen-Mosaik (colonnes + cartes + en-têtes) — */
-[data-theme=dark] .wm-kw{color:#EFE6CE}
+[data-theme=dark] .wm-kw{color:var(--nacht-creme)}
 [data-theme=dark] .wm-range{color:#9AA6B4}
 [data-theme=dark] .wm-col{background:#161C26;border-color:#28323F}
 [data-theme=dark] .wm-col.we{background:#12171F;border-color:#242E3B}
@@ -3111,7 +3111,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .side-brand{min-width:0}
 .side-wordmark{min-width:0;white-space:nowrap;flex:0 1 auto}
 .side-wordmark b,.side-brand b{font-size:var(--fs-xl);font-weight:900;letter-spacing:2px;line-height:1;white-space:nowrap;
-  background:linear-gradient(90deg,#ffffff,#EFE6CE);-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
+  background:linear-gradient(90deg,#ffffff,var(--nacht-creme));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .side-wordmark span,.side-brand span{color:${C.primSoft};font-size:var(--fs-3xs);font-weight:800;letter-spacing:2.6px;text-transform:uppercase;margin-top:4px;white-space:nowrap}
 /* La marque ne pousse jamais le bouton ✕ hors écran (mobile) */
 .side-brand .logo-chip{flex:0 0 auto}
@@ -3146,7 +3146,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 /* --- Dark theme --- */
 [data-theme=dark] .mainbar{background:linear-gradient(180deg,rgba(19,24,32,.94),rgba(13,17,23,.86));border-bottom:1px solid rgba(194,154,75,.16)}
 [data-theme=dark] .mainbar:after{background:linear-gradient(90deg,transparent,rgba(194,154,75,.4),transparent)}
-[data-theme=dark] .mainbar-t{color:#EFE6CE}
+[data-theme=dark] .mainbar-t{color:var(--nacht-creme)}
 [data-theme=dark] .burger,[data-theme=dark] .mbt,[data-theme=dark] .mbt-lang{background:linear-gradient(180deg,#212832,#161c23)!important;border-color:rgba(194,154,75,.32)!important;box-shadow:0 2px 8px -4px rgba(0,0,0,.65)!important}
 [data-theme=dark] .burger:hover,[data-theme=dark] .mbt:hover,[data-theme=dark] .mbt-lang:hover{border-color:rgba(194,154,75,.62)!important}
 
@@ -9040,6 +9040,18 @@ input[type=month].inp{width:calc(15ch + 44px)}
     le compteur ecrivait un blanc litteral et devenait illisible des que
     le theme changeait. Prouve a 6,88:1 en clair, 7,83:1 en sombre. */
  --st-voll-tx:${C.card};
+ /* LES QUATRE TEINTES DE LA NUIT PREMIUM, NOMMEES UNE FOIS. La tete du
+    Tutorial (Wortlaut 361) a pose quatre couleurs dans des regles, dont
+    trois neuves pour la feuille : le compte des couleurs en dur est monte
+    de 1765 a 1771, et un plafond ne monte pas. Elles deviennent donc des
+    jetons, et TOUS les endroits qui les ecrivaient les citent, la
+    barre haute, le menu et l ecran d amorcage compris. Elles ne changent
+    pas avec le theme : elles se posent sur le bleu nuit, qui est le meme
+    dans les deux, et c est pourquoi le bloc sombre ne les redefinit pas. */
+ --nacht-creme:#EFE6CE;
+ --nacht-elfenbein:#F6F0E0;
+ --nacht-gold:#C9A55C;
+ --nacht-dunst:#B9C2D0;
 }
 [data-theme=dark]{
  /* Les six surfaces sombres sont celles que la feuille emploie deja —
@@ -16046,11 +16058,11 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
 .tut-blatt-kopf{flex-direction:column;align-items:stretch;gap:var(--sp-2);flex-wrap:nowrap;padding:calc(var(--sp-4) + env(safe-area-inset-top,0px)) var(--sp-5) var(--sp-5);
  background:var(--navy);border-bottom:none;box-shadow:inset 0 -2px 0 rgba(194,154,75,.55),0 10px 30px rgba(13,20,30,.18)}
 .tut-blatt-zeile{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);min-width:0}
-.tut-blatt-t{flex:1 1 auto;min-width:min(100%,9ch);margin:0;font-size:var(--fs-md);line-height:1.2;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#C9A55C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.tut-zu{flex:0 0 auto;width:var(--tap);height:var(--tap);display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(194,154,75,.45);border-radius:50%;background:transparent;color:#EFE6CE;font:inherit;font-size:var(--fs-lg);cursor:pointer}
+.tut-blatt-t{flex:1 1 auto;min-width:min(100%,9ch);margin:0;font-size:var(--fs-md);line-height:1.2;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:var(--nacht-gold);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tut-zu{flex:0 0 auto;width:var(--tap);height:var(--tap);display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(194,154,75,.45);border-radius:50%;background:transparent;color:var(--nacht-creme);font:inherit;font-size:var(--fs-lg);cursor:pointer}
 .tut-zu:focus-visible{outline:none;box-shadow:var(--ring)}
-.tut-blatt-kopf .tut-leitsatz{margin:var(--sp-3) 0 0;font-size:var(--fs-sm);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#B9C2D0}
-.tut-blatt-kopf .tut-profil{margin:0;font-size:var(--fs-3xl);line-height:1.15;font-weight:900;letter-spacing:-.01em;color:#F6F0E0;overflow-wrap:break-word}
+.tut-blatt-kopf .tut-leitsatz{margin:var(--sp-3) 0 0;font-size:var(--fs-sm);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:var(--nacht-dunst)}
+.tut-blatt-kopf .tut-profil{margin:0;font-size:var(--fs-3xl);line-height:1.15;font-weight:900;letter-spacing:-.01em;color:var(--nacht-elfenbein);overflow-wrap:break-word}
 .tut-balken{height:4px;margin-top:var(--sp-3);border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden}
 .tut-balken>span{display:block;height:100%;border-radius:2px;background:var(--gold)}
 .tut-blatt-koerper{gap:var(--sp-4);padding:var(--sp-5) var(--sp-4) calc(var(--sp-6,32px) + env(safe-area-inset-bottom,0px))}
@@ -16079,8 +16091,8 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
 /* La carte du lecteur, dans la meme main : filet d or en tete, coins amples. */
 .tut-karte{border-radius:var(--r-l);border:var(--bd-soft);box-shadow:0 0 0 1px rgba(194,154,75,.35),var(--sh-3);padding:var(--sp-4) var(--sp-4) var(--sp-4)}
 .tut-karte .tut-kopf{letter-spacing:.1em;text-transform:uppercase;font-size:var(--fs-sm);color:var(--akzent-tx)}
-.tut-leiste{background:var(--navy);color:#EFE6CE;border-bottom:2px solid rgba(194,154,75,.6)}
-.tut-leiste-b{border-color:rgba(194,154,75,.55);background:transparent;color:#EFE6CE}
+.tut-leiste{background:var(--navy);color:var(--nacht-creme);border-bottom:2px solid rgba(194,154,75,.6)}
+.tut-leiste-b{border-color:rgba(194,154,75,.55);background:transparent;color:var(--nacht-creme)}
 .tut-tor{border-color:rgba(194,154,75,.7);background:var(--akzent-weich);letter-spacing:.02em}
 /* ---- fin TUTORIAL ---- */
 

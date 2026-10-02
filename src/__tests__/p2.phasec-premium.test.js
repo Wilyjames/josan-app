@@ -868,7 +868,12 @@ describe("UNIT · ce que le bloc P2 n écrit pas, et les trois plafonds", () => 
     const nu = ohneKommentare(css);
     const gabarit = fs.readFileSync(path.join(SRC, "styles.js"), "utf8");
     const corps = gabarit.slice(gabarit.indexOf("export const css=")).replace(/\/\*[\s\S]*?\*\//g, "");
-    expect((corps.match(/#[0-9a-fA-F]{3,8}\b/g) || []).length, "couleurs en dur").toBe(1765);
+    // 02.10.2026 · LE PLAFOND DES COULEURS EN DUR DESCEND DE 1765 A 1764, et c est
+    // la mesure qui le dit. La feuille du Tutorial (Wortlaut 361) l avait fait
+    // monter a 1771 en ecrivant quatre teintes dans ses regles ; elles sont
+    // devenues les jetons --nacht-*, cites partout ou elles s ecrivaient. Un
+    // plafond ne monte pas : il redescend sous celui de la veille.
+    expect((corps.match(/#[0-9a-fA-F]{3,8}\b/g) || []).length, "couleurs en dur").toBe(1764);
     // 30.09.2026 · P5 — LE PLAFOND DES `!important` DESCEND DE 105 À 103 (P5), PUIS À 102 (311, 01.10), et
     // c'est la mesure qui le dit. P3 a mesuré 103 le 29.09 en écrivant la
     // loupe ; P2 écrivait encore 105, le compte d'avant. Un plafond qui

@@ -52,6 +52,10 @@ export default function TutorialSpieler(props) {
   const [lauf, setLauf] = useState(() => laufStart(props.kapitel));
   const schluessel = !lauf || lauf.refus ? "refus" : lauf.fertig ? "ende" : "s" + lauf.index;
   // Sur le CORPS de la page : aucun ancêtre transformé ne recadre le voile.
+  // C est le défaut du n°301 : un `position: fixed` posé sous un ancêtre à
+  // `transform` ou à `backdrop-filter` (la barre haute en porte un) se cadre
+  // sur cet ancêtre et non sur l écran. Le halo et la carte doivent couvrir
+  // tout l écran, barres comprises (Wortlaut 360).
   return createPortal(<Buehne key={schluessel} {...props} lauf={lauf} setLauf={setLauf} />, document.body);
 }
 

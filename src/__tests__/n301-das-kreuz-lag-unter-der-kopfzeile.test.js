@@ -294,8 +294,27 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
     //  `document.body`, comme l'aperçu, et son en-tête cite le n°301. Vérifié
     //  ici comme le premier : la cible est le corps, et la raison est écrite.
     // ============================================================
+    // ============================================================
+    //  02.10.2026 · LE TROISIEME ET LE QUATRIEME PORTAIL, ET LEUR RAISON
+    //  ECRITE (Wortlaut 360). La feuille d accueil du Tutorial
+    //  (`modules/tutorial/TutorialStart.jsx`) et son lecteur
+    //  (`modules/tutorial/TutorialSpieler.jsx`) montraient en Administrator
+    //  « 0 / 0 Kapitel » et un titre invisible : poses dans la vue, leur
+    //  `position: fixed` se cadrait sur un ancetre transforme. Le halo et la
+    //  carte doivent couvrir tout l ecran, barres comprises. Ils se posent donc
+    //  sur `document.body`, comme l apercu et le mode client, et chacun cite
+    //  le n°301. Verifies ici comme les deux premiers : un seul appel, la cible
+    //  est le corps, la raison est ecrite.
+    // ============================================================
     expect(portails.sort(), "un portail de plus se justifie par écrit, ici")
-      .toEqual(["components/DateiVorschau.jsx", "components/KundenModus.jsx"]);
+      .toEqual(["components/DateiVorschau.jsx", "components/KundenModus.jsx",
+        "modules/tutorial/TutorialSpieler.jsx", "modules/tutorial/TutorialStart.jsx"]);
+    for (const nom of ["TutorialSpieler.jsx", "TutorialStart.jsx"]) {
+      const q = readFileSync(join(RACINE, "modules", "tutorial", nom), "utf8");
+      expect((q.match(/createPortal\(/g) || []).length, nom + " : un seul appel").toBe(1);
+      expect(q, nom + " : le portail vise l écran, pas un conteneur quelconque").toMatch(/createPortal\([\s\S]*?,\s*document\.body\s*\)/);
+      expect(q, nom + " : et il dit pourquoi").toMatch(/n°301/);
+    }
     const quelle = readFileSync(join(RACINE, "components", "DateiVorschau.jsx"), "utf8");
     expect(quelle, "le portail vise l'écran, pas un conteneur quelconque").toMatch(/createPortal\(\s*voile\s*,\s*document\.body\s*\)/);
     expect(quelle, "et il dit pourquoi").toMatch(/backdrop-filter/);

@@ -48,6 +48,8 @@ export default function TutorialStart({ profilText, kapitel, weitere = [], forts
 
   // La feuille se pose sur le CORPS de la page : aucun ancêtre transformé ne
   // peut plus recadrer sa position fixe (c'est ce qui cachait son titre).
+  // C est le défaut du n°301 : un ancêtre à `transform` ou à `backdrop-filter`
+  // devient le cadre d un `position: fixed` (Wortlaut 360).
   return createPortal(
     <div className="tut-blatt" data-anker="tutorial.start" role="dialog" aria-modal="true" aria-label={tt("Tutorial")}>
       <header className="tut-blatt-kopf">
