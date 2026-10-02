@@ -1,0 +1,101 @@
+// ============================================================
+//  02.10.2026 · CONCEPT SMART v1, §6 (Wortlaut 268, 290, 340) — L HÔTE DE
+//  « ERSATZ VORBEREITEN ».
+//
+//  LE CONSTAT. La mission S3 a livré la chaîne et son écran le 01.10, sans
+//  droit de toucher App.jsx : « les lignes que App.jsx doit recevoir sont dans
+//  le rapport ». Personne ne les a posées. L écran existait, aucun utilisateur
+//  ne pouvait l ouvrir : la sixième dimension du concept n avait pas d écran.
+//
+//  CE CONTENEUR NE DÉCIDE RIEN. Il relie l écran (`ErsatzVorbereiten`) à la
+//  porte (`kettenRepository`) : chaque geste de l écran est un appel, chaque
+//  réponse remplace l état, et le dossier se relit après chaque geste. Les
+//  candidats viennent de l appelant (le Planungsassistent du Wochenplan), la
+//  planifiabilité aussi (la porte `tuer` du Kasten) : rien n est recalculé ici.
+//
+//  UN REFUS SE MONTRE. Une réponse qui porte `refus` est dite par son texte ;
+//  elle ne ferme pas la fenêtre et ne passe jamais pour un succès.
+// ============================================================
+import { useCallback, useEffect, useMemo, useState } from "react";
+import { tt } from "../../../i18n.js";
+import ErsatzVorbereiten from "./ErsatzVorbereiten.jsx";
+import { kettenRepository, ketteId } from "../../../lib/ketten/repository.js";
+import { KETTE_ABWESENHEIT, kandidatenLage } from "../../../lib/ketten/abwesenheit.js";
+
+const refusText = (r) => (r && r.refus && (r.refus.text || r.refus.code)) || "";
+
+export default function ErsatzKetteHost({
+  kontext, woche = null, befund = null, drole = null, von = null,
+  darfEingeplant = null, onWoche = null, onSchliessen = null, toast = null,
+}) {
+  const [vorschau, setVorschau] = useState(null);
+  const [kette, setKette] = useState(null);
+  const [dossier, setDossier] = useState(null);
+  const [fehler, setFehler] = useState("");
+  // Les candidats sont ceux du Planungsassistent (`kandidatenBefund`), mis en
+  // forme par la chaîne : `null` reste « nicht bewertet », jamais « personne ».
+  // La disponibilité déclarée n est pas lue ici : elle se dit non évaluée.
+  const kandidaten = useMemo(() => kandidatenLage(befund), [befund]);
+
+  const sag = useCallback((r) => {
+    const t = refusText(r);
+    setFehler(t);
+    if (t && typeof toast === "function") toast(tt(t), "warn");
+    return !t;
+  }, [toast]);
+
+  const dossierLesen = useCallback(async (id) => {
+    if (!id) { setDossier(null); return; }
+    const d = await kettenRepository.dossierStand({ ketteId: id });
+    setDossier(d && !d.refus ? d : null);
+  }, []);
+
+  // Le contexte arrive comme un objet NEUF à chaque rendu de l hôte : l effet
+  // dépend de sa forme, sinon il relirait la porte sans fin.
+  const kontextSchluessel = JSON.stringify(kontext || {});
+  // À l ouverture : la prévisualisation (le §10 en fait la condition du oui),
+  // et le dossier déjà ouvert pour CETTE Schicht et CETTE personne absente.
+  useEffect(() => {
+    let lebt = true;
+    (async () => {
+      const v = await kettenRepository.vorschau({ kette: KETTE_ABWESENHEIT, drole });
+      if (lebt) setVorschau(v && !v.refus ? v : null);
+      const id = ketteId(KETTE_ABWESENHEIT, JSON.parse(kontextSchluessel));
+      const da = await kettenRepository.holen(id);
+      if (!lebt) return;
+      if (da && !da.refus) { setKette(da); await dossierLesen(da.id); }
+    })().catch((e) => console.warn("[kette] Hôte", e));
+    return () => { lebt = false; };
+  }, [kontextSchluessel, drole, dossierLesen]);
+
+  const nachGeste = async (r) => {
+    if (!sag(r)) { if (r && r.kette) setKette(r.kette); return; }
+    if (r && r.kette) { setKette(r.kette); await dossierLesen(r.kette.id); }
+    if (r && r.woche && typeof onWoche === "function") onWoche(r.woche);
+  };
+
+  const id = kette ? kette.id : null;
+  return (
+    <div className="kf-host" data-anker="kette.host">
+      <div className="kf-item-h">
+        <b className="kf-item-t">{tt("Ersatz vorbereiten")}</b>
+        {typeof onSchliessen === "function" && (
+          <button type="button" className="btn-ghost sm" data-anker="kette.host-schliessen"
+            aria-label={tt("Schließen")} title={tt("Schließen")} onClick={onSchliessen}>✕</button>)}
+      </div>
+      {!!fehler && <div className="kf-item rot" data-anker="kette.host-refus"><div className="kf-item-g">{tt(fehler)}</div></div>}
+      <ErsatzVorbereiten
+        kontext={kette ? kette.kontext : kontext} vorschau={vorschau} kandidaten={kandidaten}
+        kette={kette} dossier={dossier}
+        onErsatzWaehlen={async (name) => nachGeste(await kettenRepository.vorbereiten({
+          kette: KETTE_ABWESENHEIT, kontext: { ...kontext, ersatz: name }, von, drole }))}
+        onStart={id ? async () => nachGeste(await kettenRepository.starten({ ketteId: id, von, drole })) : null}
+        onJa={id ? async (code) => nachGeste(await kettenRepository.freigeben({ ketteId: id, schritte: [code], von, drole })) : null}
+        onSchrittAusfuehren={id ? async (code) => nachGeste(await kettenRepository.schrittAusfuehren({
+          ketteId: id, schritt: code, von, drole, woche, darfEingeplant })) : null}
+        onSchrittZurueckziehen={id ? async (code) => nachGeste(await kettenRepository.schrittZurueckziehen({
+          ketteId: id, schritt: code, grund: tt("Zurückgezogen"), von, drole, woche })) : null}
+      />
+    </div>
+  );
+}

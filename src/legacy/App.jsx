@@ -566,6 +566,8 @@ const KundenStammdaten=faul(()=>import("../modules/verwaltung/components/KundenS
 const FunktionsListe=faul(()=>import("../modules/verwaltung/components/FunktionsListe.jsx"));
 const UnterkunftBereich=faul(()=>import("../modules/unterkunft/components/UnterkunftBereich.jsx"));
 const FahrgemeinschaftBereich=faul(()=>import("../modules/fahrgemeinschaft/components/FahrgemeinschaftBereich.jsx"));
+// 02.10.2026 · SMART v1 §6 — l hôte de « Ersatz vorbereiten », chargé à la demande.
+const ErsatzKetteHost=faul(()=>import("../modules/ketten/components/ErsatzKetteHost.jsx"));
 const StatistikBereich=faul(()=>import("../modules/statistik/components/StatistikBereich.jsx"));
 const LohnBereich=faul(()=>import("../modules/lohn/components/LohnBereich.jsx"));
 // UPDATE 10 · 01.10.2026 (clause 219) — « Konditionen mit Gültig-ab ». Par son
@@ -5771,6 +5773,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // `null`. Une seule à la fois : le panneau est plein, et deux panneaux
   // ouverts sur deux jours feraient croire qu'une note vaut pour les deux.
   const[zDetail,setZDetail]=useState(null);
+  // 02.10.2026 · SMART v1 §6 — la chaîne de remplacement ouverte depuis une
+  // ligne du Kasten : `{bi,pi,d}`, ou `null`.
+  const[ersatzKette,setErsatzKette]=useState(null);
   // ============================================================
   //  W5 · 30.09.2026, clause 241 ④ — L'ASSISTENT SELON LE STYLE.
   //
@@ -9087,7 +9092,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                   onWahl={({wert})=>setP(bi,pi,d,"gemeldet",wert)}
                   onLeeren={()=>setP(bi,pi,d,"gemeldet","")}
                   zeileChips={(en)=>(<>{auslChip(en.name)}{ruheChip(en.name,week.tag,d)}{noteChip(en.name,{gemeldet:en.name,maId:en.maId})}</>)}
-                  chips={<>{auslChip(nmC)}{ruheChip(nmC,week.tag,d)}{noteChip(nmC,pd)}{a&&<span className="wchip red">{a}!</span>}{dbl&&<span className="wchip amber" title={tt("Am selben Tag mehrfach eingeplant")+": "+dblWo}>{tt("Doppel:")} {dayCount[pd.gemeldet+"|"+d]}{tt("×")}</span>}{exp.length>0&&<span className="wchip red" title={exp.join(", ")}>⚠ {tt("Zert. abgelaufen")}</span>}{az.map((w,wj)=><span key={wj} className="wchip amber" title="Arbeitszeitgesetz">⚠ {w}</span>)}</>}/></td>
+                  chips={<>{auslChip(nmC)}{ruheChip(nmC,week.tag,d)}{noteChip(nmC,pd)}{a&&<span className="wchip red">{a}!</span>}{/* 02.10.2026 · SMART v1 §6 — la personne est absente sur sa Schicht : la chaîne du remplacement s ouvre ICI, là où l absence se voit. */}{a&&!nurLesen&&<button type="button" className="wchip" data-anker="kette.oeffnen" title={tt("Ersatz vorbereiten")} onClick={()=>setErsatzKette({bi,pi,d})}>🔁 {tt("Ersatz vorbereiten")}</button>}{dbl&&<span className="wchip amber" title={tt("Am selben Tag mehrfach eingeplant")+": "+dblWo}>{tt("Doppel:")} {dayCount[pd.gemeldet+"|"+d]}{tt("×")}</span>}{exp.length>0&&<span className="wchip red" title={exp.join(", ")}>⚠ {tt("Zert. abgelaufen")}</span>}{az.map((w,wj)=><span key={wj} className="wchip amber" title="Arbeitszeitgesetz">⚠ {w}</span>)}</>}/></td>
                 <td><NamensWahl anker="k2-abgerechnet" wert={pd.abgerechnet||""} eintraege={maEintraegeFuer(pd.funktion)} tt={tt}
                   className="k2-in cell" platzhalter={tt("wie gemeldet")} disabled={nurLesen}
                   pruefe={(wert)=>zellePruefen(bi,pi,d,"abgerechnet",wert)}
@@ -9360,6 +9365,30 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         bien la règle : un état d'Einweisung ne se pose jamais à partir d'une
         note importée, seulement par un geste humain daté (F2).
         ============================================================ */}
+    {/* 02.10.2026 · SMART v1 §6 — « ERSATZ VORBEREITEN » A ENFIN UN HÔTE. La
+        mission S3 avait livré la chaîne et son écran sans pouvoir toucher ce
+        fichier ; aucun utilisateur ne pouvait les ouvrir. Les candidats sont
+        ceux du Planungsassistent (`befundFor`), la planifiabilité celle de la
+        porte du Kasten (`tuer`) : la chaîne ne recalcule ni l un ni l autre.
+        La semaine que la chaîne écrit revient par `updateWeek`, qui fusionne :
+        une fusion identique n écrit rien. */}
+    {ersatzKette&&(()=>{const b=week.blocks[ersatzKette.bi];const pp=b&&b.pers[ersatzKette.pi];
+      const pd=pp&&pp.perDay[ersatzKette.d];const dd=dayDate(week.monday,ersatzKette.d);
+      if(!pd||!dd)return null;
+      const nmw=effektiveZelle(pd).name;
+      const kontext={weekTag:week.tag,block:ersatzKette.bi,tag:ersatzKette.d,pi:ersatzKette.pi,
+        abwesender:nmw,baustelle:clean(b.titles&&b.titles[ersatzKette.d])||clean((b.titles||[]).find(Boolean)),
+        datum:isoDay(dd),funktion:clean(pd.funktion)};
+      const darfEingeplant=({name,maId,funktion})=>{
+        const ma=(data.stammdaten.mitarbeiter||[]).find(m=>m&&((maId&&m.id===maId)||clean(m.name)===clean(name)));
+        return ma?tuer(ma,dd,clean(funktion)).erlaubt:null;};
+      return(<div className="modal-bg no-print" data-anker="kette.fenster" onClick={e=>e.target===e.currentTarget&&setErsatzKette(null)}>
+        <div className="modal modal-weit"><div className="modal-b">
+          <ErsatzKetteHost kontext={kontext} woche={week} befund={befundFor(ersatzKette.bi,ersatzKette.d,b.addr)}
+            drole={drole} darfEingeplant={darfEingeplant} toast={toast}
+            onWoche={(wo)=>updateWeek(wi,(w)=>{w.blocks=JSON.parse(JSON.stringify(wo.blocks));})}
+            onSchliessen={()=>setErsatzKette(null)}/>
+        </div></div></div>);})()}
     {zDetail&&(()=>{const b=week.blocks[zDetail.bi];const D=b&&b.days&&b.days[zDetail.d];
       if(!D)return null;
       return(<div className="modal-bg no-print" data-anker="plan.schicht-detail" onClick={e=>e.target===e.currentTarget&&setZDetail(null)}>

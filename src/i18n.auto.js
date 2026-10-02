@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 02.10.2026 - concept SMART v1, §6 : l hôte de la chaîne de remplacement
+    "Zurückgezogen": "Retiré",
     // 02.10.2026 - concept SMART v1, §5 : la ligne du compas du Lohn
     "Ist-Stunden weichen vom Plan ab": "Les heures réelles s'écartent du planning",
     "Bestätigte Ist-Zeiten weichen über die Toleranz hinaus vom Plan ab und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.": "Des heures réelles confirmées s'écartent du planning au-delà de la tolérance et ne sont pas encore décomptées en paie. Les justificatifs sont dans le relevé d'heures.",
@@ -11620,6 +11622,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 02.10.2026 - concept SMART v1, §6 : l hôte de la chaîne de remplacement
+    "Zurückgezogen": "Withdrawn",
     // 02.10.2026 - concept SMART v1, §5 : la ligne du compas du Lohn
     "Ist-Stunden weichen vom Plan ab": "Actual hours differ from the schedule",
     "Bestätigte Ist-Zeiten weichen über die Toleranz hinaus vom Plan ab und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.": "Confirmed actual times differ from the schedule beyond the tolerance and have not yet been settled in payroll. The evidence is in the time record.",
@@ -23218,6 +23222,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 02.10.2026 - concept SMART v1, §6 : l hôte de la chaîne de remplacement
+    "Zurückgezogen": "Geri çekildi",
     // 02.10.2026 - concept SMART v1, §5 : la ligne du compas du Lohn
     "Ist-Stunden weichen vom Plan ab": "Gerçek saatler plandan farklı",
     "Bestätigte Ist-Zeiten weichen über die Toleranz hinaus vom Plan ab und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.": "Onaylanmış gerçek saatler toleransın ötesinde plandan farklı ve bordroda henüz hesaplanmadı. Belgeler zaman kaydında.",
@@ -34817,6 +34823,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 02.10.2026 - concept SMART v1, §6 : l hôte de la chaîne de remplacement
+    "Zurückgezogen": "Wycofano",
     // 02.10.2026 - concept SMART v1, §5 : la ligne du compas du Lohn
     "Ist-Stunden weichen vom Plan ab": "Rzeczywiste godziny odbiegają od planu",
     "Bestätigte Ist-Zeiten weichen über die Toleranz hinaus vom Plan ab und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.": "Potwierdzone rzeczywiste godziny odbiegają od planu ponad tolerancję i nie zostały jeszcze rozliczone w płacach. Dowody są w ewidencji czasu.",
@@ -46422,6 +46430,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 02.10.2026 - concept SMART v1, §6 : l hôte de la chaîne de remplacement
+    "Zurückgezogen": "Retras",
     // 02.10.2026 - concept SMART v1, §5 : la ligne du compas du Lohn
     "Ist-Stunden weichen vom Plan ab": "Orele reale diferă de plan",
     "Bestätigte Ist-Zeiten weichen über die Toleranz hinaus vom Plan ab und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.": "Orele reale confirmate diferă de plan peste toleranță și nu sunt încă decontate la salarizare. Dovezile sunt în fișa de timp.",
