@@ -123,7 +123,7 @@ export default function TutorialHost({ session, demoOn, data, offen, sicht = nul
   }
   if (!offen) return null;
   return (
-    <TutorialStart profilText={PROFIL_TEXT[profil] || null} kapitel={kapitel} weitere={weitere} fortschritt={fortschritt} sicht={sicht}
+    <TutorialStart profil={profil} profilText={PROFIL_TEXT[profil] || null} kapitel={kapitel} weitere={weitere} fortschritt={fortschritt} sicht={sicht}
       uebung={!!auftrag} onKapitel={kapitelStarten} onSchliessen={onSchliessen} onBeenden={tutorialBeenden} />
   );
 }

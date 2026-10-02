@@ -53,6 +53,10 @@ const QUELLEN = {
     dette: dette(F1, "producteur EN LIGNE dans App.jsx (Dispo, `menueWelt`), posé le 01.10 : aucune fonction nommée, aucun banc") },
   lohnAbrechnungUngesehen: { produzent: null, menue: GESETZT,
     dette: dette(F1, "producteur EN LIGNE dans App.jsx (App, useMemo sur `wochenMitAbrechnung`) : aucune fonction nommée qui rende la source") },
+  // 02.10.2026 · Wortlaut 368 (SMART v1 §5) : les deux lignes du compas que la
+  // Fahrgemeinschaft et le Lohn n avaient pas. Producteur nommé, ligne dans `menueWelt`.
+  fahrtNachPlanaenderung: { produzent: ["../../modules/fahrgemeinschaft/menue.js", "fahrtNachPlanaenderungListe"], menue: GESETZT },
+  lohnIstAbweichung: { produzent: ["../../modules/zeitbefund/abrechnung.js", "istAbweichungFuerLohn"], menue: GESETZT },
 
   // · MENU-305, famille ① : le Leistungsnachweis ·
   lnLeistungOhneNachweis: { produzent: ["../../modules/ln/postfach.js", "postfachQuellen"], menue: MENU_305,

@@ -2484,6 +2484,8 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .kf-vv{font-size:var(--fs-5xl);font-weight:900;color:${C.ink}}
 .kf-vh{font-size:var(--fs-xs);font-weight:700;color:${C.amber}}
 .kf-liste{display:flex;flex-direction:column;gap:9px}
+/* 02.10.2026 · Wortlaut 368 : l hote de la chaine (ErsatzKetteHost), meme pas que la liste. */
+.kf-host{display:flex;flex-direction:column;gap:9px}
 /* Une liste peut defiler, mais ses cartes gardent toujours leur hauteur
    naturelle. Sans cette garde, overflow:hidden sur une carte la rendait
    compressible et masquait son contenu (Material-QR, LN, Dokumente). */
@@ -16101,6 +16103,58 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
    decollait de la marge : la largeur et le centrage de la pastille d avant.
    Dans la tete du Mitarbeiter, il est un bouton d icone comme ses voisins. */
 .side-nav>.tut-tor{width:auto;margin:0;justify-content:flex-start}
+/* 02.10.2026 · Wortlaut 373 : « PLUS PREMIUM, PLUS CHIC, C EST TROP MONOTONE ».
+   La tete porte un medaillon au signe du profil et un anneau d avancement ; le
+   metier se lit en trois cartes numerotees ; chaque chapitre a sa vignette de
+   module, sa teinte (cinq teintes de la maison, en alternance), ce qu on y
+   apprend, et ses durees en pastilles. Le lecteur dit le geste en clair et
+   montre ses etapes en points ; la fin a sa medaille. Rien qu avec les jetons :
+   aucune couleur en dur, aucun degrade, aucun texte sous 12 px. */
+.tut-held{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3);margin-top:var(--sp-3);min-width:0}
+.tut-medaille{flex:0 0 auto;width:64px;height:64px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-size:30px;line-height:1;border:2px solid var(--nacht-gold);background:rgba(255,255,255,.04);box-shadow:0 0 0 4px rgba(194,154,75,.18),inset 0 0 0 1px rgba(255,255,255,.08)}
+.tut-held-text{flex:1 1 12ch;min-width:0}
+.tut-held .tut-leitsatz{margin:0}
+.tut-ring{position:relative;flex:0 0 auto;width:56px;height:56px;display:inline-flex;align-items:center;justify-content:center}
+.tut-ring svg{position:absolute;left:0;top:0;transform:rotate(-90deg)}
+.tut-ring-spur{fill:none;stroke:rgba(255,255,255,.14);stroke-width:4}
+.tut-ring-wert{fill:none;stroke:var(--nacht-gold);stroke-width:4;stroke-linecap:round;transition:stroke-dashoffset var(--tr-ein)}
+.tut-ring b{position:relative;font-size:var(--fs-sm);font-weight:900;color:var(--nacht-elfenbein);font-variant-numeric:tabular-nums}
+.tut-beruf-karten{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,200px),1fr));gap:var(--sp-2);background:none;border:none}
+.tut-beruf-karten>li{display:flex;align-items:flex-start;gap:var(--sp-2);padding:var(--sp-3);border-radius:var(--r-m);background:var(--flaeche);border:var(--bd-soft);box-shadow:var(--sh-1);font-size:var(--fs-md);line-height:1.45;color:var(--tinte)}
+.tut-beruf-n{flex:0 0 auto;width:28px;height:28px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;background:var(--akzent-weich);color:var(--akzent-tx);font-weight:900;font-size:var(--fs-sm)}
+.tut-gratulation{margin:0;padding:var(--sp-3) var(--sp-4);border-radius:var(--r-m);border:1px solid var(--st-ok);background:var(--st-ok-fl);color:var(--tinte);font-size:var(--fs-lg);font-weight:800}
+.tut-ton-blau{--tut-ton:var(--st-info);--tut-ton-fl:var(--st-info-fl)}
+.tut-ton-gold{--tut-ton:var(--akzent);--tut-ton-fl:var(--akzent-weich)}
+.tut-ton-gruen{--tut-ton:var(--st-ok);--tut-ton-fl:var(--st-ok-fl)}
+.tut-ton-rot{--tut-ton:var(--st-gefahr);--tut-ton-fl:var(--st-gefahr-fl)}
+.tut-ton-grau{--tut-ton:var(--st-neutral);--tut-ton-fl:var(--st-neutral-fl)}
+.tut-kap{position:relative;overflow:hidden;flex-direction:row;align-items:center;gap:var(--sp-3);transition:transform var(--tr-fix),box-shadow var(--tr-fix)}
+.tut-kap::before{content:"";position:absolute;left:0;top:0;bottom:0;width:4px;background:var(--tut-ton,var(--akzent))}
+.tut-kap:hover{transform:translateY(-1px);box-shadow:var(--sh-2)}
+@media (prefers-reduced-motion:reduce){.tut-kap:hover{transform:none}}
+.tut-kap-ic{position:relative;flex:0 0 auto;width:52px;height:52px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--r-m);background:var(--tut-ton-fl,var(--akzent-weich))}
+.tut-kap-zeichen{font-size:26px;line-height:1}
+.tut-kap-ic>.tut-kap-rang{position:absolute;right:-6px;bottom:-6px;width:24px;height:24px;border-radius:50%;border:1px solid var(--tut-ton,var(--akzent));background:var(--flaeche);color:var(--tinte);font-size:var(--fs-sm);font-weight:900}
+.tut-kap-modul{font-size:var(--fs-sm);font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--tx-muted)}
+.tut-kap-lernt{font-size:var(--fs-md);line-height:1.45;font-style:italic;color:var(--tx-body);overflow-wrap:break-word}
+.tut-kap-lernt-w{font-style:normal;font-weight:800;color:var(--akzent-tx)}
+.tut-kap-fuss{display:flex;flex-wrap:wrap;gap:var(--sp-1)}
+.tut-chip{display:inline-flex;align-items:center;gap:4px;padding:2px var(--sp-2);border-radius:var(--r-voll);background:var(--flaeche-tief);color:var(--tx-muted);font-size:var(--fs-sm);font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+.tut-karte{border-top:3px solid var(--akzent)}
+.tut-punkte{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px}
+.tut-punkte>i{width:8px;height:8px;border-radius:50%;background:var(--linie)}
+.tut-punkte>i.an{background:var(--akzent)}
+.tut-geste{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:4px var(--sp-2);border-radius:var(--r-voll);background:var(--akzent-weich);color:var(--akzent-tx);font-size:var(--fs-sm);font-weight:800;letter-spacing:.06em;text-transform:uppercase}
+.tut-ende-kopf{display:flex;align-items:center;gap:var(--sp-3);min-width:0}
+.tut-ende-medaille{flex:0 0 auto;width:56px;height:56px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-size:28px;line-height:1;background:var(--akzent-weich);box-shadow:0 0 0 4px rgba(194,154,75,.18)}
+.tut-ende-text{flex:1 1 auto;min-width:0}
+.tut-ende-geschafft{margin:0;font-size:var(--fs-sm);font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--akzent-tx)}
+.tut-ende-block{padding:var(--sp-3);border-radius:var(--r-m);background:var(--flaeche-tief)}
+.tut-liste-merke,.tut-liste-fehler{list-style:none;margin:0;padding-left:0;display:flex;flex-direction:column;gap:var(--sp-2)}
+.tut-liste-merke>li,.tut-liste-fehler>li{position:relative;padding-left:30px}
+.tut-liste-merke>li::before,.tut-liste-fehler>li::before{position:absolute;left:0;top:2px;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-size:var(--fs-sm);font-weight:900}
+.tut-liste-merke>li::before{content:"✓";background:var(--st-ok-fl);color:var(--st-ok)}
+.tut-liste-fehler>li::before{content:"!";background:var(--st-warn-fl);color:var(--st-warn)}
 /* ---- fin TUTORIAL ---- */
 
 /* == LOT-F-M == la liste des travaux et le retour sous une reponse (02.10.2026)

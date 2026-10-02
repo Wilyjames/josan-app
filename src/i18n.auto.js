@@ -1,6 +1,13 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 02.10.2026 - Wortlaut 373 : le Tutorial plus riche (gestes, modules, félicitation)
+    "Abweichungen": "Écarts",
+    "Tippen": "Toucher",
+    "Schreiben": "Écrire",
+    "Wischen": "Glisser",
+    "Du lernst": "Tu apprends :",
+    "Alle Kapitel gesehen. Du kennst dein Profil.": "Tous les chapitres vus. Tu connais ton profil.",
     // 02.10.2026 - concept SMART v1, §6 : la chaîne de fin de chantier
     "Abschluss vorbereiten": "Préparer la clôture",
     "Abschluss der Baustelle": "Clôture du chantier",
@@ -11668,6 +11675,13 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 02.10.2026 - Wortlaut 373 : le Tutorial plus riche (gestes, modules, félicitation)
+    "Abweichungen": "Deviations",
+    "Tippen": "Tap",
+    "Schreiben": "Write",
+    "Wischen": "Swipe",
+    "Du lernst": "You learn:",
+    "Alle Kapitel gesehen. Du kennst dein Profil.": "All chapters seen. You know your profile.",
     // 02.10.2026 - concept SMART v1, §6 : la chaîne de fin de chantier
     "Abschluss vorbereiten": "Prepare the closure",
     "Abschluss der Baustelle": "Site closure",
@@ -23314,6 +23328,13 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 02.10.2026 - Wortlaut 373 : le Tutorial plus riche (gestes, modules, félicitation)
+    "Abweichungen": "Sapmalar",
+    "Tippen": "Dokun",
+    "Schreiben": "Yaz",
+    "Wischen": "Kaydır",
+    "Du lernst": "Öğreneceğin:",
+    "Alle Kapitel gesehen. Du kennst dein Profil.": "Tüm bölümler görüldü. Profilini tanıyorsun.",
     // 02.10.2026 - concept SMART v1, §6 : la chaîne de fin de chantier
     "Abschluss vorbereiten": "Kapanışı hazırla",
     "Abschluss der Baustelle": "Şantiyenin kapanışı",
@@ -34961,6 +34982,13 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 02.10.2026 - Wortlaut 373 : le Tutorial plus riche (gestes, modules, félicitation)
+    "Abweichungen": "Odchylenia",
+    "Tippen": "Dotknij",
+    "Schreiben": "Pisz",
+    "Wischen": "Przesuń",
+    "Du lernst": "Nauczysz się:",
+    "Alle Kapitel gesehen. Du kennst dein Profil.": "Wszystkie rozdziały obejrzane. Znasz swój profil.",
     // 02.10.2026 - concept SMART v1, §6 : la chaîne de fin de chantier
     "Abschluss vorbereiten": "Przygotuj zamknięcie",
     "Abschluss der Baustelle": "Zamknięcie budowy",
@@ -46614,6 +46642,13 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 02.10.2026 - Wortlaut 373 : le Tutorial plus riche (gestes, modules, félicitation)
+    "Abweichungen": "Abateri",
+    "Tippen": "Atinge",
+    "Schreiben": "Scrie",
+    "Wischen": "Glisează",
+    "Du lernst": "Vei învăța:",
+    "Alle Kapitel gesehen. Du kennst dein Profil.": "Toate capitolele văzute. Îți cunoști profilul.",
     // 02.10.2026 - concept SMART v1, §6 : la chaîne de fin de chantier
     "Abschluss vorbereiten": "Pregătește închiderea",
     "Abschluss der Baustelle": "Închiderea șantierului",

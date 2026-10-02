@@ -16,6 +16,8 @@ export async function tutorialTexte() {
   const out = new Set();
   for (const k of alleKapitel()) {
     out.add(k.titel); out.add(k.wozu);
+    // 02.10.2026 · Wortlaut 373 : la feuille affiche le nom du module de chaque chapitre.
+    if (k.modul) out.add(k.modul);
     for (const s of k.schritte) out.add(s.satz);
     for (const m of k.merke || []) out.add(m);
     for (const m of k.fehler || []) out.add(m);

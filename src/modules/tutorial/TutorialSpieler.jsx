@@ -44,6 +44,11 @@ function schreibeIn(el, text) {
   el.dispatchEvent(new Event("input", { bubbles: true }));
 }
 
+// 02.10.2026 · Wortlaut 373 : le geste demandé s ÉCRIT, il ne se devine plus au
+// pictogramme. Des appels littéraux, pour que le banc des six langues les voie.
+const gesteWort = (g) => (g === "tippen" ? tt("Tippen") : g === "schreiben" ? tt("Schreiben")
+  : g === "wischen" ? tt("Wischen") : g === "unterschreiben" ? tt("Unterschreiben") : tt("Lesen"));
+
 const GESTE_BILD = { tippen: "👆", schreiben: "✍️", wischen: "👆", unterschreiben: "✍️", lesen: "" };
 
 /** Le parcours vit ici ; l'état d'UNE étape vit dans `Buehne`, remontée à
@@ -204,16 +209,22 @@ function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLauf }) {
       <>
         <div className="tut-schleier tut-schleier-voll" />
         <div className="tut-karte tut-karte-mitte" data-anker="tutorial.ende" role="dialog" aria-label={tt(kapitel.titel)}>
-          <p className="tut-kopf">{tt("Geschafft")} · {tt(kapitel.titel)}</p>
+          <div className="tut-ende-kopf">
+            <span className="tut-ende-medaille" aria-hidden="true">🏅</span>
+            <div className="tut-ende-text">
+              <p className="tut-ende-geschafft">{tt("Geschafft")}</p>
+              <p className="tut-kopf">{tt(kapitel.titel)}</p>
+            </div>
+          </div>
           {(kapitel.merke || []).length ? (
-            <div data-anker="tutorial.merke">
+            <div className="tut-ende-block tut-ende-merke" data-anker="tutorial.merke">
               <p className="tut-zwischen">{tt("Das merkst du dir")}</p>
-              <ul className="tut-liste">{kapitel.merke.map((m) => <li key={m}>{tt(m)}</li>)}</ul>
+              <ul className="tut-liste tut-liste-merke">{kapitel.merke.map((m) => <li key={m}>{tt(m)}</li>)}</ul>
             </div>) : null}
           {(kapitel.fehler || []).length ? (
-            <div data-anker="tutorial.fehlerliste">
+            <div className="tut-ende-block tut-ende-fehler" data-anker="tutorial.fehlerliste">
               <p className="tut-zwischen">{tt("Häufige Fehler")}</p>
-              <ul className="tut-liste">{kapitel.fehler.map((m) => <li key={m}>{tt(m)}</li>)}</ul>
+              <ul className="tut-liste tut-liste-fehler">{kapitel.fehler.map((m) => <li key={m}>{tt(m)}</li>)}</ul>
             </div>) : null}
           <div className="tut-akt">
             <button type="button" className="tut-btn" data-anker="tutorial.nochmal" onClick={() => setLauf(laufStart(kapitel))}>{tt("Noch einmal")}</button>
@@ -255,6 +266,9 @@ function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLauf }) {
         data-anker="tutorial.karte" role="dialog" aria-label={tt(kapitel.titel)}>
         <div className="tut-karte-kopf">
           <span className="tut-kopf">{tt(kapitel.titel)}</span>
+          <span className="tut-punkte" aria-hidden="true">
+            {Array.from({ length: Math.min(stand.von || 0, 7) }, (_, i) => <i key={i} className={i < stand.schritt ? "an" : ""} />)}
+          </span>
           <span className="tut-stand" data-anker="tutorial.stand">{stand.schritt} / {stand.von}</span>
           {vorlesenVerfuegbar() ? (
             <button type="button" className="tut-rund" data-anker="tutorial.stimme" aria-pressed={stimme}
@@ -263,6 +277,9 @@ function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLauf }) {
           <button type="button" className="tut-rund" data-anker="tutorial.schliessen" title={tt("Kapitel verlassen")} aria-label={tt("Kapitel verlassen")}
             onClick={onAbbruch}>✕</button>
         </div>
+        <span className={"tut-geste tut-geste-" + (geste || "lesen")} data-anker="tutorial.geste">
+          <span aria-hidden="true">{GESTE_BILD[geste] || "📖"}</span> {gesteWort(geste)}
+        </span>
         <p className="tut-satz" data-anker="tutorial.satz" aria-live="polite">{tt(schritt.satz)}</p>
         {wartet ? <p className="tut-hinweis" data-anker="tutorial.wartet">{tt("Einen Moment, die Seite baut sich auf …")}</p> : null}
         {fehlt ? <p className="tut-hinweis tut-warn" data-anker="tutorial.fehlt">{tt("Dieses Element ist gerade nicht auf dem Bildschirm. Geh weiter, oder starte das Kapitel neu.")}</p> : null}

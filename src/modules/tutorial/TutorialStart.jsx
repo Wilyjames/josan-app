@@ -13,10 +13,40 @@
 import { createPortal } from "react-dom";
 import { tt } from "../../i18n.js";
 import { kapitelStand, profilStand } from "../../lib/tutorial/lauf.js";
+import { DROLE_IC } from "../../lib/roles.js";
 
 const STAND_WORT = { offen: "Neu", gesehen: "Gesehen", wiederholt: "Wiederholt" };
 
-export default function TutorialStart({ profilText, kapitel, weitere = [], fortschritt, sicht = null, uebung = false, onKapitel, onSchliessen, onBeenden }) {
+// 02.10.2026 · Wortlaut 373 — « trop monotone ». Chaque module a son signe,
+// et les cartes alternent cinq teintes de la maison : une page de quinze
+// cartes ne se lit plus comme une seule bande grise.
+const MODUL_IC = Object.freeze({
+  Wochenplan: "🗓", Plan: "🗓", Planungsassistent: "🧭", Heute: "☀️", Profil: "👤",
+  Stunden: "⏱", Anträge: "📝", Material: "📦", Checkliste: "✅", Unterkunft: "🏠",
+  Wirtschaft: "📊", Abweichungen: "⚠️", Audit: "🔎", "QM-Freigabe": "🏷", Cockpit: "💼",
+  Kompass: "🧭", Berichte: "📣", Lohn: "💶", Monat: "📅", Akte: "🗂", Nachweise: "🪪",
+  Fuhrpark: "🚐", Kraftstoff: "⛽", Fahrgemeinschaft: "🚗", Leistungsnachweis: "🧾",
+  Postfach: "📥", Projekte: "📐", Machbarkeit: "🧩", Datencenter: "🗄", Verlauf: "🕘",
+  Konten: "🔑", Aufgaben: "📌", Kontrolle: "🔍", Statistik: "📈",
+});
+const TOENE = Object.freeze(["blau", "gold", "gruen", "rot", "grau"]);
+const zeichenVon = (k) => (k && (k.ic || MODUL_IC[k.modul])) || "📘";
+
+/** L anneau d avancement : un cercle, son trait, et le pourcentage au centre. */
+function Ring({ anteil }) {
+  const r = 22, u = 2 * Math.PI * r;
+  return (
+    <span className="tut-ring" aria-hidden="true">
+      <svg viewBox="0 0 56 56" width="56" height="56" focusable="false">
+        <circle className="tut-ring-spur" cx="28" cy="28" r={r} />
+        <circle className="tut-ring-wert" cx="28" cy="28" r={r}
+          strokeDasharray={u} strokeDashoffset={u - (u * Math.max(0, Math.min(100, anteil))) / 100} />
+      </svg>
+      <b>{anteil}%</b>
+    </span>);
+}
+
+export default function TutorialStart({ profil = "", profilText, kapitel, weitere = [], fortschritt, sicht = null, uebung = false, onKapitel, onSchliessen, onBeenden }) {
   const liste = Array.isArray(kapitel) ? kapitel : [];
   // Wortlaut 360 : l'Administrator et la Geschäftsführung voient les chapitres
   // de TOUS les profils (ils en ont tous les droits) ; le compte porte sur tout
@@ -30,16 +60,26 @@ export default function TutorialStart({ profilText, kapitel, weitere = [], forts
   const karte = (k, extra = "", rang = null) => {
     const s = kapitelStand(fortschritt, k.id);
     return (
-      <button key={k.id + extra} type="button" className={"tut-kap" + (extra ? " tut-kap-hier" : "")}
+      <button key={k.id + extra} type="button"
+        className={"tut-kap tut-ton-" + TOENE[((rang || 1) - 1) % TOENE.length] + (extra ? " tut-kap-hier" : "")}
         data-anker={extra ? "tutorial.kapitel-hier" : "tutorial.kapitel"} data-kapitel={k.id} onClick={() => onKapitel(k)}>
-        <span className="tut-kap-rang" aria-hidden="true">{rang == null ? "★" : rang}</span>
+        <span className="tut-kap-ic" aria-hidden="true">
+          <span className="tut-kap-zeichen">{zeichenVon(k)}</span>
+          <span className="tut-kap-rang">{rang == null ? "★" : rang}</span>
+        </span>
         <span className="tut-kap-text">
+          {k.modul ? <span className="tut-kap-modul">{tt(k.modul)}</span> : null}
           <span className="tut-kap-kopf">
             <b className="tut-kap-t">{tt(k.titel)}</b>
             {s ? <span className={"tut-pille tut-pille-" + s}>{tt(STAND_WORT[s])}</span> : null}
           </span>
           <span className="tut-kap-wozu">{tt(k.wozu)}</span>
-          <span className="tut-kap-fuss">{k.minuten} {tt("Min.")} · {(k.schritte || []).length} {tt("Schritte")}</span>
+          {k.merke && k.merke[0]
+            ? <span className="tut-kap-lernt"><span className="tut-kap-lernt-w">{tt("Du lernst")}</span> {tt(k.merke[0])}</span> : null}
+          <span className="tut-kap-fuss">
+            <span className="tut-chip">⏱ {k.minuten} {tt("Min.")}</span>
+            <span className="tut-chip">{(k.schritte || []).length} {tt("Schritte")}</span>
+          </span>
         </span>
         <span className="tut-kap-pfeil" aria-hidden="true">›</span>
       </button>);
@@ -58,13 +98,24 @@ export default function TutorialStart({ profilText, kapitel, weitere = [], forts
           <button type="button" className="tut-zu" data-anker="tutorial.start-schliessen" aria-label={tt("Schließen")} title={tt("Schließen")}
             onClick={onSchliessen}>✕</button>
         </div>
-        <p className="tut-leitsatz" data-anker="tutorial.leitsatz">{tt("Dein Profil in fünf Minuten")}</p>
-        {profilText ? <p className="tut-profil" data-anker="tutorial.profil">{tt(profilText.name)}</p> : null}
+        <div className="tut-held">
+          <span className="tut-medaille" aria-hidden="true">{DROLE_IC[profil] || "🧑‍🔧"}</span>
+          <div className="tut-held-text">
+            <p className="tut-leitsatz" data-anker="tutorial.leitsatz">{tt("Dein Profil in fünf Minuten")}</p>
+            {profilText ? <p className="tut-profil" data-anker="tutorial.profil">{tt(profilText.name)}</p> : null}
+          </div>
+          {alle.length && stand.gemessen ? <Ring anteil={anteil} /> : null}
+        </div>
         {alle.length && stand.gemessen ? (
           <div className="tut-balken" aria-hidden="true"><span style={{ width: anteil + "%" }} /></div>) : null}
       </header>
       <div className="tut-blatt-koerper">
-        {zeilen.length ? <ul className="tut-beruf" data-anker="tutorial.beruf">{zeilen.map((z) => <li key={z}>{tt(z)}</li>)}</ul> : null}
+        {zeilen.length ? (
+          <ul className="tut-beruf tut-beruf-karten" data-anker="tutorial.beruf">
+            {zeilen.map((z, i) => <li key={z}><span className="tut-beruf-n" aria-hidden="true">{i + 1}</span><span>{tt(z)}</span></li>)}
+          </ul>) : null}
+        {alle.length && stand.gemessen && stand.gesehen >= stand.von ? (
+          <p className="tut-gratulation" data-anker="tutorial.alle-gesehen">🏅 {tt("Alle Kapitel gesehen. Du kennst dein Profil.")}</p>) : null}
         <p className="tut-hinweis" data-anker="tutorial.uebungssatz">
           {tt("Jedes Kapitel läuft im Übungsmodus mit Beispieldaten. Nichts wird gespeichert, niemand bekommt eine Meldung.")}
         </p>

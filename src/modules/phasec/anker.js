@@ -121,6 +121,11 @@ export const PHASEC_SCHIRME_ANKER = [
       nachGeste(zone("akte.audit-paket-aussage", "la phrase qui dit qu'un export réussi n'est pas un dossier complet"), "akte.audit-paket-vorbereiten"),
       geste("akte.audit-probe-starten", "lancer l'Audit-Probe sur la période de l'AKTE"),
       geste("akte.audit-paket-vorbereiten", "préparer le Nachweis-Paket et le télécharger"),
+      // 02.10.2026 · Wortlaut 368 (SMART v1 §6) — LA FIN DE CHANTIER, une section
+      // de l AKTE comme l Audit-Probe, donc sous le même préfixe. L écran de la
+      // chaîne qu elle ouvre a ses propres ancres (`kette.*`, modules/ketten).
+      zone("akte.abschluss-schirm", "la section « Abschluss der Baustelle » de l AKTE"),
+      geste("akte.abschluss-oeffnen", "ouvrir la chaîne de fin de chantier, ses cinq tâches et leurs oui"),
     ],
     rezept: [
       "Ouvrir un Kasten du Wochenplan, puis « Akte » : la zone akte.kopf porte « Akte » et un numéro, ou « zu ergänzen » — jamais un vide.",

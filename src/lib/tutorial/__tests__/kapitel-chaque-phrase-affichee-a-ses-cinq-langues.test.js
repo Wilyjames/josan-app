@@ -63,13 +63,20 @@ const LANGUES = ["fr", "en", "tr", "pl", "ro"];
  *  `MOTS_LEGITIMES` de la digue n337. Un mot nommé ne perd ses dents que sur
  *  lui-même ; toute ligne ajoutée ici porte son motif écrit.
  */
+// 02.10.2026 · Wortlaut 373 : la feuille affiche désormais le MODULE de chaque
+// chapitre, et deux noms de module sont des mots internationaux. « Profil »
+// s'écrit ainsi en français, en turc, en polonais et en roumain ; « Audit » en
+// français, en anglais et en roumain. Leurs traductions sont au dictionnaire et
+// valent exactement ce mot ; ce n'est pas un oubli. « Plan », nom du module du
+// Wochenplan, s'écrit aussi ainsi en anglais.
 const GLEICHLAUT = {
   // « Tutorial » est le mot employé tel quel dans ces trois langues.
-  fr: new Set(["Tutorial"]),
-  en: new Set(["Tutorial"]),
-  ro: new Set(["Tutorial"]),
+  fr: new Set(["Tutorial", "Profil", "Audit"]),
+  en: new Set(["Tutorial", "Audit", "Plan"]),
+  ro: new Set(["Tutorial", "Profil", "Audit"]),
+  tr: new Set(["Profil"]),
   // « Administrator » s'écrit de la même façon en polonais.
-  pl: new Set(["Administrator"]),
+  pl: new Set(["Administrator", "Profil"]),
 };
 const gleichlautErlaubt = (lg, t) => (GLEICHLAUT[lg] || new Set()).has(t);
 

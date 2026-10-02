@@ -60,6 +60,27 @@ const literalDa = (src, anker) =>
   src.includes(`data-anker="${anker}"`) || src.includes(`id="${anker}"`)
   || src.includes(`anker="${anker}"`);
 
+/** 02.10.2026 · UNE ANCRE POSÉE PAR UNE CONSTANTE EST PRÉSENTE, quand le JSX
+ *  écrit `data-anker={NOM}`, que NOM est importé d'un fichier du dépôt, et que
+ *  ce fichier l'exporte avec EXACTEMENT la valeur de l'ancre. C'est l'écriture
+ *  que le K2 du Datencenter impose à son hôte (`DC_PAKET_TOR`) pour qu'un
+ *  renommage ne se fasse jamais d'un seul côté ; ce banc la lisait comme une
+ *  absence. On ne devine rien : la constante est relue chez son producteur, et
+ *  une valeur différente reste une absence. */
+const parKonstante = (src, wirt, anker) => {
+  for (const m of src.matchAll(/data-anker=\{([A-Za-z_$][\w$]*)\}/g)) {
+    const name = m[1];
+    const imp = new RegExp("import\\s*\\{[^}]*\\b" + name + "\\b[^}]*\\}\\s*from\\s*[\"']([^\"']+)[\"']").exec(src);
+    if (!imp) continue;
+    const roh = join(RACINE, ...dirname(String(wirt)).split("/"), ...imp[1].split("/"));
+    const datei = existsSync(roh) ? roh : (existsSync(roh + ".js") ? roh + ".js" : null);
+    if (!datei) continue;
+    const wert = anker.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+    if (new RegExp("export\\s+const\\s+" + name + "\\s*=\\s*[\"']" + wert + "[\"']").test(readFileSync(datei, "utf8"))) return true;
+  }
+  return false;
+};
+
 /** Une ancre de GABARIT est présente quand le JSX construit le préfixe — les
  *  deux écritures de la maison, mesurées le 29.09 :
  *     data-anker={`ze-filter-${f.id}`}      (littéral de gabarit)
@@ -91,6 +112,14 @@ describe("REGISTRE DES ÉCRANS NÉS APRÈS L'ABBILDUNG · la forme", () => {
         fehlt.push(`${s.id} sans profil — on ne sait pas qui le joue`);
     }
     expect(fehlt).toEqual([]);
+  });
+
+  it("TÉMOIN — l'ancre par constante se lit chez son producteur, et une autre valeur reste une absence", () => {
+    const hote = "src/modules/datencenter/components/DatencenterView.jsx";
+    const src = quelle(hote);
+    expect(parKonstante(src, hote, "datencenter.nachweis-paket-tor")).toBe(true);
+    expect(parKonstante(src, hote, "datencenter.es-gibt-mich-nicht")).toBe(false);
+    expect(parKonstante('<div data-anker={UNBEKANNT}/>', hote, "datencenter.nachweis-paket-tor")).toBe(false);
   });
 
   it("les identifiants d'écran sont uniques", () => {
@@ -155,7 +184,7 @@ describe("REGISTRE DES ÉCRANS NÉS APRÈS L'ABBILDUNG · les ancres EXISTENT", 
           fehlt.push(`${s.id} · ${t.weg} · porte sans ancre : aucune recette ne peut l'ouvrir`);
         const src = quelle(t.wirt);
         if (!src) { fehlt.push(`${s.id} · hôte absent : ${t.wirt}`); continue; }
-        for (const a of t.anker || []) if (!literalDa(src, a))
+        for (const a of t.anker || []) if (!literalDa(src, a) && !parKonstante(src, t.wirt, a))
           fehlt.push(`${s.id} · ${t.weg} · ancre ${a} absente de ${t.wirt}`);
       }
     }
