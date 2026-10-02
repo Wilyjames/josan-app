@@ -12,10 +12,12 @@
 // ============================================================
 import { KAPITEL_MITARBEITER } from "./mitarbeiter.js";
 import { KAPITEL_EINSATZLEITER } from "./einsatzleiter.js";
+import { KAPITEL_UNTERKUNFT } from "./unterkunft.js";
 
 const REGISTER = Object.freeze({
   mitarbeiter: KAPITEL_MITARBEITER,
   einsatzleiter: KAPITEL_EINSATZLEITER,
+  unterkunft: KAPITEL_UNTERKUNFT,
 });
 
 /** Les seize profils : le nom, et le métier en trois lignes au plus. */

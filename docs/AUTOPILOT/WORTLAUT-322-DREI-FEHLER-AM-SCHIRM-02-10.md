@@ -155,3 +155,24 @@ La machine a choisi, elle a inscrit, elle a signé. L'examen reste à l'homme.
 
 Le semis a été retiré : rechargée, la démonstration ne porte plus aucune trace
 « P- ». Elle vit en mémoire seule, rien n'a été écrit nulle part.
+
+## La question laissée ouverte est TRANCHÉE — clause 341, le même jour
+
+Ce document disait, au chapitre « ce qui reste ouvert » : le relevé de distance
+fait depuis l'écran vit dans l'état du composant, jamais dans un magasin, donc
+le veilleur ne le verra jamais. Wilfrid a répondu « oui » : il s'enregistre.
+
+Il entre dans la matrice des distances et sa porte, avec sa source, son auteur
+et son heure, sous la garde du droit « plan ». Le tour ne géocode rien, il lit.
+Et la copie locale de l'écran suit désormais la même règle que la matrice : une
+estimation s'affiche, s'enregistre, et ne décide pas. Les deux ne peuvent plus
+se contredire sur le même dossier.
+
+Mesuré à l'écran, semis « P- », 24 dossiers sans distance : la matrice passe de
+0/890 à 1/890 d'un clic, le dossier quitte « Angaben fehlen » avec 66,5 km
+« BERECHNET », et le compte rendu du tour — qui n'a pas la copie de l'écran —
+cesse de nommer ce dossier parmi les injugeables tout en nommant ses
+vingt-trois jumeaux non relevés.
+
+Le défaut que ce document décrivait n'existe donc plus. Il reste écrit ici,
+parce qu'une question qui a été posée mérite qu'on sache qu'elle l'a été.
