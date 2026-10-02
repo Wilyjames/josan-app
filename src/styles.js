@@ -16260,8 +16260,64 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
  .ja-reiter>.ja-reit{width:100%;padding:0 var(--sp-2);text-align:center}
 }
 /* 3 . une phrase ne descend pas sous le plancher de lecture. */
-.jar-kz-q{font-size:var(--fs-xs)}
+.jar-kz-q{font-size:var(--fs-sm)}
 /* ---- fin S10 bis JOSAN-ASSISTENT ---- */
+
+/* ============================================================
+   S10 ter . 02.10.2026 - LE MEME ORDRE, TENU AUSSI AU BUREAU.
+
+   Ordre de Wilfrid, clause 353 : " Le module josan-assistant est tres
+   moche...rend ca harmonieux rafinné..corrige les tailles etc etc ".
+
+   CE QUE S10 bis A FAIT, ET OU IL S EST ARRETE. Il a remis la reponse devant
+   la salutation aux deux largeurs, et il a ramene l echelle a quatre crans
+   nets - mais son point 2 vit sous " @media (max-width:430px) ". AU BUREAU,
+   l echelle est donc restee a SEPT crans. Mesure a 1440 sur l ecran ouvert,
+   en comptant les elements qui portent du texte PROPRE :
+     22 px x2 . 19 px x1 . 17 px x2 . 15 px x19 . 13 px x9 . 12 px x22 . 11 px x1
+   Sept crans entre 11 et 22, dont deux ORPHELINS - un cran pour deux elements,
+   un cran pour un seul. C est ce que l oeil lit comme " plat " : non pas des
+   tailles fausses, mais trop de tailles voisines dont aucune ne dit un rang.
+
+   LE CRAN DE 17 PX PORTAIT CE QUI COMPTE LE MOINS, et c est le defaut meme
+   que S10 bis a nomme pour la salutation : .ja-start-t (" Dein Assistent fuer
+   das System ") et .ja-rueck-t (" War das hilfreich ? ") rendaient 17 px,
+   donc PLUS GROS que les phrases de la reponse a 15 px. Une sous-titre et une
+   question de service passaient devant ce qu on est venu lire. Ils reviennent
+   au corps du texte. Le refus et la demande de precision, eux, ne tombent pas
+   si bas : ils restent UN cran sous la reponse, pas deux, sinon un refus se
+   lit comme une note de bas de page.
+   .ja-ic NE BOUGE PAS : c est un pictogramme, pas du texte, et 17 px est sa
+   taille de dessin.
+
+   LA PHRASE DU COMPTEUR PASSE A --fs-sm, ET VOICI POURQUOI CE N EST PAS UN
+   REVIREMENT. S10 bis l avait montee de --t-mikro a --fs-xs pour la sortir du
+   sous-sol. Mais --fs-xs ne vaut pas la meme chose aux deux largeurs : 12 px
+   au telephone, ou " @media(max-width:640px) " releve le bas de l echelle, et
+   11 px au bureau, ou FS_SKALA fait foi. Le plancher de lecture n etait donc
+   atteint QU AU TELEPHONE, et la phrase restait a 11 px sur l ecran large.
+   --fs-sm vaut 12 au bureau et 13 au telephone : au-dessus du plancher des
+   deux cotes. Une taille se verifie chez les DEUX lecteurs de son jeton.
+
+   LES GRAISSES PASSENT DE QUATRE A TROIS. L ecran portait 400, 700, 800 et
+   900. Trois graisses GRASSES sur un meme ecran ne se distinguent pas a
+   l oeil : elles se brouillent. On garde 400 pour le second texte, 700 pour
+   ce qui est ferme, 900 pour les vrais accents - et .ja-kopf, devenu le plus
+   gros texte de l ecran, prend 900 avec son rang au lieu de rester a 800.
+
+   L ECHELLE DU BUREAU DEVIENT 22 / 19 / 15 / 13 / 12, et les deux orphelins
+   disparaissent. Aucune couleur neuve, aucun pixel en dur, aucun degrade :
+   les jetons de la charte seulement, donc le theme sombre suit sans une ligne.
+   AUCUN ACCENT GRAVE : styles.js est un GABARIT.
+   ============================================================ */
+/* 1 . le cran orphelin de 17 px rend sa place au corps du texte. */
+.ja-start-t,.ja-rueck-t{font-size:var(--fs-lg)}
+/* 1 bis . un refus reste UN cran sous la reponse, jamais deux. */
+.ja-art-refus .ja-kopf,.ja-art-praezisierung .ja-kopf{font-size:var(--fs-2xl)}
+/* 2 . trois graisses au lieu de quatre : 400 . 700 . 900. */
+.ja-reit,.ja-pille,.ja-btn,.ja-mehr,.ja-rueck-t{font-weight:700}
+.ja-kopf{font-weight:900}
+/* ---- fin S10 ter JOSAN-ASSISTENT ---- */
 
 /* ============================================================
    UK bis . 02.10.2026 - L UNTERKUNFT, UN CAS QUI TIENT A L ECRAN.
