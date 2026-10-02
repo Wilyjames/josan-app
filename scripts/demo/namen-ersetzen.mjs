@@ -46,10 +46,15 @@ const NUR_IM_VERBUND = new Set(["nami"]);
 function regeln() {
   const out = [];
   for (const [alt, neu] of PAARE) {
-    out.push([new RegExp("\\b" + alt + "\\b", "g"), neu]);
-    out.push([new RegExp("\\b" + alt.toUpperCase() + "\\b", "g"), neu.toUpperCase()]);
+    // Pas de `\b` : il tient le tiret bas pour une lettre (« _Daniel » restait),
+    // et « \tDaniel » dans une source colle le nom au « t » de l echappement.
+    // On borne par la CASSE : la forme a majuscule initiale ne continue pas en
+    // minuscule ; la forme capitale n est pas au milieu de capitales ; la forme
+    // minuscule n est pas au milieu de minuscules.
+    out.push([new RegExp(alt + "(?![a-zà-ÿ])", "g"), neu]);
+    out.push([new RegExp("(?<![A-Z])" + alt.toUpperCase() + "(?![A-Z])", "g"), neu.toUpperCase()]);
     const klein = alt.toLowerCase();
-    if (!NUR_IM_VERBUND.has(klein)) out.push([new RegExp("\\b" + klein + "\\b", "g"), neu.toLowerCase()]);
+    if (!NUR_IM_VERBUND.has(klein)) out.push([new RegExp("(?<![a-zà-ÿ])" + klein + "(?![a-zà-ÿ])", "g"), neu.toLowerCase()]);
   }
   out.push([/\b(fabian|franck)([-_.])nami\b/g, "fabian$2nack"]);
   return out;

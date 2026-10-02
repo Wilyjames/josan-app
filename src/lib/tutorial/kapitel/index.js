@@ -1,5 +1,5 @@
 // ============================================================
-//  TUTORIAL · LE REGISTRE DES CHAPITRES. (Wortlaut 346 et 347 ; concept,
+//  TUTORIAL · LE REGISTRE DES CHAPITRES. (Wortlaut 346 ; Wortlaut 347 ; concept,
 //  section 6.)
 //
 //  Un fichier par profil sous ce dossier, chacun écrit par la fenêtre qui

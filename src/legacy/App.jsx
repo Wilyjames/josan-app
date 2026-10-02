@@ -2943,7 +2943,7 @@ export default function App({account,onSignOut}={}){
     {tutAuftrag&&demoOn&&<TutorialLeiste onUebersicht={()=>tutOeffnen(null)}/>}
     {session&&<TutorialHost session={session} demoOn={demoOn} data={data} offen={!!tutOffen} sicht={tutOffen&&tutOffen.sicht}
       sprache={LANG} applyDemoRole={applyDemoRole} onOeffnen={tutOeffnen} onSchliessen={()=>setTutOffen(null)} toast={toast}
-      bereit={!(session.role==="ma"&&((data&&data.stammdaten&&data.stammdaten.mitarbeiter)||[]).some(m=>m.name===session.name&&!m.setupOk))}/>}
+      bereit={!(session.role==="ma"&&((data&&data.stammdaten&&data.stammdaten.mitarbeiter)||[]).some(m=>gleicherName(m.name,session.name)&&!m.setupOk))}/>}
     {demoOn&&!tutAuftrag&&<div className="demo-bar no-print">
       <span className="demo-badge">{tt("🎭 Demo")}</span>
       {/* 03.09.2026 (14 h) — LE DERNIER REPLI « master » DE App.jsx S'EN VA.

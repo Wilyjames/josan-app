@@ -94,8 +94,8 @@ describe("Szenario 5A — LN-Management : vider la liste, seul", () => {
       "③ Fabian est réclamé sur DEUX chantiers").toHaveLength(2);
     expect(await lnAnfrageRepository.fuerMitarbeiter(OMAR.id, OMAR.name),
       "④ le second Sakra aussi").toHaveLength(1);
-    const nFranck = await glockeMa(FABIAN.id);
-    expect(nFranck.some((x) => /Leistungsnachweis|LN/i.test(txt(x)))).toBe(true);
+    const nFabian = await glockeMa(FABIAN.id);
+    expect(nFabian.some((x) => /Leistungsnachweis|LN/i.test(txt(x)))).toBe(true);
 
     // ⑤ réclamer DEUX FOIS = relance, pas doublon
     await lnAnfrageRepository.anfordern({

@@ -15965,7 +15965,7 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
 .tut-halo{position:fixed;z-index:9601;border:3px solid var(--akzent);border-radius:var(--r-s);box-shadow:0 0 0 4px var(--akzent-weich);pointer-events:none;animation:tut-puls 1.6s ease-in-out infinite}
 .tut-halo-frei{border-style:dashed}
 .tut-vitre{position:fixed;z-index:9602;background:transparent}
-.tut-finger{position:fixed;z-index:9603;font-size:34px;line-height:1;pointer-events:none;transform:translate(-20%,10%);animation:tut-tipp 1.4s ease-in-out infinite}
+.tut-finger{position:fixed;z-index:9603;font-size:var(--fs-2xl);scale:1.5;line-height:1;pointer-events:none;transform:translate(-20%,10%);animation:tut-tipp 1.4s ease-in-out infinite}
 .tut-finger-wischen{animation-name:tut-wisch}
 .tut-finger-tut{animation-duration:.7s}
 @keyframes tut-puls{0%,100%{box-shadow:0 0 0 4px var(--akzent-weich)}50%{box-shadow:0 0 0 10px var(--akzent-weich)}}

@@ -164,7 +164,10 @@ describe("n°163 · KETTE — de la cloche au dictionnaire", () => {
     const lauf = (d) => { for (const e of readdirSync(d)) {
       const p = joinP(d, e);
       if (statSync(p).isDirectory()) { if (e !== "__tests__") lauf(p); }
-      else if (/\.jsx?$/.test(e)) {
+      // 02.10.2026 · Wortlaut 345 : un semis `<module>.demodata.js` ecrit des
+      // ENREGISTREMENTS de demonstration (le titre d un ecart, d une lecon) ;
+      // ce sont des saisies, comme celles d un utilisateur, pas des titres de cloche.
+      else if (/\.jsx?$/.test(e) && !/\.demodata\.js$/.test(e)) {
         const src = readFileSync(p, "utf8").replace(/^\s*\/\/.*$/gm, "");
         for (const m of src.matchAll(/titel:\s*"([^"]+)"/g)) alle.add(m[1]);
       } } };
