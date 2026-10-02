@@ -286,3 +286,20 @@ describe("KETTE · la démonstration que le Tutorial ouvre", () => {
     expect(STYLES).not.toMatch(/\.wm-grid\{grid-template-columns:minmax\(0,1fr\)/);
   });
 });
+
+// ------------------------------------------------------------
+//  KETTE · Wortlaut 357 — un vrai compte ne reste jamais enfermé.
+// ------------------------------------------------------------
+describe("KETTE · Wortlaut 357 : le rôle d'exercice se prend dans l'app, avant ses écrans de repli", () => {
+  const APP = fs.readFileSync(path.join(SRC, "legacy", "App.jsx"), "utf8");
+  it("l'effet qui pose le rôle vit dans App.jsx, et quitte le Tutorial s'il ne peut pas le poser", () => {
+    expect(APP).toMatch(/if\(rolle\)applyDemoRole\(rolle\);else tutorialBeenden\(\);/);
+    expect(APP.indexOf("if(rolle)applyDemoRole(rolle)")).toBeLessThan(APP.indexOf("const maOhneAkte="));
+  });
+  it("les écrans de repli portent la sortie : le bandeau du Tutorial est dans la bannière commune", () => {
+    expect(APP).toMatch(/tutAuftrag&&demoOn&&!session\?<TutorialLeiste onUebersicht=\{tutorialBeenden\}\/>/);
+  });
+  it("l'hôte se monte avec un ordre de mission, même sans session", () => {
+    expect(APP).toMatch(/\{\(session\|\|tutAuftrag\)&&<TutorialHost /);
+  });
+});

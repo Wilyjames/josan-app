@@ -503,7 +503,8 @@ import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel } from "../lib/vertrag.
 // Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
 import { setGlobalDemo, kuerzlichGeschrieben, antwortAnwenden } from "../lib/storage.js";
 import TutorialHost, { TutorialLeiste } from "../modules/tutorial/TutorialHost.jsx";
-import { tutorialAuftrag } from "../modules/tutorial/sitzung.js";
+import { tutorialAuftrag, tutorialBeenden } from "../modules/tutorial/sitzung.js";
+import { demoRolle as tutorialRolle } from "../lib/tutorial/welt.js";
 // n°370 — les trois champs de PAIE ne vivent plus dans `app:stammdaten` :
 // les cinq lectures les re-fusionnent, les trois écritures les en séparent.
 import { LOHNSAETZE_KEY, stammdatenLesen, stammdatenSchreiben, lohnsaetzeMerken, gemerkteLohnsaetze, verschmelzen } from "../lib/lohnsaetze.js";
@@ -934,6 +935,17 @@ export default function App({account,onSignOut}={}){
   const tutAuftrag=useMemo(()=>tutorialAuftrag(),[]);
   const[tutOffen,setTutOffen]=useState(null);
   const tutOeffnen=useCallback((sicht)=>setTutOffen({sicht:typeof sicht==="string"?sicht:null}),[]);
+  // 02.10.2026 · Wortlaut 357 — LE RÔLE D EXERCICE SE PREND ICI, PAS DANS L HÔTE.
+  // Mesuré dans la source après « le tutorial ne fonctionne pas sur le tel » :
+  // l hôte du Tutorial ne se montait que si une session existait. Or, dans le
+  // monde d exercice, un vrai compte Mitarbeiter n a PAS de session : sa fiche
+  // n est pas dans la démonstration, `maStartZiel` rend « keine_akte », et l
+  // écran de repli « Kein Mitarbeiter-Datensatz » sortait avant tout le reste,
+  // sans le bandeau du Tutorial, donc sans sortie. Un compte à plusieurs
+  // profils tombait de même sur la page du choix. L effet qui pose le rôle vit
+  // donc dans l app, au-dessus de ces écrans ; et si le rôle ne peut pas se
+  // poser, le Tutorial se quitte de lui-même au lieu d enfermer la personne.
+  const tutRolleRef=useRef(false);
   const setDemoMode=(on)=>{try{if(on)sessionStorage.setItem("josan_demo","1");else sessionStorage.removeItem("josan_demo");}catch{}location.reload();};
   // Démo : basculer vers n'importe quel rôle Dispo, un Mitarbeiter, ou l'onboarding d'un nouveau MA
   const applyDemoRole=(v)=>{setViewAsMa(null);setWelcome(null);
@@ -1221,6 +1233,13 @@ export default function App({account,onSignOut}={}){
     ablaufGemeldetRef.current=true;
     ablaufAmBootMelden(data.stammdaten).catch(e=>console.warn("[boot] Ablauf-Meldung",e));
   },[session,data]);
+
+  useEffect(()=>{
+    if(!tutAuftrag||!demoOn||!data||tutRolleRef.current)return;
+    tutRolleRef.current=true;
+    const rolle=tutorialRolle(tutAuftrag.profil,data.stammdaten&&data.stammdaten.mitarbeiter);
+    if(rolle)applyDemoRole(rolle);else tutorialBeenden();
+  },[data]);
 
   // Charge la DÉMO en local (interrupteur Master/Chefin, ou ?dev en local) — aucune écriture Supabase.
   useEffect(()=>{
@@ -2751,7 +2770,10 @@ export default function App({account,onSignOut}={}){
   // Wortlaut 42 : quand la démo globale est branchée, TOUT LE MONDE le voit.
   const demoBanner=demoGlobal?<div style={{position:"fixed",top:0,left:0,right:0,zIndex:9999,
     background:"#B45A1B",color:"#fff",textAlign:"center",fontWeight:700,fontSize:"var(--fs-md)",
-    padding:"4px 8px",letterSpacing:.5}}>🧪 {tt("GLOBALE DEMO — nichts hier zählt im echten Betrieb. Der Master schaltet sie im System-Health-Cockpit ab.")}</div>:null;
+    padding:"4px 8px",letterSpacing:.5}}>🧪 {tt("GLOBALE DEMO — nichts hier zählt im echten Betrieb. Der Master schaltet sie im System-Health-Cockpit ab.")}</div>
+    // Wortlaut 357 : dans le monde d exercice, CHAQUE écran porte la sortie, les
+    // écrans de repli compris (ils sortent avant le reste de l app).
+    :(tutAuftrag&&demoOn&&!session?<TutorialLeiste onUebersicht={tutorialBeenden}/>:null);
 
   const shared={onTutorial:tutOeffnen,data,wi,setWi,antraege,setAntraege,hinweise,setHinweise,conf,setConf,waState,setWaState,
     msgs,setMsgs,lohn,setLohn,fin,setFin,fuelwk,setFuelwk,lohnAb,setLohnAb,abschluss,setAbschluss,
@@ -2941,9 +2963,9 @@ export default function App({account,onSignOut}={}){
       </div></div></div>}
     {/* S88 : la version neuve s'annonce et ATTEND le mot de la personne. */}
     {tutAuftrag&&demoOn&&<TutorialLeiste onUebersicht={()=>tutOeffnen(null)}/>}
-    {session&&<TutorialHost session={session} demoOn={demoOn} data={data} offen={!!tutOffen} sicht={tutOffen&&tutOffen.sicht}
+    {(session||tutAuftrag)&&<TutorialHost session={session} demoOn={demoOn} data={data} offen={!!tutOffen} sicht={tutOffen&&tutOffen.sicht}
       sprache={LANG} applyDemoRole={applyDemoRole} onOeffnen={tutOeffnen} onSchliessen={()=>setTutOffen(null)} toast={toast}
-      bereit={!(session.role==="ma"&&((data&&data.stammdaten&&data.stammdaten.mitarbeiter)||[]).some(m=>gleicherName(m.name,session.name)&&!m.setupOk))}/>}
+      bereit={!!session&&!(session.role==="ma"&&((data&&data.stammdaten&&data.stammdaten.mitarbeiter)||[]).some(m=>gleicherName(m.name,session.name)&&!m.setupOk))}/>}
     {demoOn&&!tutAuftrag&&<div className="demo-bar no-print">
       <span className="demo-badge">{tt("🎭 Demo")}</span>
       {/* 03.09.2026 (14 h) — LE DERNIER REPLI « master » DE App.jsx S'EN VA.

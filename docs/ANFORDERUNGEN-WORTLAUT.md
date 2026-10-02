@@ -7462,3 +7462,8 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
 
 [→ (358) L'ÉTAT SE CONSIGNE DANS LE FICHIER DE REPRISE. Reçu le 02.10.2026 vers
    05h05 : docs/AUTOPILOT/REPRISE-2026-10-02.md.]
+
+« Corrige » « Corrige tt ensuite on va deployé »
+
+[→ (359) TOUT SE CORRIGE, PUIS ON DÉPLOIE. Reçu le 02.10.2026 vers 05h20 : le
+   Tutorial au téléphone d'abord (clause 357), puis une bascule.]

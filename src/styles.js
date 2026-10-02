@@ -15973,7 +15973,7 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
 @keyframes tut-wisch{0%,100%{transform:translate(40%,10%)}50%{transform:translate(-80%,10%)}}
 @media (prefers-reduced-motion:reduce){.tut-halo,.tut-finger{animation:none}}
 .tut-karte{position:fixed;z-index:9610;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 24px));display:flex;flex-direction:column;gap:var(--sp-2);
- padding:var(--sp-4);background:var(--flaeche);color:var(--tinte);border:var(--bd);border-radius:var(--r-m);box-shadow:var(--sh-3);max-height:60vh;overflow-y:auto}
+ padding:var(--sp-4);background:var(--flaeche);color:var(--tinte);border:var(--bd);border-radius:var(--r-m);box-shadow:var(--sh-3);max-height:60vh;max-height:60dvh;overflow-y:auto;overscroll-behavior:contain}
 .tut-karte-unten{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
 .tut-karte-oben{top:calc(12px + env(safe-area-inset-top,0px))}
 .tut-karte-mitte{top:50%;transform:translate(-50%,-50%)}
@@ -15993,7 +15993,7 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
 .tut-btn-stark{background:var(--akzent);border-color:var(--akzent);color:var(--akzent-tinte)}
 .tut-btn:focus-visible,.tut-rund:focus-visible,.tut-kap:focus-visible,.tut-leiste-b:focus-visible,.tut-tor:focus-visible{outline:none;box-shadow:var(--ring)}
 /* La page d accueil : une feuille sur tout l ecran. */
-.tut-blatt{position:fixed;z-index:9620;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;background:var(--flaeche-tief);color:var(--tinte)}
+.tut-blatt{position:fixed;z-index:9620;left:0;top:0;right:0;bottom:0;height:100dvh;display:flex;flex-direction:column;background:var(--flaeche-tief);color:var(--tinte)}
 .tut-blatt-kopf{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2);padding:calc(var(--sp-3) + env(safe-area-inset-top,0px)) var(--sp-4) var(--sp-3);background:var(--flaeche);border-bottom:var(--bd)}
 .tut-blatt-kopf>.tut-btn{flex:0 0 auto}
 .tut-blatt-t{flex:1 1 auto;min-width:min(100%,14ch);margin:0;font-size:var(--fs-2xl);line-height:1.25;font-weight:900;color:var(--tinte);overflow-wrap:break-word}

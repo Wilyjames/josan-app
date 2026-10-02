@@ -20,7 +20,7 @@ import TutorialStart from "./TutorialStart.jsx";
 import TutorialSpieler from "./TutorialSpieler.jsx";
 import { kapitelFuer, kapitelNach, PROFIL_TEXT } from "../../lib/tutorial/kapitel/index.js";
 import { fortschrittLesen, fortschrittMerken } from "../../lib/tutorial/lauf.js";
-import { auftragSetzen, demoRolle, profilVon, sichtAnker, schonAngeboten, angebotenMerken } from "../../lib/tutorial/welt.js";
+import { auftragSetzen, profilVon, sichtAnker, schonAngeboten, angebotenMerken } from "../../lib/tutorial/welt.js";
 import { sitzung, tutorialAuftrag, tutorialBeenden } from "./sitzung.js";
 
 const geraet = () => { try { return window.localStorage; } catch { return null; } };
@@ -49,28 +49,21 @@ function erstesMalHier() {
   } catch { return false; }
 }
 
-export default function TutorialHost({ session, demoOn, data, offen, sicht = null, sprache = "de", bereit = true, applyDemoRole, onOeffnen, onSchliessen, toast }) {
+export default function TutorialHost({ session, demoOn, data, offen, sicht = null, sprache = "de", bereit = true, onOeffnen, onSchliessen, toast }) {
   const auftrag = useMemo(() => tutorialAuftrag(), []);
   const profil = (auftrag && auftrag.profil) || profilVon(session);
   const kapitel = useMemo(() => kapitelFuer(profil), [profil]);
   const [fortschritt, setFortschritt] = useState(() => fortschrittLesen(geraet()));
   const [spielt, setSpielt] = useState(null);
-  const rolleGesetzt = useRef(false);
   const gestartet = useRef(false);
 
-  // Après le rechargement : prendre le rôle d'exercice, une fois.
-  useEffect(() => {
-    if (!auftrag || !demoOn || !data || rolleGesetzt.current) return;
-    const rolle = demoRolle(auftrag.profil, data.stammdaten && data.stammdaten.mitarbeiter);
-    if (!rolle) return;
-    rolleGesetzt.current = true;
-    applyDemoRole(rolle);
-  }, [auftrag, demoOn, data, applyDemoRole]);
+  // Le rôle d'exercice est pris par l'APP (Wortlaut 357) : il doit l'être avant
+  // ses écrans de repli, que cet hôte ne voit pas. Ici on attend la session.
 
   // Puis ouvrir la vue du chapitre, et lancer le lecteur. Sans chapitre dans
   // l'ordre, c'est la page d'accueil qui s'ouvre.
   useEffect(() => {
-    if (!auftrag || !demoOn || !data || gestartet.current) return undefined;
+    if (!auftrag || !demoOn || !data || !session || gestartet.current) return undefined;
     const k = auftrag.kapitel ? kapitelNach(auftrag.profil, auftrag.kapitel) : null;
     if (!k) { gestartet.current = true; onOeffnen(); return undefined; }
     const anker = sichtAnker(auftrag.profil, k.sicht);
@@ -87,7 +80,7 @@ export default function TutorialHost({ session, demoOn, data, offen, sicht = nul
       }
     }, 250);
     return () => clearInterval(t);
-  }, [auftrag, demoOn, data, onOeffnen]);
+  }, [auftrag, demoOn, data, session, onOeffnen]);
 
   // L'invitation de la première fois, une seule fois par appareil.
   useEffect(() => {
