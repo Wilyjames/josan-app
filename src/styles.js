@@ -16346,4 +16346,57 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
  .tbl .vw-ma-zeile>td{height:var(--tap)}
 }
 /* ---- fin UNE LOI ENONCEE EN ARITHMETIQUE ---- */
+
+/* ============================================================
+   27 . 02.10.2026 - LA CARTE DU TUTORIAL SE POSAIT SUR LA BARRE DU TELEPHONE.
+
+   Clause 357, Wilfrid : " Le tutorial ne fonctionne pas sur le tel..le
+   tutorial n est pas mobile responsive ". La production est revenue au paquet
+   de 04h14 a cause de cela.
+
+   CE QUI A ETE MESURE, a 375 px, chapitre " Den Wochenplan lesen " de
+   l Einsatzleitung, joue du premier pas au dernier :
+     pas 0   carte en HAUT     12 -> 232    la barre est libre
+     pas 1   carte en BAS     580 -> 800    elle couvre la barre
+     pas 2   carte en BAS     580 -> 800    elle couvre la barre
+     pas 3   carte en BAS     605 -> 800    elle couvre la barre
+     pas 4   carte en BAS     553 -> 800    elle couvre la barre
+     pas 5   carte en BAS     553 -> 800    elle couvre la barre
+     pas 6   carte en BAS     553 -> 800    elle couvre la barre
+     pas 7   carte au MILIEU  250 -> 562    la barre est libre
+   La barre de navigation du telephone (.mobbar) occupe 750 a 812. La carte
+   descendait donc a 800 et mordait CINQUANTE PIXELS dessus, sur six pas sur
+   huit. Elle passe devant, puisqu elle porte 9610 contre 40.
+
+   CE QUE CELA CASSE. La barre du bas porte les trois portes du telephone. Un
+   pas du tutorial qui demande d en toucher une montre une cible que la carte
+   recouvre : on voit le doigt dessine, on ne peut pas l atteindre. Et meme
+   quand le pas ne la demande pas, l ecran du telephone perd sa barre pendant
+   les trois quarts d un chapitre.
+
+   CE QUI N ETAIT PAS EN CAUSE, et il faut le dire pour que personne ne le
+   cherche deux fois : au banc de mesure, sur les huit pas, AUCUN bouton de la
+   carte n etait hors de l ecran, et chacun recevait bien le doigt
+   (elementFromPoint rend le bouton lui-meme). Le chapitre se joue de bout en
+   bout. Ce n est pas une impasse, c est une occultation.
+
+   LE REMEDE, et il emploie le jeton que la maison a deja pose pour cela.
+   --mobbar-raum nomme l encombrement de la barre ; le pied du
+   Baustellenkasten s en sert deja de la meme facon. La carte posee EN BAS se
+   leve donc au-dessus de la barre, zone sure comprise. Elle n est bornee
+   qu a la largeur ou la barre existe (430 px) : au-dela, la barre est cachee
+   et la carte reprend ses 12 px.
+
+   ET LA HAUTEUR EN vh, qui est le second soupcon du document de reprise.
+   60vh compte la hauteur du navigateur BARRE D ADRESSE COMPRISE : sur un vrai
+   telephone, la carte peut donc depasser ce qu on voit, ce qu aucun emulateur
+   ne montre. 60dvh compte ce qui est VISIBLE a l instant. La ligne en vh
+   reste juste en dessous pour les navigateurs qui ignorent dvh : celui qui
+   connait les deux garde la seconde.
+   ============================================================ */
+@media screen and (max-width:430px){
+ .tut-karte-unten{bottom:calc(var(--mobbar-raum) + var(--sp-2) + var(--sicher-unten))}
+}
+.tut-karte{max-height:60dvh}
+/* ---- fin LA CARTE DU TUTORIAL ET LA BARRE DU TELEPHONE ---- */
 `;
