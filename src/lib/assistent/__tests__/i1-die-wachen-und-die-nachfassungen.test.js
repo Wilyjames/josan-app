@@ -25,7 +25,7 @@
 import { describe, it, expect, beforeEach } from "vitest";
 import {
   WACHEN_KEY, WACHE_STAND, WACHE_STAENDE, WACHE_REFUS, WACHE_SATZ,
-  WACHE_GLOCKE_PRAEFIX, RELANCE_FRIST_STUNDEN, RELANCE_STUFEN,
+  WACHE_GLOCKE_PRAEFIX, WACHE_ZIEL, RELANCE_FRIST_STUNDEN, RELANCE_STUFEN,
   wachenLesen, wacheNeu, wacheMerken, wacheSetzen, wacheSchluessel,
   wachenPruefen, glockenFuerWachen, wachenGemeldet, relancen, marken,
 } from "../veille.js";
@@ -447,5 +447,47 @@ describe("③ Chaque phrase vit dans les cinq langues, avec ses marques", () => 
     const w = { ...wache(), gesehen: "LN da", am: JETZT };
     const [g] = glockenFuerWachen([w], { an: "dispo:ln" });
     for (const lg of LANGUES) expect(auto[lg][g.titel], lg).toBeTruthy();
+  });
+});
+
+// ------------------------------------------------------------
+//  ④ OÙ LA CLOCHE MÈNE — et les deux mondes de la maison.
+//
+//  Né d'un rouge de la chaîne du 02.10 : j'avais écrit un onglet « assistent »
+//  qui n'existe pas, et le bouton « Öffnen » aurait ouvert un écran blanc.
+//  Les deux cibles existent, dans deux espaces de noms que le banc
+//  `interaktion.notif-ziele-existent` distingue expressément ; cette couche
+//  pure ne sait pas lequel vaut, l'hôte le sait.
+// ------------------------------------------------------------
+describe("④ La cloche mène où l'hôte dit, jamais où j'ai deviné", () => {
+  const entre = () => ({ ...wache(), gesehen: "LN da", am: JETZT });
+
+  it("sans cible donnée, elle mène à l'onglet du Mitarbeiter", () => {
+    const [g] = glockenFuerWachen([entre()], { an: "dispo:ln" });
+    expect(g.ziel.tab).toBe("heute");
+    expect(g.ziel.bereich).toBe("wachen");
+  });
+
+  it("l'hôte peut l'envoyer dans le monde de la DISPOSITION", () => {
+    const [g] = glockenFuerWachen([entre()],
+      { an: "dispo:ln", ziel: WACHE_ZIEL.DISPOSITION });
+    expect(g.ziel.view).toBe("assistent");
+    expect(g.ziel.tab, "les deux mondes ne se mélangent pas").toBe(undefined);
+  });
+
+  it("et la veille reste nommée dans la cible, quel que soit le monde", () => {
+    for (const z of [WACHE_ZIEL.MITARBEITER, WACHE_ZIEL.DISPOSITION]) {
+      const [g] = glockenFuerWachen([entre()], { an: "x", ziel: z });
+      expect(g.ziel.wache).toBeTruthy();
+    }
+  });
+
+  it("LES DEUX CIBLES NE SONT PAS LE MÊME MOT, et aucune n'est inventée", () => {
+    // Le banc de la maison juge leur existence sur App.jsx ; ici on tient
+    // seulement qu'elles sont distinctes et qu'elles ne se mélangent pas.
+    expect(WACHE_ZIEL.MITARBEITER.tab).toBeTruthy();
+    expect(WACHE_ZIEL.DISPOSITION.view).toBeTruthy();
+    expect(WACHE_ZIEL.MITARBEITER.view).toBe(undefined);
+    expect(WACHE_ZIEL.DISPOSITION.tab).toBe(undefined);
   });
 });

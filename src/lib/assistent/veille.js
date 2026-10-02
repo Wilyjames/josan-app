@@ -235,6 +235,27 @@ export function wachenPruefen({ wachen = null, beobachtungen = null, jetzt = nul
     am: quand };
 }
 
+/** OÙ LA CLOCHE DOIT MENER — et les DEUX mondes de la maison.
+ *
+ *  02.10 : j'avais écrit `{ tab: "assistent" }`, un onglet qui n'existe
+ *  pas. Le banc `interaktion.notif-ziele-existent` l'a pris dans la chaîne
+ *  de la fenêtre 1 : le bouton « Öffnen » aurait ouvert un écran BLANC, et
+ *  une cloche qui invite à réagir refermait la porte. J'avais inventé un
+ *  nom au lieu de le lire chez son producteur.
+ *
+ *  EN LE RÉPARANT, j'ai trouvé mieux qu'un bouchon : les deux cibles
+ *  existent, dans DEUX espaces de noms que le banc de la maison distingue
+ *  expressément. L'application du Mitarbeiter a l'onglet « heute » ; la
+ *  Disposition a la vue « assistent » (le Josan-Assistent et son volet des
+ *  veilles). La cible juste dépend donc de QUI reçoit — et cette couche
+ *  pure ne le sait pas. C'est l'hôte qui le sait, et c'est lui qui la
+ *  passe ; le défaut reste l'onglet du Mitarbeiter, pour que rien ne
+ *  régresse là où la cloche fonctionne déjà. */
+export const WACHE_ZIEL = Object.freeze({
+  MITARBEITER: Object.freeze({ tab: "heute" }),
+  DISPOSITION: Object.freeze({ view: "assistent" }),
+});
+
 /** Le préfixe des cloches des veilles. L'hôte émet ET retire sous ce préfixe,
  *  et il ne touche qu'à ses propres avis. */
 export const WACHE_GLOCKE_PRAEFIX = "assistent-wache:";
@@ -247,19 +268,23 @@ export const WACHE_GLOCKE_PRAEFIX = "assistent-wache:";
  *
  *  L'identifiant est DÉTERMINISTE : le même fait ne sonne pas deux fois,
  *  même si le tour repasse. */
-export function glockenFuerWachen(eingetreten = [], { an = "" } = {}) {
+export function glockenFuerWachen(eingetreten = [], { an = "", ziel = null } = {}) {
+  const wohin = ziel && typeof ziel === "object" ? ziel : WACHE_ZIEL.MITARBEITER;
   return (Array.isArray(eingetreten) ? eingetreten : [])
     .filter((w) => w && w.gemeldet !== true)
     .map((w) => ({
       id: `${WACHE_GLOCKE_PRAEFIX}${txt(w.id)}`,
       an: txt(an) || txt(w.an) || "",
       typ: "assistent_wache_eingetreten",
-      prioritaet: "mittel",
+      // « mittel » n est pas un niveau : prioKlasse ne connait que
+      // kritisch, wichtig/hoch, et info pour le reste. Une veille qu on a
+      // demandee se dit, elle ne crie pas.
+      prioritaet: "info",
       titel: "Deine Wache ist eingetreten",
       text: [txt(w.text), txt(w.gesehen)].filter(Boolean).join(" — "),
       // 02.10.2026 : l onglet « assistent » n existe pas ; le champ de l assistant
       // vit sur l onglet « heute » (le banc des cibles de cloche l a relevé).
-      ziel: { tab: "heute", bereich: "wachen", wache: txt(w.id) },
+      ziel: { ...wohin, bereich: "wachen", wache: txt(w.id) },
     }));
 }
 
