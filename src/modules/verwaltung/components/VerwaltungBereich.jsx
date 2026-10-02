@@ -376,7 +376,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
 
       {/* --- n°70 : l'UNTERLAGENKASTEN du Mitarbeiter choisi — tout est
            rangé, documenté, avec l'Ablaufdatum. --- */}
-      <section className="sec">
+      <section className="sec" data-anker="verwaltung.unterlagenkasten">
         <div className="sec-h"><span className="sec-n">🗄️</span>
           <span className="sec-t">{tt("UNTERLAGENKASTEN — JE MITARBEITER")}</span>
           <span className="grow" />
@@ -386,7 +386,7 @@ function DokumenteTab({ vw, mitarbeiter, toast, einstellungen, akteur, rolle = "
             {/* S21 (05.09) : la premiere entree n'est PLUS un homme — un
                 tiroir de Personalakte se choisit, il ne s'herite pas de
                 l'ordre alphabetique. */}
-            <select className="inp w-text" value={maId} onChange={(e) => setMaId(e.target.value)}>
+            <select className="inp w-text" data-anker="verwaltung.ma-wahl" value={maId} onChange={(e) => setMaId(e.target.value)}>
               <option value="">{tt("— Mitarbeiter wählen —")}</option>
               {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
             </select>
@@ -456,7 +456,7 @@ function MaDokUebersicht({ vw, mitarbeiter, gesperrt, maId, setMaId }) {
   };
 
   return (
-    <section className="sec">
+    <section className="sec" data-anker="verwaltung.uebersicht">
       <div className="sec-h"><span className="sec-n">📊</span>
         <span className="sec-t">{tt("ÜBERSICHT — ALLE MITARBEITER × DOKUMENTTYPEN")}</span></div>
       <div className="sec-b">
@@ -478,7 +478,7 @@ function MaDokUebersicht({ vw, mitarbeiter, gesperrt, maId, setMaId }) {
                 entrées (clic, Entrée, Espace) ; l'Espace ne fait plus défiler la
                 page quand la ligne a le focus. */}
             {zeilen.map(({ ma, jeTyp }) => (
-              <tr key={ma.id} className={"vw-ma-zeile" + (ma.id === maId ? " on" : "")}
+              <tr key={ma.id} data-anker="verwaltung.uebersicht.zeile" className={"vw-ma-zeile" + (ma.id === maId ? " on" : "")}
                 role="button" tabIndex={0}
                 onClick={() => setMaId(ma.id)}
                 onKeyDown={(e) => {
@@ -489,7 +489,7 @@ function MaDokUebersicht({ vw, mitarbeiter, gesperrt, maId, setMaId }) {
                     vivent dans une rangee flex (.ma-dok-name), le jeton garde sa forme de chip. */}
                 <td className="b"><span className="ma-dok-name"><span>👤 {ma.name}</span>
                   {gesperrtJeMa.has(ma.id)
-                    && <span className="kf-chip rot">{sperrChipText(gesperrtJeMa.get(ma.id))}</span>}</span></td>
+                    && <span className="kf-chip rot" data-anker="verwaltung.uebersicht.gesperrt">{sperrChipText(gesperrtJeMa.get(ma.id))}</span>}</span></td>
                 {vw.dokumentTypen.map((t) => <td key={t.id}>{zelle(jeTyp.get(t.id))}</td>)}
               </tr>))}
             {!zeilen.length && <tr><td colSpan={1 + vw.dokumentTypen.length} className="fns">{tt("Keine Mitarbeiter.")}</td></tr>}
@@ -1073,11 +1073,11 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRue
             deja rempli et que le type vise n'existait pas dans la liste :
             l'operateur croyait poser un Sicherungsposten-Schein. Un type qui
             vient de l'ordre du catalogue n'est pas un type choisi. */}
-        {!form && <button className="btn-ghost sm" onClick={() => setForm({ typId: "", ausgestelltAm: "", ablaufAm: "", notiz: "" })}>＋ {tt("Dokument hinzufügen")}</button>}
+        {!form && <button className="btn-ghost sm" data-anker="verwaltung.dokument-neu" onClick={() => setForm({ typId: "", ausgestelltAm: "", ablaufAm: "", notiz: "" })}>＋ {tt("Dokument hinzufügen")}</button>}
       </div>
 
       {form && (
-        <div className="kf-item blau" style={{ marginBottom: 10 }}>
+        <div className="kf-item blau" data-anker="verwaltung.dokument-form" style={{ marginBottom: 10 }}>
           <div className="fp-form">
             <label className="lbl">{tt("Dokumenttyp")} *
               <select className="inp" value={form.typId} onChange={(e) => setForm({ ...form, typId: e.target.value })}>
@@ -1102,7 +1102,7 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRue
                 mot, et la garde du double-clic ne se dilue pas dans une
                 seconde condition. Le refus du type manquant vit dans
                 `speichernDok`, avant l'ecriture — c'est la qu'il compte. */}
-            <button className="btn-prim fp-einst-btn" onClick={speichernDok} disabled={dokBusy}>{tt("Speichern")}</button>
+            <button className="btn-prim fp-einst-btn" data-anker="verwaltung.dokument-speichern" onClick={speichernDok} disabled={dokBusy}>{tt("Speichern")}</button>
             <button className="btn-ghost sm" onClick={() => setForm(null)}>{tt("Abbrechen")}</button>
           </div>
         </div>
@@ -1111,7 +1111,7 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRue
       {!docs.length && <div className="empty vw-leer"><span className="empty-ic">📄</span>{tt("Noch keine Dokumente für diesen Mitarbeiter.")}</div>}
       <div className="kf-liste">
         {docs.map((d) => (
-          <div key={d.id} className={"kf-item " + statusInfo(d.status).farbe}>
+          <div key={d.id} data-anker="verwaltung.dokument" className={"kf-item " + statusInfo(d.status).farbe}>
             <div className="kf-item-h">
               <b className="kf-item-t">{istMedizinisch(d.kategorie) ? "🔒 " : "📄 "}{d.typName}</b>
               {/* 11.09.2026 — LA PASTILLE DIT POUR QUOI. Un homme peut porter
@@ -1126,7 +1126,7 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRue
                 ⚠ {tt("Voraussetzung")}
                 {!d.pflichtFuerAlle && (d.fuerFunktionen || []).length
                   ? " · " + d.fuerFunktionen.map(funktionsKuerzel).join(", ") : ""}</span>}
-              <StatusChip status={d.status} tage={d.tage} />
+              <span data-anker="verwaltung.dokument.status"><StatusChip status={d.status} tage={d.tage} /></span>
               <span className="grow" />
               {!istMedizinisch(d.kategorie) && <button className="linkbtn no-print" onClick={() => setForm({ ...d })}>✎</button>}
               <button className="linkbtn no-print" onClick={() => loeschen(d.id)}>🗑</button>
@@ -1145,8 +1145,8 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRue
                   {d.pruefung && d.pruefung.wer ? ` · ${d.pruefung.wer} · ${berlinZeit(d.pruefung.am)}` : ""}</span>
                 <span className="grow" />
                 <span className="no-print">
-                  {pr !== "geprueft" && <button className="linkbtn" onClick={() => pruefen(d, "geprueft")}>✓ {tt("geprüft")}</button>}
-                  {pr !== "unklar" && <button className="linkbtn" onClick={() => pruefen(d, "unklar")}>? {tt("unklar")}</button>}
+                  {pr !== "geprueft" && <button className="linkbtn" data-anker="verwaltung.dokument-geprueft" onClick={() => pruefen(d, "geprueft")}>✓ {tt("geprüft")}</button>}
+                  {pr !== "unklar" && <button className="linkbtn" data-anker="verwaltung.dokument-unklar" onClick={() => pruefen(d, "unklar")}>? {tt("unklar")}</button>}
                   {pr !== "ungueltig" && <button className="linkbtn warn" onClick={() => pruefen(d, "ungueltig")}>✕ {tt("ungültig")}</button>}
                 </span>
               </div>); })()}

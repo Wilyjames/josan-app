@@ -245,7 +245,10 @@ describe("KETTE · chaque chapitre du dépôt tient debout", () => {
     for (const p of Object.keys(DROLE_LABEL)) expect(PROFIL_TEXT[p].name, p).toBe(DROLE_LABEL[p]);
   });
   it("un profil sans chapitre rend une liste VIDE, jamais null", () => {
-    expect(kapitelFuer("lohn")).toEqual([]);
+    // 02.10.2026 · Wortlaut 373 : tous les profils de la matrice ont désormais des
+    // chapitres (les leurs, puis le Kompass et l assistant) ; la règle se tient
+    // sur un profil qui n existe pas.
+    expect(kapitelFuer("es-gibt-mich-nicht")).toEqual([]);
     expect(kapitelFuer(null)).toEqual([]);
   });
   it("les six langues : zéro phrase manquante", async () => {

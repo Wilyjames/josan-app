@@ -498,7 +498,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             const hatSoll = Object.values(p.sollStunden || {}).some((v) => v != null && v !== "");
             const abwH = hatSoll ? pIst.gesamtStunden - sollH : null;
             return (
-              <div key={p.id} className={"kf-item klickbar " + (STUFE_FARBE[pStand.stufe] || "grau")}
+              <div key={p.id} data-anker="projekte.projekt" className={"kf-item klickbar " + (STUFE_FARBE[pStand.stufe] || "grau")}
                 onClick={() => setOffenId(p.id)} role="button" tabIndex={0}
                 onKeyDown={(e) => e.key === "Enter" && setOffenId(p.id)}>
                 <div className="kf-item-h">
@@ -638,7 +638,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
     <div className="kf-lt stk">
       <section className="sec">
         <div className="sec-h"><span className="sec-n">📁</span>
-          <span className="sec-t">{projekt.titel || projekt.pnr}</span>
+          <span className="sec-t" data-anker="projekte.titel">{projekt.titel || projekt.pnr}</span>
           {/* Les trois boutons de l'en-tête dans UNE rangée `.sec-act` +
               `.kf-lt-akt` : une seule gouttière, un seul retour à la ligne,
               plus trois marges en pixels qui ne s'accordaient pas (10 / 6 / 6). */}
@@ -661,7 +661,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             <button className="btn-ghost sm danger"
               onClick={projektLoeschen}>🗑 {tt("Löschen")}</button>
           )}
-          <button className="btn-ghost sm" onClick={() => { setOffenId(null); setAufgeklappt(null); }}>← {tt("Alle Projekte")}</button>
+          <button className="btn-ghost sm" data-anker="projekte.zurueck" onClick={() => { setOffenId(null); setAufgeklappt(null); }}>← {tt("Alle Projekte")}</button>
           </div></div>
         </div>
         <div className="sec-b">
@@ -751,7 +751,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
       {/* ---- n°112 : LES BAUSTELLEN DU PROJET — Vorschläge + main ---- */}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">🛠</span>
-          <span className="sec-t">{tt("BAUSTELLEN DES PROJEKTS")}</span></div>
+          <span className="sec-t" data-anker="projekte.baustellen">{tt("BAUSTELLEN DES PROJEKTS")}</span></div>
         <div className="sec-b">
           {/* Ce qui est rattaché : les numéros et les noms — retirables. */}
           <div className="uk-fakten">
@@ -796,7 +796,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
 
       {/* ---- LE SOLL, einstellbar en détail ---- */}
       <section className="sec">
-        <div className="sec-h"><span className="sec-n">🎯</span><span className="sec-t">{tt("SOLL — WAS DER KUNDE BESTELLT HAT")}</span></div>
+        <div className="sec-h"><span className="sec-n">🎯</span><span className="sec-t" data-anker="projekte.soll">{tt("SOLL — WAS DER KUNDE BESTELLT HAT")}</span></div>
         <div className="sec-b">
           <div className="fgrid no-print">
             <label>{tt("Budget (€, vom Kunden)")}
@@ -881,7 +881,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
       <section className="sec">
         <div className="sec-h"><span className="sec-n">📈</span>
           {/* n°89 (a) : le même en-tête portait la même contradiction. */}
-          <span className="sec-t">{tt("VERLAUF")} — <IstKopf ist={ist} /> · {euro(ist.verbraucht)}</span>
+          <span className="sec-t" data-anker="projekte.verlauf">{tt("VERLAUF")} — <IstKopf ist={ist} /> · {euro(ist.verbraucht)}</span>
           <div className="sec-act no-print"><div className="pj-tabs">
             {[["kw", "KW"], ["monat", tt("Monat")], ["jahr", tt("Jahr")]].map(([k, l]) => (
               <button key={k} className={ansicht === k ? "on" : ""} onClick={() => { setAnsicht(k); setAufgeklappt(null); }}>{l}</button>))}
@@ -923,7 +923,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
       {/* ---- Les CANDIDATS de la machine ---- */}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">💡</span>
-          <span className="sec-t">{tt("NACHTRAG-KANDIDATEN — DIE MASCHINE ERKENNT, DER MENSCH ENTSCHEIDET")} ({kandidaten.length})</span></div>
+          <span className="sec-t" data-anker="projekte.nachtrag-kandidaten">{tt("NACHTRAG-KANDIDATEN — DIE MASCHINE ERKENNT, DER MENSCH ENTSCHEIDET")} ({kandidaten.length})</span></div>
         {/* §9.3 — les détections que la comparaison au Soll ne peut PAS voir :
             du monde en plus, une prolongation, un changement demandé par le
             client, un véhicule ou un hébergement de plus. Elles complètent
@@ -975,7 +975,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                 <label className="f2">{tt("Begründung (kommt ins Dokument)")}
                   <input className="inp" value={begruendung[k.ref] || ""}
                     onChange={(e) => setBegruendung({ ...begruendung, [k.ref]: e.target.value })} /></label>
-                <div className="fakt"><button className="btn-dark" onClick={() => erfassen(k)}>⚖ {tt("Als Nachtrag erfassen")}</button></div>
+                <div className="fakt"><button className="btn-dark" data-anker="projekte.nachtrag-erfassen" onClick={() => erfassen(k)}>⚖ {tt("Als Nachtrag erfassen")}</button></div>
               </div>}
             </div>))}
           </div>
@@ -985,7 +985,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
       {/* ---- Les Nachträge erfasst : le circuit + le PDF ---- */}
       <section className="sec">
         <div className="sec-h"><span className="sec-n">⚖</span>
-          <span className="sec-t">{tt("NACHTRÄGE")} ({projektNachtraege.length})</span>
+          <span className="sec-t" data-anker="projekte.nachtraege">{tt("NACHTRÄGE")} ({projektNachtraege.length})</span>
           {/* §9.3 — ce qui est acquis, ce qui est encore en jeu, et ce qui
               dort depuis trop longtemps. Un Nachtrag oublié en « erfasst »
               est une prestation offerte au client. */}
@@ -1072,9 +1072,9 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                   </label>
                 )}
                 <div className="kf-lt-akt no-print">
-                  <button className="btn-ghost sm" onClick={() => pdf(n)}>📄 {tt("PDF (für den Kunden)")}</button>
+                  <button className="btn-ghost sm" data-anker="projekte.nachtrag-pdf" onClick={() => pdf(n)}>📄 {tt("PDF (für den Kunden)")}</button>
                   {darfSchreiben && naechste.map((s) => (
-                    <button key={s} className="btn-ghost sm" onClick={() => statusSetzen(n, s)}>→ {tt(AKTION_LABEL[s] || s)}</button>))}
+                    <button key={s} className="btn-ghost sm" data-anker="projekte.nachtrag-status" onClick={() => statusSetzen(n, s)}>→ {tt(AKTION_LABEL[s] || s)}</button>))}
                 </div>
                 {/* Et une fois décidé, le motif se LIT — sinon on l'aurait
                     écrit pour un journal que personne n'ouvre. */}

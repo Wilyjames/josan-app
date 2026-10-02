@@ -15,13 +15,25 @@ import { KAPITEL_EINSATZLEITER } from "./einsatzleiter.js";
 import { KAPITEL_UNTERKUNFT } from "./unterkunft.js";
 import { KAPITEL_QM } from "./qm.js";
 import { KAPITEL_STATISTIKER } from "./statistiker.js";
+// 02.10.2026 · Wortlaut 373 : les profils qui n avaient pas de chapitre.
+import { KAPITEL_LNB } from "./lnb.js";
+import { KAPITEL_LOHN } from "./lohn.js";
+import { KAPITEL_VERWALTUNG } from "./verwaltung.js";
+import { KAPITEL_PROJEKTMANAGER } from "./projektmanager.js";
+import { gemeinsameKapitel } from "./gemeinsam.js";
 
-const REGISTER = Object.freeze({
+/** Les chapitres PROPRES à chaque profil. Le registre y ajoute les chapitres
+ *  communs du bureau (le Kompass, le Josan-Assistent : `gemeinsam.js`). */
+const EIGENE = Object.freeze({
   mitarbeiter: KAPITEL_MITARBEITER,
   einsatzleiter: KAPITEL_EINSATZLEITER,
   unterkunft: KAPITEL_UNTERKUNFT,
   qm: KAPITEL_QM,
   statistiker: KAPITEL_STATISTIKER,
+  lnb: KAPITEL_LNB,
+  lohn: KAPITEL_LOHN,
+  verwaltung: KAPITEL_VERWALTUNG,
+  projektmanager: KAPITEL_PROJEKTMANAGER,
 });
 
 /** Les seize profils : le nom, et le métier en trois lignes au plus. */
@@ -45,6 +57,13 @@ export const PROFIL_TEXT = Object.freeze({
 });
 
 export const PROFILE = Object.freeze(Object.keys(PROFIL_TEXT));
+
+// 02.10.2026 · Wortlaut 373 : chaque profil du bureau reçoit, APRÈS les siens, les
+// deux chapitres communs. Le Mitarbeiter n a ni Kompass ni assistant de bureau :
+// sa Mappe et son onglet « Heute » ont leurs propres chapitres.
+const REGISTER = Object.freeze(Object.fromEntries(PROFILE.map((p) => [p, Object.freeze([
+  ...(EIGENE[p] || []), ...(p === "mitarbeiter" ? [] : gemeinsameKapitel(p)),
+])])));
 
 /** Les chapitres d'un profil, dans l'ordre de sa journée. Jamais `null` : un
  *  profil sans chapitre rend une liste vide, et l'écran le dit. */

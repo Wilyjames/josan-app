@@ -16111,7 +16111,7 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
    montre ses etapes en points ; la fin a sa medaille. Rien qu avec les jetons :
    aucune couleur en dur, aucun degrade, aucun texte sous 12 px. */
 .tut-held{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-3);margin-top:var(--sp-3);min-width:0}
-.tut-medaille{flex:0 0 auto;width:64px;height:64px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-size:30px;line-height:1;border:2px solid var(--nacht-gold);background:rgba(255,255,255,.04);box-shadow:0 0 0 4px rgba(194,154,75,.18),inset 0 0 0 1px rgba(255,255,255,.08)}
+.tut-medaille{flex:0 0 auto;width:64px;height:64px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-size:var(--fs-5xl);line-height:1;border:2px solid var(--nacht-gold);background:rgba(255,255,255,.04);box-shadow:0 0 0 4px rgba(194,154,75,.18),inset 0 0 0 1px rgba(255,255,255,.08)}
 .tut-held-text{flex:1 1 12ch;min-width:0}
 .tut-held .tut-leitsatz{margin:0}
 .tut-ring{position:relative;flex:0 0 auto;width:56px;height:56px;display:inline-flex;align-items:center;justify-content:center}
@@ -16133,7 +16133,7 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
 .tut-kap:hover{transform:translateY(-1px);box-shadow:var(--sh-2)}
 @media (prefers-reduced-motion:reduce){.tut-kap:hover{transform:none}}
 .tut-kap-ic{position:relative;flex:0 0 auto;width:52px;height:52px;display:inline-flex;align-items:center;justify-content:center;border-radius:var(--r-m);background:var(--tut-ton-fl,var(--akzent-weich))}
-.tut-kap-zeichen{font-size:26px;line-height:1}
+.tut-kap-zeichen{font-size:var(--fs-4xl);line-height:1}
 .tut-kap-ic>.tut-kap-rang{position:absolute;right:-6px;bottom:-6px;width:24px;height:24px;border-radius:50%;border:1px solid var(--tut-ton,var(--akzent));background:var(--flaeche);color:var(--tinte);font-size:var(--fs-sm);font-weight:900}
 .tut-kap-modul{font-size:var(--fs-sm);font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--tx-muted)}
 .tut-kap-lernt{font-size:var(--fs-md);line-height:1.45;font-style:italic;color:var(--tx-body);overflow-wrap:break-word}
@@ -16146,7 +16146,7 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
 .tut-punkte>i.an{background:var(--akzent)}
 .tut-geste{align-self:flex-start;display:inline-flex;align-items:center;gap:6px;padding:4px var(--sp-2);border-radius:var(--r-voll);background:var(--akzent-weich);color:var(--akzent-tx);font-size:var(--fs-sm);font-weight:800;letter-spacing:.06em;text-transform:uppercase}
 .tut-ende-kopf{display:flex;align-items:center;gap:var(--sp-3);min-width:0}
-.tut-ende-medaille{flex:0 0 auto;width:56px;height:56px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-size:28px;line-height:1;background:var(--akzent-weich);box-shadow:0 0 0 4px rgba(194,154,75,.18)}
+.tut-ende-medaille{flex:0 0 auto;width:56px;height:56px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-size:var(--fs-4xl);line-height:1;background:var(--akzent-weich);box-shadow:0 0 0 4px rgba(194,154,75,.18)}
 .tut-ende-text{flex:1 1 auto;min-width:0}
 .tut-ende-geschafft{margin:0;font-size:var(--fs-sm);font-weight:900;letter-spacing:.16em;text-transform:uppercase;color:var(--akzent-tx)}
 .tut-ende-block{padding:var(--sp-3);border-radius:var(--r-m);background:var(--flaeche-tief)}

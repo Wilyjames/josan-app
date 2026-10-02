@@ -476,7 +476,7 @@ export default function AssistentFrage({
         gross ? (
           <div className="ja-chips ja-beispiele" data-anker="assistent.beispiele">
             {liste.filter((id) => FRAGEN[id]).map((id) => (
-              <button key={id} type="button" className="ja-chip" onClick={() => stellen(tt(FRAGEN[id].beispiel))}>
+              <button key={id} type="button" className="ja-chip" data-anker="assistent.beispiel" onClick={() => stellen(tt(FRAGEN[id].beispiel))}>
                 {tt(FRAGEN[id].beispiel)}
               </button>
             ))}
