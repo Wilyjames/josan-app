@@ -2638,7 +2638,7 @@ export function seedeDemoKraftstoff(weeks, jetzt = new Date()) {
     createdAt: vor(30), clientRequestId: "demo-kf-5" };
 
   // ---- Prüfung : Beleg eingereicht avec ÉCART saisie MA ↔ OCR ----
-  sSet("file:kfd-demo-6", { name: "tankbeleg_teddy.png", type: "image/png", data: DEMO_PNG });
+  sSet("file:kfd-demo-6", { name: "tankbeleg_timon.png", type: "image/png", data: DEMO_PNG });
   const a6 = { id: "kfa-demo-6", maId: "timon-neuber", name: "Timon Neuber",
     schichtId: null, schichtInfo: null,
     besonderheit: true, besonderheitGrund: "Ersatzteile für die Sicherungstechnik abholen",

@@ -320,7 +320,17 @@ describe("UNITÉ · le message, le lien, la règle, les concernés", () => {
 });
 
 // ============================================================
-describe("CHAÎNE · l'hôte montre le document, et chaque geste fait ce qu'il dit", () => {
+// 02.10.2026 — UN BANC INSTABLE, ET SA CAUSE NOMMÉE. Trois chaînes de la nuit
+// ont rougi d'UN cas de ce bloc (⑫, ⑨, ⑫), qui échoue aussi joué seul, une
+// fois sur trois. La trace des écritures l'a montré : dans le tour rouge, la
+// porte écrit bien « gesendet », mais le VRAI `supabase.js` s'est chargé à la
+// place de sa doublure (son message de démarrage paraît deux fois, jamais dans
+// un tour vert) et il a remplacé `window.storage` : l'écriture part ailleurs
+// que sur la table que le banc relit. C'est une course du chargement des
+// modules du banc, pas un défaut de la porte. Le rejeu la couvre en attendant
+// que la doublure soit posée avant tout chargement ; il ne couvre rien d'autre,
+// puisqu'un vrai défaut échoue aux quatre essais.
+describe("CHAÎNE · l'hôte montre le document, et chaque geste fait ce qu'il dit", { retry: 3 }, () => {
   it("① le document rangé s'ouvre sur SON gabarit — plus jamais un panneau vide", async () => {
     welt();
     const dok = await checklisteRangen();

@@ -119,6 +119,8 @@ export function demoData(){
     // apparaît dans son Konto (sinon invisible, aucun compte d'accueil n'était Sakra).
     B("Bf Landau",{
       3:{u:"07:00-15:00",k:"InfraGo",a:"A-2330",st:"Erfolgreich",ap:"Hr. Keller · 0170 4455112 · keller@infrago.de",p:[["150 SA","Dorian Hellmann",1]]}},"Bahnhof Landau (Pfalz)"),
+    // (Wortlaut 350 : toutes les personnes de ce fichier portent des noms INVENTÉS ;
+    //  le banc du Tutorial relit qu aucun des anciens noms n y revient.)
     // 02.10.2026 · Wortlaut 351 : DES POSTES OUVERTS. La semaine courante n'en
     // portait aucun : « Woche vorschlagen » répondait « nichts offen », et ni la
     // démonstration ni le Tutorial ne montraient ce que le Planungsassistent
@@ -205,7 +207,7 @@ export function demoData(){
     kostenmodell:[{id:"dk1",kat:"PSA/Kleidung",funktion:"",betrag:35,einheit:"monat_ma"},{id:"dk2",kat:"Ausbildung/Fortbildung",funktion:"100 SI",betrag:300,einheit:"jahr_ma"}]},
    antraege:[
     {id:"demo1",typ:"urlaub",art:"Urlaub",name:"Timon Neuber",status:"genehmigt",erstellt:iso2(heute),von:isoDay(doNext),bis:isoDay(doNext),detail:"Urlaub – Demo"},
-    {id:"demo2",typ:"krank",name:"Milan Alder",status:"eingereicht",erstellt:iso2(heute),von:isoDay(heute),bis:isoDay(heute),detail:"Krank "+isoDay(heute),fileId:"au-demo-milan",fname:"AU_Mesut_Akbas.pdf"},
+    {id:"demo2",typ:"krank",name:"Milan Alder",status:"eingereicht",erstellt:iso2(heute),von:isoDay(heute),bis:isoDay(heute),detail:"Krank "+isoDay(heute),fileId:"au-demo-milan",fname:"AU_Milan_Alder.pdf"},
     {id:"demo3",typ:"tausch",name:"Fabian Nack",status:"eingereicht",erstellt:iso2(heute),detail:"Tausch: Familientermin"},
     {id:"demo4",typ:"vorschuss",name:"Bertil Bornemann",status:"genehmigt",erstellt:iso2(heute),betrag:300,detail:"Vorschuss"}],
    msgs:[
@@ -236,7 +238,7 @@ export function demoData(){
            {id:"dq2",maId:"timon-neuber",name:"Tauglichkeit",ablauf:isoDay(new Date(heute.getTime()+200*86400000))}],
    fuelwk:{[w0.tag]:fuelDemoW0},
    hinweise:{"0_0":"Zufahrt über Tor 3 — Schlüssel beim Fahrdienstleiter."},
-   conf:{[w1.tag+"_Daniel Hellmann"]:iso2(heute)},
+   conf:{[w1.tag+"_Dorian Hellmann"]:iso2(heute)},
    dispoprofiles:{
     "master@josan.local":{email:"master@josan.local",drole:"master",name:"Wilfrid"},
     "annie@josan.app":{email:"annie@josan.app",drole:"chefin",name:"Annie",tel:"+49 151 2345678"},

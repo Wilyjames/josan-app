@@ -77,7 +77,7 @@ async function saeen() {
   await sSet(CONF2_KEY, {
     "07.09-13.09.26_marek nowak": { schichten: {
       "b0:t4:p0": { st: "bestaetigt", ts: iso(6, 15), quelle: "app" } } },
-    "07.09-13.09.26_teddy neuber": { schichten: {
+    "07.09-13.09.26_timon neuber": { schichten: {
       "b0:t4:p1": { st: "abgelehnt", ts: gestern(18), quelle: "whatsapp", grund: "krank" } } },
   });
 

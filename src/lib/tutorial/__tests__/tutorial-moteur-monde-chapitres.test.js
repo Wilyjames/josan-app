@@ -260,3 +260,29 @@ describe("KETTE · chaque chapitre du dépôt tient debout", () => {
     expect(fehlend).toEqual([]);
   });
 });
+
+// ------------------------------------------------------------
+//  KETTE · le monde d'exercice que le Tutorial ouvre.
+// ------------------------------------------------------------
+describe("KETTE · la démonstration que le Tutorial ouvre", () => {
+  const DEMO = fs.readFileSync(path.join(SRC, "lib", "demoData.js"), "utf8");
+  const STYLES = fs.readFileSync(path.join(SRC, "styles.js"), "utf8");
+  it("Wortlaut 350 : aucun des cinq anciens noms ne revient dans la source", async () => {
+    const { ersetze } = await import("../../../../scripts/demo/namen-ersetzen.mjs");
+    expect(ersetze("Dorian Hellmann, dorian-hellmann").n, "témoin : un texte propre ne bouge pas").toBe(0);
+    expect(ersetze(["Dan", "iel Heb", "inger"].join("")).n, "témoin : l'ancien nom est bien reconnu").toBe(2);
+    expect(ersetze(DEMO).n).toBe(0);
+    for (const k of alleKapitel()) expect(ersetze(JSON.stringify(k)).n, k.id).toBe(0);
+  });
+  it("Wortlaut 351 : la semaine courante porte des postes OUVERTS, sinon « Woche vorschlagen » n'a rien à proposer", () => {
+    expect(DEMO).toMatch(/B\("Germersheim Bf"/);
+    expect((DEMO.match(/\["\d{3} [A-ZÜ]+",""\]/g) || []).length).toBeGreaterThanOrEqual(3);
+  });
+  it("Wortlaut 348 et Wortlaut 349 : le plan est horizontal au téléphone COMME au bureau", () => {
+    // Au bureau : sept colonnes, sans requête de média.
+    expect(STYLES).toMatch(/\n\.wm-grid\{display:grid;grid-template-columns:repeat\(7,minmax\(168px,1fr\)\)/);
+    // Au téléphone : sept colonnes encore, plus larges ; jamais « un jour par rangée ».
+    expect(STYLES).toMatch(/\.wm-grid\{grid-template-columns:repeat\(7,270px\);min-width:max-content/);
+    expect(STYLES).not.toMatch(/\.wm-grid\{grid-template-columns:minmax\(0,1fr\)/);
+  });
+});

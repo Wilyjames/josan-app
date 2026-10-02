@@ -52,7 +52,7 @@ const BERTIL = "Bertil Bornemann";
 const CHRIS = "Chris Tekoh";
 
 /** Les deux remises réellement jouées à l'écran : mêmes quantités, même ordre. */
-const AUS_BERTAN = { id: "b-1", artikelId: A, typ: "ausgabe", menge: 2, baustelle: BAU,
+const AUS_BERTIL = { id: "b-1", artikelId: A, typ: "ausgabe", menge: 2, baustelle: BAU,
   empfaenger: BERTIL, ts: "2026-08-18T21:41:00Z" };
 const AUS_CHRIS = { id: "b-2", artikelId: A, typ: "ausgabe", menge: 1, baustelle: BAU,
   empfaenger: CHRIS, ts: "2026-08-18T21:42:00Z" };
@@ -67,31 +67,31 @@ const beiName = (rows, name) => rows.find((r) => r.empfaenger === name);
 // ============================================================
 describe("n264 UNIT — l'aperçu nomme CHAQUE porteur, avec SA part", () => {
   it("① deux porteurs sur la même Baustelle → DEUX lignes, pas une", () => {
-    const dr = draussen(zeilen([AUS_BERTAN, AUS_CHRIS]));
+    const dr = draussen(zeilen([AUS_BERTIL, AUS_CHRIS]));
     expect(dr.length, "l'écran n'en rendait qu'une, au nom du dernier").toBe(2);
     expect(beiName(dr, BERTIL).menge, "il en a pris 2 et il les a encore").toBe(2);
     expect(beiName(dr, CHRIS).menge, "il en a pris 1, pas 3").toBe(1);
   });
 
   it("② plus AUCUNE ligne ne porte le total des deux sous un seul nom", () => {
-    const dr = draussen(zeilen([AUS_BERTAN, AUS_CHRIS]));
+    const dr = draussen(zeilen([AUS_BERTIL, AUS_CHRIS]));
     expect(dr.some((r) => r.menge === 3), "c'était exactement le défaut : 3 · Chris Tekoh").toBe(false);
     expect(dr.map((r) => r.baustelle), "les deux restent sur LEUR chantier").toEqual([BAU, BAU]);
   });
 
   it("③ chaque ligne date de SA propre remise", () => {
-    const dr = draussen(zeilen([AUS_BERTAN, AUS_CHRIS]));
-    expect(beiName(dr, BERTIL).datum).toBe(AUS_BERTAN.ts);
+    const dr = draussen(zeilen([AUS_BERTIL, AUS_CHRIS]));
+    expect(beiName(dr, BERTIL).datum).toBe(AUS_BERTIL.ts);
     expect(beiName(dr, CHRIS).datum).toBe(AUS_CHRIS.ts);
   });
 
   it("④ INVARIANT MATERIAL : les lignes de l'article somment le bestand", () => {
-    const somme = zeilen([AUS_BERTAN, AUS_CHRIS]).reduce((s, r) => s + r.menge, 0);
+    const somme = zeilen([AUS_BERTIL, AUS_CHRIS]).reduce((s, r) => s + r.menge, 0);
     expect(somme, "3 dehors + 2 au Lager = 5, rien ne se compte deux fois").toBe(ART.bestand);
   });
 
   it("⑤ CONTRE-ÉPREUVE — un seul porteur reste UNE seule ligne", () => {
-    const dr = draussen(zeilen([AUS_BERTAN]));
+    const dr = draussen(zeilen([AUS_BERTIL]));
     expect(dr.length, "le correctif ne dédouble pas ce qui est simple").toBe(1);
     expect(dr[0].menge).toBe(2);
     expect(dr[0].empfaenger).toBe(BERTIL);
@@ -101,7 +101,7 @@ describe("n264 UNIT — l'aperçu nomme CHAQUE porteur, avec SA part", () => {
   it("⑥ ce qu'un porteur a rendu sort de SA ligne, pas de celle du voisin", () => {
     const rueck = { id: "b-3", artikelId: A, typ: "rueckgabe", menge: 2, baustelle: BAU,
       wer: BERTIL, zustand: "einsatzbereit", ts: "2026-08-18T21:45:00Z" };
-    const dr = draussen(zeilen([AUS_BERTAN, AUS_CHRIS, rueck]));
+    const dr = draussen(zeilen([AUS_BERTIL, AUS_CHRIS, rueck]));
     expect(dr.length, "Bertil n'a plus rien : sa ligne disparaît").toBe(1);
     expect(dr[0].empfaenger).toBe(CHRIS);
     expect(dr[0].menge, "et Chris garde SA pièce — il n'hérite pas de celles de Bertil").toBe(1);
@@ -122,7 +122,7 @@ describe("n264 UNIT — l'aperçu nomme CHAQUE porteur, avec SA part", () => {
     // PLUS RÉCENTES d'abord », `stornoReichweite` / n°147).
     const rueckLager = { id: "b-4", artikelId: A, typ: "rueckgabe", menge: 1, baustelle: BAU,
       wer: "Lager-Operator", zustand: "einsatzbereit", ts: "2026-08-18T21:46:00Z" };
-    const rows = zeilen([AUS_BERTAN, AUS_CHRIS, rueckLager]);
+    const rows = zeilen([AUS_BERTIL, AUS_CHRIS, rueckLager]);
     const dr = draussen(rows);
     expect(dr.reduce((s, r) => s + r.menge, 0), "2 dehors, pas 3").toBe(2);
     expect(rows.reduce((s, r) => s + r.menge, 0), "et le bestand est toujours là").toBe(ART.bestand);
@@ -173,7 +173,7 @@ describe("n264 UNIT — l'aperçu nomme CHAQUE porteur, avec SA part", () => {
       annule("s2", 1, CHRIS, "2026-08-18T21:42:00Z"), rueckLager("r2", 1, "2026-08-18T21:44:30Z", "s2"),
       annule("s3", 1, CHRIS, "2026-08-18T21:58:00Z"), rueckLager("r3", 1, "2026-08-18T21:58:30Z", "s3"),
       annule("s4", 1, BERTIL, "2026-08-18T21:59:00Z"), rueckLager("r4", 1, "2026-08-19T00:00:00Z", "s4"),
-      AUS_BERTAN, AUS_CHRIS,
+      AUS_BERTIL, AUS_CHRIS,
     ]));
     expect(dr.length, "l'histoire annulée ne recolle pas les deux lignes en une").toBe(2);
     expect(beiName(dr, BERTIL).menge, "il porte les 2 d'aujourd'hui, pas celles d'hier").toBe(2);
@@ -188,7 +188,7 @@ describe("n264 UNIT — l'aperçu nomme CHAQUE porteur, avec SA part", () => {
     const rueckLager = { id: "f2", artikelId: A, typ: "rueckgabe", menge: 2, baustelle: BAU,
       wer: "wilfried_r@yahoo.fr", zustand: "einsatzbereit",
       quelle: "fehlschlag", fehlschlagVon: "f1", ts: "2026-08-18T21:31:00Z" };
-    const dr = draussen(zeilen([rate, rueckLager, AUS_BERTAN]));
+    const dr = draussen(zeilen([rate, rueckLager, AUS_BERTIL]));
     expect(dr.length).toBe(1);
     expect(dr[0].empfaenger, "la livraison ratée n'a jamais été chez Chris").toBe(BERTIL);
     expect(dr[0].menge).toBe(2);
@@ -199,7 +199,7 @@ describe("n264 UNIT — l'aperçu nomme CHAQUE porteur, avec SA part", () => {
     // ne doit pas revenir une seconde fois dans la répartition par porteur.
     const unterwegs = { id: "b-6", artikelId: A, typ: "ausgabe", menge: 1, baustelle: BAU,
       empfaenger: CHRIS, uebergabeArt: "depot", ts: "2026-08-18T21:43:00Z" };
-    const rows = zeilen([AUS_BERTAN, unterwegs]);
+    const rows = zeilen([AUS_BERTIL, unterwegs]);
     expect(rows.filter((r) => r.status === "unterwegs").length).toBe(1);
     expect(rows.filter((r) => r.status === "unterwegs")[0].empfaenger).toBe(CHRIS);
     const dr = draussen(rows);

@@ -21,7 +21,7 @@ describe("Mitarbeiter-Verlauf Premium-PDF", () => {
     expect(dok.titel).toBeTruthy();
     expect(dok.untertitel).toBe("Dorian Hellmann");
     expect(dok.querformat).toBe(true);
-    expect(dok.dateiname).toMatch(/Mitarbeiter-Verlauf_Daniel-Hellmann-monat/);
+    expect(dok.dateiname).toMatch(/Mitarbeiter-Verlauf_Dorian-Hellmann-monat/);
     expect(dok.bloecke.filter((b) => b.typ === "tabelle")).toHaveLength(2);
     expect(dokumentZeilen(dok)).toBe(3);
     expect(dok.bloecke[2].zeilen).toHaveLength(2);
