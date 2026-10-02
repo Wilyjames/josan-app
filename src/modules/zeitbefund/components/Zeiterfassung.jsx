@@ -68,7 +68,10 @@ import { ABRECHNUNG_KATEGORIEN, BLICK_ROLLEN, abrechnungFehler,
   ungeseheneAbrechnungen,
   // 01.10.2026 · décisions 40 et 41 : le Nachtrag de la Geschäftsführung et
   // la pièce choisie dans le dépôt existant — les MÊMES règles que la porte.
-  nachtragRolleFehler, NACHTRAG_OHNE_GRUND, belegOptionen } from "../abrechnung.js";
+  nachtragRolleFehler, NACHTRAG_OHNE_GRUND, belegOptionen,
+  // 02.10.2026 — libérer une Ist-Zeit : la marque « ok » qu'aucun écran ne
+  // posait, et sans laquelle le Leistungsnachweis gardait « geplant ».
+  IST_MARKE_OK, istFreigabeRolleFehler } from "../abrechnung.js";
 import { ABRECHNUNG_NACH_ABSCHLUSS } from "../repository.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { akteurPerson } from "../../../lib/verlauf.js";
@@ -135,6 +138,11 @@ export default function Zeiterfassung({
   // la MÊME question que la porte pour le DIRE avant le clic.
   const nachtragFehler = nachtragRolleFehler(drole);
   const darfNachtrag = darf && !nachtragFehler;
+  // 02.10.2026 — LIBÉRER UNE IST-ZEIT. Même forme que le décompte : l'écran
+  // pose la question de la porte pour DIRE le refus avant le clic.
+  const freigabeFehler = istFreigabeRolleFehler(drole);
+  const darfFreigeben = darf && !freigabeFehler;
+  const refusFreigeben = !darf ? refus : (freigabeFehler ? tt(freigabeFehler) : "");
   // Le jour se fige à l'ouverture de l'écran : sans ce `useMemo`, chaque rendu
   // appellerait `new Date()` et la vue du Sakra changerait de jour au milieu
   // d'une saisie — à minuit, sous le doigt de quelqu'un.
@@ -304,6 +312,21 @@ export default function Zeiterfassung({
       planNetto: z.plan ? z.plan.netto : null,
       akteur, rolle: drole, kanal: regel.kanal });
     sage(tt("Gespeichert."));
+  });
+
+  // 02.10.2026 — LIBÉRER UNE IST-ZEIT. La même porte, la même ligne, les
+  // mêmes bornes : seule la marque change, et elle vaut « ok ». C'est elle
+  // que `istEinsatz` relit, et c'est elle qui fait tomber « geplant » sur le
+  // Leistungsnachweis. Sans heure réelle saisie, rien à libérer : le bouton
+  // est fermé, et il dit pourquoi.
+  const istFreigeben = (z) => mitLauf(async () => {
+    if (!z.ist || !z.ist.von || !z.ist.bis) return;
+    await zeitbefundRepository.istSetzen({ sid: z.sid, tag: z.tag, person: z.person,
+      ort: z.ort, von: z.ist.von, bis: z.ist.bis, pause: z.ist.pause ?? null,
+      abgleich: IST_MARKE_OK,
+      planNetto: z.plan ? z.plan.netto : null,
+      akteur, rolle: drole, kanal: regel.kanal });
+    sage(tt("Ist-Zeit freigegeben — der Leistungsnachweis nimmt jetzt die Ist-Zeit."));
   });
 
   const durchfuehrungSetzen = (z, status, grundId) => mitLauf(async () => {
@@ -864,6 +887,8 @@ export default function Zeiterfassung({
                             laeuft={laeuft} sicht={sicht} zelle={zelle} setZelle={setZelle}
                             offen={offen} setOffen={setOffen}
                             onPraesenz={praesenzSetzen} onIst={istSetzen}
+                            onIstFreigeben={istFreigeben} darfFreigeben={darfFreigeben}
+                            refusFreigeben={refusFreigeben}
                             onDurchfuehrung={durchfuehrungSetzen}
                             onKorrektur={korrigieren}
                             darfAbrechnen={darfAbrechnen} refusAbrechnen={refusAbrechnen}
@@ -921,6 +946,7 @@ export default function Zeiterfassung({
 // ============================================================
 function ZeiterfassungZeile({ z, darf, refus, laeuft, sicht, zelle, setZelle,
   offen, setOffen, onPraesenz, onIst, onDurchfuehrung, onKorrektur, onHistorie, onKlaerung,
+  onIstFreigeben = null, darfFreigeben = false, refusFreigeben = "",
   darfAbrechnen = false, refusAbrechnen = "", darfSehen = false, refusSehen = "",
   eigeneRolle = "", onAbrechnen = null, onAbrechnungZurueck = null, onGesehen = null,
   nachtrag = null }) {
@@ -999,6 +1025,31 @@ function ZeiterfassungZeile({ z, darf, refus, laeuft, sicht, zelle, setZelle,
               && bis === ((z.ist && z.ist.bis) || ""))
               ? tt("Nichts geändert — es gibt nichts zu speichern.") : "")}
             onClick={() => onIst(z, von, bis)}>{tt("Speichern")}</button>
+          {/* 02.10.2026 — LIBÉRER L'IST-ZEIT. Le geste qui faisait défaut : sans
+              lui, la marque « ok » ne se posait jamais et le Leistungsnachweis
+              gardait « geplant » pour toujours. Fermé, il dit toujours pourquoi :
+              un droit qui manque, une heure pas encore enregistrée, ou une
+              libération déjà faite. */}
+          {onIstFreigeben && (() => {
+            const frei = !!(z.ist && z.ist.abgleich === IST_MARKE_OK);
+            const ohneZeit = !(z.ist && z.ist.von && z.ist.bis);
+            const geaendert = von !== ((z.ist && z.ist.von) || "") || bis !== ((z.ist && z.ist.bis) || "");
+            const grund = frei ? tt("Diese Ist-Zeit ist freigegeben.")
+              : !darfFreigeben ? refusFreigeben
+              : ohneZeit ? tt("Erst die Ist-Zeit speichern, dann freigeben.")
+              : geaendert ? tt("Erst die geänderte Ist-Zeit speichern, dann freigeben.")
+              : "";
+            // Un seul nom pour le motif : la forme de la maison veut un title
+            // de contrôle qui soit un identifiant, et qui vaille "" sans refus.
+            const freigabeTitel = sperrGrund || grund;
+            return (
+              <button type="button" className={"btn-ghost ze-mini" + (frei ? " ze-frei" : "")}
+                data-anker="ze-ist-freigeben"
+                disabled={!!grund || laeuft || !!sperrGrund}
+                title={freigabeTitel}
+                onClick={() => onIstFreigeben(z)}>
+                {frei ? "✓ " + tt("Freigegeben") : tt("Freigeben")}</button>);
+          })()}
         </div>
         {!zIst ? <span className="ze-unbekannt">{tt("nicht erfasst")}</span> : null}
       </td>

@@ -219,6 +219,48 @@ export function abrechnungRolleFehler(rolle) {
     ? "" : ABRECHNUNG_FALSCHE_ROLLE;
 }
 
+// ============================================================
+//  02.10.2026 — LIBÉRER UNE IST-ZEIT. LE GESTE QUI MANQUAIT.
+//
+//  LE FAIT, mesuré. `lnw.js` ne lève la marque « geplant » d'une ligne que
+//  si `istEinsatz` rend `ist: true`, et celui-ci exige `istMarke(…) === "ok"`,
+//  c'est-à-dire le champ `abgleich` (le `st` du magasin). La porte
+//  `zeitbefundRepository.istSetzen` l'accepte depuis toujours et écrit
+//  `st` quand il est posé — mais son SEUL appelant, l'écran de la
+//  Zeiterfassung, lui passait `abgleich: z.ist ? z.ist.abgleich : null`.
+//  À la première saisie `z.ist` est nul, donc `null` ; aux suivantes il
+//  recopiait une valeur que personne n'avait jamais posée. Aucun écrivain
+//  n'a jamais écrit « ok ».
+//
+//  CE QUE CELA CASSAIT, ET QUE WILFRID A VU : la marque « geplant » ne
+//  tombait JAMAIS, donc AUCUN Leistungsnachweis ne pouvait partir au
+//  donneur d'ordre, quoi qu'on change. Changer le statut d'une Schicht n'y
+//  faisait rien, et c'est normal : le statut n'entre pas dans ce calcul.
+//  L'app portait déjà la phrase « Ist-Zeit erfasst, aber nicht freigegeben
+//  — der Nachweis nimmt die Planzeit » : l'état était prévu, le geste qui
+//  en sort ne l'était pas. La règle était juste, rien ne l'appelait.
+//
+//  QUI LIBÈRE, décision de Wilfrid du 02.10 : « le zeiterfassung est posé
+//  par le LN manager et le Lohnmanager. L admin, Geschäftsführer. » La
+//  liste est donc celle du décompte PLUS le LN-Management, et elle est
+//  DÉRIVÉE d'elle au lieu d'être retapée : un quatrième nom écrit à la main
+//  ici s'écarterait le jour où l'autre liste bouge.
+//
+//  POURQUOI UNE LISTE À PART, et non `ABRECHNUNG_ROLLEN` élargie : décompter
+//  est un acte de paie, libérer une heure est un acte du Nachweis. Le
+//  LN-Management doit le second sans recevoir le premier.
+// ============================================================
+export const IST_FREIGABE_ROLLEN = Object.freeze([...ABRECHNUNG_ROLLEN, "lnb"]);
+
+export const IST_FREIGABE_FALSCHE_ROLLE =
+  "Nur die Lohnbuchhaltung, das LN-Management, die Geschäftsführung und der Administrator geben eine Ist-Zeit frei.";
+
+/** Ce qui empêche ce profil de libérer une Ist-Zeit — "" quand il le peut. */
+export function istFreigabeRolleFehler(rolle) {
+  return IST_FREIGABE_ROLLEN.includes(clean(rolle).toLowerCase())
+    ? "" : IST_FREIGABE_FALSCHE_ROLLE;
+}
+
 /** Ce qui empêche de poser le « gesehen » — "" quand ce profil le peut. */
 export function blickRolleFehler(rolle) {
   return BLICK_ROLLEN.includes(clean(rolle).toLowerCase())
