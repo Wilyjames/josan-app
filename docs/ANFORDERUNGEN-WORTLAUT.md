@@ -7446,3 +7446,19 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    Reçu le 02.10.2026 vers 04h45, pendant la suite de la chaîne 13. Ordre de
    Wilfrid : commiter et basculer sans attendre un vert complet ; ce qui
    rougit se corrige après.]
+
+« Corrige et josan-cockpit..de ne fonctionne plus »
+
+[→ (356) JOSAN-COCKPIT.DE NE FONCTIONNE PLUS : À CORRIGER TOUT DE SUITE. Reçu
+   le 02.10.2026 vers 05h00, après la bascule de 04h46 faite sans verdict de
+   suite (clause 355).]
+
+« Lentutorial ne fonctione pas sur le tel..le tutorial n est pas mobile responsive »
+
+[→ (357) LE TUTORIAL NE FONCTIONNE PAS AU TÉLÉPHONE ET N'EST PAS RESPONSIVE. Reçu
+   le 02.10.2026 vers 05h05, sur l'appareil réel de Wilfrid. À corriger.]
+
+« Comit dans le fichier de reprise »
+
+[→ (358) L'ÉTAT SE CONSIGNE DANS LE FICHIER DE REPRISE. Reçu le 02.10.2026 vers
+   05h05 : docs/AUTOPILOT/REPRISE-2026-10-02.md.]
