@@ -63,8 +63,24 @@ window.__sonde = (wahl) => {
     const s = getComputedStyle(e);
     if (s.visibility === "hidden" || s.display === "none") continue;
 
-    // (1) DEBORDEMENT
-    if (e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 0
+    // (1) DEBORDEMENT.
+    //     02.10.2026 - DEUX FOIS QUE JE ME FAIS PRENDRE PAR LES TABLEAUX. Sur
+    //     le Zahlen-Cockpit, la sonde accusait une rangee : clientWidth = 1,
+    //     scrollWidth = 346. Une rangee de tableau n a pas de boite de
+    //     defilement ; son clientWidth ne decrit RIEN, et le comparer a son
+    //     scrollWidth fabrique un debordement qui n existe pas. La regle vaut
+    //     donc deux gardes : les parties internes d un tableau sortent du
+    //     critere, et pour tout le reste on exige que clientWidth decrive bien
+    //     la boite mesuree, a deux pixels pres du rectangle. Quand les deux
+    //     chiffres se contredisent, c est la mesure qui est fausse, pas l ecran.
+    //     La borne est EXPLIQUABLE et non choisie : clientWidth exclut la
+    //     bordure et la barre de defilement, rien d autre. Une bordure epaisse
+    //     fait quelques pixels, une barre en fait dix-sept : vingt-quatre
+    //     couvrent les deux. Au-dela, les deux chiffres ne parlent pas de la
+    //     meme boite.
+    const mesurable = !e.matches("tr,thead,tbody,tfoot,col,colgroup")
+      && e.clientWidth > 0 && r.width - e.clientWidth <= 24;
+    if (mesurable && e.scrollWidth > e.clientWidth + 1
       && s.overflowX !== "auto" && s.overflowX !== "scroll" && s.overflowX !== "hidden"
       && !imDefileur(e.parentElement)) {
       deborde.push(nom(e) + " " + e.clientWidth + "/" + e.scrollWidth
