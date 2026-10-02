@@ -46,14 +46,17 @@ export function eingabenVergessen() {
   if (hatte) melde();
 }
 
-/** A focused text field with a value counts as an unfinished entry. */
+/** A focused text field with a value counts as an unfinished entry. A SELECT
+ *  does not: its choice is complete the moment it is made, and the week
+ *  selector of the Wochenplan, always focused with a value after a change,
+ *  held every chunk reload back (02.10.2026). */
 export function eingabeImDom(dokument) {
   const d = dokument || (typeof document === "undefined" ? null : document);
   const el = d && d.activeElement;
   if (!el) return false;
   const tag = String(el.tagName || "").toUpperCase();
   if (el.isContentEditable) return String(el.textContent || "").trim() !== "";
-  if (tag !== "INPUT" && tag !== "TEXTAREA" && tag !== "SELECT") return false;
+  if (tag !== "INPUT" && tag !== "TEXTAREA") return false;
   const typ = String(el.type || "").toLowerCase();
   if (typ === "checkbox" || typ === "radio" || typ === "file" || typ === "submit" || typ === "button") return false;
   return String(el.value || "").trim() !== "";

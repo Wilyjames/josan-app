@@ -16155,6 +16155,78 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
 .tut-liste-merke>li::before,.tut-liste-fehler>li::before{position:absolute;left:0;top:2px;width:22px;height:22px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;font-size:var(--fs-sm);font-weight:900}
 .tut-liste-merke>li::before{content:"✓";background:var(--st-ok-fl);color:var(--st-ok)}
 .tut-liste-fehler>li::before{content:"!";background:var(--st-warn-fl);color:var(--st-warn)}
+/* 02.10.2026 · Wortlaut 373, au telephone : « C EST PAS RAFFINE, TROP GROSSIER
+   SUR LE TEL ». La tete prenait un tiers de l ecran : elle tient sur deux
+   lignes, la croix posee a droite, l anneau retire (la barre d or dit deja
+   l avancement). Les cartes perdent leur grosse vignette, leurs titres et
+   leurs pastilles descendent d un cran sur l echelle, jamais sous 12 px. La
+   croix garde ses 44 px : la loi du pouce ne se negocie pas. */
+@media (max-width:640px){
+ .tut-blatt-kopf{position:relative;gap:0;padding:calc(var(--sp-2) + env(safe-area-inset-top,0px)) var(--sp-4) var(--sp-3)}
+ .tut-blatt-zeile{padding-right:calc(var(--tap) + var(--sp-2))}
+ .tut-blatt-t{font-size:var(--fs-xs);letter-spacing:.2em;line-height:20px}
+ .tut-zu{position:absolute;top:calc(var(--sp-2) + env(safe-area-inset-top,0px));right:var(--sp-3);font-size:var(--fs-md)}
+ .tut-held{flex-wrap:nowrap;gap:var(--sp-3);margin-top:var(--sp-1);padding-right:calc(var(--tap) + var(--sp-1))}
+ .tut-medaille{width:44px;height:44px;font-size:var(--fs-2xl);border-width:1px;box-shadow:0 0 0 3px var(--akzent-weich)}
+ .tut-held .tut-ring{display:none}
+ .tut-blatt-kopf .tut-leitsatz{font-size:var(--fs-xs);letter-spacing:.1em;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+ .tut-blatt-kopf .tut-profil{font-size:var(--fs-2xl);line-height:1.2}
+ .tut-balken{height:3px;margin-top:var(--sp-3)}
+ .tut-blatt-koerper{gap:var(--sp-3);padding:var(--sp-3) var(--sp-3) calc(var(--sp-5) + env(safe-area-inset-bottom,0px))}
+ .tut-beruf-karten>li{padding:var(--sp-2) var(--sp-3);font-size:var(--fs-sm)}
+ .tut-beruf-n{width:22px;height:22px;font-size:var(--fs-xs)}
+ .tut-hinweis,.tut-fortschritt{font-size:var(--fs-sm)}
+ .tut-zwischen{margin-top:var(--sp-1);font-size:var(--fs-xs)}
+ .tut-kap-liste{gap:var(--sp-2)}
+ .tut-kap{align-items:flex-start;gap:var(--sp-3);padding:var(--sp-3) var(--sp-3) var(--sp-3) calc(var(--sp-3) + 4px);border-radius:var(--r-m)}
+ .tut-kap::before{width:3px}
+ .tut-kap-ic{width:34px;height:34px;border-radius:var(--r-s)}
+ .tut-kap-zeichen{font-size:var(--fs-xl)}
+ .tut-kap-ic>.tut-kap-rang{right:-5px;bottom:-5px;width:18px;height:18px;font-size:var(--fs-xs)}
+ .tut-kap-text{gap:2px}
+ .tut-kap-modul{font-size:var(--fs-xs);letter-spacing:.1em}
+ .tut-kap-kopf{gap:var(--sp-1) var(--sp-2)}
+ .tut-kap-t{min-width:0;font-size:var(--fs-lg);line-height:1.3}
+ .tut-pille{padding:0 var(--sp-2);line-height:18px;font-size:var(--fs-xs)}
+ .tut-kap-wozu{font-size:var(--fs-sm);line-height:1.45}
+ .tut-kap-lernt{font-size:var(--fs-sm);line-height:1.4}
+ .tut-kap-fuss{margin-top:2px}
+ .tut-chip{padding:1px var(--sp-2);font-size:var(--fs-xs)}
+ .tut-kap-pfeil{align-self:center;font-size:var(--fs-lg)}
+}
+/* 02.10.2026 · Wortlaut 373 : « REND TOUTES LES PAGES DU TUTORIEL PLUS RAFFINEES
+   ET PLUS STYLEES ». Le lecteur, la fin de chapitre et le bandeau d exercice
+   prennent la main de la feuille : la phrase en demi-gras et non plus en gras
+   plein, un filet sous la tete de carte, des boutons en pastille, la fin en
+   blocs cernes. Au telephone, chaque taille descend d un cran. Jetons seuls. */
+.tut-karte{gap:var(--sp-3);padding:var(--sp-4) var(--sp-5);border-top-width:2px}
+.tut-karte-kopf{padding-bottom:var(--sp-2);border-bottom:1px solid var(--linie)}
+.tut-karte .tut-kopf{font-size:var(--fs-xs);letter-spacing:.14em}
+.tut-stand{font-size:var(--fs-sm);font-weight:700;color:var(--tx-muted)}
+.tut-satz{font-size:var(--fs-xl);font-weight:600;line-height:1.5;letter-spacing:-.005em}
+.tut-hinweis{font-size:var(--fs-md);line-height:1.5}
+.tut-liste{font-size:var(--fs-md);line-height:1.5}
+.tut-akt{gap:var(--sp-2);margin-top:var(--sp-1)}
+.tut-btn{border-radius:var(--r-voll);border-color:var(--linie);font-size:var(--fs-md);font-weight:700;letter-spacing:.02em}
+.tut-btn-stark{border-color:var(--akzent);box-shadow:var(--sh-1)}
+.tut-rund{border-color:var(--linie);font-size:var(--fs-md)}
+.tut-ende-block{border:1px solid var(--linie);background:var(--flaeche)}
+.tut-ende-medaille{box-shadow:0 0 0 4px var(--akzent-weich)}
+.tut-leiste{gap:var(--sp-2) var(--sp-3)}
+.tut-leiste-t{font-size:var(--fs-sm);letter-spacing:.02em}
+.tut-leiste-b{border-radius:var(--r-voll);font-size:var(--fs-sm)}
+@media (max-width:640px){
+ .tut-karte{width:calc(100% - 16px);gap:var(--sp-2);padding:var(--sp-3) var(--sp-4);max-height:52vh;max-height:52dvh}
+ .tut-satz{font-size:var(--fs-lg);line-height:1.45}
+ .tut-hinweis,.tut-liste{font-size:var(--fs-sm)}
+ .tut-geste{font-size:var(--fs-xs);padding:2px var(--sp-2)}
+ .tut-btn{padding:0 var(--sp-3);font-size:var(--fs-md)}
+ .tut-ende-kopf{gap:var(--sp-2)}
+ .tut-ende-medaille{width:44px;height:44px;font-size:var(--fs-2xl)}
+ .tut-ende-block{padding:var(--sp-2) var(--sp-3)}
+ .tut-leiste{padding:calc(var(--sp-1) + env(safe-area-inset-top,0px)) var(--sp-3) var(--sp-1)}
+ .tut-leiste-t{font-size:var(--fs-xs)}
+}
 /* ---- fin TUTORIAL ---- */
 
 /* == LOT-F-M == la liste des travaux et le retour sous une reponse (02.10.2026)
