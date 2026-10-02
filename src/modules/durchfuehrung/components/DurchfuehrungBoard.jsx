@@ -309,7 +309,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
         const u = abschlussUebersicht(schichtAmpeln);
         if (!u.gesamt) return null;
         return (
-          <section className="sec">
+          <section className="sec" data-anker="df.abschluss">
             <div className="sec-h"><span className="sec-n">✔</span>
               <span className="sec-t">{tt("ABSCHLUSS")} — {u.quote} % {tt("vollständig")}</span>
               <span className="grow" />
@@ -336,7 +336,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
           sens même de la section : ne pas faire resaisir ce qui n'a pas
           bougé. */}
       {differenzen.length > 0 &&
-        <section className="sec">
+        <section className="sec" data-anker="df.abweichungen">
           <div className="sec-h"><span className="sec-n">≠</span>
             <span className="sec-t">{tt("WAS ANDERS WAR")} ({abweichend.length})</span>
             {wieGeplant.length > 0 &&
@@ -368,7 +368,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
           elles ne bloquent rien, elles disent ce qui ne peut pas être
           vrai en même temps. L'Einsatzleitung tranche. */}
       {konflikte.length > 0 &&
-        <section className="sec">
+        <section className="sec" data-anker="df.widersprueche">
           <div className="sec-h"><span className="sec-n">⚠</span>
             <span className="sec-t">{tt("WIDERSPRÜCHE")} ({konflikte.length})</span></div>
           <div className="sec-b">
@@ -441,11 +441,11 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
               </div>))}
           </div>
         </section>}
-      <section className="sec">
+      <section className="sec" data-anker="df.schichten">
         <div className="sec-h"><span className="sec-n">✓</span>
           <span className="sec-t">{tt("DURCHFÜHRUNG DER SCHICHTEN")}</span>
           <span className="sec-act">
-            <button className={"btn-ghost sm" + (filter === "offen" ? " on" : "")} onClick={() => setFilter("offen")}>
+            <button className={"btn-ghost sm" + (filter === "offen" ? " on" : "")} data-anker="df.filter-offen" onClick={() => setFilter("offen")}>
               {tt("Nur offene")}</button>
             <button className={"btn-ghost sm" + (filter === "alle" ? " on" : "")} onClick={() => setFilter("alle")}>
               {tt("Alle")}</button>
@@ -468,7 +468,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
           )}
           {darf && df.bilanz.offen > 0 &&
             <div className="kf-lt-akt no-print" style={{ marginTop: "var(--sp-2)" }}>
-              <button className="bst-ok" disabled={df.busy} onClick={alleBestaetigen}>
+              <button className="bst-ok" data-anker="df.alle-bestaetigen" disabled={df.busy} onClick={alleBestaetigen}>
                 {/* §5.2 : le compte annonce ce qui sera VRAIMENT fait — les
                     Schichten d'un mois clos en sont exclues, promettre 22 et
                     en faire 0 serait pire que de ne rien proposer. */}
@@ -493,7 +493,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
             const m = durchMeta(z.status);
             const offenAusfall = ausfallFuer === zeilenId(z);
             return (
-              <div key={zeilenId(z)} className={"kf-item " + (z.status === "durchgefuehrt" ? "gruen"
+              <div key={zeilenId(z)} data-anker="df.zeile" className={"kf-item " + (z.status === "durchgefuehrt" ? "gruen"
                 : z.status === "nicht_durchgefuehrt" ? "rot" : "")}>
                 <div className="kf-item-h">
                   <b className="kf-item-t">👤 {z.name}</b>
@@ -519,7 +519,7 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
                 {darf &&
                   <div className="kf-lt-akt no-print">
                     {z.status !== "durchgefuehrt" &&
-                      <button className="bst-ok" disabled={df.busy}
+                      <button className="bst-ok" data-anker="df.durchgefuehrt" disabled={df.busy}
                         title={imAbschluss(z) ? tt("Abgeschlossener Monat — Grund angeben") : ""}
                         onClick={() => (imAbschluss(z)
                           ? (setKorrFuer(korrFuer === zeilenId(z) ? null : zeilenId(z)), setKorrGrund(""))
@@ -527,12 +527,12 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
                         ✓ {tt("Durchgeführt")}{imAbschluss(z) ? " 🔒" : ""}
                       </button>}
                     {z.status !== "nicht_durchgefuehrt" &&
-                      <button className="btn-ghost sm" disabled={df.busy}
+                      <button className="btn-ghost sm" data-anker="df.nicht-durchgefuehrt" disabled={df.busy}
                         onClick={() => { setAusfallFuer(offenAusfall ? null : zeilenId(z)); setNotiz(""); }}>
                         ✗ {tt("Nicht durchgeführt")}
                       </button>}
                     {z.status !== "offen" &&
-                      <button className="linkbtn" disabled={df.busy} onClick={() => feststellungZuruecknehmen(z)}>
+                      <button className="linkbtn" data-anker="df.zuruecknehmen" disabled={df.busy} onClick={() => feststellungZuruecknehmen(z)}>
                         ↩ {tt("Feststellung zurücknehmen")}
                       </button>}
                   </div>}

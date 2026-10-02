@@ -161,7 +161,7 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zu
   const periode = laufendePeriodeDesFahrers(zuordnungen, f, heuteIso());
 
   return (
-    <div className={"kf-item " + st.farbe}>
+    <div className={"kf-item " + st.farbe} data-anker="fp.fahrzeug">
       <div className="kf-item-h">
         <b className="kf-item-t">{f.typ === "bus" ? "🚐" : "🚗"} {f.kennzeichen}{f.name ? " · " + f.name : ""}</b>
         <span className={"kf-chip " + st.farbe}>{tt(st.label)}</span>
@@ -184,7 +184,7 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zu
       </div>
       {f.notiz && <div className="kf-item-g">📝 {f.notiz}</div>}
       <div className="kf-lt-akt no-print">
-        <button className="btn-ghost sm" onClick={() => bearbeiten(f)}>✎ {tt("Bearbeiten")}</button>
+        <button className="btn-ghost sm" data-anker="fp.fahrzeug-bearbeiten" onClick={() => bearbeiten(f)}>✎ {tt("Bearbeiten")}</button>
         <button className="btn-ghost sm" onClick={() => loeschen(f)}>🗑 {tt("Löschen")}</button>
       </div>
     </div>
@@ -434,7 +434,7 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
   return (
     <div className="kf-lt">
       {unnoetig.length > 0 &&
-        <section className="sec">
+        <section className="sec" data-anker="fp.unnoetig">
           <div className="sec-h"><span className="sec-n">💡</span>
             <span className="sec-t">{tt("WAS DER FUHRPARK UNNÖTIG KOSTET")} ({unnoetig.length})</span></div>
           <div className="sec-b">
@@ -449,7 +449,7 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
         </section>}
       <VerbrauchEinstellungen einstellungen={fp.einstellungen}
         speichern={fp.einstellungenSpeichern} toast={toast} />
-      <section className="sec">
+      <section className="sec" data-anker="fp.fahrzeuge">
         <div className="sec-h"><span className="sec-n">🚙</span>
           <span className="sec-t">{tt("FUHRPARK — FAHRZEUGE")} ({fp.fahrzeuge.length})</span>
           <span className="grow" />
@@ -1114,7 +1114,7 @@ function ProtokollListe({ fp, toast, drole = "", schreibRechte = null, akteur = 
   const liste = [...(fp.protokolle || [])].sort((a, b) => String(b.ts).localeCompare(String(a.ts))).slice(0, 60);
   if (!liste.length) return null;
   return (
-    <section className="sec">
+    <section className="sec" data-anker="fp.protokolle">
       <div className="sec-h"><span className="sec-n">📝</span><span className="sec-t">{tt("ÜBERGABE / RÜCKGABE — PROTOKOLLE")} ({fp.protokolle.length})</span></div>
       {/* 05.09.2026, vague PREMIUM (loi II) — NEUF COLONNES SUR UN TELEPHONE.
           Le proces-verbal signe est ce qu on relit le plus souvent depuis le
@@ -1132,7 +1132,7 @@ function ProtokollListe({ fp, toast, drole = "", schreibRechte = null, akteur = 
             {p.widerrufen && <span className="kf-chip rot" style={{ marginLeft: 5 }}
               title={(p.widerrufGrund || "") + (p.widerrufVon ? ` · ${p.widerrufVon}` : "")}>
               {tt("widerrufen")}</span>}</td>
-          <td className="no-print" data-l={tt("Aktionen")}><button className="linkbtn" onClick={() => oeffnen(p)}>✍ {tt("Unterschrift")}</button>
+          <td className="no-print" data-l={tt("Aktionen")}><button className="linkbtn" data-anker="fp.protokoll-unterschrift" onClick={() => oeffnen(p)}>✍ {tt("Unterschrift")}</button>
             {darfWiderrufen && !p.widerrufen && <button className="linkbtn"
               title={tt("Dieses Protokoll war ein Irrtum — es bleibt stehen, die Zuordnung wird zurückgesetzt")}
               onClick={() => widerrufen(p)}>↩ {tt("Widerrufen")}</button>}</td>
@@ -1167,7 +1167,7 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
     catch (e) { toast && toast(tt(e.message), "err"); }
   };
   return (<>
-    {offeneAnfragen.length > 0 && <section className="sec">
+    {offeneAnfragen.length > 0 && <section className="sec" data-anker="fp.anfragen">
       <div className="sec-h"><span className="sec-n">🙋</span>
         <span className="sec-t">{tt("FAHRZEUG-ANFRAGEN DER MITARBEITER")} ({offeneAnfragen.length})</span></div>
       <div className="sec-b"><div className="kf-liste">
@@ -1196,7 +1196,7 @@ function ProtokollTab({ fp, mitarbeiter, toast, drole = "", schreibRechte = null
         ))}
       </div></div>
     </section>}
-    <section className="sec">
+    <section className="sec" data-anker="fp.uebergabe">
       <div className="sec-h"><span className="sec-n">📝</span>
         <span className="sec-t">{tt("ÜBERGABE / RÜCKGABE JE FAHRZEUG")} ({fp.fahrzeuge.length})</span></div>
       <div className="sec-b">
@@ -1428,7 +1428,7 @@ function WartungTab({ fp }) {
 
   return (
     <div className="kf-lt">
-      <section className="sec">
+      <section className="sec" data-anker="fp.tuev-faellig">
         <div className="sec-h"><span className="sec-n">⏰</span>
           <span className="sec-t">{tt("TÜV FÄLLIG / DEMNÄCHST")} ({faellig.length})</span></div>
         <div className="sec-b">
@@ -1456,7 +1456,7 @@ function WartungTab({ fp }) {
         </div>
       </section>
 
-      <section className="sec">
+      <section className="sec" data-anker="fp.tuev-alle">
         <div className="sec-h"><span className="sec-n">📋</span>
           <span className="sec-t">{tt("ALLE TÜV-TERMINE")} ({alle.length})</span></div>
         <div className="sec-b">

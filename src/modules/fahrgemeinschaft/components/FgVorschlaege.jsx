@@ -203,7 +203,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
 
   return (
     <>
-      <section className="sec">
+      <section className="sec" data-anker="fg.vorschlaege">
         <div className="sec-h"><span className="sec-n">🎯</span>
           <span className="sec-t">{tt("VORSCHLÄGE")} ({tagesVorschlaege.length})</span>
           <span className="grow" />
@@ -211,7 +211,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
               section replie et ce champ prend sa propre ligne — sans
               etiquette, rien ne disait ce qu'il choisit. */}
           <label className="lbl">{tt("Baustelle")}
-          <select className="inp no-print" value={gewaehlt} onChange={(e) => setZielBs(e.target.value)}>
+          <select className="inp no-print" data-anker="fg.baustelle-wahl" value={gewaehlt} onChange={(e) => setZielBs(e.target.value)}>
             {!bedarf.length && <option value="">{tt("— an diesem Tag niemand zu zweit —")}</option>}
             {bedarf.map((b) => (
               <option key={b.baustelle} value={b.baustelle}>{b.baustelle} ({b.anzahl} 👷)</option>))}
@@ -219,7 +219,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
           {/* S38 (11.09.2026) — sans Baustelle choisie il n'y a rien à
               analyser ; le sélecteur le dit à sa façon (« niemand zu
               zweit »), le bouton le dit à la sienne. */}
-          <button className="btn-ghost sm no-print" disabled={!gewaehlt || laeuft}
+          <button className="btn-ghost sm no-print" data-anker="fg.analyse" disabled={!gewaehlt || laeuft}
             title={!gewaehlt ? tt("Zuerst eine Baustelle wählen") : ""} onClick={analysieren}>
             {laeuft ? "…" : "🔄 " + tt("Analyse aktualisieren")}</button>
         </div>
@@ -227,7 +227,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
           <div className="hint">{tt("Die Analyse gruppiert nach Startpunkt (aktive Unterkunft vor Wohnadresse), Abfahrtszeit und RICHTUNG (Umweg-Rechnung). Sie schlägt vor und erklärt warum — bestätigt oder abgelehnt wird von Hand, mit Grund.")}</div>
 
           {tagesVorschlaege.map((v) => (
-            <div key={v.id} className="uk-karte">
+            <div key={v.id} className="uk-karte" data-anker="fg.vorschlag">
               <div className="uk-kopf">
                 <b className="uk-name">🚗 {v.baustelle}</b>
                 <span className={"wchip " + (v.score && v.score.summe >= 60 ? "green" : v.score && v.score.summe >= 35 ? "blue" : "amber")}
@@ -324,16 +324,16 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                     <label className="lbl">{tt("Abfahrt")}
                       <input className="inp w-zeit num" placeholder={tt("Abfahrt")}
                         value={bestForm.abfahrtZeit} onChange={(e) => setBestForm({ ...bestForm, abfahrtZeit: e.target.value })} /></label>
-                    <button className="btn-prim fp-einst-btn" onClick={() => bestaetigen(v)}>✓ {tt("Bestätigen")}</button>
+                    <button className="btn-prim fp-einst-btn" data-anker="fg.bestaetigen" onClick={() => bestaetigen(v)}>✓ {tt("Bestätigen")}</button>
                     <button className="btn-ghost sm" onClick={() => setBestForm(null)}>{tt("Abbrechen")}</button>
                   </>
                   : <>
-                    <button className="btn-dark" disabled={!!v.simulation}
+                    <button className="btn-dark" data-anker="fg.vorschlag-bestaetigen" disabled={!!v.simulation}
                       title={v.simulation ? tt("enthält unbestätigte Schichten — Simulation, nicht bestätigbar (§4)") : ""}
                       onClick={() => setBestForm({ vorschlagId: v.id,
                       treffpunkt: v.treffpunkt || v.unterkunftName || "", abfahrtZeit: v.abfahrtEmpfohlen || v.uhrzeit || "" })}>
                       ✓ {tt("Bestätigen")} ({1 + (v.mitfahrer || []).length} 👥)</button>
-                    <button className="btn-ghost sm" onClick={() => ablehnen(v)}>✗ {tt("Ablehnen (mit Grund)")}</button>
+                    <button className="btn-ghost sm" data-anker="fg.vorschlag-ablehnen" onClick={() => ablehnen(v)}>✗ {tt("Ablehnen (mit Grund)")}</button>
                   </>}
               </div>
             </div>))}
@@ -377,7 +377,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
 
       {/* ---------- Les FG TRAITÉES du jour : le cycle §11 visible ---------- */}
       {tagesFgs.length > 0 &&
-        <section className="sec">
+        <section className="sec" data-anker="fg.entschieden">
           <div className="sec-h"><span className="sec-n">✓</span>
             <span className="sec-t">{tt("ENTSCHIEDEN AN DIESEM TAG")} ({tagesFgs.length})</span></div>
           <div className="sec-b">
@@ -510,7 +510,7 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
                       } catch (e) { toast && toast(e.message, "err"); }
                     }}>✓ {tt("durchgeführt")}</button>}
                   {darfIchSchreiben && f.status === "Bestätigt" &&
-                    <button className="btn-ghost sm" data-geste="treffpunkt-aendern" title={tt("Treffpunkt / Abfahrt ändern — Beteiligte werden informiert")}
+                    <button className="btn-ghost sm" data-geste="treffpunkt-aendern" data-anker="fg.treffpunkt-aendern" title={tt("Treffpunkt / Abfahrt ändern — Beteiligte werden informiert")}
                       onClick={async () => {
                         const t1 = await frage({ titel: tt("Neuer Treffpunkt?"),
                           eingabe: { label: tt("Treffpunkt"), vorgabe: f.treffpunkt || "" },

@@ -174,7 +174,7 @@ function AutoPruefung({ befunde }) {
   const gA = ampel(befunde.probleme.some((b) => b.schwere === "fehler") ? "kritisch"
     : befunde.probleme.length ? "warn" : "ok");
   return (
-    <section className="sec">
+    <section className="sec" data-anker="dg.pruefungen">
       <div className="sec-h"><span className="sec-n">🔎</span>
         <span className="sec-t">{tt("AUTOMATISCHE PRÜFUNGEN")}</span>
         <span className="sec-act"><span className="kf-chip" style={{ background: gA.soft, color: gA.farbe }}>
@@ -923,7 +923,7 @@ export default function DiagnoseView(props) {
       {/* Konzept Optimierung 08.08 §13.2 — les douze auto-contrôles. */}
       <AutoPruefung befunde={autoPruefung} bump={bump} />
       {/* Bloc 6 (Wortlaut 41/42) : les interrupteurs du master. */}
-      <section className="sec">
+      <section className="sec" data-anker="dg.master-schalter">
         <div className="sec-h"><span className="sec-n">🎛</span>
           <span className="sec-t">{tt("MASTER-SCHALTER")}</span></div>
         <div className="sec-b">
@@ -972,7 +972,7 @@ export default function DiagnoseView(props) {
         </div>
       </section>
       {/* En-tête : santé globale */}
-      <section className="sec">
+      <section className="sec" data-anker="dg.system-health">
         <div className="sec-h">
           <span className="sec-n">🩺</span>
           <span className="sec-t">{tt("System-Health / Diagnose")}</span>

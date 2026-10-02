@@ -402,7 +402,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
 
   return (
     <div className="kf-lt vlf">
-      <section className="sec">
+      <section className="sec" data-anker="verlauf.liste">
         <div className="sec-h">
           <span className="sec-n">🧾</span>
           <span className="sec-t">{tt("VERLAUF — WER HAT WAS GETAN")}</span>
@@ -433,19 +433,19 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
           <div className="vlf-filter no-print">
             <label className="vlf-f grow">
               <span className="lbl">{tt("Bereich")}</span>
-              <select className="inp" value={fDomaene} onChange={(e) => setFDomaene(e.target.value)}>
+              <select className="inp" data-anker="verlauf.filter-bereich" value={fDomaene} onChange={(e) => setFDomaene(e.target.value)}>
                 <option value="">{tt("alle Bereiche")}</option>
                 {domaenen.map((d) => <option key={d} value={d}>{dIc(d)} {dLabel(d)}</option>)}
               </select>
             </label>
             <label className="vlf-f grow">
               <span className="lbl">{tt("Wer")}</span>
-              <input className="inp" placeholder={tt("Person …")} value={fAkteur}
+              <input className="inp" data-anker="verlauf.filter-person" placeholder={tt("Person …")} value={fAkteur}
                 onChange={(e) => setFAkteur(e.target.value)} />
             </label>
             <label className="vlf-f grow">
               <span className="lbl">{tt("Zeitraum")}</span>
-              <select className="inp vlf-einheit" value={fPeriode} onChange={(e) => setFPeriode(e.target.value)}>
+              <select className="inp vlf-einheit" data-anker="verlauf.filter-zeitraum" value={fPeriode} onChange={(e) => setFPeriode(e.target.value)}>
                 <option value="tag">{tt("Tag")}</option>
                 <option value="woche">{tt("Woche (KW)")}</option>
                 <option value="monat">{tt("Monat")}</option>
@@ -475,7 +475,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
               </div>}
             <label className="vlf-f grow wide">
               <span className="lbl">{tt("Suche")}</span>
-              <input className="inp vlf-such" placeholder={tt("Suchen (Aktion, Grund, Bezug) …")}
+              <input className="inp vlf-such" data-anker="verlauf.suche" placeholder={tt("Suchen (Aktion, Grund, Bezug) …")}
                 value={q} onChange={(e) => setQ(e.target.value)} />
             </label>
             {archiv.length > 0 &&

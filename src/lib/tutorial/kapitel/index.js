@@ -20,6 +20,13 @@ import { KAPITEL_LNB } from "./lnb.js";
 import { KAPITEL_LOHN } from "./lohn.js";
 import { KAPITEL_VERWALTUNG } from "./verwaltung.js";
 import { KAPITEL_PROJEKTMANAGER } from "./projektmanager.js";
+import { KAPITEL_CHEFIN } from "./chefin.js";
+import { KAPITEL_TEAMLEITER } from "./teamleiter.js";
+import { KAPITEL_MATERIAL } from "./material.js";
+import { KAPITEL_FUHRPARK } from "./fuhrpark.js";
+import { KAPITEL_KRAFTSTOFF } from "./kraftstoff.js";
+import { KAPITEL_FAHRGEMEINSCHAFT } from "./fahrgemeinschaft.js";
+import { KAPITEL_MASTER } from "./master.js";
 import { gemeinsameKapitel } from "./gemeinsam.js";
 
 /** Les chapitres PROPRES à chaque profil. Le registre y ajoute les chapitres
@@ -34,13 +41,20 @@ const EIGENE = Object.freeze({
   lohn: KAPITEL_LOHN,
   verwaltung: KAPITEL_VERWALTUNG,
   projektmanager: KAPITEL_PROJEKTMANAGER,
+  chefin: KAPITEL_CHEFIN,
+  teamleiter: KAPITEL_TEAMLEITER,
+  material: KAPITEL_MATERIAL,
+  fuhrpark: KAPITEL_FUHRPARK,
+  kraftstoff: KAPITEL_KRAFTSTOFF,
+  fahrgemeinschaft: KAPITEL_FAHRGEMEINSCHAFT,
+  master: KAPITEL_MASTER,
 });
 
 /** Les seize profils : le nom, et le métier en trois lignes au plus. */
 export const PROFIL_TEXT = Object.freeze({
   mitarbeiter: { name: "Mitarbeiter", zeilen: ["Du siehst deine Schichten und bestätigst sie.", "Du unterschreibst Dokumente und reichst Belege ein.", "Du erreichst das Büro und dein Team im Chat."] },
   einsatzleiter: { name: "Einsatzleitung", zeilen: ["Du planst die Woche und besetzt jede Schicht.", "Du bereitest Checkliste und Leistungsnachweis vor.", "Du reagierst, wenn jemand ausfällt."] },
-  teamleiter: { name: "Teamleiter", zeilen: ["Du entscheidest, was auf dich wartet.", "Du prüfst Anwesenheit und Durchführung.", "Du zeichnest „Firmenintern geprüft“."] },
+  teamleiter: { name: "Teamleiter", zeilen: ["Du entscheidest, was auf dich wartet.", "Du prüfst Anwesenheit und Durchführung.", "Du bereitest den Leistungsnachweis vor."] },
   chefin: { name: "Geschäftsführung", zeilen: ["Du siehst den Stand des Hauses im Cockpit.", "Du triffst die Entscheidungen, die bei dir liegen.", "Du liest Monat und Statistik."] },
   lohn: { name: "Lohnbuchhaltung", zeilen: ["Du erfasst und prüfst die Stunden.", "Du klärst Abweichungen.", "Du schließt den Monat ab."] },
   verwaltung: { name: "Verwaltung", zeilen: ["Du führst die Akte jedes Mitarbeiters.", "Du behältst Nachweise und ihre Fristen im Blick.", "Du siehst, wer nicht planbar ist, und warum."] },

@@ -260,10 +260,10 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
        Aucune classe existante ne bouge, aucune sonde ne perd sa prise. */
     <div className="kf-lt fg-bereich">
       <div className="seg2 wide no-print" style={{ marginBottom: 12 }}>
-        <button className={seg === "vorschlaege" ? "on" : ""} onClick={() => setSeg("vorschlaege")}>🎯 {tt("Vorschläge")}</button>
-        <button className={seg === "fahrten" ? "on" : ""} onClick={() => setSeg("fahrten")}>🚗 {tt("Fahrten")}</button>
+        <button className={seg === "vorschlaege" ? "on" : ""} data-anker="fg.reiter-vorschlaege" onClick={() => setSeg("vorschlaege")}>🎯 {tt("Vorschläge")}</button>
+        <button className={seg === "fahrten" ? "on" : ""} data-anker="fg.reiter-fahrten" onClick={() => setSeg("fahrten")}>🚗 {tt("Fahrten")}</button>
         <button className={seg === "nichtoptimiert" ? "on" : ""} onClick={() => setSeg("nichtoptimiert")}>🧐 {tt("Nicht optimiert")}</button>
-        <button className={seg === "probleme" ? "on" : ""} onClick={() => setSeg("probleme")}>
+        <button className={seg === "probleme" ? "on" : ""} data-anker="fg.reiter-probleme" onClick={() => setSeg("probleme")}>
           ⚠ {tt("Probleme")}{offeneProbleme ? ` (${offeneProbleme})` : ""}</button>
         <button className={seg === "statistik" ? "on" : ""} onClick={() => setSeg("statistik")}>📊 {tt("Statistik")}</button>
       </div>

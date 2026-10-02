@@ -86,14 +86,14 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
           </div>);
       })()}
       <div className="seg2 wide no-print" role="tablist">
-        <button className={seg === "anfragen" ? "on" : ""} role="tab" aria-selected={seg === "anfragen"}
+        <button className={seg === "anfragen" ? "on" : ""} role="tab" data-anker="kraftstoff.reiter-anfragen" aria-selected={seg === "anfragen"}
           onClick={() => setSeg("anfragen")}>⛽ {tt("Anfragen")}{offen > 0 && <i className="seg-badge">{offen}</i>}</button>
-        <button className={seg === "belege" ? "on" : ""} role="tab" aria-selected={seg === "belege"}
+        <button className={seg === "belege" ? "on" : ""} role="tab" data-anker="kraftstoff.reiter-belege" aria-selected={seg === "belege"}
           onClick={() => setSeg("belege")}>🧾 {tt("Belege & Konten")}{(zuPruefen + fehlt) > 0 && <i className="seg-badge">{zuPruefen + fehlt}</i>}</button>
         {kannZuordnen &&
           <button className={seg === "zuordnung" ? "on" : ""} role="tab" aria-selected={seg === "zuordnung"}
             onClick={() => setSeg("zuordnung")}>🛠 {tt("Zuordnung")}{offeneZuordnung > 0 && <i className="seg-badge">{offeneZuordnung}</i>}</button>}
-        <button className={seg === "rueck" ? "on" : ""} role="tab" aria-selected={seg === "rueck"}
+        <button className={seg === "rueck" ? "on" : ""} role="tab" data-anker="kraftstoff.reiter-rueck" aria-selected={seg === "rueck"}
           onClick={() => setSeg("rueck")}>↩ {tt("Rückzahlungen")}{rueckOffen > 0 && <i className="seg-badge">{rueckOffen}</i>}</button>
         <button className={seg === "bericht" ? "on" : ""} role="tab" aria-selected={seg === "bericht"}
           onClick={() => setSeg("bericht")}>Σ {tt("Bericht")}</button>

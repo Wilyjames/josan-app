@@ -73,7 +73,7 @@ export default function PushOptIn({ toast }) {
     return (
       <div>
         <div className="drow">
-          <span className="st-chip genehmigt">{tt("aktiv")}</span>
+          <span className="st-chip genehmigt" data-anker="push.aktiv">{tt("aktiv")}</span>
           <span className="grow">{tt("Push-Benachrichtigungen sind aktiv — du wirst sofort informiert, wenn sich dein Plan ändert.")}</span>
         </div>
         <button className="btn-ghost" style={{ marginTop: "var(--sp-2)" }} disabled={busy} onClick={deaktivieren}>
@@ -95,7 +95,7 @@ export default function PushOptIn({ toast }) {
       <div className="hint" style={{ marginBottom: 10 }}>
         {tt("Erhalte eine Nachricht auf dein Handy, sobald sich dein Plan ändert — auch wenn die App geschlossen ist.")}
       </div>
-      <button className="btn-prim" style={{ width: "auto" }} disabled={busy} onClick={aktivieren}>
+      <button className="btn-prim" data-anker="push.aktivieren" style={{ width: "auto" }} disabled={busy} onClick={aktivieren}>
         {busy ? "…" : "🔔 " + tt("Benachrichtigungen aktivieren")}
       </button>
     </div>

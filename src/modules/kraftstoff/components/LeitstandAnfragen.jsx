@@ -217,7 +217,7 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
       schichtEntfaellt: entfaellt ? tt(entfaellt.grundLabel) : "" }) });
 
   return (
-    <div className={"kf-item " + (entfaellt ? "rot" : st.farbe)}>
+    <div className={"kf-item " + (entfaellt ? "rot" : st.farbe)} data-anker="kraftstoff.anfrage">
       {/* S-078 — la mission n'a plus lieu. On le dit AVANT les deux boutons,
           on ne retire pas la demande : c'est une décision, pas une purge. */}
       {entfaellt &&
@@ -418,10 +418,10 @@ function AnfrageKarte({ a, fahrzeuge, annehmen, ablehnen, toast, alleAnfragen = 
                 l'homme lit avant de cliquer ce qu'il aurait lu après. */}
             <button className="bst-ok" disabled={!dateiGeprueft}
               title={dateiGeprueft ? "" : tt("Bitte zuerst den hochgeladenen Beleg öffnen")}
-              onClick={() => setModus("annehmen")}>✓ {tt("Annehmen")}</button>
+              data-anker="kraftstoff.anfrage.annehmen" onClick={() => setModus("annehmen")}>✓ {tt("Annehmen")}</button>
             <button className="bst-nein" disabled={!dateiGeprueft}
               title={dateiGeprueft ? "" : tt("Bitte zuerst den hochgeladenen Beleg öffnen")}
-              onClick={() => setModus("ablehnen")}>✕ {tt("Ablehnen")}</button>
+              data-anker="kraftstoff.anfrage.ablehnen" onClick={() => setModus("ablehnen")}>✕ {tt("Ablehnen")}</button>
           </>}
           {modus === "annehmen" && <div className="kf-lt-form">
             {(a.baustellen && a.baustellen.length > 1) && <>

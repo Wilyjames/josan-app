@@ -82,4 +82,76 @@ export const KAPITEL_MITARBEITER = Object.freeze([
     merke: ["Erst der Scan bei der Rückgabe nimmt das Material von deiner Liste."],
     fehler: [],
   },
+  // ------------------------------------------------------------
+  //  02.10.2026 · Wortlaut 373 — « n oublie pas le dernier profil
+  //  mitarbeiter ». Trois chapitres de plus, chacun sur un geste que la Mappe
+  //  ou le profil portaient sans chapitre : les notifications (la chaîne push
+  //  est en service, et aucun appareil n est encore inscrit), le matériel
+  //  avant la vacation, l Einweisung et le Nachweis.
+  // ------------------------------------------------------------
+  {
+    id: "ma-benachrichtigungen", profil: P, modul: "Profil", ic: "🔔", sicht: "profil", minuten: 1,
+    titel: "Benachrichtigungen einschalten",
+    wozu: "Mit Push erfährst du sofort, wenn sich dein Plan ändert, auch wenn die App geschlossen ist.",
+    schritte: [
+      { id: "abschnitt", anker: "ma-profil.benachrichtigungen", geste: "lesen",
+        satz: "In deinem Profil stehen die Benachrichtigungen: Schicht-Zuweisungen, Änderungen und Erinnerungen." },
+      { id: "aktivieren", anker: "push.aktivieren", geste: "lesen",
+        satz: "Ein Tipp schaltet Push ein. Dein Telefon fragt dich einmal um Erlaubnis; antworte mit Ja." },
+    ],
+    merke: [
+      "Ohne Push siehst du eine Änderung erst, wenn du die App öffnest.",
+      "Du kannst Push hier jederzeit wieder ausschalten.",
+    ],
+    fehler: [
+      "Die Frage des Telefons wegdrücken. Dann bleibt Push aus, bis du es in den Einstellungen des Telefons erlaubst.",
+    ],
+  },
+  {
+    id: "ma-material-vor-der-schicht", profil: P, modul: "Material", ic: "📦", sicht: "heute", minuten: 2,
+    titel: "Mein Material vor der Schicht",
+    wozu: "Deine Mappe sagt, welches Material für deine Schicht erwartet wird, was schon bei dir ist, und was fehlt.",
+    schritte: [
+      { id: "erwartet", anker: "sakra-mappe-material-erwartet", geste: "lesen",
+        satz: "Hier steht, was für deine Schicht vorgesehen ist." },
+      { id: "posten", anker: "sakra-mappe-material-posten", geste: "lesen",
+        satz: "Jede Zeile ist ein Gegenstand mit seiner Menge." },
+      { id: "beimir", anker: "sakra-mappe-material-beimir", geste: "lesen",
+        satz: "„Bei mir“ zeigt, was schon auf dich gebucht ist." },
+      { id: "eigentum", anker: "sakra-mappe-material-eigentum", geste: "lesen",
+        satz: "Gehört ein Gerät einer Fremdfirma, steht das dabei. Dann stellt die Fremdfirma es bereit." },
+      { id: "nicht", anker: "sakra-mappe-material-nicht-erhalten", geste: "lesen",
+        satz: "„Nicht erhalten“ meldet, dass etwas fehlt. Die Materialwirtschaft bekommt sofort eine Aufgabe mit Schicht, Ort und Gegenstand." },
+    ],
+    merke: [
+      "Melde ein fehlendes Teil vor der Schicht, nicht danach. Dann kann noch jemand helfen.",
+    ],
+    fehler: [
+      "Ohne ein vorgesehenes Gerät losfahren, ohne es zu melden.",
+    ],
+  },
+  {
+    id: "ma-einweisung-nachweis", profil: P, modul: "Heute", ic: "🪪", sicht: "heute", minuten: 2,
+    titel: "Einweisung und Leistungsnachweis in der Mappe",
+    wozu: "Vor der Schicht wartet vielleicht eine Einweisung, danach dein Leistungsnachweis. Beides steht in deiner Mappe.",
+    schritte: [
+      { id: "einweisung", anker: "sakra-mappe-einweisung-stand", geste: "lesen",
+        satz: "Hier steht, ob deine Einweisung für diese Schicht vorliegt." },
+      { id: "nachweis", anker: "sakra-mappe-nachweis-stand", geste: "lesen",
+        satz: "Der Stand deines Leistungsnachweises: offen, unterschrieben, abgegeben." },
+      { id: "oeffnen", anker: "sakra-mappe-nachweis-oeffnen", geste: "lesen",
+        satz: "Du öffnest den Nachweis und unterschreibst selbst. Das Tutorial unterschreibt nie für dich." },
+      { id: "kontakt", anker: "sakra-mappe-kontakt", geste: "lesen",
+        satz: "Die Kontakte deiner Schicht: wen du anrufst, wenn etwas fehlt." },
+      { id: "kunde", anker: "sakra-mappe-kunde", geste: "lesen",
+        satz: "Der Kunde und seine Ansprechperson vor Ort stehen hier." },
+    ],
+    merke: [
+      "Ohne Einweisung beginnt die Schicht nicht. Fehlt sie, sag es sofort.",
+    ],
+    fehler: [
+      "Den Nachweis erst Tage später unterschreiben. Dann fehlt er im Postfach.",
+    ],
+  },
 ]);
+

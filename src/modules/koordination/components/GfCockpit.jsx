@@ -348,11 +348,11 @@ function ZuweisenBox({ ko, akteur, toast }) {
     } catch (e) { toast && toast(tt(e.message), "err"); }
   };
   return (
-    <section className="sec">
+    <section className="sec" data-anker="gf.aufgabe">
       <div className="sec-h"><span className="sec-n">📌</span>
         <span className="sec-t">{tt("AUFGABE ZUWEISEN")}</span>
         <span className="grow" />
-        {!f && <button className="btn-ghost sm no-print koo-sec-btn"
+        {!f && <button className="btn-ghost sm no-print koo-sec-btn" data-anker="gf.aufgabe-neu"
           onClick={() => setF({ besitzerRolle: "", titel: "", beschreibung: "", prioritaet: "wichtig", deadline: "" })}>＋ {tt("Neue Aufgabe")}</button>}
       </div>
       {f && (
@@ -375,7 +375,7 @@ function ZuweisenBox({ ko, akteur, toast }) {
               <textarea className="inp ta" rows={2} value={f.beschreibung} onChange={(e) => setF({ ...f, beschreibung: e.target.value })} /></label>
           </div>
           <div className="kf-lt-akt koo-akt">
-            <button className="btn-prim fp-einst-btn" onClick={save}>{tt("Zuweisen")}</button>
+            <button className="btn-prim fp-einst-btn" data-anker="gf.aufgabe-zuweisen" onClick={save}>{tt("Zuweisen")}</button>
             <button className="btn-ghost sm" onClick={() => setF(null)}>{tt("Abbrechen")}</button>
           </div>
         </div></div>
@@ -456,7 +456,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
         </div>
       </section>
       {/* Gewinn-Header */}
-      <section className="sec">
+      <section className="sec" data-anker="gf.gesamtlage">
         <div className="sec-h"><span className="sec-n">💼</span>
           <span className="sec-t">{tt("ZAHLEN-COCKPIT — GESAMTLAGE")}</span>
           <span className="grow" />
@@ -574,7 +574,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
           position d'un `nth-child`. */}
       <section className="sec" data-anker={D4_ANKER.kacheln}>
         <div className="sec-h"><span className="sec-n">📊</span>
-          <span className="sec-t">{tt("DASHBOARDS JE ABTEILUNG")}</span></div>
+          <span className="sec-t" data-anker="gf.abteilungen">{tt("DASHBOARDS JE ABTEILUNG")}</span></div>
         <div className="sec-b">
           <div className="gf-kacheln">
             {/* 04.09.2026 — RÈGLE (2) DE WILFRID (audit C-14). `cursor:"default"`
@@ -629,7 +629,7 @@ export function ZahlenCockpit({ zahlen, mitarbeiter, noten, ko, akteur, benutzer
       </section>
 
       {/* Dashboard par Mitarbeiter */}
-      <section className="sec">
+      <section className="sec" data-anker="gf.ma-dashboard">
         <div className="sec-h"><span className="sec-n">👥</span>
           <span className="sec-t">{tt("MITARBEITER-DASHBOARD")} ({dash.length})</span></div>
         <div className="sec-b">
@@ -849,7 +849,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
 
   return (
     <div className="kf-lt">
-      <section className="sec">
+      <section className="sec" data-anker="gf.berichte">
         <div className="sec-h"><span className="sec-n">📥</span>
           <span className="sec-t">{tt("BERICHTE DER ABTEILUNGEN")} ({ko.berichte.length})</span></div>
         <div className="sec-b">
@@ -867,7 +867,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
                   {/* Chaque bouton STOPPE la propagation : sinon le clic
                       remonterait à la carte et ouvrirait une SECONDE boîte
                       par-dessus la première (et le 🗑 ouvrirait en effaçant). */}
-                  <button className="linkbtn" onClick={(e) => { e.stopPropagation(); lesen(b); }}>📖 {tt("Lesen")}</button>
+                  <button className="linkbtn" data-anker="gf.bericht-lesen" onClick={(e) => { e.stopPropagation(); lesen(b); }}>📖 {tt("Lesen")}</button>
                 </div>
               </div>
             ))}

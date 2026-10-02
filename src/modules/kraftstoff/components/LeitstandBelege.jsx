@@ -156,7 +156,7 @@ function BelegPruefung({ a, belegPruefen, toast }) {
             </div>))}
         </div>}
       <div className="kf-lt-akt no-print">
-        <button className="bst-ok" disabled={busy} onClick={() => pruefe({}, tt("Eingabe übernommen"))}>
+        <button className="bst-ok" data-anker="kraftstoff.beleg-uebernehmen" disabled={busy} onClick={() => pruefe({}, tt("Eingabe übernommen"))}>
           ✓ {tt("Eingabe behalten")} ({euro(b.belegBetrag)})
         </button>
         {b.ocrBetrag != null &&
@@ -233,7 +233,7 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
   };
 
   return (
-    <div className={"kf-item " + (phase === "freigegeben" ? "orange" : phase === "beleg_erhalten" ? "blau" : "grau")}>
+    <div className={"kf-item " + (phase === "freigegeben" ? "orange" : phase === "beleg_erhalten" ? "blau" : "grau")} data-anker="kraftstoff.beleg">
       <div className="kf-item-h">
         <b className="kf-item-t">{a.name || a.maId}</b>
         <span className="kf-item-g" style={{ margin: 0 }}>
@@ -295,7 +295,7 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
         </div>
       </div>}
       {phase === "freigegeben" && !a.belegVerlust && <div className="kf-lt-akt no-print">
-        <button className="btn-ghost sm" disabled={busy} onClick={erinnere}>
+        <button className="btn-ghost sm" data-anker="kraftstoff.beleg-erinnern" disabled={busy} onClick={erinnere}>
           🔔 {tt("Erinnern")}{a.beleg && a.beleg.erinnerungsStufe > 1 ? ` (${a.beleg.erinnerungsStufe - 1}× ${tt("erinnert")})` : ""}
         </button>
         {darfVerlust && !verlustAn &&
@@ -374,7 +374,7 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
           </div>
         );
       return (
-        <section key={phase} className="sec">
+        <section key={phase} className="sec" data-anker="kraftstoff.belege-phase">
           <div className="sec-h"><span className="sec-n">{ic}</span>
             <span className="sec-t">{tt(titel)} ({liste.length})</span></div>
           {/* `sec-b` : la respiration commune a toutes les sections. */}
@@ -476,12 +476,12 @@ export default function LeitstandBelege({ lt, wer, toast, fahrzeuge = [], preisE
     })()}
 
     {/* ---------- Saldi & Freischaltung Aufrechnung (§15) ---------- */}
-    <section className="sec">
+    <section className="sec" data-anker="kraftstoff.salden">
       <div className="sec-h"><span className="sec-n">€</span>
         <span className="sec-t">{tt("MITARBEITER-KONTEN — SALDEN & AUFRECHNUNG")} ({salden.length})</span></div>
       <div className="sec-b">
       {salden.length ? salden.map((s) => (
-        <div key={s.maId} className="kf-saldozeile">
+        <div key={s.maId} className="kf-saldozeile" data-anker="kraftstoff.saldo">
           <b className="kf-saldozeile-n">{s.name}</b>
           <b className={"kf-bew-b " + (s.saldo < 0 ? "neg" : "pos")}>{euro(s.saldo)}</b>
           <button className="linkbtn" onClick={() => setVerlaufVon(verlaufVon === s.maId ? null : s.maId)}>
