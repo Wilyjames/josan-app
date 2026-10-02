@@ -16,6 +16,13 @@
 //  ne sait rien des modules : il les appelle dans l'ordre, relève ce que
 //  chacun dit avoir posé, et NOMME celui qui échoue au lieu de se taire.
 //
+//  LE NOM DES FICHIERS. Chaque semis s'appelle `<module>.demodata.js` : ce
+//  sont des DONNÉES de démonstration, des enregistrements écrits une fois
+//  dans le magasin, et non des textes d'écran. Le garde des langues
+//  (`i18n.logik`) range déjà sous ce nom les fichiers qui écrivent un
+//  enregistrement ; le texte d'une leçon ou d'un écart de démonstration y
+//  est une saisie, comme celle d'un utilisateur.
+//
 //  LES RÈGLES, les mêmes que le semis du 11.09 :
 //   · par les PORTES des modules quand elles existent, jamais une forme devinée ;
 //   · une clé ne s'écrit que si elle est VIDE : rejoué, le semis ne double rien ;
@@ -28,12 +35,12 @@
 /** Les semis, dans l'ordre. Un module absent du dépôt n'est pas une erreur du
  *  semis : son chargement échoue, et l'échec est NOMMÉ dans `fehler`. */
 const SCHRITTE = Object.freeze([
-  ["dokumente", () => import("./demo/dokumente.js")],
-  ["erfahrung", () => import("./demo/erfahrung.js")],
-  ["unterkunftPruefung", () => import("./demo/unterkunftPruefung.js")],
-  ["qualitaet", () => import("./demo/qualitaet.js")],
-  ["schichtDetail", () => import("./demo/schichtDetail.js")],
-  ["datencenter", () => import("./demo/datencenter.js")],
+  ["dokumente", () => import("./demo/dokumente.demodata.js")],
+  ["erfahrung", () => import("./demo/erfahrung.demodata.js")],
+  ["unterkunftPruefung", () => import("./demo/unterkunftPruefung.demodata.js")],
+  ["qualitaet", () => import("./demo/qualitaet.demodata.js")],
+  ["schichtDetail", () => import("./demo/schichtDetail.demodata.js")],
+  ["datencenter", () => import("./demo/datencenter.demodata.js")],
 ]);
 export const DEMO_OKTOBER_SCHRITTE = Object.freeze(SCHRITTE.map(([name]) => name));
 
