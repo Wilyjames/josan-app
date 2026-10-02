@@ -1,12 +1,31 @@
 // ============================================================
 //  LE MASQUE À POSER DANS LA PAGE, AVANT CHAQUE CLICHÉ (clause 311).
 //
-//  POURQUOI IL EXISTE. Les données de DÉMONSTRATION (`src/lib/demoData.js`)
-//  portent des noms de personnes RÉELLES. Le 01.10.2026, une capture de la
-//  campagne les a montrés dans le tableau « Team des Tages ». La règle des
-//  captures du 10.09 vaut donc AUSSI en démonstration : avant chaque cliché,
-//  aucun nom ni téléphone de personne réelle, et « Gemeldet als »,
-//  « Abgerechnet als », « Aufenthalt » masqués.
+//  POURQUOI IL EXISTE. Le 01.10.2026, une capture de la campagne a montré des
+//  noms de personnes RÉELLES dans le tableau « Team des Tages » : les données
+//  de démonstration les portaient. La règle des captures du 10.09 vaut donc
+//  AUSSI en démonstration : avant chaque cliché, aucun nom ni téléphone de
+//  personne réelle, et « Gemeldet als », « Abgerechnet als », « Aufenthalt »
+//  masqués.
+//
+//  CE QUI A CHANGÉ DEPUIS, et pourquoi la liste ne bouge pas (02.10.2026). La
+//  clause 350 a remplacé les cinq noms de `src/lib/demoData.js` par des noms
+//  inventés (Dorian Hellmann, Timon Neuber, Fabian Nack, Milan Alder, Bertil
+//  Bornemann), et ce fichier n'en porte plus un seul vrai. Mesuré : zéro
+//  occurrence des cinq, cinquante et une des inventés.
+//
+//  On ne retire pourtant AUCUN nom de la liste ci-dessous, et c'est voulu. Les
+//  cinq sont des personnes réelles : elles vivent encore dans les sondes de
+//  `scripts/v10/`, elles peuvent revenir dans un jeu de données, et un masque
+//  qui a cessé de chercher ne prévient de rien le jour où elles reviennent. Le
+//  coût de les garder est nul, celui de les retirer ne se paierait qu'une fois.
+//  C'est AUSSI pourquoi le masque dit maintenant ce qu'il a CHERCHÉ : sans
+//  `gesucht` et `stumm`, « namen: 0 » se lirait comme « rien de sensible » là
+//  où il ne dit plus que « ces cinq-là ne sont pas sur cet écran ».
+//
+//  LES PRÉNOMS DU BUREAU, eux, sont toujours dans les données (huit
+//  occurrences au 02.10, dont la page d'accueil « Guten Tag, … ») : cette
+//  partie du masque travaille à chaque cliché.
 //
 //  OÙ IL S'EMPLOIE. Dans la page, par `javascript_tool`, APRÈS chaque
 //  navigation et AVANT chaque cliché : l'app re-rend ses nœuds, et un masque
