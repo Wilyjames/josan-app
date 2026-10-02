@@ -17,31 +17,92 @@ import { leereZeile } from "../modules/einsatzsteuerung/logic.js";
 // calendrier à un index 0..6 de semaine. La démo se recale sur aujourd'hui à
 // chaque chargement ; ses dates ne peuvent donc pas être écrites en dur.
 import { today0, weekTagFor, isoDay, dayDate } from "./dates.js";
+// 02.10.2026 · clause 345 (« les données demo adaptées à tous les nouveaux
+// updates du système ») — LA DÉMO PASSE PAR LES PORTES DU DOMAINE. Les quatre
+// statuts des manuels, la marque « sans statut » et le gabarit sont des noms
+// de la maison, pas des chaînes recopiées ; `planStatusSetzen` est la porte
+// qui pose un statut sur un article du plan, et elle refuse ce qu'elle ne
+// reconnaît pas. Les deux fichiers sont des règles pures, sans magasin : ce
+// fichier de données reste importable partout, y compris au banc.
+import { VORLAGE, MATERIAL_STATUS, OHNE_STATUS } from "./lnwMaterial.js";
+import { planStatusSetzen } from "./nachweis.js";
 
 export function demoData(){
   const monday=(()=>{const t=today0();t.setDate(t.getDate()-((t.getDay()+6)%7));return t;})();
   const nm=new Date(monday);nm.setDate(monday.getDate()+7);
-  const B=(name,acts,addr)=>{const b=emptyBlock();b.addr=addr||"";
+  // 02.10.2026 · clause 345 — LE JOUR DE LA SEMAINE PAR SON INDEX. Les statuts
+  // du matériel sont datés ; la démo se recale sur aujourd'hui à chaque
+  // chargement, donc aucune de ces dates ne peut être écrite en dur.
+  const jw1=(d)=>isoDay(dayDate(monday,d));
+  // Le quatrième argument porte ce qui est du KASTEN et non du jour : la marque
+  // de l'Auftrag (`eigentum`) et le Nachweis du chantier (`nachweis`).
+  const B=(name,acts,addr,kasten)=>{const b=emptyBlock();b.addr=addr||"";
     Object.entries(acts).forEach(([d,cfg])=>{d=+d;b.titles[d]=name;
       Object.assign(b.days[d],{uhrzeit:cfg.u,kunde:cfg.k||"",anr:cfg.a||"",ln:cfg.ln||"",status:cfg.st||"",kritisch:cfg.kr||"",tp:cfg.tp||"",ap:cfg.ap||""});
+      // clause 345 : le volet documentaire du jour (Betra, SiPla, Art der
+      // Arbeit). Il se pose ICI parce que le Schicht-Detail le lit DANS la
+      // semaine — App.jsx copie les semaines avant que les semis tournent, un
+      // magasin posé après ne l'atteindrait jamais.
+      if(cfg.z)b.days[d].z=cfg.z;
       (cfg.p||[]).forEach(([fn,who,auto])=>{const row=leereZeile();
         row.perDay[d]={funktion:fn,gemeldet:who,abgerechnet:"",auto:auto?"X":""};b.pers.push(row);});
-      (cfg.m||[]).forEach(([nm,mg,st,so])=>b.mat.push({tag:d,name:nm,menge:mg||"",status:st||"",standort:so||""}));});return b;};
+      // Le cinquième élément est le nombre de Box, et `packWeek` ne le garde
+      // que pour un ATWS (`istAtws`) : posé ailleurs, il ne survivrait pas à
+      // l'aller-retour, et la démo montrerait un champ que l'app perd.
+      (cfg.m||[]).forEach(([nm,mg,st,so,bx])=>b.mat.push({tag:d,name:nm,menge:mg||"",status:st||"",standort:so||"",...(bx==null?{}:{boxen:bx})}));});
+    if(kasten&&kasten.eigentum)b.eigentum=kasten.eigentum;
+    if(kasten&&kasten.nachweis)b.nachweis=kasten.nachweis;
+    return b;};
+  // LES STATUTS DU MATÉRIEL PLANIFIÉ, posés par la PORTE (`planStatusSetzen`)
+  // et non écrits à la main. La porte refuse un jour invalide et un statut
+  // qu'elle ne reconnaît pas : écrite à la main, la démo pourrait montrer une
+  // forme que l'app n'accepte pas, et personne ne le verrait avant l'écran.
+  //
+  // Les cinq cas que les manuels et le Wortlaut 262 distinguent sont ici, sur
+  // deux chantiers : les trois statuts d'une période (Aufbau le premier jour,
+  // Vorhaltung entre les deux, Abbau le dernier), le quatrième pour un
+  // matériel monté et démonté le même jour, un statut LIBRE écrit à la main,
+  // et un matériel laissé SANS statut par décision (`OHNE_STATUS`) — qui n'est
+  // pas la même chose qu'un statut jamais renseigné.
+  const nwKL=[["ATWS",0,MATERIAL_STATUS.AUFBAU],["ATWS",1,MATERIAL_STATUS.VORHALTUNG],
+    ["ATWS",2,MATERIAL_STATUS.ABBAU],["Warnweste",0,OHNE_STATUS],
+    ["Handlampe",1,"Ersatzgerät aus dem Lager"]]
+    .reduce((n,[art,tag,st])=>planStatusSetzen(n,art,jw1(tag),st),{kunde:"InfraGo",vorlage:VORLAGE.INFRAGO});
+  // Mannheim n'a PAS de gabarit : son Kunde (DB Netz) n'est aucun des trois, et
+  // le Kasten le dit au lieu d'en supposer un. C'est un état que l'écran sait
+  // montrer, et la démo doit le montrer aussi.
+  const nwMA=planStatusSetzen({kunde:"DB Netz"},"Absperrbake",jw1(1),MATERIAL_STATUS.AUFBAU_UND_ABBAU);
   const w1={tag:weekTagFor(monday),monday:monday.toISOString(),blocks:[
     B("Kaiserslautern Hbf",{
-      0:{u:"07:00-19:00",k:"InfraGo",a:"A-2291",ln:"X",st:"Erfolgreich",tp:"Parkplatz Gleis 1, KL Hbf",ap:"Hr. Weber · 0170 5551212 · weber@infrago.de",p:[["100 SI","Daniel Hebinger",1],["150 SA","Franck Nami"]],m:[["ATWS","1","auf Baustelle","Baustelle Gleis 1"],["Warnweste","4","auf Baustelle","LKW"]]},
-      1:{u:"07:00-17:00",k:"InfraGo",a:"A-2291",st:"Erfolgreich",p:[["100 SI","Daniel Hebinger",1],["150 SA","Franck Nami"]],m:[["ATWS","1","auf Baustelle","Baustelle Gleis 1"],["Handlampe","2","bei Mitarbeiter","Daniel Hebinger"]]},
-      2:{u:"08:00-16:00",k:"InfraGo",a:"A-2291",p:[["325 BÜP","Daniel Hebinger",1]]}},"Hauptbahnhof Kaiserslautern"),
+      0:{u:"07:00-19:00",k:"InfraGo",a:"A-2291",ln:"X",st:"Erfolgreich",tp:"Parkplatz Gleis 1, KL Hbf",ap:"Hr. Weber · 0170 5551212 · weber@infrago.de",p:[["100 SI","Daniel Hebinger",1],["150 SA","Franck Nami"]],m:[["ATWS","1","auf Baustelle","Baustelle Gleis 1",4],["Warnweste","4","auf Baustelle","LKW"]],
+        z:{betra:"Betra 4711/2026 — Gleis 1 gesperrt, Umfahrung über Gleis 3",
+          sipla:"SiPla KL-2026-14 — Sicherung durch ATWS, Warnverantwortlicher vor Ort",
+          artDerArbeit:"Oberbauarbeiten: Schienenwechsel Gleis 1, km 2,1 bis km 2,6"}},
+      1:{u:"07:00-17:00",k:"InfraGo",a:"A-2291",st:"Erfolgreich",p:[["100 SI","Daniel Hebinger",1],["150 SA","Franck Nami"]],m:[["ATWS","1","auf Baustelle","Baustelle Gleis 1",4],["Handlampe","2","bei Mitarbeiter","Daniel Hebinger"]],
+        z:{artDerArbeit:"Oberbauarbeiten: Stopfen und Richten Gleis 1"}},
+      2:{u:"08:00-16:00",k:"InfraGo",a:"A-2291",p:[["325 BÜP","Daniel Hebinger",1]],m:[["ATWS","1","auf Baustelle","Baustelle Gleis 1",4]]}},"Hauptbahnhof Kaiserslautern",
+      // L'Auftrag TRANCHÉ : la mesure est de Josan. Le champ n'est jamais
+      // « josan » par défaut (concept Eigentum, update 3) — ici quelqu'un a
+      // tranché, et c'est ce que la démonstration doit montrer.
+      {eigentum:{massnahme:"josan"},nachweis:nwKL}),
     B("Mannheim Rbf",{
-      1:{u:"06:00-16:00",k:"DB Netz",a:"A-2301",tp:"Gleis 7, Rangierbahnhof",ap:"Hr. Schuster · 0160 7788990 · schuster@dbnetz.de",p:[["300 SAS","Teddy Noumsi",1],["200 ARB","Mesut Akbas"]],m:[["Rottenwarngerät","1","im Lager","Lager Rodgau"],["Absperrbake","6","auf Baustelle","Gleis 7"]]},
+      1:{u:"06:00-16:00",k:"DB Netz",a:"A-2301",tp:"Gleis 7, Rangierbahnhof",ap:"Hr. Schuster · 0160 7788990 · schuster@dbnetz.de",p:[["300 SAS","Teddy Noumsi",1],["200 ARB","Mesut Akbas"]],m:[["Rottenwarngerät","1","im Lager","Lager Rodgau"],["Absperrbake","6","auf Baustelle","Gleis 7"]],
+        z:{sipla:"SiPla MA-2026-07 — Rottenwarngerät, Rückzugsweg über Gleis 8",
+          artDerArbeit:"Rangierbetrieb absichern, Weichenreinigung Gleis 7"}},
       2:{u:"06:00-16:00",k:"DB Netz",a:"A-2301",p:[["300 SAS","Teddy Noumsi",1],["200 ARB","Mesut Akbas"]]},
-      3:{u:"06:00-14:00",k:"DB Netz",a:"A-2301",p:[["300 SAS","Teddy Noumsi",1]]}},"Mannheim Hauptbahnhof"),
+      3:{u:"06:00-14:00",k:"DB Netz",a:"A-2301",p:[["300 SAS","Teddy Noumsi",1]]}},"Mannheim Hauptbahnhof",
+      // L'AUTRE CÔTÉ DE LA MÊME RÈGLE : la mesure est d'une entreprise
+      // étrangère, et elle est NOMMÉE. « fremd » sans firme serait un demi-fait.
+      {eigentum:{massnahme:"fremd",firma:"Bahnbau Pfalz GmbH"},nachweis:nwMA}),
     B("Karlsruhe Gbf",{
       0:{u:"06:00-15:00",k:"InfraGo",a:"A-2305",st:"Problem",tp:"Einfahrt Gbf West",ap:"Fr. Lang · 0171 4455667 · lang@infrago.de",p:[["100 SI","Franck Nami"],["325 BÜP","Bertan Bogazkaya",1]]}},"Güterbahnhof Karlsruhe"),
     B("Homburg (Saar)",{
       0:{u:"08:00-16:00",k:"Fwd",a:"A-2316",st:"Storniert",p:[["200 ARB","Mesut Akbas"]]}},"Bahnhof Homburg (Saar)"),
     B("Bf Bruchsal",{
-      2:{u:"22:00-06:00",k:"Fwd",a:"A-2288",st:"Kritisch",kr:"JA",tp:"BÜ km 4,2",ap:"Fr. Kaiser · 0151 2233445 · kaiser@fwd-bahn.de",p:[["300 SAS","Teddy Noumsi"],["100 SI","Daniel Hebinger",1]]}},"Bahnhof Bruchsal"),
+      2:{u:"22:00-06:00",k:"Fwd",a:"A-2288",st:"Kritisch",kr:"JA",tp:"BÜ km 4,2",ap:"Fr. Kaiser · 0151 2233445 · kaiser@fwd-bahn.de",p:[["300 SAS","Teddy Noumsi"],["100 SI","Daniel Hebinger",1]],
+        m:[["ATWS","1","auf Baustelle","BÜ km 4,2",2]],
+        z:{betra:"Betra 5120/2026 — Nachtsperrung BÜ km 4,2, 22:00 bis 06:00",
+          artDerArbeit:"Bahnübergang: Erneuerung der Schrankenantriebe"}}},"Bahnhof Bruchsal"),
     B("Ludwigshafen Rbf",{
       3:{u:"07:00-15:00",k:"InfraGo",a:"A-2312",st:"Ausfallschicht bezahlt",ap:"Hr. Braun · 0170 3344556 · braun@infrago.de",p:[["150 SA","Mesut Akbas"]]}},"Rangierbahnhof Ludwigshafen"),
     B("BÜ Wiesloch",{
@@ -213,6 +274,24 @@ export function demoData(){
   // w2 : rien — la semaine n'est pas encore facturée.
 
   return{weeks:[w0,w1,w2],demoStates,stammdaten:{verbrauch:8,preis:2,dispoPin:"2026",psa:{},
+    // 02.10.2026 · clause 346 (« tous les écrans doivent être bien expliqués
+    // par les données de démonstration ») — LES FICHES CLIENT (C4). Sans elles,
+    // le panneau documentaire du Schicht-Detail laissait la lettre du gabarit
+    // OUVERTE avec son motif, pour les trois clients de la démo à la fois :
+    // l'écran disait juste, mais il ne montrait jamais le cas renseigné.
+    // Les trois fiches couvrent les trois gabarits de la maison ; DB Netz et
+    // DB Bahnbau restent volontairement absents, parce qu'un client sans fiche
+    // est un état que l'écran sait dire et que la démonstration doit garder.
+    kundenStammdaten:[
+      {name:"InfraGo",lnwTyp:"InfraGO",vorlageVersion:"2.1",gueltigAb:isoDay(dayDate(monday,0)),
+        periodizitaet:"taeglich",ausfallRegel:"bezahlt",ausfallHinweis:"Ausfallschicht wird mit 8 h abgerechnet",
+        bemerkung:"Nachweis je Tag, Unterschrift des Auftraggebers auf Nr. 12"},
+      {name:"Fwd",lnwTyp:"FWD",vorlageVersion:"1.4",gueltigAb:isoDay(dayDate(monday,0)),
+        periodizitaet:"taeglich",ausfallRegel:"nicht_bezahlt",ausfallHinweis:"Ausfall ohne Vergütung",
+        bemerkung:"Baustellenlänge in Metern, Feste Absperrung in der Spalte"},
+      {name:"FSG",lnwTyp:"FSG",vorlageVersion:"1.0",gueltigAb:isoDay(dayDate(monday,0)),
+        periodizitaet:"woechentlich",ausfallRegel:"",ausfallHinweis:"",
+        bemerkung:"Auftragnehmer ist die FSG GmbH, nicht Josan"}],
     social:{facebook:"https://facebook.com/josanbahnbetrieb",instagram:"https://instagram.com/josanbahnbetrieb",tiktok:"https://tiktok.com/@josanbahnbetrieb"},
     imports:[{name:"Einsatzplanung_2026_Q3_JulSep.xlsx",ts:iso2(heute),n:3}],
     rollen:{chefin:"1111",einsatzleiter:"2222",statistiker:"3333",lohn:"4444",kraftstoff:"5555",material:"6666",lnb:"7777"},
