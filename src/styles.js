@@ -14567,8 +14567,21 @@ input[type=month].inp{width:calc(15ch + 44px)}
    est une occasion de coupure, et le navigateur s en sert : le mot se coupe
    proprement en deux. Le plus long morceau se mesure entre espaces ET traits,
    pas entre espaces seuls. */
+/* 02.10.2026 . LE MINIMUM PASSE DE 96 A 117 PX, ET C EST UNE MESURE.
+   Mon onzieme critere a trouve ma propre regle en faute sur le Kraftstoff :
+   l onglet « Rückzahlungen » recevait une case de 111,66 px, dont 95,66 de
+   place pour le texte une fois les 16 px de rembourrage otes, et le mot en
+   demande 100 dans sa police. Il se coupait en son milieu.
+   Le minimum vaut donc 117 px : 100 pour le mot le plus long mesure, plus ses
+   16 px de rembourrage, arrondi au pixel superieur. Ce n est pas un chiffre
+   choisi, c est celui que le mot exige.
+   CE QUE CELA COUTE, et il faut le dire : dans un cadre de 355 px, trois cases
+   de 117 plus deux pas de 6 font 363, donc la rangee passe a DEUX colonnes et
+   gagne une ligne. Au-dela de 400 px de cadre, les trois reviennent d
+   elles-memes, puisque la grille est en auto-fit. Une ligne de plus vaut mieux
+   qu un mot coupe en deux. */
 @media screen and (max-width:620px){
- .seg2:not(.ln-reiter){display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));
+ .seg2:not(.ln-reiter){display:grid;grid-template-columns:repeat(auto-fit,minmax(117px,1fr));
   gap:6px;padding:4px}
  .seg2:not(.ln-reiter)>button{min-width:0;white-space:normal;
   padding-left:8px;padding-right:8px;font-size:var(--fs-sm)}
@@ -16270,4 +16283,37 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
    mieux que soixante et onze. Si la reponse est oui, ces lignes restent
    mortes et la mesure explique pourquoi. */
 /* ---- fin UK bis UNTERKUNFT ---- */
+
+/* ============================================================
+   25 . 02.10.2026 - LA LOI DU POUCE ATTEINT ENFIN LES DEPLIANTS.
+
+   LE FAIT. Balayage des ecrans a 375 px : sur les Leistungsnachweise, le
+   depliant " Bereits zugeordnete Boxen anzeigen " rend 25 px de haut. C est
+   une PORTE : on l ouvre du doigt, comme un bouton. Le plancher de la maison
+   est de 44 px.
+
+   POURQUOI PERSONNE NE L AVAIT VU. Un "summary" n est ni un "button" ni un
+   "a[href]" : les sondes qui listent les cibles par ces deux noms ne le voient
+   pas. La maison l avait deja paye une fois (" la loi du pouce ne voit pas les
+   depliants ", 19 px sous un vert a 827 cibles). La sonde d ecran le compte
+   desormais, et elle a retrouve le meme defaut ailleurs.
+
+   LA REGLE. Au telephone, tout depliant du contenu tient le plancher. La
+   hauteur est posee en jeton, et le rembourrage se calcule pour que le texte
+   reste CENTRE dans la cible quelle que soit sa police : la moitie de ce qui
+   manque entre la hauteur de ligne et le plancher, en haut comme en bas.
+   "display:list-item" n est pas touche, donc le triangle d ouverture reste.
+
+   CE QUE CELA COUTE. Chaque depliant sous le plancher gagne la difference.
+   Un seul etait concerne sur les ecrans mesures ; les quarante-cinq de
+   l Unterkunft etaient deja au-dessus, la sonde y comptait zero. Si un ecran
+   en porte beaucoup, il grandira, et c est le prix de la loi.
+
+   AUCUN ACCENT GRAVE.
+   ============================================================ */
+@media screen and (max-width:620px){
+ .content summary{min-height:var(--tap);box-sizing:border-box;
+  padding-top:calc((var(--tap) - 1.45em) / 2);padding-bottom:calc((var(--tap) - 1.45em) / 2)}
+}
+/* ---- fin LA LOI DU POUCE ET LES DEPLIANTS ---- */
 `;
