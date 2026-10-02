@@ -65,7 +65,7 @@ describe("R25 · A8 — la demo parle les six langues comme le reel (92)", () =>
   it("A8 · le choix de langue d'un visiteur est un geste de DEMO comme un autre : il ne touche pas la fiche reelle", async () => {
     await sSet("app:stammdaten", { mitarbeiter: [
       { id: "ma-anna", name: "Anna Muster", sprache: "de" },
-      { id: "ma-teddy", name: "Teddy Noumsi", sprache: "fr" }] });
+      { id: "ma-timon", name: "Timon Neuber", sprache: "fr" }] });
     await sSet("state:eventlog", []);
     await globalDemoAktivieren(ADMIN, "master");
     const sd = await sGet("app:stammdaten", null);
@@ -198,7 +198,7 @@ describe("R25 · A15 — les quatre charnieres, lues VERBATIM puis mesurees", ()
     const a = await sGet("state:showroom", []);
     await sSet("state:showroom", [...a, { id: "sr-besucher-A", von: "Anna" }]);
     const b = await sGet("state:showroom", []);
-    await sSet("state:showroom", [...b, { id: "sr-besucher-B", von: "Bertan" }]);
+    await sSet("state:showroom", [...b, { id: "sr-besucher-B", von: "Bertil" }]);
     expect((await sGet("state:showroom", [])).map((x) => x.id),
       "① les deux visiteurs sont dans le meme monde et se voient")
       .toEqual(["sr-echt", "sr-besucher-A", "sr-besucher-B"]);

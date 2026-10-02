@@ -126,20 +126,20 @@ describe("A6 · la repetition", () => {
     await saveFile("f-1", blob("f-1"));
     expect(await sGet(FILEINDEX_KEY, []), "l'index ne double pas").toEqual(["f-1"]);
     const key = `${TAG}|0`;
-    await dateienRepository.fotoHinzufuegen(key, { fileId: "f-1", name: "Gleisbereich (vorher)", von: "Daniel Hebinger" });
-    await dateienRepository.fotoHinzufuegen(key, { fileId: "f-1", name: "Gleisbereich (vorher)", von: "Daniel Hebinger" });
+    await dateienRepository.fotoHinzufuegen(key, { fileId: "f-1", name: "Gleisbereich (vorher)", von: "Dorian Hellmann" });
+    await dateienRepository.fotoHinzufuegen(key, { fileId: "f-1", name: "Gleisbereich (vorher)", von: "Dorian Hellmann" });
     expect((await dateienRepository.fotosList())[key], "un seul exemplaire").toHaveLength(1);
   });
 
   it("la SECONDE VERSION est nommee, jamais un ecrasement muet : l'heure et l'auteur d'origine tiennent", async () => {
     const key = `${TAG}|0`;
     await dateienRepository.fotoHinzufuegen(key, {
-      fileId: "f-2", name: "Bild", note: "roh", von: "Daniel Hebinger", ts: "2027-02-15T07:00:00.000Z" });
+      fileId: "f-2", name: "Bild", note: "roh", von: "Dorian Hellmann", ts: "2027-02-15T07:00:00.000Z" });
     await dateienRepository.fotoHinzufuegen(key, {
-      fileId: "f-2", name: "Absperrung montiert", note: "Sicherung Ostseite", von: "Teddy Noumsi" });
+      fileId: "f-2", name: "Absperrung montiert", note: "Sicherung Ostseite", von: "Timon Neuber" });
     const [e] = (await dateienRepository.fotosList())[key];
     expect(e.name, "le nouveau nom est pris").toBe("Absperrung montiert");
-    expect(e.von, "le DEPOT d'origine garde son auteur").toBe("Daniel Hebinger");
+    expect(e.von, "le DEPOT d'origine garde son auteur").toBe("Dorian Hellmann");
     expect(e.ts, "et son heure").toBe("2027-02-15T07:00:00.000Z");
   });
 

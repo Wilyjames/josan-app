@@ -54,7 +54,7 @@ const MOIS_TEXTE = AM_RAND.slice(0, 7);              // ce que lit genehmigteDes
 const MOIS_LOCAL = periodenKey(AM_RAND, "monat");    // ce que lit berichtAggregat
 
 const nAnfrage = (o = {}) => ({
-  id: "a1", maId: "P-1", name: "Teddy", status: "angenommen",
+  id: "a1", maId: "P-1", name: "Timon", status: "angenommen",
   createdAt: AM_RAND, betragVorschlag: 61.63, betragFreigegeben: 61.63, ...o,
 });
 

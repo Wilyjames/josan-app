@@ -59,7 +59,7 @@ const beimMa = async (id) => notificationsRepository.list({ art: "ma", id });
 const glockenFuer = async (maId, praefix, dokId) => (await beimMa(maId))
   .filter((n) => String(n.id) === praefix + dokId);
 
-/** Le dossier de Daniel Frei tel que S39 le pose : T2, T3 et le T4 médical. */
+/** Le dossier de Dorian Frei tel que S39 le pose : T2, T3 et le T4 médical. */
 async function dossierFrei() {
   const tBuep = await verwaltungRepository.dokumentTypSpeichern({ name: "BÜP-Schein", kategorie: "schein" });
   const tEh = await verwaltungRepository.dokumentTypSpeichern({ name: "Erste-Hilfe", kategorie: "pruefung" });
@@ -119,7 +119,7 @@ describe("09:20 — le retrait NOMME celui qui retire (cellule Verlauf de S39)",
 });
 
 // ------------------------------------------------------------
-describe("Notifications — Daniel apprend qu'on a retiré SA pièce (cellule cloche MA4)", () => {
+describe("Notifications — Dorian apprend qu'on a retiré SA pièce (cellule cloche MA4)", () => {
   it("une cloche part chez le porteur, et elle ne nomme pas le fichier", async () => {
     const { t4 } = await dossierFrei();
     await verwaltungRepository.dokumentLoeschen(t4.id, { akteur: VW , grund: "Banc: geprüfte Löschung" });

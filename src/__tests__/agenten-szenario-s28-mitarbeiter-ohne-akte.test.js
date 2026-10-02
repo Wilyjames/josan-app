@@ -4,7 +4,7 @@
 //
 //  CE QUE L'ŒIL A MESURÉ. S28 part du geste d'un homme : Grzegorz dépose son
 //  Schichttausch un samedi soir, en polonais, depuis le train, et nomme
-//  Daniel — la demande naît `kollege`, pas `beantragt`. Le mesureur a connecté
+//  Dorian — la demande naît `kollege`, pas `beantragt`. Le mesureur a connecté
 //  le compte de témoin `p-rolle-mitarbeiter@josan-test.invalid` : la session
 //  Supabase est NÉE (le mot de passe passe, le formulaire disparaît) — et
 //  l'écran suivant est resté sur « Lädt … », deux fois, sur deux couloirs de
@@ -78,7 +78,7 @@ describe("S28 ① l'homme sans fiche ne rencontre plus le sablier", () => {
     // Le compte de témoin de la phase, tel qu'il s'est présenté à l'écran.
     expect(maStartZiel({ role: "mitarbeiter", mitarbeiterId: "w3a8s42",
       email: "p-rolle-mitarbeiter@josan-test.invalid",
-      mitarbeiter: [{ id: "d0f1", name: "Daniel Frei" }] }).ziel).toBe("keine_akte");
+      mitarbeiter: [{ id: "d0f1", name: "Dorian Frei" }] }).ziel).toBe("keine_akte");
   });
 
   it("le repli nomme le fait, montre le compte, rend la sortie — et n'invente rien", () => {
@@ -134,7 +134,7 @@ describe("S28 ④ un seul Antrag, cinq états dans l'ordre", () => {
     expect(a.status, "un Tausch qui NOMME un collègue ne part pas en décision")
       .toBe("kollege");
 
-    // Dimanche 08 h 50 : Daniel accepte depuis son téléphone.
+    // Dimanche 08 h 50 : Dorian accepte depuis son téléphone.
     //
     //  ⚠ LE TABLEAU D'IMPACT DE S28 (et de S29) ÉCRIT ICI « pruefung ». LA
     //  MAISON DIT `beantragt`, ET ELLE A DÉJÀ TRANCHÉ : le banc R18/A2

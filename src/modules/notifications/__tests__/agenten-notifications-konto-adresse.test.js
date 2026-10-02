@@ -66,7 +66,7 @@ describe("Q21 · UNIT — `konto:<id>`, la cinquième forme d'adresse", () => {
     expect(istKontoZiel("dispo")).toBe(false);
     expect(istKontoZiel("dispo:lohn")).toBe(false);
     expect(istKontoZiel("ma:*")).toBe(false);
-    expect(istKontoZiel("ma:daniel-hebinger")).toBe(false);
+    expect(istKontoZiel("ma:dorian-hellmann")).toBe(false);
   });
 
   it("elle n'atteint QUE le compte nommé — ni ses collègues de profil, ni l'Administrator", () => {
@@ -85,8 +85,8 @@ describe("Q21 · UNIT — `konto:<id>`, la cinquième forme d'adresse", () => {
       expect(passtZuWho(n, { art: "dispo", drole }), drole).toBe(false);
     // Elle marche aussi pour un compte de Mitarbeiter — l'adresse vise le
     // COMPTE, pas le côté de la maison où il travaille.
-    expect(passtZuWho(n, { art: "ma", id: "daniel-hebinger", kontoId: KONTO })).toBe(true);
-    expect(passtZuWho(n, { art: "ma", id: "daniel-hebinger" })).toBe(false);
+    expect(passtZuWho(n, { art: "ma", id: "dorian-hellmann", kontoId: KONTO })).toBe(true);
+    expect(passtZuWho(n, { art: "ma", id: "dorian-hellmann" })).toBe(false);
   });
 
   it("aucune cloche d'aujourd'hui ne bouge : les quatre formes existantes répondent comme hier", () => {
@@ -222,7 +222,7 @@ describe("Q21 · KETTE — le sidecar KV livre l'avis au seul compte visé", () 
       .not.toBe(notifKey({ art: "dispo", drole: "lohn", kontoId: ANDERES }));
     // …et les clés d'aujourd'hui ne changent pas d'un caractère.
     expect(notifKey({ art: "dispo", drole: "master" })).toBe("dispo:master");
-    expect(notifKey({ art: "ma", id: "daniel-hebinger" })).toBe("ma:daniel-hebinger");
+    expect(notifKey({ art: "ma", id: "dorian-hellmann" })).toBe("ma:dorian-hellmann");
   });
 });
 
@@ -230,7 +230,7 @@ describe("Q21 · KETTE — le sidecar KV livre l'avis au seul compte visé", () 
 //  Q8 — l'accusé et le refus laissent leur ligne au Verlauf.
 // ------------------------------------------------------------
 describe("Q8 · KETTE — la trace vit chez `bestaetigen` et `ablehnen`", () => {
-  const WHO = { art: "ma", id: "daniel-hebinger" };
+  const WHO = { art: "ma", id: "dorian-hellmann" };
 
   it("« Zur Kenntnis genommen » s'écrit au Verlauf, avec son auteur et son rôle", async () => {
     await _kvBackend.bestaetigen(WHO, "nx-probe-1");
@@ -244,7 +244,7 @@ describe("Q8 · KETTE — la trace vit chez `bestaetigen` et `ablehnen`", () => 
     expect(e.ts).toMatch(/^\d{4}-\d{2}-\d{2}T/);
     expect(e.nachher, "la date de l'accusé").toMatch(/^\d{4}-\d{2}-\d{2}T/);
     expect(e.details.empfaenger, "le cahier §1 veut savoir QUI a répondu")
-      .toBe("ma:daniel-hebinger");
+      .toBe("ma:dorian-hellmann");
   });
 
   it("un refus s'écrit aussi, et il emporte son motif", async () => {
@@ -313,7 +313,7 @@ describe("Renvoi #13 · UNIT — la suppression prévient enfin le `zugewiesenVo
     expect(wirdGeliefert(n, { art: "dispo", drole: "teamleiter" })).toBe(true);
     expect(wirdGeliefert(n, { art: "dispo", drole: "material" }),
       "le porteur vient de la supprimer : on ne la lui annonce pas").toBe(false);
-    expect(wirdGeliefert(n, { art: "ma", id: "daniel-hebinger" })).toBe(false);
+    expect(wirdGeliefert(n, { art: "ma", id: "dorian-hellmann" })).toBe(false);
     // `ueberwachung` est bien SA vue : le clic n'est pas mort.
     expect(zielErreichbar(n, { art: "dispo", drole: "teamleiter" })).toBe(true);
     expect(sicheresZiel(n, { art: "dispo", drole: "teamleiter" }))

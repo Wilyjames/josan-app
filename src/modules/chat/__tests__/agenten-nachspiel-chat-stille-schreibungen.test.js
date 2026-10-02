@@ -30,7 +30,7 @@ describe("REJEU n°158 · chat", () => {
   it("senden : l'envoi écrit sa ligne — et le TEXTE ne part pas au journal", async () => {
     const geheim = "Treffpunkt morgen 06:00 an der Schranke.";
     const { res, neu } = await gespielt(() => chatRepository.senden(
-      "faden-nachspiel", { text: geheim, vonName: "Daniel", vonId: "ma-daniel" }));
+      "faden-nachspiel", { text: geheim, vonName: "Dorian", vonId: "ma-dorian" }));
     expect(res.msg, "aucun message posé").toBeTruthy();
     expect(neu.length, "l'envoi est passé en silence").toBeGreaterThan(0);
     expect(neu[0].domaene).toBe("chat");
@@ -51,9 +51,9 @@ describe("REJEU n°158 · chat", () => {
 
   it("Q8 · alsGelesen ÉCRIT la quittance et n'écrit PAS au Verlauf — mesuré", async () => {
     await chatRepository.senden("faden-nachspiel", { text: "Bis morgen", vonName: "Anna", vonId: "ma-anna" });
-    const { neu } = await gespielt(() => chatRepository.alsGelesen("faden-nachspiel", "ma-daniel"));
+    const { neu } = await gespielt(() => chatRepository.alsGelesen("faden-nachspiel", "ma-dorian"));
     const store = await sGet(CHAT_KONV_KEY("faden-nachspiel"), { messages: [] });
-    expect(store.messages[0].gelesenVon, "la quittance n'a pas été posée").toContain("ma-daniel");
+    expect(store.messages[0].gelesenVon, "la quittance n'a pas été posée").toContain("ma-dorian");
     expect(neu.length, "une lecture a écrit au Verlauf — Q8 dit le contraire").toBe(0);
   });
 

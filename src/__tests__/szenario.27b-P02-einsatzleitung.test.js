@@ -319,10 +319,10 @@ describe("C · Team vom Vortag & assistant de planification", () => {
   it("C2 · « une modification de l'utilisateur ne doit pas être écrasée » — mot à mot", () => {
     const week = macheWoche();
     const b = week.blocks[0];
-    b.pers[0].perDay[1] = { funktion: "300 SAS", gemeldet: "Teddy Fremd", abgerechnet: "", auto: "X" };
+    b.pers[0].perDay[1] = { funktion: "300 SAS", gemeldet: "Timon Fremd", abgerechnet: "", auto: "X" };
     teamVomVortagAnwenden(b, 0, 1);
     expect(b.pers[0].perDay[1].funktion).toBe("300 SAS");
-    expect(b.pers[0].perDay[1].gemeldet).toBe("Teddy Fremd");
+    expect(b.pers[0].perDay[1].gemeldet).toBe("Timon Fremd");
     expect(b.pers[0].perDay[1].auto).toBe("X");
   });
   it("C3 · letzterTagMitTeam saute les jours actifs SANS équipe", () => {

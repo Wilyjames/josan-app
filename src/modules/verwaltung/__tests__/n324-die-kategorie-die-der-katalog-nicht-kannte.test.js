@@ -84,7 +84,7 @@ const ETAT_ILLISIBLE = {
   psaArtikel: [], psaBestellungen: [],
 };
 
-const MA = { id: "ma-dan", name: "Daniel Hebinger", funktionen: ["100 SI"] };
+const MA = { id: "ma-dan", name: "Dorian Hellmann", funktionen: ["100 SI"] };
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
@@ -229,7 +229,7 @@ describe("KETTE · aval : le Pflicht ecrit devient un refus prononce", () => {
     const on = await nachBascule(true);
     const bloque = nichtPlanbar([MA], on.dokumente, on.typen, {}, new Date("2026-08-22"), REGIME);
     expect(bloque, "n°75 : un Pflicht manquant bloque le Mitarbeiter").toHaveLength(1);
-    expect(bloque[0].name).toBe("Daniel Hebinger");
+    expect(bloque[0].name).toBe("Dorian Hellmann");
     expect(bloque[0].gruende[0].typName, "et le motif NOMME le document").toBe("Aufenthaltstitel");
     expect(bloque[0].gruende[0].fehlt, "il manque, il n'est pas perime").toBe(true);
 

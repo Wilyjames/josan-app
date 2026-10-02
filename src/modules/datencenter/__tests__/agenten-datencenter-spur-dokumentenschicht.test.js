@@ -62,11 +62,11 @@ describe("DATENCENTER · le tri ne se trace pas, la pièce si", () => {
 
   it("renommer ensuite dit ce qui a été remplacé", async () => {
     await datencenterRepository.dokumentSetzen("doc-1", { name: "Beleg", kategorie: "tankbeleg" }, "Anna");
-    await datencenterRepository.dokumentSetzen("doc-1", { name: "Tankbeleg Februar" }, "Teddy");
+    await datencenterRepository.dokumentSetzen("doc-1", { name: "Tankbeleg Februar" }, "Timon");
     const v = await spuren();
     expect(v).toHaveLength(2);
     expect(v[0].aktion).toBe("dokument_geaendert");
-    expect(v[0].akteur).toBe("Teddy");
+    expect(v[0].akteur).toBe("Timon");
     expect(v[0].vorher).toBe("Beleg · tankbeleg");
     expect(v[0].nachher).toBe("Tankbeleg Februar · tankbeleg");
   });
@@ -74,7 +74,7 @@ describe("DATENCENTER · le tri ne se trace pas, la pièce si", () => {
   it("la CORBEILLE et le retour de corbeille portent chacun leur nom", async () => {
     await datencenterRepository.dokumentSetzen("doc-1", { name: "Beleg", kategorie: "tankbeleg" }, "Anna");
     await datencenterRepository.dokumentSetzen("doc-1", { geloescht: true }, "Anna");
-    await datencenterRepository.dokumentSetzen("doc-1", { geloescht: false }, "Teddy");
+    await datencenterRepository.dokumentSetzen("doc-1", { geloescht: false }, "Timon");
     const v = await spuren();
     expect(v.map((e) => e.aktion))
       .toEqual(["dokument_wiederhergestellt", "dokument_in_papierkorb", "dokument_zugeordnet"]);

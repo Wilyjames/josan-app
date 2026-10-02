@@ -75,7 +75,7 @@ describe("R11 · l'étiquette imprimée et la porte du comptoir", () => {
     const vorher = einheitFehler({ artikel: ARTIKEL, artikelId: ARTIKEL.id, einheitNr: 10, typ: "ausgabe" }, []);
     const nachher = await materialRepository.bewegungBuchen({
       artikelId: ARTIKEL.id, typ: "ausgabe", baustelle: "P-R11-BAU", einheitNr: 10,
-      wer: "Lager", empfaenger: "Daniel Hebinger", empfaengerId: "daniel-hebinger",
+      wer: "Lager", empfaenger: "Dorian Hellmann", empfaengerId: "dorian-hellmann",
     }).then(() => null, (e) => e.message);
 
     // Le comptoir refuse — mesuré, pas supposé.
@@ -112,7 +112,7 @@ describe("R11 · l'étiquette imprimée et la porte du comptoir", () => {
   it("SAIN — l'unité n° 3 (dans le Bestand) se sort, et le double scan est refusé", async () => {
     const b = await materialRepository.bewegungBuchen({
       artikelId: ARTIKEL.id, typ: "ausgabe", baustelle: "P-R11-BAU", einheitNr: 3,
-      wer: "Lager", empfaenger: "Daniel Hebinger", empfaengerId: "daniel-hebinger",
+      wer: "Lager", empfaenger: "Dorian Hellmann", empfaengerId: "dorian-hellmann",
     });
     expect(b.einheitNr).toBe(3);
     expect(b.menge).toBe(1);
@@ -123,7 +123,7 @@ describe("R11 · l'étiquette imprimée et la porte du comptoir", () => {
     // …et par le comptoir, avec le même mot : UNE écriture, pas deux.
     await expect(materialRepository.bewegungBuchen({
       artikelId: ARTIKEL.id, typ: "ausgabe", baustelle: "P-R11-BAU", einheitNr: 3,
-      wer: "Lager", empfaenger: "Daniel Hebinger", empfaengerId: "daniel-hebinger",
+      wer: "Lager", empfaenger: "Dorian Hellmann", empfaengerId: "dorian-hellmann",
     })).rejects.toThrow(/bereits ausgegeben/);
     expect(MEM[MATERIAL_KEY].bewegungen).toHaveLength(1);
   });

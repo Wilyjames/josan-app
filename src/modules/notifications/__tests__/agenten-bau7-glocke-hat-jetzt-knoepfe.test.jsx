@@ -29,20 +29,20 @@ import { _kvBackend, _resetDemo } from "../repository.js";
 import { wendeStatusAn } from "../logic.js";
 import NotificationCenter from "../components/NotificationCenter.jsx";
 
-const WHO = { art: "ma", id: "daniel-hebinger" };
+const WHO = { art: "ma", id: "dorian-hellmann" };
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(false); // le backend KV, celui qui tourne en production
   _resetDemo && _resetDemo();
-  setVerlaufAkteur({ name: "Daniel Hebinger", rolle: "mitarbeiter" });
+  setVerlaufAkteur({ name: "Dorian Hellmann", rolle: "mitarbeiter" });
 });
 
 const eintraege = async (aktion) =>
   (await verlaufListe("notifications")).filter((e) => e.aktion === aktion);
 
 const sende = (id, titel = "Dokument läuft ab") => _kvBackend.sende({
-  an: "ma:daniel-hebinger", typ: "dokument_laeuft_ab", prioritaet: "kritisch",
+  an: "ma:dorian-hellmann", typ: "dokument_laeuft_ab", prioritaet: "kritisch",
   id, titel, text: "Führerschein",
 });
 const hole = async (id) => (await _kvBackend.list(WHO)).find((n) => n.id === id);
@@ -83,7 +83,7 @@ describe("NOTIFICATIONS · R7 — letzteLesemarkierungZuruecknehmen", () => {
     expect(e.grund).toBe("Versehentlich alles quittiert");
     expect(e.vorher).toBe("0");
     expect(e.nachher).toBe("2");
-    expect(e.details.empfaenger).toBe("ma:daniel-hebinger");
+    expect(e.details.empfaenger).toBe("ma:dorian-hellmann");
   });
 
   it("LE MOTIF EST OBLIGATOIRE, et rien n'est écrit sans lui", async () => {

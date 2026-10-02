@@ -24,7 +24,7 @@ import { neuerSendeSchluessel, sendeGelungen, darfSenden, konvArchiviert,
   nachrichtLeer, direktKonvId } from "../logic.js";
 import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 
-const ICH = { id: "ma-daniel", name: "Daniel Hebinger" };
+const ICH = { id: "ma-dorian", name: "Dorian Hellmann" };
 const FADEN = "konv-r16-a6";
 const SCHIRM = path.join(process.cwd(), "src", "modules", "chat", "components", "MaChatSchichten.jsx");
 
@@ -73,7 +73,7 @@ describe("R16 · A6+A7 — l'envoi rejoue apres coupure ne fabrique pas un secon
     const b = neuerSendeSchluessel(FADEN, ICH.id);
     expect(a).not.toBe(b);
     expect(a.startsWith("s_")).toBe(true);
-    expect(a).toContain("ma-daniel");
+    expect(a).toContain("ma-dorian");
   });
 
   it("l'ECRAN fabrique enfin cette cle et la GARDE tant que le brouillon n'est pas parti (garde morte fermee)", () => {
@@ -161,7 +161,7 @@ describe("R16 · A1+A3+A12 — « fil archive = lecture seule », ecran ET resea
   });
 
   it("le fil PRIVE d'une semaine passee est archive lui aussi — il suit son fil porteur", () => {
-    const priv = direktKonvId("s_13-07-19-07-26_b0_t0", "Daniel Hebinger", "Alina Bogdan");
+    const priv = direktKonvId("s_13-07-19-07-26_b0_t0", "Dorian Hellmann", "Alina Bogdan");
     expect(konvArchiviert(priv, new Date(2026, 8, 3))).toBe(true);
   });
 
@@ -213,7 +213,7 @@ describe("R16 · transversal concurrence — deux ecrivains, aucun message perdu
       chatRepository.senden(FADEN, { text: "A", vonId: "ma-a", vonName: "Alina" }),
       chatRepository.senden(FADEN, { text: "B", vonId: "ma-b", vonName: "Bogdan" }),
       chatRepository.senden(FADEN, { text: "C", vonId: "ma-c", vonName: "Cristi" }),
-      chatRepository.senden(FADEN, { text: "D", vonId: "ma-d", vonName: "Daniel" }),
+      chatRepository.senden(FADEN, { text: "D", vonId: "ma-d", vonName: "Dorian" }),
       chatRepository.senden(FADEN, { text: "E", vonId: "ma-e", vonName: "Elena" }),
     ]);
     const liste = await chatRepository.nachrichten(FADEN);

@@ -223,13 +223,13 @@ describe("S-124 → S-126 · chaque conversation a son identité propre", () => 
   });
 
   it("③ un échange privé est le MÊME quel que soit celui qui l'ouvre", () => {
-    const ab = direktKonvId("s1", "Anna", "Bertan");
-    const ba = direktKonvId("s1", "Bertan", "Anna");
+    const ab = direktKonvId("s1", "Anna", "Bertil");
+    const ba = direktKonvId("s1", "Bertil", "Anna");
     expect(ab, "sinon deux fils parallèles s'ignorent").toBe(ba);
   });
 
   it("④ …et il ne se confond pas avec celui d'une autre paire", () => {
-    expect(direktKonvId("s1", "Anna", "Bertan"))
+    expect(direktKonvId("s1", "Anna", "Bertil"))
       .not.toBe(direktKonvId("s1", "Anna", "Carla"));
   });
 

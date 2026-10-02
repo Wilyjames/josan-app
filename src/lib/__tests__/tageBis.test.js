@@ -1,7 +1,7 @@
 // ============================================================
 //  Test final 09.08 — LA CARTE « NÄCHSTE SCHICHT » DISAIT LE MAUVAIS JOUR.
 //
-//  Mesuré sur l'écran Mitarbeiter de Daniel Hebinger, dimanche 09.08 à 23:55,
+//  Mesuré sur l'écran Mitarbeiter de Dorian Hellmann, dimanche 09.08 à 23:55,
 //  pour FINALTEST-BAU-007 le mercredi 12.08 à 07:00 :
 //      titre  : « IN 2 TAGEN · NÄCHSTE SCHICHT »   → mardi
 //      phrase : « In 3 Tagen Einsatz — … »          → mercredi

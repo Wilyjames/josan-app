@@ -11,7 +11,7 @@
 //
 //  La saisie manuelle (`setP`) consulte LES DEUX. « Team vom Vortag » écrit
 //  directement dans la semaine, en contournant `setP`, et ne consultait que
-//  le premier. Daniel en congé approuvé du mardi au vendredi était donc
+//  le premier. Dorian en congé approuvé du mardi au vendredi était donc
 //  recopié sur le mardi d'un simple clic — puis recevait « Neue Schicht
 //  zugewiesen » par-dessus son congé.
 //
@@ -44,26 +44,26 @@ function block(noms) {
   };
 }
 
-const EQUIPE = ["Daniel Hebinger", "Teddy Noumsi", "Bertan Bogazkaya"];
+const EQUIPE = ["Dorian Hellmann", "Timon Neuber", "Bertil Bornemann"];
 
 describe("le verrou des ABSENCES compte autant que celui des documents", () => {
   it("sans aucun verrou, toute l'équipe est reprise", () => {
     const b = block(EQUIPE);
     const { namen: noms } = teamVomVortagAnwenden(b, 0, 1, {});
     expect(noms).toEqual(EQUIPE);
-    expect(b.pers[0].perDay[1].gemeldet).toBe("Daniel Hebinger");
+    expect(b.pers[0].perDay[1].gemeldet).toBe("Dorian Hellmann");
   });
 
   it("celui qui est en congé approuvé N'EST PAS repris", () => {
     // C'était le défaut : le seul verrou consulté était celui des documents,
-    // et les documents de Daniel sont parfaitement valides.
+    // et les documents de Dorian sont parfaitement valides.
     const b = block(EQUIPE);
     const documents = () => null;                       // rien à redire côté papiers
-    const absence = (n) => (n === "Daniel Hebinger" ? "Urlaub genehmigt · 04.08 – 08.08" : null);
+    const absence = (n) => (n === "Dorian Hellmann" ? "Urlaub genehmigt · 04.08 – 08.08" : null);
     const { namen: noms } = teamVomVortagAnwenden(b, 0, 1,
       { darfName: (n, fn) => !documents(n, fn) && !absence(n) });
-    expect(noms, "Daniel est en congé — il ne doit pas revenir sur le plan")
-      .toEqual(["Teddy Noumsi", "Bertan Bogazkaya"]);
+    expect(noms, "Dorian est en congé — il ne doit pas revenir sur le plan")
+      .toEqual(["Timon Neuber", "Bertil Bornemann"]);
     expect(b.pers[0].perDay[1].gemeldet, "sa case reste VIDE").toBe("");
   });
 
@@ -72,36 +72,36 @@ describe("le verrou des ABSENCES compte autant que celui des documents", () => {
     // Absent de la liste = pas de notification par-dessus son congé.
     const b = block(EQUIPE);
     const { namen: noms, abgelehnt } = teamVomVortagAnwenden(b, 0, 1,
-      { darfName: (n) => n !== "Daniel Hebinger" });
-    expect(noms).not.toContain("Daniel Hebinger");
+      { darfName: (n) => n !== "Dorian Hellmann" });
+    expect(noms).not.toContain("Dorian Hellmann");
     // n°189 : absent de la liste notifiée, mais PLUS absent de tout. Écarter
     // sans notifier était juste ; écarter sans le dire ne l'était pas.
-    expect(abgelehnt.map((a) => a.name)).toEqual(["Daniel Hebinger"]);
+    expect(abgelehnt.map((a) => a.name)).toEqual(["Dorian Hellmann"]);
   });
 
   it("les deux verrous se cumulent : documents OU absence suffit à écarter", () => {
     const b = block(EQUIPE);
-    const documents = (n) => (n === "Teddy Noumsi" ? "ATWS-Schein (abgelaufen)" : null);
-    const absence = (n) => (n === "Daniel Hebinger" ? "Krank genehmigt" : null);
+    const documents = (n) => (n === "Timon Neuber" ? "ATWS-Schein (abgelaufen)" : null);
+    const absence = (n) => (n === "Dorian Hellmann" ? "Krank genehmigt" : null);
     const { namen: noms } = teamVomVortagAnwenden(b, 0, 1,
       { darfName: (n, fn) => !documents(n, fn) && !absence(n) });
-    expect(noms).toEqual(["Bertan Bogazkaya"]);
+    expect(noms).toEqual(["Bertil Bornemann"]);
   });
 
   it("la FONCTION est reprise même quand la personne est écartée", () => {
     // Le Kasten garde sa structure : l'Einsatzleiter voit la ligne prévue et
     // sait qu'il lui manque quelqu'un. Écarter n'est pas effacer.
     const b = block(EQUIPE);
-    teamVomVortagAnwenden(b, 0, 1, { darfName: (n) => n !== "Daniel Hebinger" });
+    teamVomVortagAnwenden(b, 0, 1, { darfName: (n) => n !== "Dorian Hellmann" });
     expect(b.pers[0].perDay[1].funktion, "la fonction reste, le nom pas").toBe("100 SI");
     expect(b.pers[0].perDay[1].gemeldet).toBe("");
   });
 
   it("une case déjà occupée n'est jamais écrasée", () => {
     const b = block(EQUIPE);
-    b.pers[0].perDay[1] = { gemeldet: "Franck Nami", abgerechnet: "", funktion: "100 SI" };
+    b.pers[0].perDay[1] = { gemeldet: "Fabian Nack", abgerechnet: "", funktion: "100 SI" };
     teamVomVortagAnwenden(b, 0, 1, {});
-    expect(b.pers[0].perDay[1].gemeldet, "le Vorschlag ne remplit que le vide").toBe("Franck Nami");
+    expect(b.pers[0].perDay[1].gemeldet, "le Vorschlag ne remplit que le vide").toBe("Fabian Nack");
   });
 });
 

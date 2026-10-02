@@ -164,6 +164,7 @@ export default function PlanungsPanel({
             onChange={(e) => { setSatz(e.target.value); setGelesen(null); }}
             onKeyDown={(e) => { if (e.key === "Enter" && satz.trim()) satzLesen(); }} />
           <button type="button" className="pa2-btn" data-anker="planung.satz-lesen" disabled={!satz.trim() || !week}
+            title={!week ? tt("Der Plan ist noch nicht gelesen.") : !satz.trim() ? tt("Zuerst einen Satz schreiben.") : ""}
             onClick={satzLesen}>{tt("Entwurf zeigen")}</button>
           {satzR && !satzR.erkannt
             ? <p className="pa2-leer pa2-satz-antwort" data-anker="planung.satz-antwort">{tt("Das ist kein Planungssatz. Er beginnt mit „Plane“, dann Baustelle, Tag, Uhrzeit und Funktionen.")}</p> : null}
@@ -222,7 +223,9 @@ export default function PlanungsPanel({
                     const e = ersatzZeilen[schluessel(p)] || null;
                     if (!e) return (
                       <button type="button" className="pa2-btn pa2-ersatz-btn" data-anker="planung.ersatz-vorschlagen"
-                        disabled={typeof ctxFuer !== "function"} onClick={() => ersatzSuchen(p)}>{tt("Ersatz vorschlagen")}</button>);
+                        disabled={typeof ctxFuer !== "function"}
+                        title={typeof ctxFuer !== "function" ? tt("Der Plan ist noch nicht gelesen.") : ""}
+                        onClick={() => ersatzSuchen(p)}>{tt("Ersatz vorschlagen")}</button>);
                     if (!e.gemessen) return <p className="pa2-leer pa2-ersatz" data-anker="planung.ersatz">{tt("Der Ersatz ließ sich nicht berechnen.")}</p>;
                     if (!e.zeile.vorschlag) return <p className="pa2-leer pa2-ersatz" data-anker="planung.ersatz">{offenText(e.zeile, tt)}</p>;
                     return (
@@ -236,7 +239,9 @@ export default function PlanungsPanel({
                         </p>
                         <div className="pa2-akt">
                           <button type="button" className="pa2-btn pa2-btn-stark" data-anker="planung.ersetzen"
-                            disabled={!onUebernehmen} onClick={() => ersetzen(p, e.zeile.vorschlag)}>{tt("Ersetzen")}</button>
+                            disabled={!onUebernehmen}
+                            title={!onUebernehmen ? tt("In dieser Ansicht wird nichts eingetragen.") : ""}
+                            onClick={() => ersetzen(p, e.zeile.vorschlag)}>{tt("Ersetzen")}</button>
                           {e.zeile.alternativen.map((a) => (
                             <button key={a.name} type="button" className="pa2-chip"
                               title={vorschlagGruende(a.fakten, tt).map((g) => g.text).join(" · ")}

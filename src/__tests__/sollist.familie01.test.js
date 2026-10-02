@@ -59,13 +59,13 @@ const prufe = async (szenario, week, soll, ctx = {}) => {
 
 // ============================================================
 describe("S001 · nouvelle Baustelle, 8 Mitarbeiter, 2 véhicules, Unterkunft", () => {
-  const equipe = ["Anna", "Bertan", "Carlos"].map((n) => ({ funktion: "150 SA",
+  const equipe = ["Anna", "Bertil", "Carlos"].map((n) => ({ funktion: "150 SA",
     gemeldet: n }));
 
   it("SOLL : la Schicht existe pour TOUS les modules qui doivent la voir", async () => {
     const w = bauWoche({ leute: equipe });
     await prufe("S001", w, {
-      einsatzplanung: { anzahl: 3, namen: ["Anna", "Bertan", "Carlos"],
+      einsatzplanung: { anzahl: 3, namen: ["Anna", "Bertil", "Carlos"],
         baustellen: ["Kaiserslautern Hbf"], unbestaetigt: 3 },
       // ⑦ la porte : rien n'est payé tant que personne n'a confirmé…
       lohn: { schichten: 0, brutto: 0 },
@@ -78,7 +78,7 @@ describe("S001 · nouvelle Baustelle, 8 Mitarbeiter, 2 véhicules, Unterkunft", 
       // ② le terrain reste constatable
       durchfuehrung: { faellig: 3 },
       // le fil de discussion existe dès la planification
-      chat: { team: ["Anna", "Bertan", "Carlos"] },
+      chat: { team: ["Anna", "Bertil", "Carlos"] },
       // ⑨ ce qui est écrit se relit à l'identique
       sync: { anzahl: 3, gleich: true },
       // le mois n'est pas clôturable : rien n'est confirmé
@@ -88,7 +88,7 @@ describe("S001 · nouvelle Baustelle, 8 Mitarbeiter, 2 véhicules, Unterkunft", 
 
   it("SOLL : confirmée, la MÊME Schicht devient payable — et rien d'autre ne bouge", async () => {
     const w = bauWoche({ leute: equipe });
-    const conf2 = Object.fromEntries(["Anna", "Bertan", "Carlos"].map((n, i) =>
+    const conf2 = Object.fromEntries(["Anna", "Bertil", "Carlos"].map((n, i) =>
       [wKey("KW33", n), { schichten: { [`b0:t0:p${i}`]: { st: "bestaetigt",
         ts: "2026-08-09T10:00:00Z", v: null, snap: null } } }]));
     await prufe("S001-bis", w, {
@@ -252,7 +252,7 @@ describe("S006 · documents expirant AVANT le début — le contrôle nommé", (
   it("SOLL : valide, il est planbar — et le blocage ne déborde pas sur les autres", async () => {
     const ist = await radiographie(bauWoche(), { torAn: false,
       dokumente: [dok({ ablaufAm: "2027-06-30" })], dokumentTypen: [TYP] });
-    expect(ist.verwaltung.planbar).toEqual({ Anna: true, Bertan: true, Carlos: true });
+    expect(ist.verwaltung.planbar).toEqual({ Anna: true, Bertil: true, Carlos: true });
     expect(ist.verwaltung.gesperrt).toBe(0);
   });
   it("SOLL : le blocage NE SUPPRIME PAS la Schicht — il la signale", async () => {
@@ -280,7 +280,7 @@ describe("S025 · un Mitarbeiter NON PLANBAR selon la Verwaltung", () => {
         ablaufAm: "2026-08-01", createdAt: "2026-07-01T00:00:00Z" }],
       dokumentTypen: [TYP] });
     expect(ist.verwaltung.planbar.Anna).toBe(false);
-    expect(ist.verwaltung.planbar.Bertan, "un seul est bloqué, pas toute l'équipe")
+    expect(ist.verwaltung.planbar.Bertil, "un seul est bloqué, pas toute l'équipe")
       .toBe(true);
   });
   it("SOLL : le blocage est un FAIT de la Verwaltung — pas une opinion du planning", () => {
@@ -294,7 +294,7 @@ describe("S007 · 7 jours avec changement de composition", () => {
   it("SOLL : chaque jour porte SES gens — un changement n'en réécrit pas d'autres", async () => {
     const w = bauWoche({ tage: [0, 1, 2, 3, 4],
       leute: [{ funktion: "150 SA", gemeldet: "Anna" },
-        { funktion: "150 SA", gemeldet: "Bertan" }] });
+        { funktion: "150 SA", gemeldet: "Bertil" }] });
     const ist = await radiographie(w, { torAn: false });
     expect(ist.einsatzplanung.anzahl, "5 jours × 2 personnes").toBe(10);
     expect(ist.lohn.mitarbeiter, "deux Mitarbeiter, pas dix").toBe(2);
@@ -418,7 +418,7 @@ describe("S023 · plusieurs A-Nummern possibles · S024 · Baustelle DUPLIQUÉE"
       days: [{ uhrzeit: "07:00-16:00", kunde: "DB Netz", anr: "A-4711", pnr: "PR-100",
         ln: "", lo: "", re: "", status: "", kritisch: "", tp: "", ap: "" },
       {}, {}, {}, {}, {}, {}],
-      pers: [{ perDay: [{ funktion: "150 SA", gemeldet: "Bertan", abgerechnet: "",
+      pers: [{ perDay: [{ funktion: "150 SA", gemeldet: "Bertil", abgerechnet: "",
         auto: "" }, {}, {}, {}, {}, {}, {}] }],
       mat: [] };
     const ist = await radiographie(bauWoche({ zweiterBlock: jumeau }), { torAn: false });
@@ -434,7 +434,7 @@ describe("S023 · plusieurs A-Nummern possibles · S024 · Baustelle DUPLIQUÉE"
       days: [{ uhrzeit: "07:00-16:00", kunde: "DB", anr: "A-4712", pnr: "", ln: "",
         lo: "", re: "", status: "", kritisch: "", tp: "", ap: "" },
       {}, {}, {}, {}, {}, {}],
-      pers: [{ perDay: [{ funktion: "150 SA", gemeldet: "Bertan", abgerechnet: "",
+      pers: [{ perDay: [{ funktion: "150 SA", gemeldet: "Bertil", abgerechnet: "",
         auto: "" }, {}, {}, {}, {}, {}, {}] }],
       mat: [] };
     const ist = await radiographie(bauWoche({ zweiterBlock: zweiter }), { torAn: false,
@@ -468,7 +468,7 @@ describe("S020 · adresse INCOMPLÈTE · S009 · matériel critique en stock fai
 describe("S001→S025 · les invariants que TOUT scénario de la famille doit tenir", () => {
   const CAS = {
     "une personne, un jour": bauWoche(),
-    "trois personnes": bauWoche({ leute: ["Anna", "Bertan", "Carlos"]
+    "trois personnes": bauWoche({ leute: ["Anna", "Bertil", "Carlos"]
       .map((n) => ({ funktion: "150 SA", gemeldet: n })) }),
     "cinq jours": bauWoche({ tage: [0, 1, 2, 3, 4] }),
     "de nuit": bauWoche({ uhrzeit: "22:00-06:00" }),
@@ -510,7 +510,7 @@ describe("S001→S025 · les invariants que TOUT scénario de la famille doit te
     expect(new Set(cles).size).toBe(4);
   });
   it("le catalogue des Mitarbeiter est celui du banc — aucun nom inventé", () => {
-    expect(SD.mitarbeiter.map((m) => m.name)).toEqual(["Anna", "Bertan", "Carlos"]);
+    expect(SD.mitarbeiter.map((m) => m.name)).toEqual(["Anna", "Bertil", "Carlos"]);
     expect(MONTAG).toBe("2026-08-10");
   });
   it("un véhicule proposé à une Anfrage est un véhicule qui peut rouler", () => {

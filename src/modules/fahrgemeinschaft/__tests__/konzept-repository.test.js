@@ -239,7 +239,7 @@ describe("les Regeln et les Probleme", () => {
 
   it("un Problem se signale (EL prévenu) et se clarifie — tracé", async () => {
     const p = await fgProblemRepository.melden({ typ: "passagier_offen",
-      text: "Bruno hat keinen Platz mehr" }, "Mesut");
+      text: "Bruno hat keinen Platz mehr" }, "Milan");
     expect((await anDispo("einsatzleiter")).some((n) => n.typ === "fahrgemeinschaft_passagier_offen")).toBe(true);
     await fgProblemRepository.geklaert(p.id, "EL", "zweites Auto eingeteilt");
     const liste = await fgProblemRepository.liste();

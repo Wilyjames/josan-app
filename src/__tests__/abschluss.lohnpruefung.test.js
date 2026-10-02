@@ -75,17 +75,17 @@ describe("ce qui remplit le compteur", () => {
 
   it("les anomalies GRAVES comptent, les autres informent seulement", () => {
     const b = lohnBlocker({ rows: [] }, [
-      { name: "Bertan", schwere: "hoch", typ: "doppelte_stunden" },
+      { name: "Bertil", schwere: "hoch", typ: "doppelte_stunden" },
       { name: "Carlos", schwere: "mittel", typ: "azk_abweichung" },
       { name: "Dina", schwere: "hoch", typ: "abwesend_mit_stunden" },
     ]);
     expect(b.anomalienHoch).toBe(2);
     expect(b.gesamt).toBe(2);
-    expect(b.namen.sort()).toEqual(["Bertan", "Dina"]);
+    expect(b.namen.sort()).toEqual(["Bertil", "Dina"]);
   });
 
   it("les deux sources s'additionnent", () => {
-    const b = lohnBlocker(res, [{ name: "Bertan", schwere: "hoch", typ: "doppelte_stunden" }]);
+    const b = lohnBlocker(res, [{ name: "Bertil", schwere: "hoch", typ: "doppelte_stunden" }]);
     expect(b.gesamt).toBe(2);
   });
 

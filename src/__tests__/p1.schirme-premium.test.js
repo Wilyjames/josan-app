@@ -193,7 +193,9 @@ describe("UNIT · ecran 1 — la bande de Zusatz de la cellule du Wochenplan", (
     for (const t of THEMEN) for (const b of BREITEN) {
       const m = messen(t, b, el("div", ["k2-strip", "k2-zusatz"]), el("span", ["fns"]));
       expect(R.wert(m, "flex", t)).toBe("1 1 220px");
-      expect(R.wert(m, "min-width", t)).toBe("0");
+      // 02.10.2026 (fa42b695) : un enfant de rangée porte un plancher, la
+      // phrase ne peut plus être écrasée à zéro par un voisin.
+      expect(R.wert(m, "min-width", t)).toBe("min(100%,18ch)");
       expect(R.wert(m, "font-size", t)).toBe(R.jeton("--t-klein", t));
     }
   });

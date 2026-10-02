@@ -139,7 +139,7 @@ describe("EINSATZSTEUERUNG · R7 — le rendu du bouton de correction", () => {
   });
 
   it("DANS LE BANDEAU : master oui, mitarbeiter non, personne sans rôle non", () => {
-    const props = { matrix: matrixVoll, mitarbeiter: [{ name: "Daniel", start: "Hauptstr 1" }],
+    const props = { matrix: matrixVoll, mitarbeiter: [{ name: "Dorian", start: "Hauptstr 1" }],
       baustellen: ["T4 Bau"], tt: (s) => s, toast: () => {} };
     expect(renderToStaticMarkup(<GeoLauf {...props} drole="einsatzleiter" />))
       .toContain("dist-korr");
@@ -155,7 +155,7 @@ describe("EINSATZSTEUERUNG · R7 — le rendu du bouton de correction", () => {
     // compteur « 1 / 1 », et le seul geste qui reste utile est la correction.
     const html = renderToStaticMarkup(
       <GeoLauf matrix={matrixVoll}
-        mitarbeiter={[{ name: "Daniel", start: "Hauptstr 1" }]}
+        mitarbeiter={[{ name: "Dorian", start: "Hauptstr 1" }]}
         baustellen={["T4 Bau"]} tt={(s) => s} toast={() => {}} drole="master" />);
     expect(html).toContain("dist-korr");
     expect(html, "plus rien à remplir…").not.toContain("Matrix füllen");
@@ -164,7 +164,7 @@ describe("EINSATZSTEUERUNG · R7 — le rendu du bouton de correction", () => {
 
   it("PENDANT QUE LE BANDEAU TRAVAILLE, la correction reste atteignable", () => {
     const html = renderToStaticMarkup(
-      <GeoLauf matrix={{}} mitarbeiter={[{ name: "Daniel", start: "Hauptstr 1" }]}
+      <GeoLauf matrix={{}} mitarbeiter={[{ name: "Dorian", start: "Hauptstr 1" }]}
         baustellen={["T4 Bau"]} tt={(s) => s} toast={() => {}} drole="master" />);
     expect(html).toContain("Matrix füllen");
     expect(html).toContain("dist-korr");

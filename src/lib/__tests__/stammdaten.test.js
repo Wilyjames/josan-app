@@ -109,7 +109,7 @@ describe("mitStandardStammdaten — les clients oui, les personnes non", () => {
   it("ne réécrit plus le téléphone ni l'adresse — la saisie fait foi", () => {
     // C'était le second défaut : la constante gagnait, et la correction
     // faite dans l'app disparaissait au rechargement suivant.
-    const saisi = { id: "m1", name: "Daniel Hebinger", tel: "0000 111", start: "Neue Adresse 1", sprache: "fr", pin: "9999" };
+    const saisi = { id: "m1", name: "Dorian Hellmann", tel: "0000 111", start: "Neue Adresse 1", sprache: "fr", pin: "9999" };
     const sd = mitStandardStammdaten({ mitarbeiter: [saisi] });
     expect(sd.mitarbeiter).toHaveLength(1);
     expect(sd.mitarbeiter[0]).toMatchObject({ tel: "0000 111", start: "Neue Adresse 1", pin: "9999", sprache: "fr" });

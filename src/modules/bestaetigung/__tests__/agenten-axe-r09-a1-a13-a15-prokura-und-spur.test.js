@@ -48,7 +48,7 @@ import { schichtBestaetigen, wocheBestaetigen } from "../befehle.js";
 import { wochenStatus, wKey, sKey, alleSchichtenVon, neueSeitBestaetigung } from "../logic.js";
 import { unbestaetigteZeilen } from "../rueck.js";
 
-const MA = "Bertan Bogazkaya";
+const MA = "Bertil Bornemann";
 const EL = "Frau Sandra Keller";           // l'Einsatzplanner, nommement (l.167)
 const MONTAG = new Date(2026, 9, 5);       // lundi 05.10.2026 — une semaine A VENIR :
 // le salarie a encore le droit de repondre lui-meme (verrou retroactif du §3.4).
@@ -146,7 +146,7 @@ describe("R09 · A13 — la trace, et le nom qu'elle porte", () => {
       grund: "hat per WhatsApp zugesagt", quelle: "whatsapp" });
     const log = (await verlaufListe("bestaetigung")).filter((l) => l.aktion === "schicht_bestaetigt");
     expect(log).toHaveLength(1);
-    // AVANT la reparation : `akteur` valait « Bertan Bogazkaya » — la ligne se
+    // AVANT la reparation : `akteur` valait « Bertil Bornemann » — la ligne se
     // lisait comme une confirmation donnee par l'homme lui-meme.
     expect(log[0].akteur).toBe(EL);
     // …et le salarie POUR QUI on a signe reste nomme, sinon on perd l'autre moitie.

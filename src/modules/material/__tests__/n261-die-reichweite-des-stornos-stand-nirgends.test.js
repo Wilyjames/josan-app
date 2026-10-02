@@ -5,7 +5,7 @@
 //  MESURÉ EN PRODUCTION (chunk `index-Cn_507Rb.js`), sur un article jetable
 //  pour ne jamais toucher aux témoins du n°258 :
 //
-//    23:41  Ausgabe · FINALTEST Funkgerät · 2 · T12-B · Bertan Bogazkaya
+//    23:41  Ausgabe · FINALTEST Funkgerät · 2 · T12-B · Bertil Bornemann
 //    23:42  Ausgabe · FINALTEST Funkgerät · 1 · T12-B · Chris Tekoh
 //
 //  La ligne de « RÜCKGABEN OFFEN » dit alors, en UNE ligne :
@@ -21,10 +21,10 @@
 //
 //  UN SEUL « Stornieren » a suffi, et le Journal a répondu :
 //      23:42 ➡ Ausgabe · 1 · Chris Tekoh        → STORNIERT
-//      23:41 ➡ Ausgabe · 2 · Bertan Bogazkaya   → STORNIERT
+//      23:41 ➡ Ausgabe · 2 · Bertil Bornemann   → STORNIERT
 //      23:44 ↩ Rückgabe · 2 + 1 · Lager         → STORNO-RÜCKBUCHUNG
 //
-//  Bertan Bogazkaya n'apparaissait NI dans la boîte, NI sur la ligne : son
+//  Bertil Bornemann n'apparaissait NI dans la boîte, NI sur la ligne : son
 //  matériel a été rendu par un geste qui ne l'a jamais nommé.
 //
 //  CAUSE, famille (ii) — UNE VALEUR QUE PERSONNE NE LIT. Les remises visées
@@ -60,8 +60,8 @@ const A = "a-funk";
 const POS = { artikelId: A, baustelle: "T12-B", menge: 3, inPruefung: 0 };
 
 /** Les deux remises réellement jouées en production, mêmes heures. */
-const BERTAN = { id: "b-bertan", artikelId: A, typ: "ausgabe", menge: 2, baustelle: "T12-B",
-  empfaenger: "Bertan Bogazkaya", ts: "2026-08-18T21:41:00Z" };
+const BERTIL = { id: "b-bertil", artikelId: A, typ: "ausgabe", menge: 2, baustelle: "T12-B",
+  empfaenger: "Bertil Bornemann", ts: "2026-08-18T21:41:00Z" };
 const CHRIS = { id: "b-chris", artikelId: A, typ: "ausgabe", menge: 1, baustelle: "T12-B",
   empfaenger: "Chris Tekoh", ts: "2026-08-18T21:42:00Z" };
 
@@ -70,13 +70,13 @@ const CHRIS = { id: "b-chris", artikelId: A, typ: "ausgabe", menge: 1, baustelle
 // ============================================================
 describe("n261 UNIT — la portée d'un storno de position", () => {
   it("① elle nomme CHAQUE remise, pas seulement la dernière", () => {
-    const r = stornoReichweite([BERTAN, CHRIS], POS);
+    const r = stornoReichweite([BERTIL, CHRIS], POS);
     expect(r.menge, "3 pièces dehors, comme l'écran le disait").toBe(3);
     expect(r.ausgaben.map((b) => b.id), "les deux remises, la plus récente d'abord")
-      .toEqual(["b-chris", "b-bertan"]);
+      .toEqual(["b-chris", "b-bertil"]);
     expect(r.ausgaben.map((b) => b.empfaenger),
       "le porteur que l'écran taisait doit être annonçable")
-      .toEqual(["Chris Tekoh", "Bertan Bogazkaya"]);
+      .toEqual(["Chris Tekoh", "Bertil Bornemann"]);
     expect(r.ausgaben.reduce((s, b) => s + b.menge, 0), "2 + 1 = ce qui est dehors").toBe(3);
   });
 
@@ -86,15 +86,15 @@ describe("n261 UNIT — la portée d'un storno de position", () => {
     // pas être annoncée si ce qui est dehors est déjà couvert.
     const VIEILLE = { id: "b-alt", artikelId: A, typ: "ausgabe", menge: 4, baustelle: "T12-B",
       empfaenger: "Alex Nguefack", ts: "2026-08-14T07:04:00Z" };
-    const r = stornoReichweite([VIEILLE, BERTAN, CHRIS], POS);
-    expect(r.ausgaben.map((b) => b.id)).toEqual(["b-chris", "b-bertan"]);
+    const r = stornoReichweite([VIEILLE, BERTIL, CHRIS], POS);
+    expect(r.ausgaben.map((b) => b.id)).toEqual(["b-chris", "b-bertil"]);
     expect(r.kandidaten.map((b) => b.id), "la boucle, elle, garde son filet de sécurité")
-      .toEqual(["b-chris", "b-bertan", "b-alt"]);
+      .toEqual(["b-chris", "b-bertil", "b-alt"]);
   });
 
   it("③ une remise stornée ou échouée n'est ni annoncée ni visée", () => {
     const r = stornoReichweite([
-      { ...BERTAN, storniert: true }, { ...CHRIS, fehlgeschlagen: true },
+      { ...BERTIL, storniert: true }, { ...CHRIS, fehlgeschlagen: true },
     ], POS);
     expect(r.ausgaben).toEqual([]);
     expect(r.kandidaten).toEqual([]);
@@ -103,7 +103,7 @@ describe("n261 UNIT — la portée d'un storno de position", () => {
   it("④ ce qui est déjà en Prüfung ne sera pas storné — donc pas annoncé", () => {
     // La porte de contrôle décide de ces pièces-là : le storno « ohne
     // Prüfung » ne doit pas les emporter au passage.
-    const r = stornoReichweite([BERTAN, CHRIS], { ...POS, inPruefung: 2 });
+    const r = stornoReichweite([BERTIL, CHRIS], { ...POS, inPruefung: 2 });
     expect(r.menge, "3 dehors − 2 en Prüfung").toBe(1);
     expect(r.ausgaben.map((b) => b.id), "une seule remise suffit à couvrir 1 pièce")
       .toEqual(["b-chris"]);
@@ -112,12 +112,12 @@ describe("n261 UNIT — la portée d'un storno de position", () => {
   it("⑤ le chantier voisin n'est jamais dans la portée", () => {
     const AILLEURS = { id: "b-ailleurs", artikelId: A, typ: "ausgabe", menge: 5,
       baustelle: "T12-C", empfaenger: "Alex Nguefack", ts: "2026-08-18T21:43:00Z" };
-    const r = stornoReichweite([AILLEURS, BERTAN, CHRIS], POS);
+    const r = stornoReichweite([AILLEURS, BERTIL, CHRIS], POS);
     expect(r.ausgaben.map((b) => b.baustelle)).toEqual(["T12-B", "T12-B"]);
   });
 
   it("⑥ rien dehors : aucune remise annoncée — on ne fera pas taper un motif pour rien", () => {
-    const r = stornoReichweite([BERTAN, CHRIS], { ...POS, menge: 0 });
+    const r = stornoReichweite([BERTIL, CHRIS], { ...POS, menge: 0 });
     expect(r.menge).toBe(0);
     expect(r.ausgaben).toEqual([]);
   });
@@ -140,7 +140,7 @@ describe("n261 KETTE — repository → règle → repository", () => {
   /** Les deux remises jouées à l'écran, par la VRAIE porte du magasin. */
   const zweiAusgaben = async () => {
     await materialRepository.bewegungBuchen({ artikelId: A, typ: "ausgabe", baustelle: "T12-B",
-      menge: 2, wer: "Kampagne", empfaenger: "Bertan Bogazkaya", empfaengerGeplant: false,
+      menge: 2, wer: "Kampagne", empfaenger: "Bertil Bornemann", empfaengerGeplant: false,
       abweichungGrund: "P-N261 Kampagnenkontrolle", zustand: "einsatzbereit" });
     await materialRepository.bewegungBuchen({ artikelId: A, typ: "ausgabe", baustelle: "T12-B",
       menge: 1, wer: "Kampagne", empfaenger: "Chris Tekoh", empfaengerGeplant: false,
@@ -159,7 +159,7 @@ describe("n261 KETTE — repository → règle → repository", () => {
     const r = stornoReichweite(u.bewegungen, zeile);
     expect(r.ausgaben.length, "une ligne, DEUX remises").toBe(2);
     expect(r.ausgaben.map((b) => b.empfaenger).sort())
-      .toEqual(["Bertan Bogazkaya", "Chris Tekoh"]);
+      .toEqual(["Bertil Bornemann", "Chris Tekoh"]);
     expect(r.ausgaben.map((b) => b.menge).sort()).toEqual([1, 2]);
   });
 
@@ -182,7 +182,7 @@ describe("n261 KETTE — repository → règle → repository", () => {
       .toEqual([...annonce].sort());
     // Le porteur que l'écran taisait est bien parmi les touchés : c'est ce
     // fait-là que l'annonce doit désormais rendre visible AVANT le geste.
-    expect(nach.bewegungen.find((b) => b.empfaenger === "Bertan Bogazkaya").storniert).toBe(true);
+    expect(nach.bewegungen.find((b) => b.empfaenger === "Bertil Bornemann").storniert).toBe(true);
 
     const stand = artikelStand(nach.inventar.find((a) => a.id === A), nach.bewegungen);
     expect(stand.draussen, "MATERIAL : 5 − 3 + 3 = rien dehors").toBe(0);
@@ -195,15 +195,15 @@ describe("n261 KETTE — repository → règle → repository", () => {
     await materialRepository.ausgabeStornieren(chris.id, "Kampagne", "P-N261 une seule remise");
 
     const nach = await materialRepository.uebersicht();
-    expect(nach.bewegungen.find((b) => b.empfaenger === "Bertan Bogazkaya").storniert,
+    expect(nach.bewegungen.find((b) => b.empfaenger === "Bertil Bornemann").storniert,
       "la remise voisine reste debout — c'est la portée du Journal").toBeFalsy();
 
     const zeile = offeneRueckgaben(nach.inventar, nach.bewegungen, [], new Date("2026-08-18T22:00:00Z"))
       .find((o) => o.artikelId === A && o.baustelle === "T12-B");
-    expect(zeile.menge, "il reste les 2 pièces de Bertan Bogazkaya").toBe(2);
+    expect(zeile.menge, "il reste les 2 pièces de Bertil Bornemann").toBe(2);
     const r = stornoReichweite(nach.bewegungen, zeile);
     expect(r.ausgaben.map((b) => b.empfaenger), "et l'annonce ne parle plus que d'elle")
-      .toEqual(["Bertan Bogazkaya"]);
+      .toEqual(["Bertil Bornemann"]);
   });
 });
 

@@ -46,7 +46,7 @@ function wochenTag(montag) {
   return `${p2(montag.getDate())}.${p2(montag.getMonth() + 1)}`
     + `-${p2(so.getDate())}.${p2(so.getMonth() + 1)}.${String(so.getFullYear()).slice(2)}`;
 }
-function baueWoche(montag, namen = ["Daniel Hebinger", "Erika Bauer"]) {
+function baueWoche(montag, namen = ["Dorian Hellmann", "Erika Bauer"]) {
   const tage = [0, 1, 2];
   const days = [];
   for (let d = 0; d < 7; d++) days.push(tage.includes(d) ? { uhrzeit: "07:00-16:00", kunde: "Kunde A" } : {});
@@ -94,8 +94,8 @@ describe("CLOCHE CHAT ① — la fabrique pure", () => {
     const rollen = dispoChatRollen(null);
     expect(rollen, "la matrice, pas une liste recopiée")
       .toEqual(["chefin", "einsatzleiter", "master", "material", "teamleiter"]);
-    const notifs = chatNachrichtNotifs({ ...BASIS, vonMaId: "daniel-hebinger",
-      vonName: "Daniel Hebinger", text: "Die Zufahrt ist gesperrt — was machen wir?",
+    const notifs = chatNachrichtNotifs({ ...BASIS, vonMaId: "dorian-hellmann",
+      vonName: "Dorian Hellmann", text: "Die Zufahrt ist gesperrt — was machen wir?",
       empfaengerRollen: rollen });
     expect(notifs).toHaveLength(5);
     expect(notifs.map((n) => n.an)).toEqual(rollen.map((r) => "dispo:" + r));
@@ -103,7 +103,7 @@ describe("CLOCHE CHAT ① — la fabrique pure", () => {
       expect(n.typ).toBe(CHAT_NACHRICHT_TYP);
       expect(n.prioritaet, "sinon aucun badge ne bouge").toBe("wichtig");
       expect(n.titel).toBe("Neue Nachricht: Musterstraße 1");
-      expect(n.text).toBe("Daniel Hebinger: Die Zufahrt ist gesperrt — was machen wir?");
+      expect(n.text).toBe("Dorian Hellmann: Die Zufahrt ist gesperrt — was machen wir?");
       expect(n.ziel).toEqual({ view: "msgs", konvId: BASIS.konvId });
     }
     expect(notifs.map((n) => n.id))
@@ -116,32 +116,32 @@ describe("CLOCHE CHAT ① — la fabrique pure", () => {
     const notifs = chatNachrichtNotifs({ ...BASIS, vonRolle: "einsatzleiter",
       vonName: "Sabine Einsatz", text: "Schranke ab morgen zu.",
       empfaengerRollen: dispoChatRollen(null), // l'émetteur y est encore…
-      empfaengerMaIds: ["daniel-hebinger", "erika-bauer", "sabine"] });
+      empfaengerMaIds: ["dorian-hellmann", "erika-bauer", "sabine"] });
     // …et la fabrique le retire elle-même : la porte ne peut pas se tromper.
     expect(notifs.map((n) => n.an)).toEqual([
       "dispo:chefin", "dispo:master", "dispo:material", "dispo:teamleiter",
-      "ma:daniel-hebinger", "ma:erika-bauer", "ma:sabine",
+      "ma:dorian-hellmann", "ma:erika-bauer", "ma:sabine",
     ]);
-    const ma = notifs.find((n) => n.an === "ma:daniel-hebinger");
+    const ma = notifs.find((n) => n.an === "ma:dorian-hellmann");
     expect(ma.ziel, "le salarié lit ses fils dans son onglet Chat").toEqual({ tab: "chat" });
-    expect(ma.id).toBe(`chat:${BASIS.konvId}:c-42:ma:daniel-hebinger`);
+    expect(ma.id).toBe(`chat:${BASIS.konvId}:c-42:ma:dorian-hellmann`);
   });
 
   it("l'ÉMETTEUR MITARBEITER ne se prévient pas lui-même", () => {
-    const notifs = chatNachrichtNotifs({ ...BASIS, vonMaId: "daniel-hebinger",
-      vonName: "Daniel", text: "bin da", empfaengerMaIds: ["daniel-hebinger", "erika-bauer"] });
+    const notifs = chatNachrichtNotifs({ ...BASIS, vonMaId: "dorian-hellmann",
+      vonName: "Dorian", text: "bin da", empfaengerMaIds: ["dorian-hellmann", "erika-bauer"] });
     expect(notifs.map((n) => n.an)).toEqual(["ma:erika-bauer"]);
   });
 
   it("LES IDS SONT DÉTERMINISTES — le même message ne fabrique jamais deux cloches", () => {
-    const a = chatNachrichtNotifs({ ...BASIS, vonName: "Daniel", text: "eins",
+    const a = chatNachrichtNotifs({ ...BASIS, vonName: "Dorian", text: "eins",
       empfaengerRollen: ["teamleiter"] });
-    const b = chatNachrichtNotifs({ ...BASIS, vonName: "Daniel", text: "eins",
+    const b = chatNachrichtNotifs({ ...BASIS, vonName: "Dorian", text: "eins",
       empfaengerRollen: ["teamleiter", "teamleiter"] }); // doublon d'appelant
     expect(b).toHaveLength(1);
     expect(a[0].id).toBe(b[0].id);
     // …un AUTRE message est un autre fait, donc une autre cloche.
-    const c = chatNachrichtNotifs({ ...BASIS, msgId: "c-43", vonName: "Daniel",
+    const c = chatNachrichtNotifs({ ...BASIS, msgId: "c-43", vonName: "Dorian",
       text: "zwei", empfaengerRollen: ["teamleiter"] });
     expect(c[0].id).not.toBe(a[0].id);
     expect(chatNotifBasis(BASIS.konvId, "c-42")).toBe(`chat:${BASIS.konvId}:c-42`);
@@ -155,12 +155,12 @@ describe("CLOCHE CHAT ① — la fabrique pure", () => {
       .toEqual([]);
     expect(chatNachrichtNotifs({ ...BASIS, text: "Hallo" })).toEqual([]);
     // une pièce jointe SEULE se dit quand même : le fait existe.
-    const [n] = chatNachrichtNotifs({ ...BASIS, text: "", datei: true, vonName: "Daniel",
+    const [n] = chatNachrichtNotifs({ ...BASIS, text: "", datei: true, vonName: "Dorian",
       empfaengerRollen: ["teamleiter"] });
-    expect(n.text).toBe("Daniel: 📎 Datei");
+    expect(n.text).toBe("Dorian: 📎 Datei");
     // à défaut d'id de message, l'horodatage porte la clé — jamais `undefined`.
     const [t] = chatNachrichtNotifs({ konvId: "b_x_b0", msgId: null, ts: "2026-09-04T18:00:00.000Z",
-      vonName: "Daniel", text: "spät", empfaengerRollen: ["teamleiter"] });
+      vonName: "Dorian", text: "spät", empfaengerRollen: ["teamleiter"] });
     expect(t.id).toBe("chat:b_x_b0:2026-09-04T18:00:00.000Z:dispo:teamleiter");
   });
 
@@ -168,7 +168,7 @@ describe("CLOCHE CHAT ① — la fabrique pure", () => {
     const lang = "A".repeat(200);
     expect(chatVorschau(lang)).toHaveLength(CHAT_VORSCHAU_MAX + 1); // + l'ellipse
     expect(chatVorschau("  zwei   Zeilen\nund mehr ")).toBe("zwei Zeilen und mehr");
-    const [n] = chatNachrichtNotifs({ ...BASIS, vonName: "Daniel", text: lang,
+    const [n] = chatNachrichtNotifs({ ...BASIS, vonName: "Dorian", text: lang,
       empfaengerRollen: ["teamleiter"] });
     expect(n.text.length).toBeLessThan(100);
   });
@@ -176,20 +176,20 @@ describe("CLOCHE CHAT ① — la fabrique pure", () => {
   it("UN FIL PRIVÉ n'est pas un fil de chantier", () => {
     expect(istBaustellenFaden("b_01-01_b0")).toBe(true);
     expect(istBaustellenFaden("s_01-01_b0_t2")).toBe(true);
-    expect(istBaustellenFaden(direktKonvId("b_01-01_b0", "Daniel", "Erika"))).toBe(false);
+    expect(istBaustellenFaden(direktKonvId("b_01-01_b0", "Dorian", "Erika"))).toBe(false);
     expect(istBaustellenFaden(null)).toBe(false);
   });
 
   it("LE RETRAIT (§11.1) ne vise que CE fil et CE lecteur", () => {
     const liste = [
-      { id: "chat:F1:m1:ma:daniel", typ: CHAT_NACHRICHT_TYP },
-      { id: "chat:F1:m2:ma:daniel", typ: CHAT_NACHRICHT_TYP },
+      { id: "chat:F1:m1:ma:dorian", typ: CHAT_NACHRICHT_TYP },
+      { id: "chat:F1:m2:ma:dorian", typ: CHAT_NACHRICHT_TYP },
       { id: "chat:F1:m1:ma:erika", typ: CHAT_NACHRICHT_TYP },
-      { id: "chat:F2:m1:ma:daniel", typ: CHAT_NACHRICHT_TYP },
-      { id: "chat:F1:m3:ma:daniel", typ: "anschlag" },
+      { id: "chat:F2:m1:ma:dorian", typ: CHAT_NACHRICHT_TYP },
+      { id: "chat:F1:m3:ma:dorian", typ: "anschlag" },
     ];
-    expect(chatNotifIdsFuerKanal(liste, "F1", "ma:daniel"))
-      .toEqual(["chat:F1:m1:ma:daniel", "chat:F1:m2:ma:daniel"]);
+    expect(chatNotifIdsFuerKanal(liste, "F1", "ma:dorian"))
+      .toEqual(["chat:F1:m1:ma:dorian", "chat:F1:m2:ma:dorian"]);
     expect(chatNotifIdsFuerKanal(liste, "F1", null)).toEqual([]);
   });
 });
@@ -201,7 +201,7 @@ describe("CLOCHE CHAT ② — les deux portes émettent le même lot", () => {
   it("`senden` (le chantier) prévient enfin le bureau — et personne d'autre", async () => {
     const konvId = KONV();
     const r = await chatRepository.senden(konvId, { text: "Die Zufahrt ist gesperrt.",
-      vonId: "daniel-hebinger", vonName: "Daniel Hebinger", baustelle: "Musterstraße 1",
+      vonId: "dorian-hellmann", vonName: "Dorian Hellmann", baustelle: "Musterstraße 1",
       sendeSchluessel: "s_eins" });
     expect(r.msg).toBeTruthy();
     expect(lots, "un seul lot pour un seul message").toHaveLength(1);
@@ -210,7 +210,7 @@ describe("CLOCHE CHAT ② — les deux portes émettent le même lot", () => {
       dispoChatRollen(null).map((x) => "dispo:" + x));
     expect(glocken.every((n) => n.typ === CHAT_NACHRICHT_TYP)).toBe(true);
     expect(glocken[0].titel).toBe("Neue Nachricht: Musterstraße 1");
-    expect(glocken[0].text).toContain("Daniel Hebinger:");
+    expect(glocken[0].text).toContain("Dorian Hellmann:");
     expect(glocken[0].ziel).toEqual({ view: "msgs", konvId });
     // …et l'id porte le message RÉELLEMENT posé.
     expect(glocken[0].id).toBe(`chat:${konvId}:${r.msg.id}:dispo:chefin`);
@@ -222,9 +222,9 @@ describe("CLOCHE CHAT ② — les deux portes émettent le même lot", () => {
       { text: "Schranke ist zu.", vonId: "sabine", vonName: "Sabine Einsatz",
         baustelle: "Musterstraße 1" },
       { drole: "einsatzleiter",
-        empfaenger: [{ id: "daniel-hebinger" }, { id: "erika-bauer" }] });
+        empfaenger: [{ id: "dorian-hellmann" }, { id: "erika-bauer" }] });
     const ans = alleGlocken().map((n) => n.an);
-    expect(ans).toContain("ma:daniel-hebinger");
+    expect(ans).toContain("ma:dorian-hellmann");
     expect(ans).toContain("ma:erika-bauer");
     expect(ans).toContain("dispo:teamleiter");
     expect(ans).toContain("dispo:material");
@@ -233,8 +233,8 @@ describe("CLOCHE CHAT ② — les deux portes émettent le même lot", () => {
 
   it("LE REJEU d'un envoi ne refait pas sonner : même clé, même id de cloche", async () => {
     const konvId = KONV();
-    const msg = { text: "Treffpunkt 05:30", vonId: "daniel-hebinger",
-      vonName: "Daniel Hebinger", baustelle: "Musterstraße 1", sendeSchluessel: "s_zwei" };
+    const msg = { text: "Treffpunkt 05:30", vonId: "dorian-hellmann",
+      vonName: "Dorian Hellmann", baustelle: "Musterstraße 1", sendeSchluessel: "s_zwei" };
     await chatRepository.senden(konvId, msg);
     const ersteIds = alleGlocken().map((n) => n.id);
     lots = [];
@@ -245,9 +245,9 @@ describe("CLOCHE CHAT ② — les deux portes émettent le même lot", () => {
   });
 
   it("UN FIL PRIVÉ ne sonne pas au bureau — une messagerie privée n'est pas une écoute", async () => {
-    const konvId = direktKonvId(KONV(), "Daniel Hebinger", "Erika Bauer");
+    const konvId = direktKonvId(KONV(), "Dorian Hellmann", "Erika Bauer");
     const r = await chatRepository.senden(konvId, { text: "Holst du mich ab?",
-      vonId: "daniel-hebinger", vonName: "Daniel Hebinger" });
+      vonId: "dorian-hellmann", vonName: "Dorian Hellmann" });
     expect(r.msg).toBeTruthy();
     expect(lots, "le message est posé, aucune cloche ne part").toEqual([]);
   });
@@ -259,12 +259,12 @@ describe("CLOCHE CHAT ② — les deux portes émettent le même lot", () => {
       { text: "Schranke ist zu.", vonId: "sabine", vonName: "Sabine Einsatz",
         baustelle: "Musterstraße 1" },
       { drole: "einsatzleiter",
-        empfaenger: [{ id: "daniel-hebinger" }, { id: "erika-bauer" }] });
+        empfaenger: [{ id: "dorian-hellmann" }, { id: "erika-bauer" }] });
     const boite = async (id) => (await notificationsRepository.list({ art: "ma", id }))
       .filter((n) => n.typ === CHAT_NACHRICHT_TYP);
-    expect(await boite("daniel-hebinger")).toHaveLength(1);
-    await chatRepository.alsGelesen(konvId, "daniel-hebinger");
-    expect(await boite("daniel-hebinger"), "lire, c'est solder").toHaveLength(0);
+    expect(await boite("dorian-hellmann")).toHaveLength(1);
+    await chatRepository.alsGelesen(konvId, "dorian-hellmann");
+    expect(await boite("dorian-hellmann"), "lire, c'est solder").toHaveLength(0);
     expect(await boite("erika-bauer"), "celle du voisin ne bouge pas").toHaveLength(1);
   });
 });
@@ -291,9 +291,9 @@ describe("CLOCHE CHAT ③ — un envoi vide ou interdit n'émet rien", () => {
 
   it("un fil ARCHIVÉ et une vue EMPRUNTÉE restent muets", async () => {
     expect(await chatRepository.senden(KONV_ALT(), { text: "zu spät",
-      vonId: "daniel-hebinger", vonName: "Daniel" })).toEqual({ verboten: "archiviert" });
+      vonId: "dorian-hellmann", vonName: "Dorian" })).toEqual({ verboten: "archiviert" });
     expect(await chatRepository.senden(KONV(), { text: "geliehen",
-      vonId: "daniel-hebinger", vonName: "Daniel" }, { nurLesen: true }))
+      vonId: "dorian-hellmann", vonName: "Dorian" }, { nurLesen: true }))
       .toEqual({ verboten: "nurLesen" });
     expect(lots).toEqual([]);
   });

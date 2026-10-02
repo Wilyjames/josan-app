@@ -36,7 +36,7 @@ import { MEM, setDemo } from "../../../lib/storage.js";
 import { aktionenFuer, istOffen, zaehleUngelesen } from "../logic.js";
 import { _kvBackend, KV_NOTIF_V2_KEY, _resetDemo } from "../repository.js";
 
-const WHO = { art: "ma", id: "daniel-hebinger" };
+const WHO = { art: "ma", id: "dorian-hellmann" };
 const lies = async (id) => (await _kvBackend.list(WHO)).find((n) => n.id === id) || null;
 
 beforeEach(() => {
@@ -48,7 +48,7 @@ beforeEach(() => {
 describe("NACHSPIEL notifications — on CLIQUE « Erinnerung », on ne lit pas la garde", () => {
   it("la garde TIENT pour une « wichtig » déjà lue : aucun bouton à cliquer", async () => {
     await _kvBackend.sende({
-      id: "beleg-fehlt:n1", an: "ma:daniel-hebinger", typ: "beleg_fehlt",
+      id: "beleg-fehlt:n1", an: "ma:dorian-hellmann", typ: "beleg_fehlt",
       prioritaet: "wichtig", titel: "Tankbeleg fehlt",
       gelesen_am: "2026-09-01T08:00:00.000Z",
     });
@@ -61,7 +61,7 @@ describe("NACHSPIEL notifications — on CLIQUE « Erinnerung », on ne lit pas 
 
   it("le chemin ORDINAIRE tient : lire puis repousser fait bien réémerger", async () => {
     await _kvBackend.sende({
-      id: "beleg-fehlt:n2", an: "ma:daniel-hebinger", typ: "beleg_fehlt",
+      id: "beleg-fehlt:n2", an: "ma:dorian-hellmann", typ: "beleg_fehlt",
       prioritaet: "wichtig", titel: "Tankbeleg fehlt",
     });
     await _kvBackend.markGelesen(WHO, "beleg-fehlt:n2");
@@ -78,7 +78,7 @@ describe("NACHSPIEL notifications — on CLIQUE « Erinnerung », on ne lit pas 
     // SUR ELLE, comme celles du seed (dn09/dn10/mn05) et comme les lignes de la
     // table Supabase que le backend `tables` rend telles quelles.
     await _kvBackend.sende({
-      id: "schicht-aenderung:n3", an: "ma:daniel-hebinger", typ: "schicht_aenderung",
+      id: "schicht-aenderung:n3", an: "ma:dorian-hellmann", typ: "schicht_aenderung",
       prioritaet: "kritisch", titel: "Schicht geändert — neu bestätigen",
       gelesen_am: "2026-09-01T08:00:00.000Z",
     });
@@ -99,7 +99,7 @@ describe("NACHSPIEL notifications — on CLIQUE « Erinnerung », on ne lit pas 
 
   it("SAIN — et pourtant elle ne tombe PAS dans « Infos » : c'était ça, le mal annoncé", async () => {
     await _kvBackend.sende({
-      id: "schicht-aenderung:n6", an: "ma:daniel-hebinger", typ: "schicht_aenderung",
+      id: "schicht-aenderung:n6", an: "ma:dorian-hellmann", typ: "schicht_aenderung",
       prioritaet: "kritisch", titel: "Schicht geändert — neu bestätigen",
       gelesen_am: "2026-09-01T08:00:00.000Z",
     });
@@ -116,7 +116,7 @@ describe("NACHSPIEL notifications — on CLIQUE « Erinnerung », on ne lit pas 
 
   it("l'accusé kritisch, lui, n'est PAS effacé par un snooze — on désarme, on n'oublie pas", async () => {
     await _kvBackend.sende({
-      id: "schicht-aenderung:n4", an: "ma:daniel-hebinger", typ: "schicht_aenderung",
+      id: "schicht-aenderung:n4", an: "ma:dorian-hellmann", typ: "schicht_aenderung",
       prioritaet: "kritisch", titel: "Schicht geändert — neu bestätigen",
     });
     await _kvBackend.bestaetigen(WHO, "schicht-aenderung:n4");
@@ -134,7 +134,7 @@ describe("NACHSPIEL notifications — on CLIQUE « Erinnerung », on ne lit pas 
   // reprendre les quatre bancs voisins qui fixent le comportement actuel.
   it("état du jour, écrit noir sur blanc : le sidecar KV garde la date portée", async () => {
     await _kvBackend.sende({
-      id: "schicht-aenderung:n5", an: "ma:daniel-hebinger", typ: "schicht_aenderung",
+      id: "schicht-aenderung:n5", an: "ma:dorian-hellmann", typ: "schicht_aenderung",
       prioritaet: "kritisch", titel: "Schicht geändert",
       gelesen_am: "2026-09-01T08:00:00.000Z",
     });

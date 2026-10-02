@@ -210,16 +210,16 @@ describe("fahrtenJeFahrzeug — affectation date-exacte via zuordnungen (Wortlau
     { id: "fz-a", kennzeichen: "A 1", typ: "auto", mitarbeiterId: "m1", status: "verfuegbar" },
     { id: "fz-b", kennzeichen: "B 1", typ: "auto", mitarbeiterId: null, status: "verfuegbar" },
   ];
-  const mitarbeiter = [{ id: "m1", name: "Daniel Hebinger" }];
-  // Daniel conduisait fz-b jusqu'au 10.07, puis fz-a à partir du 11.07.
+  const mitarbeiter = [{ id: "m1", name: "Dorian Hellmann" }];
+  // Dorian conduisait fz-b jusqu'au 10.07, puis fz-a à partir du 11.07.
   const zuordnungen = [
     { id: "z1", fahrzeugId: "fz-b", mitarbeiterId: "m1", von: "2026-06-01", bis: "2026-07-10" },
     { id: "z2", fahrzeugId: "fz-a", mitarbeiterId: "m1", von: "2026-07-11", bis: null },
   ];
   it("une Fahrt plan rejoint le véhicule VALIDE À LA DATE, pas le courant", () => {
     const einsaetze = [
-      { id: "s1", name: "Daniel Hebinger", auto: true, baustelle: "Alt", datumIso: "2026-07-05" }, // → fz-b
-      { id: "s2", name: "Daniel Hebinger", auto: true, baustelle: "Neu", datumIso: "2026-07-15" }, // → fz-a
+      { id: "s1", name: "Dorian Hellmann", auto: true, baustelle: "Alt", datumIso: "2026-07-05" }, // → fz-b
+      { id: "s2", name: "Dorian Hellmann", auto: true, baustelle: "Neu", datumIso: "2026-07-15" }, // → fz-a
     ];
     const r = fahrtenJeFahrzeug({ fahrzeuge, mitarbeiter, einsaetze, anfragen: [], zuordnungen, periode: "monat", ankerIso: "2026-07-15T00:00:00Z" });
     const a = r.find((x) => x.fahrzeug.id === "fz-a");
@@ -228,7 +228,7 @@ describe("fahrtenJeFahrzeug — affectation date-exacte via zuordnungen (Wortlau
     expect(a.fahrten.map((f) => f.nach)).toEqual(["Neu"]);   // 15.07 → fz-a
   });
   it("sans zuordnungen → repli sur l'affectation courante (rétrocompat)", () => {
-    const einsaetze = [{ id: "s1", name: "Daniel Hebinger", auto: true, baustelle: "X", datumIso: "2026-07-05" }];
+    const einsaetze = [{ id: "s1", name: "Dorian Hellmann", auto: true, baustelle: "X", datumIso: "2026-07-05" }];
     const r = fahrtenJeFahrzeug({ fahrzeuge, mitarbeiter, einsaetze, anfragen: [], periode: "monat", ankerIso: "2026-07-15T00:00:00Z" });
     expect(r.find((x) => x.fahrzeug.id === "fz-a").fahrten).toHaveLength(1); // fz-a = courant de m1
   });
@@ -370,14 +370,14 @@ describe("fahrtenJeFahrzeug — reconstitution depuis Einsatzplan + Anfragen", (
     { id: "fz-a", kennzeichen: "A 1", typ: "auto", mitarbeiterId: "m1", status: "verfuegbar" },
     { id: "fz-b", kennzeichen: "B 1", typ: "bus", mitarbeiterId: null, status: "verfuegbar" },
   ];
-  const mitarbeiter = [{ id: "m1", name: "Daniel Hebinger" }, { id: "m2", name: "Mesut Akbas" }];
+  const mitarbeiter = [{ id: "m1", name: "Dorian Hellmann" }, { id: "m2", name: "Milan Alder" }];
   const anker = "2026-07-15T10:00:00Z";
 
   it("Anfrage genehmigt avec fahrzeugId → Fahrt (km & Betrag) ; non-genehmigt ignorée", () => {
     const anfragen = [
-      { id: "a1", status: "angenommen", fahrzeugId: "fz-a", name: "Daniel Hebinger", createdAt: "2026-07-14T08:00:00Z",
+      { id: "a1", status: "angenommen", fahrzeugId: "fz-a", name: "Dorian Hellmann", createdAt: "2026-07-14T08:00:00Z",
         startAdresse: "Start", zielAdresse: "Ziel", kmBerechnet: 120, betragFreigegeben: 24, besonderheit: true, besonderheitGrund: "Material" },
-      { id: "a2", status: "eingereicht", fahrzeugId: "fz-a", name: "Daniel Hebinger", createdAt: "2026-07-14T09:00:00Z", kmBerechnet: 50 },
+      { id: "a2", status: "eingereicht", fahrzeugId: "fz-a", name: "Dorian Hellmann", createdAt: "2026-07-14T09:00:00Z", kmBerechnet: 50 },
     ];
     const r = fahrtenJeFahrzeug({ fahrzeuge, mitarbeiter, einsaetze: [], anfragen, periode: "monat", ankerIso: anker });
     const a = r.find((x) => x.fahrzeug.id === "fz-a");
@@ -388,22 +388,22 @@ describe("fahrtenJeFahrzeug — reconstitution depuis Einsatzplan + Anfragen", (
 
   it("Einsatzplan : Einsatz mit Auto → véhicule zugeordnet du MA (sans km)", () => {
     const einsaetze = [
-      { id: "s1", name: "Daniel Hebinger", auto: true, baustelle: "Bruchsal", datumIso: "2026-07-15" },
-      { id: "s2", name: "Mesut Akbas", auto: true, baustelle: "Mannheim", datumIso: "2026-07-15" }, // Mesut = pas de véhicule → ignoré
-      { id: "s3", name: "Daniel Hebinger", auto: false, baustelle: "X", datumIso: "2026-07-15" },   // ohne Auto → ignoré
+      { id: "s1", name: "Dorian Hellmann", auto: true, baustelle: "Bruchsal", datumIso: "2026-07-15" },
+      { id: "s2", name: "Milan Alder", auto: true, baustelle: "Mannheim", datumIso: "2026-07-15" }, // Milan = pas de véhicule → ignoré
+      { id: "s3", name: "Dorian Hellmann", auto: false, baustelle: "X", datumIso: "2026-07-15" },   // ohne Auto → ignoré
     ];
     const r = fahrtenJeFahrzeug({ fahrzeuge, mitarbeiter, einsaetze, anfragen: [], periode: "monat", ankerIso: anker });
     const a = r.find((x) => x.fahrzeug.id === "fz-a");
     expect(a.fahrten).toHaveLength(1);
     expect(a.fahrten[0]).toMatchObject({ quelle: "plan", nach: "Bruchsal", km: null });
-    // Mesut n'a aucun véhicule zugeordnet → aucune Fahrt sur fz-b
+    // Milan n'a aucun véhicule zugeordnet → aucune Fahrt sur fz-b
     expect(r.find((x) => x.fahrzeug.id === "fz-b").fahrten).toHaveLength(0);
   });
 
   it("Anfrage sur une Schicht masque la ligne plan de même schichtId (pas de doublon)", () => {
-    const anfragen = [{ id: "a1", status: "abgeschlossen", fahrzeugId: "fz-a", name: "Daniel Hebinger",
+    const anfragen = [{ id: "a1", status: "abgeschlossen", fahrzeugId: "fz-a", name: "Dorian Hellmann",
       schichtId: "s1", createdAt: "2026-07-15T08:00:00Z", kmBerechnet: 80, betragFreigegeben: 12 }];
-    const einsaetze = [{ id: "s1", name: "Daniel Hebinger", auto: true, baustelle: "Bruchsal", datumIso: "2026-07-15" }];
+    const einsaetze = [{ id: "s1", name: "Dorian Hellmann", auto: true, baustelle: "Bruchsal", datumIso: "2026-07-15" }];
     const r = fahrtenJeFahrzeug({ fahrzeuge, mitarbeiter, einsaetze, anfragen, periode: "monat", ankerIso: anker });
     const a = r.find((x) => x.fahrzeug.id === "fz-a");
     expect(a.fahrten).toHaveLength(1); // une seule, via l'Anfrage
@@ -412,8 +412,8 @@ describe("fahrtenJeFahrzeug — reconstitution depuis Einsatzplan + Anfragen", (
 
   it("filtre de période : une Fahrt hors semaine est exclue en périodicité 'woche'", () => {
     const anfragen = [
-      { id: "a1", status: "angenommen", fahrzeugId: "fz-a", name: "Daniel Hebinger", createdAt: "2026-07-15T08:00:00Z", kmBerechnet: 10, betragFreigegeben: 2 },
-      { id: "a2", status: "angenommen", fahrzeugId: "fz-a", name: "Daniel Hebinger", createdAt: "2026-06-01T08:00:00Z", kmBerechnet: 99, betragFreigegeben: 9 },
+      { id: "a1", status: "angenommen", fahrzeugId: "fz-a", name: "Dorian Hellmann", createdAt: "2026-07-15T08:00:00Z", kmBerechnet: 10, betragFreigegeben: 2 },
+      { id: "a2", status: "angenommen", fahrzeugId: "fz-a", name: "Dorian Hellmann", createdAt: "2026-06-01T08:00:00Z", kmBerechnet: 99, betragFreigegeben: 9 },
     ];
     const r = fahrtenJeFahrzeug({ fahrzeuge, mitarbeiter, einsaetze: [], anfragen, periode: "woche", ankerIso: anker });
     const a = r.find((x) => x.fahrzeug.id === "fz-a");

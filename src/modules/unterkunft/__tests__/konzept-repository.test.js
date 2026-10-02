@@ -194,7 +194,7 @@ describe("les Regeln — les seuils se règlent dans l'app, jamais en dur", () =
 describe("le signalement de problème et la portée de sauvegarde", () => {
   it("problemMelden trace et prévient Verwaltung ET Einsatzleitung — personne d'autre", async () => {
     const u = await mitHaus();
-    await unterkunftProblemMelden({ unterkunftId: u.id, text: "Heizung defekt" }, "Mesut Akbas");
+    await unterkunftProblemMelden({ unterkunftId: u.id, text: "Heizung defekt" }, "Milan Alder");
     for (const drole of ["verwaltung", "einsatzleiter"]) {
       const notifs = await notificationsRepository.list({ art: "dispo", drole });
       expect(notifs.some((n) => n.typ === "unterkunft_problem" && n.text === "Heizung defekt"),

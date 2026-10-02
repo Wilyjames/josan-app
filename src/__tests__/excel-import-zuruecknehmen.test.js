@@ -37,8 +37,8 @@ const MONDAY_1409 = "2026-09-13T22:00:00.000Z";
 const IMPORT_ALT = { name: "JOSAN_Einsatzplanung_DB_Import.xlsx", ts: "2026-09-14T07:42:56.564Z", n: 2 };
 const IMPORT_NEU = { name: IMPORT_NAME, ts: IMPORT_TS, n: 2 };
 
-const ZEUGE_BLOCKS = [kasten({ titel: "Neckargemünd", zeilen: [excelZeile("Yannick Ngomo Fongang")] }), kasten({ titel: "Lohr Am Main", zeilen: [excelZeile("Reza Ansari"), excelZeile("Teddy Noumsi")] })];
-const AUFBAU_0709 = wocheObj("07.09-13.09.26", MONDAY_0709_DATEI, [kasten({ titel: "Lohr Am Main", zeilen: [excelZeile("Daniel Hebinger")] }), kasten({ titel: "Koblenz", zeilen: [excelZeile("Emmanuel Waffo"), excelZeile("Reza Ansari")] })]);
+const ZEUGE_BLOCKS = [kasten({ titel: "Neckargemünd", zeilen: [excelZeile("Yannick Ngomo Fongang")] }), kasten({ titel: "Lohr Am Main", zeilen: [excelZeile("Reza Ansari"), excelZeile("Timon Neuber")] })];
+const AUFBAU_0709 = wocheObj("07.09-13.09.26", MONDAY_0709_DATEI, [kasten({ titel: "Lohr Am Main", zeilen: [excelZeile("Dorian Hellmann")] }), kasten({ titel: "Koblenz", zeilen: [excelZeile("Emmanuel Waffo"), excelZeile("Reza Ansari")] })]);
 
 function weltGemessen() {
   return {
@@ -46,7 +46,7 @@ function weltGemessen() {
     wochen: {
       "31.08-06.09.26": woche("31.08-06.09.26", MONDAY_3108, ZEUGE_BLOCKS),
       "07.09-13.09.26": woche("07.09-13.09.26", MONDAY_0709_HEUTE, [kasten({ zeilen: [excelZeile("Reza"), excelZeile("Ansari")] }), kasten({ titel: "Main KORIDOR", zeilen: [excelZeile("Behzad")] })]),
-      "14.09-20.09.26": woche("14.09-20.09.26", MONDAY_1409, [kasten({ titel: "Friedrichshafen", zeilen: [excelZeile("Teddy Noumsi")] })]),
+      "14.09-20.09.26": woche("14.09-20.09.26", MONDAY_1409, [kasten({ titel: "Friedrichshafen", zeilen: [excelZeile("Timon Neuber")] })]),
     },
     stammdaten: { verbrauch: 8, preis: 2, mitarbeiter: [{ id: "reza-ansari", name: "Reza Ansari" }], imports: [IMPORT_ALT, IMPORT_NEU], kunden: ["InfraGo"] },
     sidecars: {
@@ -76,7 +76,7 @@ describe("ce qui est nommé d'avance", () => {
 
 describe("wochenSignatur — la semaine telle que le magasin la stocke", () => {
   it("compte Kasten, lignes, cellules nommées, et les identifiants posés par l'écran", () => {
-    const s = wochenSignatur(woche("07.09-13.09.26", MONDAY_0709_HEUTE, [kasten({ zeilen: [excelZeile("Reza"), schirmZeile("Teddy Noumsi", "teddy-noumsi")] })]));
+    const s = wochenSignatur(woche("07.09-13.09.26", MONDAY_0709_HEUTE, [kasten({ zeilen: [excelZeile("Reza"), schirmZeile("Timon Neuber", "timon-neuber")] })]));
     expect(s).toMatchObject({ lesbar: true, kaesten: 1, zeilen: 2, zellen: 2, mitId: 1, tag: "07.09-13.09.26", monday: MONDAY_0709_HEUTE });
   });
   it("une semaine vide se lit : zéro Kasten, lisible", () => {
@@ -218,7 +218,7 @@ describe("rueckbauPlan — les refus, et un seul suffit à ne rien écrire", () 
   });
   it("une cellule avec identifiant Mitarbeiter dans la base : quelqu'un a travaillé dans l'app depuis", () => {
     const w = weltGemessen();
-    w.wochen["14.09-20.09.26"] = woche("14.09-20.09.26", MONDAY_1409, [kasten({ zeilen: [schirmZeile("Teddy Noumsi", "teddy-noumsi")] })]);
+    w.wochen["14.09-20.09.26"] = woche("14.09-20.09.26", MONDAY_1409, [kasten({ zeilen: [schirmZeile("Timon Neuber", "timon-neuber")] })]);
     const plan = rueckbauPlan(w);
     expect(plan.verweigert.join(" ")).toMatch(/14\.09-20\.09\.26 : 1 cellule/);
     expect(plan.schreiben).toEqual({});

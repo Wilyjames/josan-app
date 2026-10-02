@@ -23,13 +23,13 @@ describe("sélection de backend", () => {
 describe("einreichen → uebersicht", () => {
   it("l'Anfrage soumise arrive en 'eingereicht', montants = Vorschlag arrondi", async () => {
     await kraftstoffRepository.einreichen({
-      maId: "teddy-noumsi", name: "Teddy Noumsi",
+      maId: "timon-neuber", name: "Timon Neuber",
       schichtId: "w_0_0_0", besonderheit: false,
       startAdresse: "Langgasse 27, Messel", zielAdresse: "Bf Speyer",
       hinRueck: true, umwege: [{ adresse: "Lager", grund: "Material", km: 4.2 }],
       kmEinfach: 40, kmBerechnet: 84.2, betragVorschlag: 12.63333,
     });
-    const u = await kraftstoffRepository.uebersicht("teddy-noumsi");
+    const u = await kraftstoffRepository.uebersicht("timon-neuber");
     expect(u.anfragen).toHaveLength(1);
     expect(u.anfragen[0].status).toBe("eingereicht");
     expect(u.anfragen[0].betragVorschlag).toBe(12.63);   // arrondi au centime
@@ -96,10 +96,10 @@ describe("Tankbeleg (cahier §15) — miroir de la RPC tankbeleg_einreichen", ()
   });
 });
 
-describe("seed démo — le banc de recette (Daniel Hebinger)", () => {
+describe("seed démo — le banc de recette (Dorian Hellmann)", () => {
   it("3 anfragen (eingereicht/angenommen/abgelehnt) + Beleg manquant + saldo −12,40 €", async () => {
     seedeDemoKraftstoff([]);
-    const u = await kraftstoffRepository.uebersicht("daniel-hebinger");
+    const u = await kraftstoffRepository.uebersicht("dorian-hellmann");
     expect(u.anfragen.map((a) => a.status).sort())
       .toEqual(["abgelehnt", "angenommen", "eingereicht"]);
     const angenommen = u.anfragen.find((a) => a.status === "angenommen");
@@ -114,12 +114,12 @@ describe("seed démo — le banc de recette (Daniel Hebinger)", () => {
 
   it("le cycle Beleg de la démo solde le badge et charge le konto", async () => {
     seedeDemoKraftstoff([]);
-    const vor = await kraftstoffRepository.uebersicht("daniel-hebinger");
+    const vor = await kraftstoffRepository.uebersicht("dorian-hellmann");
     const tx = vor.anfragen.find((a) => a.status === "angenommen").transaktion;
     await kraftstoffRepository.belegEinreichen({
-      maId: "daniel-hebinger", transaktionId: tx.id, belegBetrag: 20.5, ocrBetrag: 20.5,
+      maId: "dorian-hellmann", transaktionId: tx.id, belegBetrag: 20.5, ocrBetrag: 20.5,
     });
-    const nach = await kraftstoffRepository.uebersicht("daniel-hebinger");
+    const nach = await kraftstoffRepository.uebersicht("dorian-hellmann");
     expect(nach.saldo).toBe(-15.9); // −12,40 − 3,50
     expect(nach.anfragen.find((a) => a.id === tx.anfrageId).status).toBe("beleg_erhalten");
   });
@@ -128,9 +128,9 @@ describe("seed démo — le banc de recette (Daniel Hebinger)", () => {
     MEM["state:fuelwk"] = { "13.07-19.07.26": { l: 31.2, eur: 62.4, km: 390 } };
     seedeDemoKraftstoff([]);
     await kraftstoffRepository.einreichen({ maId: "m1", name: "M", besonderheit: true, besonderheitGrund: "x", umwege: [] });
-    const u = await kraftstoffRepository.uebersicht("daniel-hebinger");
+    const u = await kraftstoffRepository.uebersicht("dorian-hellmann");
     const tx = u.anfragen.find((a) => a.status === "angenommen").transaktion;
-    await kraftstoffRepository.belegEinreichen({ maId: "daniel-hebinger", transaktionId: tx.id, belegBetrag: 24 });
+    await kraftstoffRepository.belegEinreichen({ maId: "dorian-hellmann", transaktionId: tx.id, belegBetrag: 24 });
     expect(MEM["state:fuelwk"]).toEqual({ "13.07-19.07.26": { l: 31.2, eur: 62.4, km: 390 } });
   });
 });
@@ -147,16 +147,16 @@ describe("leitstand — la vue du gestionnaire (seed démo)", () => {
     const offene = L.anfragen.filter((a) => a.status === "eingereicht");
     expect(offene).toHaveLength(3);
     expect(new Set(offene.map((a) => a.maId)))
-      .toEqual(new Set(["daniel-hebinger", "mesut-akbas", "franck-nami"]));
+      .toEqual(new Set(["dorian-hellmann", "milan-alder", "fabian-nack"]));
     // Beleg fehlt seit 5 Tagen (badge + relance)
     const fehlt = L.anfragen.find((a) => a.beleg && a.beleg.status === "fehlt");
     expect(belegFehltSeitTagen(fehlt)).toBe(5);
     // Prüfung : écart saisie MA (32,50) ↔ OCR (23,50) surligné
     const zuPruefen = L.anfragen.find((a) => a.beleg && a.beleg.status === "eingereicht");
-    expect(zuPruefen.maId).toBe("teddy-noumsi");
+    expect(zuPruefen.maId).toBe("timon-neuber");
     expect(ocrAbweichung(zuPruefen.beleg)).toEqual({ differenz: -9, weicht: true });
     // Saldi + chat de transaction
-    expect(saldenListe(L).find((s) => s.maId === "daniel-hebinger").saldo).toBe(-12.4);
+    expect(saldenListe(L).find((s) => s.maId === "dorian-hellmann").saldo).toBe(-12.4);
     expect(L.chats.filter((c) => c.transaktionId === fehlt.transaktion.id)).toHaveLength(2);
   });
 });
@@ -180,7 +180,7 @@ describe("annehmen — miroir de la RPC anfrage_annehmen", () => {
     expect(a.transaktion.betrag).toBe(18);
     expect(a.beleg.status).toBe("fehlt");
     // La cloche du MA reçoit la Freigabe ; la Chefin (montants überwacht) l'info.
-    const ma = await notifsVon({ art: "ma", id: "mesut-akbas" });
+    const ma = await notifsVon({ art: "ma", id: "milan-alder" });
     expect(ma.some((n) => n.typ === "kraftstoff_anfrage_angenommen")).toBe(true);
     const chefin = await notifsVon({ art: "dispo", drole: "chefin" });
     expect(chefin.some((n) => n.typ === "kraftstoff_freigabe")).toBe(true);
@@ -196,11 +196,11 @@ describe("annehmen — miroir de la RPC anfrage_annehmen", () => {
     expect(r1).toMatchObject({ aufrechnung: 0, auszahlung: 24 });
     // Avec Freischaltung : la dette est retenue sur la Freigabe suivante.
     seedeDemoKraftstoff([]);
-    await kraftstoffRepository.aufrechnungFreischalten({ maId: "daniel-hebinger", an: true });
+    await kraftstoffRepository.aufrechnungFreischalten({ maId: "dorian-hellmann", an: true });
     const r2 = await kraftstoffRepository.annehmen({
       anfrageId: "kfa-demo-1", betragFreigegeben: 24, notiz: "ok" });
     expect(r2).toMatchObject({ betragFreigegeben: 24, aufrechnung: 12.4, auszahlung: 11.6 });
-    const u = await kraftstoffRepository.uebersicht("daniel-hebinger");
+    const u = await kraftstoffRepository.uebersicht("dorian-hellmann");
     expect(u.saldo).toBe(0);                       // −12,40 + 12,40 (bewegung aufrechnung)
     const a = u.anfragen.find((x) => x.id === "kfa-demo-1");
     expect(a.transaktion.betrag).toBe(11.6);       // gesendet = betrag − aufrechnung
@@ -225,7 +225,7 @@ describe("ablehnen — miroir de la RPC anfrage_ablehnen", () => {
     const a = L.anfragen.find((x) => x.id === "kfa-demo-5");
     expect(a.status).toBe("abgelehnt");
     expect(a.ablehnungsgrund).toBe("Keine dienstliche Fahrt");
-    const ma = await notifsVon({ art: "ma", id: "franck-nami" });
+    const ma = await notifsVon({ art: "ma", id: "fabian-nack" });
     expect(ma.some((n) => n.typ === "kraftstoff_anfrage_abgelehnt")).toBe(true);
   });
 });
@@ -241,32 +241,32 @@ describe("belegPruefen — le gestionnaire TRANCHE (miroir tankbeleg_pruefen)", 
     expect(a.status).toBe("abgeschlossen");
     expect(a.beleg.status).toBe("geprueft");
     expect(a.beleg.ocrStatus).toBe("korrigiert"); // l'OCR n'a PAS été repris
-    expect((await kraftstoffRepository.uebersicht("teddy-noumsi")).saldo).toBe(0);
+    expect((await kraftstoffRepository.uebersicht("timon-neuber")).saldo).toBe(0);
   });
 
   it("OCR übernehmen (décision EXPLICITE) : 23,50 < 30 → différence au konto + notification", async () => {
     const r = await kraftstoffRepository.belegPruefen({ belegId: "kfb-demo-6", ocrUebernommen: true });
     expect(r).toMatchObject({ betragFinal: 23.5, differenz: -6.5, korrektur: -6.5 });
-    const u = await kraftstoffRepository.uebersicht("teddy-noumsi");
+    const u = await kraftstoffRepository.uebersicht("timon-neuber");
     expect(u.saldo).toBe(-6.5);
     expect(u.bewegungen[0].grund).toBe("korrektur");
     const L = await kraftstoffRepository.leitstand();
     expect(L.anfragen.find((x) => x.id === "kfa-demo-6").beleg.ocrStatus).toBe("uebernommen");
-    const ma = await notifsVon({ art: "ma", id: "teddy-noumsi" });
+    const ma = await notifsVon({ art: "ma", id: "timon-neuber" });
     expect(ma.some((n) => n.typ === "tankbeleg_korrektur")).toBe(true);
   });
 
   it("correction manuelle + rebooking : la différence déjà verbucht est ajustée, jamais doublée", async () => {
-    // Le MA de la démo (Daniel) envoie d'abord un Beleg 20,50 < 24 → dette −3,50.
+    // Le MA de la démo (Dorian) envoie d'abord un Beleg 20,50 < 24 → dette −3,50.
     await kraftstoffRepository.belegEinreichen({
-      maId: "daniel-hebinger", transaktionId: "kft-demo-2", belegBetrag: 20.5, ocrBetrag: 20.5 });
-    expect((await kraftstoffRepository.uebersicht("daniel-hebinger")).saldo).toBe(-15.9);
+      maId: "dorian-hellmann", transaktionId: "kft-demo-2", belegBetrag: 20.5, ocrBetrag: 20.5 });
+    expect((await kraftstoffRepository.uebersicht("dorian-hellmann")).saldo).toBe(-15.9);
     // Le gestionnaire corrige à 22,00 → nouvelle différence −2,00, delta +1,50.
     const L1 = await kraftstoffRepository.leitstand();
     const belegId = L1.anfragen.find((x) => x.id === "kfa-demo-2").beleg.id;
     const r = await kraftstoffRepository.belegPruefen({ belegId, betragFinal: 22 });
     expect(r).toMatchObject({ betragFinal: 22, korrektur: 1.5 });
-    expect((await kraftstoffRepository.uebersicht("daniel-hebinger")).saldo).toBe(-14.4);
+    expect((await kraftstoffRepository.uebersicht("dorian-hellmann")).saldo).toBe(-14.4);
   });
 
   it("garde-fous : OCR absent → Übernahme impossible ; double Prüfung refusée", async () => {
@@ -284,13 +284,13 @@ describe("erinnern — relance Tankbeleg SANS blocage (§2.3)", () => {
   it("notification au MA + stufe +1 ; le Beleg déjà là ne se relance pas", async () => {
     const r = await kraftstoffRepository.erinnern({ belegId: "kfb-demo-2" });
     expect(r.stufe).toBe(2);
-    const ma = await notifsVon({ art: "ma", id: "daniel-hebinger" });
+    const ma = await notifsVon({ art: "ma", id: "dorian-hellmann" });
     expect(ma.some((n) => n.typ === "tankbeleg_fehlt")).toBe(true);
     await expect(kraftstoffRepository.erinnern({ belegId: "kfb-demo-6" }))
       .rejects.toThrow(/bereits vor/);
     // SANS blocage : le MA peut toujours soumettre une nouvelle Anfrage.
     const neu = await kraftstoffRepository.einreichen({
-      maId: "daniel-hebinger", name: "Daniel Hebinger",
+      maId: "dorian-hellmann", name: "Dorian Hellmann",
       besonderheit: true, besonderheitGrund: "Neue Fahrt", umwege: [] });
     expect(neu.status).toBe("eingereicht");
   });
@@ -319,16 +319,16 @@ describe("cycle COMPLET démo : Anfrage → Freigabe → Beleg → Prüfung → 
     // ① Freigabe (Vorschlag 18,69 → freigegeben 18,00)
     await kraftstoffRepository.annehmen({ anfrageId: "kfa-demo-4", betragFreigegeben: 18, notiz: "ok" });
     // ② Le MA envoie le Beleg (16,00 < 18,00 → dette −2,00)
-    const u1 = await kraftstoffRepository.uebersicht("mesut-akbas");
+    const u1 = await kraftstoffRepository.uebersicht("milan-alder");
     const tx = u1.anfragen.find((a) => a.id === "kfa-demo-4").transaktion;
     const rb = await kraftstoffRepository.belegEinreichen({
-      maId: "mesut-akbas", transaktionId: tx.id, belegBetrag: 16, ocrBetrag: 16.4 });
+      maId: "milan-alder", transaktionId: tx.id, belegBetrag: 16, ocrBetrag: 16.4 });
     expect(rb.differenz).toBe(-2);
     // ③ Prüfung : le gestionnaire garde la saisie → clôture
     const L = await kraftstoffRepository.leitstand();
     const beleg = L.anfragen.find((a) => a.id === "kfa-demo-4").beleg;
     await kraftstoffRepository.belegPruefen({ belegId: beleg.id });
-    const u2 = await kraftstoffRepository.uebersicht("mesut-akbas");
+    const u2 = await kraftstoffRepository.uebersicht("milan-alder");
     expect(u2.anfragen.find((a) => a.id === "kfa-demo-4").status).toBe("abgeschlossen");
     expect(u2.saldo).toBe(-2);
   });

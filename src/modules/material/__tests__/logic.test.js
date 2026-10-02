@@ -37,7 +37,7 @@ const weeks = [
       days: [{ status: "" }, { status: "Storniert" }, {}, {}, {}, {}, {}],
       mat: [
         { tag: 0, name: "Warnwesten", menge: "1", status: "auf Baustelle", standort: "Beta" },
-        { tag: 1, name: "Kabeltrommel", menge: "1", status: "bei Mitarbeiter", standort: "Teddy" },
+        { tag: 1, name: "Kabeltrommel", menge: "1", status: "bei Mitarbeiter", standort: "Timon" },
       ],
     }] },
 ];
@@ -442,7 +442,7 @@ describe("QR individuel et préremplissage Einsatzplan", () => {
   });
   it("does not suggest another issue after the planned quantity was assigned", () => {
     const wk=[{monday:"2026-08-03",tag:"KW32",blocks:[{titles:["Hamburg"],days:[{uhrzeit:"07-15"}],mat:[{tag:0,artikelId:a.id,name:a.name,menge:3}]}]}];
-    const bew=[{id:"b1",artikelId:a.id,typ:"ausgabe",baustelle:"Hamburg",menge:3,empfaenger:"Daniel",wer:"Lager",ts:"2026-08-03T06:00:00Z"}];
+    const bew=[{id:"b1",artikelId:a.id,typ:"ausgabe",baustelle:"Hamburg",menge:3,empfaenger:"Dorian",wer:"Lager",ts:"2026-08-03T06:00:00Z"}];
     expect(materialVorschlaege([a],bew,wk,{now:new Date("2026-08-01")})
       .some((v)=>v.typ==="ausgeben_geplant"&&v.baustelle==="Hamburg")).toBe(false);
   });
@@ -495,7 +495,7 @@ describe("Bloc 18 — Echtzeit-Übersicht du matériel", () => {
     const inventar = [{ id: "a1", name: "Absperrgitter", bestand: 10, standort: "Lager Rodgau" }];
     const bewegungen = [
       { id: "b1", artikelId: "a1", typ: "ausgabe", menge: 4, baustelle: "Baustelle Alpha",
-        empfaenger: "Teddy", ts: "2026-08-01T08:00:00Z" },
+        empfaenger: "Timon", ts: "2026-08-01T08:00:00Z" },
       { id: "b2", artikelId: "a1", typ: "ausgabe", menge: 2, baustelle: "Baustelle Beta",
         uebergabeArt: "depot", empfangBestaetigt: false, ts: "2026-08-02T08:00:00Z" },
     ];
@@ -504,15 +504,15 @@ describe("Bloc 18 — Echtzeit-Übersicht du matériel", () => {
     expect(lager.menge, "10 − 4 − 2").toBe(4);
     expect(lager.standort).toBe("Lager Rodgau");
     const zu = rows.find((r) => r.status === "zugewiesen");
-    expect(zu, "chez Teddy = ZUGEWIESEN (mission)").toMatchObject({
-      material: "Absperrgitter", menge: 4, baustelle: "Baustelle Alpha", empfaenger: "Teddy" });
+    expect(zu, "chez Timon = ZUGEWIESEN (mission)").toMatchObject({
+      material: "Absperrgitter", menge: 4, baustelle: "Baustelle Alpha", empfaenger: "Timon" });
     expect(zu.letzteBewegung).toBe("Ausgabe");
     expect(zu.datum).toBe("2026-08-01T08:00:00Z");
     const uw = rows.find((r) => r.status === "unterwegs");
     expect(uw, "Depot pas encore bestätigt = UNTERWEGS").toMatchObject({ menge: 2, baustelle: "Baustelle Beta" });
     // les positions du plan (mosaïque) remontent aussi, avec leur statut
     const plan = rows.find((r) => r.letzteBewegung === "Plan (Mosaik)" && r.material === "Kabeltrommel");
-    expect(plan).toMatchObject({ status: "bei Mitarbeiter", baustelle: "Baustelle Beta", standort: "Teddy" });
+    expect(plan).toMatchObject({ status: "bei Mitarbeiter", baustelle: "Baustelle Beta", standort: "Timon" });
     for (const k of ["material", "menge", "standort", "baustelle", "empfaenger", "letzteBewegung", "datum", "status"])
       expect(Object.keys(zu), k).toContain(k);
   });

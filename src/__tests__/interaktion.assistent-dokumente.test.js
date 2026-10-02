@@ -10,8 +10,8 @@
 //  la consultait pas. Ses exclusions dures s'arrêtaient à : déjà planifié,
 //  absent, en formation, indisponible.
 //
-//  L'Einsatzleiter ouvrait donc « 🧠 Assistent », voyait Mesut classé n° 1,
-//  cliquait « 1-Klick einplanen » — et recevait « ⛔ Mesut kann nicht
+//  L'Einsatzleiter ouvrait donc « 🧠 Assistent », voyait Milan classé n° 1,
+//  cliquait « 1-Klick einplanen » — et recevait « ⛔ Milan kann nicht
 //  eingeplant werden — Sicherungsposten-Schein (abgelaufen) ». La machine se
 //  contredisait elle-même à un clic d'intervalle : elle recommandait
 //  chaudement ce qu'elle allait refuser.
@@ -29,9 +29,9 @@ import { freieKandidaten } from "../lib/planungsAssistent.js";
 
 const SD = {
   mitarbeiter: [
-    { id: "ma-dan", name: "Daniel Hebinger" },
-    { id: "ma-mes", name: "Mesut Akbas" },
-    { id: "ma-ted", name: "Teddy Noumsi" },
+    { id: "ma-dan", name: "Dorian Hellmann" },
+    { id: "ma-mes", name: "Milan Alder" },
+    { id: "ma-ted", name: "Timon Neuber" },
   ],
 };
 
@@ -58,19 +58,19 @@ describe("le verrou des documents s'applique aussi à l'Assistent", () => {
   });
 
   it("celui dont les documents sont expirés N'EST PAS proposé", () => {
-    const gesperrt = (n) => n === "Mesut Akbas";
+    const gesperrt = (n) => n === "Milan Alder";
     const noms = freieKandidaten(SEMAINE, 0, { ...CTX, gesperrt }, {});
     expect(noms, "l'app allait refuser son affectation — le proposer est un piège")
-      .not.toContain("Mesut Akbas");
+      .not.toContain("Milan Alder");
     expect(noms).toHaveLength(2);
   });
 
   it("il n'est pas non plus le PREMIER de la liste — il n'y est pas du tout", () => {
-    // Le défaut ne se voyait pas : Mesut sortait souvent en tête (peu d'heures
+    // Le défaut ne se voyait pas : Milan sortait souvent en tête (peu d'heures
     // au compteur, donc bon score). L'Einsatzleiter cliquait la meilleure
     // proposition et se faisait refuser.
-    const noms = freieKandidaten(SEMAINE, 0, { ...CTX, gesperrt: (n) => n === "Mesut Akbas" }, {});
-    expect(noms[0]).not.toBe("Mesut Akbas");
+    const noms = freieKandidaten(SEMAINE, 0, { ...CTX, gesperrt: (n) => n === "Milan Alder" }, {});
+    expect(noms[0]).not.toBe("Milan Alder");
   });
 
   it("le prédicat reçoit la FONCTION visée — un blocage peut en dépendre", () => {
@@ -86,27 +86,27 @@ describe("le verrou des documents s'applique aussi à l'Assistent", () => {
   });
 
   it("les autres exclusions dures tiennent toujours", () => {
-    // U0.2 : le MEME fait, exprime la ou la regle vit desormais. « Teddy
-    // s'est declare indisponible » et « Mesut est bloque » ne sont plus deux
+    // U0.2 : le MEME fait, exprime la ou la regle vit desormais. « Timon
+    // s'est declare indisponible » et « Milan est bloque » ne sont plus deux
     // verrous ecrits a deux endroits — ils entrent par la porte unique.
     const noms = freieKandidaten(SEMAINE, 0,
       { ...CTX,
-        gesperrt: (n) => n === "Mesut Akbas",
+        gesperrt: (n) => n === "Milan Alder",
         tuerKontext: null,
-        verfuegbar: (n) => (n === "Teddy Noumsi" ? "nein" : "") }, {});
+        verfuegbar: (n) => (n === "Timon Neuber" ? "nein" : "") }, {});
     // sans contexte de porte, seul le predicat injecte s'applique
-    expect(noms).toContain("Daniel Hebinger");
-    expect(noms, "le predicat injecte tient").not.toContain("Mesut Akbas");
+    expect(noms).toContain("Dorian Hellmann");
+    expect(noms, "le predicat injecte tient").not.toContain("Milan Alder");
 
     const parLaPorte = freieKandidaten(SEMAINE, 0,
       { ...CTX,
         tuerKontext: {
           stammdaten: CTX.sd, maDokumente: [], dokumentTypen: [], maFunktionen: [],
           antraege: [], schulungen: [],
-          verfuegbarkeit: { [maIdVon("Teddy Noumsi")]: { [ISO_TAG0]: "nein" } },
+          verfuegbarkeit: { [maIdVon("Timon Neuber")]: { [ISO_TAG0]: "nein" } },
         } }, {});
     expect(parLaPorte, "un homme qui s'est declare indisponible n'est pas propose")
-      .not.toContain("Teddy Noumsi");
+      .not.toContain("Timon Neuber");
   });
 });
 

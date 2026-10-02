@@ -6,7 +6,7 @@
 //  ligne repariert[6], rendue ROUGE par la confirmation KONF2
 //  (2026-09-05-KONF2/S35.confirm.json, voie2) : « pas retrouve, sur
 //  Koordination ni Wochenplan, une surface d'assistant distincte de la matrice
-//  documentaire portant le MEME motif pour Daniel Frei ».
+//  documentaire portant le MEME motif pour Dorian Frei ».
 //
 //  LA PASSE 1 a établi que ce rouge est un rouge d'INSTRUMENT (deux phrases de
 //  deux autorités différentes comparées entre elles) et a réparé, DANS le

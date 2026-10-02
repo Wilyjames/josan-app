@@ -33,7 +33,7 @@ const TAG = "20.07-26.07";
 const MONTAG = new Date("2026-07-20T00:00:00.000Z").toISOString();
 const ADMIN = "Administrator";
 const ANNA = { id: "ma-anna", name: "Anna Muster" };
-const FRANCK = { id: "ma-franck", name: "Franck Nami" };
+const FABIAN = { id: "ma-fabian", name: "Fabian Nack" };
 
 function macheWoche() {
   const b = emptyBlock();
@@ -43,7 +43,7 @@ function macheWoche() {
     b.days[d] = { ...b.days[d], uhrzeit: "07:00-15:00", kunde: "DB Netz", anr: "A-4711" };
   }
   b.pers = [{ perDay: Array(7).fill(null).map((_, d) => ({
-    funktion: d < 5 ? "150 SA" : "", gemeldet: d < 5 ? FRANCK.name : "",
+    funktion: d < 5 ? "150 SA" : "", gemeldet: d < 5 ? FABIAN.name : "",
     abgerechnet: "", auto: "" })) }];
   return { tag: TAG, monday: MONTAG, blocks: [b] };
 }
@@ -122,7 +122,7 @@ describe("Szenario 12A — Administrator : la maintenance, seul", () => {
     await sSet("plan:index", [TAG]);
     await sSet(`plan:week:${TAG}`, week);
     await lnRepository.einreichen({
-      key: `${TAG}|0|0`, fileId: "f-ln", fname: "LN.jpg", wer: FRANCK.name, quelle: "ma",
+      key: `${TAG}|0|0`, fileId: "f-ln", fname: "LN.jpg", wer: FABIAN.name, quelle: "ma",
     });
     const backup = await sammleBackup();
     expect(backup, "⑩ la sauvegarde existe").toBeTruthy();
@@ -206,7 +206,7 @@ describe("Szenario 12B — Administrator × Mitarbeiter : réparer", () => {
 
     // ⑥⑦⑧ son LN du 14 a disparu — le Verlauf dit qui, quand, pourquoi
     await lnRepository.einreichen({
-      key: `${TAG}|0|1`, fileId: "f-ln-14", fname: "LN_14.jpg", wer: FRANCK.name, quelle: "ma",
+      key: `${TAG}|0|1`, fileId: "f-ln-14", fname: "LN_14.jpg", wer: FABIAN.name, quelle: "ma",
     });
     let lnState = await lnRepository.list();
     expect(lnState[`${TAG}|0|1`].fileId, "le LN existait").toBe("f-ln-14");
@@ -229,7 +229,7 @@ describe("Szenario 12B — Administrator × Mitarbeiter : réparer", () => {
 
     // ⑨⑩ il restaure la pièce — au BON chantier et au BON jour
     await lnRepository.einreichen({
-      key: `${TAG}|0|1`, fileId: "f-ln-14", fname: "LN_14.jpg", wer: FRANCK.name, quelle: "ma",
+      key: `${TAG}|0|1`, fileId: "f-ln-14", fname: "LN_14.jpg", wer: FABIAN.name, quelle: "ma",
     });
     lnState = await lnRepository.list();
     expect(lnState[`${TAG}|0|1`].fileId, "⑨ le LN est de retour").toBe("f-ln-14");

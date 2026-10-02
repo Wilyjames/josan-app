@@ -333,8 +333,8 @@ describe("ocrAbweichung — écart MA↔OCR surligné, jamais arbitré", () => {
 describe("saldenListe — saldi par MA (dérivés) + Freischaltung", () => {
   it("agrège bewegungen + konten + noms, tri saldo croissant (dettes d'abord)", () => {
     const rows = saldenListe({
-      anfragen: [{ maId: "m1", name: "Daniel", status: "angenommen" },
-                 { maId: "m2", name: "Teddy", status: "eingereicht" }],
+      anfragen: [{ maId: "m1", name: "Dorian", status: "angenommen" },
+                 { maId: "m2", name: "Timon", status: "eingereicht" }],
       bewegungen: [
         { id: "b1", maId: "m1", betrag: -12.4, createdAt: "2" },
         { id: "b2", maId: "m1", betrag: -3.5, createdAt: "3" },
@@ -343,8 +343,8 @@ describe("saldenListe — saldi par MA (dérivés) + Freischaltung", () => {
       konten: { m1: { aufrechnungFreigeschaltet: true } },
     });
     expect(rows.map((r) => r.maId)).toEqual(["m1", "m2"]);
-    expect(rows[0]).toMatchObject({ name: "Daniel", saldo: -15.9, aufrechnung: true });
-    expect(rows[1]).toMatchObject({ name: "Teddy", saldo: 2, aufrechnung: false });
+    expect(rows[0]).toMatchObject({ name: "Dorian", saldo: -15.9, aufrechnung: true });
+    expect(rows[1]).toMatchObject({ name: "Timon", saldo: 2, aufrechnung: false });
     expect(rows[0].bewegungen.map((b) => b.id)).toEqual(["b2", "b1"]); // plus récent d'abord
   });
   it("un MA avec konto mais sans bewegung apparaît (saldo 0)", () => {
@@ -432,7 +432,7 @@ describe("istGenehmigt / genehmigteJeSchicht — seules les Anfragen genehmigt c
 
 describe("wocheDynamisch — l'Anfrage genehmigt OVERRIDE sa ligne ou en AJOUTE une", () => {
   const tag = "13.07-19.07.26";
-  const autos = [{ id: tag + "_0_0_0", name: "Daniel", tag: 0 }, { id: tag + "_2_3_0", name: "Franck", tag: 3 }];
+  const autos = [{ id: tag + "_0_0_0", name: "Dorian", tag: 0 }, { id: tag + "_2_3_0", name: "Fabian", tag: 3 }];
   it("ligne appariée : einsatz + anfrage ; ligne sans anfrage : anfrage null", () => {
     const A = [{ id: "x", status: "angenommen", schichtId: tag + "_0_0_0", kmBerechnet: 165.8 }];
     const z = wocheDynamisch({ autos, anfragen: A, weekTag: tag });
@@ -441,11 +441,11 @@ describe("wocheDynamisch — l'Anfrage genehmigt OVERRIDE sa ligne ou en AJOUTE 
     expect(z[1].anfrage).toBeNull();
   });
   it("Anfrage genehmigt sur une Schicht SANS ligne auto → ligne ajoutée à la fin", () => {
-    const A = [{ id: "y", status: "beleg_erhalten", schichtId: tag + "_1_1_1", name: "Mesut" }];
+    const A = [{ id: "y", status: "beleg_erhalten", schichtId: tag + "_1_1_1", name: "Milan" }];
     const z = wocheDynamisch({ autos, anfragen: A, weekTag: tag });
     expect(z).toHaveLength(3);
     expect(z[2].einsatz).toBeNull();
-    expect(z[2].anfrage.name).toBe("Mesut");
+    expect(z[2].anfrage.name).toBe("Milan");
   });
   it("eingereicht/abgelehnt ne changent RIEN au tableau", () => {
     const A = [
@@ -502,11 +502,11 @@ describe("anfragenImZeitraum — détail « Fahrten » du Bericht (routes réell
 
 describe("mitAutoRecap — « Plan der Woche (lesen) » = UNIQUEMENT les MA mit Auto", () => {
   const F = [
-    { schichtId: "s1", name: "Daniel", datumIso: "2026-07-13", baustelle: "KL Hbf", auto: true, zaehlt: true },
-    { schichtId: "s2", name: "Teddy", datumIso: "2026-07-14", baustelle: "Mannheim", auto: true, zaehlt: true },
-    { schichtId: "s3", name: "Franck", datumIso: "2026-07-14", baustelle: "Mannheim", auto: false, zaehlt: true }, // SANS auto
-    { schichtId: "s4", name: "Bertan", datumIso: "2026-07-13", baustelle: "Wiesloch", auto: true, zaehlt: false }, // storniert
-    { schichtId: "s5", name: "Mesut", datumIso: "2026-08-04", baustelle: "Speyer", auto: true, zaehlt: true },     // autre mois
+    { schichtId: "s1", name: "Dorian", datumIso: "2026-07-13", baustelle: "KL Hbf", auto: true, zaehlt: true },
+    { schichtId: "s2", name: "Timon", datumIso: "2026-07-14", baustelle: "Mannheim", auto: true, zaehlt: true },
+    { schichtId: "s3", name: "Fabian", datumIso: "2026-07-14", baustelle: "Mannheim", auto: false, zaehlt: true }, // SANS auto
+    { schichtId: "s4", name: "Bertil", datumIso: "2026-07-13", baustelle: "Wiesloch", auto: true, zaehlt: false }, // storniert
+    { schichtId: "s5", name: "Milan", datumIso: "2026-08-04", baustelle: "Speyer", auto: true, zaehlt: true },     // autre mois
   ];
   const A = [
     { schichtId: "s1", status: "angenommen", betragFreigegeben: 24, createdAt: "b",
@@ -515,7 +515,7 @@ describe("mitAutoRecap — « Plan der Woche (lesen) » = UNIQUEMENT les MA mit 
   ];
   it("semaine : SEULS les mit Auto de la semaine, joints à leur Anfrage + Beleg", () => {
     const { zeilen, summe } = mitAutoRecap({ fahrten: F, anfragen: A, periode: "woche", ankerIso: "2026-07-15" });
-    expect(zeilen.map((z) => z.name)).toEqual(["Daniel", "Teddy"]); // ni Franck (ohne Auto), ni Bertan (storniert), ni Mesut (autre période)
+    expect(zeilen.map((z) => z.name)).toEqual(["Dorian", "Timon"]); // ni Fabian (ohne Auto), ni Bertil (storniert), ni Milan (autre période)
     expect(zeilen[0].anfrage.status).toBe("angenommen");
     expect(zeilen[0].belegFehlt).toBe(true); // « chaque anfrage accepter doit avoir son tankbeleg »
     expect(zeilen[1].belegFehlt).toBe(false); // eingereicht : pas encore d'argent engagé
@@ -523,7 +523,7 @@ describe("mitAutoRecap — « Plan der Woche (lesen) » = UNIQUEMENT les MA mit 
   });
   it("Tag : seul le jour de l'ancre reste", () => {
     const { zeilen } = mitAutoRecap({ fahrten: F, anfragen: A, periode: "tag", ankerIso: "2026-07-13" });
-    expect(zeilen.map((z) => z.name)).toEqual(["Daniel"]);
+    expect(zeilen.map((z) => z.name)).toEqual(["Dorian"]);
   });
   it("Monat : les deux semaines de juillet, pas août", () => {
     const { zeilen } = mitAutoRecap({ fahrten: F, anfragen: A, periode: "monat", ankerIso: "2026-07-01" });

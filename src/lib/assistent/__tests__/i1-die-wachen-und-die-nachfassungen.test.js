@@ -217,7 +217,7 @@ describe("① La cloche sonne UNE fois, et son identifiant ne bouge pas", () => 
     expect(g.text).toContain("Sag mir, wenn der LN von Musterstadt da ist");
     expect(g.text).toContain("LN KW40 eingegangen");
     expect(g.an).toBe("dispo:ln");
-    expect(g.ziel).toEqual({ tab: "assistent", bereich: "wachen", wache: w.id });
+    expect(g.ziel).toEqual({ tab: "heute", bereich: "wachen", wache: w.id });
   });
 });
 

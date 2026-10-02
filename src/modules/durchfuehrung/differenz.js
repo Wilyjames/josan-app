@@ -281,7 +281,7 @@ export function widersprueche({ plan = {}, ist = {}, status = "" } = {}) {
 //  n°193 — CE QU'ON A CONSTATÉ, ET CE QU'ON N'A PAS ENCORE REGARDÉ.
 //
 //  Mesuré au TEST 28 : après avoir marqué UNE personne « nicht durchgeführt »,
-//  la section « WAS ANDERS WAR » affirmait aussi « Daniel Hebinger war nicht
+//  la section « WAS ANDERS WAR » affirmait aussi « Dorian Hellmann war nicht
 //  dabei » — alors que sa ligne était encore « ○ NOCH NICHT BESTÄTIGT » et que
 //  la Präsenz-Kontrolle du même écran affichait « abwesend: 0 ». Deux lecteurs
 //  du même fait, un seul servi.

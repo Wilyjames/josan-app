@@ -26,7 +26,7 @@ import { abzuegeJeMitarbeiter } from "../../lohn/logic.js";
 const CHEF = "Kraftstoff-Manager";
 const TAG = "17.08-23.08.26";
 const DO = 3;
-const MA = "Teddy Ruf";
+const MA = "Timon Ruf";
 const MA_ID = "P-QUER";
 
 function woche({ status = "", name = MA } = {}) {

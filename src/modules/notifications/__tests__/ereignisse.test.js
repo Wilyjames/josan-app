@@ -13,12 +13,12 @@ import {
 import { passtZuWho } from "../logic.js";
 
 const maId = (name) => ({
-  "Daniel Hebinger": "daniel-hebinger",
-  "Franck Nami": "franck-nami",
-  "Teddy Noumsi": "teddy-noumsi",
+  "Dorian Hellmann": "dorian-hellmann",
+  "Fabian Nack": "fabian-nack",
+  "Timon Neuber": "timon-neuber",
 }[name] || null);
 
-const eins = (over = {}) => ({ id: "b0:t0:p0", name: "Daniel Hebinger", baustelle: "Bf Bruchsal", ...over });
+const eins = (over = {}) => ({ id: "b0:t0:p0", name: "Dorian Hellmann", baustelle: "Bf Bruchsal", ...over });
 
 describe("A1 — istStornoStatus / stornoLabel", () => {
   it("reconnaît storniert + les trois variantes Ausfallschicht (Wortlaut §3)", () => {
@@ -41,9 +41,9 @@ describe("A1 — istStornoStatus / stornoLabel", () => {
 
 describe("A1 — baustelleStorniertNotif : payload ciblé Mitarbeiter", () => {
   it("porte an:'ma:<id>', le titre fixe et ouvre le plan du MA", () => {
-    const n = baustelleStorniertNotif("daniel-hebinger", "Bf Bruchsal", "Storniert");
+    const n = baustelleStorniertNotif("dorian-hellmann", "Bf Bruchsal", "Storniert");
     expect(n).toMatchObject({
-      an: "ma:daniel-hebinger", typ: "baustelle_storniert",
+      an: "ma:dorian-hellmann", typ: "baustelle_storniert",
       prioritaet: "wichtig", titel: "Baustelle storniert", ziel: { tab: "plan" },
     });
     expect(n.text).toContain("Bf Bruchsal");
@@ -56,21 +56,21 @@ describe("A1 — stornoNotifikationen : ciblage & exclusions", () => {
     expect(stornoNotifikationen([eins()], "Erfolgreich", maId)).toEqual([]);
   });
   it("une notification par Mitarbeiter planifié unique, jamais de diffusion", () => {
-    const list = [eins({ id: "p0", name: "Daniel Hebinger" }), eins({ id: "p1", name: "Franck Nami" })];
+    const list = [eins({ id: "p0", name: "Dorian Hellmann" }), eins({ id: "p1", name: "Fabian Nack" })];
     const out = stornoNotifikationen(list, "Storniert", maId);
-    expect(out.map((n) => n.an).sort()).toEqual(["ma:daniel-hebinger", "ma:franck-nami"]);
+    expect(out.map((n) => n.an).sort()).toEqual(["ma:dorian-hellmann", "ma:fabian-nack"]);
     // ciblé : aucune notif « dispo » ni « ma:* »
     expect(out.every((n) => n.an.startsWith("ma:") && n.an !== "ma:*")).toBe(true);
   });
   it("déduplique un même Mitarbeiter présent sur plusieurs lignes", () => {
-    const list = [eins({ id: "p0", name: "Daniel Hebinger" }), eins({ id: "p1", name: "Daniel Hebinger" })];
+    const list = [eins({ id: "p0", name: "Dorian Hellmann" }), eins({ id: "p1", name: "Dorian Hellmann" })];
     expect(stornoNotifikationen(list, "Ausfallschicht", maId)).toHaveLength(1);
   });
   it("exclut celui qui a déjà refusé (abgelehnt) — rien à annuler pour lui", () => {
-    const list = [eins({ id: "p0", name: "Daniel Hebinger" }), eins({ id: "p1", name: "Franck Nami" })];
+    const list = [eins({ id: "p0", name: "Dorian Hellmann" }), eins({ id: "p1", name: "Fabian Nack" })];
     const statusMap = new Map([["p1", { st: "abgelehnt" }]]);
     const out = stornoNotifikationen(list, "Storniert", maId, statusMap);
-    expect(out.map((n) => n.an)).toEqual(["ma:daniel-hebinger"]);
+    expect(out.map((n) => n.an)).toEqual(["ma:dorian-hellmann"]);
   });
   it("ignore un nom sans id résoluble", () => {
     const out = stornoNotifikationen([eins({ name: "Unbekannt X" })], "Storniert", maId);
@@ -78,8 +78,8 @@ describe("A1 — stornoNotifikationen : ciblage & exclusions", () => {
   });
   it("la notification n'atteint QUE le MA visé (passtZuWho)", () => {
     const [n] = stornoNotifikationen([eins()], "Storniert", maId);
-    expect(passtZuWho(n, { art: "ma", id: "daniel-hebinger" })).toBe(true);
-    expect(passtZuWho(n, { art: "ma", id: "franck-nami" })).toBe(false);
+    expect(passtZuWho(n, { art: "ma", id: "dorian-hellmann" })).toBe(true);
+    expect(passtZuWho(n, { art: "ma", id: "fabian-nack" })).toBe(false);
     expect(passtZuWho(n, { art: "dispo", drole: "master" })).toBe(false);
   });
 });
@@ -100,14 +100,14 @@ describe("A3 — materialGeplantNotif : ciblée Materialwirtschaft", () => {
       expect(passtZuWho(n, { art: "dispo", drole })).toBe(false);
     // n°59 — l'Administrator voit tout le Dispo ; les MA, jamais.
     expect(passtZuWho(n, { art: "dispo", drole: "master" })).toBe(true);
-    expect(passtZuWho(n, { art: "ma", id: "daniel-hebinger" })).toBe(false);
+    expect(passtZuWho(n, { art: "ma", id: "dorian-hellmann" })).toBe(false);
   });
 });
 
 describe("Material — toutes les alertes importantes passent aussi par la cloche", () => {
   it("cible le Mitarbeiter lors d'une Ausgabe et ouvre Mein Material", () => {
-    expect(materialAusgegebenNotif("daniel-hebinger", { artikel: "ATWS", menge: "1 Stück", baustelle: "Karlsruhe" }))
-      .toMatchObject({ an: "ma:daniel-hebinger", typ: "material_ausgegeben", prioritaet: "wichtig", ziel: { tab: "material" } });
+    expect(materialAusgegebenNotif("dorian-hellmann", { artikel: "ATWS", menge: "1 Stück", baustelle: "Karlsruhe" }))
+      .toMatchObject({ an: "ma:dorian-hellmann", typ: "material_ausgegeben", prioritaet: "wichtig", ziel: { tab: "material" } });
   });
   it("cible Materialwirtschaft quand le stock passe sous le minimum", () => {
     expect(materialBestandNiedrigNotif({ id: "a1", name: "Leitkegel", bestand: 2, mindest: 5 }))
@@ -115,21 +115,21 @@ describe("Material — toutes les alertes importantes passent aussi par la cloch
     expect(materialBestandNiedrigNotif({ id: "a1", bestand: 0, mindest: 5 }).prioritaet).toBe("kritisch");
   });
   it("rappelle la Rückgabe au seul Mitarbeiter concerné", () => {
-    expect(materialRueckgabeFaelligNotif("daniel-hebinger", { artikel: "ATWS" }))
-      .toMatchObject({ an: "ma:daniel-hebinger", typ: "material_rueckgabe_faellig", prioritaet: "wichtig", ziel: { tab: "material" } });
+    expect(materialRueckgabeFaelligNotif("dorian-hellmann", { artikel: "ATWS" }))
+      .toMatchObject({ an: "ma:dorian-hellmann", typ: "material_rueckgabe_faellig", prioritaet: "wichtig", ziel: { tab: "material" } });
   });
   it("notifie Materialwirtschaft des actions physiques du Mitarbeiter", () => {
-    expect(materialMitgenommenNotif({artikel:"GMSR",maName:"Daniel",zustand:"einsatzbereit"}))
+    expect(materialMitgenommenNotif({artikel:"GMSR",maName:"Dorian",zustand:"einsatzbereit"}))
       .toMatchObject({an:"dispo:material",typ:"material_mitgenommen",ziel:{view:"material"}});
-    expect(materialUebergabeAnnahmeNotif({artikel:"GMSR",maName:"Daniel"}))
+    expect(materialUebergabeAnnahmeNotif({artikel:"GMSR",maName:"Dorian"}))
       .toMatchObject({an:"dispo:material",typ:"material_uebergabe_bestaetigt",ziel:{view:"material"}});
   });
 });
 
 describe("suppression d'une Baustelle", () => {
   it("avertit uniquement le Mitarbeiter auparavant planifie", () => {
-    const n=baustelleGeloeschtNotif("daniel-hebinger","Hamburg");
-    expect(n).toMatchObject({an:"ma:daniel-hebinger",typ:"baustelle_geloescht",prioritaet:"kritisch",ziel:{tab:"plan"}});
+    const n=baustelleGeloeschtNotif("dorian-hellmann","Hamburg");
+    expect(n).toMatchObject({an:"ma:dorian-hellmann",typ:"baustelle_geloescht",prioritaet:"kritisch",ziel:{tab:"plan"}});
     expect(n.text).toContain("Hamburg");
   });
 });
@@ -137,23 +137,23 @@ describe("suppression d'une Baustelle", () => {
 // Wortlaut 18.07 — routage prioritaire + ciblage (deep-link)
 describe("routage prioritaire des réponses & planifications", () => {
   it("réponse MA → Einsatzplanung en priorité ; absage = wichtig, bestätigt = info", () => {
-    const ab = zuweisungStatusNotif({ name: "Franck Nami", status: "abgelehnt", baustelle: "Bf Bruchsal", tag: "13.07-19.07.26", grund: "krank", ziel: { weekTag: "13.07-19.07.26", bi: 2 } });
+    const ab = zuweisungStatusNotif({ name: "Fabian Nack", status: "abgelehnt", baustelle: "Bf Bruchsal", tag: "13.07-19.07.26", grund: "krank", ziel: { weekTag: "13.07-19.07.26", bi: 2 } });
     expect(ab).toMatchObject({ an: "dispo:einsatzleiter", typ: "zuweisung_status", prioritaet: "wichtig", ziel: { view: "plan", weekTag: "13.07-19.07.26", bi: 2 } });
     expect(ab.text).toContain("krank");
     expect(passtZuWho(ab, { art: "dispo", drole: "einsatzleiter" })).toBe(true);
-    expect(passtZuWho(ab, { art: "ma", id: "franck-nami" })).toBe(false);
+    expect(passtZuWho(ab, { art: "ma", id: "fabian-nack" })).toBe(false);
     expect(zuweisungStatusNotif({ name: "X", status: "bestaetigt" }).prioritaet).toBe("info");
   });
   it("MA planifié → le Mitarbeiter concerné (wichtig) ; ziel deep-link block/tag", () => {
-    const n = schichtZuweisungNotif("daniel-hebinger", "Bf Bruchsal", { weekTag: "13.07-19.07.26", block: 2, tag: 1 });
-    expect(n).toMatchObject({ an: "ma:daniel-hebinger", typ: "schicht_zuweisung", prioritaet: "wichtig", ziel: { tab: "plan", weekTag: "13.07-19.07.26", block: 2, tag: 1 } });
-    expect(passtZuWho(n, { art: "ma", id: "daniel-hebinger" })).toBe(true);
-    expect(passtZuWho(n, { art: "ma", id: "franck-nami" })).toBe(false);
+    const n = schichtZuweisungNotif("dorian-hellmann", "Bf Bruchsal", { weekTag: "13.07-19.07.26", block: 2, tag: 1 });
+    expect(n).toMatchObject({ an: "ma:dorian-hellmann", typ: "schicht_zuweisung", prioritaet: "wichtig", ziel: { tab: "plan", weekTag: "13.07-19.07.26", block: 2, tag: 1 } });
+    expect(passtZuWho(n, { art: "ma", id: "dorian-hellmann" })).toBe(true);
+    expect(passtZuWho(n, { art: "ma", id: "fabian-nack" })).toBe(false);
     expect(passtZuWho(n, { art: "dispo", drole: "einsatzleiter" })).toBe(false);
   });
   it("Schicht geändert → le MA concerné (kritisch), à re-bestätigen", () => {
-    const n = schichtAenderungNotif("teddy-noumsi", "Mannheim Rbf", { weekTag: "13.07-19.07.26", block: 3, tag: 1 });
-    expect(n).toMatchObject({ an: "ma:teddy-noumsi", typ: "schicht_aenderung", prioritaet: "kritisch", ziel: { tab: "plan", block: 3, tag: 1 } });
+    const n = schichtAenderungNotif("timon-neuber", "Mannheim Rbf", { weekTag: "13.07-19.07.26", block: 3, tag: 1 });
+    expect(n).toMatchObject({ an: "ma:timon-neuber", typ: "schicht_aenderung", prioritaet: "kritisch", ziel: { tab: "plan", block: 3, tag: 1 } });
   });
 });
 

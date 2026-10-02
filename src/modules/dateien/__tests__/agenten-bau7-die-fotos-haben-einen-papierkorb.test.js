@@ -31,7 +31,7 @@ import { verlaufListe } from "../../../lib/verlauf.js";
 
 const KEY = "KW23|0";
 const FOTO = { id: "foto-r7", fileId: "file-r7", name: "Absperrung_montiert.jpg",
-  note: "Sicherung Ostseite", von: "Teddy Noumsi", ts: "2026-06-01T08:00:00.000Z" };
+  note: "Sicherung Ostseite", von: "Timon Neuber", ts: "2026-06-01T08:00:00.000Z" };
 
 // `dateien` : le domaine de la matrice. Ces profils ne l'ont pas.
 const OHNE_RECHT = ["material", "statistiker", "unterkunft", "fahrgemeinschaft"];
@@ -103,7 +103,7 @@ describe("② le retour de la preuve — rôle, motif, trace, cloche", () => {
       { wer: "Julia Frank", drole: "einsatzleiter", grund: "Sie gehört doch hierher" });
     expect(zurueck.name).toBe("Absperrung_montiert.jpg");
     expect(zurueck.note, "la note du dépôt survit au voyage").toBe("Sicherung Ostseite");
-    expect(zurueck.von, "…et l'auteur du dépôt aussi").toBe("Teddy Noumsi");
+    expect(zurueck.von, "…et l'auteur du dépôt aussi").toBe("Timon Neuber");
     expect(zurueck.geloescht, "la marque de corbeille ne survit pas au retour").toBeUndefined();
     expect(fotos(), "elle est de nouveau au dossier").toHaveLength(1);
     expect(korb(), "…et plus dans la corbeille").toHaveLength(0);

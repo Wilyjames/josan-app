@@ -7,7 +7,7 @@
 //  Défaut trouvé au navigateur : la dérivation existait bien, mais SEULEMENT
 //  comme pré-remplissage du formulaire d'édition. Le solde AFFICHÉ, lui,
 //  comptait l'Anspruch pour 0 tant que personne n'avait ouvert la fiche et
-//  enregistré. Séquence réelle : on donne un contrat Vollzeit à Daniel, on
+//  enregistré. Séquence réelle : on donne un contrat Vollzeit à Dorian, on
 //  approuve 5 jours de congé — l'écran de la Verwaltung annonce
 //
 //      Anspruch: —   Rest: −5

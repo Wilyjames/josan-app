@@ -2535,7 +2535,7 @@ export const kraftstoffRepository = seriellesRepository(FUELREQ_KEY, _kraftstoff
 
 // ============================================================
 //  Seed DÉMO — recette réaliste, DEUX perspectives :
-//  · MA (Daniel Hebinger) : les 3 statuts visibles + le cycle Beleg.
+//  · MA (Dorian Hellmann) : les 3 statuts visibles + le cycle Beleg.
 //    a1 eingereicht  → chip orange, « wird geprüft »
 //    a2 angenommen   → chip verte, Vorschlag 24,80 € / freigegeben 24,00 €,
 //                      transaction 24,00 € SANS Beleg → badge rouge
@@ -2543,10 +2543,10 @@ export const kraftstoffRepository = seriellesRepository(FUELREQ_KEY, _kraftstoff
 //    a3 abgelehnt    → chip rouge + motif du gestionnaire
 //    saldo −12,40 €  → bewegung tankbeleg_differenz d'un cycle passé
 //  · Gestionnaire (Leitstand) : 3 anfragen EINGEREICHT traitables de bout
-//    en bout (a1 Daniel · a4 Mesut avec Schicht · a5 Franck avec Umweg +
+//    en bout (a1 Dorian · a4 Milan avec Schicht · a5 Fabian avec Umweg +
 //    pièce jointe), 1 Beleg fehlt seit 5 Tagen à relancer (a2), 1 Beleg
-//    zu prüfen avec écart MA↔OCR (a6 Teddy : 32,50 € saisi / 23,50 € OCR),
-//    saldi (Daniel −12,40 €) + Freischaltung, chat sur la transaction a2.
+//    zu prüfen avec écart MA↔OCR (a6 Timon : 32,50 € saisi / 23,50 € OCR),
+//    saldi (Dorian −12,40 €) + Freischaltung, chat sur la transaction a2.
 //  Seed aussi : Fuhrpark (module fuhrpark — 4 véhicules, Zuordnungen
 //  historisées, Bus au Verbrauch programmé 12,5 l/100 km) et les clés
 //  plan:index / plan:week:* en mémoire — le Stepper liste les
@@ -2556,7 +2556,7 @@ export const kraftstoffRepository = seriellesRepository(FUELREQ_KEY, _kraftstoff
 const DEMO_PNG = demoPreviewDataUrl("Tankbeleg", "Kraftstoff-Beleg", "beleg");
 export function seedeDemoKraftstoff(weeks, jetzt = new Date()) {
   const vor = (h) => new Date(jetzt.getTime() - h * 3600000).toISOString();
-  const maId = "daniel-hebinger";
+  const maId = "dorian-hellmann";
   const woche = (weeks || [])[weeks && weeks.length > 1 ? 1 : 0] || null;
 
   // Le repository planung lit plan:index/plan:week:* — en démo, MEM (sSet no-op réseau).
@@ -2574,7 +2574,7 @@ export function seedeDemoKraftstoff(weeks, jetzt = new Date()) {
     ? { baustelle: "Kaiserslautern Hbf", tagLabel: "Montag", uhrzeit: "07:00-19:00" }
     : null;
 
-  const a1 = { id: "kfa-demo-1", maId, name: "Daniel Hebinger",
+  const a1 = { id: "kfa-demo-1", maId, name: "Dorian Hellmann",
     schichtId: woche ? woche.tag + "_0_0_0" : null, schichtInfo,
     besonderheit: !woche, besonderheitGrund: woche ? null : "Materialfahrt (Demo)",
     fahrzeugId: "fz-caddy", fahrzeugTyp: "auto",
@@ -2584,7 +2584,7 @@ export function seedeDemoKraftstoff(weeks, jetzt = new Date()) {
     kmEinfach: 78.2, kmBerechnet: 165.8, betragVorschlag: 24.87, betragFreigegeben: null,
     status: "eingereicht", createdAt: vor(3), clientRequestId: "demo-kf-1" };
 
-  const a2 = { id: "kfa-demo-2", maId, name: "Daniel Hebinger",
+  const a2 = { id: "kfa-demo-2", maId, name: "Dorian Hellmann",
     schichtId: null, schichtInfo: null,
     besonderheit: true, besonderheitGrund: "Material vom Lager zur Baustelle Wörth bringen",
     fahrzeugId: "fz-caddy", fahrzeugTyp: "auto",
@@ -2594,7 +2594,7 @@ export function seedeDemoKraftstoff(weeks, jetzt = new Date()) {
     status: "angenommen", bearbeitungNotiz: "Materialfahrt Wörth — freigegeben (Demo)",
     createdAt: vor(5 * 24 + 2), clientRequestId: "demo-kf-2" };
 
-  const a3 = { id: "kfa-demo-3", maId, name: "Daniel Hebinger",
+  const a3 = { id: "kfa-demo-3", maId, name: "Dorian Hellmann",
     schichtId: null, schichtInfo: null,
     besonderheit: true, besonderheitGrund: "Privatfahrt zum Steuerberater",
     fahrzeugId: null, fahrzeugTyp: "auto",
@@ -2617,7 +2617,7 @@ export function seedeDemoKraftstoff(weeks, jetzt = new Date()) {
 
   // ---- File du gestionnaire : 2 anfragen eingereicht d'autres MA ----
   sSet("file:kfd-demo-5", { name: "lieferschein_lager.png", type: "image/png", data: DEMO_PNG });
-  const a4 = { id: "kfa-demo-4", maId: "mesut-akbas", name: "Mesut Akbas",
+  const a4 = { id: "kfa-demo-4", maId: "milan-alder", name: "Milan Alder",
     schichtId: woche ? woche.tag + "_1_1_1" : null,
     schichtInfo: woche ? { baustelle: "Mannheim Rbf", tagLabel: "Dienstag", uhrzeit: "06:00-16:00" } : null,
     besonderheit: !woche, besonderheitGrund: woche ? null : "Fahrt Mannheim Rbf (Demo)",
@@ -2626,7 +2626,7 @@ export function seedeDemoKraftstoff(weeks, jetzt = new Date()) {
     zielAdresse: "Mannheim Hauptbahnhof", hinRueck: true, umwege: [],
     kmEinfach: 62.3, kmBerechnet: 124.6, betragVorschlag: 18.69, betragFreigegeben: null,
     status: "eingereicht", createdAt: vor(8), clientRequestId: "demo-kf-4" };
-  const a5 = { id: "kfa-demo-5", maId: "franck-nami", name: "Franck Nami",
+  const a5 = { id: "kfa-demo-5", maId: "fabian-nack", name: "Fabian Nack",
     schichtId: null, schichtInfo: null,
     besonderheit: true, besonderheitGrund: "Werkzeug von der Baustelle zurück ins Lager bringen",
     fahrzeugId: "fz-corsa", fahrzeugTyp: "auto",
@@ -2638,8 +2638,8 @@ export function seedeDemoKraftstoff(weeks, jetzt = new Date()) {
     createdAt: vor(30), clientRequestId: "demo-kf-5" };
 
   // ---- Prüfung : Beleg eingereicht avec ÉCART saisie MA ↔ OCR ----
-  sSet("file:kfd-demo-6", { name: "tankbeleg_teddy.png", type: "image/png", data: DEMO_PNG });
-  const a6 = { id: "kfa-demo-6", maId: "teddy-noumsi", name: "Teddy Noumsi",
+  sSet("file:kfd-demo-6", { name: "tankbeleg_timon.png", type: "image/png", data: DEMO_PNG });
+  const a6 = { id: "kfa-demo-6", maId: "timon-neuber", name: "Timon Neuber",
     schichtId: null, schichtInfo: null,
     besonderheit: true, besonderheitGrund: "Ersatzteile für die Sicherungstechnik abholen",
     fahrzeugId: "fz-crafter", fahrzeugTyp: "bus",
@@ -2660,7 +2660,7 @@ export function seedeDemoKraftstoff(weeks, jetzt = new Date()) {
   //  (3) PAUSCHAL — Besondere Fahrt non rattachable → Kosten sur toutes les Baustellen ;
   //  (4) BESONDERE MANUELL — Besondere Fahrt manuellement zugeordnet (Override).
   sSet("file:kfd-demo-za", { name: "tankbeleg_karlsruhe.png", type: "image/png", data: DEMO_PNG });
-  const aZa = { id: "kfa-demo-za", maId: "bertan-bogazkaya", name: "Bertan Bogazkaya",
+  const aZa = { id: "kfa-demo-za", maId: "bertil-bornemann", name: "Bertil Bornemann",
     schichtId: woche ? woche.tag + "_2_0_1" : null,
     schichtInfo: woche ? { baustelle: "Karlsruhe Gbf", tagLabel: "Montag", uhrzeit: "06:00-15:00" } : null,
     besonderheit: !woche, besonderheitGrund: woche ? null : "Fahrt Karlsruhe (Demo)",
@@ -2675,7 +2675,7 @@ export function seedeDemoKraftstoff(weeks, jetzt = new Date()) {
     status: "geprueft", erinnerungsStufe: 1, createdAt: vor(28), geprueftAm: vor(27), verbuchtDifferenz: 0 };
 
   sSet("file:kfd-demo-zm", { name: "tankbeleg_mannheim.png", type: "image/png", data: DEMO_PNG });
-  const aZm = { id: "kfa-demo-zm", maId: "mesut-akbas", name: "Mesut Akbas",
+  const aZm = { id: "kfa-demo-zm", maId: "milan-alder", name: "Milan Alder",
     schichtId: woche ? woche.tag + "_1_1_1" : null,
     schichtInfo: woche ? { baustelle: "Mannheim Rbf", tagLabel: "Dienstag", uhrzeit: "06:00-16:00" } : null,
     besonderheit: !woche, besonderheitGrund: woche ? null : "Fahrt Mannheim (Demo)",
@@ -2690,7 +2690,7 @@ export function seedeDemoKraftstoff(weeks, jetzt = new Date()) {
     status: "geprueft", erinnerungsStufe: 1, createdAt: vor(32), geprueftAm: vor(31), verbuchtDifferenz: 0 };
 
   sSet("file:kfd-demo-zp", { name: "tankbeleg_sammel.png", type: "image/png", data: DEMO_PNG });
-  const aZp = { id: "kfa-demo-zp", maId: "teddy-noumsi", name: "Teddy Noumsi",
+  const aZp = { id: "kfa-demo-zp", maId: "timon-neuber", name: "Timon Neuber",
     schichtId: null, schichtInfo: null, besonderheit: true,
     besonderheitGrund: "Sammel-Betankung mehrerer Fahrzeuge am Autohof",
     fahrzeugId: "fz-crafter", fahrzeugTyp: "bus",
@@ -2704,7 +2704,7 @@ export function seedeDemoKraftstoff(weeks, jetzt = new Date()) {
     status: "geprueft", erinnerungsStufe: 1, createdAt: vor(38), geprueftAm: vor(37), verbuchtDifferenz: 0 };
 
   sSet("file:kfd-demo-zb", { name: "tankbeleg_material.png", type: "image/png", data: DEMO_PNG });
-  const aZb = { id: "kfa-demo-zb", maId: "franck-nami", name: "Franck Nami",
+  const aZb = { id: "kfa-demo-zb", maId: "fabian-nack", name: "Fabian Nack",
     schichtId: null, schichtInfo: null, besonderheit: true,
     besonderheitGrund: "Material vom Zentrallager zu mehreren Baustellen",
     fahrzeugId: "fz-corsa", fahrzeugTyp: "auto",
@@ -2725,9 +2725,9 @@ export function seedeDemoKraftstoff(weeks, jetzt = new Date()) {
     konten: { [maId]: { aufrechnungFreigeschaltet: false } },
     chats: [
       { id: "kfc-demo-1", transaktionId: tx.id, von: "kraftstoff", name: "Leo (Kraftstoff)",
-        text: "Hallo Daniel, der Tankbeleg zur Materialfahrt Wörth fehlt noch — kannst du ihn hochladen?",
+        text: "Hallo Dorian, der Tankbeleg zur Materialfahrt Wörth fehlt noch — kannst du ihn hochladen?",
         createdAt: vor(28) },
-      { id: "kfc-demo-2", transaktionId: tx.id, von: "ma", name: "Daniel Hebinger",
+      { id: "kfc-demo-2", transaktionId: tx.id, von: "ma", name: "Dorian Hellmann",
         text: "Sorry — die Tankstelle hat keinen Bon gedruckt. Ich hole morgen einen Ersatzbeleg.",
         createdAt: vor(26) },
     ],

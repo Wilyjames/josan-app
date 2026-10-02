@@ -110,19 +110,19 @@ describe("R11 · A13 — le journal du magasin est complet et il NOMME", () => {
     });
     await materialRepository.transferBuchen({
       artikelId: ID, vonBaustelle: BAU, nachBaustelle: "P-R11-BAU-2", menge: 2,
-      wer: "Anna", grund: "Kolonne umgesetzt", empfaenger: "Daniel Hebinger",
-      empfaengerId: "daniel-hebinger",
+      wer: "Anna", grund: "Kolonne umgesetzt", empfaenger: "Dorian Hellmann",
+      empfaengerId: "dorian-hellmann",
     });
     const [e] = await spur("transfer");
     expect(e.vorher).toBe(BAU);
     expect(e.nachher).toBe("P-R11-BAU-2");
     expect(e.grund).toBe("Kolonne umgesetzt");
-    expect(e.details.empfaenger, "on ecrit a QUI PORTE (n294), pas au precedent").toBe("Daniel Hebinger");
+    expect(e.details.empfaenger, "on ecrit a QUI PORTE (n294), pas au precedent").toBe("Dorian Hellmann");
     expect(e.details.menge).toBe(2);
     // Le motif du transfert est Pflicht : sans lui, rien n'est ecrit.
     await expect(materialRepository.transferBuchen({
       artikelId: ID, vonBaustelle: BAU, nachBaustelle: "P-R11-BAU-3", menge: 1,
-      wer: "Anna", grund: "", empfaenger: "Daniel Hebinger",
+      wer: "Anna", grund: "", empfaenger: "Dorian Hellmann",
     })).rejects.toThrow("Der Grund des Transfers ist Pflicht");
     expect(await spur("transfer")).toHaveLength(1);
   });
@@ -134,15 +134,15 @@ describe("R11 · A13 — le journal du magasin est complet et il NOMME", () => {
     });
     await materialRepository.bewegungBuchen({
       artikelId: ID, typ: "ausgabe", baustelle: BAU, menge: 3,
-      wer: "Lager", empfaenger: "Daniel Hebinger", empfaengerId: "daniel-hebinger",
+      wer: "Lager", empfaenger: "Dorian Hellmann", empfaengerId: "dorian-hellmann",
     });
     const { traeger, ohneTraeger } = positionsTraeger(bew(), { artikelId: ID, baustelle: BAU, menge: 5 });
-    expect(traeger.map((t) => t.name).sort()).toEqual(["Alex Nguefack", "Daniel Hebinger"]);
+    expect(traeger.map((t) => t.name).sort()).toEqual(["Alex Nguefack", "Dorian Hellmann"]);
     expect(traeger.reduce((s, t) => s + t.menge, 0)).toBe(5);
     expect(ohneTraeger, "aucune piece anonyme").toBe(0);
     // Chacun porte SA quantite, jamais celle de tous.
     expect(traeger.find((t) => t.name === "Alex Nguefack").menge).toBe(2);
-    expect(traeger.find((t) => t.name === "Daniel Hebinger").menge).toBe(3);
+    expect(traeger.find((t) => t.name === "Dorian Hellmann").menge).toBe(3);
   });
 
   it("l'article lui-meme est un acte : creer, corriger, supprimer laissent leur ligne", async () => {
@@ -200,7 +200,7 @@ describe("R11 · A1 — les droits du lieu, lus dans la matrice (frontiere R6)",
     });
     // Un autre homme ne rend pas ce qu'il ne porte pas.
     await expect(materialRepository.rueckgabeEinreichen({
-      artikelId: ID, baustelle: BAU, menge: 1, maId: "daniel-hebinger", maName: "Daniel Hebinger",
+      artikelId: ID, baustelle: BAU, menge: 1, maId: "dorian-hellmann", maName: "Dorian Hellmann",
       fotoId: "file:demo-mat-rueckgabe-foto",
     })).rejects.toThrow("Rückgabemenge ist höher als die noch zugeordnete Menge");
     // Le porteur ne rend pas plus que ce qu'il porte.
