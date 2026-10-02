@@ -7432,3 +7432,10 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    CORRIGÉES, AU NAVIGATEUR. Donné le 02.10.2026 vers 03h10 directement à la
    fenêtre 4, qui me l'a rapporté mot pour mot ; elle le porte, et il passe
    devant sa campagne responsive.]
+
+« Corrige tt et si tt es vert ca dpit etre basculer »
+
+[→ (354) TOUT SE CORRIGE, ET CE QUI EST VERT BASCULE. Donné le 02.10.2026 vers
+   03h35 à la fenêtre 4, qui me l'a rapporté mot pour mot, après ses mesures du
+   Josan-Assistent et de l'Unterkunft au téléphone. La bascule reste à la
+   fenêtre 1 : ses quatre commits passent par la chaîne.]
