@@ -13,18 +13,34 @@
 //   ③ le chemin complet : adresse, sonde, pouls, interrupteur, dans cet ordre ;
 //   ④ une sonde sans pouls reussi laisse l interrupteur BAS, code 1 ;
 //   ⑤ --aus baisse l interrupteur sans exiger le reste ;
-//   ⑥ le jeton de gestion ne sort jamais.
+//   ⑥ le jeton de gestion ne sort jamais ;
+//   ⑦ 02.10.2026 · pg_net : le garde mesure ce qui est SOUS NOTRE MAIN (le
+//     schema net hors des schemas exposes, aucune porte vers net.http ouverte
+//     a la facade) et non plus un droit que la plateforme nous interdit de
+//     toucher ; et le jwt_secret que l endpoint postgrest rend en clair ne
+//     sort nulle part.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { readFileSync } from "node:fs";
 import { hauptlauf, planen, dispatchUrl, URL_RE } from "../../scripts/v10/balayage/push-uhr-stellen.mjs";
 
 const TOKEN = "sbp_banc_uhr_0123456789abcdef0123456789";
+//  Une valeur inventee, de la FORME d un jwt_secret, pour que le banc ⑦ puisse
+//  la chercher dans tout ce que l outil imprime. Elle n est le secret d aucun
+//  monde : c est du texte de banc.
+const JWT_SECRET_DU_FAUX_MONDE = "ZmF1eC1qd3Qtc2VjcmV0LWR1LWJhbmMtamFtYWlzLXJlZWw=";
 const REFS = { staging: "abcdefghijklmnopqrst", production: "tsrqponmlkjihgfedcba" };
-const BASIS_OK = { funktionen: 7, uhr_tabelle: true, geheimnis: 1, upsert_offen: false, pg_cron: true, pg_net: true, net_offen: false, abos: 3 };
+//  02.10.2026 · pg_net est ouvert a PUBLIC dans les deux mondes reels, et ce
+//  n est pas reparable depuis le projet. Le monde SAIN du banc porte donc
+//  net_public: true, comme le vrai : un banc dont le monde sain serait plus
+//  propre que le monde reel ne garderait rien. Ce qui doit etre vide, c est
+//  net_tueren, et ce qui doit etre absent, c est net dans les schemas exposes.
+const BASIS_OK = { funktionen: 7, uhr_tabelle: true, geheimnis: 1, upsert_offen: false, pg_cron: true, pg_net: true, net_public: true, net_tueren: "", abos: 3 };
+const REST_OK = { schemas: ["public", "graphql_public"] };
 
 function welt({ basis = BASIS_OK, job = [{ jobname: "push-uhr", schedule: "* * * * *", active: true }],
   fn = { version: 3, verify_jwt: false, status: "ACTIVE" }, body = "… admin.rpc(\"push_dispatch_tor\" …", secrets = ["VAPID_PUBLIC_KEY", "VAPID_PRIVATE_KEY", "VAPID_SUBJECT", "SUPABASE_URL"],
-  puls = "ok" } = {}) {
+  db_schema = "public,graphql_public", puls = "ok" } = {}) {
   const uhr = { aktiv: false, dispatch_url: null, letzter_lauf: null, letzter_lauf_ok: null, letzter_grund: null };
   const requetes = [];
   const sql = async (w, text) => {
@@ -55,6 +71,11 @@ function welt({ basis = BASIS_OK, job = [{ jobname: "push-uhr", schedule: "* * *
     if (/\/functions\/push-dispatch\/body$/.test(url)) return rep(200, null, body);
     if (/\/functions\/push-dispatch$/.test(url)) return fn ? rep(200, fn) : rep(404, { message: "absent" });
     if (/\/secrets$/.test(url)) return rep(200, secrets.map((name) => ({ name, value: "empreinte" })));
+    //  L endpoint reel rend AUSSI le jwt_secret du monde, en clair. Le faux le
+    //  porte donc lui aussi : c est ce qui permet au banc ⑦ de tenir que
+    //  l outil ne le fait jamais sortir.
+    if (/\/postgrest$/.test(url)) return db_schema === null ? rep(500, {})
+      : rep(200, { db_schema, max_rows: 1000, jwt_secret: JWT_SECRET_DU_FAUX_MONDE });
     return rep(404, {});
   };
   return { sql, f, requetes, appels, uhr };
@@ -154,7 +175,92 @@ describe("push-uhr-stellen", () => {
   it("planen est pur : l etat en entree, les refus en sortie", () => {
     expect(planen({ basis: null }).refus.length).toBe(1);
     expect(planen({ basis: BASIS_OK, job: [{ jobname: "push-uhr", active: true }], fn: { da: true, verify_jwt: false, tor: true },
-      secrets: ["VAPID_PUBLIC_KEY", "VAPID_PRIVATE_KEY", "VAPID_SUBJECT"] }).refus).toEqual([]);
+      rest: REST_OK, secrets: ["VAPID_PUBLIC_KEY", "VAPID_PRIVATE_KEY", "VAPID_SUBJECT"] }).refus).toEqual([]);
+  });
+
+  // ============================================================
+  //  02.10.2026 · pg_net : LE GARDE CHANGE DE MESURE.
+  //
+  //  Il refusait sur has_schema_privilege('authenticated','net','usage').
+  //  Mesure au staging : ce droit vient de PUBLIC, pas d une attribution a
+  //  « authenticated ». Les deux revoke de la migration ne retirent rien, et
+  //  le seul retrait qui mordrait retirerait aussi le droit de postgres, dont
+  //  push_uhr_ticken se sert pour appeler net.http_post. Ni l un ni l autre
+  //  n est a notre portee : net appartient a supabase_admin. Un refus qu aucun
+  //  travail ne peut lever ne dit plus « repare ceci », il dit « abandonne ».
+  //
+  //  Le garde mesure donc ce qui est sous notre main. Ces cas le tiennent, et
+  //  le premier est le TEMOIN POSITIF : le monde sain porte pg_net ouvert a
+  //  PUBLIC, comme le monde reel, et il ne refuse plus.
+  // ============================================================
+  const complet = (extra = {}) => ({
+    basis: BASIS_OK, job: [{ jobname: "push-uhr", active: true }],
+    fn: { da: true, verify_jwt: false, tor: true }, rest: REST_OK,
+    secrets: ["VAPID_PUBLIC_KEY", "VAPID_PRIVATE_KEY", "VAPID_SUBJECT"], ...extra,
+  });
+
+  it("TEMOIN POSITIF — pg_net ouvert a PUBLIC ne refuse plus, et ne se tait pas", () => {
+    const p = planen(complet());
+    expect(p.refus, "ce que la plateforme nous interdit de toucher ne refuse plus").toEqual([]);
+    expect(p.warnungen.length, "mais il est dit").toBe(1);
+    expect(p.warnungen[0]).toMatch(/PUBLIC/);
+    expect(p.warnungen[0], "et l avertissement dit ou lire le fond du dossier")
+      .toMatch(/PG-NET-LE-TROU-QUI-NE-SE-REFERME-PAS\.md/);
+  });
+
+  it("le schema net expose par PostgREST refuse, lui, et dit quoi faire", () => {
+    const p = planen(complet({ rest: { schemas: ["public", "graphql_public", "net"] } }));
+    expect(p.refus.length, "un seul refus, celui la").toBe(1);
+    expect(p.refus[0]).toMatch(/net est EXPOSE par PostgREST/);
+    expect(p.refus[0], "et il nomme le geste").toMatch(/db_schema/);
+  });
+
+  it("une porte vers net.http ouverte a la facade refuse, et NOMME la fonction", () => {
+    const p = planen(complet({ basis: { ...BASIS_OK, net_tueren: "public.ma_porte_trop_large" } }));
+    expect(p.refus.length).toBe(1);
+    expect(p.refus[0], "un refus qui ne nomme pas le coupable est un refus qu on ne peut pas suivre")
+      .toMatch(/public\.ma_porte_trop_large/);
+  });
+
+  it("des schemas exposes illisibles refusent : on n ecrit pas sur un inconnu", () => {
+    const p = planen(complet({ rest: null }));
+    expect(p.refus.length).toBe(1);
+    expect(p.refus[0]).toMatch(/n ont pas pu etre lus/);
+  });
+
+  it("la mesure d avant, celle qu aucun travail ne pouvait lever, n est plus un refus", () => {
+    const source = readFileSync(new URL("../../scripts/v10/balayage/push-uhr-stellen.mjs", import.meta.url), "utf8");
+    //  SUR LE CODE, PAS SUR LES COMMENTAIRES. Premiere ecriture de ce banc : il
+    //  cherchait l ancienne mesure dans TOUTE la source, et la trouvait dans le
+    //  bandeau qui explique pourquoi elle a ete abandonnee. Or une raison ecrite
+    //  doit pouvoir citer ce qu elle remplace, sinon la maison perd la memoire
+    //  de ses propres pieges. On depouille donc les lignes de commentaire.
+    const code = source.split(/\r?\n/).filter((l) => !/^\s*(\/\/|\*|\/\*)/.test(l)).join("\n");
+    expect(code, "has_schema_privilege sur net ne decide plus d un refus")
+      .not.toMatch(/refus\.push\([^)]*has_schema_privilege/);
+    expect(code, "et la lecture ne demande plus ce droit la a la base")
+      .not.toMatch(/has_schema_privilege\(\s*'authenticated'\s*,\s*'net'/);
+    //  TEMOIN POSITIF du depouillage : la raison ecrite, elle, cite bien
+    //  l ancienne mesure. Sans ce temoin, un depouillage trop large rendrait
+    //  les deux assertions ci-dessus vraies pour rien.
+    expect(source, "la raison ecrite cite la mesure qu elle remplace")
+      .toMatch(/has_schema_privilege\('authenticated','net','usage'\)/);
+  });
+
+  // ============================================================
+  //  02.10.2026 · ⑦ LE jwt_secret DU MONDE NE SORT JAMAIS.
+  //  L endpoint /v1/projects/<ref>/postgrest, qu il a fallu appeler pour lire
+  //  db_schema, rend AUSSI le jwt_secret du monde en clair. Il a ete imprime
+  //  une fois, dans une sonde de mise au point, le jour ou ce garde a ete
+  //  ecrit. L outil n en garde donc qu un champ, et ce banc le tient.
+  // ============================================================
+  it("le jwt_secret rendu par l endpoint postgrest ne sort nulle part", async () => {
+    const w = welt();
+    const r = await lauf(["staging"], w);
+    expect(r.alles, "ni dans ce que l outil imprime").not.toContain(JWT_SECRET_DU_FAUX_MONDE);
+    expect(r.alles, "ni un morceau de lui").not.toContain(JWT_SECRET_DU_FAUX_MONDE.slice(0, 12));
+    expect(r.alles, "et la facade est bien lue, sinon ce banc ne prouverait rien")
+      .toMatch(/facade\s*:/);
   });
 
   // ============================================================

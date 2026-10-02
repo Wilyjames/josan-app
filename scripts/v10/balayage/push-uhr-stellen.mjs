@@ -23,7 +23,12 @@
 //     corps servi porte la porte `push_dispatch_tor` (une version d avant
 //     repondrait 401 a chaque tic) ;
 //   ④ les secrets VAPID_PUBLIC_KEY, VAPID_PRIVATE_KEY, VAPID_SUBJECT presents
-//     (par leurs NOMS ; posés par push-schluessel-setzen.mjs).
+//     (par leurs NOMS ; posés par push-schluessel-setzen.mjs) ;
+//   ⑤ la facade : le schema net n est PAS expose par PostgREST, et aucune
+//     fonction hors net appelable par anon ou authenticated n appelle net.http.
+//     L ouverture de pg_net a PUBLIC est DITE, en avertissement : elle est
+//     vraie et elle n est pas reparable depuis le projet (voir le bloc du
+//     02.10 devant planen()).
 //  PUIS : l adresse est posee, une SONDE part (le tic avec p_probe), et
 //  l interrupteur ne se leve que si la fonction de bord a rendu un pouls
 //  reussi dans les quarante-cinq secondes. Sinon il reste bas, et l outil dit
@@ -69,7 +74,15 @@ select
     where n.nspname = 'public' and p.proname = 'notification_upsert' limit 1), false) as upsert_offen,
   exists (select 1 from pg_extension where extname = 'pg_cron') as pg_cron,
   exists (select 1 from pg_extension where extname = 'pg_net') as pg_net,
-  (to_regnamespace('net') is not null and has_schema_privilege('authenticated', 'net', 'usage')) as net_offen,
+  (to_regnamespace('net') is not null and exists (
+    select 1 from pg_namespace n, aclexplode(n.nspacl) a
+     where n.nspname = 'net' and a.grantee = 0 and a.privilege_type = 'USAGE')) as net_public,
+  coalesce((select string_agg(n.nspname || '.' || p.proname, ', ' order by n.nspname, p.proname)
+    from pg_proc p join pg_namespace n on n.oid = p.pronamespace
+   where n.nspname <> 'net' and p.prosrc ilike '%net.http%'
+     and p.prorettype <> 'pg_catalog.event_trigger'::regtype
+     and (has_function_privilege('anon', p.oid, 'execute')
+       or has_function_privilege('authenticated', p.oid, 'execute'))), '') as net_tueren,
   (select count(*)::int from push_subscriptions) as abos
 `;
 export const LESEN_UHR = `
@@ -84,17 +97,60 @@ export const LESEN_JOB = `select jobname, schedule, active from cron.job where j
 export const LESEN_OFFEN = `select coalesce(push_ergebnis, 'offen') as ergebnis, count(*)::int as n
   from public.notifications where created_at > now() - interval '24 hours' group by 1 order by 1`;
 
-/** Le plan : l etat lu en entree, les refus en sortie. Pur. */
-export function planen({ basis, job, fn, secrets, aus }) {
+// ============================================================
+//  02.10.2026 · LE REFUS SUR pg_net CHANGE DE MESURE, PARCE QUE L ANCIENNE
+//  NE POUVAIT PLUS ETRE LEVEE PAR PERSONNE.
+//
+//  L outil refusait sur has_schema_privilege('authenticated','net','usage').
+//  Mesure au staging ce matin : ce droit ne vient pas d une attribution a
+//  « authenticated », il vient de PUBLIC. L ACL du schema net porte
+//  « =U/supabase_admin », et les fonctions de net portent « =X/supabase_admin »
+//  SANS aucune entree nominative, pas meme pour postgres. Donc les deux
+//  « revoke … from anon, authenticated » de la migration de l horloge ne
+//  retirent rigoureusement RIEN, et ils reussissent en silence, parce qu un
+//  revoke qui ne retire rien ne leve pas d erreur.
+//
+//  ET LE SEUL RETRAIT QUI MORDRAIT CASSERAIT LA CHAINE. public.push_uhr_ticken
+//  est SECURITY DEFINER, appartient a postgres, et atteint net.http_post par
+//  le droit de PUBLIC, par lui seul. Retirer PUBLIC de net.* arreterait le tic
+//  de chaque minute. Le remede naif casse ce qu il protege.
+//
+//  Ni l un ni l autre n est a notre portee : net appartient a supabase_admin,
+//  postgres n en est pas membre et rolsuper vaut false. Un refus doit dire
+//  « repare ceci » ; celui la disait « abandonne ».
+//
+//  CE QUE L OUTIL MESURE DESORMAIS est ce qui est SOUS NOTRE MAIN, et qui peut
+//  se degrader par notre faute :
+//   · le schema net n est pas dans les schemas exposes par PostgREST ;
+//   · aucune fonction hors net, appelable par anon ou authenticated, n appelle
+//     net.http.
+//  L ouverture de net a PUBLIC reste DITE, en avertissement, avec sa raison :
+//  elle est vraie, elle n est pas reparable ici, et elle ne doit pas se taire.
+//
+//  UNE FONCTION event_trigger N EST PAS UNE PORTE. extensions.grant_pg_net_access
+//  porte « =X » donc anon et authenticated ont l execute, mais PostgreSQL
+//  refuse d appeler hors d un event trigger une fonction qui rend event_trigger.
+//  La compter rendrait le nouveau refus aussi ineluctable que l ancien ; elle
+//  est donc ecartee par sa FORME (prorettype), jamais par son nom.
+//
+//  Le constat entier, avec les ACL brutes et les temoins :
+//  docs/AUTOPILOT/PG-NET-LE-TROU-QUI-NE-SE-REFERME-PAS.md
+// ============================================================
+/** Le plan : l etat lu en entree, les refus et les avertissements en sortie. Pur. */
+export function planen({ basis, job, fn, secrets, rest, aus }) {
   const refus = [];
-  if (!basis) return { refus: ["la base n a pas pu etre lue"] };
+  const warnungen = [];
+  if (!basis) return { refus: ["la base n a pas pu etre lue"], warnungen };
   if (basis.funktionen < 7 || !basis.uhr_tabelle) refus.push("la chaine n est pas posee : appliquer d abord supabase/migrations/20260925090000_push_kette_zustellung.sql");
   if (basis.geheimnis !== 1) refus.push(`le secret « push_dispatch_secret » de Vault : ${basis.geheimnis} trouve(s), 1 attendu (il nait par la migration de la chaine)`);
   if (basis.upsert_offen) refus.push("notification_upsert est encore executable par authenticated : la migration de la chaine n a pas pris");
-  if (aus) return { refus }; // baisser l interrupteur ne demande rien d autre
+  if (aus) return { refus, warnungen }; // baisser l interrupteur ne demande rien d autre
   if (!basis.pg_cron || !basis.pg_net) refus.push(`l horloge n est pas posee (pg_cron ${basis.pg_cron ? "oui" : "NON"}, pg_net ${basis.pg_net ? "oui" : "NON"}) : appliquer supabase/migrations/20260925090100_push_kette_die_uhr.sql`);
   else if (!job || !job.some((j) => j.jobname === "push-uhr" && j.active)) refus.push("la tache pg_cron « push-uhr » est absente ou inactive");
-  if (basis.net_offen) refus.push("pg_net reste ouvert a authenticated (usage du schema net) : le retrait de la migration de l horloge n a pas pris, a refaire par le proprietaire");
+  if (basis.net_tueren) refus.push(`une fonction hors du schema net, appelable par anon ou authenticated, appelle net.http : ${basis.net_tueren}. Tant que pg_net est ouvert a PUBLIC, cette fonction est une porte vers l exterieur ouverte a la facade : la refermer (revoke execute … from anon, authenticated) ou lui retirer son appel`);
+  if (!rest) refus.push("les schemas exposes par PostgREST n ont pas pu etre lus (API de gestion) : on ne sait pas si le schema net est atteignable depuis la facade, et on n ecrit pas sur un inconnu");
+  else if (rest.schemas.includes("net")) refus.push("le schema net est EXPOSE par PostgREST : avec pg_net ouvert a PUBLIC, la cle anon lit net._http_response (les reponses HTTP de la base, en-tetes et corps compris) et ecrit dans net.http_request_queue. Retirer net de db_schema dans les reglages du projet");
+  if (basis.net_public) warnungen.push("pg_net est ouvert a PUBLIC (usage du schema net, et tous droits sur net._http_response et net.http_request_queue). Ce n est PAS reparable ici : net appartient a supabase_admin, postgres n en est pas membre, et le seul retrait qui mordrait retirerait aussi le droit dont push_uhr_ticken se sert. Ce qui est sous notre main est mesure, et dit a la ligne « facade » : les schemas exposes par PostgREST, et les portes vers net.http ouvertes a anon ou authenticated. Fond du dossier : docs/AUTOPILOT/PG-NET-LE-TROU-QUI-NE-SE-REFERME-PAS.md");
   if (!fn || fn.da === false) refus.push("push-dispatch n est pas deployee : node scripts/v10/balayage/rz-fonction-deployer.mjs <monde> push-dispatch --no-verify-jwt");
   else if (fn.da === null) refus.push("l etat de push-dispatch n a pas pu etre lu");
   else {
@@ -106,7 +162,7 @@ export function planen({ basis, job, fn, secrets, aus }) {
     const fehlt = VAPID.filter((n) => !secrets.includes(n));
     if (fehlt.length) refus.push(`secrets absents : ${fehlt.join(", ")} (node scripts/v10/balayage/push-schluessel-setzen.mjs beide --anwenden)`);
   }
-  return { refus };
+  return { refus, warnungen };
 }
 
 const warten = (ms) => new Promise((r) => setTimeout(r, ms));
@@ -177,9 +233,23 @@ export async function hauptlauf(argv, d = {}) {
     const r = await f(`${API}/${ref}/secrets`, { headers: H });
     if (r.ok) secrets = (await r.json()).map((x) => String(x.name));
   } catch { secrets = null; }
+  //  Les schemas que PostgREST expose. ATTENTION, ET C EST POURQUOI ON NE
+  //  GARDE QU UN CHAMP : la reponse de cet endpoint porte AUSSI le jwt_secret
+  //  du monde, en clair. Il ne doit ni s imprimer, ni entrer dans un objet
+  //  qu un log, une trace ou un message d erreur pourrait rendre. On en extrait
+  //  db_schema et on laisse mourir le reste avec la reponse.
+  let rest = null;
+  try {
+    const r = await f(`${API}/${ref}/postgrest`, { headers: H });
+    if (r.ok) {
+      const j = await r.json();
+      rest = { schemas: String((j && j.db_schema) || "").split(",").map((s) => s.trim()).filter(Boolean) };
+    }
+  } catch { rest = null; }
 
   log(`chaine   : ${basis ? `${basis.funktionen}/7 fonctions, push_uhr ${basis.uhr_tabelle ? "oui" : "NON"}, secret Vault ${basis.geheimnis}, notification_upsert ${basis.upsert_offen ? "OUVERT a authenticated" : "refermee"}, ${basis.abos} appareil(s) inscrit(s)` : "illisible"}`);
-  log(`horloge  : ${basis ? `pg_cron ${basis.pg_cron ? "oui" : "NON"}, pg_net ${basis.pg_net ? "oui" : "NON"}${basis.net_offen ? " (OUVERT a authenticated)" : ""}, taches ${job ? job.map((j) => `${j.jobname} ${j.schedule} ${j.active ? "active" : "INACTIVE"}`).join(" ; ") || "aucune" : "—"}` : "illisible"}`);
+  log(`horloge  : ${basis ? `pg_cron ${basis.pg_cron ? "oui" : "NON"}, pg_net ${basis.pg_net ? "oui" : "NON"}${basis.net_public ? " (ouvert a PUBLIC)" : ""}, taches ${job ? job.map((j) => `${j.jobname} ${j.schedule} ${j.active ? "active" : "INACTIVE"}`).join(" ; ") || "aucune" : "—"}` : "illisible"}`);
+  log(`facade   : ${rest ? `PostgREST expose ${rest.schemas.join(", ")}${rest.schemas.includes("net") ? " (net EXPOSE)" : ""}` : "schemas exposes illisibles"}${basis ? `, portes vers net.http ${basis.net_tueren || "aucune"}` : ""}`);
   log(`fonction : ${fn.da ? `push-dispatch v${fn.version} verify_jwt=${fn.verify_jwt} ${fn.status}, porte push_dispatch_tor ${fn.tor ? "servie" : "ABSENTE du corps servi"}` : fn.da === false ? "push-dispatch ABSENTE" : "illisible"}`);
   log(`secrets  : ${secrets ? VAPID.map((n) => `${n} ${secrets.includes(n) ? "oui" : "NON"}`).join(", ") : "illisibles"}`);
   if (uhr) {
@@ -188,7 +258,10 @@ export async function hauptlauf(argv, d = {}) {
   }
   if (offen) log(`24 h     : ${offen.map((o) => `${o.ergebnis} ${o.n}`).join(", ") || "aucun avis"}`);
 
-  const { refus } = planen({ basis, job, fn, secrets, aus: D.aus });
+  const { refus, warnungen } = planen({ basis, job, fn, secrets, rest, aus: D.aus });
+  //  Un avertissement se dit AVANT les refus et meme quand il n y en a aucun :
+  //  il porte ce qui est vrai, pas reparable ici, et qui ne doit pas se taire.
+  for (const w of warnungen || []) log(`ACHTUNG : ${w}`);
   if (refus.length) {
     for (const r of refus) err(`REFUS : ${r}`);
     err("RIEN n a ete ecrit.");
