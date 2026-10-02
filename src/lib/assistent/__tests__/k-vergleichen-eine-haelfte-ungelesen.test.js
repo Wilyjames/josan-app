@@ -285,3 +285,42 @@ describe("K · branché sur le VRAI stundenJePerson de la maison", () => {
     expect(r.mitVorbehalt).toBe(true);
   });
 });
+
+// ============================================================
+//  LE GARDE QUI AURAIT PRIS LES DEUX. Un geste de navigation vise une VUE.
+//  J'avais ecrit `view: "statistik"`, qui ne designe aucun ecran : c'est un
+//  nom de GROUPE dans la navigation, pas une vue. Aucun banc de logique ne
+//  pouvait le voir, parce qu'une chaine vaut une chaine ; c'est la chaine
+//  entiere de la fenetre 1 qui a rougi. On lit donc la liste CHEZ SON
+//  PRODUCTEUR, et un geste qui vise une vue inexistante rougit ici.
+// ============================================================
+import fs from "node:fs";
+import path from "node:path";
+import process from "node:process";
+
+/** Les identifiants de vue declares par la navigation de la coque. */
+function vuesDeLaMaison() {
+  const src = fs.readFileSync(path.resolve(process.cwd(), "src/legacy/App.jsx"), "utf8");
+  const d = src.indexOf("const NAVG=[");
+  const f = src.indexOf(String.fromCharCode(10) + "];", d);
+  if (d < 0 || f < 0) return null;
+  return new Set([...src.slice(d, f).matchAll(/\[\s*"([\w-]+)"\s*,/g)].map((m) => m[1]));
+}
+
+describe("K · un geste vise une vue QUI EXISTE", () => {
+  const vues = vuesDeLaMaison();
+
+  it("la liste des vues se lit chez son producteur", () => {
+    expect(vues, "la navigation ne se lit plus : ce garde ne prouverait rien").toBeTruthy();
+    expect(vues.size).toBeGreaterThan(20);
+  });
+
+  it("chaque geste rendu designe une vue declaree", () => {
+    for (const r of [vergleichen({ mass: MASS.ABWEICHUNGEN, a: { titel: 'A', passt: () => true }, b: { titel: 'B', passt: () => false } }, { abweichungen: [{ id: 1 }] })]) {
+      for (const g of r.gesten) {
+        expect(g.ziel && g.ziel.view, "un geste sans cible").toBeTruthy();
+        expect(vues.has(g.ziel.view), `vue inconnue : ${g.ziel.view}`).toBe(true);
+      }
+    }
+  });
+});

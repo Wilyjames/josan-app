@@ -165,7 +165,10 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
       const lot = offen.map((k) => ({
         id: `${UK_PRUEFUNG_PRAEFIX}${kandidatSchluessel(k)}`,
         an: "dispo:unterkunft", typ: "unterkunft_pruefung_kandidat",
-        prioritaet: "mittel",
+        // « mittel » n est pas un niveau de la maison (prioKlasse) : il
+        // tombait dans « info » sans que personne le dise. Le mot est
+        // maintenant celui qui s affiche vraiment.
+        prioritaet: "info",
         titel: tt("Unterkunft prüfen"),
         text: `${k.mitarbeiterName} · ${k.baustelle}${k.grund ? ` — ${k.grund}` : ""}`,
         ziel: { tab: "dispo", bereich: "unterkunft" },
