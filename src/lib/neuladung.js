@@ -23,6 +23,9 @@
 // ============================================================
 
 import { saisieLaeuftIrgendwo } from "../modules/pwa/neue-version.js";
+// 02.10.2026 · ordre de Wilfrid : la mise à jour se fait seule, la saisie
+// la fait seulement ATTENDRE.
+import { nachDerEingabe } from "./updateOhneKlick.js";
 
 /** Fenêtre pendant laquelle on ne retente PAS un rechargement automatique. */
 export const NEULADUNG_SPERRE_MS = 60000;
@@ -50,6 +53,11 @@ export function installiereChunkNeuladung({ fenster = window, speicher = null, l
   // préchargé qui manque n'est pas une urgence : il le redeviendra au
   // prochain écran. La saisie, elle, ne se rejoue pas.
   const eingabe = typeof laeuftEingabe === "function" ? laeuftEingabe : saisieLaeuftIrgendwo;
+  let wartet = null;
+  const neuLaden = () => {
+    try { lager && lager.setItem(MARKE, String(Date.now())); } catch { /* stockage bloqué */ }
+    fenster.location.reload();
+  };
   fenster.addEventListener("vite:preloadError", (e) => {
     let letzte = 0;
     try { letzte = +(lager && lager.getItem(MARKE)) || 0; } catch { /* stockage bloqué */ }
@@ -59,8 +67,19 @@ export function installiereChunkNeuladung({ fenster = window, speicher = null, l
     // On empêche l'erreur de casser le rendu en cours, saisie ou pas :
     // c'est le RECHARGEMENT qui attend, pas la protection de l'écran.
     if (typeof e.preventDefault === "function") e.preventDefault();
-    if (besetzt) return;                      // la saisie passe avant le build
-    try { lager && lager.setItem(MARKE, String(Date.now())); } catch { /* stockage bloqué */ }
-    fenster.location.reload();
+    // La saisie passe avant le build, mais plus pour toujours : le
+    // rechargement attend qu elle finisse, puis part seul (02.10.2026).
+    if (besetzt) {
+      if (!wartet) wartet = nachDerEingabe(eingabe, () => { wartet = null; neuLaden(); }, {
+        // Une fenêtre sans horloge (doublure, cadre restreint) prend celle du
+        // moteur : l attente ne doit jamais dépendre de l hôte.
+        takt: (fn, ms) => (typeof fenster.setInterval === "function" ? fenster.setInterval(fn, ms) : setInterval(fn, ms)),
+        stopp: (id) => (typeof fenster.clearInterval === "function" ? fenster.clearInterval(id) : clearInterval(id)) });
+      return;
+    }
+    // Une attente ouverte par une saisie précédente se ferme : un seul
+    // rechargement, jamais deux.
+    if (wartet) { wartet(); wartet = null; }
+    neuLaden();
   });
 }

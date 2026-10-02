@@ -20,7 +20,8 @@
 // ============================================================
 import React from "react";
 import { tt } from "../i18n.js";
-import { istVeralteterChunk, darfNeuLaden } from "../lib/chunkFehler.js";
+import { istVeralteterChunk, darfNeuLaden, NEULADEN_ABSTAND_MS } from "../lib/chunkFehler.js";
+import { nachDerEingabe } from "../lib/updateOhneKlick.js";
 // S88 — la saisie en cours passe avant le rechargement automatique.
 import { saisieLaeuftIrgendwo } from "../modules/pwa/neue-version.js";
 
@@ -48,6 +49,40 @@ export function versucheNeuLaden(fehler, jetzt = Date.now()) {
   return true;
 }
 
+const NACHGEHOLT = "diag:neuladen-nachgeholt";
+
+/**
+ * 02.10.2026 · ordre de Wilfrid : « l update de l app doit se faire
+ * automatiquement ». Quand `versucheNeuLaden` a dû renoncer, on ne laisse
+ * plus le bouton comme seule issue :
+ *  · une saisie en cours → on attend qu elle finisse, puis on recharge ;
+ *  · hors ligne → on attend le retour du réseau ;
+ *  · un rechargement récent → UN second essai, la minute passée, et un seul :
+ *    un paquet vraiment cassé ne fait jamais tourner la page en boucle.
+ * Rend une fonction d annulation, ou `null` quand il n y a rien à rattraper.
+ */
+export function planeNachholen(fehler, {
+  jetzt = Date.now(), fenster = (typeof window === "undefined" ? null : window),
+} = {}) {
+  if (!istVeralteterChunk(fehler) || !fenster) return null;
+  const nochmal = () => versucheNeuLaden(fehler);
+  let besetzt = false;
+  try { besetzt = !!saisieLaeuftIrgendwo(); } catch { besetzt = false; }
+  if (besetzt) return nachDerEingabe(() => saisieLaeuftIrgendwo(), nochmal);
+  if (typeof navigator !== "undefined" && navigator.onLine === false) {
+    const beiNetz = () => nochmal();
+    fenster.addEventListener("online", beiNetz, { once: true });
+    return () => fenster.removeEventListener("online", beiNetz);
+  }
+  let schon = 0;
+  try { schon = +sessionStorage.getItem(NACHGEHOLT) || 0; } catch { schon = 1; }
+  if (schon >= 1) return null;
+  try { sessionStorage.setItem(NACHGEHOLT, "1"); } catch { return null; }
+  const warten = Math.max(0, zuletztGeladen() + NEULADEN_ABSTAND_MS + 500 - jetzt);
+  const id = fenster.setTimeout(nochmal, warten);
+  return () => fenster.clearTimeout(id);
+}
+
 class Grenze extends React.Component {
   constructor(props) {
     super(props);
@@ -59,7 +94,12 @@ class Grenze extends React.Component {
   componentDidCatch(fehler) {
     // Le rechargement se décide ICI, pas au rendu : `getDerivedStateFromError`
     // doit rester pur (React l'appelle deux fois en mode strict).
-    versucheNeuLaden(fehler);
+    if (versucheNeuLaden(fehler)) return;
+    // 02.10.2026 · et s il a dû renoncer, il se rattrape SEUL (planeNachholen).
+    this.abbrechen = planeNachholen(fehler);
+  }
+  componentWillUnmount() {
+    if (typeof this.abbrechen === "function") this.abbrechen();
   }
   render() {
     const { fehler } = this.state;
