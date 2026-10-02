@@ -552,7 +552,7 @@ export function entscheidungsQuelleAbrechnung(zeitbefunde) {
 }
 
 // ------------------------------------------------------------
-//  02.10.2026 · CONCEPT SMART v1, §5 (Wortlaut 268, 290, 340) — LA LIGNE DU
+//  02.10.2026 · CONCEPT SMART v1, §5 (Wortlaut 368 ; 268, 290, 340) — LA LIGNE DU
 //  COMPAS QUE LE LOHN N AVAIT PAS.
 //
 //  « Écart d heures réel à examiner lorsqu il existe, avec ses justificatifs. »

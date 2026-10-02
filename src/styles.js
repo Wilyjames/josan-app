@@ -9040,7 +9040,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
     le compteur ecrivait un blanc litteral et devenait illisible des que
     le theme changeait. Prouve a 6,88:1 en clair, 7,83:1 en sombre. */
  --st-voll-tx:${C.card};
- /* LES QUATRE TEINTES DE LA NUIT PREMIUM, NOMMEES UNE FOIS. La tete du
+ /* Wortlaut 366 — LES QUATRE TEINTES DE LA NUIT PREMIUM, NOMMEES UNE FOIS. La tete du
     Tutorial (Wortlaut 361) a pose quatre couleurs dans des regles, dont
     trois neuves pour la feuille : le compte des couleurs en dur est monte
     de 1765 a 1771, et un plafond ne monte pas. Elles deviennent donc des
@@ -16094,6 +16094,13 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
 .tut-leiste{background:var(--navy);color:var(--nacht-creme);border-bottom:2px solid rgba(194,154,75,.6)}
 .tut-leiste-b{border-color:rgba(194,154,75,.55);background:transparent;color:var(--nacht-creme)}
 .tut-tor{border-color:rgba(194,154,75,.7);background:var(--akzent-weich);letter-spacing:.02em}
+/* 02.10.2026 · Wortlaut 363 et 364, corrigé par la Wortlaut 372 : LE POINT « TUTORIAL » SE FOND DANS LE MENU.
+   « L ajout de tutoriel en haut a detruit l harmonie des menus sur le tel et
+   meme sur l ordi. » Le point prend la forme exacte des entrees voisines
+   (.side-nav button : le signe puis le nom). Il ne garde que ce qui le
+   decollait de la marge : la largeur et le centrage de la pastille d avant.
+   Dans la tete du Mitarbeiter, il est un bouton d icone comme ses voisins. */
+.side-nav>.tut-tor{width:auto;margin:0;justify-content:flex-start}
 /* ---- fin TUTORIAL ---- */
 
 /* == LOT-F-M == la liste des travaux et le retour sous une reponse (02.10.2026)

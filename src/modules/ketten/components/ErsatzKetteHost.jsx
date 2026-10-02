@@ -1,5 +1,5 @@
 // ============================================================
-//  02.10.2026 · CONCEPT SMART v1, §6 (Wortlaut 268, 290, 340) — L HÔTE DE
+//  02.10.2026 · CONCEPT SMART v1, §6 (Wortlaut 368 ; 268, 290, 340) — L HÔTE DE
 //  « ERSATZ VORBEREITEN ».
 //
 //  LE CONSTAT. La mission S3 a livré la chaîne et son écran le 01.10, sans

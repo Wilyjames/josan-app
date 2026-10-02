@@ -7484,3 +7484,72 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
 
 [→ (362) LA FEUILLE EST BELLE ; ON CONTINUE, ON COMMITE, ON DÉPLOIE SUR LES DEUX
    MONDES, ON TESTERA APRÈS. Reçu le 02.10.2026 vers 05h55.]
+
+« Ce que u as deployer est ce vraiment en ligne? Le menu (point tutoriel doit etre mieux presenter..)..je ne voie pas le nouveau deployement en production »
+
+[→ (363) LE POINT « TUTORIAL » DU MENU DOIT ÊTRE MIEUX PRÉSENTÉ, ET LE NOUVEAU
+   DÉPLOIEMENT NE SE VOIT PAS EN PRODUCTION. Reçu le 02.10.2026 vers 05h30.]
+
+« Les menus sont  plus harmonieux » « L ajout de tutoriel en haut a detruit l harmonie des menue sur le tel et mm sur lordi... » « Et je ne vois pas encore la derniere version en ligne en prod » « As tu deployer? »
+
+[→ (364) L'AJOUT DU TUTORIAL EN HAUT A DÉTRUIT L'HARMONIE DES MENUS, AU TÉLÉPHONE
+   ET À L'ORDINATEUR. Reçu le 02.10.2026 vers 05h35. Le point « Tutorial » doit
+   se fondre dans le menu ; et la dernière version doit se voir en production.]
+
+« on va commencer par la clef de production que je dois appliquer » « fait selon ton vorschlag »
+
+[→ (365) LA CLÉ PUSH DE PRODUCTION D'ABORD, PUIS SELON LA PROPOSITION. Reçu le
+   02.10.2026 vers 05h55 et 06h00. La clé VAPID était déjà posée dans les deux
+   mondes ; l'outil de l'horloge lisait son jeton par un nom mort (7951f4d).
+   Selon la proposition : push-dispatch redéployé au staging, en v5.]
+
+« en parallel corrige les rouges »
+
+[→ (366) LES ROUGES DE LA SUITE SE CORRIGENT EN PARALLÈLE. Reçu le 02.10.2026
+   vers 06h05 : les trois rouges de la suite sur e97dccb5 (be003884).]
+
+« va y envoie le probleme de supbase a lAUTRE FENETRE »
+
+[→ (367) LE PROBLÈME SUPABASE (pg_net) PART À L'AUTRE FENÊTRE. Reçu le 02.10.2026
+   vers 06h10.]
+
+« CONTINU LA CONCEPTION DE SMART / DIMENSIONS » « corrige » « rassure toi qu il ya egalement les ecrans qui portent le concept » « joue egalemnt le banc.ca doit aller vite » « joue tt les banc..donne moi le concept totalemnt et integralemnt programmer » « et ensuite tu deploie sur les 2 mondes » « continu avec smart »
+
+[→ (368) LE CONCEPT SMART, SEPT DIMENSIONS, ENTIÈREMENT PROGRAMMÉ, AVEC LES
+   ÉCRANS QUI LE PORTENT, TOUS LES BANCS JOUÉS, PUIS DÉPLOYÉ SUR LES DEUX MONDES.
+   Reçu le 02.10.2026 entre 06h15 et 06h50. Les trois trous : la Fahrgemeinschaft
+   et le Lohn dans le compas (§5), la chaîne de fin de chantier (§6) ; et l'écran
+   qui manquait à la chaîne de remplacement (§6).]
+
+« as tu deja deployer les correction de la suite sur le staging et en production » « ainsi que du trou supbase? » « je t ai demander si les corections sont deja en production? sinon pk? »
+
+[→ (369) UNE CORRECTION VÉRIFIÉE PART EN PRODUCTION SANS ATTENDRE QU'ON LE
+   DEMANDE. Reçu le 02.10.2026 vers 06h40. L'ordre durable du 09.08 (« deploie
+   tjrs toi meme ») s'appliquait ; le garde de la session refuse depuis ce matin
+   le déploiement de production, et la chaîne se lance alors depuis le terminal
+   de Wilfrid.]
+
+« synchronise toi avec l autre fenetre comme ca toute vos correction vont dans la meme chaine »
+
+[→ (370) LES DEUX FENÊTRES SE SYNCHRONISENT : TOUTES LES CORRECTIONS PARTENT
+   DANS LA MÊME CHAÎNE. Reçu le 02.10.2026 vers 07h00. Fusions des fenêtres 5
+   (357af50a) et 3 (d4dcc0f4), puis une seule tête pour la chaîne.]
+
+« lupdate de l app doit se faire automatiquement ..ce n est pas neccessaire que quelqun l accepte..ca doit se faire automatiqueent.. »
+
+[→ (371) LA MISE À JOUR DE L'APP SE FAIT SEULE, SANS QUE PERSONNE L'ACCEPTE.
+   Reçu le 02.10.2026 vers 07h05. Le cas normal était automatique depuis le
+   06.09 ; une saisie en cours et un rechargement récent attendaient encore un
+   clic.]
+
+« 1. Le `jwt_secret` du staging est passé dans la transcription de la fork. Faites-le tourner si vous le jugez utile. 2. Le Wortlaut 363, le point « Tutorial » du menu, est écrit dans l'arbre sans être commité, et personne ne le réclame. Il reste hors de la chaîne. Il rougira au commit sur le plafond des dégradés : 184 contre 182. 3. Le registre des ordres. Vos ordres de ce matin ne sont pas encore inscrits dans docs/ANFORDERUNGEN-WORTLAUT.md, parce que ce fichier porte aussi le 363 non commité. corrige »
+
+[→ (372) LES TROIS POINTS SE CORRIGENT : LE SECRET DU STAGING, LE POINT
+   « TUTORIAL » DU MENU, LE REGISTRE. Reçu le 02.10.2026 vers 07h10, sur les
+   trois points rendus par la fenêtre 1. Le point « Tutorial » se fond dans le
+   menu selon la clause 364.]
+
+« tu dois enrichir le tutorial de tout les profil..c est tres superficiellement fait..et tu dois encore le rendre plus premium plus chic..c est trop monotone tel qu il est now »
+
+[→ (373) LE TUTORIAL S'ENRICHIT POUR TOUS LES PROFILS, EN PROFONDEUR, ET SE FAIT
+   PLUS PREMIUM, PLUS CHIC : IL EST TROP MONOTONE. Reçu le 02.10.2026 vers 07h15.]

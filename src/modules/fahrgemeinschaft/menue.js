@@ -1,7 +1,7 @@
 // ============================================================
 //  02.10.2026 · CONCEPT SMART v1, §5 ET §6 — LA SOURCE `fahrtNachPlanaenderung`.
 //
-//  Wortlaut 268, 290 et 340. Le §5 du concept concret donne une ligne du
+//  Wortlaut 268, 290 et 340 ; exécuté sur la Wortlaut 368. Le §5 du concept concret donne une ligne du
 //  compas à chaque rôle, et celle de la Fahrgemeinschaft dit : « Place et point
 //  de rendez-vous à réexaminer après le remplacement ». Aucune règle de la file
 //  ne le disait : le résumé du matin écrivait même, pour ce profil, « keine

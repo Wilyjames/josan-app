@@ -264,7 +264,8 @@ describe("push-uhr-stellen", () => {
   });
 
   // ============================================================
-  //  02.10.2026 · LE JETON NON INJECTE SE LIT PAR jeton().
+  //  02.10.2026 · Wortlaut 365 — LE JETON NON INJECTE SE LIT PAR jeton().
+  //  (Le garde pg_net du même outil exécute la Wortlaut 367.)
   //  Ce banc injectait TOUJOURS token, donc le chemin reel du jeton n etait
   //  jamais joue. L outil lisait m.token, que sql-mondes.mjs n exporte PAS
   //  (il exporte la FONCTION jeton()), et partait avec « Bearer undefined » :

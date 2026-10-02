@@ -4560,7 +4560,11 @@ function Dispo(props){
       <nav className="side-nav" id="side-nav" aria-label={tt("Menü")}>
       {/* 02.10.2026 · Wortlaut 346 : l onglet « Tutorial », en haut, pour chaque profil. */}
       <button type="button" className="tut-tor no-print" data-anker="menue-tutorial"
-        onClick={()=>{setMenuOpen(false);props.onTutorial&&props.onTutorial(view);}}>🎓 {tt("Tutorial")}</button>
+        onClick={()=>{setMenuOpen(false);props.onTutorial&&props.onTutorial(view);}}>
+        {/* Wortlaut 364, corrigé sur la Wortlaut 372 : « l ajout de tutoriel en haut a détruit l harmonie
+            des menus ». Le point se fond dans le menu : la forme exacte de ses
+            voisins, le signe puis le nom, ni cadre, ni dégradé, ni flèche. */}
+        🎓<span>{tt("Tutorial")}</span></button>
       {/* 30.09.2026 · D5 — LE MENU RENDU : l'ordre vient de `NAVS` (règle ③),
           le repli de l'appareil (règle ②), le chiffre de la file (règle ①) et
           le libellé n'a plus de parenthèse (règle ⑥). Aucune entrée ne
@@ -17226,7 +17230,7 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
         <div><div className="ma-name">{name}</div><div className="ma-sub">Josan-Bahnbetrieb</div></div></div>
       <div className="mahead-r">
         {/* 02.10.2026 · Wortlaut 346 : l onglet « Tutorial », en haut, pour le Mitarbeiter aussi. */}
-        <button type="button" className="tut-tor no-print" data-anker="ma-tutorial" onClick={()=>onTutorial&&onTutorial(tab)}>🎓 {tt("Tutorial")}</button>
+        {/* Wortlaut 364 : dans la tête du Mitarbeiter, le point a la forme de ses voisins (recherche, cloche) : un bouton d icône, son nom en infobulle et pour le lecteur d écran. */}<button type="button" className="iconbtn no-print" data-anker="ma-tutorial" title={tt("Tutorial")} aria-label={tt("Tutorial")} onClick={()=>onTutorial&&onTutorial(tab)}>🎓</button>
         <select className="lang-sel ma-lang" disabled={nurLesen}
           title={nurLesen?tt(MA_ANSICHT_SPERRWORT):tt("Sprache / Language")} value={me?.sprache||"de"}
           onChange={e=>{if(nurLesen)return sperrHinweis();const v=e.target.value;

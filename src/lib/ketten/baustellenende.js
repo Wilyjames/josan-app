@@ -1,5 +1,5 @@
 // ============================================================
-//  02.10.2026 · CONCEPT SMART v1, §6 (Wortlaut 268, 290, 340) — LA CHAÎNE DE
+//  02.10.2026 · CONCEPT SMART v1, §6 (Wortlaut 368 ; 268, 290, 340) — LA CHAÎNE DE
 //  FIN DE CHANTIER.
 //
 //  « La même logique s applique à une fin de chantier : retours LN, matériel
