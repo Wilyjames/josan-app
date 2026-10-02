@@ -502,6 +502,8 @@ import { baustellenLoeschplan, baustelleSidecarsLoeschen, nachDuplikationReindex
 import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel } from "../lib/vertrag.js";
 // Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
 import { setGlobalDemo, kuerzlichGeschrieben, antwortAnwenden } from "../lib/storage.js";
+import TutorialHost, { TutorialLeiste } from "../modules/tutorial/TutorialHost.jsx";
+import { tutorialAuftrag } from "../modules/tutorial/sitzung.js";
 // n°370 — les trois champs de PAIE ne vivent plus dans `app:stammdaten` :
 // les cinq lectures les re-fusionnent, les trois écritures les en séparent.
 import { LOHNSAETZE_KEY, stammdatenLesen, stammdatenSchreiben, lohnsaetzeMerken, gemerkteLohnsaetze, verschmelzen } from "../lib/lohnsaetze.js";
@@ -924,6 +926,14 @@ export default function App({account,onSignOut}={}){
   const dpEintragRef=useRef(null);
   // Mode démo : interrupteur (Master/Chefin) persisté en session ; rechargement propre au bascule.
   const demoOn=typeof sessionStorage!=="undefined"&&sessionStorage.getItem("josan_demo")==="1";
+  // 02.10.2026 · Wortlaut 346 et 347 : LE TUTORIAL. Une feuille posee a la
+  // racine, pour les seize profils ; elle ne donne aucun droit et n ajoute
+  // aucune vue a la matrice. `tutAuftrag` est l ordre de mission lu apres le
+  // rechargement (lib/tutorial/welt.js) ; `tutOffen` porte la vue d ou l on
+  // vient, pour « Erklär mir diese Seite ».
+  const tutAuftrag=useMemo(()=>tutorialAuftrag(),[]);
+  const[tutOffen,setTutOffen]=useState(null);
+  const tutOeffnen=useCallback((sicht)=>setTutOffen({sicht:typeof sicht==="string"?sicht:null}),[]);
   const setDemoMode=(on)=>{try{if(on)sessionStorage.setItem("josan_demo","1");else sessionStorage.removeItem("josan_demo");}catch{}location.reload();};
   // Démo : basculer vers n'importe quel rôle Dispo, un Mitarbeiter, ou l'onboarding d'un nouveau MA
   const applyDemoRole=(v)=>{setViewAsMa(null);setWelcome(null);
@@ -2743,7 +2753,7 @@ export default function App({account,onSignOut}={}){
     background:"#B45A1B",color:"#fff",textAlign:"center",fontWeight:700,fontSize:"var(--fs-md)",
     padding:"4px 8px",letterSpacing:.5}}>🧪 {tt("GLOBALE DEMO — nichts hier zählt im echten Betrieb. Der Master schaltet sie im System-Health-Cockpit ab.")}</div>:null;
 
-  const shared={data,wi,setWi,antraege,setAntraege,hinweise,setHinweise,conf,setConf,waState,setWaState,
+  const shared={onTutorial:tutOeffnen,data,wi,setWi,antraege,setAntraege,hinweise,setHinweise,conf,setConf,waState,setWaState,
     msgs,setMsgs,lohn,setLohn,fin,setFin,fuelwk,setFuelwk,lohnAb,setLohnAb,abschluss,setAbschluss,
     qualis,setQualis,rechnreg,setRechnreg,lnState,setLnState,ist,setIst,verf,setVerf,
     brett,setBrett,brettAck,setBrettAck,psaq,setPsaq,anwesen,setAnwesen,mutiereAnwesen,ui,setUi,setUiWieImHaus,setUiStandard,toast,setStammdaten,mutiereStammdaten,clearWeeks,importSharePoint,demoOn,setDemoMode,updateWeek,
@@ -2930,7 +2940,11 @@ export default function App({account,onSignOut}={}){
           onBestaetigen={dispoSchreiben} onAbbrechen={()=>setDispoVorschau(null)}/>
       </div></div></div>}
     {/* S88 : la version neuve s'annonce et ATTEND le mot de la personne. */}
-    {demoOn&&<div className="demo-bar no-print">
+    {tutAuftrag&&demoOn&&<TutorialLeiste onUebersicht={()=>tutOeffnen(null)}/>}
+    {session&&<TutorialHost session={session} demoOn={demoOn} data={data} offen={!!tutOffen} sicht={tutOffen&&tutOffen.sicht}
+      sprache={LANG} applyDemoRole={applyDemoRole} onOeffnen={tutOeffnen} onSchliessen={()=>setTutOffen(null)} toast={toast}
+      bereit={!(session.role==="ma"&&((data&&data.stammdaten&&data.stammdaten.mitarbeiter)||[]).some(m=>m.name===session.name&&!m.setupOk))}/>}
+    {demoOn&&!tutAuftrag&&<div className="demo-bar no-print">
       <span className="demo-badge">{tt("🎭 Demo")}</span>
       {/* 03.09.2026 (14 h) — LE DERNIER REPLI « master » DE App.jsx S'EN VA.
             Q (commit 2de37825, le 03.09 au matin) a tranché : le repli d'un
@@ -4487,6 +4501,9 @@ function Dispo(props){
       <div className="side-brand"><LogoChip h={44}/>
         <button className="side-close no-print" onClick={()=>setMenuOpen(false)} aria-label="Menü schließen">✕</button></div>
       <nav className="side-nav" id="side-nav" aria-label={tt("Menü")}>
+      {/* 02.10.2026 · Wortlaut 346 : l onglet « Tutorial », en haut, pour chaque profil. */}
+      <button type="button" className="tut-tor no-print" data-anker="menue-tutorial"
+        onClick={()=>{setMenuOpen(false);props.onTutorial&&props.onTutorial(view);}}>🎓 {tt("Tutorial")}</button>
       {/* 30.09.2026 · D5 — LE MENU RENDU : l'ordre vient de `NAVS` (règle ③),
           le repli de l'appareil (règle ②), le chiffre de la file (règle ①) et
           le libellé n'a plus de parenthèse (règle ⑥). Aucune entrée ne
@@ -5559,12 +5576,12 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
     <div className="wm-head"><span className="wm-kw">{tt("KW")} {kw}</span>
       <span className="wm-range">{mon?`${tt(DAYS[0])} ${fmt(mon)} – ${tt(DAYS[6])} ${fmtJahr(sun)}`:""}</span>
       {hasFilter&&<span className="wm-found">{totalMatch} {tt("Treffer")}</span>}</div>
-    <div className="wm-scroll" style={maxH?{maxHeight:maxH+"px"}:undefined}><div className="wm-grid">
+    <div className="wm-scroll" style={maxH?{maxHeight:maxH+"px"}:undefined}><div className="wm-grid" data-anker="wochenplan.raster">
       {days.map(({d,dt},di)=>{const cards=grid[di];
         return(<div key={d} className={"wm-col"+(d>=5?" we":"")+(dt&&isoDay(dt)===todayISO?" today":"")}>
           <div className="wm-dh"><span className="wm-n">{dt?String(dt.getDate()).padStart(2,"0"):""}</span><span className="wm-d">{tt(DAYS_S[d])}</span>{dt&&isoDay(dt)===todayISO&&<span className="wm-today">{tt("Heute")}</span>}</div>
           {cards.map(c=>(
-            <div key={c.bi} className={"wm-card st-"+c.cls} role="button" tabIndex={0}
+            <div key={c.bi} className={"wm-card st-"+c.cls} data-anker="wochenplan.karte" role="button" tabIndex={0}
               onClick={()=>onOpen(c.bi)} onKeyDown={e=>{if(e.key==="Enter")onOpen(c.bi);}}>
               <span className="wm-spine"/>
               {c.multi&&<span className="wm-span">⇥ {tt(DAYS_S[c.from])}–{tt(DAYS_S[c.to])} · {c.durchgehend?tt("durchgehend"):`${c.tage} ${tt("Tage")}`}</span>}
@@ -5580,7 +5597,7 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
                   onClick={e=>{e.stopPropagation();onDelSchicht(c.bi,d);}}>{tt("×")}</button>}
               </div>
               <div className="wm-meta">{c.uhrzeit&&<b>{c.uhrzeit}</b>}{c.uhrzeit&&(c.kunde||c.anr)&&<i className="wm-dot"/>}{c.kunde&&<span className="wm-kunde">{c.kunde}</span>}{c.anr&&<span className="wm-anr">{c.anr}</span>}</div>
-              {c.team.length>0&&<div className="wm-crew">{c.team.map((t,i)=>(
+              {c.team.length>0&&<div className="wm-crew" data-anker="wochenplan.besetzung">{c.team.map((t,i)=>(
                 <div key={i} className="wm-crow"><span className="wm-ava" style={{backgroundImage:wmAva(t.nm||t.fn)}}>{wmInitials(t.nm)}</span>
                   <span className="wm-ci"><b className={t.nm&&t.farbe?"bst-nm-"+t.farbe:""}>{t.nm||tt("(offen)")}</b><em>{t.fn||"—"}</em></span>{t.auto&&<span className="wm-car">🚗</span>}</div>))}</div>}
               {/* Les puces ne portent aucune classe : la seule règle neuve de
@@ -5588,7 +5605,7 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
                   existieren` refuse à juste titre une classe qui ne fait rien. */}
               {c.mat.length>0&&<div className="wm-mat">{c.mat.map((m,i)=>(
                 <span key={i}>🧰 {m.name}{m.text?" · "+m.text:""}</span>))}</div>}
-              <div className="wm-foot">
+              <div className="wm-foot" data-anker="wochenplan.fuss">
                 <span className="wm-ticks"><span className={"wm-tick"+(c.ln?" on":"")}>LN</span><span className={"wm-tick"+(c.re?" on":"")}>RE</span><span className={"wm-tick"+(c.lo?" on":"")}>LO</span></span>
                 <span className={"wm-conf"+(c.names&&c.confd===c.names?" done":"")}>{c.names&&c.confd===c.names?"✓ ":""}{c.confd}/{c.names}</span>
               </div>
@@ -16908,7 +16925,7 @@ function MaGrosseWarnung({data,name,me}){
   </div>);
 }
 
-function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,setConf,msgs,setMsgs,lohn,setStammdaten,toast,onHome,qualis,setQualis,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,setAnwesen,mutiereAnwesen,verf,setVerf,ui,setUi,setUiWieImHaus,viewAs,
+function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,setConf,msgs,setMsgs,lohn,setStammdaten,toast,onHome,onTutorial,qualis,setQualis,lnState,setLnState,ist,setIst,psaq,setPsaq,anwesen,setAnwesen,mutiereAnwesen,verf,setVerf,ui,setUi,setUiWieImHaus,viewAs,
   // 29.09.2026 · Z4 (clause 226) — le constat et la promesse descendent
   // jusqu au telephone : la vue sakra de la Zeiterfassung recompose son
   // Zeitbefund depuis QUATRE magasins, pas deux. null = pas encore lu.
@@ -17124,6 +17141,8 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
       <div className="mahead-l"><LogoChip h={24}/>
         <div><div className="ma-name">{name}</div><div className="ma-sub">Josan-Bahnbetrieb</div></div></div>
       <div className="mahead-r">
+        {/* 02.10.2026 · Wortlaut 346 : l onglet « Tutorial », en haut, pour le Mitarbeiter aussi. */}
+        <button type="button" className="tut-tor no-print" data-anker="ma-tutorial" onClick={()=>onTutorial&&onTutorial(tab)}>🎓 {tt("Tutorial")}</button>
         <select className="lang-sel ma-lang" disabled={nurLesen}
           title={nurLesen?tt(MA_ANSICHT_SPERRWORT):tt("Sprache / Language")} value={me?.sprache||"de"}
           onChange={e=>{if(nurLesen)return sperrHinweis();const v=e.target.value;
@@ -18025,7 +18044,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
             restent : là, le mot est plus court que la date et tout aussi sûr. */}
         <div className="next-top"><span className="next-kick">{dLeft<=0?tt("HEUTE"):dLeft===1?tt("MORGEN"):`${tt(DAYS[(next.start.getDay()+6)%7])} ${dateLabel(next.start)}`} {tt("· NÄCHSTE SCHICHT")}</span>
           <span className="next-count">{fmtCountdown(diff)}</span></div>
-        <div className="next-main"><b>{next.baustelle}</b><span>{next.uhrzeit} · {funktionAnzeige(next.funktion,next.zweitfunktion)}</span></div>
+        <div className="next-main" data-anker="ma-plan-naechste"><b>{next.baustelle}</b><span>{next.uhrzeit} · {funktionAnzeige(next.funktion,next.zweitfunktion)}</span></div>
         {next.tp&&(()=>{const t=treffpunktTeile(next.tp);return(
           <div className="next-psa soft tp-zeile">📍 {t.text}
             {t.url&&<a className="tp-link" href={t.url} target="_blank" rel="noreferrer">🗺 {tt(treffpunktLinkLabel(t.host))}</a>}
@@ -18417,7 +18436,7 @@ function MaStunden({data,name}){
     return Object.values(m).sort((a,b)=>b.mk.localeCompare(a.mk));},[all]);
   return(<div>
     <div className="geld-hero">
-      <div className="gh-l">{tt("NETTO-ARBEITSSTUNDEN")} · {monthLabel(mkNow)}</div>
+      <div className="gh-l" data-anker="ma-stunden-kopf">{tt("NETTO-ARBEITSSTUNDEN")} · {monthLabel(mkNow)}</div>
       <div className="gh-v">{fmtH(mNet)} h</div>
       <div className="gh-m">{monat.length} {tt("Einsätze")} · {tt("Gesamt")} {fmtH(qNet)} h</div>
     </div>
@@ -18668,14 +18687,14 @@ function MaAntraege({antraege,name,setModal,me,data,toast,setLnState,oeffne,zurS
       week={twi>=0?data.weeks[twi]:null} toast={toast} ansicht={bereich} onZurueck={()=>setBereich(null)}/>;}
   return(<div>
     <div className="antr-btns four antr-separated">
-      <button className="kf-entry" onClick={()=>setBereich("kraftstoff")}>⛽<span>{tt("Kraftstoff")}</span></button>
+      <button className="kf-entry" data-anker="ma-antrag-kraftstoff" onClick={()=>setBereich("kraftstoff")}>⛽<span>{tt("Kraftstoff")}</span></button>
       {sakra&&<button className="kf-entry" onClick={()=>setBereich("ln")}>⭐<span>{tt("Leistungsnachweise")}</span></button>}
       {/* Ces quatre-là ouvrent une BOÎTE, les autres mènent à leur propre
           espace : c'est cette différence-là que `kf-entry` peint, et elle
           reste. Ce qui manquait est l'ancre stable — sans elle, une mesure
           écrite sur `.kf-entry` manque exactement ces quatre entrées, en
           silence, et seul « Sonstiger Antrag » se laissait viser. */}
-      <button {...gesperrt} onClick={()=>setModal("urlaub")} data-testid="antrag-urlaub">🏖<span>{tt("Urlaub")}</span></button>
+      <button {...gesperrt} onClick={()=>setModal("urlaub")} data-testid="antrag-urlaub" data-anker="ma-antrag-urlaub">🏖<span>{tt("Urlaub")}</span></button>
       <button {...gesperrt} onClick={()=>setModal("krank")} data-testid="antrag-krank">🤒<span>{tt("Krankmeldung")}</span></button>
       <button {...gesperrt} onClick={()=>setModal("gespraech")} data-testid="antrag-gespraech">💬<span>{tt("Gespräch")}</span></button>
       {/* 05.09.2026 · S37 — le huitième bouton, celui de tout le reste.
@@ -18994,7 +19013,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
       <div className="hint">{tt("Den Notfallkontakt sehen nur Geschäftsführung, Einsatzleitung und Administrator — für den Ernstfall.")}</div></Sec>
     <Sec n="📅" t="MEINE VERFÜGBARKEIT — NÄCHSTE 3 WOCHEN"
       sub="Antippen zum Wechseln: frei → ✚ möchte gern arbeiten → ✕ nicht verfügbar. Die Disposition sieht das live bei der Planung.">
-      <div className="verf-grid">
+      <div className="verf-grid" data-anker="ma-verfuegbarkeit">
         {Array.from({length:21},(_,i)=>{const d=new Date(today0().getTime()+i*86400000);
           const iso=isoDay(d);const v=((verf||{})[me.id]||{})[iso];
           return(<button key={iso} className={"verf-day"+(v==="nein"?" vx":v==="plus"?" vp":"")} {...gesperrt} onClick={()=>cycVerf(iso)}>

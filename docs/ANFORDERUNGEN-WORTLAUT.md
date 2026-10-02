@@ -7398,3 +7398,23 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    02h45. Aujourd'hui la planification s'empile à la verticale ; avec le nombre
    de Baustellen cela fait des colonnes sans fin. À corriger, et à faire passer
    dans la chaîne en cours de préparation.]
+
+« N oublie pas egalement la version dekstop »
+
+[→ (349) LA VERSION DE BUREAU AUSSI. Reçu le 02.10.2026 vers 02h55, juste
+   après la clause 348 et le compte rendu du Tutorial vérifié au téléphone.
+   Ce qui se corrige et se vérifie au téléphone (le plan à l'horizontale, le
+   Tutorial) se vérifie aussi à la largeur du bureau.]
+
+« Remplace avec des noms inventés dtp » « Stp »
+
+[→ (350) LES NOMS DE LA DÉMONSTRATION SONT REMPLACÉS PAR DES NOMS INVENTÉS.
+   Reçu le 02.10.2026 vers 03h00, en réponse à ma question : la démonstration
+   portait cinq noms réels, et le Tutorial y fait s'exercer chaque Mitarbeiter.]
+
+« Deux manques côté Tutorial : Le chapitre du Planungsassistent tombe sur « Für diese Woche ist nichts offen » : la démonstration n'a aucun poste ouvert, je dois en ajouter. Le troisième chapitre de l'Einsatzleiter (Checkliste et Leistungsnachweis) n'est pas écrit. Corrige »
+
+[→ (351) LES DEUX MANQUES DU TUTORIAL SE CORRIGENT. Reçu le 02.10.2026 vers
+   03h05 : des postes ouverts dans la démonstration, pour que « Woche
+   vorschlagen » propose quelqu'un ; et le troisième chapitre de
+   l'Einsatzleiter, Checkliste et Leistungsnachweis.]

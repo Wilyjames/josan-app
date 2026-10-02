@@ -9008,7 +9008,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
  --tinte:${C.ink};
  --linie:${C.line};
  --linie-weich:${C.lineSoft};
- --linie-stark:#E2D9C8;
+ --linie-stark:#E2D9C8;--schleier:rgba(6,12,22,.5);
  --akzent:${C.prim};
  --akzent-weich:${C.primPale};
  --akzent-tinte:#221A08;
@@ -9054,7 +9054,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
  --tinte:#E4EAF2;
  --linie:#28323F;
  --linie-weich:#242E3B;
- --linie-stark:#3A4656;
+ --linie-stark:#3A4656;--schleier:rgba(4,8,14,.62);
  --akzent:${C.primSoft};
  --akzent-weich:#26221A;
  --akzent-tinte:#221A08;
@@ -15953,6 +15953,73 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
 }
 @media print{.pa2{display:none}}
 /* ---- fin P2 PLANUNGSASSISTENT ---- */
+
+/* ---- debut TUTORIAL · Wortlaut 346 et 347 (02.10.2026) ----
+   Le lecteur se pose au-dessus de l ecran reel : quatre panneaux de voile
+   autour de l element montre, un halo, un doigt, et une carte qui porte la
+   phrase. Tout est en position fixed, monte a la racine de l app, hors de
+   tout ancetre transforme. Les mouvements se taisent quand l appareil
+   demande des mouvements reduits : le halo reste, le doigt ne bouge plus. */
+.tut-schleier{position:fixed;z-index:9600;background:var(--schleier)}
+.tut-schleier-voll{left:0;top:0;right:0;bottom:0}
+.tut-halo{position:fixed;z-index:9601;border:3px solid var(--akzent);border-radius:var(--r-s);box-shadow:0 0 0 4px var(--akzent-weich);pointer-events:none;animation:tut-puls 1.6s ease-in-out infinite}
+.tut-halo-frei{border-style:dashed}
+.tut-vitre{position:fixed;z-index:9602;background:transparent}
+.tut-finger{position:fixed;z-index:9603;font-size:34px;line-height:1;pointer-events:none;transform:translate(-20%,10%);animation:tut-tipp 1.4s ease-in-out infinite}
+.tut-finger-wischen{animation-name:tut-wisch}
+.tut-finger-tut{animation-duration:.7s}
+@keyframes tut-puls{0%,100%{box-shadow:0 0 0 4px var(--akzent-weich)}50%{box-shadow:0 0 0 10px var(--akzent-weich)}}
+@keyframes tut-tipp{0%,100%{transform:translate(-20%,40%)}50%{transform:translate(-20%,10%) scale(.9)}}
+@keyframes tut-wisch{0%,100%{transform:translate(40%,10%)}50%{transform:translate(-80%,10%)}}
+@media (prefers-reduced-motion:reduce){.tut-halo,.tut-finger{animation:none}}
+.tut-karte{position:fixed;z-index:9610;left:50%;transform:translateX(-50%);width:min(560px,calc(100% - 24px));display:flex;flex-direction:column;gap:var(--sp-2);
+ padding:var(--sp-4);background:var(--flaeche);color:var(--tinte);border:var(--bd);border-radius:var(--r-m);box-shadow:var(--sh-3);max-height:60vh;overflow-y:auto}
+.tut-karte-unten{bottom:calc(12px + env(safe-area-inset-bottom,0px))}
+.tut-karte-oben{top:calc(12px + env(safe-area-inset-top,0px))}
+.tut-karte-mitte{top:50%;transform:translate(-50%,-50%)}
+.tut-karte-kopf{display:flex;align-items:center;gap:var(--sp-2);min-width:0}
+.tut-kopf{flex:1 1 auto;min-width:min(100%,12ch);margin:0;font-size:var(--fs-md);font-weight:800;color:var(--tx-muted);overflow-wrap:break-word}
+.tut-stand{flex:0 0 auto;font-size:var(--fs-md);font-weight:800;color:var(--tx-muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.tut-rund{flex:0 0 auto;width:var(--tap);height:var(--tap);display:inline-flex;align-items:center;justify-content:center;border:var(--bd);border-radius:50%;background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-lg);cursor:pointer}
+.tut-satz{margin:0;font-size:var(--fs-xl);line-height:1.45;font-weight:700;color:var(--tinte);overflow-wrap:break-word}
+.tut-hinweis{margin:0;font-size:var(--fs-md);line-height:1.5;color:var(--tx-muted);overflow-wrap:break-word}
+.tut-warn{padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);background:var(--st-warn-fl);color:var(--tinte)}
+.tut-gut{padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);background:var(--st-ok-fl);color:var(--tinte);font-weight:800}
+.tut-zwischen{margin:var(--sp-2) 0 0;font-size:var(--fs-md);font-weight:800;color:var(--tx-muted)}
+.tut-liste{margin:0;padding-left:var(--sp-4);font-size:var(--fs-lg);line-height:1.5;color:var(--tinte);overflow-wrap:break-word}
+.tut-akt{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-2)}
+.tut-btn{flex:1 1 auto;min-width:min(100%,9ch);min-height:var(--tap);padding:0 var(--sp-3);border:var(--bd);border-radius:var(--r-s);background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-lg);font-weight:800;cursor:pointer}
+.tut-btn:disabled{opacity:.5;cursor:default}
+.tut-btn-stark{background:var(--akzent);border-color:var(--akzent);color:var(--akzent-tinte)}
+.tut-btn:focus-visible,.tut-rund:focus-visible,.tut-kap:focus-visible,.tut-leiste-b:focus-visible,.tut-tor:focus-visible{outline:none;box-shadow:var(--ring)}
+/* La page d accueil : une feuille sur tout l ecran. */
+.tut-blatt{position:fixed;z-index:9620;left:0;top:0;right:0;bottom:0;display:flex;flex-direction:column;background:var(--flaeche-tief);color:var(--tinte)}
+.tut-blatt-kopf{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2);padding:calc(var(--sp-3) + env(safe-area-inset-top,0px)) var(--sp-4) var(--sp-3);background:var(--flaeche);border-bottom:var(--bd)}
+.tut-blatt-kopf>.tut-btn{flex:0 0 auto}
+.tut-blatt-t{flex:1 1 auto;min-width:min(100%,14ch);margin:0;font-size:var(--fs-2xl);line-height:1.25;font-weight:900;color:var(--tinte);overflow-wrap:break-word}
+.tut-blatt-koerper{flex:1 1 auto;overflow-y:auto;display:flex;flex-direction:column;gap:var(--sp-3);width:min(720px,100%);margin:0 auto;padding:var(--sp-4) var(--sp-4) calc(var(--sp-5) + env(safe-area-inset-bottom,0px))}
+.tut-profil{margin:0;font-size:var(--fs-xl);font-weight:900;color:var(--tinte)}
+.tut-fortschritt{margin:0;font-size:var(--fs-lg);font-weight:800;color:var(--tinte);font-variant-numeric:tabular-nums}
+.tut-gruppe{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.tut-kap-liste{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.tut-kap{display:flex;flex-direction:column;gap:var(--sp-1);min-height:var(--tap);padding:var(--sp-3) var(--sp-4);text-align:left;border:var(--bd);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte);font:inherit;cursor:pointer;min-width:0}
+.tut-kap-hier{border-left:4px solid var(--akzent)}
+.tut-kap-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.tut-kap-t{flex:1 1 auto;min-width:min(100%,14ch);font-size:var(--fs-xl);line-height:1.3;font-weight:900;overflow-wrap:break-word}
+.tut-kap-wozu{font-size:var(--fs-lg);line-height:1.5;color:var(--tx-body);overflow-wrap:break-word}
+.tut-kap-fuss{font-size:var(--fs-md);color:var(--tx-muted);font-variant-numeric:tabular-nums}
+.tut-pille{flex:0 0 auto;padding:2px var(--sp-2);border-radius:var(--r-s);background:var(--st-neutral-fl);color:var(--tinte);font-size:var(--fs-sm);font-weight:800;white-space:nowrap}
+.tut-pille-gesehen,.tut-pille-wiederholt{background:var(--st-ok-fl)}
+/* Le bandeau du monde d exercice, a la place de la barre de demonstration. */
+.tut-leiste{position:sticky;top:0;z-index:9500;display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);padding:calc(var(--sp-2) + env(safe-area-inset-top,0px)) var(--sp-3) var(--sp-2);background:var(--akzent-weich);color:var(--tinte);border-bottom:2px solid var(--akzent)}
+.tut-leiste-t{flex:1 1 auto;min-width:min(100%,18ch);font-size:var(--fs-md);line-height:1.4;font-weight:800;overflow-wrap:break-word}
+.tut-leiste-b{flex:0 0 auto;min-height:var(--tap);padding:0 var(--sp-3);border:var(--bd);border-radius:var(--r-s);background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-md);font-weight:800;cursor:pointer}
+/* L onglet Tutorial, en haut du menu du bureau et dans la tete du Mitarbeiter. */
+.tut-tor{display:flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:var(--tap);padding:0 var(--sp-3);border:1px solid var(--akzent);border-radius:var(--r-s);background:var(--akzent-weich);color:var(--tinte);font:inherit;font-size:var(--fs-lg);font-weight:800;cursor:pointer}
+.side-nav>.tut-tor{width:calc(100% - 2 * var(--sp-3));margin:var(--sp-2) var(--sp-3)}
+.mahead-r>.tut-tor{padding:0 var(--sp-2);font-size:var(--fs-md)}
+@media print{.tut-schleier,.tut-halo,.tut-finger,.tut-karte,.tut-blatt,.tut-leiste,.tut-tor,.tut-vitre{display:none}}
+/* ---- fin TUTORIAL ---- */
 
 /* == LOT-F-M == la liste des travaux et le retour sous une reponse (02.10.2026)
    ===================================================================
