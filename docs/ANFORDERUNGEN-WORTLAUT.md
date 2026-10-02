@@ -7439,3 +7439,10 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    03h35 à la fenêtre 4, qui me l'a rapporté mot pour mot, après ses mesures du
    Josan-Assistent et de l'Unterkunft au téléphone. La bascule reste à la
    fenêtre 1 : ses quatre commits passent par la chaîne.]
+
+« Commit Bascule la chaine 13 en produ on va corriger pluttard »
+
+[→ (355) LA CHAÎNE 13 BASCULE EN PRODUCTION MAINTENANT ; ON CORRIGE PLUS TARD.
+   Reçu le 02.10.2026 vers 04h45, pendant la suite de la chaîne 13. Ordre de
+   Wilfrid : commiter et basculer sans attendre un vert complet ; ce qui
+   rougit se corrige après.]
