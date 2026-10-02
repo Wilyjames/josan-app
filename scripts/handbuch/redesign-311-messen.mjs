@@ -16,6 +16,8 @@
 //   · les cibles sous 44 px au telephone ;
 //   · les mots coupes en leur milieu, par attribution CARACTERE par
 //     caractere (treizieme faute) ;
+//   · les boites plus etroites que leur plus long mot, mesure dans LEUR
+//     police : le texte vertical que le compte de lignes ne voit pas (onzieme faute) ;
 //   · les textes ecrits a la verticale : moins de 60 % de leur rangee et
 //     plus de six lignes (neuvieme faute) ;
 //   · les pastilles fendues (dixieme... premiere faute) ;
@@ -150,6 +152,53 @@ function messen(wurzelAusdruck) {
   }
   out.senkrecht = senk.length;
   out.senkrechtBeispiele = senk.slice(0, 5);
+  // UNE BOITE PLUS ETROITE QUE SON PLUS LONG MOT (onzieme faute, 02.10.2026).
+  //
+  // POURQUOI LA REGLE PRECEDENTE NE SUFFIT PAS, et c est une faute que j ai
+  // payee. `senkrecht` exige DEUX choses a la fois : moins de 60 % de la
+  // rangee ET plus de six lignes. Le 01.10, une variante du Wochenplan rendait
+  // ZERO a tous les criteres et l ecran etait illisible : six noms de chantier
+  // s ecrivaient a la verticale sur QUATRE lignes chacun, dans une boite qui
+  // faisait toute la largeur de son parent. Ni la part de la rangee ni le
+  // compte de lignes ne les voyait. Seul le cliche l a montre, et un instrument
+  // qui a besoin d un cliche pour voir n est pas un instrument.
+  //
+  // CE CRITERE EST ABSOLU ET TYPOGRAPHIQUE. La largeur DISPONIBLE pour le
+  // texte est comparee au plus long morceau INSECABLE, mesure dans la police
+  // de l element lui-meme (ni heritee, ni supposee). Un trait d union est une
+  // occasion de coupure : les morceaux se comptent entre les espaces ET les
+  // traits.
+  //
+  // IL NE PARDONNE PAS `overflow-wrap`. Une regle defensive qui coupe au
+  // milieu d un mot ne corrige pas la boite trop etroite : elle en cache le
+  // debordement et PRODUIT le texte vertical. C est le defaut lui-meme, pas
+  // son remede, et l instrument doit le nommer.
+  //
+  // Un texte qui ne se coupe pas (`nowrap`, `pre`) est hors de ce critere :
+  // il deborde, et c est `ueberlauf` qui le compte deja.
+  const toile = document.createElement("canvas").getContext("2d");
+  const eng = [];
+  for (const e of alle) {
+    const direct = [...e.childNodes].filter((c) => c.nodeType === 3).map((c) => c.nodeValue).join(" ").trim();
+    if (!direct) continue;
+    const st = getComputedStyle(e);
+    if (st.visibility === "hidden" || st.whiteSpace === "nowrap" || st.whiteSpace === "pre") continue;
+    const r = e.getBoundingClientRect();
+    const dispo = r.width - (parseFloat(st.paddingLeft) || 0) - (parseFloat(st.paddingRight) || 0);
+    if (!(dispo > 0)) continue;
+    toile.font = `${st.fontStyle} ${st.fontWeight} ${st.fontSize} ${st.fontFamily}`;
+    let pire = ""; let pireW = 0;
+    for (const mot of direct.split(/[\s -]+/)) {
+      // deux lettres ne tiennent pas une rangee a elles seules : les compter
+      // ferait du bruit sur chaque « de », « et », « zu ».
+      if (mot.length < 3) continue;
+      const w = toile.measureText(mot).width;
+      if (w > pireW) { pireW = w; pire = mot; }
+    }
+    if (pireW > dispo + 1) eng.push(`${name(e).slice(0, 60)} ${dispo.toFixed(0)}px < "${pire.slice(0, 18)}" ${pireW.toFixed(0)}px`);
+  }
+  out.zuEng = eng.length;
+  out.zuEngBeispiele = eng.slice(0, 6);
   // pastilles fendues
   out.pastillesFendues = alle.filter((e) => e.matches(".wchip, .kf-chip") && e.getClientRects().length > 1).length;
   // ancres, boutons pleins, aides permanentes
@@ -233,7 +282,7 @@ async function main() {
         await page.close();
       }
       const [a, c] = laeufe;
-      const schluessel = ["hscroll", "ueberlauf", "doppelRollen", "zieleUnter44", "woerterGeschnitten", "senkrecht", "pastillesFendues", "anker", "btnPrim", "hilfenPermanent"];
+      const schluessel = ["hscroll", "ueberlauf", "doppelRollen", "zieleUnter44", "woerterGeschnitten", "senkrecht", "zuEng", "pastillesFendues", "anker", "btnPrim", "hilfenPermanent"];
       const einig = !!(a && c && !a.fehler && !c.fehler) && schluessel.every((k) => a[k] === c[k]);
       ergebnis.breiten[b.w] = { lauf1: a, lauf2: c, einig };
       console.log(`${ID} ${PHASE} ${b.w}px : ${einig ? "deux mesures concordantes" : "DESACCORD OU ECHEC"}`);
