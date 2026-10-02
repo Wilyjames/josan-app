@@ -127,7 +127,16 @@ export function anomalien(p) {
     // Un seul geste, de navigation, et seulement s'il y a quelque chose à
     // aller voir.
     gesten: m.ausreisser.length ? [{ id: "anomalie_oeffnen", art: "navigation",
-      label: "Statistik öffnen", ziel: { view: "statistik" } }] : [],
+      // LA CIBLE EST UNE VUE QUI EXISTE, et c'est la fenetre 1 qui me l'a
+      // appris sur l'autre verbe : j'avais ecrit `view: "statistik"`, qui ne
+      // designe AUCUN ecran. « STATISTIK » est un nom de GROUPE dans la
+      // navigation, pas une vue. Les vues de cette famille sont `monat`,
+      // `statzuord`, `statkosten` et `kosten` ; une anomalie sur une serie se
+      // regarde dans « Monat & Statistik ». Un geste qui vise une vue
+      // inexistante est un bouton qui ne mene nulle part, et aucun banc de
+      // logique ne le voit : c'est pourquoi celui d'a cote lit desormais la
+      // liste chez son producteur.
+      label: "Statistik öffnen", ziel: { view: "monat" } }] : [],
   };
 }
 
