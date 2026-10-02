@@ -63,8 +63,24 @@ window.__sonde = (wahl) => {
     const s = getComputedStyle(e);
     if (s.visibility === "hidden" || s.display === "none") continue;
 
-    // (1) DEBORDEMENT
-    if (e.scrollWidth > e.clientWidth + 1 && e.clientWidth > 0
+    // (1) DEBORDEMENT.
+    //     02.10.2026 - DEUX FOIS QUE JE ME FAIS PRENDRE PAR LES TABLEAUX. Sur
+    //     le Zahlen-Cockpit, la sonde accusait une rangee : clientWidth = 1,
+    //     scrollWidth = 346. Une rangee de tableau n a pas de boite de
+    //     defilement ; son clientWidth ne decrit RIEN, et le comparer a son
+    //     scrollWidth fabrique un debordement qui n existe pas. La regle vaut
+    //     donc deux gardes : les parties internes d un tableau sortent du
+    //     critere, et pour tout le reste on exige que clientWidth decrive bien
+    //     la boite mesuree, a deux pixels pres du rectangle. Quand les deux
+    //     chiffres se contredisent, c est la mesure qui est fausse, pas l ecran.
+    //     La borne est EXPLIQUABLE et non choisie : clientWidth exclut la
+    //     bordure et la barre de defilement, rien d autre. Une bordure epaisse
+    //     fait quelques pixels, une barre en fait dix-sept : vingt-quatre
+    //     couvrent les deux. Au-dela, les deux chiffres ne parlent pas de la
+    //     meme boite.
+    const mesurable = !e.matches("tr,thead,tbody,tfoot,col,colgroup")
+      && e.clientWidth > 0 && r.width - e.clientWidth <= 24;
+    if (mesurable && e.scrollWidth > e.clientWidth + 1
       && s.overflowX !== "auto" && s.overflowX !== "scroll" && s.overflowX !== "hidden"
       && !imDefileur(e.parentElement)) {
       deborde.push(nom(e) + " " + e.clientWidth + "/" + e.scrollWidth
@@ -136,4 +152,56 @@ window.__sonde = (wahl) => {
     echelle: rangs.slice(0, 24).map(([k, v]) => String(v.px).padStart(5) + "px " + String(v.poids).padStart(3) + "  ." + k),
   };
 };
-"sonde posee";
+// ============================================================
+//  LE BALAYEUR : ouvrir un ecran par son entree de menu, PUIS le mesurer.
+//
+//  DEUX FAUTES PAYEES LE 02.10.2026, et les deux rendaient un faux vert.
+//
+//  ① IL MESURAIT PENDANT LE RENDU. Le Kraftstoff rendait 286 px a la premiere
+//    lecture et 1 336 px une seconde plus tard. Un zero pris sur un ecran a
+//    moitie dessine ne dit rien, et il se lit comme  tout va bien . On attend
+//    donc que la HAUTEUR et le NOMBRE D ELEMENTS ne bougent plus entre deux
+//    releves, puis on mesure DEUX FOIS et on exige l accord : c est la regle
+//    des deux mesures concordantes de la maison.
+//
+//  ② LE VOLET CACHE N ARME PAS requestAnimationFrame. Une attente batie
+//    dessus ne rend jamais la main quand le navigateur est en arriere-plan.
+//    L attente passe par l horloge.
+//
+//  ET IL NE DIT JAMAIS  zero  SUR UN ECRAN QU IL N A PAS LU : moins de
+//  quarante elements, il rend  NON LU  et nomme le fait. Un ecran non lu et un
+//  ecran sans defaut ne sont pas la meme phrase.
+//
+//    await window.__balayer("Kraftstoff")
+// ============================================================
+window.__balayer = async (motif) => {
+  const dors = (ms) => new Promise((r) => setTimeout(r, ms));
+  const c = () => document.querySelector(".content");
+  const signe = () => { const x = c(); return x ? x.scrollHeight + ":" + x.querySelectorAll("*").length : "0:0"; };
+  const b = [...document.querySelectorAll("nav button, .side button, aside button, [class*=side] button")]
+    .find((e) => new RegExp("^" + motif).test((e.innerText || "").replace(/\s+/g, " ").trim()));
+  if (!b) return { ecran: motif, etat: "ENTREE INTROUVABLE" };
+  b.click();
+  let avant = "", stable = 0;
+  for (let i = 0; i < 40; i += 1) {
+    await dors(150);
+    const s = signe();
+    if (s === avant && !/Wird geladen|Lädt/.test((c() || {}).innerText || "")) {
+      stable += 1;
+      if (stable >= 2) break;
+    } else stable = 0;
+    avant = s;
+  }
+  const x = c();
+  if (!x || x.querySelectorAll("*").length < 40) {
+    return { ecran: motif, etat: "NON LU", elements: x ? x.querySelectorAll("*").length : 0 };
+  }
+  if (typeof window.__maskieren === "function") window.__maskieren();
+  const a = window.__sonde();
+  const d = window.__sonde();
+  const accord = ["deborde", "zuEng", "petits", "fendues"].every((k) => a.nb[k] === d.nb[k]) && a.hauteur === d.hauteur;
+  return { ecran: motif, etat: accord ? "deux mesures concordantes" : "DESACCORD",
+    h: a.hauteur, crans: a.crans, ...a.nb,
+    zuEng: a.zuEng.slice(0, 3), deborde: a.deborde.slice(0, 3), petits: a.petits.slice(0, 3) };
+};
+"sonde et balayeur poses";

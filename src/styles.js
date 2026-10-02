@@ -14567,8 +14567,21 @@ input[type=month].inp{width:calc(15ch + 44px)}
    est une occasion de coupure, et le navigateur s en sert : le mot se coupe
    proprement en deux. Le plus long morceau se mesure entre espaces ET traits,
    pas entre espaces seuls. */
+/* 02.10.2026 . LE MINIMUM PASSE DE 96 A 117 PX, ET C EST UNE MESURE.
+   Mon onzieme critere a trouve ma propre regle en faute sur le Kraftstoff :
+   l onglet « Rückzahlungen » recevait une case de 111,66 px, dont 95,66 de
+   place pour le texte une fois les 16 px de rembourrage otes, et le mot en
+   demande 100 dans sa police. Il se coupait en son milieu.
+   Le minimum vaut donc 117 px : 100 pour le mot le plus long mesure, plus ses
+   16 px de rembourrage, arrondi au pixel superieur. Ce n est pas un chiffre
+   choisi, c est celui que le mot exige.
+   CE QUE CELA COUTE, et il faut le dire : dans un cadre de 355 px, trois cases
+   de 117 plus deux pas de 6 font 363, donc la rangee passe a DEUX colonnes et
+   gagne une ligne. Au-dela de 400 px de cadre, les trois reviennent d
+   elles-memes, puisque la grille est en auto-fit. Une ligne de plus vaut mieux
+   qu un mot coupe en deux. */
 @media screen and (max-width:620px){
- .seg2:not(.ln-reiter){display:grid;grid-template-columns:repeat(auto-fit,minmax(96px,1fr));
+ .seg2:not(.ln-reiter){display:grid;grid-template-columns:repeat(auto-fit,minmax(117px,1fr));
   gap:6px;padding:4px}
  .seg2:not(.ln-reiter)>button{min-width:0;white-space:normal;
   padding-left:8px;padding-right:8px;font-size:var(--fs-sm)}
@@ -16275,4 +16288,120 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
    mieux que soixante et onze. Si la reponse est oui, ces lignes restent
    mortes et la mesure explique pourquoi. */
 /* ---- fin UK bis UNTERKUNFT ---- */
+
+/* ============================================================
+   25 . 02.10.2026 - LA LOI DU POUCE ATTEINT ENFIN LES DEPLIANTS.
+
+   LE FAIT. Balayage des ecrans a 375 px : sur les Leistungsnachweise, le
+   depliant " Bereits zugeordnete Boxen anzeigen " rend 25 px de haut. C est
+   une PORTE : on l ouvre du doigt, comme un bouton. Le plancher de la maison
+   est de 44 px.
+
+   POURQUOI PERSONNE NE L AVAIT VU. Un "summary" n est ni un "button" ni un
+   "a[href]" : les sondes qui listent les cibles par ces deux noms ne le voient
+   pas. La maison l avait deja paye une fois (" la loi du pouce ne voit pas les
+   depliants ", 19 px sous un vert a 827 cibles). La sonde d ecran le compte
+   desormais, et elle a retrouve le meme defaut ailleurs.
+
+   LA REGLE. Au telephone, tout depliant du contenu tient le plancher. La
+   hauteur est posee en jeton, et le rembourrage se calcule pour que le texte
+   reste CENTRE dans la cible quelle que soit sa police : la moitie de ce qui
+   manque entre la hauteur de ligne et le plancher, en haut comme en bas.
+   "display:list-item" n est pas touche, donc le triangle d ouverture reste.
+
+   CE QUE CELA COUTE. Chaque depliant sous le plancher gagne la difference.
+   Un seul etait concerne sur les ecrans mesures ; les quarante-cinq de
+   l Unterkunft etaient deja au-dessus, la sonde y comptait zero. Si un ecran
+   en porte beaucoup, il grandira, et c est le prix de la loi.
+
+   AUCUN ACCENT GRAVE.
+   ============================================================ */
+@media screen and (max-width:620px){
+ .content summary{min-height:var(--tap);box-sizing:border-box;
+  padding-top:calc((var(--tap) - 1.45em) / 2);padding-bottom:calc((var(--tap) - 1.45em) / 2)}
+}
+/* ---- fin LA LOI DU POUCE ET LES DEPLIANTS ---- */
+
+/* ============================================================
+   26 . 02.10.2026 - UNE LOI ENONCEE EN ARITHMETIQUE FINIT PAR DERIVER.
+
+   LE FAIT. Dans " Dokumente & Scheine ", la ligne d un homme est une CIBLE :
+   elle porte role="button", elle s ouvre au clic, a Entree et a l Espace, et
+   elle ouvre son dossier. Balayage du 02.10 a 375 px : elle rend 40 px. Le
+   plancher de la maison est 44.
+
+   CE QUI REND CE DEFAUT INTERESSANT : IL AVAIT DEJA ETE CORRIGE. Le
+   10.09.2026, la meme ligne faisait 34 a 40 px et la regle posee alors lui a
+   donne 11 px de rembourrage en haut et en bas. Onze, parce qu a cette date
+   le contenu de la cellule faisait 22 px : 22 plus 22 font 44, le compte etait
+   juste. Depuis, le contenu a maigri, et la somme ne fait plus 44. La regle n
+   a pas change ; ce qu elle additionnait, si.
+
+   LA LECON, et elle vaut au-dela de cette ligne : une loi ne s ecrit pas en
+   arithmetique. " 11 plus 11 font 44 " est vrai un jour et faux le lendemain.
+   " Cette cible fait au moins un pouce " reste vrai toujours. La hauteur est
+   donc posee par le JETON de la maison, sur la cellule, ou "height" vaut
+   minimum par definition pour une cellule de tableau.
+
+   LE REMBOURRAGE DU 10.09 RESTE, et ce n est pas un doublon : il donne sa
+   respiration au texte, il ne porte plus la loi tout seul. Si le contenu
+   maigrit encore, le jeton tient.
+   ============================================================ */
+@media screen and (max-width:620px){
+ .tbl .vw-ma-zeile>td{height:var(--tap)}
+}
+/* ---- fin UNE LOI ENONCEE EN ARITHMETIQUE ---- */
+
+/* ============================================================
+   27 . 02.10.2026 - LA CARTE DU TUTORIAL SE POSAIT SUR LA BARRE DU TELEPHONE.
+
+   Clause 357, Wilfrid : " Le tutorial ne fonctionne pas sur le tel..le
+   tutorial n est pas mobile responsive ". La production est revenue au paquet
+   de 04h14 a cause de cela.
+
+   CE QUI A ETE MESURE, a 375 px, chapitre " Den Wochenplan lesen " de
+   l Einsatzleitung, joue du premier pas au dernier :
+     pas 0   carte en HAUT     12 -> 232    la barre est libre
+     pas 1   carte en BAS     580 -> 800    elle couvre la barre
+     pas 2   carte en BAS     580 -> 800    elle couvre la barre
+     pas 3   carte en BAS     605 -> 800    elle couvre la barre
+     pas 4   carte en BAS     553 -> 800    elle couvre la barre
+     pas 5   carte en BAS     553 -> 800    elle couvre la barre
+     pas 6   carte en BAS     553 -> 800    elle couvre la barre
+     pas 7   carte au MILIEU  250 -> 562    la barre est libre
+   La barre de navigation du telephone (.mobbar) occupe 750 a 812. La carte
+   descendait donc a 800 et mordait CINQUANTE PIXELS dessus, sur six pas sur
+   huit. Elle passe devant, puisqu elle porte 9610 contre 40.
+
+   CE QUE CELA CASSE. La barre du bas porte les trois portes du telephone. Un
+   pas du tutorial qui demande d en toucher une montre une cible que la carte
+   recouvre : on voit le doigt dessine, on ne peut pas l atteindre. Et meme
+   quand le pas ne la demande pas, l ecran du telephone perd sa barre pendant
+   les trois quarts d un chapitre.
+
+   CE QUI N ETAIT PAS EN CAUSE, et il faut le dire pour que personne ne le
+   cherche deux fois : au banc de mesure, sur les huit pas, AUCUN bouton de la
+   carte n etait hors de l ecran, et chacun recevait bien le doigt
+   (elementFromPoint rend le bouton lui-meme). Le chapitre se joue de bout en
+   bout. Ce n est pas une impasse, c est une occultation.
+
+   LE REMEDE, et il emploie le jeton que la maison a deja pose pour cela.
+   --mobbar-raum nomme l encombrement de la barre ; le pied du
+   Baustellenkasten s en sert deja de la meme facon. La carte posee EN BAS se
+   leve donc au-dessus de la barre, zone sure comprise. Elle n est bornee
+   qu a la largeur ou la barre existe (430 px) : au-dela, la barre est cachee
+   et la carte reprend ses 12 px.
+
+   ET LA HAUTEUR EN vh, qui est le second soupcon du document de reprise.
+   60vh compte la hauteur du navigateur BARRE D ADRESSE COMPRISE : sur un vrai
+   telephone, la carte peut donc depasser ce qu on voit, ce qu aucun emulateur
+   ne montre. 60dvh compte ce qui est VISIBLE a l instant. La ligne en vh
+   reste juste en dessous pour les navigateurs qui ignorent dvh : celui qui
+   connait les deux garde la seconde.
+   ============================================================ */
+@media screen and (max-width:430px){
+ .tut-karte-unten{bottom:calc(var(--mobbar-raum) + var(--sp-2) + var(--sicher-unten))}
+}
+.tut-karte{max-height:60dvh}
+/* ---- fin LA CARTE DU TUTORIAL ET LA BARRE DU TELEPHONE ---- */
 `;
