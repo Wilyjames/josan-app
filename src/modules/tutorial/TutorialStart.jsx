@@ -10,14 +10,20 @@
 //  Cette feuille ne joue rien : choisir une carte remet la main à l'hôte, qui
 //  ouvre le monde d'exercice et lance le chapitre.
 // ============================================================
+import { createPortal } from "react-dom";
 import { tt } from "../../i18n.js";
 import { kapitelStand, profilStand } from "../../lib/tutorial/lauf.js";
 
 const STAND_WORT = { offen: "Neu", gesehen: "Gesehen", wiederholt: "Wiederholt" };
 
-export default function TutorialStart({ profilText, kapitel, fortschritt, sicht = null, uebung = false, onKapitel, onSchliessen, onBeenden }) {
+export default function TutorialStart({ profilText, kapitel, weitere = [], fortschritt, sicht = null, uebung = false, onKapitel, onSchliessen, onBeenden }) {
   const liste = Array.isArray(kapitel) ? kapitel : [];
-  const stand = profilStand(fortschritt, liste);
+  // Wortlaut 360 : l'Administrator et la Geschäftsführung voient les chapitres
+  // de TOUS les profils (ils en ont tous les droits) ; le compte porte sur tout
+  // ce que la page montre, jamais sur une liste vide.
+  const gruppen = Array.isArray(weitere) ? weitere.filter((g) => g && g.kapitel && g.kapitel.length) : [];
+  const alle = [...liste, ...gruppen.flatMap((g) => g.kapitel)];
+  const stand = profilStand(fortschritt, alle);
   const hier = sicht ? liste.find((k) => k.sicht === sicht) || null : null;
   const zeilen = (profilText && profilText.zeilen) || [];
 
@@ -35,37 +41,49 @@ export default function TutorialStart({ profilText, kapitel, fortschritt, sicht 
       </button>);
   };
 
-  return (
+  // La feuille se pose sur le CORPS de la page : aucun ancêtre transformé ne
+  // peut plus recadrer sa position fixe (c'est ce qui cachait son titre).
+  return createPortal(
     <div className="tut-blatt" data-anker="tutorial.start" role="dialog" aria-modal="true" aria-label={tt("Tutorial")}>
       <header className="tut-blatt-kopf">
-        <h2 className="tut-blatt-t">{tt("Dein Profil in fünf Minuten")}</h2>
+        <h2 className="tut-blatt-t"><span aria-hidden="true">🎓 </span>{tt("Tutorial")}</h2>
         <button type="button" className="tut-btn" data-anker="tutorial.start-schliessen" onClick={onSchliessen}>{tt("Schließen")}</button>
       </header>
       <div className="tut-blatt-koerper">
+        <p className="tut-leitsatz" data-anker="tutorial.leitsatz">{tt("Dein Profil in fünf Minuten")}</p>
         {profilText ? <p className="tut-profil" data-anker="tutorial.profil">{tt(profilText.name)}</p> : null}
         {zeilen.length ? <ul className="tut-liste tut-beruf" data-anker="tutorial.beruf">{zeilen.map((z) => <li key={z}>{tt(z)}</li>)}</ul> : null}
         <p className="tut-hinweis" data-anker="tutorial.uebungssatz">
           {tt("Jedes Kapitel läuft im Übungsmodus mit Beispieldaten. Nichts wird gespeichert, niemand bekommt eine Meldung.")}
         </p>
-        <p className="tut-fortschritt" data-anker="tutorial.fortschritt">
-          {stand.gemessen ? `${stand.gesehen} / ${stand.von} ${tt("Kapitel gesehen")}`
-            : tt("Dein Fortschritt lässt sich auf diesem Gerät nicht lesen.")}
-        </p>
+        {alle.length ? (
+          <p className="tut-fortschritt" data-anker="tutorial.fortschritt">
+            {stand.gemessen ? `${stand.gesehen} / ${stand.von} ${tt("Kapitel gesehen")}`
+              : tt("Dein Fortschritt lässt sich auf diesem Gerät nicht lesen.")}
+          </p>) : null}
         {hier ? (
           <section className="tut-gruppe">
             <h3 className="tut-zwischen">{tt("Diese Seite erklären")}</h3>
             {karte(hier, "-hier")}
           </section>) : null}
-        <section className="tut-gruppe">
-          <h3 className="tut-zwischen">{tt("Deine Module")}</h3>
-          {liste.length ? <div className="tut-kap-liste">{liste.map((k) => karte(k))}</div>
-            : <p className="tut-hinweis" data-anker="tutorial.leer">{tt("Für dieses Profil werden die Kapitel gerade geschrieben.")}</p>}
-        </section>
+        {liste.length || !gruppen.length ? (
+          <section className="tut-gruppe">
+            <h3 className="tut-zwischen">{tt("Deine Module")}</h3>
+            {liste.length ? <div className="tut-kap-liste">{liste.map((k) => karte(k))}</div>
+              : <p className="tut-leer" data-anker="tutorial.leer">{tt("Für dieses Profil werden die Kapitel gerade geschrieben.")}</p>}
+          </section>) : null}
+        {gruppen.length ? <p className="tut-hinweis" data-anker="tutorial.alle-profile">{tt("Du siehst die Kapitel aller Profile. Jedes läuft in der Rolle seines Profils.")}</p> : null}
+        {gruppen.map((g) => (
+          <section className="tut-gruppe" key={g.profil} data-anker="tutorial.profil-gruppe" data-profil={g.profil}>
+            <h3 className="tut-zwischen">{tt(g.name)}</h3>
+            <div className="tut-kap-liste">{g.kapitel.map((k) => karte(k))}</div>
+          </section>))}
         {uebung ? (
           <div className="tut-akt">
             <button type="button" className="tut-btn" data-anker="tutorial.beenden" onClick={onBeenden}>{tt("Übungsmodus verlassen")}</button>
           </div>) : null}
       </div>
-    </div>
+    </div>,
+    document.body
   );
 }

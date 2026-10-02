@@ -7467,3 +7467,10 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
 
 [→ (359) TOUT SE CORRIGE, PUIS ON DÉPLOIE. Reçu le 02.10.2026 vers 05h20 : le
    Tutorial au téléphone d'abord (clause 357), puis une bascule.]
+
+« Ca c est ce qui est sur le tellephone...c est trop moche et c est figé »
+
+[→ (360) LA PAGE D'ACCUEIL DU TUTORIAL AU TÉLÉPHONE EST TROP LAIDE ET FIGÉE.
+   Reçu le 02.10.2026 vers 05h30, avec la capture : profil Administrator, le
+   titre de la feuille n'est pas visible, « 0 / 0 Kapitel gesehen », aucun
+   chapitre, seul « Schließen ». À corriger avant de déployer.]

@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 02.10.2026 - Wortlaut 340 : Planungsassistent, lots E, F et G (remplacement, comparaison, adresses)
+    "Du siehst die Kapitel aller Profile. Jedes läuft in der Rolle seines Profils.": "Tu vois les chapitres de tous les profils. Chacun se joue dans le rôle de son profil.",
     // 02.10.2026 - Wortlaut 340, lot K : le verbe NOMMER UNE ANOMALIE. Phrases sans nombre et sans nom ; la couche de langue les assemble.
     "Diese Auswertung liegt außerhalb deiner Rechte.": "Cette analyse dépasse tes droits.",
     "Kein einziger Punkt der Reihe ist gelesen.": "Aucun point de la série n'est lu.",
@@ -11598,6 +11600,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 02.10.2026 - Wortlaut 340 : Planungsassistent, lots E, F et G (remplacement, comparaison, adresses)
+    "Du siehst die Kapitel aller Profile. Jedes läuft in der Rolle seines Profils.": "You see the chapters of all profiles. Each one runs in the role of its profile.",
     // 02.10.2026 - Wortlaut 340, lot K : le verbe NOMMER UNE ANOMALIE. Phrases sans nombre et sans nom ; la couche de langue les assemble.
     "Diese Auswertung liegt außerhalb deiner Rechte.": "This analysis is beyond your rights.",
     "Kein einziger Punkt der Reihe ist gelesen.": "Not a single point of the series has been read.",
@@ -23174,6 +23178,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 02.10.2026 - Wortlaut 340 : Planungsassistent, lots E, F et G (remplacement, comparaison, adresses)
+    "Du siehst die Kapitel aller Profile. Jedes läuft in der Rolle seines Profils.": "Tüm profillerin bölümlerini görürsün. Her biri kendi profilinin rolünde çalışır.",
     // 02.10.2026 - Wortlaut 340, lot K : le verbe NOMMER UNE ANOMALIE. Phrases sans nombre et sans nom ; la couche de langue les assemble.
     "Diese Auswertung liegt außerhalb deiner Rechte.": "Bu değerlendirme yetkilerinin dışında.",
     "Kein einziger Punkt der Reihe ist gelesen.": "Serinin tek bir noktası bile okunmadı.",
@@ -34751,6 +34757,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 02.10.2026 - Wortlaut 340 : Planungsassistent, lots E, F et G (remplacement, comparaison, adresses)
+    "Du siehst die Kapitel aller Profile. Jedes läuft in der Rolle seines Profils.": "Widzisz rozdziały wszystkich profili. Każdy działa w roli swojego profilu.",
     // 02.10.2026 - Wortlaut 340, lot K : le verbe NOMMER UNE ANOMALIE. Phrases sans nombre et sans nom ; la couche de langue les assemble.
     "Diese Auswertung liegt außerhalb deiner Rechte.": "Ta analiza wykracza poza Twoje uprawnienia.",
     "Kein einziger Punkt der Reihe ist gelesen.": "Żaden punkt serii nie został odczytany.",
@@ -46334,6 +46342,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 02.10.2026 - Wortlaut 340 : Planungsassistent, lots E, F et G (remplacement, comparaison, adresses)
+    "Du siehst die Kapitel aller Profile. Jedes läuft in der Rolle seines Profils.": "Vezi capitolele tuturor profilurilor. Fiecare rulează în rolul profilului său.",
     // 02.10.2026 - Wortlaut 340, lot K : le verbe NOMMER UNE ANOMALIE. Phrases sans nombre et sans nom ; la couche de langue les assemble.
     "Diese Auswertung liegt außerhalb deiner Rechte.": "Această analiză depășește drepturile tale.",
     "Kein einziger Punkt der Reihe ist gelesen.": "Niciun punct al seriei nu a fost citit.",

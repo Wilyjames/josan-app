@@ -15,6 +15,7 @@
 //  « unterschreiben », « Zeig es mir » montre où l'on signe et ne trace rien.
 // ============================================================
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { createPortal } from "react-dom";
 import { tt } from "../../i18n.js";
 import { vorlesen, vorlesenStoppen, vorlesenVerfuegbar } from "../assistent/stimme.js";
 import { laufStart, laufSchritt, laufStand, laufWeiter, laufZurueck, beweisErbracht } from "../../lib/tutorial/lauf.js";
@@ -50,7 +51,8 @@ const GESTE_BILD = { tippen: "👆", schreiben: "✍️", wischen: "👆", unter
 export default function TutorialSpieler(props) {
   const [lauf, setLauf] = useState(() => laufStart(props.kapitel));
   const schluessel = !lauf || lauf.refus ? "refus" : lauf.fertig ? "ende" : "s" + lauf.index;
-  return <Buehne key={schluessel} {...props} lauf={lauf} setLauf={setLauf} />;
+  // Sur le CORPS de la page : aucun ancêtre transformé ne recadre le voile.
+  return createPortal(<Buehne key={schluessel} {...props} lauf={lauf} setLauf={setLauf} />, document.body);
 }
 
 function Buehne({ kapitel, sprache = "de", onEnde, onAbbruch, lauf, setLauf }) {

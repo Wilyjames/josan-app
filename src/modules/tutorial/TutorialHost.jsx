@@ -18,7 +18,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { tt } from "../../i18n.js";
 import TutorialStart from "./TutorialStart.jsx";
 import TutorialSpieler from "./TutorialSpieler.jsx";
-import { kapitelFuer, kapitelNach, PROFIL_TEXT } from "../../lib/tutorial/kapitel/index.js";
+import { kapitelFuer, kapitelNach, PROFIL_TEXT, PROFILE } from "../../lib/tutorial/kapitel/index.js";
 import { fortschrittLesen, fortschrittMerken } from "../../lib/tutorial/lauf.js";
 import { auftragSetzen, profilVon, sichtAnker, schonAngeboten, angebotenMerken } from "../../lib/tutorial/welt.js";
 import { sitzung, tutorialAuftrag, tutorialBeenden } from "./sitzung.js";
@@ -39,6 +39,9 @@ export function TutorialLeiste({ onUebersicht }) {
   );
 }
 
+/** Qui voit les chapitres de tous les profils : ceux qui en ont tous les droits. */
+const ALLES_SEHEN = ["master", "chefin"];
+
 /** La première fois (concept, 2.2) : seulement là où l'app est la vraie, ou
  *  quand l'adresse le demande pour la vérification. Les mondes de test
  *  n'ouvrent rien d'eux-mêmes : une feuille surgie masquerait leurs écrans. */
@@ -53,6 +56,12 @@ export default function TutorialHost({ session, demoOn, data, offen, sicht = nul
   const auftrag = useMemo(() => tutorialAuftrag(), []);
   const profil = (auftrag && auftrag.profil) || profilVon(session);
   const kapitel = useMemo(() => kapitelFuer(profil), [profil]);
+  // Wortlaut 360 : l'Administrator et la Geschäftsführung ont tous les droits ;
+  // ils voient donc les chapitres de tous les profils, chacun joué dans le rôle
+  // de son profil. Les autres profils ne voient que les leurs.
+  const weitere = useMemo(() => (!auftrag && ALLES_SEHEN.includes(profil)
+    ? PROFILE.filter((p) => p !== profil).map((p) => ({ profil: p, name: PROFIL_TEXT[p].name, kapitel: kapitelFuer(p) })).filter((g) => g.kapitel.length)
+    : []), [auftrag, profil]);
   const [fortschritt, setFortschritt] = useState(() => fortschrittLesen(geraet()));
   const [spielt, setSpielt] = useState(null);
   const gestartet = useRef(false);
@@ -84,13 +93,16 @@ export default function TutorialHost({ session, demoOn, data, offen, sicht = nul
 
   // L'invitation de la première fois, une seule fois par appareil.
   useEffect(() => {
-    if (auftrag || demoOn || !session || !profil || !bereit || !erstesMalHier()) return;
+    // Jamais sur une page sans chapitre : une feuille vide qui surgit n'apprend rien.
+    if (auftrag || demoOn || !session || !profil || !bereit || !(kapitel.length || weitere.length) || !erstesMalHier()) return;
     if (schonAngeboten(geraet()) !== false) return;
     if (angebotenMerken(geraet())) onOeffnen();
-  }, [auftrag, demoOn, session, profil, bereit, onOeffnen]);
+  }, [auftrag, demoOn, session, profil, bereit, kapitel, weitere, onOeffnen]);
 
   const kapitelStarten = (k) => {
-    const ok = auftragSetzen(sitzung(), { profil, kapitel: k.id, von: auftrag ? auftrag.von : (demoOn ? "demo" : "echt") });
+    // Le chapitre se joue dans le rôle de SON profil (celui de la personne, ou
+    // celui du chapitre quand l'Administrator regarde un autre profil).
+    const ok = auftragSetzen(sitzung(), { profil: k.profil || profil, kapitel: k.id, von: auftrag ? auftrag.von : (demoOn ? "demo" : "echt") });
     if (!ok) { if (toast) toast(tt("Der Übungsmodus lässt sich auf diesem Gerät nicht öffnen."), "err"); return; }
     window.location.reload();
   };
@@ -111,7 +123,7 @@ export default function TutorialHost({ session, demoOn, data, offen, sicht = nul
   }
   if (!offen) return null;
   return (
-    <TutorialStart profilText={PROFIL_TEXT[profil] || null} kapitel={kapitel} fortschritt={fortschritt} sicht={sicht}
+    <TutorialStart profilText={PROFIL_TEXT[profil] || null} kapitel={kapitel} weitere={weitere} fortschritt={fortschritt} sicht={sicht}
       uebung={!!auftrag} onKapitel={kapitelStarten} onSchliessen={onSchliessen} onBeenden={tutorialBeenden} />
   );
 }

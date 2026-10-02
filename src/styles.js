@@ -15994,11 +15994,16 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
 .tut-btn:focus-visible,.tut-rund:focus-visible,.tut-kap:focus-visible,.tut-leiste-b:focus-visible,.tut-tor:focus-visible{outline:none;box-shadow:var(--ring)}
 /* La page d accueil : une feuille sur tout l ecran. */
 .tut-blatt{position:fixed;z-index:9620;left:0;top:0;right:0;bottom:0;height:100dvh;display:flex;flex-direction:column;background:var(--flaeche-tief);color:var(--tinte)}
-.tut-blatt-kopf{flex:0 0 auto;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:var(--sp-2);padding:calc(var(--sp-3) + env(safe-area-inset-top,0px)) var(--sp-4) var(--sp-3);background:var(--flaeche);border-bottom:var(--bd)}
+.tut-blatt-kopf{flex:0 0 auto;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:var(--sp-3);box-shadow:var(--sh-1);padding:calc(var(--sp-3) + env(safe-area-inset-top,0px)) var(--sp-4) var(--sp-3);background:var(--flaeche);border-bottom:var(--bd)}
 .tut-blatt-kopf>.tut-btn{flex:0 0 auto}
-.tut-blatt-t{flex:1 1 auto;min-width:min(100%,14ch);margin:0;font-size:var(--fs-2xl);line-height:1.25;font-weight:900;color:var(--tinte);overflow-wrap:break-word}
+.tut-blatt-t{flex:1 1 auto;min-width:0;margin:0;font-size:var(--fs-2xl);line-height:1.25;font-weight:900;color:var(--tinte);overflow-wrap:break-word}
 .tut-blatt-koerper{flex:1 1 auto;overflow-y:auto;display:flex;flex-direction:column;gap:var(--sp-3);width:min(720px,100%);margin:0 auto;padding:var(--sp-4) var(--sp-4) calc(var(--sp-5) + env(safe-area-inset-bottom,0px))}
-.tut-profil{margin:0;font-size:var(--fs-xl);font-weight:900;color:var(--tinte)}
+.tut-leitsatz{margin:0;font-size:var(--fs-md);font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--akzent-tx)}
+.tut-profil{margin:0;font-size:var(--fs-2xl);line-height:1.2;font-weight:900;color:var(--tinte)}
+.tut-beruf{padding:var(--sp-3) var(--sp-4) var(--sp-3) calc(var(--sp-4) + var(--sp-4));border-radius:var(--r-m);background:var(--flaeche);border:var(--bd-soft)}
+.tut-leer{margin:0;padding:var(--sp-4);border-radius:var(--r-m);background:var(--flaeche);border:var(--bd-soft);font-size:var(--fs-lg);line-height:1.5;color:var(--tx-body)}
+.tut-kap{box-shadow:var(--sh-1)}
+.tut-kap:active{background:var(--akzent-weich)}
 .tut-fortschritt{margin:0;font-size:var(--fs-lg);font-weight:800;color:var(--tinte);font-variant-numeric:tabular-nums}
 .tut-gruppe{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
 .tut-kap-liste{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
