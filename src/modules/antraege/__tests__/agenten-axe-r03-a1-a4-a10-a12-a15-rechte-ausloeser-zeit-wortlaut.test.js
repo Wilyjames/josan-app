@@ -53,8 +53,8 @@ import { notificationsRepository, _resetDemo } from "../../notifications/reposit
 import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 import { kraftstoffRepository } from "../../kraftstoff/repository.js";
 
-const BERTAN = { id: "ma-bertan", name: "Bertan Bogazkaya" };
-const FRANCK = { id: "ma-franck", name: "Franck Nami" };
+const BERTIL = { id: "ma-bertil", name: "Bertil Bornemann" };
+const FABIAN = { id: "ma-fabian", name: "Fabian Nack" };
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
@@ -69,7 +69,7 @@ const glocken = (wer) => notificationsRepository.list(
   wer.startsWith("ma:") ? { art: "ma", id: wer.slice(3) }
     : { art: "dispo", drole: wer.slice(6) });
 
-async function beantragt(who = BERTAN, betrag = 300, id = "va-1") {
+async function beantragt(who = BERTIL, betrag = 300, id = "va-1") {
   return sonstigeAntraegeRepository.antragStellen({
     id, mitarbeiterId: who.id, name: who.name, typ: "vorschuss",
     betrag, grund: "Vorschuss auf den naechsten Lohn" });
@@ -103,13 +103,13 @@ describe("R03 · A1 — qui accorde une avance, qui reconnait une perte", () => 
     });
 
   it("le Mitarbeiter voit SA dette, jamais celle d'un autre", async () => {
-    await beantragt(BERTAN, 300, "va-b");
-    await beantragt(FRANCK, 800, "va-f");
+    await beantragt(BERTIL, 300, "va-b");
+    await beantragt(FABIAN, 800, "va-f");
     const antraege = await alle();
-    const meine = antraegeVon(antraege, BERTAN.id);
+    const meine = antraegeVon(antraege, BERTIL.id);
     expect(meine).toHaveLength(1);
     expect(meine[0].betrag).toBe(300);
-    expect(meine.some((a) => a.mitarbeiterId === FRANCK.id),
+    expect(meine.some((a) => a.mitarbeiterId === FABIAN.id),
       "la dette d'un collegue apparait chez lui").toBe(false);
     // Le decideur, lui, voit les deux.
     expect(antraegeFuer(antraege, "chefin")).toHaveLength(2);
@@ -117,10 +117,10 @@ describe("R03 · A1 — qui accorde une avance, qui reconnait une perte", () => 
 
   it("la perte de justificatif ne se reconnait QUE par le Tank-Manager (TEST 58)", async () => {
     const anfrage = await kraftstoffRepository.einreichen({
-      maId: BERTAN.id, name: BERTAN.name, zielAdresse: "Speyer", betragVorschlag: 50 });
+      maId: BERTIL.id, name: BERTIL.name, zielAdresse: "Speyer", betragVorschlag: 50 });
     await kraftstoffRepository.annehmen({
       anfrageId: anfrage.id, betragFreigegeben: 50, notiz: "ok", bearbeiter: "KM" });
-    const u = await kraftstoffRepository.uebersicht(BERTAN.id);
+    const u = await kraftstoffRepository.uebersicht(BERTIL.id);
     const tx = u.anfragen.find((x) => x.id === anfrage.id).transaktion;
     await expect(kraftstoffRepository.belegverlustErfassen(
       { transaktionId: tx.id, grund: "Bon verloren" }, "Lohn", "lohn"))
@@ -132,10 +132,10 @@ describe("R03 · A1 — qui accorde une avance, qui reconnait une perte", () => 
 
   it("l'argent manquant ne se porte au debit QUE par le Kraftstoff-Manager", async () => {
     const anfrage = await kraftstoffRepository.einreichen({
-      maId: BERTAN.id, name: BERTAN.name, zielAdresse: "Speyer", betragVorschlag: 50 });
+      maId: BERTIL.id, name: BERTIL.name, zielAdresse: "Speyer", betragVorschlag: 50 });
     await kraftstoffRepository.annehmen({
       anfrageId: anfrage.id, betragFreigegeben: 50, notiz: "ok", bearbeiter: "KM" });
-    const u = await kraftstoffRepository.uebersicht(BERTAN.id);
+    const u = await kraftstoffRepository.uebersicht(BERTIL.id);
     const tx = u.anfragen.find((x) => x.id === anfrage.id).transaktion;
     await expect(kraftstoffRepository.vorschussFehlend(
       { transaktionId: tx.id, grund: "Schicht entfallen" }, "Lohn", "lohn"))
@@ -176,7 +176,7 @@ describe("R03 · A4 — chaque fait de ce territoire declenche ce qu'il doit", (
     await sonstigeAntraegeRepository.antragBearbeiten({
       id: "va-1", status: "abgelehnt", notiz: "Kasse zu knapp diesen Monat",
       bearbeitetVon: "Chefin", darfEntscheiden: true });
-    const meine = await glocken("ma:" + BERTAN.id);
+    const meine = await glocken("ma:" + BERTIL.id);
     const m = meine.find((x) => x.id === "antrag-entscheid:va-1");
     expect(m, "le demandeur n'apprend pas le refus").toBeTruthy();
     expect(m.text, "le vorschuss tombe encore sans un mot")
@@ -185,7 +185,7 @@ describe("R03 · A4 — chaque fait de ce territoire declenche ce qu'il doit", (
 
   it("ENTREE 115 · la coupe faite entre au Verlauf ET notifie le Mitarbeiter, avec le RESTE",
     async () => {
-      await beantragt(BERTAN, 500);
+      await beantragt(BERTIL, 500);
       await sonstigeAntraegeRepository.antragBearbeiten({
         id: "va-1", status: "genehmigt", notiz: "ok", bearbeitetVon: "Chefin",
         darfEntscheiden: true });
@@ -196,13 +196,13 @@ describe("R03 · A4 — chaque fait de ce territoire declenche ce qu'il doit", (
       expect(e, "« l'acte entre au Verlauf » — il n'y est pas").toBeTruthy();
       expect(e.ref.abgezogen).toBe(300);
       expect(e.grund).toContain("Gehalt 2026-09-15");
-      const m = (await glocken("ma:" + BERTAN.id)).find((x) => x.id === "vorschuss-abzug:va-1");
+      const m = (await glocken("ma:" + BERTIL.id)).find((x) => x.id === "vorschuss-abzug:va-1");
       expect(m, "« le Mitarbeiter est notifié » — il ne l'est pas").toBeTruthy();
       expect(m.text, "ce qu'il RESTE est son argent : il doit le lire").toMatch(/Offen bleiben/);
     });
 
   it("la cloche « abziehen » RESTE tant qu'il reste a couper, et se retire au solde", async () => {
-    await beantragt(BERTAN, 500);
+    await beantragt(BERTIL, 500);
     await sonstigeAntraegeRepository.antragBearbeiten({
       id: "va-1", status: "genehmigt", notiz: "ok", bearbeitetVon: "Chefin", darfEntscheiden: true });
     await sonstigeAntraegeRepository.vorschussAbziehen({
@@ -222,7 +222,7 @@ describe("R03 · A4 — chaque fait de ce territoire declenche ce qu'il doit", (
 describe("R03 · A10 — la dette supprimee, ses cloches et sa trace", () => {
   it("supprimer l'avance retire TOUTES ses cloches, previent l'homme, et garde la trace",
     async () => {
-      await beantragt(BERTAN, 500);
+      await beantragt(BERTIL, 500);
       await sonstigeAntraegeRepository.antragBearbeiten({
         id: "va-1", status: "genehmigt", notiz: "ok", bearbeitetVon: "Chefin",
         darfEntscheiden: true });
@@ -237,7 +237,7 @@ describe("R03 · A10 — la dette supprimee, ses cloches et sa trace", () => {
           || (await glocken("dispo:verwaltung")).some((x) => x.id === id),
         `la cloche ${id} sonne pour une dette qui n'existe plus`).toBe(false);
       // Le demandeur l'apprend — rien ne meurt en silence (famille du n°220).
-      expect((await glocken("ma:" + BERTAN.id)).some((x) => x.id === "antrag-geloescht:va-1"),
+      expect((await glocken("ma:" + BERTIL.id)).some((x) => x.id === "antrag-geloescht:va-1"),
         "l'avance disparait sans un mot chez celui qu'elle concernait").toBe(true);
       // …et la trace SURVIT a l'objet.
       const e = (await verlaufListe("antraege")).find((x) => x.aktion === "antrag_geloescht");
@@ -248,7 +248,7 @@ describe("R03 · A10 — la dette supprimee, ses cloches et sa trace", () => {
 
   it("la paie ne retient plus rien pour une avance supprimee — pas d'orphelin au DATEV",
     async () => {
-      await beantragt(BERTAN, 500);
+      await beantragt(BERTIL, 500);
       await sonstigeAntraegeRepository.antragBearbeiten({
         id: "va-1", status: "genehmigt", notiz: "ok", bearbeitetVon: "Chefin",
         darfEntscheiden: true });
@@ -290,7 +290,7 @@ describe("R03 · A12 + A15(115) — « accordé jusqu'au 15 inclus → le 15 de 
 
   it("A12 · la dette A CHEVAL sur deux mois : chaque mois porte SA tranche, la somme est entiere",
     async () => {
-      await beantragt(BERTAN, 500);
+      await beantragt(BERTIL, 500);
       await sonstigeAntraegeRepository.antragBearbeiten({
         id: "va-1", status: "genehmigt", notiz: "ok", bearbeitetVon: "Chefin",
         darfEntscheiden: true });
@@ -317,24 +317,24 @@ describe("R03 · A15 — entree 25 : la conversation du Tankbeleg, visible et re
   it("le fil est ancre a la transaction, chaque message a SON auteur, et il repart des deux cotes",
     async () => {
       const anfrage = await kraftstoffRepository.einreichen({
-        maId: BERTAN.id, name: BERTAN.name, zielAdresse: "Speyer", betragVorschlag: 50 });
+        maId: BERTIL.id, name: BERTIL.name, zielAdresse: "Speyer", betragVorschlag: 50 });
       await kraftstoffRepository.annehmen({
         anfrageId: anfrage.id, betragFreigegeben: 50, notiz: "ok", bearbeiter: "KM" });
-      const u0 = await kraftstoffRepository.uebersicht(BERTAN.id);
+      const u0 = await kraftstoffRepository.uebersicht(BERTIL.id);
       const tx = u0.anfragen.find((x) => x.id === anfrage.id).transaktion;
 
       await kraftstoffRepository.chatSenden({ transaktionId: tx.id, von: "kraftstoff",
         name: "Wilfrid", text: "Abweichung von 10 EUR — bitte den zweiten Bon nachreichen." });
       // « sa réponse repart vers le Kraftstoff-Manager » — le MA repond.
       await kraftstoffRepository.chatSenden({ transaktionId: tx.id, von: "mitarbeiter",
-        name: BERTAN.name, text: "Ich reiche den zweiten Bon morgen nach." });
+        name: BERTIL.name, text: "Ich reiche den zweiten Bon morgen nach." });
 
-      const u = await kraftstoffRepository.uebersicht(BERTAN.id);
+      const u = await kraftstoffRepository.uebersicht(BERTIL.id);
       const fil = (u.chats || []).filter((c) => c.transaktionId === tx.id);
       expect(fil, "le fil doit porter les DEUX messages").toHaveLength(2);
       expect(fil.map((c) => c.von)).toEqual(["kraftstoff", "mitarbeiter"]);
       expect(fil[0].name).toBe("Wilfrid");
-      expect(fil[1].name).toBe(BERTAN.name);
+      expect(fil[1].name).toBe(BERTIL.name);
       // Le message ENTIER est lisible — pas seulement 120 caracteres de cloche.
       expect(fil[0].text).toBe("Abweichung von 10 EUR — bitte den zweiten Bon nachreichen.");
     });

@@ -2,10 +2,10 @@
 //  TUTORIAL · LES CHAPITRES DE L'EINSATZLEITER. (Wortlaut 346 et 347 ;
 //  concept, section 6.2, lot D.)
 //
-//  Lire le Wochenplan, puis pourvoir un poste avec le Planungsassistent.
-//  Le troisième chapitre du concept (préparer et envoyer la Checkliste et le
-//  Leistungsnachweis) n'est pas encore écrit : ses écrans doivent d'abord
-//  porter leurs ancres dans le monde d'exercice.
+//  Lire le Wochenplan, pourvoir un poste avec le Planungsassistent, puis
+//  préparer la Checkliste depuis la Schicht (Wortlaut 351). Le Leistungs-
+//  nachweis sort des mêmes données ; c'est le LN-Management qui le prépare,
+//  et le chapitre le dit au lieu de montrer un écran que ce profil n'a pas.
 // ============================================================
 const P = "einsatzleiter";
 
@@ -37,5 +37,25 @@ export const KAPITEL_EINSATZLEITER = Object.freeze([
     ],
     merke: ["Nichts wird ohne dein Ja eingetragen.", "Findet der Assistent niemanden, sagt er dir, warum."],
     fehler: ["Ein Vorschlag ist keine Zusage: Die Person muss die Schicht noch bestätigen."],
+  },
+  {
+    id: "el-checkliste", profil: P, modul: "Checkliste", sicht: "plan", minuten: 3,
+    titel: "Checkliste und Leistungsnachweis vorbereiten",
+    wozu: "Die Dokumente der Baustelle füllen sich aus dem Plan. Du prüfst sie, statt sie abzuschreiben.",
+    schritte: [
+      { id: "karte", anker: "wochenplan.karte", geste: "tippen", satz: "Öffne die Schicht mit einem Tipp auf ihre Karte.",
+        beweis: { art: "anker_da", anker: "wochenplan.zelle.zusatz.detail" } },
+      { id: "detail", anker: "wochenplan.zelle.zusatz.detail", geste: "tippen", satz: "„Schicht-Details“ zeigt Kontakte, Hinweise und die Dokumente dieser Schicht.",
+        beweis: { art: "anker_da", anker: "schicht-detail.phasec.checkliste" } },
+      { id: "oeffnen", anker: "schicht-detail.phasec.checkliste", geste: "tippen", satz: "Von hier öffnest du die Baustellen-Checkliste.",
+        beweis: { art: "anker_da", anker: "checkliste.schirm" } },
+      { id: "kopf", anker: "checkliste.kopf", geste: "lesen", satz: "Die Checkliste kennt schon Baustelle und Auftragsnummer. Sie kommt aus dem Plan." },
+      { id: "personal", anker: "checkliste.personal", geste: "lesen", satz: "Das Personal steht schon da. Du trägst es nicht noch einmal ein." },
+      { id: "offen", anker: "checkliste.offen", geste: "lesen", satz: "Was noch fehlt, steht in dieser Liste. Ein leeres Kästchen ist kein OK." },
+      { id: "entwurf", anker: "checkliste.entwurf-speichern", geste: "lesen", satz: "Der Entwurf geht ins Baustellen-Postfach. Von dort wird er unterschrieben und verschickt." },
+    ],
+    merke: ["Checkliste und Leistungsnachweis füllen sich aus derselben Schicht. Pflege zuerst den Plan.",
+      "Den Leistungsnachweis bereitet das LN-Management aus denselben Daten vor."],
+    fehler: ["Ein Dokument von Hand nachzutragen, statt den Plan zu korrigieren: Dann stimmen Plan und Papier nicht mehr überein."],
   },
 ]);

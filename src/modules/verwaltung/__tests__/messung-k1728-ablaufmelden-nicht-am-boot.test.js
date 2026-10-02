@@ -10,9 +10,9 @@
 //  personne n'ait monté `VerwaltungBereich` (le seul site qui appelle
 //  `verwaltungRepository.dokumentAblaufMelden`, cf. son useEffect l. 1449).
 //
-//  `seedeDemoVerwaltung()` pose elle-même un document à J-15 (Daniel,
+//  `seedeDemoVerwaltung()` pose elle-même un document à J-15 (Dorian,
 //  SiPO, warnungTage [30,7] — donc dans la fenêtre du palier 30) et un
-//  document EXPIRÉ (Bertan, BÜP, −10 j) : deux échéances qui DEVRAIENT
+//  document EXPIRÉ (Bertil, BÜP, −10 j) : deux échéances qui DEVRAIENT
 //  sonner si l'alerte partait vraiment « avant expiration », sans dépendre
 //  du regard de quiconque (promesse du Bloc 9, citée par le commentaire de
 //  repository.js l. 923-928).
@@ -30,11 +30,11 @@ const glocken = async () => (await notificationsRepository.list(VERW))
 // l. 1446-1452) — sans cette liste, `dokumentAblaufMelden` ne retrouverait même
 // pas les noms, mais la boîte du magasin (`maDokumente`) resterait la même.
 const MA = [
-  { id: "daniel-hebinger", name: "Daniel Hebinger" },
-  { id: "franck-nami", name: "Franck Nami" },
-  { id: "teddy-noumsi", name: "Teddy Noumsi" },
-  { id: "mesut-akbas", name: "Mesut Akbas" },
-  { id: "bertan-bogazkaya", name: "Bertan Bogazkaya" },
+  { id: "dorian-hellmann", name: "Dorian Hellmann" },
+  { id: "fabian-nack", name: "Fabian Nack" },
+  { id: "timon-neuber", name: "Timon Neuber" },
+  { id: "milan-alder", name: "Milan Alder" },
+  { id: "bertil-bornemann", name: "Bertil Bornemann" },
 ];
 
 beforeEach(() => {

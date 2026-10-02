@@ -134,10 +134,10 @@ describe("S030 · Baustelle déplacée de 35 km", () => {
 
 describe("S031 · fonction d'un Mitarbeiter changée après confirmation", () => {
   it("changer la fonction change le travail : il faut re-confirmer", async () => {
-    const w = woche([baustelle({ team: [["300 SAS", "Teddy Noumsi"]] })]);
-    await bestaetigt(w, "Teddy Noumsi");
+    const w = woche([baustelle({ team: [["300 SAS", "Timon Neuber"]] })]);
+    await bestaetigt(w, "Timon Neuber");
     w.blocks[0].pers[0].perDay[0].funktion = "325 BÜP";
-    const st = await statusVon(w, "Teddy Noumsi");
+    const st = await statusVon(w, "Timon Neuber");
     expect(st.st, "autre fonction = autre PSA, autre responsabilité").toBe("geaendert");
     expect(st.aenderungen.map((a) => a.feld)).toContain("Funktion");
   });

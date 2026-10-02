@@ -51,15 +51,15 @@ describe("Rückgabe mit Foto und Prüfung", () => {
     MEM[MATERIAL_KEY] = {
       inventar: [{ id: "a1", name: "ATWS Test", bestand: 2, mindest: 0, kategorie: "atws" }],
       bewegungen: [{ id: "b1", artikelId: "a1", typ: "ausgabe", baustelle: "Bf Test", menge: 1,
-        empfaenger: "Daniel Hebinger", empfaengerId: "daniel-hebinger", ts: "2026-07-20T08:00:00Z" }],
+        empfaenger: "Dorian Hellmann", empfaengerId: "dorian-hellmann", ts: "2026-07-20T08:00:00Z" }],
       rueckgaben: [], vorschlagEntscheidungen: {},
     };
     const r = await materialRepository.rueckgabeEinreichen({ artikelId: "a1", baustelle: "Bf Test", menge: 1,
-      maId: "daniel-hebinger", maName: "Daniel Hebinger", fotoId: "foto-1", fotoName: "retour.jpg", zustand: "beschaedigt", notiz: "Kabel prüfen" });
+      maId: "dorian-hellmann", maName: "Dorian Hellmann", fotoId: "foto-1", fotoName: "retour.jpg", zustand: "beschaedigt", notiz: "Kabel prüfen" });
     let u = await materialRepository.uebersicht();
     expect(r.status).toBe("pruefung");
     expect(u.bewegungen.filter((b) => b.typ === "rueckgabe")).toHaveLength(0);
-    expect(meinMaterial(u.inventar, u.bewegungen, "Daniel Hebinger")[0].menge).toBe(1);
+    expect(meinMaterial(u.inventar, u.bewegungen, "Dorian Hellmann")[0].menge).toBe(1);
 
     await materialRepository.rueckgabeEntscheiden({ id: r.id, status: "akzeptiert", wer: "Material Manager" });
     await materialRepository.rueckgabeEntscheiden({ id: r.id, status: "akzeptiert", wer: "Material Manager" });
@@ -74,7 +74,7 @@ describe("Rückgabe mit Foto und Prüfung", () => {
       wer:"Material Manager",fotoId:"foto-1",zustand:"beschaedigt",
       vorher:{status:"Rückgabe in Prüfung"},nachher:{status:"im Lager"},
     });
-    expect(meinMaterial(u.inventar, u.bewegungen, "Daniel Hebinger")).toHaveLength(0);
+    expect(meinMaterial(u.inventar, u.bewegungen, "Dorian Hellmann")).toHaveLength(0);
   });
 
   it("refuse une Rückgabe Mitarbeiter sans photo", async () => {
@@ -108,19 +108,19 @@ describe("QR individuel, audit et Übergabe", () => {
   it("active les QR par catégorie et permet au destinataire de confirmer un dépôt", async () => {
     MEM[MATERIAL_KEY]={inventar:[{id:"g",name:"GMSR",bestand:2,kategorie:"signalmittel"}],bewegungen:[],rueckgaben:[],audit:[]};
     await materialRepository.qrEinzelKategorieSetzen("signalmittel",true,"Admin");
-    const b=await materialRepository.bewegungBuchen({artikelId:"g",typ:"ausgabe",baustelle:"Hamburg",menge:1,wer:"Lager",empfaenger:"Daniel",uebergabeArt:"depot",fotoId:"f"});
-    await materialRepository.uebergabeBestaetigen(b.id,"Daniel",{zustand:"gebraucht",notiz:"Koffer vollständig"});
+    const b=await materialRepository.bewegungBuchen({artikelId:"g",typ:"ausgabe",baustelle:"Hamburg",menge:1,wer:"Lager",empfaenger:"Dorian",uebergabeArt:"depot",fotoId:"f"});
+    await materialRepository.uebergabeBestaetigen(b.id,"Dorian",{zustand:"gebraucht",notiz:"Koffer vollständig"});
     const u=await materialRepository.uebersicht();
     expect(u.qrEinzelKategorien.signalmittel).toBe(true);
-    expect(u.bewegungen[0]).toMatchObject({empfangBestaetigt:true,empfangBestaetigtVon:"Daniel",empfangZustand:"gebraucht",empfangNotiz:"Koffer vollständig"});
+    expect(u.bewegungen[0]).toMatchObject({empfangBestaetigt:true,empfangBestaetigtVon:"Dorian",empfangZustand:"gebraucht",empfangNotiz:"Koffer vollständig"});
     const notifs=await notificationsRepository.list({art:"dispo",drole:"material"});
-    expect(notifs.some((n)=>n.typ==="material_uebergabe_bestaetigt"&&n.text.includes("Daniel"))).toBe(true);
+    expect(notifs.some((n)=>n.typ==="material_uebergabe_bestaetigt"&&n.text.includes("Dorian"))).toBe(true);
   });
 
   it("documente une Mitnahme QR du Mitarbeiter et notifie Materialwirtschaft", async () => {
     MEM[MATERIAL_KEY]={inventar:[{id:"g",name:"GMSR",bestand:2,kategorie:"signalmittel",einheit:"Stück"}],bewegungen:[],rueckgaben:[],audit:[]};
     const b=await materialRepository.bewegungBuchen({artikelId:"g",typ:"ausgabe",baustelle:"Hamburg",menge:1,
-      wer:"Daniel Hebinger",empfaenger:"Daniel Hebinger",empfaengerId:"daniel-hebinger",zustand:"einsatzbereit",notiz:"Koffer komplett"});
+      wer:"Dorian Hellmann",empfaenger:"Dorian Hellmann",empfaengerId:"dorian-hellmann",zustand:"einsatzbereit",notiz:"Koffer komplett"});
     expect(b).toMatchObject({zustand:"einsatzbereit",notiz:"Koffer komplett"});
     const notifs=await notificationsRepository.list({art:"dispo",drole:"material"});
     expect(notifs.some((n)=>n.typ==="material_mitgenommen"&&n.text.includes("Hamburg"))).toBe(true);
@@ -320,7 +320,7 @@ describe("Bloc 22 — fehlschlagVerbuchen et candidats automatiques", () => {
   it("échec : matériel de retour au Lager, tout documenté, l'Ausgabe visible, idempotent", async () => {
     const a = await materialRepository.inventarSpeichern({ name: "Blitzleuchte", kategorie: "absperrung", bestand: 5 });
     const aus = await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe",
-      baustelle: "Speyer Bf", menge: 3, wer: "Lager", empfaenger: "Teddy", uebergabeArt: "depot" });
+      baustelle: "Speyer Bf", menge: 3, wer: "Lager", empfaenger: "Timon", uebergabeArt: "depot" });
     await expect(materialRepository.fehlschlagVerbuchen(aus.id, "MM", ""),
       "① le motif est Pflicht").rejects.toThrow(/Grund/);
     const m = await materialRepository.fehlschlagVerbuchen(aus.id, "MM", "Nie abgeholt");
@@ -346,7 +346,7 @@ describe("Bloc 22 — fehlschlagVerbuchen et candidats automatiques", () => {
     const alt = new Date(Date.now() - 20 * 86400000).toISOString();
     const spaeter = new Date(Date.now() - 19 * 86400000).toISOString();
     const bs = (id, extra = {}) => ({ id, artikelId: "a-kand", typ: "ausgabe",
-      uebergabeArt: "depot", baustelle: "T-KAND-" + id, menge: 1, empfaenger: "Teddy",
+      uebergabeArt: "depot", baustelle: "T-KAND-" + id, menge: 1, empfaenger: "Timon",
       ts: alt, ...extra });
     const kand = fehlgeschlageneKandidaten([
       bs("b1"),
@@ -370,13 +370,13 @@ describe("Bloc 19 — anti-double-scan à la réservation", () => {
   it("la MÊME Ausgabe immédiatement re-soumise est refusée ; une différente passe", async () => {
     const a = await materialRepository.inventarSpeichern({ name: "Funkgerät", bestand: 10, mindest: 2, preis: 120 });
     await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe",
-      baustelle: "Speyer Bf", menge: 2, wer: "Lager", empfaenger: "Teddy" });
+      baustelle: "Speyer Bf", menge: 2, wer: "Lager", empfaenger: "Timon" });
     await expect(materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe",
-      baustelle: "Speyer Bf", menge: 2, wer: "Lager", empfaenger: "Teddy" }),
+      baustelle: "Speyer Bf", menge: 2, wer: "Lager", empfaenger: "Timon" }),
       "double appui/scan → refus nommé").rejects.toThrow(/Doppelter Scan/);
     // Une écriture DIFFÉRENTE (autre menge) passe tout de suite.
     const b = await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "ausgabe",
-      baustelle: "Speyer Bf", menge: 3, wer: "Lager", empfaenger: "Teddy" });
+      baustelle: "Speyer Bf", menge: 3, wer: "Lager", empfaenger: "Timon" });
     expect(b.menge).toBe(3);
     // Et la Rückgabe de la même menge n'est pas un double (autre typ).
     const r = await materialRepository.bewegungBuchen({ artikelId: a.id, typ: "rueckgabe",

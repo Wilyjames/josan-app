@@ -2,6 +2,19 @@
 export default {
   "fr": {
     // 02.10.2026 - Wortlaut 340 : Planungsassistent, lots E, F et G (remplacement, comparaison, adresses)
+    "Checkliste und Leistungsnachweis vorbereiten": "Préparer la Checkliste et le Leistungsnachweis",
+    "Die Dokumente der Baustelle füllen sich aus dem Plan. Du prüfst sie, statt sie abzuschreiben.": "Les documents du chantier se remplissent depuis le plan. Tu les vérifies au lieu de les recopier.",
+    "Öffne die Schicht mit einem Tipp auf ihre Karte.": "Ouvre la Schicht d'un toucher sur sa carte, là où elle est affichée.",
+    "„Schicht-Details“ zeigt Kontakte, Hinweise und die Dokumente dieser Schicht.": "« Schicht-Details » montre les contacts, les consignes et les documents liés à cette Schicht.",
+    "Von hier öffnest du die Baustellen-Checkliste.": "C'est d'ici que tu ouvres la Baustellen-Checkliste.",
+    "Die Checkliste kennt schon Baustelle und Auftragsnummer. Sie kommt aus dem Plan.": "La Checkliste connaît déjà la Baustelle et le numéro d'ordre. Elle vient du plan.",
+    "Das Personal steht schon da. Du trägst es nicht noch einmal ein.": "Le personnel est déjà là. Tu ne le saisis pas une seconde fois.",
+    "Was noch fehlt, steht in dieser Liste. Ein leeres Kästchen ist kein OK.": "Ce qui manque encore est dans cette liste. Une case vide n'est pas un OK.",
+    "Der Entwurf geht ins Baustellen-Postfach. Von dort wird er unterschrieben und verschickt.": "Le brouillon part au Baustellen-Postfach. C'est de là qu'il est signé et envoyé.",
+    "Checkliste und Leistungsnachweis füllen sich aus derselben Schicht. Pflege zuerst den Plan.": "Checkliste et Leistungsnachweis se remplissent depuis la même Schicht. Soigne d'abord le plan.",
+    "Den Leistungsnachweis bereitet das LN-Management aus denselben Daten vor.": "Le Leistungsnachweis est préparé par le LN-Management, à partir des mêmes données.",
+    "Ein Dokument von Hand nachzutragen, statt den Plan zu korrigieren: Dann stimmen Plan und Papier nicht mehr überein.": "Compléter un document à la main au lieu de corriger le plan : le plan et le papier ne disent alors plus la même chose.",
+    // 02.10.2026 - Wortlaut 340 : Planungsassistent, lots E, F et G (remplacement, comparaison, adresses)
     "Meine Schicht heute": "Ma Schicht d'aujourd'hui",
     "Du siehst auf einen Blick, wo und wann du heute arbeitest und was noch fehlt.": "Tu vois d'un coup d'œil où et quand tu travailles aujourd'hui, et ce qui manque encore.",
     "Das ist deine Mappe für heute. Sie zeigt nur deine eigene Schicht.": "Voici ton dossier du jour. Il ne montre que ta propre Schicht.",
@@ -11513,6 +11526,19 @@ export default {
   },
   "en": {
     // 02.10.2026 - Wortlaut 340 : Planungsassistent, lots E, F et G (remplacement, comparaison, adresses)
+    "Checkliste und Leistungsnachweis vorbereiten": "Preparing the checklist and the Leistungsnachweis",
+    "Die Dokumente der Baustelle füllen sich aus dem Plan. Du prüfst sie, statt sie abzuschreiben.": "The site documents fill themselves from the plan. You check them instead of copying them.",
+    "Öffne die Schicht mit einem Tipp auf ihre Karte.": "Open the shift with a tap on its card.",
+    "„Schicht-Details“ zeigt Kontakte, Hinweise und die Dokumente dieser Schicht.": "“Schicht-Details” shows contacts, notes and the documents of this shift.",
+    "Von hier öffnest du die Baustellen-Checkliste.": "From here you open the site checklist.",
+    "Die Checkliste kennt schon Baustelle und Auftragsnummer. Sie kommt aus dem Plan.": "The checklist already knows the site and the order number. It comes from the plan.",
+    "Das Personal steht schon da. Du trägst es nicht noch einmal ein.": "The staff is already there. You do not enter it a second time.",
+    "Was noch fehlt, steht in dieser Liste. Ein leeres Kästchen ist kein OK.": "What is still missing is in this list. An empty box is not an OK.",
+    "Der Entwurf geht ins Baustellen-Postfach. Von dort wird er unterschrieben und verschickt.": "The draft goes to the site inbox. From there it is signed and sent.",
+    "Checkliste und Leistungsnachweis füllen sich aus derselben Schicht. Pflege zuerst den Plan.": "Checklist and Leistungsnachweis fill themselves from the same shift. Keep the plan right first.",
+    "Den Leistungsnachweis bereitet das LN-Management aus denselben Daten vor.": "The LN-Management prepares the Leistungsnachweis from the same data.",
+    "Ein Dokument von Hand nachzutragen, statt den Plan zu korrigieren: Dann stimmen Plan und Papier nicht mehr überein.": "Filling in a document by hand instead of correcting the plan: then plan and paper no longer match.",
+    // 02.10.2026 - Wortlaut 340 : Planungsassistent, lots E, F et G (remplacement, comparaison, adresses)
     "Meine Schicht heute": "My shift today",
     "Du siehst auf einen Blick, wo und wann du heute arbeitest und was noch fehlt.": "You see at a glance where and when you work today and what is still missing.",
     "Das ist deine Mappe für heute. Sie zeigt nur deine eigene Schicht.": "This is your folder for today. It shows only your own shift.",
@@ -23003,6 +23029,19 @@ export default {
   },
   "tr": {
     // 02.10.2026 - Wortlaut 340 : Planungsassistent, lots E, F et G (remplacement, comparaison, adresses)
+    "Checkliste und Leistungsnachweis vorbereiten": "Kontrol listesini ve Leistungsnachweis'i hazırlamak",
+    "Die Dokumente der Baustelle füllen sich aus dem Plan. Du prüfst sie, statt sie abzuschreiben.": "Şantiye belgeleri plandan dolar. Onları yeniden yazmak yerine kontrol edersin.",
+    "Öffne die Schicht mit einem Tipp auf ihre Karte.": "Vardiyayı kartına dokunarak aç.",
+    "„Schicht-Details“ zeigt Kontakte, Hinweise und die Dokumente dieser Schicht.": "„Schicht-Details“ bu vardiyanın kişilerini, notlarını ve belgelerini gösterir.",
+    "Von hier öffnest du die Baustellen-Checkliste.": "Şantiye kontrol listesini buradan açarsın.",
+    "Die Checkliste kennt schon Baustelle und Auftragsnummer. Sie kommt aus dem Plan.": "Kontrol listesi şantiyeyi ve sipariş numarasını zaten bilir. Plandan gelir.",
+    "Das Personal steht schon da. Du trägst es nicht noch einmal ein.": "Personel zaten orada. Bir kez daha girmezsin.",
+    "Was noch fehlt, steht in dieser Liste. Ein leeres Kästchen ist kein OK.": "Eksik olanlar bu listededir. Boş bir kutu onay değildir.",
+    "Der Entwurf geht ins Baustellen-Postfach. Von dort wird er unterschrieben und verschickt.": "Taslak şantiye posta kutusuna gider. Oradan imzalanır ve gönderilir.",
+    "Checkliste und Leistungsnachweis füllen sich aus derselben Schicht. Pflege zuerst den Plan.": "Kontrol listesi ve Leistungsnachweis aynı vardiyadan dolar. Önce planı düzgün tut.",
+    "Den Leistungsnachweis bereitet das LN-Management aus denselben Daten vor.": "Leistungsnachweis'i LN-Management aynı verilerden hazırlar.",
+    "Ein Dokument von Hand nachzutragen, statt den Plan zu korrigieren: Dann stimmen Plan und Papier nicht mehr überein.": "Planı düzeltmek yerine bir belgeyi elle tamamlamak: o zaman plan ve kâğıt artık uyuşmaz.",
+    // 02.10.2026 - Wortlaut 340 : Planungsassistent, lots E, F et G (remplacement, comparaison, adresses)
     "Meine Schicht heute": "Bugünkü vardiyam",
     "Du siehst auf einen Blick, wo und wann du heute arbeitest und was noch fehlt.": "Bugün nerede ve ne zaman çalıştığını ve neyin eksik olduğunu bir bakışta görürsün.",
     "Das ist deine Mappe für heute. Sie zeigt nur deine eigene Schicht.": "Bu, bugünkü dosyan. Yalnızca kendi vardiyanı gösterir.",
@@ -23074,7 +23113,7 @@ export default {
     "Du zeichnest „Firmenintern geprüft“.": "„Firmenintern geprüft“ imzasını atarsın.",
     "Du siehst den Stand des Hauses im Cockpit.": "Şirketin durumunu Cockpit'te görürsün.",
     "Du triffst die Entscheidungen, die bei dir liegen.": "Sana ait kararları verirsin.",
-    "Du liest Monat und Statistik.": "Ay ve istatistikleri okursun.",
+    "Du liest Monat und Statistik.": "Ayı ve istatistikleri okursun.",
     "Du erfasst und prüfst die Stunden.": "Saatleri kaydeder ve kontrol edersin.",
     "Du klärst Abweichungen.": "Sapmaları açıklığa kavuşturursun.",
     "Du schließt den Monat ab.": "Ayı kapatırsın.",
@@ -34493,6 +34532,19 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 02.10.2026 - Wortlaut 340 : Planungsassistent, lots E, F et G (remplacement, comparaison, adresses)
+    "Checkliste und Leistungsnachweis vorbereiten": "Przygotowanie listy kontrolnej i Leistungsnachweis",
+    "Die Dokumente der Baustelle füllen sich aus dem Plan. Du prüfst sie, statt sie abzuschreiben.": "Dokumenty budowy wypełniają się z planu. Sprawdzasz je, zamiast przepisywać.",
+    "Öffne die Schicht mit einem Tipp auf ihre Karte.": "Otwórz zmianę dotknięciem jej karty.",
+    "„Schicht-Details“ zeigt Kontakte, Hinweise und die Dokumente dieser Schicht.": "„Schicht-Details” pokazuje kontakty, wskazówki i dokumenty tej zmiany.",
+    "Von hier öffnest du die Baustellen-Checkliste.": "Stąd otwierasz listę kontrolną budowy.",
+    "Die Checkliste kennt schon Baustelle und Auftragsnummer. Sie kommt aus dem Plan.": "Lista kontrolna zna już budowę i numer zlecenia. Pochodzi z planu.",
+    "Das Personal steht schon da. Du trägst es nicht noch einmal ein.": "Personel już tam jest. Nie wpisujesz go drugi raz.",
+    "Was noch fehlt, steht in dieser Liste. Ein leeres Kästchen ist kein OK.": "To, czego jeszcze brakuje, jest na tej liście. Puste pole to nie OK.",
+    "Der Entwurf geht ins Baustellen-Postfach. Von dort wird er unterschrieben und verschickt.": "Szkic trafia do skrzynki budowy. Stamtąd jest podpisywany i wysyłany.",
+    "Checkliste und Leistungsnachweis füllen sich aus derselben Schicht. Pflege zuerst den Plan.": "Lista kontrolna i Leistungsnachweis wypełniają się z tej samej zmiany. Najpierw zadbaj o plan.",
+    "Den Leistungsnachweis bereitet das LN-Management aus denselben Daten vor.": "Leistungsnachweis przygotowuje LN-Management z tych samych danych.",
+    "Ein Dokument von Hand nachzutragen, statt den Plan zu korrigieren: Dann stimmen Plan und Papier nicht mehr überein.": "Uzupełnianie dokumentu ręcznie zamiast poprawienia planu: wtedy plan i papier przestają się zgadzać.",
     // 02.10.2026 - Wortlaut 340 : Planungsassistent, lots E, F et G (remplacement, comparaison, adresses)
     "Meine Schicht heute": "Moja zmiana na dziś",
     "Du siehst auf einen Blick, wo und wann du heute arbeitest und was noch fehlt.": "Widzisz od razu, gdzie i kiedy dziś pracujesz i czego jeszcze brakuje.",
@@ -45990,6 +46042,19 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 02.10.2026 - Wortlaut 340 : Planungsassistent, lots E, F et G (remplacement, comparaison, adresses)
+    "Checkliste und Leistungsnachweis vorbereiten": "Pregătirea listei de verificare și a Leistungsnachweis",
+    "Die Dokumente der Baustelle füllen sich aus dem Plan. Du prüfst sie, statt sie abzuschreiben.": "Documentele șantierului se completează din plan. Le verifici în loc să le copiezi.",
+    "Öffne die Schicht mit einem Tipp auf ihre Karte.": "Deschide tura cu o atingere pe cardul ei.",
+    "„Schicht-Details“ zeigt Kontakte, Hinweise und die Dokumente dieser Schicht.": "„Schicht-Details” arată contactele, indicațiile și documentele acestei ture.",
+    "Von hier öffnest du die Baustellen-Checkliste.": "De aici deschizi lista de verificare a șantierului.",
+    "Die Checkliste kennt schon Baustelle und Auftragsnummer. Sie kommt aus dem Plan.": "Lista de verificare știe deja șantierul și numărul comenzii. Vine din plan.",
+    "Das Personal steht schon da. Du trägst es nicht noch einmal ein.": "Personalul este deja acolo. Nu îl mai introduci încă o dată.",
+    "Was noch fehlt, steht in dieser Liste. Ein leeres Kästchen ist kein OK.": "Ce mai lipsește se află în această listă. O căsuță goală nu este un OK.",
+    "Der Entwurf geht ins Baustellen-Postfach. Von dort wird er unterschrieben und verschickt.": "Ciorna merge în căsuța șantierului. De acolo este semnată și trimisă.",
+    "Checkliste und Leistungsnachweis füllen sich aus derselben Schicht. Pflege zuerst den Plan.": "Lista de verificare și Leistungsnachweis se completează din aceeași tură. Îngrijește mai întâi planul.",
+    "Den Leistungsnachweis bereitet das LN-Management aus denselben Daten vor.": "Leistungsnachweis este pregătit de LN-Management din aceleași date.",
+    "Ein Dokument von Hand nachzutragen, statt den Plan zu korrigieren: Dann stimmen Plan und Papier nicht mehr überein.": "A completa un document de mână în loc să corectezi planul: atunci planul și hârtia nu mai coincid.",
     // 02.10.2026 - Wortlaut 340 : Planungsassistent, lots E, F et G (remplacement, comparaison, adresses)
     "Meine Schicht heute": "Tura mea de azi",
     "Du siehst auf einen Blick, wo und wann du heute arbeitest und was noch fehlt.": "Vezi dintr-o privire unde și când lucrezi azi și ce mai lipsește.",

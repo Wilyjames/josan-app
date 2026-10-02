@@ -29,16 +29,16 @@ afterEach(() => { setVerlaufAkteur(null); setDemo(false); });
 
 describe("chatRepository — les lectures pures sont hors de la file `chat:schreiben`", () => {
   it("nachrichten, bilanz, meineAbteilungsFaeden et abteilungPosteingang reviennent pendant que la file est bloquee", async () => {
-    await chatRepository.senden(FADEN, { text: "vor der Sperre", vonName: "Daniel Hebinger", vonId: "ma-daniel" });
+    await chatRepository.senden(FADEN, { text: "vor der Sperre", vonName: "Dorian Hellmann", vonId: "ma-dorian" });
     let frei;
     const sperre = sSeriell("chat:schreiben", () => new Promise((r) => { frei = r; }));
     try {
       expect(await KURZ(chatRepository.nachrichten(FADEN), 400), "nachrichten").toBe("revenu");
-      expect(await KURZ(chatRepository.bilanz(FADEN, "ma-daniel"), 400), "bilanz").toBe("revenu");
-      expect(await KURZ(chatRepository.meineAbteilungsFaeden({ name: "Daniel Hebinger", michId: "ma-daniel" }), 400), "meineAbteilungsFaeden").toBe("revenu");
+      expect(await KURZ(chatRepository.bilanz(FADEN, "ma-dorian"), 400), "bilanz").toBe("revenu");
+      expect(await KURZ(chatRepository.meineAbteilungsFaeden({ name: "Dorian Hellmann", michId: "ma-dorian" }), 400), "meineAbteilungsFaeden").toBe("revenu");
       expect(await KURZ(chatRepository.abteilungPosteingang({ drole: "chefin", michId: "gf" }), 400), "abteilungPosteingang").toBe("revenu");
       // L ecriture, elle, attend son tour : c est la file qui protege le magasin.
-      const schreibung = chatRepository.senden(FADEN, { text: "hinter der Sperre", vonName: "Daniel Hebinger", vonId: "ma-daniel" });
+      const schreibung = chatRepository.senden(FADEN, { text: "hinter der Sperre", vonName: "Dorian Hellmann", vonId: "ma-dorian" });
       expect(await KURZ(schreibung, 400), "senden reste dans la file").toBe("attend");
       frei();
       await sperre;

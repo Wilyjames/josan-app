@@ -96,25 +96,25 @@ describe("stellungnahme : nommer quelqu'un ne le punit plus", () => {
 
 describe("seed démo", () => {
   const MA = [
-    { id: "daniel-hebinger", name: "Daniel" }, { id: "teddy-noumsi", name: "Teddy" },
-    { id: "franck-nami", name: "Franck" }, { id: "mesut-akbas", name: "Mesut" },
+    { id: "dorian-hellmann", name: "Dorian" }, { id: "timon-neuber", name: "Timon" },
+    { id: "fabian-nack", name: "Fabian" }, { id: "milan-alder", name: "Milan" },
   ];
   beforeEach(() => seedeDemoNotation(MA));
   it("pose une Stellungnahme ouverte avec Verursacher", async () => {
     const { stellungnahmen } = await notationRepository.uebersicht();
     expect(stellungnahmen.filter((s) => s.status === "offen")).toHaveLength(1);
-    expect(stellungnahmen[0].verursacher).toContain("mesut-akbas");
+    expect(stellungnahmen[0].verursacher).toContain("milan-alder");
   });
   it("le Verursacher a une note globale abaissée et une note objective", async () => {
     const { bewertungEreignisse } = await notationRepository.uebersicht();
-    const n = notationFuerMa(bewertungEreignisse, "mesut-akbas");
+    const n = notationFuerMa(bewertungEreignisse, "milan-alder");
     expect(n.objektiv).not.toBeNull();
     expect(n.gesamt).toBeLessThan(n.objektiv); // stellungnahme tire le global plus bas
   });
-  it("Daniel (bonne quote) a une meilleure note objective que Mesut", async () => {
+  it("Dorian (bonne quote) a une meilleure note objective que Milan", async () => {
     const { bewertungEreignisse } = await notationRepository.uebersicht();
-    const d = notationFuerMa(bewertungEreignisse, "daniel-hebinger");
-    const m = notationFuerMa(bewertungEreignisse, "mesut-akbas");
+    const d = notationFuerMa(bewertungEreignisse, "dorian-hellmann");
+    const m = notationFuerMa(bewertungEreignisse, "milan-alder");
     expect(d.objektiv).toBeGreaterThan(m.objektiv);
   });
 });

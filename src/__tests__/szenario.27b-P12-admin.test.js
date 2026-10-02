@@ -32,7 +32,7 @@ import { emptyBlock } from "../lib/woche.js";
 const TAG = "03.08-09.08";
 const MONTAG = new Date("2026-08-03T00:00:00.000Z").toISOString();
 const ADMIN = "Administrator";
-const FRANCK = { id: "ma-franck", name: "Franck Nami" };
+const FABIAN = { id: "ma-fabian", name: "Fabian Nack" };
 
 function macheWoche() {
   const b = emptyBlock();
@@ -42,7 +42,7 @@ function macheWoche() {
     b.days[d] = { ...b.days[d], uhrzeit: "07:00-15:00", kunde: "DB Netz", anr: "A-4711" };
   }
   b.pers = [{ perDay: Array(7).fill(null).map((_, d) => ({
-    funktion: d < 5 ? "150 SA" : "", gemeldet: d < 5 ? FRANCK.name : "",
+    funktion: d < 5 ? "150 SA" : "", gemeldet: d < 5 ? FABIAN.name : "",
     abgerechnet: "", auto: "" })) }];
   return { tag: TAG, monday: MONTAG, blocks: [b] };
 }
@@ -162,7 +162,7 @@ describe("C · Backup vérifié & remise à zéro réversible", () => {
   const mitDaten = async () => {
     await sSet("plan:index", [TAG]);
     await sSet(`plan:week:${TAG}`, macheWoche());
-    await lnRepository.einreichen({ key: `${TAG}|0|0`, fileId: "f-ln", fname: "LN.jpg", wer: FRANCK.name, quelle: "ma" });
+    await lnRepository.einreichen({ key: `${TAG}|0|0`, fileId: "f-ln", fname: "LN.jpg", wer: FABIAN.name, quelle: "ma" });
   };
   it("C1 · la sauvegarde contient les VRAIES données", async () => {
     await mitDaten();
@@ -314,7 +314,7 @@ describe("E · globale Demo (n°68) & Werksreset — Master seul", () => {
     const a = await materialRepository.inventarSpeichern({ name: "ATWS", bestand: 5, kategorie: "ATWS" });
     await materialRepository.bewegungBuchen({
       artikelId: a.id, typ: "ausgabe", baustelle: "Speyer Bf", menge: 1,
-      wer: "Material", empfaenger: FRANCK.name, empfaengerId: FRANCK.id, uebergabeArt: "depot" });
+      wer: "Material", empfaenger: FABIAN.name, empfaengerId: FABIAN.id, uebergabeArt: "depot" });
     await werksReset(ADMIN, "master");
     const mat = await materialRepository.uebersicht();
     expect(mat.inventar.some((x) => x.id === a.id), "l'inventaire RESTE").toBe(true);

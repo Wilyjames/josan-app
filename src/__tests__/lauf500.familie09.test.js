@@ -30,10 +30,10 @@ beforeEach(() => {
 
 // un LN complet et conforme, dont on dérive chaque cas par UNE différence
 const LN = (o = {}) => ({ id: "ln1", zeitraumVon: "2026-08-10", zeitraumBis: "2026-08-14",
-  baustelle: "Kaiserslautern Hbf", anr: "A-4711", unterschrift: "D. Hebinger",
-  personen: ["Anna", "Bertan"], funktionen: ["SAKRA"], stunden: 40, ...o });
+  baustelle: "Kaiserslautern Hbf", anr: "A-4711", unterschrift: "D. Hellmann",
+  personen: ["Anna", "Bertil"], funktionen: ["SAKRA"], stunden: 40, ...o });
 const IST = (o = {}) => ({ baustelle: "Kaiserslautern Hbf", anr: "A-4711",
-  personen: ["Anna", "Bertan"], funktionen: ["SAKRA"], stunden: 40, ...o });
+  personen: ["Anna", "Bertil"], funktionen: ["SAKRA"], stunden: 40, ...o });
 const feld = (r) => r.unterschiede.map((u) => u.feld);
 
 // ============================================================
@@ -55,13 +55,13 @@ describe("S201 · LN correct déposé par Sakra", () => {
 
 describe("S202 · LN déposé sans Sakra dans l'équipe", () => {
   it("l'équipe du LN et celle du terrain se comparent dans LES DEUX SENS", () => {
-    const r = lnPruefscore(LN({ personen: ["Anna"] }), IST({ personen: ["Anna", "Bertan"] }));
+    const r = lnPruefscore(LN({ personen: ["Anna"] }), IST({ personen: ["Anna", "Bertil"] }));
     expect(feld(r)).toContain("team");
     expect(r.unterschiede.find((u) => u.feld === "team").text)
       .toMatch(/1 im Einsatz, nicht im LN/);
   });
   it("quelqu'un de TROP sur le LN se dit aussi — c'est de la facturation en trop", () => {
-    const r = lnPruefscore(LN({ personen: ["Anna", "Bertan", "Fantom"] }), IST());
+    const r = lnPruefscore(LN({ personen: ["Anna", "Bertil", "Fantom"] }), IST());
     expect(r.unterschiede.find((u) => u.feld === "team").text)
       .toMatch(/1 im LN, nicht im Einsatz/);
   });

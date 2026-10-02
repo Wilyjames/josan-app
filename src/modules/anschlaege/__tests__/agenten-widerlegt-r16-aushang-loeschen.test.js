@@ -12,7 +12,7 @@
 //  magasin) :
 //    · anschlaegeRepository.erstellen  — publier l'Aushang ;
 //    · anschlaegeRepository.alsGelesen — les deux signatures « gelesen und
-//      verstanden » de Daniel et de Sakra ;
+//      verstanden » de Dorian et de Sakra ;
 //    · anschlaegeRepository.loeschen   — le retrait, la porte accusee ;
 //    · anschlaegeRepository.lesungen / list — ce que l'ecran relit apres ;
 //    · verlaufListe("anschlaege")      — le journal universel (n°158).
@@ -42,7 +42,7 @@ describe("R16 rejoue · retirer un Aushang : ses signatures et sa trace", () => 
       titel: "PSA-Pflicht", text: "Helm und Warnweste ab sofort Pflicht.",
       zielgruppe: "alle", von: "Disposition", vonRolle: "einsatzleiter",
     });
-    await anschlaegeRepository.alsGelesen({ id: anschlag.id, leserId: "m-daniel", wann: "2026-09-01T07:00:00.000Z" });
+    await anschlaegeRepository.alsGelesen({ id: anschlag.id, leserId: "m-dorian", wann: "2026-09-01T07:00:00.000Z" });
     await anschlaegeRepository.alsGelesen({ id: anschlag.id, leserId: "m-sakra", wann: "2026-09-01T07:12:00.000Z" });
 
     const vorher = await anschlaegeRepository.lesungen();
@@ -57,7 +57,7 @@ describe("R16 rejoue · retirer un Aushang : ses signatures et sa trace", () => 
     const nachher = await anschlaegeRepository.lesungen();
     expect(Object.keys(nachher[anschlag.id] || {}),
       "une signature date un FAIT : elle ne meurt pas avec l'annonce").toHaveLength(2);
-    expect(nachher[anschlag.id]["m-daniel"]).toBe("2026-09-01T07:00:00.000Z");
+    expect(nachher[anschlag.id]["m-dorian"]).toBe("2026-09-01T07:00:00.000Z");
     expect(r.unterschriften).toBe(2);
   });
 
@@ -65,7 +65,7 @@ describe("R16 rejoue · retirer un Aushang : ses signatures et sa trace", () => 
     const { anschlag } = await anschlaegeRepository.erstellen({
       titel: "Betriebsversammlung", text: "Freitag 15:00", von: "Disposition",
     });
-    await anschlaegeRepository.alsGelesen({ id: anschlag.id, leserId: "m-daniel" });
+    await anschlaegeRepository.alsGelesen({ id: anschlag.id, leserId: "m-dorian" });
     await anschlaegeRepository.loeschen({ id: anschlag.id, von: "Vera Klein", vonRolle: "chefin", grund: "Aushang ist veraltet" });
 
     const spuren = (await verlaufListe("anschlaege")).filter(

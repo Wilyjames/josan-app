@@ -104,14 +104,14 @@ describe("migriereBrett — migration legacy", () => {
     { id: "b1", text: "Sicherheitsunterweisung", von: "GF", wichtig: true, ts: "2026-07-01T00:00:00Z" },
     { id: "b2", text: "Sommerfest", von: "GF", wichtig: false, ts: "2026-07-02T00:00:00Z" },
   ];
-  const brettAck = { b1: { daniel: "2026-07-01T08:00:00Z" } };
+  const brettAck = { b1: { dorian: "2026-07-01T08:00:00Z" } };
   it("convertit en Anschläge (Zielgruppe alle) et reporte les accusés", () => {
     const r = migriereBrett(brett, brettAck, { items: [] }, {});
     expect(r.migriert).toBe(2);
     expect(r.items.map((a) => a.id)).toEqual(["b1", "b2"]);
     expect(r.items[0].zielgruppe).toBe(ZIELGRUPPE_ALLE);
     expect(r.items[0].migriert).toBe(true);
-    expect(r.lesungen.b1).toEqual({ daniel: "2026-07-01T08:00:00Z" });
+    expect(r.lesungen.b1).toEqual({ dorian: "2026-07-01T08:00:00Z" });
   });
   it("idempotente : ne réimporte pas un id déjà présent", () => {
     const store = { items: [baueAnschlag({ id: "b1", titel: "x" })] };

@@ -1,7 +1,7 @@
 // Tests du repository verwaltung (backend kv sur la mémoire — même code que la
 // démo/recette) : CRUD Dokumenttypen/Dokumente/Schulungen/Kosten, Urlaub par MA,
 // blocage planbar via la logic, ouverture médicale LOGGÉE (DSGVO), et le seed
-// démo (Bertan non planbar par BÜP expiré, Daniel SiPO à J-15, coûts & Urlaub).
+// démo (Bertil non planbar par BÜP expiré, Dorian SiPO à J-15, coûts & Urlaub).
 import { describe, it, expect, beforeEach } from "vitest";
 import { MEM, setDemo, sSet } from "../../../lib/storage.js";
 import { verwaltungRepository, verwaltungBackend, seedeDemoVerwaltung, VERWALTUNG_KEY,
@@ -206,11 +206,11 @@ describe("PSA & Kleidung — stock EPI + Bestellungen → kosten psa_kleidung", 
 
 describe("seed démo — le banc de recette", () => {
   const MA = [
-    { id: "daniel-hebinger", name: "Daniel Hebinger" },
-    { id: "teddy-noumsi", name: "Teddy Noumsi" },
-    { id: "franck-nami", name: "Franck Nami" },
-    { id: "mesut-akbas", name: "Mesut Akbas" },
-    { id: "bertan-bogazkaya", name: "Bertan Bogazkaya" },
+    { id: "dorian-hellmann", name: "Dorian Hellmann" },
+    { id: "timon-neuber", name: "Timon Neuber" },
+    { id: "fabian-nack", name: "Fabian Nack" },
+    { id: "milan-alder", name: "Milan Alder" },
+    { id: "bertil-bornemann", name: "Bertil Bornemann" },
   ];
   it("seed les 5 collections + funktionen par MA", async () => {
     seedeDemoVerwaltung();
@@ -220,20 +220,20 @@ describe("seed démo — le banc de recette", () => {
     expect(u.schulungen.length).toBeGreaterThanOrEqual(3);
     expect(u.kostenPositionen.length).toBeGreaterThanOrEqual(6);
     expect(Object.keys(u.urlaubKonto)).toHaveLength(5);
-    expect(u.maFunktionen["bertan-bogazkaya"]).toEqual(["325 BÜP"]);
+    expect(u.maFunktionen["bertil-bornemann"]).toEqual(["325 BÜP"]);
   });
-  it("Bertan NON planbar (BÜP-Schein expiré = Voraussetzung {325 BÜP})", async () => {
+  it("Bertil NON planbar (BÜP-Schein expiré = Voraussetzung {325 BÜP})", async () => {
     seedeDemoVerwaltung();
     const u = await verwaltungRepository.uebersicht();
     const g = nichtPlanbar(MA, u.maDokumente, u.dokumentTypen, u.maFunktionen);
-    expect(g.map((x) => x.name)).toContain("Bertan Bogazkaya");
-    expect(g.find((x) => x.id === "bertan-bogazkaya").gruende[0].typName).toMatch(/BÜP/);
+    expect(g.map((x) => x.name)).toContain("Bertil Bornemann");
+    expect(g.find((x) => x.id === "bertil-bornemann").gruende[0].typName).toMatch(/BÜP/);
   });
-  it("Daniel PLANBAR mais son SiPO-Schein läuft ab (fenêtre J-30/J-7)", async () => {
+  it("Dorian PLANBAR mais son SiPO-Schein läuft ab (fenêtre J-30/J-7)", async () => {
     seedeDemoVerwaltung();
     const u = await verwaltungRepository.uebersicht();
     const g = nichtPlanbar(MA, u.maDokumente, u.dokumentTypen, u.maFunktionen);
-    expect(g.map((x) => x.id)).not.toContain("daniel-hebinger");
+    expect(g.map((x) => x.id)).not.toContain("dorian-hellmann");
     const sipo = u.maDokumente.find((d) => d.id === "md-d-sipo");
     const typ = u.dokumentTypen.find((t) => t.id === sipo.typId);
     expect(dokumentStatus(sipo.ablaufAm, typ.warnungTage)).toBe("laeuft_ab");
@@ -463,13 +463,13 @@ describe("Bloc 10 — Urlaubsantrag-Vorlage et verfall du 30.03", () => {
 
   it("uebertragVerfallBuchen : tracé UNE fois — le 2ᵉ appel ne fait RIEN", async () => {
     const r1 = await verwaltungRepository.uebertragVerfallBuchen({
-      jahr: 2026, betroffene: ["Daniel (3)"], akteur: "System" });
+      jahr: 2026, betroffene: ["Dorian (3)"], akteur: "System" });
     expect(r1.schonGebucht).toBe(false);
     const r2 = await verwaltungRepository.uebertragVerfallBuchen({ jahr: 2026 });
     expect(r2.schonGebucht, "jamais exécuté deux fois — marque anti-double").toBe(true);
     const evs = (await verlaufListe("verwaltung")).filter((x) => x.aktion === "urlaub_uebertrag_verfallen");
     expect(evs, "une seule trace pour 2026").toHaveLength(1);
     expect(evs[0].details.jahr).toBe(2026);
-    expect(evs[0].details.betroffene).toEqual(["Daniel (3)"]);
+    expect(evs[0].details.betroffene).toEqual(["Dorian (3)"]);
   });
 });

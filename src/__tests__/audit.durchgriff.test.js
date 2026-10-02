@@ -35,7 +35,7 @@ import { stellungnahmenFuerBaustelle } from "../modules/notation/logic.js";
 
 const TAG = "20.07-26.07";
 const MONTAG = new Date("2026-07-20T00:00:00.000Z").toISOString();
-const MA = { id: "ma-franck", name: "Franck Nami" };
+const MA = { id: "ma-fabian", name: "Fabian Nack" };
 const BAUSTELLE = "Speyer Bf";
 
 /** Une semaine réelle : une Baustelle, deux jours actifs, un Mitarbeiter. */

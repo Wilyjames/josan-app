@@ -37,7 +37,7 @@ function klausel(n) {
 }
 
 const WHO = { art: "dispo", drole: "lohn" };
-const MA = { art: "ma", id: "daniel-hebinger" };
+const MA = { art: "ma", id: "dorian-hellmann" };
 const NOW = new Date("2026-09-03T10:00:00.000Z");
 
 beforeEach(() => {
@@ -110,9 +110,9 @@ describe("R17 · A4 — chaque producteur de notification est recense", () => {
   });
 
   it("A4 ③ — l'avis d'une fabrique nommee arrive REELLEMENT dans la cloche visee", async () => {
-    const avis = ereignisse.schichtZuweisungNotif("daniel-hebinger",
+    const avis = ereignisse.schichtZuweisungNotif("dorian-hellmann",
       { name: "Speyer Bf" }, { weekTag: "2026-09-07", tag: 1 });
-    expect(avis && avis.an, "la fabrique adresse la personne").toBe("ma:daniel-hebinger");
+    expect(avis && avis.an, "la fabrique adresse la personne").toBe("ma:dorian-hellmann");
     await _kvBackend.sende(avis);
     const chezLui = await _kvBackend.list(MA);
     const chezDispo = await _kvBackend.list(WHO);
@@ -307,7 +307,7 @@ describe("R17 · A12 — le bon moment, les echeanciers dates", () => {
   });
 
   it("A12 ⑤ — le snooze repousse d'un nombre d'heures REEL", async () => {
-    await _kvBackend.sende({ id: "a12-5", an: "ma:daniel-hebinger", typ: "schicht_zuweisung",
+    await _kvBackend.sende({ id: "a12-5", an: "ma:dorian-hellmann", typ: "schicht_zuweisung",
       titel: "Schicht", prioritaet: "wichtig", deadline: NOW.toISOString(),
       created_at: NOW.toISOString() });
     await _kvBackend.erinnern(MA, "a12-5", 3);
@@ -481,7 +481,7 @@ describe("R17 · A15 — les charnieres du Wortlaut, lues a la source", () => {
 // ------------------------------------------------------------
 describe("R17 · A8 — la cloche parle la langue du LECTEUR (etalon n163)", () => {
   it("A8 ① — le titre voyage en ALLEMAND et se traduit AU RENDU, jamais apres coup", () => {
-    const avis = ereignisse.schichtZuweisungNotif("daniel-hebinger", { name: "Speyer Bf" }, {});
+    const avis = ereignisse.schichtZuweisungNotif("dorian-hellmann", { name: "Speyer Bf" }, {});
     expect(typeof avis.titel, "le titre est une clef allemande").toBe("string");
     const CENTER = lies("src/modules/notifications/components/NotificationCenter.jsx");
     expect(CENTER, "…et l'ecran la passe par tt() au moment de peindre")
@@ -612,7 +612,7 @@ describe("R17 · TRANSVERSAL — concurrence, integrite, panne, repetition, fron
   });
 
   it("T-integrite — le fait a devoir et sa cloche : jamais l'un sans l'autre", async () => {
-    await _kvBackend.sende({ id: "ti-1", an: "ma:daniel-hebinger", typ: "schicht_zuweisung",
+    await _kvBackend.sende({ id: "ti-1", an: "ma:dorian-hellmann", typ: "schicht_zuweisung",
       titel: "Schicht Speyer", prioritaet: "kritisch", created_at: NOW.toISOString() });
     const [n] = await _kvBackend.list(MA);
     expect(istOffen(n), "le devoir existe").toBe(true);

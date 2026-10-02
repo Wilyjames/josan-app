@@ -40,8 +40,8 @@ async function eineFahrt() {
   await sSet(FAHRG_KEY, { fahrten: [{
     id: "f-1", datum: HEUTE, baustelle: "Speyer Bf", abfahrtOrt: "Lager",
     abfahrtZeit: "05:45", zielOrt: "Speyer Bf", fahrzeugId: null,
-    fahrerId: "ma-fahrer", fahrerName: "Daniel", plaetze: 3,
-    mehrfahrzeugGrund: null, mitfahrer: [{ maId: "ma-mesut", name: "Mesut" }],
+    fahrerId: "ma-fahrer", fahrerName: "Dorian", plaetze: 3,
+    mehrfahrzeugGrund: null, mitfahrer: [{ maId: "ma-milan", name: "Milan" }],
     ts: new Date().toISOString() }] });
   return "f-1";
 }
@@ -51,8 +51,8 @@ describe("① le magasin — un rôle nommé sans droit est refusé à CHAQUE po
   it("einsteigen / aussteigen / aendern / loeschen refusent, rien n'est écrit", async () => {
     await eineFahrt();
     await expect(fahrgemeinschaftRepository.einsteigen("f-1",
-      { maId: "ma-teddy", name: "Teddy", ...OHNE_RECHT }, AKTEUR)).rejects.toThrow(/Schreibrecht/);
-    await expect(fahrgemeinschaftRepository.aussteigen("f-1", "ma-mesut", AKTEUR, OHNE_RECHT))
+      { maId: "ma-timon", name: "Timon", ...OHNE_RECHT }, AKTEUR)).rejects.toThrow(/Schreibrecht/);
+    await expect(fahrgemeinschaftRepository.aussteigen("f-1", "ma-milan", AKTEUR, OHNE_RECHT))
       .rejects.toThrow(/Schreibrecht/);
     await expect(fahrgemeinschaftRepository.aendern("f-1", { abfahrtZeit: "06:00", ...OHNE_RECHT }, AKTEUR))
       .rejects.toThrow(/Schreibrecht/);
@@ -61,7 +61,7 @@ describe("① le magasin — un rôle nommé sans droit est refusé à CHAQUE po
     const f = (await fahrgemeinschaftRepository.liste()).find((x) => x.id === "f-1");
     expect(f, "la Fahrt est toujours là").toBeTruthy();
     expect(f.abfahrtZeit, "rien n'a bougé").toBe("05:45");
-    expect(f.mitfahrer.map((m) => m.maId)).toEqual(["ma-mesut"]);
+    expect(f.mitfahrer.map((m) => m.maId)).toEqual(["ma-milan"]);
   });
 
   it("wiederherstellen refuse aussi — la corbeille n'est pas une porte dérobée", async () => {
@@ -77,11 +77,11 @@ describe("① le magasin — un rôle nommé sans droit est refusé à CHAQUE po
     await eineFahrt();
     // La Verwaltung est la seule que la surcharge laisse écrire.
     await fahrgemeinschaftRepository.einsteigen("f-1",
-      { maId: "ma-teddy", name: "Teddy", rolle: "verwaltung", schreibRechte: ENTZOGEN }, AKTEUR);
+      { maId: "ma-timon", name: "Timon", rolle: "verwaltung", schreibRechte: ENTZOGEN }, AKTEUR);
     // Le doute ne refuse jamais : la machine n'a personne à nommer.
-    await fahrgemeinschaftRepository.aussteigen("f-1", "ma-teddy", AKTEUR);
+    await fahrgemeinschaftRepository.aussteigen("f-1", "ma-timon", AKTEUR);
     const f = (await fahrgemeinschaftRepository.liste()).find((x) => x.id === "f-1");
-    expect(f.mitfahrer.map((m) => m.maId)).toEqual(["ma-mesut"]);
+    expect(f.mitfahrer.map((m) => m.maId)).toEqual(["ma-milan"]);
     expect(f.rolle, "le rôle n'entre pas dans le dossier").toBeUndefined();
     expect(f.schreibRechte).toBeUndefined();
   });
@@ -90,7 +90,7 @@ describe("① le magasin — un rôle nommé sans droit est refusé à CHAQUE po
 // ============================================================
 describe("② l'écran — la surcharge des Stammdaten arrive jusqu'au bouton et jusqu'à la porte", () => {
   const korbInhalt = [{ id: "f-1", datum: HEUTE, baustelle: "Speyer Bf",
-    fahrerName: "Daniel", mitfahrer: [], geloescht: true,
+    fahrerName: "Dorian", mitfahrer: [], geloescht: true,
     deletedAt: "2026-09-10T06:00:00.000Z", geloeschtVon: AKTEUR, geloeschtGrund: "Irrtum" }];
 
   const rendere = async (drole, schreibRechte) => {
@@ -117,7 +117,7 @@ describe("② l'écran — la surcharge des Stammdaten arrive jusqu'au bouton et
     expect(await rendere("einsatzleiter", null)).toMatch(/Wiederherstellen/);
     const html = await rendere("einsatzleiter", ENTZOGEN);
     expect(html, "la surcharge SCHREIBRECHTE est lue par l'écran").not.toMatch(/Wiederherstellen/);
-    expect(html, "la lecture ne change pas").toMatch(/Daniel/);
+    expect(html, "la lecture ne change pas").toMatch(/Dorian/);
   });
 
   it("à la source : les huit écritures de l'écran portent `recht` — aucune porte n'est appelée nue", () => {

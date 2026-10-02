@@ -2,7 +2,7 @@
 //  Test final 10.08 · S-077 — LA CLOCHE DEMANDAIT DE CONFIRMER UNE SCHICHT
 //  DÉJÀ ANNULÉE.
 //
-//  Mesuré en production sur l'écran de Daniel Hebinger, une minute après
+//  Mesuré en production sur l'écran de Dorian Hellmann, une minute après
 //  l'annulation de FINALTEST-BAU-007 (mercredi 12.08). Son PLAN était juste :
 //  pastille STORNIERT, boutons Bestätigen/Ablehnen retirés. Sa CLOCHE portait
 //  les deux lignes, toutes deux dans « ZU ERLEDIGEN » :
@@ -17,7 +17,7 @@ import { veralteteSchichtNotifs, VERALTET_BEI_STORNO, stornoNotifikationen } fro
 import { aktionenFuer } from "../modules/notifications/logic.js";
 
 const ZIEL = { weekTag: "10.08-16.08.26", block: 2, tag: 2 };
-const mk = (id, typ, ziel) => ({ id, typ, an: "ma:daniel-hebinger", ziel: { tab: "plan", ...ziel } });
+const mk = (id, typ, ziel) => ({ id, typ, an: "ma:dorian-hellmann", ziel: { tab: "plan", ...ziel } });
 
 const LISTE = [
   mk("n1", "schicht_zuweisung", ZIEL),                                   // la Schicht annulée
@@ -91,16 +91,16 @@ describe("S-077 · ce qui n'a plus d'objet se retire", () => {
 // ============================================================
 describe("S-077 · le message d'annulation sait où il pointe, et ne s'empile pas", () => {
   const EINS = [
-    { id: "10.08-16.08.26_2_2_0", name: "Daniel Hebinger", baustelle: "FINALTEST-BAU-007" },
+    { id: "10.08-16.08.26_2_2_0", name: "Dorian Hellmann", baustelle: "FINALTEST-BAU-007" },
     { id: "10.08-16.08.26_2_2_1", name: "FINALTEST-MA-04", baustelle: "FINALTEST-BAU-007" },
   ];
-  const IDS = { "Daniel Hebinger": "daniel-hebinger", "FINALTEST-MA-04": "fx12lpp" };
+  const IDS = { "Dorian Hellmann": "dorian-hellmann", "FINALTEST-MA-04": "fx12lpp" };
   const maId = (n) => IDS[n];
   const ZIEL_FEIN = { wi: 1, weekTag: "10.08-16.08.26", block: 2, tag: 2 };
 
   it("⑨ un message par personne planifiée, jamais de diffusion", () => {
     const out = stornoNotifikationen(EINS, "Storniert", maId, null, ZIEL_FEIN);
-    expect(out.map((n) => n.an).sort()).toEqual(["ma:daniel-hebinger", "ma:fx12lpp"]);
+    expect(out.map((n) => n.an).sort()).toEqual(["ma:dorian-hellmann", "ma:fx12lpp"]);
   });
 
   it("⑩ chaque message porte les coordonnées exactes de SA Schicht", () => {
@@ -112,7 +112,7 @@ describe("S-077 · le message d'annulation sait où il pointe, et ne s'empile pa
     const a = stornoNotifikationen(EINS, "Storniert", maId, null, ZIEL_FEIN);
     const b = stornoNotifikationen(EINS, "Storniert", maId, null, ZIEL_FEIN);
     expect(a.map((n) => n.id)).toEqual(b.map((n) => n.id));
-    expect(a[0].id).toBe("baustelle-storniert:daniel-hebinger:10.08-16.08.26:2:2");
+    expect(a[0].id).toBe("baustelle-storniert:dorian-hellmann:10.08-16.08.26:2:2");
   });
 
   it("⑫ une AUTRE Schicht garde son propre message", () => {

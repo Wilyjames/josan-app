@@ -41,14 +41,14 @@ describe("SPUR chat · senden laisse une trace", () => {
   it("un envoi s'inscrit au Verlauf avec son fil, son auteur et son id de message", async () => {
     const r = await chatRepository.senden(FADEN, {
       text: "Treffpunkt morgen 06:00 an der Schranke.",
-      vonName: "Daniel Hebinger", vonId: "ma-daniel" });
+      vonName: "Dorian Hellmann", vonId: "ma-dorian" });
     expect(r.msg, "le message n'a pas ete pose").toBeTruthy();
 
     const e = (await verlaufListe("chat")).find((x) => x.aktion === "nachricht_gesendet");
     expect(e, "l'envoi est passe en silence").toBeTruthy();
     expect(e.ts).toMatch(/^\d{4}-\d{2}-\d{2}T/);
     // n°159 : l'AUTEUR du message est une personne, pas un role ni le systeme.
-    expect(e.akteur).toBe("Daniel Hebinger");
+    expect(e.akteur).toBe("Dorian Hellmann");
     expect(e.ref, "sans reference de fil").toBe(FADEN);
     expect(e.nachher).toBe(r.msg.id);
     expect(e.details.konvId).toBe(FADEN);
@@ -60,7 +60,7 @@ describe("SPUR chat · senden laisse une trace", () => {
 
   it("LE TEXTE NE VA PAS AU JOURNAL — un fil prive reste prive", async () => {
     const geheim = "Kannst du mir 200 Euro leihen bis Freitag?";
-    await chatRepository.senden(FADEN, { text: geheim, vonName: "Daniel Hebinger", vonId: "ma-daniel" });
+    await chatRepository.senden(FADEN, { text: geheim, vonName: "Dorian Hellmann", vonId: "ma-dorian" });
     const journal = JSON.stringify(await verlaufListe("chat"));
     expect(journal, "le message a ete recopie dans le journal universel").not.toContain(geheim);
     expect(journal, "…meme un fragment").not.toContain("200 Euro");
@@ -70,14 +70,14 @@ describe("SPUR chat · senden laisse une trace", () => {
   });
 
   it("un message VIDE n'est pas pose, donc n'ecrit aucune ligne (A5)", async () => {
-    const r = await chatRepository.senden(FADEN, { text: "   ", vonName: "Daniel Hebinger" });
+    const r = await chatRepository.senden(FADEN, { text: "   ", vonName: "Dorian Hellmann" });
     expect(r.leer).toBe(true);
     expect(await verlaufListe("chat")).toEqual([]);
   });
 
   it("Q31 · un rejeu sous la MEME cle d'envoi ne pose ni second message ni seconde ligne", async () => {
-    const msg = { text: "Absperrung ist gestellt.", vonName: "Daniel Hebinger",
-      vonId: "ma-daniel", sendeSchluessel: "envoi-42" };
+    const msg = { text: "Absperrung ist gestellt.", vonName: "Dorian Hellmann",
+      vonId: "ma-dorian", sendeSchluessel: "envoi-42" };
     const a = await chatRepository.senden(FADEN, msg);
     const b = await chatRepository.senden(FADEN, msg);
     expect(b.doppelt, "le rejeu a pose un second message").toBe(true);
@@ -95,7 +95,7 @@ describe("SPUR chat · senden laisse une trace", () => {
 
   it("une piece jointe se voit dans la trace (sans son contenu)", async () => {
     await chatRepository.senden(FADEN, { text: "", dateiName: "Lieferschein.pdf",
-      dateiId: "d-1", vonName: "Daniel Hebinger", vonId: "ma-daniel" });
+      dateiId: "d-1", vonName: "Dorian Hellmann", vonId: "ma-dorian" });
     const e = (await verlaufListe("chat")).find((x) => x.aktion === "nachricht_gesendet");
     expect(e, "un envoi de fichier est passe en silence").toBeTruthy();
     expect(e.details.datei).toBe(true);
@@ -149,9 +149,9 @@ describe("SPUR chat · Q8 — la lecture ne se trace pas", () => {
     await chatRepository.senden(FADEN, { text: "Bis morgen!", vonName: "Anna", vonId: "ma-anna" });
     const vorher = (await verlaufListe("chat")).length;
 
-    await chatRepository.alsGelesen(FADEN, "ma-daniel");
+    await chatRepository.alsGelesen(FADEN, "ma-dorian");
     const store = await sGet(CHAT_KONV_KEY(FADEN), { messages: [] });
-    expect(store.messages[0].gelesenVon, "la quittance n'a pas ete posee").toContain("ma-daniel");
+    expect(store.messages[0].gelesenVon, "la quittance n'a pas ete posee").toContain("ma-dorian");
     expect((await verlaufListe("chat")).length,
       "une lecture a ecrit au Verlauf — Q8 dit le contraire").toBe(vorher);
   });

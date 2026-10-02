@@ -30,20 +30,20 @@ import NotificationCenter from "../components/NotificationCenter.jsx";
 
 // Même adresse et même chemin que les bancs voisins : le backend KV réel,
 // « c'est CE chemin qui tourne en production ».
-const WHO = { art: "ma", id: "daniel-hebinger" };
+const WHO = { art: "ma", id: "dorian-hellmann" };
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
   setDemo(false); // le backend KV, celui qui tourne en production
   _resetDemo && _resetDemo();
-  setVerlaufAkteur({ name: "Daniel Hebinger", rolle: "mitarbeiter" });
+  setVerlaufAkteur({ name: "Dorian Hellmann", rolle: "mitarbeiter" });
 });
 
 const eintraege = async (aktion) =>
   (await verlaufListe("notifications")).filter((e) => e.aktion === aktion);
 
 const sende = () => _kvBackend.sende({
-  an: "ma:daniel-hebinger", typ: "dokument_laeuft_ab", prioritaet: "kritisch",
+  an: "ma:dorian-hellmann", typ: "dokument_laeuft_ab", prioritaet: "kritisch",
   id: "dok:1", titel: "Dokument läuft ab", text: "Führerschein",
 });
 const hole = async () => (await _kvBackend.list(WHO)).find((n) => n.id === "dok:1");
@@ -72,7 +72,7 @@ describe("NOTIFICATIONS · R6 ② — markUngelesen : la lecture se défait", ()
     expect(e, "défaire une lecture ne laisse aucune trace").toBeTruthy();
     expect(e.ref).toBe("dok:1");
     expect(e.grund).toBe("Falsche Glocke geöffnet");
-    expect(e.details.empfaenger).toBe("ma:daniel-hebinger");
+    expect(e.details.empfaenger).toBe("ma:dorian-hellmann");
     // §1 : ancien → nouveau. Les deux états du sidecar, pas le patch seul.
     expect(JSON.parse(e.vorher).g, "l'avant porte la date qui était posée").toBeTruthy();
     expect(JSON.parse(e.nachher).g).toBe(null);

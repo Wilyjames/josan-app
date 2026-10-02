@@ -53,42 +53,42 @@ const R = (o) => ({ id: o.id, typ: "rueckgabe", artikelId: "art-1", baustelle: "
 
 describe("n°157 · UNIT — mon registre porte les deux sens", () => {
   it("① ce qui me charge y est (le cas d'avant, qui doit rester)", () => {
-    const bw = [A({ id: "a1", empfaenger: "Teddy", ts: "2026-08-14T08:00:00Z" })];
-    expect(meinVerlauf(bw, [], { maName: "Teddy" }).map((b) => b.id)).toEqual(["a1"]);
+    const bw = [A({ id: "a1", empfaenger: "Timon", ts: "2026-08-14T08:00:00Z" })];
+    expect(meinVerlauf(bw, [], { maName: "Timon" }).map((b) => b.id)).toEqual(["a1"]);
   });
 
   it("② un STORNO inscrit par la Disposition me décharge — et se voit chez moi", () => {
     const bw = [
-      A({ id: "a1", empfaenger: "Teddy", ts: "2026-08-14T08:00:00Z" }),
+      A({ id: "a1", empfaenger: "Timon", ts: "2026-08-14T08:00:00Z" }),
       R({ id: "r1", stornoVon: "a1", ts: "2026-08-14T09:00:00Z" }),
     ];
-    const v = meinVerlauf(bw, [], { maName: "Teddy" });
+    const v = meinVerlauf(bw, [], { maName: "Timon" });
     expect(v.map((b) => b.id), "la décharge manque dans le registre").toContain("r1");
     expect(v[0].id, "le plus récent d'abord").toBe("r1");
   });
 
   it("③ idem pour un FEHLSCHLAG et pour une ANNAHME refusée", () => {
     const bw = [
-      A({ id: "a1", empfaenger: "Teddy", ts: "2026-08-14T08:00:00Z" }),
-      A({ id: "a2", empfaenger: "Teddy", ts: "2026-08-14T08:30:00Z" }),
+      A({ id: "a1", empfaenger: "Timon", ts: "2026-08-14T08:00:00Z" }),
+      A({ id: "a2", empfaenger: "Timon", ts: "2026-08-14T08:30:00Z" }),
       R({ id: "r1", fehlschlagVon: "a1", wer: "System", ts: "2026-08-14T09:00:00Z" }),
       R({ id: "r2", annahmeVon: "a2", ts: "2026-08-14T09:30:00Z" }),
     ];
-    const ids = meinVerlauf(bw, [], { maName: "Teddy" }).map((b) => b.id);
+    const ids = meinVerlauf(bw, [], { maName: "Timon" }).map((b) => b.id);
     expect(ids).toContain("r1");
     expect(ids).toContain("r2");
   });
 
   it("④ la décharge d'un COLLÈGUE ne fuit pas chez moi", () => {
     const bw = [
-      A({ id: "a1", empfaenger: "Teddy", ts: "2026-08-14T08:00:00Z" }),
+      A({ id: "a1", empfaenger: "Timon", ts: "2026-08-14T08:00:00Z" }),
       A({ id: "a9", empfaenger: "Alex", ts: "2026-08-14T08:10:00Z" }),
       R({ id: "r9", stornoVon: "a9", ts: "2026-08-14T09:10:00Z" }),
     ];
-    const ids = meinVerlauf(bw, [], { maName: "Teddy" }).map((b) => b.id);
+    const ids = meinVerlauf(bw, [], { maName: "Timon" }).map((b) => b.id);
     expect(ids).toContain("a1");
-    expect(ids, "le storno d'Alex apparaît chez Teddy").not.toContain("r9");
-    expect(ids, "l'Ausgabe d'Alex apparaît chez Teddy").not.toContain("a9");
+    expect(ids, "le storno d'Alex apparaît chez Timon").not.toContain("r9");
+    expect(ids, "l'Ausgabe d'Alex apparaît chez Timon").not.toContain("a9");
   });
 
   // ============================================================
@@ -102,7 +102,7 @@ describe("n°157 · UNIT — mon registre porte les deux sens", () => {
   //  rejoue la position dans l'ordre et sait qui chaque retour décharge.
   //
   //  DEPUIS, LA PHRASE CONTREDISAIT L'EN-TÊTE DE CE BANC. Mesuré sur CE
-  //  FIXTURE MÊME : après `rx`, `meinMaterial("Teddy")` rend `[]` — le bandeau
+  //  FIXTURE MÊME : après `rx`, `meinMaterial("Timon")` rend `[]` — le bandeau
   //  dit déjà « ✓ Alles zurückgegeben ». Garder `rx` hors du registre, c'est
   //  reconstituer exactement l'écran de TEST 4 que ce défaut existe pour faire
   //  disparaître : « les deux moitiés vraies séparément et qui se
@@ -117,12 +117,12 @@ describe("n°157 · UNIT — mon registre porte les deux sens", () => {
   // ============================================================
   it("⑤ une Rückgabe libre me décharge SI je porte — et alors elle est dans mon registre", () => {
     const bw = [
-      A({ id: "a1", empfaenger: "Teddy", ts: "2026-08-14T08:00:00Z" }),
+      A({ id: "a1", empfaenger: "Timon", ts: "2026-08-14T08:00:00Z" }),
       R({ id: "rx", ts: "2026-08-14T09:00:00Z" }), // aucun lien : ni storno, ni fehlschlag
     ];
     const inv = [{ id: "art-1", name: "Kegel", standort: "Lager", kategorie: "absperrung" }];
-    expect(meinMaterial(inv, bw, "Teddy"), "le solde le dit déjà déchargé (n°295)").toEqual([]);
-    expect(meinVerlauf(bw, [], { maName: "Teddy" }).map((b) => b.id),
+    expect(meinMaterial(inv, bw, "Timon"), "le solde le dit déjà déchargé (n°295)").toEqual([]);
+    expect(meinVerlauf(bw, [], { maName: "Timon" }).map((b) => b.id),
       "alors le registre le dit aussi — les deux moitiés d'un même écran (n°296)")
       .toEqual(["rx", "a1"]);
   });
@@ -130,22 +130,22 @@ describe("n°157 · UNIT — mon registre porte les deux sens", () => {
   it("⑤ bis LA FUITE RESTE INTERDITE — une reprise qui ne me décharge pas n'entre pas", () => {
     // Ailleurs : autre Baustelle, autre article. Aucun rejeu ne peut m'y voir.
     const bw = [
-      A({ id: "a1", empfaenger: "Teddy", ts: "2026-08-14T08:00:00Z" }),
+      A({ id: "a1", empfaenger: "Timon", ts: "2026-08-14T08:00:00Z" }),
       { ...R({ id: "rw", ts: "2026-08-14T09:00:00Z" }), baustelle: "T12-Z" },
       { ...R({ id: "rv", ts: "2026-08-14T09:30:00Z" }), artikelId: "art-9" },
     ];
-    const ids = meinVerlauf(bw, [], { maName: "Teddy" }).map((b) => b.id);
+    const ids = meinVerlauf(bw, [], { maName: "Timon" }).map((b) => b.id);
     expect(ids, "une reprise sur une AUTRE Baustelle ne me regarde pas").not.toContain("rw");
     expect(ids, "ni une reprise d'un AUTRE article").not.toContain("rv");
     expect(ids, "et ma dette, elle, reste inscrite").toEqual(["a1"]);
   });
 
   it("⑥ sans nom ni id, aucun registre — et la limite est respectée", () => {
-    expect(meinVerlauf([A({ id: "a1", empfaenger: "Teddy", ts: "x" })], [], {})).toEqual([]);
+    expect(meinVerlauf([A({ id: "a1", empfaenger: "Timon", ts: "x" })], [], {})).toEqual([]);
     const viele = Array.from({ length: 80 }, (_, i) =>
-      A({ id: `a${i}`, empfaenger: "Teddy", ts: `2026-08-14T08:${String(i % 60).padStart(2, "0")}:00Z` }));
-    expect(meinVerlauf(viele, [], { maName: "Teddy" })).toHaveLength(60);
-    expect(meinVerlauf(viele, [], { maName: "Teddy", grenze: 5 })).toHaveLength(5);
+      A({ id: `a${i}`, empfaenger: "Timon", ts: `2026-08-14T08:${String(i % 60).padStart(2, "0")}:00Z` }));
+    expect(meinVerlauf(viele, [], { maName: "Timon" })).toHaveLength(60);
+    expect(meinVerlauf(viele, [], { maName: "Timon", grenze: 5 })).toHaveLength(5);
   });
 });
 
@@ -160,11 +160,11 @@ describe("n°157 · KETTE — du geste de la Disposition jusqu'à l'écran du MA
   it("⑦ repository → logic : un STORNO réel apparaît dans le registre du MA", async () => {
     const art = await materialRepository.inventarSpeichern({ name: "Leitkegel n157", kategorie: "absperrung", bestand: 20 });
     const aus = await materialRepository.bewegungBuchen({ artikelId: art.id, typ: "ausgabe",
-      baustelle: "T12-B", menge: 4, wer: "lager@josan", empfaenger: "Teddy" });
+      baustelle: "T12-B", menge: 4, wer: "lager@josan", empfaenger: "Timon" });
     // avant : il a 4 pièces, et une ligne dans son registre
     let S = JSON.parse(JSON.stringify(await materialRepository.uebersicht()));
-    expect(meinMaterial(S.inventar, S.bewegungen, "Teddy").reduce((a, m) => a + m.menge, 0)).toBe(4);
-    expect(meinVerlauf(S.bewegungen, [], { maName: "Teddy" })).toHaveLength(1);
+    expect(meinMaterial(S.inventar, S.bewegungen, "Timon").reduce((a, m) => a + m.menge, 0)).toBe(4);
+    expect(meinVerlauf(S.bewegungen, [], { maName: "Timon" })).toHaveLength(1);
 
     // la Disposition annule — ni `wer` ni `empfaenger` ne le nomment
     await materialRepository.ausgabeStornieren(aus.id, "disponent@josan", "Ausgabe irrtümlich erfasst");
@@ -172,12 +172,12 @@ describe("n°157 · KETTE — du geste de la Disposition jusqu'à l'écran du MA
     const rueck = S.bewegungen.find((b) => b.typ === "rueckgabe" && b.stornoVon === aus.id);
     expect(rueck, "le storno n'a écrit aucune compensation").toBeTruthy();
     expect(String(rueck.wer || "").toLowerCase(), "l'écriture nomme le MA — le défaut ne serait pas reproduit")
-      .not.toBe("teddy");
+      .not.toBe("timon");
     expect(rueck.empfaenger == null || rueck.empfaenger === "").toBe(true);
 
     // après : plus rien chez lui — ET la trace de la décharge, chez lui
-    expect(meinMaterial(S.inventar, S.bewegungen, "Teddy")).toEqual([]);
-    const v = meinVerlauf(S.bewegungen, [], { maName: "Teddy" });
+    expect(meinMaterial(S.inventar, S.bewegungen, "Timon")).toEqual([]);
+    const v = meinVerlauf(S.bewegungen, [], { maName: "Timon" });
     expect(v.map((b) => b.id), "le stock dit « rien » mais le registre ne dit pas pourquoi")
       .toContain(rueck.id);
     // l'Ausgabe d'origine porte désormais son état et son motif

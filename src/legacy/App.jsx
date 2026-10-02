@@ -1243,7 +1243,7 @@ export default function App({account,onSignOut}={}){
     // + LN-Management : re-Zuordnung + Verlauf « qui a fait quoi ».
     setLnStateS(seedeDemoLnManagement(d.weeks,seedeDemoLn(d.weeks,S.ln||{})));
     seedeDemoSakraKanal(d); // P4 : canal groupe LN-Management ↔ Sakras (Wortlaut §14)
-    seedeDemoChat(d); // P6 : chat par Schicht — Daniel : 2 Schicht-Gruppen (Team) + 1 Privatchat (Wortlaut §4)
+    seedeDemoChat(d); // P6 : chat par Schicht — Dorian : 2 Schicht-Gruppen (Team) + 1 Privatchat (Wortlaut §4)
     seedeDemoAnschlaege(); // P6 : Schwarzes Brett — 2 Anschläge, dont 1 gezielt (Sakras) (Wortlaut §7-P6)
     seedeDemoDateien(d.weeks); // P6 : Eingang (fichiers classés par domaine) + Baustellen-Postfach (photos du chantier)
     seedeDemoVerwaltung(); // P5 : Dokumente/Scheine (1 expiré→non planbar, 1 J-15), Schulungen, Urlaub, Kosten, PSA & Kleidung, medizinisch
@@ -2712,7 +2712,7 @@ export default function App({account,onSignOut}={}){
     seedeDemoKraftstoff(d.weeks); // P3 : Anfragen Kraftstoff + Fuhrpark + saldo
     setLnState(seedeDemoLnManagement(d.weeks,seedeDemoLn(d.weeks,S.ln||{}))); // P4 : LN Sakra + LN-Management (re-Zuordnung, Verlauf)
     seedeDemoSakraKanal(d); // P4 : canal groupe LN-Management ↔ Sakras (Wortlaut §14)
-    seedeDemoChat(d); // P6 : chat par Schicht — Daniel : 2 Schicht-Gruppen (Team) + 1 Privatchat (Wortlaut §4)
+    seedeDemoChat(d); // P6 : chat par Schicht — Dorian : 2 Schicht-Gruppen (Team) + 1 Privatchat (Wortlaut §4)
     seedeDemoAnschlaege(); // P6 : Schwarzes Brett — 2 Anschläge, dont 1 gezielt (Sakras) (Wortlaut §7-P6)
     seedeDemoDateien(d.weeks); // P6 : Eingang (fichiers classés par domaine) + Baustellen-Postfach (photos du chantier)
     seedeDemoVerwaltung(); // P5 : Dokumente/Scheine (1 expiré→non planbar, 1 J-15), Schulungen, Urlaub, Kosten, PSA & Kleidung, medizinisch
@@ -14099,7 +14099,7 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
         // minuscule, comme la ligne au-dessus de lui. `m` EST la fiche
         // Stammdaten trouvée deux lignes plus haut : son nom fait foi.
         // 05.09.2026 · S24 (CONFIRMATION KONF2) — CE REFUS NE NOMMAIT QUE LE
-        // TYPE. « ⛔ Daniel Frei — Lohn gesperrt … : Bahnarzt-Untersuchung » :
+        // TYPE. « ⛔ Dorian Frei — Lohn gesperrt … : Bahnarzt-Untersuchung » :
         // celui qui le lit ne sait pas si le papier MANQUE, s'il est PÉRIMÉ,
         // ou s'il attend seulement un CONTRÔLE — donc pas quoi faire pour
         // débloquer la paie. C'était le plus pauvre des quatre lecteurs de
@@ -18018,7 +18018,7 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
       //  SUR LA MÊME CARTE, ET AUCUN DES DEUX N'ÉTAIT LE BON JOUR.
       //
       //  `Math.floor(diff/864e5)` mesure une DURÉE, pas une distance de jours.
-      //  Mesuré sur l'écran de Daniel Hebinger, dimanche 23:55, pour une
+      //  Mesuré sur l'écran de Dorian Hellmann, dimanche 23:55, pour une
       //  Schicht le mercredi 07:00 : la durée vaut 2 j 7 h, donc la carte
       //  titrait « IN 2 TAGEN » — c'est-à-dire mardi. Il est attendu mercredi.
       //

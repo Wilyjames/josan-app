@@ -55,14 +55,14 @@ describe("tankbelegAutoBaustelle — Zuordnung automatique (conso du Mitarbeiter
 
 // --- Jeu d'Anfragen genehmigt (jointes .beleg) pour le Leitstand ---
 const mkBeleg = (id, betrag) => ({ id, belegBetrag: betrag, betragGesendet: betrag, status: "geprueft", createdAt: "2026-07-21T08:00:00Z" });
-const A_AUTO = { id: "a-auto", status: "abgeschlossen", name: "Bertan", schichtId: `${WT}_0_1_0`,
+const A_AUTO = { id: "a-auto", status: "abgeschlossen", name: "Bertil", schichtId: `${WT}_0_1_0`,
   besonderheit: false, betragFreigegeben: 13, beleg: mkBeleg("b-auto", 13) };
-const A_MANU = { id: "a-manu", status: "abgeschlossen", name: "Mesut", schichtId: `${WT}_1_1_0`,
+const A_MANU = { id: "a-manu", status: "abgeschlossen", name: "Milan", schichtId: `${WT}_1_1_0`,
   besonderheit: false, betragFreigegeben: 20, beleg: mkBeleg("b-manu", 20) };
-const A_PAUS = { id: "a-paus", status: "abgeschlossen", name: "Teddy", besonderheit: true,
+const A_PAUS = { id: "a-paus", status: "abgeschlossen", name: "Timon", besonderheit: true,
   besonderheitGrund: "Sammel-Betankung", zielAdresse: "Autohof A6 Kirchheim",
   betragFreigegeben: 42, beleg: mkBeleg("b-paus", 42) };
-const A_BESM = { id: "a-besm", status: "abgeschlossen", name: "Franck", besonderheit: true,
+const A_BESM = { id: "a-besm", status: "abgeschlossen", name: "Fabian", besonderheit: true,
   besonderheitGrund: "Material", zielAdresse: "Zentrallager Rodgau",
   betragFreigegeben: 12, beleg: mkBeleg("b-besm", 12) };
 const A_OFFEN = { id: "a-offen", status: "abgeschlossen", name: "Max", schichtId: "2099-W01_0_0_0",

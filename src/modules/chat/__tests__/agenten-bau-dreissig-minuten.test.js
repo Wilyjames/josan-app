@@ -33,7 +33,7 @@ import { darfBearbeiten, nachrichtAlterMin, BEARBEITEN_FENSTER_MIN } from "../lo
 const FADEN = "s_bank-r6_b1_t2";
 // Un fil dont la semaine est passée : celui-là, on le SAIT archivé.
 const ALTER_FADEN = "s_05-01-11-01-24_b1_t2";
-const MICH = "daniel";
+const MICH = "dorian";
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
@@ -45,7 +45,7 @@ const eintraege = async (aktion) =>
   (await verlaufListe("chat")).filter((e) => e.aktion === aktion);
 
 const schickeAlsMich = (text, minutenAlt = 0) => chatRepository.senden(FADEN, {
-  text, vonId: MICH, vonName: "Daniel Hebinger",
+  text, vonId: MICH, vonName: "Dorian Hellmann",
   ts: new Date(Date.now() - minutenAlt * 60000).toISOString(),
 });
 
@@ -79,7 +79,7 @@ describe("CHAT · R6 — bearbeiten dans la fenêtre des 30 minutes", () => {
       { text: "Treffpunkt 06:30", michId: MICH });
     const [e] = await eintraege("nachricht_bearbeitet");
     expect(e, "corriger un message ne laisse aucune trace").toBeTruthy();
-    expect(e.akteur).toBe("Daniel Hebinger");
+    expect(e.akteur).toBe("Dorian Hellmann");
     expect(e.ref).toBe(FADEN);
     // vorher/nachher = le NOMBRE de signes. Le Verlauf est lisible par la
     // Disposition entière : le contenu d'un fil n'y entre pas.
@@ -112,7 +112,7 @@ describe("CHAT · R6 — bearbeiten dans la fenêtre des 30 minutes", () => {
 
   it("LE REFUS : un fil ARCHIVÉ ne se réécrit pas, et la vue empruntée non plus", async () => {
     const { msg } = await chatRepository.senden(ALTER_FADEN,
-      { text: "alte Ansage", vonId: MICH, vonName: "Daniel Hebinger" });
+      { text: "alte Ansage", vonId: MICH, vonName: "Dorian Hellmann" });
     // Le fil est fermé : `senden` l'a refusé, donc rien à corriger — c'est
     // déjà la preuve que la garde vaut pour les deux portes.
     expect(msg, "un fil archivé n'accepte aucun envoi").toBeUndefined();
@@ -150,7 +150,7 @@ describe("CHAT · R6 — zurücknehmen : la bulle reste, vidée, et le DIT", () 
     const [e] = await eintraege("nachricht_zurueckgenommen");
     expect(e).toBeTruthy();
     expect(e.grund).toBe("Falscher Faden");
-    expect(e.akteur).toBe("Daniel Hebinger");
+    expect(e.akteur).toBe("Dorian Hellmann");
     expect(e.nachher).toBe("0");
   });
 

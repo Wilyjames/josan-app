@@ -67,7 +67,7 @@ vi.mock("../../notifications/repository.js", async (orig) => {
 });
 
 const MA = "p-kette-k2s24-frei";
-const NAME = "P-KETTE-K2S24 (Daniel Frei)";
+const NAME = "P-KETTE-K2S24 (Dorian Frei)";
 const TYP = "typ-kette-k2s24-buep";
 const TYP_NAME = "BÜP-Schein";
 const FKT = "325 BÜP";
@@ -93,7 +93,7 @@ const UNGUELTIG = { id: "dok-k2s24-ung", mitarbeiterId: MA, typId: TYP,
   pruefung: { status: "ungueltig" } };
 
 // DÉCISION 13 (05.09) : « GARDER `auch_fehlend` » — c'est le régime que la
-// maison fait tourner, et celui que la mesure S24 a lu à l'écran (Daniel Frei
+// maison fait tourner, et celui que la mesure S24 a lu à l'écran (Dorian Frei
 // portait cinq motifs « fehlt » à côté de son papier périmé). Le banc juge
 // donc sous le régime réel, pas sous le standard du code (`nur_abgelaufen`).
 const SD = (mitarbeiter) => ({

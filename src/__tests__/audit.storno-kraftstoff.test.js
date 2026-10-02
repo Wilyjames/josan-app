@@ -2,7 +2,7 @@
 //  Test final 10.08 · S-078 — LA CASCADE D'UNE ANNULATION, CÔTÉ KRAFTSTOFF.
 //
 //  Mesuré avant correction, sur une Schicht Storniert dont l'avance carburant
-//  venait d'être acceptée (42,50 € envoyés à Daniel Hebinger) :
+//  venait d'être acceptée (42,50 € envoyés à Dorian Hellmann) :
 //
 //    rueckzahlungsFaelle, par statut de la demande
 //      eingereicht    0
@@ -28,19 +28,19 @@ import { emptyBlock } from "../lib/woche.js";
 
 const WEEK_TAG = "10.08-16.08.26";
 
-/** La semaine du test final : lundi FINALTEST-BAU-009, Daniel Hebinger. */
+/** La semaine du test final : lundi FINALTEST-BAU-009, Dorian Hellmann. */
 function mkWeek(status) {
   const b = emptyBlock();
   b.titles[0] = "FINALTEST-BAU-009";
   b.days[0] = { ...b.days[0], uhrzeit: "07:00-15:00", kunde: "InfraGo", anr: "A-2316", status };
   b.pers = [{ perDay: Array(7).fill(null).map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) }];
-  b.pers[0].perDay[0] = { funktion: "100 SI", gemeldet: "Daniel Hebinger", abgerechnet: "", auto: "" };
+  b.pers[0].perDay[0] = { funktion: "100 SI", gemeldet: "Dorian Hellmann", abgerechnet: "", auto: "" };
   return { tag: WEEK_TAG, monday: new Date(2026, 7, 10).toISOString(), blocks: [b] };
 }
 
 const mkAnfrage = (status) => ({
   id: "A1", schichtId: `${WEEK_TAG}_0_0_0`, status,
-  maId: "ma-hebinger", name: "Daniel Hebinger",
+  maId: "ma-hellmann", name: "Dorian Hellmann",
   betragFreigegeben: 42.5, betragVorschlag: 42.5,
   schichtInfo: { baustelle: "FINALTEST-BAU-009" },
 });
@@ -139,7 +139,7 @@ describe("S-078 · la demande encore ouverte est signalée, jamais supprimée", 
     expect(ohneSchicht("eingereicht", "", leer)[0].grund).toBe("geloescht");
     // le demandeur n'est plus planifié dessus
     const anders = mkWeek("");
-    anders.blocks[0].pers[0].perDay[0].gemeldet = "Mesut Akbas";
+    anders.blocks[0].pers[0].perDay[0].gemeldet = "Milan Alder";
     expect(ohneSchicht("eingereicht", "", anders)[0].grund).toBe("nicht_erschienen");
   });
 

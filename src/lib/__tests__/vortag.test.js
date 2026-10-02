@@ -44,10 +44,10 @@ describe("teamVomVortagAnwenden — un Vorschlag, jamais un écrasement", () => 
     const b = mkBlock();
     b.pers[0].perDay[0] = { funktion: "100 SI", gemeldet: "Anna", abgerechnet: "", auto: "" };
     // L'utilisateur a DÉJÀ saisi autre chose pour mardi :
-    b.pers[0].perDay[1] = { funktion: "300 SAS", gemeldet: "Teddy", abgerechnet: "", auto: "X" };
+    b.pers[0].perDay[1] = { funktion: "300 SAS", gemeldet: "Timon", abgerechnet: "", auto: "X" };
     const { namen, abgelehnt } = teamVomVortagAnwenden(b, 0, 1);
     expect(b.pers[0].perDay[1].funktion, "fonction saisie conservée").toBe("300 SAS");
-    expect(b.pers[0].perDay[1].gemeldet, "Mitarbeiter saisi conservé").toBe("Teddy");
+    expect(b.pers[0].perDay[1].gemeldet, "Mitarbeiter saisi conservé").toBe("Timon");
     expect(b.pers[0].perDay[1].auto, "les autres colonnes ne sont pas touchées").toBe("X");
     expect(namen, "rien proposé — la ligne était prise").toEqual([]);
     expect(abgelehnt, "une ligne prise n'est pas un refus de la porte : "
@@ -57,9 +57,9 @@ describe("teamVomVortagAnwenden — un Vorschlag, jamais un écrasement", () => 
   it("un abgerechnet déjà saisi bloque aussi la proposition de nom", () => {
     const b = mkBlock();
     b.pers[0].perDay[0] = { funktion: "100 SI", gemeldet: "Anna", abgerechnet: "", auto: "" };
-    b.pers[0].perDay[1] = { funktion: "", gemeldet: "", abgerechnet: "Mesut", auto: "" };
+    b.pers[0].perDay[1] = { funktion: "", gemeldet: "", abgerechnet: "Milan", auto: "" };
     teamVomVortagAnwenden(b, 0, 1);
-    expect(b.pers[0].perDay[1].abgerechnet, "abgerechnet conservé").toBe("Mesut");
+    expect(b.pers[0].perDay[1].abgerechnet, "abgerechnet conservé").toBe("Milan");
     expect(b.pers[0].perDay[1].gemeldet, "pas de 2ᵉ nom par-dessus").toBe("");
     expect(b.pers[0].perDay[1].funktion, "la fonction vide, elle, est proposée").toBe("100 SI");
   });

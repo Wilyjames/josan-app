@@ -16,7 +16,7 @@ import { lnManagementRepository } from "../modules/ln/managementRepository.js";
 import { notificationsRepository, _resetDemo } from "../modules/notifications/repository.js";
 import { belegDifferenz } from "../modules/kraftstoff/logic.js";
 
-const MA = { id: "ma-daniel", name: "Daniel Hebinger" };
+const MA = { id: "ma-dorian", name: "Dorian Hellmann" };
 const MANAGER = "Kraftstoff";
 const fuerMa = () => notificationsRepository.list({ art: "ma", id: MA.id });
 const txt = (n) => (n.titel || "") + " " + (n.text || "");

@@ -72,8 +72,8 @@ describe("n°440 ① — les adresses : celles qui ont un lien direct avec les h
 
 describe("n°440 ② — le fil, et la cloche qui va au bon endroit", () => {
   it("l'id du fil est stable, et ce n'est PAS un fil de chantier", () => {
-    const id = abteilungKonvId("lohn", "Daniel Hebinger");
-    expect(abteilungKonvId("lohn", "Daniel Hebinger"), "les deux bouts calculent le même").toBe(id);
+    const id = abteilungKonvId("lohn", "Dorian Hellmann");
+    expect(abteilungKonvId("lohn", "Dorian Hellmann"), "les deux bouts calculent le même").toBe(id);
     expect(istAbteilungFaden(id)).toBe(true);
     expect(istBaustellenFaden(id), "il ne sonne pas chez les profils du plan").toBe(false);
     const t = abteilungAusKonvId(id);
@@ -82,7 +82,7 @@ describe("n°440 ② — le fil, et la cloche qui va au bon endroit", () => {
   });
 
   it("la cloche va à l'Abteilung visée, jamais à une autre ni à la direction", () => {
-    const konv = abteilungKonvId("kraftstoff", "Daniel Hebinger");
+    const konv = abteilungKonvId("kraftstoff", "Dorian Hellmann");
     const an = abteilungEmpfaenger(konv);
     expect(an).toEqual(["kraftstoff"]);
     for (const r of [...OHNE_LINK, "lohn", "material", "chefin", "master"]) expect(an).not.toContain(r);
@@ -93,12 +93,12 @@ describe("n°440 ② — le fil, et la cloche qui va au bon endroit", () => {
 
 describe("n°440 ③ — l'écran de réception de la Disposition", () => {
   it("le courrier d'un homme paraît dans la boîte de SON Abteilung, et pas ailleurs", async () => {
-    const konv = abteilungKonvId("lohn", "Daniel Hebinger");
-    await chatRepository.senden(konv, { text: "Meine Abrechnung stimmt nicht", vonName: "Daniel Hebinger", vonId: "ma-daniel" });
+    const konv = abteilungKonvId("lohn", "Dorian Hellmann");
+    await chatRepository.senden(konv, { text: "Meine Abrechnung stimmt nicht", vonName: "Dorian Hellmann", vonId: "ma-dorian" });
 
     const beiLohn = await chatRepository.abteilungPosteingang({ drole: "lohn", michId: "d:lohn" });
     expect(beiLohn.length, "la Lohnbuchhaltung voit la question").toBe(1);
-    expect(beiLohn[0].wer, "et elle sait QUI a écrit").toBe("Daniel Hebinger");
+    expect(beiLohn[0].wer, "et elle sait QUI a écrit").toBe("Dorian Hellmann");
     expect(beiLohn[0].abteilungId).toBe("lohn");
     expect(beiLohn[0].ungelesen).toBe(1);
     expect(beiLohn[0].vomBuero, "l'homme attend une réponse").toBe(false);
@@ -112,9 +112,9 @@ describe("n°440 ③ — l'écran de réception de la Disposition", () => {
   });
 
   it("l'homme retrouve ses dix adresses, la sienne portant sa réponse", async () => {
-    const konv = abteilungKonvId("unterkunft", "Daniel Hebinger");
-    await chatRepository.senden(konv, { text: "Die Heizung ist aus", vonName: "Daniel Hebinger", vonId: "ma-daniel" });
-    const meine = await chatRepository.meineAbteilungsFaeden({ name: "Daniel Hebinger", michId: "ma-daniel" });
+    const konv = abteilungKonvId("unterkunft", "Dorian Hellmann");
+    await chatRepository.senden(konv, { text: "Die Heizung ist aus", vonName: "Dorian Hellmann", vonId: "ma-dorian" });
+    const meine = await chatRepository.meineAbteilungsFaeden({ name: "Dorian Hellmann", michId: "ma-dorian" });
     expect(meine.length, "toutes les adresses sont offertes, même vides").toBe(CHAT_ABTEILUNGEN.length);
     const uk = meine.find((f) => f.abteilungId === "unterkunft");
     expect(uk.anzahl).toBe(1);
@@ -125,8 +125,8 @@ describe("n°440 ③ — l'écran de réception de la Disposition", () => {
 
 describe("n°440 ④ — l'archive : classer sans perdre", () => {
   it("un fil archivé sort de la boîte, se relit, et revient si l'homme réécrit", async () => {
-    const konv = abteilungKonvId("material", "Daniel Hebinger");
-    await chatRepository.senden(konv, { text: "Handschuhe kaputt", vonName: "Daniel Hebinger", vonId: "ma-daniel" });
+    const konv = abteilungKonvId("material", "Dorian Hellmann");
+    await chatRepository.senden(konv, { text: "Handschuhe kaputt", vonName: "Dorian Hellmann", vonId: "ma-dorian" });
 
     const r = await chatRepository.archivieren(konv, { akteur: "Silke Braun", drole: "material", grund: "erledigt" });
     expect(r.archiviertAm).toBeTruthy();
@@ -138,15 +138,15 @@ describe("n°440 ④ — l'archive : classer sans perdre", () => {
     expect(store.archiviertVon).toBe("Silke Braun");
 
     // L'homme réécrit : le fil rouvre de lui-même.
-    await chatRepository.senden(konv, { text: "Und die neuen sind zu klein", vonName: "Daniel Hebinger", vonId: "ma-daniel" });
+    await chatRepository.senden(konv, { text: "Und die neuen sind zu klein", vonName: "Dorian Hellmann", vonId: "ma-dorian" });
     const nach2 = await chatRepository.abteilungPosteingang({ drole: "material", michId: "d:material" });
     expect(nach2[0].archiviert, "sa question ne tombe pas dans un fil que personne ne regarde").toBe(false);
     expect(nach2[0].anzahl).toBe(2);
   });
 
   it("le bureau peut aussi rouvrir lui-même, et archiver deux fois ne fait rien de plus", async () => {
-    const konv = abteilungKonvId("fuhrpark", "Daniel Hebinger");
-    await chatRepository.senden(konv, { text: "Bremse quietscht", vonName: "Daniel Hebinger", vonId: "ma-daniel" });
+    const konv = abteilungKonvId("fuhrpark", "Dorian Hellmann");
+    await chatRepository.senden(konv, { text: "Bremse quietscht", vonName: "Dorian Hellmann", vonId: "ma-dorian" });
     const a1 = await chatRepository.archivieren(konv, { akteur: "Kai", drole: "fuhrpark" });
     const a2 = await chatRepository.archivieren(konv, { akteur: "Kai", drole: "fuhrpark" });
     expect(a2.schon, "archiver deux fois n'écrase pas la date").toBe(true);

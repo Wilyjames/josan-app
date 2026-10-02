@@ -146,16 +146,16 @@ describe("n°144 · la famille — une décision se notifie AVEC son issue", () 
 
 describe("n°144 · ce qui marchait déjà, et qui ne bouge pas", () => {
   it("⑩ une acceptation totale garde son type et son texte d'origine", () => {
-    const n = materialUebergabeAnnahmeNotif({ artikel: "GMSR", maName: "Daniel", menge: 4, baustelle: "Hamburg" });
+    const n = materialUebergabeAnnahmeNotif({ artikel: "GMSR", maName: "Dorian", menge: 4, baustelle: "Hamburg" });
     expect(n.typ, "les écrans qui filtrent dessus ne bougent pas").toBe("material_uebergabe_bestaetigt");
     expect(n.an).toBe("dispo:material");
     expect(n.ziel).toEqual({ view: "material" });
-    expect(n.text).toBe("Daniel: GMSR · 4 · Hamburg.");
+    expect(n.text).toBe("Dorian: GMSR · 4 · Hamburg.");
   });
 
   it("⑪ sans quantité, aucun « ? » ne s'invite dans une acceptation", () => {
-    expect(materialUebergabeAnnahmeNotif({ artikel: "GMSR", maName: "Daniel" }).text)
-      .toBe("Daniel: GMSR.");
+    expect(materialUebergabeAnnahmeNotif({ artikel: "GMSR", maName: "Dorian" }).text)
+      .toBe("Dorian: GMSR.");
   });
 
   it("⑫ une réception partielle nomme les DEUX quantités", () => {

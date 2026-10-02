@@ -6,7 +6,7 @@
 //  jetable `FINALTEST Funkgerät`, bestand 5) : DEUX Mitarbeiter portaient du
 //  matériel sur la MÊME Baustelle `T12-B` —
 //
-//      23:41 · Ausgabe · 2 · Bertan Bogazkaya
+//      23:41 · Ausgabe · 2 · Bertil Bornemann
 //      23:42 · Ausgabe · 1 · Chris Tekoh
 //
 //  et l'`ECHTZEIT-ÜBERSICHT` rendait UNE SEULE ligne :
@@ -27,7 +27,7 @@
 //  haut.
 //
 //  SOURCE DU SOLL — jamais l'implémentation mesurée :
-//    · les nombres sont ceux LUS À L'ÉCRAN le 18.08 (2 · Bertan, 1 · Chris,
+//    · les nombres sont ceux LUS À L'ÉCRAN le 18.08 (2 · Bertil, 1 · Chris,
 //      3 dehors sur 5) ;
 //    · la convention du module, écrite trois fois : le n°263 dédouble la ligne
 //      LAGER par état, `lagerInventar` donne à la casse sa colonne, la colonne
@@ -48,12 +48,12 @@ import { _resetDemo as resetNotifications } from "../../notifications/repository
 const A = "a-funk";
 const ART = { id: A, name: "FINALTEST Funkgerät", bestand: 5, mindest: 1, standort: "Lager", kategorie: "sonstiges" };
 const BAU = "T12-B";
-const BERTAN = "Bertan Bogazkaya";
+const BERTIL = "Bertil Bornemann";
 const CHRIS = "Chris Tekoh";
 
 /** Les deux remises réellement jouées à l'écran : mêmes quantités, même ordre. */
 const AUS_BERTAN = { id: "b-1", artikelId: A, typ: "ausgabe", menge: 2, baustelle: BAU,
-  empfaenger: BERTAN, ts: "2026-08-18T21:41:00Z" };
+  empfaenger: BERTIL, ts: "2026-08-18T21:41:00Z" };
 const AUS_CHRIS = { id: "b-2", artikelId: A, typ: "ausgabe", menge: 1, baustelle: BAU,
   empfaenger: CHRIS, ts: "2026-08-18T21:42:00Z" };
 
@@ -69,7 +69,7 @@ describe("n264 UNIT — l'aperçu nomme CHAQUE porteur, avec SA part", () => {
   it("① deux porteurs sur la même Baustelle → DEUX lignes, pas une", () => {
     const dr = draussen(zeilen([AUS_BERTAN, AUS_CHRIS]));
     expect(dr.length, "l'écran n'en rendait qu'une, au nom du dernier").toBe(2);
-    expect(beiName(dr, BERTAN).menge, "il en a pris 2 et il les a encore").toBe(2);
+    expect(beiName(dr, BERTIL).menge, "il en a pris 2 et il les a encore").toBe(2);
     expect(beiName(dr, CHRIS).menge, "il en a pris 1, pas 3").toBe(1);
   });
 
@@ -81,7 +81,7 @@ describe("n264 UNIT — l'aperçu nomme CHAQUE porteur, avec SA part", () => {
 
   it("③ chaque ligne date de SA propre remise", () => {
     const dr = draussen(zeilen([AUS_BERTAN, AUS_CHRIS]));
-    expect(beiName(dr, BERTAN).datum).toBe(AUS_BERTAN.ts);
+    expect(beiName(dr, BERTIL).datum).toBe(AUS_BERTAN.ts);
     expect(beiName(dr, CHRIS).datum).toBe(AUS_CHRIS.ts);
   });
 
@@ -94,17 +94,17 @@ describe("n264 UNIT — l'aperçu nomme CHAQUE porteur, avec SA part", () => {
     const dr = draussen(zeilen([AUS_BERTAN]));
     expect(dr.length, "le correctif ne dédouble pas ce qui est simple").toBe(1);
     expect(dr[0].menge).toBe(2);
-    expect(dr[0].empfaenger).toBe(BERTAN);
-    expect(dr[0].standort, "chez un homme, le Standort est l'homme").toBe(BERTAN);
+    expect(dr[0].empfaenger).toBe(BERTIL);
+    expect(dr[0].standort, "chez un homme, le Standort est l'homme").toBe(BERTIL);
   });
 
   it("⑥ ce qu'un porteur a rendu sort de SA ligne, pas de celle du voisin", () => {
     const rueck = { id: "b-3", artikelId: A, typ: "rueckgabe", menge: 2, baustelle: BAU,
-      wer: BERTAN, zustand: "einsatzbereit", ts: "2026-08-18T21:45:00Z" };
+      wer: BERTIL, zustand: "einsatzbereit", ts: "2026-08-18T21:45:00Z" };
     const dr = draussen(zeilen([AUS_BERTAN, AUS_CHRIS, rueck]));
-    expect(dr.length, "Bertan n'a plus rien : sa ligne disparaît").toBe(1);
+    expect(dr.length, "Bertil n'a plus rien : sa ligne disparaît").toBe(1);
     expect(dr[0].empfaenger).toBe(CHRIS);
-    expect(dr[0].menge, "et Chris garde SA pièce — il n'hérite pas de celles de Bertan").toBe(1);
+    expect(dr[0].menge, "et Chris garde SA pièce — il n'hérite pas de celles de Bertil").toBe(1);
   });
 
   it("⑦ un retour booké par le LAGER (wer ≠ porteur) DÉCHARGE un porteur — n°295", () => {
@@ -112,7 +112,7 @@ describe("n264 UNIT — l'aperçu nomme CHAQUE porteur, avec SA part", () => {
     //
     // ⚠ ATTENDU RÉÉCRIT LE 20.08 PAR LE n°295, ET IL FAUT LE DIRE. Ce cas
     // n'est pas venu d'un écran : il attendait « le plus récemment servi garde
-    // la sienne » (Chris 1 + Bertan 1), ce qui n'était pas une règle métier
+    // la sienne » (Chris 1 + Bertil 1), ce qui n'était pas une règle métier
     // mais la TRACE de la panne — personne n'étant déchargé, le plafond
     // redistribuait des soldes fantômes et l'ORDRE décidait qui existait.
     // La production a tranché le 20.08 sur `P-TEST40-Kegel × T12-C` : l'Ausgabe
@@ -127,7 +127,7 @@ describe("n264 UNIT — l'aperçu nomme CHAQUE porteur, avec SA part", () => {
     expect(dr.reduce((s, r) => s + r.menge, 0), "2 dehors, pas 3").toBe(2);
     expect(rows.reduce((s, r) => s + r.menge, 0), "et le bestand est toujours là").toBe(ART.bestand);
     expect(beiName(dr, CHRIS), "sa pièce est celle qui vient de rentrer").toBeUndefined();
-    expect(beiName(dr, BERTAN).menge, "les deux siennes sont toujours dehors").toBe(2);
+    expect(beiName(dr, BERTIL).menge, "les deux siennes sont toujours dehors").toBe(2);
   });
 
   it("⑧ sans nom, la ligne reste « auf Baustelle angekommen » — telle qu'elle était", () => {
@@ -144,8 +144,8 @@ describe("n264 UNIT — l'aperçu nomme CHAQUE porteur, avec SA part", () => {
   //  MESURÉ EN PRODUCTION le 19.08 02:40 — LE PREMIER CORRECTIF NE TENAIT
   //  PAS L'ÉCRAN. Le banc passait sur des données propres ; la production, elle,
   //  porte l'HISTOIRE : le Journal de `FINALTEST Funkgerät · T12-B` garde quatre
-  //  Ausgaben ANNULÉES du 18.08 (23:41 · 2 Bertan, 23:42 · 1 Chris, 23:58 ·
-  //  1 Chris, 23:59 · 1 Bertan), dont les STORNO-RÜCKBUCHUNGEN sont bookées par
+  //  Ausgaben ANNULÉES du 18.08 (23:41 · 2 Bertil, 23:42 · 1 Chris, 23:58 ·
+  //  1 Chris, 23:59 · 1 Bertil), dont les STORNO-RÜCKBUCHUNGEN sont bookées par
   //  le LAGER (`wer` = l'opérateur `wilfried_r@yahoo.fr`, jamais le porteur).
   //  Le solde du CHANTIER retombait juste, le solde PERSONNEL gardait un
   //  fantôme : Chris pesait 3 au lieu de 1, absorbait tout le disponible, et
@@ -169,14 +169,14 @@ describe("n264 UNIT — l'aperçu nomme CHAQUE porteur, avec SA part", () => {
       baustelle: BAU, wer: "wilfried_r@yahoo.fr", zustand: "einsatzbereit",
       notiz: "Storno der Ausgabe", quelle: "storno", stornoVon, ts });
     const dr = draussen(zeilen([
-      annule("s1", 2, BERTAN, "2026-08-18T21:41:00Z"), rueckLager("r1", 2, "2026-08-18T21:44:00Z", "s1"),
+      annule("s1", 2, BERTIL, "2026-08-18T21:41:00Z"), rueckLager("r1", 2, "2026-08-18T21:44:00Z", "s1"),
       annule("s2", 1, CHRIS, "2026-08-18T21:42:00Z"), rueckLager("r2", 1, "2026-08-18T21:44:30Z", "s2"),
       annule("s3", 1, CHRIS, "2026-08-18T21:58:00Z"), rueckLager("r3", 1, "2026-08-18T21:58:30Z", "s3"),
-      annule("s4", 1, BERTAN, "2026-08-18T21:59:00Z"), rueckLager("r4", 1, "2026-08-19T00:00:00Z", "s4"),
+      annule("s4", 1, BERTIL, "2026-08-18T21:59:00Z"), rueckLager("r4", 1, "2026-08-19T00:00:00Z", "s4"),
       AUS_BERTAN, AUS_CHRIS,
     ]));
     expect(dr.length, "l'histoire annulée ne recolle pas les deux lignes en une").toBe(2);
-    expect(beiName(dr, BERTAN).menge, "il porte les 2 d'aujourd'hui, pas celles d'hier").toBe(2);
+    expect(beiName(dr, BERTIL).menge, "il porte les 2 d'aujourd'hui, pas celles d'hier").toBe(2);
     expect(beiName(dr, CHRIS).menge, "il en porte 1 — pas les 3 du Journal").toBe(1);
   });
 
@@ -190,7 +190,7 @@ describe("n264 UNIT — l'aperçu nomme CHAQUE porteur, avec SA part", () => {
       quelle: "fehlschlag", fehlschlagVon: "f1", ts: "2026-08-18T21:31:00Z" };
     const dr = draussen(zeilen([rate, rueckLager, AUS_BERTAN]));
     expect(dr.length).toBe(1);
-    expect(dr[0].empfaenger, "la livraison ratée n'a jamais été chez Chris").toBe(BERTAN);
+    expect(dr[0].empfaenger, "la livraison ratée n'a jamais été chez Chris").toBe(BERTIL);
     expect(dr[0].menge).toBe(2);
   });
 
@@ -203,8 +203,8 @@ describe("n264 UNIT — l'aperçu nomme CHAQUE porteur, avec SA part", () => {
     expect(rows.filter((r) => r.status === "unterwegs").length).toBe(1);
     expect(rows.filter((r) => r.status === "unterwegs")[0].empfaenger).toBe(CHRIS);
     const dr = draussen(rows);
-    expect(dr.length, "seul Bertan est déjà servi").toBe(1);
-    expect(dr[0].empfaenger).toBe(BERTAN);
+    expect(dr.length, "seul Bertil est déjà servi").toBe(1);
+    expect(dr[0].empfaenger).toBe(BERTIL);
     expect(rows.reduce((s, r) => s + r.menge, 0), "3 dehors dont 1 en route + 2 au Lager").toBe(ART.bestand);
   });
 });
@@ -227,7 +227,7 @@ describe("n264 KETTE — magasin → aperçu → Mein Material / KPI / état de 
   /** L'état joué à l'écran, par la VRAIE porte du magasin. */
   const zweiTraeger = async () => {
     await materialRepository.bewegungBuchen({ artikelId: A, typ: "ausgabe", baustelle: BAU,
-      menge: 2, wer: "Kampagne", empfaenger: BERTAN, empfaengerGeplant: false,
+      menge: 2, wer: "Kampagne", empfaenger: BERTIL, empfaengerGeplant: false,
       abweichungGrund: "P-N264 Kampagnenkontrolle", zustand: "einsatzbereit" });
     await materialRepository.bewegungBuchen({ artikelId: A, typ: "ausgabe", baustelle: BAU,
       menge: 1, wer: "Kampagne", empfaenger: CHRIS, empfaengerGeplant: false,
@@ -242,7 +242,7 @@ describe("n264 KETTE — magasin → aperçu → Mein Material / KPI / état de 
     const dr = draussen(echtzeitUebersicht({ inventar: u.inventar, bewegungen: u.bewegungen, weeks: [] })
       .filter((r) => r.material === ART.name));
     expect(dr.length).toBe(2);
-    expect(beiName(dr, BERTAN).menge).toBe(2);
+    expect(beiName(dr, BERTIL).menge).toBe(2);
     expect(beiName(dr, CHRIS).menge).toBe(1);
   });
 
@@ -250,7 +250,7 @@ describe("n264 KETTE — magasin → aperçu → Mein Material / KPI / état de 
     const u = await zweiTraeger();
     const dr = draussen(echtzeitUebersicht({ inventar: u.inventar, bewegungen: u.bewegungen, weeks: [] })
       .filter((r) => r.material === ART.name));
-    for (const [name, soll] of [[BERTAN, 2], [CHRIS, 1]]) {
+    for (const [name, soll] of [[BERTIL, 2], [CHRIS, 1]]) {
       const mein = meinMaterial(u.inventar, u.bewegungen, name).find((m) => m.artikelId === A);
       expect(mein.menge, `« Noch bei mir » de ${name}`).toBe(soll);
       expect(beiName(dr, name).menge, `et l'aperçu dit la même chose de ${name}`).toBe(mein.menge);
@@ -274,17 +274,17 @@ describe("n264 KETTE — magasin → aperçu → Mein Material / KPI / état de 
     expect(lage.verfuegbar, "5 − 3 dehors").toBe(2);
   });
 
-  it("⑯ CONTRE-ÉPREUVE par la VRAIE porte — Bertan rend ses 2, Chris garde la sienne", async () => {
+  it("⑯ CONTRE-ÉPREUVE par la VRAIE porte — Bertil rend ses 2, Chris garde la sienne", async () => {
     await zweiTraeger();
     await materialRepository.bewegungBuchen({ artikelId: A, typ: "rueckgabe", baustelle: BAU,
-      menge: 2, wer: BERTAN, zustand: "einsatzbereit", notiz: "P-N264 Gegenprobe" });
+      menge: 2, wer: BERTIL, zustand: "einsatzbereit", notiz: "P-N264 Gegenprobe" });
     const u = await materialRepository.uebersicht();
     const dr = draussen(echtzeitUebersicht({ inventar: u.inventar, bewegungen: u.bewegungen, weeks: [] })
       .filter((r) => r.material === ART.name));
     expect(dr.length, "il ne reste qu'un porteur").toBe(1);
     expect(dr[0].empfaenger).toBe(CHRIS);
     expect(dr[0].menge).toBe(1);
-    expect(meinMaterial(u.inventar, u.bewegungen, BERTAN).length,
-      "et « Noch bei mir » de Bertan est vide — les deux modules d'accord").toBe(0);
+    expect(meinMaterial(u.inventar, u.bewegungen, BERTIL).length,
+      "et « Noch bei mir » de Bertil est vide — les deux modules d'accord").toBe(0);
   });
 });

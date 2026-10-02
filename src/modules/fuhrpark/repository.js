@@ -1513,13 +1513,13 @@ export const fuhrparkRepository = seriellesRepository(FUHRPARK_KEY, _fuhrparkRep
 
 // ============================================================
 //  Seed DÉMO — 4 véhicules cohérents avec les Anfragen seedées du
-//  module kraftstoff (fz-caddy = Daniel a1/a2 · fz-corsa = Franck
-//  a5 · fz-crafter = Teddy a6, Bus SANS Verbrauch propre → il lit
+//  module kraftstoff (fz-caddy = Dorian a1/a2 · fz-corsa = Fabian
+//  a5 · fz-crafter = Timon a6, Bus SANS Verbrauch propre → il lit
 //  l'Einstellung programmable 12,5 l/100 km) :
-//    fz-caddy    Auto · zugeordnet Daniel · TÜV lointain (vert)
-//    fz-corsa    Auto · zugeordnet Franck · TÜV dans 21 j (orange)
-//                + une Zuordnung CLOSE (Mesut) dans l'historique
-//    fz-crafter  Bus  · zugeordnet Teddy  · Verbrauch = Einstellung
+//    fz-caddy    Auto · zugeordnet Dorian · TÜV lointain (vert)
+//    fz-corsa    Auto · zugeordnet Fabian · TÜV dans 21 j (orange)
+//                + une Zuordnung CLOSE (Milan) dans l'historique
+//    fz-crafter  Bus  · zugeordnet Timon  · Verbrauch = Einstellung
 //    fz-sprinter Bus  · Werkstatt (notiz) · niemand zugeordnet
 //  P5 : + Ereignisse (Panne/Unfall/Wartung/TÜV, dont le Getriebeschaden
 //  du Sprinter) et Kfz-Kosten (Steuer/Versicherung/Leasing/Reparatur —
@@ -1532,13 +1532,13 @@ export function seedeDemoFuhrpark(jetzt = new Date()) {
   const fahrzeuge = [
     { id: "fz-caddy", kennzeichen: "GG-JS 214", name: "VW Caddy", typ: "auto",
       verbrauch: 7.5, tuevBis: inTagen(420), status: "verfuegbar",
-      mitarbeiterId: "daniel-hebinger", notiz: null, createdAt: vor(400) },
+      mitarbeiterId: "dorian-hellmann", notiz: null, createdAt: vor(400) },
     { id: "fz-corsa", kennzeichen: "GG-JS 305", name: "Opel Corsa", typ: "auto",
       verbrauch: 6.8, tuevBis: inTagen(21), status: "verfuegbar",
-      mitarbeiterId: "franck-nami", notiz: null, createdAt: vor(400) },
+      mitarbeiterId: "fabian-nack", notiz: null, createdAt: vor(400) },
     { id: "fz-crafter", kennzeichen: "GG-JS 88", name: "VW Crafter (Bus)", typ: "bus",
       verbrauch: null, tuevBis: inTagen(240), status: "verfuegbar",
-      mitarbeiterId: "teddy-noumsi", notiz: null, createdAt: vor(400) },
+      mitarbeiterId: "timon-neuber", notiz: null, createdAt: vor(400) },
     { id: "fz-sprinter", kennzeichen: "GG-JS 152", name: "MB Sprinter (Bus)", typ: "bus",
       verbrauch: null, tuevBis: inTagen(150), status: "werkstatt",
       mitarbeiterId: null, notiz: "Getriebeschaden — Werkstatt Rodgau, Teil bestellt",
@@ -1546,15 +1546,15 @@ export function seedeDemoFuhrpark(jetzt = new Date()) {
   ];
 
   const zuordnungen = [
-    // Historique clos : la Corsa était chez Mesut avant Franck.
-    { id: "fzz-demo-0", fahrzeugId: "fz-corsa", mitarbeiterId: "mesut-akbas",
-      mitarbeiterName: "Mesut Akbas", von: vor(180), bis: vor(30) },
-    { id: "fzz-demo-1", fahrzeugId: "fz-caddy", mitarbeiterId: "daniel-hebinger",
-      mitarbeiterName: "Daniel Hebinger", von: vor(120), bis: null },
-    { id: "fzz-demo-2", fahrzeugId: "fz-corsa", mitarbeiterId: "franck-nami",
-      mitarbeiterName: "Franck Nami", von: vor(30), bis: null },
-    { id: "fzz-demo-3", fahrzeugId: "fz-crafter", mitarbeiterId: "teddy-noumsi",
-      mitarbeiterName: "Teddy Noumsi", von: vor(60), bis: null },
+    // Historique clos : la Corsa était chez Milan avant Fabian.
+    { id: "fzz-demo-0", fahrzeugId: "fz-corsa", mitarbeiterId: "milan-alder",
+      mitarbeiterName: "Milan Alder", von: vor(180), bis: vor(30) },
+    { id: "fzz-demo-1", fahrzeugId: "fz-caddy", mitarbeiterId: "dorian-hellmann",
+      mitarbeiterName: "Dorian Hellmann", von: vor(120), bis: null },
+    { id: "fzz-demo-2", fahrzeugId: "fz-corsa", mitarbeiterId: "fabian-nack",
+      mitarbeiterName: "Fabian Nack", von: vor(30), bis: null },
+    { id: "fzz-demo-3", fahrzeugId: "fz-crafter", mitarbeiterId: "timon-neuber",
+      mitarbeiterName: "Timon Neuber", von: vor(60), bis: null },
   ];
 
   // Ereignisse : le Getriebeschaden du Sprinter (cohérent avec son statut

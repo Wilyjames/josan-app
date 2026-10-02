@@ -41,7 +41,7 @@
 //
 //  CE QUE ÇA CHANGE POUR LA PROCHAINE CONFIRMATION. Le radar « WER IST NICHT
 //  PLANBAR » n'a besoin NI d'une ligne de paie, NI d'une écriture : le témoin
-//  « P-A2-MA4 (Daniel Frei) » y siège DÉJÀ, avec son exemplaire périmé laissé
+//  « P-A2-MA4 (Dorian Frei) » y siège DÉJÀ, avec son exemplaire périmé laissé
 //  au sol le 05.09 (24.json, champ `sol`, bis 06.08.26). La cellule « motif du
 //  cadenas nommant le type ET la date » se lit donc en LECTURE SEULE, sur deux
 //  surfaces indépendantes, sans rejouer quoi que ce soit.
@@ -67,7 +67,7 @@ const T_ARBE = { id: "t-arbe", name: "Arbeitserlaubnis", pflicht: true };
 const T_PRUE = { id: "t-prue", name: "Prüfungsschein", pflicht: true };
 const T_PSYC = { id: "t-psyc", name: "Psychologische Untersuchung", pflicht: true };
 const TYPEN = [T_ZERT, T_BAHN, T_AUFE, T_ARBE, T_PRUE, T_PSYC];
-// L'exemplaire LAISSÉ AU SOL le 05.09 sur le dossier de P-A2-MA4 (Daniel Frei).
+// L'exemplaire LAISSÉ AU SOL le 05.09 sur le dossier de P-A2-MA4 (Dorian Frei).
 const ZERT_PERIME = {
   id: "d-zert-1", mitarbeiterId: "ma-frei", typId: "t-zert", ablaufAm: "2026-08-06",
   createdAt: "2026-09-05T09:00:00.000Z", pruefung: { status: "geprueft" },
@@ -103,7 +103,7 @@ describe("① S24 · LA PHRASE DU MOTIF — une seule autorité, quatre lecteurs
     // Le nom d'origine ne bouge pas (LohnBereich.jsx et les bancs S24
     // l'importent) : c'est la MÊME fonction, pas une seconde copie.
     expect(lohnSperrGrundText).toBe(sperrGrundText);
-    expect(lohnDokumentSperrText("P-A2-MA4 (Daniel Frei)", [{ typName: T_ZERT.name, ablaufAm: "2026-08-06" }]))
+    expect(lohnDokumentSperrText("P-A2-MA4 (Dorian Frei)", [{ typName: T_ZERT.name, ablaufAm: "2026-08-06" }]))
       .toContain("Ausbildungs- & FIT-Zertifikate (abgelaufen 06.08.2026)");
   });
 

@@ -85,8 +85,8 @@ describe("R16 A13 · l'Aushang publie doit arriver a la cloche avec SON id", () 
     const payload = { titel: "Betriebsversammlung", text: "Freitag 15:00" };
     const r = await anschlaegeRepository.erstellen(payload);
     const cible = anschlagZiel(payload, r);
-    expect(typeof anschlagNotif("ma:daniel", cible).id).toBe("string");
-    expect(anschlagNotif("ma:daniel", cible).id).toBe("anschlag:" + r.anschlag.id + ":ma:daniel");
+    expect(typeof anschlagNotif("ma:dorian", cible).id).toBe("string");
+    expect(anschlagNotif("ma:dorian", cible).id).toBe("anschlag:" + r.anschlag.id + ":ma:dorian");
   });
 
   it("mesure : sans id, la cloche AJOUTE au lieu de remplacer (source, verbatim)", () => {
@@ -148,7 +148,7 @@ describe("R16 A10 · la retention evince une annonce et abandonne ses quittances
     const items = Array.from({ length: 200 }, (_, i) =>
       baueAnschlag({ id: "an-alt-" + i, titel: "Aushang " + i, ts: "2026-01-01T00:00:0" + (i % 10) + ".000Z" }));
     await sSet(ANSCHLAEGE_KEY, { items });
-    await sSet(LESUNGEN_KEY, { "an-alt-0": { "p-daniel": "2026-01-02T08:00:00.000Z" } });
+    await sSet(LESUNGEN_KEY, { "an-alt-0": { "p-dorian": "2026-01-02T08:00:00.000Z" } });
 
     await anschlaegeRepository.erstellen({ titel: "Die 201.", text: "neu" });
 
@@ -173,7 +173,7 @@ describe("R16 A10 · la retention evince une annonce et abandonne ses quittances
 //  Le dossier R16 A10 disait deja l'inverse mot pour mot : « l'anschlag
 //  retire et ses signatures (GARDEES : elles datent un fait) ». Une signature
 //  « gelesen und verstanden » est un acte DATE d'une personne NOMMEE : elle
-//  ne dit pas que l'annonce existe, elle dit que Daniel a lu l'obligation de
+//  ne dit pas que l'annonce existe, elle dit que Dorian a lu l'obligation de
 //  port des EPI le 01.09 a 07:00. Et le retrait lui-meme ne laissait aucune
 //  trace de QUI ni de QUAND (A15). Les deux bancs ci-dessous fixent la regle
 //  neuve ; le premier, qui mesurait l'ancienne, mesure desormais la nouvelle.
@@ -188,7 +188,7 @@ describe("R16 A10 · la suppression d'un Aushang et ses signatures (regle)", () 
   it("mesure : supprimer l'annonce ne touche plus aux signatures (02.09.2026, les 245)", async () => {
     const r = await anschlaegeRepository.erstellen({ titel: "PSA-Pflicht", text: "ab Montag" });
     const id = r.anschlag.id;
-    await anschlaegeRepository.alsGelesen({ id, leserId: "p-daniel", wann: "2026-09-01T07:00:00.000Z" });
+    await anschlaegeRepository.alsGelesen({ id, leserId: "p-dorian", wann: "2026-09-01T07:00:00.000Z" });
     await anschlaegeRepository.loeschen({ id, grund: "Aushang ist veraltet" });
     const lesungen = await sGet(LESUNGEN_KEY, {});
     expect(lesungen[id]).toBeDefined();
@@ -197,10 +197,10 @@ describe("R16 A10 · la suppression d'un Aushang et ses signatures (regle)", () 
   it("dossier R16 A10 : les signatures sont GARDEES — elles datent un fait", async () => {
     const r = await anschlaegeRepository.erstellen({ titel: "PSA-Pflicht", text: "ab Montag" });
     const id = r.anschlag.id;
-    await anschlaegeRepository.alsGelesen({ id, leserId: "p-daniel", wann: "2026-09-01T07:00:00.000Z" });
+    await anschlaegeRepository.alsGelesen({ id, leserId: "p-dorian", wann: "2026-09-01T07:00:00.000Z" });
     await anschlaegeRepository.loeschen({ id, grund: "Aushang ist veraltet" });
     const lesungen = await sGet(LESUNGEN_KEY, {});
-    expect(lesungen[id] && lesungen[id]["p-daniel"]).toBe("2026-09-01T07:00:00.000Z");
+    expect(lesungen[id] && lesungen[id]["p-dorian"]).toBe("2026-09-01T07:00:00.000Z");
     // et l'annonce, elle, a bien quitte le Brett
     const store = await sGet(ANSCHLAEGE_KEY, { items: [] });
     expect(store.items.some((a) => a.id === id)).toBe(false);
@@ -209,7 +209,7 @@ describe("R16 A10 · la suppression d'un Aushang et ses signatures (regle)", () 
   it("et la suppression laisse une trace au Verlauf (qui a retire quoi, quand)", async () => {
     const r = await anschlaegeRepository.erstellen({ titel: "PSA-Pflicht", text: "ab Montag" });
     const id = r.anschlag.id;
-    await anschlaegeRepository.alsGelesen({ id, leserId: "p-daniel", wann: "2026-09-01T07:00:00.000Z" });
+    await anschlaegeRepository.alsGelesen({ id, leserId: "p-dorian", wann: "2026-09-01T07:00:00.000Z" });
     await anschlaegeRepository.loeschen({ id, von: "Miriam", vonRolle: "dispo", grund: "Aushang ist veraltet" });
 
     const log = await sGet(EVENTLOG_KEY, []);
@@ -312,16 +312,16 @@ describe("R16 · le Brett — ce qui tient", () => {
   it("« gelesen und verstanden » est idempotent : le second clic ne redate rien", async () => {
     const r = await anschlaegeRepository.erstellen({ titel: "PSA-Pflicht", text: "ab Montag" });
     const id = r.anschlag.id;
-    await anschlaegeRepository.alsGelesen({ id, leserId: "p-daniel", wann: "2026-09-01T07:00:00.000Z" });
-    await anschlaegeRepository.alsGelesen({ id, leserId: "p-daniel", wann: "2026-09-01T09:00:00.000Z" });
+    await anschlaegeRepository.alsGelesen({ id, leserId: "p-dorian", wann: "2026-09-01T07:00:00.000Z" });
+    await anschlaegeRepository.alsGelesen({ id, leserId: "p-dorian", wann: "2026-09-01T09:00:00.000Z" });
     const les = await sGet(LESUNGEN_KEY, {});
-    expect(les[id]).toEqual({ "p-daniel": "2026-09-01T07:00:00.000Z" });
+    expect(les[id]).toEqual({ "p-dorian": "2026-09-01T07:00:00.000Z" });
   });
 
   it("la signature appartient a UNE personne : le second lecteur ne herite pas du premier", async () => {
     const r = await anschlaegeRepository.erstellen({ titel: "PSA-Pflicht", text: "ab Montag" });
     const id = r.anschlag.id;
-    await anschlaegeRepository.alsGelesen({ id, leserId: "p-daniel", wann: "2026-09-01T07:00:00.000Z" });
+    await anschlaegeRepository.alsGelesen({ id, leserId: "p-dorian", wann: "2026-09-01T07:00:00.000Z" });
     const les = await sGet(LESUNGEN_KEY, {});
     expect(les[id]["p-ben"]).toBeUndefined();
   });

@@ -7418,3 +7418,10 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    03h05 : des postes ouverts dans la démonstration, pour que « Woche
    vorschlagen » propose quelqu'un ; et le troisième chapitre de
    l'Einsatzleiter, Checkliste et Leistungsnachweis.]
+
+« Deploie en production  si tt est vert tt ce qui est a deployer »
+
+[→ (352) TOUT CE QUI EST À DÉPLOYER PART EN PRODUCTION, SI TOUT EST VERT.
+   Reçu le 02.10.2026 vers 03h05 : le Tutorial, les noms inventés de la
+   démonstration, les postes ouverts, le troisième chapitre, les fusions des
+   fenêtres. La condition est la suite entière au vert.]

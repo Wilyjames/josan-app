@@ -45,7 +45,7 @@ beforeEach(() => {
 });
 
 const BASIS = {
-  maId: MA_ID, name: "Teddy Ruf", besonderheit: true, besonderheitGrund: "Materialfahrt",
+  maId: MA_ID, name: "Timon Ruf", besonderheit: true, besonderheitGrund: "Materialfahrt",
   startAdresse: "Bahnhofstr. 5, 67346 Speyer",
   zielAdresse: "Hauptstr. 12, 68159 Mannheim",
 };

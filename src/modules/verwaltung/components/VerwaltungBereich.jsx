@@ -428,7 +428,7 @@ function MaDokUebersicht({ vw, mitarbeiter, gesperrt, maId, setMaId }) {
     // C'est exactement le défaut que l'audit du 24.07 avait corrigé dans
     // `maPlanbar` : « un renouvellement ne débloquait pas — l'ancien exemplaire
     // périmé restait au dossier et continuait de bloquer ». Corrigé là-bas,
-    // laissé ici : la Verwaltung renouvelait le BÜP de Bertan, l'app le
+    // laissé ici : la Verwaltung renouvelait le BÜP de Bertil, l'app le
     // considérait planifiable, et sa vue d'ensemble continuait d'afficher
     // « ✗ abgelaufen ». L'écran alarmait sur un problème résolu.
     // On choisit donc comme `maPlanbar` : un exemplaire ENCORE VALABLE

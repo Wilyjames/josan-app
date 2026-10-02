@@ -24,8 +24,8 @@ const store = { messages: [
   { id: "m2", text: "Anna, dein LN von Wörth fehlt noch",
     vonId: "lnm", vonName: "LN-Management", anListe: [{ id: "m-anna", name: "Anna" }],
     ts: "2026-08-08T09:00:00Z" },
-  { id: "m3", text: "Bertan, bitte den Tankbeleg nachreichen",
-    vonId: "lnm", vonName: "LN-Management", anListe: [{ id: "m-bertan", name: "Bertan" }],
+  { id: "m3", text: "Bertil, bitte den Tankbeleg nachreichen",
+    vonId: "lnm", vonName: "LN-Management", anListe: [{ id: "m-bertil", name: "Bertil" }],
     ts: "2026-08-08T09:30:00Z" },
   { id: "m4", text: "Mache ich heute Abend",
     vonId: "m-anna", vonName: "Anna", anListe: [{ id: "lnm", name: "LN-Management" }],
@@ -39,12 +39,12 @@ describe("ce que chacun voit dans le canal", () => {
     expect(vus({ michId: "m-anna", michName: "Anna" })).toEqual(["m1", "m2", "m4"]);
   });
 
-  it("elle ne voit PAS celui adressé à Bertan", () => {
+  it("elle ne voit PAS celui adressé à Bertil", () => {
     expect(vus({ michId: "m-anna", michName: "Anna" })).not.toContain("m3");
   });
 
-  it("Bertan voit le groupe et le sien — jamais celui d'Anna", () => {
-    const b = vus({ michId: "m-bertan", michName: "Bertan" });
+  it("Bertil voit le groupe et le sien — jamais celui d'Anna", () => {
+    const b = vus({ michId: "m-bertil", michName: "Bertil" });
     expect(b).toEqual(["m1", "m3"]);
     expect(b).not.toContain("m2");
     expect(b, "ni la réponse d'Anna au LN-Manager").not.toContain("m4");
@@ -66,7 +66,7 @@ describe("ce que chacun voit dans le canal", () => {
 
   it("le message de groupe reste visible de TOUS — on n'a rien sur-filtré", () => {
     for (const who of [{ michId: "m-anna", michName: "Anna" },
-      { michId: "m-bertan", michName: "Bertan" },
+      { michId: "m-bertil", michName: "Bertil" },
       { michId: "m-carlos", michName: "Carlos" },
       { michId: "lnm", michName: "LN-Management" }])
       expect(vus(who), JSON.stringify(who)).toContain("m1");

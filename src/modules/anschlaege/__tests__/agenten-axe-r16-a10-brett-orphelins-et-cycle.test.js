@@ -24,7 +24,7 @@ import { anschlaegeFuer, alleAnschlaege, istGueltig, gueltigBisTag, leserTokens,
 import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 
 const DISPO = { name: "Sabine Wagner", drole: "master" };
-const LESER = "ma-daniel";
+const LESER = "ma-dorian";
 const LESER2 = "ma-alina";
 
 beforeEach(() => {
@@ -272,11 +272,11 @@ describe("R16 · transversal — l'annonce et sa cloche, l'annonce et ses signat
     const payload = { titel: "Betriebsversammlung", text: "Freitag", zielgruppe: "alle" };
     const r1 = await anschlaegeRepository.erstellen({ ...payload, von: DISPO.name });
     const c1 = anschlagZiel(payload, r1);
-    const adressen = anschlagEmpfaenger(c1, { mitarbeiter: [{ id: "ma-daniel" }], droles: ["master"] });
-    expect(adressen.sort()).toEqual(["dispo:master", "ma:ma-daniel"]);
+    const adressen = anschlagEmpfaenger(c1, { mitarbeiter: [{ id: "ma-dorian" }], droles: ["master"] });
+    expect(adressen.sort()).toEqual(["dispo:master", "ma:ma-dorian"]);
     // Rejouer la MEME annonce (meme id) rend la MEME adresse de cloche.
     const c2 = anschlagZiel(payload, r1);
-    expect(`anschlag:${c2.id}:ma:ma-daniel`).toBe(`anschlag:${c1.id}:ma:ma-daniel`);
+    expect(`anschlag:${c2.id}:ma:ma-dorian`).toBe(`anschlag:${c1.id}:ma:ma-dorian`);
   });
 
   it("FRONTIERE R9 · « gelesen und verstanden » du Brett ne touche AUCUNE Bestaetigung de Schicht", async () => {

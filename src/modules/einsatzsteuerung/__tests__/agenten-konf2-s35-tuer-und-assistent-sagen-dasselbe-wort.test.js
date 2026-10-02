@@ -6,7 +6,7 @@
 //  figee, la ou elle n'etait qu'une intention de commentaire ».
 //  La confirmation KONF2 (2026-09-05-KONF2/S35.confirm.json) l'a rendue ROUGE
 //  avec ce motif : « aucune surface d'assistant distincte de la matrice n'a ete
-//  localisee pour comparer le motif de Daniel Frei mot pour mot ».
+//  localisee pour comparer le motif de Dorian Frei mot pour mot ».
 //
 //  CE BANC DIT DEUX CHOSES, ET SÉPARÉMENT.
 //

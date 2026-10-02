@@ -5,7 +5,7 @@
 //  on veut ecrire un nom au spalte abgerechnet als ca met directement l
 //  erreur.. au lieu d attendre que l on finisse d ecrirele nom et que ca
 //  propose le dit nom sur sa liste deroulante.. » — cinq refus pour cinq
-//  lettres de « Franck » — puis « et il ya bcp derreur de ce genre dans le
+//  lettres de « Fabian » — puis « et il ya bcp derreur de ce genre dans le
 //  planning et dans tout l app..ces erreurs doivent etre toutes corriger ».
 //
 //  CE QUE CE CHAMP TIENT, ET QUI N'EST PAS NÉGOCIABLE :

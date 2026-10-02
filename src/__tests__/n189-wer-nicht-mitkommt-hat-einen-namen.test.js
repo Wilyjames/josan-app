@@ -123,10 +123,10 @@ describe("n°189 · UNIT — qui est repris, qui ne l'est pas", () => {
 
   it("⑤ la ligne déjà pourvue n'est pas un refus — personne à nommer", () => {
     const b = block();
-    b.pers[0].perDay[3] = { funktion: "300 SAS", gemeldet: "Teddy", abgerechnet: "", auto: "" };
+    b.pers[0].perDay[3] = { funktion: "300 SAS", gemeldet: "Timon", abgerechnet: "", auto: "" };
     const r = teamVomVortagAnwenden(b, 2, 3,
       { darfName: () => ({ erlaubt: false, gruende: [{ code: SPERRE.NICHT_VERFUEGBAR, text: "x" }] }) });
-    expect(b.pers[0].perDay[3].gemeldet, "la saisie de l'utilisateur reste").toBe("Teddy");
+    expect(b.pers[0].perDay[3].gemeldet, "la saisie de l'utilisateur reste").toBe("Timon");
     expect(r.abgelehnt.map((a) => a.name),
       "la porte n'est même pas consultée sur une ligne prise").toEqual(["T14-MA-B"]);
   });

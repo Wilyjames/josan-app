@@ -77,7 +77,7 @@ export function auftragBeenden(speicher) {
  *  Rend la valeur que `applyDemoRole` attend, ou `null` si la démonstration
  *  n'a aucun Mitarbeiter.
  */
-export function demoRolle(profil, mitarbeiter, { bevorzugt = "Daniel Hebinger" } = {}) {
+export function demoRolle(profil, mitarbeiter, { bevorzugt = "Dorian Hellmann" } = {}) {
   const p = txt(profil);
   if (!p) return null;
   if (p !== PROFIL_MITARBEITER) return "d:" + p;

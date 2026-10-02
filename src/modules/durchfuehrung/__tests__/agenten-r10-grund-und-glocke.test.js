@@ -29,7 +29,7 @@ const TAG = "03.08-09.08.26";
 const SCHICHT = "b0:t2:p0";
 const MA = "MA-R10-GLOCKE";
 const basis = {
-  tag: TAG, name: "Daniel Hebinger", maId: MA, schichtKey: SCHICHT,
+  tag: TAG, name: "Dorian Hellmann", maId: MA, schichtKey: SCHICHT,
   akteur: "Einsatzleitung", baustelle: "R10-BAU-001", datumLabel: "Mi 05.08.26",
 };
 const durchEintraege = async () =>

@@ -151,7 +151,7 @@ describe("U0.1 — l'identifiant sur la Schicht", () => {
   });
 
   // ---- mesuré à l'écran le 14.08 sur josan-cockpit.de, défaut n°152 ----
-  // Le datalist `k2-manames` rendait « Daniel Hebinger » DEUX FOIS, chaînes
+  // Le datalist `k2-manames` rendait « Dorian Hellmann » DEUX FOIS, chaînes
   // identiques. Écrire l'identifiant seulement pour les noms univoques
   // revenait donc à l'écrire quand il ne sert à rien et jamais quand il sert.
   it("F9 · la liste de noms distingue les homonymes, et ELLE SEULE", () => {

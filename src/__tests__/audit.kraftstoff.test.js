@@ -18,7 +18,7 @@ import { MEM, setDemo } from "../lib/storage.js";
 import { kraftstoffRepository } from "../modules/kraftstoff/repository.js";
 import { notificationsRepository, _resetDemo } from "../modules/notifications/repository.js";
 
-const MA = { id: "ma-daniel", name: "Daniel Hebinger" };
+const MA = { id: "ma-dorian", name: "Dorian Hellmann" };
 const MANAGER = "Kraftstoff";
 
 /** La cloche telle que la voit RÉELLEMENT un destinataire donné. */

@@ -48,10 +48,10 @@ import { describe, it, expect } from "vitest";
 // aucun nom fabriqué : la liste vient telle quelle de SCHIRM-COULOIR-A-RONDE2.json.
 const ROLE_LU_A_L_ECRAN = [
   "Alain Pierre Nguemnang", "Alex Nguefack", "Annie Begue", "Antoine Kamdem",
-  "Artem Zuentin", "Azem Alija", "Bertan Bogazkaya", "Besjan Berisha",
-  "Cemal Hüroglu", "Chris Tekoh", "Daniel Hebinger", "Diffo Eya´ane Lili Nidelle",
+  "Artem Zuentin", "Azem Alija", "Bertil Bornemann", "Besjan Berisha",
+  "Cemal Hüroglu", "Chris Tekoh", "Dorian Hellmann", "Diffo Eya´ane Lili Nidelle",
   "Dino Islamovic", "Edem Sleima", "Emmanuele Waffo", "Ephraim Okbai",
-  "Fahad Ahmad", "Flaubert Patio", "Franck Nami", "Garcia Lontsi",
+  "Fahad Ahmad", "Flaubert Patio", "Fabian Nack", "Garcia Lontsi",
   "Gökhan Boybeyi", "Hayreddin Öztürk", "Hazir Aliaj", "Hiruy Mehari",
   "T4-MA-STORNO", "T14-MA-B", "T14-MA-C", "P-R01-WERKSTUDENT",
 ];

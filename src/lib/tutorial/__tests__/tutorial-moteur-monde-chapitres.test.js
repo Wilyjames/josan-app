@@ -157,8 +157,8 @@ describe("UNIT · le monde d'exercice : l'ordre de mission", () => {
   });
   it("le rôle d'exercice : un bureau garde son profil, un Mitarbeiter joue celui de la démonstration", () => {
     expect(demoRolle("lohn", [])).toBe("d:lohn");
-    const ma = [{ name: "A B" }, { name: "Daniel Hebinger", setupOk: true }];
-    expect(demoRolle(PROFIL_MITARBEITER, ma)).toBe("m:Daniel Hebinger");
+    const ma = [{ name: "A B" }, { name: "Dorian Hellmann", setupOk: true }];
+    expect(demoRolle(PROFIL_MITARBEITER, ma)).toBe("m:Dorian Hellmann");
     expect(demoRolle(PROFIL_MITARBEITER, [{ name: "A B" }, { name: "C D", setupOk: true }])).toBe("m:C D");
     expect(demoRolle(PROFIL_MITARBEITER, [])).toBeNull();
     expect(demoRolle("", ma)).toBeNull();
