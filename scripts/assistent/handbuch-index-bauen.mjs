@@ -47,6 +47,41 @@ function datumVon(datei) {
   } catch { return null; }
 }
 
+/**
+ *  LE NOM DE CHAQUE MANUEL — une DONNEE, pas un texte d ecran.
+ *
+ *  02.10.2026, remarque de la fenetre integratrice, et elle est juste : un
+ *  titre de manuel n est pas une phrase que la maison adresse a quelqu un,
+ *  c est le nom d un document. Il n a donc pas a etre traduit en cinq
+ *  langues : « Einsatzleiter » reste « Einsatzleiter » en roumain comme en
+ *  polonais, puisque c est le nom du fichier que l ecran ouvre.
+ *
+ *  Ces noms vivaient dans un litteral de lib/assistent/handbuch.js, ou le
+ *  balayage des textes d ecran les voyait et les reclamait. Ils entrent
+ *  desormais dans l index, avec le reste de ce qu on sait des manuels.
+ *
+ *  Les trente-cinq manuels portent TOUS le meme h1 (« Notice d utilisation »),
+ *  qui ne les distingue pas : leur identite est leur fichier, et cette table
+ *  lui donne le nom sous lequel la maison le designe.
+ */
+const NAMEN = {
+  administrator: "Administrator", einsatzleiter: "Einsatzleiter",
+  fahrgemeinschaft: "Fahrgemeinschaft", fuhrpark: "Fuhrpark",
+  geschaeftsfuehrung: "Geschaeftsfuehrung", "guide-general": "Allgemeine Einfuehrung",
+  kraftstoff: "Kraftstoff", lnb: "Lohnbuchhaltung", lohn: "Lohn",
+  material: "Material", mitarbeiter: "Mitarbeiter", "mitarbeiter-de": "Mitarbeiter (deutsch)",
+  projektmanager: "Projektmanager", sakra: "Sakra", statistiker: "Statistiker",
+  teamleiter: "Teamleiter", unterkunft: "Unterkunft", verwaltung: "Verwaltung",
+  unterweisungen: "Unterweisungen (Uebersicht)",
+};
+/** Le nom d un manuel, ou son fichier quand la table ne le nomme pas. */
+function nameVon(stamm) {
+  if (NAMEN[stamm]) return NAMEN[stamm];
+  const u = /^unterweisung-(.+)$/.exec(stamm);
+  if (u) return "Unterweisung " + (NAMEN[u[1]] || u[1]);
+  return stamm;
+}
+
 const DOSSIER = "docs/handbuch";
 const ZIEL = "src/lib/assistent/handbuchIndex.js";
 
@@ -80,7 +115,7 @@ const abschnitte = [];
 for (const d of dateien) {
   const m = manuelLesen(d);
   if (!m.abschnitte.length) continue;
-  manuels.push({ h: m.stamm, titel: m.titel || m.stamm, titelAusDatei: m.titelAusDatei, stand: datumVon(d) });
+  manuels.push({ h: m.stamm, name: nameVon(m.stamm), titel: m.titel || m.stamm, titelAusDatei: m.titelAusDatei, stand: datumVon(d) });
   for (const a of m.abschnitte) abschnitte.push(a);
 }
 

@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-02T00:01:07.635Z",
+ "erzeugtAm": "2026-10-02T00:07:36.247Z",
  "quelle": "scripts/v10/gardes/flex-zeilen-sweep.mjs",
  "vokabular": {
   "reihen": 382,
@@ -20,7 +20,7 @@
   {
    "art": "ohne_belang",
    "datei": "src/legacy/App.jsx",
-   "zeile": 5573,
+   "zeile": 5577,
    "reihe": "wm-top",
    "spalte": "wm-warn",
    "knoepfe": 1,
