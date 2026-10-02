@@ -1,9 +1,9 @@
 {
- "erzeugtAm": "2026-10-02T03:12:35.829Z",
+ "erzeugtAm": "2026-10-02T06:36:40.385Z",
  "quelle": "scripts/v10/gardes/flex-zeilen-sweep.mjs",
  "vokabular": {
-  "reihen": 384,
-  "wachsend": 202,
+  "reihen": 386,
+  "wachsend": 204,
   "festeBreiten": 11
  },
  "summe": {
@@ -13,14 +13,14 @@
   "festeBreite": 0,
   "nichtGelesen": 7,
   "dateien": 0,
-  "gelesene": 176
+  "gelesene": 177
  },
  "proDatei": {},
  "faelle": [
   {
    "art": "ohne_belang",
    "datei": "src/legacy/App.jsx",
-   "zeile": 5616,
+   "zeile": 5655,
    "reihe": "wm-top",
    "spalte": "wm-warn",
    "knoepfe": 1,
