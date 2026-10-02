@@ -1,6 +1,14 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 02.10.2026 - Wortlaut 340, lot K : le verbe NOMMER UNE ANOMALIE. Phrases sans nombre et sans nom ; la couche de langue les assemble.
+    "Diese Auswertung liegt außerhalb deiner Rechte.": "Cette analyse dépasse tes droits.",
+    "Kein einziger Punkt der Reihe ist gelesen.": "Aucun point de la série n'est lu.",
+    "Die Reihe ist zu kurz, um etwas zu beurteilen.": "La série est trop courte pour juger quoi que ce soit.",
+    "Alle Punkte der Reihe sind gleich: nichts sticht heraus.": "Tous les points de la série sont égaux : rien ne ressort.",
+    "Nichts sticht aus der Reihe heraus.": "Rien ne sort de la série.",
+    "Ein Wert sticht aus der Reihe heraus.": "Une valeur sort de la série.",
+    "Dabei fehlen Punkte der Reihe: das Urteil steht unter Vorbehalt.": "Des points de la série manquent : le jugement reste sous réserve.",
     // 02.10.2026 - Wortlaut 340 : Planungsassistent, lots E, F et G (remplacement, comparaison, adresses)
     "Checkliste und Leistungsnachweis vorbereiten": "Préparer la Checkliste et le Leistungsnachweis",
     "Die Dokumente der Baustelle füllen sich aus dem Plan. Du prüfst sie, statt sie abzuschreiben.": "Les documents du chantier se remplissent depuis le plan. Tu les vérifies au lieu de les recopier.",
@@ -11525,6 +11533,14 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 02.10.2026 - Wortlaut 340, lot K : le verbe NOMMER UNE ANOMALIE. Phrases sans nombre et sans nom ; la couche de langue les assemble.
+    "Diese Auswertung liegt außerhalb deiner Rechte.": "This analysis is beyond your rights.",
+    "Kein einziger Punkt der Reihe ist gelesen.": "Not a single point of the series has been read.",
+    "Die Reihe ist zu kurz, um etwas zu beurteilen.": "The series is too short to judge anything.",
+    "Alle Punkte der Reihe sind gleich: nichts sticht heraus.": "Every point of the series is equal: nothing stands out.",
+    "Nichts sticht aus der Reihe heraus.": "Nothing stands out from the series.",
+    "Ein Wert sticht aus der Reihe heraus.": "One value stands out from the series.",
+    "Dabei fehlen Punkte der Reihe: das Urteil steht unter Vorbehalt.": "Points of the series are missing: the verdict stands with a reservation.",
     // 02.10.2026 - Wortlaut 340 : Planungsassistent, lots E, F et G (remplacement, comparaison, adresses)
     "Checkliste und Leistungsnachweis vorbereiten": "Preparing the checklist and the Leistungsnachweis",
     "Die Dokumente der Baustelle füllen sich aus dem Plan. Du prüfst sie, statt sie abzuschreiben.": "The site documents fill themselves from the plan. You check them instead of copying them.",
@@ -23028,6 +23044,14 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 02.10.2026 - Wortlaut 340, lot K : le verbe NOMMER UNE ANOMALIE. Phrases sans nombre et sans nom ; la couche de langue les assemble.
+    "Diese Auswertung liegt außerhalb deiner Rechte.": "Bu değerlendirme yetkilerinin dışında.",
+    "Kein einziger Punkt der Reihe ist gelesen.": "Serinin tek bir noktası bile okunmadı.",
+    "Die Reihe ist zu kurz, um etwas zu beurteilen.": "Seri bir şey değerlendirmek için fazla kısa.",
+    "Alle Punkte der Reihe sind gleich: nichts sticht heraus.": "Serinin tüm noktaları eşit: hiçbir şey öne çıkmıyor.",
+    "Nichts sticht aus der Reihe heraus.": "Seriden hiçbir şey öne çıkmıyor.",
+    "Ein Wert sticht aus der Reihe heraus.": "Bir değer seriden öne çıkıyor.",
+    "Dabei fehlen Punkte der Reihe: das Urteil steht unter Vorbehalt.": "Serinin bazı noktaları eksik: karar çekinceyle verilmiştir.",
     // 02.10.2026 - Wortlaut 340 : Planungsassistent, lots E, F et G (remplacement, comparaison, adresses)
     "Checkliste und Leistungsnachweis vorbereiten": "Kontrol listesini ve Leistungsnachweis'i hazırlamak",
     "Die Dokumente der Baustelle füllen sich aus dem Plan. Du prüfst sie, statt sie abzuschreiben.": "Şantiye belgeleri plandan dolar. Onları yeniden yazmak yerine kontrol edersin.",
@@ -34532,6 +34556,14 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 02.10.2026 - Wortlaut 340, lot K : le verbe NOMMER UNE ANOMALIE. Phrases sans nombre et sans nom ; la couche de langue les assemble.
+    "Diese Auswertung liegt außerhalb deiner Rechte.": "Ta analiza wykracza poza Twoje uprawnienia.",
+    "Kein einziger Punkt der Reihe ist gelesen.": "Żaden punkt serii nie został odczytany.",
+    "Die Reihe ist zu kurz, um etwas zu beurteilen.": "Seria jest za krótka, aby cokolwiek ocenić.",
+    "Alle Punkte der Reihe sind gleich: nichts sticht heraus.": "Wszystkie punkty serii są równe: nic się nie wyróżnia.",
+    "Nichts sticht aus der Reihe heraus.": "Nic nie odstaje od serii.",
+    "Ein Wert sticht aus der Reihe heraus.": "Jedna wartość odstaje od serii.",
+    "Dabei fehlen Punkte der Reihe: das Urteil steht unter Vorbehalt.": "Brakuje punktów serii: ocena pozostaje z zastrzeżeniem.",
     // 02.10.2026 - Wortlaut 340 : Planungsassistent, lots E, F et G (remplacement, comparaison, adresses)
     "Checkliste und Leistungsnachweis vorbereiten": "Przygotowanie listy kontrolnej i Leistungsnachweis",
     "Die Dokumente der Baustelle füllen sich aus dem Plan. Du prüfst sie, statt sie abzuschreiben.": "Dokumenty budowy wypełniają się z planu. Sprawdzasz je, zamiast przepisywać.",
@@ -46042,6 +46074,14 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 02.10.2026 - Wortlaut 340, lot K : le verbe NOMMER UNE ANOMALIE. Phrases sans nombre et sans nom ; la couche de langue les assemble.
+    "Diese Auswertung liegt außerhalb deiner Rechte.": "Această analiză depășește drepturile tale.",
+    "Kein einziger Punkt der Reihe ist gelesen.": "Niciun punct al seriei nu a fost citit.",
+    "Die Reihe ist zu kurz, um etwas zu beurteilen.": "Seria este prea scurtă pentru a judeca ceva.",
+    "Alle Punkte der Reihe sind gleich: nichts sticht heraus.": "Toate punctele seriei sunt egale: nimic nu iese în evidență.",
+    "Nichts sticht aus der Reihe heraus.": "Nimic nu iese din serie.",
+    "Ein Wert sticht aus der Reihe heraus.": "O valoare iese din serie.",
+    "Dabei fehlen Punkte der Reihe: das Urteil steht unter Vorbehalt.": "Lipsesc puncte ale seriei: verdictul rămâne cu rezervă.",
     // 02.10.2026 - Wortlaut 340 : Planungsassistent, lots E, F et G (remplacement, comparaison, adresses)
     "Checkliste und Leistungsnachweis vorbereiten": "Pregătirea listei de verificare și a Leistungsnachweis",
     "Die Dokumente der Baustelle füllen sich aus dem Plan. Du prüfst sie, statt sie abzuschreiben.": "Documentele șantierului se completează din plan. Le verifici în loc să le copiezi.",
