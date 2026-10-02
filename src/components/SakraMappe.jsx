@@ -136,6 +136,52 @@ export default function SakraMappe({
       <UnterwegsLeiste unterwegs={unterwegs} mappe={mappe} name={name} maId={maId}
         person={person} onDokument={onDokument} />
     </div>);
+  // ============================================================
+  //  02.10.2026 — CE QUI ATTEND SA SIGNATURE, QUEL QUE SOIT LE JOUR.
+  //
+  //  Wilfrid : « celui qui reçoit le Leistungsnachweis a-t-il un écran pour
+  //  gérer et pour signer ? », puis « même checkliste n existe pas chez
+  //  franknami ». Les documents de la Mappe ne vivaient que dans la Schicht
+  //  DU JOUR : sans Schicht aujourd'hui, ou pour un LN signé après ses
+  //  Schichten, la personne ne voyait rien. Cette section les montre tous,
+  //  rendus par `dokumenteZurUnterschrift`, dans les DEUX branches de la
+  //  Mappe. Elle OUVRE le même écran de document que la section du jour, avec
+  //  son pad : aucune seconde porte de signature.
+  //
+  //  Elle se TAIT quand rien n'est lu ou que la liste est vide : la section du
+  //  jour dit déjà « nicht gemessen », et une liste vide n'a rien à apprendre.
+  // ============================================================
+  const zu = mappe && mappe.zurUnterschrift;
+  const zuOffen = zu && zu.gemessen ? zu.liste.filter((d) => !d.fertig).length : 0;
+  const zurUnterschrift = zu && zu.gemessen && zu.liste.length ? (
+    <section className="sm-zu card" data-anker="sakra-mappe-zur-unterschrift">
+      <h3 className="sm-zu-t">{tt("Zur Unterschrift")}
+        {zuOffen ? <span className="sm-chip" data-anker="sakra-mappe-zu-anzahl">{zuOffen}</span> : null}</h3>
+      <ul className="sm-liste">
+        {zu.liste.map((d) => (
+          <li key={d.id} className={d.fertig ? "sm-zu-fertig" : ""}
+            data-anker="sakra-mappe-zu-dokument" data-dokument={d.id} data-vorlage={d.vorlage}>
+            {/* La séparation vit DANS le texte, pas seulement dans le dessin :
+                sans elle, « Checklist » et le chantier se collaient à l'écran
+                (« ChecklistNeustadt »), et un lecteur d'écran ou une copie les
+                colle de la même façon. Le CSS ne fait que l'aérer. */}
+            <span className="sm-zu-kopf">
+              <b>{tt(d.wort || "Dokument")}</b>
+              {d.baustelle ? <span className="sm-zu-ort">{" · "}{d.baustelle}</span> : null}
+            </span>
+            <span className="sm-sub">
+              {d.von ? berlinDatum(d.von) : ""}{d.bis && d.bis !== d.von ? ` – ${berlinDatum(d.bis)}` : ""}
+              {` · ${tt("Version")} ${d.version}`}
+              {d.gabarit ? ` · ${d.unterschrieben}/${d.imApp} ${tt("unterschrieben")}` : ""}
+              {d.gabarit && d.fuerMich.length ? ` · ${d.fuerMich.length} ${tt("zu unterschreiben")}` : ""}
+            </span>
+            {onDokument
+              ? <button type="button" className="btn-ghost" data-anker="sakra-mappe-zu-oeffnen"
+                onClick={() => onDokument(d.id)}>{tt("Öffnen")}</button>
+              : null}
+          </li>))}
+      </ul>
+    </section>) : null;
   // La Mappe elle-même peut ne pas avoir été lue : le plan n'est pas chargé,
   // ou la personne n'a pas de dossier. On ne rend PAS « aucune Schicht ».
   if (!mappe || mappe.gemessen !== true) {
@@ -147,6 +193,7 @@ export default function SakraMappe({
         </div>
         <Stumm anker="sakra-mappe-ungelesen" titel="Der Plan wurde nicht gelesen" />
         {leiste}
+        {zurUnterschrift}
       </div>
     );
   }
@@ -161,6 +208,7 @@ export default function SakraMappe({
         {name ? <span className="sm-name">{name}</span> : null}
       </div>
       {leiste}
+      {zurUnterschrift}
 
       {/* AUCUNE SCHICHT AUJOURD'HUI — et c'est MESURÉ. La phrase le dit, pour
           qu'on ne la confonde pas avec un plan qui n'a pas été lu. */}

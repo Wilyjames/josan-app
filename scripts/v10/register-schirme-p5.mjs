@@ -581,6 +581,13 @@ schirme.push({
     "sakra-mappe-dokumente", "sakra-mappe-dokument",
     "sakra-mappe-dokument-oeffnen", "sakra-mappe-dokumente-leer",
     "sakra-mappe-dokumente-stumm",
+    // 02.10.2026 — CE QUI ATTEND SA SIGNATURE, QUEL QUE SOIT LE JOUR. La
+    // section du jour ne montrait que la Schicht d'aujourd'hui : sans Schicht,
+    // ou pour un LN signé après ses Schichten, rien. Celle-ci liste tous les
+    // documents dont la personne est destinataire, dans les deux branches de
+    // la Mappe, et ouvre le même écran de document.
+    "sakra-mappe-zur-unterschrift", "sakra-mappe-zu-anzahl",
+    "sakra-mappe-zu-dokument", "sakra-mappe-zu-oeffnen",
     "sakra-mappe-material-erwartet", "sakra-mappe-material-beimir",
     "sakra-mappe-material-oeffnen", "sakra-mappe-chat-oeffnen",
     "sakra-mappe-stumm-zeile",

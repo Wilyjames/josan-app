@@ -51,6 +51,10 @@ import {
 import { aktuelleVersion, normDokument } from "./dokument/objekt.js";
 import { zonenVon, unterschriftenStand, darfZoneUnterschreiben } from "./dokument/unterschrift.js";
 import { gabaritFuerDokument } from "./dokument/gabarite.js";
+// 02.10.2026 — les destinataires d'un document : la SEULE règle côté client
+// (« an die Sakra jeder Schicht ; sinon tout le Team »), miroir de
+// `ln_zustaendig()` en base. Elle n'est pas réécrite ici.
+import { dokumentEmpfaenger } from "./dokument/teilen.js";
 // 01.10.2026 · S4 (Wortlaut 268, §5) — L'EN-TÊTE DE LA MAPPE ET LA PROPRIÉTÉ
 // DU MATÉRIEL. « À 21 h 35, la Sakra ouvre sa Sakra-Mappe. En haut, elle lit :
 // Deux points restent ouverts avant la vacation. » Les points viennent de la
@@ -432,6 +436,109 @@ export function dokumenteDerSchicht(data, e, dokumente, person) {
   return { gemessen: true, liste };
 }
 
+// ============================================================
+//  02.10.2026 — LES DOCUMENTS À SIGNER, TOUTES DATES CONFONDUES.
+//
+//  ÉLARGI AU-DELÀ DU LN sur le second constat de Wilfrid : « même checkliste
+//  n existe pas chez franknami ». La cause est la même pour les trois : la
+//  Mappe « Heute » ne montre ses documents QUE pour la Schicht du jour. Une
+//  personne sans Schicht aujourd'hui (« Für heute steht keine Schicht in
+//  deinem Plan ») ne voyait donc AUCUN document, ni LN, ni Checkliste, ni
+//  Kontrolle. Cette liste prend les trois modèles que la maison sait nommer
+//  (`wortDerVorlage`) ; un modèle inconnu n'y entre pas.
+//
+//  LE FAIT, signalé par Wilfrid : « celui qui reçoit le Leistungsnachweis
+//  a-t-il un écran pour gérer et pour signer ? » Non. Mesuré dans la source :
+//   · l'écran « Leistungsnachweise » de la Sakra (SakraLnBereich) est le
+//     circuit d'AOÛT. Son hook lit `["ln","state"]`, les DÉPÔTS photo ou
+//     PDF ; il ne lit pas le magasin des documents, où vit le LN que le
+//     LN-Manager PRÉPARE. Ce LN n'y apparaît jamais ;
+//   · le seul endroit où il apparaît est la Mappe « Heute », par
+//     `dokumenteDerSchicht` ci-dessus, et SEULEMENT si sa période couvre la
+//     Schicht DU JOUR. Or un LN se signe en fin de période, après ses
+//     Schichten : envoyé le lendemain, il n'est visible NULLE PART.
+//  La règle de signature était juste et complète ; rien ne menait la Sakra
+//  jusqu'à elle. C'est « un écran livré sans hôte ».
+//
+//  CE QUE CETTE LECTURE REND, ET D'OÙ. Tous les LN COURANTS (la dernière
+//  version de chaque chaîne, la règle d'`objekt.js`) dont la personne est
+//  DESTINATAIRE, par `dokumentEmpfaenger` — la règle de l'envoi, pas une
+//  seconde. Aucun filtre de jour : c'est tout l'objet de cette liste.
+//
+//  POURQUOI LE DESTINATAIRE ET NON « UNE ZONE QU'ELLE PEUT SIGNER ».
+//  `darfZoneUnterschreiben` juge les obligations manquantes AVANT la
+//  compétence : un LN encore « zu ergänzen » refuse toutes ses zones, à
+//  tout le monde. Filtrer par zone signable aurait caché précisément les LN
+//  qui attendent quelque chose de la Sakra. Le compte de ce qui lui reste
+//  (`fuerMich`) est rendu à part, pour l'écran.
+//
+//  `null`/non-tableau = PAS LU, et la liste le dit (`gemessen:false`) ; une
+//  liste vide est un fait mesuré. Les deux ne se confondent pas.
+// ============================================================
+export function dokumenteZurUnterschrift(data, dokumente, person) {
+  if (!Array.isArray(dokumente)) return nichtGemessen();
+  if (!data || !Array.isArray(data.weeks)) return nichtGemessen();
+  const wer = txt(person && person.name);
+  const werId = txt(person && person.maId);
+  if (!wer && !werId) return nichtGemessen();
+
+  const gruppen = new Map();
+  for (const d of dokumente) {
+    const n = normDokument(d);
+    if (!n || !n.id || !wortDerVorlage(n.vorlage)) continue;
+    const w = n.wurzel || n.id;
+    if (!gruppen.has(w)) gruppen.set(w, []);
+    gruppen.get(w).push(n);
+  }
+  const aktuelle = [...gruppen.entries()]
+    .map(([w, kette]) => aktuelleVersion(kette, w)).filter(Boolean);
+
+  const sd = data.stammdaten || null;
+  const liste = [];
+  for (const dok of aktuelle) {
+    const einsaetze = einsaetzeDesDokuments(data, dok);
+    if (!Array.isArray(einsaetze) || !einsaetze.length) continue;
+    const empfaenger = dokumentEmpfaenger(einsaetze, sd);
+    const ich = empfaenger.some((p) =>
+      (werId && txt(p.maId) === werId) || (wer && gleicherName(p.name, wer)));
+    if (!ich) continue;
+    const gabarit = gabaritFuerDokument(dok);
+    const zonen = gabarit ? zonenVon(gabarit) : [];
+    const stand = unterschriftenStand(dok, zonen);
+    const fuerMich = zonen.filter((zone) => {
+      const nein = darfZoneUnterschreiben(zone, person, dok, einsaetze);
+      return nein === null || (nein && nein.code === "kunde_ohne_name");
+    }).map((zone) => zone.id);
+    const z = dok.zeitraum && typeof dok.zeitraum === "object" ? dok.zeitraum : null;
+    // Une semaine introuvable rend « » et non une exception : le jour se tait.
+    const tage = einsaetze.map((e) => {
+      const w = data.weeks.find((x) => x && x.tag === e.weekTag);
+      return w ? tagDesEinsatzes(w, e) : "";
+    }).filter(Boolean).sort();
+    liste.push({
+      id: dok.id, wurzel: dok.wurzel || dok.id, vorlage: dok.vorlage,
+      wort: wortDerVorlage(dok.vorlage),
+      version: dok.version, zustand: dok.zustand,
+      baustelle: txt(einsaetze[0] && einsaetze[0].baustelle) || "—",
+      kunde: txt(dok.kunde) || txt(einsaetze[0] && einsaetze[0].kunde),
+      von: isoOderLeer(z && z.von) || tage[0] || "",
+      bis: isoOderLeer(z && z.bis) || tage[tage.length - 1] || "",
+      zonen: stand.gesamt, imApp: stand.imApp,
+      unterschrieben: stand.unterschrieben, offen: stand.offenImApp,
+      fuerMich, gabarit: !!gabarit,
+      // Tout ce que l'app peut signer l'est : il ne reste rien à faire ici.
+      fertig: !!gabarit && stand.imApp > 0 && stand.unterschrieben >= stand.imApp,
+    });
+  }
+  // Ce qui attend un geste d'abord, puis le plus ancien : un LN qui traîne
+  // bloque de l'argent, c'est lui qu'on doit voir en premier.
+  liste.sort((a, b) => (a.fertig - b.fertig)
+    || ((b.fuerMich.length > 0) - (a.fuerMich.length > 0))
+    || txt(a.von).localeCompare(txt(b.von))
+    || txt(a.id).localeCompare(txt(b.id)));
+  return { gemessen: true, liste };
+}
+
 /**
  * LE MATÉRIEL ATTENDU. Ce que l'Einsatz nomme sur sa cellule et ce que le
  * magasin dit être chez cette personne : ce sont DEUX faits, et la Mappe ne
@@ -510,8 +617,13 @@ export function sakraMappe(data, name, quellen = {}) {
   const q = quellen && typeof quellen === "object" ? quellen : {};
   const jetzt = q.jetzt instanceof Date ? q.jetzt : new Date(q.jetzt || Date.now());
   const heute = tagVon(jetzt);
+  // 02.10.2026 — LES DOCUMENTS À SIGNER NE DÉPENDENT PAS DU JOUR. Ils sont
+  // lus ici, une fois, et rendus dans LES DEUX retours : une personne sans
+  // Schicht aujourd'hui doit voir ce qu'elle a encore à signer, c'est même
+  // exactement le cas qui la laissait sans rien.
+  const zurUnterschrift = dokumenteZurUnterschrift(data, q.dokumente, q.person);
   const sch = schichtenHeute(data, name, jetzt);
-  if (!sch.gemessen) return { tag: heute, gemessen: false, schichten: null };
+  if (!sch.gemessen) return { tag: heute, gemessen: false, schichten: null, zurUnterschrift };
   const schichten = sch.liste.map((e) => {
     const z = zusatzDerSchicht(data, e);
     const [von, bis] = splitUhrzeit(e.uhrzeit);
@@ -560,7 +672,7 @@ export function sakraMappe(data, name, quellen = {}) {
       }),
     };
   });
-  return { tag: heute, gemessen: true, schichten };
+  return { tag: heute, gemessen: true, schichten, zurUnterschrift };
 }
 
 /** Les sections d'une Schicht qui n'ont PAS été mesurées, par leur nom. La
