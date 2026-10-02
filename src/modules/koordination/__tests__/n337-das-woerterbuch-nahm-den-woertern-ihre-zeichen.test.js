@@ -70,6 +70,7 @@ import { eskalationen } from "../logic.js";
 import { ENTSCHEIDUNG_REGELN } from "../../../lib/entscheidungen.js";
 import auto from "../../../i18n.auto.js";
 import { ttFor } from "../../../i18n.js";
+import { MOTS_LEGITIMES } from "./n337-mots-legitimes.js";
 
 const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 const STEM = "Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert";
@@ -118,32 +119,13 @@ const sansSignes = (s) =>
 const motsDe = (s) =>
   String(s).split(/[^A-Za-zÀ-ÖØ-öø-ÿĀ-ſȘșȚțİıĞğŞş]+/).filter((w) => w.length >= 4);
 
-// 01.10.2026 . QM3 — LES MOTS NUS QUI SONT DE VRAIS MOTS, NOMMES UN PAR UN.
-//
-//  Cette digue compte des SOUPCONS, et le soupcon naît d'une comparaison : un
-//  mot nu ne devient suspect que le jour ou son jumeau accentue entre au
-//  dictionnaire. Le 01.10, une seule traduction neuve — « Controles ciblés,
-//  couverture, répétitions, efficacité… » — a fait basculer CINQ entrees
-//  anciennes et JUSTES du bon cote au mauvais, sans qu'une lettre y change :
-//  « Heures cibles (contrat) », « Heures cibles du mois », « Heures
-//  cibles/semaine »… « Cibles » est le pluriel de « cible », ce n'est pas
-//  « ciblés » ampute de son accent.
-//
-//  ON NOMME DONC LE MOT, AVEC SA RAISON, AU LIEU DE RELEVER LE PLAFOND. Un
-//  plafond releve perd ses dents sur TOUT le dictionnaire ; un mot nomme n'en
-//  perd que sur lui-meme, et la ligne dit pourquoi. Toute entree ajoutee ici
-//  doit porter son motif ecrit, comme partout ailleurs dans ce depot.
-const MOTS_LEGITIMES = {
-  // « heures cibles » : le nom commun au pluriel, et non le participe « ciblés ».
-  fr: new Set(["cibles"]),
-  // 02.10.2026 : « YARIN » est la capitale exacte de « yarın » (le I sans point
-  // reste I en capitale) ; le soupçon est né le jour où « yarın » en minuscules
-  // est entré au dictionnaire. JavaScript le rabaisse en « yarin ».
-  tr: new Set(["yarin"]),
-  // 02.10.2026 : « se poate planifica » est l infinitif, et non l impératif
-  // « planifică » amputé de son signe.
-  ro: new Set(["planifica"]),
-};
+// 02.10.2026 : LA LISTE DES MOTS LEGITIMES A DEMENAGE, et c est une
+// correction, pas un rangement. Elle vit dans `./n337-mots-legitimes.js`
+// parce que l outil qui reecrit la digue (`scripts/reprise/n337-plafond.mjs`)
+// applique la MEME regle et ne la connaissait pas : il comptait quatorze en
+// francais la ou ce banc en compte neuf, refusait de travailler, et un
+// plafond ecrit par lui n aurait pas ete celui de la regle. Les motifs des
+// mots sont restes avec eux, la-bas, ligne par ligne.
 
 /** Valeurs dont un mot existe accentue dans la MEME langue et qui n'apparait
  *  jamais nu dans une valeur correctement accentuee : signature d'une saisie
@@ -1099,7 +1081,26 @@ const PORTEURS_L209 = [
 // plafond suit donc d une unité en polonais et en roumain, et seulement pour
 // elles : une valeur qui a PERDU ses signes ne s inscrit pas, elle se corrige
 // (le turc « bağlanacak », corrigé le même jour, est resté à 13).
-const PLAFOND = { fr: 9, tr: 13, pl: 9, ro: 6 };
+// 02.10.2026 . POURQUOI LE TURC BAISSE, ET CE QUE CE BANC ETAIT EN TRAIN DE
+// DIRE. L assertion ⑧ compare par egalite stricte : la digue n est pas un
+// plafond souple, elle doit valoir le compte au nombre pres. Elle disait 13,
+// le compte en dit 12, et ce banc etait donc ROUGE sur le turc.
+//
+// Le 13 ne venait pas d une mesure : il venait de l outil qui reecrit cette
+// ligne, scripts/reprise/n337-plafond.mjs, qui annoncait « la meme regle que
+// le banc » et ne connaissait pas les MOTS LEGITIMES. Le turc « yarin », nomme
+// legitime le 02.10 (c est la capitale exacte de « yarın »), sortait du compte
+// du banc et restait dans le compte de l outil : le banc comptait 12, l outil
+// 13, et c est le 13 qui a ete inscrit ici. Un chiffre ecrit par un outil qui
+// ne joue pas la regle du banc rend le banc faux, dans un sens comme dans
+// l autre.
+//
+// Les deux lisent desormais la meme liste (./n337-mots-legitimes.js), et le
+// compte verifie avant cette ecriture est { fr: 9, tr: 12, pl: 9, ro: 6 }.
+// digue réécrite par scripts/reprise/n337-plafond.mjs le 2026-10-02
+// La digue baisse : tr 13 → 12. La cause n'est pas devinée ici : les clés et
+// les mots encore en cause sont nommés par le journal de ce script.
+const PLAFOND = { fr: 9, tr: 12, pl: 9, ro: 6 };
 
 const GF = path.resolve(process.cwd(), "src/modules/koordination/components/GfCockpit.jsx");
 const GF_SOURCE = fs.readFileSync(GF, "utf8");

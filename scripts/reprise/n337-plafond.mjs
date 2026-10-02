@@ -2,7 +2,7 @@
 // réécrit la digue PLAFOND du banc — vers le BAS seulement : une digue ne
 // monte jamais. S'arrête et nomme la langue si un compte dépasse la digue.
 //
-// 02.10.2026 — DEUX DÉFAUTS CORRIGÉS. Ils tenaient tous les deux au même
+// 02.10.2026 — TROIS DÉFAUTS CORRIGÉS. Les deux premiers tenaient au même
 // travers : ce script écrivait ailleurs que chez lui, et racontait autre chose
 // que ce qu'il venait de faire.
 //
@@ -20,11 +20,20 @@
 //     DATÉE et MARQUÉE, qu'il remplace lui-même à la réécriture suivante, et il
 //     ne prétend plus connaître la raison : il nomme le mouvement (de combien à
 //     combien, et dans quelle langue) et renvoie à son journal pour les mots.
+//   · ET LE TROISIEME, LE PIRE : il annoncait « la meme regle que le banc »
+//     et il ne connaissait pas les MOTS LEGITIMES, ces mots nus qui sont de
+//     vrais mots et que le banc ecarte un par un. Il comptait donc plus haut
+//     que le banc (quatorze en francais la ou le banc en compte neuf, sept en
+//     roumain la ou il en compte six), il s arretait sur « DEPASSE » devant un
+//     dictionnaire que le banc accepte, et s il avait ecrit, il aurait ecrit un
+//     plafond qui n est pas celui de la regle. La liste est maintenant la meme
+//     source pour les deux : n337-mots-legitimes.js, a cote du banc.
 import { readFileSync, writeFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 const RACINE = new URL("../../", import.meta.url);
 const B = fileURLToPath(new URL("src/modules/koordination/__tests__/n337-das-woerterbuch-nahm-den-woertern-ihre-zeichen.test.js", RACINE));
 const m = await import(new URL("src/i18n.auto.js", RACINE).href + "?x=" + Date.now());
+const { MOTS_LEGITIMES } = await import(new URL("src/modules/koordination/__tests__/n337-mots-legitimes.js", RACINE).href);
 const auto = m.AUTO || m.default || m;
 const DIAC = /[À-ÖØ-öø-ÿĀ-ſȘșȚțİıĞğŞş]/;
 const sansSignes = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "")
@@ -44,7 +53,13 @@ for (const langue of ["fr", "tr", "pl", "ro"]) {
   let n = 0;
   for (const [cle, val] of entrees) {
     if (DIAC.test(val)) continue;
-    const casses = motsDe(val).filter((w) => { const nu = w.toLowerCase(); const ref = accentue.get(nu); return ref && ref.toLowerCase() !== nu && !nuLegitime.has(nu); });
+    const nommes = MOTS_LEGITIMES[langue] || new Set();
+    const casses = motsDe(val).filter((w) => {
+      const nu = w.toLowerCase();
+      if (nommes.has(nu)) return false;
+      const ref = accentue.get(nu);
+      return ref && ref.toLowerCase() !== nu && !nuLegitime.has(nu);
+    });
     if (casses.length) { n++; console.log(`  ${langue} · ${cle} → ${val} [${casses.join(", ")}]`); }
   }
   compte[langue] = n;
