@@ -11263,6 +11263,19 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .lnp-akt>button{width:100%}
  .lnp-v-pdf{height:50vh;min-height:240px}
 }
+/* 02.10.2026 · « C EST TROP GROSSIER, PAS HARMONIEUX » (capture de l Akte,
+   Leistungsnachweise & Rechnung). La colonne de l apercu se reservait meme
+   sans apercu : le Postfach s arretait aux deux tiers. Elle ne se pose plus
+   que si un apercu est la. Au bureau, les champs du filtre prennent la taille
+   du texte qui les entoure, et gardent leurs 44 px de touche. */
+@media(min-width:900px){
+ .lnp:not(:has(>.lnp-vorschau)){display:flex}
+}
+@media(min-width:641px){
+ .lnp-filter .inp{padding:0 var(--sp-3);font-size:var(--fs-md)}
+ .lnp-nur{font-size:var(--fs-md);color:var(--tx-body)}
+ .lnp-nur input{width:16px;height:16px}
+}
 
 /* La cellule que le vordruck laisse blanche par regle : elle n est pas un
    manque, donc elle ne porte ni le mot ni la couleur du manque. */
@@ -12436,6 +12449,24 @@ input[type=month].inp{width:calc(15ch + 44px)}
 @media(max-width:430px){
  /* Le pouce garde sa pleine largeur : une carte a la fois sous les yeux. */
  .kp-akt>.btn-prim{width:100%}
+}
+/* 02.10.2026 · « C EST TROP GROSSIER, PAS HARMONIEUX, CORRIGE LE FORMATAGE ».
+   La liste « nicht gemessen » heritait d une taille de titre ; le bouton
+   « Oeffnen » etait un bouton de page entiere, et chaque carte gardait un grand
+   vide sous ses champs. Les manques deviennent des pastilles a la taille du
+   texte secondaire ; au bureau le bouton se range a droite de la carte, sobre ;
+   au telephone il garde sa pleine largeur et ses 44 px. Jetons seuls. */
+.kp{padding:var(--sp-3) var(--sp-4)}
+.kp-a{gap:4px;padding:var(--sp-2) var(--sp-3)}
+.kp .sm-stumm{gap:var(--sp-1) var(--sp-2);padding:var(--sp-2) var(--sp-3);border-style:solid;border-color:var(--linie-weich);font-size:var(--t-klein);color:var(--tx-body)}
+.kp .sm-stumm:has(.sm-stumm-punkt){grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));gap:4px var(--sp-2)}
+.kp .sm-stumm-punkt{font-size:var(--t-klein);line-height:1.4;padding:3px 10px;border-radius:var(--r-s);background:var(--flaeche);color:var(--tx-body)}
+.kp-akt>.btn-prim{font-size:var(--t-klein);padding:0 var(--sp-4);box-shadow:none}
+@media(min-width:431px){
+ .kp-a{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--sp-4);align-items:center}
+ .kp-a>*{grid-column:1}
+ .kp-a>.kp-akt{grid-column:2;grid-row:1/span 3;margin:0;padding:0;align-self:center}
+ .kp-akt>.btn-prim{min-height:36px}
 }
 /* ---- fin REDESIGN-311-KP ---- */
 
