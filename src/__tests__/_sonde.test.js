@@ -167,7 +167,7 @@ describe("G20", () => {
         { funktion: "100 SI", gemeldet: "Carlos" }] });
     const TS = "2026-08-09T10:00:00.000Z";
     const conf2 = { KW33_Anna: { schichten: { "b0:t1:p0": { st: "bestaetigt", ts: TS } } },
-      KW33_Bertan: { schichten: { "b0:t1:p1": { st: "bestaetigt", ts: TS } } },
+      KW33_Bertil: { schichten: { "b0:t1:p1": { st: "bestaetigt", ts: TS } } },
       KW33_Carlos: { schichten: { "b0:t1:p2": { st: "bestaetigt", ts: TS } } } };
     const r = await radiographie(wk, { conf2 });
     for (const k of ["einsatzplanung", "lohn", "bestaetigung", "durchfuehrung", "ln", "rechnung",

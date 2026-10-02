@@ -43,9 +43,9 @@ describe("R17 · A1 — chacun ne voit QUE ses notifications", () => {
     await _kvBackend.sende({ id: "a1-anna", an: "ma:anna-braun",
       typ: "schicht_zuweisung", titel: "Schicht Mainz", prioritaet: "wichtig" });
 
-    const chezDaniel = await _kvBackend.list(MA_A);
+    const chezDorian = await _kvBackend.list(MA_A);
     const chezAnna = await _kvBackend.list(MA_B);
-    expect(chezDaniel.map((n) => n.id)).toEqual(["a1-dorian"]);
+    expect(chezDorian.map((n) => n.id)).toEqual(["a1-dorian"]);
     expect(chezAnna.map((n) => n.id)).toEqual(["a1-anna"]);
   });
 
@@ -87,9 +87,9 @@ describe("R17 · A1 — chacun ne voit QUE ses notifications", () => {
       titel: "Betriebsversammlung", prioritaet: "wichtig" });
     await _kvBackend.markGelesen(MA_A, "a1-gem");
 
-    const [chezDaniel] = await _kvBackend.list(MA_A);
+    const [chezDorian] = await _kvBackend.list(MA_A);
     const [chezAnna] = await _kvBackend.list(MA_B);
-    expect(chezDaniel.gelesen_am, "Dorian l'a lue").toBeTruthy();
+    expect(chezDorian.gelesen_am, "Dorian l'a lue").toBeTruthy();
     expect(chezAnna.gelesen_am, "Anna ne l'a PAS lue — la lecture n'est pas collective").toBeFalsy();
 
     // et le journal de statut range bien par destinataire, pas par notification

@@ -82,8 +82,8 @@ describe("ANSCHLÄGE · ABC ① — ✎ change la Zielgruppe", () => {
     const store = await anschlaegeRepository.list();
     const les = await sGet(LESUNGEN_KEY, {});
     // Dorian n'est pas Sakra : l'avis quitte son écran…
-    const fuerDaniel = anschlaegeFuer(store, leserTokens({ istSakra: false }));
-    expect(fuerDaniel.map((a) => a.id)).not.toContain(id);
+    const fuerDorian = anschlaegeFuer(store, leserTokens({ istSakra: false }));
+    expect(fuerDorian.map((a) => a.id)).not.toContain(id);
     // …et sa lecture du 4 septembre reste vraie, et lisible.
     expect(hatGelesen(les, id, "dorian-hellmann"),
       "on n'efface pas la preuve qu'un homme a lu").toBe(true);
