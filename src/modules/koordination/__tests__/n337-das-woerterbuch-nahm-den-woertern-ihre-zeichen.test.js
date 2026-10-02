@@ -70,6 +70,7 @@ import { eskalationen } from "../logic.js";
 import { ENTSCHEIDUNG_REGELN } from "../../../lib/entscheidungen.js";
 import auto from "../../../i18n.auto.js";
 import { ttFor } from "../../../i18n.js";
+import { MOTS_LEGITIMES } from "./n337-mots-legitimes.js";
 
 const LANGUES = ["fr", "en", "tr", "pl", "ro"];
 const STEM = "Mitarbeiter nicht planbar — Nachweis fehlt, abgelaufen oder nicht kontrolliert";
@@ -118,32 +119,13 @@ const sansSignes = (s) =>
 const motsDe = (s) =>
   String(s).split(/[^A-Za-zÀ-ÖØ-öø-ÿĀ-ſȘșȚțİıĞğŞş]+/).filter((w) => w.length >= 4);
 
-// 01.10.2026 . QM3 — LES MOTS NUS QUI SONT DE VRAIS MOTS, NOMMES UN PAR UN.
-//
-//  Cette digue compte des SOUPCONS, et le soupcon naît d'une comparaison : un
-//  mot nu ne devient suspect que le jour ou son jumeau accentue entre au
-//  dictionnaire. Le 01.10, une seule traduction neuve — « Controles ciblés,
-//  couverture, répétitions, efficacité… » — a fait basculer CINQ entrees
-//  anciennes et JUSTES du bon cote au mauvais, sans qu'une lettre y change :
-//  « Heures cibles (contrat) », « Heures cibles du mois », « Heures
-//  cibles/semaine »… « Cibles » est le pluriel de « cible », ce n'est pas
-//  « ciblés » ampute de son accent.
-//
-//  ON NOMME DONC LE MOT, AVEC SA RAISON, AU LIEU DE RELEVER LE PLAFOND. Un
-//  plafond releve perd ses dents sur TOUT le dictionnaire ; un mot nomme n'en
-//  perd que sur lui-meme, et la ligne dit pourquoi. Toute entree ajoutee ici
-//  doit porter son motif ecrit, comme partout ailleurs dans ce depot.
-const MOTS_LEGITIMES = {
-  // « heures cibles » : le nom commun au pluriel, et non le participe « ciblés ».
-  fr: new Set(["cibles"]),
-  // 02.10.2026 : « YARIN » est la capitale exacte de « yarın » (le I sans point
-  // reste I en capitale) ; le soupçon est né le jour où « yarın » en minuscules
-  // est entré au dictionnaire. JavaScript le rabaisse en « yarin ».
-  tr: new Set(["yarin"]),
-  // 02.10.2026 : « se poate planifica » est l infinitif, et non l impératif
-  // « planifică » amputé de son signe.
-  ro: new Set(["planifica"]),
-};
+// 02.10.2026 : LA LISTE DES MOTS LEGITIMES A DEMENAGE, et c est une
+// correction, pas un rangement. Elle vit dans `./n337-mots-legitimes.js`
+// parce que l outil qui reecrit la digue (`scripts/reprise/n337-plafond.mjs`)
+// applique la MEME regle et ne la connaissait pas : il comptait quatorze en
+// francais la ou ce banc en compte neuf, refusait de travailler, et un
+// plafond ecrit par lui n aurait pas ete celui de la regle. Les motifs des
+// mots sont restes avec eux, la-bas, ligne par ligne.
 
 /** Valeurs dont un mot existe accentue dans la MEME langue et qui n'apparait
  *  jamais nu dans une valeur correctement accentuee : signature d'une saisie
@@ -1099,6 +1081,25 @@ const PORTEURS_L209 = [
 // plafond suit donc d une unité en polonais et en roumain, et seulement pour
 // elles : une valeur qui a PERDU ses signes ne s inscrit pas, elle se corrige
 // (le turc « bağlanacak », corrigé le même jour, est resté à 13).
+// 02.10.2026 . CE QUI S EST PASSE SUR LE TURC, ET POURQUOI LA DIGUE RESTE A 13.
+//
+// L assertion ⑧ compare par EGALITE STRICTE : la digue doit valoir le compte
+// au nombre pres, et un compte qui BAISSE la fait rougir autant qu un compte
+// qui monte. Le 02.10, elle a rougi en baissant, a 12.
+//
+// La cause etait une phrase turque neuve du Tutorial QM, « Plandan gelirler. »
+// (« Sie kommen aus dem Plan »). Elle employait « gelirler » NU dans une valeur
+// qui porte des signes ailleurs : le mot devenait donc legitime, et l entree
+// « Erlöse → Gelirler » cessait d etre une candidate. Une phrase ajoutee a
+// l autre bout du dictionnaire avait innocente une entree que personne n avait
+// touchee. La phrase a ete reformulee en « Bunlar plandan alınır. », et le
+// compte est revenu a 13.
+//
+// LA LECON, pour celui qui lira cette ligne le jour ou elle rougit : ne pas
+// ecrire ici le nombre qu on mesure. Chercher d abord quelle valeur NEUVE a
+// deplace une valeur ANCIENNE, dans un sens ou dans l autre. Et mesurer sur
+// le socle, pas sur sa seule branche : le 02.10, deux fenetres ont annonce
+// deux chiffres turcs differents parce qu elles mesuraient deux arbres.
 const PLAFOND = { fr: 9, tr: 13, pl: 9, ro: 6 };
 
 const GF = path.resolve(process.cwd(), "src/modules/koordination/components/GfCockpit.jsx");

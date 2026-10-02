@@ -1,0 +1,39 @@
+// ============================================================
+//  LES MOTS NUS QUI SONT DE VRAIS MOTS, NOMMÉS UN PAR UN (digue n337).
+//
+//  POURQUOI CE FICHIER EXISTE À PART (02.10.2026). La liste vivait dans le banc
+//  n337. Mais elle n'est pas la propriété du banc : l'outil qui réécrit la
+//  digue, `scripts/reprise/n337-plafond.mjs`, applique la MÊME règle et ne la
+//  connaissait pas. Il comptait donc plus haut que le banc — quatorze en
+//  français là où le banc en compte neuf —, il refusait de travailler sur un
+//  dictionnaire que le banc accepte, et un plafond écrit par lui n'aurait pas
+//  été celui de la règle. Les deux lisent désormais cette liste-ci, et elle est
+//  la seule. On n'ajoute RIEN ici pour faire taire un compte : la liste ne
+//  grandit que d'un mot dont la légitimité est établie, et le compte qui
+//  dépasse se lit d'abord comme une valeur à corriger.
+//
+//  CE QUE LA LISTE SIGNIFIE. La digue compte des SOUPÇONS, et le soupçon naît
+//  d'une COMPARAISON : un mot nu ne devient suspect que le jour où son jumeau
+//  accentué entre au dictionnaire. Le 01.10.2026, une seule traduction neuve —
+//  « Contrôles ciblés, couverture, répétitions, efficacité… » — a fait
+//  basculer CINQ entrées anciennes et JUSTES du bon côté au mauvais, sans
+//  qu'une lettre y change : « Heures cibles (contrat) », « Heures cibles du
+//  mois », « Heures cibles/semaine »… « Cibles » est le pluriel de « cible »,
+//  ce n'est pas « ciblés » amputé de son accent.
+//
+//  ON NOMME DONC LE MOT, AVEC SA RAISON, AU LIEU DE RELEVER LE PLAFOND. Un
+//  plafond relevé perd ses dents sur TOUT le dictionnaire ; un mot nommé n'en
+//  perd que sur lui-même, et la ligne dit pourquoi. Toute entrée ajoutée ici
+//  doit porter son motif écrit, comme partout ailleurs dans ce dépôt.
+// ============================================================
+export const MOTS_LEGITIMES = {
+  // « heures cibles » : le nom commun au pluriel, et non le participe « ciblés ».
+  fr: new Set(["cibles"]),
+  // 02.10.2026 : « YARIN » est la capitale exacte de « yarın » (le I sans point
+  // reste I en capitale) ; le soupçon est né le jour où « yarın » en minuscules
+  // est entré au dictionnaire. JavaScript le rabaisse en « yarin ».
+  tr: new Set(["yarin"]),
+  // 02.10.2026 : « se poate planifica » est l infinitif, et non l impératif
+  // « planifică » amputé de son signe.
+  ro: new Set(["planifica"]),
+};
