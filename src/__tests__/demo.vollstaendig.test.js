@@ -69,18 +69,18 @@ describe("A · la cloche de la démo — le trou du n°94", () => {
   it("A4 · le MITARBEITER a sa cloche : les notifs 'ma:*' plus les siennes", async () => {
     await seedeDemoNotifications();
     const v2 = await sGet(KV_NOTIF_V2_KEY, []);
-    const meine = v2.filter((n) => wirdGeliefert(n, { art: "ma", id: "daniel-hebinger" }));
+    const meine = v2.filter((n) => wirdGeliefert(n, { art: "ma", id: "dorian-hellmann" }));
     expect(meine.length).toBeGreaterThanOrEqual(4);
     expect(meine.some((n) => n.an === "ma:*")).toBe(true);
-    expect(meine.some((n) => n.an === "ma:daniel-hebinger")).toBe(true);
+    expect(meine.some((n) => n.an === "ma:dorian-hellmann")).toBe(true);
   });
 
-  it("A5 · un AUTRE Mitarbeiter ne reçoit PAS les affaires de Daniel", async () => {
+  it("A5 · un AUTRE Mitarbeiter ne reçoit PAS les affaires de Dorian", async () => {
     await seedeDemoNotifications();
     const v2 = await sGet(KV_NOTIF_V2_KEY, []);
-    const fremd = v2.filter((n) => wirdGeliefert(n, { art: "ma", id: "franck-nami" }));
+    const fremd = v2.filter((n) => wirdGeliefert(n, { art: "ma", id: "fabian-nack" }));
     expect(fremd.length).toBeGreaterThan(0);              // il a bien les 'ma:*'
-    expect(fremd.every((n) => n.an !== "ma:daniel-hebinger")).toBe(true);
+    expect(fremd.every((n) => n.an !== "ma:dorian-hellmann")).toBe(true);
   });
 
   it("A6 · la démo a de quoi TRAVAILLER : des notifs à traiter, pas que des infos", async () => {

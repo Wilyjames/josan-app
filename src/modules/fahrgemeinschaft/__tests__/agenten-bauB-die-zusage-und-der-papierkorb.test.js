@@ -44,11 +44,11 @@ beforeEach(() => {
 async function fgMitZusage() {
   await sSet(FAHRGN_KEY, { fahrgemeinschaften: [{
     id: "fg-1", datum: HEUTE, baustelle: "Speyer Bf", status: "Bestätigt",
-    fahrer: { maId: "ma-fahrer", name: "Daniel" },
-    mitfahrer: [{ maId: "ma-mesut", name: "Mesut" }],
+    fahrer: { maId: "ma-fahrer", name: "Dorian" },
+    mitfahrer: [{ maId: "ma-milan", name: "Milan" }],
     treffpunkt: "Lager", abfahrtZeit: "05:45", empfangen: {} }] });
   await fahrgemeinschaftenRepository.empfangBestaetigen("fg-1",
-    { maId: "ma-mesut", name: "Mesut" }, AKTEUR);
+    { maId: "ma-milan", name: "Milan" }, AKTEUR);
   return "fg-1";
 }
 const fg = async () => (await fahrgemeinschaftenRepository.liste()).find((x) => x.id === "fg-1");
@@ -58,8 +58,8 @@ async function eineFahrt() {
   await sSet(FAHRG_KEY, { fahrten: [{
     id: "f-1", datum: HEUTE, baustelle: "Speyer Bf", abfahrtOrt: "Lager",
     abfahrtZeit: "05:45", zielOrt: "Speyer Bf", fahrzeugId: null,
-    fahrerId: "ma-fahrer", fahrerName: "Daniel", plaetze: 3,
-    mehrfahrzeugGrund: null, mitfahrer: [{ maId: "ma-mesut", name: "Mesut" }],
+    fahrerId: "ma-fahrer", fahrerName: "Dorian", plaetze: 3,
+    mehrfahrzeugGrund: null, mitfahrer: [{ maId: "ma-milan", name: "Milan" }],
     ts: new Date().toISOString() }] });
   return "f-1";
 }
@@ -69,20 +69,20 @@ describe("B · ① « Ich komme » se reprend — l'homme n'est plus attendu pou
   it("sans MOTIF, la porte refuse — une parole donnée ne se retire pas en silence", async () => {
     await fgMitZusage();
     await expect(fahrgemeinschaftenRepository.empfangZurueckziehen("fg-1",
-      { maId: "ma-mesut", name: "Mesut" }, "  ", AKTEUR)).rejects.toThrow(/Grund/i);
-    expect((await fg()).empfangen["ma-mesut"], "la zusage tient").toBeTruthy();
+      { maId: "ma-milan", name: "Milan" }, "  ", AKTEUR)).rejects.toThrow(/Grund/i);
+    expect((await fg()).empfangen["ma-milan"], "la zusage tient").toBeTruthy();
   });
 
   it("avec motif : la zusage tombe, l'histoire reste, le Verlauf porte les deux états", async () => {
     await fgMitZusage();
-    const vorher = (await fg()).empfangen["ma-mesut"];
+    const vorher = (await fg()).empfangen["ma-milan"];
     expect(vorher, "il avait bien dit oui").toBeTruthy();
     const neu = await fahrgemeinschaftenRepository.empfangZurueckziehen("fg-1",
-      { maId: "ma-mesut", name: "Mesut" }, "Kind krank — er fährt selbst", AKTEUR);
-    expect(neu.empfangen["ma-mesut"], "il n'est plus annoncé").toBeUndefined();
+      { maId: "ma-milan", name: "Milan" }, "Kind krank — er fährt selbst", AKTEUR);
+    expect(neu.empfangen["ma-milan"], "il n'est plus annoncé").toBeUndefined();
     // ON N'EFFACE PAS L'HISTOIRE.
-    expect(neu.empfangZurueckgezogen["ma-mesut"].bestaetigtAm, "le oui d'avant reste lisible").toBe(vorher);
-    expect(neu.empfangZurueckgezogen["ma-mesut"].grund).toMatch(/Kind krank/);
+    expect(neu.empfangZurueckgezogen["ma-milan"].bestaetigtAm, "le oui d'avant reste lisible").toBe(vorher);
+    expect(neu.empfangZurueckgezogen["ma-milan"].grund).toMatch(/Kind krank/);
     const e = (await verlaufListe("fahrgemeinschaft")).find((x) => x.aktion === "empfang_zurueckgezogen");
     expect(e, "le geste porte son nom au Verlauf").toBeTruthy();
     expect(e.vorher).toMatch(/zugesagt am/);
@@ -93,7 +93,7 @@ describe("B · ① « Ich komme » se reprend — l'homme n'est plus attendu pou
   it("une personne SANS zusage n'a rien à retirer — la porte le dit", async () => {
     await fgMitZusage();
     await expect(fahrgemeinschaftenRepository.empfangZurueckziehen("fg-1",
-      { maId: "ma-teddy", name: "Teddy" }, "war nie zugesagt", AKTEUR))
+      { maId: "ma-timon", name: "Timon" }, "war nie zugesagt", AKTEUR))
       .rejects.toThrow(/keine Zusage/i);
   });
 
@@ -102,10 +102,10 @@ describe("B · ① « Ich komme » se reprend — l'homme n'est plus attendu pou
     const monat = HEUTE.slice(0, 7);
     const spy = vi.spyOn(abschlussRepository, "istGeschlossen").mockResolvedValue(true);
     await expect(fahrgemeinschaftenRepository.empfangZurueckziehen("fg-1",
-      { maId: "ma-mesut", name: "Mesut" }, "zu spät", AKTEUR))
+      { maId: "ma-milan", name: "Milan" }, "zu spät", AKTEUR))
       .rejects.toThrow(new RegExp(`Monat ${monat} ist geschlossen`));
     spy.mockRestore();
-    expect((await fg()).empfangen["ma-mesut"], "rien n'a bougé").toBeTruthy();
+    expect((await fg()).empfangen["ma-milan"], "rien n'a bougé").toBeTruthy();
   });
 });
 
@@ -130,7 +130,7 @@ describe("B · ② la Fahrt supprimée va dans une corbeille — elle ne s'évap
     await fahrgemeinschaftRepository.loeschen("f-1", AKTEUR, "Irrtum");
     const f = await fahrgemeinschaftRepository.wiederherstellen("f-1", AKTEUR,
       "Die Schicht findet doch statt");
-    expect(f.fahrerName).toBe("Daniel");
+    expect(f.fahrerName).toBe("Dorian");
     expect(f.mitfahrer, "le passager revient avec elle").toHaveLength(1);
     expect(f.geloescht, "les marques de la corbeille ne remontent pas").toBeUndefined();
     expect(f.wiederhergestelltGrund).toMatch(/doch statt/);
@@ -163,7 +163,7 @@ describe("B · ② la Fahrt supprimée va dans une corbeille — elle ne s'évap
 // ============================================================
 describe("B · ③ l'écran RENDU : le droit décide du bouton, la lecture ne change pas", () => {
   const korbInhalt = [{ id: "f-1", datum: HEUTE, baustelle: "Speyer Bf",
-    fahrerName: "Daniel", mitfahrer: [{ maId: "ma-mesut", name: "Mesut" }],
+    fahrerName: "Dorian", mitfahrer: [{ maId: "ma-milan", name: "Milan" }],
     geloescht: true, deletedAt: "2026-09-03T18:00:00.000Z",
     geloeschtVon: AKTEUR, geloeschtGrund: "Schicht abgesagt" }];
 
@@ -197,7 +197,7 @@ describe("B · ③ l'écran RENDU : le droit décide du bouton, la lecture ne ch
     const html = await rendere("lohn");
     expect(html).not.toMatch(/Wiederherstellen/);
     // LA LECTURE NE CHANGE PAS.
-    expect(html, "le conducteur reste lisible").toMatch(/Daniel/);
+    expect(html, "le conducteur reste lisible").toMatch(/Dorian/);
     expect(html, "le motif de la suppression aussi").toMatch(/Schicht abgesagt/);
   });
 });

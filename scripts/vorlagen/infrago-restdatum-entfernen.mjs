@@ -51,42 +51,132 @@ const refs = inhalt instanceof PDFArray ? inhalt.asArray() : [inhalt];
 if (refs.length !== 1) { console.error(`ROUGE : ${refs.length} flux de dessin, attendu un.`); process.exit(3); }
 const flux = Buffer.from(decodePDFRawStream(pdf.context.lookup(refs[0])).decode()).toString("latin1");
 
-// Les chiffres et le point, par leur glyphe. Lus dans le flux lui-même : la
-// première instruction de texte écrit « Tel.: 0176-76068065 », dont on connaît
-// les signes. On en tire la table au lieu de la supposer.
-const erste = /\[((?:<[0-9A-Fa-f]{4}>|[-0-9.\s])+)\]\s*TJ/.exec(flux);
-const glyphen = [...erste[1].matchAll(/<([0-9A-Fa-f]{4})>/g)].map((m) => m[1].toUpperCase());
-const bekannt = "Tel.: 0176-76068065";
-if (glyphen.length !== bekannt.length) { console.error("ROUGE : la première instruction de texte n'est pas celle attendue."); process.exit(3); }
-const tabelle = new Map([...bekannt].map((z, i) => [z, glyphen[i]]));
-// « 2 » et « 3 » ne sont pas dans ce numéro : les glyphes des chiffres se suivent.
-const null_ = parseInt(tabelle.get("0"), 16);
-const glyph = (z) => (z === "." ? tabelle.get(".") : (null_ + Number(z)).toString(16).toUpperCase().padStart(4, "0"));
-for (const z of "01678") if (glyph(z) !== tabelle.get(z)) { console.error(`ROUGE : le glyphe de « ${z} » ne suit pas la suite des chiffres.`); process.exit(3); }
-const gesucht = [...REST].map(glyph);
+// ============================================================
+//  DEUX ÉCRITURES DU TEXTE, UN SEUL TRAVAIL (02.10.2026, fenêtre 4).
+//
+//  Ce script a été écrit pour un vierge dont le texte est tracé en GLYPHES
+//  hexadécimaux (`[<0037><0012>…] TJ`). Le vierge posé dans le dépôt depuis le
+//  01.10 n'est plus celui-là : il vient du classeur Excel de Wilfrid, et son
+//  texte est tracé en CHAÎNES LITTÉRALES (`[(Tel.)-4(:)…] TJ`). Le script
+//  s'arrêtait alors sur une erreur de lecture (`erste` valait `null`), c'est-
+//  à-dire qu'il ne disait pas ce qu'il ne savait pas lire.
+//
+//  Les deux chemins font exactement la même chose : retrouver la suite de
+//  signes de la date dans un tableau TJ et la retirer en gardant tout le
+//  reste. Seule change la façon dont un signe s'écrit dans le flux. Le
+//  crénage pris ENTRE deux signes retirés part avec eux ; celui qui précède
+//  le premier reste, parce qu'il appartient encore au texte gardé.
+//
+//  Les deux gardes ne bougent pas : la date doit être trouvée EXACTEMENT une
+//  fois, et la relecture par pdf.js doit rendre le formulaire attendu.
+// ============================================================
 
-let treffer = 0;
-const neu = flux.replace(/\[((?:<[0-9A-Fa-f]{4}>|[-0-9.\s])+)\]\s*TJ/g, (ganz, innen) => {
-  const teile = [...innen.matchAll(/<([0-9A-Fa-f]{4})>|(-?[0-9.]+)/g)]
-    .map((m) => (m[1] ? { g: m[1].toUpperCase() } : { n: m[2] }));
-  const nurGlyphen = teile.filter((t) => t.g).map((t) => t.g);
-  let ab = -1;
-  for (let i = 0; i + gesucht.length <= nurGlyphen.length; i += 1) {
-    if (gesucht.every((g, k) => nurGlyphen[i + k] === g)) { ab = i; break; }
+/** L'index où la suite cherchée commence dans les signes, ou -1. */
+function suchen(zeichen, gesucht) {
+  for (let i = 0; i + gesucht.length <= zeichen.length; i += 1) {
+    if (gesucht.every((g, k) => zeichen[i + k] === g)) return i;
   }
-  if (ab < 0) return ganz;
-  treffer += 1;
-  // On garde tout ce qui précède le premier glyphe de la date, et tout ce qui
-  // suit le dernier ; les crénages pris entre deux glyphes retirés partent avec.
+  return -1;
+}
+
+/** Le contenu d'une chaîne PDF, signe par signe, ses échappements défaits.
+ *  Un tableau et non une chaîne : il faut COMPTER les signes, et `\(` n'en
+ *  est qu'un seul. */
+function zeichenVon(s) {
   const out = [];
-  let k = -1;
-  for (const t of teile) {
-    if (t.g) k += 1;
-    const drin = t.g ? (k >= ab && k < ab + gesucht.length) : (k >= ab && k < ab + gesucht.length - 1);
-    if (!drin) out.push(t.g ? `<${t.g}>` : t.n);
+  const kurz = { n: "\n", r: "\r", t: "\t", b: "\b", f: "\f" };
+  for (let i = 0; i < s.length; i += 1) {
+    if (s[i] !== "\\") { out.push(s[i]); continue; }
+    const c = s[i + 1];
+    i += 1;
+    if (kurz[c]) { out.push(kurz[c]); continue; }
+    if (c >= "0" && c <= "7") {
+      let o = c;
+      while (o.length < 3 && s[i + 1] >= "0" && s[i + 1] <= "7") { o += s[i + 1]; i += 1; }
+      out.push(String.fromCharCode(parseInt(o, 8)));
+      continue;
+    }
+    out.push(c);
   }
-  return `[${out.join("")}] TJ`;
-});
+  return out;
+}
+
+/** Une chaîne PDF depuis ses signes. Seuls les trois caractères que le format
+ *  demande de protéger le sont : en protéger d'autres changerait des octets
+ *  que personne n'a demandé de changer. */
+const schreibe = (zeichen) => "(" + zeichen.map((c) => ("()\\".includes(c) ? "\\" + c : c)).join("") + ")";
+
+const HEX = /\[((?:<[0-9A-Fa-f]{4}>|[-0-9.\s])+)\]\s*TJ/;
+let treffer = 0;
+let neu = flux;
+
+if (HEX.test(flux)) {
+  // ——— LE TEXTE EST TRACÉ EN GLYPHES.
+  // Les chiffres et le point, par leur glyphe. Lus dans le flux lui-même : la
+  // première instruction de texte écrit « Tel.: 0176-76068065 », dont on connaît
+  // les signes. On en tire la table au lieu de la supposer.
+  const erste = HEX.exec(flux);
+  const glyphen = [...erste[1].matchAll(/<([0-9A-Fa-f]{4})>/g)].map((m) => m[1].toUpperCase());
+  const bekannt = "Tel.: 0176-76068065";
+  if (glyphen.length !== bekannt.length) { console.error("ROUGE : la première instruction de texte n'est pas celle attendue."); process.exit(3); }
+  const tabelle = new Map([...bekannt].map((z, i) => [z, glyphen[i]]));
+  // « 2 » et « 3 » ne sont pas dans ce numéro : les glyphes des chiffres se suivent.
+  const null_ = parseInt(tabelle.get("0"), 16);
+  const glyph = (z) => (z === "." ? tabelle.get(".") : (null_ + Number(z)).toString(16).toUpperCase().padStart(4, "0"));
+  for (const z of "01678") if (glyph(z) !== tabelle.get(z)) { console.error(`ROUGE : le glyphe de « ${z} » ne suit pas la suite des chiffres.`); process.exit(3); }
+  const gesucht = [...REST].map(glyph);
+
+  neu = flux.replace(/\[((?:<[0-9A-Fa-f]{4}>|[-0-9.\s])+)\]\s*TJ/g, (ganz, innen) => {
+    const teile = [...innen.matchAll(/<([0-9A-Fa-f]{4})>|(-?[0-9.]+)/g)]
+      .map((m) => (m[1] ? { g: m[1].toUpperCase() } : { n: m[2] }));
+    const ab = suchen(teile.filter((t) => t.g).map((t) => t.g), gesucht);
+    if (ab < 0) return ganz;
+    treffer += 1;
+    const out = [];
+    let k = -1;
+    for (const t of teile) {
+      if (t.g) k += 1;
+      const drin = t.g ? (k >= ab && k < ab + gesucht.length) : (k >= ab && k < ab + gesucht.length - 1);
+      if (!drin) out.push(t.g ? `<${t.g}>` : t.n);
+    }
+    return `[${out.join("")}] TJ`;
+  });
+} else {
+  // ——— LE TEXTE EST TRACÉ EN CHAÎNES LITTÉRALES. Aucune table à retrouver :
+  // le signe EST son propre code. La date ne s'y lit pourtant pas d'un seul
+  // tenant, parce que le crénage la coupe signe par signe : `(1)4(1)4(2)…`.
+  // On la cherche donc dans les signes recollés, pas dans le flux.
+  const gesucht = [...REST];
+  neu = flux.replace(/\[((?:\((?:[^()\\]|\\.)*\)|[-0-9.\s])+)\]\s*TJ/g, (ganz, innen) => {
+    const teile = [];
+    const tre = /\(((?:[^()\\]|\\.)*)\)|(-?[0-9.]+)/g;
+    let m;
+    while ((m = tre.exec(innen))) {
+      if (m[1] != null) for (const c of zeichenVon(m[1])) teile.push({ z: c });
+      else teile.push({ n: m[2] });
+    }
+    const ab = suchen(teile.filter((t) => t.z != null).map((t) => t.z), gesucht);
+    if (ab < 0) return ganz;
+    treffer += 1;
+    const out = [];
+    let puffer = [];
+    const leeren = () => { if (puffer.length) { out.push(schreibe(puffer)); puffer = []; } };
+    let k = -1;
+    for (const t of teile) {
+      if (t.z != null) {
+        k += 1;
+        if (k >= ab && k < ab + gesucht.length) continue;
+        puffer.push(t.z);
+        continue;
+      }
+      if (k >= ab && k < ab + gesucht.length - 1) continue;
+      leeren();
+      out.push(t.n);
+    }
+    leeren();
+    return `[${out.join("")}] TJ`;
+  });
+}
 if (treffer !== 1) { console.error(`ROUGE : la date a été trouvée ${treffer} fois dans le flux, attendu une. Rien n'est écrit.`); process.exit(3); }
 
 const strom = pdf.context.flateStream(Buffer.from(neu, "latin1"));

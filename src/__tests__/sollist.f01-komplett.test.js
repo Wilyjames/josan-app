@@ -53,7 +53,7 @@ const bloc = ({ titel, anr = "A-4712", uhrzeit = "07:00-16:00", leute = [],
 // ============================================================
 describe("S001 · nouvelle Baustelle, équipe complète", () => {
   it("SOLL : 3 Einsätze planifiés · 0 payé · 3 à confirmer · 1 LN · projet servi", async () => {
-    const ist = await radiographie(bauWoche({ leute: ["Anna", "Bertan", "Carlos"]
+    const ist = await radiographie(bauWoche({ leute: ["Anna", "Bertil", "Carlos"]
       .map((n) => ({ funktion: "150 SA", gemeldet: n })) }), { torAn: true });
     expect(ist.einsatzplanung.anzahl).toBe(3);
     expect(ist.lohn.brutto, "rien n'est payé sans confirmation").toBe(0);
@@ -68,7 +68,7 @@ describe("S002 · équipe MIXTE SAKRA / BÜP", () => {
   it("SOLL : chaque fonction voyage avec son porteur, et son propre taux", async () => {
     const w = bauWoche({ leute: [
       { funktion: "150 SA", gemeldet: "Anna" },
-      { funktion: "325 BÜP", gemeldet: "Bertan" },
+      { funktion: "325 BÜP", gemeldet: "Bertil" },
       { funktion: "100 SI", gemeldet: "Carlos" }] });
     const ist = await radiographie(w, { torAn: false });
     expect(ist.einsatzplanung.funktionen, "trois métiers distincts")
@@ -78,7 +78,7 @@ describe("S002 · équipe MIXTE SAKRA / BÜP", () => {
   });
   it("SOLL : le BÜP a ses PROPRES exigences de titre — pas celles du SAKRA", () => {
     const sakra = qualifikationFuer([], "Anna", "150 SA", HEUTE);
-    const buep = qualifikationFuer([], "Bertan", "325 BÜP", HEUTE);
+    const buep = qualifikationFuer([], "Bertil", "325 BÜP", HEUTE);
     expect([sakra, buep].every((x) => ["ja", "fehlt", "abgelaufen", "unbekannt"]
       .includes(x)), "chaque fonction reçoit un verdict").toBe(true);
   });
@@ -143,7 +143,7 @@ describe("S006 · documents expirant AVANT le début", () => {
   it("SOLL : non planbar, nommément, et sans contaminer les autres", async () => {
     const ist = await radiographie(bauWoche(), { torAn: false,
       dokumente: [dok("2026-08-01")], dokumentTypen: [TYP] });
-    expect(ist.verwaltung.planbar).toEqual({ Anna: false, Bertan: true, Carlos: true });
+    expect(ist.verwaltung.planbar).toEqual({ Anna: false, Bertil: true, Carlos: true });
     expect(ist.verwaltung.gesperrt).toBe(1);
     expect(ist.einsatzplanung.anzahl, "on signale, on n'efface pas le planning").toBe(1);
   });
@@ -158,7 +158,7 @@ describe("S007 · SEPT jours avec composition changeante", () => {
   it("SOLL : chaque jour porte SES gens — 5 jours × 2 = 10, pas 2", async () => {
     const ist = await radiographie(bauWoche({ tage: [0, 1, 2, 3, 4],
       leute: [{ funktion: "150 SA", gemeldet: "Anna" },
-        { funktion: "150 SA", gemeldet: "Bertan" }] }), { torAn: false });
+        { funktion: "150 SA", gemeldet: "Bertil" }] }), { torAn: false });
     expect(ist.einsatzplanung.anzahl).toBe(10);
     expect(ist.lohn.mitarbeiter, "deux personnes, dix Schichten").toBe(2);
     expect(ist.ln.wochenTage).toEqual([0, 1, 2, 3, 4]);
@@ -166,9 +166,9 @@ describe("S007 · SEPT jours avec composition changeante", () => {
   });
   it("SOLL : un remplaçant en cours de semaine ne réécrit pas les autres jours", async () => {
     const w = bauWoche({ tage: [0, 1], leute: [{ funktion: "150 SA", gemeldet: "Anna" }] });
-    w.blocks[0].pers[0].perDay[1].abgerechnet = "Bertan";
+    w.blocks[0].pers[0].perDay[1].abgerechnet = "Bertil";
     const e = weekEinsaetze(w);
-    expect(e.map((x) => x.name), "lundi Anna, mardi Bertan").toEqual(["Anna", "Bertan"]);
+    expect(e.map((x) => x.name), "lundi Anna, mardi Bertil").toEqual(["Anna", "Bertil"]);
     expect(e[1].gm, "et l'on sait qui était prévu mardi").toBe("Anna");
   });
 });
@@ -296,12 +296,12 @@ describe("S015 · Team vom Vortag repris PUIS modifié", () => {
   it("SOLL : reprendre la veille copie l'équipe — modifier un jour n'en touche qu'un", async () => {
     const w = bauWoche({ tage: [0, 1], leute: [
       { funktion: "150 SA", gemeldet: "Anna" },
-      { funktion: "150 SA", gemeldet: "Bertan" }] });
-    // le mardi, Bertan est remplacé
+      { funktion: "150 SA", gemeldet: "Bertil" }] });
+    // le mardi, Bertil est remplacé
     w.blocks[0].pers[1].perDay[1].abgerechnet = "Carlos";
     const e = weekEinsaetze(w);
     expect(e.map((x) => `${x.tag}:${x.name}`))
-      .toEqual(["0:Anna", "0:Bertan", "1:Anna", "1:Carlos"]);
+      .toEqual(["0:Anna", "0:Bertil", "1:Anna", "1:Carlos"]);
     const ist = await radiographie(w, { torAn: false });
     expect(ist.lohn.mitarbeiter, "trois personnes concernées").toBe(3);
   });
@@ -433,7 +433,7 @@ describe("S023 · plusieurs A-NUMMERN possibles", () => {
     const w = { tag: "KW33", monday: MONTAG, blocks: [
       bauWoche().blocks[0],
       bloc({ titel: "Homburg (Saar)", anr: "A-4712",
-        leute: [{ funktion: "150 SA", gemeldet: "Bertan" }] })] };
+        leute: [{ funktion: "150 SA", gemeldet: "Bertil" }] })] };
     const a = rechnungAbgleich(w, { rows: [{ nr: "RE-9",
       anr: "A-4711, A-4712", eingNetto: 8000 }] });
     expect(a.eintraege.map((x) => x.klasse), "8000 € une fois, jamais deux")
@@ -452,7 +452,7 @@ describe("S024 · Baustelle créée puis DUPLIQUÉE", () => {
     const w = { tag: "KW33", monday: MONTAG, blocks: [
       bauWoche().blocks[0],
       bloc({ titel: "Kaiserslautern Hbf", anr: "A-4711", pnr: "PR-100",
-        leute: [{ funktion: "150 SA", gemeldet: "Bertan" }] })] };
+        leute: [{ funktion: "150 SA", gemeldet: "Bertil" }] })] };
     const ist = await radiographie(w, { torAn: false });
     expect(ist.einsatzplanung.anzahl).toBe(2);
     expect(ist.einsatzplanung.aktiveNamen, "UN SEUL nom actif")
@@ -480,9 +480,9 @@ describe("S025 · Mitarbeiter NON PLANBAR selon la Verwaltung", () => {
     expect(r.gruende[0].pruef).toBe("ungeprueft");
   });
   it("SOLL : le blocage ne se propage pas aux collègues", async () => {
-    const ist = await radiographie(bauWoche({ leute: ["Anna", "Bertan", "Carlos"]
+    const ist = await radiographie(bauWoche({ leute: ["Anna", "Bertil", "Carlos"]
       .map((n) => ({ funktion: "150 SA", gemeldet: n })) }), { torAn: false,
     dokumente: [dok("2026-08-01")], dokumentTypen: [TYP] });
-    expect(ist.verwaltung.planbar).toEqual({ Anna: false, Bertan: true, Carlos: true });
+    expect(ist.verwaltung.planbar).toEqual({ Anna: false, Bertil: true, Carlos: true });
   });
 });

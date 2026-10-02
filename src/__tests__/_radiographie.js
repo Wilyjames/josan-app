@@ -55,7 +55,7 @@ export const MONTAG = "2026-08-10"; // lundi, APRÈS le Stichtag de la porte
 
 /** Le catalogue de base : un Mitarbeiter, un taux, un projet. */
 export const SD = { mitarbeiter: [{ id: "m1", name: "Anna" },
-  { id: "m2", name: "Bertan" }, { id: "m3", name: "Carlos" }],
+  { id: "m2", name: "Bertil" }, { id: "m3", name: "Carlos" }],
 loehne: { m1: { "150 SA": 20 }, m2: { "150 SA": 20 }, m3: { "100 SI": 24 } } };
 export const PROJEKT = { id: "p1", pnr: "PR-100", anrs: ["A-4711"],
   baustellen: ["Kaiserslautern Hbf"] };

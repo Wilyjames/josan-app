@@ -38,7 +38,7 @@ import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 // FRONTIERE R1 — la porte de sortie. Lue, jamais ecrite ici.
 import { abzuegeJeMitarbeiter } from "../../lohn/logic.js";
 
-const BERTAN = { id: "ma-bertan", name: "Bertan Bogazkaya" };
+const BERTIL = { id: "ma-bertil", name: "Bertil Bornemann" };
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
@@ -53,7 +53,7 @@ const lies = async (id) => (await alle()).find((a) => a.id === id);
 /** Une avance DEMANDEE, par la vraie porte du module. */
 async function beantragt(betrag = 500, id = "va-1") {
   return sonstigeAntraegeRepository.antragStellen({
-    id, mitarbeiterId: BERTAN.id, name: BERTAN.name, typ: "vorschuss",
+    id, mitarbeiterId: BERTIL.id, name: BERTIL.name, typ: "vorschuss",
     betrag, grund: "Vorschuss auf den naechsten Lohn" });
 }
 
@@ -143,9 +143,9 @@ describe("R03 · A3 — la dette naît, s'affiche, se retient au 15, se solde", 
       id: "va-1", abgezogenVon: "Lohn-Manager", monat: "2026-10" });
     const antraege = await alle();
     expect(abzuegeJeMitarbeiter({ antraege, kraftstoff: [], monat: "2026-09" })
-      .get(BERTAN.name), "septembre doit porter 300,00 EUR").toBe(300);
+      .get(BERTIL.name), "septembre doit porter 300,00 EUR").toBe(300);
     expect(abzuegeJeMitarbeiter({ antraege, kraftstoff: [], monat: "2026-10" })
-      .get(BERTAN.name), "octobre doit porter les 200,00 EUR restants").toBe(200);
+      .get(BERTIL.name), "octobre doit porter les 200,00 EUR restants").toBe(200);
   });
 });
 
@@ -155,13 +155,13 @@ describe("R03 · A3 — la dette naît, s'affiche, se retient au 15, se solde", 
 describe("R03 · A5 — les bords de l'avance et de la dette", () => {
   it("le bord bas : une avance de 0,00 EUR n'entre pas dans la chaine de l'argent", async () => {
     await expect(sonstigeAntraegeRepository.antragStellen({
-      id: "va-0", mitarbeiterId: BERTAN.id, name: BERTAN.name, typ: "vorschuss",
+      id: "va-0", mitarbeiterId: BERTIL.id, name: BERTIL.name, typ: "vorschuss",
       betrag: 0, grund: "nichts" })).rejects.toThrow(/Betrag angeben/);
   });
 
   it("dette NEGATIVE interdite : une avance negative est refusee a la porte", async () => {
     await expect(sonstigeAntraegeRepository.antragStellen({
-      id: "va-neg", mitarbeiterId: BERTAN.id, name: BERTAN.name, typ: "vorschuss",
+      id: "va-neg", mitarbeiterId: BERTIL.id, name: BERTIL.name, typ: "vorschuss",
       betrag: -150, grund: "coupe a l'envers" })).rejects.toThrow(/Betrag angeben/);
   });
 
@@ -181,7 +181,7 @@ describe("R03 · A5 — les bords de l'avance et de la dette", () => {
     expect(nach.abzugBetrag).toBe(0.01);
     expect(nach.status).toBe("abgezogen");
     expect(abzuegeJeMitarbeiter({ antraege: await alle(), kraftstoff: [], monat: "2026-09" })
-      .get(BERTAN.name), "un centime doit arriver entier a la paie").toBe(0.01);
+      .get(BERTIL.name), "un centime doit arriver entier a la paie").toBe(0.01);
   });
 
   it("TRES GRANDE avance : elle s'etale, elle ne met jamais un mois a decouvert", async () => {
@@ -280,6 +280,6 @@ describe("R03 · A6 — le rejeu ne fabrique ni seconde dette, ni second solde",
       expect(a.abzuege[0].betrag).toBe(500);
       // Ce que la paie retiendra du mois : 500,00 EUR, pas 1 000,00 EUR.
       expect(abzuegeJeMitarbeiter({ antraege: await alle(), kraftstoff: [], monat: "2026-09" })
-        .get(BERTAN.name)).toBe(500);
+        .get(BERTIL.name)).toBe(500);
     });
 });

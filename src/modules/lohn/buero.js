@@ -755,13 +755,13 @@ export async function seedeDemoBuero(jetztD = new Date()) {
   const iso = (t) => isoDay(new Date(jetztD.getTime() + t * 86400000));
   const ts = new Date(jetztD).toISOString();
   await sSet(BUERO_KEY, [
-    { id: "bo-1", maId: "daniel-hebinger", datum: iso(-2), von: "08:00", bis: "16:30",
+    { id: "bo-1", maId: "dorian-hellmann", datum: iso(-2), von: "08:00", bis: "16:30",
       stunden: 8, notiz: "Angebote & Dispo-Telefon", akteur: "Lohnbüro (Demo)", ts,
       geprueft: { von: "Lohnbüro (Demo)", ts } },
-    { id: "bo-2", maId: "daniel-hebinger", datum: iso(-1), von: "08:00", bis: "14:00",
+    { id: "bo-2", maId: "dorian-hellmann", datum: iso(-1), von: "08:00", bis: "14:00",
       stunden: 5.5, notiz: "Wochenplanung", akteur: "Lohnbüro (Demo)", ts,
       geprueft: { von: "Lohnbüro (Demo)", ts } },
-    { id: "bo-3", maId: "daniel-hebinger", datum: iso(0), von: "08:00", bis: "12:00",
+    { id: "bo-3", maId: "dorian-hellmann", datum: iso(0), von: "08:00", bis: "12:00",
       stunden: 4, notiz: "Rechnungen erfassen", akteur: "Lohnbüro (Demo)", ts },
   ]);
   try { queryClient.invalidateQueries({ queryKey: BUERO_QK }); } catch { /* hors React */ }

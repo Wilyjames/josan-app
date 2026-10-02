@@ -124,7 +124,7 @@ describe("S23 ② — le troisième lecteur du n°425 : la journée est « UP »
     const belegt = belegteTageAusFakten({ ma: MA, schulungen: u.schulungen });
     expect(belegt["2026-09-21"], "le 21 — la formation occupe la journée").toBe("UP");
     expect(belegt["2026-09-22"], "le 22 aussi").toBe("UP");
-    expect(belegt["2026-09-23"], "le 23 est libre : Daniel y sera posé").toBeUndefined();
+    expect(belegt["2026-09-23"], "le 23 est libre : Dorian y sera posé").toBeUndefined();
   });
 
   it("LA MÊME RÈGLE DES DEUX CÔTÉS — le verrou du planning et la carte des jours", async () => {

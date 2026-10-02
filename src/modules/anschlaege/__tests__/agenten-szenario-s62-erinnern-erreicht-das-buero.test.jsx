@@ -56,7 +56,7 @@ vi.mock("../hooks.js", async (importOriginal) => {
 //  SIX OUVRIERS ET DEUX PROFILS DE BUREAU — le compte du chantier.
 const MA = [
   { id: "p-s62-ayse", name: "Ayse Demir" },
-  { id: "p-s62-daniel", name: "Daniel Hebinger" },
+  { id: "p-s62-dorian", name: "Dorian Hellmann" },
   { id: "p-s62-erika", name: "Erika Brandt" },
   { id: "p-s62-ionut", name: "Ionut Popa" },
   { id: "p-s62-kadir", name: "Kadir Yildiz" },
@@ -153,7 +153,7 @@ describe("S62 ② · le denominateur et la relance comptent la MEME chose", () =
     expect(notifs.length, "le compte rendu du toast est celui du denominateur").toBe(8);
     expect(notifs.map((n) => n.an).sort()).toEqual([
       "dispo:einsatzleiter", "dispo:lohn",
-      "ma:p-s62-ayse", "ma:p-s62-daniel", "ma:p-s62-erika",
+      "ma:p-s62-ayse", "ma:p-s62-dorian", "ma:p-s62-erika",
       "ma:p-s62-ionut", "ma:p-s62-kadir", "ma:p-s62-marek",
     ]);
     expect(notifs.every((n) => n.typ === "anschlag_erinnerung")).toBe(true);

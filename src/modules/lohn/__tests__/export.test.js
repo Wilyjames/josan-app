@@ -15,13 +15,13 @@ describe("Mitarbeiter-Verlauf Premium-PDF", () => {
       { tag: 1, date: new Date(2026, 6, 7), baustelle: "Berlin", funktion: "Sakra", uhrzeit: "08:00-15:30", L: { netMin: 420, rate: 20, grund: 140, brutto: 160, zuschlaege: { list: [{ name: "Sonntag", eur: 20 }] } } },
     ];
 
-    const dok = mitarbeiterVerlaufDokument({ name: "Daniel Hebinger", periode: "monat", verlauf, detail, konfig: {} });
+    const dok = mitarbeiterVerlaufDokument({ name: "Dorian Hellmann", periode: "monat", verlauf, detail, konfig: {} });
 
     expect(dok.marke).toBe("Josan-Bahnbetrieb");
     expect(dok.titel).toBeTruthy();
-    expect(dok.untertitel).toBe("Daniel Hebinger");
+    expect(dok.untertitel).toBe("Dorian Hellmann");
     expect(dok.querformat).toBe(true);
-    expect(dok.dateiname).toMatch(/Mitarbeiter-Verlauf_Daniel-Hebinger-monat/);
+    expect(dok.dateiname).toMatch(/Mitarbeiter-Verlauf_Daniel-Hellmann-monat/);
     expect(dok.bloecke.filter((b) => b.typ === "tabelle")).toHaveLength(2);
     expect(dokumentZeilen(dok)).toBe(3);
     expect(dok.bloecke[2].zeilen).toHaveLength(2);

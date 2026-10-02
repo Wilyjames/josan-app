@@ -40,7 +40,7 @@ async function lager() {
 }
 const sortie = (extra = {}) => materialRepository.bewegungBuchen({
   artikelId: artId, typ: "ausgabe", baustelle: "Kaiserslautern Hbf", menge: 2,
-  wer: "Lager", empfaenger: "Daniel Hebinger", ...extra,
+  wer: "Lager", empfaenger: "Dorian Hellmann", ...extra,
 });
 
 describe("Cahier §8 — le destinataire d'une Ausgabe est une personne nommée", () => {
@@ -54,7 +54,7 @@ describe("Cahier §8 — le destinataire d'une Ausgabe est une personne nommée"
 
   it("avec un destinataire planifié, elle passe et le nom est conservé", async () => {
     const b = await sortie({ empfaengerGeplant: true });
-    expect(b.empfaenger).toBe("Daniel Hebinger");
+    expect(b.empfaenger).toBe("Dorian Hellmann");
     expect(b.empfaengerGeplant).toBe(true);
   });
 
@@ -75,7 +75,7 @@ describe("Cahier §8 — le destinataire d'une Ausgabe est une personne nommée"
     // L'écran ne sait pas toujours qui est planifié (montage hors Verfolgung).
     // Dans le doute on n'exige pas de motif — mais le destinataire, lui, reste dû.
     const b = await sortie({ empfaengerGeplant: null });
-    expect(b.empfaenger).toBe("Daniel Hebinger");
+    expect(b.empfaenger).toBe("Dorian Hellmann");
     expect(b.abweichungGrund).toBeNull();
   });
 
@@ -106,7 +106,7 @@ describe("la même règle vaut sur le transfert — elle n'a pas régressé", ()
     await sortie({ empfaengerGeplant: true });
     await expect(materialRepository.transferBuchen({
       artikelId: artId, vonBaustelle: "Kaiserslautern Hbf", nachBaustelle: "Karlsruhe Gbf",
-      menge: 1, wer: "Lager", grund: "Bedarf", empfaenger: "Teddy Noumsi", empfaengerGeplant: false,
+      menge: 1, wer: "Lager", grund: "Bedarf", empfaenger: "Timon Neuber", empfaengerGeplant: false,
     })).rejects.toThrow(/Grund ist Pflicht/);
   });
 });
@@ -115,7 +115,7 @@ describe("ce que la relance de retour y gagne", () => {
   beforeEach(lager);
 
   it("toute sortie porte désormais un détenteur à relancer", async () => {
-    await sortie({ empfaenger: "Daniel Hebinger", empfaengerId: "ma-7", empfaengerGeplant: true });
+    await sortie({ empfaenger: "Dorian Hellmann", empfaengerId: "ma-7", empfaengerGeplant: true });
     const S = await materialRepository.uebersicht();
     const sorties = S.bewegungen.filter((b) => b.typ === "ausgabe");
     expect(sorties).toHaveLength(1);

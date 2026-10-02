@@ -55,14 +55,14 @@ describe("zuordnen — Zuordnung HISTORISÉE (miroir du trigger serveur)", () =>
   it("assigne, réassigne (période close + nouvelle ouverte), libère", async () => {
     const f = await fuhrparkRepository.speichern({ kennzeichen: "GG-JS 7", typ: "auto" });
     await fuhrparkRepository.fuehrerscheinSetzen("m1", { nummer: "B-" + String("m1"), klassen: "B", gueltigBis: "2030-12-31" });
-    await fuhrparkRepository.zuordnen({ fahrzeugId: f.id, mitarbeiterId: "m1", mitarbeiterName: "Daniel" });
+    await fuhrparkRepository.zuordnen({ fahrzeugId: f.id, mitarbeiterId: "m1", mitarbeiterName: "Dorian" });
     let u = await fuhrparkRepository.uebersicht();
     expect(u.fahrzeuge[0].mitarbeiterId).toBe("m1");
     expect(u.zuordnungen).toHaveLength(1);
     expect(u.zuordnungen[0].bis).toBe(null);
 
     await fuhrparkRepository.fuehrerscheinSetzen("m2", { nummer: "B-" + String("m2"), klassen: "B", gueltigBis: "2030-12-31" });
-    await fuhrparkRepository.zuordnen({ fahrzeugId: f.id, mitarbeiterId: "m2", mitarbeiterName: "Teddy" });
+    await fuhrparkRepository.zuordnen({ fahrzeugId: f.id, mitarbeiterId: "m2", mitarbeiterName: "Timon" });
     u = await fuhrparkRepository.uebersicht();
     expect(u.zuordnungen).toHaveLength(2);
     expect(u.zuordnungen.find((z) => z.mitarbeiterId === "m1").bis).not.toBe(null);
@@ -202,12 +202,12 @@ describe("seed démo — le banc de recette", () => {
     expect(sprinter.notiz).toMatch(/Werkstatt/);
   });
 
-  it("Zuordnungen historisées : 3 ouvertes + 1 close (la Corsa était chez Mesut)", async () => {
+  it("Zuordnungen historisées : 3 ouvertes + 1 close (la Corsa était chez Milan)", async () => {
     seedeDemoFuhrpark();
     const u = await fuhrparkRepository.uebersicht();
     expect(u.zuordnungen.filter((z) => !z.bis)).toHaveLength(3);
     const alt = u.zuordnungen.find((z) => z.bis);
-    expect(alt).toMatchObject({ fahrzeugId: "fz-corsa", mitarbeiterId: "mesut-akbas" });
+    expect(alt).toMatchObject({ fahrzeugId: "fz-corsa", mitarbeiterId: "milan-alder" });
   });
 
   it("le Crafter (Bus SANS Verbrauch propre) lit l'Einstellung 12,5 l/100 km", async () => {
@@ -225,7 +225,7 @@ describe("seed démo — le banc de recette", () => {
     for (const id of ["fz-caddy", "fz-corsa", "fz-crafter"])
       expect(l.some((f) => f.id === id)).toBe(true);
     // le véhicule zugeordnet du MA démo est proposé d'office au Stepper
-    expect(l.find((f) => f.id === "fz-caddy").mitarbeiterId).toBe("daniel-hebinger");
+    expect(l.find((f) => f.id === "fz-caddy").mitarbeiterId).toBe("dorian-hellmann");
     // la liste est identique à celle du repository fuhrpark
     expect(l).toEqual(await fuhrparkRepository.liste());
   });

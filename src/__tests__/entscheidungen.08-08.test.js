@@ -118,7 +118,7 @@ describe("Décision 3 · une journée annulée quitte la Durchführung", () => {
   });
 
   it("ce qui a été retiré se DIT — la liste ne passe pas pour complète", () => {
-    const liste = [einsatz("Storniert"), { ...einsatz(""), name: "Bertan", pi: 1 }];
+    const liste = [einsatz("Storniert"), { ...einsatz(""), name: "Bertil", pi: 1 }];
     expect(arbeitsliste(woche, {}, spaeter, liste)).toHaveLength(1);
     const raus = abgesagteEinsaetze(woche, spaeter, liste);
     expect(raus).toHaveLength(1);

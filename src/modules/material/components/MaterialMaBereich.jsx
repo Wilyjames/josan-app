@@ -175,7 +175,7 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
           <h2>{tt("Alles im Blick. Alles sauber zurück.")}</h2>
           <p>{tt("Scanne den QR-Code beim Mitnehmen und beim Zurückbringen. So weißt du jederzeit, was noch bei dir ist.")}</p>
         </div>
-        <button className="ma-mat-scan no-print" disabled={nurLesen}
+        <button className="ma-mat-scan no-print" disabled={nurLesen} data-anker="ma-material-scan"
           title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
           onClick={() => { if (nurLesen) return; setScan(true); }}>
           <span>📷</span><b>{tt("QR-Code scannen")}</b><small>{nurLesen ? tt(MA_ANSICHT_SPERRWORT) : tt("Mitnehmen oder zurückbringen")}</small>

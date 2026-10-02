@@ -29,10 +29,10 @@ function mkWeek() {
   };
   return { tag: "13.07-19.07.26", monday: new Date(2026, 6, 13).toISOString(), blocks: [
     mk("Kaiserslautern Hbf", {
-      0: { u: "07:00-19:00", p: [["100 SI", "Daniel Hebinger"], ["150 SA", "Franck Nami"]] },
-      1: { u: "07:00-17:00", p: [["100 SI", "Daniel Hebinger"]] } }),
+      0: { u: "07:00-19:00", p: [["100 SI", "Dorian Hellmann"], ["150 SA", "Fabian Nack"]] },
+      1: { u: "07:00-17:00", p: [["100 SI", "Dorian Hellmann"]] } }),
     mk("Mannheim Rbf", {
-      2: { u: "06:00-16:00", st: "Storniert", p: [["300 SAS", "Teddy Noumsi"]] } }),
+      2: { u: "06:00-16:00", st: "Storniert", p: [["300 SAS", "Timon Neuber"]] } }),
   ] };
 }
 
@@ -48,9 +48,9 @@ function setzeGruen(w, name) {
   MEM[CONF2_KEY] = { ...(MEM[CONF2_KEY] || {}), [wKey(w.tag, name)]: { ts, schichten } };
 }
 
-const maId = (name) => ({ "Daniel Hebinger": "daniel-hebinger", "Franck Nami": "franck-nami" }[name] || null);
-// Daniel absent (Urlaub) toute la semaine ; Franck présent.
-const istAbwesend = (name) => (name === "Daniel Hebinger" ? "Urlaub" : null);
+const maId = (name) => ({ "Dorian Hellmann": "dorian-hellmann", "Fabian Nack": "fabian-nack" }[name] || null);
+// Dorian absent (Urlaub) toute la semaine ; Fabian présent.
+const istAbwesend = (name) => (name === "Dorian Hellmann" ? "Urlaub" : null);
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
@@ -61,15 +61,15 @@ beforeEach(() => {
 describe("A2 — abwesenheitsKonflikte (logique pure)", () => {
   it("ne remonte QUE les Zuweisungen vertes en conflit avec une absence", () => {
     const w = mkWeek();
-    setzeGruen(w, "Daniel Hebinger");
-    setzeGruen(w, "Franck Nami");
+    setzeGruen(w, "Dorian Hellmann");
+    setzeGruen(w, "Fabian Nack");
     const statusMap = wochenStatus(w, {}, MEM[CONF2_KEY]);
     const k = abwesenheitsKonflikte(w, statusMap, istAbwesend, maId);
-    // Daniel a 2 Einsätze zählenden (lun+mar), tous deux verts → 2 conflits ;
-    // Franck est vert mais présent → aucun ; le Schicht storniert ne compte pas.
+    // Dorian a 2 Einsätze zählenden (lun+mar), tous deux verts → 2 conflits ;
+    // Fabian est vert mais présent → aucun ; le Schicht storniert ne compte pas.
     expect(k).toHaveLength(2);
-    expect(new Set(k.map((x) => x.name))).toEqual(new Set(["Daniel Hebinger"]));
-    expect(k[0]).toMatchObject({ maId: "daniel-hebinger", grund: "Urlaub", baustelle: "Kaiserslautern Hbf" });
+    expect(new Set(k.map((x) => x.name))).toEqual(new Set(["Dorian Hellmann"]));
+    expect(k[0]).toMatchObject({ maId: "dorian-hellmann", grund: "Urlaub", baustelle: "Kaiserslautern Hbf" });
     expect(k[0].schichtKey).toBeTruthy();
   });
   it("un Einsatz non bestätigt (offen/pendeln) ne bascule pas", () => {
@@ -83,18 +83,18 @@ describe("A2 — abwesenheitsKonflikte (logique pure)", () => {
 describe("A2 — rueckRepository.abwesenheitAbgleichen", () => {
   it("flip conf2 → pendeln, crée le planungs_fall et notifie l'Einsatzleiter", async () => {
     const w = mkWeek();
-    setzeGruen(w, "Daniel Hebinger");
+    setzeGruen(w, "Dorian Hellmann");
     const r = await rueckRepository.abwesenheitAbgleichen({ week: w, istAbwesend, maId });
 
-    // 2 Einsätze verts de Daniel → 2 fälle
+    // 2 Einsätze verts de Dorian → 2 fälle
     expect(r.faelle).toHaveLength(2);
     expect(r.faelle.every((f) => f.quelle === "abwesenheit" && f.status === "offen")).toBe(true);
 
-    // conf2 : les Zuweisungen de Daniel sont passées à pendeln (avec motif)
-    const daniel = MEM[CONF2_KEY][wKey(w.tag, "Daniel Hebinger")].schichten;
-    const stati = Object.values(daniel).map((s) => s.st);
+    // conf2 : les Zuweisungen de Dorian sont passées à pendeln (avec motif)
+    const dorian = MEM[CONF2_KEY][wKey(w.tag, "Dorian Hellmann")].schichten;
+    const stati = Object.values(dorian).map((s) => s.st);
     expect(stati).toEqual(["pendeln", "pendeln"]);
-    expect(Object.values(daniel).every((s) => /Abwesenheit/.test(s.grund))).toBe(true);
+    expect(Object.values(dorian).every((s) => /Abwesenheit/.test(s.grund))).toBe(true);
 
     // planungs_fall persisté et documenté
     expect(MEM[FAELLE_KEY]).toHaveLength(2);
@@ -111,7 +111,7 @@ describe("A2 — rueckRepository.abwesenheitAbgleichen", () => {
 
   it("est idempotent : un 2e passage ne recrée ni fall ni notification", async () => {
     const w = mkWeek();
-    setzeGruen(w, "Daniel Hebinger");
+    setzeGruen(w, "Dorian Hellmann");
     await rueckRepository.abwesenheitAbgleichen({ week: w, istAbwesend, maId });
     const r2 = await rueckRepository.abwesenheitAbgleichen({ week: w, istAbwesend, maId });
     expect(r2.faelle).toEqual([]);
@@ -120,7 +120,7 @@ describe("A2 — rueckRepository.abwesenheitAbgleichen", () => {
 
   it("n'écrit rien et ne notifie personne sans conflit", async () => {
     const w = mkWeek();
-    setzeGruen(w, "Franck Nami"); // présent → aucun conflit
+    setzeGruen(w, "Fabian Nack"); // présent → aucun conflit
     const r = await rueckRepository.abwesenheitAbgleichen({ week: w, istAbwesend, maId });
     expect(r.faelle).toEqual([]);
     expect(MEM[FAELLE_KEY]).toBeUndefined();
@@ -131,12 +131,12 @@ describe("A2 — rueckRepository.abwesenheitAbgleichen", () => {
 
 describe("A2 — helpers de documentation/notification", () => {
   it("abwesenheitNotif cible l'Einsatzleiter et ouvre la vue unbest", () => {
-    const k = { name: "Daniel Hebinger", grund: "Urlaub", tagIso: "2026-07-13", baustelle: "Kaiserslautern Hbf" };
+    const k = { name: "Dorian Hellmann", grund: "Urlaub", tagIso: "2026-07-13", baustelle: "Kaiserslautern Hbf" };
     expect(abwesenheitNotif(k)).toMatchObject({
       an: "dispo:einsatzleiter", typ: "abwesenheit_konflikt", prioritaet: "wichtig",
       ziel: { view: "unbest" },
     });
-    expect(abwesenheitFallText(k)).toContain("Daniel Hebinger");
+    expect(abwesenheitFallText(k)).toContain("Dorian Hellmann");
     expect(abwesenheitFallText(k)).toContain("pendeln");
   });
 });

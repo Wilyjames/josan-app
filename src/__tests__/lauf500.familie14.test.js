@@ -136,7 +136,7 @@ describe("S337 · Führerschein expiré · S338 · TÜV expiré — les bons BLO
       fehlt: true });
   });
   it("la liste des bloqués nomme chacun et son motif", () => {
-    const l = nichtPlanbar([{ id: "m1", name: "Anna" }, { id: "m2", name: "Bertan" }],
+    const l = nichtPlanbar([{ id: "m1", name: "Anna" }, { id: "m2", name: "Bertil" }],
       [DOK({ mitarbeiterId: "m1", ablaufAm: "2026-08-01" })], [TYP], {}, HEUTE);
     expect(JSON.stringify(l)).toMatch(/Anna|m1/);
     expect(JSON.stringify(l)).toMatch(/SAKRA-Schein/);

@@ -41,7 +41,7 @@ describe("§3.3 — l'exemple du concept, chiffré", () => {
       { id: "m2", baustelle: "Speyer Bf", datum: "2026-08-13", name: "ATWS" }],
     unterkuenfte: [{ id: "u1", name: "Pension Speyer",
       belegungen: [{ maId: "ma-bashar", name: "Bashar", von: "2026-08-01", bis: "" }] }],
-    ersatzKandidaten: ["Mesut Akbas", "Teddy Noumsi"],
+    ersatzKandidaten: ["Milan Alder", "Timon Neuber"],
   };
 
   it("les cinq domaines touchés sont nommés — le 17.08 hors période ne compte pas", () => {
@@ -62,7 +62,7 @@ describe("§3.3 — l'exemple du concept, chiffré", () => {
 
   it("§3.3 : les remplaçants disponibles sont proposés, nommément", () => {
     const r = abwesenheitsImpakt(DATEN);
-    expect(r.vorschlaege.find((v) => v.bereich === "einsatzplanung").text).toContain("Mesut Akbas");
+    expect(r.vorschlaege.find((v) => v.bereich === "einsatzplanung").text).toContain("Milan Alder");
   });
 
   it("un lit payé pour quelqu'un qui ne vient pas : dit franchement", () => {

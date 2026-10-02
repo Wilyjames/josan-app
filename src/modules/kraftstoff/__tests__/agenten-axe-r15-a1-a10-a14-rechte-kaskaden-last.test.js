@@ -46,7 +46,7 @@ const anfrageVon = (maId, name, extra = {}) => ({
 });
 
 /** Une semaine du plan, dans la forme que `gegenstandsloseAnfragen` lit. */
-function woche({ status = "", name = "Teddy Ruf" } = {}) {
+function woche({ status = "", name = "Timon Ruf" } = {}) {
   const b = emptyBlock();
   b.titles = Array(7).fill("");
   b.titles[DO] = "P-R15-BAU";
@@ -132,7 +132,7 @@ describe("R15 · A1 — qui demande, qui accepte, qui verse, qui cloture", () =>
 describe("R15 · A10 — orphelins et cascades", () => {
   it("la Schicht ANNULEE rend sa demande encore ouverte SANS OBJET, avec son motif", async () => {
     const a = await kraftstoffRepository.einreichen(
-      anfrageVon("P-A", "Teddy Ruf", { besonderheit: false, besonderheitGrund: "", schichtId: SCHICHT_ID }));
+      anfrageVon("P-A", "Timon Ruf", { besonderheit: false, besonderheitGrund: "", schichtId: SCHICHT_ID }));
     const weeks = [woche({ status: "Storniert" })];
     const faelle = gegenstandsloseAnfragen({ anfragen: [a], weeks });
     expect(faelle).toHaveLength(1);
@@ -146,7 +146,7 @@ describe("R15 · A10 — orphelins et cascades", () => {
 
   it("le MITARBEITER PARTI : sa demande ouverte devient sans objet, elle ne s evapore pas", async () => {
     const a = await kraftstoffRepository.einreichen(
-      anfrageVon("P-A", "Teddy Ruf", { besonderheit: false, besonderheitGrund: "", schichtId: SCHICHT_ID }));
+      anfrageVon("P-A", "Timon Ruf", { besonderheit: false, besonderheitGrund: "", schichtId: SCHICHT_ID }));
     // son nom a disparu du plan (depart de l entreprise, remplacement)
     const fort = gegenstandsloseAnfragen({ anfragen: [a], weeks: [woche({ name: "" })] });
     expect(fort.map((x) => x.grund)).toEqual(["nicht_erschienen"]);
@@ -160,7 +160,7 @@ describe("R15 · A10 — orphelins et cascades", () => {
 
   it("l ARGENT DEJA PARTI sur une Schicht annulee devient un cas de remboursement chiffre", async () => {
     const a = await kraftstoffRepository.einreichen(
-      anfrageVon("P-A", "Teddy Ruf", { besonderheit: false, besonderheitGrund: "", schichtId: SCHICHT_ID, betragVorschlag: 24 }));
+      anfrageVon("P-A", "Timon Ruf", { besonderheit: false, besonderheitGrund: "", schichtId: SCHICHT_ID, betragVorschlag: 24 }));
     await kraftstoffRepository.annehmen({ anfrageId: a.id, betragFreigegeben: 24, notiz: "ok", bearbeiter: CHEF });
     const angenommen = S().anfragen.find((x) => x.id === a.id);
     const weeks = [woche({ status: "Storniert" })];
@@ -176,7 +176,7 @@ describe("R15 · A10 — orphelins et cascades", () => {
   });
 
   it("une demande dont la SEMAINE n est pas chargee n est jamais jugee a l aveugle", () => {
-    const a = { id: "x", status: "eingereicht", name: "Teddy Ruf", schichtId: "01.01-07.01.99_0_0_0" };
+    const a = { id: "x", status: "eingereicht", name: "Timon Ruf", schichtId: "01.01-07.01.99_0_0_0" };
     expect(gegenstandsloseAnfragen({ anfragen: [a], weeks: [woche()] })).toHaveLength(0);
     expect(rueckzahlungsFaelle({ anfragen: [{ ...a, status: "angenommen", betragFreigegeben: 5 }], weeks: [woche()] }))
       .toHaveLength(0);

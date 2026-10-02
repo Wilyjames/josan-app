@@ -998,11 +998,11 @@ export const chatRepository = seriellesRepository("chat:schreiben", _chatReposit
 });
 
 // ============================================================
-//  Seed DÉMO — Daniel Hebinger, 2 Schichten AVEC équipe → 2 chats de groupe
+//  Seed DÉMO — Dorian Hellmann, 2 Schichten AVEC équipe → 2 chats de groupe
 //  (messages de l'équipe) + 1 conversation PRIVÉE avec un collègue de son
 //  Schicht. Idempotent (flag `demo` sur le 1er message d'un fil).
 // ============================================================
-export async function seedeDemoChat(data, michName = "Daniel Hebinger") {
+export async function seedeDemoChat(data, michName = "Dorian Hellmann") {
   const heute = new Date(); heute.setHours(0, 0, 0, 0);
   // Un fil par Baustelle (Wortlaut 19.07) — le seed suit la même unité de chat.
   const schichten = maBaustellen(data, michName, heute);
@@ -1011,7 +1011,7 @@ export async function seedeDemoChat(data, michName = "Daniel Hebinger") {
   const ziele = mitTeam.slice(0, 2); // 2 chats de groupe seedés
   const mk = (o) => ({ ...baueChatNachricht(o), demo: true });
   const t = (min) => new Date(Date.now() - min * 60000).toISOString();
-  const michId = (maByNameSafe(data, michName) || {}).id || "daniel-hebinger";
+  const michId = (maByNameSafe(data, michName) || {}).id || "dorian-hellmann";
 
   for (const [idx, s] of ziele.entries()) {
     const key = CHAT_KONV_KEY(s.id);
@@ -1042,7 +1042,7 @@ export async function seedeDemoChat(data, michName = "Daniel Hebinger") {
     invalidate(s.id);
   }
 
-  // 1 conversation PRIVÉE : Daniel ↔ 1er collègue de son 1er Schicht en équipe.
+  // 1 conversation PRIVÉE : Dorian ↔ 1er collègue de son 1er Schicht en équipe.
   if (ziele.length) {
     const s = ziele[0];
     const kollege = s.teamOhneMich[0];

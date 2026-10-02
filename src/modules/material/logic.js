@@ -1488,7 +1488,7 @@ export function echtzeitUebersicht({ inventar = [], bewegungen = [], weeks = [],
     //
     //  Mesuré en production le 18.08 (semis du n°261, article jetable) : deux
     //  Mitarbeiter portaient du matériel sur la MÊME Baustelle `T12-B` —
-    //  2 pièces chez Bertan Bogazkaya, 1 chez Chris Tekoh — et l'aperçu rendait
+    //  2 pièces chez Bertil Bornemann, 1 chez Chris Tekoh — et l'aperçu rendait
     //  UNE ligne : `FINALTEST Funkgerät · 3 · Chris Tekoh · T12-B`. Le total des
     //  deux, au nom du DERNIER servi. Celui qui en portait le plus n'était nommé
     //  sur aucun écran de suivi, et celui qui était nommé s'en voyait attribuer
@@ -1975,7 +1975,7 @@ export function verfolgungKennzahlen(inventar = [], bewegungen = [], weeks = [],
  *
  *  Mesuré en production le 18.08 sur un article jetable : la boîte disait
  *  « FINALTEST Funkgerät · 3 · T12-B », et le geste a storné DEUX remises —
- *  dont les 2 pièces de Bertan Bogazkaya, nom absent de la boîte comme de la
+ *  dont les 2 pièces de Bertil Bornemann, nom absent de la boîte comme de la
  *  ligne. La cible se calculait APRÈS la confirmation : famille (ii), une
  *  valeur que personne ne lit. Elle se calcule maintenant AVANT, et l'écran
  *  l'écrit.

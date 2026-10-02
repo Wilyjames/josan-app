@@ -96,7 +96,7 @@ describe("S001 · Baustelle 8 Mitarbeiter · 2 véhicules · besoin Unterkunft",
     ["100 SI", "Bernd Klein", { auto: true }],
     ["150 SA", "Carla Weiss"], ["150 SA", "Dario Fenu"],
     ["200 ARB", "Ali Yildiz"], ["200 ARB", "Bashar Nouri"],
-    ["200 ARB", "Yasser Kilic"], ["300 SAS", "Teddy Noumsi"],
+    ["200 ARB", "Yasser Kilic"], ["300 SAS", "Timon Neuber"],
   ];
 
   it("① l'Einsatzleiter crée la Baustelle : les 8 sont dans la Schicht", () => {
@@ -120,8 +120,8 @@ describe("S001 · Baustelle 8 Mitarbeiter · 2 véhicules · besoin Unterkunft",
   it("② bis — le blocage PROPOSE un remplaçant : signaler sans solution ne sert à rien", () => {
     const w = woche([baustelle({ team: ACHT })]);
     const b = bereitschaftFuer(w, { gesperrt: { "Ali Yildiz": "G25 abgelaufen" },
-      ersatzKandidaten: ["Mesut Akbas", "Franck Nami"] })[0].ergebnis;
-    expect(b.checks.find((c) => c.bereich === "verwaltung").loesung).toContain("Mesut Akbas");
+      ersatzKandidaten: ["Milan Alder", "Fabian Nack"] })[0].ergebnis;
+    expect(b.checks.find((c) => c.bereich === "verwaltung").loesung).toContain("Milan Alder");
   });
 
   it("③ la Schicht-Bereitschaft se calcule et nomme ce qui manque", () => {

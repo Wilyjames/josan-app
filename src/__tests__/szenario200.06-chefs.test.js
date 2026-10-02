@@ -32,7 +32,7 @@ function projetWoche({ status = "", mat = [], anr = "A-1", tage = [0, 1, 2] } = 
     b.days[d] = { ...b.days[d], uhrzeit: "07:00-15:00", kunde: "InfraGo", anr, status };
   }
   b.pers = [{ perDay: Array.from({ length: 7 }, (_, d) => (tage.includes(d)
-    ? { gemeldet: "Daniel Hebinger", abgerechnet: "", funktion: "100 SI" }
+    ? { gemeldet: "Dorian Hellmann", abgerechnet: "", funktion: "100 SI" }
     : { gemeldet: "", abgerechnet: "", funktion: "" })) }];
   b.mat = mat;
   return [{ tag: "KW32", monday: LUNDI, blocks: [b] }];
@@ -224,7 +224,7 @@ describe("⑥ l'Unterkunft — les logements qui coûtent", () => {
   const U = [
     { id: "u1", name: "Haus Speyer", adresse: "Speyer", baustelle: "Speyer Bf", plaetze: 4,
       kostenMonat: 1200, vertragsEnde: "2026-09-15",
-      belegungen: [{ maId: "m1", name: "Daniel", von: "2026-08-01", bis: "2026-08-31" }] },
+      belegungen: [{ maId: "m1", name: "Dorian", von: "2026-08-01", bis: "2026-08-31" }] },
     { id: "u2", name: "Haus Leer", adresse: "Wörth", baustelle: "Chantier Fini", plaetze: 3,
       kostenMonat: 900, belegungen: [] },
   ];

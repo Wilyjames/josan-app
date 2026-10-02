@@ -96,7 +96,7 @@ describe("S279 · 10 Tankbelege manquants · S280 · 5 LN sur la même Baustelle
     await notificationsRepository.sende({ an: "dispo:kraftstoff", typ: "tankbeleg_fehlt",
       id: "ks-beleg:m1", titel: "Anna", text: "x" });
     await notificationsRepository.sende({ an: "dispo:kraftstoff", typ: "tankbeleg_fehlt",
-      id: "ks-beleg:m2", titel: "Bertan", text: "x" });
+      id: "ks-beleg:m2", titel: "Bertil", text: "x" });
     const l = await notificationsRepository.list({ art: "dispo", drole: "kraftstoff" });
     expect(l.filter((n) => String(n.id).startsWith("ks-beleg:"))).toHaveLength(2);
   });
@@ -312,7 +312,7 @@ describe("S291/S292/S293 · le Chat signale panne, absence, changement d'horaire
     days: [{ uhrzeit: "07:00-16:00", kunde: "DB" }, {}, {}, {}, {}, {}, {}],
     pers: [
       { perDay: [{ funktion: "SAKRA", gemeldet: "Anna" }, {}, {}, {}, {}, {}, {}] },
-      { perDay: [{ funktion: "SIPO", gemeldet: "Bertan" }, {}, {}, {}, {}, {}, {}] },
+      { perDay: [{ funktion: "SIPO", gemeldet: "Bertil" }, {}, {}, {}, {}, {}, {}] },
     ] }] };
 
   it("le fil d'une Schicht a un id STABLE — pas un id par message", () => {
@@ -321,7 +321,7 @@ describe("S291/S292/S293 · le Chat signale panne, absence, changement d'horaire
   });
   it("l'équipe du fil, c'est l'équipe RÉELLEMENT planifiée ce jour-là", () => {
     const t = schichtTeam(week, 0, 0);
-    expect(t.map((m) => m.name)).toEqual(["Anna", "Bertan"]);
+    expect(t.map((m) => m.name)).toEqual(["Anna", "Bertil"]);
     // la fonction voyage NORMALISÉE (code du catalogue) — pas telle qu'on l'a tapée
     expect(t[0].funktion).toBe("150 SA");
   });
@@ -329,8 +329,8 @@ describe("S291/S292/S293 · le Chat signale panne, absence, changement d'horaire
     expect(schichtTeam(week, 0, 3)).toEqual([]);
   });
   it("un fil direct est le MÊME quel que soit l'ordre des deux noms", () => {
-    expect(direktKonvId("s1", "Anna", "Bertan"))
-      .toBe(direktKonvId("s1", "Bertan", "Anna"));
+    expect(direktKonvId("s1", "Anna", "Bertil"))
+      .toBe(direktKonvId("s1", "Bertil", "Anna"));
   });
 });
 
@@ -342,8 +342,8 @@ describe("S300 · ancien participant après changement d'équipe", () => {
       {}, {}, {}, {}, {}, {}] })) }] });
 
   it("retiré du planning, il SORT du fil — l'équipe se relit, elle ne se stocke pas", () => {
-    expect(schichtTeam(woche(["Anna", "Bertan"]), 0, 0).map((m) => m.name))
-      .toEqual(["Anna", "Bertan"]);
+    expect(schichtTeam(woche(["Anna", "Bertil"]), 0, 0).map((m) => m.name))
+      .toEqual(["Anna", "Bertil"]);
     expect(schichtTeam(woche(["Anna"]), 0, 0).map((m) => m.name),
       "c'est le contrôle mot pour mot : plus de participant non autorisé")
       .toEqual(["Anna"]);

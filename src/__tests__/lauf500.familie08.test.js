@@ -30,7 +30,7 @@ beforeEach(() => {
 const P = (name, o = {}) => ({ name, funktion: "SAKRA", anwesend: true,
   von: "07:00", bis: "16:00", ...o });
 const plan = (o = {}) => ({ von: "07:00", bis: "16:00", fahrzeug: "KL-JS 100",
-  personen: [P("Anna"), P("Bertan"), P("Carlos")], ...o });
+  personen: [P("Anna"), P("Bertil"), P("Carlos")], ...o });
 
 // ============================================================
 describe("S176 · Schicht exactement comme prévu", () => {
@@ -47,7 +47,7 @@ describe("S176 · Schicht exactement comme prévu", () => {
 
 describe("S177 · 1 absent NON remplacé", () => {
   it("l'absent est nommé, et seulement lui — les deux autres ne se ressaisissent pas", () => {
-    const ist = plan({ personen: [P("Anna"), P("Bertan"),
+    const ist = plan({ personen: [P("Anna"), P("Bertil"),
       P("Carlos", { anwesend: false, grund: "krank" })] });
     const d = schichtDifferenz({ plan: plan(), ist });
     expect(d.unterschiede).toHaveLength(1);
@@ -56,7 +56,7 @@ describe("S177 · 1 absent NON remplacé", () => {
     expect(d.zahlen).toMatchObject({ anwesend: 2, fehlend: 1, ersatz: 0 });
   });
   it("une personne simplement ABSENTE de la liste réelle compte aussi comme absente", () => {
-    const ist = plan({ personen: [P("Anna"), P("Bertan")] });
+    const ist = plan({ personen: [P("Anna"), P("Bertil")] });
     const d = schichtDifferenz({ plan: plan(), ist });
     expect(d.unterschiede.map((u) => u.wer)).toEqual(["Carlos"]);
   });
@@ -64,7 +64,7 @@ describe("S177 · 1 absent NON remplacé", () => {
 
 describe("S178 · 1 absent REMPLACÉ", () => {
   it("deux faits distincts : celui qui manque et celui qui est venu", () => {
-    const ist = plan({ personen: [P("Anna"), P("Bertan"),
+    const ist = plan({ personen: [P("Anna"), P("Bertil"),
       P("Carlos", { anwesend: false }), P("Dilara")] });
     const d = schichtDifferenz({ plan: plan(), ist });
     expect(d.unterschiede.map((u) => u.art).sort()).toEqual(["abwesend", "ersatz"]);
@@ -80,7 +80,7 @@ describe("S178 · 1 absent REMPLACÉ", () => {
 
 describe("S179 · 2 remplaçants non planifiés initialement", () => {
   it("deux inconnus donnent DEUX signalements, pas un résumé", () => {
-    const ist = plan({ personen: [P("Anna"), P("Bertan"),
+    const ist = plan({ personen: [P("Anna"), P("Bertil"),
       P("Carlos", { anwesend: false }), P("Dilara"), P("Emre")] });
     const d = schichtDifferenz({ plan: plan(), ist });
     expect(d.zahlen.ersatz).toBe(2);
@@ -98,7 +98,7 @@ describe("S180 · fin 2 heures plus TÔT · S181 · fin 3 heures plus TARD", () 
     expect(z.text).toMatch(/07:00–16:00 → 07:00–14:00/);
   });
   it("un horaire INDIVIDUEL différent ne se confond pas avec celui de la Schicht", () => {
-    const ist = plan({ personen: [P("Anna", { bis: "19:00" }), P("Bertan"), P("Carlos")] });
+    const ist = plan({ personen: [P("Anna", { bis: "19:00" }), P("Bertil"), P("Carlos")] });
     const d = schichtDifferenz({ plan: plan(), ist });
     expect(d.unterschiede).toHaveLength(1);
     expect(d.unterschiede[0]).toMatchObject({ art: "zeit_person", wer: "Anna" });
@@ -108,7 +108,7 @@ describe("S180 · fin 2 heures plus TÔT · S181 · fin 3 heures plus TARD", () 
 
 describe("S182 · fonction réelle différente", () => {
   it("changer de fonction est un écart NOMMÉ — ce n'est pas une contradiction", () => {
-    const ist = plan({ personen: [P("Anna", { funktion: "SIPO" }), P("Bertan"), P("Carlos")] });
+    const ist = plan({ personen: [P("Anna", { funktion: "SIPO" }), P("Bertil"), P("Carlos")] });
     const d = schichtDifferenz({ plan: plan(), ist });
     expect(d.unterschiede[0]).toMatchObject({ art: "funktion", wer: "Anna" });
     expect(d.unterschiede[0].text).toMatch(/SAKRA → SIPO/);
@@ -117,7 +117,7 @@ describe("S182 · fonction réelle différente", () => {
   });
   it("une fonction SANS Schein valable devient une contradiction — dite par qui sait", () => {
     const ist = plan({ personen: [P("Anna", { funktion: "SIPO", funktionUnmoeglich: true }),
-      P("Bertan"), P("Carlos")] });
+      P("Bertil"), P("Carlos")] });
     const w = widersprueche({ plan: plan(), ist, status: "Erfolgreich" });
     expect(w.map((x) => x.typ)).toEqual(["funktion_unmoeglich"]);
     expect(w[0].text).toMatch(/ohne gültigen Schein/);
@@ -138,14 +138,14 @@ describe("S183 · Fahrzeug réel différent", () => {
 
 describe("S184 · Erfolgreich avec équipe réduite", () => {
   it("réussir à trois au lieu de cinq reste une réussite — on le dit, on ne l'empêche pas", () => {
-    const ist = plan({ personen: [P("Anna"), P("Bertan"),
+    const ist = plan({ personen: [P("Anna"), P("Bertil"),
       P("Carlos", { anwesend: false, von: "", bis: "" })] });
     expect(widersprueche({ plan: plan(), ist, status: "Erfolgreich" }),
       "il reste quelqu'un : rien ne se contredit").toEqual([]);
     expect(schichtDifferenz({ plan: plan(), ist }).zahlen.anwesend).toBe(2);
   });
   it("mais un absent qui GARDE ses heures se contredit — c'est le cas ①", () => {
-    const ist = plan({ personen: [P("Anna"), P("Bertan"), P("Carlos", { anwesend: false })] });
+    const ist = plan({ personen: [P("Anna"), P("Bertil"), P("Carlos", { anwesend: false })] });
     expect(widersprueche({ plan: plan(), ist, status: "Erfolgreich" }).map((w) => w.typ))
       .toEqual(["abwesend_mit_zeit"]);
   });
@@ -170,7 +170,7 @@ describe("S185 · Ausfallschicht bezahlt · S186 · unbezahlt", () => {
 
 describe("S187 · Problem avec présence partielle", () => {
   it("« Problem » n'invente pas de contradiction : c'est un constat, pas une faute", () => {
-    const ist = plan({ personen: [P("Anna"), P("Bertan", { anwesend: false, von: "", bis: "" })] });
+    const ist = plan({ personen: [P("Anna"), P("Bertil", { anwesend: false, von: "", bis: "" })] });
     expect(widersprueche({ plan: plan(), ist, status: "Problem" }),
       "l'absent sans heures n'est pas une contradiction").toEqual([]);
   });
@@ -227,7 +227,7 @@ describe("S189 · les heures qui partent en paie sont celles qu'on doit contrôl
   };
   const liste = [
     { id: "W1_0_3_0", name: "Anna", status: "durchgefuehrt" },
-    { id: "W1_0_3_1", name: "Bertan", status: "nicht_durchgefuehrt" },
+    { id: "W1_0_3_1", name: "Bertil", status: "nicht_durchgefuehrt" },
   ];
 
   it("« nicht durchgeführt » PENDANT qu'une Ist-Zeit confirmée part en paie : contradiction", () => {
@@ -235,7 +235,7 @@ describe("S189 · les heures qui partent en paie sont celles qu'on doit contrôl
       ist: { "W1_0_3_1": { st: "ok", von: "07:00", bis: "16:00" } } });
     expect(w.map((x) => x.typ), "c'est exactement le contrôle de la famille")
       .toEqual(["abwesend_mit_zeit"]);
-    expect(w[0].wer).toBe("Bertan");
+    expect(w[0].wer).toBe("Bertil");
   });
   it("une Ist-Zeit encore OUVERTE ne contredit rien — elle n'est pas payée", () => {
     expect(konflikteVomBoard({ liste,
@@ -394,7 +394,7 @@ describe("S196 · correction APRÈS Monatsabschluss", () => {
     const r = await durchfuehrungRepository.alleDurchgefuehrt({ tag: "2026-07-12",
       akteur: "EL", eintraege: [
         { name: "Anna", schichtKey: "b0:t3:p0", datum: "2026-07-12" },
-        { name: "Bertan", schichtKey: "b0:t3:p1", datum: "2026-08-12" },
+        { name: "Bertil", schichtKey: "b0:t3:p1", datum: "2026-08-12" },
       ] });
     expect(r.anzahl, "seule celle du mois ouvert est traitée").toBe(1);
     expect(r.uebersprungen.map((e) => e.name), "et l'autre n'est pas passée sous silence")

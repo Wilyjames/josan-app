@@ -121,7 +121,7 @@ const B = {
     baustelle: "T-PART", wer: "dispo@josan", zustand: "einsatzbereit",
     ts: "2026-08-20T15:00:00.000Z" },
   leer_aus: { id: "b-leer-aus", artikelId: ART.id, typ: "ausgabe", menge: 4,
-    baustelle: "T-LEER", empfaenger: "Daniel Hebinger", empfaengerId: "ma-daniel",
+    baustelle: "T-LEER", empfaenger: "Dorian Hellmann", empfaengerId: "ma-dorian",
     uebergabeArt: "direkt", wer: "dispo@josan", ts: "2026-08-20T10:00:00.000Z" },
   leer_ret: { id: "b-leer-ret", artikelId: ART.id, typ: "rueckgabe", menge: 4,
     baustelle: "T-LEER", wer: "dispo@josan", zustand: "einsatzbereit",

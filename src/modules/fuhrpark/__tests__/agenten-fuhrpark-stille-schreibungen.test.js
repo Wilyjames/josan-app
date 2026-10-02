@@ -119,32 +119,32 @@ describe("SPUR · fuhrpark — la fiche du vehicule et ses reglages", () => {
 describe("SPUR · fuhrpark — qui roule, du quand au quand (§126)", () => {
   it("④ zuordnungPeriodeSpeichern : la periode ecrit son conducteur, ses bornes et son motif", async () => {
     await fuhrparkRepository.zuordnungPeriodeSpeichern({ fahrzeugId: "F1", mitarbeiterId: "M1",
-      mitarbeiterName: "P-Bank-Daniel", von: "2026-09-01", bis: null, akteur: "Wilfrid" });
+      mitarbeiterName: "P-Bank-Dorian", von: "2026-09-01", bis: null, akteur: "Wilfrid" });
     const e = await spur("zuordnung_periode_gespeichert");
     form(e, "zuordnung_periode_gespeichert", "F1");
     expect(e.nachher, "le nouveau conducteur manque").toBe("M1");
-    expect(e.details.mitarbeiterName).toBe("P-Bank-Daniel");
+    expect(e.details.mitarbeiterName).toBe("P-Bank-Dorian");
     expect(e.details.laufend, "une periode sans bis est la periode courante").toBe(true);
     expect(e.details.von).toMatch(/^2026-09-01/);
   });
 
   it("④bis le MOTIF d'un chevauchement (dossier R12 §IV) part au journal — le cahier §1 l'exige", async () => {
     await fuhrparkRepository.zuordnungPeriodeSpeichern({ fahrzeugId: "F1", mitarbeiterId: "M1",
-      mitarbeiterName: "P-Bank-Daniel", von: "2026-09-01", bis: "2026-09-30" });
+      mitarbeiterName: "P-Bank-Dorian", von: "2026-09-01", bis: "2026-09-30" });
     await fuhrparkRepository.zuordnungPeriodeSpeichern({ fahrzeugId: "F1", mitarbeiterId: "M2",
-      mitarbeiterName: "P-Bank-Mesut", von: "2026-09-10", bis: "2026-09-20",
-      grund: "P-Bank-Grund: Daniel im Urlaub" });
+      mitarbeiterName: "P-Bank-Milan", von: "2026-09-10", bis: "2026-09-20",
+      grund: "P-Bank-Grund: Dorian im Urlaub" });
     const alle = (await verlaufListe("fuhrpark"))
       .filter((x) => x.aktion === "zuordnung_periode_gespeichert");
     expect(alle.length, "les deux periodes doivent avoir leur ligne").toBe(2);
     // La gagnante porte la raison pour laquelle l'autre a du ceder.
-    expect(alle.some((x) => x.grund === "P-Bank-Grund: Daniel im Urlaub"),
+    expect(alle.some((x) => x.grund === "P-Bank-Grund: Dorian im Urlaub"),
       "le motif du chevauchement n'a pas suivi").toBe(true);
   });
 
   it("⑤ zuordnungPeriodeBearbeiten : deplacer une borne REECRIT le passe — les deux bornes se lisent", async () => {
     await fuhrparkRepository.zuordnungPeriodeSpeichern({ fahrzeugId: "F1", mitarbeiterId: "M1",
-      mitarbeiterName: "P-Bank-Daniel", von: "2026-09-01", bis: null });
+      mitarbeiterName: "P-Bank-Dorian", von: "2026-09-01", bis: null });
     const alle = (await fuhrparkRepository.uebersicht()).zuordnungen;
     const offen = alle.find((z) => z.fahrzeugId === "F1" && !z.bis);
     await fuhrparkRepository.zuordnungPeriodeBearbeiten({ id: offen.id, bis: "2026-09-15" });
@@ -209,7 +209,7 @@ describe("SPUR · fuhrpark — le postfach, les demandes, les cles et les pannes
 
   it("⑩ fahrzeugAnfrageStellen : la demande porte son MOTIF, obligatoire donc journalise", async () => {
     const a = await fuhrparkRepository.fahrzeugAnfrageStellen({ maId: "M1",
-      maName: "P-Bank-Daniel", grund: "P-Bank-Grund: Baustelle Nord ohne Anbindung" });
+      maName: "P-Bank-Dorian", grund: "P-Bank-Grund: Baustelle Nord ohne Anbindung" });
     const e = await spur("fahrzeug_anfrage_gestellt");
     form(e, "fahrzeug_anfrage_gestellt", a.id);
     expect(e.nachher).toBe("offen");
@@ -218,7 +218,7 @@ describe("SPUR · fuhrpark — le postfach, les demandes, les cles et les pannes
 
   it("⑪ fahrzeugAnfrageErledigen : clore la demande de quelqu'un est une decision, avant→apres", async () => {
     const a = await fuhrparkRepository.fahrzeugAnfrageStellen({ maId: "M1",
-      maName: "P-Bank-Daniel", grund: "P-Bank-Grund: Baustelle Nord" });
+      maName: "P-Bank-Dorian", grund: "P-Bank-Grund: Baustelle Nord" });
     await fuhrparkRepository.fahrzeugAnfrageErledigen({ id: a.id, antwort: "P-Bank-Antwort: B-JS-1 ab Montag" });
     const e = await spur("fahrzeug_anfrage_erledigt");
     form(e, "fahrzeug_anfrage_erledigt", a.id);
@@ -229,9 +229,9 @@ describe("SPUR · fuhrpark — le postfach, les demandes, les cles et les pannes
 
   it("⑫ protokollAnlegen : la remise des cles SIGNEE deplace une responsabilite — elle se trace", async () => {
     const p = await fuhrparkRepository.protokollAnlegen({ fahrzeugId: "F1", maId: "M1",
-      maName: "P-Bank-Daniel", art: "uebernahme", km: 41200, tank: "voll",
+      maName: "P-Bank-Dorian", art: "uebernahme", km: 41200, tank: "voll",
       zustand: "P-Bank-Zustand: sauber", bedingungenOk: true, schaedenUebernahme: true,
-      unterschriftId: "sig-1", selbstAbholung: true, wer: "P-Bank-Daniel" });
+      unterschriftId: "sig-1", selbstAbholung: true, wer: "P-Bank-Dorian" });
     const e = await spur("fahrzeug_uebernommen");
     form(e, "fahrzeug_uebernommen", p.id);
     expect(e.nachher, "le nouveau responsable du vehicule").toBe("M1");
@@ -244,8 +244,8 @@ describe("SPUR · fuhrpark — le postfach, les demandes, les cles et les pannes
 
   it("⑫bis la Rueckgabe se trace aussi, et rend le vehicule a personne", async () => {
     const p = await fuhrparkRepository.protokollAnlegen({ fahrzeugId: "F2", maId: "M2",
-      maName: "P-Bank-Teddy", art: "rueckgabe", km: 88000, zustand: "P-Bank-Zustand: ok",
-      unterschriftId: "sig-2", wer: "P-Bank-Teddy" });
+      maName: "P-Bank-Timon", art: "rueckgabe", km: 88000, zustand: "P-Bank-Zustand: ok",
+      unterschriftId: "sig-2", wer: "P-Bank-Timon" });
     const e = await spur("fahrzeug_zurueckgegeben");
     form(e, "fahrzeug_zurueckgegeben", p.id);
     expect(e.vorher, "le vehicule etait chez M2").toBe("M2");
@@ -254,18 +254,18 @@ describe("SPUR · fuhrpark — le postfach, les demandes, les cles et les pannes
 
   it("⑬ panneMelden : le premier pas du cycle nomme QUI a signale QUOI", async () => {
     const p = await fuhrparkRepository.panneMelden({ fahrzeugId: "F1", maId: "M1",
-      maName: "P-Bank-Daniel", beschreibung: "P-Bank-Panne: Getriebe", fotoId: "foto-9" });
+      maName: "P-Bank-Dorian", beschreibung: "P-Bank-Panne: Getriebe", fotoId: "foto-9" });
     const e = await spur("panne_gemeldet");
     form(e, "panne_gemeldet", p.id);
     expect(e.nachher).toBe("gemeldet");
-    expect(e.details.meldungVon).toBe("P-Bank-Daniel");
+    expect(e.details.meldungVon).toBe("P-Bank-Dorian");
     expect(e.details.kennzeichen).toBe("B-JS-1");
     expect(e.dateien).toEqual(["foto-9"]);
   });
 
   it("⑭ panneStatusSetzen : l'estimation et la remontee a la Leitung portent leur montant (Q7)", async () => {
     const p = await fuhrparkRepository.panneMelden({ fahrzeugId: "F1", maId: "M1",
-      maName: "P-Bank-Daniel", beschreibung: "P-Bank-Panne: Getriebe" });
+      maName: "P-Bank-Dorian", beschreibung: "P-Bank-Panne: Getriebe" });
     await fuhrparkRepository.panneStatusSetzen(p.id, { panneStatus: "geschaetzt", kosten: 1850 });
     const e = await spur("panne_status_gesetzt");
     form(e, "panne_status_gesetzt", p.id);

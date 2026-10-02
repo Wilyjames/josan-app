@@ -34,7 +34,7 @@ import { _kvBackend, _resetDemo, seedeDemoNotifications } from "../repository.js
 
 const PROFILE = [
   { art: "ma", id: "m1" },
-  { art: "ma", id: "daniel-hebinger" },
+  { art: "ma", id: "dorian-hellmann" },
   { art: "dispo", drole: "master" },
   { art: "dispo", drole: "einsatzleiter" },
   { art: "dispo", drole: "lohn" },

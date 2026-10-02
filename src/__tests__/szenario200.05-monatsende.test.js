@@ -18,11 +18,11 @@ const LUNDI = new Date("2026-08-03T00:00:00").toISOString();
 /** Le dossier de la maison : deux Mitarbeiter, deux régimes. */
 const SD = normSd({
   mitarbeiter: [
-    { id: "ma-daniel", name: "Daniel Hebinger", vertrag: "vollzeit_168", steuerklasse: 1 },
+    { id: "ma-dorian", name: "Dorian Hellmann", vertrag: "vollzeit_168", steuerklasse: 1 },
     { id: "ma-lili", name: "Lili Muster", vertrag: "teilzeit_80", steuerklasse: 4 },
   ],
   loehne: {
-    "ma-daniel": { std: 18 },
+    "ma-dorian": { std: 18 },
     "ma-lili": { std: 15, zusaetze: { "250": 2.5 } },   // barème négocié
   },
   funktionsZusaetze: { "100": 0, "250": 1 },
@@ -45,11 +45,11 @@ const eins = (w) => allEinsaetze({ weeks: [w] });
 // ============================================================
 describe("⑤ le taux horaire — ce que vaut une heure", () => {
   it("136 · Grundlohn seul quand la fonction ne porte aucun Zusatz", () => {
-    expect(rateFor(SD, "ma-daniel", "100 SI")).toBe(18);
+    expect(rateFor(SD, "ma-dorian", "100 SI")).toBe(18);
   });
 
   it("137 · Grundlohn + Zusatz global du code", () => {
-    expect(rateFor(SD, "ma-daniel", "250 BE")).toBe(19);
+    expect(rateFor(SD, "ma-dorian", "250 BE")).toBe(19);
   });
 
   it("138 · le barème INDIVIDUEL de Lili prime sur le global (Bloc 11)", () => {
@@ -57,7 +57,7 @@ describe("⑤ le taux horaire — ce que vaut une heure", () => {
   });
 
   it("139 · la paie et le Nachweis lisent le MÊME Zusatz — plus deux tables", () => {
-    for (const id of ["ma-daniel", "ma-lili"]) {
+    for (const id of ["ma-dorian", "ma-lili"]) {
       const l = SD.loehne[id];
       expect(rateFor(SD, id, "250 BE") - Number(l.std)).toBe(zusatzFuer("250 BE", l, SD));
     }
@@ -70,8 +70,8 @@ describe("⑤ le taux horaire — ce que vaut une heure", () => {
   });
 
   it("141 · un taux EXPLICITE saisi pour ce MA dit déjà le total — il ne s'additionne pas", () => {
-    const sd = normSd({ ...SD, loehne: { ...SD.loehne, "ma-daniel": { std: 18, "250 BE": 30 } } });
-    expect(rateFor(sd, "ma-daniel", "250 BE")).toBe(30);
+    const sd = normSd({ ...SD, loehne: { ...SD.loehne, "ma-dorian": { std: 18, "250 BE": 30 } } });
+    expect(rateFor(sd, "ma-dorian", "250 BE")).toBe(30);
   });
 });
 
@@ -127,13 +127,13 @@ describe("⑤ les majorations — nuit, dimanche, férié", () => {
 });
 
 // ============================================================
-describe("⑤ le Stundenzettel de Daniel — août 2026", () => {
-  const n = () => nachweisMonat({ monat: "2026-08", name: "Daniel Hebinger", sd: SD,
-    einsaetze: eins(semaine({ name: "Daniel Hebinger" })) });
+describe("⑤ le Stundenzettel de Dorian — août 2026", () => {
+  const n = () => nachweisMonat({ monat: "2026-08", name: "Dorian Hellmann", sd: SD,
+    einsaetze: eins(semaine({ name: "Dorian Hellmann" })) });
 
   it("150 · l'en-tête porte son nom, son mois et son contrat", () => {
     const r = n();
-    expect(r.kopf.mitarbeiter).toBe("Daniel Hebinger");
+    expect(r.kopf.mitarbeiter).toBe("Dorian Hellmann");
     expect(r.kopf.monat).toBe("2026-08");
     expect(r.kopf.standArbeitsvertrag).toMatch(/Vollzeit/);
   });
@@ -163,28 +163,28 @@ describe("⑤ le Stundenzettel de Daniel — août 2026", () => {
   it("155 · une journée de 8 h ouvre un VMA, une courte n'en ouvre pas", () => {
     const vma = vmaRegel(SD);
     expect(vma.abStunden).toBe(8);
-    const court = nachweisMonat({ monat: "2026-08", name: "Daniel Hebinger", sd: SD,
-      einsaetze: eins(semaine({ name: "Daniel Hebinger", tage: [0], uhrzeit: "08:00-12:00" })) });
+    const court = nachweisMonat({ monat: "2026-08", name: "Dorian Hellmann", sd: SD,
+      einsaetze: eins(semaine({ name: "Dorian Hellmann", tage: [0], uhrzeit: "08:00-12:00" })) });
     expect(court.lohnkosten.vma).toBe(0);
   });
 
   it("156 · une Schicht STORNIERT n'apparaît pas du tout au Stundenzettel", () => {
-    const r = nachweisMonat({ monat: "2026-08", name: "Daniel Hebinger", sd: SD,
-      einsaetze: eins(semaine({ name: "Daniel Hebinger", status: "Storniert" })) });
+    const r = nachweisMonat({ monat: "2026-08", name: "Dorian Hellmann", sd: SD,
+      einsaetze: eins(semaine({ name: "Dorian Hellmann", status: "Storniert" })) });
     expect(r.zeilen).toHaveLength(0);
     expect(r.lohnkosten.grundlohn.summe).toBe(0);
   });
 
   it("157 · une Ausfallschicht BEZAHLT est payée mais marquée comme telle", () => {
-    const r = nachweisMonat({ monat: "2026-08", name: "Daniel Hebinger", sd: SD,
-      einsaetze: eins(semaine({ name: "Daniel Hebinger", tage: [0], status: "Ausfallschicht bezahlt" })) });
+    const r = nachweisMonat({ monat: "2026-08", name: "Dorian Hellmann", sd: SD,
+      einsaetze: eins(semaine({ name: "Dorian Hellmann", tage: [0], status: "Ausfallschicht bezahlt" })) });
     expect(r.zeilen[0].ausfall, "jamais présentée comme une prestation exécutée").toBe(true);
     expect(r.lohnkosten.grundlohn.summe).toBeGreaterThan(0);
   });
 
   it("158 · une Ausfallschicht UNBEZAHLT ne paie rien", () => {
-    const r = nachweisMonat({ monat: "2026-08", name: "Daniel Hebinger", sd: SD,
-      einsaetze: eins(semaine({ name: "Daniel Hebinger", tage: [0], status: "Ausfallschicht unbezahlt" })) });
+    const r = nachweisMonat({ monat: "2026-08", name: "Dorian Hellmann", sd: SD,
+      einsaetze: eins(semaine({ name: "Dorian Hellmann", tage: [0], status: "Ausfallschicht unbezahlt" })) });
     expect(r.lohnkosten.grundlohn.summe).toBe(0);
   });
 
@@ -223,8 +223,8 @@ describe("⑤ le Stundenzettel de Daniel — août 2026", () => {
     // ④ l'autre régime, mesuré et non supposé : versé, le VMA entre dans le
     //    total — la même feuille passe de 720,00 € à 790,00 €.
     const sdGezahlt = normSd({ ...SD, vma: { ...(SD.vma || {}), modus: "auszahlung" } });
-    const gezahlt = nachweisMonat({ monat: "2026-08", name: "Daniel Hebinger", sd: sdGezahlt,
-      einsaetze: eins(semaine({ name: "Daniel Hebinger" })) });
+    const gezahlt = nachweisMonat({ monat: "2026-08", name: "Dorian Hellmann", sd: sdGezahlt,
+      einsaetze: eins(semaine({ name: "Dorian Hellmann" })) });
     expect(gezahlt.lohnkosten.vmaAusgezahlt).toBe(70);
     expect(gezahlt.lohnkosten.gesamt).toBe(
       Math.round((gezahlt.lohnkosten.stdUndZulagen + gezahlt.lohnkosten.vma) * 100) / 100);
@@ -298,9 +298,9 @@ describe("⑤ le compte d'heures (AZK) de Lili — Teilzeit 80 h", () => {
   it("170 · la classe d'imposition accompagne le Mitarbeiter jusqu'à l'export", () => {
     // `normSd` fusionne le personnel STANDARD de la maison (65 personnes) :
     // on retrouve les siens par identifiant, jamais par position.
-    const daniel = SD.mitarbeiter.find((m) => m.id === "ma-daniel");
+    const dorian = SD.mitarbeiter.find((m) => m.id === "ma-dorian");
     const lili = SD.mitarbeiter.find((m) => m.id === "ma-lili");
-    expect(steuerklasseVon(daniel)).toBe(1);
+    expect(steuerklasseVon(dorian)).toBe(1);
     expect(steuerklasseVon(lili)).toBe(4);
     expect(statusWirkung("").lohn, "un Schicht sans statut est une prestation normale").toBe(true);
     void azkMonat; void isoDay; void dayDate;

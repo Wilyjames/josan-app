@@ -315,7 +315,7 @@ describe("S500 · Durchführung RAPIDE sur le chantier — la dernière", () => 
     const r = await durchfuehrungRepository.alleDurchgefuehrt({ tag: "2026-07-12",
       akteur: "EL", eintraege: [
         { name: "Anna", schichtKey: "b0:t3:p0", datum: "2026-07-12" },
-        { name: "Bertan", schichtKey: "b0:t3:p1", datum: "2026-08-12" },
+        { name: "Bertil", schichtKey: "b0:t3:p1", datum: "2026-08-12" },
       ] });
     expect(r.anzahl, "seule celle du mois ouvert est traitée").toBe(1);
     expect(r.uebersprungen.map((e) => e.name),

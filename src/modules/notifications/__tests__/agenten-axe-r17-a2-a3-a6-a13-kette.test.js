@@ -133,10 +133,10 @@ describe("R17 · A3 — nait, se groupe, se lit, s'accuse, se nettoie", () => {
   });
 
   it("A3 — le snooze repousse la Frist et refait de la place a une relecture", async () => {
-    await _kvBackend.sende({ id: "a3-snooze", an: "ma:daniel-hebinger",
+    await _kvBackend.sende({ id: "a3-snooze", an: "ma:dorian-hellmann",
       typ: "schicht_zuweisung", titel: "Schicht Speyer", prioritaet: "wichtig",
       deadline: "2026-09-03T12:00:00.000Z", created_at: NOW.toISOString() });
-    const ma = { art: "ma", id: "daniel-hebinger" };
+    const ma = { art: "ma", id: "dorian-hellmann" };
     await _kvBackend.markGelesen(ma, "a3-snooze");
     let [n] = await _kvBackend.list(ma);
     const fristAvant = n.deadline;
@@ -232,15 +232,15 @@ describe("R17 · A13 — la trace de chaque decision de la cloche", () => {
   });
 
   it("A13 ② — le refus porte SON MOTIF", async () => {
-    await _kvBackend.sende({ id: "a13-r", an: "ma:daniel-hebinger",
+    await _kvBackend.sende({ id: "a13-r", an: "ma:dorian-hellmann",
       typ: "schicht_zuweisung", titel: "Schicht Mainz", prioritaet: "kritisch",
       created_at: NOW.toISOString() });
-    await _kvBackend.ablehnen({ art: "ma", id: "daniel-hebinger" }, "a13-r", "Arzttermin");
+    await _kvBackend.ablehnen({ art: "ma", id: "dorian-hellmann" }, "a13-r", "Arzttermin");
     const e = (await notifsDuJournal()).find((x) => x.aktion === "notification_abgelehnt");
     expect(e, "le refus laisse une ligne").toBeTruthy();
     expect(e.grund, "le motif est ecrit dans SA colonne, pas devine").toBe("Arzttermin");
     expect(JSON.stringify(e.details || {}),
-      "…et la ligne nomme le destinataire").toContain("daniel-hebinger");
+      "…et la ligne nomme le destinataire").toContain("dorian-hellmann");
   });
 
   it("A13 ③ — le nettoyage porte sa main, et le lot ne noie pas le journal", async () => {

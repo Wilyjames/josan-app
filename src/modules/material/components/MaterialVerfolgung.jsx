@@ -399,7 +399,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
     // Cette ligne AGRÈGE : le geste ferme TOUTES les Ausgaben encore dehors de
     // la position, et la ligne ne nomme que le DERNIER porteur. Mesuré en
     // production : « FINALTEST Funkgerät · 3 · T12-B » a storné DEUX remises,
-    // dont les 2 pièces de Bertan Bogazkaya — nom que la boîte ne montrait
+    // dont les 2 pièces de Bertil Bornemann — nom que la boîte ne montrait
     // nulle part. La cible est désormais calculée AVANT (`stornoReichweite`,
     // règle du module) et ÉCRITE dans la boîte, remise par remise.
     const reich = stornoReichweite(bewegungen, o);

@@ -1043,9 +1043,9 @@ export const notationRepository = seriellesRepository(NOTATION_KEY, _notationRep
 export function seedeDemoNotation(mitarbeiter = []) {
   const jetztIso = jetzt();
   const id = (n) => (mitarbeiter[n] && mitarbeiter[n].id) || null;
-  const teddy = id(1) || "teddy-noumsi";
-  const mesut = id(3) || "mesut-akbas";
-  const daniel = id(0) || "daniel-hebinger";
+  const timon = id(1) || "timon-neuber";
+  const milan = id(3) || "milan-alder";
+  const dorian = id(0) || "dorian-hellmann";
 
   const ev = (mitarbeiterId, quelle, delta, notiz, ref) => ({
     id: "bw-" + quelle + "-" + mitarbeiterId, mitarbeiterId, quelle, delta,
@@ -1062,13 +1062,13 @@ export function seedeDemoNotation(mitarbeiter = []) {
 
   const stellungnahmeId = "st-demo-kl";
   const bewertungEreignisse = [
-    ...komp(daniel, 98, 96),      // ~ gut
-    ...komp(teddy, 74, 68),       // ~ mittel
-    ...komp(mesut, 60, 55),       // ~ schwach
-    // Mesut : la faute a été TRANCHÉE (verschuldet) — d'où le malus.
-    // Teddy est nommé dans la même affaire, mais rien n'a été décidé : sa
+    ...komp(dorian, 98, 96),      // ~ gut
+    ...komp(timon, 74, 68),       // ~ mittel
+    ...komp(milan, 60, 55),       // ~ schwach
+    // Milan : la faute a été TRANCHÉE (verschuldet) — d'où le malus.
+    // Timon est nommé dans la même affaire, mais rien n'a été décidé : sa
     // note ne bouge pas, et la question apparaît dans la file de la Dispo.
-    { id: "bw-st-mesut", mitarbeiterId: mesut, quelle: "stellungnahme", delta: -5,
+    { id: "bw-st-milan", mitarbeiterId: milan, quelle: "stellungnahme", delta: -5,
       refTabelle: "stellungnahmen", refId: stellungnahmeId,
       notiz: "Verschulden festgestellt (Stellungnahme)", erstelltVon: null, createdAt: jetztIso },
   ];
@@ -1079,8 +1079,8 @@ export function seedeDemoNotation(mitarbeiter = []) {
     { id: stellungnahmeId, baustelle: "Kaiserslautern Hbf", schichtRef: null,
       betreff: "Sicherheitsverstoß — Warnkleidung nicht getragen",
       text: "Beim Kontrollgang ohne Warnweste angetroffen; Kunde hat sich beschwert.",
-      status: "offen", verursacher: [mesut, teddy].filter(Boolean),
-      schuldfrage: { [mesut]: { status: "verschuldet",
+      status: "offen", verursacher: [milan, timon].filter(Boolean),
+      schuldfrage: { [milan]: { status: "verschuldet",
         begruendung: "Verstoß eingeräumt; Warnweste lag im Fahrzeug.",
         entschiedenVon: "einsatzleiter", entschiedenAm: jetztIso } },
       erstelltVon: "einsatzleiter",

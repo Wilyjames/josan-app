@@ -23,7 +23,7 @@ import { sammleDokumente, wendeOverlayAn } from "../modules/datencenter/logic.js
 const TAG = "03.08-09.08";
 const MONTAG = new Date("2026-08-03T00:00:00.000Z").toISOString();
 const LNB = "LN-Management";
-const FRANCK = { id: "ma-franck", name: "Franck Nami" };
+const FABIAN = { id: "ma-fabian", name: "Fabian Nack" };
 const OMAR = { id: "ma-omar", name: "Omar Bilal" };
 const TEAM = { id: "ma-team", name: "Rest Team" };
 
@@ -31,11 +31,11 @@ const glockeMa = (id) => notificationsRepository.list({ art: "ma", id });
 const glockeDispo = (drole) => notificationsRepository.list({ art: "dispo", drole });
 const txt = (n) => (n.titel || "") + " " + (n.text || "");
 
-/** Trois chantiers : Speyer (Sakra Franck), Karlsruhe (2 Sakras), Homburg. */
+/** Trois chantiers : Speyer (Sakra Fabian), Karlsruhe (2 Sakras), Homburg. */
 function macheWoche() {
   const orte = [
-    { titel: "Speyer Bf", anr: "A-4711", leute: [{ ma: FRANCK, fn: "150 SA" }] },
-    { titel: "Karlsruhe Gbf", anr: "A-4712", leute: [{ ma: FRANCK, fn: "150 SA" }, { ma: OMAR, fn: "150 SA" }] },
+    { titel: "Speyer Bf", anr: "A-4711", leute: [{ ma: FABIAN, fn: "150 SA" }] },
+    { titel: "Karlsruhe Gbf", anr: "A-4712", leute: [{ ma: FABIAN, fn: "150 SA" }, { ma: OMAR, fn: "150 SA" }] },
     { titel: "Homburg", anr: "A-4713", leute: [{ ma: TEAM, fn: "200 ARB" }] },
   ];
   const blocks = orte.map((o) => {
@@ -55,7 +55,7 @@ function macheWoche() {
   });
   return { tag: TAG, monday: MONTAG, blocks };
 }
-const lnRein = (key, fileId, wer = FRANCK.name) =>
+const lnRein = (key, fileId, wer = FABIAN.name) =>
   lnRepository.einreichen({ key, fileId, fname: fileId + ".jpg", wer, quelle: "ma" });
 
 beforeEach(() => {
@@ -76,26 +76,26 @@ describe("A · la liste ohne-LN & les réclamations", () => {
     await lnAnfrageRepository.anfordern({
       key: `${TAG}|0`, tag: TAG, bi: 0, titel: "Speyer Bf", anr: "A-4711",
       von: "2026-08-03", bis: "2026-08-07",
-      empfaenger: [{ maId: FRANCK.id, name: FRANCK.name }], wer: LNB,
+      empfaenger: [{ maId: FABIAN.id, name: FABIAN.name }], wer: LNB,
     });
-    expect(await lnAnfrageRepository.fuerMitarbeiter(FRANCK.id, FRANCK.name)).toHaveLength(1);
-    expect((await glockeMa(FRANCK.id)).some((x) => /Leistungsnachweis|LN/i.test(txt(x)))).toBe(true);
+    expect(await lnAnfrageRepository.fuerMitarbeiter(FABIAN.id, FABIAN.name)).toHaveLength(1);
+    expect((await glockeMa(FABIAN.id)).some((x) => /Leistungsnachweis|LN/i.test(txt(x)))).toBe(true);
   });
   it("A3 · un Sakra sur DEUX chantiers reçoit DEUX réclamations distinctes", async () => {
     await lnAnfrageRepository.anfordern({
       key: `${TAG}|0`, tag: TAG, bi: 0, titel: "Speyer Bf",
-      empfaenger: [{ maId: FRANCK.id, name: FRANCK.name }], wer: LNB });
+      empfaenger: [{ maId: FABIAN.id, name: FABIAN.name }], wer: LNB });
     await lnAnfrageRepository.anfordern({
       key: `${TAG}|1`, tag: TAG, bi: 1, titel: "Karlsruhe Gbf",
-      empfaenger: [{ maId: FRANCK.id, name: FRANCK.name }, { maId: OMAR.id, name: OMAR.name }], wer: LNB });
-    expect(await lnAnfrageRepository.fuerMitarbeiter(FRANCK.id, FRANCK.name)).toHaveLength(2);
+      empfaenger: [{ maId: FABIAN.id, name: FABIAN.name }, { maId: OMAR.id, name: OMAR.name }], wer: LNB });
+    expect(await lnAnfrageRepository.fuerMitarbeiter(FABIAN.id, FABIAN.name)).toHaveLength(2);
     expect(await lnAnfrageRepository.fuerMitarbeiter(OMAR.id, OMAR.name)).toHaveLength(1);
   });
   it("A4 · réclamer DEUX FOIS = relance, jamais doublon", async () => {
     for (let i = 0; i < 2; i++)
       await lnAnfrageRepository.anfordern({
         key: `${TAG}|0`, tag: TAG, bi: 0, titel: "Speyer Bf",
-        empfaenger: [{ maId: FRANCK.id, name: FRANCK.name }], wer: LNB });
+        empfaenger: [{ maId: FABIAN.id, name: FABIAN.name }], wer: LNB });
     const alle = await lnAnfrageRepository.list();
     expect(alle.filter((x) => x.key === `${TAG}|0`)).toHaveLength(1);
   });
@@ -108,9 +108,9 @@ describe("A · la liste ohne-LN & les réclamations", () => {
   it("A6 · livré → la réclamation se CLÔT : on ne relance pas qui a rendu", async () => {
     await lnAnfrageRepository.anfordern({
       key: `${TAG}|0`, tag: TAG, bi: 0, titel: "Speyer Bf",
-      empfaenger: [{ maId: FRANCK.id, name: FRANCK.name }], wer: LNB });
+      empfaenger: [{ maId: FABIAN.id, name: FABIAN.name }], wer: LNB });
     await lnAnfrageRepository.erledigen({ key: `${TAG}|0`, grund: "eingereicht" });
-    expect(await lnAnfrageRepository.fuerMitarbeiter(FRANCK.id, FRANCK.name)).toHaveLength(0);
+    expect(await lnAnfrageRepository.fuerMitarbeiter(FABIAN.id, FABIAN.name)).toHaveLength(0);
   });
   it("A7 · pour chaque chantier ohne LN : la ligne Ansprechpartner est disponible", () => {
     const week = macheWoche();
@@ -122,7 +122,7 @@ describe("A · la liste ohne-LN & les réclamations", () => {
   it("A8 · la réclamation d'un chantier n'atteint PAS le Sakra d'un autre", async () => {
     await lnAnfrageRepository.anfordern({
       key: `${TAG}|0`, tag: TAG, bi: 0, titel: "Speyer Bf",
-      empfaenger: [{ maId: FRANCK.id, name: FRANCK.name }], wer: LNB });
+      empfaenger: [{ maId: FABIAN.id, name: FABIAN.name }], wer: LNB });
     expect(await lnAnfrageRepository.fuerMitarbeiter(OMAR.id, OMAR.name)).toHaveLength(0);
   });
 });
@@ -136,7 +136,7 @@ describe("B · prüfen — accepter, refuser (escalade), re-zuordnen", () => {
     await lnRein(`${TAG}|0|0`, "f-1");
     const lnState = await lnRepository.list();
     await lnManagementRepository.akzeptieren({
-      key: `${TAG}|0|0`, rec: lnState[`${TAG}|0|0`], akteur: LNB, baustelle: "Speyer Bf", wer: FRANCK.name });
+      key: `${TAG}|0|0`, rec: lnState[`${TAG}|0|0`], akteur: LNB, baustelle: "Speyer Bf", wer: FABIAN.name });
     const neu = await lnRepository.list();
     expect(["akzeptiert", "geprueft"]).toContain(neu[`${TAG}|0|0`].st);
     expect(postfachLn(week, 0, neu).ohneLn).toBe(4);
@@ -147,7 +147,7 @@ describe("B · prüfen — accepter, refuser (escalade), re-zuordnen", () => {
     let lnState = await lnRepository.list();
     for (const d of [0, 1, 2, 3])
       await lnManagementRepository.akzeptieren({
-        key: `${TAG}|0|${d}`, rec: lnState[`${TAG}|0|${d}`], akteur: LNB, baustelle: "Speyer Bf", wer: FRANCK.name });
+        key: `${TAG}|0|${d}`, rec: lnState[`${TAG}|0|${d}`], akteur: LNB, baustelle: "Speyer Bf", wer: FABIAN.name });
     lnState = await lnRepository.list();
     expect(postfachLn(week, 0, lnState).ohneLn).toBe(1);
   });
@@ -158,21 +158,21 @@ describe("B · prüfen — accepter, refuser (escalade), re-zuordnen", () => {
     const r = await lnManagementRepository.ablehnen({
       key: `${TAG}|1|0`, rec: lnState[`${TAG}|1|0`], grundId: "unleserlich",
       note: "Unterschrift fehlt", akteur: LNB, baustelle: "Karlsruhe Gbf",
-      wer: FRANCK.name, maId: FRANCK.id, sprache: "de" });
+      wer: FABIAN.name, maId: FABIAN.id, sprache: "de" });
     expect(r.eskalation).toBe(false);
-    expect((await glockeMa(FRANCK.id)).some((x) => /abgelehnt|Unterschrift/i.test(txt(x)))).toBe(true);
+    expect((await glockeMa(FABIAN.id)).some((x) => /abgelehnt|Unterschrift/i.test(txt(x)))).toBe(true);
   });
   it("B4 · le DEUXIÈME refus escalade jusqu'au Teamleiter", async () => {
     await lnRein(`${TAG}|1|0`, "f-x");
     let lnState = await lnRepository.list();
     await lnManagementRepository.ablehnen({
       key: `${TAG}|1|0`, rec: lnState[`${TAG}|1|0`], grundId: "unleserlich", note: "1",
-      akteur: LNB, baustelle: "Karlsruhe Gbf", wer: FRANCK.name, maId: FRANCK.id, sprache: "de" });
+      akteur: LNB, baustelle: "Karlsruhe Gbf", wer: FABIAN.name, maId: FABIAN.id, sprache: "de" });
     lnState = await lnRepository.list();
     _resetDemo();
     const r2 = await lnManagementRepository.ablehnen({
       key: `${TAG}|1|0`, rec: lnState[`${TAG}|1|0`], grundId: "falsche_baustelle", note: "immer noch",
-      akteur: LNB, baustelle: "Karlsruhe Gbf", wer: FRANCK.name, maId: FRANCK.id, sprache: "de" });
+      akteur: LNB, baustelle: "Karlsruhe Gbf", wer: FABIAN.name, maId: FABIAN.id, sprache: "de" });
     expect(r2.eskalation).toBe(true);
     expect((await glockeDispo("teamleiter")).some((x) => /Eskalation/i.test(txt(x)))).toBe(true);
   });
@@ -181,7 +181,7 @@ describe("B · prüfen — accepter, refuser (escalade), re-zuordnen", () => {
     let lnState = await lnRepository.list();
     await lnManagementRepository.ablehnen({
       key: `${TAG}|1|0`, rec: lnState[`${TAG}|1|0`], grundId: "unleserlich", note: "neu bitte",
-      akteur: LNB, baustelle: "Karlsruhe Gbf", wer: FRANCK.name, maId: FRANCK.id, sprache: "de" });
+      akteur: LNB, baustelle: "Karlsruhe Gbf", wer: FABIAN.name, maId: FABIAN.id, sprache: "de" });
     await lnRein(`${TAG}|1|0`, "f-neu");
     lnState = await lnRepository.list();
     expect(lnState[`${TAG}|1|0`].fileId).toBe("f-neu");
@@ -252,7 +252,7 @@ describe("C · le Rechnung-Abgleich", () => {
     await lnRein(`${TAG}|0|0`, "f-ln");
     const lnState = await lnRepository.list();
     await lnManagementRepository.akzeptieren({
-      key: `${TAG}|0|0`, rec: lnState[`${TAG}|0|0`], akteur: LNB, baustelle: "Speyer Bf", wer: FRANCK.name });
+      key: `${TAG}|0|0`, rec: lnState[`${TAG}|0|0`], akteur: LNB, baustelle: "Speyer Bf", wer: FABIAN.name });
     await rechnungRepository.zeitraumZuordnen({
       keys: [`${TAG}|0`], nr: "RE-2026-200", betrag: 9800, von: "2026-08-03", bis: "2026-08-07",
       akteur: LNB, baustellen: ["Speyer Bf"], anr: "A-4711" });
@@ -297,9 +297,9 @@ describe("D · le Sakra-Kanal (groupe — Chefin/Teamleiter présents)", () => {
   });
   it("D3 · la LECTURE d'un Sakra est visible", async () => {
     await kanalRepository.senden({ text: "Gelesen?", vonName: LNB, vonRolle: "lnb" });
-    await kanalRepository.alsGelesen({ michId: FRANCK.id });
+    await kanalRepository.alsGelesen({ michId: FABIAN.id });
     const { messages } = await kanalRepository.list();
-    expect((messages[messages.length - 1].gelesenVon || []).includes(FRANCK.id)).toBe(true);
+    expect((messages[messages.length - 1].gelesenVon || []).includes(FABIAN.id)).toBe(true);
   });
   it("D4 · la Chefin et le Teamleiter peuvent AUSSI interagir dans le groupe", async () => {
     await kanalRepository.senden({ text: "Von der Chefin: gut gemacht", vonName: "Chefin", vonRolle: "chefin" });
@@ -312,7 +312,7 @@ describe("D · le Sakra-Kanal (groupe — Chefin/Teamleiter présents)", () => {
     const vorher = (await kanalRepository.list()).messages.length;
     await Promise.all([
       kanalRepository.senden({ text: "A", vonName: LNB, vonRolle: "lnb" }),
-      kanalRepository.senden({ text: "B", vonName: FRANCK.name, vonRolle: "ma" }),
+      kanalRepository.senden({ text: "B", vonName: FABIAN.name, vonRolle: "ma" }),
     ]);
     expect((await kanalRepository.list()).messages.length).toBe(vorher + 2);
   });
@@ -355,7 +355,7 @@ describe("E · fichiers, Verlauf & Datencenter", () => {
     await lnRein(`${TAG}|0|0`, "f-ln");
     const lnState = await lnRepository.list();
     await lnManagementRepository.akzeptieren({
-      key: `${TAG}|0|0`, rec: lnState[`${TAG}|0|0`], akteur: LNB, baustelle: "Speyer Bf", wer: FRANCK.name });
+      key: `${TAG}|0|0`, rec: lnState[`${TAG}|0|0`], akteur: LNB, baustelle: "Speyer Bf", wer: FABIAN.name });
     const dok = wendeOverlayAn(sammleDokumente({ weeks: [week], lnState: await lnRepository.list() }), {});
     const lnDok = dok.find((d) => d.dateiId === "f-ln");
     expect(lnDok).toBeTruthy();
@@ -365,7 +365,7 @@ describe("E · fichiers, Verlauf & Datencenter", () => {
     await lnRein(`${TAG}|0|0`, "f-1");
     const lnState = await lnRepository.list();
     await lnManagementRepository.akzeptieren({
-      key: `${TAG}|0|0`, rec: lnState[`${TAG}|0|0`], akteur: LNB, baustelle: "Speyer Bf", wer: FRANCK.name });
+      key: `${TAG}|0|0`, rec: lnState[`${TAG}|0|0`], akteur: LNB, baustelle: "Speyer Bf", wer: FABIAN.name });
     const verlauf = await lnManagementRepository.verlaufListe();
     expect(verlauf.length).toBeGreaterThan(0);
     expect(verlauf.every((e) => e.akteur && e.ts)).toBe(true);
@@ -379,7 +379,7 @@ describe("E · fichiers, Verlauf & Datencenter", () => {
   });
   it("E6 · multi-PDF (n°57) : toutes les pièces restent, la 1re fait référence", async () => {
     await lnRepository.einreichen({
-      key: `${TAG}|0|0`, fileId: "f-1", fname: "S1.pdf", wer: FRANCK.name, quelle: "ma",
+      key: `${TAG}|0|0`, fileId: "f-1", fname: "S1.pdf", wer: FABIAN.name, quelle: "ma",
       dateien: [{ fileId: "f-1", fname: "S1.pdf" }, { fileId: "f-2", fname: "S2.pdf" }] });
     const ln = (await lnRepository.list())[`${TAG}|0|0`];
     expect((ln.dateien || []).length).toBe(2);
@@ -387,7 +387,7 @@ describe("E · fichiers, Verlauf & Datencenter", () => {
   });
   it("E7 · la ré-affectation d'un LN multi-PDF garde TOUTES ses pièces", async () => {
     await lnRepository.einreichen({
-      key: `${TAG}|0|0`, fileId: "f-1", fname: "S1.pdf", wer: FRANCK.name, quelle: "ma",
+      key: `${TAG}|0|0`, fileId: "f-1", fname: "S1.pdf", wer: FABIAN.name, quelle: "ma",
       dateien: [{ fileId: "f-1", fname: "S1.pdf" }, { fileId: "f-2", fname: "S2.pdf" }] });
     const lnState = await lnRepository.list();
     await lnManagementRepository.neuZuordnen({
@@ -398,11 +398,11 @@ describe("E · fichiers, Verlauf & Datencenter", () => {
   });
   it("E8 · le Zeitraum du Sakra (n°61) survit à l'acceptation", async () => {
     await lnRepository.einreichen({
-      key: `${TAG}|0|0`, fileId: "f-1", fname: "S1.pdf", wer: FRANCK.name, quelle: "ma",
+      key: `${TAG}|0|0`, fileId: "f-1", fname: "S1.pdf", wer: FABIAN.name, quelle: "ma",
       zeitraum: { von: "06:45", bis: "15:10" } });
     const lnState = await lnRepository.list();
     await lnManagementRepository.akzeptieren({
-      key: `${TAG}|0|0`, rec: lnState[`${TAG}|0|0`], akteur: LNB, baustelle: "Speyer Bf", wer: FRANCK.name });
+      key: `${TAG}|0|0`, rec: lnState[`${TAG}|0|0`], akteur: LNB, baustelle: "Speyer Bf", wer: FABIAN.name });
     expect((await lnRepository.list())[`${TAG}|0|0`].zeitraum).toMatchObject({ von: "06:45", bis: "15:10" });
   });
 });
@@ -413,7 +413,7 @@ describe("E · fichiers, Verlauf & Datencenter", () => {
 describe("F · synchro & volume (n°85)", () => {
   it("F1 · deux Sakras déposent au même instant — les deux LN restent", async () => {
     await Promise.all([
-      lnRein(`${TAG}|0|0`, "f-a", FRANCK.name),
+      lnRein(`${TAG}|0|0`, "f-a", FABIAN.name),
       lnRein(`${TAG}|1|0`, "f-b", OMAR.name),
     ]);
     const lnState = await lnRepository.list();
@@ -425,8 +425,8 @@ describe("F · synchro & volume (n°85)", () => {
     await lnRein(`${TAG}|0|1`, "f-b");
     const lnState = await lnRepository.list();
     await Promise.all([
-      lnManagementRepository.akzeptieren({ key: `${TAG}|0|0`, rec: lnState[`${TAG}|0|0`], akteur: LNB, baustelle: "Speyer Bf", wer: FRANCK.name }),
-      lnManagementRepository.akzeptieren({ key: `${TAG}|0|1`, rec: lnState[`${TAG}|0|1`], akteur: LNB, baustelle: "Speyer Bf", wer: FRANCK.name }),
+      lnManagementRepository.akzeptieren({ key: `${TAG}|0|0`, rec: lnState[`${TAG}|0|0`], akteur: LNB, baustelle: "Speyer Bf", wer: FABIAN.name }),
+      lnManagementRepository.akzeptieren({ key: `${TAG}|0|1`, rec: lnState[`${TAG}|0|1`], akteur: LNB, baustelle: "Speyer Bf", wer: FABIAN.name }),
     ]);
     const neu = await lnRepository.list();
     expect(["akzeptiert", "geprueft"]).toContain(neu[`${TAG}|0|0`].st);
@@ -440,14 +440,14 @@ describe("F · synchro & volume (n°85)", () => {
     for (let bi = 0; bi < 3; bi++)
       for (let d = 0; d < 5; d++)
         await lnManagementRepository.akzeptieren({
-          key: `${TAG}|${bi}|${d}`, rec: lnState[`${TAG}|${bi}|${d}`], akteur: LNB, baustelle: "B" + bi, wer: FRANCK.name });
+          key: `${TAG}|${bi}|${d}`, rec: lnState[`${TAG}|${bi}|${d}`], akteur: LNB, baustelle: "B" + bi, wer: FABIAN.name });
     lnState = await lnRepository.list();
     expect(arbeitsliste(lnManagementListe(week, lnState)).filter((e) => e.needsLn)).toHaveLength(0);
   });
   it("F4 · deux réclamations lancées au même instant — chacune vit", async () => {
     await Promise.all([
       lnAnfrageRepository.anfordern({ key: `${TAG}|0`, tag: TAG, bi: 0, titel: "Speyer Bf",
-        empfaenger: [{ maId: FRANCK.id, name: FRANCK.name }], wer: LNB }),
+        empfaenger: [{ maId: FABIAN.id, name: FABIAN.name }], wer: LNB }),
       lnAnfrageRepository.anfordern({ key: `${TAG}|1`, tag: TAG, bi: 1, titel: "Karlsruhe Gbf",
         empfaenger: [{ maId: OMAR.id, name: OMAR.name }], wer: LNB }),
     ]);
@@ -459,7 +459,7 @@ describe("F · synchro & volume (n°85)", () => {
     await lnRein(`${TAG}|0|0`, "f-1");
     const lnState = await lnRepository.list();
     await lnManagementRepository.akzeptieren({
-      key: `${TAG}|0|0`, rec: lnState[`${TAG}|0|0`], akteur: LNB, baustelle: "Speyer Bf", wer: FRANCK.name });
+      key: `${TAG}|0|0`, rec: lnState[`${TAG}|0|0`], akteur: LNB, baustelle: "Speyer Bf", wer: FABIAN.name });
     const nach = arbeitsliste(lnManagementListe(week, await lnRepository.list())).filter((e) => e.needsLn).length;
     expect(nach).toBeLessThan(avant);
   });
@@ -502,7 +502,7 @@ describe("G · gardes & cycles complets", () => {
   it("G4 · la réclamation porte sa PÉRIODE (von/bis)", async () => {
     await lnAnfrageRepository.anfordern({
       key: `${TAG}|0`, tag: TAG, bi: 0, titel: "Speyer Bf", von: "2026-08-03", bis: "2026-08-07",
-      empfaenger: [{ maId: FRANCK.id, name: FRANCK.name }], wer: LNB });
+      empfaenger: [{ maId: FABIAN.id, name: FABIAN.name }], wer: LNB });
     const [a] = await lnAnfrageRepository.list();
     expect(a.von).toBe("2026-08-03");
     expect(a.bis).toBe("2026-08-07");
@@ -510,34 +510,34 @@ describe("G · gardes & cycles complets", () => {
   it("G5 · le cycle COMPLET d'un jour : réclamé → livré → refusé → relivré → accepté → facturé", async () => {
     await lnAnfrageRepository.anfordern({
       key: `${TAG}|0`, tag: TAG, bi: 0, titel: "Speyer Bf",
-      empfaenger: [{ maId: FRANCK.id, name: FRANCK.name }], wer: LNB });
+      empfaenger: [{ maId: FABIAN.id, name: FABIAN.name }], wer: LNB });
     await lnRein(`${TAG}|0|0`, "f-v1");
     let lnState = await lnRepository.list();
     await lnManagementRepository.ablehnen({
       key: `${TAG}|0|0`, rec: lnState[`${TAG}|0|0`], grundId: "unleserlich", note: "bitte neu",
-      akteur: LNB, baustelle: "Speyer Bf", wer: FRANCK.name, maId: FRANCK.id, sprache: "de" });
+      akteur: LNB, baustelle: "Speyer Bf", wer: FABIAN.name, maId: FABIAN.id, sprache: "de" });
     await lnRein(`${TAG}|0|0`, "f-v2");
     lnState = await lnRepository.list();
     await lnManagementRepository.akzeptieren({
-      key: `${TAG}|0|0`, rec: lnState[`${TAG}|0|0`], akteur: LNB, baustelle: "Speyer Bf", wer: FRANCK.name });
+      key: `${TAG}|0|0`, rec: lnState[`${TAG}|0|0`], akteur: LNB, baustelle: "Speyer Bf", wer: FABIAN.name });
     await lnAnfrageRepository.erledigen({ key: `${TAG}|0`, grund: "eingereicht" });
     await rechnungRepository.bestaetigen({ key: `${TAG}|0`, nr: "RE-END", betrag: 900, akteur: LNB, baustelle: "Speyer Bf" });
     const fin = await lnRepository.list();
     expect(["akzeptiert", "geprueft"]).toContain(fin[`${TAG}|0|0`].st);
     expect(fin[`${TAG}|0|0`].fileId).toBe("f-v2");
     expect((await rechnungRepository.list())[`${TAG}|0`].nr).toBe("RE-END");
-    expect(await lnAnfrageRepository.fuerMitarbeiter(FRANCK.id, FRANCK.name)).toHaveLength(0);
+    expect(await lnAnfrageRepository.fuerMitarbeiter(FABIAN.id, FABIAN.name)).toHaveLength(0);
   });
   it("G6 · le Verlauf distingue les ACTIONS (accepté / refusé / supprimé)", async () => {
     await lnRein(`${TAG}|0|0`, "f-1");
     let lnState = await lnRepository.list();
     await lnManagementRepository.ablehnen({
       key: `${TAG}|0|0`, rec: lnState[`${TAG}|0|0`], grundId: "unleserlich", note: "x",
-      akteur: LNB, baustelle: "Speyer Bf", wer: FRANCK.name, maId: FRANCK.id, sprache: "de" });
+      akteur: LNB, baustelle: "Speyer Bf", wer: FABIAN.name, maId: FABIAN.id, sprache: "de" });
     await lnRein(`${TAG}|0|0`, "f-2");
     lnState = await lnRepository.list();
     await lnManagementRepository.akzeptieren({
-      key: `${TAG}|0|0`, rec: lnState[`${TAG}|0|0`], akteur: LNB, baustelle: "Speyer Bf", wer: FRANCK.name });
+      key: `${TAG}|0|0`, rec: lnState[`${TAG}|0|0`], akteur: LNB, baustelle: "Speyer Bf", wer: FABIAN.name });
     await lnRein(`${TAG}|0|1`, "f-3");
     lnState = await lnRepository.list();
     await lnManagementRepository.dateiLoeschen({

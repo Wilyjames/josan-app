@@ -63,7 +63,7 @@ describe("A2 · un fichier suivi de bout en bout", () => {
     //    recoit QUE la clef du chantier, rien a re-saisir.
     await dateienRepository.fotoHinzufuegen(kasten.key, {
       fileId: "foto-abnahme-1", name: "Gleisbereich (vorher)",
-      note: "Zustand bei Ankunft", von: "Daniel Hebinger",
+      note: "Zustand bei Ankunft", von: "Dorian Hellmann",
     });
     const fotos = await dateienRepository.fotosList();
     expect(fotos[kasten.key], "le dossier du chantier, et LUI SEUL").toHaveLength(1);
@@ -77,7 +77,7 @@ describe("A2 · un fichier suivi de bout en bout", () => {
     // ⑤ SON MODULE LE LIT — le dossier du chantier le montre par sa clef, et
     //    l'entree porte son auteur et son heure (Wortlaut 24.07 : « nom et date »).
     expect(baustelleAusKey(weeks, kasten.key).title).toBe("Kaiserslautern Hbf");
-    expect(eintrag.von).toBe("Daniel Hebinger");
+    expect(eintrag.von).toBe("Dorian Hellmann");
     expect(String(eintrag.ts)).toMatch(/^\d{4}-\d{2}-\d{2}T/);
 
     // ⑥ IL SE TRAVAILLE PUIS S'ARCHIVE — le statut vit dans le sidecar ; le
@@ -118,11 +118,11 @@ describe("A3 · le cycle de vie", () => {
     // REMPLI
     for (const n of [1, 2, 3]) {
       await saveFile("f" + n, { name: `p${n}.jpg`, type: "image/jpeg", data: "data:x," + n });
-      await dateienRepository.fotoHinzufuegen(key, { fileId: "f" + n, name: "Bild " + n, von: "Teddy Noumsi" });
+      await dateienRepository.fotoHinzufuegen(key, { fileId: "f" + n, name: "Bild " + n, von: "Timon Neuber" });
     }
     expect((await dateienRepository.fotosList())[key]).toHaveLength(3);
     // RE-CLASSE : le meme binaire redepose avec un NOUVEAU nom reste UN exemplaire.
-    await dateienRepository.fotoHinzufuegen(key, { fileId: "f2", name: "Bild 2 (Nachtrag)", von: "Teddy Noumsi" });
+    await dateienRepository.fotoHinzufuegen(key, { fileId: "f2", name: "Bild 2 (Nachtrag)", von: "Timon Neuber" });
     const nach = (await dateienRepository.fotosList())[key];
     expect(nach, "re-classer ne duplique pas").toHaveLength(3);
     expect(nach.find((f) => f.fileId === "f2").name).toBe("Bild 2 (Nachtrag)");
@@ -156,8 +156,8 @@ describe("A3 · le cycle de vie", () => {
 describe("A13 · la trace — qui a depose, qui a classe, qui a supprime", () => {
   it("les quatre gestes du dossier nomment leur auteur (n°158)", async () => {
     const key = `${TAG}|0`;
-    await dateienRepository.fotoHinzufuegen(key, { fileId: "f7", name: "Absperrung", note: "Ostseite", von: "Daniel Hebinger" });
-    await dateienRepository.fotoHinzufuegen(key, { fileId: "f7", name: "Absperrung montiert", note: "Ostseite", von: "Daniel Hebinger" });
+    await dateienRepository.fotoHinzufuegen(key, { fileId: "f7", name: "Absperrung", note: "Ostseite", von: "Dorian Hellmann" });
+    await dateienRepository.fotoHinzufuegen(key, { fileId: "f7", name: "Absperrung montiert", note: "Ostseite", von: "Dorian Hellmann" });
     await dateienRepository.statusSetzen("foto:foto-f7", "bearbeitet", "Julia Frank");
     await dateienRepository.fotoLoeschen(key, "foto-f7", "Sarah Kim", "", "Veraltetes Foto");
 
@@ -166,7 +166,7 @@ describe("A13 · la trace — qui a depose, qui a classe, qui a supprime", () =>
     expect(arten, "depot, seconde version NOMMEE, retrait — chacun sa ligne")
       .toEqual(["foto_hinzugefuegt", "foto_aktualisiert", "foto_geloescht"]);
     const akteure = derDatei(log, "foto-f7").map((e) => e.akteur);
-    expect(akteure).toEqual(["Daniel Hebinger", "Daniel Hebinger", "Sarah Kim"]);
+    expect(akteure).toEqual(["Dorian Hellmann", "Dorian Hellmann", "Sarah Kim"]);
     // le classement (le statut) porte le sien, sur sa propre reference
     //
     // 04.09.2026 — UNE LIGNE DE PLUS, ET C'EST LA REPARATION QUI L'AJOUTE.
@@ -232,7 +232,7 @@ describe("A2 · le meme chiffre, du justificatif au dossier (frontiere R19/R3)",
     const weeks = [mkWeek()];
     const kasten = postfachBaustellen(weeks)[0];
     const fuelreq = {
-      anfragen: [{ id: "a1", name: "Mesut Akbas", zielAdresse: "Kaiserslautern Hbf" }],
+      anfragen: [{ id: "a1", name: "Milan Alder", zielAdresse: "Kaiserslautern Hbf" }],
       transaktionen: [{ id: "t1", anfrageId: "a1", liter: 48.2, betrag: 8140, km: 320 }],
       belege: [{ id: "b1", transaktionId: "t1", dateiId: "beleg-1", belegBetrag: 6240 }],
     };

@@ -16,7 +16,7 @@ import { lnManagementRepository } from "../modules/ln/managementRepository.js";
 import { rechnungRepository } from "../modules/ln/rechnungRepository.js";
 import { lnAnfrageRepository } from "../modules/ln/anfrageRepository.js";
 
-const MA = { id: "ma-sakra", name: "Franck Nami" };
+const MA = { id: "ma-sakra", name: "Fabian Nack" };
 const LNB = "LN-Management";
 const TAG = "20.07-26.07";
 const KEY = `${TAG}|0|1`;      // Baustelle 0, mardi

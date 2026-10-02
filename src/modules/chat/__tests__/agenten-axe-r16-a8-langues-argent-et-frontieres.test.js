@@ -105,7 +105,7 @@ describe("R16 · A8 — les ecrans du territoire dans les six langues", () => {
   });
 
   it("le journal universel ne fige AUCUNE phrase allemande dans sa charge : des chiffres et des ids", async () => {
-    await chatRepository.senden("konv-a8", { text: "Helm nicht vergessen", vonId: "ma-daniel", vonName: "Daniel Hebinger" });
+    await chatRepository.senden("konv-a8", { text: "Helm nicht vergessen", vonId: "ma-dorian", vonName: "Dorian Hellmann" });
     await anschlaegeRepository.erstellen({ titel: "PSA-Pflicht", text: "Helm und Handschuhe", von: "Sabine Wagner" });
     for (const e of [...((await verlaufListe("chat")) || []), ...((await verlaufListe("anschlaege")) || [])]) {
       const charge = JSON.stringify(e.details || {}) + " " + String(e.vorher || "") + " " + String(e.nachher || "");
@@ -150,12 +150,12 @@ describe("R16 · A15 — les charnieres du Wortlaut, relues a la source et jouee
   });
 
   it("CLAUSE ① jouee — l'envoi et le retrait nomment QUI a fait QUOI, et QUAND", async () => {
-    await chatRepository.senden("konv-w12", { text: "Kran 06:00", vonId: "ma-d", vonName: "Daniel Hebinger" });
+    await chatRepository.senden("konv-w12", { text: "Kran 06:00", vonId: "ma-d", vonName: "Dorian Hellmann" });
     const r = await anschlaegeRepository.erstellen({ titel: "PSA", text: "Helm", von: "Sabine Wagner" });
     await anschlaegeRepository.loeschen({ id: r.anschlag.id, von: "Sabine Wagner", vonRolle: "master", grund: "Aushang ist veraltet" });
     const chat = ((await verlaufListe("chat")) || []).find((x) => x.aktion === "nachricht_gesendet");
     const brett = ((await verlaufListe("anschlaege")) || []).find((x) => x.aktion === "geloescht");
-    expect(chat.akteur).toBe("Daniel Hebinger");
+    expect(chat.akteur).toBe("Dorian Hellmann");
     expect(chat.am || chat.ts || chat.zeit).toBeTruthy();
     expect(brett.akteur).toBe("Sabine Wagner");
     expect(brett.rolle).toBe("master");
@@ -168,14 +168,14 @@ describe("R16 · A15 — les charnieres du Wortlaut, relues a la source et jouee
 
   it("CLAUSE ② jouee — les membres SONT l'equipe planifiee, et le fil se ferme tout seul a la cloture", () => {
     const data = woche([
-      ["Daniel Hebinger", "Sakra", 0],
+      ["Dorian Hellmann", "Sakra", 0],
       ["Alina Bogdan", "SIPO", 0],
       ["Tudor Mihai", "Sakra", 1],
     ]);
     const lundi = schichtTeam(data.weeks[0], 0, 0).map((m) => m.name);
     // Membres = l'equipe planifiee sur CE Schicht — celui de mardi n'y est pas.
-    expect(lundi).toEqual(["Alina Bogdan", "Daniel Hebinger"]);
-    const apres = maBaustellen(data, "Daniel Hebinger", new Date(2026, 8, 3));
+    expect(lundi).toEqual(["Alina Bogdan", "Dorian Hellmann"]);
+    const apres = maBaustellen(data, "Dorian Hellmann", new Date(2026, 8, 3));
     expect(apres.length).toBe(1);
     expect(apres[0].archiviert, "la cloture n'a pas archive le fil").toBe(true);
   });
@@ -190,27 +190,27 @@ describe("R16 · A15 — les charnieres du Wortlaut, relues a la source et jouee
 //  A10 · ORPHELINS ET CASCADES, COTE CHAT · FRONTIERES R10 ET R6
 // ------------------------------------------------------------
 describe("R16 · A10 + frontieres — la Schicht annulee, le Mitarbeiter parti, la vue empruntee", () => {
-  const data = woche([["Daniel Hebinger", "Sakra", 0], ["Alina Bogdan", "SIPO", 0]]);
+  const data = woche([["Dorian Hellmann", "Sakra", 0], ["Alina Bogdan", "SIPO", 0]]);
 
   it("FRONTIERE R10 · une Schicht annulee ne fait pas disparaitre son fil : les messages restent lisibles", async () => {
-    const s = maSchichten(data, "Daniel Hebinger", new Date(2026, 6, 13))[0];
+    const s = maSchichten(data, "Dorian Hellmann", new Date(2026, 6, 13))[0];
     // Le message a ete ecrit QUAND la Schicht etait vivante (le 13.07) : on
     // pose le fil tel qu'il etait, la garde d'archivage refuserait aujourd'hui.
     MEM[CHAT_KONV_KEY(s.id)] = { messages: [{ id: "m-1", text: "Treffpunkt 05:30",
       vonId: "ma-a", vonName: "Alina Bogdan", ts: "2026-07-13T05:00:00.000Z", gelesenVon: [] }] };
     // La Schicht est annulee cote R10 : le plan la retire de `data`.
     const ohne = woche([]);
-    expect(maSchichten(ohne, "Daniel Hebinger", new Date(2026, 6, 13)).length).toBe(0);
+    expect(maSchichten(ohne, "Dorian Hellmann", new Date(2026, 6, 13)).length).toBe(0);
     // Le fil, lui, n'est pas efface : ce qui a ete dit a ete dit.
     expect((await chatRepository.nachrichten(s.id)).length).toBe(1);
   });
 
   it("FRONTIERE R10 · l'annulation n'ecrit pas dans le chat : c'est a R10 de decider, pas a nous", async () => {
-    const s = maSchichten(data, "Daniel Hebinger", new Date(2026, 6, 13))[0];
+    const s = maSchichten(data, "Dorian Hellmann", new Date(2026, 6, 13))[0];
     MEM[CHAT_KONV_KEY(s.id)] = { messages: [{ id: "m-1", text: "Da", vonId: "ma-a",
       vonName: "Alina", ts: "2026-07-13T05:00:00.000Z", gelesenVon: [] }] };
     const avant = JSON.stringify(await sGet(CHAT_KONV_KEY(s.id), null));
-    maSchichten(woche([]), "Daniel Hebinger", new Date(2026, 6, 13));
+    maSchichten(woche([]), "Dorian Hellmann", new Date(2026, 6, 13));
     expect(JSON.stringify(await sGet(CHAT_KONV_KEY(s.id), null))).toBe(avant);
   });
 
@@ -244,8 +244,8 @@ describe("R16 · A10 + frontieres — la Schicht annulee, le Mitarbeiter parti, 
     const bloc = src.slice(src.indexOf("const oeffneDirekt"), src.indexOf("if (aktiv)"));
     expect(bloc).toContain("if (nurLesen) return;");
     // Et l'id d'un fil prive reste symetrique : les deux cotes calculent le meme.
-    expect(direktKonvId("s_x_b0_t0", "Daniel Hebinger", "Alina Bogdan"))
-      .toBe(direktKonvId("s_x_b0_t0", "Alina Bogdan", "Daniel Hebinger"));
+    expect(direktKonvId("s_x_b0_t0", "Dorian Hellmann", "Alina Bogdan"))
+      .toBe(direktKonvId("s_x_b0_t0", "Alina Bogdan", "Dorian Hellmann"));
   });
 
   it("FRONTIERE R6 · et le RESEAU refuse aussi — la vue empruntee n'ecrit rien, meme si l'ecran l'oublie", async () => {
@@ -264,7 +264,7 @@ describe("R16 · transversal concurrence — deux sessions du meme acces, zero r
     const avant = JSON.stringify(MEM);
     for (let i = 0; i < 100; i++) {
       await chatRepository.nachrichten("konv-ruhe");
-      await chatRepository.bilanz("konv-ruhe", "ma-daniel");
+      await chatRepository.bilanz("konv-ruhe", "ma-dorian");
       await anschlaegeRepository.list();
       await anschlaegeRepository.lesungen();
     }

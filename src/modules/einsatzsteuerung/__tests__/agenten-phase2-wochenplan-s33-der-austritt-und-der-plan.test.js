@@ -34,7 +34,7 @@ import { packWeek, unpackWeek, emptyBlock, weekEinsaetze } from "../../../lib/wo
 
 const GRZEGORZ = "Grzegorz Wójcik";
 const ID = "p-a2-ma2";
-const DANIEL = "Daniel Frei";
+const DORIAN = "Dorian Frei";
 const STICHTAG = "2026-09-21";   // lundi 21.09.2026, 17 h 30 — le clic
 
 /** Une semaine dépliée, un Kasten, une ligne par homme. */
@@ -58,15 +58,15 @@ function woche(tag, montag, zellen) {
 // KW39 : lundi 21.09 (le jour du départ) — travaillé, il reste.
 const KW39 = () => woche("21.09-27.09.26", "2026-09-21T00:00:00.000Z", [
   { pi: 0, tag: 0, gemeldet: GRZEGORZ, maId: ID },
-  { pi: 1, tag: 0, gemeldet: DANIEL, maId: "p-a2-ma4" },
+  { pi: 1, tag: 0, gemeldet: DORIAN, maId: "p-a2-ma4" },
 ]);
-// KW40 : Lu/Ma/Me pour Grzegorz, Do/Fr pour Daniel — le cœur du scénario.
+// KW40 : Lu/Ma/Me pour Grzegorz, Do/Fr pour Dorian — le cœur du scénario.
 const KW40 = () => woche("28.09-04.10.26", "2026-09-28T00:00:00.000Z", [
   { pi: 0, tag: 0, gemeldet: GRZEGORZ, maId: ID, auto: "x" },
   { pi: 0, tag: 1, gemeldet: GRZEGORZ, maId: ID },
   { pi: 0, tag: 2, gemeldet: GRZEGORZ, maId: ID, funktion: "150 SA" },
-  { pi: 1, tag: 3, gemeldet: DANIEL, maId: "p-a2-ma4" },
-  { pi: 1, tag: 4, gemeldet: DANIEL, maId: "p-a2-ma4" },
+  { pi: 1, tag: 3, gemeldet: DORIAN, maId: "p-a2-ma4" },
+  { pi: 1, tag: 4, gemeldet: DORIAN, maId: "p-a2-ma4" },
 ]);
 const plan = (weeks = [KW39(), KW40()], opt = {}) =>
   austrittSchichten(weeks, { name: GRZEGORZ, maId: ID, stichtag: STICHTAG, ...opt });
@@ -99,13 +99,13 @@ describe("S33 · ce qu'un Austritt emporte au Wochenplan, et ce qu'il laisse", (
     // un oubli — un rapport qui listerait les cases des autres invite à les
     // toucher.
     for (const liste of [r.entfernen, r.behalten, r.gesperrt])
-      expect(liste.some((e) => e.name === DANIEL)).toBe(false);
+      expect(liste.some((e) => e.name === DORIAN)).toBe(false);
     // Et après application, ses cases sont là, mot pour mot.
     const w = KW40();
     for (const e of austrittSchichten([w], { name: GRZEGORZ, maId: ID, stichtag: STICHTAG }).entfernen)
       austrittZelleLeeren(w, e);
-    expect(w.blocks[0].pers[1].perDay[3].gemeldet).toBe(DANIEL);
-    expect(w.blocks[0].pers[1].perDay[4].gemeldet).toBe(DANIEL);
+    expect(w.blocks[0].pers[1].perDay[3].gemeldet).toBe(DORIAN);
+    expect(w.blocks[0].pers[1].perDay[4].gemeldet).toBe(DORIAN);
   });
 
   it("④ HOMONYMES : l'identifiant tranche, jamais le nom seul", () => {
@@ -153,7 +153,7 @@ describe("S33 · ce qu'un Austritt emporte au Wochenplan, et ce qu'il laisse", (
     expect(zeileSichtbarAmTag(z), "la ligne reste visible : il y a du travail à faire").toBe(true);
     // Et l'homme n'est plus planifié nulle part après son départ.
     expect(weekEinsaetze(w).some((e) => e.name === GRZEGORZ)).toBe(false);
-    expect(weekEinsaetze(w).filter((e) => e.name === DANIEL), "les Do/Fr du voisin").toHaveLength(2);
+    expect(weekEinsaetze(w).filter((e) => e.name === DORIAN), "les Do/Fr du voisin").toHaveLength(2);
   });
 
   it("⑨ la colonne ABGERECHNET ne se touche pas — c'est un fait d'argent", () => {
@@ -187,7 +187,7 @@ describe("S33 · ce qu'un Austritt emporte au Wochenplan, et ce qu'il laisse", (
     const relu = unpackWeek(packWeek(w));
     expect(relu.blocks[0].pers[0].perDay[2].funktion).toBe("150 SA");
     expect(relu.blocks[0].pers[0].perDay[2].gemeldet).toBe("");
-    expect(relu.blocks[0].pers[1].perDay[3].gemeldet, "les Do/Fr du voisin, intacts").toBe(DANIEL);
+    expect(relu.blocks[0].pers[1].perDay[3].gemeldet, "les Do/Fr du voisin, intacts").toBe(DORIAN);
   });
 
   it("⑫ le motif de la cascade a UN mot, et il nomme le fait", () => {

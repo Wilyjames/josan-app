@@ -34,9 +34,9 @@ describe("Anträge — dépôt & traitement", () => {
       typ: "tausch", grund: "Termin", zielMitarbeiterId: "m2",
       schichtRef: { weekTag: "2026-W37", block: 0, tag: 3 } });
     await sonstigeAntraegeRepository.tauschKollegeAntwort({ id: a.id, mitarbeiterId: "m2", antwort: "ja" });
-    const u = await sonstigeAntraegeRepository.antragBearbeiten({ id: a.id, status: "genehmigt", notiz: "OK mit Bertan", bearbeitetVon: "einsatzleiter" });
+    const u = await sonstigeAntraegeRepository.antragBearbeiten({ id: a.id, status: "genehmigt", notiz: "OK mit Bertil", bearbeitetVon: "einsatzleiter" });
     expect(u.status).toBe("genehmigt");
-    expect(u.bearbeitungNotiz).toBe("OK mit Bertan");
+    expect(u.bearbeitungNotiz).toBe("OK mit Bertil");
     expect(u.bearbeitetVon).toBe("einsatzleiter");
   });
 });
@@ -92,8 +92,8 @@ describe("Check-in → Pünktlichkeit (proposition, puis décision)", () => {
 
 describe("seed démo", () => {
   const MA = [
-    { id: "daniel-hebinger", name: "Daniel" }, { id: "teddy-noumsi", name: "Teddy" },
-    { id: "franck-nami", name: "Franck" }, { id: "mesut-akbas", name: "Mesut" }, { id: "bertan-bogazkaya", name: "Bertan" },
+    { id: "dorian-hellmann", name: "Dorian" }, { id: "timon-neuber", name: "Timon" },
+    { id: "fabian-nack", name: "Fabian" }, { id: "milan-alder", name: "Milan" }, { id: "bertil-bornemann", name: "Bertil" },
   ];
   beforeEach(() => seedeDemoSonstigeAntraege(MA));
   it("contient 1 Tausch + 1 Vorschuss, tous beantragt — visibles des Abteilungen (n°96)", async () => {
@@ -117,7 +117,7 @@ describe("seed démo", () => {
 describe("Bloc 2 — les Anträge écrivent le Verlauf central", () => {
   it("création → décision → suppression : trois traces, ancien→nouveau exacts", async () => {
     const a = await sonstigeAntraegeRepository.antragStellen({
-      mitarbeiterId: "m1", name: "Franck Nami", typ: "vorschuss", betrag: 200,
+      mitarbeiterId: "m1", name: "Fabian Nack", typ: "vorschuss", betrag: 200,
       grund: "Vorschuss nächster Lohn" });
     await sonstigeAntraegeRepository.antragBearbeiten({
       id: a.id, status: "genehmigt", notiz: "OK", bearbeitetVon: "Verwaltung Anna" });
@@ -127,7 +127,7 @@ describe("Bloc 2 — les Anträge écrivent le Verlauf central", () => {
     const decide = v.find((x) => x.aktion === "antrag_genehmigt");
     const weg = v.find((x) => x.aktion === "antrag_geloescht");
     expect(stellen, "① création tracée").toBeTruthy();
-    expect(stellen.akteur).toBe("Franck Nami");
+    expect(stellen.akteur).toBe("Fabian Nack");
     expect(stellen.rolle).toBe("mitarbeiter");
     expect(decide, "② décision tracée").toBeTruthy();
     expect(decide.akteur).toBe("Verwaltung Anna");

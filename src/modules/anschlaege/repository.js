@@ -278,7 +278,7 @@ const _anschlaegeRepositoryRoh = {
     // Le dossier R16 A10 disait pourtant l'inverse, mot pour mot :
     // « l'anschlag retiré et ses signatures (GARDÉES : elles datent un fait) ».
     // Une signature « gelesen und verstanden » n'affirme pas que l'annonce
-    // existe : elle affirme que le 01.09 à 07:00 Daniel a lu l'obligation de
+    // existe : elle affirme que le 01.09 à 07:00 Dorian a lu l'obligation de
     // port des EPI. Retirer l'annonce périmée effaçait cette preuve d'un clic
     // — et n'en laissait aucune de QUI l'avait retirée ni QUAND (A15, Wortlaut
     // l.12 « qui a fait quoi »). Après un accident ou un contrôle, il ne

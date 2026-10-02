@@ -42,7 +42,7 @@ describe("CHAT · R7 ① — le branchement ne déplace AUCUN fil en mode KV", (
 
   it("le fil ouvert par la porte est CELUI où les messages étaient déjà", async () => {
     const s = { id: "b_woche-36_b0_t0" };
-    await chatRepository.senden(s.id, { vonId: "daniel", vonName: "Daniel", text: "Moin" });
+    await chatRepository.senden(s.id, { vonId: "dorian", vonName: "Dorian", text: "Moin" });
     const konvId = await chatRepository.schichtKonvId(s);
     const msgs = await chatRepository.nachrichten(konvId);
     expect(msgs.length, "brancher la porte ne perd pas un message").toBe(1);

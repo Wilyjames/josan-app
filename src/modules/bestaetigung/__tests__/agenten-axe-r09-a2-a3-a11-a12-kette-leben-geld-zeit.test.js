@@ -36,7 +36,7 @@ import {
 import { unbestaetigteZeilen, stufeFuer } from "../rueck.js";
 import { relanceStufe, RELANCE_REGELN_STANDARD } from "../versionierung.js";
 
-const MA = "Bertan Bogazkaya";
+const MA = "Bertil Bornemann";
 const MONTAG = new Date(2026, 9, 5);          // lundi 05.10.2026 (semaine A VENIR)
 const TAG = "05.10-11.10.26";
 

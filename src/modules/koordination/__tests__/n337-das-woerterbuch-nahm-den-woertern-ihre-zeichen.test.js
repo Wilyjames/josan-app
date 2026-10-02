@@ -136,6 +136,13 @@ const motsDe = (s) =>
 const MOTS_LEGITIMES = {
   // « heures cibles » : le nom commun au pluriel, et non le participe « ciblés ».
   fr: new Set(["cibles"]),
+  // 02.10.2026 : « YARIN » est la capitale exacte de « yarın » (le I sans point
+  // reste I en capitale) ; le soupçon est né le jour où « yarın » en minuscules
+  // est entré au dictionnaire. JavaScript le rabaisse en « yarin ».
+  tr: new Set(["yarin"]),
+  // 02.10.2026 : « se poate planifica » est l infinitif, et non l impératif
+  // « planifică » amputé de son signe.
+  ro: new Set(["planifica"]),
 };
 
 /** Valeurs dont un mot existe accentue dans la MEME langue et qui n'apparait

@@ -72,6 +72,11 @@ const GABARITE = [
     datei: "Vorlage_LNW_DB_Infrago.pdf",
     tableau: { xVon: 18, xBis: 830, yVon: 105, yBis: 302 },
     ziel: "Vorlage_LNW_DB_Infrago_LEER.pdf",
+    // Les regles qui suivent restent ECRITES et ne sont plus JOUEES : elles
+    // disent comment la reconstruction se faisait, au cas ou il faudrait un
+    // jour repartir de la source. C est le vierge de Wilfrid qui fait foi.
+    nichtNeuBauen: "le vierge pose vient du classeur de Wilfrid (01.10, « Vorlage LNW _Infrago-Josan_leer.xls »),"
+      + " pas de cette reconstruction. Le reconstruire effacerait son fichier.",
     zonen: [
       { nom: "titre de l exemple", yVon: 552, yBis: 600 },
       { nom: "lignes d exemple", yVon: 110, yBis: 284, xVon: 40 },
@@ -436,6 +441,23 @@ function fehlendeSenkrechte(segments, zone) {
 
 // ------------------------------------------------------------
 for (const g of GABARITE) {
+  // 02.10.2026 — UN GABARIT QUE WILFRID A FOURNI NE SE RECONSTRUIT PLUS.
+  // Mesure du jour : le vierge pose dans le depot pour l InfraGO ne vient pas
+  // d ici. Il vient du classeur « Vorlage LNW _Infrago-Josan_leer.xls » que
+  // Wilfrid a donne le 01.10, converti en PDF, et il REMPLACE la
+  // reconstruction que ce script faisait (mon propre commit 15391798 le dit :
+  // « il vaut mieux qu elle : douze lignes, la rangee SUMME, les legendes,
+  // rien d invente »). La preuve que ce n est plus le meme document : la
+  // source porte « Datum, Unterschrift: » a 595/420,7 et le vierge pose le
+  // porte a 542,4/472,4, avec une date residuelle que la source n a pas.
+  // Lance sans ce garde, le script ecrasait en silence le fichier de Wilfrid
+  // par la reconstruction qu il a ecartee. Il ne l ecrase plus, et il DIT
+  // pourquoi.
+  if (g.nichtNeuBauen) {
+    console.log(String.fromCharCode(10) + "=== " + g.ziel + " ===  NON reconstruit");
+    console.log("    " + g.nichtNeuBauen);
+    continue;
+  }
   // Un gabarit qui a deja son formulaire NU se copie, il ne se reconstruit pas.
   if (g.nackt) {
     fs.mkdirSync(ZIEL, { recursive: true });

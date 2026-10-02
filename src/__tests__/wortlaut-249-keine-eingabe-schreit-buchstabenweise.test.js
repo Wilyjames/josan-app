@@ -20,7 +20,7 @@
 //  tromper de champ ; les portes pures jugent une valeur COMPLÈTE et se taisent
 //  devant un préfixe ; la liste propose pendant la frappe.
 //
-//  KETTE — la frappe entière : taper « Franck » lettre après lettre ne produit
+//  KETTE — la frappe entière : taper « Fabian » lettre après lettre ne produit
 //  ni jugement, ni message, ni écriture ; la valeur se pose UNE fois à la
 //  sortie du champ ; une valeur refusée donne UN refus, motivé, et le texte
 //  reste à l'écran.
@@ -227,29 +227,29 @@ describe("UNIT ② — les portes pures (Wortlaut 249)", () => {
 // ============================================================
 //  KETTE — LA FRAPPE ENTIÈRE, LETTRE APRÈS LETTRE
 //
-//  Fixtures inventées : « Franck Mustermann » et « Alzey Nord » n'existent
+//  Fixtures inventées : « Fabian Mustermann » et « Alzey Nord » n'existent
 //  nulle part. Aucune donnée personnelle n'entre dans un banc.
 // ============================================================
 describe("KETTE — taper un nom entier (Wortlaut 249)", () => {
-  const NAMEN = ["Franck Mustermann", "Fatima Beispiel", "Alzey Nord"];
+  const NAMEN = ["Fabian Mustermann", "Fatima Beispiel", "Alzey Nord"];
   const porte = (v) => katalogUrteil(v, NAMEN, { motiv: "Kein Mitarbeiter mit diesem Namen" });
 
   it("une valeur VALIDE tapée lettre par lettre : zéro refus pendant la frappe, la valeur posée UNE fois au commit", () => {
-    const { zustand, waehrendDerFrappe } = tippfolge("", "Franck Mustermann", { pruefen: porte });
+    const { zustand, waehrendDerFrappe } = tippfolge("", "Fabian Mustermann", { pruefen: porte });
     // pendant la frappe : la porte ne s'est jamais prononcée
     expect(waehrendDerFrappe.urteile).toBe(0);
     expect(waehrendDerFrappe.meldungen).toBe(0);
     expect(waehrendDerFrappe.schreibungen).toBe(0);
     // au commit : un seul jugement, une seule écriture, aucun message
     expect(zustand.urteile).toBe(1);
-    expect(zustand.schreibungen).toEqual(["Franck Mustermann"]);
+    expect(zustand.schreibungen).toEqual(["Fabian Mustermann"]);
     expect(zustand.meldungen).toEqual([]);
     expect(zustand.refus).toBe("");
-    expect(zustand.text).toBe("Franck Mustermann");
+    expect(zustand.text).toBe("Fabian Mustermann");
   });
 
-  it("le cas mesuré du 29.09 : « Franck » ne produit plus CINQ refus — il n'en produit aucun", () => {
-    const { waehrendDerFrappe } = tippfolge("", "Franck", { pruefen: porte });
+  it("le cas mesuré du 29.09 : « Fabian » ne produit plus CINQ refus — il n'en produit aucun", () => {
+    const { waehrendDerFrappe } = tippfolge("", "Fabian", { pruefen: porte });
     expect(waehrendDerFrappe.meldungen).toBe(0);   // la capture KW 40 en comptait cinq
   });
 
@@ -281,9 +281,9 @@ describe("KETTE — taper un nom entier (Wortlaut 249)", () => {
     let z = feldStart("");
     z = feldSchritt(z, { art: "tippen", text: "Fra" }, opt);
     expect(z.urteile).toBe(0);                      // un préfixe ne se juge pas
-    z = feldSchritt(z, { art: "tippen", text: "Franck Mustermann" }, opt);
+    z = feldSchritt(z, { art: "tippen", text: "Fabian Mustermann" }, opt);
     expect(z.urteile).toBe(1);                      // le choix dans la liste, lui, se juge
-    expect(z.schreibungen).toEqual(["Franck Mustermann"]);
+    expect(z.schreibungen).toEqual(["Fabian Mustermann"]);
   });
 
   it("la touche Entrée vaut la sortie du champ ; Escape rend la valeur du magasin", () => {
@@ -314,10 +314,10 @@ describe("KETTE — taper un nom entier (Wortlaut 249)", () => {
     const opt = { pruefen: porte };
     let z = feldStart("Alzey Nord");
     z = feldSchritt(z, { art: "tippen", text: "Fati" }, opt);
-    z = feldSchritt(z, { art: "aussen", wert: "Franck Mustermann", hatFokus: true }, opt);
+    z = feldSchritt(z, { art: "aussen", wert: "Fabian Mustermann", hatFokus: true }, opt);
     expect(z.text).toBe("Fati");                    // la frappe est intouchable
-    z = feldSchritt(z, { art: "aussen", wert: "Franck Mustermann", hatFokus: false }, opt);
-    expect(z.text).toBe("Franck Mustermann");       // hors frappe, le magasin a raison
+    z = feldSchritt(z, { art: "aussen", wert: "Fabian Mustermann", hatFokus: false }, opt);
+    expect(z.text).toBe("Fabian Mustermann");       // hors frappe, le magasin a raison
   });
 });
 
@@ -332,12 +332,12 @@ describe("KETTE — taper un nom entier (Wortlaut 249)", () => {
 describe("LE CHAMP RENDU — GeduldigesFeld (Wortlaut 249)", () => {
   it("porte son ancre, son titre d'attente et sa liste de propositions", () => {
     const html = renderToStaticMarkup(createElement(GeduldigesFeld, {
-      value: "", vorschlaege: ["Franck Mustermann", "Alzey Nord"], ankerName: "essai-249",
+      value: "", vorschlaege: ["Fabian Mustermann", "Alzey Nord"], ankerName: "essai-249",
       pruefen: () => "", onCommit: () => {},
     }));
     expect(html).toContain('data-anker="essai-249"');
     expect(html).toContain("<datalist");
-    expect(html).toContain("Franck Mustermann");
+    expect(html).toContain("Fabian Mustermann");
     expect(html).toContain("title=");            // le champ dit QUAND il jugera
   });
 

@@ -726,12 +726,12 @@ export const rueckRepository = seriellesRepository(CONF2_KEY, _rueckRepositoryRo
 
 // ============================================================
 //  Seed DÉMO — la semaine courante montre les 4 états (recette) :
-//    Daniel Hebinger  → bestätigt (vert, cohérent avec state:conf seedé)
-//    Teddy Noumsi     → pendeln (orange)
-//    Mesut Akbas      → abgelehnt + motif (rouge — colle à sa Krankmeldung)
-//    Franck Nami      → bestätigt sur une ANCIENNE version → geändert (orange,
+//    Dorian Hellmann  → bestätigt (vert, cohérent avec state:conf seedé)
+//    Timon Neuber     → pendeln (orange)
+//    Milan Alder      → abgelehnt + motif (rouge — colle à sa Krankmeldung)
+//    Fabian Nack      → bestätigt sur une ANCIENNE version → geändert (orange,
 //                       bandeau « Geändert » : Uhrzeit puis Ort modifiés)
-//    Bertan Bogazkaya → aucune réponse → offen (rouge « non répondu »)
+//    Bertil Bornemann → aucune réponse → offen (rouge « non répondu »)
 // ============================================================
 export function seedeDemoBestaetigung(week, jetzt = new Date()) {
   if (!week || !week.tag) return;
@@ -750,11 +750,11 @@ export function seedeDemoBestaetigung(week, jetzt = new Date()) {
     }
     conf2[wKey(week.tag, name)] = { ts, schichten };
   };
-  setz("Daniel Hebinger", "bestaetigt", {}, vor(26));
-  setz("Teddy Noumsi", "pendeln", {}, vor(3));
-  setz("Mesut Akbas", "abgelehnt", { grund: "Bin krank — AU kommt" }, vor(2));
-  // Franck Nami : confirmé AVANT la modification du plan → geändert.
-  const fn = E.filter((e) => e.name === "Franck Nami");
+  setz("Dorian Hellmann", "bestaetigt", {}, vor(26));
+  setz("Timon Neuber", "pendeln", {}, vor(3));
+  setz("Milan Alder", "abgelehnt", { grund: "Bin krank — AU kommt" }, vor(2));
+  // Fabian Nack : confirmé AVANT la modification du plan → geändert.
+  const fn = E.filter((e) => e.name === "Fabian Nack");
   if (fn.length) {
     const schichten = {};
     fn.forEach((e, i) => {
@@ -764,26 +764,26 @@ export function seedeDemoBestaetigung(week, jetzt = new Date()) {
       schichten[sKey(e)] = { st: "bestaetigt", ts: vor(30), quelle: "app",
         v: fingerprint(alt), snap: alt };
     });
-    conf2[wKey(week.tag, "Franck Nami")] = { ts: vor(30), schichten };
+    conf2[wKey(week.tag, "Fabian Nack")] = { ts: vor(30), schichten };
   }
-  // Bertan Bogazkaya : volontairement absent → offen.
+  // Bertil Bornemann : volontairement absent → offen.
   sSet(CONF2_KEY, conf2);
   // ---- Retours WhatsApp en attente de validation (recette Einsatzleiter) :
-  //   Teddy — « Woche bestätigt » reçu APRÈS son pendeln → validable sans conflit.
-  //   Mesut — « bestätigt » reçu AVANT son refus app (vor 2 h, plus récent)
+  //   Timon — « Woche bestätigt » reçu APRÈS son pendeln → validable sans conflit.
+  //   Milan — « bestätigt » reçu AVANT son refus app (vor 2 h, plus récent)
   //           → à la validation : conflit → planungs_fall documenté.
   const rueck = [];
   // §3.4 : motif + source renseignés — la semaine de démo contient des
   // Schichten déjà passées, et sur celles-là la validation les exige.
-  if (E.some((e) => e.name === "Teddy Noumsi"))
-    rueck.push({ id: "wr-demo-teddy", tag: week.tag, name: "Teddy Noumsi",
+  if (E.some((e) => e.name === "Timon Neuber"))
+    rueck.push({ id: "wr-demo-timon", tag: week.tag, name: "Timon Neuber",
       umfang: "woche", schichtKey: null, antwort: "bestaetigt",
       grund: "Antwort kam per Sprachnachricht, App-Zugang gesperrt", quelle: "whatsapp",
       empfangen_am: vor(1), erfasst_von: "Einsatzplanung (Demo)", erfasst_am: vor(1), st: "offen" });
-  const mesut = E.find((e) => e.name === "Mesut Akbas");
-  if (mesut)
-    rueck.push({ id: "wr-demo-mesut", tag: week.tag, name: "Mesut Akbas",
-      umfang: "schicht", schichtKey: sKey(mesut), antwort: "bestaetigt",
+  const milan = E.find((e) => e.name === "Milan Alder");
+  if (milan)
+    rueck.push({ id: "wr-demo-milan", tag: week.tag, name: "Milan Alder",
+      umfang: "schicht", schichtKey: sKey(milan), antwort: "bestaetigt",
       grund: "telefonisch zugesagt, danach in der App abgelehnt", quelle: "telefon",
       empfangen_am: vor(4), erfasst_von: "Einsatzplanung (Demo)", erfasst_am: vor(4), st: "offen" });
   sSet(RUECK_KEY, rueck);

@@ -66,11 +66,11 @@ function mkWeek() {
     b.pers[0].perDay[FR] = { funktion: "150 SA", gemeldet: sakra, abgerechnet: "", auto: "" };
     return b;
   };
-  return { tag: TAG, monday: MONTAG.toISOString(), blocks: [mk("P-KETTE Daniel"), mk("P-KETTE Marek")] };
+  return { tag: TAG, monday: MONTAG.toISOString(), blocks: [mk("P-KETTE Dorian"), mk("P-KETTE Marek")] };
 }
 
 const SD = { mitarbeiter: [
-  { id: "p-kette-daniel", name: "P-KETTE Daniel", sprache: "de" },
+  { id: "p-kette-dorian", name: "P-KETTE Dorian", sprache: "de" },
   { id: "p-kette-marek", name: "P-KETTE Marek", sprache: "pl" },
 ] };
 

@@ -46,7 +46,7 @@ import { notificationsRepository } from "../../notifications/repository.js";
 import { heuteIso } from "../../../lib/dates.js";
 
 const WEG = "p-s33-grzegorz";       // celui qui part
-const BLEIBT = "p-s33-daniel";      // le voisin : rien de ce qui est à lui ne bouge
+const BLEIBT = "p-s33-dorian";      // le voisin : rien de ce qui est à lui ne bouge
 const HEUTE = heuteIso();
 
 /** Le décor du scénario, à la forme des magasins de production. */
@@ -54,21 +54,21 @@ async function sol() {
   await sSet(FAHRG_KEY, { fahrten: [
     { id: "f-s33-1", datum: "2026-09-30", baustelle: "BS-KETTE-03",
       fahrerId: WEG, fahrerName: "Grzegorz Wójcik", plaetze: 4,
-      mitfahrer: [{ maId: BLEIBT, name: "Daniel Frei" }, { maId: "p-s33-adem", name: "Adem K." }] },
+      mitfahrer: [{ maId: BLEIBT, name: "Dorian Frei" }, { maId: "p-s33-adem", name: "Adem K." }] },
     { id: "f-s33-2", datum: "2026-09-30", baustelle: "BS-KETTE-04",
-      fahrerId: BLEIBT, fahrerName: "Daniel Frei", plaetze: 4, mitfahrer: [] },
+      fahrerId: BLEIBT, fahrerName: "Dorian Frei", plaetze: 4, mitfahrer: [] },
   ] });
   await sSet(FAHRGN_KEY, { fahrgemeinschaften: [
     { id: "fg-s33-1", datum: "2026-09-30", baustelle: "BS-KETTE-03", status: "Bestätigt",
       fahrer: { maId: WEG, name: "Grzegorz Wójcik" },
-      mitfahrer: [{ maId: BLEIBT, name: "Daniel Frei" }] },
+      mitfahrer: [{ maId: BLEIBT, name: "Dorian Frei" }] },
     { id: "fg-s33-alt", datum: "2026-08-03", baustelle: "BS-KETTE-01", status: "Beendet",
       fahrer: { maId: WEG, name: "Grzegorz Wójcik" }, mitfahrer: [] },
   ] });
   await sSet(UNTERKUNFT_KEY, { unterkuenfte: [
     { id: "uk-s33", name: "UK-KETTE Haus Nord", betten: 8, belegungen: [
       { id: "b-s33-1", maId: WEG, name: "Grzegorz Wójcik", von: "2026-08-01", bis: "", bett: "7" },
-      { id: "b-s33-2", maId: BLEIBT, name: "Daniel Frei", von: "2026-08-01", bis: "", bett: "8" },
+      { id: "b-s33-2", maId: BLEIBT, name: "Dorian Frei", von: "2026-08-01", bis: "", bett: "8" },
       { id: "b-s33-3", maId: WEG, name: "Grzegorz Wójcik", von: "2026-05-01", bis: "2026-05-31", bett: "2" },
     ] },
   ] });
@@ -78,7 +78,7 @@ async function sol() {
       { id: "m-s33-1", artikelId: "MAT-KETTE-1", typ: "ausgabe", menge: 2, baustelle: "BS-KETTE-03",
         empfaengerId: WEG, empfaenger: "Grzegorz Wójcik", wer: "Lager", ts: "2026-09-15T07:00:00.000Z" },
       { id: "m-s33-2", artikelId: "MAT-KETTE-1", typ: "ausgabe", menge: 1, baustelle: "BS-KETTE-04",
-        empfaengerId: BLEIBT, empfaenger: "Daniel Frei", wer: "Lager", ts: "2026-09-15T07:00:00.000Z" },
+        empfaengerId: BLEIBT, empfaenger: "Dorian Frei", wer: "Lager", ts: "2026-09-15T07:00:00.000Z" },
     ],
     rueckgaben: [], audit: [], vorschlagEntscheidungen: {},
   });

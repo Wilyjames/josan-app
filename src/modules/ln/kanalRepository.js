@@ -127,8 +127,8 @@ export function seedeDemoSakraKanal(data) {
   const apply = (s) => {
     if (s && Array.isArray(s.messages) && s.messages.some((m) => m.demo)) return s; // déjà semé
     const sakras = sakraNamenAus(data);
-    const s1 = sakras[0] || "Daniel Hebinger";
-    const s2 = sakras[1] || "Teddy Noumsi";
+    const s1 = sakras[0] || "Dorian Hellmann";
+    const s2 = sakras[1] || "Timon Neuber";
     const t = (min) => new Date(Date.now() - min * 60000).toISOString();
     const mk = (o) => ({ ...baueNachricht(o), demo: true });
     const messages = [

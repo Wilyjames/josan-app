@@ -71,16 +71,16 @@ describe("§3.1 — les solutions se PROPOSENT, elles ne se devinent pas", () =>
   it("nicht planbar / absent → les remplaçants disponibles sont nommés", () => {
     const b = schichtBereitschaft({
       personen: [P("Anna", { abwesend: "Urlaub bis 16.08" })],
-      ersatzKandidaten: ["Mesut Akbas", "Teddy Noumsi"] });
+      ersatzKandidaten: ["Milan Alder", "Timon Neuber"] });
     const abw = b.offen.find((c) => c.bereich === "abwesenheit");
-    expect(abw.loesung).toContain("Mesut Akbas");
+    expect(abw.loesung).toContain("Milan Alder");
   });
   it("pas de conducteur → les candidats possibles ; pas de toit → les places libres", () => {
     const b = schichtBereitschaft({
       personen: [P("Anna")], fahrer: { noetig: true, vorhanden: false },
-      fahrerKandidaten: ["Daniel Hebinger"],
+      fahrerKandidaten: ["Dorian Hellmann"],
       unterkunft: { fehlt: 2, pruefen: 0 }, unterkunftFrei: 3 });
-    expect(b.offen.find((c) => c.bereich === "fahrer").loesung).toContain("Daniel Hebinger");
+    expect(b.offen.find((c) => c.bereich === "fahrer").loesung).toContain("Dorian Hellmann");
     expect(b.offen.find((c) => c.bereich === "unterkunft").loesung).toContain("3 freie Plätze");
   });
   it("une Fahrgemeinschaft en Vorschlag pointe vers sa validation", () => {
