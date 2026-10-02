@@ -1,6 +1,14 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 02.10.2026 - Wortlaut 340, lot K : le verbe NOMMER UNE ANOMALIE. Phrases sans nombre et sans nom ; la couche de langue les assemble.
+    "Diese Auswertung liegt außerhalb deiner Rechte.": "Cette analyse dépasse tes droits.",
+    "Kein einziger Punkt der Reihe ist gelesen.": "Aucun point de la série n'est lu.",
+    "Die Reihe ist zu kurz, um etwas zu beurteilen.": "La série est trop courte pour juger quoi que ce soit.",
+    "Alle Punkte der Reihe sind gleich: nichts sticht heraus.": "Tous les points de la série sont égaux : rien ne ressort.",
+    "Nichts sticht aus der Reihe heraus.": "Rien ne sort de la série.",
+    "Ein Wert sticht aus der Reihe heraus.": "Une valeur sort de la série.",
+    "Dabei fehlen Punkte der Reihe: das Urteil steht unter Vorbehalt.": "Des points de la série manquent : le jugement reste sous réserve.",
     "Eine Abweichung von der Meldung bis zum Abschluss": "Un écart, de la déclaration à la clôture",
     "Jede Abweichung durchläuft dieselben Schritte. Das Register zeigt dir, wo ein Fall steht und was ihm noch fehlt.": "Chaque écart passe par les mêmes étapes. Le registre te montre où en est un dossier et ce qui lui manque encore.",
     "Das Register sammelt jede gemeldete Abweichung, ganz gleich woher sie kommt.": "Le registre rassemble chaque écart signalé, d'où qu'il vienne.",
@@ -11558,6 +11566,14 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 02.10.2026 - Wortlaut 340, lot K : le verbe NOMMER UNE ANOMALIE. Phrases sans nombre et sans nom ; la couche de langue les assemble.
+    "Diese Auswertung liegt außerhalb deiner Rechte.": "This analysis is beyond your rights.",
+    "Kein einziger Punkt der Reihe ist gelesen.": "Not a single point of the series has been read.",
+    "Die Reihe ist zu kurz, um etwas zu beurteilen.": "The series is too short to judge anything.",
+    "Alle Punkte der Reihe sind gleich: nichts sticht heraus.": "Every point of the series is equal: nothing stands out.",
+    "Nichts sticht aus der Reihe heraus.": "Nothing stands out from the series.",
+    "Ein Wert sticht aus der Reihe heraus.": "One value stands out from the series.",
+    "Dabei fehlen Punkte der Reihe: das Urteil steht unter Vorbehalt.": "Points of the series are missing: the verdict stands with a reservation.",
     "Eine Abweichung von der Meldung bis zum Abschluss": "A deviation, from report to closure",
     "Jede Abweichung durchläuft dieselben Schritte. Das Register zeigt dir, wo ein Fall steht und was ihm noch fehlt.": "Every deviation goes through the same steps. The register shows you where a case stands and what it still lacks.",
     "Das Register sammelt jede gemeldete Abweichung, ganz gleich woher sie kommt.": "The register collects every reported deviation, wherever it comes from.",
@@ -23094,6 +23110,14 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 02.10.2026 - Wortlaut 340, lot K : le verbe NOMMER UNE ANOMALIE. Phrases sans nombre et sans nom ; la couche de langue les assemble.
+    "Diese Auswertung liegt außerhalb deiner Rechte.": "Bu değerlendirme yetkilerinin dışında.",
+    "Kein einziger Punkt der Reihe ist gelesen.": "Serinin tek bir noktası bile okunmadı.",
+    "Die Reihe ist zu kurz, um etwas zu beurteilen.": "Seri bir şey değerlendirmek için fazla kısa.",
+    "Alle Punkte der Reihe sind gleich: nichts sticht heraus.": "Serinin tüm noktaları eşit: hiçbir şey öne çıkmıyor.",
+    "Nichts sticht aus der Reihe heraus.": "Seriden hiçbir şey öne çıkmıyor.",
+    "Ein Wert sticht aus der Reihe heraus.": "Bir değer seriden öne çıkıyor.",
+    "Dabei fehlen Punkte der Reihe: das Urteil steht unter Vorbehalt.": "Serinin bazı noktaları eksik: karar çekinceyle verilmiştir.",
     "Eine Abweichung von der Meldung bis zum Abschluss": "Bir uygunsuzluk: bildirimden kapanışa",
     "Jede Abweichung durchläuft dieselben Schritte. Das Register zeigt dir, wo ein Fall steht und was ihm noch fehlt.": "Her uygunsuzluk aynı adımlardan geçer. Kayıt sana bir dosyanın nerede olduğunu ve neyin eksik olduğunu gösterir.",
     "Das Register sammelt jede gemeldete Abweichung, ganz gleich woher sie kommt.": "Kayıt, nereden gelirse gelsin bildirilen her uygunsuzluğu toplar.",
@@ -34631,6 +34655,14 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 02.10.2026 - Wortlaut 340, lot K : le verbe NOMMER UNE ANOMALIE. Phrases sans nombre et sans nom ; la couche de langue les assemble.
+    "Diese Auswertung liegt außerhalb deiner Rechte.": "Ta analiza wykracza poza Twoje uprawnienia.",
+    "Kein einziger Punkt der Reihe ist gelesen.": "Żaden punkt serii nie został odczytany.",
+    "Die Reihe ist zu kurz, um etwas zu beurteilen.": "Seria jest za krótka, aby cokolwiek ocenić.",
+    "Alle Punkte der Reihe sind gleich: nichts sticht heraus.": "Wszystkie punkty serii są równe: nic się nie wyróżnia.",
+    "Nichts sticht aus der Reihe heraus.": "Nic nie odstaje od serii.",
+    "Ein Wert sticht aus der Reihe heraus.": "Jedna wartość odstaje od serii.",
+    "Dabei fehlen Punkte der Reihe: das Urteil steht unter Vorbehalt.": "Brakuje punktów serii: ocena pozostaje z zastrzeżeniem.",
     "Eine Abweichung von der Meldung bis zum Abschluss": "Odstępstwo od zgłoszenia do zamknięcia",
     "Jede Abweichung durchläuft dieselben Schritte. Das Register zeigt dir, wo ein Fall steht und was ihm noch fehlt.": "Każde odstępstwo przechodzi przez te same kroki. Rejestr pokazuje ci, na jakim etapie jest sprawa i czego jej jeszcze brakuje.",
     "Das Register sammelt jede gemeldete Abweichung, ganz gleich woher sie kommt.": "Rejestr gromadzi każde zgłoszone odstępstwo, skądkolwiek pochodzi.",
@@ -46174,6 +46206,14 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 02.10.2026 - Wortlaut 340, lot K : le verbe NOMMER UNE ANOMALIE. Phrases sans nombre et sans nom ; la couche de langue les assemble.
+    "Diese Auswertung liegt außerhalb deiner Rechte.": "Această analiză depășește drepturile tale.",
+    "Kein einziger Punkt der Reihe ist gelesen.": "Niciun punct al seriei nu a fost citit.",
+    "Die Reihe ist zu kurz, um etwas zu beurteilen.": "Seria este prea scurtă pentru a judeca ceva.",
+    "Alle Punkte der Reihe sind gleich: nichts sticht heraus.": "Toate punctele seriei sunt egale: nimic nu iese în evidență.",
+    "Nichts sticht aus der Reihe heraus.": "Nimic nu iese din serie.",
+    "Ein Wert sticht aus der Reihe heraus.": "O valoare iese din serie.",
+    "Dabei fehlen Punkte der Reihe: das Urteil steht unter Vorbehalt.": "Lipsesc puncte ale seriei: verdictul rămâne cu rezervă.",
     "Eine Abweichung von der Meldung bis zum Abschluss": "O abatere, de la raportare la închidere",
     "Jede Abweichung durchläuft dieselben Schritte. Das Register zeigt dir, wo ein Fall steht und was ihm noch fehlt.": "Fiecare abatere trece prin aceiași pași. Registrul îți arată unde se află un dosar și ce îi mai lipsește.",
     "Das Register sammelt jede gemeldete Abweichung, ganz gleich woher sie kommt.": "Registrul adună fiecare abatere raportată, oriunde ar apărea.",
