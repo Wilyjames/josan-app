@@ -316,7 +316,11 @@ describe("SPEICHER · SAIN — ce que le banc a verifie et trouve juste", () => 
       .rejects.toThrow();
     U.zustand.offline = false;
     expect(U.lies("state:antraege"), "rien n'a ete detruit").toEqual([{ id: "A1" }]);
-  });
+    // 02.10.2026 : `vi.resetModules` avant chaque cas fait recharger A FROID tout
+    // le graphe de `backup.js` DANS la montre. Seul, 9 a 10 s ; sous la charge
+    // de la suite complete, plus de 20 s, et le cas rougissait sans defaut de
+    // l app (suite sur 94063116). La limite suit le chargement, pas la regle.
+  }, 60000);
 
   it("⒝ `beimStartSenden` tient ses bords : rien a envoyer, hors ligne, deja envoye", async () => {
     const S = await laden();
