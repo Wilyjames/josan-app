@@ -28,6 +28,14 @@
 //  phrase se compose ailleurs, dans `lesart.js` et `formulierung.js`, où les
 //  six langues vivent déjà. Un module de logique qui écrit des phrases finit
 //  par en écrire dans une seule langue.
+//
+//  UNE EXCEPTION, ET C'EST LA CONVENTION DE LA MAISON, pas un oubli : le
+//  LIBELLÉ d'un geste reste écrit en allemand ici, comme dans
+//  `abweichungenAntwort`, et sa traduction vit au dictionnaire. J'avais écrit
+//  « aucune phrase dans ce fichier » et posé un libellé allemand trois lignes
+//  plus bas ; c'est le banc `i18n.logik` qui me l'a montré, en comptant mon
+//  propre fichier parmi les fautifs. La règle juste est donc : aucune phrase
+//  COMPOSÉE, et tout libellé passe par le dictionnaire.
 // ============================================================
 
 /** Les faits comparables, et rien d'autre : chacun a une source qui sert
