@@ -1,0 +1,60 @@
+# Les concepts, et où les retrouver
+
+Un concept est un document de `docs/`, nommé `KONZEPT-*.md`. Il porte une
+décision de conception acceptée par Wilfrid, et le registre des ordres
+(`ANFORDERUNGEN-WORTLAUT.md`) dit par quelle clause il est devenu un ordre de
+travail. Un concept n'est pas une livraison : plusieurs d'entre eux le disent
+eux-mêmes, « ce document ne déclare aucune nouvelle fonction livrée ».
+
+Cet index se régénère à tout moment, et il vaut pour n'importe quelle période :
+
+```bash
+for f in docs/KONZEPT*.md; do d=$(git log --diff-filter=A --format=%ad --date=short -- "$f" | tail -1); echo "$d  $f"; done | sort
+```
+
+## La semaine du 28.09 au 02.10.2026 : dix-huit concepts
+
+### Lundi 28.09
+
+1. [Concept de professionnalisation complète](KONZEPT-PROFESSIONALISIERUNG-2026-09-28.md). Le concept cadre de la semaine, accepté par la clause 219, phases A à F. C'est lui qui rouvre le droit de fabriquer des PDF.
+
+### Mercredi 30.09, la journée la plus dense : huit concepts
+
+2. [Le Datencenter, source unique des documents et des preuves](KONZEPT-DATENCENTER-2026-09-30.md). Lots K0 et K1 livrés depuis.
+3. [Répondre aux exigences de la Deutsche Bahn AG](KONZEPT-DB-VERPFLICHTUNGSERKLAERUNG-2026-09-30.md), la Vergabesperre.
+4. [Josan, une entreprise vivante dans l'app](KONZEPT-JOSAN-ENTREPRISE-VIVANTE-2026-09-30.md).
+5. [Le Leistungsnachweis-Postfach](KONZEPT-LEISTUNGSNACHWEIS-POSTFACH-2026-09-30.md), clause 266.
+6. [LN digital, le dossier vivant de la prestation](KONZEPT-LN-DIGITAL-SIGNATUR-2026-09-30.md). La signature par zones, le mode client, le chemin papier.
+7. [L'app orientée « smart », elle mitdenkt avec l'usager](KONZEPT-SMART-MITDENKEN-2026-09-30.md).
+8. [Les sept dimensions, concept concret](KONZEPT-SMART-MITDENKEN-CONCRET-FR-2026-09-30.md). La version exécutable du précédent, devenue la clause 368.
+9. [Concept Unterkunft et Tankgeld](KONZEPT-UNTERKUNFT-TANKGELD-2026-09-30.md), clauses 269 et 271.
+10. [Abgleich du concept Unterkunft avec l'existant](KONZEPT-UNTERKUNFT-TANKGELD-2026-09-30-ABGLEICH.md). Ce que le concept demande, et ce que le code portait déjà.
+
+### Jeudi 01.10 : sept concepts, dont les quatre versions de l'assistant
+
+11. [Josan-Assistent, le module « Frage an Josan », version 1](KONZEPT-JOSAN-ASSISTENT-MODUL-V1.md), clause 319.
+12. [Josan-Assistent, version 2](KONZEPT-JOSAN-ASSISTENT-V2.md), une couche de la maison pour chaque profil, clause 321.
+13. [Josan-Assistent, version 3](KONZEPT-JOSAN-ASSISTENT-V3.md), comprendre, savoir, agir, veiller, clause 323.
+14. [Josan-Assistent, version 4](KONZEPT-JOSAN-ASSISTENT-V4.md), le collègue virtuel de chaque profil, clause 325.
+15. [Planungsassistent, version 2](KONZEPT-PLANUNGSASSISTENT-V2.md), du candidat au plan proposé, clauses 332 et 333.
+16. [Qualitätsmanager, rôle et interactions](KONZEPT-QUALITAETSMANAGER-2026-09-30.md).
+17. [Relecture du concept Unterkunft, point par point](KONZEPT-UNTERKUNFT-RELECTURE-2026-10-01.md), clause 322.
+
+### Vendredi 02.10
+
+18. [Tutorial, version 1](KONZEPT-TUTORIAL-V1.md). Chaque profil apprend son métier dans l'app, clauses 346 et 347, puis 373 pour son enrichissement.
+
+## Les quatre versions de l'assistant, et pourquoi elles coexistent
+
+Les versions 1 à 4 du Josan-Assistent sont nées le même jour, dans cet ordre, et
+chacune a été demandée par une clause distincte. La dernière fait foi ; les
+précédentes restent parce qu'elles portent le chemin de la décision, et qu'une
+clause les nomme. Le même raisonnement vaut pour l'Unterkunft, qui a son concept,
+son Abgleich et sa relecture.
+
+## Ce que l'index ne dit pas
+
+Il ne dit pas ce qui est LIVRÉ. Un concept accepté est un ordre de travail, pas
+un état du code. Pour l'état, le document de reprise du jour fait foi
+(`docs/AUTOPILOT/REPRISE-*.md`), et c'est le registre des ordres qui tranche en
+cas de doute, mot pour mot.
