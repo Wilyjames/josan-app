@@ -1081,26 +1081,26 @@ const PORTEURS_L209 = [
 // plafond suit donc d une unité en polonais et en roumain, et seulement pour
 // elles : une valeur qui a PERDU ses signes ne s inscrit pas, elle se corrige
 // (le turc « bağlanacak », corrigé le même jour, est resté à 13).
-// 02.10.2026 . POURQUOI LE TURC BAISSE, ET CE QUE CE BANC ETAIT EN TRAIN DE
-// DIRE. L assertion ⑧ compare par egalite stricte : la digue n est pas un
-// plafond souple, elle doit valoir le compte au nombre pres. Elle disait 13,
-// le compte en dit 12, et ce banc etait donc ROUGE sur le turc.
+// 02.10.2026 . CE QUI S EST PASSE SUR LE TURC, ET POURQUOI LA DIGUE RESTE A 13.
 //
-// Le 13 ne venait pas d une mesure : il venait de l outil qui reecrit cette
-// ligne, scripts/reprise/n337-plafond.mjs, qui annoncait « la meme regle que
-// le banc » et ne connaissait pas les MOTS LEGITIMES. Le turc « yarin », nomme
-// legitime le 02.10 (c est la capitale exacte de « yarın »), sortait du compte
-// du banc et restait dans le compte de l outil : le banc comptait 12, l outil
-// 13, et c est le 13 qui a ete inscrit ici. Un chiffre ecrit par un outil qui
-// ne joue pas la regle du banc rend le banc faux, dans un sens comme dans
-// l autre.
+// L assertion ⑧ compare par EGALITE STRICTE : la digue doit valoir le compte
+// au nombre pres, et un compte qui BAISSE la fait rougir autant qu un compte
+// qui monte. Le 02.10, elle a rougi en baissant, a 12.
 //
-// Les deux lisent desormais la meme liste (./n337-mots-legitimes.js), et le
-// compte verifie avant cette ecriture est { fr: 9, tr: 12, pl: 9, ro: 6 }.
-// digue réécrite par scripts/reprise/n337-plafond.mjs le 2026-10-02
-// La digue baisse : tr 13 → 12. La cause n'est pas devinée ici : les clés et
-// les mots encore en cause sont nommés par le journal de ce script.
-const PLAFOND = { fr: 9, tr: 12, pl: 9, ro: 6 };
+// La cause etait une phrase turque neuve du Tutorial QM, « Plandan gelirler. »
+// (« Sie kommen aus dem Plan »). Elle employait « gelirler » NU dans une valeur
+// qui porte des signes ailleurs : le mot devenait donc legitime, et l entree
+// « Erlöse → Gelirler » cessait d etre une candidate. Une phrase ajoutee a
+// l autre bout du dictionnaire avait innocente une entree que personne n avait
+// touchee. La phrase a ete reformulee en « Bunlar plandan alınır. », et le
+// compte est revenu a 13.
+//
+// LA LECON, pour celui qui lira cette ligne le jour ou elle rougit : ne pas
+// ecrire ici le nombre qu on mesure. Chercher d abord quelle valeur NEUVE a
+// deplace une valeur ANCIENNE, dans un sens ou dans l autre. Et mesurer sur
+// le socle, pas sur sa seule branche : le 02.10, deux fenetres ont annonce
+// deux chiffres turcs differents parce qu elles mesuraient deux arbres.
+const PLAFOND = { fr: 9, tr: 13, pl: 9, ro: 6 };
 
 const GF = path.resolve(process.cwd(), "src/modules/koordination/components/GfCockpit.jsx");
 const GF_SOURCE = fs.readFileSync(GF, "utf8");

@@ -23108,7 +23108,7 @@ export default {
     "Eine Vorlage freigeben": "Bir şablonu serbest bırak",
     "Ein Formular der Baustellenkontrolle darf erst hinausgehen, wenn seine Vorlage freigegeben ist. Diese Freigabe gehört dir.": "Bir şantiye kontrol formu, ancak şablonu serbest bırakıldığında dışarı çıkabilir. Bu onay sana aittir.",
     "Die Baustellenkontrolle öffnest du von der Karte der Baustelle aus.": "Şantiye kontrolünü şantiye kartından açarsın.",
-    "Der Kopf nennt Baustelle und Auftragsnummer. Sie kommen aus dem Plan.": "Başlık şantiyeyi ve sipariş numarasını belirtir. Plandan gelirler.",
+    "Der Kopf nennt Baustelle und Auftragsnummer. Sie kommen aus dem Plan.": "Başlık şantiyeyi ve sipariş numarasını belirtir. Bunlar plandan alınır.",
     "Hier steht, ob die Vorlage freigegeben ist, von wem und seit wann.": "Burada şablonun serbest bırakılıp bırakılmadığı, kim tarafından ve ne zamandan beri yazar.",
     "Deine Freigabe gilt für die Vorlage, nicht für eine einzelne Baustelle.": "Onayın şablon için geçerlidir, tek bir şantiye için değil.",
     "Eine Freigabe lässt sich zurückziehen. Der Grund wird festgehalten, und die Vorlage ruht, bis sie neu freigegeben ist.": "Bir onay geri çekilebilir. Gerekçe kaydedilir ve şablon yeniden onaylanana kadar bekler.",
