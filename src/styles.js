@@ -16316,4 +16316,34 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
   padding-top:calc((var(--tap) - 1.45em) / 2);padding-bottom:calc((var(--tap) - 1.45em) / 2)}
 }
 /* ---- fin LA LOI DU POUCE ET LES DEPLIANTS ---- */
+
+/* ============================================================
+   26 . 02.10.2026 - UNE LOI ENONCEE EN ARITHMETIQUE FINIT PAR DERIVER.
+
+   LE FAIT. Dans " Dokumente & Scheine ", la ligne d un homme est une CIBLE :
+   elle porte role="button", elle s ouvre au clic, a Entree et a l Espace, et
+   elle ouvre son dossier. Balayage du 02.10 a 375 px : elle rend 40 px. Le
+   plancher de la maison est 44.
+
+   CE QUI REND CE DEFAUT INTERESSANT : IL AVAIT DEJA ETE CORRIGE. Le
+   10.09.2026, la meme ligne faisait 34 a 40 px et la regle posee alors lui a
+   donne 11 px de rembourrage en haut et en bas. Onze, parce qu a cette date
+   le contenu de la cellule faisait 22 px : 22 plus 22 font 44, le compte etait
+   juste. Depuis, le contenu a maigri, et la somme ne fait plus 44. La regle n
+   a pas change ; ce qu elle additionnait, si.
+
+   LA LECON, et elle vaut au-dela de cette ligne : une loi ne s ecrit pas en
+   arithmetique. " 11 plus 11 font 44 " est vrai un jour et faux le lendemain.
+   " Cette cible fait au moins un pouce " reste vrai toujours. La hauteur est
+   donc posee par le JETON de la maison, sur la cellule, ou "height" vaut
+   minimum par definition pour une cellule de tableau.
+
+   LE REMBOURRAGE DU 10.09 RESTE, et ce n est pas un doublon : il donne sa
+   respiration au texte, il ne porte plus la loi tout seul. Si le contenu
+   maigrit encore, le jeton tient.
+   ============================================================ */
+@media screen and (max-width:620px){
+ .tbl .vw-ma-zeile>td{height:var(--tap)}
+}
+/* ---- fin UNE LOI ENONCEE EN ARITHMETIQUE ---- */
 `;
