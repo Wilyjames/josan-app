@@ -16227,6 +16227,15 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
  .tut-leiste{padding:calc(var(--sp-1) + env(safe-area-inset-top,0px)) var(--sp-3) var(--sp-1)}
  .tut-leiste-t{font-size:var(--fs-xs)}
 }
+/* 02.10.2026 · Wortlaut 373 : « QUAND ON BEENDEN LE TUTORIEL, CA BEUGUE ». Mesuré
+   au navigateur : le bandeau d exercice (z 9500) passait SOUS le voile (9600)
+   et sous la carte du lecteur (9610) ; le clic sur « Beenden » tombait sur la
+   carte ou le voile, et rien ne se quittait. Le bandeau monte au-dessus d eux,
+   sous la feuille d accueil (9620) ; il tient sur une ligne ; et une carte
+   posee en haut commence sous lui. */
+.tut-leiste{z-index:9615;flex-wrap:nowrap}
+.tut-leiste-t{min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+body:has(.tut-leiste) .tut-karte-oben{top:calc(60px + env(safe-area-inset-top,0px))}
 /* ---- fin TUTORIAL ---- */
 
 /* == LOT-F-M == la liste des travaux et le retour sous une reponse (02.10.2026)
