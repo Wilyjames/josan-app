@@ -16247,18 +16247,27 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
 /* 3 . un paragraphe ne vit pas sous le plancher de lecture. */
 .uke-fiche{font-size:var(--fs-sm)}
 
-@media (max-width:430px){
- /* 1 . deux colonnes plutot qu une, parce que le cadre les porte. */
- .uke-fakten{grid-template-columns:repeat(auto-fit,minmax(148px,1fr))}
- .uke-angebot{grid-template-columns:repeat(auto-fit,minmax(148px,1fr))}
- /* 1 bis . ET LA MESURE A REFUSE LA PREMIERE VERSION, ce qui est le but d un
-    critere. En deux colonnes, la cellule fait 159 px et la mention
-    " Wirtschaftlichkeitsgrenze: 24,87 EUR pro Nacht " porte un mot de 159 px
-    a lui seul : le rembourrage de la mention en laissait 135, et le mot se
-    serait coupe en son milieu. Ce n est pas la grille qui est fausse, c est
-    cette cellule-la qui ne tient pas en demi-largeur. Elle prend donc la
-    rangee entiere, et les autres faits gardent leurs deux colonnes. */
- .uke-fakten>div:has(.hint){grid-column:1 / -1}
-}
+/* 1 . LES DEUX COLONNES SONT RETIREES, ET LA MESURE RESTE POSEE ICI.
+   J avais mis .uke-fakten et .uke-angebot en deux colonnes sous 430 px. Le
+   banc f2-unterkunft-entscheidung-rendu, epreuve ⑦, exige UNE colonne a
+   375 px : c est une decision de la fenetre qui tient ce module, pas un
+   oubli. Je ne passe pas devant une decision d une autre fenetre, et je ne
+   touche surtout pas a son banc pour faire passer la mienne.
+
+   CE QUE LA MESURE DIT, pour que la question se tranche sur des chiffres et
+   non sur un gout. A 375 px, l onglet Entscheidung rend 66 309 px de haut,
+   quatre-vingt-un ecrans, vingt-deux cas de 3 444 px. Dans un cas :
+     .uke-fakten   1 050 px pour huit faits
+     .uke-angebot  1 025 px pour quatorze champs
+   soit 2 075 px sur 3 444, SOIXANTE POUR CENT du cas, parce que les deux
+   grilles retombent a une colonne. En deux colonnes de 148 px le cas tombait
+   a 2 908 px et l onglet a 57 693, les quatre criteres restant a zero (une
+   seule cellule demandait la rangee entiere, celle qui porte la mention
+   " Wirtschaftlichkeitsgrenze: 24,87 EUR pro Nacht ", dont un mot fait 159 px
+   a lui seul).
+
+   A la fenetre du module et a Wilfrid de dire si quatre-vingt-un ecrans valent
+   mieux que soixante et onze. Si la reponse est oui, ces lignes restent
+   mortes et la mesure explique pourquoi. */
 /* ---- fin UK bis UNTERKUNFT ---- */
 `;
