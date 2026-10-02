@@ -16,7 +16,7 @@ export default {
     "Die Lücke ist der Teil des Abstands, den noch niemand erklärt hat.": "La lacune est la part de l'écart que personne n'a encore expliquée.",
     "Darunter stehen die Beiträge: benannte Ursachen mit ihrem Betrag.": "En dessous figurent les contributions : des causes nommées avec leur montant.",
     "Was keine Ursache hat, bleibt sichtbar. Eine Lücke verschwindet nicht, weil man sie nicht benennt.": "Ce qui n'a pas de cause reste visible. Une lacune ne disparaît pas parce qu'on ne la nomme pas.",
-    "Du schlägst eine Ursache vor; eintragen tut sie erst ein Mensch, der zustimmt.": "Tu proposes une cause ; seul un humain qui donne son accord l'inscrit.",
+    "Du schlägst eine Ursache vor; eintragen tut sie erst ein Mensch, der zustimmt.": "Tu proposes une cause ; seul un être humain qui donne son accord l'inscrit.",
     "Der Vergleich stellt zwei Baustellen nebeneinander.": "La comparaison met deux chantiers côte à côte.",
     "Wähle, worauf du beziehst — zwei Baustellen verschiedener Größe vergleichen sich nicht roh.": "Choisis le dénominateur — deux chantiers de tailles différentes ne se comparent pas bruts.",
     "Fehlt einer Seite ihre Zahl, sagt der Schirm es, statt eine Null zu vergleichen.": "Si un côté n'a pas son chiffre, l'écran le dit au lieu de comparer un zéro.",

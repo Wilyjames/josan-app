@@ -139,17 +139,33 @@ export function ohnePersonLesen(r) {
     for (const f of nichtBerechnet(k, ["km", "naechte"]) || []) fehlende.add(f);
   }
 
+  // LES TROIS CAS DES MINUTES, et ils ne se disent pas du même mot :
+  //  · personne n'a repris de poste : il n'y a AUCUNE mesure de coût à faire,
+  //    et `null` le dit. Un `0` se lirait « reprendre ces postes ne coûte
+  //    rien », ce qui est faux : rien n'a été repris.
+  //  · des postes repris, tous avec leur horaire : la somme, et `vollstaendig`.
+  //  · des postes repris dont aucun horaire ne se lit : `null` encore, parce
+  //    qu'une somme de rien vaut zéro et que zéro serait un mensonge.
+  // Un total PARTIEL (certains horaires lus, d'autres non) se rend tel quel,
+  // avec `ohneUhrzeit` et `vollstaendig: false` pour le qualifier : c'est la
+  // convention de la maison, celle de `stundenJePerson`.
+  const keineMessung = uebernommen === 0 || (ohneUhrzeit > 0 && minuten === 0);
+
   return {
     art, gemessen: true, quelle: QUELLE[art],
     ohne: txt(r.ohne) || null,
     posten, uebernommen, offen, ohneFunktion,
-    minuten: ohneUhrzeit && !minuten ? null : minuten,
+    minuten: keineMessung ? null : minuten,
     ohneUhrzeit,
     // COMPLET veut dire : tout poste repris a son horaire, et rien n'est resté
     // sans fonction. Un poste ouvert ne rend PAS la mesure incomplète : c'est
     // un résultat, et un résultat franc.
     vollstaendig: ohneUhrzeit === 0 && ohneFunktion === 0,
-    nichtBerechnet: [...fehlende].sort(),
+    // ET ICI AUSSI, `null` N'EST PAS UNE LISTE VIDE. Personne n'ayant repris
+    // de poste, il n'y a aucun coût à calculer : une liste vide se lirait
+    // « tout est calculé », alors que rien ne l'a été. C'est la règle que ce
+    // module existe pour tenir ; elle vaut d'abord contre lui-même.
+    nichtBerechnet: uebernommen === 0 ? null : [...fehlende].sort(),
   };
 }
 

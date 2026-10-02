@@ -108,6 +108,38 @@ describe("K · ouvert et sans fonction sont deux manques différents", () => {
       zeilen: [offeneZeile()], zahl: { uebernommen: 0, offen: 3, ohneFunktion: 0 } });
     expect(satzSchluessel(r)).toBe("simulation.ohne_person.niemand");
   });
+
+  it("personne ne reprend rien : il n'y a AUCUNE mesure de coût, et pas un zéro", () => {
+    // LA REGLE QUE CE MODULE EXISTE POUR TENIR, APPLIQUEE A LUI-MEME.
+    // `minuten: 0` se lirait « reprendre ces postes ne coute rien », et
+    // `nichtBerechnet: []` se lirait « tout est calcule ». Les deux seraient
+    // faux de la meme facon : rien n'a ete repris, donc rien n'a ete mesure.
+    const r = ohnePersonLesen({ gemessen: true, ohne: "Adel Muster", posten: 3,
+      zeilen: [offeneZeile()], zahl: { uebernommen: 0, offen: 3, ohneFunktion: 0 } });
+    expect(r.minuten, "zero minute annoncee alors que rien n'a ete repris").toBe(null);
+    expect(r.nichtBerechnet, "une liste vide se lirait « tout est calcule »").toBe(null);
+  });
+
+  it("des postes repris dont AUCUN horaire ne se lit : null, jamais zéro", () => {
+    const r = ohnePersonLesen({ gemessen: true, ohne: "Adel Muster", posten: 2,
+      zeilen: [reprise("Stefan Beispiel", null, 1, 0), reprise("Nina Beispiel", null, 1, 0)],
+      zahl: { uebernommen: 2, offen: 0, ohneFunktion: 0 } });
+    expect(r.minuten, "une somme de rien rendue comme zero heure").toBe(null);
+    expect(r.ohneUhrzeit).toBe(2);
+    expect(r.vollstaendig).toBe(false);
+  });
+
+  it("un total PARTIEL se rend tel quel, qualifié par ohneUhrzeit", () => {
+    // La convention de la maison, celle de `stundenJePerson` : ce qui a été lu
+    // se rend, et le compteur dit ce qui ne l'a pas été. Rendre `null` ici
+    // jetterait une mesure vraie.
+    const r = ohnePersonLesen({ gemessen: true, ohne: "Adel Muster", posten: 2,
+      zeilen: [reprise("Stefan Beispiel", 480, 1, 0), reprise("Nina Beispiel", null, 1, 0)],
+      zahl: { uebernommen: 2, offen: 0, ohneFunktion: 0 } });
+    expect(r.minuten).toBe(480);
+    expect(r.ohneUhrzeit).toBe(1);
+    expect(r.vollstaendig).toBe(false);
+  });
 });
 
 describe("K · zéro poste libéré n'est pas « tout est repris »", () => {
