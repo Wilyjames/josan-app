@@ -95,6 +95,7 @@ function weltAC23(zusatz = {}) {
     materialNichtBereit: [],
     unterkunftFehlt: [],
     fahrtNachPlanaenderung: [],
+    lohnIstAbweichung: [],
     berichtKritisch: [],
     todosBlockiert: [],
     // 30.09.2026 · E4 — LA SEIZIÈME SOURCE. « Un monde entièrement mesuré »
@@ -193,10 +194,14 @@ describe("① la file reprend les huit sortes d'eskalationen et ferme les huit m
   // Fahrgemeinschaft ouvre UNE règle (`fahrt_nach_planaenderung`), et elle
   // nomme SA question : « le covoiturage colle-t-il encore au plan ? », que
   // `unterkunft_fehlt` ne pose pas : un lit n est pas une place en voiture.
-  it("vingt-huit règles, pas une de plus, pas une de moins", () => {
-    expect(ENTSCHEIDUNG_REGELN.length).toBe(28);
+  // Puis VINGT-NEUF : la ligne du compas du Lohn (`lohn_ist_abweichung`) pose
+  // « l heure réelle confirmée est-elle décomptée ? », avant que la règle du
+  // décompte non vu ne prenne le relais.
+  it("vingt-neuf règles, pas une de plus, pas une de moins", () => {
+    expect(ENTSCHEIDUNG_REGELN.length).toBe(29);
     const codes = ENTSCHEIDUNG_REGELN.map((r) => r.regel);
-    expect(new Set(codes).size, "deux règles portent le même code").toBe(28);
+    expect(new Set(codes).size, "deux règles portent le même code").toBe(29);
+    expect(codes, "la règle du Lohn manque").toContain("lohn_ist_abweichung");
     expect(codes, "la règle de la Fahrgemeinschaft manque").toContain("fahrt_nach_planaenderung");
     expect(codes, "la règle de la veille du Datencenter manque").toContain("dokument_auffaelligkeit");
     expect(ENTSCHEIDUNG_REGELN.filter((r) => r.herkunft === "datencenter-k3").map((r) => r.regel))
@@ -353,9 +358,9 @@ describe("② une source muette dit « nicht gemessen », jamais zéro", () => {
     expect(quelleLesen([]).art).toBe("liste");
   });
 
-  it("un monde vide rend VINGT-HUIT « nicht gemessen », et aucun fait", () => {
+  it("un monde vide rend VINGT-NEUF « nicht gemessen », et aucun fait", () => {
     const f = entscheidungen({ jetzt: JETZT });
-    expect(f.length).toBe(28);
+    expect(f.length).toBe(29);
     expect(f.every((e) => e.nichtGemessen)).toBe(true);
     expect(f.every((e) => e.anzahl === null)).toBe(true);
     for (const e of f) expect(e.text).toContain(NICHT_GEMESSEN);

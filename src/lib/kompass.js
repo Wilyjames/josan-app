@@ -95,6 +95,7 @@ export const ABSCHLUSS_BEDINGUNG = Object.freeze({
   // 02.10.2026 · SMART v1 §5 : le fait se ferme quand le covoiturage colle de
   // nouveau au plan, jamais par un clic. Le geste qui y mène est celui du
   // module : adapter les places et le point de rendez-vous.
+  lohn_ist_abweichung: "Die Abweichung ist im Lohn abgerechnet: der Zeitbefund trägt einen gültigen Abrechnungseintrag.",
   fahrt_nach_planaenderung: "Die Fahrgemeinschaft passt wieder zum Plan: wer mitfährt, ist an diesem Tag auf dieser Baustelle eingeplant.",
   bericht_kritisch: "Der kritische Bericht ist bearbeitet.",
   aufgabe_blockiert: "Die Blockade ist entschieden: die Aufgabe läuft wieder oder sie ist beendet.",
@@ -168,6 +169,9 @@ export const KOMPASS_SCHWERPUNKT = Object.freeze({
   //  huit, et celle-ci dit : « Place et point de rendez-vous à réexaminer
   //  après le remplacement ».
   fahrgemeinschaft: ["fahrt_nach_planaenderung"],
+  // 02.10.2026 · SMART v1 §5 : « Écart d heures réel à examiner lorsqu il
+  //  existe, avec ses justificatifs. »
+  lohn: ["lohn_ist_abweichung"],
   // 01.10.2026 · QM3 — LA TETE DE LISTE DU QUALITAETSMANAGEMENT. Sa matiere
   //  vient du concept, dans l ordre de ses Aufgaben : l efficacite d une
   //  mesure (5), puis la mesure en retard (5), puis les prerequis d une
@@ -189,6 +193,8 @@ export const KOMPASS_HEIMAT = Object.freeze({
   master: "gfcockpit",
   // 02.10.2026 · SMART v1 §5 : l écran par lequel ce profil ENTRE (DROLE_START).
   fahrgemeinschaft: "fahrgemeinschaft",
+  // 02.10.2026 · SMART v1 §5 : la paie calculée, l écran par lequel le Lohn ENTRE.
+  lohn: "lohnauto",
   // 01.10.2026 · QM3 — LE QUINZIÈME PROFIL AVAIT DES FAITS ET PAS DE KOMPASS.
   //  Mesuré le jour où Wilfrid a demandé si tout avait été appliqué : la file
   //  produisait SEIZE faits pour le Qualitätsmanagement, et il était le seul

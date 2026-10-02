@@ -1,6 +1,15 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 02.10.2026 - concept SMART v1, §5 : la ligne du compas du Lohn
+    "Ist-Stunden weichen vom Plan ab": "Les heures réelles s'écartent du planning",
+    "Bestätigte Ist-Zeiten weichen über die Toleranz hinaus vom Plan ab und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.": "Des heures réelles confirmées s'écartent du planning au-delà de la tolérance et ne sont pas encore décomptées en paie. Les justificatifs sont dans le relevé d'heures.",
+    "Mehr Ist-Stunden als geplant": "Plus d'heures réelles que prévu",
+    "Bestätigte Ist-Zeiten liegen über die Toleranz hinaus über dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.": "Des heures réelles confirmées dépassent le planning au-delà de la tolérance et ne sont pas encore décomptées en paie. Les justificatifs sont dans le relevé d'heures.",
+    "Weniger Ist-Stunden als geplant": "Moins d'heures réelles que prévu",
+    "Bestätigte Ist-Zeiten liegen über die Toleranz hinaus unter dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.": "Des heures réelles confirmées restent sous le planning au-delà de la tolérance et ne sont pas encore décomptées en paie. Les justificatifs sont dans le relevé d'heures.",
+    "Die Abweichung ist im Lohn abgerechnet: der Zeitbefund trägt einen gültigen Abrechnungseintrag.": "L'écart est décompté en paie : le relevé d'heures porte un décompte valable.",
+    "Ist-Stunden, die vom Plan abweichen": "Heures réelles qui s'écartent du planning",
     // 02.10.2026 - concept SMART v1, §5 et §6 : la Fahrgemeinschaft dans le compas et dans la chaîne de remplacement
     "Fahrgemeinschaft nach Planänderung prüfen": "Revoir le covoiturage après un changement de planning",
     "Jemand aus dieser Fahrgemeinschaft ist an diesem Tag nicht mehr auf dieser Baustelle eingeplant. Platz und Treffpunkt sind neu zu prüfen.": "Une personne de ce covoiturage n'est plus planifiée sur ce chantier ce jour-là. La place et le point de rendez-vous sont à revoir.",
@@ -11611,6 +11620,15 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 02.10.2026 - concept SMART v1, §5 : la ligne du compas du Lohn
+    "Ist-Stunden weichen vom Plan ab": "Actual hours differ from the schedule",
+    "Bestätigte Ist-Zeiten weichen über die Toleranz hinaus vom Plan ab und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.": "Confirmed actual times differ from the schedule beyond the tolerance and have not yet been settled in payroll. The evidence is in the time record.",
+    "Mehr Ist-Stunden als geplant": "More actual hours than scheduled",
+    "Bestätigte Ist-Zeiten liegen über die Toleranz hinaus über dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.": "Confirmed actual times exceed the schedule beyond the tolerance and have not yet been settled in payroll. The evidence is in the time record.",
+    "Weniger Ist-Stunden als geplant": "Fewer actual hours than scheduled",
+    "Bestätigte Ist-Zeiten liegen über die Toleranz hinaus unter dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.": "Confirmed actual times fall short of the schedule beyond the tolerance and have not yet been settled in payroll. The evidence is in the time record.",
+    "Die Abweichung ist im Lohn abgerechnet: der Zeitbefund trägt einen gültigen Abrechnungseintrag.": "The difference is settled in payroll: the time record carries a valid settlement entry.",
+    "Ist-Stunden, die vom Plan abweichen": "Actual hours that differ from the schedule",
     // 02.10.2026 - concept SMART v1, §5 et §6 : la Fahrgemeinschaft dans le compas et dans la chaîne de remplacement
     "Fahrgemeinschaft nach Planänderung prüfen": "Review the carpool after a schedule change",
     "Jemand aus dieser Fahrgemeinschaft ist an diesem Tag nicht mehr auf dieser Baustelle eingeplant. Platz und Treffpunkt sind neu zu prüfen.": "Someone in this carpool is no longer scheduled on this site that day. The seat and the meeting point need to be reviewed.",
@@ -23200,6 +23218,15 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 02.10.2026 - concept SMART v1, §5 : la ligne du compas du Lohn
+    "Ist-Stunden weichen vom Plan ab": "Gerçek saatler plandan farklı",
+    "Bestätigte Ist-Zeiten weichen über die Toleranz hinaus vom Plan ab und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.": "Onaylanmış gerçek saatler toleransın ötesinde plandan farklı ve bordroda henüz hesaplanmadı. Belgeler zaman kaydında.",
+    "Mehr Ist-Stunden als geplant": "Planlanandan fazla gerçek saat",
+    "Bestätigte Ist-Zeiten liegen über die Toleranz hinaus über dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.": "Onaylanmış gerçek saatler toleransın ötesinde planın üzerinde ve bordroda henüz hesaplanmadı. Belgeler zaman kaydında.",
+    "Weniger Ist-Stunden als geplant": "Planlanandan az gerçek saat",
+    "Bestätigte Ist-Zeiten liegen über die Toleranz hinaus unter dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.": "Onaylanmış gerçek saatler toleransın ötesinde planın altında ve bordroda henüz hesaplanmadı. Belgeler zaman kaydında.",
+    "Die Abweichung ist im Lohn abgerechnet: der Zeitbefund trägt einen gültigen Abrechnungseintrag.": "Fark bordroda hesaplandı: zaman kaydı geçerli bir hesap kaydı taşıyor.",
+    "Ist-Stunden, die vom Plan abweichen": "Plandan farklı gerçek saatler",
     // 02.10.2026 - concept SMART v1, §5 et §6 : la Fahrgemeinschaft dans le compas et dans la chaîne de remplacement
     "Fahrgemeinschaft nach Planänderung prüfen": "Plan değişikliğinden sonra araç paylaşımını kontrol et",
     "Jemand aus dieser Fahrgemeinschaft ist an diesem Tag nicht mehr auf dieser Baustelle eingeplant. Platz und Treffpunkt sind neu zu prüfen.": "Bu araç paylaşımındaki biri o gün artık bu şantiyede planlanmış değil. Yer ve buluşma noktası yeniden kontrol edilmeli.",
@@ -34790,6 +34817,15 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 02.10.2026 - concept SMART v1, §5 : la ligne du compas du Lohn
+    "Ist-Stunden weichen vom Plan ab": "Rzeczywiste godziny odbiegają od planu",
+    "Bestätigte Ist-Zeiten weichen über die Toleranz hinaus vom Plan ab und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.": "Potwierdzone rzeczywiste godziny odbiegają od planu ponad tolerancję i nie zostały jeszcze rozliczone w płacach. Dowody są w ewidencji czasu.",
+    "Mehr Ist-Stunden als geplant": "Więcej rzeczywistych godzin niż w planie",
+    "Bestätigte Ist-Zeiten liegen über die Toleranz hinaus über dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.": "Potwierdzone rzeczywiste godziny przekraczają plan ponad tolerancję i nie zostały jeszcze rozliczone w płacach. Dowody są w ewidencji czasu.",
+    "Weniger Ist-Stunden als geplant": "Mniej rzeczywistych godzin niż w planie",
+    "Bestätigte Ist-Zeiten liegen über die Toleranz hinaus unter dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.": "Potwierdzone rzeczywiste godziny są poniżej planu ponad tolerancję i nie zostały jeszcze rozliczone w płacach. Dowody są w ewidencji czasu.",
+    "Die Abweichung ist im Lohn abgerechnet: der Zeitbefund trägt einen gültigen Abrechnungseintrag.": "Różnica jest rozliczona w płacach: ewidencja czasu ma ważny wpis rozliczenia.",
+    "Ist-Stunden, die vom Plan abweichen": "Rzeczywiste godziny odbiegające od planu",
     // 02.10.2026 - concept SMART v1, §5 et §6 : la Fahrgemeinschaft dans le compas et dans la chaîne de remplacement
     "Fahrgemeinschaft nach Planänderung prüfen": "Sprawdź wspólny przejazd po zmianie planu",
     "Jemand aus dieser Fahrgemeinschaft ist an diesem Tag nicht mehr auf dieser Baustelle eingeplant. Platz und Treffpunkt sind neu zu prüfen.": "Ktoś z tego wspólnego przejazdu nie jest już zaplanowany na tej budowie tego dnia. Miejsce i punkt spotkania trzeba sprawdzić na nowo.",
@@ -46386,6 +46422,15 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 02.10.2026 - concept SMART v1, §5 : la ligne du compas du Lohn
+    "Ist-Stunden weichen vom Plan ab": "Orele reale diferă de plan",
+    "Bestätigte Ist-Zeiten weichen über die Toleranz hinaus vom Plan ab und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.": "Orele reale confirmate diferă de plan peste toleranță și nu sunt încă decontate la salarizare. Dovezile sunt în fișa de timp.",
+    "Mehr Ist-Stunden als geplant": "Mai multe ore reale decât planificat",
+    "Bestätigte Ist-Zeiten liegen über die Toleranz hinaus über dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.": "Orele reale confirmate depășesc planul peste toleranță și nu sunt încă decontate la salarizare. Dovezile sunt în fișa de timp.",
+    "Weniger Ist-Stunden als geplant": "Mai puține ore reale decât planificat",
+    "Bestätigte Ist-Zeiten liegen über die Toleranz hinaus unter dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.": "Orele reale confirmate sunt sub plan peste toleranță și nu sunt încă decontate la salarizare. Dovezile sunt în fișa de timp.",
+    "Die Abweichung ist im Lohn abgerechnet: der Zeitbefund trägt einen gültigen Abrechnungseintrag.": "Diferența este decontată la salarizare: fișa de timp are o înregistrare de decont valabilă.",
+    "Ist-Stunden, die vom Plan abweichen": "Ore reale care diferă de plan",
     // 02.10.2026 - concept SMART v1, §5 et §6 : la Fahrgemeinschaft dans le compas et dans la chaîne de remplacement
     "Fahrgemeinschaft nach Planänderung prüfen": "Verifică transportul în comun după o schimbare a planului",
     "Jemand aus dieser Fahrgemeinschaft ist an diesem Tag nicht mehr auf dieser Baustelle eingeplant. Platz und Treffpunkt sind neu zu prüfen.": "Cineva din acest transport în comun nu mai este planificat pe acest șantier în ziua respectivă. Locul și punctul de întâlnire trebuie reverificate.",

@@ -415,7 +415,7 @@ import { ZEITBEFUND_KEY } from "../modules/zeitbefund/logic.js";
 // la Zeiterfassung, qui tient déjà ses Zeitbefunde composés ; ce fichier n'a
 // besoin que de la FORME que la file unique sait lire.
 import { entscheidungsQuelleAbrechnung,
-  wochenMitAbrechnung } from "../modules/zeitbefund/abrechnung.js";
+  wochenMitAbrechnung, istAbweichungFuerLohn } from "../modules/zeitbefund/abrechnung.js";
 import { zeitbefundAus } from "../modules/zeitbefund/adapter.js";
 import { abwesenheitsImpakt, schichtAenderungsImpakt } from "../lib/impakt.js";
 // n°92 : la démo respecte TOUTES les fonctionnalités — seeds des modules
@@ -2314,6 +2314,26 @@ export default function App({account,onSignOut}={}){
     return entscheidungsQuelleAbrechnung(befunde);
   },[zeitbefunde,data&&data.weeks,anwesen,ist,durchfuehrung,antraege,conf2]);
   // ============================================================
+  //  02.10.2026 · SMART v1 §5 — LA LIGNE DU COMPAS DU LOHN. « Écart d heures
+  //  réel à examiner lorsqu il existe, avec ses justificatifs. » La règle de
+  //  l écart vit dans `istAbweichungFuerLohn` (zeitbefund/abrechnung.js) ; ici
+  //  on ne fait que choisir les semaines à composer, et seulement celles qui
+  //  portent une heure réelle CONFIRMÉE : les autres ne peuvent rien rendre
+  //  ([[tout-en-fonction-de-la-ram]]). Le sidecar des décomptes non lu rend
+  //  `null` : sans lui on ne sait pas si le Lohn a déjà décompté.
+  // ============================================================
+  const lohnIstAbweichung=useMemo(()=>{
+    if(ist==null||zeitbefunde==null)return null;
+    const wochen=(data&&data.weeks)||null;
+    if(wochen==null)return null;
+    const befunde=[];
+    for(const w of wochen){
+      if(!w||!weekEinsaetze(w).some(e=>e&&ist[e.id]&&clean(ist[e.id].st)==="ok"))continue;
+      befunde.push(...zeitbefundAus({anwesen,ist,durchfuehrung,antraege,conf:conf2,
+        week:w,zusatz:zeitbefunde}));}
+    return istAbweichungFuerLohn(befunde,{toleranz:(data&&data.stammdaten&&data.stammdaten.istToleranz)||15});
+  },[zeitbefunde,data&&data.weeks,data&&data.stammdaten,anwesen,ist,durchfuehrung,antraege,conf2]);
+  // ============================================================
   //  13.08 · DÉFAUT n°131 — « ELLE EXISTE DÉJÀ », ET C'ÉTAIT FAUX.
   //
   //  TEST 9 (planification longue durée) demande d'aller jusqu'à cent ans.
@@ -2798,7 +2818,9 @@ export default function App({account,onSignOut}={}){
     // seule fois ici. Elle descend jusqu'au compteur du menu ET jusqu'à
     // GfCockpit : deux lecteurs, un seul calcul, donc jamais deux comptes du
     // même écart.
-    lohnAbrechnungUngesehen};
+    lohnAbrechnungUngesehen,
+    // 02.10.2026 · SMART v1 §5 : la ligne du compas du Lohn, même chemin.
+    lohnIstAbweichung};
 
   setActiveLang((screen==="ma"&&session?.name)
     // n°322 : la LANGUE de l'homme se perdait sur une espace — il lisait son
@@ -4133,6 +4155,9 @@ function Dispo(props){
     // et la file écrit « nicht gemessen » — c'est `undefined` qui ferait
     // disparaître l'entrée sans un mot.
     lohnAbrechnungUngesehen:props.lohnAbrechnungUngesehen,
+    // 02.10.2026 · SMART v1 §5 — l écart d heures réel que le Lohn n a pas
+    // encore décompté. `null` traverse tel quel : « nicht gemessen ».
+    lohnIstAbweichung:props.lohnIstAbweichung,
     // 01.10.2026 · clause 305 (« les menus n'ont pas de notification ») — LA
     // SOURCE QUE LA RÈGLE `abwesenheit_offen` LISAIT ET QUE PERSONNE NE
     // PRODUISAIT : l'entrée Abwesenheiten portait un tiret permanent. Une
@@ -4161,7 +4186,7 @@ function Dispo(props){
     // pas lus : la file dit alors « nicht gemessen », jamais « rien à faire ».
     fahrtNachPlanaenderung:fahrtNachPlanaenderungListe({week,einsaetze:week?weekEinsaetze(week):null,
       fahrgemeinschaften:fgMenueQ.isSuccess&&Array.isArray(fgMenueQ.data)?fgMenueQ.data:null}),
-  }),[week,ub.laedt,ub.badge,lnOffen,props.lohnAbrechnungUngesehen,antraege,
+  }),[week,ub.laedt,ub.badge,lnOffen,props.lohnAbrechnungUngesehen,props.lohnIstAbweichung,antraege,
     anfragenMenue,ukMenueQ.isSuccess,ukMenueQ.data,fgMenueQ.isSuccess,fgMenueQ.data,data.stammdaten,lnMenue,nkMenue,matMenue]);
   const fileZaehler=useMemo(()=>zaehlerFuerMenue(drole,menueWelt),[drole,menueWelt]);
   const fileUnvollstaendig=useMemo(()=>zaehlerUnvollstaendig(drole,menueWelt),[drole,menueWelt]);

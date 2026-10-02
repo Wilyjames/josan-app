@@ -552,6 +552,62 @@ export function entscheidungsQuelleAbrechnung(zeitbefunde) {
 }
 
 // ------------------------------------------------------------
+//  02.10.2026 · CONCEPT SMART v1, §5 (Wortlaut 268, 290, 340) — LA LIGNE DU
+//  COMPAS QUE LE LOHN N AVAIT PAS.
+//
+//  « Écart d heures réel à examiner lorsqu il existe, avec ses justificatifs. »
+//
+//  CE QU EST UN ÉCART RÉEL, ET CE QUI N EN EST PAS UN. La maison tranche déjà :
+//  une heure saisie dans la tolérance passe seule en « ok » (`saveIst`,
+//  App.jsx) ; au-delà, elle reste « offen » jusqu à ce que l Einsatzleitung la
+//  confirme. Un écart RÉEL est donc une heure TRANCHÉE (`abgleich === "ok"`)
+//  qui s écarte du plan de PLUS que la tolérance des Stammdaten : elle entre
+//  au Lohn, et c est lui qui doit la regarder. Une heure encore « offen »
+//  n est pas à lui, elle est à l Einsatzleitung ; une heure dans la tolérance
+//  n est pas un écart.
+//
+//  LE FAIT SE FERME PAR LE DÉCOMPTE. Quand le Lohn a posé son décompte
+//  (`abrechnungVon`), l écart est examiné, et c est la règle d à côté,
+//  `lohn_abrechnung_ungesehen`, qui le porte aux trois regards. Aucun clic
+//  ne ferme celui-ci.
+//
+//  `null` entre, `null` sort ; une tolérance illisible rend `null` aussi :
+//  on ne compte pas un écart contre un seuil que l on ne connaît pas.
+// ------------------------------------------------------------
+export function istAbweichungFuerLohn(zeitbefunde, { toleranz = null } = {}) {
+  if (zeitbefunde == null) return null;
+  const tol = minutenZahl(toleranz);
+  if (tol == null) return null;
+  const out = [];
+  for (const zb of zeitbefunde) {
+    if (!zb || !zb.id) continue;
+    const ist = zb.ist || null;
+    if (!ist || istMarke(ist) !== IST_MARKE_OK || !clean(ist.von) || !clean(ist.bis)) continue;
+    const istMin = netMinutes(ist.von, ist.bis);
+    const planMin = minutenZahl(zb.plan && zb.plan.netto != null ? zb.plan.netto : ist.planNetto);
+    if (!(istMin > 0) || planMin == null) continue;
+    const d = istMin - planMin;
+    if (Math.abs(d) <= tol) continue;
+    if (abrechnungVon(zb)) continue;
+    const name = clean(zb.person && zb.person.name) || "";
+    out.push({
+      title: name,
+      baustelle: clean(zb.plan && zb.plan.baustelle) || "",
+      sid: zb.sid || "",
+      id: "ist_abweichung_" + zb.id,
+      tag: zb.tag || "",
+      person: name,
+      // Le sens de l écart choisit la phrase (`textJeStand`) ; les minutes
+      // vivent dans le Zeitbefund, pas dans une phrase.
+      stand: d > 0 ? "mehr" : "weniger",
+      minuten: d,
+      grund: "",
+    });
+  }
+  return out;
+}
+
+// ------------------------------------------------------------
 //  ⑩ LE POINT DE LECTURE UNIQUE — CE QUE LA PAIE REÇOIT.
 //
 //  Z3 a fait passer tous les lecteurs d'heures par `befundKarte#istFuer`

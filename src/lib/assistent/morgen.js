@@ -53,6 +53,8 @@ export const MORGEN_JE_PROFIL = Object.freeze({
     { wort: "Das Haus in fünf Zahlen", liest: [], fehlt: "Die fünf Zahlen des Hauses kommen aus der Statistik (wirtschaft.js), nicht aus der Warteschlange: sie sind kein Fakt, sondern eine Rechnung." },
   ],
   lohn: [
+    // 02.10.2026 · SMART v1 §5 : l écart réel avant le décompte, puis le décompte non vu.
+    { wort: "Ist-Stunden, die vom Plan abweichen", liest: ["lohn_ist_abweichung"] },
     { wort: "Abgerechnete Stunden, die niemand angesehen hat", liest: ["lohn_abrechnung_ungesehen"] },
     { wort: "Fertige Monate und offene Ist-Stunden", liest: [], fehlt: "Der Monatsabschluss kennt seinen Stand (abschluss.js), aber keine Regel der Warteschlange meldet « Monat bereit »." },
   ],

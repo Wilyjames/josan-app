@@ -407,6 +407,33 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
   {
     // ------------------------------------------------------------
     //  02.10.2026 · CONCEPT SMART v1, §5 (Wortlaut 268, 290, 340) — LA LIGNE
+    //  DU COMPAS QUE LE LOHN N AVAIT PAS. « Écart d heures réel à examiner
+    //  lorsqu il existe, avec ses justificatifs. » Une heure réelle CONFIRMÉE
+    //  qui dépasse la tolérance des Stammdaten et que le Lohn n a pas encore
+    //  décomptée (`istAbweichungFuerLohn`, zeitbefund/abrechnung.js). Le
+    //  décompte la ferme ; `lohn_abrechnung_ungesehen` prend alors le relais
+    //  pour les trois regards. Une seule règle par fait, chacune sa question.
+    // ------------------------------------------------------------
+    regel: "lohn_ist_abweichung", herkunft: "wortlaut-268",
+    quellen: ["lohnIstAbweichung"],
+    schwere: "orange", ic: "🕒", impakt: "geld", schicht: "befund",
+    ziel: "lohnmonat", besitzer: "lohn",
+    text: "Ist-Stunden weichen vom Plan ab",
+    ursache: "Bestätigte Ist-Zeiten weichen über die Toleranz hinaus vom Plan ab und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.",
+    textJeStand: {
+      mehr: {
+        text: "Mehr Ist-Stunden als geplant",
+        ursache: "Bestätigte Ist-Zeiten liegen über die Toleranz hinaus über dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.",
+      },
+      weniger: {
+        text: "Weniger Ist-Stunden als geplant",
+        ursache: "Bestätigte Ist-Zeiten liegen über die Toleranz hinaus unter dem Plan und sind im Lohn noch nicht abgerechnet. Die Belege liegen im Zeitbefund.",
+      },
+    },
+  },
+  {
+    // ------------------------------------------------------------
+    //  02.10.2026 · CONCEPT SMART v1, §5 (Wortlaut 268, 290, 340) — LA LIGNE
     //  DU COMPAS QUE LA FAHRGEMEINSCHAFT N AVAIT PAS. « Place et point de
     //  rendez-vous à réexaminer après le remplacement. » Le verdict vient de
     //  `fgAktualitaet`, relu par `fahrtNachPlanaenderungListe`
