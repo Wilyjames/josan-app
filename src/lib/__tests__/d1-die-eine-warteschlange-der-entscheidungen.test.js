@@ -94,6 +94,7 @@ function weltAC23(zusatz = {}) {
     abwesenheitOffen: [],
     materialNichtBereit: [],
     unterkunftFehlt: [],
+    fahrtNachPlanaenderung: [],
     berichtKritisch: [],
     todosBlockiert: [],
     // 30.09.2026 · E4 — LA SEIZIÈME SOURCE. « Un monde entièrement mesuré »
@@ -188,10 +189,15 @@ describe("① la file reprend les huit sortes d'eskalationen et ferme les huit m
   // « les documents sont-ils COHÉRENTS ? », que ni la couverture d'une
   // obligation ni la complétude d'un Rücklauf ne posent. Un doublon couvre très
   // bien une obligation, et c'est justement ce qui le rend invisible ailleurs.
-  it("vingt-sept règles, pas une de plus, pas une de moins", () => {
-    expect(ENTSCHEIDUNG_REGELN.length).toBe(27);
+  // 02.10.2026 · CONCEPT SMART v1, §5 : VINGT-HUIT. La ligne du compas de la
+  // Fahrgemeinschaft ouvre UNE règle (`fahrt_nach_planaenderung`), et elle
+  // nomme SA question : « le covoiturage colle-t-il encore au plan ? », que
+  // `unterkunft_fehlt` ne pose pas : un lit n est pas une place en voiture.
+  it("vingt-huit règles, pas une de plus, pas une de moins", () => {
+    expect(ENTSCHEIDUNG_REGELN.length).toBe(28);
     const codes = ENTSCHEIDUNG_REGELN.map((r) => r.regel);
-    expect(new Set(codes).size, "deux règles portent le même code").toBe(27);
+    expect(new Set(codes).size, "deux règles portent le même code").toBe(28);
+    expect(codes, "la règle de la Fahrgemeinschaft manque").toContain("fahrt_nach_planaenderung");
     expect(codes, "la règle de la veille du Datencenter manque").toContain("dokument_auffaelligkeit");
     expect(ENTSCHEIDUNG_REGELN.filter((r) => r.herkunft === "datencenter-k3").map((r) => r.regel))
       .toEqual(["dokument_auffaelligkeit"]);
@@ -347,9 +353,9 @@ describe("② une source muette dit « nicht gemessen », jamais zéro", () => {
     expect(quelleLesen([]).art).toBe("liste");
   });
 
-  it("un monde vide rend VINGT-SEPT « nicht gemessen », et aucun fait", () => {
+  it("un monde vide rend VINGT-HUIT « nicht gemessen », et aucun fait", () => {
     const f = entscheidungen({ jetzt: JETZT });
-    expect(f.length).toBe(27);
+    expect(f.length).toBe(28);
     expect(f.every((e) => e.nichtGemessen)).toBe(true);
     expect(f.every((e) => e.anzahl === null)).toBe(true);
     for (const e of f) expect(e.text).toContain(NICHT_GEMESSEN);

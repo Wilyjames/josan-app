@@ -92,6 +92,10 @@ export const ABSCHLUSS_BEDINGUNG = Object.freeze({
   // une personne, mais quand le Lager ou le chantier couvre la quantité.
   material_nicht_bereit: "Die Übergabe ist gebucht: eine Ausgabe an diese Person, für diese Ausrüstung, nach der Meldung. Bei einem Engpass aus dem Plan: Lager oder Baustelle decken die geplante Menge.",
   unterkunft_fehlt: "Für die geplante Schicht ist eine Unterkunft reserviert.",
+  // 02.10.2026 · SMART v1 §5 : le fait se ferme quand le covoiturage colle de
+  // nouveau au plan, jamais par un clic. Le geste qui y mène est celui du
+  // module : adapter les places et le point de rendez-vous.
+  fahrt_nach_planaenderung: "Die Fahrgemeinschaft passt wieder zum Plan: wer mitfährt, ist an diesem Tag auf dieser Baustelle eingeplant.",
   bericht_kritisch: "Der kritische Bericht ist bearbeitet.",
   aufgabe_blockiert: "Die Blockade ist entschieden: die Aufgabe läuft wieder oder sie ist beendet.",
   lohn_abrechnung_ungesehen: "Geschäftsführung, Teamleiter und Administrator haben die Abweichung alle drei als gesehen markiert.",
@@ -158,6 +162,12 @@ export const KOMPASS_SCHWERPUNKT = Object.freeze({
   master: ["bericht_kritisch", "pflicht_vor_einsatz", "nk_wirksamkeit_offen"],
   material: ["material_nicht_bereit"],
   unterkunft: ["unterkunft_fehlt"],
+  // 02.10.2026 · CONCEPT SMART v1, §5 — LA LIGNE QUE LA MISSION S4 NE
+  //  PORTAIT PAS. Elle avait borné ce tableau aux cinq lignes du §9 de l autre
+  //  concept ; le concept concret, qui fait foi (Wortlaut 274, 290), en donne
+  //  huit, et celle-ci dit : « Place et point de rendez-vous à réexaminer
+  //  après le remplacement ».
+  fahrgemeinschaft: ["fahrt_nach_planaenderung"],
   // 01.10.2026 · QM3 — LA TETE DE LISTE DU QUALITAETSMANAGEMENT. Sa matiere
   //  vient du concept, dans l ordre de ses Aufgaben : l efficacite d une
   //  mesure (5), puis la mesure en retard (5), puis les prerequis d une
@@ -177,6 +187,8 @@ export const KOMPASS_HEIMAT = Object.freeze({
   lnb: "ln", einsatzleiter: "unbest", verwaltung: "dokumente", fuhrpark: "fzliste",
   chefin: "gfcockpit", teamleiter: "koord", material: "material", unterkunft: "unterkunft",
   master: "gfcockpit",
+  // 02.10.2026 · SMART v1 §5 : l écran par lequel ce profil ENTRE (DROLE_START).
+  fahrgemeinschaft: "fahrgemeinschaft",
   // 01.10.2026 · QM3 — LE QUINZIÈME PROFIL AVAIT DES FAITS ET PAS DE KOMPASS.
   //  Mesuré le jour où Wilfrid a demandé si tout avait été appliqué : la file
   //  produisait SEIZE faits pour le Qualitätsmanagement, et il était le seul

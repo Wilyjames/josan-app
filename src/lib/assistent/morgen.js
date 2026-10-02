@@ -89,7 +89,9 @@ export const MORGEN_JE_PROFIL = Object.freeze({
     { wort: "Nichts aus der Warteschlange", liest: [], fehlt: "Freie Fahrzeuge, fehlende Protokolle und ablaufende Führerscheine haben keine Regel: der Fuhrpark meldet sie an seinen eigenen Schirmen." },
   ],
   fahrgemeinschaft: [
-    { wort: "Nichts aus der Warteschlange", liest: [], fehlt: "Abfahrten von morgen und Personen ohne Platz leben im Fahrgemeinschaftsmodul; keine Regel meldet sie." },
+    // 02.10.2026 · SMART v1 §5 : la ligne du compas de ce profil a sa règle.
+    { wort: "Fahrgemeinschaften nach Planänderung", liest: ["fahrt_nach_planaenderung"] },
+    { wort: "Abfahrten von morgen und Personen ohne Platz", liest: [], fehlt: "Abfahrten von morgen und Personen ohne Platz leben im Fahrgemeinschaftsmodul; keine Regel meldet sie." },
   ],
   statistiker: [
     { wort: "Nichts aus der Warteschlange", liest: [], fehlt: "Nicht zugeordnete Kosten und Plan-gegen-Ist sind Rechnungen der Statistik, keine Fakten." },

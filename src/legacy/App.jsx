@@ -372,7 +372,7 @@ import { kraftstoffRepository } from "../modules/kraftstoff/repository.js";
 // région Unterkunft et Kraftstoff (fenêtre 2), lus par `menueWelt`.
 import { kraftstoffOffenZahl, belegeFehlenZahl } from "../modules/kraftstoff/index.js";
 import { unterkunftFehltListe, UnterkunftWaechter } from "../modules/unterkunft/index.js";
-import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, maFgStatusAm, kraftstoffKonflikte, rolleAufTagen, FG_PROBLEM_EMPFAENGER } from "../modules/fahrgemeinschaft/index.js";
+import { fahrgemeinschaftenRepository, fgProblemRepository, fgVorschlagRepository, maFgStatusAm, fahrtNachPlanaenderungListe, kraftstoffKonflikte, rolleAufTagen, FG_PROBLEM_EMPFAENGER } from "../modules/fahrgemeinschaft/index.js";
 import { schichtBereitschaft, BEREITSCHAFT_FARBE, BEREITSCHAFT_WORT } from "../lib/bereitschaft.js";
 // §5.2 : ce qui est PRÊT avant la Schicht, ce qui est COMPLET après.
 import { abschlussAmpel, AMPEL_FARBE, AMPEL_WORT, ISTZEIT_PFLICHT_AB } from "../modules/durchfuehrung/abschluss.js";
@@ -4109,6 +4109,9 @@ function Dispo(props){
   const nkMenue=useNkQuellen();
   const matMenue=useMaterialMenueQuellen(data?data.weeks:null);
   const ukMenueQ=useQuery({queryKey:UNTERKUNFT_QK,queryFn:()=>unterkunftRepository.liste()});
+  // 02.10.2026 · SMART v1 §5 — les covoiturages confirmés, la MÊME clé que les
+  // trois autres lecteurs de la coque : un seul cache, une seule vérité.
+  const fgMenueQ=useQuery({queryKey:["fahrgemeinschaft","bestaetigt"],queryFn:()=>fahrgemeinschaftenRepository.liste()});
   const ltMenueQ=useQuery({queryKey:["kraftstoff","leitstand"],queryFn:()=>kraftstoffRepository.leitstand()});
   // `useLeitstand` rend `q.data || {anfragen:[]}` : ce repli transforme une
   // liste NON LUE en zéro mesuré. On lit donc le succès de la requête.
@@ -4153,8 +4156,13 @@ function Dispo(props){
       unterkuenfte:ukMenueQ.isSuccess?ukMenueQ.data:null,
       baustellenAdr:(data.stammdaten&&data.stammdaten.baustellenAdr)||null,
       regeln:null,startVon:startVonMenue}),
+    // 02.10.2026 · SMART v1 §5 — « Place et point de rendez-vous à réexaminer
+    // après le remplacement ». `undefined` tant que les covoiturages ne sont
+    // pas lus : la file dit alors « nicht gemessen », jamais « rien à faire ».
+    fahrtNachPlanaenderung:fahrtNachPlanaenderungListe({week,einsaetze:week?weekEinsaetze(week):null,
+      fahrgemeinschaften:fgMenueQ.isSuccess&&Array.isArray(fgMenueQ.data)?fgMenueQ.data:null}),
   }),[week,ub.laedt,ub.badge,lnOffen,props.lohnAbrechnungUngesehen,antraege,
-    anfragenMenue,ukMenueQ.isSuccess,ukMenueQ.data,data.stammdaten,lnMenue,nkMenue,matMenue]);
+    anfragenMenue,ukMenueQ.isSuccess,ukMenueQ.data,fgMenueQ.isSuccess,fgMenueQ.data,data.stammdaten,lnMenue,nkMenue,matMenue]);
   const fileZaehler=useMemo(()=>zaehlerFuerMenue(drole,menueWelt),[drole,menueWelt]);
   const fileUnvollstaendig=useMemo(()=>zaehlerUnvollstaendig(drole,menueWelt),[drole,menueWelt]);
   // Les badges d'avant, sous forme de table : la file a le dernier mot là où

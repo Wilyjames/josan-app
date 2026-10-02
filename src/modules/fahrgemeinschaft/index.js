@@ -17,4 +17,6 @@ export {
   nochGeplantNamen, fgStornoWirkung, stornoBetroffeneFgs, FG_STORNO_WIRKUNG,
   fahrtStornoWirkung, fahrtenOhneSchicht,
 } from "./logic.js";
+// 02.10.2026 · SMART v1 §5 — la source `fahrtNachPlanaenderung` de la file des décisions.
+export { fahrtNachPlanaenderungListe, FG_LEBENDE_STATUS, FG_PLAN_MOTIFS } from "./menue.js";
 export { default as FahrgemeinschaftBereich } from "./components/FahrgemeinschaftBereich.jsx";

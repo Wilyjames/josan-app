@@ -77,9 +77,12 @@ describe("LOT G · UNIT — la dette se calcule, elle ne se recopie pas", () => 
       expect(avecDette.has(p), `${p} devrait être servi entièrement`).toBe(false);
   });
 
-  it("elle nomme les quatre postes qu'AUCUNE règle ne sert", () => {
+  // 02.10.2026 · SMART v1 §5 : la Fahrgemeinschaft sort de la dette entière.
+  // Sa première ligne lit `fahrt_nach_planaenderung` ; la seconde (départs de
+  // demain, personnes sans place) reste une dette, et elle le dit.
+  it("elle nomme les trois postes qu'AUCUNE règle ne sert", () => {
     const ganz = dette.filter((d) => d.ganz).map((d) => d.profil).sort();
-    expect(ganz).toEqual(["fahrgemeinschaft", "fuhrpark", "projektmanager", "statistiker"]);
+    expect(ganz).toEqual(["fuhrpark", "projektmanager", "statistiker"]);
   });
 
   it("et chaque ligne de la dette porte son motif", () => {

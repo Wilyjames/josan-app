@@ -164,6 +164,9 @@ export function schrittDefinition(d) {
     wirkung: txt(d.wirkung) || null,
     // Qui porte l'étape. `null` = l'acteur de la chaîne lui-même.
     traeger: txt(d.traeger) || null,
+    // Les AUTRES porteurs, quand une étape pose une tâche chez chacun (§6 :
+    // « traitement par les responsables compétents »). Vide pour les autres.
+    mitTraeger: Object.freeze(liste(d.mitTraeger).map(txt).filter(Boolean)),
     // Les préconditions, par CODE. Leur lecture vit dans l'exécuteur ; ici,
     // seules leurs identités sont déclarées, pour que la prévisualisation
     // puisse les nommer avant tout effet.
@@ -506,7 +509,7 @@ export function kettenVorschau(def, { darfBereich = null, sammelErlaubt = SAMMEL
     tor: s.tor, zielTor: s.zielTor, zielUnumkehrbar: s.zielUnumkehrbar, bereich: s.bereich,
     darf: typeof darfBereich === "function" ? !!darfBereich(s.bereich) : null,
     umkehrbar: s.umkehrbar, grundOhneUmkehr: s.grundOhneUmkehr,
-    traeger: s.traeger, zugewiesen: s.zugewiesen, kern: s.kern,
+    traeger: s.traeger, mitTraeger: [...(s.mitTraeger || [])], zugewiesen: s.zugewiesen, kern: s.kern,
     vorbedingungen: [...s.vorbedingungen],
     braucht_eigenes_ja: !frei.has(s.code),
   }));

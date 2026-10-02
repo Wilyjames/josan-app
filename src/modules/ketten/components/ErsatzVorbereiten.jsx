@@ -38,6 +38,7 @@
 //  « faux vert du pictogramme » a déjà coûté une revue).
 // ============================================================
 import { tt } from "../../../i18n.js";
+import { DROLE_LABEL } from "../../../lib/roles.js";
 // `KETTEN_SCHRITT_ANKER` n'est PAS importé ici, et c'est voulu : le juge du
 // registre des écrans lit les SOURCES et ne sait pas interpoler une constante.
 // L'ancre d'étape se pose donc en LITTÉRAL (`"kette.schritt-" + s.code`), et
@@ -203,7 +204,10 @@ export default function ErsatzVorbereiten({
                 {!!s.zielTor && (
                   <div className="kf-item-g">
                     {tt(SCHIRM_WORT.zielTor)}: {s.zielTor}
-                    {s.traeger ? " · " + tt(SCHIRM_WORT.traeger) + ": " + s.traeger : ""}
+                    {/* 02.10.2026 · le NOM du profil, pas son code (« unterkunft »
+                        s affichait tel quel), et chacun des porteurs. */}
+                    {s.traeger ? " · " + tt(SCHIRM_WORT.traeger) + ": "
+                      + [s.traeger, ...(s.mitTraeger || [])].map((r) => tt(DROLE_LABEL[r] || r)).join(", ") : ""}
                   </div>)}
                 {/* CE QUI NE SE DÉFAIT PAS, DIT AVANT LE OUI. */}
                 {!s.umkehrbar && !!s.grundOhneUmkehr && (

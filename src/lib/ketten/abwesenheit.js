@@ -152,6 +152,8 @@ export const ABWESENHEIT_KETTE = ketteDefinition({
       umkehrbar: true,
       zugewiesen: true,
       traeger: "unterkunft",
+      // 02.10.2026 · SMART v1 §5 et §6 : la place en voiture a SON responsable.
+      mitTraeger: ["fahrgemeinschaft"],
       vorbedingungen: ["plan_geschrieben"],
       bedingungCode: BEDINGUNG.unterkunft_geprueft,
     },

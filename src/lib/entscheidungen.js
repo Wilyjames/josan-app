@@ -405,6 +405,33 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     ursache: "Für die geplante Schicht ist keine Unterkunft reserviert.",
   },
   {
+    // ------------------------------------------------------------
+    //  02.10.2026 · CONCEPT SMART v1, §5 (Wortlaut 268, 290, 340) — LA LIGNE
+    //  DU COMPAS QUE LA FAHRGEMEINSCHAFT N AVAIT PAS. « Place et point de
+    //  rendez-vous à réexaminer après le remplacement. » Le verdict vient de
+    //  `fgAktualitaet`, relu par `fahrtNachPlanaenderungListe`
+    //  (fahrgemeinschaft/menue.js) : cette règle ne juge pas, elle nomme.
+    //  Un covoiturage par fait, et le fait se ferme seul quand le covoiturage
+    //  colle de nouveau au plan : aucun clic ne le ferme.
+    // ------------------------------------------------------------
+    regel: "fahrt_nach_planaenderung", herkunft: "wortlaut-268",
+    quellen: ["fahrtNachPlanaenderung"],
+    schwere: "orange", ic: "🚗", impakt: "termin", schicht: "plan",
+    ziel: "fahrgemeinschaft", besitzer: "fahrgemeinschaft",
+    text: "Fahrgemeinschaft nach Planänderung prüfen",
+    ursache: "Jemand aus dieser Fahrgemeinschaft ist an diesem Tag nicht mehr auf dieser Baustelle eingeplant. Platz und Treffpunkt sind neu zu prüfen.",
+    textJeStand: {
+      fahrer_weg: {
+        text: "Fahrgemeinschaft ohne Fahrer nach Planänderung",
+        ursache: "Der Fahrer dieser Fahrgemeinschaft ist an diesem Tag nicht mehr auf dieser Baustelle eingeplant. Die Mitfahrer brauchen einen neuen Fahrer oder einen anderen Platz.",
+      },
+      platz_frei: {
+        text: "Fahrgemeinschaft nach Planänderung prüfen",
+        ursache: "Jemand aus dieser Fahrgemeinschaft ist an diesem Tag nicht mehr auf dieser Baustelle eingeplant. Platz und Treffpunkt sind neu zu prüfen.",
+      },
+    },
+  },
+  {
     regel: "bericht_kritisch", herkunft: "lücke",
     quellen: ["berichtKritisch"],
     schwere: "rot", ic: "📣", impakt: "sicherheit", schicht: "befund",

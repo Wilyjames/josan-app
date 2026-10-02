@@ -32,7 +32,7 @@ export const WIRKUNG_WORT = Object.freeze({
   "kette.wirkung.bestaetigung_anfordern": "Eine Glocke fragt nach der Bestätigung. Die Antwort gibt die Person selbst.",
   "kette.wirkung.informationen": "Eine Nachricht geht an die zuständigen Stellen. Gesendet bleibt gesendet.",
   "kette.wirkung.dokumente_pruefen": "Ein unterschriebenes Dokument erhält eine neue Version. Die Unterschriften bleiben auf der alten.",
-  "kette.wirkung.unterkunft_fahrt": "Eine Aufgabe geht an die zuständige Stelle. Sie entscheidet selbst.",
+  "kette.wirkung.unterkunft_fahrt": "Je eine Aufgabe geht an die Unterkunft und an die Fahrgemeinschaft. Jede Stelle entscheidet selbst.",
   "kette.wirkung.kundeninformation": "Eine Aufgabe geht an das berechtigte Profil. Es sendet selbst, mit seinem Recht.",
 });
 

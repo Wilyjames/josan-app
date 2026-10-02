@@ -1,0 +1,113 @@
+// ============================================================
+//  02.10.2026 · CONCEPT SMART v1, §5 ET §6 — LA SOURCE `fahrtNachPlanaenderung`.
+//
+//  Wortlaut 268, 290 et 340. Le §5 du concept concret donne une ligne du
+//  compas à chaque rôle, et celle de la Fahrgemeinschaft dit : « Place et point
+//  de rendez-vous à réexaminer après le remplacement ». Aucune règle de la file
+//  ne le disait : le résumé du matin écrivait même, pour ce profil, « keine
+//  Regel meldet sie ».
+//
+//  CE FICHIER NE JUGE RIEN. Le verdict « cette personne n est plus au plan de
+//  ce chantier ce jour-là » a déjà UNE autorité, `fgAktualitaet` (logic.js), et
+//  la cascade d annulation lit la même chose par `nochGeplantNamen`. Ce que la
+//  maison n avait pas, c est le CHEMIN de ce verdict vers la file : il ne
+//  tombait qu à l ouverture de l écran des propositions, et un remplacement
+//  fait ailleurs ne le réveillait jamais. Ici il est relu à chaque rendu de la
+//  coque, sans rien écrire.
+//
+//  SEULS LES DEUX MOTIFS DU PLAN. `fgAktualitaet` juge aussi le véhicule et le
+//  permis quand on les lui donne. On ne les lui donne pas : ce sont les faits
+//  du Fuhrpark, qui a ses écrans, et les mêler ici ferait deux tâches pour un
+//  seul manque le jour où le Fuhrpark aura sa règle.
+//
+//  LA PLACE LIBÉRÉE A UN CANDIDAT. Quand quelqu un a quitté le covoiturage,
+//  ceux qui sont au plan du même chantier le même jour sans aucune place sont
+//  nommés : c est le remplaçant, presque toujours, et c est le geste que le
+//  concept attend. On les NOMME, on ne les assied pas.
+//
+//  `undefined` TANT QUE RIEN N EST LU, JAMAIS UNE LISTE VIDE. Sans semaine,
+//  sans Einsätze ou sans covoiturages, une liste vide dirait « tout colle au
+//  plan », et ce faux s afficherait en vert. Un Einsatz dont le jour ne se
+//  dérive pas rend aussi `undefined` s il n y a aucun cas : on ne sait pas.
+//
+//  Aucune donnée personnelle dans ce fichier.
+// ============================================================
+import { clean } from "../../lib/format.js";
+import { isoDay, dayDate } from "../../lib/dates.js";
+import { niemandVorOrt } from "../../lib/woche.js";
+import { fgAktualitaet, maFgStatusAm } from "./logic.js";
+
+/** Les statuts d un covoiturage qui roule encore, ou qui devait rouler. */
+export const FG_LEBENDE_STATUS = Object.freeze(["Bestätigt", "Problem"]);
+/** Les deux motifs de `fgAktualitaet` qui viennent du PLAN. */
+export const FG_PLAN_MOTIFS = Object.freeze(["fahrer_ausgefallen", "passagier_offen"]);
+
+const norm = (s) => clean(s).toLowerCase();
+
+/**
+ *  Les covoiturages de la semaine ouverte qui ne collent plus au plan, NOMMÉS.
+ *
+ *  Un fait par covoiturage : ses personnes qui ne sont plus au plan de ce
+ *  chantier ce jour-là, et ceux qui y sont sans aucune place.
+ */
+export function fahrtNachPlanaenderungListe({ week, einsaetze, fahrgemeinschaften } = {}) {
+  if (!week || !Array.isArray(einsaetze) || !Array.isArray(fahrgemeinschaften)) return undefined;
+
+  // Le jour d un Einsatz se DÉRIVE du lundi et de son index (il ne porte pas
+  // de date) : le défaut de `abwesenheitOffen`, que ce lecteur ne refait pas.
+  const jeTag = new Map();
+  let unklar = 0;
+  for (const e of einsaetze) {
+    if (!e || !clean(e.name)) continue;
+    const tag = dayDate(week.monday, e.tag);
+    if (!tag) { unklar += 1; continue; }
+    const datum = isoDay(tag);
+    if (!jeTag.has(datum)) jeTag.set(datum, []);
+    jeTag.get(datum).push({ name: clean(e.name), maId: clean(e.maId), baustelle: clean(e.baustelle), status: e.status });
+  }
+  const tage = new Set(jeTag.keys());
+
+  const faelle = [];
+  for (const fg of fahrgemeinschaften) {
+    if (!fg || !FG_LEBENDE_STATUS.includes(fg.status) || !tage.has(fg.datum)) continue;
+    const eintraege = jeTag.get(fg.datum) || [];
+    // `fgAktualitaet` ne juge qu un covoiturage confirmé : un « Problem » est
+    // un covoiturage confirmé dont on a déjà vu un manque, et on veut savoir
+    // s il manque encore.
+    const probleme = fgAktualitaet({ ...fg, status: "Bestätigt" }, { eintraege })
+      .filter((p) => FG_PLAN_MOTIFS.includes(p.typ));
+    if (!probleme.length) continue;
+    const da = new Set(eintraege.filter((x) => !niemandVorOrt(x.status)
+      && (!x.baustelle || norm(x.baustelle) === norm(fg.baustelle))).map((x) => norm(x.name)));
+    const weg = [fg.fahrer, ...(fg.mitfahrer || [])]
+      .filter((p) => p && clean(p.name) && !da.has(norm(p.name)))
+      .map((p) => clean(p.name));
+    const ohnePlatz = eintraege
+      .filter((x) => !niemandVorOrt(x.status) && norm(x.baustelle) === norm(fg.baustelle))
+      .filter((x) => {
+        const st = maFgStatusAm({ fahrgemeinschaften, maIdOderName: x.maId || x.name,
+          datum: fg.datum, baustelle: fg.baustelle });
+        return st.stufe === "nicht_organisiert" || st.stufe === "vorschlag";
+      })
+      .map((x) => x.name);
+    const baustelle = clean(fg.baustelle);
+    faelle.push({
+      id: `fahrt_nach_planaenderung_${clean(fg.id) || `${norm(baustelle)}|${fg.datum}`}`,
+      // Le chantier une fois, par son champ : le compas dédoublonne les noms
+      // et le jour arrive par `tag` (clause 311, « deux fois le même nom »).
+      name: baustelle, baustelle, tag: fg.datum,
+      person: weg.join(", "),
+      // Deux états, deux phrases (`textJeStand`) : une voiture sans conducteur
+      // ne roule pas, une place libérée attend seulement quelqu un.
+      stand: probleme.some((p) => p.typ === "fahrer_ausgefallen") ? "fahrer_weg" : "platz_frei",
+      weg, ohnePlatz: [...new Set(ohnePlatz)],
+      treffpunkt: clean(fg.treffpunkt) || clean(fg.unterkunftName) || "",
+      grund: ohnePlatz.length
+        ? `Nicht mehr eingeplant: ${weg.join(", ")} · ohne Platz eingeplant: ${[...new Set(ohnePlatz)].join(", ")}`
+        : `Nicht mehr eingeplant: ${weg.join(", ")}`,
+    });
+  }
+
+  if (faelle.length) return faelle;
+  return unklar > 0 ? undefined : [];
+}

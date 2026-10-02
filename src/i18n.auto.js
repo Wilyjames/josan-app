@@ -1,6 +1,17 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 02.10.2026 - concept SMART v1, §5 et §6 : la Fahrgemeinschaft dans le compas et dans la chaîne de remplacement
+    "Fahrgemeinschaft nach Planänderung prüfen": "Revoir le covoiturage après un changement de planning",
+    "Jemand aus dieser Fahrgemeinschaft ist an diesem Tag nicht mehr auf dieser Baustelle eingeplant. Platz und Treffpunkt sind neu zu prüfen.": "Une personne de ce covoiturage n'est plus planifiée sur ce chantier ce jour-là. La place et le point de rendez-vous sont à revoir.",
+    "Fahrgemeinschaft ohne Fahrer nach Planänderung": "Covoiturage sans conducteur après un changement de planning",
+    "Der Fahrer dieser Fahrgemeinschaft ist an diesem Tag nicht mehr auf dieser Baustelle eingeplant. Die Mitfahrer brauchen einen neuen Fahrer oder einen anderen Platz.": "Le conducteur de ce covoiturage n'est plus planifié sur ce chantier ce jour-là. Les passagers ont besoin d'un nouveau conducteur ou d'une autre place.",
+    "Die Fahrgemeinschaft passt wieder zum Plan: wer mitfährt, ist an diesem Tag auf dieser Baustelle eingeplant.": "Le covoiturage correspond de nouveau au planning : chaque personne à bord est planifiée sur ce chantier ce jour-là.",
+    "Fahrgemeinschaften nach Planänderung": "Covoiturages après un changement de planning",
+    "Abfahrten von morgen und Personen ohne Platz": "Départs de demain et personnes sans place",
+    "Unterkunft für den Ersatz prüfen": "Vérifier le logement du remplaçant",
+    "Fahrgemeinschaft für den Ersatz prüfen": "Vérifier le covoiturage du remplaçant",
+    "Je eine Aufgabe geht an die Unterkunft und an die Fahrgemeinschaft. Jede Stelle entscheidet selbst.": "Une tâche part au service Logement et une au service Covoiturage. Chacun décide lui-même.",
     // 02.10.2026 - Wortlaut 340 : Planungsassistent, lots E, F et G (remplacement, comparaison, adresses)
     "Du siehst die Kapitel aller Profile. Jedes läuft in der Rolle seines Profils.": "Tu vois les chapitres de tous les profils. Chacun se joue dans le rôle de son profil.",
     // 02.10.2026 - Wortlaut 340, lot K : le verbe NOMMER UNE ANOMALIE. Phrases sans nombre et sans nom ; la couche de langue les assemble.
@@ -11600,6 +11611,17 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 02.10.2026 - concept SMART v1, §5 et §6 : la Fahrgemeinschaft dans le compas et dans la chaîne de remplacement
+    "Fahrgemeinschaft nach Planänderung prüfen": "Review the carpool after a schedule change",
+    "Jemand aus dieser Fahrgemeinschaft ist an diesem Tag nicht mehr auf dieser Baustelle eingeplant. Platz und Treffpunkt sind neu zu prüfen.": "Someone in this carpool is no longer scheduled on this site that day. The seat and the meeting point need to be reviewed.",
+    "Fahrgemeinschaft ohne Fahrer nach Planänderung": "Carpool without a driver after a schedule change",
+    "Der Fahrer dieser Fahrgemeinschaft ist an diesem Tag nicht mehr auf dieser Baustelle eingeplant. Die Mitfahrer brauchen einen neuen Fahrer oder einen anderen Platz.": "The driver of this carpool is no longer scheduled on this site that day. The passengers need a new driver or another seat.",
+    "Die Fahrgemeinschaft passt wieder zum Plan: wer mitfährt, ist an diesem Tag auf dieser Baustelle eingeplant.": "The carpool matches the schedule again: everyone on board is scheduled on this site that day.",
+    "Fahrgemeinschaften nach Planänderung": "Carpools after a schedule change",
+    "Abfahrten von morgen und Personen ohne Platz": "Tomorrow's departures and people without a seat",
+    "Unterkunft für den Ersatz prüfen": "Check the accommodation for the replacement",
+    "Fahrgemeinschaft für den Ersatz prüfen": "Check the carpool for the replacement",
+    "Je eine Aufgabe geht an die Unterkunft und an die Fahrgemeinschaft. Jede Stelle entscheidet selbst.": "One task goes to Accommodation and one to Carpool. Each decides for itself.",
     // 02.10.2026 - Wortlaut 340 : Planungsassistent, lots E, F et G (remplacement, comparaison, adresses)
     "Du siehst die Kapitel aller Profile. Jedes läuft in der Rolle seines Profils.": "You see the chapters of all profiles. Each one runs in the role of its profile.",
     // 02.10.2026 - Wortlaut 340, lot K : le verbe NOMMER UNE ANOMALIE. Phrases sans nombre et sans nom ; la couche de langue les assemble.
@@ -23178,6 +23200,17 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 02.10.2026 - concept SMART v1, §5 et §6 : la Fahrgemeinschaft dans le compas et dans la chaîne de remplacement
+    "Fahrgemeinschaft nach Planänderung prüfen": "Plan değişikliğinden sonra araç paylaşımını kontrol et",
+    "Jemand aus dieser Fahrgemeinschaft ist an diesem Tag nicht mehr auf dieser Baustelle eingeplant. Platz und Treffpunkt sind neu zu prüfen.": "Bu araç paylaşımındaki biri o gün artık bu şantiyede planlanmış değil. Yer ve buluşma noktası yeniden kontrol edilmeli.",
+    "Fahrgemeinschaft ohne Fahrer nach Planänderung": "Plan değişikliğinden sonra sürücüsüz araç paylaşımı",
+    "Der Fahrer dieser Fahrgemeinschaft ist an diesem Tag nicht mehr auf dieser Baustelle eingeplant. Die Mitfahrer brauchen einen neuen Fahrer oder einen anderen Platz.": "Bu araç paylaşımının sürücüsü o gün artık bu şantiyede planlanmış değil. Yolcuların yeni bir sürücüye ya da başka bir yere ihtiyacı var.",
+    "Die Fahrgemeinschaft passt wieder zum Plan: wer mitfährt, ist an diesem Tag auf dieser Baustelle eingeplant.": "Araç paylaşımı yeniden plana uyuyor: araçtaki herkes o gün bu şantiyede planlanmış.",
+    "Fahrgemeinschaften nach Planänderung": "Plan değişikliğinden sonra araç paylaşımları",
+    "Abfahrten von morgen und Personen ohne Platz": "Yarınki kalkışlar ve yeri olmayan kişiler",
+    "Unterkunft für den Ersatz prüfen": "Yedek kişi için konaklamayı kontrol et",
+    "Fahrgemeinschaft für den Ersatz prüfen": "Yedek kişi için araç paylaşımını kontrol et",
+    "Je eine Aufgabe geht an die Unterkunft und an die Fahrgemeinschaft. Jede Stelle entscheidet selbst.": "Konaklamaya bir görev, araç paylaşımına bir görev gider. Her birim kendisi karar verir.",
     // 02.10.2026 - Wortlaut 340 : Planungsassistent, lots E, F et G (remplacement, comparaison, adresses)
     "Du siehst die Kapitel aller Profile. Jedes läuft in der Rolle seines Profils.": "Tüm profillerin bölümlerini görürsün. Her biri kendi profilinin rolünde çalışır.",
     // 02.10.2026 - Wortlaut 340, lot K : le verbe NOMMER UNE ANOMALIE. Phrases sans nombre et sans nom ; la couche de langue les assemble.
@@ -34757,6 +34790,17 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 02.10.2026 - concept SMART v1, §5 et §6 : la Fahrgemeinschaft dans le compas et dans la chaîne de remplacement
+    "Fahrgemeinschaft nach Planänderung prüfen": "Sprawdź wspólny przejazd po zmianie planu",
+    "Jemand aus dieser Fahrgemeinschaft ist an diesem Tag nicht mehr auf dieser Baustelle eingeplant. Platz und Treffpunkt sind neu zu prüfen.": "Ktoś z tego wspólnego przejazdu nie jest już zaplanowany na tej budowie tego dnia. Miejsce i punkt spotkania trzeba sprawdzić na nowo.",
+    "Fahrgemeinschaft ohne Fahrer nach Planänderung": "Wspólny przejazd bez kierowcy po zmianie planu",
+    "Der Fahrer dieser Fahrgemeinschaft ist an diesem Tag nicht mehr auf dieser Baustelle eingeplant. Die Mitfahrer brauchen einen neuen Fahrer oder einen anderen Platz.": "Kierowca tego wspólnego przejazdu nie jest już zaplanowany na tej budowie tego dnia. Pasażerowie potrzebują nowego kierowcy albo innego miejsca.",
+    "Die Fahrgemeinschaft passt wieder zum Plan: wer mitfährt, ist an diesem Tag auf dieser Baustelle eingeplant.": "Wspólny przejazd znów zgadza się z planem: każdy, kto jedzie, jest zaplanowany na tej budowie tego dnia.",
+    "Fahrgemeinschaften nach Planänderung": "Wspólne przejazdy po zmianie planu",
+    "Abfahrten von morgen und Personen ohne Platz": "Jutrzejsze wyjazdy i osoby bez miejsca",
+    "Unterkunft für den Ersatz prüfen": "Sprawdź zakwaterowanie dla zastępcy",
+    "Fahrgemeinschaft für den Ersatz prüfen": "Sprawdź wspólny przejazd dla zastępcy",
+    "Je eine Aufgabe geht an die Unterkunft und an die Fahrgemeinschaft. Jede Stelle entscheidet selbst.": "Jedno zadanie trafia do Zakwaterowania, drugie do Wspólnych przejazdów. Każdy dział decyduje sam.",
     // 02.10.2026 - Wortlaut 340 : Planungsassistent, lots E, F et G (remplacement, comparaison, adresses)
     "Du siehst die Kapitel aller Profile. Jedes läuft in der Rolle seines Profils.": "Widzisz rozdziały wszystkich profili. Każdy działa w roli swojego profilu.",
     // 02.10.2026 - Wortlaut 340, lot K : le verbe NOMMER UNE ANOMALIE. Phrases sans nombre et sans nom ; la couche de langue les assemble.
@@ -46342,6 +46386,17 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 02.10.2026 - concept SMART v1, §5 et §6 : la Fahrgemeinschaft dans le compas et dans la chaîne de remplacement
+    "Fahrgemeinschaft nach Planänderung prüfen": "Verifică transportul în comun după o schimbare a planului",
+    "Jemand aus dieser Fahrgemeinschaft ist an diesem Tag nicht mehr auf dieser Baustelle eingeplant. Platz und Treffpunkt sind neu zu prüfen.": "Cineva din acest transport în comun nu mai este planificat pe acest șantier în ziua respectivă. Locul și punctul de întâlnire trebuie reverificate.",
+    "Fahrgemeinschaft ohne Fahrer nach Planänderung": "Transport în comun fără șofer după o schimbare a planului",
+    "Der Fahrer dieser Fahrgemeinschaft ist an diesem Tag nicht mehr auf dieser Baustelle eingeplant. Die Mitfahrer brauchen einen neuen Fahrer oder einen anderen Platz.": "Șoferul acestui transport în comun nu mai este planificat pe acest șantier în ziua respectivă. Pasagerii au nevoie de un șofer nou sau de alt loc.",
+    "Die Fahrgemeinschaft passt wieder zum Plan: wer mitfährt, ist an diesem Tag auf dieser Baustelle eingeplant.": "Transportul în comun corespunde din nou planului: oricine merge cu el este planificat pe acest șantier în ziua respectivă.",
+    "Fahrgemeinschaften nach Planänderung": "Transporturi în comun după o schimbare a planului",
+    "Abfahrten von morgen und Personen ohne Platz": "Plecările de mâine și persoanele fără loc",
+    "Unterkunft für den Ersatz prüfen": "Verifică cazarea pentru înlocuitor",
+    "Fahrgemeinschaft für den Ersatz prüfen": "Verifică transportul în comun pentru înlocuitor",
+    "Je eine Aufgabe geht an die Unterkunft und an die Fahrgemeinschaft. Jede Stelle entscheidet selbst.": "O sarcină merge la Cazare și una la Transport în comun. Fiecare decide singur.",
     // 02.10.2026 - Wortlaut 340 : Planungsassistent, lots E, F et G (remplacement, comparaison, adresses)
     "Du siehst die Kapitel aller Profile. Jedes läuft in der Rolle seines Profils.": "Vezi capitolele tuturor profilurilor. Fiecare rulează în rolul profilului său.",
     // 02.10.2026 - Wortlaut 340, lot K : le verbe NOMMER UNE ANOMALIE. Phrases sans nombre et sans nom ; la couche de langue les assemble.

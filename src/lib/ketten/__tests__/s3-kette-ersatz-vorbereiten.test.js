@@ -276,13 +276,17 @@ describe("S3-K ③ la chaîne rejouée deux fois produit UN de chaque", () => {
     expect(info.map((n) => n.id).sort())
       .toEqual([`${basis}:fahrgemeinschaft`, `${basis}:lnb`, `${basis}:material`]);
 
-    // UNE tâche d'Unterkunft.
+    // 02.10.2026 · SMART v1 §5 et §6 — DEUX tâches, une par responsable : le
+    // lit chez l Unterkunft, la place en voiture chez la Fahrgemeinschaft.
+    // Rejouée deux fois, la chaîne en garde DEUX, pas quatre.
     const u = await todoRepository.uebersicht();
-    const t = u.todos.filter((x) => x.refTabelle === "ketten");
-    expect(t.length).toBe(1);
-    expect(t[0].id).toBe(ausfuehrungsSchluessel(ID, "unterkunft_fahrt"));
-    expect(t[0].besitzerRolle).toBe("unterkunft");
-    expect(t[0].sid).toBe("sid-musterstadt-1");
+    const t = u.todos.filter((x) => x.refTabelle === "ketten")
+      .sort((a, b) => a.id.localeCompare(b.id));
+    expect(t.length).toBe(2);
+    const basisU = ausfuehrungsSchluessel(ID, "unterkunft_fahrt");
+    expect(t.map((x) => x.id)).toEqual([basisU, basisU + ":fahrgemeinschaft"]);
+    expect(t.map((x) => x.besitzerRolle)).toEqual(["unterkunft", "fahrgemeinschaft"]);
+    for (const x of t) expect(x.sid).toBe("sid-musterstadt-1");
 
     // Et UNE ligne d'exécution par étape au Verlauf.
     expect((await log("kette_schritt_erledigt")).length).toBe(5);
@@ -418,9 +422,13 @@ describe("S3-K ⑥ le dossier ne se ferme pas parce que les gestes sont posés",
     // maison refuse qu'une autre abteilung rende compte à leur place
     // (« Nur die zuständige Abteilung kann diese Aufgabe melden »), et c'est
     // exactement ce qu'il faut — la chaîne ne décide pas pour eux.
-    for (const [code, rolle] of [["unterkunft_fahrt", "unterkunft"], ["kundeninformation", "teamleiter"]]) {
+    // 02.10.2026 · SMART v1 §6 : TROIS responsables désormais, la
+    // Fahrgemeinschaft répond pour la place en voiture, sous son rôle.
+    for (const [id, rolle] of [[ausfuehrungsSchluessel(ID, "unterkunft_fahrt"), "unterkunft"],
+      [ausfuehrungsSchluessel(ID, "unterkunft_fahrt") + ":fahrgemeinschaft", "fahrgemeinschaft"],
+      [ausfuehrungsSchluessel(ID, "kundeninformation"), "teamleiter"]]) {
       sitzung("Pia Beispiel", rolle);
-      await todoRepository.todoStatus({ id: ausfuehrungsSchluessel(ID, code), status: "erledigt", rolle });
+      await todoRepository.todoStatus({ id, status: "erledigt", rolle });
     }
     sitzung("Gerda Muster", "einsatzleiter");
     const d = await K.dossierStand({ ketteId: ID });

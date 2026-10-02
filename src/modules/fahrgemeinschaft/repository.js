@@ -1296,10 +1296,17 @@ const _fahrgemeinschaften = {
     for (const { fg, probleme } of befunde) {
       for (const p of probleme) {
         await fgProblemRepository.melden({ fgId: fg.id, typ: p.typ, text: p.text }, akteur, { still: true });
-        await melde({ id: `fg-${p.typ}:${fg.id}:${slugig(p.text).slice(0, 24)}`, an: "dispo:einsatzleiter",
-          typ: "fahrgemeinschaft_" + p.typ, prioritaet: "wichtig",
-          titel: `Fahrgemeinschaft prüfen: ${fg.baustelle} am ${fg.datum}`,
-          text: p.text, ziel: { view: "fahrgemeinschaft" } });
+        // 02.10.2026 · SMART v1 §5 — LE PROFIL QUI RÉPOND DE LA PLACE L APPREND
+        //  AUSSI. Cette cloche n allait qu à l Einsatzleitung, alors que la liste
+        //  de la maison pour un problème de covoiturage en nomme deux
+        //  (`FG_PROBLEM_EMPFAENGER`). L identifiant de l Einsatzleitung ne bouge
+        //  pas : une cloche déjà posée se remplace, elle ne double pas.
+        for (const drole of FG_PROBLEM_EMPFAENGER)
+          await melde({ id: `fg-${p.typ}:${fg.id}:${slugig(p.text).slice(0, 24)}` + (drole === "einsatzleiter" ? "" : `:${drole}`),
+            an: "dispo:" + drole,
+            typ: "fahrgemeinschaft_" + p.typ, prioritaet: "wichtig",
+            titel: `Fahrgemeinschaft prüfen: ${fg.baustelle} am ${fg.datum}`,
+            text: p.text, ziel: { view: "fahrgemeinschaft" } });
         if (p.typ === "fahrzeug_problem")
           await melde({ id: `fg-fz:${fg.id}`, an: "dispo:fuhrpark",
             typ: "fahrgemeinschaft_fahrzeug_problem", prioritaet: "wichtig",

@@ -386,14 +386,26 @@ async function fuehreDokumente(kette, { person }) {
   };
 }
 
+/** Les tâches qu une étape assignée a posées, par leur clé. Son résultat les
+ *  nomme (`ergebnis.aufgaben`) depuis le 02.10 ; un dossier d avant ne les
+ *  nomme pas et n en avait qu une, la clé nue de l étape. */
+function aufgabenDesSchritts(kette, code) {
+  const s = nurListe(kette && kette.schritte).find((x) => x && x.code === code) || null;
+  const liste = s && s.ergebnis && Array.isArray(s.ergebnis.aufgaben) ? s.ergebnis.aufgaben.filter(Boolean) : [];
+  return liste.length ? liste : [ausfuehrungsSchluessel(kette.id, code)];
+}
+
 /** Une Aufgabe assignée, avec son contexte — la porte est celle que la file
  *  des décisions emploie déjà (`uebernahmeAufgabe` → `todoSpeichern`). Son
  *  `id` est la clé d'exécution : un rejeu met à jour LA MÊME tâche, jamais
  *  deux. */
-async function aufgabeFuer(kette, schritt, { person, besitzerRolle, titel, deadline = null }) {
+async function aufgabeFuer(kette, schritt, { person, besitzerRolle, titel, deadline = null, teil = null }) {
   const ktx = kette.kontext || {};
   const { todoRepository } = await import("../../modules/todo/repository.js");
-  const id = ausfuehrungsSchluessel(kette.id, schritt);
+  // `teil` : une étape qui pose PLUSIEURS tâches leur donne chacune sa clé,
+  // sur le modèle des cloches de l étape 3 (`<clé>:<profil>`). La première
+  // garde la clé nue, pour que les dossiers d avant se relisent tels quels.
+  const id = ausfuehrungsSchluessel(kette.id, schritt) + (teil ? ":" + teil : "");
   const t = await todoRepository.todoSpeichern({
     id, titel, besitzerRolle,
     // Le motif et le contexte, en MORCEAUX : l'écran de la tâche compose.
@@ -458,8 +470,23 @@ const AUSFUEHRER = {
   bestaetigung_anfordern: fuehreBestaetigung,
   informationen: fuehreInformationen,
   dokumente_pruefen: fuehreDokumente,
-  unterkunft_fahrt: (kette, opt) => aufgabeFuer(kette, "unterkunft_fahrt", {
-    ...opt, besitzerRolle: "unterkunft", titel: "Unterkunft und Fahrt für den Ersatz prüfen" }),
+  // 02.10.2026 · CONCEPT SMART v1, §5 ET §6 — DEUX RESPONSABLES, DEUX TÂCHES.
+  //  « Réexaminer logement et Fahrgemeinschaft : traitement par les
+  //  responsables compétents. » La Fahrgemeinschaft est un profil à part depuis
+  //  le 30.09 ; la question de la voiture partait pourtant chez l Unterkunft,
+  //  qui n en a pas la porte. Chacun reçoit la sienne, et l étape n est
+  //  satisfaite que quand les deux sont examinées.
+  unterkunft_fahrt: async (kette, opt) => {
+    const u = await aufgabeFuer(kette, "unterkunft_fahrt", {
+      ...opt, besitzerRolle: "unterkunft", titel: "Unterkunft für den Ersatz prüfen" });
+    if (!u.ok) return u;
+    const f = await aufgabeFuer(kette, "unterkunft_fahrt", {
+      ...opt, teil: "fahrgemeinschaft", besitzerRolle: "fahrgemeinschaft",
+      titel: "Fahrgemeinschaft für den Ersatz prüfen" });
+    return { ok: u.ok && f.ok, ergebnis: { ...u.ergebnis,
+      aufgaben: [u.ergebnis.aufgabe, f.ergebnis.aufgabe],
+      besitzerRollen: ["unterkunft", "fahrgemeinschaft"] } };
+  },
   kundeninformation: (kette, opt) => aufgabeFuer(kette, "kundeninformation", {
     ...opt, besitzerRolle: "teamleiter", titel: "Kunden über den Personalwechsel informieren" }),
 };
@@ -802,7 +829,10 @@ const _kettenRoh = {
       r = { ok: true, ergebnis: { tor: "notificationsRepository.zurueckziehen", zurueck: true } };
     } else if (code === "unterkunft_fahrt" || code === "kundeninformation") {
       const { todoRepository } = await import("../../modules/todo/repository.js");
-      try { await todoRepository.todoLoeschen(ausfuehrungsSchluessel(k.id, code), txt(grund)); }
+      // Toutes les tâches que l étape a posées, telles que son résultat les
+      // nomme ; un dossier d avant n en nomme aucune et n en avait qu une.
+      const ids = aufgabenDesSchritts(k, code);
+      try { for (const aid of ids) await todoRepository.todoLoeschen(aid, txt(grund)); }
       catch (e) { return { art: "fehlgeschlagen", fehler: { code: "aufgabe_nicht_zurueck", text: String((e && e.message) || e) } }; }
       r = { ok: true, ergebnis: { tor: "todoRepository.todoLoeschen", zurueck: true } };
     } else {
@@ -898,11 +928,13 @@ const _kettenRoh = {
       const u = await todoRepository.uebersicht();
       const todos = (u && Array.isArray(u.todos)) ? u.todos : null;
       if (todos) {
-        const fertig = (code) => {
-          const t = todos.find((x) => x && x.id === ausfuehrungsSchluessel(k.id, code)) || null;
+        // Une étape qui a posé plusieurs tâches n est examinée que quand TOUTES
+        // le sont : la place en voiture ne se ferme pas avec le lit.
+        const fertig = (code) => aufgabenDesSchritts(k, code).every((aid) => {
+          const t = todos.find((x) => x && x.id === aid) || null;
           if (!t) return false;
           return t.status === "erledigt" || t.status === "geprueft";
-        };
+        });
         beobachtet[BEDINGUNG.unterkunft_geprueft] = fertig("unterkunft_fahrt");
         beobachtet[BEDINGUNG.kunde_entschieden] = fertig("kundeninformation");
       }
