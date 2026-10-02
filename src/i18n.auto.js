@@ -1,6 +1,20 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 02.10.2026 - concept SMART v1, §6 : la chaîne de fin de chantier
+    "Abschluss vorbereiten": "Préparer la clôture",
+    "Abschluss der Baustelle": "Clôture du chantier",
+    "Abschluss der Baustelle vorbereiten": "Préparer la clôture du chantier",
+    "Rückläufe der Leistungsnachweise, Material, Unterkunft, fehlende Unterlagen und Abschluss vorbereiten": "Préparer les retours des LN, le matériel, le logement, les pièces manquantes et la clôture",
+    "Rückläufe der Leistungsnachweise abschließen": "Clore les retours des LN",
+    "Material zurücknehmen": "Reprendre le matériel",
+    "Unterkunft beenden": "Terminer le logement",
+    "Fehlende Unterlagen nachfordern": "Réclamer les pièces manquantes",
+    "Leistungsnachweise der Baustelle abschließen": "Clore les LN du chantier",
+    "Material der Baustelle zurücknehmen": "Reprendre le matériel du chantier",
+    "Unterkunft der Baustelle beenden": "Terminer le logement du chantier",
+    "Fehlende Unterlagen der Baustelle nachfordern": "Réclamer les pièces manquantes du chantier",
+    "Ohne Baustelle wird kein Abschluss vorbereitet.": "Sans chantier, aucune clôture n'est préparée.",
     // 02.10.2026 - concept SMART v1, §6 : l hôte de la chaîne de remplacement
     "Zurückgezogen": "Retiré",
     // 02.10.2026 - concept SMART v1, §5 : la ligne du compas du Lohn
@@ -11622,6 +11636,20 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 02.10.2026 - concept SMART v1, §6 : la chaîne de fin de chantier
+    "Abschluss vorbereiten": "Prepare the closure",
+    "Abschluss der Baustelle": "Site closure",
+    "Abschluss der Baustelle vorbereiten": "Prepare the site closure",
+    "Rückläufe der Leistungsnachweise, Material, Unterkunft, fehlende Unterlagen und Abschluss vorbereiten": "Prepare the returned service records, equipment, accommodation, missing documents and the closure",
+    "Rückläufe der Leistungsnachweise abschließen": "Complete the returned service records",
+    "Material zurücknehmen": "Take back the equipment",
+    "Unterkunft beenden": "End the accommodation",
+    "Fehlende Unterlagen nachfordern": "Request the missing documents",
+    "Leistungsnachweise der Baustelle abschließen": "Complete the site's service records",
+    "Material der Baustelle zurücknehmen": "Take back the site's equipment",
+    "Unterkunft der Baustelle beenden": "End the site's accommodation",
+    "Fehlende Unterlagen der Baustelle nachfordern": "Request the site's missing documents",
+    "Ohne Baustelle wird kein Abschluss vorbereitet.": "Without a site, no closure is prepared.",
     // 02.10.2026 - concept SMART v1, §6 : l hôte de la chaîne de remplacement
     "Zurückgezogen": "Withdrawn",
     // 02.10.2026 - concept SMART v1, §5 : la ligne du compas du Lohn
@@ -23222,6 +23250,20 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 02.10.2026 - concept SMART v1, §6 : la chaîne de fin de chantier
+    "Abschluss vorbereiten": "Kapanışı hazırla",
+    "Abschluss der Baustelle": "Şantiyenin kapanışı",
+    "Abschluss der Baustelle vorbereiten": "Şantiyenin kapanışını hazırla",
+    "Rückläufe der Leistungsnachweise, Material, Unterkunft, fehlende Unterlagen und Abschluss vorbereiten": "Hizmet belgelerinin dönüşlerini, malzemeyi, konaklamayı, eksik belgeleri ve kapanışı hazırla",
+    "Rückläufe der Leistungsnachweise abschließen": "Hizmet belgelerinin dönüşlerini tamamla",
+    "Material zurücknehmen": "Malzemeyi geri al",
+    "Unterkunft beenden": "Konaklamayı sonlandır",
+    "Fehlende Unterlagen nachfordern": "Eksik belgeleri iste",
+    "Leistungsnachweise der Baustelle abschließen": "Şantiyenin hizmet belgelerini tamamla",
+    "Material der Baustelle zurücknehmen": "Şantiyenin malzemesini geri al",
+    "Unterkunft der Baustelle beenden": "Şantiyenin konaklamasını sonlandır",
+    "Fehlende Unterlagen der Baustelle nachfordern": "Şantiyenin eksik belgelerini iste",
+    "Ohne Baustelle wird kein Abschluss vorbereitet.": "Şantiye olmadan kapanış hazırlanmaz.",
     // 02.10.2026 - concept SMART v1, §6 : l hôte de la chaîne de remplacement
     "Zurückgezogen": "Geri çekildi",
     // 02.10.2026 - concept SMART v1, §5 : la ligne du compas du Lohn
@@ -34823,6 +34865,20 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 02.10.2026 - concept SMART v1, §6 : la chaîne de fin de chantier
+    "Abschluss vorbereiten": "Przygotuj zamknięcie",
+    "Abschluss der Baustelle": "Zamknięcie budowy",
+    "Abschluss der Baustelle vorbereiten": "Przygotuj zamknięcie budowy",
+    "Rückläufe der Leistungsnachweise, Material, Unterkunft, fehlende Unterlagen und Abschluss vorbereiten": "Przygotuj zwroty protokołów, materiał, zakwaterowanie, brakujące dokumenty i zamknięcie",
+    "Rückläufe der Leistungsnachweise abschließen": "Zakończ zwroty protokołów",
+    "Material zurücknehmen": "Odbierz materiał",
+    "Unterkunft beenden": "Zakończ zakwaterowanie",
+    "Fehlende Unterlagen nachfordern": "Zażądaj brakujących dokumentów",
+    "Leistungsnachweise der Baustelle abschließen": "Zakończ protokoły budowy",
+    "Material der Baustelle zurücknehmen": "Odbierz materiał z budowy",
+    "Unterkunft der Baustelle beenden": "Zakończ zakwaterowanie budowy",
+    "Fehlende Unterlagen der Baustelle nachfordern": "Zażądaj brakujących dokumentów budowy",
+    "Ohne Baustelle wird kein Abschluss vorbereitet.": "Bez budowy zamknięcie nie jest przygotowywane.",
     // 02.10.2026 - concept SMART v1, §6 : l hôte de la chaîne de remplacement
     "Zurückgezogen": "Wycofano",
     // 02.10.2026 - concept SMART v1, §5 : la ligne du compas du Lohn
@@ -46430,6 +46486,20 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 02.10.2026 - concept SMART v1, §6 : la chaîne de fin de chantier
+    "Abschluss vorbereiten": "Pregătește închiderea",
+    "Abschluss der Baustelle": "Închiderea șantierului",
+    "Abschluss der Baustelle vorbereiten": "Pregătește închiderea șantierului",
+    "Rückläufe der Leistungsnachweise, Material, Unterkunft, fehlende Unterlagen und Abschluss vorbereiten": "Pregătește returul rapoartelor de prestație, materialul, cazarea, documentele lipsă și închiderea",
+    "Rückläufe der Leistungsnachweise abschließen": "Finalizează returul rapoartelor de prestație",
+    "Material zurücknehmen": "Preia înapoi materialul",
+    "Unterkunft beenden": "Încheie cazarea",
+    "Fehlende Unterlagen nachfordern": "Solicită documentele lipsă",
+    "Leistungsnachweise der Baustelle abschließen": "Finalizează rapoartele de prestație ale șantierului",
+    "Material der Baustelle zurücknehmen": "Preia înapoi materialul șantierului",
+    "Unterkunft der Baustelle beenden": "Încheie cazarea șantierului",
+    "Fehlende Unterlagen der Baustelle nachfordern": "Solicită documentele lipsă ale șantierului",
+    "Ohne Baustelle wird kein Abschluss vorbereitet.": "Fără șantier nu se pregătește nicio închidere.",
     // 02.10.2026 - concept SMART v1, §6 : l hôte de la chaîne de remplacement
     "Zurückgezogen": "Retras",
     // 02.10.2026 - concept SMART v1, §5 : la ligne du compas du Lohn

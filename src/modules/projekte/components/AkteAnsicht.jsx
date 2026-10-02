@@ -69,6 +69,9 @@ import { auditProbe, probeMaengel } from "../../../lib/audit/probe.js";
 import { nichtkonformitaetenRepository, NK_QK, nkFuerProbe } from "../../../lib/audit/nichtkonformitaeten.js";
 // K2 (01.10.2026, Wortlaut 330) : le paquet se prépare AVEC sa couverture.
 import { nachweisPaketVorbereiten } from "../../datencenter/nachweisPaketVorbereiten.js";
+// 02.10.2026 · SMART v1 §6 — la fin de chantier, par la même porte que l absence.
+import ErsatzKetteHost from "../../ketten/components/ErsatzKetteHost.jsx";
+import { KETTE_BAUSTELLENENDE } from "../../../lib/ketten/baustellenende.js";
 import { DECKUNG_SATZ } from "../../../lib/dokument/deckung.js";
 import { nachweisPaketHerunterladen } from "../../../lib/dokument/geraet.js";
 // S1 — le registre des obligations et la couverture, purs, écrits pour être
@@ -138,6 +141,8 @@ export default function AkteAnsicht({
   data, baustelleKey = "", onSchliessen,
 }) {
   const [fehler, setFehler] = useState("");
+  // 02.10.2026 · SMART v1 §6 : la chaîne de fin de chantier, ouverte ou non.
+  const [endeOffen, setEndeOffen] = useState(false);
   const weeks = useMemo(() => (data && data.weeks) || [], [data]);
 
   // Le Kasten cliqué, puis LA GRAPPE à laquelle il appartient : un dossier
@@ -704,6 +709,24 @@ export default function AkteAnsicht({
             </div>
           </div>
         )}
+      </section>
+
+      {/* 02.10.2026 · CONCEPT SMART v1, §6 — « LA MÊME LOGIQUE S APPLIQUE À UNE
+          FIN DE CHANTIER : retours LN, matériel rendu, logement terminé, pièces
+          manquantes et clôture à préparer. » Cinq tâches, une par responsable,
+          chacune avec SON oui ; le dossier se ferme quand les cinq ont répondu. */}
+      <section className="akt-sek" data-anker="akte.abschluss-schirm">
+        <h4 className="akt-h4">{tt("Abschluss der Baustelle")}</h4>
+        <div className="akt-akt">
+          <button type="button" className="akt-mehr" data-anker="akte.abschluss-oeffnen"
+            aria-expanded={endeOffen} onClick={() => setEndeOffen((x) => !x)}
+            title={tt("Rückläufe der Leistungsnachweise, Material, Unterkunft, fehlende Unterlagen und Abschluss vorbereiten")}
+          >{tt("Abschluss vorbereiten")}</button>
+        </div>
+        {endeOffen && (
+          <ErsatzKetteHost ketteCode={KETTE_BAUSTELLENENDE} titel="Abschluss der Baustelle vorbereiten"
+            kontext={{ baustelleKey, baustelle: clean(kasten && kasten.title) }}
+            onSchliessen={() => setEndeOffen(false)} />)}
       </section>
 
       {/* LES GESTES. Chacun dit POURQUOI quand il refuse — un bouton muet

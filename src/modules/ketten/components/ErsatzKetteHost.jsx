@@ -26,6 +26,8 @@ const refusText = (r) => (r && r.refus && (r.refus.text || r.refus.code)) || "";
 
 export default function ErsatzKetteHost({
   kontext, woche = null, befund = null, drole = null, von = null,
+  // 02.10.2026 · la MÊME porte sert la fin de chantier : seul le code change.
+  ketteCode = KETTE_ABWESENHEIT, titel = null,
   darfEingeplant = null, onWoche = null, onSchliessen = null, toast = null,
 }) {
   const [vorschau, setVorschau] = useState(null);
@@ -35,7 +37,9 @@ export default function ErsatzKetteHost({
   // Les candidats sont ceux du Planungsassistent (`kandidatenBefund`), mis en
   // forme par la chaîne : `null` reste « nicht bewertet », jamais « personne ».
   // La disponibilité déclarée n est pas lue ici : elle se dit non évaluée.
-  const kandidaten = useMemo(() => kandidatenLage(befund), [befund]);
+  const ende = ketteCode !== KETTE_ABWESENHEIT;
+  // La fin de chantier n a pas de candidat : elle n en cherche aucun.
+  const kandidaten = useMemo(() => (ende ? null : kandidatenLage(befund)), [ende, befund]);
 
   const sag = useCallback((r) => {
     const t = refusText(r);
@@ -58,15 +62,15 @@ export default function ErsatzKetteHost({
   useEffect(() => {
     let lebt = true;
     (async () => {
-      const v = await kettenRepository.vorschau({ kette: KETTE_ABWESENHEIT, drole });
+      const v = await kettenRepository.vorschau({ kette: ketteCode, drole });
       if (lebt) setVorschau(v && !v.refus ? v : null);
-      const id = ketteId(KETTE_ABWESENHEIT, JSON.parse(kontextSchluessel));
+      const id = ketteId(ketteCode, JSON.parse(kontextSchluessel));
       const da = await kettenRepository.holen(id);
       if (!lebt) return;
       if (da && !da.refus) { setKette(da); await dossierLesen(da.id); }
     })().catch((e) => console.warn("[kette] Hôte", e));
     return () => { lebt = false; };
-  }, [kontextSchluessel, drole, dossierLesen]);
+  }, [kontextSchluessel, ketteCode, drole, dossierLesen]);
 
   const nachGeste = async (r) => {
     if (!sag(r)) { if (r && r.kette) setKette(r.kette); return; }
@@ -78,18 +82,25 @@ export default function ErsatzKetteHost({
   return (
     <div className="kf-host" data-anker="kette.host">
       <div className="kf-item-h">
-        <b className="kf-item-t">{tt("Ersatz vorbereiten")}</b>
+        <b className="kf-item-t">{tt(titel || "Ersatz vorbereiten")}</b>
         {typeof onSchliessen === "function" && (
           <button type="button" className="btn-ghost sm" data-anker="kette.host-schliessen"
             aria-label={tt("Schließen")} title={tt("Schließen")} onClick={onSchliessen}>✕</button>)}
       </div>
       {!!fehler && <div className="kf-item rot" data-anker="kette.host-refus"><div className="kf-item-g">{tt(fehler)}</div></div>}
-      <ErsatzVorbereiten
+      {/* La fin de chantier s ouvre par un geste nommé : poser le dossier ne
+          fait encore rien, chaque étape attend SON oui. */}
+      {ende && !kette && (
+        <div className="kf-item" data-anker="kette.dossier-oeffnen">
+          <button type="button" className="btn-prim" onClick={async () => nachGeste(await kettenRepository.vorbereiten({
+            kette: ketteCode, kontext, von, drole }))}>{tt("Abschluss vorbereiten")}</button>
+        </div>)}
+      <ErsatzVorbereiten titel={titel}
         kontext={kette ? kette.kontext : kontext} vorschau={vorschau} kandidaten={kandidaten}
         kette={kette} dossier={dossier}
-        onErsatzWaehlen={async (name) => nachGeste(await kettenRepository.vorbereiten({
+        onErsatzWaehlen={ende ? null : async (name) => nachGeste(await kettenRepository.vorbereiten({
           kette: KETTE_ABWESENHEIT, kontext: { ...kontext, ersatz: name }, von, drole }))}
-        onStart={id ? async () => nachGeste(await kettenRepository.starten({ ketteId: id, von, drole })) : null}
+        onStart={id && !ende ? async () => nachGeste(await kettenRepository.starten({ ketteId: id, von, drole })) : null}
         onJa={id ? async (code) => nachGeste(await kettenRepository.freigeben({ ketteId: id, schritte: [code], von, drole })) : null}
         onSchrittAusfuehren={id ? async (code) => nachGeste(await kettenRepository.schrittAusfuehren({
           ketteId: id, schritt: code, von, drole, woche, darfEingeplant })) : null}

@@ -24,6 +24,12 @@ export const SCHRITT_WORT = Object.freeze({
   "kette.schritt.dokumente_pruefen": "Einweisung und Dokumentenentwürfe erneut prüfen",
   "kette.schritt.unterkunft_fahrt": "Unterkunft und Fahrgemeinschaft erneut prüfen",
   "kette.schritt.kundeninformation": "Kundeninformation vorbereiten, wenn eine Regel sie verlangt",
+  // 02.10.2026 · SMART v1 §6 — la fin de chantier.
+  "kette.schritt.ln_abschliessen": "Rückläufe der Leistungsnachweise abschließen",
+  "kette.schritt.material_zuruecknehmen": "Material zurücknehmen",
+  "kette.schritt.unterkunft_beenden": "Unterkunft beenden",
+  "kette.schritt.unterlagen_nachfordern": "Fehlende Unterlagen nachfordern",
+  "kette.schritt.abschluss_vorbereiten": "Abschluss vorbereiten",
 });
 
 /** L'effet annoncé AVANT le oui (§10). Aucune ne promet plus que la porte. */
@@ -33,6 +39,12 @@ export const WIRKUNG_WORT = Object.freeze({
   "kette.wirkung.informationen": "Eine Nachricht geht an die zuständigen Stellen. Gesendet bleibt gesendet.",
   "kette.wirkung.dokumente_pruefen": "Ein unterschriebenes Dokument erhält eine neue Version. Die Unterschriften bleiben auf der alten.",
   "kette.wirkung.unterkunft_fahrt": "Je eine Aufgabe geht an die Unterkunft und an die Fahrgemeinschaft. Jede Stelle entscheidet selbst.",
+  // 02.10.2026 · les cinq tâches de la fin de chantier : la phrase de la maison.
+  "kette.wirkung.ln_abschliessen": "Eine Aufgabe geht an die zuständige Stelle. Sie entscheidet selbst.",
+  "kette.wirkung.material_zuruecknehmen": "Eine Aufgabe geht an die zuständige Stelle. Sie entscheidet selbst.",
+  "kette.wirkung.unterkunft_beenden": "Eine Aufgabe geht an die zuständige Stelle. Sie entscheidet selbst.",
+  "kette.wirkung.unterlagen_nachfordern": "Eine Aufgabe geht an die zuständige Stelle. Sie entscheidet selbst.",
+  "kette.wirkung.abschluss_vorbereiten": "Eine Aufgabe geht an die zuständige Stelle. Sie entscheidet selbst.",
   "kette.wirkung.kundeninformation": "Eine Aufgabe geht an das berechtigte Profil. Es sendet selbst, mit seinem Recht.",
 });
 

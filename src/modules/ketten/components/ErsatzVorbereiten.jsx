@@ -78,6 +78,8 @@ export default function ErsatzVorbereiten({
   kontext = null, vorschau = null, kandidaten = null, kette = null, dossier = null,
   onErsatzWaehlen = null, onStart = null, onJa = null,
   onSchrittAusfuehren = null, onSchrittZurueckziehen = null,
+  // 02.10.2026 · le titre de la chaîne montrée, quand ce n est pas l absence.
+  titel = null,
 }) {
   const ktx = kontext && typeof kontext === "object" ? kontext : null;
   const schritte = (vorschau && Array.isArray(vorschau.schritte)) ? vorschau.schritte : [];
@@ -95,7 +97,7 @@ export default function ErsatzVorbereiten({
           une phrase : chacun dans son élément. ── */}
       <div className="kf-item blau" data-anker="kette.kopf">
         <div className="kf-item-h">
-          <b className="kf-item-t">{tt(SCHIRM_WORT.titel)}</b>
+          <b className="kf-item-t">{tt(titel || SCHIRM_WORT.titel)}</b>
           {!!zaehler && (
             <span className={"kf-chip " + (zaehler.fehlgeschlagen.anzahl ? "rot"
               : zaehler.blockiert.anzahl ? "blau"
