@@ -213,7 +213,7 @@ Rien ne se dit beau sans avoir été regardé.
 
 La règle des captures du 10.09 vaut donc **aussi en démonstration** : aucun nom ni téléphone de personne réelle, et les colonnes « Gemeldet als », « Abgerechnet als », « Aufenthalt » masquées.
 
-**Le geste**, à poser dans la page par `javascript_tool`, **après chaque navigation et avant chaque cliché** (l'app re-rend ses nœuds, un masque posé une fois ne tient pas) : le contenu de `scripts/handbuch/maskieren-im-fenster.js`. Il rend le nombre de remplacements faits ; **zéro sur un écran qui montre des personnes est un signal**, pas un succès.
+**Le geste**, à poser dans la page par `javascript_tool`, **après chaque navigation et avant chaque cliché** (l'app re-rend ses nœuds, un masque posé une fois ne tient pas) : le contenu de `scripts/handbuch/maskieren-im-fenster.js`. Il rend le nombre de remplacements faits, et aussi ce qu'il a **cherché** : `gesucht` (combien de noms, de prénoms et de colonnes la liste porte), `gefunden` (combien de noms distincts il a rencontrés) et `stumm` (combien sont restés muets). **Zéro remplacement sur un écran qui montre des personnes est un signal**, pas un succès, et `gesucht: 5, gefunden: 0, stumm: 5` est la phrase qui le dit : le masque a cherché cinq noms et n'en a vu aucun, ce qui veut dire soit que l'écran n'était pas rendu, soit que la liste ne vaut plus pour ces données.
 
 Trois limites écrites dans le fichier, et qu'il faut connaître avant de s'y fier :
 

@@ -26,7 +26,11 @@
 //    · il ne touche pas les initiales des pastilles d'avatar (« FN », « DH ») ;
 //    · il rend un COMPTE par famille (namen, vornamen, telefon, mail,
 //      spalten), pas un seul nombre : un masque qui ne compte rien ne prouve
-//      pas qu'il a regardé ;
+//      pas qu'il a regardé. Et il rend AUSSI ce qu'il a cherché (`gesucht`),
+//      combien de noms distincts il a rencontrés (`gefunden`) et combien sont
+//      restés muets (`stumm`) : sans ces trois-là, « namen: 0 » se lit comme
+//      « rien de sensible » alors qu'il peut dire « la liste ne vaut plus pour
+//      ces données » ou « l'écran n'était pas rendu » ;
 //    · la liste des noms vient de `src/lib/demoData.js` et doit être relue
 //      quand ce fichier change.
 //
@@ -46,6 +50,15 @@ window.__maskieren = () => {
   const MAIL = /[\w.+-]+@[\w-]+(\.[\w-]+)+/g;
   const VERB = ["gemeldet als", "abgerechnet als", "aufenthalt", "arbeitserlaubnis"];
   const zahl = { namen: 0, vornamen: 0, telefon: 0, mail: 0, spalten: 0 };
+  // 02.10.2026 (fenêtre 1, puis fenêtre 5) : le compte des remplacements ne
+  // dit pas ce que le masque a CHERCHÉ. « namen: 0 » se lit comme « aucun nom
+  // sensible à l'écran » alors qu'il peut aussi dire « la liste ne vaut plus
+  // pour ces données » ou « l'écran n'était pas encore rendu ». Le masque tient
+  // donc le registre de ce qu'il a trouvé, par famille, et rend trois nombres :
+  // combien il cherchait, combien il a rencontré, combien sont restés muets.
+  // Les COMPTES seulement : les noms cherchés ne sortent pas d'ici, ils
+  // finiraient dans un journal.
+  const gefunden = { namen: new Set(), vornamen: new Set(), verben: new Set() };
   // 01.10.2026 . le compteur des champs et des options : la fusion des
   // ecritures des fenetres 4 et 6 l employait sans le declarer, et le masque
   // levait « n is not defined » sur tout ecran qui porte un champ rempli, donc
@@ -54,14 +67,14 @@ window.__maskieren = () => {
   const ersetze = (t) => {
     let r = t;
     NAMEN.forEach((x, i) => {
-      if (r.includes(x)) { r = r.split(x).join(ERS[i]); zahl.namen++; }
+      if (r.includes(x)) { r = r.split(x).join(ERS[i]); zahl.namen++; gefunden.namen.add(x); }
       const teile = x.split(" ");
       const rev = teile[1] + ", " + teile[0];
-      if (r.includes(rev)) { r = r.split(rev).join(ERS[i]); zahl.namen++; }
+      if (r.includes(rev)) { r = r.split(rev).join(ERS[i]); zahl.namen++; gefunden.namen.add(x); }
     });
     VORNAMEN.forEach((x, i) => {
       const re = new RegExp("(^|[^\\p{L}])" + x + "(?![\\p{L}])", "gu");
-      if (re.test(r)) { r = r.replace(re, (m, vor) => vor + VORN_ERS[i]); zahl.vornamen++; }
+      if (re.test(r)) { r = r.replace(re, (m, vor) => vor + VORN_ERS[i]); zahl.vornamen++; gefunden.vornamen.add(x); }
     });
     if (MAIL.test(r)) { r = r.replace(MAIL, "Mail ···"); zahl.mail++; }
     MAIL.lastIndex = 0;
@@ -118,7 +131,10 @@ window.__maskieren = () => {
   for (const t of document.querySelectorAll("table")) {
     const ths = [...t.querySelectorAll("thead th, tr:first-child th")];
     const idx = [];
-    ths.forEach((th, i) => { if (VERB.some((v) => norm(th.textContent).includes(v))) idx.push(i); });
+    ths.forEach((th, i) => {
+      const traf = VERB.filter((v) => norm(th.textContent).includes(v));
+      if (traf.length) { idx.push(i); traf.forEach((v) => gefunden.verben.add(v)); }
+    });
     for (const row of t.rows) {
       for (const i of idx) {
         if (row.cells[i]) { row.cells[i].style.setProperty("visibility", "hidden", "important"); zahl.spalten++; }
@@ -128,6 +144,20 @@ window.__maskieren = () => {
   // Le compte des remplacements, par famille : un masque qui ne compte rien
   // ne prouve pas qu'il a regardé.
   zahl.felder = n;
+  // Et le compte de la RECHERCHE, pour que zéro remplacement se laisse lire.
+  // « gesucht.namen: 5, gefunden.namen: 0, stumm.namen: 5 » est une phrase
+  // complète : le masque a cherché cinq noms et n'en a vu aucun. « gesucht: 5,
+  // gefunden: 2, stumm: 3 » en est une autre : il travaille, et trois noms de
+  // la liste ne vivent pas sur cet écran. Ce qui n'est PAS cherché ne peut pas
+  // être rendu ici ; sur des données de production, la liste est fausse et
+  // aucun de ces nombres ne vaut (voir l'en-tête).
+  zahl.gesucht = { namen: NAMEN.length, vornamen: VORNAMEN.length, verben: VERB.length };
+  zahl.gefunden = { namen: gefunden.namen.size, vornamen: gefunden.vornamen.size, verben: gefunden.verben.size };
+  zahl.stumm = {
+    namen: NAMEN.length - gefunden.namen.size,
+    vornamen: VORNAMEN.length - gefunden.vornamen.size,
+    verben: VERB.length - gefunden.verben.size,
+  };
   return zahl;
 };
 window.__maskieren();
