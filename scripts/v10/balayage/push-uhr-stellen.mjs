@@ -127,9 +127,19 @@ export async function hauptlauf(argv, d = {}) {
     return 1;
   }
   let { sql, refs, token } = d;
+  //  02.10.2026 · LE JETON SE LIT PAR jeton(), JAMAIS PAR m.token.
+  //  sql-mondes.mjs n exporte AUCUN token : il exporte la FONCTION jeton()
+  //  (environnement, puis ~/.supabase/access-token, puis le pont PowerShell).
+  //  Lu par l ancien nom, le jeton valait undefined, l API de gestion
+  //  refusait, et les deux controles qui en dependent sortaient « illisible »
+  //  dans les DEUX mondes : la version de push-dispatch servie, et les noms
+  //  des trois secrets VAPID. Le garde tenait, mais il refusait pour une
+  //  cause qui n etait pas celle du monde. Un outil qui ne sait plus lire son
+  //  jeton accuse la production a sa place. push-schluessel-setzen.mjs porte
+  //  la meme lecture, c est elle qui fait foi.
   if (!sql || !refs || !token) {
     const m = await (d.laden || (() => import("./sql-mondes.mjs")))();
-    sql = sql || m.sql; refs = refs || m.refs; token = token || m.token;
+    sql = sql || m.sql; refs = refs || m.refs; token = token || (typeof m.jeton === "function" ? m.jeton() : m.token);
   }
   const f = d.fetch || fetch;
   const pause = d.pause || warten;

@@ -156,4 +156,31 @@ describe("push-uhr-stellen", () => {
     expect(planen({ basis: BASIS_OK, job: [{ jobname: "push-uhr", active: true }], fn: { da: true, verify_jwt: false, tor: true },
       secrets: ["VAPID_PUBLIC_KEY", "VAPID_PRIVATE_KEY", "VAPID_SUBJECT"] }).refus).toEqual([]);
   });
+
+  // ============================================================
+  //  02.10.2026 · LE JETON NON INJECTE SE LIT PAR jeton().
+  //  Ce banc injectait TOUJOURS token, donc le chemin reel du jeton n etait
+  //  jamais joue. L outil lisait m.token, que sql-mondes.mjs n exporte PAS
+  //  (il exporte la FONCTION jeton()), et partait avec « Bearer undefined » :
+  //  l API de gestion refusait, la version servie de push-dispatch et les noms
+  //  des trois secrets VAPID sortaient « illisible » dans les DEUX mondes, et
+  //  le refus accusait le monde au lieu de l outil. Le faux module porte ici
+  //  la MEME forme que sql-mondes.mjs : jeton(), et rien qui s appelle token.
+  // ============================================================
+  it("sans jeton injecte, l outil le prend par jeton(), la forme que sql-mondes.mjs expose", async () => {
+    const w = welt();
+    const sorti = [];
+    const code = await hauptlauf(["node", "push-uhr-stellen.mjs", "staging"], {
+      fetch: w.f, pause: async () => {}, geduld: 3,
+      log: (...x) => sorti.push(x.join(" ")), err: (...x) => sorti.push(x.join(" ")),
+      laden: async () => ({ sql: w.sql, refs: REFS, jeton: () => TOKEN }),
+    });
+    const tout = sorti.join("\n");
+    const vers = w.appels.filter((a) => /api\.supabase\.com/.test(a.url));
+    expect(vers.length, "l API de gestion a bien ete appelee").toBeGreaterThan(0);
+    for (const a of vers) expect(a.auth, "chaque appel porte le jeton, jamais undefined").toBe("Bearer " + TOKEN);
+    expect(tout, "la version servie se lit").not.toMatch(/fonction : illisible/);
+    expect(tout, "les noms des secrets se lisent").not.toMatch(/secrets\s*: illisibles/);
+    expect(code, "rien ne manque dans ce monde : aucun refus").toBe(0);
+  });
 });
