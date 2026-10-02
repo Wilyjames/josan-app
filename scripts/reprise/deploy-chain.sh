@@ -24,10 +24,16 @@ cp "$REPO/.env" "$WT/.env"
 echo "[$(date +%H:%M:%S)] build 1" >> "$LOG/chaine.txt"
 npm run build > "$LOG/build1.txt" 2>&1; B1=$?; echo "BUILD1=$B1" >> "$LOG/chaine.txt"
 [ "$B1" -ne 0 ] && exit 93
+# OHNE_SUITE=1 : exception sur ordre de Wilfrid (02.10, Tutorial lot 3) ; la
+# suite est sautee, le journal le dit, et elle se joue APRES le deploiement.
+if [ "${OHNE_SUITE:-0}" = "1" ]; then
+echo "[$(date +%H:%M:%S)] OHNE_SUITE=1 : suite SAUTEE sur ordre de Wilfrid, a jouer apres" >> "$LOG/chaine.txt"
+else
 echo "[$(date +%H:%M:%S)] suite" >> "$LOG/chaine.txt"
 npx vitest run > "$LOG/vitest.txt" 2>&1; V=$?; echo "VITEST=$V" >> "$LOG/chaine.txt"
 grep -E "Test Files|Tests  " "$LOG/vitest.txt" | tail -2 >> "$LOG/chaine.txt"
 [ "$V" -ne 0 ] && exit 94
+fi
 # Les deux JSON de l'écran : comparer summe (régénéré contre commité), ne jamais mettre en ligne un JSON pire.
 node -e '
 const fs=require("fs"),{execSync}=require("child_process");
