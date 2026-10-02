@@ -16120,4 +16120,71 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
 [data-theme=dark] .jaa-btn,[data-theme=dark] .jar-btn{background:var(--flaeche);color:var(--tinte)}
 [data-theme=dark] .jaa-btn-stark,[data-theme=dark] .jar-btn-an{background:var(--akzent-weich)}
 /* ---- fin LOT-F-M ---- */
+
+/* ============================================================
+   S10 bis . 02.10.2026 - LE JOSAN-ASSISTENT, LA HIERARCHIE REMISE A L ENDROIT.
+
+   Ordre de Wilfrid : " Le module josan-assistant est tres moche...rend ca
+   harmonieux rafinné..corrige les tailles etc etc ".
+
+   CE QUI N ETAIT PAS LE DEFAUT, ET QU IL FAUT DIRE D ABORD. L ecran est
+   techniquement sain : mesure a 1440 et a 375, zero debordement, zero texte
+   plus etroit que son plus long mot, zero cible sous 44 px, aucun defilement
+   horizontal. Rien n est casse. Ce qui est en cause est la TYPOGRAPHIE, et
+   elle se mesure aussi.
+
+   LE DEFAUT, MESURE AUX DEUX LARGEURS : LA SALUTATION PASSE DEVANT LA REPONSE.
+     a 1440 : .ja-titel (" Guten Morgen, ... ") rend 22 px, et .ja-kopf, qui
+              porte LA REPONSE, rend 19 px ;
+     a 375  : .ja-titel rend 19 px, et .ja-kopf tombe a 17 px, exactement la
+              taille de .ja-name, de .ja-satz et du champ de saisie.
+   Au telephone la phrase la plus importante de l ecran n a donc AUCUNE
+   distinction : elle a la taille d une ligne de liste. Et aux deux largeurs,
+   le bonjour est plus gros que ce qu on est venu lire. C est cela qui donne
+   l impression de plat : sept tailles entre 10 et 22 px, et la plus grosse
+   posee sur ce qui compte le moins.
+
+   CE QUE CE BLOC FAIT, et rien d autre.
+    1. La reponse devient le plus gros texte de l ecran, la salutation recule
+       d un cran. Les deux echangent leur jeton, aux deux largeurs.
+    2. Au telephone, les lignes de LISTE cessent de concurrencer la reponse :
+       elles reviennent a --fs-lg. La PROSE (.ja-satz) et la question qu on a
+       soi-meme posee (.ja-frage-t) gardent --fs-xl : on les lit, on ne les
+       balaie pas. L echelle devient 19 / 17 / 15 / 13, quatre crans nets au
+       lieu de sept crans confondus.
+    3. Une phrase ne descend plus sous le plancher de lecture. .jar-kz-q
+       portait --t-mikro, c est-a-dire --fs-xxs, et rendait 11,5 px pour une
+       PHRASE entiere (" Noch nichts beurteilt. Diese Zahl zaehlt dieses
+       Geraet. "). Un libelle de deux mots peut vivre a cette taille, pas une
+       phrase : elle passe a --fs-xs.
+    4. La rangee des onglets se range en DEUX COLONNES au telephone au lieu
+       de 3 + 1. Elle se replie deja, et ce repli est un choix mesure du jour
+       que ce bloc ne defait pas : a quatre onglets le contenu fait 409 px
+       dans 330, et un onglet hors cadre est une porte qu on ne voit pas. Mais
+       3 + 1 laisse le quatrieme seul sur sa ligne ; deux colonnes egales
+       donnent le meme nombre de lignes, des cibles plus larges, et la meme
+       forme que .pa2-reiter emploie deja au telephone. La hauteur ne change
+       pas, la raggedness disparait.
+
+   AUCUNE COULEUR NEUVE, aucun pixel en dur : les jetons de la charte
+   seulement, donc le theme sombre suit sans une ligne de plus.
+   AUCUN ACCENT GRAVE : styles.js est un GABARIT.
+   ============================================================ */
+/* 1 . LA REPONSE PASSE DEVANT LA SALUTATION, aux deux largeurs. */
+.ja-titel{font-size:var(--fs-2xl)}
+.ja-kopf{font-size:var(--fs-3xl)}
+
+@media (max-width:430px){
+ /* 1 bis . le meme echange au telephone, un cran plus bas chacun. */
+ .ja-titel{font-size:var(--fs-xl)}
+ .ja-kopf{font-size:var(--fs-2xl)}
+ /* 2 . les lignes de LISTE reculent ; la prose et sa propre question restent. */
+ .ja-name,.ja-nam{font-size:var(--fs-lg)}
+ /* 4 . deux colonnes egales plutot que trois onglets et un orphelin. */
+ .ja-reiter{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:var(--sp-1) var(--sp-2)}
+ .ja-reiter>.ja-reit{width:100%;padding:0 var(--sp-2);text-align:center}
+}
+/* 3 . une phrase ne descend pas sous le plancher de lecture. */
+.jar-kz-q{font-size:var(--fs-xs)}
+/* ---- fin S10 bis JOSAN-ASSISTENT ---- */
 `;
