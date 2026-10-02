@@ -30,6 +30,17 @@ import { tt, ttFor } from "../../../i18n.js";
 import { frageStellen, frageSchluessel, FRAGEN } from "../../../lib/assistent/faktenraum.js";
 import { formulieren } from "../../../lib/assistent/formulierung.js";
 import { gesteAusfuehren } from "../../../lib/assistent/geste.js";
+// LOT F et LOT M (02.10.2026, clause 340) — la liste des travaux et le retour
+// sous une reponse. Les deux modules sont PURS : le stockage leur est passe.
+import {
+  auftraegeLesen, auftragSetzen, auftraegeLage, STAND,
+} from "../../../lib/assistent/auftraege.js";
+import {
+  rueckmeldungenLesen, rueckmeldungMerken, rueckmeldungNeu, rueckmeldungKennzahl,
+  urteilFuer,
+} from "../../../lib/assistent/rueckmeldung.js";
+import AuftraegeListe from "./AuftraegeListe.jsx";
+import RueckmeldungLeiste from "./RueckmeldungLeiste.jsx";
 import { gliedern, sprechtext, berufFuer, grussFuer, vorname, BLOCK_SICHTBAR } from "../../../lib/assistent/lesart.js";
 import { verlaufLesen, verlaufMerken, verlaufLeeren, verlaufEintrag,
   favoritenLesen, favoritUmschalten, istFavorit } from "../../../lib/assistent/gedaechtnis.js";
@@ -211,6 +222,12 @@ export default function AssistentFrage({
   const [reiter, setReiter] = useState("gespraech");
   const [verlauf, setVerlauf] = useState(() => (gross ? verlaufLesen(sp) : null));
   const [favoriten, setFavoriten] = useState(() => favoritenLesen(sp));
+  // LOT F et M — LUS UNE FOIS, AU MONTAGE, ET PARESSEUSEMENT. Un `setState`
+  // dans un effet relirait le stockage a chaque rendu et ferait clignoter la
+  // liste ; `null` veut dire « non lu », et les deux panneaux ecrivent alors
+  // « nicht gemessen » au lieu de « rien ».
+  const [auftraege, setAuftraege] = useState(() => (gross ? auftraegeLesen(sp) : null));
+  const [rueckmeldungen, setRueckmeldungen] = useState(() => rueckmeldungenLesen(sp));
   const diktat = useRef(null);
   const ende = useRef(null);
   const zaehler = useRef(0);
@@ -277,6 +294,42 @@ export default function AssistentFrage({
     } finally { setLaeuft(false); }
   };
 
+  // LOT F — LE OUI PASSE PAR LA PORTE, et la liste ne note qu APRES.
+  //  Si la porte refuse, le travail passe a « nicht ausgefuehrt » AVEC le
+  //  motif de la porte : un travail manque sans raison serait un refus muet.
+  const auftragAnnehmen = async (a) => {
+    if (laeuft) return;
+    setLaeuft(true);
+    try {
+      const r = await gesteAusfuehren(a && a.geste, {
+        akteur: kontext && kontext.person ? { name: kontext.person.name, rolle: kontext.drole || null } : null,
+        tueren, frage: a && a.frage ? a.frage : null,
+      });
+      setErgebnis(r);
+      const fin = auftragSetzen(sp, a.id,
+        r && r.ok ? STAND.ERLEDIGT : STAND.GESCHEITERT,
+        r && r.ok ? null : ((r && r.refus && r.refus.text) || "Die Tür hat den Schritt abgelehnt."));
+      if (fin && fin.liste) setAuftraege(fin.liste);
+    } finally { setLaeuft(false); }
+  };
+  // L ECART EXIGE SON MOTIF, et c est la personne qui le donne : l ecran ne
+  // fabrique pas une raison a sa place.
+  const auftragVerwerfen = (a) => {
+    const fin = auftragSetzen(sp, a.id, STAND.VERWORFEN, "Von der Person verworfen.");
+    if (fin && fin.liste) setAuftraege(fin.liste);
+  };
+  // LOT M — un jugement remplace le precedent ; `null` si le stockage se tait.
+  const beurteilen = (frage, urteil, eintrag) => {
+    const neu = rueckmeldungMerken(sp, rueckmeldungNeu({
+      frage, urteil,
+      profil: kontext && kontext.drole,
+      familie: eintrag && eintrag.e ? eintrag.e.frage : null,
+      sprache: eintrag && eintrag.e ? eintrag.e.spracheDerFrage : null,
+      erkannt: eintrag && eintrag.e ? !!eintrag.e.erkannt : null,
+    }));
+    if (neu) setRueckmeldungen(neu);
+  };
+
   const vorschlag = (eintrag, v) => stellen(`${eintrag.text}${v.einsetzen}`);
   const stern = (q) => { const neu = favoritUmschalten(sp, q); if (neu) setFavoriten(neu); };
 
@@ -303,13 +356,18 @@ export default function AssistentFrage({
 
       {gross ? (
         <nav className="ja-reiter" data-anker="assistent.reiter">
-          {[["gespraech", "Unterhaltung"], ["favoriten", "Favoriten"], ["verlauf", "Verlauf"]].map(([id, label]) => (
+          {[["gespraech", "Unterhaltung"], ["auftraege", "Aufträge"], ["favoriten", "Favoriten"], ["verlauf", "Verlauf"]].map(([id, label]) => (
             <button key={id} type="button" className={"ja-reit" + (reiter === id ? " ja-reit-an" : "")}
               data-anker={"assistent.reiter-" + id} aria-pressed={reiter === id} onClick={() => setReiter(id)}>
               {tt(label)}
             </button>
           ))}
         </nav>
+      ) : null}
+
+      {gross && reiter === "auftraege" ? (
+        <AuftraegeListe auftraege={auftraege} lage={auftraegeLage(auftraege, { jetzt: jetzt ? new Date(jetzt).toISOString() : null })}
+          busy={laeuft} onAnnehmen={auftragAnnehmen} onVerwerfen={auftragVerwerfen} />
       ) : null}
 
       {gross && reiter === "favoriten" ? (
@@ -373,6 +431,20 @@ export default function AssistentFrage({
               ) : null}
               <Antwort eintrag={x} sprache={sprache} laeuft={laeuft} kannLesen={kannLesen}
                 spricht={spricht === x.id} onLesen={() => lesen(x)} onVorschlag={vorschlag} onGeste={ausfuehren} />
+              {/* LOT M — le retour se pose sous une REPONSE, jamais sous un
+                  refus ni sous une question de precision : on ne demande pas
+                  si une porte fermee a ete utile. L indicateur ne parait que
+                  sous la derniere, pour ne pas repeter un chiffre a chaque
+                  tour du fil. */}
+              {x.f && x.f.art === "antwort" ? (
+                <RueckmeldungLeiste
+                  urteil={urteilFuer(rueckmeldungen, x.text)}
+                  kennzahl={i === faden.length - 1
+                    ? rueckmeldungKennzahl(rueckmeldungen, { profil: kontext && kontext.drole })
+                    : null}
+                  busy={laeuft}
+                  onUrteil={(u) => beurteilen(x.text, u, x)} />
+              ) : null}
               {i === faden.length - 1 && ergebnis ? (
                 <p data-anker="assistent.ergebnis" className="ja-ergebnis">
                   {ergebnis.ok

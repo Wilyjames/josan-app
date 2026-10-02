@@ -30,6 +30,27 @@ export const ASSISTENT_ANKER = Object.freeze([
   "assistent.grenze",        // une phrase de limite
   "assistent.gesten",        // la rangée des gestes
   "assistent.ergebnis",      // le résultat d'un geste exécuté
+  // LOT F (02.10.2026) — la liste des travaux et ses trois niveaux.
+  "assistent.auftraege",           // le panneau entier
+  "assistent.auftraege.ungelesen", // la liste n'a pas répondu
+  "assistent.auftraege.leer",      // lue, et vide
+  "assistent.auftraege.wartet",    // ce qui attend depuis la veille (relance)
+  "assistent.auftrag",             // une ligne
+  "assistent.auftrag.stufe",       // son niveau d'engagement
+  "assistent.auftrag.stand",       // son état
+  "assistent.auftrag.wer",         // qui l'a confié
+  "assistent.auftrag.zeit",        // quand
+  "assistent.auftrag.grund",       // pourquoi écarté ou manqué
+  "assistent.auftrag.annehmen",    // le oui
+  "assistent.auftrag.verwerfen",   // l'écart, qui exige son motif
+  // LOT M (02.10.2026) — le retour sous une réponse, et l'indicateur.
+  "assistent.rueckmeldung",            // la barre sous une réponse
+  "assistent.rueckmeldung.hilfreich",  // oui
+  "assistent.rueckmeldung.nicht",      // non
+  "assistent.rueckmeldung.dank",       // le mot après le clic
+  "assistent.kennzahl",                // l'indicateur
+  "assistent.kennzahl.quelle",         // ce qu'il compte : CET appareil
+  "assistent.kennzahl.ohne",           // sans échantillon : aucun taux
 ]);
 
 /** Le préfixe d'une ancre de geste, suivi de son identifiant. Écrit en

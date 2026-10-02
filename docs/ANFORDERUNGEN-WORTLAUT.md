@@ -7356,3 +7356,13 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    Entfernungs-Matrix, « Entfernung korrigieren » et « Reihenfolge der
    Vorschläge » se montrent AVANT le plan, comme avant. La règle de la
    feuille qui les renvoyait derrière le plan au téléphone est retirée.]
+
+« Il faut egalement update les données  demo que ca soit adaptée a tt les nouveaux updates du systeme.. »
+
+[→ (345) LES DONNÉES DE DÉMONSTRATION SE METTENT À JOUR, POUR TOUS LES UPDATES
+   DU SYSTÈME. Reçu le 02.10.2026 vers 02h05. La démonstration doit porter
+   de quoi montrer chaque chose livrée depuis lundi : des postes ouverts pour
+   le Planungsassistent, des adresses pour les distances, des cas de
+   logement, des écarts de qualité, des leçons, des documents préparés et
+   signables, des Leistungsnachweise des trois types, des Soll-Stunden, et
+   le reste. Des données INVENTÉES, jamais de vraies personnes.]
