@@ -349,6 +349,9 @@ describe("S6-K ⑥ la leçon propose, la porte décide — prouvé dans la sourc
       "modules/ln/components/LnwTab.jsx",
       "modules/unterkunft/components/UnterkunftEntscheidung.jsx",
       "modules/material/components/MaterialVorschlaege.jsx",
+      // 02.10.2026 · Wortlaut 345 : le semis de démonstration écrit des leçons
+      // d exemple par la porte de la mémoire ; il ne décide de rien.
+      "lib/demo/erfahrung.demodata.js",
     ]);
     expect(importeurs.filter((r) => !erlaubt.has(r))).toEqual([]);
   });

@@ -141,7 +141,10 @@ describe("S404→S411 · chaque profil hors de son domaine", () => {
     // `nichtkonformitaet_melden` et `nichtkonformitaet_abschluss` (Q13, Q14,
     // fusion de QM1 23b5b61a : signaler est a tous, clore aux trois decideurs,
     // evaluer reste `nichtkonformitaet`). L ordre est celui de roles.js ; 47.
-    expect(b).toEqual(["plan","material","fuhrpark","bestaetigung","durchfuehrung","zeitbefund","nachtrag","nachtrag_entscheiden","abschluss","ln","ln_anforderung","einsatz_freigabe","buero","kraftstoff","tankbeleg_zuordnung","unterkunft","fahrgemeinschaft","dateien","anschlaege","kosten","entscheidung","entscheidung_vorschlag","lohn","lohn_abzuege","lohn_export","berichte_lesen","dokumentation","antraege","abwesenheit","nachrichten","sakra","koordination","ziele","notation","projekte","akte","dokument-senden","qm_freigabe","dokument_archivieren","nichtkonformitaet_melden","nichtkonformitaet","nichtkonformitaet_abschluss","kette","verlauf","verwaltung","meldungen","lesequittung"]);
+    // 02.10 (S6, fusion de fd2c8a05) : + `erfahrung` — valider, retirer ou
+    // rouvrir une lecon de la memoire d experience (master, chefin,
+    // teamleiter) ; 48.
+    expect(b).toEqual(["plan","material","fuhrpark","bestaetigung","durchfuehrung","zeitbefund","nachtrag","nachtrag_entscheiden","abschluss","ln","ln_anforderung","einsatz_freigabe","buero","kraftstoff","tankbeleg_zuordnung","unterkunft","fahrgemeinschaft","dateien","anschlaege","kosten","entscheidung","entscheidung_vorschlag","lohn","lohn_abzuege","lohn_export","berichte_lesen","dokumentation","antraege","abwesenheit","nachrichten","sakra","koordination","ziele","notation","projekte","akte","dokument-senden","qm_freigabe","dokument_archivieren","nichtkonformitaet_melden","nichtkonformitaet","nichtkonformitaet_abschluss","kette","erfahrung","verlauf","verwaltung","meldungen","lesequittung"]);
     for (const k of b) {
       expect(SCHREIB_BEREICHE[k].label, k).toBeTruthy();
       expect(Array.isArray(SCHREIB_BEREICHE[k].standard), k).toBe(true);

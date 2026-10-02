@@ -1,6 +1,9 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 02.10.2026 - Wortlaut 340 : Planungsassistent, lots E, F et G (remplacement, comparaison, adresses)
+    "Zuerst einen Satz schreiben.": "Écris d'abord une phrase.",
+    "In dieser Ansicht wird nichts eingetragen.": "Dans cette vue, rien n'est inscrit.",
     "Die Auftragsliste wurde nicht gelesen.": "La liste des travaux n'a pas été lue.",
     "Heute erledigt": "Fait aujourd'hui",
     "Bleibt offen": "Reste ouvert",
@@ -11356,6 +11359,9 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 02.10.2026 - Wortlaut 340 : Planungsassistent, lots E, F et G (remplacement, comparaison, adresses)
+    "Zuerst einen Satz schreiben.": "Write a sentence first.",
+    "In dieser Ansicht wird nichts eingetragen.": "Nothing is entered in this view.",
     "Die Auftragsliste wurde nicht gelesen.": "The job list has not been read.",
     "Heute erledigt": "Done today",
     "Bleibt offen": "Still open",
@@ -22690,6 +22696,9 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 02.10.2026 - Wortlaut 340 : Planungsassistent, lots E, F et G (remplacement, comparaison, adresses)
+    "Zuerst einen Satz schreiben.": "Önce bir cümle yaz.",
+    "In dieser Ansicht wird nichts eingetragen.": "Bu görünümde hiçbir şey kaydedilmez.",
     "Die Auftragsliste wurde nicht gelesen.": "Görev listesi okunmadı.",
     "Heute erledigt": "Bugün tamamlandı",
     "Bleibt offen": "Açık kalıyor",
@@ -34025,6 +34034,9 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 02.10.2026 - Wortlaut 340 : Planungsassistent, lots E, F et G (remplacement, comparaison, adresses)
+    "Zuerst einen Satz schreiben.": "Najpierw napisz zdanie.",
+    "In dieser Ansicht wird nichts eingetragen.": "W tym widoku nic nie jest wpisywane.",
     "Die Auftragsliste wurde nicht gelesen.": "Lista zadań nie została odczytana.",
     "Heute erledigt": "Zrobione dzisiaj",
     "Bleibt offen": "Pozostaje otwarte",
@@ -45366,6 +45378,9 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 02.10.2026 - Wortlaut 340 : Planungsassistent, lots E, F et G (remplacement, comparaison, adresses)
+    "Zuerst einen Satz schreiben.": "Scrie mai întâi o propoziție.",
+    "In dieser Ansicht wird nichts eingetragen.": "În această vizualizare nu se înscrie nimic.",
     "Die Auftragsliste wurde nicht gelesen.": "Lista de sarcini nu a fost citită.",
     "Heute erledigt": "Făcut astăzi",
     "Bleibt offen": "Rămâne deschis",
