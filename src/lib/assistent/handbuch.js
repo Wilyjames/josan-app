@@ -27,35 +27,25 @@ import { ABSCHNITTE, HANDBUECHER } from "./handbuchIndex.js";
 import { woerterVon, wortNormal } from "./worte.js";
 
 /**
- *  LE NOM DES MANUELS.
+ *  LE NOM D'UN MANUEL — lu dans l'index, pas écrit ici.
  *
- *  Les trente-cinq manuels portent TOUS le même `h1` (« Notice
- *  d'utilisation »), qui ne les distingue donc pas. Leur identité est leur
- *  fichier, et c'est lui que l'écran ouvre. Cette table donne à chacun le nom
- *  sous lequel la maison le désigne ; un fichier absent de la table se cite
- *  par son nom de fichier, jamais par un nom inventé.
+ *  02.10.2026, remarque de la fenêtre intégratrice : un titre de manuel n'est
+ *  pas un texte d'écran. « Einsatzleiter » reste « Einsatzleiter » en roumain
+ *  comme en polonais, puisque c'est le nom du document que l'écran ouvre.
+ *  Ces noms vivaient ici, dans un littéral, où le balayage des textes d'écran
+ *  les réclamait en cinq langues ; ils sont désormais une DONNÉE de l'index,
+ *  posée par `scripts/assistent/handbuch-index-bauen.mjs` avec le reste de ce
+ *  qu'on sait des manuels.
+ *
+ *  Un manuel absent de l'index garde son nom de fichier : jamais un nom
+ *  inventé pour un document qu'on ne connaît pas.
  */
-export const HANDBUCH_NAME = Object.freeze({
-  administrator: "Administrator",
-  einsatzleiter: "Einsatzleiter",
-  fahrgemeinschaft: "Fahrgemeinschaft",
-  fuhrpark: "Fuhrpark",
-  geschaeftsfuehrung: "Geschäftsführung",
-  "guide-general": "Allgemeine Einführung",
-  kraftstoff: "Kraftstoff",
-  lnb: "Lohnbuchhaltung",
-  lohn: "Lohn",
-  material: "Material",
-  mitarbeiter: "Mitarbeiter",
-  "mitarbeiter-de": "Mitarbeiter (deutsch)",
-  projektmanager: "Projektmanager",
-  sakra: "Sakra",
-  statistiker: "Statistiker",
-  teamleiter: "Teamleiter",
-  unterkunft: "Unterkunft",
-  verwaltung: "Verwaltung",
-  unterweisungen: "Unterweisungen (Übersicht)",
-});
+export function handbuchName(stamm) {
+  const s = String(stamm == null ? "" : stamm).trim();
+  if (!s) return "";
+  const h = HANDBUECHER.find((x) => x.h === s);
+  return (h && h.name) || s;
+}
 
 /**
  *  LA DATE D'UN MANUEL, et pourquoi elle voyage avec chaque citation.
@@ -74,17 +64,6 @@ export const HANDBUCH_NAME = Object.freeze({
 export function handbuchStand(stamm) {
   const h = HANDBUECHER.find((x) => x.h === stamm);
   return (h && h.stand) || null;
-}
-
-/** Le nom d'un manuel, ou son fichier quand la table ne le nomme pas. */
-export function handbuchName(stamm) {
-  const s = String(stamm == null ? "" : stamm).trim();
-  if (!s) return "";
-  if (HANDBUCH_NAME[s]) return HANDBUCH_NAME[s];
-  // les Unterweisungen portent leur profil dans leur nom de fichier
-  const u = /^unterweisung-(.+)$/.exec(s);
-  if (u) return "Unterweisung " + (HANDBUCH_NAME[u[1]] || u[1]);
-  return s;
 }
 
 /**

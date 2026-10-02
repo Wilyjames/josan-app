@@ -20,7 +20,7 @@
 import { describe, it, expect } from "vitest";
 import {
   handbuchSuche, handbuchSaetze, handbuchGeste, handbuchName,
-  frageWoerter, SPRACHBRUECKE, HANDBUCH_NAME,
+  frageWoerter, SPRACHBRUECKE,
 } from "../handbuch.js";
 import { ABSCHNITTE, HANDBUECHER } from "../handbuchIndex.js";
 import { wortNormal, woerterVon, LEERE_WOERTER } from "../worte.js";
@@ -54,8 +54,12 @@ describe("Lot L · UNIT — le repli des mots, partagé avec l'index", () => {
   });
 
   it("un manuel se nomme, et un manuel inconnu garde son nom de fichier", () => {
-    expect(handbuchName("lohn")).toBe(HANDBUCH_NAME.lohn);
-    expect(handbuchName("unterweisung-lohn")).toBe("Unterweisung " + HANDBUCH_NAME.lohn);
+    // le nom vient de l'INDEX, pas d'un littéral de la logique : un titre de
+    // manuel n'est pas un texte d'écran, il ne se traduit pas en cinq langues.
+    const lohn = HANDBUECHER.find((h) => h.h === "lohn");
+    expect(lohn.name, "l'index porte le nom").toBeTruthy();
+    expect(handbuchName("lohn")).toBe(lohn.name);
+    expect(handbuchName("unterweisung-lohn")).toBe("Unterweisung " + lohn.name);
     expect(handbuchName("un-manuel-qui-nexiste-pas")).toBe("un-manuel-qui-nexiste-pas");
     expect(handbuchName("")).toBe("");
   });

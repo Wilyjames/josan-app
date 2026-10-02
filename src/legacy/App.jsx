@@ -1251,7 +1251,9 @@ export default function App({account,onSignOut}={}){
     seedeDemoNotifications(); // n°94 : LA CLOCHE — 12 notifs Dispo (routées) + notifs MA
     // 11.09.2026 (23 h 50), ordre de Wilfrid « la démo adaptée à toute l app » : le semis du reste (Lohnsätze, Fahrgemeinschaften,
     // Unterkunft, Durchführung, Personalakte, Projekte, Freigaben, Statistik) — après les vingt semis, jamais avant.
-    import("../lib/demoWeltRest.js").then((m)=>m.seedeDemoRest(d)).catch((e)=>console.warn("[demo] Rest",e));
+    import("../lib/demoWeltRest.js").then((m)=>m.seedeDemoRest(d)).catch((e)=>console.warn("[demo] Rest",e))
+    // 02.10.2026 · Wortlaut 345 : le semis des modules nes depuis le 28.09, APRES celui du reste (il lit ce qu il a pose).
+      .then(()=>import("../lib/demoWeltOktober.js")).then((m)=>m.seedeDemoOktober(d)).catch((e)=>console.warn("[demo] Oktober",e));
   },[account,data]);
 
   const[demoGlobal,setDemoGlobalS]=useState(false);
@@ -2719,6 +2721,8 @@ export default function App({account,onSignOut}={}){
     // depuis un compte réel (backend kv) — le trou signalé par Wilfrid.
     seedeDemoNotifications();
     await import("../lib/demoWeltRest.js").then((m)=>m.seedeDemoRest(d)).catch((e)=>console.warn("[demo] Rest",e)); // 11.09.2026 : le semis du reste (toute l app)
+    // 02.10.2026 · Wortlaut 345 : le semis des modules nes depuis le 28.09, APRES celui du reste (il lit ce qu il a pose).
+    await import("../lib/demoWeltOktober.js").then((m)=>m.seedeDemoOktober(d)).catch((e)=>console.warn("[demo] Oktober",e));
     toast("Demo geladen — alle Rollen & Szenarien aktiv (Rollen-PINs 1111–7777, Master 2026)");};
 
   if(kundenSperre)return<div className="app-bg"><style>{css}</style>

@@ -7356,3 +7356,30 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    Entfernungs-Matrix, « Entfernung korrigieren » et « Reihenfolge der
    Vorschläge » se montrent AVANT le plan, comme avant. La règle de la
    feuille qui les renvoyait derrière le plan au téléphone est retirée.]
+
+« Il faut egalement update les données  demo que ca soit adaptée a tt les nouveaux updates du systeme.. »
+
+[→ (345) LES DONNÉES DE DÉMONSTRATION SE METTENT À JOUR, POUR TOUS LES UPDATES
+   DU SYSTÈME. Reçu le 02.10.2026 vers 02h05. La démonstration doit porter
+   de quoi montrer chaque chose livrée depuis lundi : des postes ouverts pour
+   le Planungsassistent, des adresses pour les distances, des cas de
+   logement, des écarts de qualité, des leçons, des documents préparés et
+   signables, des Leistungsnachweise des trois types, des Soll-Stunden, et
+   le reste. Des données INVENTÉES, jamais de vraies personnes.]
+
+« Tout les ecrans doivent etre bien expliquées par les données demo..et chaque profil doit pouvoir avoir en haut un onglet tutorial ou  tout lui est expliquer meme avec les animations..comment on utilises son profil ..le tout avec les donnes demo et les explications.. ca doit etre fait mm pour les mitarbeiter.. »
+
+[→ (346) CHAQUE PROFIL A SON TUTORIAL, EN HAUT, AVEC DES ANIMATIONS, SUR LES
+   DONNÉES DE DÉMONSTRATION. Reçu le 02.10.2026 vers 02h12. ① Tous les écrans
+   sont bien expliqués par les données de démonstration (suite de la clause
+   345). ② Chaque profil porte en haut un onglet « Tutorial » où tout lui est
+   expliqué, avec des animations : comment on utilise son profil, écran par
+   écran, le tout sur les données de démonstration, avec les explications.
+   ③ Cela vaut aussi pour les Mitarbeiter.]
+
+« Le turorial doit expliquer de facon simple a quoi sert et comment utiliser chaque module..avec des animations  avec bcp de sagesse pour que l utilisateur commprenne facilement »
+
+[→ suite de la clause 346, le 02.10.2026 vers 02h20 : le Tutorial explique DE
+   FAÇON SIMPLE à quoi sert chaque module et comment on l'utilise, avec des
+   animations, et avec assez de soin pour que l'utilisateur comprenne
+   facilement. Module par module, pas seulement écran par écran.]
