@@ -52,7 +52,7 @@ export default function SchichtBestaetigung({ e, status, onAntwort, busy }) {
   };
 
   return (
-    <div className="bst no-print">
+    <div className="bst no-print" data-anker="bestaetigung.zeile">
       {st === "geaendert" && (
         <div className="bst-band">
           <b>⚠ {tt("Geändert — bitte neu bestätigen")}</b>
@@ -111,13 +111,13 @@ export default function SchichtBestaetigung({ e, status, onAntwort, busy }) {
         {(st === "abgelehnt" || (status && status.stellvertretend)) && status.grund
           && <span className="bst-grund">„{status.grund}“</span>}
         {st !== "bestaetigt" && (
-          <button className="bst-ok" disabled={busy}
+          <button className="bst-ok" data-anker="bestaetigung.ja" disabled={busy}
             onClick={() => sende("bestaetigt")}>
             ✓ {tt(st === "geaendert" ? "Neu bestätigen" : "Bestätigen")}
           </button>
         )}
         {st !== "abgelehnt" && (
-          <button className="bst-nein" disabled={busy}
+          <button className="bst-nein" data-anker="bestaetigung.nein" disabled={busy}
             onClick={() => setAblehnenOffen((v) => !v)}>
             ✕ {tt("Ablehnen")}
           </button>

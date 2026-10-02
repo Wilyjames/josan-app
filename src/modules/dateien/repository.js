@@ -683,8 +683,8 @@ async function seedFile(id, name, label = name, untertitel = "Baustellen-Foto", 
 
 export async function seedeDemoDateien(weeks = []) {
   // Krankmeldung (AU) de la démo — le binaire référencé par l'antrag demo2
-  // (state:antraege, fileId=au-demo-mesut) → Eingang de la Verwaltung.
-  await seedFile("au-demo-mesut", "AU_Mesut_Akbas.pdf", "Arbeitsunfähigkeitsbescheinigung", "Mitarbeiter-Dokument", "dokument");
+  // (state:antraege, fileId=au-demo-milan) → Eingang de la Verwaltung.
+  await seedFile("au-demo-milan", "AU_Mesut_Akbas.pdf", "Arbeitsunfähigkeitsbescheinigung", "Mitarbeiter-Dokument", "dokument");
   if (!weeks || !weeks.length) return;
   const w = weeks[weeks.length > 1 ? 1 : 0]; // 2ᵉ semaine (ouverte par défaut)
   if (!w || !w.tag) return;
@@ -697,9 +697,9 @@ export async function seedeDemoDateien(weeks = []) {
     await seedFile("foto-demo-2", "Absperrung_montiert.jpg", "Absperrung montiert");
     await seedFile("foto-demo-3", "Materiallieferung.jpg", "Materiallieferung");
     const liste = [
-      { id: "foto-demo-1", fileId: "foto-demo-1", name: "Gleisbereich (vorher)", note: "Zustand bei Ankunft", von: "Daniel Hebinger", ts: new Date(Date.now() - 3 * 3600000).toISOString(), demo: true },
-      { id: "foto-demo-2", fileId: "foto-demo-2", name: "Absperrung montiert", note: "Sicherung Ostseite", von: "Teddy Noumsi", ts: new Date(Date.now() - 2 * 3600000).toISOString(), demo: true },
-      { id: "foto-demo-3", fileId: "foto-demo-3", name: "Materiallieferung", note: "Anlieferung 07:30", von: "Daniel Hebinger", ts: new Date(Date.now() - 1 * 3600000).toISOString(), demo: true },
+      { id: "foto-demo-1", fileId: "foto-demo-1", name: "Gleisbereich (vorher)", note: "Zustand bei Ankunft", von: "Dorian Hellmann", ts: new Date(Date.now() - 3 * 3600000).toISOString(), demo: true },
+      { id: "foto-demo-2", fileId: "foto-demo-2", name: "Absperrung montiert", note: "Sicherung Ostseite", von: "Timon Neuber", ts: new Date(Date.now() - 2 * 3600000).toISOString(), demo: true },
+      { id: "foto-demo-3", fileId: "foto-demo-3", name: "Materiallieferung", note: "Anlieferung 07:30", von: "Dorian Hellmann", ts: new Date(Date.now() - 1 * 3600000).toISOString(), demo: true },
     ];
     await sSet(BAUSTELLENFOTOS_KEY, { ...fotos, [baustelleKey]: [...(fotos[baustelleKey] || []), ...liste] });
     invalidateFotos();

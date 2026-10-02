@@ -239,7 +239,7 @@ describe("R11 · A10 — orphelins et cascades", () => {
     });
     await materialRepository.bewegungBuchen({
       artikelId: ID, typ: "ausgabe", baustelle: "P-R11-BAU-2", menge: 2,
-      wer: "Lager", empfaenger: "Daniel Hebinger", empfaengerId: "daniel-hebinger",
+      wer: "Lager", empfaenger: "Dorian Hellmann", empfaengerId: "dorian-hellmann",
     });
     await materialRepository.rueckgabeEinreichen({
       artikelId: ID, baustelle: BAU, menge: 1, maId: "alex-nguefack", maName: MA,
@@ -301,8 +301,8 @@ describe("R11 · A15 — Wortlaut 124 A : un transfert n'est pas un retour, le m
     });
     await materialRepository.transferBuchen({
       artikelId: ID, vonBaustelle: BAU, nachBaustelle: "P-R11-BAU-2", menge: 4,
-      wer: "Lager", grund: "Kolonne umgesetzt", empfaenger: "Daniel Hebinger",
-      empfaengerId: "daniel-hebinger",
+      wer: "Lager", grund: "Kolonne umgesetzt", empfaenger: "Dorian Hellmann",
+      empfaengerId: "dorian-hellmann",
     });
     const offen = offeneRueckgaben(inv(), state().bewegungen, [], JETZT, []);
     expect(offen, "une seule position — le materiel n'a pas ete double").toHaveLength(1);

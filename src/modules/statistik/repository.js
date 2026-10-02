@@ -750,7 +750,7 @@ async function tUpsert(table, row, konflikt = "source_key") {
 //  seedeDemoVerwaltung) et les Baustellen de demoData :
 //    · kp-5 (Verpflegung « Bahnhof Bruchsal ») → Vorschlag OUVERT (ni cette
 //      Baustelle ni une autre du plan → à zuordnen manuellement),
-//    · kp-6 (Ausbildung Daniel, global pauschal) → déjà BESTÄTIGT (pauschal),
+//    · kp-6 (Ausbildung Dorian, global pauschal) → déjà BESTÄTIGT (pauschal),
 //    · kp-1 (Kfz-Steuer Flotte, pauschal) → réaffecté MANUELL à « Karlsruhe Gbf »
 //      pour démontrer le refus du Vorschlag + Zuordnung manuelle,
 //    + 1 Kosten propre du Statistiker (catégorie libre) imputée directement.

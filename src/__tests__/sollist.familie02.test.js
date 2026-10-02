@@ -175,12 +175,12 @@ describe("S032 · deux Mitarbeiter AJOUTÉS après confirmation du groupe", () =
     const conf2 = bestaetigt(avant);
     const apres = bauWoche({ leute: [
       { funktion: "150 SA", gemeldet: "Anna" },
-      { funktion: "150 SA", gemeldet: "Bertan" },
+      { funktion: "150 SA", gemeldet: "Bertil" },
       { funktion: "150 SA", gemeldet: "Carlos" }] });
     const st = wochenStatus(apres, {}, conf2);
     const es = weekEinsaetze(apres);
     expect(st.get(es[0].id).st, "Anna n'a pas à re-confirmer").toBe("bestaetigt");
-    expect(st.get(es[1].id).st, "Bertan doit confirmer").toBe("offen");
+    expect(st.get(es[1].id).st, "Bertil doit confirmer").toBe("offen");
     expect(st.get(es[2].id).st, "Carlos aussi").toBe("offen");
   });
   it("SOLL ⑦ : seul le confirmé entre au Lohn — l'ajout ne se paie pas d'office", async () => {
@@ -188,7 +188,7 @@ describe("S032 · deux Mitarbeiter AJOUTÉS après confirmation du groupe", () =
     const conf2 = bestaetigt(avant);
     const ist = await radiographie(bauWoche({ leute: [
       { funktion: "150 SA", gemeldet: "Anna" },
-      { funktion: "150 SA", gemeldet: "Bertan" }] }), { torAn: true, conf2 });
+      { funktion: "150 SA", gemeldet: "Bertil" }] }), { torAn: true, conf2 });
     expect(ist.lohn.mitarbeiter, "un seul payé").toBe(1);
     expect(ist.einsatzplanung.unbestaetigt, "l'autre attend son accord").toBe(1);
     expect(ist.projekte.schichten, "mais LES DEUX sont livrés au client").toBe(2);
@@ -205,13 +205,13 @@ describe("S026 · un Mitarbeiter RETIRÉ 6 h avant la Schicht", () => {
   });
   it("SOLL ③ : le REMPLAÇANT prend la place, sans effacer qui était prévu", async () => {
     const ist = await radiographie(bauWoche({ leute: [
-      { funktion: "150 SA", gemeldet: "Anna", abgerechnet: "Bertan" }] }),
+      { funktion: "150 SA", gemeldet: "Anna", abgerechnet: "Bertil" }] }),
     { torAn: false });
-    expect(ist.einsatzplanung.namen, "c'est Bertan qui a travaillé").toEqual(["Bertan"]);
+    expect(ist.einsatzplanung.namen, "c'est Bertil qui a travaillé").toEqual(["Bertil"]);
     const e = weekEinsaetze(bauWoche({ leute: [
-      { funktion: "150 SA", gemeldet: "Anna", abgerechnet: "Bertan" }] }))[0];
+      { funktion: "150 SA", gemeldet: "Anna", abgerechnet: "Bertil" }] }))[0];
     expect(e.gm, "et l'on sait qui était prévu").toBe("Anna");
-    expect(e.ab).toBe("Bertan");
+    expect(e.ab).toBe("Bertil");
   });
 });
 
@@ -351,10 +351,10 @@ describe("S045 · transfert d'un Mitarbeiter de A vers B", () => {
 
   it("SOLL : il quitte A et entre en B — un seul Einsatz, pas deux", async () => {
     const w = { tag: "KW33", monday: MONTAG,
-      blocks: [bauWoche({ leute: [{ funktion: "150 SA", gemeldet: "Bertan" }] })
+      blocks: [bauWoche({ leute: [{ funktion: "150 SA", gemeldet: "Bertil" }] })
         .blocks[0], blocB("Anna")] };
     const ist = await radiographie(w, { torAn: false });
-    expect(ist.einsatzplanung.namen.sort()).toEqual(["Anna", "Bertan"]);
+    expect(ist.einsatzplanung.namen.sort()).toEqual(["Anna", "Bertil"]);
     expect(ist.lohn.mitarbeiter).toBe(2);
     expect(ist.lohn.anomalien, "chacun sur un seul chantier : rien à signaler")
       .not.toContain("stunden_tag_hoch");
@@ -377,9 +377,9 @@ describe("S026→S050 · ce qui doit rester vrai après n'importe quel changemen
     "fonction changée": bauWoche({ leute: [{ funktion: "100 SI", gemeldet: "Anna" }] }),
     "chantier déplacé": bauWoche({ baustelle: "Homburg (Saar)" }),
     "équipe agrandie": bauWoche({ leute: [{ funktion: "150 SA", gemeldet: "Anna" },
-      { funktion: "150 SA", gemeldet: "Bertan" }] }),
+      { funktion: "150 SA", gemeldet: "Bertil" }] }),
     "remplaçant inscrit": bauWoche({ leute: [{ funktion: "150 SA", gemeldet: "Anna",
-      abgerechnet: "Bertan" }] }),
+      abgerechnet: "Bertil" }] }),
     "jour annulé": (() => { const w = bauWoche({ tage: [0, 1] });
       w.blocks[0].days[1].status = "Storniert"; return w; })(),
   };

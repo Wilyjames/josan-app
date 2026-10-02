@@ -74,7 +74,7 @@ import { MEM, setDemo } from "../../../lib/storage.js";
 import { wendeStatusAn, istOffen, gruppiere, aktionenFuer } from "../logic.js";
 import { _kvBackend, KV_STATUS_KEY, KV_NOTIF_V2_KEY, _resetDemo } from "../repository.js";
 
-const WHO = { art: "ma", id: "daniel-hebinger" };
+const WHO = { art: "ma", id: "dorian-hellmann" };
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
@@ -120,7 +120,7 @@ describe("R17 · A3 — « Erinnerung » : repousser, c'est faire réémerger", 
 
   it("SAIN — une notification déjà lue ne se voit pas offrir « Erinnerung »", async () => {
     await _kvBackend.sende({
-      id: "beleg-fehlt:t1", an: "ma:daniel-hebinger", typ: "beleg_fehlt",
+      id: "beleg-fehlt:t1", an: "ma:dorian-hellmann", typ: "beleg_fehlt",
       prioritaet: "wichtig", titel: "Tankbeleg fehlt",
       gelesen_am: "2026-09-01T08:00:00.000Z", // lue hier, portée par la notification
     });
@@ -150,7 +150,7 @@ describe("R17 · A3 — « Erinnerung » : repousser, c'est faire réémerger", 
 
 describe("R17 · A13 — la trace d'un accusé : son lecteur et SA date", () => {
   it("SAIN — l'accusé pose bien les deux dates quand rien n'existait", async () => {
-    await _kvBackend.sende({ id: "k1", an: "ma:daniel-hebinger", typ: "t",
+    await _kvBackend.sende({ id: "k1", an: "ma:dorian-hellmann", typ: "t",
       prioritaet: "kritisch", titel: "Schicht geändert" });
     await _kvBackend.bestaetigen(WHO, "k1");
     const n = (await _kvBackend.list(WHO)).find((x) => x.id === "k1");
@@ -160,7 +160,7 @@ describe("R17 · A13 — la trace d'un accusé : son lecteur et SA date", () => 
   });
 
   it("RÉPARÉ — accuser réception ne recule pas la date de lecture déjà posée", async () => {
-    await _kvBackend.sende({ id: "k2", an: "ma:daniel-hebinger", typ: "t",
+    await _kvBackend.sende({ id: "k2", an: "ma:dorian-hellmann", typ: "t",
       prioritaet: "kritisch", titel: "Schicht geändert" });
     await _kvBackend.markGelesen(WHO, "k2");
     const gelesenAm = (await _kvBackend.list(WHO)).find((x) => x.id === "k2").gelesen_am;
@@ -177,15 +177,15 @@ describe("R17 · A13 — la trace d'un accusé : son lecteur et SA date", () => 
 
   it("RÉPARÉ — rejouer l'accusé (double-clic, F5) ne redate plus l'accusé",
     async () => {
-      await _kvBackend.sende({ id: "k3", an: "ma:daniel-hebinger", typ: "t",
+      await _kvBackend.sende({ id: "k3", an: "ma:dorian-hellmann", typ: "t",
         prioritaet: "kritisch", titel: "Schicht geändert" });
       await _kvBackend.bestaetigen(WHO, "k3");
-      const erste = MEM[KV_STATUS_KEY]["ma:daniel-hebinger"].k3.b;
+      const erste = MEM[KV_STATUS_KEY]["ma:dorian-hellmann"].k3.b;
 
       await new Promise((r) => setTimeout(r, 5));
       await _kvBackend.bestaetigen(WHO, "k3"); // le même geste, une seconde fois
 
-      const zweite = MEM[KV_STATUS_KEY]["ma:daniel-hebinger"].k3.b;
+      const zweite = MEM[KV_STATUS_KEY]["ma:dorian-hellmann"].k3.b;
       expect(zweite,
         "A6 : deux appels identiques laissent le même état — la démo et la table le font")
         .toBe(erste);
@@ -199,7 +199,7 @@ describe("R17 · A13 — la trace d'un accusé : son lecteur et SA date", () => 
   // `_schonGelesen` (repository.js l.389-393) va vérifier dans le sidecar v2.
   it("RÉPARÉ — l'accusé ne recule pas la lecture PORTÉE par la notification", async () => {
     const gelesenAm = "2026-09-01T08:00:00.000Z";
-    await _kvBackend.sende({ id: "k4", an: "ma:daniel-hebinger", typ: "t",
+    await _kvBackend.sende({ id: "k4", an: "ma:dorian-hellmann", typ: "t",
       prioritaet: "kritisch", titel: "Schicht geändert", gelesen_am: gelesenAm });
 
     await _kvBackend.bestaetigen(WHO, "k4");
@@ -211,32 +211,32 @@ describe("R17 · A13 — la trace d'un accusé : son lecteur et SA date", () => 
       .toBe(gelesenAm);
     // Et la cause : rien du tout n'est posé dans le journal, puisque `s.g`
     // gagnerait sur `n.gelesen_am`.
-    expect(MEM[KV_STATUS_KEY]["ma:daniel-hebinger"].k4.g,
+    expect(MEM[KV_STATUS_KEY]["ma:dorian-hellmann"].k4.g,
       "aucun `g` dans le journal : il reculerait la vraie heure").toBeUndefined();
   });
 
   it("RÉPARÉ — rejouer « lu » (double-clic avant le refresh) ne redate pas la lecture", async () => {
-    await _kvBackend.sende({ id: "k5", an: "ma:daniel-hebinger", typ: "t",
+    await _kvBackend.sende({ id: "k5", an: "ma:dorian-hellmann", typ: "t",
       prioritaet: "wichtig", titel: "Tankbeleg fehlt" });
     await _kvBackend.markGelesen(WHO, "k5");
-    const erste = MEM[KV_STATUS_KEY]["ma:daniel-hebinger"].k5.g;
+    const erste = MEM[KV_STATUS_KEY]["ma:dorian-hellmann"].k5.g;
     expect(erste, "la lecture a bien été datée").toBeTruthy();
 
     await new Promise((r) => setTimeout(r, 5)); // le second clic part avant le refresh
     await _kvBackend.markGelesen(WHO, "k5");
 
-    expect(MEM[KV_STATUS_KEY]["ma:daniel-hebinger"].k5.g,
+    expect(MEM[KV_STATUS_KEY]["ma:dorian-hellmann"].k5.g,
       "A6 : deux appels identiques laissent le même état — la démo (`!n.gelesen_am`) "
       + "et les tables (`.is(\"gelesen_am\", null)`) le font depuis toujours")
       .toBe(erste);
   });
 
   it("SAIN — après « Erinnerung », « lu » peut de nouveau se poser (le snooze remet `g` à null)", async () => {
-    await _kvBackend.sende({ id: "k6", an: "ma:daniel-hebinger", typ: "t",
+    await _kvBackend.sende({ id: "k6", an: "ma:dorian-hellmann", typ: "t",
       prioritaet: "wichtig", titel: "Tankbeleg fehlt" });
     await _kvBackend.markGelesen(WHO, "k6");
     await _kvBackend.erinnern(WHO, "k6", 3);
-    expect(MEM[KV_STATUS_KEY]["ma:daniel-hebinger"].k6.g,
+    expect(MEM[KV_STATUS_KEY]["ma:dorian-hellmann"].k6.g,
       "le snooze est le seul geste qui RETIRE la lecture").toBe(null);
 
     await _kvBackend.markGelesen(WHO, "k6");
@@ -248,7 +248,7 @@ describe("R17 · A13 — la trace d'un accusé : son lecteur et SA date", () => 
   });
 
   it("SAIN — les notifications émises vivent bien dans le sidecar v2, jamais dans les clés v1", async () => {
-    await _kvBackend.sende({ id: "s1", an: "ma:daniel-hebinger", typ: "t", titel: "X" });
+    await _kvBackend.sende({ id: "s1", an: "ma:dorian-hellmann", typ: "t", titel: "X" });
     expect(Array.isArray(MEM[KV_NOTIF_V2_KEY])).toBe(true);
     expect(MEM["state:hinweise"], "state:hinweise n'est jamais écrit ici").toBeUndefined();
   });

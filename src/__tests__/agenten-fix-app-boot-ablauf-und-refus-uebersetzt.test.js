@@ -78,11 +78,11 @@ describe("K-1728 réparé — le déclencheur d'échéance est AU BOOT (App.jsx)
 
     // Les Mitarbeiter que le semis démo connaît par id (repository.js l. 1446).
     const MA = [
-      { id: "daniel-hebinger", name: "Daniel Hebinger" },
-      { id: "franck-nami", name: "Franck Nami" },
-      { id: "teddy-noumsi", name: "Teddy Noumsi" },
-      { id: "mesut-akbas", name: "Mesut Akbas" },
-      { id: "bertan-bogazkaya", name: "Bertan Bogazkaya" },
+      { id: "dorian-hellmann", name: "Dorian Hellmann" },
+      { id: "fabian-nack", name: "Fabian Nack" },
+      { id: "timon-neuber", name: "Timon Neuber" },
+      { id: "milan-alder", name: "Milan Alder" },
+      { id: "bertil-bornemann", name: "Bertil Bornemann" },
     ];
     const r = await ablaufAmBootMelden({ mitarbeiter: MA }, now);
     expect(r.gesendet, "K-1728 réparé : le boot seul fait sonner les échéances").toBeGreaterThan(0);

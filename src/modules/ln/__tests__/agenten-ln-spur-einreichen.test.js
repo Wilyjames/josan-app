@@ -41,13 +41,13 @@ describe("LN · le dépôt d'un Leistungsnachweis laisse un témoin", () => {
 
   it("déposer laisse UNE trace, avec QUI, la clé, l'état d'arrivée et le fichier", async () => {
     await lnRepository.einreichen({
-      key: KEY, fileId: "f-ln", fname: "LN_Kaiserslautern.pdf", wer: "Mesut Akbas",
+      key: KEY, fileId: "f-ln", fname: "LN_Kaiserslautern.pdf", wer: "Milan Alder",
     });
     const v = await spuren();
     expect(v, "un dépôt sans témoin").toHaveLength(1);
     expect(v[0].domaene).toBe("ln");
     expect(v[0].aktion).toBe("ln_eingereicht");
-    expect(v[0].akteur).toBe("Mesut Akbas");
+    expect(v[0].akteur).toBe("Milan Alder");
     expect(v[0].ref).toBe(KEY);
     // Aucun rec avant : l'« avant » est vide, pas inventé.
     expect(v[0].vorher).toBe(null);
@@ -62,11 +62,11 @@ describe("LN · le dépôt d'un Leistungsnachweis laisse un témoin", () => {
     // L'état de départ : un Nachweis refusé une fois, comme le pose le
     // LN-Management (`ablehnen` compte ses refus dans le rec).
     await sSet(LN_KEY, {
-      [KEY]: { st: "abgelehnt", quelle: "sakra", wer: "Mesut Akbas",
+      [KEY]: { st: "abgelehnt", quelle: "sakra", wer: "Milan Alder",
         anzahlAblehnungen: 1, fileId: "f-alt", fname: "alt.pdf" },
     });
     await lnRepository.einreichen({
-      key: KEY, fileId: "f-neu", fname: "LN_neu.pdf", wer: "Mesut Akbas",
+      key: KEY, fileId: "f-neu", fname: "LN_neu.pdf", wer: "Milan Alder",
     });
     const v = await spuren();
     expect(v).toHaveLength(1);
@@ -80,7 +80,7 @@ describe("LN · le dépôt d'un Leistungsnachweis laisse un témoin", () => {
 
   it("Wortlaut 57 · plusieurs fichiers pour un Nachweis : le journal les nomme tous", async () => {
     await lnRepository.einreichen({
-      key: KEY, wer: "Mesut Akbas", quelle: "mitarbeiter",
+      key: KEY, wer: "Milan Alder", quelle: "mitarbeiter",
       dateien: [{ fileId: "f-1", fname: "a.pdf" }, { fileId: "f-2", fname: "b.pdf" }],
       zeitraum: { von: "2027-02-09", bis: "2027-02-15" },
     });
@@ -92,7 +92,7 @@ describe("LN · le dépôt d'un Leistungsnachweis laisse un témoin", () => {
   });
 
   it("KETTE · déposer puis retirer : les deux portes parlent, dans l'ordre", async () => {
-    await lnRepository.einreichen({ key: KEY, fileId: "f-ln", fname: "LN.pdf", wer: "Mesut Akbas" });
+    await lnRepository.einreichen({ key: KEY, fileId: "f-ln", fname: "LN.pdf", wer: "Milan Alder" });
     await lnRepository.entfernen({ key: KEY, grund: "Banc: Nachweis zurückgezogen" });
     const v = await spuren();
     expect(v.map((e) => e.aktion)).toEqual(["ln_entfernt", "ln_eingereicht"]);
@@ -101,7 +101,7 @@ describe("LN · le dépôt d'un Leistungsnachweis laisse un témoin", () => {
   });
 
   it("SAIN · un retrait REFUSÉ (Nachweis déjà jugé) n'écrit rien du tout", async () => {
-    await sSet(LN_KEY, { [KEY]: { st: "geprueft", wer: "Mesut Akbas" } });
+    await sSet(LN_KEY, { [KEY]: { st: "geprueft", wer: "Milan Alder" } });
     const res = await lnRepository.entfernen({ key: KEY, grund: "Banc: Nachweis zurückgezogen" });
     expect(res.verweigert).toBe(true);
     expect(await spuren(), "un refus n'est pas un acte").toHaveLength(0);
@@ -109,7 +109,7 @@ describe("LN · le dépôt d'un Leistungsnachweis laisse un témoin", () => {
 
   it("SAIN · la trace suit le fait : le magasin porte vraiment ce que le témoin dit", async () => {
     const { rec } = await lnRepository.einreichen({
-      key: KEY, fileId: "f-ln", fname: "LN.pdf", wer: "Mesut Akbas",
+      key: KEY, fileId: "f-ln", fname: "LN.pdf", wer: "Milan Alder",
     });
     expect(rec.st).toBe("hochgeladen");
     expect((await lnRepository.list())[KEY].fileId).toBe("f-ln");

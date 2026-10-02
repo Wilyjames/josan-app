@@ -92,7 +92,7 @@ describe("S378/S379/S380 · deux onglets valident la MÊME chose", () => {
       gueltigeBaustellen: ["KL"] });
     const r = { artikelId: "art1", typ: "rueckgabe", baustelle: "KL", menge: 2, wer: "Anna" };
     const res = await Promise.allSettled([materialRepository.bewegungBuchen(r),
-      materialRepository.bewegungBuchen({ ...r, wer: "Bertan" })]);
+      materialRepository.bewegungBuchen({ ...r, wer: "Bertil" })]);
     const ok = res.filter((x) => x.status === "fulfilled");
     expect(ok, "2 sortis, 2 rendus — le second retour n'a plus rien à rendre")
       .toHaveLength(1);

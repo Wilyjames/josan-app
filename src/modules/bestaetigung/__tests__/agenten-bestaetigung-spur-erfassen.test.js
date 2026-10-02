@@ -38,7 +38,7 @@ beforeEach(() => {
 
 describe("SPUR · bestaetigung.erfassen — la saisie d'un retour laisse sa ligne", () => {
   it("TRACÉ — la réponse transcrite s'inscrit au Verlauf universel, avec son canal et son auteur", async () => {
-    const r = neueRueckmeldung({ tag: TAG, name: "Franck Nami", umfang: "woche",
+    const r = neueRueckmeldung({ tag: TAG, name: "Fabian Nack", umfang: "woche",
       antwort: "bestaetigt", quelle: "telefon", grund: "am Telefon zugesagt",
       erfasstVon: "Einsatzplanung" });
     await rueckRepository.erfassen(r);
@@ -57,14 +57,14 @@ describe("SPUR · bestaetigung.erfassen — la saisie d'un retour laisse sa lign
     expect(e.nachher, "le retour rejoint la file « offen »").toBe("offen");
     expect(e.grund).toBe("am Telefon zugesagt");
     // l'ancrage métier : de qui, quelle semaine, quel enregistrement
-    expect(e.ref).toMatchObject({ tag: TAG, name: "Franck Nami", rueckId: r.id });
+    expect(e.ref).toMatchObject({ tag: TAG, name: "Fabian Nack", rueckId: r.id });
     // §3.4 — « le motif ET LE CANAL restent dans le dossier »
     expect(e.details).toMatchObject({ antwort: "bestaetigt", quelle: "telefon",
       umfang: "woche", rueckwirkend: false });
   });
 
   it("UN SEUL trait par saisie — deux retours font deux lignes, pas quatre", async () => {
-    for (const name of ["Franck Nami", "Teddy Noumsi"])
+    for (const name of ["Fabian Nack", "Timon Neuber"])
       await rueckRepository.erfassen(neueRueckmeldung({ tag: TAG, name, umfang: "woche",
         antwort: "abgelehnt", grund: "krank", erfasstVon: "Einsatzplanung" }));
     const log = await verlaufListe("bestaetigung");
@@ -72,7 +72,7 @@ describe("SPUR · bestaetigung.erfassen — la saisie d'un retour laisse sa lign
   });
 
   it("RIEN N'EST APPLIQUÉ — la trace dit le fait, pas l'effet : la file reste « offen »", async () => {
-    const r = neueRueckmeldung({ tag: TAG, name: "Franck Nami", umfang: "woche",
+    const r = neueRueckmeldung({ tag: TAG, name: "Fabian Nack", umfang: "woche",
       antwort: "bestaetigt", erfasstVon: "Einsatzplanung" });
     await rueckRepository.erfassen(r);
     expect(MEM[RUECK_KEY][0].st).toBe("offen");
@@ -84,7 +84,7 @@ describe("SPUR · bestaetigung.erfassen — la saisie d'un retour laisse sa lign
     // une Schicht déjà passée SANS motif : `rueckwirkendFehler` doit refuser
     // avant toute écriture — et une écriture qui n'a pas eu lieu ne se trace pas.
     const week = { tag: TAG, monday: new Date(Date.now() - 30 * 86400000).toISOString(), blocks: [] };
-    const r = neueRueckmeldung({ tag: TAG, name: "Franck Nami", umfang: "woche",
+    const r = neueRueckmeldung({ tag: TAG, name: "Fabian Nack", umfang: "woche",
       antwort: "bestaetigt", erfasstVon: "Einsatzplanung" }); // AUCUN motif
     // (si la semaine vide ne rend pas le retour rétroactif, la saisie passe :
     //  on mesure alors l'invariant qui compte — trace ⇔ écriture.)

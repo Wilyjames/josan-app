@@ -108,9 +108,13 @@ describe("le tiroir ☰ (barre latérale sur téléphone)", () => {
 
 describe("la barre du haut sur téléphone", () => {
   const m560 = medien(560);
-  it("le titre tient sur une ligne avec ellipse", () => {
-    expect(m560).toMatch(/\.mainbar-t\{[^}]*text-overflow:ellipsis/);
-    expect(m560).toMatch(/\.mainbar-t\{[^}]*white-space:nowrap/);
+  // 02.10.2026 · clause 270 ③ (93906da2) : le nom d un écran ne se coupe plus.
+  // Ce banc épinglait l ellipse, donc le défaut que la clause a retiré : le
+  // titre passe à la ligne, et un plancher le tient debout.
+  it("le titre n est plus tronqué : il passe à la ligne, avec un plancher", () => {
+    expect(m560).toMatch(/\.mainbar-t\{[^}]*white-space:normal/);
+    expect(m560).toMatch(/\.mainbar-t\{[^}]*min-width:min\(100%,18ch\)/);
+    expect(m560).not.toMatch(/\.mainbar-t\{[^}]*text-overflow:ellipsis/);
   });
   it("les actions font 44 px, la cloche comprise", () => {
     expect(m560).toMatch(/\.burger,\.mainbar \.mbt\{[^}]*min-height:44px/);

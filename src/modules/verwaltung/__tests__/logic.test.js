@@ -154,7 +154,7 @@ describe("nichtPlanbar & laeuftAbListe — les deux radars", () => {
     { id: "t-buep", name: "BÜP", kategorie: "schein", voraussetzungFuerFunktionen: ["325 BÜP"], warnungTage: [30, 7] },
     { id: "t-g25", name: "G25", kategorie: "medizinisch", voraussetzungFuerFunktionen: [], warnungTage: [30, 7] },
   ];
-  const mitarbeiter = [{ id: "m1", name: "Daniel" }, { id: "m2", name: "Bertan" }];
+  const mitarbeiter = [{ id: "m1", name: "Dorian" }, { id: "m2", name: "Bertil" }];
   const maFunktionen = { m1: ["100 SI"], m2: ["325 BÜP"] };
   const docs = [
     { id: "d1", mitarbeiterId: "m1", typId: "t-sipo", ablaufAm: inTagen(15) },   // läuft ab
@@ -163,7 +163,7 @@ describe("nichtPlanbar & laeuftAbListe — les deux radars", () => {
   ];
   it("nichtPlanbar liste seulement les MA bloqués", () => {
     const g = nichtPlanbar(mitarbeiter, docs, typen, maFunktionen, NOW);
-    expect(g.map((x) => x.name)).toEqual(["Bertan"]);
+    expect(g.map((x) => x.name)).toEqual(["Bertil"]);
     expect(g[0].gruende[0].typName).toBe("BÜP");
   });
   it("laeuftAbListe : läuft_ab + abgelaufen, plus urgent d'abord", () => {
@@ -171,7 +171,7 @@ describe("nichtPlanbar & laeuftAbListe — les deux radars", () => {
     expect(l.map((d) => d.id)).toEqual(["d2", "d1"]); // -10 avant +15
     expect(l[0].status).toBe("abgelaufen");
     expect(l[1].status).toBe("laeuft_ab");
-    expect(l[0].maName).toBe("Bertan");
+    expect(l[0].maName).toBe("Bertil");
   });
   it("dokumenteVon : docs d'un MA enrichis, abgelaufen/läuft_ab d'abord", () => {
     const l = dokumenteVon(docs, typen, "m1", NOW);

@@ -18,7 +18,7 @@ const LUNDI = new Date("2026-08-03T00:00:00").toISOString();
 
 /** Un Kasten : `leute` = [{name, funktion?}], sur les jours donnés. */
 function kasten({ titel = "Kaiserslautern Hbf", uhrzeit = "07:00-15:30", tage = [0],
-  leute = ["Daniel Hebinger"], status = "", mat = [] } = {}) {
+  leute = ["Dorian Hellmann"], status = "", mat = [] } = {}) {
   const b = emptyBlock();
   for (const d of tage) {
     b.titles[d] = titel;
@@ -40,7 +40,7 @@ describe("② la planification et ses verrous", () => {
   it("041 · un Einsatz écrit produit exactement une ligne, avec ses minutes nettes", () => {
     const E = weekEinsaetze(woche([kasten()]));
     expect(E).toHaveLength(1);
-    expect(E[0].name).toBe("Daniel Hebinger");
+    expect(E[0].name).toBe("Dorian Hellmann");
     expect(E[0].net, "8h30 moins 30 min de pause légale").toBe(480);
   });
 
@@ -57,10 +57,10 @@ describe("② la planification et ses verrous", () => {
 
   it("044 · le nom FACTURÉ prime sur le nom déclaré, partout", () => {
     const b = kasten();
-    b.pers[0].perDay[0].abgerechnet = "Bertan Bogazkaya";
+    b.pers[0].perDay[0].abgerechnet = "Bertil Bornemann";
     const [e] = weekEinsaetze(woche([b]));
-    expect(e.name).toBe("Bertan Bogazkaya");
-    expect(e.gm).toBe("Daniel Hebinger");
+    expect(e.name).toBe("Bertil Bornemann");
+    expect(e.gm).toBe("Dorian Hellmann");
   });
 
   // ---------- Les cinq statuts et leurs effets ----------
@@ -93,18 +93,18 @@ describe("② la planification et ses verrous", () => {
 
   it("050 · un Schicht STORNIERT sort du décompte de la semaine", () => {
     const c = computeWeek(woche([kasten({ tage: [0, 1], status: "Storniert" })]));
-    expect(c.perMA["Daniel Hebinger"]).toBeUndefined();
+    expect(c.perMA["Dorian Hellmann"]).toBeUndefined();
   });
 
   it("051 · le décompte par Mitarbeiter additionne ses minutes", () => {
     const c = computeWeek(woche([kasten({ tage: [0, 1, 2] })]));
-    expect(c.perMA[namensSchluessel("Daniel Hebinger")].count).toBe(3); // n°345
-    expect(c.perMA[namensSchluessel("Daniel Hebinger")].net).toBe(1440);
+    expect(c.perMA[namensSchluessel("Dorian Hellmann")].count).toBe(3); // n°345
+    expect(c.perMA[namensSchluessel("Dorian Hellmann")].net).toBe(1440);
   });
 
   it("052 · deux personnes sur le même jour comptent séparément", () => {
-    const c = computeWeek(woche([kasten({ leute: ["Daniel Hebinger", "Teddy Noumsi"] })]));
-    expect(Object.keys(c.perMA).sort()).toEqual([namensSchluessel("Daniel Hebinger"), namensSchluessel("Teddy Noumsi")]); // n°345 : les cles sont internes et abaissees
+    const c = computeWeek(woche([kasten({ leute: ["Dorian Hellmann", "Timon Neuber"] })]));
+    expect(Object.keys(c.perMA).sort()).toEqual([namensSchluessel("Dorian Hellmann"), namensSchluessel("Timon Neuber")]); // n°345 : les cles sont internes et abaissees
   });
 
   it("053 · le décompte par FONCTION suit le catalogue, pas le texte libre", () => {
@@ -122,14 +122,14 @@ describe("② la planification et ses verrous", () => {
 
   it("055 · on retrouve les Schichten d'une personne sur une PÉRIODE (n°33)", () => {
     const data = { weeks: [woche([kasten({ tage: [0, 1, 2] })])] };
-    const t = einsaetzeImZeitraum(data, "Daniel Hebinger", "2026-08-03", "2026-08-05");
+    const t = einsaetzeImZeitraum(data, "Dorian Hellmann", "2026-08-03", "2026-08-05");
     expect(t).toHaveLength(3);
     expect(t.map((x) => x.datum)).toEqual(["2026-08-03", "2026-08-04", "2026-08-05"]);
   });
 
   it("056 · une période hors plan ne trouve rien — et ne plante pas", () => {
     const data = { weeks: [woche([kasten()])] };
-    expect(einsaetzeImZeitraum(data, "Daniel Hebinger", "2026-12-01", "2026-12-31")).toEqual([]);
+    expect(einsaetzeImZeitraum(data, "Dorian Hellmann", "2026-12-01", "2026-12-31")).toEqual([]);
     expect(einsaetzeImZeitraum(null, "X", null, null)).toEqual([]);
   });
 
@@ -156,16 +156,16 @@ describe("② la planification et ses verrous", () => {
   });
 
   it("060 · reprendre l'équipe de la veille remplit le vide, sans écraser", () => {
-    const b = kasten({ tage: [0], leute: ["Daniel Hebinger", "Teddy Noumsi"] });
+    const b = kasten({ tage: [0], leute: ["Dorian Hellmann", "Timon Neuber"] });
     b.days[1] = { ...b.days[0] }; b.titles[1] = b.titles[0];
-    b.pers[1].perDay[1] = { gemeldet: "Franck Nami", abgerechnet: "", funktion: "100 SI" };
+    b.pers[1].perDay[1] = { gemeldet: "Fabian Nack", abgerechnet: "", funktion: "100 SI" };
     const { namen: noms } = teamVomVortagAnwenden(b, 0, 1, {});
-    expect(noms).toEqual(["Daniel Hebinger"]);
-    expect(b.pers[1].perDay[1].gemeldet, "la case occupée reste intacte").toBe("Franck Nami");
+    expect(noms).toEqual(["Dorian Hellmann"]);
+    expect(b.pers[1].perDay[1].gemeldet, "la case occupée reste intacte").toBe("Fabian Nack");
   });
 
   it("061 · un verrou passé à darfName écarte la personne mais GARDE sa ligne", () => {
-    const b = kasten({ tage: [0], leute: ["Daniel Hebinger"] });
+    const b = kasten({ tage: [0], leute: ["Dorian Hellmann"] });
     b.days[1] = { ...b.days[0] }; b.titles[1] = b.titles[0];
     const { namen: noms } = teamVomVortagAnwenden(b, 0, 1, { darfName: () => false });
     expect(noms).toEqual([]);

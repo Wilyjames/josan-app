@@ -48,7 +48,7 @@ const MIT_VERWALTUNG = { buero: ["master", "chefin", "lohn", "verwaltung"],
 /** Le mois ne se ferme que s'il porte des heures (buero.js l.218) : on les
  *  pose par la porte REELLE de saisie, jamais en ecrivant la cle a la main. */
 const stundenErfassen = () => bueroRepository.eintragen({
-  maId: "daniel-hebinger", datum: `${MONAT}-14`, von: "08:00", bis: "16:00",
+  maId: "dorian-hellmann", datum: `${MONAT}-14`, von: "08:00", bis: "16:00",
   notiz: "Dispo-Telefon", akteur: "Lohnbüro" });
 
 describe("R06 · la TROISIEME porte du mois de paie — le verrou du Buero", () => {

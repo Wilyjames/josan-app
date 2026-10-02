@@ -41,7 +41,7 @@ import { unbestaetigteZeilen, stufeFuer, neueRueckmeldung } from "../rueck.js";
 import { relanceStufe } from "../versionierung.js";
 import { abwesenheitsKonflikte, abwesenheitNotif } from "../absenz.js";
 
-const MA = "Bertan Bogazkaya";
+const MA = "Bertil Bornemann";
 const MONTAG = new Date(2026, 9, 5);          // lundi 05.10.2026 (semaine A VENIR)
 const TAG = "05.10-11.10.26";
 

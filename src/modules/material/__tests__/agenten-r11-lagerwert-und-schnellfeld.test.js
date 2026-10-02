@@ -56,7 +56,7 @@ beforeEach(() => {
 async function semeAchtDraussenUndInventurAufZwei() {
   await materialRepository.bewegungBuchen({
     artikelId: ID, typ: "ausgabe", baustelle: "P-R11-BAU", menge: 8,
-    wer: "Lager", empfaenger: "Daniel Hebinger", empfaengerId: "daniel-hebinger",
+    wer: "Lager", empfaenger: "Dorian Hellmann", empfaengerId: "dorian-hellmann",
   });
   return materialRepository.inventarFeld(ID, "bestand", "2");
 }

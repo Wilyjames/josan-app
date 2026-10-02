@@ -28,7 +28,7 @@ import {
 
 const ID = "p-r11-kegel";
 const BAU = "P-R11-BAU";
-const MA = "Daniel Hebinger";
+const MA = "Dorian Hellmann";
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
@@ -57,7 +57,7 @@ describe("R11 · A11 — l'argent dormant du Lager", () => {
     // DISPONIBLE si : ce qui est dehors n'est pas immobilise au depot.
     await materialRepository.bewegungBuchen({
       artikelId: ID, typ: "ausgabe", baustelle: BAU, menge: 8,
-      wer: "Lager", empfaenger: MA, empfaengerId: "daniel-hebinger",
+      wer: "Lager", empfaenger: MA, empfaengerId: "dorian-hellmann",
     });
     expect(tabelle()[0]).toMatchObject({ bestand: 10, draussen: 8, verfuegbar: 2,
       wertBestand: 125, wertVerfuegbar: 25 });
@@ -99,7 +99,7 @@ describe("R11 · A11 — l'argent dormant du Lager", () => {
     // Une remise en DEPOT de 4 pieces (le receveur est sur l'autre chantier).
     const aus = await materialRepository.bewegungBuchen({
       artikelId: ID, typ: "ausgabe", baustelle: BAU, menge: 4, uebergabeArt: "depot",
-      wer: "Lager", empfaenger: MA, empfaengerId: "daniel-hebinger",
+      wer: "Lager", empfaenger: MA, empfaengerId: "dorian-hellmann",
     });
     // DEUX pieces rentrent au comptoir avant que le receveur ne se prononce.
     await materialRepository.bewegungBuchen({
@@ -135,7 +135,7 @@ describe("R11 · A5 — les bords du magasin", () => {
   it("rendre plus que sorti : REFUSE avant le clic ET au comptoir, du meme mot (n394)", async () => {
     await materialRepository.bewegungBuchen({
       artikelId: ID, typ: "ausgabe", baustelle: BAU, menge: 3,
-      wer: "Lager", empfaenger: MA, empfaengerId: "daniel-hebinger",
+      wer: "Lager", empfaenger: MA, empfaengerId: "dorian-hellmann",
     });
     const stand = rueckgabeStand(artikel(), BAU, bew(), state().rueckgaben);
     expect(stand).toMatchObject({ draussen: 3, inPruefung: 0, frei: 3 });
@@ -155,7 +155,7 @@ describe("R11 · A5 — les bords du magasin", () => {
       inventar: [{ ...artikel(), qrAnzahl: 5 }] };
     await materialRepository.bewegungBuchen({
       artikelId: ID, typ: "ausgabe", baustelle: BAU, einheitNr: 3,
-      wer: "Lager", empfaenger: MA, empfaengerId: "daniel-hebinger",
+      wer: "Lager", empfaenger: MA, empfaengerId: "dorian-hellmann",
     });
     const mot = einheitFehler({ artikel: artikel(), artikelId: ID, einheitNr: 3, typ: "ausgabe" }, bew());
     expect(mot).toBe("Diese QR-Einheit ist bereits ausgegeben");
@@ -187,7 +187,7 @@ describe("R11 · A5 — les bords du magasin", () => {
   it("le retour groupe d'une seule piece solde la position et ne laisse pas de reste", async () => {
     await materialRepository.bewegungBuchen({
       artikelId: ID, typ: "ausgabe", baustelle: BAU, menge: 1,
-      wer: "Lager", empfaenger: MA, empfaengerId: "daniel-hebinger",
+      wer: "Lager", empfaenger: MA, empfaengerId: "dorian-hellmann",
     });
     await materialRepository.bewegungBuchen({
       artikelId: ID, typ: "rueckgabe", baustelle: BAU, menge: 1, wer: "Lager",

@@ -21,7 +21,7 @@ import { _resetDemo } from "../../notifications/repository.js";
 import { betragDerAnfrage, freigabeAbweichung, saldoAus, belegDifferenz } from "../logic.js";
 import { kraftstoffPrognose } from "../plausibilitaet.js";
 
-const MA = { id: "P-A2", name: "Teddy Ruf" };
+const MA = { id: "P-A2", name: "Timon Ruf" };
 const CHEF = "Kraftstoff-Manager";
 
 beforeEach(() => {

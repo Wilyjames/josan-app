@@ -32,7 +32,7 @@ import {
 
 const ID = "p-r11-laptop";
 const BAU = "P-R11-BAU";
-const MA = "Daniel Hebinger";
+const MA = "Dorian Hellmann";
 
 beforeEach(() => {
   for (const k of Object.keys(MEM)) delete MEM[k];
@@ -72,7 +72,7 @@ describe("R11 · A2 — une unite numerotee suivie de bout en bout", () => {
     // ④ SORTIE de l'unite n° 2 (menge forcee a 1 par le magasin).
     await materialRepository.bewegungBuchen({
       artikelId: ID, typ: "ausgabe", baustelle: BAU, einheitNr: 2,
-      wer: "Lager", empfaenger: MA, empfaengerId: "daniel-hebinger",
+      wer: "Lager", empfaenger: MA, empfaengerId: "dorian-hellmann",
     });
     const nach1 = artikelStand(artikel(), bew());
     expect(nach1.draussen, "une unite sortie = UN dehors, jamais deux").toBe(1);
@@ -105,7 +105,7 @@ describe("R11 · A2 — une unite numerotee suivie de bout en bout", () => {
 
     // ⑧ RENDUE — par la porte du controle (photo obligatoire), puis freigabe.
     const r = await materialRepository.rueckgabeEinreichen({
-      artikelId: ID, baustelle: BAU, einheitNr: 2, maId: "daniel-hebinger", maName: MA,
+      artikelId: ID, baustelle: BAU, einheitNr: 2, maId: "dorian-hellmann", maName: MA,
       fotoId: "file:demo-mat-rueckgabe-foto", fotoName: "R11.jpg",
     });
     expect(artikelStand(artikel(), bew()).draussen,
@@ -127,7 +127,7 @@ describe("R11 · A2 — une unite numerotee suivie de bout en bout", () => {
   it("le transfert d'une position deplace le nombre sans jamais l'inventer", async () => {
     await materialRepository.bewegungBuchen({
       artikelId: ID, typ: "ausgabe", baustelle: BAU, menge: 2,
-      wer: "Lager", empfaenger: MA, empfaengerId: "daniel-hebinger",
+      wer: "Lager", empfaenger: MA, empfaengerId: "dorian-hellmann",
     });
     expect(artikelStand(artikel(), bew()).jeBaustelle).toEqual({ [BAU]: 2 });
 
@@ -159,7 +159,7 @@ describe("R11 · A3 — le cycle de vie de l'article et celui de la position", (
     // SORTI — la position s'ouvre.
     await materialRepository.bewegungBuchen({
       artikelId: neu.id, typ: "ausgabe", baustelle: BAU, menge: 3,
-      wer: "Lager", empfaenger: MA, empfaengerId: "daniel-hebinger",
+      wer: "Lager", empfaenger: MA, empfaengerId: "dorian-hellmann",
     });
     const nach = state().inventar.find((a) => a.id === neu.id);
     expect(artikelStand(nach, bew()).jeBaustelle[BAU]).toBe(3);

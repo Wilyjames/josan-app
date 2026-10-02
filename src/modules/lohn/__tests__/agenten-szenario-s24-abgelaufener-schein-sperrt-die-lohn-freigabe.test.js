@@ -44,7 +44,7 @@ vi.mock("../../notifications/repository.js", async (orig) => {
 
 const MONAT = "2026-09";
 const MA = "p-kette-s24-frei";
-const NAME = "P-KETTE-S24 (Daniel Frei)";
+const NAME = "P-KETTE-S24 (Dorian Frei)";
 const TYP = "typ-kette-s24-buep";
 const TYP_NAME = "BÜP-Schein";
 

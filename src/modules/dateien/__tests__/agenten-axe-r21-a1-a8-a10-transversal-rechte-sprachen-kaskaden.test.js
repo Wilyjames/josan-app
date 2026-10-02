@@ -86,7 +86,7 @@ describe("A1 · les droits du lieu", () => {
     // consultent le domaine QUAND l'appelant NOMME son profil. Le refus est
     // silencieux et n'ecrit rien — comme les deux refus voisins (n°250 ⑥).
     const key = `${TAG}|0`;
-    await dateienRepository.fotoHinzufuegen(key, { fileId: "f9", name: "Bild", von: "Daniel Hebinger" }, "einsatzleiter");
+    await dateienRepository.fotoHinzufuegen(key, { fileId: "f9", name: "Bild", von: "Dorian Hellmann" }, "einsatzleiter");
     expect(((await dateienRepository.fotosList())[key] || []).length, "celui qui a le droit depose").toBe(1);
     await dateienRepository.fotoLoeschen(key, "foto-f9", "Sarah Kim", "statistiker");
     expect(((await dateienRepository.fotosList())[key] || []).length, "celui qui ne l'a pas ne retire rien").toBe(1);
@@ -103,7 +103,7 @@ describe("A1 · les droits du lieu", () => {
     const key = `${TAG}|0`;
     // Un profil qui n'existe meme pas passe : la porte ne regarde pas QUI.
     expect(istProfil("nicht-existierendes-profil")).toBe(false);
-    await dateienRepository.fotoHinzufuegen(key, { fileId: "f1", name: "Bild", von: "Daniel Hebinger" });
+    await dateienRepository.fotoHinzufuegen(key, { fileId: "f1", name: "Bild", von: "Dorian Hellmann" });
     await dateienRepository.fotoLoeschen(key, "foto-f1", "nicht-existierendes-profil", "", "Falsches Foto");
     expect((await dateienRepository.fotosList())[key], "la photo d'autrui est partie sans un refus").toEqual([]);
     // CE QUI EXISTE, et qui tient : le retrait est NOMME (A13, n°158).
@@ -413,8 +413,8 @@ describe("TRANSVERSAL · concurrence", () => {
   it("deux depots SIMULTANES dans le meme dossier : les deux survivent", async () => {
     const key = `${TAG}|0`;
     await Promise.all([
-      dateienRepository.fotoHinzufuegen(key, { fileId: "p1", name: "Gleis vorher", von: "Daniel Hebinger" }),
-      dateienRepository.fotoHinzufuegen(key, { fileId: "p2", name: "Gleis nachher", von: "Teddy Noumsi" }),
+      dateienRepository.fotoHinzufuegen(key, { fileId: "p1", name: "Gleis vorher", von: "Dorian Hellmann" }),
+      dateienRepository.fotoHinzufuegen(key, { fileId: "p2", name: "Gleis nachher", von: "Timon Neuber" }),
     ]);
     const liste = (await dateienRepository.fotosList())[key];
     expect(liste.map((f) => f.fileId).sort(), "aucun des deux n'ecrase l'autre").toEqual(["p1", "p2"]);

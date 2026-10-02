@@ -120,18 +120,18 @@ describe("le canal parle aussi à UNE personne — et se souvient de tout", () =
   const REF = { weekTag: "10.08-16.08", bi: 0, tag: 2, baustelle: "Speyer Bf" };
   const store = { messages: [
     bN({ text: "An alle: Unterlagen bitte bis Freitag.", vonName: "LN-Management", vonRolle: "lnb" }),
-    bN({ text: "Daniel, dein LN von Dienstag fehlt.", vonName: "LN-Management", vonRolle: "lnb",
-      an: { id: "ma-daniel", name: "Daniel Hebinger" } }),
-    bN({ text: "Bericht: 5 Mann vor Ort, Emil krank, Bogdan als Ersatz.", vonName: "Daniel Hebinger",
-      vonRolle: "sakra", vonId: "ma-daniel", schichtRef: REF, dateien: ["f-praesenz-1"] }),
+    bN({ text: "Dorian, dein LN von Dienstag fehlt.", vonName: "LN-Management", vonRolle: "lnb",
+      an: { id: "ma-dorian", name: "Dorian Hellmann" } }),
+    bN({ text: "Bericht: 5 Mann vor Ort, Emil krank, Bogdan als Ersatz.", vonName: "Dorian Hellmann",
+      vonRolle: "sakra", vonId: "ma-dorian", schichtRef: REF, dateien: ["f-praesenz-1"] }),
   ] };
 
   it("un message adressé n'atteint QUE son destinataire (et son expéditeur)", () => {
-    const daniel = nachrichtenFuerLeser(store, { michId: "ma-daniel" });
-    expect(daniel, "① Daniel voit les trois").toHaveLength(3);
-    const franck = nachrichtenFuerLeser(store, { michId: "ma-franck", michName: "Franck Nami" });
-    expect(franck, "② Franck ne voit pas le message pour Daniel").toHaveLength(2);
-    expect(franck.some((m) => m.an), "③ …aucun message adressé à un autre").toBe(false);
+    const dorian = nachrichtenFuerLeser(store, { michId: "ma-dorian" });
+    expect(dorian, "① Dorian voit les trois").toHaveLength(3);
+    const fabian = nachrichtenFuerLeser(store, { michId: "ma-fabian", michName: "Fabian Nack" });
+    expect(fabian, "② Fabian ne voit pas le message pour Dorian").toHaveLength(2);
+    expect(fabian.some((m) => m.an), "③ …aucun message adressé à un autre").toBe(false);
   });
 
   it("le rapport d'une Schicht se retrouve par SA référence — avec ses pièces", () => {

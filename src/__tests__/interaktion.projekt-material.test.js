@@ -33,7 +33,7 @@ function woche(status, mat) {
   days[0] = { uhrzeit: "07:00-15:00", kunde: "InfraGo", anr: "A-1", status };
   const titles = Array.from({ length: 7 }, (_, i) => (i === 0 ? "Kaiserslautern Hbf" : ""));
   const perDay = Array.from({ length: 7 }, (_, i) => (i === 0
-    ? { gemeldet: "Daniel Hebinger", abgerechnet: "", funktion: "100 SI" }
+    ? { gemeldet: "Dorian Hellmann", abgerechnet: "", funktion: "100 SI" }
     : { gemeldet: "", abgerechnet: "", funktion: "" }));
   return [{ tag: "KW32", monday: new Date("2026-08-03T00:00:00").toISOString(),
     blocks: [{ titles, days, pers: [{ perDay }], mat }] }];

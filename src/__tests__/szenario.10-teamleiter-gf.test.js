@@ -29,7 +29,7 @@ import { stellungnahmenFuerBaustelle } from "../modules/notation/logic.js";
 
 const TL = "teamleiter";
 const GF = "chefin";
-const FRANCK = { id: "ma-franck", name: "Franck Nami" };
+const FABIAN = { id: "ma-fabian", name: "Fabian Nack" };
 const ANNA = { id: "ma-anna", name: "Anna Muster" };
 const BERND = { id: "ma-bernd", name: "Bernd Klein" };
 
@@ -124,20 +124,20 @@ describe("Szenario 10A — Teamleiter : la semaine de coordination, seul", () =>
     // ⑨ escalade LN : elle arrive au Teamleiter au DEUXIÈME refus
     _resetDemo();
     await lnRepository.einreichen({
-      key: "20.07-26.07|0|0", fileId: "f", fname: "LN.jpg", wer: FRANCK.name, quelle: "ma",
+      key: "20.07-26.07|0|0", fileId: "f", fname: "LN.jpg", wer: FABIAN.name, quelle: "ma",
     });
     let lnState = await lnRepository.list();
     const r1 = await lnManagementRepository.ablehnen({
       key: "20.07-26.07|0|0", rec: lnState["20.07-26.07|0|0"], grundId: "unleserlich",
       note: "unscharf", akteur: "LN-Management", baustelle: "Speyer Bf",
-      wer: FRANCK.name, maId: FRANCK.id,
+      wer: FABIAN.name, maId: FABIAN.id,
     });
     expect(r1.eskalation).toBe(false);
     lnState = await lnRepository.list();
     const r2 = await lnManagementRepository.ablehnen({
       key: "20.07-26.07|0|0", rec: lnState["20.07-26.07|0|0"], grundId: "falsche_baustelle",
       note: "immer noch", akteur: "LN-Management", baustelle: "Speyer Bf",
-      wer: FRANCK.name, maId: FRANCK.id,
+      wer: FABIAN.name, maId: FABIAN.id,
     });
     expect(r2.eskalation, "⑨ le deuxième refus escalade").toBe(true);
     const nEsk = await glockeDispo(TL);
@@ -211,9 +211,9 @@ describe("Szenario 10B — Teamleiter × terrain : l'incident", () => {
     _resetDemo();
     await notationRepository.stellungnahmeSpeichern({
       baustelle: "Speyer Bf", betreff: "Sicherheitsmangel gemeldet",
-      text: "Bitte um Stellungnahme.", verursacher: [ANNA.id, FRANCK.id], erstelltVon: "Teamleiter",
+      text: "Bitte um Stellungnahme.", verursacher: [ANNA.id, FABIAN.id], erstelltVon: "Teamleiter",
     });
-    for (const m of [ANNA, FRANCK]) {
+    for (const m of [ANNA, FABIAN]) {
       const n = await glockeMa(m.id);
       expect(n.some((x) => /Stellungnahme|Sicherheitsmangel/i.test(txt(x))),
         `④ ${m.name} est prévenu`).toBe(true);
@@ -234,7 +234,7 @@ describe("Szenario 10B — Teamleiter × terrain : l'incident", () => {
     const typ = await verwaltungRepository.dokumentTypSpeichern({
       name: "Bahnärztliche Untersuchung", voraussetzungFuerFunktionen: ["150 SA"],
     });
-    for (const m of [ANNA, FRANCK]) {
+    for (const m of [ANNA, FABIAN]) {
       await verwaltungRepository.funktionenSetzen(m.id, ["150 SA"]);
       await verwaltungRepository.dokumentSpeichern({ pruefung: { status: "geprueft", wer: "Verwaltung" }, 
         mitarbeiterId: m.id, typId: typ.id, ablaufAm: "2020-01-01",
@@ -245,9 +245,9 @@ describe("Szenario 10B — Teamleiter × terrain : l'incident", () => {
       mitarbeiterId: BERND.id, typId: typ.id, ablaufAm: inTagen(300),
     });
     const vw = await verwaltungRepository.uebersicht();
-    const gesperrt = nichtPlanbar([ANNA, FRANCK, BERND], vw.maDokumente, vw.dokumentTypen, vw.maFunktionen);
+    const gesperrt = nichtPlanbar([ANNA, FABIAN, BERND], vw.maDokumente, vw.dokumentTypen, vw.maFunktionen);
     expect(gesperrt.map((x) => x.id).sort(), "⑦ deux MA sont bloqués")
-      .toEqual([ANNA.id, FRANCK.id].sort());
+      .toEqual([ANNA.id, FABIAN.id].sort());
 
     // ⑨⑩ tâche au Material → trois EPI hors d'usage
     _resetDemo();

@@ -101,7 +101,7 @@ describe("S155/S156 · transfert A → B, avec et sans destinataire planifié", 
     await aufBaustelle("Kaiserslautern Hbf", 10);
     await materialRepository.transferBuchen({ artikelId: "art1",
       vonBaustelle: "Kaiserslautern Hbf", nachBaustelle: "Homburg (Saar)", menge: 3,
-      wer: "Material", grund: "Bedarf Homburg", empfaenger: "Bertan B.",
+      wer: "Material", grund: "Bedarf Homburg", empfaenger: "Bertil B.",
       gueltigeBaustellen: ["Kaiserslautern Hbf", "Homburg (Saar)"] });
     const S = await sGet(MATERIAL_KEY, {});
     const bew = (S.bewegungen || []).filter((b) => b.artikelId === "art1" && b.transferId);
@@ -118,7 +118,7 @@ describe("S155/S156 · transfert A → B, avec et sans destinataire planifié", 
     await aufBaustelle("Kaiserslautern Hbf", 10);
     await expect(materialRepository.transferBuchen({ artikelId: "art1",
       vonBaustelle: "Kaiserslautern Hbf", nachBaustelle: "Erfundene Baustelle", menge: 3,
-      wer: "Material", grund: "x", empfaenger: "Bertan B.",
+      wer: "Material", grund: "x", empfaenger: "Bertil B.",
       gueltigeBaustellen: ["Kaiserslautern Hbf"] }))
       .rejects.toThrow(/Ziel-Baustelle existiert nicht/);
   });
@@ -126,7 +126,7 @@ describe("S155/S156 · transfert A → B, avec et sans destinataire planifié", 
     await aufBaustelle("Kaiserslautern Hbf", 2, 10);
     await expect(materialRepository.transferBuchen({ artikelId: "art1",
       vonBaustelle: "Kaiserslautern Hbf", nachBaustelle: "Homburg (Saar)", menge: 5,
-      wer: "Material", grund: "Bedarf", empfaenger: "Bertan B.",
+      wer: "Material", grund: "Bedarf", empfaenger: "Bertil B.",
       gueltigeBaustellen: ["Kaiserslautern Hbf", "Homburg (Saar)"] }))
       .rejects.toThrow(/nicht so viel/);
   });
@@ -137,7 +137,7 @@ describe("S157 · destinataire alternatif AVEC motif", () => {
     await aufBaustelle("Kaiserslautern Hbf", 10);
     await expect(materialRepository.transferBuchen({ artikelId: "art1",
       vonBaustelle: "Kaiserslautern Hbf", nachBaustelle: "Homburg (Saar)", menge: 3,
-      wer: "Material", grund: "", empfaenger: "Bertan B.",
+      wer: "Material", grund: "", empfaenger: "Bertil B.",
       gueltigeBaustellen: ["Kaiserslautern Hbf", "Homburg (Saar)"] }))
       .rejects.toThrow(/Grund des Transfers ist Pflicht/);
   });
@@ -308,7 +308,7 @@ describe("S173 · QR SCANNÉ DEUX FOIS", () => {
       baustelle: "Kaiserslautern Hbf", menge: 2, wer: "Material", empfaenger,
       gueltigeBaustellen: ["Kaiserslautern Hbf"] });
     await materialRepository.bewegungBuchen(buchung("Anna Muster"));
-    await materialRepository.bewegungBuchen(buchung("Bertan B."));
+    await materialRepository.bewegungBuchen(buchung("Bertil B."));
     const S = await sGet(MATERIAL_KEY, {});
     expect(netto(S.bewegungen), "2 + 2 : le garde-fou ne mange pas une vraie sortie").toBe(4);
   });
@@ -358,7 +358,7 @@ describe("S175 · coût matériel affecté au MAUVAIS chantier", () => {
     const avant = netto((await sGet(MATERIAL_KEY, {})).bewegungen);
     await materialRepository.transferBuchen({ artikelId: "art1",
       vonBaustelle: "Falsche Baustelle", nachBaustelle: "Richtige Baustelle", menge: 4,
-      wer: "Material", grund: "falsch zugeordnet", empfaenger: "Bertan B.",
+      wer: "Material", grund: "falsch zugeordnet", empfaenger: "Bertil B.",
       gueltigeBaustellen: ["Falsche Baustelle", "Richtige Baustelle"] });
     const S = await sGet(MATERIAL_KEY, {});
     expect(netto(S.bewegungen), "corriger une affectation ne crée pas de matériel").toBe(avant);

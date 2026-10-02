@@ -122,7 +122,7 @@ describe("A4 · les declencheurs — le rangement automatique a sa regle EXACTE"
     const weeks = [mkWeek()];
     const kasten = postfachBaustellen(weeks)[0];
     const fuelreq = {
-      anfragen: [{ id: "a1", name: "Mesut Akbas" }],
+      anfragen: [{ id: "a1", name: "Milan Alder" }],
       transaktionen: [{ id: "t1", anfrageId: "a1", betrag: 8140, liter: 48.2, km: 320 }],
       belege: [{ id: "b1", transaktionId: "t1", dateiId: "beleg-1", belegBetrag: 6240 }],
     };
@@ -149,7 +149,7 @@ describe("A4 · les declencheurs — le rangement automatique a sa regle EXACTE"
     const echt = queryClient.invalidateQueries.bind(queryClient);
     queryClient.invalidateQueries = (a) => { gesehen.push(JSON.stringify(a && a.queryKey)); return echt(a); };
     try {
-      await dateienRepository.fotoHinzufuegen(`${TAG}|0`, { fileId: "f1", name: "Bild", von: "Daniel Hebinger" });
+      await dateienRepository.fotoHinzufuegen(`${TAG}|0`, { fileId: "f1", name: "Bild", von: "Dorian Hellmann" });
     } finally { queryClient.invalidateQueries = echt; }
     expect(gesehen).toContain('["dateien","fotos"]');
     // « sans double saisie » : la clef est ecrite EN TOUTES LETTRES a l'unique
@@ -171,7 +171,7 @@ describe("A4 · les declencheurs — le rangement automatique a sa regle EXACTE"
     // la categorie « Baustellen-Fotos » `rollen: ["einsatzleiter"]`), et son
     // `ziel` mene au Postfach — jamais au Wochenplan (n°33).
     _resetDemo();
-    await dateienRepository.fotoHinzufuegen(`${TAG}|0`, { fileId: "f-osmose", name: "Gleisbereich", von: "Daniel Hebinger" });
+    await dateienRepository.fotoHinzufuegen(`${TAG}|0`, { fileId: "f-osmose", name: "Gleisbereich", von: "Dorian Hellmann" });
     const box = await notificationsRepository.list({ art: "dispo", drole: "einsatzleiter" });
     const cloches = box.filter((n) => n && n.typ === "postfach_eingang");
     expect(cloches, "une cloche par piece").toHaveLength(1);
@@ -179,27 +179,27 @@ describe("A4 · les declencheurs — le rangement automatique a sa regle EXACTE"
     expect(cloches[0].an).toBe("dispo:einsatzleiter");
     expect(cloches[0].ziel).toMatchObject({ view: "postfach", weekTag: TAG, bi: 0 });
     expect(cloches[0].text, "elle nomme la piece et qui l'a deposee").toContain("Gleisbereich");
-    expect(cloches[0].text).toContain("Daniel Hebinger");
+    expect(cloches[0].text).toContain("Dorian Hellmann");
   });
 
   it("REPARE · UNE cloche par piece, JAMAIS DEUX — la garde de repetition tient", async () => {
     _resetDemo();
     const key = `${TAG}|0`;
-    const geburt = await dateienRepository.fotoHinzufuegen(key, { fileId: "f-dop", name: "Absperrung", von: "Teddy Noumsi" });
+    const geburt = await dateienRepository.fotoHinzufuegen(key, { fileId: "f-dop", name: "Absperrung", von: "Timon Neuber" });
     expect(geburt[key]).toHaveLength(1);
     const eins = (await notificationsRepository.list({ art: "dispo", drole: "einsatzleiter" }))
       .find((n) => n.typ === "postfach_eingang");
     // (a) le rejeu STRICTEMENT identique (le double-clic de l'A6) : le magasin
     // est idempotent, la cloche aussi — et elle garde sa date de naissance.
-    await dateienRepository.fotoHinzufuegen(key, { fileId: "f-dop", name: "Absperrung", von: "Teddy Noumsi" });
+    await dateienRepository.fotoHinzufuegen(key, { fileId: "f-dop", name: "Absperrung", von: "Timon Neuber" });
     // (b) la SECONDE VERSION nommee : un fait du dossier, pas une arrivee.
-    await dateienRepository.fotoHinzufuegen(key, { fileId: "f-dop", name: "Absperrung (v2)", von: "Teddy Noumsi" });
+    await dateienRepository.fotoHinzufuegen(key, { fileId: "f-dop", name: "Absperrung (v2)", von: "Timon Neuber" });
     const nach = (await notificationsRepository.list({ art: "dispo", drole: "einsatzleiter" }))
       .filter((n) => n.typ === "postfach_eingang");
     expect(nach, "trois depots, une seule cloche").toHaveLength(1);
     expect(nach[0].created_at, "et elle n'a pas rajeuni").toBe(eins.created_at);
     // Une AUTRE piece, elle, sonne pour son compte.
-    await dateienRepository.fotoHinzufuegen(key, { fileId: "f-zwei", name: "Materiallieferung", von: "Daniel Hebinger" });
+    await dateienRepository.fotoHinzufuegen(key, { fileId: "f-zwei", name: "Materiallieferung", von: "Dorian Hellmann" });
     expect((await notificationsRepository.list({ art: "dispo", drole: "einsatzleiter" }))
       .filter((n) => n.typ === "postfach_eingang")).toHaveLength(2);
   });
@@ -207,7 +207,7 @@ describe("A4 · les declencheurs — le rangement automatique a sa regle EXACTE"
   it("REPARE · le texte de la cloche passe par tt(), et ses CINQ traductions sont rendues", () => {
     // Les trois clefs employees existent dans les cinq langues — verifie ici
     // par le TRADUCTEUR, pas par le dictionnaire : c'est ce que l'homme lit.
-    const n = postfachEingangNotif({ baustelleKey: `${TAG}|0`, fileId: "f1", name: "Bild", von: "Daniel Hebinger" });
+    const n = postfachEingangNotif({ baustelleKey: `${TAG}|0`, fileId: "f1", name: "Bild", von: "Dorian Hellmann" });
     const alt = "de";
     try {
       for (const lang of ["fr", "en", "tr", "pl", "ro"]) {
@@ -216,7 +216,7 @@ describe("A4 · les declencheurs — le rangement automatique a sa regle EXACTE"
           expect(ttFor(lang, clef), `${clef} / ${lang}`).toBeTruthy();
           expect(ttFor(lang, clef), `${clef} / ${lang} : traduit, pas recopie`).not.toBe(clef);
         }
-        const uebersetzt = postfachEingangNotif({ baustelleKey: `${TAG}|0`, fileId: "f1", name: "Bild", von: "Daniel Hebinger" });
+        const uebersetzt = postfachEingangNotif({ baustelleKey: `${TAG}|0`, fileId: "f1", name: "Bild", von: "Dorian Hellmann" });
         expect(uebersetzt.titel, `titre / ${lang}`).not.toBe(n.titel);
         expect(uebersetzt.text, `texte / ${lang}`).toContain("Bild");
       }
@@ -237,13 +237,13 @@ describe("A11 · l'argent — les justificatifs SONT des preuves d'argent", () =
     const weeks = [mkWeek()];
     const kasten = postfachBaustellen(weeks)[0];
     const fuelreq = {
-      anfragen: [{ id: "a1", name: "Mesut Akbas" }],
+      anfragen: [{ id: "a1", name: "Milan Alder" }],
       transaktionen: [{ id: "t1", anfrageId: "a1", betrag: 8140, liter: 48.2, km: 320 }],
       belege: [{ id: "b1", transaktionId: "t1", dateiId: "beleg-1", belegBetrag: 6240 }],
     };
     const v = postfachKraftstoff(fuelreq, kasten, { b1: { baustelleKey: kasten.key } });
     expect(v.belege[0].belegBetrag).toBe(6240);       // 62,40 € au centime
-    expect(v.belege[0].maName, "et il ramene QUI a paye").toBe("Mesut Akbas");
+    expect(v.belege[0].maName, "et il ramene QUI a paye").toBe("Milan Alder");
   });
 
   it("la MEME facture photographiee PUIS scannee est rapprochee (deux empreintes, un seul argent)", () => {

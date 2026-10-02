@@ -15,7 +15,7 @@ describe("production factory reset", () => {
   it("recognizes test labels without matching real P and T names", () => {
     for (const value of ["P-KETTE-1", "P-R01-VOLLZEIT", "T14-MA-B", "FINALTEST Auto", "Neuer Mitarbeiter", "P"])
       expect(isTestLabel(value), value).toBe(true);
-    for (const value of ["Patherson Yonkeu", "Piotr Kowal", "Teddy Noumsi", "Thomas William Bassett"])
+    for (const value of ["Patherson Yonkeu", "Piotr Kowal", "Timon Neuber", "Thomas William Bassett"])
       expect(isTestLabel(value), value).toBe(false);
   });
 

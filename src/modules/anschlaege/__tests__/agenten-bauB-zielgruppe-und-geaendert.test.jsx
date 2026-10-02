@@ -44,7 +44,7 @@ async function aushangFuerAlle() {
     zielgruppe: "alle", von: "Chefin", vonRolle: "chefin",
   });
   const id = r.anschlag.id;
-  await anschlaegeRepository.alsGelesen({ id, leserId: "daniel-hebinger" });
+  await anschlaegeRepository.alsGelesen({ id, leserId: "dorian-hellmann" });
   await anschlaegeRepository.alsGelesen({ id, leserId: "erika-bauer" });
   return id;
 }
@@ -81,11 +81,11 @@ describe("ANSCHLÄGE · ABC ① — ✎ change la Zielgruppe", () => {
       von: "Chefin", vonRolle: "chefin", grund: "Betrifft nur die Sakras" });
     const store = await anschlaegeRepository.list();
     const les = await sGet(LESUNGEN_KEY, {});
-    // Daniel n'est pas Sakra : l'avis quitte son écran…
+    // Dorian n'est pas Sakra : l'avis quitte son écran…
     const fuerDaniel = anschlaegeFuer(store, leserTokens({ istSakra: false }));
     expect(fuerDaniel.map((a) => a.id)).not.toContain(id);
     // …et sa lecture du 4 septembre reste vraie, et lisible.
-    expect(hatGelesen(les, id, "daniel-hebinger"),
+    expect(hatGelesen(les, id, "dorian-hellmann"),
       "on n'efface pas la preuve qu'un homme a lu").toBe(true);
     // Le Sakra, lui, le voit toujours.
     expect(anschlaegeFuer(store, leserTokens({ istSakra: true })).map((a) => a.id)).toContain(id);
@@ -148,7 +148,7 @@ describe("ANSCHLÄGE · ABC — le panneau ✎ offre la Zielgruppe", () => {
 //  ② LA MARQUE CÔTÉ MITARBEITER
 // ------------------------------------------------------------
 const zustand = {
-  liste: [], lesungen: {}, ungelesen: 0, leserId: "daniel-hebinger",
+  liste: [], lesungen: {}, ungelesen: 0, leserId: "dorian-hellmann",
 };
 vi.mock("../hooks.js", () => ({
   useAnschlaege: () => ({
@@ -173,7 +173,7 @@ describe("ANSCHLÄGE · ABC ② — « ✎ Geändert am … » chez le Mitarbeit
   it("SANS CORRECTION : aucune marque — on n'inquiète personne pour rien", () => {
     zustand.liste = [avis()];
     zustand.lesungen = {};
-    const html = renderToStaticMarkup(<MaAnschlaege me={{ id: "daniel-hebinger" }} />);
+    const html = renderToStaticMarkup(<MaAnschlaege me={{ id: "dorian-hellmann" }} />);
     expect(html).toContain("Sicherheitsunterweisung");
     expect(html).not.toContain("an-geaendert");
   });
@@ -182,7 +182,7 @@ describe("ANSCHLÄGE · ABC ② — « ✎ Geändert am … » chez le Mitarbeit
     zustand.liste = [avis({ geaendertAm: "2026-09-04T09:12:00.000Z",
       geaendertVon: "Chefin", geaendertGrund: "Falscher Wochentag" })];
     zustand.lesungen = {};
-    const html = renderToStaticMarkup(<MaAnschlaege me={{ id: "daniel-hebinger" }} />);
+    const html = renderToStaticMarkup(<MaAnschlaege me={{ id: "dorian-hellmann" }} />);
     expect(html).toContain("an-geaendert");
     expect(html).toContain("04.09.2026");
     expect(html).toContain("Chefin");
@@ -193,12 +193,12 @@ describe("ANSCHLÄGE · ABC ② — « ✎ Geändert am … » chez le Mitarbeit
     const a = avis({ geaendertAm: "2026-09-04T09:12:00.000Z", geaendertVon: "Chefin" });
     // ① le texte a bougé APRÈS ma confirmation → l'avis est signalé
     zustand.liste = [a];
-    zustand.lesungen = { a1: { "daniel-hebinger": "2026-09-03T08:00:00.000Z" } };
-    const nach = renderToStaticMarkup(<MaAnschlaege me={{ id: "daniel-hebinger" }} />);
+    zustand.lesungen = { a1: { "dorian-hellmann": "2026-09-03T08:00:00.000Z" } };
+    const nach = renderToStaticMarkup(<MaAnschlaege me={{ id: "dorian-hellmann" }} />);
     expect(nach).toContain("wchip red");
     // ② j'ai signé APRÈS la correction → rien à signaler
-    zustand.lesungen = { a1: { "daniel-hebinger": "2026-09-05T08:00:00.000Z" } };
-    const vor = renderToStaticMarkup(<MaAnschlaege me={{ id: "daniel-hebinger" }} />);
+    zustand.lesungen = { a1: { "dorian-hellmann": "2026-09-05T08:00:00.000Z" } };
+    const vor = renderToStaticMarkup(<MaAnschlaege me={{ id: "dorian-hellmann" }} />);
     expect(vor).toContain("an-geaendert");
     expect(vor, "une alerte fausse est pire que pas d'alerte").not.toContain("wchip red");
   });

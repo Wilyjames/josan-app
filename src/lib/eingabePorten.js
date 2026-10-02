@@ -11,7 +11,7 @@
 //  un champ CONTRÔLÉ dont le `onChange` passe par une porte (droit, verrou du
 //  mois, catalogue, format) qui refuse et `return` AVANT d'écrire. La valeur
 //  affichée revient alors à celle du magasin — la lettre disparaît — et le
-//  message de refus part à CHAQUE touche : cinq toasts pour « Franck ».
+//  message de refus part à CHAQUE touche : cinq toasts pour « Fabian ».
 //
 //  CE FICHIER NE CORRIGE RIEN : il LIT. Il rend, pour un fichier source
 //  donné, la liste des saisies et le verdict de chacune. Le banc

@@ -69,7 +69,7 @@ const JETZT = new Date("2026-09-15T09:05:00.000Z");
 
 /** GEZAHLT a une Schicht de septembre ; STILL n'en a aucune. Les DEUX ont un
  *  dossier bloquant — c'est tout le sujet de la décision. */
-const GEZAHLT = { id: "ma-e40-gezahlt", name: "P-E40-GEZAHLT (Daniel)", funktionen: [FKT] };
+const GEZAHLT = { id: "ma-e40-gezahlt", name: "P-E40-GEZAHLT (Dorian)", funktionen: [FKT] };
 const STILL = { id: "ma-e40-still", name: "P-E40-STILL (Bogdan)", funktionen: [FKT] };
 const ALLE = [GEZAHLT, STILL];
 

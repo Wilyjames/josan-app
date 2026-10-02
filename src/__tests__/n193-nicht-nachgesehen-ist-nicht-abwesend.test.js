@@ -10,13 +10,13 @@
 //  Joué en production, KW 33, dimanche 16.08, chantier `T10-BAU-CONFIRM`, deux
 //  personnes planifiées 08:00-16:00. Une seule a été constatée — `T4-MA-STORNO`
 //  marquée « nicht durchgeführt », motif « Nicht erschienen (ohne Abmeldung) ».
-//  L'autre ligne, celle de **Daniel Hebinger — un vrai collaborateur** — est
+//  L'autre ligne, celle de **Dorian Hellmann — un vrai collaborateur** — est
 //  restée « ○ NOCH NICHT BESTÄTIGT », intouchée. Mesuré aussitôt :
 //
 //      ≠ WAS ANDERS WAR (1)
 //        🚧 T10-BAU-CONFIRM · 16.08.26 · 2 ABWEICHUNG(EN)
 //           • T4-MA-STORNO war nicht dabei (nicht_erschienen)
-//           • Daniel Hebinger war nicht dabei          ← JAMAIS CONSTATÉ
+//           • Dorian Hellmann war nicht dabei          ← JAMAIS CONSTATÉ
 //
 //  Et sur le MÊME écran, deux affichages le démentaient :
 //      ABSCHLUSS : « 1× Durchführung nicht bestätigt »   (donc : pas constaté)
@@ -54,7 +54,7 @@ const Z = (name, status, extra = {}) => ({ name, status, block: 0, tag: 6,
   ...extra });
 
 /** Le plan mesuré : les deux personnes du dimanche 16.08. */
-const PLAN = { personen: [{ name: "T4-MA-STORNO" }, { name: "Daniel Hebinger" }],
+const PLAN = { personen: [{ name: "T4-MA-STORNO" }, { name: "Dorian Hellmann" }],
   von: "08:00", bis: "16:00" };
 
 const textes = (ist) => schichtDifferenz({ plan: PLAN, ist }).unterschiede.map((u) => u.text);
@@ -66,12 +66,12 @@ describe("n°193 · UNIT — constaté, pas constaté, et ce qu'on en dit", () =
   it("① ⭐ le cas mesuré : une ligne constatée, une ligne encore ouverte", () => {
     const je = istJeSchicht([
       Z("T4-MA-STORNO", "nicht_durchgefuehrt", { grundId: "nicht_erschienen" }),
-      Z("Daniel Hebinger", "offen"),
+      Z("Dorian Hellmann", "offen"),
     ]);
     const g = je.get("0:6");
     expect(g.ist.map((p) => p.name).sort())
-      .toEqual(["Daniel Hebinger", "T4-MA-STORNO"]);
-    const dh = g.ist.find((p) => p.name === "Daniel Hebinger");
+      .toEqual(["Dorian Hellmann", "T4-MA-STORNO"]);
+    const dh = g.ist.find((p) => p.name === "Dorian Hellmann");
     expect(dh.anwesend, "non constaté = comme au plan, pas absent").toBe(true);
     expect(dh.grund, "et aucun motif inventé").toBe(null);
   });
@@ -82,18 +82,18 @@ describe("n°193 · UNIT — constaté, pas constaté, et ce qu'on en dit", () =
     const ampute = { personen: [{ name: "T4-MA-STORNO", anwesend: false,
       grund: "nicht_erschienen" }] };
     expect(textes(ampute), "sans cette reproduction, le banc ne mesurerait rien")
-      .toContain("Daniel Hebinger war nicht dabei");
+      .toContain("Dorian Hellmann war nicht dabei");
   });
 
   it("③ ⭐ avec le correctif, seul le CONSTATÉ est affirmé", () => {
     const je = istJeSchicht([
       Z("T4-MA-STORNO", "nicht_durchgefuehrt", { grundId: "nicht_erschienen" }),
-      Z("Daniel Hebinger", "offen"),
+      Z("Dorian Hellmann", "offen"),
     ]);
     const t = textes({ personen: je.get("0:6").ist, von: "08:00", bis: "16:00" });
     expect(t).toContain("T4-MA-STORNO war nicht dabei (nicht_erschienen)");
     expect(t, "on n'accuse plus celui qu'on n'a pas regardé")
-      .not.toContain("Daniel Hebinger war nicht dabei");
+      .not.toContain("Dorian Hellmann war nicht dabei");
   });
 
   it("④ ⭐ une journée dont AUCUNE ligne n'est constatée n'ouvre pas de "
@@ -139,7 +139,7 @@ describe("n°193 · UNIT — constaté, pas constaté, et ce qu'on en dit", () =
 describe("n°193 · KETTE — le board, le diff, et les compteurs de l'écran", () => {
   const liste = [
     Z("T4-MA-STORNO", "nicht_durchgefuehrt", { grundId: "nicht_erschienen" }),
-    Z("Daniel Hebinger", "offen"),
+    Z("Dorian Hellmann", "offen"),
   ];
   const ist = { personen: istJeSchicht(liste).get("0:6").ist, von: "08:00", bis: "16:00" };
 
@@ -160,7 +160,7 @@ describe("n°193 · KETTE — le board, le diff, et les compteurs de l'écran", 
     + "différence de personne — la journée est « wie geplant »", () => {
     const tout = istJeSchicht([
       Z("T4-MA-STORNO", "durchgefuehrt"),
-      Z("Daniel Hebinger", "durchgefuehrt"),
+      Z("Dorian Hellmann", "durchgefuehrt"),
     ]).get("0:6").ist;
     const d = schichtDifferenz({ plan: PLAN,
       ist: { personen: tout, von: "08:00", bis: "16:00" } });
@@ -171,7 +171,7 @@ describe("n°193 · KETTE — le board, le diff, et les compteurs de l'écran", 
   it("⑫ ⭐ un vrai remplaçant reste signalé — on n'a pas éteint le module", () => {
     // Quelqu'un qui n'était pas au plan et qui était là doit toujours sortir.
     const d = schichtDifferenz({ plan: PLAN,
-      ist: { personen: [{ name: "T4-MA-STORNO" }, { name: "Daniel Hebinger" },
+      ist: { personen: [{ name: "T4-MA-STORNO" }, { name: "Dorian Hellmann" },
         { name: "Ersatz Person" }], von: "08:00", bis: "16:00" } });
     expect(d.unterschiede.some((u) => /Ersatz Person/.test(u.text)),
       "le diff sert encore à quelque chose").toBe(true);

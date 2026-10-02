@@ -52,7 +52,7 @@ import { wocheBestaetigen as wocheBefehl } from "../befehle.js";
 import { sKey, wKey, schnappschuss, selbstAntwortErlaubt, schichtEnde, faelligeVon, wochenStatus,
   rueckwirkendeFaellige, schichtEndeAusSnap } from "../logic.js";
 
-const MA = "Bertan Bogazkaya";
+const MA = "Bertil Bornemann";
 
 /** Semaine du lundi 03.08.26 : UNE Schicht le mercredi 07:00-15:00. */
 function KW32() {

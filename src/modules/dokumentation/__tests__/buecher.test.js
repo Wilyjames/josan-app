@@ -40,14 +40,14 @@ const texte = (dok) => JSON.stringify(dok);
 function mkPers() { return { perDay: Array(7).fill(null).map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) }; }
 
 /** Une semaine (lundi 07.09.2026) avec deux Schichten le vendredi 11.09 :
- *  Marek (abgerechnet, à la place de Daniel) et Teddy (gemeldet seulement). */
+ *  Marek (abgerechnet, à la place de Dorian) et Timon (gemeldet seulement). */
 function woche() {
   const b = emptyBlock();
   for (let d = 0; d < 7; d++) b.titles[d] = "Kaiserslautern Hbf";
   b.days[4] = { ...b.days[4], uhrzeit: "07:00-15:00", kunde: "InfraGo", anr: "A-2291", ln: "", re: "" };
   b.pers = [mkPers(), mkPers()];
-  b.pers[0].perDay[4] = { funktion: "100 SI", gemeldet: "Daniel Hebinger", abgerechnet: "Marek Nowak", auto: "X" };
-  b.pers[1].perDay[4] = { funktion: "200 SIPO", gemeldet: "Teddy Noumsi", abgerechnet: "", auto: "" };
+  b.pers[0].perDay[4] = { funktion: "100 SI", gemeldet: "Dorian Hellmann", abgerechnet: "Marek Nowak", auto: "X" };
+  b.pers[1].perDay[4] = { funktion: "200 SIPO", gemeldet: "Timon Neuber", abgerechnet: "", auto: "" };
   return { tag: "07.09-13.09.26", monday: new Date(2026, 8, 7).toISOString(), blocks: [b] };
 }
 const T = "2026-09-11";
@@ -62,7 +62,7 @@ describe("Ⓐ Bautagebuch — la Schicht de bout en bout, et la règle « Abgere
     ist: {}, lnState: {}, fotos: {}, stellungnahmen: [], tausch: [], materialStore: { bewegungen: [] }, fuelreq: { anfragen: [] }, tbZuordnung: {}, fahrten: [],
     chats: { "s_07-09-13-09-26_b0_t4": { anzahl: 3, angepinnt: 1 } },
     verlauf: [{ id: "v1", ts: "2026-09-11T07:00:00.000Z", domaene: "plan", aktion: "schicht_zugewiesen", akteur: "Nina Kessler", rolle: "Einsatzleitung",
-      vorher: "Daniel Hebinger", nachher: "Marek Nowak", grund: "Daniel Hebinger krank", ref: { weekTag: "07.09-13.09.26" }, details: { tag: 4 } },
+      vorher: "Dorian Hellmann", nachher: "Marek Nowak", grund: "Dorian Hellmann krank", ref: { weekTag: "07.09-13.09.26" }, details: { tag: 4 } },
     { id: "v2", ts: "2026-09-11T09:00:00.000Z", domaene: "plan", aktion: "schicht_storniert", akteur: "Nina Kessler", vorher: "geplant", nachher: "storniert", grund: "Kunde hat abgesagt" }],
   });
 
@@ -71,8 +71,8 @@ describe("Ⓐ Bautagebuch — la Schicht de bout en bout, et la règle « Abgere
     expect(buch.objekte.map((o) => o.titel)).toEqual(["Kaiserslautern Hbf"]);
     const tab = buch.objekte[0].bloecke.find((b) => b.typ === "tabelle");
     expect(tab.kopf).toEqual(["Uhrzeit", "Funktion", "Mitarbeiter", "Fahrzeug", "Plan", "Zusage", "Durchführung", "Ist-Zeit", "LN", "RE", "Begleitend"]);
-    // 12.09.2026 : la case vide vaut « wie gemeldet » — Teddy entre, sous son
-    // propre nom ; seul le REMPLACÉ (Daniel, dont la Schicht porte Marek) ne
+    // 12.09.2026 : la case vide vaut « wie gemeldet » — Timon entre, sous son
+    // propre nom ; seul le REMPLACÉ (Dorian, dont la Schicht porte Marek) ne
     // paraît nulle part.
     expect(tab.zeilen.length, "les deux Schichten du jour entrent").toBe(2);
     const z = tab.zeilen[0].join(" | ");
@@ -82,8 +82,8 @@ describe("Ⓐ Bautagebuch — la Schicht de bout en bout, et la règle « Abgere
     expect(z).toContain("nicht erfasst");        // Ist-Zeit : l'honnêteté du chiffre
     expect(z).toContain("fehlt");                // LN
     expect(z).toContain("Chat 3 Nachrichten (1 angepinnt)");
-    expect(tab.zeilen[1].join(" | "), "Teddy paraît sous son nom").toContain("Teddy Noumsi");
-    expect(maskieren, "le remplacé, et lui seul").toEqual(["Daniel Hebinger"]);
+    expect(tab.zeilen[1].join(" | "), "Timon paraît sous son nom").toContain("Timon Neuber");
+    expect(maskieren, "le remplacé, et lui seul").toEqual(["Dorian Hellmann"]);
     expect(ohneAbrechnung, "plus rien n'est écarté").toBe(0);
   });
 
@@ -122,8 +122,8 @@ describe("Ⓐ Bautagebuch — la Schicht de bout en bout, et la règle « Abgere
     buch.verlauf = { eintraege: welt().verlauf, ausArchiv: 0 };
     const mit = buchZuDokument(buch, { abteilung: EL, spanne: TAG, optionen: { mitVerlauf: true } });
     const t = texte(mit);
-    expect(t, "le remplacé n'est nommé nulle part, pas même dans le journal").not.toContain("Daniel Hebinger");
-    expect(t, "celui dont la case est vide est facturé comme déclaré : il paraît").toContain("Teddy Noumsi");
+    expect(t, "le remplacé n'est nommé nulle part, pas même dans le journal").not.toContain("Dorian Hellmann");
+    expect(t, "celui dont la case est vide est facturé comme déclaré : il paraît").toContain("Timon Neuber");
     expect(t).toContain("Nina Kessler");
     expect(t).toContain(MASKE_TEXT);
     expect(t).toContain("Umplanung: ");
@@ -150,7 +150,7 @@ describe("Ⓐ Bautagebuch — la Schicht de bout en bout, et la règle « Abgere
     expect(titel(dok)).not.toContain("Auffälligkeiten");
     expect(titel(dok)).not.toContain("Korrekturen und Rücknahmen im Zeitraum");
     expect(texte(dok)).not.toContain("Chat ");
-    expect(texte(dok)).not.toContain("Daniel Hebinger");
+    expect(texte(dok)).not.toContain("Dorian Hellmann");
     expect(dok.dateiname).toContain("fuer-den-Auftraggeber");
     expect(dok.untertitel).toContain("für den Auftraggeber");
   });
@@ -159,7 +159,7 @@ describe("Ⓐ Bautagebuch — la Schicht de bout en bout, et la règle « Abgere
     const b = bautagebuch(welt(), { spanne: TAG, jetzt: JETZT, schwellen: schwellen(), sicht: "bestaetigung" }).buch;
     expect(b.objekte[0].titel).toBe("Zusagen je Mitarbeiter");
     const t = b.objekte[0].bloecke.find((x) => x.typ === "tabelle");
-    expect(t.zeilen.map((z) => z[0]).sort()).toEqual(["Marek Nowak", "Teddy Noumsi"]);
+    expect(t.zeilen.map((z) => z[0]).sort()).toEqual(["Marek Nowak", "Timon Neuber"]);
     const d = bautagebuch(welt(), { spanne: TAG, jetzt: JETZT, schwellen: schwellen(), sicht: "durchfuehrung" }).buch;
     expect(d.objekte[0].titel).toBe("Durchführung je Tag");
     expect(d.objekte[0].bloecke.find((x) => x.typ === "tabelle").zeilen[0][0]).toBe("11.09.2026");
@@ -361,7 +361,7 @@ describe("Ⓑ La démo hors ligne : les livres se construisent pour chaque Abtei
     for (const abteilungId of Object.keys(BUECHER)) {
       for (const art of ["tag", "woche", "monat", "jahr"]) {
         // ⑩ : la chronique d'un homme ne se tire qu'avec son nom.
-        const fokus = BUECHER[abteilungId].brauchtFokus ? "Daniel Hebinger" : "";
+        const fokus = BUECHER[abteilungId].brauchtFokus ? "Dorian Hellmann" : "";
         const r = await dokumentationRepository.zusammenstellen({ abteilungId, art, datum, drole: "master", akteur: "Admin", jetzt: heute, fokus });
         expect(r.hatBuch, abteilungId).toBe(true);
         expect(r.dok.titel, abteilungId).toContain(r.abteilung.label);
@@ -434,9 +434,9 @@ describe("Ⓑ La démo hors ligne : les livres se construisent pour chaque Abtei
     const datum = isoDay(new Date());
     for (const art of ["tag", "woche", "monat", "jahr"]) {
       const r = await dokumentationRepository.zusammenstellen({ abteilungId: "mitarbeiter", art, datum,
-        drole: "teamleiter", akteur: "Tom Teamleiter", fokus: "Daniel Hebinger" });
+        drole: "teamleiter", akteur: "Tom Teamleiter", fokus: "Dorian Hellmann" });
       expect(r.dok.titel, art).toContain("Mitarbeiter-Chronik");
-      expect(r.dok.dateiname, art).toContain("Fokus-Daniel-Hebinger");
+      expect(r.dok.dateiname, art).toContain("Fokus-Dorian-Hellmann");
     }
   }, 300000);
 
@@ -462,7 +462,7 @@ describe("Ⓑ La démo hors ligne : les livres se construisent pour chaque Abtei
     // un contenu changé (une nouvelle Anfrage semée) : version 2, et la différence nommée
     const { FUELREQ_KEY, kraftstoffRepository } = await import("../../kraftstoff/repository.js");
     const S = await sGet(FUELREQ_KEY, {});
-    await sSet(FUELREQ_KEY, { ...S, anfragen: [...(S.anfragen || []), { id: "probe-archiv", name: "Daniel Hebinger", maId: "daniel-hebinger", betrag: 12, status: "eingereicht", createdAt: new Date().toISOString() }] });
+    await sSet(FUELREQ_KEY, { ...S, anfragen: [...(S.anfragen || []), { id: "probe-archiv", name: "Dorian Hellmann", maId: "dorian-hellmann", betrag: 12, status: "eingereicht", createdAt: new Date().toISOString() }] });
     void kraftstoffRepository;
     const r3 = await dokumentationRepository.erstellen(args);
     expect(r3.archiv.nummer).toBe(r1.archiv.nummer);
@@ -501,11 +501,11 @@ describe("Ⓑ La démo hors ligne : les livres se construisent pour chaque Abtei
     await expect(dokumentationRepository.zusammenstellen({ abteilungId: "mitarbeiter", art: "monat", datum, drole: "chefin", akteur: "Sabine" }))
       .rejects.toThrow(/Fokus|Name/i);
     // Un profil qui n'est pas la direction n'y a pas droit du tout.
-    await expect(dokumentationRepository.zusammenstellen({ abteilungId: "mitarbeiter", art: "monat", datum, drole: "kraftstoff", akteur: "Rita", fokus: "Daniel Hebinger" }))
+    await expect(dokumentationRepository.zusammenstellen({ abteilungId: "mitarbeiter", art: "monat", datum, drole: "kraftstoff", akteur: "Rita", fokus: "Dorian Hellmann" }))
       .rejects.toThrow();
-    const r = await dokumentationRepository.zusammenstellen({ abteilungId: "mitarbeiter", art: "monat", datum, drole: "chefin", akteur: "Sabine", fokus: "Daniel Hebinger" });
+    const r = await dokumentationRepository.zusammenstellen({ abteilungId: "mitarbeiter", art: "monat", datum, drole: "chefin", akteur: "Sabine", fokus: "Dorian Hellmann" });
     expect(r.dok.titel).toContain("Mitarbeiter-Chronik");
-    expect(r.dok.dateiname).toContain("Fokus-Daniel-Hebinger");
+    expect(r.dok.dateiname).toContain("Fokus-Dorian-Hellmann");
     expect(r.buch.kennzahlen.map((k) => k.label)).toContain("Schichten geplant");
     // Elle porte l'avertissement du dossier du personnel.
     expect(r.buch.hinweise.join(" ")).toMatch(/Personalakte/);

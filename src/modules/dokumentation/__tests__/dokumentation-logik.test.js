@@ -164,10 +164,10 @@ describe("② Rechte — chacun SON Abteilung, la direction toutes", () => {
 // ------------------------------------------------------------
 describe("③ Einsatzleitung — le nom de „Abgerechnet als“, le déclaré quand la case est vide", () => {
   const EINS = [
-    { id: "a", ab: "Marek Nowak", gm: "Daniel Hebinger", baustelle: "KL Hbf" },
-    { id: "b", ab: "", gm: "Teddy Noumsi", baustelle: "KL Hbf" },
+    { id: "a", ab: "Marek Nowak", gm: "Dorian Hellmann", baustelle: "KL Hbf" },
+    { id: "b", ab: "", gm: "Timon Neuber", baustelle: "KL Hbf" },
     { id: "c", ab: "Osman Yilmaz", gm: "", baustelle: "Mainz" },
-    { id: "d", ab: "   ", gm: "Mesut Akbas", baustelle: "Mainz" },
+    { id: "d", ab: "   ", gm: "Milan Alder", baustelle: "Mainz" },
   ];
 
   it("toutes les Schichten entrent — une case vide vaut „wie gemeldet“", () => {
@@ -176,16 +176,16 @@ describe("③ Einsatzleitung — le nom de „Abgerechnet als“, le déclaré q
     expect(r.gesamt).toBe(4);
     expect(r.ohneAbrechnung, "plus rien n'est retranché").toBe(0);
     // Le nom retenu, cas par cas.
-    expect(r.zeilen.map((z) => z.name)).toEqual(["Marek Nowak", "Teddy Noumsi", "Osman Yilmaz", "Mesut Akbas"]);
-    // Un seul remplacement dans ce lot : Marek pour Daniel.
+    expect(r.zeilen.map((z) => z.name)).toEqual(["Marek Nowak", "Timon Neuber", "Osman Yilmaz", "Milan Alder"]);
+    // Un seul remplacement dans ce lot : Marek pour Dorian.
     expect(r.abweichend).toBe(1);
-    expect(r.ersetzt).toEqual(["Daniel Hebinger"]);
+    expect(r.ersetzt).toEqual(["Dorian Hellmann"]);
   });
 
   it("le nom retenu est celui de „abgerechnet als“, JAMAIS celui de „gemeldet“", () => {
     const r = einsatzZeilen(EINS);
     expect(r.zeilen[0].name).toBe("Marek Nowak");
-    // Daniel Hebinger est le « gemeldet » de la même Schicht : il ne doit
+    // Dorian Hellmann est le « gemeldet » de la même Schicht : il ne doit
     // apparaître dans AUCUNE cellule que le document rend.
     const dok = dokumentBauen({
       abteilung: EL, spanne: periodeSpanne({ art: "tag", datum: "2026-09-11" }),
@@ -193,18 +193,18 @@ describe("③ Einsatzleitung — le nom de „Abgerechnet als“, le déclaré q
       abschnitte: [{ titel: "Schichten", objekte: r.zeilen,
         spalten: [["Abgerechnet als", "name"], ["Baustelle", "baustelle"]] }],
     });
-    expect(JSON.stringify(dok)).not.toContain("Daniel Hebinger");
+    expect(JSON.stringify(dok)).not.toContain("Dorian Hellmann");
     expect(JSON.stringify(dok)).toContain("Marek Nowak");
   });
 
   it("le remplacement est COMPTÉ et le remplacé nommé nulle part", () => {
     const r = einsatzZeilen(EINS);
     expect(r.abweichend, "une Schicht facturée sous un autre nom").toBe(1);
-    expect(r.nurGemeldet, "le remplacé, qu'aucune cellule ne doit porter").toEqual(["Daniel Hebinger"]);
-    expect(JSON.stringify(r.zeilen), "son nom ne voyage pas avec le document").not.toContain("Daniel Hebinger");
+    expect(r.nurGemeldet, "le remplacé, qu'aucune cellule ne doit porter").toEqual(["Dorian Hellmann"]);
+    expect(JSON.stringify(r.zeilen), "son nom ne voyage pas avec le document").not.toContain("Dorian Hellmann");
     // Celui qui est remplacé ici mais abgerechnet ailleurs dans la période
     // reste lisible : il compte, c'est écrit.
-    const r2 = einsatzZeilen([...EINS, { id: "e", ab: "Daniel Hebinger", gm: "Daniel Hebinger", baustelle: "Mainz" }]);
+    const r2 = einsatzZeilen([...EINS, { id: "e", ab: "Dorian Hellmann", gm: "Dorian Hellmann", baustelle: "Mainz" }]);
     expect(r2.nurGemeldet).toEqual([]);
     expect(einsatzZeilen([]).gesamt).toBe(0);
     expect(einsatzZeilen(null).zeilen).toEqual([]);
@@ -368,46 +368,46 @@ describe("⑥ Dateiname & Archiv", () => {
 describe("⑦ Einsatzleitung — le nom écarté ne revient pas par le Verlauf", () => {
   it("`einsatzZeilen` nomme ceux que le document ne prend PAS en compte", () => {
     const r = einsatzZeilen([
-      { gm: "Daniel Hebinger", ab: "Marek Nowak" },   // remplacé
-      { gm: "Teddy Noumsi", ab: "" },                 // seulement gemeldet
+      { gm: "Dorian Hellmann", ab: "Marek Nowak" },   // remplacé
+      { gm: "Timon Neuber", ab: "" },                 // seulement gemeldet
       { gm: "Osman Yilmaz", ab: "Osman Yilmaz" },     // gemeldet ET abgerechnet
     ]);
-    // 12.09.2026 : la case vide vaut « wie gemeldet » — Teddy entre sous son
+    // 12.09.2026 : la case vide vaut « wie gemeldet » — Timon entre sous son
     // nom. Seul le REMPLACÉ est écarté du document.
-    expect(r.zeilen.map((z) => z.name)).toEqual(["Marek Nowak", "Teddy Noumsi", "Osman Yilmaz"]);
-    expect(r.nurGemeldet, "le remplacé, et lui seul").toEqual(["Daniel Hebinger"]);
+    expect(r.zeilen.map((z) => z.name)).toEqual(["Marek Nowak", "Timon Neuber", "Osman Yilmaz"]);
+    expect(r.nurGemeldet, "le remplacé, et lui seul").toEqual(["Dorian Hellmann"]);
     expect(r.ohneAbrechnung).toBe(0);
     expect(r.abweichend, "une Schicht facturée sous un autre nom").toBe(1);
   });
 
   it("la ligne ne transporte plus `gm` : ce que l'ordre exclut ne voyage pas", () => {
-    const r = einsatzZeilen([{ gm: "Daniel Hebinger", ab: "Marek Nowak", baustelle: "KL Hbf" }]);
-    expect(JSON.stringify(r.zeilen)).not.toContain("Daniel Hebinger");
+    const r = einsatzZeilen([{ gm: "Dorian Hellmann", ab: "Marek Nowak", baustelle: "KL Hbf" }]);
+    expect(JSON.stringify(r.zeilen)).not.toContain("Dorian Hellmann");
     expect(r.zeilen[0].baustelle, "le reste de la Schicht doit rester intact").toBe("KL Hbf");
   });
 
   it("`namenMaskieren` remplace le nom sans jamais construire de RegExp", () => {
-    expect(namenMaskieren("Daniel Hebinger → Marek Nowak", ["Daniel Hebinger"]))
+    expect(namenMaskieren("Dorian Hellmann → Marek Nowak", ["Dorian Hellmann"]))
       .toBe(`${MASKE_TEXT} → Marek Nowak`);
     // un nom à ponctuation ne fait pas tomber la fonction (le piège de la RegExp)
     expect(namenMaskieren("A. Groß (Vertretung)", ["A. Groß (Vertretung)"])).toBe(MASKE_TEXT);
-    expect(namenMaskieren("rien à voir", ["Daniel Hebinger"])).toBe("rien à voir");
-    expect(namenMaskieren("", ["Daniel"])).toBe("");
+    expect(namenMaskieren("rien à voir", ["Dorian Hellmann"])).toBe("rien à voir");
+    expect(namenMaskieren("", ["Dorian"])).toBe("");
   });
 
   it("le document couvre le nom dans Vorher/Nachher/Grund/Bezug/Details — jamais l'acteur", () => {
     const dok = dokumentBauen({
       abteilung: EL, spanne: periodeSpanne({ art: "tag", datum: "2026-09-11" }),
-      maskieren: ["Daniel Hebinger"],
+      maskieren: ["Dorian Hellmann"],
       verlauf: [{ ts: "2026-09-11T08:00:00.000Z", aktion: "schicht_zugewiesen",
         akteur: "Nina Kessler", rolle: "Einsatzleitung",
-        vorher: "Daniel Hebinger", nachher: "Marek Nowak",
-        grund: "Daniel Hebinger krank", ref: { name: "Daniel Hebinger" },
-        details: { ersetzt: "Daniel Hebinger" } }],
+        vorher: "Dorian Hellmann", nachher: "Marek Nowak",
+        grund: "Dorian Hellmann krank", ref: { name: "Dorian Hellmann" },
+        details: { ersetzt: "Dorian Hellmann" } }],
     });
     const texte = JSON.stringify(dok);
     expect(texte, "le gemeldet ne doit apparaître NULLE PART dans la pièce")
-      .not.toContain("Daniel Hebinger");
+      .not.toContain("Dorian Hellmann");
     expect(texte, "l'acteur du geste reste lisible : sans lui, plus de « qui a fait quoi »")
       .toContain("Nina Kessler");
     expect(texte).toContain("Marek Nowak");
@@ -423,9 +423,9 @@ describe("⑦ Einsatzleitung — le nom écarté ne revient pas par le Verlauf",
     const dok = dokumentBauen({
       abteilung: abteilungVon("material"), spanne: periodeSpanne({ art: "tag", datum: "2026-09-11" }),
       verlauf: [{ ts: "2026-09-11T08:00:00.000Z", aktion: "ausgabe_gebucht",
-        akteur: "Silke Braun", nachher: "Daniel Hebinger" }],
+        akteur: "Silke Braun", nachher: "Dorian Hellmann" }],
     });
-    expect(JSON.stringify(dok)).toContain("Daniel Hebinger");
+    expect(JSON.stringify(dok)).toContain("Dorian Hellmann");
     expect(JSON.stringify(dok)).not.toContain("Anordnung vom 11.09.2026");
   });
 
@@ -612,14 +612,14 @@ describe("⑨ Jahr — der Verlauf als Zusammenfassung je Aktion und Person", ()
     const dok = jahrDok({
       verlauf: [{ ts: "2026-04-02T08:00:00.000Z", aktion: "schicht_zugewiesen",
         akteur: "Nina Kessler", rolle: "Einsatzleitung",
-        vorher: "Daniel Hebinger", nachher: "Marek Nowak",
-        grund: "Daniel Hebinger krank", ref: { name: "Daniel Hebinger" },
-        details: { ersetzt: "Daniel Hebinger" } }],
-      maskieren: ["Daniel Hebinger"],
+        vorher: "Dorian Hellmann", nachher: "Marek Nowak",
+        grund: "Dorian Hellmann krank", ref: { name: "Dorian Hellmann" },
+        details: { ersetzt: "Dorian Hellmann" } }],
+      maskieren: ["Dorian Hellmann"],
     });
     const texte = JSON.stringify(dok);
     expect(texte, "le gemeldet revenait par le journal : le résumé ne rouvre pas cette porte")
-      .not.toContain("Daniel Hebinger");
+      .not.toContain("Dorian Hellmann");
     expect(texte, "l'acteur du geste reste lisible : sans lui, plus de « qui a fait quoi »")
       .toContain("Nina Kessler");
     // 12.09.2026, ordre de Wilfrid : « ça ne doit pas sortir sur le document PDF
@@ -632,11 +632,11 @@ describe("⑨ Jahr — der Verlauf als Zusammenfassung je Aktion und Person", ()
 
   it("un nom écarté qui est l'ACTEUR reste lisible — au Jahr comme au Tag", () => {
     const acte = { ts: "2026-04-02T08:00:00.000Z", aktion: "schicht_bestaetigt",
-      akteur: "Teddy Noumsi", rolle: "Mitarbeiter" };
+      akteur: "Timon Neuber", rolle: "Mitarbeiter" };
     for (const spanne of [JAHR, periodeSpanne({ art: "tag", datum: "2026-04-02" })]) {
       const dok = dokumentBauen({ abteilung: EL, spanne, verlauf: [acte],
-        maskieren: ["Teddy Noumsi"] });
-      expect(JSON.stringify(dok), spanne.art).toContain("Teddy Noumsi");
+        maskieren: ["Timon Neuber"] });
+      expect(JSON.stringify(dok), spanne.art).toContain("Timon Neuber");
     }
   });
 

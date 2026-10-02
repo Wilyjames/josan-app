@@ -312,7 +312,7 @@ describe("ACTE 4 · mois clôturé — le verrou s'applique partout, sans être 
     const r = await durchfuehrungRepository.alleDurchgefuehrt({ tag: "KW28", akteur: "EL",
       eintraege: [
         { name: "Anna", schichtKey: "b0:t0:p0", datum: "2026-07-12" },
-        { name: "Bertan", schichtKey: "b0:t0:p1", datum: "2026-08-12" },
+        { name: "Bertil", schichtKey: "b0:t0:p1", datum: "2026-08-12" },
       ] });
     expect(r.anzahl, "un clic de masse ne porte pas de motif : il n'écrase pas").toBe(1);
     expect(r.uebersprungen.map((e) => e.name),

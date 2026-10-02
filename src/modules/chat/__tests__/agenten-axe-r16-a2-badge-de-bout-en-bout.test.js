@@ -21,7 +21,7 @@ import { setVerlaufAkteur, verlaufListe } from "../../../lib/verlauf.js";
 // Deux VRAIS acteurs : le dossier l'exige (« les quittances exigent deux vrais
 // acteurs »). L'ecrivain et le lecteur, jamais la meme personne.
 const SCHREIBER = { id: "ma-alina", name: "Alina Bogdan" };
-const LESER = { id: "ma-daniel", name: "Daniel Hebinger" };
+const LESER = { id: "ma-dorian", name: "Dorian Hellmann" };
 // Un fil de Schicht D'AUJOURD'HUI : un id a semaine datable mais NON archive,
 // sinon la garde `darfSenden` (Q30) refuse legitimement l'envoi.
 const heute = new Date();
@@ -63,10 +63,10 @@ describe("R16 · A2 — le badge de non-lus suivi d'un bout a l'autre", () => {
     expect((await chatRepository.bilanz(FADEN, LESER.id)).ungelesen).toBe(0);
   });
 
-  it("la quittance porte SON nom : la lecture de Daniel ne compte pas pour Alina", async () => {
+  it("la quittance porte SON nom : la lecture de Dorian ne compte pas pour Alina", async () => {
     await schreibe("Helmpflicht ab Montag", { id: "ma-tudor", name: "Tudor Mihai" });
     await chatRepository.alsGelesen(FADEN, LESER.id);
-    // Daniel a lu ; Alina, qui n'a rien fait, garde son non-lu.
+    // Dorian a lu ; Alina, qui n'a rien fait, garde son non-lu.
     expect((await chatRepository.bilanz(FADEN, LESER.id)).ungelesen).toBe(0);
     expect((await chatRepository.bilanz(FADEN, SCHREIBER.id)).ungelesen).toBe(1);
     // Et le magasin nomme le lecteur, personne d'autre.

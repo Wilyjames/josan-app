@@ -21,7 +21,7 @@ import {
 } from "../logic.js";
 import { _kvBackend, KV_STATUS_KEY, _resetDemo } from "../repository.js";
 
-const MA_A = { art: "ma", id: "daniel-hebinger" };
+const MA_A = { art: "ma", id: "dorian-hellmann" };
 const MA_B = { art: "ma", id: "anna-braun" };
 const DISPO_LOHN = { art: "dispo", drole: "lohn" };
 const DISPO_MAT = { art: "dispo", drole: "material" };
@@ -38,14 +38,14 @@ beforeEach(() => {
 // ------------------------------------------------------------
 describe("R17 · A1 — chacun ne voit QUE ses notifications", () => {
   it("A1 ① — la cloche d'un Mitarbeiter ne porte pas celle de son collegue", async () => {
-    await _kvBackend.sende({ id: "a1-daniel", an: "ma:daniel-hebinger",
+    await _kvBackend.sende({ id: "a1-dorian", an: "ma:dorian-hellmann",
       typ: "schicht_zuweisung", titel: "Schicht Speyer", prioritaet: "wichtig" });
     await _kvBackend.sende({ id: "a1-anna", an: "ma:anna-braun",
       typ: "schicht_zuweisung", titel: "Schicht Mainz", prioritaet: "wichtig" });
 
     const chezDaniel = await _kvBackend.list(MA_A);
     const chezAnna = await _kvBackend.list(MA_B);
-    expect(chezDaniel.map((n) => n.id)).toEqual(["a1-daniel"]);
+    expect(chezDaniel.map((n) => n.id)).toEqual(["a1-dorian"]);
     expect(chezAnna.map((n) => n.id)).toEqual(["a1-anna"]);
   });
 
@@ -61,7 +61,7 @@ describe("R17 · A1 — chacun ne voit QUE ses notifications", () => {
   it("A1 ③ — l'Administrator voit TOUT le service (n°59) et RIEN des personnes", async () => {
     await _kvBackend.sende({ id: "a1-lohn2", an: "dispo:lohn", typ: "antrag",
       titel: "Vorschuss", prioritaet: "info" });
-    await _kvBackend.sende({ id: "a1-perso", an: "ma:daniel-hebinger", typ: "schicht_zuweisung",
+    await _kvBackend.sende({ id: "a1-perso", an: "ma:dorian-hellmann", typ: "schicht_zuweisung",
       titel: "Schicht", prioritaet: "info" });
     const chezAdmin = (await _kvBackend.list(ADMIN)).map((n) => n.id);
     expect(chezAdmin, "l'avis de service entre").toContain("a1-lohn2");
@@ -89,13 +89,13 @@ describe("R17 · A1 — chacun ne voit QUE ses notifications", () => {
 
     const [chezDaniel] = await _kvBackend.list(MA_A);
     const [chezAnna] = await _kvBackend.list(MA_B);
-    expect(chezDaniel.gelesen_am, "Daniel l'a lue").toBeTruthy();
+    expect(chezDaniel.gelesen_am, "Dorian l'a lue").toBeTruthy();
     expect(chezAnna.gelesen_am, "Anna ne l'a PAS lue — la lecture n'est pas collective").toBeFalsy();
 
     // et le journal de statut range bien par destinataire, pas par notification
     const brut = MEM[KV_STATUS_KEY];
     const journal = typeof brut === "string" ? JSON.parse(brut) : (brut || {});
-    expect(Object.keys(journal)).toEqual(["ma:daniel-hebinger"]);
+    expect(Object.keys(journal)).toEqual(["ma:dorian-hellmann"]);
   });
 
   it("A1 ⑥ — « alles gelesen » d'un profil n'eteint pas le badge du voisin", async () => {
@@ -126,7 +126,7 @@ describe("R17 · A5 — les bords de la cloche", () => {
 
   it("A5 ② — CENT SEPTANTE ET UNE (le sol mesure du 21.08) : le compte est juste", async () => {
     const liste = Array.from({ length: 171 }, (_, i) => ({
-      id: "a5-" + i, an: "ma:daniel-hebinger", typ: "schicht_zuweisung",
+      id: "a5-" + i, an: "ma:dorian-hellmann", typ: "schicht_zuweisung",
       titel: "Schicht " + i, prioritaet: i % 3 === 0 ? "kritisch" : "wichtig",
       created_at: new Date(Date.UTC(2026, 7, 21, 8, 0, i)).toISOString(),
     }));
@@ -153,7 +153,7 @@ describe("R17 · A5 — les bords de la cloche", () => {
   });
 
   it("A5 ④ — un groupe d'UN SEUL item se rend, et il porte sa propre couleur", () => {
-    const un = [{ id: "a5-solo", an: "ma:daniel-hebinger", prioritaet: "kritisch",
+    const un = [{ id: "a5-solo", an: "ma:dorian-hellmann", prioritaet: "kritisch",
       titel: "Dokument ABGELAUFEN", gelesen_am: null, bestaetigt_am: null,
       created_at: "2026-09-02T08:00:00.000Z" }];
     const { zuErledigen, infos } = gruppiere(un);

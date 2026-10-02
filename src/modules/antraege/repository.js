@@ -1669,16 +1669,16 @@ export function seedeDemoSonstigeAntraege(mitarbeiter = [], week = null) {
   const vor = (t) => new Date(Date.now() - t * 86400000).toISOString();
   const id = (n) => (mitarbeiter[n] && mitarbeiter[n].id) || null;
   const nm = (n) => (mitarbeiter[n] && mitarbeiter[n].name) || null;
-  const franck = id(2) || "franck-nami";
-  const bertan = id(4) || "bertan-bogazkaya";
-  const teddy = id(1) || "teddy-noumsi";
+  const fabian = id(2) || "fabian-nack";
+  const bertil = id(4) || "bertil-bornemann";
+  const timon = id(1) || "timon-neuber";
 
   const antraege = [
-    { id: "sa-tausch-demo", mitarbeiterId: franck, name: nm(2) || "Franck Nami",
-      typ: "tausch", betrag: null, schichtRef: null, zielMitarbeiterId: bertan,
-      grund: "Familientermin — Tausch mit Bertan gewünscht", status: "beantragt",
+    { id: "sa-tausch-demo", mitarbeiterId: fabian, name: nm(2) || "Fabian Nack",
+      typ: "tausch", betrag: null, schichtRef: null, zielMitarbeiterId: bertil,
+      grund: "Familientermin — Tausch mit Bertil gewünscht", status: "beantragt",
       bearbeitetVon: null, bearbeitungNotiz: null, createdAt: vor(1), updatedAt: vor(1) },
-    { id: "sa-vorschuss-demo", mitarbeiterId: bertan, name: nm(4) || "Bertan Bogazkaya",
+    { id: "sa-vorschuss-demo", mitarbeiterId: bertil, name: nm(4) || "Bertil Bornemann",
       typ: "vorschuss", betrag: 300, schichtRef: null, zielMitarbeiterId: null,
       grund: "Vorschuss auf den nächsten Lohn", status: "beantragt",
       bearbeitetVon: null, bearbeitungNotiz: null, createdAt: vor(2), updatedAt: vor(2) },
@@ -1687,9 +1687,9 @@ export function seedeDemoSonstigeAntraege(mitarbeiter = [], week = null) {
   // Check-ins de démo (documentation) — la Pünktlichkeit est déjà reflétée
   // dans les événements de note seedés par seedeDemoNotation.
   const checkins = [
-    { id: "ci-1", zuweisungRef: "demo-z1", mitarbeiterId: id(0) || "daniel-hebinger",
+    { id: "ci-1", zuweisungRef: "demo-z1", mitarbeiterId: id(0) || "dorian-hellmann",
       am: j, startIso: j, baustelle: "100 SI", minuten: -4, stufe: "puenktlich" },
-    { id: "ci-2", zuweisungRef: "demo-z2", mitarbeiterId: teddy,
+    { id: "ci-2", zuweisungRef: "demo-z2", mitarbeiterId: timon,
       am: j, startIso: j, baustelle: "300 SAS", minuten: 18, stufe: "spaet" },
   ];
 

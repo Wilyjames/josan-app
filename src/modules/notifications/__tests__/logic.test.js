@@ -163,7 +163,7 @@ describe("seed démo & clé de cache", () => {
   it("notifKey distingue chaque profil Dispo et chaque Mitarbeiter", () => {
     expect(notifKey({ art: "dispo", drole: "master" })).toBe("dispo:master");
     expect(notifKey({ art: "dispo", drole: "kraftstoff" })).toBe("dispo:kraftstoff");
-    expect(notifKey({ art: "ma", id: "daniel-hebinger" })).toBe("ma:daniel-hebinger");
+    expect(notifKey({ art: "ma", id: "dorian-hellmann" })).toBe("ma:dorian-hellmann");
   });
 });
 
@@ -179,10 +179,10 @@ describe("routage strict par profil (Wortlaut 17.07, commit 4a23046)", () => {
   });
   it("n°59 · l'exception s'arrête à l'Administrator — et ne touche pas les MA", () => {
     const tank = { an: "dispo:kraftstoff", typ: "tankbeleg_fehlt" };
-    expect(passtZuWho(tank, { art: "ma", id: "daniel-hebinger" })).toBe(false);
+    expect(passtZuWho(tank, { art: "ma", id: "dorian-hellmann" })).toBe(false);
     // l'inverse aussi : ce qui appartient à une personne ne monte pas chez l'Admin
     expect(passtZuWho({ an: "ma:*" }, { art: "dispo", drole: "master" })).toBe(false);
-    expect(passtZuWho({ an: "ma:daniel-hebinger" }, { art: "dispo", drole: "master" })).toBe(false);
+    expect(passtZuWho({ an: "ma:dorian-hellmann" }, { art: "dispo", drole: "master" })).toBe(false);
   });
   it("le tronc commun an:'dispo' reste visible pour chaque profil Dispo", () => {
     const plan = { an: "dispo", typ: "schicht_kritisch" };
@@ -191,9 +191,9 @@ describe("routage strict par profil (Wortlaut 17.07, commit 4a23046)", () => {
   });
   it("un profil Dispo ne voit jamais les notifications MA (et inversement)", () => {
     expect(passtZuWho({ an: "ma:*" }, { art: "dispo", drole: "master" })).toBe(false);
-    expect(passtZuWho({ an: "dispo:kraftstoff" }, { art: "ma", id: "daniel-hebinger" })).toBe(false);
-    expect(passtZuWho({ an: "ma:daniel-hebinger" }, { art: "ma", id: "daniel-hebinger" })).toBe(true);
-    expect(passtZuWho({ an: "ma:daniel-hebinger" }, { art: "ma", id: "teddy-noumsi" })).toBe(false);
+    expect(passtZuWho({ an: "dispo:kraftstoff" }, { art: "ma", id: "dorian-hellmann" })).toBe(false);
+    expect(passtZuWho({ an: "ma:dorian-hellmann" }, { art: "ma", id: "dorian-hellmann" })).toBe(true);
+    expect(passtZuWho({ an: "ma:dorian-hellmann" }, { art: "ma", id: "timon-neuber" })).toBe(false);
   });
   it("le seed démo applique la règle : Tank→kraftstoff, LN→lnb, Lohn→lohn", () => {
     const seed = demoSeed(NOW);
@@ -350,7 +350,7 @@ describe("aktionenFuer — registre typ → actions (Wortlaut 18.07 l.48/58/122)
     expect(aktionenFuer(byId("mn04")).some((a) => a.kind === "nav" && a.ziel.bereich === "ln")).toBe(true);
     expect(aktionenFuer(byId("mn11")).some((a) => a.kind === "nav" && a.ziel.bereich === "kraftstoff")).toBe(true);
     // les trois ciblent le Mitarbeiter par défaut de la recette (?dev=ma).
-    for (const id of ["mn04", "mn11"]) expect(byId(id).an).toBe("ma:daniel-hebinger");
+    for (const id of ["mn04", "mn11"]) expect(byId(id).an).toBe("ma:dorian-hellmann");
   });
 });
 
@@ -358,7 +358,7 @@ describe("aktionenFuer — registre typ → actions (Wortlaut 18.07 l.48/58/122)
 //  REFINEMENT #11 — exécution des Handlungen (backend démo).
 // ============================================================
 describe("exécution des Handlungen — repository démo", () => {
-  const who = { art: "ma", id: "daniel-hebinger" };
+  const who = { art: "ma", id: "dorian-hellmann" };
   const holen = async (id) => (await notificationsRepository.list(who)).find((n) => n.id === id);
 
   beforeEach(() => { setDemo(true); _resetDemo(); });

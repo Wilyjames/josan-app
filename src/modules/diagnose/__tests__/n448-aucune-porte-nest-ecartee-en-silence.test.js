@@ -75,7 +75,7 @@ describe("n°448 ① — ⑤ ne juge rien tant qu'il n'a pas lu ses deux sources
 });
 
 describe("n°448 ② — ⑤ connaît les cinq formes d'adresse de la maison", () => {
-  const mitarbeiter = [{ id: "daniel" }, { id: "jana" }];
+  const mitarbeiter = [{ id: "dorian" }, { id: "jana" }];
   const konten = [{ id: "k-01" }];
   const ziele = gueltigeZieleFuerDiagnose({ mitarbeiter, konten });
 
@@ -83,14 +83,14 @@ describe("n°448 ② — ⑤ connaît les cinq formes d'adresse de la maison", (
     for (const rolle of Object.keys(DISPO_ALLOW)) expect(ziele).toContain("dispo:" + rolle);
     expect(ziele).toContain("dispo");
     expect(ziele).toContain("ma:*");
-    expect(ziele).toContain("ma:daniel");
+    expect(ziele).toContain("ma:dorian");
     expect(ziele).toContain("konto:k-01");
   });
 
   it("une cloche adressée à un profil inconnu n'atteint personne, et le contrôle le dit", () => {
     const meldungen = meldungenFuerDiagnose([
       { id: "n1", an: "dispo:master" },
-      { id: "n2", an: "ma:daniel" },
+      { id: "n2", an: "ma:dorian" },
       { id: "n3", an: "konto:k-01" },
       { id: "n4", an: "dispo:hausmeister" }, // rôle qui n'existe pas
       { id: "n5", an: "ma:niemand" },        // salarié qui n'existe pas

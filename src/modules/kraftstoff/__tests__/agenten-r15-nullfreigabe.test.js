@@ -44,7 +44,7 @@ const lies = (...p) => readFileSync(join(process.cwd(), ...p), "utf8");
 
 /** L Anfrage acceptee a zero : le manager n a rien accorde, il l a dit. */
 const NULL_FREIGABE = {
-  id: "a-null", maId: "P-1", name: "Teddy", status: "angenommen",
+  id: "a-null", maId: "P-1", name: "Timon", status: "angenommen",
   createdAt: "2026-08-12T07:00:00.000Z", datum: "2026-08-12",
   betragVorschlag: 61.63, betragFreigegeben: 0,
   bearbeitungNotiz: "Fahrgemeinschaft — kein eigener Tank noetig",

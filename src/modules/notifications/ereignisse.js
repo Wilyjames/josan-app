@@ -363,7 +363,7 @@ export function stornoNotifikationen(einsaetze, status, maId, statusMap, ziel = 
   const list = einsaetze || [];
   const baustelle = (list[0] && list[0].baustelle) || "—";
   const z = ziel || {};
-  // Test final 10.08 · S-077 — DEUX MANQUES, MESURÉS SUR LA CLOCHE DE DANIEL.
+  // Test final 10.08 · S-077 — DEUX MANQUES, MESURÉS SUR LA CLOCHE DE DORIAN.
   //
   //  1. AUCUN CIBLAGE. `baustelleStorniertNotif` sait recevoir un `ziel` fin
   //     depuis toujours (son commentaire le dit) — personne ne le lui passait.
@@ -409,7 +409,7 @@ export function stornoNotifikationen(einsaetze, status, maId, statusMap, ziel = 
 //  Test final 10.08 · S-077 — LA CLOCHE DEMANDAIT DE CONFIRMER UNE SCHICHT
 //  DÉJÀ ANNULÉE.
 //
-//  Mesuré sur l'écran de Daniel Hebinger, juste après l'annulation de
+//  Mesuré sur l'écran de Dorian Hellmann, juste après l'annulation de
 //  FINALTEST-BAU-007. Son plan avait raison : pastille STORNIERT, boutons
 //  retirés. Sa cloche, elle, affichait DEUX lignes sur la même Schicht,
 //  toutes deux dans « ZU ERLEDIGEN » :

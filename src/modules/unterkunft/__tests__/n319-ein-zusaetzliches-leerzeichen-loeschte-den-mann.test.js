@@ -82,15 +82,15 @@ const resoudre = (mitarbeiter, saisie, predicat) =>
   (mitarbeiter || []).find((m) => predicat(m.name, saisie)) || null;
 
 const MA = [
-  { id: "ma-hebinger", name: "Daniel Hebinger", start: "Ringstr. 3, 67059 Ludwigshafen" },
-  { id: "ma-noumsi", name: "Teddy Noumsi", start: "Hauptstr. 9, 67059 Ludwigshafen" },
+  { id: "ma-hellmann", name: "Dorian Hellmann", start: "Ringstr. 3, 67059 Ludwigshafen" },
+  { id: "ma-neuber", name: "Timon Neuber", start: "Hauptstr. 9, 67059 Ludwigshafen" },
 ];
 
 /** Le cas MESURÉ : le même homme, un espace en trop. Trois formes, toutes
  *  produites par un clavier humain dans un champ annoncé LIBRE. */
-const AVEC_ESPACE_DOUBLE = "Daniel  Hebinger";
-const AVEC_ESPACE_FIN = "Daniel Hebinger ";
-const AVEC_ESPACE_DEBUT = " Daniel Hebinger";
+const AVEC_ESPACE_DOUBLE = "Dorian  Hellmann";
+const AVEC_ESPACE_FIN = "Dorian Hellmann ";
+const AVEC_ESPACE_DEBUT = " Dorian Hellmann";
 
 const UK = { id: "u1", name: "P-BANC-N319-HAUS", plaetze: 4, status: "Aktiv",
   adresse: "Bahnhofstr. 12, 67346 Speyer", belegungen: [], zahlungen: [] };
@@ -124,20 +124,20 @@ describe("n°319 · UNIT — une seule réponse à « est-ce le même homme ? »
       // ROUGE-AVANT : c'est exactement ce que la production faisait.
       expect(resoudre(MA, saisie, ANCIEN)).toBeNull();
       // VERT-APRÈS : le même clavier, le même homme.
-      expect(resoudre(MA, saisie, gleicherName).id).toBe("ma-hebinger");
+      expect(resoudre(MA, saisie, gleicherName).id).toBe("ma-hellmann");
     }
   });
 
   it("② LA SÉMANTIQUE, ÉLARGIE PAR DÉCISION — espaces ET casse (n°345, Wortlaut 169)", () => {
     // Ce que la convention du module dit déjà : les espaces ne comptent pas.
-    expect(gleicherName("Daniel  Hebinger", "Daniel Hebinger")).toBe(true);
-    expect(gleicherName("\tDaniel Hebinger\n", "Daniel Hebinger")).toBe(true);
+    expect(gleicherName("Dorian  Hellmann", "Dorian Hellmann")).toBe(true);
+    expect(gleicherName("\tDaniel Hellmann\n", "Dorian Hellmann")).toBe(true);
     // n°345 (Wortlaut 169, décision de Wilfrid du 26.08, Q15 branche a) :
     // le métier A tranché — la casse ne sépare plus. Ni surnom ni autre
     // homme, toujours pas.
-    expect(gleicherName("daniel hebinger", "Daniel Hebinger"), "169 : même homme").toBe(true);
-    expect(gleicherName("D. Hebinger", "Daniel Hebinger")).toBe(false);
-    expect(gleicherName("Teddy Noumsi", "Daniel Hebinger")).toBe(false);
+    expect(gleicherName("dorian hellmann", "Dorian Hellmann"), "169 : même homme").toBe(true);
+    expect(gleicherName("D. Hellmann", "Dorian Hellmann")).toBe(false);
+    expect(gleicherName("Timon Neuber", "Dorian Hellmann")).toBe(false);
   });
 
   it("③ ELLE EST LA MÊME FONCTION QUE `clean(a) === clean(b)`, à l'identique", () => {
@@ -157,9 +157,9 @@ describe("n°319 · UNIT — une seule réponse à « est-ce le même homme ? »
 
   it("⑤ LE CONSOMMATEUR AVAL : la 🏠 du plan retrouve une occupation saisie avec un espace en trop", () => {
     const u = { ...UK, belegungen: [{ id: "b1", maId: null, name: AVEC_ESPACE_DOUBLE, von: HEUTE, bis: HEUTE }] };
-    expect(maUnterkunftAm([u], "Daniel Hebinger", HEUTE).unterkunft.id).toBe("u1");
+    expect(maUnterkunftAm([u], "Dorian Hellmann", HEUTE).unterkunft.id).toBe("u1");
     // Contre-épreuve : un autre homme ne prend pas le lit.
-    expect(maUnterkunftAm([u], "Teddy Noumsi", HEUTE)).toBeNull();
+    expect(maUnterkunftAm([u], "Timon Neuber", HEUTE)).toBeNull();
   });
 });
 
@@ -220,17 +220,17 @@ describe("n°319 · ÉCRAN — la famille est refermée, site par site", () => {
 describe("n°319 · KETTE — du geste réel jusqu'à la cloche du destinataire", () => {
   it("⑪ AMONT → MODULE : l'espace en trop n'empêche plus l'homme d'être prévenu", async () => {
     const ma = resoudre(MA, AVEC_ESPACE_DOUBLE, gleicherName);
-    expect(ma.id).toBe("ma-hebinger");            // ce que le CALLER décide
+    expect(ma.id).toBe("ma-hellmann");            // ce que le CALLER décide
     await unterkunftRepository.belegen("u1",
       { maId: ma.id, name: AVEC_ESPACE_DOUBLE, von: HEUTE, bis: HEUTE }, AKTEUR);
 
     // MODULE → CONSOMMATEUR : le vrai dépôt des notifications, lu par le
     // vrai module, du côté de l'HOMME.
-    const sienne = await clocheMa("ma-hebinger");
+    const sienne = await clocheMa("ma-hellmann");
     const avis = sienne.filter((n) => String(n.id).startsWith("uk-belegt:"));
     expect(avis).toHaveLength(1);
     expect(avis[0].typ).toBe("unterkunft_zugewiesen");
-    expect(avis[0].an).toBe("ma:ma-hebinger");
+    expect(avis[0].an).toBe("ma:ma-hellmann");
     expect(avis[0].text).toContain("P-BANC-N319-HAUS");
     expect(avis[0].text).toContain("Bahnhofstr. 12, 67346 Speyer");
 
@@ -249,7 +249,7 @@ describe("n°319 · KETTE — du geste réel jusqu'à la cloche du destinataire"
 
     // ⚠ Le magasin de démo est SEEDÉ (n°94) : la cloche d'un homme n'est
     // jamais vide au départ. On mesure donc la FAMILLE, pas le total.
-    expect(avisLogement(await clocheMa("ma-hebinger"))).toHaveLength(0);   // jamais prévenu
+    expect(avisLogement(await clocheMa("ma-hellmann"))).toHaveLength(0);   // jamais prévenu
     for (const drole of UNTERKUNFT_BELEGUNG_EMPFAENGER) {
       const dispo = await clocheDispo(drole);
       const orpheline = dispo.filter((n) => String(n.id).startsWith("uk-belegt-namenlos:"));
@@ -270,7 +270,7 @@ describe("n°319 · KETTE — du geste réel jusqu'à la cloche du destinataire"
       const dispo = await clocheDispo(drole);
       expect(dispo.filter((n) => String(n.id).startsWith("uk-belegt-namenlos:"))).toHaveLength(1);
     }
-    expect(avisLogement(await clocheMa("ma-hebinger"))).toHaveLength(0);
+    expect(avisLogement(await clocheMa("ma-hellmann"))).toHaveLength(0);
   });
 
   it("⑭ IDENTITY, RENDU À L'ÉCRAN : le même homme dans deux maisons est enfin UN seul homme", async () => {
@@ -280,21 +280,21 @@ describe("n°319 · KETTE — du geste réel jusqu'à la cloche du destinataire"
     // devenait invisible. C'est la conséquence aval du défaut, pas la cloche.
     const ma = resoudre(MA, AVEC_ESPACE_DOUBLE, gleicherName);
     await unterkunftRepository.belegen("u1",
-      { maId: "ma-hebinger", name: "Daniel Hebinger", von: HEUTE, bis: HEUTE }, AKTEUR);
+      { maId: "ma-hellmann", name: "Dorian Hellmann", von: HEUTE, bis: HEUTE }, AKTEUR);
     await unterkunftRepository.belegen("u2",
       { maId: (ma && ma.id) || null, name: AVEC_ESPACE_DOUBLE, von: HEUTE, bis: HEUTE }, AKTEUR);
 
     const liste = await unterkunftRepository.liste();
     const doppel = doppelBelegungen(liste, HEUTE);
     expect(doppel).toHaveLength(1);
-    expect(doppel[0].ma).toBe("ma-hebinger");                  // LA clé, celle de l'identité
+    expect(doppel[0].ma).toBe("ma-hellmann");                  // LA clé, celle de l'identité
     expect(doppel[0].orte.sort()).toEqual(["P-BANC-N319-HAUS", "P-BANC-N319-ZWEITES"]);
   });
 
   it("⑮ LE MÊME CAS AVEC L'ANCIEN PRÉDICAT : deux clés, et la double miete disparaît", async () => {
     const ma = resoudre(MA, AVEC_ESPACE_DOUBLE, ANCIEN);
     await unterkunftRepository.belegen("u1",
-      { maId: "ma-hebinger", name: "Daniel Hebinger", von: HEUTE, bis: HEUTE }, AKTEUR);
+      { maId: "ma-hellmann", name: "Dorian Hellmann", von: HEUTE, bis: HEUTE }, AKTEUR);
     await unterkunftRepository.belegen("u2",
       { maId: (ma && ma.id) || null, name: AVEC_ESPACE_DOUBLE, von: HEUTE, bis: HEUTE }, AKTEUR);
 
@@ -305,7 +305,7 @@ describe("n°319 · KETTE — du geste réel jusqu'à la cloche du destinataire"
   it("⑯ MODULE → CONSOMMATEUR AVAL : la cloche du destinataire compte et groupe ce qui est arrivé", async () => {
     // DELTA sur un sol MESURÉ — le magasin de démo est seedé, un compte
     // absolu mentirait (leçon du n°316).
-    const sol = await clocheMa("ma-hebinger");
+    const sol = await clocheMa("ma-hellmann");
     const solUngelesen = zaehleUngelesen(sol);
     expect(avisLogement(sol)).toHaveLength(0);
 
@@ -313,7 +313,7 @@ describe("n°319 · KETTE — du geste réel jusqu'à la cloche du destinataire"
     await unterkunftRepository.belegen("u1",
       { maId: ma.id, name: AVEC_ESPACE_FIN, von: HEUTE, bis: HEUTE }, AKTEUR);
 
-    const sienne = await clocheMa("ma-hebinger");
+    const sienne = await clocheMa("ma-hellmann");
     expect(avisLogement(sienne)).toHaveLength(1);
     expect(zaehleUngelesen(sienne)).toBe(solUngelesen + 1);
     const groupes = gruppiere(sienne);
@@ -334,7 +334,7 @@ describe("n°319 · KETTE — du geste réel jusqu'à la cloche du destinataire"
       else
         await unterkunftRepository.belegungAendern("u1", u.belegungen[0].id, { bis: HEUTE }, AKTEUR);
     }
-    expect(avisLogement(await clocheMa("ma-hebinger"))).toHaveLength(1);
+    expect(avisLogement(await clocheMa("ma-hellmann"))).toHaveLength(1);
   });
 
   it("⑱ LE DÉPÔT LUI-MÊME : `tagSetzen` retrouve la période saisie avec un espace en trop", async () => {
@@ -342,9 +342,9 @@ describe("n°319 · KETTE — du geste réel jusqu'à la cloche du destinataire"
       { maId: null, name: AVEC_ESPACE_DOUBLE, von: HEUTE, bis: HEUTE }, AKTEUR);
     // Le déménagement du jour : la période d'un jour part de la maison u1.
     await unterkunftRepository.tagSetzen(
-      { name: "Daniel Hebinger", datum: HEUTE, unterkunftId: "u2" }, AKTEUR);
+      { name: "Dorian Hellmann", datum: HEUTE, unterkunftId: "u2" }, AKTEUR);
     const liste = await unterkunftRepository.liste();
     expect(liste.find((x) => x.id === "u1").belegungen).toHaveLength(0);
-    expect(maUnterkunftAm(liste, "Daniel Hebinger", HEUTE).unterkunft.id).toBe("u2");
+    expect(maUnterkunftAm(liste, "Dorian Hellmann", HEUTE).unterkunft.id).toBe("u2");
   });
 });

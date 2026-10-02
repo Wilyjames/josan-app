@@ -31,8 +31,8 @@ beforeEach(() => {
 
 async function tauschBisGenehmigt() {
   const a = await sonstigeAntraegeRepository.antragStellen({
-    typ: "tausch", name: "Daniel Hebinger", mitarbeiterId: "daniel-hebinger",
-    kollege: "Franck Nami", zielMitarbeiterId: "franck-nami", grund: "Arzttermin",
+    typ: "tausch", name: "Dorian Hellmann", mitarbeiterId: "dorian-hellmann",
+    kollege: "Fabian Nack", zielMitarbeiterId: "fabian-nack", grund: "Arzttermin",
     schichtRef: { weekTag: "2026-W36", block: 0, tag: 2, label: "Bf Bruchsal · Mi" },
   });
   // La Zusage du collègue est une PORTE : sans elle, l'accord est refusé.
@@ -40,7 +40,7 @@ async function tauschBisGenehmigt() {
     id: a.id, status: "kollege", bearbeitetVon: "Einsatzleitung",
   });
   await sonstigeAntraegeRepository.tauschKollegeAntwort({
-    id: a.id, mitarbeiterId: "franck-nami", antwort: "ja",
+    id: a.id, mitarbeiterId: "fabian-nack", antwort: "ja",
   });
   await sonstigeAntraegeRepository.antragBearbeiten({
     id: a.id, status: "genehmigt", bearbeitetVon: "Einsatzleitung",
@@ -80,7 +80,7 @@ describe("NACHSPIEL antraege — on APPUIE sur « umsetzen » alors que la Schic
     const storniert = statusWirkung("Storniert");
     // Ce que `anwenden` pose au mieux sur la case : un échange déclaré.
     const zelle = { wirk: storniert, gemeldet: true, bestaetigt: true,
-                    ma: "Franck Nami", getauschtVon: "Daniel Hebinger" };
+                    ma: "Fabian Nack", getauschtVon: "Dorian Hellmann" };
     expect(geplanteSchicht(zelle),
       "le statut prime : ni le `gemeldet` ni le `bestaetigt` ne la ressuscitent")
       .toBe(false);

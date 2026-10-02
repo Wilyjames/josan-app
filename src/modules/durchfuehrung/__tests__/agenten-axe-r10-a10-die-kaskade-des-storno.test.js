@@ -37,11 +37,11 @@ const SCHICHT = "b0:t2:p0";
 const MA = "MA-R10-KASKADE";
 const JETZT = new Date(2026, 7, 6, 20, 0);   // jeudi 06.08 à 20:00
 
-const basis = { tag: TAG, name: "Daniel Hebinger", maId: MA, schichtKey: SCHICHT,
+const basis = { tag: TAG, name: "Dorian Hellmann", maId: MA, schichtKey: SCHICHT,
   akteur: "Einsatzleitung", baustelle: "R10-BAU-KASK", datumLabel: "Mi 05.08.26",
   schichtDatum: "2026-08-05" };
 
-const einsatz = (over = {}) => ({ id: "e-" + (over.pi ?? 0), name: "Daniel Hebinger",
+const einsatz = (over = {}) => ({ id: "e-" + (over.pi ?? 0), name: "Dorian Hellmann",
   funktion: "100 SI", block: 0, tag: 2, pi: 0, von: "07:00", bis: "15:00",
   uhrzeit: "07:00-15:00", net: 450, status: "", ...over });
 
@@ -90,7 +90,7 @@ describe("R10 · A10 — un Storno et ses six canaux, comptés un à un", () => 
     ]);
     expect(raus.map((e) => e.name).sort(),
       "l'écran peut dire « 2 annulées, non constatables »")
-      .toEqual(["Daniel Hebinger", "Eva"]);
+      .toEqual(["Dorian Hellmann", "Eva"]);
   });
 
   it("④ les trois lecteurs du MÊME statut disent la même chose (étalon n°244)", () => {
@@ -238,7 +238,7 @@ describe("R10 · A3 — le cycle de vie complet d'un constat", () => {
 
   it("③ le constat par PERSONNE et le statut du JOUR restent deux faits distincts", async () => {
     // Trois personnes sur la même Schicht : une seule ne s'est pas présentée.
-    for (const [name, key] of [["Daniel Hebinger", SCHICHT],
+    for (const [name, key] of [["Dorian Hellmann", SCHICHT],
       ["Eva", "b0:t2:p1"], ["Frank", "b0:t2:p2"]]) {
       await durchfuehrungRepository.setzen({ ...basis, name, schichtKey: key,
         maId: null, status: name === "Eva" ? "nicht_durchgefuehrt" : "durchgefuehrt",

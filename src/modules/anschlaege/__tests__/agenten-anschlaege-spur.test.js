@@ -37,7 +37,7 @@ async function legacyGesetzt() {
     { id: "b-1", text: "Helmpflicht ab Montag", von: "Disposition", ts: "2026-08-01T07:00:00.000Z", wichtig: true },
     { id: "b-2", text: "Neue Zufahrt Ostseite", von: "Disposition", ts: "2026-08-02T07:00:00.000Z" },
   ]);
-  await sSet("state:brettack", { "b-1": { "ma-daniel": "2026-08-01T08:00:00.000Z" } });
+  await sSet("state:brettack", { "b-1": { "ma-dorian": "2026-08-01T08:00:00.000Z" } });
 }
 
 // ------------------------------------------------------------
@@ -92,7 +92,7 @@ describe("SPUR anschlaege · loeschen ne peut pas redevenir muet", () => {
     const { anschlag } = await anschlaegeRepository.erstellen({
       titel: "PSA-Pflicht", text: "Helm und Weste auf allen Baustellen.",
       von: "Wilfrid", vonRolle: "master", zielgruppe: "alle" });
-    await anschlaegeRepository.alsGelesen({ id: anschlag.id, leserId: "ma-daniel" });
+    await anschlaegeRepository.alsGelesen({ id: anschlag.id, leserId: "ma-dorian" });
 
     await anschlaegeRepository.loeschen({ id: anschlag.id, von: "Wilfrid", vonRolle: "master", grund: "Aushang ist veraltet" });
     const e = (await verlaufListe("anschlaege")).find((x) => x.aktion === "geloescht");
@@ -112,9 +112,9 @@ describe("SPUR anschlaege · Q8 — la lecture ne se trace pas", () => {
       titel: "Betriebsversammlung", text: "Freitag 15:00 im Lager.", von: "Wilfrid" });
     const vorher = (await verlaufListe("anschlaege")).length;
 
-    const r = await anschlaegeRepository.alsGelesen({ id: anschlag.id, leserId: "ma-daniel" });
+    const r = await anschlaegeRepository.alsGelesen({ id: anschlag.id, leserId: "ma-dorian" });
     // la quittance EXISTE — c'est bien une ecriture, simplement pas une trace
-    expect(r.store[anschlag.id]["ma-daniel"]).toMatch(/^\d{4}-\d{2}-\d{2}T/);
+    expect(r.store[anschlag.id]["ma-dorian"]).toMatch(/^\d{4}-\d{2}-\d{2}T/);
     // …et le journal universel n'a pas bouge d'une ligne (Q8).
     expect((await verlaufListe("anschlaege")).length,
       "une lecture a ecrit au Verlauf — Q8 dit le contraire").toBe(vorher);

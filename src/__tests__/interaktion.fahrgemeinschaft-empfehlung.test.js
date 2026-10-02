@@ -28,10 +28,10 @@ import {
 const LUNDI = "2026-08-03";
 
 const MITARBEITER = [
-  { id: "ma-dan", name: "Daniel Hebinger", start: "Hauptstr. 3, 67655 Kaiserslautern" },
-  { id: "ma-ted", name: "Teddy Noumsi", start: "Mainzer Str. 12, 67655 Kaiserslautern" },
-  { id: "ma-ber", name: "Bertan Bogazkaya", start: "Pirmasenser Str. 8, 67657 Kaiserslautern" },
-  { id: "ma-fra", name: "Franck Nami", start: "Kaiserstr. 40, 76131 Karlsruhe" },
+  { id: "ma-dan", name: "Dorian Hellmann", start: "Hauptstr. 3, 67655 Kaiserslautern" },
+  { id: "ma-ted", name: "Timon Neuber", start: "Mainzer Str. 12, 67655 Kaiserslautern" },
+  { id: "ma-ber", name: "Bertil Bornemann", start: "Pirmasenser Str. 8, 67657 Kaiserslautern" },
+  { id: "ma-fra", name: "Fabian Nack", start: "Kaiserstr. 40, 76131 Karlsruhe" },
   { id: "ma-ohne", name: "Ohne Adresse", start: "" },
 ];
 
@@ -87,24 +87,24 @@ const BASE = {
 
 describe("① on interroge une BAUSTELLE, pas un jour entier", () => {
   const data = woche([
-    { name: "Daniel Hebinger", von: "06:00" },
-    { name: "Teddy Noumsi", von: "06:00" },
-    { name: "Franck Nami", von: "06:00", baustelle: "Karlsruhe Gbf" },
+    { name: "Dorian Hellmann", von: "06:00" },
+    { name: "Timon Neuber", von: "06:00" },
+    { name: "Fabian Nack", von: "06:00", baustelle: "Karlsruhe Gbf" },
   ]);
 
   it("la recommandation ne parle QUE du chantier demandé", () => {
     const r = fahrgemeinschaftEmpfehlung({ ...BASE, weeks: data.weeks });
     expect(r.baustelle).toBe("Kaiserslautern Hbf");
     const noms = r.vorschlaege.flatMap((v) => v.mitglieder.map((m) => m.name));
-    expect(noms).toContain("Daniel Hebinger");
-    expect(noms, "celui de Karlsruhe travaille ailleurs").not.toContain("Franck Nami");
+    expect(noms).toContain("Dorian Hellmann");
+    expect(noms, "celui de Karlsruhe travaille ailleurs").not.toContain("Fabian Nack");
   });
 
   it("un autre chantier donne une autre réponse — c'est bien une question par chantier", () => {
     const r = fahrgemeinschaftEmpfehlung({ ...BASE, weeks: data.weeks, baustelle: "Karlsruhe Gbf" });
     expect(r.baustelle).toBe("Karlsruhe Gbf");
     expect(r.vorschlaege, "il y est seul : rien à recommander").toEqual([]);
-    expect(r.alleine.map((x) => x.name)).toEqual(["Franck Nami"]);
+    expect(r.alleine.map((x) => x.name)).toEqual(["Fabian Nack"]);
   });
 
   it("l'écran sait quels chantiers valent la question", () => {
@@ -116,25 +116,25 @@ describe("① on interroge une BAUSTELLE, pas un jour entier", () => {
 describe("② on groupe par LIEU D'HABITATION — c'est cela, covoiturer", () => {
   it("deux voisins de la même PLZ forment une proposition ; l'éloigné reste seul", () => {
     const data = woche([
-      { name: "Daniel Hebinger", von: "06:00" },   // 67655
-      { name: "Teddy Noumsi", von: "06:00" },      // 67655
-      { name: "Franck Nami", von: "06:00" },       // 76131 — même chantier, loin de chez eux
+      { name: "Dorian Hellmann", von: "06:00" },   // 67655
+      { name: "Timon Neuber", von: "06:00" },      // 67655
+      { name: "Fabian Nack", von: "06:00" },       // 76131 — même chantier, loin de chez eux
     ]);
     const r = fahrgemeinschaftEmpfehlung({ ...BASE, weeks: data.weeks });
     expect(r.vorschlaege).toHaveLength(1);
     expect(r.vorschlaege[0].mitglieder.map((m) => m.name).sort())
-      .toEqual(["Daniel Hebinger", "Teddy Noumsi"]);
+      .toEqual(["Dorian Hellmann", "Timon Neuber"]);
     expect(r.vorschlaege[0].zone.label).toBe("67655");
     expect(r.vorschlaege[0].zone.stufe).toBe("nah");
     expect(r.alleine.map((x) => x.name),
       "l'ancien code l'aurait mis dans le même groupe : même chantier, même heure")
-      .toEqual(["Franck Nami"]);
+      .toEqual(["Fabian Nack"]);
   });
 
   it("deux isolés de la même RÉGION se rejoignent plutôt que de partir chacun", () => {
     const data = woche([
-      { name: "Daniel Hebinger", von: "06:00" },   // 67655
-      { name: "Bertan Bogazkaya", von: "06:00" },  // 67657 — même région 67
+      { name: "Dorian Hellmann", von: "06:00" },   // 67655
+      { name: "Bertil Bornemann", von: "06:00" },  // 67657 — même région 67
     ]);
     const r = fahrgemeinschaftEmpfehlung({ ...BASE, weeks: data.weeks });
     expect(r.vorschlaege).toHaveLength(1);
@@ -144,8 +144,8 @@ describe("② on groupe par LIEU D'HABITATION — c'est cela, covoiturer", () =>
 
   it("l'ancien code, lui, mélangeait les habitations — la preuve du reproche", () => {
     const data = woche([
-      { name: "Daniel Hebinger", von: "06:00" },
-      { name: "Franck Nami", von: "06:00" },   // habite à 200 km de Daniel
+      { name: "Dorian Hellmann", von: "06:00" },
+      { name: "Fabian Nack", von: "06:00" },   // habite à 200 km de Dorian
     ]);
     const alt = planVorschlaege({ weeks: data.weeks, datumIso: LUNDI, mitarbeiter: MITARBEITER });
     expect(alt.length, "il proposait quand même de les mettre ensemble").toBe(1);
@@ -173,8 +173,8 @@ describe("③ la fenêtre d'heure ne s'enchaîne plus de proche en proche", () =
 
   it("sur le terrain : deux voisins à 06:00 et 09:30 ne covoiturent pas", () => {
     const data = woche([
-      { name: "Daniel Hebinger", von: "06:00" },
-      { name: "Teddy Noumsi", von: "09:30" },
+      { name: "Dorian Hellmann", von: "06:00" },
+      { name: "Timon Neuber", von: "09:30" },
     ]);
     const r = fahrgemeinschaftEmpfehlung({ ...BASE, weeks: data.weeks });
     expect(r.vorschlaege).toEqual([]);
@@ -185,36 +185,36 @@ describe("③ la fenêtre d'heure ne s'enchaîne plus de proche en proche", () =
 describe("④ une Fahrt déjà créée ne fait plus disparaître les autres", () => {
   it("celui qui roule déjà sort du lot ; les autres restent recommandés", () => {
     const data = woche([
-      { name: "Daniel Hebinger", von: "06:00" },
-      { name: "Teddy Noumsi", von: "06:00" },
-      { name: "Bertan Bogazkaya", von: "06:00" },
+      { name: "Dorian Hellmann", von: "06:00" },
+      { name: "Timon Neuber", von: "06:00" },
+      { name: "Bertil Bornemann", von: "06:00" },
     ]);
     const fahrten = [{ datum: LUNDI, baustelle: "Kaiserslautern Hbf",
-      fahrerId: "ma-dan", fahrerName: "Daniel Hebinger", mitfahrer: [] }];
+      fahrerId: "ma-dan", fahrerName: "Dorian Hellmann", mitfahrer: [] }];
     const r = fahrgemeinschaftEmpfehlung({ ...BASE, weeks: data.weeks, fahrten });
-    expect(r.bereitsUnterwegs.map((x) => x.name)).toEqual(["Daniel Hebinger"]);
+    expect(r.bereitsUnterwegs.map((x) => x.name)).toEqual(["Dorian Hellmann"]);
     expect(r.vorschlaege, "l'ancien code rendait [] pour tout le monde").toHaveLength(1);
     expect(r.vorschlaege[0].mitglieder.map((m) => m.name).sort())
-      .toEqual(["Bertan Bogazkaya", "Teddy Noumsi"]);
+      .toEqual(["Bertil Bornemann", "Timon Neuber"]);
   });
 
   it("un passager déjà embarqué compte aussi comme parti", () => {
     const data = woche([
-      { name: "Daniel Hebinger", von: "06:00" },
-      { name: "Teddy Noumsi", von: "06:00" },
+      { name: "Dorian Hellmann", von: "06:00" },
+      { name: "Timon Neuber", von: "06:00" },
     ]);
     const fahrten = [{ datum: LUNDI, baustelle: "X", fahrerId: "autre",
-      mitfahrer: [{ maId: "ma-ted", name: "Teddy Noumsi" }] }];
+      mitfahrer: [{ maId: "ma-ted", name: "Timon Neuber" }] }];
     const r = fahrgemeinschaftEmpfehlung({ ...BASE, weeks: data.weeks, fahrten });
-    expect(r.bereitsUnterwegs.map((x) => x.name)).toEqual(["Teddy Noumsi"]);
+    expect(r.bereitsUnterwegs.map((x) => x.name)).toEqual(["Timon Neuber"]);
     expect(r.vorschlaege).toEqual([]);
   });
 });
 
 describe("qui conduit, avec quelle voiture, et ce que ça économise", () => {
   const data = woche([
-    { name: "Daniel Hebinger", von: "06:00" },
-    { name: "Teddy Noumsi", von: "06:00" },
+    { name: "Dorian Hellmann", von: "06:00" },
+    { name: "Timon Neuber", von: "06:00" },
   ]);
 
   it("une voiture de service attribuée fait de son détenteur un conducteur", () => {
@@ -222,7 +222,7 @@ describe("qui conduit, avec quelle voiture, et ce que ça économise", () => {
       zuordnungen: [ZUORDNUNG("ma-dan", "fz-caddy")] });
     const v = r.vorschlaege[0];
     expect(v.fahrerKandidaten).toHaveLength(1);
-    expect(v.fahrerKandidaten[0]).toMatchObject({ name: "Daniel Hebinger", art: "dienst", kennzeichen: "GG-JS 214" });
+    expect(v.fahrerKandidaten[0]).toMatchObject({ name: "Dorian Hellmann", art: "dienst", kennzeichen: "GG-JS 214" });
     expect(v.einsparung, "deux personnes, une voiture : une d'économisée").toBe(1);
     expect(v.reichtPlatz).toBe(true);
   });
@@ -242,7 +242,7 @@ describe("qui conduit, avec quelle voiture, et ce que ça économise", () => {
     const r = fahrgemeinschaftEmpfehlung({ ...BASE, weeks: data.weeks,
       fuehrerscheine: { ...SCHEINE,
         "ma-ted": { nummer: "FS-1", gueltigBis: veille, privatAuto: true } } });
-    const k = r.vorschlaege[0].fahrerKandidaten.find((f) => f.name === "Teddy Noumsi");
+    const k = r.vorschlaege[0].fahrerKandidaten.find((f) => f.name === "Timon Neuber");
     expect(k.gesperrt, "le motif est nommé, le candidat reste visible").toMatch(/abgelaufen/);
   });
 
@@ -263,7 +263,7 @@ describe("qui conduit, avec quelle voiture, et ce que ça économise", () => {
 
   it("plus de monde que de places : un second véhicule est annoncé", () => {
     const gros = woche([
-      { name: "Daniel Hebinger", von: "06:00" }, { name: "Teddy Noumsi", von: "06:00" },
+      { name: "Dorian Hellmann", von: "06:00" }, { name: "Timon Neuber", von: "06:00" },
       { name: "P3", von: "06:00" }, { name: "P4", von: "06:00" },
       { name: "P5", von: "06:00" }, { name: "P6", von: "06:00" },
     ]);
@@ -282,8 +282,8 @@ describe("qui conduit, avec quelle voiture, et ce que ça économise", () => {
 describe("personne n'est escamoté", () => {
   it("sans adresse, la personne est rendue à part avec son motif", () => {
     const data = woche([
-      { name: "Daniel Hebinger", von: "06:00" },
-      { name: "Teddy Noumsi", von: "06:00" },
+      { name: "Dorian Hellmann", von: "06:00" },
+      { name: "Timon Neuber", von: "06:00" },
       { name: "Ohne Adresse", von: "06:00" },
     ]);
     const r = fahrgemeinschaftEmpfehlung({ ...BASE, weeks: data.weeks });
@@ -294,8 +294,8 @@ describe("personne n'est escamoté", () => {
 
   it("une Schicht stornierte ne compte pas", () => {
     const data = woche([
-      { name: "Daniel Hebinger", von: "06:00" },
-      { name: "Teddy Noumsi", von: "06:00" },
+      { name: "Dorian Hellmann", von: "06:00" },
+      { name: "Timon Neuber", von: "06:00" },
     ]);
     data.weeks[0].blocks[1].days[0].status = "Storniert";
     const r = fahrgemeinschaftEmpfehlung({ ...BASE, weeks: data.weeks });

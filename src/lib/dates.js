@@ -146,7 +146,7 @@ export function tagEnde(x){const d=zuDatum(x);if(!d)return null;
 // ------------------------------------------------------------
 //  Test final 09.08 · DISTANCE EN JOURS ≠ DURÉE RESTANTE.
 //
-//  Mesuré sur l'écran de Daniel Hebinger : la carte « nächste Schicht »
+//  Mesuré sur l'écran de Dorian Hellmann : la carte « nächste Schicht »
 //  calculait `Math.floor((start-now)/864e5)` et appelait ça un nombre de
 //  jours. Dimanche 23:55 pour une Schicht mercredi 07:00, la durée vaut
 //  2 j 7 h — la carte titrait « IN 2 TAGEN », c'est-à-dire mardi.

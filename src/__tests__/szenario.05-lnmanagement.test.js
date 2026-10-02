@@ -24,7 +24,7 @@ import { sammleDokumente, wendeOverlayAn } from "../modules/datencenter/logic.js
 const TAG = "20.07-26.07";
 const MONTAG = new Date("2026-07-20T00:00:00.000Z").toISOString();
 const LNB = "LN-Management";
-const FRANCK = { id: "ma-franck", name: "Franck Nami" };
+const FABIAN = { id: "ma-fabian", name: "Fabian Nack" };
 const OMAR = { id: "ma-omar", name: "Omar Bilal" };
 const TEAM = { id: "ma-team", name: "Rest Team" };
 
@@ -32,11 +32,11 @@ const glockeMa = (id) => notificationsRepository.list({ art: "ma", id });
 const glockeDispo = (drole) => notificationsRepository.list({ art: "dispo", drole });
 const txt = (n) => (n.titel || "") + " " + (n.text || "");
 
-/** Trois chantiers : Speyer (Sakra Franck), Karlsruhe (2 Sakras), Homburg (aucun). */
+/** Trois chantiers : Speyer (Sakra Fabian), Karlsruhe (2 Sakras), Homburg (aucun). */
 function macheWoche() {
   const orte = [
-    { titel: "Speyer Bf", anr: "A-4711", leute: [{ ma: FRANCK, fn: "150 SA" }] },
-    { titel: "Karlsruhe Gbf", anr: "A-4712", leute: [{ ma: FRANCK, fn: "150 SA" }, { ma: OMAR, fn: "150 SA" }] },
+    { titel: "Speyer Bf", anr: "A-4711", leute: [{ ma: FABIAN, fn: "150 SA" }] },
+    { titel: "Karlsruhe Gbf", anr: "A-4712", leute: [{ ma: FABIAN, fn: "150 SA" }, { ma: OMAR, fn: "150 SA" }] },
     { titel: "Homburg", anr: "A-4713", leute: [{ ma: TEAM, fn: "200 ARB" }] },
   ];
   const blocks = orte.map((o) => {
@@ -79,28 +79,28 @@ describe("Szenario 5A — LN-Management : vider la liste, seul", () => {
     await lnAnfrageRepository.anfordern({
       key: `${TAG}|0`, tag: TAG, bi: 0, titel: "Speyer Bf", anr: "A-4711",
       von: "2026-07-20", bis: "2026-07-24",
-      empfaenger: [{ maId: FRANCK.id, name: FRANCK.name }], wer: LNB,
+      empfaenger: [{ maId: FABIAN.id, name: FABIAN.name }], wer: LNB,
     });
     await lnAnfrageRepository.anfordern({
       key: `${TAG}|1`, tag: TAG, bi: 1, titel: "Karlsruhe Gbf", anr: "A-4712",
-      empfaenger: [{ maId: FRANCK.id, name: FRANCK.name }, { maId: OMAR.id, name: OMAR.name }],
+      empfaenger: [{ maId: FABIAN.id, name: FABIAN.name }, { maId: OMAR.id, name: OMAR.name }],
       wer: LNB,
     });
     await lnAnfrageRepository.anfordern({
       key: `${TAG}|2`, tag: TAG, bi: 2, titel: "Homburg", anr: "A-4713",
       empfaenger: [{ maId: TEAM.id, name: TEAM.name }], wer: LNB, ganzesTeam: true,
     });
-    expect(await lnAnfrageRepository.fuerMitarbeiter(FRANCK.id, FRANCK.name),
-      "③ Franck est réclamé sur DEUX chantiers").toHaveLength(2);
+    expect(await lnAnfrageRepository.fuerMitarbeiter(FABIAN.id, FABIAN.name),
+      "③ Fabian est réclamé sur DEUX chantiers").toHaveLength(2);
     expect(await lnAnfrageRepository.fuerMitarbeiter(OMAR.id, OMAR.name),
       "④ le second Sakra aussi").toHaveLength(1);
-    const nFranck = await glockeMa(FRANCK.id);
+    const nFranck = await glockeMa(FABIAN.id);
     expect(nFranck.some((x) => /Leistungsnachweis|LN/i.test(txt(x)))).toBe(true);
 
     // ⑤ réclamer DEUX FOIS = relance, pas doublon
     await lnAnfrageRepository.anfordern({
       key: `${TAG}|0`, tag: TAG, bi: 0, titel: "Speyer Bf",
-      empfaenger: [{ maId: FRANCK.id, name: FRANCK.name }], wer: LNB,
+      empfaenger: [{ maId: FABIAN.id, name: FABIAN.name }], wer: LNB,
     });
     const alle = await lnAnfrageRepository.list();
     expect(alle.filter((x) => x.key === `${TAG}|0`), "⑤ une seule demande").toHaveLength(1);
@@ -109,14 +109,14 @@ describe("Szenario 5A — LN-Management : vider la liste, seul", () => {
     for (const d of [0, 1, 2, 3]) {
       await lnRepository.einreichen({
         key: `${TAG}|0|${d}`, fileId: `f-ln-${d}`, fname: `LN_${d}.jpg`,
-        wer: FRANCK.name, quelle: "ma",
+        wer: FABIAN.name, quelle: "ma",
       });
     }
     let lnState = await lnRepository.list();
     for (const d of [0, 1, 2, 3]) {
       const key = `${TAG}|0|${d}`;
       await lnManagementRepository.akzeptieren({
-        key, rec: lnState[key], akteur: LNB, baustelle: "Speyer Bf", wer: FRANCK.name,
+        key, rec: lnState[key], akteur: LNB, baustelle: "Speyer Bf", wer: FABIAN.name,
       });
     }
     lnState = await lnRepository.list();
@@ -125,17 +125,17 @@ describe("Szenario 5A — LN-Management : vider la liste, seul", () => {
 
     // ⑦ deux refus, motif obligatoire
     await lnRepository.einreichen({
-      key: `${TAG}|1|0`, fileId: "f-x", fname: "unleserlich.jpg", wer: FRANCK.name, quelle: "ma",
+      key: `${TAG}|1|0`, fileId: "f-x", fname: "unleserlich.jpg", wer: FABIAN.name, quelle: "ma",
     });
     lnState = await lnRepository.list();
     _resetDemo();
     const r1 = await lnManagementRepository.ablehnen({
       key: `${TAG}|1|0`, rec: lnState[`${TAG}|1|0`], grundId: "unleserlich",
       note: "Unterschrift fehlt", akteur: LNB, baustelle: "Karlsruhe Gbf",
-      wer: FRANCK.name, maId: FRANCK.id, sprache: "de",
+      wer: FABIAN.name, maId: FABIAN.id, sprache: "de",
     });
     expect(r1.eskalation, "⑦ un premier refus n'escalade pas").toBe(false);
-    let nF = await glockeMa(FRANCK.id);
+    let nF = await glockeMa(FABIAN.id);
     expect(nF.some((x) => /abgelehnt|Unterschrift/i.test(txt(x))),
       "le déposant apprend le refus AVEC le motif").toBe(true);
 
@@ -145,7 +145,7 @@ describe("Szenario 5A — LN-Management : vider la liste, seul", () => {
     const r2 = await lnManagementRepository.ablehnen({
       key: `${TAG}|1|0`, rec: lnState[`${TAG}|1|0`], grundId: "falsche_baustelle",
       note: "immer noch falsch", akteur: LNB, baustelle: "Karlsruhe Gbf",
-      wer: FRANCK.name, maId: FRANCK.id, sprache: "de",
+      wer: FABIAN.name, maId: FABIAN.id, sprache: "de",
     });
     expect(r2.eskalation, "⑧ le deuxième refus escalade").toBe(true);
     const nTl = await glockeDispo("teamleiter");
@@ -230,11 +230,11 @@ describe("Szenario 5A — LN-Management : vider la liste, seul", () => {
     let kanal = await kanalRepository.list();
     const msg = kanal.messages[kanal.messages.length - 1];
     await kanalRepository.pinnen({ id: msg.id, on: true });
-    await kanalRepository.alsGelesen({ michId: FRANCK.id });
+    await kanalRepository.alsGelesen({ michId: FABIAN.id });
     kanal = await kanalRepository.list();
     const gepinnt = kanal.messages.find((m) => m.id === msg.id);
     expect(gepinnt.gepinnt, "⑲ le message est épinglé").toBe(true);
-    expect((gepinnt.gelesenVon || []).includes(FRANCK.id), "…et sa lecture est visible").toBe(true);
+    expect((gepinnt.gelesenVon || []).includes(FABIAN.id), "…et sa lecture est visible").toBe(true);
 
     // ⑳ le Verlauf porte chaque décision
     const verlauf = await lnManagementRepository.verlaufListe();
@@ -259,31 +259,31 @@ describe("Szenario 5B — LN-Management × Sakra : la relance", () => {
   it("les 13 étapes s'enchaînent et le bilan de vérité tient", async () => {
     const week = macheWoche();
 
-    // ②③ réclamation → Franck notifié, la demande est dans sa liste
+    // ②③ réclamation → Fabian notifié, la demande est dans sa liste
     _resetDemo();
     await lnAnfrageRepository.anfordern({
       key: `${TAG}|0`, tag: TAG, bi: 0, titel: "Speyer Bf", anr: "A-4711",
       von: "2026-07-20", bis: "2026-07-24",
-      empfaenger: [{ maId: FRANCK.id, name: FRANCK.name }], wer: LNB,
+      empfaenger: [{ maId: FABIAN.id, name: FABIAN.name }], wer: LNB,
     });
-    expect(await lnAnfrageRepository.fuerMitarbeiter(FRANCK.id, FRANCK.name)).toHaveLength(1);
-    let nF = await glockeMa(FRANCK.id);
+    expect(await lnAnfrageRepository.fuerMitarbeiter(FABIAN.id, FABIAN.name)).toHaveLength(1);
+    let nF = await glockeMa(FABIAN.id);
     expect(nF.some((x) => /Leistungsnachweis|LN/i.test(txt(x))), "③ il est prévenu").toBe(true);
 
     // ④ trois jours sans réponse → relance (pas de doublon)
     _resetDemo();
     await lnAnfrageRepository.anfordern({
       key: `${TAG}|0`, tag: TAG, bi: 0, titel: "Speyer Bf",
-      empfaenger: [{ maId: FRANCK.id, name: FRANCK.name }], wer: LNB,
+      empfaenger: [{ maId: FABIAN.id, name: FABIAN.name }], wer: LNB,
     });
-    expect(await lnAnfrageRepository.fuerMitarbeiter(FRANCK.id, FRANCK.name),
+    expect(await lnAnfrageRepository.fuerMitarbeiter(FABIAN.id, FABIAN.name),
       "④ toujours UNE demande, relancée").toHaveLength(1);
-    nF = await glockeMa(FRANCK.id);
+    nF = await glockeMa(FABIAN.id);
     expect(nF.some((x) => /Leistungsnachweis|LN/i.test(txt(x))), "…et il est re-notifié").toBe(true);
 
-    // ⑤ Franck dépose enfin — mais pour le mauvais jour
+    // ⑤ Fabian dépose enfin — mais pour le mauvais jour
     await lnRepository.einreichen({
-      key: `${TAG}|0|4`, fileId: "f-ln", fname: "LN.jpg", wer: FRANCK.name, quelle: "ma",
+      key: `${TAG}|0|4`, fileId: "f-ln", fname: "LN.jpg", wer: FABIAN.name, quelle: "ma",
     });
     let lnState = await lnRepository.list();
     expect(lnState[`${TAG}|0|4`]).toBeTruthy();
@@ -300,17 +300,17 @@ describe("Szenario 5B — LN-Management × Sakra : la relance", () => {
     expect(Object.values(lnState).filter((r) => r && r.fileId === "f-ln"),
       "un seul LN, déplacé").toHaveLength(1);
 
-    // ⑦ accepté → coche posée, Franck notifié
+    // ⑦ accepté → coche posée, Fabian notifié
     _resetDemo();
     await lnManagementRepository.akzeptieren({
       key: `${TAG}|0|0`, rec: lnState[`${TAG}|0|0`], akteur: LNB,
-      baustelle: "Speyer Bf", wer: FRANCK.name,
+      baustelle: "Speyer Bf", wer: FABIAN.name,
     });
     lnState = await lnRepository.list();
     expect(["akzeptiert", "geprueft"]).toContain(lnState[`${TAG}|0|0`].st);
     // la réclamation est close : on ne relance pas quelqu'un qui a livré
     await lnAnfrageRepository.erledigen({ key: `${TAG}|0`, grund: "eingereicht" });
-    expect(await lnAnfrageRepository.fuerMitarbeiter(FRANCK.id, FRANCK.name),
+    expect(await lnAnfrageRepository.fuerMitarbeiter(FABIAN.id, FABIAN.name),
       "la réclamation est close").toHaveLength(0);
 
     // ⑧⑨ la facture couvre la période, par A-Nummer
@@ -331,7 +331,7 @@ describe("Szenario 5B — LN-Management × Sakra : la relance", () => {
 
     // ⑫⑬ un doublon arrive → supprimé, avec trace, sans toucher au LN valable
     await lnRepository.einreichen({
-      key: `${TAG}|0|1`, fileId: "f-doppelt", fname: "LN_nochmal.jpg", wer: FRANCK.name, quelle: "ma",
+      key: `${TAG}|0|1`, fileId: "f-doppelt", fname: "LN_nochmal.jpg", wer: FABIAN.name, quelle: "ma",
     });
     lnState = await lnRepository.list();
     await lnManagementRepository.dateiLoeschen({

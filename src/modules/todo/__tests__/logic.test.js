@@ -106,8 +106,8 @@ describe("autoTodos — recensement des anomalies", () => {
   it("mappe chaque anomalie sur la bonne Abteilung", () => {
     const v = autoTodos({
       lnOffen: [{ baustelle: "BÜP Mainz", key: "k1" }],
-      belegeFehlen: [{ id: "a1", mitarbeiter: "Teddy" }],
-      dokAblauf: [{ maName: "Mesut", typ: "Sehtest", refId: "d1", tage: -2, abgelaufen: true }],
+      belegeFehlen: [{ id: "a1", mitarbeiter: "Timon" }],
+      dokAblauf: [{ maName: "Milan", typ: "Sehtest", refId: "d1", tage: -2, abgelaufen: true }],
       schichtUnbestaetigt: 3,
     }, NOW);
     const byRolle = Object.fromEntries(v.map((x) => [x.besitzerRolle, x]));
@@ -128,7 +128,7 @@ describe("autoTodos — recensement des anomalies", () => {
   it("Rechnung / Anfrage / Kosten-Anomalie → drafts vers lnb / kraftstoff / statistiker", () => {
     const v = autoTodos({
       rechnungOffen: [{ baustelle: "KL Hbf", key: "w|0" }],
-      anfrageOffen: [{ id: "a7", mitarbeiter: "Daniel" }],
+      anfrageOffen: [{ id: "a7", mitarbeiter: "Dorian" }],
       kostenAnomalie: [{ id: "b3", titel: "Diff auffällig" }],
     }, NOW);
     expect(v.find((x) => x.vorschlagKey === "auto:re:w|0").besitzerRolle).toBe("lnb");

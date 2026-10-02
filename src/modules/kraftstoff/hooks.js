@@ -258,8 +258,8 @@ export function useMeineSchichten(name, sd) {
           // (payé ou non). statusWirkung.fuel est faux pour toutes ces variantes,
           // vrai pour une Schicht normale/Erfolgreich (contrairement à .zaehlt qui
           // reste vrai pour « Ausfall bezahlt »).
-          // Comparaison INSENSIBLE à la casse et aux espaces : « Franck Nami »
-          // et « franck  nami » sont la même personne. Une différence de frappe
+          // Comparaison INSENSIBLE à la casse et aux espaces : « Fabian Nack »
+          // et « fabian  nami » sont la même personne. Une différence de frappe
           // dans le plan ne doit pas priver le MA de sa demande.
           //
           // n°243 — `wirk.fuel` répond à DEUX questions à la fois, et le Bloc 17

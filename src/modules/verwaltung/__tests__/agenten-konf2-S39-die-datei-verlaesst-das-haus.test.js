@@ -74,7 +74,7 @@ const glockenFuer = async (maId, praefix, dokId) =>
  *  le fait à l'écran (＋ Hochladen → 📎 → prepFile → saveFile). */
 const blob = (name) => ({ name, type: "application/pdf", data: "data:application/pdf;base64,Sk9TQU4=" });
 
-/** Le dossier de Daniel Frei tel que S39 le pose — mais AVEC les fichiers. */
+/** Le dossier de Dorian Frei tel que S39 le pose — mais AVEC les fichiers. */
 async function dossierFreiMitDatei() {
   const tBuep = await verwaltungRepository.dokumentTypSpeichern({ name: "BÜP-Schein", kategorie: "schein" });
   const tG25 = await verwaltungRepository.dokumentTypSpeichern({ name: "Bahnarzt-Untersuchung", kategorie: "medizinisch" });

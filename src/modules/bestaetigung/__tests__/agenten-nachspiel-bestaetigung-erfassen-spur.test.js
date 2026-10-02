@@ -80,7 +80,7 @@ describe("REJEU · bestaetigung — la saisie d'un retour a la place de quelqu'u
 
   it("④ DEUX saisies distinctes font DEUX lignes : aucun acte n'est avale par l'autre", async () => {
     await rueckRepository.erfassen(RUECK);
-    await rueckRepository.erfassen({ ...RUECK, id: "rm-2", name: "Mesut Akbas",
+    await rueckRepository.erfassen({ ...RUECK, id: "rm-2", name: "Milan Alder",
       antwort: "nein", quelle: "telefon", grund: "krank gemeldet" });
 
     const erfasst = (await verlaufListe("bestaetigung"))

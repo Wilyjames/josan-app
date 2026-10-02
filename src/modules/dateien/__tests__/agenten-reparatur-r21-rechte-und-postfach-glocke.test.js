@@ -122,14 +122,14 @@ describe("④ les portes d'ecriture LISENT le domaine", () => {
   });
 
   it("le depot d'une photo : celui qui a le droit passe, celui qui ne l'a pas est refuse", async () => {
-    await dateienRepository.fotoHinzufuegen(KEY, { fileId: "f1", name: "Bild", von: "Daniel Hebinger" }, "einsatzleiter");
+    await dateienRepository.fotoHinzufuegen(KEY, { fileId: "f1", name: "Bild", von: "Dorian Hellmann" }, "einsatzleiter");
     expect((await dateienRepository.fotosList())[KEY]).toHaveLength(1);
     await dateienRepository.fotoHinzufuegen(KEY, { fileId: "f2", name: "Bild 2", von: "X" }, "statistiker");
     expect((await dateienRepository.fotosList())[KEY], "le refuse n'ecrit rien").toHaveLength(1);
   });
 
   it("le retrait d'une photo : meme regle, et le refus n'ecrit NI magasin NI journal", async () => {
-    await dateienRepository.fotoHinzufuegen(KEY, { fileId: "f1", name: "Bild", von: "Daniel Hebinger" }, "einsatzleiter");
+    await dateienRepository.fotoHinzufuegen(KEY, { fileId: "f1", name: "Bild", von: "Dorian Hellmann" }, "einsatzleiter");
     const spurVorher = (await sGet(EVENTLOG_KEY, [])).length;
     await dateienRepository.fotoLoeschen(KEY, "foto-f1", "Sarah Kim", "material");
     expect((await dateienRepository.fotosList())[KEY]).toHaveLength(1);
@@ -150,7 +150,7 @@ describe("④ les portes d'ecriture LISENT le domaine", () => {
   it("l'appelant qui SE TAIT passe comme hier — un defaut de droit ne devient pas une panne", async () => {
     // `bearbStatusSetzen` (Datencenter) et les hooks n'ont jamais porte de
     // `drole` : refuser un appelant muet fermerait des ecrans qui marchent.
-    await dateienRepository.fotoHinzufuegen(KEY, { fileId: "f9", name: "Bild", von: "Daniel Hebinger" });
+    await dateienRepository.fotoHinzufuegen(KEY, { fileId: "f9", name: "Bild", von: "Dorian Hellmann" });
     expect((await dateienRepository.fotosList())[KEY]).toHaveLength(1);
     await dateienRepository.statusSetzen("foto:foto-f9", "archiviert", "Einsatzleitung");
     expect((await dateienRepository.statusList())["foto:foto-f9"].status).toBe("archiviert");
@@ -160,7 +160,7 @@ describe("④ les portes d'ecriture LISENT le domaine", () => {
 // ------------------------------------------------------------
 describe("⑤ la cloche du Postfach — ce qui entre notifie qui doit lire (l'osmose de 36)", () => {
   it("une piece qui entre fait sonner l'Einsatzleitung, avec un `ziel` qui MENE au dossier", async () => {
-    await dateienRepository.fotoHinzufuegen(KEY, { fileId: "f1", name: "Gleisbereich", von: "Daniel Hebinger" }, "einsatzleiter");
+    await dateienRepository.fotoHinzufuegen(KEY, { fileId: "f1", name: "Gleisbereich", von: "Dorian Hellmann" }, "einsatzleiter");
     const box = (await notificationsRepository.list(DISPO)).filter((n) => n.typ === "postfach_eingang");
     expect(box).toHaveLength(1);
     expect(box[0].an).toBe("dispo:einsatzleiter");

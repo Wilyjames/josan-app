@@ -17,30 +17,30 @@ function mkWeek() {
   b.days[0] = { ...b.days[0], uhrzeit: "07:00-15:00", kunde: "InfraGo", anr: "A-2291", ln: "X", re: "X", status: "Erfolgreich" };
   b.days[1] = { ...b.days[1], uhrzeit: "07:00-15:00", kunde: "InfraGo", anr: "A-2291", ln: "", re: "", status: "Problem" };
   b.pers = [mkPers()];
-  b.pers[0].perDay[0] = { funktion: "100 SI", gemeldet: "Daniel Hebinger", abgerechnet: "", auto: "X" };
-  b.pers[0].perDay[1] = { funktion: "100 SI", gemeldet: "Daniel Hebinger", abgerechnet: "", auto: "" };
+  b.pers[0].perDay[0] = { funktion: "100 SI", gemeldet: "Dorian Hellmann", abgerechnet: "", auto: "X" };
+  b.pers[0].perDay[1] = { funktion: "100 SI", gemeldet: "Dorian Hellmann", abgerechnet: "", auto: "" };
   b.mat = [{ tag: 0, name: "Absperrgitter", menge: "10", status: "geliefert", standort: "Baustelle" }];
   return { tag: "13.07-19.07.26", monday: new Date(2026, 6, 13).toISOString(), blocks: [b] };
 }
 const WEEKS = [mkWeek()];
 const KEY = "13.07-19.07.26|0";
 
-const SD = { verbrauch: 8, mitarbeiter: [{ id: "daniel", name: "Daniel Hebinger", tel: "49160", email: "d@x.de" }] };
+const SD = { verbrauch: 8, mitarbeiter: [{ id: "dorian", name: "Dorian Hellmann", tel: "49160", email: "d@x.de" }] };
 
 function mkQuellen(extra = {}) {
   return {
     weeks: WEEKS, sd: SD,
-    lnState: { "13.07-19.07.26|0|0": { st: "geprueft", wer: "Daniel Hebinger", ts: "2026-07-13T10:00:00Z", fileId: "ln-1", fname: "LN.jpg" } },
+    lnState: { "13.07-19.07.26|0|0": { st: "geprueft", wer: "Dorian Hellmann", ts: "2026-07-13T10:00:00Z", fileId: "ln-1", fname: "LN.jpg" } },
     fuelreq: {
-      anfragen: [{ id: "a1", maId: "daniel", name: "Daniel Hebinger", schichtId: "13.07-19.07.26_0_0_0", status: "angenommen", betragFreigegeben: 40, kmBerechnet: 100, createdAt: "2026-07-13T09:00:00Z" }],
+      anfragen: [{ id: "a1", maId: "dorian", name: "Dorian Hellmann", schichtId: "13.07-19.07.26_0_0_0", status: "angenommen", betragFreigegeben: 40, kmBerechnet: 100, createdAt: "2026-07-13T09:00:00Z" }],
       transaktionen: [{ id: "t1", anfrageId: "a1" }],
       belege: [{ id: "b1", transaktionId: "t1", dateiId: "tb-1", belegBetrag: 38, status: "eingereicht", createdAt: "2026-07-13T12:00:00Z" }],
     },
     tbZuordnung: { b1: { baustelleKey: KEY, baustelle: "Kaiserslautern Hbf", note: "Diesel" } },
-    antraege: [{ id: "au1", typ: "krank", name: "Mesut Akbas", status: "eingereicht", erstellt: "2026-07-13T08:00:00Z", fileId: "au-1", fname: "AU.pdf" }],
+    antraege: [{ id: "au1", typ: "krank", name: "Milan Alder", status: "eingereicht", erstellt: "2026-07-13T08:00:00Z", fileId: "au-1", fname: "AU.pdf" }],
     qualis: [],
     lohn: [],
-    fotos: { [KEY]: [{ id: "f1", fileId: "foto-1", name: "Gleis", note: "vorher", von: "Daniel Hebinger", ts: "2026-07-13T07:00:00Z" }] },
+    fotos: { [KEY]: [{ id: "f1", fileId: "foto-1", name: "Gleis", note: "vorher", von: "Dorian Hellmann", ts: "2026-07-13T07:00:00Z" }] },
     ...extra,
   };
 }

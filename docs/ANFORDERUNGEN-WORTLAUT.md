@@ -7383,3 +7383,45 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    FAÇON SIMPLE à quoi sert chaque module et comment on l'utilise, avec des
    animations, et avec assez de soin pour que l'utilisateur comprenne
    facilement. Module par module, pas seulement écran par écran.]
+
+« Le concept tutorial est super programme »
+
+[→ (347) LE CONCEPT DU TUTORIAL, VERSION 1, EST ACCEPTÉ ET SE PROGRAMME. Reçu
+   le 02.10.2026 vers 02h20. docs/KONZEPT-TUTORIAL-V1.md fait foi tel quel :
+   lots A à G, les lots A à D d'abord (le moteur, l'onglet et sa page
+   d'accueil, le Mitarbeiter, l'Einsatzleiter), puis les quatorze autres
+   profils partagés entre les fenêtres.]
+
+« Et stp inclu dans la chaine..il faut que la planification soit orienter vers l horizontal..comme avant..acti c est a la vertical...avec le nombre de baustelle..ca fera des lignes verticales interminables...corrige vela et fait egalement passer cela ds la chaine »
+
+[→ (348) LE PLAN SE LIT À L'HORIZONTALE, COMME AVANT. Reçu le 02.10.2026 vers
+   02h45. Aujourd'hui la planification s'empile à la verticale ; avec le nombre
+   de Baustellen cela fait des colonnes sans fin. À corriger, et à faire passer
+   dans la chaîne en cours de préparation.]
+
+« N oublie pas egalement la version dekstop »
+
+[→ (349) LA VERSION DE BUREAU AUSSI. Reçu le 02.10.2026 vers 02h55, juste
+   après la clause 348 et le compte rendu du Tutorial vérifié au téléphone.
+   Ce qui se corrige et se vérifie au téléphone (le plan à l'horizontale, le
+   Tutorial) se vérifie aussi à la largeur du bureau.]
+
+« Remplace avec des noms inventés dtp » « Stp »
+
+[→ (350) LES NOMS DE LA DÉMONSTRATION SONT REMPLACÉS PAR DES NOMS INVENTÉS.
+   Reçu le 02.10.2026 vers 03h00, en réponse à ma question : la démonstration
+   portait cinq noms réels, et le Tutorial y fait s'exercer chaque Mitarbeiter.]
+
+« Deux manques côté Tutorial : Le chapitre du Planungsassistent tombe sur « Für diese Woche ist nichts offen » : la démonstration n'a aucun poste ouvert, je dois en ajouter. Le troisième chapitre de l'Einsatzleiter (Checkliste et Leistungsnachweis) n'est pas écrit. Corrige »
+
+[→ (351) LES DEUX MANQUES DU TUTORIAL SE CORRIGENT. Reçu le 02.10.2026 vers
+   03h05 : des postes ouverts dans la démonstration, pour que « Woche
+   vorschlagen » propose quelqu'un ; et le troisième chapitre de
+   l'Einsatzleiter, Checkliste et Leistungsnachweis.]
+
+« Deploie en production  si tt est vert tt ce qui est a deployer »
+
+[→ (352) TOUT CE QUI EST À DÉPLOYER PART EN PRODUCTION, SI TOUT EST VERT.
+   Reçu le 02.10.2026 vers 03h05 : le Tutorial, les noms inventés de la
+   démonstration, les postes ouverts, le troisième chapitre, les fusions des
+   fenêtres. La condition est la suite entière au vert.]

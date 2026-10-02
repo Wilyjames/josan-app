@@ -46,10 +46,10 @@ async function saeen() {
   b.days[4] = { ...b.days[4], uhrzeit: "07:00-15:00", kunde: "InfraGo", anr: "A-2291", ln: "X", re: "" };
   b.days[3] = { ...b.days[3], uhrzeit: "07:00-15:00", kunde: "InfraGo", anr: "A-2290" };
   b.pers = [mkPers(), mkPers()];
-  // Vendredi : Marek est « abgerechnet als » pour Daniel — c'est LUI qui compte.
-  b.pers[0].perDay[4] = { funktion: "100 SI", gemeldet: "Daniel Hebinger", abgerechnet: "Marek Nowak", auto: "X" };
-  // Vendredi : Teddy n'est que « gemeldet » — il ne doit PAS paraître.
-  b.pers[1].perDay[4] = { funktion: "200 SIPO", gemeldet: "Teddy Noumsi", abgerechnet: "", auto: "" };
+  // Vendredi : Marek est « abgerechnet als » pour Dorian — c'est LUI qui compte.
+  b.pers[0].perDay[4] = { funktion: "100 SI", gemeldet: "Dorian Hellmann", abgerechnet: "Marek Nowak", auto: "X" };
+  // Vendredi : Timon n'est que « gemeldet » — il ne doit PAS paraître.
+  b.pers[1].perDay[4] = { funktion: "200 SIPO", gemeldet: "Timon Neuber", abgerechnet: "", auto: "" };
   // Jeudi : hors période du jour choisi.
   b.pers[0].perDay[3] = { funktion: "100 SI", gemeldet: "Osman Yilmaz", abgerechnet: "Osman Yilmaz", auto: "" };
   const week = { tag: "07.09-13.09.26", monday: new Date(2026, 8, 7).toISOString(), blocks: [b] };
@@ -77,7 +77,7 @@ async function saeen() {
   await sSet(CONF2_KEY, {
     "07.09-13.09.26_marek nowak": { schichten: {
       "b0:t4:p0": { st: "bestaetigt", ts: iso(6, 15), quelle: "app" } } },
-    "07.09-13.09.26_teddy noumsi": { schichten: {
+    "07.09-13.09.26_teddy neuber": { schichten: {
       "b0:t4:p1": { st: "abgelehnt", ts: gestern(18), quelle: "whatsapp", grund: "krank" } } },
   });
 
@@ -140,11 +140,11 @@ describe("① Fachdaten — lues là où le module les range, bornées à la pé
 });
 
 describe("② Einsatzleitung — le VRAI plan, et seulement „Abgerechnet als“", () => {
-  it("Marek (abgerechnet) paraît ; Teddy (case vide = wie gemeldet) aussi ; Daniel (remplacé) NON", async () => {
+  it("Marek (abgerechnet) paraît ; Timon (case vide = wie gemeldet) aussi ; Dorian (remplacé) NON", async () => {
     const abs = await faktenFuer("einsatzleitung", SPANNE);
     const noms = abs[0].objekte.map((o) => o.name).sort();
-    expect(noms).toEqual(["Marek Nowak", "Teddy Noumsi"]);
-    expect(JSON.stringify(abs[0].objekte), "le remplacé ne voyage pas").not.toContain("Daniel Hebinger");
+    expect(noms).toEqual(["Marek Nowak", "Timon Neuber"]);
+    expect(JSON.stringify(abs[0].objekte), "le remplacé ne voyage pas").not.toContain("Dorian Hellmann");
   });
 
   it("le nom du „gemeldet“ remplacé n'apparaît nulle part dans le document", async () => {
@@ -152,8 +152,8 @@ describe("② Einsatzleitung — le VRAI plan, et seulement „Abgerechnet als�
       abteilungId: "einsatzleitung", art: "tag", datum: T, drole: "einsatzleiter", akteur: "Nina Kessler" });
     const texte = JSON.stringify(r.dok);
     expect(texte).toContain("Marek Nowak");
-    expect(texte, "« Daniel Hebinger » est le gemeldet : il ne doit pas sortir")
-      .not.toContain("Daniel Hebinger");
+    expect(texte, "« Dorian Hellmann » est le gemeldet : il ne doit pas sortir")
+      .not.toContain("Dorian Hellmann");
   });
 
   it("la pièce dit ce qu'elle contient, jamais d'où vient le nom", async () => {
@@ -173,7 +173,7 @@ describe("② Einsatzleitung — le VRAI plan, et seulement „Abgerechnet als�
     expect(JSON.stringify(abs[0].objekte)).not.toContain("Osman");
     // …et il entre bien quand on demande le mois.
     const mois = await faktenFuer("einsatzleitung", periodeSpanne({ art: "monat", datum: "2026-09" }));
-    expect(mois[0].objekte.map((o) => o.name).sort()).toEqual(["Marek Nowak", "Osman Yilmaz", "Teddy Noumsi"]);
+    expect(mois[0].objekte.map((o) => o.name).sort()).toEqual(["Marek Nowak", "Osman Yilmaz", "Timon Neuber"]);
   });
 });
 
@@ -440,16 +440,16 @@ describe("⑦ Reprise — la règle de l'Einsatzleitung tient aussi dans le Verl
       ...(await sGet(EVENTLOG_KEY, [])),
       { id: "vz", ts: iso(9, 30), domaene: "plan", aktion: "schicht_zugewiesen",
         akteur: "Nina Kessler", rolle: "Einsatzleitung", ref: "07.09-13.09.26",
-        vorher: "Daniel Hebinger", nachher: "Marek Nowak",
-        details: { ersetzt: "Daniel Hebinger", tag: 4 } },
+        vorher: "Dorian Hellmann", nachher: "Marek Nowak",
+        details: { ersetzt: "Dorian Hellmann", tag: 4 } },
     ]);
     const r = await dokumentationRepository.zusammenstellen({
       abteilungId: "einsatzleitung", art: "tag", datum: T,
       drole: "einsatzleiter", akteur: "Nina Kessler" });
     const texte = JSON.stringify(r.dok);
-    expect(r.maskieren, "le remplacé doit être nommé comme écarté").toContain("Daniel Hebinger");
+    expect(r.maskieren, "le remplacé doit être nommé comme écarté").toContain("Dorian Hellmann");
     expect(texte, "le gemeldet revenait par la colonne Vorher du journal")
-      .not.toContain("Daniel Hebinger");
+      .not.toContain("Dorian Hellmann");
     expect(texte, "celui qui compte reste là").toContain("Marek Nowak");
     expect(texte, "et l'acteur du geste aussi").toContain("Nina Kessler");
     // 12.09.2026, ordre de Wilfrid : « ça ne doit pas sortir sur le document PDF
@@ -463,12 +463,12 @@ describe("⑦ Reprise — la règle de l'Einsatzleitung tient aussi dans le Verl
     await sSet(EVENTLOG_KEY, [
       ...(await sGet(EVENTLOG_KEY, [])),
       { id: "vm", ts: iso(9, 40), domaene: "material", aktion: "ausgabe_gebucht",
-        akteur: "Silke Braun", nachher: "Daniel Hebinger" },
+        akteur: "Silke Braun", nachher: "Dorian Hellmann" },
     ]);
     const r = await dokumentationRepository.zusammenstellen({
       abteilungId: "material", art: "tag", datum: T, drole: "material", akteur: "Silke Braun", mitVerlauf: true });
     expect(r.maskieren).toEqual([]);
-    expect(JSON.stringify(r.dok)).toContain("Daniel Hebinger");
+    expect(JSON.stringify(r.dok)).toContain("Dorian Hellmann");
   });
 
   it("une pièce ANNUELLE dit combien de ses entrées viennent des archives", async () => {
