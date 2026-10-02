@@ -41,7 +41,7 @@ import { MACHBARKEIT_ANKER, MACHBARKEIT_ANKER_GABARIT, MACHBARKEIT_WIRT_ANKER } 
 import { UNTERKUNFT_ENTSCHEIDUNG_ANKER, UNTERKUNFT_UEBERSICHT_ANKER,
   UNTERKUNFT_HAEUSER_ANKER } from "../../src/modules/unterkunft/anker.js";
 // 01.10.2026 · K2 : les ancres du panneau du Nachweis-Paket, de LEUR source.
-import { DC_PAKET_ANKER, DC_PAKET_BAUTEIL } from "../../src/modules/datencenter/anker.js";
+import { DC_PAKET_ANKER, DC_PAKET_BAUTEIL, DC_PAKET_TOR } from "../../src/modules/datencenter/anker.js";
 // 01.10.2026 · S6 (Wortlaut 268 et 274) — les ancres de la carte « Erfahrung »
 // viennent de LEUR source, comme celles de la « Deckung ».
 import { ERFAHRUNG_ANKER, ERFAHRUNG_WIRT_ANKER } from "../../src/modules/erfahrung/anker.js";
@@ -1192,7 +1192,7 @@ if (dcPaketGemountet) schirme.push({
   profile: ["master", "chefin", "teamleiter", "lnb", "verwaltung"],
   tueren: [{
     weg: "DATEN > Datencenter > « Nachweis-Paket »",
-    sicht: "datencenter", wirt: DC_VIEW, anker: ["datencenter.nachweis-paket-tor"],
+    sicht: "datencenter", wirt: DC_VIEW, anker: [DC_PAKET_TOR],
   }],
   anker: [...DC_PAKET_ANKER],
   ankerGabarit: [],
