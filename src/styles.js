@@ -16009,7 +16009,7 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
 .tut-blatt{position:fixed;z-index:9620;left:0;top:0;right:0;bottom:0;height:100dvh;display:flex;flex-direction:column;background:var(--flaeche-tief);color:var(--tinte)}
 .tut-blatt-kopf{flex:0 0 auto;display:flex;flex-wrap:nowrap;align-items:center;justify-content:space-between;gap:var(--sp-3);box-shadow:var(--sh-1);padding:calc(var(--sp-3) + env(safe-area-inset-top,0px)) var(--sp-4) var(--sp-3);background:var(--flaeche);border-bottom:var(--bd)}
 .tut-blatt-kopf>.tut-btn{flex:0 0 auto}
-.tut-blatt-t{flex:1 1 auto;min-width:0;margin:0;font-size:var(--fs-2xl);line-height:1.25;font-weight:900;color:var(--tinte);overflow-wrap:break-word}
+.tut-blatt-t{flex:1 1 auto;min-width:min(100%,9ch);margin:0;font-size:var(--fs-2xl);line-height:1.25;font-weight:900;color:var(--tinte);overflow-wrap:break-word}
 .tut-blatt-koerper{flex:1 1 auto;overflow-y:auto;display:flex;flex-direction:column;gap:var(--sp-3);width:min(720px,100%);margin:0 auto;padding:var(--sp-4) var(--sp-4) calc(var(--sp-5) + env(safe-area-inset-bottom,0px))}
 .tut-leitsatz{margin:0;font-size:var(--fs-md);font-weight:800;letter-spacing:.04em;text-transform:uppercase;color:var(--akzent-tx)}
 .tut-profil{margin:0;font-size:var(--fs-2xl);line-height:1.2;font-weight:900;color:var(--tinte)}
@@ -16037,6 +16037,51 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
 .side-nav>.tut-tor{width:calc(100% - 2 * var(--sp-3));margin:var(--sp-2) var(--sp-3)}
 .mahead-r>.tut-tor{padding:0 var(--sp-2);font-size:var(--fs-md)}
 @media print{.tut-schleier,.tut-halo,.tut-finger,.tut-karte,.tut-blatt,.tut-leiste,.tut-tor,.tut-vitre{display:none}}
+/* 02.10.2026 · Wortlaut 360 ; Wortlaut 361 : LA FEUILLE DU TUTORIAL, PREMIUM. Une tete
+   bleu nuit au filet d or, comme le menu de la maison ; le nom du profil en
+   grand ; une barre d or pour le chemin parcouru ; puis des cartes blanches,
+   chacune avec son rang cercle d or et sa fleche. Le titre et la croix
+   tiennent sur UNE ligne a toute largeur : le titre ne peut plus disparaitre. */
+.tut-blatt{background:var(--grund)}
+.tut-blatt-kopf{flex-direction:column;align-items:stretch;gap:var(--sp-2);flex-wrap:nowrap;padding:calc(var(--sp-4) + env(safe-area-inset-top,0px)) var(--sp-5) var(--sp-5);
+ background:var(--navy);border-bottom:none;box-shadow:inset 0 -2px 0 rgba(194,154,75,.55),0 10px 30px rgba(13,20,30,.18)}
+.tut-blatt-zeile{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-3);min-width:0}
+.tut-blatt-t{flex:1 1 auto;min-width:min(100%,9ch);margin:0;font-size:var(--fs-md);line-height:1.2;font-weight:800;letter-spacing:.22em;text-transform:uppercase;color:#C9A55C;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tut-zu{flex:0 0 auto;width:var(--tap);height:var(--tap);display:inline-flex;align-items:center;justify-content:center;border:1px solid rgba(194,154,75,.45);border-radius:50%;background:transparent;color:#EFE6CE;font:inherit;font-size:var(--fs-lg);cursor:pointer}
+.tut-zu:focus-visible{outline:none;box-shadow:var(--ring)}
+.tut-blatt-kopf .tut-leitsatz{margin:var(--sp-3) 0 0;font-size:var(--fs-sm);font-weight:700;letter-spacing:.12em;text-transform:uppercase;color:#B9C2D0}
+.tut-blatt-kopf .tut-profil{margin:0;font-size:var(--fs-3xl);line-height:1.15;font-weight:900;letter-spacing:-.01em;color:#F6F0E0;overflow-wrap:break-word}
+.tut-balken{height:4px;margin-top:var(--sp-3);border-radius:2px;background:rgba(255,255,255,.14);overflow:hidden}
+.tut-balken>span{display:block;height:100%;border-radius:2px;background:var(--gold)}
+.tut-blatt-koerper{gap:var(--sp-4);padding:var(--sp-5) var(--sp-4) calc(var(--sp-6,32px) + env(safe-area-inset-bottom,0px))}
+.tut-beruf{list-style:none;margin:0;padding:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-2);border-radius:var(--r-l);background:var(--flaeche);border:var(--bd-soft);box-shadow:var(--sh-1);
+ font-size:var(--fs-lg);line-height:1.5;color:var(--tinte)}
+.tut-beruf>li{position:relative;padding-left:var(--sp-5)}
+.tut-beruf>li::before{content:'';position:absolute;left:4px;top:.62em;width:7px;height:7px;border-radius:50%;background:var(--gold)}
+.tut-fortschritt{font-size:var(--fs-md);font-weight:700;color:var(--tx-muted);letter-spacing:.02em}
+.tut-zwischen{margin:var(--sp-2) 0 0;font-size:var(--fs-sm);font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:var(--akzent-tx)}
+.tut-kap-liste{gap:var(--sp-3)}
+.tut-kap{flex-direction:row;align-items:center;gap:var(--sp-3);padding:var(--sp-4);border:var(--bd-soft);border-radius:var(--r-l);background:var(--flaeche);box-shadow:var(--sh-1);transition:box-shadow .18s ease,transform .18s ease}
+.tut-kap:hover{box-shadow:var(--sh-2);transform:translateY(-1px)}
+.tut-kap:active{transform:none;background:var(--akzent-weich)}
+.tut-kap-hier{border-left:var(--bd-soft);box-shadow:0 0 0 1px rgba(194,154,75,.55),var(--sh-1)}
+.tut-kap-rang{flex:0 0 auto;width:40px;height:40px;display:inline-flex;align-items:center;justify-content:center;border-radius:50%;border:1px solid rgba(194,154,75,.7);
+ background:var(--akzent-weich);color:var(--akzent-tx);font-size:var(--fs-lg);font-weight:900;font-variant-numeric:tabular-nums}
+.tut-kap-text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:var(--sp-1)}
+.tut-kap-t{font-size:var(--fs-lg);line-height:1.3;font-weight:800;color:var(--tinte)}
+.tut-kap-wozu{font-size:var(--fs-md);line-height:1.5;color:var(--tx-body)}
+.tut-kap-fuss{font-size:var(--fs-sm);letter-spacing:.04em;color:var(--tx-muted)}
+.tut-kap-pfeil{flex:0 0 auto;font-size:var(--fs-2xl);line-height:1;color:var(--akzent-tx)}
+.tut-pille{border-radius:999px;padding:2px var(--sp-3);background:transparent;border:1px solid rgba(194,154,75,.6);color:var(--akzent-tx);letter-spacing:.06em;text-transform:uppercase;font-size:var(--fs-xs)}
+.tut-pille-gesehen,.tut-pille-wiederholt{background:var(--st-ok-fl);border-color:transparent;color:var(--tinte)}
+.tut-leer{border-radius:var(--r-l);box-shadow:var(--sh-1)}
+@media (prefers-reduced-motion:reduce){.tut-kap{transition:none}.tut-kap:hover{transform:none}}
+/* La carte du lecteur, dans la meme main : filet d or en tete, coins amples. */
+.tut-karte{border-radius:var(--r-l);border:var(--bd-soft);box-shadow:0 0 0 1px rgba(194,154,75,.35),var(--sh-3);padding:var(--sp-4) var(--sp-4) var(--sp-4)}
+.tut-karte .tut-kopf{letter-spacing:.1em;text-transform:uppercase;font-size:var(--fs-sm);color:var(--akzent-tx)}
+.tut-leiste{background:var(--navy);color:#EFE6CE;border-bottom:2px solid rgba(194,154,75,.6)}
+.tut-leiste-b{border-color:rgba(194,154,75,.55);background:transparent;color:#EFE6CE}
+.tut-tor{border-color:rgba(194,154,75,.7);background:var(--akzent-weich);letter-spacing:.02em}
 /* ---- fin TUTORIAL ---- */
 
 /* == LOT-F-M == la liste des travaux et le retour sous une reponse (02.10.2026)

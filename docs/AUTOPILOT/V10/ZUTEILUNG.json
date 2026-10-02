@@ -279,7 +279,13 @@
   "214": "METHODE-v10",
   "216": "METHODE-v10",
   "352": "FENSTER-1 (Kette und Umschaltung)",
-  "353": "FENSTER-4 (Josan-Assistent, Gestaltung)"
+  "353": "FENSTER-4 (Josan-Assistent, Gestaltung)",
+  "354": "FENSTER-4 (Korrekturen, Umschaltung durch FENSTER-1)",
+  "355": "FENSTER-1 (Umschaltung auf Anweisung)",
+  "356": "FENSTER-1 (Rücknahme der Umschaltung)",
+  "358": "FENSTER-1 (Wiederaufnahme-Dokument)",
+  "359": "FENSTER-1 (Korrektur, dann Umschaltung)",
+  "362": "FENSTER-1 (Umschaltung auf Anweisung, Prüfung danach)"
  },
  "defekte": {
   "n339": "R23",
