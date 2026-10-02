@@ -83,6 +83,13 @@ export async function seede(lage) {
   const melder = txt((ma[1] || ma[0]).name);
   const verantwortlich = txt((ma[2] || ma[0]).name);
   const ort = (i) => orte[i % orte.length];
+  // 02.10.2026 · ACCORD AVEC LA FENÊTRE 4 : les deux dossiers nés d'une
+  //  Kontrolle tombent sur les chantiers où elle sème son détail de Schicht,
+  //  pour que la démonstration montre UN chantier lu des deux côtés au lieu de
+  //  deux histoires parallèles. Le nom n'est pris QUE s'il existe dans les
+  //  semaines passées en `lage` : sinon on retombe sur le rang, parce qu'un
+  //  semis ne nomme jamais un chantier que ce monde-là ne porte pas.
+  const ortOder = (name, i) => (orte.includes(name) ? name : ort(i));
   // Les jours : lundi et mercredi de la semaine passée, lundi de la courante.
   const tagA = tagVon(w0, 0) || isoDay(new Date());
   const tagB = tagVon(w0, 2) || tagA;
@@ -110,8 +117,10 @@ export async function seede(lage) {
     });
 
     // ② ÉVALUÉ : la gravité est posée, rien d'autre.
+    const ortIBK = ortOder("Kaiserslautern Hbf", 1);
     const b = await neu({
-      herkunft: "kontrolle", herkunftRef: "KON-DEMO-1", ziel: ziel(1),
+      herkunft: "kontrolle", herkunftRef: "KON-DEMO-1",
+      ziel: { art: "baustelle", id: ortIBK, bezeichnung: ortIBK },
       titel: "Warnweste ohne gültige Prüfung",
       beschreibung: "Bei der internen Kontrolle festgestellt.",
       von: qm, drole: "qm", jetzt: umVon(tagA, 9),
@@ -178,8 +187,10 @@ export async function seede(lage) {
 
     // ⑤ CLOS, et clos COMME LA MAISON L'EXIGE : l'efficacité vérifiée avec sa
     //    preuve, puis la clôture. Une correction déclarée ne ferme rien.
+    const ortFremd = ortOder("Mannheim Rbf", 4);
     const e = await neu({
-      herkunft: "kontrolle", herkunftRef: "KON-DEMO-2", ziel: ziel(4),
+      herkunft: "kontrolle", herkunftRef: "KON-DEMO-2",
+      ziel: { art: "baustelle", id: ortFremd, bezeichnung: ortFremd },
       titel: "Erste-Hilfe-Kasten unvollständig",
       beschreibung: "Bei der internen Kontrolle festgestellt.",
       von: qm, drole: "qm", jetzt: umVon(tagA, 13),
