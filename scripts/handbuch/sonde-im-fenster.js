@@ -52,6 +52,10 @@ window.__sonde = (wahl) => {
 
   const deborde = [], eng = [], petits = [], fendues = [];
   const echelle = new Map();
+  // La borne du telephone de la maison (charte 4B point 3 : " telephone
+  // jusqu a 430 "), la meme que `istTelefon` dans le domaine. Au-dela, le
+  // plancher du pouce ne s applique pas et la sonde ne le compte pas.
+  const tactile = innerWidth <= 430;
 
   for (const e of wurzel.querySelectorAll("*")) {
     const r = e.getBoundingClientRect();
@@ -87,8 +91,15 @@ window.__sonde = (wahl) => {
       }
     }
 
-    // (3) LE PLANCHER DU POUCE, etiquette comprise
-    if (e.matches("button,a[href],select,summary,[role=button],input:not([type=hidden]),textarea")) {
+    // (3) LE PLANCHER DU POUCE, etiquette comprise.
+    //     02.10.2026 - IL NE VAUT QU AU TELEPHONE, et la sonde a failli me le
+    //     faire oublier : a 1440 px elle comptait 74 " cibles trop petites "
+    //     sur l Unterkunft. Elles ne le sont pas. Le plancher de 44 px est la
+    //     regle du DOIGT ; a la souris, un bouton de 32 px se clique tres bien,
+    //     et l etalon dit " les cibles sous 44 px AU TELEPHONE ". Une sonde qui
+    //     applique une regle hors de son domaine accuse l ecran a tort, et
+    //     c est la faute la plus chere : on corrige ce qui allait bien.
+    if (tactile && e.matches("button,a[href],select,summary,[role=button],input:not([type=hidden]),textarea")) {
       const l = e.closest("label");
       const z = (l && l.contains(e) ? l : e).getBoundingClientRect();
       if (z.height < 43.5) petits.push(nom(e) + " " + z.height.toFixed(0) + "px");
@@ -115,6 +126,7 @@ window.__sonde = (wahl) => {
     hauteur: wurzel.scrollHeight,
     pageDeborde: page.scrollWidth > page.clientWidth + 1 ? page.scrollWidth : false,
     nb: { deborde: deborde.length, zuEng: eng.length, petits: petits.length, fendues: fendues.length },
+    plancherDuPouce: tactile ? "applique" : "hors domaine (plus de 430 px)",
     deborde: deborde.slice(0, 8),
     zuEng: eng.slice(0, 8),
     petits: petits.slice(0, 8),

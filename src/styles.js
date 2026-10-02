@@ -16187,4 +16187,78 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
 /* 3 . une phrase ne descend pas sous le plancher de lecture. */
 .jar-kz-q{font-size:var(--fs-xs)}
 /* ---- fin S10 bis JOSAN-ASSISTENT ---- */
+
+/* ============================================================
+   UK bis . 02.10.2026 - L UNTERKUNFT, UN CAS QUI TIENT A L ECRAN.
+
+   Ordre de Wilfrid : " Meme le module unterkunft doit etre rafinée..sur le
+   tel comme sur l ordi ".
+
+   CE QUI N ETAIT PAS LE DEFAUT. Mesure a 375 px : zero debordement, zero
+   boite plus etroite que son plus long mot, zero cible sous 44 px, aucune
+   pastille fendue. Rien n est casse ici non plus.
+
+   LE DEFAUT, MESURE : LA LONGUEUR. L onglet Entscheidung rend 66 309 px de
+   haut au telephone, soit QUATRE-VINGT-UN ecrans. Vingt-deux cas, 3 444 px
+   chacun, c est-a-dire quatre ecrans et demi par cas. On ne parcourt pas une
+   liste pareille, on s y perd.
+
+   OU PASSE LA HAUTEUR D UN CAS, et c est la mesure qui l a dit, pas l oeil :
+     .uke-fakten   1 050 px pour HUIT faits   . 131 px par fait
+     .uke-angebot  1 025 px pour QUATORZE champs
+     section.kp      444 px
+     .uke-suche      376 px
+     .uke-akt        261 px
+     le reste        171 px
+   Les deux grilles font 2 075 px sur 3 444, soit SOIXANTE POUR CENT du cas.
+
+   POURQUOI ELLES SONT SI HAUTES, et c est a deux doigts : elles retombent a
+   UNE SEULE COLONNE. Dans les 329,6 px du cadre, .uke-fakten demande des
+   colonnes de 240 px minimum (deux en demanderaient 480) et .uke-angebot des
+   colonnes de 180 (deux en demanderaient 360). Il manque TRENTE PIXELS a la
+   seconde pour tenir en deux colonnes. Un fait est un libelle et une valeur ;
+   il n a pas besoin de 330 px de large, il avait juste besoin qu on le lui
+   demande.
+
+   CE QUE CE BLOC FAIT.
+    1. Au telephone, les deux grilles tiennent en DEUX colonnes. Le minimum
+       descend a 148 px, mesure sur le cadre : 2 x 148 plus le pas de 12 font
+       308, et le cadre en offre 329,6. La marge est de 21 px, pas de un.
+    2. Le titre d un cas cesse d etre plus petit que les libelles qui le
+       suivent. .uke-fall-wer rendait 15 px quand .uke-param-name et
+       .uke-wert rendent 16 : ce qu on PARCOURT etait plus petit que le detail
+       qu on lit ensuite. Il passe a --fs-xl, entre le titre de l ecran (19)
+       et le detail (16).
+    3. La fiche de recherche cesse d etre sous le plancher de lecture.
+       .uke-fiche rendait 11,5 px pour un BLOC de texte, quand les autres
+       textes du module rendent 13. Elle les rejoint. Un libelle en capitales
+       vit a 11,5 px ; un paragraphe, non.
+
+   LA MESURE QUI JUGERA CE BLOC est celle des memes criteres apres coup : si
+   deux colonnes rendent une boite plus etroite que son plus long mot, la
+   sonde le dira et le bloc sera faux. C est pour cela que le minimum est pose
+   a 148 et non au plus juste.
+
+   AUCUNE COULEUR NEUVE, aucun pixel en dur hors des deux minimums de grille,
+   qui sont une mesure et non un gout. AUCUN ACCENT GRAVE.
+   ============================================================ */
+/* 2 . ce qu on parcourt passe devant le detail qu on lit. */
+.uke-fall-wer{font-size:var(--fs-xl)}
+/* 3 . un paragraphe ne vit pas sous le plancher de lecture. */
+.uke-fiche{font-size:var(--fs-sm)}
+
+@media (max-width:430px){
+ /* 1 . deux colonnes plutot qu une, parce que le cadre les porte. */
+ .uke-fakten{grid-template-columns:repeat(auto-fit,minmax(148px,1fr))}
+ .uke-angebot{grid-template-columns:repeat(auto-fit,minmax(148px,1fr))}
+ /* 1 bis . ET LA MESURE A REFUSE LA PREMIERE VERSION, ce qui est le but d un
+    critere. En deux colonnes, la cellule fait 159 px et la mention
+    " Wirtschaftlichkeitsgrenze: 24,87 EUR pro Nacht " porte un mot de 159 px
+    a lui seul : le rembourrage de la mention en laissait 135, et le mot se
+    serait coupe en son milieu. Ce n est pas la grille qui est fausse, c est
+    cette cellule-la qui ne tient pas en demi-largeur. Elle prend donc la
+    rangee entiere, et les autres faits gardent leurs deux colonnes. */
+ .uke-fakten>div:has(.hint){grid-column:1 / -1}
+}
+/* ---- fin UK bis UNTERKUNFT ---- */
 `;
