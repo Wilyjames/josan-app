@@ -7657,3 +7657,12 @@ Réponses de Wilfrid du 07.10.2026 aux quatre questions posées sur la clause 37
    Planungsassistent, le Prüfassistent, la Herkunft, les sept dimensions
    complétées, la mémoire et la boucle fermée, les ordres permanents. Le lot J
    (frontière des données) est tombé par la réponse 4.]
+
+« quand tout es fini tu comit et tu deploie sur les 2 mondes..en colaboration avec les autres fenetres »
+
+[→ (386) QUAND TOUT EST FINI : COMMIT, PUIS DÉPLOIEMENT SUR LES DEUX MONDES, EN
+   COLLABORATION AVEC LES AUTRES FENÊTRES. Reçu le 07.10.2026, en complément de
+   la clause 385. Le travail se fait dans un arbre propre à cette fenêtre, se
+   fusionne dans v2-socle après merge-tree, et la chaîne (lint, suite, Gate
+   Sweep, staging, production) se joue une seule fois pour toutes les fenêtres,
+   avec les têtes que les autres annoncent.]
