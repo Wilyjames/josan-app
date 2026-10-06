@@ -238,6 +238,10 @@ export function weekToRows(week) {
           // « Josan » disparaissait comme si le clic n'avait rien fait. Elle
           // voyage ici comme le Nachweis, redondante sur chaque Schicht.
           ...(kastenEigentumNormalisieren(b.eigentum) ? { eg: kastenEigentumNormalisieren(b.eigentum) } : {}),
+          // 07.10.2026 · Wortlaut 374/375 : la ligne et la Spur du Kasten
+          // voyagent comme l'Eigentum, redondantes sur chaque Schicht.
+          ...(clean(b.zeile) ? { zl: clean(b.zeile) } : {}),
+          ...(clean(b.spur) ? { sp: clean(b.spur) } : {}),
           p: (b.pers || []).map((p) => {
             const x = (p.perDay || [])[d] || {};
             // U0.1 : le sidecar transporte AUSSI les identifiants (indices 4-5).
@@ -328,6 +332,9 @@ export function rowsToWeek(tag, schichtRows) {
     // Wortlaut 293 : la marque d'Eigentum du Kasten, restituée seulement si
     // elle a été enregistrée (un Kasten ancien n'en a pas, et reste inconnu).
     if (!b.eigentum) { const eg = kastenEigentumNormalisieren(x.eg); if (eg) b.eigentum = eg; }
+    // Wortlaut 374/375 : restituées seulement si elles ont été enregistrées.
+    if (!b.zeile && /^[A-Za-z0-9_-]{4,40}$/.test(clean(x.zl))) b.zeile = clean(x.zl);
+    if (!b.spur && ["F", "T", "S", "N"].includes(clean(x.sp))) b.spur = clean(x.sp);
     b.titles[x.t] = x.titel || "";
     const zTag = zusatzNormalisieren(x.z);
     b.days[x.t] = { uhrzeit: x.uhrzeit, kunde: x.kunde, anr: x.anr, ln: x.ln, lo: x.lo,

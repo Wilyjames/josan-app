@@ -9,6 +9,9 @@ import { psaFor, safeFor } from "./psa.js";
 import { neueSid, sidFuer } from "./schichtId.js";
 import { istAtws, boxenZahl } from "./atws.js";
 import { markenNormalisieren, tagGeplant } from "./tagMarken.js";
+// La ligne et la Spur : la règle de lecture vit ici, sans dépendance (schichtSpuren.js importe woche.js).
+const zeileVon=(x)=>{const c=clean(x);return /^[A-Za-z0-9_-]{4,40}$/.test(c)?c:"";};
+const spurVon=(x)=>{const c=clean(x).toUpperCase();return ["F","T","S","N"].includes(c)?c:"";};
 // S1 (29.09.2026, clause 231) : le modele documentaire de la Schicht. Il est
 // CITE et non recopie — c'est tout l'interet de l'avoir pose dans `lib/`. Le
 // Zusatz d'ici et celui de `modules/einsatzsteuerung/zusatz.js` appellent la
@@ -500,7 +503,12 @@ export function packWeek(w){return {tag:w&&w.tag,monday:revDate(w&&w.monday)?.to
     // exactement le volume qu'il avait, et une semaine ancienne se relit sans
     // rien perdre ni rien gagner — surtout pas un « Josan » par habitude, que
     // personne n'a posé (« un inconnu ne se montre pas comme un fait », n°450).
-    ...(kastenEigentumNormalisieren(b.eigentum)?{e:kastenEigentumNormalisieren(b.eigentum)}:{})}))};}
+    ...(kastenEigentumNormalisieren(b.eigentum)?{e:kastenEigentumNormalisieren(b.eigentum)}:{}),
+    // 07.10.2026 · Wortlaut 374/375 — LA LIGNE ET LA SPUR DU KASTEN, clés `zl`
+    // et `sp` (lib/schichtSpuren.js). Posées seulement quand elles existent :
+    // un Kasten sans ligne ni Spur garde exactement le volume qu'il avait.
+    ...(zeileVon(b.zeile)?{zl:zeileVon(b.zeile)}:{}),
+    ...(spurVon(b.spur)?{sp:spurVon(b.spur)}:{})}))};}
 // ============================================================
 //  05.09.2026 · S60 — LA SEMAINE À CINQ CASES TUAIT TOUTE L'APPLICATION.
 //
@@ -595,7 +603,11 @@ export function unpackWeek(x){return {tag:x.tag,monday:x.monday,
     // Wortlaut 254 : la marque du Kasten n'est RESTITUÉE que si elle a été
     // enregistrée. Un Kasten ancien n'a donc pas de champ `eigentum` du tout,
     // et la Checkliste le lit « unbekannt » — jamais une propriété supposée.
-    ...(kastenEigentumNormalisieren(b.e)?{eigentum:kastenEigentumNormalisieren(b.e)}:{})}))};}
+    ...(kastenEigentumNormalisieren(b.e)?{eigentum:kastenEigentumNormalisieren(b.e)}:{}),
+    // Wortlaut 374/375 : la ligne et la Spur ne sont RESTITUÉES que si elles
+    // ont été enregistrées (invariant d'aller-retour sans perte ni gain).
+    ...(zeileVon(b.zl)?{zeile:zeileVon(b.zl)}:{}),
+    ...(spurVon(b.sp)?{spur:spurVon(b.sp)}:{})}))};}
 // La forme vide du bloc n'a qu'UNE définition (`leererTag`) : deux copies
 // auraient divergé au premier champ ajouté, et c'est justement l'écart entre
 // la forme promise et la forme relue qui a fait le défaut du 05.09.

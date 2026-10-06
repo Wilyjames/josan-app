@@ -31,7 +31,7 @@ describe("rund um die Uhr : les Spuren naissent sur la ligne, sans heure ni pers
     const w = r.woche;
     expect(w.blocks[0].spur).toBe("F");
     expect([w.blocks[2].spur, w.blocks[3].spur]).toEqual(["S", "N"]);
-    expect(new Set(w.blocks.filter((b) => b.zeile === r.zeile).length)).toEqual(new Set([3]));
+    expect(w.blocks.filter((b) => b.zeile === r.zeile).length, "trois Kästen sur la même ligne").toBe(3);
     expect(w.blocks[1].zeile, "le voisin n'a pas bougé").toBeUndefined();
     // l'heure naît vide (375, réponse 2) ; les infos de la Baustelle suivent
     for (const bi of [2, 3]) for (const d of [0, 1]) {
