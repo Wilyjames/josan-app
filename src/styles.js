@@ -14261,7 +14261,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .wm-zl-name{font-size:var(--fs-md);font-weight:800;color:${C.ink};line-height:1.25;overflow-wrap:break-word}
 .wm-zl-meta{font-size:var(--fs-xs);font-weight:700;color:${C.slate};overflow-wrap:anywhere;line-height:1.3}
 .wm-zl-zahl{font-size:var(--fs-xs);font-weight:700;color:${C.slate}}
-.wm-zl-neu{cursor:default;border-style:dashed;background:transparent;box-shadow:none;justify-content:center}
+.wm-zl-neu{cursor:default;border-style:dashed;background:${C.paper};box-shadow:none;justify-content:center}
 .wm-zelle{display:flex;flex-direction:column;min-width:0}
 .wm-zelle>.wm-card{flex:1 1 auto;min-height:0}
 .wm-leer{border:1px dashed ${C.wmLeer};border-radius:13px;align-items:center;justify-content:center;gap:4px;min-height:76px;position:relative}
@@ -14350,6 +14350,28 @@ input[type=month].inp{width:calc(15ch + 44px)}
 [data-theme=dark] .wm-card.wm-unvollstaendig{background:${C.nachtRot};border-color:${C.nachtRotLinie}}
 [data-theme=dark] .wm-luecken-zahl.an{background:${C.nachtFlaeche};color:${C.nachtRotText}}
 [data-theme=dark] .wm-luecken-sprung{color:${C.nachtRotText};border-color:${C.nachtRotLinie}}
+/* Lot E, le telephone (concept 7) : la barre des jours colle sous l en-tete
+   de l ecran (sa hauteur est mesuree), l etiquette passe a 120 px et coupe
+   ses mots a la syllabe, la grille s accroche au jour quand on glisse, et le
+   Kasten s ouvre en tiroir depuis le bas : on garde la ligne sous les yeux
+   pendant qu on la remplit (7.5). Le plan reste horizontal (clause 348). */
+.wm-tage-leiste{display:none}
+@media screen and (max-width:620px){
+ .wm-tage-leiste{display:flex;gap:4px;position:sticky;top:var(--wm-kopf-oben,0px);z-index:6;margin:0 0 8px;padding:6px 0;background:${C.paper};border-bottom:1px solid ${C.line}}
+ .wm-tag-knopf{flex:1 1 0;min-width:0;min-height:48px;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;border:1px solid ${C.line};border-radius:10px;background:${C.card};color:${C.ink};font:inherit;font-size:var(--fs-xs);cursor:pointer;padding:2px 0}
+ .wm-tag-knopf>b{font-weight:900}
+ .wm-tag-knopf.today{border:2px solid ${C.prim}}
+ .wm-tag-knopf.we{background:${C.lineSoft}}
+ .wm-tag-zahl{font-style:normal;font-weight:800;color:${C.slate};display:inline-flex;align-items:center;gap:3px;min-height:12px}
+ .wm-tag-rot{display:inline-block;width:8px;height:8px;border-radius:50%;background:${C.bordeaux}}
+ .wm-scroll{scroll-snap-type:x proximity;scroll-padding-left:128px}
+ .wm-grid.wm-zeilen{grid-template-columns:120px repeat(7,270px)}
+ .wm-zl-name{hyphens:auto;overflow-wrap:normal;word-break:normal}
+ .wm-zl-luecken{font-size:var(--fs-3xs);padding:2px 6px}
+ .wm-zl-plus{padding:0 8px;font-size:var(--fs-xs)}
+ .k2-detail{position:fixed;left:0;right:0;bottom:0;margin:0;max-width:none;max-height:72vh;overflow:auto;z-index:70;background:${C.paper};border-radius:18px 18px 0 0;box-shadow:0 -12px 40px rgba(12,24,38,.28);padding:10px 8px calc(18px + env(safe-area-inset-bottom));overscroll-behavior:contain}
+ .wm-resize{display:none}
+}
 /* ---- fin WOCHENPLAN EN LIGNES ---- */
 
 /* ============================================================

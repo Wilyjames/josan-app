@@ -131,7 +131,8 @@ describe("③ l'écran", () => {
     expect(APP).toContain('data-anker="wochenplan.duplizieren-bogen"');
     expect(APP).toContain('"Nur leere Felder ergänzen"');
     expect(APP).toContain('"Diesen Tag überspringen"');
-    expect(APP).toContain("JSON.stringify(jetzt)!==JSON.stringify(u.nachher)");
+    // comparée sur la forme stockée : la relecture normalise le Kasten
+    expect(APP).toContain("if(!jetzt||form(jetzt)!==form(u.nachher)){");
   });
   it("les états de la feuille vivent avant le retour anticipé de PlanEdit", () => {
     const a = APP.indexOf("\nfunction PlanEdit(");

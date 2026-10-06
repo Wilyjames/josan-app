@@ -5564,6 +5564,18 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
   // AVANT le retour anticipé : un hook ne vit jamais derrière une condition.
   const [nurLuecken,setNurLuecken]=useState(false);
   const [sprung,setSprung]=useState(0);
+  // Wortlaut 374, lot E (concept §7) : au téléphone, la grille s'ouvre sur
+  // AUJOURD'HUI, et la barre des jours colle sous l'en-tête de l'écran (qui
+  // colle lui-même, et dont la hauteur varie : elle est mesurée).
+  const rahmenRef=useRef(null);
+  const tagFuer=(w)=>{if(!w||!w.monday)return -1;const h=isoDay(new Date());for(let d=0;d<7;d++){const dt=dayDate(w.monday,d);if(dt&&isoDay(dt)===h)return d;}return -1;};
+  const zuTag=(d)=>{try{const sc=rahmenRef.current;if(!sc)return;const k=sc.querySelector(`.wm-kopf[data-tag="${d}"]`);const zl=sc.querySelector(".wm-ecke");
+    if(k)sc.scrollTo({left:Math.max(0,k.offsetLeft-(zl?zl.offsetWidth+8:0)),behavior:"instant"});}catch(e){console.warn("[plan] zum Tag",e);}};
+  useEffect(()=>{if(typeof window==="undefined"||!week)return;
+    try{const mb=document.querySelector(".mainbar");if(mb)document.documentElement.style.setProperty("--wm-kopf-oben",mb.offsetHeight+"px");}catch{/* l'en-tête manque : la barre colle en haut */}
+    if(window.innerWidth<=620){const d=tagFuer(week);if(d>0)zuTag(d);}
+  // eslint-disable-next-line react-hooks/exhaustive-deps
+  },[week&&week.tag]);
   if(!week)return null;
   // n°400 : le mosaique ne decide plus tout seul ce qu'est un jour actif —
   // il lit la MEME autorite que le detail du Kasten, `toggleDay` et
@@ -5600,8 +5612,8 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
     // Wortlaut 374/375 : ce qui manque à la Schicht, NOMMÉ (lib/schichtVollstaendig.js).
     const luecken=schichtLuecken(b,d);
     const kv=markenVon(D).kopiertVon;
-    const sp=clean(b.spur).toUpperCase();
-    return{bi,luecken,spur:SPUREN[sp]?sp:"",kopiertVon:Number.isInteger(kv)?kv:null,cls:wbStatus(D),status:clean(D.status),title:clean(b.titles[d])||b.titles.find(Boolean)||"—",kunde:clean(D.kunde),anr:clean(D.anr),uhrzeit:clean(D.uhrzeit),warn,
+    const spurCode=clean(b.spur).toUpperCase();
+    return{bi,luecken,spur:SPUREN[spurCode]?spurCode:"",kopiertVon:Number.isInteger(kv)?kv:null,cls:wbStatus(D),status:clean(D.status),title:clean(b.titles[d])||b.titles.find(Boolean)||"—",kunde:clean(D.kunde),anr:clean(D.anr),uhrzeit:clean(D.uhrzeit),warn,
       // n°326 : la carte lit ce que le geste va lire — le libellé du « × »
       // ne peut plus promettre une Schicht quand la cascade attend derrière.
       letzte:istLetzteSchicht(b,d),
@@ -5768,10 +5780,20 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
           onClick={()=>{setNurLuecken(v=>!v);setSprung(0);}}>⛔ {unvollstaendig} {unvollstaendig===1?tt("Schicht unvollständig"):tt("Schichten unvollständig")}</button>
         <button type="button" className="wm-luecken-sprung" title={tt("Zur nächsten unvollständigen Schicht")} onClick={springe}>{tt("Nächste")} ↓</button>
       </span>}</div>
-    <div className="wm-scroll" style={maxH?{maxHeight:maxH+"px"}:undefined}><div className="wm-grid wm-zeilen" data-anker="wochenplan.raster">
+    {/* Lot E (concept §7.3) : la barre des jours du téléphone. Chaque jour
+        dit son nombre de Schichten et porte un point bordeaux quand l'une
+        d'elles est incomplète ; un appui amène la grille sur ce jour. */}
+    <div className="wm-tage-leiste no-print" role="group" aria-label={tt("Tag wählen")} data-anker="wochenplan.tage">
+      {days.map(({d,dt})=>{const n=zeilen.filter(z=>z.karten[d]).length;const rot=zeilen.some(z=>z.karten[d]&&z.karten[d].luecken.length);
+        return(<button key={d} type="button" className={"wm-tag-knopf"+tagKlasse(d,dt)} onClick={()=>zuTag(d)}
+          aria-label={tt(DAYS[d])+(n?" · "+n+" "+(n===1?tt("Schicht"):tt("Schichten")):"")+(rot?" · "+tt("unvollständig"):"")}>
+          <b>{tt(DAYS_S[d])}</b><span>{dt?String(dt.getDate()).padStart(2,"0"):""}</span>
+          <i className="wm-tag-zahl">{n||""}{rot&&<span className="wm-tag-rot" aria-hidden="true"/>}</i></button>);})}
+    </div>
+    <div className="wm-scroll" ref={rahmenRef} style={maxH?{maxHeight:maxH+"px"}:undefined}><div className="wm-grid wm-zeilen" data-anker="wochenplan.raster">
       <div className="wm-ecke"><span className="wm-ecke-t">{tt("Baustelle")}</span></div>
       {days.map(({d,dt})=>(
-        <div key={"k"+d} className={"wm-dh wm-kopf"+tagKlasse(d,dt)}><span className="wm-n">{dt?String(dt.getDate()).padStart(2,"0"):""}</span><span className="wm-d">{tt(DAYS_S[d])}</span>{dt&&isoDay(dt)===todayISO&&<span className="wm-today">{tt("Heute")}</span>}</div>))}
+        <div key={"k"+d} data-tag={d} className={"wm-dh wm-kopf"+tagKlasse(d,dt)}><span className="wm-n">{dt?String(dt.getDate()).padStart(2,"0"):""}</span><span className="wm-d">{tt(DAYS_S[d])}</span>{dt&&isoDay(dt)===todayISO&&<span className="wm-today">{tt("Heute")}</span>}</div>))}
       {linien.map(L=>(<React.Fragment key={"l"+L.schluessel}>
         <div className={"wm-zl"+(L.offen?" wm-zl-rot":"")+(L.spuren.length>1?" wm-zl-spuren":"")} data-anker="wochenplan.zeile" role="button" tabIndex={0}
           style={L.spuren.length>1?{gridRow:`span ${L.spuren.length}`}:undefined}
@@ -5781,7 +5803,7 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
           {L.spurCodes.length>0&&<span className="wm-zl-spuren" aria-label={tt("Schichten")}>
             {L.spurCodes.includes("N")&&L.spurCodes.length>1&&<span className="wm-zl-rund">◷ {tt("rund um die Uhr")}</span>}
             {L.spurCodes.map(c=><span key={c} className={"wm-spur s-"+c} title={tt(SPUREN[c].name)}>{tt(SPUREN[c].kurz)}</span>)}</span>}
-          <span className="wm-zl-zahl">{L.schichten} {L.schichten===1?tt("Schicht"):tt("Schichten")} · {L.personen} {tt("Personen")}</span>
+          <span className="wm-zl-zahl">{L.schichten} {L.schichten===1?tt("Schicht"):tt("Schichten")} · {L.personen} {L.personen===1?tt("Person"):tt("Personen")}</span>
           {L.offen>0&&<span className="wm-zl-luecken">⛔ {L.offen} {tt("unvollständig")}</span>}
           {L.deckung.map(x=>x.befund.map((f,i)=>(
             <span key={x.d+"-"+i} className="wm-zl-deckung" title={tt("Rund um die Uhr: Abdeckung der 24 Stunden")}>
@@ -7036,8 +7058,12 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const dupRueckgaengig=()=>{const u=dupZurueck;if(!u||nurLesen)return;
     // On ne défait que ce qu'on a fait : si le Kasten a bougé depuis (un
     // collègue, une autre saisie), l'annulation se refuse et le dit.
+    // La comparaison se fait sur la forme STOCKÉE (packWeek) : le Kasten relu
+    // après l'écriture est normalisé (champs vides complétés), et un JSON brut
+    // y voyait une différence qui n'existe pas (mesuré au navigateur le 07.10).
     const jetzt=week.blocks[u.bi];
-    if(!jetzt||JSON.stringify(jetzt)!==JSON.stringify(u.nachher)){toast(tt("Der Kasten wurde inzwischen geändert — nichts zurückgenommen."),"warn");setDupZurueck(null);return;}
+    const form=(b)=>JSON.stringify(packWeek({tag:week.tag,monday:week.monday,blocks:[b]}).blocks[0]);
+    if(!jetzt||form(jetzt)!==form(u.nachher)){toast(tt("Der Kasten wurde inzwischen geändert — nichts zurückgenommen."),"warn");setDupZurueck(null);return;}
     mut(w=>{w.blocks[u.bi]=JSON.parse(JSON.stringify(u.vorher));});
     logEreignis({domaene:"plan",aktion:"tag_duplizieren_zurueck",ref:week.tag,details:{woche:week.tag,block:u.bi}}).catch(()=>{});
     setDupZurueck(null);toast(tt("Duplizierung zurückgenommen"),"ok");};

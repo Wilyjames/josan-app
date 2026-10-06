@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Tag wählen": "Choisir le jour",
     "rund um die Uhr": "24 h sur 24",
     "Rund um die Uhr": "24 h sur 24",
     "Rund um die Uhr: Abdeckung der 24 Stunden": "24 h sur 24 : couverture des 24 heures",
@@ -12131,6 +12132,7 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    "Tag wählen": "Choose a day",
     "rund um die Uhr": "around the clock",
     "Rund um die Uhr": "Around the clock",
     "Rund um die Uhr: Abdeckung der 24 Stunden": "Around the clock: coverage of the 24 hours",
@@ -24240,6 +24242,7 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    "Tag wählen": "Gün seç",
     "rund um die Uhr": "24 saat",
     "Rund um die Uhr": "24 saat",
     "Rund um die Uhr: Abdeckung der 24 Stunden": "24 saat: 24 saatin kapsamı",
@@ -36350,6 +36353,7 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    "Tag wählen": "Wybierz dzień",
     "rund um die Uhr": "całodobowo",
     "Rund um die Uhr": "Całodobowo",
     "Rund um die Uhr: Abdeckung der 24 Stunden": "Całodobowo: pokrycie 24 godzin",
@@ -48466,6 +48470,7 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    "Tag wählen": "Alege ziua",
     "rund um die Uhr": "non-stop",
     "Rund um die Uhr": "Non-stop",
     "Rund um die Uhr: Abdeckung der 24 Stunden": "Non-stop: acoperirea celor 24 de ore",
