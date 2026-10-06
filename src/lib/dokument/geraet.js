@@ -201,6 +201,34 @@ export async function nachweisPaketHerunterladen(manifest) {
   });
 }
 
+// ------------------------------------------------------------
+//  07.10.2026 · K3 — LE PAQUET SOUS LA FORME QUI SE LIT (concept DB, phase G :
+//  « R16, le Nachweis-Paket PDF par Baustelle, première forme »).
+//
+//  Le JSON ci-dessus reste, et il reste la pièce qui se VÉRIFIE : c'est sur
+//  lui que la somme se recalcule. Le PDF est la pièce qui se LIT — celle que
+//  l'auditeur parcourt, classe, annexe et cite. Les deux portent le même nom
+//  à l'extension près (`paketDateiname`), sans quoi un dossier d'audit
+//  contient deux fichiers dont rien ne dit qu'ils vont ensemble.
+//
+//  LES DEUX MODULES ENTRENT À LA DEMANDE. Le moteur premium charge jsPDF et
+//  jsPDF-autotable, plusieurs centaines de kilo-octets, pour un geste qui
+//  n'arrive qu'une fois par audit : rien de cela n'entre au démarrage.
+// ------------------------------------------------------------
+/** Le PDF du Nachweis-Paket, descendu sous son nom. Rend le nom du fichier. */
+export async function nachweisPaketPdfHerunterladen(manifest, { erstelltVon = null } = {}) {
+  if (!manifest || typeof manifest !== "object") throw new Error("Kein Nachweis-Paket");
+  const [paket, motor] = await Promise.all([
+    import("./nachweisPaketDokument.js"),
+    import("../export/pdf.js"),
+  ]);
+  const dok = paket.nachweisPaketDokument(manifest, { erstelltVon });
+  const name = paket.paketDateiname(manifest);
+  const pdf = await motor.baueDokument(dok);
+  pdf.save(name);
+  return name;
+}
+
 /** Le lien WhatsApp, ouvert dans un nouvel onglet (ou dans l'app WhatsApp
  *  sur un téléphone). Avec `noopener`, `window.open` rend `null` même quand
  *  la fenêtre s'ouvre : un blocage ne se MESURE donc pas ici, et l'écran dit
