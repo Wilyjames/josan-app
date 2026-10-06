@@ -76,6 +76,15 @@ describe("Z7 · la case sur la feuille", () => {
     expect(src).toMatch(/unterschriftFeld\(dokument\.vorlage, zone\.id\)/);
     expect(src, "plus de pad posé à côté de la feuille").not.toMatch(/<SignaturPad /);
   });
+
+  it("⑥ bis — la Sakra aussi : l'écran de document signe sur la feuille", () => {
+    // 06.10.2026 : seul le mode client du Bauüberwacher avait la feuille ; la
+    // Sakra signait encore sa zone dans un pad sans feuille.
+    const src = lies("../../modules/dateien/components/DokumentAnsicht.jsx");
+    expect(src).toMatch(/<VorlageUnterschrift/);
+    expect(src).toMatch(/unterschriftFeld\(d\.vorlage, z\.id\)/);
+    expect(src, "un pad seul est revenu dans l'écran de document").not.toMatch(/<SignaturPad /);
+  });
 });
 
 // Un document de LN dont une obligation reste ouverte.
