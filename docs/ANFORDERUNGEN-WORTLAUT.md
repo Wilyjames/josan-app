@@ -7562,3 +7562,11 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    L'HEURE NAÎT VIDE ; L'INCOMPLET EN ROUGE FONCÉ ; LE TÉLÉPHONE OPTIMISÉ.
    Reçu le 06.10.2026. D'abord le concept, rien de construit :
    docs/KONZEPT-WOCHENPLAN-ZEILEN-2026-10-06.md, six questions au §11.]
+
+« 1 ) toutes les infos 2 ) heures vides 3 ) non 4)ca doit etre le plus confortable possible on doit avoir tout les outils a notre dispo  5) au choix ..ca peut aller meme a 3 schicht avec le nachtschicht  6) oui » Précision du point 3, choisie par Wilfrid à la question posée en retour : « Ne pas copier le vécu ».
+
+[→ (375) LES SIX RÉPONSES AU CONCEPT DU WOCHENPLAN EN LIGNES : TOUTES LES
+   INFOS SONT OBLIGATOIRES ; LES HEURES RESTENT VIDES ; LE VÉCU N'EST PAS COPIÉ ;
+   LA DUPLICATION OFFRE TOUS LES OUTILS ; DEUX OU TROIS SCHICHTEN AU CHOIX ;
+   UNE SCHICHT INCOMPLÈTE PEUT ÊTRE ENVOYÉE. Reçu le 06.10.2026. Tracé au §11
+   de docs/KONZEPT-WOCHENPLAN-ZEILEN-2026-10-06.md.]

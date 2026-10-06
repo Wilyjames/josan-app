@@ -166,11 +166,18 @@ Deux clés nouvelles sur le Kasten, sur la doctrine de `n` (Nachweis) et `e` (Ei
 
 L'ordre manuel des lignes est un tableau d'identifiants de ligne porté par la semaine (`reihenfolge`), posé lui aussi seulement s'il existe. Aucune donnée existante n'est migrée : la semaine actuelle s'affiche dans le nouvel écran dès le lot A, chaque Kasten sur sa propre ligne.
 
-## 11 Les six questions qui te reviennent
 
-1. **Les champs obligatoires** pour qu'une Schicht ne soit plus rouge foncé : je propose le nom de la Baustelle, l'Uhrzeit, le Kunde, l'A-Nummer, l'Ansprechpartner, au moins une personne, et un nom pour chaque Funktion. Faut-il ajouter le Treffpunkt, le matériel, le véhicule ?
-2. **Rund um die Uhr** : les heures restent vides et l'app propose des pastilles (06-14, 14-22, 22-06) qu'il faut cliquer ; ou bien aucune proposition du tout ?
-3. **La duplication** : confirmes-tu que le statut, kritisch, LN/RE/LO, abgerechnet, les confirmations, les Ist-Zeiten et les scans QR ne sont PAS copiés ?
-4. **Le jour suivant déjà rempli** : la question à trois réponses du §5.5 te convient-elle, ou faut-il toujours écraser ?
-5. **Deux Schichten** : Tag et Nacht en deux fois douze heures, ou Früh et Spät ? Ou le choix à chaque fois ?
-6. **Une Schicht incomplète** peut-elle être envoyée aux Mitarbeiter (notification, demande de confirmation), ou l'envoi attend-il qu'elle soit complète ?
+## 11 Les six réponses de Wilfrid, et ce qu'elles changent
+
+Wortlaut 375 (06.10.2026), mot pour mot : « 1 ) toutes les infos 2 ) heures vides 3 ) non 4)ca doit etre le plus confortable possible on doit avoir tout les outils a notre dispo  5) au choix ..ca peut aller meme a 3 schicht avec le nachtschicht  6) oui ». Le « non » du point 3 a été précisé le même jour, par la question posée en retour : « Ne pas copier le vécu ».
+
+| Question | Réponse | Ce qui change dans le concept |
+| --- | --- | --- |
+| 1 Champs obligatoires | « toutes les infos » | Une Schicht n'est complète que si elle porte TOUT : le nom de la Baustelle, l'Uhrzeit au bon format, le Kunde, l'A-Nummer, l'Ansprechpartner, le Treffpunkt, au moins une personne, une Funktion et un nom sur chaque ligne de personnel, le matériel, l'Anfahrt. Le niveau ambre du §6.5 disparaît : tout manque est rouge foncé. Pour qu'une Schicht qui n'a réellement besoin d'aucun matériel ou d'aucun véhicule puisse être complète, le Kasten porte deux cases explicites, « Kein Material nötig » et « Ohne Fahrzeug » ; cocher l'une d'elles EST l'information. Le vide, lui, ne vaut jamais réponse. |
+| 2 Rund um die Uhr | « heures vides » | Aucune pastille de proposition (le §3.2 tombe). L'heure de chaque Spur se tape à la main. |
+| 3 Ce que la copie ne reprend pas | « non », précisé : ne pas copier le vécu | Le §5.3 tient tel quel. Statut, kritisch, LN/RE/LO, abgerechnet, confirmations, Ist-Zeiten et scans QR ne sont jamais copiés. |
+| 4 Jour suivant déjà rempli | « le plus confortable possible, tous les outils à notre dispo » | La duplication ouvre une feuille complète : choix des jours cibles (le suivant, plusieurs, jusqu'à une date, jours ouvrés seulement, au-delà du dimanche) ; choix de ce qui part (Infos de la Baustelle, Team, Material, cochés tous par défaut) ; pour chaque jour cible déjà rempli, l'aperçu de ce qui s'y trouve et trois réponses, « Überschreiben », « Nur leere Felder ergänzen », « Diesen Tag überspringen ». Le geste rapide « ⧉ → » reste pour le cas simple (jour suivant vide), sans feuille. Annulation pendant dix secondes. |
+| 5 Deux Schichten | « au choix », jusqu'à trois avec la Nacht | « Rund um die Uhr » offre le choix libre : deux Schichten parmi Früh, Spät, Nacht et Tag (Tag et Nacht, Früh et Spät, Früh et Nacht, Spät et Nacht), ou trois (Früh, Spät, Nacht). Une Spur peut aussi s'ajouter ou se retirer seule plus tard. |
+| 6 Envoi d'une Schicht incomplète | « oui » | Le rouge foncé n'empêche aucun envoi : notification et demande de confirmation partent comme aujourd'hui. Le rouge reste visible pour le bureau jusqu'à ce que tout soit rempli. |
+
+Le concept est accepté avec ces réponses ; la construction commence par le lot A.
