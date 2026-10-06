@@ -29,6 +29,27 @@ const AKTEUR = "Demo";
 /** Combien de chantiers reçoivent leur fiche : assez pour montrer, pas un mur. */
 const HOECHSTENS = 3;
 
+/**
+ *  07.10.2026 — L'ORDRE DES CHANTIERS SEMÉS. Les trois premières grappes du
+ *  plan étaient prises telles quelles : Neustadt, Mannheim, Wiesloch. Aucune
+ *  n'a de SA planifié (150, 175), et deux n'ont pas d'Auftrag tranché : la
+ *  démonstration ne portait AUCUNE Checklist qu'un Mitarbeiter puisse signer
+ *  sur sa feuille. Kaiserslautern, le chantier où tout est tranché (Auftrag
+ *  JOSAN, Fabian Nack en 150 SA), venait septième et n'était jamais semé.
+ *
+ *  Une grappe dont l'Auftrag est tranché passe donc devant : elle va jusqu'à
+ *  la signature. Les autres suivent, dans l'ordre du plan, et une fiche
+ *  bloquée (« Eigentum der Maßnahme ») reste semée pour montrer le blocage.
+ */
+function reihenfolge(weeks) {
+  const alle = checklisteGrappen({ weeks }).map((gruppe) => ({ gruppe, bund: postfachDerGruppe(weeks, gruppe) }));
+  const getroffen = (x) => {
+    const m = x.bund && x.bund.eigentum ? String(x.bund.eigentum.massnahme || "") : "";
+    return m === "josan" || m === "fremd";
+  };
+  return [...alle.filter(getroffen), ...alle.filter((x) => !getroffen(x))];
+}
+
 export async function seede(l) {
   const da = await dokumentAblage.liste();
   if (da == null) return "Dokumentenablage nicht gelesen: nichts gesät";
@@ -36,9 +57,8 @@ export async function seede(l) {
   const weeks = [l.w0, l.w1].filter(Boolean);
   let gesaet = 0;
   const uebersprungen = [];
-  for (const gruppe of checklisteGrappen({ weeks })) {
+  for (const { gruppe, bund } of reihenfolge(weeks)) {
     if (gesaet >= HOECHSTENS) break;
-    const bund = postfachDerGruppe(weeks, gruppe);
     // Une Checkliste appartient à UNE A-Nummer (Wortlaut 246) : une grappe qui
     // en porte plusieurs, ou aucune, n'engendre pas de fiche ici.
     if (!bund || (bund.anrs || []).length !== 1) { uebersprungen.push(gruppe.baustelle || "?"); continue; }
