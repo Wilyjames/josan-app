@@ -12195,13 +12195,20 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .sm-mappe{display:flex;flex-direction:column;gap:var(--sp-3);
  max-width:var(--lese);margin:0 auto;
  padding-left:var(--sicher-links);padding-right:var(--sicher-rechts)}
+/* 07.10.2026 - Wilfrid, sur la capture de Heute : « mets egalement la couleur
+   ici a l entete... ca doit etre plus colore ». La tete etait un titre noir
+   sur le fond de page. Elle prend le bandeau bleu nuit des tetes de la
+   maison (.sec-h, .modal-h) et les teintes de la nuit premium, faites pour
+   s y poser dans les DEUX themes : le titre en ivoire, la date en or. Aucune
+   couleur en dur, aucun degrade neuf : var(--navy) existe deja. */
 .sm-kopf{display:flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap;
- padding:var(--sp-2) 0}
+ padding:var(--sp-3) var(--sp-4);border-radius:var(--r);background:var(--navy);
+ box-shadow:var(--sh)}
 .sm-titel{margin:0;font-size:var(--t-titel);font-weight:var(--fw-zahl);
- line-height:var(--lh-eng);color:var(--tinte)}
-.sm-datum{font-size:var(--t-klein);font-weight:var(--fw-stark);color:var(--akzent-tx);
+ line-height:var(--lh-eng);color:var(--nacht-elfenbein)}
+.sm-datum{font-size:var(--t-klein);font-weight:var(--fw-stark);color:var(--nacht-gold);
  font-variant-numeric:tabular-nums}
-.sm-name{margin-left:auto;font-size:var(--t-klein);color:var(--tx-muted)}
+.sm-name{margin-left:auto;font-size:var(--t-klein);color:var(--nacht-dunst)}
 
 /* -- LA JOURNEE LIBRE : un etat mesure, et il se lit comme tel. -- */
 .sm-frei{display:flex;align-items:center;gap:var(--sp-2);
@@ -12258,6 +12265,9 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .sm-zu-kopf{display:inline-flex;align-items:baseline;gap:4px;min-width:0;
  overflow-wrap:break-word}
 .sm-zu-ort{color:var(--tx-muted)}
+/* 07.10.2026 : ce que la ligne attend de la personne (sa zone attend des
+   indications, ou le document lui vient pour information), sur sa ligne. */
+.sm-zu-hinweis{display:block;font-size:var(--fs-sm);color:var(--tx-muted);overflow-wrap:break-word}
 
 /* -- LE TELEPHONE : un numero se compose au pouce, pas a la loupe. -- */
 .sm-tel{min-height:var(--tap);display:inline-flex;align-items:center;
@@ -13555,6 +13565,36 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .uke-param-bestaetigen{display:flex;flex-direction:column;align-items:flex-start;
  gap:var(--sp-2);min-width:0}
 .uke-param-bestaetigen>button{min-height:var(--tap)}
+
+/* -- 07.10.2026 : L EDITEUR DES PARAMETRES DE LA SELECTION. Des groupes
+      dans l ordre ou l on raisonne ; un champ par ligne au telephone, une
+      grille au bureau. Un champ du trajet qui ne sert pas a la regle choisie
+      reste lisible, attenue : le cacher ferait croire qu il est efface. -- */
+.uke-param-bearbeiten{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-3);min-width:0}
+.uke-param-bearbeiten>.chip-pick{min-height:var(--tap)}
+.upe{display:flex;flex-direction:column;gap:var(--sp-3);width:100%;min-width:0}
+.upe-gruppe{margin:0;padding:var(--sp-3);border:var(--bd);border-radius:var(--r-s);min-width:0}
+.upe-gruppe>legend{padding:0 var(--sp-2);font-weight:var(--fw-stark);color:var(--tinte)}
+.upe-felder{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,240px),1fr));
+ gap:var(--sp-3);min-width:0}
+.upe-feld{display:flex;flex-direction:column;gap:4px;min-width:0}
+.upe-feld>.inp{min-height:var(--tap)}
+.upe-name{font-size:var(--fs-sm);font-weight:var(--fw-stark);color:var(--tx-body);overflow-wrap:break-word}
+.upe-ruht{opacity:.55}
+.upe-fehler{font-size:var(--fs-sm);color:var(--st-gefahr);overflow-wrap:break-word}
+.upe-haken{display:flex;align-items:flex-start;gap:var(--sp-2);min-height:var(--tap);min-width:0;
+ overflow-wrap:break-word}
+.upe-haken>input{flex:0 0 auto;width:20px;height:20px;margin-top:2px}
+.upe-gruende{display:flex;flex-direction:column;gap:var(--sp-1);grid-column:1/-1;min-width:0}
+.upe-nie{display:flex;flex-direction:column;gap:var(--sp-2);grid-column:1/-1;min-width:0}
+.upe-nie-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-1)}
+.upe-nie-liste>li{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);min-width:0}
+.upe-nie-liste>li>button{min-height:var(--tap)}
+.upe-nie-neu{display:flex;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
+.upe-nie-neu>.inp{flex:1 1 200px;min-height:var(--tap);min-width:0}
+.upe-nie-neu>.btn{min-height:var(--tap)}
+.upe-aktionen{display:flex;flex-direction:column;align-items:flex-start;gap:var(--sp-2);min-width:0}
+.upe-aktionen>.btn{min-height:var(--tap)}
 
 /* -- LA LISTE DES CAS. Une carte par salarie et par mission. -- */
 .uke-liste{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
@@ -16776,6 +16816,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 .vu{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
 .vu-blatt{position:relative;margin:0;padding:0;border:var(--bd);border-radius:var(--r-s);
  overflow:hidden;background:var(--flaeche)}
+.vu-flaeche{position:relative;line-height:0}
 .vu-seite{display:block;width:100%;height:auto}
 .vu-feld{position:absolute;box-sizing:border-box;border:2px solid var(--nacht-gold);
  border-radius:3px;background:var(--akzent-weich);overflow:hidden;

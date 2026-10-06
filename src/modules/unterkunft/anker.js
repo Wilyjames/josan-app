@@ -94,6 +94,8 @@ export const UNTERKUNFT_ENTSCHEIDUNG_ANKER = Object.freeze([
   "unterkunft-entscheidung.parameter.bestaetigen",
   "unterkunft-entscheidung.parameter.bestaetigen.grund",
   "unterkunft-entscheidung.parameter.fehler",
+  // 07.10.2026 — le geste qui ouvre l'éditeur des paramètres de la sélection.
+  "unterkunft-entscheidung.parameter.bearbeiten",
   "unterkunft-entscheidung.regel-fehlt",
   // CONCEPT §8 — la reevaluation ciblee, avec son historique et ce qui ne
   // se compare pas. Mon propre banc des ancres les a reclamees : elles

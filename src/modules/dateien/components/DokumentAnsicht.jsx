@@ -475,6 +475,8 @@ export default function DokumentAnsicht({
   // décision avec le PDF contrôlé. L'écran ne décide rien, il demande.
   const freigeben = () => mitLauf(async () => {
     const ja = await frage({
+      // 07.10.2026 : rien n'est détruit ici ; sans cela, la boîte affiche la poubelle rouge.
+      gefahr: false,
       titel: tt("Zur Unterschrift freigeben"),
       text: tt("Geprüft werden: Pflichtangaben und Funktionen, das Maß des PDF, die Empfänger und die Rechte jeder Zone, und der Weg über das Papier."),
       okLabel: tt("Jetzt freigeben"),
@@ -491,6 +493,8 @@ export default function DokumentAnsicht({
   // c'est le manager qui tranche la correction.
   const korrekturAnfordern = () => mitLauf(async () => {
     const a = await frage({
+      // 07.10.2026 : rien n'est détruit ici ; sans cela, la boîte affiche la poubelle rouge.
+      gefahr: false,
       titel: tt("Angaben stimmen nicht"),
       text: tt("Der Leistungsnachweis-Manager entscheidet über die Korrektur. Es wird keine Zelle überschrieben."),
       eingabe: { label: tt("Was stimmt nicht? (Pflicht)"), pflicht: true, mehrzeilig: true },
@@ -542,6 +546,8 @@ export default function DokumentAnsicht({
     // maintenant AVANT le geste, et il dit aussi ce qui sera inscrit, pour que
     // personne ne decouvre la mention apres coup. Nommer n est pas condamner.
     const ja = await frage({
+      // 07.10.2026 : rien n'est détruit ici ; sans cela, la boîte affiche la poubelle rouge.
+      gefahr: false,
       titel: tt("In der App senden"),
       text: `${tt("Das PDF geht mit einer Benachrichtigung an:")} ${gewaehlt.map((x) => x.name).join(", ")}`,
       details: freigabe ? undefined
@@ -554,7 +560,9 @@ export default function DokumentAnsicht({
     const r = onAppSenden && await onAppSenden(d.id, gewaehlt,
       { sammelverantwortlicher: clean(sammel) || null, einsaetze, profile });
     if (melde(r)) return;
-    toast && toast(`${tt("In der App gesendet an")} ${(r && r.gesendet) || gewaehlt.length} ${tt("Personen")}`);
+    // 07.10.2026 — « gesendet an 1 Personen » : le nombre décide du mot.
+    const anzahl = (r && r.gesendet) || gewaehlt.length;
+    toast && toast(`${tt("In der App gesendet an")} ${anzahl} ${tt(anzahl === 1 ? "Person" : "Personen")}`);
   });
 
   const dateiGewaehlt = async (ev) => {
@@ -591,6 +599,8 @@ export default function DokumentAnsicht({
     // de motif, et le motif est OBLIGATOIRE pour un rejet : un refus dit
     // pourquoi (règle du 09.08), et le Verlauf le garde.
     const a = await frage({
+      // 07.10.2026 : rien n'est détruit ici ; sans cela, la boîte affiche la poubelle rouge.
+      gefahr: false,
       titel: frageTitel,
       text: tt("Das wird im Verlauf festgehalten."),
       okLabel: tt("Bestätigen"),
@@ -623,6 +633,8 @@ export default function DokumentAnsicht({
 
   const neueVersion = () => mitLauf(async () => {
     const a = await frage({
+      // 07.10.2026 : rien n'est détruit ici ; sans cela, la boîte affiche la poubelle rouge.
+      gefahr: false,
       titel: tt("Neue Version anlegen"),
       text: tt("Die bestehende Version bleibt unverändert erhalten und wird mit der neuen verkettet."),
       eingabe: { label: tt("Grund"), platzhalter: tt("z. B. Korrektur nach Rückmeldung") },

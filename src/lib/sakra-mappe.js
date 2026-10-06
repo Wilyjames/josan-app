@@ -48,7 +48,7 @@ import {
 // le droit d'une personne sur une zone (`unterschrift.js`), le gabarit d'un
 // document rangé (`gabarite.js`). Refaire l'une des trois ici ferait deux
 // vérités pour une seule feuille — et la seconde finirait par mentir.
-import { aktuelleVersion, normDokument } from "./dokument/objekt.js";
+import { aktuelleVersion, normDokument, offenePflicht } from "./dokument/objekt.js";
 import { zonenVon, unterschriftenStand, darfZoneUnterschreiben } from "./dokument/unterschrift.js";
 import { gabaritFuerDokument } from "./dokument/gabarite.js";
 // 02.10.2026 — les destinataires d'un document : la SEULE règle côté client
@@ -253,6 +253,47 @@ export function checklisteDerBaustelle(quelle) {
   const liste = Array.isArray(quelle.punkte) ? quelle.punkte : null;
   if (liste === null) return nichtGemessen();
   return { gemessen: true, liste, offen: liste.filter((p) => p && !p.erledigt).length };
+}
+
+/**
+ *  07.10.2026 — LA CHECKLISTE DE LA SCHICHT, LUE DANS SON DOCUMENT.
+ *
+ *  LE FAIT, signalé par Wilfrid (« même checkliste n'existe pas chez
+ *  franknami ») et mesuré : la section lisait `quellen.checkliste`, et AUCUN
+ *  appelant ne la donne. Elle disait donc « nicht gemessen » à tout le monde,
+ *  toujours — une clé lue que personne n'écrit. Or la Checkliste existe :
+ *  c'est le document de l'AKTE (Wortlaut 246), avec ce qui lui manque encore.
+ *
+ *  Elle se lit donc ici, dans le magasin des documents, par la même règle de
+ *  rattachement que « Zur Unterschrift » (`einsaetzeDesDokuments` : la grappe
+ *  entière, pas seulement le premier Kasten). Ses points sont ses manques
+ *  NOMMÉS (`zuErgaenzen`), jamais une liste inventée ; une Schicht sans
+ *  Checkliste le dit (`dokument: null`), et un magasin non lu reste « pas
+ *  mesuré ».
+ */
+export function checklisteDerSchicht(data, e, dokumente) {
+  if (!Array.isArray(dokumente)) return nichtGemessen();
+  if (!data || !Array.isArray(data.weeks) || !e) return nichtGemessen();
+  const gruppen = new Map();
+  for (const d of dokumente) {
+    const n = normDokument(d);
+    if (!n || !n.id || n.vorlage !== CHECKLISTE_VORLAGE) continue;
+    const w = n.wurzel || n.id;
+    if (!gruppen.has(w)) gruppen.set(w, []);
+    gruppen.get(w).push(n);
+  }
+  for (const [w, kette] of gruppen) {
+    const dok = aktuelleVersion(kette, w);
+    if (!dok) continue;
+    const ein = einsaetzeDesDokuments(data, dok) || [];
+    if (!ein.some((x) => x && x.weekTag === e.weekTag && String(x.block) === String(e.block) && x.tag === e.tag)) continue;
+    const liste = (Array.isArray(dok.zuErgaenzen) ? dok.zuErgaenzen : [])
+      .filter((z) => z && txt(z.label))
+      .map((z) => ({ text: txt(z.label), erledigt: false, pflicht: z.pflicht === true }));
+    return { gemessen: true, liste, offen: liste.length,
+      dokument: { id: dok.id, version: dok.version, zustand: dok.zustand } };
+  }
+  return { gemessen: true, liste: [], offen: 0, dokument: null };
 }
 
 /**
@@ -527,6 +568,14 @@ export function dokumenteDerSchicht(data, e, dokumente, person) {
 //  `null`/non-tableau = PAS LU, et la liste le dit (`gemessen:false`) ; une
 //  liste vide est un fait mesuré. Les deux ne se confondent pas.
 // ============================================================
+/** 07.10.2026 — ce que la ligne attend de la personne, en un mot. */
+export const ZU_ART = Object.freeze({
+  UNTERSCHREIBEN: "unterschreiben", // une zone à elle, signable maintenant
+  WARTET: "wartet",                 // une zone à elle, des obligations manquent
+  KENNTNIS: "kenntnis",             // destinataire sans zone : pour information
+  FERTIG: "fertig",                 // tout ce que l'app signe est signé
+});
+
 export function dokumenteZurUnterschrift(data, dokumente, person) {
   if (!Array.isArray(dokumente)) return nichtGemessen();
   if (!data || !Array.isArray(data.weeks)) return nichtGemessen();
@@ -557,10 +606,19 @@ export function dokumenteZurUnterschrift(data, dokumente, person) {
     const gabarit = gabaritFuerDokument(dok);
     const zonen = gabarit ? zonenVon(gabarit) : [];
     const stand = unterschriftenStand(dok, zonen);
-    const fuerMich = zonen.filter((zone) => {
-      const nein = darfZoneUnterschreiben(zone, person, dok, einsaetze);
+    const meine = (d) => zonen.filter((zone) => {
+      const nein = darfZoneUnterschreiben(zone, person, d, einsaetze);
       return nein === null || (nein && nein.code === "kunde_ohne_name");
     }).map((zone) => zone.id);
+    const fuerMich = meine(dok);
+    // 07.10.2026 — « À SIGNER » ET « POUR INFORMATION » NE SONT PAS LA MÊME
+    // LIGNE. Un destinataire sans zone (l'équipe du chantier) et une personne
+    // dont la zone attend des indications obligatoires voyaient la même ligne
+    // muette. La zone qui SERA la sienne se mesure sur la même version, ses
+    // obligations mises de côté : c'est la seule différence, et elle se nomme.
+    const fehlt = offenePflicht(dok).map((o) => o.label);
+    const wartet = fuerMich.length || !fehlt.length
+      ? [] : meine({ ...dok, zuErgaenzen: [] }).filter((id) => !fuerMich.includes(id));
     const z = dok.zeitraum && typeof dok.zeitraum === "object" ? dok.zeitraum : null;
     // Une semaine introuvable rend « » et non une exception : le jour se tait.
     const tage = einsaetze.map((e) => {
@@ -580,12 +638,18 @@ export function dokumenteZurUnterschrift(data, dokumente, person) {
       fuerMich, gabarit: !!gabarit,
       // Tout ce que l'app peut signer l'est : il ne reste rien à faire ici.
       fertig: !!gabarit && stand.imApp > 0 && stand.unterschrieben >= stand.imApp,
+      wartet, fehlt: wartet.length ? fehlt : [],
     });
+    const e = liste[liste.length - 1];
+    e.art = e.fertig ? ZU_ART.FERTIG
+      : e.fuerMich.length ? ZU_ART.UNTERSCHREIBEN
+        : e.wartet.length ? ZU_ART.WARTET : ZU_ART.KENNTNIS;
   }
   // Ce qui attend un geste d'abord, puis le plus ancien : un LN qui traîne
   // bloque de l'argent, c'est lui qu'on doit voir en premier.
   liste.sort((a, b) => (a.fertig - b.fertig)
     || ((b.fuerMich.length > 0) - (a.fuerMich.length > 0))
+    || ((b.wartet.length > 0) - (a.wartet.length > 0))
     || txt(a.von).localeCompare(txt(b.von))
     || txt(a.id).localeCompare(txt(b.id)));
   return { gemessen: true, liste };
@@ -691,7 +755,10 @@ export function sakraMappe(data, name, quellen = {}) {
       hinweise: hinweiseDerSchicht(z),
       eigentum: eigentumDerSchicht(z),
       einweisung: einweisungDerSchicht(z),
-      checkliste: checklisteDerBaustelle(q.checkliste),
+      // 07.10.2026 — la source d'avant reste lue si un appelant la donne ;
+      // sinon, le document de la Checkliste de cette Schicht.
+      checkliste: q.checkliste != null ? checklisteDerBaustelle(q.checkliste)
+        : checklisteDerSchicht(data, e, q.dokumente),
       nachweis: nachweisDerSchicht(e, q.lnState),
       // Wortlaut 260 et 263 ④⑤ — les documents de CETTE Schicht, avec ce que
       // CETTE personne peut y signer. Sans magasin lu, la section se tait.

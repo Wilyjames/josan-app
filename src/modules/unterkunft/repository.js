@@ -13,7 +13,8 @@ import { isoDay, heuteIso, monthKey, revDate } from "../../lib/dates.js";
 // F2 (update 13, Wortlaut 219) : la règle de validité et le mois touché par
 // une décision d'Unterkunft vivent dans la logique pure, jamais dans la porte.
 import { entscheidungFehler, entscheidungMonat, parameterMitStandard, bestaetigerPruefen,
-  FAHRT_REGELN, UNTERKUNFT_SCHRITTE, schrittFehler, kandidatFehler, SCHRITT_TEXT } from "./entscheidung.js";
+  FAHRT_REGELN, UNTERKUNFT_SCHRITTE, schrittFehler, kandidatFehler, SCHRITT_TEXT,
+  KANDIDAT_VERKNUEPFUNGEN, AUSWAHL_GRUENDE } from "./entscheidung.js";
 import { TANK_PRUEFUNG_FELDER } from "./tankgeld.js";
 // CONCEPT §8 : les deux valeurs que la mobilite peut prendre, d une seule source.
 import { MOBILITAET } from "./neubewertung.js";
@@ -1905,6 +1906,26 @@ const _entscheidungRegeln = {
       throw new Error(`fahrtRegel: „tankgeld" oder „km_satz".`);
     if (p.maxProNachtEuro != null && p.maxProNachtEuro !== "" && !(+p.maxProNachtEuro > 0))
       throw new Error("maxProNachtEuro: positive Zahl oder leer lassen (kein Deckel).");
+    // 07.10.2026 — LES RÉGLAGES DE LA SÉLECTION. Un mot inconnu, une raison
+    // inventée ou un nom qui n'est pas une chaîne ne passent pas en silence.
+    if (p.kandidatVerknuepfung != null && !KANDIDAT_VERKNUEPFUNGEN.includes(clean(p.kandidatVerknuepfung)))
+      throw new Error(`kandidatVerknuepfung: „oder" oder „und".`);
+    if (p.auswahlGruende != null) {
+      const g = p.auswahlGruende;
+      if (!g || typeof g !== "object" || Array.isArray(g))
+        throw new Error("auswahlGruende: ein Objekt aus Auswahlgründen.");
+      for (const [k, v] of Object.entries(g)) {
+        if (!AUSWAHL_GRUENDE.includes(k)) throw new Error(`auswahlGruende: unbekannter Grund „${k}".`);
+        if (typeof v !== "boolean") throw new Error(`auswahlGruende.${k}: ja oder nein.`);
+      }
+      // ALLES ABZUSCHALTEN HIESSE, DIE AUTOMATISCHE PRÜFUNG ABZUSCHALTEN, und
+      // das ist eine andere Entscheidung (Wortlaut 322) als ein Parameter.
+      if (!AUSWAHL_GRUENDE.some((k) => g[k] !== false))
+        throw new Error("auswahlGruende: mindestens ein Auswahlgrund bleibt eingeschaltet, sonst wählt die automatische Prüfung niemanden mehr aus.");
+    }
+    if (p.nieKandidat != null
+      && (!Array.isArray(p.nieKandidat) || p.nieKandidat.some((n) => typeof n !== "string" || !clean(n))))
+      throw new Error("nieKandidat: eine Liste von Namen.");
     // DÉCISION 37 — QUI CONFIRME POUR JOSAN A UN NOM, ET LA GARDE EST ICI.
     //
     // Ce registre dit « la maison a tranché ces sept seuils ». Un libellé de
