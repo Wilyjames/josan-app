@@ -44,6 +44,12 @@ for f in docs/KONZEPT*.md; do d=$(git log --diff-filter=A --format=%ad --date=sh
 
 18. [Tutorial, version 1](KONZEPT-TUTORIAL-V1.md). Chaque profil apprend son métier dans l'app, clauses 346 et 347, puis 373 pour son enrichissement.
 
+## La semaine du 05.10.2026
+
+### Mardi 06.10
+
+19. [Le Wochenplan en lignes](KONZEPT-WOCHENPLAN-ZEILEN-2026-10-06.md). Une Baustelle par ligne, Früh, Spät et Nacht alignées, duplication d'un jour à 100 %, l'incomplet en rouge foncé, le téléphone ; clause 374, en attente des six réponses de son §11.
+
 ## Les quatre versions de l'assistant, et pourquoi elles coexistent
 
 Les versions 1 à 4 du Josan-Assistent sont nées le même jour, dans cet ordre, et

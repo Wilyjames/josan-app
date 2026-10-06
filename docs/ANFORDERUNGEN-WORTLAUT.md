@@ -7553,3 +7553,12 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
 
 [→ (373) LE TUTORIAL S'ENRICHIT POUR TOUS LES PROFILS, EN PROFONDEUR, ET SE FAIT
    PLUS PREMIUM, PLUS CHIC : IL EST TROP MONOTONE. Reçu le 02.10.2026 vers 07h15.]
+
+« le wochenplan doit etre restructuré. ca doit etre un baustelle par zeile. donc lorsquon programme un baustelle..le meme baustelle doit avoir toute la ligne vide. quand un baustelle est programmer sur plusieurs jour on doit avoir la possibilité de dupliquer completement toutes ls infos du baustellekasten pour le jour suivant.( mitarbeiter , ansprechspartner , nom du baustelle , A-nummer , materiel  usw) bref la duplication 100% du jour concerné doit etre possible. avant maintenant d adapter ou de modifier le jour dupliqué selon la convenance. et un baustelle doit etre sur  une meme horizontal quelquen soit sa longueur( le nombre de miarbeiter)..un meme bautelle etant sur un meme zeile doit etre sur une meme Horizontal. le baustelle doit egalement avoir une option Rum und die uhr ( sur 2 ou 3 schicht) et on doit aussi pourun meme baustelle pouvoir programmer le fruhschicht , spaetschicht et nachschicht . c est tres tres important de garder cet alignement. et lorsqu on veut creer un nouveau baustelle l heure doit venir non remplie..sinon ca peut creer des erreurs..c est tjrs a nous meme de meme l heure. L orsque un baustelle n est pas completement remplie..genre on a mis une fonction sans nom ou il ya des details qui manquent , il doit avoir une couleur forte qui caracterise et localise ces chantiers la a premiere vue d oeil..peut etre rouge foncé.. ..la vue du wochenplan dans la version mobile doit egalement etre optimisé.. propose moi dabord un concept melleur et optimisé du wochenplan » « donne moi un concept meilleur qui repond a toutes ces attentes et a d autre dont je n ai meme pas penser »
+
+[→ (374) LE WOCHENPLAN SE RESTRUCTURE : UNE BAUSTELLE PAR LIGNE, ALIGNÉE SUR
+   TOUTE LA SEMAINE QUELLE QUE SOIT SON ÉQUIPE ; DUPLICATION À 100 % D'UN JOUR
+   SUR LE SUIVANT ; FRÜH, SPÄT, NACHT ET « RUND UM DIE UHR » SUR LA MÊME LIGNE ;
+   L'HEURE NAÎT VIDE ; L'INCOMPLET EN ROUGE FONCÉ ; LE TÉLÉPHONE OPTIMISÉ.
+   Reçu le 06.10.2026. D'abord le concept, rien de construit :
+   docs/KONZEPT-WOCHENPLAN-ZEILEN-2026-10-06.md, six questions au §11.]
