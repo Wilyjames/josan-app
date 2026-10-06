@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Maßnahmen zu Nichtkonformitäten erfassen & melden": "Saisir et signaler des mesures sur les non-conformités",
     "Für diese Schicht liegt keine Checkliste vor.": "Aucune checklist n'existe pour cette vacation.",
     "Die Checkliste ist vollständig.": "La checklist est complète.",
     "Wer wird Kandidat": "Qui devient candidat",
@@ -12112,6 +12113,7 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    "Maßnahmen zu Nichtkonformitäten erfassen & melden": "Record & report measures on non-conformities",
     "Für diese Schicht liegt keine Checkliste vor.": "There is no checklist for this shift.",
     "Die Checkliste ist vollständig.": "The checklist is complete.",
     "Wer wird Kandidat": "Who becomes a candidate",
@@ -24202,6 +24204,7 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    "Maßnahmen zu Nichtkonformitäten erfassen & melden": "Uygunsuzluklara ilişkin önlemleri kaydet ve bildir",
     "Für diese Schicht liegt keine Checkliste vor.": "Bu vardiya için kontrol listesi yok.",
     "Die Checkliste ist vollständig.": "Kontrol listesi tamamlandı.",
     "Wer wird Kandidat": "Kim aday olur",
@@ -36293,6 +36296,7 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    "Maßnahmen zu Nichtkonformitäten erfassen & melden": "Rejestruj i zgłaszaj działania dotyczące niezgodności",
     "Für diese Schicht liegt keine Checkliste vor.": "Dla tej zmiany nie ma listy kontrolnej.",
     "Die Checkliste ist vollständig.": "Lista kontrolna jest kompletna.",
     "Wer wird Kandidat": "Kto zostaje kandydatem",
@@ -48390,6 +48394,7 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    "Maßnahmen zu Nichtkonformitäten erfassen & melden": "Înregistrează și raportează măsuri privind neconformitățile",
     "Für diese Schicht liegt keine Checkliste vor.": "Pentru această tură nu există listă de verificare.",
     "Die Checkliste ist vollständig.": "Lista de verificare este completă.",
     "Wer wird Kandidat": "Cine devine candidat",
