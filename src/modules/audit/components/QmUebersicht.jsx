@@ -89,6 +89,70 @@ export default function QmUebersicht({ welt = null, profil = "qm", onGehZu = nul
         </div>
         : (
           <>
+            {/* ============================================================
+                07.10.2026 · Q3 — LES TROIS PHASES DU CHANTIER, EN TÊTE.
+
+                ORDRE DE WILFRID : « son profil devrait etre orienté en trois
+                phase...preparation avant le baustelle ..le travail fait
+                pendant le baustelle et ce qui vient apres le baustelle » et
+                « le QM übersicht doit etre mieux optimiser ».
+
+                POURQUOI EN TÊTE, ET AU-DESSUS DES SIX ESPACES. Les six
+                espaces répondent à « de quoi s'agit-il » ; le
+                Qualitätsmanager, lui, travaille en répondant à « où en
+                est-on ». Le temps du chantier est la seule ossature qui dise
+                d'un fait s'il est encore évitable, s'il se constate
+                maintenant, ou s'il faut désormais le prouver. Les six
+                espaces restent dessous, entiers : la phase est une seconde
+                LECTURE des mêmes faits, jamais un second comptage, et le
+                banc Q2 vérifie que les deux sommes sont égales.
+
+                CHAQUE COLONNE MONTRE QUOI, PAS SEULEMENT COMBIEN. Un compte
+                seul oblige à chercher ; la colonne porte donc son fait le
+                plus grave, nommé, avec sa porte. Le reste se lit dessous.
+                ============================================================ */}
+            <ol className="qmu-phasen" data-anker="qm.phasen">
+              {lage.phasen.map((p, i) => (
+                <li key={p.code} className={`qmu-phase qmu-phase-${p.code}`}
+                  data-anker="qm.phase" data-phase={p.code}>
+                  <div className="qmu-phase-kopf">
+                    <span className="qmu-phase-n" aria-hidden="true">{i + 1}</span>
+                    <b className="qmu-phase-t">{tt(p.wort)}</b>
+                    <span className="qmu-z" data-anker="qm.phase.offen">{p.offen}</span>
+                  </div>
+                  <p className="qmu-phase-s">{tt(p.satz)}</p>
+                  {p.dringend
+                    ? <ul className="qmu-liste qmu-phase-top">
+                      <Fakt e={p.dringend} onGehZu={onGehZu} />
+                    </ul>
+                    : <p className="qmu-leer" data-anker="qm.phase.leer">
+                      {tt("Gelesen: in dieser Phase steht nichts offen.")}</p>}
+                  {p.raeume.length
+                    ? <div className="qmu-phase-raeume" data-anker="qm.phase.raeume">
+                      {p.raeume.map((r) => (
+                        <span key={r.code} className="qmu-phase-raum" data-raum={r.code}>
+                          {tt(r.wort)}
+                          <span className="qmu-z qmu-z-ruhig">{r.fakten.length}</span>
+                        </span>
+                      ))}
+                    </div>
+                    : null}
+                </li>
+              ))}
+            </ol>
+
+            {/* UN FAIT DONT LA RÈGLE NE NOMME AUCUNE COUCHE. Vide aujourd'hui.
+                Le montrer plutôt que de le ranger par défaut dans « avant » :
+                une règle neuve doit dire à quel moment du chantier elle vit. */}
+            {lage.ohnePhase.length
+              ? <section className="qmu-rest" data-anker="qm.ohne-phase">
+                <b className="qmu-rest-t">{tt("Fakten, deren Regel keine Phase nennt")}</b>
+                <ul className="qmu-liste">
+                  {lage.ohnePhase.map((e) => <Fakt key={e.id} e={e} onGehZu={onGehZu} />)}
+                </ul>
+              </section>
+              : null}
+
             {/* ② LES SIX ESPACES DU CONCEPT, DANS SON ORDRE. */}
             <ul className="qmu-raeume" data-anker="qm.raeume">
               {lage.raeume.map((r) => (

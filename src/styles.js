@@ -16874,4 +16874,60 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
  .kf-liste>*:not(.kf-item){grid-column:1/-1}
 }
 /* ---- fin LA LISTE DE LA MAISON, EN COLONNES ---- */
+
+/* ============================================================
+   07.10.2026 - Q3 · LES TROIS PHASES DU CHANTIER, EN TETE DE LA QM-UEBERSICHT.
+
+   Ordre de Wilfrid : « son profil devrait etre orienté en trois phase » et
+   « le QM übersicht doit etre mieux optimiser ».
+
+   LA BANDE EST UNE GRILLE QUI SE REPLIE SEULE. minmax(min(100%,300px),1fr) :
+   trois colonnes des que la place existe, deux ensuite, une sur un telephone,
+   et le min(100%,...) empeche la piste de depasser son conteneur sur un
+   ecran de 320 px - le defaut classique d un minmax fixe.
+
+   LE PLAFOND DE L ECRAN MONTE AVEC LA FENETRE, et c est la suite directe du
+   travail du matin sur le 21:9 du bureau. La classe .qmu etait bornee a
+   1 080 px :
+   trois colonnes y auraient 340 px chacune, moins que leur piste minimale,
+   et la bande serait retombee a une colonne sur l ecran meme ou Wilfrid
+   demande trois. Le plafond ne monte qu au-dessus de 1 500 px de fenetre, et
+   il reste un PLAFOND : sur un ecran ordinaire rien ne bouge, et la mesure
+   de lecture d un paragraphe (--lese) n est pas touchee, parce qu une
+   colonne large n est pas une raison d ecrire des lignes illisibles.
+
+   LA COLONNE PORTE SON FAIT LE PLUS GRAVE, et ce fait est un .qmu-f comme
+   les autres : meme robe, meme pastille, meme porte. Un second dessin pour
+   le meme objet apprendrait a l oeil qu il s agit d autre chose.
+
+   AUCUNE COULEUR EN DUR, AUCUN ACCENT GRAVE : styles.js est un GABARIT.
+   ============================================================ */
+.qmu-phasen{list-style:none;margin:0;padding:0;display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:var(--sp-3)}
+.qmu-phase{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;
+ padding:var(--sp-3);border:1px solid var(--linie);border-radius:var(--r-m);
+ background:var(--flaeche);box-shadow:var(--sh-1);border-top:3px solid var(--linie)}
+.qmu-phase-plan{border-top-color:var(--st-neutral)}
+.qmu-phase-befund{border-top-color:var(--st-warn)}
+.qmu-phase-beleg{border-top-color:var(--akzent-tx)}
+.qmu-phase-kopf{display:flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap;min-width:0}
+.qmu-phase-n{display:inline-flex;align-items:center;justify-content:center;
+ width:1.6em;height:1.6em;border-radius:var(--r-voll);flex:0 0 auto;
+ background:var(--flaeche-tief);color:var(--tx-muted);
+ font-size:var(--t-mikro);font-weight:var(--fw-zahl)}
+.qmu-phase-t{flex:1 1 min(100%,16ch);min-width:0;font-size:var(--t-kopf);
+ font-weight:var(--fw-stark);overflow-wrap:break-word}
+.qmu-phase-s{margin:0;font-size:var(--t-klein);color:var(--tx-muted);
+ max-width:var(--lese);overflow-wrap:break-word}
+.qmu-phase-raeume{display:flex;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
+.qmu-phase-raum{display:inline-flex;align-items:center;gap:var(--sp-1);min-width:0;
+ padding:2px var(--sp-2);border-radius:var(--r-voll);background:var(--flaeche-tief);
+ font-size:var(--t-mikro);color:var(--tx-muted);overflow-wrap:break-word}
+@media screen and (min-width:1500px){
+ .qmu{max-width:1680px}
+}
+@media screen and (min-width:1900px){
+ .qmu{max-width:2040px}
+}
+/* ---- fin LES TROIS PHASES DU CHANTIER ---- */
 `;

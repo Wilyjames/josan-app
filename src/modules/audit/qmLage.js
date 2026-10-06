@@ -26,7 +26,7 @@
 //  tel et il ne compte pas comme une tâche ouverte : il compte comme une
 //  source qui n'a pas répondu, et l'espace le dit avec ses mots.
 // ============================================================
-import { entscheidungenFuer, ENTSCHEIDUNG_REGELN, zielFuer } from "../../lib/entscheidungen.js";
+import { entscheidungenFuer, ENTSCHEIDUNG_REGELN, zielFuer, regelVon } from "../../lib/entscheidungen.js";
 import { ansichtenVon } from "../../lib/roles.js";
 
 /** Les six espaces fonctionnels du §8 du concept, dans son ordre, avec les
@@ -112,6 +112,60 @@ export function qmUngeordneteRegeln() {
     .filter((regel) => !RAUM_JE_REGEL.has(regel));
 }
 
+// ============================================================
+//  07.10.2026 · Q2 — LES TROIS PHASES DU CHANTIER.
+//
+//  ORDRE DE WILFRID : « Pour le controle qualité son profil devrait etre
+//  orienté en trois phase...preparation avant le baustelle ..le travail fait
+//  pendant le baustelle et ce qui vient apres le baustelle. »
+//
+//  RIEN N EST INVENTÉ ICI, ET C EST TOUT L INTÉRÊT. La maison connaît déjà
+//  ces trois couches, et elle les connaît depuis la provenance :
+//  `HERKUNFT_SCHICHTEN = ["plan", "befund", "beleg"]` (lib/herkunft.js), et
+//  CHAQUE règle de la file unique porte la sienne dans son champ `schicht`.
+//  « plan » est ce qui est prévu, « befund » ce qui est constaté, « beleg »
+//  ce qui se prouve. Ce sont mot pour mot l avant, le pendant et l après du
+//  chantier. La phase se lit donc sur le FAIT, par sa règle, et non sur
+//  l espace : un même espace porte des faits de deux phases, ce qui est
+//  fidèle au travail réel — « Abweichungen und Maßnahmen » contient un écart
+//  constaté sur place ET la preuve de sa correction, qui vient après.
+//
+//  CE QUE LE DÉCOUPAGE NE FAIT PAS. Il ne range pas les six espaces du §8 :
+//  ils restent entiers, au même endroit, et `raeume` ne change pas d une
+//  ligne. Les phases sont une SECONDE lecture des mêmes faits, jamais un
+//  second comptage — `offen` reste la somme des espaces, et la somme des
+//  phases lui est égale, ce que le banc vérifie.
+//
+//  UNE RÈGLE SANS COUCHE NE SE DEVINE PAS. Si `schicht` manque, le fait entre
+//  dans `ohnePhase` et l écran le montre à part. Deviner « plan » par défaut
+//  rangerait un inconnu parmi les faits mesurés, et ce serait la faute que
+//  cette maison traque depuis le n°450.
+// ============================================================
+/** Les trois phases, dans l ordre du chantier. Les codes sont ceux de la
+ *  provenance (`HERKUNFT_SCHICHTEN`) : une seule autorité pour les deux. */
+export const QM_PHASEN = Object.freeze([
+  {
+    code: "plan", wort: "Vor der Baustelle",
+    satz: "Was noch vermeidbar ist: Qualifikationen zum geplanten Tag, Unterweisung, Sicherungsplan, Material, freigegebene Vorlage.",
+  },
+  {
+    code: "befund", wort: "Auf der Baustelle",
+    satz: "Was sich nur vor Ort feststellen lässt und sich nachher nicht rekonstruieren lässt: Kontrolle, Feststellung, Abweichung.",
+  },
+  {
+    code: "beleg", wort: "Nach der Baustelle",
+    satz: "Was vor einem Dritten bestehen muss: Leistungsnachweis, Unterschrift, Wirksamkeit, Nachweis-Paket, Bericht.",
+  },
+]);
+
+/** La phase d un fait, lue chez le PRODUCTEUR de la règle. `null` quand la
+ *  règle n en nomme pas : un inconnu ne se range pas par défaut. */
+export function phaseVonRegel(regel) {
+  const r = regelVon(text(regel));
+  const s = text(r && r.schicht).toLowerCase();
+  return QM_PHASEN.some((p) => p.code === s) ? s : null;
+}
+
 /** La Lage du Qualitätsmanagement.
  *
  *  `welt` est le MÊME monde que celui de la file de décision : aucune source
@@ -180,8 +234,45 @@ export function qmLage(welt, { profil = "qm" } = {}) {
     };
   });
 
+  // ------------------------------------------------------------
+  //  Q2 — LA SECONDE LECTURE : les MÊMES faits, rangés par le temps du
+  //  chantier. On repart de `raeume` et non de `alle`, pour que les deux
+  //  lectures ne puissent pas diverger : un fait qui n'est dans aucun espace
+  //  n'est dans aucune phase non plus, et il reste dans `ausserhalb`, où il
+  //  était déjà. Les sources muettes ne sont pas réparties : « non mesuré »
+  //  n'a pas de phase, et lui en donner une le ferait passer pour une tâche.
+  // ------------------------------------------------------------
+  const ohnePhase = [];
+  const phasen = QM_PHASEN.map((p) => {
+    const inhalt = raeume
+      .map((r) => ({
+        code: r.code, wort: r.wort, aufgaben: r.aufgaben,
+        fakten: r.fakten.filter((e) => phaseVonRegel(e.regel) === p.code),
+      }))
+      .filter((r) => r.fakten.length);
+    const offen = inhalt.reduce((n, r) => n + r.fakten.length, 0);
+    return {
+      code: p.code, wort: p.wort, satz: p.satz,
+      raeume: inhalt,
+      offen,
+      // Le fait le plus grave de la phase, pour que l'écran montre QUOI et
+      // non seulement COMBIEN. `schwere` vient de la règle, comme partout.
+      dringend: inhalt.flatMap((r) => r.fakten)
+        .find((e) => e.schwere === "rot") || inhalt.flatMap((r) => r.fakten)[0] || null,
+    };
+  });
+  for (const r of raeume)
+    for (const e of r.fakten)
+      if (!phaseVonRegel(e.regel)) ohnePhase.push(e);
+
   return {
     raeume,
+    phasen,
+    // Les faits rangés dans un espace dont la règle ne nomme aucune couche.
+    // Vide aujourd'hui : les trente-trois règles en portent toutes une. Si
+    // une règle neuve arrivait sans la sienne, l'écran le dirait au lieu de
+    // la ranger au hasard.
+    ohnePhase,
     ausserhalb,
     ungeordnet: qmUngeordneteRegeln(),
     offen: raeume.reduce((n, r) => n + r.offen, 0),
