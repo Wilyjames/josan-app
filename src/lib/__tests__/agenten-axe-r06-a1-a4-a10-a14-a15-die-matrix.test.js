@@ -262,6 +262,12 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
       // profils ont par le socle ; clore part de la ou le dossier se lit.
       nichtkonformitaet_melden: ["postfach"],
       nichtkonformitaet_abschluss: ["postfach", "plan"],
+      // 07.10.2026, lot Q4 — TRAITER un ecart. Les memes deux ecrans que les
+      // deux domaines voisins, et pour la meme raison : le dossier se lit la
+      // ou il vit. L Einsatzleitung, qui entre par ce domaine, a « postfach »
+      // par le socle commun et « plan » par sa liste : la garde n155 est donc
+      // tenue pour elle sans qu une seule vue lui soit ouverte en plus.
+      nichtkonformitaet_massnahme: ["postfach", "plan"],
       // 01.10.2026, S3 — tenir le DOSSIER d'une Handlungskette (concept
       // « entreprise vivante » v1, §10 ; concept concret v1, §6). Le domaine ne
       // donne aucun droit sur les EFFETS : chaque etape passe par la porte de
@@ -546,7 +552,17 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // monte parce qu une regle juste que rien n appelait recoit son domaine,
     // ETROIT expres : la Geschaeftsfuehrung et l Administrator seuls, et il ne
     // se confond pas avec `dateien`.
-    expect(BEREICHE.length).toBe(48);
+    // 07.10.2026 (lot Q4) : quarante-neuf, + `nichtkonformitaet_massnahme`.
+    // Ordre de Wilfrid le meme jour : « Les abweichungen doivent etre
+    // egalement envoyer au Einsatzlleiter...il les recoit et les bearbeiten
+    // sous le controle du Qualitätsmanager. » Le quatrieme domaine du registre
+    // porte le MILIEU de la chaine — Sofortmassnahme, Massnahme avec son
+    // responsable et son delai, correction declaree faite — et rien d autre :
+    // ni l evaluation, ni la verification d efficacite, ni la cloture. C est
+    // la meme logique que les trois premiers, poussee d un cran : des actes
+    // qui n engagent pas la meme chose ne partagent pas un domaine.
+    expect(BEREICHE.length).toBe(49);
+    expect(BEREICHE).toContain("nichtkonformitaet_massnahme");
     expect(BEREICHE).toContain("dokument_archivieren");
     expect(BEREICHE).toContain("nichtkonformitaet_melden");
     expect(BEREICHE).toContain("nichtkonformitaet_abschluss");
@@ -633,10 +649,13 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // 01.10.2026 (fusions du jour) : quarante-six puis quarante-sept, avec
     // `nichtkonformitaet_melden`, `nichtkonformitaet_abschluss` (Q13, Q14) et
     // `dokument_archivieren` (decision 21-57 n°26), meme clause.
-    expect(audit.find((a) => a.profil === "master").schreibt).toBe(48);
-    // Les deux qui ecrivent PARTOUT sont donc a 47, et ce sont toujours les memes deux.
-    // 01.10.2026 : quarante-sept domaines, et la clause ne bouge pas d un mot.
-    expect(audit.filter((a) => a.schreibt === 48).map((a) => a.profil)).toEqual(["master", "chefin"]);
+    // 07.10.2026, lot Q4 : quarante-neuf depuis `nichtkonformitaet_massnahme`
+    // — traiter un ecart revient a qui commande le chantier. Ordre de Wilfrid
+    // du jour : « il les recoit et les bearbeiten sous le controle du
+    // Qualitätsmanager. »
+    expect(audit.find((a) => a.profil === "master").schreibt).toBe(49);
+    // Les deux qui ecrivent PARTOUT sont donc a 49, et ce sont toujours les memes deux.
+    expect(audit.filter((a) => a.schreibt === 49).map((a) => a.profil)).toEqual(["master", "chefin"]);
     // …et personne d autre ne s en approche : le troisieme au classement reste
     // loin derriere,  ne lui ayant valu qu UN domaine de plus.
     // 29.09.2026, update 17 : le Teamleiter passe de vingt-deux a vingt-trois
@@ -690,7 +709,13 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // 02.10.2026 (fusion de S6) : quarante-huit, deux tiers = 32. `erfahrung`
     // va au Teamleiter (« Le Teamleiter ecrit alors une lecon ») : le troisieme
     // passe a trente et un, et la borne suit le don, comme toujours ici.
-    expect(dritter).toBeLessThan(32);
+    // 07.10.2026 (lot Q4) : quarante-neuf, deux tiers = 32,67.
+    // `nichtkonformitaet_massnahme` va au Teamleiter comme les trois autres
+    // domaines du registre, et a l Einsatzleitung qui commande le chantier :
+    // le troisieme passe a trente-deux, et la borne absolue suit le don. La
+    // PROPORTION, elle, ne bouge toujours pas — 32 reste sous 32,67 — et
+    // c est elle qui garde vraiment la clause (83).
+    expect(dritter).toBeLessThan(33);
     // La clause ecrite en PROPORTION, pour qu elle ne se relache plus a chaque
     // domaine neuf : le troisieme reste sous les deux tiers du premier.
     expect(dritter, "le troisieme reste loin derriere les deux qui ecrivent partout")

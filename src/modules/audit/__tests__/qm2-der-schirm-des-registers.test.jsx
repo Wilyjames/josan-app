@@ -71,15 +71,21 @@ afterEach(() => { setVerlaufAkteur(null); setDemo(false); });
 
 // ------------------------------------------------------------ étage UNIT
 describe("QM2 · UNIT — l'écran ne tient aucune vérité à lui", () => {
-  it("① il ne recopie AUCUNE liste de profils : il nomme trois domaines", () => {
+  it("① il ne recopie AUCUNE liste de profils : il nomme quatre domaines", () => {
     // Une liste recopiée dans un écran diverge de la matrice au premier
     // changement, et c'est la leçon que la maison a payée avec KOORD_ROLLEN.
     for (const profil of Object.keys(DISPO_ALLOW)) {
       expect(SOURCE, `le profil « ${profil} » est écrit en dur dans l'écran`)
         .not.toMatch(new RegExp(`["']${profil}["']`));
     }
+    // 07.10.2026, lot Q4 : un quatrième, `nichtkonformitaet_massnahme`. Il
+    // porte le MILIEU de la chaîne — la mesure immédiate, la mesure avec son
+    // responsable et son délai, la correction déclarée faite — et il est
+    // ouvert à l'Einsatzleitung, qui commande le chantier. Ni l'évaluation,
+    // ni la vérification d'efficacité, ni la clôture ne bougent.
     expect(Object.values(NK_BEREICH).sort()).toEqual([
-      "nichtkonformitaet", "nichtkonformitaet_abschluss", "nichtkonformitaet_melden",
+      "nichtkonformitaet", "nichtkonformitaet_abschluss",
+      "nichtkonformitaet_massnahme", "nichtkonformitaet_melden",
     ]);
     for (const b of Object.values(NK_BEREICH)) {
       expect(SCHREIB_BEREICHE[b], `le domaine « ${b} » n'est pas dans la matrice`).toBeTruthy();

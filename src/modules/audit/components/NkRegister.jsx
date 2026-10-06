@@ -352,7 +352,7 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
               {!m.gemeldetAm && !geschlossen
                 ? <Geste anker="nk.geste.korrektur" wort="Erledigt melden"
                   titel={tt("Melden, dass diese Maßnahme durchgeführt wurde. Das schließt das Dossier nicht.")}
-                  bereich={NK_BEREICH.bearbeiten} drole={drole} schreibRechte={schreibRechte} busy={busy}
+                  bereich={NK_BEREICH.massnahme} drole={drole} schreibRechte={schreibRechte} busy={busy}
                   onClick={() => onPanel({ geste: "korrektur", massnahmeId: m.id })} />
                 : null}
               {!geschlossen
@@ -376,7 +376,7 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
         {!geschlossen && !n.sofortmassnahme
           ? <Geste anker="nk.geste.sofort" wort="Sofortmaßnahme"
             titel={tt("Was wurde sofort getan, um den Zustand zu beenden?")}
-            bereich={NK_BEREICH.bearbeiten} drole={drole} schreibRechte={schreibRechte} busy={busy}
+            bereich={NK_BEREICH.massnahme} drole={drole} schreibRechte={schreibRechte} busy={busy}
             onClick={p("sofort")} />
           : null}
         {!geschlossen
@@ -388,7 +388,7 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
         {!geschlossen
           ? <Geste anker="nk.geste.massnahme" wort="Maßnahme hinzufügen"
             titel={tt("Eine Korrektur oder Vorbeugung mit verantwortlicher Person und Frist.")}
-            bereich={NK_BEREICH.bearbeiten} drole={drole} schreibRechte={schreibRechte} busy={busy}
+            bereich={NK_BEREICH.massnahme} drole={drole} schreibRechte={schreibRechte} busy={busy}
             onClick={p("massnahme")} />
           : null}
         {!geschlossen && !n.wirksamkeit && !offeneMassnahmen.length && massnahmen.length

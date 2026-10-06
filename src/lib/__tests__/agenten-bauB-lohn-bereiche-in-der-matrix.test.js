@@ -240,7 +240,15 @@ describe("④ AUCUN domaine preexistant n'a bouge d'un profil", () => {
       "dix-sept d'hier + les deux de C5 + `lohn` + `anschlaege` (S72) + `berichte_lesen` + `dokumentation` + les douze du 17.09 + `entscheidung_vorschlag` (23.09) + `tankbeleg_zuordnung` (24.09) + `ln_anforderung` (24.09) + `zeitbefund` (29.09) + `akte` (29.09, Wortlaut 243) + `dokument-senden` (30.09, Wortlaut 251) + `qm_freigabe` (30.09, Wortlaut 270) + `nichtkonformitaet` (S5) et `kette` (S3) + `dokument_archivieren`, `nichtkonformitaet_melden`, `nichtkonformitaet_abschluss`, les cinq du 01.10")
       // 02.10.2026 (S6, fusion de fd2c8a05) : + `erfahrung`, un domaine NEUF ;
       // aucun domaine preexistant n a change de profil.
-      .toBe(Object.keys(AVANT).length + NEU.length + 3 + 12 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 3 + 1);
+      // 07.10.2026 (lot Q4) : + `nichtkonformitaet_massnahme`, un domaine NEUF.
+      // UN domaine preexistant change de liste ce jour-la, et il faut le dire
+      // plutot que le glisser : `berichte_lesen` gagne « qm ». Ce n est pas un
+      // elargissement de confort — la vue `berichte` s ouvre au
+      // Qualitätsmanager dans le meme lot, et GfCockpit demande ce droit pour
+      // montrer les rapports : sans lui l ecran s ouvrirait vide. La boucle
+      // ci-dessus compare les listes PREEXISTANTES ; celle de `berichte_lesen`
+      // y est donc attendue avec son profil de plus.
+      .toBe(Object.keys(AVANT).length + NEU.length + 3 + 12 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 3 + 1 + 1);
   });
 
   it("et rien du reste de la matrice n'a bouge : accueils et vues intacts", () => {

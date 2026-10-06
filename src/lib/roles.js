@@ -493,11 +493,50 @@ export const DISPO_ALLOW={
  //  `entscheidungen` est la file elle-meme, celle que la clause 287 lui donne.
  //  Elle reste UNE file : ni seconde table, ni seconde liste de droits.
  // ------------------------------------------------------------
+ // ------------------------------------------------------------
+ //  07.10.2026 · Q1 — LES SIX VUES QUE LE CONCEPT LUI DONNAIT ET QUE PERSONNE
+ //  N AVAIT OUVERTES. Wilfrid : « il doit avoir l acces egalement a document
+ //  & scheine ». La mesure du jour dit que le manque est plus large, et d ou
+ //  il vient : le §12 du concept du 30.09 range ces vues aux rangs 3, 5, 6, 8
+ //  et 9, et la liste cablee par QM1 s est arretee avant.
+ //
+ //  CE QUE CHACUNE REPARE, en une ligne, parce qu une vue ouverte sans motif
+ //  est une vue qu on refermera au hasard :
+ //  `dokumente`    les Scheine eux-memes. Sans elle il VOIT qu une piece
+ //                 manque et ne peut pas regarder la piece.
+ //  `schulungen`   les Unterweisungen et Fortbildungen. C est la source du
+ //                 delai de dix-huit mois de la Gleissicherung : une
+ //                 qualification de Sicherungsueberwacher meurt de son
+ //                 silence, pas de la date imprimee sur son papier.
+ //  `durchfuehrung` le CONSTATE. Le §9 du concept interdit de confondre
+ //                 prevu, constate et confirme ; il n avait que deux des trois.
+ //  `berichte`     son Qualitatsbericht a la Geschaeftsfuehrung est son
+ //                 Aufgabe 8, et l ecran ou les rapports montent lui manquait.
+ //  `verlauf`      l analyse de cause (Aufgabe 7) et la tracabilite de ses
+ //                 propres acces.
+ //  `psakleidung`  l EH&S qu un audit de la Deutsche Bahn regarde, et qui se
+ //                 prouve par une remise signee.
+ //
+ //  TOUTES EN LECTURE, ET C EST LA GARDE. Ouvrir une vue n ouvre aucun droit
+ //  d ecriture : la matrice reste celle du §11, `qm_freigabe`,
+ //  `nichtkonformitaet` et `akte`, plus la Massnahme du lot Q4. Un ecran se
+ //  demande a DISPO_ALLOW, un acte se demande a `darfSchreiben`, et les deux
+ //  questions ne se repondent jamais l une par l autre.
+ //
+ //  CE QUI RESTE FERME, et pourquoi, pour que personne ne le rouvre par
+ //  symetrie : `medizinisch` (clause 286 ⑨, le masque du medical s applique a
+ //  lui), `diagnose` (exclusif a l Administrator), `stamm` (il porte le
+ //  reglage des droits), et la paie. `lohnauto` et `loehne` sont dans sa
+ //  liste depuis QM1 parce qu ils portent la REGLE de taux et non le salaire
+ //  d une personne : rien ne change la.
+ // ------------------------------------------------------------
  qm:["qmcockpit","postfach",...STATS_BASE.filter((v)=>v!=="postfach"),"projekte",
      "entscheidungen",
-     "ln","bestaetigungen",
+     "ln","bestaetigungen","durchfuehrung",
+     "dokumente","schulungen","psakleidung",
      "material","fzliste","unterkunft","fahrgemeinschaft","fuel",
      "lohnauto","loehne",
+     "berichte","verlauf",
      "msgs","todos","konto","showroom"]};
 
 // ------------------------------------------------------------
@@ -1359,7 +1398,14 @@ export const SCHREIB_BEREICHE = {
   //  `unentziehbar("berichte_lesen")` protege du coup master + chefin +
   //  teamleiter (Q9).
   // ------------------------------------------------------------
-  berichte_lesen: { label: "Berichte lesen", standard: ["master", "chefin", "teamleiter"] },
+  // 07.10.2026 · Q1 — « qm » entre, et c est le seul domaine de LECTURE que ce
+  // lot touche. Ouvrir la vue `berichte` sans lui aurait donne au
+  // Qualitätsmanager un ecran qui s ouvre et ne montre rien : GfCockpit
+  // demande `berichte_lesen` pour afficher les rapports. Or son Aufgabe 8 est
+  // justement le Qualitatsbericht a la Geschaeftsfuehrung, et le §11 du
+  // concept nomme « les Berichte » dans ce qu il lit. Un ecran livre sans son
+  // droit est la faute jumelle de l ecran livre sans hote.
+  berichte_lesen: { label: "Berichte lesen", standard: ["master", "chefin", "teamleiter", "qm"] },
   // ------------------------------------------------------------
   //  11.09.2026 · ORDRE DE WILFRID — « CHAQUE Abteilung doit pouvoir
   //  télécharger une documentation de tout ce qui se fait dans son
@@ -1542,6 +1588,25 @@ export const SCHREIB_BEREICHE = {
   nichtkonformitaet_melden: { label: "Nichtkonformität melden", standard: ALLE_PROFILE },
   nichtkonformitaet: { label: "Nichtkonformitäten bewerten & Maßnahmen (QM-Register)",
     standard: ["master", "chefin", "teamleiter", "qm"] },
+  // ------------------------------------------------------------
+  //  07.10.2026 · Q4 — LE TRAITEMENT D UN ECART REVIENT A QUI COMMANDE LE
+  //  CHANTIER. Wilfrid : « Les abweichungen doivent etre egalement envoyer au
+  //  Einsatzlleiter...il les recoit et les bearbeiten sous le controle du
+  //  Qualitätsmanager. »
+  //
+  //  CE DOMAINE NE PORTE QUE LE MILIEU DE LA CHAINE : la Sofortmassnahme, la
+  //  Massnahme avec son responsable et son delai, et la declaration que la
+  //  correction est faite. Il NE porte ni l evaluation (gravite, wesentlich,
+  //  les cinq pourquoi), ni la verification d efficacite, ni la cloture. Un
+  //  Einsatzleiter traite donc un ecart et ne le juge pas — « sous le
+  //  controle du Qualitätsmanager », mot pour mot.
+  //
+  //  LES QUATRE QUI L AVAIENT DEJA LE GARDENT : qui peut evaluer peut
+  //  evidemment traiter, et les separer ici obligerait la Geschaeftsfuehrung
+  //  a se donner un second droit pour un acte plus petit.
+  // ------------------------------------------------------------
+  nichtkonformitaet_massnahme: { label: "Maßnahmen zu Nichtkonformitäten erfassen & melden",
+    standard: ["master", "chefin", "teamleiter", "qm", "einsatzleiter"] },
   nichtkonformitaet_abschluss: { label: "Nichtkonformität abschließen",
     standard: ["master", "chefin", "teamleiter"] },
   // ------------------------------------------------------------

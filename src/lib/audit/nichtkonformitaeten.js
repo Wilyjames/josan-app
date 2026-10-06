@@ -247,6 +247,22 @@ export function nkQuellen(alle, { jetzt = null } = {}) {
 export function nkSichtbarFuer(alle, { drole = "", person = null, schreibRechte = null } = {}) {
   const liste0 = liste(alle);
   if (darfSchreiben("nichtkonformitaet", txt(drole), schreibRechte)) return liste0;
+  // ------------------------------------------------------------
+  //  07.10.2026 · Q4 — QUI DOIT TRAITER DOIT VOIR, SINON LA BOUCLE EST MORTE.
+  //
+  //  Le domaine `nichtkonformitaet_massnahme` donne à l'Einsatzleitung le
+  //  droit de poser une mesure et de déclarer la correction faite. Sans cette
+  //  ligne, elle ne verrait que les écarts qu'elle a signalés ELLE-MÊME :
+  //  l'écart que le Qualitätsmanager lui adresse resterait invisible, la
+  //  cloche mènerait à un dossier vide, et l'ordre du 07.10 — « il les reçoit
+  //  et les bearbeiten » — serait tenu dans la matrice et faux à l'écran.
+  //
+  //  Le nom du domaine est écrit ici EN TOUTES LETTRES, et pas importé de
+  //  `modules/audit/rechte.js` : la couche `lib` ne dépend d'aucun module, et
+  //  l'inverse la rendrait inchargeable hors de l'app. Le banc de ce lot
+  //  compare les deux écritures pour qu'elles ne divergent jamais.
+  // ------------------------------------------------------------
+  if (darfSchreiben("nichtkonformitaet_massnahme", txt(drole), schreibRechte)) return liste0;
   // 01.10.2026 · QM2 — ON DEMANDE QUI C'EST À CELUI QUI SAIT RÉPONDRE.
   //
   //  MESURÉ dès que la porte fut posée : l'hôte passe `{ name: "…" }`, parce
@@ -318,8 +334,16 @@ async function spure(e) {
  *  CE N'EST PAS UNE CLOCHE DE PLUS. C'est le MÊME lot avec un destinataire de
  *  plus : `melde` parcourt cette liste une seule fois, l'identifiant reste
  *  déterministe et porte le destinataire (`<id>:<profil>`), et celui qui AGIT
- *  ne se prévient pas lui-même. Personne ne sonne deux fois. */
-export const NK_MELDEN_AN = Object.freeze(["teamleiter", "chefin", "qm"]);
+ *  ne se prévient pas lui-même. Personne ne sonne deux fois.
+ *
+ *  07.10.2026 · Q4 — L'EINSATZLEITUNG ENTRE, ET C'EST L'ORDRE MÊME DE WILFRID :
+ *  « Les abweichungen doivent etre egalement envoyer au Einsatzlleiter ». Elle
+ *  est désormais celle qui TRAITE (`nichtkonformitaet_massnahme`) : une cloche
+ *  qui ne l'atteindrait pas lui demanderait de deviner qu'un écart l'attend.
+ *  Le mécanisme ne change pas d'un mot — un destinataire de plus dans la même
+ *  liste, le même lot, le même identifiant déterministe, et celui qui agit ne
+ *  se prévient toujours pas lui-même. */
+export const NK_MELDEN_AN = Object.freeze(["teamleiter", "chefin", "qm", "einsatzleiter"]);
 
 /** L'écran où une cloche du registre atterrit.
  *

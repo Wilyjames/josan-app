@@ -26,11 +26,45 @@
 //  parmi ses sept origines ; ÉVALUER ET MESURER est la matière du
 //  Qualitätsmanagement ; CLORE reste aux trois décideurs, parce que clore est
 //  une décision et que le Qualitätsmanagement ne donne pas d'ordre.
+//
+//  ============================================================
+//  07.10.2026 · Q4 — UN QUATRIÈME, ET IL ÉTAIT LA PIÈCE MANQUANTE.
+//
+//  Wilfrid : « Les abweichungen doivent etre egalement envoyer au
+//  Einsatzlleiter...il les recoit et les bearbeiten sous le controle du
+//  Qualitätsmanager. »
+//
+//  CE QUI MANQUAIT, MESURÉ. L'Einsatzleitung recevait le fait et ne pouvait
+//  rien en faire : elle n'a que `nichtkonformitaet_melden`, le droit de
+//  SIGNALER. Tout le traitement — la mesure, sa déclaration — vivait sous
+//  `nichtkonformitaet`, qui ne nomme que master, chefin, teamleiter et qm.
+//  Elle lisait donc un écart sur son chantier sans la moindre porte, et le
+//  Qualitätsmanager se retrouvait à porter une correction qui n'est pas la
+//  sienne — contre le §1 de son concept, « le service compétent définit et
+//  réalise la réponse métier », et contre la clause 287, « il propose, il
+//  n'ordonne pas ».
+//
+//  TROIS ACTES, TROIS MAINS, et le quatrième domaine ne porte que le milieu :
+//  CONSTATER et qualifier (gravité, wesentlich, les cinq pourquoi) restent au
+//  Qualitätsmanagement sous `nichtkonformitaet` ; TRAITER — poser la mesure
+//  immédiate, décrire la mesure avec son responsable et son délai, déclarer
+//  la correction faite — passe sous `nichtkonformitaet_massnahme`, que
+//  l'Einsatzleitung reçoit ; ACCEPTER, c'est-à-dire vérifier l'efficacité,
+//  revient au Qualitätsmanagement, et c'est exactement le « sous le contrôle
+//  du Qualitätsmanager » de l'ordre. CLORE ne bouge pas.
+//
+//  POURQUOI UN DOMAINE NEUF ET NON L'ÉLARGISSEMENT DE `nichtkonformitaet` :
+//  élargir aurait donné d'un seul coup l'évaluation et la vérification, donc
+//  permis à celui qui déclare une correction de la juger lui-même. Le
+//  registre signale déjà ce cas au lieu de l'interdire (les quatre yeux de
+//  `wirksamkeitPruefen`), et c'est bien ; mais l'ouvrir en grand par
+//  commodité le rendrait ordinaire.
 // ============================================================
 
-/** Les trois domaines de la matrice, nommés une fois pour tout le module. */
+/** Les quatre domaines de la matrice, nommés une fois pour tout le module. */
 export const NK_BEREICH = Object.freeze({
   melden: "nichtkonformitaet_melden",
   bearbeiten: "nichtkonformitaet",
+  massnahme: "nichtkonformitaet_massnahme",
   abschluss: "nichtkonformitaet_abschluss",
 });

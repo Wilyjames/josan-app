@@ -163,9 +163,15 @@ describe("⑧ aucun espace du concept ne reste hors de portée du Qualitätsmana
   //  poser une vue de repli fabriquerait une ancre, donc un geste qui ne mène
   //  nulle part. Ouvrir un écran de lecture pour lui est une décision de
   //  Wilfrid ; le jour où elle sera prise, cette liste se videra.
-  const HORS_DE_PORTEE = Object.freeze({
-    bericht_kritisch: "aucune ancre de lecture d un rapport hors de `berichte` et `koord`",
-  });
+  //  07.10.2026 — LA LISTE S'EST VIDÉE, ET C'EST CE PARAGRAPHE QUI L'AVAIT
+  //  ANNONCÉ : « Ouvrir un écran de lecture pour lui est une décision de
+  //  Wilfrid ; le jour où elle sera prise, cette liste se videra. » Elle a été
+  //  prise le 07.10 : le lot Q1 ouvre `berichte` au Qualitätsmanagement, avec
+  //  le droit `berichte_lesen` qui va avec, parce que son Aufgabe 8 est le
+  //  Qualitätsbericht à la Geschäftsführung. `bericht_kritisch` arrive donc
+  //  sur une vue qu'il a, et plus un seul fait de ses six espaces ne tombe
+  //  hors de sa portée.
+  const HORS_DE_PORTEE = Object.freeze({});
 
   it("chaque règle de ses espaces arrive sur une vue que la matrice lui donne", () => {
     const vues = new Set(ansichtenVon("qm"));
@@ -179,11 +185,18 @@ describe("⑧ aucun espace du concept ne reste hors de portée du Qualitätsmana
     expect(perdues, `règle(s) hors de sa portée : ${perdues.join(", ")}`).toEqual([]);
   });
 
-  it("et la seule règle nommée hors de portée l est VRAIMENT — sinon la liste ment", () => {
+  it("et toute règle qui y serait encore nommée l est VRAIMENT — sinon la liste ment", () => {
     const vues = new Set(ansichtenVon("qm"));
     for (const [regel, motif] of Object.entries(HORS_DE_PORTEE))
       expect(vues.has(zielFuer(regel, "qm")),
         `« ${regel} » est désormais à sa portée : retirer la ligne (${motif})`).toBe(false);
+    // 07.10.2026 : elle est vide, et il faut le DIRE plutôt que de laisser une
+    // boucle sur rien passer pour une preuve. Une liste vide sans cette ligne
+    // serait un vert qui ne mesure aucun monde.
+    expect(Object.keys(HORS_DE_PORTEE),
+      "plus aucun fait des six espaces ne tombe hors de la portée du Qualitätsmanagement").toEqual([]);
+    // Et le fait qui en sort arrive bien quelque part qu'il voit.
+    expect(vues.has(zielFuer("bericht_kritisch", "qm"))).toBe(true);
   });
 
   it("le fait garde son IDENTIFIANT : c'est une adresse qui change, pas un second fait", () => {
