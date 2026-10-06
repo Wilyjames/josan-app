@@ -24,6 +24,8 @@
 import { dokumentFeld } from "../objekt.js";
 import { materialSorte, MAT_SORTE } from "../../checkliste.js";
 import { stift, GEDAEMPFT, zeitBerlin, unterschriftenNachZone } from "./werkzeug.js";
+// 06.10.2026 — où se pose chaque trait : la MÊME table que l'écran lit.
+import { UNTERSCHRIFT_FELDER } from "./unterschriftFelder.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 const norm = (v) => txt(v).toLowerCase().replace(/\s+/g, "");
@@ -156,7 +158,7 @@ async function unterschriften(s, D) {
     if (!u) continue;   // une zone ouverte reste vide, et se signe sur le papier
     s.zelle(`unterschrift.${z.id}.name`, u.name, { x: z.nameX, y: 131.5, max: 84, size: 7.5, min: 5 });
     s.zelle(`unterschrift.${z.id}.datum`, zeitBerlin(u.zeit), { x: z.x, y: 118.5, max: 84, size: 7.5, min: 5 });
-    await s.bild(`unterschrift.${z.id}.bild`, u.bild, { x: z.x, y: 106, w: 84, h: 11 });
+    await s.bild(`unterschrift.${z.id}.bild`, u.bild, UNTERSCHRIFT_FELDER.checkliste[z.id]);
   }
 }
 

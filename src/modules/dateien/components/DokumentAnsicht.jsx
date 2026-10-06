@@ -98,7 +98,7 @@ import LnwBearbeiten from "../../ln/components/LnwBearbeiten.jsx";
 // 06.10.2026 — la signature se pose SUR la feuille de l'original : le composant
 // commun (il porte lui-même `SignaturPad`) et la table des cases, sans dépendance.
 import VorlageUnterschrift from "../../../components/VorlageUnterschrift.jsx";
-import { unterschriftFeld } from "../../../lib/dokument/original/unterschriftFelder.js";
+import { unterschriftFeld, feldSeitenIndex } from "../../../lib/dokument/original/unterschriftFelder.js";
 // L5 · 01.10.2026 — le libellé du geste du mode client, écrit une fois.
 import { KUNDENMODUS_GESTE } from "../../../lib/dokument/kundenmodus.js";
 // L6 · 01.10.2026 — la phrase du geste pris sans réseau (concept LN digital §8).
@@ -1249,7 +1249,9 @@ export default function DokumentAnsicht({
                           Sans feuille chargée, ou pour un modèle dont les cases ne
                           sont pas relevées, le pad seul, comme avant. */}
                       <VorlageUnterschrift
-                        seite={ansicht && Array.isArray(ansicht.seiten) && ansicht.seiten.length ? ansicht.seiten[0] : null}
+                        // La page qui PORTE la case : la Baustellenkontrolle signe sur sa page 2.
+                        seite={ansicht && Array.isArray(ansicht.seiten) && ansicht.seiten.length
+                          ? (ansicht.seiten[feldSeitenIndex(unterschriftFeld(d.vorlage, z.id))] || null) : null}
                         feld={unterschriftFeld(d.vorlage, z.id)} label={z.label} bild={zeichnen.bild}
                         onChange={(bild) => setZeichnen((alt) => (alt ? { ...alt, bild } : alt))} />
                       <div className="dka-pad-akt">

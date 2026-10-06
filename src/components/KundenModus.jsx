@@ -48,7 +48,7 @@ import { GERAET_DES_SAKRA } from "../lib/dokument/unterschrift.js";
 // 02.10.2026 — la signature se pose SUR la feuille, à la place de la case :
 // le composant commun, et la table des cases (sans dépendance, voir son en-tête).
 import VorlageUnterschrift from "./VorlageUnterschrift.jsx";
-import { unterschriftFeld } from "../lib/dokument/original/unterschriftFelder.js";
+import { unterschriftFeld, feldSeitenIndex } from "../lib/dokument/original/unterschriftFelder.js";
 
 /** Décision 31 — la consigne de la Blockschrift, mot pour mot celle que la
  *  fenêtre 4 pose à côté du champ de DokumentAnsicht. Elle dit aussi qu'elle
@@ -225,7 +225,8 @@ export default function KundenModus({
   // dont les emplacements ne sont pas encore relevés), `VorlageUnterschrift`
   // rend le pad seul : rien ne régresse.
   const feld = unterschriftFeld(dokument.vorlage, zone.id);
-  const seite = Array.isArray(seiten) && seiten.length ? seiten[0] : null;
+  // La page qui PORTE la case : la Baustellenkontrolle signe sur sa page 2.
+  const seite = Array.isArray(seiten) && seiten.length ? (seiten[feldSeitenIndex(feld)] || null) : null;
 
   const ansehen = async () => {
     if (laeuft || typeof onAnsehen !== "function") return;

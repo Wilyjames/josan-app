@@ -24,7 +24,12 @@
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import { feldInProzent } from "../../components/VorlageUnterschrift.jsx";
-import { UNTERSCHRIFT_FELDER, unterschriftFeld, lnwArt } from "../dokument/original/unterschriftFelder.js";
+import {
+  UNTERSCHRIFT_FELDER, unterschriftFeld, lnwArt, vorlageArt, feldSeitenIndex,
+  CHECKLISTE_VORLAGE_ID, KONTROLLE_VORLAGE_ID,
+} from "../dokument/original/unterschriftFelder.js";
+import { CHECKLISTE_VORLAGE } from "../checkliste.js";
+import { KONTROLLE_VORLAGE_ID as KONTROLLE_ECHT } from "../kontrolle.js";
 import { darfZoneUnterschreiben } from "../dokument/unterschrift.js";
 import { offenePflicht, D_FREIGABE, D_FREIGABE_ZURUECK, letzteFreigabe } from "../dokument/objekt.js";
 
@@ -65,7 +70,9 @@ describe("Z7 · la case sur la feuille", () => {
     expect(feldInProzent(null, { x: 1, y: 1, w: 1, h: 1 })).toBeNull();
     expect(feldInProzent({ pdfBreite: 800, pdfHoehe: 600 }, null)).toBeNull();
     expect(feldInProzent({ bild: "x" }, { x: 1, y: 1, w: 1, h: 1 }), "une feuille sans taille en points").toBeNull();
-    expect(unterschriftFeld("baustellen-checkliste", "sa"), "modèle sans emplacements relevés").toBeNull();
+    // La Checkliste a reçu ses cases le 06.10 (⑪) : l'exemple du modèle sans
+    // emplacements relevés est désormais un modèle que la maison ne connaît pas.
+    expect(unterschriftFeld("unbekanntes-modell", "sa"), "modèle sans emplacements relevés").toBeNull();
     expect(lnwArt("LNW-FSG"), "FSG partage la feuille de FWD").toBe("fwd");
     expect(unterschriftFeld("LNW-INFRAGO", "auftraggeber")).toEqual({ x: 683, y: 479, w: 124, h: 23 });
   });
@@ -75,6 +82,44 @@ describe("Z7 · la case sur la feuille", () => {
     expect(src).toMatch(/<VorlageUnterschrift /);
     expect(src).toMatch(/unterschriftFeld\(dokument\.vorlage, zone\.id\)/);
     expect(src, "plus de pad posé à côté de la feuille").not.toMatch(/<SignaturPad /);
+  });
+
+  it("⑪ Checklisten et Baustellenkontrolle : les rectangles que les PDF peignaient", () => {
+    // 06.10.2026 — « de même pour les Checklisten et la Baustellenkontrolle ».
+    // TÉMOIN : ce sont EXACTEMENT les rectangles des appels `s.bild` d'avant.
+    expect(UNTERSCHRIFT_FELDER.checkliste.einsatzleitung).toEqual({ x: 95, y: 106, w: 84, h: 11 });
+    expect(UNTERSCHRIFT_FELDER.checkliste.sa).toEqual({ x: 265, y: 106, w: 84, h: 11 });
+    expect(UNTERSCHRIFT_FELDER.checkliste.lagerist).toEqual({ x: 435, y: 106, w: 84, h: 11 });
+    // La Kontrolle : `y - 8` sur SIGNATUR = { kontrolleur: 151, sa: 125 }.
+    expect(UNTERSCHRIFT_FELDER.kontrolle.kontrolleur).toEqual({ x: 222, y: 143, w: 150, h: 21, seite: 2 });
+    expect(UNTERSCHRIFT_FELDER.kontrolle.sa).toEqual({ x: 222, y: 117, w: 150, h: 21, seite: 2 });
+  });
+
+  it("⑫ les deux originaux lisent la table, plus aucun rectangle de trait en dur", () => {
+    for (const p of ["../dokument/original/checkliste.js", "../dokument/original/kontrolle.js"]) {
+      const src = lies(p);
+      const traits = [...src.matchAll(/\.bild\(`unterschrift\.[^`]+\.bild`,[^)]*\)/g)].map((m) => m[0]);
+      expect(traits.length, p + " ne peint plus de trait").toBeGreaterThan(0);
+      for (const t of traits) expect(t, p).toMatch(/UNTERSCHRIFT_FELDER\./);
+    }
+  });
+
+  it("⑬ les identifiants recopiés restent ceux de leurs modules", () => {
+    expect(CHECKLISTE_VORLAGE_ID).toBe(CHECKLISTE_VORLAGE);
+    expect(KONTROLLE_VORLAGE_ID).toBe(KONTROLLE_ECHT);
+    expect(vorlageArt(CHECKLISTE_VORLAGE)).toBe("checkliste");
+    expect(vorlageArt(KONTROLLE_ECHT)).toBe("kontrolle");
+    expect(unterschriftFeld(CHECKLISTE_VORLAGE, "sa")).toEqual({ x: 265, y: 106, w: 84, h: 11 });
+  });
+
+  it("⑭ la Kontrolle signe sur sa page 2, les autres sur la page 1", () => {
+    expect(feldSeitenIndex(unterschriftFeld(KONTROLLE_ECHT, "kontrolleur"))).toBe(1);
+    expect(feldSeitenIndex(unterschriftFeld(CHECKLISTE_VORLAGE, "sa"))).toBe(0);
+    expect(feldSeitenIndex(unterschriftFeld("LNW-INFRAGO", "auftraggeber"))).toBe(0);
+    expect(feldSeitenIndex(null), "sans case, la page 1").toBe(0);
+    for (const p of ["../../components/KundenModus.jsx", "../../modules/dateien/components/DokumentAnsicht.jsx"]) {
+      expect(lies(p), p + " prend la page de la case").toMatch(/feldSeitenIndex\(/);
+    }
   });
 
   it("⑥ bis — la Sakra aussi : l'écran de document signe sur la feuille", () => {

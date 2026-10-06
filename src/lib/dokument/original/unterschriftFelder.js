@@ -19,6 +19,9 @@
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
+//  `seite` : la page du document qui porte la case, comptée à partir de 1.
+//  ABSENTE, c'est la page 1. La Baustellenkontrolle signe sur sa page 2 : sans
+//  ce numéro, l'écran aurait posé la case sur la mauvaise feuille.
 export const UNTERSCHRIFT_FELDER = Object.freeze({
   infrago: Object.freeze({
     sakra: Object.freeze({ x: 546, y: 479, w: 126, h: 23 }),
@@ -27,6 +30,20 @@ export const UNTERSCHRIFT_FELDER = Object.freeze({
   fwd: Object.freeze({
     auftraggeber: Object.freeze({ x: 690, y: 448.5, w: 41, h: 17 }),
     vorgesetzter: Object.freeze({ x: 678, y: 51, w: 122, h: 26 }),
+  }),
+  // 06.10.2026 — Wilfrid : « de même pour les Checklisten et la Baustelle-
+  // kontrolle ». Les rectangles sont ceux que `original/checkliste.js` et
+  // `original/kontrolle.js` peignaient en dur ; ils les lisent ici désormais.
+  // La Checkliste : trois cases côte à côte en bas de la page 1.
+  checkliste: Object.freeze({
+    einsatzleitung: Object.freeze({ x: 95, y: 106, w: 84, h: 11 }),
+    sa: Object.freeze({ x: 265, y: 106, w: 84, h: 11 }),
+    lagerist: Object.freeze({ x: 435, y: 106, w: 84, h: 11 }),
+  }),
+  // La Baustellenkontrolle : deux cases sur la page 2.
+  kontrolle: Object.freeze({
+    kontrolleur: Object.freeze({ x: 222, y: 143, w: 150, h: 21, seite: 2 }),
+    sa: Object.freeze({ x: 222, y: 117, w: 150, h: 21, seite: 2 }),
   }),
 });
 
@@ -39,10 +56,35 @@ export function lnwArt(vorlage) {
   return null;
 }
 
+// Les identifiants des deux autres modèles, écrits ici en clair : les importer
+// de `checkliste.js` et `kontrolle.js` tirerait leurs dépendances dans ce
+// fichier, qui doit rester sans aucune (voir son en-tête). Un banc tient qu'ils
+// restent égaux aux constantes de leurs modules.
+export const CHECKLISTE_VORLAGE_ID = "baustellen-checkliste";
+export const KONTROLLE_VORLAGE_ID = "JOS-QM-FB-IBK-001";
+
+/** La clé de table d'un modèle de document, ou `null` s'il n'a pas de cases
+ *  relevées. */
+export function vorlageArt(vorlage) {
+  const lnw = lnwArt(vorlage);
+  if (lnw) return lnw;
+  const v = txt(vorlage);
+  if (v === CHECKLISTE_VORLAGE_ID) return "checkliste";
+  if (v === KONTROLLE_VORLAGE_ID) return "kontrolle";
+  return null;
+}
+
 /** Le rectangle d'une zone de signature sur la feuille d'un document, ou
  *  `null` quand le modèle ou la zone ne sont pas connus. */
 export function unterschriftFeld(vorlage, zone) {
-  const art = lnwArt(vorlage);
+  const art = vorlageArt(vorlage);
   const t = art ? UNTERSCHRIFT_FELDER[art] : null;
   return (t && t[txt(zone)]) || null;
+}
+
+/** La page (index à partir de 0) qui porte la case, dans la liste des pages
+ *  rendues ; la page 1 quand la case ne dit rien. */
+export function feldSeitenIndex(feld) {
+  const n = feld && Number(feld.seite);
+  return n > 0 ? n - 1 : 0;
 }

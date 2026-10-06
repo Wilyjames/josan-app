@@ -19,6 +19,8 @@
 // ============================================================
 import { dokumentFeld } from "../objekt.js";
 import { stift, zeitBerlin, unterschriftenNachZone } from "./werkzeug.js";
+// 06.10.2026 — où se pose chaque trait : la MÊME table que l'écran lit.
+import { UNTERSCHRIFT_FELDER } from "./unterschriftFelder.js";
 
 const wert = (D, name) => { const f = dokumentFeld(D, name); return f.bekannt ? String(f.wert) : null; };
 
@@ -84,7 +86,7 @@ export async function kontrolleFuellen({ pdf, fonts, G, D, protokoll }) {
   for (const [zone, y] of Object.entries(SIGNATUR)) {
     const u = signiert.get(zone);
     if (!u) continue;
-    await s2.bild(`unterschrift.${zone}.bild`, u.bild, { x: 222, y: y - 8, w: 150, h: 21 });
+    await s2.bild(`unterschrift.${zone}.bild`, u.bild, UNTERSCHRIFT_FELDER.kontrolle[zone]);
     s2.zelle(`unterschrift.${zone}.name`, [u.name, zeitBerlin(u.zeit)].filter(Boolean).join(" · "),
       { x: 380, y, max: 166, size: 6.5, min: 5, zeilenMax: 2 });
   }
