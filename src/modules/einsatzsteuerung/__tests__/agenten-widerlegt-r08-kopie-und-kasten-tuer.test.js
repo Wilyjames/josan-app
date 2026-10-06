@@ -58,6 +58,7 @@ import { chatRepository } from "../../chat/repository.js";
 // 03.09.2026 (rejeu des « refutes ») — le magasin des Bestaetigungen est
 // desormais une dependance de `dupB` : il entre au banc comme les autres.
 import { bestaetigungRepository } from "../../bestaetigung/repository.js";
+import { kopieDurchDieTuer } from "../../../lib/kopieTuer.js";
 
 const APP = readFileSync(path.join(process.cwd(), "src", "legacy", "App.jsx"), "utf8");
 
@@ -150,7 +151,7 @@ describe("R08 rejoue · copyWeek, EXECUTE avec la vraie porte", () => {
     const toasts = []; const persiste = []; let wi = -1;
     const copyWeek = ausApp("const copyWeek=", "const loadFile=(f)=>{", {
       setData: (fn) => { d = fn(d); },
-      revDate, weekTagFor, dateLabel, clean, sperrText, logEreignis,
+      revDate, weekTagFor, dateLabel, clean, sperrText, logEreignis, kopieDurchDieTuer,
       // 28.09.2026 · A5 — la copie de semaine pose des `sid` NEUFS.
       wocheMitNeuenSids,
       JAHR_MIN: 2000, JAHR_MAX: 2099,
@@ -262,7 +263,7 @@ describe("R08 rejoue · dupB, EXECUTE avec la vraie porte", () => {
       // « bestaetigungRepository is not defined » et les quatre cas de ce
       // describe etaient ROUGES : le banc mesurait un code qu'il ne pouvait
       // plus executer. La vraie porte du magasin est injectee telle quelle.
-      week, clean, dayDate, dateLabel, sperrText, logEreignis, chatRepository, console,
+      week, clean, dayDate, dateLabel, sperrText, logEreignis, chatRepository, console, kopieDurchDieTuer,
       bestaetigungRepository,
       // 28.09.2026 · A5 (F1) — les sept cellules du clone recoivent des
       // identites neuves, et les six magasins indexes par position sont

@@ -28,10 +28,10 @@
 //   · `anderer_abwesender` — la cellule ne porte PAS la personne annoncée
 //     absente. C'est la garde la plus importante du fichier : sans elle, une
 //     page périmée remplacerait la personne que le collègue vient d'y mettre.
-//   · `abrechnung_vertretung` — la cellule porte déjà une substitution de
-//     facturation (`abgerechnet`). `effektiveZelle` fait primer ce champ ; le
-//     remplacement de planification écrirait dans `gemeldet` et serait INVISIBLE
-//     à l'écran. Un geste dont l'effet ne se voit pas est un faux vert.
+//   · `abrechnung_vertretung` — refus RETIRÉ le 07.10.2026 (Wortlaut 378) :
+//     le remplaçant s'écrit désormais en « abgerechnet als », le champ que
+//     `effektiveZelle` fait primer ; le geste se voit donc toujours. Le code
+//     reste au catalogue pour les écrans qui relisent une étape ancienne.
 //   · `gleiche_person` — le remplaçant est l'absent : il n'y a rien à faire,
 //     et ce n'est pas une faute (un rejeu l'atteint légitimement).
 // ============================================================
@@ -109,9 +109,17 @@ function mitZelle(week, { block, tag, pi }, zelle) {
 /**
  * LE GESTE ALLER — poser le remplaçant à la place de l'absent.
  *
+ * Wortlaut 376 et 378 (07.10.2026) : « c est le nom de abgerechnet als qui va
+ * au chantier », et la réponse « Dans abgerechnet als » à la question de la
+ * colonne du remplaçant. Le remplaçant s'écrit donc en « abgerechnet als » ;
+ * « gemeldet als » garde le nom annoncé. L'absent est la personne EFFECTIVE de
+ * la cellule (« abgerechnet als », sinon « gemeldet als ») : le refus
+ * `abrechnung_vertretung` tombe, puisque remplacer un homme déjà inscrit en
+ * « abgerechnet als » est désormais le cas normal, et le geste se voit.
+ *
  * → { woche, vorher, nachher, sid } | { refus }
- *   `vorher` est la valeur EXACTE des deux champs touchés avant le geste : la
- *   porte de retour en dépend, et elle est écrite en dessous.
+ *   `vorher` est la valeur EXACTE des deux champs touchés avant le geste :
+ *   `{ abgerechnet, abMaId }`. La porte de retour en dépend.
  */
 export function ersatzEinsetzen(week, {
   block, tag, pi, abwesender = "", ersatz = "", ersatzMaId = "",
@@ -121,9 +129,7 @@ export function ersatzEinsetzen(week, {
   const pd = zelleVon(week, { block, tag, pi });
   if (!pd) return planErsatzRefus("zelle_unbekannt");
   if (!istArbeitstag(week, { block, tag })) return planErsatzRefus("kein_tag");
-  const ab = txt(pd.abgerechnet);
-  if (ab) return planErsatzRefus("abrechnung_vertretung", { abgerechnet: ab });
-  const steht = txt(pd.gemeldet);
+  const steht = txt(pd.abgerechnet) || txt(pd.gemeldet);
   const soll = txt(abwesender);
   // LA GARDE : la cellule doit porter la personne annoncée absente. Comparaison
   // sur le texte nettoyé, comme partout ailleurs — la casse d'un nom varie
@@ -131,15 +137,26 @@ export function ersatzEinsetzen(week, {
   if (soll && steht.toLowerCase() !== soll.toLowerCase())
     return planErsatzRefus("anderer_abwesender", { steht, erwartet: soll });
   if (steht && neu.toLowerCase() === steht.toLowerCase()) return planErsatzRefus("gleiche_person");
-  const vorher = { gemeldet: pd.gemeldet === undefined ? null : pd.gemeldet,
-    maId: pd.maId === undefined ? null : pd.maId };
-  const zelle = { ...pd, gemeldet: neu, maId: txt(ersatzMaId) };
+  const vorher = { abgerechnet: pd.abgerechnet === undefined ? null : pd.abgerechnet,
+    abMaId: pd.abMaId === undefined ? null : pd.abMaId };
+  const zelle = { ...pd, abgerechnet: neu, abMaId: txt(ersatzMaId) };
   return {
     woche: mitZelle(week, { block, tag, pi }, zelle),
     vorher,
-    nachher: { gemeldet: neu, maId: txt(ersatzMaId) },
+    nachher: { abgerechnet: neu, abMaId: txt(ersatzMaId) },
     sid: sidVon(week, { block, tag }),
   };
+}
+
+// Une étape enregistrée AVANT le 07.10.2026 porte `{ gemeldet, maId }` : le
+// geste aller écrivait alors dans « gemeldet als ». Sa porte de retour doit
+// rester jouable, donc la colonne se lit dans l'étape elle-même, jamais
+// supposée.
+function spaltenVon(vorher, nachher) {
+  const alt = (o) => o && typeof o === "object" && ("gemeldet" in o) && !("abgerechnet" in o);
+  return (alt(vorher) || alt(nachher))
+    ? { name: "gemeldet", id: "maId" }
+    : { name: "abgerechnet", id: "abMaId" };
 }
 
 /**
@@ -155,18 +172,19 @@ export function ersatzZurueck(week, { block, tag, pi, vorher = null, nachher = n
   const pd = zelleVon(week, { block, tag, pi });
   if (!pd) return planErsatzRefus("zelle_unbekannt");
   if (!vorher || typeof vorher !== "object") return planErsatzRefus("kein_ersatz");
-  const steht = txt(pd.gemeldet);
-  const erwartet = txt(nachher && nachher.gemeldet);
+  const sp = spaltenVon(vorher, nachher);
+  const steht = txt(pd[sp.name]);
+  const erwartet = txt(nachher && nachher[sp.name]);
   if (erwartet && steht.toLowerCase() !== erwartet.toLowerCase())
     return planErsatzRefus("anderer_abwesender", { steht, erwartet });
   const zelle = { ...pd };
-  if (vorher.gemeldet === null) delete zelle.gemeldet; else zelle.gemeldet = vorher.gemeldet;
-  if (vorher.maId === null) delete zelle.maId; else zelle.maId = vorher.maId;
+  if (vorher[sp.name] == null) delete zelle[sp.name]; else zelle[sp.name] = vorher[sp.name];
+  if (vorher[sp.id] == null) delete zelle[sp.id]; else zelle[sp.id] = vorher[sp.id];
   return {
     woche: mitZelle(week, { block, tag, pi }, zelle),
-    vorher: { gemeldet: pd.gemeldet === undefined ? null : pd.gemeldet,
-      maId: pd.maId === undefined ? null : pd.maId },
-    nachher: { gemeldet: vorher.gemeldet, maId: vorher.maId },
+    vorher: { [sp.name]: pd[sp.name] === undefined ? null : pd[sp.name],
+      [sp.id]: pd[sp.id] === undefined ? null : pd[sp.id] },
+    nachher: { [sp.name]: vorher[sp.name], [sp.id]: vorher[sp.id] },
     sid: sidVon(week, { block, tag }),
   };
 }

@@ -125,9 +125,11 @@ describe("R08 · la copie de semaine ne consulte jamais la porte (Wortlaut 171 /
     // 1) la porte est appelee — sur la date CIBLE, nom par nom ;
     expect(copyWeek).toMatch(/tuerFuerNamen\(nm,datum/);
     expect(copyWeek).toContain("datum.setDate(nmon.getDate()+dd)");
-    // 2) ce qu'elle refuse est VIDE (le poste reste, la personne part) ;
-    expect(copyWeek).toContain('if(urteil.erlaubt!==false)return;');
-    expect(copyWeek).toContain('pd.gemeldet="";pd.maId="";');
+    // 2) ce qu'elle refuse est VIDE (le poste reste, la personne part).
+    //    Wortlaut 378 (07.10.2026) : la regle vit dans `kopieDurchDieTuer`,
+    //    qui juge l'homme qui part (« abgerechnet als », sinon « gemeldet
+    //    als ») ; son effet est mesure dans kopie-tuer-wortlaut-378.test.js.
+    expect(copyWeek).toContain("kopieDurchDieTuer(pd,");
     // 3) l'ecarte est nomme avec le motif de la porte, jamais un motif d'ici ;
     expect(copyWeek).toContain("sperrText(a.gruende,tt,dateLabel)");
     // 4) et la trace le dit (A13).
@@ -160,10 +162,12 @@ describe("R08 · ce que la copie emporte avec elle (A11 · l'argent, A3 · le cy
   // 02.09.2026, agents — le rejeu ci-dessus n'a de valeur que s'il reste
   // COLLE a la source : si App.jsx cessait d'effacer l'un de ces champs, ce
   // banc mentirait en vert. On epingle donc les trois gestes de Q54/Q55.
-  it("SAIN — le rejeu est bien celui de la source : rechnr, shareId et abgerechnet y sont effaces", () => {
+  it("SAIN — le rejeu est bien celui de la source : rechnr et shareId y sont effaces, abgerechnet part avec (Wortlaut 378)", () => {
     expect(copyWeek).toContain('b.rechnr=""');
     expect(copyWeek).toContain('D.shareId=""');
-    expect(copyWeek).toContain('pd.abgerechnet=""');
+    // 07.10.2026 : « c est le nom de abgerechnet als qui va au chantier »
+    // (376) ; la copie l'emporte et la porte le juge (378).
+    expect(copyWeek).not.toContain('pd.abgerechnet=""');
   });
 
   it("SAIN — la copie remet bien a zero le statut, le critique et LN/LO/RE du jour", () => {
@@ -291,8 +295,9 @@ describe("R08 · dupliquer un Kasten decale les index — qui en est prevenu, et
     // 1) la porte est appelee, nom par nom, sur le jour ou la copie retombe
     //    (ici le MEME jour que la source : c'est ce jour-la qui decide) ;
     expect(dupB).toMatch(/tuerFuerName\(nm,dayDate\(week\.monday,dd\)/);
-    // 2) ce que la porte refuse est VIDE : le poste reste, la personne part ;
-    expect(dupB).toContain('pd.gemeldet="";pd.maId="";');
+    // 2) ce que la porte refuse est VIDE : le poste reste, la personne part
+    //    (`kopieDurchDieTuer`, Wortlaut 378 : l'homme qui part est juge) ;
+    expect(dupB).toContain("kopieDurchDieTuer(pd,");
     // 3) l'ecarte est nomme avec le motif DE LA PORTE, jamais un motif d'ici ;
     expect(dupB).toContain("sperrText(a.gruende,tt,dateLabel)");
     expect(dupB).toContain('tt("kann nicht eingeplant werden")');

@@ -156,16 +156,47 @@ describe("S33 · ce qu'un Austritt emporte au Wochenplan, et ce qu'il laisse", (
     expect(weekEinsaetze(w).filter((e) => e.name === DORIAN), "les Do/Fr du voisin").toHaveLength(2);
   });
 
-  it("⑨ la colonne ABGERECHNET ne se touche pas — c'est un fait d'argent", () => {
+  // 07.10.2026 · Wortlaut 378 — « Austritt : Oui, les deux colonnes ». La
+  // règle ⑨ d'origine (« abgerechnet ne se touche pas, c'est un fait
+  // d'argent ») est renversée pour les cases APRÈS le Stichtag : personne ne
+  // les a travaillées ni facturées, et « abgerechnet als » est l'homme qui va
+  // au chantier (376). Le jour du départ et ceux d'avant restent (② et ③).
+  it("⑨ (Wortlaut 378) l'homme parti quitte AUSSI la colonne « abgerechnet als »", () => {
     const w = woche("28.09-04.10.26", "2026-09-28T00:00:00.000Z", [
+      { pi: 0, tag: 3, gemeldet: DORIAN, abgerechnet: GRZEGORZ, auto: "x" },
+    ]);
+    const r = austrittSchichten([w], { name: GRZEGORZ, maId: ID, stichtag: STICHTAG });
+    expect(r.entfernen.length, "trouvé par sa colonne « abgerechnet als »").toBe(1);
+    expect(r.entfernen[0].spalten).toEqual(["abgerechnet"]);
+    expect(r.entfernen[0].name).toBe(GRZEGORZ);
+    expect(austrittZelleLeeren(w, r.entfernen[0])).toBe(true);
+    const z = w.blocks[0].pers[0].perDay[3];
+    expect(z.abgerechnet, "son nom part").toBe("");
+    expect(z.gemeldet, "le nom annoncé reste, il redevient l'homme qui part").toBe(DORIAN);
+    expect(z.auto, "la voiture était celle de l'homme parti").toBe("");
+  });
+
+  it("⑨bis (Wortlaut 378) retirer « gemeldet als » sous l'abgerechnet d'un autre ne lui ôte pas sa voiture", () => {
+    const w = woche("28.09-04.10.26", "2026-09-28T00:00:00.000Z", [
+      { pi: 0, tag: 3, gemeldet: GRZEGORZ, maId: ID, abgerechnet: DORIAN, auto: "x" },
+    ]);
+    const r = austrittSchichten([w], { name: GRZEGORZ, maId: ID, stichtag: STICHTAG });
+    expect(r.entfernen[0].spalten).toEqual(["gemeldet"]);
+    austrittZelleLeeren(w, r.entfernen[0]);
+    const z = w.blocks[0].pers[0].perDay[3];
+    expect(z.gemeldet).toBe("");
+    expect(z.abgerechnet).toBe(DORIAN);
+    expect(z.auto, "la voiture est celle de Dorian, qui part toujours").toBe("x");
+  });
+
+  it("⑨ter le jour du départ garde l'homme dans les deux colonnes", () => {
+    const w = woche("21.09-27.09.26", "2026-09-21T00:00:00.000Z", [
       { pi: 0, tag: 0, gemeldet: GRZEGORZ, maId: ID, abgerechnet: GRZEGORZ },
     ]);
     const r = austrittSchichten([w], { name: GRZEGORZ, maId: ID, stichtag: STICHTAG });
-    expect(r.entfernen[0].abgerechnet, "elle est RAPPORTÉE, pour que l'écran la montre")
-      .toBe(GRZEGORZ);
-    austrittZelleLeeren(w, r.entfernen[0]);
-    expect(w.blocks[0].pers[0].perDay[0].abgerechnet,
-      "un départ ne réécrit pas une facture").toBe(GRZEGORZ);
+    expect(r.entfernen).toEqual([]);
+    expect(r.behalten.length).toBe(1);
+    expect(w.blocks[0].pers[0].perDay[0].abgerechnet).toBe(GRZEGORZ);
   });
 
   it("⑩ IDEMPOTENT — un second passage ne trouve plus rien à faire", () => {

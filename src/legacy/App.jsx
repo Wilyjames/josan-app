@@ -59,6 +59,7 @@ import { wochenFenster, inBloecken, ordneNachIndex, laufendeWocheFehlt, indexMit
   wocheNeuVerankern } from "../lib/ladeplan.js";
 import { laufendeWocheAnlegen } from "../lib/laufendeWoche.js";
 import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";
+import { kopieDurchDieTuer } from "../lib/kopieTuer.js";
 import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, parseHM, fmtH, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
 import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt } from "../lib/planNachricht.js";
 import { urlaubsAnspruchStandard } from "../lib/vertrag.js";
@@ -2433,20 +2434,19 @@ export default function App({account,onSignOut}={}){
     const tag=weekTagFor(nmon);
     if(d.weeks.some(x=>x.tag===tag)){toast(tt("Zielwoche existiert bereits"),"warn");return d;}
     const blocks=JSON.parse(JSON.stringify(src.blocks));
-    blocks.forEach(b=>{b.rechnr="";b.days.forEach(D=>{D.status="";D.kritisch="";D.ln="";D.lo="";D.re="";D.shareId="";});
-      (b.pers||[]).forEach(p=>(p.perDay||[]).forEach(pd=>{pd.abgerechnet="";pd.abMaId="";}));});
+    // Wortlaut 378 (07.10.2026) : « abgerechnet als » n'est plus vidé. C'est
+    // l'homme qui va au chantier (376) : il part avec la copie, et la porte le
+    // juge sur le jour cible comme les autres (`kopieDurchDieTuer`).
+    blocks.forEach(b=>{b.rechnr="";b.days.forEach(D=>{D.status="";D.kritisch="";D.ln="";D.lo="";D.re="";D.shareId="";});});
     // La porte, appelée pour chaque nom reporté, sur la DATE CIBLE (+7 jours) :
     // c'est le jour d'arrivée qui décide, jamais le jour d'origine.
     const abgewiesen=[];
     if(typeof tuerFuerNamen==="function")blocks.forEach((b,bi)=>(b.pers||[]).forEach(p=>(p.perDay||[]).forEach((pd,dd)=>{
-      const nm=clean(pd&&pd.gemeldet);if(!nm)return;
       const datum=new Date(nmon);datum.setDate(nmon.getDate()+dd);
-      const urteil=tuerFuerNamen(nm,datum,clean(pd.funktion),clean(pd.zweitfunktion))||{};
-      if(urteil.erlaubt!==false)return;
-      abgewiesen.push({name:nm,block:bi,tag:dd,gruende:urteil.gruende||[]});
       // Le poste reste ouvert, la personne s'en va : la copie ne doit pas
       // effacer le travail à faire, seulement le nom que la porte refuse.
-      pd.gemeldet="";pd.maId="";pd.auto="";})));
+      for(const r of kopieDurchDieTuer(pd,(nm)=>tuerFuerNamen(nm,datum,clean(pd.funktion),clean(pd.zweitfunktion))))
+        abgewiesen.push({name:r.name,block:bi,tag:dd,spalte:r.spalte,gruende:r.gruende});})));
     const refus=[...new Map(abgewiesen.map(a=>[a.name+"|"+(sperrText(a.gruende,tt,dateLabel)||""),a])).values()]
       .map(a=>{const gr=sperrText(a.gruende,tt,dateLabel);
         return "⛔ "+a.name+" "+tt("kann nicht eingeplant werden")+(gr?" — "+gr:"");}).join(" · ");
@@ -5573,7 +5573,7 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
       if(!hay.includes(query))return false;}
     if(F.status&&clean(D.status)!==F.status)return false;
     if(F.kunde&&clean(D.kunde)!==F.kunde)return false;
-    if(F.ma&&!tp.some(pd=>clean(pd.gemeldet)===F.ma||clean(pd.abgerechnet)===F.ma))return false;
+    if(F.ma&&!tp.some(pd=>effektiveZelle(pd).name===F.ma))return false; // Wortlaut 376 : l homme qui part
     if(F.funktion&&!tp.some(pd=>clean(pd.funktion)===F.funktion||clean(pd.zweitfunktion)===F.funktion))return false;
     if(F.auto&&!tp.some(pd=>isX(pd.auto)&&(clean(pd.gemeldet)||clean(pd.abgerechnet))))return false;
     return true;};
@@ -7039,14 +7039,14 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // (Liste locale puis affectation : `mut` passe par un updater React qui
     // peut être rejoué — on ne veut pas d'un écarté compté deux fois.)
     const raus=[];
+    // Wortlaut 378 : la porte juge l'homme qui part (« abgerechnet als »,
+    // sinon « gemeldet als ») avec `kopieDurchDieTuer`, la même règle que la
+    // copie de semaine. Avant, « abgerechnet als » passait sans être jugé.
+    // Le poste reste ouvert, la personne s'en va : la duplication ne doit
+    // pas effacer le travail à faire, seulement le nom que la porte refuse.
     (cp.pers||[]).forEach(p=>(p.perDay||[]).forEach((pd,dd)=>{
-      const nm=clean(pd&&pd.gemeldet);if(!nm)return;
-      const urteil=tuerFuerName(nm,dayDate(week.monday,dd),clean(pd.funktion),clean(pd.zweitfunktion))||{};
-      if(urteil.erlaubt!==false)return;
-      raus.push({name:nm,tag:dd,gruende:urteil.gruende||[]});
-      // Le poste reste ouvert, la personne s'en va : la duplication ne doit
-      // pas effacer le travail à faire, seulement le nom que la porte refuse.
-      pd.gemeldet="";pd.maId="";pd.auto="";}));
+      for(const r of kopieDurchDieTuer(pd,(nm)=>tuerFuerName(nm,dayDate(week.monday,dd),clean(pd.funktion),clean(pd.zweitfunktion))))
+        raus.push({name:r.name,tag:dd,spalte:r.spalte,gruende:r.gruende});}));
     abgewiesen=raus;
     // F1 · 28.09.2026 — LA COPIE EST UNE AUTRE SCHICHT. Ses sept cellules
     // reçoivent des identifiants NEUFS : laisser ceux de l'original ferait
@@ -8314,8 +8314,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             encore d identifiant. */}
         {(()=>{const vus=new Set();const personen=[];
           for(const p of (b.pers||[]))for(const z of (p.perDay||[])){
-            const nom=clean(z&&z.gemeldet);if(!nom)continue;
-            const id=clean(z.maId)||clean(z.abMaId)||null;
+            // Wortlaut 376 : l avertissement vise l homme qui va au chantier
+            // (« abgerechnet als », sinon « gemeldet als »), pas le remplacé.
+            const eff=effektiveZelle(z);const nom=eff.name;if(!nom)continue;
+            const id=clean(eff.maId)||null;
             const cle=id||nom.toLowerCase();if(vus.has(cle))continue;vus.add(cle);
             const m=(data.stammdaten.mitarbeiter||[]).find(x=>(id&&x.id===id)||gleicherName(x.name,nom));
             personen.push(m||{id,name:nom});}

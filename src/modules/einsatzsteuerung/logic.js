@@ -1662,16 +1662,30 @@ export function austrittSchichten(weeks, { name = "", maId = "", stichtag = "",
           if (!z) continue;
           // L'identifiant tranche ; le nom ne sert QUE si la case n'en porte
           // aucun (les cellules écrites avant que `maId` n'existe).
-          const zid = clean(z.maId);
-          const seins = id && zid ? zid === id : (!zid && nm && gleicherName(z.gemeldet, nm));
-          if (!seins || !clean(z.gemeldet)) continue;
+          // Wortlaut 378 (07.10.2026) : l'homme parti se cherche dans les
+          // DEUX colonnes, « gemeldet als » ET « abgerechnet als ».
+          const istEr = (feldName, feldId) => {
+            if (!clean(z[feldName])) return false;
+            const zid = clean(z[feldId]);
+            return id && zid ? zid === id : (!zid && !!nm && gleicherName(z[feldName], nm));
+          };
+          const spalten = [];
+          if (istEr("gemeldet", "maId")) spalten.push("gemeldet");
+          if (istEr("abgerechnet", "abMaId")) spalten.push("abgerechnet");
+          if (!spalten.length) continue;
           const d = dayDateVon(w.monday, tag);
           const datum = d ? new Date(d.getTime() - d.getTimezoneOffset() * 60000)
             .toISOString().slice(0, 10) : "";
           const eintrag = { weekTag: w.tag || "", block, tag, pi, datum,
             baustelle: clean((b.titles || [])[tag]) || clean((b.titles || []).find(Boolean)) || "—",
-            funktion: clean(z.funktion) || null, name: clean(z.gemeldet),
-            // ③ la personne facturée est RAPPORTÉE, jamais effacée.
+            funktion: clean(z.funktion) || null,
+            name: clean(spalten[0] === "gemeldet" ? z.gemeldet : z.abgerechnet),
+            // ③ (revu le 07.10.2026, Wortlaut 378) : la colonne
+            // « abgerechnet als » est vidée elle aussi quand elle porte
+            // l'homme parti, mais seulement APRÈS le Stichtag, sur des cases
+            // que personne n'a encore travaillées ni facturées. Le jour du
+            // départ et ceux d'avant restent intacts (`behalten`).
+            spalten,
             abgerechnet: clean(z.abgerechnet) || null };
           if (!datum || datum <= tag0) { out.behalten.push(eintrag); continue; }
           if (gesperrt(datum)) { out.gesperrt.push(eintrag); continue; }
@@ -1688,13 +1702,22 @@ export function austrittSchichten(weeks, { name = "", maId = "", stichtag = "",
  *  nom, son identifiant et la case « mit Auto » partent — la `funktion` et
  *  la colonne `abgerechnet` restent. Rendu : `true` si quelque chose a
  *  vraiment changé (l'écran ne trace pas un non-geste). */
-export function austrittZelleLeeren(week, { block, tag, pi }) {
+export function austrittZelleLeeren(week, { block, tag, pi, spalten = ["gemeldet"] }) {
   const z = week && week.blocks && week.blocks[block]
     && week.blocks[block].pers && week.blocks[block].pers[pi]
     && week.blocks[block].pers[pi].perDay && week.blocks[block].pers[pi].perDay[tag];
-  if (!z || !clean(z.gemeldet)) return false;
-  z.gemeldet = ""; z.maId = ""; z.auto = "";
-  return true;
+  if (!z) return false;
+  const sp = Array.isArray(spalten) && spalten.length ? spalten : ["gemeldet"];
+  // La case « mit Auto » appartient à l'homme qui part (la personne
+  // effective). Elle ne s'efface que si c'est lui qu'on retire : vider
+  // « gemeldet als » sous un « abgerechnet als » d'un autre homme ne doit
+  // pas lui ôter sa voiture.
+  const effektivWeg = clean(z.abgerechnet) ? sp.includes("abgerechnet") : sp.includes("gemeldet");
+  let geaendert = false;
+  if (sp.includes("abgerechnet") && clean(z.abgerechnet)) { z.abgerechnet = ""; z.abMaId = ""; geaendert = true; }
+  if (sp.includes("gemeldet") && clean(z.gemeldet)) { z.gemeldet = ""; z.maId = ""; geaendert = true; }
+  if (geaendert && effektivWeg) z.auto = "";
+  return geaendert;
 }
 
 // ============================================================

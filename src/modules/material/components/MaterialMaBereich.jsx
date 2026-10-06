@@ -9,6 +9,7 @@ import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { clean } from "../../../lib/format.js";
+import { effektiveZelle } from "../../../lib/woche.js";
 import { berlinZeit } from "../../../lib/dates.js";
 import { getFile, prepFile, saveFile } from "../../../lib/files.js";
 import { QrCode } from "../../../components/QrCode.jsx";
@@ -74,7 +75,10 @@ function meineBaustellen(weeks, maName) {
     const titel = (b.titles || []).find(Boolean) || "";
     if (!titel) continue;
     for (const p of (b.pers || [])) for (const d of (p.perDay || [])) {
-      if (clean(d.gemeldet).toLowerCase() === n || clean(d.abgerechnet).toLowerCase() === n) { set.add(titel); break; }
+      // Wortlaut 376 : seul l'homme de « abgerechnet als » (sinon celui de
+      // « gemeldet als ») va au chantier et porte son matériel. Le remplacé
+      // voyait encore la Baustelle dont il a été retiré.
+      if (clean(effektiveZelle(d).name).toLowerCase() === n) { set.add(titel); break; }
     }
   }
   return [...set].sort();

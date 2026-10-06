@@ -256,8 +256,11 @@ describe("S3-K ③ la chaîne rejouée deux fois produit UN de chaque", () => {
     await vierSchritte();
 
     const w = await wocheLesen();
-    expect(zelleVon(w, POS).gemeldet).toBe(ERSATZ);
-    expect(zelleVon(w, POS).maId).toBe("ma-adel");
+    // Wortlaut 376 et 378 (07.10.2026) : le remplaçant s écrit en « abgerechnet
+    // als », l homme qui va au chantier ; « gemeldet als » garde le nom annoncé.
+    expect(zelleVon(w, POS).gemeldet).toBe(ABWESEND);
+    expect(zelleVon(w, POS).abgerechnet).toBe(ERSATZ);
+    expect(zelleVon(w, POS).abMaId).toBe("ma-adel");
     // UN remplacement : la Schicht ne porte pas deux fois le remplaçant, et
     // le voisin n'a pas bougé.
     expect(zelleVon(w, { ...POS, pi: 1 }).gemeldet).toBe("Nora Beispiel");
@@ -301,7 +304,7 @@ describe("S3-K ③ la chaîne rejouée deux fois produit UN de chaque", () => {
     const w2 = r1.woche;
     const r2 = await K.schrittAusfuehren({ ketteId: ID, schritt: "plan_ersetzen", woche: w2, ...LAGE });
     expect(r2.refus.code).toBe("schon_erledigt");
-    expect(zelleVon(await wocheLesen(), POS).gemeldet).toBe(ERSATZ);
+    expect(zelleVon(await wocheLesen(), POS).abgerechnet).toBe(ERSATZ);
   });
 });
 
@@ -323,7 +326,7 @@ describe("S3-K ④ une étape échouée laisse les autres, et se reprend seule",
     expect(r2.kette.zaehler.erledigt.codes).toEqual(["plan_ersetzen"]);
     expect(r2.kette.zaehler.fehlgeschlagen.codes).toEqual(["bestaetigung_anfordern"]);
     expect(r2.kette.stand).toBe("teilweise");
-    expect(zelleVon(await wocheLesen(), POS).gemeldet).toBe(ERSATZ);
+    expect(zelleVon(await wocheLesen(), POS).abgerechnet).toBe(ERSATZ);
 
     // LA REPRISE, SANS RECRÉER LE REMPLACEMENT (§6). Le contexte se corrige —
     // aucune étape terminée ne le refuse ici, parce que c'est l'identifiant du
@@ -464,12 +467,14 @@ describe("S3-K ⑦ la porte de retour, et ce qui ne revient pas", () => {
     await K.freigeben({ ketteId: ID, schritte: ["plan_ersetzen"] });
     const w = await wocheLesen();
     const r1 = await K.schrittAusfuehren({ ketteId: ID, schritt: "plan_ersetzen", woche: w, ...LAGE });
-    expect(zelleVon(await wocheLesen(), POS).gemeldet).toBe(ERSATZ);
+    expect(zelleVon(await wocheLesen(), POS).abgerechnet).toBe(ERSATZ);
     const zu = await K.schrittZurueckziehen({ ketteId: ID, schritt: "plan_ersetzen",
       grund: "Die Abwesenheit wurde zurückgezogen", woche: r1.woche });
     expect(zu.art).toBe("zurueckgezogen");
     expect(zelleVon(await wocheLesen(), POS).gemeldet).toBe(ABWESEND);
     expect(zelleVon(await wocheLesen(), POS).maId).toBe("ma-karim");
+    // Wortlaut 378 : le remplaçant vivait en « abgerechnet als » ; le retour l y efface.
+    expect(zelleVon(await wocheLesen(), POS).abgerechnet || "").toBe("");
     const k = await K.holen(ID);
     expect(k.schritte.find((s) => s.code === "plan_ersetzen").stand).toBe("zu_genehmigen");
     const l = await log("kette_schritt_zurueckgezogen");
@@ -504,7 +509,7 @@ describe("S3-K ⑦ la porte de retour, et ce qui ne revient pas", () => {
     const r = await K.abbrechen({ ketteId: ID, grund: "Die Baustelle wurde abgesagt" });
     expect(r.kette.stand).toBe("abgebrochen");
     expect(r.kette.zaehler.erledigt.codes).toEqual(["plan_ersetzen"]);
-    expect(zelleVon(await wocheLesen(), POS).gemeldet, "le plan garde ce qui a été écrit").toBe(ERSATZ);
+    expect(zelleVon(await wocheLesen(), POS).abgerechnet, "le plan garde ce qui a été écrit").toBe(ERSATZ);
     // Et plus rien ne part d'une chaîne interrompue.
     const s = await K.schrittAusfuehren({ ketteId: ID, schritt: "informationen", woche: w, ...LAGE });
     expect(s.refus.code).toBe("kette_abgebrochen");

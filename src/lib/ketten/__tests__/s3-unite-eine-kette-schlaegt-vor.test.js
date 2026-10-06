@@ -476,13 +476,21 @@ describe("S3 ⑧bis aucun candidat n'est « disponible » sans lecture de sa sou
 
 // ============================================================
 describe("S3 ⑨ l'aller et le retour de la cellule, sur la même semaine", () => {
-  it("l'aller pose le remplaçant et conserve ce qu'il a remplacé", () => {
+  // 07.10.2026 · Wortlaut 376 et 378 : le remplaçant s'écrit en « abgerechnet
+  // als » (« c est le nom de abgerechnet als qui va au chantier ») ;
+  // « gemeldet als » garde le nom annoncé.
+  it("l'aller pose le remplaçant en « abgerechnet als » et garde le nom annoncé", () => {
     const w = welt();
     const r = ersatzEinsetzen(w, { ...POS, abwesender: ABWESEND, ersatz: ERSATZ, ersatzMaId: "ma-adel" });
     expect(r.refus).toBeUndefined();
-    expect(zelleVon(r.woche, POS).gemeldet).toBe(ERSATZ);
-    expect(zelleVon(r.woche, POS).maId).toBe("ma-adel");
-    expect(r.vorher).toEqual({ gemeldet: ABWESEND, maId: "ma-karim" });
+    expect(zelleVon(r.woche, POS).abgerechnet).toBe(ERSATZ);
+    expect(zelleVon(r.woche, POS).abMaId).toBe("ma-adel");
+    expect(zelleVon(r.woche, POS).gemeldet, "le nom annoncé reste").toBe(ABWESEND);
+    expect(zelleVon(r.woche, POS).maId).toBe("ma-karim");
+    expect(r.vorher).toEqual({ abgerechnet: null, abMaId: null });
+    // La maison lit le remplaçant comme l'homme qui part (Lohn, Bestätigung).
+    const e = weekEinsaetze(r.woche).find((x) => x.block === 0 && x.tag === 4 && x.pi === 0);
+    expect(e.name).toBe(ERSATZ);
     expect(r.sid).toBe("sid-musterstadt-1");
     // La semaine d'ORIGINE n'a pas bougé : la fusion du plan compare les deux.
     expect(zelleVon(w, POS).gemeldet).toBe(ABWESEND);
@@ -517,11 +525,31 @@ describe("S3 ⑨ l'aller et le retour de la cellule, sur la même semaine", () =
     expect(r.refus.text).toBe(PLAN_ERSATZ_REFUS.anderer_abwesender);
   });
 
-  it("l'aller refuse une cellule qui porte déjà une substitution de facturation", () => {
+  it("(Wortlaut 378) l'absent inscrit en « abgerechnet als » se remplace, et le retour le remet", () => {
     const w = welt();
     w.blocks[0].pers[0].perDay[4].abgerechnet = "Malik Beispiel";
-    const r = ersatzEinsetzen(w, { ...POS, abwesender: ABWESEND, ersatz: ERSATZ });
-    expect(r.refus.code).toBe("abrechnung_vertretung");
+    w.blocks[0].pers[0].perDay[4].abMaId = "ma-malik";
+    // L'absent annoncé est l'homme qui part, pas le nom annoncé.
+    expect(ersatzEinsetzen(w, { ...POS, abwesender: ABWESEND, ersatz: ERSATZ }).refus.code)
+      .toBe("anderer_abwesender");
+    const hin = ersatzEinsetzen(w, { ...POS, abwesender: "Malik Beispiel", ersatz: ERSATZ, ersatzMaId: "ma-adel" });
+    expect(hin.refus).toBeUndefined();
+    expect(zelleVon(hin.woche, POS).abgerechnet).toBe(ERSATZ);
+    expect(hin.vorher).toEqual({ abgerechnet: "Malik Beispiel", abMaId: "ma-malik" });
+    const zu = ersatzZurueck(hin.woche, { ...POS, vorher: hin.vorher, nachher: hin.nachher });
+    expect(zelleVon(zu.woche, POS).abgerechnet).toBe("Malik Beispiel");
+    expect(zelleVon(zu.woche, POS).abMaId).toBe("ma-malik");
+  });
+
+  it("une étape enregistrée avant le 07.10 (écrite en « gemeldet als ») se défait encore", () => {
+    const w = welt();
+    w.blocks[0].pers[0].perDay[4].gemeldet = ERSATZ;
+    w.blocks[0].pers[0].perDay[4].maId = "ma-adel";
+    const zu = ersatzZurueck(w, { ...POS,
+      vorher: { gemeldet: ABWESEND, maId: "ma-karim" }, nachher: { gemeldet: ERSATZ, maId: "ma-adel" } });
+    expect(zu.refus).toBeUndefined();
+    expect(zelleVon(zu.woche, POS).gemeldet).toBe(ABWESEND);
+    expect(zelleVon(zu.woche, POS).maId).toBe("ma-karim");
   });
 
   it("l'aller refuse une position inconnue, un jour sans travail, et le même homme", () => {

@@ -20,6 +20,7 @@ import { C } from "../../../styles.js";
 import { DAYS_S, dateLabel, isoDay, monthLabel } from "../../../lib/dates.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { maByName } from "../../../lib/lohn.js";
+import { effektiveZelle } from "../../../lib/woche.js";
 import { herkunftText } from "../../../lib/herkunft.js";
 import StabilesFeld from "../../../components/StabilesFeld.jsx";
 import { useDurchfuehrung } from "../hooks.js";
@@ -158,11 +159,17 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
     const out = [];
     for (const { z0, ist } of je.values()) {
       const blk = (week.blocks || [])[z0.block];
-      // le PLAN de cette Schicht : qui devait y être, d'après le Kasten
+      // le PLAN de cette Schicht : qui devait y être, d'après le Kasten.
+      // Wortlaut 376 (07.10.2026) : « c est le nom de abgerechnet als qui va
+      // au chantier ». Le plan lisait `gemeldet` : un remplaçant écrit en
+      // « abgerechnet als » apparaissait ABSENT et le remplacé ATTENDU, alors
+      // que le réel était juste. On lit la personne effective, la même que
+      // `weekEinsaetze`, la Bestätigung et le Lohn.
       const geplant = (blk && blk.pers ? blk.pers : [])
         .map((p) => (p.perDay || [])[z0.tag])
-        .filter((pd) => pd && String(pd.gemeldet || "").trim())
-        .map((pd) => ({ name: String(pd.gemeldet).trim(), anwesend: true }));
+        .map((pd) => effektiveZelle(pd).name)
+        .filter(Boolean)
+        .map((name) => ({ name, anwesend: true }));
       if (!geplant.length) continue;
       const D = (blk && blk.days && blk.days[z0.tag]) || {};
       const [pv, pb] = String(D.uhrzeit || "").split("-").map((x) => (x || "").trim());
