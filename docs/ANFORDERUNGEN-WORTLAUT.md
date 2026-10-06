@@ -7585,3 +7585,11 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    DANS L'APP DEPUIS L'EXCEL « Einsatzplanung Dispo 2026 (3).xlsx », SANS
    OUBLIER AUCUN DÉTAIL, CHAQUE LIGNE SUR UNE MÊME HORIZONTALE, ET SEULEMENT
    QUAND TOUT EST CORRIGÉ. Reçu le 07.10.2026.]
+
+Réponses de Wilfrid du 07.10.2026 aux quatre questions posées sur la clause 376 (choix dans la boîte de question, mot pour mot) : Ersatz « Dans abgerechnet als (Recommandé) » ; Copie « Oui, il part avec (Recommandé) » ; Austritt « Oui, les deux colonnes (Recommandé) » ; Doppelschicht « Garder gemeldet ».
+
+[→ (378) LE REMPLAÇANT S'ÉCRIT EN « ABGERECHNET ALS », « GEMELDET ALS » GARDE
+   LE NOM ANNONCÉ ; LA COPIE DE SEMAINE ET LA DUPLICATION EMPORTENT LE NOM DE
+   « ABGERECHNET ALS », JUGÉ PAR LA PORTE SUR LE JOUR CIBLE ; L'AUSTRITT RETIRE
+   L'HOMME PARTI DES DEUX COLONNES ; LA DOPPELSCHICHT RESTE DÉTECTÉE SUR
+   « GEMELDET ALS ». Reçu le 07.10.2026.]
