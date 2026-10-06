@@ -197,7 +197,7 @@ import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataU
 // et la PORTE y est un argument obligatoire — deux ecrans ne peuvent plus
 // ecrire le meme fichier pour le meme mois.
 import { lohnDateiname } from "../lib/export/brand.js";
-import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, unterzeichnerName, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, unentziehbar, KEIN_PROFIL, KEIN_PROFIL_TEXT, setSchreibRechteAktuell } from "../lib/roles.js";
+import { DROLE_LABEL, DROLE_IC, DROLE_DESC, dpAvatarId, dispoName, dispoVorname, unterzeichnerName, vornameVon, dispoEintragFaellig, ansichtenVon, startAnsicht, darfSchreiben, DARF_RECHTE_AENDERN, SCHREIB_BEREICHE, schreibRollen, schreibRechteFehler, bilanzAbschnitte, TOPICS, TOPIC_C, ROLE_TOPICS, msgTopic, ROLLEN_DEF, DROLE_ORDER, droleListe, maAnsichtAustritt, maAnsichtLesequittung, maAnsichtSchreibrecht, MA_ANSICHT_SPERRWORT, istAdmin, darfMitarbeiterEinladen, unentziehbar, KEIN_PROFIL, KEIN_PROFIL_TEXT, setSchreibRechteAktuell } from "../lib/roles.js";
 import { statusWirkung, ZUSCHLAG_DEF, ZUSCHLAG_TYP, lohnVoll, setPausenregel, setAusfallBezahltZuschlaege, normSd, isSakraFn, isSakraEinsatz, netMinutes, maByName, rateFor, satzHerkunft, kategorienLohn, geldLinie, einsatzAnzeigeTotal, lohnartFuerRegel, mitFestenLohnarten, naechsteFreieLohnart, lohnartKollisionen, lohnartFuerZuschlagName, ZUSCHLAG_LOHNART_BASIS, gueltigAbVon, regelGiltAm } from "../lib/lohn.js";
 // n°168 — « ce qu'un retrait emporte, et ce qu'il laisse » : la règle vit
 // dans son module, lisible par un test sans DOM.
@@ -15519,6 +15519,10 @@ function ZertPflege({sd,qualis,setQualis,toast}){
   </div>);}
 // Simulation de la gestion des comptes en mode DÉMO (aucun vrai compte / e-mail)
 let DEMO_KONTEN=null;
+// La limite d'envoi, en démo : assez haute pour qu'un envoi groupé normal
+// passe, assez basse pour qu'on puisse VOIR l'arrêt et la reprise.
+const DEMO_VERSAND_LIMIT=6;
+let DEMO_GESENDET=0;
 async function demoAdmin(body,sd){
   if(DEMO_KONTEN===null){
     const mas=(sd?.mitarbeiter||[]);
@@ -15530,7 +15534,30 @@ async function demoAdmin(body,sd){
   }
   const a=body.action;
   if(a==="list")return{profiles:DEMO_KONTEN.slice()};
-  if(a==="invite"){DEMO_KONTEN=[...DEMO_KONTEN,{id:"dk-"+uid(),email:body.email,role:body.role,drole:body.drole||null,mitarbeiter_id:body.mitarbeiter_id||null,aktiv:true,confirmed:false,created_at:""}];return{ok:true};}
+  if(a==="invite"){
+    // 07.10.2026 — LA DÉMO DOIT POUVOIR MONTRER LE BLOCAGE, pas seulement le
+    // succès. La limite d'envoi d'Auth est exactement ce que Wilfrid a
+    // rencontré en invitant plusieurs hommes de suite ; un monde de
+    // démonstration où elle n'existe jamais ne permet ni de voir l'arrêt de
+    // la série, ni de vérifier que le renvoi rouvre le chemin. Au-delà de
+    // DEMO_VERSAND_LIMIT envois dans la même session, la porte de démo refuse
+    // comme la vraie : même statut, même `grund`.
+    if(DEMO_GESENDET>=DEMO_VERSAND_LIMIT){
+      const e=new Error("Das Versand-Limit für Einladungs-E-Mails ist erreicht. Die bereits verschickten Einladungen sind unterwegs; die übrigen bitte später erneut senden.");
+      e.status=429;e.grund="versand_limit";throw e;}
+    DEMO_GESENDET++;
+    DEMO_KONTEN=[...DEMO_KONTEN,{id:"dk-"+uid(),email:body.email,role:body.role,drole:body.drole||null,mitarbeiter_id:body.mitarbeiter_id||null,aktiv:true,confirmed:false,created_at:""}];
+    return{ok:true,delivery:"smtp_accepted"};}
+  if(a==="reinvite"){
+    const ziel=String(body.email||"").trim().toLowerCase();
+    const p=DEMO_KONTEN.find(x=>String(x.email||"").toLowerCase()===ziel);
+    if(!p){const e=new Error("Kein Konto zu dieser E-Mail — bitte normal einladen.");e.status=404;e.grund="kein_konto";throw e;}
+    if(p.confirmed){const e=new Error("Dieses Konto ist bereits aktiv — eine Einladung erneut zu senden ändert nichts.");e.status=409;e.grund="schon_aktiv";throw e;}
+    if(DEMO_GESENDET>=DEMO_VERSAND_LIMIT){
+      const e=new Error("Das Versand-Limit für E-Mails ist erreicht. Bitte später erneut senden.");
+      e.status=429;e.grund="versand_limit";throw e;}
+    DEMO_GESENDET++;
+    return{ok:true,delivery:"smtp_accepted",art:"passwort_link"};}
   if(a==="setRole"){DEMO_KONTEN=DEMO_KONTEN.map(p=>p.id===body.userId?{...p,role:"disposition",drole:body.drole,droles:[body.drole]}:p);return{ok:true};}
   if(a==="setDroles"){const dl=[...new Set(body.droles||[])];DEMO_KONTEN=DEMO_KONTEN.map(p=>p.id===body.userId?{...p,role:"disposition",drole:dl[0]||p.drole,droles:dl}:p);return{ok:true};}
   if(a==="setActive"){DEMO_KONTEN=DEMO_KONTEN.map(p=>p.id===body.userId?{...p,aktiv:!!body.aktiv}:p);return{ok:true};}
@@ -16519,6 +16546,16 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
 
   // ---- Gestion des comptes (Master/Chefin) via l'Edge Function "admin-accounts" ----
   const isAdmin=istAdmin(drole);
+  // ============================================================
+  //  07.10.2026 · Wortlaut 378 — LE DOSSIER SANS LA CLÉ.
+  //  `istAdmin` commandait la colonne « Konto » : la Verwaltung tenait la
+  //  fiche entière de l'homme — nom, e-mail, langue, congés, documents,
+  //  fonctions — et ne pouvait pas lui ouvrir son accès. Le droit ÉTROIT
+  //  vit maintenant dans roles.js, et la porte serveur rejoue la même liste :
+  //  inviter un MITARBEITER, jamais un rôle de Disposition. Les gestes qui
+  //  touchent au pouvoir (Rollen, Reset, Löschen) restent `isAdmin`.
+  // ============================================================
+  const darfEinladen=darfMitarbeiterEinladen(drole);
   const[konten,setKonten]=useState(null);   // liste des comptes ; null = pas encore chargé
   // S32 — le TROISIÈME état, celui qui manquait : `[]` disait « il n'y en a
   // aucun » aussi bien après un 200 vide qu'après un 401. Ici vit le fait
@@ -16537,7 +16574,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
   // S32 — « échec ≠ absence » (même famille que les n°57 / n°165 / n°339).
   const loadKonten=async()=>{try{const d=await callAdmin({action:"list"});setKonten(d.profiles||[]);setKontenFehler("");}
     catch(e){setKonten([]);setKontenFehler((e&&e.message)||tt("Dieser Bereich konnte nicht geladen werden."));toast&&toast(e.message,"warn");}};
-  useEffect(()=>{if(isAdmin)loadKonten(); },[]);
+  useEffect(()=>{if(isAdmin||darfEinladen)loadKonten(); },[]);
   const accOf=(m)=>(konten||[]).find(p=>p.mitarbeiter_id===m.id||(p.email&&m.email&&p.email.toLowerCase()===(m.email||"").toLowerCase()));
   const inviteMA=async(m)=>{if(!m.email)return toast&&toast("Zuerst E-Mail eintragen","warn");
     setBusyK(m.id);try{const result=await callAdmin({action:"invite",email:m.email.trim(),role:"mitarbeiter",mitarbeiter_id:m.id,redirectTo:location.origin});
@@ -16550,6 +16587,99 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
         ? "Einladung an den E-Mail-Server übergeben: "+m.email+" · Bitte auch den Spam-Ordner prüfen."
         : "Einladung gesendet an "+m.email);
       await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
+  // ============================================================
+  //  07.10.2026 · Wortlaut 379 — « ÇA C'EST BLOQUÉ PARCE QUE J'AI INVITÉ
+  //  PLUSIEURS MITARBEITER À LA FOIS... ÇA DOIT ÊTRE DE NOUVEAU DISPONIBLE...
+  //  IL DOIT AVOIR UN BOUTON QUI PERMET D'INVITER TOUT CEUX QUI SONT
+  //  INVITABLES EN MÊME TEMPS ÉGALEMENT. »
+  //
+  //  DEUX MANQUES, ET LE PREMIER EXPLIQUE LE BLOCAGE. Inviter dix hommes
+  //  voulait dire dix clics, dix envois de suite — et la limite d'envoi
+  //  d'Auth tombe au milieu. L'invitation échouait alors, mais le compte,
+  //  lui, pouvait déjà exister : la ligne passait à « ⏳ Eingel. », le bouton
+  //  « Einladen » disparaissait, et il ne restait que « Reset » et
+  //  « Löschen ». Pour renvoyer un courriel perdu, il fallait DÉTRUIRE
+  //  l'accès et le recréer. C'est le « bloqué » du Wortlaut : rien n'était
+  //  cassé, il n'y avait simplement plus aucun chemin de retour.
+  //
+  //  Le renvoi existe donc maintenant (`reinvite`, côté Edge Function), et
+  //  l'envoi groupé connaît la limite au lieu de la heurter : il part UN PAR
+  //  UN, s'arrête NET au premier `versand_limit`, et NOMME ce qui est parti
+  //  et ce qui reste. S'arrêter n'est pas échouer — les invitations déjà
+  //  remises au serveur sont en route, et les autres se reprennent plus tard
+  //  par le même bouton, qui ne repropose que ce qui manque encore.
+  // ============================================================
+  /** L'état d'accès d'UN Mitarbeiter, nommé — jamais deviné d'un vide.
+   *  `unbekannt` quand la liste des comptes n'a pas pu être lue (S32). */
+  const einladeStand=(m)=>{
+    if(!m.email||!clean(m.email))return{st:"ohne_mail",wort:"keine E-Mail"};
+    if(kontenFehler||konten===null)return{st:"unbekannt",wort:kontenFehler||tt("Wird geladen …")};
+    const a=accOf(m);
+    if(!a)return{st:"einladbar",wort:tt("Einladen")};
+    if(a.aktiv===false)return{st:"gesperrt",wort:"⛔",acc:a};
+    if(a.confirmed)return{st:"aktiv",wort:tt("✓ Aktiv"),acc:a};
+    return{st:"erneut",wort:tt("⏳ Eingel."),acc:a};};
+  const reinviteMA=async(m)=>{
+    setBusyK(m.id);
+    try{
+      await callAdmin({action:"reinvite",email:(m.email||"").trim(),redirectTo:location.origin});
+      await logEreignis({domaene:"zugaenge",aktion:"zugang_eingeladen",
+        akteur:verlaufAkteur()?.name||"",rolle:verlaufAkteur()?.rolle||"",
+        ref:{mitarbeiter:m.name||m.id},vorher:"eingeladen, ohne Antwort",nachher:"erneut eingeladen",
+        details:{email:(m.email||"").trim(),rollen:"mitarbeiter",art:"passwort_link"}});
+      // On ne promet pas « une nouvelle invitation » : ce qui part est un lien
+      // de mot de passe, et c'est ce que la personne va lire.
+      toast&&toast("Link zum Passwort-Setzen an "+m.email+" gesendet · Bitte auch den Spam-Ordner prüfen.");
+      await loadKonten();
+    }catch(e){toast&&toast(e.message,"warn");}
+    setBusyK("");};
+  // Ceux à qui il reste quelque chose à envoyer : jamais un compte actif,
+  // jamais un compte désactivé (le rouvrir est un autre geste), jamais un
+  // homme sans adresse — et rien du tout tant que la liste n'est pas lue.
+  const einladbare=(sd.mitarbeiter||[]).filter(m=>["einladbar","erneut"].includes(einladeStand(m).st));
+  const[sammelLauf,setSammelLauf]=useState(null); // {gesamt,fertig,name} pendant l'envoi
+  const alleEinladen=async()=>{
+    if(!einladbare.length||sammelLauf)return;
+    const neu=einladbare.filter(m=>einladeStand(m).st==="einladbar");
+    const wieder=einladbare.filter(m=>einladeStand(m).st==="erneut");
+    if(!await frage({titel:tt("Alle einladbaren Mitarbeiter einladen?"),gefahr:false,
+      text:`${einladbare.length} ${tt("Mitarbeiter erhalten eine E-Mail.")}`,
+      details:[neu.length?`${neu.length}× ${tt("Einladen")}`:"",
+        wieder.length?`${wieder.length}× ${tt("Erneut senden")}`:"",
+        einladbare.map(m=>m.name||m.email).join(", ")].filter(Boolean).join(" · "),
+      okLabel:tt("Senden")}))return;
+    const geschafft=[];const gescheitert=[];let limit=false;
+    for(let i=0;i<einladbare.length;i++){
+      const m=einladbare[i];
+      setSammelLauf({gesamt:einladbare.length,fertig:i,name:m.name||m.email});
+      const erneut=einladeStand(m).st==="erneut";
+      try{
+        await callAdmin(erneut
+          ?{action:"reinvite",email:(m.email||"").trim(),redirectTo:location.origin}
+          :{action:"invite",email:(m.email||"").trim(),role:"mitarbeiter",mitarbeiter_id:m.id,redirectTo:location.origin});
+        await logEreignis({domaene:"zugaenge",aktion:"zugang_eingeladen",
+          akteur:verlaufAkteur()?.name||"",rolle:verlaufAkteur()?.rolle||"",
+          ref:{mitarbeiter:m.name||m.id},
+          vorher:erneut?"eingeladen, ohne Antwort":"kein Zugang",
+          nachher:erneut?"erneut eingeladen":"mitarbeiter",
+          details:{email:(m.email||"").trim(),rollen:"mitarbeiter",sammel:true}});
+        geschafft.push(m.name||m.email);
+      }catch(e){
+        // La limite d'envoi ARRÊTE la série : continuer brûlerait les autres
+        // sans qu'aucun courriel ne parte, et la trace dirait qu'ils ont été
+        // invités. Les suivants restent « einladbar » — le même bouton les
+        // reprendra, sans redemander ceux qui sont déjà partis.
+        if(e&&e.grund==="versand_limit"){limit=true;break;}
+        gescheitert.push(`${m.name||m.email} (${(e&&e.message)||"?"})`);
+      }
+    }
+    setSammelLauf(null);
+    await loadKonten();
+    const rest=einladbare.length-geschafft.length-gescheitert.length;
+    const stueck=[`${geschafft.length}/${einladbare.length} ${tt("gesendet")}`];
+    if(limit)stueck.push(`⏸ ${tt("Versand-Limit erreicht")} — ${rest} ${tt("offen")}`);
+    if(gescheitert.length)stueck.push(`⚠ ${gescheitert.join(" · ")}`);
+    toast&&toast(stueck.join(" · "),limit||gescheitert.length?"warn":undefined);};
   const resetPw=async(acc)=>{if(!acc||!acc.id){toast&&toast("Noch kein Konto — zuerst einladen.","warn");return;}
     // 04.09.2026, règle (1) — A1-39. Le geste coupe IMMÉDIATEMENT l'accès de
     // quelqu'un : son ancien mot de passe ne vaut plus rien à la seconde même.
@@ -17006,17 +17136,44 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
               retombe a 100 % sous 390 px par la regle de la maison (l.89). */}
           <td data-lbl={tt("Urlaub/J.")}><GeduldigesFeld className="inp cell w-menge" ankerName="ma-urlaubtage" type="number" min="0" value={m.urlaubTage??""} placeholder={String(sd.urlaubTage||25)} title={tt("Urlaubsanspruch pro Jahr (leer = Standard)")}
             pruefen={(v)=>zahlUrteil(v,{min:0,max:365,ganz:true})} onCommit={(v)=>upd(m.id,"urlaubTage",zahlWert(v))}/></td>
-          {isAdmin&&<td data-lbl={tt("Konto")}>{(()=>{const a=accOf(m);
-            if(a)return(<span className="konto-st">{a.aktiv===false?"⛔":a.confirmed?tt("✓ Aktiv"):tt("⏳ Eingel.")}<button className="linkbtn" disabled={busyK===m.email} onClick={()=>resetPw(a)}>Reset</button><button className="linkbtn del" style={{color:C.red}} disabled={busyK===a.email} onClick={()=>deleteAcc(a)}>{tt("Löschen")}</button></span>);
+          {(isAdmin||darfEinladen)&&<td data-lbl={tt("Konto")}>{(()=>{const stand=einladeStand(m);const a=stand.acc;
             // S32 — LE MENSONGE MENAIT A UN ACTE. Liste des comptes non lue
             // (401 mesuré le 04.09) → `accOf` ne trouve personne → l'écran
             // proposait « Einladen » sur CHAQUE ligne, y compris pour des gens
             // qui ont déjà un accès. Tant qu'on ne sait pas, on ne propose
             // pas : le bouton reste en place, il est seulement inerte.
-            return(<button className="btn-ghost sm" title={kontenFehler||undefined} disabled={!m.email||busyK===m.id||!!kontenFehler} onClick={()=>inviteMA(m)}>{busyK===m.id?"…":tt("Einladen")}</button>);})()}</td>}
+            if(stand.st==="unbekannt"||stand.st==="ohne_mail")
+              return(<button className="btn-ghost sm" title={kontenFehler||(stand.st==="ohne_mail"?tt("Zuerst E-Mail eintragen"):undefined)}
+                disabled onClick={()=>{}}>{tt("Einladen")}</button>);
+            if(stand.st==="einladbar")
+              return(<button className="btn-ghost sm" disabled={busyK===m.id||!!sammelLauf} onClick={()=>inviteMA(m)}>{busyK===m.id?"…":tt("Einladen")}</button>);
+            // 07.10.2026 — LE CHEMIN DE RETOUR. Un compte invité et jamais
+            // confirmé n'avait que « Reset » et « Löschen » : pour renvoyer un
+            // courriel perdu il fallait détruire l'accès. Le renvoi est ici,
+            // à côté de l'état qui le réclame — et il reste ouvert au profil
+            // qui invite, puisque c'est le même geste.
+            return(<span className="konto-st">{stand.wort}
+              {stand.st==="erneut"&&<button className="linkbtn" disabled={busyK===m.id||!!sammelLauf}
+                title={tt("Erneut senden: Die Person erhält einen Link, um ihr Passwort zu setzen.")}
+                onClick={()=>reinviteMA(m)}>{busyK===m.id?"…":tt("Erneut senden")}</button>}
+              {isAdmin&&a&&<button className="linkbtn" disabled={busyK===m.email} onClick={()=>resetPw(a)}>Reset</button>}
+              {isAdmin&&a&&<button className="linkbtn del" style={{color:C.red}} disabled={busyK===a.email} onClick={()=>deleteAcc(a)}>{tt("Löschen")}</button>}</span>);})()}</td>}
           <td><button className="edp-del" onClick={()=>del(i)}>{tt("×")}</button></td></tr>))}</tbody></table></div>
       <button className="btn-addp" style={{marginTop:10}} onClick={add}>{tt("+ Mitarbeiter")}</button>
-      {isAdmin&&<div className="hint" style={{marginTop:8}}>{tt("„Einladen“ sendet eine E-Mail; die Person legt selbst ihr Passwort fest. Ein Mitarbeiter-Konto ist strikt an diesen Namen gebunden.")}</div>}</Sec>
+      {/* 07.10.2026 · Wortlaut 379 — « UN BOUTON QUI PERMET D'INVITER TOUT CEUX
+          QUI SONT INVITABLES EN MÊME TEMPS ». Il ne propose QUE ce qui reste
+          à envoyer : ni les comptes actifs, ni les comptes désactivés, ni
+          ceux sans adresse — et rien tant que la liste des comptes n'a pas
+          été lue, puisqu'alors on ne sait pas. Le compteur EST la liste. */}
+      {(isAdmin||darfEinladen)&&<div className="wax-bar no-print" style={{marginTop:10}}>
+        <button className="btn-dark" disabled={!einladbare.length||!!sammelLauf} onClick={alleEinladen}>
+          ✉ <span>{tt("Alle einladbaren einladen (")}{einladbare.length})</span></button>
+        {sammelLauf&&<span className="fns">{sammelLauf.fertig}/{sammelLauf.gesamt} · {sammelLauf.name}</span>}
+        {!einladbare.length&&!kontenFehler&&konten!==null&&
+          <span className="fns">{tt("Alle eingeladen — niemand offen.")}</span>}
+      </div>}
+      {(isAdmin||darfEinladen)&&<div className="hint" style={{marginTop:8}}>{tt("„Einladen“ sendet eine E-Mail; die Person legt selbst ihr Passwort fest. Ein Mitarbeiter-Konto ist strikt an diesen Namen gebunden.")}
+        {" "}{tt("Erreicht der Versand sein Limit, hält der Sammelversand an und nennt, wer noch offen ist — dieselbe Schaltfläche nimmt die Übrigen später auf.")}</div>}</Sec>
     {/* ============================================================
         01.10.2026 · W7 (Wortlaut 259 et 372) — « LES NOMS NE SONT PAS ENCORE
         CLASSÉS » : LA LISTE ENTRE DANS L'ÉCRAN.
