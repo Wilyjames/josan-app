@@ -47,6 +47,9 @@ import { dokumentFeld } from "../objekt.js";
 import { kundenBlockschrift } from "../pdf.js";
 import { TAGE_HINWEIS, LNW_LEGENDE } from "../../lnwVordruck.js";
 import { stift, zeitBerlin, unterschriftenNachZone } from "./werkzeug.js";
+// 02.10.2026 — où se pose chaque trait : la MÊME table que l'écran du mode
+// client lit, dans un fichier sans dépendance (voir son en-tête).
+import { UNTERSCHRIFT_FELDER } from "./unterschriftFelder.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 const wert = (D, name) => { const f = dokumentFeld(D, name); return f.bekannt ? String(f.wert) : null; };
@@ -123,7 +126,7 @@ async function fwdBlatt(pdf, page, fonts, D, n, protokoll, seite) {
     const block = kundenBlockschrift(ag, ["name"]);
     if (block) s.zelle("unterschrift.auftraggeber.name", [block.firma, block.name].filter(Boolean).join(" "),
       { x: 690, y: 492, max: 41, size: 5, min: 3.5, zeilenMax: 2, ausrichtung: "center" });
-    await s.bild("unterschrift.auftraggeber.bild", ag.bild, { x: 690, y: 448.5, w: 41, h: 17 });
+    await s.bild("unterschrift.auftraggeber.bild", ag.bild, UNTERSCHRIFT_FELDER.fwd.auftraggeber);
   }
   // « Firmenintern geprüft; sachlich richtig » : la date au-dessus de son
   // trait, le trait du supérieur au-dessus du sien.
@@ -131,7 +134,7 @@ async function fwdBlatt(pdf, page, fonts, D, n, protokoll, seite) {
   if (vg) {
     s.zelle("unterschrift.vorgesetzter.datum", zeitBerlin(vg.zeit), { x: 678, y: 98, max: 120, size: 8, min: 5.5 });
     s.zelle("unterschrift.vorgesetzter.name", vg.name, { x: 742, y: 98, max: 58, size: 6, min: 4.5 });
-    await s.bild("unterschrift.vorgesetzter.bild", vg.bild, { x: 678, y: 51, w: 122, h: 26 });
+    await s.bild("unterschrift.vorgesetzter.bild", vg.bild, UNTERSCHRIFT_FELDER.fwd.vorgesetzter);
   }
 }
 
@@ -182,7 +185,7 @@ async function infragoBlatt(pdf, page, fonts, D, n, protokoll, seite) {
   const signiert = unterschriftenNachZone(D);
   const sakra = signiert.get("sakra");
   if (sakra) {
-    await s.bild("unterschrift.sakra.bild", sakra.bild, { x: 546, y: 479, w: 126, h: 23 });
+    await s.bild("unterschrift.sakra.bild", sakra.bild, UNTERSCHRIFT_FELDER.infrago.sakra);
     s.zelle("unterschrift.sakra.datum", zeitBerlin(sakra.zeit), { x: 592, y: 472, max: 60, size: 5.5, min: 4 });
     // « Firma und Name des SAKRA in Blockschrift » : la firme est imprimée,
     // le nom est celui que la signature porte (Wortlaut 263 ⑤).
@@ -190,7 +193,7 @@ async function infragoBlatt(pdf, page, fonts, D, n, protokoll, seite) {
   }
   const ag = signiert.get("auftraggeber");
   if (ag) {
-    await s.bild("unterschrift.auftraggeber.bild", ag.bild, { x: 683, y: 479, w: 124, h: 23 });
+    await s.bild("unterschrift.auftraggeber.bild", ag.bild, UNTERSCHRIFT_FELDER.infrago.auftraggeber);
     s.zelle("unterschrift.auftraggeber.datum", zeitBerlin(ag.zeit), { x: 728, y: 472, max: 60, size: 5.5, min: 4 });
     const block = kundenBlockschrift(ag, ["organisation", "name"]);
     if (block) s.zelle("unterschrift.auftraggeber.name", [block.firma, block.name].filter(Boolean).join(" · "),

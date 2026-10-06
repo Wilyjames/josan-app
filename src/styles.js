@@ -16741,4 +16741,36 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 }
 .tut-karte{max-height:60dvh}
 /* ---- fin LA CARTE DU TUTORIAL ET LA BARRE DU TELEPHONE ---- */
+
+/* ============================================================
+   02.10.2026 - SIGNER SUR LE TEMPLATE, A L ENDROIT INDIQUE.
+
+   Le composant VorlageUnterschrift montre la feuille du modele avec la case
+   du signataire mise en evidence a sa place exacte, et sous elle le pad du
+   Uebergabeprotokoll. Le trait du pad se pose dans la case pendant qu on
+   signe. La case est placee en POURCENTAGES par le composant : la feuille
+   doit donc etre un repere (position:relative), et l image la remplir sans
+   marge, sinon le calque glisserait de la largeur d une bordure.
+
+   Vide, la case se signale par un contour dore qui pulse : un texte ecrit
+   dans 23 points serait illisible sur un telephone. Qui a demande moins de
+   mouvement ne la voit pas pulser, seulement cerclee.
+
+   Jetons seulement : aucune couleur en dur, aucun degrade, aucun important.
+   AUCUN ACCENT GRAVE : styles.js est un GABARIT.
+   ============================================================ */
+.vu{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.vu-blatt{position:relative;margin:0;padding:0;border:var(--bd);border-radius:var(--r-s);
+ overflow:hidden;background:var(--flaeche)}
+.vu-seite{display:block;width:100%;height:auto}
+.vu-feld{position:absolute;box-sizing:border-box;border:2px solid var(--nacht-gold);
+ border-radius:3px;background:var(--akzent-weich);overflow:hidden;
+ display:flex;align-items:center;justify-content:center;animation:vuPuls 1.6s ease-in-out infinite}
+.vu-feld-voll{animation:none;background:transparent}
+.vu-strich{width:100%;height:100%;object-fit:contain}
+.vu-legende{margin:0;padding:var(--sp-2) var(--sp-3);border-top:var(--bd);
+ font-size:var(--fs-sm);font-weight:700;color:var(--akzent-tx);background:var(--flaeche)}
+@keyframes vuPuls{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 4px var(--nacht-gold)}}
+@media (prefers-reduced-motion:reduce){.vu-feld{animation:none}}
+/* ---- fin SIGNER SUR LE TEMPLATE ---- */
 `;

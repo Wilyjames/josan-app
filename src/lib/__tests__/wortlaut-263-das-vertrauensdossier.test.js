@@ -384,13 +384,17 @@ describe("UNITÉ · §3.3 — « Zur Unterschrift freigeben » : quatre vérific
       .not.toContain(V.BEREIT_ZUR_UNTERSCHRIFT);
   });
 
-  it("① une Pflichtangabe ouverte refuse, et NOMME le champ", () => {
+  // 02.10.2026 · DÉCISION DE WILFRID : « tout ne doit pas être complet pour
+  // aller faire signer… dès que le LN-Manager freigeben, ça doit être considéré
+  // comme complet ». Une Pflichtangabe ouverte REFUSAIT la libération ; elle ne
+  // la refuse plus. Ce qui doit rester vrai, et que ce banc tient : le manque
+  // n'est pas effacé, il reste NOMMÉ sur le document.
+  it("① une Pflichtangabe ouverte ne refuse plus la libération, et reste nommée", () => {
     const { gabarit, dok } = lnw(LNW_INFRAGO);
     const mitLuecke = { ...dok, zuErgaenzen: [{ feld: "projektNr", label: "Projekt-Nr.:", pflicht: true, grund: "aus dem Plan nicht bekannt" }] };
     const r = V.freigabePruefen(mitLuecke, gabarit, { plan: PLAN_OK(gabarit), einsaetze: EINS(), empfaenger: LESER });
-    expect(r.refus.code).toBe("pflichtfelder_offen");
-    expect(r.refus.pruefung).toBe(V.FREIGABE_PRUEFUNG.PFLICHT);
-    expect(r.refus.felder).toEqual(["Projekt-Nr.:"]);
+    expect(r.refus ? r.refus.code : null, "le manque ne bloque plus la libération").not.toBe("pflichtfelder_offen");
+    expect(O.offenePflicht(mitLuecke).map((o) => o.label), "il reste nommé sur le document").toEqual(["Projekt-Nr.:"]);
   });
 
   it("① une ligne sans fonction du vordruck refuse, et nomme la personne", () => {
@@ -1139,17 +1143,20 @@ describe("CHAÎNE · §3.3 — la libération passe la porte, et une correction 
     expect(f.empreinte).toBe(g.ausgabe.empreinte);
   });
 
-  it("une Pflichtangabe ouverte refuse AVANT de tirer la moindre pièce", async () => {
+  // 02.10.2026 · décision de Wilfrid (voir ① plus haut) : la libération passe
+  // malgré une Pflichtangabe ouverte, de bout en bout par la porte, et le
+  // manque reste sur le document RANGÉ, pas seulement sur celui qu'on a tenu.
+  it("une Pflichtangabe ouverte : la libération passe la porte, et le manque reste rangé", async () => {
     const W = welt();
     vi.resetModules();
     const { dokumentAblage, dok, gabarit } = await abgelegt();
     const mitLuecke = { ...dok, zuErgaenzen: [{ feld: "projektNr", label: "Projekt-Nr.:", pflicht: true, grund: "nicht bekannt" }] };
     await dokumentAblage.speichern(mitLuecke);
     const r = await dokumentAblage.freigeben(dok.id, { ...FREI, gabarit });
-    expect(r.refus.code).toBe("pflichtfelder_offen");
-    // Aucun artefact orphelin : rien n'a été rangé.
-    expect(W.dok(dok.id).ausgabe, "un PDF a été tiré malgré le refus").toBeNull();
-    expect(V.freigabeStand(W.dok(dok.id))).toBeNull();
+    expect(r.refus, "la libération est refusée").toBeUndefined();
+    expect(V.istFreigegeben(W.dok(dok.id)), "la version est libérée").toBe(true);
+    expect(O.offenePflicht(W.dok(dok.id)).map((o) => o.label), "le manque reste rangé avec le document")
+      .toEqual(["Projekt-Nr.:"]);
   });
 
   it("une correction après la libération la RETIRE, et le Verlauf la nomme", async () => {
@@ -1560,14 +1567,28 @@ describe("RENDU · DokumentAnsicht — le bouton, ses motifs, les pastilles et l
     ...extra,
   });
 
-  it("le bouton de libération est grisé AVEC le motif de la vérification qui refuse (S38)", async () => {
+  // 02.10.2026 · décision de Wilfrid : une Pflichtangabe ouverte ne grise plus
+  // le bouton. La garantie S38 (« un bouton grisé dit pourquoi ») n'est pas
+  // perdue pour autant : elle est tenue ci-dessous par une vérification qui
+  // refuse ENCORE, une ligne de travail sans fonction du modèle.
+  it("une Pflichtangabe ouverte ne grise plus le bouton de libération", async () => {
     const { gabarit, dok } = lnw(LNW_INFRAGO);
     const mitLuecke = { ...dok, zuErgaenzen: [{ feld: "projektNr", label: "Projekt-Nr.:", pflicht: true, grund: "nicht bekannt" }] };
     const html = await peins(basis(mitLuecke, gabarit));
     expect(html).toContain('data-anker="dokument.freigeben"');
+    expect(knopf(html, "dka-freigeben"), "le manque grise encore le bouton").not.toContain("disabled");
+  });
+
+  it("le bouton de libération est grisé AVEC le motif de la vérification qui refuse encore (S38)", async () => {
+    const { gabarit, dok } = lnw(LNW_INFRAGO);
+    const t = dok.tabellen.blatt1.slice();
+    const i = t.findIndex((z) => z && z.leer !== true && z.name);
+    t[i] = { ...t[i], taetigkeit: "" };
+    const ohne = { ...dok, tabellen: { ...dok.tabellen, blatt1: t } };
+    const nein = V.freigabePflichtPruefen(ohne, gabarit);
+    expect(nein && nein.code, "TÉMOIN : cette feuille refuse bien encore").toBe("freigabe_funktion_ohne_zuordnung");
+    const html = await peins(basis(ohne, gabarit));
     expect(knopf(html, "dka-freigeben"), "le bouton de libération n'est pas grisé").toContain("disabled");
-    // Le motif est celui de la règle, mot pour mot — l'écran ne le réécrit pas.
-    expect(html).toContain("Pflichtangaben fehlen");
   });
 
   it("les quatre vérifications passées : le bouton est pressable et dit ce qu'il vérifie", async () => {

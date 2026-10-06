@@ -50,7 +50,7 @@ import { gleicherName } from "../format.js";
 // dans le navigateur.
 import { istProfil } from "../roles.js";
 import {
-  normDokument, refus, offenePflicht, dokumentZelle, entscheidungEintrag,
+  normDokument, refus, offenePflicht, dokumentZelle, entscheidungEintrag, letzteFreigabe,
   D_FREIGABE, D_FREIGABE_ZURUECK, D_ANGENOMMEN, D_KORREKTUR,
   Z_ENTWURF, Z_ZU_ERGAENZEN, Z_GESENDET, Z_ZURUECK,
   Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT,
@@ -109,12 +109,21 @@ export const FREIGABE_PRUEFUNGEN = Object.freeze([
 export function freigabePflichtPruefen(dokument, gabarit) {
   const d = normDokument(dokument);
   if (!d) return refus("unbekanntes_dokument");
-  const offen = offenePflicht(d);
-  if (offen.length) {
-    return refus("pflichtfelder_offen", {
-      pruefung: FREIGABE_PRUEFUNG.PFLICHT, felder: offen.map((o) => o.label),
-    });
-  }
+  // 02.10.2026 — DÉCISION DE WILFRID : « tout ne doit pas être complet pour
+  // aller faire signer… dès que le LN-Manager freigeben, ça doit être
+  // considéré comme complet ».
+  //
+  // Une Pflichtangabe ouverte REFUSAIT ici la libération. La signature, elle,
+  // exige une version complète OU libérée (`darfZoneUnterschreiben`). Les deux
+  // ensemble faisaient qu'un LN incomplet ne pouvait jamais être ni libéré ni
+  // signé : la décision de Wilfrid serait restée lettre morte.
+  //
+  // Les Pflichtangaben ouvertes ne refusent donc plus la libération : c'est le
+  // LN-Manager qui en prend la responsabilité, et sa décision est tracée. Elles
+  // ne DISPARAISSENT pas pour autant : `zuErgaenzen` reste sur le document, et
+  // l'écran les montre toujours (« Noch zu ergänzen »). Ce qui reste refusé
+  // ici, c'est ce que la libération ne peut pas couvrir : une fonction de
+  // travail sans correspondance au modèle (la feuille partirait avec un trou).
   const abschnitte = gabarit && Array.isArray(gabarit.abschnitte) ? gabarit.abschnitte : null;
   if (!abschnitte) {
     // Pas de gabarit lisible : on ne DÉCLARE PAS que les fonctions collent —
@@ -393,11 +402,9 @@ export function freigabePruefen(dokument, gabarit, { plan = null, einsaetze = nu
 export function freigabeStand(dokument) {
   const d = normDokument(dokument);
   if (!d) return null;
-  const paar = d.entscheidungen
-    .map(entscheidungEintrag).filter(Boolean)
-    .filter((e) => (e.art === D_FREIGABE || e.art === D_FREIGABE_ZURUECK) && e.version === d.version);
-  const letzte = paar.length ? paar[paar.length - 1] : null;
-  if (!letzte || letzte.art !== D_FREIGABE) return null;
+  // La règle vit dans `objekt.js` (`letzteFreigabe`), lue aussi par la signature.
+  const letzte = letzteFreigabe(d);
+  if (!letzte) return null;
   const n = letzte.nachher && typeof letzte.nachher === "object" ? letzte.nachher : null;
   return {
     von: letzte.von, am: letzte.am, version: letzte.version, grund: letzte.grund,

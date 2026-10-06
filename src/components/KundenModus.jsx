@@ -45,7 +45,10 @@ import {
   ereignisKennungNeu, kundenModusVergessen, geraetHinweis, ausgangRefus,
 } from "../lib/dokument/kundenmodus.js";
 import { GERAET_DES_SAKRA } from "../lib/dokument/unterschrift.js";
-import SignaturPad from "./SignaturPad.jsx";
+// 02.10.2026 — la signature se pose SUR la feuille, à la place de la case :
+// le composant commun, et la table des cases (sans dépendance, voir son en-tête).
+import VorlageUnterschrift from "./VorlageUnterschrift.jsx";
+import { unterschriftFeld } from "../lib/dokument/original/unterschriftFelder.js";
 
 /** Décision 31 — la consigne de la Blockschrift, mot pour mot celle que la
  *  fenêtre 4 pose à côté du champ de DokumentAnsicht. Elle dit aussi qu'elle
@@ -217,6 +220,12 @@ export default function KundenModus({
   const nameDa = !!clean(name);
   const version = dokument.version;
   const zoneLabel = clean(zone.label) || clean(zone.id);
+  // 02.10.2026 — LA CASE DE CE SIGNATAIRE SUR LA FEUILLE, et la feuille où
+  // la montrer. La table est celle que le PDF lit. Sans case connue (un modèle
+  // dont les emplacements ne sont pas encore relevés), `VorlageUnterschrift`
+  // rend le pad seul : rien ne régresse.
+  const feld = unterschriftFeld(dokument.vorlage, zone.id);
+  const seite = Array.isArray(seiten) && seiten.length ? seiten[0] : null;
 
   const ansehen = async () => {
     if (laeuft || typeof onAnsehen !== "function") return;
@@ -364,7 +373,10 @@ export default function KundenModus({
             <div className="kmo-akt">
               <button type="button" className="btn-prim" disabled={!nameDa}
                 title={!nameDa ? tt("Zuerst den Namen des Unterzeichners beim Kunden eintragen.") : tt("Im Feld unterschreiben und die Unterschrift bestätigen.")}
-                data-anker="kundenmodus.unterschreiben" onClick={() => { setFehler(""); setSchritt("zeichnen"); }}>
+                data-anker="kundenmodus.unterschreiben" onClick={() => {
+                  // La feuille se charge ICI : au tracé, elle doit être là pour
+                  // que la case s'y voie. Déjà chargée, on ne la redemande pas.
+                  setFehler(""); if (seiten === null) ansehen(); setSchritt("zeichnen"); }}>
                 {tt("Unterschreiben")}</button>
               <button type="button" className="btn-ghost" disabled={!nameDa}
                 title={!nameDa ? tt("Zuerst den Namen des Unterzeichners beim Kunden eintragen.") : tt("Eine Korrektur beim Leistungsnachweis-Manager anfordern.")}
@@ -381,9 +393,16 @@ export default function KundenModus({
           <section className="kmo-block" data-anker="kundenmodus.pad">
             {/* 4 — TRACER, effacer, confirmer CETTE version. */}
             <h3>{tt("Ihre Unterschrift")}</h3>
-            <SignaturPad onChange={neuerStrich} height={180} />
+            {/* 02.10.2026 — Wilfrid : « le Bauüberwacher signe à l'endroit
+                indiqué… sur le template », avec le pad du Übergabeprotokoll.
+                La feuille porte la case mise en évidence, et le trait du pad
+                s'y pose pendant qu'il signe. */}
+            {seite === null && feld && laeuft &&
+              <p className="kmo-hinweis" role="status">{tt("Das Formular wird geladen …")}</p>}
+            <VorlageUnterschrift seite={seite} feld={feld} label={zoneLabel}
+              bild={bild} onChange={neuerStrich} padHoehe={180} />
             <div className="kmo-akt">
-              <button type="button" className="btn-prim" disabled={laeuft || !bild || !nameDa}
+              <button type="button" className="btn-prim btn-prim-breit" disabled={laeuft || !bild || !nameDa}
                 title={laeuft ? tt("Wird gespeichert …")
                   : !bild ? tt("Zuerst im Feld darüber unterschreiben.")
                     : !nameDa ? tt("Zuerst den Namen des Unterzeichners beim Kunden eintragen.")

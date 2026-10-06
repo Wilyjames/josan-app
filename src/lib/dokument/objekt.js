@@ -404,6 +404,28 @@ export const DOKUMENT_ENTSCHEIDUNG_ARTEN = Object.freeze([
  *     document ; `[]` = il a ouvert la liste et n'en a coché aucune. Les deux
  *     ne se lisent pas pareil, et la demande vaut dans les deux cas.
  */
+/**
+ *  02.10.2026 — LA LIBÉRATION DE CETTE VERSION, en un seul endroit.
+ *
+ *  La DERNIÈRE décision de la paire (libération, retrait) posée sur la
+ *  version courante, si c'est une libération ; sinon `null`. Une libération
+ *  rangée sur une autre version ne vaut pas pour celle-ci.
+ *
+ *  Pourquoi ici et non dans `vertrauen.js` : `vertrauen.js` importe déjà
+ *  `unterschrift.js`, et la signature doit maintenant savoir si la version est
+ *  libérée. Posée dans `objekt.js`, que les deux importent, la règle a deux
+ *  lecteurs et une seule écriture, sans cycle. `freigabeStand` la lit.
+ */
+export function letzteFreigabe(dokument) {
+  const d = dokument && Array.isArray(dokument.entscheidungen) ? dokument : normDokument(dokument);
+  if (!d || !Array.isArray(d.entscheidungen)) return null;
+  const paar = d.entscheidungen
+    .map(entscheidungEintrag).filter(Boolean)
+    .filter((e) => (e.art === D_FREIGABE || e.art === D_FREIGABE_ZURUECK) && e.version === d.version);
+  const letzte = paar.length ? paar[paar.length - 1] : null;
+  return letzte && letzte.art === D_FREIGABE ? letzte : null;
+}
+
 export function entscheidungEintrag(e) {
   if (!e || typeof e !== "object") return null;
   const art = txt(e.art);

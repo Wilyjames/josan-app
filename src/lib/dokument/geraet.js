@@ -143,7 +143,12 @@ export async function pdfAnsehen(datei, { breite = 1200 } = {}) {
       // !intentPrint`), que le navigateur suspend dans un onglet caché —
       // mesuré au navigateur : l'aperçu restait figé sur « malt ».
       await page.render({ canvasContext: canvas.getContext("2d"), viewport: vp, canvas, intent: "print" }).promise;
-      seiten.push({ nr, bild: canvas.toDataURL("image/png"), breite: canvas.width, hoehe: canvas.height });
+      // 02.10.2026 — LA TAILLE EN POINTS PDF, à côté de celle en pixels. C'est
+      // elle qui permet à l'écran de poser un calque sur une case de la feuille
+      // (la case de signature du Bauüberwacher) au même endroit que le PDF, par
+      // des pourcentages : la conversion ne dépend plus de la taille affichée.
+      seiten.push({ nr, bild: canvas.toDataURL("image/png"), breite: canvas.width, hoehe: canvas.height,
+        pdfBreite: eins.width, pdfHoehe: eins.height });
     }
   } finally {
     if (aufgabe && typeof aufgabe.destroy === "function") await aufgabe.destroy();

@@ -41,7 +41,7 @@
 import { gleicherName } from "../format.js";
 import { kombiAusText } from "../funktionen.js";
 import {
-  normDokument, offenePflicht, refus,
+  normDokument, offenePflicht, refus, letzteFreigabe,
   Z_UNTERSCHRIEBEN, Z_ARCHIVIERT, Z_ABGELEHNT, UNTERSCHRIFT_MODUS_KUNDE,
 } from "./objekt.js";
 
@@ -249,8 +249,15 @@ export function darfZoneUnterschreiben(zone, person, dokument, einsaetze = [], {
       empfangAm: schon.empfangAm || null, name: schon.name || null,
     });
   }
+  // 02.10.2026 — DÉCISION DE WILFRID : « tout ne doit pas être complet pour
+  // aller faire signer… dès que le LN-Manager freigeben, ça doit être
+  // considéré comme complet ». Une obligation encore ouverte bloque donc la
+  // signature TANT QUE la version n'est pas libérée ; libérée, c'est le
+  // LN-Manager qui en a pris la responsabilité, et sa décision est tracée.
+  // La libération est celle de CETTE version : un brouillon modifié après
+  // coup perd la sienne (ablage.js), et le blocage revient.
   const offen = offenePflicht(d);
-  if (offen.length) return refus("pflicht_vor_unterschrift", { felder: offen.map((o) => o.label) });
+  if (offen.length && !letzteFreigabe(d)) return refus("pflicht_vor_unterschrift", { felder: offen.map((o) => o.label) });
   const name = txt(person && person.name);
   if (!name) return refus("ohne_person");
   const r = zone.recht || {};
