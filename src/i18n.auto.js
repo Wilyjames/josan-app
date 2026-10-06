@@ -1,6 +1,12 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Frühschicht": "Équipe du matin",
+    "Tagschicht (12 h)": "Équipe de jour (12 h)",
+    "Spätschicht": "Équipe d'après-midi",
+    "Nachtschicht": "Équipe de nuit",
+    "Früh": "Matin",
+    "Spät": "Après-midi",
     // 02.10.2026 - Wortlaut 373 : le Tutorial de tous les profils
     "Benachrichtigungen einschalten": "Activer les notifications",
     "Mit Push erfährst du sofort, wenn sich dein Plan ändert, auch wenn die App geschlossen ist.": "Avec le push, tu apprends tout de suite que ton planning change, même quand l'app est fermée.",
@@ -12064,6 +12070,12 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    "Frühschicht": "Early shift",
+    "Tagschicht (12 h)": "Day shift (12 h)",
+    "Spätschicht": "Late shift",
+    "Nachtschicht": "Night shift",
+    "Früh": "Early",
+    "Spät": "Late",
     // 02.10.2026 - Wortlaut 373 : le Tutorial de tous les profils
     "Benachrichtigungen einschalten": "Turn on notifications",
     "Mit Push erfährst du sofort, wenn sich dein Plan ändert, auch wenn die App geschlossen ist.": "With push, you learn at once when your schedule changes, even when the app is closed.",
@@ -24106,6 +24118,12 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    "Frühschicht": "Sabah vardiyası",
+    "Tagschicht (12 h)": "Gündüz vardiyası (12 sa)",
+    "Spätschicht": "Akşam vardiyası",
+    "Nachtschicht": "Gece vardiyası",
+    "Früh": "Sabah",
+    "Spät": "Akşam",
     // 02.10.2026 - Wortlaut 373 : le Tutorial de tous les profils
     "Benachrichtigungen einschalten": "Bildirimleri aç",
     "Mit Push erfährst du sofort, wenn sich dein Plan ändert, auch wenn die App geschlossen ist.": "Push ile planın değiştiğinde, uygulama kapalı olsa bile hemen haberin olur.",
@@ -36149,6 +36167,12 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    "Frühschicht": "Zmiana poranna",
+    "Tagschicht (12 h)": "Zmiana dzienna (12 h)",
+    "Spätschicht": "Zmiana popołudniowa",
+    "Nachtschicht": "Zmiana nocna",
+    "Früh": "Rano",
+    "Spät": "Popołudnie",
     // 02.10.2026 - Wortlaut 373 : le Tutorial de tous les profils
     "Benachrichtigungen einschalten": "Włącz powiadomienia",
     "Mit Push erfährst du sofort, wenn sich dein Plan ändert, auch wenn die App geschlossen ist.": "Dzięki push od razu wiesz, gdy zmienia się twój plan, nawet gdy aplikacja jest zamknięta.",
@@ -48198,6 +48222,12 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    "Frühschicht": "Tura de dimineață",
+    "Tagschicht (12 h)": "Tura de zi (12 h)",
+    "Spätschicht": "Tura de după-amiază",
+    "Nachtschicht": "Tura de noapte",
+    "Früh": "Dimineață",
+    "Spät": "După-amiază",
     // 02.10.2026 - Wortlaut 373 : le Tutorial de tous les profils
     "Benachrichtigungen einschalten": "Activează notificările",
     "Mit Push erfährst du sofort, wenn sich dein Plan ändert, auch wenn die App geschlossen ist.": "Cu push afli imediat când se schimbă planul tău, chiar și când aplicația este închisă.",

@@ -1,0 +1,139 @@
+{
+  "joue_le": "2026-10-01T21:37:00.165Z",
+  "rapport": "U-machbarkeit.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre u-machbarkeit",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "u-machbarkeit",
+      "origine": "clause 310 — les trois recettes de l'écran machbarkeit (registre schirme-nach-abbildung.json), jouées dans la fiche d'un projet du staging VT2609, en simulation",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": false,
+          "phrase": "mb-r1 · Le tableau du §1 nomme les nuits sans couverture, et l'option A nomme ce qu'elle découvre ailleurs : FAIL — Uhrzeit (4e label du formulaire, sans ancre) : :scope > label:nth-of-type(4) > input absent"
+        },
+        {
+          "ok": false,
+          "phrase": "mb-r2 · Une source non lue ne rend pas « faisable » : BLOCKED — Uhrzeit (4e label du formulaire, sans ancre) : :scope > label:nth-of-type(4) > input absent"
+        },
+        {
+          "ok": false,
+          "phrase": "mb-r3 · La variante est tracée, l'acceptation est un second geste, le plan ne bouge pas : BLOCKED — « Variante speichern » et « Unter Bedingungen annehmen » écrivent au projet et au Verlauf sans retour (« Verwerfen » marque, n efface pas), et la cloche du Teamleiter se lit sous SON profil : semer un projet U310 et AUTORISER une variante et une acceptation à sens unique, avec un second profil (teamleiter) pour la cloche et une lecture du Wochenplan inchangé"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CgjHuO1_",
+          "seite": "CgjHuO1_",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "u_sprache": "de-DE",
+        "u_mb_projet": {
+          "ok": true,
+          "projekt": "VT2609-B01 Frankfurt",
+          "u310": false
+        },
+        "rezept_mb-r1": {
+          "statut": "FAIL",
+          "grund": "Uhrzeit (4e label du formulaire, sans ancre) : :scope > label:nth-of-type(4) > input absent",
+          "lu": {
+            "periode_du_projet": [
+              "",
+              ""
+            ]
+          }
+        },
+        "rezept_mb-r2": {
+          "statut": "BLOCKED",
+          "grund": "Uhrzeit (4e label du formulaire, sans ancre) : :scope > label:nth-of-type(4) > input absent",
+          "lu": {
+            "periode_du_projet": [
+              "",
+              ""
+            ]
+          }
+        },
+        "rezept_mb-r3": {
+          "statut": "BLOCKED",
+          "grund": "« Variante speichern » et « Unter Bedingungen annehmen » écrivent au projet et au Verlauf sans retour (« Verwerfen » marque, n efface pas), et la cloche du Teamleiter se lit sous SON profil : semer un projet U310 et AUTORISER une variante et une acceptation à sens unique, avec un second profil (teamleiter) pour la cloche et une lecture du Wochenplan inchangé",
+          "lu": {
+            "projet": "VT2609-B01 Frankfurt",
+            "projet_u310": false,
+            "varianten": null
+          }
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 3
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 1.7,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Abend 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-10-01T22:23:53.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 4,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 3,
+    "hochrechnung_je_tag": 32,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

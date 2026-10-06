@@ -1,0 +1,534 @@
+{
+  "joue_le": "2026-10-01T22:10:20.894Z",
+  "rapport": "U-zeiterfassung.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre u-zeiterfassung",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "u-zeiterfassung",
+      "origine": "clause 310 · schirme-nach-abbildung.json « zeiterfassung » (13 recettes U-ZE-01 a U-ZE-13), clauses 226 et 228",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "U-ZE-01 · La grille, plan a cote du reel : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "U-ZE-07 · Clavier : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "U-ZE-10 · La case et son passe : BLOCKED — aucune case de la semaine affichee ne porte de Klaerung ouverte (ze-klaerung-n) : semer une Klaerung « offen » sur une Schicht de la semaine courante"
+        },
+        {
+          "ok": false,
+          "phrase": "U-ZE-12 · Les deux sorties : FAIL — les sorties sont fermees sans le motif attendu (« Der Nachweis wird im Lohn-Monat übergeben. »)"
+        },
+        {
+          "ok": false,
+          "phrase": "U-ZE-02 · La pastille, jamais le bouton : FAIL — « abwesend » choisi sans motif : la pastille reste slate et l ecran dit « rien ». La porte de la vue qui QUALIFIE exige le motif (praesenzGrundFehler), et le champ de motif ze-praesenz-grund n apparait qu une fois la ligne deja « abwesend » : l ordre de la recette n est pas jouable sur cette porte"
+        },
+        {
+          "ok": false,
+          "phrase": "U-ZE-03 · Tous presents — ce qui est saute est nomme : BLOCKED — aucun Kasten « U310 » portant a la fois une ligne muette (offen), une presente et une absente qualifiee (avec motif) : semer ce Kasten dans la semaine courante"
+        },
+        {
+          "ok": false,
+          "phrase": "U-ZE-05 · Annulation dans la session : BLOCKED — U-ZE-04 n a rien pose sur un Kasten U310 : il n y a rien a reprendre dans la session"
+        },
+        {
+          "ok": false,
+          "phrase": "U-ZE-04 · Heures du plan — une DECISION, pas un defaut : BLOCKED — aucun Kasten « U310 » portant une ligne planifiee SANS heures reelles et une ligne AVEC heures reelles : semer ce Kasten dans la semaine courante"
+        },
+        {
+          "ok": false,
+          "phrase": "U-ZE-06 · La cloture refuse en NOMMANT : BLOCKED — la premiere lecture est faite (« Noch offen: … ») ; « retirer le mois choisi » n a pas de geste a l ecran du Lohn-Monat (le mois y est toujours pose)"
+        },
+        {
+          "ok": false,
+          "phrase": "U-ZE-13 · Les cinq portes montrent la MEME journee : BLOCKED — la ligne VT2609-B01 Frankfurt|28.09.2026|M01 Jonas Weber n apparait pas a la porte lohn (mois ou semaine affiches differents ?)"
+        },
+        {
+          "ok": true,
+          "phrase": "U-ZE-11 · Telephone, 375 px : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "U-ZE-08 · Vue sakra — son equipe, son jour : BLOCKED — trois lectures faites ; la quatrieme (« Ohne bekanntes Team … », ze-leer-sicht) n a pas d objet : aucun Sakra du jour sans chantier nomme parmi les personnes essayees (semer une Schicht du jour sans nom de Baustelle dont le Sakra est « U310 … »)"
+        },
+        {
+          "ok": false,
+          "phrase": "U-ZE-09 · Les trois vides ne se confondent pas : BLOCKED — lectures manquantes : ze-leer-ungemessen (aucun mois de la barre du Lohn-Monat sans semaine : l etat « sans semaine » n a pas de porte a l ecran) ; ze-leer-sicht (aucune vue Sakra sans equipe parmi les personnes essayees)"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CgjHuO1_",
+          "seite": "CgjHuO1_",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "u_ze_maison": {
+          "ok": true,
+          "wo": "barre laterale"
+        },
+        "u_ze_porte_df": {
+          "ok": true,
+          "da": "ze-gitter"
+        },
+        "rezept_U-ZE-01": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "gruppen": [
+              "U310 Baustelle Beispiel B",
+              "U310 Baustelle Muster A",
+              "VT2609-B01 Frankfurt",
+              "VT2609-B02 Mannheim",
+              "VT2609-B03 Karlsruhe",
+              "VT2609-B04 Saarbrücken",
+              "VT2609-B05 Darmstadt",
+              "VT2609-B06 Nürnberg",
+              "VT2609-B07 Kaiserslautern",
+              "Ohne Baustelle (Abwesenheit)"
+            ],
+            "chantiers": 9,
+            "kaesten": 57,
+            "zeilen": 98,
+            "ohne_baustelle_rang": [
+              9
+            ],
+            "abweichungen_lues": [
+              "±0:00",
+              "±0:00",
+              "±0:00",
+              "±0:00",
+              "±0:00",
+              "±0:00",
+              "±0:00",
+              "±0:00",
+              "±0:00",
+              "±0:00",
+              "±0:00",
+              "±0:00"
+            ],
+            "lignes_sans_ist": 45,
+            "mot_sans_ist": [
+              "nicht gemessen"
+            ]
+          }
+        },
+        "rezept_U-ZE-07": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "start": {
+              "zelle": "s:u310-k40b-4|p:u310 person b::praesenz",
+              "anker": null,
+              "tag": "DIV",
+              "zeile": 0,
+              "wert": null
+            },
+            "nach_bas": {
+              "zelle": "s:u310-k40a-3|p:u310 person a::praesenz",
+              "anker": null,
+              "tag": "DIV",
+              "zeile": 1,
+              "wert": null
+            },
+            "nach_droite": {
+              "zelle": "s:u310-k40a-3|p:u310 person a::ist",
+              "anker": null,
+              "tag": "DIV",
+              "zeile": 1,
+              "wert": null
+            },
+            "detail": {
+              "ok": true,
+              "feld": "Ist-Zeiten",
+              "quelle": null,
+              "ohneQuelle": "Dieser Wert trägt keine Herkunft.",
+              "s": 0
+            },
+            "detail_ferme": true,
+            "champ_heure": {
+              "vorher": {
+                "zelle": null,
+                "anker": "ze-ist-von",
+                "tag": "INPUT",
+                "zeile": 0,
+                "wert": ""
+              },
+              "nachher": {
+                "zelle": null,
+                "anker": "ze-ist-von",
+                "tag": "INPUT",
+                "zeile": 0,
+                "wert": ""
+              }
+            }
+          }
+        },
+        "rezept_U-ZE-10": {
+          "statut": "BLOCKED",
+          "grund": "aucune case de la semaine affichee ne porte de Klaerung ouverte (ze-klaerung-n) : semer une Klaerung « offen » sur une Schicht de la semaine courante",
+          "lu": {
+            "ligne": "U310 Baustelle Beispiel B|02.10.2026|U310 Person B",
+            "sections": [
+              "Herkunft",
+              "Korrekturen",
+              "Klärung",
+              "Journal"
+            ],
+            "fils": null,
+            "journal_en_transit": "Das Journal konnte nicht gelesen werden — nicht gemessen, nicht „keine“.",
+            "journal_final": "lu",
+            "klaerung_ungemessen": "Die Klärungen konnten nicht gelesen werden — nicht gemessen, nicht „keine“."
+          }
+        },
+        "rezept_U-ZE-12": {
+          "statut": "FAIL",
+          "grund": "les sorties sont fermees sans le motif attendu (« Der Nachweis wird im Lohn-Monat übergeben. »)",
+          "lu": {
+            "nachweis": {
+              "aus": true,
+              "title": "Der Nachweis wird im Lohn-Monat übergeben.",
+              "text": "An den Nachweis"
+            },
+            "lnw": {
+              "aus": true,
+              "title": "Die LNW-Vorbereitung liegt im LN-Management.",
+              "text": "An die LNW-Vorbereitung"
+            }
+          }
+        },
+        "rezept_U-ZE-02": {
+          "statut": "FAIL",
+          "grund": "« abwesend » choisi sans motif : la pastille reste slate et l ecran dit « rien ». La porte de la vue qui QUALIFIE exige le motif (praesenzGrundFehler), et le champ de motif ze-praesenz-grund n apparait qu une fois la ligne deja « abwesend » : l ordre de la recette n est pas jouable sur cette porte",
+          "lu": {
+            "ligne": "U310 Baustelle Beispiel B|02.10.2026|U310 Person B",
+            "avant": {
+              "chip": {
+                "text": "noch offen",
+                "ton": "slate"
+              },
+              "wahl": "rgb(21, 27, 36)|rgb(224, 230, 239)|rgb(48, 60, 76)"
+            },
+            "apres": {
+              "ok": false,
+              "ton": "slate",
+              "chip": "noch offen",
+              "ohneBefund": null,
+              "meldung": null,
+              "wahl": "rgb(21, 27, 36)|rgb(224, 230, 239)|rgb(48, 60, 76)",
+              "s": 20.3
+            }
+          }
+        },
+        "rezept_U-ZE-03": {
+          "statut": "BLOCKED",
+          "grund": "aucun Kasten « U310 » portant a la fois une ligne muette (offen), une presente et une absente qualifiee (avec motif) : semer ce Kasten dans la semaine courante",
+          "lu": {
+            "kaesten_u310": 3
+          }
+        },
+        "rezept_U-ZE-05": {
+          "statut": "BLOCKED",
+          "grund": "U-ZE-04 n a rien pose sur un Kasten U310 : il n y a rien a reprendre dans la session",
+          "lu": null
+        },
+        "rezept_U-ZE-04": {
+          "statut": "BLOCKED",
+          "grund": "aucun Kasten « U310 » portant une ligne planifiee SANS heures reelles et une ligne AVEC heures reelles : semer ce Kasten dans la semaine courante",
+          "lu": {
+            "kaesten_u310": 3
+          }
+        },
+        "rezept_U-ZE-06": {
+          "statut": "BLOCKED",
+          "grund": "la premiere lecture est faite (« Noch offen: … ») ; « retirer le mois choisi » n a pas de geste a l ecran du Lohn-Monat (le mois y est toujours pose)",
+          "lu": {
+            "porte": "lm-volet-zeit",
+            "abschluss": {
+              "aus": true,
+              "title": "Noch offen: M01 Jonas Weber, M02 Emre Kaya, M03 Camille Perrin, M04 Oliver Grant, M05 Lukas Brandt, M06 Andrei Popescu, M07 Kamil Nowak, M08 Léa Martin, M09 Mehmet Yıldız, M10 Tobias Reim, M11 Sarah Collins, M12 Ioana Dumitru, M13 Piotr Zieliński, M14 Stefan Huber, M15 Burak Şahin, U310 Person A, U310 Person B",
+              "text": "Monat abschließen"
+            },
+            "mois_avec_lignes": 167
+          }
+        },
+        "rezept_U-ZE-13": {
+          "statut": "BLOCKED",
+          "grund": "la ligne VT2609-B01 Frankfurt|28.09.2026|M01 Jonas Weber n apparait pas a la porte lohn (mois ou semaine affiches differents ?)",
+          "lu": {
+            "reference": {
+              "schluessel": "VT2609-B01 Frankfurt|28.09.2026|M01 Jonas Weber",
+              "von": "06:00",
+              "bis": "18:00",
+              "praesenz": {
+                "text": "noch offen",
+                "ton": "slate"
+              },
+              "abw": {
+                "text": "±0:00",
+                "ton": "slate"
+              }
+            },
+            "portes": {
+              "ln": {
+                "atteinte": true,
+                "ligne": true,
+                "von": "06:00",
+                "bis": "18:00",
+                "praesenz": {
+                  "text": "noch offen",
+                  "ton": "slate"
+                },
+                "abw": {
+                  "text": "±0:00",
+                  "ton": "slate"
+                },
+                "lignes": 98,
+                "leer": null
+              },
+              "lohn": {
+                "atteinte": true,
+                "ligne": false,
+                "von": null,
+                "bis": null,
+                "praesenz": null,
+                "abw": null,
+                "lignes": 167,
+                "leer": null
+              },
+              "abwesenheiten": {
+                "atteinte": true,
+                "ligne": true,
+                "von": "06:00",
+                "bis": "18:00",
+                "praesenz": {
+                  "text": "noch offen",
+                  "ton": "slate"
+                },
+                "abw": {
+                  "text": "±0:00",
+                  "ton": "slate"
+                },
+                "lignes": 98,
+                "leer": null
+              }
+            }
+          }
+        },
+        "rezept_U-ZE-11": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "ok": true,
+            "largeur": 375,
+            "lignes": 98,
+            "tbl_display": "block",
+            "ligne_display": "block",
+            "intitules": [
+              {
+                "label": "Plan",
+                "avant": "\"Plan\""
+              },
+              {
+                "label": "Ist",
+                "avant": "\"Ist\""
+              },
+              {
+                "label": "Abweichung",
+                "avant": "\"Abweichung\""
+              },
+              {
+                "label": "Abrechnung (Lohn-Manager)",
+                "avant": "\"Abrechnung (Lohn-Manager)\""
+              },
+              {
+                "label": "Präsenz",
+                "avant": "\"Präsenz\""
+              },
+              {
+                "label": "Durchführung",
+                "avant": "\"Durchführung\""
+              },
+              {
+                "label": "Mehr",
+                "avant": "\"Mehr\""
+              }
+            ],
+            "page": {
+              "sw": 375,
+              "cw": 375
+            },
+            "filtre_position": "sticky",
+            "unten_position": "sticky",
+            "unten_bottom": "0px",
+            "abwesenheit": {
+              "x": 10,
+              "y": 580,
+              "w": 355,
+              "h": 44
+            },
+            "ruecknahme": {
+              "x": 10,
+              "y": 632,
+              "w": 355,
+              "h": 44
+            }
+          }
+        },
+        "rezept_U-ZE-08": {
+          "statut": "BLOCKED",
+          "grund": "trois lectures faites ; la quatrieme (« Ohne bekanntes Team … », ze-leer-sicht) n a pas d objet : aucun Sakra du jour sans chantier nomme parmi les personnes essayees (semer une Schicht du jour sans nom de Baustelle dont le Sakra est « U310 … »)",
+          "lu": {
+            "personne": "MEM02 Emre Kaya",
+            "jour": "02.10.2026",
+            "gruppen": [
+              "VT2609-B05 Darmstadt"
+            ],
+            "tage": [
+              "02.10.2026"
+            ],
+            "zeilen": 1,
+            "champs_motif": 0,
+            "gestes": [
+              {
+                "anker": "ze-alle-anwesend",
+                "aus": true,
+                "title": "mitarbeiter darf im Bereich „Zeiterfassung“ nicht schreiben"
+              },
+              {
+                "anker": "ze-ist-von",
+                "aus": true,
+                "title": "mitarbeiter darf im Bereich „Zeiterfassung“ nicht schreiben"
+              },
+              {
+                "anker": "ze-praesenz-wahl",
+                "aus": true,
+                "title": "mitarbeiter darf im Bereich „Zeiterfassung“ nicht schreiben"
+              },
+              {
+                "anker": "ze-abwesenheit",
+                "aus": true,
+                "title": "mitarbeiter darf im Bereich „Zeiterfassung“ nicht schreiben"
+              }
+            ],
+            "sans_equipe": null
+          }
+        },
+        "rezept_U-ZE-09": {
+          "statut": "BLOCKED",
+          "grund": "lectures manquantes : ze-leer-ungemessen (aucun mois de la barre du Lohn-Monat sans semaine : l etat « sans semaine » n a pas de porte a l ecran) ; ze-leer-sicht (aucune vue Sakra sans equipe parmi les personnes essayees)",
+          "lu": {
+            "sans_semaine": null,
+            "essais_mois": [
+              [
+                "2026-09",
+                "100 lignes"
+              ],
+              [
+                "2026-10",
+                "167 lignes"
+              ]
+            ],
+            "filtres": {
+              "marken": [
+                "ze-filter-vor_abschluss",
+                "ze-filter-ohne_befund",
+                "ze-filter-abweichung",
+                "ze-filter-klaerung"
+              ],
+              "geklickt": [
+                "ze-filter-vor_abschluss",
+                "ze-filter-ohne_befund",
+                "ze-filter-abweichung",
+                "ze-filter-klaerung"
+              ],
+              "leer": "ze-leer-filter",
+              "text": "Keine Zeile in dieser Auswahl.Die Filter schließen alles aus — einen davon lösen.",
+              "zeilen": 0
+            },
+            "vue_impossible": null
+          }
+        },
+        "schreibungen_vor_schliessen": {
+          "sekunden": 1.5,
+          "noch_in_flug": 0
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 4
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 1.3,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Schöne Nacht 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-10-01T22:23:53.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 5,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 4,
+    "hochrechnung_je_tag": 40,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

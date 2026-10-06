@@ -1,0 +1,380 @@
+{
+  "joue_le": "2026-10-01T21:34:13.492Z",
+  "rapport": "U-kunden.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre u-kunden",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "u-kunden",
+      "origine": "clause 310 · schirme-nach-abbildung.json, ecran « kunden » (sept recettes) ; source KundenStammdaten.jsx, hote App.jsx (section stammdaten.kunden)",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "kunden-r1 · Ouvrir les Stammdaten, onglet Kunden : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "kunden-r2 · Cliquer un kunden.waehlen : FAIL — le lisere de la ligne choisie ne change pas ; le fond de la ligne choisie ne change pas"
+        },
+        {
+          "ok": true,
+          "phrase": "kunden-r4 · Dans kunden.fiche : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "kunden-r5 · Lire kunden.codes : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "kunden-r7 · À 375 px : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "kunden-r6 · Taper dans kunden.neu-name puis kunden.neu-anlegen : BLOCKED — kunden.neu-anlegen range une fiche dans sd.kundenStammdaten et ni l ecran ni lib/kunden.js n ont de retrait de fiche : un « U310 Musterkunde » resterait dans les Stammdaten ; semis a decider : une porte de retrait d une fiche Kunde (ou l accord de laisser une fiche U310)"
+        },
+        {
+          "ok": false,
+          "phrase": "kunden-r3 · Sans droit d'écriture : BLOCKED — role sans droit sur les Stammdaten non atteint : aucune bascule de profil (.side-wechsel, 🔀) : le compte du profil Master ne porte qu un role ; precondition : le compte du profil Master porte aussi le role Verwaltung"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CgjHuO1_",
+          "seite": "CgjHuO1_",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "u_kunden_tuer": {
+          "ok": true,
+          "s": 0.4
+        },
+        "u_kunden_liste": {
+          "ungeregelt": {
+            "titre": "Ohne LNW-Typ: 13",
+            "noms": [
+              "AVG Karlsruhe",
+              "DB Bahnbau",
+              "DB InfraGO · RB Mitte",
+              "DB InfraGO · RB Süd",
+              "DB InfraGO · RB Südwest",
+              "Fwd",
+              "HEAG mobilo",
+              "InfraGo",
+              "Leonhard Weiss",
+              "Saarbahn GmbH",
+              "Sonstige",
+              "Spitzke",
+              "U310 Musterkunde ohne Typ"
+            ]
+          },
+          "zeilen": [
+            {
+              "name": "AVG Karlsruhe",
+              "aktiv": false,
+              "chip": "amber",
+              "abgeleitet": false
+            },
+            {
+              "name": "DB Bahnbau",
+              "aktiv": false,
+              "chip": "amber",
+              "abgeleitet": false
+            },
+            {
+              "name": "DB InfraGO · RB Mitte",
+              "aktiv": false,
+              "chip": "green",
+              "abgeleitet": true
+            },
+            {
+              "name": "DB InfraGO · RB Süd",
+              "aktiv": false,
+              "chip": "green",
+              "abgeleitet": true
+            },
+            {
+              "name": "DB InfraGO · RB Südwest",
+              "aktiv": false,
+              "chip": "green",
+              "abgeleitet": true
+            },
+            {
+              "name": "Fwd",
+              "aktiv": false,
+              "chip": "green",
+              "abgeleitet": true
+            },
+            {
+              "name": "HEAG mobilo",
+              "aktiv": false,
+              "chip": "amber",
+              "abgeleitet": false
+            },
+            {
+              "name": "InfraGo",
+              "aktiv": false,
+              "chip": "green",
+              "abgeleitet": true
+            },
+            {
+              "name": "Leonhard Weiss",
+              "aktiv": false,
+              "chip": "amber",
+              "abgeleitet": false
+            },
+            {
+              "name": "Saarbahn GmbH",
+              "aktiv": false,
+              "chip": "amber",
+              "abgeleitet": false
+            },
+            {
+              "name": "Sonstige",
+              "aktiv": false,
+              "chip": "amber",
+              "abgeleitet": false
+            },
+            {
+              "name": "Spitzke",
+              "aktiv": false,
+              "chip": "amber",
+              "abgeleitet": false
+            },
+            {
+              "name": "U310 Musterkunde FWD",
+              "aktiv": false,
+              "chip": "green",
+              "abgeleitet": false
+            },
+            {
+              "name": "U310 Musterkunde ohne Typ",
+              "aktiv": false,
+              "chip": "amber",
+              "abgeleitet": false
+            }
+          ],
+          "fiche": null,
+          "neu": true
+        },
+        "rezept_kunden-r1": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "tuer": "VERWALTUNG > Stammdaten (vue stamm) > section stammdaten.kunden",
+            "titre": "Ohne LNW-Typ: 13",
+            "compte_lu": 13,
+            "noms": [
+              "AVG Karlsruhe",
+              "DB Bahnbau",
+              "DB InfraGO · RB Mitte",
+              "DB InfraGO · RB Süd",
+              "DB InfraGO · RB Südwest",
+              "Fwd",
+              "HEAG mobilo",
+              "InfraGo",
+              "Leonhard Weiss",
+              "Saarbahn GmbH",
+              "Sonstige",
+              "Spitzke",
+              "U310 Musterkunde ohne Typ"
+            ],
+            "ouverts": [
+              "AVG Karlsruhe",
+              "DB Bahnbau",
+              "DB InfraGO · RB Mitte",
+              "DB InfraGO · RB Süd",
+              "DB InfraGO · RB Südwest"
+            ],
+            "non_ouverts": []
+          }
+        },
+        "rezept_kunden-r2": {
+          "statut": "FAIL",
+          "grund": "le lisere de la ligne choisie ne change pas ; le fond de la ligne choisie ne change pas",
+          "lu": {
+            "tuer": "VERWALTUNG > Stammdaten (vue stamm) > section stammdaten.kunden",
+            "client": "U310 Musterkunde FWD",
+            "fiche": "U310 Musterkunde FWD",
+            "styles": {
+              "aktiv": {
+                "bordG": "rgb(40, 50, 63)",
+                "bordH": "rgb(40, 50, 63)",
+                "ombre": "none",
+                "fond": "rgb(22, 28, 38)",
+                "texte": "rgb(228, 234, 242)"
+              },
+              "inaktiv": {
+                "bordG": "rgb(40, 50, 63)",
+                "bordH": "rgb(40, 50, 63)",
+                "ombre": "none",
+                "fond": "rgb(22, 28, 38)",
+                "texte": "rgb(228, 234, 242)"
+              },
+              "aktivName": "U310 Musterkunde FWD"
+            }
+          }
+        },
+        "rezept_kunden-r4": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "tuer": "VERWALTUNG > Stammdaten (vue stamm) > section stammdaten.kunden",
+            "client": "U310 Musterkunde FWD",
+            "mot_zu_ergaenzen_lu": "zu ergänzen",
+            "champs_vides": {
+              "version": "zu ergänzen",
+              "gueltig": "Datum wählen",
+              "periode": "Standardregel des Hauses",
+              "ausfall": "zu ergänzen",
+              "bemerkung": "zu ergänzen"
+            },
+            "note": "gueltig-ab montre l invitation du champ de date, periode la regle de la maison : des mots, pas un tiret"
+          }
+        },
+        "rezept_kunden-r5": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "tuer": "VERWALTUNG > Stammdaten (vue stamm) > section stammdaten.kunden",
+            "fiches": [
+              {
+                "client": "U310 Musterkunde FWD",
+                "lignes": 13,
+                "interdits": [
+                  "300"
+                ],
+                "sans_code": 7
+              }
+            ]
+          }
+        },
+        "rezept_kunden-r7": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "tuer": "VERWALTUNG > Stammdaten (vue stamm) > section stammdaten.kunden",
+            "client": "U310 Musterkunde FWD",
+            "fenetre_concordante": true,
+            "mesure1": {
+              "spalten": 1,
+              "neu": {
+                "richtung": "column",
+                "largeur": 303,
+                "bouton": 303
+              },
+              "innen": 303,
+              "doc_h": false,
+              "kst_h": false,
+              "fenetre": [
+                375,
+                812
+              ]
+            },
+            "mesure2": {
+              "spalten": 1,
+              "neu": {
+                "richtung": "column",
+                "largeur": 303,
+                "bouton": 303
+              },
+              "innen": 303,
+              "doc_h": false,
+              "kst_h": false,
+              "fenetre": [
+                375,
+                812
+              ]
+            }
+          }
+        },
+        "rezept_kunden-r6": {
+          "statut": "BLOCKED",
+          "grund": "kunden.neu-anlegen range une fiche dans sd.kundenStammdaten et ni l ecran ni lib/kunden.js n ont de retrait de fiche : un « U310 Musterkunde » resterait dans les Stammdaten ; semis a decider : une porte de retrait d une fiche Kunde (ou l accord de laisser une fiche U310)",
+          "lu": {
+            "tuer": "VERWALTUNG > Stammdaten (vue stamm) > section stammdaten.kunden",
+            "kunden_neu_present": true,
+            "clients_lus": 14,
+            "banniere": "Ohne LNW-Typ: 13"
+          }
+        },
+        "rezept_kunden-r3": {
+          "statut": "BLOCKED",
+          "grund": "role sans droit sur les Stammdaten non atteint : aucune bascule de profil (.side-wechsel, 🔀) : le compte du profil Master ne porte qu un role ; precondition : le compte du profil Master porte aussi le role Verwaltung",
+          "lu": {
+            "tuer": "VERWALTUNG > Stammdaten (vue stamm) > section stammdaten.kunden"
+          }
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 1.2,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Abend 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-10-01T22:23:53.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

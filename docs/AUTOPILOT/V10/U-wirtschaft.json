@@ -1,0 +1,198 @@
+{
+  "joue_le": "2026-10-01T22:09:06.186Z",
+  "rapport": "U-wirtschaft.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre u-wirtschaft",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "u-wirtschaft",
+      "origine": "clause 310 — les trois recettes de l'écran wirtschaft (registre schirme-nach-abbildung.json), lues sous STATISTIK > Wirtschaft du staging VT2609",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "wi-r1 · La complétude se lit AVANT le verdict, et une base trouée ne dit jamais « bestätigt » : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "wi-r2 · « Befund anlegen » refuse en le disant tant qu'une des cinq obligations manque : BLOCKED — les deux premières lignes sont lues ; la troisième (« un Befund posé sonne chez son seul propriétaire et crée une seule tâche ») exige de POSER un Befund, sans porte de retour depuis cet écran, et de lire la cloche du propriétaire sous SON profil : à autoriser sur une Baustelle U310, avec un second profil"
+        },
+        {
+          "ok": true,
+          "phrase": "wi-r3 · Le simulateur calcule au bouton et n'écrit rien : PASS"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CgjHuO1_",
+          "seite": "CgjHuO1_",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "u_sprache": "de-DE",
+        "rezept_wi-r1": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "baustelle": "BE-EL2 Probekasten 2026-10-07",
+            "vollstaendigkeit": "58 %Datenbild unzureichend⛔ 1× Leistung ohne Rechnung• Kein belastbarer Vergleich: Zu wenige vergleichbare Baustellen (1 von 2)",
+            "urteil": "defizit_vermutet",
+            "urteil_texte": "Defizit vermutet Rechnerisch -3175,33 € — aber das Bild ist nicht vollständig. Erst wenn die oben genannten Lücken geschlossen sind, ist es ein bestätigtes Defizit.",
+            "positions": {
+              "vollstaendigkeit_y": 157,
+              "urteil_y": 245,
+              "ordre_dom": true
+            },
+            "luecken": [
+              {
+                "art": "rechnung_fehlt",
+                "t": "⛔ 1× Leistung ohne Rechnung"
+              },
+              {
+                "art": "regel_fehlt",
+                "t": "• Kein belastbarer Vergleich: Zu wenige vergleichbare Baustellen (1 von 2)"
+              }
+            ],
+            "erloes": [
+              {
+                "k": "fakturiert",
+                "da": true,
+                "t": "Erlöse fakturiert0,00 €▸ 1 Belege"
+              },
+              {
+                "k": "eingegangen",
+                "da": true,
+                "t": "Erlöse eingegangen0,00 €▸ 1 Belege"
+              },
+              {
+                "k": "erbracht",
+                "da": true,
+                "t": "Erbracht, noch nicht fakturiertnicht gemessen1× Rechnung ausstehend▸ 1 Belege"
+              }
+            ],
+            "baustellen_lues": [
+              "BE-EL2 Probekasten 2026-10-07 : defizit_vermutet · rechnung_fehlt"
+            ]
+          }
+        },
+        "rezept_wi-r2": {
+          "statut": "BLOCKED",
+          "grund": "les deux premières lignes sont lues ; la troisième (« un Befund posé sonne chez son seul propriétaire et crée une seule tâche ») exige de POSER un Befund, sans porte de retour depuis cet écran, et de lire la cloche du propriétaire sous SON profil : à autoriser sur une Baustelle U310, avec un second profil",
+          "lu": {
+            "baustelle": "BE-EL2 Probekasten 2026-10-07",
+            "anlegen_formulaire_vide": {
+              "disabled": true,
+              "title": "Titel ist Pflicht"
+            },
+            "ecart": {
+              "baustelle": "VT2609-B04 Saarbrücken",
+              "beitrag": "HypotheseKosten je Einsatztag: 1760,47 € gegen Median 1695,41 €780,84 €Als Befund"
+            },
+            "apres_proposition": {
+              "titre": "Kosten je Einsatztag: 1760,47 € gegen Median 1695,41 €",
+              "ursache": {
+                "klasse": "wis-art wis-art-hypothese",
+                "t": "HypotheseAus einem Vergleich abgeleitet — eine Korrelation ist keine Ursache"
+              },
+              "anlegen": {
+                "disabled": true,
+                "title": "Frist ist Pflicht"
+              }
+            }
+          }
+        },
+        "rezept_wi-r3": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "resultat": "Vorher-2625,68 €Nachher-2525,68 €10 Hotelnächte statt 20 Fahrten — 10 × 80,00 € − 20 × 45,00 € = -100,00 € → -2525,68 €",
+            "etapes": [
+              {
+                "texte": "10 Hotelnächte statt 20 Fahrten — 10 × 80,00 € − 20 × 45,00 € = -100,00 € → -2525,68 €",
+                "formel": "10 × 80,00 € − 20 × 45,00 € = -100,00 €"
+              }
+            ],
+            "refus": [
+              "hotel_statt_fahrten: Nächte, Preis je Nacht, Fahrten und Kosten je Fahrt werden alle gebraucht"
+            ],
+            "etapes_apres_entree_vide": [],
+            "requetes_non_lecture": []
+          }
+        },
+        "schreibungen_vor_schliessen": {
+          "sekunden": 2.6,
+          "noch_in_flug": 0
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 1.2,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Schöne Nacht 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-10-01T22:23:53.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

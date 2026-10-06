@@ -1,0 +1,517 @@
+{
+  "joue_le": "2026-10-01T21:29:42.266Z",
+  "rapport": "U-baustellen-checkliste.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre u-baustellen-checkliste",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "u-baustellen-checkliste",
+      "origine": "clause 310 · schirme-nach-abbildung.json, ecran « baustellen-checkliste » (huit recettes) ; source Checkliste.jsx, hote PhaseCSchirme.jsx",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "baustellen-checkliste-r1 · Depuis akte.checkliste-oeffnen : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "baustellen-checkliste-r3 · Lire checkliste.auftrag : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "baustellen-checkliste-r4 · Rapprochement ambigu : BLOCKED — le rapprochement de VT2609-B01 n est pas ambigu (pastille « Noch keine Akte für diese Baustelle ») ; semis : un chantier dont la grappe touche deux AKTEN"
+        },
+        {
+          "ok": false,
+          "phrase": "baustellen-checkliste-r5 · Lire checkliste.personal : BLOCKED — toutes les fonctions de VT2609-B01 sont reconnues : aucune ligne ne peut porter « Kürzel roh » ; semis : une Schicht avec un sigle de la Disposition sans code de fonction"
+        },
+        {
+          "ok": true,
+          "phrase": "baustellen-checkliste-r6 · Lire checkliste.offen : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "baustellen-checkliste-r2 · Sans AKTE : BLOCKED — checkliste.akte-anlegen est present, mais le geste tire un numero au compteur et range une AKTE sans porte de retour (aktenRepository n a aucune suppression) : non joue sur un chantier de la campagne ; semis a decider : un chantier U310 sans AKTE ET une porte de retrait"
+        },
+        {
+          "ok": false,
+          "phrase": "baustellen-checkliste-r7 · Cliquer checkliste.entwurf-speichern : BLOCKED — checkliste.entwurf-speichern range une version dans la Dokumentenablage (dokumentAblage.nachfuehren) ; la Dokumentenablage n a pas de suppression (seulement archivieren, zustand, versionAnlegen) : non joue sur un chantier de la campagne ; semis a decider : un chantier U310 et une porte de retrait du document"
+        },
+        {
+          "ok": true,
+          "phrase": "baustellen-checkliste-r8 · À 375 px : PASS"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CgjHuO1_",
+          "seite": "CgjHuO1_",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "u_ckl_tuer": {
+          "ok": true,
+          "anrGewaehlt": null,
+          "karte": "🛠 VT2609-B01 Frankfurt"
+        },
+        "u_ckl_lecture": {
+          "schirm": true,
+          "leer": null,
+          "abgleich": {
+            "klasse": "amber",
+            "pastille": "Noch keine Akte für diese Baustelle",
+            "akte": null,
+            "warnung": null,
+            "anlegen": true
+          },
+          "auftrag": {
+            "klasse": "amber",
+            "pastille": "Eigentum der Maßnahme unbekannt",
+            "hinweis": "Im Baustellenkasten des Wochenplans festlegen, ob der Auftrag von JOSAN oder von einer Fremdfirma ist. Die Festlegung gilt für alle Tage; erst dann füllt die Checkliste Abschnitt A oder B.",
+            "hinweisWarn": true
+          },
+          "teilA": {
+            "warn": 1,
+            "hinweis": [],
+            "entf": 0,
+            "werte": 0,
+            "offen": 10
+          },
+          "teilB": {
+            "warn": 1,
+            "hinweis": [],
+            "entf": 0,
+            "werte": 0,
+            "offen": 10
+          },
+          "unbekannte": null,
+          "personal": [
+            {
+              "funktion": "150 SA",
+              "roh": false,
+              "mitarbeiter": "M03 Camille Perrin"
+            },
+            {
+              "funktion": "175 SA W",
+              "roh": false,
+              "mitarbeiter": "M04 Oliver Grant"
+            },
+            {
+              "funktion": "100 SI",
+              "roh": false,
+              "mitarbeiter": "M05 Lukas Brandt"
+            },
+            {
+              "funktion": "200 ARB",
+              "roh": false,
+              "mitarbeiter": "M03 Camille Perrin"
+            },
+            {
+              "funktion": "150 SA",
+              "roh": false,
+              "mitarbeiter": "M01 Jonas Weber"
+            },
+            {
+              "funktion": "275 MO LF",
+              "roh": false,
+              "mitarbeiter": "M03 Camille Perrin"
+            },
+            {
+              "funktion": "300 SAS",
+              "roh": false,
+              "mitarbeiter": "M04 Oliver Grant"
+            },
+            {
+              "funktion": "275 MO LF",
+              "roh": false,
+              "mitarbeiter": "M05 Lukas Brandt"
+            },
+            {
+              "funktion": "300 SAS",
+              "roh": false,
+              "mitarbeiter": "M01 Jonas Weber"
+            },
+            {
+              "funktion": "300 SAS",
+              "roh": false,
+              "mitarbeiter": "M04 Oliver Grant"
+            },
+            {
+              "funktion": "325 BÜP",
+              "roh": false,
+              "mitarbeiter": "M03 Camille Perrin"
+            },
+            {
+              "funktion": "325 BÜP",
+              "roh": false,
+              "mitarbeiter": "M01 Jonas Weber"
+            },
+            {
+              "funktion": "400 ATWS B",
+              "roh": false,
+              "mitarbeiter": "M03 Camille Perrin"
+            },
+            {
+              "funktion": "400 ATWS B",
+              "roh": false,
+              "mitarbeiter": "M05 Lukas Brandt"
+            },
+            {
+              "funktion": "150 SA",
+              "roh": false,
+              "mitarbeiter": "M03 Camille Perrin"
+            },
+            {
+              "funktion": "150 SA",
+              "roh": false,
+              "mitarbeiter": "M05 Lukas Brandt"
+            },
+            {
+              "funktion": "250 BE",
+              "roh": false,
+              "mitarbeiter": "M04 Oliver Grant"
+            },
+            {
+              "funktion": "200 ARB",
+              "roh": false,
+              "mitarbeiter": "M03 Camille Perrin"
+            },
+            {
+              "funktion": "200 ARB",
+              "roh": false,
+              "mitarbeiter": "M03 Camille Perrin"
+            },
+            {
+              "funktion": "275 MO LF",
+              "roh": false,
+              "mitarbeiter": "M05 Lukas Brandt"
+            },
+            {
+              "funktion": "325 BÜP",
+              "roh": false,
+              "mitarbeiter": "M03 Camille Perrin"
+            },
+            {
+              "funktion": "100 SI",
+              "roh": false,
+              "mitarbeiter": "M01 Jonas Weber"
+            },
+            {
+              "funktion": "175 SA W",
+              "roh": false,
+              "mitarbeiter": "M04 Oliver Grant"
+            },
+            {
+              "funktion": "100 SI",
+              "roh": false,
+              "mitarbeiter": "M05 Lukas Brandt"
+            },
+            {
+              "funktion": "150 SA",
+              "roh": false,
+              "mitarbeiter": "M03 Camille Perrin"
+            },
+            {
+              "funktion": "325 BÜP",
+              "roh": false,
+              "mitarbeiter": "M03 Camille Perrin"
+            },
+            {
+              "funktion": "100 SI",
+              "roh": false,
+              "mitarbeiter": "M01 Jonas Weber"
+            },
+            {
+              "funktion": "175 SA W",
+              "roh": false,
+              "mitarbeiter": "M04 Oliver Grant"
+            },
+            {
+              "funktion": "100 SI",
+              "roh": false,
+              "mitarbeiter": "M05 Lukas Brandt"
+            },
+            {
+              "funktion": "150 SA",
+              "roh": false,
+              "mitarbeiter": "M03 Camille Perrin"
+            },
+            {
+              "funktion": "100 SI",
+              "roh": false,
+              "mitarbeiter": "M01 Jonas Weber"
+            }
+          ],
+          "personalLeer": null,
+          "offen": {
+            "li": [
+              {
+                "pflicht": true,
+                "text": "Pflicht · AKTEFür diese Gruppe ist noch keine Akte konsolidiert."
+              },
+              {
+                "pflicht": true,
+                "text": "Pflicht · Eigentum der MaßnahmeIm Baustellenkasten des Wochenplans ist nicht festgelegt, o"
+              },
+              {
+                "pflicht": false,
+                "text": "Tage ohne A-Nummer: 25.09., 30.09.An diesen Tagen dieser Baustelle steht keine A-Nummer im"
+              },
+              {
+                "pflicht": false,
+                "text": "BetraKeine Betra hinterlegt. Sie wird im Schicht-Detail einer Schicht dieser A-Nummer eing"
+              },
+              {
+                "pflicht": false,
+                "text": "SiplaKeine SiPla hinterlegt. Sie wird im Schicht-Detail einer Schicht dieser A-Nummer eing"
+              },
+              {
+                "pflicht": false,
+                "text": "Spalte IST (A.4, B.4)Der IST-Wert kommt aus dem bestätigten Verbrauch (Update 12); für die"
+              }
+            ],
+            "mehr": true,
+            "mehrText": "Alle anzeigen (7)",
+            "leer": null
+          },
+          "versionen": 0,
+          "aktionen": true,
+          "entwurf": true
+        },
+        "rezept_baustellen-checkliste-r1": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "tuer": "Baustellen-Postfach > « VT2609-B01 » > Akte > akte.checkliste-oeffnen",
+            "a_nummer_choisie": null,
+            "pastille": "Noch keine Akte für diese Baustelle",
+            "classe": "amber",
+            "numero_akte": null
+          }
+        },
+        "rezept_baustellen-checkliste-r3": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "tuer": "Baustellen-Postfach > « VT2609-B01 » > Akte > akte.checkliste-oeffnen",
+            "a_nummer_choisie": null,
+            "auftrag": {
+              "klasse": "amber",
+              "pastille": "Eigentum der Maßnahme unbekannt",
+              "hinweis": "Im Baustellenkasten des Wochenplans festlegen, ob der Auftrag von JOSAN oder von einer Fremdfirma ist. Die Festlegung gilt für alle Tage; erst dann füllt die Checkliste Abschnitt A oder B.",
+              "hinweisWarn": true
+            },
+            "teil_a": {
+              "warn": 1,
+              "hinweis": [],
+              "entf": 0,
+              "werte": 0,
+              "offen": 10
+            },
+            "teil_b": {
+              "warn": 1,
+              "hinweis": [],
+              "entf": 0,
+              "werte": 0,
+              "offen": 10
+            },
+            "cas": "unbekannt"
+          }
+        },
+        "rezept_baustellen-checkliste-r4": {
+          "statut": "BLOCKED",
+          "grund": "le rapprochement de VT2609-B01 n est pas ambigu (pastille « Noch keine Akte für diese Baustelle ») ; semis : un chantier dont la grappe touche deux AKTEN",
+          "lu": {
+            "tuer": "Baustellen-Postfach > « VT2609-B01 » > Akte > akte.checkliste-oeffnen",
+            "a_nummer_choisie": null,
+            "abgleich": "amber",
+            "pastille": "Noch keine Akte für diese Baustelle",
+            "aktionen_present": true
+          }
+        },
+        "rezept_baustellen-checkliste-r5": {
+          "statut": "BLOCKED",
+          "grund": "toutes les fonctions de VT2609-B01 sont reconnues : aucune ligne ne peut porter « Kürzel roh » ; semis : une Schicht avec un sigle de la Disposition sans code de fonction",
+          "lu": {
+            "tuer": "Baustellen-Postfach > « VT2609-B01 » > Akte > akte.checkliste-oeffnen",
+            "a_nummer_choisie": null,
+            "lignes": 31,
+            "fonctions": [
+              "150 SA",
+              "175 SA W",
+              "100 SI",
+              "200 ARB",
+              "275 MO LF",
+              "300 SAS",
+              "325 BÜP",
+              "400 ATWS B",
+              "250 BE"
+            ],
+            "pastilles_kuerzel_roh": [],
+            "sigles_non_reconnus": null
+          }
+        },
+        "rezept_baustellen-checkliste-r6": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "tuer": "Baustellen-Postfach > « VT2609-B01 » > Akte > akte.checkliste-oeffnen",
+            "a_nummer_choisie": null,
+            "bureau": {
+              "wo": "1280 px",
+              "vorher": 6,
+              "nachher": 9,
+              "ordre": true,
+              "ordreNachher": true,
+              "bouton": true,
+              "boutonTexte": "Alle anzeigen (7)",
+              "clic": {
+                "ok": true,
+                "dansFenetre": true,
+                "atteint": true
+              },
+              "disparu": true
+            },
+            "telephone": null
+          }
+        },
+        "rezept_baustellen-checkliste-r2": {
+          "statut": "BLOCKED",
+          "grund": "checkliste.akte-anlegen est present, mais le geste tire un numero au compteur et range une AKTE sans porte de retour (aktenRepository n a aucune suppression) : non joue sur un chantier de la campagne ; semis a decider : un chantier U310 sans AKTE ET une porte de retrait",
+          "lu": {
+            "tuer": "Baustellen-Postfach > « VT2609-B01 » > Akte > akte.checkliste-oeffnen",
+            "a_nummer_choisie": null,
+            "abgleich": "amber",
+            "pastille": "Noch keine Akte für diese Baustelle",
+            "akte_anlegen_present": true,
+            "numero": null
+          }
+        },
+        "rezept_baustellen-checkliste-r7": {
+          "statut": "BLOCKED",
+          "grund": "checkliste.entwurf-speichern range une version dans la Dokumentenablage (dokumentAblage.nachfuehren) ; la Dokumentenablage n a pas de suppression (seulement archivieren, zustand, versionAnlegen) : non joue sur un chantier de la campagne ; semis a decider : un chantier U310 et une porte de retrait du document",
+          "lu": {
+            "tuer": "Baustellen-Postfach > « VT2609-B01 » > Akte > akte.checkliste-oeffnen",
+            "a_nummer_choisie": null,
+            "aktionen_present": true,
+            "entwurf_present": true,
+            "versions_lues": 0
+          }
+        },
+        "u_voile_zu": {
+          "ok": true,
+          "s": 0
+        },
+        "rezept_baustellen-checkliste-r8": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "tuer": "Baustellen-Postfach > « VT2609-B01 » > Akte > akte.checkliste-oeffnen",
+            "a_nummer_choisie": null,
+            "mesure1": {
+              "aktionen": true,
+              "spalten": 1,
+              "position": "sticky",
+              "richtung": "column",
+              "padding_bas": "12px",
+              "haut": 737,
+              "bas": 812,
+              "bas_defileur": 812,
+              "fenetre": [
+                375,
+                812
+              ],
+              "defileur": true,
+              "doc_h": false
+            },
+            "mesure2": {
+              "aktionen": true,
+              "spalten": 1,
+              "position": "sticky",
+              "richtung": "column",
+              "padding_bas": "12px",
+              "haut": 737,
+              "bas": 812,
+              "bas_defileur": 812,
+              "fenetre": [
+                375,
+                812
+              ],
+              "defileur": true,
+              "doc_h": false
+            }
+          }
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 1.2,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Abend 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-10-01T22:23:53.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

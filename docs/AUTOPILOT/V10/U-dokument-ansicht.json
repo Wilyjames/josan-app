@@ -1,0 +1,999 @@
+{
+  "joue_le": "2026-10-01T21:31:20.520Z",
+  "rapport": "U-dokument-ansicht.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre u-dokument-ansicht",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "u-dokument-ansicht",
+      "origine": "clause 310 · les 26 recettes de l ecran dokument-ansicht (schirme-nach-abbildung.json), une par une, verdict par _u-beweis.mjs",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": true,
+          "phrase": "dokument-ansicht-r1 · Depuis akte.dokument-oeffnen : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "dokument-ansicht-r15 · Sur un document figé : BLOCKED — aucune piece figee (« eingefroren ») dans l Akte de VT2609-B01 : precondition absente (un document signe dans le monde)"
+        },
+        {
+          "ok": true,
+          "phrase": "dokument-ansicht-r2 · Lire dokument.offen : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "dokument-ansicht-r3 · Lire dokument.vorschau : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "dokument-ansicht-r5 · Lire dokument.empfaenger : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "dokument-ansicht-r6 · Lire dokument.synthese : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "dokument-ansicht-r7 · Lire dokument.dimensionen : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "dokument-ansicht-r23 · dokument.synthese porte quatre lignes au-dessus de l'aperçu : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "dokument-ansicht-r8 · Avec une Pflichtangabe ouverte : BLOCKED — premiere moitie RELUE (grise, motif nomme) ; la seconde exige deux ecritures non reversibles sur la preparation B01 : completer la Pflichtangabe par lnw-bearbeiten.speichern (valeur « von Hand » au dossier) puis dokument.freigeben (decision de libération au nom de la personne connectee). Precondition : accord de Wilfrid pour ces deux ecritures, ou un document U310 seme pour cela"
+        },
+        {
+          "ok": false,
+          "phrase": "dokument-ansicht-r21 · Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben est grisé ET so : BLOCKED — premiere moitie RELUE (grise, motif nomme) ; la seconde exige deux ecritures non reversibles sur la preparation B01 : completer la Pflichtangabe par lnw-bearbeiten.speichern (valeur « von Hand » au dossier) puis dokument.freigeben (decision de libération au nom de la personne connectee). Precondition : accord de Wilfrid pour ces deux ecritures, ou un document U310 seme pour cela"
+        },
+        {
+          "ok": false,
+          "phrase": "dokument-ansicht-r9 · Changer ensuite une cellule par le bouton de correction : BLOCKED — la recette exige une version libéree PUIS une cellule corrigee et enregistree : deux ecritures non reversibles (decision de libération, valeur « von Hand ») ; « Freigabe zur Unterschrift zurückgenommen » se lit ensuite au Verlauf du systeme (aktionen.js), le Verlauf du document dit « Freigabe zurückgenommen: der Entwurf wurde nach der Freigabe geändert ». Precondition : accord de Wilfrid, ou un document U310 seme et libéré pour cela"
+        },
+        {
+          "ok": false,
+          "phrase": "dokument-ansicht-r22 · Puis changer une cellule par le bouton de correction : BLOCKED — la recette exige une version libéree PUIS une cellule corrigee et enregistree : deux ecritures non reversibles (decision de libération, valeur « von Hand ») ; « Freigabe zur Unterschrift zurückgenommen » se lit ensuite au Verlauf du systeme (aktionen.js), le Verlauf du document dit « Freigabe zurückgenommen: der Entwurf wurde nach der Freigabe geändert ». Precondition : accord de Wilfrid, ou un document U310 seme et libéré pour cela"
+        },
+        {
+          "ok": false,
+          "phrase": "dokument-ansicht-r10 · Lire dokument.umlauf : BLOCKED — le Umlauf de cette version n a jamais ete releve : l ecran dit « Zum Umlauf dieser Fassung wurde nichts festgehalten. » au lieu des quatre faits. Precondition : une version passee par la porte d envoi (versenden ou partage consigne), ce que la sonde ne fait pas"
+        },
+        {
+          "ok": false,
+          "phrase": "dokument-ansicht-r24 · dokument.umlauf montre les QUATRE faits séparés ; celui qui n'a pas été observé porte « ni : BLOCKED — le Umlauf de cette version n a jamais ete releve : l ecran dit « Zum Umlauf dieser Fassung wurde nichts festgehalten. » au lieu des quatre faits. Precondition : une version passee par la porte d envoi (versenden ou partage consigne), ce que la sonde ne fait pas"
+        },
+        {
+          "ok": true,
+          "phrase": "dokument-ansicht-r11 · Dans dokument.sammelverantwortlicher : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "dokument-ansicht-r25 · Dans la rangée d'envoi, dokument.sammelverantwortlicher propose la Sakra de chaque Schicht : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "dokument-ansicht-r13 · Avec une case obligatoire ouverte : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "dokument-ansicht-r20 · Sur ce même document, avant toute signature, dokument.zurueck-an-manager est grisé ET son  : BLOCKED — premiere moitie RELUE (grise, motif exact) ; la seconde exige une signature reelle puis un renvoi qui sonne chez les profils de la vue « ln » : interdit a la sonde. Precondition : un Leistungsnachweis signe par sa personne reelle"
+        },
+        {
+          "ok": false,
+          "phrase": "dokument-ansicht-r19 · Sur un Leistungsnachweis InfraGO reçu, ouvrir dokument.unterschrift-oeffnen de la zone SAK : BLOCKED — les zones et leurs motifs sont RELUS (pad ouvert puis abandonne) ; tracer et enregistrer une signature au nom de la personne connectee serait une signature fabriquee : interdit. Precondition : un Leistungsnachweis InfraGO recu par une Sakra reelle, qui signe elle-meme sa zone"
+        },
+        {
+          "ok": false,
+          "phrase": "dokument-ansicht-r12 · Cliquer dokument.korrektur-anfordern : BLOCKED — motif obligatoire RELU, boite annulee sans rien poser ; poser la demande ecrit une decision au dossier de la preparation B01, non reversible (« une decision ne s efface pas »). Precondition : accord de Wilfrid, ou un document U310 seme pour recevoir la demande"
+        },
+        {
+          "ok": false,
+          "phrase": "dokument-ansicht-r26 · Sur un Leistungsnachweis reçu, dokument.korrektur-anfordern exige un motif, pose la demand : BLOCKED — motif obligatoire RELU, boite annulee sans rien poser ; poser la demande ecrit une decision au dossier de la preparation B01, non reversible (« une decision ne s efface pas »). Precondition : accord de Wilfrid, ou un document U310 seme pour recevoir la demande"
+        },
+        {
+          "ok": false,
+          "phrase": "dokument-ansicht-r14 · Décocher un dokument.empfaenger-waehlen : BLOCKED — le compte baisse d une personne (RELU, puis defait) ; cliquer dokument.app-senden sonnerait chez des personnes reelles de la campagne et poserait « gesendet » : envoi interdit a la sonde. Precondition : accord de Wilfrid pour un envoi, ou un document U310 dont les destinataires sont des comptes de test"
+        },
+        {
+          "ok": false,
+          "phrase": "dokument-ansicht-r4 · Cliquer dokument.pdf : FAIL — aucun PDF n est descendu en 45 s apres dokument.pdf (aucun <a download> appele)"
+        },
+        {
+          "ok": false,
+          "phrase": "dokument-ansicht-r18 · Cliquer dokument.pdf-ansehen : FAIL — rien n est descendu par dokument.pdf-ansicht.herunterladen en 30 s"
+        },
+        {
+          "ok": true,
+          "phrase": "dokument-ansicht-r16 · Cliquer le dernier dokument.version-oeffnen : PASS"
+        },
+        {
+          "ok": true,
+          "phrase": "dokument-ansicht-r17 · À 375 px : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "6 erreur(s) console qu'aucune declaration n'attendait — la premiere : Connecting to 'data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAKMyAwIG9iago8PC9UeXBlIC9QYWdlCi9QYXJlbnQgMSAwIFIKL1Jlc291cmNlcyAyIDAgUgovTWVkaWFCb3ggWzAgMCA4NDEuODg5OTk5OTk5OTk5OT"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CgjHuO1_",
+          "seite": "CgjHuO1_",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "u_maison": {
+          "ok": true,
+          "wo": "barre laterale"
+        },
+        "ladewache_geschlossen": {
+          "geschlossen": true,
+          "wo": "u-dokument-ansicht",
+          "seit_navigation_ms": 5516,
+          "geprueft": 1,
+          "x": 242,
+          "y": 75,
+          "ziel": "DIV.content",
+          "druck_auf": "DIV.content",
+          "unveraendert": {
+            "adresse": true,
+            "fokus": true,
+            "fenster": true
+          }
+        },
+        "rezept_dokument-ansicht-r1": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "tuer": "akte.dokument-oeffnen",
+            "akte_dokument": {
+              "i": 0,
+              "vorlage": "LNW-INFRAGO",
+              "zustand": "zu ergänzen",
+              "version": "Version 1",
+              "fix": false
+            },
+            "titel": "Leistungsnachweis",
+            "pastille": {
+              "text": "zu ergänzen",
+              "tag": "SPAN",
+              "klasse": "wchip amber"
+            },
+            "meta": "Vorlage ohne MusterversionVersion 101.10.2026"
+          }
+        },
+        "rezept_dokument-ansicht-r15": {
+          "statut": "BLOCKED",
+          "grund": "aucune piece figee (« eingefroren ») dans l Akte de VT2609-B01 : precondition absente (un document signe dans le monde)",
+          "lu": {
+            "akte_dokumente": [
+              {
+                "i": 0,
+                "vorlage": "LNW-INFRAGO",
+                "zustand": "zu ergänzen",
+                "version": "Version 1",
+                "fix": false
+              }
+            ]
+          }
+        },
+        "rezept_dokument-ansicht-r2": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "titel": "Noch zu ergänzen · 26",
+            "manques": 26,
+            "obligatoires": 3,
+            "exemples": [
+              {
+                "label": "Funktionscode 175 → InfraGO",
+                "pflicht": true,
+                "pflichtChip": {
+                  "text": "Pflicht",
+                  "tag": "SPAN",
+                  "klasse": "wchip red"
+                },
+                "grund": "Keine Weichen-Variante in der InfraGO-Legende (vierzehn Buchstaben)"
+              },
+              {
+                "label": "Funktionscode 225 → InfraGO",
+                "pflicht": true,
+                "pflichtChip": {
+                  "text": "Pflicht",
+                  "tag": "SPAN",
+                  "klasse": "wchip red"
+                },
+                "grund": "Keine Weichen-Variante in der InfraGO-Legende"
+              },
+              {
+                "label": "Funktionscode 275 → InfraGO",
+                "pflicht": true,
+                "pflichtChip": {
+                  "text": "Pflicht",
+                  "tag": "SPAN",
+                  "klasse": "wchip red"
+                },
+                "grund": "InfraGO sagt „Monteur Lf-Signale“ — „Lf“ ist nicht als Lokführer belegt"
+              },
+              {
+                "label": "Blatt 1 · Leistungsnachweis - Nr.:",
+                "pflicht": false,
+                "pflichtChip": null,
+                "grund": "Bleibt leer: die Nummer vergibt das Büro."
+              },
+              {
+                "label": "Blatt 1 · Projekt-Nr.:",
+                "pflicht": false,
+                "pflichtChip": null,
+                "grund": "In den Stammdaten der Baustelle ist keine Projekt-Nr. hinterlegt."
+              },
+              {
+                "label": "Blatt 2 · Leistungsnachweis - Nr.:",
+                "pflicht": false,
+                "pflichtChip": null,
+                "grund": "Bleibt leer: die Nummer vergibt das Büro."
+              },
+              {
+                "label": "Blatt 2 · Projekt-Nr.:",
+                "pflicht": false,
+                "pflichtChip": null,
+                "grund": "In den Stammdaten der Baustelle ist keine Projekt-Nr. hinterlegt."
+              },
+              {
+                "label": "Blatt 3 · Leistungsnachweis - Nr.:",
+                "pflicht": false,
+                "pflichtChip": null,
+                "grund": "Bleibt leer: die Nummer vergibt das Büro."
+              }
+            ]
+          }
+        },
+        "rezept_dokument-ansicht-r3": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "valeurs_absentes": 30,
+            "mots_lus": [
+              "zu ergänzen"
+            ],
+            "cases": 0,
+            "signatures_dessinees": 0,
+            "zones_signees": 0,
+            "lang": "de-DE",
+            "non_exerce": [
+              "ce gabarit ne porte aucune case a cocher (dka-box)"
+            ]
+          }
+        },
+        "rezept_dokument-ansicht-r5": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "titel": "Senden an · 4",
+            "personnes": [
+              {
+                "name": "M01 Jonas Weber",
+                "case": true,
+                "sakra": true,
+                "equipe": false,
+                "sans_acces": false
+              },
+              {
+                "name": "M03 Camille Perrin",
+                "case": true,
+                "sakra": true,
+                "equipe": false,
+                "sans_acces": false
+              },
+              {
+                "name": "M04 Oliver Grant",
+                "case": true,
+                "sakra": true,
+                "equipe": false,
+                "sans_acces": false
+              },
+              {
+                "name": "M05 Lukas Brandt",
+                "case": true,
+                "sakra": true,
+                "equipe": false,
+                "sans_acces": false
+              }
+            ],
+            "non_exerce": [
+              "aucune personne sans fiche : la mention « ohne Zugang zur App » n a pas d objet ici"
+            ]
+          }
+        },
+        "rezept_dokument-ansicht-r6": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "avant_apercu": true,
+            "lignes": [
+              {
+                "id": "dka-synthese-pflicht",
+                "label": "Pflichtangaben, die fehlen",
+                "pastille": "3",
+                "classe": "wchip red"
+              },
+              {
+                "id": "dka-synthese-funktion",
+                "label": "Zeilen ohne Funktion des Vordrucks",
+                "pastille": "nicht gemessen",
+                "classe": "wchip amber"
+              },
+              {
+                "id": "dka-synthese-feldmeldung",
+                "label": "Vom Feld gemeldete Abweichungen",
+                "pastille": "0",
+                "classe": "wchip green"
+              },
+              {
+                "id": "dka-synthese-unterschreitung",
+                "label": "Bestätigte Menge unter der Bestellung — im Nachweis steht die bestellte Menge",
+                "pastille": "nicht gemessen",
+                "classe": "wchip slate"
+              },
+              {
+                "id": "dka-synthese-zonen",
+                "label": "Unterschriften, die die Vorlage verlangt",
+                "pastille": "0 / 2",
+                "classe": "wchip amber"
+              }
+            ],
+            "remarque": "l ecran porte 5 lignes (la recette en nomme quatre ; la cinquieme est l ecart commande/confirme de la decision 39)"
+          }
+        },
+        "rezept_dokument-ansicht-r7": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "phrase": "Kunde hat noch nicht unterschrieben — interne Kontrolle fehlt",
+            "prochaine_action": "Nächster nützlicher Schritt: Die fehlenden Pflichtangaben ergänzen",
+            "dimensions": [
+              {
+                "k": "inhalt",
+                "lage": "zu_ergaenzen",
+                "pastille": "Angaben fehlen noch",
+                "classe": "wchip amber"
+              },
+              {
+                "k": "unterschriften",
+                "lage": "zone_offen",
+                "pastille": "Unterschrift fehlt noch",
+                "classe": "wchip amber"
+              },
+              {
+                "k": "umlauf",
+                "lage": "nicht_gemessen",
+                "pastille": "Umlauf nicht gemessen",
+                "classe": "wchip slate"
+              },
+              {
+                "k": "rueckgabe",
+                "lage": "erwartet",
+                "pastille": "Rückgabe erwartet",
+                "classe": "wchip amber"
+              },
+              {
+                "k": "kontrolle",
+                "lage": "nicht_gemessen",
+                "pastille": "Kontrolle nicht gemessen",
+                "classe": "wchip slate"
+              }
+            ]
+          }
+        },
+        "rezept_dokument-ansicht-r23": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "synthese": {
+              "avant_apercu": true,
+              "lignes": [
+                {
+                  "id": "dka-synthese-pflicht",
+                  "label": "Pflichtangaben, die fehlen",
+                  "pastille": "3",
+                  "classe": "wchip red"
+                },
+                {
+                  "id": "dka-synthese-funktion",
+                  "label": "Zeilen ohne Funktion des Vordrucks",
+                  "pastille": "nicht gemessen",
+                  "classe": "wchip amber"
+                },
+                {
+                  "id": "dka-synthese-feldmeldung",
+                  "label": "Vom Feld gemeldete Abweichungen",
+                  "pastille": "0",
+                  "classe": "wchip green"
+                },
+                {
+                  "id": "dka-synthese-unterschreitung",
+                  "label": "Bestätigte Menge unter der Bestellung — im Nachweis steht die bestellte Menge",
+                  "pastille": "nicht gemessen",
+                  "classe": "wchip slate"
+                },
+                {
+                  "id": "dka-synthese-zonen",
+                  "label": "Unterschriften, die die Vorlage verlangt",
+                  "pastille": "0 / 2",
+                  "classe": "wchip amber"
+                }
+              ],
+              "remarque": "l ecran porte 5 lignes (la recette en nomme quatre ; la cinquieme est l ecart commande/confirme de la decision 39)"
+            },
+            "dimensionen": {
+              "phrase": "Kunde hat noch nicht unterschrieben — interne Kontrolle fehlt",
+              "prochaine_action": "Nächster nützlicher Schritt: Die fehlenden Pflichtangaben ergänzen",
+              "dimensions": [
+                {
+                  "k": "inhalt",
+                  "lage": "zu_ergaenzen",
+                  "pastille": "Angaben fehlen noch",
+                  "classe": "wchip amber"
+                },
+                {
+                  "k": "unterschriften",
+                  "lage": "zone_offen",
+                  "pastille": "Unterschrift fehlt noch",
+                  "classe": "wchip amber"
+                },
+                {
+                  "k": "umlauf",
+                  "lage": "nicht_gemessen",
+                  "pastille": "Umlauf nicht gemessen",
+                  "classe": "wchip slate"
+                },
+                {
+                  "k": "rueckgabe",
+                  "lage": "erwartet",
+                  "pastille": "Rückgabe erwartet",
+                  "classe": "wchip amber"
+                },
+                {
+                  "k": "kontrolle",
+                  "lage": "nicht_gemessen",
+                  "pastille": "Kontrolle nicht gemessen",
+                  "classe": "wchip slate"
+                }
+              ]
+            }
+          }
+        },
+        "rezept_dokument-ansicht-r8": {
+          "statut": "BLOCKED",
+          "grund": "premiere moitie RELUE (grise, motif nomme) ; la seconde exige deux ecritures non reversibles sur la preparation B01 : completer la Pflichtangabe par lnw-bearbeiten.speichern (valeur « von Hand » au dossier) puis dokument.freigeben (decision de libération au nom de la personne connectee). Precondition : accord de Wilfrid pour ces deux ecritures, ou un document U310 seme pour cela",
+          "lu": {
+            "obligatoires_ouvertes": [
+              "Funktionscode 175 → InfraGO",
+              "Funktionscode 225 → InfraGO",
+              "Funktionscode 275 → InfraGO"
+            ],
+            "freigeben": {
+              "da": true,
+              "off": true,
+              "title": "Pflichtangaben fehlen — das Dokument kann so nicht hinausgehen",
+              "text": "🔓 Zur Unterschrift freigeben",
+              "boite": {
+                "x": 303,
+                "y": 164,
+                "w": 262,
+                "h": 46
+              }
+            },
+            "deja_libere": null
+          }
+        },
+        "rezept_dokument-ansicht-r21": {
+          "statut": "BLOCKED",
+          "grund": "premiere moitie RELUE (grise, motif nomme) ; la seconde exige deux ecritures non reversibles sur la preparation B01 : completer la Pflichtangabe par lnw-bearbeiten.speichern (valeur « von Hand » au dossier) puis dokument.freigeben (decision de libération au nom de la personne connectee). Precondition : accord de Wilfrid pour ces deux ecritures, ou un document U310 seme pour cela",
+          "lu": {
+            "obligatoires_ouvertes": [
+              "Funktionscode 175 → InfraGO",
+              "Funktionscode 225 → InfraGO",
+              "Funktionscode 275 → InfraGO"
+            ],
+            "freigeben": {
+              "da": true,
+              "off": true,
+              "title": "Pflichtangaben fehlen — das Dokument kann so nicht hinausgehen",
+              "text": "🔓 Zur Unterschrift freigeben",
+              "boite": {
+                "x": 303,
+                "y": 164,
+                "w": 262,
+                "h": 46
+              }
+            },
+            "deja_libere": null
+          }
+        },
+        "rezept_dokument-ansicht-r9": {
+          "statut": "BLOCKED",
+          "grund": "la recette exige une version libéree PUIS une cellule corrigee et enregistree : deux ecritures non reversibles (decision de libération, valeur « von Hand ») ; « Freigabe zur Unterschrift zurückgenommen » se lit ensuite au Verlauf du systeme (aktionen.js), le Verlauf du document dit « Freigabe zurückgenommen: der Entwurf wurde nach der Freigabe geändert ». Precondition : accord de Wilfrid, ou un document U310 seme et libéré pour cela",
+          "lu": {
+            "libere_maintenant": null,
+            "bearbeiten": {
+              "da": true,
+              "off": false,
+              "title": "Alle Angaben des Leistungsnachweises von Hand an die Wirklichkeit auf der Baustelle anpassen",
+              "text": "✎ Bearbeiten",
+              "boite": {
+                "x": 177,
+                "y": 165,
+                "w": 118,
+                "h": 44
+              }
+            }
+          }
+        },
+        "rezept_dokument-ansicht-r22": {
+          "statut": "BLOCKED",
+          "grund": "la recette exige une version libéree PUIS une cellule corrigee et enregistree : deux ecritures non reversibles (decision de libération, valeur « von Hand ») ; « Freigabe zur Unterschrift zurückgenommen » se lit ensuite au Verlauf du systeme (aktionen.js), le Verlauf du document dit « Freigabe zurückgenommen: der Entwurf wurde nach der Freigabe geändert ». Precondition : accord de Wilfrid, ou un document U310 seme et libéré pour cela",
+          "lu": {
+            "libere_maintenant": null,
+            "bearbeiten": {
+              "da": true,
+              "off": false,
+              "title": "Alle Angaben des Leistungsnachweises von Hand an die Wirklichkeit auf der Baustelle anpassen",
+              "text": "✎ Bearbeiten",
+              "boite": {
+                "x": 177,
+                "y": 165,
+                "w": 118,
+                "h": 44
+              }
+            }
+          }
+        },
+        "rezept_dokument-ansicht-r10": {
+          "statut": "BLOCKED",
+          "grund": "le Umlauf de cette version n a jamais ete releve : l ecran dit « Zum Umlauf dieser Fassung wurde nichts festgehalten. » au lieu des quatre faits. Precondition : une version passee par la porte d envoi (versenden ou partage consigne), ce que la sonde ne fait pas",
+          "lu": {
+            "faits": [],
+            "hinweis": [
+              "Zum Umlauf dieser Fassung wurde nichts festgehalten."
+            ],
+            "phrase": "Ein angefragtes Teilen belegt keine Zustellung, und ein Öffnen belegt kein Lesen.",
+            "lang": "de-DE"
+          }
+        },
+        "rezept_dokument-ansicht-r24": {
+          "statut": "BLOCKED",
+          "grund": "le Umlauf de cette version n a jamais ete releve : l ecran dit « Zum Umlauf dieser Fassung wurde nichts festgehalten. » au lieu des quatre faits. Precondition : une version passee par la porte d envoi (versenden ou partage consigne), ce que la sonde ne fait pas",
+          "lu": {
+            "faits": [],
+            "hinweis": [
+              "Zum Umlauf dieser Fassung wurde nichts festgehalten."
+            ],
+            "phrase": "Ein angefragtes Teilen belegt keine Zustellung, und ein Öffnen belegt kein Lesen.",
+            "lang": "de-DE"
+          }
+        },
+        "rezept_dokument-ansicht-r11": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "hinweis": null,
+            "fehlt": null,
+            "choix": {
+              "wert": "",
+              "optionen": [
+                {
+                  "v": "",
+                  "t": "Noch nicht gewählt"
+                },
+                {
+                  "v": "M01 Jonas Weber",
+                  "t": "M01 Jonas Weber — Sakra der Schicht"
+                },
+                {
+                  "v": "M03 Camille Perrin",
+                  "t": "M03 Camille Perrin — Sakra der Schicht"
+                },
+                {
+                  "v": "M04 Oliver Grant",
+                  "t": "M04 Oliver Grant — Sakra der Schicht"
+                },
+                {
+                  "v": "M05 Lukas Brandt",
+                  "t": "M05 Lukas Brandt — Sakra der Schicht"
+                }
+              ]
+            },
+            "sakras_du_plan": [
+              "M01 Jonas Weber",
+              "M03 Camille Perrin",
+              "M04 Oliver Grant",
+              "M05 Lukas Brandt"
+            ],
+            "non_exerce": []
+          }
+        },
+        "rezept_dokument-ansicht-r25": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "hinweis": null,
+            "fehlt": null,
+            "choix": {
+              "wert": "",
+              "optionen": [
+                {
+                  "v": "",
+                  "t": "Noch nicht gewählt"
+                },
+                {
+                  "v": "M01 Jonas Weber",
+                  "t": "M01 Jonas Weber — Sakra der Schicht"
+                },
+                {
+                  "v": "M03 Camille Perrin",
+                  "t": "M03 Camille Perrin — Sakra der Schicht"
+                },
+                {
+                  "v": "M04 Oliver Grant",
+                  "t": "M04 Oliver Grant — Sakra der Schicht"
+                },
+                {
+                  "v": "M05 Lukas Brandt",
+                  "t": "M05 Lukas Brandt — Sakra der Schicht"
+                }
+              ]
+            },
+            "sakras_du_plan": [
+              "M01 Jonas Weber",
+              "M03 Camille Perrin",
+              "M04 Oliver Grant",
+              "M05 Lukas Brandt"
+            ],
+            "non_exerce": []
+          }
+        },
+        "rezept_dokument-ansicht-r13": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "blocage": "Solange Pflichtangaben fehlen, geht das Dokument nicht hinaus. — Funktionscode 175 → InfraGO, Funktionscode 225 → InfraGO, Funktionscode 275 → InfraGO",
+            "whatsapp": {
+              "da": true,
+              "off": true,
+              "title": "Solange Pflichtangaben fehlen, geht das Dokument nicht hinaus. — Funktionscode 175 → InfraGO, Funktionscode 225 → InfraGO, Funktionscode 275 → InfraGO",
+              "text": "💬 Per WhatsApp",
+              "boite": {
+                "x": 421,
+                "y": 219,
+                "w": 145,
+                "h": 44
+              }
+            },
+            "app_senden": {
+              "da": true,
+              "off": true,
+              "title": "Solange Pflichtangaben fehlen, geht das Dokument nicht hinaus. — Funktionscode 175 → InfraGO, Funktionscode 225 → InfraGO, Funktionscode 275 → InfraGO",
+              "text": "📨 In der App senden (4)",
+              "boite": {
+                "x": 574,
+                "y": 218,
+                "w": 223,
+                "h": 46
+              }
+            },
+            "pdf": {
+              "da": true,
+              "off": false,
+              "title": "",
+              "text": "📥 PDF herunterladen",
+              "boite": {
+                "x": 915,
+                "y": 165,
+                "w": 172,
+                "h": 44
+              }
+            }
+          }
+        },
+        "rezept_dokument-ansicht-r20": {
+          "statut": "BLOCKED",
+          "grund": "premiere moitie RELUE (grise, motif exact) ; la seconde exige une signature reelle puis un renvoi qui sonne chez les profils de la vue « ln » : interdit a la sonde. Precondition : un Leistungsnachweis signe par sa personne reelle",
+          "lu": {
+            "zurueck_an_manager": {
+              "da": true,
+              "off": true,
+              "title": "Ohne Unterschrift geht nichts an den Leistungsnachweis-Manager zurück.",
+              "text": "↩ An den LN-Manager zurück",
+              "boite": {
+                "x": 805,
+                "y": 219,
+                "w": 221,
+                "h": 44
+              }
+            },
+            "zones_signees": 0,
+            "lang": "de-DE"
+          }
+        },
+        "rezept_dokument-ansicht-r19": {
+          "statut": "BLOCKED",
+          "grund": "les zones et leurs motifs sont RELUS (pad ouvert puis abandonne) ; tracer et enregistrer une signature au nom de la personne connectee serait une signature fabriquee : interdit. Precondition : un Leistungsnachweis InfraGO recu par une Sakra reelle, qui signe elle-meme sa zone",
+          "lu": {
+            "zones": [
+              {
+                "zone": "sakra",
+                "label": "Sachlich richtig durch SAKRA — Datum, Unterschrift",
+                "pastille": "offen",
+                "motif": [
+                  "Solange Pflichtangaben fehlen, wird nicht unterschrieben."
+                ],
+                "ouvrable": false,
+                "mode_client": false
+              },
+              {
+                "zone": "papier-2",
+                "label": "Firma und Name des SAKRA in Blockschrift",
+                "pastille": "offen",
+                "motif": [
+                  "Diese Zone wird auf dem Papier unterschrieben."
+                ],
+                "ouvrable": false,
+                "mode_client": false
+              },
+              {
+                "zone": "auftraggeber",
+                "label": "Nr. 12 · Sachlich richtig durch Auftraggeber — Datum, Unterschrift",
+                "pastille": "offen",
+                "motif": [
+                  "Solange Pflichtangaben fehlen, wird nicht unterschrieben."
+                ],
+                "ouvrable": false,
+                "mode_client": false
+              },
+              {
+                "zone": "papier-4",
+                "label": "Firma und Name des Auftraggebers in Blockschrift",
+                "pastille": "offen",
+                "motif": [
+                  "Diese Zone wird auf dem Papier unterschrieben."
+                ],
+                "ouvrable": false,
+                "mode_client": false
+              }
+            ]
+          }
+        },
+        "rezept_dokument-ansicht-r12": {
+          "statut": "BLOCKED",
+          "grund": "motif obligatoire RELU, boite annulee sans rien poser ; poser la demande ecrit une decision au dossier de la preparation B01, non reversible (« une decision ne s efface pas »). Precondition : accord de Wilfrid, ou un document U310 seme pour recevoir la demande",
+          "lu": {
+            "knopf": {
+              "da": true,
+              "off": false,
+              "title": "Der Leistungsnachweis-Manager entscheidet über die Korrektur. Es wird keine Zelle überschrieben.",
+              "text": "⚑ Angaben stimmen nicht",
+              "boite": {
+                "x": 573,
+                "y": 165,
+                "w": 195,
+                "h": 44
+              }
+            },
+            "demandes_avant": 0,
+            "boite": {
+              "titel": "Angaben stimmen nicht",
+              "champ": {
+                "tag": "TEXTAREA",
+                "wert": ""
+              },
+              "valider": {
+                "off": true,
+                "title": "Bitte das Pflichtfeld ausfüllen"
+              }
+            },
+            "annule": true,
+            "demandes_apres": 0
+          }
+        },
+        "rezept_dokument-ansicht-r26": {
+          "statut": "BLOCKED",
+          "grund": "motif obligatoire RELU, boite annulee sans rien poser ; poser la demande ecrit une decision au dossier de la preparation B01, non reversible (« une decision ne s efface pas »). Precondition : accord de Wilfrid, ou un document U310 seme pour recevoir la demande",
+          "lu": {
+            "knopf": {
+              "da": true,
+              "off": false,
+              "title": "Der Leistungsnachweis-Manager entscheidet über die Korrektur. Es wird keine Zelle überschrieben.",
+              "text": "⚑ Angaben stimmen nicht",
+              "boite": {
+                "x": 573,
+                "y": 165,
+                "w": 195,
+                "h": 44
+              }
+            },
+            "demandes_avant": 0,
+            "boite": {
+              "titel": "Angaben stimmen nicht",
+              "champ": {
+                "tag": "TEXTAREA",
+                "wert": ""
+              },
+              "valider": {
+                "off": true,
+                "title": "Bitte das Pflichtfeld ausfüllen"
+              }
+            },
+            "annule": true,
+            "demandes_apres": 0
+          }
+        },
+        "rezept_dokument-ansicht-r14": {
+          "statut": "BLOCKED",
+          "grund": "le compte baisse d une personne (RELU, puis defait) ; cliquer dokument.app-senden sonnerait chez des personnes reelles de la campagne et poserait « gesendet » : envoi interdit a la sonde. Precondition : accord de Wilfrid pour un envoi, ou un document U310 dont les destinataires sont des comptes de test",
+          "lu": {
+            "app_senden": {
+              "da": true,
+              "off": true,
+              "title": "Solange Pflichtangaben fehlen, geht das Dokument nicht hinaus. — Funktionscode 175 → InfraGO, Funktionscode 225 → InfraGO, Funktionscode 275 → InfraGO",
+              "text": "📨 In der App senden (4)",
+              "boite": {
+                "x": 574,
+                "y": 218,
+                "w": 223,
+                "h": 46
+              }
+            },
+            "compte_avant": 4,
+            "compte_decoche": 3,
+            "compte_recoche": 4,
+            "recoche": true
+          }
+        },
+        "rezept_dokument-ansicht-r4": {
+          "statut": "FAIL",
+          "grund": "aucun PDF n est descendu en 45 s apres dokument.pdf (aucun <a download> appele)",
+          "lu": {
+            "knopf": "📥 PDF herunterladen",
+            "datei": null,
+            "octets": null,
+            "entete": null,
+            "sha256": null,
+            "pages": null,
+            "images": null,
+            "images_brutes": null,
+            "zones_signees": 0,
+            "bureau_cellules": 731,
+            "bureau_cellules_remplies": 0,
+            "non_exerce": []
+          }
+        },
+        "rezept_dokument-ansicht-r18": {
+          "statut": "FAIL",
+          "grund": "rien n est descendu par dokument.pdf-ansicht.herunterladen en 30 s",
+          "lu": {
+            "ansicht": {
+              "bilder": 7,
+              "peintes": 7,
+              "canvas": 0
+            },
+            "refus": null,
+            "pdf_frais_de_r4": null
+          }
+        },
+        "rezept_dokument-ansicht-r16": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "versions": [
+              "dka-version-1"
+            ],
+            "cliquee": "dka-version-1",
+            "marquee": [
+              "dka-version-1"
+            ],
+            "remarque": "une seule version dans la chaine : la bascule rouvre la meme"
+          }
+        },
+        "rezept_dokument-ansicht-r17": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "direction": "column",
+            "empiles": true,
+            "gestes": 11,
+            "trop_petits": [],
+            "page": {
+              "sw": 375,
+              "cw": 375
+            },
+            "panneau": {
+              "sw": 359,
+              "cw": 359
+            },
+            "mesures_concordantes": true
+          }
+        }
+      },
+      "console_erreurs": [
+        "Connecting to 'data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAKMyAwIG9iago8PC9UeXBlIC9QYWdlCi9QYXJlbnQgMSAwIFIKL1Jlc291cmNlcyAyIDAgUgovTWVkaWFCb3ggWzAgMCA4NDEuODg5OTk5OTk5OTk5OT @ https://josan-app-staging.josan-cockpit.workers.dev/assets/geraet-CdqlDtCG.js",
+        "Fetch API cannot load data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAKMyAwIG9iago8PC9UeXBlIC9QYWdlCi9QYXJlbnQgMSAwIFIKL1Jlc291cmNlcyAyIDAgUgovTWVkaWFCb3ggWzAgMCA4NDEuODg5OTk5OTk @ https://josan-app-staging.josan-cockpit.workers.dev/assets/geraet-CdqlDtCG.js",
+        "Connecting to 'data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAKMyAwIG9iago8PC9UeXBlIC9QYWdlCi9QYXJlbnQgMSAwIFIKL1Jlc291cmNlcyAyIDAgUgovTWVkaWFCb3ggWzAgMCA4NDEuODg5OTk5OTk5OTk5OT @ https://josan-app-staging.josan-cockpit.workers.dev/assets/geraet-CdqlDtCG.js",
+        "Fetch API cannot load data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAKMyAwIG9iago8PC9UeXBlIC9QYWdlCi9QYXJlbnQgMSAwIFIKL1Jlc291cmNlcyAyIDAgUgovTWVkaWFCb3ggWzAgMCA4NDEuODg5OTk5OTk @ https://josan-app-staging.josan-cockpit.workers.dev/assets/geraet-CdqlDtCG.js",
+        "Connecting to 'data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAKMyAwIG9iago8PC9UeXBlIC9QYWdlCi9QYXJlbnQgMSAwIFIKL1Jlc291cmNlcyAyIDAgUgovTWVkaWFCb3ggWzAgMCA4NDEuODg5OTk5OTk5OTk5OT @ https://josan-app-staging.josan-cockpit.workers.dev/assets/geraet-CdqlDtCG.js",
+        "Fetch API cannot load data:application/pdf;filename=generated.pdf;base64,JVBERi0xLjMKJbrfrOAKMyAwIG9iago8PC9UeXBlIC9QYWdlCi9QYXJlbnQgMSAwIFIKL1Jlc291cmNlcyAyIDAgUgovTWVkaWFCb3ggWzAgMCA4NDEuODg5OTk5OTk @ https://josan-app-staging.josan-cockpit.workers.dev/assets/geraet-CdqlDtCG.js"
+      ],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 1.1,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Abend 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-10-01T22:23:53.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

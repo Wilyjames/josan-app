@@ -1,0 +1,436 @@
+{
+  "joue_le": "2026-10-01T21:34:39.465Z",
+  "rapport": "U-ln-postfach.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre u-ln-postfach",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "u-ln-postfach",
+      "origine": "clause 310 — les neuf recettes de l'écran ln-postfach (registre schirme-nach-abbildung.json), lues au volet Postfach des Leistungsnachweise du staging VT2609",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": false,
+          "phrase": "lnp-r1 · L'osmose : rangé d'un côté, rangé de l'autre, sans double saisie : BLOCKED — la Zuordnung n a pas de porte de retour (zu-speichern refuse sans Baustelle ni période : on ne « désattribue » pas) : la sonde ouvre le formulaire, le lit et l annule. Pour jouer la recette : semer un scan U310 « nicht zugeordnet » et un Kasten U310, et AUTORISER une Zuordnung à sens unique de ce scan (puis lire le Baustellen-Postfach du Kasten U310 et le Verlauf « Leistungsnachweis zugeordnet »)"
+        },
+        {
+          "ok": true,
+          "phrase": "lnp-r2 · Un LN de cinq jours se lit sous chacun de ses jours, et il compte UNE fois : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "lnp-r3 · Un scan sans période se range sous sa réception, marqué, et il réclame son rangement : BLOCKED — aucun scan « Nicht zugeordnet » sans période dans le Postfach, et le dépôt n a pas de porte de retour (un Papier-LN déposé ne s efface pas) : semer un scan U310 (papier-anlegen, provenance « U310 Probe ») ou autoriser ce dépôt à sens unique"
+        },
+        {
+          "ok": false,
+          "phrase": "lnp-r4 · Réaffecter un LN accepté conserve son PDF et rouvre le réexamen : BLOCKED — la réaffectation d un LN accepté est une Zuordnung, sans porte de retour : semer un LN U310 accepté (avec PDF et A-Nummer) sur un Kasten U310 et un second Kasten U310, et AUTORISER cette réaffectation à sens unique"
+        },
+        {
+          "ok": true,
+          "phrase": "lnp-r6 · Décision 30 : une pièce à cheval vit dans le groupe de son début, et chaque groupe traversé porte une référence non comptée : PASS"
+        },
+        {
+          "ok": false,
+          "phrase": "lnp-r5 · Un inconnu ne s'écrit jamais zéro, et la clôture d'une semaine ne se fait pas toute seule : BLOCKED — les Schichten du radar SONT lues sur ce monde (le Postfach les tire du plan, App.jsx ne passe pas `schichten`) : la précondition « sans que les Schichten aient été lues » ne se produit pas à l écran ; le pourcentage absent et la porte de clôture ont été lus"
+        },
+        {
+          "ok": false,
+          "phrase": "lnp-r7 · Le radar : le plan ne fait aucune obligation ; le constat ou la confirmation motivée du manager en fait une : FAIL — la confirmation de l attente U310 n a pas pu être retirée : la retirer à la main (ln-postfach.erw-zuruecknehmen avec un motif) — attente « 2026-09-23U310 Baustelle Muster ASchichtZu bestätigenkein LeistungsnachweisErwartung bestätigen »"
+        },
+        {
+          "ok": false,
+          "phrase": "lnp-r8 · La file du Postfach est la file générale : même tâche, priorité motivée, aucune échéance inventée : BLOCKED — une priorité posée par le manager ne redevient pas automatique (pas de porte de retour) et la file de la Geschäftsführung se lit sous un autre profil : semer une tâche du Postfach sur un dossier U310 et AUTORISER une priorité à sens unique ; « Keine Frist bekannt », archivieren grisé avec motif et prio-speichern refusé sans motif ont été lus"
+        },
+        {
+          "ok": false,
+          "phrase": "lnp-r9 · La scène du §13, rejouée sur un monde inventé : BLOCKED — la scène enchaîne quatre écritures sans porte de retour (dépôt d un scan, Zuordnung, acceptation, réaffectation) : la jouer exige un monde inventé semé exprès (Kästen « Baustelle Muster A » et « Baustelle Beispiel B », Kunde InfraGO, Schichten du 27.09 au 01.10) et l autorisation de le consommer ; la sonde ne la joue pas sur le monde de campagne"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CgjHuO1_",
+          "seite": "CgjHuO1_",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "u_sprache": "de-DE",
+        "u_lnp_ouvert": {
+          "ok": true,
+          "lesung_vollstaendig": true,
+          "quellen": null
+        },
+        "u_lnp_zutun": {
+          "zahlen": [
+            "12",
+            "0",
+            "2",
+            "0",
+            "0"
+          ],
+          "lignes": 4
+        },
+        "rezept_lnp-r1": {
+          "statut": "BLOCKED",
+          "grund": "la Zuordnung n a pas de porte de retour (zu-speichern refuse sans Baustelle ni période : on ne « désattribue » pas) : la sonde ouvre le formulaire, le lit et l annule. Pour jouer la recette : semer un scan U310 « nicht zugeordnet » et un Kasten U310, et AUTORISER une Zuordnung à sens unique de ce scan (puis lire le Baustellen-Postfach du Kasten U310 et le Verlauf « Leistungsnachweis zugeordnet »)",
+          "lu": {
+            "lignes_zu_tun": 4,
+            "formulaire": {
+              "baustellen": 194,
+              "von": true,
+              "bis": true,
+              "modell": true,
+              "grund": true,
+              "speichern": {
+                "disabled": false,
+                "title": "Die Zuordnung bestätigen — beide Postfächer lesen danach dieselbe Ablage."
+              }
+            }
+          }
+        },
+        "u_lnp_axes": {
+          "tag": 28,
+          "woche": 5,
+          "monat": 2
+        },
+        "rezept_lnp-r2": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "dossier": "VT2609-B01 Frankfurt · A-VT2609-9001|24.09.26 – 21.10.26",
+            "jours_de_la_periode": null,
+            "pro_tag": [
+              "24.09.26 : zeile",
+              "25.09.26 : ref",
+              "26.09.26 : ref",
+              "27.09.26 : ref",
+              "28.09.26 : ref",
+              "29.09.26 : ref",
+              "30.09.26 : ref",
+              "01.10.26 : ref",
+              "02.10.26 : ref",
+              "03.10.26 : ref",
+              "04.10.26 : ref",
+              "05.10.26 : ref",
+              "06.10.26 : ref",
+              "07.10.26 : ref",
+              "08.10.26 : ref",
+              "09.10.26 : ref",
+              "10.10.26 : ref",
+              "11.10.26 : ref",
+              "12.10.26 : ref",
+              "13.10.26 : ref",
+              "14.10.26 : ref",
+              "15.10.26 : ref",
+              "16.10.26 : ref",
+              "17.10.26 : ref",
+              "18.10.26 : ref",
+              "19.10.26 : ref",
+              "20.10.26 : ref",
+              "21.10.26 : ref"
+            ],
+            "pro_woche": [
+              "2026-KW39 : zeile [bis 2026-KW43]",
+              "2026-KW40 : ref « In der Vorwoche begonnen »",
+              "2026-KW41 : ref « In einer früheren Periode begonnen »",
+              "2026-KW42 : ref « In einer früheren Periode begonnen »",
+              "2026-KW43 : ref « In einer früheren Periode begonnen »"
+            ],
+            "comptes_tag": {
+              "maengel": [],
+              "total": "12",
+              "lignes": 10,
+              "references": 27,
+              "sans_periode": 0
+            },
+            "comptes_woche": {
+              "maengel": [],
+              "total": "12",
+              "lignes": 10,
+              "references": 4,
+              "sans_periode": 0
+            }
+          }
+        },
+        "rezept_lnp-r3": {
+          "statut": "BLOCKED",
+          "grund": "aucun scan « Nicht zugeordnet » sans période dans le Postfach, et le dépôt n a pas de porte de retour (un Papier-LN déposé ne s efface pas) : semer un scan U310 (papier-anlegen, provenance « U310 Probe ») ou autoriser ce dépôt à sens unique",
+          "lu": {
+            "formulaire": {
+              "herkunft": true,
+              "datei": "application/pdf,image/*"
+            }
+          }
+        },
+        "rezept_lnp-r4": {
+          "statut": "BLOCKED",
+          "grund": "la réaffectation d un LN accepté est une Zuordnung, sans porte de retour : semer un LN U310 accepté (avec PDF et A-Nummer) sur un Kasten U310 et un second Kasten U310, et AUTORISER cette réaffectation à sens unique",
+          "lu": {}
+        },
+        "rezept_lnp-r6": {
+          "statut": "PASS",
+          "grund": "",
+          "lu": {
+            "dossier": "VT2609-B01 Frankfurt · A-VT2609-9001|24.09.26 – 21.10.26",
+            "pro_monat": [
+              "2026-09 : zeile [bis 2026-10]",
+              "2026-10 : ref « Im Vormonat begonnen » · 1 Verweise aus einer früheren Periode — nicht mitgezählt · 9"
+            ],
+            "comptes": {
+              "maengel": [],
+              "total": "12",
+              "lignes": 10,
+              "references": 1,
+              "sans_periode": 0
+            },
+            "apercu": "VT2609-B01 Frankfurt"
+          }
+        },
+        "rezept_lnp-r5": {
+          "statut": "BLOCKED",
+          "grund": "les Schichten du radar SONT lues sur ce monde (le Postfach les tire du plan, App.jsx ne passe pas `schichten`) : la précondition « sans que les Schichten aient été lues » ne se produit pas à l écran ; le pourcentage absent et la porte de clôture ont été lus",
+          "lu": {
+            "avant": {
+              "leer": null,
+              "zahlen": [
+                "0",
+                "116",
+                "nicht gemessen"
+              ],
+              "quote": "nicht gemessenDeckungsgrad"
+            },
+            "filtre_von": "2026-09-28",
+            "apres": {
+              "leer": null,
+              "zahlen": [
+                "0",
+                "78",
+                "nicht gemessen"
+              ],
+              "quote": "nicht gemessenDeckungsgrad",
+              "kw_schliessen": {
+                "disabled": true,
+                "title": "Diese Woche lässt sich nicht abschließen: es bleiben Erwartungen offen, die keine genannte Ausnahme deckt. Der Abschluss ist dokumentarisch: weder eine Freigabe zur Rechnung noch ein Monatsabschluss.",
+                "texte": "🔒 Woche dokumentarisch abschließen · 2026-KW40"
+              }
+            }
+          }
+        },
+        "rezept_lnp-r7": {
+          "statut": "FAIL",
+          "grund": "la confirmation de l attente U310 n a pas pu être retirée : la retirer à la main (ln-postfach.erw-zuruecknehmen avec un motif) — attente « 2026-09-23U310 Baustelle Muster ASchichtZu bestätigenkein LeistungsnachweisErwartung bestätigen »",
+          "lu": {
+            "sans_motif": {
+              "disabled": true,
+              "title": "Ohne genannten Grund wird keine Erwartung bestätigt oder zurückgenommen."
+            },
+            "u310": "2026-09-23U310 Baustelle Muster ASchichtZu bestätigenkein LeistungsnachweisErwartung bestätigen",
+            "noch_offen_avant": "116",
+            "apres_confirmation": {
+              "attente": "2026-09-23U310 Baustelle Muster ASchichtLeistungsnachweis fehltVom Manager bestätigt · p-rolle-master@josan-test.invalidkein LeistungsnachweisBestätigung zurücknehmenAusnahme nennen",
+              "noch_offen": "117"
+            },
+            "zu_tun_aufgaben_erwartung": [
+              "Priorität hoch2026-09-24VT2609-B02 MannheimLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-25VT2609-B02 MannheimLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-29VT2609-B02 MannheimLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-24VT2609-B06 NürnbergLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-07VT2609-B06 NürnbergLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-26VT2609-B02 MannheimLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-28VT2609-B03 KarlsruheLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-02VT2609-B07 KaiserslauternLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-28VT2609-B04 SaarbrückenLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-30VT2609-B07 KaiserslauternLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-03VT2609-B06 NürnbergLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-07VT2609-B04 SaarbrückenLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-02VT2609-B02 MannheimLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-25VT2609-B01 FrankfurtLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-07VT2609-B01 FrankfurtLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-04VT2609-B07 KaiserslauternLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-29VT2609-B02 MannheimLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-26VT2609-B04 SaarbrückenLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-27VT2609-B05 DarmstadtLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-28VT2609-B04 SaarbrückenLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-02VT2609-B02 MannheimLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-24VT2609-B01 FrankfurtLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-06VT2609-B01 FrankfurtLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-29VT2609-B05 DarmstadtLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-04VT2609-B07 KaiserslauternLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-28VT2609-B07 KaiserslauternLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-03VT2609-B07 KaiserslauternLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-06VT2609-B03 KarlsruheLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-27VT2609-B02 MannheimLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-01VT2609-B05 DarmstadtLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-29VT2609-B03 KarlsruheLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-04VT2609-B03 KarlsruheLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-06VT2609-B02 MannheimLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-01VT2609-B01 FrankfurtLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-02VT2609-B05 DarmstadtLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-26VT2609-B01 FrankfurtLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-04VT2609-B05 DarmstadtLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-26VT2609-B03 KarlsruheLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-06VT2609-B07 KaiserslauternLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-06VT2609-B06 NürnbergLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-25VT2609-B05 DarmstadtLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-26VT2609-B01 FrankfurtLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-24VT2609-B02 MannheimLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-26VT2609-B05 DarmstadtLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-24VT2609-B03 KarlsruheLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-27VT2609-B03 KarlsruheLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-25VT2609-B07 KaiserslauternLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-06VT2609-B04 SaarbrückenLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-29VT2609-B02 MannheimLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-26VT2609-B02 MannheimLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-01VT2609-B02 MannheimLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-07VT2609-B03 KarlsruheLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-07VT2609-B03 KarlsruheLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-07VT2609-B04 SaarbrückenLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-03VT2609-B05 DarmstadtLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-01VT2609-B03 KarlsruheLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-06VT2609-B04 SaarbrückenLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-03VT2609-B03 KarlsruheLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-26VT2609-B06 NürnbergLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-24VT2609-B02 MannheimLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-26VT2609-B06 NürnbergLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-07VT2609-B06 NürnbergLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-25VT2609-B01 FrankfurtLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-02VT2609-B04 SaarbrückenLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-04VT2609-B02 MannheimLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-03VT2609-B02 MannheimLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-27VT2609-B01 FrankfurtLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-28VT2609-B02 MannheimLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-05VT2609-B07 KaiserslauternLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-28VT2609-B06 NürnbergLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-30VT2609-B01 FrankfurtLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-27VT2609-B07 KaiserslauternLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-28VT2609-B03 KarlsruheLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-25VT2609-B01 FrankfurtLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-28VT2609-B04 SaarbrückenLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-26VT2609-B01 FrankfurtLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-07VT2609-B01 FrankfurtLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-01VT2609-B06 NürnbergLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-30VT2609-B03 KarlsruheLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-25VT2609-B06 NürnbergLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-24VT2609-B05 DarmstadtLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-28VT2609-B07 KaiserslauternLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-04VT2609-B01 FrankfurtLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-04VT2609-B04 SaarbrückenLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-27VT2609-B06 NürnbergLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-06VT2609-B07 KaiserslauternLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-29VT2609-B04 SaarbrückenLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-28VT2609-B07 KaiserslauternLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-01VT2609-B01 FrankfurtLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-25VT2609-B03 KarlsruheLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-29VT2609-B07 KaiserslauternLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-26VT2609-B05 DarmstadtLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-25VT2609-B04 SaarbrückenLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-28VT2609-B05 DarmstadtLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-24VT2609-B01 FrankfurtLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-06VT2609-B03 KarlsruheLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-27VT2609-B04 SaarbrückenLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-01VT2609-B06 NürnbergLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-02VT2609-B06 NürnbergLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-07VT2609-B01 FrankfurtLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-01VT2609-B04 SaarbrückenLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-04VT2609-B06 NürnbergLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-03VT2609-B04 SaarbrückenLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-10-07VT2609-B05 DarmstadtLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-29VT2609-B03 KarlsruheLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-26VT2609-B03 KarlsruheLN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt",
+              "Priorität hoch2026-09-23U310 Baustelle Muster ALN fehlt — Leistungsnachweis vorbereiten oder auf Papier anfordernZuständig: LN-Management — Keine Person benanntKeine Frist bekannt"
+            ],
+            "apres_retrait": {
+              "attente": "2026-09-23U310 Baustelle Muster ASchichtLeistungsnachweis fehltVom Manager bestätigt · p-rolle-master@josan-test.invalidkein LeistungsnachweisBestätigung zurücknehmenAusnahme nennen",
+              "noch_offen": "117"
+            }
+          }
+        },
+        "rezept_lnp-r8": {
+          "statut": "BLOCKED",
+          "grund": "une priorité posée par le manager ne redevient pas automatique (pas de porte de retour) et la file de la Geschäftsführung se lit sous un autre profil : semer une tâche du Postfach sur un dossier U310 et AUTORISER une priorité à sens unique ; « Keine Frist bekannt », archivieren grisé avec motif et prio-speichern refusé sans motif ont été lus",
+          "lu": {
+            "aufgabe": "Priorität hochVerhindert den dokumentarischen WochenabschlussKeine Frist bekannt⇅ Priorität ändern",
+            "archivieren": {
+              "disabled": true,
+              "title": "Ein Eintrag aus dem klassischen Ablauf wird hier nicht archiviert."
+            },
+            "formulaire": "ln-postfach.prio fermé : {\"ok\":false,\"title\":\"Die Priorität mit Grund ändern\"}"
+          }
+        },
+        "rezept_lnp-r9": {
+          "statut": "BLOCKED",
+          "grund": "la scène enchaîne quatre écritures sans porte de retour (dépôt d un scan, Zuordnung, acceptation, réaffectation) : la jouer exige un monde inventé semé exprès (Kästen « Baustelle Muster A » et « Baustelle Beispiel B », Kunde InfraGO, Schichten du 27.09 au 01.10) et l autorisation de le consommer ; la sonde ne la joue pas sur le monde de campagne",
+          "lu": null
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 2,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Abend 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-10-01T22:23:53.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

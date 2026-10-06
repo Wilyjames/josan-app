@@ -1,0 +1,151 @@
+{
+  "joue_le": "2026-10-01T22:09:56.051Z",
+  "rapport": "U-wochenplan-zelle-zusatz.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre u-wochenplan-zelle-zusatz",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "u-wochenplan-zelle-zusatz",
+      "origine": "clause 310 — la recette wp-r1 de l'écran wochenplan-zelle-zusatz (registre schirme-nach-abbildung.json), mesurée à 375 px au Wochenplan du staging VT2609",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": false,
+          "phrase": "wp-r1 · La bande se replie au pouce et le lien descend : BLOCKED — aucune cellule renseignée (pastille Zusatz) dans la semaine affichée : semer un Kontakt ou un Hinweis sur une Schicht d un Kasten U310"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CgjHuO1_",
+          "seite": "CgjHuO1_",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "u_sprache": "de-DE",
+        "u_plan": {
+          "ok": true,
+          "semaine": "KW 40Montag 28.09 – Sonntag 04.10.2026",
+          "karten": 56
+        },
+        "rezept_wp-r1": {
+          "statut": "BLOCKED",
+          "grund": "aucune cellule renseignée (pastille Zusatz) dans la semaine affichée : semer un Kontakt ou un Hinweis sur une Schicht d un Kasten U310",
+          "lu": {
+            "renseignee": null,
+            "vide": {
+              "kasten": "VT2609-B01 Frankfurt",
+              "tag": "Montag",
+              "mesure": {
+                "da": true,
+                "fenster": 375,
+                "bande": {
+                  "x": 0,
+                  "y": 364,
+                  "w": 950,
+                  "h": 84,
+                  "r": 950,
+                  "b": 448
+                },
+                "innen": {
+                  "l": 13,
+                  "r": 937,
+                  "w": 924
+                },
+                "badges": [],
+                "lien": {
+                  "x": 13,
+                  "y": 395,
+                  "w": 924,
+                  "h": 44,
+                  "r": 937,
+                  "b": 439
+                },
+                "lien_min_hauteur": "44px",
+                "leer": {
+                  "x": 37,
+                  "y": 373,
+                  "w": 900,
+                  "h": 18,
+                  "r": 937,
+                  "b": 391,
+                  "texte": "Keine Zusatz-Angaben — Kontakte, Hinweise, Einweisung und Eigentum stehen noch offen."
+                },
+                "page_scroll": 375,
+                "page_client": 375
+              }
+            }
+          }
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 2.1,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Schöne Nacht 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-10-01T22:23:53.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

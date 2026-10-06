@@ -1,0 +1,290 @@
+{
+  "joue_le": "2026-10-01T21:36:09.167Z",
+  "rapport": "U-ma-dokument.json",
+  "aufruf": "--url https://josan-app-staging.josan-cockpit.workers.dev --profil C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master --filtre u-ma-dokument",
+  "base": "https://josan-app-staging.josan-cockpit.workers.dev",
+  "mode": "LOKAL",
+  "geplant": 1,
+  "sondes": [
+    {
+      "nom": "u-ma-dokument",
+      "origine": "clause 310 · schirme-nach-abbildung.json « ma-dokument » (mad-r1 a mad-r4), Wortlaut 260 et 263 ④⑤⑥",
+      "verdict": "ROUGE",
+      "assertions": [
+        {
+          "ok": false,
+          "phrase": "mad-r1 · La Sakra signe sa zone depuis sa Mappe, et le client signe sur son appareil : BLOCKED — aucune Mappe du jour ne porte de document ouvrable parmi les personnes essayees ; et la signature elle-meme n est jamais jouee par une sonde (une signature tracee par un robot est fabriquee)"
+        },
+        {
+          "ok": false,
+          "phrase": "mad-r2 · Une zone qui n'est pas la sienne reste fermée AVEC son motif : BLOCKED — aucun document ouvert pour un compte ni SA ni Sakra ; mais le MOTIF (« qui a le droit ») n est pas calcule ici : en vue empruntee (viewAs), MaDokument ne passe ni unterschriftPruefen, ni onUnterschreiben, ni onZurueckAnManager (MaDokument.jsx l.255 et l.301). Il faut un vrai compte Mitarbeiter « U310 … » planifie en 100 SI sur la Schicht du document, et son profil Chrome"
+        },
+        {
+          "ok": false,
+          "phrase": "mad-r3 · Le LN signé revient au Manager, et avant la signature le refus porte son motif (S38) : BLOCKED — le renvoi au manager est ABSENT en vue empruntee, par construction (en vue empruntee (viewAs), MaDokument ne passe ni unterschriftPruefen, ni onUnterschreiben, ni onZurueckAnManager (MaDokument.jsx l.255 et l.301)) ; « avant » exige le vrai compte du receveur, « apres » exige en plus une signature, qu une sonde ne trace pas"
+        },
+        {
+          "ok": false,
+          "phrase": "mad-r4 · Trois manques, trois phrases — et jamais un panneau vide : BLOCKED — lectures manquantes : « pas encore lu » (le magasin des documents avait deja repondu a l ouverture) ; « sans modele » (aucun document du jour sans gabarit : semer, sur une Schicht du jour d une personne « U310 … », un document dont le modele n est pas connu) ; « n existe plus » (aucun geste a l ecran n ouvre un identifiant disparu : l identifiant ne vient que d un bouton de la Mappe)"
+        }
+      ],
+      "mesures": {
+        "build_beim_start": {
+          "serviert": "CgjHuO1_",
+          "seite": "CgjHuO1_",
+          "nachgeladen": 0
+        },
+        "sprache": {
+          "gesetzt": false,
+          "vorher": "de",
+          "nachher": "de",
+          "grund": "déjà dans cette langue"
+        },
+        "u_mad_balayage": {
+          "essais": [
+            [
+              "BVBE-Probe Verwaltung",
+              0
+            ],
+            [
+              "MJM01 Jonas Weber",
+              0
+            ],
+            [
+              "MEM02 Emre Kaya",
+              0
+            ],
+            [
+              "MCM03 Camille Perrin",
+              0
+            ],
+            [
+              "MOM04 Oliver Grant",
+              0
+            ],
+            [
+              "MLM05 Lukas Brandt",
+              0
+            ],
+            [
+              "MAM06 Andrei Popescu",
+              0
+            ],
+            [
+              "MKM07 Kamil Nowak",
+              0
+            ],
+            [
+              "MLM08 Léa Martin",
+              0
+            ],
+            [
+              "MMM09 Mehmet Yıldız",
+              0
+            ],
+            [
+              "MTM10 Tobias Reim",
+              0
+            ],
+            [
+              "MSM11 Sarah Collins",
+              0
+            ],
+            [
+              "MIM12 Ioana Dumitru",
+              0
+            ],
+            [
+              "MPM13 Piotr Zieliński",
+              0
+            ],
+            [
+              "MSM14 Stefan Huber",
+              0
+            ],
+            [
+              "MBM15 Burak Şahin",
+              0
+            ],
+            [
+              "UPU310 Person A",
+              0
+            ],
+            [
+              "UPU310 Person B",
+              0
+            ]
+          ],
+          "ouverts": 0
+        },
+        "rezept_mad-r1": {
+          "statut": "BLOCKED",
+          "grund": "aucune Mappe du jour ne porte de document ouvrable parmi les personnes essayees ; et la signature elle-meme n est jamais jouee par une sonde (une signature tracee par un robot est fabriquee)",
+          "lu": {
+            "ouvert": null,
+            "essais": [
+              [
+                "BVBE-Probe Verwaltung",
+                0
+              ],
+              [
+                "MJM01 Jonas Weber",
+                0
+              ],
+              [
+                "MEM02 Emre Kaya",
+                0
+              ],
+              [
+                "MCM03 Camille Perrin",
+                0
+              ],
+              [
+                "MOM04 Oliver Grant",
+                0
+              ],
+              [
+                "MLM05 Lukas Brandt",
+                0
+              ],
+              [
+                "MAM06 Andrei Popescu",
+                0
+              ],
+              [
+                "MKM07 Kamil Nowak",
+                0
+              ],
+              [
+                "MLM08 Léa Martin",
+                0
+              ],
+              [
+                "MMM09 Mehmet Yıldız",
+                0
+              ],
+              [
+                "MTM10 Tobias Reim",
+                0
+              ],
+              [
+                "MSM11 Sarah Collins",
+                0
+              ],
+              [
+                "MIM12 Ioana Dumitru",
+                0
+              ],
+              [
+                "MPM13 Piotr Zieliński",
+                0
+              ],
+              [
+                "MSM14 Stefan Huber",
+                0
+              ],
+              [
+                "MBM15 Burak Şahin",
+                0
+              ],
+              [
+                "UPU310 Person A",
+                0
+              ],
+              [
+                "UPU310 Person B",
+                0
+              ]
+            ]
+          }
+        },
+        "rezept_mad-r2": {
+          "statut": "BLOCKED",
+          "grund": "aucun document ouvert pour un compte ni SA ni Sakra ; mais le MOTIF (« qui a le droit ») n est pas calcule ici : en vue empruntee (viewAs), MaDokument ne passe ni unterschriftPruefen, ni onUnterschreiben, ni onZurueckAnManager (MaDokument.jsx l.255 et l.301). Il faut un vrai compte Mitarbeiter « U310 … » planifie en 100 SI sur la Schicht du document, et son profil Chrome",
+          "lu": {
+            "ouvert": null
+          }
+        },
+        "rezept_mad-r3": {
+          "statut": "BLOCKED",
+          "grund": "le renvoi au manager est ABSENT en vue empruntee, par construction (en vue empruntee (viewAs), MaDokument ne passe ni unterschriftPruefen, ni onUnterschreiben, ni onZurueckAnManager (MaDokument.jsx l.255 et l.301)) ; « avant » exige le vrai compte du receveur, « apres » exige en plus une signature, qu une sonde ne trace pas",
+          "lu": {
+            "ouvert": null,
+            "retour_manager": null
+          }
+        },
+        "rezept_mad-r4": {
+          "statut": "BLOCKED",
+          "grund": "lectures manquantes : « pas encore lu » (le magasin des documents avait deja repondu a l ouverture) ; « sans modele » (aucun document du jour sans gabarit : semer, sur une Schicht du jour d une personne « U310 … », un document dont le modele n est pas connu) ; « n existe plus » (aucun geste a l ecran n ouvre un identifiant disparu : l identifiant ne vient que d un bouton de la Mappe)",
+          "lu": {
+            "pas_encore_lu": null,
+            "sans_modele": null,
+            "n_existe_plus": null
+          }
+        }
+      },
+      "console_erreurs": [],
+      "ladungen": 2
+    }
+  ],
+  "verdict": "ROUGE",
+  "kamera": null,
+  "sitzung": "VIVANTE",
+  "profil": "C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master",
+  "sitzung_schirm": {
+    "gesetzt": true,
+    "lebt": true,
+    "grund": "la barre laterale est rendue : l'app ne se rend pas sans session",
+    "zustand": "angemeldet",
+    "sekunden": 1.2,
+    "gesehen": {
+      "seitenleiste": true,
+      "maApp": false,
+      "maOhneAkte": false,
+      "profilwahl": false,
+      "anmeldeformular": false,
+      "neuesPasswort": false,
+      "keinZugang": false,
+      "keinNetz": false,
+      "titel": "? · Guten Abend 👋 · ✕"
+    },
+    "profilwahlDurchschritten": false,
+    "lesefehler": null,
+    "jetonLebt": true,
+    "geplant_sekunden": 150,
+    "ohneMessung": false,
+    "sprungGrund": null
+  },
+  "sitzung_befund": {
+    "lebt": true,
+    "cle": "sb-sbiwnyrmfroabvnbjslj-auth-token",
+    "echeance": "2026-10-01T22:23:53.000Z",
+    "perime": false,
+    "relevable": true,
+    "motif": "jeton encore valide"
+  },
+  "anmeldung_im_fenster": {
+    "ja": false,
+    "code": "kein_couloir",
+    "grund": "ce profil ne porte AUCUNE carte de couloir (JOSAN-COULOIR.json) : c'est le profil MAITRE ou un profil inconnu. Sa connexion est le geste de Wilfrid (oeil/fenetre-anmeldung.mjs), jamais celui du coffre en automatique (K-1715 §2)",
+    "karte": "aucune carte de couloir (C:\\Users\\wilfr\\JosanV10\\profil-vt2609-master\\JOSAN-COULOIR.json absent)"
+  },
+  "profilwahl": {
+    "name": "Administrator",
+    "angetroffen": false,
+    "durchschritten": false,
+    "durch_die_garde": false,
+    "ladewache": null
+  },
+  "takt_couloir_a_min": 180,
+  "ladungen": {
+    "app": 3,
+    "garde": 1,
+    "fremd": 0,
+    "sondes_die_luden": 1,
+    "je_sonde": 2,
+    "hochrechnung_je_tag": 24,
+    "hochrechnung_grund": "plancher : 8 tours/jour au battement de 180 min du couloir A, plus un tour par build neuf (logik.mjs, RONDE_A_TAKT_MIN)",
+    "gemessen_ueber": "requetes de DOCUMENT vers `base` — ni les images, ni les appels de donnees"
+  }
+}

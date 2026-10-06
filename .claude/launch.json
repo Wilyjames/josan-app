@@ -2,16 +2,70 @@
   "version": "0.0.1",
   "configurations": [
     {
+      "name": "josan-ueb",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "Set-Location -LiteralPath 'C:\\Users\\wilfr\\AppData\\Local\\Temp\\josan-uebertragen'; node node_modules/vite/bin/vite.js --port 5233 --strictPort"
+      ],
+      "port": 5233
+    },
+    {
       "name": "josan-dev",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "dev"],
+      "runtimeArgs": [
+        "run",
+        "dev"
+      ],
       "port": 5173,
       "autoPort": true
     },
     {
+      "name": "josan-kurve",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "Set-Location -LiteralPath 'C:\\Users\\wilfr\\AppData\\Local\\Temp\\josan-kurve'; node node_modules/vite/bin/vite.js --port 5221 --strictPort"
+      ],
+      "port": 5221
+    },
+    {
+      "name": "josan-kopf",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "Set-Location -LiteralPath 'C:\\Users\\wilfr\\AppData\\Local\\Temp\\josan-deploy-wt'; node node_modules/vite/bin/vite.js --port 5219 --strictPort"
+      ],
+      "port": 5219
+    },
+    {
+      "name": "josan-wp",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "Set-Location -LiteralPath 'C:\\Users\\wilfr\\AppData\\Local\\Temp\\josan-wp'; node node_modules/vite/bin/vite.js --port 5188 --strictPort"
+      ],
+      "port": 5188
+    },
+    {
       "name": "josan-preview",
       "runtimeExecutable": "npm",
-      "runtimeArgs": ["run", "preview"],
+      "runtimeArgs": [
+        "run",
+        "preview"
+      ],
       "port": 4173,
       "autoPort": true
     },
@@ -38,6 +92,90 @@
         "Set-Location -LiteralPath 'C:\\Users\\wilfr\\OneDrive - Josan GmbH\\Einsatzplanung\\Josan GmbH\\Dokumente\\Josan Eingang&Ausgangsrechnung'; node node_modules/vite/bin/vite.js --port 5178 --strictPort"
       ],
       "port": 5178
+    },
+    {
+      "name": "josan-smart",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "Set-Location -LiteralPath 'C:\\Users\\wilfr\\AppData\\Local\\Temp\\josan-smart'; node node_modules/vite/bin/vite.js --port 5199 --strictPort"
+      ],
+      "port": 5199
+    },
+    {
+      "name": "josan-inv",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "Set-Location -LiteralPath 'C:\\Users\\wilfr\\AppData\\Local\\Temp\\josan-inv'; node node_modules/vite/bin/vite.js --port 5191 --strictPort"
+      ],
+      "port": 5191
+    },
+    {
+      "name": "josan-nav407",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "Set-Location -LiteralPath 'C:\\Users\\wilfr\\AppData\\Local\\Temp\\josan-nav407'; node node_modules/vite/bin/vite.js --port 5207 --strictPort"
+      ],
+      "port": 5207
+    },
+    {
+      "name": "josan-video",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "Set-Location -LiteralPath 'C:\\Users\\wilfr\\AppData\\Local\\Temp\\josan-video'; node node_modules/vite/bin/vite.js --port 5211 --strictPort"
+      ],
+      "port": 5211
+    },
+    {
+      "name": "josan-526",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "Set-Location -LiteralPath 'C:\\Users\\wilfr\\AppData\\Local\\Temp\\josan-526'; node node_modules/vite/bin/vite.js --port 5226 --strictPort"
+      ],
+      "port": 5226
+    },
+    {
+      "name": "josan-536",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "Set-Location -LiteralPath 'C:\\Users\\wilfr\\AppData\\Local\\Temp\\josan-536'; node node_modules/vite/bin/vite.js --port 5236 --strictPort"
+      ],
+      "port": 5236
+    },
+    {
+      "name": "josan-wa1foto",
+      "runtimeExecutable": "powershell",
+      "runtimeArgs": [
+        "-NoProfile",
+        "-ExecutionPolicy",
+        "Bypass",
+        "-Command",
+        "Set-Location -LiteralPath 'C:\\Users\\wilfr\\AppData\\Local\\Temp\\josan-wa1foto'; node node_modules/vite/bin/vite.js --port 5253 --strictPort"
+      ],
+      "port": 5253
     }
   ]
 }
