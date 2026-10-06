@@ -50,6 +50,11 @@ for f in docs/KONZEPT*.md; do d=$(git log --diff-filter=A --format=%ad --date=sh
 
 19. [Le Wochenplan en lignes](KONZEPT-WOCHENPLAN-ZEILEN-2026-10-06.md). Une Baustelle par ligne, Früh, Spät et Nacht alignées, duplication d'un jour à 100 %, l'incomplet en rouge foncé, le téléphone ; clause 374, en attente des six réponses de son §11.
 
+### Mercredi 07.10
+
+20. [Josan-Assistent version 5 et SMART, deuxième étage](KONZEPT-JOSAN-ASSISTENT-V5-SMART-2026-10-07.md). Un seul collègue qui comprend, qui prévient, qui exécute ; le Planungsassistent et le Prüfassistent deviennent ses deux mains ; clause 380 ; remplacé le même jour par la version 2.
+21. [Josan-Assistent et SMART, version 2](KONZEPT-JOSAN-ASSISTENT-V5-SMART-2026-10-07-V2.md). Visible partout (bouton, bande, Lage, « Verbunden », les sept mots), complet pour les seize profils, le catalogue de tout ce qu'on peut demander et confier à Josan, le dossier de décision comme fil ; clauses 381 à 384 ; les onze questions tranchées le 07.10, réponses au §15 ; accepté ; en exécution par la clause 385.
+
 ## Les quatre versions de l'assistant, et pourquoi elles coexistent
 
 Les versions 1 à 4 du Josan-Assistent sont nées le même jour, dans cet ordre, et
