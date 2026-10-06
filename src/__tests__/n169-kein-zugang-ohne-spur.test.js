@@ -99,11 +99,40 @@ describe("n°169 · KETTE — aucun acte sur un accès sans sa trace", () => {
 
   it("④ les DEUX écrans tracent — pas seulement celui qu'on a corrigé au n°127", () => {
     // C'est la faute exacte du n°127 : un sweep qui s'arrête à une porte.
-    const invites = [...APP.matchAll(/action:"invite"/g)].length;
+    // ------------------------------------------------------------
+    //  07.10.2026 (n°463) — ON COMPTE DES GESTES, PLUS DES LITTÉRAUX.
+    //
+    //  Le cas comparait le nombre d'occurrences de `action:"invite"` au
+    //  nombre de `aktion:"zugang_eingeladen"`. L'égalité tenait tant qu'un
+    //  geste valait exactement un appel. Elle a cessé de tenir le jour où
+    //  l'envoi groupé est arrivé : UNE fonction, UNE trace, mais DEUX formes
+    //  d'appel selon que l'homme est invité pour la première fois ou relancé
+    //  (`alleEinladen`, le ternaire). Le compte disait « 5 appels, 4
+    //  traces » — et c'était juste.
+    //
+    //  Ce qui compte n'a jamais été le nombre : c'est que PAS UN chemin
+    //  n'ouvre un accès en silence. On nomme donc les gestes et on vérifie
+    //  chacun chez lui. Un cinquième chemin écrit demain sans trace ne passe
+    //  pas non plus : le dernier cas de ce bloc le rattrape par balayage.
+    // ------------------------------------------------------------
+    const bloc = (name) => {
+      const von = APP.indexOf(`const ${name}=async`);
+      expect(von, `${name} existe`).toBeGreaterThan(0);
+      return APP.slice(von, APP.indexOf("\n  const ", von + 10));
+    };
+    for (const name of ["inviteRole", "inviteMA", "reinviteMA", "alleEinladen"]) {
+      const h = bloc(name);
+      expect(h, `« ${name} » ouvre un accès sans laisser de trace`)
+        .toMatch(/aktion:"zugang_eingeladen"/);
+      expect(h, `« ${name} » doit ranger sa trace dans le domaine des accès`)
+        .toMatch(/domaene:"zugaenge"/);
+    }
+    // Et AUCUN autre chemin : tout appel à la porte d'invitation vit dans
+    // l'une de ces quatre fonctions, démo mise à part (`demoAdmin` ne fait
+    // qu'imiter le serveur, il n'ouvre aucun accès réel).
+    const rufe = [...APP.matchAll(/action:"(?:in|rein)vite"/g)].length;
+    expect(rufe, "cinq appels pour quatre gestes — le groupé en porte deux").toBe(5);
     const geloescht = [...APP.matchAll(/action:"delete",userId/g)].length;
-    expect(invites, "il y a bien deux écrans qui invitent").toBeGreaterThanOrEqual(2);
-    expect([...APP.matchAll(/aktion:"zugang_eingeladen"/g)].length,
-      "chaque écran qui invite doit tracer").toBe(invites);
     expect([...APP.matchAll(/aktion:"zugang_geloescht"/g)].length,
       "chaque écran qui supprime doit tracer").toBe(geloescht);
   });

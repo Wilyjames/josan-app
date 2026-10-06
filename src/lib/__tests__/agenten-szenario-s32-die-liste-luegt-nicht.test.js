@@ -164,7 +164,29 @@ describe("S32 ④ l'écran lui-même — la ligne qui mentait, le bouton qui men
   });
 
   it("le bouton « Einladen » des Stammdaten est inerte tant que la liste est inconnue", () => {
-    expect(APP).toContain("disabled={!m.email||busyK===m.id||!!kontenFehler}");
+    // ------------------------------------------------------------
+    //  07.10.2026 (n°463) — LA RÈGLE N'A PAS BOUGÉ, SON ÉCRITURE SI.
+    //
+    //  Ce cas épinglait la condition en toutes lettres :
+    //      disabled={!m.email||busyK===m.id||!!kontenFehler}
+    //  Elle portait DEUX faits dans un même `||` : « on ne sait pas » et
+    //  « il n'y a pas d'adresse » — exactement les deux que S32 sépare
+    //  partout ailleurs. Le Wortlaut 379 a fait entrer trois états de plus
+    //  (einladbar, erneut, gesperrt) et un envoi groupé qui doit DÉCIDER à
+    //  partir d'eux : une condition ne décide pas, elle grise.
+    //
+    //  L'état est donc nommé une fois, dans `einladeStand`, et c'est lui que
+    //  ce cas garde. Le fait que S32 défend — un échec de lecture ne se lit
+    //  jamais comme « personne n'a de compte » — est vérifié ici sur le
+    //  nom, `unbekannt`, et non plus sur une suite de `||`.
+    // ------------------------------------------------------------
+    expect(APP, "l'état d'accès a un seul fabricant").toContain("const einladeStand=(m)=>{");
+    expect(APP, "« on ne sait pas » est un état nommé, pas un vide")
+      .toContain('if(kontenFehler||konten===null)return{st:"unbekannt"');
+    expect(APP, "et dans cet état le bouton reste en place, inerte")
+      .toMatch(/stand\.st==="unbekannt"\|\|stand\.st==="ohne_mail"[\s\S]{0,320}?disabled onClick=/);
+    expect(APP, "l'ancienne condition fourre-tout a disparu")
+      .not.toContain("disabled={!m.email||busyK===m.id||!!kontenFehler}");
   });
 
   it("les deux écrans jumeaux tiennent le même troisième état", () => {

@@ -46,10 +46,49 @@ Deno.serve(async (req) => {
     const { data: prof } = await admin.from("profiles").select("role,drole,droles").eq("id", u.user.id).maybeSingle();
     const meineRollen = [prof?.drole, ...(Array.isArray(prof?.droles) ? prof.droles : [])];
     const isAdmin = prof?.role === "disposition" && meineRollen.some((r) => r === "master" || r === "chefin");
-    if (!isAdmin) return json({ error: `Keine Berechtigung (role=${prof?.role ?? "null"}, drole=${prof?.drole ?? "null"}, uid=${u.user.id})` }, 403);
 
+    // ============================================================
+    //  07.10.2026 · Wortlaut 378 — « IL DOIT AVOIR LA POSSIBILITÉ D'INVITER
+    //  LES MITARBEITER... SEULEMENT LES MITARBEITER, PAS LES GÉRANTS DES
+    //  PROFILS. »
+    //
+    //  La Verwaltung tient le dossier de l'homme et ne pouvait pas lui ouvrir
+    //  son accès. Elle entre donc ici — par une porte ÉTROITE, pas par
+    //  `isAdmin` : trois actions, et rien d'autre.
+    //    · `list`     — sans elle, l'écran ne sait pas qui a déjà un compte et
+    //                   proposerait « Einladen » à tout le monde (S32) ;
+    //    · `invite`   — refusée plus bas si `role !== "mitarbeiter"` ;
+    //    · `reinvite` — le renvoi à un compte invité qui n'a jamais répondu.
+    //  `setRole`, `resetPassword`, `setActive` et `delete` restent Master /
+    //  Chefin : ce sont les gestes qui touchent au POUVOIR dans la maison,
+    //  et ce n'est pas ce que le Wortlaut ouvre.
+    //
+    //  LA LISTE EST ÉCRITE ICI, ET C'EST LE SIXIÈME ENDROIT. Ce fichier porte
+    //  déjà trois notes sur une liste de rôles tenue à la main et trouvée en
+    //  retard sur roles.js (06.08, 09.08, 01.10). Celle-ci ne peut pas être
+    //  lue du client : la surcharge Schreibrechte vit dans
+    //  `stammdaten.schreibrechte`, un champ du magasin de l'application, que
+    //  cette fonction ne lit pas (elle ne connaît que `profiles`). C'est
+    //  pourquoi `darfMitarbeiterEinladen` (roles.js) IGNORE lui aussi la
+    //  surcharge : un droit accordé par réglage montrerait le bouton à
+    //  l'écran et récolterait un 403 au clic. Les deux bouts lisent la liste
+    //  STANDARD du domaine `verwaltung`, et le banc
+    //  `admin-accounts-rollen-liste` les compare.
+    // ============================================================
     const body = await req.json().catch(() => ({}));
     const action = body.action as string;
+
+    const EINLADE_AKTIONEN = ["list", "invite", "reinvite"];
+    const EINLADE_ROLLEN = ["master", "chefin", "verwaltung"];
+    const darfEinladen = prof?.role === "disposition"
+      && EINLADE_AKTIONEN.includes(action)
+      && meineRollen.some((r) => r && EINLADE_ROLLEN.includes(r));
+    if (!isAdmin && !darfEinladen)
+      return json({ error: `Keine Berechtigung (role=${prof?.role ?? "null"}, drole=${prof?.drole ?? "null"}, uid=${u.user.id})` }, 403);
+    // Ce profil-là n'invite QUE des Mitarbeiter. Le refus NOMME la limite —
+    // un 403 nu se lit comme une panne de session.
+    if (!isAdmin && action === "invite" && body.role !== "mitarbeiter")
+      return json({ error: "Dieses Profil darf nur Mitarbeiter einladen — Dispositions-Rollen lädt die Geschäftsführung ein." }, 403);
 
     // Rôles Disposition valides (multi-profils inclus). Doit rester aligné avec
     // DISPO_ALLOW côté client (roles.js).
@@ -128,7 +167,41 @@ Deno.serve(async (req) => {
       } else {
         // Envoie l'e-mail d'invitation + crée l'utilisateur (sans mot de passe)
         const { data: gesendet, error: invErr } = await admin.auth.admin.inviteUserByEmail(email, redirectTo ? { redirectTo } : undefined);
-        if (invErr) return json({ error: invErr.message }, 400);
+        // ============================================================
+        //  07.10.2026 · Wortlaut 379 — « ÇA C'EST BLOQUÉ PARCE QUE J'AI
+        //  INVITÉ PLUSIEURS MITARBEITER À LA FOIS. »
+        //
+        //  CE QUI EST REMPLACÉ : `return json({ error: invErr.message }, 400)`.
+        //  Tout échec devenait un 400, et son MOTIF se perdait dans une
+        //  phrase anglaise que l'écran affichait telle quelle. Or trois
+        //  causes très différentes passent par là :
+        //    · la LIMITE D'ENVOI d'Auth (429, « email rate limit exceeded »),
+        //      atteinte précisément quand on invite plusieurs personnes de
+        //      suite : elle est TEMPORAIRE, et c'est le cas de Wilfrid ;
+        //    · l'adresse DÉJÀ INSCRITE (422) : le compte existe, il faut
+        //      renvoyer l'invitation, pas en créer une seconde ;
+        //    · le reste (adresse refusée par le serveur, SMTP cassé).
+        //  Confondues en 400, l'écran ne pouvait ni conseiller d'attendre, ni
+        //  proposer le renvoi, ni savoir qu'il devait ARRÊTER un envoi
+        //  groupé au lieu de brûler la file.
+        //
+        //  Le statut HTTP et un motif en un mot (`grund`) remontent donc tels
+        //  quels. C'est la même règle que S32 (lib/kontenFehler.js) : un
+        //  corps seul ne sépare pas « non » de « pas maintenant ».
+        // ============================================================
+        if (invErr) {
+          const roh = String(invErr.message || "");
+          const status = (invErr as { status?: number }).status || 0;
+          const istLimit = status === 429 || /rate limit|too many/i.test(roh);
+          const istDoppelt = status === 422 || /already (been )?registered|already exists/i.test(roh);
+          if (istLimit)
+            return json({ error: "Das Versand-Limit für Einladungs-E-Mails ist erreicht. Die bereits verschickten Einladungen sind unterwegs; die übrigen bitte später erneut senden.",
+              grund: "versand_limit", roh }, 429);
+          if (istDoppelt)
+            return json({ error: "Für diese E-Mail besteht schon ein Konto — die Einladung lässt sich erneut senden statt ein zweites Konto anzulegen.",
+              grund: "konto_besteht", roh }, 409);
+          return json({ error: roh, grund: "unbekannt", roh }, 400);
+        }
         inv = gesendet;
       }
 
@@ -148,6 +221,50 @@ Deno.serve(async (req) => {
         invitedAt: new Date().toISOString(),
         delivery: ohneMail ? "nicht_gesendet_testadresse" : "smtp_accepted",
       });
+    }
+
+    // ============================================================
+    //  --- RENVOI D'UNE INVITATION RESTÉE SANS RÉPONSE ---
+    //
+    //  07.10.2026 · Wortlaut 379. Un compte créé par `invite` et jamais
+    //  confirmé n'avait AUCUN chemin de retour : l'écran montrait
+    //  « ⏳ Eingel. » et seulement « Reset » et « Löschen ». Si le courriel
+    //  s'était perdu — boîte pleine, spam, limite d'envoi atteinte au milieu
+    //  d'une série — la seule issue était de SUPPRIMER le compte pour le
+    //  recréer. On détruisait un accès pour renvoyer un message.
+    //
+    //  POURQUOI PAS `inviteUserByEmail` : Auth refuse un second envoi sur une
+    //  adresse déjà inscrite. `recovery` fait le même travail pour un compte
+    //  sans mot de passe — la personne suit le lien et pose le sien, ce qui
+    //  est exactement ce que l'invitation lui demandait. L'écran le DIT dans
+    //  ces termes : on ne promet pas « une nouvelle invitation » si ce qui
+    //  part est un lien de mot de passe.
+    //
+    //  GARDE : seulement pour un compte NON confirmé. Sur un compte actif, ce
+    //  serait une réinitialisation déguisée, et la maison en a déjà une, qui
+    //  demande confirmation parce qu'elle coupe l'accès à la seconde même.
+    // ============================================================
+    if (action === "reinvite") {
+      const email = normalizeEmail(body.email);
+      const { redirectTo } = body;
+      if (!email) return json({ error: "email erforderlich" }, 400);
+      const { data: liste } = await admin.auth.admin.listUsers({ page: 1, perPage: 200 });
+      const vorhanden = (liste?.users || []).find((x) => normalizeEmail(x.email) === email);
+      if (!vorhanden) return json({ error: "Kein Konto zu dieser E-Mail — bitte normal einladen.", grund: "kein_konto" }, 404);
+      if (vorhanden.email_confirmed_at)
+        return json({ error: "Dieses Konto ist bereits aktiv — eine Einladung erneut zu senden ändert nichts.", grund: "schon_aktiv" }, 409);
+      const { error: rErr } = await admin.auth.resetPasswordForEmail(email,
+        redirectTo ? { redirectTo } : undefined);
+      if (rErr) {
+        const roh = String(rErr.message || "");
+        const status = (rErr as { status?: number }).status || 0;
+        if (status === 429 || /rate limit|too many/i.test(roh))
+          return json({ error: "Das Versand-Limit für E-Mails ist erreicht. Bitte später erneut senden.",
+            grund: "versand_limit", roh }, 429);
+        return json({ error: roh, grund: "unbekannt", roh }, 400);
+      }
+      console.info("Re-invitation handed to Supabase Auth", { recipientDomain: email.split("@")[1], userId: vorhanden.id });
+      return json({ ok: true, userId: vorhanden.id, email, delivery: "smtp_accepted", art: "passwort_link" });
     }
 
     // --- ATTRIBUER / CHANGER LE RÔLE (drole) D'UN COMPTE DISPOSITION ---

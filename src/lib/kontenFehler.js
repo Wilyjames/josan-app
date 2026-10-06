@@ -83,9 +83,27 @@ export function kontenGelesen(status) { return Number(status) === 200; }
  *  « email und role erforderlich ») gardent sa phrase : elle est actionnable,
  *  et la remplacer par une generalite ferait perdre le seul renseignement
  *  utile. Les autres recoivent la phrase de la maison. */
-export function kontenFehlerText(status, serverWortlaut) {
+export function kontenFehlerText(status, serverWortlaut, grund = "") {
   const st = Number(status) || 0;
   const wortlaut = String(serverWortlaut || "").trim();
+  // ------------------------------------------------------------
+  //  07.10.2026 — QUAND LE SERVEUR A NOMME SA CAUSE, IL A DEJA PARLE.
+  //
+  //  La doctrine du module est ecrite trois lignes plus haut : « les statuts
+  //  que le serveur EXPLIQUE lui-meme gardent sa phrase ». Elle ne valait
+  //  que pour le 400, parce qu il n y avait aucun moyen de savoir si une
+  //  phrase etait ECRITE POUR L ECRAN ou si c etait le mot brut d Auth.
+  //  `grund` est ce moyen : la porte ne le pose que sur les refus dont elle
+  //  a redige la phrase elle-meme (`versand_limit`, `konto_besteht`,
+  //  `schon_aktiv`, `kein_konto`). Sans lui, rien ne change.
+  //
+  //  Ce qui se perdait, mesure sur l invitation groupee : un 429 devenait
+  //  « Zu viele Versuche — bitte einen Moment warten », qui invite a
+  //  RECOMMENCER tout de suite. Or la limite d envoi d Auth se compte en
+  //  heures, les invitations deja remises SONT parties, et il ne faut
+  //  reprendre que les autres. Trois renseignements, et pas un ne tenait.
+  // ------------------------------------------------------------
+  if (grund && grund !== "unbekannt" && wortlaut) return wortlaut;
   const nichtGeladen = tt("Dieser Bereich konnte nicht geladen werden.");
   if (st === 0)
     return tt("Dein Konto ist in Ordnung — nur die Verbindung fehlt. Bitte Internet prüfen und erneut versuchen.");
@@ -106,14 +124,20 @@ export function kontenFehlerText(status, serverWortlaut) {
 export async function adminAntwortFehler(error) {
   const status = kontenStatus(error);
   let serverWortlaut = "";
+  let grund = "";
   try {
     const ctx = error && error.context;
     const body = ctx && typeof ctx.json === "function" ? await ctx.json() : null;
     if (body && body.error) serverWortlaut = String(body.error);
+    // 07.10.2026 — la CAUSE que la porte a nommee. Elle sert a l ecran pour
+    // DECIDER (arreter une serie d envois, proposer un renvoi), pas seulement
+    // a afficher : une phrase ne se teste pas, un mot si.
+    if (body && body.grund) grund = String(body.grund);
   } catch { /* corps illisible : le statut reste le fait, il suffit */ }
   if (!serverWortlaut && error && error.message) serverWortlaut = String(error.message);
-  const fehler = new Error(kontenFehlerText(status, serverWortlaut));
+  const fehler = new Error(kontenFehlerText(status, serverWortlaut, grund));
   fehler.status = status;
   fehler.serverWortlaut = serverWortlaut;
+  fehler.grund = grund;
   return fehler;
 }

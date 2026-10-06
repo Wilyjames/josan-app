@@ -805,6 +805,47 @@ export const MA_ANSICHT_SPERRWORT="Nur-Ansicht — im Namen des Mitarbeiters wir
  *  161 nomme ; `diagnose` n'en fait pas partie. */
 export function istAdmin(drole){
   return drole==="master"||drole==="chefin";}
+// ============================================================
+//  07.10.2026 · Wortlaut 378 — « IL DOIT AVOIR LA POSSIBILITÉ D'INVITER LES
+//  MITARBEITER... SEULEMENT LES MITARBEITER, PAS LES GÉRANTS DES PROFILS ».
+//
+//  CE QUI MANQUAIT. La colonne « Konto » de la table des Mitarbeiter, et avec
+//  elle le bouton « Einladen », étaient suspendus à `istAdmin(drole)` : la
+//  Verwaltung voyait la fiche entière — nom, e-mail, langue, Urlaubstage,
+//  documents, fonctions — et n'avait aucun moyen d'ouvrir l'accès à l'homme
+//  dont elle tient le dossier. Elle devait aller chercher la Geschäftsführung
+//  pour un geste qui est le sien.
+//
+//  POURQUOI DEUX QUESTIONS, ET PAS UNE. « Inviter un Mitarbeiter » et
+//  « donner un rôle de Disposition » ne sont pas le même acte : le premier
+//  ouvre un compte LIÉ À UN NOM, qui ne voit que son propre plan ; le second
+//  distribue le pouvoir dans la maison. Élargir `istAdmin` aurait donné les
+//  deux d'un coup — et avec eux `setRole`, `delete`, la Diagnose. On pose
+//  donc la question étroite, et elle vaut aux DEUX bouts : l'écran la lit
+//  pour montrer le bouton, l'Edge Function `admin-accounts` la rejoue pour
+//  n'accepter que `role === "mitarbeiter"` de ce profil-là.
+//
+//  ET LA SURCHARGE N'ENTRE PAS ICI — C'EST DÉLIBÉRÉ, PAS UN OUBLI.
+//  Partout ailleurs, `darfSchreiben(bereich, drole, schreibrechte)` lit le
+//  réglage que la Geschäftsführung pose dans Stammdaten → Schreibrechte. Ce
+//  réglage-là vit dans `stammdaten.schreibrechte`, un champ du magasin de
+//  l'application — l'Edge Function `admin-accounts`, elle, ne lit que
+//  `profiles` et ne le voit pas. Un droit accordé par surcharge ferait donc
+//  apparaître le bouton à l'écran et récolter un 403 au clic : exactement
+//  « l'app promet ce que le serveur refuse », la faute que ce fichier traque
+//  depuis le 09.08. Tant que la surcharge n'atteint pas la fonction, les deux
+//  bouts lisent la liste STANDARD du domaine, et ils disent la même chose.
+// ============================================================
+/** Ce profil peut-il ouvrir un accès à un MITARBEITER (jamais un rôle de
+ *  Disposition) ? Les administrateurs, et les détenteurs STANDARD du domaine
+ *  `verwaltung` — la même liste que rejoue la porte serveur. */
+export function darfMitarbeiterEinladen(drole) {
+  return einladeRollen().includes(drole);
+}
+/** Les rôles qui portent ce droit, pour que le refus puisse les NOMMER au
+ *  lieu de laisser deviner (S38). Sans surcharge : voir ci-dessus. */
+export const einladeRollen = () =>
+  [...new Set(["master", "chefin", ...schreibRollen("verwaltung", null)])];
 // ---------- Multi-profils par compte (un e-mail → plusieurs rôles) ----------
 // Wortlaut 18.07 : « le multiple profil pour un email ». Un compte peut porter
 // plusieurs droles (profiles.droles = tableau). On renvoie la liste dédupliquée
