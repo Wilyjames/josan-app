@@ -7,6 +7,13 @@ export const C={
   shell:"#0C1826", shell2:"#13233A", shell3:"#1B324E",
   ink:"#1A2738", ink2:"#28384B", body:"#45505F",
   prim:"#B0893C", primSoft:"#D4BC85", primPale:"#F4EBD6", primDeep:"#8F7434",
+  // 07.10.2026 · Wortlaut 374 : le bordeaux de la Schicht incomplète et les
+  // teintes du Wochenplan en lignes, en jetons (le plafond des couleurs en
+  // dur de la feuille ne monte pas).
+  bordeaux:"#7F1D1D", bordeauxPale:"#FCEEEE", bordeauxHell:"#FBE3E3",
+  wmLinie:"#EBE4D7", wmWe:"#A9A399", wmHeute:"#8F6E2C", wmLeer:"#E6DFD2",
+  nachtFlaeche:"#161C26", nachtLinie:"#28323F", nachtTief:"#12171F", nachtText:"#9AA6B4",
+  nachtRot:"#2A1416", nachtRotLinie:"#C04848", nachtRotText:"#F2B8B8",
   sky:"#E4D3A6", skyPale:"#F7F1E3",
   paper:"#FAF8F4", card:"#FFFFFF", line:"#EAE5DB", lineSoft:"#F1ECE2",
   slate:"#5F656F", slate2:"#9AA0A8", muted:"#5F656F", /* 04.09 : 4,05:1 sur crème (R01 Lohn-Monat, sonde a9) -> ≥5:1 */
@@ -14227,6 +14234,123 @@ input[type=month].inp{width:calc(15ch + 44px)}
    plan, dans l ordre du document, comme avant. La regle est RETIREE, pas
    inversee : aucun ordre n est force, le telephone suit le bureau. */
 /* ---- fin WOCHENPLAN AU TELEPHONE ---- */
+/* ============================================================
+   WOCHENPLAN EN LIGNES, 07.10.2026. Wortlaut 374 : « ca doit etre un
+   baustelle par zeile ... un meme bautelle etant sur un meme zeile doit etre
+   sur une meme Horizontal ... quelquen soit sa longueur ».
+   Une seule grille : une colonne d etiquette puis sept jours, une rangee par
+   Kasten, et les Spuren d une meme Baustelle (Frueh, Tag, Spaet, Nacht) en
+   sous-rangees sous une seule etiquette. Les cases d une rangee s etirent a
+   la hauteur de la plus chargee, donc la Baustelle reste sur son horizontale
+   quel que soit le nombre de Mitarbeiter. L etiquette colle a gauche, la
+   rangee des jours colle en haut du cadre a defilement.
+   Au telephone (clause 348) le plan reste horizontal : sept jours de 270 px
+   cote a cote, l etiquette retrecit a 104 px et reste collee.
+   Jetons de la palette seulement, aucun degrade, contraste 4,5:1 au moins.
+   ============================================================ */
+.wm-grid.wm-zeilen{grid-template-columns:184px repeat(7,minmax(168px,1fr));gap:8px 10px;min-width:1400px;align-items:stretch}
+.wm-ecke,.wm-kopf{position:sticky;top:0;z-index:3;background:${C.paper}}
+.wm-ecke{left:0;z-index:4;display:flex;align-items:flex-end;padding:2px 10px 11px;border-bottom:1px solid ${C.wmLinie}}
+.wm-ecke-t{font-size:var(--fs-xs);font-weight:800;letter-spacing:.14em;text-transform:uppercase;color:${C.slate}}
+.wm-kopf.we .wm-n,.wm-kopf.we .wm-d{color:${C.wmWe}}
+.wm-kopf.today{border-bottom:2px solid ${C.prim}}
+.wm-kopf.today .wm-n{color:${C.wmHeute}}
+.wm-zl{position:sticky;left:0;z-index:2;background:${C.paper};border:1px solid ${C.line};border-radius:13px;padding:11px 12px;display:flex;flex-direction:column;gap:5px;cursor:pointer;min-width:0;box-shadow:4px 0 10px -8px rgba(26,39,56,.25)}
+.wm-zl:hover{border-color:${C.primSoft}}
+.wm-zl:focus-visible{outline:2px solid ${C.prim};outline-offset:2px}
+.wm-zl-name{font-size:var(--fs-md);font-weight:800;color:${C.ink};line-height:1.25;overflow-wrap:break-word}
+.wm-zl-meta{font-size:var(--fs-xs);font-weight:700;color:${C.slate};overflow-wrap:anywhere;line-height:1.3}
+.wm-zl-zahl{font-size:var(--fs-xs);font-weight:700;color:${C.slate}}
+.wm-zl-neu{cursor:default;border-style:dashed;background:transparent;box-shadow:none;justify-content:center}
+.wm-zelle{display:flex;flex-direction:column;min-width:0}
+.wm-zelle>.wm-card{flex:1 1 auto;min-height:0}
+.wm-leer{border:1px dashed ${C.wmLeer};border-radius:13px;align-items:center;justify-content:center;gap:4px;min-height:76px;position:relative}
+.wm-zelle.we.wm-leer{background:rgba(241,236,226,.45)}
+.wm-zelle.today.wm-leer{border-color:${C.primSoft}}
+.wm-luecke{background:rgba(154,160,168,.10);border-style:dotted}
+.wm-luecke-t{font-size:var(--fs-xs);font-weight:700;color:${C.slate}}
+.wm-tag-plus{min-width:44px;min-height:44px;border:none;background:transparent;color:${C.slate};font:inherit;font-size:var(--fs-xl);line-height:1;cursor:pointer;opacity:.3;border-radius:10px;transition:opacity .12s}
+.wm-leer:hover .wm-tag-plus,.wm-tag-plus:focus-visible{opacity:1;background:${C.primPale};color:${C.ink}}
+.wm-neu{border:none;min-height:0}
+.wm-neu>.wm-slot{flex:1 1 auto;width:100%}
+.wm-gedimmt{opacity:.38}
+.wm-free-zeile{grid-column:1/-1}
+@media (hover:none){.wm-tag-plus{opacity:.7}}
+/* La Schicht incomplete (Wortlaut 374, « rouge fonce ») : cadre bordeaux de
+   2 px, fond rose pale et bandeau bordeaux plein, texte blanc, qui dit ce qui
+   manque. Le fond reste clair expres : les noms gardent leur couleur de
+   Bestaetigung, qu un fond bordeaux plein rendrait illisibles. Ce bordeaux
+   n est pas le rouge de « kritisch » : deux sens, deux couleurs. */
+.wm-card.wm-unvollstaendig{border:2px solid ${C.bordeaux};background:${C.bordeauxPale};box-shadow:0 0 0 1px rgba(127,29,29,.15),0 6px 18px rgba(127,29,29,.14)}
+.wm-card.wm-unvollstaendig:focus-visible{outline:3px solid ${C.bordeaux};outline-offset:2px}
+.wm-luecken{margin:2px 0 6px;padding:6px 9px;border-radius:9px;background:${C.bordeaux};color:${C.card};display:flex;flex-direction:column;gap:2px;font-size:var(--fs-xs);line-height:1.35}
+.wm-luecken>b{font-weight:900;letter-spacing:.06em}
+.wm-luecken>span{color:${C.bordeauxHell};overflow-wrap:break-word}
+.wm-luecken-leiste{display:inline-flex;flex-wrap:wrap;gap:6px;margin-left:auto}
+.wm-luecken-zahl,.wm-luecken-sprung{min-height:44px;padding:0 14px;border-radius:22px;font:inherit;font-size:var(--fs-sm);font-weight:800;cursor:pointer}
+.wm-luecken-zahl{border:2px solid ${C.bordeaux};background:${C.bordeaux};color:${C.card}}
+.wm-luecken-zahl.an{background:${C.card};color:${C.bordeaux}}
+.wm-luecken-sprung{border:2px solid ${C.bordeaux};background:transparent;color:${C.bordeaux}}
+.wm-zl-rot{border:2px solid ${C.bordeaux}}
+.wm-zl-luecken{align-self:flex-start;padding:2px 8px;border-radius:10px;background:${C.bordeaux};color:${C.card};font-size:var(--fs-xs);font-weight:800}
+/* Le Kasten, jour par jour : le bandeau de ce qui manque et les deux cases
+   qui valent information (Wortlaut 375, « toutes les infos »). */
+.k2-luecken{display:flex;flex-wrap:wrap;align-items:center;gap:6px 14px;margin:0 0 8px;padding:6px 0}
+.k2-luecken.rot{padding:8px 11px;border-radius:10px;background:${C.bordeaux};color:${C.card}}
+.k2-luecken-t{flex:1 1 260px;font-size:var(--fs-sm);font-weight:800;line-height:1.4;overflow-wrap:break-word}
+.k2-marken{display:inline-flex;flex-wrap:wrap;gap:6px 14px}
+.k2-marke{display:inline-flex;align-items:center;gap:6px;min-height:44px;font-size:var(--fs-sm);font-weight:700;cursor:pointer}
+.k2-marke>input{width:20px;height:20px;accent-color:${C.prim}}
+.k2-luecken.rot .k2-marke>input{accent-color:${C.card}}
+/* Dupliquer un jour a 100 % (Wortlaut 374) : le bouton vit a cote de la
+   croix de la carte ; la case copiee et pas encore adaptee porte sa mention. */
+.wm-dup{margin-left:2px;min-width:32px;min-height:32px;background:transparent;border:none;color:${C.slate};font:inherit;font-size:var(--fs-lg);line-height:1;cursor:pointer;padding:0 4px;border-radius:8px;opacity:0;flex-shrink:0;transition:opacity .1s}
+.wm-card:hover .wm-dup,.wm-card:focus-within .wm-dup{opacity:1}
+.wm-dup:hover,.wm-dup:focus-visible{color:${C.ink};background:${C.primPale};opacity:1}
+@media (hover:none){.wm-dup{opacity:1;min-width:44px;min-height:44px}}
+.wm-kopie{align-self:flex-start;margin:2px 0 4px;padding:2px 8px;border-radius:10px;border:1px dashed ${C.prim};color:${C.ink};background:${C.primPale};font-size:var(--fs-xs);font-weight:800}
+.wm-dup-zurueck{display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:8px 0;padding:8px 12px;border-radius:12px;background:${C.primPale};border:1px solid ${C.primSoft};font-weight:700}
+.dup-bogen{gap:10px}
+.dup-quelle{margin:0;font-size:var(--fs-md);overflow-wrap:break-word}
+.dup-schnell,.dup-teile{display:flex;flex-wrap:wrap;gap:8px}
+.dup-tage{display:flex;flex-direction:column;gap:6px}
+.dup-tag{border:1px solid ${C.line};border-radius:12px;padding:6px 10px;display:flex;flex-direction:column;gap:6px}
+.dup-tag.an{border-color:${C.prim};background:${C.skyPale}}
+.dup-tag.an.belegt{border-color:${C.bordeaux}}
+.dup-tag-wahl{display:flex;align-items:center;flex-wrap:wrap;gap:8px;min-height:44px;cursor:pointer}
+.dup-tag-wahl>input{width:20px;height:20px;accent-color:${C.prim}}
+.dup-tag-stand{font-size:var(--fs-sm);color:${C.slate};overflow-wrap:break-word}
+.dup-modus{display:flex;flex-wrap:wrap;gap:6px}
+.dup-frage{margin:0;color:${C.bordeaux};font-weight:800;font-size:var(--fs-sm)}
+/* Frueh, Tag, Spaet, Nacht (Wortlaut 374/375) : chaque Spur porte sa
+   pastille, toujours a la meme place, et la ligne dit si elle tourne
+   « rund um die Uhr » et si les 24 heures sont couvertes. */
+.wm-spur{display:inline-flex;align-items:center;justify-content:center;min-width:22px;height:20px;padding:0 6px;border-radius:6px;font-size:var(--fs-xs);font-weight:900;letter-spacing:.02em;align-self:flex-start}
+.wm-spur.s-F{background:${C.greenSoft};color:${C.green}}
+.wm-spur.s-T{background:${C.skyPale};color:${C.ink}}
+.wm-spur.s-S{background:${C.amberSoft};color:${C.amber}}
+.wm-spur.s-N{background:${C.shell};color:${C.card}}
+.wm-spur-leer{position:absolute;top:6px;left:8px;opacity:.6}
+.wm-zl-spuren{display:flex;flex-wrap:wrap;gap:4px;align-items:center}
+.wm-zl-rund{font-size:var(--fs-xs);font-weight:800;color:${C.ink}}
+.wm-zl-deckung{font-size:var(--fs-xs);font-weight:800;color:${C.amber}}
+.wm-zl-plus{align-self:flex-start;min-height:44px;padding:0 12px;border-radius:22px;border:1px solid ${C.primSoft};background:transparent;color:${C.ink};font:inherit;font-size:var(--fs-sm);font-weight:800;cursor:pointer}
+.wm-zl-plus:hover,.wm-zl-plus:focus-visible{background:${C.primPale}}
+@media screen and (max-width:620px){
+ .wm-grid.wm-zeilen{grid-template-columns:104px repeat(7,270px);min-width:max-content;gap:8px}
+ .wm-zl{padding:9px 8px;gap:3px}
+ .wm-zl-name{font-size:var(--fs-sm)}
+ .wm-ecke{padding:2px 6px 10px}
+}
+[data-theme=dark] .wm-ecke,[data-theme=dark] .wm-kopf,[data-theme=dark] .wm-zl{background:${C.nachtFlaeche};border-color:${C.nachtLinie}}
+[data-theme=dark] .wm-zl-name{color:var(--nacht-creme)}
+[data-theme=dark] .wm-zl-meta,[data-theme=dark] .wm-zl-zahl,[data-theme=dark] .wm-luecke-t,[data-theme=dark] .wm-zl-rund{color:${C.nachtText}}
+[data-theme=dark] .wm-leer{border-color:${C.nachtLinie}}
+[data-theme=dark] .wm-zelle.we.wm-leer{background:${C.nachtTief}}
+[data-theme=dark] .wm-card.wm-unvollstaendig{background:${C.nachtRot};border-color:${C.nachtRotLinie}}
+[data-theme=dark] .wm-luecken-zahl.an{background:${C.nachtFlaeche};color:${C.nachtRotText}}
+[data-theme=dark] .wm-luecken-sprung{color:${C.nachtRotText};border-color:${C.nachtRotLinie}}
+/* ---- fin WOCHENPLAN EN LIGNES ---- */
 
 /* ============================================================
    WOCHENPLAN, LA CARTE ELLE MEME, AUX DEUX LARGEURS, 01.10.2026.
@@ -15983,6 +16107,22 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
 .pa2-chip{min-height:var(--tap);padding:0 var(--sp-3);border:1px solid var(--akzent);border-radius:var(--r-l);background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-md);font-weight:700;cursor:pointer}
 .pa2-chip:hover{background:var(--akzent-weich)}
 .pa2-alle{align-self:flex-start}
+/* 07.10.2026 · Wortlaut 379 : « la liste peut etre tres tres longue et c est
+   pas bon ». La liste Zu tun se range par jour (en-tete repliable qui porte
+   ses comptes), les postes ouverts d un Kasten tiennent une ligne avec le
+   compte par fonction, et un filtre separe conflits et postes ouverts. */
+.pa2-filter{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin:0 0 var(--sp-2)}
+.pa2-chip-an{background:var(--akzent);border-color:var(--akzent);color:var(--akzent-tinte)}
+.pa2-chip:disabled{opacity:.45;cursor:default}
+.pa2-tag-gruppe{border-bottom:var(--bd-soft)}
+.pa2-tag-kopf{display:flex;align-items:center;gap:var(--sp-3);width:100%;min-height:var(--tap);padding:var(--sp-2) 0;border:none;background:transparent;font:inherit;color:var(--tinte);cursor:pointer;text-align:left}
+.pa2-tag-kopf:focus-visible{outline:none;box-shadow:var(--ring)}
+.pa2-tag-zahl{flex:1 1 auto;display:flex;flex-wrap:wrap;gap:var(--sp-3);font-size:var(--fs-md);font-weight:700;color:var(--tx-muted)}
+.pa2-tag-konflikt{color:${C.red}}
+.pa2-tag-pfeil{flex:0 0 auto;font-size:var(--fs-md);color:var(--tx-muted)}
+.pa2-gruppe{padding-left:var(--sp-3)}
+.pa2-gruppe>.pa2-btn{flex:0 0 auto;align-self:center}
+.pa2-funktionen{display:block;font-size:var(--fs-md);color:var(--tx-muted);line-height:1.45}
 .pa2-warum{font-size:var(--fs-md);color:var(--tx-muted);line-height:1.5}
 .pa2-warum>summary{min-height:var(--tap);display:flex;align-items:center;cursor:pointer;font-weight:700}
 .pa2-warum ul{margin:0;padding-left:var(--sp-4)}

@@ -21,10 +21,11 @@
 //  sinon 'kv'. En mode DÉMO : toujours 'kv' (= l'implémentation mémoire
 //  actuelle, aucune requête réseau).
 // ============================================================
+import { tagGeplant } from "../../lib/tagMarken.js";
 import { sGet, sSet, DEMO, dualSchreiben, schreibungVormerken, sSeriell, frischGelesen }
   from "../../lib/storage.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
-import { packWeek, unpackWeek, emptyBlock, zusatzNormalisieren } from "../../lib/woche.js";
+import { packWeek, unpackWeek, emptyBlock, zusatzNormalisieren, markenNormalisieren } from "../../lib/woche.js";
 // S1 (29.09.2026, clause 231) : la porte unique du Nachweis de Kasten et la
 // lettre du gabarit. Les tables sont le SECOND chemin d'enregistrement de la
 // semaine ; sans ces deux-là, ce que la porte d'écriture vient de poser
@@ -174,7 +175,7 @@ export function weekToRows(week) {
       // silence au passage par les tables — le contraire exact de ce que
       // l'update 2 demande (« pas de faux succes »).
       const zTag = zusatzNormalisieren(D.z);
-      const belegt = D.uhrzeit || D.kunde || D.anr || titel ||
+      const belegt = tagGeplant(D) || titel ||
         persTag.some((pd) => !persLeer(pd)) || matTag.length || zTag;
       if (!belegt) continue;
       const datum = isoDay(dayDate(week.monday, d));
@@ -210,6 +211,12 @@ export function weekToRows(week) {
           // JSON.stringify — une Schicht sans note ecrit la meme colonne
           // `notiz` qu'avant, octet pour octet.
           ...(zTag ? { z: zTag } : {}),
+          // 07.10.2026 (Wortlaut 374/375) : les marques du jour (« geplant »
+          // d'un jour créé sans heure, « Kein Material nötig », « Ohne
+          // Fahrzeug », « dupliziert von ») traversent le sidecar, posées
+          // seulement quand il en reste une : une Schicht sans marque écrit
+          // la même colonne `notiz` qu'avant, octet pour octet.
+          ...(markenNormalisieren(D.marken) ? { mk: markenNormalisieren(D.marken) } : {}),
           // S1 (29.09.2026, clause 231) : le Nachweis du KASTEN voyage ici,
           // redondant d'une Schicht à l'autre du même Kasten — exactement
           // comme `addr`, `titel` et `bsid`, et pour la même raison : les
@@ -329,7 +336,8 @@ export function rowsToWeek(tag, schichtRows) {
       sid: x.sid || (b.days[x.t] && b.days[x.t].sid) || abgeleiteteSid(tag, x.bi, x.t),
       // Update 2 : le Zusatz n'est restitue que s'il a ete enregistre — meme
       // regle que `boxen` plus bas, la relecture n'invente pas un champ.
-      ...(zTag ? { z: zTag } : {}) };
+      ...(zTag ? { z: zTag } : {}),
+      ...(markenNormalisieren(x.mk) ? { marken: markenNormalisieren(x.mk) } : {}) };
     (x.p || []).forEach((row, pi) => {
       while (b.pers.length <= pi) b.pers.push(leereZeile());
       // S1 : la lettre du gabarit n'est restituée que si elle a été

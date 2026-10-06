@@ -22,6 +22,7 @@
 //     incertain qui se présente comme certain est pire que pas de
 //     rapprochement du tout.
 // ============================================================
+import { tagGeplant } from "../../lib/tagMarken.js";
 import { clean } from "../../lib/format.js";
 // U0.2 : la regle des documents vit dans verwaltung et y RESTE. La porte
 // l'appelle — la dupliquer ici recreerait le probleme qu'elle ferme.
@@ -1039,7 +1040,7 @@ export function wochenBefund(kontext, week) {
     for (let d = 0; d < 7; d++) {
       const D = (b.days && b.days[d]) || {};
       const titel = (b.titles && (b.titles[d] || b.titles.find(Boolean))) || "";
-      if (!(D.uhrzeit || D.kunde || D.anr || titel)) continue;
+      if (!(tagGeplant(D) || titel)) continue;
       const posten = (b.pers || [])
         .map((p) => (p && p.perDay && p.perDay[d]) || null)
         .filter((z) => z && (clean(z.gemeldet) || clean(z.abgerechnet)))

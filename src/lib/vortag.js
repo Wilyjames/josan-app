@@ -8,6 +8,7 @@
 //  Une valeur saisie par l'utilisateur — Mitarbeiter, fonction, horaire,
 //  abgerechnet, gemeldet, n'importe quelle colonne — n'est JAMAIS écrasée.
 // ============================================================
+import { tagGeplant } from "./tagMarken.js";
 import { clean } from "./format.js";
 
 /** Le dernier jour AVANT d où cette Baustelle avait un jour actif ET une
@@ -15,7 +16,7 @@ import { clean } from "./format.js";
 export function letzterTagMitTeam(block, d) {
   if (!block) return -1;
   for (let x = d - 1; x >= 0; x--) {
-    const on = block.days[x] && (block.days[x].uhrzeit || block.days[x].kunde || block.days[x].anr);
+    const on = block.days[x] && (tagGeplant(block.days[x]));
     const hat = (block.pers || []).some((pp) => clean(pp.perDay[x]?.gemeldet) || clean(pp.perDay[x]?.funktion));
     if (on && hat) return x;
   }

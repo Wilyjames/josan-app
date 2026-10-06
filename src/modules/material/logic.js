@@ -23,6 +23,7 @@
 //  profil Kraftstoff. Et la Bestellung/gestion des PSA/Kleidung/Warnwesten
 //  relève de la VERWALTUNG, pas d'ici. Material = matériel de chantier + Lager.
 // ============================================================
+import { tagGeplant } from "../../lib/tagMarken.js";
 import { revDate, dayDate, isoDay, BERLIN_TZ } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
 import { MAT_STATUS, niemandVorOrt } from "../../lib/woche.js";
@@ -1720,7 +1721,7 @@ export function baustelleEnde(weeks, baustelleName) {
       if (normName(titel) !== ziel) continue;
       for (let d = 0; d < 7; d++) {
         const D = (b.days || [])[d];
-        if (!D || !(D.uhrzeit || D.kunde || D.anr)) continue;
+        if (!D || !(tagGeplant(D))) continue;
         const dd = dayDate(monday, d);
         if (dd && (!ende || dd > ende)) ende = dd;
       }

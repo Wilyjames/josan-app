@@ -13,6 +13,7 @@
 //  Clés pipe `tag|bi|d` — la cascade Baustelle les réindexe comme
 //  state:ln (remapMap), une entrée ne glisse jamais vers un autre Kasten.
 // ============================================================
+import { tagGeplant } from "../../lib/tagMarken.js";
 import { sGet, sSet, seriellesRepository } from "../../lib/storage.js";
 import { torWache } from "../../lib/torwache.js";
 import { queryClient } from "../../data/queryClient.js";
@@ -110,7 +111,7 @@ export function unbesetzteSchichten(week) {
     for (let d = 0; d < 7; d++) {
       const D = (b.days && b.days[d]) || {};
       const titel = (b.titles && b.titles[d]) || "";
-      if (!(D.uhrzeit || D.kunde || D.anr || titel)) continue;
+      if (!(tagGeplant(D) || titel)) continue;
       if (!statusWirkung(D.status).zaehlt) continue;
       const pers = (b.pers || []).filter(Boolean);
       const benannt = pers.filter((p) => {

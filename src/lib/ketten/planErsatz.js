@@ -36,6 +36,7 @@
 //     et ce n'est pas une faute (un rejeu l'atteint légitimement).
 // ============================================================
 
+import { tagGeplant } from "../tagMarken.js";
 const txt = (v) => String(v == null ? "" : v).trim();
 
 export const PLAN_ERSATZ_REFUS = Object.freeze({
@@ -77,7 +78,7 @@ export function istArbeitstag(week, { block, tag } = {}) {
   if (!b) return false;
   const D = (b.days && b.days[d]) || null;
   if (!D) return false;
-  return !!(D.uhrzeit || D.kunde || D.anr || (b.titles && b.titles[d]));
+  return !!(tagGeplant(D) || (b.titles && b.titles[d]));
 }
 
 /** Le `sid` de cette Schicht, ou `null` — l'identité persistante (F1), jamais
