@@ -7570,3 +7570,11 @@ Donc, soyons un peu plus attentifs et plus précis avant de faire ces dépenses.
    LA DUPLICATION OFFRE TOUS LES OUTILS ; DEUX OU TROIS SCHICHTEN AU CHOIX ;
    UNE SCHICHT INCOMPLÈTE PEUT ÊTRE ENVOYÉE. Reçu le 06.10.2026. Tracé au §11
    de docs/KONZEPT-WOCHENPLAN-ZEILEN-2026-10-06.md.]
+
+« et aussi le bestätigung vient tjrs du nom qui est sur la colonne abgerechnet als..c est ce nom qui doit etre rouge si il n a pas bestätigen et vert s il a bestätigen... cest le nom qui est a abgerechnet als qui va au chantier...c est lui qui recoit la notification , c est lui qui va au lohn..c est le nom de abgerechnet als qui est celui qui va au chantier..Tres tres important..c est ce nom la qui doit avoirle system de couleur selon son bestätigung et c est le nom de abgerechnet als qui fait tout ( lohn , materiel , leistungsnachweis , etc...tout....) »
+
+[→ (376) LE NOM DE « ABGERECHNET ALS » FAIT TOUT : LA COULEUR DE LA
+   BESTÄTIGUNG, LA NOTIFICATION, LE LOHN, LE MATÉRIEL, LE LEISTUNGSNACHWEIS.
+   Reçu le 07.10.2026. Mesuré : la Bestätigung était déjà tenue au nom
+   effectif, mais la couleur du Kasten était peinte sur « gemeldet als ».
+   Suite : audit de toutes les lectures directes de « gemeldet als ».]
