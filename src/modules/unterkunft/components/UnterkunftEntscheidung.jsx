@@ -93,6 +93,8 @@ import { neubewertung } from "../neubewertung.js";
 import { bekannteUnterkuenfte, prognoseAusDossier, istBilanz, bilanzGesamt, NAEHE_TEXT } from "../erfahrung.js";
 // 01.10.2026 · S6 — la carte « Erfahrung » (leçons de la maison, §4).
 import ErfahrungAbschnitt from "../../erfahrung/components/ErfahrungAbschnitt.jsx";
+// 07.10.2026 — les paramètres de la sélection se changent, plus seulement se lisent.
+import UnterkunftParameterEditor from "./UnterkunftParameterEditor.jsx";
 import { kundeFuerBaustelle } from "../../../lib/erfahrung/lesen.js";
 // `berlinZeit` sert a la banniere du tour automatique (clause 322).
 import { heuteIso, berlinDatum, berlinZeit } from "../../../lib/dates.js";
@@ -208,6 +210,7 @@ export default function UnterkunftEntscheidung({
   const [gruende, setGruende] = useState({});
   const [fehler, setFehler] = useState({});
   const [paramOffen, setParamOffen] = useState(false);
+  const [paramBearbeiten, setParamBearbeiten] = useState(false);
   // DÉCISION 37 : le motif d'un refus de la porte, et le geste en cours.
   const [paramFehler, setParamFehler] = useState("");
   const [bestaetigtLaeuft, setBestaetigtLaeuft] = useState(false);
@@ -514,6 +517,27 @@ export default function UnterkunftEntscheidung({
               </li>
             ))}
           </ul>
+        )}
+        {/* 07.10.2026 — LES VALEURS SE CHANGENT ICI (Wilfrid : « paramétrer en
+            profondeur les paramètres qui sélectionnent les candidats »). Le
+            formulaire part des règles ENREGISTRÉES (`qP.data`), jamais de
+            celles que Kraftstoff complète : sinon le premier enregistrement
+            figerait les valeurs de Kraftstoff. */}
+        {paramOffen && qP.isSuccess && (
+          <div className="uke-param-bearbeiten">
+            <button type="button" className="chip-pick"
+              aria-expanded={paramBearbeiten ? "true" : "false"}
+              data-anker="unterkunft-entscheidung.parameter.bearbeiten"
+              onClick={() => setParamBearbeiten((o) => !o)}>
+              {tt(paramBearbeiten ? "Bearbeitung schließen" : "Parameter bearbeiten")}
+            </button>
+            {paramBearbeiten && (
+              <UnterkunftParameterEditor key={JSON.stringify(qP.data || {})}
+                regeln={qP.data || {}} akteur={akteur} paramText={PARAM_TEXT}
+                mitarbeiterNamen={mitarbeiterNamen} toast={toast}
+                onGespeichert={async () => { await qP.refetch(); setParamBearbeiten(false); }} />
+            )}
+          </div>
         )}
         {/* DÉCISION 37 — LE GESTE QUI MANQUAIT. Tant qu'il n'est pas posé, les
             sept valeurs s'affichent comme PROPOSÉES. Le bouton ne change aucun

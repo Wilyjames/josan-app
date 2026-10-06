@@ -105,7 +105,57 @@ export const ENTSCHEIDUNG_PARAMETER_STANDARD = Object.freeze({
   // La confirmation de JOSAN, quand elle vient : une date ISO et un nom.
   bestaetigtAm: "",
   bestaetigtVon: "",
+  // 07.10.2026 — LA SÉLECTION SE RÈGLE EN PROFONDEUR. Wilfrid : « on doit
+  // pouvoir paramétrer en profondeur les paramètres qui sélectionnent les
+  // candidats ». Les DÉFAUTS reproduisent exactement la sélection d'avant :
+  // les régler est un choix de la maison, ne pas les toucher ne change rien.
+  //
+  // Les deux seuils de route : l'un OU l'autre suffit (« oder »), ou les DEUX
+  // sont exigés (« und »).
+  kandidatVerknuepfung: "oder",
+  // Les cinq raisons qui OUVRENT une candidature automatique (`pruefung.js`,
+  // `kandidatenAuswahl`). Chacune se coupe ; aucune n'invente de seuil.
+  auswahlGruende: { entfernung: true, kosten: true, strecke: true, ruhezeit: true, schaetzung: true },
+  // Les personnes que le tour automatique n'inscrit JAMAIS (logement de
+  // fonction, refus connu, domicile sur le chantier). Le compte rendu les
+  // nomme : une exclusion ne passe pas en silence. La main peut toujours les
+  // inscrire.
+  nieKandidat: [],
 });
+
+/** Les deux façons de combiner les seuils de route. */
+export const KANDIDAT_VERKNUEPFUNGEN = Object.freeze(["oder", "und"]);
+
+/** Les cinq raisons d'une candidature automatique, dans l'ordre de l'écran. */
+export const AUSWAHL_GRUENDE = Object.freeze(["entfernung", "kosten", "strecke", "ruhezeit", "schaetzung"]);
+export const AUSWAHL_GRUND_TEXT = Object.freeze({
+  entfernung: "Entfernung oder Fahrzeit über der Schwelle",
+  kosten: "Fahrtkosten aus den eigenen Tankanfragen",
+  strecke: "gemessene Strecke (Hand, Matrix oder Tankanfrage)",
+  ruhezeit: "Ruhezeit unter 11 h zwischen zwei Schichten (ArbZG §5), wenn er nicht in der Nähe wohnt",
+  schaetzung: "Entfernung nach Postleitzahl geschätzt, wenn er nicht in der Nähe wohnt",
+});
+
+/** Les raisons ACTIVES, chaque raison absente gardant son défaut. Un objet
+ *  partiel ne coupe donc rien par oubli : seul un `false` écrit coupe. */
+export function auswahlGruendeVon(regeln) {
+  const r = regeln && typeof regeln === "object" && regeln.auswahlGruende
+    && typeof regeln.auswahlGruende === "object" ? regeln.auswahlGruende : {};
+  const out = {};
+  for (const g of AUSWAHL_GRUENDE) out[g] = r[g] === false ? false : true;
+  return out;
+}
+
+/** La liste d'exclusion, nettoyée : des noms, sans doublon, sans vide. */
+export function nieKandidatVon(regeln) {
+  const l = regeln && Array.isArray(regeln.nieKandidat) ? regeln.nieKandidat : [];
+  const out = [];
+  for (const n of l) {
+    const s = typeof n === "string" ? clean(n) : "";
+    if (s && !out.some((x) => x.toLowerCase() === s.toLowerCase())) out.push(s);
+  }
+  return out;
+}
 
 /** Les champs que la clause 224 marque « Vorschlag ». */
 export const VORSCHLAG_FELDER = Object.freeze(["kandidatAbKm", "kandidatAbMinuten",
@@ -562,14 +612,22 @@ export function kandidatPruefen({ entfernung = null, tageInFolge: tif = 0, regel
   if (km == null && min == null)
     return { kandidat: false, stand: "pruefen", gruende: ["Entfernung und Dauer unbekannt"],
       tageReichen: tage >= Number(P.mindestTageInFolge) };
-  if (km != null && km >= Number(P.kandidatAbKm))
-    gruende.push(`${km} km ≥ ${P.kandidatAbKm} km (einfache Fahrt)`);
-  if (min != null && min >= Number(P.kandidatAbMinuten))
-    gruende.push(`${min} min ≥ ${P.kandidatAbMinuten} min (einfache Fahrt)`);
+  const kmJa = km != null && km >= Number(P.kandidatAbKm);
+  const minJa = min != null && min >= Number(P.kandidatAbMinuten);
+  if (kmJa) gruende.push(`${km} km ≥ ${P.kandidatAbKm} km (einfache Fahrt)`);
+  if (minJa) gruende.push(`${min} min ≥ ${P.kandidatAbMinuten} min (einfache Fahrt)`);
   const tageReichen = tage >= Number(P.mindestTageInFolge);
   if (!gruende.length)
     return { kandidat: false, stand: "kein_kandidat", tageReichen,
       gruende: [`unter ${P.kandidatAbKm} km und unter ${P.kandidatAbMinuten} min`] };
+  // 07.10.2026 — « UND » : les DEUX seuils sont exigés. Une valeur INCONNUE
+  // ne se compte ni pour ni contre : on n'exige pas ce qu'on n'a pas mesuré,
+  // et on ne le prend pas non plus pour atteint. La phrase dit laquelle manque.
+  if (clean(P.kandidatVerknuepfung) === "und" && ((km != null && !kmJa) || (min != null && !minJa)))
+    return { kandidat: false, stand: "kein_kandidat", tageReichen,
+      gruende: [...gruende, !kmJa && km != null
+        ? `aber nur ${km} km, verlangt sind beide Schwellen (${P.kandidatAbKm} km und ${P.kandidatAbMinuten} min)`
+        : `aber nur ${min} min, verlangt sind beide Schwellen (${P.kandidatAbKm} km und ${P.kandidatAbMinuten} min)`] };
   if (!tageReichen)
     return { kandidat: false, stand: "kein_kandidat", tageReichen,
       gruende: [...gruende, `nur ${tage} Tag(e) in Folge, nötig sind ${P.mindestTageInFolge}`] };

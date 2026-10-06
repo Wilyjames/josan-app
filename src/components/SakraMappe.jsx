@@ -27,7 +27,7 @@
 // ============================================================
 import { tt } from "../i18n.js";
 import { berlinDatum } from "../lib/dates.js";
-import { NICHT_GEMESSEN, ABSCHNITT_LABEL, stummeAbschnitte } from "../lib/sakra-mappe.js";
+import { NICHT_GEMESSEN, ABSCHNITT_LABEL, stummeAbschnitte, ZU_ART } from "../lib/sakra-mappe.js";
 // L6 · 01.10.2026 (concept LN digital §8) — la bande « Unterwegs » : d'où vient
 // ce que la Mappe montre, la copie du jour sur l'appareil, et les gestes pris
 // sans réseau avec leur état. Elle se tait quand elle n'a rien à dire.
@@ -152,7 +152,11 @@ export default function SakraMappe({
   //  jour dit déjà « nicht gemessen », et une liste vide n'a rien à apprendre.
   // ============================================================
   const zu = mappe && mappe.zurUnterschrift;
-  const zuOffen = zu && zu.gemessen ? zu.liste.filter((d) => !d.fertig).length : 0;
+  // 07.10.2026 — le compte est celui de ce que la personne PEUT signer
+  // maintenant. Il comptait aussi ce qu'elle reçoit pour information, et ce
+  // qui attend des indications : un « 3 » pour une seule signature possible.
+  const zuOffen = zu && zu.gemessen
+    ? zu.liste.filter((d) => d.art === ZU_ART.UNTERSCHREIBEN).length : 0;
   const zurUnterschrift = zu && zu.gemessen && zu.liste.length ? (
     <section className="sm-zu card" data-anker="sakra-mappe-zur-unterschrift">
       <h3 className="sm-zu-t">{tt("Zur Unterschrift")}
@@ -175,9 +179,24 @@ export default function SakraMappe({
               {d.gabarit ? ` · ${d.unterschrieben}/${d.imApp} ${tt("unterschrieben")}` : ""}
               {d.gabarit && d.fuerMich.length ? ` · ${d.fuerMich.length} ${tt("zu unterschreiben")}` : ""}
             </span>
+            {/* CE QUE LA LIGNE ATTEND DE LA PERSONNE, dit en clair : sa zone
+                attend des indications (et lesquelles), ou elle reçoit le
+                document pour information seulement. */}
+            {d.art === ZU_ART.WARTET
+              ? <span className="sm-zu-hinweis" data-anker="sakra-mappe-zu-wartet">
+                {tt("Deine Unterschrift folgt, sobald diese Pflichtangaben vorliegen:")}
+                {" "}{(d.fehlt || []).map((f) => tt(f)).join(", ")}</span>
+              : null}
+            {d.art === ZU_ART.KENNTNIS
+              ? <span className="sm-zu-hinweis" data-anker="sakra-mappe-zu-kenntnis">
+                {tt("Nur zur Information: keine Unterschrift von dir auf diesem Dokument.")}</span>
+              : null}
             {onDokument
-              ? <button type="button" className="btn-ghost" data-anker="sakra-mappe-zu-oeffnen"
-                onClick={() => onDokument(d.id)}>{tt("Öffnen")}</button>
+              ? <button type="button"
+                className={d.art === ZU_ART.UNTERSCHREIBEN ? "btn-prim" : "btn-ghost"}
+                data-anker="sakra-mappe-zu-oeffnen"
+                onClick={() => onDokument(d.id)}>
+                {tt(d.art === ZU_ART.UNTERSCHREIBEN ? "Öffnen und unterschreiben" : "Öffnen")}</button>
               : null}
           </li>))}
       </ul>
@@ -317,12 +336,28 @@ export default function SakraMappe({
             {/* ⑥ LA CHECKLISTE DE LA BAUSTELLE (clause 235) */}
             {s.checkliste.gemessen
               ? <Abschnitt anker="sakra-mappe-checkliste" titel="Checkliste"
-                chip={String(s.checkliste.offen)}>
-                <ul className="sm-liste">
-                  {s.checkliste.liste.map((p, j) => (
-                    <li key={j} data-anker="sakra-mappe-checkliste-punkt">
-                      {p && p.erledigt ? "☑ " : "☐ "}{(p && p.text) || ""}</li>))}
-                </ul>
+                chip={s.checkliste.offen ? String(s.checkliste.offen) : ""}>
+                {/* 07.10.2026 — la Checkliste est le DOCUMENT de la Schicht :
+                    ses manques nommés, ou la phrase qui dit qu'il n'y en a
+                    pas, et le geste qui l'ouvre. */}
+                {s.checkliste.dokument === null
+                  ? <p className="sm-leer" data-anker="sakra-mappe-checkliste-leer">
+                    {tt("Für diese Schicht liegt keine Checkliste vor.")}</p>
+                  : s.checkliste.liste.length
+                    ? <ul className="sm-liste">
+                      {s.checkliste.liste.map((p, j) => (
+                        <li key={j} data-anker="sakra-mappe-checkliste-punkt">
+                          {p && p.erledigt ? "☑ " : "☐ "}{tt((p && p.text) || "")}</li>))}
+                    </ul>
+                    : <p className="sm-leer" data-anker="sakra-mappe-checkliste-vollstaendig">
+                      {tt("Die Checkliste ist vollständig.")}</p>}
+                {s.checkliste.dokument && typeof onDokument === "function"
+                  ? <span className="aktionen-unten sm-akt">
+                    <button className="btn-ghost" data-anker="sakra-mappe-checkliste-oeffnen"
+                      data-dokument={s.checkliste.dokument.id}
+                      onClick={() => onDokument(s.checkliste.dokument.id)}>{tt("Öffnen")}</button>
+                  </span>
+                  : null}
               </Abschnitt>
               : <Stumm anker="sakra-mappe-checkliste-stumm" titel="Checkliste" />}
 

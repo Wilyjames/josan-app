@@ -486,7 +486,9 @@
     "akte.audit-paket-stand",
     "akte.audit-paket-aussage",
     "akte.audit-probe-starten",
-    "akte.audit-paket-vorbereiten"
+    "akte.audit-paket-vorbereiten",
+    "akte.abschluss-schirm",
+    "akte.abschluss-oeffnen"
    ],
    "ankerGabarit": [],
    "rezepte": [
@@ -1995,6 +1997,9 @@
     "sakra-mappe-einweisung-stand",
     "sakra-mappe-einweisung-leer",
     "sakra-mappe-checkliste-punkt",
+    "sakra-mappe-checkliste-leer",
+    "sakra-mappe-checkliste-vollstaendig",
+    "sakra-mappe-checkliste-oeffnen",
     "sakra-mappe-nachweis-stand",
     "sakra-mappe-nachweis-oeffnen",
     "sakra-mappe-dokumente",
@@ -2002,6 +2007,12 @@
     "sakra-mappe-dokument-oeffnen",
     "sakra-mappe-dokumente-leer",
     "sakra-mappe-dokumente-stumm",
+    "sakra-mappe-zur-unterschrift",
+    "sakra-mappe-zu-anzahl",
+    "sakra-mappe-zu-dokument",
+    "sakra-mappe-zu-oeffnen",
+    "sakra-mappe-zu-wartet",
+    "sakra-mappe-zu-kenntnis",
     "sakra-mappe-material-erwartet",
     "sakra-mappe-material-beimir",
     "sakra-mappe-material-oeffnen",
@@ -2362,6 +2373,7 @@
     "unterkunft-entscheidung.parameter.bestaetigen",
     "unterkunft-entscheidung.parameter.bestaetigen.grund",
     "unterkunft-entscheidung.parameter.fehler",
+    "unterkunft-entscheidung.parameter.bearbeiten",
     "unterkunft-entscheidung.regel-fehlt",
     "unterkunft-entscheidung.fall.neubewertung",
     "unterkunft-entscheidung.fall.neubewertung.historie",
@@ -3473,6 +3485,132 @@
    ]
   },
   {
+   "id": "erfahrung-karte",
+   "titel": "Erfahrung — la leçon et la statistique avec son périmètre, à la préparation",
+   "geboren": "2026-10-01",
+   "klausel": "268, 274 (concept concret v1, §4 ; « entreprise vivante » v1, §11), 232 (ancres et recette)",
+   "phase": "S · S6 (l'Erfahrungsgedächtnis)",
+   "datei": "src/modules/erfahrung/components/ErfahrungAbschnitt.jsx",
+   "profile": [
+    "lnb",
+    "unterkunft",
+    "material",
+    "einsatzleiter",
+    "verwaltung",
+    "teamleiter",
+    "chefin",
+    "master"
+   ],
+   "tueren": [
+    {
+     "weg": "PLANUNG > Leistungsnachweise > onglet « LNW-Vorbereitung » > une Baustelle avec AKTE > sous la préparation",
+     "sicht": "ln",
+     "wirt": "src/modules/ln/components/LnwTab.jsx",
+     "anker": [
+      "erfahrung.wirt"
+     ]
+    },
+    {
+     "weg": "UNTERKUNFT > « Unterkunft-Bedarf prüfen » > un dossier encore sans décision > sous les logements connus",
+     "sicht": "unterkunft",
+     "wirt": "src/modules/unterkunft/components/UnterkunftEntscheidung.jsx",
+     "anker": [
+      "erfahrung.wirt"
+     ]
+    },
+    {
+     "weg": "MATERIAL > Material-Verfolgung > « Vorschläge des Radars » > une proposition de sortie (ausgeben_geplant)",
+     "sicht": "matverfolgung",
+     "wirt": "src/modules/material/components/MaterialVorschlaege.jsx",
+     "anker": [
+      "erfahrung.wirt"
+     ]
+    }
+   ],
+   "anker": [
+    "erfahrung.karte",
+    "erfahrung.ungelesen",
+    "erfahrung.statistik",
+    "erfahrung.statistik-aussage",
+    "erfahrung.statistik-keine-aussage",
+    "erfahrung.statistik-definition",
+    "erfahrung.statistik-umfang",
+    "erfahrung.statistik-grenzen",
+    "erfahrung.lehren",
+    "erfahrung.leer",
+    "erfahrung.lehre",
+    "erfahrung.lehre-aktion",
+    "erfahrung.lehre-quelle",
+    "erfahrung.lehre-quelle-liste",
+    "erfahrung.kontakte",
+    "erfahrung.lehre-schliessen",
+    "erfahrung.unklar",
+    "erfahrung.geschlossen",
+    "erfahrung.lehre-wiederoeffnen",
+    "erfahrung.festhalten",
+    "erfahrung.festhalten-text",
+    "erfahrung.festhalten-geltung",
+    "erfahrung.festhalten-aktion",
+    "erfahrung.festhalten-quelle",
+    "erfahrung.festhalten-speichern",
+    "erfahrung.refus"
+   ],
+   "ankerGabarit": [],
+   "rezepte": [
+    {
+     "id": "erf-r1",
+     "titel": "Six dossiers passés du même client, quatre retours « Unterschrift fehlt » : la statistique le dit avec son périmètre",
+     "gesten": [
+      "Profil LN-Manager, PLANUNG > Leistungsnachweise > LNW-Vorbereitung, choisir une Baustelle avec AKTE d'un client dont six dossiers passés portent quatre rejets « Unterschrift fehlt », puis lire erfahrung.statistik."
+     ],
+     "lesen": [
+      "erfahrung.statistik-aussage porte « Vergleichbare Dossiers » avec la pastille 6 et « davon mit Rückgabe wegen „Unterschrift fehlt“ » avec la pastille 4 ; erfahrung.statistik-umfang dit la période et les Baustellen ; erfahrung.statistik-definition nomme les trois critères et dit « dieselbe Leistungsart — nicht angewandt » ; erfahrung.statistik-grenzen nomme les limites. Aucun nom de personne dans la carte."
+     ]
+    },
+    {
+     "id": "erf-r2",
+     "titel": "Sous trois cas, la carte compte et ne conclut pas",
+     "gesten": [
+      "Choisir une Baustelle d'un client qui n'a que deux dossiers passés, et lire erfahrung.statistik."
+     ],
+     "lesen": [
+      "erfahrung.statistik-keine-aussage dit « Weniger als drei vergleichbare Dossiers — keine Aussage. » avec la pastille 2, et aucune phrase « davon mit Rückgabe wegen » n'est peinte."
+     ]
+    },
+    {
+     "id": "erf-r3",
+     "titel": "Le Teamleiter tient la leçon ; elle revient au dossier suivant avec son action, et ouvre sa source",
+     "gesten": [
+      "Profil Teamleiter : ouvrir erfahrung.festhalten, taper la leçon dans erfahrung.festhalten-text, garder « Kunde » coché dans erfahrung.festhalten-geltung, choisir « Kontakt für die Unterschrift bestätigen » dans erfahrung.festhalten-aktion, garder les retours cochés dans erfahrung.festhalten-quelle, presser erfahrung.festhalten-speichern ; puis choisir le Kasten suivant du même client.",
+      "Sur la leçon, presser erfahrung.lehre-aktion, puis erfahrung.lehre-quelle."
+     ],
+     "lesen": [
+      "La leçon paraît dans erfahrung.lehren avec son texte, son auteur et sa date ; erfahrung.lehre-aktion ouvre erfahrung.kontakte (contacts du Zusatz et Ansprechpartner, numéros cliquables, ou « Kein Kontakt im Zusatz der Schicht hinterlegt. ») ; erfahrung.lehre-quelle ouvre erfahrung.lehre-quelle-liste avec les rejets, leur date et leur motif. Le Verlauf porte « Lehre festgehalten »."
+     ]
+    },
+    {
+     "id": "erf-r4",
+     "titel": "Close avec motif, la leçon ne réapparaît plus ; rouverte avec motif, elle revient",
+     "gesten": [
+      "Presser erfahrung.lehre-schliessen, laisser le motif vide puis le remplir ; ensuite, dans erfahrung.geschlossen, presser erfahrung.lehre-wiederoeffnen avec un motif."
+     ],
+     "lesen": [
+      "Sans motif, rien n'est clos ; avec motif, la leçon quitte erfahrung.lehren et paraît dans erfahrung.geschlossen avec le motif et la date, et la cloche du profil de l'auteur porte « Eine Lehre wurde geschlossen » ; rouverte, elle revient dans erfahrung.lehren et le Verlauf porte « Lehre wieder geöffnet »."
+     ]
+    },
+    {
+     "id": "erf-r5",
+     "titel": "Une portée qu'on ne peut pas vérifier ici n'est ni valable ni cachée ; sans droit, aucun geste",
+     "gesten": [
+      "Ouvrir une proposition de sortie de matériel pour une Baustelle absente du plan alors qu'une leçon vaut pour « Kunde » et « Material » ; puis rouvrir la carte sous un profil sans le domaine « erfahrung » (Materialwirtschaft)."
+     ],
+     "lesen": [
+      "erfahrung.unklar dit « Geltung hier nicht prüfbar » avec « unbekannt: Kunde » ; sous le profil sans droit, ni erfahrung.festhalten, ni erfahrung.lehre-schliessen, ni erfahrung.lehre-wiederoeffnen ne sont peints. À 375 px : une colonne, chaque bouton fait au moins 44 px, aucun défilement horizontal."
+     ]
+    }
+   ]
+  },
+  {
    "id": "qm-uebersicht",
    "titel": "QM-Übersicht — les six espaces du concept, ranges depuis la file unique",
    "geboren": "2026-10-01",
@@ -3703,6 +3841,7 @@
  ],
  "gemeinsameWirtAnker": [
   "phasec.voile",
-  "phasec.panel"
+  "phasec.panel",
+  "erfahrung.wirt"
  ]
 }
