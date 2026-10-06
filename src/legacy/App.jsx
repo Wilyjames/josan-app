@@ -10915,11 +10915,24 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
       toast(`${cur} · ${tt(DAYS[z.tag])} — ${tt("Bestätigung zurückgenommen")}`);
     }catch(e){toast(schreibFehlerText(e),"err");}
   };
-  const nSent=names.filter(n=>waState[wKey(week.tag,n)]).length;
-  const nOk=names.filter(istGruen).length;
-  // Ceux dont on attend encore une réponse — le MÊME compte que le bouton
-  // « Alle erinnern » du board : un refus ne se relance pas, il se remplace.
-  const unbest=names.filter(n=>zustandVon(n).offen>0);
+  // ============================================================
+  //  07.10.2026 (01 h 30) — L'ORDRE DES DÉCLARATIONS, ET POURQUOI IL EST ICI.
+  //
+  //  `zustandVon` et `istGruen` sont des `const` : elles ne sont pas hissées,
+  //  et les lire avant leur ligne lève « Cannot access before initialization ».
+  //  Elles vivaient VINGT-CINQ LIGNES SOUS `nOk` et `unbest`, qui les
+  //  appellent : WhatsAppExport mourait à son premier rendu et l'onglet ne
+  //  s'affichait pas du tout.
+  //
+  //  COMMENT CELA EST PASSÉ, et la leçon vaut plus que le correctif : le
+  //  fichier était juste dans l'arbre de travail, et il a été commité par
+  //  hunks choisis un par un (`git apply --cached`), ce qui a inversé l'ordre
+  //  de deux morceaux voisins. Les bancs n'ont rien vu — ils lisent le TEXTE
+  //  du fichier, aucun ne MONTE ce composant. Un verdict pris sur l'arbre
+  //  avant le commit ne dit rien du commit : il faut mesurer APRÈS, sur le
+  //  commit lui-même. Trouvé par la fenêtre qui l'avait écrit, avant la
+  //  bascule ; corrigé ici pour que la production ne reçoive pas un écran mort.
+  // ============================================================
   // ============================================================
   //  07.10.2026 — TROISIÈME DÉSACCORD DE CHIFFRE ENTRE LES DEUX ÉCRANS.
   //
@@ -10942,6 +10955,11 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
       if(st==="bestaetigt")ok++;else if(st==="abgelehnt")ab++;else offen++;});
     return{offen,ok,ab,alle:offen+ok+ab};};
   const istGruen=(n)=>{const z=zustandVon(n);return z.alle>0&&z.offen===0&&z.ab===0;};
+  const nSent=names.filter(n=>waState[wKey(week.tag,n)]).length;
+  const nOk=names.filter(istGruen).length;
+  // Ceux dont on attend encore une réponse — le MÊME compte que le bouton
+  // « Alle erinnern » du board : un refus ne se relance pas, il se remplace.
+  const unbest=names.filter(n=>zustandVon(n).offen>0);
   const curOk=cur?istGruen(cur):false;
   return(<div className="wax">
     <div className="wax-bar no-print">
