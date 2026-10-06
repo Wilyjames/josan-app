@@ -12245,6 +12245,20 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .sm-warn{color:var(--st-gefahr)}
 .sm-kritisch{color:var(--st-gefahr);font-weight:var(--fw-stark)}
 
+/* -- ZUR UNTERSCHRIFT : la section qui attend une signature. Les trois
+      classes etaient posees dans SakraMappe.jsx sans AUCUNE regle en face :
+      le banc design.klassen-existieren les a nommees le 06.10.2026. Sans
+      regle, le h3 sort en titre de navigateur - deux fois trop gros au
+      milieu des titres de la maison - et le compteur .sm-chip se pose a la
+      ligne au lieu de suivre le mot. Le point qui separe le document du
+      chantier vit DEJA dans le texte (le JSX ecrit " . ") : le CSS ne fait
+      que l aerer et teinter le lieu, il n invente aucune ponctuation. -- */
+.sm-zu-t{display:flex;align-items:center;gap:var(--sp-2);margin:0 0 var(--sp-2);
+ font-size:var(--t-kopf);font-weight:var(--fw-zahl);color:var(--tinte)}
+.sm-zu-kopf{display:inline-flex;align-items:baseline;gap:4px;min-width:0;
+ overflow-wrap:break-word}
+.sm-zu-ort{color:var(--tx-muted)}
+
 /* -- LE TELEPHONE : un numero se compose au pouce, pas a la loupe. -- */
 .sm-tel{min-height:var(--tap);display:inline-flex;align-items:center;
  padding:0 var(--sp-2);border-radius:var(--r-s);
@@ -16773,4 +16787,91 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 @keyframes vuPuls{0%,100%{box-shadow:0 0 0 0 transparent}50%{box-shadow:0 0 0 4px var(--nacht-gold)}}
 @media (prefers-reduced-motion:reduce){.vu-feld{animation:none}}
 /* ---- fin SIGNER SUR LE TEMPLATE ---- */
+
+/* ============================================================
+   06.10.2026 - L ECRAN LARGE DU BUREAU (21:9, 2560 x 1080).
+
+   Mesure du jour, au navigateur, sur sept ecrans (Cockpit, Wochenplan,
+   Wochen-Uebersicht, Wochenbilanz, Kraftstoff, Material, Leistungs-
+   nachweise), fenetre 2560 x 950 : la coquille occupait bien 2550 px et la
+   colonne .main 2314 px, mais .content s arretait a 1440 px et restait
+   collee a gauche. 910 px, soit 36 pour cent de l ecran, ne montraient
+   RIEN - et pendant ce temps ces memes pages mesuraient 2 190, 2 422,
+   4 306 et 5 105 px de haut dans une fenetre qui n en montre que 950.
+
+   CE QUE LA MESURE D APRES A DIT, ET QU IL FAUT ECRIRE ICI POUR QUE
+   PERSONNE NE S Y TROMPE : elargir .content remplit l ecran (54 px de vide
+   au lieu de 910) mais ne fait PAS tomber ces hauteurs - 2 076, 2 430,
+   4 253, 4 305 - parce qu une liste ecrite en colonne reste une colonne,
+   quelle que soit la place qu on lui offre. La largeur gagnee ici se paie
+   en lignes seulement grace au bloc suivant, celui des listes.
+
+   Ce que ce bloc change, et seulement cela : le plafond de .content monte
+   par paliers au-dessus de 1 500 px, la gouttiere s ouvre un peu pour que
+   la densite ne devienne pas un mur, et l entete .mainbar suit la meme
+   gouttiere pour que le titre reste aligne sur la premiere carte. Les
+   grilles ne sont pas touchees : elles sont presque toutes ecrites en
+   repeat(auto-fit,minmax(...)) et prennent d elles-memes la place offerte.
+
+   screen and : sans lui ces regles passeraient aussi a l impression, ou le
+   bloc @media print plus haut pose justement max-width:none - et comme il
+   est ECRIT AVANT, il perdrait. Une feuille imprimee n a pas de largeur de
+   fenetre a remplir.
+
+   Les paliers sont des PLAFONDS, pas des largeurs : a 1 920 px de fenetre
+   .main vaut 1 684 px, reste sous le plafond de 2 160, et rien ne bouge
+   pour lui. Les marges auto ne servent que le jour ou le plafond mord pour
+   de bon (un 32:9 de 5 120 px) : le contenu se centre alors au lieu de
+   laisser toute sa reserve du meme cote.
+   ============================================================ */
+@media screen and (min-width:1500px){
+ .content{max-width:1800px;padding-left:30px;padding-right:30px;margin-left:auto;margin-right:auto}
+ .mainbar{padding-left:30px;padding-right:30px}
+}
+@media screen and (min-width:1900px){
+ .content{max-width:2160px;padding-left:36px;padding-right:36px}
+ .mainbar{padding-left:36px;padding-right:36px}
+}
+@media screen and (min-width:2400px){
+ .content{max-width:2560px;padding-left:44px;padding-right:44px}
+ .mainbar{padding-left:44px;padding-right:44px}
+}
+/* ---- fin L ECRAN LARGE DU BUREAU ---- */
+
+/* ============================================================
+   06.10.2026 - LA LISTE DE LA MAISON, EN COLONNES SUR L ECRAN LARGE.
+
+   .kf-liste est LA liste de l application : 139 emplois dans 45 fichiers,
+   des Antraege au Fuhrpark, du Leitstand Kraftstoff aux Leistungsnachweise.
+   Elle est ecrite en colonne (display:flex;flex-direction:column), ce qui
+   est juste sur un telephone et devient absurde a 2 184 px de large : six
+   cartes de 68 px de haut, chacune tirant une bande de 2 184 px pour y
+   poser deux lignes de texte, et la page qui descend pour rien.
+
+   auto-fit, et pas auto-fill, pour une raison mesurable : les pistes vides
+   s effondrent. Une liste d un seul element - il y en a, mesurees le meme
+   jour sur les Leistungsnachweise : une de 1, une de 2, une de 6 - garde
+   donc toute la largeur au lieu de se tasser dans un tiers de la rangee.
+
+   minmax(620px,1fr) protege les .kf-liste qui vivent DANS une colonne
+   etroite : une media query regarde la fenetre, jamais le conteneur, donc
+   la regle tombe aussi sur la liste logee dans la colonne droite du
+   Cockpit (environ 900 px). En dessous de 2 x 620 px elle n a qu une seule
+   piste et la liste reste la colonne qu elle doit etre.
+
+   La garde :not(.kf-item) : une grille fait une cellule de CHAQUE enfant.
+   Un intertitre ou un .hint glisse entre deux cartes deviendrait une
+   demi-rangee de texte. Tout ce qui n est pas une carte traverse donc la
+   grille de bord a bord, et coupe la liste en groupes - ce qu il faisait
+   deja quand la liste etait une colonne.
+
+   align-items:start : chaque carte garde sa hauteur. Sans cela, une carte
+   dont le panneau est deplie etirerait sa voisine restee fermee, qui
+   montrerait 300 px de blanc pour deux lignes.
+   ============================================================ */
+@media screen and (min-width:1900px){
+ .kf-liste{display:grid;grid-template-columns:repeat(auto-fit,minmax(620px,1fr));align-items:start}
+ .kf-liste>*:not(.kf-item){grid-column:1/-1}
+}
+/* ---- fin LA LISTE DE LA MAISON, EN COLONNES ---- */
 `;
