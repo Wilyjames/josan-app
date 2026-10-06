@@ -60,7 +60,7 @@ import { wochenFenster, inBloecken, ordneNachIndex, laufendeWocheFehlt, indexMit
 import { laufendeWocheAnlegen } from "../lib/laufendeWoche.js";
 import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";
 import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, parseHM, fmtH, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
-import { planNachricht, planNachrichtenAlle, findetStatt } from "../lib/planNachricht.js";
+import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt } from "../lib/planNachricht.js";
 import { urlaubsAnspruchStandard } from "../lib/vertrag.js";
 // S24 (KONF2) : `sperrGruendeText` — la phrase du motif vient de la règle.
 import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubAnspruchAnzeige, urlaubRestAnzeige, urlaubKontoAnzeige, uebertragGueltig, belegteTageAusFakten, urlaubGenommenEffektiv, sperrGruendeText } from "../modules/verwaltung/logic.js";
@@ -4911,7 +4911,7 @@ function Dispo(props){
           matDeepId={view==="material"?matDeepId:null} matDeepUnit={matDeepUnit} onMatDeepConsumed={()=>{setMatDeepId(null);setMatDeepUnit(null);}}/>}
         {view==="matverfolgung"&&<MatVerfolgungStandalone {...props} drole={drole}
           matDeepId={matDeepId} matDeepUnit={matDeepUnit} onMatDeepConsumed={()=>{setMatDeepId(null);setMatDeepUnit(null);}}/>}
-        {view==="wa"&&(week?<WhatsAppExport {...props} week={week} drole={drole}/>:<KeineWoche go={go}/>)}
+        {view==="wa"&&(week?<WhatsAppExport {...props} week={week} drole={drole} go={go}/>:<KeineWoche go={go}/>)}
         {/* 05.09.2026 · S38 — le board LIT le réglage du domaine
             `bestaetigung` (Stammdaten → Schreibrechte). Sans ce fil, la
             Geschäftsführung accordait le domaine au Teamleiter et l'écran
@@ -10738,7 +10738,48 @@ function QuartalView({data,openWeek,anlegen}){
 function heat(net){const h=net/60;const a=0.10+Math.min(0.45,h/70*0.45);return`rgba(185,154,86,${a.toFixed(2)})`;}
 
 // ---------- WHATSAPP (Neutext: Überblick · Treffpunkt · AP · Sakra · Team) ----------
-function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,toast,msgs,setMsgs,drole}){
+// ============================================================
+//  06.10.2026 — DEUX ÉCRANS DISAIENT LA MÊME CHOSE, ET PAS LE MÊME NOMBRE.
+//
+//  Mesuré à l'écran, KW 41, à deux clics l'un de l'autre :
+//      WhatsApp ................ « 1/5 gesendet · 0/5 bestätigt », cinq noms
+//      Bestätigungen ........... « WER HAT NICHT BESTÄTIGT (24) »
+//  Dix-neuf hommes planifiés cette semaine-là n'avaient AUCUNE ligne dans
+//  l'écran qui sert à leur envoyer leur plan. Et le seul message visible
+//  tenait en un jour : « Montag — fällt aus · Bitte nicht anreisen. »
+//
+//  UNE SEULE CAUSE. Cet écran lisait `weekEinsaetze(week).filter(e=>e.wirk.zaehlt)`.
+//  Or `zaehlt` est FAUX tant qu'une Schicht n'est pas confirmée — c'est la
+//  porte du 04.08 qui le pose (`woche.js` l.817, `NICHT_BESTAETIGT`). L'écran
+//  dont le but est d'OBTENIR la confirmation excluait donc exactement la
+//  population qui ne l'a pas donnée : le cycle ne pouvait pas commencer. Les
+//  cinq noms restants étaient des Ausfall PAYÉS (seuls `zaehlt` sans promesse),
+//  ce qui explique le « 0 Einsätze » affiché sous le nom.
+//
+//  Le même filtre mutilait le TEXTE : `eins` est passé à `planNachricht`, qui
+//  en tire les jours, l'équipe (`👥 Team`), les conducteurs (`🚗
+//  Fahrgemeinschaft`) et le Sakra. Un collègue non confirmé disparaissait donc
+//  de l'équipe de tous les autres.
+//
+//  L'autorité existe depuis le n°190 et s'appelle `geplanteSchicht` (« ce qui
+//  est PRÉVU » : `zaehlt || unbestaetigt`, storniert et Ausfall exclus). Le
+//  board des Bestätigungen l'applique déjà (`rueck.js` l.47). On la lit ici
+//  aussi — et les deux écrans cessent d'annoncer deux chiffres.
+//
+//  LA FRONTIÈRE DES DEUX ÉCRANS, ENSUITE. Ils portaient chacun une relance et
+//  chacun une saisie de confirmation :
+//    · « Unbestätigte erinnern » d'ici n'écrivait AUCUNE Erinnerung — le cran
+//      d'escalade du board (`rueckRepository.erinnern`) ne montait jamais, la
+//      deadline ne démarrait pas, et le texte envoyé n'était que six mots ;
+//    · « ✓ bestätigt » d'ici écrivait `state:conf` (v1) SANS motif, SANS canal
+//      et SANS la marque de procuration — la Personalakte lisait alors la
+//      signature comme celle du Mitarbeiter, qui ne l'a jamais donnée (c'est
+//      le défaut S02 refermé dans `rueck.js`, rouvert par cette porte-ci).
+//  Les deux gestes vivent désormais À UN SEUL endroit, celui qui les fait
+//  correctement, et cet écran y MÈNE au lieu de les refaire. Il garde ce qui
+//  n'existe que chez lui : le texte, l'envoi, et le retrait jour par jour.
+// ============================================================
+function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,toast,msgs,setMsgs,drole,go}){
   const darfConf=["master","chefin","einsatzleiter"].includes(drole||"");
   const[selName,setSelName]=useState("");
   // n°323 : le pendant DISPO de la clé `state:conf`. `names` vient du plan,
@@ -10747,19 +10788,34 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
   // 23.09.2026 (Gate Sweep ⑤) — reprendre la confirmation d'un homme remet sa
   // semaine à « offen » : la boîte le dit, et demande le MOTIF que la porte
   // exige désormais.
-  const toggleConf=async(name)=>{const key=wKey(week.tag,name);
-    if(conf[key]){
-      const a=await frage({titel:tt("Bestätigung zurücknehmen?"),text:name,
-        details:tt("Die Woche steht danach wieder auf „offen“ — die Disposition fragt erneut nach."),
-        gefahr:true,okLabel:tt("Zurücknehmen"),
-        eingabe:{label:tt("Grund (Pflicht)"),pflicht:true}});
-      if(!a||!a.ok)return;
-      const n={...conf};delete n[key];
-      await bestaetigungRepository.zuruecknehmen(week.tag,name,a.text.trim()); // P2 : le tri-état repart à « offen »
-      setConf(n);toast(`Bestätigung von ${name} zurückgenommen`);}
-    else{setConf({...conf,[key]:new Date().toISOString()+"|whatsapp"});toast(`${name}: als bestätigt markiert (WhatsApp) ✓`);}};
-  const eins=useMemo(()=>weekEinsaetze(week).filter(e=>e.wirk.zaehlt),[week]);
-  const names=[...new Set(eins.map(e=>e.name))].sort();
+  // 07.10.2026 — LA POSE EST PARTIE, LA REPRISE EST RESTÉE.
+  // Poser « ✓ bestätigt » d'ici écrivait la clé v1 toute seule : pas de motif,
+  // pas de canal (§3.4 en nomme quatre), pas de `stellvertretend`, pas de file
+  // de validation. Le MÊME geste existe chez les Bestätigungen, complet, sous
+  // le nom « Rückmeldung erfassen » — et c'est lui qui alimente la Personalakte.
+  // La REPRISE, elle, n'existe qu'ici : elle reste, avec son motif obligatoire.
+  const rueckName=async(name)=>{const key=wKey(week.tag,name);
+    // La garde lisait `conf` seul : un homme vert par le TRI-ÉTAT (il a
+    // répondu jour par jour, sans entrée v1) ne pouvait pas être repris —
+    // le bouton ne faisait rien, en silence. `zuruecknehmen` efface les deux
+    // magasins ; c'est donc lui qui décide, pas la clé v1.
+    const a=await frage({titel:tt("Bestätigung zurücknehmen?"),text:name,
+      details:tt("Die Woche steht danach wieder auf „offen“ — die Disposition fragt erneut nach."),
+      gefahr:true,okLabel:tt("Zurücknehmen"),
+      eingabe:{label:tt("Grund (Pflicht)"),pflicht:true}});
+    if(!a||!a.ok)return;
+    const n={...conf};delete n[key];
+    await bestaetigungRepository.zuruecknehmen(week.tag,name,a.text.trim()); // P2 : le tri-état repart à « offen »
+    setConf(n);best.refresh(); // la pastille lit le tri-état : sans ça elle reste verte
+    toast(`Bestätigung von ${name} zurückgenommen`);};
+  // `geplanteSchicht` (n°190) : CE QUI EST PRÉVU, confirmé ou non. Lire
+  // `wirk.zaehlt` ici revenait à n'écrire qu'à ceux qui avaient déjà répondu.
+  const eins=useMemo(()=>weekEinsaetze(week).filter(geplanteSchicht),[week]);
+  // n°321/345 : le fabricant unique de la liste des destinataires — le même
+  // que celui du TXT et du bloc « alle Texte », dédoublonné par
+  // `namensSchluessel`, pour qu'une graphie divergente ne fasse pas deux
+  // messages identiques vers le même téléphone.
+  const names=useMemo(()=>planEmpfaenger(eins),[eins]);
   // n°322 : le TÉLÉPHONE se perdait sur une espace — le lien WhatsApp partait
   // vide et le plan de la semaine n'atteignait jamais l'homme.
   const telOf=(n)=>maByName(data.stammdaten,n)?.tel||"";
@@ -10773,30 +10829,37 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
     if(!await frage({titel:tt("Einsatzplan an alle Eingeplanten senden?"),gefahr:false,
       text:`${names.length} ${tt("eingeplante Mitarbeiter erhalten eine App-Mitteilung.")}`,
       details:names.join(", "),okLabel:tt("Senden")}))return;
-    const now=new Date().toISOString();const add=[];
-    names.forEach(n=>{const m=maByName(data.stammdaten,n);if(!m)return;
+    const now=new Date().toISOString();const add=[];const ohneStamm=[];
+    names.forEach(n=>{const m=maByName(data.stammdaten,n);if(!m){ohneStamm.push(n);return;}
       add.push({id:uid(),maId:m.id,name:n,from:"dispo",topic:"allgemein",
-        text:planNachricht(n,week,eins,wi,hinweise,data.stammdaten),ts:now,rd:true,rm:false});});
+        // Le plan part dans la langue de la FICHE, comme la relance du board.
+        text:planNachricht(n,week,eins,wi,hinweise,data.stammdaten,{sprache:m.sprache||""}),
+        ts:now,rd:true,rm:false});});
+    if(!add.length){toast(`${tt("Niemand angesprochen")} · 📵 ${ohneStamm.join(", ")} — ${tt("Keine Kontaktdaten hinterlegt")}`,"err");return;}
     setMsgs([...(msgs||[]),...add]);
-    toast(`Plan an ${add.length} Mitarbeiter gesendet (In-App-Mitteilung)`);};
-  const unbest=names.filter(n=>!conf[wKey(week.tag,n)]);
-  const nachfass=async()=>{if(!unbest.length)return;
-    if(!await frage({titel:tt("Unbestätigte erinnern?"),gefahr:false,
-      text:`${unbest.length} ${tt("Mitarbeiter erhalten eine Erinnerung per App-Mitteilung.")}`,
-      details:unbest.join(", "),okLabel:tt("Erinnern")}))return;
-    const now=new Date().toISOString();const add=[];
-    unbest.forEach(n=>{const m=maByName(data.stammdaten,n);if(!m)return;
-      add.push({id:uid(),maId:m.id,name:n,from:"dispo",topic:"allgemein",
-        text:"⏰ "+ttFor(m.sprache||"de","Wochenplan bestätigen")+" · "+week.tag,ts:now,rd:true,rm:false});});
-    setMsgs([...(msgs||[]),...add]);toast(`Erinnerung an ${add.length} MA gesendet`);};
+    // ============================================================
+    //  07.10.2026 — L'ENVOI IN-APP NE DÉMARRAIT AUCUN DÉLAI.
+    //  `state:wa` est la date d'envoi du plan : c'est d'elle que le board des
+    //  Bestätigungen tire « Plan gesendet vor 3 h », la deadline de 24 h et le
+    //  « überfällig » qui commande l'escalade (`rueck.js`, BESTAETIGUNG_FRIST_H).
+    //  Seul le clic sur le lien wa.me la posait. Un plan envoyé à vingt-quatre
+    //  hommes par Mitteilung laissait donc le board afficher, pour chacun,
+    //  « 📤 Plan noch nicht gesendet » — et aucune horloge ne partait.
+    // ============================================================
+    const ws={...waState};add.forEach(a=>{ws[wKey(week.tag,a.name)]=now;});setWaState(ws);
+    toast(`Plan an ${add.length} Mitarbeiter gesendet (In-App-Mitteilung)`
+      +(ohneStamm.length?` · 📵 ${ohneStamm.join(", ")} — ${tt("Keine Kontaktdaten hinterlegt")}`:""));};
   const cur=names.includes(selName)?selName:(names[0]||"");
-  const curMsg=cur?planNachricht(cur,week,eins,wi,hinweise,data.stammdaten):"";
+  // La bulle montre CE QUI PART, donc dans la langue de la fiche : c'est le
+  // même texte que le lien wa.me emporte, pas une traduction d'écran.
+  const curMsg=cur?planNachricht(cur,week,eins,wi,hinweise,data.stammdaten,{sprache:spracheVon(data.stammdaten,cur)}):"";
   const curTel=telOf(cur);const curKey=wKey(week.tag,cur); // n°345 : le fabricant unique
-  const curSent=!!waState[curKey];const curOk=!!conf[curKey];
+  const curSent=!!waState[curKey];
   // n°270 : le compteur de l ecran doit dire le MEME nombre que l apercu du
   // message qu il affiche a cote — sinon la meme page annonce « 2 Einsatze »
   // au-dessus d un texte qui en annonce 1 et un Ausfall.
-  const curCount=eins.filter(e=>e.name===cur&&findetStatt(e)).length;
+  // n°320 : et il le dit sous l'autorité des noms, pas à l'octet près.
+  const curCount=eins.filter(e=>gleicherName(e.name,cur)&&findetStatt(e)).length;
   // ============================================================
   //  04.09.2026 — S03, 16:43 : « la maison retire la confirmation des quatre
   //  Einsätze du jeudi, ET DE CEUX-LÀ SEULEMENT ».
@@ -10819,7 +10882,11 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
   const best=useBestaetigung(week,cur);
   // La surcharge de la maison est LUE (S38 : quatre écrans l'ignoraient).
   const darfBest=darfSchreiben("bestaetigung",drole||"",(data&&data.stammdaten&&data.stammdaten.schreibrechte)||null);
-  const tagesZeilen=eins.filter(e=>e.name===cur&&e.wirk.zaehlt)
+  // 07.10.2026 — le volet montre l'état de CHAQUE jour prévu, pas seulement
+  // des jours déjà confirmés : `wirk.zaehlt` les cachait justement tant qu'ils
+  // étaient « offen », donc la seule ligne visible était celle qu'on n'avait
+  // plus rien à demander. Le bouton, lui, reste réservé à « bestätigt ».
+  const tagesZeilen=eins.filter(e=>gleicherName(e.name,cur))
     .map(e=>({e,schichtKey:bstKey(e),tag:e.tag,st:(best.statusVon(e)||{}).st||"offen"}))
     .sort((a,b)=>a.tag-b.tag);
   const tagRuecknahme=async(z)=>{
@@ -10847,11 +10914,43 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
     }catch(e){toast(schreibFehlerText(e),"err");}
   };
   const nSent=names.filter(n=>waState[wKey(week.tag,n)]).length;
-  const nOk=names.filter(n=>conf[wKey(week.tag,n)]).length;
+  const nOk=names.filter(istGruen).length;
+  // Ceux dont on attend encore une réponse — le MÊME compte que le bouton
+  // « Alle erinnern » du board : un refus ne se relance pas, il se remplace.
+  const unbest=names.filter(n=>zustandVon(n).offen>0);
+  // ============================================================
+  //  07.10.2026 — TROISIÈME DÉSACCORD DE CHIFFRE ENTRE LES DEUX ÉCRANS.
+  //
+  //  Mesuré à l'écran après la correction de la population : WhatsApp disait
+  //  CINQ hommes « offen », le board « WER HAT NICHT BESTÄTIGT (4) ». Les deux
+  //  listes étaient enfin les mêmes, mais pas leur JUGE : la pastille d'ici
+  //  lisait `conf` — la projection v1, posée pour une SEMAINE ENTIÈRE — tandis
+  //  que le board lit le tri-état, posé par SCHICHT. Un homme qui a répondu à
+  //  chacun de ses jours sort du board et restait « offen » ici : la
+  //  Disposition croyait devoir relancer quelqu'un qui avait déjà tout dit.
+  //
+  //  La clé v1 garde son rôle d'écriture (`rueckName` la retire, et la porte
+  //  de la paie la lit) ; ce qui s'AFFICHE vient désormais du même juge que
+  //  le board, `best.statusMap`, pour qu'un seul nombre circule.
+  // ============================================================
+  const zustandVon=(n)=>{
+    let offen=0,ok=0,ab=0;
+    eins.filter(e=>gleicherName(e.name,n)).forEach(e=>{
+      const st=(best.statusMap.get(e.id)||{st:"offen"}).st;
+      if(st==="bestaetigt")ok++;else if(st==="abgelehnt")ab++;else offen++;});
+    return{offen,ok,ab,alle:offen+ok+ab};};
+  const istGruen=(n)=>{const z=zustandVon(n);return z.alle>0&&z.offen===0&&z.ab===0;};
+  const curOk=cur?istGruen(cur):false;
   return(<div className="wax">
     <div className="wax-bar no-print">
       {darfConf&&<button className="btn-dark" onClick={sendAll}>📨 <span>{tt("Plan an alle senden")}</span></button>}
-      {darfConf&&unbest.length>0&&<button className="btn-ghost" onClick={nachfass}>⏰ <span>{tt("Unbestätigte erinnern (")}{unbest.length})</span></button>}
+      {/* 07.10.2026 — LA RELANCE A UN SEUL ÉCRAN. Celle d'ici n'inscrivait
+          aucune Erinnerung : le cran d'escalade restait à 1 pour toujours et
+          le texte envoyé tenait en six mots. Le bouton MÈNE désormais à
+          l'écran qui relance pour de bon (deadline, Stufe, texte complet). */}
+      {darfConf&&unbest.length>0&&go&&<button className="btn-ghost"
+        title={tt("Erinnerungen, Rückmeldungen und Validierung — alles auf einem Schirm.")}
+        onClick={()=>go("unbest")}>⏰ <span>{tt("Unbestätigte erinnern (")}{unbest.length})</span></button>}
       <button className="btn-ghost" onClick={()=>copy(allText)}>{tt("Alle Texte kopieren")}</button>
       <button className="btn-ghost" onClick={()=>downloadText("whatsapp_kw.txt",allText)}>TXT</button>
       <div className="wax-prog">
@@ -10860,12 +10959,18 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
     </div>
     {names.length?<div className="wax-grid">
       <div className="wax-list">
-        {names.map(n=>{const sent=!!waState[wKey(week.tag,n)];const ok=!!conf[wKey(week.tag,n)];const cnt=eins.filter(e=>e.name===n&&findetStatt(e)).length;
+        {names.map(n=>{const sent=!!waState[wKey(week.tag,n)];const z=zustandVon(n);const ok=z.alle>0&&z.offen===0&&z.ab===0;
+          const cnt=eins.filter(e=>gleicherName(e.name,n)&&findetStatt(e)).length;
           return(<button key={n} className={"wax-row"+(n===cur?" on":"")} onClick={()=>setSelName(n)}>
-            <span className={"wax-dot"+(ok?" ok":sent?" sent":"")}/>
+            <span className={"wax-dot"+(ok?" ok":z.ab?" ab":sent?" sent":"")}/>
             <span className="wax-rn">{n}</span>
             <span className="wax-rc">{cnt}</span>
-            {ok?<span className="wax-tag ok">{tt("✓ best.")}</span>:sent?<span className="wax-tag sent">{tt("gesendet")}</span>:<span className="wax-tag off">{tt("offen")}</span>}
+            {/* Le jeton dit l'ÉTAT DES RÉPONSES, pas celui de l'envoi : un
+                refus est le cas le plus urgent du board, il ne doit pas se
+                lire « gesendet » ici. */}
+            {ok?<span className="wax-tag ok">{tt("✓ best.")}</span>
+              :z.ab?<span className="wax-tag off">{z.ab} {tt("abgelehnt")}</span>
+              :<span className="wax-tag off">{z.offen} {tt("offen")}</span>}
           </button>);})}
       </div>
       <div className="wax-detail">
@@ -10873,7 +10978,12 @@ function WhatsAppExport({data,week,wi,hinweise,conf,setConf,waState,setWaState,t
           <div><div className="wax-dname">{cur}{curOk&&<span className="conf-badge">{tt("✓ bestätigt")}</span>}{curSent&&!curOk&&<span className="wax-sentchip">{tt("✓ gesendet")}</span>}</div>
             <div className="wax-dmeta">{curCount} {tt("Einsätze ·")} {curTel?"+"+curTel:tt("kein Telefon")}</div></div>
           <div className="wax-dbtns no-print">
-            {darfConf&&<button className="btn-ghost sm" title={tt("Bestätigung kam per WhatsApp / Telefon? Hier manuell setzen.")} onClick={()=>toggleConf(cur)}>{curOk?tt("↩ zurücknehmen"):tt("✓ bestätigt")}</button>}
+            {/* La POSE est partie chez les Bestätigungen (motif, canal,
+                procuration, validation) ; la REPRISE n'existe qu'ici. */}
+            {darfConf&&curOk&&<button className="btn-ghost sm" onClick={()=>rueckName(cur)}>{tt("↩ zurücknehmen")}</button>}
+            {darfConf&&!curOk&&go&&<button className="btn-ghost sm"
+              title={tt("Bestätigung kam per WhatsApp / Telefon? Hier manuell setzen.")}
+              onClick={()=>go("unbest")}>💬 {tt("Rückmeldung erfassen")}</button>}
             <button className="btn-ghost sm" onClick={()=>copy(curMsg)}>{tt("Kopieren")}</button>
             <a className="btn-wa" href={waLink(curTel,curMsg)} target="_blank" rel="noreferrer" onClick={()=>setWaState({...waState,[curKey]:new Date().toISOString()})}>{I.send}<span>WhatsApp</span></a></div>
         </div>

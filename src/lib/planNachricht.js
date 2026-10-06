@@ -13,7 +13,7 @@
 //  caractère) pour pouvoir être testée.
 // ============================================================
 import { DAYS, dayDate, revDate, isoWeek } from "./dates.js";
-import { fmtH, gleicherName } from "./format.js";
+import { fmtH, gleicherName, namensSchluessel } from "./format.js";
 import { maByName } from "./lohn.js";
 // DÉFAUT n°270 : la question « cette Schicht a-t-elle encore lieu ? » a UN
 // seul juge dans cette application — `niemandVorOrt` — et neuf modules le
@@ -25,7 +25,7 @@ import { sakraOf, niemandVorOrt } from "./woche.js";
 // ne doit porter le lien qu'UNE fois, sur sa propre ligne, et jamais encodé
 // dans une autre URL.
 import { treffpunktTeile, treffpunktRoute } from "./treffpunkt.js";
-import { tt } from "../i18n.js";
+import { tt, ttFor } from "../i18n.js";
 
 const telAnhang = (sd, n) => {
   const tm = maByName(sd, n);
@@ -58,9 +58,32 @@ const telAnhang = (sd, n) => {
 /** Cette Schicht a-t-elle lieu ? Un seul juge : `niemandVorOrt` (n°270). */
 export const findetStatt = (e) => !!e && !niemandVorOrt(e.status);
 
+// ============================================================
+//  06.10.2026 — LE MESSAGE PARLE LA LANGUE DE CELUI QUI LE LIT.
+//
+//  `tt` rend la langue de l'ÉCRAN, donc celle de la Disposition. Le document
+//  part pourtant sur le téléphone du Mitarbeiter, dont la fiche porte une
+//  langue (`sd.mitarbeiter[].sprache`) que la relance in-app du board lit
+//  déjà (`ttFor(m.sprache || "de", …)`). Les deux lecteurs ne sont pas le
+//  même homme. Quand la langue du destinataire est connue, c'est elle qui
+//  commande ; sinon rien ne change, on garde `tt`.
+// ============================================================
+const macheT = (sprache) => (sprache ? (s) => ttFor(sprache, s) : tt);
+/** La langue de la fiche du destinataire, « » si elle n'est pas renseignée. */
+export const spracheVon = (sd, name) => (maByName(sd, name) || {}).sprache || "";
+/** « 05.10. » — la date d'un jour de la semaine, telle que le message l'écrit. */
+export function tagDatum(monday, d) {
+  const dd = dayDate(monday, d);
+  return dd ? `${String(dd.getDate()).padStart(2, "0")}.${String(dd.getMonth() + 1).padStart(2, "0")}.` : "";
+}
+
 /** Message complet du plan hebdomadaire d'UN Mitarbeiter.
- *  `eins` = weekEinsaetze(week) ; `wi` = index de la semaine (clé des Hinweise). */
-export function planNachricht(name, week, eins, wi, hinweise, sd) {
+ *  `eins` = weekEinsaetze(week) ; `wi` = index de la semaine (clé des Hinweise).
+ *  `opts` : `sprache` (langue du destinataire), `kopf` et `fuss` (l'en-tête et
+ *  la dernière ligne — la RELANCE réemploie le même corps avec les siens ;
+ *  deux fabricants de ce texte, c'est deux documents qui divergent). */
+export function planNachricht(name, week, eins, wi, hinweise, sd, opts = {}) {
+  const T = macheT(opts.sprache);
   const m = revDate(week.monday);
   const kw = m ? isoWeek(m) : "?";
   // n°320 : le document que le salarié reçoit sur son téléphone. Une espace
@@ -71,26 +94,26 @@ export function planNachricht(name, week, eins, wi, hinweise, sd) {
   const echte = mine.filter(findetStatt);
   const ausfaelle = mine.filter((e) => !findetStatt(e));
   const totalH = fmtH(echte.reduce((s, e) => s + e.net, 0));
-  let msg = `*JOSAN-BAHNBETRIEB · Einsatzplan KW ${String(kw).padStart(2, "0")}*\n_${week.tag}_\n*Mitarbeiter:* ${name}\n\n`;
+  let msg = opts.kopf != null ? opts.kopf
+    : `*JOSAN-BAHNBETRIEB · Einsatzplan KW ${String(kw).padStart(2, "0")}*\n_${week.tag}_\n*Mitarbeiter:* ${name}\n\n`;
   msg += `*Deine Woche im Überblick:* ${echte.length} Einsätze · ${totalH} h netto`;
-  msg += ausfaelle.length ? ` · ${ausfaelle.length}× ${tt("Ausfall")}\n\n` : "\n\n";
+  msg += ausfaelle.length ? ` · ${ausfaelle.length}× ${T("Ausfall")}\n\n` : "\n\n";
   for (let d = 0; d < 7; d++) {
     const dayE = mine.filter((e) => e.tag === d);
     if (!dayE.length) continue;
-    const dd = dayDate(week.monday, d);
-    const dl = dd ? `${String(dd.getDate()).padStart(2, "0")}.${String(dd.getMonth() + 1).padStart(2, "0")}.` : "";
+    const dl = tagDatum(week.monday, d);
     dayE.forEach((e, i) => {
       const blk = week.blocks[e.block] || {};
-      const kopf = `*${tt(DAYS[d])}, ${dl}*${dayE.length > 1 ? ` (Einsatz ${i + 1})` : ""}`;
+      const kopf = `*${T(DAYS[d])}, ${dl}*${dayE.length > 1 ? ` (Einsatz ${i + 1})` : ""}`;
       // n°270 : personne ne va sur le chantier — donc AUCUNE consigne. Pas
       // d'horaire, pas de Treffpunkt, pas de route, pas d'équipe à coordonner,
       // pas de matériel à emporter. Le jour est nommé, avec son statut, et il
       // s'arrête là.
       if (!findetStatt(e)) {
         msg += [kopf,
-          `🚫 ${tt("Fällt aus")} — ${tt((e.wirk && e.wirk.label) || e.status || "Ausfall")}`,
+          `🚫 ${T("Fällt aus")} — ${T((e.wirk && e.wirk.label) || e.status || "Ausfall")}`,
           `🏗 ${e.baustelle}`,
-          `ℹ️ ${tt("Bitte nicht anreisen.")}`].join("\n") + "\n\n";
+          `ℹ️ ${T("Bitte nicht anreisen.")}`].join("\n") + "\n\n";
         return;
       }
       const L = [kopf,
@@ -122,17 +145,81 @@ export function planNachricht(name, week, eins, wi, hinweise, sd) {
       if (e.kritisch) L.push("⚠️ KRITISCHER EINSATZ — besondere Vorsicht!");
       const hw = hinweise && hinweise[`${wi}_${e.block}`];
       if (hw) L.push(`⚑ Hinweis: ${hw}`);
+      // 06.10.2026 — LE JOUR DIT S'IL ATTEND ENCORE UNE RÉPONSE.
+      // Le pied du message demande une confirmation pour la semaine ENTIÈRE,
+      // depuis toujours. Mais le Wortlaut du 24.07 veut que le Mitarbeiter
+      // accepte « de facon individeul », et le tri-état le permet déjà : trois
+      // jours confirmés, deux en attente, c'est l'état normal du jeudi. Le
+      // document ne nommait pas lesquels — il redemandait tout, ou rien.
+      // `unbestaetigt` est posé par la porte (`weekEinsaetze`), une seule fois,
+      // pour toute la maison : on le LIT, on ne le recalcule pas.
+      if (e.unbestaetigt) L.push(`❗ ${T("Noch nicht bestätigt")}`);
       msg += L.join("\n") + "\n\n";
     });
   }
-  msg += "Bitte kurz in der App bestätigen. Danke!\n\nJosan-Bahnbetrieb · Disposition";
+  msg += opts.fuss != null ? opts.fuss
+    : `${T("Bitte kurz in der App bestätigen. Danke!")}\n\nJosan-Bahnbetrieb · Disposition`;
   return msg;
 }
 
+// ============================================================
+//  06.10.2026 — LA RELANCE EST LE MÊME DOCUMENT, PAS UN RÉSUMÉ.
+//
+//  Mesuré à l'écran (KW 41, board « Wer hat nicht bestätigt ») : la relance
+//  partait avec « • Mo 07:00-15:00 · Bf Offenbach Main » — le jour, l'heure,
+//  le chantier, et RIEN d'autre. Pas de Treffpunkt, pas de route, pas
+//  d'Ansprechpartner, pas de Sakra, pas d'équipe, pas de matériel, pas de
+//  Hinweis. L'homme qu'on relance est précisément celui qui n'a pas encore
+//  lu son plan : lui réécrire une ligne par jour, c'est lui demander de
+//  confirmer un travail qu'on vient de lui cacher.
+//
+//  La relance réemploie donc le CORPS du plan — le même fabricant, à la
+//  virgule près — et n'en change que l'en-tête (ce qu'on attend, et depuis
+//  quel cran d'escalade) et la dernière ligne.
+// ============================================================
+/** Relance d'UN Mitarbeiter : l'en-tête du rappel + son plan COMPLET.
+ *  `wartend` = les Einsätze encore sans réponse (offen/pendeln/geändert). */
+export function planErinnerung({ name, week, eins, wi, hinweise, sd, wartend = [], stufe = 1, sprache = "" }) {
+  const T = macheT(sprache);
+  const m = revDate(week.monday);
+  const kw = m ? isoWeek(m) : "?";
+  const liste = [...wartend].sort((a, b) => a.tag - b.tag)
+    .map((e) => `• ${T(DAYS[e.tag])}, ${tagDatum(week.monday, e.tag)} · ${e.uhrzeit || "?"} · ${e.baustelle || ""}`)
+    .join("\n");
+  let kopf = `⏰ *${T("Erinnerung")} · JOSAN-BAHNBETRIEB · Einsatzplan KW ${String(kw).padStart(2, "0")}*\n`
+    + `_${week.tag}_\n*Mitarbeiter:* ${name}\n\n`;
+  if (liste) kopf += `*${T("Wochenplan bestätigen")}* (${wartend.length} ${T("offen")}):\n${liste}\n\n`;
+  // Le troisième cran n'est pas un quatrième rappel : c'est le moment où
+  // l'Einsatzleitung cherche un remplaçant. Le dire ici évite que l'homme
+  // l'apprenne en voyant sa Schicht partir à quelqu'un d'autre.
+  if (stufe >= 3) kopf += `❗ ${T("Eskalation Teamleitung")}\n\n`;
+  return planNachricht(name, week, eins, wi, hinweise, sd, { sprache, kopf,
+    // La phrase du pied est CELLE DU PLAN, pas une tournure neuve : elle vit
+    // déjà dans les cinq langues, et le même geste s'y demande partout du
+    // même mot (sans quoi la relance serait allemande pour cinq sixièmes
+    // de la maison).
+    fuss: `${T("Bitte kurz in der App bestätigen. Danke!")}\n\nJosan-Bahnbetrieb · Disposition` });
+}
+
 /** Les Mitarbeiter à qui un message doit partir : ceux qui ont un Einsatz.
- *  Quelqu'un sans Schicht ne doit recevoir aucun plan. */
+ *  Quelqu'un sans Schicht ne doit recevoir aucun plan.
+ *
+ *  06.10.2026 — n°321 / n°345, TROISIÈME SITE. Le `Set` indexait le nom BRUT,
+ *  là où le corps du message rapproche les noms (`gleicherName`) et où le
+ *  board des non confirmés les indexe par `namensSchluessel`. « Hans Müller »
+ *  et « hans müller » sont le MÊME homme depuis le Wortlaut 169 : ici ils
+ *  faisaient deux destinataires, donc deux messages IDENTIQUES (chacun étant
+ *  bâti avec `gleicherName`) envoyés au même téléphone, et deux lignes dans le
+ *  TXT. On normalise ce qui sert à retrouver, jamais ce qui se montre : le nom
+ *  rendu reste celui de la première cellule vue. */
 export function planEmpfaenger(eins) {
-  return [...new Set((eins || []).map((e) => e.name).filter(Boolean))].sort((a, b) => a.localeCompare(b, "de"));
+  const gesehen = new Map();
+  for (const e of eins || []) {
+    if (!e || !e.name) continue;
+    const k = namensSchluessel(e.name);
+    if (!gesehen.has(k)) gesehen.set(k, e.name);
+  }
+  return [...gesehen.values()].sort((a, b) => a.localeCompare(b, "de"));
 }
 
 /** Le bloc TXT « tous les textes » : un message par destinataire, séparés.
@@ -140,6 +227,9 @@ export function planEmpfaenger(eins) {
 export const PLAN_TRENNER = "\n\n=========================\n\n";
 export function planNachrichtenAlle(week, eins, wi, hinweise, sd) {
   return planEmpfaenger(eins)
-    .map((n) => planNachricht(n, week, eins, wi, hinweise, sd))
+    // Ce bloc est fait pour être COLLÉ dans WhatsApp, un message par homme :
+    // chacun est donc écrit dans la langue de SA fiche, comme s'il partait
+    // seul. Sans la fiche, rien ne change — `spracheVon` rend « ».
+    .map((n) => planNachricht(n, week, eins, wi, hinweise, sd, { sprache: spracheVon(sd, n) }))
     .join(PLAN_TRENNER);
 }

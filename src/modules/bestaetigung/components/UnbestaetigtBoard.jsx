@@ -12,16 +12,20 @@
 //      planungs_fall documenté, volet 3).
 //   3. Planungs-Fälle de la semaine (miroir KV de la table P1).
 // ============================================================
-import { useState } from "react";
-import { tt, ttFor, activeLocale } from "../../../i18n.js";
+import { useMemo, useState } from "react";
+import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { waLink, uid, gleicherName } from "../../../lib/format.js";
 import { maByName } from "../../../lib/lohn.js";
 // S38 (05.09.2026) : `schreibRollen` — pour NOMMER qui détient le domaine
 // dans le message de refus, au lieu de laisser deviner ce qu'il aurait fallu être.
 import { DROLE_LABEL, schreibRollen } from "../../../lib/roles.js";
-import { weekEinsaetze } from "../../../lib/woche.js";
+import { weekEinsaetze, geplanteSchicht } from "../../../lib/woche.js";
 import { dayDate } from "../../../lib/dates.js";
+// 07.10.2026 — LE MÊME FABRICANT QUE L'ÉCRAN D'ENVOI. La relance écrivait son
+// propre texte : jour, heure, chantier, et rien d'autre. Or celui qu'on relance
+// est précisément celui qui n'a pas encore lu son plan.
+import { planErinnerung, spracheVon } from "../../../lib/planNachricht.js";
 // n°159 — « un rôle n'est jamais un auteur » : la garde de la maison, et
 // l'acteur de session que chaque login / changement de profil déclare.
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
@@ -69,7 +73,7 @@ const stundenBisNaechste = (z, monday) => {
 const RELANCE_FARBE = { ersatz: "rot", el_alarm: "rot", prioritaer: "orange",
   einfach: "grau", keine: "gruen" };
 
-export default function UnbestaetigtBoard({ week, data, drole, schreibRechte = null, waState, conf, setConf, msgs, setMsgs, toast }) {
+export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, drole, schreibRechte = null, waState, conf, setConf, msgs, setMsgs, toast }) {
   const ub = useUnbestaetigt(week, { waState });
   const [erfassenFuer, setErfassenFuer] = useState(null); // nom du MA (panneau inline)
   const [grund, setGrund] = useState("");
@@ -129,6 +133,11 @@ export default function UnbestaetigtBoard({ week, data, drole, schreibRechte = n
   // ------------------------------------------------------------
   const wer = akteurPerson(verlaufAkteur()) || DROLE_LABEL[drole] || "Disposition";
   const sd = data.stammdaten;
+  // Un seul balayage de la semaine pour les liens wa.me que le rendu fabrique :
+  // `href={waLink(tel, erinnerText(z))}` est évalué LIGNE PAR LIGNE. Le hook
+  // vit au-dessus du `if (!week) return null` — un hook derrière un retour
+  // conditionnel change d'ordre entre deux rendus.
+  const planEins = useMemo(() => weekEinsaetze(week).filter(geplanteSchicht), [week]);
   // quelqu'un qui n'est pas déjà attendu ailleurs ce jour-là ; sans cette
   // condition on proposerait de déshabiller un chantier pour vêtir l'autre.
   const ersatzFuer = (z) => {
@@ -161,11 +170,26 @@ export default function UnbestaetigtBoard({ week, data, drole, schreibRechte = n
 
   // ---- 1) Relance groupée : Mitteilung in-app (comme le nachfass legacy)
   //      + Erinnerung horodatée (stufe) + liens wa.me pré-remplis.
-  const erinnerText = (z) => {
-    const liste = [...z.offen, ...z.pendeln, ...z.geaendert].sort((a, b) => a.tag - b.tag)
-      .map((e) => `• ${schichtLabel(e)}`).join("\n");
-    return `⏰ *Erinnerung — Einsatzplan ${week.tag}*\n\nHallo ${z.name}, bitte bestätige deinen Wochenplan (${z.wartend} offen):\n${liste}\n\nBitte kurz in der App bestätigen oder hier antworten. Danke!\nJosan-Bahnbetrieb · Disposition`;
-  };
+  // ------------------------------------------------------------
+  //  07.10.2026 — LA RELANCE PORTE LE PLAN, PAS SON INDEX.
+  //
+  //  Mesuré à l'écran (KW 41) : le message partait avec
+  //      « • Mo 07:00-15:00 · Bf Offenbach Main »
+  //  et rien de plus. Ni Treffpunkt, ni route, ni Ansprechpartner, ni Sakra,
+  //  ni équipe, ni matériel, ni Hinweis — c'est-à-dire tout ce que
+  //  `planNachricht` écrit depuis le n°64 et que le premier envoi, lui,
+  //  emporte. On demandait donc à l'homme de confirmer un travail dont on
+  //  venait de lui retirer la description.
+  //
+  //  Le texte vient désormais du MÊME fabricant que l'écran d'envoi
+  //  (`planErinnerung` = en-tête de rappel + corps du plan), dans la langue de
+  //  SA fiche, et il NOMME les jours qui attendent encore sa réponse.
+  // ------------------------------------------------------------
+  const erinnerText = (z) => planErinnerung({
+    name: z.name, week, eins: planEins, wi, hinweise, sd,
+    wartend: [...z.offen, ...z.pendeln, ...z.geaendert],
+    stufe: z.stufe, sprache: spracheVon(sd, z.name),
+  });
   // On ne relance QUE ceux dont on attend encore une réponse. Envoyer
   // « bestätige deinen Wochenplan (0 offen) » à quelqu'un qui vient de refuser
   // avec un motif, c'est lui répondre qu'on ne l'a pas lu.
@@ -205,10 +229,14 @@ export default function UnbestaetigtBoard({ week, data, drole, schreibRechte = n
       const erreichbar = []; const ohneStamm = [];
       zuErinnern.forEach((z) => { const m = maByName(sd, z.name);
         if (m) erreichbar.push({ z, m }); else ohneStamm.push(z.name); });
+      // 07.10.2026 — LA MITTEILUNG PORTE LE MÊME DOCUMENT QUE LE WHATSAPP.
+      // Elle tenait en « ⏰ Wochenplan bestätigen · KW 41 · 5 offen » : six
+      // mots pour redemander une semaine de travail. Celui qui n'a pas de
+      // numéro ne recevait QUE cela — et c'est précisément l'homme à qui
+      // l'app est le seul canal.
       const add = erreichbar.map(({ z, m }) => ({ id: uid(), maId: m.id, name: z.name,
         from: "dispo", topic: "allgemein",
-        text: "⏰ " + ttFor(m.sprache || "de", "Wochenplan bestätigen") + " · " + week.tag +
-          ` · ${z.wartend} ` + ttFor(m.sprache || "de", "offen"), ts: now, rd: true, rm: false }));
+        text: erinnerText(z), ts: now, rd: true, rm: false }));
       //  Les deux phrases qui nomment le reste sont celles que le matériel
       //  emploie déjà pour un porteur injoignable (MaterialVerfolgung.jsx
       //  l.1034) : elles vivent dans les cinq langues, et le même écart se

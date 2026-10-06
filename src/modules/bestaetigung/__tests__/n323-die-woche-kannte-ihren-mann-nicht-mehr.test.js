@@ -423,8 +423,28 @@ describe("n°323 · SONDE — plus une seule clé `<semaine>_<personne>` brute",
   // Les sites LAISSÉS DEBOUT, gelés par une assertion POSITIVE : si l'un d'eux
   // change de forme, ce banc le dit, et le motif de l'écart se relit ici.
   it("les sites écartés le restent, et pour le motif écrit", () => {
-    // Écran WhatsApp : les deux bouts de la clé viennent de `weekEinsaetze`.
-    expect(APP).toContain("const names=[...new Set(eins.map(e=>e.name))].sort();");
+    // ------------------------------------------------------------
+    //  07.10.2026 — CE SITE N'EST PLUS ÉCARTÉ, IL EST RENTRÉ.
+    //
+    //  L'écart tenait à un raisonnement juste et à une prémisse devenue
+    //  fausse : « les deux bouts de la clé viennent de `weekEinsaetze` », donc
+    //  les deux sont `clean`és pareil. Vrai pour la CLÉ. Mais ce `Set`-là ne
+    //  fabriquait pas une clé : il fabriquait la LISTE DES DESTINATAIRES, et
+    //  le corps du message, lui, rapproche les noms (`gleicherName`). Deux
+    //  graphies d'un même homme dans deux cellules faisaient donc deux
+    //  destinataires portant chacun le MÊME texte — deux messages au même
+    //  téléphone, deux lignes dans le TXT, deux lignes à l'écran d'envoi.
+    //
+    //  Le site lit désormais `planEmpfaenger` (lib/planNachricht.js), qui
+    //  indexe par `namensSchluessel` et rend le nom de la première cellule
+    //  vue : on normalise ce qui sert à retrouver, jamais ce qui se montre.
+    // ------------------------------------------------------------
+    expect(APP, "l'écran d'envoi lit le fabricant unique des destinataires")
+      .toContain("const names=useMemo(()=>planEmpfaenger(eins),[eins]);");
+    expect(APP, "…et plus le Set de noms bruts")
+      .not.toContain("const names=[...new Set(eins.map(e=>e.name))].sort();");
+    const PLAN = readFileSync(new URL("../../../lib/planNachricht.js", import.meta.url), "utf8");
+    expect(PLAN, "`planEmpfaenger` indexe sous l'autorité").toMatch(/namensSchluessel\(e\.name\)/);
     // Clé de déduplication des Fälle : un seul fabricant.
     const REPO = readFileSync(new URL("../repository.js", import.meta.url), "utf8");
     expect(REPO.match(/`\$\{[a-z]\.tag\}\|\$\{[a-z]\.name\}\|\$\{[a-z]\.schichtKey\}`/g))
