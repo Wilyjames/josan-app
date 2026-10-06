@@ -7666,3 +7666,13 @@ Réponses de Wilfrid du 07.10.2026 aux quatre questions posées sur la clause 37
    fusionne dans v2-socle après merge-tree, et la chaîne (lint, suite, Gate
    Sweep, staging, production) se joue une seule fois pour toutes les fenêtres,
    avec les têtes que les autres annoncent.]
+
+« coordonne le travail egalement de toutes les autres fenetre que tout le travail soit fait jusqua la fin et que rien n ecrase le travail de l autre..quand une fenetre active n a plus de boulots tu partage le boulot selon ce qui reste a faire »
+
+[→ (387) CETTE FENÊTRE COORDONNE AUSSI LE TRAVAIL DE TOUTES LES AUTRES : TOUT
+   SE FAIT JUSQU'À LA FIN, RIEN N'ÉCRASE LE TRAVAIL D'UNE AUTRE, ET UNE FENÊTRE
+   ACTIVE SANS TRAVAIL REÇOIT UNE PART DE CE QUI RESTE. Reçu le 07.10.2026.
+   Règles posées aux fenêtres : chacune dans son arbre et sa branche, aucune
+   écriture non commitée dans l'arbre principal, git add par chemin explicite,
+   merge-tree avant de poser, le sha annoncé avant la fusion, une seule chaîne
+   de déploiement à la fin, tenue par cette fenêtre.]
