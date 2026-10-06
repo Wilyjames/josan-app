@@ -63,7 +63,7 @@ import { dokumentEmpfaenger } from "./dokument/teilen.js";
 // pas été lue.
 import { mappeKopf } from "./kompass.js";
 import { materialEigentum } from "../modules/material/nichterhalten.js";
-import { CHECKLISTE_VORLAGE } from "./checkliste.js";
+import { CHECKLISTE_VORLAGE, checklisteGrappen, gruppenKaesten } from "./checkliste.js";
 import { KONTROLLE_VORLAGE_ID } from "./kontrolle.js";
 import { istLnwVorlage } from "./lnwVordruck.js";
 
@@ -323,13 +323,65 @@ export function einsaetzeDesDokuments(data, dok) {
   const tage = z && Array.isArray(z.tage) ? z.tage.map(Number) : null;
   const von = isoOderLeer(z && z.von), bis = isoOderLeer(z && z.bis);
   const anr = txt(dok.anr).toUpperCase();
-  return weekEinsaetze(week).filter((e) => {
-    if (String(e.block) !== String(biText)) return false;
+  const passt = (w, e) => {
     if (anr && txt(e.anr).toUpperCase() !== anr) return false;
     if (tage) return tage.includes(e.tag);
-    const t = tagDesEinsatzes(week, e);
+    const t = tagDesEinsatzes(w, e);
     return (!von || t >= von) && (!bis || t <= bis);
-  });
+  };
+  const desKastens = () => weekEinsaetze(week).filter((e) => String(e.block) === String(biText) && passt(week, e));
+  // ============================================================
+  //  06.10.2026 — UN LN COUVRE TOUS LES KÄSTEN DE SA BAUSTELLE.
+  //
+  //  Mesuré sur la démo : le LN de Karlsruhe Gbf porte `baustelle` =
+  //  « 28.09-04.10.26|0 », mais sa grappe a DEUX Kästen, sur deux semaines.
+  //  Cette fonction ne lisait que le premier : Bertil Bornemann, Sakra (325
+  //  BÜP) de la seconde semaine, n'était ni destinataire ni compétent pour sa
+  //  zone, et le Bauüberwacher ne pouvait pas signer sur son appareil. La
+  //  porte `nachfuehren` reçoit pourtant tous les Kästen, mais ne s'en sert que
+  //  pour retrouver une chaîne : le document n'en porte qu'un.
+  //
+  //  LA RÈGLE, selon la FORME de la période, pas selon le modèle :
+  //   · une sélection de JOURS (`tage`) appartient à UNE semaine : le Kasten
+  //     seul, comme toujours ;
+  //   · une PLAGE de dates (le LN, « je Baustelle, für den gesamten
+  //     Leistungszeitraum ») : tous les Kästen de la grappe dont ce Kasten fait
+  //     partie, filtrés par la même plage et la même A-Nummer.
+  //  Une grappe introuvable rend le Kasten seul : jamais moins qu'avant.
+  // ============================================================
+  if (tage) return desKastens();
+  const kaesten = kaestenDerGrappe(data.weeks, txt(dok.baustelle));
+  if (!kaesten) return desKastens();
+  const out = [];
+  for (const { kasten, week: w } of kaesten) {
+    const bi = txt(kasten && kasten.key).split("|")[1];
+    if (!w || bi == null) continue;
+    for (const e of weekEinsaetze(w)) if (String(e.block) === String(bi) && passt(w, e)) out.push(e);
+  }
+  return out;
+}
+
+// L'index « clé de Kasten → Kästen de sa grappe », calculé UNE fois par plan.
+// La Mappe appelle `einsaetzeDesDokuments` pour chaque document à chaque
+// rendu : refaire les grappes à chaque appel coûterait un balayage du plan par
+// document, sur un téléphone. Le cache vit tant que l'objet `weeks` vit ; un
+// plan qui change est un AUTRE objet, et l'index se refait.
+const GRAPPEN_INDEX = new WeakMap();
+function kaestenDerGrappe(weeks, key) {
+  if (!Array.isArray(weeks) || !key) return null;
+  let idx = GRAPPEN_INDEX.get(weeks);
+  if (!idx) {
+    idx = new Map();
+    for (const g of checklisteGrappen({ weeks })) {
+      const ks = gruppenKaesten(weeks, g);
+      for (const x of ks) {
+        const k = x && x.kasten ? txt(x.kasten.key) : "";
+        if (k && !idx.has(k)) idx.set(k, ks);
+      }
+    }
+    GRAPPEN_INDEX.set(weeks, idx);
+  }
+  return idx.get(key) || null;
 }
 
 /** Le MOT du modèle, celui que l'homme sur la voie lit. Un modèle que la
