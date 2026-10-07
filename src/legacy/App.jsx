@@ -231,7 +231,7 @@ import { lageFuer } from "../lib/smart/lage.js";
 // 07.10.2026 · SMART v2, lot F (fenêtre WhatsApp) — la page du dossier de décision.
 import { dossierFuer } from "../lib/smart/dossier.js";
 // Clause 407, lot N1 : l'adresse de l'endroit (chemin, Retour, lien).
-import { adresseBauen, adresseLesen, adresseNormal, akteObjekt, akteSchluessel, idZurEmpreinte, wocheAusSegment, WOCHEN_SICHTEN } from "../lib/navigation/adresse.js";
+import { adresseBauen, adresseLesen, adresseNormal, akteObjekt, akteSchluessel, idZurEmpreinte, wocheAusSegment, WOCHEN_SICHTEN, maAdresseBauen, maAdresseLesen } from "../lib/navigation/adresse.js";
 import { ortAbonnieren, ortMelden, ortStand } from "../lib/navigation/ort.js";
 // Clause 407, lot N2 : le fil d'Ariane sous la barre du haut.
 import { fadenBauen, kwText } from "../lib/navigation/faden.js";
@@ -18259,6 +18259,31 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
   // change, c'est l'écran sur lequel on ARRIVE — celui qui dit ce qui se passe
   // aujourd'hui, au lieu d'une semaine entière qu'il faut parcourir.
   const[tab,setTab]=useState("heute");
+  // ============================================================
+  //  07.10.2026 · CLAUSE 407, LOT N6 — L'ONGLET DU MITARBEITER A UNE ADRESSE.
+  //  (`/ma/<onglet>`, `lib/navigation/adresse.js`.) Le téléphone est son
+  //  premier écran : sans adresse, le geste retour fermait l'app au lieu de
+  //  revenir à l'onglet d'avant. Les sept onglets ne bougent pas (n°60).
+  //  La vue EMPRUNTÉE (`viewAs`, l'Administrator qui regarde) n'écrit rien :
+  //  elle ne remplit pas l'historique de celui qui regarde (concept §5).
+  //  L'adresse du chargement est relue PENDANT le premier rendu (aucun
+  //  second rendu), et le Retour par `popstate`.
+  // ============================================================
+  const[maOrtGelesen,setMaOrtGelesen]=useState(false);
+  if(!maOrtGelesen){setMaOrtGelesen(true);
+    if(!viewAs&&typeof window!=="undefined"){const t0=maAdresseLesen(window.location.pathname);if(t0&&t0!==tab)setTab(t0);}}
+  const maOrtGeschrieben=useRef(false);
+  useEffect(()=>{if(viewAs||typeof window==="undefined"||!window.history)return;
+    const pfad=maAdresseBauen(tab);
+    try{if(window.location.pathname!==pfad){
+      const z=pfad+window.location.search;
+      if(maOrtGeschrieben.current)window.history.pushState({josanOrt:pfad},"",z);else window.history.replaceState({josanOrt:pfad},"",z);}}
+    catch{/* historique refusé : l'onglet est ouvert, cela suffit */}
+    maOrtGeschrieben.current=true;},[tab,viewAs]);
+  useEffect(()=>{if(viewAs||typeof window==="undefined")return undefined;
+    const an=(e)=>{if(e&&e.state&&e.state.kundenmodus)return;
+      const t=maAdresseLesen(window.location.pathname);if(t)setTab(t);};
+    window.addEventListener("popstate",an);return()=>window.removeEventListener("popstate",an);},[viewAs]);
   // n°303 · Wortlaut 162 — LA VUE EMPRUNTÉE REGARDE, ELLE N'AGIT PAS.
   // Une seule autorité : `roles.js#maAnsichtSchreibrecht`. Ce drapeau
   // descend dans TOUS les enfants qui écrivent ; l'affichage, lui, ne
