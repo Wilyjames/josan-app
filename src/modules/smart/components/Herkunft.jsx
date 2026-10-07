@@ -1,0 +1,109 @@
+// ============================================================
+//  « WARUM ? » — LE VOLET DE LA PROVENANCE (SMART lot I, §13).
+//
+//  07.10.2026, concept V2 §9 : « chaque chiffre a une histoire ». Un bouton
+//  discret à côté d'un nombre, et dessous, trois choses et pas une de plus :
+//  la RÈGLE qui fabrique ce nombre, les SOURCES avec ce qu'elles ont vraiment
+//  répondu, et le CALCUL étape par étape.
+//
+//  CE QU'IL NE FAIT PAS. Il ne calcule rien (`lib/smart/herkunft.js` lit déjà
+//  ce que les fonctions de la maison ont laissé), il n'invente aucune source,
+//  et il ne cache pas une source muette : une source non lue est écrite comme
+//  telle, parce que c'est précisément ce qu'on vient chercher quand on demande
+//  « pourquoi ? ».
+//
+//  SANS PROVENANCE, PAS DE BOUTON. Un « Warum ? » qui ouvre du vide est pire
+//  que pas de bouton du tout : il promet une explication qui n'existe pas.
+// ============================================================
+import { useState } from "react";
+import { tt } from "../../../i18n.js";
+import { HERKUNFT_STAND, fehlendeQuellen } from "../../../lib/smart/herkunft.js";
+
+/** Le mot de l'état, pour l'œil : mesuré, en partie, pas mesuré. */
+const STAND_WORT = Object.freeze({
+  [HERKUNFT_STAND.GEMESSEN]: "Gemessen",
+  [HERKUNFT_STAND.TEILWEISE]: "Teilweise gemessen",
+  [HERKUNFT_STAND.NICHT_GEMESSEN]: "Nicht gemessen",
+});
+
+/** Un nombre, ou le tiret de l'absence. Jamais un zéro à la place d'un vide :
+ *  « rien » et « zéro » sont deux faits différents. */
+const zahlText = (z) => (z === null || z === undefined || !Number.isFinite(Number(z)) ? "—" : String(z));
+
+export default function Herkunft({ herkunft, titel = "", onSimulation = null }) {
+  const [offen, setOffen] = useState(false);
+  if (!herkunft) return null;
+  const fehlt = fehlendeQuellen(herkunft);
+
+  return (
+    <span className="hk-wrap">
+      <button type="button" className="hk-knopf" data-anker="herkunft.knopf"
+        aria-expanded={offen} title={tt("Woher kommt diese Zahl?")}
+        onClick={() => setOffen((x) => !x)}>
+        {tt("Warum?")}
+      </button>
+
+      {offen ? (
+        <div className="hk-blatt" data-anker="herkunft.blatt">
+          <header className="hk-kopf">
+            <span className="hk-titel">{titel ? tt(titel) : tt("Woher kommt diese Zahl?")}</span>
+            <span className={`hk-stand hk-stand-${herkunft.stand}`} data-anker={`herkunft.stand-${herkunft.stand}`}>
+              {tt(STAND_WORT[herkunft.stand] || herkunft.stand)}
+            </span>
+          </header>
+
+          {herkunft.regel ? (
+            <p className="hk-regel" data-anker="herkunft.regel">{tt(herkunft.regel)}</p>
+          ) : null}
+
+          {herkunft.grund ? (
+            <p className="hk-grund" data-anker="herkunft.grund">{tt(herkunft.grund)}</p>
+          ) : null}
+
+          <section className="hk-abschnitt" data-anker="herkunft.quellen">
+            <h4 className="hk-h">{tt("Quellen")}</h4>
+            <ul className="hk-liste">
+              {herkunft.quellen.map((q, i) => (
+                <li key={`${q.name}-${i}`} className={`hk-quelle${q.gelesen === true ? "" : " hk-quelle-stumm"}`}>
+                  <span className="hk-quelle-name">{tt(q.name)}</span>
+                  <span className="hk-quelle-stand">
+                    {q.gelesen === true ? tt("gelesen") : q.gelesen === false ? tt("nicht gelesen") : tt("nicht gefragt")}
+                  </span>
+                  <span className="hk-zahl">{zahlText(q.zahl)}</span>
+                </li>
+              ))}
+            </ul>
+          </section>
+
+          {herkunft.rechnung.length ? (
+            <section className="hk-abschnitt" data-anker="herkunft.rechnung">
+              <h4 className="hk-h">{tt("Rechnung")}</h4>
+              <ul className="hk-liste">
+                {herkunft.rechnung.map((r, i) => (
+                  <li key={`${r.text}-${i}`} className="hk-schritt">
+                    <span className="hk-schritt-text">{tt(r.text)}</span>
+                    <span className="hk-zahl">{zahlText(r.zahl)}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          ) : null}
+
+          {fehlt.length ? (
+            <p className="hk-fehlt" data-anker="herkunft.fehlt">
+              {tt("Diese Zahl wäre vollständig, sobald das gelesen ist:")}{" "}
+              {fehlt.map((q) => tt(q.name)).join(", ")}
+            </p>
+          ) : null}
+
+          {typeof onSimulation === "function" ? (
+            <button type="button" className="hk-was-waere" data-anker="herkunft.simulation"
+              onClick={() => onSimulation(herkunft)}>
+              {tt("Was wäre, wenn …")}
+            </button>
+          ) : null}
+        </div>
+      ) : null}
+    </span>
+  );
+}
