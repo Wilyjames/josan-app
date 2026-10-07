@@ -439,6 +439,14 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   const vormonatBrutto = useMemo(() => (vormonat
     ? berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: vormonat, statusMap, befund }).summe.brutto
     : null), [vormonat, einsaetze, sd, konfig, ist, statusMap, befund]);
+  // 07.10.2026 · SMART v2 §7.5.6 — LA MÉMOIRE DU PRÜFASSISTENT : les deux mois
+  // d'avant, calculés par la MÊME fonction que le mois courant. Sans mois
+  // précédent (premier mois de la liste), la liste est vide et la mémoire
+  // le dit.
+  const vormonate = useMemo(() => [mi - 1, mi - 2].filter((i) => i >= 0 && monate[i]).map((i) => ({
+    monat: monate[i],
+    res: berechneLohnMonat({ einsaetze, sd, konfig, ist, monat: monate[i], statusMap, befund }),
+  })), [monate, mi, einsaetze, sd, konfig, ist, statusMap, befund]);
 
   // Cahier §12 (Bloc 4.5) : un document bloquant gèle AUSSI la libération du
   // salaire — la ligne du MA le dit en rouge, avec le nom du document.
@@ -849,7 +857,7 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
           on déroule le tableau ensuite. C'est l'ordre du travail réel. */}
       <PruefassistentPanel res={res} monat={mk} sd={sd} statusMap={statusMap}
         vorschuesse={vorschuesseOffen} kraftstoff={kraftstoffOffen}
-        vormonatBrutto={vormonatBrutto} onZiel={onZiel} />
+        vormonatBrutto={vormonatBrutto} onZiel={onZiel} vormonate={vormonate} />
       <section className="sec">
         <div className="sec-h"><span className="sec-n">€</span>
           <span className="sec-t">{tt("LOHN-MONAT — AUTOMATISCH")}</span>
