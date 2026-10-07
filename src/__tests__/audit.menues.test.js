@@ -125,9 +125,14 @@ describe("(d) les cloisonnements décidés tiennent", () => {
   // la Lohnbuchhaltung ne fait ni l'un ni l'autre — elle PAIE, et le constat
   // de Durchführung commande la paie. C'est une quatrième raison d'être là,
   // et le Prüfassistent l'y envoie explicitement (règle ①).
-  it("la Durchführung est réservée à ceux qui planifient, surveillent ou paient", () => {
+  // 07.10.2026 · lots Q1 à Q3 du concept Qualitätsmanagement (ca84268c, clauses
+  // 286 et 287) : le Qualitätsmanagement LIT la Durchführung (le constat est
+  // l'une des sept origines d'une non-conformité) et ne l'écrit pas ; la
+  // matrice d'écriture ne le nomme pas sur ce domaine. Sixième profil, en
+  // lecture.
+  it("la Durchführung est réservée à ceux qui planifient, surveillent, paient ou contrôlent la qualité", () => {
     const mit = PROFILE.filter((d) => (DISPO_ALLOW[d] || []).includes("durchfuehrung"));
-    expect(mit.sort()).toEqual(["chefin", "einsatzleiter", "lohn", "master", "teamleiter"]);
+    expect(mit.sort()).toEqual(["chefin", "einsatzleiter", "lohn", "master", "qm", "teamleiter"]);
   });
 
   it("chaque profil garde le socle commun (plan + son compte)", () => {
