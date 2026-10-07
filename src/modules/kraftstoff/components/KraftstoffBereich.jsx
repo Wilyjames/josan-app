@@ -10,6 +10,8 @@ import { tt } from "../../../i18n.js";
 import { MA_ANSICHT_SPERRWORT } from "../../../lib/roles.js";
 import KraftstoffAnfrage from "./KraftstoffAnfrage.jsx";
 import MeineAnfragen from "./MeineAnfragen.jsx";
+// Clause 419 ⑤ : la ligne du Mitarbeiter (estimation, decaisse, reste, hors planning).
+import VerbrauchMeineWoche from "./VerbrauchMeineWoche.jsx";
 
 //  `nurLesen` (n°303 · Wortlaut 162) — la vue empruntée REGARDE. « Meine
 //  Anfragen » reste ouverte (② l'affichage reste : son solde, ses demandes,
@@ -23,11 +25,12 @@ export default function KraftstoffBereich({ me, name, sd, toast, onZurueck, onZu
         {onZurueck && <button className="linkbtn" onClick={onZurueck}>‹ {tt("Zurück zu den Anträgen")}</button>}
       </div>
       <div className="seg2 wide no-print">
-        <button className={seg === "liste" ? "on" : ""} onClick={() => setSeg("liste")}>⛽ {tt("Meine Anfragen")}</button>
-        <button className={seg === "neu" ? "on" : ""} disabled={nurLesen}
+        <button className={seg === "liste" ? "on" : ""} data-anker="kraftstoff.meine-anfragen" onClick={() => setSeg("liste")}>⛽ {tt("Meine Anfragen")}</button>
+        <button className={seg === "neu" ? "on" : ""} data-anker="kraftstoff.neue-anfrage" disabled={nurLesen}
           title={nurLesen ? tt(MA_ANSICHT_SPERRWORT) : undefined}
           onClick={() => { if (nurLesen) return; setSeg("neu"); }}>+ {tt("Neue Anfrage")}</button>
       </div>
+      {(seg === "liste" || nurLesen) && <VerbrauchMeineWoche me={me} name={name} sd={sd} />}
       {seg === "liste" || nurLesen
         ? <MeineAnfragen me={me} toast={toast} nurLesen={nurLesen} />
         : <KraftstoffAnfrage me={me} name={name} sd={sd} toast={toast} onFertig={() => setSeg("liste")}
