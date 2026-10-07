@@ -8139,3 +8139,15 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    mesure), l'effacement d'une ligne de personne dans le Kasten (435, seconde
    lecture), 410 ① à ③, Kraftstoff (416, 419), l'Audit-Mappe et Q7 (396),
    dossier-chic (427), N4 à N6 (407, 417), la porte planSchreiben.]
+
+« n oublie pas aussi d adapter l import du einsatzplannung par rapport au fichier excel que j ai mis ici.. » (07.10.2026, Wilfrid, CEO, à 23 h 56, dans la fenêtre de coordination, avec le chemin "C:\Users\wilfr\Downloads\Einsatzplanung Dispo 2026 (3).xlsx" donné à la clause 434)
+
+[→ (440) L'IMPORT DE L'EINSATZPLANUNG DANS L'APP S'ADAPTE AU CLASSEUR
+   « Einsatzplanung Dispo 2026 (3).xlsx » DU DOSSIER Downloads, DANS SON ÉTAT
+   DU 07.10 À 23 H 28. Reçu le 07.10.2026, dans la suite de la clause 397
+   (le lecteur de la Dispo adapté à ce classeur) : chaque feuille de semaine
+   se lit colonne par colonne sans perte (postes ouverts, rôles, Fahrer,
+   Scheibensteller, heures Excel, SAP, Share-ID, remarques), l'import à
+   blanc (dispo-trockenlauf, dispo-unklar) ne laisse rien d'inconnu sur les
+   KW 41 et 42, et l'import depuis l'écran produit les mêmes Kästen que le
+   remplacement de la clause 433.]
