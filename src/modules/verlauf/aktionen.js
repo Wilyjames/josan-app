@@ -394,6 +394,8 @@ export const AKTION_LABEL = {
   // Sans libellé, l'écran Verlauf rendrait le jeton brut hors tt(), dans les
   // six langues — le défaut K-1676 lui-même.
   dokumenttypen_pruefungsscheine_zusammengefuehrt: "Prüfungsscheine zusammengeführt",
+  // 07.10.2026 — le nom des Prüfungsscheine suit le sigle renommé (BE → BAE).
+  dokumenttypen_sigle_nachgezogen: "Prüfungsscheine an neue Funktionskürzel angepasst",
   // S22 (05.09.2026) — changer les paliers change QUAND la maison est
   // prévenue d'une échéance : le geste a son nom, comme la bascule Pflicht.
   dokumenttyp_warnstufen_geaendert: "Warnstufen der Dokumentart geändert",

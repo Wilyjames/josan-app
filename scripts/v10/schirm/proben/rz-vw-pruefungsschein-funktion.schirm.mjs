@@ -269,13 +269,13 @@ export const KATALOG = [
   { code: "175", kuerzel: "SA W", name: "Sakra Weiche" },
   { code: "200", kuerzel: "ARB", name: "Arbeiter" },
   { code: "225", kuerzel: "ARB W", name: "Arbeiter Weiche" },
-  { code: "250", kuerzel: "BE", name: "Bahnerder" },
+  { code: "250", kuerzel: "BAE", name: "Bahnerder" },
   { code: "275", kuerzel: "MO LF", name: "Monteur / Lokführer" },
   { code: "300", kuerzel: "SAS", name: "Sakra Selbstsicherung" },
   { code: "325", kuerzel: "BÜP", name: "Bahnübergangsposten" },
   { code: "350", kuerzel: "HBÜP", name: "Hilfs-Bahnübergangsposten" },
   { code: "375", kuerzel: "HIB", name: "Hilfsbediener" },
-  { code: "400", kuerzel: "ATWS B", name: "ATWS-Bediener" },
+  { code: "400", kuerzel: "ATWS BED", name: "ATWS-Bediener" },
   { code: "425", kuerzel: "WS HFE", name: "Weichenschließer / HFE" },
 ];
 
