@@ -14427,7 +14427,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 @page wochenplan{size:A4 landscape;margin:8mm}
 @media print{
  .wm .wm-scroll{overflow:visible;max-height:none;border-radius:0}
- .wm .wm-grid.wm-zeilen{min-width:0;grid-template-columns:92px repeat(7,minmax(0,1fr));gap:3px;font-size:8px}
+ .wm .wm-grid.wm-zeilen{min-width:0;grid-template-columns:92px repeat(7,minmax(0,1fr));gap:3px;font-size:var(--fs-3xs)}
  .wm .wm-ecke,.wm .wm-kopf,.wm .wm-zl{position:static;box-shadow:none}
  .wm .wm-dup,.wm .wm-del,.wm .wm-tag-plus,.wm .wm-zl-plus,.wm .wm-neu,.wm .wm-zl-neu,.wm .wm-tage-leiste,.wm .wm-dichte,.wm .wm-luecken-leiste{display:none}
  .wm .wm-card{box-shadow:none;min-height:0;break-inside:avoid}
