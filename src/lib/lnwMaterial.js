@@ -170,7 +170,7 @@ export const MATERIAL_STATUS_MAX = 40;
  *  la liste de l'écran. Et la longueur est bornée, parce qu'une colonne de
  *  formulaire n'est pas un champ de commentaire.
  */
-export function statusVon(v) {
+function einStatusVon(v) {
   const brut = String(v == null ? "" : v);
   const s = [...brut].map((c) => (c.codePointAt(0) < 32 || c.codePointAt(0) === 127 ? " " : c)).join("").replace(/\s+/g, " ").trim();
   if (!s) return "";
@@ -182,6 +182,48 @@ export function statusVon(v) {
   const connu = MATERIAL_STATI.find((x) => x.toLowerCase() === s.toLowerCase());
   if (connu) return connu;
   return s.length > MATERIAL_STATUS_MAX ? s.slice(0, MATERIAL_STATUS_MAX).trim() : s;
+}
+
+/** 07.10.2026 · Wortlaut 413 — PLUSIEURS STATUTS SUR UN MÊME MATÉRIEL, LE MÊME
+ *  JOUR (« on doit pouvoir mettre plusieurs statut par material ( vorhalten,
+ *  usw...) et ca doit ressortir dans les leistungsnachweisvorbereitung »).
+ *  Ils voyagent dans la MÊME chaîne, séparés par ce signe : le modèle, le
+ *  magasin et le document ne changent pas de forme, et une semaine d'avant
+ *  se relit telle quelle (un statut = une chaîne sans le signe). Le signe
+ *  n'est pas « und », qui appartient au statut « Aufbau und Abbau ». */
+export const STATUS_TRENNER = " · ";
+
+/** Les statuts d'une chaîne, un par un, normalisés, sans doublon ni vide.
+ *  « ohne Status » est exclusif : s'il est là, il est seul. */
+export function statusTeile(v) {
+  const brut = String(v == null ? "" : v);
+  const aus = [];
+  for (const roh of brut.split(/\s*·\s*/)) {
+    const t = einStatusVon(roh);
+    if (t && !aus.includes(t)) aus.push(t);
+  }
+  return aus.includes(OHNE_STATUS) ? [OHNE_STATUS] : aus;
+}
+
+/** La chaîne d'une liste de statuts, dans l'ordre où ils ont été posés. */
+export function statusVerbinden(teile) {
+  return statusTeile((Array.isArray(teile) ? teile : [teile]).join(STATUS_TRENNER)).join(STATUS_TRENNER);
+}
+
+/** Poser ou retirer UN statut dans la chaîne du jour : le geste d'une puce de
+ *  l'écran. Rend la chaîne nouvelle, « » quand il n'en reste aucun. */
+export function statusUmschalten(aktuell, x) {
+  const neu = einStatusVon(x);
+  if (!neu) return statusVerbinden(statusTeile(aktuell));
+  if (neu === OHNE_STATUS) return statusTeile(aktuell).includes(OHNE_STATUS) ? "" : OHNE_STATUS;
+  const da = statusTeile(aktuell).filter((t) => t !== OHNE_STATUS);
+  return statusVerbinden(da.includes(neu) ? da.filter((t) => t !== neu) : [...da, neu]);
+}
+
+/** Un ou plusieurs statuts, NORMALISÉS — ou « » quand il n'y a rien à poser.
+ *  Un seul statut rend exactement ce qu'il rendait avant la clause 413. */
+export function statusVon(v) {
+  return statusTeile(v).join(STATUS_TRENNER);
 }
 /** Wortlaut 262 (30.09) : « dans le pannel du wochen plannung lorsqu on programme ces
  *  materiaux on doit pouvoir mettre le statut du materiel et cela doit ressortir dans

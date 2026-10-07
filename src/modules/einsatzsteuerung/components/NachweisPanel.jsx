@@ -50,7 +50,7 @@ import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 import { vorlageDesKastens } from "../kastenAuftrag.js";
 import KastenAuftrag from "./KastenAuftrag.jsx";
 import {
-  VORLAGE, MATERIAL_MODUS, MATERIAL_STATI, OHNE_STATUS,
+  VORLAGE, MATERIAL_MODUS, MATERIAL_STATI, OHNE_STATUS, statusTeile, statusUmschalten,
   artikelVon, spaltenVorlage,
   nachweisNormalisieren, lnwTagNormalisieren,
   materialEntfernen, materialStatusSetzen,
@@ -301,6 +301,8 @@ export default function NachweisPanel({
                   const art = artikelVon(m.artikel);
                   const st = vorschauStatusAmTag(m, datum);
                   const gesetzt = (m.statusProTag && datum && m.statusProTag[datum]) || "";
+                  // Wortlaut 413 : plusieurs statuts le même jour ; une puce se pose ou se retire.
+                  const gesetztTeile = statusTeile(gesetzt);
                   const ausPlan = m.quelle === "plan";
                   const spalteId = art && vorlage
                     ? art.spalte[vorlage === VORLAGE.FSG ? VORLAGE.FWD : vorlage] : null;
@@ -363,14 +365,14 @@ export default function NachweisPanel({
                             {[...new Set([
                               ...MATERIAL_STATI,
                               ...material.flatMap((m) => Object.values((m && m.statusProTag) || {}))
-                                .filter((x) => x && x !== OHNE_STATUS),
+                                .flatMap((x) => statusTeile(x)).filter((x) => x && x !== OHNE_STATUS),
                             ])].map((x) => (
                               <button key={x} type="button"
-                                className={"chip-pick" + (gesetzt === x ? " on" : "")}
+                                className={"chip-pick" + (gesetztTeile.includes(x) ? " on" : "")}
                                 data-anker={"nw-material-status" + i + "-" + x.replace(/\s+/g, "_")}
-                                aria-pressed={gesetzt === x ? "true" : "false"}
-                                title={tt("Status für diesen Tag setzen: er schlägt den aus dem Zeitraum abgeleiteten Status")}
-                                onClick={() => statusSetzen(gesetzt === x ? "" : x)}>{x}</button>
+                                aria-pressed={gesetztTeile.includes(x) ? "true" : "false"}
+                                title={tt("Status für diesen Tag setzen oder abwählen: mehrere Status sind möglich, sie schlagen den aus dem Zeitraum abgeleiteten Status")}
+                                onClick={() => statusSetzen(statusUmschalten(gesetzt, x))}>{x}</button>
                             ))}
                             {/* 01.10.2026, Wilfrid : « la ou on ne souhaiterais pas mettre
                                 le statut on laissera vide ». Ce choix-ci n'est PAS le retrait
@@ -392,13 +394,13 @@ export default function NachweisPanel({
                               onKeyDown={(e) => {
                                 if (e.key !== "Enter" || !eigenerStatus.trim()) return;
                                 e.preventDefault();
-                                statusSetzen(eigenerStatus);
+                                statusSetzen(statusUmschalten(gesetzt, eigenerStatus));
                                 setEigenerStatus("");
                               }} />
                             <button type="button" className="btn-ghost"
                               disabled={!eigenerStatus.trim()}
                               data-anker={"nw-material-status" + i + "-eigen-setzen"}
-                              onClick={() => { statusSetzen(eigenerStatus); setEigenerStatus(""); }}>
+                              onClick={() => { statusSetzen(statusUmschalten(gesetzt, eigenerStatus)); setEigenerStatus(""); }}>
                               {tt("Hinzufügen")}</button>
                             <Erklaerung vorlage={vorlage} feld="status" />
                           </div>
