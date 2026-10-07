@@ -87,6 +87,57 @@ d'une ligne à l'autre (le même homme sur plusieurs postes) et ne sont pas
 inquiétants ; les inconnues, elles, demandent le même traitement que le ① avant
 toute écriture.
 
+## 3 ter. Les 145 inconnues ouvertes, et ce qu'elles coûtent à ce document
+
+Le 07.10 en fin d'après-midi, la fenêtre « Wochenplan restructuring » a fait ce
+que le ④ se contentait de réclamer : elle a fait tourner le lecteur à blanc sur
+le classeur et comparé CELLULE PAR CELLULE. Les 145 inconnues avaient un
+contenu, et le voici, dans ses mots :
+
+« tous les postes ouverts (fonction sans nom). Ludwigshafen, Kaiserslautern,
+Neustadt et Göppingen arrivent sans un seul poste » ; « SA ( KOORDINATOR ) :
+Antoine Kamdem disparaît de Lohr am Main (A639419) » ; « Fahrer Foko Yannick
+(Niederbrechen), Scheibensteller ? Blend Lushaku, BED Zöllner Honore Kaptuemen
+Nzoupet : trois personnes perdues » ; « une heure saisie en heure Excel
+(Offenbach, E30) arrive en 0.875 » ; « FA 55 M, FA 60 M, FA 300 M et ATWS 60 M
+ne deviennent pas du matériel » ; « SAP, Share-ID et Projekt Nr finissent en
+remarques au lieu de leurs champs ».
+
+Wilfrid l'avait dit avant nous : le lecteur ne lit pas correctement CE fichier.
+
+**CE QUE CELA FAIT AU §5 DE CE DOCUMENT, ET IL FAUT LE DIRE SANS L'ADOUCIR.**
+Le plan lu au §5 a été produit par CE lecteur, celui-là même. Ce n'est donc plus
+une référence : c'est le PROCÈS-VERBAL DE CE QUE LE LECTEUR CASSÉ RENDAIT le
+07.10 à midi. Quatre Baustellen y figurent sans un seul poste, trois personnes
+n'y sont pas, une heure y est un nombre, et du matériel y est absent.
+
+Le pas 5 de la procédure disait « comparer au plan lu au §5 ». Tel quel, ce pas
+était un piège PARFAIT : l'import aurait reproduit fidèlement la perte, la
+comparaison aurait collé sur tous les points, et le rapport aurait conclu à la
+réussite. Un verdict vert qui prouve que le défaut a bien été recopié.
+
+Le pas 5 est donc corrigé ci-dessous : la référence est le CLASSEUR, relu par le
+lecteur CORRIGÉ, et le §5 ne sert plus qu'à une seule chose, qui reste utile —
+montrer, par différence, que les sept pertes ont bien disparu.
+
+Les deux conditions du feu vert sont maintenant trois, et elles tiennent
+ensemble. La fenêtre qui coordonne a tranché le 07.10 : la chaîne part SANS le
+correctif du lecteur, cette bascule est l'INTERMÉDIAIRE de la clause 392, et le
+lecteur corrigé entre dans la FINALE. L'import ne tombe donc pas entre les deux
+bascules, il attend la seconde.
+1. la production sert un morceau qui porte `wm-zeilen` (la grille en lignes) :
+   c'est la bascule intermédiaire ;
+2. le lecteur corrigé est déployé, avec son banc construit sur les cellules
+   exactes de ces deux onglets : c'est la bascule finale. La fenêtre Wochenplan
+   ne pose son correctif sur `v2-socle` qu'après le verdict de la suite de
+   Responsive et après le « chaîne finie » de la coordination, sinon la tête
+   bouge sous la suite ;
+3. une relecture à blanc du classeur par le lecteur corrigé rend les quatre
+   Baustellen avec leurs postes, les trois personnes retrouvées, l'heure
+   d'Offenbach en heure, le matériel en matériel, et SAP, Share-ID et Projekt Nr
+   dans leurs champs. Tant que cette relecture n'est pas FAITE et LUE, rien ne
+   se supprime et rien ne s'importe.
+
 ## 3 bis. La décision de Wilfrid du 07.10 : on supprime, mais on sauvegarde avant
 
 Question posée : la fusion d'un import reconnaît un Kasten par ses titres sur
