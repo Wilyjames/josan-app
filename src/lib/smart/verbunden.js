@@ -378,7 +378,9 @@ function lohnDerPerson(welt, name) {
   const zeilen = lohnZeilenAus({
     res: welt.lohnRes,
     vorschuesse: welt.vorschuesse || [],
-    kraftstoff: welt.kraftstoffAbzuege || [],
+    // Aucun écrivain ne pose encore les retenues carburant dans le monde du
+    // volet : absentes, elles restent « non lues » (`null`), jamais « aucune ».
+    kraftstoff: hat(welt, "kraftstoffAbzuege") ? welt.kraftstoffAbzuege : null,
     statusMap: welt.statusMap || null,
     sd: welt.stammdaten || null,
   });

@@ -222,7 +222,10 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
     // sélecteur porte donc jusqu'à elle.
     const i = app.indexOf('<div className="content">');
     expect(i).toBeGreaterThan(0);
-    const bloc = app.slice(i, i + 6000);
+    // 07.10.2026 : la bande de Josan et la Lage se montent désormais en tête
+    // de `.content` ; la fenêtre de lecture s'élargit, la règle reste : le
+    // montage est `{view===… && <Vue/>}`, sans élément intermédiaire.
+    const bloc = app.slice(i, i + 20000);
     expect(bloc).toContain("<MatVerfolgungStandalone");
     // aucun élément intermédiaire : le montage est `{view===... && <Vue/>}`
     expect(bloc).toMatch(/\{\s*view\s*===\s*"matverfolgung"\s*&&\s*<MatVerfolgungStandalone/);

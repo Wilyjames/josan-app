@@ -14299,7 +14299,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .wm-zl:hover{border-color:${C.primSoft}}
 .wm-zl:focus-visible{outline:2px solid ${C.prim};outline-offset:2px}
 .wm-zl-name{font-size:var(--fs-md);font-weight:800;color:${C.ink};line-height:1.25;overflow-wrap:break-word}
-.wm-zl-meta{font-size:var(--fs-xs);font-weight:700;color:${C.slate};overflow-wrap:anywhere;line-height:1.3}
+.wm-zl-meta{font-size:var(--fs-xs);font-weight:700;color:${C.slate};overflow-wrap:break-word;line-height:1.3}
 .wm-zl-zahl{font-size:var(--fs-xs);font-weight:700;color:${C.slate}}
 .wm-zl-neu{cursor:default;border-style:dashed;background:${C.paper};box-shadow:none;justify-content:center}
 .wm-zelle{display:flex;flex-direction:column;min-width:0}
@@ -14419,9 +14419,9 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .wm-dichte{display:inline-flex;gap:6px;flex-wrap:wrap}
 .wm-dichte-uebersicht .wm-crew,.wm-dichte-uebersicht .wm-mat,.wm-dichte-uebersicht .wm-luecken>span,.wm-dichte-normal .wm-mat{display:none}
 .wm-dichte-uebersicht .wm-card{min-height:0}
-.wm-zl-soll{font-size:var(--fs-xs);font-weight:700;color:${C.ink};overflow-wrap:anywhere}
+.wm-zl-soll{font-size:var(--fs-xs);font-weight:700;color:${C.ink};overflow-wrap:break-word}
 .soll-zeile{flex-direction:row;align-items:center;justify-content:space-between}
-.soll-fn{overflow-wrap:anywhere}
+.soll-fn{overflow-wrap:break-word}
 .soll-zahl{min-width:2ch;text-align:center;font-variant-numeric:tabular-nums}
 .wm{page:wochenplan}
 @page wochenplan{size:A4 landscape;margin:8mm}
@@ -17439,7 +17439,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 
 .vb-stand {
   display: flex; align-items: baseline; gap: 6px;
-  font-size: 12px; color: var(--muted);
+  font-size:var(--fs-sm); color: var(--muted);
   padding: 2px 2px 6px;
 }
 .vb-stand-zahl { font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
@@ -17468,7 +17468,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 /* La dimension qui a produit le groupe (§2.5) : un jeton, pas une phrase. */
 .vb-dim {
   flex: 0 0 auto;
-  font-size: 10px; letter-spacing: .04em; text-transform: uppercase;
+  font-size:var(--fs-xxs); letter-spacing: .04em; text-transform: uppercase;
   color: var(--muted);
   border: 1px solid var(--line); border-radius: 999px;
   padding: 2px 8px;
@@ -17483,7 +17483,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 /* « nicht gelesen » : un aveu, pas une alarme. Il se distingue sans crier. */
 .vb-ungelesen {
   flex: 0 0 auto;
-  font-size: 11px; font-style: italic; color: var(--muted);
+  font-size:var(--fs-xs); font-style: italic; color: var(--muted);
 }
 
 .vb-liste { list-style: none; margin: 0; padding: 0 12px 10px; }
@@ -17496,23 +17496,23 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 }
 .vb-zeile:first-child { border-top: 0; }
 
-.vb-text { flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; }
+.vb-text { flex: 1 1 auto; min-width: min(100%, 18ch); overflow-wrap: break-word; }
 .vb-zahl { font-variant-numeric: tabular-nums; font-weight: 700; flex: 0 0 auto; }
-.vb-namen { flex: 1 1 100%; font-size: 12px; color: var(--muted); overflow-wrap: break-word; }
+.vb-namen { flex: 1 1 100%; font-size:var(--fs-sm); color: var(--muted); overflow-wrap: break-word; }
 
 .vb-geh {
   flex: 0 0 auto; min-height: 32px;
   padding: 4px 10px;
   border: 1px solid var(--line); border-radius: 8px;
   background: var(--card); color: var(--text);
-  font: inherit; font-size: 12px; cursor: pointer;
+  font: inherit; font-size:var(--fs-sm); cursor: pointer;
 }
 .vb-geh:hover { background: var(--line-soft); }
 
 /* Mesuré et vide d'un côté, non lu de l'autre : deux phrases, deux tons. */
 .vb-leer, .vb-grund {
   padding: 8px 12px 12px;
-  font-size: 12px; color: var(--muted);
+  font-size:var(--fs-sm); color: var(--muted);
 }
 .vb-grund { font-style: italic; }
 
@@ -17625,10 +17625,10 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
   border-radius: 10px; background: var(--card);
 }
 .ds-head-text { flex: 1 1 auto; min-width: 0; }
-.ds-ic { flex: 0 0 auto; font-size: 18px; line-height: 1.2; }
+.ds-ic { flex: 0 0 auto; font-size:var(--fs-xl); line-height: 1.2; }
 .ds-satz { font-weight: 800; overflow-wrap: break-word; }
-.ds-ursache { margin-top: 2px; font-size: 12px; color: var(--muted); overflow-wrap: break-word; }
-.ds-stand { flex: 0 0 auto; font-size: 11px; color: var(--muted); white-space: nowrap; }
+.ds-ursache { margin-top: 2px; font-size:var(--fs-sm); color: var(--muted); overflow-wrap: break-word; }
+.ds-stand { flex: 0 0 auto; font-size:var(--fs-xs); color: var(--muted); white-space: nowrap; }
 
 /* L'urgence vient de la file ('schwere') et ne se réinvente pas ici. */
 .ds-rot { border-left-color: var(--rot, var(--line)); }
@@ -17638,14 +17638,14 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 /* ---- les jetons : un état ou un nom, jamais une phrase ---- */
 .ds-marken { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; align-items: center; }
 .ds-dim {
-  font-size: 10px; letter-spacing: .04em; text-transform: uppercase;
+  font-size:var(--fs-xxs); letter-spacing: .04em; text-transform: uppercase;
   color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px;
 }
 .ds-zahl { font-variant-numeric: tabular-nums; font-weight: 800; }
-.ds-name { font-size: 12px; color: var(--muted); overflow-wrap: break-word; }
-.ds-stumm { font-size: 11px; font-style: italic; color: var(--muted); }
-.ds-ok { font-size: 11px; font-weight: 700; }
-.ds-offen { font-size: 11px; font-weight: 700; color: var(--muted); }
+.ds-name { font-size:var(--fs-sm); color: var(--muted); overflow-wrap: break-word; }
+.ds-stumm { font-size:var(--fs-xs); font-style: italic; color: var(--muted); }
+.ds-ok { font-size:var(--fs-xs); font-weight: 700; }
+.ds-offen { font-size:var(--fs-xs); font-weight: 700; color: var(--muted); }
 
 /* ---- les sections repliables ---- */
 .ds-teil { border: 1px solid var(--line); border-radius: 10px; background: var(--card); overflow: hidden; }
@@ -17661,8 +17661,8 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 
 /* ---- une source non lue : grise, mais JAMAIS cachée ---- */
 .ds-ungelesen { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; }
-.ds-ungelesen-wort { font-size: 11px; font-style: italic; color: var(--muted); }
-.ds-grund { font-size: 12px; color: var(--muted); overflow-wrap: break-word; }
+.ds-ungelesen-wort { font-size:var(--fs-xs); font-style: italic; color: var(--muted); }
+.ds-grund { font-size:var(--fs-sm); color: var(--muted); overflow-wrap: break-word; }
 
 /* ---- les listes ---- */
 .ds-liste { list-style: none; margin: 0; padding: 0; }
@@ -17671,38 +17671,38 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
   padding: 6px 0; border-top: 1px solid var(--line-soft);
 }
 .ds-zeile:first-child { border-top: 0; }
-.ds-text { flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; }
-.ds-zeit { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ds-text { flex: 1 1 auto; min-width: min(100%, 18ch); overflow-wrap: break-word; }
+.ds-zeit { font-size:var(--fs-xs); color: var(--muted); font-variant-numeric: tabular-nums; }
 
 .ds-geh {
   flex: 0 0 auto; min-height: 32px; padding: 4px 10px;
   border: 1px solid var(--line); border-radius: 8px;
-  background: var(--card); color: var(--text); font: inherit; font-size: 12px; cursor: pointer;
+  background: var(--card); color: var(--text); font: inherit; font-size:var(--fs-sm); cursor: pointer;
 }
 .ds-geh:hover { background: var(--line-soft); }
 
 /* ---- les conséquences, groupées par dimension ---- */
 .ds-folge-gruppe { padding: 6px 0; }
 .ds-folge-dim {
-  font-size: 10px; letter-spacing: .04em; text-transform: uppercase;
+  font-size:var(--fs-xxs); letter-spacing: .04em; text-transform: uppercase;
   color: var(--muted); margin-bottom: 2px;
 }
 
 /* ---- la chaîne ---- */
 .ds-kette-kopf { display: flex; gap: 8px; align-items: center; padding: 4px 0 8px; flex-wrap: wrap; }
-.ds-kette-stand { font-size: 11px; color: var(--muted); }
-.ds-schritt { font-size: 11px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
+.ds-kette-stand { font-size:var(--fs-xs); color: var(--muted); }
+.ds-schritt { font-size:var(--fs-xs); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
 .ds-schritt-erledigt { font-weight: 700; }
 .ds-schritt-offen { color: var(--muted); }
 
 /* ---- la clôture : une condition, pas un bouton ---- */
 .ds-abschluss { padding: 6px 0; overflow-wrap: break-word; }
-.ds-hinweis { font-size: 12px; font-style: italic; color: var(--muted); padding-top: 4px; }
-.ds-leer { padding: 6px 0; font-size: 12px; color: var(--muted); }
+.ds-hinweis { font-size:var(--fs-sm); font-style: italic; color: var(--muted); padding-top: 4px; }
+.ds-leer { padding: 6px 0; font-size:var(--fs-sm); color: var(--muted); }
 
 /* ---- les paires clé/valeur de l'origine ---- */
 .ds-paare { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 6px 0 0; }
-.ds-paare dt { font-size: 12px; color: var(--muted); }
+.ds-paare dt { font-size:var(--fs-sm); color: var(--muted); }
 .ds-paare dd { margin: 0; overflow-wrap: break-word; min-width: 0; }
 
 @media (max-width: 480px) {

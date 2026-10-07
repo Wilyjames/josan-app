@@ -258,7 +258,9 @@ describe("S75/KONF2 ④ — le « × » de Stammdaten : le bouton était là, la
   });
 
   it("la ligne est désormais DÉSIGNABLE : `data-ma` porte le nom à côté du champ", () => {
-    expect(APP).toMatch(/<tbody>\{sd\.mitarbeiter\.map\(\(m,i\)=>\(<tr key=\{m\.id\|\|i\} data-ma=\{m\.name\|\|""\}>/);
+    // La ligne d'un homme peut porter une seconde rangée (la map rend alors un
+    // tableau « ([<tr …>, …]) ») : la première garde son `data-ma`.
+    expect(APP).toMatch(/<tbody>\{sd\.mitarbeiter\.map\(\(m,i\)=>\(\[?<tr key=\{m\.id\|\|i\} data-ma=\{m\.name\|\|""\}>/);
   });
 
   it("la porte partagée cherche par la VALEUR DU CHAMP, et porte la garde P-KETTE de S21", () => {

@@ -126,6 +126,16 @@ export const PHASEC_SCHIRME_ANKER = [
       // chaîne qu elle ouvre a ses propres ancres (`kette.*`, modules/ketten).
       zone("akte.abschluss-schirm", "la section « Abschluss der Baustelle » de l AKTE"),
       geste("akte.abschluss-oeffnen", "ouvrir la chaîne de fin de chantier, ses cinq tâches et leurs oui"),
+      // 07.10.2026 · clause 385 — les deux chaînes à tâches de l AKTE, même
+      // forme : une section, un geste ; la chaîne (`kette.*`) vient après lui.
+      // 07.10.2026 · SMART v2 lot E — le volet Verbunden de l AKTE, ouvert par
+      // son geste ; ses ancres à lui (`verbunden-*`) viennent après.
+      zone("akte.verbunden-schirm", "la section « Verbunden » de l AKTE"),
+      geste("akte.verbunden-oeffnen", "ouvrir le volet de tout ce qui est relié à ce chantier"),
+      zone("akte.neuer-auftrag-schirm", "la section « Neue Baustelle aus dem Auftrag » de l AKTE"),
+      geste("akte.neuer-auftrag-oeffnen", "ouvrir la chaîne du nouveau chantier : ce qu elle sait, puis ses six étapes et leurs oui"),
+      zone("akte.audit-kette", "l Audit-Probe en chaîne, à côté de la probe"),
+      geste("akte.audit-kette-oeffnen", "ouvrir la chaîne de l Audit-Probe : ses lacunes, puis ses quatre étapes et leurs oui"),
     ],
     rezept: [
       "Ouvrir un Kasten du Wochenplan, puis « Akte » : la zone akte.kopf porte « Akte » et un numéro, ou « zu ergänzen » — jamais un vide.",
