@@ -67,6 +67,7 @@ import {
 } from "../../../lib/dokument/objekt.js";
 import { normGabarit, unterschriftZeile } from "../../../lib/dokument/pdf.js";
 import { originalSchluessel } from "../../../lib/dokument/original/tabelle.js";
+import { vomSystemErzeugt, SYSTEM_ERZEUGT_LABEL } from "../../../lib/dokument/nurOriginal.js";
 import { versandSperre } from "../../../lib/dokument/teilen.js";
 // Wortlaut 260 — la signature dans l'app : les zones, leur état, le pad.
 import { zonenVon, unterschriftenStand, papierPflichten, RECHT_ART, GERAET_DES_SAKRA } from "../../../lib/dokument/unterschrift.js";
@@ -691,6 +692,15 @@ export default function DokumentAnsicht({
 
       {refusText &&
         <div className="dka-refus" role="alert" data-testid="dka-refus" data-anker="dokument.refus">{tt(refusText)}</div>}
+
+      {/* 08.10.2026 · Wortlaut 451 : la pièce déjà rangée de cette version a
+          été tirée par l'app sur autre chose que l'original seul. Elle reste
+          au magasin, hors de sa catégorie ; l'écran le dit, et ce qui sort
+          désormais est l'original de Wilfrid rempli. */}
+      {vomSystemErzeugt(d) &&
+        <p className="dka-hinweis" role="note" data-testid="dka-system-erzeugt" data-anker="dokument.system-erzeugt">
+          ⚙️ {tt(SYSTEM_ERZEUGT_LABEL)}: {tt("Die abgelegte Ausgabe dieser Version wurde vom System erzeugt und zählt nicht zu den Dokumenten dieser Kategorie. Maßgeblich ist allein das Original, ausgefüllt.")}
+        </p>}
 
       {/* ---- les gestes. Un geste impossible n'est pas affiché grisé : il
               n'est pas là. Un geste possible dit ce qu'il fait. ---- */}

@@ -34,7 +34,7 @@ import { MEM, setDemo } from "../../../lib/storage.js";
 import { setVerlaufAkteur } from "../../../lib/verlauf.js";
 import { getFile } from "../../../lib/files.js";
 import { dokumentAblage } from "../../../lib/dokument/ablage.js";
-import { messeDokumentPdf, dokumentDateiName } from "../../../lib/dokument/pdf.js";
+import { messeDokumentPdf, dokumentDateiName, dokumentPdfAusgabe } from "../../../lib/dokument/pdf.js";
 import {
   Z_ENTWURF, Z_ZU_ERGAENZEN, Z_GESENDET, Z_ZURUECK, Z_UNTERSCHRIEBEN, ZU_ERGAENZEN_TEXT,
 } from "../../../lib/dokument/objekt.js";
@@ -224,32 +224,54 @@ describe("U4 chaîne ② · la feuille est MESURÉE avant d'être écrite, puis 
     expect(platte).toContain(plat("INTERNE BAUSTELLENKONTROLLE"));
   });
 
-  it("le conflit de version est IMPRIMÉ, pas seulement affiché à l'écran", async () => {
-    const { dok, gabarit } = await anlegen();
+  // ------------------------------------------------------------
+  //  08.10.2026 · Wortlaut 451 (clause 450 étendue à la Kontrolle) : « pour
+  //  ces 3 cathegories de document c est le template que je t ai donné qui
+  //  fait foi..pas celui erzeugt par l app ». La pièce est l'ORIGINAL de
+  //  Wilfrid rempli, et rien d'autre : le conflit de version, la portée, les
+  //  annexes A à D et la liste « Noch zu ergänzen » ne se joignent plus au
+  //  PDF. Ils vivent à l'écran (le document les porte, le gabarit les nomme),
+  //  et le moteur les rend à l'appelant (`ausserhalb`). Ces cinq bancs disent
+  //  désormais les deux moitiés : ce que la feuille porte, et ce qui n'y est
+  //  plus mais reste nommé.
+  // ------------------------------------------------------------
+  const tirer = async (dok, gabarit) => {
     const r = await dokumentAblage.exportieren(dok.id, gabarit);
     const bytes = Uint8Array.from(atob(r.datei.data.split(",")[1]), (c) => c.charCodeAt(0));
-    const platte = plat((await pdfLesen(bytes)).text);
-    expect(platte).toContain("V3.1");
+    return { r, lu: await pdfLesen(bytes) };
+  };
+
+  it("le conflit de version n'est plus imprimé : la feuille dit la sienne, l'écran dit le conflit", async () => {
+    const { dok, gabarit } = await anlegen();
+    const { r, lu } = await tirer(dok, gabarit);
+    const platte = plat(lu.text);
+    // L'original imprime SA version, et la pièce n'a que ses pages.
+    expect(platte).toContain(plat("Version 2.0"));
     expect(platte).toContain("01.06.2026");
-    expect(platte).toContain(plat("Intern gilt 2.0"));
-    expect(platte).toContain(plat("QM-Freigabe offen"));
+    expect(lu.seitenZahl, "les deux pages de l'original, rien après").toBe(2);
+    expect(r.dokument.ausgabe.beiblattSeiten).toBe(0);
+    expect(platte).not.toContain(plat("Intern gilt 2.0"));
+    // Le conflit reste nommé, au gabarit que l'écran affiche.
+    const hinweis = gabarit.abschnitte.filter((a) => a.art === "hinweis").map((a) => a.text).join(" ");
+    expect(plat(hinweis)).toContain(plat("Intern gilt 2.0"));
+    expect(plat(hinweis)).toContain("V3.1");
   });
 
-  it("les cases de constat sortent NON ÉVALUÉES : « zu ergänzen », aucun OK, aucune signature", async () => {
+  it("les cases de constat sortent NON ÉVALUÉES : aucun OK, aucune signature, rien d'écrit par la maison", async () => {
     const { dok, gabarit } = await anlegen();
-    const r = await dokumentAblage.exportieren(dok.id, gabarit);
-    const bytes = Uint8Array.from(atob(r.datei.data.split(",")[1]), (c) => c.charCodeAt(0));
-    const lu = await pdfLesen(bytes);
+    const { lu } = await tirer(dok, gabarit);
     const platte = plat(lu.text);
 
     // 02.10.2026 · Wortlaut 336 — la feuille est l'ORIGINAL de Wilfrid. Il
     // imprime six « Bemerkung: » (sections 2, 3, 4, 5, 6 et 8) ; la section 7
     // porte à leur place ses deux phrases de Belehrung. La maison n'y écrit
-    // rien : les lignes restent vides, et la feuille annexe dit « zu ergänzen ».
-    const bemerkungen = lu.items.filter((s) => plat(s) === plat("Bemerkung:")).length;
+    // rien : les lignes restent vides. Wortlaut 451 : le manque ne s'imprime
+    // plus sur une feuille jointe ; il reste nommé dans le document.
+    const bemerkungen = lu.items.filter((x) => plat(x) === plat("Bemerkung:")).length;
     expect(bemerkungen, "six Bemerkung imprimés par l'original").toBe(6);
     expect(platte).toContain(plat("Die Sicherungsaufsicht wurde über folgende Punkte belehrt:"));
-    expect(platte).toContain(plat(ZU_ERGAENZEN_TEXT));
+    expect(platte).not.toContain(plat(ZU_ERGAENZEN_TEXT));
+    expect(dok.zuErgaenzen.length, "le manque reste nommé dans le document").toBeGreaterThan(0);
     // Les quatre cases « in Ordnung / nicht in Ordnung » de l'original sont
     // là, vides, et rien ne les coche.
     expect(lu.items.join("").split("□").length - 1, "quatre cases vides, celles de l'original").toBe(4);
@@ -258,61 +280,54 @@ describe("U4 chaîne ② · la feuille est MESURÉE avant d'être écrite, puis 
     // Les zones de signature portent leur libellé — et RIEN au-dessus.
     expect(platte).toContain(plat("Unterschrift Kontrolleur"));
     expect(platte).toContain(plat("Unterschrift Sicherungsaufsicht"));
-    // Aucun mot de constat fabriqué, nulle part sur la feuille.
-    // « in Ordnung » est un EN-TÊTE DE COLONNE de l'original : il n'affirme rien.
     for (const mot of ["vorhanden", "geprüft", "mängelfrei", "i.O."]) {
       expect(platte.includes(plat(mot)), `la feuille affirme « ${mot} »`).toBe(false);
     }
-    // Le seul « OK » possible serait un mot entier : on le cherche dans les
-    // fragments, pas dans le texte aplati (« OK » vit dans « KONTROLLE »).
-    expect(lu.items.map((s) => s.trim()).includes("OK")).toBe(false);
+    expect(lu.items.map((x) => x.trim()).includes("OK")).toBe(false);
   });
 
-  it("ce que la maison SAIT est imprimé, et il est nommé « nicht Teil der Vorlage »", async () => {
+  it("ce que la maison SAIT entre dans les cases de l'original ; ses annexes restent à l'écran", async () => {
     const { dok, gabarit } = await anlegen();
-    const r = await dokumentAblage.exportieren(dok.id, gabarit);
-    const bytes = Uint8Array.from(atob(r.datei.data.split(",")[1]), (c) => c.charCodeAt(0));
-    const platte = plat((await pdfLesen(bytes)).text);
+    const { lu } = await tirer(dok, gabarit);
+    const platte = plat(lu.text);
+    // Section 1 de l'original : ce que le plan sait, à sa place.
     expect(platte).toContain(plat("P-Baustelle Musterfeld"));
     expect(platte).toContain(plat("28.09.2026"));
     expect(platte).toContain(plat("P-Anna Muster"));       // Sicherungsaufsicht proposée
-    expect(platte).toContain(plat("P-ATWS Set"));          // annexe B
-    expect(platte).toContain(plat("P-Herr Muster"));       // annexe C, nommé et non promu
-    expect(platte).toContain(plat("nicht Teil der Vorlage"));
-    // La liste des manques voyage AVEC la feuille : celui qui la reçoit voit
-    // ce que la maison ne savait pas au moment du tirage.
-    expect(platte).toContain(plat("Noch zu ergänzen"));
-    expect(platte).toContain(plat("QM-Freigabe der Vorlage"));
+    // Wortlaut 451 : rien de « nicht Teil der Vorlage » dans la pièce.
+    expect(platte).not.toContain(plat("nicht Teil der Vorlage"));
+    expect(platte).not.toContain(plat("Noch zu ergänzen"));
+    expect(platte).not.toContain(plat("P-ATWS Set"));
+    // …et rien n'est perdu : le document porte les annexes, l'écran les montre.
+    expect(JSON.stringify(dok.tabellen)).toContain("P-ATWS Set");     // annexe B
+    expect(JSON.stringify(dok.tabellen)).toContain("P-Herr Muster");  // annexe C, nommé et non promu
+    expect(dok.zuErgaenzen.map((m) => m.feld)).toContain("qm_freigabe");
   });
 
-  it("la PORTÉE est imprimée : une Schicht dit une Schicht, une visite dit combien", async () => {
+  it("la PORTÉE se lit au document : une Schicht dit une Schicht, une visite dit combien", async () => {
     const a = await anlegen();
-    const ra = await dokumentAblage.exportieren(a.dok.id, a.gabarit);
-    const lueA = plat((await pdfLesen(Uint8Array.from(atob(ra.datei.data.split(",")[1]), (c) => c.charCodeAt(0)))).text);
-    expect(lueA).toContain(plat("Umfang der Kontrolle:"));
-    expect(lueA).toContain(plat("Eine Schicht"));
+    const wert = (d, f) => { const x = d.felder && d.felder[f]; return x && typeof x === "object" ? String(x.wert || "") : String(x || ""); };
+    expect(wert(a.dok, "umfang")).toContain("Eine Schicht");
+    const ra = await tirer(a.dok, a.gabarit);
+    expect(plat(ra.lu.text), "l'en-tête de la maison ne suit plus").not.toContain(plat("Umfang der Kontrolle:"));
 
     const v = kontrolleVorbereiten({ week: WOCHE, bi: 0, tage: [0, 1], umfang: UMFANG_BESUCH, sd: SD, akte: AKTE });
     const b = await dokumentAblage.entwurfAnlegen({ ...v.entwurf, von: "P-Dispo Muster" });
-    const rb = await dokumentAblage.exportieren(b.dokument.id, v.gabarit);
-    const lueB = plat((await pdfLesen(Uint8Array.from(atob(rb.datei.data.split(",")[1]), (c) => c.charCodeAt(0)))).text);
-    expect(lueB).toContain(plat("Besuch über mehrere Schichten (2)"));
-    expect(lueB).toContain(plat("28.09.2026 – 29.09.2026"));
-    // …et le champ `Datum:` de la section 1 reste vide sur la feuille d'une
-    // visite : le gabarit n'a qu'un datum, et personne n'a dit lequel il porte.
-    expect(lueB).toContain(plat("Der Bogen hat nur ein Datumsfeld"));
+    expect(wert(b.dokument, "umfang")).toContain("Besuch über mehrere Schichten (2)");
+    expect(JSON.stringify(b.dokument)).toContain("28.09.2026 – 29.09.2026");
+    // Le champ `Datum:` de l'original reste vide sur la feuille d'une visite :
+    // le formulaire n'a qu'un datum, et personne n'a dit lequel il porte.
+    const rb = await tirer(b.dokument, v.gabarit);
+    expect(rb.r.dokument.ausgabe.beiblattSeiten).toBe(0);
+    const aus = await dokumentPdfAusgabe(v.gabarit, b.dokument);
+    expect(aus.protokoll.geschrieben.map((g) => g.ort), "Datum: reste vide").not.toContain("datum");
   });
 
-  it("SiPla absent : la feuille dit « zu ergänzen », jamais une référence d'exemple", async () => {
+  it("SiPla absent : rien n'est inventé, ni sur la feuille ni au document", async () => {
     const { dok, gabarit } = await anlegen();
-    const r = await dokumentAblage.exportieren(dok.id, gabarit);
-    const bytes = Uint8Array.from(atob(r.datei.data.split(",")[1]), (c) => c.charCodeAt(0));
-    const lu = await pdfLesen(bytes);
-    // Le libellé est là…
-    expect(plat(lu.text)).toContain(plat("SiPla-Referenz:"));
-    // …et rien ne le remplit : aucune référence n'apparaît sur la feuille.
+    const { lu } = await tirer(dok, gabarit);
     expect(lu.text).not.toMatch(/SiPla\s*[-–]?\s*\d/);
-    expect(plat(lu.text)).toContain(plat("Keine SiPla-Referenz an der Schicht hinterlegt"));
+    expect(JSON.stringify(dok)).toContain("Keine SiPla-Referenz an der Schicht hinterlegt");
   });
 });
 

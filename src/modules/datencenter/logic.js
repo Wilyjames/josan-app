@@ -22,6 +22,7 @@
 import { clean, euro } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { herkunftText } from "../../lib/herkunft.js";
+import { vomSystemErzeugt, KATEGORIE_SYSTEM_ERZEUGT } from "../../lib/dokument/nurOriginal.js";
 
 /** Catégories automatiques. `ord` = ordre d'affichage par défaut, que
  *  l'utilisateur peut réordonner (Wortlaut : « on peut nous meme modifier le
@@ -92,6 +93,12 @@ export const KATEGORIEN = [
   //  est une décision de conception, pas une décision d'agent.
   //  Rien ici ne touche la santé ni la paie : la catégorie n'est pas confidentielle.
   { id: "ausgangsdokument", label: "Ausgangsdokumente", ic: "📤", ord: 89, rollen: ["teamleiter"] },
+  //  08.10.2026 · Wortlaut 451 : LA RUBRIQUE À PART. Une Checkliste ou une
+  //  Baustellenkontrolle tirée par l'app sur autre chose que l'original seul de
+  //  Wilfrid (feuille de la maison, ou original suivi d'une « Beiblatt ») n'est
+  //  plus un document de sa catégorie : elle vit ici, marquée comme telle, et
+  //  rien n'est effacé. La règle est dans `lib/dokument/nurOriginal.js`.
+  { id: "systemerzeugt", label: "Vom System erzeugt", ic: "⚙️", ord: 89.5, rollen: ["teamleiter"] },
   // 12.09.2026, décision ⑮ : les pièces archivées de la Dokumentation (livres de bord).
   { id: "dokumentation", label: "Dokumentationen",      ic: "📘", ord: 90, rollen: [] },
   { id: "sonstiges",   label: "Sonstiges",              ic: "📎", ord: 99, rollen: [] },
@@ -641,7 +648,8 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
       out.push(dok({
         id: "ausgangsdokument:" + d.id, dateiId: d.ausgabe.dateiId,
         name: d.ausgabe.name || d.vorlage,
-        kategorie: "ausgangsdokument", bezug,
+        // Wortlaut 451 : la pièce engendrée par le système quitte la catégorie.
+        kategorie: vomSystemErzeugt(d) ? KATEGORIE_SYSTEM_ERZEUGT : "ausgangsdokument", bezug,
         datum: d.ausgabe.am || d.erstelltAm || null, wer: d.ausgabe.von || d.erstelltVon || "",
         herkunft: { view: "dokument", id: d.id },
         startStatus: stand,
