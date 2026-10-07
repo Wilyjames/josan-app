@@ -13,7 +13,7 @@ Lecture à blanc des 54 onglets de semaine (du 29.12.2025 au 10.01.2027), par le
 | cellules « kein Kasten » (avant tout titre de leur jour) | 5 124 | 5 119 |
 | cellules hors de tout groupe de colonnes, jamais lues ni montrées | 3 089 | 2 756, désormais montrées à l'aperçu sans destination |
 | absences lues | 135 (dont 5 fausses) | 130 |
-| KW 41 et 42 : cellules inconnues | 51 (17 en KW 41, 33 plus 1 hors Kasten en KW 42) | 1 (« RINGO », 05.10!G30) |
+| KW 41 et 42 : cellules inconnues | 51 (17 en KW 41, 33 plus 1 hors Kasten en KW 42) | 1 (« RINGO », 05.10!G30) ; 0 après le Wortlaut 463 (« RINGO » est Ringo Fischer) |
 
 Onglets hors format, que le lecteur ne prend pas et ne doit pas prendre (ce ne sont pas des semaines) : « UV Listen 2026 », « UV-RAUM ( KOBLENZ ) », « UV-RAUM( KAR ) », « UV-RAUM( STG ) », « UV-RAUM( MITTE ) », « UV-RAUM( WÜR ) », « FSG Schichten », « Mitarbeiter-Liste », « Tabelle1 », « Tabelle10 » à « Tabelle13 ».
 
@@ -24,7 +24,7 @@ Toutes les cellules que le lecteur du socle laissait inconnues sur les deux ongl
 | onglet | cellule | ligne | texte | Kasten | devient (nature / champ / règle) |
 |---|---|---|---|---|---|
 | 05.10.26-11.10.26 | Q29 | 29 | « Strecke 3610 Niederbrechen - Bad Camberg » | Niederbrechen/Bad Camberg | hinweis / z.hinweise[] / ortsangabe |
-| 05.10.26-11.10.26 | G30 | 30 | « RINGO » | Bf Einsiedlerhof | reste à classifier (aucune règle ne dit ce que c'est) |
+| 05.10.26-11.10.26 | G30 | 30 | « RINGO » | Bf Einsiedlerhof | Wortlaut 463 ③ : personne du mardi, gemeldet et abgerechnet « Ringo Fischer », sans fonction, remarque « RINGO: Ringo Fischer » |
 | 05.10.26-11.10.26 | K37 | 37 | « ABNAHME : » | Bf Einsiedlerhof | hinweis / z.hinweise[] / organisation-wort |
 | 05.10.26-11.10.26 | M37 | 37 | « BÜ-Niederbrechen) in km 59,409 » | Niederbrechen | hinweis / z.hinweise[] / ortsangabe |
 | 05.10.26-11.10.26 | G38 | 38 | « GÜLTIKEIT:  VON 12.07.2026  um 23h00  bis 26.09.2026 um 05h00 » | Bf Einsiedlerhof | hinweis / z.hinweise[] / organisation-wort |
@@ -36,8 +36,8 @@ Toutes les cellules que le lecteur du socle laissait inconnues sur les deux ongl
 | 12.10.26-18.10.26 | AE7 | 7 | « NOCH ZU KLÄREN » | aucun (deux lignes au-dessus du titre AE9) | hinweis du samedi de Lohr Am Main / organisation-wort |
 | 12.10.26-18.10.26 | M22, S22, Y22, AE22 | 22 | « G.016183825 » | Lohr Am Main | hinweis / z.hinweise[] / kennung-sonstige |
 | 12.10.26-18.10.26 | Q22, W22, AC22, AI22 | 22 | « km 310,600 - 319,200 » | Lohr Am Main | hinweis / z.hinweise[] / ortsangabe |
-| 12.10.26-18.10.26 | W26, X26 | 26 | « Artem, Zuentin » (sous S26 « Absperrposten ») | Pforzheim Bf | personne du jeudi, sans fonction, remarque « Absperrposten: Artem, Zuentin » |
-| 12.10.26-18.10.26 | W27, X27 | 27 | « Annie Begue », « Frau von Juri » (sous S27 « Absperrposten ») | Pforzheim Bf | personne du jeudi, gemeldet Annie Begue, abgerechnet Frau von Juri, sans fonction |
+| 12.10.26-18.10.26 | W26, X26 | 26 | « Artem, Zuentin » (sous S26 « Absperrposten ») | Pforzheim Bf | Wortlaut 463 ① : personne du jeudi, fonction 100 SI (SIPO), remarque « Absperrposten: Artem, Zuentin » |
+| 12.10.26-18.10.26 | W27, X27 | 27 | « Annie Begue », « Frau von Juri » (sous S27 « Absperrposten ») | Pforzheim Bf | personne du jeudi, gemeldet Annie Begue, abgerechnet Frau von Juri, fonction 100 SI (SIPO, Wortlaut 463 ①) |
 | 12.10.26-18.10.26 | S31 | 31 | « G.011605238 » | Pforzheim Bf | hinweis / z.hinweise[] / kennung-sonstige |
 | 12.10.26-18.10.26 | W31 | 31 | « Marco Wahl  +49 6324 93678 - 22 » | Pforzheim Bf | contact / z.kontakte[] / kontakt-ohne-etikett |
 | 12.10.26-18.10.26 | Q32 | 32 | « Brücke Kirch Göns Str. 3900 km 146.585 » | Kirch Göns | hinweis / z.hinweise[] / ortsangabe |
@@ -89,9 +89,9 @@ Noms avec espaces doubles ou finales (« Teddy Noumsi      », « Nya  Wilfried 
 1. **667 cellules « à classifier »** dans un Kasten, sur toute l'année. Elles ne sont pas perdues : elles entrent en consigne « vorgeschlagen » avec leur texte entier, et l'aperçu exige une décision pour chacune. Aucune règle honnête ne les lit : noms de lieu sans mot-clé (« Neidenfels ( Eberleburg ) », 23 ; « Radololfzell Konstanz », 18), sigles inconnus (« VEG 1208 », 18 ; « LW-Z », 9 ; « V / NKS / LW », 6 ; « A/L », 6), entreprises (« LEONHARD-WEISS », 20 ; « Intermetric », 8 ; « VISCO », 9), phrases (« PS: die Mitarbeiter arbeiten von 7H bis 20h nur die stunden abrechnen », 7), une fonction écrite une colonne trop à droite (18.05!B168 « SIPO 2 », 11). La liste complète : `node scripts/dispo/import-440-inventar.mjs --liste`.
 2. **5 119 cellules « kein Kasten »**, presque toutes dans le tableau d'en-tête des onglets de janvier à fin juin (lignes 2 à 36, 194 cellules par onglet : « BÜ-Osthofen F 627694-25 » puis une liste de prénoms, 29.12!E3 à AP21). Ce tableau n'est pas un plan de Schichten (il n'a ni titre LN/LO/RE, ni jour, ni fonction) ; il est montré à l'aperçu sans destination, comme avant.
 3. **2 756 cellules hors des groupes de colonnes**, montrées désormais à l'aperçu sans destination (elles n'étaient même pas lues). Ce sont la suite à droite du même tableau d'en-tête (colonnes AQ à BE, lignes 2 à 21), et des Kästen entiers posés à droite du dimanche SANS en-tête de jour : 16.02!AQ96 « NLA Aschaffenburg », 27.04!AQ147 « WÜR, 5321-2 », 01.06!AQ84 « Stützwand Neidenfels: », 08.06!AQ175, 15.06!AQ104, 22.06!AQ212 et 29.06!AQ199 « Tunnelsanierung », et 31.08!AW94 un Kasten « Ludwigsburg » daté du 07.09 (la semaine suivante). Un jour ne se devine pas : rien ne les écrit sans décision humaine.
-4. **« RINGO »** (05.10!G30), seul dans la colonne fonction du mardi de « Bf Einsiedlerhof », sans nom ni croix. Peut-être Ringo Fischer (SA, 29.12!Q40) ; la cellule ne le dit pas. Reste à classifier.
+4. **« RINGO »** (réglé depuis par le Wortlaut 463 ③ : c'est Ringo Fischer) (05.10!G30), seul dans la colonne fonction du mardi de « Bf Einsiedlerhof », sans nom ni croix. Peut-être Ringo Fischer (SA, 29.12!Q40) ; la cellule ne le dit pas. Reste à classifier.
 
-## 5. Questions pour Wilfrid (aucune n'a été tranchée à sa place)
+## 5. Questions pour Wilfrid, et ses réponses (Wortlaut 463, 08.10.2026 à 1 h 12 : « 1 oui  2 ) regarde sur lenachweis pdf 3) oui »)
 
 1. « Absperrposten » : Wilfrid a dit « ASP c'est SIPO » (16.09). ASP est l'abréviation usuelle d'Absperrposten ; faut-il lire « Absperrposten » comme 100 SIPO ? Aujourd'hui la personne entre sans fonction et la Schicht se montre incomplète.
 2. « Helfer ATWS », « ATWS Helfer », « HFE Helfer » : quelle fonction paie ? Aujourd'hui aucune n'est posée (avant, « Atws Helfer » donnait 400 ATWS BED et « HFE Helfer » 425 WS HFE, sur le premier mot).
@@ -106,11 +106,24 @@ Rejoué par `node scripts/dispo/import-440-vergleich.mjs` : le chemin de `kw41-4
 |---|---|---|
 | écran du socle, semaine vide | 20 Kästen, 145 personnes, 18 matériels ; Offenbach SANS heure | 11 Kästen, 97 personnes, 13 matériels |
 | écran du socle, par-dessus la semaine écrite | 145 personnes devenaient 279 | 97 devenaient 188 |
-| écran adapté, semaine vide | 20 Kästen, 19 lignes, 145 personnes, 18 matériels ; Offenbach « 21:00 » | 11 Kästen, 10 lignes, 99 personnes, 13 matériels |
+| écran adapté, semaine vide | 20 Kästen, 19 lignes, 145 personnes, 18 matériels ; Offenbach « 21:00 » (146 personnes depuis le Wortlaut 463 : Ringo Fischer) | 11 Kästen, 10 lignes, 99 personnes, 13 matériels |
 | écran adapté, par-dessus la semaine écrite | identique à la base | identique à la base, plus les 2 personnes de Pforzheim |
 
 Les écarts qui restent, un par un :
 
-1. KW 42, Pforzheim Bf, jeudi : deux personnes de plus (« Artem, Zuentin » ; « Annie Begue » abgerechnet « Frau von Juri »), sous « Absperrposten », sans fonction. Le remplacement de 23 h 28 les avait laissées en consigne « à classifier ».
+1. KW 42, Pforzheim Bf, jeudi : deux personnes de plus (« Artem, Zuentin » ; « Annie Begue » abgerechnet « Frau von Juri »), sous « Absperrposten » (depuis le Wortlaut 463, en 100 SI), sans fonction. Le remplacement de 23 h 28 les avait laissées en consigne « à classifier ».
 2. Les consignes reclassées : mêmes cellules, même texte, même identité `dispo:<cellule>`, mais une catégorie proposée (organisation ou matériel) au lieu d'aucune ; « Marco Wahl +49 6324 93678 - 22 » devient un contact ; « NOCH ZU KLÄREN » (AE7) entre au samedi de Lohr Am Main ; « Absperrposten: … » devient une remarque. Par-dessus la semaine écrite, la fusion ne double rien (même identité) mais ne remplace pas non plus une consigne d'import déjà posée : l'ancienne consigne « à classifier » reste à côté du contact et des deux personnes, jusqu'à ce qu'un humain la retire. C'est la règle de `dispoZusammenfuehren` (« l'import comble les trous, il ne contredit personne »), gardée telle quelle.
 3. Rien d'autre : titres, lignes, Spuren, heures, Kunde, A-Nummer, Treffpunkt, Ansprechpartner, SAP, Share-ID, Rechnungs-Nr. (vide sur ces deux semaines) et matériel sont identiques Kasten par Kasten.
+
+
+## 7. Wortlaut 463 : les trois réponses, appliquées
+
+1. « Absperrposten » est SIPO, code 100 (« 1 oui »). La table de lecture de la Dispo (`DISPO_SCHREIBWEISEN`) porte « ABSPERRPOSTEN » vers « SIPO ». Preuve sur l'original : le Tagesnachweis FWD et FSG (`docs/AUTOPILOT/V10/VORLAGEN/leer/Vorlage_LNW_FWD_LEER.pdf` et `Vorlage_LNW_FSG_LEER.pdf`, légende « beschäftigt als ») imprime « A  = Sicherungsposten / Absperrposten » sur une seule lettre. Effet : 12.10!S26 et S27, Artem, Zuentin et Annie Begue (abgerechnet Frau von Juri) entrent en 100 SI au jeudi de Pforzheim Bf.
+2. La fonction qui paie se lit sur le Leistungsnachweis PDF (« 2 ) regarde sur lenachweis pdf »). Règle : quand la tête porte « Helfer » et un autre mot de fonction, l'autre mot dit la fonction, lue sur la LETTRE que l'original lui donne ; « Helfer » est la précision, et la tête entière reste en remarque (`DISPO_HELFER_MIT`).
+   Preuves, lues dans le texte des trois originaux vierges :
+   « HFE Helfer », « Helfer HFE » : l'original InfraGO (`Vorlage_LNW_DB_Infrago_LEER.pdf`, colonne « Tätigkeit ») imprime « V: HFE-Bediener ATWS », lettre de 425 WS HFE dans `ROLLEN_MAPPING` (kunden.js). Lecture : 425.
+   « Helfer ATWS », « ATWS Helfer » : les originaux n'impriment ATWS QUE comme Bediener, « U: Bediener ATWS » (InfraGO) et « U  = AWS - Bediener » (FWD, FSG). L'aide d'un Bediener a sa propre lettre : « F: HIB » sur l'InfraGO (375 Hilfsbediener, `ROLLEN_MAPPING` « 375 : F »), « G  = Helfer im Bahnbetrieb » sur le FWD. Le classeur le confirme : le 02.02.2026, le Kasten « Ashaffenburg » porte « BED » (A161, Diffi Nidelle) ET « Atws Helfer » (A164, Antoine Kamdem) ; le Bediener y est un autre homme. Lecture : 375 HIB, comme « HELFER FA » dans la maison. C'est une lecture de la légende, pas un mot de Wilfrid : à confirmer s'il voulait 400.
+   Effet sur l'année : 18 lignes passent de « sans fonction » à HIB ou HFE ; aucune en KW 41 ni en KW 42.
+3. « RINGO » est Ringo Fischer (« 3) oui »). Table `DISPO_KURZNAMEN` (un seul nom, celui que Wilfrid a nommé) : un nom court SEUL sur sa ligne devient la personne, gemeldet et abgerechnet, sans fonction (la cellule n'en dit aucune), et le mot reste en remarque. Identifiant Stammdaten : aucune fiche « Ringo Fischer » n'est dans le dépôt (ni `src/lib/demoData.js`, ni la photo de production `CLAUSE-377-SAUVEGARDE-prod-2026-10-07T21-29-53-262Z.json`, qui ne porte que les semaines) ; le nom est donc posé SANS `maId`, et la fiche se rattache par le nom, comme tous les noms lus dans la Dispo. Sur l'année, 3 cellules « RINGO » se lisent ainsi.
+
+KW 41 et 42 après le Wortlaut 463 : 3 cellules changent de lecture (05.10!G30 « RINGO », 12.10!S26 et S27 « Absperrposten »), et avec elles les 4 cellules de noms de leurs deux lignes (W26, X26, W27, X27), qui reçoivent la fonction 100 SI. Cellules inconnues : 0. L'écran rend KW 41 : 20 Kästen, 19 lignes, 146 personnes, 18 matériels ; KW 42 : 11 Kästen, 10 lignes, 99 personnes, 13 matériels.
