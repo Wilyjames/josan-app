@@ -58,10 +58,11 @@ describe("① le poste ouvert : une fonction seule sur sa ligne est un poste à 
     expect(p).toHaveLength(7);
     expect(p.every((x) => !x.gemeldet && !x.abgerechnet)).toBe(true);
     expect(p.filter((x) => x.funktion === "SA")).toHaveLength(3);
-    expect(p.find((x) => x.funktion === "SAS").zweitfunktion).toBeTruthy();
+    // 07.10.2026 : le sigle est rendu avec son code et dans la graphie de la maison (« 300 SAS », « 250 BAE », clause BE→BAE) ; la paire se reconnaît au sigle.
+    expect(p.find((x) => /bSASb/.test(x.funktion)).zweitfunktion).toMatch(/BAE/);
   });
   it("« ATWS 60 M » n'est jamais un poste : c'est soixante mètres d'ATWS", () => {
-    expect(leute(b, 1).some((x) => /ATWS/.test(x.funktion) && !x.gemeldet && x.funktion !== "400 ATWS B")).toBe(false);
+    expect(leute(b, 1).some((x) => /ATWS/.test(x.funktion) && !x.gemeldet && x.funktion !== "400 ATWS BED")).toBe(false);
     expect(b.mat).toEqual(expect.arrayContaining([expect.objectContaining({ tag: 1, name: "ATWS", menge: "60", einheit: "m" })]));
   });
 });
@@ -104,7 +105,7 @@ describe("③ un nom sous un mot qui n'est pas une fonction entre dans la Schich
   });
   it("« BED Zöllner » : la fonction BED, et « Zöllner » en remarque", () => {
     const b = kasten(w, "(FSG) Gelnhausen 5.17");
-    expect(leute(b, 1)[0]).toMatchObject({ funktion: "400 ATWS B", gemeldet: "Honore Kaptuemen Nzoupet" });
+    expect(leute(b, 1)[0]).toMatchObject({ funktion: "400 ATWS BED", gemeldet: "Honore Kaptuemen Nzoupet" });
     expect(JSON.stringify(b.days[1].z.bemerkungen)).toContain("Zöllner: Honore Kaptuemen Nzoupet");
   });
   it("une remarque libre dans la colonne des noms ne devient pas une personne", () => {
