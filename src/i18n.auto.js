@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Dieser Kasten": "Ce Kasten",
     "Nur diesen Tag öffnen": "Ouvrir ce jour seulement",
     "Noch niemand eingeplant": "Personne n'est encore planifié",
     "mit Fahrzeug": "avec véhicule",
@@ -12931,6 +12932,7 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    "Dieser Kasten": "This box",
     "Nur diesen Tag öffnen": "Open this day only",
     "Noch niemand eingeplant": "Nobody planned yet",
     "mit Fahrzeug": "with vehicle",
@@ -25840,6 +25842,7 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    "Dieser Kasten": "Bu kutu",
     "Nur diesen Tag öffnen": "Yalnızca bu günü aç",
     "Noch niemand eingeplant": "Henüz kimse planlanmadı",
     "mit Fahrzeug": "araçla",
@@ -38749,6 +38752,7 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    "Dieser Kasten": "Ten Kasten",
     "Nur diesen Tag öffnen": "Otwórz tylko ten dzień",
     "Noch niemand eingeplant": "Nikt jeszcze nie zaplanowany",
     "mit Fahrzeug": "z pojazdem",
@@ -51664,6 +51668,7 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    "Dieser Kasten": "Acest Kasten",
     "Nur diesen Tag öffnen": "Deschide doar această zi",
     "Noch niemand eingeplant": "Nimeni planificat încă",
     "mit Fahrzeug": "cu vehicul",

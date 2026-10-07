@@ -18038,4 +18038,194 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 }
 /* ---- fin LE BANDEAU DE LA SESSION ---- */
 
+/* ============================================================
+   LA FINITION, 07.10.2026. Wortlaut 420, 421, 422 :
+   « c est beau mais ca peut etre bien plus chic rafinnee ,professionnel et
+   beau », « non les emojis sont bien j aime », « mm ceci doit etre plus
+   raffiner et plus premium et ce partt ds l app ».
+   Ce qui pesait, lu sur les captures : des pilules de 44 px en gras 800 au
+   bureau, des aplats beiges sur le geste principal, des phrases entieres en
+   rouge, des cadres dans des cadres. Ce bloc vient EN DERNIER dans la
+   feuille : il ne reecrit aucune regle, il pose la finition par-dessus.
+   Les emojis restent (421). Le pouce garde ses 44 px au telephone : toutes
+   les hauteurs compactes vivent sous min-width:621px, la regle generale du
+   telephone (button, .btn, .chip : 44 px) reste maitresse sous 620 px.
+   Jetons seulement : aucune couleur en dur, aucun degrade, aucun !important.
+   ============================================================ */
+
+/* 1 · LES PRIMITIVES PARTAGEES, PARTOUT DANS L APP (422). La graisse du
+   geste passe de 800 a 600, le liseré de 1,5 px a 1 px, le survol ne saute
+   plus : il eclaircit. Le bouton principal garde l or de la maison, mais
+   plus son halo de 18 px. */
+.btn,.btn-ghost{font-weight:var(--fw-text);border-width:1px;letter-spacing:.005em}
+.btn:hover:not(:disabled),.btn-ghost:hover:not(:disabled){transform:none;background:var(--flaeche-tief)}
+.btn-prim{font-weight:var(--fw-stark);letter-spacing:.01em;box-shadow:var(--sh-1)}
+.btn-prim:hover:not(:disabled){transform:none;box-shadow:var(--sh-2)}
+.linkbtn{font-weight:var(--fw-text)}
+.pa2-chip{font-weight:var(--fw-text);font-size:var(--t-klein);border-color:var(--linie);border-radius:var(--r-s)}
+.pa2-chip:hover{background:var(--flaeche-tief)}
+.pa2-chip-an{background:var(--akzent-weich);border-color:var(--akzent);color:var(--akzent-tx)}
+.sm-chip{font-weight:var(--fw-text)}
+
+/* 2 · JOSAN DENKT MIT (422). La gravite se dit par un point devant la
+   phrase, plus par la phrase entiere en rouge ; la dimension est une
+   petite capitale avec son embleme, plus une pastille ; les trois gestes
+   sont compacts et fins, a droite de la phrase au bureau ; le geste qui
+   fait le travail est le seul plein, a l encre ; le Warum est un filet,
+   plus un pave. */
+.jd-band{gap:0;padding:var(--sp-3) var(--sp-4);border:1px solid var(--linie);
+ border-left:2px solid var(--akzent);border-radius:var(--r-m);box-shadow:var(--sh-1)}
+.jd-band-stumm{border-left-color:var(--linie)}
+.jd-kopf{font-size:var(--t-mikro);font-weight:var(--fw-text);letter-spacing:.12em;
+ color:var(--tx-muted);padding-bottom:var(--sp-2)}
+.jd-kopf>b{font-weight:var(--fw-text)}
+.jd-liste{gap:0}
+.jd-satz{gap:var(--sp-2);padding:var(--sp-3) 0;border-top:1px solid var(--linie-weich)}
+.jd-satz:first-child{border-top:1px solid var(--linie-weich);padding-top:var(--sp-3)}
+.jd-satz:last-child{padding-bottom:0}
+.jd-zeile{gap:6px var(--sp-2);align-items:baseline}
+.jd-dim{padding:0;border-radius:0;background:none;font-size:var(--t-mikro);
+ font-weight:var(--fw-text);letter-spacing:.08em;text-transform:uppercase;color:var(--tx-muted)}
+.jd-text{font-weight:var(--fw-text);color:var(--tinte)}
+.jd-rot .jd-text,.jd-orange .jd-text{color:var(--tinte)}
+.jd-text::before{content:"";display:inline-block;width:7px;height:7px;margin:0 8px 0 2px;
+ border-radius:50%;background:var(--linie-stark);vertical-align:.12em}
+.jd-rot .jd-text::before{background:var(--st-gefahr)}
+.jd-orange .jd-text::before{background:var(--st-warn)}
+.jd-namen{color:var(--tx-muted)}
+.jd-gesten{gap:6px}
+.jd-g{border:1px solid var(--linie);border-radius:var(--r-s);background:var(--flaeche);
+ color:var(--tinte);font-weight:var(--fw-text);font-size:var(--t-klein);
+ transition:background var(--tr-fix),border-color var(--tr-fix)}
+.jd-g:hover{background:var(--flaeche-tief);border-color:var(--linie-stark)}
+.jd-g:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.jd-g-tun{background:var(--tinte);border-color:var(--tinte);color:var(--flaeche)}
+.jd-g-tun:hover{background:var(--tinte);border-color:var(--tinte);opacity:.88}
+.jd-warum{margin:2px 0 0;padding:2px 0 2px var(--sp-3);border-radius:0;background:none;
+ border-left:2px solid var(--linie-stark);color:var(--tinte);max-width:var(--lese)}
+.jd-warum p{margin:0 0 6px;line-height:var(--lh-text)}
+.jd-warum .jd-k{font-weight:var(--fw-text);color:var(--tx-muted)}
+.jd-warum .jd-g{margin-top:var(--sp-1)}
+.jd-anderswo .jd-g{margin-left:auto}
+@media screen and (min-width:621px){
+ .jd-satz{display:grid;grid-template-columns:minmax(0,1fr) auto;column-gap:var(--sp-4);align-items:center}
+ .jd-warum{grid-column:1/-1}
+ .jd-gesten{justify-content:flex-end;flex-wrap:nowrap}
+ .jd-g{min-height:32px;padding:0 var(--sp-3)}
+}
+
+/* 3 · LE WOCHENPLAN, LA TETE (420). La densite est un selecteur segmente
+   fin, plus trois pilules dorees ; le compte des incompletes est une
+   etiquette rouge pale, plus un aplat bordeaux plein ; le sommaire et les
+   deux sauts sont des gestes de filet. */
+.wm-head{align-items:center;gap:var(--sp-2) var(--sp-3);padding:0 0 var(--sp-3);
+ margin-bottom:var(--sp-3);border-bottom:1px solid var(--linie-weich)}
+.wm-dichte{gap:2px;padding:2px;border:1px solid var(--linie);border-radius:var(--r-s);background:var(--flaeche-tief)}
+.wm-dichte .pa2-chip{border:0;border-radius:8px;background:none;color:var(--tx-muted);padding:0 var(--sp-3)}
+.wm-dichte .pa2-chip:hover{background:none;color:var(--tinte)}
+.wm-dichte .pa2-chip-an,.wm-dichte .pa2-chip-an:hover{background:var(--flaeche);color:var(--tinte);box-shadow:var(--sh-1)}
+.wm-luecken-zahl,.wm-luecken-sprung{border-radius:var(--r-s);font-weight:var(--fw-text);border-width:1px}
+.wm-luecken-zahl{border-color:var(--st-gefahr-fl);background:var(--st-gefahr-fl);color:var(--st-gefahr)}
+.wm-luecken-zahl.an{border-color:var(--st-gefahr);background:var(--st-gefahr);color:var(--flaeche)}
+.wm-luecken-sprung{border-color:var(--linie);background:var(--flaeche);color:var(--tinte)}
+.wm-luecken-sprung:hover,.wm-navi-knopf:hover,.wm-inhalt summary:hover{background:var(--flaeche-tief)}
+.wm-navi-knopf,.wm-inhalt summary{border-color:var(--linie);background:var(--flaeche);font-weight:var(--fw-text);color:var(--tinte)}
+[data-theme=dark] .wm-luecken-zahl{border-color:var(--st-gefahr-fl);background:var(--st-gefahr-fl);color:var(--st-gefahr)}
+[data-theme=dark] .wm-luecken-zahl.an{border-color:var(--st-gefahr);background:var(--st-gefahr);color:var(--flaeche)}
+[data-theme=dark] .wm-luecken-sprung,[data-theme=dark] .wm-navi-knopf,[data-theme=dark] .wm-inhalt summary{border-color:var(--linie);background:var(--flaeche);color:var(--tinte)}
+[data-theme=dark] .wm-dichte{border-color:var(--linie);background:var(--flaeche-tief)}
+@media screen and (min-width:621px){
+ .wm-dichte .pa2-chip{min-height:28px}
+ .wm-luecken-zahl,.wm-luecken-sprung,.wm-navi-knopf,.wm-inhalt summary{min-height:32px;padding:0 var(--sp-3)}
+ .wm-inhalt summary{display:inline-flex;align-items:center}
+}
+
+/* 4 · LE WOCHENPLAN, LA GRILLE (420). Les etiquettes du bandeau perdent
+   leur pastille : du texte fin, la couleur reservee au point qui le
+   precede. Les sigles de fonction perdent leur pave beige. Les jours vides
+   ne dessinent plus un pointille appuye : un filet a peine visible, le +
+   au survol. Le jour courant : son chiffre a l or, un trait sous lui. */
+.wm-band{padding:var(--sp-2) var(--sp-3);gap:6px var(--sp-3)}
+.wm-band-tag{border:0;border-radius:0;padding:0;background:none;color:var(--tx-muted);font-weight:var(--fw-text)}
+.wm-band-tag.wm-zl-rund,.wm-band-tag.wm-zl-soll,.wm-band-tag.wm-zl-luecken,.wm-band-tag.wm-zl-deckung{background:none;border:0}
+.wm-band-tag.wm-zl-rund::before,.wm-band-tag.wm-zl-soll::before,.wm-band-tag.wm-zl-luecken::before,.wm-band-tag.wm-zl-deckung::before{
+ content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:0 0 auto}
+.wm-band-tag.wm-zl-soll{color:var(--akzent-tx)}
+.wm-band-tag.wm-zl-luecken{color:var(--st-gefahr)}
+[data-theme=dark] .wm-band-tag{background:none;color:var(--tx-muted)}
+[data-theme=dark] .wm-band-tag.wm-zl-luecken{color:var(--st-gefahr)}
+.wm-schicht-tuer{border-color:var(--linie);border-radius:var(--r-s)}
+.wm-schicht-tuer button{color:var(--tx-muted);font-weight:var(--fw-text)}
+.wm-schicht-tuer button:hover{background:var(--flaeche-tief);color:var(--tinte)}
+.wm-schicht-tuer .wm-tuer-kopf{color:var(--tinte)}
+.wm-linie{border-color:var(--linie-weich);border-radius:var(--r-m);box-shadow:var(--sh-1)}
+.wm-linien .wm-fn{background:none;padding:0;border-radius:0;font-weight:var(--fw-text);letter-spacing:.06em;color:var(--tx-muted)}
+.wm-linien .wm-crow b{font-weight:var(--fw-text)}
+.wm-linien .wm-leer{border:1px dashed var(--linie-weich)}
+.wm-linien .wm-leer:hover{border-color:var(--linie-stark)}
+[data-theme=dark] .wm-linien .wm-leer{border-color:var(--linie-weich)}
+.wm-tick{border:0;background:none;padding:0 2px;font-weight:var(--fw-text);color:var(--tx-muted)}
+.wm-tick.on{border:0;background:none;color:var(--st-ok)}
+.wm-linien .wm-kopf .wm-n{font-weight:var(--fw-text)}
+.wm-linien .wm-kopf.today{border-bottom:2px solid var(--akzent)}
+.wm-linien .wm-kopf.today .wm-n{color:var(--akzent-tx)}
+/* 5 · LES OUTILS DANS LE BAUSTELLENKASTEN (423). « n oublie pas les outils
+   de duplication ,et tt ce que je t ai demander..qui doit etre dans le
+   baustellekasten..fruhschicht , spaet usw ». Une rangee « Schichten »
+   (Frueh, Tag, Spaet, Nacht, rund um die Uhr, Soll) sous les jours, et
+   « Tag duplizieren » sur l en-tete de chaque jour. Sur la carte de la
+   grille, le geste de duplication ne se cache plus derriere le survol :
+   il reste visible, discret, et s affirme au survol. */
+.k2-werkzeug{display:flex;align-items:center;gap:var(--sp-2) var(--sp-3);flex-wrap:wrap;
+ margin:0 0 var(--sp-2);padding:var(--sp-2) 16px;border-bottom:1px solid var(--linie-weich)}
+.k2-werkzeug-t{display:inline-flex;align-items:baseline;gap:var(--sp-2);font-size:var(--t-mikro);
+ font-weight:var(--fw-text);letter-spacing:.1em;text-transform:uppercase;color:var(--tx-muted)}
+.k2-werkzeug-t em{font-style:normal;letter-spacing:0;text-transform:none;font-size:var(--t-klein);color:var(--tinte)}
+.k2-werkzeug-knoepfe{display:inline-flex;gap:6px;flex-wrap:wrap}
+.k2-werkzeug .btn-ghost{font-size:var(--t-klein);padding:0 var(--sp-3);border-radius:var(--r-s);box-shadow:none}
+.k2-tag-dup{margin-left:var(--sp-2);border:1px solid var(--linie);border-radius:var(--r-s);background:var(--flaeche);
+ color:var(--tinte);font:inherit;font-size:var(--t-klein);font-weight:var(--fw-text);padding:0 var(--sp-3);cursor:pointer;white-space:nowrap}
+.k2-tag-dup:hover{background:var(--flaeche-tief);border-color:var(--linie-stark)}
+.k2-tag-dup:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.wm-linien .wm-card{position:relative}
+.wm-linien .wm-band .wm-zl-plus{align-self:center;min-height:0;height:auto;width:auto;padding:0 var(--sp-3);border:1px solid var(--linie);
+ border-radius:var(--r-s);background:var(--flaeche);color:var(--tinte);font-size:var(--fs-xs);font-weight:var(--fw-text);box-shadow:none}
+.wm-linien .wm-band .wm-zl-plus:hover{background:var(--flaeche-tief)}
+[data-theme=dark] .wm-linien .wm-band .wm-zl-plus{background:var(--flaeche);border-color:var(--linie);color:var(--tinte)}
+.wm-band-tun{align-self:center}
+@media screen and (min-width:621px){
+ .k2-werkzeug .btn-ghost,.k2-tag-dup{min-height:32px}
+ .wm-linien .wm-band .wm-zl-plus{min-height:32px}
+ /* Au bureau, le geste de duplication de la carte se pose PAR-DESSUS au
+    survol : il ne prend jamais la place de l heure. Dans le Kasten, il est
+    toujours la (« Tag duplizieren » sur chaque jour). */
+ .wm-linien .wm-card .wm-k1 .wm-dup{position:absolute;top:4px;right:4px;z-index:1;background:var(--flaeche);
+  border:1px solid var(--linie);border-radius:6px;box-shadow:var(--sh-1)}
+}
+@media screen and (max-width:620px){
+ .k2-werkzeug{padding-left:var(--sp-2);padding-right:var(--sp-2)}
+ .k2-werkzeug-knoepfe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));width:100%}
+ .k2-tag-dup{min-height:var(--tap);margin-left:0}
+ .wm-linien .wm-band .wm-zl-plus{min-height:var(--tap)}
+ .wm-linien .wm-k1 .wm-dup{display:inline-flex}
+}
+/* 6 · ENCORE PLUS BEAU (424, « je trouve que ca peut etre plus beau »).
+   Un seul liseré rouge : la Schicht incomplete le porte, la ligne ne le
+   double plus (sa marque reste dans le bandeau, « N unvollstaendig »).
+   Les etiquettes du bandeau se centrent sur le nom au lieu de s aligner
+   sur une ligne de base qu un point vide fausse. Au bureau, un jour vide
+   ne dessine plus de cadre : l espace suffit, le cadre et le + viennent au
+   survol ou au clavier. */
+.wm-linie.wm-zl-rot{box-shadow:var(--sh-1)}
+[data-theme=dark] .wm-linie.wm-zl-rot{box-shadow:none}
+.wm-linien .wm-band{align-items:center}
+.wm-band-tag{align-self:center;line-height:var(--lh-eng)}
+@media screen and (min-width:621px) and (hover:hover){
+ .wm-linien .wm-leer{border-color:transparent;transition:border-color var(--tr-fix)}
+ .wm-linien .wm-leer:hover,.wm-linien .wm-leer:focus-within{border-color:var(--linie-stark)}
+ [data-theme=dark] .wm-linien .wm-leer{border-color:transparent}
+ [data-theme=dark] .wm-linien .wm-leer:hover,[data-theme=dark] .wm-linien .wm-leer:focus-within{border-color:var(--linie)}
+}
+/* ---- fin LA FINITION ---- */
+
 `;

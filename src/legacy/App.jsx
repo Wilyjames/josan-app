@@ -8921,6 +8921,22 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
           </div></div>);})()}
       <div className="k2-days">{DAYS_S.map((ds,d)=>{const D=b.days[d];const on=!!(tagGeplant(D));
         return<button key={d} className={"daychip"+(on?" on":"")} onClick={()=>toggleDay(bi,d)}>{ds}</button>;})}</div>
+      {/* Wortlaut 423 : « n oublie pas les outils de duplication ,et tt ce que
+          je t ai demander..qui doit etre dans le baustellekasten..fruhschicht ,
+          spaet usw ». Les outils de la ligne (clause 374 : Früh, Spät, Nacht,
+          rund um die Uhr ; Soll) vivent AUSSI dans le Kasten, là où l'on
+          planifie ; dupliquer un jour est sur chaque jour, plus bas. */}
+      {!nurLesen&&<div className="k2-werkzeug no-print" data-anker="kasten.werkzeug" role="group" aria-label={tt("Schicht hinzufügen")}>
+        <span className="k2-werkzeug-t">{tt("Schichten")}{SPUREN[clean(b.spur).toUpperCase()]?<em>{tt("Dieser Kasten")}: {tt(SPUREN[clean(b.spur).toUpperCase()].name)}</em>:null}</span>
+        <span className="k2-werkzeug-knoepfe">
+          {SPUR_CODES.map(code=>(
+            <button key={code} type="button" className="btn-ghost" data-anker={"kasten.spur-"+code}
+              title={tt(SPUREN[code].name)+" · "+tt("anlegen")} onClick={()=>spurenOeffnen(bi,[code])}>＋ {tt(SPUREN[code].kurz)}</button>))}
+          <button type="button" className="btn-ghost" data-anker="kasten.rund-um-die-uhr"
+            title={tt("Rund um die Uhr: zwei oder drei Schichten")} onClick={()=>spurenOeffnen(bi,["F","S","N"])}>◷ {tt("Rund um die Uhr")}</button>
+          <button type="button" className="btn-ghost" data-anker="kasten.soll"
+            title={tt("Sollbesetzung der Baustelle festlegen")} onClick={()=>sollOeffnen(bi)}>{tt("Soll")}</button>
+        </span></div>}
       {!act.length&&<div className="k2-empty"><span className="k2-empty-ic">🗓</span><span>{tt("Oben die Tage wählen — dann Mitarbeiter, Material und Status planen.")}</span></div>}
       {kastenTag!=null&&openBi===bi&&act.includes(kastenTag)&&<div className="k2-nurtag no-print" data-anker="kasten.nur-tag">
         <span>{tt("Nur dieser Tag")}: <b>{tt(DAYS[kastenTag])}</b></span>
@@ -8945,6 +8961,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               </span>
             </div>);})()}
           <div className="k2-dayh"><b className="k2-dn">{tt(DAYS[d])}</b>
+            {/* Wortlaut 374 et 423 : dupliquer CE jour à 100 %, depuis le Kasten. */}
+            {!nurLesen&&<button type="button" className="k2-tag-dup" data-anker="kasten.tag-duplizieren"
+              title={tt("Tag duplizieren")} aria-label={tt("Tag duplizieren")+" · "+tt(DAYS[d])}
+              onClick={()=>dupOeffnen(bi,d)}>⧉ {tt("Tag duplizieren")}</button>}
             {/* n°160 : une rectification du Verlauf qui vise CE jour se voit
                 ICI, là où la valeur démentie continue de s'afficher. */}
             <RichtigstellungMarke bezug={{weekTag:week.tag,bi,tag:d}}/>

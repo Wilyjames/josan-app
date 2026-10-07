@@ -7983,3 +7983,17 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    allégées ; et parce que « partout dans l'app », la même finition sur les
    boutons et pastilles partagés. Les émojis restent (clause 421).]
 
+« n oublie pas les outils de duplication ,et tt ce que je t ai demander..qui doit etre dans le baustellekasten..fruhschicht , spaet usw » puis « je trouve que ca peut etre plus beau » (07.10.2026, Wilfrid, CEO), pendant la finition des clauses 420 à 422.
+
+[→ (423) LE BAUSTELLENKASTEN PORTE SES OUTILS. Ce que la clause 374
+   demandait pour la ligne vit aussi dans le Kasten, là où l'on planifie :
+   une rangée « Schichten » (Früh, Tag, Spät, Nacht, rund um die Uhr, Soll)
+   et « Tag duplizieren » sur chaque jour, à 100 %. Sur la carte de la
+   grille, la duplication ne mange jamais l'heure : au bureau elle se pose
+   par-dessus au survol, au téléphone elle reste visible.]
+
+[→ (424) ENCORE PLUS BEAU. La finition continue au-delà de 420 : un seul
+   liseré rouge (celui de la Schicht, pas celui de la ligne en plus), des
+   jours vides qui ne dessinent plus de cadre tant qu'on ne les survole pas,
+   des étiquettes alignées sur le nom. Clichés montrés avant la pose.]
+
