@@ -343,6 +343,19 @@ export const AKTION_LABEL = {
   // motivé (modules/projekte/qmFreigabe.js).
   qm_freigabe_erteilt: "QM-Freigabe einer Vorlage erteilt",
   qm_freigabe_zurueckgezogen: "QM-Freigabe einer Vorlage zurückgezogen",
+  // 08.10.2026 · clause 396 — L'AUDIT-MAPPE (data/repositories/auditMappe.js) :
+  // ouvrir, tirer le périmètre, constater à la main, saisir la Gleissicherung.
+  auditmappe_angelegt: "Audit-Mappe angelegt",
+  auditmappe_umfang: "Umfang der Audit-Mappe festgelegt",
+  auditmappe_befund: "Kettenglied der Audit-Mappe festgehalten",
+  auditmappe_gleis: "Gleissicherung der Audit-Mappe erfasst",
+  auditmappe_zurueckgezogen: "Audit-Mappe zurückgezogen",
+  auditmappe_wiederhergestellt: "Audit-Mappe wiederhergestellt",
+  // 08.10.2026 — deux codes émis par la tête fusionnée sans libellé (banc
+  // K-1676 ②) : l'effacement d'une ligne de personne au Wochenplan
+  // (App.jsx) et la règle de seuil du Kraftstoff (clauses 416 et 419).
+  personenzeile_geloescht: "Personenzeile gelöscht",
+  verbrauch_schwelle_gespeichert: "Verbrauchsschwelle gespeichert",
   // 01.10.2026 · S5 — LE REGISTRE DES NICHTKONFORMITÄTEN (concept DB R13,
   // lib/audit/nichtkonformitaeten.js). Les neuf gestes des six étapes ; une
   // correction déclarée et une efficacité vérifiée ont chacune leur code,

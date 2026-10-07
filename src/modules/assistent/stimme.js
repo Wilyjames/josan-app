@@ -84,19 +84,92 @@ export function diktieren({ sprache = "de", speicher = null, onText, onEnde, w =
   return { stop: () => { try { r.stop(); } catch { /* déjà arrêtée */ } } };
 }
 
-/** Lit un texte à voix haute, localement. Rend `false` si la synthèse
- *  n'est pas portée ; `true` si la lecture est partie. */
-export function vorlesen(text, { sprache = "de", w = fenster() } = {}) {
-  if (!vorlesenVerfuegbar(w)) return false;
+// ============================================================
+//  08.10.2026 · CLAUSE 457 — « La fonction vocale de josan assisgant ne
+//  fonctionne pas..ca doit etre corriger ».
+//
+//  DEUX DÉFAUTS, ET LE SECOND EMPÊCHAIT DE TROUVER LE PREMIER.
+//
+//  ① LE SILENCE N'AVAIT PAS DE MOTIF. `vorlesen` rendait `false` et c'était
+//  tout : l'écran ne disait rien, le bouton paraissait mort, et personne ne
+//  pouvait rapporter autre chose que « ça ne marche pas ». Un refus sans son
+//  motif est interdit dans cette maison. Les raisons sont donc NOMMÉES et
+//  remontent par `onFehler`.
+//
+//  ② SUR ANDROID, LA VOIX ARRIVE APRÈS L'ORDRE. `getVoices()` est
+//  asynchrone : au premier appel la liste est vide, et un `speak()` lancé à
+//  cet instant ne rend AUCUN son, sans erreur ni exception. C'est la cause la
+//  plus probable de ce que Wilfrid voit, et elle explique le silence muet.
+//  On attend donc `voiceschanged` une fois, avec une borne de 1,2 s pour ne
+//  jamais rester suspendu, puis on parle. Et on choisit explicitement une
+//  voix de la langue demandée : sans elle, le moteur prend sa voix par
+//  défaut, qui lit l'allemand avec une bouche anglaise ou ne lit rien.
+//
+//  CE QUI RESTE À MESURER SUR UN VRAI TÉLÉPHONE, et que ce fichier ne peut
+//  pas trancher : un navigateur qui bloque la synthèse ou la reconnaissance
+//  (Brave le fait par défaut), et la permission du micro dans l'application
+//  installée. Après ce correctif, l'écran nommera laquelle.
+// ============================================================
+/** Les raisons nommées d'un silence. Jamais un `false` nu. */
+export const STIMME_GRUND = Object.freeze({
+  NICHT_UNTERSTUETZT: "nicht_unterstuetzt",
+  LEER: "leer",
+  KEINE_STIMME: "keine_stimme",
+  FEHLER: "fehler",
+});
+
+/** La voix de cette langue, ou `null` si le moteur n'en porte aucune. */
+export function stimmeFuer(sprache, w = fenster()) {
+  if (!w || !w.speechSynthesis || typeof w.speechSynthesis.getVoices !== "function") return null;
+  let liste;
+  try { liste = w.speechSynthesis.getVoices() || []; } catch { return null; }
+  const kurz = bcp47(sprache).slice(0, 2).toLowerCase();
+  return liste.find((v) => v && typeof v.lang === "string"
+    && v.lang.replace(/_/g, "-").toLowerCase().startsWith(kurz)) || null;
+}
+
+/** Lit un texte à voix haute, localement. Rend `false` quand la lecture ne
+ *  peut pas partir, et `onFehler` reçoit alors la raison nommée ; `true` si
+ *  elle est partie, ou si elle part dès que les voix du système arrivent. */
+export function vorlesen(text, { sprache = "de", w = fenster(), onFehler = null } = {}) {
+  const sag = (grund) => {
+    if (onFehler) { try { onFehler(grund); } catch { /* l'appelant ne casse pas la voix */ } }
+    return false;
+  };
+  if (!vorlesenVerfuegbar(w)) return sag(STIMME_GRUND.NICHT_UNTERSTUETZT);
   const t = String(text == null ? "" : text).trim();
-  if (!t) return false;
-  try {
-    w.speechSynthesis.cancel();
-    const u = new w.SpeechSynthesisUtterance(t);
-    u.lang = bcp47(sprache);
-    w.speechSynthesis.speak(u);
-    return true;
-  } catch { return false; }
+  if (!t) return sag(STIMME_GRUND.LEER);
+
+  const sprechen = () => {
+    try {
+      w.speechSynthesis.cancel();
+      const u = new w.SpeechSynthesisUtterance(t);
+      u.lang = bcp47(sprache);
+      const v = stimmeFuer(sprache, w);
+      if (v) u.voice = v;
+      u.onerror = () => sag(STIMME_GRUND.FEHLER);
+      w.speechSynthesis.speak(u);
+      return true;
+    } catch { return sag(STIMME_GRUND.FEHLER); }
+  };
+
+  let liste;
+  try { liste = w.speechSynthesis.getVoices() || []; } catch { liste = []; }
+  if (liste.length) return sprechen();
+
+  // Les voix ne sont pas encore là : on attend l'événement, une seule fois,
+  // et une borne de temps empêche d'attendre pour rien. Passé la borne, on
+  // tente quand même : certains moteurs parlent sans jamais publier de liste.
+  let fertig = false;
+  const los = () => {
+    if (fertig) return; fertig = true;
+    if (!sprechen()) sag(STIMME_GRUND.KEINE_STIMME);
+  };
+  try { w.speechSynthesis.addEventListener("voiceschanged", los, { once: true }); }
+  catch { /* un moteur sans écouteur : la borne s'en charge */ }
+  if (typeof w.setTimeout === "function") w.setTimeout(los, 1200);
+  else los();
+  return true;
 }
 
 export function vorlesenStoppen(w = fenster()) {

@@ -288,6 +288,10 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
       // (vue « matverfolgung »). Les trois profils du standard les voient, et
       // la clause ci-dessous le verifie d elle-meme.
       erfahrung: ["ln", "unterkunft", "matverfolgung"],
+      // 08.10.2026, clause 396 (lot Q6) — tenir l AUDIT-MAPPE. Un seul ecran,
+      // le sien (vue « auditmappe »), que les trois profils du standard ont
+      // dans leur liste ; la clause ci-dessous le verifie d elle-meme.
+      audit_mappe: ["auditmappe"],
     };
     expect(Object.keys(TUER).sort()).toEqual(BEREICHE.slice().sort());
     for (const b of BEREICHE) {
@@ -563,7 +567,12 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // ni l evaluation, ni la verification d efficacite, ni la cloture. C est
     // la meme logique que les trois premiers, poussee d un cran : des actes
     // qui n engagent pas la meme chose ne partagent pas un domaine.
-    expect(BEREICHE.length).toBe(49);
+    // 08.10.2026 (clause 396, lot Q6) : cinquante, + `audit_mappe`. Wilfrid :
+    // « il doi avoir tout les outils necessaires pour preparer un audit de la
+    // DB ». Le domaine garde la Mappe seule (perimetre, constats a la main,
+    // Gleissicherung saisie) et aucun effet ; master, chefin, qm.
+    expect(BEREICHE.length).toBe(50);
+    expect(BEREICHE).toContain("audit_mappe");
     expect(BEREICHE).toContain("nichtkonformitaet_massnahme");
     expect(BEREICHE).toContain("dokument_archivieren");
     expect(BEREICHE).toContain("nichtkonformitaet_melden");
@@ -655,9 +664,10 @@ describe("A15 · les charnieres du Wortlaut : 52, 139, 161, 162, 83", () => {
     // — traiter un ecart revient a qui commande le chantier. Ordre de Wilfrid
     // du jour : « il les recoit et les bearbeiten sous le controle du
     // Qualitätsmanager. »
-    expect(audit.find((a) => a.profil === "master").schreibt).toBe(49);
-    // Les deux qui ecrivent PARTOUT sont donc a 49, et ce sont toujours les memes deux.
-    expect(audit.filter((a) => a.schreibt === 49).map((a) => a.profil)).toEqual(["master", "chefin"]);
+    // 08.10.2026, clause 396 : cinquante depuis `audit_mappe` (l Audit-Mappe).
+    expect(audit.find((a) => a.profil === "master").schreibt).toBe(50);
+    // Les deux qui ecrivent PARTOUT sont donc a 50, et ce sont toujours les memes deux.
+    expect(audit.filter((a) => a.schreibt === 50).map((a) => a.profil)).toEqual(["master", "chefin"]);
     // …et personne d autre ne s en approche : le troisieme au classement reste
     // loin derriere,  ne lui ayant valu qu UN domaine de plus.
     // 29.09.2026, update 17 : le Teamleiter passe de vingt-deux a vingt-trois

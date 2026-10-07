@@ -248,7 +248,10 @@ describe("④ AUCUN domaine preexistant n'a bouge d'un profil", () => {
       // montrer les rapports : sans lui l ecran s ouvrirait vide. La boucle
       // ci-dessus compare les listes PREEXISTANTES ; celle de `berichte_lesen`
       // y est donc attendue avec son profil de plus.
-      .toBe(Object.keys(AVANT).length + NEU.length + 3 + 12 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 3 + 1 + 1);
+      // 08.10.2026 (clause 396, lot Q6) : + `audit_mappe`, un domaine NEUF
+      // (l Audit-Mappe : master, chefin, qm) ; aucun domaine preexistant n a
+      // change de profil.
+      .toBe(Object.keys(AVANT).length + NEU.length + 3 + 12 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 1 + 3 + 1 + 1 + 1);
   });
 
   it("et rien du reste de la matrice n'a bouge : accueils et vues intacts", () => {

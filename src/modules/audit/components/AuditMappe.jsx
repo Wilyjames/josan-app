@@ -1,0 +1,489 @@
+// ============================================================
+//  08.10.2026 · CLAUSE 396 — L'ÉCRAN DE L'AUDIT-MAPPE.
+//
+//  ORDRE DE WILFRID (Q6, 07.10) : « il doi avoir tout les outils necessaires
+//  pour preparer un audit de la DB. ( et ence moment cette preparation est
+//  tres mediocre et pas conforfortable) ». Clause 396 : les lots Q5, Q6 et Q7
+//  entrent ensemble ; restaient « l'écran de l'Audit-Mappe et son magasin, et
+//  le branchement de Q7 dans la préparation ». Les trois sont ici.
+//
+//  LES QUATRE PAS DE LA LOGIQUE, DANS L'ORDRE DE CELUI QUI VIENT CONTRÔLER :
+//   ① LE PÉRIMÈTRE : période, client, échantillon et sa graine. Le tirage se
+//     fait dans le magasin, par `umfangWaehlen`, et la graine est gardée : il
+//     se rejoue devant l'auditeur.
+//   ② LA CHAÎNE DE PREUVE, chantier par chantier : treize maillons à trois
+//     états. Ce que la règle a MESURÉ ne se corrige pas à la main ; ce
+//     qu'aucune source n'a mesuré se constate à la main, avec son auteur.
+//     La GLEISSICHERUNG (Q7) se saisit ici, et ses verdicts font trois
+//     maillons : Sicherungsplan, Fortbildung, Befähigung (ElBa).
+//   ③ LES LACUNES DÉCLARÉES : « il manque » et « pas regardé » sous deux mots.
+//   ④ LA PIÈCE : le compte à trois termes que le Nachweis-Paket reçoit. La
+//     Mappe ne fabrique pas le paquet ; le Datencenter le fait.
+//
+//  LES SOURCES SE LISENT, ET UNE SOURCE NON LUE SE DIT. Les Mappen et les
+//  Projekte passent par leur magasin ; tant qu'une requête n'a pas répondu,
+//  l'écran dit « Wird geladen … », et si elle échoue, « nicht gelesen ».
+// ============================================================
+import { useMemo, useState } from "react";
+import { useQuery, useQueryClient } from "@tanstack/react-query";
+import { tt } from "../../../i18n.js";
+import DatumFeld from "../../../components/DatumFeld.jsx";
+import { darfSchreiben, SCHREIB_BEREICHE } from "../../../lib/roles.js";
+import { isoDay } from "../../../lib/dates.js";
+import { clean } from "../../../lib/format.js";
+import { FUNKTION_SCHEIN } from "../../../lib/planungsAssistent.js";
+import { SICHERUNGSPLAN_FORMEN } from "../../../lib/gleissicherung.js";
+import {
+  MAILLON_STAND, ketteFuer, luecken, mappeFuerPaket, gleisBefunde, befundeZusammenfuehren,
+} from "../../../lib/audit/auditMappe.js";
+import {
+  auditMappeRepository as MAGASIN, AUDIT_MAPPE_QK, AUDIT_MAPPE_BEREICH,
+} from "../../../data/repositories/auditMappe.js";
+import { projekteRepository } from "../../projekte/repository.js";
+
+const STAND_WORT = {
+  [MAILLON_STAND.DA]: "vorhanden",
+  [MAILLON_STAND.FEHLT]: "fehlt",
+  [MAILLON_STAND.UNGEMESSEN]: "nicht gemessen",
+};
+const FORTBILDUNG_WORT = {
+  ja: "Fortbildung in der Frist",
+  abgelaufen: "Fortbildung abgelaufen",
+  nicht_gemessen: "nicht gemessen",
+  ohne_pflicht: "keine Sicherungsfunktion",
+};
+const NACHWEIS_WORT = {
+  elba: "ElBa",
+  papier: "Papier reicht nicht mehr",
+  nicht_gemessen: "nicht gemessen",
+};
+
+/** Les chantiers que la Mappe peut prendre : une ligne par A-Nummer d'un
+ *  projet. `null` tant que les projets ne sont pas lus. */
+function baustellenAusProjekten(projekte) {
+  if (!Array.isArray(projekte)) return null;
+  const vu = new Map();
+  for (const p of projekte) {
+    if (!p) continue;
+    for (const a of Array.isArray(p.anrs) ? p.anrs : []) {
+      const an = clean(a);
+      if (!an || vu.has(an)) continue;
+      vu.set(an, {
+        aNummer: an, name: clean(p.titel) || null, kunde: clean(p.kunde) || null,
+        von: clean(p.zeitraum && p.zeitraum.von) || null, bis: clean(p.zeitraum && p.zeitraum.bis) || null,
+      });
+    }
+  }
+  return [...vu.values()];
+}
+
+function neuerStartwert() {
+  return `audit-${isoDay(new Date())}-${Math.random().toString(36).slice(2, 6)}`;
+}
+
+/** Une pastille d'état. Celle d'un inconnu ne ressemble pas à celle d'un manque. */
+function Stand({ stand, anker }) {
+  return (
+    <span className={`amp-stand amp-stand-${stand}`} data-anker={anker} data-stand={stand}>
+      {tt(STAND_WORT[stand] || "nicht gemessen")}
+    </span>
+  );
+}
+
+/** La saisie de la Gleissicherung d'un chantier (Q7). */
+function GleisFormular({ eintrag, detail, darf, busy, onSpeichern }) {
+  const [sp, setSp] = useState(() => ({
+    erwartet: (eintrag && eintrag.sicherungsplan && eintrag.sicherungsplan.erwartet) || "",
+    vorhanden: (eintrag && eintrag.sicherungsplan && eintrag.sicherungsplan.vorhanden) || "",
+  }));
+  const [posten, setPosten] = useState(() => (eintrag && Array.isArray(eintrag.posten) ? eintrag.posten : []));
+  const setzePosten = (i, feld, wert) => setPosten((l) => l.map((p, j) => (j === i ? { ...p, [feld]: wert } : p)));
+  const urteil = (i) => (detail && detail.posten ? detail.posten.find((p) => p.id === (posten[i] && posten[i].id)) : null);
+  const spd = detail && detail.sicherungsplan;
+
+  return (
+    <div className="amp-gleis" data-anker="auditmappe.gleis">
+      <b className="amp-gleis-t">{tt("Gleissicherung")}</b>
+      <div className="amp-felder">
+        <label className="amp-feld">
+          <span>{tt("Sicherungsplan")} · {tt("Gefordert")}</span>
+          <select className="amp-inp" value={sp.erwartet} disabled={!darf}
+            data-anker="auditmappe.gleis.erwartet"
+            onChange={(e) => setSp({ ...sp, erwartet: e.target.value })}>
+            <option value="">{tt("nicht gemessen")}</option>
+            {SICHERUNGSPLAN_FORMEN.map((f) => <option key={f} value={f}>{f}</option>)}
+          </select>
+        </label>
+        <label className="amp-feld">
+          <span>{tt("Sicherungsplan")} · {tt("Vorhanden")}</span>
+          <select className="amp-inp" value={sp.vorhanden} disabled={!darf}
+            data-anker="auditmappe.gleis.vorhanden"
+            onChange={(e) => setSp({ ...sp, vorhanden: e.target.value })}>
+            <option value="">{tt("fehlt")}</option>
+            {SICHERUNGSPLAN_FORMEN.map((f) => <option key={f} value={f}>{f}</option>)}
+          </select>
+        </label>
+      </div>
+      {spd && spd.stand === "falsche_form"
+        ? <p className="amp-warn" data-anker="auditmappe.gleis.falscheform">
+          {tt("Vorhanden")}: {spd.vorhanden} · {tt("Gefordert")}: {spd.erwartet}
+        </p>
+        : null}
+
+      <ul className="amp-posten" data-anker="auditmappe.gleis.posten">
+        {posten.map((p, i) => {
+          const u = urteil(i);
+          return (
+            <li key={p.id || i} className="amp-posten-z" data-anker="auditmappe.gleis.person">
+              <input className="amp-inp" value={p.name || ""} disabled={!darf}
+                aria-label={tt("Name")} placeholder={tt("Name")}
+                onChange={(e) => setzePosten(i, "name", e.target.value)} />
+              <select className="amp-inp" value={p.funktion || ""} disabled={!darf} aria-label={tt("Funktion")}
+                onChange={(e) => setzePosten(i, "funktion", e.target.value)}>
+                <option value="">{tt("Funktion")}</option>
+                {Object.keys(FUNKTION_SCHEIN).map((c) => (
+                  <option key={c} value={c}>{c + " · " + FUNKTION_SCHEIN[c][0]}</option>
+                ))}
+              </select>
+              <label className="amp-feld amp-feld-eng">
+                <span>{tt("Letzte Fortbildung")}</span>
+                <DatumFeld className="amp-inp" value={p.fortbildung || ""} disabled={!darf}
+                  onChange={(e) => setzePosten(i, "fortbildung", e.target.value)} />
+              </label>
+              <select className="amp-inp" value={p.nachweisArt || ""} disabled={!darf} aria-label={tt("Befähigungsnachweis")}
+                onChange={(e) => setzePosten(i, "nachweisArt", e.target.value)}>
+                <option value="">{tt("Befähigungsnachweis")}</option>
+                <option value="ELBA">{NACHWEIS_WORT.elba}</option>
+                <option value="PAPIER">{tt("Papier")}</option>
+              </select>
+              {u
+                ? <span className="amp-urteil" data-anker="auditmappe.gleis.urteil">
+                  <span data-stand={u.fortbildung}>{tt(FORTBILDUNG_WORT[u.fortbildung] || "nicht gemessen")}</span>
+                  <span data-stand={u.nachweis}>
+                    {u.nachweis === "elba" ? NACHWEIS_WORT.elba : tt(NACHWEIS_WORT[u.nachweis] || "nicht gemessen")}
+                  </span>
+                </span>
+                : null}
+              {darf
+                ? <button type="button" className="amp-btn" onClick={() => setPosten((l) => l.filter((_, j) => j !== i))}>
+                  {tt("Entfernen")}
+                </button>
+                : null}
+            </li>
+          );
+        })}
+      </ul>
+      {darf
+        ? <div className="amp-gesten">
+          <button type="button" className="amp-btn" data-anker="auditmappe.gleis.hinzufuegen"
+            onClick={() => setPosten((l) => [...l, { id: `p${Date.now().toString(36)}`, name: "", funktion: "", fortbildung: "", nachweisArt: "" }])}>
+            {tt("Person hinzufügen")}
+          </button>
+          <button type="button" className="amp-btn amp-btn-stark" data-anker="auditmappe.gleis.speichern"
+            disabled={busy} onClick={() => onSpeichern({ sicherungsplan: sp, posten })}>
+            {tt("Speichern")}
+          </button>
+        </div>
+        : null}
+    </div>
+  );
+}
+
+export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu = null }) {
+  const qc = useQueryClient();
+  const mappenQ = useQuery({ queryKey: AUDIT_MAPPE_QK, queryFn: () => MAGASIN.liste() });
+  const projekteQ = useQuery({ queryKey: ["projekte"], queryFn: () => projekteRepository.liste() });
+  const [gewaehlt, setGewaehlt] = useState("");
+  const [titel, setTitel] = useState("");
+  const [form, setForm] = useState({ von: "", bis: "", kunde: "", stichprobe: "", graine: "" });
+  // `null` : rien n'a encore été choisi, et le premier chantier s'ouvre ;
+  // "" : la personne a tout refermé.
+  const [offen, setOffen] = useState(null);
+  const [busy, setBusy] = useState(false);
+  const [meldung, setMeldung] = useState("");
+  const [rueckzugGrund, setRueckzugGrund] = useState("");
+
+  const darf = darfSchreiben(AUDIT_MAPPE_BEREICH, drole, schreibRechte);
+  const grund = darf ? "" : `${tt("Dein Profil darf in diesem Bereich nicht schreiben")}: ${tt(SCHREIB_BEREICHE[AUDIT_MAPPE_BEREICH].label)}`;
+
+  const mappen = Array.isArray(mappenQ.data) ? mappenQ.data : null;
+  const mappe = mappen ? (mappen.find((m) => m.id === gewaehlt) || mappen[0] || null) : null;
+  // Une Mappe RETIRÉE se lit et ne s'écrit plus, jusqu'à son rétablissement.
+  const darfHier = darf && !!mappe && !mappe.zurueckgezogen;
+  const projekte = projekteQ.isError ? null : (Array.isArray(projekteQ.data) ? projekteQ.data : undefined);
+  const baustellen = useMemo(() => (projekte === undefined ? undefined : baustellenAusProjekten(projekte)), [projekte]);
+  const kunden = useMemo(() => [...new Set((baustellen || []).map((b) => b.kunde).filter(Boolean))].sort(), [baustellen]);
+
+  // LE JOUR DU CONTRÔLE : la fin de la période de la Mappe, sinon aujourd'hui.
+  const stichtag = (mappe && mappe.auswahl && mappe.auswahl.zeitraum && mappe.auswahl.zeitraum.bis) || isoDay(new Date());
+
+  const ketten = useMemo(() => {
+    if (!mappe) return [];
+    const bekannte = new Set((baustellen || []).map((b) => b.aNummer));
+    return mappe.baustellen.map((b) => {
+      const gleis = gleisBefunde(mappe.gleis[b.aNummer], stichtag);
+      const gemessen = { ...gleis.befunde };
+      // L'Auftrag est mesuré quand les projets sont lus et portent l'A-Nummer.
+      if (Array.isArray(baustellen) && bekannte.has(b.aNummer)) gemessen.auftrag = MAILLON_STAND.DA;
+      const kette = ketteFuer(b, befundeZusammenfuehren(gemessen, mappe.hand[b.aNummer]));
+      return { ...kette, gleis: gleis.detail };
+    });
+  }, [mappe, baustellen, stichtag]);
+  const lueckenListe = useMemo(() => luecken(ketten), [ketten]);
+  const pakete = useMemo(() => (mappe ? mappeFuerPaket({ umfang: mappe.umfang, ketten }) : null), [mappe, ketten]);
+
+  const tun = async (fn) => {
+    setBusy(true);
+    setMeldung("");
+    try {
+      const r = await fn();
+      if (r && r.refus) setMeldung(tt(r.refus.text));
+      await qc.invalidateQueries({ queryKey: AUDIT_MAPPE_QK });
+      return r;
+    } catch (e) {
+      setMeldung(tt("Nicht gespeichert") + ": " + String((e && e.message) || e));
+      return null;
+    } finally { setBusy(false); }
+  };
+
+  const anlegen = async () => {
+    const r = await tun(() => MAGASIN.anlegen({ titel }));
+    if (r && r.mappe) { setGewaehlt(r.mappe.id); setTitel(""); }
+  };
+  const umfangZiehen = () => tun(() => MAGASIN.umfangSetzen({
+    id: mappe.id, basis: mappe.version, baustellen: baustellen || [],
+    auswahl: {
+      zeitraum: form.von || form.bis ? { von: form.von || null, bis: form.bis || null } : null,
+      kunde: form.kunde, stichprobe: Number(form.stichprobe) || 0, graine: form.graine,
+    },
+  }));
+
+  if (mappenQ.isError) {
+    return (
+      <div className="amp" data-anker="auditmappe.schirm">
+        <div className="amp-stumm" data-anker="auditmappe.ungelesen">
+          <b>{tt("Audit-Mappe")}</b> <em>{tt("nicht gelesen")}</em>
+        </div>
+      </div>
+    );
+  }
+  if (!mappen) {
+    return (
+      <div className="amp" data-anker="auditmappe.schirm">
+        <p className="amp-leer" data-anker="auditmappe.laedt">{tt("Wird geladen …")}</p>
+      </div>
+    );
+  }
+
+  return (
+    <div className="amp" data-anker="auditmappe.schirm">
+      <header className="amp-kopf" data-anker="auditmappe.kopf">
+        <h3 className="amp-h3">
+          {tt("Audit-Mappe")}
+          <span className="amp-info" tabIndex={0} role="note"
+            title={tt("Ein Audit wird vorbereitet, wie der Prüfer es führt: Umfang mit wiederholbarer Stichprobe, die Nachweiskette je Baustelle, die offenen Lücken und die Übergabe an das Nachweis-Paket.")}>
+            ⓘ
+          </span>
+        </h3>
+        {mappen.length
+          ? <select className="amp-inp" value={mappe ? mappe.id : ""} data-anker="auditmappe.wahl"
+            aria-label={tt("Audit-Mappe")} onChange={(e) => { setGewaehlt(e.target.value); setOffen(null); }}>
+            {mappen.map((m) => <option key={m.id} value={m.id}>{m.titel}</option>)}
+          </select>
+          : null}
+        {mappe
+          ? <span className="amp-version" data-anker="auditmappe.version">
+            {tt("Version")} {mappe.version}
+          </span>
+          : null}
+      </header>
+
+      {meldung ? <p className="amp-warn" role="alert" data-anker="auditmappe.meldung">{meldung}</p> : null}
+      {!darf ? <p className="amp-leer" data-anker="auditmappe.nurlesen">{grund}</p> : null}
+
+      {darf
+        ? <div className="amp-anlegen" data-anker="auditmappe.anlegen">
+          <input className="amp-inp" value={titel} placeholder={tt("Titel")} aria-label={tt("Titel")}
+            onChange={(e) => setTitel(e.target.value)} />
+          <button type="button" className="amp-btn" disabled={busy || !clean(titel)} onClick={anlegen}>
+            {tt("Neue Audit-Mappe")}
+          </button>
+        </div>
+        : null}
+
+      {mappe && mappe.zurueckgezogen
+        ? <div className="amp-warn" data-anker="auditmappe.zurueckgezogen">
+          {tt("Zurückgezogen")}: {mappe.zurueckgezogen.grund}
+          {darf
+            ? <button type="button" className="amp-btn" data-anker="auditmappe.wiederherstellen" disabled={busy}
+              onClick={() => tun(() => MAGASIN.wiederherstellen({ id: mappe.id, basis: mappe.version }))}>
+              {tt("Wiederherstellen")}
+            </button>
+            : null}
+        </div>
+        : null}
+      {darfHier
+        ? <details className="amp-rueckzug" data-anker="auditmappe.zurueckziehen">
+          <summary>{tt("Audit-Mappe zurückziehen")}</summary>
+          <div className="amp-anlegen">
+            <input className="amp-inp" value={rueckzugGrund} placeholder={tt("Grund")} aria-label={tt("Grund")}
+              onChange={(e) => setRueckzugGrund(e.target.value)} />
+            <button type="button" className="amp-btn" disabled={busy || !clean(rueckzugGrund)}
+              onClick={async () => {
+                const r = await tun(() => MAGASIN.zurueckziehen({ id: mappe.id, basis: mappe.version, grund: rueckzugGrund }));
+                if (r && !r.refus) setRueckzugGrund("");
+              }}>
+              {tt("Zurückziehen")}
+            </button>
+          </div>
+        </details>
+        : null}
+
+      {!mappe
+        ? <p className="amp-leer" data-anker="auditmappe.leer">{tt("Noch keine Audit-Mappe angelegt.")}</p>
+        : <>
+          <section className="amp-teil" data-anker="auditmappe.umfang">
+            <h4 className="amp-h4"><span className="amp-n" aria-hidden="true">1</span>{tt("Umfang")}</h4>
+            {mappe.umfang
+              ? <p className="amp-satz" data-anker="auditmappe.umfang.stand">
+                {mappe.baustellen.map((b) => b.aNummer).join(", ")}
+                {mappe.umfang.graine
+                  ? <span className="amp-graine"> · {tt("Startwert")}: <code>{mappe.umfang.graine}</code> · {mappe.umfang.stichprobe}/{mappe.umfang.ausWievielen}</span>
+                  : null}
+              </p>
+              : <p className="amp-leer">{tt("Noch kein Umfang festgelegt.")}</p>}
+            {baustellen === null
+              ? <p className="amp-stumm" data-anker="auditmappe.projekte.ungelesen">{tt("Projekte")} · {tt("nicht gelesen")}</p>
+              : null}
+            {darfHier && baustellen !== null
+              ? <div className="amp-felder">
+                <label className="amp-feld"><span>{tt("Von")}</span>
+                  <DatumFeld className="amp-inp" value={form.von} onChange={(e) => setForm({ ...form, von: e.target.value })} />
+                </label>
+                <label className="amp-feld"><span>{tt("Bis")}</span>
+                  <DatumFeld className="amp-inp" value={form.bis} onChange={(e) => setForm({ ...form, bis: e.target.value })} />
+                </label>
+                <label className="amp-feld"><span>{tt("Kunde")}</span>
+                  <select className="amp-inp" value={form.kunde} onChange={(e) => setForm({ ...form, kunde: e.target.value })}>
+                    <option value="">{tt("Alle")}</option>
+                    {kunden.map((k) => <option key={k} value={k}>{k}</option>)}
+                  </select>
+                </label>
+                <label className="amp-feld"><span>{tt("Stichprobe")}</span>
+                  <input className="amp-inp" type="number" min="0" inputMode="numeric" value={form.stichprobe}
+                    onChange={(e) => setForm({ ...form, stichprobe: e.target.value })} />
+                </label>
+                <label className="amp-feld"><span>{tt("Startwert")}</span>
+                  <span className="amp-zeile">
+                    <input className="amp-inp" value={form.graine} onChange={(e) => setForm({ ...form, graine: e.target.value })} />
+                    <button type="button" className="amp-btn" data-anker="auditmappe.graine.neu"
+                      onClick={() => setForm({ ...form, graine: neuerStartwert() })}>{tt("Neu")}</button>
+                  </span>
+                </label>
+                <button type="button" className="amp-btn amp-btn-stark" data-anker="auditmappe.ziehen"
+                  disabled={busy || baustellen === undefined} onClick={umfangZiehen}>
+                  {tt("Umfang festlegen")}
+                </button>
+              </div>
+              : null}
+          </section>
+
+          <section className="amp-teil" data-anker="auditmappe.kette">
+            <h4 className="amp-h4"><span className="amp-n" aria-hidden="true">2</span>{tt("Nachweiskette")}</h4>
+            {!ketten.length ? <p className="amp-leer">{tt("Noch kein Umfang festgelegt.")}</p> : null}
+            <ul className="amp-baustellen">
+              {ketten.map((k) => {
+                const auf = (offen === null ? ketten[0] && ketten[0].aNummer : offen) === k.aNummer;
+                return (
+                  <li key={k.aNummer} className="amp-bs" data-anker="auditmappe.baustelle" data-anummer={k.aNummer}>
+                    <button type="button" className="amp-bs-kopf" aria-expanded={auf}
+                      data-anker="auditmappe.baustelle.oeffnen" onClick={() => setOffen(auf ? "" : k.aNummer)}>
+                      <b className="amp-bs-t">{k.aNummer}{k.baustelle ? " · " + k.baustelle : ""}</b>
+                      <span className="amp-summe">
+                        <span className="amp-z amp-z-da">{k.da}</span>
+                        <span className="amp-z amp-z-fehlt">{k.fehlt}</span>
+                        <span className="amp-z amp-z-stumm">{k.ungemessen}</span>
+                      </span>
+                    </button>
+                    {auf
+                      ? <div className="amp-bs-inhalt">
+                        <ol className="amp-glieder">
+                          {k.glieder.map((g) => (
+                            <li key={g.code} className="amp-glied" data-anker="auditmappe.glied" data-glied={g.code}>
+                              <span className="amp-glied-t">{tt(g.wort)}</span>
+                              <Stand stand={g.stand} anker="auditmappe.glied.stand" />
+                              {g.herkunft
+                                ? <span className="amp-herkunft">{tt(g.herkunft === "hand" ? "von Hand" : "gemessen")}</span>
+                                : null}
+                              {darfHier && g.herkunft !== "gemessen"
+                                ? <select className="amp-inp amp-inp-klein" value={g.stand} disabled={busy}
+                                  data-anker="auditmappe.glied.setzen" aria-label={tt(g.wort)}
+                                  onChange={(e) => tun(() => MAGASIN.befundSetzen({
+                                    id: mappe.id, basis: mappe.version, aNummer: k.aNummer, glied: g.code, stand: e.target.value,
+                                  }))}>
+                                  {Object.values(MAILLON_STAND).map((s) => <option key={s} value={s}>{tt(STAND_WORT[s])}</option>)}
+                                </select>
+                                : null}
+                            </li>
+                          ))}
+                        </ol>
+                        <GleisFormular key={`${k.aNummer}:${mappe.version}`} eintrag={mappe.gleis[k.aNummer]}
+                          detail={k.gleis} darf={darfHier} busy={busy}
+                          onSpeichern={(w) => tun(() => MAGASIN.gleisSetzen({
+                            id: mappe.id, basis: mappe.version, aNummer: k.aNummer, ...w,
+                          }))} />
+                      </div>
+                      : null}
+                  </li>
+                );
+              })}
+            </ul>
+          </section>
+
+          <section className="amp-teil" data-anker="auditmappe.luecken">
+            <h4 className="amp-h4"><span className="amp-n" aria-hidden="true">3</span>{tt("Lücken")}</h4>
+            {!lueckenListe.length
+              ? <p className="amp-leer">{ketten.length ? tt("Keine offene Lücke.") : tt("Noch kein Umfang festgelegt.")}</p>
+              : <ul className="amp-liste">
+                {lueckenListe.map((l) => (
+                  <li key={`${l.aNummer}:${l.glied}`} className={`amp-luecke amp-luecke-${l.stand}`} data-anker="auditmappe.luecke">
+                    <b>{l.aNummer}</b>
+                    <span className="amp-glied-t">{tt(l.wort)}</span>
+                    <Stand stand={l.stand} anker="auditmappe.luecke.stand" />
+                  </li>
+                ))}
+              </ul>}
+          </section>
+
+          <section className="amp-teil" data-anker="auditmappe.paket">
+            <h4 className="amp-h4"><span className="amp-n" aria-hidden="true">4</span>{tt("Nachweis-Paket")}</h4>
+            {pakete
+              ? <div className="amp-summe amp-summe-gross" data-anker="auditmappe.paket.summe">
+                <span className="amp-z">{pakete.summe.baustellen}</span><span>{tt("Baustellen")}</span>
+                <span className="amp-z amp-z-da">{pakete.summe.da}</span><span>{tt("vorhanden")}</span>
+                <span className="amp-z amp-z-fehlt">{pakete.summe.fehlt}</span><span>{tt("fehlt")}</span>
+                <span className="amp-z amp-z-stumm">{pakete.summe.ungemessen}</span><span>{tt("nicht gemessen")}</span>
+              </div>
+              : null}
+            <p className="amp-satz">{tt("Das Nachweis-Paket entsteht im Datencenter. Die Mappe übergibt ihren Umfang und ihre Lücken, ohne einen Teil davon zu verschweigen.")}</p>
+            {onGehZu
+              ? <button type="button" className="amp-btn" data-anker="auditmappe.paket.datencenter"
+                onClick={() => onGehZu("datencenter")}>{tt("Zum Datencenter")}</button>
+              : null}
+            {mappe.versionen.length
+              ? <details className="amp-versionen" data-anker="auditmappe.versionen">
+                <summary>{tt("Versionen")}</summary>
+                <ol className="amp-liste">
+                  {mappe.versionen.slice().reverse().map((v) => (
+                    <li key={v.version} className="amp-satz">
+                      {tt("Version")} {v.version} · {String(v.am || "").slice(0, 16).replace("T", " ")}{v.von ? " · " + v.von : ""}
+                    </li>
+                  ))}
+                </ol>
+              </details>
+              : null}
+          </section>
+        </>}
+    </div>
+  );
+}

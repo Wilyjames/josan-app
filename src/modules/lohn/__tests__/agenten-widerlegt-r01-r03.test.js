@@ -61,7 +61,12 @@ describe("R01 · le Belegdatum du Buchungsstapel, rejoue de bout en bout", () =>
     expect(datevDatum(saetze[0].datum)).toBe("10082026");
     const csv = datevBuchungenCsv(saetze, { bezeichnung: "Josan" });
     expect(csv).toContain("10082026");
-    expect(csv).not.toContain("08102026");
+    // 08.10.2026 : la PREMIERE ligne (en-tete EXTF) porte l horodatage du
+    // jour de l export. Le 08.10 il vaut « 08102026… » et ce banc rougissait
+    // sans que le Belegdatum soit en cause. On juge les lignes de donnees.
+    const daten = csv.split(/\r?\n/).slice(2).join(" ");
+    expect(daten).toContain("10082026");
+    expect(daten).not.toContain("08102026");
   });
 
   it("MESURE OUVERTE — la porte d'IMPORT, elle, decale bien la date de deux mois", () => {

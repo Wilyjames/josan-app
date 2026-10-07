@@ -48,8 +48,16 @@ import { gliedern, sprechtext, berufFuer, grussFuer, vorname, BLOCK_SICHTBAR } f
 import { verlaufLesen, verlaufMerken, verlaufLeeren, verlaufEintrag,
   favoritenLesen, favoritUmschalten, istFavorit } from "../../../lib/assistent/gedaechtnis.js";
 import { dikatVerfuegbar, dikatErlaubt, dikatErlauben, diktieren,
-  vorlesenVerfuegbar, vorlesen, vorlesenStoppen } from "../stimme.js";
+  vorlesenVerfuegbar, vorlesen, vorlesenStoppen, STIMME_GRUND } from "../stimme.js";
 
+
+// Clause 458 : une phrase par raison. La voix qui se tait dit laquelle,
+// et chaque phrase est une CONSTATATION, pas un reproche a la personne.
+const STIMME_TEXT = Object.freeze({
+  [STIMME_GRUND.NICHT_UNTERSTUETZT]: "Dieses Gerät kann nicht vorlesen.",
+  [STIMME_GRUND.KEINE_STIMME]: "Für diese Sprache ist auf dem Gerät keine Stimme installiert.",
+  [STIMME_GRUND.FEHLER]: "Der Browser hat das Vorlesen abgebrochen.",
+});
 /** La question que l'assistant se pose à lui-même à l'ouverture, par profil.
  *  En allemand : la reconnaissance la lit dans les six langues, et le jour
  *  relatif (« heute ») se résout à l'heure de l'appareil. */
@@ -316,6 +324,8 @@ export default function AssistentFrage({
   const [spricht, setSpricht] = useState(null);
   const [hoert, setHoert] = useState(false);
   const [zustimmung, setZustimmung] = useState(false);
+  // Clause 458 : la raison nommee du silence de la voix, ou null.
+  const [stimmFehler, setStimmFehler] = useState(null);
   const [reiter, setReiter] = useState("gespraech");
   const [verlauf, setVerlauf] = useState(() => (gross ? verlaufLesen(sp) : null));
   const [favoriten, setFavoriten] = useState(() => favoritenLesen(sp));
@@ -360,7 +370,9 @@ export default function AssistentFrage({
 
   const lesen = (eintrag) => {
     if (spricht === eintrag.id) { vorlesenStoppen(); setSpricht(null); return; }
-    const ok = vorlesen(sprechtext(eintrag.f, sprache, (x) => ttFor(sprache, x)), { sprache });
+    setStimmFehler(null);
+    const ok = vorlesen(sprechtext(eintrag.f, sprache, (x) => ttFor(sprache, x)),
+      { sprache, onFehler: (grund) => { setStimmFehler(grund); setSpricht(null); } });
     setSpricht(ok ? eintrag.id : null);
   };
 
@@ -646,6 +658,15 @@ export default function AssistentFrage({
         <button type="button" className="ja-btn ja-btn-stark" data-anker="assistent.fragen"
           disabled={!String(text).trim()} onClick={() => stellen()}>{tt("Fragen")}</button>
       </div>
+      {/* Clause 458 : LA VOIX DIT POURQUOI ELLE SE TAIT. Avant, `vorlesen`
+          rendait false et l'écran ne montrait rien : le bouton paraissait
+          mort et personne ne pouvait rapporter autre chose que « ça ne
+          marche pas ». Le motif vient de la porte, nommé, jamais deviné. */}
+      {stimmFehler ? (
+        <p className="ja-hinweis" role="alert" data-anker="assistent.stimme-fehlt">
+          {tt(STIMME_TEXT[stimmFehler] || "Das Vorlesen ist nicht möglich.")}
+        </p>
+      ) : null}
       <p className="ja-fuss">
         {tt("Die Antwort entsteht aus den Daten der App, ohne externes Sprachmodell.")}
       </p>

@@ -226,7 +226,7 @@ async function pdfAblegen(gabarit, dok, { von = null, plan = null } = {}) {
   // 02.10.2026 · Wortlaut 336 et 337 — la pièce sort sur le formulaire
   // original : ses pages sont celles de la pièce RÉELLE (le formulaire, puis
   // la feuille annexe), pas celles de la mesure. Le nombre rangé est le vrai.
-  const { datei, seiten } = await dokumentPdfDatei(gabarit, dok, { plan: mass });
+  const { datei, seiten, original, beiblattSeiten } = await dokumentPdfDatei(gabarit, dok, { plan: mass });
   const gemessen = { ...mass, seiten };
   const dateiId = "dokp-" + uid();
   await saveFile(dateiId, datei);
@@ -237,6 +237,10 @@ async function pdfAblegen(gabarit, dok, { von = null, plan = null } = {}) {
       dateiId, name: datei.name, am: new Date().toISOString(), von: akteurPerson(von),
       seiten: gemessen.seiten, ueberlaeufe: gemessen.ueberlaeufe.length,
       empreinte: empreinte || null,
+      // 08.10.2026 · Wortlaut 451 : sur quel papier la pièce est sortie. Sans
+      // ces deux champs, une pièce rangée ne dit pas si elle est l'original de
+      // Wilfrid seul (`nurOriginal.js#ausgabeStand`).
+      original: original || null, beiblattSeiten: Number(beiblattSeiten || 0),
     },
   };
 }
@@ -635,11 +639,18 @@ const _ablageRoh = {
     const geprueft = korrekturPruefenAlle(gabarit, dok, aenderungen);
     if (geprueft.refus) return geprueft;
 
+    // 07.10.2026 · Wortlaut 410 ① — CHAQUE CASE CORRIGÉE PORTE SA DATE ET
+    // SON AUTEUR (`quellen[feld].am`, `felder[n].am`). Sans elles, la
+    // Vorbereitung ne pourrait pas dire si le Wochenplan a bougé APRÈS la
+    // correction, et « le dernier état modifié prime » se devinerait.
+    const stempelAm = new Date().toISOString();
+    const stempelVon = akteurPerson(von) || akteurPerson(verlaufAkteur() && verlaufAkteur().name);
+    const stempel = { am: stempelAm, von: stempelVon };
     let arbeit = dok;
     for (const a of geprueft.aenderungen) {
       const r = a.art === KORREKTUR_ART.ZELLE
-        ? zelleSetzen(arbeit, a.tabelle, a.zeile, a.feld, a.wert, korrekturHerkunft.schicht, korrekturHerkunft.herkunft)
-        : feldSetzen(arbeit, a.feld, a.wert, korrekturHerkunft.schicht, korrekturHerkunft.herkunft);
+        ? zelleSetzen(arbeit, a.tabelle, a.zeile, a.feld, a.wert, korrekturHerkunft.schicht, korrekturHerkunft.herkunft, stempel)
+        : feldSetzen(arbeit, a.feld, a.wert, korrekturHerkunft.schicht, korrekturHerkunft.herkunft, stempel);
       // Une seule case refusée arrête TOUT : rien n'a encore été rangé, donc
       // le document du magasin est exactement celui d'avant le geste.
       if (r.refus) return r;

@@ -35,7 +35,10 @@ export const MOTS_LEGITIMES = {
   // 02.10.2026 : « YARIN » est la capitale exacte de « yarın » (le I sans point
   // reste I en capitale) ; le soupçon est né le jour où « yarın » en minuscules
   // est entré au dictionnaire. JavaScript le rabaisse en « yarin ».
-  tr: new Set(["yarin"]),
+  // 08.10.2026 : « YUKARI » (valeur de « UP ») est la capitale exacte de
+  // « yukarı » (le I sans point reste I) ; le soupçon est né quand « Yukarı taşı »
+  // (navigation N4, « Nach oben ») est entré au dictionnaire.
+  tr: new Set(["yarin", "yukari"]),
   // 02.10.2026 : « se poate planifica » est l infinitif, et non l impératif
   // « planifică » amputé de son signe.
   ro: new Set(["planifica"]),

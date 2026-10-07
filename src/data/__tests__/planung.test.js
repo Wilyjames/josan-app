@@ -1,6 +1,7 @@
 // Tests du repository planung (PLAN-V2 §4.1 palier 2) :
 // délégation KV pure (flag 'kv' = comportement historique), mapping
 // semaine ↔ lignes tables P1 (round-trip sans perte), mode 'dual' best-effort.
+import { ohneStand } from "../../lib/planStand.js";
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 import {
   planungRepository, planungBackend, weekToRows, rowsToWeek,
@@ -63,7 +64,10 @@ describe("backend kv — délégation pure (comportement historique)", () => {
   it("readWeek rend la semaine dépliée (unpackWeek), null sinon", async () => {
     const w = mkWeek();
     await planungRepository.writeWeek(w.tag, w);
-    expect(await planungRepository.readWeek(w.tag)).toEqual(unpackWeek(packWeek(w)));
+    // Wortlaut 410 ① : la porte date les Schichten qu'elle change (ici, des
+    // Schichten neuves face à la base de la page) ; la date mise à part, la
+    // semaine relue est celle écrite.
+    expect(ohneStand(await planungRepository.readWeek(w.tag))).toEqual(unpackWeek(packWeek(w)));
     expect(await planungRepository.readWeek("inexistant")).toBeNull();
   });
   it("writeIndex/listWeeks = plan:index (null si jamais écrit)", async () => {
@@ -162,7 +166,8 @@ describe("mode 'dual' — KV d'abord (vérité), tables best-effort", () => {
     const err = vi.spyOn(console, "error").mockImplementation(() => {});
     const w = mkWeek();
     await planungRepository.writeWeek(w.tag, w); // ne doit PAS rejeter
-    expect(MEM["plan:week:" + w.tag]).toEqual(packWeek(w)); // KV = source de vérité, écrit
+    // KV = source de vérité, écrit (Wortlaut 410 ① : la date des Schichten mise à part)
+    expect(ohneStand(unpackWeek(MEM["plan:week:" + w.tag]))).toEqual(unpackWeek(packWeek(w)));
     // L'échec tables (pas de Supabase en environnement de test) finit dans le journal local.
     // DÉFAUT n°271 — échéance explicite. `vi.waitFor` attend 1000 ms par défaut, et
     // le chemin d'échec passe par `sb()`, c'est-à-dire un `import()` À FROID du client
