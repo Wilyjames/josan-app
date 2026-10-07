@@ -230,7 +230,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
   if (!meine.length) {
     return (
       <Sec ic="📘" t="DOKUMENTATION">
-        <div className="hint">{tt("Für dieses Profil ist keine Abteilung zum Dokumentieren hinterlegt.")}
+        <div className="hint" data-anker="dokumentation.ohne-abteilung">{tt("Für dieses Profil ist keine Abteilung zum Dokumentieren hinterlegt.")}
           {" "}{tt("Die Geschäftsführung vergibt dieses Recht unter Stammdaten › Schreibrechte.")}</div>
       </Sec>);
   }
@@ -244,8 +244,11 @@ export default function DokumentationBereich({ drole = "", akteur = "",
 
       {/* 11.09.2026, 23 h — « formate mieux l'onglet Dokumentation » (Wilfrid) :
           trois pas lisibles, une feuille. Pas 1 le choix, pas 2 la lecture à
-          l'écran, pas 3 la sortie (PDF ou envoi), qui ne s'ouvre qu'après le pas 2. */}
-      <div className="dok-schritte no-print">
+          l'écran, pas 3 la sortie (PDF ou envoi), qui ne s'ouvre qu'après le pas 2.
+          08.10.2026 · Wortlaut 455 (inventaire des manques) : l'écran ne
+          portait AUCUNE ancre, ni sonde ni Tutorial ne pouvaient le viser
+          (clause 232). Chaque zone porte maintenant `dokumentation.*`. */}
+      <div className="dok-schritte no-print" data-anker="dokumentation.schritte">
         <div className={"dok-schritt " + (vorschau ? "done" : "on")}>
           <span className="nr">1</span><span>{tt("Auswahl")}: {tt("Abteilung")} · {tt("Zeitraum")} · {tt("Datum")} · {tt("Fokus")}</span></div>
         <div className={"dok-schritt " + (freigegeben ? "done" : vorschau ? "on" : "")}>
@@ -254,7 +257,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
           <span className="nr">3</span><span>{tt("Als PDF herunterladen")} · {tt("Senden")}</span></div>
       </div>
 
-      <div className="dok-wahl">
+      <div className="dok-wahl" data-anker="dokumentation.wahl">
         <label className="lbl">{tt("Abteilung")}
           <select className="inp" value={abteilungId} onChange={(e) => { setAbteilungId(e.target.value); zuruecksetzen(); }}>
             {meine.map((a) => <option key={a.id} value={a.id}>{a.ikone} {tt(a.label)}</option>)}
@@ -292,7 +295,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
           <span>{tt("kleine Bilder im PDF")}</span></label>
       </div>
 
-      <div className="dok-meta">
+      <div className="dok-meta" data-anker="dokumentation.meta">
         <span>{tt("Erfasster Zeitraum")}: <b>{tagLabel(spanne.von)} – {tagLabel(spanne.bis)}</b>{art === "woche" ? <> · <b>{spanne.label}</b></> : null}</span>
         <span>{tt("Datei")}: <b className="fns">{dateiname}</b></span>
         {gewaehlt && !hatBuch(gewaehlt.id) &&
@@ -326,15 +329,15 @@ export default function DokumentationBereich({ drole = "", akteur = "",
 
       {abteilungId === "mitarbeiter" && !clean(fokus) &&
         <div className="dok-hinweis">{tt("Die Mitarbeiter-Chronik gehört zur Personalakte: bitte oben einen Mitarbeiter wählen.")}</div>}
-      <div className="dok-aktion no-print">
-        <button className="btn-dark" disabled={!!busy} onClick={anzeigen}>
+      <div className="dok-aktion no-print" data-anker="dokumentation.aktion">
+        <button className="btn-dark" data-anker="dokumentation.anzeigen" disabled={!!busy} onClick={anzeigen}>
           👁 {busy === "vorschau" ? tt("…") : tt("Inhalt anzeigen")}</button>
         {!freigegeben &&
           <span className="fns">{tt("Zuerst „Inhalt anzeigen“: die Dokumentation wird vor dem Herunterladen oder Senden auf dem Bildschirm gelesen.")}</span>}
       </div>
 
       {vorschau && (
-        <div className="kf-liste" style={{ marginTop: 12 }}>
+        <div className="kf-liste" data-anker="dokumentation.vorschau" style={{ marginTop: 12 }}>
           <div className="kf-item">
             <div className="kf-item-h">
               <b className="kf-item-t">📘 {tt(vorschau.abteilung)} · {vorschau.zeitraum}</b>
@@ -396,7 +399,7 @@ export default function DokumentationBereich({ drole = "", akteur = "",
       {/* 12.09.2026, décision ⑮ — chaque pièce produite est figée, numérotée,
           versionnée : l'archive de l'Abteilung se relit ici, et chaque pièce
           se rouvre telle qu'elle est partie. */}
-      <details className="dok-regeln no-print dok-archiv">
+      <details className="dok-regeln no-print dok-archiv" data-anker="dokumentation.archiv">
         <summary>🗂 {tt("Archiv der Dokumentationen")} <span className="fns">{archiv.length ? archiv.length : tt("Nummer und Version werden beim Herunterladen oder Senden vergeben.")}</span></summary>
         {archiv.length === 0
           ? <div className="hint">{tt("Keine archivierte Dokumentation für diese Abteilung.")}</div>
@@ -481,7 +484,7 @@ export function DokumentAnsicht({ dok }) {
   const rechts = (b, j) => (b.ausrichtung && b.ausrichtung[j] === "r");
   let ankerNr = 0;
   return (
-    <div className="dok-blatt" data-testid="dok-ansicht">
+    <div className="dok-blatt" data-testid="dok-ansicht" data-anker="dokumentation.blatt">
       <div className="dok-blatt-kopf">
         <h3>📄 {dok.titel}</h3>
         <span className="unter">{dok.untertitel}</span>

@@ -262,10 +262,10 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
       <div className="seg2 wide no-print" style={{ marginBottom: 12 }}>
         <button className={seg === "vorschlaege" ? "on" : ""} data-anker="fg.reiter-vorschlaege" onClick={() => setSeg("vorschlaege")}>🎯 {tt("Vorschläge")}</button>
         <button className={seg === "fahrten" ? "on" : ""} data-anker="fg.reiter-fahrten" onClick={() => setSeg("fahrten")}>🚗 {tt("Fahrten")}</button>
-        <button className={seg === "nichtoptimiert" ? "on" : ""} onClick={() => setSeg("nichtoptimiert")}>🧐 {tt("Nicht optimiert")}</button>
+        <button className={seg === "nichtoptimiert" ? "on" : ""} data-anker="fg.reiter-nichtoptimiert" onClick={() => setSeg("nichtoptimiert")}>🧐 {tt("Nicht optimiert")}</button>
         <button className={seg === "probleme" ? "on" : ""} data-anker="fg.reiter-probleme" onClick={() => setSeg("probleme")}>
           ⚠ {tt("Probleme")}{offeneProbleme ? ` (${offeneProbleme})` : ""}</button>
-        <button className={seg === "statistik" ? "on" : ""} onClick={() => setSeg("statistik")}>📊 {tt("Statistik")}</button>
+        <button className={seg === "statistik" ? "on" : ""} data-anker="fg.reiter-statistik" onClick={() => setSeg("statistik")}>📊 {tt("Statistik")}</button>
       </div>
       {/* ============================================================
           04.09.2026, ronde RESPONSIVE — LE JOUR N'EST PAS UN ONGLET.

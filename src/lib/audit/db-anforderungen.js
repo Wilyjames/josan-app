@@ -324,7 +324,7 @@ export function dbBefund(code, gelesen) {
   const traeger = Object.prototype.hasOwnProperty.call(DB_TRAEGER, a.code)
     ? DB_TRAEGER[a.code] : null;
   const basis = {
-    code: a.code, art: a.art, anforderung: a.titel,
+    code: a.code, art: a.art, anforderung: a.anforderung,
     erklaert: a.erklaert, reformen: a.reformen,
     phase: traeger ? a.phase : null,
     traeger,

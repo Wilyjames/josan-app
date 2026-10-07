@@ -20600,7 +20600,12 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
     <Sec n="📅" t="MEINE VERFÜGBARKEIT — NÄCHSTE 3 WOCHEN"
       sub="Antippen zum Wechseln: frei → ✚ möchte gern arbeiten → ✕ nicht verfügbar. Die Disposition sieht das live bei der Planung.">
       <div className="verf-grid" data-anker="ma-verfuegbarkeit">
-        {Array.from({length:21},(_,i)=>{const d=new Date(today0().getTime()+i*86400000);
+        {/* 08.10.2026 · Wortlaut 455, mesuré au navigateur : le 25.10.2026
+            (passage à l'heure d'hiver) sortait DEUX fois, et le dernier des 21
+            jours manquait. Ajouter 24 h à minuit tombe à 23 h la veille d'un
+            jour de 25 h. Le jour se compte en jours du calendrier, pas en
+            millisecondes. */}
+        {Array.from({length:21},(_,i)=>{const t0=today0();const d=new Date(t0.getFullYear(),t0.getMonth(),t0.getDate()+i);
           const iso=isoDay(d);const v=((verf||{})[me.id]||{})[iso];
           return(<button key={iso} className={"verf-day"+(v==="nein"?" vx":v==="plus"?" vp":"")} {...gesperrt} onClick={()=>cycVerf(iso)}>
             <span className="vd-w">{["Mo","Di","Mi","Do","Fr","Sa","So"][(d.getDay()+6)%7]}</span>

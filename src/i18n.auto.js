@@ -2,6 +2,8 @@
 export default {
   "fr": {
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Nichts zur Auswahl.": "Rien à choisir.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Personenzeile gelöscht": "Ligne de personne supprimée",
     "Verbrauchsschwelle gespeichert": "Seuil de consommation enregistré",
     // 08.10.2026 - Wortlaut 410, 449, 452 : le dernier etat modifie, dit a l ecran
@@ -13106,6 +13108,8 @@ export default {
   },
   "en": {
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Nichts zur Auswahl.": "Nothing to choose from.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Personenzeile gelöscht": "Person row deleted",
     "Verbrauchsschwelle gespeichert": "Consumption threshold saved",
     // 08.10.2026 - Wortlaut 410, 449, 452 : le dernier etat modifie, dit a l ecran
@@ -26189,6 +26193,8 @@ export default {
   },
   "tr": {
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Nichts zur Auswahl.": "Seçilecek bir şey yok.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Personenzeile gelöscht": "Kişi satırı silindi",
     "Verbrauchsschwelle gespeichert": "Tüketim eşiği kaydedildi",
     // 08.10.2026 - Wortlaut 410, 449, 452 : le dernier etat modifie, dit a l ecran
@@ -39271,6 +39277,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Nichts zur Auswahl.": "Nie ma nic do wyboru.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Personenzeile gelöscht": "Usunięto wiersz osoby",
     "Verbrauchsschwelle gespeichert": "Zapisano próg zużycia",
@@ -52360,6 +52368,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Nichts zur Auswahl.": "Nimic de ales.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Personenzeile gelöscht": "Rândul persoanei a fost șters",
     "Verbrauchsschwelle gespeichert": "Pragul de consum a fost salvat",

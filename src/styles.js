@@ -45,7 +45,7 @@ export const FS_SKALA = {
 };
 
 // ============================================================
-//  CLAUSE 437 (07.10.2026) — LA LARGEUR DU MENU SUIT L'ECHELLE DE LA POLICE.
+//  CLAUSE 441 (07.10.2026, citee 437 par erreur jusqu au 08.10) — LA LARGEUR DU MENU SUIT L'ECHELLE DE LA POLICE.
 //
 //  « quand on agrandit ce n espas harmonieux... », dit avec une capture du
 //  menu au cran 140 %. Mesure du meme soir, cran 140 : le menu tient 320 px,
@@ -18633,7 +18633,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
  .ja-reit{font-size:var(--t-klein)}
 }
 /* ============================================================
-   CLAUSE 437 — CE QUI DEBORDAIT AU PIED DU MENU.
+   CLAUSE 441 — CE QUI DEBORDAIT AU PIED DU MENU.
 
    Les LIBELLES ne changent pas de regle : une clause du 18.07 dit « les noms
    ne doivent pas deborder ou avoir d'Umbruch », donc une ligne et une
@@ -18661,7 +18661,10 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    avaient deja ce reglage (min-width:0 et l ellipse sur le span) ; l en-tete
    en etait reste exclu par le « :not(.side-grp-h) » de leur regle. Le compte
    (grp-alert) et le chevron gardent leur taille : ce sont des signes. */
-.side-grp-h>span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* 08.10.2026 · Wortlaut 455 : la regle ne vise pas .side-grp-name, le nom
+   du groupe de la coque (SeitenGruppe), qui passe a la ligne au lieu d etre
+   tronque sans title (charte, banc p3.coque 14). */
+.side-grp-h>span:not(.side-grp-name){flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .side-grp-h>.grp-alert,.side-grp-h>.grp-caret{flex:0 0 auto}
 /* ============================================================
    CLAUSE 459 — LA LISTE DE CHOIX DE LA MAISON (JosanWahl).
@@ -18705,7 +18708,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 }
 /* ---- fin CLAUSE 459 ---- */
 
-/* ---- fin CLAUSE 437 ---- */
+/* ---- fin CLAUSE 441 ---- */
 
 /* ---- fin S10 quater JOSAN-ASSISTENT ---- */
 
