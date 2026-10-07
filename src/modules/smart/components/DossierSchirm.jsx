@@ -35,6 +35,10 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { DOSSIER_GRUND, dossierStandLesen } from "../../../lib/smart/dossier.js";
 import { dimensionWort } from "../../../lib/smart/dimensionen.js";
+// 07.10.2026, vu au navigateur : l'origine montrait des clés de machine. Les mots
+// de la maison pour les sources, la couche et la provenance vivent dans un
+// seul fichier, que la Herkunft peut relire aussi.
+import { quelleWort, schichtWort, herkunftTeile } from "../../../lib/smart/quellenWorte.js";
 
 /** Une section repliable. Fermée d'office quand elle n'a rien à montrer : on
  *  ne fait pas déplier une liste vide à quelqu'un qui cherche un fait.
@@ -126,10 +130,15 @@ export default function DossierSchirm({ dossier, onGehZu = null }) {
         ausserhalb={ursprung.gelesen ? null : <Ungelesen grund={ursprung.grund} />}>
         {ursprung.gelesen ? (
           <dl className="ds-paare">
-            <dt>{tt("Schicht")}</dt><dd>{ursprung.schicht || "—"}</dd>
-            <dt>{tt("Herkunft")}</dt><dd>{ursprung.herkunft || "—"}</dd>
-            <dt>{tt("Quellen")}</dt><dd>{ursprung.quellen.join(" · ") || "—"}</dd>
-            <dt>{tt("Gelesen aus")}</dt><dd>{ursprung.gelesen_quelle || "—"}</dd>
+            <dt>{tt("Ebene")}</dt><dd>{ursprung.schicht ? tt(schichtWort(ursprung.schicht)) : "—"}</dd>
+            <dt>{tt("Herkunft")}</dt>
+            <dd>{ursprung.herkunft
+              ? herkunftTeile(ursprung.herkunft).map((h, i) => (
+                <span key={i} className="ds-herkunft-teil">{i ? " · " : ""}{tt(h.wort)}{h.zahl ? <> <span className="ds-zahl">{h.zahl}</span></> : null}{h.zusatz ? ` ${h.zusatz}` : ""}</span>
+              ))
+              : "—"}</dd>
+            <dt>{tt("Quellen")}</dt><dd>{ursprung.quellen.length ? ursprung.quellen.map((q) => tt(quelleWort(q))).join(" · ") : "—"}</dd>
+            <dt>{tt("Gelesen aus")}</dt><dd>{ursprung.gelesen_quelle ? tt(quelleWort(ursprung.gelesen_quelle)) : "—"}</dd>
             {/* L'auteur et l'heure n'existent que si l'objet les portait :
                 aucune date n'est calculée à partir de rien. */}
             <dt>{tt("Erfasst von")}</dt><dd>{ursprung.autor || tt("nicht angegeben")}</dd>
