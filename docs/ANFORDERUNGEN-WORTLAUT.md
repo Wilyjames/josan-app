@@ -8066,3 +8066,18 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    Outil kw42-name-korrigieren.mjs avec --anwenden, photo relue avant écriture,
    compare-and-swap sur la version 245, trace au Verlauf, relecture par
    kw41-42-sauvegarde.mjs. Les clauses 414 et 431 sont closes par celle-ci.]
+
+« je t ai demander de sauvergarder et d effacer tout ce qui etait la cmpletement tout et programmer uniquement ce qui est dans l excel » (07.10.2026, Wilfrid, CEO, à 23 h 35, dans la fenêtre de coordination)
+
+« pourquoi une l apas fait? » (07.10.2026, Wilfrid, CEO, à 23 h 35, juste après)
+
+[→ (433) KW 41 ET 42 : SAUVEGARDER, EFFACER COMPLÈTEMENT TOUT CE QUI ÉTAIT LÀ,
+   ET PROGRAMMER UNIQUEMENT CE QUI EST DANS L'EXCEL. Reçu le 07.10.2026. Cet
+   ordre remplace la fusion de la clause 414 (« Excel fait foi, vécu gardé »,
+   option choisie à 17 h dans une boîte de question, écrite à 21 h 48) : les
+   deux semaines reçoivent exactement les Kästen du classeur « Einsatzplanung
+   Dispo 2026 (3).xlsx », rien d'autre. Outil : scripts/dispo/kw41-42-ersetzen.mjs
+   sur la sauvegarde fraîche de 23 h 26 (CLAUSE-377-SAUVEGARDE-prod-2026-10-07T21-26-39-921Z),
+   plan imprimé d'abord, photo de retour avant écriture, puis --anwenden.
+   Pourquoi ce n'était pas fait : la réponse de 17 h disait fusion ; la
+   coordination l'a prise pour l'ordre. Le mot de ce soir fait foi.]
