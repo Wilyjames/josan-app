@@ -2,6 +2,22 @@
 export default {
   "fr": {
     // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
+    "ABWEICHEND": "DIVERGENT",
+    "Anforderungsdeckung": "Couverture des exigences",
+    "Erklärte Lücken": "Lacunes déclarées",
+    "Gelesener Umfang": "Étendue lue",
+    "Prüfpunkte": "Points de contrôle",
+    "Prüfung dieses Pakets": "Contrôle de ce dossier de preuves",
+    "Stückliste": "Nomenclature",
+    "Was dieses Paket NICHT belegt": "Ce que ce dossier ne prouve PAS",
+    "Was dieses Paket belegt": "Ce que ce dossier prouve",
+    "Diese Gruppe ist noch nicht angeschlossen.": "Ce groupe n'est pas encore raccordé.",
+    "Diese Quelle wurde dem Schirm nicht mitgegeben.": "Cette source n'a pas été donnée à l'écran.",
+    "Ohne Profil wird die Aufgabenliste nicht gelesen: sie trägt Rechte.": "Sans profil, la liste des tâches n'est pas lue : elle porte des droits.",
+    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
+    "Das Manifest ist gespeichert; die PDF-Fassung konnte nicht erzeugt werden.": "Le manifeste est enregistré ; la version PDF n'a pas pu être produite.",
+    "Die verfügbaren Nachweise dieser Akte mit ihren Prüfsummen und einem Mängelverzeichnis zusammenstellen — als PDF zum Lesen und als Manifest (JSON) zum Nachrechnen": "Rassembler les justificatifs disponibles de ce dossier avec leurs sommes de contrôle et un relevé des manques, en PDF pour la lecture et en manifeste (JSON) pour le recalcul",
+    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Personen & Verwaltung": "Personnes et administration",
     "Wirtschaft & Statistik": "Économie et statistiques",
     "Projekte & Aufträge": "Projets et commandes",
@@ -12362,6 +12378,22 @@ export default {
   },
   "en": {
     // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
+    "ABWEICHEND": "DEVIATING",
+    "Anforderungsdeckung": "Requirement coverage",
+    "Erklärte Lücken": "Declared gaps",
+    "Gelesener Umfang": "Scope read",
+    "Prüfpunkte": "Check points",
+    "Prüfung dieses Pakets": "Check of this pack",
+    "Stückliste": "Parts list",
+    "Was dieses Paket NICHT belegt": "What this pack does NOT prove",
+    "Was dieses Paket belegt": "What this pack proves",
+    "Diese Gruppe ist noch nicht angeschlossen.": "This group is not connected yet.",
+    "Diese Quelle wurde dem Schirm nicht mitgegeben.": "This source was not handed to the screen.",
+    "Ohne Profil wird die Aufgabenliste nicht gelesen: sie trägt Rechte.": "Without a profile the task list is not read: it carries rights.",
+    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
+    "Das Manifest ist gespeichert; die PDF-Fassung konnte nicht erzeugt werden.": "The manifest is saved; the PDF version could not be generated.",
+    "Die verfügbaren Nachweise dieser Akte mit ihren Prüfsummen und einem Mängelverzeichnis zusammenstellen — als PDF zum Lesen und als Manifest (JSON) zum Nachrechnen": "Compile this file's available records with their checksums and a list of gaps, as a PDF to read and a manifest (JSON) to recompute",
+    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Personen & Verwaltung": "People & administration",
     "Wirtschaft & Statistik": "Business & statistics",
     "Projekte & Aufträge": "Projects & orders",
@@ -24700,6 +24732,22 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
+    "ABWEICHEND": "SAPMALI",
+    "Anforderungsdeckung": "Gereklilik kapsamı",
+    "Erklärte Lücken": "Beyan edilen boşluklar",
+    "Gelesener Umfang": "Okunan kapsam",
+    "Prüfpunkte": "Kontrol noktaları",
+    "Prüfung dieses Pakets": "Bu paketin denetimi",
+    "Stückliste": "Parça listesi",
+    "Was dieses Paket NICHT belegt": "Bu paketin kanıtlamadığı",
+    "Was dieses Paket belegt": "Bu paketin kanıtladığı",
+    "Diese Gruppe ist noch nicht angeschlossen.": "Bu grup henüz bağlı değil.",
+    "Diese Quelle wurde dem Schirm nicht mitgegeben.": "Bu kaynak ekrana verilmedi.",
+    "Ohne Profil wird die Aufgabenliste nicht gelesen: sie trägt Rechte.": "Profil olmadan görev listesi okunmaz: haklar taşır.",
+    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
+    "Das Manifest ist gespeichert; die PDF-Fassung konnte nicht erzeugt werden.": "Manifest kaydedildi; PDF sürümü oluşturulamadı.",
+    "Die verfügbaren Nachweise dieser Akte mit ihren Prüfsummen und einem Mängelverzeichnis zusammenstellen — als PDF zum Lesen und als Manifest (JSON) zum Nachrechnen": "Bu dosyanın mevcut belgelerini sağlama toplamları ve bir eksikler listesiyle derle, okumak için PDF ve yeniden hesaplamak için manifest (JSON) olarak",
     // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Personen & Verwaltung": "Kişiler ve yönetim",
     "Wirtschaft & Statistik": "Ekonomi ve istatistik",
@@ -37040,6 +37088,22 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
+    "ABWEICHEND": "ODBIEGA",
+    "Anforderungsdeckung": "Pokrycie wymagań",
+    "Erklärte Lücken": "Zadeklarowane luki",
+    "Gelesener Umfang": "Odczytany zakres",
+    "Prüfpunkte": "Punkty kontrolne",
+    "Prüfung dieses Pakets": "Kontrola tego pakietu",
+    "Stückliste": "Wykaz części",
+    "Was dieses Paket NICHT belegt": "Czego ten pakiet NIE dowodzi",
+    "Was dieses Paket belegt": "Czego dowodzi ten pakiet",
+    "Diese Gruppe ist noch nicht angeschlossen.": "Ta grupa nie jest jeszcze podłączona.",
+    "Diese Quelle wurde dem Schirm nicht mitgegeben.": "Tego źródła nie przekazano ekranowi.",
+    "Ohne Profil wird die Aufgabenliste nicht gelesen: sie trägt Rechte.": "Bez profilu lista zadań nie jest czytana: niesie prawa.",
+    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
+    "Das Manifest ist gespeichert; die PDF-Fassung konnte nicht erzeugt werden.": "Manifest został zapisany; wersji PDF nie udało się utworzyć.",
+    "Die verfügbaren Nachweise dieser Akte mit ihren Prüfsummen und einem Mängelverzeichnis zusammenstellen — als PDF zum Lesen und als Manifest (JSON) zum Nachrechnen": "Zestaw dostępne dowody tej akty wraz z sumami kontrolnymi i wykazem braków, jako PDF do czytania i manifest (JSON) do przeliczenia",
     // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Personen & Verwaltung": "Osoby i administracja",
     "Wirtschaft & Statistik": "Ekonomia i statystyka",
@@ -49386,6 +49450,22 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
+    "ABWEICHEND": "DIVERGENT",
+    "Anforderungsdeckung": "Acoperirea cerințelor",
+    "Erklärte Lücken": "Lacune declarate",
+    "Gelesener Umfang": "Domeniul citit",
+    "Prüfpunkte": "Puncte de control",
+    "Prüfung dieses Pakets": "Verificarea acestui pachet",
+    "Stückliste": "Lista pieselor",
+    "Was dieses Paket NICHT belegt": "Ce NU dovedește acest pachet",
+    "Was dieses Paket belegt": "Ce dovedește acest pachet",
+    "Diese Gruppe ist noch nicht angeschlossen.": "Acest grup nu este încă conectat.",
+    "Diese Quelle wurde dem Schirm nicht mitgegeben.": "Această sursă nu a fost dată ecranului.",
+    "Ohne Profil wird die Aufgabenliste nicht gelesen: sie trägt Rechte.": "Fără profil, lista de sarcini nu este citită: ea poartă drepturi.",
+    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
+    "Das Manifest ist gespeichert; die PDF-Fassung konnte nicht erzeugt werden.": "Manifestul este salvat; versiunea PDF nu a putut fi generată.",
+    "Die verfügbaren Nachweise dieser Akte mit ihren Prüfsummen und einem Mängelverzeichnis zusammenstellen — als PDF zum Lesen und als Manifest (JSON) zum Nachrechnen": "Adună dovezile disponibile ale acestui dosar cu sumele lor de control și o listă a lipsurilor, ca PDF pentru citire și ca manifest (JSON) pentru recalculare",
     // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Personen & Verwaltung": "Persoane și administrație",
     "Wirtschaft & Statistik": "Economie și statistică",
