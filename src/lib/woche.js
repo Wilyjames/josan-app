@@ -9,6 +9,8 @@ import { psaFor, safeFor } from "./psa.js";
 import { neueSid, sidFuer } from "./schichtId.js";
 import { istAtws, boxenZahl } from "./atws.js";
 import { markenNormalisieren, tagGeplant } from "./tagMarken.js";
+// 07.10.2026 · Wortlaut 410 ① : la date du dernier changement de la Schicht.
+import { standNormalisieren } from "./schichtStand.js";
 import { sollNormalisieren } from "./sollBesetzung.js";
 // La ligne et la Spur : la règle de lecture vit ici, sans dépendance (schichtSpuren.js importe woche.js).
 const zeileVon=(x)=>{const c=clean(x);return /^[A-Za-z0-9_-]{4,40}$/.test(c)?c:"";};
@@ -453,9 +455,15 @@ export function packWeek(w){return {tag:w&&w.tag,monday:revDate(w&&w.monday)?.to
       // posé seulement quand il en reste une ; les index 13 et 14 sont alors
       // complétés à vide pour que la position reste stable.
       const mk=markenNormalisieren(D?.marken);
-      if(D?.sid||z||mk)a.push(D?.sid||"");
-      if(z||mk)a.push(z||"");
-      if(mk)a.push(mk);return a;}),
+      // 07.10.2026 (Wortlaut 410 ①) : index 16 = `stand`, `{ am, von }`, la
+      // date du dernier changement de la Schicht (lib/planStand.js). Posé
+      // seulement quand il existe ; les index 13 à 15 sont alors complétés à
+      // vide, et une semaine ancienne garde exactement son volume.
+      const st=standNormalisieren(D?.stand);
+      if(D?.sid||z||mk||st)a.push(D?.sid||"");
+      if(z||mk||st)a.push(z||"");
+      if(mk||st)a.push(mk||"");
+      if(st)a.push(st);return a;}),
     // U0.1 : indices 4-5 = maId (gemeldet) · abMaId (abgerechnet). Posés
     // seulement quand ils existent — une semaine sans identifiant garde
     // exactement le volume qu'elle avait, et une semaine ancienne se relit
@@ -554,6 +562,10 @@ export function unpackWeek(x){return {tag:x.tag,monday:x.monday,
       // été enregistrées (même invariant d'aller-retour que `z`).
       const mk=markenNormalisieren(a[15]);
       if(mk)T.marken=mk;
+      // Wortlaut 410 ① : la date du dernier changement, restituée seulement
+      // si elle a été enregistrée. Une Schicht ancienne n'en a pas : inconnue.
+      const st=standNormalisieren(a[16]);
+      if(st)T.stand=st;
       return T;}),
     // Les identifiants ne sont RESTITUÉS que s'ils ont été enregistrés : la
     // relecture ne doit rien inventer qui n'était pas dans le stockage

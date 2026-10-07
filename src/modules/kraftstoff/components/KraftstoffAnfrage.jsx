@@ -21,11 +21,23 @@ import { useVerbrauchEinstellungen } from "../../fuhrpark/hooks.js";
 // d'avertir : elle REFUSE un véhicule sans TÜV valable, du même mot et avec
 // la même date que la porte du dépôt (`kraftstoff/repository.js#tuevTor`).
 import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../../fuhrpark/logic.js";
+// Clause 419 ② et ③ (07.10.2026) : la Schicht du jour proposee, le Mitarbeiter
+// confirme ; hors planning, une liste fermee de motifs, « Sonstiges » avec un mot.
+import { FAHRT_MOTIVE, motivInfo, motivFehler, motivDerAnfrage, schichtDesTages } from "../verbrauchSchaetzung.js";
+import { heuteIso } from "../../../lib/dates.js";
+
+/** L etape ① juge aussi le motif : la meme porte que le magasin. */
+const stufeFehler = (s, e) => {
+  const f = schrittFehler(s, e);
+  if (f || s !== 1) return f;
+  const m = motivFehler(e);
+  return m ? tt(m) : null;
+};
 
 const SCHRITTE = ["Schicht", "Start", "Umwege", "Fahrzeug", "Senden"];
 
 const LEERER_ENTWURF = {
-  besonderheit: false, besonderheitGrund: "", schichtId: null, schichtInfo: null,
+  besonderheit: false, besonderheitGrund: "", motiv: null, schichtId: null, schichtInfo: null,
   startAdresse: "", zielAdresse: "", umwege: [],
   fahrzeugTyp: "auto", fahrzeugId: null, hinRueck: true, privatFahrzeug: "",
   // Wortlaut 19.07 : « ma demande est pour combien de Baustellen ». Le MA peut
@@ -135,6 +147,9 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
   };
 
   const { schichten, laedt: schichtenLaedt } = useMeineSchichten(name, sd);
+  // Clause 419 ② : la Schicht du jour, PROPOSEE. Le Mitarbeiter confirme d un
+  // geste ; rien ne se choisit a sa place.
+  const heuteSchicht = useMemo(() => schichtDesTages(schichten, heuteIso()), [schichten]);
   const { fahrzeuge } = useFahrzeuge();
   const kraftstoff = useKraftstoff(me);
 
@@ -257,7 +272,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
   }, [schritt, entwurf.fahrzeugId, tuevSperre && tuevSperre.datum]);
 
   const weiter = () => {
-    const f = schrittFehler(schritt, entwurf);
+    const f = stufeFehler(schritt, entwurf);
     if (f) { setFehler(f); return; }
     if (schritt === 4 && tuevSperrZeile) { setFehler(tuevSperrZeile); return; }
     setSchritt((s) => Math.min(5, s + 1));
@@ -283,7 +298,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
     // confirmation (bouton « Zur Bestätigung » sous la liste).
     if (bestaetigungFehlt(s)) return;
     patch({
-      besonderheit: false, besonderheitGrund: "",
+      besonderheit: false, besonderheitGrund: "", motiv: null,
       schichtId: s.schichtId, zielAdresse: s.zielAdresse,
       schichtInfo: { baustelle: s.baustelle, uhrzeit: s.uhrzeit, tagLabel: DAYS[s.tag], datum: dateLabel(s.datum) },
       baustellen: [],
@@ -312,7 +327,7 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
 
   const senden = async () => {
     for (let s = 1; s <= 4; s++) {
-      const f = schrittFehler(s, entwurf);
+      const f = stufeFehler(s, entwurf);
       if (f) { setFehler(f); setSchritt(s); return; }
     }
     // DÉCISION n°11 : la porte du véhicule, relue À L'ENVOI et pas seulement
@@ -374,6 +389,9 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
         schichtInfo: entwurf.besonderheit ? null : entwurf.schichtInfo,
         besonderheit: entwurf.besonderheit,
         besonderheitGrund: entwurf.besonderheit ? clean(entwurf.besonderheitGrund) : null,
+        // Clause 419 ③ : le motif de la liste fermee voyage avec la demande ; le
+        // suivi de la semaine le range dans sa colonne.
+        motiv: entwurf.besonderheit ? motivDerAnfrage({ ...entwurf, besonderheit: true }) : null,
         fahrzeugId: entwurf.fahrzeugId, fahrzeugTyp: entwurf.fahrzeugTyp,
         startAdresse: clean(entwurf.startAdresse), zielAdresse: clean(entwurf.zielAdresse),
         hinRueck: entwurf.hinRueck,
@@ -443,21 +461,36 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
         <div className="kfs-body">
           <div className="kfs-t">{tt("Wofür brauchst du Kraftstoff?")}</div>
           <div className="kfs-opts">
-            <button className={"kfs-opt" + (!entwurf.besonderheit ? " on" : "")}
-              onClick={() => patch({ besonderheit: false })}>
+            <button className={"kfs-opt" + (!entwurf.besonderheit ? " on" : "")} data-anker="kraftstoff.motiv-schicht"
+              onClick={() => patch({ besonderheit: false, motiv: null })}>
               🛠 <b>{tt("Schicht")}</b><span>{tt("Fahrt zu einem geplanten Einsatz")}</span>
             </button>
-            <button className={"kfs-opt" + (entwurf.besonderheit && clean(entwurf.besonderheitGrund).toLowerCase().startsWith("material") ? " on" : "")}
-              onClick={() => patch({ besonderheit: true, schichtId: null, schichtInfo: null, besonderheitGrund: "Material abholen" })}>
-              📦 <b>{tt("Material abholen")}</b><span>{tt("Fahrt zum Lager / Material holen")}</span>
-            </button>
-            <button className={"kfs-opt" + (entwurf.besonderheit && !clean(entwurf.besonderheitGrund).toLowerCase().startsWith("material") ? " on" : "")}
-              onClick={() => patch({ besonderheit: true, schichtId: null, schichtInfo: null, besonderheitGrund: "" })}>
-              ⭐ <b>{tt("Besonderheit")}</b><span>{tt("Fahrt ohne Schicht — Grund ist Pflicht")}</span>
-            </button>
+          </div>
+          {/* Clause 419 ③ : hors planning, une liste FERMEE. Chaque motif a sa
+              colonne dans le suivi de la semaine ; « Sonstiges » exige un mot. */}
+          <div className="kfs-motive" role="group" aria-label={tt("Fahrt außerhalb des Plans")}>
+            <span className="kfs-motive-t">{tt("Fahrt außerhalb des Plans")}</span>
+            {FAHRT_MOTIVE.map((m) => {
+              const on = entwurf.besonderheit && motivDerAnfrage(entwurf) === m.id;
+              return (
+                <button key={m.id} type="button" className={"kfs-motiv" + (on ? " on" : "")}
+                  data-anker={"kraftstoff.motiv-" + m.id} aria-pressed={on ? "true" : "false"}
+                  onClick={() => patch({ besonderheit: true, motiv: m.id, schichtId: null, schichtInfo: null,
+                    besonderheitGrund: m.textPflicht ? "" : m.wort })}>
+                  {tt(m.wort)}
+                </button>);
+            })}
           </div>
           {!entwurf.besonderheit ? (
             <>
+            {heuteSchicht && entwurf.schichtId !== heuteSchicht.schichtId && (
+              <div className="kfs-heute" data-anker="kraftstoff.schicht-heute">
+                <span className="kfs-heute-t">{tt("Heute geplant")}</span>
+                <span className="kfs-heute-s"><b>{heuteSchicht.baustelle}</b> · {heuteSchicht.uhrzeit}</span>
+                <button type="button" className="btn-ghost sm" data-anker="kraftstoff.schicht-heute-uebernehmen"
+                  onClick={() => waehleSchicht(heuteSchicht)}>{tt("Diese Schicht bestätigen")}</button>
+              </div>
+            )}
             <div className="kfs-list">
               {schichtenLaedt && <div className="hint">{tt("Schichten werden geladen …")}</div>}
               {!schichtenLaedt && !schichten.length &&
@@ -526,7 +559,8 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
             </>
           ) : (
             <>
-              <label className="lbl">{tt("Grund der Besonderheit (Pflicht)")}</label>
+              <label className="lbl">{(motivInfo(motivDerAnfrage(entwurf)) || {}).textPflicht !== false
+                ? tt("Grund der Besonderheit (Pflicht)") : tt("Bemerkung zum Grund (optional)")}</label>
               <textarea className="inp ta" rows={3} value={entwurf.besonderheitGrund}
                 placeholder={tt("z. B. Material vom Lager zur Baustelle bringen …")}
                 onChange={(e) => patch({ besonderheitGrund: e.target.value })} />
@@ -690,7 +724,11 @@ export default function KraftstoffAnfrage({ me, name, sd, toast, onFertig, onZur
               <span className="kf-k">{entwurf.besonderheit ? "⭐ " + tt("Besonderheit") : "🛠 " + tt("Schicht")}</span>
               <span className="kf-v">
                 {entwurf.besonderheit
-                  ? entwurf.besonderheitGrund
+                  ? (() => {
+                    const m = motivInfo(motivDerAnfrage(entwurf));
+                    const g = clean(entwurf.besonderheitGrund);
+                    return [m ? tt(m.wort) : "", g && (!m || g !== m.wort) ? g : ""].filter(Boolean).join(" · ");
+                  })()
                   : entwurf.schichtInfo && `${entwurf.schichtInfo.baustelle} · ${tt(entwurf.schichtInfo.tagLabel || "")} ${entwurf.schichtInfo.datum || ""} · ${entwurf.schichtInfo.uhrzeit || ""}`}
               </span>
             </div>

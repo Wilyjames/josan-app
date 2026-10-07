@@ -475,6 +475,9 @@ export const PRUEF_URSACHE = Object.freeze({
   vertrag_ueberschritten: { satz: "Über dem Vertrag", verantwortlich: ["lohn", "chefin"] },
   vorschuss_offen: { satz: "Vorschuss noch offen", verantwortlich: ["lohn"] },
   kraftstoff_abzug_offen: { satz: "Kraftstoff-Abzug wartet auf Entscheidung", verantwortlich: ["kraftstoff", "lohn"] },
+  // Clause 419 ④ (07.10.2026) : la semaine payee au-dela du seuil sur son
+  // estimation. Gravite « mittel » : elle se lit, elle ne bloque pas la cloture.
+  kraftstoff_ueber_schaetzung: { satz: "Kraftstoff über der Wochenschätzung", verantwortlich: ["kraftstoff"] },
   // Pas une anomalie : un MANQUE qui rend un euro faux (S08). Il vient de
   // `lohnBlocker` (`ohneSatz`), et se groupe avec les autres causes.
   ohne_stundensatz: { satz: "Kein Stundensatz hinterlegt", verantwortlich: ["lohn"] },
