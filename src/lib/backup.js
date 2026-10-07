@@ -318,16 +318,6 @@ export const ZUSATZ_BACKUP_KEYS = [
   //  et du même service : dans la SAUVEGARDE, et PAS dans `STATE_KEYS` — ce
   //  qu'un reset des tableaux détruit ne change pas ici.
   "state:lohnexporte",
-  // 07.10.2026 · SMART v2 lot H — LE WÖRTERBUCH DE JOSAN
-  //  (`modules/smart/woerterbuchRepository.js`, WOERTERBUCH_KEY) : les mots de
-  //  la maison que l'Administrator a acceptés, refusés ou laissés en attente.
-  //  Les deux gardes l'ont vu le jour même (`interaktion.backup-portee`,
-  //  `agenten-r25-dichtigkeit`). Une restauration sans lui rendrait un
-  //  assistant qui ne comprend plus les mots qu'on lui a appris ; une démo
-  //  globale ouvrirait le Wörterbuch vide. Même place que les deux registres
-  //  au-dessus : dans la SAUVEGARDE, PAS dans `STATE_KEYS` — un reset des
-  //  tableaux ne doit pas effacer le vocabulaire validé à la main.
-  "state:woerterbuch",
 ];
 
 /** Tout ce qu'une photo du KV doit emporter. */

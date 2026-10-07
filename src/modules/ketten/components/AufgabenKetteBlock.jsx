@@ -20,7 +20,6 @@
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import ErsatzKetteHost from "./ErsatzKetteHost.jsx";
-import { AUFGABEN_KETTE_TEXT } from "../wortlaut.js";
 import { KETTE_NEUER_AUFTRAG } from "../../../lib/ketten/neuerAuftrag.js";
 import { KETTE_AUFNAHME } from "../../../lib/ketten/aufnahme.js";
 import { KETTE_AUDIT_PROBE } from "../../../lib/ketten/auditProbe.js";
