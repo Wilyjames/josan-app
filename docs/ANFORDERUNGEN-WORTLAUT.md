@@ -8010,3 +8010,7 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    rouge, jours vides sans cadre, émojis gardés, outils dans le Kasten) est
    le niveau de référence ; elle se pose et se déploie.]
 
+« la partie dossier doit etre mieux designer » (07.10.2026, Wilfrid, CEO, au soir, dans la fenêtre Reprise)
+
+[→ (427) LA PAGE DU DOSSIER DE DÉCISION EST MIEUX DESSINÉE.
+   Le dossier (lot F du concept SMART v2, DossierSchirm.jsx en tiroir jd-tiroir : en-tête, Ursprung, Folgen par dimension, Kette, Beteiligte, Abschluss, Verlauf, Aufschub) change de rendu, pas de règle ni d'ancre (dossier.tor, dossier.schliessen, dossier.schirm, dossier.kopf, dossier.stand, dossier.ursprung, dossier.folgen, dossier.folge-gruppe, dossier.gehzu, dossier.kette, dossier.ungelesen…) : au niveau du Wochenplan (418) et de la bande (420), jetons de la maison, hiérarchie nette, sections lisibles, clair et sombre, 375 et 1280 px, mesuré au navigateur avant la pose. Fenêtre Reprise, branche dossier-chic.]
