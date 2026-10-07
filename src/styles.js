@@ -17178,42 +17178,82 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    aucun !important ; les media queries en fin de bloc, le telephone garde
    le dernier mot. (Rappel : aucun accent grave dans ce fichier.)
    ============================================================ */
-.jd-band{display:flex;flex-direction:column;gap:var(--sp-2);margin:0 0 var(--sp-3);
- padding:var(--sp-2) var(--sp-3);border:1px solid var(--linie);border-left:3px solid var(--akzent);
- border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-1);color:var(--tinte)}
-.jd-band-stumm{border-left-color:var(--linie)}
-.jd-kopf{display:flex;align-items:center;gap:var(--sp-2);margin:0;
- font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.6px;
- text-transform:uppercase;color:var(--tx-muted)}
+/* 07.10.2026, au soir - LA BANDE REDESSINEE (Wilfrid : « toutles JOSAN
+   DENKT MIT A CHaque mdul et profil doivent etre redesigner et rendu chic »).
+   Une seule bande sert tous les ecrans et tous les profils (la coque Dispo,
+   le Mitarbeiter, la Lage par JosanSatz) : la redessiner ICI les redessine
+   toutes. Ce qui change : un filet d or en tete au lieu du liseré de gauche,
+   un en-tete en petites capitales d or, chaque phrase sur UNE ligne au
+   bureau (le texte a gauche, les gestes a droite), la gravite portee par un
+   trait vertical a gauche de la phrase, des gestes discrets dont seul
+   « Erledigen » est plein, et le « Warum » en encart. Le telephone repasse
+   en colonne. Jetons seulement, aucune couleur en dur, aucun degrade. */
+.jd-band{position:relative;display:flex;flex-direction:column;gap:var(--sp-1);margin:0 0 var(--sp-4);
+ padding:var(--sp-3) var(--sp-3) var(--sp-2);border:1px solid var(--linie);border-radius:var(--r-l);
+ background:var(--flaeche);box-shadow:var(--sh-1);color:var(--tinte);overflow:hidden}
+.jd-band::before{content:"";position:absolute;left:0;right:0;top:0;height:2px;background:var(--akzent)}
+.jd-band-stumm::before{background:var(--linie)}
+.jd-kopf{display:flex;align-items:center;gap:var(--sp-2);margin:0 0 var(--sp-1);padding:0 var(--sp-1);
+ font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:1.6px;
+ text-transform:uppercase;color:var(--akzent-tx)}
+.jd-band-stumm .jd-kopf{color:var(--tx-muted)}
 .jd-kopf .jd-marke{color:var(--akzent);flex:0 0 auto}
-.jd-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}
-.jd-satz{display:flex;flex-direction:column;gap:6px;min-width:0;padding-top:var(--sp-2);
- border-top:1px solid var(--linie-weich)}
-.jd-satz:first-child{border-top:none;padding-top:0}
-.jd-zeile{display:flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap;min-width:0}
+.jd-kopf .sm-chip{margin-left:auto;letter-spacing:0}
+.jd-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
+.jd-satz{position:relative;display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;
+ column-gap:var(--sp-3);row-gap:var(--sp-2);min-width:0;
+ padding:var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-4);border-top:1px solid var(--linie-weich);
+ border-radius:var(--r-s);transition:background var(--tr)}
+.jd-satz:first-child{border-top-color:transparent}
+.jd-satz:hover{background:var(--flaeche-tief)}
+.jd-satz::before{content:"";position:absolute;left:var(--sp-1);top:var(--sp-2);bottom:var(--sp-2);
+ width:3px;border-radius:var(--r-voll);background:var(--akzent)}
+.jd-rot::before{background:var(--st-gefahr)}
+.jd-orange::before{background:var(--st-warn)}
+.jd-zeile{grid-column:1;display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;min-width:0}
 .jd-dim{display:inline-flex;align-items:center;gap:4px;padding:1px var(--sp-2);
- border-radius:var(--r-voll);background:var(--flaeche-tief);
- font-size:var(--t-mikro);font-weight:var(--fw-stark);color:var(--tx-muted);white-space:nowrap}
+ border:1px solid var(--linie);border-radius:var(--r-voll);background:none;
+ font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.3px;color:var(--tx-muted);white-space:nowrap}
 .jd-ic{flex:0 0 auto;font-size:var(--t-text)}
-.jd-text{font-size:var(--t-text);font-weight:var(--fw-stark);color:var(--tinte);
+.jd-text{flex:1 1 16ch;font-size:var(--t-text);font-weight:var(--fw-stark);line-height:var(--lh-eng);color:var(--tinte);
  overflow-wrap:break-word;min-width:0}
 .jd-rot .jd-text{color:var(--st-gefahr)}
 .jd-orange .jd-text{color:var(--st-warn)}
 .jd-namen{font-size:var(--t-klein);color:var(--tx-muted);overflow-wrap:break-word;min-width:0}
-.jd-gesten{display:flex;gap:var(--sp-2);flex-wrap:wrap}
-.jd-g{min-height:var(--tap);padding:0 var(--sp-3);border:1px solid var(--linie);
- border-radius:var(--r-voll);background:var(--flaeche);color:var(--tinte);
- font-size:var(--t-klein);font-weight:var(--fw-stark);cursor:pointer}
-.jd-g-tun{background:var(--akzent-weich);border-color:var(--akzent);color:var(--akzent-tx)}
-.jd-warum{padding:var(--sp-2) var(--sp-3);border-radius:var(--r-m);background:var(--flaeche-tief);
- font-size:var(--t-klein);color:var(--tinte)}
+.jd-zeile .jd-namen{flex:1 1 100%}
+.jd-gesten{grid-column:2;display:flex;align-items:center;gap:var(--sp-1);flex-wrap:nowrap;justify-content:flex-end}
+.jd-g{display:inline-flex;align-items:center;justify-content:center;gap:4px;min-height:34px;padding:0 var(--sp-2);
+ border:1px solid transparent;border-radius:var(--r-voll);background:none;color:var(--tx-muted);
+ font-family:inherit;font-size:var(--t-klein);font-weight:var(--fw-stark);white-space:nowrap;cursor:pointer;
+ transition:background var(--tr),color var(--tr),border-color var(--tr)}
+.jd-g:hover{background:var(--flaeche-tief);color:var(--tinte)}
+.jd-g:focus-visible{outline:2px solid var(--fokus);outline-offset:1px}
+.jd-g[aria-expanded]::after{content:"›";display:inline-block;transition:transform var(--tr)}
+.jd-g[aria-expanded="true"]{color:var(--tinte)}
+.jd-g[aria-expanded="true"]::after{transform:rotate(90deg)}
+.jd-g-tun{padding:0 var(--sp-3);border-color:var(--akzent);background:var(--akzent-weich);color:var(--akzent-tx)}
+.jd-g-tun:hover{background:var(--akzent);border-color:var(--akzent);color:var(--akzent-tinte)}
+.jd-warum{grid-column:1 / -1;padding:var(--sp-2) var(--sp-3);border-left:2px solid var(--akzent);
+ border-radius:0 var(--r-s) var(--r-s) 0;background:var(--flaeche-tief);
+ font-size:var(--t-klein);line-height:var(--lh-text);color:var(--tinte)}
 .jd-warum p{margin:0 0 4px}
 .jd-warum p:last-child{margin-bottom:0}
+.jd-warum .jd-g-tun{margin-top:var(--sp-1)}
 .jd-warum-dim{color:var(--tx-muted)}
 .jd-k{font-weight:var(--fw-stark)}
 .jd-wert{font-variant-numeric:tabular-nums;white-space:nowrap}
-.jd-leer{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;margin:0;
+.jd-leer{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;margin:0;padding:var(--sp-1) var(--sp-1) var(--sp-1);
  font-size:var(--t-klein);color:var(--tx-muted)}
+.jd-leer .jd-g-tun{margin-left:auto}
+@media (pointer:coarse){
+ .jd-g{min-height:var(--tap)}
+}
+@media screen and (max-width:640px){
+ .jd-band{padding:var(--sp-3) var(--sp-2) var(--sp-2);border-radius:var(--r-m)}
+ .jd-satz{grid-template-columns:minmax(0,1fr);padding-left:var(--sp-4)}
+ .jd-gesten{grid-column:1;justify-content:flex-start;flex-wrap:wrap}
+ .jd-g{min-height:var(--tap)}
+}
 .jd-knopf{position:fixed;right:var(--sp-4);bottom:var(--sp-4);z-index:35;
  width:56px;height:56px;border-radius:50%;border:1px solid var(--linie);
  background:var(--flaeche);color:var(--akzent);box-shadow:var(--sh-2);
@@ -17226,7 +17266,6 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
  display:inline-flex;align-items:center;justify-content:center;font-variant-numeric:tabular-nums}
 @media (max-width:430px){
  .jd-knopf{right:var(--sp-3);bottom:calc(var(--mobbar-raum) + var(--sp-2))}
- .jd-gesten .jd-g{flex:1 1 auto}
 }
 @media print{
  .jd-band,.jd-knopf{display:none}
