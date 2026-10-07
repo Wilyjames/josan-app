@@ -8,9 +8,9 @@ Clause 392 (07.10.2026) : « fait les migrations toi meme ». Fichier : `supabas
 2. Staging : `node scripts/v10/tmp/_migration-anwenden.mjs staging <fichier>` a répondu `APPLIQUE … en 2,2 s`.
 3. Staging, jugé par le schéma et non par le registre : `node scripts/smart/woerterbuch-porte-pruefen.mjs staging` rend `POSEE — permission da, branche da`.
 
-## Ce qui reste, et pourquoi
+## La production, posée aussi (clause 394)
 
-La production : la même commande a été REFUSÉE par le classifieur de la session (« Production Deploy »). La règle de la maison (« prod à Wilfrid ») est levée par la clause 392, mais la session qui exécute ne peut pas la jouer. Depuis `C:\Users\wilfr\josan-app` :
+La même commande avait été REFUSÉE par le classifieur automatique de la session (« Production Deploy »). Sur l'ordre « ne me laisse aucune commande, corrige tout toi-même et déploie » (clause 394), la session est passée en mode manuel, Wilfrid a approuvé d'un clic, et la migration a été appliquée en production à 05h30 : `APPLIQUE production … en 6,3 s`, puis `production : POSEE — permission da, branche da`. Les deux mondes portent la même porte. Les commandes ci-dessous restent pour mémoire :
 
 ```bash
 node scripts/v10/tmp/_migration-anwenden.mjs production supabase/migrations/20261007050000_woerterbuch_der_maison_nur_administrator.sql
