@@ -138,6 +138,50 @@ bascules, il attend la seconde.
    dans leurs champs. Tant que cette relecture n'est pas FAITE et LUE, rien ne
    se supprime et rien ne s'importe.
 
+## 3 quater. La nouvelle référence du pas 5, et d'où elle vient
+
+Le lecteur corrigé est vert sur `origin/dispo-dieses-blatt` (`fc3fa6ee`), sous
+la clause 396, qui porte le Wortlaut de Wilfrid : « le probleme c est que le
+lecteur import n etait pas adapter pour ce fichier excel ». Il entre dans la
+bascule FINALE, pas avant.
+
+**CE QUE LE LECTEUR CORRIGÉ REND SUR LE VRAI FICHIER**, fenêtre 05.10 au 18.10,
+mesuré par la fenêtre Wochenplan. Ce sont ces nombres, et non ceux du §5, que le
+pas 5 doit retrouver après l'import :
+
+| | KW 41 (05.10) | KW 42 (12.10) |
+| --- | --- | --- |
+| Kästen | 20 | 7 |
+| Schichten | 55 | 16 |
+| Absences | 4 | 0 |
+
+Le §5 de ce document disait **19** Kästen pour la KW 41. L'écart d'un Kasten
+n'est pas du bruit : c'est le défaut ② réparé, le mercredi qui tombait dans le
+Kasten du mardi. Et les quatre absences sont le défaut ① réparé, les trois
+rendez-vous Bahnarzt du 06.10 plus la ligne « Hermann » que `dispoLesen`
+rendait en liste vide.
+
+**DEUX CHOSES QUI ONT L'AIR DE DÉFAUTS ET N'EN SONT PAS**, écrites ici pour que
+personne ne les « corrige » :
+- Le Fahrer Foko Yannick (Niederbrechen) et le « Scheibensteller ? » Blend
+  Lushaku entrent SANS fonction, et leur Schicht est rouge foncé. C'est voulu :
+  une fonction ne s'invente pas, et un rouge qui dit « je ne sais pas » vaut
+  mieux qu'une fonction devinée.
+- Vingt et une remarques libres restent « à classer » dans le détail de la
+  Schicht. La clause 396 le prescrit : « Les remarques libres (Abnahme,
+  Gültigkeit, km, Strecke, description des travaux) vont dans le détail de la
+  Schicht, à classer ». En revanche SAP, Share-ID et le numéro de projet ne
+  sont PAS des remarques libres : la même clause les veut dans leurs champs, et
+  la recette le contrôle.
+
+La relecture à blanc se joue par l'outil de la fenêtre Wochenplan, qui n'écrit
+rien :
+`node scripts/dispo-trockenlauf.mjs <fichier> 2026-10-05 2026-10-18 <sortie.json>`.
+La recette des sept pertes, elle, se joue par
+`node scripts/dispo/kw41-42-abnahme.mjs <fichier>` : code de sortie 0 si les
+sept ont disparu, 1 sinon AVEC son motif, 2 si le classeur n'a pas pu être lu.
+Les deux sont des lectures : aucune n'écrit dans une base.
+
 ## 3 bis. La décision de Wilfrid du 07.10 : on supprime, mais on sauvegarde avant
 
 Question posée : la fusion d'un import reconnaît un Kasten par ses titres sur
