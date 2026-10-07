@@ -59,7 +59,7 @@ describe("① le poste ouvert : une fonction seule sur sa ligne est un poste à 
     expect(p.every((x) => !x.gemeldet && !x.abgerechnet)).toBe(true);
     expect(p.filter((x) => x.funktion === "SA")).toHaveLength(3);
     // 07.10.2026 : le sigle est rendu avec son code et dans la graphie de la maison (« 300 SAS », « 250 BAE », clause BE→BAE) ; la paire se reconnaît au sigle.
-    expect(p.find((x) => /bSASb/.test(x.funktion)).zweitfunktion).toMatch(/BAE/);
+    expect(p.find((x) => /\bSAS\b/.test(x.funktion)).zweitfunktion).toMatch(/BAE/);
   });
   it("« ATWS 60 M » n'est jamais un poste : c'est soixante mètres d'ATWS", () => {
     expect(leute(b, 1).some((x) => /ATWS/.test(x.funktion) && !x.gemeldet && x.funktion !== "400 ATWS BED")).toBe(false);
