@@ -8379,3 +8379,12 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    geladen »), les ancres déclarées sans élément ; chaque manque trouvé
    devient un lot programmé avec son banc, et se vérifie au navigateur sur
    l'app locale, profil par profil.]
+
+« Oui regarde egalement tout les concept pour voir sil ya pas un ecran manquant » (08.10.2026, Wilfrid, CEO, à 0 h 47, précision de la clause 455)
+
+[→ (455 bis) LES CONCEPTS AUSSI : CHAQUE CONCEPT DE docs/ (KONZEPT-*.md, les
+   concepts de navigation, SMART et Assistant V5, Wochenplan en lignes,
+   Datencenter, Kraftstoff, professionnalisation, optimisation) SE RELIT
+   POUR Y TROUVER TOUT ÉCRAN, PANNEAU OU GESTE PROMIS ET NON PROGRAMMÉ ;
+   chaque manque entre à l'inventaire de la clause 455 avec le concept et
+   le paragraphe qui le promettent.]
