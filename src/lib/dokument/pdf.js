@@ -52,6 +52,9 @@
 // ============================================================
 import { FARBEN, FIRMA, LOGO_GOLD, rgb, exJetzt } from "../export/brand.js";
 import { ZU_ERGAENZEN_TEXT, feldText, offeneErgaenzungen, normDokument } from "./objekt.js";
+// 08.10.2026 · Wortlaut 451 : la Checkliste et la Baustellenkontrolle sortent sur
+// l'original seul, sans feuille annexe, et jamais sur la feuille de la maison.
+import { nurOriginalGabarit, KEIN_ORIGINAL_TEXT } from "./nurOriginal.js";
 
 // Toutes les mesures en points (unité jsPDF « pt »), A4 = 595 × 842.
 export const RAND = 38;
@@ -751,6 +754,9 @@ export async function hatOriginal(gabarit) {
 export async function dokumentPdfAusgabe(gabarit, dokument, opt = {}) {
   const { originalSchluessel, fuelleOriginal, anhaengen, druckenBeimOeffnen } = await import("./original/index.js");
   const schluessel = originalSchluessel(gabarit);
+  // Wortlaut 451 : sans original, ces deux catégories ne sortent pas du tout.
+  const nurDasOriginal = nurOriginalGabarit(gabarit);
+  if (!schluessel && nurDasOriginal) throw new Error(KEIN_ORIGINAL_TEXT);
   if (!schluessel) {
     const { doc, plan } = await baueDokumentPdf(gabarit, dokument, opt);
     if (opt.drucken) doc.autoPrint();
@@ -771,7 +777,10 @@ export async function dokumentPdfAusgabe(gabarit, dokument, opt = {}) {
       spalten: [{ feld: "seite", label: "Seite", gewicht: 1 }, { feld: "text", label: "Wortlaut", gewicht: 9 }] });
   }
   let beiblattSeiten = 0;
-  if (abschnitte.length || offeneErgaenzungen(D).length) {
+  // Wortlaut 451 (clause 450 étendue) : pour la Checkliste et la Kontrolle,
+  // aucune feuille « nicht Teil der Vorlage » ne se joint au formulaire. Ce
+  // qu'elle aurait porté est rendu à l'appelant (`ausserhalb`) pour l'écran.
+  if (!nurDasOriginal && (abschnitte.length || offeneErgaenzungen(D).length)) {
     const blatt = { id: G.id, version: G.version, titel: G.titel, untertitel: BEIBLATT_UNTERTITEL,
       quelle: G.quelle, querformat: false, kopf: G.kopf, abschnitte, unterschriften: null };
     const { doc } = await baueDokumentPdf(blatt, { ...D, tabellen }, { erstelltAm: opt.erstelltAm });
@@ -782,7 +791,8 @@ export async function dokumentPdfAusgabe(gabarit, dokument, opt = {}) {
   // pdf.js la relit sans avertissement.
   const bytes = await r.pdf.save({ useObjectStreams: false });
   return { bytes, original: schluessel, seiten: r.seiten + beiblattSeiten, formularSeiten: r.seiten,
-    beiblattSeiten, protokoll: r.protokoll };
+    beiblattSeiten, protokoll: r.protokoll,
+    ausserhalb: nurDasOriginal ? { abschnitte, tabellen, gekuerzt: r.protokoll.gekuerzt } : null };
 }
 
 function base64(bytes) {

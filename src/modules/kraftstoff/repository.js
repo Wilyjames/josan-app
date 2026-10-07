@@ -51,6 +51,9 @@ import { fuhrparkRepository, seedeDemoFuhrpark, FUHRPARK_KEY } from "../fuhrpark
 import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../fuhrpark/logic.js";
 import { rund2, belegDifferenz, saldoAus, baustellenkaesten, ocrLuecken } from "./logic.js";
 import { belegverlustPruefung } from "./plausibilitaet.js";
+// Clauses 416 et 419 : la porte du motif hors planning (liste fermee, Sonstiges
+// avec un mot) et le seuil de l alerte de la semaine.
+import { motivFehler, VERBRAUCH_SCHWELLE_STANDARD } from "./verbrauchSchaetzung.js";
 // DÉCISION n°245 : le §6 que ce fichier cite déjà (« bloquer une demande
 // invalide MÊME SI L'UI EST CONTOURNÉE ») ne couvrait que l'identité du MA.
 // Il couvre désormais aussi la Schicht. Motif complet : data/schichtTor.js.
@@ -540,6 +543,12 @@ const kv = {
     // même clientRequestId, il rend l'enregistrement existant et n'a rien de
     // neuf à juger. Ce qui suit ne concerne donc que les demandes NEUVES.
     // Une Besonderheit (`schichtId: null`) se passe de Schicht : rien à juger.
+    // Clause 419 ③ (07.10.2026) : le motif hors planning est une liste
+    // fermee, et « Sonstiges » exige un mot. L ecran le dit a l etape ① ; la
+    // porte le redit, pour qu un ecran contourne ne range pas un motif
+    // inconnu. Une demande sans `motiv` (ancienne, rejeu) passe comme avant.
+    const motivF = motivFehler(anfrage);
+    if (motivF) throw new Error(motivF);
     await torPruefen(anfrage);
     // DÉCISION n°11 (05.09.2026) : et le VÉHICULE, après la Schicht. Même
     // place que `torPruefen` — APRÈS l'idempotence : un rejeu d'outbox rend
@@ -964,6 +973,40 @@ const kv = {
 
   /** Tout ce que voit le gestionnaire : TOUTES les anfragen (jointes
    *  transaction + beleg), les konten, les bewegungen et les chats. */
+  /** Clause 419 ④ : le seuil d alerte, en pour cent au-dessus de
+   *  l estimation de la semaine. Absent = le defaut de la maison (20 %). */
+  async verbrauchRegeln() {
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    const r = S.verbrauchRegeln || {};
+    return { schwelleProzent: +r.schwelleProzent > 0 ? +r.schwelleProzent : VERBRAUCH_SCHWELLE_STANDARD,
+      gesetztVon: r.gesetztVon || null, gesetztAm: r.gesetztAm || null };
+  },
+
+  /** Le Kraftstoff-Manager regle le seuil. Rien n est bloque par lui : il
+   *  dit seulement a partir de quand une semaine se signale. */
+  async verbrauchRegelnSpeichern({ schwelleProzent, akteur = null, rolle = null, schreibRechte = null } = {}) {
+    const rf = entscheidungsRechtFehler(rolle, schreibRechte);
+    if (rf) throw new Error(rf);
+    const wert = Number(String(schwelleProzent == null ? "" : schwelleProzent).replace(",", "."));
+    if (!(wert > 0) || wert > 500)
+      throw new Error("Schwelle muss zwischen 1 und 500 % liegen");
+    const S = norm(await sGet(FUELREQ_KEY, null));
+    const alt = S.verbrauchRegeln || {};
+    const gerundet = Math.round(wert * 10) / 10;
+    // Le second clic trouve le meme seuil deja pose : rien ne s ecrit, et
+    // le Verlauf ne porte pas deux fois la meme decision (doctrine K1690).
+    if (+alt.schwelleProzent === gerundet) return { ...alt, unveraendert: true };
+    const neu = { schwelleProzent: gerundet, gesetztVon: clean(akteur) || null,
+      gesetztAm: new Date().toISOString() };
+    await sSet(FUELREQ_KEY, { ...S, verbrauchRegeln: neu });
+    await logEreignis({ domaene: "kraftstoff", aktion: "verbrauch_schwelle_gespeichert",
+      ref: "kraftstoff:verbrauchRegeln",
+      vorher: `${String(+alt.schwelleProzent > 0 ? alt.schwelleProzent : VERBRAUCH_SCHWELLE_STANDARD).replace(".", ",")} %`,
+      nachher: `${String(neu.schwelleProzent).replace(".", ",")} %`,
+      details: { schwelleProzent: neu.schwelleProzent, akteur: neu.gesetztVon } });
+    return neu;
+  },
+
   async leitstand() {
     const S = norm(await sGet(FUELREQ_KEY, null));
     const txVon = new Map(S.transaktionen.map((t) => [t.anfrageId, t]));
@@ -2508,6 +2551,12 @@ const _kraftstoffRepositoryRoh = {
   async bewegungStornieren(args) { return kv.bewegungStornieren(args); },
   async belegverlustZuruecknehmen(args) { return kv.belegverlustZuruecknehmen(args); },
   async rueckzahlungWiederOeffnen(args) { return kv.rueckzahlungWiederOeffnen(args); },
+  // Clauses 416 et 419 ④ (07.10.2026) — LE SEUIL DE L ALERTE DE LA SEMAINE.
+  // Lu par le Leitstand, le profil du Mitarbeiter et le Pruefassistent ;
+  // ecrit par le Kraftstoff-Manager. Il vit dans le meme magasin que les
+  // demandes : la file serialisee le garde comme elles.
+  async verbrauchRegeln() { return kv.verbrauchRegeln(); },
+  async verbrauchRegelnSpeichern(args) { return kv.verbrauchRegelnSpeichern(args); },
   // `lohnabzuege` reste la DERNIÈRE méthode de cette façade : le détecteur du
   // banc n°158 (⑦/⑩) découpe les corps entre deux `^  async nom(` et attribue
   // donc à la dernière tout ce qui suit l'objet — d'où sa dispense NOMMÉE
@@ -2520,7 +2569,7 @@ const _kraftstoffRepositoryRoh = {
 // ne se chevauchent plus — la seconde relit ce que la première a écrit.
 // Sans cette file, cinq enregistrements lancés ensemble n'en laissaient
 // qu'un. Les lectures pures restent hors file (elles ne perdent rien).
-export const kraftstoffRepository = seriellesRepository(FUELREQ_KEY, _kraftstoffRepositoryRoh, { nurLesen: ["uebersicht", "liste", "offeneAnfragen", "tankbelegPapierkorb"],
+export const kraftstoffRepository = seriellesRepository(FUELREQ_KEY, _kraftstoffRepositoryRoh, { nurLesen: ["uebersicht", "liste", "offeneAnfragen", "tankbelegPapierkorb", "verbrauchRegeln"],
   // 17.09.2026 — domaine `kraftstoff`, avec DEUX METIERS VOISINS nommes :
   // la RETENUE SUR SALAIRE se decide depuis l'ecran de la Lohnbuchhaltung
   // (LohnabzuegeTab.jsx) et releve donc de `lohn_abzuege` ; le TANKBELEG
@@ -2529,7 +2578,7 @@ export const kraftstoffRepository = seriellesRepository(FUELREQ_KEY, _kraftstoff
   // appellent restent dehors.
   wache: torWache("kraftstoff", {
     je: { lohnabzugBestaetigen: "lohn_abzuege", lohnabzugAblehnen: "lohn_abzuege", lohnabzugStornieren: "lohn_abzuege", tankbelegDirektAnlegen: "dateien", tankbelegDirektLoeschen: "dateien" },
-    ohneWache: ["fahrzeuge", "leitstand", "lohnabzuege"],
+    ohneWache: ["fahrzeuge", "leitstand", "lohnabzuege", "verbrauchRegeln"],
   }),
 });
 

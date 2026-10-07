@@ -151,7 +151,11 @@ describe("S404→S411 · chaque profil hors de son domaine", () => {
     // delai, et declarer la correction faite. Ni evaluer, ni verifier
     // l efficacite, ni clore : le quatrieme domaine du registre porte le
     // MILIEU de la chaine, et l Einsatzleitung le recoit ; 49.
-    expect(b).toEqual(["plan","material","fuhrpark","bestaetigung","durchfuehrung","zeitbefund","nachtrag","nachtrag_entscheiden","abschluss","ln","ln_anforderung","einsatz_freigabe","buero","kraftstoff","tankbeleg_zuordnung","unterkunft","fahrgemeinschaft","dateien","anschlaege","kosten","entscheidung","entscheidung_vorschlag","lohn","lohn_abzuege","lohn_export","berichte_lesen","dokumentation","antraege","abwesenheit","nachrichten","sakra","koordination","ziele","notation","projekte","akte","dokument-senden","qm_freigabe","dokument_archivieren","nichtkonformitaet_melden","nichtkonformitaet","nichtkonformitaet_massnahme","nichtkonformitaet_abschluss","kette","erfahrung","verlauf","verwaltung","meldungen","lesequittung"]);
+    // 08.10 (clause 396, lot Q6 : « il doi avoir tout les outils necessaires
+    // pour preparer un audit de la DB ») : + audit_mappe — tenir l Audit-Mappe
+    // (perimetre, constats a la main, Gleissicherung saisie), aucun effet ;
+    // master, chefin, qm ; 50.
+    expect(b).toEqual(["plan","material","fuhrpark","bestaetigung","durchfuehrung","zeitbefund","nachtrag","nachtrag_entscheiden","abschluss","ln","ln_anforderung","einsatz_freigabe","buero","kraftstoff","tankbeleg_zuordnung","unterkunft","fahrgemeinschaft","dateien","anschlaege","kosten","entscheidung","entscheidung_vorschlag","lohn","lohn_abzuege","lohn_export","berichte_lesen","dokumentation","antraege","abwesenheit","nachrichten","sakra","koordination","ziele","notation","projekte","akte","dokument-senden","qm_freigabe","dokument_archivieren","nichtkonformitaet_melden","nichtkonformitaet","nichtkonformitaet_massnahme","nichtkonformitaet_abschluss","audit_mappe","kette","erfahrung","verlauf","verwaltung","meldungen","lesequittung"]);
     for (const k of b) {
       expect(SCHREIB_BEREICHE[k].label, k).toBeTruthy();
       expect(Array.isArray(SCHREIB_BEREICHE[k].standard), k).toBe(true);

@@ -458,6 +458,19 @@ export const refus = (code, extra) => ({
   ...(extra && typeof extra === "object" ? extra : {}),
 });
 
+/** 07.10.2026 · Wortlaut 410 ① — LA DATE D'UNE CORRECTION À LA MAIN.
+ *  `{ am, von }` : l'heure ISO du geste et la personne, posées par la porte
+ *  (`dokumentAblage.korrigieren`), jamais lues d'une horloge ici. Sans heure
+ *  lisible, rien n'est posé : une correction ancienne reste « sans date », et
+ *  le lecteur le dit au lieu d'inventer un jour. */
+const stempelVon = (st) => {
+  if (!st || typeof st !== "object") return null;
+  const am = typeof st.am === "string" && !Number.isNaN(Date.parse(st.am)) ? st.am.trim() : null;
+  if (!am) return null;
+  const von = typeof st.von === "string" && st.von.trim() ? st.von.trim() : null;
+  return { am, von };
+};
+
 const txt = (v) => String(v == null ? "" : v).trim();
 const istZustand = (z) => DOKUMENT_ZUSTAENDE.includes(z);
 
@@ -709,7 +722,7 @@ export function feldText(dok, name) {
  *  Poser une valeur AVEC sa couche. Refus nommés : sans nom de champ, sans
  *  couche connue, ou sur un document figé.
  */
-export function feldSetzen(dok, name, wert, schicht, herkunft = null) {
+export function feldSetzen(dok, name, wert, schicht, herkunft = null, stempel = null) {
   const n = txt(name);
   if (!n) return { refus: refus("kein_feldname") };
   if (!F2_SCHICHTEN.includes(schicht)) {
@@ -720,7 +733,8 @@ export function feldSetzen(dok, name, wert, schicht, herkunft = null) {
   if (istEingefroren(d)) return { refus: refus("eingefroren", { zustand: d.zustand }) };
   // Wortlaut 260 : une zone signée atteste CE contenu — il ne bouge plus.
   if (inhaltGesperrt(d)) return { refus: refus("inhalt_unterschrieben", { unterschriften: d.unterschriften.length }) };
-  const felder = { ...(d.felder || {}), [n]: { wert, schicht, herkunft } };
+  const st = stempelVon(stempel);
+  const felder = { ...(d.felder || {}), [n]: { wert, schicht, herkunft, ...(st || {}) } };
   // Le champ renseigné sort de la liste « à compléter » : deux vérités sur la
   // même page (« il manque X » en tête, X imprimé plus bas) est exactement le
   // défaut du damier du Nachweis (09.08).
@@ -800,7 +814,7 @@ export function dokumentZelle(dok, tabelle, zeile, feld) {
  *  par `neueVersion`), sur une table ou une ligne qui n'existe pas, et sur la
  *  ligne vide qui suit chaque jour.
  */
-export function zelleSetzen(dok, tabelle, zeile, feld, wert, schicht, herkunft = null) {
+export function zelleSetzen(dok, tabelle, zeile, feld, wert, schicht, herkunft = null, stempel = null) {
   const t = txt(tabelle);
   const f = txt(feld);
   if (!t || !f) return { refus: refus("kein_feldname") };
@@ -841,7 +855,7 @@ export function zelleSetzen(dok, tabelle, zeile, feld, wert, schicht, herkunft =
     const v = typeof wert === "string" ? wert.trim() : wert;
     const nichts = v === "" || v == null;
     zeileNeu[f] = nichts ? "" : v;
-    quellen[f] = { schicht, herkunft: herkunft == null ? null : herkunft };
+    quellen[f] = { schicht, herkunft: herkunft == null ? null : herkunft, ...(stempelVon(stempel) || {}) };
     const basis = ohne(freiAlt || []);
     zeileNeu.frei = nichts ? [...basis, f] : basis;
     if (!freiAlt && !zeileNeu.frei.length) delete zeileNeu.frei;

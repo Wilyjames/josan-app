@@ -92,7 +92,10 @@ import { frage } from "../../../lib/frage.js";
 // §8.2 — le Prüfassistent : les dix anomalies, la simulation avant clôture.
 import PruefassistentPanel from "./PruefassistentPanel.jsx";
 import { sonstigeAntraegeRepository } from "../../antraege/repository.js";
-import { useLohnabzuege } from "../../kraftstoff/hooks.js";
+import { useLohnabzuege, useVerbrauchsWochen } from "../../kraftstoff/hooks.js";
+// Clause 419 ④ : la semaine payee au-dela du seuil sur son estimation entre au
+// Pruefassistent, lue par la meme porte que le Leitstand du Kraftstoff.
+import { verbrauchPruefPunkte } from "../../kraftstoff/verbrauchSchaetzung.js";
 // P8 : la clôture vit là où les chiffres du mois se forment.
 import { MonatsAbschluss, abschlussPruefung, abschlussRepository } from "../../abschluss/index.js";
 import {
@@ -286,7 +289,9 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   befund = null,
   // 07.10.2026 · SMART v2, lot J — la Vorschau du mois remonte vers la file
   // unique par cette prop ; voir plus bas, après la clôture lue.
-  onVorschau = null }) {
+  onVorschau = null,
+  // Clause 419 ④ : les semaines estimees du Kraftstoff (`null` tant que non lues).
+  verbrauchWochen = null }) {
   // 02.09.2026 (décision de Wilfrid, K-1417) — LE MOIS OÙ L'ON VIT S'OUVRE
   // TOUJOURS, même vide : on doit pouvoir y lire le zéro, qui est la réponse
   // juste. `monateVerfuegbar` reste PURE (ses bancs ne dépendent d'aucune
@@ -403,6 +408,8 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // l'onglet Abzüge, jamais un second calcul.
   const az = useLohnabzuege({ monat: mk, bearbeiter: tt("Lohnbuchhaltung") });
   const kraftstoffOffen = useMemo(() => (az.offen || []), [az.offen]);
+  const kraftstoffVerbrauch = useMemo(() => verbrauchPruefPunkte(verbrauchWochen || [], mk),
+    [verbrauchWochen, mk]);
 
   // n°113 — ce qui a DÉJÀ été coupé sur ce mois entre ici, une seule fois.
   // `res` en ressort avec `abzuege` et `auszahlung` sur chaque ligne : le
@@ -881,7 +888,8 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
           on déroule le tableau ensuite. C'est l'ordre du travail réel. */}
       <PruefassistentPanel res={res} monat={mk} sd={sd} statusMap={statusMap}
         vorschuesse={vorschuesseOffen} kraftstoff={kraftstoffOffen}
-        vormonatBrutto={vormonatBrutto} onZiel={onZiel} vormonate={vormonate} />
+        vormonatBrutto={vormonatBrutto} onZiel={onZiel} vormonate={vormonate}
+        kraftstoffVerbrauch={kraftstoffVerbrauch} />
       <section className="sec">
         <div className="sec-h"><span className="sec-n">€</span>
           <span className="sec-t">{tt("LOHN-MONAT — AUTOMATISCH")}</span>
@@ -2218,6 +2226,9 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
   //  « offen » et rien n'est payé. Un verrou sur de l'argent doit échouer
   //  fermé — mieux vaut un instant à zéro qu'un euro versé sans preuve.
   // ============================================================
+  // Clause 419 ④ : les semaines estimees, lues seulement sur l onglet du mois.
+  const verbrauch = useVerbrauchsWochen({ weeks: data.weeks || [], mitarbeiter: (sd && sd.mitarbeiter) || [],
+    preisEurL: +((sd && sd.preis) || 0) || null, enabled: seg === "monat" });
   const kfg = useMemo(() => normLohnKonfig(kf.konfig), [kf.konfig]);
   const confQ = useQuery({
     queryKey: ["lohn", "confmap"],
@@ -2266,7 +2277,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
   };
 
   const gemein = { einsaetze, sd, konfig: kfg, ist, statusMap, toast, drole, suche,
-    goto, onZiel: zielOeffnen, lnState, nachweisTage, befund, onVorschau };
+    goto, onZiel: zielOeffnen, lnState, nachweisTage, befund, verbrauchWochen: verbrauch.wochen, onVorschau };
   return (
     <div>
       {/* 05.09.2026 — `lohn-bar` n'ajoute qu'un ancrage : la barre garde

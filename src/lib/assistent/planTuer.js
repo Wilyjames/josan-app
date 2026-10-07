@@ -1,0 +1,266 @@
+// ============================================================
+//  LA PORTE « planSchreiben » — SMART v2, la dette nommée de la clause 374.
+//
+//  Le concept veut que Josan planifie SUR ORDRE, avec un oui à chaque fois,
+//  par la porte de l'hôte, et avec sa trace. Ce fichier est cette porte, en
+//  deux étages, tous deux sans écran ni magasin :
+//
+//  ① `planSchichtVorbereiten` est PURE. Elle lit les semaines, trouve la
+//    Schicht (semaine, Kasten, jour) et la ligne libre de la fonction, fait
+//    juger la personne par la porte de qualification de l'hôte
+//    (`darf` = `tuerFuerName` : papiers, absences, formations, Zweitfunktion),
+//    et rend la cellule telle qu'elle sera écrite, ou un refus avec son motif.
+//    Elle ne touche à rien, elle ne crée rien : ni Kasten, ni ligne.
+//
+//  ② `planSchreibenTuer` est l'adaptateur. L'hôte lui donne `updateWeek`, la
+//    lecture des semaines et le journal ; il rend la fonction que
+//    `auftragLauf.js` appelle sous le nom `planSchreiben`. Un refus est un
+//    THROW : `auftragLauf` ne compte comme refus qu'une porte qui lève, et
+//    il rend alors le motif tel quel dans le compte rendu.
+//
+//  LES RÈGLES, MESURÉES PAR LE BANC.
+//   · Pas d'écriture sans le oui : la porte n'est appelée que par le lot, après
+//     le clic ; sans `von` (la personne qui a dit oui) elle refuse AVANT tout.
+//   · Pas d'écriture sans la porte de qualification : `darf` absent = refus.
+//   · Clause 436 : la personne planifiée est celle de « abgerechnet als ». La
+//     porte ne pose que sur une ligne LIBRE (ni gemeldet ni abgerechnet) ; la
+//     personne écrite est donc l'effective, et jamais sur une ligne dont
+//     « abgerechnet als » désigne quelqu'un d'autre.
+//   · La trace : `schicht_zugewiesen`, domaine plan, akteur « Josan », la
+//     personne qui a dit oui dans `details.freigegebenVon`.
+//   · La cloche « Neue Schicht zugewiesen » part à la personne planifiée,
+//     comme pour un geste à la main ; si elle échoue, la porte le DIT
+//     (`glocke: false`), elle ne l'avale pas.
+// ============================================================
+import { clean } from "../format.js";
+import { dayDate, isoDay } from "../dates.js";
+import { funktionsCode } from "../funktionen.js";
+import { niemandVorOrt } from "../woche.js";
+import { zellenEntscheidung, maSuchen } from "../../modules/einsatzsteuerung/logic.js";
+import { schonEingeplantAmTag } from "../../modules/antraege/logic.js";
+import { schichtZuweisungNotif } from "../../modules/notifications/ereignisse.js";
+
+const R = (code, text) => Object.freeze({ code, text });
+
+/** Les refus de la porte — une phrase allemande chacun, traduite à l'écran. */
+export const PLAN_REFUS = Object.freeze({
+  ohne_freigabe: R("ohne_freigabe", "Ohne dein Ja schreibt Josan nichts in den Plan."),
+  ohne_tuer: R("ohne_tuer", "Die Prüfung der Einplanung ist hier nicht erreichbar; es wird nichts geschrieben."),
+  nicht_gelesen: R("nicht_gelesen", "Die Unterlagen für die Prüfung sind noch nicht gelesen; es wird nichts geschrieben."),
+  nur_plane: R("nur_plane", "Im Plan schreibt Josan vorerst nur « Plane … »; Duplizieren und Tauschen machst du selbst."),
+  ohne_person: R("ohne_person", "Wen soll Josan einplanen? Es fehlt ein Name."),
+  person_unbekannt: R("person_unbekannt", "Diesen Namen gibt es in den Stammdaten nicht."),
+  person_mehrdeutig: R("person_mehrdeutig", "Dieser Name gehört mehreren Mitarbeitern; Josan plant ihn nicht."),
+  ohne_ort: R("ohne_ort", "Auf welche Baustelle? Es fehlt der Name des Kastens."),
+  ohne_tag: R("ohne_tag", "An welchem Tag? Es fehlt ein Datum oder ein Wochentag."),
+  keine_woche: R("keine_woche", "Für diesen Tag gibt es keine Woche im Plan."),
+  keine_schicht: R("keine_schicht", "An diesem Tag gibt es auf dieser Baustelle keine Schicht; ein neuer Kasten wird nicht angelegt."),
+  mehrere_schichten: R("mehrere_schichten", "Mehrere Schichten passen; bitte genauer sagen, welche."),
+  keine_zeile: R("keine_zeile", "Keine freie Zeile mit dieser Funktion in der Schicht; neue Zeilen legt Josan nicht an."),
+  mehrere_zeilen: R("mehrere_zeilen", "Mehrere freie Zeilen passen; bitte die Funktion nennen."),
+  doppelt: R("doppelt", "Die Person ist an diesem Tag schon eingeplant."),
+  tuer_verweigert: R("tuer_verweigert", "Die Prüfung der Einplanung lässt diese Person nicht zu."),
+});
+
+/** Le code d'action de la trace : celui que le plan à la main écrit déjà. */
+export const PLAN_AKTION = "schicht_zugewiesen";
+/** Celui qui signe la trace ; la personne qui a dit oui est dans le détail. */
+export const PLAN_AKTEUR = "Josan";
+
+const klein = (s) => clean(s).toLowerCase();
+const nein = (refus, extra = {}) => ({ ok: false, refus, ...extra });
+
+/** Le jour visé : `{ wi, tag, iso }` ou un refus. `zeit` est celle de la
+ *  grammaire : `datum {tag, monat, jahr}`, `iso`, ou `wochentag` (0 = lundi)
+ *  de la semaine AFFICHÉE. Une semaine seule (KW) ne désigne pas un jour. */
+function tagFinden(weeks, anzeige, zeit, jetzt) {
+  const z = zeit && typeof zeit === "object" ? zeit : {};
+  const liste = Array.isArray(weeks) ? weeks : [];
+  const suche = (iso) => {
+    for (let wi = 0; wi < liste.length; wi++) {
+      for (let t = 0; t < 7; t++) if (isoDay(dayDate(liste[wi] && liste[wi].monday, t)) === iso) return { wi, tag: t, iso };
+    }
+    return null;
+  };
+  let isos;
+  if (z.iso) isos = [clean(z.iso)];
+  else if (z.datum && z.datum.tag && z.datum.monat) {
+    const p2 = (n) => String(n).padStart(2, "0");
+    const j0 = new Date(jetzt || Date.now()).getFullYear();
+    const jahre = z.datum.jahr ? [Number(z.datum.jahr)] : [j0, j0 + 1, j0 - 1];
+    isos = jahre.map((j) => `${j}-${p2(z.datum.monat)}-${p2(z.datum.tag)}`);
+  } else if (Number.isInteger(z.wochentag) && z.wochentag >= 0 && z.wochentag <= 6) {
+    const w = liste[anzeige];
+    const iso = w ? isoDay(dayDate(w.monday, z.wochentag)) : "";
+    return iso ? { wi: anzeige, tag: z.wochentag, iso } : nein(PLAN_REFUS.keine_woche);
+  } else return nein(PLAN_REFUS.ohne_tag);
+  for (const iso of isos) { const f = suche(iso); if (f) return f; }
+  return nein(PLAN_REFUS.keine_woche);
+}
+
+const gleicheFunktion = (a, b) => {
+  const ca = funktionsCode(a), cb = funktionsCode(b);
+  return ca && cb ? ca === cb : klein(a) === klein(b);
+};
+
+/**
+ *  LA CELLULE QUE LA PORTE ÉCRIRAIT — pure, sans effet.
+ *
+ *  @param p.weeks      `data.weeks` (lecture seule : rien n'y est modifié).
+ *  @param p.anzeige    l'index de la semaine affichée (pour « am Montag »).
+ *  @param p.args       `{ was, person, ort, zeit, funktion }` de l'étape.
+ *  @param p.stammdaten `data.stammdaten`.
+ *  @param p.darf       la porte de qualification : `(name, datum, funktion,
+ *                      zweitfunktion) => { erlaubt, gruende }` (`tuerFuerName`).
+ *  @param p.jetzt      l'instant (pour l'année d'une date sans année).
+ *  @returns `{ ok: true, wi, bi, pi, tag, datum, iso, name, maId, funktion,
+ *              zweitfunktion, patch, vorher, baustelle, weekTag }`
+ *           ou `{ ok: false, refus: { code, text }, gruende? }`.
+ */
+export function planSchichtVorbereiten({ weeks, anzeige = 0, args, stammdaten, darf, jetzt } = {}) {
+  const a = args && typeof args === "object" ? args : {};
+  if (typeof darf !== "function") return nein(PLAN_REFUS.ohne_tuer);
+  if (clean(a.was) !== "plane") return nein(PLAN_REFUS.nur_plane);
+
+  const personText = clean(a.person);
+  if (!personText) return nein(PLAN_REFUS.ohne_person);
+  const treffer = maSuchen(stammdaten, personText);
+  if (!treffer.length) return nein(PLAN_REFUS.person_unbekannt);
+  if (treffer.length > 1) return nein(PLAN_REFUS.person_mehrdeutig);
+  const ma = treffer[0];
+
+  const ort = clean(a.ort);
+  if (!ort) return nein(PLAN_REFUS.ohne_ort);
+
+  const t = tagFinden(weeks, anzeige, a.zeit, jetzt);
+  if (t.ok === false) return t;
+  const week = weeks[t.wi];
+
+  const passend = [];
+  (week.blocks || []).forEach((b, bi) => {
+    const titel = clean(b && (b.titles || [])[t.tag]);
+    if (!titel) return;
+    const D = ((b.days || [])[t.tag]) || {};
+    if (niemandVorOrt(D.status)) return;
+    if (klein(titel) === klein(ort) || klein(titel).includes(klein(ort))) passend.push({ b, bi, titel });
+  });
+  if (!passend.length) return nein(PLAN_REFUS.keine_schicht);
+  const genau = passend.filter((x) => klein(x.titel) === klein(ort));
+  const waehle = genau.length ? genau : passend;
+  if (waehle.length > 1) return nein(PLAN_REFUS.mehrere_schichten);
+  const { b, bi, titel } = waehle[0];
+
+  //  Les lignes LIBRES : ni « gemeldet » ni « abgerechnet ». C'est ce qui fait
+  //  que la personne écrite est l'effective (clause 436) et qu'aucune ligne
+  //  déjà décomptée sous un autre nom n'est touchée.
+  const frei = [];
+  (b.pers || []).forEach((zeile, pi) => {
+    const z = zeile && zeile.perDay ? zeile.perDay[t.tag] : null;
+    if (!z || clean(z.gemeldet) || clean(z.abgerechnet)) return;
+    if (!clean(z.funktion)) return;
+    frei.push({ pi, z });
+  });
+  const fn = clean(a.funktion);
+  const kandidaten = fn ? frei.filter((x) => gleicheFunktion(x.z.funktion, fn)) : frei;
+  if (!kandidaten.length) return nein(PLAN_REFUS.keine_zeile);
+  if (kandidaten.length > 1) return nein(PLAN_REFUS.mehrere_zeilen);
+  const { pi, z: zelle } = kandidaten[0];
+
+  const datum = dayDate(week.monday, t.tag);
+  const funktion = clean(zelle.funktion);
+  const zweitfunktion = clean(zelle.zweitfunktion);
+
+  const schonWo = schonEingeplantAmTag(week, { block: bi, pi, tag: t.tag }, ma.name);
+  if (schonWo) return nein(PLAN_REFUS.doppelt, { wo: schonWo });
+
+  //  LA PORTE DE QUALIFICATION, par la décision même du plan à la main
+  //  (`zellenEntscheidung`) : le même jugement, le même patch (nom + id).
+  let urteilGruende = [];
+  const e = zellenEntscheidung({
+    zelle, feld: "gemeldet", wert: ma.name, stammdaten, funktion, zweitfunktion,
+    tuer: (_ma, fnk, name, zf) => {
+      const u = darf(name, datum, fnk, zf) || {};
+      urteilGruende = u.gruende || [];
+      return u;
+    },
+  });
+  if (!e.erlaubt) {
+    //  Un refus rend son MOTIF : le premier de la porte, sinon la phrase fixe.
+    const g = (e.gruende && e.gruende[0]) || null;
+    return nein(g && g.text ? R(g.code || "tuer_verweigert", g.text) : PLAN_REFUS.tuer_verweigert,
+      { gruende: e.gruende && e.gruende.length ? e.gruende : urteilGruende });
+  }
+
+  return {
+    ok: true, wi: t.wi, bi, pi, tag: t.tag, datum, iso: t.iso,
+    name: ma.name, maId: clean(ma.id), funktion, zweitfunktion,
+    patch: e.patch, vorher: zelle.gemeldet || null,
+    baustelle: titel, weekTag: week.tag,
+  };
+}
+
+/**
+ *  L'ADAPTATEUR DE L'HÔTE — la fonction à donner sous `tueren.planSchreiben`.
+ *
+ *  @param h.weeks      `() => data.weeks`.
+ *  @param h.anzeige    `() => index de la semaine affichée`.
+ *  @param h.stammdaten `() => data.stammdaten`.
+ *  @param h.darf       la porte de qualification, ou `null` tant que ses
+ *                      sources ne sont pas lues : refus, jamais un oui muet.
+ *  @param h.updateWeek `(wi, mut) => void` — le SEUL chemin d'écriture.
+ *  @param h.logEreignis le journal.
+ *  @param h.sende      la porte des cloches, ou `null`.
+ */
+export function planSchreibenTuer(h = {}) {
+  return async function planSchreiben(args = {}) {
+    const wirf = (refus) => { const err = new Error(refus.text); err.code = refus.code; throw err; };
+    const von = clean(args && args.von);
+    if (!von) wirf(PLAN_REFUS.ohne_freigabe);
+    if (typeof h.updateWeek !== "function" || typeof h.logEreignis !== "function") wirf(PLAN_REFUS.ohne_tuer);
+    const darf = typeof h.darf === "function" ? h.darf : null;
+    if (!darf) wirf(typeof h.darf === "undefined" ? PLAN_REFUS.ohne_tuer : PLAN_REFUS.nicht_gelesen);
+
+    const r = planSchichtVorbereiten({
+      weeks: h.weeks ? h.weeks() : [], anzeige: h.anzeige ? h.anzeige() : 0,
+      args, stammdaten: h.stammdaten ? h.stammdaten() : null, darf,
+      jetzt: h.jetzt ? h.jetzt() : undefined,
+    });
+    if (!r.ok) wirf(r.refus);
+
+    //  L'écriture : par `updateWeek`, et rien que la cellule jugée. Le
+    //  mutateur revérifie que la ligne est toujours libre (le plan a pu
+    //  bouger entre l'aperçu et le oui) et ne pose alors rien d'autre.
+    h.updateWeek(r.wi, (w) => {
+      const z = (((w.blocks || [])[r.bi] || {}).pers || [])[r.pi];
+      const cell = z && z.perDay ? z.perDay[r.tag] : null;
+      if (!cell || clean(cell.gemeldet) || clean(cell.abgerechnet)) return;
+      Object.assign(cell, r.patch);
+    });
+
+    let spur;
+    try {
+      await h.logEreignis({
+        domaene: "plan", aktion: "schicht_zugewiesen", akteur: PLAN_AKTEUR, ref: r.weekTag,
+        vorher: r.vorher, nachher: r.name,
+        details: {
+          woche: r.weekTag, block: r.bi, tag: r.tag, baustelle: r.baustelle,
+          funktion: r.funktion || null, zweitfunktion: r.zweitfunktion || null, maId: r.maId,
+          ueber: "assistent", freigegebenVon: von,
+        },
+      });
+      spur = true;
+    } catch { spur = false; }
+
+    let glocke = false;
+    if (typeof h.sende === "function" && r.maId) {
+      try {
+        await h.sende(schichtZuweisungNotif(r.maId, r.baustelle, { wi: r.wi, weekTag: r.weekTag, block: r.bi, tag: r.tag }));
+        glocke = true;
+      } catch { glocke = false; }
+    }
+    return {
+      ok: true, geschrieben: { woche: r.weekTag, block: r.bi, zeile: r.pi, tag: r.tag },
+      person: r.name, baustelle: r.baustelle, funktion: r.funktion, spur, glocke,
+    };
+  };
+}

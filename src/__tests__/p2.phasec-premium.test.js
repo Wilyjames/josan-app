@@ -887,7 +887,7 @@ describe("UNIT · ce que le bloc P2 n écrit pas, et les trois plafonds", () => 
     // plafond qui descend ne s assouplit pas : il interdit deux cascades
     // forcees de plus que la veille.
     expect((nu.match(/!important/g) || []).length, "!important").toBe(100);
-    expect((nu.match(/(linear|radial|conic)-gradient/g) || []).length, "dégradés").toBe(182);
+    expect((nu.match(/(linear|radial|conic)-gradient/g) || []).length, "dégradés").toBe(183); // 183e : --voile-fin, Wortlaut 443
   });
 
   it("le bloc ne porte aucun accent grave — styles.js est un gabarit", () => {

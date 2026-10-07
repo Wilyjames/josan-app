@@ -32,6 +32,7 @@
 //  rechargement ne prouverait rien.
 // ============================================================
 import { clean } from "../format.js";
+import { fortbildungStand, nachweisForm, sicherungsplanStand } from "../gleissicherung.js";
 
 /** Les trois états d'un maillon, et la maison n'en connaîtra pas d'autre. */
 export const MAILLON_STAND = Object.freeze({
@@ -148,7 +149,10 @@ export function ketteFuer(baustelle, befunde = {}) {
       : roh === false ? MAILLON_STAND.FEHLT
         : Object.values(MAILLON_STAND).includes(roh) ? roh
           : MAILLON_STAND.UNGEMESSEN;
-    return { ...m, stand, hinweis: txt(befunde && befunde[`${m.code}_hinweis`]) || null };
+    // 08.10.2026 (clause 396) : d'où vient l'état, quand on le sait
+    // (« gemessen » par une règle, « hand » par la personne qui prépare).
+    const herkunft = txt(befunde && befunde[`${m.code}_quelle`]) || null;
+    return { ...m, stand, hinweis: txt(befunde && befunde[`${m.code}_hinweis`]) || null, herkunft };
   });
   return {
     aNummer: txt(b.aNummer) || null,
@@ -211,3 +215,98 @@ export function mappeFuerPaket(mappe) {
 
 /** Un maillon connu ? La question se pose ici, et pas dans un écran. */
 export const istMaillon = (code) => CODES.has(txt(code));
+
+// ============================================================
+//  08.10.2026 · CLAUSE 396 — Q7 BRANCHÉ DANS LA PRÉPARATION.
+//
+//  La reprise du 07.10 nommait la dette telle quelle : « le branchement de
+//  Q7 dans l'écran de préparation ». La préparation est CELLE-CI, celle de
+//  l'audit (« preparer un audit de la DB »), et la porte est cette fonction :
+//  ce que la Mappe sait de la Gleissicherung d'un chantier (la forme du
+//  Sicherungsplan requise et celle au dossier, les hommes en fonction de
+//  sécurité avec leur dernière Fortbildung et la forme de leur preuve) passe
+//  par les verdicts de `lib/gleissicherung.js`, et par eux seuls, avant de
+//  devenir trois maillons de la chaîne.
+//
+//  TROIS MAILLONS, ET PAS UN DE PLUS :
+//    · `sicherungsplan`  ← sicherungsplanStand (V10 à V13) ;
+//    · `fortbildung`     ← fortbildungStand (dix-huit mois, au jour du
+//                          contrôle) ;
+//    · `qualifikation`   ← nachweisForm (ElBa, prescrite depuis le
+//                          01.01.2025 ; une pièce papier existe et ne
+//                          suffit plus).
+//
+//  LA RÈGLE DE Q7 PASSE TELLE QUELLE : ce que personne n'a saisi rend
+//  « non mesuré », jamais « manquant », et jamais « présent ». Une fonction
+//  qui n'est pas de sécurité ne compte ni pour ni contre : un chantier dont
+//  aucun homme saisi ne porte la sécurité ne dit rien de la Fortbildung.
+//
+//  LE VERDICT MESURÉ L'EMPORTE SUR LA MAIN. `befundeZusammenfuehren` laisse
+//  la personne qui prépare marquer un maillon que les sources n'ont pas
+//  mesuré ; elle ne la laisse PAS couvrir un manque que la règle a trouvé.
+//  Une case verte posée à la main sur une Fortbildung tombée serait
+//  exactement le garde-fou qui cache le manque.
+// ============================================================
+
+/** Le détail de la Gleissicherung d'un chantier, et les maillons qu'il
+ *  mesure. `stichtag` se DEMANDE (jour ISO) : la Mappe passe la fin de sa
+ *  période, ou le jour de la préparation. */
+export function gleisBefunde(gleis, stichtag) {
+  const g = gleis && typeof gleis === "object" ? gleis : {};
+  const befunde = {};
+  const sp = g.sicherungsplan && typeof g.sicherungsplan === "object"
+    ? sicherungsplanStand(g.sicherungsplan) : null;
+  if (sp && sp.stand === "ja") befunde.sicherungsplan = MAILLON_STAND.DA;
+  else if (sp && (sp.stand === "fehlt" || sp.stand === "falsche_form")) befunde.sicherungsplan = MAILLON_STAND.FEHLT;
+
+  const posten = (Array.isArray(g.posten) ? g.posten : [])
+    .filter((p) => p && txt(p.name))
+    .map((p) => ({
+      id: txt(p.id) || null,
+      name: txt(p.name),
+      funktion: txt(p.funktion) || null,
+      fortbildung: fortbildungStand(p, txt(p.funktion), stichtag),
+      nachweis: nachweisForm(p),
+    }));
+  const pflichtig = posten.filter((p) => p.fortbildung !== "ohne_pflicht");
+  if (pflichtig.length) {
+    if (pflichtig.some((p) => p.fortbildung === "abgelaufen")) befunde.fortbildung = MAILLON_STAND.FEHLT;
+    else if (pflichtig.every((p) => p.fortbildung === "ja")) befunde.fortbildung = MAILLON_STAND.DA;
+    if (pflichtig.some((p) => p.nachweis === "papier")) befunde.qualifikation = MAILLON_STAND.FEHLT;
+    else if (pflichtig.every((p) => p.nachweis === "elba")) befunde.qualifikation = MAILLON_STAND.DA;
+  }
+  return {
+    befunde,
+    detail: {
+      sicherungsplan: sp,
+      posten,
+      pflichtig: pflichtig.length,
+      abgelaufen: pflichtig.filter((p) => p.fortbildung === "abgelaufen").length,
+      papier: pflichtig.filter((p) => p.nachweis === "papier").length,
+    },
+  };
+}
+
+/** Ce que les sources ont mesuré, complété par la main là où elles se sont
+ *  tues. `hand` est `{ [code]: { stand, hinweis } }`, tel que le magasin le
+ *  garde. Un état inconnu de la main est ignoré, pas deviné. Chaque maillon
+ *  rendu dit d'où vient son état (`<code>_quelle` : « gemessen » ou
+ *  « hand ») : l'auditeur demande toujours qui l'a constaté. */
+export function befundeZusammenfuehren(gemessen = {}, hand = {}) {
+  const out = {};
+  const g = gemessen && typeof gemessen === "object" ? gemessen : {};
+  const h = hand && typeof hand === "object" ? hand : {};
+  for (const m of MAILLONS) {
+    const auto = g[m.code];
+    const manuell = h[m.code];
+    if (auto === MAILLON_STAND.DA || auto === MAILLON_STAND.FEHLT) {
+      out[m.code] = auto;
+      out[`${m.code}_quelle`] = "gemessen";
+    } else if (manuell && (manuell.stand === MAILLON_STAND.DA || manuell.stand === MAILLON_STAND.FEHLT)) {
+      out[m.code] = manuell.stand;
+      out[`${m.code}_quelle`] = "hand";
+      if (txt(manuell.hinweis)) out[`${m.code}_hinweis`] = txt(manuell.hinweis);
+    }
+  }
+  return out;
+}

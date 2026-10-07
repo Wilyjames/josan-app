@@ -92,6 +92,9 @@ const VUES = [
   "lohnauto", "loehne",                                    // la paie, EN LECTURE
   "berichte", "verlauf",                                   // son Qualitatsbericht (Aufgabe 8), l analyse de cause (Aufgabe 7)
   "msgs", "todos", "konto", "showroom",                    // le socle commun
+  // 08.10.2026 · clause 396 (lot Q6) : l Audit-Mappe, l outil que Wilfrid lui
+  // donne pour « preparer un audit de la DB ». En fin de liste.
+  "auditmappe",
 ];
 
 /** Ce que les quatorze autres avaient AVANT, relevé sur la tête du 01.10 et
@@ -312,6 +315,9 @@ const SEIT_QM1 = Object.freeze([
   // chaque profil, au socle commun. Ce qu'elle MONTRE se juge fait par fait
   // par la file unique (entscheidungenFuer), jamais par l'entrée du menu.
   "lage",
+  // 08.10.2026 · clause 396 (lot Q6) : l'Audit-Mappe, l'outil du
+  // Qualitätsmanagement pour préparer un audit de la DB.
+  "auditmappe",
 ]);
 
 describe("QM1 ⑥ personne d'autre n'a rien perdu", () => {
@@ -353,6 +359,10 @@ describe("QM1 ⑥ personne d'autre n'a rien perdu", () => {
     assistent: null,
     // 07.10.2026 · clause 384 (réponse 1) : la Lage est au socle, donc aux quinze.
     lage: null,
+    // 08.10.2026 · clause 396 (lot Q6) : l Audit-Mappe va au Qualitaetsmanagement,
+    // dont c est l outil, et aux deux profils qui ecrivent partout ; exactement
+    // le standard du domaine `audit_mappe`.
+    auditmappe: ["master", "chefin", "qm"],
   });
 
   it("les vues nées depuis QM1 vont au socle, ou à une liste NOMMÉE de profils", () => {

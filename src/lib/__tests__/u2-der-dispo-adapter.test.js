@@ -219,7 +219,9 @@ describe("UNITÉ · la grille et la découpe", () => {
     }
     // 07.10.2026 : BAE est devenu le sigle officiel de 250 ; la maison le lit
     // elle-même, il sort de la table de la Dispo.
-    expect(DISPO_SCHREIBWEISEN).toEqual({ BED: "ATWS BED" });
+    // 08.10.2026 : Wortlaut 463 ①, « Absperrposten » est SIPO (Wilfrid : « oui »).
+    expect(DISPO_SCHREIBWEISEN).toEqual({ BED: "ATWS BED", ABSPERRPOSTEN: "SIPO" });
+    expect(funktionsCode("SIPO"), "Wortlaut 463 ① : Absperrposten = 100").toBe("100");
     expect(funktionsCode("BAE"), "Wortlaut 223 §28 : BAE = 250 BAE").toBe("250");
     expect(funktionsCode("BE"), "l'ancien sigle reste lu").toBe("250");
     // « BED » est entré le 29.09 : Wortlaut 250 (4), « BED = Bedienner », et la

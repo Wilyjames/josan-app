@@ -1584,7 +1584,7 @@ function HistorieTafel({ zeile, verlauf, onSchliessen }) {
               ))}
             </ul>
           ) : <p className="ze-unbekannt">{tt("Keine Klärung auf dieser Zelle.")}</p>}
-          <h4 className="ze-h4">{tt("Journal")}</h4>
+          <h4 className="ze-h4">{tt("Journal")}{!h.verlaufUnbekannt && h.verlauf.length ? <span className="ze-zahl"> ({h.verlauf.length})</span> : null}</h4>
           {h.verlaufUnbekannt ? (
             <p className="ze-unbekannt" data-anker="ze-journal-ungemessen">
               {tt("Das Journal konnte nicht gelesen werden — nicht gemessen, nicht „keine“.")}

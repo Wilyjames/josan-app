@@ -431,8 +431,12 @@ describe("CHAÎNE · Wortlaut 263 ② — la correction passe la porte, une fois
     const gespeichert = W.lies("state:dokumente").find((x) => x.id === dok.id);
     expect(gespeichert.tabellen.blatt1[0].bemerkungen).toBe("2 x EG, 1 x FA 350 m, Aufbau");
     expect(gespeichert.tabellen.blatt1[0].pause).toBe("45");
-    expect(gespeichert.tabellen.blatt1[0].quellen.pause).toEqual({ schicht: "befund", herkunft: "ln-manager" });
-    expect(gespeichert.felder.baustelle).toEqual({ wert: "Musterstrecke Süd — km 4,2", schicht: "befund", herkunft: "ln-manager" });
+    // Wortlaut 410 ① (07.10.2026) : la porte date chaque case corrigée et
+    // nomme son auteur, pour que « le dernier état modifié » se mesure.
+    expect(gespeichert.tabellen.blatt1[0].quellen.pause).toMatchObject({ schicht: "befund", herkunft: "ln-manager", von: "Frida Muster" });
+    expect(Number.isNaN(Date.parse(gespeichert.tabellen.blatt1[0].quellen.pause.am))).toBe(false);
+    expect(gespeichert.felder.baustelle).toMatchObject({ wert: "Musterstrecke Süd — km 4,2", schicht: "befund", herkunft: "ln-manager", von: "Frida Muster" });
+    expect(Number.isNaN(Date.parse(gespeichert.felder.baustelle.am))).toBe(false);
   });
 
   it("un lot qui ne change rien n'écrit RIEN ; une colonne du bureau est refusée et n'écrit rien non plus", async () => {
