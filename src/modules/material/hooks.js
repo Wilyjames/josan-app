@@ -10,6 +10,7 @@ import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { materialRepository } from "./repository.js";
 import { materialNichtBereitQuelle } from "./nichterhalten.js";
+import { materialRueckgabeQuelle } from "../../lib/vorschau/material.js";
 
 const LEER = { inventar: [], bewegungen: [], rueckgaben: [], verbrauch: [], vorschlagEntscheidungen: {}, qrEinzelKategorien: {}, audit: [] };
 
@@ -127,5 +128,26 @@ export function useMaterialMenueQuellen(weeks) {
       weeks, now: new Date(),
     });
     return { materialNichtBereit: quelle === null ? undefined : quelle };
+  }, [q.data, weeks]);
+}
+
+// ============================================================
+//  07.10.2026 · SMART v2, lot J partie 1 (clauses 384 et 385) — LA SOURCE DE
+//  LA VORSCHAU DU MATERIAL : les retours dus et dépassés, pour la file unique.
+//  Même magasin que `useMaterialMenueQuellen`, producteur pur de
+//  `lib/vorschau/material.js`, `undefined` tant que rien n'a été lu.
+// ============================================================
+export function useMaterialVorschauQuellen(weeks) {
+  const q = useQuery({
+    queryKey: ["material", "inventar"],
+    queryFn: () => materialRepository.uebersicht(),
+  });
+  return useMemo(() => {
+    const d = q.data;
+    if (d === undefined || d === null || typeof d !== "object") return { materialRueckgabeUeberfaellig: undefined };
+    const quelle = materialRueckgabeQuelle({
+      inventar: d.inventar, bewegungen: d.bewegungen, weeks, rueckgaben: d.rueckgaben || [], jetzt: new Date(),
+    });
+    return { materialRueckgabeUeberfaellig: quelle === null ? undefined : quelle };
   }, [q.data, weeks]);
 }

@@ -17263,4 +17263,246 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
  .lage-dim-liste{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 }
 /* ---- fin SMART v2 - LOT B ---- */
+/* ---- SMART v2 - LOT C, le catalogue (fenetre Taches manquantes), colle depuis src/modules/smart/katalog.css.txt ---- */
+/* ============================================================
+   SMART lot C — les classes kat-* de l'écran « Was kann ich dich fragen ? ».
+
+   Ce fichier N'EST PAS chargé par l'app : il attend d'être collé dans
+   src/styles.js par la fenêtre qui tient ce fichier (clause 387). Il est écrit
+   ici pour deux raisons : styles.js est un gabarit où l'accent grave est
+   interdit, et deux fenêtres n'écrivent jamais le même fichier.
+
+   Il n'invente aucune couleur : tout vient des jetons de la maison, pour que
+   le jour et la nuit suivent le thème sans une ligne de plus. Mesures tenues :
+   une cible tactile ne descend pas sous --tap, le texte ne descend pas sous
+   --fs-xs, et rien ne dépasse à la largeur du téléphone (la phrase se coupe,
+   la marque et le porteur gardent leur ligne).
+   ============================================================ */
+
+.kat-wrap{display:flex;flex-direction:column;gap:var(--sp-4);padding:var(--sp-3) 0}
+.kat-kopf{display:flex;flex-direction:column;gap:var(--sp-1)}
+.kat-titel{font:var(--t-titel);color:var(--tinte);margin:0}
+.kat-sub{font:var(--t-klein);color:var(--tx-muted);margin:0}
+
+.kat-leiste{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
+.kat-suche{flex:1 1 220px;min-width:0;min-height:var(--tap);padding:0 var(--sp-2);
+  font:var(--t-text);color:var(--tinte);background:var(--flaeche);
+  border:1px solid var(--linie);border-radius:var(--r-s)}
+.kat-suche:focus-visible{outline:2px solid var(--fokus);outline-offset:1px}
+.kat-schalter{display:inline-flex;align-items:center;gap:var(--sp-2);
+  min-height:var(--tap);font:var(--t-klein);color:var(--tx-muted)}
+
+.kat-leer{font:var(--t-text);color:var(--tx-muted);margin:0}
+
+.kat-gruppe{display:flex;flex-direction:column;gap:var(--sp-2)}
+.kat-gruppe-titel{font:var(--t-kopf);color:var(--tinte);margin:0;
+  padding-bottom:var(--sp-1);border-bottom:1px solid var(--linie-weich)}
+.kat-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-1)}
+
+.kat-zeile{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2);
+  padding:var(--sp-2);border-radius:var(--r-s);background:var(--flaeche);
+  border:1px solid var(--linie-weich)}
+
+.kat-marke{flex:0 0 auto;font:var(--t-mikro);font-weight:var(--fw-stark);
+  text-transform:uppercase;letter-spacing:.04em;padding:2px var(--sp-1);
+  border-radius:var(--r-voll)}
+.kat-marke-frage{color:var(--st-info);background:var(--st-info-fl)}
+.kat-marke-auftrag{color:var(--st-warn);background:var(--st-warn-fl)}
+
+.kat-satz{flex:1 1 240px;min-width:0;font:var(--t-text);color:var(--tinte);
+  text-align:left;overflow-wrap:break-word}
+.kat-klick{min-height:var(--tap);background:none;border:0;padding:0;cursor:pointer;
+  color:var(--akzent-tx);text-decoration:underline;text-underline-offset:3px}
+.kat-klick:hover{color:var(--akzent)}
+.kat-klick:focus-visible{outline:2px solid var(--fokus);outline-offset:2px;border-radius:var(--r-s)}
+
+.kat-hinweis{flex:0 0 auto;font:var(--t-mikro);color:var(--st-neutral);
+  background:var(--st-neutral-fl);padding:2px var(--sp-1);border-radius:var(--r-voll)}
+.kat-traeger{flex:1 1 100%;font:var(--t-mikro);color:var(--tx-muted)}
+
+.kat-gesperrt{opacity:.72;border-style:dashed}
+.kat-gesperrt .kat-satz{color:var(--tx-muted)}
+.kat-geplant .kat-marke{opacity:.85}
+
+@media (max-width:420px){
+  .kat-zeile{gap:var(--sp-1)}
+  .kat-satz{flex-basis:100%}
+}
+/* ---- fin LOT C, le catalogue (fenetre Taches manquantes) ---- */
+
+/* ---- SMART v2 - LOT B, la Lage du Mitarbeiter (fenetre Reprise), colle depuis src/modules/smart/lage-ma.css.txt ---- */
+/* ============================================================
+   SMART v2 . LOT B . 07.10.2026 : LA LAGE DU MITARBEITER (classes lma-*).
+   A poser dans src/styles.js par la fenetre qui monte le composant.
+   Jetons seulement : aucune couleur en dur, aucun degrade, aucun important.
+   AUCUN ACCENT GRAVE : styles.js est un gabarit.
+   Une colonne au telephone, trois horizons cote a cote au bureau ; les sept
+   comptes en pastilles qui passent a la ligne ; cibles de 44 px.
+   ============================================================ */
+.lma{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.lma-t{margin:0;font-size:var(--t-kopf);font-weight:var(--fw-zahl);color:var(--tinte)}
+.lma-horizonte{list-style:none;margin:0;padding:0;display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:var(--sp-2);min-width:0}
+.lma-h{display:flex;flex-direction:column;gap:var(--sp-1);padding:var(--sp-3);border:var(--bd);
+ border-radius:var(--r-s);background:var(--flaeche);min-width:0}
+.lma-h-offen{border-color:var(--akzent)}
+.lma-h-t{font-weight:var(--fw-stark);color:var(--tinte)}
+.lma-zahlen{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-3);font-size:var(--fs-sm);color:var(--tx-body)}
+.lma-zahlen b{font-variant-numeric:tabular-nums;color:var(--tinte)}
+.lma-leer{font-size:var(--fs-sm);color:var(--tx-muted)}
+.lma-punkte{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;
+ font-size:var(--fs-sm);color:var(--tx-body);overflow-wrap:break-word}
+.lma-ort{color:var(--tx-muted)}
+.lma-mehr{color:var(--tx-muted)}
+.lma-dimensionen{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
+.lma-d{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:var(--tap);padding:0 var(--sp-3);
+ border:var(--bd);border-radius:999px;font-size:var(--fs-sm);color:var(--tx-body);background:var(--flaeche)}
+.lma-d-stumm{color:var(--tx-muted)}
+.lma-d-w{font-weight:var(--fw-stark)}
+.lma-d-z{font-variant-numeric:tabular-nums;color:var(--tinte)}
+.lma-d-n{font-style:normal;color:var(--tx-muted)}
+.lma-d-knopf{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:var(--tap);margin:0 calc(var(--sp-3) * -1);
+ padding:0 var(--sp-3);border:none;border-radius:999px;background:transparent;font:inherit;color:inherit;cursor:pointer}
+.lma-d-knopf:focus-visible{outline:none;box-shadow:var(--ring)}
+.lma-grund{margin:0;font-size:var(--fs-sm);color:var(--tx-muted);overflow-wrap:break-word}
+/* ---- fin LAGE DU MITARBEITER ---- */
+/* ---- fin LOT B, la Lage du Mitarbeiter (fenetre Reprise) ---- */
+
+/* ---- SMART v2 - LOT H, le Woerterbuch (fenetre Reprise), colle depuis src/modules/smart/woerterbuch.css.txt ---- */
+/* ============================================================
+   SMART v2 . LOT H . 07.10.2026 : LE WOERTERBUCH DE LA MAISON (classes wb-*).
+   A poser dans src/styles.js par la fenetre qui monte le composant.
+   Jetons seulement : aucune couleur en dur, aucun degrade, aucun important.
+   AUCUN ACCENT GRAVE : styles.js est un gabarit.
+   Une ligne par mot ; au telephone, le geste passe sous le mot ; cibles de 44 px.
+   ============================================================ */
+.wb{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.wb-t{margin:0;font-size:var(--t-kopf);font-weight:var(--fw-zahl);color:var(--tinte)}
+.wb-h{margin:0;display:flex;align-items:center;gap:var(--sp-2);font-weight:var(--fw-stark);color:var(--tinte)}
+.wb-hinweis{margin:0;font-size:var(--fs-sm);color:var(--tx-muted);overflow-wrap:break-word}
+.wb-block{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.wb-zahl{font-variant-numeric:tabular-nums;color:var(--tx-muted)}
+.wb-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}
+.wb-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-3);padding:var(--sp-2) 0;
+ border-bottom:var(--bd);min-width:0;overflow-wrap:break-word}
+.wb-wort{font-weight:var(--fw-stark);color:var(--tinte)}
+.wb-bed{color:var(--tx-body)}
+.wb-her{font-size:var(--fs-sm);color:var(--tx-muted)}
+.wb-akt{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);margin-left:auto;min-width:0}
+.wb-akt>button{min-height:var(--tap)}
+.wb-grund{flex:1 1 200px;min-height:var(--tap);min-width:0}
+.wb-suche{min-height:var(--tap);max-width:420px;width:100%}
+.wb-leer{margin:0;font-size:var(--fs-sm);color:var(--tx-muted)}
+/* ---- fin WOERTERBUCH ---- */
+/* ---- fin LOT H, le Woerterbuch (fenetre Reprise) ---- */
+/* ---- SMART v2 - LOT E, Verbunden (fenetre WhatsApp), colle depuis src/modules/smart/verbunden.css.txt ---- */
+/* ============================================================
+   SMART · LOT E, PARTIE 1 — LES CLASSES DU VOLET « VERBUNDEN ».
+
+   POURQUOI UN '.css.txt' ET PAS 'styles.js'. 'src/styles.js' est un GABARIT
+   de chaîne JavaScript : un accent grave y est interdit, et trois fenêtres y
+   écrivent en même temps cette nuit. La fenêtre qui monte le volet y versera
+   ce bloc elle-même, d'un seul geste, quand elle posera l'hôte — c'est elle
+   qui tient le style (clause 387). Ce fichier est la matière, pas la pose.
+
+   AUCUNE COULEUR EN DUR. Tout vient des variables du thème, comme la charte
+   l'exige : une couleur écrite ici serait fausse en mode sombre, et personne
+   ne s'en apercevrait avant la première capture.
+
+   LES TROIS ÉTATS SE VOIENT SANS LIRE : plein, vide-mais-mesuré, non lu. Un
+   groupe non lu est grisé ET porte sa phrase ; il n'est jamais caché, parce
+   qu'un groupe caché se lirait « rien n'est relié ».
+   ============================================================ */
+
+.vb { display: flex; flex-direction: column; gap: 8px; }
+
+.vb-stand {
+  display: flex; align-items: baseline; gap: 6px;
+  font-size: 12px; color: var(--muted);
+  padding: 2px 2px 6px;
+}
+.vb-stand-zahl { font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
+
+.vb-gruppe {
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  background: var(--card);
+  overflow: hidden;
+}
+
+/* La tête est un BOUTON : elle se replie au clavier comme à la souris, et la
+   loi du pouce veut 44 px de haut sur un téléphone. */
+.vb-kopf {
+  display: flex; align-items: center; gap: 8px;
+  width: 100%; min-height: 44px;
+  padding: 8px 12px;
+  background: none; border: 0; cursor: pointer;
+  text-align: left; color: var(--text);
+  font: inherit;
+}
+.vb-kopf:hover { background: var(--line-soft); }
+
+.vb-titel { font-weight: 700; flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; }
+
+/* La dimension qui a produit le groupe (§2.5) : un jeton, pas une phrase. */
+.vb-dim {
+  flex: 0 0 auto;
+  font-size: 10px; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--muted);
+  border: 1px solid var(--line); border-radius: 999px;
+  padding: 2px 8px;
+}
+
+.vb-anzahl {
+  flex: 0 0 auto;
+  font-variant-numeric: tabular-nums; font-weight: 800;
+  min-width: 2ch; text-align: right;
+}
+
+/* « nicht gelesen » : un aveu, pas une alarme. Il se distingue sans crier. */
+.vb-ungelesen {
+  flex: 0 0 auto;
+  font-size: 11px; font-style: italic; color: var(--muted);
+}
+
+.vb-liste { list-style: none; margin: 0; padding: 0 12px 10px; }
+
+.vb-zeile {
+  display: flex; align-items: center; gap: 8px;
+  flex-wrap: wrap;                      /* sur un téléphone, les noms passent dessous */
+  padding: 6px 0;
+  border-top: 1px solid var(--line-soft);
+}
+.vb-zeile:first-child { border-top: 0; }
+
+.vb-text { flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; }
+.vb-zahl { font-variant-numeric: tabular-nums; font-weight: 700; flex: 0 0 auto; }
+.vb-namen { flex: 1 1 100%; font-size: 12px; color: var(--muted); overflow-wrap: break-word; }
+
+.vb-geh {
+  flex: 0 0 auto; min-height: 32px;
+  padding: 4px 10px;
+  border: 1px solid var(--line); border-radius: 8px;
+  background: var(--card); color: var(--text);
+  font: inherit; font-size: 12px; cursor: pointer;
+}
+.vb-geh:hover { background: var(--line-soft); }
+
+/* Mesuré et vide d'un côté, non lu de l'autre : deux phrases, deux tons. */
+.vb-leer, .vb-grund {
+  padding: 8px 12px 12px;
+  font-size: 12px; color: var(--muted);
+}
+.vb-grund { font-style: italic; }
+
+.vb-ungelesen-gruppe, .vb-gruppe.vb-ungelesen { opacity: .72; }
+
+@media (max-width: 480px) {
+  .vb-dim { display: none; }            /* le jeton cède la place au titre */
+  .vb-kopf { padding: 8px 10px; }
+  .vb-liste { padding: 0 10px 10px; }
+}
+/* ---- fin LOT E, Verbunden ---- */
+
+
 `;

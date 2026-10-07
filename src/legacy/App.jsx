@@ -198,9 +198,11 @@ import MaSearch from "../components/MaSearch.jsx";
 // 07.10.2026 · SMART v2, lot A (clauses 380 a 388) — la couche visible : la bande
 // « Josan denkt mit » en tête de chaque écran, le bouton Josan fixe, et les
 // reports du Kompass gardés sur l'appareil.
-import { JosanBand, JosanKnopf, Lage as LageSchirm, geraeteSpeicher as smartSpeicher } from "../modules/smart/index.js";
+import { JosanBand, JosanKnopf, Lage as LageSchirm, LageMitarbeiter, KatalogSchirm, WoerterbuchSchirm, geraeteSpeicher as smartSpeicher } from "../modules/smart/index.js";
 import { beifahrerFuer, josanZahl } from "../lib/smart/beifahrer.js";
 import { lageFuer } from "../lib/smart/lage.js";
+import { DIMENSIONEN } from "../lib/smart/dimensionen.js";
+import { lageMitarbeiter } from "../lib/smart/lageMitarbeiter.js";
 import { auftraegeLesen as smartAuftraegeLesen, auftragSetzen as smartAuftragSetzen, STAND as SMART_AUFTRAG_STAND } from "../lib/assistent/auftraege.js";
 import { aufschuebeLesen as smartAufschuebeLesen, spaeter as smartSpaeter } from "../lib/smart/aufschub.js";
 import { berufFuer as assistentBeruf } from "../lib/assistent/lesart.js";
@@ -353,12 +355,12 @@ import { reTageDesBlocks, boxKey } from "../modules/ln/management.js";
 // Leistungsnachweis, des Nichtkonformitäten et du Material, lus par `menueWelt`.
 import { useLnMenueQuellen } from "../modules/ln/postfachLage.js";
 import { useNkQuellen } from "../lib/audit/nkLage.js";
-import { useMaterialMenueQuellen } from "../modules/material/index.js";
+import { useMaterialMenueQuellen, useMaterialVorschauQuellen } from "../modules/material/index.js";
 // 05.09.2026, S61 — `dispoIch` : l'identité de l'accès Dispo connecté, pour
 // que le bureau signe le fil de chantier de son NOM et pas de son rôle.
 import { seedeDemoChat, chatRepository, dispoIch, wocheZuKonvId } from "../modules/chat/index.js";
 import { seedeDemoDateien } from "../modules/dateien/index.js";
-import { FuhrparkWaechter, FahrzeugProtokollSheet, useFuhrpark, fuehrerscheinStatus } from "../modules/fuhrpark/index.js";
+import { FuhrparkWaechter, FahrzeugProtokollSheet, useFuhrpark, fuehrerscheinStatus, useFuhrparkVorschauQuellen } from "../modules/fuhrpark/index.js";
 // U0.2 : maPlanbar / funktionenVon / PRUEF_LABEL ne sont plus importes ici —
 // la regle des documents a quitte le monolithe avec la porte unique.
 // 01.10.2026 · W7 (Wortlaut 259) — `funktionenRepository` : la SEULE écriture
@@ -4154,6 +4156,13 @@ function Dispo(props){
   const lnMenue=useLnMenueQuellen({week,lnState:props.lnState});
   const nkMenue=useNkQuellen();
   const matMenue=useMaterialMenueQuellen(data?data.weeks:null);
+  // 07.10.2026 · SMART v2, lot J partie 1 (clauses 384, 385) — LES SOURCES DE LA
+  // VORSCHAU ÉTENDUE : TÜV et permis (Fuhrpark), retours de matériel dus
+  // (Material). Même magasin que leurs écrans, producteurs purs de
+  // lib/vorschau ; `undefined` tant que rien n'a été lu. Le mois non clôturable
+  // (Lohn) se branche depuis l'écran du Lohn, qui seul tient sa Prüfung.
+  const fzVorschau=useFuhrparkVorschauQuellen(data?data.weeks:null,(data&&data.stammdaten&&Array.isArray(data.stammdaten.mitarbeiter))?data.stammdaten.mitarbeiter:null);
+  const matVorschau=useMaterialVorschauQuellen(data?data.weeks:null);
   const ukMenueQ=useQuery({queryKey:UNTERKUNFT_QK,queryFn:()=>unterkunftRepository.liste()});
   // 02.10.2026 · SMART v1 §5 — les covoiturages confirmés, la MÊME clé que les
   // trois autres lecteurs de la coque : un seul cache, une seule vérité.
@@ -4199,6 +4208,8 @@ function Dispo(props){
     ...lnMenue,
     ...nkMenue,
     ...matMenue,
+    ...fzVorschau,
+    ...matVorschau,
     kraftstoffOffen:kraftstoffOffenZahl(anfragenMenue),
     belegeFehlen:belegeFehlenZahl(anfragenMenue),
     unterkunftFehlt:unterkunftFehltListe({week,einsaetze:week?weekEinsaetze(week):null,
@@ -4211,7 +4222,7 @@ function Dispo(props){
     fahrtNachPlanaenderung:fahrtNachPlanaenderungListe({week,einsaetze:week?weekEinsaetze(week):null,
       fahrgemeinschaften:fgMenueQ.isSuccess&&Array.isArray(fgMenueQ.data)?fgMenueQ.data:null}),
   }),[week,ub.laedt,ub.badge,lnOffen,props.lohnAbrechnungUngesehen,props.lohnIstAbweichung,antraege,
-    anfragenMenue,ukMenueQ.isSuccess,ukMenueQ.data,fgMenueQ.isSuccess,fgMenueQ.data,data.stammdaten,lnMenue,nkMenue,matMenue]);
+    anfragenMenue,ukMenueQ.isSuccess,ukMenueQ.data,fgMenueQ.isSuccess,fgMenueQ.data,data.stammdaten,lnMenue,nkMenue,matMenue,fzVorschau,matVorschau]);
   const fileZaehler=useMemo(()=>zaehlerFuerMenue(drole,menueWelt),[drole,menueWelt]);
   const fileUnvollstaendig=useMemo(()=>zaehlerUnvollstaendig(drole,menueWelt),[drole,menueWelt]);
   // Les badges d'avant, sous forme de table : la file a le dernier mot là où
@@ -4287,6 +4298,9 @@ function Dispo(props){
   // un compteur force la relecture après chaque écriture (trois états : null
   // = stockage muet, [] = rien, liste = lu).
   const[smartAufschubTick,setSmartAufschubTick]=useState(0);
+  // 07.10.2026 · SMART v2, lot C — une phrase du catalogue devient la question de
+  // l'assistant : un jeton de temps force le remontage avec son texte de départ.
+  const[assistentStart,setAssistentStart]=useState({text:"",t:0});
   const smartAufschuebe=useMemo(()=>smartAufschuebeLesen(smartSpeicher()),[smartAufschubTick]);
   const go=(v,ziel)=>{if(rechtNochDa()&&allow.includes(v)){setView(v);
     if(ziel&&ziel.anker)zumAnker(ziel.anker);
@@ -5175,7 +5189,7 @@ function Dispo(props){
             favoris, historique, voix. `ctxFuer` vaut null ici : le contexte du
             Planungsassistent vit dans le Wochenplan, et « wer kann » le dit
             (« nicht gelesen ») au lieu de classer des candidats sans lui. */}
-        {view==="assistent"&&<div data-anker="assistent.tor"><AssistentFrage gross sprache={LANG}
+        {view==="assistent"&&<div data-anker="assistent.tor"><AssistentFrage gross sprache={LANG} key={assistentStart.t} startText={assistentStart.text}
           kontext={{drole,person:{name:akteurPerson(verlaufAkteur())||"",maId:""},
             schreibRechte:(data.stammdaten&&data.stammdaten.schreibrechte)||null}}
           welt={()=>({data,ctxFuer:null,verfuegbarGelesen:false,lnState:props.lnState,abweichungen:abwWelt,
@@ -5183,6 +5197,15 @@ function Dispo(props){
             maFunktionen:(vwAssistent&&vwAssistent.maFunktionen)||null,
             antraege:Array.isArray(antraege)?antraege:null,kunden:null,zeitbefunde:null,ersatzKette:false})}
           tueren={{sende:(n)=>notificationsRepository.sende(n),logEreignis,gehZu:(z)=>{oeffneZiel(z);}}}/></div>}
+        {/* 07.10.2026 · SMART v2, lot C (clause 381 : « on doit savoir tout ce
+            qu'on peut lui demander ») — LE CATALOGUE « Was kann ich dich fragen ? »
+            de la fenêtre « Tâches manquantes », sous l'assistant : chaque phrase
+            cliquée devient la question. Et pour l'Administrator (clause 384,
+            réponse 9) le WÖRTERBUCH de la maison : son magasin (une clé d'état
+            et sa porte SQL) attend la décision de Wilfrid ; d'ici là l'écran dit
+            « nicht gelesen » et n'invente aucune liste. */}
+        {view==="assistent"&&<div data-anker="katalog.tor"><KatalogSchirm profil={drole} onFrage={(satz)=>{setAssistentStart({text:String(satz||""),t:Date.now()});if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo({top:0,behavior:"instant"});}}/></div>}
+        {view==="assistent"&&istAdmin(drole)&&<div data-anker="woerterbuch.tor"><WoerterbuchSchirm liste={null} nurLesen={true}/></div>}
         {view==="abweichungen"&&<div data-anker="abweichungen.tor"><NkRegister drole={drole}
           person={akteurPerson(verlaufAkteur())?{name:akteurPerson(verlaufAkteur())}:null}
           schreibRechte={(data.stammdaten&&data.stammdaten.schreibrechte)||null}
@@ -18168,6 +18191,15 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
           signer, déposer, répondre — restent aux onglets qui les portent, et
           la Mappe y envoie par `onGehZu`. C'est le même `setTab` que la
           cloche emploie déjà. */}
+      {/* 07.10.2026 · SMART v2, lot B (clause 384, réponse 1 ; concept V2 §2.3
+          dernier alinéa) — LA LAGE DU MITARBEITER, de la fenêtre « Reprise »,
+          au-dessus de la Mappe : trois horizons et sept comptes, agrégés sur SES
+          Schichten, sans doubler ce que la Mappe montre Schicht par Schicht.
+          La Vorschau de ses pièces n'est pas calculée côté Mitarbeiter : null,
+          et la carte dit « nicht gemessen ». */}
+      {tab==="heute"&&!maDokId&&<div data-anker="lage-ma.tor"><LageMitarbeiter dimensionen={DIMENSIONEN}
+        lage={lageMitarbeiter({data,person:maPerson,jetzt:new Date(),welt:maWelt,vorschau:null,auftraege:smartAuftraegeLesen(smartSpeicher())})}
+        onDimension={(id)=>{setTab(id==="vorschau"?"profil":"heute");if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo({top:0,behavior:"instant"});}}/></div>}
       {tab==="heute"&&!maDokId&&<SakraMappe name={name}
         jetztText={dateLabel(isoDay(new Date()))}
         mappe={sakraMappeFn?sakraMappeFn(data,name,{jetzt:new Date(),lnState,
