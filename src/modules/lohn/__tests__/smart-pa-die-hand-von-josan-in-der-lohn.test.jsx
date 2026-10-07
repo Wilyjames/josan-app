@@ -112,3 +112,28 @@ describe("Prüfassistent · SCHIRM", () => {
     for (const k of klassen) expect(css, "règle manquante : ." + k).toMatch(new RegExp("\\." + k + "[{ :,.>]"));
   });
 });
+
+// ============================================================
+//  07.10.2026 · LOT J — LA VORSCHAU DU MOIS REMONTE VERS LA FILE, sans que la
+//  coque recalcule la Prüfung. Un banc de rendu statique ne joue pas
+//  `useEffect` : la remontée se prouve dans la source, et la forme par la
+//  VRAIE `monatAbschlussQuelle`.
+// ============================================================
+describe("Prüfassistent · VORSCHAU vers la file", () => {
+  const SRC = readFileSync(new URL("../components/LohnBereich.jsx", import.meta.url), "utf8");
+  it("la Prüfung du mois part par `onVorschau`, seulement pour le mois où l'on vit, clôture et Klärung lues", () => {
+    expect(SRC).toMatch(/useLohnVorschauQuellen\(mk, pruefung,/);
+    expect(SRC).toContain("const vorschauGelesen = mk === monatJetzt && abschlussQ.isSuccess && klaerQ.isSuccess;");
+    expect(SRC).toMatch(/if \(vorschauGelesen && typeof onVorschau === "function"\) onVorschau\(vorschauQuellen\);/);
+    expect(SRC, "la prop descend de LohnBereich à MonatTab").toMatch(/const gemein = \{[\s\S]{0,200}onVorschau \}/);
+  });
+  it("la forme remontée est celle du producteur ; TÉMOIN : un point ouvert le 26 devient une tâche", async () => {
+    const { monatAbschlussQuelle } = await import("../../../lib/vorschau/lohn.js");
+    const jetzt = new Date(2026, 9, 26, 10);
+    const pruefung = { punkte: [{ id: "ln", label: "Rückläufe", offen: 2 }, { id: "ist", label: "Ist-Zeiten", offen: 0 }] };
+    expect(monatAbschlussQuelle({ monat: "2026-10", pruefung, jetzt })).toEqual([{ id: "monat|2026-10", name: "2026-10",
+      stand: "offen", betroffen: [{ id: "ln", label: "Rückläufe", anzahl: 2 }] }]);
+    expect(monatAbschlussQuelle({ monat: "2026-10", pruefung, geschlossen: true, jetzt })).toEqual([]);
+    expect(monatAbschlussQuelle({ monat: "2026-10", pruefung: null, jetzt }), "Prüfung absente : non lu").toBeNull();
+  });
+});

@@ -17,7 +17,7 @@
 // ============================================================
 import { meldeLohnDivergenz } from "../../../lib/sentinelle.js";
 import { NUR_SUIVI_ROLLEN } from "../rechte.js";
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { clean, euro, fmtH, gleicherName, namensSchluessel } from "../../../lib/format.js";
@@ -65,7 +65,7 @@ import { maPlanbarFuerEinsaetze } from "../../verwaltung/logic.js";
 // porte déjà cette réponse (le même catalogue de codes, posé par Verwaltung,
 // lu par `maPlanbar`/`nichtPlanbar`) ; il ne manquait qu'à l'écran de la lire.
 import { funktionenVon } from "../../verwaltung/logic.js";
-import { useLohnKonfig } from "../hooks.js";
+import { useLohnKonfig, useLohnVorschauQuellen } from "../hooks.js";
 // Wortlaut 25.07 (24) : les coupures carburant remontent dans la paie et se
 // tranchent ici — la confirmation remet le compte du Mitarbeiter à zéro.
 import LohnabzuegeTab from "./LohnabzuegeTab.jsx";
@@ -283,7 +283,10 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
   // I1 · update 16 (Wortlaut 222) : la carte des Befunds, avec le DECOMPTE du
   // Lohn-Manager. `null` = l'hote ne l'a pas passee ; `berechneLohnMonat`
   // retombe alors sur `karteOder(befund,{ist})`, le comportement d'hier.
-  befund = null }) {
+  befund = null,
+  // 07.10.2026 · SMART v2, lot J — la Vorschau du mois remonte vers la file
+  // unique par cette prop ; voir plus bas, après la clôture lue.
+  onVorschau = null }) {
   // 02.09.2026 (décision de Wilfrid, K-1417) — LE MOIS OÙ L'ON VIT S'OUVRE
   // TOUJOURS, même vide : on doit pouvoir y lire le zéro, qui est la réponse
   // juste. `monateVerfuegbar` reste PURE (ses bancs ne dépendent d'aucune
@@ -566,6 +569,27 @@ function MonatTab({ einsaetze, sd, konfig, ist, statusMap, toast, drole, suche, 
     queryFn: () => abschlussRepository.fuerMonat(mk),
   });
   const abschlussSatz = abschlussQ.data || null;
+
+  // ============================================================
+  //  07.10.2026 · SMART v2, LOT J (§7.5.6) — LA VORSCHAU DU MOIS VERS LA FILE.
+  //
+  //  La Prüfung n'existe qu'ici : ses entrées (anomalies, Abzüge, Klärung,
+  //  Rückläufe) sont lues par cet écran. La coque ne la recalcule donc pas :
+  //  elle reçoit la source toute faite par `onVorschau(quellen)`, avec
+  //  `quellen = { monatNichtAbschliessbar }` (forme de `monatAbschlussQuelle`).
+  //  ON NE REMONTE QUE CE QUI A ÉTÉ LU, ET POUR LE MOIS OÙ L'ON VIT :
+  //   · un mois passé ou futur n'est pas celui que la règle surveille ;
+  //   · une clôture ou une Klärung non lue ferait dire « rien d'ouvert » ou
+  //     « clos » sans le savoir.
+  //  Sans remontée, la clé reste absente dans la file, qui dit « nicht
+  //  gelesen » : jamais un faux zéro.
+  // ============================================================
+  const vorschauQuellen = useLohnVorschauQuellen(mk, pruefung,
+    { geschlossen: !!(abschlussSatz && abschlussSatz.status === "geschlossen") });
+  const vorschauGelesen = mk === monatJetzt && abschlussQ.isSuccess && klaerQ.isSuccess;
+  useEffect(() => {
+    if (vorschauGelesen && typeof onVorschau === "function") onVorschau(vorschauQuellen);
+  }, [vorschauGelesen, vorschauQuellen, onVorschau]);
 
   // n°102 : sd voyage avec — la Steuerklasse sort dans le CSV du mois.
   // n°241 : la porte est nommée (`monat` = ce module, celui qui porte les
@@ -2111,6 +2135,8 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
 //  Écran — onglets internes
 // ============================================================
 export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drole, goto, onZiel, lnState = {},
+  // 07.10.2026 · SMART v2, lot J : `onVorschau(quellen)` — voir MonatTab.
+  onVorschau = null,
   // I1 · update 16 : la carte des Befunds descend de App.jsx avec le sidecar
   // (`state:zeitbefunde`). Sans elle, cet ecran paie la PROPOSITION du systeme
   // pendant que la Zeiterfassung montre le DECOMPTE — deux verites pour un
@@ -2240,7 +2266,7 @@ export default function LohnBereich({ data, ist = {}, setStammdaten, toast, drol
   };
 
   const gemein = { einsaetze, sd, konfig: kfg, ist, statusMap, toast, drole, suche,
-    goto, onZiel: zielOeffnen, lnState, nachweisTage, befund };
+    goto, onZiel: zielOeffnen, lnState, nachweisTage, befund, onVorschau };
   return (
     <div>
       {/* 05.09.2026 — `lohn-bar` n'ajoute qu'un ancrage : la barre garde
