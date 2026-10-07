@@ -19,7 +19,7 @@ import { join } from "node:path";
 // il tourne sous Node et le dit, comme les autres bancs qui lisent le dépôt
 // (stammdaten, n324, n149). Sans cet import la Porte est ROUGE dès P1.
 import process from "node:process";
-import { DISPO_ALLOW } from "../../../lib/roles.js";
+import { DISPO_ALLOW, darfSchreiben } from "../../../lib/roles.js";
 
 const SQL = readFileSync(
   join(process.cwd(), "supabase", "migrations", "20260902180000_n403_suite_schreibrecht.sql"),
@@ -64,14 +64,43 @@ describe("n°403, part restante — la porte d'écriture de state:verwaltung", (
     expect(SQL).not.toMatch(/app_state_lesen/);
   });
 
-  it("⑤ LA CHAÎNE : tout rôle qui tient un écran d'écriture tient aussi la permission d'écrire", () => {
+  // ============================================================
+  //  07.10.2026 — TENIR L'ÉCRAN ET Y ÉCRIRE SONT DEUX CHOSES.
+  //
+  //  Le lot Q1 ouvre `dokumente`, `schulungen` et `psakleidung` au
+  //  Qualitätsmanagement, EN LECTURE : ordre de Wilfrid, « il doit avoir
+  //  l acces egalement a document & scheine ». Il n'a pas le domaine
+  //  `verwaltung`, donc pas la permission serveur `verwaltung.write`, et
+  //  c'est exactement ce qu'il faut : il lit la validité des pièces, il ne
+  //  touche pas la Personalakte.
+  //
+  //  Tel qu'il était écrit, ce contrôle disait « qui voit écrit ». C'était
+  //  vrai tant qu'aucun profil ne regardait sans écrire ; il aurait fallu,
+  //  pour le satisfaire, donner au Qualitätsmanagement un droit d'écriture
+  //  dont personne ne veut. La chaîne qu'il faut garder est celle-ci : qui
+  //  peut ÉCRIRE dans l'app doit pouvoir écrire sur le SERVEUR. La matrice
+  //  répond à la première question (`darfSchreiben`), la table SQL à la
+  //  seconde, et l'écart entre les deux est le seul vrai défaut.
+  // ============================================================
+  it("⑤ LA CHAÎNE : tout rôle qui ÉCRIT dans l'app tient aussi la permission serveur", () => {
     const manque = [];
     for (const [drole, views] of Object.entries(DISPO_ALLOW)) {
       if (!SCHREIB_VIEWS.some((v) => views.includes(v))) continue;
+      // La question est le DROIT, pas l'écran : un profil qui ne peut pas
+      // écrire le domaine n'a aucun besoin de la permission serveur.
+      if (!darfSchreiben("verwaltung", drole, null)) continue;
       const rolle = DROLE_ZU_ROLLE[drole];
       if (!rolle || !SCHREIBER.includes(rolle)) manque.push(`${drole} (${rolle || "aucun rôle de base connu"})`);
     }
     expect(manque).toEqual([]);
+  });
+
+  it("⑤ bis LE TÉMOIN : un profil qui tient l'écran SANS le droit existe, et il est nommé", () => {
+    // Sans ce témoin, ⑤ passerait aussi le jour où plus personne n'écrirait
+    // — un vert qui ne mesure aucun monde. Le Qualitätsmanagement voit les
+    // Scheine depuis le 07.10 et n'écrit pas dans la Verwaltung.
+    expect(DISPO_ALLOW.qm).toContain("dokumente");
+    expect(darfSchreiben("verwaltung", "qm", null)).toBe(false);
   });
 
   it("⑥ et l'inverse : aucun rôle fermé ne tient l'un de ces écrans", () => {
@@ -79,6 +108,9 @@ describe("n°403, part restante — la porte d'écriture de state:verwaltung", (
     for (const [drole, views] of Object.entries(DISPO_ALLOW)) {
       const rolle = DROLE_ZU_ROLLE[drole];
       if (rolle && SCHREIBER.includes(rolle)) continue;
+      // Même distinction qu'en ⑤ : voir n'est pas écrire. Le profil qui n'a
+      // pas le droit ne « tient » pas l'écran au sens de ce contrôle.
+      if (!darfSchreiben("verwaltung", drole, null)) continue;
       const trouve = SCHREIB_VIEWS.filter((v) => views.includes(v));
       if (trouve.length) zuviel.push(`${drole} : ${trouve.join(", ")}`);
     }

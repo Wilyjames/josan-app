@@ -26,6 +26,13 @@ import { maPlanbar } from "../../../modules/verwaltung/logic.js";
 import { lnWarteschlange, dossierMeta } from "../../../modules/ln/dossier.js";
 import { wasFehlt, zeitbefundId } from "../../../modules/zeitbefund/logic.js";
 import { fahrzeugFuerMitarbeiterAm } from "../../../modules/fuhrpark/logic.js";
+import { arbzgMessung, ARBZG_MINUTEN } from "../../arbzg.js";
+import { DRAUSSEN_STATUS } from "../../../modules/material/logic.js";
+import { varianteText } from "../../zwilling/variante.js";
+import { antragOffen, statusInfo } from "../../../modules/antraege/logic.js";
+import { unterweisungStand } from "../../unterweisung-stand.js";
+import { maFahrtAm } from "../../../modules/fahrgemeinschaft/logic.js";
+import { DIMENSION_IDS } from "../dimensionen.js";
 
 const ALLE_ANSICHTEN = new Set(Object.values(DISPO_ALLOW).flat());
 
@@ -80,10 +87,11 @@ describe("SMART · E1 · les trois états d'un groupe", () => {
     const r = verbundenFuer({ art: "person", name: "Adel Mansour" }, {});
     const g = nachTitel(r);
     expect(g["Schichten"].grund, "la source manque au monde").toBe("quelle_fehlt");
-    // « Fahrgemeinschaft » n'a pas encore de lecteur : sa dette est ICI, pas
-    // chez l'écran. (« Fahrzeug » tenait ce rôle jusqu'au 07.10 ; il est
-    // branché depuis, et le cas ㉒ garde qu'il ne retombe pas dans la liste.)
-    expect(g["Fahrgemeinschaft"].grund, "le lecteur n'est pas écrit : c'est une dette de code, pas une absence")
+    // « Lektionen » n'a pas encore de lecteur : sa dette est ICI, pas chez
+    // l'écran. (« Fahrzeug » puis « Fahrgemeinschaft » ont tenu ce rôle tour à
+    // tour ; tous deux sont branchés depuis, et le cas ㉒ garde qu'ils ne
+    // retombent pas dans la liste. Ce cas suit la dette, il ne la fige pas.)
+    expect(g["Lektionen"].grund, "le lecteur n'est pas écrit : c'est une dette de code, pas une absence")
       .toBe("nicht_angeschlossen");
     // `{}` EST un monde lu — c'est la règle de `fileGelesen` (« `null` ≠ un
     // objet vide ») : ce qui manque alors n'est pas la file, c'est le profil.
@@ -273,6 +281,167 @@ describe("SMART · E1 · les six sources branchées", () => {
     expect(ohneAkte.eintraege).toEqual([]);
   });
 
+  it("㉒bis  la Ruhezeit : `arbzgMessung` et SON seuil, jamais un nombre écrit ici", () => {
+    setBestaetigungsTor(null);
+    const eins = weekEinsaetze(WOCHE);
+    const welt = { weeks: [WOCHE] };
+    const g = nachTitel(verbundenFuer({ art: "schicht", sid: eins[0].id }, welt))["Ruhezeit"];
+    // La semaine est lue : `arbzgMessung` a mesuré.
+    expect(arbzgMessung(WOCHE, eins[0].name).gemessen).toBe(true);
+    expect(g.gelesen).toBe(true);
+    // Le seuil vient de sa source. Un banc qui garde un chiffre périmé ment le
+    // jour où la loi change : on compare à `ARBZG_MINUTEN.ruhe`, pas à 660.
+    for (const e of g.eintraege)
+      expect(e.zahl, "seule une lacune SOUS le seuil entre").toBeLessThan(ARBZG_MINUTEN.ruhe);
+  });
+
+  it("㉒ter  …et une semaine NON LUE ne se lit pas « tout va bien »", () => {
+    // `arbzgMessung` dit elle-même qu'un objet sans `blocks` est une semaine
+    // qu'on n'a pas lue, pas une semaine vide. Le volet recopie ce fait.
+    const ohne = { weeks: [{ tag: "x", monday: "" }] };
+    expect(arbzgMessung(ohne.weeks[0], "Adel Mansour").gemessen).toBe(false);
+    const g = nachTitel(verbundenFuer({ art: "schicht", sid: "s-1" }, ohne))["Ruhezeit"];
+    expect(g.gelesen).toBe(false);
+    expect(g.eintraege).toEqual([]);
+  });
+
+  it("㉒quater  le LN d'une Schicht vient de SON Kasten, pas du titre du chantier", () => {
+    setBestaetigungsTor(null);
+    const eins = weekEinsaetze(WOCHE);
+    const welt = { weeks: [WOCHE], lnState: {}, stammdaten: { mitarbeiter: [] } };
+    const g = nachTitel(verbundenFuer({ art: "schicht", sid: eins[0].id }, welt))["Leistungsnachweis"];
+    expect(g.gelesen).toBe(true);
+    // Chaque entrée doit correspondre à un dossier du MÊME `weekTag` et `bi` :
+    // chercher par le titre rapprocherait deux Kästen homonymes de deux semaines.
+    const dossiers = lnWarteschlange(welt.weeks, welt.lnState, { stammdaten: welt.stammdaten });
+    const erlaubt = new Set(dossiers
+      .filter((d) => d.weekTag === eins[0].weekTag && d.bi === eins[0].block)
+      .map((d) => d.titel));
+    for (const e of g.eintraege)
+      expect([...erlaubt].some((t) => e.namen.includes(t))).toBe(true);
+  });
+
+  it("㉓  le matériel : la DERNIÈRE écriture par article, jamais une somme", () => {
+    // `bestandJeBaustelle` replie l'historique : une ligne par couple
+    // chantier|article, la plus récente. Additionner les mouvements ici
+    // donnerait un stock qui n'est celui de personne.
+    const verlauf = [
+      { baustelle: "Kandel", name: "Warnkegel", menge: 10, status: "auf Baustelle", monday: 1, dtag: 1 },
+      { baustelle: "Kandel", name: "Warnkegel", menge: 3, status: "auf Baustelle", monday: 2, dtag: 1 },
+      { baustelle: "Kandel", name: "Absperrband", menge: 1, status: "zurück", monday: 1, dtag: 1 },
+      { baustelle: "Woerth", name: "Handlampe", menge: 2, status: "auf Baustelle", monday: 1, dtag: 1 },
+    ];
+    const g = nachTitel(verbundenFuer({ art: "baustelle", name: "Kandel" },
+      { materialVerlauf: verlauf }))["Material"];
+    expect(g.gelesen).toBe(true);
+    // Un seul article dehors sur ce chantier, à sa DERNIÈRE quantité.
+    expect(g.eintraege).toHaveLength(1);
+    expect(g.eintraege[0].namen).toContain("Warnkegel");
+    expect(g.eintraege[0].zahl, "3, la dernière écriture — pas 13").toBe(3);
+    // Et « dehors » est ce que la source nomme, pas une liste écrite ici.
+    expect(DRAUSSEN_STATUS).toContain("auf Baustelle");
+  });
+
+  it("㉔  l'Auftrag : les variantes DÉJÀ décidées, et ce qui leur manquait", () => {
+    const g0 = nachTitel(verbundenFuer({ art: "baustelle", name: "Kandel" }, {}))["Auftrag & Machbarkeit"];
+    expect(g0.gelesen).toBe(false);
+    expect(g0.grund).toBe("quelle_fehlt");
+    const welt = { varianten: [
+      { option: "A", status: "angenommen", anfrage: { baustelle: "Kandel" },
+        schnappschuss: { fehlendeQuellen: ["verfuegbarkeit"] } },
+      { option: "B", status: "erfasst", anfrage: { baustelle: "Woerth" }, schnappschuss: { fehlendeQuellen: [] } },
+    ] };
+    const g = nachTitel(verbundenFuer({ art: "baustelle", name: "Kandel" }, welt))["Auftrag & Machbarkeit"];
+    expect(g.gelesen).toBe(true);
+    // La variante de l'autre chantier n'entre pas.
+    expect(g.eintraege.some((e) => e.namen.includes("Variante B"))).toBe(false);
+    expect(g.eintraege.some((e) => e.namen.includes("Variante A"))).toBe(true);
+    // Le mot vient de `varianteText`, pas d'une phrase écrite ici.
+    expect(g.eintraege[0].namen).toContain(varianteText(welt.varianten[0]));
+    // Et ce qui MANQUAIT à la simulation se dit : une variante calculée sur
+    // des sources incomplètes n'est pas un verdict.
+    expect(g.eintraege.some((e) => e.namen.includes("verfuegbarkeit"))).toBe(true);
+  });
+
+  it("㉕  les Anträge : `antragOffen` juge, pas une liste de statuts écrite ici", () => {
+    const antraege = [
+      { name: "Adel Mansour", typ: "tausch", status: "genehmigt" },   // approuvé ≠ fini
+      { name: "Adel Mansour", typ: "vorschuss", status: "kollege" },
+      { name: "Adel Mansour", typ: "vorschuss", status: "umgesetzt" }, // clos
+      { name: "Bea Bauer", typ: "tausch", status: "beantragt" },       // quelqu'un d'autre
+    ];
+    const g = nachTitel(verbundenFuer(PERSON, { antraege }))["Anträge"];
+    expect(g.gelesen).toBe(true);
+    // Le piège exact du n°69 : « genehmigt » et « kollege » sont OUVERTS — un
+    // Tausch approuvé attend encore son inscription au plan. Une liste écrite
+    // ici les aurait perdus, et le compteur aurait dit « rien à faire ».
+    expect(antragOffen("genehmigt"), "le juge le dit lui-même").toBe(true);
+    expect(antragOffen("umgesetzt")).toBe(false);
+    expect(g.eintraege).toHaveLength(2);
+    // Le mot de l'état vient de `statusInfo`, pour que le volet et le panneau
+    // des Anträge disent la même chose.
+    expect(g.eintraege.some((e) => e.namen.includes(statusInfo("kollege").label))).toBe(true);
+  });
+
+  it("㉖  les Unterweisungen : « sans échéance » n'est pas « expirée »", () => {
+    const welt = {
+      jetzt: "2026-10-07",
+      unterweisungen: [
+        { maName: "Adel Mansour", titel: "Sicherungsposten", ablaufAm: "2027-12-01" }, // gültig
+        { maName: "Adel Mansour", titel: "Erste Hilfe", ablaufAm: "2026-10-20" },      // läuft ab
+        { maName: "Adel Mansour", titel: "Brandschutz", ablaufAm: "2020-01-01" },      // abgelaufen
+        { maName: "Adel Mansour", titel: "Hausordnung", ablaufAm: "" },                // ohne Ablauf
+      ],
+    };
+    const g = nachTitel(verbundenFuer(PERSON, welt))["Unterweisungen"];
+    expect(g.gelesen).toBe(true);
+    // Trois entrées : tout ce qui n'est pas « gueltig ». Et chacune porte SON
+    // état — confondre « ohne_ablauf » et « abgelaufen » condamnerait une
+    // Unterweisung permanente, ce que la source refuse explicitement.
+    expect(g.eintraege).toHaveLength(3);
+    const staende = g.eintraege.flatMap((e) => e.namen);
+    expect(staende).toContain("laeuft_ab");
+    expect(staende).toContain("abgelaufen");
+    expect(staende).toContain("ohne_ablauf");
+    expect(unterweisungStand("", new Date("2026-10-07")).stand).toBe("ohne_ablauf");
+  });
+
+  it("㉗  la Fahrgemeinschaft : le RÔLE voyage avec le trajet", () => {
+    setBestaetigungsTor(null);
+    // Les deux rôles ne se valent pas : l'un répond du véhicule et du
+    // carburant, l'autre non (clause 269). Les réduire à « il voyage »
+    // perdrait précisément ce qui distingue les deux.
+    const tag = "2026-10-05";
+    const welt = { weeks: [WOCHE], fahrten: [
+      { datum: tag, baustelle: "Kandel", fahrerName: "Adel Mansour", mitfahrer: [{ name: "Bea Bauer" }] },
+    ] };
+    const a = nachTitel(verbundenFuer(PERSON, welt))["Fahrgemeinschaft"];
+    expect(a.gelesen).toBe(true);
+    expect(a.eintraege.length).toBeGreaterThan(0);
+    expect(a.eintraege[0].namen).toContain("fahrer");
+    const b = nachTitel(verbundenFuer({ art: "person", name: "Bea Bauer" }, welt))["Fahrgemeinschaft"];
+    expect(b.eintraege[0].namen, "la passagère n'est pas la conductrice").toContain("mitfahrer");
+    // Et la source dit la même chose.
+    expect(maFahrtAm(welt.fahrten, "Bea Bauer", tag).rolle).toBe("mitfahrer");
+  });
+
+  it("㉘  le logement et le trajet d'une Schicht : pour CHAQUE homme, à SON jour", () => {
+    setBestaetigungsTor(null);
+    const eins = weekEinsaetze(WOCHE);
+    const welt = {
+      weeks: [WOCHE],
+      unterkuenfte: [{ id: "u1", name: "Haus Kandel",
+        belegungen: [{ name: "Adel Mansour", von: "2026-10-01", bis: "2026-10-31" }] }],
+      fahrten: [{ datum: "2026-10-05", baustelle: "Kandel", fahrerName: "Adel Mansour", mitfahrer: [] }],
+    };
+    const g = nachTitel(verbundenFuer({ art: "schicht", sid: eins[0].id }, welt))["Unterkunft & Fahrt"];
+    expect(g.gelesen).toBe(true);
+    // Le nom de l'homme concerné accompagne chaque ligne : sans lui, « quelqu'un
+    // est logé » ne dirait pas qui.
+    for (const e of g.eintraege) expect(e.namen.length).toBeGreaterThan(0);
+    expect(g.eintraege.some((e) => e.namen.includes("Haus Kandel"))).toBe(true);
+  });
+
   it("㉒  les six groupes ont QUITTÉ la liste des non branchés", () => {
     const r = verbundenFuer(PERSON, {});
     const g = nachTitel(r);
@@ -282,7 +451,7 @@ describe("SMART · E1 · les six sources branchées", () => {
     expect(s["Bestätigung"].grund).not.toBe("nicht_angeschlossen");
     expect(s["Ist-Zeiten"].grund).not.toBe("nicht_angeschlossen");
     // …et ceux qui restent le disent toujours, sans se déguiser en absence.
-    expect(g["Fahrgemeinschaft"].grund).toBe("nicht_angeschlossen");
+    expect(g["Lektionen"].grund).toBe("nicht_angeschlossen");
   });
 });
 
@@ -325,8 +494,13 @@ describe("SMART · E1 · ce qui sort est montrable", () => {
     expect(gesehen, "aucune cible parcourue : le garde est aveugle").toBeGreaterThan(0);
   });
 
-  it("⑩  chaque dimension est l'une des sept du §2.5", () => {
+  it("⑩  chaque dimension est l'une des sept du §2.5 — et la liste a UN seul écrivain", () => {
     setBestaetigungsTor(null);
+    // 07.10.2026 : `verbunden.js` portait sa propre liste des sept mots, le
+    // temps que le catalogue arrive sur le socle. Il est là. Ce cas garde que
+    // le volet lit le CATALOGUE et non une copie : deux listes divergent au
+    // premier ajout, et c'est la huitième dimension qui manquerait en silence.
+    expect(VERBUNDEN_DIMENSIONEN, "le volet lit le catalogue, pas une copie").toBe(DIMENSION_IDS);
     for (const g of alleGruppen())
       expect(VERBUNDEN_DIMENSIONEN, `« ${g.titel} » porte « ${g.dimension} »`)
         .toContain(g.dimension);

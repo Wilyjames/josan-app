@@ -48,7 +48,6 @@ const BOARD = readFileSync(
 
 // Lundi 06.10.2026 — après le Stichtag du 04.08, donc la porte juge.
 const MONTAG = new Date(2026, 9, 6);
-const ISO = (d) => `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
 
 const SD = { mitarbeiter: [
   { id: "m1", name: "Ali Arbeiter", tel: "4917612345678", sprache: "de" },

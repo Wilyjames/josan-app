@@ -256,11 +256,27 @@ describe("n°322 · UNIT ③ — l'écran legacy pose désormais la même questi
       .toEqual([]);
   });
 
-  it("LA LIMITE, ASSERTÉE : les listes bâties sur LEUR PROPRE source restent à l'octet", () => {
-    // `names` vient de `eins` : élargir y fusionnerait deux lignes distinctes
-    // et compterait deux fois les mêmes Einsätze.
-    expect(APP, "le compteur WhatsApp garde sa comparaison stricte")
-      .toMatch(/const curCount=eins\.filter\(e=>e\.name===cur&&findetStatt\(e\)\)\.length;/);
+  // ============================================================
+  //  07.10.2026 — LA LIMITE A CHANGÉ DE CAMP, ET VOICI POURQUOI.
+  //
+  //  Ce contrôle gardait `e.name===cur` dans le compteur WhatsApp, au motif
+  //  qu'élargir fusionnerait deux lignes distinctes. Le 07.10, la fenêtre qui
+  //  tient cet écran a mesuré le défaut INVERSE, et elle l'a mesuré à l'écran :
+  //  le compteur et le juge de la pastille ne lisaient pas la même population,
+  //  l'un à l'octet et l'autre par `gleicherName`. WhatsApp disait cinq hommes
+  //  « offen », le board quatre. Un seul nombre doit circuler.
+  //
+  //  LA GARDE QUI REMPLACE L'ANCIENNE EST PLUS FORTE : on n'exige plus une
+  //  forme de comparaison, on exige que le COMPTEUR et le JUGE emploient la
+  //  MÊME. Deux comparaisons différentes sur la même population, c'est
+  //  exactement le défaut qui a été payé ; une seule, quelle qu'elle soit,
+  //  ne peut pas produire deux chiffres.
+  // ============================================================
+  it("LA LIMITE, ASSERTÉE : le compteur et le juge lisent la MÊME population", () => {
+    expect(APP, "le compteur WhatsApp passe par gleicherName")
+      .toMatch(/const curCount=eins\.filter\(e=>gleicherName\(e\.name,cur\)&&findetStatt\(e\)\)\.length;/);
+    expect(APP, "et le juge de l'état aussi, sur la même source")
+      .toMatch(/eins\.filter\(e=>gleicherName\(e\.name,n\)\)/);
   });
 });
 

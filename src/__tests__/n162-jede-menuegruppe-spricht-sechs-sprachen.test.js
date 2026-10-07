@@ -48,7 +48,11 @@ const GRUPPEN = [...new Set([...NAVG_BLOCK.matchAll(/\["([A-ZÄÖÜ][-A-ZÄÖÜ 
 /** Les libellés d'entrées du même NAVG. */
 const LABELS = [...new Set([...NAVG_BLOCK.matchAll(/\["[a-z0-9]+","([^"]+)",I\./g)].map((m) => m[1]))];
 /** Mots qui sont les mêmes dans plusieurs langues — ce n'est pas de l'allemand oublié. */
-const EIGENNAMEN = /^(ADAC|WhatsApp|Showroom|QR|PSA|TÜV|SYSTEM|TEAM|KW)$/i;
+// 07.10.2026 · SMART v2 (clause 384, réponse 2) : « SMART » est le nom du
+// groupe de tête, un nom de marque de la maison, le même dans les six langues
+// comme ADAC ou TEAM ; ses ENTRÉES (Lage, Josan-Assistent, Entscheidungen) se
+// traduisent, elles, et le banc ② des libellés le tient.
+const EIGENNAMEN = /^(ADAC|WhatsApp|Showroom|QR|PSA|TÜV|SYSTEM|TEAM|KW|SMART)$/i;
 
 describe("n°162 · UNIT — chaque groupe du menu parle les six langues", () => {
   it("garde-fou : le NAVG réel est bien lu", () => {

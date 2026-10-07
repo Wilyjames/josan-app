@@ -104,9 +104,16 @@ describe("3 · les permissions", () => {
   it("3.2 · les cloisonnements décidés tiennent", () => {
     // Diagnose : Administrator seul (CORRECTION 3)
     expect(Object.keys(DISPO_ALLOW).filter((d) => DISPO_ALLOW[d].includes("diagnose"))).toEqual(["master"]);
-    // Verlauf : Admin, GF, Teamleiter (n°99)
+    // Verlauf : Admin, GF, Teamleiter (n°99) — et, depuis le 07.10, le
+    // Qualitätsmanagement. Son Aufgabe 7 est l'analyse de cause, et une
+    // cause se cherche dans l'historique des actes ; le §12 de son concept
+    // range `verlauf` dans ses vues au rang 9, avec un second motif qui
+    // vaut autant : la traçabilité de ses PROPRES accès. Le cloisonnement
+    // n°99 portait sur le droit de RECTIFIER le Verlauf, domaine `verlauf`,
+    // qui ne le nomme toujours pas — lire n'est pas corriger.
     expect(Object.keys(DISPO_ALLOW).filter((d) => DISPO_ALLOW[d].includes("verlauf")).sort())
-      .toEqual(["chefin", "master", "teamleiter"]);
+      .toEqual(["chefin", "master", "qm", "teamleiter"]);
+    expect(darfSchreiben("verlauf", "qm", null), "il lit le Verlauf, il ne le rectifie pas").toBe(false);
   });
 
   it("3.3 · le Master ne peut jamais perdre le droit d'écrire (sinon l'app se verrouille)", () => {

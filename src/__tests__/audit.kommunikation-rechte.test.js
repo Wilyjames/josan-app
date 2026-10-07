@@ -13,7 +13,7 @@
 import { describe, it, expect } from "vitest";
 import {
   DISPO_ALLOW, DROLE_LABEL, DROLE_IC, DROLE_ORDER, droleListe, STATS_BASE,
-  DISPO_PLAN_SCHREIBT, MATERIAL_SCHREIBT, ROLE_TOPICS, TOPICS,
+  DISPO_PLAN_SCHREIBT, MATERIAL_SCHREIBT, ROLE_TOPICS, SCHREIB_BEREICHE, TOPICS,
 } from "../lib/roles.js";
 import { kategorienFuer, nurMeineKategorien, wendeOverlayAn, bearbBilanz } from "../modules/datencenter/logic.js";
 import { schichtKonvId, direktKonvId, baustelleKonvId, baueChatNachricht } from "../modules/chat/logic.js";
@@ -64,12 +64,31 @@ describe("S-137 / S-138 · ce qui n'appartient qu'à un seul", () => {
       .toEqual(["master"]);
   });
 
-  it("② `gfcockpit` et `berichte` restent à la direction", () => {
-    for (const vue of ["gfcockpit", "berichte"]) {
-      const porteurs = ALLE_DROLES.filter((d) => (DISPO_ALLOW[d] || []).includes(vue));
-      expect(porteurs.every((d) => ["master", "chefin"].includes(d)),
-        `${vue} fuit vers ${porteurs.join(", ")}`).toBe(true);
-    }
+  // ============================================================
+  //  07.10.2026 · lot Q1 — `berichte` S OUVRE A QUI DOIT EN PRODUIRE UN.
+  //
+  //  La garde disait « gfcockpit et berichte restent à la direction ». Elle
+  //  tenait tant que personne d autre n avait de rapport à remettre. Le
+  //  concept du Qualitätsmanagement lui en donne un : son Aufgabe 8 est le
+  //  Qualitätsbericht à la Geschäftsführung, et le §12 range `berichte` dans
+  //  sa liste de vues au rang 8. Lui fermer l écran où les rapports montent
+  //  reviendrait à lui demander d écrire pour un endroit qu il ne voit pas.
+  //
+  //  CE QUI NE BOUGE PAS, ET C EST LA PART QUI COMPTE : `gfcockpit` reste
+  //  aux deux, parce qu il porte les montants et le pilotage de la maison ;
+  //  et le droit de LIRE un rapport reste un droit nommé, `berichte_lesen`,
+  //  que la Geschäftsführung peut retirer d un clic dans les Schreibrechte.
+  //  La vue sans le droit ne montrerait rien — c est pour cela que le lot Q1
+  //  a posé les deux ensemble.
+  // ============================================================
+  it("② `gfcockpit` reste à la direction, et `berichte` à qui doit en remettre un", () => {
+    const porteursDe = (vue) => ALLE_DROLES.filter((d) => (DISPO_ALLOW[d] || []).includes(vue));
+    expect(porteursDe("gfcockpit").every((d) => ["master", "chefin"].includes(d)),
+      `gfcockpit fuit vers ${porteursDe("gfcockpit").join(", ")}`).toBe(true);
+    expect(porteursDe("berichte").every((d) => ["master", "chefin", "qm"].includes(d)),
+      `berichte fuit vers ${porteursDe("berichte").join(", ")}`).toBe(true);
+    // Et il ne l a pas gagné par hasard : le droit de lecture le nomme.
+    expect(SCHREIB_BEREICHE.berichte_lesen.standard).toContain("qm");
   });
 
   it("③ le plan ne s'ÉCRIT que par quatre profils", () => {

@@ -68,8 +68,18 @@ describe("① Le droit de lire les Berichte vit dans la matrice, pas à côté d
     expect(SCHREIB_BEREICHE.berichte_lesen.label).toBeTruthy();
     // Personne n'a gagné ni perdu un droit ce matin : le standard EST
     // `BERICHT_LESER`, à l'ordre de rangement près.
-    expect([...schreibRollen("berichte_lesen")].sort()).toEqual([...BERICHT_LESER].sort());
+    // 07.10.2026 · lot Q1 — LA MATRICE A UN PORTEUR DE PLUS QUE LA LISTE
+    // GRAVEE, et c est exactement ce que la decision du 05.09 rendait
+    // possible : la liste de secours ne bouge plus, la matrice vit. Le
+    // Qualitatsmanagement entre parce que son Aufgabe 8 est le
+    // Qualitatsbericht a la Geschaeftsfuehrung. Ce qui est garde ici, c est
+    // que la liste gravee reste CONTENUE dans la matrice : le repli ne donne
+    // jamais un droit que la matrice refuse.
+    for (const r of BERICHT_LESER) expect(schreibRollen("berichte_lesen"), r).toContain(r);
+    expect([...schreibRollen("berichte_lesen")].sort()).toEqual(["chefin", "master", "qm", "teamleiter"]);
     // Q9 : master, chefin et teamleiter ne peuvent pas se le retirer entre eux.
+    // Et il entre comme un porteur ORDINAIRE : les trois inamovibles restent
+    // les trois memes, et la Geschaeftsfuehrung peut lui retirer ce droit.
     expect([...unentziehbar("berichte_lesen")].sort())
       .toEqual(["chefin", "master", "teamleiter"]);
   });

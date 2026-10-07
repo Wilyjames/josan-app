@@ -59,15 +59,29 @@ import { lohnZeilenAus, lohnAnomalien } from "../../modules/lohn/pruefassistent.
 import { wasFehlt, idTeile } from "../../modules/zeitbefund/logic.js";
 import { belegungAm } from "../../modules/unterkunft/logic.js";
 import { fahrzeugFuerMitarbeiterAm } from "../../modules/fuhrpark/logic.js";
+import { arbzgMessung, ARBZG_MINUTEN } from "../arbzg.js";
+import { bestandJeBaustelle, DRAUSSEN_STATUS } from "../../modules/material/logic.js";
+import { varianteText } from "../zwilling/variante.js";
+import { antragOffen, statusInfo } from "../../modules/antraege/logic.js";
+import { unterweisungStand } from "../unterweisung-stand.js";
+import { maFahrtAm } from "../../modules/fahrgemeinschaft/logic.js";
+import { DIMENSION_IDS } from "./dimensionen.js";
+import { dayDate, isoDay } from "../dates.js";
 
 const txt = (v) => clean(v == null ? "" : String(v));
 
-/** Les sept dimensions du concept (§2.5). La liste vit ici en attendant
- *  `lib/smart/dimensionen.js` de la fenêtre SMART ; quand il arrive, ce
- *  fichier l'importe et SUPPRIME la sienne — deux listes du même catalogue
- *  divergeraient au premier ajout. */
-export const VERBUNDEN_DIMENSIONEN = Object.freeze(
-  ["zwilling", "vorschau", "assistent", "erfahrung", "kompass", "kette", "radar"]);
+/** Les sept dimensions du concept (§2.5) — LE CATALOGUE, pas une copie.
+ *
+ *  07.10.2026 : ce fichier portait sa propre liste des sept mots, le temps que
+ *  `lib/smart/dimensionen.js` arrive sur le socle. Il est là ; la liste locale
+ *  est supprimée et remplacée par `DIMENSION_IDS`. Deux listes du même
+ *  catalogue divergent au premier ajout — et c'est la huitième dimension, le
+ *  jour où elle naîtra, qui aurait manqué ici sans que rien ne le dise.
+ *
+ *  Le nom reste exporté sous `VERBUNDEN_DIMENSIONEN` : c'est ce que le banc et
+ *  le volet demandent déjà, et renommer pour renommer casserait deux fichiers
+ *  pour rien. Ce qu'il rend, lui, n'est plus écrit ici. */
+export const VERBUNDEN_DIMENSIONEN = DIMENSION_IDS;
 
 /** Pourquoi un groupe n'a rien pu dire. Jamais `null` quand `gelesen` est faux. */
 export const VERBUNDEN_GRUND = Object.freeze({
@@ -452,6 +466,264 @@ function fahrzeugDerPerson(welt, name) {
 }
 
 // ------------------------------------------------------------
+//  LE REPOS AVANT ET APRÈS — `arbzgMessung`, la même que le Planungsassistent.
+//
+//  Elle rend `{ gemessen, jeTag, ruheLuecken }`, et son `gemessen: false` dit
+//  une chose précise, écrite chez elle : « un objet sans `blocks` n'est pas
+//  une semaine vide, c'est une semaine qu'on n'a pas lue ». On le recopie tel
+//  quel en `gelesen: false` — confondre les deux ferait dire au volet que
+//  personne n'est concerné par la loi, sur un magasin illisible.
+//
+//  LE SEUIL VIENT DE SA SOURCE (`ARBZG_MINUTEN.ruhe`), jamais d'un nombre
+//  écrit ici : un banc qui garde un chiffre périmé est un banc qui ment le
+//  jour où la loi change.
+// ------------------------------------------------------------
+function ruhezeitDerSchicht(welt, sid) {
+  if (!hat(welt, "weeks")) return ungelesen("Ruhezeit", "radar", "quelle_fehlt");
+  const eintraege = [];
+  let gemessen = false;
+  for (const w of welt.weeks || []) {
+    if (!w) continue;
+    const treffer = weekEinsaetze(w).filter((e) => txt(e.sid) === txt(sid) || txt(e.id) === txt(sid));
+    for (const e of treffer) {
+      const m = arbzgMessung(w, e.name);
+      if (!m.gemessen) continue;
+      gemessen = true;
+      for (const l of m.ruheLuecken || []) {
+        if (l.minuten >= ARBZG_MINUTEN.ruhe) continue;   // la loi est tenue
+        eintraege.push(eintrag("Ruhezeit unter der Grenze", {
+          namen: [txt(e.name)], zahl: l.minuten,
+          ziel: { view: "plan", anker: "wochenplan.gitter" },
+        }));
+      }
+    }
+  }
+  // Aucune mesure n'a abouti : la semaine n'a pas été lue, et on ne dit pas
+  // « tout va bien ».
+  if (!gemessen) return ungelesen("Ruhezeit", "radar", "quelle_fehlt");
+  return gruppe("Ruhezeit", "radar", eintraege);
+}
+
+// ------------------------------------------------------------
+//  LE LEISTUNGSNACHWEIS D'UNE SCHICHT — le dossier de SON Kasten.
+//
+//  Un dossier appartient à un Kasten (`weekTag` + `bi`), pas à une personne :
+//  on retrouve donc le Kasten de la Schicht par l'Einsatz (`e.weekTag`,
+//  `e.block`) et on prend le dossier qui porte les deux. Chercher par le titre
+//  du chantier rapprocherait deux Kästen homonymes de deux semaines.
+// ------------------------------------------------------------
+function lnDerSchicht(welt, sid) {
+  const alle = lnDossiers(welt);
+  if (alle == null) return ungelesen("Leistungsnachweis", "kette", "quelle_fehlt");
+  const kaesten = new Set();
+  for (const w of welt.weeks || []) {
+    if (!w) continue;
+    for (const e of weekEinsaetze(w)) {
+      if (txt(e.sid) !== txt(sid) && txt(e.id) !== txt(sid)) continue;
+      kaesten.add(`${txt(e.weekTag)}|${e.block}`);
+    }
+  }
+  const eintraege = alle
+    .filter((d) => kaesten.has(`${txt(d.weekTag)}|${d.bi}`))
+    .map((d) => eintrag("Leistungsnachweis dieser Schicht", {
+      namen: [txt(dossierMeta(d.status).label), txt(d.titel)].filter(Boolean),
+      ziel: { view: "ln", anker: "ln.warteschlange" },
+    }));
+  return gruppe("Leistungsnachweis", "kette", eintraege);
+}
+
+// ------------------------------------------------------------
+//  LE MATÉRIEL SORTI SUR UN CHANTIER — `bestandJeBaustelle`, la dernière
+//  écriture par article et par chantier.
+//
+//  Elle rend UNE ligne par couple `baustelle|article` : la plus récente, celle
+//  qui dit l'état d'aujourd'hui. On ne replie pas l'historique nous-mêmes —
+//  additionner les mouvements donnerait un stock qui n'est celui de personne.
+//  Ce qui est « dehors » est ce que `DRAUSSEN_STATUS` nomme, jamais une liste
+//  écrite ici.
+// ------------------------------------------------------------
+function materialDerBaustelle(welt, name) {
+  if (!hat(welt, "materialVerlauf")) return ungelesen("Material", "zwilling", "quelle_fehlt");
+  const dort = bestandJeBaustelle(welt.materialVerlauf)
+    .filter((v) => txt(v && v.baustelle).toLowerCase() === txt(name).toLowerCase());
+  const eintraege = dort
+    .filter((v) => DRAUSSEN_STATUS.includes(txt(v && v.status)))
+    .map((v) => eintrag("Material draußen", {
+      namen: [txt(v.name), txt(v.status)].filter(Boolean),
+      zahl: Number.isFinite(+v.menge) ? +v.menge : null,
+      ziel: { view: "material", anker: "material.bestand" },
+    }));
+  return gruppe("Material", "zwilling", eintraege);
+}
+
+// ------------------------------------------------------------
+//  L'AUFTRAG ET SA MACHBARKEIT — LES VARIANTES DÉJÀ CALCULÉES, RIEN DE PLUS.
+//
+//  `machbarkeit()` est une SIMULATION : elle demande le plan, les fiches, les
+//  disponibilités, les demandes, les documents, le matériel, les logements et
+//  les prix, et elle juge. La rejouer ici donnerait un second verdict sur la
+//  même question — et le jour où les deux divergeraient, personne ne saurait
+//  lequel croire. Le volet lit donc ce qui a été DÉCIDÉ : les variantes rangées
+//  au projet (`varianteSchnappschuss`), avec leur option, leur état et leurs
+//  sources manquantes. C'est aussi ce que la consigne demande, mot pour mot :
+//  « en lecture des variantes seulement ».
+//
+//  `fehlendeQuellen` de la variante ENTRE dans la liste : une variante calculée
+//  sur des sources incomplètes le dit elle-même, et le taire ferait passer une
+//  simulation partielle pour un verdict.
+// ------------------------------------------------------------
+function auftragDerBaustelle(welt, name) {
+  if (!hat(welt, "varianten")) return ungelesen("Auftrag & Machbarkeit", "vorschau", "quelle_fehlt");
+  const meine = (welt.varianten || []).filter((v) => v
+    && txt((v.anfrage && v.anfrage.baustelle) || v.baustelle).toLowerCase() === txt(name).toLowerCase());
+  const eintraege = [];
+  for (const v of meine) {
+    const wort = varianteText(v);
+    eintraege.push(eintrag("Variante erfasst", {
+      namen: [txt(wort), txt(v.status)].filter(Boolean),
+      ziel: { view: "projekte", anker: "projekte.varianten" },
+    }));
+    const fehlt = (v.schnappschuss && v.schnappschuss.fehlendeQuellen) || v.fehlendeQuellen || [];
+    for (const q of fehlt) {
+      eintraege.push(eintrag("Quelle fehlte bei der Simulation", {
+        namen: [txt(wort), txt(q)].filter(Boolean),
+        ziel: { view: "projekte", anker: "projekte.varianten" },
+      }));
+    }
+  }
+  return gruppe("Auftrag & Machbarkeit", "vorschau", eintraege);
+}
+
+// ------------------------------------------------------------
+//  LES ANTRÄGE — `antragOffen`, et surtout PAS une liste de statuts.
+//
+//  La consigne disait « eingereicht et in_pruefung ». Ces deux-là n'existent
+//  pas : les statuts sont `beantragt`, `kollege`, `pruefung`, `rueckfrage`,
+//  `genehmigt`, `abgelehnt`, `abgezogen`, `umgesetzt`, `entfallen` — et le
+//  juge est `antragOffen`, qui renverse la question (ce qui est CLOS se nomme,
+//  le reste est ouvert). Son commentaire dit pourquoi, et il a coûté un défaut
+//  mesuré en production : un panneau qui portait sa propre liste en dur
+//  affichait « 0 offen » alors que deux demandes attendaient un geste, parce
+//  qu'il lui manquait `kollege` et `genehmigt` — un Tausch approuvé attend
+//  encore son inscription au plan. Écrire une liste ici referait exactement
+//  cette faute, un écran plus loin.
+//
+//  Le MOT de l'état vient de `statusInfo`, pour que le volet et le panneau des
+//  Anträge disent la même chose.
+// ------------------------------------------------------------
+function antraegeDerPerson(welt, name) {
+  if (!hat(welt, "antraege")) return ungelesen("Anträge", "kette", "quelle_fehlt");
+  const meine = (welt.antraege || [])
+    .filter((a) => a && gleicherName(a.name, name) && antragOffen(a.status));
+  const eintraege = meine.map((a) => eintrag("Antrag offen", {
+    namen: [txt(a.typ), txt(statusInfo(txt(a.status)).label)].filter(Boolean),
+    ziel: { view: "antr", anker: "antraege.liste" },
+  }));
+  return gruppe("Anträge", "kette", eintraege);
+}
+
+// ------------------------------------------------------------
+//  LES UNTERWEISUNGEN — `unterweisungStand`, qui distingue QUATRE états.
+//
+//  `ohne_ablauf` n'est PAS « expirée » : son commentaire le dit en toutes
+//  lettres — « confondre les deux condamnerait une Unterweisung permanente ».
+//  Le volet garde les quatre et n'en fabrique aucun : il montre ce qui n'est
+//  pas `gueltig`, chacun sous son propre nom.
+// ------------------------------------------------------------
+function unterweisungenDerPerson(welt, name) {
+  if (!hat(welt, "unterweisungen")) return ungelesen("Unterweisungen", "radar", "quelle_fehlt");
+  const heute = txt(welt.jetzt) ? new Date(txt(welt.jetzt)) : new Date();
+  const eintraege = [];
+  for (const u of welt.unterweisungen || []) {
+    if (!u || !gleicherName(u.maName || u.name, name)) continue;
+    const { stand, tage } = unterweisungStand(u.ablaufAm, heute);
+    if (stand === "gueltig") continue;
+    eintraege.push(eintrag("Unterweisung zu prüfen", {
+      namen: [txt(u.titel || u.thema || u.id), stand].filter(Boolean),
+      zahl: Number.isFinite(tage) ? tage : null,
+      ziel: { view: "schulungen", anker: "schulungen.liste" },
+    }));
+  }
+  return gruppe("Unterweisungen", "radar", eintraege);
+}
+
+// ------------------------------------------------------------
+//  LA FAHRGEMEINSCHAFT — `maFahrtAm`, qui dit AUSSI le rôle.
+//
+//  Elle rend `{ fahrt, rolle }` : conducteur ou passager. Les deux ne se
+//  valent pas — l'un répond du véhicule et du carburant, l'autre non (clause
+//  269 : « le carburant appartient à la voiture, pas au passager »). Le volet
+//  garde donc le rôle à côté du trajet, et ne le réduit pas à « il voyage ».
+//
+//  UN JOUR À LA FOIS, parce que `maFahrtAm` demande une date : on parcourt les
+//  jours où la personne est PRÉVUE au plan, pas un calendrier inventé.
+// ------------------------------------------------------------
+function fahrgemeinschaftDerPerson(welt, name) {
+  if (!hat(welt, "fahrten") || !hat(welt, "weeks")) {
+    return ungelesen("Fahrgemeinschaft", "zwilling", "quelle_fehlt");
+  }
+  const tage = new Set();
+  for (const e of alleEinsaetze(welt.weeks)) {
+    if (!gleicherName(e.name, name) || !geplanteSchicht(e)) continue;
+    const d = dayDate(e.monday, e.tag);
+    if (d) tage.add(isoDay(d));
+  }
+  const eintraege = [];
+  for (const tag of [...tage].sort()) {
+    const treffer = maFahrtAm(welt.fahrten, name, tag);
+    if (!treffer) continue;
+    eintraege.push(eintrag("Fahrt an diesem Tag", {
+      namen: [tag, txt(treffer.rolle), txt(treffer.fahrt && treffer.fahrt.baustelle)].filter(Boolean),
+      ziel: { view: "fahrgemeinschaft", anker: "fahrgemeinschaft.fahrten" },
+    }));
+  }
+  return gruppe("Fahrgemeinschaft", "zwilling", eintraege);
+}
+
+// ------------------------------------------------------------
+//  LE LOGEMENT ET LE TRAJET D'UNE SCHICHT — les deux lecteurs déjà employés,
+//  au JOUR de la Schicht.
+//
+//  Ce groupe ne répond pas « pour la personne » mais « pour cette vacation » :
+//  il parcourt donc les hommes de la Schicht, et lit pour CHACUN le logement
+//  occupé cette nuit-là et le trajet de ce jour-là. Deux lectures déjà écrites
+//  plus haut, appliquées à une autre question — pas un troisième calcul.
+// ------------------------------------------------------------
+function unterkunftUndFahrtDerSchicht(welt, sid) {
+  if (!hat(welt, "weeks")) return ungelesen("Unterkunft & Fahrt", "zwilling", "quelle_fehlt");
+  if (!hat(welt, "unterkuenfte") && !hat(welt, "fahrten")) {
+    return ungelesen("Unterkunft & Fahrt", "zwilling", "quelle_fehlt");
+  }
+  const eintraege = [];
+  for (const e of einsaetzeDerSchicht(welt, sid)) {
+    const d = dayDate(e.monday, e.tag);
+    const tag = d ? isoDay(d) : "";
+    if (!tag) continue;
+    if (hat(welt, "unterkuenfte")) {
+      for (const u of welt.unterkuenfte || []) {
+        for (const b of belegungAm(u, tag)) {
+          if (!gleicherName(b && b.name, e.name)) continue;
+          eintraege.push(eintrag("Untergebracht", {
+            namen: [txt(e.name), txt(u && (u.name || u.titel || u.id))].filter(Boolean),
+            ziel: { view: "unterkunft", anker: "unterkunft.haeuser" },
+          }));
+        }
+      }
+    }
+    if (hat(welt, "fahrten")) {
+      const f = maFahrtAm(welt.fahrten, e.name, tag);
+      if (f) {
+        eintraege.push(eintrag("Fahrt an diesem Tag", {
+          namen: [txt(e.name), txt(f.rolle)].filter(Boolean),
+          ziel: { view: "fahrgemeinschaft", anker: "fahrgemeinschaft.fahrten" },
+        }));
+      }
+    }
+  }
+  return gruppe("Unterkunft & Fahrt", "zwilling", eintraege);
+}
+
+// ------------------------------------------------------------
 //  LES GROUPES ENCORE À BRANCHER (§2.4), NOMMÉS UN PAR UN.
 //
 //  Ils rendent `gelesen: false` avec `nicht_angeschlossen` — PAS
@@ -462,24 +734,16 @@ function fahrzeugDerPerson(welt, name) {
 // ------------------------------------------------------------
 const NOCH_NICHT = Object.freeze({
   person: [
-    ["Fahrgemeinschaft", "zwilling"],
-    ["Unterweisungen", "radar"],
-    ["Anträge", "kette"],
     ["Lektionen", "erfahrung"],
   ],
   baustelle: [
-    ["Auftrag & Machbarkeit", "vorschau"],
-    ["Material", "zwilling"],
     ["Unterkünfte", "zwilling"],
     ["Marge", "radar"],
     ["Lektionen", "erfahrung"],
     ["Audit-Probe", "radar"],
   ],
   schicht: [
-    ["Ruhezeit", "radar"],
     ["Material", "zwilling"],
-    ["Unterkunft & Fahrt", "zwilling"],
-    ["Leistungsnachweis", "kette"],
   ],
 });
 
@@ -513,6 +777,9 @@ export function verbundenFuer(objekt, welt, { profil = null } = {}) {
       istZeitenVon(welt, (teile) => gleicherName(teile.person, name)),
       unterkunftDerPerson(welt, name),
       fahrzeugDerPerson(welt, name),
+      antraegeDerPerson(welt, name),
+      unterweisungenDerPerson(welt, name),
+      fahrgemeinschaftDerPerson(welt, name),
       aufgabenZu(welt, profil, (e) => betrifftPerson(e, name)),
       ...nochNicht("person"),
     ] };
@@ -523,6 +790,8 @@ export function verbundenFuer(objekt, welt, { profil = null } = {}) {
       schichtenDerBaustelle(welt, name),
       personenDerBaustelle(welt, name),
       lnDerBaustelle(welt, name),
+      materialDerBaustelle(welt, name),
+      auftragDerBaustelle(welt, name),
       maengelDerBaustelle(welt, name),
       aufgabenZu(welt, profil, (e) => betrifftSchicht(e, { baustelle: name })),
       ...nochNicht("baustelle"),
@@ -533,7 +802,10 @@ export function verbundenFuer(objekt, welt, { profil = null } = {}) {
     return { objekt: { art, sid }, gruppen: [
       personenDerSchicht(welt, sid),
       bestaetigungDerSchicht(welt, sid),
+      ruhezeitDerSchicht(welt, sid),
+      lnDerSchicht(welt, sid),
       istZeitenVon(welt, (teile) => txt(teile.sid) === txt(sid)),
+      unterkunftUndFahrtDerSchicht(welt, sid),
       aufgabenZu(welt, profil, (e) => betrifftSchicht(e, { sid })),
       ...nochNicht("schicht"),
     ] };
