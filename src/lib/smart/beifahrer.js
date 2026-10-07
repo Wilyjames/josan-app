@@ -27,6 +27,7 @@
 // ============================================================
 import { kompassFuerProfil, KOMPASS_HEIMAT } from "../kompass.js";
 import { dimensionVonRegel } from "./dimensionen.js";
+import { erfahrungSaetze } from "./erfahrungSaetze.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 
@@ -91,11 +92,41 @@ export function satzVon(a) {
 }
 
 /**
+ *  UNE PHRASE VENUE D'AILLEURS QUE DU KOMPASS (le Beifahrer du plan, lot J
+ *  partie 2), mise à la forme de la bande : les champs que `satzVon` garantit
+ *  sont garantis ici aussi, et ce que la source a déjà écrit n'est pas réécrit.
+ */
+export function fremderSatz(s) {
+  const x = s && typeof s === "object" ? s : {};
+  const dim = x.dimension ? { id: txt(x.dimension), bekannt: true } : dimensionVonRegel(x.regel);
+  return {
+    ic: "", ursache: null, wochentag: null, anzahl: null,
+    verantwortlichLabel: null, frist: null, abschluss: null,
+    ...x,
+    id: txt(x.id), regel: txt(x.regel), dimension: dim.id, dimensionBekannt: dim.bekannt,
+    schwere: txt(x.schwere) || "info", text: txt(x.text),
+    namen: Array.isArray(x.namen) ? x.namen.filter(Boolean) : namenVon(x),
+    aktion: x.aktion && typeof x.aktion === "object"
+      ? { view: txt(x.aktion.view) || null, anker: txt(x.aktion.anker) || null }
+      : { view: null, anker: null },
+  };
+}
+
+/**
  *  LA BANDE POUR UN ÉCRAN.
+ *
+ *  TROIS SOURCES, UN SEUL RANG (concept V2 §5 et §7.4.7). D'abord ce que la
+ *  file a jugé pour cet écran (le Kompass) ; puis, sur le Wochenplan, ce que
+ *  le Beifahrer du plan a vu dans la semaine affichée (`opt.planSaetze`, déjà
+ *  rangé du plus grave au moins grave par sa source) ; enfin les leçons de
+ *  l'Erfahrung (`opt.lektionen`, au plus deux, les certaines d'abord). Une
+ *  leçon rappelle, elle n'alerte pas : elle vient en dernier. Trois phrases
+ *  au plus, le reste dans la pastille.
+ *
  *  @param {string} profil   le profil courant
  *  @param {string} view     la vue affichée
  *  @param {object} welt     le monde de la file (celui de la coque)
- *  @param {object} opt      { jetzt, aufschuebe, erlaubt }
+ *  @param {object} opt      { jetzt, aufschuebe, erlaubt, planSaetze, lektionen, baustellen }
  *  @returns {{ gelesen:boolean, grund:string|null, saetze:object[],
  *             weitere:number, anderswo:number, dringend:number, stumm:number,
  *             kompassAnsicht:string|null }}
@@ -120,10 +151,25 @@ export function beifahrerFuer(profil, view, welt, opt = {}) {
     return { gelesen: true, grund: BEIFAHRER_GRUND.KOMPASS_HIER, saetze: [],
       weitere: 0, anderswo, dringend, stumm, kompassAnsicht: ziel };
   }
-  const saetze = hier.slice(0, BEIFAHRER_MAX).map(satzVon);
+  //  Les phrases du plan n'entrent que sur le plan : ailleurs, elles parleraient
+  //  d'une case que l'écran ne montre pas. `undefined` = la semaine n'a pas été
+  //  lue ; ce n'est pas « rien à dire », et cela ne fait pas de phrase non plus.
+  const plan = v === "plan" && Array.isArray(o.planSaetze) ? o.planSaetze.map(fremderSatz) : [];
+  const erfahrung = erfahrungSaetze(o.lektionen, { view: v, baustellen: o.baustellen });
+  const lektionen = erfahrung.gelesen ? erfahrung.saetze.map(fremderSatz) : [];
+
+  //  Une phrase déjà portée par le Kompass (même identifiant) ne se dit pas deux fois.
+  const alle = [];
+  const gesehen = new Set();
+  for (const s of [...hier.map(satzVon), ...plan, ...lektionen]) {
+    if (!s.id || gesehen.has(s.id)) continue;
+    gesehen.add(s.id);
+    alle.push(s);
+  }
+  const saetze = alle.slice(0, BEIFAHRER_MAX);
   const grund = saetze.length ? null
     : (anderswo > 0 ? BEIFAHRER_GRUND.ANDERSWO : BEIFAHRER_GRUND.NICHTS);
-  return { gelesen: true, grund, saetze, weitere: hier.length - saetze.length,
+  return { gelesen: true, grund, saetze, weitere: alle.length - saetze.length,
     anderswo, dringend, stumm, kompassAnsicht: ziel };
 }
 

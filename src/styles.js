@@ -17592,11 +17592,11 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
   margin:0 0 var(--sp-2);padding-bottom:var(--sp-1);border-bottom:1px solid var(--linie-weich)}
 .ja-verstanden .ja-chips{display:flex;flex-wrap:wrap;gap:var(--sp-1)}
 
-.ja-vst{display:inline-flex;align-items:center}
+.ja-vst{display:inline-flex;align-items:center;max-width:100%}
 .ja-vst-chip{min-height:var(--tap);max-width:100%;overflow-wrap:break-word;text-align:left}
 .ja-vst-wort{font-weight:var(--fw-stark);color:var(--tx-muted)}
 
-.ja-vst-edit{display:inline-flex;align-items:center;gap:var(--sp-1)}
+.ja-vst-edit{display:inline-flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1);max-width:100%}
 .ja-vst-feld{min-height:var(--tap);min-width:0;flex:1 1 140px;padding:0 var(--sp-2);
   font:var(--t-text);color:var(--tinte);background:var(--flaeche);
   border:1px solid var(--linie);border-radius:var(--r-s)}
@@ -17604,7 +17604,9 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 
 @media (max-width:420px){
   .ja-verstanden{gap:var(--sp-1)}
-  .ja-vst-edit{flex:1 1 100%}
+  .ja-vst{flex:1 1 100%}
+  .ja-vst-edit{width:100%}
+  .ja-vst-feld{flex:1 1 100%}
 }
 /* ---- fin LOT C2, la ligne Verstanden ---- */
 /* ---- SMART v2 - LOT F, le dossier de decision (fenetre WhatsApp), colle depuis src/modules/smart/dossier.css.txt ---- */

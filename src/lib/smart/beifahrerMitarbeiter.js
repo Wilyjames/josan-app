@@ -139,3 +139,33 @@ export function beifahrerMitarbeiter({
   const anderswo = alle.filter((s) => s.aktion.tab !== derTab);
   return [...hier, ...anderswo].slice(0, Math.max(1, Number(max) || 3));
 }
+
+/**
+ *  LA MÊME CHOSE, À LA FORME DE LA BANDE « JOSAN DENKT MIT » (JosanBand).
+ *
+ *  Le Mitarbeiter n'a pas de Kompass et ses gestes sont des ONGLETS, pas des
+ *  vues : `aktion.view` porte donc l'onglet, et la coque le passe à `setTab`.
+ *  Jamais `gelesen: false` : quand une source n'a pas été lue, la phrase qui le
+ *  dit est déjà dans la liste (c'est la règle de `beifahrerMitarbeiter`), et une
+ *  bande « nicht gelesen » par-dessus la dirait deux fois.
+ */
+export function beifahrerMitarbeiterBand(p = {}) {
+  const liste = beifahrerMitarbeiter(p);
+  const saetze = liste.map((s, i) => ({
+    id: `ma|${txt(s.dimension)}|${txt(s.text)}|${s.namen.join("|")}|${i}`,
+    regel: "",
+    dimension: txt(s.dimension),
+    dimensionBekannt: true,
+    ic: "",
+    schwere: "info",
+    text: txt(s.text),
+    ursache: null,
+    namen: [...s.namen],
+    wochentag: null,
+    anzahl: null,
+    aktion: { view: txt(s.aktion && s.aktion.tab) || null, anker: null },
+    verantwortlichLabel: null, frist: null, abschluss: null,
+  }));
+  return { gelesen: true, grund: saetze.length ? null : "nichts", saetze,
+    weitere: 0, anderswo: 0, dringend: 0, stumm: 0, kompassAnsicht: null };
+}

@@ -205,7 +205,14 @@ import MaSearch from "../components/MaSearch.jsx";
 // reports du Kompass gardés sur l'appareil.
 import { JosanBand, JosanKnopf, Lage as LageSchirm, LageMitarbeiter, KatalogSchirm, WoerterbuchSchirm, geraeteSpeicher as smartSpeicher } from "../modules/smart/index.js";
 import { beifahrerFuer, josanZahl } from "../lib/smart/beifahrer.js";
-import { kastenAnker } from "../lib/smart/beifahrerPlan.js";
+import { kastenAnker, beifahrerPlanQuelle } from "../lib/smart/beifahrerPlan.js";
+// 07.10.2026 · SMART v2, lot J partie 2 — les leçons de la semaine (Erfahrung)
+// pour la Lage et la bande, la Vorschau RESTREINTE du Mitarbeiter et sa bande.
+import { useErfahrungLageQuellen } from "../modules/erfahrung/hooks.js";
+import { vorschauFuerPerson } from "../lib/smart/vorschauMitarbeiter.js";
+import { beifahrerMitarbeiterBand } from "../lib/smart/beifahrerMitarbeiter.js";
+// 07.10.2026 · SMART v2, lot E — les retenues Kraftstoff proposées, pour « Verbunden ».
+import { useLohnabzuege } from "../modules/kraftstoff/hooks.js";
 import { herkunftVon, HERKUNFT_ART } from "../lib/smart/herkunft.js";
 import Herkunft from "../modules/smart/components/Herkunft.jsx";
 import { lageFuer } from "../lib/smart/lage.js";
@@ -376,7 +383,7 @@ import { useMaterialMenueQuellen, useMaterialVorschauQuellen } from "../modules/
 // que le bureau signe le fil de chantier de son NOM et pas de son rôle.
 import { seedeDemoChat, chatRepository, dispoIch, wocheZuKonvId } from "../modules/chat/index.js";
 import { seedeDemoDateien } from "../modules/dateien/index.js";
-import { FuhrparkWaechter, FahrzeugProtokollSheet, useFuhrpark, fuehrerscheinStatus, useFuhrparkVorschauQuellen } from "../modules/fuhrpark/index.js";
+import { FuhrparkWaechter, FahrzeugProtokollSheet, useFuhrpark, fuehrerscheinStatus, useFuhrparkVorschauQuellen, fuhrparkRepository } from "../modules/fuhrpark/index.js";
 // U0.2 : maPlanbar / funktionenVon / PRUEF_LABEL ne sont plus importes ici —
 // la regle des documents a quitte le monolithe avec la porte unique.
 // 01.10.2026 · W7 (Wortlaut 259) — `funktionenRepository` : la SEULE écriture
@@ -4208,6 +4215,31 @@ function Dispo(props){
   // Lot H (clause 384 réponse 9, clause 392) : le Wörterbuch de la maison.
   const smartWb=useWoerterbuch();
   const smartAufschuebe=useMemo(()=>smartAufschuebeLesen(smartSpeicher()),[smartAufschubTick]);
+  // 07.10.2026 · SMART v2, lot J partie 2 (concept V2 §3 ligne Erfahrung, §7.4.7) —
+  // LES CHANTIERS DE LA SEMAINE AFFICHÉE, les leçons qui les concernent, et le
+  // Beifahrer du plan. Les leçons : la MÊME lecture pour la Lage (compte de la
+  // dimension Erfahrung) et la bande (deux rappels au plus) ; `undefined` tant
+  // que rien n'est lu, `null` si le magasin s'est tu. Le Beifahrer du plan lit
+  // les pièces (Verwaltung) et le Fuhrpark sous les MÊMES clés de cache que
+  // leurs écrans : aucune requête de plus quand ils ont déjà lu ; une source
+  // qui n'a pas répondu se NOMME dans `ungelesen`, elle ne fait pas de phrase.
+  const wochenBaustellen=useMemo(()=>aktiveBaustellenNamen(week?[week]:[]),[week]);
+  const erfahrungLage=useErfahrungLageQuellen({baustellen:wochenBaustellen});
+  const vwSchale=useVerwaltung();
+  const fzSchaleQ=useQuery({queryKey:["fuhrpark","uebersicht"],queryFn:()=>fuhrparkRepository.uebersicht()});
+  const ukFehltMenue=useMemo(()=>unterkunftFehltListe({week,einsaetze:week?weekEinsaetze(week):null,
+      unterkuenfte:ukMenueQ.isSuccess?ukMenueQ.data:null,
+      baustellenAdr:(data.stammdaten&&data.stammdaten.baustellenAdr)||null,
+      regeln:null,startVon:startVonMenue}),
+    [week,ukMenueQ.isSuccess,ukMenueQ.data,data.stammdaten]);
+  const planSaetze=useMemo(()=>beifahrerPlanQuelle({week,jetzt:new Date().toISOString(),
+      maDokumente:vwSchale.maDokumente!=null?vwSchale.maDokumente:null,
+      dokumentTypen:vwSchale.dokumentTypen!=null?vwSchale.dokumentTypen:null,
+      einstellungen:data.stammdaten||null,unterkunftFehlt:ukFehltMenue,stammdaten:data.stammdaten||null,
+      fzZuordnungen:fzSchaleQ.isSuccess&&fzSchaleQ.data?fzSchaleQ.data.zuordnungen:null,
+      fzProtokolle:fzSchaleQ.isSuccess&&fzSchaleQ.data?fzSchaleQ.data.protokolle:null,
+      fahrzeuge:fzSchaleQ.isSuccess&&fzSchaleQ.data?fzSchaleQ.data.fahrzeuge:null}),
+    [week,vwSchale.maDokumente,vwSchale.dokumentTypen,data.stammdaten,ukFehltMenue,fzSchaleQ.isSuccess,fzSchaleQ.data]);
   const menueWelt=useMemo(()=>weltFuerKoordination({
     jetzt:new Date().toISOString(),
     // La semaine ouverte porte ses Schichten en défaut (S-075). Sans semaine,
@@ -4249,17 +4281,14 @@ function Dispo(props){
     ...(lohnVorschau||{}),
     kraftstoffOffen:kraftstoffOffenZahl(anfragenMenue),
     belegeFehlen:belegeFehlenZahl(anfragenMenue),
-    unterkunftFehlt:unterkunftFehltListe({week,einsaetze:week?weekEinsaetze(week):null,
-      unterkuenfte:ukMenueQ.isSuccess?ukMenueQ.data:null,
-      baustellenAdr:(data.stammdaten&&data.stammdaten.baustellenAdr)||null,
-      regeln:null,startVon:startVonMenue}),
+    unterkunftFehlt:ukFehltMenue,
     // 02.10.2026 · SMART v1 §5 — « Place et point de rendez-vous à réexaminer
     // après le remplacement ». `undefined` tant que les covoiturages ne sont
     // pas lus : la file dit alors « nicht gemessen », jamais « rien à faire ».
     fahrtNachPlanaenderung:fahrtNachPlanaenderungListe({week,einsaetze:week?weekEinsaetze(week):null,
       fahrgemeinschaften:fgMenueQ.isSuccess&&Array.isArray(fgMenueQ.data)?fgMenueQ.data:null}),
   }),[week,ub.laedt,ub.badge,lnOffen,props.lohnAbrechnungUngesehen,props.lohnIstAbweichung,antraege,
-    anfragenMenue,ukMenueQ.isSuccess,ukMenueQ.data,fgMenueQ.isSuccess,fgMenueQ.data,data.stammdaten,lnMenue,nkMenue,matMenue,fzVorschau,matVorschau,lohnVorschau]);
+    anfragenMenue,ukFehltMenue,fgMenueQ.isSuccess,fgMenueQ.data,data.stammdaten,lnMenue,nkMenue,matMenue,fzVorschau,matVorschau,lohnVorschau]);
   const fileZaehler=useMemo(()=>zaehlerFuerMenue(drole,menueWelt),[drole,menueWelt]);
   const fileUnvollstaendig=useMemo(()=>zaehlerUnvollstaendig(drole,menueWelt),[drole,menueWelt]);
   // Les badges d'avant, sous forme de table : la file a le dernier mot là où
@@ -4951,7 +4980,9 @@ function Dispo(props){
           à décider, trois phrases au plus ; elle se tait sur l'écran du
           Kompass ; « Später » écrit un report sur l'appareil, que le Kompass
           relit (la liste `aufschuebe` que cette coque passait à null). */}
-      <JosanBand beifahrer={beifahrerFuer(drole,view,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebe,erlaubt:allow})}
+      <JosanBand beifahrer={beifahrerFuer(drole,view,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebe,erlaubt:allow,
+          // lot J partie 2 : le Beifahrer du plan (sur le plan seulement) et les leçons de l'Erfahrung.
+          planSaetze:view==="plan"?planSaetze:undefined,lektionen:erfahrungLage.lektionen,baustellen:wochenBaustellen})}
         onGehZu={(a)=>go(a.view,a.anker?{anker:a.anker}:undefined)}
         onSpaeter={(satz)=>{smartSpaeter(smartSpeicher(),{aufgabe:satz,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});setSmartAufschubTick(t=>t+1);}}
         onLage={()=>go("lage")}
@@ -4975,7 +5006,7 @@ function Dispo(props){
           gemessen » et le mot de ce qui manque, jamais zéro. */}
       {view==="lage"&&<div data-anker="lage.tor"><LageSchirm drole={drole} name={akteurPerson(verlaufAkteur())||""} jetzt={new Date().toISOString()}
         lage={lageFuer(drole,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebe,erlaubt:allow,
-          quellen:{auftraege:smartAuftraegeLesen(smartSpeicher())}})}
+          quellen:{auftraege:smartAuftraegeLesen(smartSpeicher()),lektionen:erfahrungLage.lektionen}})}
         onGehZu={(z)=>go(z.view,z.anker?{anker:z.anker}:undefined)}
         onSpaeter={(satz)=>{smartSpaeter(smartSpeicher(),{aufgabe:satz,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});setSmartAufschubTick(t=>t+1);}}
         onVertagen={(a)=>{smartSpaeter(smartSpeicher(),{aufgabe:a,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});setSmartAufschubTick(t=>t+1);}}
@@ -17258,6 +17289,12 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
   //  montera le volet sur le Kasten lui donnera les clés qu'elle a.
   // ============================================================
   const[verbundenFuerMa,setVerbundenFuerMa]=useState("");
+  // 07.10.2026 · lot E, règle « Lohn des Monats » : les retenues Kraftstoff
+  // proposées, la MÊME clé de cache que la Lohnbuchhaltung. Tant que la requête
+  // court, la clé reste ABSENTE (« nicht gelesen ») ; `offen` n'est écrit
+  // qu'une fois la liste rendue, parce que `q.data || []` d'un crochet en cours
+  // de lecture ferait d'une liste non lue un zéro mesuré.
+  const lohnabzuegeVb=useLohnabzuege({});
   const verbundenWelt=useMemo(()=>{
     const w={jetzt:heuteIso()};
     if(data&&Array.isArray(data.weeks)&&data.weeks.length)w.weeks=data.weeks;
@@ -17265,8 +17302,9 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
     if(Array.isArray(qualis))w.unterweisungen=qualis;
     if(vwFn.maDokumente!=null)w.maDokumente=vwFn.maDokumente;
     if(vwFn.dokumentTypen!=null)w.dokumentTypen=vwFn.dokumentTypen;
+    if(!lohnabzuegeVb.laedt&&Array.isArray(lohnabzuegeVb.offen))w.lohnabzuege=lohnabzuegeVb.offen;
     return w;
-  },[data,sd,qualis,vwFn.maDokumente,vwFn.dokumentTypen]);
+  },[data,sd,qualis,vwFn.maDokumente,vwFn.dokumentTypen,lohnabzuegeVb.laedt,lohnabzuegeVb.offen]);
   const alleEinladen=async()=>{
     if(!einladbare.length||sammelLauf)return;
     const neu=einladbare.filter(m=>einladeStand(m).st==="einladbar");
@@ -17991,6 +18029,18 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
   // QUI SIGNE : le nom du compte, son dossier et son profil. Jamais un
   // libellé de rôle — un rôle ne signe pas (Wortlaut 260).
   const maPerson=useMemo(()=>({name,maId:me?me.id:null,drole:"mitarbeiter"}),[name,me]);
+  // 07.10.2026 · SMART v2 (concept V2 §4.2 dernier tableau, §5 ligne 1) — LA
+  // VORSCHAU RESTREINTE À LUI : `vorschauFuerPerson` appelle la Vorschau de la
+  // maison et ne garde que SES pièces et SES vacations, AVANT l'écran. La
+  // Verwaltung se lit sous la MÊME clé de cache que partout ; si ce compte n'y a
+  // pas droit, la requête ne rend rien et la carte dit « nicht gemessen ».
+  const vwMaLage=useVerwaltung();
+  const maVorschau=useMemo(()=>vorschauFuerPerson({
+    maDokumente:vwMaLage.maDokumente!=null?vwMaLage.maDokumente:null,
+    dokumentTypen:vwMaLage.dokumentTypen!=null?vwMaLage.dokumentTypen:null,
+    weeks:Array.isArray(data.weeks)?data.weeks:null,person:maPerson,jetzt:new Date(),sd:data.stammdaten||null,
+    qualis:Array.isArray(qualis)?qualis:null}),
+    [vwMaLage.maDokumente,vwMaLage.dokumentTypen,data.weeks,data.stammdaten,maPerson,qualis]);
   // Le document ouvert depuis la Mappe. `null` = la Mappe est à l'écran.
   const[maDokId,setMaDokId]=useState(null);
   const abs=useMemo(()=>buildAbsences(antraege),[antraege]);
@@ -18306,6 +18356,15 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
         <b>{tt("👁 Nur-Ansicht")}</b>
         <span>{tt("Du siehst diese App mit den Augen des Mitarbeiters. Alles bleibt sichtbar — gespeichert wird in seinem Namen nichts. Handeln kannst du von deinem eigenen Bildschirm aus, unter deinem Namen.")}</span>
       </div>}
+      {/* 07.10.2026 · SMART v2 (concept V2 §5 ligne 1 ; clause 384 réponse 5 :
+          la bande sur tous les écrans) — « JOSAN DENKT MIT » CHEZ LE MITARBEITER,
+          le dernier profil sans sa couche. Une à trois phrases pour l'onglet
+          affiché : ses points de la file, ses pièces qui expirent, ses demandes
+          en attente ; une source non lue le DIT. « Erledigen » change d'onglet,
+          et rien de plus : une lecture n'est pas un acte. Pas sur un document
+          ouvert (il lit, il ne décide pas). */}
+      {!maDokId&&<JosanBand beifahrer={beifahrerMitarbeiterBand({data:{antraege},person:maPerson,welt:maWelt,vorschau:maVorschau,tab})}
+        onGehZu={(a)=>{if(a&&a.view)setTab(a.view);if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo({top:0,behavior:"instant"});}}/>}
       {/* ============================================================
           30.09.2026 · D5 (clause 219, section 5, écran 16) — LA SAKRA-MAPPE.
           « L'écran où toutes les fondations deviennent visibles pour celui
@@ -18330,7 +18389,7 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
           La Vorschau de ses pièces n'est pas calculée côté Mitarbeiter : null,
           et la carte dit « nicht gemessen ». */}
       {tab==="heute"&&!maDokId&&<div data-anker="lage-ma.tor"><LageMitarbeiter dimensionen={DIMENSIONEN}
-        lage={lageMitarbeiter({data,person:maPerson,jetzt:new Date(),welt:maWelt,vorschau:null,auftraege:smartAuftraegeLesen(smartSpeicher())})}
+        lage={lageMitarbeiter({data,person:maPerson,jetzt:new Date(),welt:maWelt,vorschau:maVorschau,auftraege:smartAuftraegeLesen(smartSpeicher())})}
         onDimension={(id)=>{setTab(id==="vorschau"?"profil":"heute");if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo({top:0,behavior:"instant"});}}/></div>}
       {tab==="heute"&&!maDokId&&<SakraMappe name={name}
         jetztText={dateLabel(isoDay(new Date()))}
