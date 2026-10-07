@@ -179,7 +179,8 @@ describe("les vues Dispo du legacy tiennent sur un telephone de 390 px", () => {
     // La mosaique des jours garde son cadre defilant : sur telephone les
     // sept colonnes glissent DANS le cadre, le corps de page ne bouge pas.
     expect(CORPS.WochenboardGrid).toMatch(/className="wm-scroll"/);
-    expect(CORPS.WochenboardGrid).toMatch(/className="wm-grid"/);
+    // Wortlaut 374 (07.10.2026) : la grille est en lignes, une Baustelle par ligne.
+    expect(CORPS.WochenboardGrid).toMatch(/className="wm-grid wm-zeilen"/);
     // La Wochen-Übersicht garde sa premiere colonne figee (`.stick`).
     expect(CORPS.QuartalView).toMatch(/className="matrix-scroll"/);
     expect(CORPS.QuartalView).toMatch(/className="stick"/);

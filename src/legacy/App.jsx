@@ -21,7 +21,7 @@ import { zaehlerFuerMenue, zaehlerUnvollstaendig } from "../lib/entscheidungen.j
 // La SEULE fabrique du monde que les écrans passent à la file (D4) : une source
 // absente y reste absente, et la file la rend « nicht gemessen ».
 import { weltFuerKoordination } from "../modules/koordination/sichten.js";
-import { wirdVomCacheGeleert } from "../lib/geraete-schluessel.js";
+import { wirdVomCacheGeleert, WOCHENPLAN_DICHTE_KEY } from "../lib/geraete-schluessel.js";
 import { kundenModusGemerkt } from "../lib/kundenmodus-sperre.js";
 import { LOGO } from "../lib/logo.js";
 // 03.09 (renvoi de la vague 2) : un NOM de chantier n est pas une adresse. Seul
@@ -205,6 +205,9 @@ import MaSearch from "../components/MaSearch.jsx";
 // reports du Kompass gardés sur l'appareil.
 import { JosanBand, JosanKnopf, Lage as LageSchirm, LageMitarbeiter, KatalogSchirm, WoerterbuchSchirm, geraeteSpeicher as smartSpeicher } from "../modules/smart/index.js";
 import { beifahrerFuer, josanZahl } from "../lib/smart/beifahrer.js";
+import { kastenAnker } from "../lib/smart/beifahrerPlan.js";
+import { herkunftVon, HERKUNFT_ART } from "../lib/smart/herkunft.js";
+import Herkunft from "../modules/smart/components/Herkunft.jsx";
 import { lageFuer } from "../lib/smart/lage.js";
 // 07.10.2026 · SMART v2, lot F (fenêtre WhatsApp) — la page du dossier de décision.
 import { dossierFuer } from "../lib/smart/dossier.js";
@@ -5698,8 +5701,8 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
   // Concept §8.4 : trois densités d'affichage, retenues sur l'appareil.
   // « Übersicht » : nom, heure, comptes ; « Normal » : l'équipe sans le
   // matériel ; « Detail » : tout (l'affichage d'avant, par défaut).
-  const [dichte,setDichteRoh]=useState(()=>{try{const v=localStorage.getItem("josan:wochenplan:dichte");return ["uebersicht","normal","detail"].includes(v)?v:"detail";}catch{return "detail";}});
-  const setDichte=(v)=>{setDichteRoh(v);try{localStorage.setItem("josan:wochenplan:dichte",v);}catch{/* stockage refusé : la densité vaut pour cette visite */}};
+  const [dichte,setDichteRoh]=useState(()=>{try{const v=localStorage.getItem(WOCHENPLAN_DICHTE_KEY);return ["uebersicht","normal","detail"].includes(v)?v:"detail";}catch{return "detail";}});
+  const setDichte=(v)=>{setDichteRoh(v);try{localStorage.setItem(WOCHENPLAN_DICHTE_KEY,v);}catch{/* stockage refusé : la densité vaut pour cette visite */}};
   const tagFuer=(w)=>{if(!w||!w.monday)return -1;const h=isoDay(new Date());for(let d=0;d<7;d++){const dt=dayDate(w.monday,d);if(dt&&isoDay(dt)===h)return d;}return -1;};
   const zuTag=(d)=>{try{const sc=rahmenRef.current;if(!sc)return;const k=sc.querySelector(`.wm-kopf[data-tag="${d}"]`);const zl=sc.querySelector(".wm-ecke");
     if(k)sc.scrollTo({left:Math.max(0,k.offsetLeft-(zl?zl.offsetWidth+8:0)),behavior:"instant"});}catch(e){console.warn("[plan] zum Tag",e);}};
@@ -5955,7 +5958,9 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
         </div>
         {L.spuren.map(z=>(<React.Fragment key={"z"+z.bi}>
         {days.map(({d,dt})=>{const c=z.karten[d];
-          if(c)return<div key={d} className={"wm-zelle"+tagKlasse(d,dt)}>{karteVon(c,d)}</div>;
+          // SMART §7.4.7 : la case porte l'ancre où mène une phrase du Beifahrer
+          // (lib/smart/beifahrerPlan.js fabrique la même, d'un seul fabricant).
+          if(c)return<div key={d} id={kastenAnker(z.bi,d)} className={"wm-zelle"+tagKlasse(d,dt)}>{karteVon(c,d)}</div>;
           // Une case vide ENTRE le premier et le dernier jour de la Baustelle
           // est une interruption : elle se voit (concept §8.3), prévue ou
           // oubliée. Avant et après, la case est simplement libre.
@@ -6030,7 +6035,14 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // `null` quand l'hôte ne la passe pas : `karteOder` en fabrique alors une
   // sur le seul magasin qu'on a, et `magazine` le DIT — ce n'est pas un repli
   // muet, c'est le comportement d'hier, nommé.
-  befund=null}){
+  befund=null,
+  // SMART §2.4 — le volet « Verbunden » d'une Schicht lit la Bestätigung
+  // (conf2) et les Ist-Zeiten (zeitbefunde) ; `null` = pas lus, et le volet
+  // l'écrit « nicht gelesen », jamais « rien ».
+  conf2=null,zeitbefunde=null}){
+  // SMART §2.4 : le volet « Verbunden » ouvert dans le détail d'une Schicht,
+  // par son sid (un autre détail ouvert le referme de lui-même).
+  const [vbSid,setVbSid]=useState(null);
   // Wortlaut 374 : la feuille de duplication d'un jour et son annulation.
   // Posés en tête : un hook ne vit jamais derrière le retour anticipé
   // « Noch keine Woche vorhanden ».
@@ -9853,6 +9865,20 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       if(!D)return null;
       return(<div className="modal-bg no-print" data-anker="plan.schicht-detail" onClick={e=>e.target===e.currentTarget&&setZDetail(null)}>
         <div className="modal modal-weit"><div className="modal-b">
+          {/* SMART §2.4 — « Verbunden » : tout ce qui touche CETTE Schicht à
+              travers les modules (personnes, Bestätigung, repos, LN, Ist,
+              logement et trajet, matériel, tâches), lu par `verbundenFuer`
+              aux mêmes juges que les écrans. Ce que l'écran n'a pas reçu se
+              dit « nicht gelesen ». */}
+          {D.sid&&<div className="vb-leiste" data-anker="plan.schicht-verbunden">
+            <button type="button" className="linkbtn" aria-expanded={vbSid===D.sid}
+              title={tt("Was mit dieser Schicht verbunden ist")}
+              onClick={()=>setVbSid(s=>s===D.sid?null:D.sid)}>🔗 {tt("Verbunden")}</button></div>}
+          {D.sid&&vbSid===D.sid&&<VerbundenPanel
+            ergebnis={verbundenFuer({art:"schicht",sid:D.sid},
+              {weeks:data.weeks,stammdaten:data.stammdaten,conf,conf2,lnState,zeitbefunde,antraege,jetzt:isoDay(new Date())},
+              {profil:drole})}
+            onGehZu={oeffneZiel?(ziel)=>{setZDetail(null);setVbSid(null);oeffneZiel(ziel);}:null}/>}
           <SchichtDetail z={D.z} tag={zDetail.d}
             kasten={{name:(b.titles[zDetail.d]||b.titles.find(Boolean))||""}}
             /* PHASE C · 29.09.2026 — la clé du chantier, `${week.tag}|${bi}`,
@@ -10330,6 +10356,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         <b>{tt("Optimierbar")}</b>
         <span className="fns" style={{color:o.bewertbar.length?C.green:C.slate}}>
           {o.bewertbar.length} / {o.gesamt}</span>
+        {/* SMART lot I — « Warum ? » : d'où vient ce compte. La provenance
+            LIT `o` et `rep`, les objets mêmes que ce bandeau affiche ; elle
+            ne recalcule rien, sinon l'explication démentirait le chiffre. */}
+        <Herkunft herkunft={herkunftVon(HERKUNFT_ART.OPTIMIERBAR,{optimierbar:o,reparaturen:rep})} titel="Optimierbar"/>
         {/* DEUX PUCES « Unterkunft » COTE A COTE, mesure a l'ecran : le meme
             poste manque pour DEUX raisons differentes (pas de logement
             attribue / pas de contrat). `reparaturenListe` groupe bien par
@@ -10565,11 +10595,20 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       // doit etre expressement demandee. » La garde ne l'interdit pas — elle
       // exige qu'on l'assume.
       const garde=systematikOhnePersonenurteil(zeilen,{achse:ACHSE.STUNDEN});
+      // SMART lot I — « Warum ? » du bandeau : l'écart des heures sur les
+      // Schichten MESURÉES, rendu par `achsenAbweichung` elle-même et passé
+      // tel quel. Sans mesure, la somme planifiée seule : la fonction dit
+      // alors « keine_messung », et le volet nomme le côté qui manque.
+      const gemesseneAchsen=zeilen.map(z=>z.achsen[ACHSE.STUNDEN]).filter(a=>a.vergleichbar);
+      const planIst=gemesseneAchsen.length
+        ?achsenAbweichung(gemesseneAchsen.reduce((s,a)=>s+a.plan,0),gemesseneAchsen.reduce((s,a)=>s+a.ist,0))
+        :achsenAbweichung(zeilen.reduce((s,z)=>s+(z.achsen[ACHSE.STUNDEN].plan||0),0)||null,null);
       const echte=(garde.befunde||[]).filter(b=>b.systematisch);
       return(<div className="geld-banner no-print reihe">
         <b>{`${tt("Plan")} / ${tt("Ist")}`}</b>
         <span className="fns" style={{color:gemessen?C.slate:"#B0893C"}}>
           {`${gemessen} / ${zeilen.length} ${tt("gemessen")}`}</span>
+        <Herkunft herkunft={herkunftVon(HERKUNFT_ART.PLAN_IST,{abweichung:planIst,einheit:"Minuten"})} titel="Plan / Ist"/>
         {!gemessen&&<span className="wchip amber" title={tt("Ohne Ist-Zeiten kann keine Abweichung berechnet werden")}>
           {tt("keine Ist-Zeiten erfasst")}</span>}
         {/* J'AVAIS REECRIT CETTE PHRASE A LA MAIN. `systematikText` (U8.2) la

@@ -157,7 +157,10 @@ describe("CHAÎNE · le Wochenplan appelle les portes là où le fait arrive", (
   });
 
   it("la duplication pose des identités neuves et réindexe les magasins", () => {
-    expect(APP).toContain("w.blocks.splice(bi+1,0,blockMitNeuenSids(cp));");
+    // Wortlaut 374 (07.10.2026) : la copie quitte la ligne de sa source
+    // (`ausDerZeile`) — dupliquer un Kasten fait une nouvelle Baustelle, pas
+    // une seconde Spur de la même ligne. Les identités neuves restent posées.
+    expect(APP).toContain("w.blocks.splice(bi+1,0,blockMitNeuenSids(ausDerZeile(cp)));");
     expect(APP).toContain("nachDuplikationReindexieren(");
     // La liste passée à la porte retire `state:conf2`, et elle le retire en
     // FILTRANT la liste de A4 : une liste recopiée divergerait au premier

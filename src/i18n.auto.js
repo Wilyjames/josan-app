@@ -1,6 +1,11 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Tag dupliziert": "Jour dupliqué",
+    "Duplizieren eines Tages zurückgenommen": "Duplication d'un jour annulée",
+    "Schichten der Baustelle angelegt": "Services du chantier créés",
+    "Sollbesetzung festgelegt": "Effectif prévu fixé",
+    "Alles, was mit dieser Person verbunden ist": "Tout ce qui est lié à cette personne",
     // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Zuerst mindestens einen Tag wählen.": "Choisis d'abord au moins un jour.",
     "Für die gewählten Tage bestehen die Schichten bereits.": "Pour les jours choisis, les vacations existent déjà.",
@@ -9,7 +14,6 @@ export default {
     "Es stehen noch Entscheidungen offen.": "Des décisions restent ouvertes.",
     "Nichts ausgewählt, was dupliziert werden könnte.": "Rien de sélectionné qui puisse être dupliqué.",
     "Unter diesem Filter steht nichts offen.": "Sous ce filtre, rien n'est ouvert.",
-    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Ersatz suchen": "Chercher un remplaçant",
     "Bescheid geben, wenn es eintrifft": "Prévenir dès que cela arrive",
     "Nachricht senden": "Envoyer un message",
@@ -28,7 +32,6 @@ export default {
     "Deine Anträge wurden nicht gelesen.": "Tes demandes n'ont pas été lues.",
     "Schichten angelegt": "Vacations créées",
     "Sollbesetzung gesetzt": "Effectif cible fixé",
-    "Tag dupliziert": "Jour dupliqué",
     "Tagesduplikat zurückgenommen": "Duplication du jour annulée",
     "Ein Auftrag ohne Schritte führt nichts aus.": "Un ordre sans étapes n'exécute rien.",
     "Die begonnene Kette abbrechen": "Interrompre la chaîne commencée",
@@ -65,8 +68,6 @@ export default {
     "Ohne Rhythmus: es wird nichts eingetragen.": "Sans rythme : rien n'est inscrit.",
     "Dieser Dauerauftrag steht nicht in der Liste.": "Cet ordre permanent n'est pas dans la liste.",
     "Verbunden": "Lié",
-    "Alles, was mit dieser Person verbunden ist": "Tout ce qui est lié à cette personne",
-    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Was diese Dimension in der gemeinsamen Warteschlange zählt.": "Ce que cette dimension compte dans la file commune.",
     "Die Aufgaben der Warteschlange, nach ihrem Tag oder ihrer Frist geordnet.": "Les tâches de la file, rangées par leur jour ou leur échéance.",
     "Alle Aufgaben der Warteschlange für dieses Profil, und davon die dringenden.": "Toutes les tâches de la file pour ce profil, et parmi elles les urgentes.",
@@ -100,6 +101,20 @@ export default {
     "Weder Prognose noch Messung wurden gelesen.": "Ni la prévision ni la mesure n'ont été lues.",
     "Es gibt keine Prognose, mit der sich die Messung vergleichen ließe.": "Il n'y a pas de prévision à laquelle comparer la mesure.",
     "Es wurde noch nichts gemessen.": "Rien n'a encore été mesuré.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Was mit dieser Schicht verbunden ist": "Ce qui est lié à ce service",
+    "Nachweis am Tag der Schicht abgelaufen": "Justificatif expiré le jour du service",
+    "Doppelschicht: zweimal am selben Tag gemeldet": "Double service : annoncé deux fois le même jour",
+    "Kein Bett für diese Baustelle": "Pas de lit pour ce chantier",
+    "Bett auf einer anderen Baustelle": "Lit sur un autre chantier",
+    "Fahrzeug geplant, aber keinem Fahrzeug zugeordnet": "Véhicule prévu, mais aucun véhicule attribué",
+    "Fahrzeug ohne Übernahme-Protokoll": "Véhicule sans procès-verbal de prise en charge",
+    "Gemessen an den Schichten dieser Woche, für den Namen in „abgerechnet als“.": "Mesuré sur les services de cette semaine, pour le nom dans « abgerechnet als ».",
+    "Der Nachweis für diese Funktion gilt am Tag der Schicht nicht mehr.": "Le justificatif de cette fonction ne vaut plus le jour du service.",
+    "Dieselbe Person steht am selben Tag in zwei Schichten unter „gemeldet als“.": "La même personne figure le même jour dans deux services sous « gemeldet als ».",
+    "Eine Schicht braucht alle Angaben: Uhrzeit, Kunde, Auftrag, Personal, Material, Fahrzeug.": "Un service a besoin de toutes les informations : horaire, client, commande, personnel, matériel, véhicule.",
+    "Die Baustelle liegt weit vom Wohnort, und für diese Nacht ist kein Bett gebucht.": "Le chantier est loin du domicile, et aucun lit n'est réservé pour cette nuit.",
+    "Wer mit Fahrzeug geplant ist, braucht ein zugeordnetes Fahrzeug und dessen Übernahme-Protokoll.": "Qui est planifié avec véhicule a besoin d'un véhicule attribué et de son procès-verbal de prise en charge.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Die Ersatz-Kette für die ausgefallene Person öffnen": "Ouvrir la chaîne de remplacement pour la personne absente",
@@ -12774,6 +12789,11 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    "Tag dupliziert": "Day duplicated",
+    "Duplizieren eines Tages zurückgenommen": "Day duplication undone",
+    "Schichten der Baustelle angelegt": "Site shifts created",
+    "Sollbesetzung festgelegt": "Target staffing set",
+    "Alles, was mit dieser Person verbunden ist": "Everything connected to this person",
     // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Zuerst mindestens einen Tag wählen.": "First select at least one day.",
     "Für die gewählten Tage bestehen die Schichten bereits.": "For the selected days the shifts already exist.",
@@ -12782,7 +12802,6 @@ export default {
     "Es stehen noch Entscheidungen offen.": "Decisions are still open.",
     "Nichts ausgewählt, was dupliziert werden könnte.": "Nothing selected that could be duplicated.",
     "Unter diesem Filter steht nichts offen.": "Nothing is open under this filter.",
-    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Ersatz suchen": "Find a replacement",
     "Bescheid geben, wenn es eintrifft": "Report back when it arrives",
     "Nachricht senden": "Send a message",
@@ -12801,7 +12820,6 @@ export default {
     "Deine Anträge wurden nicht gelesen.": "Your requests were not read.",
     "Schichten angelegt": "Shifts created",
     "Sollbesetzung gesetzt": "Target staffing set",
-    "Tag dupliziert": "Day duplicated",
     "Tagesduplikat zurückgenommen": "Day duplication withdrawn",
     "Nicht versucht: ein früherer Schritt ist nicht durchgegangen.": "Not attempted: an earlier step did not go through.",
     "Die Nachricht ist unterwegs: sie wird nicht gelöscht, eine zweite wird vorgeschlagen.": "The message is on its way: it is not deleted, a second one is proposed.",
@@ -12838,7 +12856,6 @@ export default {
     "Eine zweite Nachricht vorschlagen, die die erste zurücknimmt": "Propose a second message that takes back the first",
     "Ohne Rhythmus: es wird nichts eingetragen.": "Without a rhythm: nothing is recorded.",
     "Verbunden": "Connected",
-    "Alles, was mit dieser Person verbunden ist": "Everything connected to this person",
     "Was diese Dimension in der gemeinsamen Warteschlange zählt.": "What this dimension counts in the shared queue.",
     "Die Aufgaben der Warteschlange, nach ihrem Tag oder ihrer Frist geordnet.": "The queue's tasks, sorted by their day or their deadline.",
     "Alle Aufgaben der Warteschlange für dieses Profil, und davon die dringenden.": "All the queue's tasks for this profile, and the urgent ones among them.",
@@ -12873,6 +12890,20 @@ export default {
     "Es gibt keine Prognose, mit der sich die Messung vergleichen ließe.": "There is no forecast to compare the measurement against.",
     "Es wurde noch nichts gemessen.": "Nothing has been measured yet.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Was mit dieser Schicht verbunden ist": "What is connected to this shift",
+    "Nachweis am Tag der Schicht abgelaufen": "Certificate expired on the day of the shift",
+    "Doppelschicht: zweimal am selben Tag gemeldet": "Double shift: reported twice on the same day",
+    "Kein Bett für diese Baustelle": "No bed for this site",
+    "Bett auf einer anderen Baustelle": "Bed at another site",
+    "Fahrzeug geplant, aber keinem Fahrzeug zugeordnet": "Vehicle planned, but no vehicle assigned",
+    "Fahrzeug ohne Übernahme-Protokoll": "Vehicle without handover protocol",
+    "Gemessen an den Schichten dieser Woche, für den Namen in „abgerechnet als“.": "Measured on this week's shifts, for the name in “abgerechnet als”.",
+    "Der Nachweis für diese Funktion gilt am Tag der Schicht nicht mehr.": "The certificate for this function is no longer valid on the day of the shift.",
+    "Dieselbe Person steht am selben Tag in zwei Schichten unter „gemeldet als“.": "The same person appears in two shifts on the same day under “gemeldet als”.",
+    "Eine Schicht braucht alle Angaben: Uhrzeit, Kunde, Auftrag, Personal, Material, Fahrzeug.": "A shift needs all details: time, customer, order, staff, material, vehicle.",
+    "Die Baustelle liegt weit vom Wohnort, und für diese Nacht ist kein Bett gebucht.": "The site is far from home, and no bed is booked for this night.",
+    "Wer mit Fahrzeug geplant ist, braucht ein zugeordnetes Fahrzeug und dessen Übernahme-Protokoll.": "Anyone planned with a vehicle needs an assigned vehicle and its handover protocol.",
     // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Die Ersatz-Kette für die ausgefallene Person öffnen": "Open the replacement chain for the person who dropped out",
     "Eine Wache setzen, die meldet, sobald es eintrifft": "Set a watch that reports as soon as it arrives",
@@ -25525,6 +25556,11 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    "Tag dupliziert": "Gün çoğaltıldı",
+    "Duplizieren eines Tages zurückgenommen": "Gün çoğaltma geri alındı",
+    "Schichten der Baustelle angelegt": "Şantiye vardiyaları oluşturuldu",
+    "Sollbesetzung festgelegt": "Hedef kadro belirlendi",
+    "Alles, was mit dieser Person verbunden ist": "Bu kişiyle bağlantılı her şey",
     // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Zuerst mindestens einen Tag wählen.": "Önce en az bir gün seç.",
     "Für die gewählten Tage bestehen die Schichten bereits.": "Seçilen günler için vardiyalar zaten var.",
@@ -25533,7 +25569,6 @@ export default {
     "Es stehen noch Entscheidungen offen.": "Hâlâ açık kararlar var.",
     "Nichts ausgewählt, was dupliziert werden könnte.": "Çoğaltılabilecek bir şey seçilmedi.",
     "Unter diesem Filter steht nichts offen.": "Bu filtre altında açık bir şey yok.",
-    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Ersatz suchen": "Yedek bul",
     "Bescheid geben, wenn es eintrifft": "Geldiğinde haber ver",
     "Nachricht senden": "Mesaj gönder",
@@ -25552,7 +25587,6 @@ export default {
     "Deine Anträge wurden nicht gelesen.": "Taleplerin okunmadı.",
     "Schichten angelegt": "Vardiyalar oluşturuldu",
     "Sollbesetzung gesetzt": "Hedef kadro belirlendi",
-    "Tag dupliziert": "Gün kopyalandı",
     "Tagesduplikat zurückgenommen": "Gün kopyası geri alındı",
     "Neue Baustelle aus dem Auftrag": "Siparişten yeni şantiye",
     "Baustelle aus dem Auftrag anlegen": "Siparişten şantiyeyi oluştur",
@@ -25589,8 +25623,6 @@ export default {
     "Ohne Rhythmus: es wird nichts eingetragen.": "Ritim olmadan: hiçbir şey kaydedilmez.",
     "Dieser Dauerauftrag steht nicht in der Liste.": "Bu sürekli görev listede yok.",
     "Verbunden": "Bağlı",
-    "Alles, was mit dieser Person verbunden ist": "Bu kişiyle bağlantılı her şey",
-    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Was diese Dimension in der gemeinsamen Warteschlange zählt.": "Bu boyutun ortak kuyrukta saydığı şey.",
     "Die Aufgaben der Warteschlange, nach ihrem Tag oder ihrer Frist geordnet.": "Kuyruktaki görevler, gününe veya süresine göre sıralanmış.",
     "Alle Aufgaben der Warteschlange für dieses Profil, und davon die dringenden.": "Bu profil için kuyruktaki tüm görevler ve bunların acil olanları.",
@@ -25625,6 +25657,19 @@ export default {
     "Es gibt keine Prognose, mit der sich die Messung vergleichen ließe.": "Ölçümün karşılaştırılabileceği bir tahmin yok.",
     "Es wurde noch nichts gemessen.": "Henüz hiçbir şey ölçülmedi.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Was mit dieser Schicht verbunden ist": "Bu vardiyayla bağlantılı olanlar",
+    "Nachweis am Tag der Schicht abgelaufen": "Belge vardiya gününde süresi dolmuş",
+    "Doppelschicht: zweimal am selben Tag gemeldet": "Çift vardiya: aynı gün iki kez bildirildi",
+    "Kein Bett für diese Baustelle": "Bu şantiye için yatak yok",
+    "Bett auf einer anderen Baustelle": "Yatak başka bir şantiyede",
+    "Fahrzeug geplant, aber keinem Fahrzeug zugeordnet": "Araç planlandı, ancak araç atanmadı",
+    "Fahrzeug ohne Übernahme-Protokoll": "Teslim alma tutanağı olmayan araç",
+    "Gemessen an den Schichten dieser Woche, für den Namen in „abgerechnet als“.": "Bu haftanın vardiyalarına göre, „abgerechnet als“ içindeki isim için ölçüldü.",
+    "Der Nachweis für diese Funktion gilt am Tag der Schicht nicht mehr.": "Bu görev için belge vardiya gününde artık geçerli değil.",
+    "Dieselbe Person steht am selben Tag in zwei Schichten unter „gemeldet als“.": "Aynı kişi aynı gün iki vardiyada „gemeldet als“ altında yer alıyor.",
+    "Eine Schicht braucht alle Angaben: Uhrzeit, Kunde, Auftrag, Personal, Material, Fahrzeug.": "Bir vardiya tüm bilgileri gerektirir: saat, müşteri, sipariş, personel, malzeme, araç.",
+    "Die Baustelle liegt weit vom Wohnort, und für diese Nacht ist kein Bett gebucht.": "Şantiye ikamet yerinden uzak ve bu gece için yatak ayrılmamış.",
+    "Wer mit Fahrzeug geplant ist, braucht ein zugeordnetes Fahrzeug und dessen Übernahme-Protokoll.": "Araçla planlanan kişinin atanmış bir araca ve teslim alma tutanağına ihtiyacı vardır.",
     // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Die Ersatz-Kette für die ausgefallene Person öffnen": "Gelemeyen kişi için yedek zincirini aç",
     "Eine Wache setzen, die meldet, sobald es eintrifft": "Geldiği anda haber verecek bir nöbet koy",
@@ -38278,6 +38323,13 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    "Tag dupliziert": "Dzień zduplikowany",
+    "Duplizieren eines Tages zurückgenommen": "Duplikowanie dnia cofnięte",
+    "Schichten der Baustelle angelegt": "Zmiany budowy utworzone",
+    "Sollbesetzung festgelegt": "Obsada docelowa ustalona",
+    "Alles, was mit dieser Person verbunden ist": "Wszystko, co jest powiązane z tą osobą",
+    "Ersatz suchen": "Szukaj zastępstwa",
+    "Bescheid geben, wenn es eintrifft": "Powiadom, gdy dotrze",
     // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Zuerst mindestens einen Tag wählen.": "Najpierw wybierz co najmniej jeden dzień.",
     "Für die gewählten Tage bestehen die Schichten bereits.": "Dla wybranych dni zmiany już istnieją.",
@@ -38286,9 +38338,6 @@ export default {
     "Es stehen noch Entscheidungen offen.": "Nadal są otwarte decyzje.",
     "Nichts ausgewählt, was dupliziert werden könnte.": "Nie wybrano niczego, co można by powielić.",
     "Unter diesem Filter steht nichts offen.": "Pod tym filtrem nic nie jest otwarte.",
-    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
-    "Ersatz suchen": "Znajdź zastępstwo",
-    "Bescheid geben, wenn es eintrifft": "Dać znać, gdy to nadejdzie",
     "Nachricht senden": "Wyślij wiadomość",
     "Nach der Verfügbarkeit fragen": "Zapytać o dostępność",
     "Leistungsnachweise vorbereiten": "Przygotuj potwierdzenia",
@@ -38305,13 +38354,11 @@ export default {
     "Deine Anträge wurden nicht gelesen.": "Twoje wnioski nie zostały odczytane.",
     "Schichten angelegt": "Zmiany utworzone",
     "Sollbesetzung gesetzt": "Obsada docelowa ustalona",
-    "Tag dupliziert": "Dzień zduplikowany",
     "Tagesduplikat zurückgenommen": "Duplikat dnia cofnięty",
     "Ein Auftrag ohne Schritte führt nichts aus.": "Zlecenie bez kroków niczego nie wykonuje.",
     "Ein Dauerauftrag ohne Satz ist kein Auftrag.": "Zlecenie stałe bez zdania nie jest zleceniem.",
     "Dieser Dauerauftrag steht nicht in der Liste.": "Tego zlecenia stałego nie ma na liście.",
     "Verbunden": "Powiązane",
-    "Alles, was mit dieser Person verbunden ist": "Wszystko, co jest powiązane z tą osobą",
     "Neue Baustelle aus dem Auftrag": "Nowa budowa ze zlecenia",
     "Baustelle aus dem Auftrag anlegen": "Utwórz budowę ze zlecenia",
     "Aufnahme einer Person": "Przyjęcie osoby",
@@ -38377,6 +38424,19 @@ export default {
     "Es gibt keine Prognose, mit der sich die Messung vergleichen ließe.": "Nie ma prognozy, z którą można by porównać pomiar.",
     "Es wurde noch nichts gemessen.": "Jeszcze nic nie zmierzono.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Was mit dieser Schicht verbunden ist": "Co jest powiązane z tą zmianą",
+    "Nachweis am Tag der Schicht abgelaufen": "Dokument wygasł w dniu zmiany",
+    "Doppelschicht: zweimal am selben Tag gemeldet": "Podwójna zmiana: zgłoszony dwa razy tego samego dnia",
+    "Kein Bett für diese Baustelle": "Brak łóżka na tę budowę",
+    "Bett auf einer anderen Baustelle": "Łóżko na innej budowie",
+    "Fahrzeug geplant, aber keinem Fahrzeug zugeordnet": "Pojazd zaplanowany, ale żaden pojazd nie jest przydzielony",
+    "Fahrzeug ohne Übernahme-Protokoll": "Pojazd bez protokołu przejęcia",
+    "Gemessen an den Schichten dieser Woche, für den Namen in „abgerechnet als“.": "Zmierzono na zmianach tego tygodnia, dla nazwiska w „abgerechnet als”.",
+    "Der Nachweis für diese Funktion gilt am Tag der Schicht nicht mehr.": "Dokument dla tej funkcji nie jest już ważny w dniu zmiany.",
+    "Dieselbe Person steht am selben Tag in zwei Schichten unter „gemeldet als“.": "Ta sama osoba figuruje tego samego dnia w dwóch zmianach w „gemeldet als”.",
+    "Eine Schicht braucht alle Angaben: Uhrzeit, Kunde, Auftrag, Personal, Material, Fahrzeug.": "Zmiana potrzebuje wszystkich danych: godzina, klient, zlecenie, personel, materiał, pojazd.",
+    "Die Baustelle liegt weit vom Wohnort, und für diese Nacht ist kein Bett gebucht.": "Budowa jest daleko od miejsca zamieszkania, a na tę noc nie zarezerwowano łóżka.",
+    "Wer mit Fahrzeug geplant ist, braucht ein zugeordnetes Fahrzeug und dessen Übernahme-Protokoll.": "Kto jest zaplanowany z pojazdem, potrzebuje przydzielonego pojazdu i protokołu przejęcia.",
     // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Die Ersatz-Kette für die ausgefallene Person öffnen": "Otwórz łańcuch zastępstwa dla nieobecnej osoby",
     "Eine Wache setzen, die meldet, sobald es eintrifft": "Ustaw czuwanie, które powiadomi, gdy to nadejdzie",
@@ -51036,6 +51096,11 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    "Tag dupliziert": "Zi duplicată",
+    "Duplizieren eines Tages zurückgenommen": "Duplicarea unei zile anulată",
+    "Schichten der Baustelle angelegt": "Turele șantierului create",
+    "Sollbesetzung festgelegt": "Efectivul planificat stabilit",
+    "Alles, was mit dieser Person verbunden ist": "Tot ce este legat de această persoană",
     // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Zuerst mindestens einen Tag wählen.": "Alege mai întâi cel puțin o zi.",
     "Für die gewählten Tage bestehen die Schichten bereits.": "Pentru zilele alese turele există deja.",
@@ -51044,7 +51109,6 @@ export default {
     "Es stehen noch Entscheidungen offen.": "Mai sunt decizii deschise.",
     "Nichts ausgewählt, was dupliziert werden könnte.": "Nu este selectat nimic care să poată fi duplicat.",
     "Unter diesem Filter steht nichts offen.": "Sub acest filtru nu este nimic deschis.",
-    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Ersatz suchen": "Caută un înlocuitor",
     "Bescheid geben, wenn es eintrifft": "Anunță când sosește",
     "Nachricht senden": "Trimite un mesaj",
@@ -51063,7 +51127,6 @@ export default {
     "Deine Anträge wurden nicht gelesen.": "Cererile tale nu au fost citite.",
     "Schichten angelegt": "Ture create",
     "Sollbesetzung gesetzt": "Efectiv țintă stabilit",
-    "Tag dupliziert": "Zi duplicată",
     "Tagesduplikat zurückgenommen": "Duplicarea zilei retrasă",
     "Ein Auftrag ohne Schritte führt nichts aus.": "O comandă fără pași nu execută nimic.",
     "Nicht versucht: ein früherer Schritt ist nicht durchgegangen.": "Neîncercat: un pas anterior nu a trecut.",
@@ -51099,7 +51162,6 @@ export default {
     "Ein Dauerauftrag ohne Satz ist kein Auftrag.": "O comandă permanentă fără frază nu este o comandă.",
     "Ohne Rhythmus: es wird nichts eingetragen.": "Fără ritm: nu se înregistrează nimic.",
     "Verbunden": "Conectat",
-    "Alles, was mit dieser Person verbunden ist": "Tot ce este legat de această persoană",
     "Dieser Dauerauftrag steht nicht in der Liste.": "Această comandă permanentă nu este în listă.",
     // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Was diese Dimension in der gemeinsamen Warteschlange zählt.": "Ce numără această dimensiune în coada comună.",
@@ -51136,6 +51198,20 @@ export default {
     "Es gibt keine Prognose, mit der sich die Messung vergleichen ließe.": "Nu există o prognoză cu care să se compare măsurarea.",
     "Es wurde noch nichts gemessen.": "Încă nu s-a măsurat nimic.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Was mit dieser Schicht verbunden ist": "Ce este legat de această tură",
+    "Nachweis am Tag der Schicht abgelaufen": "Document expirat în ziua turei",
+    "Doppelschicht: zweimal am selben Tag gemeldet": "Tură dublă: anunțat de două ori în aceeași zi",
+    "Kein Bett für diese Baustelle": "Niciun pat pentru acest șantier",
+    "Bett auf einer anderen Baustelle": "Pat pe alt șantier",
+    "Fahrzeug geplant, aber keinem Fahrzeug zugeordnet": "Vehicul planificat, dar niciun vehicul atribuit",
+    "Fahrzeug ohne Übernahme-Protokoll": "Vehicul fără proces-verbal de preluare",
+    "Gemessen an den Schichten dieser Woche, für den Namen in „abgerechnet als“.": "Măsurat pe turele acestei săptămâni, pentru numele din „abgerechnet als”.",
+    "Der Nachweis für diese Funktion gilt am Tag der Schicht nicht mehr.": "Documentul pentru această funcție nu mai este valabil în ziua turei.",
+    "Dieselbe Person steht am selben Tag in zwei Schichten unter „gemeldet als“.": "Aceeași persoană apare în aceeași zi în două ture la „gemeldet als”.",
+    "Eine Schicht braucht alle Angaben: Uhrzeit, Kunde, Auftrag, Personal, Material, Fahrzeug.": "O tură are nevoie de toate datele: ora, clientul, comanda, personalul, materialul, vehiculul.",
+    "Die Baustelle liegt weit vom Wohnort, und für diese Nacht ist kein Bett gebucht.": "Șantierul este departe de domiciliu și nu este rezervat niciun pat pentru această noapte.",
+    "Wer mit Fahrzeug geplant ist, braucht ein zugeordnetes Fahrzeug und dessen Übernahme-Protokoll.": "Cine este planificat cu vehicul are nevoie de un vehicul atribuit și de procesul-verbal de preluare.",
     // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Die Ersatz-Kette für die ausgefallene Person öffnen": "Deschide lanțul de înlocuire pentru persoana indisponibilă",
     "Eine Wache setzen, die meldet, sobald es eintrifft": "Pune o veghe care anunță imediat ce sosește",

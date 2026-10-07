@@ -65,7 +65,7 @@ describe("§8.4 et §8.5 · densité et impression", () => {
   const CSS = readFileSync(path.join(process.cwd(), "src", "styles.js"), "utf8");
   it("trois densités, retenues sur l'appareil, le crochet avant le retour anticipé", () => {
     const a = APP.indexOf("function WochenboardGrid(");
-    expect(APP.slice(a, APP.indexOf("if(!week)return null;", a))).toContain('localStorage.getItem("josan:wochenplan:dichte")');
+    expect(APP.slice(a, APP.indexOf("if(!week)return null;", a))).toContain("localStorage.getItem(WOCHENPLAN_DICHTE_KEY)");
     expect(APP).toContain('data-anker="wochenplan.dichte"');
     expect(CSS).toContain(".wm-dichte-uebersicht .wm-crew");
   });
