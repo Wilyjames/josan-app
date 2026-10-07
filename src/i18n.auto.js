@@ -2,6 +2,8 @@
 export default {
   "fr": {
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Arbeiter/Helfer: nicht im Leistungsnachweis": "Arbeiter/Helfer : pas dans le Leistungsnachweis",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Konzept SMART, Lot J": "Concept SMART, lot J",
     "Konzept Datencenter": "Concept Datencenter",
     "Konzept Leistungsnachweis digital": "Concept Leistungsnachweis numérique",
@@ -12902,6 +12904,8 @@ export default {
   },
   "en": {
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Arbeiter/Helfer: nicht im Leistungsnachweis": "Arbeiter/Helfer: not on the Leistungsnachweis",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Konzept SMART, Lot J": "SMART concept, lot J",
     "Konzept Datencenter": "Datencenter concept",
     "Konzept Leistungsnachweis digital": "Digital Leistungsnachweis concept",
@@ -25781,6 +25785,8 @@ export default {
   },
   "tr": {
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Arbeiter/Helfer: nicht im Leistungsnachweis": "Arbeiter/Helfer: Leistungsnachweis'ta yok",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Konzept SMART, Lot J": "SMART konsepti, J partisi",
     "Konzept Datencenter": "Datencenter konsepti",
     "Konzept Leistungsnachweis digital": "Dijital Leistungsnachweis konsepti",
@@ -38659,6 +38665,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Arbeiter/Helfer: nicht im Leistungsnachweis": "Arbeiter/Helfer: nie w Leistungsnachweis",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Konzept SMART, Lot J": "Koncepcja SMART, partia J",
     "Konzept Datencenter": "Koncepcja Datencenter",
@@ -51544,6 +51552,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Arbeiter/Helfer: nicht im Leistungsnachweis": "Arbeiter/Helfer: nu în Leistungsnachweis",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Konzept SMART, Lot J": "Conceptul SMART, lotul J",
     "Konzept Datencenter": "Conceptul Datencenter",

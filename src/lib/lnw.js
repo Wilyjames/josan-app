@@ -135,6 +135,14 @@ const txt = (v) => String(v == null ? "" : v).trim();
  *  Distincte de « zu ergänzen », qui dit qu'elle NE SAIT PAS. */
 export const NICHTS_ZU_MELDEN = "—";
 
+/** Wortlaut 410 ④ : les codes de fonction qui ne sortent JAMAIS sur un
+ *  Leistungsnachweis (Arbeiter et Arbeiter Weiche ; « Helfer » est le même
+ *  métier dans la bouche de la Dispo). Leur paie est pauschal. */
+export const HELFER_CODES = Object.freeze(["200", "225"]);
+/** La marque de la maison, à l'écran de la Vorbereitung seulement : le papier
+ *  ne la porte pas, puisque la ligne n'y est pas. */
+export const HELFER_MARKE = "Arbeiter/Helfer: nicht im Leistungsnachweis";
+
 /** L'avertissement que la maison s'adresse à elle-même : il s'affiche à
  *  l'écran ET s'imprime, et il se traduit — c'est la maison qui parle, pas le
  *  formulaire du donneur d'ordre. */
@@ -313,6 +321,15 @@ export function lnwZeile(einsatz, { kunde, ist = null, personalnummern = null,
 
   // — les heures —
   const aus = ausfallEntscheidung(kunde, e.status);
+  // 07.10.2026 · Wortlaut 410 ④ — HELFER ET ARBEITER N'ENTRENT JAMAIS DANS LE
+  // LEISTUNGSNACHWEIS. « la fonction Helfer ( correspondant a arbeiter (arb)
+  // ne doit jamais entrer ou etre note...le mitarbeiter qui est arbeiter ou
+  // helfer ne doit pas sortir dans le leistungsnachweis..son payement est deja
+  // pauschal et n est plus taxer » (Wilfrid). La règle se juge sur le CODE de
+  // la première fonction (200 ARB, 225 ARB W), jamais sur un libellé, et elle
+  // l'emporte sur la lettre posée à la main sur la Schicht : « jamais » est le
+  // mot. La ligne ne bloque rien et ne demande rien : elle est hors du papier.
+  const helfer = HELFER_CODES.includes(funktionsCode(e.funktion) || "");
   const leereZeiten = aus.zeiten === "leer";
   const hatZeiten = !!(eff.von && eff.bis);
   const von = leereZeiten || !hatZeiten ? null : eff.von;
@@ -374,6 +391,19 @@ export function lnwZeile(einsatz, { kunde, ist = null, personalnummern = null,
   // devine pas ici : `lnwZeilen` le pose, parce que lui seul voit le jour
   // entier.
   const istSakra = !!sakraName && name === txt(sakraName);
+
+  if (helfer) {
+    return {
+      blockiert: false,
+      offen: [],
+      zeile: {
+        id: txt(e.id), sid: txt(e.sid) || null, datum, tag: tagKuerzel(datum),
+        name: name || null, funktionJosan: txt(e.funktion) || null,
+        aufnehmen: false, helfer: true, sakra: false,
+        marke: HELFER_MARKE,
+      },
+    };
+  }
 
   return {
     blockiert: aus.blockiert || (!ueberschrieben && codeFehlt) || (!leereZeiten && !hatZeiten),
