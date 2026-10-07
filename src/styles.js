@@ -61,9 +61,19 @@ export const FS_SKALA = {
 //  que les variables. Au cran 100 % les valeurs sont celles d'avant, au
 //  pixel pres ; aucune autre largeur de l'app ne bouge.
 // ============================================================
+//  08.10.2026 · CLAUSES 443 ET 459 — LA COLONNE S'ELARGIT AU CRAN NORMAL.
+//  Wilfrid : « Je trouve le menu mobile trop serrer... c est a redesigner »,
+//  puis « tout doit etre premium ultra beau et raffine ». Mesure au cran
+//  100 % sur un ecran de 1440 px, APRES la correction de l'en-tete de groupe :
+//  il manquait 36 px a « UNTERKUNFT & FAHRTEN » et 19 px a « Nach Nutzung
+//  ordnen », qui s'abregeaient tous les deux, et un libelle de nav sortait du
+//  menu de 7 px. Une ellipse sur un nom est un dernier recours, pas un
+//  dessin. La colonne passe donc de 236 a 280 px, soit le besoin mesure plus
+//  huit pixels de marge pour les cinq autres langues ; la colonne etroite
+//  (sous 1020 px) suit dans la meme proportion.
 export const SEITE_SKALA = {
-  "--side-w": 236,      // la colonne du menu au bureau
-  "--side-w-eng": 200,  // la meme sous 1020 px, ou l'ecran est compte
+  "--side-w": 280,      // la colonne du menu au bureau
+  "--side-w-eng": 236,  // la meme sous 1020 px, ou l'ecran est compte
   "--side-w-max": 320,  // le plafond du tiroir, sous 86vw
 };
 
