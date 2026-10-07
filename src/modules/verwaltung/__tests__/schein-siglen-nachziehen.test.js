@@ -65,7 +65,7 @@ describe("KETTE · standardTypenSicherstellen sur un registre déjà semé", () 
     expect(S.maDokumente[0].typId, "la pièce suit son type par l'id").toBe("t250");
     expect(S.dokumentTypen.filter((t) => t.name === pruefungsscheinNameVon("250"))).toHaveLength(1);
     const zweiter = await verwaltungRepository.standardTypenSicherstellen();
-    expect(zweiter.umbenannt, "rejoué : rien").toBe(0);
+    expect(zweiter, "rejoué : rien, et la forme d'avant").toEqual({ angelegt: 0 });
     expect(AKTION_LABEL.dokumenttypen_sigle_nachgezogen).toBe("Prüfungsscheine an neue Funktionskürzel angepasst");
   });
 });

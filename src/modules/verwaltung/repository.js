@@ -1195,8 +1195,10 @@ const kv = {
         grund: "Funktionskürzel umbenannt (BE → BAE, ATWS B → ATWS BED)",
         details: { umbenannt: siglen.umbenannt } });
     }
+    // La forme du retour reste celle d'avant (`{ angelegt }`) ; `umbenannt`
+    // n'y entre que s'il y a eu un renommage — trois bancs tiennent la forme.
     if (+S.dokumentTypenStandardVersion >= DOKUMENT_TYPEN_STANDARD_VERSION)
-      return { angelegt: 0, umbenannt: siglen.umbenannt.length };
+      return siglen.umbenannt.length ? { angelegt: 0, umbenannt: siglen.umbenannt.length } : { angelegt: 0 };
 
     let dokumentTypen = [...S.dokumentTypen];
     let maDokumente = [...(S.maDokumente || [])];
