@@ -30,15 +30,6 @@
 
 /** Code exact → libellé allemand lisible. Tenu complet par le banc. */
 export const AKTION_LABEL = {
-  // 07.10.2026 — QUATRE CODES DU WOCHENPLAN EN LIGNES (clauses 374 a 379)
-  // QUE LA TABLE NE NOMMAIT PAS. Sans libelle, le Verlauf retombe sur le
-  // repli brut — « tag dupliziert », en allemand bricole, hors de tt() et
-  // donc hors des cinq langues. L ecran qui prouve QUI A FAIT QUOI doit
-  // dire le QUOI dans la langue du lecteur.
-  schichten_angelegt: "Schichten angelegt",
-  sollbesetzung_gesetzt: "Sollbesetzung gesetzt",
-  tag_dupliziert: "Tag dupliziert",
-  tag_duplizieren_zurueck: "Tagesduplikat zurückgenommen",
   abgelehnt: "Abgelehnt",
   // 05.09.2026 (verificateur de la vague « front-end premium ») — SIX CODES
   // QUE LE BALAYAGE DU DEPOT VOYAIT ET QUE LA TABLE NE NOMMAIT PAS (K-1676 ②).

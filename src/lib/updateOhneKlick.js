@@ -36,7 +36,7 @@ export function nachDerEingabe(besetzt, ausfuehren, {
   let id = null;
   const pruefe = () => {
     if (fertig) return;
-    let b = true;
+    let b;
     try { b = !!besetzt(); } catch { b = false; }
     if (b) return;
     fertig = true;
