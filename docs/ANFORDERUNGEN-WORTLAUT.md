@@ -7823,3 +7823,8 @@ Quatre réponses de Wilfrid, données le 07.10.2026 dans la fenêtre « Reprise 
 
 [→ (400) LA PORTE VERS FRÜH, SPÄT, NACHT ET « RUND UM DIE UHR » DOIT SE VOIR SANS CHERCHER, ET LE ROUGE DE LA BAUSTELLE INCOMPLÈTE DEVIENT PLUS HARMONIEUX.
    La fonction existe et est en ligne (clauses 374 et 375 : le bouton « ＋ Schicht » de l'étiquette d'une ligne ouvre « Schichten der Baustelle » avec « Rund um die Uhr » et le choix Früh, Spät, Nacht, Tag), mais le CEO ne l'a pas trouvée : c'est un défaut de visibilité. La porte se montre sur la ligne de la Baustelle ET dans le détail d'une Schicht, avec ses mots en clair (Früh, Spät, Nacht, rund um die Uhr), en gardant l'ancre wochenplan.schichten. Le rouge foncé de la Schicht incomplète (clause 374) reste un rouge, lisible comme tel, mais plus harmonieux avec la palette de la maison : un jeton, pas une couleur en dur, mesuré en contraste à 1280 et 375 px. Le travail revient à la fenêtre du Wochenplan, avec la clause 399, pour la bascule suivante.]
+
+« la recherche doit se faire a cote du wochenplannung pas loin en haut comme c est le cas now.. » (07.10.2026, Wilfrid, CEO ; même regard sur la production)
+
+[→ (401) LA RECHERCHE DU WOCHENPLAN SE FAIT À CÔTÉ DE LA GRILLE, PAS LOIN EN HAUT.
+   Le champ de recherche (Suchen : Baustelle, A-Nr., Mitarbeiter, Material, Treffpunkt, Funktion, avec son filtre) se place à côté du Wochenplan, à portée de la grille qu'il filtre, et non loin au-dessus dans la barre de la page comme aujourd'hui. Il reste le même champ, avec la même ancre et la même règle de filtre ; seule sa place change, mesurée à 1280 et 375 px (au téléphone, au-dessus de la barre des jours, jamais sous la grille). Fenêtre du Wochenplan, avec les clauses 399 et 400, pour la bascule suivante.]
