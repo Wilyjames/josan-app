@@ -200,6 +200,7 @@ import MaSearch from "../components/MaSearch.jsx";
 // reports du Kompass gardés sur l'appareil.
 import { JosanBand, JosanKnopf, Lage as LageSchirm, geraeteSpeicher as smartSpeicher } from "../modules/smart/index.js";
 import { beifahrerFuer, josanZahl } from "../lib/smart/beifahrer.js";
+import { kastenAnker } from "../lib/smart/beifahrerPlan.js";
 import { lageFuer } from "../lib/smart/lage.js";
 import { auftraegeLesen as smartAuftraegeLesen, auftragSetzen as smartAuftragSetzen, STAND as SMART_AUFTRAG_STAND } from "../lib/assistent/auftraege.js";
 import { aufschuebeLesen as smartAufschuebeLesen, spaeter as smartSpaeter } from "../lib/smart/aufschub.js";
@@ -539,6 +540,8 @@ const {useState,useMemo,useRef,useEffect,useCallback}=React;
 //  remonter l'échec jusqu'à la racine : React démontait toute l'app, écran
 //  blanc, sans un mot. Il vit maintenant dans FaulerBildschirm.jsx, qui
 //  recharge une fois puis explique. Rien d'autre ne change.
+// SMART §2.4 : le volet « Verbunden » d'une Schicht, au premier clic seulement.
+const SchichtVerbunden=faul(()=>import("../modules/smart/components/SchichtVerbunden.jsx"));
 const KraftstoffBereich=faul(()=>import("../modules/kraftstoff/components/KraftstoffBereich.jsx"));
 const KraftstoffLeitstand=faul(()=>import("../modules/kraftstoff/components/KraftstoffLeitstand.jsx"));
 const DatencenterView=faul(()=>import("../modules/datencenter/components/DatencenterView.jsx"));
@@ -5877,7 +5880,9 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
         </div>
         {L.spuren.map(z=>(<React.Fragment key={"z"+z.bi}>
         {days.map(({d,dt})=>{const c=z.karten[d];
-          if(c)return<div key={d} className={"wm-zelle"+tagKlasse(d,dt)}>{karteVon(c,d)}</div>;
+          // SMART §7.4.7 : la case porte l'ancre où mène une phrase du Beifahrer
+          // (lib/smart/beifahrerPlan.js fabrique la même, d'un seul fabricant).
+          if(c)return<div key={d} id={kastenAnker(z.bi,d)} className={"wm-zelle"+tagKlasse(d,dt)}>{karteVon(c,d)}</div>;
           // Une case vide ENTRE le premier et le dernier jour de la Baustelle
           // est une interruption : elle se voit (concept §8.3), prévue ou
           // oubliée. Avant et après, la case est simplement libre.
@@ -5952,7 +5957,14 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // `null` quand l'hôte ne la passe pas : `karteOder` en fabrique alors une
   // sur le seul magasin qu'on a, et `magazine` le DIT — ce n'est pas un repli
   // muet, c'est le comportement d'hier, nommé.
-  befund=null}){
+  befund=null,
+  // SMART §2.4 — le volet « Verbunden » d'une Schicht lit la Bestätigung
+  // (conf2) et les Ist-Zeiten (zeitbefunde) ; `null` = pas lus, et le volet
+  // l'écrit « nicht gelesen », jamais « rien ».
+  conf2=null,zeitbefunde=null}){
+  // SMART §2.4 : le volet « Verbunden » ouvert dans le détail d'une Schicht,
+  // par son sid (un autre détail ouvert le referme de lui-même).
+  const [vbSid,setVbSid]=useState(null);
   // Wortlaut 374 : la feuille de duplication d'un jour et son annulation.
   // Posés en tête : un hook ne vit jamais derrière le retour anticipé
   // « Noch keine Woche vorhanden ».
@@ -9775,6 +9787,18 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       if(!D)return null;
       return(<div className="modal-bg no-print" data-anker="plan.schicht-detail" onClick={e=>e.target===e.currentTarget&&setZDetail(null)}>
         <div className="modal modal-weit"><div className="modal-b">
+          {/* SMART §2.4 — « Verbunden » : tout ce qui touche CETTE Schicht à
+              travers les modules (personnes, Bestätigung, repos, LN, Ist,
+              logement et trajet, matériel, tâches), lu par `verbundenFuer`
+              aux mêmes juges que les écrans. Ce que l'écran n'a pas reçu se
+              dit « nicht gelesen ». */}
+          {D.sid&&<div className="vb-leiste" data-anker="plan.schicht-verbunden">
+            <button type="button" className="linkbtn" aria-expanded={vbSid===D.sid}
+              title={tt("Was mit dieser Schicht verbunden ist")}
+              onClick={()=>setVbSid(s=>s===D.sid?null:D.sid)}>🔗 {tt("Verbunden")}</button></div>}
+          {D.sid&&vbSid===D.sid&&<SchichtVerbunden sid={D.sid} profil={drole}
+            welt={{weeks:data.weeks,stammdaten:data.stammdaten,conf,conf2,lnState,zeitbefunde,antraege,jetzt:isoDay(new Date())}}
+            onGehZu={oeffneZiel?(ziel)=>{setZDetail(null);setVbSid(null);oeffneZiel(ziel);}:null}/>}
           <SchichtDetail z={D.z} tag={zDetail.d}
             kasten={{name:(b.titles[zDetail.d]||b.titles.find(Boolean))||""}}
             /* PHASE C · 29.09.2026 — la clé du chantier, `${week.tag}|${bi}`,

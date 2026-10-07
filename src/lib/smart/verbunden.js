@@ -119,7 +119,15 @@ function alleEinsaetze(weeks) {
   const out = [];
   for (const w of weeks || []) {
     if (!w) continue;
-    for (const e of weekEinsaetze(w)) out.push({ ...e, weekTag: w.tag, monday: w.monday });
+    // 07.10.2026 (Beifahrer du plan) : `weekEinsaetze` ne porte pas le `sid`
+    // de la Schicht (woche.js, F1 Z3) ; le détail d'une Schicht ouvre ce
+    // volet avec CE sid-là. Sans le relire sur la case, les Personnes, la
+    // Bestätigung et le repos d'une vraie Schicht disaient « Nichts
+    // verbunden » : un vide affirmé sur une Schicht pleine.
+    for (const e of weekEinsaetze(w)) {
+      const D = w.blocks && w.blocks[e.block] && w.blocks[e.block].days && w.blocks[e.block].days[e.tag];
+      out.push({ ...e, sid: txt(e.sid) || txt(D && D.sid), weekTag: w.tag, monday: w.monday });
+    }
   }
   return out;
 }
