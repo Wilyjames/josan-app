@@ -109,7 +109,18 @@ La marche à suivre, dans cet ordre, et aucun pas ne se saute :
    supprime pas sans que Wilfrid le voie nommé : la clause 375 dit que le vécu
    ne se copie pas, et il ne s'efface pas davantage par commodité.
 3. SUPPRIMER les Kästen de ces deux semaines, et seulement ceux-là.
-4. IMPORTER depuis le classeur, avec la fenêtre 05.10 au 18.10.
+4. IMPORTER depuis le classeur, avec la fenêtre 05.10 au 18.10, ET PAR LA PORTE
+   DE L'APP, c'est à dire la Dispo-Vorschau. Ce n'est pas une préférence de
+   confort : c'est ce chemin qui appelle `zeilenZuordnen(week)`
+   (`dispoImport.js:931`), la fonction qui donne une `zeile` COMMUNE aux Kästen
+   de même nom et même A-Nummer — les bandes Früh et Nacht d'une même Baustelle
+   — et à chacun sa `spur`, lue sur l'heure de son premier jour (début entre 4 h
+   et 11 h : Früh, ou Tag au delà de dix heures ; entre 11 h et 18 h : Spät ;
+   sinon Nacht). Deux A-Nummern sous un même nom restent deux lignes, et la
+   fusion garde `zeile`, `spur` et `soll`. Un script qui construirait `blocks`
+   lui-même devrait appeler `zeilenZuordnen` ou poser les deux clés à la main,
+   sans quoi les bandes d'une même Baustelle s'afficheraient sur deux lignes :
+   l'import aurait l'air d'avoir réussi et la grille serait fausse.
 5. RELIRE les deux semaines et les comparer au plan lu au §5 : même nombre de
    Kästen, mêmes personnes, mêmes heures. Ce qui diverge est nommé.
 
@@ -119,6 +130,16 @@ La marche à suivre, dans cet ordre, et aucun pas ne se saute :
    donc deux grandeurs distinctes, et un seul des deux comptes peut coller
    pendant que l'autre a perdu une vacation. Les deux se comptent avant la
    suppression (pas 2) et après l'import (ce pas), et les deux se comparent.
+
+   COMMENT SE COMPTE UNE LIGNE, exactement. Un Kasten porte deux clés
+   facultatives, `zeile` et `spur` (`zl` et `sp` dans la forme compacte de
+   `woche.js`). La grille groupe par `zeile`, et
+   `schichtSpuren.js:54` dit ce qu'un Kasten sans clé devient :
+   `zeilenSchluessel = (b, bi) => zeileVon(b && b.zeile) || `k${bi}``, donc il
+   forme SA PROPRE ligne. Le nombre de lignes est par conséquent le nombre de
+   valeurs DISTINCTES de `zeile`, PLUS le nombre de Kästen qui n'en portent
+   pas. Compter les valeurs distinctes seules sous-compterait toutes les
+   Baustellen solitaires.
 
 La sauvegarde du point 1 n'est pas la sauvegarde automatique de la base (elle
 est en pause depuis l'annulation du 01.10) : c'est un fichier à nous, écrit
