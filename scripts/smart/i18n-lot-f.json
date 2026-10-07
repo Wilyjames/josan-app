@@ -1,0 +1,5 @@
+{
+  "Dossier öffnen": { "fr": "Ouvrir le dossier", "en": "Open the file", "tr": "Dosyayı aç", "pl": "Otwórz akta", "ro": "Deschide dosarul" },
+  "Dossier schließen": { "fr": "Fermer le dossier", "en": "Close the file", "tr": "Dosyayı kapat", "pl": "Zamknij akta", "ro": "Închide dosarul" },
+  "Dossier": { "fr": "Dossier", "en": "File", "tr": "Dosya", "pl": "Akta", "ro": "Dosar" }
+}

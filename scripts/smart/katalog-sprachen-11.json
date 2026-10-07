@@ -1,0 +1,233 @@
+{
+  "Was diese Dimension in der gemeinsamen Warteschlange zählt.": {
+    "fr": "Ce que cette dimension compte dans la file commune.",
+    "en": "What this dimension counts in the shared queue.",
+    "tr": "Bu boyutun ortak kuyrukta saydığı şey.",
+    "pl": "To, co ten wymiar liczy we wspólnej kolejce.",
+    "ro": "Ce numără această dimensiune în coada comună."
+  },
+  "Die Aufgaben der Warteschlange, nach ihrem Tag oder ihrer Frist geordnet.": {
+    "fr": "Les tâches de la file, rangées par leur jour ou leur échéance.",
+    "en": "The queue's tasks, sorted by their day or their deadline.",
+    "tr": "Kuyruktaki görevler, gününe veya süresine göre sıralanmış.",
+    "pl": "Zadania z kolejki, uporządkowane według dnia lub terminu.",
+    "ro": "Sarcinile din coadă, ordonate după ziua sau termenul lor."
+  },
+  "Alle Aufgaben der Warteschlange für dieses Profil, und davon die dringenden.": {
+    "fr": "Toutes les tâches de la file pour ce profil, et parmi elles les urgentes.",
+    "en": "All the queue's tasks for this profile, and the urgent ones among them.",
+    "tr": "Bu profil için kuyruktaki tüm görevler ve bunların acil olanları.",
+    "pl": "Wszystkie zadania z kolejki dla tego profilu, a wśród nich pilne.",
+    "ro": "Toate sarcinile din coadă pentru acest profil, și cele urgente dintre ele."
+  },
+  "Schichten, deren Kosten vollständig genug für einen Vergleich sind.": {
+    "fr": "Les vacations dont les coûts sont assez complets pour une comparaison.",
+    "en": "Shifts whose costs are complete enough to be compared.",
+    "tr": "Maliyetleri karşılaştırmaya yetecek kadar eksiksiz olan vardiyalar.",
+    "pl": "Zmiany, których koszty są wystarczająco kompletne do porównania.",
+    "ro": "Turele ale căror costuri sunt suficient de complete pentru o comparație."
+  },
+  "Die Fälle der automatischen Prüfung, nach dem Grund geordnet, der sie aufhält.": {
+    "fr": "Les cas de l'examen automatique, rangés par la cause qui les retient.",
+    "en": "The automatic check's cases, sorted by the reason that holds them up.",
+    "tr": "Otomatik denetimin durumları, onları bekleten nedene göre sıralanmış.",
+    "pl": "Przypadki automatycznej kontroli, uporządkowane według przyczyny, która je wstrzymuje.",
+    "ro": "Cazurile verificării automate, ordonate după motivul care le blochează."
+  },
+  "Der Abstand zwischen geplanter und gemessener Zahl, wenn beide gelesen sind.": {
+    "fr": "L'écart entre le nombre prévu et le nombre mesuré, quand les deux sont lus.",
+    "en": "The gap between the planned and the measured figure, when both are read.",
+    "tr": "Planlanan ve ölçülen sayı arasındaki fark, ikisi de okunduğunda.",
+    "pl": "Różnica między liczbą planowaną a zmierzoną, gdy obie są odczytane.",
+    "ro": "Diferența dintre cifra planificată și cea măsurată, când ambele sunt citite."
+  },
+  "Keine Quelle liefert diese Zahl.": {
+    "fr": "Aucune source ne fournit ce nombre.",
+    "en": "No source delivers this figure.",
+    "tr": "Bu sayıyı sağlayan bir kaynak yok.",
+    "pl": "Żadne źródło nie dostarcza tej liczby.",
+    "ro": "Nicio sursă nu furnizează această cifră."
+  },
+  "Für diese Zahl ist keine Herkunft hinterlegt.": {
+    "fr": "Aucune provenance n'est enregistrée pour ce nombre.",
+    "en": "No origin is recorded for this figure.",
+    "tr": "Bu sayı için bir köken kayıtlı değil.",
+    "pl": "Dla tej liczby nie zapisano pochodzenia.",
+    "ro": "Pentru această cifră nu este înregistrată nicio proveniență."
+  },
+  "Woher kommt diese Zahl?": {
+    "fr": "D'où vient ce nombre ?",
+    "en": "Where does this figure come from?",
+    "tr": "Bu sayı nereden geliyor?",
+    "pl": "Skąd pochodzi ta liczba?",
+    "ro": "De unde vine această cifră?"
+  },
+  "Quellen": {
+    "fr": "Sources",
+    "en": "Sources",
+    "tr": "Kaynaklar",
+    "pl": "Źródła",
+    "ro": "Surse"
+  },
+  "nicht gefragt": {
+    "fr": "pas demandé",
+    "en": "not asked",
+    "tr": "sorulmadı",
+    "pl": "nie pytano",
+    "ro": "nu a fost cerut"
+  },
+  "Diese Zahl wäre vollständig, sobald das gelesen ist:": {
+    "fr": "Ce nombre serait complet dès que ceci est lu :",
+    "en": "This figure would be complete as soon as this is read:",
+    "tr": "Bu sayı şunlar okunur okunmaz eksiksiz olurdu:",
+    "pl": "Ta liczba byłaby kompletna, gdy tylko to zostanie odczytane:",
+    "ro": "Această cifră ar fi completă de îndată ce se citește:"
+  },
+  "Was wäre, wenn …": {
+    "fr": "Et si …",
+    "en": "What if …",
+    "tr": "Ya olsaydı …",
+    "pl": "A gdyby …",
+    "ro": "Dar dacă …"
+  },
+  "Gemessen": {
+    "fr": "Mesuré",
+    "en": "Measured",
+    "tr": "Ölçüldü",
+    "pl": "Zmierzone",
+    "ro": "Măsurat"
+  },
+  "Teilweise gemessen": {
+    "fr": "Mesuré en partie",
+    "en": "Partly measured",
+    "tr": "Kısmen ölçüldü",
+    "pl": "Częściowo zmierzone",
+    "ro": "Măsurat parțial"
+  },
+  "Gemeinsame Warteschlange": {
+    "fr": "File commune",
+    "en": "Shared queue",
+    "tr": "Ortak kuyruk",
+    "pl": "Wspólna kolejka",
+    "ro": "Coadă comună"
+  },
+  "Auftragsliste dieses Geräts": {
+    "fr": "Liste des travaux de cet appareil",
+    "en": "This device's task list",
+    "tr": "Bu cihazın görev listesi",
+    "pl": "Lista zadań tego urządzenia",
+    "ro": "Lista de sarcini a acestui dispozitiv"
+  },
+  "Gelernte Lektionen": {
+    "fr": "Leçons apprises",
+    "en": "Lessons learned",
+    "tr": "Öğrenilen dersler",
+    "pl": "Wyciągnięte wnioski",
+    "ro": "Lecții învățate"
+  },
+  "Quelle dieser Dimension": {
+    "fr": "Source de cette dimension",
+    "en": "Source of this dimension",
+    "tr": "Bu boyutun kaynağı",
+    "pl": "Źródło tego wymiaru",
+    "ro": "Sursa acestei dimensiuni"
+  },
+  "Kosten der Schichten": {
+    "fr": "Coûts des vacations",
+    "en": "Costs of the shifts",
+    "tr": "Vardiyaların maliyetleri",
+    "pl": "Koszty zmian",
+    "ro": "Costurile turelor"
+  },
+  "Automatische Prüfung der Unterkunft": {
+    "fr": "Examen automatique de l'hébergement",
+    "en": "Automatic accommodation check",
+    "tr": "Konaklamanın otomatik denetimi",
+    "pl": "Automatyczna kontrola zakwaterowania",
+    "ro": "Verificarea automată a cazării"
+  },
+  "Messung": {
+    "fr": "Mesure",
+    "en": "Measurement",
+    "tr": "Ölçüm",
+    "pl": "Pomiar",
+    "ro": "Măsurare"
+  },
+  "Was diese Dimension in der Warteschlange zählt": {
+    "fr": "Ce que cette dimension compte dans la file",
+    "en": "What this dimension counts in the queue",
+    "tr": "Bu boyutun kuyrukta saydığı",
+    "pl": "To, co ten wymiar liczy w kolejce",
+    "ro": "Ce numără această dimensiune în coadă"
+  },
+  "Eine überfällige Aufgabe zählt zu heute": {
+    "fr": "Une tâche en retard compte pour aujourd'hui",
+    "en": "An overdue task counts as today",
+    "tr": "Geciken bir görev bugüne sayılır",
+    "pl": "Zaległe zadanie liczy się do dziś",
+    "ro": "O sarcină întârziată se numără la ziua de azi"
+  },
+  "Aufgaben für dieses Profil": {
+    "fr": "Tâches pour ce profil",
+    "en": "Tasks for this profile",
+    "tr": "Bu profil için görevler",
+    "pl": "Zadania dla tego profilu",
+    "ro": "Sarcini pentru acest profil"
+  },
+  "Davon dringend": {
+    "fr": "Dont urgentes",
+    "en": "Of which urgent",
+    "tr": "Bunlardan acil olanlar",
+    "pl": "W tym pilnych",
+    "ro": "Dintre care urgente"
+  },
+  "Geprüfte Schichten": {
+    "fr": "Vacations examinées",
+    "en": "Shifts checked",
+    "tr": "Denetlenen vardiyalar",
+    "pl": "Sprawdzone zmiany",
+    "ro": "Ture verificate"
+  },
+  "Davon vergleichbar": {
+    "fr": "Dont comparables",
+    "en": "Of which comparable",
+    "tr": "Bunlardan karşılaştırılabilir olanlar",
+    "pl": "W tym porównywalnych",
+    "ro": "Dintre care comparabile"
+  },
+  "Geprüfte Fälle": {
+    "fr": "Cas examinés",
+    "en": "Cases checked",
+    "tr": "Denetlenen durumlar",
+    "pl": "Sprawdzone przypadki",
+    "ro": "Cazuri verificate"
+  },
+  "Abstand": {
+    "fr": "Écart",
+    "en": "Gap",
+    "tr": "Fark",
+    "pl": "Różnica",
+    "ro": "Diferență"
+  },
+  "Weder Prognose noch Messung wurden gelesen.": {
+    "fr": "Ni la prévision ni la mesure n'ont été lues.",
+    "en": "Neither the forecast nor the measurement was read.",
+    "tr": "Ne tahmin ne de ölçüm okundu.",
+    "pl": "Nie odczytano ani prognozy, ani pomiaru.",
+    "ro": "Nici prognoza, nici măsurarea nu au fost citite."
+  },
+  "Es gibt keine Prognose, mit der sich die Messung vergleichen ließe.": {
+    "fr": "Il n'y a pas de prévision à laquelle comparer la mesure.",
+    "en": "There is no forecast to compare the measurement against.",
+    "tr": "Ölçümün karşılaştırılabileceği bir tahmin yok.",
+    "pl": "Nie ma prognozy, z którą można by porównać pomiar.",
+    "ro": "Nu există o prognoză cu care să se compare măsurarea."
+  },
+  "Es wurde noch nichts gemessen.": {
+    "fr": "Rien n'a encore été mesuré.",
+    "en": "Nothing has been measured yet.",
+    "tr": "Henüz hiçbir şey ölçülmedi.",
+    "pl": "Jeszcze nic nie zmierzono.",
+    "ro": "Încă nu s-a măsurat nimic."
+  }
+}

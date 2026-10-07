@@ -62,3 +62,23 @@ ramènerait un socle de plusieurs jours en arrière. Il reste un seul geste, et 
 n'est pas le mien : leur SUPPRESSION, locale et sur `origin`, est irréversible et
 revient à Wilfrid. Tant qu'il ne l'a pas dit, elles restent en place, jugées et
 sans effet. Le point 7 de l'inventaire du 07.10 est clos par ce document.
+
+## La sauvegarde, posée AVANT la suppression (07.10.2026)
+
+Wilfrid a dit le 07.10 : « on supprime mais avant on sauvegarde ». Une branche
+supprimée ne laisse qu'un reflog, qui vit sur UNE machine et s'efface tout seul
+au bout de quelques semaines : ce n'est pas une sauvegarde. Chaque tête est donc
+posée sur une ÉTIQUETTE, et les cinq étiquettes sont poussées sur `origin`, où
+elles tiennent les objets en vie aussi longtemps qu'elles existent.
+
+| Branche supprimée | Étiquette qui la garde | Tête |
+| --- | --- | --- |
+| `hotfix-229-nachweis` | `archiv/hotfix-229-nachweis` | `70b997d6` |
+| `agent/hotfix-229-beurteilt` | `archiv/hotfix-229-beurteilt` | `734bada9` |
+| `hotfix-249-abgerechnet` | `archiv/hotfix-249-abgerechnet` | `15754822` |
+| `hotfix-249-beurteilt` | `archiv/hotfix-249-beurteilt` | `8aa3b54c` |
+| `hotfix-293-eigentum` | `archiv/hotfix-293-eigentum` | `f9e0bafe` |
+
+Pour en ramener une, un seul geste et rien d'autre :
+`git branch <nom> archiv/<nom>`. Les cinq étiquettes ont été vérifiées sur
+`origin` par `git ls-remote --tags` AVANT la première suppression.

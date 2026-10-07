@@ -39,6 +39,8 @@ const SCHRITTE = Object.freeze([
   ["erfahrung", () => import("./demo/erfahrung.demodata.js")],
   ["unterkunftPruefung", () => import("./demo/unterkunftPruefung.demodata.js")],
   ["qualitaet", () => import("./demo/qualitaet.demodata.js")],
+  // 07.10.2026 — APRÈS « qualitaet » : la Kontrolle lit la QM-Freigabe que ce semis pose.
+  ["kontrolle", () => import("./demo/kontrolle.demodata.js")],
   ["schichtDetail", () => import("./demo/schichtDetail.demodata.js")],
   ["datencenter", () => import("./demo/datencenter.demodata.js")],
 ]);

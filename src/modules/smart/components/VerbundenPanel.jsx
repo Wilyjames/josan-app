@@ -74,20 +74,28 @@ function Gruppe({ gruppe, onGehZu }) {
           ? <span className="vb-anzahl">{gruppe.eintraege.length}</span>
           : <span className="vb-ungelesen" data-anker="verbunden-ungelesen">{tt("nicht gelesen")}</span>}
       </button>
-      {offen && (
-        gruppe.gelesen
-          ? (gruppe.eintraege.length
-            ? <ul className="vb-liste">
-              {gruppe.eintraege.map((e, i) => (
-                <Zeile key={`${e.text}:${i}`} eintrag={e} onGehZu={onGehZu} />))}
-            </ul>
-            // Mesuré et vide : ce n'est PAS la même chose que non lu.
-            : <div className="vb-leer" data-anker="verbunden-leer">{tt("Nichts verbunden.")}</div>)
-          // Non lu : le motif se DIT, pour qu'on sache s'il manque une source
-          // à l'écran ou un lecteur au module.
-          : <div className="vb-grund" data-anker="verbunden-grund">
-            {tt(VERBUNDEN_GRUND[gruppe.grund] || "Unbekannter Grund.")}
-          </div>
+      {/* ============================================================
+          07.10.2026 — LE MOTIF NE SE RANGE PAS DERRIÈRE UN DÉPLIANT.
+          Il vivait sous `offen`, et le groupe non lu s'ouvrait replié : la
+          phrase qui dit POURQUOI on ne sait rien n'était donc visible qu'après
+          un clic. Mesuré par le banc de rendu, qui monte vraiment le composant.
+          C'est la faute que la maison connaît sous « la loi du pouce ne voit
+          pas les dépliants » : ce qu'un écran doit dire, il le dit sans qu'on
+          le déplie. Le motif sort donc du pli ; seules les ENTRÉES y restent.
+          ============================================================ */}
+      {!gruppe.gelesen && (
+        <div className="vb-grund" data-anker="verbunden-grund">
+          {tt(VERBUNDEN_GRUND[gruppe.grund] || "Unbekannter Grund.")}
+        </div>
+      )}
+      {offen && gruppe.gelesen && (
+        gruppe.eintraege.length
+          ? <ul className="vb-liste">
+            {gruppe.eintraege.map((e, i) => (
+              <Zeile key={`${e.text}:${i}`} eintrag={e} onGehZu={onGehZu} />))}
+          </ul>
+          // Mesuré et vide : ce n'est PAS la même chose que non lu.
+          : <div className="vb-leer" data-anker="verbunden-leer">{tt("Nichts verbunden.")}</div>
       )}
     </section>
   );

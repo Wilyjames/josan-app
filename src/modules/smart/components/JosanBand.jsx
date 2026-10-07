@@ -40,12 +40,12 @@ export function JosanMarke({ gross = false }) {
 
 /** UNE PHRASE DE JOSAN, exportée : la bande et la Lage la rendent de la même
  *  façon. Sans `offen`/`onWarum` (la Lage), elle tient son « Warum » seule. */
-export function JosanSatz({ s, onGehZu = null, onSpaeter = null }) {
+export function JosanSatz({ s, onGehZu = null, onSpaeter = null, onDossier = null }) {
   const [offen, setOffen] = useState(false);
-  return <Satz s={s} offen={offen} onWarum={() => setOffen((o) => !o)} onGehZu={onGehZu} onSpaeter={onSpaeter} />;
+  return <Satz s={s} offen={offen} onWarum={() => setOffen((o) => !o)} onGehZu={onGehZu} onSpaeter={onSpaeter} onDossier={onDossier} />;
 }
 
-function Satz({ s, offen, onWarum, onGehZu, onSpaeter }) {
+function Satz({ s, offen, onWarum, onGehZu, onSpaeter, onDossier = null }) {
   const d = dimension(s.dimension);
   const namen = [...s.namen];
   if (s.wochentag && !s.namen.length) namen.push(tt(s.wochentag));
@@ -82,6 +82,13 @@ function Satz({ s, offen, onWarum, onGehZu, onSpaeter }) {
           {s.frist ? <p><span className="jd-k">{tt("Frist")}:</span> <span className="jd-wert">{s.frist}</span></p> : null}
           {s.abschluss
             ? <p><span className="jd-k">{tt("Abgeschlossen, wenn")}:</span> {tt(s.abschluss)}</p> : null}
+          {/* 07.10.2026 · lot F (concept V2 §8) — LA PAGE DU DOSSIER : l'événement
+              d'origine, les conséquences module par module, la chaîne, les
+              participants, la condition de clôture. Sans porte, pas de bouton. */}
+          {onDossier
+            ? <button type="button" className="jd-g jd-g-tun" data-anker="josan-dossier"
+              onClick={() => onDossier(s)}>{tt("Dossier öffnen")}</button>
+            : null}
         </div>
         : null}
     </li>
