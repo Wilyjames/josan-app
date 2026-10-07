@@ -8520,3 +8520,12 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    le 08.10.2026 : la clause 465 est close. L'import lit ces deux têtes comme
    200 ARB, « Helfer » et « ATWS » restent en remarque ; « HFE Helfer » reste
    425. Si Wilfrid revient sur son « je crois », un mot suffit.]
+
+« dans le leistungsnachweis arbeiter ne remonte pas...mais ca monte au lohn... » (08.10.2026, Wilfrid, CEO, à 2 h 00, après la clause 466)
+
+[→ (467) L'ARBEITER (200 ARB, 225 ARB W, DONC AUSSI « HELFER ATWS » PAR LA
+   CLAUSE 466) NE REMONTE PAS DANS LE LEISTUNGSNACHWEIS, MAIS MONTE AU LOHN.
+   Reçu le 08.10.2026, confirmation de la clause 410 ④ (en ligne depuis le
+   07.10 à 21 h 41) : la Vorbereitung et le remplissage de l'original
+   écartent les codes 200 et 225 ; la paie les compte avec leur taux ; les
+   bancs de 410 ④ et de l'import gardent que « Helfer ATWS » suit ce chemin.]
