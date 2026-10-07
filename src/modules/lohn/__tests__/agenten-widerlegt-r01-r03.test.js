@@ -61,7 +61,12 @@ describe("R01 · le Belegdatum du Buchungsstapel, rejoue de bout en bout", () =>
     expect(datevDatum(saetze[0].datum)).toBe("10082026");
     const csv = datevBuchungenCsv(saetze, { bezeichnung: "Josan" });
     expect(csv).toContain("10082026");
-    expect(csv).not.toContain("08102026");
+    // 08.10.2026 : l en-tete EXTF porte l horodatage du jour (08102026000000).
+    // Le jour ou le banc tourne le 08.10, la date inversee qu il garde se lisait
+    // dans l en-tete. La garde lit donc les LIGNES DE BUCHUNG, pas l en-tete.
+    const buchungen = csv.split(/\r?\n/).slice(2).join("\n");
+    expect(buchungen).toContain("10082026");
+    expect(buchungen).not.toContain("08102026");
   });
 
   it("MESURE OUVERTE — la porte d'IMPORT, elle, decale bien la date de deux mois", () => {

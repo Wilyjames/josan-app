@@ -10904,6 +10904,9 @@ input[type=month].inp{width:calc(15ch + 44px)}
  border-radius:var(--r-m);padding:var(--sp-2) var(--sp-3);gap:var(--sp-3);
  font-size:var(--t-text);font-weight:var(--fw-text)}
 .suche-zeile>span{min-width:0}
+/* Chaine 5 (design.klassen-existieren) : la ligne « Josan fragen » de la
+   loupe (GlobalSearch.jsx, lot N3) portait une classe sans feuille. */
+.suche-josan-text{min-width:0;overflow-wrap:break-word}
 .suche-zeile b{font-size:var(--t-text);font-weight:var(--fw-stark);
  color:var(--tinte);line-height:var(--lh-eng)}
 .suche-zeile .fns{font-size:var(--t-klein);color:var(--tx-body)}
