@@ -107,11 +107,47 @@ describe("KETTE · la demande, la réponse, et rien d'autre", () => {
   });
 });
 
+describe("KETTE · ④ le chemin de retour d'une demande", () => {
+  beforeEach(() => {
+    setDemo(true);
+    for (const k of Object.keys(MEM)) delete MEM[k];
+    _resetDemo();
+  });
+  afterEach(() => { setVerlaufAkteur(null); setDemo(false); });
+
+  it("retirer exige un motif, garde la question au dossier, la sort de la vue et ferme la réponse", async () => {
+    setVerlaufAkteur(QM);
+    const { nichtkonformitaet: n } = await erfassen();
+    const { erklaerung: e } = await NK.erklaerungAnfordern({ id: n.id, maId: "ma-adel", name: "Adel Muster", frage: "Was?" });
+    expect((await NK.erklaerungZurueckziehen({ id: n.id, erklaerungId: e.id, grund: "" })).refus.code)
+      .toBe("ohne_rueckzugsgrund");
+    const r = await NK.erklaerungZurueckziehen({ id: n.id, erklaerungId: e.id, grund: "Falsche Person gefragt" });
+    expect(r.refus).toBeUndefined();
+    const gespeichert = (await sGet(NK_KEY, [])).find((x) => x.id === n.id);
+    expect(gespeichert.erklaerungen[0]).toMatchObject({ frage: "Was?", zurueckgezogenGrund: "Falsche Person gefragt" });
+    expect(erklaerungenFuer(await sGet(NK_KEY, []), { name: "Adel Muster" })).toEqual([]);
+    setVerlaufAkteur(ADEL);
+    expect((await NK.erklaerungAbgeben({ id: n.id, erklaerungId: e.id, antwort: "Trotzdem." })).refus.code)
+      .toBe("erklaerung_zurueckgezogen");
+  });
+
+  it("TÉMOIN : une question déjà répondue ne se retire pas", async () => {
+    setVerlaufAkteur(QM);
+    const { nichtkonformitaet: n } = await erfassen();
+    const { erklaerung: e } = await NK.erklaerungAnfordern({ id: n.id, maId: "ma-adel", name: "Adel Muster", frage: "Was?" });
+    setVerlaufAkteur(ADEL);
+    await NK.erklaerungAbgeben({ id: n.id, erklaerungId: e.id, antwort: "So war es." });
+    setVerlaufAkteur(QM);
+    expect((await NK.erklaerungZurueckziehen({ id: n.id, erklaerungId: e.id, grund: "Doch nicht." })).refus.code)
+      .toBe("schon_erklaert");
+  });
+});
+
 describe("SOURCE · le registre, l'écran du Mitarbeiter, le Verlauf", () => {
   const REG = readFileSync(new URL("../../../modules/audit/components/NkRegister.jsx", import.meta.url), "utf8");
   const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
   it("le geste, le panneau, l'écran monté, les libellés", () => {
-    expect(REG).toContain('data-anker="nk.geste.erklaerung"');
+    expect(REG).toContain('anker="nk.geste.erklaerung"');
     expect(REG).toContain('onPorte("erklaerungAnfordern"');
     expect(APP).toContain('{tab==="antr"&&<MaNkErklaerungen me={me} toast={toast} nurLesen={nurLesen}/>}');
     expect(AKTION_LABEL.nichtkonformitaet_erklaerung_angefordert).toBe("Erklärung angefordert");

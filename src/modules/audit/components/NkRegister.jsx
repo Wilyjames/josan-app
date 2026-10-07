@@ -374,9 +374,18 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
           {n.erklaerungen.map((e) => (
             <li key={e.id} className="nk-m" data-anker="nk.erklaerung" data-erklaerung={e.id}>
               <span><b>{e.name || e.maId}</b>{" · "}{e.frage}</span>
-              {e.antwortAm
-                ? <span className="nk-m-s nk-m-ok" data-anker="nk.erklaerung.antwort">{e.antwort}</span>
-                : <span className="nk-m-s" data-anker="nk.erklaerung.offen">{tt("Antwort ausstehend")}</span>}
+              {e.zurueckgezogenAm
+                ? <span className="nk-m-s" data-anker="nk.erklaerung.zurueckgezogen">
+                  {tt("Zurückgezogen")}{e.zurueckgezogenGrund ? " · " + e.zurueckgezogenGrund : ""}</span>
+                : e.antwortAm
+                  ? <span className="nk-m-s nk-m-ok" data-anker="nk.erklaerung.antwort">{e.antwort}</span>
+                  : <span className="nk-m-s" data-anker="nk.erklaerung.offen">{tt("Antwort ausstehend")}</span>}
+              {!geschlossen && !e.antwortAm && !e.zurueckgezogenAm
+                ? <Geste anker="nk.geste.erklaerung-zurueck" wort="Frage zurückziehen"
+                  titel={tt("Die Frage zurückziehen — mit Grund. Sie bleibt im Dossier, als zurückgezogen.")}
+                  bereich={NK_BEREICH.bearbeiten} drole={drole} schreibRechte={schreibRechte} busy={busy}
+                  onClick={() => onPanel({ geste: "erklaerung-zurueck", massnahmeId: e.id })} />
+                : null}
             </li>
           ))}
         </ul>
@@ -610,6 +619,20 @@ function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrechen, on
           </select>
         </Feld>
         <Feld label="Frage" anker="nk.panel.erklaerung-frage">
+          <textarea className="nk-inp" rows={2} value={eins} onChange={(e) => setEins(e.target.value)} />
+        </Feld>
+      </PanelRahmen>
+    );
+  }
+
+  if (geste === "erklaerung-zurueck") {
+    return (
+      <PanelRahmen anker="nk.panel.erklaerung-zurueck" titel="Frage zurückziehen" senden="Zurückziehen"
+        busy={busy} onAbbrechen={onAbbrechen}
+        kannSenden={!!eins.trim()}
+        grund="Ohne Grund: warum wird die Frage zurückgezogen?"
+        onSenden={() => onPorte("erklaerungZurueckziehen", { id, erklaerungId: massnahmeId, grund: eins })}>
+        <Feld label="Grund" anker="nk.panel.erklaerung-zurueck-grund">
           <textarea className="nk-inp" rows={2} value={eins} onChange={(e) => setEins(e.target.value)} />
         </Feld>
       </PanelRahmen>

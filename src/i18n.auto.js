@@ -2,6 +2,12 @@
 export default {
   "fr": {
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Diese Frage wurde zurückgezogen.": "Cette question a été retirée.",
+    "Ohne Grund: warum wird die Frage zurückgezogen?": "Sans motif : pourquoi la question est-elle retirée ?",
+    "Erklärungsfrage zurückgezogen": "Demande d'explication retirée",
+    "Frage zurückziehen": "Retirer la question",
+    "Die Frage zurückziehen — mit Grund. Sie bleibt im Dossier, als zurückgezogen.": "Retirer la question — avec un motif. Elle reste au dossier, marquée retirée.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Ohne Frage: wozu soll die Person Stellung nehmen?": "Sans question : sur quoi la personne doit-elle s'expliquer ?",
     "Ohne Person: wer soll seine Erklärung geben?": "Sans personne : qui doit donner son explication ?",
     "Diese Anfrage steht nicht in diesem Dossier.": "Cette demande ne figure pas dans ce dossier.",
@@ -12847,6 +12853,12 @@ export default {
   },
   "en": {
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Diese Frage wurde zurückgezogen.": "This question has been withdrawn.",
+    "Ohne Grund: warum wird die Frage zurückgezogen?": "No reason: why is the question being withdrawn?",
+    "Erklärungsfrage zurückgezogen": "Explanation request withdrawn",
+    "Frage zurückziehen": "Withdraw the question",
+    "Die Frage zurückziehen — mit Grund. Sie bleibt im Dossier, als zurückgezogen.": "Withdraw the question — with a reason. It stays in the file, marked as withdrawn.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Ohne Frage: wozu soll die Person Stellung nehmen?": "No question: what should the person explain?",
     "Ohne Person: wer soll seine Erklärung geben?": "No person: who should give their explanation?",
     "Diese Anfrage steht nicht in diesem Dossier.": "This request is not in this file.",
@@ -25671,6 +25683,12 @@ export default {
   },
   "tr": {
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Diese Frage wurde zurückgezogen.": "Bu soru geri çekildi.",
+    "Ohne Grund: warum wird die Frage zurückgezogen?": "Gerekçe yok: soru neden geri çekiliyor?",
+    "Erklärungsfrage zurückgezogen": "Açıklama talebi geri çekildi",
+    "Frage zurückziehen": "Soruyu geri çek",
+    "Die Frage zurückziehen — mit Grund. Sie bleibt im Dossier, als zurückgezogen.": "Soruyu gerekçesiyle geri çek. Dosyada geri çekilmiş olarak kalır.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Ohne Frage: wozu soll die Person Stellung nehmen?": "Soru yok: kişi neyi açıklamalı?",
     "Ohne Person: wer soll seine Erklärung geben?": "Kişi yok: açıklamayı kim yapmalı?",
     "Diese Anfrage steht nicht in diesem Dossier.": "Bu talep bu dosyada yok.",
@@ -38494,6 +38512,12 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Diese Frage wurde zurückgezogen.": "To pytanie zostało wycofane.",
+    "Ohne Grund: warum wird die Frage zurückgezogen?": "Bez powodu: dlaczego pytanie jest wycofywane?",
+    "Erklärungsfrage zurückgezogen": "Prośba o wyjaśnienie wycofana",
+    "Frage zurückziehen": "Wycofaj pytanie",
+    "Die Frage zurückziehen — mit Grund. Sie bleibt im Dossier, als zurückgezogen.": "Wycofaj pytanie — z powodem. Pozostaje w dossier jako wycofane.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Ohne Frage: wozu soll die Person Stellung nehmen?": "Brak pytania: do czego osoba ma się odnieść?",
     "Ohne Person: wer soll seine Erklärung geben?": "Brak osoby: kto ma złożyć wyjaśnienie?",
@@ -51324,6 +51348,12 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Diese Frage wurde zurückgezogen.": "Această întrebare a fost retrasă.",
+    "Ohne Grund: warum wird die Frage zurückgezogen?": "Fără motiv: de ce este retrasă întrebarea?",
+    "Erklärungsfrage zurückgezogen": "Cerere de explicație retrasă",
+    "Frage zurückziehen": "Retrage întrebarea",
+    "Die Frage zurückziehen — mit Grund. Sie bleibt im Dossier, als zurückgezogen.": "Retrage întrebarea — cu motiv. Rămâne în dosar, marcată ca retrasă.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Ohne Frage: wozu soll die Person Stellung nehmen?": "Fără întrebare: la ce să răspundă persoana?",
     "Ohne Person: wer soll seine Erklärung geben?": "Fără persoană: cine să dea explicația?",

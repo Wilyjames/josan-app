@@ -438,6 +438,11 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       "abwesenheit/AbwesenheitWaechter",   // rien à signaler → pas de bandeau
       "anschlaege/AushangWarnung",         // `if (!offen.length) return null`
       "anschlaege/MaAnschlaege",           // `if (an.liste.length === 0) return null`
+      // 07.10.2026 — la question qu'une analyse qualité pose au Mitarbeiter :
+      // sans question qui l'attend, rien à montrer. Il PEINT dès qu'une
+      // explication lui est demandée ; son banc le mesure
+      // (lib/audit/__tests__/nk-erklaerung-des-mitarbeiters).
+      "audit/MaNkErklaerungen",
       "bestaetigung/GanzeWocheLeiste",     // `if (!sammel && !neu) return null`
       "bestaetigung/SchichtBestaetigung",  // une Schicht qui ne compte pas
       // 29.09.2026 · F4 — `if (!dokument || !G) return null` : sans document

@@ -125,6 +125,8 @@ export const NK_REFUS = {
   nicht_angefragt: "Diese Frage ist an eine andere Person gerichtet.",
   ohne_erklaerung: "Ohne Text: die Erklärung muss geschrieben sein.",
   schon_erklaert: "Diese Frage ist bereits beantwortet.",
+  erklaerung_zurueckgezogen: "Diese Frage wurde zurückgezogen.",
+  ohne_rueckzugsgrund: "Ohne Grund: warum wird die Frage zurückgezogen?",
 };
 
 // ============================================================
@@ -159,6 +161,7 @@ export function darfErklaerungAbgeben(n, erklaerungId, person) {
   const e = liste(n && n.erklaerungen).find((x) => x && x.id === txt(erklaerungId));
   if (!e) return { ok: false, code: "erklaerung_unbekannt" };
   if (!gleichePerson(e, person)) return { ok: false, code: "nicht_angefragt" };
+  if (e.zurueckgezogenAm) return { ok: false, code: "erklaerung_zurueckgezogen" };
   if (e.antwortAm) return { ok: false, code: "schon_erklaert" };
   return { ok: true, code: null };
 }
@@ -170,7 +173,9 @@ export function erklaerungenFuer(alle, person) {
   const aus = [];
   for (const n of liste(alle)) {
     for (const e of liste(n && n.erklaerungen)) {
-      if (!e || !gleichePerson(e, person)) continue;
+      // Une question retirée ne l'attend plus : elle sort de sa vue, et reste
+      // dans le dossier avec son motif.
+      if (!e || !gleichePerson(e, person) || e.zurueckgezogenAm) continue;
       aus.push({ nkId: n.id, titel: txt(n.titel), erklaerungId: e.id, frage: e.frage,
         angefordertAm: e.angefordertAm, antwort: e.antwort || null, antwortAm: e.antwortAm || null });
     }
@@ -736,6 +741,35 @@ const _nkRoh = {
           text: anfrage.frage, ziel: { tab: "antr" },
         });
       } catch (err) { console.warn("[nichtkonformitaet] Erklärung", err); }
+    }
+    return r;
+  },
+
+  /** LE CHEMIN DE RETOUR D'UNE DEMANDE, avec son motif. Une question posée
+   *  par erreur, ou à la mauvaise personne, se retire tant qu'elle n'a pas
+   *  reçu sa réponse. Rien ne s'efface : la question reste au dossier, marquée
+   *  retirée, avec qui, quand et pourquoi ; la cloche partie chez la personne
+   *  est retirée. Une réponse déjà donnée est un fait daté, elle ne se retire
+   *  pas avec la question.
+   *  @rueckweg erklaerungAnfordern */
+  async erklaerungZurueckziehen({ id, erklaerungId, grund = "", von = null, drole = null, jetzt = null } = {}) {
+    if (!clean(grund)) return nkRefus("ohne_rueckzugsgrund");
+    const r = await aendern(id, von, drole, jetzt, (n, person, rolle, am) => {
+      const e = liste(n.erklaerungen).find((x) => x && x.id === txt(erklaerungId));
+      if (!e) return { refus: nkRefus("erklaerung_unbekannt").refus };
+      if (e.zurueckgezogenAm) return { refus: nkRefus("erklaerung_zurueckgezogen").refus };
+      if (e.antwortAm) return { refus: nkRefus("schon_erklaert").refus };
+      return {
+        neu: { ...n, erklaerungen: liste(n.erklaerungen).map((x) => (x.id === e.id
+          ? { ...x, zurueckgezogenAm: am, zurueckgezogenVon: person, zurueckgezogenGrund: clean(grund) } : x)) },
+        spur: { aktion: "nichtkonformitaet_erklaerung_zurueckgezogen", vorher: e.frage, nachher: null,
+          grund: clean(grund), details: { erklaerung: e.id } },
+        art: "erklaerung_zurueckgezogen", rolleDesAktes: rolle,
+      };
+    });
+    if (r && !r.refus) {
+      try { await notificationsRepository.zurueckziehen(`nk-erklaerung:${txt(erklaerungId)}`); }
+      catch (err) { console.warn("[nichtkonformitaet] Erklärung zurückziehen", err); }
     }
     return r;
   },
