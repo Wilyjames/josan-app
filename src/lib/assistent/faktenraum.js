@@ -1004,6 +1004,8 @@ export const FRAGEN = Object.freeze({
     parameter: ["datum", "uhrzeit", "ort", "funktion"],
     pflicht: ["datum", "jahr", "uhrzeit", "funktion"],
     quelle: "planungsAssistent.kandidatenBefund",
+    // La vue qui porte le droit, pour le relais entre profils (§7.3).
+    ansicht: "plan",
     darf: darfPlanen,
   }),
   [FRAGE.LN_VORBEREITEN]: Object.freeze({
@@ -1012,6 +1014,7 @@ export const FRAGEN = Object.freeze({
     parameter: ["kw", "kunde", "baustelle", "jahr"],
     pflicht: ["kw", "baustelle", "jahr"],
     quelle: "ln/dossier.lnWarteschlange",
+    ansicht: "ln",
     darf: darfLn,
   }),
   [FRAGE.WAS_FEHLT]: Object.freeze({
@@ -1020,6 +1023,9 @@ export const FRAGEN = Object.freeze({
     parameter: [],
     pflicht: [],
     quelle: "sakra-mappe.sakraMappe",
+    // Les onglets du Mitarbeiter ne sont pas des vues du menu : aucune vue,
+    // donc aucun relais possible, et c est DIT au lieu d etre devine.
+    ansicht: null,
     darf: darfSchicht,
   }),
   [FRAGE.ABWEICHUNGEN]: Object.freeze({
@@ -1030,6 +1036,7 @@ export const FRAGEN = Object.freeze({
     // porte sur toute la maison, ce qui est la question la plus fréquente.
     pflicht: [],
     quelle: "audit/nichtkonformitaeten.nkSichtbarFuer",
+    ansicht: "abweichungen",
     darf: darfAbweichungen,
   }),
   [FRAGE.TAGESLAGE]: Object.freeze({
@@ -1038,9 +1045,18 @@ export const FRAGEN = Object.freeze({
     parameter: ["datum"],
     pflicht: ["datum", "jahr"],
     quelle: "woche.weekEinsaetze",
+    ansicht: "plan",
     darf: darfPlanLesen,
   }),
 });
+
+/** La vue du menu que cette question vise, ou `null` (le Mitarbeiter a des
+ *  onglets, pas des vues). C'est elle qui dit QUI peut, par `roles.js`, et
+ *  c'est par elle que le relais entre profils trouve son porteur. */
+export const ansichtFuerFrage = (id) => {
+  const d = FRAGEN[String(id || "")];
+  return d && d.ansicht ? d.ansicht : null;
+};
 
 /**
  *  LA QUESTION POSÉE, DU TEXTE À LA RÉPONSE CALCULÉE.

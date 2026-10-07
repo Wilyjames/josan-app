@@ -27,7 +27,10 @@
 // ============================================================
 import { useEffect, useRef, useState } from "react";
 import { tt, ttFor } from "../../../i18n.js";
-import { frageStellen, frageSchluessel, FRAGEN } from "../../../lib/assistent/faktenraum.js";
+import { frageStellen, frageSchluessel, FRAGEN, ansichtFuerFrage } from "../../../lib/assistent/faktenraum.js";
+// SMART §7.3 (07.10.2026) — le relais entre profils, et le livre qui l'envoie.
+import { relaisVorschlagen, relaisAlsAuftrag, istRelaisAntwort } from "../../../lib/assistent/staffelstab.js";
+import { auftragAusfuehren } from "../../../lib/assistent/auftragLauf.js";
 import { formulieren } from "../../../lib/assistent/formulierung.js";
 import { gesteAusfuehren } from "../../../lib/assistent/geste.js";
 // LOT F et LOT M (02.10.2026, clause 340) — la liste des travaux et le retour
@@ -175,7 +178,8 @@ function VerstandenLeiste({ eintrag, onKorrektur }) {
 }
 
 /** Une réponse entière, à l'anatomie du concept. */
-function Antwort({ eintrag, sprache, laeuft, spricht, kannLesen, onLesen, onVorschlag, onGeste, onKorrektur }) {
+function Antwort({ eintrag, sprache, laeuft, spricht, kannLesen, onLesen, onVorschlag, onGeste, onKorrektur,
+  relais = null, onRelais = null }) {
   const { f } = eintrag;
   const g = gliedern(f);
   const anker = f.art === "refus" ? "assistent.refus" : f.art === "praezisierung" ? "assistent.praezisierung" : "assistent.antwort";
@@ -231,6 +235,27 @@ function Antwort({ eintrag, sprache, laeuft, spricht, kannLesen, onLesen, onVors
           </div>
         </div>
       ) : null}
+      {/* SMART §7.3 — LE RELAIS. Un refus de droit nomme qui peut, et offre de
+          lui passer la question. Sans porteur, aucun bouton : on dit que
+          personne ne peut, au lieu d'envoyer dans le vide. */}
+      {relais ? (
+        <div className="ja-relais" data-anker="assistent.relais">
+          <p className="ja-relais-t">{tt(relais.text)}</p>
+          {relais.an.length ? (
+            <>
+              <p className="ja-quelle" data-anker="assistent.relais-an">
+                {tt("Zuständig")}: {relais.anLabel.join(", ")}
+              </p>
+              {typeof onRelais === "function" ? (
+                <button type="button" className="ja-btn" data-anker="assistent.relais-ja"
+                  disabled={laeuft} onClick={() => onRelais(eintrag, relais)}>
+                  {tt("Ja, fragen")}
+                </button>
+              ) : null}
+            </>
+          ) : null}
+        </div>
+      ) : null}
       {f.gesten && f.gesten.length ? (
         <div className="ja-gesten" data-anker="assistent.gesten">
           {f.gesten.map((x, i) => (
@@ -255,6 +280,10 @@ export default function AssistentFrage({
   beispiele = null, startText = "",
   // L'écran entier (« Josan-Assistent ») : en-tête, fil, favoris, historique.
   gross = false,
+  // SMART §7.3 — les notifications de l'hôte. Josan n'en lit AUCUNE de
+  // lui-même : il affiche celles que l'hôte lui donne, et seulement les
+  // réponses d'un relais qu'il reconnaît par leur type et leur référence.
+  meldungen = null,
   // Pour le banc : un stockage et une heure injectés.
   speicher = undefined, jetzt = undefined,
 }) {
@@ -349,6 +378,38 @@ export default function AssistentFrage({
     diktatStarten();
   };
   const erlauben = () => { setZustimmung(false); if (dikatErlauben(sp, true)) diktatStarten(); };
+
+  // SMART §7.3 — LE RELAIS ENTRE PROFILS. Un refus de DROIT n'est plus un mur :
+  // Josan nomme qui peut, et propose de lui passer la question avec ce qu'il a
+  // déjà réuni. Rien ne part avant le clic, et le départ passe par le livre des
+  // ordres, donc avec son compte rendu et sa trace.
+  const relaisAntworten = (Array.isArray(meldungen) ? meldungen : []).filter(istRelaisAntwort);
+
+  const relaisFuer = (eintrag) => {
+    const e = eintrag && eintrag.e;
+    if (!e || !e.refus) return null;
+    return relaisVorschlagen(null, {
+      profil: kontext && kontext.drole,
+      refus: e.refus,
+      ansicht: ansichtFuerFrage(e.frage),
+      frage: eintrag.text,
+      fakten: Array.isArray(e.verstanden) ? e.verstanden.map((x) => `${x.feld}: ${x.text}`) : [],
+    });
+  };
+
+  const relaisSenden = async (eintrag, v) => {
+    if (laeuft || !v || !v.meldung) return;
+    setLaeuft(true);
+    try {
+      const auftrag = relaisAlsAuftrag(v);
+      const r = await auftragAusfuehren(auftrag, {
+        akteur: kontext && kontext.person ? { name: kontext.person.name, rolle: kontext.drole || null } : null,
+        tueren, speicher: sp, frage: eintrag.text,
+      });
+      setErgebnis({ ok: r.ok, art: "relais", refus: r.ok ? null : (r.refus || null), bericht: r.bericht });
+      if (gross) setAuftraege(auftraegeLesen(sp));
+    } finally { setLaeuft(false); }
+  };
 
   const ausfuehren = async (eintrag, g) => {
     if (laeuft) return;
@@ -482,6 +543,21 @@ export default function AssistentFrage({
               </p>
             </div>
           ) : null}
+          {/* SMART §7.3 — LA RÉPONSE QUI REVIENT. Une question passée à une
+              autre stelle revient ici, dans le fil de celui qui l'a posée, et
+              pas dans une notification de plus que personne ne relie à rien.
+              L'hôte passe ses notifications ; sans elles, rien ne s'affiche,
+              et surtout rien ne s'invente. */}
+          {relaisAntworten.length ? (
+            <div className="ja-relais-zurueck" data-anker="assistent.relais-antwort">
+              {relaisAntworten.map((m, i) => (
+                <p key={m.id || i} className="ja-relais-zeile">
+                  <span className="ja-quelle">{tt("Antwort")}{m.vonLabel ? ` · ${m.vonLabel}` : ""}</span>
+                  {" "}{m.text}
+                </p>
+              ))}
+            </div>
+          ) : null}
           {faden.map((x, i) => (
             <div key={x.id} className="ja-wechsel">
               {gross && x.briefing ? (
@@ -499,7 +575,8 @@ export default function AssistentFrage({
               ) : null}
               <Antwort eintrag={x} sprache={sprache} laeuft={laeuft} kannLesen={kannLesen}
                 spricht={spricht === x.id} onLesen={() => lesen(x)} onVorschlag={vorschlag} onGeste={ausfuehren}
-                onKorrektur={(neu) => stellen(neu)} />
+                onKorrektur={(neu) => stellen(neu)}
+                relais={relaisFuer(x)} onRelais={relaisSenden} />
               {/* LOT M — le retour se pose sous une REPONSE, jamais sous un
                   refus ni sous une question de precision : on ne demande pas
                   si une porte fermee a ete utile. L indicateur ne parait que

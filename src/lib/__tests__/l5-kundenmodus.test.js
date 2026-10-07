@@ -334,7 +334,9 @@ describe("UNITÉ · kundenModusSchreiben — la règle du mode d'abord, la porte
 describe("UNITÉ · six langues — aucune phrase du mode client ne reste en allemand", () => {
   const LANGS = ["fr", "en", "tr", "pl", "ro"];
   const quelle = fs.readFileSync(fileURLToPath(new URL("../../components/KundenModus.jsx", import.meta.url)), "utf8");
-  const ausJsx = [...quelle.matchAll(/(?<![A-Za-z_])tt\("((?:[^"\\]|\\.)*)"\)/g)].map((m) => m[1]);
+  // 07.10.2026 · clause 393 : la sortie et le verrou parlent la langue de la
+  // Sakra par `ttGeraet` ; le balayage les lit aussi.
+  const ausJsx = [...quelle.matchAll(/(?<![A-Za-z_])(?:tt|ttGeraet)\("((?:[^"\\]|\\.)*)"\)/g)].map((m) => m[1]);
   const alle = () => [...new Set([
     ...ausJsx,
     ...["kein_kundenfeld", "kundenmodus_anderes_dokument", "kundenmodus_nur_kundenzone",
@@ -546,6 +548,27 @@ describe("RENDU · KundenModus — le document, la zone du client, et rien d'aut
       gastgeberPruefen: () => ({ ok: true }), onAbmelden: () => {}, onVerlassen: () => {},
     };
   };
+
+  // 07.10.2026 · CLAUSE 393 — « Allemand d'office » (décision de Wilfrid).
+  it("clause 393 : téléphone en turc, le client lit l'allemand ; la sortie reste dans la langue de la Sakra", async () => {
+    const I = await import("../../i18n.js");
+    I.uebersetzungenEinmischen(AUTO);
+    I.setActiveLang("tr");
+    try {
+      const trName = I.tt("Ihr Name");
+      expect(trName, "TÉMOIN : le turc est bien actif sur l'appareil").not.toBe("Ihr Name");
+      const html = await peins(props());
+      expect(html).toContain('lang="de"');
+      expect(html).toContain(">Ihr Name<");
+      expect(html).not.toContain(trName);
+      expect(html).toContain(">Korrektur anfordern<");
+      const mod = await import("../../components/KundenModus.jsx");
+      expect(mod.KUNDEN_SPRACHE).toBe("de");
+      const aus = renderToStaticMarkup(createElement(mod.KundenModusAusgang, { gastgeber: "Berta Muster" }));
+      expect(aus, "la sortie est le geste de la Sakra : sa langue").toContain(I.tt("Kundenmodus beenden"));
+      expect(I.tt("Kundenmodus beenden")).not.toBe("Kundenmodus beenden");
+    } finally { I.setActiveLang("de"); }
+  });
 
   it("le voile porte le document présenté, l'appareil de l'hôte, le nom en Blockschrift (consigne, décision 31) et les champs du modèle", async () => {
     const html = await peins(props());

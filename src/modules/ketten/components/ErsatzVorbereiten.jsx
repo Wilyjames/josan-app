@@ -39,6 +39,7 @@
 // ============================================================
 import { tt } from "../../../i18n.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
+import { OHNE_TUER } from "../../../lib/ketten/kette.js";
 // `KETTEN_SCHRITT_ANKER` n'est PAS importé ici, et c'est voulu : le juge du
 // registre des écrans lit les SOURCES et ne sait pas interpoler une constante.
 // L'ancre d'étape se pose donc en LITTÉRAL (`"kette.schritt-" + s.code`), et
@@ -205,7 +206,11 @@ export default function ErsatzVorbereiten({
                 </div>
                 {!!s.zielTor && (
                   <div className="kf-item-g">
-                    {tt(SCHIRM_WORT.zielTor)}: {s.zielTor}
+                    {/* 07.10.2026 · clause 385 — LA PORTE QUI MANQUE SE DIT :
+                        traduite et marquée, jamais confondue avec une porte. */}
+                    {tt(SCHIRM_WORT.zielTor)}: {s.zielTor === OHNE_TUER
+                      ? <span className="kf-chip orange" data-anker="kette.ohne-tuer">{tt(OHNE_TUER)}</span>
+                      : s.zielTor}
                     {/* 02.10.2026 · le NOM du profil, pas son code (« unterkunft »
                         s affichait tel quel), et chacun des porteurs. */}
                     {s.traeger ? " · " + tt(SCHIRM_WORT.traeger) + ": "

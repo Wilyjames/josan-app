@@ -59,7 +59,7 @@ export const AUFNAHME_KETTE = ketteDefinition({
     // la prévisualisation le dit AVANT le oui (`zielUnumkehrbar`).
     aufgabe(4, "konto_einladen", "master", "admin-accounts (darfMitarbeiterEinladen)",
       BEDINGUNG_AUFNAHME.konto_eingeladen,
-      { zielUnumkehrbar: "Eine verschickte Einladung lässt sich nicht zurückholen; sie läuft ab oder wird ersetzt." }),
+      { zielUnumkehrbar: "kette.unumkehrbar.einladung" }),
     aufgabe(5, "planbar_pruefen", "einsatzleiter", "modules/verwaltung/logic.js#maPlanbar",
       BEDINGUNG_AUFNAHME.planbar),
   ],

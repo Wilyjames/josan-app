@@ -98,6 +98,10 @@ import UnterkunftParameterEditor from "./UnterkunftParameterEditor.jsx";
 import { kundeFuerBaustelle } from "../../../lib/erfahrung/lesen.js";
 // `berlinZeit` sert a la banniere du tour automatique (clause 322).
 import { heuteIso, berlinDatum, berlinZeit } from "../../../lib/dates.js";
+// SMART lot I (07.10.2026) — « chaque chiffre a une histoire ». La provenance
+// ne recalcule rien : elle lit le compte rendu du tour que cet écran affiche.
+import Herkunft from "../../smart/components/Herkunft.jsx";
+import { herkunftVon, HERKUNFT_ART } from "../../../lib/smart/herkunft.js";
 
 // ------------------------------------------------------------
 //  01.10.2026 · CLAUSE 307 — UN JOUR SE MONTRE AU FORMAT DE LA MAISON.
@@ -494,6 +498,14 @@ export default function UnterkunftEntscheidung({
                 .join(" · ")}
             </span>
           )}
+          {/* SMART lot I — « Warum ? » SUR SON SEUL HÔTE HONNÊTE.
+              La provenance de ce chiffre LIT ce compte rendu, le même objet
+              que les lignes au-dessus affichent : la cause montrée ici est
+              celle que l'écran montre là, au caractère près. La fenêtre du
+              Wochenplan a refusé de l'accrocher à son bandeau
+              « Unterkunft-Fälle », qui compte autre chose (des personnes sans
+              lit) : une explication posée là aurait démenti son chiffre. */}
+          <Herkunft herkunft={herkunftVon(HERKUNFT_ART.UNTERKUNFT_PRUEFUNG, { lauf: letzterLauf })} />
         </div>
       )}
       {/* LES PARAMÈTRES DE LA CLAUSE 224, ET LEUR MARQUE. Tant que JOSAN n'a

@@ -7740,3 +7740,33 @@ Réponses de Wilfrid du 07.10.2026 aux quatre questions posées sur la clause 37
    reprend les autres plus tard ; et le statut HTTP enfin préservé, avec un
    motif en un mot (`versand_limit`, `konto_besteht`), pour que l'écran puisse
    conseiller d'attendre au lieu de dire « réessaie ». (n°463, 4bfee6da.)]
+
+« ai je wquelquechose a decider? » puis, sur les trois points rendus (le magasin du Wörterbuch et sa migration, les cinq branches hotfix, le moment de la bascule) : « 1- fait les migrations toi meme. 2) decide et fais toi meme . 3.) fais selon ton vorschlag »
+
+[→ (392) LES MIGRATIONS SE FONT PAR CETTE FENÊTRE (LE MAGASIN DU WÖRTERBUCH ET
+   SA PORTE SQL, STAGING PUIS PRODUCTION) ; LES CINQ BRANCHES HOTFIX DÉPASSÉES
+   SE JUGENT ET SE SUPPRIMENT PAR CETTE FENÊTRE ; LA BASCULE SUIT LA
+   PROPOSITION : UNE BASCULE INTERMÉDIAIRE DU SOCLE DÈS QUE CELLE DE LA FENÊTRE
+   RESPONSIVE EST POSÉE, PUIS LA FINALE QUAND TOUT EST POSÉ. Reçu le 07.10.2026
+   vers 04h20. La règle « prod à Wilfrid » est levée pour ces migrations-ci,
+   par cet ordre ; chaque migration se joue sur le staging d'abord, se juge par
+   le schéma et non par le registre, et s'écrit au registre des migrations.]
+
+Quatre réponses de Wilfrid, données le 07.10.2026 dans la fenêtre « Reprise déploiement » (boîte de question, choix mot pour mot, relayées à la fenêtre qui tient le registre) : langue du mode client « Allemand d'office » ; zone « Unterschrift Kontrolleur » de la Baustellenkontrolle « Laisser ouvert à tous » ; oui collectif des Ketten (§16) « Un oui par étape » ; Zuordnung des fonctions dans les Stammdaten « je ne sais pas ».
+
+[→ (393) LE MODE CLIENT PASSE EN ALLEMAND DÈS QU'IL S'OUVRE ET REVIENT À LA
+   LANGUE DE LA SAKRA À LA SORTIE ; LA ZONE « UNTERSCHRIFT KONTROLLEUR » RESTE
+   OUVERTE À TOUS ; LES KETTEN GARDENT UN OUI PAR ÉTAPE (SAMMEL_JA_ERLAUBT
+   RESTE FAUX) ; LA ZUORDNUNG DES FONCTIONS DANS LES STAMMDATEN SE VÉRIFIE PAR
+   LA MESURE, APP NORMALE CONTRE DÉMO. Reçu le 07.10.2026 vers 05h. Exécution :
+   fenêtre Reprise, branche smart-ketten-hosts, KundenModus.jsx en commit
+   séparé pour la langue.]
+
+« ne me laisse ocune commande corrige tt toi mm et deploie » « j suis connecter »
+
+[→ (394) AUCUNE COMMANDE N'EST LAISSÉE À WILFRID : CETTE FENÊTRE CORRIGE TOUT
+   ELLE-MÊME ET DÉPLOIE. WILFRID EST CONNECTÉ ET APPROUVE D'UN CLIC CE QUI DOIT
+   L'ÊTRE. Reçu le 07.10.2026 vers 05h20. Exécuté dans la foulée : la migration
+   du Wörterbuch en production (POSEE, prouvée par le schéma) et la suppression
+   des cinq branches hotfix jugées ; les dossiers vides de leurs anciens
+   worktrees restent sur le disque, leur effacement a été décliné.]

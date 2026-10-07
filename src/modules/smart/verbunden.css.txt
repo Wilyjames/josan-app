@@ -1,7 +1,7 @@
 /* ============================================================
    SMART · LOT E, PARTIE 1 — LES CLASSES DU VOLET « VERBUNDEN ».
 
-   POURQUOI UN `.css.txt` ET PAS `styles.js`. `src/styles.js` est un GABARIT
+   POURQUOI UN '.css.txt' ET PAS 'styles.js'. 'src/styles.js' est un GABARIT
    de chaîne JavaScript : un accent grave y est interdit, et trois fenêtres y
    écrivent en même temps cette nuit. La fenêtre qui monte le volet y versera
    ce bloc elle-même, d'un seul geste, quand elle posera l'hôte — c'est elle

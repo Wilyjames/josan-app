@@ -43,12 +43,14 @@ import { urlaubsAnspruchStandard } from "../../../lib/vertrag.js";
 // porte déjà la complétude de ses papiers. Le CALCUL est pur et vit dans
 // `lib/pflichten/` ; ce composant ne fait que le montrer.
 import PflichtenDeckung from "../../pflichten/components/PflichtenDeckung.jsx";
+import AufgabenKetteBlock from "../../ketten/components/AufgabenKetteBlock.jsx";
+import { KETTE_AUFNAHME, aufnahmeLage } from "../../../lib/ketten/aufnahme.js";
 import { funktionsKuerzel, funktionsCode, FUNKTIONS_KATALOG } from "../../../lib/funktionen.js";
 import {
   DOKUMENT_KATEGORIEN, KOSTEN_KATEGORIEN, KOSTEN_VERTEILUNG,
   kategorieLabel, kostenKategorieLabel, verteilungLabel, statusInfo,
   dokumenteVon, nichtPlanbar, laeuftAbListe, funktionenVon,
-  dokumentPruefung, PRUEF_LABEL, istVoraussetzung, dokumentRegel, sperrGruendeText,
+  dokumentPruefung, PRUEF_LABEL, istVoraussetzung, dokumentRegel, sperrGruendeText, maPlanbar,
   // 11.09.2026 — le blocage est PRO FUNKTION : les fonctions qu'un type
   // conditionne, et la pastille du radar (qui NOMME ce qui est ferme).
   voraussetzungsFunktionen, sperrChipText, funktionsLage,
@@ -820,6 +822,17 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRue
     (vw.maDokumente || []).filter((d) => d && d.mitarbeiterId === maId && !d.deletedAt),
     vw.dokumentTypen, fn, new Date(), einstellungen),
   [vw.maDokumente, vw.dokumentTypen, maId, fn, einstellungen]);
+  // 07.10.2026 · clause 385, chaîne « Aufnahme » — la MÊME question que la
+  // porte de planification, posée pour toutes ses fonctions à la fois
+  // (`maPlanbar`). La chaîne ne s'offre qu'à une personne qui n'est pas
+  // planifiable : c'est là qu'une entrée reste à mener. Les motifs se disent
+  // par `sperrGruendeText`, la phrase de la cellule du Wochenplan.
+  const aufnahme = useMemo(() => {
+    if (!Array.isArray(vw.maDokumente) || !Array.isArray(vw.dokumentTypen)) return aufnahmeLage({});
+    const p = maPlanbar(vw.maDokumente.filter((d) => d && d.mitarbeiterId === maId && !d.deletedAt),
+      vw.dokumentTypen, fn, new Date(), einstellungen);
+    return { ...aufnahmeLage({ planbar: p }), gruendeText: p.gruende.length ? sperrGruendeText(p.gruende) : "" };
+  }, [vw.maDokumente, vw.dokumentTypen, maId, fn, einstellungen]);
   // ============================================================
   //  01.10.2026 · S1 (Wortlaut 274) — LES SOURCES DE LA LECTURE DE COUVERTURE.
   //
@@ -1032,6 +1045,15 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRue
               </div>
               {!f.planbar && <div className="kf-item-g">🔒 {sperrGruendeText(f.gruende)}</div>}
             </div>))}
+        </div>
+      )}
+
+      {/* 07.10.2026 · clause 385 — LA CHAÎNE D'ENTRÉE. Le bouton n'écrit rien :
+          il montre ce qui bloque, puis les étapes, chacune avec SON oui. */}
+      {aufnahme.gelesen && !aufnahme.planbar && !!maId && (
+        <div data-anker="verwaltung.aufnahme-schirm" style={{ marginBottom: 10 }}>
+          <AufgabenKetteBlock code={KETTE_AUFNAHME} kontext={{ maId, name: clean(ma.name) }}
+            lage={aufnahme} drole={rolle || null} toast={toast} />
         </div>
       )}
 

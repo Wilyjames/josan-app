@@ -28,6 +28,10 @@ export default function ErsatzKetteHost({
   kontext, woche = null, befund = null, drole = null, von = null,
   // 02.10.2026 · la MÊME porte sert la fin de chantier : seul le code change.
   ketteCode = KETTE_ABWESENHEIT, titel = null,
+  // 07.10.2026 · clause 385 : le geste qui ouvre le dossier d une chaîne à
+  // tâches se nomme selon la chaîne (« Aufnahme starten »…). Défaut : celui
+  // de la fin de chantier, inchangé.
+  oeffnenLabel = "Abschluss vorbereiten",
   darfEingeplant = null, onWoche = null, onSchliessen = null, toast = null,
 }) {
   const [vorschau, setVorschau] = useState(null);
@@ -93,7 +97,7 @@ export default function ErsatzKetteHost({
       {ende && !kette && (
         <div className="kf-item" data-anker="kette.dossier-oeffnen">
           <button type="button" className="btn-prim" onClick={async () => nachGeste(await kettenRepository.vorbereiten({
-            kette: ketteCode, kontext, von, drole }))}>{tt("Abschluss vorbereiten")}</button>
+            kette: ketteCode, kontext, von, drole }))}>{tt(oeffnenLabel)}</button>
         </div>)}
       <ErsatzVorbereiten titel={titel}
         kontext={kette ? kette.kontext : kontext} vorschau={vorschau} kandidaten={kandidaten}

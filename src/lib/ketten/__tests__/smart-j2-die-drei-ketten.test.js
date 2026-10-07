@@ -20,6 +20,7 @@ import { ausfuehrungsSchluessel, istOhneTuer, OHNE_TUER } from "../kette.js";
 import { NEUER_AUFTRAG_KETTE, KETTE_NEUER_AUFTRAG, neuerAuftragLage, LAGE_STAND } from "../neuerAuftrag.js";
 import { AUFNAHME_KETTE, KETTE_AUFNAHME, aufnahmeLage } from "../aufnahme.js";
 import { AUDIT_PROBE_KETTE, KETTE_AUDIT_PROBE, auditProbeLage } from "../auditProbe.js";
+import { UNUMKEHRBAR_WORT } from "../../../modules/ketten/wortlaut.js";
 import { maPlanbar } from "../../../modules/verwaltung/logic.js";
 import { auditProbe } from "../../audit/probe.js";
 
@@ -76,7 +77,10 @@ describe("J2 · UNIT — les définitions", () => {
   });
 
   it("l'invitation dit AVANT le oui qu'elle ne se reprend pas", () => {
-    expect(AUFNAHME_KETTE.schritte.find((s) => s.code === "konto_einladen").zielUnumkehrbar).toMatch(/Einladung/);
+    // 07.10.2026 : un CODE de la table des mots (UNUMKEHRBAR_WORT), que l écran traduit.
+    const code = AUFNAHME_KETTE.schritte.find((s) => s.code === "konto_einladen").zielUnumkehrbar;
+    expect(code).toBe("kette.unumkehrbar.einladung");
+    expect(UNUMKEHRBAR_WORT[code]).toMatch(/Einladung/);
   });
 });
 

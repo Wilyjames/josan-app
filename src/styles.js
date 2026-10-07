@@ -17265,6 +17265,16 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
  .lage-dim-liste{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
 }
 /* ---- fin SMART v2 - LOT B ---- */
+/* ---- SMART v2 - LOT F : le tiroir du dossier de decision, pose sur l ecran courant ---- */
+.jd-tiroir{position:fixed;top:0;right:0;bottom:0;z-index:60;width:min(560px,100%);
+ display:flex;flex-direction:column;gap:var(--sp-3);padding:var(--sp-3);overflow:auto;
+ background:var(--flaeche);border-left:1px solid var(--linie);box-shadow:var(--sh-2);color:var(--tinte)}
+.jd-tiroir-kopf{display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);
+ font-size:var(--t-text);font-weight:var(--fw-stark)}
+@media (max-width:430px){
+ .jd-tiroir{width:100%;padding-bottom:calc(var(--mobbar-raum) + var(--sp-3))}
+}
+/* ---- fin SMART v2 - LOT F ---- */
 /* ---- SMART v2 - LOT C, le catalogue (fenetre Taches manquantes), colle depuis src/modules/smart/katalog.css.txt ---- */
 /* ============================================================
    SMART lot C — les classes kat-* de l'écran « Was kann ich dich fragen ? ».
@@ -17506,6 +17516,9 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 }
 /* 07.10.2026 : la classe que le volet ecrit et que sa feuille ne portait pas. */
 .vb-stand-text{font-size:var(--t-klein);color:var(--tx-muted);overflow-wrap:break-word}
+/* 07.10.2026 : le bouton « Verbunden » d une ligne de la table MITARBEITER (App.jsx). */
+.edp-verbunden{min-height:var(--tap);padding:0 var(--sp-2);border:1px solid var(--linie);border-radius:var(--r-voll);
+ background:var(--flaeche);color:var(--tinte);font-size:var(--t-mikro);font-weight:var(--fw-stark);cursor:pointer}
 /* ---- fin LOT E, Verbunden ---- */
 /* ---- SMART v2 - LOT H2, la boucle fermee (fenetre Reprise), colle depuis src/modules/smart/bilanz.css.txt ---- */
 /* ============================================================
@@ -17574,6 +17587,185 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
   .ja-vst-edit{flex:1 1 100%}
 }
 /* ---- fin LOT C2, la ligne Verstanden ---- */
+/* ---- SMART v2 - LOT F, le dossier de decision (fenetre WhatsApp), colle depuis src/modules/smart/dossier.css.txt ---- */
+/* ============================================================
+   SMART · LOT F — LES CLASSES DE LA PAGE DU DOSSIER (§8).
+
+   POURQUOI UN '.css.txt' ET PAS 'styles.js' : ce dernier est un GABARIT de
+   chaîne JavaScript, où l'accent grave est interdit, et plusieurs fenêtres y
+   écrivent en même temps. La fenêtre qui tient le style y verse ce bloc d'un
+   seul geste (clause 387). Ce fichier est la matière, pas la pose.
+
+   AUCUNE COULEUR EN DUR : tout vient des variables du thème. Une couleur
+   écrite ici serait fausse en mode sombre, et personne ne le verrait avant la
+   première capture.
+
+   CE QUI DOIT SE VOIR SANS LIRE : une section non lue est grise et porte sa
+   phrase, elle n'est jamais cachée ; une étape remplie, ouverte ou non
+   observée se distingue à l'œil, parce que « non observée » n'est pas
+   « non remplie ».
+   ============================================================ */
+
+.ds { display: flex; flex-direction: column; gap: 10px; }
+
+/* ---- la tête : le fait, et son urgence ---- */
+.ds-head {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line); border-left-width: 4px;
+  border-radius: 10px; background: var(--card);
+}
+.ds-head-text { flex: 1 1 auto; min-width: 0; }
+.ds-ic { flex: 0 0 auto; font-size: 18px; line-height: 1.2; }
+.ds-satz { font-weight: 800; overflow-wrap: break-word; }
+.ds-ursache { margin-top: 2px; font-size: 12px; color: var(--muted); overflow-wrap: break-word; }
+.ds-stand { flex: 0 0 auto; font-size: 11px; color: var(--muted); white-space: nowrap; }
+
+/* L'urgence vient de la file ('schwere') et ne se réinvente pas ici. */
+.ds-rot { border-left-color: var(--rot, var(--line)); }
+.ds-orange { border-left-color: var(--orange, var(--line)); }
+.ds-info { border-left-color: var(--line); }
+
+/* ---- les jetons : un état ou un nom, jamais une phrase ---- */
+.ds-marken { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; align-items: center; }
+.ds-dim {
+  font-size: 10px; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px;
+}
+.ds-zahl { font-variant-numeric: tabular-nums; font-weight: 800; }
+.ds-name { font-size: 12px; color: var(--muted); overflow-wrap: break-word; }
+.ds-stumm { font-size: 11px; font-style: italic; color: var(--muted); }
+.ds-ok { font-size: 11px; font-weight: 700; }
+.ds-offen { font-size: 11px; font-weight: 700; color: var(--muted); }
+
+/* ---- les sections repliables ---- */
+.ds-teil { border: 1px solid var(--line); border-radius: 10px; background: var(--card); overflow: hidden; }
+.ds-kopf {
+  display: flex; align-items: center; width: 100%; min-height: 44px;
+  padding: 8px 12px; background: none; border: 0; cursor: pointer;
+  text-align: left; color: var(--text); font: inherit;
+}
+.ds-kopf:hover { background: var(--line-soft); }
+.ds-titel { font-weight: 700; }
+.ds-inhalt { padding: 0 12px 12px; }
+.ds-leer-teil { opacity: .8; }
+
+/* ---- une source non lue : grise, mais JAMAIS cachée ---- */
+.ds-ungelesen { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; }
+.ds-ungelesen-wort { font-size: 11px; font-style: italic; color: var(--muted); }
+.ds-grund { font-size: 12px; color: var(--muted); overflow-wrap: break-word; }
+
+/* ---- les listes ---- */
+.ds-liste { list-style: none; margin: 0; padding: 0; }
+.ds-zeile {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 6px 0; border-top: 1px solid var(--line-soft);
+}
+.ds-zeile:first-child { border-top: 0; }
+.ds-text { flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; }
+.ds-zeit { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.ds-geh {
+  flex: 0 0 auto; min-height: 32px; padding: 4px 10px;
+  border: 1px solid var(--line); border-radius: 8px;
+  background: var(--card); color: var(--text); font: inherit; font-size: 12px; cursor: pointer;
+}
+.ds-geh:hover { background: var(--line-soft); }
+
+/* ---- les conséquences, groupées par dimension ---- */
+.ds-folge-gruppe { padding: 6px 0; }
+.ds-folge-dim {
+  font-size: 10px; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 2px;
+}
+
+/* ---- la chaîne ---- */
+.ds-kette-kopf { display: flex; gap: 8px; align-items: center; padding: 4px 0 8px; flex-wrap: wrap; }
+.ds-kette-stand { font-size: 11px; color: var(--muted); }
+.ds-schritt { font-size: 11px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
+.ds-schritt-erledigt { font-weight: 700; }
+.ds-schritt-offen { color: var(--muted); }
+
+/* ---- la clôture : une condition, pas un bouton ---- */
+.ds-abschluss { padding: 6px 0; overflow-wrap: break-word; }
+.ds-hinweis { font-size: 12px; font-style: italic; color: var(--muted); padding-top: 4px; }
+.ds-leer { padding: 6px 0; font-size: 12px; color: var(--muted); }
+
+/* ---- les paires clé/valeur de l'origine ---- */
+.ds-paare { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 6px 0 0; }
+.ds-paare dt { font-size: 12px; color: var(--muted); }
+.ds-paare dd { margin: 0; overflow-wrap: break-word; min-width: 0; }
+
+@media (max-width: 480px) {
+  .ds-dim { display: none; }
+  .ds-paare { grid-template-columns: 1fr; gap: 0 0; }
+  .ds-paare dt { margin-top: 6px; }
+  .ds-head { padding: 10px; }
+  .ds-stand { display: none; }
+}
+/* ---- fin LOT F, le dossier de decision (fenetre WhatsApp) ---- */
+
+/* ---- SMART v2 - LOT I, la Herkunft (fenetre Taches manquantes), colle depuis src/modules/smart/herkunft.css.txt ---- */
+/* ============================================================
+   SMART lot I — le volet « Warum ? » de la provenance d'un chiffre.
+
+   Ce fichier N'EST PAS chargé par l'app : il attend d'être collé dans
+   src/styles.js par la fenêtre qui tient ce fichier (clause 387), avec les
+   kat-* du catalogue et les ja-vst-* de la ligne « Verstanden ».
+
+   Les jetons de la maison, et rien d'autre. Le volet s'ouvre SOUS le chiffre,
+   il ne le recouvre pas : on doit pouvoir lire le nombre et son explication
+   d'un seul regard. Les nombres sont alignés à droite, en chiffres tabulaires,
+   pour qu'une colonne se lise comme une colonne.
+   ============================================================ */
+
+.hk-wrap{display:inline-flex;flex-direction:column;align-items:flex-start;gap:var(--sp-1);max-width:100%}
+
+.hk-knopf{min-height:var(--tap);padding:0 var(--sp-1);background:none;border:0;cursor:pointer;
+  font:var(--t-mikro);color:var(--tx-muted);text-decoration:underline;text-underline-offset:3px}
+.hk-knopf:hover{color:var(--akzent-tx)}
+.hk-knopf:focus-visible{outline:2px solid var(--fokus);outline-offset:2px;border-radius:var(--r-s)}
+
+.hk-blatt{display:flex;flex-direction:column;gap:var(--sp-2);width:min(420px,100%);
+  padding:var(--sp-3);background:var(--flaeche-hoch);border:1px solid var(--linie);
+  border-radius:var(--r-m);box-shadow:var(--sh-1)}
+
+.hk-kopf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--sp-2)}
+.hk-titel{font:var(--t-kopf);color:var(--tinte)}
+.hk-stand{font:var(--t-mikro);font-weight:var(--fw-stark);padding:2px var(--sp-1);border-radius:var(--r-voll)}
+.hk-stand-gemessen{color:var(--st-ok);background:var(--st-ok-fl)}
+.hk-stand-teilweise{color:var(--st-warn);background:var(--st-warn-fl)}
+.hk-stand-nicht_gemessen{color:var(--st-neutral);background:var(--st-neutral-fl)}
+
+.hk-regel{margin:0;font:var(--t-text);color:var(--tinte)}
+.hk-grund{margin:0;font:var(--t-klein);color:var(--st-warn)}
+
+.hk-abschnitt{display:flex;flex-direction:column;gap:var(--sp-1)}
+.hk-h{margin:0;font:var(--t-mikro);font-weight:var(--fw-stark);text-transform:uppercase;
+  letter-spacing:.04em;color:var(--tx-muted)}
+.hk-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
+
+.hk-quelle,.hk-schritt{display:flex;align-items:baseline;gap:var(--sp-2);
+  font:var(--t-klein);color:var(--tinte)}
+.hk-quelle-name,.hk-schritt-text{flex:1 1 auto;min-width:0;overflow-wrap:break-word}
+.hk-quelle-stand{flex:0 0 auto;font:var(--t-mikro);color:var(--tx-muted)}
+.hk-quelle-stumm .hk-quelle-name,.hk-quelle-stumm .hk-quelle-stand{color:var(--st-warn)}
+.hk-zahl{flex:0 0 auto;min-width:3.5ch;text-align:right;font-variant-numeric:tabular-nums;
+  font-weight:var(--fw-zahl)}
+
+.hk-fehlt{margin:0;font:var(--t-mikro);color:var(--tx-muted)}
+.hk-was-waere{align-self:flex-start;min-height:var(--tap);padding:0 var(--sp-2);
+  font:var(--t-klein);color:var(--akzent-tx);background:none;
+  border:1px solid var(--linie);border-radius:var(--r-s);cursor:pointer}
+.hk-was-waere:hover{border-color:var(--akzent)}
+.hk-was-waere:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+
+@media (max-width:420px){
+  .hk-blatt{width:100%;padding:var(--sp-2)}
+  .hk-quelle,.hk-schritt{flex-wrap:wrap}
+}
+/* ---- fin LOT I, la Herkunft (fenetre Taches manquantes) ---- */
+
 /* ---- SMART v2 - LOT H, le Pruefassistent (fenetre Reprise), colle depuis src/modules/lohn/pruefassistent.css.txt ---- */
 /* ============================================================
    SMART v2 . LOT H du §13 . 07.10.2026 : LE PRUEFASSISTENT (classes pa-*).

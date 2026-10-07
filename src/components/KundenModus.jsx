@@ -35,7 +35,7 @@
 // ============================================================
 import { useEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
-import { tt } from "../i18n.js";
+import { tt as ttGeraet, ttFor } from "../i18n.js";
 import { clean } from "../lib/format.js";
 import { feldText, ZU_ERGAENZEN_TEXT, DOKUMENT_REFUS } from "../lib/dokument/objekt.js";
 import { unterschriftZeile } from "../lib/dokument/pdf.js";
@@ -49,6 +49,21 @@ import { GERAET_DES_SAKRA } from "../lib/dokument/unterschrift.js";
 // le composant commun, et la table des cases (sans dépendance, voir son en-tête).
 import VorlageUnterschrift from "./VorlageUnterschrift.jsx";
 import { unterschriftFeld, feldSeitenIndex } from "../lib/dokument/original/unterschriftFelder.js";
+
+// ============================================================
+//  07.10.2026 · CLAUSE 393 — LE CLIENT LIT L'ALLEMAND, D'OFFICE.
+//
+//  Décision de Wilfrid (« Allemand d'office ») : le Bauüberwacher tient le
+//  téléphone d'une Sakra qui peut travailler en turc ou en polonais ; ce
+//  qu'il signe est un document allemand, et l'écran qu'il lit doit l'être
+//  aussi. Tout ce que le CLIENT voit passe donc par `tt`, qui rend
+//  l'allemand quelle que soit la langue du téléphone.
+//  CE QUI RESTE DANS LA LANGUE DE LA SAKRA : la sortie (`KundenModusAusgang`)
+//  et le verrou (`KundenModusSperre`), qui sont SES gestes et lui demandent
+//  SON mot de passe ; ils passent par `ttGeraet`.
+// ============================================================
+export const KUNDEN_SPRACHE = "de";
+const tt = (s) => ttFor(KUNDEN_SPRACHE, s);
 
 /** Décision 31 — la consigne de la Blockschrift, mot pour mot celle que la
  *  fenêtre 4 pose à côté du champ de DokumentAnsicht. Elle dit aussi qu'elle
@@ -112,31 +127,31 @@ export function KundenModusAusgang({ gastgeber = "", gastgeberPruefen = null, on
   };
   return (
     <section className="kmo-block kmo-ausgang" data-anker="kundenmodus.ausgang">
-      <h3>{tt("Kundenmodus beenden")}</h3>
+      <h3>{ttGeraet("Kundenmodus beenden")}</h3>
       <p className="kmo-hinweis">
-        {tt("Nur der Sakra, der den Kundenmodus geöffnet hat, kann ihn beenden.")}
+        {ttGeraet("Nur der Sakra, der den Kundenmodus geöffnet hat, kann ihn beenden.")}
         {clean(gastgeber) ? ` · ${clean(gastgeber)}` : ""}
       </p>
       <label className="kmo-feld">
-        <span>{tt("Passwort des Sakra")}</span>
+        <span>{ttGeraet("Passwort des Sakra")}</span>
         <input className="inp" type="password" autoComplete="current-password" value={pw}
-          aria-label={tt("Passwort des Sakra")} data-anker="kundenmodus.passwort"
+          aria-label={ttGeraet("Passwort des Sakra")} data-anker="kundenmodus.passwort"
           onChange={(e) => setPw(e.target.value)}
           onKeyDown={(e) => { if (e.key === "Enter") pruefen(); }} />
       </label>
-      {fehler && <p className="kmo-fehler" role="alert" data-anker="kundenmodus.ausgang-fehler">{tt(fehler)}</p>}
+      {fehler && <p className="kmo-fehler" role="alert" data-anker="kundenmodus.ausgang-fehler">{ttGeraet(fehler)}</p>}
       <div className="kmo-akt">
         <button type="button" className="btn-prim" disabled={laeuft || !clean(pw)}
-          title={laeuft ? tt("Wird geprüft …") : !clean(pw) ? tt("Zuerst das Passwort des Sakra eintragen.") : tt("Das Passwort prüfen und das Gerät an den Sakra zurückgeben.")}
-          data-anker="kundenmodus.entsperren" onClick={pruefen}>{tt("Entsperren")}</button>
+          title={laeuft ? ttGeraet("Wird geprüft …") : !clean(pw) ? ttGeraet("Zuerst das Passwort des Sakra eintragen.") : ttGeraet("Das Passwort prüfen und das Gerät an den Sakra zurückgeben.")}
+          data-anker="kundenmodus.entsperren" onClick={pruefen}>{ttGeraet("Entsperren")}</button>
         {typeof onAbmelden === "function" &&
           <button type="button" className="btn-ghost" disabled={laeuft}
-            title={laeuft ? tt("Wird geprüft …") : tt("Ohne Passwort: abmelden. Die App zeigt danach die Anmeldung, nicht das Profil des Sakra.")}
-            data-anker="kundenmodus.abmelden" onClick={abmelden}>{tt("Abmelden")}</button>}
+            title={laeuft ? ttGeraet("Wird geprüft …") : ttGeraet("Ohne Passwort: abmelden. Die App zeigt danach die Anmeldung, nicht das Profil des Sakra.")}
+            data-anker="kundenmodus.abmelden" onClick={abmelden}>{ttGeraet("Abmelden")}</button>}
         {typeof onZurueck === "function" &&
           <button type="button" className="btn-ghost" disabled={laeuft}
-            title={laeuft ? tt("Wird geprüft …") : undefined}
-            data-anker="kundenmodus.zurueck-zum-kunden" onClick={onZurueck}>{tt("Zurück zum Kunden")}</button>}
+            title={laeuft ? ttGeraet("Wird geprüft …") : undefined}
+            data-anker="kundenmodus.zurueck-zum-kunden" onClick={onZurueck}>{ttGeraet("Zurück zum Kunden")}</button>}
       </div>
     </section>
   );
@@ -153,10 +168,10 @@ export function KundenModusSperre({ gemerkt = null, gastgeberPruefen = null, onA
     <Voile>
       <div className="kmo-rahmen" data-anker="kundenmodus.sperre">
         <header className="kmo-kopf">
-          <strong>{tt("Kundenmodus")}</strong>
-          <span className="wchip amber">{tt("gesperrt")}</span>
+          <strong>{ttGeraet("Kundenmodus")}</strong>
+          <span className="wchip amber">{ttGeraet("gesperrt")}</span>
         </header>
-        <p className="kmo-hinweis">{tt("Auf diesem Gerät war der Kundenmodus offen. Die App bleibt gesperrt, bis der Sakra sich bestätigt.")}</p>
+        <p className="kmo-hinweis">{ttGeraet("Auf diesem Gerät war der Kundenmodus offen. Die App bleibt gesperrt, bis der Sakra sich bestätigt.")}</p>
         <KundenModusAusgang gastgeber={gemerkt.gastgeber || ""} gastgeberPruefen={gastgeberPruefen}
           onAbmelden={onAbmelden} onVerlassen={onVerlassen} />
       </div>
@@ -307,7 +322,7 @@ export default function KundenModus({
 
   return (
     <Voile>
-      <div className="kmo-rahmen" data-dokument={sitzung.dokumentId}>
+      <div className="kmo-rahmen" lang={KUNDEN_SPRACHE} data-dokument={sitzung.dokumentId}>
         <header className="kmo-kopf" data-anker="kundenmodus.kopf">
           <strong>{tt("Kundenmodus")}</strong>
           <span className="kmo-geraet">{geraetText(geraetHinweis(sitzung))}</span>
@@ -401,7 +416,7 @@ export default function KundenModus({
             {seite === null && feld && laeuft &&
               <p className="kmo-hinweis" role="status">{tt("Das Formular wird geladen …")}</p>}
             <VorlageUnterschrift seite={seite} feld={feld} label={zoneLabel}
-              bild={bild} onChange={neuerStrich} padHoehe={180} />
+              bild={bild} onChange={neuerStrich} padHoehe={180} t={tt} />
             <div className="kmo-akt">
               <button type="button" className="btn-prim btn-prim-breit" disabled={laeuft || !bild || !nameDa}
                 title={laeuft ? tt("Wird gespeichert …")

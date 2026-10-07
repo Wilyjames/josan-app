@@ -19,8 +19,13 @@ import { HORIZONTE, HORIZONT, HORIZONT_WORT } from "../../../lib/smart/lage.js";
 import { auftraegeLage } from "../../../lib/assistent/auftraege.js";
 import AuftraegeListe from "../../assistent/components/AuftraegeListe.jsx";
 import { JosanMarke, JosanSatz } from "./JosanBand.jsx";
+// 07.10.2026 · lot I (fenêtre « Tâches manquantes ») — LA HERKUNFT : chaque
+// compte de la Lage dit d'où il vient. Rien n'est recalculé : herkunftVon LIT
+// ce que lageFuer a laissé (zahl, grund, règles lues et muettes).
+import Herkunft from "./Herkunft.jsx";
+import { herkunftVon } from "../../../lib/smart/herkunft.js";
 
-function Dimension({ d, onGehZu }) {
+function Dimension({ d, lage, onGehZu }) {
   const gemessen = d.zahl !== null && d.zahl !== undefined;
   return (
     <li className={"lage-dim" + (gemessen ? "" : " lage-dim-stumm")} data-anker="lage.dimension"
@@ -31,6 +36,7 @@ function Dimension({ d, onGehZu }) {
         {gemessen
           ? <span className="sm-chip lage-dim-zahl" data-anker="lage.dimension.zahl">{d.zahl}</span>
           : <span className="lage-dim-nicht" data-anker="lage.dimension.stumm" title={d.grund ? tt(d.grund) : ""}>{tt("nicht gemessen")}</span>}
+        <Herkunft herkunft={herkunftVon("lage-dimension", { dimension: d.id, lage })} titel={tt(d.wort)} />
       </div>
       <p className="lage-dim-satz">{tt(d.satz)}</p>
       {!gemessen && d.grund ? <p className="lage-dim-grund">{tt(d.grund)}</p> : null}
@@ -102,7 +108,7 @@ export default function Lage({
       <section className="lage-dimensionen" data-anker="lage.dimensionen" aria-label={tt("Die sieben Dimensionen")}>
         <h3 className="lage-h">{tt("Die sieben Dimensionen")}</h3>
         <ul className="lage-dim-liste">
-          {l.dimensionen.map((d) => <Dimension key={d.id} d={d} onGehZu={onGehZu} />)}
+          {l.dimensionen.map((d) => <Dimension key={d.id} d={d} lage={l} onGehZu={onGehZu} />)}
         </ul>
       </section>
 

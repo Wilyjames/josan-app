@@ -7,7 +7,7 @@
 import { useEffect, useRef, useState } from "react";
 import { tt } from "../i18n.js";
 
-export default function SignaturPad({ onChange, height = 150 }) {
+export default function SignaturPad({ onChange, height = 150, t = tt }) {
   const canvasRef = useRef(null);
   const zeichnet = useRef(false);
   // leerRef = vérité pour la LOGIQUE (un trait ultra-rapide peut finir avant
@@ -61,8 +61,8 @@ export default function SignaturPad({ onChange, height = 150 }) {
       <canvas ref={canvasRef} className="signatur-pad" style={{ height, touchAction: "none" }}
         onPointerDown={start} onPointerMove={move} onPointerUp={ende} onPointerLeave={ende} />
       <div className="signatur-fuss">
-        <span className="fns">{leer ? "✍ " + tt("Hier mit dem Finger unterschreiben") : "✓ " + tt("unterschrieben")}</span>
-        <button type="button" className="linkbtn" onClick={loeschen}>{tt("Löschen")}</button>
+        <span className="fns">{leer ? "✍ " + t("Hier mit dem Finger unterschreiben") : "✓ " + t("unterschrieben")}</span>
+        <button type="button" className="linkbtn" onClick={loeschen}>{t("Löschen")}</button>
       </div>
     </div>
   );
