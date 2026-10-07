@@ -58,6 +58,7 @@
 //  ou ratee — un vert qui ne mesure rien. La garde de zusatz.js n'est pas
 //  affaiblie : l'ecran lui AJOUTE ses trois refus, et chacun dit lequel.
 // ============================================================
+import { absenzZeilen } from "../absenzZeilen.js";
 import { useState } from "react";
 // 29.09.2026, reprise B2 — meme correction que SchichtDetail : `tt` venait en
 // propriete avec `(s) => s` par defaut, donc l'ecran serait reste allemand
@@ -93,6 +94,15 @@ function wochenAus(ergebnis) {
   return [];
 }
 
+// ============================================================
+//  07.10.2026 · Wortlaut 377 — « tu n oublie aucun detail ». Les absences du
+//  bandeau « Mitarbeiter Abwesendheit » étaient lues par `dispoLesen` et
+//  montrées par PERSONNE : trois rendez-vous Bahnarzt du 06.10 disparaissaient
+//  entre le classeur et le plan. Elles se montrent ici, semaine par semaine,
+//  avec leur motif, leur heure et leur lieu, et l'écran dit quand la même
+//  personne est planifiée le même jour dans la semaine lue. Rien n'est écrit
+//  au module Urlaub : c'est une décision humaine (D1 §7, décision 4).
+// ============================================================
 export default function ImportVorschau({
   ergebnis, von = "", bis = "",
   // P1 · 29.09.2026 — l'appelant DIT que la lecture est en vol. Il vaut
@@ -238,6 +248,31 @@ export default function ImportVorschau({
           </table>
         </div>
       )}
+
+      {/* ---------------- LES ABSENCES DU CLASSEUR (Wortlaut 377) ---------------- */}
+      {(() => {
+        const abs = absenzZeilen(wochen);
+        if (!abs.length) return null;
+        return (
+          <div className="iv-sek" data-anker="import-vorschau.absenzen">
+            <h4 className="iv-sek-h">{tt("Abwesenheiten aus der Mappe")} ({abs.length})</h4>
+            <div className="hint">{tt("Sie werden nicht ins Urlaubsmodul übernommen. Prüfe sie selbst, bevor du bestätigst.")}</div>
+            {abs.map((a, i) => (
+              <div key={i} className={"iv-zeile" + (a.eingeplant.length || a.unvollstaendig ? " offen" : "")}
+                data-anker="import-vorschau.absenz">
+                <span className="wchip slate iv-adr">{a.woche}</span>
+                <span className="iv-roh"><b>{a.name}</b>
+                  {a.von ? " · " + (a.von === a.bis || !a.bis ? a.von : a.von + " – " + a.bis) : ""}
+                  {a.grund ? " · " + a.grund : ""}{a.zeit ? " · " + a.zeit : ""}{a.ort ? " · " + a.ort : ""}</span>
+                {a.unvollstaendig && <span className="wchip amber">{tt("ohne Datum — bitte prüfen")}</span>}
+                {a.eingeplant.map((e, j) => (
+                  <span key={j} className="wchip red">{tt("am selben Tag eingeplant")}: {e.baustelle || "—"}{e.uhrzeit ? " · " + e.uhrzeit : ""}</span>
+                ))}
+              </div>
+            ))}
+          </div>
+        );
+      })()}
 
       {/* ---------------- LES CELLULES NON RECONNUES ---------------- */}
       <div className="iv-sek" data-anker="import-vorschau.unbekannt">

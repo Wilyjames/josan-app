@@ -2,7 +2,7 @@
 //  DÉFAUT n°462 — L'ÉCRAN D'ENVOI N'ÉCRIVAIT QU'À CEUX QUI AVAIENT
 //  DÉJÀ RÉPONDU, ET LEUR ENVOYAIT UN PLAN AMPUTÉ.
 //
-//  Wortlaut 377 (07.10.2026, Wilfrid) : « il ya un probleme avec ces onglet
+//  Wortlaut 389 (07.10.2026, Wilfrid) : « il ya un probleme avec ces onglet
 //  whassap .. dabord il ya repetion dans ces 2 onglet et deplus .. le message
 //  qui doit etre envoyer sur whassap n est pas complet. dans le module whassap
 //  tout les mitarbeiter ne sont pas localiser ... c est comme ci il ne recoit

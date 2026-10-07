@@ -22,6 +22,7 @@
 //  lecture (mapStatus) ; aucune écriture ne renomme un champ v1.
 //  Fonctions pures, testables sans React.
 // ============================================================
+import { tagGeplant } from "../../lib/tagMarken.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { statusWirkung, isSakraFn, maByName } from "../../lib/lohn.js";
 import { isX, clean, gleicherName } from "../../lib/format.js";
@@ -114,7 +115,7 @@ export function lnManagementListe(week, lnState = {}, sd = null) {
     }
     for (let d = 0; d < 7; d++) {
       const D = (b.days && b.days[d]) || {};
-      if (!(D.uhrzeit || D.kunde || D.anr)) continue;
+      if (!(tagGeplant(D))) continue;
       const team = eins.filter((e) => e.block === bi && e.tag === d);
       const sak = traegerVor(team);
       const sakM = sak && sd ? maByName(sd, sak.name) : null;
@@ -403,7 +404,7 @@ export function lnBaustellenboxen(week, lnState = {}, sd = null) {
     const aktiveTage = [];
     for (let d = 0; d < 7; d++) {
       const D = (b.days && b.days[d]) || {};
-      if (D.uhrzeit || D.kunde || D.anr) aktiveTage.push(d);
+      if (tagGeplant(D)) aktiveTage.push(d);
     }
     if (!aktiveTage.length) return;
     // 508/509 : dans le contexte LN/RE, « les jours qui comptent » = ceux qui
@@ -516,7 +517,7 @@ export function wochenTage(week) {
   (week.blocks || []).forEach((b) => { if (!b) return;
     for (let d = 0; d < 7; d++) {
       const D = (b.days && b.days[d]) || {};
-      if (D.uhrzeit || D.kunde || D.anr) set.add(d);
+      if (tagGeplant(D)) set.add(d);
     }
   });
   return [...set].sort((a, b) => a - b).map((d) => ({ d, dd: dayDate(week.monday, d) }));
@@ -533,7 +534,7 @@ export function tageImZeitraum(week, bi, vonIso, bisIso) {
   const out = [];
   for (let d = 0; d < 7; d++) {
     const D = (b.days && b.days[d]) || {};
-    const aktiv = D.uhrzeit || D.kunde || D.anr;
+    const aktiv = tagGeplant(D);
     if (!aktiv || clean(D.status) === "Storniert") continue;
     const dd = dayDate(week.monday, d);
     const iso = dd ? isoDay(dd) : null;
@@ -576,7 +577,7 @@ export function reTageDesBlocks(week, bi, quellen = []) {
   const out = [];
   for (let d = 0; d < 7; d++) {
     const D = (b.days && b.days[d]) || {};
-    if (!(D.uhrzeit || D.kunde || D.anr)) continue;
+    if (!(tagGeplant(D))) continue;
     if (clean(D.status) === "Storniert") continue;
     const dd = dayDate(week.monday, d);
     const t = dd ? isoDay(dd) : null;
@@ -667,7 +668,7 @@ export function kaestenDerWoche(week) {
     const anrs = new Set();
     for (let d = 0; d < 7; d++) {
       const D = (b.days && b.days[d]) || {};
-      if (D.uhrzeit || D.kunde || D.anr) tage.push(d);
+      if (tagGeplant(D)) tage.push(d);
       if (D.anr) anrs.add(clean(D.anr));
     }
     if (!tage.length) return;

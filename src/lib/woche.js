@@ -8,6 +8,11 @@ import { psaFor, safeFor } from "./psa.js";
 // premier champ ajouté — c'est le motif exact de `leererTag` plus bas.
 import { neueSid, sidFuer } from "./schichtId.js";
 import { istAtws, boxenZahl } from "./atws.js";
+import { markenNormalisieren, tagGeplant } from "./tagMarken.js";
+import { sollNormalisieren } from "./sollBesetzung.js";
+// La ligne et la Spur : la règle de lecture vit ici, sans dépendance (schichtSpuren.js importe woche.js).
+const zeileVon=(x)=>{const c=clean(x);return /^[A-Za-z0-9_-]{4,40}$/.test(c)?c:"";};
+const spurVon=(x)=>{const c=clean(x).toUpperCase();return ["F","T","S","N"].includes(c)?c:"";};
 // S1 (29.09.2026, clause 231) : le modele documentaire de la Schicht. Il est
 // CITE et non recopie — c'est tout l'interet de l'avoir pose dans `lib/`. Le
 // Zusatz d'ici et celui de `modules/einsatzsteuerung/zusatz.js` appellent la
@@ -25,6 +30,7 @@ import { kastenEigentumNormalisieren } from "../modules/einsatzsteuerung/zusatz.
 export { neueSid, sidFuer, abgeleiteteSid, istAbgeleiteteSid, schichtSchluessel, schluesselTeile,
   schichtVonSchluessel, schluesselVonSchicht, sidIndex, blockMitNeuenSids, wocheMitNeuenSids } from "./schichtId.js";
 export { istAtws, boxenZahl, matNormalisieren, matAnzeige, ATWS_ID_PRAEFIX, ATWS_KATEGORIE } from "./atws.js";
+export { tagGeplant, markenVon, markenNormalisieren, markeSetzen } from "./tagMarken.js";
 
 // ---------- Durchführung : le constat de l'Einsatzplaner APRÈS la Schicht ----------
 // Wortlaut 24.07 : « le einsatzplaner doit pouvoir dire signifier a la fin si le
@@ -443,8 +449,13 @@ export function packWeek(w){return {tag:w&&w.tag,monday:revDate(w&&w.monday)?.to
     // `zweitfunktion`, qui complete 4-5 avant d'ecrire en 6.
     d:(b.days||[]).map(D=>{const a=[D?.uhrzeit,D?.kunde,D?.anr,D?.ln,D?.lo,D?.re,D?.status,D?.kritisch,D?.tp||"",D?.ap||"",D?.pnr||"",D?.shareId||"",D?.sap||""];
       const z=zusatzNormalisieren(D?.z);
-      if(D?.sid||z)a.push(D?.sid||"");
-      if(z)a.push(z);return a;}),
+      // 07.10.2026 (Wortlaut 374/375) : index 15 = `marken` (tagMarken.js),
+      // posé seulement quand il en reste une ; les index 13 et 14 sont alors
+      // complétés à vide pour que la position reste stable.
+      const mk=markenNormalisieren(D?.marken);
+      if(D?.sid||z||mk)a.push(D?.sid||"");
+      if(z||mk)a.push(z||"");
+      if(mk)a.push(mk);return a;}),
     // U0.1 : indices 4-5 = maId (gemeldet) · abMaId (abgerechnet). Posés
     // seulement quand ils existent — une semaine sans identifiant garde
     // exactement le volume qu'elle avait, et une semaine ancienne se relit
@@ -493,7 +504,14 @@ export function packWeek(w){return {tag:w&&w.tag,monday:revDate(w&&w.monday)?.to
     // exactement le volume qu'il avait, et une semaine ancienne se relit sans
     // rien perdre ni rien gagner — surtout pas un « Josan » par habitude, que
     // personne n'a posé (« un inconnu ne se montre pas comme un fait », n°450).
-    ...(kastenEigentumNormalisieren(b.eigentum)?{e:kastenEigentumNormalisieren(b.eigentum)}:{})}))};}
+    ...(kastenEigentumNormalisieren(b.eigentum)?{e:kastenEigentumNormalisieren(b.eigentum)}:{}),
+    // 07.10.2026 · Wortlaut 374/375 — LA LIGNE ET LA SPUR DU KASTEN, clés `zl`
+    // et `sp` (lib/schichtSpuren.js). Posées seulement quand elles existent :
+    // un Kasten sans ligne ni Spur garde exactement le volume qu'il avait.
+    ...(zeileVon(b.zeile)?{zl:zeileVon(b.zeile)}:{}),
+    ...(spurVon(b.spur)?{sp:spurVon(b.spur)}:{}),
+    // Concept §8.1 : la Sollbesetzung, clé `sl`, posée seulement si elle existe.
+    ...(sollNormalisieren(b.soll)?{sl:sollNormalisieren(b.soll)}:{})}))};}
 // ============================================================
 //  05.09.2026 · S60 — LA SEMAINE À CINQ CASES TUAIT TOUTE L'APPLICATION.
 //
@@ -532,6 +550,10 @@ export function unpackWeek(x){return {tag:x.tag,monday:x.monday,
       // « aller-retour sans perte »), meme regle que `maId` et `boxen`.
       const z=zusatzNormalisieren(a[14]);
       if(z)T.z=z;
+      // 07.10.2026 : les marques du jour ne sont RESTITUÉES que si elles ont
+      // été enregistrées (même invariant d'aller-retour que `z`).
+      const mk=markenNormalisieren(a[15]);
+      if(mk)T.marken=mk;
       return T;}),
     // Les identifiants ne sont RESTITUÉS que s'ils ont été enregistrés : la
     // relecture ne doit rien inventer qui n'était pas dans le stockage
@@ -584,7 +606,12 @@ export function unpackWeek(x){return {tag:x.tag,monday:x.monday,
     // Wortlaut 254 : la marque du Kasten n'est RESTITUÉE que si elle a été
     // enregistrée. Un Kasten ancien n'a donc pas de champ `eigentum` du tout,
     // et la Checkliste le lit « unbekannt » — jamais une propriété supposée.
-    ...(kastenEigentumNormalisieren(b.e)?{eigentum:kastenEigentumNormalisieren(b.e)}:{})}))};}
+    ...(kastenEigentumNormalisieren(b.e)?{eigentum:kastenEigentumNormalisieren(b.e)}:{}),
+    // Wortlaut 374/375 : la ligne et la Spur ne sont RESTITUÉES que si elles
+    // ont été enregistrées (invariant d'aller-retour sans perte ni gain).
+    ...(zeileVon(b.zl)?{zeile:zeileVon(b.zl)}:{}),
+    ...(spurVon(b.sp)?{spur:spurVon(b.sp)}:{}),
+    ...(sollNormalisieren(b.sl)?{soll:sollNormalisieren(b.sl)}:{})}))};}
 // La forme vide du bloc n'a qu'UNE définition (`leererTag`) : deux copies
 // auraient divergé au premier champ ajouté, et c'est justement l'écart entre
 // la forme promise et la forme relue qui a fait le défaut du 05.09.
@@ -655,8 +682,9 @@ export function tagHatDaten(block,tag){
   const days=(block&&block.days)||[];
   const d=Number(tag);
   if(!Number.isInteger(d)||d<0||d>=days.length)return false;
-  const D=days[d];
-  return !!(D&&(D.uhrzeit||D.kunde||D.anr));
+  // 07.10.2026 : la condition vit dans `tagGeplant` (tagMarken.js), qui
+  // connaît aussi la marque « geplant » d'un jour créé sans heure.
+  return tagGeplant(days[d]);
 }
 /** Ce que le mosaïque a le droit de montrer pour ce jour : une Schicht,
  *  toujours ; le repli de nom SEULEMENT tant que le Kasten n'a aucun
@@ -726,7 +754,7 @@ export function effektiveZelle(pd){
 // une semaine sans bloc n'a simplement aucun Einsatz.
 export function weekEinsaetze(week){const out=[];if(!week)return out;
   (week.blocks||[]).forEach((b,bi)=>{if(!b)return;for(let d=0;d<7;d++){const D=(b.days&&b.days[d])||{};
-    if(!(D.uhrzeit||D.kunde||D.anr||(b.titles&&b.titles[d])))continue;
+    if(!(tagGeplant(D)||(b.titles&&b.titles[d])))continue;
     const[von,bis]=splitUhrzeit(D.uhrzeit);
     (b.pers||[]).forEach((p,pi)=>{const pd=(p&&p.perDay&&p.perDay[d])||{};
       const gm=clean(pd.gemeldet),ab=clean(pd.abgerechnet);
@@ -825,7 +853,7 @@ export function weekEinsaetze(week){const out=[];if(!week)return out;
 // `week.blocks` absent, un bloc nul, `days`/`titles` plus courts que sept.
 export function blockDays(week){const out=[];if(!week)return out;
   ((week.blocks)||[]).forEach((b,bi)=>{if(!b)return;const T=(b.titles)||[];for(let d=0;d<7;d++){const D=(b.days&&b.days[d])||{};
-    if(D.uhrzeit||D.kunde||D.anr)out.push({tag:d,name:(T[d]||T.find(Boolean)||"—"),
+    if(tagGeplant(D))out.push({tag:d,name:(T[d]||T.find(Boolean)||"—"),
       uhrzeit:D.uhrzeit,kunde:D.kunde,anr:D.anr,ln:isX(D.ln),lo:isX(D.lo),re:isX(D.re),
       status:D.status,kritisch:clean(D.kritisch).toUpperCase()==="JA",block:bi});}});return out;}
 // ------------------------------------------------------------

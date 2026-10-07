@@ -3,6 +3,11 @@
 //  JOSAN v15_1 — App principale (Vite)
 //  Couleurs+CSS -> ./styles.js   ·   Traductions -> ./i18n.js
 // ============================================================
+import { tagGeplant, markeSetzen, markenVon } from "../lib/tagMarken.js";
+import { schichtLuecken, lueckeKurz } from "../lib/schichtVollstaendig.js";
+import { tagDuplizieren, zielBelegt, zielAnsicht, zielTage, DUP_MODUS } from "../lib/tagDuplizieren.js";
+import { zeilenBilden, spurenAnlegen, tagesDeckung, ausDerZeile, SPUREN, SPUR_CODES } from "../lib/schichtSpuren.js";
+import { sollNormalisieren, sollText } from "../lib/sollBesetzung.js";
 import React from "react";
 import { C, css, FONT_STACK } from "../styles.js";
 import { schriftAnwenden, normUi, stufeVerschieben, SCHRIFTEN, SCHRIFT_STUFEN, lokaleAnzeigeSchreiben, lokaleAnzeigeLoeschen, ohneAnzeige, mitLokalerAnzeige, lokalesMenue, lokalesMenueSchreiben } from "../lib/ui-schrift.js";
@@ -4048,7 +4053,7 @@ function Dispo(props){
     week.blocks.forEach((b,bi)=>{
       const box=(props.lnState||{})[`${week.tag}|${bi}|box`];
       for(let d=0;d<7;d++){const D=b.days[d];
-      if(!(D.uhrzeit||D.kunde||D.anr))continue;
+      if(!(tagGeplant(D)))continue;
       if(clean(D.status)==="Storniert")continue;
       if(isX(D.ln))continue;
       if(box&&box.bestaetigt)continue;
@@ -5555,7 +5560,27 @@ function wmAva(n){let h=0;const s=String(n||"");for(let i=0;i<s.length;i++)h=(h*
 // que le catalogue STATUS, pour qu'ils ne puissent plus diverger), jamais de la
 // classe de couleur. Le drapeau `kritisch` garde sa couleur et son ⚠ : ce n'est
 // pas un statut, il ne s'affiche donc pas comme tel.
-function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onOpen,onAddDay,onDelSchicht}){
+function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onOpen,onAddDay,onDelSchicht,onTagAktivieren,onDuplizieren,onSpuren,onSoll}){
+  // Wortlaut 374 : l'état du compteur de l'incomplet (filtre et saut). Posé
+  // AVANT le retour anticipé : un hook ne vit jamais derrière une condition.
+  const [nurLuecken,setNurLuecken]=useState(false);
+  const [sprung,setSprung]=useState(0);
+  // Wortlaut 374, lot E (concept §7) : au téléphone, la grille s'ouvre sur
+  // AUJOURD'HUI, et la barre des jours colle sous l'en-tête de l'écran (qui
+  // colle lui-même, et dont la hauteur varie : elle est mesurée).
+  const rahmenRef=useRef(null);
+  // Concept §8.4 : trois densités d'affichage, retenues sur l'appareil.
+  // « Übersicht » : nom, heure, comptes ; « Normal » : l'équipe sans le
+  // matériel ; « Detail » : tout (l'affichage d'avant, par défaut).
+  const [dichte,setDichteRoh]=useState(()=>{try{const v=localStorage.getItem("josan:wochenplan:dichte");return ["uebersicht","normal","detail"].includes(v)?v:"detail";}catch{return "detail";}});
+  const setDichte=(v)=>{setDichteRoh(v);try{localStorage.setItem("josan:wochenplan:dichte",v);}catch{/* stockage refusé : la densité vaut pour cette visite */}};
+  const tagFuer=(w)=>{if(!w||!w.monday)return -1;const h=isoDay(new Date());for(let d=0;d<7;d++){const dt=dayDate(w.monday,d);if(dt&&isoDay(dt)===h)return d;}return -1;};
+  const zuTag=(d)=>{try{const sc=rahmenRef.current;if(!sc)return;const k=sc.querySelector(`.wm-kopf[data-tag="${d}"]`);const zl=sc.querySelector(".wm-ecke");
+    if(k)sc.scrollTo({left:Math.max(0,k.offsetLeft-(zl?zl.offsetWidth+8:0)),behavior:"instant"});}catch(e){console.warn("[plan] zum Tag",e);}};
+  useEffect(()=>{if(typeof window==="undefined"||!week)return;
+    try{const mb=document.querySelector(".mainbar");if(mb)document.documentElement.style.setProperty("--wm-kopf-oben",mb.offsetHeight+"px");}catch{/* l'en-tête manque : la barre colle en haut */}
+    if(window.innerWidth<=620){const d=tagFuer(week);if(d>0)zuTag(d);}
+  },[week&&week.tag]);
   if(!week)return null;
   // n°400 : le mosaique ne decide plus tout seul ce qu'est un jour actif —
   // il lit la MEME autorite que le detail du Kasten, `toggleDay` et
@@ -5589,7 +5614,11 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
         farbe:bestVon?bestVon(bi,d,pi):null}));
     const names=team.map(t=>t.nm).filter(Boolean);const dd=dayDate(week.monday,d);
     const warn=team.some(t=>t.nm&&((qualis?expiredCerts(qualis,t.nm,dd,t.maId).length:0)||arbzgHinweise(arbzg,t.nm,d).length));
-    return{bi,cls:wbStatus(D),status:clean(D.status),title:clean(b.titles[d])||b.titles.find(Boolean)||"—",kunde:clean(D.kunde),anr:clean(D.anr),uhrzeit:clean(D.uhrzeit),warn,
+    // Wortlaut 374/375 : ce qui manque à la Schicht, NOMMÉ (lib/schichtVollstaendig.js).
+    const luecken=schichtLuecken(b,d);
+    const kv=markenVon(D).kopiertVon;
+    const spurCode=clean(b.spur).toUpperCase();
+    return{bi,luecken,spur:SPUREN[spurCode]?spurCode:"",kopiertVon:Number.isInteger(kv)?kv:null,cls:wbStatus(D),status:clean(D.status),title:clean(b.titles[d])||b.titles.find(Boolean)||"—",kunde:clean(D.kunde),anr:clean(D.anr),uhrzeit:clean(D.uhrzeit),warn,
       // n°326 : la carte lit ce que le geste va lire — le libellé du « × »
       // ne peut plus promettre une Schicht quand la cascade attend derrière.
       letzte:istLetzteSchicht(b,d),
@@ -5614,8 +5643,78 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
       confd:bestVon?team.filter(t=>t.nm&&t.farbe==="gruen").length
         :names.filter(n=>conf&&conf[wKey(week.tag,n)]).length,
       ln:isX(D.ln),re:isX(D.re),lo:isX(D.lo)};};
-  const grid=days.map(({d})=>{const list=[];(week.blocks||[]).forEach((b,bi)=>{if(dayActive(b,d)&&matchCard(b,d))list.push(card(b,bi,d));});return list;});
-  const totalMatch=grid.reduce((s,l)=>s+l.length,0);
+  // ============================================================
+  //  07.10.2026 · Wortlaut 374 — « ca doit etre un baustelle par zeile ...
+  //  un meme bautelle etant sur un meme zeile doit etre sur une meme
+  //  Horizontal ... quelquen soit sa longueur ( le nombre de miarbeiter) ».
+  //
+  //  La grille était faite de SEPT PILES indépendantes : chaque jour rangeait
+  //  ses cartes dans l'ordre où il les trouvait actives, et une Baustelle
+  //  tombait en 1re position le lundi et en 3e le mardi. Elle devient UNE
+  //  grille à deux entrées : une ligne par Kasten, une colonne par jour.
+  //  Toutes les cases d'une ligne prennent la hauteur du jour le plus chargé
+  //  (une seule grille CSS, `align-items:stretch`), et une case vide de la
+  //  ligne reste à SA Baustelle : aucune autre ne vient s'y loger.
+  //
+  //  L'ORDRE DES LIGNES est celui des Kästen dans la semaine, c'est-à-dire
+  //  l'ordre de création : il ne bouge pas quand on ajoute un jour, ce qui
+  //  est exactement ce qu'un tri par premier jour aurait cassé.
+  //
+  //  LE FILTRE garde les lignes en place : une ligne sans aucune case qui
+  //  réponde disparaît, une case qui ne répond pas dans une ligne qui répond
+  //  est estompée. L'alignement survit au filtre.
+  // ============================================================
+  // Wortlaut 374 : « une couleur forte qui caracterise et localise ces
+  // chantiers la a premiere vue d oeil ». Le compteur de l'en-tête filtre la
+  // grille sur l'incomplet, et un second bouton saute à la Schicht suivante.
+  const filterAn=hasFilter||nurLuecken;
+  // ============================================================
+  //  Wortlaut 374/375 — FRÜH, SPÄT, NACHT SUR LA MÊME LIGNE. Une ligne de la
+  //  grille est une BAUSTELLE (lib/schichtSpuren.js, `zeilenBilden`) ; chacun
+  //  de ses Kästen en est une Spur, sous-rangée de la même ligne, toujours
+  //  dans l'ordre de la journée. L'étiquette couvre toutes les sous-rangées
+  //  (grid-row: span n) : la Nacht du mardi est exactement à côté de la Nacht
+  //  du lundi, « c est tres tres important de garder cet alignement ».
+  // ============================================================
+  const spurZeile=(bi)=>{const b=(week.blocks||[])[bi];if(!b)return null;
+    const aktiv=span(b);
+    const karten={};let treffer=0;let offen=0;
+    for(const d of aktiv){const c=card(b,bi,d);
+      c.passt=(!hasFilter||matchCard(b,d))&&(!nurLuecken||c.luecken.length>0);
+      if(c.luecken.length)offen++;
+      if(c.passt)treffer++;karten[d]=c;}
+    if(filterAn&&!treffer)return null;
+    const namen=new Set();
+    for(const d of aktiv)(b.pers||[]).forEach(p=>{const nm=effektiveZelle(p&&p.perDay&&p.perDay[d]).name;if(nm)namen.add(nm.toLowerCase());});
+    const ersterWert=(f)=>{for(const d of aktiv){const v=clean(b.days[d]&&b.days[d][f]);if(v)return v;}return "";};
+    return{bi,b,aktiv,karten,treffer,offen,
+      titel:clean((b.titles||[]).find(Boolean))||"",
+      anr:ersterWert("anr"),kunde:ersterWert("kunde"),
+      personen:namen.size,
+      spur:SPUREN[clean(b.spur).toUpperCase()]?clean(b.spur).toUpperCase():"",
+      von:aktiv.length?aktiv[0]:null,bis:aktiv.length?aktiv[aktiv.length-1]:null};
+  };
+  const linien=zeilenBilden(week).map(L=>{
+    const spuren=L.kaesten.map(k=>spurZeile(k.bi)).filter(Boolean);
+    if(!spuren.length)return null;
+    const k0=spuren[0];
+    const namen=new Set();
+    for(const z of spuren)for(const d of z.aktiv)(z.b.pers||[]).forEach(p=>{const nm=effektiveZelle(p&&p.perDay&&p.perDay[d]).name;if(nm)namen.add(nm.toLowerCase());});
+    // La couverture des 24 heures, jour par jour, quand la ligne a plusieurs Spuren.
+    const deckung=L.kaesten.length>1?[0,1,2,3,4,5,6].map(d=>({d,befund:tagesDeckung(week,L.kaesten,d)})).filter(x=>x.befund.length):[];
+    return{schluessel:L.schluessel,spuren,kopf:k0,
+      titel:spuren.map(z=>z.titel).find(Boolean)||"",anr:spuren.map(z=>z.anr).find(Boolean)||"",kunde:spuren.map(z=>z.kunde).find(Boolean)||"",
+      schichten:spuren.reduce((n,z)=>n+z.aktiv.length,0),personen:namen.size,
+      offen:spuren.reduce((n,z)=>n+z.offen,0),
+      spurCodes:L.kaesten.map(k=>k.spur).filter(Boolean),deckung};
+  }).filter(Boolean);
+  const zeilen=linien.flatMap(L=>L.spuren);
+  const totalMatch=zeilen.reduce((s,z)=>s+z.treffer,0);
+  const unvollstaendig=(week.blocks||[]).reduce((n,b)=>{if(!b)return n;for(const d of span(b))if(schichtLuecken(b,d).length)n++;return n;},0);
+  const springe=()=>{try{const alle=[...document.querySelectorAll(".wm-zeilen .wm-unvollstaendig")];
+    if(!alle.length)return;const i=sprung%alle.length;
+    alle[i].scrollIntoView({block:"center",inline:"center",behavior:"instant"});alle[i].focus({preventScroll:true});
+    setSprung(i+1);}catch(e){console.warn("[plan] springen",e);}};
   const mon=days[0].dt,sun=days[6].dt;const kw=mon?isoWeek(mon):"";
   const fmt=(dt)=>dt?dt.toLocaleDateString(activeLocale(),{day:"2-digit",month:"2-digit"}).replace(/\.$/,""):"";
   // ============================================================
@@ -5633,18 +5732,13 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
   // ============================================================
   const fmtJahr=(dt)=>dt?dt.toLocaleDateString(activeLocale(),
     {day:"2-digit",month:"2-digit",year:"numeric"}).replace(/\.$/,""):"";
-  return(<div className="wm no-print">
-    <div className="wm-head"><span className="wm-kw">{tt("KW")} {kw}</span>
-      <span className="wm-range">{mon?`${tt(DAYS[0])} ${fmt(mon)} – ${tt(DAYS[6])} ${fmtJahr(sun)}`:""}</span>
-      {hasFilter&&<span className="wm-found">{totalMatch} {tt("Treffer")}</span>}</div>
-    <div className="wm-scroll" style={maxH?{maxHeight:maxH+"px"}:undefined}><div className="wm-grid" data-anker="wochenplan.raster">
-      {days.map(({d,dt},di)=>{const cards=grid[di];
-        return(<div key={d} className={"wm-col"+(d>=5?" we":"")+(dt&&isoDay(dt)===todayISO?" today":"")}>
-          <div className="wm-dh"><span className="wm-n">{dt?String(dt.getDate()).padStart(2,"0"):""}</span><span className="wm-d">{tt(DAYS_S[d])}</span>{dt&&isoDay(dt)===todayISO&&<span className="wm-today">{tt("Heute")}</span>}</div>
-          {cards.map(c=>(
-            <div key={c.bi} className={"wm-card st-"+c.cls} data-anker="wochenplan.karte" role="button" tabIndex={0}
+  const tagKlasse=(d,dt)=>(d>=5?" we":"")+(dt&&isoDay(dt)===todayISO?" today":"");
+  const karteVon=(c,d)=>(
+            <div className={"wm-card st-"+c.cls+(c.passt?"":" wm-gedimmt")+(c.luecken.length?" wm-unvollstaendig":"")} data-anker="wochenplan.karte" role="button" tabIndex={0}
+              title={c.luecken.length?tt("Unvollständig")+": "+c.luecken.map(l=>lueckeKurz(l,tt)).join(", "):undefined}
               onClick={()=>onOpen(c.bi)} onKeyDown={e=>{if(e.key==="Enter")onOpen(c.bi);}}>
               <span className="wm-spine"/>
+              {c.spur&&<span className={"wm-spur s-"+c.spur} title={tt(SPUREN[c.spur].name)}>{tt(SPUREN[c.spur].kurz)}</span>}
               {c.multi&&<span className="wm-span">⇥ {tt(DAYS_S[c.from])}–{tt(DAYS_S[c.to])} · {c.durchgehend?tt("durchgehend"):`${c.tage} ${tt("Tage")}`}</span>}
               <div className="wm-top">
                 <span className="wm-name">{c.title}</span>
@@ -5653,10 +5747,20 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
                     cette carte-là qui affiche encore « AUSFALL · UNBEZAHLT ». */}
                 <RichtigstellungMarke bezug={{weekTag:week.tag,bi:c.bi,tag:d}}/>
                 {c.warn&&<span className="wm-warn" title={tt("Hinweis: Zertifikat / Arbeitszeit prüfen")}>⚠</span>}
+                {/* Wortlaut 374 : « dupliquer completement toutes ls infos du
+                    baustellekasten pour le jour suivant ». */}
+                {onDuplizieren&&d<6&&<button type="button" className="wm-dup" data-anker="wochenplan.duplizieren"
+                  title={tt("Tag duplizieren")} aria-label={tt("Tag duplizieren")+" · "+tt(DAYS[d])}
+                  onClick={e=>{e.stopPropagation();onDuplizieren(c.bi,d);}}>⧉</button>}
                 {onDelSchicht&&<button className={"wm-del"+(c.letzte?" kaskade":"")}
                   title={c.letzte?tt("Letzte Schicht dieses Kastens — löscht die Baustelle in der ganzen Anwendung"):tt("Schicht löschen")}
                   onClick={e=>{e.stopPropagation();onDelSchicht(c.bi,d);}}>{tt("×")}</button>}
               </div>
+              {c.kopiertVon!=null&&<span className="wm-kopie" title={tt("Dupliziert, noch nicht angepasst")}>⧉ {tt("von")} {tt(DAYS_S[c.kopiertVon])}</span>}
+              {c.luecken.length>0&&<div className="wm-luecken" data-anker="wochenplan.luecken">
+                <b>⛔ {tt("UNVOLLSTÄNDIG")} · {c.luecken.length} {tt("fehlen")}</b>
+                <span>{c.luecken.slice(0,3).map(l=>lueckeKurz(l,tt)).join(" · ")}{c.luecken.length>3?" · …":""}</span>
+              </div>}
               <div className="wm-meta">{c.uhrzeit&&<b>{c.uhrzeit}</b>}{c.uhrzeit&&(c.kunde||c.anr)&&<i className="wm-dot"/>}{c.kunde&&<span className="wm-kunde">{c.kunde}</span>}{c.anr&&<span className="wm-anr">{c.anr}</span>}</div>
               {c.team.length>0&&<div className="wm-crew" data-anker="wochenplan.besetzung">{c.team.map((t,i)=>(
                 <div key={i} className="wm-crow"><span className="wm-ava" style={{backgroundImage:wmAva(t.nm||t.fn)}}>{wmInitials(t.nm)}</span>
@@ -5670,46 +5774,86 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
                 <span className="wm-ticks"><span className={"wm-tick"+(c.ln?" on":"")}>LN</span><span className={"wm-tick"+(c.re?" on":"")}>RE</span><span className={"wm-tick"+(c.lo?" on":"")}>LO</span></span>
                 <span className={"wm-conf"+(c.names&&c.confd===c.names?" done":"")}>{c.names&&c.confd===c.names?"✓ ":""}{c.confd}/{c.names}</span>
               </div>
-            </div>))}
-          {/* 05.09.2026 — S20 (la Schicht sur le bord du mois). LE GESTE QUI
-                CRÉE UNE SCHICHT N'ÉTAIT PAS UN BOUTON. Cette tuile « ＋
-                Baustelle » est LE chemin de création d'un Kasten sur un jour
-                donné (`addForDay` : bloc neuf + 07:00-15:00 + ouverture du
-                Kasten) — et c'était un `div role="button" tabIndex=0` qui
-                n'écoutait QUE la touche Entrée. Trois conséquences mesurées :
-                (1) au clavier, la barre d'espace — le geste normal sur un
-                bouton, WAI-ARIA button pattern — ne créait rien ; (2) aucune
-                énumération de boutons (lecteur d'écran, sonde SCHIRM) ne
-                voyait le geste : la remesure S20 a conclu « aucun bouton de
-                création dans le Wochenplan » et n'a donc pas pu jouer la
-                création de BS-KETTE-NACHT ; (3) en lecture seule (`onAddDay`
-                nul) la tuile restait cliquable-en-apparence et ne faisait
-                rien. Un vrai `<button>` rend les trois : Entrée ET Espace, un
-                nom accessible, et un refus que le navigateur porte lui-même.
-                05.09.2026, S04 : ce commentaire était posé DANS l'expression
-                de retour du `.map` — une accolade de commentaire suivie du
-                `<button>` : deux expressions collées dans un `=>( … )`,
-                et le fichier ne se parsait plus du tout
-                (« Unexpected token key », l. 2965). L'app entière ne se
-                compilait pas. Un commentaire JSX n'est valide qu'en position
-                d'ENFANT ; il remonte donc ici, au-dessus du `.map`. */}
-          {!hasFilter&&Array.from({length:Math.max(0,3-cards.length)}).map((_,i)=>(
-            <button key={"e"+i} type="button" className="wm-slot" disabled={!onAddDay}
+            </div>);
+  return(<div className={"wm wm-dichte-"+dichte}>
+    <div className="wm-head"><span className="wm-kw">{tt("KW")} {kw}</span>
+      <span className="wm-range">{mon?`${tt(DAYS[0])} ${fmt(mon)} – ${tt(DAYS[6])} ${fmtJahr(sun)}`:""}</span>
+      {hasFilter&&<span className="wm-found">{totalMatch} {tt("Treffer")}</span>}
+      <span className="wm-dichte no-print" role="group" aria-label={tt("Ansicht")} data-anker="wochenplan.dichte">
+        {[["uebersicht","Übersicht"],["normal","Normal"],["detail","Detail"]].map(([k,l])=>(
+          <button key={k} type="button" className={"pa2-chip"+(dichte===k?" pa2-chip-an":"")} aria-pressed={dichte===k} onClick={()=>setDichte(k)}>{tt(l)}</button>))}
+      </span>
+      {unvollstaendig>0&&<span className="wm-luecken-leiste no-print" data-anker="wochenplan.unvollstaendig">
+        <button type="button" className={"wm-luecken-zahl"+(nurLuecken?" an":"")} aria-pressed={nurLuecken}
+          title={nurLuecken?tt("Alle Schichten zeigen"):tt("Nur unvollständige Schichten zeigen")}
+          onClick={()=>{setNurLuecken(v=>!v);setSprung(0);}}>⛔ {unvollstaendig} {unvollstaendig===1?tt("Schicht unvollständig"):tt("Schichten unvollständig")}</button>
+        <button type="button" className="wm-luecken-sprung" title={tt("Zur nächsten unvollständigen Schicht")} onClick={springe}>{tt("Nächste")} ↓</button>
+      </span>}</div>
+    {/* Lot E (concept §7.3) : la barre des jours du téléphone. Chaque jour
+        dit son nombre de Schichten et porte un point bordeaux quand l'une
+        d'elles est incomplète ; un appui amène la grille sur ce jour. */}
+    <div className="wm-tage-leiste no-print" role="group" aria-label={tt("Tag wählen")} data-anker="wochenplan.tage">
+      {days.map(({d,dt})=>{const n=zeilen.filter(z=>z.karten[d]).length;const rot=zeilen.some(z=>z.karten[d]&&z.karten[d].luecken.length);
+        return(<button key={d} type="button" className={"wm-tag-knopf"+tagKlasse(d,dt)} onClick={()=>zuTag(d)}
+          aria-label={tt(DAYS[d])+(n?" · "+n+" "+(n===1?tt("Schicht"):tt("Schichten")):"")+(rot?" · "+tt("unvollständig"):"")}>
+          <b>{tt(DAYS_S[d])}</b><span>{dt?String(dt.getDate()).padStart(2,"0"):""}</span>
+          <i className="wm-tag-zahl">{n||""}{rot&&<span className="wm-tag-rot" aria-hidden="true"/>}</i></button>);})}
+    </div>
+    <div className="wm-scroll" ref={rahmenRef} style={maxH?{maxHeight:maxH+"px"}:undefined}><div className="wm-grid wm-zeilen" data-anker="wochenplan.raster">
+      <div className="wm-ecke"><span className="wm-ecke-t">{tt("Baustelle")}</span></div>
+      {days.map(({d,dt})=>(
+        <div key={"k"+d} data-tag={d} className={"wm-dh wm-kopf"+tagKlasse(d,dt)}><span className="wm-n">{dt?String(dt.getDate()).padStart(2,"0"):""}</span><span className="wm-d">{tt(DAYS_S[d])}</span>{dt&&isoDay(dt)===todayISO&&<span className="wm-today">{tt("Heute")}</span>}</div>))}
+      {linien.map(L=>(<React.Fragment key={"l"+L.schluessel}>
+        <div className={"wm-zl"+(L.offen?" wm-zl-rot":"")+(L.spuren.length>1?" wm-zl-spuren":"")} data-anker="wochenplan.zeile" role="button" tabIndex={0}
+          style={L.spuren.length>1?{gridRow:`span ${L.spuren.length}`}:undefined}
+          title={L.titel||tt("Baustelle")} onClick={()=>onOpen(L.kopf.bi)} onKeyDown={e=>{if(e.key==="Enter"&&e.target===e.currentTarget)onOpen(L.kopf.bi);}}>
+          <b className="wm-zl-name">{L.titel||tt("(ohne Namen)")}</b>
+          {(L.anr||L.kunde)&&<span className="wm-zl-meta">{[L.anr,L.kunde].filter(Boolean).join(" · ")}</span>}
+          {L.spurCodes.length>0&&<span className="wm-zl-spuren" aria-label={tt("Schichten")}>
+            {L.spurCodes.includes("N")&&L.spurCodes.length>1&&<span className="wm-zl-rund">◷ {tt("rund um die Uhr")}</span>}
+            {L.spurCodes.map(c=><span key={c} className={"wm-spur s-"+c} title={tt(SPUREN[c].name)}>{tt(SPUREN[c].kurz)}</span>)}</span>}
+          <span className="wm-zl-zahl">{L.schichten} {L.schichten===1?tt("Schicht"):tt("Schichten")} · {L.personen} {L.personen===1?tt("Person"):tt("Personen")}</span>
+          {L.offen>0&&<span className="wm-zl-luecken">⛔ {L.offen} {tt("unvollständig")}</span>}
+          {L.deckung.map(x=>x.befund.map((f,i)=>(
+            <span key={x.d+"-"+i} className="wm-zl-deckung" title={tt("Rund um die Uhr: Abdeckung der 24 Stunden")}>
+              ⚠ {tt(DAYS_S[x.d])} {f.art==="luecke"?tt("Lücke"):tt("Überlappung")} {f.von}–{f.bis}</span>)))}
+          {(()=>{const st=sollText(L.kopf.b.soll);return st?<span className="wm-zl-soll" title={tt("Sollbesetzung")}>{tt("Soll")}: {st}</span>:null;})()}
+          {onSoll&&<button type="button" className="wm-zl-plus" data-anker="wochenplan.soll"
+            title={tt("Sollbesetzung der Baustelle festlegen")}
+            onClick={e=>{e.stopPropagation();onSoll(L.kopf.bi);}}>{tt("Soll")}</button>}
+          {onSpuren&&<button type="button" className="wm-zl-plus" data-anker="wochenplan.schichten"
+            title={tt("Früh-, Spät-, Nacht- oder Tagschicht hinzufügen")}
+            onClick={e=>{e.stopPropagation();onSpuren(L.kopf.bi);}}>＋ {tt("Schicht")}</button>}
+        </div>
+        {L.spuren.map(z=>(<React.Fragment key={"z"+z.bi}>
+        {days.map(({d,dt})=>{const c=z.karten[d];
+          if(c)return<div key={d} className={"wm-zelle"+tagKlasse(d,dt)}>{karteVon(c,d)}</div>;
+          // Une case vide ENTRE le premier et le dernier jour de la Baustelle
+          // est une interruption : elle se voit (concept §8.3), prévue ou
+          // oubliée. Avant et après, la case est simplement libre.
+          const luecke=z.von!=null&&d>z.von&&d<z.bis;
+          return<div key={d} className={"wm-zelle wm-leer"+(luecke?" wm-luecke":"")+tagKlasse(d,dt)}>
+            {luecke&&<span className="wm-luecke-t">{tt("kein Einsatz")}</span>}
+            {z.spur&&<span className={"wm-spur wm-spur-leer s-"+z.spur} aria-hidden="true">{z.spur}</span>}
+            {onTagAktivieren&&!filterAn&&<button type="button" className="wm-tag-plus" title={tt("Tag für diese Baustelle planen")}
+              aria-label={tt("Tag für diese Baustelle planen")+" · "+tt(DAYS[d])} onClick={()=>onTagAktivieren(z.bi,d)}>＋</button>}
+          </div>;})}
+        </React.Fragment>))}
+      </React.Fragment>))}
+      {!filterAn&&<>
+        <div className="wm-zl wm-zl-neu"><b className="wm-zl-name">＋ {tt("Neue Baustelle")}</b><span className="wm-zl-zahl">{tt("am gewählten Tag")}</span></div>
+        {days.map(({d,dt})=>(
+          <div key={"n"+d} className={"wm-zelle wm-leer wm-neu"+tagKlasse(d,dt)}>
+            <button type="button" className="wm-slot" disabled={!onAddDay}
               style={{font:"inherit",color:"inherit"}} title={tt("Baustelle hinzufügen")}
               onClick={()=>onAddDay&&onAddDay(d)}>
-              <span className="wm-slot-ic">＋</span><span className="wm-slot-t">{tt("Baustelle")}</span></button>))}
-          {!hasFilter&&cards.length>=3&&onAddDay&&<button className="wm-add no-print" onClick={()=>onAddDay(d)}>+ {tt("Schicht")}</button>}
-          {hasFilter&&!cards.length&&<div className="wm-free">—</div>}
-        </div>);})}
+              <span className="wm-slot-ic">＋</span><span className="wm-slot-t">{tt("Baustelle")}</span></button></div>))}
+      </>}
+      {filterAn&&!zeilen.length&&<div className="wm-free wm-free-zeile">—</div>}
     </div></div>
   </div>);
 }
 
-// ---------- PLAN (editierbar · Gemeldet/Abgerechnet · Treffpunkt/Ansprechpartner) ----------
-// Hinweise (KEIN Blocker): abgelaufene Zertifikate + Arbeitszeitgesetz (11h Ruhe, >10h)
-// Combien de candidats l'assistant MONTRE. Lu par le rendu ET par le
-// comparatif de strategie (U7.1) : deux 10 recopies auraient diverge au
-// premier reglage, et la puce aurait juge un ecran qui n'existe plus.
 const VU_KANDIDATEN=10;
 // ============================================================
 //  03.09.2026 — WILFRID TRANCHE (Q27) : LA DATE DE BASCULE DE L'IST-ZEIT.
@@ -5759,6 +5903,17 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // sur le seul magasin qu'on a, et `magazine` le DIT — ce n'est pas un repli
   // muet, c'est le comportement d'hier, nommé.
   befund=null}){
+  // Wortlaut 374 : la feuille de duplication d'un jour et son annulation.
+  // Posés en tête : un hook ne vit jamais derrière le retour anticipé
+  // « Noch keine Woche vorhanden ».
+  const [dupBogen,setDupBogen]=useState(null);   // {bi,von,ziele:[d],teile:{infos,team,material},modi:{d:modus}}
+  const [dupZurueck,setDupZurueck]=useState(null); // {bi,vorher,nachher,bis}
+  // Wortlaut 374/375 : la feuille des Spuren d'une Baustelle (Früh, Spät,
+  // Nacht, Tag ; « rund um die Uhr » sur deux ou trois Schichten, au choix).
+  const [spurBogen,setSpurBogen]=useState(null);   // {bi,wahl:[codes]}
+  // Concept §8.1 : la feuille de la Sollbesetzung d'une Baustelle.
+  const [sollBogen,setSollBogen]=useState(null);   // {bi,zeilen:[{funktion,anzahl}]}
+  useEffect(()=>{if(!dupZurueck)return;const t=setTimeout(()=>setDupZurueck(null),Math.max(0,dupZurueck.bis-Date.now()));return()=>clearTimeout(t);},[dupZurueck]);
   const befundKarteHier=useMemo(()=>karteOder(befund,{ist}),[befund,ist]);
   // 03.09.2026 (R08/A6) — LES POSTES OUVERTS A L'INSTANT, PAR CLE
   // `${week.tag}:${bi}:${pi}:${d}`. Depuis Q25 la ligne neuve est entierement
@@ -6870,7 +7025,97 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     if(addLaeuft.current)return;addLaeuft.current=true;
     try{const idx=week.blocks.length;mut(w=>w.blocks.push(emptyBlock()));kastenAngelegt(idx);openKasten(idx);}
     finally{addLaeuft.current=false;}};
-  const addForDay=(d)=>{if(monatSperrt(d))return;if(nurLesen)return;const idx=week.blocks.length;mut(w=>{const nb=emptyBlock();nb.days[d].uhrzeit="07:00-15:00";w.blocks.push(nb);});kastenAngelegt(idx,d);openKasten(idx);};
+  // Wortlaut 375 : une marque du jour (« Kein Material nötig », « Ohne
+  // Fahrzeug »), posée ou retirée par la même porte que toute écriture du plan.
+  // ============================================================
+  //  Wortlaut 374/375/378 — DUPLIQUER UN JOUR À 100 %, « le plus confortable
+  //  possible, tous les outils à notre dispo ». La feuille choisit les jours
+  //  cibles (suivant, jusqu'au vendredi, jusqu'au dimanche, jours ouvrés, ou
+  //  un par un), les parts (infos, équipe, matériel) et, pour chaque cible
+  //  déjà remplie, la réponse : écraser, compléter, sauter. La règle vit dans
+  //  lib/tagDuplizieren.js ; ici la porte du plan (`mut`), la porte des
+  //  personnes (`kopieDurchDieTuer` sur le jour CIBLE), un message par
+  //  personne et dix secondes pour annuler.
+  // ============================================================
+  const dupOeffnen=(bi,von)=>{if(nurLesen)return;const b=week.blocks[bi];if(!b)return;
+    const ziele=zielTage(von,"folgetag");
+    setDupBogen({bi,von,ziele,teile:{infos:true,team:true,material:true},
+      modi:Object.fromEntries(ziele.map(d=>[d,zielBelegt(b,d)?"":DUP_MODUS.UEBERSCHREIBEN]))});};
+  const dupAusfuehren=(bogen)=>{if(nurLesen||!bogen)return;
+    const {bi,von,teile}=bogen;
+    const ziele=bogen.ziele.filter(d=>bogen.modi[d]&&bogen.modi[d]!=="ueberspringen"&&!monatSperrt(d));
+    if(!ziele.length){setDupBogen(null);return;}
+    const vorher=JSON.parse(JSON.stringify(week.blocks[bi]));
+    let raus=[];let bericht={personen:0,material:0};let nachher=null;let personenIds=new Map();
+    mut(w=>{let b=w.blocks[bi];if(!b)return;const r0=[];const rep={personen:0,material:0};const ids=new Map();
+      for(const d of ziele){const r=tagDuplizieren(b,von,d,{modus:bogen.modi[d],teile});if(r.refus)continue;b=r.block;
+        rep.personen+=r.kopiert.personen;rep.material+=r.kopiert.material;
+        (b.pers||[]).forEach(pp=>{const pd=pp.perDay&&pp.perDay[d];if(!pd)return;
+          for(const x of kopieDurchDieTuer(pd,(nm)=>tuerFuerName(nm,dayDate(week.monday,d),clean(pd.funktion),clean(pd.zweitfunktion))))
+            r0.push({name:x.name,tag:d,gruende:x.gruende});
+          const eff=effektivePerson(pd,data.stammdaten);
+          if(eff.maId){if(!ids.has(eff.maId))ids.set(eff.maId,[]);ids.get(eff.maId).push(d);}});}
+      w.blocks[bi]=b;nachher=JSON.parse(JSON.stringify(b));raus=r0;bericht=rep;personenIds=ids;});
+    setDupBogen(null);
+    // UN message par personne pour toute la duplication (concept §5.9).
+    const baustelle=clean((vorher.titles||[])[von])||clean((vorher.titles||[]).find(Boolean))||"—";
+    personenIds.forEach((tage,id)=>{const key=`${week.tag}:${bi}:dup:${id}:${tage.join(",")}`;
+      if(zuweisNotifiziert.current.has(key))return;zuweisNotifiziert.current.add(key);
+      melde({...schichtZuweisungNotif(id,baustelle,{wi,weekTag:week.tag,block:bi,tag:tage[0]}),
+        text:`${baustelle} · ${tage.map(t=>tt(DAYS_S[t])).join(", ")} — ${tt("bitte bestätigen.")}`});});
+    logEreignis({domaene:"plan",aktion:"tag_dupliziert",ref:week.tag,vorher:null,nachher:baustelle,
+      details:{woche:week.tag,block:bi,von,nach:ziele,teile,modi:bogen.modi,personen:bericht.personen,material:bericht.material,
+        abgewiesen:raus.map(a=>({name:a.name,tag:a.tag,gruende:a.gruende}))}}).catch(()=>{});
+    const refus=[...new Map(raus.map(a=>[a.name+"|"+a.tag,a])).values()].map(a=>{const gr=sperrText(a.gruende,tt,dateLabel);
+      return "⛔ "+a.name+" ("+tt(DAYS_S[a.tag])+") "+tt("kann nicht eingeplant werden")+(gr?" — "+gr:"");}).join(" · ");
+    toast(`⧉ ${tt("Dupliziert")}: ${tt(DAYS_S[von])} → ${ziele.map(d=>tt(DAYS_S[d])).join(", ")}${refus?" · "+refus:""}`,refus?"warn":"ok");
+    setDupZurueck({bi,vorher,nachher,bis:Date.now()+10000});};
+  const dupRueckgaengig=()=>{const u=dupZurueck;if(!u||nurLesen)return;
+    // On ne défait que ce qu'on a fait : si le Kasten a bougé depuis (un
+    // collègue, une autre saisie), l'annulation se refuse et le dit.
+    // La comparaison se fait sur la forme STOCKÉE (packWeek) : le Kasten relu
+    // après l'écriture est normalisé (champs vides complétés), et un JSON brut
+    // y voyait une différence qui n'existe pas (mesuré au navigateur le 07.10).
+    const jetzt=week.blocks[u.bi];
+    const form=(b)=>JSON.stringify(packWeek({tag:week.tag,monday:week.monday,blocks:[b]}).blocks[0]);
+    if(!jetzt||form(jetzt)!==form(u.nachher)){toast(tt("Der Kasten wurde inzwischen geändert — nichts zurückgenommen."),"warn");setDupZurueck(null);return;}
+    mut(w=>{w.blocks[u.bi]=JSON.parse(JSON.stringify(u.vorher));});
+    logEreignis({domaene:"plan",aktion:"tag_duplizieren_zurueck",ref:week.tag,details:{woche:week.tag,block:u.bi}}).catch(()=>{});
+    setDupZurueck(null);toast(tt("Duplizierung zurückgenommen"),"ok");};
+  const spurenOeffnen=(bi)=>{if(nurLesen)return;const b=week.blocks[bi];if(!b)return;
+    const zl=clean(b.zeile);const da=zl?week.blocks.filter(x=>x&&clean(x.zeile)===zl).map(x=>clean(x.spur)).filter(Boolean):[];
+    setSpurBogen({bi,da,wahl:da.slice()});};
+  const spurenAusfuehren=(bogen)=>{if(nurLesen||!bogen)return;
+    const neu=bogen.wahl.filter(c=>!bogen.da.includes(c));if(!neu.length&&bogen.da.length){setSpurBogen(null);return;}
+    // La Spur du Kasten de départ, s'il n'en a pas : la première choisie.
+    const wunsch=bogen.da.length?neu:bogen.wahl;
+    let ergebnis=null;
+    mut(w=>{const r=spurenAnlegen(w,bogen.bi,wunsch);if(r.refus)return;w.blocks=r.woche.blocks;ergebnis=r;});
+    setSpurBogen(null);
+    if(!ergebnis){toast(tt("Keine neue Schicht angelegt."),"warn");return;}
+    const titel=clean((week.blocks[bogen.bi].titles||[]).find(Boolean))||tt("Baustelle");
+    logEreignis({domaene:"plan",aktion:"schichten_angelegt",ref:week.tag,nachher:titel,
+      details:{woche:week.tag,block:bogen.bi,zeile:ergebnis.zeile,spuren:wunsch,neu:ergebnis.neu}}).catch(()=>{});
+    toast(`◷ ${titel}: ${wunsch.map(c=>tt(SPUREN[c].kurz)).join(", ")} — ${tt("ohne Uhrzeit angelegt, bitte Uhrzeit und Team eintragen.")}`,"ok");};
+  const sollOeffnen=(bi)=>{if(nurLesen)return;const b=week.blocks[bi];if(!b)return;
+    setSollBogen({bi,zeilen:(sollNormalisieren(b.soll)||[]).map(x=>({...x}))});};
+  const sollSpeichern=(bogen)=>{if(nurLesen||!bogen)return;
+    const soll=sollNormalisieren(bogen.zeilen);
+    const b0=week.blocks[bogen.bi];if(!b0)return;
+    const zl=clean(b0.zeile);
+    // La Sollbesetzung vaut pour la BAUSTELLE : toutes les Spuren de la ligne.
+    mut(w=>{w.blocks.forEach((b,i)=>{if(!b)return;if(i===bogen.bi||(zl&&clean(b.zeile)===zl)){if(soll)b.soll=soll.map(x=>({...x}));else delete b.soll;}});});
+    logEreignis({domaene:"plan",aktion:"sollbesetzung_gesetzt",ref:week.tag,
+      vorher:sollText(b0.soll)||null,nachher:sollText(soll)||null,details:{woche:week.tag,block:bogen.bi,zeile:zl||null}}).catch(()=>{});
+    setSollBogen(null);toast(soll?`${tt("Sollbesetzung")}: ${sollText(soll)}`:tt("Sollbesetzung entfernt"),"ok");};
+  const setMarke=(bi,d,name,wert)=>{if(nurLesen||monatSperrt(d))return;
+    mut(w=>{const D=w.blocks[bi]&&w.blocks[bi].days[d];if(D)markeSetzen(D,name,wert?true:null);});};
+  const addForDay=(d)=>{if(monatSperrt(d))return;if(nurLesen)return;const idx=week.blocks.length;mut(w=>{const nb=emptyBlock();
+    // Wortlaut 374 (07.10.2026) : « l heure doit venir non remplie..c est tjrs
+    // a nous meme de mettre l heure ». Le jour naît PLANIFIÉ par sa marque,
+    // jamais par une heure inventée ; la Schicht reste incomplète (rouge
+    // foncé) tant que l'heure n'est pas tapée.
+    markeSetzen(nb.days[d],"geplant",true);w.blocks.push(nb);});kastenAngelegt(idx,d);openKasten(idx);};
   const startResize=(e)=>{e.preventDefault();const y0=(e.touches?e.touches[0].clientY:e.clientY),h0=mosaicH;
     const move=(ev)=>{const y=ev.touches?ev.touches[0].clientY:ev.clientY;setMosaicH(Math.max(160,Math.min(760,h0+(y-y0))));};
     const up=()=>{window.removeEventListener("mousemove",move);window.removeEventListener("mouseup",up);window.removeEventListener("touchmove",move);window.removeEventListener("touchend",up);};
@@ -6934,7 +7179,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // vaut maintenant pour toutes. Le prédicat est celui du procès verbal
     // ci-dessus, au caractère près : ce qui est compté est exactement ce qui
     // est retiré (n°326 — la boîte ne ment ni en trop, ni en moins).
-    mut(w=>{const z=w.blocks[bi];if(!z)return;Object.assign(z.days[d],{uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:"",status:"",kritisch:"",tp:"",ap:""});z.titles[d]="";z.pers.forEach(p=>Object.assign(p.perDay[d],leereZelle()));
+    mut(w=>{const z=w.blocks[bi];if(!z)return;Object.assign(z.days[d],{uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:"",status:"",kritisch:"",tp:"",ap:""});delete z.days[d].marken;z.titles[d]="";z.pers.forEach(p=>Object.assign(p.perDay[d],leereZelle()));
       z.mat=(z.mat||[]).filter(x=>!(x&&Number(x.tag)===d));});
     setOpenBi(null);};
   const delSchicht=(bi,d)=>{const b=week.blocks[bi];if(!b)return;
@@ -7051,7 +7296,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // F1 · 28.09.2026 — LA COPIE EST UNE AUTRE SCHICHT. Ses sept cellules
     // reçoivent des identifiants NEUFS : laisser ceux de l'original ferait
     // pointer deux cellules sur un seul Leistungsnachweis.
-    w.blocks.splice(bi+1,0,blockMitNeuenSids(cp));});
+    // Wortlaut 374/375 : la copie d'un Kasten entier est une NOUVELLE
+    // Baustelle ; elle quitte la ligne et la Spur de l'original.
+    w.blocks.splice(bi+1,0,blockMitNeuenSids(ausDerZeile(cp)));});
     const refus=[...new Map(abgewiesen.map(a=>[a.name+"|"+(sperrText(a.gruende,tt,dateLabel)||""),a])).values()]
       .map(a=>{const gr=sperrText(a.gruende,tt,dateLabel);
         return "⛔ "+a.name+" "+tt("kann nicht eingeplant werden")+(gr?" — "+gr:"");}).join(" · ");
@@ -7229,7 +7476,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // L'Ort fait partie du fingerprint de Bestätigung : le renommer fait passer
     // les confirmés en « neu bestätigen » — il faut le leur DIRE (dédup session).
     if(!nurLesen){const b0=week.blocks[bi];
-      if(b0)for(let d=0;d<7;d++)if(b0.days[d].uhrzeit||b0.days[d].kunde||b0.days[d].anr)meldeAenderung(bi,d);}
+      if(b0)for(let d=0;d<7;d++)if(tagGeplant(b0.days[d]))meldeAenderung(bi,d);}
     // 02.09.2026, agents — « Renommer une Baustelle laisse son adresse
     // orpheline sous l'ancien nom ». `stammdaten.baustellenAdr` est clé par
     // le NOM : renommé, le chantier perd son adresse (matrice « OHNE
@@ -7252,7 +7499,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       }
     }
     mut(w=>{const b=w.blocks[bi];
-    for(let d=0;d<7;d++)if(b.titles[d]||b.days[d].uhrzeit||b.days[d].kunde||b.days[d].anr)b.titles[d]=val;
+    for(let d=0;d<7;d++)if(b.titles[d]||tagGeplant(b.days[d]))b.titles[d]=val;
     if(!b.titles.some(Boolean))b.titles[0]=val;});};
   // ============================================================
   //  05.09.2026 (nuit) · S18 KONF2 — LE BAPTÊME DE LA BAUSTELLE LAISSE SA LIGNE.
@@ -7283,7 +7530,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     }};
   const toggleDay=async(bi,d)=>{
     const b0=week.blocks[bi];const D0=b0&&b0.days[d];if(!b0)return;
-    const aktiv=!!(D0.uhrzeit||D0.kunde||D0.anr);
+    const aktiv=!!(tagGeplant(D0));
     if(aktiv&&!nurLesen){
       // Désactiver un jour où des personnes sont posées = les retirer :
       // garde-fou + notif « Aus Schicht entfernt » aux confirmés (audit 23.07).
@@ -7332,11 +7579,12 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
           if(id&&!seen.has(id)){seen.add(id);melde(schichtAenderungNotif(id,baustelle,{wi,weekTag:week.tag,block:bi,tag:d}));}});
         if(seen.size)aendNotifiziert.current.add(key);}}
     mut(w=>{const b=w.blocks[bi];const D=b.days[d];
-    if(D.uhrzeit||D.kunde||D.anr){Object.assign(D,{uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:"",status:"",kritisch:"",tp:"",ap:""});b.titles[d]="";
+    if(tagGeplant(D)){Object.assign(D,{uhrzeit:"",kunde:"",anr:"",ln:"",lo:"",re:"",status:"",kritisch:"",tp:"",ap:""});delete D.marken;b.titles[d]="";
       // 02.09.2026 — les 245 : le matériel du jour désactivé part avec lui
       // (même geste que `delSchichtAusfuehren`, même prédicat).
       b.mat=(b.mat||[]).filter(x=>!(x&&Number(x.tag)===d));}
-    else{D.uhrzeit="07:00-15:00";b.titles[d]=b.titles.find(Boolean)||"";
+    // Wortlaut 374 : la réactivation pose la marque, pas « 07:00-15:00 ».
+    else{markeSetzen(D,"geplant",true);b.titles[d]=b.titles.find(Boolean)||"";
       // n°400 : le repli de nom pose par `setTitle` (l.2797) quand le Kasten
       // n'avait AUCUN jour a fait son temps — le nom vit desormais sur un
       // vrai jour. Laisse en place, il restait plante sur un jour vide et le
@@ -7766,7 +8014,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     // « findet nicht statt » qui dort dans sa cloche est devenue fausse.
     const stornoZurueckgenommen=istStatus&&stornoAufgehoben(D&&D.status,v);
     // 1) LA SAISIE, toujours et d'abord.
-    mut(w=>{w.blocks[bi].days[d][f]=v;});
+    // Wortlaut 374 (concept §5.7) : toucher une case dupliquée l'adapte ; la
+    // mention « ⧉ von … » s'efface au premier changement.
+    mut(w=>{const D=w.blocks[bi].days[d];D[f]=v;markeSetzen(D,"kopiertVon",null);});
     if(nurLesen)return;
     // 2) LE MOTIF — demandé APRÈS l'écriture, et c'est délibéré. La boîte de la
     // maison est asynchrone : la demander avant rendrait l'enregistrement du
@@ -8159,7 +8409,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       // le Verlauf de la COLONNE, et lui seul — l'émission de la cloche a
       // quitté ce bloc, parce qu'elle y lisait la mauvaise personne.
       entferntNotifiziert.current.delete(`${week.tag}:${bi}:${d}:${pi}:${e.zugewiesen}`);}
-    (f==="auto"?mutAuto:mut)(w=>{Object.assign(w.blocks[bi].pers[pi].perDay[d],e.patch);});};
+    (f==="auto"?mutAuto:mut)(w=>{Object.assign(w.blocks[bi].pers[pi].perDay[d],e.patch);
+      // Wortlaut 374 (§5.7) : la case dupliquée est adaptée dès qu'une personne change.
+      if(f!=="auto"&&w.blocks[bi].days[d])markeSetzen(w.blocks[bi].days[d],"kopiertVon",null);});};
   // ============================================================
   //  W5 · 30.09.2026, clause 241 ③ — `nameEntgangen` EST PARTI, ET SON MOTIF
   //  EST RESTÉ.
@@ -8252,7 +8504,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     mutMat(w=>{w.blocks[bi].mat.splice(mi,1);},matTagVon(bi,mi));};
   const renderKasten=(b,bi)=>{
     const hk=`${wi}_${bi}`;const title=b.titles.find(Boolean)||"";
-    const act=[];for(let d=0;d<7;d++){const D=b.days[d];if(D.uhrzeit||D.kunde||D.anr)act.push(d);}
+    const act=[];for(let d=0;d<7;d++){const D=b.days[d];if(tagGeplant(D))act.push(d);}
     return(<div key={bi} id={`kasten-${wi}-${bi}`} className="bcard k2">
       <div className="k2-head"><span className="k2-rail"/>
         <label className="k2-name-edit" title={tt("Baustellen-Name bearbeiten")}>
@@ -8374,14 +8626,27 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               title={(o.seit?tt("seit")+" "+dateLabel(new Date(o.seit)):"")+(o.inPruefung>0?" · "+o.inPruefung+" "+tt("in Prüfung"):"")}>
               {o.name}: {o.menge}{o.ueberfaellig?" ⏰":""}{o.inPruefung>0?" ⏳":""}</span>))}
           </div></div>);})()}
-      <div className="k2-days">{DAYS_S.map((ds,d)=>{const D=b.days[d];const on=!!(D.uhrzeit||D.kunde||D.anr);
+      <div className="k2-days">{DAYS_S.map((ds,d)=>{const D=b.days[d];const on=!!(tagGeplant(D));
         return<button key={d} className={"daychip"+(on?" on":"")} onClick={()=>toggleDay(bi,d)}>{ds}</button>;})}</div>
       {!act.length&&<div className="k2-empty"><span className="k2-empty-ic">🗓</span><span>{tt("Oben die Tage wählen — dann Mitarbeiter, Material und Status planen.")}</span></div>}
-      {b.days.map((D,d)=>{const on=D.uhrzeit||D.kunde||D.anr;if(!on)return null;
+      {b.days.map((D,d)=>{const on=tagGeplant(D);if(!on)return null;
         const kr=clean(D.kritisch).toUpperCase()==="JA";
         const stC=kr?C.red:D.status==="Erfolgreich"?C.green:D.status==="Ausfallschicht bezahlt"?C.amber:String(D.status||"").startsWith("Ausfallschicht")?C.red:D.status==="Problem"?C.amber:D.status==="Storniert"?C.slate:C.line;
         const dd=dayDate(week.monday,d);
         return(<div key={d} className="k2-day" style={{borderLeft:`4px solid ${stC}`}}>
+          {/* Wortlaut 374/375 : ce qui manque à CETTE Schicht, nommé là où on
+              le remplit, et les deux réponses qui valent information
+              (« Kein Material nötig », « Ohne Fahrzeug »). */}
+          {(()=>{const lk=schichtLuecken(b,d);const mk=markenVon(D);
+            return(<div className={"k2-luecken"+(lk.length?" rot":"")} data-anker="kasten.luecken">
+              {lk.length>0&&<b className="k2-luecken-t">⛔ {tt("UNVOLLSTÄNDIG")} · {lk.length} {tt("fehlen")}: {lk.map(l=>lueckeKurz(l,tt)).join(", ")}</b>}
+              <span className="k2-marken">
+                <label className="k2-marke"><input type="checkbox" checked={!!mk.ohneMaterial} disabled={nurLesen}
+                  onChange={e=>setMarke(bi,d,"ohneMaterial",e.target.checked)}/> {tt("Kein Material nötig")}</label>
+                <label className="k2-marke"><input type="checkbox" checked={!!mk.ohneFahrzeug} disabled={nurLesen}
+                  onChange={e=>setMarke(bi,d,"ohneFahrzeug",e.target.checked)}/> {tt("Ohne Fahrzeug")}</label>
+              </span>
+            </div>);})()}
           <div className="k2-dayh"><b className="k2-dn">{tt(DAYS[d])}</b>
             {/* n°160 : une rectification du Verlauf qui vise CE jour se voit
                 ICI, là où la valeur démentie continue de s'afficher. */}
@@ -9677,7 +9942,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         gardes ; une ligne posee se retire par la meme porte. */}
     <PlanungsPanel week={week} ctxFuer={assistCtx} gewichte={gewichte}
       stammdaten={data.stammdaten} tuerKontext={tuerKontext} sprache={LANG} nurLesen={nurLesen}
-      onUebernehmen={(z,name)=>setP(z.bi,z.pi,z.d,"gemeldet",name)}
+      onUebernehmen={(z,name)=>setP(z.bi,z.pi,z.d,
+        /* Wortlaut 378 : un REMPLACEMENT (ligne de conflit de la porte,
+           « Ersetzen ») s'écrit en « abgerechnet als », l'homme qui part ; le
+           nom annoncé reste. Un poste ouvert se remplit en « gemeldet als ». */
+        z&&z.art==="tuer"?"abgerechnet":"gemeldet",name)}
       onZuruecknehmen={(z)=>setP(z.bi,z.pi,z.d,"gemeldet","")}
       onAdressenErfassen={nurLesen?null:()=>setAdrOffen(true)}
       onKastenAnlegen={nurLesen?null:(block,werte)=>{
@@ -9686,7 +9955,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
            meme garde du mois clos que `addForDay`. Un refus rend false : le
            panneau garde alors la phrase. */
         if(monatSperrt(werte.d))return false;
-        const idx=week.blocks.length;mut(w=>w.blocks.push(block));kastenAngelegt(idx);return true;}}/>
+        const idx=week.blocks.length;mut(w=>w.blocks.push(block));kastenAngelegt(idx);return true;}}
+      onKastenOeffnen={(bi)=>openKasten(bi)}/>
     {(()=>{
       const b=baremAnzeige(baremHistorie,isoDay(new Date()),tt);   // meme source que `strategie`
       const dernier=baremHistorie.length?baremHistorie[baremHistorie.length-1]:null;
@@ -10266,7 +10536,107 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         <button className="linkbtn" onClick={()=>setSim(null)}>{tt("Verwerfen")}</button>
       </div>);
     })()}
-    <WochenboardGrid week={week} wi={wi} conf={conf} bestVon={(bi,d,pi)=>best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`)} search={search} filters={filters} maxH={openBi!=null?mosaicH:null} qualis={qualis} arbzg={arbzg} onOpen={openKasten} onAddDay={nurLesen?null:addForDay} onDelSchicht={nurLesen?null:delSchicht}/>
+    <WochenboardGrid week={week} wi={wi} conf={conf} bestVon={(bi,d,pi)=>best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`)} search={search} filters={filters} maxH={openBi!=null?mosaicH:null} qualis={qualis} arbzg={arbzg} onOpen={openKasten} onAddDay={nurLesen?null:addForDay} onDelSchicht={nurLesen?null:delSchicht} onTagAktivieren={nurLesen?null:(bi,d)=>{toggleDay(bi,d).catch(e=>console.warn("[plan] Tag aktivieren",e));}}
+      onDuplizieren={nurLesen?null:dupOeffnen} onSpuren={nurLesen?null:spurenOeffnen} onSoll={nurLesen?null:sollOeffnen}/>
+    {sollBogen&&week.blocks[sollBogen.bi]&&(()=>{const bg=sollBogen;const b=week.blocks[bg.bi];
+      const titel=clean((b.titles||[]).find(Boolean))||tt("Baustelle");
+      const setZ=(i,patch)=>setSollBogen(x=>({...x,zeilen:x.zeilen.map((z,j)=>j===i?{...z,...patch}:z)}));
+      const frei=FUNKTIONEN.filter(f=>!bg.zeilen.some(z=>z.funktion===f));
+      return(<div className="modal-bg" data-anker="wochenplan.soll-bogen" onClick={e=>e.target===e.currentTarget&&setSollBogen(null)}>
+        <div className="modal" role="dialog" aria-label={tt("Sollbesetzung")}>
+          <div className="modal-h"><b>{tt("Sollbesetzung")}</b></div>
+          <div className="modal-b dup-bogen">
+            <p className="dup-quelle"><b>{titel}</b></p>
+            <p className="hint">{tt("Die Sollbesetzung gilt für alle Schichten dieser Baustelle. Fehlt an einem Tag eine Funktion, wird die Schicht dunkelrot.")}</p>
+            <div className="dup-tage">
+              {bg.zeilen.map((z,i)=>(
+                <div key={z.funktion} className="dup-tag an soll-zeile">
+                  <span className="soll-fn"><b>{z.funktion}</b></span>
+                  <span className="dup-modus">
+                    <button type="button" className="pa2-chip" aria-label={tt("weniger")} onClick={()=>setZ(i,{anzahl:Math.max(0,(z.anzahl||0)-1)})}>−</button>
+                    <b className="soll-zahl">{z.anzahl||0}</b>
+                    <button type="button" className="pa2-chip" aria-label={tt("mehr")} onClick={()=>setZ(i,{anzahl:Math.min(99,(z.anzahl||0)+1)})}>＋</button>
+                  </span>
+                </div>))}
+            </div>
+            {frei.length>0&&<label className="k2-marke">{tt("Funktion hinzufügen")}
+              <select className="inp" value="" onChange={e=>{const f=e.target.value;if(f)setSollBogen(x=>({...x,zeilen:[...x.zeilen,{funktion:f,anzahl:1}]}));}}>
+                <option value="">—</option>{frei.map(f=><option key={f} value={f}>{f}</option>)}</select></label>}
+            <button type="button" className="btn-prim" data-anker="wochenplan.soll-ok" onClick={()=>sollSpeichern(bg)}>{tt("Speichern")}</button>
+            <button type="button" className="btn-ghost" onClick={()=>setSollBogen(null)}>{tt("Abbrechen")}</button>
+          </div></div></div>);})()}
+    {spurBogen&&week.blocks[spurBogen.bi]&&(()=>{const bg=spurBogen;const b=week.blocks[bg.bi];
+      const titel=clean((b.titles||[]).find(Boolean))||tt("Baustelle");
+      const setWahl=(wahl)=>setSpurBogen(x=>({...x,wahl:[...new Set([...x.da,...wahl])]}));
+      const neu=bg.wahl.filter(c=>!bg.da.includes(c));
+      return(<div className="modal-bg" data-anker="wochenplan.schichten-bogen" onClick={e=>e.target===e.currentTarget&&setSpurBogen(null)}>
+        <div className="modal" role="dialog" aria-label={tt("Schichten der Baustelle")}>
+          <div className="modal-h"><b>◷ {tt("Schichten der Baustelle")}</b></div>
+          <div className="modal-b dup-bogen">
+            <p className="dup-quelle"><b>{titel}</b></p>
+            <div className="lbl">{tt("Rund um die Uhr")}</div>
+            <div className="dup-schnell">
+              <button type="button" className="pa2-chip" onClick={()=>setWahl(["F","S","N"])}>{tt("3 Schichten: Früh, Spät, Nacht")}</button>
+              <button type="button" className="pa2-chip" onClick={()=>setWahl(["T","N"])}>{tt("2 Schichten: Tag und Nacht (12 h)")}</button>
+              <button type="button" className="pa2-chip" onClick={()=>setWahl(["F","S"])}>{tt("2 Schichten: Früh und Spät")}</button>
+            </div>
+            <div className="lbl">{tt("Oder einzeln wählen")}</div>
+            <div className="dup-teile">
+              {SPUR_CODES.map(c=>{const da=bg.da.includes(c);return(
+                <label key={c} className="k2-marke"><input type="checkbox" checked={bg.wahl.includes(c)} disabled={da}
+                  onChange={e=>setSpurBogen(x=>({...x,wahl:e.target.checked?[...x.wahl,c]:x.wahl.filter(y=>y!==c)}))}/>
+                  <span className={"wm-spur s-"+c}>{tt(SPUREN[c].kurz)}</span> {tt(SPUREN[c].name)}{da?" · "+tt("schon da"):""}</label>);})}
+            </div>
+            <p className="hint">{tt("Jede neue Schicht übernimmt Name, Kunde, A-Nummer, Ansprechpartner und Treffpunkt der Baustelle an ihren Tagen. Uhrzeit und Team bleiben leer: die trägst du selbst ein.")}</p>
+            <button type="button" className="btn-prim" data-anker="wochenplan.schichten-ok" disabled={!neu.length&&bg.da.length>0||!bg.wahl.length}
+              onClick={()=>spurenAusfuehren(bg)}>◷ {tt("Schichten anlegen")}{neu.length?` (${neu.length})`:""}</button>
+            <button type="button" className="btn-ghost" onClick={()=>setSpurBogen(null)}>{tt("Abbrechen")}</button>
+          </div></div></div>);})()}
+    {dupZurueck&&<div className="wm-dup-zurueck no-print" role="status" data-anker="wochenplan.duplizieren-zurueck">
+      <span>⧉ {tt("Tag dupliziert.")}</span>
+      <button type="button" className="btn-ghost" onClick={dupRueckgaengig}>{tt("Rückgängig")}</button></div>}
+    {dupBogen&&week.blocks[dupBogen.bi]&&(()=>{const bg=dupBogen;const b=week.blocks[bg.bi];
+      const titel=clean((b.titles||[])[bg.von])||clean((b.titles||[]).find(Boolean))||tt("Baustelle");
+      const setZiele=(ziele)=>setDupBogen(x=>({...x,ziele,modi:Object.fromEntries(ziele.map(d=>[d,x.modi[d]!==undefined?x.modi[d]:(zielBelegt(b,d)?"":DUP_MODUS.UEBERSCHREIBEN)]))}));
+      const offen=bg.ziele.filter(d=>!bg.modi[d]);
+      const keinTeil=!bg.teile.infos&&!bg.teile.team&&!bg.teile.material;
+      return(<div className="modal-bg" data-anker="wochenplan.duplizieren-bogen" onClick={e=>e.target===e.currentTarget&&setDupBogen(null)}>
+        <div className="modal" role="dialog" aria-label={tt("Tag duplizieren")}>
+          <div className="modal-h"><b>⧉ {tt("Tag duplizieren")}</b></div>
+          <div className="modal-b dup-bogen">
+            <p className="dup-quelle"><b>{titel}</b> · {tt(DAYS[bg.von])}{clean(b.days[bg.von].uhrzeit)?" · "+clean(b.days[bg.von].uhrzeit):""}</p>
+            <div className="lbl">{tt("Auf welche Tage?")}</div>
+            <div className="dup-schnell">
+              {[["folgetag","Folgetag"],["freitag","Bis Freitag"],["sonntag","Bis Sonntag"],["werktage","Nur Werktage"]].map(([k,l])=>(
+                <button key={k} type="button" className="pa2-chip" disabled={!zielTage(bg.von,k).length} onClick={()=>setZiele(zielTage(bg.von,k))}>{tt(l)}</button>))}
+            </div>
+            <div className="dup-tage">
+              {[0,1,2,3,4,5,6].filter(d=>d>bg.von).map(d=>{const an=bg.ziele.includes(d);const belegt=zielBelegt(b,d);const zs=zielAnsicht(b,d);
+                return(<div key={d} className={"dup-tag"+(an?" an":"")+(belegt?" belegt":"")}>
+                  <label className="dup-tag-wahl"><input type="checkbox" checked={an} disabled={monatSperrt(d)}
+                    onChange={e=>setZiele(e.target.checked?[...bg.ziele,d].sort((x,y)=>x-y):bg.ziele.filter(x=>x!==d))}/>
+                    <b>{tt(DAYS[d])}</b>
+                    <span className="dup-tag-stand">{belegt?[zs.uhrzeit||tt("ohne Uhrzeit"),zs.personen+" "+tt("Personen"),zs.material+" "+tt("Material")].join(" · "):tt("frei")}</span></label>
+                  {an&&belegt&&<span className="dup-modus" role="group" aria-label={tt("Der Tag ist schon belegt")}>
+                    {[[DUP_MODUS.UEBERSCHREIBEN,"Überschreiben"],[DUP_MODUS.ERGAENZEN,"Nur leere Felder ergänzen"],["ueberspringen","Diesen Tag überspringen"]].map(([m,l])=>(
+                      <button key={m} type="button" className={"pa2-chip"+(bg.modi[d]===m?" pa2-chip-an":"")} aria-pressed={bg.modi[d]===m}
+                        onClick={()=>setDupBogen(x=>({...x,modi:{...x.modi,[d]:m}}))}>{tt(l)}</button>))}
+                  </span>}
+                </div>);})}
+            </div>
+            <div className="lbl">{tt("Was wird kopiert?")}</div>
+            <div className="dup-teile">
+              {[["infos","Infos der Baustelle (Name, Uhrzeit, Kunde, A-Nummer, Ansprechpartner, Treffpunkt)"],["team","Team (Funktionen und Namen)"],["material","Material"]].map(([k,l])=>(
+                <label key={k} className="k2-marke"><input type="checkbox" checked={!!bg.teile[k]}
+                  onChange={e=>setDupBogen(x=>({...x,teile:{...x.teile,[k]:e.target.checked}}))}/> {tt(l)}</label>))}
+            </div>
+            <p className="hint">{tt("Status, kritisch, LN/RE/LO, Bestätigungen und Ist-Zeiten werden nicht kopiert.")}</p>
+            {offen.length>0&&<p className="dup-frage">{tt("Für belegte Tage bitte wählen: überschreiben, ergänzen oder überspringen.")}</p>}
+            <button type="button" className="btn-prim" data-anker="wochenplan.duplizieren-ok"
+              disabled={!bg.ziele.length||offen.length>0||keinTeil}
+              onClick={()=>dupAusfuehren(bg)}>⧉ {tt("Duplizieren")}{bg.ziele.length?` (${bg.ziele.length})`:""}</button>
+            <button type="button" className="btn-ghost" onClick={()=>setDupBogen(null)}>{tt("Abbrechen")}</button>
+          </div></div></div>);})()}
     {/* Wortlaut 25.07 (28) : la miniature demande d'abord, supprime ensuite. */}
     {loeschFrage&&<Bestaetigen
       titel={tt("Diese Schicht wirklich löschen?")}
@@ -12199,7 +12569,7 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
   const rows=[];
   if(week)week.blocks.forEach((b,bi)=>{const title=b.titles.find(Boolean)||("Baustelle "+(bi+1));
     for(let d=0;d<7;d++){const D=b.days[d];
-      if(!(D.uhrzeit||D.kunde||D.anr))continue;
+      if(!(tagGeplant(D)))continue;
       const team=E.filter(e=>e.block===bi&&e.tag===d);
       const rec0=lnState[lnKey(week.tag,bi,d)];
       // ============================================================
@@ -13331,7 +13701,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
     (week.blocks||[]).forEach((b,bi)=>{if(!b)return;
       const titel=((b.titles||[]).find(Boolean))||("Baustelle "+(bi+1));
       for(let d=0;d<7;d++){const D=(b.days&&b.days[d])||{};
-        if(!(D.uhrzeit||D.kunde||D.anr))continue;
+        if(!(tagGeplant(D)))continue;
         const dd=dayDate(week.monday,d);
         out.push({id:`${bi}|${d}`,bi,d,
           // Le titre du JOUR quand il existe, celui du Kasten sinon — c'est
@@ -13390,7 +13760,7 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
   // ligne dit d'où elle sort, et l'Einsatzleiter décide.
   const[bedarfBi,setBedarfBi]=useState(null);
   const teamUndTage=(b)=>{
-    const tage=b.days.filter((D,i)=>D.uhrzeit||D.kunde||D.anr||b.titles[i]).length||1;
+    const tage=b.days.filter((D,i)=>tagGeplant(D)||b.titles[i]).length||1;
     const leute=new Set();
     (b.pers||[]).forEach(p=>(p.perDay||[]).forEach(pd=>{
       // W5 (clause 241 ①) : la personne EFFECTIVE — le comptage de
@@ -13470,13 +13840,13 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
     w.blocks[bi].mat[mi]=matNormalisieren(m);});
   const total=week?week.blocks.reduce((s,b)=>s+b.mat.length,0):0;
   const planBloecke=useMemo(()=>!week?[]:week.blocks.map((b,bi)=>{
-    const tage=[];(b.days||[]).forEach((d,i)=>{if(d&&(d.uhrzeit||d.kunde||d.anr)||(b.titles||[])[i])tage.push(i);});
+    const tage=[];(b.days||[]).forEach((d,i)=>{if(d&&(tagGeplant(d))||(b.titles||[])[i])tage.push(i);});
     (b.mat||[]).forEach(m=>{if(clean(m&&m.name))tage.push(m.tag??0);});
     const aktiv=tage.length>0||clean(b.addr);
     return {b,bi,ersterTag:tage.length?Math.min(...tage):99,aktiv};
   }).filter(x=>x.aktiv).sort((a,b)=>a.ersterTag-b.ersterTag||a.bi-b.bi),[week]);
   const dayLabels=(b)=>{const ds=[...new Set([...b.mat.map(m=>m.tag??0),
-      ...b.days.map((D,i)=>(D.uhrzeit||D.kunde||D.anr||b.titles[i])?i:-1)])].filter(d=>d>=0).sort();
+      ...b.days.map((D,i)=>(tagGeplant(D)||b.titles[i])?i:-1)])].filter(d=>d>=0).sort();
     return ds.map(d=>{const dd=dayDate(week.monday,d);return tt(DAYS_S[d])+(dd?" "+dateLabel(dd):"");}).join(" · ");};
   const PERIODEN=[["tag","Tag"],["woche","Woche"],["monat","Monat"],["jahr","Jahr"],["alle","Alle"]];
   return(<div>
@@ -13944,7 +14314,7 @@ function printEinsatzplan(week,sagen){
   const dstr=mon?mon.toLocaleDateString(activeLocale())+" – "+new Date(mon.getTime()+6*86400000).toLocaleDateString(activeLocale()):week.tag;
   const cards=(week.blocks||[]).map(b=>{
     const title=(b.titles||[]).find(Boolean)||"—";
-    const act=[];for(let d=0;d<7;d++){const D=b.days[d];if(D.uhrzeit||D.kunde||D.anr)act.push(d);}
+    const act=[];for(let d=0;d<7;d++){const D=b.days[d];if(tagGeplant(D))act.push(d);}
     if(!act.length)return "";
     // n°173 : même règle qu'à l'écran — une flèche entre deux jours ne doit
     // pas laisser croire que les jours du milieu sont travaillés.
@@ -16547,7 +16917,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
   // ---- Gestion des comptes (Master/Chefin) via l'Edge Function "admin-accounts" ----
   const isAdmin=istAdmin(drole);
   // ============================================================
-  //  07.10.2026 · Wortlaut 378 — LE DOSSIER SANS LA CLÉ.
+  //  07.10.2026 · Wortlaut 390 — LE DOSSIER SANS LA CLÉ.
   //  `istAdmin` commandait la colonne « Konto » : la Verwaltung tenait la
   //  fiche entière de l'homme — nom, e-mail, langue, congés, documents,
   //  fonctions — et ne pouvait pas lui ouvrir son accès. Le droit ÉTROIT
@@ -16588,7 +16958,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
         : "Einladung gesendet an "+m.email);
       await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
   // ============================================================
-  //  07.10.2026 · Wortlaut 379 — « ÇA C'EST BLOQUÉ PARCE QUE J'AI INVITÉ
+  //  07.10.2026 · Wortlaut 391 — « ÇA C'EST BLOQUÉ PARCE QUE J'AI INVITÉ
   //  PLUSIEURS MITARBEITER À LA FOIS... ÇA DOIT ÊTRE DE NOUVEAU DISPONIBLE...
   //  IL DOIT AVOIR UN BOUTON QUI PERMET D'INVITER TOUT CEUX QUI SONT
   //  INVITABLES EN MÊME TEMPS ÉGALEMENT. »
@@ -17162,7 +17532,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
               {isAdmin&&a&&<button className="linkbtn del" style={{color:C.red}} disabled={busyK===a.email} onClick={()=>deleteAcc(a)}>{tt("Löschen")}</button>}</span>);})()}</td>}
           <td><button className="edp-del" onClick={()=>del(i)}>{tt("×")}</button></td></tr>))}</tbody></table></div>
       <button className="btn-addp" style={{marginTop:10}} onClick={add}>{tt("+ Mitarbeiter")}</button>
-      {/* 07.10.2026 · Wortlaut 379 — « UN BOUTON QUI PERMET D'INVITER TOUT CEUX
+      {/* 07.10.2026 · Wortlaut 391 — « UN BOUTON QUI PERMET D'INVITER TOUT CEUX
           QUI SONT INVITABLES EN MÊME TEMPS ». Il ne propose QUE ce qui reste
           à envoyer : ni les comptes actifs, ni les comptes désactivés, ni
           ceux sans adresse — et rien tant que la liste des comptes n'a pas

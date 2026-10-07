@@ -1,0 +1,741 @@
+// ============================================================
+//  SMART · LOT E, PARTIE 1 — « VERBUNDEN » : CE QUI EST RELIÉ À UN OBJET.
+//  (Concept Assistent V5 + SMART, version 2, §2.4.)
+//
+//  « Toute personne, Baustelle, Schicht, LN, véhicule, document, mois,
+//  Auftrag ouvre un volet "Verbunden" qui montre tout ce qui lui est relié à
+//  travers les modules, et mène à chacun d'un clic. […] Le volet lit les
+//  fonctions qui servent déjà chaque écran ; il ne calcule rien de neuf. Ce
+//  qu'il n'a pas pu lire se dit "nicht gelesen". »
+//
+//  LA RÈGLE QUI GOUVERNE CE FICHIER, ET DONT TOUT LE RESTE DÉCOULE : il
+//  N'ÉTABLIT AUCUN FAIT. Il appelle `weekEinsaetze` pour les vacations,
+//  `maPlanbar` pour les pièces, `nkFuerProbe` pour les écarts,
+//  `entscheidungenFuer` pour la file — les mêmes fonctions, aux mêmes
+//  arguments, que les écrans qui les montrent déjà. Un deuxième calcul de la
+//  même question est la faute que ce dépôt traque depuis le n°97 : deux
+//  écrans finiraient par répondre deux choses sur le même homme.
+//
+//  ============================================================
+//  DEUX FAÇONS DE NE PAS SAVOIR, ET ELLES NE SE CONFONDENT PAS.
+//
+//  Le §2.4 dit « ce qu'il n'a pas pu lire se dit nicht gelesen ». Mais un
+//  groupe peut être muet pour deux raisons très différentes, et les ranger
+//  sous le même mot ferait exactement le défaut du n°450 et de
+//  [[une-source-absente-et-un-zero-disent-deux-choses]] :
+//
+//    · `quelle_fehlt`        — l'écran appelant n'a pas mis cette source dans
+//                              le monde. Il a peut-être ses raisons (un droit,
+//                              un magasin froid) ; le volet ne peut rien en
+//                              dire, et c'est à l'écran de la fournir.
+//    · `nicht_angeschlossen` — le lecteur de ce groupe n'est pas encore écrit
+//                              dans CE fichier. Ce n'est pas une absence de
+//                              donnée : c'est une dette de code, et elle est
+//                              nommée pour ne pas se déguiser en l'autre.
+//
+//  Les deux rendent `gelesen: false`, parce que dans les deux cas le volet ne
+//  sait rien. Mais `grund` dit lequel, et l'écran peut écrire la bonne phrase.
+//
+//  ============================================================
+//  AUCUN NOMBRE DANS UN TEXTE, AUCUN NOM DANS UNE CLÉ.
+//
+//  Chaque entrée porte `text` (une clé allemande, traduisible, SANS nombre et
+//  SANS nom propre), `zahl` (le nombre, ou `null`) et `namen` (les noms, à
+//  côté). C'est la règle de [[une-phrase-qui-porte-un-nombre-nest-pas-une-cle]]
+//  et celle de `kopfPunkt` dans lib/kompass.js, qu'on suit à la lettre : une
+//  phrase qui porte son nombre n'est pas traduisible, et la maison parle six
+//  langues.
+// ============================================================
+import { weekEinsaetze, geplanteSchicht } from "../woche.js";
+import { gleicherName, clean } from "../format.js";
+import { entscheidungenFuer } from "../entscheidungen.js";
+import { betrifftPerson, betrifftSchicht } from "../kompass.js";
+import { fileGelesen } from "../../modules/koordination/sichten.js";
+import { maPlanbar } from "../../modules/verwaltung/logic.js";
+import { nkFuerProbe } from "../audit/nichtkonformitaeten.js";
+import { lnWarteschlange, dossierMeta } from "../../modules/ln/dossier.js";
+import { wochenStatus } from "../../modules/bestaetigung/logic.js";
+import { lohnZeilenAus, lohnAnomalien } from "../../modules/lohn/pruefassistent.js";
+import { wasFehlt, idTeile } from "../../modules/zeitbefund/logic.js";
+import { belegungAm } from "../../modules/unterkunft/logic.js";
+import { fahrzeugFuerMitarbeiterAm } from "../../modules/fuhrpark/logic.js";
+import { arbzgMessung, ARBZG_MINUTEN } from "../arbzg.js";
+import { bestandJeBaustelle, DRAUSSEN_STATUS } from "../../modules/material/logic.js";
+import { varianteText } from "../zwilling/variante.js";
+import { antragOffen, statusInfo } from "../../modules/antraege/logic.js";
+import { unterweisungStand } from "../unterweisung-stand.js";
+
+const txt = (v) => clean(v == null ? "" : String(v));
+
+/** Les sept dimensions du concept (§2.5). La liste vit ici en attendant
+ *  `lib/smart/dimensionen.js` de la fenêtre SMART ; quand il arrive, ce
+ *  fichier l'importe et SUPPRIME la sienne — deux listes du même catalogue
+ *  divergeraient au premier ajout. */
+export const VERBUNDEN_DIMENSIONEN = Object.freeze(
+  ["zwilling", "vorschau", "assistent", "erfahrung", "kompass", "kette", "radar"]);
+
+/** Pourquoi un groupe n'a rien pu dire. Jamais `null` quand `gelesen` est faux. */
+export const VERBUNDEN_GRUND = Object.freeze({
+  quelle_fehlt: "Diese Quelle wurde dem Schirm nicht mitgegeben.",
+  nicht_angeschlossen: "Diese Gruppe ist noch nicht angeschlossen.",
+  ohne_profil: "Ohne Profil wird die Aufgabenliste nicht gelesen: sie trägt Rechte.",
+});
+
+const gruppe = (titel, dimension, eintraege, { gelesen = true, grund = null } = {}) => ({
+  titel, dimension, gelesen, grund, eintraege: gelesen ? eintraege : [],
+});
+const ungelesen = (titel, dimension, grund) => gruppe(titel, dimension, [], { gelesen: false, grund });
+const eintrag = (text, { namen = [], zahl = null, ziel = null } = {}) => ({
+  text, namen, zahl: Number.isFinite(zahl) ? zahl : null, ziel,
+});
+
+/** Une clé est-elle dans le monde ? `undefined` = pas mise ; `null` = « j'ai
+ *  regardé et je ne sais pas ». Les deux veulent dire « pas lisible », comme
+ *  pour la file (`weltFuerKoordination`). */
+const hat = (welt, schluessel) => !!welt && typeof welt === "object"
+  && welt[schluessel] !== undefined && welt[schluessel] !== null;
+
+// ------------------------------------------------------------
+//  LES VACATIONS — `weekEinsaetze`, et le nom EFFECTIF.
+//
+//  W1 (clause 241) et le Wortlaut 376 : « c est le nom de abgerechnet als qui
+//  va au chantier ». `weekEinsaetze` pose déjà `e.name` à la personne
+//  EFFECTIVE (`effektiveZelle` : « abgerechnet als » quand il est rempli,
+//  « gemeldet als » sinon). On lit donc `e.name` et rien d'autre — reconstruire
+//  la règle ici donnerait un troisième juge du même nom.
+// ------------------------------------------------------------
+function alleEinsaetze(weeks) {
+  const out = [];
+  for (const w of weeks || []) {
+    if (!w) continue;
+    for (const e of weekEinsaetze(w)) out.push({ ...e, weekTag: w.tag, monday: w.monday });
+  }
+  return out;
+}
+
+function schichtenDerPerson(welt, name) {
+  if (!hat(welt, "weeks")) return ungelesen("Schichten", "zwilling", "quelle_fehlt");
+  const meine = alleEinsaetze(welt.weeks).filter((e) => gleicherName(e.name, name) && geplanteSchicht(e));
+  const jeWoche = new Map();
+  for (const e of meine) {
+    const k = txt(e.weekTag) || "?";
+    jeWoche.set(k, (jeWoche.get(k) || 0) + 1);
+  }
+  const eintraege = [...jeWoche.entries()]
+    .sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([woche, n]) => eintrag("Schichten in dieser Woche", {
+      namen: [woche], zahl: n, ziel: { view: "plan", anker: "wochenplan.gitter" },
+    }));
+  return gruppe("Schichten", "zwilling", eintraege);
+}
+
+// ------------------------------------------------------------
+//  LES PIÈCES ET LEURS ÉCHÉANCES — `maPlanbar`, le juge unique.
+//
+//  Il rend `{ planbar, gruende, gesperrteFunktionen, alleFunktionen }`, et
+//  chaque motif porte son type et SA raison : périmé avec sa date, non
+//  contrôlé avec son état, ou manquant. Le volet les recopie ; il ne décide
+//  pas lui-même ce qui bloque.
+// ------------------------------------------------------------
+function unterlagenDerPerson(welt, name) {
+  if (!hat(welt, "maDokumente") || !hat(welt, "dokumentTypen")) {
+    return ungelesen("Unterlagen & Fristen", "radar", "quelle_fehlt");
+  }
+  const meine = (welt.maDokumente || []).filter((d) => d && gleicherName(d.maName || d.name, name));
+  const funktionen = (welt.funktionenJePerson && welt.funktionenJePerson[name]) || [];
+  const stand = maPlanbar(meine, welt.dokumentTypen, funktionen,
+    welt.jetzt ? new Date(welt.jetzt) : new Date(), welt.einstellungen || null);
+  const eintraege = stand.gruende.map((g) => eintrag(
+    g.fehlt ? "Voraussetzung fehlt"
+      : g.ablaufAm ? "Nachweis abgelaufen"
+        : "Nachweis nicht geprüft",
+    { namen: [txt(g.typName), txt(g.ablaufAm)].filter(Boolean),
+      ziel: { view: "dokumente", anker: "dokumente.liste" } }));
+  if (!eintraege.length && stand.planbar) {
+    eintraege.push(eintrag("Alle Voraussetzungen erfüllt",
+      { ziel: { view: "dokumente", anker: "dokumente.liste" } }));
+  }
+  return gruppe("Unterlagen & Fristen", "radar", eintraege);
+}
+
+// ------------------------------------------------------------
+//  LES TÂCHES DE LA FILE — `entscheidungenFuer` puis `betrifftPerson` /
+//  `betrifftSchicht`, exactement comme `mappeKopf` (lib/kompass.js).
+//
+//  SANS PROFIL, ON NE LIT RIEN, et c'est délibéré. `kompass.js` possède bien
+//  un `entscheidungenAlle` qui court-circuite la matrice, mais il n'est PAS
+//  exporté, et son commentaire dit pourquoi en toutes lettres : « il reste
+//  privé plutôt qu'exporté pour qu'on voie, à cet endroit précis, qu'aucun
+//  droit n'est contourné » — là-bas, la borne est la liste fermée
+//  `KOMPASS_SAKRA_REGELN`. Ici, il n'y a aucune liste fermée : un volet qui
+//  lirait la file entière montrerait à chacun les tâches de tous. On exige
+//  donc le profil, et son absence se DIT.
+// ------------------------------------------------------------
+function aufgabenZu(welt, profil, trifft) {
+  if (!fileGelesen(welt)) return ungelesen("Offene Aufgaben", "kompass", "quelle_fehlt");
+  if (!txt(profil)) return ungelesen("Offene Aufgaben", "kompass", "ohne_profil");
+  const alle = entscheidungenFuer(profil, welt);
+  const eintraege = [];
+  for (const e of alle) {
+    if (e.nichtGemessen) continue;      // un inconnu n'est pas une tâche
+    if (!trifft(e)) continue;
+    eintraege.push(eintrag(txt(e.text), {
+      namen: [txt(e.baustelle), txt(e.person)].filter(Boolean),
+      zahl: Number.isFinite(e.anzahl) ? e.anzahl : null,
+      ziel: { view: txt(e.ziel) || null, anker: null },
+    }));
+  }
+  return gruppe("Offene Aufgaben", "kompass", eintraege);
+}
+
+// ------------------------------------------------------------
+//  LES ÉCARTS D'UN CHANTIER — `nkFuerProbe`, le lecteur de l'Audit-Probe.
+//  Même `ziel` que lui (`{ art, id }`) : un second format de cible ferait
+//  deux périmètres pour la même question.
+// ------------------------------------------------------------
+function maengelDerBaustelle(welt, name) {
+  if (!hat(welt, "nichtkonformitaeten")) {
+    return ungelesen("Mängel & Maßnahmen", "radar", "quelle_fehlt");
+  }
+  // `nkFuerProbe` rend une liste de `{ id, korrekturGemeldet,
+  // wirksamkeitGeprueft, status }` — et RIEN D'AUTRE. Pas de titre, pas de
+  // texte : on ne lit donc que ce qu'elle donne. Inventer `n.titel` aurait
+  // rendu des noms vides sans qu'aucun banc ne s'en aperçoive.
+  const liste = nkFuerProbe(welt.nichtkonformitaeten, {
+    ziel: { art: "baustelle", id: name }, zeitraum: welt.zeitraum || null,
+  });
+  const jeStatus = new Map();
+  for (const n of liste) {
+    const s = txt(n && n.status) || "unbekannt";
+    jeStatus.set(s, (jeStatus.get(s) || 0) + 1);
+  }
+  const eintraege = [...jeStatus.entries()].sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([status, n]) => eintrag("Mängel in diesem Zustand", {
+      namen: [status], zahl: n, ziel: { view: "qmcockpit", anker: "qm.nichtkonformitaeten" },
+    }));
+  return gruppe("Mängel & Maßnahmen", "radar", eintraege);
+}
+
+// ------------------------------------------------------------
+//  LES LEISTUNGSNACHWEISE — `lnWarteschlange`, la file que l'écran LN montre.
+//
+//  Elle rend un DOSSIER par Kasten (`lnDossier`), avec son `titel` (le
+//  chantier), son `weekTag`, son `status` et son `empfaenger` — la personne à
+//  qui le nachweis est demandé, choisie par `empfaengerDesDossiers` : le Sakra
+//  de l'équipe, ou le premier si aucun n'est nommé. On ne refait pas ce choix
+//  ici ; on lit `empfaenger.name`.
+//
+//  `dossierMeta` donne le mot de l'état — y compris pour un état INCONNU, où
+//  elle dit « il n'en est rien conclu » plutôt que de le ranger ailleurs. On
+//  reprend son `label` tel quel : un second libellé divergerait de l'écran LN.
+//
+//  CE QUI N'EST PAS « OUVERT » : ce que `zaehltAlsErledigt` marque comme clos.
+//  C'est la file elle-même qui en décide, pas une liste écrite ici.
+// ------------------------------------------------------------
+function lnDossiers(welt) {
+  if (!hat(welt, "weeks") || !hat(welt, "lnState")) return null;
+  return lnWarteschlange(welt.weeks, welt.lnState,
+    welt.stammdaten ? { stammdaten: welt.stammdaten } : {});
+}
+
+function lnEintraege(dossiers) {
+  const jeStatus = new Map();
+  for (const d of dossiers) {
+    const meta = dossierMeta(d && d.status);
+    if (meta.zaehltAlsErledigt) continue;      // clos : ce n'est plus « ouvert »
+    const wort = txt(meta.label) || "Unbekannter Status";
+    jeStatus.set(wort, (jeStatus.get(wort) || 0) + 1);
+  }
+  return [...jeStatus.entries()].sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([label, n]) => eintrag("Leistungsnachweise in diesem Zustand", {
+      namen: [label], zahl: n, ziel: { view: "ln", anker: "ln.warteschlange" },
+    }));
+}
+
+function lnDerPerson(welt, name) {
+  const alle = lnDossiers(welt);
+  if (alle == null) return ungelesen("Offene Leistungsnachweise", "kette", "quelle_fehlt");
+  const meine = alle.filter((d) => d && d.empfaenger && gleicherName(d.empfaenger.name, name));
+  return gruppe("Offene Leistungsnachweise", "kette", lnEintraege(meine));
+}
+
+function lnDerBaustelle(welt, name) {
+  const alle = lnDossiers(welt);
+  if (alle == null) return ungelesen("Leistungsnachweise je KW", "kette", "quelle_fehlt");
+  const dort = alle.filter((d) => txt(d && d.titel).toLowerCase() === txt(name).toLowerCase());
+  // Par KW, comme le demande le §2.4 : « ses LN par KW et leur état ».
+  const eintraege = dort
+    .filter((d) => !dossierMeta(d && d.status).zaehltAlsErledigt)
+    .sort((a, b) => txt(a.weekTag).localeCompare(txt(b.weekTag)))
+    .map((d) => eintrag("Leistungsnachweis dieser Woche", {
+      namen: [txt(d.weekTag), txt(dossierMeta(d.status).label)].filter(Boolean),
+      ziel: { view: "ln", anker: "ln.warteschlange" },
+    }));
+  return gruppe("Leistungsnachweise je KW", "kette", eintraege);
+}
+
+function personenDerBaustelle(welt, name) {
+  if (!hat(welt, "weeks")) return ungelesen("Personen", "zwilling", "quelle_fehlt");
+  const dort = alleEinsaetze(welt.weeks)
+    .filter((e) => geplanteSchicht(e) && txt(e.baustelle).toLowerCase() === txt(name).toLowerCase());
+  const namen = [...new Set(dort.map((e) => txt(e.name)).filter(Boolean))]
+    .sort((a, b) => a.localeCompare(b, "de"));
+  return gruppe("Personen", "zwilling", namen.length
+    ? [eintrag("Eingeplante Personen", { namen, zahl: namen.length, ziel: { view: "plan", anker: "wochenplan.gitter" } })]
+    : []);
+}
+
+function schichtenDerBaustelle(welt, name) {
+  if (!hat(welt, "weeks")) return ungelesen("Schichten", "zwilling", "quelle_fehlt");
+  const dort = alleEinsaetze(welt.weeks)
+    .filter((e) => geplanteSchicht(e) && txt(e.baustelle).toLowerCase() === txt(name).toLowerCase());
+  const jeTag = new Map();
+  for (const e of dort) {
+    const k = `${txt(e.weekTag)}|${e.tag}`;
+    jeTag.set(k, (jeTag.get(k) || 0) + 1);
+  }
+  const eintraege = [...jeTag.entries()].sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([k, n]) => eintrag("Schichten an diesem Tag", {
+      namen: [k.split("|")[0]], zahl: n, ziel: { view: "plan", anker: "wochenplan.gitter" },
+    }));
+  return gruppe("Schichten", "zwilling", eintraege);
+}
+
+/** Les Einsätze d'une Schicht, par son `sid` ou par l'identifiant du plan. */
+const einsaetzeDerSchicht = (welt, sid) => alleEinsaetze(welt.weeks)
+  .filter((e) => txt(e.sid) === txt(sid) || txt(e.id) === txt(sid));
+
+function personenDerSchicht(welt, sid) {
+  if (!hat(welt, "weeks")) return ungelesen("Personen", "zwilling", "quelle_fehlt");
+  const namen = [...new Set(einsaetzeDerSchicht(welt, sid).map((e) => txt(e.name)).filter(Boolean))];
+  return gruppe("Personen", "zwilling", namen.length
+    ? [eintrag("Eingeplante Personen", { namen, zahl: namen.length, ziel: { view: "plan", anker: "wochenplan.gitter" } })]
+    : []);
+}
+
+// ------------------------------------------------------------
+//  LA BESTÄTIGUNG D'UNE SCHICHT — `wochenStatus`, le tri-état de la maison.
+//
+//  Elle rend une carte `e.id → { st }`, avec exactement la même lecture de
+//  `conf` et `conf2` que les écrans de confirmation. On ne juge rien ici : on
+//  lit son `st`.
+//
+//  ET LE NOM EST CELUI DE « ABGERECHNET ALS » (clause 376, Wortlaut 376 :
+//  « c est le nom de abgerechnet als qui va au chantier »). `weekEinsaetze`
+//  pose déjà `e.name` à la personne EFFECTIVE via `effektiveZelle` ; on le lit
+//  tel quel. Reconstruire la règle ici donnerait un troisième juge du même nom,
+//  et c'est exactement ce que la clause interdit.
+// ------------------------------------------------------------
+function bestaetigungDerSchicht(welt, sid) {
+  if (!hat(welt, "weeks")) return ungelesen("Bestätigung", "kette", "quelle_fehlt");
+  // `conf` et `conf2` sont les deux magasins du tri-état. Sans eux,
+  // `wochenStatus` répondrait « offen » pour tout le monde — un verdict
+  // fabriqué, pas une lecture. On exige donc qu'ils soient dans le monde.
+  if (!hat(welt, "conf2")) return ungelesen("Bestätigung", "kette", "quelle_fehlt");
+  const eintraege = [];
+  for (const w of welt.weeks || []) {
+    if (!w) continue;
+    const karte = wochenStatus(w, welt.conf || {}, welt.conf2);
+    for (const e of weekEinsaetze(w)) {
+      if (txt(e.sid) !== txt(sid) && txt(e.id) !== txt(sid)) continue;
+      const st = (karte.get(e.id) || {}).st || "offen";
+      eintraege.push(eintrag("Antwort des Mitarbeiters", {
+        namen: [txt(e.name), st].filter(Boolean),
+        ziel: { view: "unbest", anker: "bestaetigung.board" },
+      }));
+    }
+  }
+  return gruppe("Bestätigung", "kette", eintraege);
+}
+
+// ------------------------------------------------------------
+//  LE LOHN DU MOIS ET SES ÉCARTS — `lohnAnomalien`, le Prüfassistent.
+//
+//  Ses anomalies portent `{ maId, name, typ, schwere, text, ziel }`, et leur
+//  `text` contient des NOMBRES (« 3 Schichten ohne Bestätigung »). On ne le
+//  reprend donc PAS comme clé : la clé est le `typ`, qui est court et stable,
+//  et le texte complet voyage dans `namen` — c'est précisément la règle
+//  « une phrase qui porte un nombre n'est pas une clé ».
+//
+//  Les LIGNES viennent de l'écran : `lohnZeilenAus` demande le résultat d'un
+//  calcul de paie (`res`), les avances et les retenues carburant, que seul
+//  l'écran du Lohn possède. On les lit du monde, on ne les refabrique pas.
+// ------------------------------------------------------------
+function lohnDerPerson(welt, name) {
+  if (!hat(welt, "lohnRes")) return ungelesen("Lohn des Monats", "radar", "quelle_fehlt");
+  const zeilen = lohnZeilenAus({
+    res: welt.lohnRes,
+    vorschuesse: welt.vorschuesse || [],
+    kraftstoff: welt.kraftstoffAbzuege || [],
+    statusMap: welt.statusMap || null,
+    sd: welt.stammdaten || null,
+  });
+  const meine = zeilen.filter((z) => gleicherName(z.name, name));
+  const anomalien = lohnAnomalien(meine, welt.lohnRegeln || null, welt.jetzt || null)
+    .filter((a) => gleicherName(a.name, name));
+  const eintraege = anomalien.map((a) => eintrag(txt(a.typ) || "Abweichung", {
+    namen: [txt(a.text)].filter(Boolean),
+    ziel: { view: "lohn", anker: "lohn.pruefassistent" },
+  }));
+  if (!eintraege.length && meine.length) {
+    eintraege.push(eintrag("Keine Abweichung im Lohn",
+      { ziel: { view: "lohn", anker: "lohn.pruefassistent" } }));
+  }
+  return gruppe("Lohn des Monats", "radar", eintraege);
+}
+
+// ------------------------------------------------------------
+//  LES IST-ZEITEN — `wasFehlt`, le juge du Zeitbefund (clause 226).
+//
+//  Le magasin est une CARTE `id → befund`, dont la clé porte la personne
+//  (`zeitbefundId`, relue par `idTeile`). On ne redécoupe pas la clé à la
+//  main : `idTeile` existe pour ça, « et pour ne pas se tromper sur le `|`
+//  d'un nom qui en contiendrait un ».
+// ------------------------------------------------------------
+function istZeitenVon(welt, trifft) {
+  if (!hat(welt, "zeitbefunde")) return ungelesen("Ist-Zeiten", "zwilling", "quelle_fehlt");
+  const jeManko = new Map();
+  for (const [id, zb] of Object.entries(welt.zeitbefunde || {})) {
+    const teile = idTeile(id);
+    if (!teile || !trifft(teile, zb)) continue;
+    for (const m of wasFehlt(zb)) jeManko.set(m, (jeManko.get(m) || 0) + 1);
+  }
+  const eintraege = [...jeManko.entries()].sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([manko, n]) => eintrag("Zeitbefund unvollständig", {
+      namen: [manko], zahl: n, ziel: { view: "plan", anker: "wochenplan.gitter" },
+    }));
+  return gruppe("Ist-Zeiten", "zwilling", eintraege);
+}
+
+// ------------------------------------------------------------
+//  LE LOGEMENT ET LE VÉHICULE — deux lecteurs maison, à une DATE.
+//
+//  `belegungAm(u, datum)` et `fahrzeugFuerMitarbeiterAm(zuordnungen, maId,
+//  datum)` répondent tous deux « à ce jour-là », jamais « en général ». La
+//  date vient donc du monde (`jetzt`) : la deviner ici rendrait le volet
+//  dépendant de l'heure à laquelle on le regarde, et deux lectures du même
+//  dossier diraient deux choses.
+// ------------------------------------------------------------
+function unterkunftDerPerson(welt, name) {
+  if (!hat(welt, "unterkuenfte") || !hat(welt, "jetzt")) {
+    return ungelesen("Unterkunft", "zwilling", "quelle_fehlt");
+  }
+  const tag = txt(welt.jetzt).slice(0, 10);
+  const eintraege = [];
+  for (const u of welt.unterkuenfte || []) {
+    for (const b of belegungAm(u, tag)) {
+      if (!gleicherName(b && b.name, name)) continue;
+      eintraege.push(eintrag("Untergebracht", {
+        namen: [txt(u && (u.name || u.titel || u.id)), txt(b && b.bett)].filter(Boolean),
+        ziel: { view: "unterkunft", anker: "unterkunft.haeuser" },
+      }));
+    }
+  }
+  return gruppe("Unterkunft", "zwilling", eintraege);
+}
+
+function fahrzeugDerPerson(welt, name) {
+  if (!hat(welt, "fzZuordnungen") || !hat(welt, "stammdaten") || !hat(welt, "jetzt")) {
+    return ungelesen("Fahrzeug", "zwilling", "quelle_fehlt");
+  }
+  // `fahrzeugFuerMitarbeiterAm` juge par IDENTIFIANT, pas par nom : on passe
+  // donc par la fiche. Sans fiche, on ne devine pas — le groupe reste lu, et
+  // simplement vide pour cet homme.
+  const ma = ((welt.stammdaten && welt.stammdaten.mitarbeiter) || [])
+    .find((m) => m && gleicherName(m.name, name));
+  const id = ma && ma.id
+    ? fahrzeugFuerMitarbeiterAm(welt.fzZuordnungen, ma.id, txt(welt.jetzt).slice(0, 10))
+    : null;
+  const fz = id ? (welt.fahrzeuge || []).find((f) => f && f.id === id) : null;
+  const eintraege = id
+    ? [eintrag("Fahrzeug zugeordnet", {
+      namen: [txt(fz && (fz.kennzeichen || fz.name)) || txt(id)],
+      ziel: { view: "fzzuord", anker: "fuhrpark.zuordnung" },
+    })]
+    : [];
+  return gruppe("Fahrzeug", "zwilling", eintraege);
+}
+
+// ------------------------------------------------------------
+//  LE REPOS AVANT ET APRÈS — `arbzgMessung`, la même que le Planungsassistent.
+//
+//  Elle rend `{ gemessen, jeTag, ruheLuecken }`, et son `gemessen: false` dit
+//  une chose précise, écrite chez elle : « un objet sans `blocks` n'est pas
+//  une semaine vide, c'est une semaine qu'on n'a pas lue ». On le recopie tel
+//  quel en `gelesen: false` — confondre les deux ferait dire au volet que
+//  personne n'est concerné par la loi, sur un magasin illisible.
+//
+//  LE SEUIL VIENT DE SA SOURCE (`ARBZG_MINUTEN.ruhe`), jamais d'un nombre
+//  écrit ici : un banc qui garde un chiffre périmé est un banc qui ment le
+//  jour où la loi change.
+// ------------------------------------------------------------
+function ruhezeitDerSchicht(welt, sid) {
+  if (!hat(welt, "weeks")) return ungelesen("Ruhezeit", "radar", "quelle_fehlt");
+  const eintraege = [];
+  let gemessen = false;
+  for (const w of welt.weeks || []) {
+    if (!w) continue;
+    const treffer = weekEinsaetze(w).filter((e) => txt(e.sid) === txt(sid) || txt(e.id) === txt(sid));
+    for (const e of treffer) {
+      const m = arbzgMessung(w, e.name);
+      if (!m.gemessen) continue;
+      gemessen = true;
+      for (const l of m.ruheLuecken || []) {
+        if (l.minuten >= ARBZG_MINUTEN.ruhe) continue;   // la loi est tenue
+        eintraege.push(eintrag("Ruhezeit unter der Grenze", {
+          namen: [txt(e.name)], zahl: l.minuten,
+          ziel: { view: "plan", anker: "wochenplan.gitter" },
+        }));
+      }
+    }
+  }
+  // Aucune mesure n'a abouti : la semaine n'a pas été lue, et on ne dit pas
+  // « tout va bien ».
+  if (!gemessen) return ungelesen("Ruhezeit", "radar", "quelle_fehlt");
+  return gruppe("Ruhezeit", "radar", eintraege);
+}
+
+// ------------------------------------------------------------
+//  LE LEISTUNGSNACHWEIS D'UNE SCHICHT — le dossier de SON Kasten.
+//
+//  Un dossier appartient à un Kasten (`weekTag` + `bi`), pas à une personne :
+//  on retrouve donc le Kasten de la Schicht par l'Einsatz (`e.weekTag`,
+//  `e.block`) et on prend le dossier qui porte les deux. Chercher par le titre
+//  du chantier rapprocherait deux Kästen homonymes de deux semaines.
+// ------------------------------------------------------------
+function lnDerSchicht(welt, sid) {
+  const alle = lnDossiers(welt);
+  if (alle == null) return ungelesen("Leistungsnachweis", "kette", "quelle_fehlt");
+  const kaesten = new Set();
+  for (const w of welt.weeks || []) {
+    if (!w) continue;
+    for (const e of weekEinsaetze(w)) {
+      if (txt(e.sid) !== txt(sid) && txt(e.id) !== txt(sid)) continue;
+      kaesten.add(`${txt(e.weekTag)}|${e.block}`);
+    }
+  }
+  const eintraege = alle
+    .filter((d) => kaesten.has(`${txt(d.weekTag)}|${d.bi}`))
+    .map((d) => eintrag("Leistungsnachweis dieser Schicht", {
+      namen: [txt(dossierMeta(d.status).label), txt(d.titel)].filter(Boolean),
+      ziel: { view: "ln", anker: "ln.warteschlange" },
+    }));
+  return gruppe("Leistungsnachweis", "kette", eintraege);
+}
+
+// ------------------------------------------------------------
+//  LE MATÉRIEL SORTI SUR UN CHANTIER — `bestandJeBaustelle`, la dernière
+//  écriture par article et par chantier.
+//
+//  Elle rend UNE ligne par couple `baustelle|article` : la plus récente, celle
+//  qui dit l'état d'aujourd'hui. On ne replie pas l'historique nous-mêmes —
+//  additionner les mouvements donnerait un stock qui n'est celui de personne.
+//  Ce qui est « dehors » est ce que `DRAUSSEN_STATUS` nomme, jamais une liste
+//  écrite ici.
+// ------------------------------------------------------------
+function materialDerBaustelle(welt, name) {
+  if (!hat(welt, "materialVerlauf")) return ungelesen("Material", "zwilling", "quelle_fehlt");
+  const dort = bestandJeBaustelle(welt.materialVerlauf)
+    .filter((v) => txt(v && v.baustelle).toLowerCase() === txt(name).toLowerCase());
+  const eintraege = dort
+    .filter((v) => DRAUSSEN_STATUS.includes(txt(v && v.status)))
+    .map((v) => eintrag("Material draußen", {
+      namen: [txt(v.name), txt(v.status)].filter(Boolean),
+      zahl: Number.isFinite(+v.menge) ? +v.menge : null,
+      ziel: { view: "material", anker: "material.bestand" },
+    }));
+  return gruppe("Material", "zwilling", eintraege);
+}
+
+// ------------------------------------------------------------
+//  L'AUFTRAG ET SA MACHBARKEIT — LES VARIANTES DÉJÀ CALCULÉES, RIEN DE PLUS.
+//
+//  `machbarkeit()` est une SIMULATION : elle demande le plan, les fiches, les
+//  disponibilités, les demandes, les documents, le matériel, les logements et
+//  les prix, et elle juge. La rejouer ici donnerait un second verdict sur la
+//  même question — et le jour où les deux divergeraient, personne ne saurait
+//  lequel croire. Le volet lit donc ce qui a été DÉCIDÉ : les variantes rangées
+//  au projet (`varianteSchnappschuss`), avec leur option, leur état et leurs
+//  sources manquantes. C'est aussi ce que la consigne demande, mot pour mot :
+//  « en lecture des variantes seulement ».
+//
+//  `fehlendeQuellen` de la variante ENTRE dans la liste : une variante calculée
+//  sur des sources incomplètes le dit elle-même, et le taire ferait passer une
+//  simulation partielle pour un verdict.
+// ------------------------------------------------------------
+function auftragDerBaustelle(welt, name) {
+  if (!hat(welt, "varianten")) return ungelesen("Auftrag & Machbarkeit", "vorschau", "quelle_fehlt");
+  const meine = (welt.varianten || []).filter((v) => v
+    && txt((v.anfrage && v.anfrage.baustelle) || v.baustelle).toLowerCase() === txt(name).toLowerCase());
+  const eintraege = [];
+  for (const v of meine) {
+    const wort = varianteText(v);
+    eintraege.push(eintrag("Variante erfasst", {
+      namen: [txt(wort), txt(v.status)].filter(Boolean),
+      ziel: { view: "projekte", anker: "projekte.varianten" },
+    }));
+    const fehlt = (v.schnappschuss && v.schnappschuss.fehlendeQuellen) || v.fehlendeQuellen || [];
+    for (const q of fehlt) {
+      eintraege.push(eintrag("Quelle fehlte bei der Simulation", {
+        namen: [txt(wort), txt(q)].filter(Boolean),
+        ziel: { view: "projekte", anker: "projekte.varianten" },
+      }));
+    }
+  }
+  return gruppe("Auftrag & Machbarkeit", "vorschau", eintraege);
+}
+
+// ------------------------------------------------------------
+//  LES ANTRÄGE — `antragOffen`, et surtout PAS une liste de statuts.
+//
+//  La consigne disait « eingereicht et in_pruefung ». Ces deux-là n'existent
+//  pas : les statuts sont `beantragt`, `kollege`, `pruefung`, `rueckfrage`,
+//  `genehmigt`, `abgelehnt`, `abgezogen`, `umgesetzt`, `entfallen` — et le
+//  juge est `antragOffen`, qui renverse la question (ce qui est CLOS se nomme,
+//  le reste est ouvert). Son commentaire dit pourquoi, et il a coûté un défaut
+//  mesuré en production : un panneau qui portait sa propre liste en dur
+//  affichait « 0 offen » alors que deux demandes attendaient un geste, parce
+//  qu'il lui manquait `kollege` et `genehmigt` — un Tausch approuvé attend
+//  encore son inscription au plan. Écrire une liste ici referait exactement
+//  cette faute, un écran plus loin.
+//
+//  Le MOT de l'état vient de `statusInfo`, pour que le volet et le panneau des
+//  Anträge disent la même chose.
+// ------------------------------------------------------------
+function antraegeDerPerson(welt, name) {
+  if (!hat(welt, "antraege")) return ungelesen("Anträge", "kette", "quelle_fehlt");
+  const meine = (welt.antraege || [])
+    .filter((a) => a && gleicherName(a.name, name) && antragOffen(a.status));
+  const eintraege = meine.map((a) => eintrag("Antrag offen", {
+    namen: [txt(a.typ), txt(statusInfo(txt(a.status)).label)].filter(Boolean),
+    ziel: { view: "antr", anker: "antraege.liste" },
+  }));
+  return gruppe("Anträge", "kette", eintraege);
+}
+
+// ------------------------------------------------------------
+//  LES UNTERWEISUNGEN — `unterweisungStand`, qui distingue QUATRE états.
+//
+//  `ohne_ablauf` n'est PAS « expirée » : son commentaire le dit en toutes
+//  lettres — « confondre les deux condamnerait une Unterweisung permanente ».
+//  Le volet garde les quatre et n'en fabrique aucun : il montre ce qui n'est
+//  pas `gueltig`, chacun sous son propre nom.
+// ------------------------------------------------------------
+function unterweisungenDerPerson(welt, name) {
+  if (!hat(welt, "unterweisungen")) return ungelesen("Unterweisungen", "radar", "quelle_fehlt");
+  const heute = txt(welt.jetzt) ? new Date(txt(welt.jetzt)) : new Date();
+  const eintraege = [];
+  for (const u of welt.unterweisungen || []) {
+    if (!u || !gleicherName(u.maName || u.name, name)) continue;
+    const { stand, tage } = unterweisungStand(u.ablaufAm, heute);
+    if (stand === "gueltig") continue;
+    eintraege.push(eintrag("Unterweisung zu prüfen", {
+      namen: [txt(u.titel || u.thema || u.id), stand].filter(Boolean),
+      zahl: Number.isFinite(tage) ? tage : null,
+      ziel: { view: "schulungen", anker: "schulungen.liste" },
+    }));
+  }
+  return gruppe("Unterweisungen", "radar", eintraege);
+}
+
+// ------------------------------------------------------------
+//  LES GROUPES ENCORE À BRANCHER (§2.4), NOMMÉS UN PAR UN.
+//
+//  Ils rendent `gelesen: false` avec `nicht_angeschlossen` — PAS
+//  `quelle_fehlt` : l'écran qui les voit sait qu'il ne lui manque rien à
+//  fournir, et que la dette est ici. Les nommer vaut mieux que les taire : le
+//  §2.4 est une table, et une table dont il manque des lignes sans qu'on le
+//  dise se lit comme une table complète.
+// ------------------------------------------------------------
+const NOCH_NICHT = Object.freeze({
+  person: [
+    ["Fahrgemeinschaft", "zwilling"],
+    ["Lektionen", "erfahrung"],
+  ],
+  baustelle: [
+    ["Unterkünfte", "zwilling"],
+    ["Marge", "radar"],
+    ["Lektionen", "erfahrung"],
+    ["Audit-Probe", "radar"],
+  ],
+  schicht: [
+    ["Material", "zwilling"],
+    ["Unterkunft & Fahrt", "zwilling"],
+  ],
+});
+
+const nochNicht = (art) => (NOCH_NICHT[art] || [])
+  .map(([titel, dimension]) => ungelesen(titel, dimension, "nicht_angeschlossen"));
+
+// ------------------------------------------------------------
+//  LA PORTE.
+// ------------------------------------------------------------
+/** Tout ce qui est relié à un objet, groupe par groupe.
+ *
+ *  @param objekt `{ art:"person", name }` · `{ art:"baustelle", name }`
+ *                · `{ art:"schicht", sid }`
+ *  @param welt   le monde MESURÉ par l'écran appelant. Une clé absente rend
+ *                son groupe `gelesen:false`, jamais un groupe vide.
+ *  @param profil le profil dont on emprunte les droits pour lire la file.
+ *  @returns `{ objekt, gruppen }` — et `gruppen` vaut `[]` seulement quand
+ *           l'objet lui-même n'est pas reconnaissable.
+ */
+export function verbundenFuer(objekt, welt, { profil = null } = {}) {
+  const art = txt(objekt && objekt.art);
+  const name = txt(objekt && objekt.name);
+  const sid = txt(objekt && objekt.sid);
+
+  if (art === "person" && name) {
+    return { objekt: { art, name }, gruppen: [
+      schichtenDerPerson(welt, name),
+      unterlagenDerPerson(welt, name),
+      lnDerPerson(welt, name),
+      lohnDerPerson(welt, name),
+      istZeitenVon(welt, (teile) => gleicherName(teile.person, name)),
+      unterkunftDerPerson(welt, name),
+      fahrzeugDerPerson(welt, name),
+      antraegeDerPerson(welt, name),
+      unterweisungenDerPerson(welt, name),
+      aufgabenZu(welt, profil, (e) => betrifftPerson(e, name)),
+      ...nochNicht("person"),
+    ] };
+  }
+
+  if (art === "baustelle" && name) {
+    return { objekt: { art, name }, gruppen: [
+      schichtenDerBaustelle(welt, name),
+      personenDerBaustelle(welt, name),
+      lnDerBaustelle(welt, name),
+      materialDerBaustelle(welt, name),
+      auftragDerBaustelle(welt, name),
+      maengelDerBaustelle(welt, name),
+      aufgabenZu(welt, profil, (e) => betrifftSchicht(e, { baustelle: name })),
+      ...nochNicht("baustelle"),
+    ] };
+  }
+
+  if (art === "schicht" && sid) {
+    return { objekt: { art, sid }, gruppen: [
+      personenDerSchicht(welt, sid),
+      bestaetigungDerSchicht(welt, sid),
+      ruhezeitDerSchicht(welt, sid),
+      lnDerSchicht(welt, sid),
+      istZeitenVon(welt, (teile) => txt(teile.sid) === txt(sid)),
+      aufgabenZu(welt, profil, (e) => betrifftSchicht(e, { sid })),
+      ...nochNicht("schicht"),
+    ] };
+  }
+
+  // Un objet qu'on ne sait pas lire ne reçoit pas un volet vide : il reçoit
+  // AUCUN groupe, et l'écran dit qu'il ne sait pas quoi montrer. Un volet vide
+  // se lirait « rien n'est relié », ce qui est une affirmation.
+  return { objekt: objekt && typeof objekt === "object" ? objekt : null, gruppen: [] };
+}
+
+/** Combien de groupes ont vraiment parlé — pour que l'écran puisse dire
+ *  « 3 von 11 gelesen » sans recompter lui-même. */
+export function verbundenStand(ergebnis) {
+  const g = (ergebnis && ergebnis.gruppen) || [];
+  const gelesen = g.filter((x) => x.gelesen).length;
+  return { gesamt: g.length, gelesen, ungelesen: g.length - gelesen };
+}

@@ -11,6 +11,7 @@
 // homme ? » (n°319/n°320). Le côté cellule du plan est un champ libre à
 // datalist, le côté Stammdaten est canonique — les comparer à l'octet près
 // laisserait passer un doublon pour un espace surnuméraire.
+import { tagGeplant } from "../../lib/tagMarken.js";
 import { clean, gleicherName } from "../../lib/format.js";
 import { niemandVorOrt } from "../../lib/woche.js";
 import { isoDay, BERLIN_TZ } from "../../lib/dates.js";
@@ -554,7 +555,7 @@ export function schonEingeplantAmTag(week, ref, name) {
     const titel = (b.titles || [])[r.tag];
     // Même porte que `weekEinsaetze` : un jour sans horaire, sans client,
     // sans n° et sans titre n'est pas une Schicht — personne n'y est.
-    if (!(D.uhrzeit || D.kunde || D.anr || titel)) continue;
+    if (!(tagGeplant(D) || titel)) continue;
     if (niemandVorOrt(D.status)) continue;
     const zeilen = b.pers || [];
     for (let pi = 0; pi < zeilen.length; pi++) {

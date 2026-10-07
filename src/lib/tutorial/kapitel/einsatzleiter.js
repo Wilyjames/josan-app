@@ -25,6 +25,21 @@ export const KAPITEL_EINSATZLEITER = Object.freeze([
     fehler: ["Orange heißt nicht bestätigt. Rechne erst mit einer Person, wenn sie grün ist."],
   },
   {
+    // 07.10.2026 · Wortlaut 374 et 375 : la grille en lignes, l'incomplet,
+    // la duplication et les Schichten d'une même Baustelle.
+    id: "el-wochenplan-zeilen", profil: P, modul: "Wochenplan", sicht: "plan", minuten: 2,
+    titel: "Baustellen in Zeilen planen",
+    wozu: "Eine Baustelle bleibt die ganze Woche auf ihrer Zeile. So siehst du sofort, was fehlt.",
+    schritte: [
+      { id: "zeile", anker: "wochenplan.zeile", geste: "lesen", satz: "Jede Baustelle hat ihre eigene Zeile. Früh-, Spät- und Nachtschicht stehen untereinander in derselben Zeile." },
+      { id: "rot", anker: "wochenplan.zeile", geste: "lesen", satz: "Dunkelrot heißt: Hier fehlt noch etwas. Die Karte sagt dir, was fehlt." },
+      { id: "duplizieren", anker: "wochenplan.duplizieren", geste: "lesen", satz: "Mit ⧉ übernimmst du einen ganzen Tag auf die folgenden Tage und passt ihn danach an." },
+      { id: "schichten", anker: "wochenplan.schichten", geste: "lesen", satz: "„+ Schicht“ legt Früh-, Spät- oder Nachtschicht an, auch rund um die Uhr." },
+    ],
+    merke: ["Eine neue Baustelle hat keine Uhrzeit. Du trägst sie selbst ein."],
+    fehler: ["Einen duplizierten Tag nicht anzupassen: „⧉ von Mo“ bleibt stehen, bis du ihn geprüft hast."],
+  },
+  {
     id: "el-planungsassistent", profil: P, modul: "Planungsassistent", sicht: "plan", minuten: 3,
     titel: "Einen Posten mit dem Planungsassistenten besetzen",
     wozu: "Der Assistent schlägt für jeden offenen Posten eine passende Person vor. Du entscheidest.",

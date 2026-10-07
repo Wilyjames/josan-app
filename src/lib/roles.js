@@ -806,7 +806,7 @@ export const MA_ANSICHT_SPERRWORT="Nur-Ansicht — im Namen des Mitarbeiters wir
 export function istAdmin(drole){
   return drole==="master"||drole==="chefin";}
 // ============================================================
-//  07.10.2026 · Wortlaut 378 — « IL DOIT AVOIR LA POSSIBILITÉ D'INVITER LES
+//  07.10.2026 · Wortlaut 390 — « IL DOIT AVOIR LA POSSIBILITÉ D'INVITER LES
 //  MITARBEITER... SEULEMENT LES MITARBEITER, PAS LES GÉRANTS DES PROFILS ».
 //
 //  CE QUI MANQUAIT. La colonne « Konto » de la table des Mitarbeiter, et avec

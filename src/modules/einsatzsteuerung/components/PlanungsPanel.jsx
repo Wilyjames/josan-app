@@ -24,6 +24,8 @@ import { wochenVorschlag, zuTun, vorschlagGruende, uebergangenText, offenText, Z
 // 02.10.2026 · Wortlaut 340 — les lots E, F et G du concept (sections 6, 7, 8).
 import { ersatzVorschlag, fehlendeAdressen, stundenText } from "../../../lib/planung/wochenLots.js";
 import PlanungsVergleich from "./PlanungsVergleich.jsx";
+// 07.10.2026 · Wortlaut 379 : la liste « Zu tun » se range au lieu d'énumérer.
+import { zuTunGruppieren, funktionenText, ZU_TUN_FILTER } from "../../../lib/planung/zuTunGruppen.js";
 // Lot H (section 9) : « Plane Hanau am Montag, 22 bis 6, eine SA und zwei SI ».
 import { planSatz, kastenAusSatz } from "../../../lib/planung/planSatz.js";
 
@@ -52,6 +54,9 @@ export default function PlanungsPanel({
   // gardes de mois clos et de lecture seule). Sans ce fil, la phrase se lit
   // et le brouillon se montre, mais rien ne propose de le poser.
   onKastenAnlegen = null,
+  // Wortlaut 379 : une ligne de postes ouverts ouvre SON Kasten. Sans ce fil,
+  // la ligne se lit et ne propose pas de bouton.
+  onKastenOeffnen = null,
 }) {
   const [reiter, setReiter] = useState("zutun");
   const [entwurf, setEntwurf] = useState(null);       // { tag, r } : le brouillon et la semaine qui l'a vu naître
@@ -66,6 +71,10 @@ export default function PlanungsPanel({
   // vorschlagen ») reste en haut, avant le plan (Wortlaut 338). Au bureau, cet
   // état ne joue pas : la feuille montre toujours le contenu.
   const [tiroir, setTiroir] = useState(false);
+  // Wortlaut 379 : le filtre de la liste et les jours que l'usager a repliés
+  // ou dépliés lui-même (par index de jour ; absent = le choix par défaut).
+  const [zuTunFilter, setZuTunFilter] = useState(ZU_TUN_FILTER.ALLE);
+  const [zuTunZu, setZuTunZu] = useState({});
   const [gelesen, setGelesen] = useState(null);
   const wochenTag = week ? week.tag : null;
 
@@ -207,8 +216,15 @@ export default function PlanungsPanel({
         <div className="pa2-liste" data-anker="planung.zutun">
           {!liste.gemessen ? <p className="pa2-stumm">{tt("Der Plan ist noch nicht gelesen.")}</p>
             : !liste.punkte.length ? <p className="pa2-stumm">{tt("Für diese Woche ist nichts offen.")}</p>
-              : liste.punkte.map((p, i) => (
-                <div key={i} className="pa2-zeile" data-anker={"planung.zutun-" + p.art}>
+              : (() => {
+                const g = zuTunGruppieren(liste.punkte, { offenArt: ZU_TUN.OFFEN, filter: zuTunFilter });
+                // Repliés par défaut au-delà du premier jour quand la liste est
+                // longue : l'en-tête du jour porte ses comptes, rien n'est caché
+                // sans être compté.
+                const lang = liste.punkte.length > 8;
+                const istZu = (t, i) => (zuTunZu[t.d] !== undefined ? zuTunZu[t.d] : (lang && i > 0));
+                const einzelZeile = (p, key) => (
+<div key={key} className="pa2-zeile" data-anker={"planung.zutun-" + p.art}>
                   <span className="pa2-tag">{tagText(p.datum, sprache)}</span>
                   <span className="pa2-was">
                     <b>{p.baustelle || tt("ohne Titel")}</b>
@@ -251,7 +267,48 @@ export default function PlanungsPanel({
                       </div>);
                   })() : null}
                 </div>
-              ))}
+                );
+                return (<>
+                  <div className="pa2-filter" role="group" aria-label={tt("Filter")} data-anker="planung.zutun-filter">
+                    {[[ZU_TUN_FILTER.ALLE, "Alle", g.anzahl], [ZU_TUN_FILTER.KONFLIKTE, "Konflikte", g.konflikte],
+                      [ZU_TUN_FILTER.OFFEN, "Offene Posten", g.offen]].map(([id, label, zahl]) => (
+                      <button key={id} type="button" className={"pa2-chip" + (zuTunFilter === id ? " pa2-chip-an" : "")}
+                        aria-pressed={zuTunFilter === id} disabled={!zahl && id !== ZU_TUN_FILTER.ALLE}
+                        onClick={() => setZuTunFilter(id)}>{tt(label)} <span className="pa2-zahl">{zahl}</span></button>
+                    ))}
+                  </div>
+                  {g.tage.map((t, i) => {
+                    const zu = istZu(t, i);
+                    return (
+                      <section key={t.d} className="pa2-tag-gruppe" data-anker="planung.zutun-tag">
+                        <button type="button" className="pa2-tag-kopf" aria-expanded={!zu}
+                          onClick={() => setZuTunZu((alt) => ({ ...alt, [t.d]: !zu }))}>
+                          <span className="pa2-tag">{tagText(t.datum, sprache)}</span>
+                          <span className="pa2-tag-zahl">
+                            {t.konflikte ? <span className="pa2-tag-konflikt">{t.konflikte} {t.konflikte === 1 ? tt("Konflikt") : tt("Konflikte")}</span> : null}
+                            {t.offen ? <span>{t.offen} {tt("Posten offen")}</span> : null}
+                          </span>
+                          <span className="pa2-tag-pfeil" aria-hidden="true">{zu ? "▸" : "▾"}</span>
+                        </button>
+                        {!zu ? t.zeilen.map((z, j) => (z.art === "einzeln"
+                          ? einzelZeile(z.punkt, "e" + j)
+                          : (
+                            <div key={"o" + z.bi} className="pa2-zeile pa2-gruppe" data-anker={"planung.zutun-" + ZU_TUN.OFFEN}>
+                              <span className="pa2-was">
+                                <b>{z.baustelle || tt("ohne Titel")}</b>
+                                <span> · {z.anzahl} {tt("Posten offen")}</span>
+                                <span className="pa2-funktionen">{funktionenText(z.funktionen)}</span>
+                              </span>
+                              {onKastenOeffnen ? (
+                                <button type="button" className="pa2-btn" data-anker="planung.kasten-oeffnen"
+                                  onClick={() => onKastenOeffnen(z.bi)}>{tt("Öffnen")}</button>
+                              ) : null}
+                            </div>
+                          ))) : null}
+                      </section>);
+                  })}
+                </>);
+              })()}
           {liste.gemessen && !liste.tuerGemessen
             ? <p className="pa2-hinweis">{tt("Die Planungsregeln wurden hier nicht gelesen; gezeigt werden nur die offenen Posten.")}</p> : null}
         </div>

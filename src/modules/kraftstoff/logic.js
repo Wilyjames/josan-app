@@ -8,6 +8,7 @@
 //  (km_einfach × (hin_rueck ? 2 : 1) + Σ umweg_km, betrag arrondi
 //  au centime) pour que démo/KV et tables affichent pareil.
 // ============================================================
+import { tagGeplant } from "../../lib/tagMarken.js";
 import { clean } from "../../lib/format.js";
 import { herkunftText } from "../../lib/herkunft.js";
 import { weekEinsaetze, niemandVorOrt } from "../../lib/woche.js";
@@ -1178,7 +1179,7 @@ export function baustellenkaesten(weeks) {
       for (let d = 0; d < 7; d++) {
         const D = (b.days && b.days[d]) || {};
         if (niemandVorOrt(D.status)) continue;   // n°186 : Ausfall aussi
-        if (D.uhrzeit || D.kunde || D.anr) { hat = true; break; }
+        if (tagGeplant(D)) { hat = true; break; }
       }
       if (!hat) return;
       out.push({
