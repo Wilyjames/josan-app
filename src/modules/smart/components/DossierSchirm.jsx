@@ -35,6 +35,34 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { DOSSIER_GRUND, dossierStandLesen } from "../../../lib/smart/dossier.js";
 import { dimensionWort } from "../../../lib/smart/dimensionen.js";
+// 07.10.2026 : les mots de « Ursprung ». Vu au navigateur sur la tête
+// DÉPLOYÉE, cette section montrait « befund », « lücke+wortlaut-268 » et
+// « nichtErhaltenGemeldet · materialNichtBereit » comme des faits. Un nom de
+// document n'est pas un texte d'écran, et une clé du monde encore moins.
+import { nachweisebeneWort, basisWorte, quelleWort, quellenWorte } from "../../../lib/smart/dossierWorte.js";
+
+/** UN MOT DE LA MAISON, avec son nombre à côté quand il y en a un, et la clé
+ *  brute MARQUÉE COMME TELLE quand la table ne la connaît pas. La recopier
+ *  sans la marquer la ferait passer pour une phrase, ce qui est précisément le
+ *  défaut qu'on répare ici. */
+function Wort({ w }) {
+  if (!w) return null;
+  return (
+    <span className="ds-wort">
+      {tt(w.text)}
+      {w.zahl != null && <> <span className="ds-zahl">{w.zahl}</span></>}
+      {/* La cote d'un document (« K3 », « §3.2 und §3.5 ») ne se traduit pas,
+          pas plus qu'un numéro de page. Elle se pose à côté du nom. */}
+      {!!w.abschnitt && <> <span className="ds-name">{w.abschnitt}</span></>}
+      {!!w.roh && <> <code className="ds-roh" data-anker="dossier.rohschluessel">{w.roh}</code></>}
+    </span>
+  );
+}
+
+/** Une liste de mots, séparés par le point médian de la maison. */
+const Worte = ({ liste }) => (!liste || !liste.length ? null : liste.map((w, i) => (
+  <span key={(w.roh || w.text) + i}>{i > 0 ? " · " : ""}<Wort w={w} /></span>
+)));
 
 /** Une section repliable. Fermée d'office quand elle n'a rien à montrer : on
  *  ne fait pas déplier une liste vide à quelqu'un qui cherche un fait.
@@ -126,10 +154,28 @@ export default function DossierSchirm({ dossier, onGehZu = null }) {
         ausserhalb={ursprung.gelesen ? null : <Ungelesen grund={ursprung.grund} />}>
         {ursprung.gelesen ? (
           <dl className="ds-paare">
-            <dt>{tt("Schicht")}</dt><dd>{ursprung.schicht || "—"}</dd>
-            <dt>{tt("Herkunft")}</dt><dd>{ursprung.herkunft || "—"}</dd>
-            <dt>{tt("Quellen")}</dt><dd>{ursprung.quellen.join(" · ") || "—"}</dd>
-            <dt>{tt("Gelesen aus")}</dt><dd>{ursprung.gelesen_quelle || "—"}</dd>
+            {/* « Schicht » disait VACATION à qui lit, et portait une couche de
+                preuve. Un nom qui ne dit pas ce que la valeur est ne se
+                corrige pas en traduisant la valeur : on change le nom. */}
+            <dt>{tt("Nachweisebene")}</dt>
+            <dd>{nachweisebeneWort(ursprung.schicht)
+              ? <Wort w={nachweisebeneWort(ursprung.schicht)} /> : "—"}</dd>
+            <dt>{tt("Grundlage")}</dt>
+            <dd>{basisWorte(ursprung.herkunft).length
+              ? <Worte liste={basisWorte(ursprung.herkunft)} /> : "—"}</dd>
+            <dt>{tt("Gelesene Quellen")}</dt>
+            <dd>{quellenWorte(ursprung.quellen).length
+              ? <Worte liste={quellenWorte(ursprung.quellen)} /> : "—"}</dd>
+            {/* CELLE-CI EST UNE CLÉ DU MONDE, ELLE AUSSI. Je l'avais d'abord
+                laissée en clair, en la prenant pour une note écrite par un
+                homme (`herkunftForm` autorise cela). `entscheidungen.js` la
+                remplit avec `quellenGelesen` : c'est la source que la règle a
+                VRAIMENT lue, donc une clé, et « einweisungFehlt » se lisait
+                encore à l'écran. C'est le banc de rendu qui l'a dit, pas la
+                lecture du code. */}
+            <dt>{tt("Gelesen aus")}</dt>
+            <dd>{quelleWort(ursprung.gelesen_quelle)
+              ? <Wort w={quelleWort(ursprung.gelesen_quelle)} /> : "—"}</dd>
             {/* L'auteur et l'heure n'existent que si l'objet les portait :
                 aucune date n'est calculée à partir de rien. */}
             <dt>{tt("Erfasst von")}</dt><dd>{ursprung.autor || tt("nicht angegeben")}</dd>
