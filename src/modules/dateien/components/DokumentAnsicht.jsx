@@ -1325,7 +1325,7 @@ export default function DokumentAnsicht({
 
       {/* ---- les versions chaînées ---- */}
       <section className="dka-block" data-anker="dokument.versionen">
-        <h4>{tt("Versionen")}</h4>
+        <h4>{tt("Versionen")} <span className="dka-zahl">({(kette.length ? kette : [d]).length})</span></h4>
         <ol className="dka-versionen" data-testid="dka-versionen">
           {(kette.length ? kette : [d]).map((v) => (
             <li key={v.id} className={"dka-version" + (v.id === d.id ? " aktuell" : "")}>
@@ -1344,7 +1344,7 @@ export default function DokumentAnsicht({
       {/* ---- la trace des états, pour que rien ne s'explique tout seul ---- */}
       {!!(d.verlauf || []).length &&
         <section className="dka-block" data-anker="dokument.verlauf">
-          <h4>{tt("Verlauf dieses Dokuments")}</h4>
+          <h4>{tt("Verlauf dieses Dokuments")} <span className="dka-zahl">({d.verlauf.length})</span></h4>
           <ul className="dka-liste">
             {d.verlauf.map((s, i) => (
               <li key={"s-" + i}>
