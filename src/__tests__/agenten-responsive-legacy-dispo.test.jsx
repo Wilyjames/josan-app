@@ -180,7 +180,9 @@ describe("les vues Dispo du legacy tiennent sur un telephone de 390 px", () => {
     // sept colonnes glissent DANS le cadre, le corps de page ne bouge pas.
     expect(CORPS.WochenboardGrid).toMatch(/className="wm-scroll"/);
     // Wortlaut 374 (07.10.2026) : la grille est en lignes, une Baustelle par ligne.
-    expect(CORPS.WochenboardGrid).toMatch(/className="wm-grid wm-zeilen"/);
+    // Wortlaut 411 : sans colonne d etiquette, chaque ligne porte son bandeau
+    // (classe wm-linien en plus) ; la regle mesuree reste la meme.
+    expect(CORPS.WochenboardGrid).toMatch(/className="wm-grid wm-zeilen( wm-linien)?"/);
     // La Wochen-Übersicht garde sa premiere colonne figee (`.stick`).
     expect(CORPS.QuartalView).toMatch(/className="matrix-scroll"/);
     expect(CORPS.QuartalView).toMatch(/className="stick"/);

@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "24 h": "24 h",
     "Dieser Kasten": "Ce Kasten",
     "Nur diesen Tag öffnen": "Ouvrir ce jour seulement",
     "Noch niemand eingeplant": "Personne n'est encore planifié",
@@ -12932,6 +12933,7 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    "24 h": "24 h",
     "Dieser Kasten": "This box",
     "Nur diesen Tag öffnen": "Open this day only",
     "Noch niemand eingeplant": "Nobody planned yet",
@@ -25842,6 +25844,7 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    "24 h": "24 sa",
     "Dieser Kasten": "Bu kutu",
     "Nur diesen Tag öffnen": "Yalnızca bu günü aç",
     "Noch niemand eingeplant": "Henüz kimse planlanmadı",
@@ -38752,6 +38755,7 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    "24 h": "24 h",
     "Dieser Kasten": "Ten Kasten",
     "Nur diesen Tag öffnen": "Otwórz tylko ten dzień",
     "Noch niemand eingeplant": "Nikt jeszcze nie zaplanowany",
@@ -51668,6 +51672,7 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    "24 h": "24 h",
     "Dieser Kasten": "Acest Kasten",
     "Nur diesen Tag öffnen": "Deschide doar această zi",
     "Noch niemand eingeplant": "Nimeni planificat încă",

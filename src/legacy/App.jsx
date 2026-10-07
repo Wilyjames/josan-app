@@ -6042,7 +6042,7 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
                 <button key={code} type="button" title={tt(SPUREN[code].name)+" · "+tt("anlegen")}
                   onClick={e=>{e.stopPropagation();onSpuren(L.kopf.bi,[code]);}}><b className="wm-kurz">＋ </b>{tt(SPUREN[code].kurz)}</button>))}
               <button type="button" title={tt("Rund um die Uhr: zwei oder drei Schichten")}
-                onClick={e=>{e.stopPropagation();onSpuren(L.kopf.bi,["F","S","N"]);}}><span className="wm-lang">{tt("Rund um die Uhr")}</span><span className="wm-kurz">◷ 24 h</span></button>
+                onClick={e=>{e.stopPropagation();onSpuren(L.kopf.bi,["F","S","N"]);}}><span className="wm-lang">{tt("Rund um die Uhr")}</span><span className="wm-kurz">◷ {tt("24 h")}</span></button>
             </span>}
             {onSoll&&<button type="button" className="wm-zl-plus" data-anker="wochenplan.soll"
               title={tt("Sollbesetzung der Baustelle festlegen")}
