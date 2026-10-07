@@ -65,16 +65,23 @@ import { varianteText } from "../zwilling/variante.js";
 import { antragOffen, statusInfo } from "../../modules/antraege/logic.js";
 import { unterweisungStand } from "../unterweisung-stand.js";
 import { maFahrtAm } from "../../modules/fahrgemeinschaft/logic.js";
+import { DIMENSION_IDS } from "./dimensionen.js";
 import { dayDate, isoDay } from "../dates.js";
 
 const txt = (v) => clean(v == null ? "" : String(v));
 
-/** Les sept dimensions du concept (§2.5). La liste vit ici en attendant
- *  `lib/smart/dimensionen.js` de la fenêtre SMART ; quand il arrive, ce
- *  fichier l'importe et SUPPRIME la sienne — deux listes du même catalogue
- *  divergeraient au premier ajout. */
-export const VERBUNDEN_DIMENSIONEN = Object.freeze(
-  ["zwilling", "vorschau", "assistent", "erfahrung", "kompass", "kette", "radar"]);
+/** Les sept dimensions du concept (§2.5) — LE CATALOGUE, pas une copie.
+ *
+ *  07.10.2026 : ce fichier portait sa propre liste des sept mots, le temps que
+ *  `lib/smart/dimensionen.js` arrive sur le socle. Il est là ; la liste locale
+ *  est supprimée et remplacée par `DIMENSION_IDS`. Deux listes du même
+ *  catalogue divergent au premier ajout — et c'est la huitième dimension, le
+ *  jour où elle naîtra, qui aurait manqué ici sans que rien ne le dise.
+ *
+ *  Le nom reste exporté sous `VERBUNDEN_DIMENSIONEN` : c'est ce que le banc et
+ *  le volet demandent déjà, et renommer pour renommer casserait deux fichiers
+ *  pour rien. Ce qu'il rend, lui, n'est plus écrit ici. */
+export const VERBUNDEN_DIMENSIONEN = DIMENSION_IDS;
 
 /** Pourquoi un groupe n'a rien pu dire. Jamais `null` quand `gelesen` est faux. */
 export const VERBUNDEN_GRUND = Object.freeze({

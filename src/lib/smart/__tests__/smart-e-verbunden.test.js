@@ -32,6 +32,7 @@ import { varianteText } from "../../zwilling/variante.js";
 import { antragOffen, statusInfo } from "../../../modules/antraege/logic.js";
 import { unterweisungStand } from "../../unterweisung-stand.js";
 import { maFahrtAm } from "../../../modules/fahrgemeinschaft/logic.js";
+import { DIMENSION_IDS } from "../dimensionen.js";
 
 const ALLE_ANSICHTEN = new Set(Object.values(DISPO_ALLOW).flat());
 
@@ -493,8 +494,13 @@ describe("SMART · E1 · ce qui sort est montrable", () => {
     expect(gesehen, "aucune cible parcourue : le garde est aveugle").toBeGreaterThan(0);
   });
 
-  it("⑩  chaque dimension est l'une des sept du §2.5", () => {
+  it("⑩  chaque dimension est l'une des sept du §2.5 — et la liste a UN seul écrivain", () => {
     setBestaetigungsTor(null);
+    // 07.10.2026 : `verbunden.js` portait sa propre liste des sept mots, le
+    // temps que le catalogue arrive sur le socle. Il est là. Ce cas garde que
+    // le volet lit le CATALOGUE et non une copie : deux listes divergent au
+    // premier ajout, et c'est la huitième dimension qui manquerait en silence.
+    expect(VERBUNDEN_DIMENSIONEN, "le volet lit le catalogue, pas une copie").toBe(DIMENSION_IDS);
     for (const g of alleGruppen())
       expect(VERBUNDEN_DIMENSIONEN, `« ${g.titel} » porte « ${g.dimension} »`)
         .toContain(g.dimension);
