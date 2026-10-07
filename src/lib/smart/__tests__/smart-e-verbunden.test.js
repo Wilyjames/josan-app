@@ -32,6 +32,8 @@ import { varianteText } from "../../zwilling/variante.js";
 import { antragOffen, statusInfo } from "../../../modules/antraege/logic.js";
 import { unterweisungStand } from "../../unterweisung-stand.js";
 import { maFahrtAm } from "../../../modules/fahrgemeinschaft/logic.js";
+import { matNormalisieren, matAnzeige } from "../../atws.js";
+import { koepfeAm } from "../../../modules/unterkunft/logic.js";
 import { DIMENSION_IDS } from "../dimensionen.js";
 
 const ALLE_ANSICHTEN = new Set(Object.values(DISPO_ALLOW).flat());
@@ -441,6 +443,67 @@ describe("SMART · E1 · les six sources branchées", () => {
     for (const e of g.eintraege) expect(e.namen.length).toBeGreaterThan(0);
     expect(g.eintraege.some((e) => e.namen.includes("Haus Kandel"))).toBe(true);
   });
+
+  it("㉙  le matériel d'une Schicht vient du PLAN, pas du stock du chantier", () => {
+    setBestaetigungsTor(null);
+    // Deux questions différentes, et le volet les garde séparées : le groupe
+    // « Material » de la Baustelle dit ce qui est DEHORS, celui de la Schicht
+    // dit ce qui est ATTENDU ce jour-là. Même mot, deux sources.
+    const w = macheWoche();
+    w.blocks[0].mat = [
+      { tag: MO, name: "Warnkegel", menge: "12", standort: "LKW 7" },
+      { tag: DI, name: "Absperrband", menge: "1" },
+    ];
+    const eins = weekEinsaetze(w).filter((e) => e.tag === MO);
+    const g = nachTitel(verbundenFuer({ art: "schicht", sid: eins[0].id }, { weeks: [w] }))["Material"];
+    expect(g.gelesen).toBe(true);
+    // Seul le matériel du JOUR de la Schicht, pas celui du lendemain.
+    expect(g.eintraege).toHaveLength(1);
+    expect(g.eintraege[0].namen).toContain("Warnkegel");
+    expect(g.eintraege[0].namen.join(" ")).not.toContain("Absperrband");
+    // Le libellé vient de `matAnzeige` : une quantité absente ne s'écrit pas « 0 ».
+    expect(g.eintraege[0].namen).toContain(matAnzeige(matNormalisieren(w.blocks[0].mat[0])));
+  });
+
+  it("㉚  les logements d'un chantier : les têtes se comptent par `koepfeAm`", () => {
+    const welt = {
+      jetzt: "2026-10-07",
+      unterkuenfte: [
+        { id: "u1", name: "Haus Kandel", baustelle: "Kandel", plaetze: 6,
+          belegungen: [{ name: "Adel Mansour", von: "2026-10-01", bis: "2026-10-31" }] },
+        { id: "u2", name: "Haus Woerth", baustelle: "Woerth", plaetze: 4, belegungen: [] },
+      ],
+    };
+    const g = nachTitel(verbundenFuer({ art: "baustelle", name: "Kandel" }, welt))["Unterkünfte"];
+    expect(g.gelesen).toBe(true);
+    expect(g.eintraege).toHaveLength(1);
+    expect(g.eintraege[0].namen).toContain("Haus Kandel");
+    // Le nombre vient de la règle, qui connaît les Zuordnungen et prend le
+    // maximum entre prévu et réel — on ne recompte pas les têtes à la main.
+    expect(g.eintraege[0].zahl).toBe(koepfeAm(welt.unterkuenfte[0], "2026-10-07", null));
+  });
+
+  it("㉛  la Marge : la ligne DÉJÀ calculée, recopiée poste par poste", () => {
+    const g0 = nachTitel(verbundenFuer({ art: "baustelle", name: "Kandel" }, {}))["Marge"];
+    expect(g0.gelesen).toBe(false);
+    expect(g0.grund).toBe("quelle_fehlt");
+    const welt = { rentabilitaet: { zeilen: [
+      { baustelle: "Kandel", kunde: "InfraGO", lohn: 1200, kraftstoff: 300,
+        material: 0, unterkunft: 450, kfz: 0, gewinn: -250 },
+      { baustelle: "Woerth", kunde: "Fwd", lohn: 900, gewinn: 100 },
+    ] } };
+    const g = nachTitel(verbundenFuer({ art: "baustelle", name: "Kandel" }, welt))["Marge"];
+    expect(g.gelesen).toBe(true);
+    // Le résultat d'abord, puis les postes — et AUCUNE somme refaite ici :
+    // les euros sont déjà arrondis comme la paie les arrondit.
+    expect(g.eintraege[0].zahl, "le résultat est recopié, négatif compris").toBe(-250);
+    expect(g.eintraege.some((e) => e.namen.includes("Unterkunft") && e.zahl === 450)).toBe(true);
+    // Un poste à zéro EXISTE et se montre : ce n'est pas une absence.
+    expect(g.eintraege.some((e) => e.namen.includes("Material") && e.zahl === 0)).toBe(true);
+    // Le chantier voisin n'entre pas.
+    expect(g.eintraege.some((e) => e.namen.includes("Fwd"))).toBe(false);
+  });
+
 
   it("㉒  les six groupes ont QUITTÉ la liste des non branchés", () => {
     const r = verbundenFuer(PERSON, {});
