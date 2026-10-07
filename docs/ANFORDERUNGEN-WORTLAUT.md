@@ -7858,6 +7858,39 @@ cntinu » (07.10.2026, Wilfrid, CEO ; après la seconde chaîne de 17 h 27)
 [→ (407) L'APPLICATION A UN SYSTÈME DE NAVIGATION TRÈS MODERNE, PROFESSIONNEL ET TRÈS POUSSÉ.
    Au-delà du Wochenplan (clause 402) : une navigation d'ensemble de l'app, pour tous les profils, qui permet d'aller vite à n'importe quel écran, n'importe quelle Baustelle, personne, semaine ou dossier, de revenir en arrière et de savoir où l'on est (fil d'Ariane, recherche globale au clavier, raccourcis, historique récent, favoris), au bureau et au téléphone, dans les jetons de la maison et sans toucher aux droits ni aux menus sacrés (n°60). D'abord le concept, court, avec ses questions en QCM à Wilfrid, puis l'exécution lot par lot ; menus sacrés et registre des écrans (P5) gardés. Confié par la coordination après les lots du Mitarbeiter de la fenêtre Reprise.]
 
+« le leistungsnachweisemanager doit pouvoir fair un akte pour pouvoir faire le leistungsnachweis..il devrai avoi un guide pour » (07.10.2026, Wilfrid, CEO)
+
+[→ (408) LE LN-MANAGEMENT PEUT OUVRIR L'AKTE LUI-MÊME, ET UN GUIDE LUI DIT LES
+   PAS. Reçu le 07.10.2026 vers 20h30. Mesuré d'abord sur les semaines réelles
+   (sauvegarde de production de 16h53) : sur 62 Baustellen offertes à la
+   LNW-Vorbereitung, 49 répondaient « keine Akte » et renvoyaient à la
+   Checkliste, un écran que ce profil n'a pas. Deux causes : 44 cases vides du
+   plan (ni nom, ni A-Nummer, ni personne) étaient offertes comme des
+   Baustellen, et le groupe d'une Baustelle se bâtit sur les personnes
+   planifiées, si bien qu'une Baustelle sans personne encore nommée se disait
+   « sans Akte ». Livré dans LnwTab : la liste écarte les cases vides ; le
+   message dit la vraie cause ; quand l'Akte manque, « Akte anlegen » est sur
+   place, par la même porte du registre que la Checkliste
+   (`aktenRepository.konsolidieren`, droit `akte`, ouvert aux quatorze
+   profils) ; un guide en quatre pas (Baustelle wählen, Akte anlegen,
+   Vorbereitung anlegen und prüfen, Zur Unterschrift senden), coché à mesure.
+   Vérifié au navigateur : « Akte angelegt: AKTE-2026-0004 », l'encart
+   disparaît, le pas 2 se coche.]
+
+« le verwaltungsmanager a le bouton pour einladen mais il n a keine berechtigung..corrige cela stp » « il doit pouvoir einladen les mitarbeiter » (07.10.2026, Wilfrid, CEO)
+
+[→ (409) LA VERWALTUNG INVITE LES MITARBEITER, ET LE SERVEUR L'ACCEPTE.
+   Reçu le 07.10.2026 vers 20h30. Mesuré : l'écran (`darfMitarbeiterEinladen`,
+   roles.js) et la fonction serveur `admin-accounts` (EINLADE_ROLLEN) nomment
+   les trois mêmes rôles, master, chefin et verwaltung, et l'écran envoie bien
+   `role: "mitarbeiter"`. La règle est écrite depuis dff61f08 (clause 390), et
+   l'arbre partagé ne diffère du socle que par des commentaires. Ce qui
+   manque est le DÉPLOIEMENT de la fonction en production
+   (uvtruhrykxkvjutbzkup), geste réservé à Wilfrid (décision 28) :
+   `npx supabase functions deploy admin-accounts --project-ref
+   uvtruhrykxkvjutbzkup`. Si le refus persiste après, son message nomme
+   role et drole du profil, et c'est le profil qu'il faut corriger.]
+
 « le leistungsnachweisvorbereitung doit prendre le dernier etat modifier...(que ca soit modifier par le leistungsnachweis manager ou par un changement dans le wochenplannung)..c est le dernier etat modifier qui prime..et meme lorsqu on modifie un materiel..la ligne dans bemerkung doit suivre...le remplissage du leistungsnachweis doit etre interconnecter avec lesmodifications...si on change une info tout doit se recalculer selon les anforderungen..pareil pour le checkliste et le baustelle control..et dans le leistungsnachweis la fonction Helfer ( correspondant a arbeiter  (arb) ne doit jamais entrer ou etre note...le mitarbeiter qui est arbeiter ou helfer ne doit pas sortir dansle leistungsnachweis..son payement est deja pauschal et n est plus taxer.. » (07.10.2026, Wilfrid, CEO ; les numéros 408 et 409 sont réservés aux deux ordres reçus par la fenêtre Wochenplan au même moment)
 
 [→ (410) LA LEISTUNGSNACHWEIS-VORBEREITUNG PREND LE DERNIER ÉTAT MODIFIÉ, D'OÙ QU'IL VIENNE ; TOUT SE RECALCULE À CHAQUE MODIFICATION ; HELFER ET ARBEITER N'ENTRENT JAMAIS DANS LE LEISTUNGSNACHWEIS.
