@@ -243,6 +243,7 @@ import { lageMitarbeiter } from "../lib/smart/lageMitarbeiter.js";
 import { auftraegeLesen as smartAuftraegeLesen, auftragSetzen as smartAuftragSetzen, STAND as SMART_AUFTRAG_STAND } from "../lib/assistent/auftraege.js";
 import { aufschuebeLesen as smartAufschuebeLesen, spaeter as smartSpaeter } from "../lib/smart/aufschub.js";
 import { wacheNeu, wacheMerken } from "../lib/assistent/veille.js";
+import { planSchreibenTuer } from "../lib/assistent/planTuer.js";
 import { useWoerterbuch } from "../modules/smart/hooks.js";
 // 07.10.2026 · SMART v2, lot D3 (relais entre profils, fenêtre « Tâches manquantes ») :
 // la réponse d'un relais revient dans le fil de l'assistant par la cloche du profil.
@@ -4263,6 +4264,23 @@ function Dispo(props){
       baustellenAdr:(data.stammdaten&&data.stammdaten.baustellenAdr)||null,
       regeln:null,startVon:startVonMenue}),
     [week,ukMenueQ.isSuccess,ukMenueQ.data,data.stammdaten]);
+  // 08.10.2026 · SMART v2, la dette « planSchreiben » (clauses 374, 380 a 385, 436) — LA PORTE
+  // DE QUALIFICATION DE L ASSISTANT. Le MEME jugement que `tuerFuerName` du Wochenplan
+  // (`darfEingeplantWerden` sur un contexte `planungsKontext`), construit ici avec les
+  // MEMES sources. Tant qu une source n est pas lue (Verwaltung en chargement, Antraege,
+  // Verfuegbarkeit ou Qualis absents), la porte vaut `null` : l assistant refuse en le
+  // disant, il ne laisse jamais passer un inconnu pour un oui.
+  const planTuerDarf=useMemo(()=>{
+    const gelesen=!vwAssistent.laedt&&Array.isArray(props.antraege)&&Array.isArray(props.qualis)&&props.verf!=null
+      &&Array.isArray(vwAssistent.maDokumente)&&Array.isArray(vwAssistent.dokumentTypen)&&Array.isArray(vwAssistent.schulungen)
+      &&ukMenueQ.isSuccess&&data.stammdaten&&Array.isArray(data.stammdaten.mitarbeiter);
+    if(!gelesen)return null;
+    const kontext=planungsKontext({stammdaten:data.stammdaten,
+      maDokumente:vwAssistent.maDokumente,dokumentTypen:vwAssistent.dokumentTypen,maFunktionen:vwAssistent.maFunktionen,
+      antraege:props.antraege,schulungen:vwAssistent.schulungen,verfuegbarkeit:props.verf,
+      qualis:props.qualis,arbzg:arbzgMap(week),unterkuenfte:ukMenueQ.data});
+    return (name,dd,funktion,zweitfunktion="")=>darfEingeplantWerden(personDerZelle(data.stammdaten,{gemeldet:name}).ma,{datum:dd,funktion,name,zweitfunktion},kontext);
+  },[vwAssistent,props.antraege,props.qualis,props.verf,ukMenueQ.isSuccess,ukMenueQ.data,data.stammdaten,week]);
   const planSaetze=useMemo(()=>beifahrerPlanQuelle({week,jetzt:new Date().toISOString(),
       maDokumente:vwSchale.maDokumente!=null?vwSchale.maDokumente:null,
       dokumentTypen:vwSchale.dokumentTypen!=null?vwSchale.dokumentTypen:null,
@@ -5458,9 +5476,14 @@ function Dispo(props){
             // attend. veilleSetzen pose une Wache sur l appareil (lib/assistent/veille.js) ;
             // ketteStarten mene a l ecran des absences, ou la chaine de remplacement s ouvre sur la
             // personne (son remplacant est un choix humain, jamais celui de l assistant) ;
-            // unterkunftEntscheiden mene a la Pruefung de l Unterkunft. planSchreiben n est PAS
-            // offerte : la creation d une ligne par phrase n a pas encore sa porte, et l ordre le dit
-            // (fehlt: tuer:planSchreiben) au lieu de fabriquer.
+            // unterkunftEntscheiden mene a la Pruefung de l Unterkunft. planSchreiben (08.10.2026)
+            // ecrit UNE personne sur UNE Schicht existante, par `updateWeek` : la porte de qualification
+            // du Wochenplan (`planTuerDarf`) juge avant, une ligne libre seule est ecrite (clause 436 :
+            // la personne planifiee est celle de « abgerechnet als »), la cloche part a la personne, et
+            // le Verlauf recoit `schicht_zugewiesen` signe Josan avec celui qui a dit oui. Un refus
+            // leve, avec son motif : rien n est ecrit.
+            planSchreiben:planSchreibenTuer({weeks:()=>data.weeks,anzeige:()=>wi,stammdaten:()=>data.stammdaten,
+              darf:planTuerDarf,updateWeek:props.updateWeek,logEreignis,sende:(n)=>notificationsRepository.sende(n)}),
             veilleSetzen:({text,art,ziel}={})=>{const w=wacheNeu({text,art,ziel,sprache:LANG});if(!w)return {ok:false,refus:"ohne_art"};const l=wacheMerken(smartSpeicher(),w);return l?{ok:true,wache:w.id}:{ok:false,refus:"speicher_stumm"};},
             ketteStarten:({kette,person}={})=>{if(String(kette||"")!=="abwesenheit")return {ok:false,refus:"unbekannte_kette"};oeffneZiel({view:"abwesenheiten"});return {ok:true,geoeffnet:"abwesenheiten",person:person||null};},
             unterkunftEntscheiden:({ort,person}={})=>{oeffneZiel({view:"unterkunft",anker:"unterkunft-entscheidung"});return {ok:true,geoeffnet:"unterkunft",ort:ort||null,person:person||null};}}}/></div>}
