@@ -1,6 +1,10 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Die nächste Woche ist noch nicht angelegt — zuerst „+ Woche“.": "La semaine suivante n'est pas encore créée — d'abord « + Woche ».",
+    "nächste Woche": "semaine suivante",
+    "Vorwoche": "semaine précédente",
+    "die Zeile wird in der nächsten Woche angelegt": "la ligne sera créée dans la semaine suivante",
     "Baustellen in Zeilen planen": "Planifier les chantiers en lignes",
     "Eine Baustelle bleibt die ganze Woche auf ihrer Zeile. So siehst du sofort, was fehlt.": "Un chantier reste toute la semaine sur sa ligne. Tu vois tout de suite ce qui manque.",
     "Einen duplizierten Tag nicht anzupassen: „⧉ von Mo“ bleibt stehen, bis du ihn geprüft hast.": "Ne pas adapter un jour dupliqué : « ⧉ von Mo » reste affiché tant que tu ne l'as pas vérifié.",
@@ -12462,6 +12466,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    "Die nächste Woche ist noch nicht angelegt — zuerst „+ Woche“.": "The next week has not been created yet — first “+ Woche”.",
+    "nächste Woche": "next week",
+    "Vorwoche": "previous week",
+    "die Zeile wird in der nächsten Woche angelegt": "the row will be created in the next week",
     "Baustellen in Zeilen planen": "Plan sites in rows",
     "Eine Baustelle bleibt die ganze Woche auf ihrer Zeile. So siehst du sofort, was fehlt.": "A site stays on its row all week. You see at once what is missing.",
     "Einen duplizierten Tag nicht anzupassen: „⧉ von Mo“ bleibt stehen, bis du ihn geprüft hast.": "Not adjusting a duplicated day: “⧉ von Mo” stays until you have checked it.",
@@ -24902,6 +24910,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    "Die nächste Woche ist noch nicht angelegt — zuerst „+ Woche“.": "Sonraki hafta henüz oluşturulmadı — önce „+ Woche“.",
+    "nächste Woche": "sonraki hafta",
+    "Vorwoche": "önceki hafta",
+    "die Zeile wird in der nächsten Woche angelegt": "satır sonraki haftada oluşturulacak",
     "Baustellen in Zeilen planen": "Şantiyeleri satırlar halinde planla",
     "Eine Baustelle bleibt die ganze Woche auf ihrer Zeile. So siehst du sofort, was fehlt.": "Bir şantiye bütün hafta kendi satırında kalır. Neyin eksik olduğunu hemen görürsün.",
     "Einen duplizierten Tag nicht anzupassen: „⧉ von Mo“ bleibt stehen, bis du ihn geprüft hast.": "Çoğaltılmış bir günü uyarlamamak: „⧉ von Mo“ sen kontrol edene kadar kalır.",
@@ -37343,6 +37355,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    "Die nächste Woche ist noch nicht angelegt — zuerst „+ Woche“.": "Następny tydzień nie jest jeszcze utworzony — najpierw „+ Woche”.",
+    "nächste Woche": "następny tydzień",
+    "Vorwoche": "poprzedni tydzień",
+    "die Zeile wird in der nächsten Woche angelegt": "wiersz zostanie utworzony w następnym tygodniu",
     "Baustellen in Zeilen planen": "Planuj budowy w wierszach",
     "Eine Baustelle bleibt die ganze Woche auf ihrer Zeile. So siehst du sofort, was fehlt.": "Budowa zostaje przez cały tydzień w swoim wierszu. Od razu widzisz, czego brakuje.",
     "Einen duplizierten Tag nicht anzupassen: „⧉ von Mo“ bleibt stehen, bis du ihn geprüft hast.": "Nie dostosować powielonego dnia: „⧉ von Mo” zostaje, dopóki go nie sprawdzisz.",
@@ -49790,6 +49806,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    "Die nächste Woche ist noch nicht angelegt — zuerst „+ Woche“.": "Săptămâna următoare nu este încă creată — mai întâi „+ Woche”.",
+    "nächste Woche": "săptămâna următoare",
+    "Vorwoche": "săptămâna precedentă",
+    "die Zeile wird in der nächsten Woche angelegt": "rândul va fi creat în săptămâna următoare",
     "Baustellen in Zeilen planen": "Planifică șantierele pe rânduri",
     "Eine Baustelle bleibt die ganze Woche auf ihrer Zeile. So siehst du sofort, was fehlt.": "Un șantier rămâne toată săptămâna pe rândul lui. Vezi imediat ce lipsește.",
     "Einen duplizierten Tag nicht anzupassen: „⧉ von Mo“ bleibt stehen, bis du ihn geprüft hast.": "Să nu adaptezi o zi duplicată: „⧉ von Mo” rămâne până când o verifici.",

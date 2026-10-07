@@ -5,7 +5,7 @@
 // ============================================================
 import { tagGeplant, markeSetzen, markenVon } from "../lib/tagMarken.js";
 import { schichtLuecken, lueckeKurz } from "../lib/schichtVollstaendig.js";
-import { tagDuplizieren, zielBelegt, zielAnsicht, zielTage, DUP_MODUS } from "../lib/tagDuplizieren.js";
+import { tagDuplizieren, tagUebertragen, zeileInWoche, kastenFortsetzen, zielBelegt, zielAnsicht, zielTage, DUP_MODUS } from "../lib/tagDuplizieren.js";
 import { zeilenBilden, spurenAnlegen, tagesDeckung, ausDerZeile, SPUREN, SPUR_CODES } from "../lib/schichtSpuren.js";
 import { sollNormalisieren, sollText } from "../lib/sollBesetzung.js";
 import React from "react";
@@ -5616,9 +5616,11 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
     const warn=team.some(t=>t.nm&&((qualis?expiredCerts(qualis,t.nm,dd,t.maId).length:0)||arbzgHinweise(arbzg,t.nm,d).length));
     // Wortlaut 374/375 : ce qui manque à la Schicht, NOMMÉ (lib/schichtVollstaendig.js).
     const luecken=schichtLuecken(b,d);
-    const kv=markenVon(D).kopiertVon;
+    const kv0=markenVon(D).kopiertVon;
+    // « <semaine>:6 » : copiée depuis le dimanche de la semaine d'avant.
+    const kv=Number.isInteger(kv0)?kv0:(typeof kv0==="string"&&/:6$/.test(kv0)?"vorwoche":null);
     const spurCode=clean(b.spur).toUpperCase();
-    return{bi,luecken,spur:SPUREN[spurCode]?spurCode:"",kopiertVon:Number.isInteger(kv)?kv:null,cls:wbStatus(D),status:clean(D.status),title:clean(b.titles[d])||b.titles.find(Boolean)||"—",kunde:clean(D.kunde),anr:clean(D.anr),uhrzeit:clean(D.uhrzeit),warn,
+    return{bi,luecken,spur:SPUREN[spurCode]?spurCode:"",kopiertVon:kv,cls:wbStatus(D),status:clean(D.status),title:clean(b.titles[d])||b.titles.find(Boolean)||"—",kunde:clean(D.kunde),anr:clean(D.anr),uhrzeit:clean(D.uhrzeit),warn,
       // n°326 : la carte lit ce que le geste va lire — le libellé du « × »
       // ne peut plus promettre une Schicht quand la cascade attend derrière.
       letzte:istLetzteSchicht(b,d),
@@ -5749,14 +5751,14 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
                 {c.warn&&<span className="wm-warn" title={tt("Hinweis: Zertifikat / Arbeitszeit prüfen")}>⚠</span>}
                 {/* Wortlaut 374 : « dupliquer completement toutes ls infos du
                     baustellekasten pour le jour suivant ». */}
-                {onDuplizieren&&d<6&&<button type="button" className="wm-dup" data-anker="wochenplan.duplizieren"
+                {onDuplizieren&&<button type="button" className="wm-dup" data-anker="wochenplan.duplizieren"
                   title={tt("Tag duplizieren")} aria-label={tt("Tag duplizieren")+" · "+tt(DAYS[d])}
                   onClick={e=>{e.stopPropagation();onDuplizieren(c.bi,d);}}>⧉</button>}
                 {onDelSchicht&&<button className={"wm-del"+(c.letzte?" kaskade":"")}
                   title={c.letzte?tt("Letzte Schicht dieses Kastens — löscht die Baustelle in der ganzen Anwendung"):tt("Schicht löschen")}
                   onClick={e=>{e.stopPropagation();onDelSchicht(c.bi,d);}}>{tt("×")}</button>}
               </div>
-              {c.kopiertVon!=null&&<span className="wm-kopie" title={tt("Dupliziert, noch nicht angepasst")}>⧉ {tt("von")} {tt(DAYS_S[c.kopiertVon])}</span>}
+              {c.kopiertVon!=null&&<span className="wm-kopie" title={tt("Dupliziert, noch nicht angepasst")}>⧉ {tt("von")} {c.kopiertVon==="vorwoche"?tt(DAYS_S[6])+" ("+tt("Vorwoche")+")":tt(DAYS_S[c.kopiertVon])}</span>}
               {c.luecken.length>0&&<div className="wm-luecken" data-anker="wochenplan.luecken">
                 <b>⛔ {tt("UNVOLLSTÄNDIG")} · {c.luecken.length} {tt("fehlen")}</b>
                 <span>{c.luecken.slice(0,3).map(l=>lueckeKurz(l,tt)).join(" · ")}{c.luecken.length>3?" · …":""}</span>
@@ -7037,14 +7039,23 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   //  personnes (`kopieDurchDieTuer` sur le jour CIBLE), un message par
   //  personne et dix secondes pour annuler.
   // ============================================================
+  // Concept §5.6 et §8.2 : le dimanche se duplique « vers le lundi » de la
+  // semaine SUIVANTE, sur la même ligne de Baustelle. La case cible porte
+  // alors l'index 7 dans la feuille.
+  const naechsteWoche=()=>{try{const m=revDate(week.monday);if(!m)return null;
+    const n=new Date(m.getFullYear(),m.getMonth(),m.getDate()+7);const iso=isoDay(n);
+    const wi2=(data.weeks||[]).findIndex(w=>w&&w.monday&&isoDay(revDate(w.monday))===iso);
+    return wi2<0?{fehlt:true,montag:n}:{wi2,woche:data.weeks[wi2],montag:n};}catch{return null;}};
   const dupOeffnen=(bi,von)=>{if(nurLesen)return;const b=week.blocks[bi];if(!b)return;
-    const ziele=zielTage(von,"folgetag");
+    const ziele=von===6?[]:zielTage(von,"folgetag");
     setDupBogen({bi,von,ziele,teile:{infos:true,team:true,material:true},
       modi:Object.fromEntries(ziele.map(d=>[d,zielBelegt(b,d)?"":DUP_MODUS.UEBERSCHREIBEN]))});};
   const dupAusfuehren=(bogen)=>{if(nurLesen||!bogen)return;
     const {bi,von,teile}=bogen;
-    const ziele=bogen.ziele.filter(d=>bogen.modi[d]&&bogen.modi[d]!=="ueberspringen"&&!monatSperrt(d));
-    if(!ziele.length){setDupBogen(null);return;}
+    const alleZiele=bogen.ziele.filter(d=>bogen.modi[d]&&bogen.modi[d]!=="ueberspringen");
+    const ziele=alleZiele.filter(d=>d<7&&!monatSperrt(d));
+    const inNaechste=alleZiele.includes(7);
+    if(!ziele.length&&!inNaechste){setDupBogen(null);return;}
     const vorher=JSON.parse(JSON.stringify(week.blocks[bi]));
     let raus=[];let bericht={personen:0,material:0};let nachher=null;let personenIds=new Map();
     mut(w=>{let b=w.blocks[bi];if(!b)return;const r0=[];const rep={personen:0,material:0};const ids=new Map();
@@ -7068,19 +7079,58 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         abgewiesen:raus.map(a=>({name:a.name,tag:a.tag,gruende:a.gruende}))}}).catch(()=>{});
     const refus=[...new Map(raus.map(a=>[a.name+"|"+a.tag,a])).values()].map(a=>{const gr=sperrText(a.gruende,tt,dateLabel);
       return "⛔ "+a.name+" ("+tt(DAYS_S[a.tag])+") "+tt("kann nicht eingeplant werden")+(gr?" — "+gr:"");}).join(" · ");
-    toast(`⧉ ${tt("Dupliziert")}: ${tt(DAYS_S[von])} → ${ziele.map(d=>tt(DAYS_S[d])).join(", ")}${refus?" · "+refus:""}`,refus?"warn":"ok");
-    setDupZurueck({bi,vorher,nachher,bis:Date.now()+10000});};
+    const eintraege=ziele.length?[{wi,bi,vorher,nachher}]:[];
+    // ---- le lundi de la semaine suivante (concept §5.6) ----
+    let naechsteText="";
+    if(inNaechste){const nw=naechsteWoche();
+      if(!nw||nw.fehlt){toast(tt("Die nächste Woche ist noch nicht angelegt — zuerst „+ Woche“."),"warn");}
+      else{const quelleNeu=nachher||vorher;
+        // Le Kasten cible se CALCULE ici, sur la semaine telle qu'elle est lue,
+        // et l'écriture ne fait que le poser : React rejoue un updater quand il
+        // veut, et l'annulation a besoin du résultat tout de suite (mesuré au
+        // navigateur le 07.10 : le bandeau « Rückgängig » ne venait pas).
+        const w2=nw.woche;const gefunden=zeileInWoche(w2,quelleNeu);const neu=gefunden<0;
+        const zielBi=neu?(w2.blocks||[]).length:gefunden;
+        const vorher2=neu?null:JSON.parse(JSON.stringify(w2.blocks[zielBi]));
+        const r2=tagUebertragen(quelleNeu,6,neu?kastenFortsetzen(quelleNeu,emptyBlock()):w2.blocks[zielBi],0,
+          {modus:bogen.modi[7],teile,kopiertVon:`${week.tag}:6`});
+        let nachher2=null;const raus2=[];const ids2=new Set();
+        if(!r2.refus){const b2=r2.block;
+          (b2.pers||[]).forEach(pp=>{const pd=pp.perDay&&pp.perDay[0];if(!pd)return;
+            for(const x of kopieDurchDieTuer(pd,(nm)=>tuerFuerName(nm,nw.montag,clean(pd.funktion),clean(pd.zweitfunktion))))
+              raus2.push({name:x.name,tag:0,gruende:x.gruende});
+            const eff=effektivePerson(pd,data.stammdaten);if(eff.maId)ids2.add(eff.maId);});
+          nachher2=JSON.parse(JSON.stringify(b2));
+          updateWeek(nw.wi2,w=>{if(!w||!Array.isArray(w.blocks))return;
+            const kopie=JSON.parse(JSON.stringify(nachher2));
+            if(neu)w.blocks.push(kopie);else w.blocks[zielBi]=kopie;});}
+        ids2.forEach(id=>{const key=`${w2.tag}:${zielBi}:dup:${id}:0`;if(zuweisNotifiziert.current.has(key))return;zuweisNotifiziert.current.add(key);
+          melde({...schichtZuweisungNotif(id,baustelle,{wi:nw.wi2,weekTag:w2.tag,block:zielBi,tag:0}),
+            text:`${baustelle} · ${tt(DAYS_S[0])} ${w2.tag} — ${tt("bitte bestätigen.")}`});});
+        logEreignis({domaene:"plan",aktion:"tag_dupliziert",ref:w2.tag,vorher:null,nachher:baustelle,
+          details:{woche:w2.tag,von:`${week.tag}:6`,block:zielBi,nach:[0],neu,teile,
+            abgewiesen:raus2.map(a=>({name:a.name,tag:a.tag,gruende:a.gruende}))}}).catch(()=>{});
+        if(nachher2)eintraege.push({wi:nw.wi2,bi:zielBi,vorher:vorher2,nachher:nachher2,neu});
+        const refus2=raus2.map(a=>"⛔ "+a.name+" ("+tt(DAYS_S[0])+") "+tt("kann nicht eingeplant werden")+(sperrText(a.gruende,tt,dateLabel)?" — "+sperrText(a.gruende,tt,dateLabel):"")).join(" · ");
+        if(nachher2)naechsteText=`${tt(DAYS_S[0])} (${tt("nächste Woche")})${refus2?" · "+refus2:""}`;}}
+    const zielListe=[...ziele.map(d=>tt(DAYS_S[d])),...(naechsteText?[naechsteText]:[])].join(", ");
+    if(zielListe)toast(`⧉ ${tt("Dupliziert")}: ${tt(DAYS_S[von])} → ${zielListe}${refus?" · "+refus:""}`,refus||naechsteText.includes("⛔")?"warn":"ok");
+    if(eintraege.length)setDupZurueck({eintraege,bis:Date.now()+10000});};
   const dupRueckgaengig=()=>{const u=dupZurueck;if(!u||nurLesen)return;
     // On ne défait que ce qu'on a fait : si le Kasten a bougé depuis (un
     // collègue, une autre saisie), l'annulation se refuse et le dit.
     // La comparaison se fait sur la forme STOCKÉE (packWeek) : le Kasten relu
     // après l'écriture est normalisé (champs vides complétés), et un JSON brut
     // y voyait une différence qui n'existe pas (mesuré au navigateur le 07.10).
-    const jetzt=week.blocks[u.bi];
-    const form=(b)=>JSON.stringify(packWeek({tag:week.tag,monday:week.monday,blocks:[b]}).blocks[0]);
-    if(!jetzt||form(jetzt)!==form(u.nachher)){toast(tt("Der Kasten wurde inzwischen geändert — nichts zurückgenommen."),"warn");setDupZurueck(null);return;}
-    mut(w=>{w.blocks[u.bi]=JSON.parse(JSON.stringify(u.vorher));});
-    logEreignis({domaene:"plan",aktion:"tag_duplizieren_zurueck",ref:week.tag,details:{woche:week.tag,block:u.bi}}).catch(()=>{});
+    const form=(w,b)=>JSON.stringify(packWeek({tag:w.tag,monday:w.monday,blocks:[b]}).blocks[0]);
+    for(const e of u.eintraege){const w=(data.weeks||[])[e.wi];const jetzt=w&&w.blocks[e.bi];
+      if(!jetzt||form(w,jetzt)!==form(w,e.nachher)){toast(tt("Der Kasten wurde inzwischen geändert — nichts zurückgenommen."),"warn");setDupZurueck(null);return;}}
+    for(const e of u.eintraege){
+      // Un Kasten né de la duplication (la ligne continuée dans la semaine
+      // suivante) repart s'il est encore le dernier : aucun index ne glisse.
+      updateWeek(e.wi,w=>{if(e.neu&&!e.vorher){if(w.blocks.length-1===e.bi)w.blocks.pop();else w.blocks[e.bi]=emptyBlock();}
+        else w.blocks[e.bi]=JSON.parse(JSON.stringify(e.vorher));});
+      logEreignis({domaene:"plan",aktion:"tag_duplizieren_zurueck",ref:(data.weeks[e.wi]||{}).tag,details:{block:e.bi}}).catch(()=>{});}
     setDupZurueck(null);toast(tt("Duplizierung zurückgenommen"),"ok");};
   const spurenOeffnen=(bi)=>{if(nurLesen)return;const b=week.blocks[bi];if(!b)return;
     const zl=clean(b.zeile);const da=zl?week.blocks.filter(x=>x&&clean(x.zeile)===zl).map(x=>clean(x.spur)).filter(Boolean):[];
@@ -10611,6 +10661,23 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 <button key={k} type="button" className="pa2-chip" disabled={!zielTage(bg.von,k).length} onClick={()=>setZiele(zielTage(bg.von,k))}>{tt(l)}</button>))}
             </div>
             <div className="dup-tage">
+              {(()=>{const nw=bg.von===6?naechsteWoche():null;if(!nw)return null;
+                const zb=nw.fehlt?-1:zeileInWoche(nw.woche,b);const zk=zb>=0?nw.woche.blocks[zb]:null;
+                const an=bg.ziele.includes(7);const belegt=!!(zk&&zielBelegt(zk,0));const zs=zk?zielAnsicht(zk,0):null;
+                return(<div className={"dup-tag"+(an?" an":"")+(belegt?" belegt":"")} data-anker="wochenplan.duplizieren-naechste">
+                  <label className="dup-tag-wahl"><input type="checkbox" checked={an} disabled={!!nw.fehlt}
+                    onChange={e=>setDupBogen(x=>({...x,ziele:e.target.checked?[...x.ziele,7]:x.ziele.filter(y=>y!==7),
+                      modi:{...x.modi,[7]:x.modi[7]!==undefined?x.modi[7]:(belegt?"":DUP_MODUS.UEBERSCHREIBEN)}}))}/>
+                    <b>{tt(DAYS[0])} · {tt("nächste Woche")}</b>
+                    <span className="dup-tag-stand">{nw.fehlt?tt("Die nächste Woche ist noch nicht angelegt — zuerst „+ Woche“.")
+                      :belegt?[zs.uhrzeit||tt("ohne Uhrzeit"),zs.personen+" "+tt("Personen"),zs.material+" "+tt("Material")].join(" · ")
+                      :zk?tt("frei"):tt("die Zeile wird in der nächsten Woche angelegt")}</span></label>
+                  {an&&belegt&&<span className="dup-modus" role="group" aria-label={tt("Der Tag ist schon belegt")}>
+                    {[[DUP_MODUS.UEBERSCHREIBEN,"Überschreiben"],[DUP_MODUS.ERGAENZEN,"Nur leere Felder ergänzen"],["ueberspringen","Diesen Tag überspringen"]].map(([m,l])=>(
+                      <button key={m} type="button" className={"pa2-chip"+(bg.modi[7]===m?" pa2-chip-an":"")} aria-pressed={bg.modi[7]===m}
+                        onClick={()=>setDupBogen(x=>({...x,modi:{...x.modi,[7]:m}}))}>{tt(l)}</button>))}
+                  </span>}
+                </div>);})()}
               {[0,1,2,3,4,5,6].filter(d=>d>bg.von).map(d=>{const an=bg.ziele.includes(d);const belegt=zielBelegt(b,d);const zs=zielAnsicht(b,d);
                 return(<div key={d} className={"dup-tag"+(an?" an":"")+(belegt?" belegt":"")}>
                   <label className="dup-tag-wahl"><input type="checkbox" checked={an} disabled={monatSperrt(d)}

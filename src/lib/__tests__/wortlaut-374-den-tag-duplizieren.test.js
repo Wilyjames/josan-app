@@ -132,7 +132,7 @@ describe("③ l'écran", () => {
     expect(APP).toContain('"Nur leere Felder ergänzen"');
     expect(APP).toContain('"Diesen Tag überspringen"');
     // comparée sur la forme stockée : la relecture normalise le Kasten
-    expect(APP).toContain("if(!jetzt||form(jetzt)!==form(u.nachher)){");
+    expect(APP).toContain("if(!jetzt||form(w,jetzt)!==form(w,e.nachher)){");
   });
   it("les états de la feuille vivent avant le retour anticipé de PlanEdit", () => {
     const a = APP.indexOf("\nfunction PlanEdit(");
@@ -141,5 +141,69 @@ describe("③ l'écran", () => {
   });
   it("toucher une case dupliquée efface sa mention « ⧉ von … »", () => {
     expect(APP).toContain('markeSetzen(D,"kopiertVon",null);');
+  });
+});
+
+// ============================================================
+//  07.10.2026 · concept §5.6 et §8.2 — le dimanche se duplique « vers le
+//  lundi » de la semaine SUIVANTE, sur la même ligne de Baustelle.
+// ============================================================
+import { tagUebertragen, zeileInWoche, kastenFortsetzen } from "../tagDuplizieren.js";
+
+describe("④ du dimanche au lundi de la semaine suivante", () => {
+  const sonntag = () => {
+    const b = montag();
+    // la même journée, mais un dimanche (index 6)
+    b.titles[6] = b.titles[0]; b.days[6] = { ...b.days[0], sid: b.days[6].sid };
+    b.pers.forEach((p) => { p.perDay[6] = { ...p.perDay[0] }; });
+    b.mat = [{ ...b.mat[0], tag: 6 }];
+    b.zeile = "zl-test-1"; b.spur = "N"; b.soll = [{ funktion: "100 SI", anzahl: 1 }];
+    return b;
+  };
+  it("la ligne se retrouve dans l'autre semaine par sa `zeile`, sinon par le nom et la Spur", () => {
+    const q = sonntag();
+    const naechste = { blocks: [emptyBlock(), { ...emptyBlock(), zeile: "zl-test-1", spur: "N" }] };
+    expect(zeileInWoche(naechste, q)).toBe(1);
+    const ohneZeile = { blocks: [{ ...emptyBlock(), titles: ["Ludwigshafen", "", "", "", "", "", ""], spur: "N" }] };
+    expect(zeileInWoche(ohneZeile, { ...q, zeile: undefined })).toBe(0);
+    expect(zeileInWoche({ blocks: [emptyBlock()] }, q)).toBe(-1);
+  });
+  it("un Kasten neuf continue la ligne : même zeile, même Spur, même Soll, aucun jour planifié", () => {
+    const k = kastenFortsetzen(sonntag(), emptyBlock());
+    expect([k.zeile, k.spur, k.soll]).toEqual(["zl-test-1", "N", [{ funktion: "100 SI", anzahl: 1 }]]);
+    expect(k.days.some((D) => D.uhrzeit || D.marken)).toBe(false);
+  });
+  it("le dimanche passe au lundi : infos, équipe, matériel ; la case dit qu'elle vient de la semaine d'avant", () => {
+    const q = sonntag();
+    const r = tagUebertragen(q, 6, kastenFortsetzen(q, emptyBlock()), 0, { kopiertVon: "05.10-11.10.26:6" });
+    expect(r.refus).toBeUndefined();
+    const D = r.block.days[0];
+    expect([D.uhrzeit, D.kunde, D.anr]).toEqual(["22:00-06:00", "DB InfraGO", "A-4711"]);
+    expect(r.block.titles[0]).toBe("Ludwigshafen");
+    expect(r.block.pers.map((p) => p.perDay[0].gemeldet)).toEqual(["Anna Test", "Bert Test"]);
+    expect(r.block.pers[1].perDay[0].abgerechnet).toBe("Carl Test");
+    expect(r.block.mat.map((m) => [m.tag, m.name, m.status])).toEqual([[0, "Warnweste", ""]]);
+    expect(markenVon(D)).toMatchObject({ geplant: true, kopiertVon: "05.10-11.10.26:6" });
+    expect([D.status, D.kritisch, D.ln]).toEqual(["", "", ""]);
+  });
+  it("l'écran offre le lundi suivant au départ du dimanche, et l'annulation sait défaire un Kasten né", () => {
+    const APP = readFileSync(path.join(process.cwd(), "src", "legacy", "App.jsx"), "utf8");
+    expect(APP).toContain('data-anker="wochenplan.duplizieren-naechste"');
+    expect(APP).toContain("const r2=tagUebertragen(quelleNeu,6,");
+    expect(APP).toContain("if(e.neu&&!e.vorher){if(w.blocks.length-1===e.bi)w.blocks.pop();");
+  });
+});
+
+describe("⑤ la cible n'a jamais de trou dans ses lignes de personnel", () => {
+  it("une première ligne vide à la source ne laisse pas de case undefined à la cible", () => {
+    const q = emptyBlock();
+    q.titles[6] = "X"; q.days[6].uhrzeit = "06:00-14:00";
+    const leer = () => ({ perDay: Array(7).fill(null).map(() => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) });
+    q.pers = [leer(), leer()];
+    q.pers[1].perDay[6] = { funktion: "100 SI", gemeldet: "Anna", abgerechnet: "", auto: "" };
+    const r = tagUebertragen(q, 6, emptyBlock(), 0);
+    expect(r.block.pers.length).toBe(2);
+    expect(r.block.pers.every((p) => p && Array.isArray(p.perDay))).toBe(true);
+    expect(r.block.pers[1].perDay[0].gemeldet).toBe("Anna");
   });
 });
