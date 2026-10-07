@@ -1,6 +1,16 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Ersatz suchen": "Chercher un remplaçant",
+    "Bescheid geben, wenn es eintrifft": "Prévenir quand ça arrive",
+    "Nachricht senden": "Envoyer un message",
+    "Nach der Verfügbarkeit fragen": "Demander la disponibilité",
+    "Leistungsnachweise vorbereiten": "Préparer les Leistungsnachweise",
+    "Den Monat prüfen": "Vérifier le mois",
+    "Im Plan schreiben": "Écrire dans le plan",
+    "Unterkunft entscheiden": "Décider le logement",
+    "Öffnen und zeigen": "Ouvrir et montrer",
     // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Gemeint": "Demande",
     "Einschränkung": "Restriction",
@@ -12648,6 +12658,16 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Ersatz suchen": "Find a replacement",
+    "Bescheid geben, wenn es eintrifft": "Tell me when it arrives",
+    "Nachricht senden": "Send a message",
+    "Nach der Verfügbarkeit fragen": "Ask about availability",
+    "Leistungsnachweise vorbereiten": "Prepare the Leistungsnachweise",
+    "Den Monat prüfen": "Check the month",
+    "Im Plan schreiben": "Write into the plan",
+    "Unterkunft entscheiden": "Decide the lodging",
+    "Öffnen und zeigen": "Open and show",
     // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Gemeint": "Meant",
     "Einschränkung": "Restriction",
@@ -25274,6 +25294,16 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Ersatz suchen": "Yedek ara",
+    "Bescheid geben, wenn es eintrifft": "Geldiğinde haber ver",
+    "Nachricht senden": "Mesaj gönder",
+    "Nach der Verfügbarkeit fragen": "Müsaitliği sor",
+    "Leistungsnachweise vorbereiten": "Leistungsnachweise hazırla",
+    "Den Monat prüfen": "Ayı kontrol et",
+    "Im Plan schreiben": "Plana yaz",
+    "Unterkunft entscheiden": "Konaklamaya karar ver",
+    "Öffnen und zeigen": "Aç ve göster",
     // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Gemeint": "Kastedilen",
     "Einschränkung": "Kısıtlama",
@@ -37901,6 +37931,16 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Ersatz suchen": "Znajdź zastępstwo",
+    "Bescheid geben, wenn es eintrifft": "Daj znać, gdy nadejdzie",
+    "Nachricht senden": "Wyślij wiadomość",
+    "Nach der Verfügbarkeit fragen": "Zapytaj o dostępność",
+    "Leistungsnachweise vorbereiten": "Przygotuj Leistungsnachweise",
+    "Den Monat prüfen": "Sprawdź miesiąc",
+    "Im Plan schreiben": "Wpisz do planu",
+    "Unterkunft entscheiden": "Zdecyduj o noclegu",
+    "Öffnen und zeigen": "Otwórz i pokaż",
     // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Gemeint": "Zamiar",
     "Einschränkung": "Ograniczenie",
@@ -50534,6 +50574,16 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Ersatz suchen": "Caută un înlocuitor",
+    "Bescheid geben, wenn es eintrifft": "Anunță când sosește",
+    "Nachricht senden": "Trimite un mesaj",
+    "Nach der Verfügbarkeit fragen": "Întreabă despre disponibilitate",
+    "Leistungsnachweise vorbereiten": "Pregătește Leistungsnachweise",
+    "Den Monat prüfen": "Verifică luna",
+    "Im Plan schreiben": "Scrie în plan",
+    "Unterkunft entscheiden": "Decide cazarea",
+    "Öffnen und zeigen": "Deschide și arată",
     // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Gemeint": "Intenție",
     "Einschränkung": "Restricție",
