@@ -18643,6 +18643,16 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    le glyphe se trouvait dans une boite de 10 px alors qu il en demande 25.
    Un signe n est pas un nom, il ne s ellipse pas, il ne retrecit pas. */
 .side-nav .side-ordnung-b>span:first-child{flex:0 0 auto;overflow:visible;text-overflow:clip}
+/* L en-tete de groupe debordait du menu de 36 px au cran 100 %, et de 19 px
+   encore a 125 %. La cause n est pas la largeur : « .side-grp-h span{flex:1} »
+   laisse « min-width:auto », et un texte en nowrap refuse alors de descendre
+   sous sa largeur min-content. Le span poussait donc le bouton hors du menu
+   au lieu de s ellipser, et le chevron sortait avec lui. Les items de nav
+   avaient deja ce reglage (min-width:0 et l ellipse sur le span) ; l en-tete
+   en etait reste exclu par le « :not(.side-grp-h) » de leur regle. Le compte
+   (grp-alert) et le chevron gardent leur taille : ce sont des signes. */
+.side-grp-h>span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.side-grp-h>.grp-alert,.side-grp-h>.grp-caret{flex:0 0 auto}
 /* ---- fin CLAUSE 437 ---- */
 
 /* ---- fin S10 quater JOSAN-ASSISTENT ---- */
