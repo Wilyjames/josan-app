@@ -18437,4 +18437,18 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 }
 /* ---- fin S10 quater JOSAN-ASSISTENT ---- */
 
+/* ============================================================
+   WORTLAUT 435 . 07.10.2026 - EFFACER UNE LIGNE, EFFACER UNE BAUSTELLE.
+   « on doit egalement pouvoir löschen un baustelle..ce n est pas le cas
+   actuelement...on doit pouvoir löschen une ligne.. ». Les deux gestes
+   vivent sur le bandeau de la ligne (a cote de Soll) et dans le Kasten
+   ouvert. Ils ont la voix des autres gestes de filet ; le rouge ne vient
+   qu au survol, et seulement sur le lisere et le mot : un geste destructeur
+   se reconnait, il ne crie pas avant qu on le touche. Jetons seulement.
+   ============================================================ */
+.wm-zl-loeschen:hover,.wm-zl-loeschen:focus-visible{border-color:var(--st-gefahr);color:var(--st-gefahr);background:var(--st-gefahr-fl)}
+[data-theme=dark] .wm-zl-loeschen:hover,[data-theme=dark] .wm-zl-loeschen:focus-visible{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
+.k2-mini[data-anker="kasten.zeile-loeschen"]{width:auto;padding:0 10px;font-size:var(--t-klein);font-weight:var(--fw-text);white-space:nowrap}
+/* ---- fin WORTLAUT 435 ---- */
+
 `;
