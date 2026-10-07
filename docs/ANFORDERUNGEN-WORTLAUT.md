@@ -8417,4 +8417,67 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    téléphone comme au bureau. Les cartes elles-mêmes s'allègent (une ligne
    par matériel, le détail au dépli), dans le cadre des clauses 443 et 453.]
 
+<<<<<<< HEAD
 [Clause 409, FAIT par Wilfrid le 08.10.2026 à 0 h 50 : `npx supabase functions deploy admin-accounts --project-ref uvtruhrykxkvjutbzkup`, « Deployed Functions on project uvtruhrykxkvjutbzkup: admin-accounts » (Docker absent, sans conséquence). Le bouton de la Verwaltung (390) a son droit en production. La décision ① de la clause 456 est close.]
+=======
+« La fonction vocale de josan assisgant ne fonctionne pas..ca doit etre corriger » (08.10.2026, Wilfrid, CEO, à 0 h 35, dans la fenêtre du Qualitätsmanagements)
+
+[→ (458) LA FONCTION VOCALE DU JOSAN-ASSISTENT NE FONCTIONNE PAS ET DOIT ÊTRE
+   CORRIGÉE. Reçu le 08.10.2026. Premier relevé fait dans la source, sans
+   appareil : le module `src/modules/assistent/stimme.js` est sain et il est
+   BRANCHÉ (AssistentFrage.jsx appelle `vorlesen`, `diktieren`,
+   `vorlesenStoppen`, et le TutorialSpieler lit ses phrases). Le défaut n'est
+   donc pas un déclencheur manquant. Trois causes restent à départager sur un
+   vrai téléphone : les voix de la synthèse ne sont pas chargées au moment du
+   `speak()` (sur Android `getVoices()` est asynchrone et un `speak()` trop
+   tôt ne rend aucun son), le navigateur bloque la reconnaissance ou la
+   synthèse (Brave le fait par défaut sur la capture de Wilfrid), ou la
+   permission du micro n'est pas accordée dans l'application installée. UN
+   DÉFAUT DE CE CORRECTIF EST DÉJÀ CERTAIN, lui, et se corrige sans appareil :
+   quand `vorlesen` rend `false`, l'écran ne dit RIEN. Un refus sans motif est
+   interdit dans cette maison ; la voix doit nommer la raison de son silence.]
+
+« C trop moche ca » (08.10.2026, Wilfrid, CEO, à 0 h 37, avec une capture du téléphone en production : le choix de stratégie du Planungsassistent rendu par la liste NATIVE d'Android, grand panneau gris, boutons radio du système, par-dessus le Wochenplan)
+
+[→ (459) LES LISTES DE CHOIX NATIVES NE PARAISSENT PLUS DANS L'APP : UNE
+   FEUILLE DE LA MAISON LES REMPLACE. Reçu le 08.10.2026, dans la suite des
+   clauses 443 et 453. Ce que la capture montre : les six stratégies du
+   Planungsassistent (Ausgewogen, Zuerst wer sich gemeldet hat, Zuerst die
+   erfahrensten Leute, Zuerst die günstigsten Stundensätze, Die Arbeit
+   gleichmäßig verteilen, Den bestehenden Plan möglichst wenig ändern)
+   affichées par le menu déroulant du système, sans un seul trait de l'app,
+   recouvrant l'écran. La règle vaut pour TOUT choix de l'app, pas pour
+   celui-ci seulement : un choix se présente dans une feuille de la maison,
+   avec ses jetons, sa hauteur de pouce et son défilement propre.]
+
+« Ameliore la gestion des anforderung de lapp egalement..appareil foto , micro etc..la gestion des autorisation pour le meilleurs fonctionement » (08.10.2026, Wilfrid, CEO, à 0 h 39)
+
+[→ (460) LA GESTION DES AUTORISATIONS DE L'APPAREIL EST REPRISE : APPAREIL
+   PHOTO, MICRO ET LES AUTRES, POUR LE MEILLEUR FONCTIONNEMENT. Reçu le
+   08.10.2026, en lien avec la clause 458. Ce qu'il faut : une porte unique
+   qui demande une permission au moment où elle sert et jamais au démarrage,
+   qui dit à quoi elle sert avant de la demander, qui distingue les trois
+   états (accordée, refusée, pas encore demandée) sans jamais prendre un
+   inconnu pour un refus, qui nomme le motif quand une fonction est éteinte
+   faute de permission, et qui montre dans un écran ce que l'appareil a
+   accordé avec le chemin pour le changer. Vaut pour le navigateur comme pour
+   l'application installée.]
+
+« Les agents doivent programmer tt ca » (08.10.2026, Wilfrid, CEO, à 0 h 40, juste après)
+
+[→ (461) LES CLAUSES 458, 459 ET 460 SONT PROGRAMMÉES PAR DES AGENTS. Reçu le
+   08.10.2026, rappel de la clause 438. La fenêtre qui reçoit une de ces
+   paroles l'inscrit et la confie, elle ne la garde pas pour elle.]
+
+« Mm öes protokol..on doit scrollen partt pour que ca ne soit pas trop long » (08.10.2026, Wilfrid, CEO, peu après la clause 442)
+
+[→ (462) LES PROTOKOLLE AUSSI : ON DÉFILE PARTOUT, POUR QUE RIEN NE SOIT TROP
+   LONG. Reçu le 08.10.2026, extension nommée de la clause 442. Les écrans de
+   protocole et de journal (le Verlauf d'un objet, le protocole d'un document,
+   le journal de la Diagnose, les listes d'événements) sont ceux dont la
+   hauteur suit les données sans aucune borne : ils reçoivent la même règle
+   que les panneaux de la 442, une hauteur maximale en hauteur d'écran, un
+   défilement intérieur propre, leur en-tête hors du défilement, et le compte
+   de ce qui est montré sur le total. Aucun écran de l'app ne grandit sans
+   fin.]
+>>>>>>> f8d5d034f
