@@ -17275,6 +17275,15 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
  .jd-tiroir{width:100%;padding-bottom:calc(var(--mobbar-raum) + var(--sp-3))}
 }
 /* ---- fin SMART v2 - LOT F ---- */
+/* ---- SMART v2 - LOT D3 : le relais entre profils (Staffelstab), fenetre Taches manquantes ---- */
+.ja-relais{display:flex;flex-direction:column;gap:var(--sp-2);margin-top:var(--sp-2);padding:var(--sp-2) var(--sp-3);
+ border:1px solid var(--linie);border-left:3px solid var(--akzent);border-radius:var(--r-m);background:var(--flaeche-tief);
+ font-size:var(--t-klein);color:var(--tinte)}
+.ja-relais-zurueck{display:flex;flex-direction:column;gap:var(--sp-1);margin-top:var(--sp-2);padding:var(--sp-2) var(--sp-3);
+ border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);font-size:var(--t-klein);color:var(--tinte)}
+.ja-relais-t{font-weight:var(--fw-stark);color:var(--tinte)}
+.ja-relais-zeile{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;min-width:0}
+/* ---- fin SMART v2 - LOT D3 ---- */
 /* ---- SMART v2 - LOT C, le catalogue (fenetre Taches manquantes), colle depuis src/modules/smart/katalog.css.txt ---- */
 /* ============================================================
    SMART lot C — les classes kat-* de l'écran « Was kann ich dich fragen ? ».
