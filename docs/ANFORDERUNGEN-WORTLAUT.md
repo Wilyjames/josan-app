@@ -8152,7 +8152,26 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    KW 41 et 42, et l'import depuis l'écran produit les mêmes Kästen que le
    remplacement de la clause 433.]
 
-[Le numéro 441 est pris par la fenêtre QM (branche wochenplan-435, sha 6797d700e, non encore posée) : « quand on agrandit ce n espas harmonieux... », la largeur du menu suit l'échelle de la police. Il s'inscrit ici à sa pose.]
+« quand on agrandit ce n espas harmonieux... » (07.10.2026, Wilfrid, CEO, au soir, avec une capture du menu de gauche au cran 140 %)
+
+[→ (441) AU CRAN 140 % LE MENU DE GAUCHE PERD SA TENUE, ET LA LARGEUR DU MENU
+   SUIT DESORMAIS L'ECHELLE DE LA POLICE. Reçu le 07.10.2026, en rappel de la
+   clause 403 (« et mme lorsquon augmente la taille de la police tout doit
+   etre harmonieux »). Mesure du même soir, au cran 140 : le menu tient
+   320 px et son contenu en demande 327, le bouton de la clé dépasse de 7 px,
+   et cinq libellés sont coupés, dont « Abweichungen & Maßnahmen » à qui il
+   manque 81 px. La cause n'était pas dans les libellés : la colonne du menu
+   était écrite en pixels (236 px au bureau, 200 px sous 1020 px, 320 px pour
+   le tiroir) pendant que tout ce qu'elle contient suit « --fs-* ». Ces trois
+   largeurs passent maintenant par la même porte que la police. Les libellés,
+   eux, ne changent pas de règle : la clause du 18.07 (« les noms ne doivent
+   pas déborder ou avoir d'Umbruch ») tient, une ligne et une ellipse, et
+   c'est le contenant qui suit. Mesuré après : de 140 % à 200 %, zéro coupure
+   et zéro débordement, au tiroir comme à la colonne du bureau. Reste nommé,
+   non corrigé : aux crans 100, 110 et 125 l'en-tête de groupe « UNTERKUNFT &
+   FAHRTEN » reste coupé, et « Nach Nutzung ordnen » aux crans 100 et 110 ;
+   ces coupures sont antérieures et les réparer demande d'élargir la colonne
+   au cran 100, donc de toucher un dessin approuvé, ce qui revient à Wilfrid.]
 
 « meme a josan denkt mit...il doit avoir partout un system pour scroller...de tell en sorte que tout aie une taille standart et ne devient pas indefiniment long... » (07.10.2026, Wilfrid, CEO, à 23 h 59, dans la fenêtre de coordination, après la clause 437)
 
@@ -8215,3 +8234,15 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    sont chaleureux, vrais, soucieux de chaque personne (lot des agents 444) ;
    ④ rien de caché, rien de faux, chaque chiffre honnête, chaque refus avec
    son motif (la règle de la maison, réaffirmée).]
+
+« Je trouve le menu mobile trop serrer..meme l app mitarbeiter sur mobile est trop touffu...c est a redesigner..mm version dektop..ca doit etre extrement et divinement beau..cote mitarbeiter comme cote disposition » (08.10.2026, Wilfrid, CEO, à 0 h 15, dans la fenêtre de coordination, avec une capture du téléphone : l'onglet Material du Mitarbeiter en démo, « Mein Verlauf (3) », et la barre du bas à sept onglets Heute · Plan · Stunden · Chat · Material · Anträge · Profil)
+
+[→ (447) LE MENU MOBILE EST TROP SERRÉ ET L'APP MITARBEITER SUR MOBILE TROP
+   TOUFFUE : À REDESSINER, EN VERSION BUREAU AUSSI, EXTRÊMEMENT ET
+   DIVINEMENT BEAU, CÔTÉ MITARBEITER COMME CÔTÉ DISPOSITION. Reçu le
+   08.10.2026, précision de la clause 444 sur capture. La barre du bas à
+   sept onglets respire (moins d'onglets visibles, ou un « Mehr », espacement
+   et cibles de 44 px, étiquettes lisibles) ; les cartes du Mitarbeiter
+   perdent leurs cadres dans des cadres, leurs pastilles en aplat et leur
+   densité ; l'écran s'aère sans perdre une information. Lot des agents 444
+   ① (Mitarbeiter) et ② (Dispo).]
