@@ -277,7 +277,7 @@ describe("A10 · R08 — orphelins et cascades : ce que la suppression emporte, 
     // bouge pas d'un mot.
     const a = APP.indexOf("const dupB=async(bi)=>{");
     expect(a, "dupB doit exister").toBeGreaterThan(-1);
-    const corps = APP.slice(a, APP.indexOf("const delB=async(bi)=>{", a));
+    const corps = APP.slice(a, APP.indexOf("const delB=async(bi,{nurZeile=false}={})=>{", a));
     expect(corps).toContain("chatRepository.bloeckeVerschieben(week.tag,bi+1)");
     expect(corps).toContain("bestaetigungRepository.bloeckeVerschieben(week.tag,bi+1)");
     // Et la loi du lieu, celle que dupB violait, est toujours ecrite dans delP.

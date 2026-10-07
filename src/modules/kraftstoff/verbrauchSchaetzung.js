@@ -1,0 +1,329 @@
+// ============================================================
+//  CLAUSES 416 ET 419 (07.10.2026) . LA CONSOMMATION ESTIMEE DE LA SEMAINE,
+//  ET CE QUI S EN DEFALQUE.
+//
+//  « on doit egalement avoir une estimation de la consommation de chaque
+//  mitarbeiter par semaine et par jour en fonction du wochenplan [...] les
+//  decaissement fais par rapport a un schicht journalier doit defalquer sur
+//  l estimation de la semaine [...] si le motif est autre que son planning
+//  ( comme material abholung usw....) il est compté a part » (Wilfrid, CEO).
+//
+//  Les cinq reponses (419) : ① trajets du plan fois vehicule attribue,
+//  sinon la moyenne de la flotte, et l estimation le dit ; ② la Schicht du
+//  jour proposee, le Mitarbeiter confirme ; ③ liste fermee plus
+//  « Sonstiges » avec texte ; ④ alerte au dela d un seuil reglable (defaut
+//  20 %), et ligne du Pruefassistent, rien n est bloque ; ⑤ une table par
+//  semaine dans le profil Kraftstoff, et la ligne du Mitarbeiter sur son
+//  profil.
+//
+//  CE FICHIER EST PUR : ni horloge, ni magasin, ni reseau. Il lit les juges
+//  qui existent deja et n en ecrit pas un second :
+//   . le plan            : `weekEinsaetze` (lib/woche.js), la colonne
+//                          « mit Auto » dit qui conduit, `schichtWaehlbar`
+//                          dit quelle Schicht declenche des frais ;
+//   . la distance        : `planungsDistanz` (einsatzsteuerung), jamais 0
+//                          muet, « nicht berechnet » quand la matrice ne sait
+//                          pas ;
+//   . le lit du soir     : `maUnterkunftAm` (unterkunft), le depart suit le
+//                          lit comme dans le repere du Wochenplan ;
+//   . le vehicule        : la liste du Fuhrpark (`listeFuerAnfrage`), son
+//                          `mitarbeiterId` et son Verbrauch deja resolu ;
+//   . l argent           : `istGenehmigt` et `betragDerAnfrage`.
+// ============================================================
+import { weekEinsaetze } from "../../lib/woche.js";
+import { dayDate, isoDay } from "../../lib/dates.js";
+import { clean, gleicherName } from "../../lib/format.js";
+import { planungsDistanz, MATRIX_ART, DISTANZ_GRUND } from "../einsatzsteuerung/logic.js";
+import { maUnterkunftAm } from "../unterkunft/logic.js";
+import { istGenehmigt, betragDerAnfrage, schichtKoordinaten, schichtWaehlbar } from "./logic.js";
+
+/** D ou vient la consommation d une estimation. `keine` : rien ne la dit. */
+export const VERBRAUCH_QUELLE = Object.freeze({ FAHRZEUG: "fahrzeug", FLOTTE: "flotte", KEINE: "keine" });
+
+/** Les mots que l ecran passe a `tt`. Une estimation ne s ecrit jamais 0
+ *  quand elle ne sait pas : elle dit pourquoi. */
+export const SCHAETZ_WORT = Object.freeze({
+  flotte: "Flottendurchschnitt",
+  fahrzeug: "Fahrzeug",
+  nichtBerechnet: "nicht berechnet",
+  adresseFehlt: "Adresse fehlt",
+  keinVerbrauch: "kein Verbrauch bekannt",
+  preisFehlt: "Kraftstoffpreis fehlt",
+});
+
+/** Le seuil d alerte par defaut (reponse ④, « défaut 20 % »). */
+export const VERBRAUCH_SCHWELLE_STANDARD = 20;
+
+// ------------------------------------------------------------
+//  ③ LES MOTIFS HORS PLANNING : une liste fermee. « Sonstiges » exige un
+//  mot. L id est ce qui se range ; le mot est ce qui se lit (et se traduit).
+// ------------------------------------------------------------
+export const FAHRT_MOTIVE = Object.freeze([
+  Object.freeze({ id: "materialabholung", wort: "Materialabholung", textPflicht: false }),
+  Object.freeze({ id: "werkstatt", wort: "Werkstatt", textPflicht: false }),
+  Object.freeze({ id: "buero", wort: "Fahrt für das Büro", textPflicht: false }),
+  Object.freeze({ id: "sonstiges", wort: "Sonstiges", textPflicht: true }),
+]);
+const MOTIV_IDS = new Set(FAHRT_MOTIVE.map((m) => m.id));
+
+export const motivInfo = (id) => FAHRT_MOTIVE.find((m) => m.id === id) || null;
+
+/** Le motif d une demande. Une demande ecrite AVANT la liste fermee n a pas
+ *  de `motiv` : son texte libre commencant par « Material » se lit
+ *  Materialabholung (c etait le bouton d avant), tout autre texte se lit
+ *  Sonstiges. Une demande liee a une Schicht n a pas de motif hors planning. */
+export function motivDerAnfrage(a) {
+  if (!a || !a.besonderheit) return null;
+  if (MOTIV_IDS.has(a.motiv)) return a.motiv;
+  return clean(a.besonderheitGrund).toLowerCase().startsWith("material") ? "materialabholung" : "sonstiges";
+}
+
+/** La porte du motif, pour l ecran ET le magasin. `null` = valide, sinon le
+ *  motif du refus (allemand, passe a `tt` au rendu). Un motif absent est
+ *  tolere (demande ancienne, rejeu) : le doute ne refuse pas. */
+export function motivFehler({ besonderheit, motiv, besonderheitGrund } = {}) {
+  if (!besonderheit) return null;
+  // Sans motif : la regle d avant (`schrittFehler` exige deja le Grund a
+  // l ecran) ; la porte ne refuse pas ce qu elle ne refusait pas hier.
+  if (motiv == null || motiv === "") return null;
+  if (!MOTIV_IDS.has(motiv)) return "Unbekannter Grund — bitte aus der Liste wählen";
+  if (motivInfo(motiv).textPflicht && !clean(besonderheitGrund)) return "Sonstiges: ein Wort zum Grund ist Pflicht";
+  return null;
+}
+
+// ------------------------------------------------------------
+//  ② LA SCHICHT DU JOUR. Parmi les Schichten proposees a la demande
+//  (`useMeineSchichten`), celle d aujourd hui ; une confirmee d abord. Le
+//  Mitarbeiter confirme, rien ne se choisit a sa place.
+// ------------------------------------------------------------
+export function schichtDesTages(schichten = [], heuteIsoTag = "") {
+  const h = String(heuteIsoTag || "").slice(0, 10);
+  if (!h) return null;
+  const heute = (schichten || []).filter((s) => s && isoDay(s.datum instanceof Date ? s.datum : new Date(s.datum)) === h);
+  if (!heute.length) return null;
+  return heute.find((s) => s.bestaetigt) || heute[0];
+}
+
+// ------------------------------------------------------------
+//  ① LE VEHICULE ET SA CONSOMMATION
+// ------------------------------------------------------------
+const r1 = (x) => Math.round(x * 10) / 10;
+const r2 = (x) => Math.round(x * 100) / 100;
+
+/** La moyenne de la flotte (l/100 km) sur les vehicules qui en disent une.
+ *  `null` quand la flotte est vide : on n invente pas un chiffre. */
+export function flottenDurchschnitt(fahrzeuge = []) {
+  const werte = (fahrzeuge || []).map((f) => f && +f.verbrauch).filter((v) => v > 0);
+  if (!werte.length) return null;
+  return r2(werte.reduce((s, v) => s + v, 0) / werte.length);
+}
+
+/** La consommation d un Mitarbeiter : le vehicule que le Fuhrpark lui
+ *  attribue, sinon la moyenne de la flotte, et la source le dit. */
+export function verbrauchDesMitarbeiters(fahrzeuge = [], maId = "") {
+  const fz = maId ? (fahrzeuge || []).find((f) => f && f.mitarbeiterId === maId && +f.verbrauch > 0) : null;
+  if (fz) return { l100: +fz.verbrauch, quelle: VERBRAUCH_QUELLE.FAHRZEUG, fahrzeug: fz.kennzeichen || fz.name || fz.id };
+  const fl = flottenDurchschnitt(fahrzeuge);
+  if (fl != null) return { l100: fl, quelle: VERBRAUCH_QUELLE.FLOTTE, fahrzeug: null };
+  return { l100: null, quelle: VERBRAUCH_QUELLE.KEINE, fahrzeug: null };
+}
+
+// ------------------------------------------------------------
+//  ① LES TRAJETS DU PLAN, un par Schicht conduite. Aller et retour, depuis
+//  le lit du soir quand il y en a un, sinon depuis le domicile.
+// ------------------------------------------------------------
+/** `mitarbeiter` : la liste des Stammdaten ({ id, name, start }).
+ *  `unterkuenfte` : la liste du module Unterkunft, ou `null` si non lue. */
+export function planFahrten({ week, mitarbeiter = [], unterkuenfte = null } = {}) {
+  if (!week) return [];
+  const out = [];
+  for (const e of weekEinsaetze(week)) {
+    if (!e || !e.auto || !schichtWaehlbar(e)) continue;
+    const m = (mitarbeiter || []).find((x) => x && ((e.maId && x.id === e.maId) || gleicherName(x.name, e.name))) || null;
+    const datum = dayDate(week.monday, e.tag);
+    const datumIso = datum ? isoDay(datum) : "";
+    const b = (week.blocks || [])[e.block] || {};
+    const bett = Array.isArray(unterkuenfte) && datumIso
+      ? maUnterkunftAm(unterkuenfte, (m && m.id) || e.name, datumIso) : null;
+    const lit = bett && clean(bett.unterkunft && bett.unterkunft.adresse);
+    out.push({
+      schichtId: e.id, weekTag: week.tag, tag: e.tag, datumIso,
+      maId: (m && m.id) || e.maId || "", name: (m && m.name) || e.name,
+      baustelle: e.baustelle, nach: clean(b.addr),
+      von: lit || clean(m && m.start), vonQuelle: lit ? "unterkunft" : "wohnort",
+    });
+  }
+  return out;
+}
+
+/** Un trajet chiffre : km aller et retour, litres, euros. Ce qui manque
+ *  reste `null` AVEC son motif. */
+export function fahrtSchaetzen(fahrt, { matrix = {}, verbrauch = null, preisEurL = null } = {}) {
+  const d = planungsDistanz(matrix, { art: MATRIX_ART.MA_BAU, von: fahrt && fahrt.von, nach: fahrt && fahrt.nach });
+  if (d.km == null) {
+    const grund = d.grund === DISTANZ_GRUND.ADRESSE_FEHLT || !clean(fahrt && fahrt.von) || !clean(fahrt && fahrt.nach)
+      ? SCHAETZ_WORT.adresseFehlt : SCHAETZ_WORT.nichtBerechnet;
+    return { ...fahrt, km: null, liter: null, eur: null, grund };
+  }
+  const km = r1(d.km * 2);
+  const l100 = verbrauch && verbrauch.l100;
+  if (!(l100 > 0)) return { ...fahrt, km, liter: null, eur: null, grund: SCHAETZ_WORT.keinVerbrauch };
+  const liter = r2(km * l100 / 100);
+  const eur = preisEurL > 0 ? r2(liter * preisEurL) : null;
+  return { ...fahrt, km, liter, eur, grund: eur == null ? SCHAETZ_WORT.preisFehlt : "" };
+}
+
+// ------------------------------------------------------------
+//  L ARGENT DE LA SEMAINE. Lie a une Schicht de la semaine : il se
+//  defalque. Hors planning dans la semaine : il compte a part, sous son
+//  motif. Une demande refusee ou encore a decider ne coute rien.
+// ------------------------------------------------------------
+const gleicheMa = (a, maId, name) =>
+  !!((maId && (a.maId === maId)) || gleicherName(a.name || a.maName, name));
+
+function tagDerAnfrage(a) {
+  const d = new Date(a && a.createdAt);
+  return isNaN(d) ? "" : isoDay(d);
+}
+
+/** Les sept jours ISO d une semaine du plan, ou [] si la semaine n a pas de lundi. */
+export function wochenTage(week) {
+  const out = [];
+  for (let t = 0; t < 7; t++) { const d = dayDate(week && week.monday, t); if (d) out.push(isoDay(d)); }
+  return out.length === 7 ? out : [];
+}
+
+// ------------------------------------------------------------
+//  LA LIGNE DE LA SEMAINE, par Mitarbeiter.
+// ------------------------------------------------------------
+/**
+ *  @returns {{ weekTag, tage: string[], zeilen: Array }} ; chaque ligne :
+ *   { maId, name, verbrauch: { l100, quelle, fahrzeug },
+ *     tage: [7 x { km, liter, eur, fahrten, offen }],
+ *     schaetzung: { km, liter, eur, offen, vollstaendig },
+ *     ausgezahlt, rest, abweichungPz, ueberSchwelle,
+ *     ausserhalb: { materialabholung, werkstatt, buero, sonstiges, summe },
+ *     fahrten: [...] }
+ *  `rest` et `abweichungPz` sont `null` quand l estimation n est pas
+ *  complete : un reste calcule sur une moitie de semaine mentirait.
+ */
+export function wochenVerbrauch({ week, mitarbeiter = [], unterkuenfte = null, matrix = {},
+  fahrzeuge = [], preisEurL = null, anfragen = [], schwelleProzent = VERBRAUCH_SCHWELLE_STANDARD } = {}) {
+  const tage = wochenTage(week);
+  const weekTag = week ? week.tag : null;
+  const schwelle = +schwelleProzent > 0 ? +schwelleProzent : VERBRAUCH_SCHWELLE_STANDARD;
+  const jeMa = new Map();
+  const zeileVon = (maId, name) => {
+    const k = maId || ("n:" + clean(name).toLowerCase());
+    if (!jeMa.has(k)) jeMa.set(k, { maId, name, fahrten: [], anfragen: [] });
+    return jeMa.get(k);
+  };
+  for (const f of planFahrten({ week, mitarbeiter, unterkuenfte })) zeileVon(f.maId, f.name).fahrten.push(f);
+
+  // L argent : Schicht de CETTE semaine, ou hors planning date dans la semaine.
+  const tagSet = new Set(tage);
+  for (const a of anfragen || []) {
+    if (!a || !istGenehmigt(a.status)) continue;
+    if (a.besonderheit) { if (!tagSet.has(tagDerAnfrage(a))) continue; }
+    else {
+      const k = schichtKoordinaten(a.schichtId);
+      if (!k || k.tag !== weekTag) continue;
+    }
+    // Rattachement a la ligne d un Mitarbeiter deja planifie, sinon ligne neuve.
+    const vorhanden = [...jeMa.values()].find((z) => gleicheMa(a, z.maId, z.name));
+    (vorhanden || zeileVon(a.maId || "", a.name || a.maName || "")).anfragen.push(a);
+  }
+
+  const zeilen = [...jeMa.values()].map((z) => {
+    const verbrauch = verbrauchDesMitarbeiters(fahrzeuge, z.maId);
+    const fahrten = z.fahrten.map((f) => fahrtSchaetzen(f, { matrix, verbrauch, preisEurL }));
+    const tagZeilen = tage.map((iso) => {
+      const fs = fahrten.filter((f) => f.datumIso === iso);
+      const offen = fs.filter((f) => f.eur == null).length;
+      return {
+        datumIso: iso, fahrten: fs.length, offen,
+        km: fs.length && fs.every((f) => f.km != null) ? r1(fs.reduce((s, f) => s + f.km, 0)) : (fs.length ? null : 0),
+        liter: fs.length && fs.every((f) => f.liter != null) ? r2(fs.reduce((s, f) => s + f.liter, 0)) : (fs.length ? null : 0),
+        eur: fs.length && !offen ? r2(fs.reduce((s, f) => s + f.eur, 0)) : (fs.length ? null : 0),
+      };
+    });
+    const offen = fahrten.filter((f) => f.eur == null).length;
+    const bekannt = fahrten.filter((f) => f.eur != null);
+    const schaetzung = {
+      fahrten: fahrten.length, offen, vollstaendig: offen === 0,
+      km: r1(fahrten.reduce((s, f) => s + (f.km || 0), 0)),
+      liter: r2(fahrten.reduce((s, f) => s + (f.liter || 0), 0)),
+      eur: r2(bekannt.reduce((s, f) => s + f.eur, 0)),
+      grund: offen ? (fahrten.find((f) => f.grund) || {}).grund || SCHAETZ_WORT.nichtBerechnet : "",
+    };
+    const ausserhalb = { materialabholung: 0, werkstatt: 0, buero: 0, sonstiges: 0, summe: 0 };
+    let ausgezahltCt = 0;
+    for (const a of z.anfragen) {
+      const ct = Math.round(betragDerAnfrage(a) * 100);
+      const motiv = motivDerAnfrage(a);
+      if (motiv) { ausserhalb[motiv] = r2(ausserhalb[motiv] + ct / 100); ausserhalb.summe = r2(ausserhalb.summe + ct / 100); }
+      else ausgezahltCt += ct;
+    }
+    const ausgezahlt = ausgezahltCt / 100;
+    const vergleichbar = schaetzung.vollstaendig && fahrten.length > 0;
+    const rest = vergleichbar ? r2(schaetzung.eur - ausgezahlt) : null;
+    const abweichungPz = vergleichbar && schaetzung.eur > 0
+      ? Math.round(((ausgezahlt - schaetzung.eur) / schaetzung.eur) * 1000) / 10 : null;
+    return {
+      maId: z.maId, name: z.name, verbrauch, tage: tagZeilen, schaetzung,
+      ausgezahlt, rest, abweichungPz,
+      ueberSchwelle: abweichungPz != null && abweichungPz > schwelle,
+      // Une Schicht payee sans aucune Schicht conduite au plan : l argent est
+      // parti hors estimation. Ce n est pas un depassement chiffrable, c est
+      // un fait a voir.
+      ohnePlan: !fahrten.length && ausgezahlt > 0,
+      ausserhalb, fahrten,
+    };
+  }).sort((a, b) => (b.ueberSchwelle - a.ueberSchwelle) || String(a.name).localeCompare(String(b.name), "de"));
+  return { weekTag, tage, schwelle, zeilen };
+}
+
+// ------------------------------------------------------------
+//  ④ L ALERTE ET LE PRUEFASSISTENT. Rien n est bloque : la ligne est de
+//  gravite « mittel », la cloture du mois ne l attend pas.
+// ------------------------------------------------------------
+export const VERBRAUCH_PRUEF_TYP = "kraftstoff_ueber_schaetzung";
+
+/** Les alertes d une ou plusieurs semaines calculees. */
+export function verbrauchAlarme(wochen = []) {
+  const out = [];
+  for (const w of wochen || []) {
+    for (const z of (w && w.zeilen) || []) {
+      if (!z.ueberSchwelle) continue;
+      out.push({ weekTag: w.weekTag, maId: z.maId, name: z.name, schaetzung: z.schaetzung.eur,
+        ausgezahlt: z.ausgezahlt, abweichungPz: z.abweichungPz, schwelle: w.schwelle });
+    }
+  }
+  return out;
+}
+
+/** Les points du Pruefassistent pour un mois `YYYY-MM` : une semaine compte
+ *  pour le mois de son lundi (la meme coupe que la semaine du plan). */
+export function verbrauchPruefPunkte(wochen = [], monat = "") {
+  const m = String(monat || "");
+  return verbrauchAlarme((wochen || []).filter((w) => w && w.tage && String(w.tage[0] || "").slice(0, 7) === m))
+    .map((a) => ({
+      typ: VERBRAUCH_PRUEF_TYP, name: clean(a.name), maId: a.maId || null, schwere: "mittel",
+      text: "Kraftstoff über der Wochenschätzung",
+      weekTag: a.weekTag, abweichungPz: a.abweichungPz,
+      ziel: { view: "fuel" },
+    }));
+}
+
+/** La semaine du plan qui contient `heuteIsoTag`, sinon `null`. */
+export function aktuelleWoche(weeks = [], heuteIsoTag = "") {
+  const h = String(heuteIsoTag || "").slice(0, 10);
+  if (!h) return null;
+  return (weeks || []).find((w) => w && wochenTage(w).includes(h)) || null;
+}
+
+/** La ligne d un Mitarbeiter dans une semaine calculee (par id, sinon nom). */
+export function zeileDesMitarbeiters(woche, { maId = "", name = "" } = {}) {
+  return ((woche && woche.zeilen) || []).find((z) =>
+    (maId && z.maId === maId) || (name && gleicherName(z.name, name))) || null;
+}

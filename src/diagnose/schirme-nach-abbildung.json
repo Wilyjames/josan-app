@@ -1996,7 +1996,8 @@
    "anker": [
     "nav.faden",
     "nav.faden-zurueck",
-    "nav.link-kopieren"
+    "nav.link-kopieren",
+    "nav.favorit"
    ],
    "ankerGabarit": [
     {
@@ -2069,6 +2070,163 @@
    ]
   },
   {
+   "id": "kraftstoff-verbrauch-woche",
+   "titel": "Kraftstoff — la semaine estimée, ce qui s'en défalque, le hors planning et le seuil",
+   "geboren": "2026-10-07",
+   "klausel": "416, 419 (réponses ①, ③, ④, ⑤)",
+   "phase": "Kraftstoff · lots A, D, E",
+   "datei": "src/modules/kraftstoff/components/VerbrauchWoche.jsx",
+   "profile": [
+    "kraftstoff",
+    "chefin",
+    "master"
+   ],
+   "tueren": [
+    {
+     "weg": "KRAFTSTOFF > Leitstand > 📈 Verbrauch",
+     "sicht": "fuel",
+     "wirt": "src/modules/kraftstoff/components/KraftstoffLeitstand.jsx",
+     "anker": [
+      "kraftstoff.reiter-verbrauch"
+     ]
+    }
+   ],
+   "anker": [
+    "kraftstoff.verbrauch",
+    "kraftstoff.verbrauch-woche-wahl",
+    "kraftstoff.verbrauch-tabelle",
+    "kraftstoff.verbrauch-zeile",
+    "kraftstoff.verbrauch-quelle",
+    "kraftstoff.verbrauch-ueber",
+    "kraftstoff.verbrauch-schwelle",
+    "kraftstoff.verbrauch-schwelle-speichern",
+    "kraftstoff.verbrauch-alarm"
+   ],
+   "rezepte": [
+    {
+     "id": "kfv-r1",
+     "titel": "La semaine estimée par Mitarbeiter, et la source de la consommation dite",
+     "gesten": [
+      "Ouvrir KRAFTSTOFF > Leitstand > kraftstoff.reiter-verbrauch, choisir la semaine en cours dans kraftstoff.verbrauch-woche-wahl, lire kraftstoff.verbrauch-tabelle."
+     ],
+     "lesen": [
+      "Une kraftstoff.verbrauch-zeile par Mitarbeiter qui conduit au plan ; kraftstoff.verbrauch-quelle dit le Kennzeichen du véhicule attribué ou « Flottendurchschnitt » ; un trajet sans distance dit « nicht berechnet », jamais 0,00 €."
+     ]
+    },
+    {
+     "id": "kfv-r2",
+     "titel": "Un Tankgeld pour une Schicht se défalque, un motif hors planning compte à part",
+     "gesten": [
+      "Libérer une demande liée à une Schicht de la semaine et une demande « Werkstatt », puis rouvrir kraftstoff.reiter-verbrauch."
+     ],
+     "lesen": [
+      "Dans la kraftstoff.verbrauch-zeile du Mitarbeiter, « Ausgezahlt (Schicht) » porte le premier montant, le reste baisse d'autant ; la colonne « Werkstatt » porte le second, et le reste n'en bouge pas."
+     ]
+    },
+    {
+     "id": "kfv-r3",
+     "titel": "Au-delà du seuil, l'alerte se lit, rien n'est bloqué",
+     "gesten": [
+      "Régler kraftstoff.verbrauch-schwelle à 10 et toucher kraftstoff.verbrauch-schwelle-speichern, sur une semaine payée 15 % au-dessus de son estimation."
+     ],
+     "lesen": [
+      "kraftstoff.verbrauch-ueber paraît sur la ligne, kraftstoff.verbrauch-alarm en tête du Leitstand nomme le Mitarbeiter ; le Verlauf porte verbrauch_schwelle_gespeichert ; le Prüfassistent du Lohn porte « Kraftstoff über der Wochenschätzung » sans bloquer la clôture."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kraftstoff-meine-woche",
+   "titel": "Kraftstoff — la ligne de la semaine du Mitarbeiter, sur son profil",
+   "geboren": "2026-10-07",
+   "klausel": "416, 419 (réponse ⑤)",
+   "phase": "Kraftstoff · lot E",
+   "datei": "src/modules/kraftstoff/components/VerbrauchMeineWoche.jsx",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "tueren": [
+    {
+     "weg": "Mitarbeiter > Anträge > Kraftstoff > Meine Anfragen",
+     "sicht": "ma",
+     "wirt": "src/modules/kraftstoff/components/KraftstoffBereich.jsx",
+     "anker": [
+      "kraftstoff.meine-anfragen"
+     ]
+    }
+   ],
+   "anker": [
+    "kraftstoff.meine-woche"
+   ],
+   "rezepte": [
+    {
+     "id": "kfm-r1",
+     "titel": "Le Mitarbeiter lit sa semaine : estimation, décaissé, reste, hors planning",
+     "gesten": [
+      "Sous la session d'un Mitarbeiter planifié avec voiture cette semaine, ouvrir Kraftstoff puis kraftstoff.meine-anfragen, lire kraftstoff.meine-woche."
+     ],
+     "lesen": [
+      "kraftstoff.meine-woche montre quatre cases : Schätzung (avec la source du Verbrauch), Ausgezahlt (Schicht), Rest, Außerhalb des Plans ; sans voiture au plan, la phrase « Diese Woche keine Fahrt mit Auto im Plan. »"
+     ]
+    }
+   ]
+  },
+  {
+   "id": "kraftstoff-anfrage-motiv",
+   "titel": "Kraftstoff-Anfrage, étape ① — la Schicht du jour proposée, et la liste fermée des motifs",
+   "geboren": "2026-10-07",
+   "klausel": "416, 419 (réponses ② et ③)",
+   "phase": "Kraftstoff · lots B, C",
+   "datei": "src/modules/kraftstoff/components/KraftstoffAnfrage.jsx",
+   "profile": [
+    "mitarbeiter"
+   ],
+   "tueren": [
+    {
+     "weg": "Mitarbeiter > Anträge > Kraftstoff > + Neue Anfrage",
+     "sicht": "ma",
+     "wirt": "src/modules/kraftstoff/components/KraftstoffBereich.jsx",
+     "anker": [
+      "kraftstoff.neue-anfrage"
+     ]
+    }
+   ],
+   "anker": [
+    "kraftstoff.schicht-heute",
+    "kraftstoff.schicht-heute-uebernehmen",
+    "kraftstoff.motiv-schicht"
+   ],
+   "ankerGabarit": [
+    {
+     "praefix": "kraftstoff.motiv-",
+     "beispiel": "kraftstoff.motiv-werkstatt",
+     "was": "un motif hors planning de la liste fermée : materialabholung, werkstatt, buero, sonstiges"
+    }
+   ],
+   "rezepte": [
+    {
+     "id": "kfa-r1",
+     "titel": "La Schicht du jour est proposée, le Mitarbeiter confirme",
+     "gesten": [
+      "Un jour où le Mitarbeiter est planifié, ouvrir kraftstoff.neue-anfrage, lire kraftstoff.schicht-heute, toucher kraftstoff.schicht-heute-uebernehmen."
+     ],
+     "lesen": [
+      "kraftstoff.schicht-heute nomme la Baustelle et l'horaire du jour ; après le geste la Schicht porte ✓ dans la liste et la ligne de proposition disparaît ; rien n'était choisi avant le geste."
+     ]
+    },
+    {
+     "id": "kfa-r2",
+     "titel": "« Sonstiges » exige un mot, les autres motifs non",
+     "gesten": [
+      "Toucher kraftstoff.motiv-sonstiges, laisser le texte vide et tenter « Weiter » ; puis toucher kraftstoff.motiv-werkstatt et « Weiter »."
+     ],
+     "lesen": [
+      "Avec Sonstiges vide, la ligne d'erreur dit « Sonstiges: ein Wort zum Grund ist Pflicht » et l'étape reste ; avec Werkstatt l'étape ② s'ouvre."
+     ]
+    }
+   ]
+  },
+  {
    "id": "nav-lupe",
    "titel": "La loupe étendue — écrans du profil, chose trouvée ouverte, passage à Josan",
    "geboren": "2026-10-07",
@@ -2133,6 +2291,137 @@
      ],
      "lesen": [
       "La ligne lit « Josan fragen : wer hat morgen frei » ; l'écran Josan-Assistent s'ouvre avec la phrase déjà écrite dans son champ."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nav-favoriten",
+   "titel": "Le groupe « Favoriten » — au-dessus des quinze groupes du menu, une copie",
+   "geboren": "2026-10-07",
+   "klausel": "407, 417 (réponses 4A et 5A)",
+   "phase": "Navigation · N4 (récents et favoris)",
+   "datei": "src/legacy/App.jsx",
+   "profile": [
+    "einsatzleiter",
+    "teamleiter",
+    "lnb",
+    "verwaltung",
+    "lohn",
+    "material",
+    "fuhrpark",
+    "kraftstoff",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "projektmanager",
+    "chefin",
+    "master"
+   ],
+   "tueren": [
+    {
+     "weg": "N'importe quel écran > le bouton ☰ (le groupe naît de l'étoile du fil, nav.favorit)",
+     "sicht": "*",
+     "wirt": "src/legacy/App.jsx",
+     "anker": [
+      "menue-oeffnen"
+     ]
+    }
+   ],
+   "anker": [
+    "menue-favoriten"
+   ],
+   "ankerGabarit": [
+    {
+     "praefix": "menue-favorit-",
+     "beispiel": "menue-favorit-0",
+     "was": "un favori du groupe, dans l'ordre choisi"
+    },
+    {
+     "praefix": "menue-favorit-hoch-",
+     "beispiel": "menue-favorit-hoch-1",
+     "was": "monter un favori d'un rang (absent sur le premier)"
+    }
+   ],
+   "rezepte": [
+    {
+     "id": "fav-r1",
+     "titel": "L'étoile retient l'endroit, chose comprise, au-dessus des quinze groupes",
+     "gesten": [
+      "Ouvrir PLANUNG > Wochenplan puis un Kasten, toucher nav.favorit, ouvrir le menu."
+     ],
+     "lesen": [
+      "menue-favoriten est le premier groupe du menu, au-dessus de SMART ; menue-favorit-0 lit « Wochenplan · KW <n> · <Baustelle> » ; l'entrée Wochenplan reste dans PLANUNG, avec son nom."
+     ]
+    },
+    {
+     "id": "fav-r2",
+     "titel": "Un favori rouvre l'endroit, et un huitième ne s'ajoute pas",
+     "gesten": [
+      "Depuis la Lage, toucher menue-favorit-0 ; puis retenir sept autres endroits par nav.favorit."
+     ],
+     "lesen": [
+      "Le Kasten retenu se rouvre ; au huitième, un avis dit « Höchstens sieben Favoriten » et la liste ne change pas."
+     ]
+    }
+   ]
+  },
+  {
+   "id": "nav-tasten",
+   "titel": "La feuille des raccourcis — ouverte par « ? »",
+   "geboren": "2026-10-07",
+   "klausel": "407, 417 (réponse 7A)",
+   "phase": "Navigation · N5 (raccourcis)",
+   "datei": "src/modules/navigation/Tastenblatt.jsx",
+   "profile": [
+    "einsatzleiter",
+    "teamleiter",
+    "lnb",
+    "verwaltung",
+    "lohn",
+    "material",
+    "fuhrpark",
+    "kraftstoff",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "projektmanager",
+    "chefin",
+    "master"
+   ],
+   "tueren": [
+    {
+     "weg": "N'importe quel écran > la touche « ? » hors d'un champ de saisie",
+     "sicht": "*",
+     "wirt": "src/legacy/App.jsx",
+     "anker": [
+      "schale-schirm-titel"
+     ]
+    }
+   ],
+   "anker": [
+    "nav.tasten",
+    "nav.tasten-schliessen"
+   ],
+   "rezepte": [
+    {
+     "id": "tasten-r1",
+     "titel": "« ? » ouvre la feuille, qui ne montre que les écrans du profil",
+     "gesten": [
+      "Sur la Lage, le curseur hors d'un champ, taper « ? » ; lire nav.tasten, puis nav.tasten-schliessen."
+     ],
+     "lesen": [
+      "La feuille liste Ctrl+K, Alt+←, Alt+→, « / », les « G puis lettre » des seuls écrans du profil, et « ? » ; Échap ou nav.tasten-schliessen la ferme."
+     ]
+    },
+    {
+     "id": "tasten-r2",
+     "titel": "« G puis W » ouvre le Wochenplan ; dans un champ, rien ne part",
+     "gesten": [
+      "Taper « g » puis « w » hors d'un champ ; puis cliquer dans la loupe et taper « g » puis « w »."
+     ],
+     "lesen": [
+      "Le premier geste ouvre le Wochenplan (schale-schirm-titel lit « Wochenplan ») ; le second écrit « gw » dans le champ et n'ouvre rien."
      ]
     }
    ]
@@ -4106,6 +4395,8 @@
  "gemeinsameWirtAnker": [
   "phasec.voile",
   "phasec.panel",
+  "schale-schirm-titel",
+  "menue-oeffnen",
   "erfahrung.wirt"
  ]
 }

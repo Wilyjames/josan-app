@@ -35,7 +35,10 @@ const SCHWERE_FARBE = { hoch: "rot", mittel: "orange", niedrig: "grau" };
 const verantwortlichWort = (r) => (r === "mitarbeiter" ? "Mitarbeiter" : (DROLE_LABEL[r] || r));
 
 export default function PruefassistentPanel({ res, monat, vorschuesse = [],
-  kraftstoff = [], vormonatBrutto = null, statusMap = null, sd, onZiel = null, vormonate = null }) {
+  kraftstoff = [], vormonatBrutto = null, statusMap = null, sd, onZiel = null, vormonate = null,
+  // Clause 419 ④ : les semaines payees au-dela du seuil sur leur estimation
+  // (`verbrauchPruefPunkte`), deja sous la forme d une anomalie « mittel ».
+  kraftstoffVerbrauch = [] }) {
   const [erklaertFuer, setErklaertFuer] = useState(null);
   // §7.5.3 — « au choix d'un onglet » : par cause, ou par personne.
   const [nach, setNach] = useState("ursache");
@@ -49,8 +52,8 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
   // 3ᵉ argument : la date du jour. C'est le composant qui connaît le
   // calendrier — la logique pure ne lit pas l'horloge. Sans elle, le panneau
   // annonçait « abschlussbereit » sur un mois contenant des Schichten à venir.
-  const anomalien = useMemo(() => lohnAnomalien(zeilen, null,
-    heuteIso()), [zeilen]);
+  const anomalien = useMemo(() => [...lohnAnomalien(zeilen, null, heuteIso()),
+    ...(Array.isArray(kraftstoffVerbrauch) ? kraftstoffVerbrauch : [])], [zeilen, kraftstoffVerbrauch]);
   const sim = useMemo(() => lohnSimulation({ zeilen, anomalien, vormonatBrutto }),
     [zeilen, anomalien, vormonatBrutto]);
   const jeMa = useMemo(() => {

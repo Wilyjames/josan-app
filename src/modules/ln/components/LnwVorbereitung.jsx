@@ -45,6 +45,21 @@ import { zahlSchreiben } from "../../../lib/lnwMaterial.js";
 // Wortlaut 255 : les concernés d'un document ont UNE règle, celle du LN.
 import { dokumentEmpfaenger, EMPFANG_GRUND } from "../../../lib/dokument/teilen.js";
 import { neuesDokument, offenePflicht, offeneErgaenzungen, Z_GESENDET } from "../../../lib/dokument/objekt.js";
+// 07.10.2026 · Wortlaut 410 ① à ③ — le dernier état modifié, tranché hors de l'écran.
+import { dokumentLetzterStand, abgelegteVorbereitung, lnwOriginal, STAND_QUELLE, STAND_TEXT, STAND_AKTION } from "../../../lib/lnwStand.js";
+import { berlinZeit } from "../../../lib/dates.js";
+
+/** 07.10.2026 · Wortlaut 410 ① — LA PHRASE DU DERNIER ÉTAT : quelle source,
+ *  quand, et par qui. Chaque morceau passe par `tt()` ; la date et le nom se
+ *  posent à côté (une phrase qui porte un nombre n'est pas une clé). Une date
+ *  absente se dit absente, jamais « 01.01.1970 ». */
+function standSatz(st) {
+  if (!st || !st.quelle) return tt(STAND_TEXT.keineQuelle);
+  const wer = st.quelle === STAND_QUELLE.PLAN ? STAND_TEXT.plan
+    : st.quelle === STAND_QUELLE.KORREKTUR ? STAND_TEXT.korrektur : STAND_TEXT.vorbereitung;
+  const wann = st.am ? `${tt(STAND_TEXT.geaendertAm)} ${berlinZeit(st.am)}` : tt(STAND_TEXT.unbekannt);
+  return `${tt(STAND_TEXT.titel)}: ${tt(wer)} · ${wann}${st.von ? ` · ${tt(STAND_TEXT.von)} ${st.von}` : ""}`;
+}
 
 /** DÉCISION 39 — les écarts que CE document porte : ceux du brouillon rangé
  *  quand il les a (c'est lui qui part), sinon ceux de la préparation en cours.
@@ -74,6 +89,10 @@ export default function LnwVorbereitung({
   // valent `null` par défaut, donc un appelant qui ne les passe pas ne change
   // pas de comportement.
   sakraProTag = null, gemeldetProTag = null, bemerkungProTag = null,
+  // 07.10.2026 · Wortlaut 410 ① — la date de chaque case du plan de la
+  // grappe (`[{ sid, datum, stand, inhalt }]`). `null` : l'hôte ne la passe
+  // pas, et l'écran dit que la date du plan est inconnue.
+  planStaende = null,
   sakra = "", verantwortlich = "", dokumente = [],
   darfSchreiben = false, akteur = "",
   onEntwurfAnlegen, onSenden, onOeffnen, onZuStammdaten, onSchliessen, toast,
@@ -96,6 +115,37 @@ export default function LnwVorbereitung({
     });
   }, [entscheidung, kunde, einsaetze, ist, personalnummern, material,
     sakraProTag, gemeldetProTag, bemerkungProTag, akte, baustelleKey, kopf]);
+
+  // ============================================================
+  //  07.10.2026 · Wortlaut 410 ① à ③ — LE DERNIER ÉTAT MODIFIÉ PRIME.
+  //  Pour chaque période : la Vorbereitung déposée (sa DERNIÈRE version), la
+  //  source qui porte le dernier état et sa date (`letzterStand`), et, quand
+  //  le plan a bougé après elle, le contenu à déposer : le plan, sur lequel
+  //  les corrections plus récentes que lui restent posées
+  //  (`letzterStandInhalt`). Tout se tranche dans `lib/lnwStand.js`.
+  // ============================================================
+  const staende = useMemo(() => {
+    const m = {};
+    if (!lage || lage.refus) return m;
+    for (const v of lage.vorbereitungen) {
+      // Wortlaut 449 : sans original de Wilfrid, ni source ni cible.
+      if (!lnwOriginal(v.gabarit || (v.entwurf && v.entwurf.vorlage))) {
+        m[v.periode.von] = { schon: null, stand: null, inhalt: null, planBekannt: Array.isArray(planStaende), ohneOriginal: true };
+        continue;
+      }
+      const schon = Array.isArray(dokumente) ? abgelegteVorbereitung(dokumente, v.periode, baustelleKey) : null;
+      // Wortlaut 452 : LA fonction unique des trois documents.
+      const r = dokumentLetzterStand({
+        entwurf: v.entwurf, zeilen: v.zeilen, dokument: schon,
+        planStaende: planStaende || [], periode: v.periode,
+      });
+      m[v.periode.von] = {
+        schon, stand: r.stand, inhalt: r.aktion === STAND_AKTION.NACHZIEHEN ? r.inhalt : null,
+        neueVersion: r.neueVersion, planBekannt: Array.isArray(planStaende),
+      };
+    }
+    return m;
+  }, [lage, dokumente, baustelleKey, planStaende]);
 
   // ============================================================
   //  30.09.2026 · Wortlaut 255 — LE NACHWEIS PART À LA SAKRA DE LA SCHICHT.
@@ -159,6 +209,16 @@ export default function LnwVorbereitung({
     const r = onEntwurfAnlegen && await onEntwurfAnlegen(v.entwurf, v.gabarit, v.periode);
     if (melde(r)) return;
     toast && toast(tt("Vorbereitung angelegt — sie ist kein angenommener Leistungsnachweis."));
+  });
+
+  /** Wortlaut 410 ③ — le dernier état entre au Postfach par la MÊME porte
+   *  que le dépôt (`nachfuehren`, côté hôte) : une version neuve se relie à la
+   *  chaîne, la précédente reste telle qu'elle était. */
+  const nachziehen = (v, inhalt) => mitLauf(async () => {
+    const entwurf = { ...v.entwurf, felder: inhalt.felder, tabellen: inhalt.tabellen, zuErgaenzen: inhalt.zuErgaenzen };
+    const r = onEntwurfAnlegen && await onEntwurfAnlegen(entwurf, v.gabarit, v.periode);
+    if (melde(r)) return;
+    toast && toast(tt("Vorbereitung auf den letzten Stand gebracht"));
   });
 
   /** L'envoi au Sakra. Il ne rend rien « signé », et il le dit dans la boîte. */
@@ -305,10 +365,23 @@ export default function LnwVorbereitung({
               // ne couvre pas `null` : `.find` tombait. (2) L'appariement ne
               // regardait que le Zeitraum : la préparation d'un AUTRE chantier
               // de même période passait pour celle-ci. La Baustelle compte.
-              const liste = Array.isArray(dokumente) ? dokumente : [];
-              const schon = liste.find((d) => d && d.zeitraum
-                && d.zeitraum.von === v.periode.von && d.zeitraum.bis === v.periode.bis
-                && (!baustelleKey || !Array.isArray(d.baustellen) || d.baustellen.includes(baustelleKey)));
+              // 07.10.2026 · Wortlaut 410 : la DERNIÈRE version de la chaîne,
+              // pas la première trouvée (`abgelegteVorbereitung`).
+              const st = staende[v.periode.von] || { schon: null, stand: null, inhalt: null, planBekannt: false };
+              const schon = st.schon;
+              // 08.10.2026 · Wortlaut 449 — un modèle fait par le système est
+              // ignoré : l'écran le dit, et n'offre aucun dépôt.
+              if (st.ohneOriginal) {
+                return (
+                  <div className="lnwv-periode" key={v.periode.von + "_" + v.periode.bis}
+                    data-testid={"lnwv-periode-" + v.periode.von}>
+                    <div className="lnwv-p-kopf"><b>{v.periode.label}</b>
+                      <span className="wchip red">{tt("blockiert")}</span></div>
+                    <p className="lnwv-warn-zeile" data-anker="lnw.vorlage-fehlt"
+                      data-testid={"lnwv-vorlage-fehlt-" + v.periode.von}>{tt(STAND_TEXT.vorlageFehlt)}</p>
+                  </div>
+                );
+              }
               return (
                 <div className="lnwv-periode" key={v.periode.von + "_" + v.periode.bis}
                   data-testid={"lnwv-periode-" + v.periode.von}>
@@ -323,6 +396,31 @@ export default function LnwVorbereitung({
                     <span>{v.zeilen.length} {tt("Zeilen")}</span>
                     {schon && <span className="wchip slate">{tt(schon.zustand)}</span>}
                   </div>
+
+                  {/* 07.10.2026 · Wortlaut 410 ① — QUELLE SOURCE PORTE LE
+                      DERNIER ÉTAT, ET QUAND. Une phrase, toujours là : même
+                      sans date, elle dit que la date manque. */}
+                  <div className="lnwv-quelle" data-anker="lnw.quelle-stand"
+                    data-testid={"lnwv-stand-" + v.periode.von}
+                    data-quelle={(st.stand && st.stand.quelle) || ""}
+                    data-am={(st.stand && st.stand.am) || ""}>
+                    <span>{standSatz(st.stand)}</span>
+                    {st.stand && st.stand.plan && !st.stand.plan.bekannt && schon &&
+                      <span className="lnwv-fehlt"> · {tt(STAND_TEXT.planOhneDatum)}</span>}
+                    {st.stand && st.stand.korrektur && st.stand.korrektur.undatiert > 0 &&
+                      <span> · {tt(STAND_TEXT.korrekturenOhneDatum)} ({st.stand.korrektur.undatiert})</span>}
+                  </div>
+                  {st.stand && st.stand.veraltet && st.inhalt &&
+                    <div className="lnwv-warn-zeile" data-anker="lnw.quelle-veraltet"
+                      data-testid={"lnwv-veraltet-" + v.periode.von}>
+                      <span>{tt(STAND_TEXT.veraltet)}</span>
+                      {st.inhalt.ohneZeile.length > 0 &&
+                        <span> · {tt(STAND_TEXT.korrekturenOhneZeile)} ({st.inhalt.ohneZeile.length})</span>}
+                      {darfSchreiben && onEntwurfAnlegen &&
+                        <button className="btn-ghost" disabled={laeuft} onClick={() => nachziehen(v, st.inhalt)}
+                          data-testid={"lnwv-nachziehen-" + v.periode.von}>
+                          {tt(STAND_TEXT.nachziehen)}</button>}
+                    </div>}
 
                   {!v.zumKunden.ok &&
                     <p className="lnwv-warn-zeile" data-testid="lnwv-geplant">
