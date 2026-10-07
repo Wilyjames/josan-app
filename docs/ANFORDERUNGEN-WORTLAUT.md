@@ -8350,3 +8350,18 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    écrite (docs/KONZEPT-ERLEBNIS-453.md) traduit chaque principe en règles
    mesurables de la maison (jetons, gestes, messages, délais), et un audit
    écran par écran donne les lots.]
+
+« Le system des dossier doit etre programmer.. » (08.10.2026, Wilfrid, CEO, à 0 h 42, dans la fenêtre de coordination, avec une capture du téléphone en production : écran « Dossier », bouton « Dossier schließen », texte « Dossier geschlossen · Der Fakt steht nicht mehr in der Liste: das Dossier hat sich auf einem Fakt geschlossen. », le reste de l'écran vide)
+
+[→ (454) LE SYSTÈME DES DOSSIERS EST PROGRAMMÉ EN ENTIER. Reçu le 08.10.2026,
+   sur le lot F du concept SMART v2 (le dossier de décision : en-tête,
+   Ursprung, Folgen par dimension, Kette, Beteiligte, Abschluss, Verlauf,
+   Aufschub ; clause 427 pour le dessin). Constaté sur la capture : un
+   dossier qui se « ferme » parce que son fait a quitté la liste, et qui ne
+   montre plus rien. À faire : un dossier est une chose qui dure (magasin
+   avec identité, versions, Verlauf), ouvert sur un fait et gardé après sa
+   résolution avec ce qui l'a résolu (qui, quand, quelle décision) ; la liste
+   des dossiers (ouverts, résolus, ajournés) ; chaque dossier lisible au
+   téléphone comme au bureau, avec ses sections, jamais un écran vide ; la
+   Kette et les gestes depuis le dossier passent par les portes de l'hôte
+   avec leur trace ; adresse dans le chemin (N1) ; six langues ; cadre 453.]
