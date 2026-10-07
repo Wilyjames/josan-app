@@ -27,6 +27,14 @@
 //    Schein, ni Schicht, ni Dispo. L'écran ne lui invente pas une fonction
 //    pour remplir sa ligne (défaut n°449, « un inconnu montré comme un
 //    fait »).
+//  ⑤ LE CHOIX À LA MAIN (07.10.2026, clause 393). Mesuré : la liste n'offrait
+//    qu'un geste, « Übernehmen » sur une proposition — et une proposition
+//    naît d'un Schein, d'une Schicht ou d'une Dispo. Le monde de démo en est
+//    semé ; l'app réelle ne l'est pas : un nom importé sans aucune trace
+//    restait « nicht eingeordnet » sans AUCUN bouton, et personne ne pouvait
+//    le classer. Le système n'invente toujours rien (④) : c'est la personne
+//    qui choisit une fonction du catalogue, par la MÊME porte
+//    (`funktionenBestaetigen`), et le Verlauf garde « Von Hand zugeordnet ».
 //
 //  CE QU'IL NE FAIT PAS. Il ne calcule RIEN : `funktionslisteBauen` et
 //  `zeilenFiltern` (lib/funktionsliste.js) sont purs et sont la seule
@@ -50,7 +58,7 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { berlinDatum } from "../../../lib/dates.js";
-import { funktionsCode, funktionsName } from "../../../lib/funktionen.js";
+import { funktionsCode, funktionsName, FUNKTIONEN, normFunktion } from "../../../lib/funktionen.js";
 import { QUELLE_LABEL, belegSatzMit, funktionslisteBauen, zeilenFiltern } from "../../../lib/funktionsliste.js";
 // Clause 249 : aucune saisie ne refuse lettre par lettre. Le champ garde le
 // texte tapé même quand le magasin renvoie sa valeur (règle du 24.07).
@@ -96,6 +104,8 @@ export default function FunktionsListe({
   const [laeuft, setLaeuft] = useState("");
   const [offenerRueckweg, setOffenerRueckweg] = useState("");
   const [grund, setGrund] = useState("");
+  // ⑤ le choix à la main, ligne par ligne : { [maId]: code }.
+  const [wahl, setWahl] = useState({});
 
   const liste = useMemo(
     () => funktionslisteBauen({ sd: stammdaten, wochen, qualis, heute, maFunktionen }),
@@ -134,6 +144,20 @@ export default function FunktionsListe({
 
   const uebernehmen = (z, v) =>
     rufen("uebernehmen", { maId: z.maId, codes: [...z.bestaetigt, v.code] });
+
+  // ⑤ LE CHOIX À LA MAIN : la même porte, le motif dit d'où vient la fonction.
+  const vonHand = async (z) => {
+    const code = clean(wahl[z.maId]);
+    if (!code) return;
+    await rufen("uebernehmen", { maId: z.maId, codes: [...z.bestaetigt, code], grund: "Von Hand zugeordnet" });
+    setWahl((w) => ({ ...w, [z.maId]: "" }));
+  };
+  // Le catalogue moins ce que la personne porte déjà (comparé par la forme
+  // normalisée : « 150 SA » et « 150 » sont la même fonction).
+  const wahlListe = (z) => {
+    const hat = new Set(z.bestaetigt.map((c) => normFunktion(c)));
+    return FUNKTIONEN.filter((f) => !hat.has(normFunktion(f)));
+  };
 
   const zuruecknehmen = (z) =>
     rufen("zurueck", { maId: z.maId, codes: null, grund: clean(grund) });
@@ -270,6 +294,33 @@ export default function FunktionsListe({
               <p className="fnl-nichts" data-testid={"fnl-nichts-" + (z.maId || z.name)}>
                 {tt("Kein Schein, keine geleistete Schicht, kein Dispo-Eintrag — das Haus weiß nichts über die Funktionen dieser Person.")}
               </p>}
+
+            {/* ⑤ LE CHOIX À LA MAIN — pour chaque fiche qui existe encore. */}
+            {!!z.maId && !z.ausgetreten &&
+              <div className="fnl-vorschlaege" data-anker="funktionsliste.von-hand">
+                <h4 className="fnl-titel">{tt("Von Hand zuordnen")}</h4>
+                <div className="fnl-vorschlag">
+                  <label className="field fnl-feld">
+                    <span>{tt("Funktion")}</span>
+                    <select value={wahl[z.maId] || ""} disabled={!darfSchreiben || laeuft !== ""}
+                      title={ohneRecht || tt("Eine Funktion aus dem Katalog wählen")}
+                      data-testid={"fnl-wahl-" + z.maId} data-anker="funktionsliste.von-hand-wahl"
+                      onChange={(e) => { const v = e.target.value; setWahl((w) => ({ ...w, [z.maId]: v })); }}>
+                      <option value="">{tt("Funktion wählen")}</option>
+                      {wahlListe(z).map((f) => <option key={f} value={f}>{codeTitel(f)}</option>)}
+                    </select>
+                  </label>
+                  <button type="button" className="btn-ghost fnl-uebernehmen"
+                    data-anker="funktionsliste.zuordnen" data-testid={"fnl-zuordnen-" + z.maId}
+                    disabled={!darfSchreiben || laeuft !== "" || !clean(wahl[z.maId])}
+                    title={ohneRecht || (!clean(wahl[z.maId])
+                      ? tt("Zuerst eine Funktion wählen.")
+                      : tt("Diese Funktion in die Personalakte übernehmen"))}
+                    onClick={() => vonHand(z)}>
+                    {tt("Zuordnen")}
+                  </button>
+                </div>
+              </div>}
 
             {/* LE CHEMIN DE RETOUR, AVEC SON MOTIF. Retirer « 150 SA » sort
                 un homme de ses Schichten : le bouton reste mort tant que le

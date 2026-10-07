@@ -1,6 +1,11 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Von Hand zuordnen": "Attribuer à la main",
+    "Eine Funktion aus dem Katalog wählen": "Choisir une fonction du catalogue",
+    "Funktion wählen": "Choisir une fonction",
+    "Zuerst eine Funktion wählen.": "Choisissez d'abord une fonction.",
+    "Von Hand zugeordnet": "Attribuée à la main",
     "Neue Baustelle aus dem Auftrag": "Nouveau chantier à partir de la commande",
     "Baustelle aus dem Auftrag anlegen": "Créer le chantier à partir de la commande",
     "Aufnahme einer Person": "Entrée d'une personne",
@@ -12755,6 +12760,11 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    "Von Hand zuordnen": "Assign manually",
+    "Eine Funktion aus dem Katalog wählen": "Choose a function from the catalogue",
+    "Funktion wählen": "Choose a function",
+    "Zuerst eine Funktion wählen.": "Choose a function first.",
+    "Von Hand zugeordnet": "Assigned manually",
     "Neue Baustelle aus dem Auftrag": "New site from the order",
     "Baustelle aus dem Auftrag anlegen": "Create the site from the order",
     "Aufnahme einer Person": "Onboarding a person",
@@ -25488,6 +25498,11 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    "Von Hand zuordnen": "Elle ata",
+    "Eine Funktion aus dem Katalog wählen": "Katalogdan bir görev seç",
+    "Funktion wählen": "Görev seç",
+    "Zuerst eine Funktion wählen.": "Önce bir görev seçin.",
+    "Von Hand zugeordnet": "Elle atandı",
     "Neue Baustelle aus dem Auftrag": "Siparişten yeni şantiye",
     "Baustelle aus dem Auftrag anlegen": "Siparişten şantiyeyi oluştur",
     "Aufnahme einer Person": "Bir kişinin işe alınması",
@@ -38222,6 +38237,11 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    "Von Hand zuordnen": "Przypisz ręcznie",
+    "Eine Funktion aus dem Katalog wählen": "Wybierz funkcję z katalogu",
+    "Funktion wählen": "Wybierz funkcję",
+    "Zuerst eine Funktion wählen.": "Najpierw wybierz funkcję.",
+    "Von Hand zugeordnet": "Przypisano ręcznie",
     "Neue Baustelle aus dem Auftrag": "Nowa budowa ze zlecenia",
     "Baustelle aus dem Auftrag anlegen": "Utwórz budowę ze zlecenia",
     "Aufnahme einer Person": "Przyjęcie osoby",
@@ -50962,6 +50982,11 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    "Von Hand zuordnen": "Atribuie manual",
+    "Eine Funktion aus dem Katalog wählen": "Alege o funcție din catalog",
+    "Funktion wählen": "Alege funcția",
+    "Zuerst eine Funktion wählen.": "Alegeți mai întâi o funcție.",
+    "Von Hand zugeordnet": "Atribuită manual",
     "Neue Baustelle aus dem Auftrag": "Șantier nou din comandă",
     "Baustelle aus dem Auftrag anlegen": "Creează șantierul din comandă",
     "Aufnahme einer Person": "Primirea unei persoane",
