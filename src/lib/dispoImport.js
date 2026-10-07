@@ -109,7 +109,10 @@ export const DISPO_ZIELE = Object.freeze(["kasten", "tag", "feld"]);
 export const DISPO_SCHREIBWEISEN = Object.freeze({ BAE: "BE", BED: "ATWS B" });
 const dispoFunktion = (t) => DISPO_SCHREIBWEISEN[clean(t).toUpperCase()] || clean(t);
 /** Les trois étiquettes mesurées en offset 0 d'une ligne d'étiquette. */
-const ETIKETTEN = { "ansprechpartner": "ap", "treffpunkt": "tp", "art der arbeit": "artDerArbeit" };
+const ETIKETTEN = { "ansprechpartner": "ap", "treffpunkt": "tp", "art der arbeit": "artDerArbeit",
+  // 07.10.2026 · Wortlaut 377 : l'onglet de la KW 41 écrit aussi « Art de
+  // Arbeit » (AE45). La même étiquette ; sa valeur (« ASS ») partait en note.
+  "art de arbeit": "artDerArbeit" };
 /** Le triplet qui reconnaît une ligne de titre, aux offsets 1, 2 et 3. */
 const TITEL_TRIPLET = ["ln", "lo", "re"];
 
@@ -139,6 +142,19 @@ function zellText(ws, c, r) {
   const v = zellWert(ws, c, r);
   if (v instanceof Date) return "";
   return typeof v === "number" ? String(v) : String(v == null ? "" : v);
+}
+/** 07.10.2026 · Wortlaut 377 — L'HEURE SAISIE COMME HEURE EXCEL. L'onglet de
+ *  la KW 41 porte en E30 une cellule de type heure (« 21:00:00 ») : sa valeur
+ *  brute est la fraction de jour 0,875, et la Schicht d'Offenbach recevait
+ *  « 0.875 » pour horaire. Une fraction entre 0 et 1 dans la colonne de
+ *  l'heure se relit en « HH:MM » ; tout le reste garde son texte. */
+function zeitText(ws, c, r) {
+  const v = zellWert(ws, c, r);
+  if (typeof v === "number" && v >= 0 && v < 1) {
+    const min = Math.round(v * 1440) % 1440;
+    return `${String(Math.floor(min / 60)).padStart(2, "0")}:${String(min % 60).padStart(2, "0")}`;
+  }
+  return zellText(ws, c, r);
 }
 /**
  *  LES FUSIONS VERTICALES, colonne par colonne.
@@ -301,7 +317,15 @@ export function dispoMengeTeilen(text) {
   const t = clean(roh);
   if (!t || t.length > 60) return null;
   const m = /^(\d{1,4}(?:[.,]\d{1,2})?)\s*(.*)$/.exec(t);
-  if (!m) return null;
+  // 07.10.2026 · Wortlaut 377 — L'ARTICLE AVANT SA LONGUEUR. Les onglets de la
+  // KW 41 et 42 écrivent « FA 55 M », « FA 300 M », « ATWS 60 M » : l'article,
+  // puis des mètres. L'unité est EXIGÉE ici, sans quoi « Altschotter 2600587 »
+  // ou « Strecke 3610 » deviendraient du matériel.
+  if (!m) {
+    const h = /^([A-Za-zÄÖÜäöüß][A-Za-zÄÖÜäöüß-]{0,15})\s+(\d{1,4}(?:[.,]\d{1,2})?)\s*(m)\.?$/i.exec(t);
+    if (!h) return null;
+    return { menge: h[2], einheit: "m", name: h[1], roh };
+  }
   const menge = m[1];
   let rest = m[2];
   let einheit = "";
@@ -548,7 +572,7 @@ function titelZeile(ws, b, r, d, cur, zellen, gemein) {
     const v = zellText(ws, b + o, r);
     if (clean(v)) zelleNotieren(zellen, { ...gemein, adresse: adr(o), wert: v, ziel: null, art: "etikette", regel: "ln-lo-re" });
   }
-  const zeit = zellText(ws, b + 4, r);
+  const zeit = zeitText(ws, b + 4, r);
   // 07.10.2026 · Wortlaut 377 : « BETRA » écrit à la place de l'heure (onglet
   // de la KW 41, K29) n'est pas une heure. Il entre dans la Betra du jour
   // (Zusatz, Wortlaut 247), et l'heure reste VIDE : la Schicht se montre alors
@@ -657,6 +681,97 @@ function textEintragen(erkannt, roh, adresse, d, cur, zellen, gemein) {
     feld: erkannt.eigentum ? "z.eigentum + z.hinweise[]" : "z.hinweise[]" });
 }
 
+/** La fonction d'une ligne de personnel. L'écriture d'origine est GARDÉE
+ *  telle quelle quand la maison sait déjà la relire (`unpackWeek` la
+ *  normalise). Elle n'est TRADUITE que lorsque la maison ne la connaît pas :
+ *  `normFunktion` efface une fonction sans code (Wortlaut 04.08), et « BAE » y
+ *  serait mort en silence à la première relecture — la personne serait
+ *  restée, sa fonction aurait disparu. */
+function funktionSetzen(zeile, d, fz) {
+  zeile.perDay[d].funktion = funktionsCode(fz.funktion) ? fz.funktion : normFunktion(dispoFunktion(fz.funktion));
+  const zw = fz.zweitfunktion;
+  if (zw) zeile.perDay[d].zweitfunktion = funktionsCode(zw) ? zw : (normFunktion(dispoFunktion(zw)) || zw);
+}
+
+/** Un NOM de personne, ou "" : des lettres (accents, trait d'union, apostrophe,
+ *  virgule « Reza, Ansari »), deux à soixante signes, aucun chiffre, ni deux
+ *  points, et rien que l'échelle du texte reconnaisse (un avertissement dans
+ *  la colonne « Gemeldet als » n'est pas un homme, recette D1 ③). */
+function personenName(v) {
+  const t = clean(v);
+  if (t.length < 2 || t.length > 60 || /[\d:@/]/.test(t)) return "";
+  if (!/^[\p{L}][\p{L}\s´'’.,-]*$/u.test(t)) return "";
+  if (t.split(/\s+/).length > 6 || dispoTextErkennen(t)) return "";
+  return t;
+}
+
+/** Un rôle entre parenthèses (« KOORDINATOR ») : une remarque de la Schicht,
+ *  avec le nom qu'il qualifie. */
+function rolleMerken(cur, d, rolle, name, adresse) {
+  zListe(zHolen(cur.days[d]), "bemerkungen").push({ id: `dispo:${adresse}:rolle`,
+    text: name ? `${rolle}: ${name}` : rolle, kategorie: "organisation", geltung: "schicht", quelle: "import",
+    roh: rolle });
+}
+
+/** Une personne sous un mot qui n'est pas une fonction. « Fahrer » dit qu'elle
+ *  conduit : la croix `auto`, sur la ligne qui porte déjà ce nom ce jour-là,
+ *  sinon sur une ligne nouvelle. Un premier mot qui EST une fonction
+ *  (« BED Zöllner ») donne la fonction, le reste devient remarque. Sinon la
+ *  personne entre sans fonction, et le mot d'origine est gardé en remarque. */
+function rolleEintragen(cur, d, kopf, werte, verbraucht, adresse, b, r, zellen, gemein) {
+  const gm = personenName(werte[4]), ab = personenName(werte[5]);
+  const wer = ab || gm;
+  const fahrer = /^fahrer(in)?\b/i.test(kopf);
+  const vorhanden = fahrer && cur.pers.find((p) => [p.perDay[d].gemeldet, p.perDay[d].abgerechnet]
+    .some((n) => clean(n) && clean(n).toLowerCase() === wer.toLowerCase()));
+  const zeile = vorhanden || personalZeile(cur, d);
+  const erstes = clean(kopf).split(/\s+/)[0];
+  const fnErst = !fahrer && funktionsCode(dispoFunktion(erstes)) ? funktionenTeilen(erstes) : null;
+  if (fnErst) funktionSetzen(zeile, d, fnErst);
+  if (fahrer) zeile.perDay[d].auto = "X";
+  if (!vorhanden) {
+    if (gm) { zeile.perDay[d].gemeldet = gm; verbraucht[4] = true; }
+    if (ab) { zeile.perDay[d].abgerechnet = ab; verbraucht[5] = true; }
+  } else { if (gm) verbraucht[4] = true; if (ab) verbraucht[5] = true; }
+  const rest = fnErst ? clean(clean(kopf).slice(erstes.length)) : (fahrer ? "" : clean(kopf));
+  if (rest) rolleMerken(cur, d, rest, wer, adresse);
+  zelleNotieren(zellen, { ...gemein, adresse, wert: kopf, ziel: "tag", art: "personal",
+    klassifizierung: "vorgeschlagen", feld: fahrer ? "pers[].auto" : "pers[]",
+    regel: fahrer ? "fahrer" : (fnErst ? "funktion-mit-zusatz" : "rolle-ohne-funktion") });
+  for (const o of [4, 5]) if (clean(werte[o]) && verbraucht[o])
+    zelleNotieren(zellen, { ...gemein, adresse: zellAdresse(b + o, r), wert: werte[o], ziel: "tag",
+      art: "personal", feld: o === 4 ? "pers[].gemeldet" : "pers[].abgerechnet", regel: "name" });
+}
+
+/** SAP, Share-ID et numéro de projet, dans les écritures mesurées sur les
+ *  onglets de la KW 41 et 42 : « SAP:133088103 », « SAP : 133733589 »,
+ *  « Share-ID :KAR-2271 », « ShareID: KAR - 3600 », « Share : KAR-4502 »,
+ *  « Projekt Nr: 07352 », et la forme couplée « KAR-2815 / 130490121-133522723 »,
+ *  « FFM-16068 / 134199575 », où la Share-ID précède les numéros SAP. Dans
+ *  « FFM-16115 / DUA Stopfen », ce qui suit la barre n'est pas un numéro : il
+ *  revient en `rest`, et l'appelant le garde en remarque.
+ *  Rend `{ felder: [{ feld, wert }], rest }` ou `null`. */
+export function kennungLesen(text) {
+  const t = clean(text);
+  let m = /^sap\s*:?\s*(\d{6,12})$/i.exec(t);
+  if (m) return { felder: [{ feld: "sap", wert: m[1] }], rest: "" };
+  m = /^share(?:\s*-?\s*id)?\s*:?\s*([a-z]{2,5})\s*-\s*(\d{2,6})$/i.exec(t);
+  if (m) return { felder: [{ feld: "shareId", wert: `${m[1].toUpperCase()}-${m[2]}` }], rest: "" };
+  m = /^projekt\s*-?\s*nr\.?\s*:?\s*([\w./-]{2,20})$/i.exec(t);
+  if (m) return { felder: [{ feld: "pnr", wert: m[1] }], rest: "" };
+  m = /^([A-Z]{2,4})\s*-\s*(\d{3,6})\s*\/\s*(.+)$/.exec(t);
+  if (m) {
+    const felder = [{ feld: "shareId", wert: `${m[1]}-${m[2]}` }];
+    const nach = clean(m[3]);
+    if (/^\d{6,12}(?:\s*-\s*\d{6,12})*$/.test(nach)) {
+      felder.push({ feld: "sap", wert: nach.replace(/\s+/g, "") });
+      return { felder, rest: "" };
+    }
+    return { felder, rest: nach };
+  }
+  return null;
+}
+
 /** La ligne de personnel du Kasten où poser ce jour-là. Une ligne est REMPLIE
  *  avant qu'une autre s'ouvre : le classeur écrit une personne par ligne de
  *  feuille, et sept jours par ligne du modèle. */
@@ -691,10 +806,32 @@ function inhaltsZeile(ws, b, r, d, cur, zellen, gemein, karte) {
   // 29.09 sur le vrai classeur : interroger la chaîne entière rendait `null`
   // pour toutes les paires, et les noms de ces lignes repartaient en
   // « à classifier » alors que la maison sait exactement les lire.
-  const fz = etikett ? { funktion: "", zweitfunktion: "" } : funktionenTeilen(clean(kopf));
+  // 07.10.2026 · Wortlaut 377 — « SA ( KOORDINATOR ) » : la fonction, puis un
+  // rôle entre parenthèses. Le rôle ne fait pas la fonction ; il se garde en
+  // remarque de la Schicht (`rolle`), et Antoine Kamdem ne disparaît plus de
+  // Lohr am Main.
+  const klammer = !etikett && /^(.*?)\s*\(\s*([^)]*?)\s*\)\s*$/.exec(clean(kopf));
+  const kopfKern = klammer && clean(klammer[1]) ? clean(klammer[1]) : clean(kopf);
+  const rolle = klammer && clean(klammer[1]) ? clean(klammer[2]) : "";
+  const fz = etikett ? { funktion: "", zweitfunktion: "" } : funktionenTeilen(kopfKern);
   const funktion = fz.funktion ? funktionsCode(dispoFunktion(fz.funktion)) : null;
   const istPersonal = !!funktion && (!!clean(werte[4]) || !!clean(werte[5])
     || [1, 2, 3].some((i) => isX(werte[i])));
+  // 07.10.2026 · Wortlaut 375 (« toutes les infos ») et 377 — LE POSTE OUVERT.
+  // Une fonction SEULE sur sa ligne (« SIPO », « SAS/BAE », « HELFER ») est un
+  // poste à pourvoir : la Dispo l'écrit avant de savoir qui ira. On ne le
+  // reconnaît que si la cellule n'est QUE des fonctions (aucun chiffre, rien
+  // que l'échelle du texte reconnaisse), pour qu'« ATWS 60 M » ne devienne
+  // jamais un poste. Avant, ces lignes partaient en note : Ludwigshafen,
+  // Kaiserslautern, Neustadt et Göppingen arrivaient sans un seul poste.
+  const offenerPosten = !!funktion && !istPersonal && !!clean(werte[0])
+    && werte.slice(1).every((v) => !clean(v)) && !/\d/.test(kopfKern) && !dispoTextErkennen(kopfKern);
+  // 07.10.2026 · Wortlaut 377 — UN NOM SOUS UN MOT QUI N'EST PAS UNE FONCTION
+  // (« Fahrer », « Scheibensteller ? », « BED Zöllner »). La personne va au
+  // chantier : elle entre dans la Schicht, et ce qu'on ne sait pas d'elle se
+  // voit (fonction vide, donc Schicht incomplète) au lieu de la perdre.
+  const nameWert = !funktion && !etikett && cur ? personenName(werte[4]) || personenName(werte[5]) : "";
+  const unbekannteRolle = !!nameWert && !!clean(kopf) && !/\d/.test(clean(kopf)) && !dispoTextErkennen(kopf);
   const verbraucht = new Array(6).fill(false);
 
   // L'ÉTIQUETTE elle-même est de la structure ; sa valeur se cherche ensuite.
@@ -721,6 +858,40 @@ function inhaltsZeile(ws, b, r, d, cur, zellen, gemein, karte) {
       zelleNotieren(zellen, { ...gemein, adresse: zellAdresse(b + i + 1, r), wert: werte[i + 1],
         ziel: "tag", art: "personal", feld: f, regel: "kreuz" });
     });
+  }
+
+  if (offenerPosten && cur) {
+    verbraucht[0] = true;
+    funktionSetzen(personalZeile(cur, d), d, fz);
+    zelleNotieren(zellen, { ...gemein, adresse: zellAdresse(b, r), wert: werte[0], ziel: "tag",
+      art: "personal", feld: "pers[].funktion", regel: `offener-posten:${funktion}` });
+  }
+  if (unbekannteRolle) {
+    verbraucht[0] = true;
+    rolleEintragen(cur, d, clean(kopf), werte, verbraucht, zellAdresse(b, r), b, r, zellen, gemein);
+  }
+  // 07.10.2026 · Wortlaut 377 — SAP, Share-ID et numéro de projet ont leurs
+  // champs sur le jour (`sap`, `shareId`, `pnr`) ; ils partaient en note.
+  for (let o = 0; o <= 5; o++) {
+    if (verbraucht[o] || !clean(werte[o]) || !cur) continue;
+    const k = kennungLesen(werte[o]);
+    if (!k) continue;
+    verbraucht[o] = true;
+    const tag = cur.days[d];
+    // Un champ déjà rempli par une AUTRE valeur ne s'écrase pas : la seconde
+    // écriture reste lisible en remarque, comme ce qui suit la barre.
+    const behalten = [];
+    for (const f of k.felder) {
+      if (!clean(tag[f.feld])) tag[f.feld] = f.wert;
+      else if (clean(tag[f.feld]) !== f.wert) behalten.push(f.wert);
+    }
+    if (k.rest || behalten.length) {
+      zListe(zHolen(tag), "hinweise").push({ id: `dispo:${zellAdresse(b + o, r)}`,
+        text: k.rest && !behalten.length ? k.rest : clean(werte[o]),
+        geltung: "schicht", quelle: "import", roh: werte[o], klassifizierung: "vorgeschlagen" });
+    }
+    zelleNotieren(zellen, { ...gemein, adresse: zellAdresse(b + o, r), wert: werte[o], ziel: "tag",
+      art: "titel", feld: k.felder.map((f) => f.feld).join(" + "), regel: `kennung:${k.felder.map((f) => f.feld).join("+")}` });
   }
 
   // L'échelle du texte passe AVANT la position pour tout ce qui reste : c'est
@@ -751,14 +922,8 @@ function inhaltsZeile(ws, b, r, d, cur, zellen, gemein, karte) {
       zelleNotieren(zellen, { ...gemein, adresse: zellAdresse(b + o, r), wert: werte[o], ziel: "tag",
         art: "personal", feld: `pers[].${feld}`, regel: "name" });
     }
-    // L'écriture d'origine est GARDÉE telle quelle quand la maison sait déjà
-    // la relire (`unpackWeek` la normalise). Elle n'est TRADUITE que lorsque
-    // la maison ne la connaît pas : `normFunktion` efface une fonction sans
-    // code (Wortlaut 04.08), et « BAE » y serait mort en silence à la première
-    // relecture — la personne serait restée, sa fonction aurait disparu.
-    zeile.perDay[d].funktion = funktionsCode(fz.funktion) ? fz.funktion : normFunktion(dispoFunktion(fz.funktion));
-    const zw = fz.zweitfunktion;
-    if (zw) zeile.perDay[d].zweitfunktion = funktionsCode(zw) ? zw : (normFunktion(dispoFunktion(zw)) || zw);
+    funktionSetzen(zeile, d, fz);
+    if (rolle) rolleMerken(cur, d, rolle, clean(werte[5]) || clean(werte[4]), zellAdresse(b, r));
   }
 
   // Et tout ce qui n'a trouvé ni règle ni place. Il n'est PAS jeté : « les

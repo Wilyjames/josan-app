@@ -7786,3 +7786,21 @@ Quatre réponses de Wilfrid, données le 07.10.2026 dans la fenêtre « Reprise 
    envoyé reste sur l'appareil et appartient au compte, comme après une
    déconnexion à la main. Le montage d'une ligne dans la coque revient à la
    fenêtre qui tient App.jsx.]
+
+« le probleme c est que le lecteur import n etait pas adapter pour ce fichier excel...c etait adapter pour uneautre forme de fichier excel..utliser le ficier import tel qu il est ence moment  peut casser le code..parceque le model du fichier eisatzleitung qui etait gedacht initialement pour l import n est pas celui ci...il faudra soit trouver une autre solution soit adapter l import uniquement a ce fichier excel » puis « il ya certain detail du baustelle qui entre pluot dans schichtdetail » (07.10.2026, Wilfrid, CEO)
+
+[→ (396) LE LECTEUR DE LA DISPO EST ADAPTÉ À « EINSATZPLANUNG DISPO 2026 (3).XLSX »,
+   ET CE QUI EST UN DÉTAIL DE LA SCHICHT VA DANS LE DÉTAIL DE LA SCHICHT. Reçu le
+   07.10.2026 vers 15h40. Mesuré d'abord : le lecteur `dispoImport.js` (écrit le
+   29.09 pour la Dispo, distinct de `excel.js` qui relit l'export de la maison) a
+   tourné à blanc sur ce fichier, fenêtre 05.10 au 18.10, et a été comparé
+   cellule par cellule. Il perdait tous les postes ouverts, cinq personnes
+   (« SA ( KOORDINATOR ) » Antoine Kamdem, « Fahrer » Foko Yannick,
+   « Scheibensteller ? » Blend Lushaku, « BED Zöllner » Honore Kaptuemen
+   Nzoupet), lisait l'heure Excel d'Offenbach en « 0.875 », laissait « FA 55 M »,
+   « FA 60 M », « FA 300 M » et « ATWS 60 M » hors du matériel, et SAP, Share-ID
+   et numéro de projet hors de leurs champs. Corrigé, avec un banc sur les
+   cellules exactes des deux onglets (wortlaut-377-dieses-blatt). Les remarques
+   libres (Abnahme, Gültigkeit, km, Strecke, description des travaux) vont dans
+   le détail de la Schicht, à classer ; les rôles et les mots qui ne sont pas
+   une fonction y restent écrits à côté du nom.]
