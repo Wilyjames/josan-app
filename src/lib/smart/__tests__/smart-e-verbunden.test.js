@@ -31,6 +31,7 @@ import { DRAUSSEN_STATUS } from "../../../modules/material/logic.js";
 import { varianteText } from "../../zwilling/variante.js";
 import { antragOffen, statusInfo } from "../../../modules/antraege/logic.js";
 import { unterweisungStand } from "../../unterweisung-stand.js";
+import { maFahrtAm } from "../../../modules/fahrgemeinschaft/logic.js";
 
 const ALLE_ANSICHTEN = new Set(Object.values(DISPO_ALLOW).flat());
 
@@ -85,10 +86,11 @@ describe("SMART · E1 · les trois états d'un groupe", () => {
     const r = verbundenFuer({ art: "person", name: "Adel Mansour" }, {});
     const g = nachTitel(r);
     expect(g["Schichten"].grund, "la source manque au monde").toBe("quelle_fehlt");
-    // « Fahrgemeinschaft » n'a pas encore de lecteur : sa dette est ICI, pas
-    // chez l'écran. (« Fahrzeug » tenait ce rôle jusqu'au 07.10 ; il est
-    // branché depuis, et le cas ㉒ garde qu'il ne retombe pas dans la liste.)
-    expect(g["Fahrgemeinschaft"].grund, "le lecteur n'est pas écrit : c'est une dette de code, pas une absence")
+    // « Lektionen » n'a pas encore de lecteur : sa dette est ICI, pas chez
+    // l'écran. (« Fahrzeug » puis « Fahrgemeinschaft » ont tenu ce rôle tour à
+    // tour ; tous deux sont branchés depuis, et le cas ㉒ garde qu'ils ne
+    // retombent pas dans la liste. Ce cas suit la dette, il ne la fige pas.)
+    expect(g["Lektionen"].grund, "le lecteur n'est pas écrit : c'est une dette de code, pas une absence")
       .toBe("nicht_angeschlossen");
     // `{}` EST un monde lu — c'est la règle de `fileGelesen` (« `null` ≠ un
     // objet vide ») : ce qui manque alors n'est pas la file, c'est le profil.
@@ -403,6 +405,42 @@ describe("SMART · E1 · les six sources branchées", () => {
     expect(unterweisungStand("", new Date("2026-10-07")).stand).toBe("ohne_ablauf");
   });
 
+  it("㉗  la Fahrgemeinschaft : le RÔLE voyage avec le trajet", () => {
+    setBestaetigungsTor(null);
+    // Les deux rôles ne se valent pas : l'un répond du véhicule et du
+    // carburant, l'autre non (clause 269). Les réduire à « il voyage »
+    // perdrait précisément ce qui distingue les deux.
+    const tag = "2026-10-05";
+    const welt = { weeks: [WOCHE], fahrten: [
+      { datum: tag, baustelle: "Kandel", fahrerName: "Adel Mansour", mitfahrer: [{ name: "Bea Bauer" }] },
+    ] };
+    const a = nachTitel(verbundenFuer(PERSON, welt))["Fahrgemeinschaft"];
+    expect(a.gelesen).toBe(true);
+    expect(a.eintraege.length).toBeGreaterThan(0);
+    expect(a.eintraege[0].namen).toContain("fahrer");
+    const b = nachTitel(verbundenFuer({ art: "person", name: "Bea Bauer" }, welt))["Fahrgemeinschaft"];
+    expect(b.eintraege[0].namen, "la passagère n'est pas la conductrice").toContain("mitfahrer");
+    // Et la source dit la même chose.
+    expect(maFahrtAm(welt.fahrten, "Bea Bauer", tag).rolle).toBe("mitfahrer");
+  });
+
+  it("㉘  le logement et le trajet d'une Schicht : pour CHAQUE homme, à SON jour", () => {
+    setBestaetigungsTor(null);
+    const eins = weekEinsaetze(WOCHE);
+    const welt = {
+      weeks: [WOCHE],
+      unterkuenfte: [{ id: "u1", name: "Haus Kandel",
+        belegungen: [{ name: "Adel Mansour", von: "2026-10-01", bis: "2026-10-31" }] }],
+      fahrten: [{ datum: "2026-10-05", baustelle: "Kandel", fahrerName: "Adel Mansour", mitfahrer: [] }],
+    };
+    const g = nachTitel(verbundenFuer({ art: "schicht", sid: eins[0].id }, welt))["Unterkunft & Fahrt"];
+    expect(g.gelesen).toBe(true);
+    // Le nom de l'homme concerné accompagne chaque ligne : sans lui, « quelqu'un
+    // est logé » ne dirait pas qui.
+    for (const e of g.eintraege) expect(e.namen.length).toBeGreaterThan(0);
+    expect(g.eintraege.some((e) => e.namen.includes("Haus Kandel"))).toBe(true);
+  });
+
   it("㉒  les six groupes ont QUITTÉ la liste des non branchés", () => {
     const r = verbundenFuer(PERSON, {});
     const g = nachTitel(r);
@@ -412,7 +450,7 @@ describe("SMART · E1 · les six sources branchées", () => {
     expect(s["Bestätigung"].grund).not.toBe("nicht_angeschlossen");
     expect(s["Ist-Zeiten"].grund).not.toBe("nicht_angeschlossen");
     // …et ceux qui restent le disent toujours, sans se déguiser en absence.
-    expect(g["Fahrgemeinschaft"].grund).toBe("nicht_angeschlossen");
+    expect(g["Lektionen"].grund).toBe("nicht_angeschlossen");
   });
 });
 
