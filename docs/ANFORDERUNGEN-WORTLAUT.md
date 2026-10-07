@@ -8014,3 +8014,25 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
 
 [→ (427) LA PAGE DU DOSSIER DE DÉCISION EST MIEUX DESSINÉE.
    Le dossier (lot F du concept SMART v2, DossierSchirm.jsx en tiroir jd-tiroir : en-tête, Ursprung, Folgen par dimension, Kette, Beteiligte, Abschluss, Verlauf, Aufschub) change de rendu, pas de règle ni d'ancre (dossier.tor, dossier.schliessen, dossier.schirm, dossier.kopf, dossier.stand, dossier.ursprung, dossier.folgen, dossier.folge-gruppe, dossier.gehzu, dossier.kette, dossier.ungelesen…) : au niveau du Wochenplan (418) et de la bande (420), jetons de la maison, hiérarchie nette, sections lisibles, clair et sombre, 375 et 1280 px, mesuré au navigateur avant la pose. Fenêtre Reprise, branche dossier-chic.]
+
+« le staging et la production doivent avoir la meme version » (07.10.2026, Wilfrid, CEO, à 23 h 06, dans la fenêtre de coordination, après le déploiement de 39a8892ef)
+
+[→ (428) LE STAGING ET LA PRODUCTION PORTENT LA MÊME VERSION. Reçu le
+   07.10.2026, en complément des clauses 386 et 396 à 398. La « version » est
+   le build : le même commit et le même paquet (index-*.js) sur les deux
+   mondes, jamais une tête sur l'un et une autre sur l'autre. La chaîne le
+   tient déjà par deploy:beide (un seul build, garde staging, témoin, garde
+   production) ; les identifiants « Version ID » de Cloudflare diffèrent par
+   nature, un par Worker, et ne sont pas la version au sens de cette clause.
+   Un déploiement d'un seul monde ne se fait que sur l'ordre de Wilfrid.]
+
+« bref c estpour dire quil doivent etre 100% identique » (07.10.2026, Wilfrid, CEO, à 23 h 08, en précision de la clause 428)
+
+[→ (429) LE STAGING ET LA PRODUCTION SONT IDENTIQUES À 100 %. Reçu le
+   07.10.2026, précision de la clause 428 : pas seulement la même tête, mais
+   le même paquet servi, morceau par morceau (la chaîne des imports suivie
+   par la sonde marken-lesen), les mêmes marques présentes des deux côtés.
+   Une différence constatée entre les deux mondes est un rouge de la chaîne :
+   elle se corrige avant toute autre chose, par un nouveau deploy:beide.
+   Constat au 07.10 à 23 h 05 : page index-DeaJZlxm.js, 216 morceaux, toutes
+   les marques, sur les deux mondes.]
