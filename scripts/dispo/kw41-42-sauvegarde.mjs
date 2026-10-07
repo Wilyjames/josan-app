@@ -54,6 +54,15 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import { refs, sql } from "../v10/balayage/sql-mondes.mjs";
+//  LA BASE GARDE LA FORME COMPACTE, PAS LA FORME DÉPLIÉE, et c'est la
+//  quatrième fois de la journée qu'une forme supposée me prend. `plan:week:*`
+//  porte le produit de `packWeek` : un Kasten y a les clés `a, rn, t, d, p, m`
+//  et ses jours sont des TABLEAUX de positions, pas des objets `uhrzeit`,
+//  `pers[].perDay[]`. Compté sans déplier, le staging rendait « 48 Kästen,
+//  0 personne, 0 matériel » — des chiffres qui ne lèvent aucune erreur et qui
+//  auraient fait écrire « il n'y a rien à perdre » juste avant une suppression.
+//  Ce n'est pas le code qui a sonné l'alarme, c'est le ZÉRO invraisemblable.
+import { unpackWeek } from "../../src/lib/woche.js";
 
 //  `--welt=prod` est le mot que les outils de balayage emploient ; la table des
 //  références, elle, s'appelle `production`. La correspondance est écrite ici
@@ -69,8 +78,13 @@ const MONTAGE = ["05.10", "12.10"];
 const sqlText = (s) => `'${String(s).replace(/'/g, "''")}'`;
 const txt = (v) => String(v == null ? "" : v).trim();
 
-async function schluesselLesen(ref, key) {
-  const l = await sql(ref, `select value, version from ${APP_STATE} where key = ${sqlText(key)}`);
+//  `sql` prend le NOM du monde (« production » / « staging »), pas sa
+//  référence : il résout la référence lui-même. Passer la référence rend
+//  « monde « sbiw… » inconnu », un message qui accuse le monde alors que c'est
+//  l'appel qui est mal formé. Mesuré le 07.10, et c'est pourquoi le nom
+//  circule ici de bout en bout.
+async function schluesselLesen(welt, key) {
+  const l = await sql(welt, `select value, version from ${APP_STATE} where key = ${sqlText(key)}`);
   if (!Array.isArray(l)) throw new Error(`lecture de ${key} illisible : l'API n'a pas rendu de lignes`);
   return l.length ? { value: l[0].value, version: l[0].version } : null;
 }
@@ -84,7 +98,11 @@ const jsonOderNull = (v) => {
 //  Le compte des DEUX grandeurs, la même règle que partout ailleurs dans cette
 //  campagne : les lignes sont les `zeile` distinctes PLUS les Kästen qui n'en
 //  portent pas (`schichtSpuren.js` rend `k<index>` en repli).
-function zaehlen(week) {
+function zaehlen(weekKompakt) {
+  //  On déplie avec la fonction de la maison, jamais à la main.
+  let week;
+  try { week = unpackWeek(weekKompakt || {}); }
+  catch (e) { return { fehler: `la semaine n'a pas pu être dépliée : ${e && e.message ? e.message : e}` }; }
   const blocks = (week && week.blocks) || [];
   const zeilen = new Set();
   let ohneZeile = 0, personen = 0, mitIdentifikator = 0, material = 0;
@@ -127,19 +145,22 @@ async function main() {
     process.exit(2);
   }
 
-  const ref = refs[REF_NAME[welt]];
-  if (!ref) {
+  //  Le NOM du monde, tel que `sql` l'attend, et la référence seulement pour
+  //  vérifier d'avance qu'elle existe : sans elle, la première requête lèverait
+  //  un message qui accuse le monde au lieu du `.env` manquant.
+  const weltName = REF_NAME[welt];
+  if (!refs[weltName]) {
     console.error([
-      `REFUS : aucune référence de projet pour « ${welt} ».`,
+      `REFUS : aucune référence de projet pour « ${weltName} ».`,
       `  sql-mondes.mjs connaît : ${Object.keys(refs).filter((k) => refs[k]).join(", ") || "aucune"}.`,
-      "  La référence se lit dans .env ; sans elle, rien n'est lu.",
+      "  La référence se lit dans le .env du dépôt ; sans elle, rien n'est lu.",
     ].join("\n"));
     process.exit(2);
   }
 
   //  ① L'INDEX D'ABORD : les étiquettes se LISENT, elles ne se calculent pas.
   let index;
-  try { index = await schluesselLesen(ref, INDEX_KEY); }
+  try { index = await schluesselLesen(weltName, INDEX_KEY); }
   catch (e) {
     console.error(`REFUS : ${INDEX_KEY} n'a pas pu être lue.\n  ${e && e.message ? e.message : e}`);
     process.exit(2);
@@ -178,7 +199,7 @@ async function main() {
   for (const g of gesucht) {
     const key = `plan:week:${g.tag}`;
     let roh;
-    try { roh = await schluesselLesen(ref, key); }
+    try { roh = await schluesselLesen(weltName, key); }
     catch (e) {
       console.error(`REFUS : ${key} n'a pas pu être lue.\n  ${e && e.message ? e.message : e}`);
       process.exit(2);
@@ -218,7 +239,14 @@ async function main() {
     if (w.stand === "gelesen" || w.stand === "gelesen_und_leer") {
       const z = zaehlen(w.week);
       zeilen.push({ tag: w.tag, stand: w.stand, version: w.version, ...z });
+      if (z.fehler) probleme.push(`${w.tag} : ${z.fehler}`);
       if (w.stand === "gelesen_und_leer") probleme.push(`${w.tag} : la clé existe mais la semaine est VIDE (déjà vidée) — rien à supprimer, et rien à réimporter par-dessus`);
+      //  UN ZÉRO INVRAISEMBLABLE N'EST PAS UN ZÉRO. Des Kästen sans une seule
+      //  personne ET sans un seul matériel sur toute la semaine : ou la semaine
+      //  est une coquille, ou on lit la mauvaise forme. Dans les deux cas,
+      //  personne ne doit supprimer sur la foi de ce chiffre.
+      if (!z.fehler && z.kaesten > 0 && z.personen === 0 && z.material === 0)
+        probleme.push(`${w.tag} : ${z.kaesten} Kästen mais AUCUNE personne et AUCUN matériel — chiffre invraisemblable. Soit la semaine est une coquille, soit la forme lue n'est pas la bonne. Rien ne se supprime sur ce compte.`);
     } else {
       zeilen.push({ tag: w.tag, stand: w.stand, version: w.version, kaesten: null });
       probleme.push(`${w.tag} : ${w.stand === "nicht_in_der_basis" ? "la clé n'est PAS dans la base" : "la valeur est illisible"} — ce n'est pas « zéro Kasten », c'est une absence, et elle se comprend avant d'aller plus loin`);
