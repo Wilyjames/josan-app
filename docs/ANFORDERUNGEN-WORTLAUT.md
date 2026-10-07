@@ -8081,3 +8081,12 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    plan imprimé d'abord, photo de retour avant écriture, puis --anwenden.
    Pourquoi ce n'était pas fait : la réponse de 17 h disait fusion ; la
    coordination l'a prise pour l'ordre. Le mot de ce soir fait foi.]
+
+« @"C:\Users\wilfr\Downloads\Einsatzplanung Dispo 2026 (3).xlsx" voici la version la plus recente » (07.10.2026, Wilfrid, CEO, à 23 h 29, dans la fenêtre de coordination)
+
+[→ (434) LE CLASSEUR « Einsatzplanung Dispo 2026 (3).xlsx » DU DOSSIER Downloads,
+   DANS SON ÉTAT DE 23 H 28, EST LA VERSION LA PLUS RÉCENTE ET LA SEULE SOURCE
+   DES KW 41 ET 42 (clause 433). Reçu le 07.10.2026. Le remplacement de 23 h 28
+   a lu le classeur pendant qu'il changeait (plan : 7 Kästen en KW 42, écrit :
+   11) ; il se recalcule sur une sauvegarde fraîche et ce fichier, plan montré,
+   puis s'écrit de nouveau si le contenu en ligne diffère du classeur.]
