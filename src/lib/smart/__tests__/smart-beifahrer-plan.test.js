@@ -255,11 +255,11 @@ describe("⑧ « Verbunden » ouvert par le sid d'une vraie Schicht", () => {
     expect(JSON.stringify(g.eintraege)).not.toContain("Karim");
   });
 
-  it("le détail d'une Schicht porte le bouton, chargé à la demande, avec le sid de la case", () => {
+  it("le détail d'une Schicht porte le bouton, et ouvre le volet avec le sid de la case", () => {
     const APP = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
-    expect(APP).toContain('const SchichtVerbunden=faul(()=>import("../modules/smart/components/SchichtVerbunden.jsx"));');
     expect(APP).toContain('data-anker="plan.schicht-verbunden"');
-    expect(APP).toContain("<SchichtVerbunden sid={D.sid}");
-    expect(APP).not.toMatch(/^import .*VerbundenPanel/m);
+    expect(APP).toContain('verbundenFuer({art:"schicht",sid:D.sid}');
+    // Les clés lues mais pas chargées passent `null` : « nicht gelesen », jamais « rien ».
+    expect(APP).toContain("conf2=null,zeitbefunde=null}){");
   });
 });

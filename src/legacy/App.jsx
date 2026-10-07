@@ -547,8 +547,6 @@ const {useState,useMemo,useRef,useEffect,useCallback}=React;
 //  remonter l'échec jusqu'à la racine : React démontait toute l'app, écran
 //  blanc, sans un mot. Il vit maintenant dans FaulerBildschirm.jsx, qui
 //  recharge une fois puis explique. Rien d'autre ne change.
-// SMART §2.4 : le volet « Verbunden » d'une Schicht, au premier clic seulement.
-const SchichtVerbunden=faul(()=>import("../modules/smart/components/SchichtVerbunden.jsx"));
 const KraftstoffBereich=faul(()=>import("../modules/kraftstoff/components/KraftstoffBereich.jsx"));
 const KraftstoffLeitstand=faul(()=>import("../modules/kraftstoff/components/KraftstoffLeitstand.jsx"));
 const DatencenterView=faul(()=>import("../modules/datencenter/components/DatencenterView.jsx"));
@@ -9824,8 +9822,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             <button type="button" className="linkbtn" aria-expanded={vbSid===D.sid}
               title={tt("Was mit dieser Schicht verbunden ist")}
               onClick={()=>setVbSid(s=>s===D.sid?null:D.sid)}>🔗 {tt("Verbunden")}</button></div>}
-          {D.sid&&vbSid===D.sid&&<SchichtVerbunden sid={D.sid} profil={drole}
-            welt={{weeks:data.weeks,stammdaten:data.stammdaten,conf,conf2,lnState,zeitbefunde,antraege,jetzt:isoDay(new Date())}}
+          {D.sid&&vbSid===D.sid&&<VerbundenPanel
+            ergebnis={verbundenFuer({art:"schicht",sid:D.sid},
+              {weeks:data.weeks,stammdaten:data.stammdaten,conf,conf2,lnState,zeitbefunde,antraege,jetzt:isoDay(new Date())},
+              {profil:drole})}
             onGehZu={oeffneZiel?(ziel)=>{setZDetail(null);setVbSid(null);oeffneZiel(ziel);}:null}/>}
           <SchichtDetail z={D.z} tag={zDetail.d}
             kasten={{name:(b.titles[zDetail.d]||b.titles.find(Boolean))||""}}
