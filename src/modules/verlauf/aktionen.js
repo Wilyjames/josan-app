@@ -396,6 +396,11 @@ export const AKTION_LABEL = {
   dokumenttypen_pruefungsscheine_zusammengefuehrt: "Prüfungsscheine zusammengeführt",
   // 07.10.2026 — le nom des Prüfungsscheine suit le sigle renommé (BE → BAE).
   dokumenttypen_sigle_nachgezogen: "Prüfungsscheine an neue Funktionskürzel angepasst",
+  // 07.10.2026 · SMART v2 lot H (clause 384 réponse 9) — le Wörterbuch de la
+  // maison : chaque geste de la porte laisse sa ligne (règle n°158).
+  woerterbuch_vorgeschlagen: "Wort für das Wörterbuch vorgeschlagen",
+  woerterbuch_angenommen: "Wort ins Wörterbuch aufgenommen",
+  woerterbuch_abgelehnt: "Wortvorschlag abgelehnt",
   // S22 (05.09.2026) — changer les paliers change QUAND la maison est
   // prévenue d'une échéance : le geste a son nom, comme la bascule Pflicht.
   dokumenttyp_warnstufen_geaendert: "Warnstufen der Dokumentart geändert",

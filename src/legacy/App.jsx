@@ -5310,8 +5310,8 @@ function Dispo(props){
         {view==="assistent"&&<div data-anker="katalog.tor"><KatalogSchirm profil={drole} onFrage={(satz)=>{setAssistentStart({text:String(satz||""),t:Date.now()});if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo({top:0,behavior:"instant"});}}/></div>}
         {view==="assistent"&&istAdmin(drole)&&<div data-anker="woerterbuch.tor"><WoerterbuchSchirm liste={smartWb.liste}
           nurLesen={false}
-          onAnnehmen={async(id)=>{const r=await smartWb.annehmen({id,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});if(r&&r.refus)props.toast&&props.toast(tt(r.refus.text||"Nicht angenommen"),"err");}}
-          onAblehnen={async(id,grund)=>{const r=await smartWb.ablehnen({id,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole,grund});if(r&&r.refus)props.toast&&props.toast(tt(r.refus.text||"Nicht abgelehnt"),"err");}}/></div>}
+          onAnnehmen={async(id)=>{const r=await smartWb.annehmen({id,rolle:drole,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});if(r&&r.refus)props.toast&&props.toast(tt(r.refus.text||"Nicht angenommen"),"err");}}
+          onAblehnen={async(id,grund)=>{const r=await smartWb.ablehnen({id,rolle:drole,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole,grund});if(r&&r.refus)props.toast&&props.toast(tt(r.refus.text||"Nicht abgelehnt"),"err");}}/></div>}
         {view==="abweichungen"&&<div data-anker="abweichungen.tor"><NkRegister drole={drole}
           person={akteurPerson(verlaufAkteur())?{name:akteurPerson(verlaufAkteur())}:null}
           schreibRechte={(data.stammdaten&&data.stammdaten.schreibrechte)||null}

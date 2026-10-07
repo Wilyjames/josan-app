@@ -1,6 +1,12 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Nur die Administration schreibt im Wörterbuch.": "Seule l'administration écrit dans le dictionnaire.",
+    "Wort für das Wörterbuch vorgeschlagen": "Mot proposé pour le dictionnaire",
+    "Wort ins Wörterbuch aufgenommen": "Mot admis au dictionnaire",
+    "Wortvorschlag abgelehnt": "Proposition de mot refusée",
+    "Vorschlagen, annehmen und ablehnen liegt bei der Administration; lesen können alle. Ein Wort bedeutet nur einen Namen, nie ein Recht oder einen Betrag.": "Proposer, accepter et refuser revient à l'administration ; tous peuvent lire. Un mot ne désigne qu'un nom, jamais un droit ni un montant.",
     "Prüfungsscheine an neue Funktionskürzel angepasst": "Certificats d'examen adaptés aux nouveaux sigles de fonction",
     "Auftrag und A-Nummer": "Commande et A-Nummer",
     "Sicherungsplan in der geforderten Form": "Plan de sécurité dans la forme requise",
@@ -12817,6 +12823,12 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Nur die Administration schreibt im Wörterbuch.": "Only the administration writes to the dictionary.",
+    "Wort für das Wörterbuch vorgeschlagen": "Word proposed for the dictionary",
+    "Wort ins Wörterbuch aufgenommen": "Word added to the dictionary",
+    "Wortvorschlag abgelehnt": "Word proposal rejected",
+    "Vorschlagen, annehmen und ablehnen liegt bei der Administration; lesen können alle. Ein Wort bedeutet nur einen Namen, nie ein Recht oder einen Betrag.": "Proposing, accepting and rejecting is up to the administration; everyone can read. A word only means a name, never a right or an amount.",
     "Prüfungsscheine an neue Funktionskürzel angepasst": "Exam certificates adapted to the new function abbreviations",
     "Auftrag und A-Nummer": "Order and A-number",
     "Sicherungsplan in der geforderten Form": "Safety plan in the required form",
@@ -25612,6 +25624,12 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Nur die Administration schreibt im Wörterbuch.": "Sözlüğe yalnızca yönetim yazar.",
+    "Wort für das Wörterbuch vorgeschlagen": "Sözlük için sözcük önerildi",
+    "Wort ins Wörterbuch aufgenommen": "Sözcük sözlüğe alındı",
+    "Wortvorschlag abgelehnt": "Sözcük önerisi reddedildi",
+    "Vorschlagen, annehmen und ablehnen liegt bei der Administration; lesen können alle. Ein Wort bedeutet nur einen Namen, nie ein Recht oder einen Betrag.": "Önermek, kabul etmek ve reddetmek yönetime aittir; herkes okuyabilir. Bir sözcük yalnızca bir adı belirtir, asla bir hakkı ya da bir tutarı.",
     "Prüfungsscheine an neue Funktionskürzel angepasst": "Sınav belgeleri yeni görev kısaltmalarına uyarlandı",
     "Auftrag und A-Nummer": "Sipariş ve A numarası",
     "Sicherungsplan in der geforderten Form": "Gerekli biçimde güvenlik planı",
@@ -38407,6 +38425,12 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Nur die Administration schreibt im Wörterbuch.": "Do słownika pisze tylko administracja.",
+    "Wort für das Wörterbuch vorgeschlagen": "Zaproponowano słowo do słownika",
+    "Wort ins Wörterbuch aufgenommen": "Słowo przyjęte do słownika",
+    "Wortvorschlag abgelehnt": "Propozycja słowa odrzucona",
+    "Vorschlagen, annehmen und ablehnen liegt bei der Administration; lesen können alle. Ein Wort bedeutet nur einen Namen, nie ein Recht oder einen Betrag.": "Proponowanie, przyjmowanie i odrzucanie należy do administracji; czytać mogą wszyscy. Słowo oznacza tylko nazwę, nigdy prawo ani kwotę.",
     "Prüfungsscheine an neue Funktionskürzel angepasst": "Świadectwa egzaminacyjne dostosowane do nowych skrótów funkcji",
     "Auftrag und A-Nummer": "Zlecenie i numer A",
     "Sicherungsplan in der geforderten Form": "Plan zabezpieczenia w wymaganej formie",
@@ -51208,6 +51232,12 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Nur die Administration schreibt im Wörterbuch.": "Doar administrația scrie în dicționar.",
+    "Wort für das Wörterbuch vorgeschlagen": "Cuvânt propus pentru dicționar",
+    "Wort ins Wörterbuch aufgenommen": "Cuvânt admis în dicționar",
+    "Wortvorschlag abgelehnt": "Propunere de cuvânt respinsă",
+    "Vorschlagen, annehmen und ablehnen liegt bei der Administration; lesen können alle. Ein Wort bedeutet nur einen Namen, nie ein Recht oder einen Betrag.": "Propunerea, acceptarea și respingerea revin administrației; toți pot citi. Un cuvânt înseamnă doar un nume, niciodată un drept sau o sumă.",
     "Prüfungsscheine an neue Funktionskürzel angepasst": "Certificatele de examen adaptate la noile abrevieri de funcții",
     "Auftrag und A-Nummer": "Comandă și număr A",
     "Sicherungsplan in der geforderten Form": "Plan de siguranță în forma cerută",

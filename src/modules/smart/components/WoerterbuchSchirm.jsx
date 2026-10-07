@@ -46,7 +46,7 @@ export default function WoerterbuchSchirm({ liste = null, onAnnehmen = null, onA
   return (
     <section className="wb card" data-anker="woerterbuch">
       <h3 className="wb-t">{tt("Wörterbuch der Firma")}</h3>
-      <p className="wb-hinweis">{tt("Vorschläge kommen von allen; angenommen wird ein Wort von der Administration. Ein Wort bedeutet nur einen Namen, nie ein Recht oder einen Betrag.")}</p>
+      <p className="wb-hinweis">{tt("Vorschlagen, annehmen und ablehnen liegt bei der Administration; lesen können alle. Ein Wort bedeutet nur einen Namen, nie ein Recht oder einen Betrag.")}</p>
 
       <div className="wb-block" data-anker="woerterbuch-offen">
         <h4 className="wb-h">{tt("Vorschläge")} <span className="wb-zahl">{lage.offen.length}</span></h4>
