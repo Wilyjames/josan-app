@@ -48,6 +48,8 @@ import { darfSchreiben as darfBereich } from "../../../lib/roles.js";
 import { phaseCOeffnen, PHASEC_SCHIRME } from "../../../lib/phasec.js";
 import { schreibFehlerText } from "../../../lib/storage.js";
 import LnwVorbereitung from "./LnwVorbereitung.jsx";
+// 07.10.2026 · Wortlaut 410 ① : la date de chaque Schicht, lue telle quelle.
+import { schichtInhalt, schichtHatInhalt } from "../../../lib/planStand.js";
 // 01.10.2026 — la commande du Nachweis se lit dans le plan du Kasten.
 import { materialAusPlan, nachweisMaterial, KOPF_FELDER } from "../../../lib/nachweis.js";
 // 01.10.2026 · S6 — l'Erfahrungsgedächtnis dans la préparation (concept
@@ -177,7 +179,7 @@ export default function LnwTab({
   //  n'est pas lue — `{}` dirait « lu, et rien dedans ».
   // ------------------------------------------------------------
   const ausDemPlan = useMemo(() => {
-    if (!gruppe) return { material: null, sakraProTag: null, gemeldetProTag: null, bemerkungProTag: null, kopfKasten: null };
+    if (!gruppe) return { material: null, sakraProTag: null, gemeldetProTag: null, bemerkungProTag: null, kopfKasten: null, planStaende: null };
     // 01.10.2026 · Wilfrid : le matériel se planifie UNE fois, au Kasten. Les
     // jours de la grappe donnent la commande (`materialAusPlan`), puis chaque
     // Kasten ajoute ce qui avait été saisi au Schicht-Detail avant ce jour et
@@ -187,6 +189,10 @@ export default function LnwTab({
     const sakraProTag = {};
     const gemeldetProTag = {};
     const bemerkungProTag = {};
+    // Wortlaut 410 ① : la date du dernier changement de CHAQUE case de la
+    // grappe, même vide (vider une Schicht est un changement du plan). Elle
+    // est lue, jamais calculée ici : `lnwStand.js` tranche.
+    const planStaende = [];
     for (const { kasten, week: w } of gruppenKaesten(weeks, gruppe)) {
       const b = w && Array.isArray(w.blocks) ? w.blocks[Number(kasten.bi)] : null;
       if (!b) continue;
@@ -195,6 +201,12 @@ export default function LnwTab({
       for (let d = 0; d < tage.length; d += 1) {
         const iso = isoDay(dayDate(w.monday, d));
         if (iso) planTage.push({ datum: iso, mat: (Array.isArray(b.mat) ? b.mat : []).filter((m) => Number(m && m.tag != null ? m.tag : 0) === d) });
+        if (iso && tage[d]) {
+          planStaende.push({
+            sid: tage[d].sid || null, datum: iso, stand: tage[d].stand || null,
+            inhalt: schichtHatInhalt(schichtInhalt(b, d)),
+          });
+        }
       }
       for (let d = 0; d < tage.length; d += 1) {
         const lnw = tage[d] && tage[d].z && tage[d].z.lnw ? tage[d].z.lnw : null;
@@ -229,7 +241,7 @@ export default function LnwTab({
       if (!k) continue;
       for (const f of KOPF_FELDER) if (f !== "anr" && !kopfKasten[f] && clean(k[f])) kopfKasten[f] = clean(k[f]);
     }
-    return { material, sakraProTag, gemeldetProTag, bemerkungProTag, kopfKasten };
+    return { material, sakraProTag, gemeldetProTag, bemerkungProTag, kopfKasten, planStaende };
   }, [weeks, gruppe]);
 
   // La table des Personalnummern, par NOM, depuis les Stammdaten — la seule
@@ -458,6 +470,7 @@ export default function LnwTab({
           sakraProTag={ausDemPlan.sakraProTag}
           gemeldetProTag={ausDemPlan.gemeldetProTag}
           bemerkungProTag={ausDemPlan.bemerkungProTag}
+          planStaende={ausDemPlan.planStaende}
           onEntwurfAnlegen={darfSchreiben ? entwurfAnlegen : undefined}
           /* L'envoi suit SON droit, pas celui d'écrire (Wortlaut 251). */
           onSenden={kannSenden ? sendenGeste : undefined}
