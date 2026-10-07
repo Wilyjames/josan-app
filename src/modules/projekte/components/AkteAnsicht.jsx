@@ -78,6 +78,10 @@ import VerbundenPanel from "../../smart/components/VerbundenPanel.jsx";
 // 02.10.2026 · SMART v1 §6 — la fin de chantier, par la même porte que l absence.
 import ErsatzKetteHost from "../../ketten/components/ErsatzKetteHost.jsx";
 import { KETTE_BAUSTELLENENDE } from "../../../lib/ketten/baustellenende.js";
+import AufgabenKetteBlock from "../../ketten/components/AufgabenKetteBlock.jsx";
+import { KETTE_NEUER_AUFTRAG, neuerAuftragAusVarianten } from "../../../lib/ketten/neuerAuftrag.js";
+import { KETTE_AUDIT_PROBE, auditProbeLage } from "../../../lib/ketten/auditProbe.js";
+import { unterkunftEntscheidungRegelnRepository } from "../../unterkunft/repository.js";
 import { DECKUNG_SATZ } from "../../../lib/dokument/deckung.js";
 import { nachweisPaketHerunterladen, nachweisPaketPdfHerunterladen } from "../../../lib/dokument/geraet.js";
 // S1 — le registre des obligations et la couverture, purs, écrits pour être
@@ -323,6 +327,17 @@ export default function AkteAnsicht({
   const verbunden = useMemo(
     () => verbundenFuer({ art: "baustelle", name: clean(kasten && kasten.title) }, verbundenWelt),
     [kasten, verbundenWelt]);
+
+  // LE NOUVEAU CHANTIER (clause 385, chaîne « neuer Auftrag ») : ce que la
+  // chaîne sait avant le oui vient de la variante RANGÉE au projet, jamais
+  // d'une seconde simulation. Projets ou règles non lus : « nicht gelesen ».
+  const ukRegelnQ = useQuery({ queryKey: ["unterkunft", "entscheidung-regeln"],
+    queryFn: () => unterkunftEntscheidungRegelnRepository.lesen() });
+  const neuerAuftrag = useMemo(() => neuerAuftragAusVarianten({
+    projekte: projekteQ.data === undefined ? null : (projekteQ.data || []),
+    anrs: (kasten && kasten.anrs) || [],
+    regeln: ukRegelnQ.isSuccess ? ukRegelnQ.data : null, regelnGelesen: ukRegelnQ.isSuccess,
+  }), [projekteQ.data, kasten, ukRegelnQ.isSuccess, ukRegelnQ.data]);
   // LA PÉRIODE PART EN JOURS ISO, PAS EN OBJETS DATE. `postfachDerGruppe` rend
   // `zeitraum` en objets `Date` (c'est ce dont l'affichage a besoin) ; la probe
   // et le manifeste, eux, COMPARENT des jours (`"2026-09-21" <= …`) et ÉCRIVENT
@@ -749,6 +764,16 @@ export default function AkteAnsicht({
             </>
           )}
 
+        {/* 07.10.2026 · clause 385 — L'AUDIT-PROBE EN CHAÎNE, à côté de la
+            probe dont elle part (la QM-Übersicht n'a pas d'Akte à viser : la
+            chaîne exige son objet). Sans probe tirée, la lecture dit « nicht
+            gemessen » ; chaque étape attend SON oui. */}
+        <div data-anker="akte.audit-kette">
+          <AufgabenKetteBlock code={KETTE_AUDIT_PROBE}
+            kontext={{ akte: nummer || baustelleKey || "", baustelle: clean(kasten && kasten.title) }}
+            lage={auditProbeLage({ probe })} />
+        </div>
+
         {/* LE PAQUET PRÉPARÉ. Il dit son périmètre, son nombre de pièces et
             SES LACUNES — et il porte la phrase que l'écran ne doit jamais
             contredire. */}
@@ -801,6 +826,20 @@ export default function AkteAnsicht({
           <ErsatzKetteHost ketteCode={KETTE_BAUSTELLENENDE} titel="Abschluss der Baustelle vorbereiten"
             kontext={{ baustelleKey, baustelle: clean(kasten && kasten.title) }}
             onSchliessen={() => setEndeOffen(false)} />)}
+      </section>
+
+      {/* ============================================================
+          LE NOUVEAU CHANTIER — clause 385, chaîne « neuer Auftrag ». Le
+          bouton n'écrit rien : il montre ce que la chaîne sait (Machbarkeit
+          rangée, logement selon la règle de l'Unterkunft), PUIS les étapes ;
+          rien ne part avant le oui de chaque étape.
+          ============================================================ */}
+      <section className="akt-sek" data-anker="akte.neuer-auftrag-schirm">
+        <h4 className="akt-h4">{tt("Neue Baustelle aus dem Auftrag")}</h4>
+        <AufgabenKetteBlock code={KETTE_NEUER_AUFTRAG}
+          kontext={{ anr: ((kasten && kasten.anrs) || [])[0] || "", baustelle: clean(kasten && kasten.title),
+            projekt: (neuerAuftrag.projekt && neuerAuftrag.projekt.id) || "" }}
+          lage={neuerAuftrag.lage} />
       </section>
 
       {/* LES GESTES. Chacun dit POURQUOI quand il refuse — un bouton muet
