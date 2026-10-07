@@ -574,6 +574,8 @@ schirme.push({
     "sakra-mappe-kontakte-leer", "sakra-mappe-hinweis", "sakra-mappe-hinweise-leer",
     "sakra-mappe-eigentum-feld", "sakra-mappe-einweisung-stand",
     "sakra-mappe-einweisung-leer", "sakra-mappe-checkliste-punkt",
+    // 07.10.2026 — la Checkliste lue dans son document : vide, complète, ouverte.
+    "sakra-mappe-checkliste-leer", "sakra-mappe-checkliste-vollstaendig", "sakra-mappe-checkliste-oeffnen",
     "sakra-mappe-nachweis-stand", "sakra-mappe-nachweis-oeffnen",
     // 30.09.2026 · M1 (Wortlaut 260, 263 ④⑤) — LA SECTION « DOKUMENTE ».
     // La SA, la Sakra ouvre depuis sa Mappe le document qui la concerne et
@@ -588,6 +590,9 @@ schirme.push({
     // la Mappe, et ouvre le même écran de document.
     "sakra-mappe-zur-unterschrift", "sakra-mappe-zu-anzahl",
     "sakra-mappe-zu-dokument", "sakra-mappe-zu-oeffnen",
+    // 07.10.2026 — ce que la ligne attend : sa zone attend des indications
+    // (nommées), ou le document vient pour information seulement.
+    "sakra-mappe-zu-wartet", "sakra-mappe-zu-kenntnis",
     "sakra-mappe-material-erwartet", "sakra-mappe-material-beimir",
     "sakra-mappe-material-oeffnen", "sakra-mappe-chat-oeffnen",
     "sakra-mappe-stumm-zeile",

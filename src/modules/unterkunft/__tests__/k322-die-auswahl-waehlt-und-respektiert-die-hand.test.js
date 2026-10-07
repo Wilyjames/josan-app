@@ -361,7 +361,12 @@ describe("Une liste qui contient tout le monde ne protège personne", () => {
     // si l'ancre disparaît, le cas le dit au lieu de passer à vide.
     const src = readFileSync(new URL("../pruefung.js", import.meta.url), "utf8");
     const lignes = src.split("\n");
-    const i = lignes.findIndex((l) => l.includes("const objekt ="));
+    // 07.10.2026 — les raisons sont réglables (`auswahlGruende`) : les faits
+    // mesurés vivent dans `roh`, juste avant `objekt`, qui les combine aux
+    // réglages. La tranche commence donc à `roh` quand il existe ; les mêmes
+    // exigences s'appliquent à toute l'expression.
+    const iRoh = lignes.findIndex((l) => l.includes("const roh = {"));
+    const i = iRoh > -1 ? iRoh : lignes.findIndex((l) => l.includes("const objekt ="));
     expect(i, "l'expression de la garde est introuvable : ce cas ne mesure plus rien")
       .toBeGreaterThan(-1);
     const j = lignes.findIndex((l, n) => n > i && l.includes("if (!objekt)"));

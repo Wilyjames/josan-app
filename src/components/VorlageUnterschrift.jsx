@@ -61,13 +61,20 @@ export default function VorlageUnterschrift({
     <div className="vu" data-anker="vorlage-unterschrift">
       {seite && p &&
         <figure className="vu-blatt" data-anker="vorlage-unterschrift-blatt">
-          <img src={seite.bild} alt={tt("Formular im Original")} className="vu-seite" />
-          <div className={"vu-feld" + (bild ? " vu-feld-voll" : "")} style={boxStyle}
-            data-anker="vorlage-unterschrift-feld" aria-hidden="true">
-            {/* Vide, la case se montre par son contour qui pulse : un texte
-                écrit dans 23 points serait illisible sur un téléphone. La
-                légende sous la feuille dit laquelle c'est. */}
-            {bild ? <img src={bild} alt="" className="vu-strich" /> : null}
+          {/* 07.10.2026 — LA CASE SE MESURE SUR LA FEUILLE SEULE. Posée dans la
+              figure, ses pourcentages se lisaient sur la figure ENTIÈRE,
+              légende comprise : la case glissait sous la ligne
+              « Unterschrift » (Checkliste : 88,3 % mesurés pour 86,1 %). La
+              feuille et sa case ont donc leur cadre, de la taille de l'image. */}
+          <div className="vu-flaeche" data-anker="vorlage-unterschrift-flaeche">
+            <img src={seite.bild} alt={tt("Formular im Original")} className="vu-seite" />
+            <div className={"vu-feld" + (bild ? " vu-feld-voll" : "")} style={boxStyle}
+              data-anker="vorlage-unterschrift-feld" aria-hidden="true">
+              {/* Vide, la case se montre par son contour qui pulse : un texte
+                  écrit dans 23 points serait illisible sur un téléphone. La
+                  légende sous la feuille dit laquelle c'est. */}
+              {bild ? <img src={bild} alt="" className="vu-strich" /> : null}
+            </div>
           </div>
           {label ? <figcaption className="vu-legende">{"⬆ "}{tt(label)}</figcaption> : null}
         </figure>}

@@ -43,7 +43,8 @@ import { dayDate, isoDay, heuteIso } from "../../lib/dates.js";
 import { naehe } from "../../lib/geo.js";
 import { niemandVorOrt, ruheVerstoesse } from "../../lib/woche.js";
 import { bettFuerBaustelle, kapazitaetsBilanz, unterkunftStatus } from "./logic.js";
-import { istNachtschicht, tageZwischen, entscheidungFuerMitarbeiter } from "./entscheidung.js";
+import { istNachtschicht, tageZwischen, entscheidungFuerMitarbeiter,
+  AUSWAHL_GRUENDE, auswahlGruendeVon, nieKandidatVon } from "./entscheidung.js";
 import { tankProTagAusVerlauf, kmEinfachAusAnfragen, tagesKosten, planSignal } from "./tankgeld.js";
 import { verbundSignal } from "./verbund.js";
 import { rolleAufTagen } from "../fahrgemeinschaft/logic.js";
@@ -138,16 +139,23 @@ export function faelleAusPlan({
   // LES CANDIDATS À LA MAIN. Un candidat qui recouvre un cas du plan (même
   // homme, même Baustelle) ne crée pas un second dossier : il MARQUE le
   // premier. Sinon il devient un cas à part entière, sur ses jours.
+  // 07.10.2026 — la liste des entrées se forme UNE fois, au lieu d'être
+  // recopiée pour chaque candidat (un tour par candidat sur tout le plan), et
+  // une entrée ajoutée ici y entre aussitôt : un second candidat sur le même
+  // couple la retrouve, comme avant.
+  const eintraege = [...je.entries()].map(([kk, e]) => {
+    const [bs, nm] = kk.split("\u0000");
+    return { bs, nm, e };
+  });
   for (const k of kandidaten || []) {
     if (!k) continue;
     const schluessel = `${k.baustelle}\u0000${k.mitarbeiterName}`;
-    const da = [...je.entries()].find(([kk]) => {
-      const [bs, nm] = kk.split("\u0000");
-      return gleicherName(bs, k.baustelle) && gleicherName(nm, k.mitarbeiterName);
-    });
-    if (da) { da[1].manuell = k; continue; }
-    je.set(schluessel, { baustelle: k.baustelle, name: k.mitarbeiterName,
-      tage: new Set(tageZwischen(k.von, k.bis)), nacht: null, manuell: k });
+    const da = eintraege.find((x) => gleicherName(x.bs, k.baustelle) && gleicherName(x.nm, k.mitarbeiterName));
+    if (da) { da.e.manuell = k; continue; }
+    const neu = { baustelle: k.baustelle, name: k.mitarbeiterName,
+      tage: new Set(tageZwischen(k.von, k.bis)), nacht: null, manuell: k };
+    je.set(schluessel, neu);
+    eintraege.push({ bs: k.baustelle, nm: k.mitarbeiterName, e: neu });
   }
 
   const freie = freiePlaetze(Array.isArray(unterkuenfte) ? unterkuenfte : null, zuordnungen, augenblick);
@@ -324,6 +332,9 @@ export const UEBERGANGEN_TEXT = Object.freeze({
   // dossier par dossier.
   nicht_beurteilbar: "nicht beurteilbar — Angaben fehlen",
   kein_objekt: "keine Grundlage für eine Unterkunft",
+  // 07.10.2026 — les deux causes que posent les réglages de la sélection.
+  ausgeschlossen: "von der automatischen Auswahl ausgeschlossen (Parameter)",
+  kriterium_aus: "nur durch einen abgeschalteten Auswahlgrund begründet (Parameter)",
 });
 
 /** Une distance RELEVÉE, par l'une des trois voies que la maison mesure : la
@@ -434,8 +445,28 @@ export function motivText(motiv) {
  *  `motiv`). `kandidaten` : ce que le magasin porte déjà, retirés compris.
  *  `praemissen` : ce que le tour a pu lire.
  */
-export function kandidatenAuswahl({ faelle = [], kandidaten = [], praemissen = null } = {}) {
+/** LA PÉRIODE SE LIT SUR LE DOSSIER JUGÉ, pas sur le cas d'entrée.
+ *  Pris par son propre banc : `entscheidungKern` transforme `tage` en
+ *  `tageInFolge: {von, bis, laenge}`, et un premier jet lisait `f.tage`,
+ *  absent du dossier jugé : aucune période, donc aucun candidat. Rend aussi
+ *  le nom et la Baustelle, pour que la clé se forme comme celle du candidat. */
+function periodeVon(f) {
+  const folge = f.tageInFolge && typeof f.tageInFolge === "object" ? f.tageInFolge : null;
+  const tage = Array.isArray(f.tage) ? f.tage : [];
+  const von = clean(folge && folge.von) || clean(f.von) || tage[0] || "";
+  const bis = clean(folge && folge.bis) || clean(f.bis) || tage[tage.length - 1] || von;
+  return { mitarbeiterName: clean(f.mitarbeiterName), baustelle: clean(f.baustelle), von, bis };
+}
+
+export function kandidatenAuswahl({ faelle = [], kandidaten = [], praemissen = null, regeln = null } = {}) {
   const prem = praemissen || { tragfaehig: true };
+  // 07.10.2026 — LES RÉGLAGES DE LA SÉLECTION (entscheidung.js). Leurs
+  // défauts rendent la sélection d'avant au cas près.
+  const G = auswahlGruendeVon(regeln);
+  const nie = new Set(nieKandidatVon(regeln).map((n) => namensSchluessel(n)));
+  // Ce que les réglages ont écarté : un candidat automatique dont le cas
+  // existe toujours ne se retire pas « parce qu'il n'est plus au plan ».
+  const durchRegel = new Set();
   // ④ Un tour qui n'a pas lu le plan ne conclut rien, et surtout n'efface rien.
   if (!prem.tragfaehig)
     return { anlegen: [], entfernen: [], uebergangen: [], bericht: [], grund: "nicht gelesen" };
@@ -461,6 +492,14 @@ export function kandidatenAuswahl({ faelle = [], kandidaten = [], praemissen = n
     // rendu laissait donc croire qu'il n'y avait rien à faire, quand il y
     // avait treize distances à relever. L'orientation reste la décision de
     // la règle, et le tour ne la discute pas : il en rend compte.
+    // 07.10.2026 — UNE PERSONNE QUE LA MAISON A EXCLUE ne s'inscrit pas, et
+    // le compte rendu la nomme. La main garde le droit de l'inscrire.
+    if (nie.has(namensSchluessel(f.mitarbeiterName))) {
+      uebergangen.push({ mitarbeiterName: clean(f.mitarbeiterName),
+        baustelle: clean(f.baustelle), grund: "ausgeschlossen" });
+      durchRegel.add(kandidatSchluessel(periodeVon(f)));
+      continue;
+    }
     if (f.orientierung === "angaben_fehlen") {
       uebergangen.push({ mitarbeiterName: clean(f.mitarbeiterName),
         baustelle: clean(f.baustelle), grund: "nicht_beurteilbar" });
@@ -518,31 +557,32 @@ export function kandidatenAuswahl({ faelle = [], kandidaten = [], praemissen = n
     //  reprendre, et le compte rendu le dit avec ces mots.
     const familien = Array.isArray(f.signalFamilien) ? f.signalFamilien : [];
     const nah = clean(f.plzStufe) === "nah";
-    const objekt = f.stand === "kandidat"
-      || familien.includes("kosten")
-      || streckeGemessen(f)
-      || (ruheVerstossGemessen(f) && !nah)
-      || (clean(f.plzStufe) && !nah);
+    // Les cinq raisons, chacune derrière son réglage (07.10.2026). Tous
+    // allumés, c'est mot pour mot la garde d'avant.
+    const roh = {
+      entfernung: f.stand === "kandidat",
+      kosten: familien.includes("kosten"),
+      strecke: streckeGemessen(f),
+      ruhezeit: ruheVerstossGemessen(f) && !nah,
+      schaetzung: !!clean(f.plzStufe) && !nah,
+    };
+    const objekt = AUSWAHL_GRUENDE.some((g) => G[g] && roh[g]);
     if (!objekt) {
       // ELLE NE PASSE PAS EN SILENCE. Un tour qui écarte sans le dire rend
       // le manque invisible : personne ne saurait qu'il faut compléter une
       // fiche ou un carnet d'adresses pour que l'examen devienne possible.
+      // Et quand c'est un RÉGLAGE qui a écarté le cas, la cause est le
+      // réglage : accuser un domicile inconnu ferait chercher au mauvais
+      // endroit.
+      const durchAus = AUSWAHL_GRUENDE.some((g) => roh[g]);
       uebergangen.push({
         mitarbeiterName: clean(f.mitarbeiterName), baustelle: clean(f.baustelle),
-        grund: uebergangenGrund(f),
+        grund: durchAus ? "kriterium_aus" : uebergangenGrund(f),
       });
+      if (durchAus) durchRegel.add(kandidatSchluessel(periodeVon(f)));
       continue;
     }
-    // LA PÉRIODE SE LIT SUR LE DOSSIER JUGÉ, pas sur le cas d entree.
-    // Pris par son propre banc : `entscheidungKern` transforme `tage` en
-    // `tageInFolge: {von, bis, laenge}`, et mon premier jet lisait `f.tage`,
-    // absent du dossier juge. Resultat : aucune periode, donc aucun candidat,
-    // alors que l orientation disait bien " Unterkunft prufen ". Troisieme fois
-    // aujourd hui que j ecris contre une forme supposee au lieu de la lire.
-    const folge = f.tageInFolge && typeof f.tageInFolge === "object" ? f.tageInFolge : null;
-    const tage = Array.isArray(f.tage) ? f.tage : [];
-    const von = clean(folge && folge.von) || clean(f.von) || tage[0] || "";
-    const bis = clean(folge && folge.bis) || clean(f.bis) || tage[tage.length - 1] || von;
+    const { von, bis } = periodeVon(f);
     if (!von) continue;
     const neu = {
       mitarbeiterId: clean(f.mitarbeiterId) || "",
@@ -581,8 +621,9 @@ export function kandidatenAuswahl({ faelle = [], kandidaten = [], praemissen = n
     if (k.entfernt) continue;
     if (clean(k.quelle) !== "automatisch") continue;
     if (gewaehlt.has(s)) continue;
-    entfernen.push({ id: k.id,
-      grund: "Nicht mehr im Plan: der Einsatz ist weg, verschoben oder braucht kein Bett mehr." });
+    entfernen.push({ id: k.id, grund: durchRegel.has(s)
+      ? "Durch die Auswahlparameter nicht mehr ausgewählt: der Einsatz steht weiter im Plan."
+      : "Nicht mehr im Plan: der Einsatz ist weg, verschoben oder braucht kein Bett mehr." });
   }
 
   // LE COMPTE RENDU : combien par cause, et les noms. Un nombre seul ferait
@@ -698,7 +739,7 @@ export function pruefungLauf({ regeln = null, kandidaten = [], jetztIso = null, 
       erholung: f.erholung || { gemessen: false, anzahl: 0, kleinsteStunden: null },
       signalFamilien: (d.signal && d.signal.familien) || [] };
   });
-  const auswahl = kandidatenAuswahl({ faelle, kandidaten, praemissen });
+  const auswahl = kandidatenAuswahl({ faelle, kandidaten, praemissen, regeln });
   return { am: clean(jetztIso) || new Date().toISOString(), praemissen, faelle, ...auswahl };
 }
 

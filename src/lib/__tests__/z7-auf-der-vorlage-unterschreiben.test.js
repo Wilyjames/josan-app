@@ -122,6 +122,40 @@ describe("Z7 · la case sur la feuille", () => {
     }
   });
 
+  it("⑮ la case se mesure sur la feuille seule, jamais sur la figure et sa légende", () => {
+    // 07.10.2026 — mesuré à l'écran : posée dans la figure, la case lisait ses
+    // pourcentages sur la figure ENTIÈRE, légende comprise, et glissait sous la
+    // ligne « Unterschrift » (Checkliste : 88,3 % pour 86,1 %). Le style seul
+    // était juste ; c'est le cadre qui était faux.
+    const src = lies("../../components/VorlageUnterschrift.jsx");
+    const flaeche = src.indexOf('className="vu-flaeche"');
+    const feld = src.indexOf('"vu-feld"');
+    const legende = src.indexOf('className="vu-legende"');
+    expect(flaeche, "la feuille a son cadre").toBeGreaterThan(-1);
+    expect(feld, "la case est DANS le cadre de la feuille").toBeGreaterThan(flaeche);
+    // TÉMOIN : le cadre se ferme avant la légende, sinon elle y rentrerait.
+    const fermeture = src.lastIndexOf("</div>", legende);
+    expect(fermeture, "le cadre se ferme avant la légende").toBeGreaterThan(feld);
+    const css = lies("../../styles.js");
+    expect(css, "le cadre est le repère de la case").toMatch(/\.vu-flaeche\{position:relative/);
+  });
+
+  it("⑯ libérer, envoyer, corriger : aucune poubelle rouge sur une question qui ne détruit rien", () => {
+    // 07.10.2026 — la boîte est « dangereuse » par défaut et affichait 🗑 sur
+    // « Zur Unterschrift freigeben ». Seul l'archivage garde l'alerte.
+    const src = lies("../../modules/dateien/components/DokumentAnsicht.jsx");
+    for (const t of ['tt("Zur Unterschrift freigeben")', 'tt("Angaben stimmen nicht")',
+      'tt("In der App senden")', "frageTitel", 'tt("Neue Version anlegen")']) {
+      const i = src.indexOf("titel: " + t);
+      expect(i, t).toBeGreaterThan(-1);
+      expect(src.slice(src.lastIndexOf("await frage({", i), i), t).toMatch(/gefahr: false/);
+    }
+    const arch = src.indexOf('titel: tt("Leistungsnachweis archivieren?")');
+    expect(src.slice(src.lastIndexOf("await frage({", arch), arch), "l'archivage garde l'alerte").toMatch(/gefahr: true/);
+    // Et le nombre décide du mot : « 1 Person », pas « 1 Personen ».
+    expect(src).toMatch(/anzahl === 1 \? "Person" : "Personen"/);
+  });
+
   it("⑥ bis — la Sakra aussi : l'écran de document signe sur la feuille", () => {
     // 06.10.2026 : seul le mode client du Bauüberwacher avait la feuille ; la
     // Sakra signait encore sa zone dans un pad sans feuille.

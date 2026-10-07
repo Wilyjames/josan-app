@@ -73,7 +73,7 @@ import { nachweisPaketVorbereiten } from "../../datencenter/nachweisPaketVorbere
 import ErsatzKetteHost from "../../ketten/components/ErsatzKetteHost.jsx";
 import { KETTE_BAUSTELLENENDE } from "../../../lib/ketten/baustellenende.js";
 import { DECKUNG_SATZ } from "../../../lib/dokument/deckung.js";
-import { nachweisPaketHerunterladen } from "../../../lib/dokument/geraet.js";
+import { nachweisPaketHerunterladen, nachweisPaketPdfHerunterladen } from "../../../lib/dokument/geraet.js";
 // S1 — le registre des obligations et la couverture, purs, écrits pour être
 // appelés d'ici sans monter un DOM (lib/pflichten/index.js).
 import {
@@ -408,7 +408,34 @@ export default function AkteAnsicht({
       const m = r.manifest;
       setPaketDeckung(r.deckung || null);
       setPaket(m);
+      // ============================================================
+      //  07.10.2026 · K3 — LES DEUX PIÈCES DESCENDENT ENSEMBLE.
+      //  (Concept DB, phase G : « R16, le Nachweis-Paket PDF par Baustelle,
+      //  première forme ».)
+      //
+      //  Jusqu'ici ce geste ne rendait que le manifeste JSON. Il se VÉRIFIE —
+      //  la somme se recalcule sur lui — mais il ne se LIT pas : l'auditeur ou
+      //  le donneur d'ordre à qui le paquet est destiné ne peut ni le
+      //  parcourir, ni le classer, ni l'annexer à un dossier, ni en citer une
+      //  ligne. Le travail de K0 à K2 était fait et restait illisible.
+      //
+      //  Le PDF part DONC AVEC, et non À LA PLACE : les deux portent le même
+      //  nom à l'extension près, et le PDF dit lui-même que la vérification se
+      //  fait sur le JSON qui l'accompagne.
+      //
+      //  L'ORDRE COMPTE. Le JSON descend d'abord : c'est la pièce qui prouve.
+      //  Si la composition du PDF échoue (jsPDF absent d'un navigateur ancien,
+      //  mémoire courte sur un paquet de plusieurs centaines de pièces), le
+      //  paquet vérifiable est DÉJÀ sur le disque, et l'écran nomme ce qui a
+      //  manqué au lieu de laisser croire que rien n'est sorti.
+      // ============================================================
       await nachweisPaketHerunterladen(m);
+      try {
+        await nachweisPaketPdfHerunterladen(m, { erstelltVon: m.erstelltVon || null });
+      } catch (e) {
+        setFehler(tt("Das Manifest ist gespeichert; die PDF-Fassung konnte nicht erzeugt werden.")
+          + (e && e.message ? ` (${e.message})` : ""));
+      }
     } catch (e) {
       setFehler(tt(e && e.message ? e.message : "Das Nachweis-Paket konnte nicht vorbereitet werden."));
     } finally { setLaeuft(""); }
@@ -618,7 +645,11 @@ export default function AkteAnsicht({
             onClick={paketVorbereiten} disabled={laeuft === "paket"}
             title={laeuft === "paket"
               ? tt("Wird vorbereitet …")
-              : tt("Die verfügbaren Nachweise dieser Akte mit ihren Prüfsummen und einem Mängelverzeichnis zusammenstellen")}
+              /* K3 : le bouton DIT ce qui tombe sur le disque. Il en sort deux
+                 pièces, et elles n'ont pas le même office : le PDF se lit et
+                 se classe, le JSON se recalcule. Promettre « un paquet » sans
+                 nommer les deux laisserait croire qu'on en a perdu une. */
+              : tt("Die verfügbaren Nachweise dieser Akte mit ihren Prüfsummen und einem Mängelverzeichnis zusammenstellen — als PDF zum Lesen und als Manifest (JSON) zum Nachrechnen")}
           >{tt("Nachweis-Paket vorbereiten")}</button>
         </div>
 
