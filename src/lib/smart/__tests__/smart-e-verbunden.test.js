@@ -245,8 +245,12 @@ describe("SMART · E1 · les six sources branchées", () => {
     const g = nachTitel(verbundenFuer(PERSON, {}))["Lohn des Monats"];
     expect(g.gelesen).toBe(false);
     expect(g.grund).toBe("quelle_fehlt");
-    // Avec un résultat de paie vide, le groupe se lit — et ne trouve rien.
-    const mit = nachTitel(verbundenFuer(PERSON, { lohnRes: { rows: [] } }))["Lohn des Monats"];
+    // Le résultat de paie SEUL ne suffit pas : sans les retenues carburant,
+    // un « rien » serait inventé (audit-gesten ③, 07.10).
+    const ohne = nachTitel(verbundenFuer(PERSON, { lohnRes: { rows: [] } }))["Lohn des Monats"];
+    expect(ohne.gelesen).toBe(false);
+    // Avec un résultat de paie vide et des retenues lues, le groupe se lit — et ne trouve rien.
+    const mit = nachTitel(verbundenFuer(PERSON, { lohnRes: { rows: [] }, kraftstoffAbzuege: [] }))["Lohn des Monats"];
     expect(mit.gelesen).toBe(true);
     expect(mit.eintraege).toEqual([]);
   });

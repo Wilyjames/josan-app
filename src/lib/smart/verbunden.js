@@ -388,10 +388,15 @@ function bestaetigungDerSchicht(welt, sid) {
 // ------------------------------------------------------------
 function lohnDerPerson(welt, name) {
   if (!hat(welt, "lohnRes")) return ungelesen("Lohn des Monats", "radar", "quelle_fehlt");
+  // 07.10.2026 (audit-gesten ③) : les retenues carburant ne se replient plus
+  // sur `[]`. Aucun hôte ne les met encore dans le monde, et le repli disait
+  // « aucune retenue » sur un homme dont on n'avait pas lu les retenues : le
+  // garde-fou qui cache le manque. Sans elles, le groupe dit qu'il n'a pas lu.
+  if (!hat(welt, "kraftstoffAbzuege")) return ungelesen("Lohn des Monats", "radar", "quelle_fehlt");
   const zeilen = lohnZeilenAus({
     res: welt.lohnRes,
     vorschuesse: welt.vorschuesse || [],
-    kraftstoff: welt.kraftstoffAbzuege || [],
+    kraftstoff: welt.kraftstoffAbzuege,
     statusMap: welt.statusMap || null,
     sd: welt.stammdaten || null,
   });
