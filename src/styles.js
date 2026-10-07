@@ -17823,7 +17823,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 }
 .ds-stand {
   flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 4px;
-  font-size: var(--t-mikro); color: var(--tx-muted); white-space: nowrap;
+  font-size: var(--t-klein); color: var(--tx-muted); white-space: nowrap;
 }
 .ds-stand b { font-size: var(--t-text); color: var(--tinte); font-variant-numeric: tabular-nums; }
 .ds-stand-balken {
