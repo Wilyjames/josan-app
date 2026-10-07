@@ -52,6 +52,8 @@ describe("Q25 — le poste ouvert n'hérite plus d'une fonction", () => {
   });
 
   it("⑤ et la carte du mosaïque affiche « — » plutôt qu'un vide muet", () => {
-    expect(APP).toMatch(/\{t\.fn\|\|"—"\}/);
+    // Wortlaut 411/412 : la carte raffinee retire le numero du sigle, et
+    // garde « — » quand la fonction manque.
+    expect(APP).toMatch(/\{t\.fn\|\|"—"\}|\{t\.fn\?t\.fn\.replace\([^)]*\):"—"\}/);
   });
 });

@@ -6023,7 +6023,7 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
             <b className="wm-zl-name">{L.titel||tt("(ohne Namen)")}</b>
             {(L.kunde||L.anr)&&<span className="wm-zl-meta">{[L.kunde,L.anr].filter(Boolean).join(" · ")}</span>}
           </div>
-          {alleTage.length>1&&<span className="wm-band-tag">{tt(DAYS_S[sp.von])}–{tt(DAYS_S[sp.bis])}{sp.durchgehend?" · "+tt("durchgehend"):""}</span>}
+          {alleTage.length>1&&<span className="wm-band-tag wm-span">{tt(DAYS_S[sp.von])}–{tt(DAYS_S[sp.bis])}{sp.durchgehend?" · "+tt("durchgehend"):" · "+sp.anzahl+" "+tt("Tage")}</span>}
           {rund&&<span className="wm-band-tag wm-zl-rund">◷ {tt("rund um die Uhr")}</span>}
           {(()=>{const st=sollText(L.kopf.b.soll);return st?<span className="wm-band-tag wm-zl-soll" title={tt("Sollbesetzung")}>{tt("Soll")}: {st}</span>:null;})()}
           {L.offen>0&&<span className="wm-band-tag wm-zl-luecken">{L.offen} {tt("unvollständig")}</span>}

@@ -80,11 +80,13 @@ const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8")
 describe("n°173 · KETTE — les deux écrans disent la même vérité", () => {
   it("⑦ la carte du Wochenplan n'affiche « durchgehend » que si ça l'est", () => {
     expect(APP).toMatch(/import \{ tagesSpanne \} from "\.\.\/lib\/spanne\.js"/);
-    const zeile = (APP.match(/\{c\.multi&&<span className="wm-span">[^\n]*/) || [""])[0];
-    expect(zeile, "la carte doit exister").toContain("wm-span");
+    // Wortlaut 411 (07.10.2026) : l etendue vit dans le BANDEAU de la ligne
+    // (une Baustelle par ligne), plus sur chaque carte. La regle ne change pas.
+    const zeile = (APP.match(/<span className="wm-band-tag wm-span">[^\n]*/) || [""])[0];
+    expect(zeile, "le bandeau doit porter l etendue").toContain("wm-span");
     expect(zeile, "le mot ne peut plus être inconditionnel")
-      .toMatch(/c\.durchgehend\?tt\("durchgehend"\)/);
-    expect(zeile, "et le cas troué doit dire le NOMBRE de jours").toMatch(/c\.tage/);
+      .toMatch(/sp\.durchgehend\?" · "\+tt\("durchgehend"\)/);
+    expect(zeile, "et le cas troué doit dire le NOMBRE de jours").toMatch(/sp\.anzahl/);
   });
 
   it("⑧ l'en-tête du PDF suit la même règle", () => {

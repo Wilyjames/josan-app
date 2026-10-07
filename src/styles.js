@@ -14470,7 +14470,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .wm-linien .wm-band .wm-zl-meta{font-size:var(--fs-sm);font-weight:500;color:${C.slate}}
 .wm-band-tag{display:inline-flex;align-items:center;gap:4px;border:1px solid ${C.line};border-radius:999px;padding:1px 8px;font-size:var(--fs-xs);font-weight:500;color:${C.slate};background:${C.paper};white-space:nowrap}
 .wm-band-tag.wm-zl-rund{color:${C.lilac};background:${C.lilacSoft};border-color:${C.lilacSoft}}
-.wm-band-tag.wm-zl-soll{color:${C.primDeep};background:${C.primPale};border-color:${C.primSoft}}
+.wm-band-tag.wm-zl-soll{color:var(--akzent-tx);background:transparent;border-color:${C.primSoft}}
 .wm-band-tag.wm-zl-luecken{color:${C.red};background:${C.redSoft};border-color:${C.redSoft}}
 .wm-band-tag.wm-zl-deckung{color:${C.amber};background:${C.amberSoft};border-color:${C.amberSoft}}
 .wm-band-tun{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
@@ -18147,7 +18147,8 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    au survol. Le jour courant : son chiffre a l or, un trait sous lui. */
 .wm-band{padding:var(--sp-2) var(--sp-3);gap:6px var(--sp-3)}
 .wm-band-tag{border:0;border-radius:0;padding:0;background:none;color:var(--tx-muted);font-weight:var(--fw-text)}
-.wm-band-tag.wm-zl-rund,.wm-band-tag.wm-zl-soll,.wm-band-tag.wm-zl-luecken,.wm-band-tag.wm-zl-deckung{background:none;border:0}
+.wm-band-tag.wm-zl-rund,.wm-band-tag.wm-zl-soll,.wm-band-tag.wm-zl-luecken,.wm-band-tag.wm-zl-deckung{background:transparent;border:0}
+.wm-linien .wm-band .wm-zl-name{white-space:normal;overflow-wrap:break-word;text-overflow:clip}
 .wm-band-tag.wm-zl-rund::before,.wm-band-tag.wm-zl-soll::before,.wm-band-tag.wm-zl-luecken::before,.wm-band-tag.wm-zl-deckung::before{
  content:"";width:6px;height:6px;border-radius:50%;background:currentColor;flex:0 0 auto}
 .wm-band-tag.wm-zl-soll{color:var(--akzent-tx)}
