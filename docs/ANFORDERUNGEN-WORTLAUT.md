@@ -8109,3 +8109,13 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    des clauses 241 ① (effektiveZelle) et 378 (« Doppelschicht : garder
    gemeldet »). Toute lecture directe de « gemeldet » hors Doppelschicht est
    un défaut à corriger, et le banc le garde.]
+
+« le plannungsassistant ne doit pas etre long en fonction des données.il doit avoir une taille normal..pour resoudre le probleme on peut scroller...faut pas que les infos le rende extrement long » (07.10.2026, Wilfrid, CEO, à 23 h 45, dans la fenêtre de coordination)
+
+[→ (437) LE PLANUNGSASSISTENT A UNE HAUTEUR NORMALE, QUELLES QUE SOIENT LES
+   DONNÉES : SES INFORMATIONS DÉFILENT À L'INTÉRIEUR, ELLES NE L'ALLONGENT
+   PLUS. Reçu le 07.10.2026. Le panneau (Planungsassistent du Wochenplan, ses
+   bandeaux Optimierbar, Unterkunft-Fälle, Plan / Ist, Simulation, et sa liste
+   de propositions) reçoit une hauteur maximale au niveau de l'écran, un
+   défilement propre à l'intérieur, l'en-tête qui reste visible ; au
+   téléphone comme au bureau, clair et sombre.]
