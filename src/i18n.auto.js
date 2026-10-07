@@ -2,6 +2,10 @@
 export default {
   "fr": {
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Urlaub beantragen": "Demander un congé",
+    "Den Kraftstoff-Bereich öffnen; dort fotografierst du den Beleg und schickst ihn ab": "Ouvrir l'espace carburant ; c'est là que tu photographies le justificatif et que tu l'envoies",
+    "Den Urlaubsantrag öffnen; abgeschickt wird erst dort, mit deinem Ja": "Ouvrir la demande de congé ; elle ne part que là, avec ton oui",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Nur die Administration schreibt im Wörterbuch.": "Seule l'administration écrit dans le dictionnaire.",
     "Wort für das Wörterbuch vorgeschlagen": "Mot proposé pour le dictionnaire",
     "Wort ins Wörterbuch aufgenommen": "Mot admis au dictionnaire",
@@ -12824,6 +12828,10 @@ export default {
   },
   "en": {
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Urlaub beantragen": "Request leave",
+    "Den Kraftstoff-Bereich öffnen; dort fotografierst du den Beleg und schickst ihn ab": "Open the fuel area; there you photograph the receipt and send it",
+    "Den Urlaubsantrag öffnen; abgeschickt wird erst dort, mit deinem Ja": "Open the leave request; it is only sent there, with your yes",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Nur die Administration schreibt im Wörterbuch.": "Only the administration writes to the dictionary.",
     "Wort für das Wörterbuch vorgeschlagen": "Word proposed for the dictionary",
     "Wort ins Wörterbuch aufgenommen": "Word added to the dictionary",
@@ -25625,6 +25633,10 @@ export default {
   },
   "tr": {
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Urlaub beantragen": "İzin talep et",
+    "Den Kraftstoff-Bereich öffnen; dort fotografierst du den Beleg und schickst ihn ab": "Yakıt alanını aç; fişin fotoğrafını orada çekip gönderirsin",
+    "Den Urlaubsantrag öffnen; abgeschickt wird erst dort, mit deinem Ja": "İzin talebini aç; ancak orada, senin onayınla gönderilir",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Nur die Administration schreibt im Wörterbuch.": "Sözlüğe yalnızca yönetim yazar.",
     "Wort für das Wörterbuch vorgeschlagen": "Sözlük için sözcük önerildi",
     "Wort ins Wörterbuch aufgenommen": "Sözcük sözlüğe alındı",
@@ -38425,6 +38437,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Urlaub beantragen": "Złóż wniosek urlopowy",
+    "Den Kraftstoff-Bereich öffnen; dort fotografierst du den Beleg und schickst ihn ab": "Otwórz obszar paliwa; tam robisz zdjęcie paragonu i go wysyłasz",
+    "Den Urlaubsantrag öffnen; abgeschickt wird erst dort, mit deinem Ja": "Otwórz wniosek urlopowy; zostanie wysłany dopiero tam, z twoją zgodą",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Nur die Administration schreibt im Wörterbuch.": "Do słownika pisze tylko administracja.",
     "Wort für das Wörterbuch vorgeschlagen": "Zaproponowano słowo do słownika",
@@ -51232,6 +51248,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Urlaub beantragen": "Solicită concediu",
+    "Den Kraftstoff-Bereich öffnen; dort fotografierst du den Beleg und schickst ihn ab": "Deschide zona de combustibil; acolo fotografiezi bonul și îl trimiți",
+    "Den Urlaubsantrag öffnen; abgeschickt wird erst dort, mit deinem Ja": "Deschide cererea de concediu; se trimite abia acolo, cu acordul tău",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Nur die Administration schreibt im Wörterbuch.": "Doar administrația scrie în dicționar.",
     "Wort für das Wörterbuch vorgeschlagen": "Cuvânt propus pentru dicționar",

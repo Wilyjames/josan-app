@@ -166,11 +166,14 @@ export const VERBEN = Object.freeze({
   },
   melde: {
     de: ["melde", "melden", "bestatige", "beantrage", "lade", "hochladen"],
-    fr: ["signale", "declare", "confirme", "televerse"],
-    en: ["report", "confirm", "upload"],
-    tr: ["bildir", "onayla", "yukle"],
-    pl: ["zglos", "potwierdz", "przeslij"],
-    ro: ["raporteaza", "confirma", "incarca"],
+    // 07.10.2026 — « poser un congé », « apply for leave », « cere concediu » :
+    // le verbe de la demande, pour l'objet « urlaub ». « demande », « request »
+    // et « solicita » sont à `erinnere` (relancer) et y restent.
+    fr: ["signale", "declare", "confirme", "televerse", "pose"],
+    en: ["report", "confirm", "upload", "apply"],
+    tr: ["bildir", "onayla", "yukle", "talep"],
+    pl: ["zglos", "potwierdz", "przeslij", "wnios"],
+    ro: ["raporteaza", "confirma", "incarca", "cere"],
   },
 });
 
@@ -238,6 +241,17 @@ export const OBJEKTE = Object.freeze({
     en: ["deviation", "measure"], tr: ["sapma", "onlem"], pl: ["odchylen", "dzialan"],
     ro: ["abatere", "masura"],
   },
+  // 07.10.2026 — concept Assistent V4 l.61 : « Mitarbeiter … déposer un
+  // Tankbeleg par photo, demander un congé ». Deux objets du Mitarbeiter, qui
+  // ne mènent qu'à SES écrans (le formulaire décide, avec son oui).
+  urlaub: {
+    de: ["urlaub", "ferien"], fr: ["conge", "vacances"], en: ["vacation", "leave", "holiday"],
+    tr: ["izin", "tatil"], pl: ["urlop"], ro: ["concediu"],
+  },
+  tankbeleg: {
+    de: ["tankbeleg", "tankquittung", "tankrechnung"], fr: ["carburant"], en: ["fuel"],
+    tr: ["yakit"], pl: ["paliw"], ro: ["combustibil"],
+  },
 });
 
 /** L'ordre dans lequel deux objets d'une même phrase se départagent. Il va du
@@ -245,7 +259,7 @@ export const OBJEKTE = Object.freeze({
  *  Baustelle ? » parle d'écarts, pas de chantiers, et le chantier n'y est
  *  qu'un lieu. Sans cet ordre, le mot le plus banal gagnerait. */
 export const OBJEKT_RANG = Object.freeze([
-  "abweichung", "ln", "unterkunft", "fahrzeug", "kette", "posten", "material",
+  "tankbeleg", "urlaub", "abweichung", "ln", "unterkunft", "fahrzeug", "kette", "posten", "material",
   "dokument", "auftrag", "monat", "schicht", "baustelle", "person",
 ]);
 
