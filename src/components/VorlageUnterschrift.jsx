@@ -52,6 +52,9 @@ export function feldInProzent(seite, feld) {
 
 export default function VorlageUnterschrift({
   seite = null, feld = null, label = "", bild = null, onChange, padHoehe = 180,
+  // 07.10.2026 · clause 393 : le mode client passe SON traducteur (l'allemand
+  // d'office) ; partout ailleurs, la langue de l'appareil.
+  t = tt,
 }) {
   const p = feldInProzent(seite, feld);
   const boxStyle = p
@@ -67,7 +70,7 @@ export default function VorlageUnterschrift({
               « Unterschrift » (Checkliste : 88,3 % mesurés pour 86,1 %). La
               feuille et sa case ont donc leur cadre, de la taille de l'image. */}
           <div className="vu-flaeche" data-anker="vorlage-unterschrift-flaeche">
-            <img src={seite.bild} alt={tt("Formular im Original")} className="vu-seite" />
+            <img src={seite.bild} alt={t("Formular im Original")} className="vu-seite" />
             <div className={"vu-feld" + (bild ? " vu-feld-voll" : "")} style={boxStyle}
               data-anker="vorlage-unterschrift-feld" aria-hidden="true">
               {/* Vide, la case se montre par son contour qui pulse : un texte
@@ -76,11 +79,11 @@ export default function VorlageUnterschrift({
               {bild ? <img src={bild} alt="" className="vu-strich" /> : null}
             </div>
           </div>
-          {label ? <figcaption className="vu-legende">{"⬆ "}{tt(label)}</figcaption> : null}
+          {label ? <figcaption className="vu-legende">{"⬆ "}{t(label)}</figcaption> : null}
         </figure>}
       <div className="vu-pad">
-        <span className="lbl" style={{ display: "block" }}>{tt("Unterschrift")} *</span>
-        <SignaturPad onChange={onChange} height={padHoehe} />
+        <span className="lbl" style={{ display: "block" }}>{t("Unterschrift")} *</span>
+        <SignaturPad onChange={onChange} height={padHoehe} t={t} />
       </div>
     </div>
   );
