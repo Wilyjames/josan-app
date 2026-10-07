@@ -405,6 +405,23 @@ export const AKTION_LABEL = {
   woerterbuch_vorgeschlagen: "Wort für das Wörterbuch vorgeschlagen",
   woerterbuch_angenommen: "Wort ins Wörterbuch aufgenommen",
   woerterbuch_abgelehnt: "Wortvorschlag abgelehnt",
+  // 08.10.2026 · Wortlaut 454 — le système des dossiers : chaque geste du
+  // magasin des dossiers laisse sa ligne (dossierRepository.js), et chaque
+  // constat de la file aussi, au nom de Josan.
+  dossier_angelegt: "Dossier angelegt",
+  dossier_fakt_geaendert: "Dossier: der Fakt hat sich geändert",
+  dossier_loesung_festgestellt: "Dossier: Lösung festgestellt",
+  dossier_fakt_wieder_da: "Dossier: der Fakt steht wieder in der Liste",
+  dossier_aufgeschoben: "Dossier aufgeschoben",
+  dossier_aufschub_abgelaufen: "Dossier: Aufschub abgelaufen",
+  dossier_entschieden: "Dossier entschieden",
+  dossier_loesung_bestaetigt: "Dossier: Lösung bestätigt",
+  dossier_wieder_geoeffnet: "Dossier wieder geöffnet",
+  dossier_weitergegeben: "Dossier weitergegeben",
+  dossier_kette_geoeffnet: "Dossier: Kette geöffnet",
+  // 08.10.2026 — rouge trouvé en passant (balayage K-1676) : la ligne de
+  // personne effacée du Wochenplan (Wortlaut 435 bis) n'avait pas de libellé.
+  personenzeile_geloescht: "Personenzeile gelöscht",
   // S22 (05.09.2026) — changer les paliers change QUAND la maison est
   // prévenue d'une échéance : le geste a son nom, comme la bascule Pflicht.
   dokumenttyp_warnstufen_geaendert: "Warnstufen der Dokumentart geändert",
