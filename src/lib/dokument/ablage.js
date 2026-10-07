@@ -237,12 +237,10 @@ async function pdfAblegen(gabarit, dok, { von = null, plan = null } = {}) {
       dateiId, name: datei.name, am: new Date().toISOString(), von: akteurPerson(von),
       seiten: gemessen.seiten, ueberlaeufe: gemessen.ueberlaeufe.length,
       empreinte: empreinte || null,
-      // 08.10.2026 · Wortlaut 451 : la pièce dit sur QUOI elle est sortie,
-      // l'original de Wilfrid (sa clé) et le nombre de feuilles de la maison
-      // ajoutées (0 pour un Leistungsnachweis). Une pièce qui ne le dit pas
-      // reste hors de la catégorie (`lnwOriginal.js`).
-      original: original || null,
-      beiblattSeiten: Number.isFinite(Number(beiblattSeiten)) ? Number(beiblattSeiten) : null,
+      // 08.10.2026 · Wortlaut 451 : sur quel papier la pièce est sortie. Sans
+      // ces deux champs, une pièce rangée ne dit pas si elle est l'original de
+      // Wilfrid seul (`nurOriginal.js#ausgabeStand`).
+      original: original || null, beiblattSeiten: Number(beiblattSeiten || 0),
     },
   };
 }

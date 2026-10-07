@@ -51,8 +51,10 @@
 //    contrôle humain la remplit, et il le fait hors de l'application.
 // ============================================================
 import { FARBEN, FIRMA, LOGO_GOLD, rgb, exJetzt } from "../export/brand.js";
-import { istLnwVorlageId, LNW_ORIGINAL_SCHLUESSEL } from "./lnwOriginal.js";
 import { ZU_ERGAENZEN_TEXT, feldText, offeneErgaenzungen, normDokument } from "./objekt.js";
+// 08.10.2026 · Wortlaut 451 : la Checkliste et la Baustellenkontrolle sortent sur
+// l'original seul, sans feuille annexe, et jamais sur la feuille de la maison.
+import { nurOriginalGabarit, KEIN_ORIGINAL_TEXT } from "./nurOriginal.js";
 
 // Toutes les mesures en points (unité jsPDF « pt »), A4 = 595 × 842.
 export const RAND = 38;
@@ -735,8 +737,6 @@ export function dokumentDateiName(gabarit, dokument) {
 //  ne change pas : elle sert toujours l'aperçu et le jugement de l'écran.
 // ------------------------------------------------------------
 export const BEIBLATT_UNTERTITEL = "Beiblatt zur Vorbereitung · nicht Teil der Vorlage";
-/** 08.10.2026 · Wortlaut 449 : le refus d'un Leistungsnachweis sans original. */
-export const LNW_OHNE_ORIGINAL = "Für diesen Leistungsnachweis ist keine Vorlage im Original hinterlegt. Das System erzeugt keinen eigenen Leistungsnachweis.";
 export const GEKUERZT_TITEL = "Im Formular gekürzt · voller Wortlaut";
 
 /** Ce gabarit sort-il sur un original ? */
@@ -754,10 +754,9 @@ export async function hatOriginal(gabarit) {
 export async function dokumentPdfAusgabe(gabarit, dokument, opt = {}) {
   const { originalSchluessel, fuelleOriginal, anhaengen, druckenBeimOeffnen } = await import("./original/index.js");
   const schluessel = originalSchluessel(gabarit);
-  // 08.10.2026 · Wortlaut 449 : un Leistungsnachweis sans original de Wilfrid
-  // ne sort JAMAIS sur la feuille que la maison dessine. La porte refuse et le
-  // dit ; aucune pièce n'est fabriquée.
-  if (!schluessel && istLnwVorlageId(gabarit && gabarit.id)) throw new Error(LNW_OHNE_ORIGINAL);
+  // Wortlaut 451 : sans original, ces deux catégories ne sortent pas du tout.
+  const nurDasOriginal = nurOriginalGabarit(gabarit);
+  if (!schluessel && nurDasOriginal) throw new Error(KEIN_ORIGINAL_TEXT);
   if (!schluessel) {
     const { doc, plan } = await baueDokumentPdf(gabarit, dokument, opt);
     if (opt.drucken) doc.autoPrint();
@@ -778,13 +777,10 @@ export async function dokumentPdfAusgabe(gabarit, dokument, opt = {}) {
       spalten: [{ feld: "seite", label: "Seite", gewicht: 1 }, { feld: "text", label: "Wortlaut", gewicht: 9 }] });
   }
   let beiblattSeiten = 0;
-  // 08.10.2026 · Wortlaut 450, sur la capture de la feuille annexe d'un
-  // Leistungsnachweis : « Ceci n a pas sa place ». Un Leistungsnachweis sort
-  // sur l'original SEUL : ni « Noch zu ergänzen », ni annexe de la maison, ni
-  // texte coupé repris en entier. Ce qui manque reste dit à l'écran de la
-  // Vorbereitung et au Postfach ; le texte coupé reste au `protokoll`.
-  const nurOriginal = LNW_ORIGINAL_SCHLUESSEL.includes(schluessel);
-  if (!nurOriginal && (abschnitte.length || offeneErgaenzungen(D).length)) {
+  // Wortlaut 451 (clause 450 étendue) : pour la Checkliste et la Kontrolle,
+  // aucune feuille « nicht Teil der Vorlage » ne se joint au formulaire. Ce
+  // qu'elle aurait porté est rendu à l'appelant (`ausserhalb`) pour l'écran.
+  if (!nurDasOriginal && (abschnitte.length || offeneErgaenzungen(D).length)) {
     const blatt = { id: G.id, version: G.version, titel: G.titel, untertitel: BEIBLATT_UNTERTITEL,
       quelle: G.quelle, querformat: false, kopf: G.kopf, abschnitte, unterschriften: null };
     const { doc } = await baueDokumentPdf(blatt, { ...D, tabellen }, { erstelltAm: opt.erstelltAm });
@@ -795,7 +791,8 @@ export async function dokumentPdfAusgabe(gabarit, dokument, opt = {}) {
   // pdf.js la relit sans avertissement.
   const bytes = await r.pdf.save({ useObjectStreams: false });
   return { bytes, original: schluessel, seiten: r.seiten + beiblattSeiten, formularSeiten: r.seiten,
-    beiblattSeiten, protokoll: r.protokoll };
+    beiblattSeiten, protokoll: r.protokoll,
+    ausserhalb: nurDasOriginal ? { abschnitte, tabellen, gekuerzt: r.protokoll.gekuerzt } : null };
 }
 
 function base64(bytes) {

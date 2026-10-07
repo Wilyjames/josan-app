@@ -261,9 +261,13 @@ describe("336 · la Checkliste et la Kontrolle sur leur original", () => {
     expect(o["a4.Weiteres Material.soll"]).toBeDefined();
     expect(Object.keys(o).filter((k) => /\.ist$/.test(k)), "IST reste vide").toEqual([]);
     expect(Object.keys(o).filter((k) => k.startsWith("unterschrift.")), "aucune signature fabriquée").toEqual([]);
-    // Le troisième article sans ligne : nommé sur la feuille annexe, pas perdu.
-    expect(lu.seiten[a.formularSeiten].text).toContain("Geplantes Material ohne eigene Zeile im Formular");
-    expect(lu.seiten[a.formularSeiten].text).toContain("Absperrband");
+    // 08.10.2026 · Wortlaut 451 : plus de feuille annexe après l'original. Le
+    // troisième article sans ligne n'est pas perdu : il est rendu à l'écran
+    // (`ausserhalb`), nommé, et le PDF n'a que les pages du formulaire.
+    expect(a.beiblattSeiten).toBe(0);
+    expect(lu.seiten.length).toBe(a.formularSeiten);
+    expect(lu.text).not.toContain("Geplantes Material ohne eigene Zeile im Formular");
+    expect(a.ausserhalb.tabellen.material_ohne_zeile.map((m) => m.material).join(" ")).toContain("Absperrband");
     for (const g of ["☑", "☒", "✓", "✔"]) expect(lu.text.includes(g), g).toBe(false);
   }, 60000);
 
@@ -277,7 +281,7 @@ describe("336 · la Checkliste et la Kontrolle sur leur original", () => {
     for (let s = 1; s < a.formularSeiten; s += 1) expect(lu.seiten[s].text, `page ${s + 1}`).toContain("PERSONAL-ANLAGE");
   }, 60000);
 
-  it("Kontrolle : la section 1 est remplie, les champs du contrôleur restent vides, les annexes suivent", async () => {
+  it("Kontrolle : la section 1 est remplie, les champs du contrôleur restent vides, aucune annexe ne suit (451)", async () => {
     const f = (wert) => ({ wert, schicht: "plan" });
     const dok = neuesDokument({ id: "dok-k", vorlage: KONTROLLE_VORLAGE_ID, vorlageVersion: "2.0", akte: "AKTE-2026-0001",
       felder: { baustelle: f("Musterstrecke Nord"), datum: f("28.09.2026"), ausfuehrende_firma: f("Josan GmbH"),
@@ -295,13 +299,17 @@ describe("336 · la Checkliste et la Kontrolle sur leur original", () => {
     const lu = await pdfLesen(a.bytes);
     expect(lu.seiten[0].text).toContain("1. IDENTIFIKATION DER BAUSTELLE UND DER KONTROLLE");
     expect(lu.seiten[1].text).toContain("9. ABSCHLUSS UND UNTERSCHRIFTEN");
-    expect(lu.seiten[2].text).toContain("Anlage A — Personal und Qualifikationen (nicht Teil der Vorlage)");
+    // 08.10.2026 · Wortlaut 451 : les annexes de la maison ne suivent plus le
+    // formulaire ; elles restent à l'écran (`ausserhalb`).
+    expect(lu.seiten.length).toBe(2);
+    expect(lu.text).not.toContain("nicht Teil der Vorlage");
+    expect(a.ausserhalb.abschnitte.map((x) => x.titel || "")).toContain("Anlage A — Personal und Qualifikationen (nicht Teil der Vorlage)");
   }, 60000);
 });
 
 // ============================================================
 describe("336/337 · on mesure avant d'écrire", () => {
-  it("un texte trop long est réduit, replié, puis coupé EN LE DISANT — et la feuille annexe le porte entier", async () => {
+  it("un texte trop long est réduit, replié, puis coupé EN LE DISANT ; pour la Kontrolle, l'écran le porte entier (451)", async () => {
     const pdf = await PDFDocument.create();
     const font = await pdf.embedFont(StandardFonts.Helvetica);
     expect(passend(font, "kurz", { max: 100 })).toMatchObject({ size: 8, zeilen: ["kurz"], gekuerzt: false });
@@ -321,7 +329,10 @@ describe("336/337 · on mesure avant d'écrire", () => {
     const a = await dokumentPdfAusgabe(kontrolleGabarit(null), dok);
     expect(a.protokoll.gekuerzt.map((g) => g.ort)).toEqual(["baustelle"]);
     const lu = await pdfLesen(a.bytes);
-    expect(lu.text).toContain(GEKUERZT_TITEL);
+    // 08.10.2026 · Wortlaut 451 : pas de feuille « gekürzt » jointe à la
+    // Kontrolle ; le texte entier est rendu à l'écran.
+    expect(lu.text).not.toContain(GEKUERZT_TITEL);
+    expect(a.ausserhalb.gekuerzt.map((g) => g.text)).toEqual([lang]);
   }, 60000);
 
   it("un signe que la police ne porte pas garde sa lettre de base, et ne fait rien tomber", async () => {

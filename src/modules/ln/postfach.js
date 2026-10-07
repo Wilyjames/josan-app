@@ -42,7 +42,7 @@ import { LNW_FWD, LNW_FSG, LNW_INFRAGO } from "../../lib/kunden.js";
 import { LNW_UNTERSCHRIFTEN, LNW_VORLAGE_ID, LNW_PAPIER_VORLAGE,
   istLeistungsnachweisVorlage } from "../../lib/lnwVordruck.js";
 import { freigabeStand } from "../../lib/dokument/vertrauen.js";
-import { gueltigeAusgabe, ausgabeAusserKategorie } from "../../lib/dokument/lnwOriginal.js";
+import { vomSystemErzeugt } from "../../lib/dokument/nurOriginal.js";
 import { normDokument, versionsKette, aktuelleVersion, offenePflicht,
   D_ZUORDNUNG, D_ANGENOMMEN, D_KORREKTUR,
   Z_ENTWURF, Z_ZU_ERGAENZEN, Z_GESENDET, Z_ZURUECK, Z_UNTERSCHRIEBEN,
@@ -468,12 +468,13 @@ function dossierAusDokument(kette, { kastenIdx }) {
     freigabe: freigabe ? { am: freigabe.am, von: freigabe.von, version: freigabe.version } : null,
     zuordnungZuletzt: zuordnung,
     // 08.10.2026 · Wortlaut 451 : seule la pièce sortie sur l'original de
-    // Wilfrid est une pièce de ce dossier. Une fassung du système reste au
-    // magasin, hors de la liste, et le dossier le dit (`ausgabeAusserKategorie`).
-    ausgabe: gueltigeAusgabe(dok),
-    ausgabeAusserKategorie: ausgabeAusserKategorie(dok),
+    // Wilfrid est une pièce de ce dossier (`nurOriginal.js`, la règle commune
+    // aux trois catégories). Une pièce du système reste au magasin, hors de la
+    // liste, et le dossier le dit (`ausgabeAusserKategorie`).
+    ausgabe: vomSystemErzeugt(dok) ? null : dok.ausgabe,
+    ausgabeAusserKategorie: vomSystemErzeugt(dok),
     klassischSchluessel: null,
-    dateien: gueltigeAusgabe(dok) && txt(gueltigeAusgabe(dok).dateiId)
+    dateien: !vomSystemErzeugt(dok) && dok.ausgabe && txt(dok.ausgabe.dateiId)
       ? [{ fileId: txt(dok.ausgabe.dateiId), fname: txt(dok.ausgabe.name) }] : [],
   };
 }

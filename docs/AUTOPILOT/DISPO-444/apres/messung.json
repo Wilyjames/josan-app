@@ -1,0 +1,1884 @@
+{
+ "kasten-1280-light": {
+  "wurzel": "div.k2-detail",
+  "elemente": 631,
+  "texte": 230,
+  "groessenAusserSkala": 0,
+  "groessenBsp": [],
+  "fw900": 0,
+  "fw900Bsp": [],
+  "fw700": 0,
+  "fw700Bsp": [],
+  "fwAnders": 0,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 151,
+  "zieleUnter44": 144,
+  "zieleBsp": [
+   [
+    "input.nwahl-in.k2-in.cell 32",
+    20
+   ],
+   [
+    "input.k2-in.s 32",
+    12
+   ],
+   [
+    "input 32",
+    12
+   ],
+   [
+    "select.k2-in.cell 34",
+    10
+   ],
+   [
+    "input.k2-in.cell.mat-mg 32",
+    8
+   ],
+   [
+    "button.btn-ghost 32",
+    6
+   ],
+   [
+    "button.linkbtn 16",
+    6
+   ],
+   [
+    "input.k2-in.grow 32",
+    6
+   ]
+  ],
+  "ueberlauf": 0,
+  "ueberlaufBsp": [],
+  "hscroll": false
+ },
+ "postfach-1280-light": {
+  "wurzel": "main.main",
+  "elemente": 457,
+  "texte": 280,
+  "groessenAusserSkala": 0,
+  "groessenBsp": [],
+  "fw900": 2,
+  "fw900Bsp": [
+   [
+    "div.kv",
+    2
+   ]
+  ],
+  "fw700": 0,
+  "fw700Bsp": [],
+  "fwAnders": 0,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 65,
+  "zieleUnter44": 20,
+  "zieleBsp": [
+   [
+    "button.linkbtn 16",
+    4
+   ],
+   [
+    "button.btn-ghost 38",
+    3
+   ],
+   [
+    "button.mbt 38",
+    2
+   ],
+   [
+    "button.mbt.m-dup 38",
+    2
+   ],
+   [
+    "a.ca-btn.ca-sm.ca-wa 23",
+    2
+   ],
+   [
+    "div.drow.klickbar 34",
+    2
+   ],
+   [
+    "button.nbell.has 37",
+    1
+   ],
+   [
+    "select.mbt-lang 38",
+    1
+   ]
+  ],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "lage-1280-light": {
+  "wurzel": "main.main",
+  "elemente": 598,
+  "texte": 402,
+  "groessenAusserSkala": 0,
+  "groessenBsp": [],
+  "fw900": 0,
+  "fw900Bsp": [],
+  "fw700": 0,
+  "fw700Bsp": [],
+  "fwAnders": 0,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 90,
+  "zieleUnter44": 79,
+  "zieleBsp": [
+   [
+    "button.btn-prim 36",
+    26
+   ],
+   [
+    "button.btn-ghost 38",
+    26
+   ],
+   [
+    "button.jd-g 32",
+    16
+   ],
+   [
+    "button.jd-g.jd-g-tun 32",
+    5
+   ],
+   [
+    "button.mbt 38",
+    2
+   ],
+   [
+    "button.mbt.m-dup 38",
+    2
+   ],
+   [
+    "button.nbell.has 37",
+    1
+   ],
+   [
+    "select.mbt-lang 38",
+    1
+   ]
+  ],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "zahlen-cockpit-1280-light": {
+  "wurzel": "main.main",
+  "elemente": 897,
+  "texte": 606,
+  "groessenAusserSkala": 1,
+  "groessenBsp": [
+   [
+    "16px b",
+    1
+   ]
+  ],
+  "fw900": 3,
+  "fw900Bsp": [
+   [
+    "div.gf-kachel-haupt",
+    3
+   ]
+  ],
+  "fw700": 0,
+  "fw700Bsp": [],
+  "fwAnders": 0,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 81,
+  "zieleUnter44": 73,
+  "zieleBsp": [
+   [
+    "button.btn-ghost.sm.no-print 35",
+    32
+   ],
+   [
+    "button.btn-prim 36",
+    29
+   ],
+   [
+    "tr.klickbar 35",
+    5
+   ],
+   [
+    "button.mbt 38",
+    2
+   ],
+   [
+    "button.mbt.m-dup 38",
+    2
+   ],
+   [
+    "button.nbell.has 37",
+    1
+   ],
+   [
+    "select.mbt-lang 38",
+    1
+   ],
+   [
+    "button.btn-ghost.sm.no-print 36",
+    1
+   ]
+  ],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "stammdaten-1280-light": {
+  "wurzel": "main.main",
+  "elemente": 3645,
+  "texte": 1219,
+  "groessenAusserSkala": 7,
+  "groessenBsp": [
+   [
+    "16px span",
+    7
+   ]
+  ],
+  "fw900": 0,
+  "fw900Bsp": [],
+  "fw700": 34,
+  "fw700Bsp": [
+   [
+    "small",
+    34
+   ]
+  ],
+  "fwAnders": 34,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 1,
+  "liserBsp": [
+   [
+    "input",
+    1
+   ]
+  ],
+  "ziele": 1023,
+  "zieleUnter44": 942,
+  "zieleBsp": [
+   [
+    "input 19",
+    735
+   ],
+   [
+    "input.inp.cell.lohn 30",
+    91
+   ],
+   [
+    "input.inp.cell 32",
+    16
+   ],
+   [
+    "select.inp.cell 34",
+    14
+   ],
+   [
+    "button.edp-del 32",
+    12
+   ],
+   [
+    "button.btn-ghost 39",
+    7
+   ],
+   [
+    "input.inp.pause-in 43",
+    6
+   ],
+   [
+    "button.btn-ghost.sm 35",
+    6
+   ]
+  ],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "entscheidungen-1280-light": {
+  "wurzel": "main.main",
+  "elemente": 1293,
+  "texte": 727,
+  "groessenAusserSkala": 0,
+  "groessenBsp": [],
+  "fw900": 0,
+  "fw900Bsp": [],
+  "fw700": 1,
+  "fw700Bsp": [
+   [
+    "h3.ef-h3",
+    1
+   ]
+  ],
+  "fwAnders": 1,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 127,
+  "zieleUnter44": 6,
+  "zieleBsp": [
+   [
+    "button.mbt 38",
+    2
+   ],
+   [
+    "button.mbt.m-dup 38",
+    2
+   ],
+   [
+    "button.nbell.has 37",
+    1
+   ],
+   [
+    "select.mbt-lang 38",
+    1
+   ]
+  ],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "berichte-1280-light": {
+  "wurzel": "main.main",
+  "elemente": 167,
+  "texte": 106,
+  "groessenAusserSkala": 0,
+  "groessenBsp": [],
+  "fw900": 0,
+  "fw900Bsp": [],
+  "fw700": 0,
+  "fw700Bsp": [],
+  "fwAnders": 0,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 43,
+  "zieleUnter44": 31,
+  "zieleBsp": [
+   [
+    "button.linkbtn 16",
+    24
+   ],
+   [
+    "button.mbt 38",
+    2
+   ],
+   [
+    "button.mbt.m-dup 38",
+    2
+   ],
+   [
+    "button.nbell.has 37",
+    1
+   ],
+   [
+    "select.mbt-lang 38",
+    1
+   ],
+   [
+    "button.btn-ghost.sm.no-print 36",
+    1
+   ]
+  ],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "koordination-1280-light": {
+  "wurzel": "main.main",
+  "elemente": 799,
+  "texte": 448,
+  "groessenAusserSkala": 0,
+  "groessenBsp": [],
+  "fw900": 0,
+  "fw900Bsp": [],
+  "fw700": 0,
+  "fw700Bsp": [],
+  "fwAnders": 0,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 49,
+  "zieleUnter44": 45,
+  "zieleBsp": [
+   [
+    "button.btn-ghost.sm.no-print 35",
+    20
+   ],
+   [
+    "button.linkbtn 16",
+    16
+   ],
+   [
+    "button.mbt 38",
+    2
+   ],
+   [
+    "button.mbt.m-dup 38",
+    2
+   ],
+   [
+    "button.nbell.has 37",
+    1
+   ],
+   [
+    "select.mbt-lang 38",
+    1
+   ],
+   [
+    "button.btn-ghost.sm 36",
+    1
+   ],
+   [
+    "button.btn-ghost.sm 35",
+    1
+   ]
+  ],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "lohn-1280-light": {
+  "wurzel": "main.main",
+  "elemente": 261,
+  "texte": 175,
+  "groessenAusserSkala": 12,
+  "groessenBsp": [
+   [
+    "16px span",
+    4
+   ],
+   [
+    "17.6px span.kf-spring.no-print",
+    4
+   ],
+   [
+    "16px span.pa-punkt",
+    3
+   ],
+   [
+    "16px span.pa-satz",
+    1
+   ]
+  ],
+  "fw900": 0,
+  "fw900Bsp": [],
+  "fw700": 4,
+  "fw700Bsp": [
+   [
+    "span",
+    4
+   ]
+  ],
+  "fwAnders": 4,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 35,
+  "zieleUnter44": 33,
+  "zieleBsp": [
+   [
+    "button 33",
+    6
+   ],
+   [
+    "button.btn 35",
+    5
+   ],
+   [
+    "button.kf-item-z.kf-item-z-klick 29",
+    4
+   ],
+   [
+    "button.btn-prim.sm.no-print 34",
+    4
+   ],
+   [
+    "button.linkbtn 16",
+    3
+   ],
+   [
+    "button.mbt 38",
+    2
+   ],
+   [
+    "button.mbt.m-dup 38",
+    2
+   ],
+   [
+    "button 34",
+    2
+   ]
+  ],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "kasten-1280-dark": {
+  "wurzel": "div.k2-detail",
+  "elemente": 631,
+  "texte": 230,
+  "groessenAusserSkala": 0,
+  "groessenBsp": [],
+  "fw900": 0,
+  "fw900Bsp": [],
+  "fw700": 0,
+  "fw700Bsp": [],
+  "fwAnders": 0,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 151,
+  "zieleUnter44": 144,
+  "zieleBsp": [
+   [
+    "input.nwahl-in.k2-in.cell 32",
+    20
+   ],
+   [
+    "input.k2-in.s 32",
+    12
+   ],
+   [
+    "input 32",
+    12
+   ],
+   [
+    "select.k2-in.cell 34",
+    10
+   ],
+   [
+    "input.k2-in.cell.mat-mg 32",
+    8
+   ],
+   [
+    "button.btn-ghost 32",
+    6
+   ],
+   [
+    "button.linkbtn 16",
+    6
+   ],
+   [
+    "input.k2-in.grow 32",
+    6
+   ]
+  ],
+  "ueberlauf": 0,
+  "ueberlaufBsp": [],
+  "hscroll": false
+ },
+ "postfach-1280-dark": {
+  "wurzel": "main.main",
+  "elemente": 457,
+  "texte": 280,
+  "groessenAusserSkala": 0,
+  "groessenBsp": [],
+  "fw900": 2,
+  "fw900Bsp": [
+   [
+    "div.kv",
+    2
+   ]
+  ],
+  "fw700": 0,
+  "fw700Bsp": [],
+  "fwAnders": 0,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 65,
+  "zieleUnter44": 20,
+  "zieleBsp": [
+   [
+    "button.linkbtn 16",
+    4
+   ],
+   [
+    "button.btn-ghost 38",
+    3
+   ],
+   [
+    "button.mbt 38",
+    2
+   ],
+   [
+    "button.mbt.m-dup 38",
+    2
+   ],
+   [
+    "a.ca-btn.ca-sm.ca-wa 23",
+    2
+   ],
+   [
+    "div.drow.klickbar 34",
+    2
+   ],
+   [
+    "button.nbell.has 37",
+    1
+   ],
+   [
+    "select.mbt-lang 38",
+    1
+   ]
+  ],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "lage-1280-dark": {
+  "wurzel": "main.main",
+  "elemente": 597,
+  "texte": 401,
+  "groessenAusserSkala": 0,
+  "groessenBsp": [],
+  "fw900": 0,
+  "fw900Bsp": [],
+  "fw700": 0,
+  "fw700Bsp": [],
+  "fwAnders": 0,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 90,
+  "zieleUnter44": 79,
+  "zieleBsp": [
+   [
+    "button.btn-prim 36",
+    26
+   ],
+   [
+    "button.btn-ghost 38",
+    26
+   ],
+   [
+    "button.jd-g 32",
+    16
+   ],
+   [
+    "button.jd-g.jd-g-tun 32",
+    5
+   ],
+   [
+    "button.mbt 38",
+    2
+   ],
+   [
+    "button.mbt.m-dup 38",
+    2
+   ],
+   [
+    "button.nbell.has 37",
+    1
+   ],
+   [
+    "select.mbt-lang 38",
+    1
+   ]
+  ],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "zahlen-cockpit-1280-dark": {
+  "wurzel": "main.main",
+  "elemente": 897,
+  "texte": 606,
+  "groessenAusserSkala": 1,
+  "groessenBsp": [
+   [
+    "16px b",
+    1
+   ]
+  ],
+  "fw900": 3,
+  "fw900Bsp": [
+   [
+    "div.gf-kachel-haupt",
+    3
+   ]
+  ],
+  "fw700": 0,
+  "fw700Bsp": [],
+  "fwAnders": 0,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 81,
+  "zieleUnter44": 73,
+  "zieleBsp": [
+   [
+    "button.btn-ghost.sm.no-print 35",
+    32
+   ],
+   [
+    "button.btn-prim 36",
+    29
+   ],
+   [
+    "tr.klickbar 35",
+    5
+   ],
+   [
+    "button.mbt 38",
+    2
+   ],
+   [
+    "button.mbt.m-dup 38",
+    2
+   ],
+   [
+    "button.nbell.has 37",
+    1
+   ],
+   [
+    "select.mbt-lang 38",
+    1
+   ],
+   [
+    "button.btn-ghost.sm.no-print 36",
+    1
+   ]
+  ],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "stammdaten-1280-dark": {
+  "wurzel": "main.main",
+  "elemente": 3645,
+  "texte": 1219,
+  "groessenAusserSkala": 7,
+  "groessenBsp": [
+   [
+    "16px span",
+    7
+   ]
+  ],
+  "fw900": 0,
+  "fw900Bsp": [],
+  "fw700": 34,
+  "fw700Bsp": [
+   [
+    "small",
+    34
+   ]
+  ],
+  "fwAnders": 34,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 1,
+  "liserBsp": [
+   [
+    "input",
+    1
+   ]
+  ],
+  "ziele": 1023,
+  "zieleUnter44": 942,
+  "zieleBsp": [
+   [
+    "input 19",
+    735
+   ],
+   [
+    "input.inp.cell.lohn 30",
+    91
+   ],
+   [
+    "input.inp.cell 32",
+    16
+   ],
+   [
+    "select.inp.cell 34",
+    14
+   ],
+   [
+    "button.edp-del 32",
+    12
+   ],
+   [
+    "button.btn-ghost 39",
+    7
+   ],
+   [
+    "input.inp.pause-in 43",
+    6
+   ],
+   [
+    "button.btn-ghost.sm 35",
+    6
+   ]
+  ],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "entscheidungen-1280-dark": {
+  "wurzel": "main.main",
+  "elemente": 1293,
+  "texte": 727,
+  "groessenAusserSkala": 0,
+  "groessenBsp": [],
+  "fw900": 0,
+  "fw900Bsp": [],
+  "fw700": 1,
+  "fw700Bsp": [
+   [
+    "h3.ef-h3",
+    1
+   ]
+  ],
+  "fwAnders": 1,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 127,
+  "zieleUnter44": 6,
+  "zieleBsp": [
+   [
+    "button.mbt 38",
+    2
+   ],
+   [
+    "button.mbt.m-dup 38",
+    2
+   ],
+   [
+    "button.nbell.has 37",
+    1
+   ],
+   [
+    "select.mbt-lang 38",
+    1
+   ]
+  ],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "berichte-1280-dark": {
+  "wurzel": "main.main",
+  "elemente": 167,
+  "texte": 106,
+  "groessenAusserSkala": 0,
+  "groessenBsp": [],
+  "fw900": 0,
+  "fw900Bsp": [],
+  "fw700": 0,
+  "fw700Bsp": [],
+  "fwAnders": 0,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 43,
+  "zieleUnter44": 31,
+  "zieleBsp": [
+   [
+    "button.linkbtn 16",
+    24
+   ],
+   [
+    "button.mbt 38",
+    2
+   ],
+   [
+    "button.mbt.m-dup 38",
+    2
+   ],
+   [
+    "button.nbell.has 37",
+    1
+   ],
+   [
+    "select.mbt-lang 38",
+    1
+   ],
+   [
+    "button.btn-ghost.sm.no-print 36",
+    1
+   ]
+  ],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "koordination-1280-dark": {
+  "wurzel": "main.main",
+  "elemente": 799,
+  "texte": 448,
+  "groessenAusserSkala": 0,
+  "groessenBsp": [],
+  "fw900": 0,
+  "fw900Bsp": [],
+  "fw700": 0,
+  "fw700Bsp": [],
+  "fwAnders": 0,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 49,
+  "zieleUnter44": 45,
+  "zieleBsp": [
+   [
+    "button.btn-ghost.sm.no-print 35",
+    20
+   ],
+   [
+    "button.linkbtn 16",
+    16
+   ],
+   [
+    "button.mbt 38",
+    2
+   ],
+   [
+    "button.mbt.m-dup 38",
+    2
+   ],
+   [
+    "button.nbell.has 37",
+    1
+   ],
+   [
+    "select.mbt-lang 38",
+    1
+   ],
+   [
+    "button.btn-ghost.sm 36",
+    1
+   ],
+   [
+    "button.btn-ghost.sm 35",
+    1
+   ]
+  ],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "lohn-1280-dark": {
+  "wurzel": "main.main",
+  "elemente": 261,
+  "texte": 175,
+  "groessenAusserSkala": 12,
+  "groessenBsp": [
+   [
+    "16px span",
+    4
+   ],
+   [
+    "17.6px span.kf-spring.no-print",
+    4
+   ],
+   [
+    "16px span.pa-punkt",
+    3
+   ],
+   [
+    "16px span.pa-satz",
+    1
+   ]
+  ],
+  "fw900": 0,
+  "fw900Bsp": [],
+  "fw700": 4,
+  "fw700Bsp": [
+   [
+    "span",
+    4
+   ]
+  ],
+  "fwAnders": 4,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 35,
+  "zieleUnter44": 33,
+  "zieleBsp": [
+   [
+    "button 33",
+    6
+   ],
+   [
+    "button.btn 35",
+    5
+   ],
+   [
+    "button.kf-item-z.kf-item-z-klick 29",
+    4
+   ],
+   [
+    "button.btn-prim.sm.no-print 34",
+    4
+   ],
+   [
+    "button.linkbtn 16",
+    3
+   ],
+   [
+    "button.mbt 38",
+    2
+   ],
+   [
+    "button.mbt.m-dup 38",
+    2
+   ],
+   [
+    "button 34",
+    2
+   ]
+  ],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "kasten-375-light": {
+  "wurzel": "div.k2-detail",
+  "elemente": 631,
+  "texte": 230,
+  "groessenAusserSkala": 0,
+  "groessenBsp": [],
+  "fw900": 0,
+  "fw900Bsp": [],
+  "fw700": 0,
+  "fw700Bsp": [],
+  "fwAnders": 0,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 151,
+  "zieleUnter44": 5,
+  "zieleBsp": [
+   [
+    "input 24",
+    5
+   ]
+  ],
+  "ueberlauf": 0,
+  "ueberlaufBsp": [],
+  "hscroll": false
+ },
+ "postfach-375-light": {
+  "wurzel": "main.main",
+  "elemente": 441,
+  "texte": 268,
+  "groessenAusserSkala": 1,
+  "groessenBsp": [
+   [
+    "16px span",
+    1
+   ]
+  ],
+  "fw900": 2,
+  "fw900Bsp": [
+   [
+    "div.kv",
+    2
+   ]
+  ],
+  "fw700": 0,
+  "fw700Bsp": [],
+  "fwAnders": 0,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 64,
+  "zieleUnter44": 0,
+  "zieleBsp": [],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "lage-375-light": {
+  "wurzel": "main.main",
+  "elemente": 597,
+  "texte": 401,
+  "groessenAusserSkala": 0,
+  "groessenBsp": [],
+  "fw900": 0,
+  "fw900Bsp": [],
+  "fw700": 0,
+  "fw700Bsp": [],
+  "fwAnders": 0,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 89,
+  "zieleUnter44": 0,
+  "zieleBsp": [],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "zahlen-cockpit-375-light": {
+  "wurzel": "main.main",
+  "elemente": 894,
+  "texte": 605,
+  "groessenAusserSkala": 1,
+  "groessenBsp": [
+   [
+    "16px b",
+    1
+   ]
+  ],
+  "fw900": 3,
+  "fw900Bsp": [
+   [
+    "div.gf-kachel-haupt",
+    3
+   ]
+  ],
+  "fw700": 0,
+  "fw700Bsp": [],
+  "fwAnders": 0,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 80,
+  "zieleUnter44": 0,
+  "zieleBsp": [],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "stammdaten-375-light": {
+  "wurzel": "main.main",
+  "elemente": 3642,
+  "texte": 1218,
+  "groessenAusserSkala": 7,
+  "groessenBsp": [
+   [
+    "16px span",
+    7
+   ]
+  ],
+  "fw900": 0,
+  "fw900Bsp": [],
+  "fw700": 34,
+  "fw700Bsp": [
+   [
+    "small",
+    34
+   ]
+  ],
+  "fwAnders": 34,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 1,
+  "liserBsp": [
+   [
+    "input",
+    1
+   ]
+  ],
+  "ziele": 1022,
+  "zieleUnter44": 0,
+  "zieleBsp": [],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "entscheidungen-375-light": {
+  "wurzel": "main.main",
+  "elemente": 1292,
+  "texte": 726,
+  "groessenAusserSkala": 0,
+  "groessenBsp": [],
+  "fw900": 0,
+  "fw900Bsp": [],
+  "fw700": 1,
+  "fw700Bsp": [
+   [
+    "h3.ef-h3",
+    1
+   ]
+  ],
+  "fwAnders": 1,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 126,
+  "zieleUnter44": 0,
+  "zieleBsp": [],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "berichte-375-light": {
+  "wurzel": "main.main",
+  "elemente": 166,
+  "texte": 105,
+  "groessenAusserSkala": 0,
+  "groessenBsp": [],
+  "fw900": 0,
+  "fw900Bsp": [],
+  "fw700": 0,
+  "fw700Bsp": [],
+  "fwAnders": 0,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 42,
+  "zieleUnter44": 0,
+  "zieleBsp": [],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "koordination-375-light": {
+  "wurzel": "main.main",
+  "elemente": 798,
+  "texte": 447,
+  "groessenAusserSkala": 0,
+  "groessenBsp": [],
+  "fw900": 0,
+  "fw900Bsp": [],
+  "fw700": 0,
+  "fw700Bsp": [],
+  "fwAnders": 0,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 48,
+  "zieleUnter44": 0,
+  "zieleBsp": [],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "lohn-375-light": {
+  "wurzel": "main.main",
+  "elemente": 258,
+  "texte": 174,
+  "groessenAusserSkala": 12,
+  "groessenBsp": [
+   [
+    "16px span",
+    4
+   ],
+   [
+    "17.6px span.kf-spring.no-print",
+    4
+   ],
+   [
+    "16px span.pa-punkt",
+    3
+   ],
+   [
+    "16px span.pa-satz",
+    1
+   ]
+  ],
+  "fw900": 0,
+  "fw900Bsp": [],
+  "fw700": 8,
+  "fw700Bsp": [
+   [
+    "span",
+    4
+   ],
+   [
+    "td.b",
+    4
+   ]
+  ],
+  "fwAnders": 8,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 34,
+  "zieleUnter44": 0,
+  "zieleBsp": [],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "kasten-375-dark": {
+  "wurzel": "div.k2-detail",
+  "elemente": 631,
+  "texte": 230,
+  "groessenAusserSkala": 0,
+  "groessenBsp": [],
+  "fw900": 0,
+  "fw900Bsp": [],
+  "fw700": 0,
+  "fw700Bsp": [],
+  "fwAnders": 0,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 151,
+  "zieleUnter44": 5,
+  "zieleBsp": [
+   [
+    "input 24",
+    5
+   ]
+  ],
+  "ueberlauf": 0,
+  "ueberlaufBsp": [],
+  "hscroll": false
+ },
+ "postfach-375-dark": {
+  "wurzel": "main.main",
+  "elemente": 441,
+  "texte": 268,
+  "groessenAusserSkala": 1,
+  "groessenBsp": [
+   [
+    "16px span",
+    1
+   ]
+  ],
+  "fw900": 2,
+  "fw900Bsp": [
+   [
+    "div.kv",
+    2
+   ]
+  ],
+  "fw700": 0,
+  "fw700Bsp": [],
+  "fwAnders": 0,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 64,
+  "zieleUnter44": 0,
+  "zieleBsp": [],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "lage-375-dark": {
+  "wurzel": "main.main",
+  "elemente": 596,
+  "texte": 400,
+  "groessenAusserSkala": 0,
+  "groessenBsp": [],
+  "fw900": 0,
+  "fw900Bsp": [],
+  "fw700": 0,
+  "fw700Bsp": [],
+  "fwAnders": 0,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 89,
+  "zieleUnter44": 0,
+  "zieleBsp": [],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "zahlen-cockpit-375-dark": {
+  "wurzel": "main.main",
+  "elemente": 894,
+  "texte": 605,
+  "groessenAusserSkala": 1,
+  "groessenBsp": [
+   [
+    "16px b",
+    1
+   ]
+  ],
+  "fw900": 3,
+  "fw900Bsp": [
+   [
+    "div.gf-kachel-haupt",
+    3
+   ]
+  ],
+  "fw700": 0,
+  "fw700Bsp": [],
+  "fwAnders": 0,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 80,
+  "zieleUnter44": 0,
+  "zieleBsp": [],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "stammdaten-375-dark": {
+  "wurzel": "main.main",
+  "elemente": 3642,
+  "texte": 1218,
+  "groessenAusserSkala": 7,
+  "groessenBsp": [
+   [
+    "16px span",
+    7
+   ]
+  ],
+  "fw900": 0,
+  "fw900Bsp": [],
+  "fw700": 34,
+  "fw700Bsp": [
+   [
+    "small",
+    34
+   ]
+  ],
+  "fwAnders": 34,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 1,
+  "liserBsp": [
+   [
+    "input",
+    1
+   ]
+  ],
+  "ziele": 1022,
+  "zieleUnter44": 0,
+  "zieleBsp": [],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "entscheidungen-375-dark": {
+  "wurzel": "main.main",
+  "elemente": 1292,
+  "texte": 726,
+  "groessenAusserSkala": 0,
+  "groessenBsp": [],
+  "fw900": 0,
+  "fw900Bsp": [],
+  "fw700": 1,
+  "fw700Bsp": [
+   [
+    "h3.ef-h3",
+    1
+   ]
+  ],
+  "fwAnders": 1,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 126,
+  "zieleUnter44": 0,
+  "zieleBsp": [],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "berichte-375-dark": {
+  "wurzel": "main.main",
+  "elemente": 166,
+  "texte": 105,
+  "groessenAusserSkala": 0,
+  "groessenBsp": [],
+  "fw900": 0,
+  "fw900Bsp": [],
+  "fw700": 0,
+  "fw700Bsp": [],
+  "fwAnders": 0,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 42,
+  "zieleUnter44": 0,
+  "zieleBsp": [],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "koordination-375-dark": {
+  "wurzel": "main.main",
+  "elemente": 798,
+  "texte": 447,
+  "groessenAusserSkala": 0,
+  "groessenBsp": [],
+  "fw900": 0,
+  "fw900Bsp": [],
+  "fw700": 0,
+  "fw700Bsp": [],
+  "fwAnders": 0,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 48,
+  "zieleUnter44": 0,
+  "zieleBsp": [],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ },
+ "lohn-375-dark": {
+  "wurzel": "main.main",
+  "elemente": 258,
+  "texte": 174,
+  "groessenAusserSkala": 12,
+  "groessenBsp": [
+   [
+    "16px span",
+    4
+   ],
+   [
+    "17.6px span.kf-spring.no-print",
+    4
+   ],
+   [
+    "16px span.pa-punkt",
+    3
+   ],
+   [
+    "16px span.pa-satz",
+    1
+   ]
+  ],
+  "fw900": 0,
+  "fw900Bsp": [],
+  "fw700": 8,
+  "fw700Bsp": [
+   [
+    "span",
+    4
+   ],
+   [
+    "td.b",
+    4
+   ]
+  ],
+  "fwAnders": 8,
+  "familien": 0,
+  "familienBsp": [],
+  "liserDick": 0,
+  "liserBsp": [],
+  "ziele": 34,
+  "zieleUnter44": 0,
+  "zieleBsp": [],
+  "ueberlauf": 2,
+  "ueberlaufBsp": [
+   [
+    "div.nbell-wrap",
+    1
+   ],
+   [
+    "button.nbell.has",
+    1
+   ]
+  ],
+  "hscroll": false
+ }
+}

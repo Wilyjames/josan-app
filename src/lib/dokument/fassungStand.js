@@ -26,9 +26,9 @@ import { checklisteGrappen, gruppenKaesten } from "../checkliste.js";
 import { dokumentLetzterStand } from "../lnwStand.js";
 import { schichtInhalt, schichtHatInhalt } from "../planStand.js";
 import { refus } from "./objekt.js";
-import { istLnwVorlageId } from "./lnwOriginal.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
+const istLnwVorlageId = (v) => /^LNW-/i.test(txt(v));
 
 /** Les Kästen que le document couvre : la grappe de son Kasten (un LN couvre
  *  toute sa Baustelle), sinon le Kasten seul. */

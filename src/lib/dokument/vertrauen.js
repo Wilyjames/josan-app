@@ -55,7 +55,7 @@ import {
   Z_ENTWURF, Z_ZU_ERGAENZEN, Z_GESENDET, Z_ZURUECK,
   Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT,
 } from "./objekt.js";
-import { lnwStueckGilt } from "./lnwOriginal.js";
+import { nurOriginalDokument } from "./nurOriginal.js";
 import {
   zonenVon, unterschriftenStand, papierPflichten, personenMitCodes,
   SAKRA_CODES, RECHT_ART, UNTERSCHRIFT_ART,
@@ -980,7 +980,8 @@ export function dokumentDimensionen(dok, gabarit, einsaetze = [], { kette = null
   // 08.10.2026 · Wortlaut 451 : le retour reste un FAIT (la date, le compte
   // des signatures) ; sa pièce ne se désigne que si elle est l'original.
   const rueck0 = d.rueckmeldung && txt(d.rueckmeldung.dateiId) ? d.rueckmeldung : null;
-  const rueck = rueck0 && !lnwStueckGilt(d, rueck0) ? { ...rueck0, dateiId: null } : rueck0;
+  const rueckAufOriginal = !!(rueck0 && txt(rueck0.original) && Number(rueck0.beiblattSeiten || 0) === 0);
+  const rueck = rueck0 && nurOriginalDokument(d) && !rueckAufOriginal ? { ...rueck0, dateiId: null } : rueck0;
   const pieceRueck = d.rueckgabe && txt(d.rueckgabe.dateiId) ? d.rueckgabe : null;
   const rueckDim = !rueck && !pieceRueck
     ? dim("rueckgabe", "erwartet", null)

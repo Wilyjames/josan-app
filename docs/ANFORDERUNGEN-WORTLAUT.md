@@ -8479,3 +8479,14 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    défilement intérieur propre, leur en-tête hors du défilement, et le compte
    de ce qui est montré sur le total. Aucun écran de l'app ne grandit sans
    fin.]
+
+« 1 oui  2 ) regarde sur lenachweis pdf 3) oui » (08.10.2026, Wilfrid, CEO, à 1 h 12, réponses aux trois questions de l'import 440 : ① « Absperrposten » vaut-il SIPO, code 100 ? ② « Helfer ATWS », « ATWS Helfer », « HFE Helfer » : quelle fonction paie ? ③ « RINGO » en KW 41 est-ce Ringo Fischer ?)
+
+[→ (463) IMPORT DE L'EINSATZPLANUNG, TROIS RÈGLES : ① « ABSPERRPOSTEN » EST
+   SIPO (CODE 100) ; ② POUR « HELFER ATWS », « ATWS HELFER » ET « HFE HELFER »,
+   LA FONCTION QUI PAIE SE LIT SUR LE LEISTUNGSNACHWEIS PDF (l'original de
+   Wilfrid et ses manuels, clause 230) ; ③ « RINGO » EST RINGO FISCHER. Reçu
+   le 08.10.2026. Le lecteur applique ① et ③ (fiche de Ringo Fischer par son
+   identifiant Stammdaten), et ② se lit dans les colonnes de fonction de
+   l'original du Leistungsnachweis : le rôle qui y a sa colonne est celui qui
+   paie, l'autre mot est une précision, et le résultat s'inscrit ici.]

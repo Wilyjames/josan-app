@@ -23,13 +23,14 @@ import { PAUSE_DEF, setPausenregel } from "../../lohn.js";
 import { LNW_FWD, LNW_INFRAGO, AUSFALL_NACH_STATUS, normKunde } from "../../kunden.js";
 import { lnwVorbereiten } from "../../lnw.js";
 import { neuesDokument, neueVersion, entscheidungEintrag, D_FREIGABE } from "../objekt.js";
-import { dokumentPdfAusgabe, BEIBLATT_UNTERTITEL, LNW_OHNE_ORIGINAL } from "../pdf.js";
-import { ORIGINAL_LNW_FWD, ORIGINAL_LNW_INFRAGO, ORIGINAL_CHECKLISTE, ORIGINAL_KONTROLLE } from "../original/index.js";
+import { dokumentPdfAusgabe, BEIBLATT_UNTERTITEL } from "../pdf.js";
+import { ORIGINAL_LNW_FWD, ORIGINAL_LNW_INFRAGO, originalSchluessel } from "../original/index.js";
 import { unterschriftFeld } from "../original/unterschriftFelder.js";
 import { zonenVon, unterschreiben, darfZoneUnterschreiben } from "../unterschrift.js";
 import {
-  LNW_ORIGINAL_SCHLUESSEL, lnwStueckGilt, gueltigeAusgabe, ausgabeAusserKategorie, stueckAufOriginal,
-} from "../lnwOriginal.js";
+  nurOriginalGabarit, NUR_ORIGINAL_VORLAGEN, KEIN_ORIGINAL_TEXT, ausgabeStand, vomSystemErzeugt,
+  AUSGABE_STAND, KATEGORIE_SYSTEM_ERZEUGT,
+} from "../nurOriginal.js";
 import { sammleDokumente } from "../../../modules/datencenter/logic.js";
 import { emptyBlock } from "../../woche.js";
 import { fassungUeberholt, planStaendeDesDokuments } from "../fassungStand.js";
@@ -104,14 +105,16 @@ describe("449 · aucun Leistungsnachweis sur un gabarit de la maison", () => {
   it("un modèle LNW-… sans original est REFUSÉ, avec son motif, et rien n'est tiré", async () => {
     const { gabarit, dok } = lnw(LNW_INFRAGO);
     for (const id of ["LNW-PAPIER", "LNW-ERFUNDEN"]) {
-      await expect(dokumentPdfAusgabe({ ...gabarit, id }, { ...dok, vorlage: id })).rejects.toThrow(LNW_OHNE_ORIGINAL);
+      await expect(dokumentPdfAusgabe({ ...gabarit, id }, { ...dok, vorlage: id })).rejects.toThrow(KEIN_ORIGINAL_TEXT);
     }
   }, 60000);
 
-  it("les originaux du LN nommés ici sont ceux de la table des originaux", () => {
-    expect([...LNW_ORIGINAL_SCHLUESSEL].sort()).toEqual([ORIGINAL_LNW_FWD, ORIGINAL_LNW_INFRAGO].sort());
-    expect(LNW_ORIGINAL_SCHLUESSEL).not.toContain(ORIGINAL_CHECKLISTE);
-    expect(LNW_ORIGINAL_SCHLUESSEL).not.toContain(ORIGINAL_KONTROLLE);
+  it("la règle commune (nurOriginal.js) porte les trois Leistungsnachweise, chacun sur un original de Wilfrid", () => {
+    for (const id of ["LNW-FWD", "LNW-FSG", "LNW-INFRAGO"]) {
+      expect(nurOriginalGabarit({ id }), id).toBe(true);
+      expect(NUR_ORIGINAL_VORLAGEN, id).toContain(id);
+      expect([ORIGINAL_LNW_FWD, ORIGINAL_LNW_INFRAGO]).toContain(originalSchluessel({ id }));
+    }
   });
 });
 
@@ -121,29 +124,23 @@ describe("451 · une pièce tirée hors de l'original n'est pas un document de l
   const neu = { dateiId: "dokp-neu", name: "Josan_LNW-INFRAGO_neu.pdf", am: "2026-10-08T08:00:00.000Z", original: "lnw-infrago", beiblattSeiten: 0 };
   const mitBeiblatt = { ...neu, dateiId: "dokp-bb", beiblattSeiten: 1 };
 
-  it("la pièce sans marque, ou avec une feuille de la maison, est écartée ; l'original seul compte", () => {
+  it("la pièce sans marque, ou avec une feuille de la maison, est « vom System erzeugt » ; l'original seul compte", () => {
     const d = (ausgabe) => ({ id: "dok-x", vorlage: "LNW-INFRAGO", ausgabe });
-    expect(stueckAufOriginal(neu)).toBe(true);
-    expect(lnwStueckGilt(d(alt), alt)).toBe(false);
-    expect(lnwStueckGilt(d(mitBeiblatt), mitBeiblatt)).toBe(false);
-    expect(lnwStueckGilt(d(neu), neu)).toBe(true);
-    expect(gueltigeAusgabe(d(alt))).toBe(null);
-    expect(ausgabeAusserKategorie(d(alt))).toBe(true);
-    expect(ausgabeAusserKategorie(d(neu))).toBe(false);
-    // Ce lot ne juge pas la Checkliste ni la Kontrolle : elles « gelten ».
-    expect(lnwStueckGilt({ vorlage: "Baustellen-Checkliste" }, alt)).toBe(true);
+    expect(ausgabeStand(d(neu))).toBe(AUSGABE_STAND.ORIGINAL);
+    expect(ausgabeStand(d(alt))).toBe(AUSGABE_STAND.VOM_SYSTEM);
+    expect(ausgabeStand(d(mitBeiblatt))).toBe(AUSGABE_STAND.VOM_SYSTEM);
+    expect(vomSystemErzeugt(d(alt))).toBe(true);
+    expect(vomSystemErzeugt(d(neu))).toBe(false);
   });
 
-  it("le Datencenter ne liste pas la pièce du système, il liste l'original rempli", () => {
+  it("le Datencenter range la pièce du système sous « Vom System erzeugt », l'original sous sa catégorie, rien n'est effacé", () => {
     const docs = sammleDokumente({ ausgangsdokumente: [
       { id: "dok-a", vorlage: "LNW-INFRAGO", version: 1, zustand: "gesendet", ausgabe: alt },
       { id: "dok-b", vorlage: "LNW-INFRAGO", version: 1, zustand: "gesendet", ausgabe: neu },
-      { id: "dok-c", vorlage: "Baustellen-Checkliste", version: 1, zustand: "gesendet", ausgabe: alt },
     ] });
-    const ids = docs.map((x) => x.id);
-    expect(ids).not.toContain("ausgangsdokument:dok-a");
-    expect(ids).toContain("ausgangsdokument:dok-b");
-    expect(ids, "la Checkliste n'est pas de ce lot").toContain("ausgangsdokument:dok-c");
+    const kat = (id) => (docs.find((x) => x.id === id) || {}).kategorie;
+    expect(kat("ausgangsdokument:dok-a")).toBe(KATEGORIE_SYSTEM_ERZEUGT);
+    expect(kat("ausgangsdokument:dok-b")).toBe("ausgangsdokument");
   });
 
   it("le Postfach garde le dossier, sans la pièce du système, et le dit", async () => {
@@ -158,7 +155,8 @@ describe("451 · une pièce tirée hors de l'original n'est pas un document de l
   it("une pièce tirée aujourd'hui porte sa marque : l'original, sans feuille de la maison", async () => {
     const { gabarit, dok } = lnw(LNW_FWD);
     const a = await dokumentPdfAusgabe(gabarit, dok);
-    expect(stueckAufOriginal({ original: a.original, beiblattSeiten: a.beiblattSeiten })).toBe(true);
+    expect(ausgabeStand({ vorlage: "LNW-FWD", ausgabe: { dateiId: "x", original: a.original, beiblattSeiten: a.beiblattSeiten } }))
+      .toBe(AUSGABE_STAND.ORIGINAL);
   }, 60000);
 });
 
