@@ -11,6 +11,7 @@ import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { fuhrparkRepository } from "./repository.js";
+import { fahrzeugTuevQuelle, fuehrerscheinQuelle } from "../../lib/vorschau/fuhrpark.js";
 
 export function useFuhrpark() {
   const q = useQuery({
@@ -106,4 +107,33 @@ export function useVerbrauchEinstellungen() {
     queryFn: () => fuhrparkRepository.einstellungen(),
   });
   return q.data || {};
+}
+
+// ============================================================
+//  07.10.2026 · SMART v2, lot J partie 1 (clauses 384 et 385) — LES DEUX
+//  SOURCES DE LA VORSCHAU DU FUHRPARK, pour la file unique. Même forme que
+//  `useMaterialMenueQuellen` : le même magasin que l'écran du Fuhrpark, le
+//  producteur pur de `lib/vorschau/fuhrpark.js`, et `undefined` tant que rien
+//  n'a été lu (une source absente se dit « nicht gemessen », jamais zéro).
+// ============================================================
+export function useFuhrparkVorschauQuellen(weeks, mitarbeiter) {
+  const q = useQuery({
+    queryKey: ["fuhrpark", "uebersicht"],
+    queryFn: () => fuhrparkRepository.uebersicht(),
+  });
+  return useMemo(() => {
+    const d = q.data;
+    if (d === undefined || d === null || typeof d !== "object") {
+      return { fahrzeugTuevLaeuftAb: undefined, fuehrerscheinLaeuftAb: undefined };
+    }
+    const jetzt = new Date();
+    const tuev = fahrzeugTuevQuelle({ fahrzeuge: d.fahrzeuge || [], jetzt });
+    const fs = fuehrerscheinQuelle({
+      weeks, mitarbeiter, fuehrerscheine: d.fuehrerscheine || {}, zuordnungen: d.zuordnungen || [], jetzt,
+    });
+    return {
+      fahrzeugTuevLaeuftAb: tuev === null ? undefined : tuev,
+      fuehrerscheinLaeuftAb: fs === null ? undefined : fs,
+    };
+  }, [q.data, weeks, mitarbeiter]);
 }

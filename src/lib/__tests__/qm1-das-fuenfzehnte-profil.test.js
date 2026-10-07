@@ -47,7 +47,7 @@ import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
 import {
   DISPO_ALLOW, DROLE_LABEL, DROLE_IC, DROLE_DESC, DROLE_ORDER, DROLE_START,
-  ROLE_TOPICS, SCHREIB_BEREICHE, ALLE_PROFILE, startAnsicht, darfSchreiben,
+  ROLE_TOPICS, SCHREIB_BEREICHE, ALLE_PROFILE, startAnsicht, metierAnsicht, LAGE_ANSICHT, darfSchreiben,
   bilanzAbschnitte, schreibRollen, istProfil,
 } from "../roles.js";
 import { KOORD_ROLLEN } from "../../modules/koordination/logic.js";
@@ -64,6 +64,9 @@ const VUES = [
   // general de tt ce qu il a a faire », et c est desormais son atterrissage.
   "qmcockpit",
   "postfach",                                              // son plan de travail (Wortlaut 287)
+  // 07.10.2026 · SMART v2 (clause 384, réponse 1) : la Lage, l'écran d'arrivée
+  // de CHAQUE profil, au socle commun ; le Postfach reste son écran de métier.
+  "lage",
   "plan", "quartal", "bilanz", "monat", "datencenter", "dokumentation", // le socle
   // QM2 (01.10) : le registre des écarts, « Abweichungen und Maßnahmen » du
   // §8 du concept. Il entre par le socle commun, parce que signaler est
@@ -142,7 +145,10 @@ describe("QM1 ① le profil existe de bout en bout", () => {
   //  l Ubersicht existe, en TETE de sa liste de vues, a un clic de son menu.
   it("il atterrit sur son Baustellen-Postfach, et jamais sur le module des Projekte", () => {
     expect(DROLE_START[QM]).toBe("postfach");
-    expect(startAnsicht(QM)).toBe("postfach");
+    // 07.10.2026 · clause 384 (réponse 1) : il ARRIVE sur sa Lage ; son écran de
+    // MÉTIER, celui de la clause 287, reste le Postfach et se lit par metierAnsicht.
+    expect(startAnsicht(QM)).toBe(LAGE_ANSICHT);
+    expect(metierAnsicht(QM)).toBe("postfach");
     expect(DROLE_START[QM], "projekte signerait ses gestes « Projektmanager »").not.toBe("projekte");
     expect(DISPO_ALLOW[QM], "le Postfach est son plan de travail").toContain("postfach");
     expect(DISPO_ALLOW[QM][0], "et son Ubersicht ouvre sa liste").toBe("qmcockpit");
@@ -302,6 +308,10 @@ const SEIT_QM1 = Object.freeze([
   // CHAQUE profil. Ce qu'il répond se juge question par question, par le droit
   // du profil (`lib/assistent/faktenraum.js`), jamais par l'entrée du menu.
   "assistent",
+  // 07.10.2026 · SMART v2 (clause 384, réponse 1) : la Lage, écran d'arrivée de
+  // chaque profil, au socle commun. Ce qu'elle MONTRE se juge fait par fait
+  // par la file unique (entscheidungenFuer), jamais par l'entrée du menu.
+  "lage",
 ]);
 
 describe("QM1 ⑥ personne d'autre n'a rien perdu", () => {
@@ -310,7 +320,10 @@ describe("QM1 ⑥ personne d'autre n'a rien perdu", () => {
       const avantQM2 = DISPO_ALLOW[profil].filter((v) => !SEIT_QM1.includes(v));
       expect(avantQM2, `${profil} a gagné ou perdu une vue hors de SEIT_QM1`)
         .toHaveLength(vues);
-      expect(startAnsicht(profil)).toBe(start);
+      // 07.10.2026 · clause 384 (réponse 1) : l'arrivée est la Lage pour tous ;
+      // l'accueil de MÉTIER, lui, n'a pas bougé.
+      expect(startAnsicht(profil)).toBe(LAGE_ANSICHT);
+      expect(metierAnsicht(profil)).toBe(start);
     });
   }
 
@@ -338,6 +351,8 @@ describe("QM1 ⑥ personne d'autre n'a rien perdu", () => {
     // quinze ; ce qu il repond, lui, se juge question par question par le
     // droit du profil, et jamais par l entree du menu.
     assistent: null,
+    // 07.10.2026 · clause 384 (réponse 1) : la Lage est au socle, donc aux quinze.
+    lage: null,
   });
 
   it("les vues nées depuis QM1 vont au socle, ou à une liste NOMMÉE de profils", () => {

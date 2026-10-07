@@ -9,7 +9,7 @@
 export { default as FuhrparkBereich } from "./components/FuhrparkBereich.jsx";
 export { default as FuhrparkWaechter } from "./components/FuhrparkWaechter.jsx";
 export { default as FahrzeugProtokollSheet } from "./components/FahrzeugProtokollSheet.jsx";
-export { useFuhrpark, useVerbrauchEinstellungen } from "./hooks.js";
+export { useFuhrpark, useVerbrauchEinstellungen, useFuhrparkVorschauQuellen } from "./hooks.js";
 export { fuhrparkRepository, fuhrparkBackend, seedeDemoFuhrpark, FUHRPARK_KEY } from "./repository.js";
 export {
   FAHRZEUG_STATUS, VERBRAUCH_STANDARD, statusInfo, tuevInfo, fahrzeugNutzungssperre,

@@ -8,6 +8,10 @@
 // ============================================================
 export { default as JosanBand, JosanMarke, JosanSatz } from "./components/JosanBand.jsx";
 export { default as Lage } from "./components/Lage.jsx";
+// Les composants des autres fenêtres (clause 387), ré-exportés pour la coque.
+export { default as LageMitarbeiter } from "./components/LageMitarbeiter.jsx";
+export { default as KatalogSchirm } from "./components/KatalogSchirm.jsx";
+export { default as WoerterbuchSchirm } from "./components/WoerterbuchSchirm.jsx";
 export { default as JosanKnopf } from "./components/JosanKnopf.jsx";
 export { SMART_ANKER, SMART_ANKER_LISTE } from "./anker.js";
 export { geraeteSpeicher } from "./speicher.js";

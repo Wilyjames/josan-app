@@ -55,7 +55,8 @@ export const VERBEN = Object.freeze({
   },
   bereite_vor: {
     de: ["bereite", "vorbereiten", "erstell", "erstelle", "lege", "anlegen", "trag", "eintragen",
-      "fulle", "starte", "bereinige", "speichere", "schreib", "buche", "stell", "setz"],
+      "fulle", "starte", "bereinige", "speichere", "schreib", "buche", "stell", "setz",
+      "spiel", "einspielen"],
     fr: ["prepare", "preparer", "etablis", "cree", "creer", "saisis", "constitue", "rassemble",
       "comble", "lance", "nettoie", "enregistre", "ecris", "reserve", "compose", "fixe"],
     en: ["prepare", "create", "build", "compile", "enter", "fill", "start", "clean", "save",
@@ -110,6 +111,32 @@ export const VERBEN = Object.freeze({
   simuliere: {
     de: ["simuliere", "simulier"], fr: ["simule"], en: ["simulate"], tr: ["simule"],
     pl: ["zasymuluj", "symuluj"], ro: ["simuleaza"],
+  },
+  bearbeite: {
+    de: ["bearbeite", "bearbeiten", "erfass", "erfasse"],
+    fr: ["traite", "traiter", "enregistre un"],
+    en: ["handle", "process"], tr: ["isle", "islemek"],
+    pl: ["obsluz", "zarejestruj"], ro: ["trateaza", "inregistreaza"],
+  },
+  schlage_vor: {
+    de: ["schlag", "schlage", "vorschlagen"], fr: ["propose", "proposer"],
+    en: ["propose", "suggest"], tr: ["oner"], pl: ["zaproponuj"], ro: ["propune"],
+  },
+  verschiebe: {
+    de: ["verschieb", "verschiebe", "vertage"], fr: ["reporte", "decale"],
+    en: ["postpone", "move"], tr: ["ertele"], pl: ["przesun"], ro: ["muta", "amana"],
+  },
+  lehne_ab: {
+    de: ["lehn", "lehne", "ablehnen"], fr: ["refuse", "rejette"],
+    en: ["decline", "reject"], tr: ["reddet"], pl: ["odrzuc"], ro: ["refuza", "respinge"],
+  },
+  uebersetze: {
+    de: ["ubersetz", "ubersetze"], fr: ["traduis", "traduire"],
+    en: ["translate"], tr: ["cevir"], pl: ["przetlumacz"], ro: ["tradu"],
+  },
+  frage_an: {
+    de: ["frag", "fragen"], fr: ["demande a", "interroge"], en: ["ask"],
+    tr: ["sor"], pl: ["zapytaj"], ro: ["intreaba"],
   },
   erinnere: {
     de: ["erinnere", "mahne", "mahnen", "fordere"], fr: ["relance", "rappelle", "demande", "exige"],
@@ -336,7 +363,14 @@ function alleAusTabelle(tabelle, n, sprache) {
         if (n.includes(stamm)) { out.push({ id, text: stamm }); break; }
         continue;
       }
-      const treffer = w.find((m) => m === stamm || m.startsWith(stamm) || fastGleich(m, stamm));
+      //  LA TOLÉRANCE AUX FAUTES NE VAUT PAS POUR LES MOTS COURTS. Mesuré le
+      //  07.10.2026 : « eine » et « cine » (« qui » en roumain) ne diffèrent
+      //  que d'une lettre, et toute phrase allemande portant « eine » devenait
+      //  une question « wer ». Un verbe se reconnaît donc par son début, et la
+      //  faute n'est pardonnée qu'à partir de six lettres, où la collision
+      //  entre deux langues n'existe plus.
+      const treffer = w.find((m) => m === stamm || m.startsWith(stamm)
+        || (stamm.length >= 6 && fastGleich(m, stamm)));
       if (treffer) { out.push({ id, text: treffer }); break; }
     }
   }
