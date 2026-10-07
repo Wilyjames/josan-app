@@ -15,6 +15,8 @@ export default {
     "Zur Unterschrift senden": "Envoyer à la signature",
     "Die Akte konnte nicht angelegt werden.": "L'Akte n'a pas pu être créée.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Arbeiter/Helfer: nicht im Leistungsnachweis": "Arbeiter/Helfer : pas dans le Leistungsnachweis",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Konzept SMART, Lot J": "Concept SMART, lot J",
     "Konzept Datencenter": "Concept Datencenter",
     "Konzept Leistungsnachweis digital": "Concept Leistungsnachweis numérique",
@@ -12928,6 +12930,8 @@ export default {
     "Zur Unterschrift senden": "Send for signature",
     "Die Akte konnte nicht angelegt werden.": "The Akte could not be created.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Arbeiter/Helfer: nicht im Leistungsnachweis": "Arbeiter/Helfer: not on the Leistungsnachweis",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Konzept SMART, Lot J": "SMART concept, lot J",
     "Konzept Datencenter": "Datencenter concept",
     "Konzept Leistungsnachweis digital": "Digital Leistungsnachweis concept",
@@ -25820,6 +25824,8 @@ export default {
     "Zur Unterschrift senden": "İmzaya gönderin",
     "Die Akte konnte nicht angelegt werden.": "Akte oluşturulamadı.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Arbeiter/Helfer: nicht im Leistungsnachweis": "Arbeiter/Helfer: Leistungsnachweis'ta yok",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Konzept SMART, Lot J": "SMART konsepti, J partisi",
     "Konzept Datencenter": "Datencenter konsepti",
     "Konzept Leistungsnachweis digital": "Dijital Leistungsnachweis konsepti",
@@ -38711,6 +38717,8 @@ export default {
     "Vorbereitung anlegen und prüfen": "Utwórz i sprawdź przygotowanie",
     "Zur Unterschrift senden": "Wyślij do podpisu",
     "Die Akte konnte nicht angelegt werden.": "Nie udało się utworzyć Akte.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Arbeiter/Helfer: nicht im Leistungsnachweis": "Arbeiter/Helfer: nie w Leistungsnachweis",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Konzept SMART, Lot J": "Koncepcja SMART, partia J",
     "Konzept Datencenter": "Koncepcja Datencenter",
@@ -51609,6 +51617,8 @@ export default {
     "Vorbereitung anlegen und prüfen": "Creați și verificați pregătirea",
     "Zur Unterschrift senden": "Trimiteți spre semnare",
     "Die Akte konnte nicht angelegt werden.": "Akte nu a putut fi creat.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Arbeiter/Helfer: nicht im Leistungsnachweis": "Arbeiter/Helfer: nu în Leistungsnachweis",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Konzept SMART, Lot J": "Conceptul SMART, lotul J",
     "Konzept Datencenter": "Conceptul Datencenter",
