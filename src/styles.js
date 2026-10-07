@@ -18469,5 +18469,8 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 /* Sous 621 px, le corps est le TIROIR (.pa2-koerper.pa2-auf, 86vh, defile
    deja) : la regle du bureau ne le touche pas. */
 /* ---- fin WORTLAUT 437 ---- */
+/* ---- WORTLAUT 435 bis : le geste « Zeile löschen » de la ligne de personne ---- */
+.k2-zeile-weg{margin-left:var(--sp-1,4px);padding:var(--sp-1,4px) var(--sp-2,8px);flex:none}
+/* ---- fin WORTLAUT 435 bis ---- */
 
 `;

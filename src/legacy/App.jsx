@@ -8604,6 +8604,28 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // plus aucun champ — mesure a l'ecran en production, R08-A6-REPETITION.json.
   // Le fait est d'ECRAN, jamais ecrit dans la semaine : aucune ligne fantome
   // ne doit survivre a un rechargement (K-0079, les seize « (offen) »).
+  // Wortlaut 435 (07.10.2026) : « on doit pouvoir löschen une ligne ». La
+  // LIGNE DE PERSONNE du Kasten ouvert. Une rangée se recrée en dix secondes :
+  // une question, pas de mot à taper. Elle nomme la personne effective de la
+  // rangée (« abgerechnet als » d abord) et ses jours ; vide, pas de question.
+  // Les confirmés des jours touchés reconfirment (meldeAenderung, comme setTitle).
+  const delPersonenZeile=async(bi,pi)=>{
+    if(nurLesen)return;
+    const row=week&&week.blocks[bi]&&week.blocks[bi].pers[pi];
+    if(!row)return;
+    const tageMitName=[];const namen=[];
+    for(let d=0;d<7;d++){const pd=row.perDay&&row.perDay[d];if(!pd)continue;
+      const n=clean(effektiveZelle(pd).name);
+      if(n){tageMitName.push(d);if(!namen.includes(n))namen.push(n);}}
+    if(namen.length&&!await frage({titel:tt("Diese Personenzeile löschen?"),gefahr:true,text:namen.join(", "),
+      details:tt("Betroffene Tage")+": "+tageMitName.map(d=>tt(DAYS_S[d])).join(", "),
+      okLabel:tt("Zeile löschen")}))return;
+    tageMitName.forEach(d=>{try{meldeAenderung(bi,d);}catch(err){console.warn("[plan] Änderungs-Notif",err);}});
+    mut(w=>{w.blocks[bi].pers.splice(pi,1);});
+    logEreignis({domaene:"plan",aktion:"personenzeile_geloescht",ref:week.tag,vorher:namen.join(", ")||null,nachher:null,
+      details:{bi,pi}}).catch(()=>{});
+    toast(tt("Zeile gelöscht"));
+  };
   const addP=(bi,d)=>{
     const pi=(week&&week.blocks[bi]&&week.blocks[bi].pers.length)||0;
     mut(w=>{const row=leereZeile();
@@ -9887,7 +9909,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                   onWahl={({wert})=>setP(bi,pi,d,"gemeldet",wert)}
                   onLeeren={()=>setP(bi,pi,d,"gemeldet","")}
                   zeileChips={(en)=>(<>{auslChip(en.name)}{ruheChip(en.name,week.tag,d)}{noteChip(en.name,{gemeldet:en.name,maId:en.maId})}</>)}
-                  chips={<>{auslChip(nmC)}{ruheChip(nmC,week.tag,d)}{noteChip(nmC,pd)}{a&&<span className="wchip red">{a}!</span>}{/* 02.10.2026 · SMART v1 §6 — la personne est absente sur sa Schicht : la chaîne du remplacement s ouvre ICI, là où l absence se voit. */}{a&&!nurLesen&&<button type="button" className="wchip" data-anker="kette.oeffnen" title={tt("Ersatz vorbereiten")} onClick={()=>setErsatzKette({bi,pi,d})}>🔁 {tt("Ersatz vorbereiten")}</button>}{dbl&&<span className="wchip amber" title={tt("Am selben Tag mehrfach eingeplant")+": "+dblWo}>{tt("Doppel:")} {dayCount[pd.gemeldet+"|"+d]}{tt("×")}</span>}{exp.length>0&&<span className="wchip red" title={exp.join(", ")}>⚠ {tt("Zert. abgelaufen")}</span>}{az.map((w,wj)=><span key={wj} className="wchip amber" title="Arbeitszeitgesetz">⚠ {w}</span>)}</>}/></td>
+                  chips={<>{auslChip(nmC)}{ruheChip(nmC,week.tag,d)}{noteChip(nmC,pd)}{a&&<span className="wchip red">{a}!</span>}{/* 02.10.2026 · SMART v1 §6 — la personne est absente sur sa Schicht : la chaîne du remplacement s ouvre ICI, là où l absence se voit. */}{a&&!nurLesen&&<button type="button" className="wchip" data-anker="kette.oeffnen" title={tt("Ersatz vorbereiten")} onClick={()=>setErsatzKette({bi,pi,d})}>🔁 {tt("Ersatz vorbereiten")}</button>}{dbl&&<span className="wchip amber" title={tt("Am selben Tag mehrfach eingeplant")+": "+dblWo}>{tt("Doppel:")} {dayCount[pd.gemeldet+"|"+d]}{tt("×")}</span>}{exp.length>0&&<span className="wchip red" title={exp.join(", ")}>⚠ {tt("Zert. abgelaufen")}</span>}{az.map((w,wj)=><span key={wj} className="wchip amber" title="Arbeitszeitgesetz">⚠ {w}</span>)}</>}/>{!nurLesen&&<button type="button" className="k2-mini danger k2-zeile-weg" data-anker="kasten.person-loeschen"
+                  title={tt("Diese Personenzeile löschen")} onClick={()=>delPersonenZeile(bi,pi)}>🗑</button>}</td>
                 <td><NamensWahl anker="k2-abgerechnet" wert={pd.abgerechnet||""} eintraege={maEintraegeFuer(pd.funktion)} tt={tt}
                   className={"k2-in cell"+(bstFarbe&&bstAufAb?" bst-nm-"+bstFarbe:"")}
                   title={bstAufAb?bstTitel:""} platzhalter={tt("wie gemeldet")} disabled={nurLesen}
