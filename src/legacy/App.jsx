@@ -4188,6 +4188,17 @@ function Dispo(props){
   // liste NON LUE en zéro mesuré. On lit donc le succès de la requête.
   const anfragenMenue=ltMenueQ.isSuccess&&ltMenueQ.data?ltMenueQ.data.anfragen:undefined;
   const startVonMenue=(n)=>{const m=maByName(data.stammdaten,n);return (m&&m.start)||"";};
+  // 07.10.2026 · SMART v2, lot J — LA VORSCHAU DU LOHN, DÉCLARÉE AVANT D'ÊTRE
+  // LUE. Elle était déclarée cent lignes PLUS BAS que le `useMemo` qui la lit :
+  // au premier rendu, « Cannot access 'lohnVorschau' before initialization », et
+  // l'écran entier de l'Administrator ne se chargeait plus (vu au navigateur le
+  // 07.10 à 11 h 50, sur origin/v2-socle). Une `const` se déclare avant sa
+  // première lecture, et c'est la deuxième fois en une nuit : la coque est
+  // longue, et l'ordre des lignes y est une règle, pas un détail.
+  // L'écran du Lohn remonte { monatNichtAbschliessbar } quand il a lu sa
+  // Prüfung ; tant qu'il n'a pas été ouvert, la clé reste absente et la règle
+  // dit « nicht gelesen ». La coque ne recalcule pas la Prüfung.
+  const[lohnVorschau,setLohnVorschau]=useState(null);
   const menueWelt=useMemo(()=>weltFuerKoordination({
     jetzt:new Date().toISOString(),
     // La semaine ouverte porte ses Schichten en défaut (S-075). Sans semaine,
@@ -4321,11 +4332,8 @@ function Dispo(props){
   // 07.10.2026 · SMART v2, lot F (concept V2 §8) — le dossier de décision ouvert
   // depuis « Warum ? » : l'identifiant de la tâche de la file, ou null.
   const[smartDossier,setSmartDossier]=useState(null);
-  // 07.10.2026 · SMART v2, lot J (fenêtre Reprise, lohn-vorschau-file) — la
-  // Vorschau du Lohn : l'écran du Lohn remonte { monatNichtAbschliessbar } quand
-  // il a lu sa Prüfung ; tant qu'il n'a pas été ouvert, la clé reste absente et
-  // la règle dit « nicht gelesen ». La coque ne recalcule pas la Prüfung.
-  const[lohnVorschau,setLohnVorschau]=useState(null);
+  // (La Vorschau du Lohn est déclarée plus haut, avant le `useMemo` du menu
+  //  qui la lit : voir la note du 07.10 au-dessus de `menueWelt`.)
   // 07.10.2026 · SMART v2, lot D3 — la cloche du profil, passée sans filtre à
   // l'assistant : c'est lui qui reconnaît une réponse de relais (istRelaisAntwort).
   const smartMeldungen=useSmartMeldungen({art:"dispo",drole});
