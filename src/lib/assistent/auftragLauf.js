@@ -1,0 +1,212 @@
+// ============================================================
+//  LE LIVRE DES ORDRES — SMART lot D partie 2 (concept V2 §7.2, règles 3 à 5).
+//
+//  07.10.2026. `auftragKatalog.js` PRÉPARE un ordre ; ici il est EXÉCUTÉ, et
+//  il laisse une trace que personne n'a besoin de croire sur parole :
+//
+//  ① UN COMPTE RENDU ÉTAPE PAR ÉTAPE (règle 3). Chaque étape dit si elle est
+//    passée, et sinon POURQUOI. Une étape qui suit une étape manquée n'est pas
+//    comptée comme ratée : elle est « pas tentée », parce qu'une chaîne ne
+//    continue pas sur une marche cassée, et qu'un rapport qui confond les deux
+//    ment deux fois.
+//
+//  ② LA LISTE DE L'APPAREIL (lot F). L'ordre entre dans `auftraege.js` avant
+//    de partir, et son état final y est posé : `erledigt` si tout est passé,
+//    `gescheitert` AVEC SON MOTIF sinon. Si le stockage n'a pas répondu, on le
+//    DIT (`gemerkt: false`) au lieu d'écraser une liste qu'on n'a pas lue.
+//
+//  ③ LA BOUCLE FERMÉE. Quand l'ordre résout une tâche de la file, la trace du
+//    Verlauf porte son identifiant dans `ref.aufgabe` : c'est par là que le
+//    bilan (`lib/smart/bilanz.js`) sait ce que Josan a vraiment fermé.
+//
+//  ④ « MACH DAS RÜCKGÄNGIG » (règle 4). Une chaîne se défait geste par geste,
+//    là où la porte le permet. Là où un MESSAGE est parti, rien ne s'efface :
+//    un second message est PROPOSÉ, et il part comme tout le reste, sur un oui.
+//
+//  CE FICHIER N'OUVRE AUCUNE PORTE LUI-MÊME : il appelle celles que l'hôte
+//  lui donne, par leur nom, et une porte absente est un refus nommé.
+// ============================================================
+import { clean } from "../format.js";
+import {
+  STUFE, STAND, auftragNeu, auftragMerken, auftragSetzen, auftragPerson,
+} from "./auftraege.js";
+import { TUER } from "./auftragKatalog.js";
+
+const txt = (v) => clean(v == null ? "" : String(v));
+
+/** Les refus de ce module, en allemand ; l'écran les traduit. */
+export const LAUF_REFUS = Object.freeze({
+  ohne_auftrag: { code: "ohne_auftrag", text: "Ohne vorbereiteten Auftrag wird nichts ausgeführt." },
+  ohne_schritte: { code: "ohne_schritte", text: "Ein Auftrag ohne Schritte führt nichts aus." },
+  ohne_akteur: { code: "ohne_akteur", text: "Wer handelt, braucht einen Namen: ein Profil allein ist keine Person." },
+  ohne_tuer: { code: "ohne_tuer", text: "Diese Tür gibt der Schirm nicht her; der Schritt wird nicht ausgeführt." },
+  nicht_versucht: { code: "nicht_versucht", text: "Nicht versucht: ein früherer Schritt ist nicht durchgegangen." },
+  nichts_zu_widerrufen: { code: "nichts_zu_widerrufen", text: "An diesem Schritt gibt es nichts zu widerrufen." },
+  schon_gesendet: { code: "schon_gesendet", text: "Die Nachricht ist unterwegs: sie wird nicht gelöscht, eine zweite wird vorgeschlagen." },
+});
+
+/** L'état d'une étape du compte rendu. */
+export const SCHRITT_STAND = Object.freeze({
+  DURCH: "durch", GESCHEITERT: "gescheitert", NICHT_VERSUCHT: "nicht_versucht",
+});
+
+/**
+ *  L'EXÉCUTION D'UN ORDRE PRÉPARÉ.
+ *
+ *  @param auftrag  ce que `zuAuftrag` a rendu (`{ id, titel, stufe, schritte }`).
+ *  @param opt.akteur   la PERSONNE de la session (un rôle nu ne suffit pas).
+ *  @param opt.tueren   `{ sende, logEreignis, gehZu, veilleSetzen, … }`.
+ *  @param opt.speicher le stockage de l'appareil, ou `null`.
+ *  @param opt.frage    la phrase d'origine, pour la trace.
+ *  @param opt.aufgabe  l'identifiant de la tâche de la file que cet ordre
+ *                      résout, ou `null` : c'est lui qui ferme la boucle.
+ *  @returns `{ ok, refus, auftragId, gemerkt, bericht, spur, rueckgaengig }`.
+ */
+export async function auftragAusfuehren(auftrag, opt = {}) {
+  const a = auftrag && typeof auftrag === "object" ? auftrag : null;
+  const nein = (refus) => ({ ok: false, refus, auftragId: null, gemerkt: false, bericht: [], spur: false, rueckgaengig: [] });
+  if (!a) return nein(LAUF_REFUS.ohne_auftrag);
+  const schritte = Array.isArray(a.schritte) ? a.schritte : [];
+  if (!schritte.length) return nein(LAUF_REFUS.ohne_schritte);
+  const name = auftragPerson(opt.akteur);
+  if (!name) return nein(LAUF_REFUS.ohne_akteur);
+
+  const tueren = opt.tueren && typeof opt.tueren === "object" ? opt.tueren : {};
+  const speicher = opt.speicher || null;
+  const jetzt = opt.jetzt || new Date().toISOString();
+
+  //  L'ordre entre dans la liste AVANT de partir : si la machine s'éteint au
+  //  milieu, il reste une trace de ce qui a été voulu.
+  const eintrag = auftragNeu({
+    titel: a.titel, stufe: a.stufe || STUFE.VORBEREITEN, person: opt.akteur,
+    frage: opt.frage || null, geste: { art: "auftrag", auftrag: a.id || null }, zeit: jetzt,
+  });
+  if (eintrag.refus) return nein(eintrag.refus);
+  const gemerkt = Boolean(auftragMerken(speicher, eintrag));
+
+  const bericht = [];
+  const getan = [];
+  let gefallen = false;
+  for (const s of schritte) {
+    if (gefallen) {
+      bericht.push({ porte: s.porte, text: s.text, stand: SCHRITT_STAND.NICHT_VERSUCHT, refus: LAUF_REFUS.nicht_versucht });
+      continue;
+    }
+    const tuer = tueren[s.porte];
+    if (typeof tuer !== "function") {
+      bericht.push({ porte: s.porte, text: s.text, stand: SCHRITT_STAND.GESCHEITERT, refus: LAUF_REFUS.ohne_tuer });
+      gefallen = true;
+      continue;
+    }
+    try {
+      const ergebnis = await tuer({ ...(s.args || {}), von: name });
+      bericht.push({ porte: s.porte, text: s.text, stand: SCHRITT_STAND.DURCH, ergebnis: ergebnis == null ? null : ergebnis });
+      getan.push({ porte: s.porte, args: s.args || {}, text: s.text, ergebnis: ergebnis == null ? null : ergebnis });
+    } catch (err) {
+      bericht.push({
+        porte: s.porte, text: s.text, stand: SCHRITT_STAND.GESCHEITERT,
+        refus: { code: "tuer_verweigert", text: txt(err && err.message) || LAUF_REFUS.ohne_tuer.text },
+      });
+      gefallen = true;
+    }
+  }
+
+  const ok = !gefallen;
+  //  L'ÉTAT FINAL. `zeigen` est déjà soldé à la naissance : on ne le solde pas
+  //  deux fois (la liste refuserait, et elle aurait raison).
+  if (eintrag.stand !== STAND.ERLEDIGT && gemerkt) {
+    const grund = ok ? null : (bericht.find((b) => b.stand === SCHRITT_STAND.GESCHEITERT) || {}).text || LAUF_REFUS.ohne_tuer.text;
+    auftragSetzen(speicher, eintrag.id, ok ? STAND.ERLEDIGT : STAND.GESCHEITERT, grund, jetzt);
+  }
+
+  //  LA TRACE. Le code d'action est écrit en littéral pour que le balayage
+  //  k1676 le voie émis. Il reste `assistent_anfrage_gesendet` : un code propre
+  //  aux ordres (`assistent_auftrag_ausgefuehrt`) demanderait sa ligne dans
+  //  `AKTION_LABEL` (App.jsx) et ses cinq langues, et ce fichier n'y touche pas.
+  let spur = false;
+  if (typeof tueren.logEreignis === "function") {
+    try {
+      await tueren.logEreignis({
+        domaene: "assistent", aktion: "assistent_anfrage_gesendet",
+        akteur: name,
+        rolle: opt.akteur && typeof opt.akteur === "object" ? txt(opt.akteur.rolle) || null : null,
+        ref: { auftrag: eintrag.id, aufgabe: opt.aufgabe || null, frage: opt.frage || null },
+        details: { titel: a.titel, schritte: bericht.map((b) => ({ porte: b.porte, stand: b.stand })) },
+      });
+      spur = true;
+    } catch { spur = false; }
+  }
+
+  return { ok, refus: null, auftragId: eintrag.id, gemerkt, bericht, spur, rueckgaengig: getan };
+}
+
+// ------------------------------------------------------------
+//  « MACH DAS RÜCKGÄNGIG » (règle 4)
+// ------------------------------------------------------------
+/** Ce qu'on peut défaire, par porte. Une porte absente de cette table ne se
+ *  défait pas : on le DIT, on ne l'invente pas. */
+const WIDERRUF = Object.freeze({
+  [TUER.VEILLE]: { porte: "veilleZuruecknehmen", text: "Die gesetzte Wache zurücknehmen" },
+  [TUER.KETTE]: { porte: "ketteAbbrechen", text: "Die begonnene Kette abbrechen" },
+  [TUER.PLAN]: { porte: "planZuruecknehmen", text: "Die Änderung im Plan zurücknehmen" },
+  [TUER.UNTERKUNFT]: { porte: "unterkunftZuruecknehmen", text: "Die vorbereitete Entscheidung zurücknehmen" },
+});
+
+/**
+ *  LE PLAN DU RETOUR EN ARRIÈRE, lu sur ce qui est VRAIMENT passé.
+ *
+ *  Trois sorties par étape, et jamais une quatrième :
+ *   · `widerruf` : une porte sait défaire ce geste ;
+ *   · `gegenmeldung` : un message est parti, il ne s'efface pas ; un SECOND
+ *     message est proposé, et il attend son propre oui (réponse 10) ;
+ *   · `nichts` : il n'y avait rien à défaire (une navigation, une trace).
+ */
+export function rueckgaengigPlan(lauf) {
+  const getan = lauf && Array.isArray(lauf.rueckgaengig) ? lauf.rueckgaengig : [];
+  //  L'ordre INVERSE : on défait par où l'on est arrivé.
+  return [...getan].reverse().map((s) => {
+    if (s.porte === TUER.SENDE) {
+      return {
+        art: "gegenmeldung", porte: TUER.SENDE, text: "Eine zweite Nachricht vorschlagen, die die erste zurücknimmt",
+        args: { an: (s.args && s.args.an) || null, typ: "mitteilung", betreff: "Rücknahme", bezug: s.ergebnis || null },
+        refus: LAUF_REFUS.schon_gesendet,
+      };
+    }
+    const w = WIDERRUF[s.porte];
+    if (w) return { art: "widerruf", porte: w.porte, text: w.text, args: s.args || {} };
+    return { art: "nichts", porte: s.porte, text: s.text, refus: LAUF_REFUS.nichts_zu_widerrufen };
+  });
+}
+
+/**
+ *  LE RETOUR EN ARRIÈRE LUI-MÊME. Il exécute les `widerruf` dont la porte
+ *  existe, et il RAPPORTE les `gegenmeldung` sans les envoyer : un message
+ *  n'est jamais envoyé par un retour en arrière, il est proposé.
+ */
+export async function rueckgaengigAusfuehren(lauf, opt = {}) {
+  const plan = rueckgaengigPlan(lauf);
+  const tueren = opt.tueren && typeof opt.tueren === "object" ? opt.tueren : {};
+  const bericht = [], vorschlaege = [];
+  for (const p of plan) {
+    if (p.art === "gegenmeldung") { vorschlaege.push(p); continue; }
+    if (p.art === "nichts") {
+      bericht.push({ porte: p.porte, text: p.text, stand: SCHRITT_STAND.NICHT_VERSUCHT, refus: p.refus });
+      continue;
+    }
+    const tuer = tueren[p.porte];
+    if (typeof tuer !== "function") {
+      bericht.push({ porte: p.porte, text: p.text, stand: SCHRITT_STAND.GESCHEITERT, refus: LAUF_REFUS.ohne_tuer });
+      continue;
+    }
+    try {
+      await tuer({ ...(p.args || {}) });
+      bericht.push({ porte: p.porte, text: p.text, stand: SCHRITT_STAND.DURCH });
+    } catch (err) {
+      bericht.push({
+        porte: p.porte, text: p.text, stand: SCHRITT_STAND.GESCHEITERT,
+        refus: { code: "tuer_verweigert", text: txt(err && err.message) || LAUF_REFUS.ohne_tuer.text },
+      });
+    }
+  }
+  return { bericht, vorschlaege, ok: bericht.every((b) => b.stand !== SCHRITT_STAND.GESCHEITERT) };
+}

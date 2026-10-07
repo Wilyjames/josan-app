@@ -211,6 +211,7 @@ import { DIMENSIONEN } from "../lib/smart/dimensionen.js";
 import { lageMitarbeiter } from "../lib/smart/lageMitarbeiter.js";
 import { auftraegeLesen as smartAuftraegeLesen, auftragSetzen as smartAuftragSetzen, STAND as SMART_AUFTRAG_STAND } from "../lib/assistent/auftraege.js";
 import { aufschuebeLesen as smartAufschuebeLesen, spaeter as smartSpaeter } from "../lib/smart/aufschub.js";
+import { wacheNeu, wacheMerken } from "../lib/assistent/veille.js";
 import { berufFuer as assistentBeruf } from "../lib/assistent/lesart.js";
 import { materialNichtErhaltenQuelle } from "../modules/material/nichterhalten.js";
 import { faul } from "../components/FaulerBildschirm.jsx";
@@ -5202,7 +5203,18 @@ function Dispo(props){
             verfuegbarkeit:props.verf!=null?props.verf:null,qualis:Array.isArray(props.qualis)?props.qualis:null,
             maFunktionen:(vwAssistent&&vwAssistent.maFunktionen)||null,
             antraege:Array.isArray(antraege)?antraege:null,kunden:null,zeitbefunde:null,ersatzKette:false})}
-          tueren={{sende:(n)=>notificationsRepository.sende(n),logEreignis,gehZu:(z)=>{oeffneZiel(z);}}}/></div>}
+          tueren={{sende:(n)=>notificationsRepository.sende(n),logEreignis,gehZu:(z)=>{oeffneZiel(z);},
+            // 07.10.2026 · SMART v2, lot D partie 1 (clauses 380, 385 ; concept V2 §7) — LES PORTES
+            // QUE L ASSISTANT OUVRE SUR ORDRE, aux noms et arguments que lib/assistent/auftragKatalog.js
+            // attend. veilleSetzen pose une Wache sur l appareil (lib/assistent/veille.js) ;
+            // ketteStarten mene a l ecran des absences, ou la chaine de remplacement s ouvre sur la
+            // personne (son remplacant est un choix humain, jamais celui de l assistant) ;
+            // unterkunftEntscheiden mene a la Pruefung de l Unterkunft. planSchreiben n est PAS
+            // offerte : la creation d une ligne par phrase n a pas encore sa porte, et l ordre le dit
+            // (fehlt: tuer:planSchreiben) au lieu de fabriquer.
+            veilleSetzen:({text,art,ziel}={})=>{const w=wacheNeu({text,art,ziel,sprache:LANG});if(!w)return {ok:false,refus:"ohne_art"};const l=wacheMerken(smartSpeicher(),w);return l?{ok:true,wache:w.id}:{ok:false,refus:"speicher_stumm"};},
+            ketteStarten:({kette,person}={})=>{if(String(kette||"")!=="abwesenheit")return {ok:false,refus:"unbekannte_kette"};oeffneZiel({view:"abwesenheiten"});return {ok:true,geoeffnet:"abwesenheiten",person:person||null};},
+            unterkunftEntscheiden:({ort,person}={})=>{oeffneZiel({view:"unterkunft",anker:"unterkunft-entscheidung"});return {ok:true,geoeffnet:"unterkunft",ort:ort||null,person:person||null};}}}/></div>}
         {/* 07.10.2026 · SMART v2, lot C (clause 381 : « on doit savoir tout ce
             qu'on peut lui demander ») — LE CATALOGUE « Was kann ich dich fragen ? »
             de la fenêtre « Tâches manquantes », sous l'assistant : chaque phrase

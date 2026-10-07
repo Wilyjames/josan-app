@@ -17182,6 +17182,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 .jd-dim{display:inline-flex;align-items:center;gap:4px;padding:1px var(--sp-2);
  border-radius:var(--r-voll);background:var(--flaeche-tief);
  font-size:var(--t-mikro);font-weight:var(--fw-stark);color:var(--tx-muted);white-space:nowrap}
+.jd-ic{flex:0 0 auto;font-size:var(--t-text)}
 .jd-text{font-size:var(--t-text);font-weight:var(--fw-stark);color:var(--tinte);
  overflow-wrap:break-word;min-width:0}
 .jd-rot .jd-text{color:var(--st-gefahr)}
@@ -17239,6 +17240,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
  font-size:var(--t-klein);font-weight:var(--fw-stark);cursor:pointer}
 .lage-tab-an{background:var(--akzent-weich);border-color:var(--akzent);color:var(--akzent-tx)}
 .lage-liste{margin-top:var(--sp-2)}
+.lage-dimensionen,.lage-auftraege{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
 .lage-dim-liste{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-3);
  grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
 .lage-dim{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-3);
@@ -17502,6 +17504,8 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
   .vb-kopf { padding: 8px 10px; }
   .vb-liste { padding: 0 10px 10px; }
 }
+/* 07.10.2026 : la classe que le volet ecrit et que sa feuille ne portait pas. */
+.vb-stand-text{font-size:var(--t-klein);color:var(--tx-muted);overflow-wrap:break-word}
 /* ---- fin LOT E, Verbunden ---- */
 /* ---- SMART v2 - LOT H2, la boucle fermee (fenetre Reprise), colle depuis src/modules/smart/bilanz.css.txt ---- */
 /* ============================================================
@@ -17537,6 +17541,64 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 .bz-leer{margin:0;font-size:var(--fs-sm);color:var(--tx-muted)}
 /* ---- fin BOUCLE FERMEE ---- */
 /* ---- fin LOT H2, la boucle fermee ---- */
+/* ---- SMART v2 - LOT C2, la ligne Verstanden (fenetre Taches manquantes), colle depuis src/modules/assistent/verstanden.css.txt ---- */
+/* ============================================================
+   SMART lot C — la ligne « Verstanden » sous une réponse de Josan.
+
+   Ce fichier N'EST PAS chargé par l'app : il attend d'être collé dans
+   src/styles.js par la fenêtre qui tient ce fichier (clause 387). Les classes
+   ja-* de l'assistant existent déjà ; celles-ci s'y ajoutent sans en toucher
+   une seule.
+
+   Aucune couleur inventée : les jetons de la maison. La pastille est un bouton,
+   donc elle garde la hauteur d'une cible tactile, et la ligne se replie au
+   téléphone au lieu de pousser la réponse hors de l'écran.
+   ============================================================ */
+
+.ja-verstanden{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);
+  margin:0 0 var(--sp-2);padding-bottom:var(--sp-1);border-bottom:1px solid var(--linie-weich)}
+.ja-verstanden .ja-chips{display:flex;flex-wrap:wrap;gap:var(--sp-1)}
+
+.ja-vst{display:inline-flex;align-items:center}
+.ja-vst-chip{min-height:var(--tap);max-width:100%;overflow-wrap:break-word;text-align:left}
+.ja-vst-wort{font-weight:var(--fw-stark);color:var(--tx-muted)}
+
+.ja-vst-edit{display:inline-flex;align-items:center;gap:var(--sp-1)}
+.ja-vst-feld{min-height:var(--tap);min-width:0;flex:1 1 140px;padding:0 var(--sp-2);
+  font:var(--t-text);color:var(--tinte);background:var(--flaeche);
+  border:1px solid var(--linie);border-radius:var(--r-s)}
+.ja-vst-feld:focus-visible{outline:2px solid var(--fokus);outline-offset:1px}
+
+@media (max-width:420px){
+  .ja-verstanden{gap:var(--sp-1)}
+  .ja-vst-edit{flex:1 1 100%}
+}
+/* ---- fin LOT C2, la ligne Verstanden ---- */
+/* ---- SMART v2 - LOT H, le Pruefassistent (fenetre Reprise), colle depuis src/modules/lohn/pruefassistent.css.txt ---- */
+/* ============================================================
+   SMART v2 . LOT H du §13 . 07.10.2026 : LE PRUEFASSISTENT (classes pa-*).
+   A poser dans src/styles.js par la fenetre qui coordonne.
+   Jetons seulement : aucune couleur en dur, aucun degrade, aucun important.
+   AUCUN ACCENT GRAVE : styles.js est un gabarit.
+   La phrase de tete de Josan en premier, les causes en pastilles qui passent
+   a la ligne ; les onglets a 44 px au pouce.
+   ============================================================ */
+.pa-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);padding:var(--sp-2) var(--sp-3);
+ margin-bottom:var(--sp-2);border:var(--bd);border-radius:var(--r-s);background:var(--flaeche);min-width:0}
+.pa-marke{display:inline-flex;align-items:center;gap:var(--sp-1);color:var(--akzent-tx);font-size:var(--fs-sm)}
+.pa-satz{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);color:var(--tinte);
+ font-weight:var(--fw-stark);overflow-wrap:break-word;min-width:0}
+.pa-punkt{display:inline-flex;align-items:center;gap:4px;font-weight:400;color:var(--tx-body)}
+.pa-tabs{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-2)}
+.pa-tabs>.chip-pick{min-height:var(--tap);padding-left:var(--sp-3)}
+.pa-wer{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1);margin-top:var(--sp-1)}
+.pa-label{font-size:var(--fs-sm);color:var(--tx-muted)}
+.pa-gedaechtnis{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.pa-erfahrung{font-weight:400;color:var(--tx-muted)}
+/* ---- fin PRUEFASSISTENT ---- */
+/* ---- fin LOT H, le Pruefassistent ---- */
+
+
 
 
 

@@ -13,7 +13,12 @@ import { useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro, clean, gleicherName } from "../../../lib/format.js";
 import { heuteIso } from "../../../lib/dates.js";
-import { lohnAnomalien, lohnSimulation, lohnErklaerung, gemischteStunden, lohnZeilenAus, lohnBlocker } from "../pruefassistent.js";
+import { lohnAnomalien, lohnSimulation, lohnErklaerung, gemischteStunden, lohnZeilenAus, lohnBlocker,
+  pruefPunkte, pruefGruppen, beifahrerKopf, pruefGedaechtnis } from "../pruefassistent.js";
+// 07.10.2026 · SMART v2 §7.5 — le signe de la couche : la phrase de tête est
+// celle de Josan, et elle le porte.
+import { JosanMarke } from "../../smart/components/JosanBand.jsx";
+import { DROLE_LABEL } from "../../../lib/roles.js";
 // 04.09 (R01 · A9) — « ANSEHEN » a ete lu a 3,74:1 par la sonde (le jeton
 // `.kf-chip.orange`) ; l'encre lisible et son calcul sont dans `../farben.js`.
 import { AMBER_LESBAR } from "../farben.js";
@@ -26,9 +31,14 @@ const SCHWERE_FARBE = { hoch: "rot", mittel: "orange", niedrig: "grau" };
  * `kraftstoff` : les retenues carburant encore ouvertes
  * `statusMap`  : la confirmation par Einsatz (null si l'option est off)
  */
+/** Le nom d'un responsable : le libellé du profil, ou « Mitarbeiter ». */
+const verantwortlichWort = (r) => (r === "mitarbeiter" ? "Mitarbeiter" : (DROLE_LABEL[r] || r));
+
 export default function PruefassistentPanel({ res, monat, vorschuesse = [],
-  kraftstoff = [], vormonatBrutto = null, statusMap = null, sd, onZiel = null }) {
+  kraftstoff = [], vormonatBrutto = null, statusMap = null, sd, onZiel = null, vormonate = null }) {
   const [erklaertFuer, setErklaertFuer] = useState(null);
+  // §7.5.3 — « au choix d'un onglet » : par cause, ou par personne.
+  const [nach, setNach] = useState("ursache");
 
   // ---- l'adaptateur vit maintenant dans pruefassistent.js : le contrôle de
   //      clôture lit EXACTEMENT la même chose que ce panneau. ----
@@ -80,6 +90,22 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
   const nullEuro = useMemo(() => ((res && res.rows) || [])
     .filter((r) => +r.ohneSatz > 0)
     .map((r) => ({ name: clean(r.name), n: +r.ohneSatz })), [res]);
+  // 07.10.2026 · §7.5 — les causes groupées, la phrase de tête, la mémoire.
+  // Tout vient de la logique pure ; l'écran ne compte rien lui-même.
+  const punkte = useMemo(() => pruefPunkte(anomalien, res), [anomalien, res]);
+  const gruppen = useMemo(() => pruefGruppen(punkte, "ursache"), [punkte]);
+  const kopf = useMemo(() => beifahrerKopf(punkte), [punkte]);
+  const gedaechtnis = useMemo(() => {
+    if (!Array.isArray(vormonate)) return pruefGedaechtnis(null);
+    // Les mois passés se lisent par la MÊME porte que le mois courant
+    // (`lohnZeilenAus` puis `lohnAnomalien`). Leurs Vorschüsse et leurs
+    // retenues carburant ne sont pas relus : l'écran le dit (`ohneAbzuege`).
+    const vergangen = vormonate.filter((v) => v && v.res).map((v) => ({
+      monat: v.monat,
+      anomalien: lohnAnomalien(lohnZeilenAus({ res: v.res, vorschuesse: [], kraftstoff: [], statusMap, sd }), null, heuteIso()),
+    }));
+    return pruefGedaechtnis([{ monat, anomalien }, ...vergangen]);
+  }, [vormonate, monat, anomalien, statusMap, sd]);
   const bereit = blocker.gesamt === 0;
 
   return (
@@ -95,6 +121,23 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
             : `⚠ ${blocker.gesamt} ${tt("schwere Punkte offen")}`}</span>
       </div>
       <div className="sec-b">
+        {/* §7.5.5 — JOSAN PARLE LE PREMIER. La phrase nomme les causes qui
+            bloquent, chacune avec son compte dans une pastille ; elle se
+            raccourcit à mesure et devient « Keine Auffälligkeiten ». Elle
+            porte le signe de la couche : c'est l'Assistent qui parle. La
+            clôture reste le clic de la Lohn. */}
+        <div className="pa-kopf" data-anker="lohn-pruef-beifahrer">
+          <span className="pa-marke"><JosanMarke /><b>{tt("Assistent")}</b></span>
+          {kopf.abschliessbar
+            ? <span className="pa-satz" data-anker="lohn-pruef-beifahrer-frei">{tt("Keine Auffälligkeiten — der Monat kann abgeschlossen werden.")}</span>
+            : <span className="pa-satz" data-anker="lohn-pruef-beifahrer-offen">
+              {tt("Der Monat ist ohne diese Punkte nicht abschließbar:")}
+              {kopf.punkte.map((p) => (
+                <span key={p.typ} className="pa-punkt">
+                  <span className="kf-chip rot">{p.anzahl}</span> {tt(p.satz)}
+                </span>))}
+            </span>}
+        </div>
         <div className="hint">{tt("Nur die Auffälligkeiten — was stimmt, steht hier nicht. Nichts wird automatisch geändert: jede Zeile nennt den Mitarbeiter und was zu prüfen ist.")}</div>
 
         {/* La simulation AVANT clôture : la masse, ce qui reste ouvert, et
@@ -133,10 +176,45 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
               <span>{tt("Ausfallschichten")}</span></div>}
         </div>
 
+        {(anomalien.length > 0 || nullEuro.length > 0) &&
+          <div className="pa-tabs no-print" role="tablist" data-anker="lohn-pruef-gruppierung">
+            {[["ursache", "Nach Ursache"], ["person", "Nach Person"]].map(([k, w]) => (
+              <button key={k} type="button" role="tab" aria-selected={nach === k ? "true" : "false"}
+                className={"chip-pick" + (nach === k ? " on" : "")} data-anker={"lohn-pruef-nach-" + k}
+                onClick={() => setNach(k)}>{tt(w)}</button>))}
+          </div>}
+
+        {(anomalien.length > 0 || nullEuro.length > 0) && nach === "ursache" &&
+          <div className="kf-liste" style={{ marginTop: 10 }} data-anker="lohn-pruef-ursachen">
+            {gruppen.map((g) => {
+              const inhalt = <>
+                <span className={"kf-chip " + (g.blockiert ? "rot" : "orange")}
+                  style={g.blockiert ? undefined : { color: AMBER_LESBAR }}>{g.anzahl}</span>
+                <span>{tt(g.satz)}</span>
+              </>;
+              return (
+                <div key={g.key} className={"kf-item " + (g.blockiert ? "rot" : "orange")}
+                  data-anker="lohn-pruef-ursache" data-ursache={g.key}>
+                  <div className="kf-item-h">
+                    {g.ziel && onZiel
+                      ? <button type="button" className="kf-item-z kf-item-z-klick" title={tt("Zur Stelle springen")}
+                        onClick={() => onZiel(g.ziel)}>{inhalt}<span className="grow" />
+                        <span className="kf-spring no-print" aria-hidden="true">›</span></button>
+                      : <div className="kf-item-z">{inhalt}</div>}
+                  </div>
+                  <div className="pa-wer">
+                    <span className="pa-label">{tt("Zuständig")}:</span>
+                    {g.verantwortlich.map((r) => <span key={r} className="kf-chip grau">{tt(verantwortlichWort(r))}</span>)}
+                  </div>
+                  <div className="fns">{g.personen.join(", ")}</div>
+                </div>);
+            })}
+          </div>}
+
         {!anomalien.length && !nullEuro.length
           ? <div className="okrow" style={{ marginTop: 10 }}>✓
             <span>{tt("Keine Auffälligkeiten — der Monat kann abgeschlossen werden.")}</span></div>
-          : <div className="kf-liste" style={{ marginTop: 10 }}>
+          : nach !== "person" ? null : <div className="kf-liste" style={{ marginTop: 10 }}>
             {/* S08 — le taux manquant EN PREMIER : c'est le seul point qui
                 rende un euro FAUX, pas seulement douteux. Il mene la ou il se
                 repare (les Stundenlöhne), comme les regles ⑨ et ⑩. */}
@@ -224,6 +302,29 @@ export default function PruefassistentPanel({ res, monat, vorschuesse = [],
                 })()}
               </div>))}
           </div>}
+
+        {/* §7.5.6 — LA MÉMOIRE : ce qui revient chez une même personne sur
+            les trois derniers mois, compté et non deviné. Sans mois passés
+            lus, la section le dit. Les Vorschüsse et retenues carburant des
+            mois passés ne sont pas relus, et la note le dit aussi. */}
+        <div className="pa-gedaechtnis" data-anker="lohn-pruef-gedaechtnis" style={{ marginTop: 12 }}>
+          <div className="lbl">{tt("Kommt wieder")} <span className="pa-erfahrung">· {tt("Erfahrung")}</span></div>
+          {!gedaechtnis.gemessen
+            ? <div className="fns" data-anker="lohn-pruef-gedaechtnis-stumm">{tt("nicht gemessen")}</div>
+            : gedaechtnis.wiederholt.length
+              ? <div className="kf-liste">
+                {gedaechtnis.wiederholt.map((w) => (
+                  <div key={w.name + w.typ} className="kf-item" data-anker="lohn-pruef-wiederholt">
+                    <div className="kf-item-h"><b className="kf-item-t">👤 {w.name}</b><span className="grow" />
+                      <span className="kf-chip grau">{w.monate.length} / {gedaechtnis.monateGelesen}</span></div>
+                    <div className="fns">{tt(w.satz)} · {w.monate.join(", ")}</div>
+                  </div>))}
+              </div>
+              : <div className="fns">{tt("Nichts wiederholt sich in den gelesenen Monaten.")}</div>}
+          {gedaechtnis.gemessen
+            ? <div className="fns">{tt("Vorschüsse und Kraftstoff-Abzüge der Vormonate werden hier nicht nachgelesen.")}</div>
+            : null}
+        </div>
 
         {/* §8.2 MIXTE — Büro et Baustelle comptés séparément, puis
             consolidés. Ne s'affiche que pour ceux qui font les deux.
