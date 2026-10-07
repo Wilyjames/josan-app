@@ -1,0 +1,33 @@
+// ============================================================
+//  SMART v2 · LOT J, PARTIE 1 · 07.10.2026 — LA VORSCHAU DU MATERIAL.
+//  (Concept V2 §3, ligne Vorschau : « matériel dû » ; §13 J ; clause 385.)
+//
+//  Une SOURCE de la file unique : le matériel dont le retour est DÛ et
+//  dépassé. La règle du radar du module (`offeneRueckgaben`, Wortlaut 160 et
+//  S77 : Einsatz terminé, trop longtemps dehors, chantier supprimé) est LUE,
+//  jamais recopiée. Ce qui est déjà en Prüfung (retour photographié, en
+//  attente de Freigabe) ne se réclame plus.
+//
+//  `null` quand l'inventaire ou les mouvements n'ont pas été lus.
+// ============================================================
+import { offeneRueckgaben } from "../../modules/material/logic.js";
+
+const txt = (v) => String(v == null ? "" : v).trim();
+
+/** @returns {Array|null} un objet par (article × Baustelle) en retard. */
+export function materialRueckgabeQuelle({
+  inventar = null, bewegungen = null, weeks = null, rueckgaben = [], jetzt = null,
+} = {}) {
+  if (!Array.isArray(inventar) || !Array.isArray(bewegungen)) return null;
+  const now = jetzt instanceof Date && !isNaN(jetzt) ? jetzt : new Date();
+  return offeneRueckgaben(inventar, bewegungen, Array.isArray(weeks) ? weeks : [], now,
+    Array.isArray(rueckgaben) ? rueckgaben : [])
+    .filter((r) => r && r.ueberfaellig && (+r.menge || 0) > (+r.inPruefung || 0))
+    .map((r) => ({
+      id: `${txt(r.artikelId)}|${txt(r.baustelle)}`,
+      name: txt(r.name),
+      baustelle: txt(r.baustelle) === "—" ? "" : txt(r.baustelle),
+      stand: txt(r.grund),
+      frist: txt(r.entfallenFrist || r.ende).slice(0, 10),
+    }));
+}
