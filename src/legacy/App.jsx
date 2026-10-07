@@ -4188,6 +4188,26 @@ function Dispo(props){
   // liste NON LUE en zéro mesuré. On lit donc le succès de la requête.
   const anfragenMenue=ltMenueQ.isSuccess&&ltMenueQ.data?ltMenueQ.data.anfragen:undefined;
   const startVonMenue=(n)=>{const m=maByName(data.stammdaten,n);return (m&&m.start)||"";};
+  // 07.10.2026 · SMART v2 — LES ÉTATS DE LA COUCHE SMART, déclarés AVANT le monde
+  // de la file qui les lit (un `const` lu avant sa ligne lève « Cannot access
+  // before initialization », mesuré à l'écran par Wilfrid le 07.10 au matin).
+  // Lot A : les reports « Später » vivent sur l'appareil ; un compteur force la
+  // relecture après chaque écriture (trois états : null = stockage muet, [] =
+  // rien, liste = lu).
+  const[smartAufschubTick,setSmartAufschubTick]=useState(0);
+  // Lot C : une phrase du catalogue devient la question de l'assistant.
+  const[assistentStart,setAssistentStart]=useState({text:"",t:0});
+  // Lot F (concept V2 §8) : le dossier ouvert depuis « Warum ? », ou null.
+  const[smartDossier,setSmartDossier]=useState(null);
+  // Lot J (fenêtre Reprise) : l'écran du Lohn remonte { monatNichtAbschliessbar }
+  // quand il a lu sa Prüfung ; tant qu'il n'a pas été ouvert, la clé reste
+  // absente et la règle dit « nicht gelesen ». La coque ne recalcule rien.
+  const[lohnVorschau,setLohnVorschau]=useState(null);
+  // Lot D3 : la cloche du profil, passée sans filtre à l'assistant.
+  const smartMeldungen=useSmartMeldungen({art:"dispo",drole});
+  // Lot H (clause 384 réponse 9, clause 392) : le Wörterbuch de la maison.
+  const smartWb=useWoerterbuch();
+  const smartAufschuebe=useMemo(()=>smartAufschuebeLesen(smartSpeicher()),[smartAufschubTick]);
   const menueWelt=useMemo(()=>weltFuerKoordination({
     jetzt:new Date().toISOString(),
     // La semaine ouverte porte ses Schichten en défaut (S-075). Sans semaine,
@@ -4311,29 +4331,6 @@ function Dispo(props){
       if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"instant",block:"start"});
     }catch{/* un sélecteur refusé ne coûte jamais la navigation */}});}
     catch{/* pas de rAF (banc, rendu serveur) : la vue est ouverte, cela suffit */}};
-  // 07.10.2026 · SMART v2, lot A — les reports « Später » vivent sur l'appareil ;
-  // un compteur force la relecture après chaque écriture (trois états : null
-  // = stockage muet, [] = rien, liste = lu).
-  const[smartAufschubTick,setSmartAufschubTick]=useState(0);
-  // 07.10.2026 · SMART v2, lot C — une phrase du catalogue devient la question de
-  // l'assistant : un jeton de temps force le remontage avec son texte de départ.
-  const[assistentStart,setAssistentStart]=useState({text:"",t:0});
-  // 07.10.2026 · SMART v2, lot F (concept V2 §8) — le dossier de décision ouvert
-  // depuis « Warum ? » : l'identifiant de la tâche de la file, ou null.
-  const[smartDossier,setSmartDossier]=useState(null);
-  // 07.10.2026 · SMART v2, lot J (fenêtre Reprise, lohn-vorschau-file) — la
-  // Vorschau du Lohn : l'écran du Lohn remonte { monatNichtAbschliessbar } quand
-  // il a lu sa Prüfung ; tant qu'il n'a pas été ouvert, la clé reste absente et
-  // la règle dit « nicht gelesen ». La coque ne recalcule pas la Prüfung.
-  const[lohnVorschau,setLohnVorschau]=useState(null);
-  // 07.10.2026 · SMART v2, lot D3 — la cloche du profil, passée sans filtre à
-  // l'assistant : c'est lui qui reconnaît une réponse de relais (istRelaisAntwort).
-  const smartMeldungen=useSmartMeldungen({art:"dispo",drole});
-  // 07.10.2026 · SMART v2, lot H (clause 384 réponse 9, clause 392) — le Wörterbuch
-  // de la maison : magasin « state:woerterbuch », porte SQL posée par la
-  // migration 20261007050000 (seul l'Administrator écrit, tous lisent).
-  const smartWb=useWoerterbuch();
-  const smartAufschuebe=useMemo(()=>smartAufschuebeLesen(smartSpeicher()),[smartAufschubTick]);
   const go=(v,ziel)=>{if(rechtNochDa()&&allow.includes(v)){setView(v);
     if(ziel&&ziel.anker)zumAnker(ziel.anker);
     return true;}

@@ -17534,6 +17534,8 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 /* 07.10.2026 : le bouton « Verbunden » d une ligne de la table MITARBEITER (App.jsx). */
 .edp-verbunden{min-height:var(--tap);padding:0 var(--sp-2);border:1px solid var(--linie);border-radius:var(--r-voll);
  background:var(--flaeche);color:var(--tinte);font-size:var(--t-mikro);font-weight:var(--fw-stark);cursor:pointer}
+.vb-gruppe.vb-voll{opacity:1}
+.vb-gruppe.vb-leer{opacity:.85}
 /* ---- fin LOT E, Verbunden ---- */
 /* ---- SMART v2 - LOT H2, la boucle fermee (fenetre Reprise), colle depuis src/modules/smart/bilanz.css.txt ---- */
 /* ============================================================
