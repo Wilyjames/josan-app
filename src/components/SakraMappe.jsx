@@ -32,6 +32,9 @@ import { NICHT_GEMESSEN, ABSCHNITT_LABEL, stummeAbschnitte, ZU_ART } from "../li
 // ce que la Mappe montre, la copie du jour sur l'appareil, et les gestes pris
 // sans réseau avec leur état. Elle se tait quand elle n'a rien à dire.
 import UnterwegsLeiste from "./UnterwegsLeiste.jsx";
+// 07.10.2026 — « consigne modifiée depuis sa dernière consultation » (concept
+// SMART) : le bloc lit le Schwarzes Brett et nomme ce qui reste à confirmer.
+import MappeAushaenge from "../modules/anschlaege/components/MappeAushaenge.jsx";
 
 /** Le bandeau d'une section qui n'a pas été lue. Il porte le NOM de la section
  *  et le mot exact de la maison : deux formulations pour une idée finiraient
@@ -201,6 +204,12 @@ export default function SakraMappe({
           </li>))}
       </ul>
     </section>) : null;
+  // Les avis du Schwarzes Brett encore à confirmer, dans les DEUX branches :
+  // une consigne qui a changé vaut aussi un jour sans Schicht.
+  const aushaenge = (
+    <MappeAushaenge leser={{ id: maId || (person && person.maId) || null, name,
+      istSakra: !!(mappe && mappe.istSakra) }}
+      onGehZu={typeof onGehZu === "function" ? onGehZu : null} />);
   // La Mappe elle-même peut ne pas avoir été lue : le plan n'est pas chargé,
   // ou la personne n'a pas de dossier. On ne rend PAS « aucune Schicht ».
   if (!mappe || mappe.gemessen !== true) {
@@ -213,6 +222,7 @@ export default function SakraMappe({
         <Stumm anker="sakra-mappe-ungelesen" titel="Der Plan wurde nicht gelesen" />
         {leiste}
         {zurUnterschrift}
+        {aushaenge}
       </div>
     );
   }
@@ -228,6 +238,7 @@ export default function SakraMappe({
       </div>
       {leiste}
       {zurUnterschrift}
+      {aushaenge}
 
       {/* AUCUNE SCHICHT AUJOURD'HUI — et c'est MESURÉ. La phrase le dit, pour
           qu'on ne la confonde pas avec un plan qui n'a pas été lu. */}

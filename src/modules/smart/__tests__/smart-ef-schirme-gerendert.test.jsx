@@ -158,6 +158,47 @@ describe("SMART · F — la page du dossier, rendue", () => {
     expect(() => rendu(VerbundenPanel, { ergebnis: null })).not.toThrow();
   });
 
+  it("⑨bis  la section « Ursprung » ne montre plus une seule clé de machine", () => {
+    // ============================================================
+    //  VU AU NAVIGATEUR LE 07.10.2026 À 17 H, SUR LA TÊTE DÉPLOYÉE.
+    //  Cette section répondait « befund », « lücke+wortlaut-268 » et
+    //  « nichtErhaltenGemeldet · materialNichtBereit » : trois valeurs justes,
+    //  trois mots de machine. Aucun banc ne pouvait le voir, parce que tous
+    //  vérifiaient que l ancre existe, pas que le mot se lise.
+    //
+    //  CE CAS LIT DONC LE TEXTE, pas les ancres. Une clé de programmeur se
+    //  reconnaît à sa majuscule interne (`nichtErhaltenGemeldet`) ; une
+    //  référence de document brute, à son tiret (`wortlaut-268`). Ni l une ni
+    //  l autre n a sa place dans une phrase.
+    // ============================================================
+    const d = dossierFuer(AUFGABE.id, { welt: WELT, profil: "master" });
+    expect(d.ursprung.gelesen, "le monde inventé doit porter un ursprung").toBe(true);
+    const html = rendu(DossierSchirm, { dossier: d });
+    const section = html.slice(html.indexOf('data-anker="dossier.ursprung"'),
+      html.indexOf('data-anker="dossier.folgen"'));
+    expect(section.length, "la section n a pas été trouvée").toBeGreaterThan(100);
+
+    // Le texte seul, balises ôtées, et sans ce qui est MARQUÉ comme une clé.
+    const sansRoh = section.replace(/<code[^>]*class="ds-roh"[^>]*>[\s\S]*?<\/code>/g, "");
+    const mots = sansRoh.replace(/<[^>]+>/g, " ");
+    // Le motif NOMME ce qu il trouve : un refus muet fait chercher, un refus
+    // nomme fait corriger.
+    const camel = mots.match(/\S*[a-z][A-Z]\S*/g) || [];
+    expect(camel, "clé(s) de programmeur passée(s) en phrase : " + camel.join(" | ")).toEqual([]);
+    for (const cle of ["befund", "wortlaut-", "lücke+", "nichtErhaltenGemeldet",
+      "materialNichtBereit", "eskalationen"]) {
+      expect(mots, `« ${cle} » se lit encore en clair`).not.toContain(cle);
+    }
+    // ET L ÉTIQUETTE A CHANGÉ : « Schicht » disait VACATION a qui lit, et
+    // portait une couche de preuve. Un nom qui ne dit pas ce que la valeur est
+    // ne se corrige pas en traduisant la valeur.
+    expect(section, "l etiquette dit encore « Schicht »").not.toMatch(/>\s*Schicht\s*</);
+    expect(section).toContain("Ebene");
+
+    // TÉMOIN DE L INSTRUMENT : le détecteur voit bien une clé quand il y en a une.
+    expect("x nichtErhaltenGemeldet y").toMatch(/[a-z][A-Z]/);
+  });
+
   it("⑨  sans `onGehZu`, aucune conséquence n'offre de clic", () => {
     const d = dossierFuer(AUFGABE.id, { welt: WELT, profil: "master" });
     expect(d.folgen.anzahl, "le monde inventé porte une conséquence").toBeGreaterThan(0);

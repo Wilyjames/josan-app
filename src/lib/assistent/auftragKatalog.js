@@ -69,6 +69,33 @@ const zeitWort = (zeit) => {
  *  précis sont écrits en premier.
  */
 const ORDNUNG = [
+  // 07.10.2026 — concept Assistent V4 l.61 : le Mitarbeiter dépose un
+  // Tankbeleg par photo et demande un congé. Josan OUVRE l'écran du
+  // Mitarbeiter, rien de plus : la photo se prend et le congé se demande dans
+  // le formulaire, qui porte son propre oui (clause 384 réponse 6). Les deux
+  // portes sont celles des cloches du Mitarbeiter (`bereich`, `modal`).
+  {
+    id: "tankbeleg-hochladen",
+    verben: ["melde"],
+    objekte: ["tankbeleg"],
+    stufe: STUFE.ZEIGEN,
+    titel: "Tankbeleg hochladen",
+    schritte: () => [
+      S(TUER.GEH_ZU, { tab: "antr", bereich: "kraftstoff" },
+        "Den Kraftstoff-Bereich öffnen; dort fotografierst du den Beleg und schickst ihn ab"),
+    ],
+  },
+  {
+    id: "urlaub-beantragen",
+    verben: ["melde"],
+    objekte: ["urlaub"],
+    stufe: STUFE.ZEIGEN,
+    titel: "Urlaub beantragen",
+    schritte: () => [
+      S(TUER.GEH_ZU, { tab: "antr", modal: "urlaub" },
+        "Den Urlaubsantrag öffnen; abgeschickt wird erst dort, mit deinem Ja"),
+    ],
+  },
   {
     id: "ersatz-suchen",
     verben: ["such"],
