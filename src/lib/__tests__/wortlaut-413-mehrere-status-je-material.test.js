@@ -19,6 +19,9 @@ import {
   MATERIAL_STATUS, materialStatusAmTag, bemerkungBefund, statusProTagLesen,
 } from "../lnwMaterial.js";
 import { materialStatusSetzen, nachweisNormalisieren } from "../nachweis.js";
+import * as NACHWEIS from "../nachweis.js";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
 describe("① la forme : une chaîne, des statuts séparés par le signe de la maison", () => {
   it("un seul statut rend exactement ce qu'il rendait avant", () => {
@@ -82,5 +85,19 @@ describe("③ le magasin et le document", () => {
     });
     const r = bemerkungBefund({ vorlage: "infrago", material: n.material, tag: "2026-10-06" });
     expect(r.text).toBe(`2 x Sh2 Aufbau${STATUS_TRENNER}Vorhaltung, 1 x EG Lager`);
+  });
+});
+
+describe("④ la porte que l'écran lit : chaque nom importé par le Schicht-Detail existe dans nachweis.js", () => {
+  // Les bancs lisent lnwMaterial.js en direct ; l'écran lit nachweis.js. Un
+  // export manquant ne rougit donc qu'au navigateur (vu le 07.10 à 21 h :
+  // « does not provide an export named 'statusTeile' »). Ce cas le voit ici.
+  it("NachweisPanel.jsx n'importe de nachweis.js que des noms exportés", () => {
+    const quelle = readFileSync(fileURLToPath(new URL("../../modules/einsatzsteuerung/components/NachweisPanel.jsx", import.meta.url)), "utf8");
+    const m = /import\s*\{([^}]*)\}\s*from\s*["']\.\.\/\.\.\/\.\.\/lib\/nachweis\.js["']/.exec(quelle);
+    expect(m, "l'import de nachweis.js existe").toBeTruthy();
+    const namen = m[1].split(",").map((x) => x.trim()).filter(Boolean).map((x) => x.split(/\s+as\s+/)[0]);
+    const fehlen = namen.filter((n) => !(n in NACHWEIS));
+    expect(fehlen, "noms importés sans export").toEqual([]);
   });
 });
