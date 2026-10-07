@@ -13,6 +13,8 @@
 //    kasten-<bi>                 le Kasten d'une Baustelle dans le Wochenplan
 //    akte-kw<s>-<année>-<bi>     l'Akte de la Baustelle (porte de la phase C)
 //    dossier-<empreinte>         le dossier d'une décision de la file
+//    person-<id>                 la Personalakte d'un Mitarbeiter, par son id
+//                                technique (lot N3), jamais par son nom
 //
 //  RÈGLE 2 DU CONCEPT : une adresse porte des identifiants, JAMAIS un nom. La
 //  clé d'une décision peut contenir le nom d'un homme (`entscheidungen.js`,
@@ -63,6 +65,11 @@ export function empreinte(text) {
   return h.toString(36);
 }
 
+/** Un id technique de Mitarbeiter : lettres, chiffres, tiret, souligné. Un
+ *  id qui porterait autre chose (une espace, un point, un nom) ne s'écrit
+ *  pas dans l'adresse. */
+const PERSON_ID_RE = /^[A-Za-z0-9_-]{1,64}$/;
+
 const ganz = (x) => (Number.isInteger(Number(x)) && Number(x) >= 0 && String(x).trim() !== "" ? Number(x) : null);
 
 /** Le segment de la chose ouverte, ou "" quand rien ne s'écrit. */
@@ -81,6 +88,10 @@ export function objektSegment(objekt) {
     const id = String(objekt.id || "").trim();
     return id ? `dossier-${empreinte(id)}` : "";
   }
+  if (objekt.art === "person") {
+    const id = String(objekt.id || "").trim();
+    return PERSON_ID_RE.test(id) ? `person-${id}` : "";
+  }
   return "";
 }
 
@@ -93,6 +104,8 @@ export function objektLesen(segment) {
   if (m) return { art: "akte", kw: m[1], bi: Number(m[2]) };
   m = /^dossier-([0-9a-z]{1,8})$/.exec(s);
   if (m) return { art: "dossier", empreinte: m[1] };
+  m = /^person-(.+)$/.exec(s);
+  if (m && PERSON_ID_RE.test(m[1])) return { art: "person", id: m[1] };
   return null;
 }
 

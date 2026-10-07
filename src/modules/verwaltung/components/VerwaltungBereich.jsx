@@ -28,6 +28,7 @@ import { VERWALTUNG_RUECKWEG_ROLLEN, VERWALTUNG_KEY, PERSONALAKTE_KEY } from "..
 // appartient : écrit une seule fois, ici seulement lu.
 import { haltGrundSatz, ausstandStempel, neuZurueckgehalten } from "../../../lib/kollisionsText.js";
 import { verlaufAkteur } from "../../../lib/verlauf.js";
+import { ortMelden } from "../../../lib/navigation/ort.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
 // 04.09.2026 (14 h 30) — les props qui rendent un conteneur ouvrable au clic ET
 // au clavier sont écrites UNE seule fois dans la maison (koordination/logic.js).
@@ -2651,7 +2652,10 @@ export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, ba
   //  appartient a l hote (`goto`) : sans lui, aucun bouton ne s affiche, pour
   //  la meme raison.
   // ------------------------------------------------------------
-  weeks = null, qualis = null, onVorschauAktion = null }) {
+  weeks = null, qualis = null, onVorschauAktion = null,
+  // 07.10.2026 · clause 407, lot N3 : la loupe et l'adresse ouvrent la
+  // Personalakte d'UN homme (`{ id, t }`) ; `t` relance le même homme.
+  personZiel = null }) {
   const vw = useVerwaltung();
   const ma = mitarbeiter || [];
   // 04.09.2026, ronde 7 — LE RÔLE, SANS TOUCHER À App.jsx. Ce composant reçoit
@@ -2666,6 +2670,19 @@ export default function VerwaltungBereich({ view, mitarbeiter, toast, akteur, ba
   const darfRueckweg = VERWALTUNG_RUECKWEG_ROLLEN.includes(rolle);
   // 04.09.2026 — le Mitarbeiter ouvert de l'onglet « Bestätigungen ».
   const [akteMaId, setAkteMaId] = useState("");
+  // N3 : la cible vient de la coque (loupe, adresse, Retour). Un id vide
+  // referme le tiroir ; un id inconnu ne choisit personne à la place. Ajusté
+  // PENDANT le rendu, au changement de `t` (et non dans un effet, qui
+  // rendrait l'écran deux fois).
+  const [zielT, setZielT] = useState(null);
+  if (personZiel && personZiel.t !== zielT) {
+    setZielT(personZiel.t);
+    const id = clean(personZiel.id);
+    setAkteMaId(id && ma.some((m) => m && clean(m.id) === id) ? id : "");
+  }
+  // La Personalakte ouverte entre dans l'adresse (`/bestaetigungen/person-<id>`).
+  useEffect(() => { ortMelden("person", view === "bestaetigungen" && akteMaId ? akteMaId : null); }, [view, akteMaId]);
+  useEffect(() => () => ortMelden("person", null), []);
   // 03.09.2026 — LE DÉCLENCHEUR D'ÉCHÉANCE AU CHARGEMENT DE LA VERWALTUNG.
   // Il ne dépend plus de l'ouverture de l'onglet « Dokumente & Scheine » :
   // les six écrans de la Verwaltung le déclenchent, et la porte du magasin

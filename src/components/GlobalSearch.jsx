@@ -10,6 +10,7 @@ import { tt } from "../i18n.js";
 import { C } from "../styles.js";
 import { useMaterial } from "../modules/material/hooks.js";
 import { sucheAlles, MIN_ZEICHEN } from "../lib/globalSuche.js";
+import { JosanMarke } from "../modules/smart/components/JosanBand.jsx";
 // 30.09.2026 · D5 (clause 219, section 4A, règle ⑦) — la loupe lit AUSSI le
 // registre des AKTE et l'étagère des documents. Elle les lit ELLE-MÊME, par
 // leurs portes de lecture : les faire descendre depuis App.jsx aurait ajouté
@@ -104,7 +105,7 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin
             phrase passe à l'assistant telle qu'elle a été tapée. */}
         {query.length >= MIN_ZEICHEN && !results.length && onFragen &&
           <button type="button" className="team-pill suche-zeile suche-josan" data-anker="schale-suche-josan" onClick={fragen}>
-            <span className="suche-ic" aria-hidden="true">J</span>
+            <span className="suche-ic" aria-hidden="true"><JosanMarke /></span>
             <span className="suche-josan-text">{tt("Josan fragen")} : <b>{q.trim()}</b></span>
             <span className="suche-pfeil" aria-hidden="true">→</span></button>}
         {query.length < MIN_ZEICHEN &&

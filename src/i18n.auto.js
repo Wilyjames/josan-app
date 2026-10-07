@@ -1,6 +1,9 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 07.10.2026 - clause 407, navigation, lot N3 : la loupe
+    "Bildschirm": "Écran",
+    "Josan fragen": "Demander à Josan",
     // 07.10.2026 - clause 407, navigation, lot N2 : le fil d Ariane
     "Brotkrumen": "Fil d'Ariane",
     // 07.10.2026 - clause 407, navigation, lot N1 : l adresse de l endroit
@@ -12925,6 +12928,9 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 07.10.2026 - clause 407, navigation, lot N3 : la loupe
+    "Bildschirm": "Screen",
+    "Josan fragen": "Ask Josan",
     // 07.10.2026 - clause 407, navigation, lot N2 : le fil d Ariane
     "Brotkrumen": "Breadcrumb",
     // 07.10.2026 - clause 407, navigation, lot N1 : l adresse de l endroit
@@ -25828,6 +25834,9 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 07.10.2026 - clause 407, navigation, lot N3 : la loupe
+    "Bildschirm": "Ekran",
+    "Josan fragen": "Josan'a sor",
     // 07.10.2026 - clause 407, navigation, lot N2 : le fil d Ariane
     "Brotkrumen": "Gezinti yolu",
     // 07.10.2026 - clause 407, navigation, lot N1 : l adresse de l endroit
@@ -38731,6 +38740,9 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 07.10.2026 - clause 407, navigation, lot N3 : la loupe
+    "Bildschirm": "Ekran",
+    "Josan fragen": "Zapytaj Josana",
     // 07.10.2026 - clause 407, navigation, lot N2 : le fil d Ariane
     "Brotkrumen": "Ścieżka nawigacji",
     // 07.10.2026 - clause 407, navigation, lot N1 : l adresse de l endroit
@@ -51640,6 +51652,9 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 07.10.2026 - clause 407, navigation, lot N3 : la loupe
+    "Bildschirm": "Ecran",
+    "Josan fragen": "Întreabă-l pe Josan",
     // 07.10.2026 - clause 407, navigation, lot N2 : le fil d Ariane
     "Brotkrumen": "Traseu de navigare",
     // 07.10.2026 - clause 407, navigation, lot N1 : l adresse de l endroit
