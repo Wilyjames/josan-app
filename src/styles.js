@@ -18131,6 +18131,8 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
  transition:background var(--tr-fix),border-color var(--tr-fix)}
 .jd-g:hover{background:var(--flaeche-tief);border-color:var(--linie-stark)}
 .jd-g:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.jd-g[aria-expanded]::after{content:"›";display:inline-block;margin-left:6px;color:var(--tx-muted);transition:transform var(--tr-fix)}
+.jd-g[aria-expanded=true]::after{transform:rotate(90deg)}
 .jd-g-tun{background:var(--tinte);border-color:var(--tinte);color:var(--flaeche)}
 .jd-g-tun:hover{background:var(--tinte);border-color:var(--tinte);opacity:.88}
 .jd-warum{margin:2px 0 0;padding:2px 0 2px var(--sp-3);border-radius:0;background:none;
