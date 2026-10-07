@@ -195,6 +195,13 @@ import MaSearch from "../components/MaSearch.jsx";
 // 01.10.2026 · S4 (Wortlaut 268 §5, Wortlaut 274 §9)
 import Kompass from "../components/Kompass.jsx";
 import { kompassFuerProfil, KOMPASS_HEIMAT } from "../lib/kompass.js";
+// 07.10.2026 · SMART v2, lot A (clauses 380 a 388) — la couche visible : la bande
+// « Josan denkt mit » en tête de chaque écran, le bouton Josan fixe, et les
+// reports du Kompass gardés sur l'appareil.
+import { JosanBand, JosanKnopf, geraeteSpeicher as smartSpeicher } from "../modules/smart/index.js";
+import { beifahrerFuer, josanZahl } from "../lib/smart/beifahrer.js";
+import { aufschuebeLesen as smartAufschuebeLesen, spaeter as smartSpaeter } from "../lib/smart/aufschub.js";
+import { berufFuer as assistentBeruf } from "../lib/assistent/lesart.js";
 import { materialNichtErhaltenQuelle } from "../modules/material/nichterhalten.js";
 import { faul } from "../components/FaulerBildschirm.jsx";
 import { downloadText, compressImage, prepFile, saveFile, getFile, downloadDataUrl } from "../lib/files.js";
@@ -4266,6 +4273,11 @@ function Dispo(props){
       if(el&&el.scrollIntoView)el.scrollIntoView({behavior:"instant",block:"start"});
     }catch{/* un sélecteur refusé ne coûte jamais la navigation */}});}
     catch{/* pas de rAF (banc, rendu serveur) : la vue est ouverte, cela suffit */}};
+  // 07.10.2026 · SMART v2, lot A — les reports « Später » vivent sur l'appareil ;
+  // un compteur force la relecture après chaque écriture (trois états : null
+  // = stockage muet, [] = rien, liste = lu).
+  const[smartAufschubTick,setSmartAufschubTick]=useState(0);
+  const smartAufschuebe=useMemo(()=>smartAufschuebeLesen(smartSpeicher()),[smartAufschubTick]);
   const go=(v,ziel)=>{if(rechtNochDa()&&allow.includes(v)){setView(v);
     if(ziel&&ziel.anker)zumAnker(ziel.anker);
     return true;}
@@ -4881,9 +4893,19 @@ function Dispo(props){
           Fuhrpark). `aufschuebe` n'est pas lu par cette coque : le Kompass
           écrit donc « nicht gemessen » sous « Vertagungen und Ablehnungen »,
           au lieu de montrer une liste qui paraîtrait à jour. */}
+      {/* 07.10.2026 · SMART v2, lot A — LA BANDE « JOSAN DENKT MIT » (clause 384,
+          réponse 5 : tous les écrans dès le lot A). Elle dit ce que CET écran a
+          à décider, trois phrases au plus ; elle se tait sur l'écran du
+          Kompass ; « Später » écrit un report sur l'appareil, que le Kompass
+          relit (la liste `aufschuebe` que cette coque passait à null). */}
+      <JosanBand beifahrer={beifahrerFuer(drole,view,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebe,erlaubt:allow})}
+        onGehZu={(a)=>go(a.view,a.anker?{anker:a.anker}:undefined)}
+        onSpaeter={(satz)=>{smartSpaeter(smartSpeicher(),{aufgabe:satz,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});setSmartAufschubTick(t=>t+1);}}
+        onLage={()=>go(KOMPASS_HEIMAT[drole]||startAnsicht(drole))}/>
       {view===KOMPASS_HEIMAT[drole]&&<Kompass
-        kompass={kompassFuerProfil(drole,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:null})}
-        onGehZu={(v)=>go(v)}/>}
+        kompass={kompassFuerProfil(drole,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebe})}
+        onGehZu={(v)=>go(v)}
+        onVertagen={(a)=>{smartSpaeter(smartSpeicher(),{aufgabe:a,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});setSmartAufschubTick(t=>t+1);}}/>}
         {/* 01.10.2026 · QM3 (fenêtre 5) — L ÜBERSICHT DU QUALITÄTSMANAGER.
             Wilfrid, le 01.10 : « il manque un module dans ce profil
             qui guide le Qualitatsmanager a avoir un übersicht general de tt ce
@@ -5262,6 +5284,12 @@ function Dispo(props){
           showroom={props.showroom} setShowroom={props.setShowroom}/>}
       </div>
     </main>
+    {/* 07.10.2026 · SMART v2, lot A — LE BOUTON JOSAN, fixe sur chaque écran
+        (concept V2 §2.1). La pastille compte ce qui attend le profil, tous
+        écrans confondus ; sans lecture de la file, pas de pastille. Il ouvre
+        l'écran de l'assistant, le tiroir vient avec le lot C. */}
+    {allow.includes("assistent")&&<JosanKnopf zahl={josanZahl(drole,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebe})}
+      beruf={assistentBeruf(drole)} onOeffnen={()=>go("assistent")}/>}
     {/* ============================================================
         30.09.2026 · D5 (clause 219, section 4A, règle ⑤) — LA BARRE MOBILE :
         QUATRE ENTRÉES PAR PROFIL, PLUS « MEHR ».
@@ -18154,6 +18182,11 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
         contact d'urgence, `setupOk`). Sous des yeux étrangers il ne s'ouvre
         pas — sinon la visite consommerait son premier démarrage à sa place. */}
     {me&&!me.setupOk&&!nurLesen&&<FirstLogin me={me} sd={data.stammdaten} setStammdaten={setStammdaten} toast={toast}/>}
+    {/* 07.10.2026 · SMART v2, lot A — LE BOUTON JOSAN chez le Mitarbeiter aussi
+        (concept V2 §2.1 : « le même pour chaque profil »). Il mène à l'onglet
+        Heute, où l'assistant de sa Schicht répond. La pastille vient avec sa
+        Lage (lot B) : sans lecture, il ne compte rien et le dit. */}
+    {!maDokId&&<JosanKnopf zahl={null} beruf={assistentBeruf("")} onOeffnen={()=>{setTab("heute");if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo({top:0,behavior:"instant"});}}/>}
   </div>);
 }
 
