@@ -183,7 +183,6 @@ import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";
 // Clause 395 (07.10.2026) : le garde qui ferme une session restée sans geste.
-import SitzungsWache from "../components/SitzungsWache.jsx";
 import DatumFeld from "../components/DatumFeld.jsx";
 import RichtigstellungMarke from "../components/RichtigstellungMarke.jsx";
 import DurchfuehrungBoard from "../modules/durchfuehrung/components/DurchfuehrungBoard.jsx";

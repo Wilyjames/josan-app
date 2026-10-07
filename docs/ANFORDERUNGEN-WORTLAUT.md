@@ -7786,3 +7786,8 @@ Quatre réponses de Wilfrid, données le 07.10.2026 dans la fenêtre « Reprise 
    envoyé reste sur l'appareil et appartient au compte, comme après une
    déconnexion à la main. Le montage d'une ligne dans la coque revient à la
    fenêtre qui tient App.jsx.]
+
+« non inclues les lots Les lots Q5, Q6 et Q7 dans ce deploiement ci » (07.10.2026, Wilfrid, CEO ; en réponse à « Les lots Q5, Q6 et Q7 ne sont pas dans cette bascule, conformément à ton ordre : ils entreront ensemble dans le déploiement suivant »)
+
+[→ (396) LES LOTS Q5, Q6 ET Q7 DU CONCEPT QUALITÄTSMANAGEMENT ENTRENT DANS CE DÉPLOIEMENT-CI, ENSEMBLE.
+   Cette clause remplace l'ordre antérieur « ça va entrer dans le déploiement après celui-ci » et garde la règle « Q5, Q6 et Q7 doivent aller une fois dans le même déploiement » : les trois lots sont indissociables, et ils entrent par UNE fusion de la branche qui les porte (origin/qm-q5-q7, tête 92769e87, quatre commits) dans la tête de la bascule en cours, avant la suite complète et avant la chaîne. Ce qui reste ouvert dans ces lots (l'écran de l'Audit-Mappe et son magasin, le branchement de Q7 dans l'écran de préparation) est dit tel quel dans la reprise ; la logique et ses bancs partent maintenant.]
