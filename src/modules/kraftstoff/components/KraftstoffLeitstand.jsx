@@ -20,6 +20,8 @@ import LeitstandBelege from "./LeitstandBelege.jsx";
 import LeitstandRueckzahlungen from "./LeitstandRueckzahlungen.jsx";
 import LeitstandBericht from "./LeitstandBericht.jsx";
 import LeitstandZuordnung from "./LeitstandZuordnung.jsx";
+// Clauses 416 et 419 : la semaine estimee, ce qui s en defalque, et l alerte.
+import VerbrauchWoche, { VerbrauchAlarm } from "./VerbrauchWoche.jsx";
 import { tankbelegeLeitstand, rueckzahlungsFaelle, belegFehlt } from "../logic.js";
 // WORTLAUT 269 — le carburant regarde l'Unterkunft AVANT d'überweisen : les
 // maisons (un lit déjà là ?), les décisions de la Dispo (le contrôle déjà
@@ -28,7 +30,7 @@ import { tankbelegeLeitstand, rueckzahlungsFaelle, belegFehlt } from "../logic.j
 import { unterkunftRepository, unterkunftEntscheidungRepository,
   unterkunftEntscheidungRegelnRepository, UNTERKUNFT_QK } from "../../unterkunft/repository.js";
 
-export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordnung, onZuordnen, onAufheben, weeks = [], preisEurL = null, schreibRechte = null }) {
+export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordnung, onZuordnen, onAufheben, weeks = [], preisEurL = null, schreibRechte = null, mitarbeiter = [] }) {
   // 04.09.2026 — le PROFIL descend jusqu'au magasin : les portes de révision
   // (rouvrir un refus, corriger un montant libéré) se gardent sur lui.
   // 05.09.2026 · S71 — et avec lui la SURCHARGE de la maison (tableau
@@ -85,6 +87,10 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
             <button className="linkbtn" style={{ marginLeft: 8 }} onClick={() => setSeg("belege")}>→ {tt("Belege & Konten")}</button>
           </div>);
       })()}
+      {/* Clause 419 ④ : au-dela du seuil, la Kraftstoff-Leitung le lit ici,
+          en tete, sans ouvrir le volet. Rien n est bloque. */}
+      <VerbrauchAlarm lt={lt} weeks={weeks} mitarbeiter={mitarbeiter} preisEurL={preisEurL}
+        onOeffnen={() => setSeg("verbrauch")} />
       <div className="seg2 wide no-print" role="tablist">
         <button className={seg === "anfragen" ? "on" : ""} role="tab" data-anker="kraftstoff.reiter-anfragen" aria-selected={seg === "anfragen"}
           onClick={() => setSeg("anfragen")}>⛽ {tt("Anfragen")}{offen > 0 && <i className="seg-badge">{offen}</i>}</button>
@@ -95,6 +101,8 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
             onClick={() => setSeg("zuordnung")}>🛠 {tt("Zuordnung")}{offeneZuordnung > 0 && <i className="seg-badge">{offeneZuordnung}</i>}</button>}
         <button className={seg === "rueck" ? "on" : ""} role="tab" data-anker="kraftstoff.reiter-rueck" aria-selected={seg === "rueck"}
           onClick={() => setSeg("rueck")}>↩ {tt("Rückzahlungen")}{rueckOffen > 0 && <i className="seg-badge">{rueckOffen}</i>}</button>
+        <button className={seg === "verbrauch" ? "on" : ""} role="tab" data-anker="kraftstoff.reiter-verbrauch"
+          aria-selected={seg === "verbrauch"} onClick={() => setSeg("verbrauch")}>📈 {tt("Verbrauch")}</button>
         <button className={seg === "bericht" ? "on" : ""} role="tab" aria-selected={seg === "bericht"}
           onClick={() => setSeg("bericht")}>Σ {tt("Bericht")}</button>
       </div>
@@ -107,6 +115,8 @@ export default function KraftstoffLeitstand({ wer, drole, toast, kaesten, zuordn
       {seg === "zuordnung" && kannZuordnen &&
         <LeitstandZuordnung lt={lt} kaesten={kaesten || []} zuordnung={zuordnung || {}}
           onZuordnen={onZuordnen} onAufheben={onAufheben} toast={toast} />}
+      {seg === "verbrauch" && <VerbrauchWoche lt={lt} weeks={weeks} mitarbeiter={mitarbeiter}
+        preisEurL={preisEurL} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} />}
       {seg === "bericht" && <LeitstandBericht lt={lt} />}
     </div>
   );

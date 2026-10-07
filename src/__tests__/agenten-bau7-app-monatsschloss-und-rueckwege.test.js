@@ -320,7 +320,7 @@ describe("⑤ dupB — le geste qui renumérote les fils demande d'abord", () =>
   it("la question arrive AVANT toute écriture, et avant les deux `bloeckeVerschieben`", () => {
     const i = APP.indexOf("const dupB=async(bi)=>{");
     expect(i, "dupB n'est plus asynchrone — la question ne peut pas être posée").toBeGreaterThan(-1);
-    const bloc = APP.slice(i, APP.indexOf("const delB=async(bi)=>{"));
+    const bloc = APP.slice(i, APP.indexOf("const delB=async(bi,{nurZeile=false}={})=>{"));
     const iFrage = bloc.indexOf("await frage({titel:tt(\"Baustellenkasten duplizieren?\")");
     expect(iFrage, "aucune confirmation").toBeGreaterThan(-1);
     expect(iFrage, "la confirmation arrive après l'écriture").toBeLessThan(bloc.indexOf("mut(w=>{const cp="));

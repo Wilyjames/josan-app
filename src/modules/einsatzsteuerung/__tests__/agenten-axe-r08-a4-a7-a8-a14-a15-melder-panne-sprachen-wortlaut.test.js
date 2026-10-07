@@ -285,12 +285,19 @@ describe("A15 · R08 — ses clauses du Wortlaut, une par une, VERBATIM a la sou
     // « wird gelöscht … » est passé 21 caractères après l'ancienne borne.
     // Un banc qui rougit parce que son FENÊTRAGE est trop court ne mesure
     // plus la règle qu'il garde — il mesure la longueur d'un commentaire.
-    const delB = APP.slice(APP.indexOf("const delB=async(bi)=>{"), APP.indexOf("const delB=async(bi)=>{") + 3500);
+    const delB = APP.slice(APP.indexOf("const delB=async(bi,{nurZeile=false}={})=>{"), APP.indexOf("const delB=async(bi,{nurZeile=false}={})=>{") + 3500);
     expect(delB, "la corbeille dit la PORTEE avant d'agir (etalon n326)")
       .toContain("Baustelle wirklich vollständig löschen?");
     expect(delB, "et elle demande un mot ecrit").toContain("LÖSCHEN");
     expect(delB, "n77 : feedback immediat").toContain("wird gelöscht");
     expect(delB, "le plan de cascade est calcule AVANT").toContain("baustellenLoeschplan");
+    // Wortlaut 435 : deux portees, deux boites. La ligne de cette semaine a
+    // sa propre question, son propre mot ecrit, et dit ce qui reste ailleurs.
+    expect(delB, "435 : la ligne seule a sa question").toContain("Diese Zeile wirklich löschen?");
+    expect(delB, "435 : la ligne dit sa portee").toContain("nur diese Woche");
+    expect(delB, "435 : la Baustelle reste dans les autres semaines").toContain("Die Baustelle bleibt in den anderen Wochen bestehen.");
+    expect(delB.match(/wort:tt\("LÖSCHEN"\)/g) || [], "435 : les deux portees demandent le mot ecrit").toHaveLength(2);
+    expect(delB, "435 : la ligne borne le plan a la semaine").toContain("baustellenLoeschplan(data.weeks,{weekTag:week.tag,bi,bis:zeileBis})");
   });
 
   it("(62) LA WOCHEN-UBERSICHT OFFRE LE FUTUR SANS FIN — la clause existe et l'annee n'est bornee que par 2099", () => {

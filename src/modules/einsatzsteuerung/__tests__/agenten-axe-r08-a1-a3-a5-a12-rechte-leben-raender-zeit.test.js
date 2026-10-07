@@ -87,7 +87,7 @@ describe("A1 · R08 — les droits du lieu : qui ecrit dans le plan, qui n'ecrit
   it("l'ecran du plan branche bien le droit d'ecriture sur la liste, et pas sur un role devine", () => {
     expect(APP).toContain("DISPO_PLAN_SCHREIBT");
     // La suppression d'une Baustelle est gardee par le meme verrou de lecture.
-    const delB = APP.slice(APP.indexOf("const delB=async(bi)=>{"), APP.indexOf("const delB=async(bi)=>{") + 200);
+    const delB = APP.slice(APP.indexOf("const delB=async(bi,{nurZeile=false}={})=>{"), APP.indexOf("const delB=async(bi,{nurZeile=false}={})=>{") + 200);
     expect(delB).toContain("if(nurLesen)return;");
   });
 });

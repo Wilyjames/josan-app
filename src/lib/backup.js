@@ -118,6 +118,12 @@ export const STATE_KEYS = [
   // autre, et une restauration qui ne le rendrait pas laisserait des dossiers
   // déclarés fermés par des preuves disparues.
   "state:nichtkonformitaeten",
+  // 08.10.2026 · clause 396 — LES AUDIT-MAPPEN (`data/repositories/auditMappe.js`).
+  // Un périmètre tiré avec sa graine, des constats à la main avec leur auteur,
+  // la Gleissicherung saisie pour la préparation : c'est du SAISI. Il se
+  // sauvegarde (une restauration qui le perdrait ferait recommencer une
+  // préparation de plusieurs jours) ET il part à la sortie d'usine.
+  "state:auditmappen",
   // 01.10.2026 · S3 — LES DOSSIERS DES HANDLUNGSKETTEN (`lib/ketten/`).
   // Chaque dossier porte les OUI des humains, avec leur auteur, leur heure et
   // leur rang, et le résultat conservé de chaque étape. C'est du SAISI : il se
@@ -510,6 +516,9 @@ const RESET_DEFAULTS = {
   "state:fuelwk": {},
   "state:fuhrpark": { fahrzeuge: [], zuordnungen: [], einstellungen: {}, ereignisse: [], kfzKosten: [] },
   "state:hinweise": {}, "state:ist": {},
+  // 08.10.2026 · clause 396 — la forme vide des Audit-Mappen : la liste
+  // existe, et elle est VIDE. « Aucune Mappe n a été ouverte » est un fait.
+  "state:auditmappen": [],
   // 01.10.2026 · S3 — la forme vide des dossiers de chaîne : la liste existe,
   // et elle est VIDE. « Aucune chaîne n'a été ouverte » est un fait ; `null`
   // serait un inconnu, et la porte le lit déjà comme tel (`sGet(KETTEN_KEY, null)`).

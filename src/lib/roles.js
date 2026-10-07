@@ -219,8 +219,8 @@ export const DISPO_ALLOW={
  //  d'atterrissage (`startAnsicht`, n°156), et personne ne doit se retrouver
  //  devant un autre écran que celui qu'il ouvrait hier.
  // ------------------------------------------------------------
- master:["datencenter","dokumentation","abweichungen","qmcockpit","unterkunft","fahrgemeinschaft","cockpit","gfcockpit","berichte","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","lohn","lohnmonat","loehne","speicher","verlauf","projekte","diagnose","stamm","dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch","notation","todos","konto","showroom","entscheidungen","assistent","lage"],
- chefin:["datencenter","dokumentation","abweichungen","qmcockpit","unterkunft","fahrgemeinschaft","gfcockpit","berichte","cockpit","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","lohn","lohnmonat","loehne","speicher","verlauf","projekte","stamm","dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch","notation","todos","konto","showroom","entscheidungen","assistent","lage"],
+ master:["datencenter","dokumentation","abweichungen","qmcockpit","unterkunft","fahrgemeinschaft","cockpit","gfcockpit","berichte","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","lohn","lohnmonat","loehne","speicher","verlauf","projekte","diagnose","stamm","dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch","notation","todos","konto","showroom","entscheidungen","assistent","lage","auditmappe"],
+ chefin:["datencenter","dokumentation","abweichungen","qmcockpit","unterkunft","fahrgemeinschaft","gfcockpit","berichte","cockpit","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","lohn","lohnmonat","loehne","speicher","verlauf","projekte","stamm","dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch","notation","todos","konto","showroom","entscheidungen","assistent","lage","auditmappe"],
  // Décision 18.07 : le Teamleiter coordonne et überwacht TOUT (objectifs
  // jour/semaine, s'assure que tous les Anfragen sont répondus, tâches
  // bidirectionnelles avec la GF, escalades LN/Bestätigungen, canal Sakras,
@@ -544,7 +544,11 @@ export const DISPO_ALLOW={
      "material","fzliste","unterkunft","fahrgemeinschaft","fuel",
      "lohnauto","loehne",
      "berichte","verlauf",
-     "msgs","todos","konto","showroom"]};
+     "msgs","todos","konto","showroom",
+     // 08.10.2026 · clause 396 (lot Q6) : l Audit-Mappe, l outil que Wilfrid
+     // lui donne pour « preparer un audit de la DB ». En fin de liste : son
+     // atterrissage ne bouge pas.
+     "auditmappe"]};
 
 // ------------------------------------------------------------
 //  R06 · « Le validateur des droits accepte des profils qui n'existent que
@@ -1672,6 +1676,17 @@ export const SCHREIB_BEREICHE = {
     standard: ["master", "chefin", "teamleiter", "qm", "einsatzleiter"] },
   nichtkonformitaet_abschluss: { label: "Nichtkonformität abschließen",
     standard: ["master", "chefin", "teamleiter"] },
+  // ------------------------------------------------------------
+  //  08.10.2026 · CLAUSE 396 (lot Q6) — L'AUDIT-MAPPE.
+  //  Wilfrid : « il doi avoir tout les outils necessaires pour preparer un
+  //  audit de la DB ». « Il », c'est le Qualitätsmanager : la Mappe est SON
+  //  outil, et les deux profils qui écrivent partout la tiennent avec lui.
+  //  Le domaine garde la MAPPE seule (périmètre, constats à la main,
+  //  Gleissicherung saisie pour la préparation : data/repositories/
+  //  auditMappe.js) et aucun effet : le Nachweis-Paket garde sa porte, le
+  //  registre des écarts la sienne. Personne d'autre ne gagne un droit.
+  // ------------------------------------------------------------
+  audit_mappe: { label: "Audit-Mappe vorbereiten", standard: ["master", "chefin", "qm"] },
   // ------------------------------------------------------------
   //  01.10.2026 · S3 — LES HANDLUNGSKETTEN (concept « entreprise vivante »
   //  v1, §10 ; concept concret v1, §6 ; Wortlaut 268 et 274).
