@@ -7808,3 +7808,8 @@ Quatre réponses de Wilfrid, données le 07.10.2026 dans la fenêtre « Reprise 
    libres (Abnahme, Gültigkeit, km, Strecke, description des travaux) vont dans
    le détail de la Schicht, à classer ; les rôles et les mots qui ne sont pas
    une fonction y restent écrits à côté du nom.]
+
+« corrige » puis « corrige tout les rouges en amont » (07.10.2026, Wilfrid, CEO ; pendant que la suite complète de la bascule tournait sur b9e67788 et que quatre rouges venaient d'être instruits avant son verdict)
+
+[→ (398) TOUS LES ROUGES SE CORRIGENT EN AMONT DE LA CHAÎNE, PAS APRÈS.
+   Un rouge que la suite nomme se corrige AVANT que la chaîne parte, quelle que soit la fenêtre qui l'a causé, et la correction entre dans la tête déployée : on ne déploie pas sur du rouge et on ne reporte pas un rouge connu à la bascule suivante. Les rouges de délai se rejouent seuls avant d'être comptés ; les rouges qui tiennent à un `dist/` absent se rejouent après le build ; tout autre rouge est instruit, corrigé, et son fichier rejoué seul sur la nouvelle tête avant la chaîne. Cette clause vaut pour les quatre rouges du 07.10 (VT10F et VT2609 aux anciens sigles, S6 et la coque, les Prüfungsscheine semés) et pour ceux que la suite nommera encore.]
