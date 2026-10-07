@@ -621,6 +621,46 @@ schirme.push({
   ],
 });
 
+// 07.10.2026 · clause 407, lot N3 (réponse 3A) — LA LOUPE ÉTENDUE. Elle vit
+// dans le registre des 191 pages pour ce qu'elle était ; ce que N3 lui ajoute
+// (les écrans, la chose ouverte, le passage à Josan) entre ici.
+schirme.push({
+  id: "nav-lupe",
+  titel: "La loupe étendue — écrans du profil, chose trouvée ouverte, passage à Josan",
+  geboren: "2026-10-07",
+  klausel: "407, 417 (réponse 3A)",
+  phase: "Navigation · N3 (la loupe)",
+  datei: "src/components/GlobalSearch.jsx",
+  profile: ["einsatzleiter", "teamleiter", "lnb", "verwaltung", "lohn",
+    "material", "fuhrpark", "kraftstoff", "unterkunft", "fahrgemeinschaft",
+    "statistiker", "projektmanager", "chefin", "master"],
+  tueren: [{
+    weg: "N'importe quel écran > 🔎 de la barre du haut, ou Ctrl+K",
+    sicht: "*", wirt: "src/legacy/App.jsx", anker: ["schale-suche-oeffnen"],
+  }],
+  anker: ["schale-suche-josan"],
+  rezepte: [
+    {
+      id: "lupe-r1",
+      titel: "Les écrans du profil se trouvent par leur nom ou leur groupe",
+      gesten: ["Ouvrir schale-suche-oeffnen, taper « lohn »."],
+      lesen: ["Les premières lignes sont des écrans (« Bildschirm · VERWALTUNG ») : Lohn, Lohnabrechnungen, Lohn-Monat, et seulement ceux du profil ; Entrée ouvre le premier."],
+    },
+    {
+      id: "lupe-r2",
+      titel: "Une personne s'ouvre sur sa Personalakte, et l'adresse ne porte pas son nom",
+      gesten: ["Ouvrir schale-suche-oeffnen, taper le nom d'un Mitarbeiter, choisir la ligne « Mitarbeiter »."],
+      lesen: ["L'écran Bestätigungen s'ouvre avec la personne choisie ; l'adresse lit /bestaetigungen/person-<empreinte>, sans le nom ; un rechargement rouvre la même personne."],
+    },
+    {
+      id: "lupe-r3",
+      titel: "Quand rien ne répond, la phrase passe à Josan",
+      gesten: ["Ouvrir schale-suche-oeffnen, taper « wer hat morgen frei », toucher schale-suche-josan."],
+      lesen: ["La ligne lit « Josan fragen : wer hat morgen frei » ; l'écran Josan-Assistent s'ouvre avec la phrase déjà écrite dans son champ."],
+    },
+  ],
+});
+
 schirme.push({
   id: "sakra-mappe",
   titel: "Sakra-Mappe — l'accueil du jour du Mitarbeiter (section 5, écran 16)",

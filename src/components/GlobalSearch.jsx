@@ -10,6 +10,7 @@ import { tt } from "../i18n.js";
 import { C } from "../styles.js";
 import { useMaterial } from "../modules/material/hooks.js";
 import { sucheAlles, MIN_ZEICHEN } from "../lib/globalSuche.js";
+import { JosanMarke } from "../modules/smart/components/JosanBand.jsx";
 // 30.09.2026 · D5 (clause 219, section 4A, règle ⑦) — la loupe lit AUSSI le
 // registre des AKTE et l'étagère des documents. Elle les lit ELLE-MÊME, par
 // leurs portes de lecture : les faire descendre depuis App.jsx aurait ajouté
@@ -22,7 +23,11 @@ const norm = (s) => String(s || "").toLowerCase();
 
 // n°281 : `fin` descend jusqu'ici — les factures saisies A LA MAIN vivent là,
 // et seul le registre importé (`rechnreg`) était relu par la loupe.
-export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin = null, allow = [], onNavigate, onClose }) {
+// 07.10.2026 · clause 407, lot N3 : `schirme` (le menu du profil) et
+// `entscheidungen` (la file du profil) entrent dans la loupe ; `onFragen`
+// passe la phrase à Josan quand rien ne répond.
+export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin = null, allow = [], onNavigate, onClose,
+  schirme = null, entscheidungen = null, onFragen = null }) {
   const material = useMaterial();
   const [q, setQ] = useState("");
   const [sel, setSel] = useState({ q: "", i: 0 }); // navigation clavier ↑/↓ + Enter (dérivée par requête)
@@ -54,18 +59,20 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin
   const akten = aktenQ.data === undefined ? null : aktenQ.data;
   const dokumente = dokQ.data === undefined ? null : dokQ.data;
   const results = useMemo(
-    () => sucheAlles(q, { sd, weeks, material, antraege, rechnreg, fin, allow, akten, dokumente, uebersetze: tt }),
-    [q, sd, weeks, antraege, rechnreg, fin, allow, material, akten, dokumente],
+    () => sucheAlles(q, { sd, weeks, material, antraege, rechnreg, fin, allow, akten, dokumente, schirme, entscheidungen, uebersetze: tt }),
+    [q, sd, weeks, antraege, rechnreg, fin, allow, material, akten, dokumente, schirme, entscheidungen],
   );
 
   // Sélection clavier DÉRIVÉE : nouvelle requête → index 0 (aucun effet).
   const aktiv = sel.q === query ? Math.min(sel.i, Math.max(0, results.length - 1)) : 0;
   const setAktiv = (fn) => setSel({ q: query, i: typeof fn === "function" ? fn(aktiv) : fn });
+  const fragen = () => { onFragen && onFragen(q.trim()); onClose && onClose(); };
   const waehle = (r) => { if (!r || !r.view) return; onNavigate && onNavigate(r.view, r.ziel); onClose && onClose(); };
   const tastatur = (e) => {
     if (e.key === "ArrowDown") { e.preventDefault(); setAktiv((i) => Math.min(i + 1, results.length - 1)); }
     else if (e.key === "ArrowUp") { e.preventDefault(); setAktiv((i) => Math.max(i - 1, 0)); }
-    else if (e.key === "Enter") { e.preventDefault(); waehle(results[aktiv]); }
+    else if (e.key === "Enter") { e.preventDefault();
+      if (results.length) waehle(results[aktiv]); else if (onFragen && query.length >= MIN_ZEICHEN) fragen(); }
   };
 
   return (
@@ -94,6 +101,13 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin
           placeholder={tt("Mitarbeiter, Baustelle, Material/QR, Kunde, A-Nr., Rechnung, Antrag, Akte, Dokument, Einweisung, Fremdfirma …")} />
         {query.length >= MIN_ZEICHEN && !results.length &&
           <div className="hint suche-leer" data-anker="schale-suche-leer" style={{ marginTop: 10 }}>{tt("Nichts gefunden.")}</div>}
+        {/* N3 : la loupe trouve, Josan comprend. Quand rien ne répond, la
+            phrase passe à l'assistant telle qu'elle a été tapée. */}
+        {query.length >= MIN_ZEICHEN && !results.length && onFragen &&
+          <button type="button" className="team-pill suche-zeile suche-josan" data-anker="schale-suche-josan" onClick={fragen}>
+            <span className="suche-ic" aria-hidden="true"><JosanMarke /></span>
+            <span className="suche-josan-text">{tt("Josan fragen")} : <b>{q.trim()}</b></span>
+            <span className="suche-pfeil" aria-hidden="true">→</span></button>}
         {query.length < MIN_ZEICHEN &&
           <div className="hint suche-hinweis" data-anker="schale-suche-hinweis" style={{ marginTop: 10 }}>{tt("Mindestens 2 Zeichen eingeben — ↑/↓ wählen, Enter öffnen.")}</div>}
         {/* Le retrait quitte le JSX : ecrit ici, il ne suivait pas la

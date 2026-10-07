@@ -3912,6 +3912,7 @@ function Dispo(props){
     return()=>window.removeEventListener("keydown",beiTab);
   },[menuOpen]);
   const[planZiel,setPlanZiel]=useState(null); // deep-link cloche → ouvrir un Kasten « en grand » (Wortlaut 18.07)
+  const[personZiel,setPersonZiel]=useState(null); // clause 407, N3 : la Personalakte d'un homme ({id,t})
   // Test final 10.08 · S-082 : deep-link cloche → LE Leistungsnachweis, pas la liste.
   const[lnZiel,setLnZiel]=useState(null);
   // 04.09.2026 (20 h 05) — deep-link cloche → LE fil de chantier visé, pas la
@@ -4491,6 +4492,7 @@ function Dispo(props){
     const pc=ortDerSchirme.phasec;
     if(pc&&pc.schirm==="akte"&&pc.baustelleKey){const o=akteObjekt(data.weeks,pc.baustelleKey);if(o)return o;}
     if(view==="plan"&&ortDerSchirme.kasten!=null)return{art:"kasten",bi:ortDerSchirme.kasten};
+    if(view==="bestaetigungen"&&ortDerSchirme.person)return{art:"person",id:ortDerSchirme.person};
     return null;})();
   const ortPfad=adresseBauen({view,montag:data.weeks[wi]&&data.weeks[wi].monday,objekt:ortObjekt});
   const ortPfadRef=useRef(ortPfad);
@@ -4508,7 +4510,8 @@ function Dispo(props){
     if(smartDossier&&ausser!=="dossier")setSmartDossier(null);
     const pc=phaseCStand();
     if(pc&&pc.schirm==="akte"&&ausser!=="akte")phaseCSchliessen();
-    if(ortDerSchirme.kasten!=null&&ausser!=="kasten")setPlanZiel({zu:true,t:Date.now()});};
+    if(ortDerSchirme.kasten!=null&&ausser!=="kasten")setPlanZiel({zu:true,t:Date.now()});
+    if(ortDerSchirme.person&&ausser!=="person")setPersonZiel({id:"",t:Date.now()});};
   const ortAnwenden=(a)=>{
     if(!a)return;
     const zielPfad=adresseNormal(a);
@@ -4534,7 +4537,11 @@ function Dispo(props){
       if(a.view==="plan"&&w&&w.blocks&&w.blocks[o.bi])setPlanZiel({bi:o.bi,weekTag:w.tag,t:Date.now()});else nichtMehr();}
     else if(o.art==="akte"){const k=akteSchluessel(data.weeks,o);
       if(k)phaseCOeffnen({schirm:"akte",baustelleKey:k});else nichtMehr();}
-    else if(o.art==="dossier"){ortDossierWartet.current=o.empreinte;ortDossierAufloesen();}};
+    else if(o.art==="dossier"){ortDossierWartet.current=o.empreinte;ortDossierAufloesen();}
+    else if(o.art==="person"){
+      // Par l'empreinte de l'id, jamais par l'id : un id peut être le nom.
+      const id=idZurEmpreinte((data.stammdaten.mitarbeiter||[]).map(m=>m&&m.id),o.empreinte);
+      if(id)setPersonZiel({id,t:Date.now()});else nichtMehr();}};
   // Le dossier se retrouve par son empreinte parmi les décisions du profil ;
   // tant que la file n'est pas lue, il attend (effet ci-dessous).
   const ortDossierAufloesen=()=>{const e=ortDossierWartet.current;if(!e||!menueWelt)return;
@@ -4578,10 +4585,16 @@ function Dispo(props){
     if(o.art==="kasten")return{art:"kasten",text:blockTitel(data.weeks[wi],o.bi)};
     if(o.art==="akte"){const k=akteSchluessel(data.weeks,o);const i=k?data.weeks.findIndex(w=>w.tag===k.split("|")[0]):-1;
       const t=i>=0?blockTitel(data.weeks[i],o.bi):"";return{art:"akte",text:t?tt("Akte")+" · "+t:tt("Akte")};}
+    if(o.art==="person"){const m=(data.stammdaten.mitarbeiter||[]).find(x=>x&&String(x.id)===o.id);return{art:"person",text:m?m.name:""};}
     return null;})();
   const navFaden=fadenBauen({navg:NAVG,view,
     woche:WOCHEN_SICHTEN.includes(view)&&data.weeks[wi]?kwText(data.weeks[wi].monday,tt("KW")):"",
     sache:fadenSache});
+  // N3 : les décisions de la file du profil, telles que la loupe les lit.
+  const sucheEntscheidungen=useMemo(()=>{if(!sucheOpen||!menueWelt)return null;
+    try{return entscheidungenFuer(drole,menueWelt).filter(Boolean).map(e=>({id:e.id,titel:tt(e.text),
+      sub:[e.baustelle,e.tag||(e.wochentag?tt(e.wochentag):"")].filter(Boolean).join(" · ")}));}
+    catch{return null;}},[sucheOpen,menueWelt,drole]);
   const fadenGeste=(t)=>{if(!t)return;
     if(t.art==="gruppe"){setOpenGrp(t.wert);
       try{if(window.matchMedia&&window.matchMedia("(max-width:1020px)").matches)setMenuOpen(true);}catch{/* pas de matchMedia : le menu de côté est visible */}
@@ -5100,7 +5113,7 @@ function Dispo(props){
               A5 : sicheresZiel garantit une cible ouvrable par le rôle courant (jamais de clic mort). */}
           <NotificationBell who={{art:"dispo",drole}} toast={props.toast}
             onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole}))}/>
-          <button className="mbt" title={tt("Suche in der ganzen App")} onClick={()=>setSucheOpen(true)}>🔎</button>
+          <button className="mbt" data-anker="schale-suche-oeffnen" title={tt("Suche in der ganzen App")} onClick={()=>setSucheOpen(true)}>🔎</button>
           {/* m-dup : outils déjà présents dans le pied du tiroir ☰ → masqués sur
               petit écran pour que la barre tienne sur UNE ligne (titre lisible). */}
           <button className="mbt m-dup" title={tt("Hell / Dunkel")} onClick={()=>setUi({...ui,theme:ui.theme==="dunkel"?"hell":"dunkel"})}>{ui.theme==="dunkel"?"☀️":"🌙"}</button>
@@ -5115,7 +5128,14 @@ function Dispo(props){
       <NavFaden teile={navFaden} onTeil={fadenGeste} onLink={linkKopieren}/>
       {/* n°281 : `fin` porte les factures SAISIES A LA MAIN — sans lui la loupe
           ne relit qu'une des deux portes par lesquelles l'argent entre. */}
+      {/* 07.10.2026 · clause 407, lot N3 — la loupe connaît les écrans du menu
+          DU PROFIL (`NAV`, déjà filtré par les droits) et les décisions de sa
+          file ; elle ouvre la chose trouvée (Akte, Personalakte, dossier) et
+          passe la phrase à Josan quand rien ne répond. */}
       {sucheOpen&&<GlobalSearch data={data} antraege={antraege} rechnreg={props.rechnreg} fin={props.fin} allow={allow}
+        schirme={NAV.flatMap(([grp,items])=>items.map(([id,lbl])=>({view:id,label:lbl,gruppe:grp})))}
+        entscheidungen={sucheEntscheidungen}
+        onFragen={(satz)=>{setAssistentStart({text:String(satz||""),t:Date.now()});go("assistent");}}
         onClose={()=>setSucheOpen(false)}
         onNavigate={(v,z)=>{if(!v)return;
           if(z&&z.weekTag){const idx=data.weeks.findIndex(w=>w.tag===z.weekTag);if(idx>=0)setWi(idx);}
@@ -5123,8 +5143,12 @@ function Dispo(props){
           // ici rouvrirait l'article « sur aucune unité », et le mot
           // « Nr. 002 » du résultat serait décoratif.
           if(z&&z.matId){setMatDeepId(z.matId);setMatDeepUnit(z.einheitNr||null);}
-          go(v);
-          if(v==="plan"&&z&&z.bi!=null)setPlanZiel({bi:z.bi,weekTag:z.weekTag||null,t:Date.now()});}}/>}
+          if(!go(v))return;
+          if(v==="plan"&&z&&z.bi!=null)setPlanZiel({bi:z.bi,weekTag:z.weekTag||null,t:Date.now()});
+          // N3 : la chose trouvée s'ouvre elle-même.
+          if(z&&z.baustelleKey)phaseCOeffnen({schirm:"akte",baustelleKey:z.baustelleKey});
+          if(z&&z.dossierId)setSmartDossier(z.dossierId);
+          if(z&&z.personId&&v==="bestaetigungen")setPersonZiel({id:z.personId,t:Date.now()});}}/>}
       <div className="content">
       {/* 01.10.2026 · S4 (Wortlaut 274, §9) — LE KOMPASS, EN TÊTE DE L'ÉCRAN
           D'ACCUEIL DU PROFIL. Aucun écran neuf, aucune vue retirée : une
@@ -5508,7 +5532,7 @@ function Dispo(props){
             baustellen={aktiveBaustellenNamen(data.weeks)} einstellungen={data.stammdaten}
             akteur={akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Verwaltung"}
             weeks={data.weeks} qualis={props.qualis}
-            onVorschauAktion={(a)=>go(a.ziel)}/>}
+            onVorschauAktion={(a)=>go(a.ziel)} personZiel={personZiel}/>}
         {/* P5 : profil TEAMLEITER — coordination (todos aller Abteilungen +
             zuweisen, Ziele, Überwachung, Eskalationen). goto guardé par allow. */}
         {["koord","todosall","ziele","ueberwachung"].includes(view)&&

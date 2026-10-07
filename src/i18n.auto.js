@@ -16,6 +16,9 @@ export default {
     "Rund um die Uhr: zwei oder drei Schichten": "24 h sur 24 : deux ou trois services",
     "Nur dieser Tag": "Ce jour seulement",
     "Ganze Woche zeigen": "Afficher toute la semaine",
+    // 07.10.2026 - clause 407, navigation, lot N3 : la loupe
+    "Bildschirm": "Écran",
+    "Josan fragen": "Demander à Josan",
     // 07.10.2026 - clause 407, navigation, lot N2 : le fil d Ariane
     "Brotkrumen": "Fil d'Ariane",
     // 07.10.2026 - clause 407, navigation, lot N1 : l adresse de l endroit
@@ -12955,6 +12958,9 @@ export default {
     "Rund um die Uhr: zwei oder drei Schichten": "Around the clock: two or three shifts",
     "Nur dieser Tag": "This day only",
     "Ganze Woche zeigen": "Show the whole week",
+    // 07.10.2026 - clause 407, navigation, lot N3 : la loupe
+    "Bildschirm": "Screen",
+    "Josan fragen": "Ask Josan",
     // 07.10.2026 - clause 407, navigation, lot N2 : le fil d Ariane
     "Brotkrumen": "Breadcrumb",
     // 07.10.2026 - clause 407, navigation, lot N1 : l adresse de l endroit
@@ -25873,6 +25879,9 @@ export default {
     "Rund um die Uhr: zwei oder drei Schichten": "24 saat: iki veya üç vardiya",
     "Nur dieser Tag": "Yalnızca bu gün",
     "Ganze Woche zeigen": "Tüm haftayı göster",
+    // 07.10.2026 - clause 407, navigation, lot N3 : la loupe
+    "Bildschirm": "Ekran",
+    "Josan fragen": "Josan'a sor",
     // 07.10.2026 - clause 407, navigation, lot N2 : le fil d Ariane
     "Brotkrumen": "Gezinti yolu",
     // 07.10.2026 - clause 407, navigation, lot N1 : l adresse de l endroit
@@ -38791,6 +38800,9 @@ export default {
     "Rund um die Uhr: zwei oder drei Schichten": "Całodobowo: dwie lub trzy zmiany",
     "Nur dieser Tag": "Tylko ten dzień",
     "Ganze Woche zeigen": "Pokaż cały tydzień",
+    // 07.10.2026 - clause 407, navigation, lot N3 : la loupe
+    "Bildschirm": "Ekran",
+    "Josan fragen": "Zapytaj Josana",
     // 07.10.2026 - clause 407, navigation, lot N2 : le fil d Ariane
     "Brotkrumen": "Ścieżka nawigacji",
     // 07.10.2026 - clause 407, navigation, lot N1 : l adresse de l endroit
@@ -51715,6 +51727,9 @@ export default {
     "Rund um die Uhr: zwei oder drei Schichten": "Non-stop: două sau trei ture",
     "Nur dieser Tag": "Doar această zi",
     "Ganze Woche zeigen": "Afișează toată săptămâna",
+    // 07.10.2026 - clause 407, navigation, lot N3 : la loupe
+    "Bildschirm": "Ecran",
+    "Josan fragen": "Întreabă-l pe Josan",
     // 07.10.2026 - clause 407, navigation, lot N2 : le fil d Ariane
     "Brotkrumen": "Traseu de navigare",
     // 07.10.2026 - clause 407, navigation, lot N1 : l adresse de l endroit

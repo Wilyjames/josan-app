@@ -13,6 +13,10 @@
 //    kasten-<bi>                 le Kasten d'une Baustelle dans le Wochenplan
 //    akte-kw<s>-<année>-<bi>     l'Akte de la Baustelle (porte de la phase C)
 //    dossier-<empreinte>         le dossier d'une décision de la file
+//    person-<empreinte>          la Personalakte d'un Mitarbeiter (lot N3), par
+//                                l'EMPREINTE de son id : mesuré au navigateur,
+//                                un id peut être le nom lui-même
+//                                (« dorian-hellmann »)
 //
 //  RÈGLE 2 DU CONCEPT : une adresse porte des identifiants, JAMAIS un nom. La
 //  clé d'une décision peut contenir le nom d'un homme (`entscheidungen.js`,
@@ -81,6 +85,10 @@ export function objektSegment(objekt) {
     const id = String(objekt.id || "").trim();
     return id ? `dossier-${empreinte(id)}` : "";
   }
+  if (objekt.art === "person") {
+    const id = String(objekt.id || "").trim();
+    return id ? `person-${empreinte(id)}` : "";
+  }
   return "";
 }
 
@@ -93,6 +101,8 @@ export function objektLesen(segment) {
   if (m) return { art: "akte", kw: m[1], bi: Number(m[2]) };
   m = /^dossier-([0-9a-z]{1,8})$/.exec(s);
   if (m) return { art: "dossier", empreinte: m[1] };
+  m = /^person-([0-9a-z]{1,8})$/.exec(s);
+  if (m) return { art: "person", empreinte: m[1] };
   return null;
 }
 
@@ -138,7 +148,8 @@ export function adresseLesen(pfad) {
 export function adresseNormal(a) {
   if (!a || !SICHT_RE.test(String(a.view || ""))) return "/";
   const o = a.objekt;
-  const seg = !o ? "" : o.art === "dossier" ? `dossier-${o.empreinte}` : objektSegment(o);
+  const seg = !o ? "" : o.art === "dossier" ? `dossier-${o.empreinte}`
+    : o.art === "person" ? `person-${o.empreinte}` : objektSegment(o);
   return "/" + [a.view, a.kw, seg].filter(Boolean).join("/");
 }
 

@@ -23,7 +23,8 @@ import { artikelStand, matArtikelCode, matEinheitCode, scanTreffer } from "../mo
 // c'était la porte. Aucune autorité n'est recopiée ici : le registre des AKTE
 // est lu par sa forme (`normAktenRegister`), le Zusatz d'une Schicht par la
 // sienne (`zusatzNormalisieren`, qui rend `null` et jamais `{}`).
-import { normAktenRegister } from "./akte.js";
+import { normAktenRegister, akteSchluessel } from "./akte.js";
+import { ohneKlammer } from "./menue.js";
 import { zusatzNormalisieren, EIGENTUM_WERT, EIGENTUM_FELDER,
   EIGENTUM_FELD_LABEL, EINWEISUNG_LABEL } from "../modules/einsatzsteuerung/zusatz.js";
 
@@ -35,6 +36,24 @@ const norm = (s) => String(s || "").toLowerCase();
 /** Première vue autorisée parmi les candidates — sinon `null` (non cliquable). */
 const ersteErlaubte = (allow, ...kandidaten) =>
   kandidaten.find((v) => v && allow.includes(v)) || null;
+
+/** La clé `<weekTag>|<bi>` du Kasten le plus récent dont les clés recoupent
+ *  celles d'une Akte (nom de la Baustelle, A-Nummern) ; `undefined` sinon. */
+export function akteBaustelle(weeks, schluessel) {
+  const ziel = new Set(Array.isArray(schluessel) ? schluessel : []);
+  if (!ziel.size || !Array.isArray(weeks)) return undefined;
+  for (let wi = weeks.length - 1; wi >= 0; wi--) {
+    const w = weeks[wi];
+    const blocks = (w && w.blocks) || [];
+    for (let bi = 0; bi < blocks.length; bi++) {
+      const b = blocks[bi] || {};
+      const titel = (b.titles || []).find(Boolean) || "";
+      const anrs = (b.days || []).map((d) => d && d.anr).filter(Boolean);
+      if (akteSchluessel({ baustelle: titel, anrs }).some((k) => ziel.has(k))) return { baustelleKey: `${w.tag}|${bi}` };
+    }
+  }
+  return undefined;
+}
 
 /**
  * @param {string} q       texte tapé
@@ -57,12 +76,30 @@ export function sucheAlles(q, quellen = {}) {
   const out = [];
   const add = (art, ic, titel, sub, view, ziel) => out.push({ art, ic, titel, sub, view, ziel });
 
+  // ------------------------------------------------------------
+  //  07.10.2026 · CLAUSE 407, LOT N3 — LA LOUPE CONNAÎT LES ÉCRANS.
+  //  (Concept de la navigation §3.3 ; clause 417 : 3A.)
+  //  Taper « lohn » propose les écrans dont le nom ou le groupe le porte,
+  //  avec les mots du menu. La source est le menu DU PROFIL (`schirme`,
+  //  déjà filtré par l'appelant), et le verrou `allow` est rejoué ici : un
+  //  écran hors du profil n'apparaît pas, même si l'appelant se trompait.
+  // ------------------------------------------------------------
+  for (const s of (Array.isArray(q0.schirme) ? q0.schirme : [])) {
+    if (!s || !s.view || !allow.includes(s.view)) continue;
+    const name = ohneKlammer(s.label).name;
+    const hay = norm([name, tt(name), s.label, s.gruppe, tt(s.gruppe || "")].filter(Boolean).join(" "));
+    if (hay.includes(query)) add(tt("Bildschirm"), "🧭", tt(name), tt(s.gruppe || ""), s.view, null);
+  }
+
   // Mitarbeiter — nom, téléphone, e-mail, fonction, adresse de départ
   for (const m of (sd.mitarbeiter || [])) {
     const hay = norm([m.name, m.tel, m.email, m.funktion, m.start].filter(Boolean).join(" "));
     if (hay.includes(query))
+      // N3 : la personne s'ouvre sur sa Personalakte quand le profil l'a ;
+      // sinon, comme avant, sur les Stammdaten ou le plan.
       add(tt("Mitarbeiter"), "👷", m.name, [m.funktion, m.tel].filter(Boolean).join(" · "),
-        ersteErlaubte(allow, "stamm", "plan"));
+        ersteErlaubte(allow, "bestaetigungen", "stamm", "plan"),
+        allow.includes("bestaetigungen") && m.id ? { personId: String(m.id) } : undefined);
   }
   // Baustellen (blocs des semaines) — dédup par titre + adresse
   const seen = new Set();
@@ -179,9 +216,14 @@ export function sucheAlles(q, quellen = {}) {
     if (!e) continue;
     const hay = norm([e.nummer, e.baustelle, e.kunde].filter(Boolean).join(" "));
     if (!hay.includes(query)) continue;
+    // N3 : l'Akte trouvée S'OUVRE, au lieu de l'écran où la chercher. Sa
+    // Baustelle est retrouvée par ses clés (`akteSchluessel`, la règle du
+    // registre), dans la semaine la plus récente qui la porte ; sans Kasten
+    // qui la porte, le résultat ouvre l'écran comme avant.
     add(tt("Akte"), "🗂", clean(e.nummer) || tt("Akte"),
       [e.baustelle, e.kunde, e.ausgegangen ? tt("ausgegangen") : null].filter(Boolean).join(" · "),
-      ersteErlaubte(allow, "postfach", "projekte", "datencenter"));
+      ersteErlaubte(allow, "postfach", "projekte", "datencenter"),
+      akteBaustelle(weeks, e.schluessel));
   }
   // ② LE DOKUMENT — Leistungsnachweis, Kontrolle, Checkliste, Nachtrag …
   //    Le nom du gabarit est ce que l'homme a sous les yeux ; le numéro d'AKTE
@@ -239,5 +281,14 @@ export function sucheAlles(q, quellen = {}) {
       }
     });
   }));
+  // N3 : les décisions de la file du profil (`entscheidungen`, celles que la
+  // bande et la Lage lisent) ; une ligne ouvre son dossier.
+  for (const e of (Array.isArray(q0.entscheidungen) ? q0.entscheidungen : [])) {
+    if (!e || !e.id) continue;
+    const hay = norm([e.titel, e.sub].filter(Boolean).join(" "));
+    if (!hay.includes(query)) continue;
+    add(tt("Entscheidung"), "⚖", clean(e.titel) || tt("Entscheidung"), clean(e.sub),
+      ersteErlaubte(allow, "lage", "entscheidungen"), { dossierId: String(e.id) });
+  }
   return out.slice(0, MAX_TREFFER);
 }
