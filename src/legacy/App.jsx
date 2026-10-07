@@ -4539,7 +4539,9 @@ function Dispo(props){
       if(k)phaseCOeffnen({schirm:"akte",baustelleKey:k});else nichtMehr();}
     else if(o.art==="dossier"){ortDossierWartet.current=o.empreinte;ortDossierAufloesen();}
     else if(o.art==="person"){
-      if((data.stammdaten.mitarbeiter||[]).some(m=>m&&String(m.id)===o.id))setPersonZiel({id:o.id,t:Date.now()});else nichtMehr();}};
+      // Par l'empreinte de l'id, jamais par l'id : un id peut être le nom.
+      const id=idZurEmpreinte((data.stammdaten.mitarbeiter||[]).map(m=>m&&m.id),o.empreinte);
+      if(id)setPersonZiel({id,t:Date.now()});else nichtMehr();}};
   // Le dossier se retrouve par son empreinte parmi les décisions du profil ;
   // tant que la file n'est pas lue, il attend (effet ci-dessous).
   const ortDossierAufloesen=()=>{const e=ortDossierWartet.current;if(!e||!menueWelt)return;
@@ -5111,7 +5113,7 @@ function Dispo(props){
               A5 : sicheresZiel garantit une cible ouvrable par le rôle courant (jamais de clic mort). */}
           <NotificationBell who={{art:"dispo",drole}} toast={props.toast}
             onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole}))}/>
-          <button className="mbt" title={tt("Suche in der ganzen App")} onClick={()=>setSucheOpen(true)}>🔎</button>
+          <button className="mbt" data-anker="schale-suche-oeffnen" title={tt("Suche in der ganzen App")} onClick={()=>setSucheOpen(true)}>🔎</button>
           {/* m-dup : outils déjà présents dans le pied du tiroir ☰ → masqués sur
               petit écran pour que la barre tienne sur UNE ligne (titre lisible). */}
           <button className="mbt m-dup" title={tt("Hell / Dunkel")} onClick={()=>setUi({...ui,theme:ui.theme==="dunkel"?"hell":"dunkel"})}>{ui.theme==="dunkel"?"☀️":"🌙"}</button>

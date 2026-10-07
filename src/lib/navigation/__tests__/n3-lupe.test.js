@@ -13,7 +13,7 @@ import path from "node:path";
 import process from "node:process";
 import { describe, it, expect } from "vitest";
 import { sucheAlles, akteBaustelle } from "../../globalSuche.js";
-import { adresseBauen, adresseLesen } from "../adresse.js";
+import { adresseBauen, adresseLesen, empreinte, idZurEmpreinte } from "../adresse.js";
 import auto from "../../../i18n.auto.js";
 
 const SRC = path.resolve(process.cwd(), "src");
@@ -75,12 +75,16 @@ describe("N3 · étage 1 : le moteur", () => {
     expect(r[0].ziel).toEqual({ dossierId: "arbzg_ruhe:12" });
   });
 
-  it("la Personalakte a une adresse par id, jamais par nom", () => {
-    expect(adresseBauen({ view: "bestaetigungen", objekt: { art: "person", id: "m1" } })).toBe("/bestaetigungen/person-m1");
-    expect(adresseLesen("/bestaetigungen/person-m1").objekt).toEqual({ art: "person", id: "m1" });
-    // TÉMOIN : un id qui porterait un nom (espace) ne s'écrit pas.
-    expect(adresseBauen({ view: "bestaetigungen", objekt: { art: "person", id: "Anna Probe" } })).toBe("/bestaetigungen");
-    expect(adresseLesen("/bestaetigungen/person-Anna Probe")).toBeNull();
+  it("la Personalakte a une adresse par EMPREINTE, jamais par l'id ni par le nom", () => {
+    // TÉMOIN, mesuré au navigateur le 07.10 : l'id d'un Mitarbeiter de la
+    // démonstration est « dorian-hellmann », c'est-à-dire le nom lui-même.
+    const pfad = adresseBauen({ view: "bestaetigungen", objekt: { art: "person", id: "dorian-hellmann" } });
+    expect(pfad).toMatch(/^\/bestaetigungen\/person-[0-9a-z]{1,8}$/);
+    expect(pfad).not.toMatch(/dorian|hellmann/);
+    const o = adresseLesen(pfad).objekt;
+    expect(o).toEqual({ art: "person", empreinte: empreinte("dorian-hellmann") });
+    expect(idZurEmpreinte(["m1", "dorian-hellmann"], o.empreinte)).toBe("dorian-hellmann");
+    expect(adresseLesen("/bestaetigungen/person-dorian-hellmann")).toBeNull();
   });
 });
 
