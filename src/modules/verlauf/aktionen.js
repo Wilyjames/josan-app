@@ -357,6 +357,9 @@ export const AKTION_LABEL = {
   nichtkonformitaet_wirksam: "Wirksamkeit geprüft und bestätigt",
   nichtkonformitaet_nicht_wirksam: "Wirksamkeit geprüft: nicht wirksam",
   nichtkonformitaet_geschlossen: "Nichtkonformität geschlossen",
+  // 07.10.2026 — l'explication du Mitarbeiter lors d'une analyse qualité.
+  nichtkonformitaet_erklaerung_angefordert: "Erklärung angefordert",
+  nichtkonformitaet_erklaerung_abgegeben: "Erklärung abgegeben",
   nichtkonformitaet_wiedereroeffnet: "Nichtkonformität wieder geöffnet",
   // 01.10.2026 · les deux gestes du Leistungsnachweis-Postfach (Wortlaut 266) :
   // la semaine se clôt DOCUMENTAIREMENT (les pièces sont rangées, ce n'est pas
