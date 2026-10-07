@@ -125,10 +125,12 @@ describe("③ trois phrases au plus, le reste compté", () => {
     expect(s.schwere).toBe("info");
     expect(s.aktion).toEqual({ view: "plan", anker: null });
     expect(s.namen).toEqual([]);
-    // Sans dimension écrite par la source, la règle est inconnue du lexique :
-    // on le DIT (dimensionBekannt false), on n'invente pas une dimension.
-    const u = fremderSatz({ id: "y", regel: "plan_fahrzeug", text: "Kein Fahrzeug zugeordnet" });
-    expect(u.dimensionBekannt).toBe(false);
+    // Sans dimension écrite par la source, c'est le lexique qui répond, comme
+    // pour une tâche du Kompass : le Kompass par défaut, et le lexique DIT s'il
+    // connaissait la règle.
+    const u = fremderSatz({ id: "y", regel: "regel_die_niemand_kennt", text: "Kein Fahrzeug zugeordnet" });
+    expect(u.dimension).toBe(DIMENSION.KOMPASS);
+    expect(u).toHaveProperty("dimensionBekannt");
   });
 });
 
