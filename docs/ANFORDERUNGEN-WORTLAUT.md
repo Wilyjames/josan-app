@@ -8492,3 +8492,11 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    paie, l'autre mot est une précision, et le résultat s'inscrit ici.]
 
 [Clause 463, appliquée (bab3902ce, fusionné) : ① « Absperrposten » lu SIPO (100), l'original FWD et FSG imprime « A = Sicherungsposten / Absperrposten » ; ② « HFE Helfer » lu 425 (« V: HFE-Bediener ATWS » sur l'original InfraGO), « Helfer ATWS » et « ATWS Helfer » lus 375 HIB (« F: HIB » sur l'InfraGO, « G = Helfer im Bahnbetrieb » sur le FWD ; les originaux n'impriment ATWS que comme Bediener) : lecture de la légende par la coordination (456), à renverser d'un mot si Wilfrid veut 400 ; ③ « RINGO » lu Ringo Fischer par le nom, sans identifiant (aucune fiche dans le dépôt ; à relever dans les Stammdaten de production). KW 41 : 146 personnes, KW 42 : 99, plus aucune cellule inconnue.]
+
+« helfer atws n est pas hiba » (08.10.2026, Wilfrid, CEO, à 1 h 44, sur la lecture ② de la clause 463)
+
+[→ (464) « HELFER ATWS » ET « ATWS HELFER » NE SONT PAS HIB (375). Reçu le
+   08.10.2026 : la lecture de la légende par la coordination est renversée.
+   La fonction revient à 400 (Helfer ATWS, la lecture d'avant par le premier
+   mot) ; « HFE Helfer » reste 425. À confirmer par Wilfrid si 400 n'est pas
+   le bon code.]
