@@ -170,7 +170,7 @@ describe("② la suppression d une box attend la FIN de la cascade avant la pose
   const loeschen = el2.slice(el2.indexOf("export async function beKastenLoeschen"), el2.indexOf("export async function beHubAbbauen"));
 
   it("l app ferme le detail APRES ses attentes : c est pour cela que la recette attend le toast de fin", () => {
-    const delB = APP.slice(APP.indexOf("const delB=async(bi)=>{"), APP.indexOf("const setTitle=(bi,val)=>{"));
+    const delB = APP.slice(APP.indexOf("const delB=async(bi,{nurZeile=false}={})=>{"), APP.indexOf("const setTitle=(bi,val)=>{"));
     const filtre = delB.indexOf("updateWeek(i,nw=>{nw.blocks=nw.blocks.filter(");
     const zu = delB.indexOf("setOpenBi(null);setPostfachBi(null);");
     const fin = delB.indexOf("Kasten vollständig gelöscht");
