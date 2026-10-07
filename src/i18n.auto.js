@@ -1,6 +1,7 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Prüfungsscheine an neue Funktionskürzel angepasst": "Certificats d'examen adaptés aux nouveaux sigles de fonction",
     "Auftrag und A-Nummer": "Commande et A-Nummer",
     "Sicherungsplan in der geforderten Form": "Plan de sécurité dans la forme requise",
     "Wer an diesem Tag da war": "Qui était là ce jour-là",
@@ -12816,6 +12817,7 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    "Prüfungsscheine an neue Funktionskürzel angepasst": "Exam certificates adapted to the new function abbreviations",
     "Auftrag und A-Nummer": "Order and A-number",
     "Sicherungsplan in der geforderten Form": "Safety plan in the required form",
     "Wer an diesem Tag da war": "Who was there on that day",
@@ -25610,6 +25612,7 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    "Prüfungsscheine an neue Funktionskürzel angepasst": "Sınav belgeleri yeni görev kısaltmalarına uyarlandı",
     "Auftrag und A-Nummer": "Sipariş ve A numarası",
     "Sicherungsplan in der geforderten Form": "Gerekli biçimde güvenlik planı",
     "Wer an diesem Tag da war": "O gün kimin orada olduğu",
@@ -38404,6 +38407,7 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    "Prüfungsscheine an neue Funktionskürzel angepasst": "Świadectwa egzaminacyjne dostosowane do nowych skrótów funkcji",
     "Auftrag und A-Nummer": "Zlecenie i numer A",
     "Sicherungsplan in der geforderten Form": "Plan zabezpieczenia w wymaganej formie",
     "Wer an diesem Tag da war": "Kto był tego dnia",
@@ -51204,6 +51208,7 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    "Prüfungsscheine an neue Funktionskürzel angepasst": "Certificatele de examen adaptate la noile abrevieri de funcții",
     "Auftrag und A-Nummer": "Comandă și număr A",
     "Sicherungsplan in der geforderten Form": "Plan de siguranță în forma cerută",
     "Wer an diesem Tag da war": "Cine a fost acolo în ziua aceea",

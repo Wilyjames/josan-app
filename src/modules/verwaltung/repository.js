@@ -32,7 +32,7 @@ import { logEreignis, verlaufAkteur } from "../../lib/verlauf.js";
 // 11.09.2026 — le catalogue des fonctions est la SOURCE des Prüfungsscheine :
 // ajouter une fonction au Nachweis ajoutera son Schein (sauf si la table des
 // fusions la fait couvrir par le Schein d'une autre, comme SA W par SA).
-import { FUNKTIONS_KATALOG, funktionsKuerzel, funktionsLabel } from "../../lib/funktionen.js";
+import { FUNKTIONS_KATALOG, FRUEHERE_KUERZEL, funktionsKuerzel, funktionsLabel } from "../../lib/funktionen.js";
 // 05.09.2026 · S23 — la Schulung ne sonnait nulle part. Le payload vit dans
 // `notifications/ereignisse.js` (l'endroit des payloads de la maison), pas
 // ici : la Verwaltung décide, la cloche formule. (`notificationsRepository`
@@ -353,6 +353,46 @@ export const pruefungsscheinNameVon = (code) => {
   const f = FUNKTIONS_KATALOG.find((x) => x.code === String(code));
   return f ? pruefungsscheinName(f) : "";
 };
+
+// ============================================================
+//  07.10.2026 — LE NOM DU PRÜFUNGSSCHEIN SUIT LE SIGLE DE SA FONCTION.
+//
+//  Wilfrid, mot pour mot : « BE ( Bahnerder ) doit etre BAE et ATWS -B doit
+//  etre ATWS -BED ». Le nom d'un Prüfungsschein standard porte le sigle
+//  (« Prüfungsschein 250 BE Bahnerder ») ; un registre déjà semé le garderait
+//  pour toujours, puisque le semis ne se rejoue pas (version). Ce passage
+//  renomme le type, PAS les pièces : `typId` ne bouge pas, les exemplaires et
+//  leur Prüfung suivent d'eux-mêmes.
+//
+//  IL NE TOUCHE QUE LE TYPE INTACT : nom EXACT de l'ancien standard, catégorie
+//  « pruefung », vivant. Un type que la Verwaltung a renommé lui appartient.
+//  S'il existe DÉJÀ un type vivant au nouveau nom, on ne renomme pas : deux
+//  types du même nom feraient deux papiers indiscernables. Idempotent : après
+//  le passage, plus aucun nom ancien ne correspond. Pur — l'appelant écrit.
+// ============================================================
+export function scheinSiglenNachziehen(dokumentTypen) {
+  const liste = Array.isArray(dokumentTypen) ? dokumentTypen : [];
+  const lebendeNamen = new Set(liste.filter((t) => t && !t.deletedAt).map((t) => clean(t.name)));
+  const umbenannt = [];
+  const out = liste.map((t) => {
+    if (!t || t.deletedAt || t.kategorie !== "pruefung") return t;
+    for (const [code, alte] of Object.entries(FRUEHERE_KUERZEL)) {
+      const f = FUNKTIONS_KATALOG.find((x) => x.code === code);
+      if (!f) continue;
+      for (const k of alte) {
+        const altName = pruefungsscheinName({ ...f, kuerzel: k });
+        if (clean(t.name) !== altName) continue;
+        const neuName = pruefungsscheinName(f);
+        if (lebendeNamen.has(neuName)) return t;
+        lebendeNamen.add(neuName);
+        umbenannt.push({ id: t.id, vorher: altName, nachher: neuName });
+        return { ...t, name: neuName };
+      }
+    }
+    return t;
+  });
+  return { dokumentTypen: out, umbenannt };
+}
 
 // ============================================================
 //  ORDRE DE WILFRID, 11.09.2026 (17 h 50), mot pour mot (Wortlaut n° 190 bis) :
@@ -1142,9 +1182,21 @@ const kv = {
    *  de treize, deux fonctions sur chacun des deux survivants. Les pièces
    *  suivent leur type ou vont à la corbeille des documents, jamais au néant. */
   async standardTypenSicherstellen() {
-    const S = norm(await sGet(VERWALTUNG_KEY, null));
+    let S = norm(await sGet(VERWALTUNG_KEY, null));
+    // 07.10.2026 — les noms des Prüfungsscheine suivent le sigle (BE → BAE,
+    // ATWS B → ATWS BED), AVANT la garde de version : le semis ne se rejoue pas.
+    const siglen = scheinSiglenNachziehen(S.dokumentTypen);
+    if (siglen.umbenannt.length) {
+      S = { ...S, dokumentTypen: siglen.dokumentTypen };
+      await sSet(VERWALTUNG_KEY, S);
+      await spure({ aktion: "dokumenttypen_sigle_nachgezogen", akteur: "Systemmigration",
+        vorher: siglen.umbenannt.map((u) => u.vorher).join(" · "),
+        nachher: siglen.umbenannt.map((u) => u.nachher).join(" · "),
+        grund: "Funktionskürzel umbenannt (BE → BAE, ATWS B → ATWS BED)",
+        details: { umbenannt: siglen.umbenannt } });
+    }
     if (+S.dokumentTypenStandardVersion >= DOKUMENT_TYPEN_STANDARD_VERSION)
-      return { angelegt: 0 };
+      return { angelegt: 0, umbenannt: siglen.umbenannt.length };
 
     let dokumentTypen = [...S.dokumentTypen];
     let maDokumente = [...(S.maDokumente || [])];
