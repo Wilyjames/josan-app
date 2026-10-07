@@ -17590,11 +17590,15 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
   margin:0 0 var(--sp-2);padding-bottom:var(--sp-1);border-bottom:1px solid var(--linie-weich)}
 .ja-verstanden .ja-chips{display:flex;flex-wrap:wrap;gap:var(--sp-1)}
 
-.ja-vst{display:inline-flex;align-items:center}
+.ja-vst{display:inline-flex;align-items:center;max-width:100%}
 .ja-vst-chip{min-height:var(--tap);max-width:100%;overflow-wrap:break-word;text-align:left}
 .ja-vst-wort{font-weight:var(--fw-stark);color:var(--tx-muted)}
 
-.ja-vst-edit{display:inline-flex;align-items:center;gap:var(--sp-1)}
+/*  07.10.2026, MESURE AU NAVIGATEUR A 375 px : la correction ouverte sortait
+    de l ecran de 23 px (un champ de 230 px et un bouton de 129 px sur une
+    ligne qui ne se repliait pas). Au bureau, rien ne bouge : meme ligne,
+    meme bord droit a 1 280 px. */
+.ja-vst-edit{display:inline-flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1);max-width:100%}
 .ja-vst-feld{min-height:var(--tap);min-width:0;flex:1 1 140px;padding:0 var(--sp-2);
   font:var(--t-text);color:var(--tinte);background:var(--flaeche);
   border:1px solid var(--linie);border-radius:var(--r-s)}
@@ -17602,7 +17606,9 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 
 @media (max-width:420px){
   .ja-verstanden{gap:var(--sp-1)}
-  .ja-vst-edit{flex:1 1 100%}
+  .ja-vst{flex:1 1 100%}
+  .ja-vst-edit{width:100%}
+  .ja-vst-feld{flex:1 1 100%}
 }
 /* ---- fin LOT C2, la ligne Verstanden ---- */
 /* ---- SMART v2 - LOT F, le dossier de decision (fenetre WhatsApp), colle depuis src/modules/smart/dossier.css.txt ---- */
@@ -17807,6 +17813,39 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 .pa-erfahrung{font-weight:400;color:var(--tx-muted)}
 /* ---- fin PRUEFASSISTENT ---- */
 /* ---- fin LOT H, le Pruefassistent ---- */
+
+/* ============================================================
+   LA BANDE DU GARDE DE SESSION — à coller dans src/styles.js.
+
+   07.10.2026, clause de Wilfrid : la session se ferme après vingt-cinq
+   minutes sans un geste, et la dernière minute avertit. La bande se pose en
+   HAUT de l'écran et ne recouvre rien d'autre : elle doit se voir sans voler
+   le clavier à celui qui écrit — c'est pour cela que ce n'est pas une boîte.
+
+   Les jetons de la maison, et la zone sûre du téléphone (encoche comprise).
+   ============================================================ */
+
+.sw-band{position:fixed;left:0;right:0;top:0;z-index:60;
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
+  gap:var(--sp-2);padding:var(--sp-2) var(--sp-3);
+  padding-top:calc(var(--sp-2) + var(--sicher-oben));
+  font:var(--t-text);color:var(--st-warn);background:var(--st-warn-fl);
+  border-bottom:1px solid var(--st-warn);box-shadow:var(--sh-1)}
+
+.sw-text{flex:1 1 220px;min-width:0;overflow-wrap:break-word}
+.sw-rest{flex:0 0 auto;font-variant-numeric:tabular-nums;font-weight:var(--fw-zahl)}
+
+.sw-bleiben{flex:0 0 auto;min-height:var(--tap);padding:0 var(--sp-3);
+  font:var(--t-text);color:var(--akzent-tx);background:var(--flaeche);
+  border:1px solid var(--linie);border-radius:var(--r-s);cursor:pointer}
+.sw-bleiben:hover{border-color:var(--akzent)}
+.sw-bleiben:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+
+@media (max-width:420px){
+  .sw-band{gap:var(--sp-1);padding:var(--sp-2)}
+  .sw-text{flex-basis:100%}
+}
+/* ---- fin SITZUNGSWACHE (clause 395) ---- */
 
 
 
