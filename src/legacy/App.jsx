@@ -18683,7 +18683,10 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
     {bd&&<div className="bday-banner">🎂 {tt("Alles Gute zum Geburtstag")}, {(me?.name||"").split(" ")[0]}! 🎉</div>}
     <header className="mahead">
       <div className="mahead-l"><LogoChip h={24}/>
-        <div><div className="ma-name">{name}</div><div className="ma-sub">Josan-Bahnbetrieb</div></div></div>
+        {/* 08.10.2026 · Wortlaut 444 : « l application doit etre tres acceuillante..et vivante ». L écran salue l homme selon l heure, avec les mots déjà traduits de la salutation d entrée (WelcomeSplash) ; aucun mot nouveau. */}
+        <div>{(()=>{const h=new Date().getHours();
+          return <div className="ma-gruss" data-anker="ma-gruss">{h<5?tt("Schöne Nacht"):h<11?tt("Guten Morgen"):h<14?tt("Hallo"):h<18?tt("Guten Tag"):tt("Guten Abend")}</div>;})()}
+          <div className="ma-name">{name}</div><div className="ma-sub">Josan-Bahnbetrieb</div></div></div>
       <div className="mahead-r">
         {/* 02.10.2026 · Wortlaut 346 : l onglet « Tutorial », en haut, pour le Mitarbeiter aussi. */}
         {/* Wortlaut 364 : dans la tête du Mitarbeiter, le point a la forme de ses voisins (recherche, cloche) : un bouton d icône, son nom en infobulle et pour le lecteur d écran. */}<button type="button" className="iconbtn no-print" data-anker="ma-tutorial" title={tt("Tutorial")} aria-label={tt("Tutorial")} onClick={()=>onTutorial&&onTutorial(tab)}>🎓</button>

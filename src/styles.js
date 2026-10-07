@@ -18693,4 +18693,173 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 .k2-zeile-weg{margin-left:var(--sp-1,4px);padding:var(--sp-1,4px) var(--sp-2,8px);flex:none}
 /* ---- fin WORTLAUT 435 bis ---- */
 
+/* ============================================================
+   WORTLAUT 444 · LE COMPTE MITARBEITER, 08.10.2026 (et 447).
+   « le compte mitarbeiter et dispo doit etre egalement etre redesigner
+   ...version mobile comme dektop..tout doit etre premium chic et beau »,
+   puis « meme l app mitarbeiter sur mobile est trop touffu ».
+   Mesure avant ce bloc (docs/AUTOPILOT/MA-444/RELEVE.md) : sept graisses
+   (400, 600, 650, 700, 750, 800, 900), des aplats beiges sous les heures,
+   les filtres et les rappels, des cadres dans des cadres (la Lage et ses
+   trois horizons dores, la carte Material dans sa section, l historique
+   en cartes), des pastilles rondes en aplat, des titres de section en
+   capitales lourdes, des cibles de 30 a 42 px au telephone, la barre du
+   bas a sept onglets serree, l onglet actif sur un aplat beige.
+   Ce bloc vient EN DERNIER et ne reecrit aucune regle : il pose, sous
+   .maapp seulement, le niveau de LA FINITION (421 a 426) et de S10 quater.
+   Jetons seulement, aucune couleur en dur, aucun !important.
+   ============================================================ */
+
+/* 1 · LES GRAISSES : 600 et 800, jamais 900. Le jeton du chiffre lourd
+   prend, sous le compte Mitarbeiter, la graisse forte. */
+.maapp{--fw-zahl:var(--fw-stark)}
+.maapp :where(b,strong){font-weight:var(--fw-stark)}
+.maapp :is(.lma-t,.sm-titel,.sm-zu-t,.sm-s-titel,.mam-z,.ze-f-z,.mc-time,.tagfn,.vd-w,.vd-s,.av,.next-kick,.bday-banner,.ma-mat-history-value strong,.ma-mat-qty){font-weight:var(--fw-stark)}
+.maapp :is(.ma-sub,.autochip,.mc-sakra,.sec-n,.kf-item-t,.fns,.okrow,.ma-an-titel,.csk-bst,.csk-meta,.csk-pill,.csk-ini,.lbl,.btn-ics,.btn-notif,.fs-l,.bst-pill,.bst-ok,.today-dot,.cok,.btn-wa,.csk-tag,.csk-badge,.st-chip,.kf-chip,.wchip,.rein,.raus,.ma-mat-eyebrow,.ma-mat-meta span){font-weight:var(--fw-text)}
+.maapp :is(.nbell-badge,.tab-badge){font-weight:var(--fw-stark)}
+.maapp .mc-t b{font-weight:var(--fw-stark)}
+.maapp .macontent :is(.fns,.kf-entry small,.prof-row b){font-weight:var(--fw-text)}
+
+/* 2 · LA TETE : la salutation du jour au-dessus du nom, en petites
+   capitales espacees, l or de la maison ; au telephone la raison sociale
+   s efface (le logo la porte deja), il reste deux lignes calmes. */
+.maapp .ma-gruss{font-size:var(--t-mikro);font-weight:var(--fw-text);letter-spacing:.12em;
+ text-transform:uppercase;color:var(--akzent);line-height:var(--lh-eng);
+ white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
+.maapp .ma-name{font-weight:var(--fw-stark);letter-spacing:.005em;line-height:var(--lh-eng)}
+.maapp .ma-sub{font-weight:var(--fw-text)}
+@media (max-width:620px){
+ .maapp .ma-sub{display:none}
+}
+
+/* 3 · LA BARRE DU BAS (447). Sept onglets tiennent dignement : chacun garde
+   au moins le pouce (44 px de haut, plus de 50 de large a 375 px), une
+   etiquette en petite taille et graisse de texte, une icone a sa couleur ;
+   l onglet actif n a plus d aplat beige ni de point lumineux : son icone
+   prend l or et un filet d or se pose au-dessus de lui. Le fond est la
+   surface, le bord un liseré de 1 px, sans halo ni flou. */
+.maapp .tabbar{background:var(--flaeche);backdrop-filter:none;-webkit-backdrop-filter:none;
+ border-top:1px solid var(--linie);box-shadow:none}
+.maapp .tabbar button{color:var(--tx-muted);font-weight:var(--fw-text);font-size:var(--t-mikro);
+ letter-spacing:.01em;background:none;box-shadow:none;transform:none;min-height:calc(var(--tap) + var(--sp-2))}
+.maapp .tabbar button svg{opacity:1;filter:none}
+.maapp .tabbar button:hover{color:var(--tinte);background:none}
+.maapp .tabbar button:focus-visible{outline:2px solid var(--fokus);outline-offset:-2px}
+.maapp .tabbar button.on{color:var(--tinte);font-weight:var(--fw-stark);background:none;box-shadow:none;transform:none}
+.maapp .tabbar button.on svg{color:var(--akzent);filter:none}
+.maapp .tabbar button.on::after{display:none}
+.maapp .tabbar button.on::before{content:"";position:absolute;top:0;left:22%;right:22%;height:2px;
+ border-radius:0 0 var(--r-s) var(--r-s);background:var(--akzent)}
+.maapp .tab-badge{background:var(--st-gefahr);color:var(--flaeche);font-size:var(--t-mikro);
+ box-shadow:0 0 0 2px var(--flaeche)}
+@media (max-width:620px){
+ .maapp .tabbar{padding:0 var(--sp-1) env(safe-area-inset-bottom)}
+ .maapp .tabbar button{gap:var(--sp-1);padding:var(--sp-2) 0 var(--sp-2)}
+}
+@media (min-width:621px){
+ .maapp .tabbar{gap:var(--sp-1)}
+ .maapp .tabbar button{min-height:var(--tap);padding:0 var(--sp-4);border-radius:var(--r-s);font-size:var(--t-klein)}
+ .maapp .tabbar button:hover{background:var(--flaeche-tief)}
+ .maapp .tabbar button.on{background:none}
+ /* Au bureau, la Mappe du jour s alignait 24 px en retrait de la bande
+   Josan et de la Lage : un seul bord gauche pour tout l onglet Heute. */
+ .maapp .sm-mappe{max-width:100%;padding-left:0;padding-right:0}
+}
+.maapp .lma-dimensionen{gap:0 var(--sp-3)}
+
+/* 4 · LES SECTIONS : le titre est une etiquette, petites capitales
+   espacees, plus des capitales lourdes sur un degrade ; le filet d or
+   sous le titre se retire, la section garde son liseré de 1 px. */
+.maapp .sec{border:1px solid var(--linie);border-radius:var(--r-m);box-shadow:var(--sh-1);background:var(--flaeche)}
+.maapp .sec-h{background:none;border-bottom:1px solid var(--linie-weich)}
+.maapp .sec-h::after{display:none}
+.maapp .sec-n{color:var(--tx-muted);font-size:var(--t-text);padding:var(--sp-3) 0 var(--sp-3) var(--sp-4)}
+.maapp .sec-t{font-size:var(--t-mikro);font-weight:var(--fw-text);letter-spacing:.12em;text-transform:uppercase;
+ color:var(--tx-muted);padding:var(--sp-3) var(--sp-4) var(--sp-3) var(--sp-2);line-height:var(--lh-eng)}
+
+/* 5 · PLUS D APLATS BEIGES. Les heures, les filtres, les rappels, les
+   pieds d actions et les pastilles d etat se posent sur la surface ; ce
+   qui demande un repere le recoit par un liseré, a gauche ou autour. */
+.maapp :is(.sm-s-zeit,.sm-kopfpunkte,.sm-abs,.sm-stumm,.aktionen-unten,.schirm-kopf,.ze-filter,.hint,.seg2,.ma-an-item.ungelesen,.okrow.warte,.mc-ln,.frei-strip,.autochip,.mc-sakra,.ma-mat-empty,.uk-fakten span,.ma-mat-meta span){background:none}
+.maapp :is(.hint,.sm-stumm,.sm-abs){border:0;border-left:2px solid var(--linie-stark);border-radius:0;padding-left:var(--sp-3)}
+.maapp :is(.ma-an-item.ungelesen,.mc-sakra){border-left:2px solid var(--akzent)}
+.maapp .okrow.warte{border:0;border-left:2px solid var(--st-warn);border-radius:0;padding-left:var(--sp-3)}
+.maapp .sm-s-zeit{border:1px solid var(--linie);color:var(--tinte)}
+.maapp :is(.seg2,.autochip,.frei-strip){border:1px solid var(--linie)}
+.maapp .ma-mat-meta span{padding:0;color:var(--tx-muted)}
+.maapp :is(.wchip,.st-chip,.kf-chip,.bst-pill,.csk-tag){background:none;border:1px solid var(--linie);border-radius:var(--r-s)}
+
+/* 6 · PLUS DE CADRES DANS DES CADRES. Dans une carte, les morceaux se
+   separent par un filet fin ; seule la carte garde son bord. */
+.maapp .lma-h{border:0;border-top:1px solid var(--linie-weich);border-radius:0;padding:var(--sp-3) 0;background:none}
+.maapp .lma-h-offen{box-shadow:inset 2px 0 0 var(--akzent);padding-left:var(--sp-3)}
+.maapp .lma-d{border:0;background:none;padding:0 var(--sp-2)}
+.maapp .lma-d-knopf{margin:0 calc(var(--sp-2) * -1);padding:0 var(--sp-2);border-radius:var(--r-s)}
+.maapp .lma-d-knopf:hover{background:var(--flaeche-tief)}
+.maapp :is(.uk-karte .ze-gruppe,.frei-strip .fs-day,.mcard .mc-ln){border:0;border-radius:0;box-shadow:none}
+.maapp .mcard .mc-ln{border-top:1px solid var(--linie-weich)}
+.maapp .ze-zeile{border:0;border-bottom:1px solid var(--linie-weich);border-radius:0}
+.maapp .sec :is(.kf-item,.empty){border:0;border-top:1px solid var(--linie-weich);border-radius:0;box-shadow:none;background:none}
+.maapp .sec .kf-item .uk-fakten span{border:0}
+
+/* 7 · L ONGLET MATERIAL (447) : la carte de l objet n est plus une carte
+   dans la section, c est une rangee entre deux filets ; le code QR se pose
+   dans un liseré simple, plus dans un cadre pointille dore ; le seul geste
+   plein est « Ins Lager zurückbringen », a l encre ; quand la reprise est
+   en cours, le bouton devient un etat calme (liseré, mot gris), plus un
+   pave gris ; l historique est une liste a filets, ses icones ne sont plus
+   des pastilles en aplat, et la liste defile en elle-meme (442). */
+.maapp .ma-mat-open .ma-mat-card{border:0;border-top:1px solid var(--linie-weich);border-radius:0;
+ box-shadow:none;background:none;padding:var(--sp-4) 0}
+.maapp .ma-mat-open .ma-mat-card:first-child{border-top:0;padding-top:0}
+.maapp .ma-mat-card-icon{background:none;border:0}
+.maapp .ma-mat-qr-preview{border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte)}
+.maapp .ma-mat-qr-preview:hover{border-color:var(--linie-stark)}
+.maapp .ma-mat-return{min-height:var(--tap);border-radius:var(--r-s);background:var(--tinte);color:var(--flaeche);
+ font-weight:var(--fw-stark);box-shadow:var(--sh-1)}
+.maapp .ma-mat-return:hover:not(:disabled){background:var(--tinte);opacity:.88;transform:none}
+.maapp .ma-mat-return:disabled{background:none;border:1px solid var(--linie);color:var(--tx-muted);
+ font-weight:var(--fw-text);box-shadow:none;opacity:1;cursor:default}
+/* Un geste principal qui ne peut pas encore agir n est plus un pave dore
+   palissant : il devient le meme etat calme. */
+.maapp .btn-prim:disabled{background:none;border:1px solid var(--linie);color:var(--tx-muted);box-shadow:none;opacity:1}
+.maapp .ma-mat-empty{border:0;border-left:2px solid var(--st-ok);border-radius:0}
+.maapp .ma-mat-history{gap:0}
+.maapp .ma-mat-history-row{border:0;border-top:1px solid var(--linie-weich);border-radius:0;box-shadow:none;
+ background:none;padding:var(--sp-3) 0}
+.maapp .ma-mat-history-row:first-child{border-top:0}
+.maapp .ma-mat-history-row>span,.maapp .ma-mat-history-row>span.raus,.maapp .ma-mat-history-row>span.rein{background:none;
+ border:0;color:var(--tx-muted)}
+.maapp .ma-mat-history-row>span.raus{color:var(--st-warn)}
+.maapp .ma-mat-history-row>span.rein{color:var(--st-ok)}
+
+/* 8 · LES LISTES QUI DEPENDENT DES DONNEES SONT BORNEES (442) : le fil du
+   chat, les annonces, les demandes, l historique du materiel defilent en
+   eux-memes, d un trait fin, sans pousser l ecran vers le bas. */
+.maapp :is(.bubbles,.ma-anschlaege,.antr-list,.ma-mat-history){max-height:60vh;overflow-y:auto;
+ overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}
+
+/* 9 · LE POUCE : 44 px sous 621 px pour chaque geste du compte. */
+@media (max-width:620px){
+ .maapp :is(.linkbtn,.soc,.fs-btn,.inp,select,.iconbtn,.jd-g,.lma-d-knopf){min-height:var(--tap)}
+ .maapp .fs-btn{min-width:var(--tap)}
+}
+
+/* 10 · LES MICRO-INTERACTIONS (Wortlaut 453, « un bouton qui reagit
+   legerement au clic ... un menu qui apparait avec fluidite »). Chaque
+   geste du compte s enfonce d un souffle sous le doigt et revient, a la
+   cadence --tr-fix, sans saut ; le filet de l onglet choisi s etire depuis
+   son centre. La garde prefers-reduced-motion met --tr-fix a zero : tout
+   s arrete pour qui le demande. */
+.maapp :is(button,.btn,.btn-ghost,.btn-prim,.linkbtn,.iconbtn){transition:transform var(--tr-fix),opacity var(--tr-fix),
+ background-color var(--tr-fix),border-color var(--tr-fix),color var(--tr-fix)}
+.maapp :is(button,.btn,.btn-ghost,.btn-prim,.linkbtn,.iconbtn):active:not(:disabled){transform:scale(.97)}
+.maapp .tabbar button.on::before{animation:ma444-faden calc(var(--tr-fix) * 2) ease-out}
+@keyframes ma444-faden{from{transform:scaleX(.3);opacity:0}to{transform:none;opacity:1}}
+@media (prefers-reduced-motion:reduce){
+ .maapp .tabbar button.on::before{animation:none}
+ .maapp :is(button,.btn,.btn-ghost,.btn-prim,.linkbtn,.iconbtn):active:not(:disabled){transform:none}
+}
+/* ---- fin WORTLAUT 444 ---- */
+
 `;
