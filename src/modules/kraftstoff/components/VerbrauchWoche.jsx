@@ -1,0 +1,204 @@
+// ============================================================
+//  CLAUSES 416 ET 419, LOTS D ET E . LA SEMAINE ESTIMEE, A L ECRAN.
+//
+//  « le repere general c est l estimation de la consommation pour le woche
+//  qui s update en temps reels..et chaque montant envoyé se defalque sur
+//  l estimation du woche pour avoir un suivie reel » (Wilfrid, CEO).
+//
+//  Trois pieces, une seule lecture (`useVerbrauchsWochen`) :
+//   . `VerbrauchWoche`       : le volet du Leitstand, une table par semaine,
+//                              tous les Mitarbeiter, et le seuil reglable ;
+//   . `VerbrauchAlarm`       : la ligne d alerte en tete du Leitstand ;
+//   . la ligne du Mitarbeiter sur son profil vit a cote, dans
+//     `VerbrauchMeineWoche.jsx`, et reprend les trois cases d ici.
+//  Rien n est bloque : un depassement se voit, il ne refuse rien.
+// ============================================================
+import { useMemo, useState } from "react";
+import { tt } from "../../../i18n.js";
+import { euro } from "../../../lib/format.js";
+import { DAYS_S, dateLabel, revDate, heuteIso } from "../../../lib/dates.js";
+import { darfSchreiben } from "../../../lib/roles.js";
+import { queryClient } from "../../../data/queryClient.js";
+import { kraftstoffRepository } from "../repository.js";
+import { useVerbrauchsWochen } from "../hooks.js";
+import {
+  FAHRT_MOTIVE, SCHAETZ_WORT, VERBRAUCH_QUELLE, wochenTage, aktuelleWoche,
+  verbrauchAlarme,
+} from "../verbrauchSchaetzung.js";
+
+const zahl = (x, n = 1) => (x == null ? "" : String(Math.round(x * 10 ** n) / 10 ** n).replace(".", ","));
+const wocheVon = (w) => {
+  const t = wochenTage(w);
+  return t.length ? `${w.tag} · ${dateLabel(revDate(t[0]))}` : String((w && w.tag) || "");
+};
+const sortiertNachLundi = (weeks) => [...(weeks || [])]
+  .filter((w) => w && wochenTage(w).length)
+  .sort((a, b) => wochenTage(a)[0].localeCompare(wochenTage(b)[0]));
+
+/** La source de la consommation, dite en clair. */
+export function Quelle({ v }) {
+  if (!v || v.quelle === VERBRAUCH_QUELLE.KEINE)
+    return <span className="kfv-quelle">{tt(SCHAETZ_WORT.keinVerbrauch)}</span>;
+  const wort = v.quelle === VERBRAUCH_QUELLE.FAHRZEUG ? (v.fahrzeug || tt(SCHAETZ_WORT.fahrzeug)) : tt(SCHAETZ_WORT.flotte);
+  return <span className={"kfv-quelle" + (v.quelle === VERBRAUCH_QUELLE.FLOTTE ? " kfv-flotte" : "")}
+    data-anker="kraftstoff.verbrauch-quelle">{`${wort} · ${zahl(v.l100)} l/100 km`}</span>;
+}
+
+/** L estimation d une ligne : jamais 0 muet. */
+export function Schaetzung({ s }) {
+  if (!s.fahrten) return <span className="kfv-leer">{tt("keine Fahrt im Plan")}</span>;
+  return (
+    <span className="kfv-schaetz">
+      <b className="tnum">{euro(s.eur)}</b>
+      <span className="kfv-klein tnum">{`${zahl(s.km)} km · ${zahl(s.liter)} l`}</span>
+      {!s.vollstaendig && <span className="kfv-offen">{`${s.offen} × ${tt(s.grund || SCHAETZ_WORT.nichtBerechnet)}`}</span>}
+    </span>
+  );
+}
+
+export function Rest({ z }) {
+  if (z.rest == null) return <span className="kfv-leer">—</span>;
+  return <b className={"tnum" + (z.rest < 0 ? " kfv-neg" : "")}>{euro(z.rest)}</b>;
+}
+
+/** Le seuil, reglable par le Kraftstoff-Manager. */
+function Schwelle({ regeln, drole, schreibRechte, wer, toast }) {
+  const darf = darfSchreiben("kraftstoff", drole, schreibRechte);
+  const [wert, setWert] = useState("");
+  const [busy, setBusy] = useState(false);
+  const jetzt = regeln ? regeln.schwelleProzent : null;
+  const speichern = async () => {
+    setBusy(true);
+    try {
+      const r = await kraftstoffRepository.verbrauchRegelnSpeichern({ schwelleProzent: wert || jetzt,
+        akteur: wer, rolle: drole, schreibRechte });
+      queryClient.invalidateQueries({ queryKey: ["kraftstoff"] });
+      toast && toast(r && r.unveraendert ? tt("Schwelle unverändert") : tt("Schwelle gespeichert"));
+      setWert("");
+    } catch (e) { toast && toast(tt(e.message), "err"); }
+    setBusy(false);
+  };
+  return (
+    <div className="kfv-schwelle" data-anker="kraftstoff.verbrauch-schwelle">
+      <label className="lbl" htmlFor="kfv-schwelle-feld">{tt("Alarmschwelle über der Wochenschätzung")}</label>
+      <div className="kfv-schwelle-zeile">
+        <input id="kfv-schwelle-feld" className="inp kfv-schwelle-feld" type="number" min="1" max="500" step="1"
+          inputMode="decimal" disabled={!darf || busy} value={wert}
+          placeholder={jetzt == null ? "" : String(jetzt)} onChange={(e) => setWert(e.target.value)} />
+        <span className="kfv-klein">%</span>
+        <button type="button" className="btn-ghost sm" data-anker="kraftstoff.verbrauch-schwelle-speichern"
+          disabled={!darf || busy || !String(wert).trim()} onClick={speichern}>{tt("Speichern")}</button>
+      </div>
+      <div className="fns">
+        {tt("Nichts wird gesperrt: über der Schwelle erscheint eine Warnung hier und eine Zeile im Prüfassistenten des Lohns.")}
+        {regeln && regeln.gesetztVon ? ` ${tt("Zuletzt gesetzt von")} ${regeln.gesetztVon}.` : ""}
+      </div>
+      {!darf && <div className="fns">{tt("Nur der Kraftstoff-Manager ändert die Schwelle.")}</div>}
+    </div>
+  );
+}
+
+// ------------------------------------------------------------
+//  LE VOLET DU LEITSTAND : une table par semaine.
+// ------------------------------------------------------------
+export default function VerbrauchWoche({ lt, weeks = [], mitarbeiter = [], preisEurL = null,
+  drole = null, schreibRechte = null, wer = "", toast = null }) {
+  const sortiert = useMemo(() => sortiertNachLundi(weeks), [weeks]);
+  const [wahl, setWahl] = useState(() => {
+    const j = aktuelleWoche(sortiert, heuteIso()) || sortiert[sortiert.length - 1];
+    return j ? j.tag : null;
+  });
+  const week = sortiert.find((w) => w.tag === wahl) || null;
+  const liste = useMemo(() => (week ? [week] : []), [week]);
+  const { wochen, laedt, fehler, regeln } = useVerbrauchsWochen({ weeks: liste, mitarbeiter, preisEurL,
+    anfragen: lt ? lt.anfragen : null });
+  const w = wochen && wochen[0];
+  const pos = sortiert.findIndex((x) => x.tag === wahl);
+
+  return (
+    <section className="sec kfv" data-anker="kraftstoff.verbrauch">
+      <div className="sec-h"><span className="sec-n">⛽</span>
+        <span className="sec-t">{tt("VERBRAUCH DER WOCHE — SCHÄTZUNG UND AUSZAHLUNG")}</span></div>
+      <div className="sec-b">
+        <div className="hint">{tt("Die Schätzung kommt aus dem Wochenplan: jede Schicht mit Auto, hin und zurück, mal den Verbrauch des zugeordneten Fahrzeugs. Jede Auszahlung für eine Schicht der Woche wird abgezogen; Fahrten außerhalb des Plans zählen getrennt.")}</div>
+        <div className="kfv-wahl no-print" data-anker="kraftstoff.verbrauch-woche-wahl">
+          <button type="button" className="btn-ghost sm" aria-label={tt("Vorherige Woche")}
+            disabled={pos <= 0} onClick={() => setWahl(sortiert[pos - 1].tag)}>‹</button>
+          <select className="inp kfv-woche" value={wahl || ""} aria-label={tt("Woche")}
+            onChange={(e) => setWahl(e.target.value)}>
+            {sortiert.map((x) => <option key={x.tag} value={x.tag}>{wocheVon(x)}</option>)}
+          </select>
+          <button type="button" className="btn-ghost sm" aria-label={tt("Nächste Woche")}
+            disabled={pos < 0 || pos >= sortiert.length - 1} onClick={() => setWahl(sortiert[pos + 1].tag)}>›</button>
+        </div>
+        {!week && <div className="kfv-leer">{tt("Keine Woche im Plan.")}</div>}
+        {week && laedt && !fehler && <div className="kfv-leer">{tt("Wird geladen …")}</div>}
+        {week && fehler && <div className="kfv-leer">{tt("Die Schätzung konnte nicht gelesen werden.")}</div>}
+        {w && !w.zeilen.length && <div className="kfv-leer">{tt("Diese Woche fährt niemand mit Auto, und nichts wurde ausgezahlt.")}</div>}
+        {w && w.zeilen.length > 0 && (
+          <div className="kfv-rahmen" data-anker="kraftstoff.verbrauch-tabelle">
+            <table className="kfv-tab">
+              <thead>
+                <tr>
+                  <th scope="col">{tt("Mitarbeiter")}</th>
+                  <th scope="col">{tt("Schätzung")}</th>
+                  {w.tage.map((iso, i) => <th key={iso} scope="col" className="kfv-tag">{tt(DAYS_S[i])}</th>)}
+                  <th scope="col">{tt("Ausgezahlt (Schicht)")}</th>
+                  <th scope="col">{tt("Rest")}</th>
+                  <th scope="col">{tt("Abweichung")}</th>
+                  {FAHRT_MOTIVE.map((m) => <th key={m.id} scope="col" className="kfv-aus">{tt(m.wort)}</th>)}
+                </tr>
+              </thead>
+              <tbody>
+                {w.zeilen.map((z) => (
+                  <tr key={z.maId || z.name} data-anker="kraftstoff.verbrauch-zeile"
+                    className={z.ueberSchwelle ? "kfv-ueber" : undefined}>
+                    <th scope="row"><span className="kfv-name">{z.name}</span><Quelle v={z.verbrauch} /></th>
+                    <td><Schaetzung s={z.schaetzung} /></td>
+                    {z.tage.map((t) => (
+                      <td key={t.datumIso} className="kfv-tag tnum"
+                        title={t.offen ? tt(SCHAETZ_WORT.nichtBerechnet) : undefined}>
+                        {!t.fahrten ? "" : (t.eur == null ? "?" : euro(t.eur))}</td>))}
+                    <td className="tnum">{euro(z.ausgezahlt)}{z.ohnePlan && <span className="kfv-offen">{tt("ohne Fahrt im Plan")}</span>}</td>
+                    <td><Rest z={z} /></td>
+                    <td className="tnum">
+                      {z.abweichungPz == null ? "—" : `${z.abweichungPz > 0 ? "+" : ""}${zahl(z.abweichungPz)} %`}
+                      {z.ueberSchwelle && <span className="kfv-warn" data-anker="kraftstoff.verbrauch-ueber">⚠ {tt("über der Schwelle")}</span>}
+                    </td>
+                    {FAHRT_MOTIVE.map((m) => <td key={m.id} className="kfv-aus tnum">{z.ausserhalb[m.id] ? euro(z.ausserhalb[m.id]) : ""}</td>)}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        )}
+        {w && <div className="fns">{tt("Alarmschwelle")}: {zahl(w.schwelle)} %</div>}
+        <Schwelle regeln={regeln} drole={drole} schreibRechte={schreibRechte} wer={wer} toast={toast} />
+      </div>
+    </section>
+  );
+}
+
+// ------------------------------------------------------------
+//  L ALERTE EN TETE DU LEITSTAND : la semaine en cours et la precedente.
+// ------------------------------------------------------------
+export function VerbrauchAlarm({ lt, weeks = [], mitarbeiter = [], preisEurL = null, onOeffnen = null }) {
+  const sortiert = useMemo(() => sortiertNachLundi(weeks), [weeks]);
+  const liste = useMemo(() => {
+    const j = aktuelleWoche(sortiert, heuteIso());
+    if (!j) return [];
+    const i = sortiert.indexOf(j);
+    return sortiert.slice(Math.max(0, i - 1), i + 1);
+  }, [sortiert]);
+  const { wochen } = useVerbrauchsWochen({ weeks: liste, mitarbeiter, preisEurL, anfragen: lt ? lt.anfragen : null });
+  const alarme = useMemo(() => verbrauchAlarme(wochen || []), [wochen]);
+  if (!alarme.length) return null;
+  return (
+    <div className="kfv-alarm" role="status" data-anker="kraftstoff.verbrauch-alarm">
+      ⚠ {alarme.length} {tt("Mitarbeiter über der Wochenschätzung:")}{" "}
+      {alarme.slice(0, 4).map((a) => `${a.name} (+${zahl(a.abweichungPz)} %)`).join(", ")}
+      {alarme.length > 4 ? " …" : ""}
+      {onOeffnen && <button type="button" className="linkbtn" onClick={onOeffnen}>→ {tt("Verbrauch")}</button>}
+    </div>
+  );
+}

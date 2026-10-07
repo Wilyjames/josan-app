@@ -27,10 +27,7 @@ describe("Wortlaut 437 · le Planungsassistent a une hauteur normale", () => {
 
   it("l en-tete vit hors du corps : il reste visible quand la liste defile", () => {
     const iKopf = PANEL.indexOf('className="pa2-kopf"');
-    // 08.10 (444) : le corps porte desormais une classe composee
-    // (className={"pa2-koerper"...}) ; le banc lit l ouverture des deux formes.
-    const m = PANEL.match(/className=\{?"pa2-koerper/);
-    const iKoerper = m ? m.index : -1;
+    const iKoerper = PANEL.indexOf('"pa2-koerper"');
     expect(iKopf).toBeGreaterThan(-1);
     expect(iKoerper).toBeGreaterThan(iKopf);
   });

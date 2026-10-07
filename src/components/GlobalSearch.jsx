@@ -27,7 +27,10 @@ const norm = (s) => String(s || "").toLowerCase();
 // `entscheidungen` (la file du profil) entrent dans la loupe ; `onFragen`
 // passe la phrase à Josan quand rien ne répond.
 export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin = null, allow = [], onNavigate, onClose,
-  schirme = null, entscheidungen = null, onFragen = null }) {
+  schirme = null, entscheidungen = null, onFragen = null,
+  // Lot N4 : les favoris et les récents de l'appareil, montrés avant la
+  // première lettre ; `onOrt(pfad)` relit l'adresse dans la coque.
+  favoriten = null, zuletzt = null, onOrt = null }) {
   const material = useMaterial();
   const [q, setQ] = useState("");
   const [sel, setSel] = useState({ q: "", i: 0 }); // navigation clavier ↑/↓ + Enter (dérivée par requête)
@@ -110,6 +113,22 @@ export default function GlobalSearch({ data, antraege = [], rechnreg = null, fin
             <span className="suche-pfeil" aria-hidden="true">→</span></button>}
         {query.length < MIN_ZEICHEN &&
           <div className="hint suche-hinweis" data-anker="schale-suche-hinweis" style={{ marginTop: 10 }}>{tt("Mindestens 2 Zeichen eingeben — ↑/↓ wählen, Enter öffnen.")}</div>}
+        {/* N4 : avant la première lettre, les favoris puis les récents de CET
+            appareil. Une ligne relit son adresse ; la coque juge par `go`. */}
+        {query.length < MIN_ZEICHEN && onOrt && [["favoriten", tt("Favoriten"), "★", favoriten], ["zuletzt", tt("Zuletzt geöffnet"), "↺", zuletzt]]
+          .filter(([, , , l]) => Array.isArray(l) && l.length)
+          .map(([art, kopf, ic, l]) => (
+            <div key={art} className="suche-merk" data-anker={"schale-suche-" + art}>
+              <div className="suche-merk-kopf">{kopf}</div>
+              {l.map((e, i) => (
+                <button key={e.pfad} type="button" className="team-pill suche-zeile" data-anker={"schale-suche-" + art + "-" + i}
+                  title={e.titel} onClick={() => { onOrt(e.pfad); onClose && onClose(); }}>
+                  <span className="suche-ic" aria-hidden="true">{ic}</span>
+                  <span className="suche-merk-titel">{e.titel}</span>
+                  <span className="suche-pfeil" aria-hidden="true">→</span></button>
+              ))}
+            </div>
+          ))}
         {/* Le retrait quitte le JSX : ecrit ici, il ne suivait pas la
             fenetre, et la liste se tenait 10 px plus a droite que le champ
             au-dessus d elle sur un telephone. La feuille le pose desormais

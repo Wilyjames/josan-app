@@ -21,7 +21,9 @@ import { css } from "../styles.js";
 // Le bloc commence a l ouverture du commentaire qui porte son titre : sans
 // elle, le premier commentaire serait coupe et sa prose lue comme du CSS.
 const debut = css.lastIndexOf("/*", css.indexOf("WORTLAUT 444 · LA DISPO ET L UNIFORMITE"));
-const fin = css.indexOf("/* ---- fin WORTLAUT 444 ---- */");
+// Deux blocs portent « fin WORTLAUT 444 » (le compte Mitarbeiter, lot 1, et
+// celui-ci) : la fin se cherche APRES le debut de ce bloc.
+const fin = css.indexOf("/* ---- fin WORTLAUT 444 ---- */", debut);
 const bloc = debut > -1 && fin > debut ? css.slice(debut, fin) : "";
 const sansCommentaires = bloc.replace(/\/\*[\s\S]*?\*\//g, "");
 

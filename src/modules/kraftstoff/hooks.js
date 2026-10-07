@@ -19,6 +19,13 @@ import { schichtWaehlbar } from "./logic.js";
 import { sGet } from "../../lib/storage.js";
 import { CONF_KEY, CONF2_KEY } from "../bestaetigung/repository.js";
 import { wochenStatus } from "../bestaetigung/logic.js";
+// Clauses 416 et 419 : l estimation de la semaine lit la matrice des
+// distances, le lit du soir et le seuil ; chacun par la porte de son module.
+import { distanzRepository, DISTANZ_QK } from "../einsatzsteuerung/repository.js";
+import { unterkunftRepository, UNTERKUNFT_QK } from "../unterkunft/repository.js";
+import { wochenVerbrauch } from "./verbrauchSchaetzung.js";
+
+export const VERBRAUCH_REGELN_QK = ["kraftstoff", "verbrauch-regeln"];
 
 export function useKraftstoff(me) {
   const maId = (me && me.id) || null;
@@ -94,7 +101,46 @@ export function useFahrzeuge() {
     queryKey: ["kraftstoff", "fahrzeuge"],
     queryFn: () => kraftstoffRepository.fahrzeuge(),
   });
-  return { fahrzeuge: q.data || [], laedt: q.isLoading };
+  return { fahrzeuge: q.data || [], laedt: q.isLoading, gelesen: q.isSuccess };
+}
+
+// ============================================================
+//  CLAUSES 416 ET 419 . LA SEMAINE ESTIMEE, POUR TROIS ECRANS.
+//  Le Leitstand (table par semaine), le profil du Mitarbeiter (sa ligne)
+//  et le Pruefassistent du Lohn (les depassements du mois) lisent la MEME
+//  chose : `wochenVerbrauch`, une fois, ici. Tant qu une source n est pas
+//  lue, `wochen` vaut `null` : l ecran dit « wird geladen », jamais 0.
+//  `anfragen` : la liste deja jointe par l appelant, ou `null` pour que le
+//  hook lise celle du Leitstand (meme clef de cache que `useLeitstand`).
+// ============================================================
+export function useVerbrauchsWochen({ weeks = [], mitarbeiter = [], preisEurL = null,
+  anfragen = null, enabled = true } = {}) {
+  const fz = useFahrzeuge();
+  const distQ = useQuery({ queryKey: DISTANZ_QK, queryFn: () => distanzRepository.lesen(), enabled: !!enabled });
+  const ukQ = useQuery({ queryKey: UNTERKUNFT_QK, queryFn: () => unterkunftRepository.liste(), enabled: !!enabled });
+  const regelnQ = useQuery({ queryKey: VERBRAUCH_REGELN_QK,
+    queryFn: () => kraftstoffRepository.verbrauchRegeln(), enabled: !!enabled });
+  const ltQ = useQuery({ queryKey: ["kraftstoff", "leitstand"],
+    queryFn: () => kraftstoffRepository.leitstand(), enabled: !!enabled && anfragen == null });
+  const liste = anfragen != null ? anfragen : (ltQ.data && ltQ.data.anfragen) || null;
+  // Le lit du soir : une lecture echouee ne bloque pas l estimation, elle
+  // part alors du domicile (`unterkuenfte: null`, la regle de `planFahrten`).
+  const ukFertig = ukQ.isSuccess || ukQ.isError;
+  const bereit = !!enabled && distQ.isSuccess && regelnQ.isSuccess && fz.gelesen && ukFertig && liste != null;
+  const schwelleProzent = regelnQ.data ? regelnQ.data.schwelleProzent : null;
+  const wochen = useMemo(() => {
+    if (!bereit) return null;
+    const unterkuenfte = ukQ.isSuccess && Array.isArray(ukQ.data) ? ukQ.data : null;
+    return (weeks || []).filter(Boolean).map((week) => wochenVerbrauch({
+      week, mitarbeiter, unterkuenfte, matrix: distQ.data || {}, fahrzeuge: fz.fahrzeuge,
+      preisEurL, anfragen: liste, schwelleProzent,
+    }));
+  }, [bereit, weeks, mitarbeiter, ukQ.isSuccess, ukQ.data, distQ.data, fz.fahrzeuge, preisEurL, liste, schwelleProzent]);
+  return {
+    wochen, laedt: !bereit,
+    fehler: distQ.isError || regelnQ.isError || ltQ.isError,
+    regeln: regelnQ.data || null,
+  };
 }
 
 /** Vue GESTIONNAIRE (Leitstand P3) : toutes les anfragen + konten + chats
