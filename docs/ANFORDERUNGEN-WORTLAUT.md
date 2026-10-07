@@ -7740,3 +7740,14 @@ Réponses de Wilfrid du 07.10.2026 aux quatre questions posées sur la clause 37
    reprend les autres plus tard ; et le statut HTTP enfin préservé, avec un
    motif en un mot (`versand_limit`, `konto_besteht`), pour que l'écran puisse
    conseiller d'attendre au lieu de dire « réessaie ». (n°463, 4bfee6da.)]
+
+« ai je wquelquechose a decider? » puis, sur les trois points rendus (le magasin du Wörterbuch et sa migration, les cinq branches hotfix, le moment de la bascule) : « 1- fait les migrations toi meme. 2) decide et fais toi meme . 3.) fais selon ton vorschlag »
+
+[→ (392) LES MIGRATIONS SE FONT PAR CETTE FENÊTRE (LE MAGASIN DU WÖRTERBUCH ET
+   SA PORTE SQL, STAGING PUIS PRODUCTION) ; LES CINQ BRANCHES HOTFIX DÉPASSÉES
+   SE JUGENT ET SE SUPPRIMENT PAR CETTE FENÊTRE ; LA BASCULE SUIT LA
+   PROPOSITION : UNE BASCULE INTERMÉDIAIRE DU SOCLE DÈS QUE CELLE DE LA FENÊTRE
+   RESPONSIVE EST POSÉE, PUIS LA FINALE QUAND TOUT EST POSÉ. Reçu le 07.10.2026
+   vers 04h20. La règle « prod à Wilfrid » est levée pour ces migrations-ci,
+   par cet ordre ; chaque migration se joue sur le staging d'abord, se juge par
+   le schéma et non par le registre, et s'écrit au registre des migrations.]
