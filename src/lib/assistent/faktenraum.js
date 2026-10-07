@@ -41,7 +41,7 @@ import { lesen as grammatikLesen, zuFrage as grammatikZuFrage } from "./grammati
 import { dayDate, isoDay, isoWeek } from "../dates.js";
 import { weekEinsaetze } from "../woche.js";
 import { maByName } from "../lohn.js";
-import { FUNKTIONS_KATALOG, funktionsCode, normFunktion } from "../funktionen.js";
+import { FUNKTIONS_KATALOG, FRUEHERE_KUERZEL, funktionsCode, normFunktion } from "../funktionen.js";
 import { funktionslisteBauen } from "../funktionsliste.js";
 import { naehe } from "../geo.js";
 import { arbzgMessung, ARBZG_MINUTEN, ARBZG_TEXT } from "../arbzg.js";
@@ -210,7 +210,10 @@ export function funktionAus(text) {
   const t = String(text == null ? "" : text);
   const code = /\b(\d{3})\b/.exec(t);
   if (code && funktionsCode(code[1])) return normFunktion(code[1]);
-  const sigel = FUNKTIONS_KATALOG.map((f) => ({ code: f.code, k: txt(f.kuerzel) }))
+  // 07.10.2026 : les sigles d'avant un renommage (« BE », « ATWS B ») se
+  // lisent encore — une question ne suit pas le catalogue le jour même.
+  const frueher = Object.entries(FRUEHERE_KUERZEL).flatMap(([c, ks]) => ks.map((k) => ({ code: c, k })));
+  const sigel = [...FUNKTIONS_KATALOG.map((f) => ({ code: f.code, k: txt(f.kuerzel) })), ...frueher]
     .filter((f) => f.k)
     .sort((a, b) => b.k.length - a.k.length);
   for (const f of sigel) {
@@ -230,7 +233,8 @@ export function ortAus(text) {
     new RegExp(`(?:^|\\s)(?:in|bei|à|a|at|w|în|im)\\s+${wort}`, "gu"),
     new RegExp(`${wort}'(?:da|de|ta|te)\\b`, "gu"),
   ];
-  const sigel = new Set(FUNKTIONS_KATALOG.map((f) => txt(f.kuerzel).toUpperCase()));
+  const sigel = new Set([...FUNKTIONS_KATALOG.map((f) => txt(f.kuerzel).toUpperCase()),
+    ...Object.values(FRUEHERE_KUERZEL).flat().map((k) => k.toUpperCase())]);
   for (const re of kandidaten) {
     for (let m = re.exec(t); m; m = re.exec(t)) {
       const o = txt(m[1]);

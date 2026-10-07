@@ -3,7 +3,7 @@
 //  nachweisfest… il faut créer un nouveau template de nachweis qui est
 //  exactement dans le fond et la forme la même chose mais juste avec les
 //  nouvelles fonctions ajoutées… les doubles fonctions sont abgerechnet en
-//  fonction de la première fonction utilisée, donc SAS/BE est abgerechnet
+//  fonction de la première fonction utilisée, donc SAS/BAE est abgerechnet
 //  comme la fonction SAS » ; et : « les nouvelles fonctions ajoutées qui sont
 //  actives doivent être également dans le nachweis template qu'on télécharge…
 //  et le système doit pouvoir bien remplir les fonctions dans le pdf ».
@@ -62,16 +62,16 @@ afterAll(() => { setEigeneFunktionen([]); setKombinationen(null); });
 
 describe("UNITÉ · ① la paie compte sous la première fonction", () => {
   it("une paire, longue ou courte, compte sous sa première fonction", () => {
-    expect(abrechnungsCode("300 SAS / 250 BE")).toBe("300");
-    expect(abrechnungsCode("SAS/BE")).toBe("300");
-    expect(abrechnungsCode("SA/BE")).toBe("150");
+    expect(abrechnungsCode("300 SAS / 250 BAE")).toBe("300");
+    expect(abrechnungsCode("SAS/BAE")).toBe("300");
+    expect(abrechnungsCode("SA/BAE")).toBe("150");
     expect(abrechnungsCode("HELFER/BAE")).toBe("200");
   });
   it("un code de combinaison compte sous sa première fonction — il n'a pas de taux propre", () => {
-    expect(abrechnungsCode("302 SAS/BE")).toBe("300");
+    expect(abrechnungsCode("302 SAS/BAE")).toBe("300");
     expect(abrechnungsCode("302")).toBe("300");
     // et `funktionsCode` garde son verdict : ce n'est pas une fonction (update 1)
-    expect(funktionsCode("302 SAS/BE")).toBeNull();
+    expect(funktionsCode("302 SAS/BAE")).toBeNull();
   });
   it("une fonction seule, officielle ou de la maison, compte sous son code", () => {
     expect(abrechnungsCode("300 SAS")).toBe("300");
@@ -83,13 +83,13 @@ describe("UNITÉ · ① la paie compte sous la première fonction", () => {
 });
 
 describe("UNITÉ · ② un code de combinaison se découpe en ses deux fonctions", () => {
-  it("« 302 SAS/BE » et « 302 » donnent « 300 SAS » / « 250 BE »", () => {
-    expect(funktionenTeilen("302 SAS/BE")).toEqual({ funktion: "300 SAS", zweitfunktion: "250 BE" });
-    expect(funktionenTeilen("302")).toEqual({ funktion: "300 SAS", zweitfunktion: "250 BE" });
-    expect(kombiAusText("SAS/BE").code).toBe("302");
+  it("« 302 SAS/BAE » et « 302 » donnent « 300 SAS » / « 250 BAE »", () => {
+    expect(funktionenTeilen("302 SAS/BAE")).toEqual({ funktion: "300 SAS", zweitfunktion: "250 BAE" });
+    expect(funktionenTeilen("302")).toEqual({ funktion: "300 SAS", zweitfunktion: "250 BAE" });
+    expect(kombiAusText("SAS/BAE").code).toBe("302");
   });
   it("une paire ordinaire se découpe comme avant, une fonction seule reste seule", () => {
-    expect(funktionenTeilen("300 SAS / 250 BE")).toEqual({ funktion: "300 SAS", zweitfunktion: "250 BE" });
+    expect(funktionenTeilen("300 SAS / 250 BAE")).toEqual({ funktion: "300 SAS", zweitfunktion: "250 BAE" });
     expect(funktionenTeilen("HELFER/BAE")).toEqual({ funktion: "HELFER", zweitfunktion: "BAE" });
     expect(funktionenTeilen("450 FLAPO")).toEqual({ funktion: "450 FLAPO", zweitfunktion: "" });
     expect(kombiAusText("450 FLAPO")).toBeNull();
@@ -100,18 +100,18 @@ describe("CHAÎNE · ③ le Nachweis compte une paire sous la première et écri
   const monat = (over) => nachweisMonat({ monat: "2026-08", name: "P-229 Muster", sd: SD(),
     einsaetze: [schicht(over)], kategorien: [] });
 
-  it("« 300 SAS » + zweitfunktion « 250 BE » : 8 h sous 300, als « 300 SAS / 250 BE »", () => {
-    const n = monat({ funktion: "300 SAS", zweitfunktion: "250 BE" });
+  it("« 300 SAS » + zweitfunktion « 250 BAE » : 8 h sous 300, als « 300 SAS / 250 BAE »", () => {
+    const n = monat({ funktion: "300 SAS", zweitfunktion: "250 BAE" });
     expect(n.zaehler.funktionen["300"]).toBe(8);
     expect(n.zaehler.funktionen["250"]).toBe(0);
     expect(n.zaehler.ohneFunktion).toBe(0);
-    expect(n.zeilen[0].als).toBe("300 SAS / 250 BE");
+    expect(n.zeilen[0].als).toBe("300 SAS / 250 BAE");
   });
   it("le code de combinaison écrit d'un trait compte pareil, et « als » garde les deux", () => {
-    const n = monat({ funktion: "302 SAS/BE", zweitfunktion: "" });
+    const n = monat({ funktion: "302 SAS/BAE", zweitfunktion: "" });
     expect(n.zaehler.funktionen["300"]).toBe(8);
     expect(n.zaehler.ohneFunktion, "rien ne tombe dans (offen)").toBe(0);
-    expect(n.zeilen[0].als).toBe("300 SAS / 250 BE");
+    expect(n.zeilen[0].als).toBe("300 SAS / 250 BAE");
   });
   it("une fonction de la maison compte sous son code, au Nachweis comme au damier", () => {
     const n = monat({ funktion: "450 FLAPO", zweitfunktion: "" });

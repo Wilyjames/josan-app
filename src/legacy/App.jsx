@@ -17504,7 +17504,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
         une liste vidée = aucune paire. La première compte pour le Lohn, la porte
         juge les deux. Codes en mémoire, sigles à l'écran. */}
     {darfRegelnAendern&&<Sec n="🧩" t="DOPPELFUNKTIONEN — PAARE FÜR DAS PLANMENÜ"
-      sub="Eine Person kann am selben Tag zwei Funktionen halten. Die Paare hier erscheinen im Funktionsmenü des Wochenplans als ein Eintrag, zum Beispiel SA/BE. Die erste Funktion zählt für den Lohn; die Dokumente werden für beide geprüft.">
+      sub="Eine Person kann am selben Tag zwei Funktionen halten. Die Paare hier erscheinen im Funktionsmenü des Wochenplans als ein Eintrag, zum Beispiel SA/BAE. Die erste Funktion zählt für den Lohn; die Dokumente werden für beide geprüft.">
       {(()=>{const zeilen=Array.isArray(sd.doppelfunktionen)?sd.doppelfunktionen:DOPPELFUNKTIONEN_STANDARD.map(([a,b])=>({erste:a,zweite:b}));
         const schreibListe=(nr)=>setStammdaten({...sd,doppelfunktionen:nr});
         const bekannt=(c)=>!!c&&funktionsLabel(c)!==String(c);
@@ -17551,7 +17551,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
         reste, et la phrase qui le dit s'affiche sur le bulletin et le
         Nachweis (`kombiLohnHinweis`). */}
     {darfRegelnAendern&&<Sec n="🔢" t="KOMBINATIONEN — EIGENER CODE FÜR EIN PAAR"
-      sub="Ein Paar kann einen eigenen dreistelligen Code bekommen, zum Beispiel 302 für SAS/BE. Der Code erscheint im Planmenü und in den Exporten; gezahlt wird weiter nach der ersten Funktion. Ist der Code schon eine Funktion, wird die Kollision hier genannt — die bestehende Funktion bleibt unangetastet.">
+      sub="Ein Paar kann einen eigenen dreistelligen Code bekommen, zum Beispiel 302 für SAS/BAE. Der Code erscheint im Planmenü und in den Exporten; gezahlt wird weiter nach der ersten Funktion. Ist der Code schon eine Funktion, wird die Kollision hier genannt — die bestehende Funktion bleibt unangetastet.">
       {(()=>{const zeilen=Array.isArray(sd.kombinationen)?sd.kombinationen:KOMBINATIONEN_STANDARD.map(k=>({...k}));
         const schreibListe=(nr)=>setStammdaten({...sd,kombinationen:nr});
         // Les codes déjà pris PAR LES LIGNES D'AU-DESSUS : c'est ainsi que
@@ -17589,7 +17589,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
           return(<tr key={"kombi"+i} data-anker="stammdaten.kombinationen.zeile">
             <td className="num"><input className="inp cell mat-mg" data-anker="stammdaten.kombinationen.code" inputMode="numeric" value={k.code||""} placeholder="302"
               onChange={e=>schreib({...k,code:e.target.value})}/></td>
-            <td><input className="inp cell" data-anker="stammdaten.kombinationen.kuerzel" value={k.kuerzel||""} placeholder="SAS/BE"
+            <td><input className="inp cell" data-anker="stammdaten.kombinationen.kuerzel" value={k.kuerzel||""} placeholder="SAS/BAE"
               onChange={e=>schreib({...k,kuerzel:e.target.value})}/></td>
             <td data-anker="stammdaten.kombinationen.erste">{wahl("erste")}</td><td data-anker="stammdaten.kombinationen.zweite">{wahl("zweite")}</td>
             {/* 01.10.2026 · Wortlaut 331 (mesure de la fenetre 4) : la SEULE case de la
@@ -17616,7 +17616,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
         </tbody></table></div>
       <div className="rowbtns" style={{marginTop:8}}>
         <button className="btn-ghost" data-anker="stammdaten.kombinationen.hinzufuegen" onClick={()=>schreibListe([...zeilen,{code:"",kuerzel:"",erste:"",zweite:"",aktiv:true,gueltigAb:""}])}>＋ {tt("Kombination hinzufügen")}</button></div>
-      <div className="hint" style={{marginTop:6}}>{tt("Die Reihenfolge zählt: SAS/BE und BE/SAS sind nicht dasselbe. Eine leere Liste bedeutet: keine Kombination — nicht der Standard.")}</div></>);})()}</Sec>}
+      <div className="hint" style={{marginTop:6}}>{tt("Die Reihenfolge zählt: SAS/BAE und BAE/SAS sind nicht dasselbe. Eine leere Liste bedeutet: keine Kombination — nicht der Standard.")}</div></>);})()}</Sec>}
     {/* Décision 24.07 (Wortlaut) : « on doit pouvoir einstellen la regle par
         rapport au document .. dans les reglages ». Le régime strict bloque
         d'un coup tout dossier incomplet — c'est pourquoi il se choisit

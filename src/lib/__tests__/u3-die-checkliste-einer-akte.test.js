@@ -49,7 +49,7 @@ const ANR = "A-MUSTER-1";
 const FREMDFIRMA = "Fremdbau Muster GmbH";
 const LEUTE = [
   { name: "Anna Muster", funktion: "150 SA", zweit: "" },
-  { name: "Bodo Muster", funktion: "200 ARB", zweit: "250 BE" },
+  { name: "Bodo Muster", funktion: "200 ARB", zweit: "250 BAE" },
   { name: "Cem Muster", funktion: "200 ARB", zweit: "" },
 ];
 
@@ -140,7 +140,7 @@ describe("U3 · FUNKTION & ANZAHL (MAX.) est un maximum d'un jour", () => {
 
   it("une personne à deux fonctions compte UNE fois, sous la première", () => {
     const r = funktionAnzahlMax(bund());
-    const be = r.zeilen.find((z) => z.funktion === "250 BE");
+    const be = r.zeilen.find((z) => z.funktion === "250 BAE");
     expect(be, "la Zweitfunktion ne crée pas une ligne de compte").toBeUndefined();
     const total = r.zeilen.reduce((s, z) => s + z.max, 0);
     expect(total, "trois personnes sur le chantier, trois au compte").toBe(3);
@@ -271,7 +271,7 @@ describe("U3 · l'annexe Personal", () => {
 
   it("la Zweitfunktion se VOIT dans l'annexe, même si elle ne compte pas", () => {
     const bodo = personalAnlage(bund()).find((z) => z.mitarbeiter === "Bodo Muster");
-    expect(bodo.funktion).toBe("200 ARB / 250 BE");
+    expect(bodo.funktion).toBe("200 ARB / 250 BAE");
   });
 
   it("une ligne planifiée et non confirmée est MARQUÉE comme telle", () => {

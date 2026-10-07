@@ -33,7 +33,7 @@ describe("constantes métier", () => {
     expect(FUNKTIONEN).toHaveLength(13);
     expect(FUNKTIONEN.every((f) => /^\d{3} /.test(f)), "toutes numérotées").toBe(true);
     expect(FUNKTIONEN).toContain("100 SI");
-    expect(FUNKTIONEN).toContain("400 ATWS B");   // n'avait aucun code avant
+    expect(FUNKTIONEN).toContain("400 ATWS BED");   // n'avait aucun code avant
     expect(FUNKTIONEN).toContain("425 WS HFE");   // idem
     // Les anciennes écritures ne sont plus PROPOSÉES, mais restent LISIBLES —
     // sinon des mois de planning perdraient le sens de leurs fonctions.
@@ -51,10 +51,10 @@ describe("constantes métier", () => {
     w.blocks[0].pers[0].perDay[1] = { funktion: "100 SiPO", gemeldet: "Max Muster", abgerechnet: "", auto: "" };
     w.blocks[0].days[1].uhrzeit = "07:00 - 15:00";
     const eins = weekEinsaetze(w);
-    expect(eins[0].funktion, "l'ancienne sans code devient l'officielle").toBe("400 ATWS B");
+    expect(eins[0].funktion, "l'ancienne sans code devient l'officielle").toBe("400 ATWS BED");
     expect(eins.find((e) => e.tag === 1).funktion).toBe("100 SI");
     const zurueck = unpackWeek(packWeek(w));
-    expect(zurueck.blocks[0].pers[0].perDay[0].funktion, "le STOCKAGE aussi est réécrit").toBe("400 ATWS B");
+    expect(zurueck.blocks[0].pers[0].perDay[0].funktion, "le STOCKAGE aussi est réécrit").toBe("400 ATWS BED");
     // Une chaîne qui ne désigne aucune fonction codée est effacée, pas devinée.
     w.blocks[0].pers[0].perDay[0].funktion = "Chef de chantier";
     expect(unpackWeek(packWeek(w)).blocks[0].pers[0].perDay[0].funktion).toBe("");

@@ -1,12 +1,12 @@
 // ============================================================
-//  29.09.2026 — UPDATE 1 : LE CATALOGUE DES COMBINAISONS (« 302 SAS/BE »).
+//  29.09.2026 — UPDATE 1 : LE CATALOGUE DES COMBINAISONS (« 302 SAS/BAE »).
 //
 //  Concept de professionnalisation (Wortlaut 219), update 1 : « S'ajoute une
 //  entrée de combinaison au catalogue, distincte d'une fonction simple : code,
-//  libellé, code primaire, code secondaire, actif, date d'effet. 302 = SAS/BE
+//  libellé, code primaire, code secondaire, actif, date d'effet. 302 = SAS/BAE
 //  est préréglé ; si 302 est déjà occupé par une fonction maison, la collision
 //  est montrée à l'administrateur qui choisit un code libre, et 302 existant
-//  n'est jamais écrasé. L'ordre des composantes compte : SAS/BE et BE/SAS ne
+//  n'est jamais écrasé. L'ordre des composantes compte : SAS/BAE et BAE/SAS ne
 //  fusionnent jamais. […] Une personne = une affectation par Schicht ; le code
 //  combiné apparaît dans la planification et les exports sans inventer un
 //  second salarié. La règle de paie de la fonction primaire reste. »
@@ -19,7 +19,7 @@
 //             JAMAIS dans une cellule ni dans un calcul de salaire.
 //
 //  LE POINT LE PLUS DANGEREUX, et c'est pour lui que ce banc existe :
-//  `funktionsCode("302 SAS/BE")` DOIT rendre `null`. S'il rendait un code,
+//  `funktionsCode("302 SAS/BAE")` DOIT rendre `null`. S'il rendait un code,
 //  une paie se calculerait sous 302 — un salaire sous un code qui n'a ni
 //  barème ni Zusatz, donc un euro deviné. Le dernier recours de `funktionsCode`
 //  (« le texte APRÈS un code inconnu ») rendait précisément ce genre de
@@ -67,7 +67,7 @@ const KONTEXT = planungsKontext({
   dokumentTypen: [
     { id: "t-sas", name: "Prüfungsschein 300 SAS", kategorie: "pruefung", pflicht: false,
       voraussetzungFuerFunktionen: ["300"], warnungTage: [30, 7] },
-    { id: "t-be", name: "Prüfungsschein 250 BE Bahnerder", kategorie: "pruefung", pflicht: false,
+    { id: "t-be", name: "Prüfungsschein 250 BAE Bahnerder", kategorie: "pruefung", pflicht: false,
       voraussetzungFuerFunktionen: ["250"], warnungTage: [30, 7] },
   ],
 });
@@ -80,12 +80,12 @@ afterEach(() => { setEigeneFunktionen([]); setKombinationen(null); });
 //  ÉTAGE 1 — L'UNITÉ : le catalogue, ses refus et ses dates
 // ============================================================
 describe("① le catalogue préréglé ne porte QUE 302", () => {
-  it("302 = SAS/BE, actif, sans date d'effet ; les cinq autres paires de la Dispo n'ont pas de code", () => {
+  it("302 = SAS/BAE, actif, sans date d'effet ; les cinq autres paires de la Dispo n'ont pas de code", () => {
     expect(KOMBINATIONEN_STANDARD).toHaveLength(1);
     expect(KOMBINATIONEN_STANDARD[0]).toMatchObject({
       code: "302", erste: "300", zweite: "250", aktiv: true, gueltigAb: "",
     });
-    expect(KOMBINATIONEN_STANDARD[0].kuerzel).toBe("SAS/BE");
+    expect(KOMBINATIONEN_STANDARD[0].kuerzel).toBe("SAS/BAE");
     // Les cinq autres paires du standard restent des paires SANS code.
     for (const [a, b] of [["150", "250"], ["100", "250"], ["375", "100"], ["150", "400"], ["200", "250"]])
       expect(kombiFuer(a, b, null, JOUR), `${a}/${b} ne doit pas avoir de code`).toBeNull();
@@ -100,7 +100,7 @@ describe("① le catalogue préréglé ne porte QUE 302", () => {
 });
 
 describe("② la liste STRICTE (normKombinationen)", () => {
-  const bon = { code: "302", kuerzel: "SAS/BE", erste: "300", zweite: "250" };
+  const bon = { code: "302", kuerzel: "SAS/BAE", erste: "300", zweite: "250" };
   it("garde ce qui tient debout et jette le reste, sans rien deviner", () => {
     const r = normKombinationen([
       bon,
@@ -112,11 +112,11 @@ describe("② la liste STRICTE (normKombinationen)", () => {
       { code: "305", erste: "SAS", zweite: "BE" },        // écritures anciennes : acceptées
     ]);
     expect(r.map((k) => k.code)).toEqual(["302", "305"]);
-    expect(r[1]).toMatchObject({ code: "305", erste: "300", zweite: "250", kuerzel: "SAS/BE" });
+    expect(r[1]).toMatchObject({ code: "305", erste: "300", zweite: "250", kuerzel: "SAS/BAE" });
   });
   it("le sigle et le nom se déduisent des deux fonctions quand ils manquent — jamais le code", () => {
     const [k] = normKombinationen([{ code: "306", erste: "300", zweite: "250" }]);
-    expect(k.kuerzel).toBe("SAS/BE");
+    expect(k.kuerzel).toBe("SAS/BAE");
     expect(k.name).toBe("Sakra Selbstsicherung / Bahnerder");
   });
   it("`aktiv` vaut vrai sauf refus explicite ; une date d'effet illisible vaut « depuis toujours »", () => {
@@ -170,28 +170,28 @@ describe("③ LA COLLISION, dans les deux sens, AVEC son motif", () => {
     expect(FUNKTIONS_KATALOG.some((f) => f.code === "302"), "la fonction maison survit").toBe(true);
     expect(funktionsCode("302 FLAPO"), "et elle se relit").toBe("302");
     // La combinaison préréglée, elle, cède : elle ne nomme plus la paire.
-    expect(kombiFuer("300 SAS", "250 BE", sd, JOUR)).toBeNull();
-    expect(kombiLabel("300 SAS", "250 BE", sd, JOUR), "la paire garde l'écriture courte d'avant").toBe("SAS/BE");
+    expect(kombiFuer("300 SAS", "250 BAE", sd, JOUR)).toBeNull();
+    expect(kombiLabel("300 SAS", "250 BAE", sd, JOUR), "la paire garde l'écriture courte d'avant").toBe("SAS/BAE");
   });
 });
 
-describe("④ l'ORDRE des composantes : SAS/BE et BE/SAS ne fusionnent jamais", () => {
+describe("④ l'ORDRE des composantes : SAS/BAE et BAE/SAS ne fusionnent jamais", () => {
   it("la paire inversée ne trouve pas l'entrée de la paire droite", () => {
-    expect(kombiFuer("300 SAS", "250 BE", null, JOUR)).toMatchObject({ code: "302" });
-    expect(kombiFuer("250 BE", "300 SAS", null, JOUR)).toBeNull();
-    expect(kombiLabel("300 SAS", "250 BE", null, JOUR)).toBe("302 SAS/BE");
-    expect(kombiLabel("250 BE", "300 SAS", null, JOUR)).toBe("BE/SAS");
+    expect(kombiFuer("300 SAS", "250 BAE", null, JOUR)).toMatchObject({ code: "302" });
+    expect(kombiFuer("250 BAE", "300 SAS", null, JOUR)).toBeNull();
+    expect(kombiLabel("300 SAS", "250 BAE", null, JOUR)).toBe("302 SAS/BAE");
+    expect(kombiLabel("250 BAE", "300 SAS", null, JOUR)).toBe("BAE/SAS");
   });
   it("les deux sens peuvent coexister au catalogue avec DEUX codes distincts", () => {
     const sd = { kombinationen: [
       { code: "302", erste: "300", zweite: "250" },
       { code: "303", erste: "250", zweite: "300" },
     ] };
-    expect(kombiLabel("300 SAS", "250 BE", sd, JOUR)).toBe("302 SAS/BE");
-    expect(kombiLabel("250 BE", "300 SAS", sd, JOUR)).toBe("303 BE/SAS");
+    expect(kombiLabel("300 SAS", "250 BAE", sd, JOUR)).toBe("302 SAS/BAE");
+    expect(kombiLabel("250 BAE", "300 SAS", sd, JOUR)).toBe("303 BAE/SAS");
   });
   it("sans code, l'écriture courte d'avant reste — jamais rien de vide", () => {
-    expect(kombiLabel("150 SA", "250 BE", null, JOUR)).toBe(funktionKurz("150 SA", "250 BE"));
+    expect(kombiLabel("150 SA", "250 BAE", null, JOUR)).toBe(funktionKurz("150 SA", "250 BAE"));
     expect(kombiLabel("150 SA", "", null, JOUR)).toBe("150 SA");
     expect(kombiLabel("", "", null, JOUR)).toBe("");
   });
@@ -200,9 +200,9 @@ describe("④ l'ORDRE des composantes : SAS/BE et BE/SAS ne fusionnent jamais", 
 describe("⑤ `gueltigAb` et `aktiv` sont respectées", () => {
   const sd = { kombinationen: [{ code: "302", erste: "300", zweite: "250", gueltigAb: "2026-10-01" }] };
   it("avant la date d'effet, le code n'existe pas encore ; à partir d'elle, il nomme la paire", () => {
-    expect(kombiLabel("300 SAS", "250 BE", sd, "2026-09-30")).toBe("SAS/BE");
-    expect(kombiLabel("300 SAS", "250 BE", sd, "2026-10-01")).toBe("302 SAS/BE");
-    expect(kombiLabel("300 SAS", "250 BE", sd, new Date("2026-10-15T00:00:00"))).toBe("302 SAS/BE");
+    expect(kombiLabel("300 SAS", "250 BAE", sd, "2026-09-30")).toBe("SAS/BAE");
+    expect(kombiLabel("300 SAS", "250 BAE", sd, "2026-10-01")).toBe("302 SAS/BAE");
+    expect(kombiLabel("300 SAS", "250 BAE", sd, new Date("2026-10-15T00:00:00"))).toBe("302 SAS/BAE");
   });
   it("un mois se juge à son PREMIER jour, comme la paie le fait", () => {
     expect(kombiGiltAm({ gueltigAb: "2026-10-01" }, "2026-10")).toBe(true);
@@ -215,21 +215,21 @@ describe("⑤ `gueltigAb` et `aktiv` sont respectées", () => {
   });
   it("une combinaison désactivée ne nomme plus rien, mais garde son code hors des fonctions", () => {
     const eteint = { kombinationen: [{ code: "302", erste: "300", zweite: "250", aktiv: false }] };
-    expect(kombiFuer("300 SAS", "250 BE", eteint, JOUR)).toBeNull();
+    expect(kombiFuer("300 SAS", "250 BAE", eteint, JOUR)).toBeNull();
     setKombinationen(eteint.kombinationen);
     expect(funktionsCode("302 SAS"), "302 ne redevient pas du 300 en silence").toBeNull();
   });
 });
 
 describe("⑥ LA PORTE DE LA PAIE : le code combiné n'est PAS une fonction", () => {
-  it("funktionsCode(« 302 SAS/BE ») rend null — jamais une paie sous 302", () => {
-    expect(funktionsCode("302 SAS/BE")).toBeNull();
+  it("funktionsCode(« 302 SAS/BAE ») rend null — jamais une paie sous 302", () => {
+    expect(funktionsCode("302 SAS/BAE")).toBeNull();
     expect(funktionsCode("302")).toBeNull();
     expect(funktionsCode("302 SAS")).toBeNull();
   });
   it("les deux composantes, elles, se lisent toujours", () => {
     expect(funktionsCode("300 SAS")).toBe("300");
-    expect(funktionsCode("250 BE")).toBe("250");
+    expect(funktionsCode("250 BAE")).toBe("250");
   });
   it("la phrase de la paie est affichable par le bulletin et le Nachweis", () => {
     expect(kombiLohnHinweis(null))
@@ -242,8 +242,8 @@ describe("⑥ LA PORTE DE LA PAIE : le code combiné n'est PAS une fonction", ()
 describe("⑦ la migration des paires historiques : un RATTACHEMENT, pas une conversion", () => {
   it("la paire SAS + BE se rattache à 302 ; les cinq autres restent listées telles quelles", () => {
     const { zuordnung, offen } = kombinationenMigrieren(null, JOUR);
-    expect(zuordnung).toEqual([{ erste: "300", zweite: "250", code: "302", kuerzel: "SAS/BE" }]);
-    expect(offen.map((o) => o.kurz)).toEqual(["SA/BE", "SI/BE", "HIB/SI", "SA/ATWS B", "ARB/BE"]);
+    expect(zuordnung).toEqual([{ erste: "300", zweite: "250", code: "302", kuerzel: "SAS/BAE" }]);
+    expect(offen.map((o) => o.kurz)).toEqual(["SA/BAE", "SI/BAE", "HIB/SI", "SA/ATWS BED", "ARB/BAE"]);
     for (const o of offen) expect(o.grund).toBe("kein_code");
   });
   it("une paire que DEUX entrées actives nomment reste ouverte : l'ambiguïté ne se tranche pas seule", () => {
@@ -255,7 +255,7 @@ describe("⑦ la migration des paires historiques : un RATTACHEMENT, pas une con
     // ici les codes diffèrent, donc les deux entrées vivent et l'ambiguïté est réelle.
     const { zuordnung, offen } = kombinationenMigrieren(sd, JOUR);
     expect(zuordnung).toEqual([]);
-    expect(offen).toEqual([{ erste: "300", zweite: "250", kurz: "SAS/BE", grund: "mehrdeutig" }]);
+    expect(offen).toEqual([{ erste: "300", zweite: "250", kurz: "SAS/BAE", grund: "mehrdeutig" }]);
   });
   it("une combinaison pas encore en vigueur ne rattache rien avant sa date", () => {
     const sd = { doppelfunktionen: [{ erste: "300", zweite: "250" }],
@@ -267,10 +267,10 @@ describe("⑦ la migration des paires historiques : un RATTACHEMENT, pas une con
 
 describe("⑧ les trois actes du journal", () => {
   it("les entrées portent leur code d'action, et le refus porte son MOTIF", () => {
-    expect(kombinationAngelegtEreignis({ code: "302", kuerzel: "SAS/BE", erste: "300", zweite: "250" }))
-      .toMatchObject({ aktion: "kombination_angelegt", detail: "302 SAS/BE", erste: "300", zweite: "250" });
-    expect(kombinationEntferntEreignis({ code: "302", kuerzel: "SAS/BE" }))
-      .toMatchObject({ aktion: "kombination_entfernt", detail: "302 SAS/BE" });
+    expect(kombinationAngelegtEreignis({ code: "302", kuerzel: "SAS/BAE", erste: "300", zweite: "250" }))
+      .toMatchObject({ aktion: "kombination_angelegt", detail: "302 SAS/BAE", erste: "300", zweite: "250" });
+    expect(kombinationEntferntEreignis({ code: "302", kuerzel: "SAS/BAE" }))
+      .toMatchObject({ aktion: "kombination_entfernt", detail: "302 SAS/BAE" });
     const refus = kombinationKollisionEreignis(kombinationGrund({ code: "150", erste: "300", zweite: "250" }));
     expect(refus).toMatchObject({ aktion: "kombination_kollision_verweigert", detail: "150", grund: "funktion" });
     expect(refus.text, "un refus sans motif ne dirait rien au relecteur").toBeTruthy();
@@ -310,7 +310,7 @@ function woche() {
   b.titles[0] = "Baustelle Test";
   b.days[0] = { ...b.days[0], uhrzeit: "07:00-15:00", kunde: "DB Netz", anr: "A1" };
   b.pers = [leereZeile(), leereZeile()];
-  b.pers[0].perDay[0] = { ...leereZelle(), funktion: "300 SAS", zweitfunktion: "250 BE", gemeldet: NAME, maId: "m1" };
+  b.pers[0].perDay[0] = { ...leereZelle(), funktion: "300 SAS", zweitfunktion: "250 BAE", gemeldet: NAME, maId: "m1" };
   b.pers[1].perDay[0] = { ...leereZelle(), funktion: "100 SI", gemeldet: "Eine Funktion" };
   return { tag: WOCHE, monday: MONTAG, blocks: [b] };
 }
@@ -318,21 +318,21 @@ function woche() {
 describe("⑨ CHAÎNE — le stockage NE CHANGE PAS : deux composantes, jamais 302", () => {
   it("la cellule garde funktion et zweitfunktion ; l'aller-retour ne fabrique aucun code combiné", () => {
     const packed = packWeek(woche());
-    expect(packed.blocks[0].p[0][0]).toEqual(["300 SAS", NAME, "", "", "m1", "", "250 BE"]);
+    expect(packed.blocks[0].p[0][0]).toEqual(["300 SAS", NAME, "", "", "m1", "", "250 BAE"]);
     expect(JSON.stringify(packed)).not.toContain("302");
     const back = unpackWeek(packed);
     const z = back.blocks[0].pers[0].perDay[0];
     expect(z.funktion).toBe("300 SAS");
-    expect(z.zweitfunktion).toBe("250 BE");
+    expect(z.zweitfunktion).toBe("250 BAE");
     expect(z).not.toHaveProperty("kombination");
   });
-  it("une paire importée « 300 SAS / 250 BE » reste deux composantes ET SE LIT « 302 SAS/BE »", () => {
+  it("une paire importée « 300 SAS / 250 BAE » reste deux composantes ET SE LIT « 302 SAS/BAE »", () => {
     const back = unpackWeek(packWeek(woche()));
     const z = back.blocks[0].pers[0].perDay[0];
-    expect(kombiLabel(z.funktion, z.zweitfunktion, null, JOUR)).toBe("302 SAS/BE");
+    expect(kombiLabel(z.funktion, z.zweitfunktion, null, JOUR)).toBe("302 SAS/BAE");
     // La lecture n'a rien réécrit : le stockage est intact.
     expect(z.funktion).toBe("300 SAS");
-    expect(z.zweitfunktion).toBe("250 BE");
+    expect(z.zweitfunktion).toBe("250 BAE");
   });
   it("UNE LIGNE PAR PERSONNE au LN : la paire n'invente pas un second salarié", () => {
     const eins = weekEinsaetze(woche());
@@ -340,56 +340,56 @@ describe("⑨ CHAÎNE — le stockage NE CHANGE PAS : deux composantes, jamais 3
     expect(eins.filter((e) => e.name === NAME)).toHaveLength(1);
     const zwei = eins.find((e) => e.name === NAME);
     expect(zwei.funktion).toBe("300 SAS");
-    expect(zwei.zweitfunktion).toBe("250 BE");
+    expect(zwei.zweitfunktion).toBe("250 BAE");
   });
 });
 
 describe("⑩ CHAÎNE — qualification et PSA jugées pour LES DEUX fonctions", () => {
   it("l'équipement est l'union des deux listes, la première d'abord, sans doublon", () => {
-    const a = psaFor(null, "300 SAS"), b = psaFor(null, "250 BE");
-    const u = psaFuer(null, "300 SAS", "250 BE");
+    const a = psaFor(null, "300 SAS"), b = psaFor(null, "250 BAE");
+    const u = psaFuer(null, "300 SAS", "250 BAE");
     expect(u.slice(0, a.length)).toEqual(a);
     for (const x of b) expect(u).toContain(x);
     expect(new Set(u).size).toBe(u.length);
   });
   it("le code 302 ne remplace jamais les deux composantes devant la PSA", () => {
-    // Si quelqu'un passait « 302 SAS/BE » à la PSA, `normFunktion` le viderait :
+    // Si quelqu'un passait « 302 SAS/BAE » à la PSA, `normFunktion` le viderait :
     // la liste tomberait sur la base et la seconde fonction serait perdue.
-    expect(psaFuer(null, "302 SAS/BE", "")).not.toEqual(psaFuer(null, "300 SAS", "250 BE"));
+    expect(psaFuer(null, "302 SAS/BAE", "")).not.toEqual(psaFuer(null, "300 SAS", "250 BAE"));
   });
 
   // LA QUALIFICATION — le point où nommer une paire pourrait coûter cher.
-  // Si l'écran, une fois qu'il lit « 302 SAS/BE », présentait CE texte à la
+  // Si l'écran, une fois qu'il lit « 302 SAS/BAE », présentait CE texte à la
   // porte au lieu des deux composantes, le Prüfungsschein du Bahnerder ne
   // serait plus jamais regardé : un homme sans papier de BE serait planifié
   // comme BE sous un code que la porte ne sait pas lire. Le banc mesure les
   // deux côtés — ce que la paire donne, et ce que le code seul donnerait.
   it("la porte juge les papiers DES DEUX fonctions d'une paire nommée 302", () => {
-    const u = darfEingeplantWerden(MA, { datum: TAG, funktion: "300 SAS", name: NAME, zweitfunktion: "250 BE" }, KONTEXT);
+    const u = darfEingeplantWerden(MA, { datum: TAG, funktion: "300 SAS", name: NAME, zweitfunktion: "250 BAE" }, KONTEXT);
     expect(u.erlaubt, "le Schein BE est périmé : la porte ferme").toBe(false);
     expect(u.gruende.map((g) => g.code)).toEqual([SPERRE.DOKUMENT]);
-    expect(sperrText(u.gruende)).toContain("nicht planbar als BE");
+    expect(sperrText(u.gruende)).toContain("nicht planbar als BAE");
     // …et c'est bien la SECONDE composante qui ferme : la première passe seule.
     expect(darfEingeplantWerden(MA, { datum: TAG, funktion: "300 SAS", name: NAME }, KONTEXT).erlaubt).toBe(true);
   });
-  it("LE CODE SEUL NE PASSE PAS LA PORTE : « 302 SAS/BE » n'est pas une qualification", () => {
+  it("LE CODE SEUL NE PASSE PAS LA PORTE : « 302 SAS/BAE » n'est pas une qualification", () => {
     // `funktionsCode` rend `null` : la porte ne verrait AUCUNE fonction, donc
     // aucun papier à juger, et elle ouvrirait. C'est la preuve par l'absurde
     // que l'écran doit continuer à passer `funktion` et `zweitfunktion`, et
     // jamais l'étiquette combinée — `kombiLabel` se lit, ne se transmet pas.
-    const u = darfEingeplantWerden(MA, { datum: TAG, funktion: "302 SAS/BE", name: NAME }, KONTEXT);
+    const u = darfEingeplantWerden(MA, { datum: TAG, funktion: "302 SAS/BAE", name: NAME }, KONTEXT);
     expect(u.erlaubt, "un code sans fonction ne fait rien juger").toBe(true);
     expect(u.gruende).toEqual([]);
   });
 });
 
 describe("⑬ CHAÎNE — le menu du Wochenplan nomme la paire en un geste", () => {
-  it("l'entrée garde sa VALEUR en deux composantes et reçoit « 302 SAS/BE » comme libellé", () => {
+  it("l'entrée garde sa VALEUR en deux composantes et reçoit « 302 SAS/BAE » comme libellé", () => {
     const o = kombiOptionen(null, JOUR);
     const sasBe = o.find((x) => x.erste === "300" && x.zweite === "250");
-    expect(sasBe).toMatchObject({ wert: "300 SAS / 250 BE", kurz: "SAS/BE", code: "302", label: "302 SAS/BE" });
+    expect(sasBe).toMatchObject({ wert: "300 SAS / 250 BAE", kurz: "SAS/BAE", code: "302", label: "302 SAS/BAE" });
     // Ce que la cellule écrira reste deux composantes : 302 n'entre pas.
-    expect(funktionenTeilen(sasBe.wert)).toEqual({ funktion: "300 SAS", zweitfunktion: "250 BE" });
+    expect(funktionenTeilen(sasBe.wert)).toEqual({ funktion: "300 SAS", zweitfunktion: "250 BAE" });
   });
   it("les paires SANS code gardent leur écriture courte, et aucun code n'est inventé", () => {
     for (const x of kombiOptionen(null, JOUR).filter((y) => y.erste !== "300" || y.zweite !== "250")) {
@@ -399,13 +399,13 @@ describe("⑬ CHAÎNE — le menu du Wochenplan nomme la paire en un geste", () 
   });
   it("le menu d'avant n'a pas bougé : doppelfunktionOptionen garde ses quatre champs", () => {
     const [a] = doppelfunktionOptionen({ doppelfunktionen: [{ erste: "300", zweite: "250" }] });
-    expect(a).toEqual({ erste: "300", zweite: "250", wert: "300 SAS / 250 BE", kurz: "SAS/BE" });
+    expect(a).toEqual({ erste: "300", zweite: "250", wert: "300 SAS / 250 BAE", kurz: "SAS/BAE" });
   });
   it("avant sa date d'effet, le menu ne montre pas encore le code", () => {
     const sd = { doppelfunktionen: [{ erste: "300", zweite: "250" }],
       kombinationen: [{ code: "302", erste: "300", zweite: "250", gueltigAb: "2026-10-01" }] };
-    expect(kombiOptionen(sd, "2026-09-30")[0]).toMatchObject({ code: "", label: "SAS/BE" });
-    expect(kombiOptionen(sd, "2026-10-01")[0]).toMatchObject({ code: "302", label: "302 SAS/BE" });
+    expect(kombiOptionen(sd, "2026-09-30")[0]).toMatchObject({ code: "", label: "SAS/BAE" });
+    expect(kombiOptionen(sd, "2026-10-01")[0]).toMatchObject({ code: "302", label: "302 SAS/BAE" });
   });
 });
 
@@ -421,9 +421,9 @@ describe("⑪ CHAÎNE — UNE SEULE RÉMUNÉRATION : les euros d'une paire = ceu
   });
   const lohn = (sd, e) => berechneLohnMonat({ einsaetze: [e], sd, konfig: { nurBestaetigt: false }, monat: "2026-09" });
 
-  it("« 302 SAS/BE » paie exactement « 300 SAS » seul, sans le Zusatz du BE", () => {
+  it("« 302 SAS/BAE » paie exactement « 300 SAS » seul, sans le Zusatz du BE", () => {
     const sd = sdMit({ "250": 2 });               // le BE porte 2 €/h, le SAS rien
-    const paar = lohn(sd, schicht("300 SAS", "250 BE"));
+    const paar = lohn(sd, schicht("300 SAS", "250 BAE"));
     const allein = lohn(sd, schicht("300 SAS"));
     expect(paar.rows).toHaveLength(1);
     expect(paar.rows[0].brutto).toBe(126);        // 7,5 h × 16,80 €
@@ -432,9 +432,9 @@ describe("⑪ CHAÎNE — UNE SEULE RÉMUNÉRATION : les euros d'une paire = ceu
   });
   it("le Nachweis écrit les deux codes et ne compte les heures que sous la première", () => {
     const sd = sdMit({ "250": 2 });
-    const n = nachweisMonat({ monat: "2026-09", name: NAME, sd, einsaetze: [schicht("300 SAS", "250 BE")] });
+    const n = nachweisMonat({ monat: "2026-09", name: NAME, sd, einsaetze: [schicht("300 SAS", "250 BAE")] });
     const zeile = n.zeilen.find((z) => z.art === "einsatz");
-    expect(zeile.als).toBe("300 SAS / 250 BE");
+    expect(zeile.als).toBe("300 SAS / 250 BAE");
     expect(zeile.code).toBe("300");
     expect(zeile.zweitCode).toBe("250");
     expect(n.zaehler.funktionen["300"]).toBe(7.5);
@@ -442,7 +442,7 @@ describe("⑪ CHAÎNE — UNE SEULE RÉMUNÉRATION : les euros d'une paire = ceu
     expect(n.lohnkosten.stdUndZulagen).toBe(126);
   });
   // PREMIÈRE ÉCRITURE DE CE BANC, ET CE QU'ELLE SE TROMPAIT À EXIGER : elle
-  // demandait zéro euro pour une Schicht écrite « 302 SAS/BE ». Mesuré : 126 €.
+  // demandait zéro euro pour une Schicht écrite « 302 SAS/BAE ». Mesuré : 126 €.
   // Et 126 € est JUSTE — l'homme a travaillé 7,5 heures, son Grundlohn lui est
   // dû. Ce que le concept interdit, ce n'est pas de payer ces heures, c'est
   // qu'un BARÈME s'accroche au code 302. Zéro euro pour des heures faites
@@ -451,16 +451,16 @@ describe("⑪ CHAÎNE — UNE SEULE RÉMUNÉRATION : les euros d'une paire = ceu
   it("AUCUN barème ne s'accroche à 302 : ni Zusatz, ni taux par fonction", () => {
     const avecZusatz = sdMit({ "302": 5 });
     const nu = sdMit({});
-    expect(lohn(avecZusatz, schicht("302 SAS/BE")).rows[0].brutto,
-      "un Zusatz réglé sous 302 ne donne pas un centime").toBe(lohn(nu, schicht("302 SAS/BE")).rows[0].brutto);
-    // Un taux explicite « 302 SAS/BE » ne peut même pas se stocker : les clés
+    expect(lohn(avecZusatz, schicht("302 SAS/BAE")).rows[0].brutto,
+      "un Zusatz réglé sous 302 ne donne pas un centime").toBe(lohn(nu, schicht("302 SAS/BAE")).rows[0].brutto);
+    // Un taux explicite « 302 SAS/BAE » ne peut même pas se stocker : les clés
     // par fonction se re-clent par `normFunktion`, qui efface ce qui n'a pas
     // de code (`normFnSchluessel`, lohn.js). La paie ne peut donc pas
     // connaître un barème sous 302.
     const mitSatz = normSd({ mitarbeiter: [{ id: "m1", name: NAME, vertrag: "vollzeit_168" }],
-      loehne: { m1: { std: 16.8, "302 SAS/BE": 25 } } });
-    expect(mitSatz.loehne.m1).not.toHaveProperty("302 SAS/BE");
-    expect(lohn(mitSatz, schicht("302 SAS/BE")).rows[0].brutto, "le Grundlohn nu, jamais 7,5 × 25").toBe(126);
+      loehne: { m1: { std: 16.8, "302 SAS/BAE": 25 } } });
+    expect(mitSatz.loehne.m1).not.toHaveProperty("302 SAS/BAE");
+    expect(lohn(mitSatz, schicht("302 SAS/BAE")).rows[0].brutto, "le Grundlohn nu, jamais 7,5 × 25").toBe(126);
   });
 });
 
@@ -469,7 +469,7 @@ describe("⑫ CHAÎNE — normSd porte les combinaisons comme il porte les paire
     const sd = normSd({ mitarbeiter: [], kombinationen: [
       { code: "302", erste: "300", zweite: "" },
       { code: "", kuerzel: "", erste: "", zweite: "" },
-      { code: "303", erste: "150", zweite: "250", kuerzel: "SA/BE" },
+      { code: "303", erste: "150", zweite: "250", kuerzel: "SA/BAE" },
     ] });
     expect(sd.kombinationen).toHaveLength(2);
     expect(sd.kombinationen[0]).toMatchObject({ code: "302", erste: "300", zweite: "", aktiv: true, gueltigAb: "" });
@@ -500,6 +500,6 @@ describe("⑫ CHAÎNE — normSd porte les combinaisons comme il porte les paire
     const sd = normSd({ mitarbeiter: [] });
     expect(sd).not.toHaveProperty("kombinationen");
     expect(kombinationenVon(sd)).toHaveLength(1);
-    expect(kombiLabel("300 SAS", "250 BE", sd, JOUR)).toBe("302 SAS/BE");
+    expect(kombiLabel("300 SAS", "250 BAE", sd, JOUR)).toBe("302 SAS/BAE");
   });
 });

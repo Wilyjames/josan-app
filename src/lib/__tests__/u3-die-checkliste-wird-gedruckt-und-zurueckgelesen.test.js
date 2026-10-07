@@ -67,7 +67,7 @@ const ANR = "A-MUSTER-1";
 const FREMDFIRMA = "Fremdbau Muster GmbH";
 const LEUTE = [
   { name: "Anna Muster", funktion: "150 SA", zweit: "" },
-  { name: "Bodo Muster", funktion: "200 ARB", zweit: "250 BE" },
+  { name: "Bodo Muster", funktion: "200 ARB", zweit: "250 BAE" },
   { name: "Cem Muster", funktion: "200 ARB", zweit: "" },
 ];
 const EIGENTUM = { massnahme: "fremd", material: "fremd", personal: "josan", firma: FREMDFIRMA };
@@ -259,7 +259,7 @@ describe("U3 chaîne · le PDF relu par pdfjs-dist", () => {
     for (const p of LEUTE) expect(lu.text, p.name).toContain(p.name);
     expect(lu.text, "les trois plages, le trou respecté")
       .toContain("03.08. - 05.08., 10.08. - 14.08., 24.08. - 25.08.");
-    expect(lu.text, "la Zweitfunktion se voit ici, pas au compte").toContain("200 ARB / 250 BE");
+    expect(lu.text, "la Zweitfunktion se voit ici, pas au compte").toContain("200 ARB / 250 BAE");
     expect(lu.text).toContain("07:00 - 19:00");
   });
 

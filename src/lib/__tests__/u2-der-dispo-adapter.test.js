@@ -100,7 +100,7 @@ function klasseur() {
     // L'écriture « BAE » de la Dispo, que le Wortlaut 223 §28 traduit.
     M17: "BAE", Q17: "K. Musterfrau", R17: "K. Musterfrau",
     // « BED », que le Wortlaut 223 laissait à vérifier et que le Wortlaut 250 (4)
-    // tranche : « BED = Bedienner » → 400 ATWS B. La ligne ouvre du personnel.
+    // tranche : « BED = Bedienner » → 400 ATWS BED. La ligne ouvre du personnel.
     M18: "BED", Q18: "P. Musterknabe",
     // Une fonction FUSIONNÉE sur deux lignes : la seconde n'a pas de cellule.
     M19: "SAS", Q19: "A. Musterperson", Q20: "B. Musterperson",
@@ -217,11 +217,14 @@ describe("UNITÉ · la grille et la découpe", () => {
       expect(funktionsCode(sigle), `${sigle} est bien INCONNU de la maison`).toBeNull();
       expect(funktionsCode(ziel), `${sigle} → ${ziel} existe au catalogue`).toBeTruthy();
     }
-    expect(DISPO_SCHREIBWEISEN).toEqual({ BAE: "BE", BED: "ATWS B" });
-    expect(funktionsCode("BE"), "Wortlaut 223 §28 : BAE = 250 BE").toBe("250");
+    // 07.10.2026 : BAE est devenu le sigle officiel de 250 ; la maison le lit
+    // elle-même, il sort de la table de la Dispo.
+    expect(DISPO_SCHREIBWEISEN).toEqual({ BED: "ATWS BED" });
+    expect(funktionsCode("BAE"), "Wortlaut 223 §28 : BAE = 250 BAE").toBe("250");
+    expect(funktionsCode("BE"), "l'ancien sigle reste lu").toBe("250");
     // « BED » est entré le 29.09 : Wortlaut 250 (4), « BED = Bedienner », et la
-    // seule fonction « Bediener » sans qualificatif du catalogue est 400 ATWS B.
-    expect(funktionsCode("ATWS B"), "Wortlaut 250 (4) : BED = 400 ATWS B").toBe("400");
+    // seule fonction « Bediener » sans qualificatif du catalogue est 400 ATWS BED.
+    expect(funktionsCode("ATWS BED"), "Wortlaut 250 (4) : BED = 400 ATWS BED").toBe("400");
   });
 
   it("⑥ le contact se lit avec ou sans étiquette, et « 15H » n'est pas un téléphone", () => {
@@ -405,19 +408,19 @@ describe("CHAÎNE · ce que la lecture rend, et ce qu'elle ne touche pas", () =>
   it("⑰ bis « BAE » et « BED » sont traduits parce que le Wortlaut les a tranchés (223 §28, 250 (4))", () => {
     const b = woche21().week.blocks[0];
     const zeilen = b.pers.map((p) => p.perDay[2]).filter((x) => clean(x.gemeldet) || clean(x.funktion));
-    // Wortlaut 223 §28 : « BAE = Bahnerder (250 BE dans l'application) ».
+    // Wortlaut 223 §28 : « BAE = Bahnerder (250 BAE dans l'application) ».
     const bae = zeilen.find((x) => x.gemeldet === "K. Musterfrau");
     expect(bae, "la ligne existe, elle ne part plus en « à classifier »").toBeTruthy();
-    // Traduite, et non gardée telle quelle : `normFunktion` aurait effacé
-    // « BAE » à la relecture, et la personne serait restée sans fonction.
-    expect(bae.funktion).toBe("250 BE");
+    // 07.10.2026 : BAE est un sigle de la maison ; il se garde tel quel, comme
+    // « SA » (⑥), et la relecture le réécrit en écriture officielle.
+    expect(bae.funktion).toBe("BAE");
     expect(unpackWeek(packWeek(woche21().week)).blocks[0].pers
-      .flatMap((p) => p.perDay).find((x) => x.gemeldet === "K. Musterfrau").funktion).toBe("250 BE");
-    // « BED » : Wortlaut 250 (4), « BED = Bedienner » → 400 ATWS B. La ligne
+      .flatMap((p) => p.perDay).find((x) => x.gemeldet === "K. Musterfrau").funktion).toBe("250 BAE");
+    // « BED » : Wortlaut 250 (4), « BED = Bedienner » → 400 ATWS BED. La ligne
     // devient du personnel ; son nom n'attend plus un humain.
     const bed = zeilen.find((x) => x.gemeldet === "P. Musterknabe");
     expect(bed, "Wortlaut 250 (4) : la ligne BED ouvre du personnel").toBeTruthy();
-    expect(bed.funktion).toBe("400 ATWS B");
+    expect(bed.funktion).toBe("400 ATWS BED");
     const q18 = woche21().zellen.find((x) => x.adresse === "Q18");
     expect(q18 && q18.art, "Q18 n est plus « à classifier »").not.toBe("unbekannt");
   });

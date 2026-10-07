@@ -105,8 +105,13 @@ export const DISPO_ZIELE = Object.freeze(["kasten", "tag", "feld"]);
  *  La table est ici et non dans `funktionen.js` parce que c'est une règle de
  *  LECTURE du classeur de la Dispo, pas une écriture de la maison ; le banc la
  *  confronte au catalogue réel, sigle par sigle.
+ *
+ *  07.10.2026 — « BAE » SORT DE LA TABLE. Wilfrid : « BE ( Bahnerder ) doit
+ *  etre BAE ». BAE est désormais le sigle OFFICIEL de 250 : la maison le lit
+ *  elle-même, comme « SA », et une table de la Dispo ne traduit que ce que la
+ *  maison ne connaît pas. « BED » reste : la maison écrit « ATWS BED ».
  */
-export const DISPO_SCHREIBWEISEN = Object.freeze({ BAE: "BE", BED: "ATWS B" });
+export const DISPO_SCHREIBWEISEN = Object.freeze({ BED: "ATWS BED" });
 const dispoFunktion = (t) => DISPO_SCHREIBWEISEN[clean(t).toUpperCase()] || clean(t);
 /** Les trois étiquettes mesurées en offset 0 d'une ligne d'étiquette. */
 const ETIKETTEN = { "ansprechpartner": "ap", "treffpunkt": "tp", "art der arbeit": "artDerArbeit" };
