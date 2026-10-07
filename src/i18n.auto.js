@@ -1,6 +1,10 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Abwesenheiten aus der Mappe": "Absences du classeur",
+    "Sie werden nicht ins Urlaubsmodul übernommen. Prüfe sie selbst, bevor du bestätigst.": "Elles ne sont pas reprises dans le module Congés. Vérifie-les toi-même avant de confirmer.",
+    "ohne Datum — bitte prüfen": "sans date — à vérifier",
+    "am selben Tag eingeplant": "planifié le même jour",
     "Tag wählen": "Choisir le jour",
     "rund um die Uhr": "24 h sur 24",
     "Rund um die Uhr": "24 h sur 24",
@@ -12132,6 +12136,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    "Abwesenheiten aus der Mappe": "Absences from the workbook",
+    "Sie werden nicht ins Urlaubsmodul übernommen. Prüfe sie selbst, bevor du bestätigst.": "They are not transferred to the leave module. Check them yourself before you confirm.",
+    "ohne Datum — bitte prüfen": "no date — please check",
+    "am selben Tag eingeplant": "planned on the same day",
     "Tag wählen": "Choose a day",
     "rund um die Uhr": "around the clock",
     "Rund um die Uhr": "Around the clock",
@@ -24242,6 +24250,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    "Abwesenheiten aus der Mappe": "Çalışma kitabındaki devamsızlıklar",
+    "Sie werden nicht ins Urlaubsmodul übernommen. Prüfe sie selbst, bevor du bestätigst.": "İzin modülüne aktarılmazlar. Onaylamadan önce kendin kontrol et.",
+    "ohne Datum — bitte prüfen": "tarih yok — lütfen kontrol et",
+    "am selben Tag eingeplant": "aynı gün planlandı",
     "Tag wählen": "Gün seç",
     "rund um die Uhr": "24 saat",
     "Rund um die Uhr": "24 saat",
@@ -36353,6 +36365,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    "Abwesenheiten aus der Mappe": "Nieobecności z arkusza",
+    "Sie werden nicht ins Urlaubsmodul übernommen. Prüfe sie selbst, bevor du bestätigst.": "Nie są przenoszone do modułu urlopów. Sprawdź je sam przed potwierdzeniem.",
+    "ohne Datum — bitte prüfen": "bez daty — sprawdź",
+    "am selben Tag eingeplant": "zaplanowany tego samego dnia",
     "Tag wählen": "Wybierz dzień",
     "rund um die Uhr": "całodobowo",
     "Rund um die Uhr": "Całodobowo",
@@ -48470,6 +48486,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    "Abwesenheiten aus der Mappe": "Absențe din registru",
+    "Sie werden nicht ins Urlaubsmodul übernommen. Prüfe sie selbst, bevor du bestätigst.": "Nu sunt preluate în modulul de concedii. Verifică-le tu înainte de a confirma.",
+    "ohne Datum — bitte prüfen": "fără dată — verifică",
+    "am selben Tag eingeplant": "planificat în aceeași zi",
     "Tag wählen": "Alege ziua",
     "rund um die Uhr": "non-stop",
     "Rund um die Uhr": "Non-stop",
