@@ -11,6 +11,9 @@
 // ============================================================
 import { useQuery } from "@tanstack/react-query";
 import { erfahrungsQuellenLesen } from "../../lib/erfahrung/lesen.js";
+import { lehrenRepository } from "../../lib/erfahrung/repository.js";
+import { LEHREN_QK } from "../../lib/erfahrung/lehren.js";
+import { lektionenFuerLage } from "./lageQuellen.js";
 
 export const ERFAHRUNG_QK = ["erfahrung", "quellen"];
 
@@ -21,4 +24,37 @@ export function useErfahrungsQuellen({ mitLn = false } = {}) {
     staleTime: 30000,
   });
   return q.data == null ? null : q.data;
+}
+
+// ============================================================
+//  SMART · LOT J — LES LEÇONS DE LA SEMAINE, POUR LA LAGE ET LA BANDE.
+//  (Concept version 2, §3 ligne Erfahrung, §5 et §9.1.)
+//
+//  La Lage compte la dimension « Erfahrung » et la bande porte au plus deux
+//  rappels : les DEUX lisent cette même liste. Deux lectures séparées
+//  donneraient deux comptes pour la même question.
+//
+//  TROIS ÉTATS, ET ILS COMPTENT ICI PLUS QU'AILLEURS.
+//   · `undefined` — la requête n'a pas encore rendu. La Lage dit alors
+//     « keine Quelle ».
+//   · `null`      — le magasin n'a PAS répondu (`frischGelesen` faux). La Lage
+//     dit « Speicher stumm ». Ce n'est pas « aucune leçon ».
+//   · `[]`        — lu, et aucune leçon ne vaut ici : un zéro HONNÊTE.
+//  `zahlAusQuelle` (lib/smart/lage.js) distingue déjà ces trois cas et prend la
+//  longueur d'un tableau : il suffit de lui passer la LISTE, et rien ne change
+//  là-bas.
+//
+//  LE CALCUL EST PUR ET VIT AILLEURS (`lageQuellen.js`) : un banc doit pouvoir
+//  le jouer sans monter react-query ni un DOM — c'est la règle que la maison
+//  s'est donnée après qu'un banc est mort sur « window is not defined ».
+// ============================================================
+export function useErfahrungLageQuellen({ baustellen = null } = {}) {
+  const q = useQuery({
+    queryKey: [...LEHREN_QK, "lage"],
+    queryFn: () => lehrenRepository.liste(),
+    staleTime: 30000,
+  });
+  // `q.data` vaut `undefined` tant que la requête n'a pas rendu, et `null`
+  // quand le magasin s'est tu : les deux voyagent TELS QUELS jusqu'à la Lage.
+  return { lektionen: lektionenFuerLage(q.data, { baustellen: baustellen || [] }) };
 }
