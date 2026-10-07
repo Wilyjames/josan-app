@@ -7798,7 +7798,7 @@ Quatre réponses de Wilfrid, données le 07.10.2026 dans la fenêtre « Reprise 
    07.10.2026 vers 15h40. Mesuré d'abord : le lecteur `dispoImport.js` (écrit le
    29.09 pour la Dispo, distinct de `excel.js` qui relit l'export de la maison) a
    tourné à blanc sur ce fichier, fenêtre 05.10 au 18.10, et a été comparé
-   cellule par cellule. Il perdait tous les postes ouverts, cinq personnes
+   cellule par cellule. Il perdait tous les postes ouverts, quatre personnes
    (« SA ( KOORDINATOR ) » Antoine Kamdem, « Fahrer » Foko Yannick,
    « Scheibensteller ? » Blend Lushaku, « BED Zöllner » Honore Kaptuemen
    Nzoupet), lisait l'heure Excel d'Offenbach en « 0.875 », laissait « FA 55 M »,
