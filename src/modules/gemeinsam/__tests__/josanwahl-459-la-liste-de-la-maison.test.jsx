@@ -19,7 +19,8 @@ import { describe, expect, it } from "vitest";
 import { createElement as h } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import fs from "node:fs";
-import JosanWahl, { optionenVon } from "../JosanWahl.jsx";
+import JosanWahl from "../JosanWahl.jsx";
+import { optionenVon } from "../josanWahlOptionen.js";
 
 const opt = (props, texte) => h("option", props, texte);
 const TROIS = [
