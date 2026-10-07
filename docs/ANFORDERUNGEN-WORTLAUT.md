@@ -8465,3 +8465,15 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
 [→ (461) LES CLAUSES 458, 459 ET 460 SONT PROGRAMMÉES PAR DES AGENTS. Reçu le
    08.10.2026, rappel de la clause 438. La fenêtre qui reçoit une de ces
    paroles l'inscrit et la confie, elle ne la garde pas pour elle.]
+
+« Mm öes protokol..on doit scrollen partt pour que ca ne soit pas trop long » (08.10.2026, Wilfrid, CEO, peu après la clause 442)
+
+[→ (462) LES PROTOKOLLE AUSSI : ON DÉFILE PARTOUT, POUR QUE RIEN NE SOIT TROP
+   LONG. Reçu le 08.10.2026, extension nommée de la clause 442. Les écrans de
+   protocole et de journal (le Verlauf d'un objet, le protocole d'un document,
+   le journal de la Diagnose, les listes d'événements) sont ceux dont la
+   hauteur suit les données sans aucune borne : ils reçoivent la même règle
+   que les panneaux de la 442, une hauteur maximale en hauteur d'écran, un
+   défilement intérieur propre, leur en-tête hors du défilement, et le compte
+   de ce qui est montré sur le total. Aucun écran de l'app ne grandit sans
+   fin.]

@@ -1,6 +1,10 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Dieses Gerät kann nicht vorlesen.": "Cet appareil ne sait pas lire à voix haute.",
+    "Für diese Sprache ist auf dem Gerät keine Stimme installiert.": "Aucune voix n'est installée sur l'appareil pour cette langue.",
+    "Der Browser hat das Vorlesen abgebrochen.": "Le navigateur a interrompu la lecture à voix haute.",
+    "Das Vorlesen ist nicht möglich.": "La lecture à voix haute n'est pas possible.",
     // 07.10.2026 - clause 407, navigation, lot N5 : raccourcis
     "Vor": "Avancer",
     "Suchfeld dieses Bildschirms": "Champ de recherche de cet écran",
@@ -12997,6 +13001,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    "Dieses Gerät kann nicht vorlesen.": "This device cannot read aloud.",
+    "Für diese Sprache ist auf dem Gerät keine Stimme installiert.": "No voice for this language is installed on the device.",
+    "Der Browser hat das Vorlesen abgebrochen.": "The browser stopped the read-aloud.",
+    "Das Vorlesen ist nicht möglich.": "Reading aloud is not possible.",
     // 07.10.2026 - clause 407, navigation, lot N5 : raccourcis
     "Vor": "Forward",
     "Suchfeld dieses Bildschirms": "This screen's search field",
@@ -25972,6 +25980,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    "Dieses Gerät kann nicht vorlesen.": "Bu cihaz sesli okuyamıyor.",
+    "Für diese Sprache ist auf dem Gerät keine Stimme installiert.": "Bu dil için cihazda yüklü bir ses yok.",
+    "Der Browser hat das Vorlesen abgebrochen.": "Tarayıcı sesli okumayı durdurdu.",
+    "Das Vorlesen ist nicht möglich.": "Sesli okuma mümkün değil.",
     // 07.10.2026 - clause 407, navigation, lot N5 : raccourcis
     "Vor": "İleri",
     "Suchfeld dieses Bildschirms": "Bu ekranın arama alanı",
@@ -38947,6 +38959,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    "Dieses Gerät kann nicht vorlesen.": "To urządzenie nie potrafi czytać na głos.",
+    "Für diese Sprache ist auf dem Gerät keine Stimme installiert.": "Na urządzeniu nie ma głosu dla tego języka.",
+    "Der Browser hat das Vorlesen abgebrochen.": "Przeglądarka przerwała czytanie na głos.",
+    "Das Vorlesen ist nicht möglich.": "Czytanie na głos nie jest możliwe.",
     // 07.10.2026 - clause 407, navigation, lot N5 : raccourcis
     "Vor": "Dalej",
     "Suchfeld dieses Bildschirms": "Pole wyszukiwania tego ekranu",
@@ -51928,6 +51944,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    "Dieses Gerät kann nicht vorlesen.": "Acest dispozitiv nu poate citi cu voce tare.",
+    "Für diese Sprache ist auf dem Gerät keine Stimme installiert.": "Pe dispozitiv nu este instalată nicio voce pentru această limbă.",
+    "Der Browser hat das Vorlesen abgebrochen.": "Navigatorul a oprit citirea cu voce tare.",
+    "Das Vorlesen ist nicht möglich.": "Citirea cu voce tare nu este posibilă.",
     // 07.10.2026 - clause 407, navigation, lot N5 : raccourcis
     "Vor": "Înainte",
     "Suchfeld dieses Bildschirms": "Câmpul de căutare al acestui ecran",
