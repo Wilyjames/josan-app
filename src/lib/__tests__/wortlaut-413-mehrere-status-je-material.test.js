@@ -37,6 +37,10 @@ describe("① la forme : une chaîne, des statuts séparés par le signe de la m
   it("« ohne Status » est exclusif : avec lui, rien d'autre", () => {
     expect(statusTeile(`Aufbau · ${OHNE_STATUS}`)).toEqual([OHNE_STATUS]);
   });
+  it("« Nutzung » est un statut de la maison (Wortlaut 419) : écriture fixée, proposé à l'écran", () => {
+    expect(statusVon("nutzung")).toBe("Nutzung");
+    expect(statusTeile("Nutzung · vorhaltung")).toEqual(["Nutzung", "Vorhaltung"]);
+  });
   it("le signe n'est pas « und » : « Aufbau und Abbau » reste un seul statut", () => {
     expect(statusTeile("Aufbau und Abbau")).toEqual([MATERIAL_STATUS.AUFBAU_UND_ABBAU]);
   });

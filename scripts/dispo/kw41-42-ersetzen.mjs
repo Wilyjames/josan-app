@@ -58,6 +58,7 @@
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import * as XLSX from "xlsx";
+import { readdirSync } from "node:fs";
 import { refs, sql } from "../v10/balayage/sql-mondes.mjs";
 import { dispoLesen } from "../../src/lib/dispoImport.js";
 import { packWeek, unpackWeek } from "../../src/lib/woche.js";
@@ -189,28 +190,55 @@ async function main() {
   //  ① LE CLASSEUR, LU AVANT DE TOUCHER AU MONDE. S'il ne se lit pas, rien
   //     n'est vidé : une semaine vidée sans rien à y remettre est le pire des
   //     deux états.
-  const klassor = argOf("klassor") || KLASSOR_PAR_DEFAUT;
-  let lese;
-  try {
-    lese = dispoLesen(XLSX.read(readFileSync(klassor), { type: "buffer" }), FENSTER);
-  } catch (e) {
-    console.error(`REFUS : le classeur n'a pas pu être lu, donc rien n'est vidé.\n  ${klassor}\n  ${e && e.message ? e.message : e}`);
-    process.exit(2);
-  }
-  //  La forme de la maison : packWeek(unpackWeek(packWeek)), comme `loadFile`.
+  // ------------------------------------------------------------
+  //  07.10.2026 · Wortlaut 414 — « Excel fait foi, vécu gardé ». La décision
+  //  de Wilfrid n'est plus « vider puis écrire le classeur » mais la FUSION
+  //  calculée à blanc par scripts/dispo-fusion-kw41-42.mjs sur la sauvegarde
+  //  du pas 1. Avec `--fusion=<dossier>`, ce qui s'écrit est ce que ce dossier
+  //  porte (woche-*.json : { key, basisVersion, week }), et rien d'autre ; le
+  //  classeur n'est pas relu ici. La `basisVersion` de chaque semaine doit
+  //  être la version de la sauvegarde : une fusion calculée sur un autre état
+  //  de la base n'écrit rien. Tout le reste (photo relue, compare-and-swap,
+  //  trace, chemin de retour) est inchangé.
+  // ------------------------------------------------------------
+  const fusionDir = argOf("fusion");
   const neu = new Map();
-  for (const w of lese.wochen || []) {
-    //  L'aller-retour de l'écran, dans son ordre : la semaine lue est DÉPLIÉE
-    //  (`w.week`), on la compacte, on la déplie, on la recompacte. Ce détour
-    //  n'est pas décoratif : c'est lui qui garantit l'invariant « aller-retour
-    //  sans perte » de `woche.js`, et donc que ce qui entre en base est
-    //  exactement ce que l'écran y aurait écrit.
-    const kompakt = packWeek(unpackWeek(packWeek(w.week)));
-    neu.set(String(w.montag || ""), { montag: w.montag, blatt: w.blatt, kompakt });
-  }
-  if (neu.size !== 2) {
-    console.error(`REFUS : le classeur rend ${neu.size} semaine(s) dans la fenêtre ${FENSTER.von}..${FENSTER.bis} au lieu de deux.`);
-    process.exit(2);
+  if (fusionDir) {
+    let dateien = [];
+    try { dateien = readdirSync(fusionDir).filter((f) => /^woche-.*\.json$/.test(f)); }
+    catch (e) { console.error(`REFUS : le dossier de la fusion ne se lit pas.\n  ${fusionDir}\n  ${e && e.message ? e.message : e}`); process.exit(2); }
+    for (const f of dateien) {
+      let roh;
+      try { roh = JSON.parse(readFileSync(resolve(fusionDir, f), "utf8")); }
+      catch (e) { console.error(`REFUS : ${f} ne se lit pas : ${e && e.message ? e.message : e}`); process.exit(2); }
+      const tagAusKey = String(roh.key || "").replace(/^plan:week:/, "");
+      const m = /^(\d{2})\.(\d{2})-\d{2}\.\d{2}\.(\d{2})$/.exec(tagAusKey);
+      if (!m || !roh.week) { console.error(`REFUS : ${f} ne porte pas une clé plan:week:JJ.MM-JJ.MM.AA et une semaine.`); process.exit(2); }
+      const montag = `20${m[3]}-${m[2]}-${m[1]}`;
+      const kompakt = packWeek(unpackWeek(roh.week));
+      neu.set(montag, { montag, blatt: `Fusion « Excel fait foi, vécu gardé » (${f})`, kompakt, basisVersion: roh.basisVersion });
+    }
+    if (neu.size !== 2) {
+      console.error(`REFUS : le dossier de la fusion rend ${neu.size} semaine(s) au lieu de deux.`);
+      process.exit(2);
+    }
+  } else {
+    const klassor = argOf("klassor") || KLASSOR_PAR_DEFAUT;
+    let lese;
+    try {
+      lese = dispoLesen(XLSX.read(readFileSync(klassor), { type: "buffer" }), FENSTER);
+    } catch (e) {
+      console.error(`REFUS : le classeur n'a pas pu être lu, donc rien n'est vidé.\n  ${klassor}\n  ${e && e.message ? e.message : e}`);
+      process.exit(2);
+    }
+    for (const w of lese.wochen || []) {
+      const kompakt = packWeek(unpackWeek(packWeek(w.week)));
+      neu.set(String(w.montag || ""), { montag: w.montag, blatt: w.blatt, kompakt });
+    }
+    if (neu.size !== 2) {
+      console.error(`REFUS : le classeur rend ${neu.size} semaine(s) dans la fenêtre ${FENSTER.von}..${FENSTER.bis} au lieu de deux.`);
+      process.exit(2);
+    }
   }
 
   //  ② LE MONDE EST-IL ENCORE CELUI DE LA SAUVEGARDE ?
@@ -251,11 +279,18 @@ async function main() {
       ].join("\n"));
       process.exit(1);
     }
+    if (fusionDir && Number(ausKlassor.basisVersion) !== Number(g.version)) {
+      console.error([
+        `REFUS : la fusion de ${g.tag} a été calculée sur la version ${ausKlassor.basisVersion}, la sauvegarde porte la ${g.version}.`,
+        "  Rejouer la fusion sur la sauvegarde fraîche avant d'écrire. Rien n'est écrit.",
+      ].join("\n"));
+      process.exit(1);
+    }
     plan.push({ key, tag: g.tag, version: jetzt.version, vorher: zaehlen(jsonOderNull(jetzt.value)), nachher: zaehlen(ausKlassor.kompakt), kompakt: ausKlassor.kompakt, blatt: ausKlassor.blatt, rohJetzt: jetzt.value });
   }
 
   //  ③ LE PLAN, IMPRIMÉ. Sans --anwenden, on s'arrête ici.
-  console.log(`MONDE « ${welt} » — plan de remplacement des deux semaines :`);
+  console.log(`MONDE « ${welt} » — plan ${fusionDir ? "de FUSION (Excel fait foi, vécu gardé)" : "de remplacement"} des deux semaines :`);
   for (const p of plan) {
     console.log(`  · ${p.key} (version ${p.version})`);
     console.log(`      avant  : ${p.vorher.kaesten} Kästen, ${p.vorher.zeilen} lignes, ${p.vorher.personen} personnes, ${p.vorher.material} matériels, ${p.vorher.kaestenMitIdentifikator} avec identifiant`);
@@ -273,7 +308,9 @@ async function main() {
   const photoKey = `${PHOTO_PREFIX}${ts}`;
   const photo = {
     am: new Date().toISOString(), welt, werkzeug: WERKZEUG,
-    grund: "Wortlaut 377 — Wilfrid : supprimer et importer quand même, après avoir vu 64 Kästen contre 27",
+    grund: fusionDir
+      ? "Wortlaut 414 — Wilfrid : « Excel fait foi, vécu gardé », « Oui, écris-la » ; fusion calculée à blanc sur la sauvegarde du pas 1"
+      : "Wortlaut 377 — Wilfrid : supprimer et importer quand même, après avoir vu 64 Kästen contre 27",
     tags: plan.map((p) => p.tag),
     schluessel: Object.fromEntries(plan.map((p) => [p.key, { value: p.rohJetzt, version: p.version }])),
   };
@@ -310,7 +347,7 @@ async function main() {
         aktion: "plan_woche_ersetzt",
         ref: { tags: plan.map((p) => p.tag) },
         details: plan.map((p) => `${p.tag} : ${p.vorher.kaesten} → ${p.nachher.kaesten} Kästen`).join(" ; "),
-        grund: "Wortlaut 377 — ordre de Wilfrid du 07.10.2026",
+        grund: fusionDir ? "Wortlaut 414 — « Excel fait foi, vécu gardé », ordre de Wilfrid du 07.10.2026" : "Wortlaut 377 — ordre de Wilfrid du 07.10.2026",
         vorher: plan.map((p) => `${p.tag}:${p.vorher.kaesten}`).join(","),
         nachher: plan.map((p) => `${p.tag}:${p.nachher.kaesten}`).join(","),
       });

@@ -141,7 +141,7 @@ import {
   artikelVon, spaltenFuer, materialStatusAmTag, mengeAmTag,
   postenText, bemerkungBefund, spaltenAmTag, pauseMinuten, zahlSchreiben,
   statusProTagLesen, statusVon, MATERIAL_STATI, OHNE_STATUS, istAmTag, tagEchtesDatum,
-  statusTeile, statusUmschalten, statusVerbinden, STATUS_TRENNER,
+  statusTeile, statusUmschalten, statusVerbinden, STATUS_TRENNER, HAUS_STATI,
 } from "./lnwMaterial.js";
 import { LNW_SPALTEN } from "./lnwVordruck.js";
 
@@ -159,7 +159,7 @@ export {
   OHNE_STATUS, istAmTag,
   // 07.10.2026 · Wortlaut 413 : plusieurs statuts le meme jour. Meme porte,
   // meme lecon : le navigateur a vu l export manquant avant tout banc.
-  statusTeile, statusUmschalten, statusVerbinden, STATUS_TRENNER,
+  statusTeile, statusUmschalten, statusVerbinden, STATUS_TRENNER, HAUS_STATI,
 };
 
 /** Les sept champs du Kopf, dans l'ordre ou les manuels les nomment.
