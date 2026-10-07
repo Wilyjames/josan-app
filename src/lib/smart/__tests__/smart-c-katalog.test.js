@@ -10,6 +10,7 @@
 //  Il ne fige AUCUN compte : il vérifie des FORMES et des règles. Une phrase
 //  ajoutée demain ne doit pas le faire rougir sans raison.
 // ============================================================
+import { AUFTRAG_IDS } from "../../assistent/auftragKatalog.js";
 import { describe, it, expect } from "vitest";
 import {
   SMART_KATALOG, SMART_DOMAENEN, ART, STAND, MA_PROFIL,
@@ -76,9 +77,18 @@ describe("UNITÉ · ② le catalogue ne nomme que ce qui existe", () => {
   });
 
   it("« lesbar » se dit si et seulement si une famille porte la phrase", () => {
+    // 07.10.2026 — ou un ORDRE du catalogue des ordres : un ordre ne se lit
+    // pas, il se prépare, et c'est son entrée qui le prouve (cas suivant).
     const falsch = SMART_KATALOG.filter((e) =>
-      (e.stand === STAND.LESBAR) !== Boolean(e.familie));
+      (e.stand === STAND.LESBAR) !== Boolean(e.familie || e.auftrag));
     expect(falsch.map((e) => e.id)).toEqual([]);
+  });
+
+  it("chaque ordre cité existe au catalogue des ordres, et ne porte qu'une phrase AUFTRAG", () => {
+    const mitAuftrag = SMART_KATALOG.filter((e) => e.auftrag);
+    expect(mitAuftrag.length, "TÉMOIN : des phrases portent un ordre").toBeGreaterThan(0);
+    expect(mitAuftrag.filter((e) => !AUFTRAG_IDS.includes(e.auftrag)).map((e) => e.id)).toEqual([]);
+    expect(mitAuftrag.filter((e) => e.art !== ART.AUFTRAG).map((e) => e.id)).toEqual([]);
   });
 
   it("le compte des deux états se rend, et il additionne la table entière", () => {

@@ -48,6 +48,9 @@ export default {
     "geändert seit deiner Bestätigung": "modifié depuis ta confirmation",
     "Im Schwarzen Brett lesen und bestätigen": "Lire et confirmer au tableau d'affichage",
     "Lesen und bestätigen": "Lire et confirmer",
+    "Urlaub beantragen": "Demander un congé",
+    "Den Kraftstoff-Bereich öffnen; dort fotografierst du den Beleg und schickst ihn ab": "Ouvrir l'espace carburant ; c'est là que tu photographies le justificatif et que tu l'envoies",
+    "Den Urlaubsantrag öffnen; abgeschickt wird erst dort, mit deinem Ja": "Ouvrir la demande de congé ; elle ne part que là, avec ton oui",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Nur die Administration schreibt im Wörterbuch.": "Seule l'administration écrit dans le dictionnaire.",
     "Wort für das Wörterbuch vorgeschlagen": "Mot proposé pour le dictionnaire",
@@ -12917,6 +12920,9 @@ export default {
     "geändert seit deiner Bestätigung": "changed since your confirmation",
     "Im Schwarzen Brett lesen und bestätigen": "Read and confirm on the notice board",
     "Lesen und bestätigen": "Read and confirm",
+    "Urlaub beantragen": "Request leave",
+    "Den Kraftstoff-Bereich öffnen; dort fotografierst du den Beleg und schickst ihn ab": "Open the fuel area; there you photograph the receipt and send it",
+    "Den Urlaubsantrag öffnen; abgeschickt wird erst dort, mit deinem Ja": "Open the leave request; it is only sent there, with your yes",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Nur die Administration schreibt im Wörterbuch.": "Only the administration writes to the dictionary.",
     "Wort für das Wörterbuch vorgeschlagen": "Word proposed for the dictionary",
@@ -25765,6 +25771,9 @@ export default {
     "geändert seit deiner Bestätigung": "onayından bu yana değişti",
     "Im Schwarzen Brett lesen und bestätigen": "Duyuru panosunda oku ve onayla",
     "Lesen und bestätigen": "Oku ve onayla",
+    "Urlaub beantragen": "İzin talep et",
+    "Den Kraftstoff-Bereich öffnen; dort fotografierst du den Beleg und schickst ihn ab": "Yakıt alanını aç; fişin fotoğrafını orada çekip gönderirsin",
+    "Den Urlaubsantrag öffnen; abgeschickt wird erst dort, mit deinem Ja": "İzin talebini aç; ancak orada, senin onayınla gönderilir",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Nur die Administration schreibt im Wörterbuch.": "Sözlüğe yalnızca yönetim yazar.",
     "Wort für das Wörterbuch vorgeschlagen": "Sözlük için sözcük önerildi",
@@ -38613,6 +38622,9 @@ export default {
     "geändert seit deiner Bestätigung": "zmienione od twojego potwierdzenia",
     "Im Schwarzen Brett lesen und bestätigen": "Przeczytaj i potwierdź na tablicy ogłoszeń",
     "Lesen und bestätigen": "Przeczytaj i potwierdź",
+    "Urlaub beantragen": "Złóż wniosek urlopowy",
+    "Den Kraftstoff-Bereich öffnen; dort fotografierst du den Beleg und schickst ihn ab": "Otwórz obszar paliwa; tam robisz zdjęcie paragonu i go wysyłasz",
+    "Den Urlaubsantrag öffnen; abgeschickt wird erst dort, mit deinem Ja": "Otwórz wniosek urlopowy; zostanie wysłany dopiero tam, z twoją zgodą",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Nur die Administration schreibt im Wörterbuch.": "Do słownika pisze tylko administracja.",
     "Wort für das Wörterbuch vorgeschlagen": "Zaproponowano słowo do słownika",
@@ -51467,6 +51479,9 @@ export default {
     "geändert seit deiner Bestätigung": "modificat de la confirmarea ta",
     "Im Schwarzen Brett lesen und bestätigen": "Citește și confirmă pe avizier",
     "Lesen und bestätigen": "Citește și confirmă",
+    "Urlaub beantragen": "Solicită concediu",
+    "Den Kraftstoff-Bereich öffnen; dort fotografierst du den Beleg und schickst ihn ab": "Deschide zona de combustibil; acolo fotografiezi bonul și îl trimiți",
+    "Den Urlaubsantrag öffnen; abgeschickt wird erst dort, mit deinem Ja": "Deschide cererea de concediu; se trimite abia acolo, cu acordul tău",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Nur die Administration schreibt im Wörterbuch.": "Doar administrația scrie în dicționar.",
     "Wort für das Wörterbuch vorgeschlagen": "Cuvânt propus pentru dicționar",
