@@ -74,6 +74,7 @@
 // ============================================================
 import { readFileSync, writeFileSync, mkdirSync } from "node:fs";
 import { dirname, resolve } from "node:path";
+import { unpackWeek } from "../../src/lib/woche.js";
 
 //  Les cinq champs du vécu dans la case, repris de `VERLEBT_TAG`
 //  (`tagDuplizieren.js`). Le nom de chacun est dit en clair : un rapport qui
@@ -99,7 +100,28 @@ const NICHT_GELESEN = [
 ];
 
 const txt = (v) => String(v == null ? "" : v).trim();
-const blocksVon = (w) => (w && w.week && w.week.blocks) || (w && w.blocks) || [];
+//  DEUX FORMES ENTRENT ICI, ET L'UNE D'ELLES EST COMPACTE.
+//
+//  La sortie de `dispoLesen` est DÉPLIÉE. La sauvegarde du pas 1, elle, vient
+//  de `plan:week:*`, que la base garde sous la forme COMPACTE de `packWeek` :
+//  un Kasten y porte les clés `a, rn, t, d, p, m` et ses jours sont des
+//  tableaux de positions. Lue sans être dépliée, une semaine compacte rend zéro
+//  personne, zéro matériel et AUCUNE trace de vécu — donc un rapport qui dit
+//  « rien à signaler » juste avant une suppression. Mesuré le 07.10 sur le
+//  staging, où 48 Kästen rendaient 0 personne.
+//
+//  La forme compacte se reconnaît à ses clés, et on la déplie avec la fonction
+//  de la maison, jamais à la main.
+const istKompakt = (b) => !!b && typeof b === "object" && !Array.isArray(b)
+  && ("t" in b || "d" in b) && !("titles" in b) && !("days" in b);
+
+function blocksVon(w) {
+  const roh = (w && w.week && w.week.blocks) || (w && w.blocks) || [];
+  if (!roh.length || !istKompakt(roh[0])) return roh;
+  const quelle = (w && w.week) || w;
+  try { return (unpackWeek(quelle) || {}).blocks || []; }
+  catch { return roh; }
+}
 const titelVon = (b) => ((b && b.titles) || []).find(Boolean) || "(Kasten sans nom)";
 const TAGE = ["lundi", "mardi", "mercredi", "jeudi", "vendredi", "samedi", "dimanche"];
 
