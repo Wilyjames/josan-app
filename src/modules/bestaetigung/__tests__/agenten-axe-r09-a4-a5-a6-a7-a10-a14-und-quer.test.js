@@ -42,8 +42,29 @@ import { relanceStufe } from "../versionierung.js";
 import { abwesenheitsKonflikte, abwesenheitNotif } from "../absenz.js";
 
 const MA = "Bertil Bornemann";
-const MONTAG = new Date(2026, 9, 5);          // lundi 05.10.2026 (semaine A VENIR)
-const TAG = "05.10-11.10.26";
+// ============================================================
+//  07.10.2026 — LA SEMAINE DU BANC ETAIT FIGEE, ET ELLE A POURRI.
+//
+//  `new Date(2026, 9, 5)` portait le commentaire « semaine A VENIR ». Elle
+//  l etait le jour ou le banc fut ecrit ; le 07.10 elle est PASSEE, et la
+//  porte repond ce qu elle doit repondre : « Die Schicht ist vorbei —
+//  nachtraeglich bestaetigt nur die Einsatzleitung. » Trente et un cas rouges
+//  d un coup, sur trois fichiers, sans qu une ligne de code ait bouge.
+//
+//  Ce n est pas le code qui s est casse, c est le banc qui a vieilli. La
+//  semaine se calcule donc a partir d AUJOURD HUI, et elle reste ce que le
+//  banc exige : a venir, donc jamais passee, quel que soit le jour ou on la
+//  joue. Le prochain lundi, et jamais aujourd hui meme un lundi :
+//  `8 - (jour || 7)` vaut 7 le lundi et 1 le dimanche.
+// ============================================================
+const MONTAG = (() => {
+  const d = new Date();
+  d.setHours(0, 0, 0, 0);
+  d.setDate(d.getDate() + (8 - (d.getDay() || 7)));
+  return d;
+})();
+const JJMM = (d) => `${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}`;
+const TAG = `${JJMM(MONTAG)}-${JJMM(new Date(MONTAG.getTime() + 6 * 86400000))}.${String(MONTAG.getFullYear()).slice(2)}`;
 
 function woche({ tage = [[1, "Kaiserslautern Hbf", "07:00-15:00", MA, ""]] } = {}) {
   const blocks = tage.map(([d, titel, uhr, wer, status]) => {

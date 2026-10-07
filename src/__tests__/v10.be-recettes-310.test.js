@@ -115,12 +115,29 @@ describe("point 4 · master-3 : la matrice par libelle, les traces du Verlauf at
     for (const t of ["Lire les rapports", "Read reports", "Raporları oku", "Czytanie raportów", "Citirea rapoartelor"]) {
       expect(I18N).toContain(`"Berichte lesen": "${t}"`);
     }
-    expect(ROLES).toMatch(/berichte_lesen: \{ label: "Berichte lesen", standard: \["master", "chefin", "teamleiter"\] \}/);
+    // 07.10.2026 · lot Q1 — un quatrième porteur. Ordre de Wilfrid le même
+    // jour : le Qualitätsmanagement voit désormais l'écran où les rapports
+    // montent, parce que son Aufgabe 8 est le Qualitätsbericht à la
+    // Geschäftsführung. La vue sans le droit aurait montré un écran vide.
+    // Le LIBELLÉ, lui, ne bouge pas d'une lettre : c'est par lui que la
+    // recette trouve la ligne, et c'est cela que ce contrôle garde.
+    expect(ROLES).toMatch(/berichte_lesen: \{ label: "Berichte lesen", standard: \["master", "chefin", "teamleiter", "qm"\] \}/);
   });
 
-  it("berichte_lesen porte toujours la signature (trois coches, trois fermes) dans l application", () => {
-    expect(schreibRollen("berichte_lesen", {}).sort()).toEqual(["chefin", "master", "teamleiter"]);
+  it("berichte_lesen porte sa signature — quatre coches depuis le 07.10, et ce qui reste ferme", () => {
+    expect(schreibRollen("berichte_lesen", {}).sort()).toEqual(["chefin", "master", "qm", "teamleiter"]);
+    // Et il entre comme un porteur ORDINAIRE : les trois inamovibles restent
+    // les trois memes. La Geschaeftsfuehrung peut lui retirer ce droit d un
+    // clic dans les Schreibrechte, ce qui est la difference entre un acces
+    // accorde et un acces grave dans la pierre.
     expect(unentziehbar("berichte_lesen").sort()).toEqual(["chefin", "master", "teamleiter"]);
+    // Ce que le lot n'a PAS fait, et qui est la vraie garde : il n'a ouvert
+    // le droit à personne d'autre. Les dix profils ci-dessous le lisaient
+    // déjà fermé, et ils le lisent toujours fermé.
+    for (const d of ["einsatzleiter", "lohn", "material", "fuhrpark", "verwaltung",
+      "lnb", "statistiker", "projektmanager", "unterkunft", "kraftstoff"]) {
+      expect(schreibRollen("berichte_lesen", {}), d).not.toContain(d);
+    }
   });
 
   it("la ligne se choisit par son LIBELLE, quel que soit son rang (25.09 : rang 21 = lohn, berichte_lesen au rang 24)", () => {

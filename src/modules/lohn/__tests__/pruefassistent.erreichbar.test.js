@@ -61,7 +61,6 @@ const alleZiele = () => {
  *  Ce n'est pas une commodité de test : c'est ce qui empêche d'élargir les
  *  droits de quelqu'un qui ne voit même pas l'écran. */
 const RECHTE_SRC = readFileSync(new URL("../rechte.js", import.meta.url), "utf8");
-const LB_SRC = readFileSync(new URL("../components/LohnBereich.jsx", import.meta.url), "utf8");
 // 01.10.2026 : la liste porte DEUX profils depuis que le Qualitaetsmanagement
 // lit la paie (clause 309), l Einsatzleitung et lui. Elle est nommee a sa
 // source, `NUR_SUIVI_ROLLEN` dans LohnBereich.jsx, et lue ici : un motif sur

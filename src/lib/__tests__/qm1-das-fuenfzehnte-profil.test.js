@@ -77,8 +77,17 @@ const VUES = [
   // Meine ». Elle reste UNE file, celle de tout le monde.
   "entscheidungen",
   "ln", "bestaetigungen",                                  // la couverture et le confirmé
+  // 07.10.2026 · lot Q1, ORDRE DE WILFRID : « il doit avoir l acces
+  // egalement a document & scheine ». La mesure a montre que le manque etait
+  // plus large que la demande, et d ou il venait : le §12 du concept du 30.09
+  // range ces vues aux rangs 3, 5, 6, 8 et 9, et la liste cablee par QM1
+  // s etait arretee avant. TOUTES EN LECTURE : ouvrir une vue n ouvre aucun
+  // droit d ecriture, et le banc q1-q4 le mesure domaine par domaine.
+  "durchfuehrung",                                         // le CONSTATE (§9 : prevu, constate, confirme)
+  "dokumente", "schulungen", "psakleidung",                // les Scheine, les Unterweisungen, l EH&S
   "material", "fzliste", "unterkunft", "fahrgemeinschaft", "fuel", // les faits traversés
   "lohnauto", "loehne",                                    // la paie, EN LECTURE
+  "berichte", "verlauf",                                   // son Qualitatsbericht (Aufgabe 8), l analyse de cause (Aufgabe 7)
   "msgs", "todos", "konto", "showroom",                    // le socle commun
 ];
 
@@ -152,15 +161,21 @@ describe("QM1 ② sa liste de vues est exactement celle-là", () => {
 
 describe("QM1 ③ les vues retirées restent dehors, chacune pour sa raison", () => {
   const FERMEES = {
-    // 01.10.2026 : ces deux-ci ne sont pas un cloisonnement mais une regle de
-    // coherence. Un ecran d ecriture de la Verwaltung exige la permission
-    // d ecrire, et le concept ferme la Personalakte au Qualitaetsmanagement :
-    // il lit la validite des pieces au Datencenter, leur source unique.
-    dokumente: "un ecran d ecriture de la Verwaltung, et il n y ecrit pas",
-    schulungen: "la meme regle de coherence",
-    berichte: "la direction seule",
-    durchfuehrung: "ceux qui planifient, surveillent ou paient",
-    verlauf: "le cloisonnement n°99, trois profils",
+    // 07.10.2026 — CINQ DE CES VUES SONT OUVERTES PAR LE LOT Q1, et il faut
+    // dire POURQUOI plutot que de les effacer en silence. Wilfrid, le 07.10 :
+    // « il doit avoir l acces egalement a document & scheine ».
+    //
+    // Le motif ecrit ici le 01.10 — « un ecran d ecriture de la Verwaltung, et
+    // il n y ecrit pas » — confondait VOIR et ECRIRE. La matrice tient les
+    // deux questions separees : une vue se demande a DISPO_ALLOW, un acte a
+    // darfSchreiben, et le banc q1-q4 mesure qu aucune de ces vues n a ouvert
+    // un droit d ecriture au passage. « berichte » entre avec son droit de
+    // lecture nomme, berichte_lesen, sans quoi l ecran se serait ouvert vide.
+    // « durchfuehrung » ferme le trio que le §9 du concept interdit de
+    // confondre : le prevu, le constate, le confirme.
+    //
+    // CE QUI RESTE FERME, et pour un motif qui tient toujours :
+    medizinisch: "le masque du medical s applique a lui, clause 286 ⑨",
   };
 
   for (const [vue, raison] of Object.entries(FERMEES)) {

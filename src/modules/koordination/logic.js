@@ -692,6 +692,20 @@ export function darfBerichteLesen(drole, schreibRechte = null) {
  *  Ranger ce qu'on a lu fait partie de le lire : c'est le MÊME droit, et
  *  plus une seconde liste qui divergerait de la première. */
 export function darfBerichtArchivieren(wer, schreibRechte = null) {
+  // ------------------------------------------------------------
+  //  07.10.2026 — RANGER EST UN ACTE, LIRE N'EN EST PAS UN.
+  //
+  //  Ces deux questions avaient la même réponse tant que les trois lecteurs
+  //  étaient les trois décideurs. Le lot Q1 donne `berichte_lesen` au
+  //  Qualitätsmanagement, parce que son Aufgabe 8 est le Qualitätsbericht à
+  //  la Geschäftsführung et qu'il doit voir l'écran où les rapports montent.
+  //  Archiver le rapport d'une autre Abteilung, en revanche, c'est décider
+  //  qu'il est traité — et la clause 287 est formelle : « il propose, il
+  //  n'ordonne pas ». Il lit tout, il ne range rien.
+  //
+  //  Le reste de la règle ne bouge pas d'une ligne : qui lit range, sauf lui.
+  // ------------------------------------------------------------
+  if (String(wer || "").trim() === "qm") return false;
   return darfBerichteLesen(wer, schreibRechte);
 }
 
@@ -1326,7 +1340,25 @@ export function berichtGemeldetNotifs(b, schreibRechte = null) {
   // Un lecteur qui reçoit trois rapports le même jour doit savoir, AVANT
   // d'ouvrir, lequel couvre la journée et lequel couvre la semaine.
   const p = berichtPeriode(x);
-  return berichtLeser(schreibRechte).map((r) => ({
+  // ------------------------------------------------------------
+  //  07.10.2026 — LIRE N'EST PAS ÊTRE PRÉVENU.
+  //
+  //  Le lot Q1 donne `berichte_lesen` au Qualitätsmanagement : son Aufgabe 8
+  //  est le Qualitätsbericht à la Geschäftsführung, et il doit voir l'écran
+  //  où les rapports montent. Mais les cloches de son profil sont NOMMÉES au
+  //  §13 de son concept, et « un rapport d'Abteilung remonté » n'y figure
+  //  pas. Sans cette ligne, il recevait une cloche à CHAQUE rapport de
+  //  CHAQUE Abteilung : le profil le plus chargé de faits de la maison
+  //  aurait vu sa boîte noyée, et une cloche qu'on n'attend pas est une
+  //  cloche qu'on apprend à ignorer.
+  //
+  //  Ce n'est pas un droit retiré : il voit tout sur l'écran, il le consulte
+  //  quand il prépare son rapport. C'est un AVIS qu'on ne lui envoie pas.
+  //  Le jour où Wilfrid voudra qu'il soit prévenu, une ligne suffit — et ce
+  //  sera sa décision, écrite ici avec son motif comme celle-ci.
+  // ------------------------------------------------------------
+  const empfaenger = berichtLeser(schreibRechte).filter((r) => r !== "qm");
+  return empfaenger.map((r) => ({
     id: `bericht:${x.id}:${r}`,
     an: "dispo:" + r,
     typ: "bericht_gemeldet",

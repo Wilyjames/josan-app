@@ -9,6 +9,7 @@
 //  navigateur : le geste à l écran se vérifie au navigateur, pas ici.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import process from "node:process";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";

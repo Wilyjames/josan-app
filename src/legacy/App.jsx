@@ -17144,9 +17144,11 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
             // pas : le bouton reste en place, il est seulement inerte.
             if(stand.st==="unbekannt"||stand.st==="ohne_mail")
               return(<button className="btn-ghost sm" title={kontenFehler||(stand.st==="ohne_mail"?tt("Zuerst E-Mail eintragen"):undefined)}
-                disabled onClick={()=>{}}>{tt("Einladen")}</button>);
+                disabled>{tt("Einladen")}</button>);
             if(stand.st==="einladbar")
-              return(<button className="btn-ghost sm" disabled={busyK===m.id||!!sammelLauf} onClick={()=>inviteMA(m)}>{busyK===m.id?"…":tt("Einladen")}</button>);
+              return(<button className="btn-ghost sm" disabled={busyK===m.id||!!sammelLauf}
+                title={busyK===m.id?tt("Die Einladung läuft gerade."):sammelLauf?tt("Ein Sammelversand läuft gerade — bitte abwarten."):undefined}
+                onClick={()=>inviteMA(m)}>{busyK===m.id?"…":tt("Einladen")}</button>);
             // 07.10.2026 — LE CHEMIN DE RETOUR. Un compte invité et jamais
             // confirmé n'avait que « Reset » et « Löschen » : pour renvoyer un
             // courriel perdu il fallait détruire l'accès. Le renvoi est ici,
@@ -17166,7 +17168,9 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
           ceux sans adresse — et rien tant que la liste des comptes n'a pas
           été lue, puisqu'alors on ne sait pas. Le compteur EST la liste. */}
       {(isAdmin||darfEinladen)&&<div className="wax-bar no-print" style={{marginTop:10}}>
-        <button className="btn-dark" disabled={!einladbare.length||!!sammelLauf} onClick={alleEinladen}>
+        <button className="btn-dark" disabled={!einladbare.length||!!sammelLauf}
+          title={!einladbare.length?tt("Niemand ist einladbar: alle haben einen Zugang, oder es fehlt die E-Mail."):sammelLauf?tt("Ein Sammelversand läuft gerade — bitte abwarten."):undefined}
+          onClick={alleEinladen}>
           ✉ <span>{tt("Alle einladbaren einladen (")}{einladbare.length})</span></button>
         {sammelLauf&&<span className="fns">{sammelLauf.fertig}/{sammelLauf.gesamt} · {sammelLauf.name}</span>}
         {!einladbare.length&&!kontenFehler&&konten!==null&&

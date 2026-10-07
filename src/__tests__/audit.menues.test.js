@@ -19,7 +19,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { DISPO_ALLOW, DROLE_LABEL, startAnsicht } from "../lib/roles.js";
+import { DISPO_ALLOW, DROLE_LABEL, startAnsicht, darfSchreiben } from "../lib/roles.js";
 
 const APP = readFileSync(new URL("../legacy/App.jsx", import.meta.url), "utf8");
 
@@ -125,9 +125,23 @@ describe("(d) les cloisonnements décidés tiennent", () => {
   // la Lohnbuchhaltung ne fait ni l'un ni l'autre — elle PAIE, et le constat
   // de Durchführung commande la paie. C'est une quatrième raison d'être là,
   // et le Prüfassistent l'y envoie explicitement (règle ①).
-  it("la Durchführung est réservée à ceux qui planifient, surveillent ou paient", () => {
+  // DÉCISION DU 07.10 — le Qualitätsmanagement rejoint la liste, EN LECTURE.
+  //
+  // Le §9 du concept de son profil interdit de confondre trois états : le
+  // prévu, le constaté et le confirmé. Il avait le plan et les
+  // Bestätigungen, et pas la Durchführung : deux des trois, donc la
+  // comparaison qui est sa matière même lui était impossible. Et c'est une
+  // cinquième raison d'être là, distincte des quatre autres : il ne planifie
+  // pas, ne surveille pas le chantier, ne paie pas — il COMPARE.
+  //
+  // Le domaine d'écriture `durchfuehrung`, lui, ne le nomme toujours pas :
+  // le banc q1-q4 mesure qu'aucune des six vues ouvertes ce jour-là n'a
+  // ouvert un droit d'écriture au passage.
+  it("la Durchführung est réservée à ceux qui planifient, surveillent, paient ou comparent", () => {
     const mit = PROFILE.filter((d) => (DISPO_ALLOW[d] || []).includes("durchfuehrung"));
-    expect(mit.sort()).toEqual(["chefin", "einsatzleiter", "lohn", "master", "teamleiter"]);
+    expect(mit.sort()).toEqual(["chefin", "einsatzleiter", "lohn", "master", "qm", "teamleiter"]);
+    expect(darfSchreiben("durchfuehrung", "qm", null),
+      "il compare le constaté, il ne l'écrit pas").toBe(false);
   });
 
   it("chaque profil garde le socle commun (plan + son compte)", () => {

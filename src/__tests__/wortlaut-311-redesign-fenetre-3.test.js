@@ -36,7 +36,6 @@ const w = (Rx, pile, breite, prop) => {
 };
 /** La même valeur, vide plutôt que nulle, pour les négations sur un motif. */
 const ws = (Rx, pile, breite, prop) => w(Rx, pile, breite, prop) || "";
-const durch = (Rx, pile, breite, prop) => R.durch(Rx.rechnen(pile, { breite }), prop);
 
 const BTN = [el("div", ["kf-lt-akt", "dz-leiste", "no-print"]), el("button", ["btn-ghost", "sm"])];
 // LA RACINE DE LA MAPPE PORTE SA PROPRE CLASSE, et non plus le nom nu `.sm`

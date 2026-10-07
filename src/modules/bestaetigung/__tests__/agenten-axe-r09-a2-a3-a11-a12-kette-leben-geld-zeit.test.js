@@ -37,8 +37,43 @@ import { unbestaetigteZeilen, stufeFuer } from "../rueck.js";
 import { relanceStufe, RELANCE_REGELN_STANDARD } from "../versionierung.js";
 
 const MA = "Bertil Bornemann";
-const MONTAG = new Date(2026, 9, 5);          // lundi 05.10.2026 (semaine A VENIR)
-const TAG = "05.10-11.10.26";
+// ============================================================
+//  07.10.2026 — LA SEMAINE DU BANC ETAIT FIGEE, ET ELLE A POURRI.
+//
+//  `new Date(2026, 9, 5)` portait le commentaire « semaine A VENIR ». Elle
+//  l etait le jour ou le banc fut ecrit ; le 07.10 elle est PASSEE, et la
+//  porte repond ce qu elle doit repondre : « Die Schicht ist vorbei —
+//  nachtraeglich bestaetigt nur die Einsatzleitung. » Trente et un cas rouges
+//  d un coup, sur trois fichiers, sans qu une ligne de code ait bouge.
+//
+//  Ce n est pas le code qui s est casse, c est le banc qui a vieilli. La
+//  semaine se calcule donc a partir d AUJOURD HUI, et elle reste ce que le
+//  banc exige : a venir, donc jamais passee, quel que soit le jour ou on la
+//  joue. Le prochain lundi, et jamais aujourd hui meme un lundi :
+//  `8 - (jour || 7)` vaut 7 le lundi et 1 le dimanche.
+// ============================================================
+const MONTAG = (() => {
+  const d = new Date();
+  d.setHours(0, 0, 0, 0);
+  d.setDate(d.getDate() + (8 - (d.getDay() || 7)));
+  return d;
+})();
+const JJMM = (d) => `${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}`;
+const TAG = `${JJMM(MONTAG)}-${JJMM(new Date(MONTAG.getTime() + 6 * 86400000))}.${String(MONTAG.getFullYear()).slice(2)}`;
+/** Un instant de la semaine du banc : le n-ieme jour apres le lundi, a h:m.
+ *  Les anciennes dates figees (2026-10-06) nommaient le MARDI ; elles le
+ *  nomment toujours, mais dans la semaine qui se calcule, et non dans un
+ *  octobre 2026 revolu. */
+const am = (n, h = 0, m = 0) => {
+  const d = new Date(MONTAG.getTime());
+  d.setDate(d.getDate() + n);
+  d.setHours(h, m, 0, 0);
+  return d;
+};
+const isoTag = (n) => {
+  const d = am(n);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
 
 function woche({ tage = [[1, "Kaiserslautern Hbf", "07:00-15:00", MA, ""]] } = {}) {
   const blocks = tage.map(([d, titel, uhr, wer, status]) => {
@@ -239,34 +274,34 @@ describe("R09 · A12 — la fin de Schicht, la fenetre de relance, la tardive", 
     expect(schichtEnde(e, MONTAG.toISOString()).getHours()).toBe(15);
     const nuit = { tag: 1, von: "22:00", bis: "06:00" };
     const fin = schichtEnde(nuit, MONTAG.toISOString());
-    expect(fin.getDate()).toBe(7);                 // mercredi 07.10, pas mardi
+    expect(fin.getDate()).toBe(am(2).getDate());   // le lendemain du mardi, pas le mardi
     expect(fin.getHours()).toBe(6);
   });
 
   it("le salarie repond lui-meme JUSQU'A la fin, pas apres — a la minute", () => {
     const e = { tag: 1, von: "07:00", bis: "15:00" };
-    expect(selbstAntwortErlaubt(e, MONTAG.toISOString(), new Date(2026, 9, 6, 14, 59))).toBe(true);
-    expect(selbstAntwortErlaubt(e, MONTAG.toISOString(), new Date(2026, 9, 6, 15, 0))).toBe(true);
-    expect(selbstAntwortErlaubt(e, MONTAG.toISOString(), new Date(2026, 9, 6, 15, 1))).toBe(false);
+    expect(selbstAntwortErlaubt(e, MONTAG.toISOString(), am(1, 14, 59))).toBe(true);
+    expect(selbstAntwortErlaubt(e, MONTAG.toISOString(), am(1, 15, 0))).toBe(true);
+    expect(selbstAntwortErlaubt(e, MONTAG.toISOString(), am(1, 15, 1))).toBe(false);
   });
 
   it("la porte de la SEMAINE lit la meme heure depuis le SNAPSHOT — un seul juge", () => {
-    const snap = { d: "2026-10-06", u: "07:00-15:00", b: "Kaiserslautern Hbf" };
+    const snap = { d: isoTag(1), u: "07:00-15:00", b: "Kaiserslautern Hbf" };
     expect(schichtEndeAusSnap(snap).getHours()).toBe(15);
     expect(rueckwirkendeFaellige([{ schichtKey: "b0:t1:p0", snap }],
-      new Date(2026, 9, 6, 14, 0))).toHaveLength(0);
+      am(1, 14, 0))).toHaveLength(0);
     expect(rueckwirkendeFaellige([{ schichtKey: "b0:t1:p0", snap }],
-      new Date(2026, 9, 6, 18, 0))).toHaveLength(1);
+      am(1, 18, 0))).toHaveLength(1);
   });
 
   it("le compteur du bouton et l'acte ont le MEME juge : `faellige` tombe a zero apres l'heure", async () => {
     const w = woche();
     const map = await karte(w);
-    expect(faelligeVon(w, MA, map, new Date(2026, 9, 6, 9, 0))).toHaveLength(1);
-    expect(faelligeVon(w, MA, map, new Date(2026, 9, 6, 18, 0))).toHaveLength(0);
+    expect(faelligeVon(w, MA, map, am(1, 9, 0))).toHaveLength(1);
+    expect(faelligeVon(w, MA, map, am(1, 18, 0))).toHaveLength(0);
     // …et le jour est NOMME, motif « vorbei » — le bouton ne dit plus (1) en silence.
     expect(nichtBestaetigbareTage(w, MA, map,
-      { now: new Date(2026, 9, 6, 18, 0), tagName: () => "Dienstag" }))
+      { now: am(1, 18, 0), tagName: () => "Dienstag" }))
       .toEqual([{ tag: 1, name: "Dienstag", grund: "vorbei" }]);
   });
 

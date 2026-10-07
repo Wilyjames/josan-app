@@ -136,6 +136,7 @@ export default function UnterkunftParameterEditor({
               {frei.map((n) => <option key={n} value={n}>{n}</option>)}
             </select>
             <button type="button" className="btn" disabled={!neuName}
+              title={!neuName ? tt("Zuerst eine Person in der Liste wählen.") : undefined}
               data-anker="unterkunft-parameter-editor.nie.hinzufuegen"
               onClick={() => { setze("nieKandidat", [...form.nieKandidat, neuName]); setNeuName(""); }}>
               {tt("Ausschließen")}</button>

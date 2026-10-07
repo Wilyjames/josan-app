@@ -50,7 +50,39 @@ import { unbestaetigteZeilen } from "../rueck.js";
 
 const MA = "Bertil Bornemann";
 const EL = "Frau Sandra Keller";           // l'Einsatzplanner, nommement (l.167)
-const MONTAG = new Date(2026, 9, 5);       // lundi 05.10.2026 — une semaine A VENIR :
+// ============================================================
+//  07.10.2026 — LA SEMAINE DU BANC ÉTAIT FIGÉE, ET ELLE A POURRI.
+//
+//  `new Date(2026, 9, 5)` portait le commentaire « une semaine A VENIR ».
+//  Elle l'était le jour où le banc fut écrit ; le 07.10 elle est PASSÉE, et
+//  la porte répond ce qu'elle doit répondre : « Die Schicht ist vorbei —
+//  nachträglich bestätigt nur die Einsatzleitung. » Trente et un cas rouges
+//  d'un coup, sur trois fichiers, sans qu'une ligne de code ait bougé.
+//
+//  Ce n'est pas le code qui s'est cassé, c'est le banc qui a vieilli. Une
+//  date écrite en dur dans un fixture est une bombe à retardement dont la
+//  mèche est le calendrier. La semaine se calcule donc à partir d'AUJOURD'HUI,
+//  et elle reste ce que le banc exige : à venir, donc jamais passée, quel que
+//  soit le jour où on la joue.
+//
+//  Le prochain lundi, et jamais aujourd'hui même si l'on joue un lundi :
+//  `8 - (jour || 7)` vaut 7 le lundi, 1 le dimanche, et la semaine entière
+//  reste devant nous.
+// ============================================================
+const MONTAG = (() => {
+  const d = new Date();
+  d.setHours(0, 0, 0, 0);
+  d.setDate(d.getDate() + (8 - (d.getDay() || 7)));
+  return d;
+})();
+const JJMM = (d) => `${String(d.getDate()).padStart(2, "0")}.${String(d.getMonth() + 1).padStart(2, "0")}`;
+const WOCHE_TAG = `${JJMM(MONTAG)}-${JJMM(new Date(MONTAG.getTime() + 6 * 86400000))}.${String(MONTAG.getFullYear()).slice(2)}`;
+/** Le jour ISO du n-ieme jour apres le lundi de la semaine du banc. */
+const isoTag = (n) => {
+  const d = new Date(MONTAG.getTime());
+  d.setDate(d.getDate() + n);
+  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+};
 // le salarie a encore le droit de repondre lui-meme (verrou retroactif du §3.4).
 
 /** Une semaine reelle : un jour, un homme, une Schicht 07:00-15:00. */
@@ -64,7 +96,7 @@ function woche({ tage = [[1, "Kaiserslautern Hbf", "07:00-15:00", MA]] } = {}) {
     b.pers.push(row);
     return b;
   });
-  return { tag: "05.10-11.10.26", monday: MONTAG.toISOString(), blocks };
+  return { tag: WOCHE_TAG, monday: MONTAG.toISOString(), blocks };
 }
 const einsaetze = (w) => weekEinsaetze(w);
 const statusMap = async (w) => {
@@ -227,7 +259,7 @@ describe("R09 · A15 — 133, 134 et la l.167, clause par clause", () => {
     const w = woche();
     const e = einsaetze(w)[0];
     await wocheBestaetigen({ week: w, name: MA,
-      faellige: [{ schichtKey: sKey(e), snap: { d: "2026-10-06", u: "07:00-15:00", b: "Kaiserslautern Hbf" } }] });
+      faellige: [{ schichtKey: sKey(e), snap: { d: isoTag(1), u: "07:00-15:00", b: "Kaiserslautern Hbf" } }] });
     const conf2 = await sGet(CONF2_KEY, {});
     const eintrag = conf2[wKey(w.tag, MA)];
     expect(eintrag.gedeckt.am).toBeTruthy();

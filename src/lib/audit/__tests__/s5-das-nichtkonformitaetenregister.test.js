@@ -210,7 +210,7 @@ describe("CHAÎNE · la saisie, d'où qu'elle vienne", () => {
     // 01.10.2026 · QM2 — le Qualitätsmanagement entre dans la liste, et celle
     // qui a saisi n'est toujours pas prévenue de son propre geste.
     expect(glocken.map((g) => g.an).sort(), "pas chez celle qui a saisi")
-      .toEqual(["dispo:qm", "dispo:teamleiter"]);
+      .toEqual(["dispo:einsatzleiter", "dispo:qm", "dispo:teamleiter"]);
   });
 
   it("les sept origines de la lettre sont acceptées, et une huitième est refusée en nommant son motif", async () => {
@@ -435,7 +435,14 @@ describe("CHAÎNE · les six étapes, et la clôture qui se refuse", () => {
   //  ajoutera un mot qui n'est pas un profil, ce point rougira — ce que la
   //  version d'avant ne faisait que pour un seul mot, choisi d'avance.
   it("chaque destinataire de la cloche est un profil que la matrice connaît", () => {
-    expect(NK_MELDEN_AN).toEqual(["teamleiter", "chefin", "qm"]);
+    // 07.10.2026 · lot Q4 — L EINSATZLEITUNG ENTRE, et c est l ordre de
+    // Wilfrid du jour : « Les abweichungen doivent etre egalement envoyer au
+    // Einsatzlleiter...il les recoit et les bearbeiten sous le controle du
+    // Qualitätsmanager. » Elle est desormais celle qui TRAITE, par le domaine
+    // nichtkonformitaet_massnahme : une cloche qui ne l atteindrait pas lui
+    // demanderait de deviner qu un ecart l attend. Le mecanisme ne change pas
+    // d un mot, un destinataire de plus dans la meme liste.
+    expect(NK_MELDEN_AN).toEqual(["teamleiter", "chefin", "qm", "einsatzleiter"]);
     for (const an of NK_MELDEN_AN) {
       expect(istProfil(an), `« ${an} » n'est pas un profil de la matrice`).toBe(true);
       expect(Object.keys(DISPO_ALLOW), `« ${an} » n'a aucune vue`).toContain(an);
@@ -468,7 +475,7 @@ describe("CHAÎNE · entre la correction et la vérification, quelqu un est pré
     // attend une vérification d'efficacité est sa matière même. Celle qui a
     // déclaré la correction n'est toujours pas prévenue de son propre geste.
     expect([...glocken.map((g) => g.an)].sort(), "pas chez celle qui a déclaré")
-      .toEqual(["dispo:qm", "dispo:teamleiter"]);
+      .toEqual(["dispo:einsatzleiter", "dispo:qm", "dispo:teamleiter"]);
     expect(glocken[0].text).toMatch(/Wirksamkeit noch nicht geprüft/);
   });
 
@@ -488,7 +495,7 @@ describe("CHAÎNE · entre la correction et la vérification, quelqu un est pré
     const an = glocken.map((g) => g.an).sort();
     expect(an, "un destinataire prévenu deux fois").toEqual([...new Set(an)]);
     expect(an, "la liste des destinataires n'est plus celle de la matrice")
-      .toEqual(["dispo:qm", "dispo:teamleiter"]);
+      .toEqual(["dispo:einsatzleiter", "dispo:qm", "dispo:teamleiter"]);
     expect(glocken.map((g) => g.id).sort(), "deux cloches partagent un identifiant")
       .toEqual([...new Set(glocken.map((g) => g.id))].sort());
   });
