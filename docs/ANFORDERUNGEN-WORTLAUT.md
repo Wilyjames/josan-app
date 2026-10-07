@@ -8406,9 +8406,20 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    programmer) ; ⑤ une porte qui refuse sans lever compte comme refus, jamais
    comme « durch » (correctif à programmer).]
 
+« Rien dans l app ne doit etre long a caise des donnés .il doit avoir un systeme de taille fixe et un systeme de scroll pour eviter les taille indefinie » (08.10.2026, Wilfrid, CEO, à 0 h 41, dans la fenêtre de coordination, avec une capture du téléphone en production : écran « Material », KW 42 · 12.10-18.10.26, une carte par matériel (FA, Erdungsgarnituren, Sh2 Scheiben, Einweisung SAS mit LN…) avec « geplant N · nicht im Lagerbestand angelegt », la liste jusqu'en bas de l'écran, barre du bas Material · Wochenplan · Mehr)
+
+[→ (457) RIEN DANS L'APP N'EST LONG À CAUSE DES DONNÉES : UN SYSTÈME DE TAILLE
+   FIXE ET UN SYSTÈME DE DÉFILEMENT ÉVITENT TOUTE TAILLE INDÉFINIE. Reçu le
+   08.10.2026, réaffirmation de la clause 442 sur capture : l'écran Material
+   (la liste des matériels de la semaine, côté Dispo comme côté Mitarbeiter)
+   entre dans l'inventaire du défilement ; chaque liste de cartes a sa borne
+   en hauteur d'écran, son en-tête fixe et son défilement intérieur, au
+   téléphone comme au bureau. Les cartes elles-mêmes s'allègent (une ligne
+   par matériel, le détail au dépli), dans le cadre des clauses 443 et 453.]
+
 « La fonction vocale de josan assisgant ne fonctionne pas..ca doit etre corriger » (08.10.2026, Wilfrid, CEO, à 0 h 35, dans la fenêtre du Qualitätsmanagements)
 
-[→ (457) LA FONCTION VOCALE DU JOSAN-ASSISTENT NE FONCTIONNE PAS ET DOIT ÊTRE
+[→ (458) LA FONCTION VOCALE DU JOSAN-ASSISTENT NE FONCTIONNE PAS ET DOIT ÊTRE
    CORRIGÉE. Reçu le 08.10.2026. Premier relevé fait dans la source, sans
    appareil : le module `src/modules/assistent/stimme.js` est sain et il est
    BRANCHÉ (AssistentFrage.jsx appelle `vorlesen`, `diktieren`,
@@ -8425,7 +8436,7 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
 
 « C trop moche ca » (08.10.2026, Wilfrid, CEO, à 0 h 37, avec une capture du téléphone en production : le choix de stratégie du Planungsassistent rendu par la liste NATIVE d'Android, grand panneau gris, boutons radio du système, par-dessus le Wochenplan)
 
-[→ (458) LES LISTES DE CHOIX NATIVES NE PARAISSENT PLUS DANS L'APP : UNE
+[→ (459) LES LISTES DE CHOIX NATIVES NE PARAISSENT PLUS DANS L'APP : UNE
    FEUILLE DE LA MAISON LES REMPLACE. Reçu le 08.10.2026, dans la suite des
    clauses 443 et 453. Ce que la capture montre : les six stratégies du
    Planungsassistent (Ausgewogen, Zuerst wer sich gemeldet hat, Zuerst die
@@ -8438,9 +8449,9 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
 
 « Ameliore la gestion des anforderung de lapp egalement..appareil foto , micro etc..la gestion des autorisation pour le meilleurs fonctionement » (08.10.2026, Wilfrid, CEO, à 0 h 39)
 
-[→ (459) LA GESTION DES AUTORISATIONS DE L'APPAREIL EST REPRISE : APPAREIL
+[→ (460) LA GESTION DES AUTORISATIONS DE L'APPAREIL EST REPRISE : APPAREIL
    PHOTO, MICRO ET LES AUTRES, POUR LE MEILLEUR FONCTIONNEMENT. Reçu le
-   08.10.2026, en lien avec la clause 457. Ce qu'il faut : une porte unique
+   08.10.2026, en lien avec la clause 458. Ce qu'il faut : une porte unique
    qui demande une permission au moment où elle sert et jamais au démarrage,
    qui dit à quoi elle sert avant de la demander, qui distingue les trois
    états (accordée, refusée, pas encore demandée) sans jamais prendre un
@@ -8451,6 +8462,6 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
 
 « Les agents doivent programmer tt ca » (08.10.2026, Wilfrid, CEO, à 0 h 40, juste après)
 
-[→ (460) LES CLAUSES 457, 458 ET 459 SONT PROGRAMMÉES PAR DES AGENTS. Reçu le
+[→ (461) LES CLAUSES 458, 459 ET 460 SONT PROGRAMMÉES PAR DES AGENTS. Reçu le
    08.10.2026, rappel de la clause 438. La fenêtre qui reçoit une de ces
    paroles l'inscrit et la confie, elle ne la garde pas pour elle.]
