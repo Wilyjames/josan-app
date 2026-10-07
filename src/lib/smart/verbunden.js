@@ -53,6 +53,12 @@ import { betrifftPerson, betrifftSchicht } from "../kompass.js";
 import { fileGelesen } from "../../modules/koordination/sichten.js";
 import { maPlanbar } from "../../modules/verwaltung/logic.js";
 import { nkFuerProbe } from "../audit/nichtkonformitaeten.js";
+import { lnWarteschlange, dossierMeta } from "../../modules/ln/dossier.js";
+import { wochenStatus } from "../../modules/bestaetigung/logic.js";
+import { lohnZeilenAus, lohnAnomalien } from "../../modules/lohn/pruefassistent.js";
+import { wasFehlt, idTeile } from "../../modules/zeitbefund/logic.js";
+import { belegungAm } from "../../modules/unterkunft/logic.js";
+import { fahrzeugFuerMitarbeiterAm } from "../../modules/fuhrpark/logic.js";
 
 const txt = (v) => clean(v == null ? "" : String(v));
 
@@ -205,6 +211,64 @@ function maengelDerBaustelle(welt, name) {
   return gruppe("Mängel & Maßnahmen", "radar", eintraege);
 }
 
+// ------------------------------------------------------------
+//  LES LEISTUNGSNACHWEISE — `lnWarteschlange`, la file que l'écran LN montre.
+//
+//  Elle rend un DOSSIER par Kasten (`lnDossier`), avec son `titel` (le
+//  chantier), son `weekTag`, son `status` et son `empfaenger` — la personne à
+//  qui le nachweis est demandé, choisie par `empfaengerDesDossiers` : le Sakra
+//  de l'équipe, ou le premier si aucun n'est nommé. On ne refait pas ce choix
+//  ici ; on lit `empfaenger.name`.
+//
+//  `dossierMeta` donne le mot de l'état — y compris pour un état INCONNU, où
+//  elle dit « il n'en est rien conclu » plutôt que de le ranger ailleurs. On
+//  reprend son `label` tel quel : un second libellé divergerait de l'écran LN.
+//
+//  CE QUI N'EST PAS « OUVERT » : ce que `zaehltAlsErledigt` marque comme clos.
+//  C'est la file elle-même qui en décide, pas une liste écrite ici.
+// ------------------------------------------------------------
+function lnDossiers(welt) {
+  if (!hat(welt, "weeks") || !hat(welt, "lnState")) return null;
+  return lnWarteschlange(welt.weeks, welt.lnState,
+    welt.stammdaten ? { stammdaten: welt.stammdaten } : {});
+}
+
+function lnEintraege(dossiers) {
+  const jeStatus = new Map();
+  for (const d of dossiers) {
+    const meta = dossierMeta(d && d.status);
+    if (meta.zaehltAlsErledigt) continue;      // clos : ce n'est plus « ouvert »
+    const wort = txt(meta.label) || "Unbekannter Status";
+    jeStatus.set(wort, (jeStatus.get(wort) || 0) + 1);
+  }
+  return [...jeStatus.entries()].sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([label, n]) => eintrag("Leistungsnachweise in diesem Zustand", {
+      namen: [label], zahl: n, ziel: { view: "ln", anker: "ln.warteschlange" },
+    }));
+}
+
+function lnDerPerson(welt, name) {
+  const alle = lnDossiers(welt);
+  if (alle == null) return ungelesen("Offene Leistungsnachweise", "kette", "quelle_fehlt");
+  const meine = alle.filter((d) => d && d.empfaenger && gleicherName(d.empfaenger.name, name));
+  return gruppe("Offene Leistungsnachweise", "kette", lnEintraege(meine));
+}
+
+function lnDerBaustelle(welt, name) {
+  const alle = lnDossiers(welt);
+  if (alle == null) return ungelesen("Leistungsnachweise je KW", "kette", "quelle_fehlt");
+  const dort = alle.filter((d) => txt(d && d.titel).toLowerCase() === txt(name).toLowerCase());
+  // Par KW, comme le demande le §2.4 : « ses LN par KW et leur état ».
+  const eintraege = dort
+    .filter((d) => !dossierMeta(d && d.status).zaehltAlsErledigt)
+    .sort((a, b) => txt(a.weekTag).localeCompare(txt(b.weekTag)))
+    .map((d) => eintrag("Leistungsnachweis dieser Woche", {
+      namen: [txt(d.weekTag), txt(dossierMeta(d.status).label)].filter(Boolean),
+      ziel: { view: "ln", anker: "ln.warteschlange" },
+    }));
+  return gruppe("Leistungsnachweise je KW", "kette", eintraege);
+}
+
 function personenDerBaustelle(welt, name) {
   if (!hat(welt, "weeks")) return ungelesen("Personen", "zwilling", "quelle_fehlt");
   const dort = alleEinsaetze(welt.weeks)
@@ -232,13 +296,159 @@ function schichtenDerBaustelle(welt, name) {
   return gruppe("Schichten", "zwilling", eintraege);
 }
 
+/** Les Einsätze d'une Schicht, par son `sid` ou par l'identifiant du plan. */
+const einsaetzeDerSchicht = (welt, sid) => alleEinsaetze(welt.weeks)
+  .filter((e) => txt(e.sid) === txt(sid) || txt(e.id) === txt(sid));
+
 function personenDerSchicht(welt, sid) {
   if (!hat(welt, "weeks")) return ungelesen("Personen", "zwilling", "quelle_fehlt");
-  const treffer = alleEinsaetze(welt.weeks).filter((e) => txt(e.sid) === txt(sid) || txt(e.id) === txt(sid));
-  const namen = [...new Set(treffer.map((e) => txt(e.name)).filter(Boolean))];
+  const namen = [...new Set(einsaetzeDerSchicht(welt, sid).map((e) => txt(e.name)).filter(Boolean))];
   return gruppe("Personen", "zwilling", namen.length
     ? [eintrag("Eingeplante Personen", { namen, zahl: namen.length, ziel: { view: "plan", anker: "wochenplan.gitter" } })]
     : []);
+}
+
+// ------------------------------------------------------------
+//  LA BESTÄTIGUNG D'UNE SCHICHT — `wochenStatus`, le tri-état de la maison.
+//
+//  Elle rend une carte `e.id → { st }`, avec exactement la même lecture de
+//  `conf` et `conf2` que les écrans de confirmation. On ne juge rien ici : on
+//  lit son `st`.
+//
+//  ET LE NOM EST CELUI DE « ABGERECHNET ALS » (clause 376, Wortlaut 376 :
+//  « c est le nom de abgerechnet als qui va au chantier »). `weekEinsaetze`
+//  pose déjà `e.name` à la personne EFFECTIVE via `effektiveZelle` ; on le lit
+//  tel quel. Reconstruire la règle ici donnerait un troisième juge du même nom,
+//  et c'est exactement ce que la clause interdit.
+// ------------------------------------------------------------
+function bestaetigungDerSchicht(welt, sid) {
+  if (!hat(welt, "weeks")) return ungelesen("Bestätigung", "kette", "quelle_fehlt");
+  // `conf` et `conf2` sont les deux magasins du tri-état. Sans eux,
+  // `wochenStatus` répondrait « offen » pour tout le monde — un verdict
+  // fabriqué, pas une lecture. On exige donc qu'ils soient dans le monde.
+  if (!hat(welt, "conf2")) return ungelesen("Bestätigung", "kette", "quelle_fehlt");
+  const eintraege = [];
+  for (const w of welt.weeks || []) {
+    if (!w) continue;
+    const karte = wochenStatus(w, welt.conf || {}, welt.conf2);
+    for (const e of weekEinsaetze(w)) {
+      if (txt(e.sid) !== txt(sid) && txt(e.id) !== txt(sid)) continue;
+      const st = (karte.get(e.id) || {}).st || "offen";
+      eintraege.push(eintrag("Antwort des Mitarbeiters", {
+        namen: [txt(e.name), st].filter(Boolean),
+        ziel: { view: "unbest", anker: "bestaetigung.board" },
+      }));
+    }
+  }
+  return gruppe("Bestätigung", "kette", eintraege);
+}
+
+// ------------------------------------------------------------
+//  LE LOHN DU MOIS ET SES ÉCARTS — `lohnAnomalien`, le Prüfassistent.
+//
+//  Ses anomalies portent `{ maId, name, typ, schwere, text, ziel }`, et leur
+//  `text` contient des NOMBRES (« 3 Schichten ohne Bestätigung »). On ne le
+//  reprend donc PAS comme clé : la clé est le `typ`, qui est court et stable,
+//  et le texte complet voyage dans `namen` — c'est précisément la règle
+//  « une phrase qui porte un nombre n'est pas une clé ».
+//
+//  Les LIGNES viennent de l'écran : `lohnZeilenAus` demande le résultat d'un
+//  calcul de paie (`res`), les avances et les retenues carburant, que seul
+//  l'écran du Lohn possède. On les lit du monde, on ne les refabrique pas.
+// ------------------------------------------------------------
+function lohnDerPerson(welt, name) {
+  if (!hat(welt, "lohnRes")) return ungelesen("Lohn des Monats", "radar", "quelle_fehlt");
+  const zeilen = lohnZeilenAus({
+    res: welt.lohnRes,
+    vorschuesse: welt.vorschuesse || [],
+    kraftstoff: welt.kraftstoffAbzuege || [],
+    statusMap: welt.statusMap || null,
+    sd: welt.stammdaten || null,
+  });
+  const meine = zeilen.filter((z) => gleicherName(z.name, name));
+  const anomalien = lohnAnomalien(meine, welt.lohnRegeln || null, welt.jetzt || null)
+    .filter((a) => gleicherName(a.name, name));
+  const eintraege = anomalien.map((a) => eintrag(txt(a.typ) || "Abweichung", {
+    namen: [txt(a.text)].filter(Boolean),
+    ziel: { view: "lohn", anker: "lohn.pruefassistent" },
+  }));
+  if (!eintraege.length && meine.length) {
+    eintraege.push(eintrag("Keine Abweichung im Lohn",
+      { ziel: { view: "lohn", anker: "lohn.pruefassistent" } }));
+  }
+  return gruppe("Lohn des Monats", "radar", eintraege);
+}
+
+// ------------------------------------------------------------
+//  LES IST-ZEITEN — `wasFehlt`, le juge du Zeitbefund (clause 226).
+//
+//  Le magasin est une CARTE `id → befund`, dont la clé porte la personne
+//  (`zeitbefundId`, relue par `idTeile`). On ne redécoupe pas la clé à la
+//  main : `idTeile` existe pour ça, « et pour ne pas se tromper sur le `|`
+//  d'un nom qui en contiendrait un ».
+// ------------------------------------------------------------
+function istZeitenVon(welt, trifft) {
+  if (!hat(welt, "zeitbefunde")) return ungelesen("Ist-Zeiten", "zwilling", "quelle_fehlt");
+  const jeManko = new Map();
+  for (const [id, zb] of Object.entries(welt.zeitbefunde || {})) {
+    const teile = idTeile(id);
+    if (!teile || !trifft(teile, zb)) continue;
+    for (const m of wasFehlt(zb)) jeManko.set(m, (jeManko.get(m) || 0) + 1);
+  }
+  const eintraege = [...jeManko.entries()].sort((a, b) => a[0].localeCompare(b[0]))
+    .map(([manko, n]) => eintrag("Zeitbefund unvollständig", {
+      namen: [manko], zahl: n, ziel: { view: "plan", anker: "wochenplan.gitter" },
+    }));
+  return gruppe("Ist-Zeiten", "zwilling", eintraege);
+}
+
+// ------------------------------------------------------------
+//  LE LOGEMENT ET LE VÉHICULE — deux lecteurs maison, à une DATE.
+//
+//  `belegungAm(u, datum)` et `fahrzeugFuerMitarbeiterAm(zuordnungen, maId,
+//  datum)` répondent tous deux « à ce jour-là », jamais « en général ». La
+//  date vient donc du monde (`jetzt`) : la deviner ici rendrait le volet
+//  dépendant de l'heure à laquelle on le regarde, et deux lectures du même
+//  dossier diraient deux choses.
+// ------------------------------------------------------------
+function unterkunftDerPerson(welt, name) {
+  if (!hat(welt, "unterkuenfte") || !hat(welt, "jetzt")) {
+    return ungelesen("Unterkunft", "zwilling", "quelle_fehlt");
+  }
+  const tag = txt(welt.jetzt).slice(0, 10);
+  const eintraege = [];
+  for (const u of welt.unterkuenfte || []) {
+    for (const b of belegungAm(u, tag)) {
+      if (!gleicherName(b && b.name, name)) continue;
+      eintraege.push(eintrag("Untergebracht", {
+        namen: [txt(u && (u.name || u.titel || u.id)), txt(b && b.bett)].filter(Boolean),
+        ziel: { view: "unterkunft", anker: "unterkunft.haeuser" },
+      }));
+    }
+  }
+  return gruppe("Unterkunft", "zwilling", eintraege);
+}
+
+function fahrzeugDerPerson(welt, name) {
+  if (!hat(welt, "fzZuordnungen") || !hat(welt, "stammdaten") || !hat(welt, "jetzt")) {
+    return ungelesen("Fahrzeug", "zwilling", "quelle_fehlt");
+  }
+  // `fahrzeugFuerMitarbeiterAm` juge par IDENTIFIANT, pas par nom : on passe
+  // donc par la fiche. Sans fiche, on ne devine pas — le groupe reste lu, et
+  // simplement vide pour cet homme.
+  const ma = ((welt.stammdaten && welt.stammdaten.mitarbeiter) || [])
+    .find((m) => m && gleicherName(m.name, name));
+  const id = ma && ma.id
+    ? fahrzeugFuerMitarbeiterAm(welt.fzZuordnungen, ma.id, txt(welt.jetzt).slice(0, 10))
+    : null;
+  const fz = id ? (welt.fahrzeuge || []).find((f) => f && f.id === id) : null;
+  const eintraege = id
+    ? [eintrag("Fahrzeug zugeordnet", {
+      namen: [txt(fz && (fz.kennzeichen || fz.name)) || txt(id)],
+      ziel: { view: "fzzuord", anker: "fuhrpark.zuordnung" },
+    })]
+    : [];
+  return gruppe("Fahrzeug", "zwilling", eintraege);
 }
 
 // ------------------------------------------------------------
@@ -252,10 +462,6 @@ function personenDerSchicht(welt, sid) {
 // ------------------------------------------------------------
 const NOCH_NICHT = Object.freeze({
   person: [
-    ["Offene Leistungsnachweise", "kette"],
-    ["Lohn des Monats", "radar"],
-    ["Fahrzeug", "zwilling"],
-    ["Unterkunft", "zwilling"],
     ["Fahrgemeinschaft", "zwilling"],
     ["Unterweisungen", "radar"],
     ["Anträge", "kette"],
@@ -265,18 +471,15 @@ const NOCH_NICHT = Object.freeze({
     ["Auftrag & Machbarkeit", "vorschau"],
     ["Material", "zwilling"],
     ["Unterkünfte", "zwilling"],
-    ["Leistungsnachweise je KW", "kette"],
     ["Marge", "radar"],
     ["Lektionen", "erfahrung"],
     ["Audit-Probe", "radar"],
   ],
   schicht: [
-    ["Bestätigung", "kette"],
     ["Ruhezeit", "radar"],
     ["Material", "zwilling"],
     ["Unterkunft & Fahrt", "zwilling"],
     ["Leistungsnachweis", "kette"],
-    ["Ist-Zeiten", "zwilling"],
   ],
 });
 
@@ -305,6 +508,11 @@ export function verbundenFuer(objekt, welt, { profil = null } = {}) {
     return { objekt: { art, name }, gruppen: [
       schichtenDerPerson(welt, name),
       unterlagenDerPerson(welt, name),
+      lnDerPerson(welt, name),
+      lohnDerPerson(welt, name),
+      istZeitenVon(welt, (teile) => gleicherName(teile.person, name)),
+      unterkunftDerPerson(welt, name),
+      fahrzeugDerPerson(welt, name),
       aufgabenZu(welt, profil, (e) => betrifftPerson(e, name)),
       ...nochNicht("person"),
     ] };
@@ -314,6 +522,7 @@ export function verbundenFuer(objekt, welt, { profil = null } = {}) {
     return { objekt: { art, name }, gruppen: [
       schichtenDerBaustelle(welt, name),
       personenDerBaustelle(welt, name),
+      lnDerBaustelle(welt, name),
       maengelDerBaustelle(welt, name),
       aufgabenZu(welt, profil, (e) => betrifftSchicht(e, { baustelle: name })),
       ...nochNicht("baustelle"),
@@ -323,6 +532,8 @@ export function verbundenFuer(objekt, welt, { profil = null } = {}) {
   if (art === "schicht" && sid) {
     return { objekt: { art, sid }, gruppen: [
       personenDerSchicht(welt, sid),
+      bestaetigungDerSchicht(welt, sid),
+      istZeitenVon(welt, (teile) => txt(teile.sid) === txt(sid)),
       aufgabenZu(welt, profil, (e) => betrifftSchicht(e, { sid })),
       ...nochNicht("schicht"),
     ] };

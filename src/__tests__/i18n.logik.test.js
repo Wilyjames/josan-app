@@ -103,12 +103,43 @@ const istAnkerRegister = (f) => REGISTRE_DATEIEN.some((n) => String(f).endsWith(
 // ce banc ; la mission qui posera cet écran posera leurs traductions.
 const DB_BRIEF_DATEIEN = [path.join("audit", "db-anforderungen.js")];
 const istDbBrief = (f) => DB_BRIEF_DATEIEN.some((n) => String(f).endsWith(n));
+
+// LA PIÈCE QUE NOUS ADRESSONS À UN AUDITEUR — 07.10.2026, K3, concept DB R16.
+//
+// `lib/dokument/nachweisPaketDokument.js` compose le PDF du Nachweis-Paket.
+// Ses neuf titres de section (« Stückliste », « Erklärte Lücken », « Gelesener
+// Umfang », « Was dieses Paket belegt »…) encadrent des phrases qui viennent
+// du MANIFESTE — `PAKET_LUECKEN` et `PAKET_AUSSAGE` de `nachweisPaket.js` — et
+// celles-là sont allemandes et FIXES parce qu'elles sont le texte juridique du
+// paquet : « Prüfsumme weicht vom Stand bei Ablage ab » ou « Die inhaltliche
+// Richtigkeit eines Dokuments » ne se traduisent pas sans changer ce que la
+// pièce affirme.
+//
+// POURQUOI TRADUIRE LES TITRES SERAIT PIRE QUE DE NE PAS LES TRADUIRE : on
+// obtiendrait un document à DEUX langues — des en-têtes français au-dessus de
+// phrases allemandes — dont aucune ne ferait foi. C'est le pendant exact de
+// `db-anforderungen.js` ci-dessus, dans l'autre sens : là, l'auditeur relit SA
+// phrase ; ici, il relit la NÔTRE, et elle doit être d'une seule venue.
+//
+// ÉTROITE, comme les trois autres : UN fichier, qui ne porte que la
+// composition de cette pièce. Tout ce que la maison dit À L'ÉCRAN du paquet —
+// le libellé du bouton, le compte des lacunes, le message d'échec — vit dans
+// `AkteAnsicht.jsx`, passe par `tt()`, et reste sous les deux bancs.
+//
+// SA CONDITION DE SORTIE EST ÉCRITE : le jour où le Nachweis-Paket devra
+// sortir dans la langue de son destinataire, ce n'est pas cette exclusion
+// qu'il faudra lever d'abord, mais le MANIFESTE qu'il faudra rendre
+// traduisible — une clé et des paramètres au lieu d'une phrase. Ce
+// chantier-là emportera ce fichier avec lui.
+const PAKET_DATEIEN = [path.join("dokument", "nachweisPaketDokument.js")];
+const istNachweisPaket = (f) => PAKET_DATEIEN.some((n) => String(f).endsWith(n));
+
 function fichiersLogique(dir) {
   return fs.readdirSync(dir, { withFileTypes: true }).flatMap((e) => {
     const f = path.join(dir, e.name);
     if (e.isDirectory()) return e.name === "__tests__" ? [] : fichiersLogique(f);
     return e.name.endsWith(".js") && !ECRITURE.test(f) && !istSaatWerkzeug(f) && !istFremderVordruck(f)
-      && !istAnkerRegister(f) && !istDbBrief(f) ? [f] : [];
+      && !istAnkerRegister(f) && !istDbBrief(f) && !istNachweisPaket(f) ? [f] : [];
   });
 }
 
