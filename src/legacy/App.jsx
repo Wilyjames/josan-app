@@ -206,6 +206,9 @@ import MaSearch from "../components/MaSearch.jsx";
 import { JosanBand, JosanKnopf, Lage as LageSchirm, LageMitarbeiter, KatalogSchirm, WoerterbuchSchirm, geraeteSpeicher as smartSpeicher } from "../modules/smart/index.js";
 import { beifahrerFuer, josanZahl } from "../lib/smart/beifahrer.js";
 import { lageFuer } from "../lib/smart/lage.js";
+// 07.10.2026 · SMART v2, lot F (fenêtre WhatsApp) — la page du dossier de décision.
+import { dossierFuer } from "../lib/smart/dossier.js";
+import DossierSchirm from "../modules/smart/components/DossierSchirm.jsx";
 import { DIMENSIONEN } from "../lib/smart/dimensionen.js";
 import { lageMitarbeiter } from "../lib/smart/lageMitarbeiter.js";
 import { auftraegeLesen as smartAuftraegeLesen, auftragSetzen as smartAuftragSetzen, STAND as SMART_AUFTRAG_STAND } from "../lib/assistent/auftraege.js";
@@ -4217,6 +4220,7 @@ function Dispo(props){
     ...matMenue,
     ...fzVorschau,
     ...matVorschau,
+    ...(lohnVorschau||{}),
     kraftstoffOffen:kraftstoffOffenZahl(anfragenMenue),
     belegeFehlen:belegeFehlenZahl(anfragenMenue),
     unterkunftFehlt:unterkunftFehltListe({week,einsaetze:week?weekEinsaetze(week):null,
@@ -4229,7 +4233,7 @@ function Dispo(props){
     fahrtNachPlanaenderung:fahrtNachPlanaenderungListe({week,einsaetze:week?weekEinsaetze(week):null,
       fahrgemeinschaften:fgMenueQ.isSuccess&&Array.isArray(fgMenueQ.data)?fgMenueQ.data:null}),
   }),[week,ub.laedt,ub.badge,lnOffen,props.lohnAbrechnungUngesehen,props.lohnIstAbweichung,antraege,
-    anfragenMenue,ukMenueQ.isSuccess,ukMenueQ.data,fgMenueQ.isSuccess,fgMenueQ.data,data.stammdaten,lnMenue,nkMenue,matMenue,fzVorschau,matVorschau]);
+    anfragenMenue,ukMenueQ.isSuccess,ukMenueQ.data,fgMenueQ.isSuccess,fgMenueQ.data,data.stammdaten,lnMenue,nkMenue,matMenue,fzVorschau,matVorschau,lohnVorschau]);
   const fileZaehler=useMemo(()=>zaehlerFuerMenue(drole,menueWelt),[drole,menueWelt]);
   const fileUnvollstaendig=useMemo(()=>zaehlerUnvollstaendig(drole,menueWelt),[drole,menueWelt]);
   // Les badges d'avant, sous forme de table : la file a le dernier mot là où
@@ -4308,6 +4312,14 @@ function Dispo(props){
   // 07.10.2026 · SMART v2, lot C — une phrase du catalogue devient la question de
   // l'assistant : un jeton de temps force le remontage avec son texte de départ.
   const[assistentStart,setAssistentStart]=useState({text:"",t:0});
+  // 07.10.2026 · SMART v2, lot F (concept V2 §8) — le dossier de décision ouvert
+  // depuis « Warum ? » : l'identifiant de la tâche de la file, ou null.
+  const[smartDossier,setSmartDossier]=useState(null);
+  // 07.10.2026 · SMART v2, lot J (fenêtre Reprise, lohn-vorschau-file) — la
+  // Vorschau du Lohn : l'écran du Lohn remonte { monatNichtAbschliessbar } quand
+  // il a lu sa Prüfung ; tant qu'il n'a pas été ouvert, la clé reste absente et
+  // la règle dit « nicht gelesen ». La coque ne recalcule pas la Prüfung.
+  const[lohnVorschau,setLohnVorschau]=useState(null);
   // 07.10.2026 · SMART v2, lot H (clause 384 réponse 9, clause 392) — le Wörterbuch
   // de la maison : magasin « state:woerterbuch », porte SQL posée par la
   // migration 20261007050000 (seul l'Administrator écrit, tous lisent).
@@ -4936,7 +4948,19 @@ function Dispo(props){
       <JosanBand beifahrer={beifahrerFuer(drole,view,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebe,erlaubt:allow})}
         onGehZu={(a)=>go(a.view,a.anker?{anker:a.anker}:undefined)}
         onSpaeter={(satz)=>{smartSpaeter(smartSpeicher(),{aufgabe:satz,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});setSmartAufschubTick(t=>t+1);}}
-        onLage={()=>go("lage")}/>
+        onLage={()=>go("lage")}
+        onDossier={(s)=>setSmartDossier(s&&s.id?s.id:null)}/>
+      {/* 07.10.2026 · SMART v2, lot F — LA PAGE DU DOSSIER, en tiroir sur l'écran
+          courant : l'événement d'origine, les conséquences module par module,
+          la chaîne, les participants, la condition de clôture, le Verlauf. Les
+          sources que cette coque ne lit pas (les chaînes, le Verlauf) arrivent
+          absentes et la page le dit section par section, jamais un vide. */}
+      {smartDossier&&<aside className="jd-tiroir" data-anker="dossier.tor" aria-label={tt("Dossier")}>
+        <div className="jd-tiroir-kopf"><b>{tt("Dossier")}</b>
+          <button type="button" className="jd-g" data-anker="dossier.schliessen" onClick={()=>setSmartDossier(null)}>{tt("Dossier schließen")}</button></div>
+        <DossierSchirm dossier={dossierFuer(smartDossier,{welt:menueWelt,profil:drole,aufschuebe:smartAufschuebe,jetzt:new Date().toISOString()})}
+          onGehZu={(z)=>{setSmartDossier(null);go(z.view,z.anker?{anker:z.anker}:undefined);}}/>
+      </aside>}
       {/* 07.10.2026 · SMART v2, lot B (clause 384, réponse 1) — LA LAGE, écran
           d'arrivée de chaque profil : le Kompass y déménage depuis l'écran de
           métier (KOMPASS_HEIMAT), avec les horizons, les sept dimensions et le
@@ -5124,7 +5148,7 @@ function Dispo(props){
             montrait le DÉCOMPTE — deux vérités pour un mois de paie. */}
         {view==="lohnauto"&&<LohnBereich data={data} ist={props.ist} drole={drole} lnState={props.lnState}
           befund={props.befund}
-          setStammdaten={props.setStammdaten} toast={props.toast} goto={go} onZiel={oeffneZiel}/>}
+          setStammdaten={props.setStammdaten} toast={props.toast} goto={go} onZiel={oeffneZiel} onVorschau={setLohnVorschau}/>}
         {view==="finanzen"&&<FinanzenView {...props}/>}
         {/* P7 (Wortlaut §20/§64) : profil STATISTIKER — quatre menus détaillés
             (un seul composant routé par `view`) : Rentabilität je Baustelle
