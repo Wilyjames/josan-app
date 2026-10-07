@@ -61,7 +61,7 @@
       "name": "T02 Camille Perrin", "personalnr": "P-VT10F-T02",
       "sprache": "fr", "vertrag": "vollzeit_168", "steuerklasse": "1",
       "schwerpunkt": "Fahrer · Fahrgemeinschaft · Panne · Kraftstoff",
-      "funktionen": ["250 BE", "275 MO LF"],
+      "funktionen": ["250 BAE", "275 MO LF"],
       "grundlohn": 34.8, "zusaetze": {},
       "urlaubKonto": { "jahr": 2026, "anspruch": 26, "uebertrag": 0, "genommen": 5 },
       "azkVormonat": { "2026-09": -2.0 },
@@ -96,7 +96,7 @@
       "name": "T05 Kamil Nowak", "personalnr": "P-VT10F-T05",
       "sprache": "pl", "vertrag": "vollzeit_168", "steuerklasse": "1",
       "schwerpunkt": "Material / Fahrzeug · QR · Rückgabe · Verlust/Schaden",
-      "funktionen": ["375 HIB", "400 ATWS B"],
+      "funktionen": ["375 HIB", "400 ATWS BED"],
       "grundlohn": 34.8, "zusaetze": {},
       "urlaubKonto": { "jahr": 2026, "anspruch": 26, "uebertrag": 0, "genommen": 4 },
       "azkVormonat": { "2026-09": 2.0 },
@@ -275,14 +275,14 @@
         ]
       },
       "t02": {
-        "serie": { "funktion": "250 BE", "von": "06:00", "bis": "18:00", "baustelle": "B01" },
+        "serie": { "funktion": "250 BAE", "von": "06:00", "bis": "18:00", "baustelle": "B01" },
         "sonder": [
           { "datum": "2026-09-24", "funktion": "275 MO LF", "von": "06:00", "bis": "18:00", "baustelle": "B02" },
           { "datum": "2026-09-25", "funktion": "275 MO LF", "von": "06:00", "bis": "18:00", "baustelle": "B02" },
           { "datum": "2026-09-26", "funktion": "275 MO LF", "von": "06:00", "bis": "18:00", "baustelle": "B02", "fall": "Samstag" },
           { "datum": "2026-09-29", "funktion": "275 MO LF", "von": "06:00", "bis": "18:00", "baustelle": "B02" },
-          { "datum": "2026-10-01", "funktion": "250 BE", "von": "22:00", "bis": "06:00", "baustelle": "B01", "fall": "NACHT → NZ (Satz 36,00 € — multiple de 0,80 €)" },
-          { "datum": "2026-10-02", "funktion": "250 BE", "von": "12:00", "bis": "18:00", "baustelle": "B01", "fall": "après la nuit — 5,5 h netto" },
+          { "datum": "2026-10-01", "funktion": "250 BAE", "von": "22:00", "bis": "06:00", "baustelle": "B01", "fall": "NACHT → NZ (Satz 36,00 € — multiple de 0,80 €)" },
+          { "datum": "2026-10-02", "funktion": "250 BAE", "von": "12:00", "bis": "18:00", "baustelle": "B01", "fall": "après la nuit — 5,5 h netto" },
           { "datum": "2026-10-04", "funktion": "275 MO LF", "von": "06:00", "bis": "18:00", "baustelle": "B02", "fall": "SONNTAG → SZ" },
           { "datum": "2026-10-05", "funktion": "275 MO LF", "von": "06:00", "bis": "18:00", "baustelle": "B02" },
           { "datum": "2026-10-06", "funktion": "275 MO LF", "von": "06:00", "bis": "18:00", "baustelle": "B02" }
@@ -290,7 +290,7 @@
         "abwesenheit": [],
         "buero": [],
         "ausgleich": [
-          { "datum": "2026-10-07", "funktion": "250 BE", "von": "08:00", "baustelle": "B01", "minuten": 405 }
+          { "datum": "2026-10-07", "funktion": "250 BAE", "von": "08:00", "baustelle": "B01", "minuten": 405 }
         ]
       },
       "t03": {
@@ -335,20 +335,20 @@
       "t05": {
         "serie": { "funktion": "375 HIB", "von": "06:00", "bis": "18:00", "baustelle": "B03" },
         "sonder": [
-          { "datum": "2026-09-24", "funktion": "400 ATWS B", "von": "06:00", "bis": "18:00", "baustelle": "B04" },
-          { "datum": "2026-09-25", "funktion": "400 ATWS B", "von": "06:00", "bis": "18:00", "baustelle": "B04" },
-          { "datum": "2026-09-26", "funktion": "400 ATWS B", "von": "06:00", "bis": "18:00", "baustelle": "B04", "fall": "Samstag" },
-          { "datum": "2026-09-30", "funktion": "400 ATWS B", "von": "06:00", "bis": "18:00", "baustelle": "B04" },
-          { "datum": "2026-10-01", "funktion": "400 ATWS B", "von": "06:00", "bis": "18:00", "baustelle": "B04" },
-          { "datum": "2026-10-02", "funktion": "400 ATWS B", "von": "06:00", "bis": "18:00", "baustelle": "B04" },
+          { "datum": "2026-09-24", "funktion": "400 ATWS BED", "von": "06:00", "bis": "18:00", "baustelle": "B04" },
+          { "datum": "2026-09-25", "funktion": "400 ATWS BED", "von": "06:00", "bis": "18:00", "baustelle": "B04" },
+          { "datum": "2026-09-26", "funktion": "400 ATWS BED", "von": "06:00", "bis": "18:00", "baustelle": "B04", "fall": "Samstag" },
+          { "datum": "2026-09-30", "funktion": "400 ATWS BED", "von": "06:00", "bis": "18:00", "baustelle": "B04" },
+          { "datum": "2026-10-01", "funktion": "400 ATWS BED", "von": "06:00", "bis": "18:00", "baustelle": "B04" },
+          { "datum": "2026-10-02", "funktion": "400 ATWS BED", "von": "06:00", "bis": "18:00", "baustelle": "B04" },
           { "datum": "2026-10-03", "funktion": "375 HIB", "von": "06:00", "bis": "18:00", "baustelle": "B03", "fall": "FEIERTAG 03.10 → FZ" },
           { "datum": "2026-10-05", "funktion": "375 HIB", "von": "06:00", "bis": "14:00", "baustelle": "B03", "fall": "7,5 h netto" }
         ],
         "abwesenheit": [],
         "buero": [],
         "ausgleich": [
-          { "datum": "2026-10-06", "funktion": "400 ATWS B", "von": "08:00", "baustelle": "B04", "minuten": 360 },
-          { "datum": "2026-10-07", "funktion": "400 ATWS B", "von": "08:00", "baustelle": "B03", "minuten": 226 }
+          { "datum": "2026-10-06", "funktion": "400 ATWS BED", "von": "08:00", "baustelle": "B04", "minuten": 360 },
+          { "datum": "2026-10-07", "funktion": "400 ATWS BED", "von": "08:00", "baustelle": "B03", "minuten": 226 }
         ]
       },
       "t06": {
