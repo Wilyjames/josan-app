@@ -35,6 +35,7 @@ import { clean } from "../../../lib/format.js";
 // undefined) et cassait le build (rolldown : MISSING_EXPORT), mesuré 29.09.
 import { dateLabel, isoDay, revDate, dayDate } from "../../../lib/dates.js";
 import { postfachBaustellen } from "../../dateien/logic.js";
+import { aktenRepository } from "../../projekte/repository.js";
 import { postfachDerGruppe, gruppenKaesten, checklisteAbgleich } from "../../../lib/checkliste.js";
 import { gruppeAusBaustelleKey } from "../../phasec/gruppe.js";
 import { dokumentAblage, DOKUMENTE_QK } from "../../../lib/dokument/ablage.js";
@@ -54,6 +55,25 @@ import { materialAusPlan, nachweisMaterial, KOPF_FELDER } from "../../../lib/nac
 // que la situation (client, Kasten, début) et les contacts du chantier.
 import ErfahrungAbschnitt from "../../erfahrung/components/ErfahrungAbschnitt.jsx";
 import { kontakteFuer } from "../../../lib/erfahrung/lesen.js";
+
+/** Le Kasten BRUT d'une entrée de la liste : l'entrée ne porte ni les
+ *  personnes ni les titres réels (son titre de repli « Baustelle N » est
+ *  fabriqué par `blockTitel`). */
+function rohKasten(weeks, e) {
+  const w = e && weeks && weeks[e.wi];
+  return (w && w.blocks && w.blocks[e.bi]) || null;
+}
+/** Un Kasten qui porte au moins une personne nommée, un jour quelconque. */
+function kastenHatPersonal(k) {
+  return ((k && k.pers) || []).some((p) => ((p && p.perDay) || []).some((c) => clean(c && c.gemeldet) || clean(c && c.abgerechnet)));
+}
+/** Une case vide du plan : ni nom, ni A-Nummer, ni personne. */
+function kastenLeer(k) {
+  if (!k) return false;
+  const titel = (k.titles || []).some((t) => clean(t));
+  const anr = (k.days || []).some((D) => clean(D && D.anr) || clean(D && D.pnr));
+  return !titel && !anr && !kastenHatPersonal(k);
+}
 
 export default function LnwTab({
   data, week = null,
@@ -103,6 +123,11 @@ export default function LnwTab({
     const gesehen = new Set();
     return postfachBaustellen(weeks)
       .filter((b) => !week || b.weekTag === week.tag)
+      // 07.10.2026 · Wortlaut 408 — un Kasten sans nom, sans A-Nummer et sans
+      // personne n'est pas une Baustelle : c'est une case vide du plan (mesuré
+      // sur la production : 44 sur 62 entrées de la KW 41). Le LN-Management
+      // les voyait toutes, et chacune lui répondait « keine Akte ».
+      .filter((b) => !kastenLeer(rohKasten(weeks, b)))
       .filter((b) => {
         const zeichen = [clean(b.title), clean(b.kunde), b.von || ""].join("|");
         if (!clean(b.title)) return true;          // sans nom : on ne fusionne rien
@@ -222,6 +247,41 @@ export default function LnwTab({
     () => (gruppe && aktenRegister ? (checklisteAbgleich(aktenRegister, gruppe, projekte).akte || null) : null),
     [gruppe, aktenRegister, projekte]);
 
+  // 07.10.2026 · Wortlaut 408 — LE LN-MANAGEMENT OUVRE L'AKTE LUI-MÊME. La
+  // seule porte vers « Akte anlegen » était la Checkliste du module Projekte,
+  // que ce profil n'a pas. Le geste passe par la MÊME porte du registre
+  // (`aktenRepository.konsolidieren`, celle de PhaseCSchirme), sous le droit
+  // `akte` que Wilfrid a ouvert aux quatorze profils : un numéro tiré au
+  // compteur de la maison, jamais un second chemin.
+  const ohnePersonal = useMemo(() => {
+    const k = gewaehlt ? rohKasten(weeks, gewaehlt) : null;
+    return !!k && !kastenHatPersonal(k);
+  }, [weeks, gewaehlt]);
+  const kannAkteAnlegen = darfBereich("akte", drole, schreibRechte);
+  const [akteLaeuft, setAkteLaeuft] = useState(false);
+  const akteAnlegen = async () => {
+    if (akteLaeuft || !gruppe) return;
+    setAkteLaeuft(true);
+    const sag = (text, art) => { if (toast) toast(text, art); };
+    try {
+      const r = await aktenRepository.konsolidieren({ gruppe, kunde: clean(gewaehlt && gewaehlt.kunde) },
+        { drole, schreibRechte, akteur });
+      if (r && r.refus) sag(tt(r.refus.text || r.refus.grund || "Die Akte konnte nicht angelegt werden."), "warn");
+      else if (r && r.mehrdeutig && r.mehrdeutig.length) {
+        sag(`${tt("Diese Baustelle berührt mehrere Akten. Es wird nichts zusammengeführt: ein Mensch entscheidet.")} ${r.mehrdeutig.join(" · ")}`, "warn");
+      } else if (!r || !r.eintrag) {
+        sag(tt("Diese Baustelle hat weder Namen noch A-Nr. noch Projekt-Nr. — eine Akte braucht mindestens eines davon."), "warn");
+      } else {
+        sag(r.neu ? `${tt("Akte angelegt")}: ${r.eintrag.nummer}` : `${tt("Diese Baustelle hat bereits eine Akte")}: ${r.eintrag.nummer}`);
+      }
+      await qc.invalidateQueries({ queryKey: ["akten"] });
+    } catch (e) {
+      sag(schreibFehlerText ? schreibFehlerText(e) : String(e && e.message || e), "warn");
+    } finally {
+      setAkteLaeuft(false);
+    }
+  };
+
   // ------------------------------------------------------------
   //  30.09.2026 · P5 (clause 237 ; Nachtrag de P2, point 2) — LES TROIS FILS
   //  QUE L'ÉCRAN ATTENDAIT.
@@ -332,6 +392,16 @@ export default function LnwTab({
           veut désormais : la phrase dit ce qui manque, `.empty-grund` dit
           d'où vient le manque. Sans la seconde, « aucune Baustelle » se lit
           comme un défaut de l'écran au lieu d'un fait de la semaine. */}
+      {/* 07.10.2026 · Wortlaut 408 — « il devrait avoir un guide ». Quatre
+          pas, chacun coché quand il est fait, pour que le LN-Management voie
+          où il en est sans chercher. */}
+      <ol className="lnw-leitfaden" data-anker="lnw.leitfaden" aria-label={tt("So entsteht ein Leistungsnachweis")}>
+        <li className={gewaehlt ? "fertig" : ""}>{tt("Baustelle wählen")}</li>
+        <li className={akte ? "fertig" : ""}>{tt("Akte anlegen, falls es noch keine gibt")}</li>
+        <li>{tt("Vorbereitung anlegen und prüfen")}</li>
+        <li>{tt("Zur Unterschrift senden")}</li>
+      </ol>
+
       {!gewaehlt && (
         <div className="empty" data-anker="lnw.leer">
           {baustellen.length
@@ -347,10 +417,31 @@ export default function LnwTab({
 
       {gewaehlt && !gruppe && (
         <div className="empty" data-anker="lnw.leer">
-          {tt("Zu dieser Baustelle gibt es keine Akte — ohne Akte lässt sich kein Leistungsnachweis vorbereiten.")}
+          {/* 07.10.2026 · Wortlaut 408 — LE MOT JUSTE. Le registre qui donne
+              son groupe à une Baustelle se bâtit sur les personnes PLANIFIÉES :
+              une Baustelle où personne n'est encore nommé n'en a pas. L'écran
+              disait « keine Akte » et renvoyait à la Checkliste, un écran que le
+              LN-Management n'a pas ; il dit maintenant ce qui manque vraiment. */}
+          {ohnePersonal
+            ? tt("Auf dieser Baustelle ist noch niemand eingeplant — ein Leistungsnachweis braucht mindestens eine eingeplante Person.")
+            : tt("Diese Baustelle hat weder Namen noch A-Nummer noch Projekt-Nr. — ohne eines davon gibt es keine Akte.")}
           <span className="empty-grund">
-            {tt("Eine Akte entsteht über die Baustellen-Checkliste; ohne sie fehlt der Zeitraum, den der Nachweis abdeckt.")}
+            {ohnePersonal
+              ? tt("Sobald im Wochenplan eine Person auf dieser Baustelle steht, öffnet sich die Vorbereitung hier.")
+              : tt("Im Wochenplan den Namen oder die A-Nummer der Baustelle eintragen.")}
           </span>
+        </div>
+      )}
+
+      {gewaehlt && gruppe && aktenRegister && !akte && (
+        <div className="lnw-akte-fehlt" data-anker="lnw.akte-fehlt">
+          <span>{tt("Für diese Baustelle gibt es noch keine Akte.")}</span>
+          {kannAkteAnlegen
+            ? <button type="button" className="btn-prim" data-anker="lnw.akte-anlegen"
+              disabled={akteLaeuft} onClick={akteAnlegen}
+              title={akteLaeuft ? tt("Die Akte wird angelegt.") : tt("Akte anlegen: Nummer und Zeitraum für den Leistungsnachweis")}>
+              {tt("Akte anlegen")}</button>
+            : <span className="empty-grund">{tt("Dieses Profil darf keine Akte anlegen.")}</span>}
         </div>
       )}
 

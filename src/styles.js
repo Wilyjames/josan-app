@@ -8906,6 +8906,18 @@ input[type=month].inp{width:calc(15ch + 44px)}
    muet. Variables du theme seulement, aucune cascade forcee. */
 .lnw-tab{display:flex;flex-direction:column;gap:12px}
 .lnw-wahl{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+/* 07.10.2026 · Wortlaut 408 : le guide du LN-Management (quatre pas, coches
+   quand ils sont faits) et l encart qui ouvre l Akte sur place. */
+.lnw-leitfaden{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-3);margin:0;padding:var(--sp-2) var(--sp-3);
+  list-style:none;counter-reset:lnw;border:1px solid var(--linie);border-radius:var(--r-s);background:var(--flaeche);
+  font-size:var(--fs-sm);color:var(--tx-muted)}
+.lnw-leitfaden li{counter-increment:lnw;display:flex;align-items:center;gap:var(--sp-1)}
+.lnw-leitfaden li::before{content:counter(lnw);display:inline-flex;align-items:center;justify-content:center;
+  min-width:22px;height:22px;border-radius:999px;border:1px solid var(--linie);font-weight:var(--fw-zahl);font-size:var(--fs-xs)}
+.lnw-leitfaden li.fertig{color:var(--st-ok)}
+.lnw-leitfaden li.fertig::before{content:"✓";border-color:var(--st-ok);background:var(--st-ok-fl)}
+.lnw-akte-fehlt{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);padding:var(--sp-2) var(--sp-3);
+  border:1px solid var(--st-warn);border-radius:var(--r-s);background:var(--st-warn-fl);color:var(--st-warn)}
 /* 29.09.2026, P0 : les COULEURS de cette regle sont relevees sur les jetons
    de statut, sa geometrie est celle que l autre fenetre a posee. Ecrites en
    dur, elles peignaient un rouge sombre sur un bleu de coque : le resolveur
