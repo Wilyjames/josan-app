@@ -93,6 +93,12 @@ export const REGEL_DIMENSION = Object.freeze({
   // Pflicht n'est pas couverte AVANT l'Einsatz (`lib/vorschauAblauf.js`).
   nachweis_laeuft_ab: DIMENSION.VORSCHAU,
   pflicht_vor_einsatz: DIMENSION.VORSCHAU,
+  // 07.10.2026 · lot J, partie 1 (fenêtre Reprise, origin/smart-vorschau) : la
+  // Vorschau étendue au Fuhrpark, au Material et au Lohn (`lib/vorschau/*`).
+  fahrzeug_tuev_laeuft_ab: DIMENSION.VORSCHAU,
+  fuehrerschein_laeuft_ab: DIMENSION.VORSCHAU,
+  material_rueckgabe_ueberfaellig: DIMENSION.VORSCHAU,
+  monat_nicht_abschliessbar: DIMENSION.VORSCHAU,
   // La conformité : non-conformités, documents, rapport critique
   // (`lib/audit/*`, le Compliance-Radar du concept v1 §7).
   nk_wirksamkeit_offen: DIMENSION.RADAR,
