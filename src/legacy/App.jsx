@@ -215,7 +215,7 @@ import MaSearch from "../components/MaSearch.jsx";
 // 07.10.2026 · SMART v2, lot A (clauses 380 a 388) — la couche visible : la bande
 // « Josan denkt mit » en tête de chaque écran, le bouton Josan fixe, et les
 // reports du Kompass gardés sur l'appareil.
-import { JosanBand, JosanKnopf, Lage as LageSchirm, LageMitarbeiter, KatalogSchirm, WoerterbuchSchirm, geraeteSpeicher as smartSpeicher } from "../modules/smart/index.js";
+import { JosanBand, JosanMarke, JosanKnopf, Lage as LageSchirm, LageMitarbeiter, KatalogSchirm, WoerterbuchSchirm, geraeteSpeicher as smartSpeicher } from "../modules/smart/index.js";
 import { beifahrerFuer, josanZahl } from "../lib/smart/beifahrer.js";
 import { kastenAnker, beifahrerPlanQuelle } from "../lib/smart/beifahrerPlan.js";
 // 07.10.2026 · SMART v2, lot J partie 2 — les leçons de la semaine (Erfahrung)
@@ -5187,8 +5187,13 @@ function Dispo(props){
           la chaîne, les participants, la condition de clôture, le Verlauf. Les
           sources que cette coque ne lit pas (les chaînes, le Verlauf) arrivent
           absentes et la page le dit section par section, jamais un vide. */}
-      {smartDossier&&<aside className="jd-tiroir" data-anker="dossier.tor" aria-label={tt("Dossier")}>
-        <div className="jd-tiroir-kopf"><b>{tt("Dossier")}</b>
+      {/* Clause 427 (« la partie dossier doit etre mieux designer ») : un voile
+          derrière le tiroir, qui le referme au toucher, et un en-tête marqué du
+          signe de Josan. Les ancres ne bougent pas. */}
+      {smartDossier&&<div className="jd-tiroir-schleier no-print" aria-hidden="true" onClick={()=>setSmartDossier(null)}/>}
+      {smartDossier&&<aside className="jd-tiroir" data-anker="dossier.tor" aria-label={tt("Dossier")}
+        onKeyDown={(e)=>{if(e.key==="Escape")setSmartDossier(null);}}>
+        <div className="jd-tiroir-kopf"><span className="jd-tiroir-titel"><JosanMarke/><b>{tt("Dossier")}</b></span>
           <button type="button" className="jd-g" data-anker="dossier.schliessen" onClick={()=>setSmartDossier(null)}>{tt("Dossier schließen")}</button></div>
         <DossierSchirm dossier={dossierFuer(smartDossier,{welt:menueWelt,profil:drole,aufschuebe:smartAufschuebe,jetzt:new Date().toISOString()})}
           onGehZu={(z)=>{setSmartDossier(null);go(z.view,z.anker?{anker:z.anker}:undefined);}}/>
