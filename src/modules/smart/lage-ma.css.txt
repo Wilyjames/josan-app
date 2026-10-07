@@ -1,0 +1,35 @@
+/* ============================================================
+   SMART v2 . LOT B . 07.10.2026 : LA LAGE DU MITARBEITER (classes lma-*).
+   A poser dans src/styles.js par la fenetre qui monte le composant.
+   Jetons seulement : aucune couleur en dur, aucun degrade, aucun important.
+   AUCUN ACCENT GRAVE : styles.js est un gabarit.
+   Une colonne au telephone, trois horizons cote a cote au bureau ; les sept
+   comptes en pastilles qui passent a la ligne ; cibles de 44 px.
+   ============================================================ */
+.lma{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.lma-t{margin:0;font-size:var(--t-kopf);font-weight:var(--fw-zahl);color:var(--tinte)}
+.lma-horizonte{list-style:none;margin:0;padding:0;display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:var(--sp-2);min-width:0}
+.lma-h{display:flex;flex-direction:column;gap:var(--sp-1);padding:var(--sp-3);border:var(--bd);
+ border-radius:var(--r-s);background:var(--flaeche);min-width:0}
+.lma-h-offen{border-color:var(--akzent)}
+.lma-h-t{font-weight:var(--fw-stark);color:var(--tinte)}
+.lma-zahlen{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-3);font-size:var(--fs-sm);color:var(--tx-body)}
+.lma-zahlen b{font-variant-numeric:tabular-nums;color:var(--tinte)}
+.lma-leer{font-size:var(--fs-sm);color:var(--tx-muted)}
+.lma-punkte{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px;
+ font-size:var(--fs-sm);color:var(--tx-body);overflow-wrap:break-word}
+.lma-ort{color:var(--tx-muted)}
+.lma-mehr{color:var(--tx-muted)}
+.lma-dimensionen{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:var(--sp-2);min-width:0}
+.lma-d{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:var(--tap);padding:0 var(--sp-3);
+ border:var(--bd);border-radius:999px;font-size:var(--fs-sm);color:var(--tx-body);background:var(--flaeche)}
+.lma-d-stumm{color:var(--tx-muted)}
+.lma-d-w{font-weight:var(--fw-stark)}
+.lma-d-z{font-variant-numeric:tabular-nums;color:var(--tinte)}
+.lma-d-n{font-style:normal;color:var(--tx-muted)}
+.lma-d-knopf{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:var(--tap);margin:0 calc(var(--sp-3) * -1);
+ padding:0 var(--sp-3);border:none;border-radius:999px;background:transparent;font:inherit;color:inherit;cursor:pointer}
+.lma-d-knopf:focus-visible{outline:none;box-shadow:var(--ring)}
+.lma-grund{margin:0;font-size:var(--fs-sm);color:var(--tx-muted);overflow-wrap:break-word}
+/* ---- fin LAGE DU MITARBEITER ---- */
