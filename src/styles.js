@@ -17436,21 +17436,21 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 
 .kat-wrap{display:flex;flex-direction:column;gap:var(--sp-4);padding:var(--sp-3) 0}
 .kat-kopf{display:flex;flex-direction:column;gap:var(--sp-1)}
-.kat-titel{font:var(--t-titel);color:var(--tinte);margin:0}
-.kat-sub{font:var(--t-klein);color:var(--tx-muted);margin:0}
+.kat-titel{font-size:var(--t-titel);color:var(--tinte);margin:0}
+.kat-sub{font-size:var(--t-klein);color:var(--tx-muted);margin:0}
 
 .kat-leiste{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
 .kat-suche{flex:1 1 220px;min-width:0;min-height:var(--tap);padding:0 var(--sp-2);
-  font:var(--t-text);color:var(--tinte);background:var(--flaeche);
+  font-size:var(--t-text);color:var(--tinte);background:var(--flaeche);
   border:1px solid var(--linie);border-radius:var(--r-s)}
 .kat-suche:focus-visible{outline:2px solid var(--fokus);outline-offset:1px}
 .kat-schalter{display:inline-flex;align-items:center;gap:var(--sp-2);
-  min-height:var(--tap);font:var(--t-klein);color:var(--tx-muted)}
+  min-height:var(--tap);font-size:var(--t-klein);color:var(--tx-muted)}
 
-.kat-leer{font:var(--t-text);color:var(--tx-muted);margin:0}
+.kat-leer{font-size:var(--t-text);color:var(--tx-muted);margin:0}
 
 .kat-gruppe{display:flex;flex-direction:column;gap:var(--sp-2)}
-.kat-gruppe-titel{font:var(--t-kopf);color:var(--tinte);margin:0;
+.kat-gruppe-titel{font-size:var(--t-kopf);color:var(--tinte);margin:0;
   padding-bottom:var(--sp-1);border-bottom:1px solid var(--linie-weich)}
 .kat-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-1)}
 
@@ -17458,22 +17458,22 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
   padding:var(--sp-2);border-radius:var(--r-s);background:var(--flaeche);
   border:1px solid var(--linie-weich)}
 
-.kat-marke{flex:0 0 auto;font:var(--t-mikro);font-weight:var(--fw-stark);
+.kat-marke{flex:0 0 auto;font-size:var(--t-mikro);font-weight:var(--fw-stark);
   text-transform:uppercase;letter-spacing:.04em;padding:2px var(--sp-1);
   border-radius:var(--r-voll)}
 .kat-marke-frage{color:var(--st-info);background:var(--st-info-fl)}
 .kat-marke-auftrag{color:var(--st-warn);background:var(--st-warn-fl)}
 
-.kat-satz{flex:1 1 240px;min-width:0;font:var(--t-text);color:var(--tinte);
+.kat-satz{flex:1 1 240px;min-width:0;font-size:var(--t-text);color:var(--tinte);
   text-align:left;overflow-wrap:break-word}
 .kat-klick{min-height:var(--tap);background:none;border:0;padding:0;cursor:pointer;
   color:var(--akzent-tx);text-decoration:underline;text-underline-offset:3px}
 .kat-klick:hover{color:var(--akzent)}
 .kat-klick:focus-visible{outline:2px solid var(--fokus);outline-offset:2px;border-radius:var(--r-s)}
 
-.kat-hinweis{flex:0 0 auto;font:var(--t-mikro);color:var(--st-neutral);
+.kat-hinweis{flex:0 0 auto;font-size:var(--t-mikro);color:var(--st-neutral);
   background:var(--st-neutral-fl);padding:2px var(--sp-1);border-radius:var(--r-voll)}
-.kat-traeger{flex:1 1 100%;font:var(--t-mikro);color:var(--tx-muted)}
+.kat-traeger{flex:1 1 100%;font-size:var(--t-mikro);color:var(--tx-muted)}
 
 .kat-gesperrt{opacity:.72;border-style:dashed}
 .kat-gesperrt .kat-satz{color:var(--tx-muted)}
@@ -17745,7 +17745,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
     meme bord droit a 1 280 px. */
 .ja-vst-edit{display:inline-flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1);max-width:100%}
 .ja-vst-feld{min-height:var(--tap);min-width:0;flex:1 1 140px;padding:0 var(--sp-2);
-  font:var(--t-text);color:var(--tinte);background:var(--flaeche);
+  font-size:var(--t-text);color:var(--tinte);background:var(--flaeche);
   border:1px solid var(--linie);border-radius:var(--r-s)}
 .ja-vst-feld:focus-visible{outline:2px solid var(--fokus);outline-offset:1px}
 
@@ -18010,7 +18010,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 .hk-wrap{display:inline-flex;flex-direction:column;align-items:flex-start;gap:var(--sp-1);max-width:100%}
 
 .hk-knopf{min-height:var(--tap);padding:0 var(--sp-1);background:none;border:0;cursor:pointer;
-  font:var(--t-mikro);color:var(--tx-muted);text-decoration:underline;text-underline-offset:3px}
+  font-size:var(--t-mikro);color:var(--tx-muted);text-decoration:underline;text-underline-offset:3px}
 .hk-knopf:hover{color:var(--akzent-tx)}
 .hk-knopf:focus-visible{outline:2px solid var(--fokus);outline-offset:2px;border-radius:var(--r-s)}
 
@@ -18019,31 +18019,31 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
   border-radius:var(--r-m);box-shadow:var(--sh-1)}
 
 .hk-kopf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--sp-2)}
-.hk-titel{font:var(--t-kopf);color:var(--tinte)}
-.hk-stand{font:var(--t-mikro);font-weight:var(--fw-stark);padding:2px var(--sp-1);border-radius:var(--r-voll)}
+.hk-titel{font-size:var(--t-kopf);color:var(--tinte)}
+.hk-stand{font-size:var(--t-mikro);font-weight:var(--fw-stark);padding:2px var(--sp-1);border-radius:var(--r-voll)}
 .hk-stand-gemessen{color:var(--st-ok);background:var(--st-ok-fl)}
 .hk-stand-teilweise{color:var(--st-warn);background:var(--st-warn-fl)}
 .hk-stand-nicht_gemessen{color:var(--st-neutral);background:var(--st-neutral-fl)}
 
-.hk-regel{margin:0;font:var(--t-text);color:var(--tinte)}
-.hk-grund{margin:0;font:var(--t-klein);color:var(--st-warn)}
+.hk-regel{margin:0;font-size:var(--t-text);color:var(--tinte)}
+.hk-grund{margin:0;font-size:var(--t-klein);color:var(--st-warn)}
 
 .hk-abschnitt{display:flex;flex-direction:column;gap:var(--sp-1)}
-.hk-h{margin:0;font:var(--t-mikro);font-weight:var(--fw-stark);text-transform:uppercase;
+.hk-h{margin:0;font-size:var(--t-mikro);font-weight:var(--fw-stark);text-transform:uppercase;
   letter-spacing:.04em;color:var(--tx-muted)}
 .hk-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
 
 .hk-quelle,.hk-schritt{display:flex;align-items:baseline;gap:var(--sp-2);
-  font:var(--t-klein);color:var(--tinte)}
+  font-size:var(--t-klein);color:var(--tinte)}
 .hk-quelle-name,.hk-schritt-text{flex:1 1 auto;min-width:0;overflow-wrap:break-word}
-.hk-quelle-stand{flex:0 0 auto;font:var(--t-mikro);color:var(--tx-muted)}
+.hk-quelle-stand{flex:0 0 auto;font-size:var(--t-mikro);color:var(--tx-muted)}
 .hk-quelle-stumm .hk-quelle-name,.hk-quelle-stumm .hk-quelle-stand{color:var(--st-warn)}
 .hk-zahl{flex:0 0 auto;min-width:3.5ch;text-align:right;font-variant-numeric:tabular-nums;
   font-weight:var(--fw-zahl)}
 
-.hk-fehlt{margin:0;font:var(--t-mikro);color:var(--tx-muted)}
+.hk-fehlt{margin:0;font-size:var(--t-mikro);color:var(--tx-muted)}
 .hk-was-waere{align-self:flex-start;min-height:var(--tap);padding:0 var(--sp-2);
-  font:var(--t-klein);color:var(--akzent-tx);background:none;
+  font-size:var(--t-klein);color:var(--akzent-tx);background:none;
   border:1px solid var(--linie);border-radius:var(--r-s);cursor:pointer}
 .hk-was-waere:hover{border-color:var(--akzent)}
 .hk-was-waere:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
@@ -18093,14 +18093,14 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
   display:flex;flex-wrap:wrap;align-items:center;justify-content:center;
   gap:var(--sp-2);padding:var(--sp-2) var(--sp-3);
   padding-top:calc(var(--sp-2) + var(--sicher-oben));
-  font:var(--t-text);color:var(--st-warn);background:var(--st-warn-fl);
+  font-size:var(--t-text);color:var(--st-warn);background:var(--st-warn-fl);
   border-bottom:1px solid var(--st-warn);box-shadow:var(--sh-1)}
 
 .sw-text{flex:1 1 220px;min-width:0;overflow-wrap:break-word}
 .sw-rest{flex:0 0 auto;font-variant-numeric:tabular-nums;font-weight:var(--fw-zahl)}
 
 .sw-bleiben{flex:0 0 auto;min-height:var(--tap);padding:0 var(--sp-3);
-  font:var(--t-text);color:var(--akzent-tx);background:var(--flaeche);
+  font-size:var(--t-text);color:var(--akzent-tx);background:var(--flaeche);
   border:1px solid var(--linie);border-radius:var(--r-s);cursor:pointer}
 .sw-bleiben:hover{border-color:var(--akzent)}
 .sw-bleiben:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
@@ -18391,5 +18391,212 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
  [data-theme=dark] .wm-linien .wm-leer:hover,[data-theme=dark] .wm-linien .wm-leer:focus-within{border-color:var(--linie)}
 }
 /* ---- fin LA FINITION ---- */
+
+/* ============================================================
+   S10 quater . 07.10.2026 - LE JOSAN-ASSISTENT REDESSINE (Wortlaut 430).
+   Ordre de Wilfrid : " le module josan assistant soit etre redesigner ..la
+   police , les ecriture etc.. ". Le niveau de reference est la finition du
+   Wochenplan (418, 421 a 426) et la bande " Josan denkt mit " (420, 423) :
+   graisses de la maison (600 et 800, plus de 900), petites capitales
+   espacees pour tout ce qui ETIQUETTE, liseres de 1 px aux jetons de ligne,
+   plus un seul aplat beige ni un seul cadre dore sur un geste secondaire ;
+   le seul geste plein est a l encre, comme dans la bande. Ce qui etait
+   mesure avant ce bloc, a 1280 : titre 19 px 900, reponse 22 px 900, blocs
+   12 px 900 en capitales, compteurs et sigles en pilules beiges, chips a
+   bord dore de 44 px, " Zu beachten " en pave sable. Rien n est casse,
+   tout crie un peu. Ce bloc vient apres LA FINITION et ne reecrit aucune
+   regle : il pose la police et les ecritures par-dessus, aux jetons
+   seulement (aucune couleur en dur, aucun degrade, aucun !important), donc
+   le sombre suit. Le pouce garde ses 44 px sous 621 px : les hauteurs
+   compactes vivent sous min-width:621px. Les ancres ne bougent pas.
+   AUCUN ACCENT GRAVE : styles.js est un GABARIT.
+   ============================================================ */
+
+/* 1 . LA BANDE DU HAUT. La marque est un anneau fin a l or, pas un disque
+   beige ; la salutation a la graisse forte de la maison, pas 900 ; le
+   metier est une petite capitale espacee, comme une etiquette. */
+.ja-marke{background:var(--flaeche);border:1px solid var(--akzent);color:var(--akzent-tx);
+ font-weight:var(--fw-stark);font-size:var(--t-klein);letter-spacing:0}
+.ja-marke-gross{width:44px;height:44px;font-size:var(--t-kopf)}
+.ja-titel{font-size:var(--t-titel);font-weight:var(--fw-stark);line-height:var(--lh-eng);letter-spacing:-.01em}
+.ja-beruf{margin-top:var(--sp-1);font-size:var(--t-mikro);font-weight:var(--fw-text);
+ letter-spacing:.1em;text-transform:uppercase;color:var(--tx-muted)}
+.ja-gross{gap:var(--sp-4)}
+.ja-gross.card{border:1px solid var(--linie);box-shadow:var(--sh-1)}
+
+/* 2 . LES ONGLETS : du texte fin, l actif a l encre avec un trait d or. */
+.ja-reiter{gap:0;border-bottom:1px solid var(--linie-weich)}
+.ja-reit{font-size:var(--t-text);font-weight:var(--fw-text);color:var(--tx-muted);
+ border-bottom-width:2px;padding:0 var(--sp-3);transition:color var(--tr-fix)}
+.ja-reit:hover{color:var(--tinte)}
+.ja-reit-an{color:var(--tinte);font-weight:var(--fw-stark);border-bottom-color:var(--akzent)}
+
+/* 3 . LE FIL. Le titre du briefing est une etiquette, pas un cri d or ;
+   la question posee est une carte fine a droite, plus une bulle beige. */
+.ja-briefing{font-size:var(--t-mikro);font-weight:var(--fw-text);letter-spacing:.12em;color:var(--tx-muted)}
+.ja-briefing::before{content:"";display:inline-block;width:6px;height:6px;margin:0 8px 0 0;
+ border-radius:50%;background:var(--akzent);vertical-align:.1em}
+.ja-start-t{font-size:var(--t-kopf);font-weight:var(--fw-text);line-height:var(--lh-lesen);color:var(--tinte);max-width:var(--lese)}
+.ja-frage{background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--r-m) var(--r-m) 4px var(--r-m);
+ padding:var(--sp-2) var(--sp-2) var(--sp-2) var(--sp-4);box-shadow:var(--sh-1)}
+.ja-frage-t{font-size:var(--t-text);font-weight:var(--fw-text);line-height:var(--lh-text);color:var(--tinte)}
+
+/* 4 . LA REPONSE. Une carte a lisere fin et filet d or a gauche, comme la
+   bande Josan ; " Josan " et l heure sont une etiquette ; la phrase de
+   tete est le plus gros texte, en graisse forte, serree d un centieme. */
+.ja-antwort{border:1px solid var(--linie);border-left:2px solid var(--akzent);border-radius:var(--r-m);
+ box-shadow:var(--sh-1);gap:var(--sp-3)}
+.ja:not(.ja-gross) .ja-antwort{background:var(--flaeche);border-left-color:var(--akzent)}
+.ja-antwort-kopf{min-height:0;gap:var(--sp-2);padding-bottom:var(--sp-2);border-bottom:1px solid var(--linie-weich)}
+.ja-antwort-kopf .ja-marke{width:24px;height:24px;font-size:var(--t-mikro)}
+.ja-wer{font-size:var(--t-mikro);font-weight:var(--fw-text);letter-spacing:.12em;text-transform:uppercase;color:var(--tx-muted)}
+.ja-zeit{font-size:var(--t-klein);letter-spacing:0}
+.ja-kopf{font-size:var(--t-titel);font-weight:var(--fw-stark);line-height:var(--lh-eng);letter-spacing:-.01em;max-width:var(--lese)}
+.ja-art-refus .ja-kopf,.ja-art-praezisierung .ja-kopf{font-size:var(--t-kopf);font-weight:var(--fw-stark);line-height:var(--lh-text)}
+
+/* 5 . LES BLOCS DE FAITS. Le titre est une petite capitale espacee ; le
+   compte vit a cote, en chiffre fin, plus en pilule. Les cartes sont
+   des cartes fines ; le sigle de fonction perd son pave beige et devient
+   une petite capitale ; les noms en liste sont des jetons a lisere. */
+.ja-bloecke{gap:var(--sp-4)}
+.ja-block-t{font-size:var(--t-mikro);font-weight:var(--fw-text);letter-spacing:.1em;color:var(--tx-muted);gap:var(--sp-1)}
+.ja-zahl{min-width:0;height:auto;padding:0;border-radius:0;background:none;color:var(--tx-muted);
+ font-size:var(--t-mikro);font-weight:var(--fw-text);letter-spacing:.04em}
+.ja-zahl::before{content:"·";margin:0 6px 0 2px}
+.ja-karten{gap:var(--sp-2)}
+.ja-karte{gap:2px;padding:var(--sp-2) var(--sp-3);border:1px solid var(--linie-weich);border-radius:var(--r-s);
+ background:var(--flaeche);box-shadow:none;transition:border-color var(--tr-fix)}
+.ja-karte:hover{border-color:var(--linie-stark)}
+.ja-name{font-size:var(--t-text);font-weight:var(--fw-text);line-height:var(--lh-text);color:var(--tinte)}
+.ja-pille{padding:0;border-radius:0;background:none;color:var(--tx-muted);
+ font-size:var(--t-mikro);font-weight:var(--fw-text);letter-spacing:.08em;text-transform:uppercase}
+.ja-karte-z{font-size:var(--t-klein);line-height:var(--lh-text);color:var(--tx-muted)}
+.ja-nam{padding:2px var(--sp-2);border:1px solid var(--linie);border-radius:var(--r-s);background:var(--flaeche);
+ font-size:var(--t-klein);font-weight:var(--fw-text);line-height:var(--lh-text);color:var(--tinte)}
+.ja-satz{font-size:var(--t-text);font-weight:var(--fw-text);line-height:var(--lh-lesen);color:var(--tinte);max-width:var(--lese)}
+.ja-quelle{font-size:var(--t-klein);letter-spacing:0;color:var(--tx-muted)}
+.ja-mehr{font-size:var(--t-klein);font-weight:var(--fw-text);color:var(--akzent-tx);text-decoration:underline;text-underline-offset:3px}
+
+/* 6 . LES RESERVES ET LA VOIX. " Zu beachten " est un filet orange a
+   gauche, plus un pave sable ; l accord de la voix, un filet bleu. */
+.ja-hinweise{gap:var(--sp-1);padding:2px 0 2px var(--sp-3);border-radius:0;background:none;
+ border-left:2px solid var(--st-warn);max-width:var(--lese)}
+.ja-hinweise-t{font-size:var(--t-mikro);font-weight:var(--fw-text);letter-spacing:.1em;color:var(--tx-muted)}
+.ja-hinweis{font-size:var(--t-klein);line-height:var(--lh-text);color:var(--tinte)}
+.ja-zustimmung{padding:var(--sp-3) var(--sp-4);border:1px solid var(--linie);border-left:2px solid var(--st-info);
+ border-radius:var(--r-s);background:var(--flaeche)}
+.ja-zustimmung p{font-size:var(--t-text);line-height:var(--lh-lesen)}
+
+/* 7 . LES GESTES. Chips et boutons : un lisere de 1 px aux jetons de ligne,
+   graisse 600, taille petite, le survol eclaircit ; le seul geste plein
+   (" Fragen ", " Erlauben ") est a l encre, comme dans la bande Josan.
+   Le relais, la precision et " Verfeinern " ont la meme voix. */
+.ja-rueck{gap:var(--sp-2);padding-top:var(--sp-3);border-top:1px solid var(--linie-weich)}
+.ja-rueck-t{font-size:var(--t-text);font-weight:var(--fw-text);line-height:var(--lh-text)}
+.ja-chip,.ja-btn{border:1px solid var(--linie);border-radius:var(--r-s);background:var(--flaeche);color:var(--tinte);
+ font-size:var(--t-klein);font-weight:var(--fw-text);letter-spacing:.005em;padding:0 var(--sp-3);
+ transition:background var(--tr-fix),border-color var(--tr-fix)}
+.ja-chip:hover:not(:disabled),.ja-btn:hover:not(:disabled){background:var(--flaeche-tief);border-color:var(--linie-stark)}
+.ja-btn-stark,.ja-btn-stark:hover:not(:disabled){background:var(--tinte);border-color:var(--tinte);color:var(--flaeche)}
+.ja-btn-stark:hover:not(:disabled){opacity:.88}
+.ja-btn-stark:disabled{background:var(--flaeche-tief);border-color:var(--linie);color:var(--tx-muted);opacity:1}
+.ja-ic{color:var(--tx-muted);font-size:var(--t-kopf)}
+.ja-ic-gross{border:1px solid var(--linie);border-radius:var(--r-s)}
+.ja-ic-an{color:var(--akzent-tx);background:var(--akzent-weich)}
+.ja-relais{display:flex;flex-direction:column;gap:var(--sp-2);padding-top:var(--sp-3);border-top:1px solid var(--linie-weich)}
+.ja-relais-t{margin:0;font-size:var(--t-text);font-weight:var(--fw-text);line-height:var(--lh-text);color:var(--tinte)}
+.ja-ergebnis{font-size:var(--t-klein);color:var(--tx-muted)}
+.ja-vst-wort{font-size:var(--t-mikro);font-weight:var(--fw-text);letter-spacing:.08em;text-transform:uppercase;color:var(--tx-muted);margin-right:2px}
+
+/* 8 . LA SAISIE ET LE PIED. Le champ a le lisere de la maison, la barre
+   collee porte un filet au-dessus, le pied est une note en petit. */
+.ja-gross .ja-eingabe{border-top:1px solid var(--linie-weich);padding:var(--sp-3) 0 var(--sp-2)}
+.ja-inp{border:1px solid var(--linie);border-radius:var(--r-s);font-size:var(--t-text)}
+.ja-inp:focus-visible{border-color:var(--akzent);outline:none;box-shadow:var(--ring)}
+.ja-fuss{font-size:var(--t-klein);color:var(--tx-muted)}
+
+/* 9 . FAVORITEN ET VERLAUF : des lignes a filet, du texte fin, et le vide
+   dit en petit, sans pave gris. */
+.ja-zeile{border-bottom:1px solid var(--linie-weich)}
+.ja-zeile-t{font-size:var(--t-text);font-weight:var(--fw-text);line-height:var(--lh-text)}
+.ja-zeile-s{font-size:var(--t-klein)}
+.ja-stumm{padding:var(--sp-3) var(--sp-4);border:1px dashed var(--linie);border-radius:var(--r-s);background:none;
+ font-size:var(--t-klein);line-height:var(--lh-text);color:var(--tx-muted)}
+
+/* 10 . LA LISTE DES TRAVAUX ET LE RETOUR (lots F et M) prennent la meme
+   voix : lignes a lisere fin, etats en petites capitales, boutons de la
+   maison, le oui a l encre. */
+.jaa-t{font-size:var(--t-kopf);font-weight:var(--fw-stark);letter-spacing:-.01em}
+.jaa-z{min-width:0;padding:0;border-radius:0;background:none;color:var(--tx-muted);font-size:var(--t-mikro);font-weight:var(--fw-text)}
+.jaa-z::before{content:"·";margin:0 6px 0 2px}
+.jaa-zeile{background:var(--flaeche);border:1px solid var(--linie-weich);border-left:2px solid var(--linie-stark);border-radius:var(--r-s);padding:var(--sp-2) var(--sp-3)}
+.jaa-zeile-t{font-weight:var(--fw-text);font-size:var(--t-text)}
+.jaa-p{padding:0;border-radius:0;background:none;font-size:var(--t-mikro);font-weight:var(--fw-text);letter-spacing:.08em;text-transform:uppercase;color:var(--tx-muted)}
+.jaa-p-stand{background:none;color:var(--tinte)}
+.jaa-wartet{border-left:2px solid var(--st-warn);border-radius:0;background:none;padding:2px 0 2px var(--sp-3)}
+.jaa-btn,.jar-btn{border:1px solid var(--linie);border-radius:var(--r-s);font-weight:var(--fw-text);font-size:var(--t-klein);
+ transition:background var(--tr-fix),border-color var(--tr-fix)}
+.jaa-btn:hover:not([disabled]),.jar-btn:hover:not([disabled]){background:var(--flaeche-tief);border-color:var(--linie-stark)}
+.jaa-btn-stark,.jaa-btn-stark:hover:not([disabled]){background:var(--tinte);border-color:var(--tinte);color:var(--flaeche);font-weight:var(--fw-text)}
+.jar{font-size:var(--t-klein)}
+.jar-btn-an,.jar-btn-an:hover:not([disabled]){background:var(--akzent-weich);border-color:var(--akzent);color:var(--akzent-tx);font-weight:var(--fw-text)}
+.jar-kz-z{font-weight:var(--fw-stark)}
+.jar-kz-q{font-size:var(--t-klein)}
+[data-theme=dark] .jaa-zeile,[data-theme=dark] .jaa-btn,[data-theme=dark] .jar-btn{background:var(--flaeche);color:var(--tinte)}
+[data-theme=dark] .jaa-btn-stark{background:var(--tinte);color:var(--flaeche)}
+[data-theme=dark] .jaa-p{background:none}
+[data-theme=dark] .jaa-p-stand{background:none;color:var(--tinte)}
+
+/* 11 . AU BUREAU, les gestes sont compacts (32 px), comme ceux de la bande
+   et de la grille ; sous 621 px la regle generale du pouce reste maitresse
+   (44 px), et la phrase de tete garde un cran de plus que le texte. */
+@media screen and (min-width:621px){
+ .ja-chip,.ja-btn,.jaa-btn,.jar-btn{min-height:32px}
+ .ja-ic{width:32px;height:32px}
+ .ja-eingabe .ja-ic-gross,.ja-eingabe .ja-btn{min-height:var(--tap)}
+ .ja-eingabe .ja-ic-gross{width:var(--tap);height:var(--tap)}
+}
+@media (max-width:430px){
+ .ja-titel{font-size:var(--t-titel)}
+ .ja-kopf{font-size:var(--t-titel)}
+ .ja-name,.ja-nam,.ja-satz,.ja-frage-t{font-size:var(--t-text)}
+ .ja-karte-z,.ja-hinweis{font-size:var(--t-klein)}
+ .ja-reiter{gap:0}
+ .ja-reit{font-size:var(--t-klein)}
+}
+/* ---- fin S10 quater JOSAN-ASSISTENT ---- */
+
+/* ============================================================
+   WORTLAUT 435 . 07.10.2026 - EFFACER UNE LIGNE, EFFACER UNE BAUSTELLE.
+   « on doit egalement pouvoir löschen un baustelle..ce n est pas le cas
+   actuelement...on doit pouvoir löschen une ligne.. ». Les deux gestes
+   vivent sur le bandeau de la ligne (a cote de Soll) et dans le Kasten
+   ouvert. Ils ont la voix des autres gestes de filet ; le rouge ne vient
+   qu au survol, et seulement sur le lisere et le mot : un geste destructeur
+   se reconnait, il ne crie pas avant qu on le touche. Jetons seulement.
+   ============================================================ */
+.wm-zl-loeschen:hover,.wm-zl-loeschen:focus-visible{border-color:var(--st-gefahr);color:var(--st-gefahr);background:var(--st-gefahr-fl)}
+[data-theme=dark] .wm-zl-loeschen:hover,[data-theme=dark] .wm-zl-loeschen:focus-visible{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
+.k2-mini[data-anker="kasten.zeile-loeschen"]{width:auto;padding:0 10px;font-size:var(--t-klein);font-weight:var(--fw-text);white-space:nowrap}
+/* ---- fin WORTLAUT 435 ---- */
+
+/* ============================================================
+   WORTLAUT 437 . 07.10.2026 - LE PLANUNGSASSISTENT A UNE HAUTEUR NORMALE.
+   « le plannungsassistant ne doit pas etre long en fonction des données.il
+   doit avoir une taille normal..pour resoudre le probleme on peut
+   scroller...faut pas que les infos le rende extrement long ».
+   Mesure a 1280 x 900 avant ce bloc : le panneau rendait 859 px, dont 769
+   pour son corps, sur la semaine de demo. Le corps (.pa2-koerper : la phrase,
+   les onglets, la liste Zu tun, les propositions) recoit une hauteur
+   maximale et defile a l interieur ; l en-tete (.pa2-kopf) reste au-dessus,
+   hors du defilement. Le tiroir du telephone garde sa propre hauteur.
+   ============================================================ */
+@media (min-width:621px){
+ .pa2-koerper{max-height:min(56vh,560px);overflow-y:auto;overscroll-behavior:contain;
+  padding-right:var(--sp-1);scrollbar-gutter:stable}
+}
+/* Sous 621 px, le corps est le TIROIR (.pa2-koerper.pa2-auf, 86vh, defile
+   deja) : la regle du bureau ne le touche pas. */
+/* ---- fin WORTLAUT 437 ---- */
 
 `;

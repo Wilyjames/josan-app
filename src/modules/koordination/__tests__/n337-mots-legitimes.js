@@ -39,4 +39,10 @@ export const MOTS_LEGITIMES = {
   // 02.10.2026 : « se poate planifica » est l infinitif, et non l impératif
   // « planifică » amputé de son signe.
   ro: new Set(["planifica"]),
+  // 07.10.2026 : « Kasten » est le terme allemand que l'écran polonais garde
+  // tel quel (« Ten Kasten », « ani nr faktury na Kasten »), comme le
+  // français garde « Kästen ». Le soupçon est né quand « Dieser Kasten » est
+  // entré au dictionnaire (Wochenplan, Wortlaut 420 à 424) à côté du pluriel
+  // « Kästen » déjà présent : « Kasten » n'est pas « Kästen » sans son tréma.
+  pl: new Set(["kasten"]),
 };

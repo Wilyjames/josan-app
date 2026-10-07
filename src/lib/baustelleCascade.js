@@ -117,16 +117,21 @@ async function kaskadeVerweigern(aktion, { wer, drole, ziel, grund }) {
 const norm = (v) => clean(v).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
 const blockTitel = (b) => clean((b && b.titles || []).find(Boolean));
 
-export function baustellenLoeschplan(weeks = [], { weekTag, bi, baustelle, baustellen: mehrere = [], alles = false } = {}) {
+// Wortlaut 435 (07.10.2026) : « on doit pouvoir löschen une ligne ». Sans
+// nom de Baustelle, le plan vise UNE semaine et une LISTE de Kasten (`bis`,
+// les Spuren d'une ligne), pas seulement un index : la Baustelle reste dans
+// les autres semaines, et ses magasins par nom ne sont pas touches.
+export function baustellenLoeschplan(weeks = [], { weekTag, bi, bis = [], baustelle, baustellen: mehrere = [], alles = false } = {}) {
   const ziel = norm(baustelle);
   const ziele = new Set([ziel, ...(mehrere || []).map(norm)].filter(Boolean));
+  const indizes = new Set([bi, ...(bis || [])].filter((n) => Number.isInteger(n) && n >= 0));
   const refs = [];
   const maps = new Map();
   const neuWeeks = (weeks || []).map((w, wi) => {
     const alte = w.blocks || [];
     const entfernen = new Set();
     alte.forEach((b, oldBi) => {
-      const gleich = alles || (ziele.size ? ziele.has(norm(blockTitel(b))) : (w.tag === weekTag && oldBi === bi));
+      const gleich = alles || (ziele.size ? ziele.has(norm(blockTitel(b))) : (w.tag === weekTag && indizes.has(oldBi)));
       if (gleich) {
         entfernen.add(oldBi);
         refs.push({ weekTag: w.tag, wi, bi: oldBi, key: `${w.tag}|${oldBi}`, titel: blockTitel(b),
@@ -138,8 +143,17 @@ export function baustellenLoeschplan(weeks = [], { weekTag, bi, baustelle, baust
     maps.set(w.tag, { wi, entfernen, indexMap });
     return entfernen.size ? { ...w, blocks: alte.filter((_, i) => !entfernen.has(i)) } : w;
   });
-  const namen = [...new Set([...refs.map((r) => clean(r.titel)), ...(mehrere || []).map(clean)].filter(Boolean))];
-  if (clean(baustelle) && !namen.some((x) => norm(x) === ziel)) namen.push(clean(baustelle));
+  // Wortlaut 435 : vise par INDEX (une ligne, une semaine), le plan ne porte
+  // AUCUN nom. Sinon les magasins tenus par nom (Material/QR, Dateien,
+  // Zuordnungen) partiraient pour une Baustelle qui vit encore ailleurs.
+  // Un index seul (`bi`, la forme d'avant) garde ses noms : les lignes d'index
+  // des fichiers tenues par nom partent avec lui (r21). Seule la LISTE `bis`
+  // d'une ligne (435) est muette sur le nom.
+  const nachName = alles || ziele.size > 0 || !(Array.isArray(bis) && bis.length > 0);
+  const namen = nachName
+    ? [...new Set([...refs.map((r) => clean(r.titel)), ...(mehrere || []).map(clean)].filter(Boolean))]
+    : [];
+  if (nachName && clean(baustelle) && !namen.some((x) => norm(x) === ziel)) namen.push(clean(baustelle));
   return { baustelle: clean(baustelle), baustellen: namen, alles: !!alles, refs, maps, weeks: neuWeeks };
 }
 

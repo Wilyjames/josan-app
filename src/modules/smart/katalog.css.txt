@@ -15,21 +15,21 @@
 
 .kat-wrap{display:flex;flex-direction:column;gap:var(--sp-4);padding:var(--sp-3) 0}
 .kat-kopf{display:flex;flex-direction:column;gap:var(--sp-1)}
-.kat-titel{font:var(--t-titel);color:var(--tinte);margin:0}
-.kat-sub{font:var(--t-klein);color:var(--tx-muted);margin:0}
+.kat-titel{font-size:var(--t-titel);color:var(--tinte);margin:0}
+.kat-sub{font-size:var(--t-klein);color:var(--tx-muted);margin:0}
 
 .kat-leiste{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2)}
 .kat-suche{flex:1 1 220px;min-width:0;min-height:var(--tap);padding:0 var(--sp-2);
-  font:var(--t-text);color:var(--tinte);background:var(--flaeche);
+  font-size:var(--t-text);color:var(--tinte);background:var(--flaeche);
   border:1px solid var(--linie);border-radius:var(--r-s)}
 .kat-suche:focus-visible{outline:2px solid var(--fokus);outline-offset:1px}
 .kat-schalter{display:inline-flex;align-items:center;gap:var(--sp-2);
-  min-height:var(--tap);font:var(--t-klein);color:var(--tx-muted)}
+  min-height:var(--tap);font-size:var(--t-klein);color:var(--tx-muted)}
 
-.kat-leer{font:var(--t-text);color:var(--tx-muted);margin:0}
+.kat-leer{font-size:var(--t-text);color:var(--tx-muted);margin:0}
 
 .kat-gruppe{display:flex;flex-direction:column;gap:var(--sp-2)}
-.kat-gruppe-titel{font:var(--t-kopf);color:var(--tinte);margin:0;
+.kat-gruppe-titel{font-size:var(--t-kopf);color:var(--tinte);margin:0;
   padding-bottom:var(--sp-1);border-bottom:1px solid var(--linie-weich)}
 .kat-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-1)}
 
@@ -37,22 +37,22 @@
   padding:var(--sp-2);border-radius:var(--r-s);background:var(--flaeche);
   border:1px solid var(--linie-weich)}
 
-.kat-marke{flex:0 0 auto;font:var(--t-mikro);font-weight:var(--fw-stark);
+.kat-marke{flex:0 0 auto;font-size:var(--t-mikro);font-weight:var(--fw-stark);
   text-transform:uppercase;letter-spacing:.04em;padding:2px var(--sp-1);
   border-radius:var(--r-voll)}
 .kat-marke-frage{color:var(--st-info);background:var(--st-info-fl)}
 .kat-marke-auftrag{color:var(--st-warn);background:var(--st-warn-fl)}
 
-.kat-satz{flex:1 1 240px;min-width:0;font:var(--t-text);color:var(--tinte);
+.kat-satz{flex:1 1 240px;min-width:0;font-size:var(--t-text);color:var(--tinte);
   text-align:left;overflow-wrap:break-word}
 .kat-klick{min-height:var(--tap);background:none;border:0;padding:0;cursor:pointer;
   color:var(--akzent-tx);text-decoration:underline;text-underline-offset:3px}
 .kat-klick:hover{color:var(--akzent)}
 .kat-klick:focus-visible{outline:2px solid var(--fokus);outline-offset:2px;border-radius:var(--r-s)}
 
-.kat-hinweis{flex:0 0 auto;font:var(--t-mikro);color:var(--st-neutral);
+.kat-hinweis{flex:0 0 auto;font-size:var(--t-mikro);color:var(--st-neutral);
   background:var(--st-neutral-fl);padding:2px var(--sp-1);border-radius:var(--r-voll)}
-.kat-traeger{flex:1 1 100%;font:var(--t-mikro);color:var(--tx-muted)}
+.kat-traeger{flex:1 1 100%;font-size:var(--t-mikro);color:var(--tx-muted)}
 
 .kat-gesperrt{opacity:.72;border-style:dashed}
 .kat-gesperrt .kat-satz{color:var(--tx-muted)}

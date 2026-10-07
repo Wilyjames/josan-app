@@ -138,7 +138,17 @@ describe("n°160 · KETTE — du journal jusqu'au jour affiché", () => {
     // ② l'en-tête du jour, dans le Kasten ouvert
     expect(APP).toMatch(/<RichtigstellungMarke bezug=\{\{weekTag:week\.tag,bi,tag:d\}\}\/>/);
     const iTag = APP.indexOf("bezug={{weekTag:week.tag,bi,tag:d}}");
-    expect(APP.slice(Math.max(0, iTag - 300), iTag)).toMatch(/k2-dayh/);
+    // 07.10.2026 (Wortlaut 374 et 424) : le bouton « Tag duplizieren » s'est
+    // glissé entre l'ouverture de l'en-tête et la marque. Ce qui est jugé ici
+    // n'est pas une distance en caractères mais l'appartenance : la marque
+    // vit dans l'en-tête du jour, donc l'en-tête ouvert le plus proche avant
+    // elle est `k2-dayh`, et aucun autre bloc n'a été ouvert entre les deux.
+    const iKopf = APP.lastIndexOf('className="k2-dayh"', iTag);
+    expect(iKopf, "aucun en-tête k2-dayh avant la marque").toBeGreaterThan(-1);
+    const entreDeux = APP.slice(iKopf, iTag);
+    expect(entreDeux.length, "la marque s'est éloignée de l'en-tête du jour").toBeLessThan(1200);
+    expect(entreDeux, "un autre bloc s'est ouvert entre l'en-tête et la marque")
+      .not.toMatch(/<div className="k2-(?!dn)/);
   });
 
   it("⑨ le motif voyage : la marque montre grund, auteur et l'écart démenti", () => {

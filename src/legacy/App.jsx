@@ -3912,6 +3912,7 @@ function Dispo(props){
     return()=>window.removeEventListener("keydown",beiTab);
   },[menuOpen]);
   const[planZiel,setPlanZiel]=useState(null); // deep-link cloche → ouvrir un Kasten « en grand » (Wortlaut 18.07)
+  const[personZiel,setPersonZiel]=useState(null); // clause 407, N3 : la Personalakte d'un homme ({id,t})
   // Test final 10.08 · S-082 : deep-link cloche → LE Leistungsnachweis, pas la liste.
   const[lnZiel,setLnZiel]=useState(null);
   // 04.09.2026 (20 h 05) — deep-link cloche → LE fil de chantier visé, pas la
@@ -4491,6 +4492,7 @@ function Dispo(props){
     const pc=ortDerSchirme.phasec;
     if(pc&&pc.schirm==="akte"&&pc.baustelleKey){const o=akteObjekt(data.weeks,pc.baustelleKey);if(o)return o;}
     if(view==="plan"&&ortDerSchirme.kasten!=null)return{art:"kasten",bi:ortDerSchirme.kasten};
+    if(view==="bestaetigungen"&&ortDerSchirme.person)return{art:"person",id:ortDerSchirme.person};
     return null;})();
   const ortPfad=adresseBauen({view,montag:data.weeks[wi]&&data.weeks[wi].monday,objekt:ortObjekt});
   const ortPfadRef=useRef(ortPfad);
@@ -4508,7 +4510,8 @@ function Dispo(props){
     if(smartDossier&&ausser!=="dossier")setSmartDossier(null);
     const pc=phaseCStand();
     if(pc&&pc.schirm==="akte"&&ausser!=="akte")phaseCSchliessen();
-    if(ortDerSchirme.kasten!=null&&ausser!=="kasten")setPlanZiel({zu:true,t:Date.now()});};
+    if(ortDerSchirme.kasten!=null&&ausser!=="kasten")setPlanZiel({zu:true,t:Date.now()});
+    if(ortDerSchirme.person&&ausser!=="person")setPersonZiel({id:"",t:Date.now()});};
   const ortAnwenden=(a)=>{
     if(!a)return;
     const zielPfad=adresseNormal(a);
@@ -4534,7 +4537,11 @@ function Dispo(props){
       if(a.view==="plan"&&w&&w.blocks&&w.blocks[o.bi])setPlanZiel({bi:o.bi,weekTag:w.tag,t:Date.now()});else nichtMehr();}
     else if(o.art==="akte"){const k=akteSchluessel(data.weeks,o);
       if(k)phaseCOeffnen({schirm:"akte",baustelleKey:k});else nichtMehr();}
-    else if(o.art==="dossier"){ortDossierWartet.current=o.empreinte;ortDossierAufloesen();}};
+    else if(o.art==="dossier"){ortDossierWartet.current=o.empreinte;ortDossierAufloesen();}
+    else if(o.art==="person"){
+      // Par l'empreinte de l'id, jamais par l'id : un id peut être le nom.
+      const id=idZurEmpreinte((data.stammdaten.mitarbeiter||[]).map(m=>m&&m.id),o.empreinte);
+      if(id)setPersonZiel({id,t:Date.now()});else nichtMehr();}};
   // Le dossier se retrouve par son empreinte parmi les décisions du profil ;
   // tant que la file n'est pas lue, il attend (effet ci-dessous).
   const ortDossierAufloesen=()=>{const e=ortDossierWartet.current;if(!e||!menueWelt)return;
@@ -4578,10 +4585,16 @@ function Dispo(props){
     if(o.art==="kasten")return{art:"kasten",text:blockTitel(data.weeks[wi],o.bi)};
     if(o.art==="akte"){const k=akteSchluessel(data.weeks,o);const i=k?data.weeks.findIndex(w=>w.tag===k.split("|")[0]):-1;
       const t=i>=0?blockTitel(data.weeks[i],o.bi):"";return{art:"akte",text:t?tt("Akte")+" · "+t:tt("Akte")};}
+    if(o.art==="person"){const m=(data.stammdaten.mitarbeiter||[]).find(x=>x&&String(x.id)===o.id);return{art:"person",text:m?m.name:""};}
     return null;})();
   const navFaden=fadenBauen({navg:NAVG,view,
     woche:WOCHEN_SICHTEN.includes(view)&&data.weeks[wi]?kwText(data.weeks[wi].monday,tt("KW")):"",
     sache:fadenSache});
+  // N3 : les décisions de la file du profil, telles que la loupe les lit.
+  const sucheEntscheidungen=useMemo(()=>{if(!sucheOpen||!menueWelt)return null;
+    try{return entscheidungenFuer(drole,menueWelt).filter(Boolean).map(e=>({id:e.id,titel:tt(e.text),
+      sub:[e.baustelle,e.tag||(e.wochentag?tt(e.wochentag):"")].filter(Boolean).join(" · ")}));}
+    catch{return null;}},[sucheOpen,menueWelt,drole]);
   const fadenGeste=(t)=>{if(!t)return;
     if(t.art==="gruppe"){setOpenGrp(t.wert);
       try{if(window.matchMedia&&window.matchMedia("(max-width:1020px)").matches)setMenuOpen(true);}catch{/* pas de matchMedia : le menu de côté est visible */}
@@ -5100,7 +5113,7 @@ function Dispo(props){
               A5 : sicheresZiel garantit une cible ouvrable par le rôle courant (jamais de clic mort). */}
           <NotificationBell who={{art:"dispo",drole}} toast={props.toast}
             onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole}))}/>
-          <button className="mbt" title={tt("Suche in der ganzen App")} onClick={()=>setSucheOpen(true)}>🔎</button>
+          <button className="mbt" data-anker="schale-suche-oeffnen" title={tt("Suche in der ganzen App")} onClick={()=>setSucheOpen(true)}>🔎</button>
           {/* m-dup : outils déjà présents dans le pied du tiroir ☰ → masqués sur
               petit écran pour que la barre tienne sur UNE ligne (titre lisible). */}
           <button className="mbt m-dup" title={tt("Hell / Dunkel")} onClick={()=>setUi({...ui,theme:ui.theme==="dunkel"?"hell":"dunkel"})}>{ui.theme==="dunkel"?"☀️":"🌙"}</button>
@@ -5115,7 +5128,14 @@ function Dispo(props){
       <NavFaden teile={navFaden} onTeil={fadenGeste} onLink={linkKopieren}/>
       {/* n°281 : `fin` porte les factures SAISIES A LA MAIN — sans lui la loupe
           ne relit qu'une des deux portes par lesquelles l'argent entre. */}
+      {/* 07.10.2026 · clause 407, lot N3 — la loupe connaît les écrans du menu
+          DU PROFIL (`NAV`, déjà filtré par les droits) et les décisions de sa
+          file ; elle ouvre la chose trouvée (Akte, Personalakte, dossier) et
+          passe la phrase à Josan quand rien ne répond. */}
       {sucheOpen&&<GlobalSearch data={data} antraege={antraege} rechnreg={props.rechnreg} fin={props.fin} allow={allow}
+        schirme={NAV.flatMap(([grp,items])=>items.map(([id,lbl])=>({view:id,label:lbl,gruppe:grp})))}
+        entscheidungen={sucheEntscheidungen}
+        onFragen={(satz)=>{setAssistentStart({text:String(satz||""),t:Date.now()});go("assistent");}}
         onClose={()=>setSucheOpen(false)}
         onNavigate={(v,z)=>{if(!v)return;
           if(z&&z.weekTag){const idx=data.weeks.findIndex(w=>w.tag===z.weekTag);if(idx>=0)setWi(idx);}
@@ -5123,8 +5143,12 @@ function Dispo(props){
           // ici rouvrirait l'article « sur aucune unité », et le mot
           // « Nr. 002 » du résultat serait décoratif.
           if(z&&z.matId){setMatDeepId(z.matId);setMatDeepUnit(z.einheitNr||null);}
-          go(v);
-          if(v==="plan"&&z&&z.bi!=null)setPlanZiel({bi:z.bi,weekTag:z.weekTag||null,t:Date.now()});}}/>}
+          if(!go(v))return;
+          if(v==="plan"&&z&&z.bi!=null)setPlanZiel({bi:z.bi,weekTag:z.weekTag||null,t:Date.now()});
+          // N3 : la chose trouvée s'ouvre elle-même.
+          if(z&&z.baustelleKey)phaseCOeffnen({schirm:"akte",baustelleKey:z.baustelleKey});
+          if(z&&z.dossierId)setSmartDossier(z.dossierId);
+          if(z&&z.personId&&v==="bestaetigungen")setPersonZiel({id:z.personId,t:Date.now()});}}/>}
       <div className="content">
       {/* 01.10.2026 · S4 (Wortlaut 274, §9) — LE KOMPASS, EN TÊTE DE L'ÉCRAN
           D'ACCUEIL DU PROFIL. Aucun écran neuf, aucune vue retirée : une
@@ -5513,7 +5537,7 @@ function Dispo(props){
             baustellen={aktiveBaustellenNamen(data.weeks)} einstellungen={data.stammdaten}
             akteur={akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Verwaltung"}
             weeks={data.weeks} qualis={props.qualis}
-            onVorschauAktion={(a)=>go(a.ziel)}/>}
+            onVorschauAktion={(a)=>go(a.ziel)} personZiel={personZiel}/>}
         {/* P5 : profil TEAMLEITER — coordination (todos aller Abteilungen +
             zuweisen, Ziele, Überwachung, Eskalationen). goto guardé par allow. */}
         {["koord","todosall","ziele","ueberwachung"].includes(view)&&
@@ -5879,7 +5903,7 @@ function wbStatus(D){
 // que le catalogue STATUS, pour qu'ils ne puissent plus diverger), jamais de la
 // classe de couleur. Le drapeau `kritisch` garde sa couleur et son ⚠ : ce n'est
 // pas un statut, il ne s'affiche donc pas comme tel.
-function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onOpen,onAddDay,onDelSchicht,onTagAktivieren,onDuplizieren,onSpuren,onSoll}){
+function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onOpen,onAddDay,onDelSchicht,onTagAktivieren,onDuplizieren,onSpuren,onSoll,onLoeschen}){
   // Wortlaut 374 : l'état du compteur de l'incomplet (filtre et saut). Posé
   // AVANT le retour anticipé : un hook ne vit jamais derrière une condition.
   const [nurLuecken,setNurLuecken]=useState(false);
@@ -6190,6 +6214,15 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
             {onSoll&&<button type="button" className="wm-zl-plus" data-anker="wochenplan.soll"
               title={tt("Sollbesetzung der Baustelle festlegen")}
               onClick={e=>{e.stopPropagation();onSoll(L.kopf.bi);}}>{tt("Soll")}</button>}
+            {/* Wortlaut 435 : « on doit egalement pouvoir löschen un baustelle
+                ..on doit pouvoir löschen une ligne ». Les deux portees, sur
+                la ligne meme : cette semaine seule, ou la Baustelle partout. */}
+            {onLoeschen&&<button type="button" className="wm-zl-plus wm-zl-loeschen" data-anker="wochenplan.zeile-loeschen"
+              title={tt("Nur diese Zeile löschen: die Kästen dieser Baustelle in dieser Woche")}
+              onClick={e=>{e.stopPropagation();onLoeschen(L.kopf.bi,true);}}>🗑 {tt("Zeile")}</button>}
+            {onLoeschen&&<button type="button" className="wm-zl-plus wm-zl-loeschen" data-anker="wochenplan.baustelle-loeschen"
+              title={tt("Baustelle überall löschen: alle Wochen, mit allem, was dazugehört")}
+              onClick={e=>{e.stopPropagation();onLoeschen(L.kopf.bi,false);}}>🗑 {tt("Baustelle")}</button>}
           </span>
         </div>
         {/* Wortlaut 406 : Früh, Spät et Nacht restent dans la MÊME ligne, dans
@@ -7821,7 +7854,15 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       }catch(e){console.warn("[plan] dup-reindex",e);
         toast(tt("Die Nummerierung konnte nicht überall nachgezogen werden — bitte die Seite neu laden."),"err");}
     })();};
-  const delB=async(bi)=>{
+  // Wortlaut 435 (07.10.2026) : « on doit egalement pouvoir löschen un
+  // baustelle..ce n est pas le cas actuelement...on doit pouvoir löschen une
+  // ligne ». Deux portees, une seule cascade :
+  //  · `nurZeile` : la LIGNE de cette semaine (le Kasten et ses Spuren de la
+  //    meme Baustelle, lib/schichtSpuren.js `zeilenBilden`) ; la Baustelle
+  //    reste dans les autres semaines, ses magasins par nom aussi ;
+  //  · sinon : la Baustelle PARTOUT (Wortlaut 40, cascade complete), comme
+  //    depuis le 04.08.
+  const delB=async(bi,{nurZeile=false}={})=>{
     if(nurLesen)return;
     const block=week.blocks[bi];if(!block)return;
     // S77 — verrou synchrone : tant que la cascade travaille sur CE Kasten,
@@ -7833,9 +7874,16 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     const titel=originalTitel||`${tt("Baustelle")} ${bi+1}`;
     // Wortlaut 40 (réaffirmé le 04.08) : suppression manuelle = TOUT est
     // exclu, dans toute l'application — la cascade complète, toujours.
-    const plan=baustellenLoeschplan(data.weeks,{weekTag:week.tag,bi,baustelle:originalTitel});
+    const zeileBis=nurZeile?((zeilenBilden(week).find(L=>L.kaesten.some(k=>k.bi===bi))||{kaesten:[{bi}]}).kaesten.map(k=>k.bi)):[];
+    const plan=nurZeile
+      ?baustellenLoeschplan(data.weeks,{weekTag:week.tag,bi,bis:zeileBis})
+      :baustellenLoeschplan(data.weeks,{weekTag:week.tag,bi,baustelle:originalTitel});
     // Cascade sur toute l'application, réparable seulement par un backup.
-    if(!await frage({titel:tt("Baustelle wirklich vollständig löschen?"),text:titel,
+    if(nurZeile){
+      if(!await frage({titel:tt("Diese Zeile wirklich löschen?"),text:`${titel} · ${weekLabel(week)}`,
+        details:`${plan.refs.length} ${tt("Baustellenkasten")} · ${tt("nur diese Woche")} · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen\n\n${tt("Die Baustelle bleibt in den anderen Wochen bestehen.")}\n${tt("Dieser Schritt ist unwiderruflich.")}`,
+        wort:tt("LÖSCHEN"),okLabel:tt("OK, Zeile löschen")}))return;
+    }else if(!await frage({titel:tt("Baustelle wirklich vollständig löschen?"),text:titel,
       details:`${plan.refs.length} ${tt("Baustellenkasten")} · Material/QR · Rückgaben · LN · Dateien · Zuordnungen · Benachrichtigungen\n\n${tt("Diese Löschung betrifft die ganze Anwendung und kann nur über ein Backup wiederhergestellt werden.")}\n${tt("Dieser Schritt ist unwiderruflich.")}\n${tt("Klassierte Dokumente werden nicht gelöscht: sie werden archiviert und bleiben im Datencenter lesbar.")}`,
       wort:tt("LÖSCHEN"),okLabel:tt("OK, löschen")}))return;
     // Le mot est écrit, la maison part : le verrou s'arme AVANT le premier
@@ -9033,8 +9081,12 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
           {!nurLesen&&<button className="k2-mini" title={tt("Duplizieren")} onClick={()=>{dupB(bi).catch(e=>console.warn("[plan] duplizieren",e));}}>{I.copy}</button>}
           {/* S77 — pendant la cascade (~50 magasins), le Kasten est encore là :
               l'écran doit dire qu'il part, et le bouton ne doit plus repartir. */}
-          {!nurLesen&&<button className="k2-mini danger" disabled={loeschtBi===bi}
-            title={loeschtBi===bi?tt("wird gelöscht …"):tt("Löschen")}
+          {/* Wortlaut 435 : la ligne de cette semaine seule, ou la Baustelle partout. */}
+          {!nurLesen&&<button className="k2-mini danger" disabled={loeschtBi===bi} data-anker="kasten.zeile-loeschen"
+            title={loeschtBi===bi?tt("wird gelöscht …"):tt("Nur diese Zeile löschen: die Kästen dieser Baustelle in dieser Woche")}
+            onClick={()=>delB(bi,{nurZeile:true})}>{loeschtBi===bi?"⏳":"🗑 "+tt("Zeile")}</button>}
+          {!nurLesen&&<button className="k2-mini danger" disabled={loeschtBi===bi} data-anker="kasten.baustelle-loeschen"
+            title={loeschtBi===bi?tt("wird gelöscht …"):tt("Baustelle überall löschen: alle Wochen, mit allem, was dazugehört")}
             onClick={()=>delB(bi)}>{loeschtBi===bi?"⏳":tt("×")}</button>}
           <button className="k2-close" onClick={closeDetail}>✕ {tt("Zuklappen")}</button></div></div>
       <div className="k2-strip"><span className="k2-ic">⚑</span>
@@ -10944,7 +10996,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       // meme si on passait `melde` ici par distraction, il n'arriverait pas
       // de l'autre cote. C'est la garde structurelle de U6.3, pas un rappel.
       const plan=uebernahmePlan(sim,nurLesefaehigkeiten({
-        lesen:(bi,pi,tag)=>{const z=week.blocks[bi]?.pers[pi]?.perDay[tag]||{};return z.gemeldet||"";},
+        // Wortlaut 436 : la simulation lit la personne EFFECTIVE de la cellule
+        // (« abgerechnet als », sinon « gemeldet als »), comme tout l'ecran.
+        lesen:(bi,pi,tag)=>{const z=week.blocks[bi]?.pers[pi]?.perDay[tag]||{};return effektiveZelle(z).name||"";},
         tuer:(ma,tag)=>tuer(ma,dayDate(week.monday,tag)),
       }));
       return(<div className="geld-banner no-print reihe" style={{border:`2px dashed ${m.abgelaufen?C.red:"#B0893C"}`}}>
@@ -11032,7 +11086,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         </div>}
       </div>);})()}
     <WochenboardGrid week={week} wi={wi} conf={conf} bestVon={(bi,d,pi)=>best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`)} search={search} filters={filters} maxH={openBi!=null?mosaicH:null} qualis={qualis} arbzg={arbzg} onOpen={openKasten} onAddDay={nurLesen?null:addForDay} onDelSchicht={nurLesen?null:delSchicht} onTagAktivieren={nurLesen?null:(bi,d)=>{toggleDay(bi,d).catch(e=>console.warn("[plan] Tag aktivieren",e));}}
-      onDuplizieren={nurLesen?null:dupOeffnen} onSpuren={nurLesen?null:spurenOeffnen} onSoll={nurLesen?null:sollOeffnen}/>
+      onDuplizieren={nurLesen?null:dupOeffnen} onSpuren={nurLesen?null:spurenOeffnen} onSoll={nurLesen?null:sollOeffnen}
+      onLoeschen={nurLesen?null:(bi,nurZeile)=>{delB(bi,{nurZeile:!!nurZeile}).catch(e=>console.warn("[plan] loeschen",e));}}/>
     {sollBogen&&week.blocks[sollBogen.bi]&&(()=>{const bg=sollBogen;const b=week.blocks[bg.bi];
       const titel=clean((b.titles||[]).find(Boolean))||tt("Baustelle");
       const setZ=(i,patch)=>setSollBogen(x=>({...x,zeilen:x.zeilen.map((z,j)=>j===i?{...z,...patch}:z)}));
