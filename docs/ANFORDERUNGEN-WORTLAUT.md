@@ -8090,3 +8090,12 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    a lu le classeur pendant qu'il changeait (plan : 7 Kästen en KW 42, écrit :
    11) ; il se recalcule sur une sauvegarde fraîche et ce fichier, plan montré,
    puis s'écrit de nouveau si le contenu en ligne diffère du classeur.]
+
+« on doit egalement pouvoir löschen un baustelle..ce n est pas le cas actuelement...on doit pouvoir löschen une ligne.. » (07.10.2026, Wilfrid, CEO, à 23 h 31, dans la fenêtre de coordination)
+
+[→ (435) DANS LE WOCHENPLAN, ON PEUT EFFACER UNE BAUSTELLE (UN KASTEN ENTIER) ET
+   EFFACER UNE LIGNE ; CE N'EST PAS LE CAS AUJOURD'HUI. Reçu le 07.10.2026.
+   Le geste vit dans le Baustellenkasten à côté des outils (424), demande une
+   confirmation qui nomme ce qui part, passe par la porte d'écriture du plan
+   avec sa trace au Verlauf, et laisse un retour possible ; au téléphone
+   comme au bureau, dans les six langues.]
