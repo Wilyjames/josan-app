@@ -29,6 +29,8 @@ import { fahrzeugFuerMitarbeiterAm } from "../../../modules/fuhrpark/logic.js";
 import { arbzgMessung, ARBZG_MINUTEN } from "../../arbzg.js";
 import { DRAUSSEN_STATUS } from "../../../modules/material/logic.js";
 import { varianteText } from "../../zwilling/variante.js";
+import { antragOffen, statusInfo } from "../../../modules/antraege/logic.js";
+import { unterweisungStand } from "../../unterweisung-stand.js";
 
 const ALLE_ANSICHTEN = new Set(Object.values(DISPO_ALLOW).flat());
 
@@ -356,6 +358,49 @@ describe("SMART · E1 · les six sources branchées", () => {
     // Et ce qui MANQUAIT à la simulation se dit : une variante calculée sur
     // des sources incomplètes n'est pas un verdict.
     expect(g.eintraege.some((e) => e.namen.includes("verfuegbarkeit"))).toBe(true);
+  });
+
+  it("㉕  les Anträge : `antragOffen` juge, pas une liste de statuts écrite ici", () => {
+    const antraege = [
+      { name: "Adel Mansour", typ: "tausch", status: "genehmigt" },   // approuvé ≠ fini
+      { name: "Adel Mansour", typ: "vorschuss", status: "kollege" },
+      { name: "Adel Mansour", typ: "vorschuss", status: "umgesetzt" }, // clos
+      { name: "Bea Bauer", typ: "tausch", status: "beantragt" },       // quelqu'un d'autre
+    ];
+    const g = nachTitel(verbundenFuer(PERSON, { antraege }))["Anträge"];
+    expect(g.gelesen).toBe(true);
+    // Le piège exact du n°69 : « genehmigt » et « kollege » sont OUVERTS — un
+    // Tausch approuvé attend encore son inscription au plan. Une liste écrite
+    // ici les aurait perdus, et le compteur aurait dit « rien à faire ».
+    expect(antragOffen("genehmigt"), "le juge le dit lui-même").toBe(true);
+    expect(antragOffen("umgesetzt")).toBe(false);
+    expect(g.eintraege).toHaveLength(2);
+    // Le mot de l'état vient de `statusInfo`, pour que le volet et le panneau
+    // des Anträge disent la même chose.
+    expect(g.eintraege.some((e) => e.namen.includes(statusInfo("kollege").label))).toBe(true);
+  });
+
+  it("㉖  les Unterweisungen : « sans échéance » n'est pas « expirée »", () => {
+    const welt = {
+      jetzt: "2026-10-07",
+      unterweisungen: [
+        { maName: "Adel Mansour", titel: "Sicherungsposten", ablaufAm: "2027-12-01" }, // gültig
+        { maName: "Adel Mansour", titel: "Erste Hilfe", ablaufAm: "2026-10-20" },      // läuft ab
+        { maName: "Adel Mansour", titel: "Brandschutz", ablaufAm: "2020-01-01" },      // abgelaufen
+        { maName: "Adel Mansour", titel: "Hausordnung", ablaufAm: "" },                // ohne Ablauf
+      ],
+    };
+    const g = nachTitel(verbundenFuer(PERSON, welt))["Unterweisungen"];
+    expect(g.gelesen).toBe(true);
+    // Trois entrées : tout ce qui n'est pas « gueltig ». Et chacune porte SON
+    // état — confondre « ohne_ablauf » et « abgelaufen » condamnerait une
+    // Unterweisung permanente, ce que la source refuse explicitement.
+    expect(g.eintraege).toHaveLength(3);
+    const staende = g.eintraege.flatMap((e) => e.namen);
+    expect(staende).toContain("laeuft_ab");
+    expect(staende).toContain("abgelaufen");
+    expect(staende).toContain("ohne_ablauf");
+    expect(unterweisungStand("", new Date("2026-10-07")).stand).toBe("ohne_ablauf");
   });
 
   it("㉒  les six groupes ont QUITTÉ la liste des non branchés", () => {

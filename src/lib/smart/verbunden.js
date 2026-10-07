@@ -62,6 +62,8 @@ import { fahrzeugFuerMitarbeiterAm } from "../../modules/fuhrpark/logic.js";
 import { arbzgMessung, ARBZG_MINUTEN } from "../arbzg.js";
 import { bestandJeBaustelle, DRAUSSEN_STATUS } from "../../modules/material/logic.js";
 import { varianteText } from "../zwilling/variante.js";
+import { antragOffen, statusInfo } from "../../modules/antraege/logic.js";
+import { unterweisungStand } from "../unterweisung-stand.js";
 
 const txt = (v) => clean(v == null ? "" : String(v));
 
@@ -584,6 +586,59 @@ function auftragDerBaustelle(welt, name) {
 }
 
 // ------------------------------------------------------------
+//  LES ANTRÄGE — `antragOffen`, et surtout PAS une liste de statuts.
+//
+//  La consigne disait « eingereicht et in_pruefung ». Ces deux-là n'existent
+//  pas : les statuts sont `beantragt`, `kollege`, `pruefung`, `rueckfrage`,
+//  `genehmigt`, `abgelehnt`, `abgezogen`, `umgesetzt`, `entfallen` — et le
+//  juge est `antragOffen`, qui renverse la question (ce qui est CLOS se nomme,
+//  le reste est ouvert). Son commentaire dit pourquoi, et il a coûté un défaut
+//  mesuré en production : un panneau qui portait sa propre liste en dur
+//  affichait « 0 offen » alors que deux demandes attendaient un geste, parce
+//  qu'il lui manquait `kollege` et `genehmigt` — un Tausch approuvé attend
+//  encore son inscription au plan. Écrire une liste ici referait exactement
+//  cette faute, un écran plus loin.
+//
+//  Le MOT de l'état vient de `statusInfo`, pour que le volet et le panneau des
+//  Anträge disent la même chose.
+// ------------------------------------------------------------
+function antraegeDerPerson(welt, name) {
+  if (!hat(welt, "antraege")) return ungelesen("Anträge", "kette", "quelle_fehlt");
+  const meine = (welt.antraege || [])
+    .filter((a) => a && gleicherName(a.name, name) && antragOffen(a.status));
+  const eintraege = meine.map((a) => eintrag("Antrag offen", {
+    namen: [txt(a.typ), txt(statusInfo(txt(a.status)).label)].filter(Boolean),
+    ziel: { view: "antr", anker: "antraege.liste" },
+  }));
+  return gruppe("Anträge", "kette", eintraege);
+}
+
+// ------------------------------------------------------------
+//  LES UNTERWEISUNGEN — `unterweisungStand`, qui distingue QUATRE états.
+//
+//  `ohne_ablauf` n'est PAS « expirée » : son commentaire le dit en toutes
+//  lettres — « confondre les deux condamnerait une Unterweisung permanente ».
+//  Le volet garde les quatre et n'en fabrique aucun : il montre ce qui n'est
+//  pas `gueltig`, chacun sous son propre nom.
+// ------------------------------------------------------------
+function unterweisungenDerPerson(welt, name) {
+  if (!hat(welt, "unterweisungen")) return ungelesen("Unterweisungen", "radar", "quelle_fehlt");
+  const heute = txt(welt.jetzt) ? new Date(txt(welt.jetzt)) : new Date();
+  const eintraege = [];
+  for (const u of welt.unterweisungen || []) {
+    if (!u || !gleicherName(u.maName || u.name, name)) continue;
+    const { stand, tage } = unterweisungStand(u.ablaufAm, heute);
+    if (stand === "gueltig") continue;
+    eintraege.push(eintrag("Unterweisung zu prüfen", {
+      namen: [txt(u.titel || u.thema || u.id), stand].filter(Boolean),
+      zahl: Number.isFinite(tage) ? tage : null,
+      ziel: { view: "schulungen", anker: "schulungen.liste" },
+    }));
+  }
+  return gruppe("Unterweisungen", "radar", eintraege);
+}
+
+// ------------------------------------------------------------
 //  LES GROUPES ENCORE À BRANCHER (§2.4), NOMMÉS UN PAR UN.
 //
 //  Ils rendent `gelesen: false` avec `nicht_angeschlossen` — PAS
@@ -595,8 +650,6 @@ function auftragDerBaustelle(welt, name) {
 const NOCH_NICHT = Object.freeze({
   person: [
     ["Fahrgemeinschaft", "zwilling"],
-    ["Unterweisungen", "radar"],
-    ["Anträge", "kette"],
     ["Lektionen", "erfahrung"],
   ],
   baustelle: [
@@ -641,6 +694,8 @@ export function verbundenFuer(objekt, welt, { profil = null } = {}) {
       istZeitenVon(welt, (teile) => gleicherName(teile.person, name)),
       unterkunftDerPerson(welt, name),
       fahrzeugDerPerson(welt, name),
+      antraegeDerPerson(welt, name),
+      unterweisungenDerPerson(welt, name),
       aufgabenZu(welt, profil, (e) => betrifftPerson(e, name)),
       ...nochNicht("person"),
     ] };
