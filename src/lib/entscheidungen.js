@@ -694,6 +694,62 @@ export const ENTSCHEIDUNG_REGELN = Object.freeze([
     },
   },
   // ------------------------------------------------------------
+  //  07.10.2026 · SMART v2, LOT J PARTIE 1 (clause 385, concept V2 §3 ligne
+  //  Vorschau) — LA VORSCHAU REGARDE AUSSI LE FUHRPARK, LE MATERIAL ET LE LOHN.
+  //
+  //  La file ne regardait l'avenir que par deux règles (les pièces des
+  //  personnes). Quatre de plus, de la même forme, chacune avec son
+  //  producteur pur dans `lib/vorschau/<domaine>.js` qui LIT la règle de son
+  //  module (seuils du TÜV, état d'un permis, radar des retours, porte de la
+  //  clôture) au lieu de la recopier. Aucune ne double une règle existante :
+  //  le mois « nicht abschließbar » pose la question de l'ÉCHÉANCE, les
+  //  points qui le bloquent gardent leurs propres règles.
+  // ------------------------------------------------------------
+  {
+    regel: "fahrzeug_tuev_laeuft_ab", herkunft: "konzept-smart-v2-j",
+    quellen: ["fahrzeugTuevLaeuftAb"],
+    schwere: "orange", ic: "🚗", impakt: "sicherheit", schicht: "beleg",
+    ziel: "fzwartung", besitzer: "fuhrpark",
+    text: "TÜV eines Fahrzeugs läuft ab",
+    ursache: "Der TÜV eines Fahrzeugs im Einsatz ist abgelaufen oder läuft in den nächsten 30 Tagen ab.",
+    textJeStand: {
+      unbekannt: {
+        text: "TÜV-Datum eines Fahrzeugs fehlt",
+        ursache: "Für ein Fahrzeug im Einsatz ist kein lesbares TÜV-Datum eingetragen: ob es fahren darf, ist nicht bekannt.",
+      },
+    },
+  },
+  {
+    regel: "fuehrerschein_laeuft_ab", herkunft: "konzept-smart-v2-j",
+    quellen: ["fuehrerscheinLaeuftAb"],
+    schwere: "rot", ic: "🪪", impakt: "sicherheit", schicht: "beleg",
+    ziel: "fzfuehrerschein", besitzer: "fuhrpark",
+    text: "Führerschein eines eingeplanten Fahrers ist nicht gültig",
+    ursache: "Ein Mitarbeiter fährt an einem geplanten Schichttag ein Fahrzeug, und sein Führerschein ist an diesem Tag abgelaufen.",
+    textJeStand: {
+      fehlt: {
+        text: "Führerschein eines eingeplanten Fahrers fehlt",
+        ursache: "Ein Mitarbeiter fährt an einem geplanten Schichttag ein Fahrzeug, und in seiner Akte ist kein Führerschein erfasst.",
+      },
+    },
+  },
+  {
+    regel: "material_rueckgabe_ueberfaellig", herkunft: "konzept-smart-v2-j",
+    quellen: ["materialRueckgabeUeberfaellig"],
+    schwere: "orange", ic: "📦", impakt: "geld", schicht: "befund",
+    ziel: "matverfolgung", besitzer: "material",
+    text: "Material-Rückgabe ist überfällig",
+    ursache: "Ausgegebenes Material ist noch draußen, obwohl der Einsatz vorbei ist, es zu lange draußen ist oder die Baustelle entfallen ist.",
+  },
+  {
+    regel: "monat_nicht_abschliessbar", herkunft: "konzept-smart-v2-j",
+    quellen: ["monatNichtAbschliessbar"],
+    schwere: "orange", ic: "🗓️", impakt: "geld", schicht: "beleg",
+    ziel: "lohnmonat", besitzer: "lohn",
+    text: "Monat lässt sich so nicht abschließen",
+    ursache: "Ab dem 25. ist der laufende Monat noch nicht abschlussbereit: offene Punkte der Abschlussprüfung blockieren ihn.",
+  },
+  // ------------------------------------------------------------
   //  01.10.2026 · S5 — LE REGISTRE DES NICHTKONFORMITÄTEN ENTRE DANS LA FILE
   //  (concept DB, R13 ; déclaration due le 13.10.2026).
   //
