@@ -372,8 +372,24 @@ describe("S6-K ⑥ la leçon propose, la porte décide — prouvé dans la sourc
       //  lecture d'AFFICHAGE. Le jour où un fichier de ce nom se mettrait à
       //  écrire, le cas suivant (`VERBOTEN`) et le Gate Sweep le diraient.
       "lib/smart/verbunden.js",
+      // ------------------------------------------------------------
+      //  07.10.2026 · SMART v2 lot J partie 2 — LA COQUE, POUR UN SEUL HOOK.
+      //  La Lage compte l'Erfahrung : la coque (`legacy/App.jsx`) lit les
+      //  leçons par `useErfahrungLageQuellen`, une LECTURE (`lehrenRepository
+      //  .liste()`) rendue telle quelle à la Lage. La coque porte aussi des
+      //  portes du plan et de la paie : elle n'entre donc ici qu'à la
+      //  condition vérifiée juste dessous — ce hook-là, et rien d'autre.
+      // ------------------------------------------------------------
+      "legacy/App.jsx",
     ]);
     expect(importeurs.filter((r) => !erlaubt.has(r))).toEqual([]);
+    const app = readFileSync(join(SRC, "legacy", "App.jsx"), "utf8");
+    const appImporte = [...app.matchAll(/import\s*\{([^}]*)\}\s*from\s*["'][^"']*erfahrung[^"']*["']/g)]
+      .flatMap((m) => m[1].split(",").map((x) => x.trim()).filter(Boolean));
+    expect(appImporte, "la coque ne lit l'Erfahrungsgedächtnis que par le hook de la Lage")
+      .toEqual(["useErfahrungLageQuellen"]);
+    expect(app, "et rien d'autre ne l'importe en bloc ni par défaut")
+      .not.toMatch(/import\s+(\*\s+as\s+\w+|\w+)\s+from\s*["'][^"']*erfahrung/);
   });
   it("l'Erfahrungsgedächtnis n'importe aucune porte qui écrive le plan, la paie, les qualifications ou les droits", () => {
     const VERBOTEN = /planungRepository|lohnRepository|lohnabschluss|zeitbefundRepository|setSchreibRechte|rechteDienst|qualifikation|darfEingeplantWerden|planungsAssistent|abschlussRepository|verwaltungRepository/;
