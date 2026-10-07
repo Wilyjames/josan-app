@@ -97,7 +97,10 @@ export default function AufgabenKetteBlock({
   code, kontext, lage = null, drole = null, von = null, toast = null, offen: offenStart = false,
 }) {
   const [offen, setOffen] = useState(!!offenStart);
-  const t = AUFGABEN_KETTE_TEXT[code] || { titel: code, knopf: code, oeffnen: code };
+  // Une chaîne inconnue n'a ni titre ni geste : le bloc ne peint rien plutôt
+  // qu'un bouton « kette.undefined » (audit de rendu, 07.10.2026).
+  const t = AUFGABEN_KETTE_TEXT[code] || null;
+  if (!t) return null;
   return (
     <section className="kf-liste" data-anker={`kette.${code}.block`}>
       {!offen

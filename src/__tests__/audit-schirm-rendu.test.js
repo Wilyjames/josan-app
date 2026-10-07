@@ -461,6 +461,12 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       "koordination/KoordinationWaechter",
       "kraftstoff/DateiLink",              // `if (!dateiId) return null`
       "kraftstoff/KraftstoffWaechter",
+      // 07.10.2026 · clause 385 — le bloc d'une chaîne à tâches ne sait QUELLE
+      // chaîne poser que par son hôte (`code`). Sans elle, un bouton nommé
+      // « kette.undefined » serait un geste qui ne mène nulle part. Il PEINT dès
+      // qu'on lui passe un code ; son banc de livraison le mesure ainsi
+      // (modules/ketten/__tests__/smart-j3-die-drei-hosts).
+      "ketten/AufgabenKetteBlock",
       "ln/LnPruefPanel",                   // liste vide
       // 30.09.2026 · Wortlaut 263 ② — `if (!dokument || !gabarit) return null`.
       // L'écran de correction du Leistungsnachweis-Manager se monte DANS
