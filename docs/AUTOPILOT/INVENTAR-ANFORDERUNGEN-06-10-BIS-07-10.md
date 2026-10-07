@@ -1,6 +1,6 @@
 # Inventaire des exigences de Wilfrid, du mardi 06.10.2026 au mercredi 07.10.2026 au soir, MOT POUR MOT
 
-Le registre fait foi : `docs/ANFORDERUNGEN-WORTLAUT.md`. Ici, chaque exigence est donnée dans les mots de Wilfrid, tels qu'ils sont inscrits au registre, sans résumé ; sous chacune, le numéro de clause et l'état au 07.10 à 21 h 30. « En ligne » veut dire : dans le paquet que la production sert (bascules de 16 h 43 et de 17 h 27). Les mots que Wilfrid a donnés à d'autres fenêtres et qui ne sont pas encore au registre sont nommés en fin de document.
+Le registre fait foi : `docs/ANFORDERUNGEN-WORTLAUT.md`. Ici, chaque exigence est donnée dans les mots de Wilfrid, tels qu'ils sont inscrits au registre, sans résumé ; sous chacune, le numéro de clause et l'état au 07.10 à 21 h 55. « En ligne » veut dire : dans le paquet que la production sert (bascules de 16 h 43, 17 h 27 et 21 h 41). Les mots que Wilfrid a donnés à d'autres fenêtres et qui ne sont pas encore au registre sont nommés en fin de document.
 
 ## Clause 374
 
@@ -318,6 +318,54 @@ Registre : DANS LE DÉTAIL D'UNE SCHICHT, UN MATÉRIEL PEUT PORTER PLUSIEURS STA
 
 État : En ligne depuis 21 h 41 : puces qui se posent et se retirent dans le détail de la Schicht, chaîne « Aufbau · Vorhaltung » reprise dans la remarque de la Vorbereitung ; « Nutzung » proposé comme statut de la maison (419).
 
-## Mots de Wilfrid donnés à d'autres fenêtres le 07.10, pas encore au registre
+## Clause 414
 
-Rapportés par les fenêtres, à inscrire mot pour mot par celle qui les a reçus : la décision sur les KW 41 et 42 (« Excel fait foi, vécu gardé », puis « Oui, écris-la » sur la liste complète des sept pertes, fenêtre Wochenplan avec « Tâches manquantes ») ; l'ordre à la fenêtre Reprise de reprendre l'inventaire des écrans du Mitarbeiter (« continu », puis « rassure toi que tous les écrans existent ») ; son verdict sur la maquette du Wochenplan, quand il l'aura donné.
+(Sans citation propre au registre : clause dérivée de la précédente ou tranchée à l'oral.)
+
+Registre : KW 41 ET 42 : L'EXCEL FAIT FOI, LE VÉCU EST GARDÉ, ET L'ÉCRITURE A ÉTÉ ACCORDÉE SUR LA LISTE MONTRÉE. Outil : scripts/dispo-fusion-kw41-42.mjs, branche kw41-42-fusion (00d38812). Deux pièges tenus : la personne s'apparie par identité (« Alain Nguemnang » est « Alain Pierre Nguemnang », sa fiche et sa confirmation restent), aucun index de Kasten ne bouge (les neufs vont à la fin). L'ÉCRITURE N'A PA…
+
+État : ÉCRIT en production le 07.10 à 21 h 48 sur le mot de Wilfrid, après sauvegarde fraîche (versions 910 et 244) et fusion rejouée à blanc : KW 41 59 → 67 Kästen, 132 → 175 personnes, 19 → 26 matériels ; KW 42 4 → 7 Kästen, 3 → 33 personnes, 7 → 13 matériels. Relu après écriture : versions 911 et 245. Photo backup:kw41-42-ersetzen:2026-10-07T19-48-04-566Z, retour possible.
+
+## Clause 415
+
+« continu » (07.10.2026, Wilfrid, CEO), dit après que la maquette du Wochenplan raffiné (docs/AUTOPILOT/WOCHENPLAN-MAQUETTE-399/maquette.html, a44c9937) lui a été montrée.
+
+Registre : LA MAQUETTE DU WOCHENPLAN SE CONSTRUIT. Lu comme un feu vert pour construire la maquette dans l'application (clauses 399 à 402, 404, 406, 411, 412), et non comme un verdict de détail : les clichés de la grille construite lui sont montrés avant la pose.]
+
+État : La fenêtre Wochenplan a construit la grille (branche wp-399-402, 55672be0) ; bancs et sha à venir, chaîne suivante.
+
+## Clause 416
+
+« tu dois update egalement le profil kraffstoß..on doit egalement avoir une estimation de la consommation de chaque mitarbeiter par semaine et par jour en fonction du wochenplan donc chaque mitarbeiter doit avoir une estimation de sa consommation de la semaine. et chaque decaissement du tank est en fonction de son programme de la semaine...si le motif est autre que son planning ( comme material abholung usw....) il est compté a part...mais les decaissement fais par rapport a un schicht journalier doit defalquer sur l estimation de la semaine...et le suivie doit donc se faire comme ca...le repere general c est l estimation de la consommation pour le woche qui s update en temps reels..et chaque montant envoyé se defalque sur l estimation du woche pour avoir un suivie reel...voila un peu le concept optimise le et execute » (07.10.2026, Wilfrid, CEO, au soir)
+
+Registre : LE PROFIL KRAFTSTOFF A UNE ESTIMATION DE LA CONSOMMATION DE CHAQUE MITARBEITER PAR SEMAINE ET PAR JOUR, TIRÉE DU WOCHENPLAN ; CHAQUE DÉCAISSEMENT LIÉ À UNE SCHICHT SE DÉFALQUE DE L'ESTIMATION DE LA SEMAINE, EN TEMPS RÉEL ; UN MOTIF HORS PLANNING COMPTE À PART. ① L'estimation : pour chaque Mitarbeiter, la consommation attendue de la semaine et de chaque jour se calcule depuis le Wochenplan (ses Sch…
+
+État : Cinq réponses tranchées (419) ; concept court à écrire, puis lots.
+
+## Clause 417
+
+« redonne moi les questions stp » puis les huit choix dans la boîte de question du concept de navigation (docs/KONZEPT-NAVIGATION-2026-10-07.md §7), mot pour mot : 1 « Dans le chemin, lisible (Recommandé) » ; 2 « L'écran et la chose ouverte (Recommandé) » ; 3 « La loupe existante s'étend (Recommandé) » ; 4 « Sur l'appareil d'abord (Recommandé) » ; 5 « Groupe « Favoriten » en tête du menu (Recommandé) » ; 6 « Toujours visible sous le titre (Recommandé) » ; 7 « Le jeu court (Recommandé) » ; 8 « Barre du bas inchangée, loupe en haut, geste retour (Recommandé) » (07.10.2026, Wilfrid, CEO, au soir)
+
+Registre : LES HUIT QUESTIONS DU CONCEPT DE NAVIGATION (CLAUSE 407) SONT TRANCHÉES : L'ADRESSE DANS LE CHEMIN ; L'ÉCRAN ET LA CHOSE OUVERTE ; LA LOUPE EXISTANTE S'ÉTEND ; LES FAVORIS SUR L'APPAREIL D'ABORD, EN GROUPE « FAVORITEN » EN TÊTE DU MENU ; LE FIL D'ARIANE TOUJOURS VISIBLE SOUS LE TITRE ; LE JEU COURT DE RACCOURCIS ; AU TÉLÉPHONE, BARRE DU BAS INCHANGÉE, LOUPE EN HAUT, GESTE RETOUR. Les huit recomman…
+
+État : Les huit réponses retenues ; la fenêtre Reprise exécute N1 à N6.
+
+## Clause 418
+
+« la fenetre wochenplan est le centre de l application elle doit etre ultra chic..tres rafinner et donner tout les outils pour la planification confortable...le desing doit etre chic ultra premium...pas touffu par grossier...etc » (07.10.2026, Wilfrid, CEO, au soir, après la clause 412)
+
+Registre : LE WOCHENPLAN EST LE CENTRE DE L'APPLICATION : ULTRA CHIC, TRÈS RAFFINÉ, TOUS LES OUTILS D'UNE PLANIFICATION CONFORTABLE, UN DESIGN CHIC ET ULTRA PREMIUM, NI TOUFFU NI GROSSIER. Le Wochenplan est l'écran de référence de la maison : il donne le niveau que tous les autres suivent. Trois exigences ensemble : la finition (hiérarchie typographique nette, jetons de la maison, espaces réguliers, pas de p…
+
+État : Commande le lot du Wochenplan ; clichés avant la pose.
+
+## Clause 419
+
+« donne la question » puis, dans la boîte de question, mot pour mot : sur « surtout quand il y avait plus nutzung » : « Les statuts du matériel (Nutzung, Vorhaltung…) » ; Kraftstoff 1 « Trajets du plan × véhicule attribué (Recommandé) » ; 2 « Schicht du jour proposée, le Mitarbeiter confirme (Recommandé) » ; 3 « Liste fermée plus « Sonstiges » avec texte (Recommandé) » ; 4 « Alerte au-delà d'un seuil réglable, et entrée au Prüfassistent (Recommandé) » ; 5 « Dans le profil Kraftstoff, une table par semaine, et sur le profil du Mitarbeiter (Recommandé) » (07.10.2026, Wilfrid, CEO, au soir)
+
+Registre : LE CONCEPT KRAFTSTOFF (CLAUSE 416) EST TRANCHÉ EN CINQ RÉPONSES, ET « PLUS NUTZUNG » DÉSIGNE LES STATUTS DU MATÉRIEL (CLAUSE 413). ① L'estimation repose sur les trajets du plan (aller et retour entre domicile ou Unterkunft et Baustelle, par Schicht) fois la consommation du véhicule attribué dans le Fuhrpark ; sans véhicule attribué, la moyenne de la flotte, et l'estimation le dit. ② Une demande de…
+
+État : « Nutzung » en ligne depuis 21 h 41 comme statut de la maison ; le concept Kraftstoff suit ces réponses.
+
+## Mots de Wilfrid donnés à d'autres fenêtres
+
+Les mots donnés à la fenêtre Wochenplan sur les KW 41 et 42 et sur la maquette sont au registre (414, 415). Reste hors registre : l'ordre à la fenêtre Reprise de reprendre l'inventaire des écrans du Mitarbeiter (« continu », puis « rassure toi que tous les écrans existent »), dont les trois lots sont en ligne depuis 21 h 41.
