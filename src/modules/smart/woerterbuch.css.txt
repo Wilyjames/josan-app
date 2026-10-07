@@ -1,0 +1,25 @@
+/* ============================================================
+   SMART v2 . LOT H . 07.10.2026 : LE WOERTERBUCH DE LA MAISON (classes wb-*).
+   A poser dans src/styles.js par la fenetre qui monte le composant.
+   Jetons seulement : aucune couleur en dur, aucun degrade, aucun important.
+   AUCUN ACCENT GRAVE : styles.js est un gabarit.
+   Une ligne par mot ; au telephone, le geste passe sous le mot ; cibles de 44 px.
+   ============================================================ */
+.wb{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.wb-t{margin:0;font-size:var(--t-kopf);font-weight:var(--fw-zahl);color:var(--tinte)}
+.wb-h{margin:0;display:flex;align-items:center;gap:var(--sp-2);font-weight:var(--fw-stark);color:var(--tinte)}
+.wb-hinweis{margin:0;font-size:var(--fs-sm);color:var(--tx-muted);overflow-wrap:break-word}
+.wb-block{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.wb-zahl{font-variant-numeric:tabular-nums;color:var(--tx-muted)}
+.wb-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}
+.wb-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-3);padding:var(--sp-2) 0;
+ border-bottom:var(--bd);min-width:0;overflow-wrap:break-word}
+.wb-wort{font-weight:var(--fw-stark);color:var(--tinte)}
+.wb-bed{color:var(--tx-body)}
+.wb-her{font-size:var(--fs-sm);color:var(--tx-muted)}
+.wb-akt{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);margin-left:auto;min-width:0}
+.wb-akt>button{min-height:var(--tap)}
+.wb-grund{flex:1 1 200px;min-height:var(--tap);min-width:0}
+.wb-suche{min-height:var(--tap);max-width:420px;width:100%}
+.wb-leer{margin:0;font-size:var(--fs-sm);color:var(--tx-muted)}
+/* ---- fin WOERTERBUCH ---- */
