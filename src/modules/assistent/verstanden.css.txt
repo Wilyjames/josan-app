@@ -25,7 +25,7 @@
     paire suffisent ; au bureau, rien ne bouge (même ligne, même bord droit). */
 .ja-vst-edit{display:inline-flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1);max-width:100%}
 .ja-vst-feld{min-height:var(--tap);min-width:0;flex:1 1 140px;padding:0 var(--sp-2);
-  font:var(--t-text);color:var(--tinte);background:var(--flaeche);
+  font-size:var(--t-text);color:var(--tinte);background:var(--flaeche);
   border:1px solid var(--linie);border-radius:var(--r-s)}
 .ja-vst-feld:focus-visible{outline:2px solid var(--fokus);outline-offset:1px}
 

@@ -171,7 +171,10 @@ describe("D5 ① — le compteur du menu est celui de la file, sur un monde inve
 describe("D5 — la coque appelle les fonctions nommées, pas une copie locale", () => {
   it("elle importe la logique du menu, la file et le journal", () => {
     expect(APP).toMatch(/from "\.\.\/lib\/menue\.js"/);
-    expect(APP).toMatch(/zaehlerFuerMenue, zaehlerUnvollstaendig \} from "\.\.\/lib\/entscheidungen\.js"/);
+    // La navigation N1 (870d9ac8) importe aussi entscheidungenFuer de la meme
+    // source : la regle est que la coque importe LES VRAIES fonctions, pas la
+    // liste exacte de ce qu elle importe.
+    expect(APP).toMatch(/zaehlerFuerMenue, zaehlerUnvollstaendig(, [\w, ]+)? \} from "\.\.\/lib\/entscheidungen\.js"/);
     expect(APP).toMatch(/weltFuerKoordination \} from "\.\.\/modules\/koordination\/sichten\.js"/);
     expect(APP).toMatch(/lokalesMenue, lokalesMenueSchreiben \}/);
   });

@@ -415,9 +415,13 @@ describe("UNIT · ecart 2 — le contraste, et le mode sombre complet (222 ecran
 describe("UNIT · ecart 3 — un nom se lit entier, jamais coupe sans le dire (4 847 textes)", () => {
   const pileWm = () => ([
     { tag: "html", classes: [], attrs: {} },
-    { tag: "div", classes: ["wm-card"], attrs: {} },
-    { tag: "div", classes: ["wm-top"], attrs: {} },
-    { tag: "span", classes: ["wm-name"], attrs: {} },
+    // Wortlaut 411 (07.10.2026) : le nom de la Baustelle vit dans le bandeau
+    // de SA ligne, plus sur chaque carte. La regle (jamais coupe) ne change pas.
+    { tag: "div", classes: ["wm-grid", "wm-zeilen", "wm-linien"], attrs: {} },
+    { tag: "section", classes: ["wm-linie"], attrs: {} },
+    { tag: "div", classes: ["wm-band"], attrs: {} },
+    { tag: "div", classes: ["wm-zl"], attrs: {} },
+    { tag: "b", classes: ["wm-zl-name"], attrs: {} },
   ]);
   const pilePf = () => ([
     { tag: "html", classes: [], attrs: {} },
@@ -425,7 +429,7 @@ describe("UNIT · ecart 3 — un nom se lit entier, jamais coupe sans le dire (4
     { tag: "span", classes: ["fns", "pf-foto-n"], attrs: {} },
   ]);
 
-  for (const [nom, pile] of [["le nom de la Baustelle du Wochenplan (.wm-name)", pileWm], ["le nom sous la vignette de photo (.fns.pf-foto-n)", pilePf]]) {
+  for (const [nom, pile] of [["le nom de la Baustelle du Wochenplan (.wm-zl-name)", pileWm], ["le nom sous la vignette de photo (.fns.pf-foto-n)", pilePf]]) {
     it(nom + " n est plus coupe, aux trois largeurs et dans les deux themes", () => {
       for (const largeur of [375, 768, 1280]) {
         for (const theme of ["hell", "dunkel"]) {
@@ -603,13 +607,13 @@ describe("KETTE · les selecteurs corriges matchent l arborescence VRAIMENT rend
     expect(SCHRIFT_STUFEN).toContain(100);
   });
 
-  it("le nom de la Baustelle du Wochenplan est bien rendu par .wm-name, et sans title", () => {
+  it("le nom de la Baustelle du Wochenplan est bien rendu par .wm-zl-name, et sans title", () => {
     const app = lire("legacy/App.jsx");
-    expect(app).toMatch(/<span className="wm-name">\{c\.title\}<\/span>/);
+    expect(app).toMatch(/<b className="wm-zl-name">\{L\.titel\|\|tt\("\(ohne Namen\)"\)\}<\/b>/);
     // C est la raison pour laquelle la correction devait etre une COUPURE
     // RETIREE et non un title ajoute : la cellule ne porte aucun title, et
     // App.jsx est hors de portee de cette livraison.
-    expect(app).not.toMatch(/className="wm-name" title=/);
+    expect(app).not.toMatch(/className="wm-zl-name" title=/);
   });
 
   it("la pastille de la cloche porte bien « 99+ » au-dela de 99, dans le vrai composant", () => {
@@ -653,7 +657,7 @@ describe("KETTE · les selecteurs corriges matchent l arborescence VRAIMENT rend
       lire("modules/dateien/components/BaustellenPostfach.jsx"),
       lire("modules/datencenter/components/DatencenterView.jsx"),
     ].join("\n");
-    for (const cl of ["fs-btn", "fs-wert", "fs-grp", "ui-tgl", "side-foot", "wm-name", "nbell-badge", "pf-foto-n", "tbl-karten", "lang-sel"]) {
+    for (const cl of ["fs-btn", "fs-wert", "fs-grp", "ui-tgl", "side-foot", "wm-zl-name", "nbell-badge", "pf-foto-n", "tbl-karten", "lang-sel"]) {
       expect(sources.includes(cl), "classe " + cl + " portee par aucun des composants lus").toBe(true);
     }
   });

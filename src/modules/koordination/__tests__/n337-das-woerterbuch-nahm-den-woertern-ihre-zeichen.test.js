@@ -1100,7 +1100,10 @@ const PORTEURS_L209 = [
 // deplace une valeur ANCIENNE, dans un sens ou dans l autre. Et mesurer sur
 // le socle, pas sur sa seule branche : le 02.10, deux fenetres ont annonce
 // deux chiffres turcs differents parce qu elles mesuraient deux arbres.
-const PLAFOND = { fr: 9, tr: 13, pl: 9, ro: 6 };
+// digue réécrite par scripts/reprise/n337-plafond.mjs le 2026-10-07
+// La digue baisse : pl 9 → 8. La cause n'est pas devinée ici : les clés et
+// les mots encore en cause sont nommés par le journal de ce script.
+const PLAFOND = { fr: 9, tr: 13, pl: 8, ro: 6 };
 
 const GF = path.resolve(process.cwd(), "src/modules/koordination/components/GfCockpit.jsx");
 const GF_SOURCE = fs.readFileSync(GF, "utf8");
