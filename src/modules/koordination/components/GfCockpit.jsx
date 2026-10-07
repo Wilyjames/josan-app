@@ -1127,6 +1127,7 @@ export default function GfCockpit({ view, toast, akteur = "chefin", benutzerVorn
       akteur={person || akteur} rollen={KOORD_ROLLEN}
       istErreichbar={istErreichbar} onGoto={goto}
       onAufgabe={ko.todoSpeichern} onEntscheidungSchliessen={ko.entscheidungSchliessen}
+      onFadenEroeffnen={ko.fadenEroeffnen}
       toast={toast} />;
     case "gfcockpit":
     default:         return <ZahlenCockpit zahlen={zahlen} mitarbeiter={mitarbeiter || []} noten={(data && data.stammdaten && data.stammdaten.noten) || {}} ko={ko} akteur={akteur} benutzerVorname={benutzerVorname} toast={toast} oeffne={goto} welt={welt} istErreichbar={istErreichbar} />;

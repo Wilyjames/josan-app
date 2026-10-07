@@ -8,6 +8,7 @@ import { useMemo } from "react";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { koordinationRepository } from "./repository.js";
+import { chatRepository } from "../chat/repository.js";
 
 // 29.09.2026 · D4 — le registre des décisions nommées (F5) voyage avec le
 // reste : sans lui, la file rouvrirait à chaque chargement un fait que
@@ -65,6 +66,14 @@ export function useKoordination({ drole = "", akteur = "", schreibRechte = null 
       entscheidungAufschuebe: q.data === undefined ? null : (daten.entscheidungAufschuebe || []),
       refresh,
       todoSpeichern: aktion((a) => koordinationRepository.todoSpeichern(a)),
+      // 07.10.2026 · Q5 — LE FIL D UN FAIT DELEGUE. Ordre de Wilfrid : « il
+      // doit pouvoir avoir un chat avec le gerant du profil concerné ». La
+      // porte est ici, chez l integrateur, comme les trois autres : l ecran
+      // ne connait aucun magasin. Elle ne RAFRAICHIT pas la Koordination —
+      // un message n est pas une tache, et invalider la file a chaque mot
+      // echange la ferait clignoter sans raison.
+      fadenEroeffnen: (ouverture) => chatRepository.dispoSenden(
+        ouverture.konvId, ouverture.msg, { drole, schreibRechte }),
       todoStatus: aktion((a) => koordinationRepository.todoStatus(a)),
       todoOrganisation: aktion((a) => koordinationRepository.todoOrganisation(a)),
       todoOrganisationAkzeptieren: aktion((a) => koordinationRepository.todoOrganisationAkzeptieren(a)),

@@ -27,6 +27,9 @@ import { baueChatNachricht, sortNachrichten, chatBilanz, maBaustellen, direktKon
   // sur QUEL genre de fil (jamais le privé).
   dispoChatRollen, istBaustellenFaden } from "./logic.js";
 import { istAbteilungFaden, abteilungEmpfaenger, abteilungAusKonvId, darfAbteilungChat, CHAT_ABTEILUNGEN, chatAbteilungenFuer, abteilungKonvId } from "./logic.js";
+// 07.10.2026 · Q5 — le fil attaché au fait délégué. Sa logique est PURE et
+// vit à part : la porte pose exactement la même question que l'écran.
+import { istFaktFaden, darfFaktFadenSchreiben, faktFadenRollen } from "./faktFaden.js";
 // 04.09.2026 (20 h 05) — WILFRID : « les profils ne reçoivent pas de
 // notifications centrales quand ils reçoivent les messages ». Les payloads de
 // la cloche se fabriquent en UN seul endroit, pur et testable sans React : ce
@@ -674,6 +677,41 @@ const _chatRepositoryRoh = {
     //  La cloche, elle, ne va qu'à l'homme : son Abteilung n'a pas à être
     //  prévenue de sa propre réponse.
     // ------------------------------------------------------------
+    // ------------------------------------------------------------
+    //  07.10.2026 · Q5 — LE FIL D'UN FAIT DÉLÉGUÉ.
+    //
+    //  Deux bouts, et personne d'autre : celui qui a délégué et le profil à
+    //  qui le fait est confié. Le droit ne se lit pas dans la matrice —
+    //  elle dit qui planifie et qui documente, pas qui participe à une
+    //  conversation. C'est la même doctrine que le fil d'Abteilung juste
+    //  dessous : celui qui reçoit peut répondre, et personne ne s'invite.
+    //
+    //  La cloche va au PROFIL d'en face, jamais à une personne : le gérant
+    //  d'un profil change, part en congé, est remplacé. Et celui qui écrit
+    //  ne se prévient pas lui-même.
+    // ------------------------------------------------------------
+    if (istFaktFaden(konvId)) {
+      if (!darfFaktFadenSchreiben(konvId, drole)) return { verboten: "keinRecht" };
+      const r0 = await fassadeSenden(konvId, { ...(msg || {}), vonRolle: drole || null }, { nurLesen });
+      if (!r0 || r0.verboten || r0.leer) return r0;
+      const t = faktFadenRollen(konvId);
+      const andere = (t ? t.rollen : []).filter((x) => x !== clean(drole));
+      const m0 = msg || {};
+      await laeuteAlle(chatNachrichtNotifs({
+        konvId,
+        baustelle: clean(m0.fakt && m0.fakt.id) || "",
+        vonRolle: drole || null,
+        vonMaId: null,
+        vonName: m0.vonName || "",
+        text: m0.text || "",
+        datei: !!(m0.dateiId || m0.dateiName),
+        msgId: nachrichtSchluessel(r0, m0),
+        ts: (r0 && r0.msg && r0.msg.ts) || new Date().toISOString(),
+        empfaengerRollen: andere,
+        empfaengerMaIds: [],
+      }));
+      return r0;
+    }
     if (istAbteilungFaden(konvId)) {
       const t = abteilungAusKonvId(konvId);
       if (!t || !darfAbteilungChat(drole, t.abteilungId)) return { verboten: "keinRecht" };
