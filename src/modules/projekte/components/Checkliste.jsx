@@ -471,7 +471,7 @@ export default function Checkliste({
 
       {/* ---------------- LES VERSIONS DÉJÀ SORTIES ---------------- */}
       <div className="ckl-sek" data-anker="checkliste.versionen">
-        <h4 className="ckl-h4">{tt("Versionen dieser Checkliste")}</h4>
+        <h4 className="ckl-h4">{tt("Versionen dieser Checkliste")}{kette && kette.length ? ` (${kette.length})` : ""}</h4>
         {kette === null ? (
           <div className="empty ckl-leer">
             {/* `null` (jamais lu) et `[]` (lu, rien) ne disent pas la même chose. */}

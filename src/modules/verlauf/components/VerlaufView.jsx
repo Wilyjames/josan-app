@@ -508,7 +508,13 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
 
           {/* La clé porte le RANG et non le jour : le journal est
               append-only, rien ne garantit qu'il soit parfaitement ordonné,
-              et deux blocs du même jour ne doivent pas se marcher dessus. */}
+              et deux blocs du même jour ne doivent pas se marcher dessus.
+              07.10.2026 · Wortlaut 442 : « il doit avoir partout un system
+              pour scroller ». Les jours défilent dans leur corps
+              (.vlf-koerper) ; le filtre et le compte restent au-dessus, hors
+              du défilement. */}
+          {gruppen.length > 0 &&
+          <div className="vlf-koerper" data-anker="verlauf.koerper">
           {gruppen.map((g, i) => (
             <div className="dayblk" key={`${i}-${g.tag}`}>
               {/* L'intertitre du jour — discret : la classe de jour de la
@@ -650,6 +656,7 @@ export default function VerlaufView({ toast, nurDomaenen = null }) {
                 {tt("Mehr anzeigen")} (+150)
               </button>
             </div>}
+          </div>}
         </div>
       </section>
     </div>

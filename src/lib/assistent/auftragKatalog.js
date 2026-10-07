@@ -176,8 +176,8 @@ const ORDNUNG = [
     titel: "Im Plan schreiben",
     tuer: TUER.PLAN,
     schritte: (l) => [
-      S(TUER.PLAN, { was: l.verb, ort: l.ort || null, zeit: l.zeit || null, funktion: l.funktion || null },
-        "Die Zeile der Baustelle im Wochenplan schreiben"),
+      S(TUER.PLAN, { was: l.verb, person: l.person || null, ort: l.ort || null, zeit: l.zeit || null, funktion: l.funktion || null },
+        "Die Person in die freie Zeile der Schicht im Wochenplan schreiben"),
     ],
   },
   {

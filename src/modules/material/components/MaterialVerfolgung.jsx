@@ -1202,7 +1202,7 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
               <div className="fns">{tt("Jede Löschung wird mit Name, Zeitpunkt, Grund und den gelöschten Daten im Audit dokumentiert.")}</div></div>}
             {!journal.length
               ? <div className="empty"><span className="empty-ic">🕓</span>{tt("Noch keine Bewegungen erfasst.")}</div>
-              : <div className="table-scroll tbl-karten"><table className="tbl mv-journal">
+              : <div className="table-scroll tbl-karten mv-journal-wrap" data-anker="material.journal.liste"><table className="tbl mv-journal">
                   <thead><tr><th>{tt("Wann")}</th><th>{tt("Aktion")}</th><th>{tt("Material")}</th>
                     <th className="r">{tt("Menge")}</th><th>{tt("Baustelle")}</th><th>{tt("Empfänger")}</th><th>{tt("Zustand / Dokumentation")}</th><th/></tr></thead>
                   <tbody>{journal.map((b) => (

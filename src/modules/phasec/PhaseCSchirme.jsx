@@ -19,7 +19,7 @@
 //  les Stammdaten (section 4A). Les monter ici les aurait déracinées de
 //  leur module.
 // ============================================================
-import { useMemo, useRef, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../i18n.js";
 import { phaseCSchliessen, phaseCOeffnen, PHASEC_SCHIRME } from "../../lib/phasec.js";
@@ -62,6 +62,11 @@ import { akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
 import { gruppeAusBaustelleKey } from "./gruppe.js";
 import { projekteRepository, aktenRepository } from "../projekte/repository.js";
 import DokumentAnsicht from "../dateien/components/DokumentAnsicht.jsx";
+// 08.10.2026 · Wortlaut 452 : la préparation suit le plan, en temps réel.
+import {
+  nachfuehrEntscheid, planStaendeDerGruppe, vorbereitungInhalt,
+  NACHFUEHRUNG, NACHFUEHRUNG_GRUND, NACHFUEHRUNG_GRUND_OHNE_DATUM,
+} from "../../lib/dokument/nachfuehrung.js";
 import Checkliste from "../projekte/components/Checkliste.jsx";
 import KontrolleVorbereiten from "../projekte/components/KontrolleVorbereiten.jsx";
 import AkteAnsicht from "../projekte/components/AkteAnsicht.jsx";
@@ -380,6 +385,48 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
   };
 
   // ------------------------------------------------------------
+  //  08.10.2026 · Wortlaut 452 : « c est le dernier etat de modification qui
+  //  est reel et tout doit se recalculer ». Tant que l'écran de la Checkliste
+  //  est ouvert, la préparation se recalcule sur le plan (même calcul que
+  //  l'écran, `checklisteEntwurf`) ; le dernier état daté est tranché par la
+  //  fonction commune des trois documents (`dokumentLetzterStand`, lot 410,
+  //  par `nachfuehrEntscheid`) sur les dates des Schichten de la grappe ;
+  //  quand le plan est plus récent, la porte `nachfuehren` relie une version
+  //  neuve, au nom de celui qui a fait le dernier changement, et le trace au
+  //  Verlauf. Une version signée reste telle quelle avec son numéro : la porte
+  //  relie la suivante après elle. Seule une chaîne qui existe déjà suit le
+  //  plan ; la naissance reste le geste de la personne (ou de l'Akte).
+  //  Un même contenu ne déclenche qu'une fois (`checklisteNachgefuehrt`).
+  // ------------------------------------------------------------
+  const checklisteLive = useMemo(() => {
+    if (schirm !== PHASEC_SCHIRME.CHECKLISTE || !checklistenGruppe) return null;
+    const a = aktenRegister ? checklisteAbgleich(aktenRegister, checklistenGruppe, projekte).akte : null;
+    const bund = postfachDerGruppe(weeks, checklistenGruppe);
+    return bund ? checklisteEntwurf(bund, { akte: a ? a.nummer : null }) : null;
+  }, [schirm, checklistenGruppe, weeks, aktenRegister, projekte]);
+  const checklisteNachgefuehrt = useRef("");
+  useEffect(() => {
+    if (!kannEntwurfLegen || !checklisteLive || !checklistenKette || !checklistenKette.length) return;
+    const letzte = checklistenKette[checklistenKette.length - 1];
+    const u = nachfuehrEntscheid({ letzte, entwurf: checklisteLive, planStaende: planStaendeDerGruppe(weeks, checklistenGruppe) });
+    if (u.art !== NACHFUEHRUNG.NACHZIEHEN) return;
+    const zeichen = letzte.id + "|" + vorbereitungInhalt(u.inhalt);
+    if (checklisteNachgefuehrt.current === zeichen) return;
+    checklisteNachgefuehrt.current = zeichen;
+    dokumentAblage.nachfuehren({
+      ...checklisteLive, ...u.inhalt, akte: checklisteLive.akte || letzte.akte || null,
+      baustellen: checklistenKaesten, von: u.von || akteur,
+      grund: u.ohneDatum ? NACHFUEHRUNG_GRUND_OHNE_DATUM : NACHFUEHRUNG_GRUND,
+    }).then((r) => {
+      if (r && r.art === "neue_version" && toast) {
+        toast(`${tt("Checkliste dem Wochenplan nachgeführt")}: ${tt("Version")} ${r.dokument.version}`);
+      }
+    }).catch(() => { /* le bouton « Neue Version » reste là, et dira le motif */ });
+    // `toast` et `akteur` ne déclenchent pas un recalcul : seul le plan le fait.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [checklisteLive, checklistenKette, kannEntwurfLegen, checklistenKaesten]);
+
+  // ------------------------------------------------------------
   //  30.09.2026 · P5 (Wortlaut 236) — LA BAUSTELLENKONTROLLE DU CHANTIER.
   //  Cet hôte EST la preuve de cette règle : la Kontrolle naît sur pression
   //  d'un bouton, une par chantier, datée de son Einsatzzeitraum, et un
@@ -426,7 +473,7 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     return p ? { von: p.von, bis: p.bis, label: p.label, monate: p.monate } : null;
   }, [weeks, gruppe]);
   const kontrollLaeuft = useRef(false);
-  const kontrolleVorbereitenGeste = async (entwurf) => {
+  const kontrolleVorbereitenGeste = async (entwurf, o = {}) => {
     if (kontrollLaeuft.current || !entwurf) return null;
     kontrollLaeuft.current = true;
     try {
@@ -441,8 +488,9 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
       const r = await dokumentAblage.nachfuehren({
         ...entwurf, zeitraum,
         akte: entwurf.akte || (kontrollAkte && kontrollAkte.nummer) || null,
-        baustellen: kontrollKaesten, von: akteur,
-        grund: "Baustellenkontrolle aus dem aktuellen Plan erzeugt",
+        baustellen: kontrollKaesten, von: (o && o.von) || akteur,
+        // Wortlaut 452 : la version reliée d'elle-même dit d'où elle vient.
+        grund: (o && o.grund) || "Baustellenkontrolle aus dem aktuellen Plan erzeugt",
       });
       frisch();
       if (r && r.refus) return r;

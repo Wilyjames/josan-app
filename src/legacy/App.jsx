@@ -215,7 +215,7 @@ import MaSearch from "../components/MaSearch.jsx";
 // 07.10.2026 · SMART v2, lot A (clauses 380 a 388) — la couche visible : la bande
 // « Josan denkt mit » en tête de chaque écran, le bouton Josan fixe, et les
 // reports du Kompass gardés sur l'appareil.
-import { JosanBand, JosanKnopf, Lage as LageSchirm, LageMitarbeiter, KatalogSchirm, WoerterbuchSchirm, geraeteSpeicher as smartSpeicher } from "../modules/smart/index.js";
+import { JosanBand, JosanMarke, JosanKnopf, Lage as LageSchirm, LageMitarbeiter, KatalogSchirm, WoerterbuchSchirm, geraeteSpeicher as smartSpeicher } from "../modules/smart/index.js";
 import { beifahrerFuer, josanZahl } from "../lib/smart/beifahrer.js";
 import { kastenAnker, beifahrerPlanQuelle } from "../lib/smart/beifahrerPlan.js";
 // 07.10.2026 · SMART v2, lot J partie 2 — les leçons de la semaine (Erfahrung)
@@ -231,11 +231,16 @@ import { lageFuer } from "../lib/smart/lage.js";
 // 07.10.2026 · SMART v2, lot F (fenêtre WhatsApp) — la page du dossier de décision.
 import { dossierFuer } from "../lib/smart/dossier.js";
 // Clause 407, lot N1 : l'adresse de l'endroit (chemin, Retour, lien).
-import { adresseBauen, adresseLesen, adresseNormal, akteObjekt, akteSchluessel, idZurEmpreinte, wocheAusSegment, WOCHEN_SICHTEN } from "../lib/navigation/adresse.js";
+import { adresseBauen, adresseLesen, adresseNormal, akteObjekt, akteSchluessel, idZurEmpreinte, wocheAusSegment, WOCHEN_SICHTEN, maAdresseBauen, maAdresseLesen } from "../lib/navigation/adresse.js";
 import { ortAbonnieren, ortMelden, ortStand } from "../lib/navigation/ort.js";
 // Clause 407, lot N2 : le fil d'Ariane sous la barre du haut.
 import { fadenBauen, kwText } from "../lib/navigation/faden.js";
 import NavFaden from "../modules/navigation/NavFaden.jsx";
+// Clause 407, lot N4 : les récents et les favoris, sur l'appareil.
+// Clause 407, lot N5 : le jeu court de raccourcis et sa feuille.
+import { tasteDeuten } from "../lib/navigation/tasten.js";
+import Tastenblatt from "../modules/navigation/Tastenblatt.jsx";
+import { merkLesen, merkSchreiben, zuletztMerken, favoritUmschalten, favoritHoch, istFavorit } from "../lib/navigation/merkliste.js";
 import { phaseCOeffnen, phaseCSchliessen, phaseCStand } from "../lib/phasec.js";
 import DossierSchirm from "../modules/smart/components/DossierSchirm.jsx";
 import { DIMENSIONEN } from "../lib/smart/dimensionen.js";
@@ -243,6 +248,7 @@ import { lageMitarbeiter } from "../lib/smart/lageMitarbeiter.js";
 import { auftraegeLesen as smartAuftraegeLesen, auftragSetzen as smartAuftragSetzen, STAND as SMART_AUFTRAG_STAND } from "../lib/assistent/auftraege.js";
 import { aufschuebeLesen as smartAufschuebeLesen, spaeter as smartSpaeter } from "../lib/smart/aufschub.js";
 import { wacheNeu, wacheMerken } from "../lib/assistent/veille.js";
+import { planSchreibenTuer } from "../lib/assistent/planTuer.js";
 import { useWoerterbuch } from "../modules/smart/hooks.js";
 // 07.10.2026 · SMART v2, lot D3 (relais entre profils, fenêtre « Tâches manquantes ») :
 // la réponse d'un relais revient dans le fil de l'assistant par la cloche du profil.
@@ -644,6 +650,8 @@ const NkRegister=faul(()=>import("../modules/audit/components/NkRegister.jsx"));
 const MaAbweichungMelden=faul(()=>import("../modules/audit/components/MaAbweichungMelden.jsx"));
 // 01.10.2026 · QM3 (fenêtre 5) — l Écran d accueil du Qualitätsmanager.
 const QmUebersicht=faul(()=>import("../modules/audit/components/QmUebersicht.jsx"));
+// 08.10.2026 · clause 396 (lot Q6) — l Audit-Mappe : preparer un audit de la DB.
+const AuditMappe=faul(()=>import("../modules/audit/components/AuditMappe.jsx"));
 const AssistentFrage=faul(()=>import("../modules/assistent/components/AssistentFrage.jsx"));
 const PlanungsPanel=faul(()=>import("../modules/einsatzsteuerung/components/PlanungsPanel.jsx"));
 const TodoEcke=faul(()=>import("../modules/todo/components/TodoEcke.jsx"));
@@ -1344,7 +1352,15 @@ export default function App({account,onSignOut}={}){
     // Unterkunft, Durchführung, Personalakte, Projekte, Freigaben, Statistik) — après les vingt semis, jamais avant.
     import("../lib/demoWeltRest.js").then((m)=>m.seedeDemoRest(d)).catch((e)=>console.warn("[demo] Rest",e))
     // 02.10.2026 · Wortlaut 345 : le semis des modules nes depuis le 28.09, APRES celui du reste (il lit ce qu il a pose).
-      .then(()=>import("../lib/demoWeltOktober.js")).then((m)=>m.seedeDemoOktober(d)).catch((e)=>console.warn("[demo] Oktober",e));
+      // 07.10.2026 : CE RETOUR ETAIT JETE. `seedeDemoOktober` nomme le semis
+      // qui echoue dans `fehler` ; le `.catch` seul n attrapait rien, parce que
+      // la boucle du semis avale deja l exception. Un module rate etait donc
+      // muet, et le registre des Abweichungen restait vide sans un mot.
+      .then(()=>import("../lib/demoWeltOktober.js"))
+      .then(async(m)=>{const satz=m.semisOktoberSatz(await m.seedeDemoOktober(d));
+        if(satz){console.warn("[demo] Oktober",satz);toast(satz,"err");}})
+      .catch((e)=>{console.warn("[demo] Oktober",e);
+        toast("Demo-Saat fehlgeschlagen: "+String((e&&e.message)||e).slice(0,90),"err");});
   },[account,data]);
 
   const[demoGlobal,setDemoGlobalS]=useState(false);
@@ -2832,7 +2848,11 @@ export default function App({account,onSignOut}={}){
     seedeDemoNotifications();
     await import("../lib/demoWeltRest.js").then((m)=>m.seedeDemoRest(d)).catch((e)=>console.warn("[demo] Rest",e)); // 11.09.2026 : le semis du reste (toute l app)
     // 02.10.2026 · Wortlaut 345 : le semis des modules nes depuis le 28.09, APRES celui du reste (il lit ce qu il a pose).
-    await import("../lib/demoWeltOktober.js").then((m)=>m.seedeDemoOktober(d)).catch((e)=>console.warn("[demo] Oktober",e));
+    await import("../lib/demoWeltOktober.js")
+      .then(async(m)=>{const satz=m.semisOktoberSatz(await m.seedeDemoOktober(d));
+        if(satz){console.warn("[demo] Oktober",satz);toast(satz,"err");}})
+      .catch((e)=>{console.warn("[demo] Oktober",e);
+        toast("Demo-Saat fehlgeschlagen: "+String((e&&e.message)||e).slice(0,90),"err");});
     toast("Demo geladen — alle Rollen & Szenarien aktiv (Rollen-PINs 1111–7777, Master 2026)");};
 
   if(kundenSperre)return<div className="app-bg"><style>{css}</style>
@@ -3306,7 +3326,8 @@ const NAVG=[
  // 01.10.2026 · QM3 — l Übersicht EN TÊTE du groupe : c est l écran que le
  // profil ouvre (DROLE_START.qm), et un menu qui ne porte pas son écran
  // d accueil laisse une vue sans porte de retour.
- ["QUALITÄT",[["qmcockpit","QM-Übersicht",I.grid],["abweichungen","Abweichungen & Maßnahmen",I.alert]]],
+ // 08.10.2026 · clause 396 (lot Q6) — l Audit-Mappe, en fin de groupe.
+ ["QUALITÄT",[["qmcockpit","QM-Übersicht",I.grid],["abweichungen","Abweichungen & Maßnahmen",I.alert],["auditmappe","Audit-Mappe",I.check]]],
  ["PROTOKOLL",[["dokumentation","Dokumentation",I.doc],["verlauf","Verlauf (wer hat was getan)",I.doc]]],
  ["SYSTEM",[["diagnose","System-Health",I.alert]]],
  ["TEAM",[["konto","Mein Konto",I.user],["showroom","Showroom",I.chat]]]];
@@ -4263,6 +4284,23 @@ function Dispo(props){
       baustellenAdr:(data.stammdaten&&data.stammdaten.baustellenAdr)||null,
       regeln:null,startVon:startVonMenue}),
     [week,ukMenueQ.isSuccess,ukMenueQ.data,data.stammdaten]);
+  // 08.10.2026 · SMART v2, la dette « planSchreiben » (clauses 374, 380 a 385, 436) — LA PORTE
+  // DE QUALIFICATION DE L ASSISTANT. Le MEME jugement que `tuerFuerName` du Wochenplan
+  // (`darfEingeplantWerden` sur un contexte `planungsKontext`), construit ici avec les
+  // MEMES sources. Tant qu une source n est pas lue (Verwaltung en chargement, Antraege,
+  // Verfuegbarkeit ou Qualis absents), la porte vaut `null` : l assistant refuse en le
+  // disant, il ne laisse jamais passer un inconnu pour un oui.
+  const planTuerDarf=useMemo(()=>{
+    const gelesen=!vwAssistent.laedt&&Array.isArray(props.antraege)&&Array.isArray(props.qualis)&&props.verf!=null
+      &&Array.isArray(vwAssistent.maDokumente)&&Array.isArray(vwAssistent.dokumentTypen)&&Array.isArray(vwAssistent.schulungen)
+      &&ukMenueQ.isSuccess&&data.stammdaten&&Array.isArray(data.stammdaten.mitarbeiter);
+    if(!gelesen)return null;
+    const kontext=planungsKontext({stammdaten:data.stammdaten,
+      maDokumente:vwAssistent.maDokumente,dokumentTypen:vwAssistent.dokumentTypen,maFunktionen:vwAssistent.maFunktionen,
+      antraege:props.antraege,schulungen:vwAssistent.schulungen,verfuegbarkeit:props.verf,
+      qualis:props.qualis,arbzg:arbzgMap(week),unterkuenfte:ukMenueQ.data});
+    return (name,dd,funktion,zweitfunktion="")=>darfEingeplantWerden(personDerZelle(data.stammdaten,{gemeldet:name}).ma,{datum:dd,funktion,name,zweitfunktion},kontext);
+  },[vwAssistent,props.antraege,props.qualis,props.verf,ukMenueQ.isSuccess,ukMenueQ.data,data.stammdaten,week]);
   const planSaetze=useMemo(()=>beifahrerPlanQuelle({week,jetzt:new Date().toISOString(),
       maDokumente:vwSchale.maDokumente!=null?vwSchale.maDokumente:null,
       dokumentTypen:vwSchale.dokumentTypen!=null?vwSchale.dokumentTypen:null,
@@ -4602,6 +4640,47 @@ function Dispo(props){
     objektSchliessen(null);
     if(t.art==="schirm"&&t.wert!==view)go(t.wert);};
   // ============================================================
+  //  07.10.2026 · CLAUSE 407, LOT N4 — LES RÉCENTS ET LES FAVORIS. (Concept
+  //  §3.5 et §3.6 ; clause 417 : 4A, 5A.) Sur l'appareil seulement
+  //  (`lib/navigation/merkliste.js`), jamais au Verlauf. Un récent s'écrit
+  //  quand l'adresse est ARRIVÉE (pas pendant une relecture) ; ouvrir un
+  //  récent ou un favori relit son adresse, donc passe par `go`.
+  // ============================================================
+  const[merk,setMerk]=useState(()=>merkLesen());
+  const merkSetzen=(n)=>{setMerk(n);merkSchreiben(n);};
+  const ortTitel=navFaden.filter(t=>t.art!=="gruppe").map(t=>t.art==="schirm"?tt(t.text):t.text).join(" · ");
+  const zuletztNotieren=(pfad,titel)=>{if(!pfad||pfad==="/"||!titel)return;
+    setMerk(m=>{const n=zuletztMerken(m,pfad,titel);merkSchreiben(n);return n;});};
+  useEffect(()=>{if(!ortZiel.current)zuletztNotieren(ortPfad,ortTitel);},[ortPfad]);
+  const ortOeffnen=(pfad)=>{const a=adresseLesen(pfad);if(!a){props.toast&&props.toast(tt("Nicht mehr vorhanden"),"warn");return;}
+    ortAnwenden(a);};
+  // ============================================================
+  //  07.10.2026 · CLAUSE 407, LOT N5 — LE JEU COURT DE RACCOURCIS. (Concept
+  //  §3.4 ; clause 417 : 7A.) La touche est DÉCIDÉE par `tasteDeuten` (pure,
+  //  muette dans un champ de saisie) ; ici on n'exécute que la décision.
+  //  Ctrl+K reste à l'effet d'origine de la loupe. « G puis lettre » passe
+  //  par `go`, qui refuse avec son motif un écran hors du profil.
+  // ============================================================
+  const[tastenBlatt,setTastenBlatt]=useState(false);
+  const tastenStand=useRef({gSeit:null});
+  const tastenGo=useRef(go);
+  useEffect(()=>{tastenGo.current=go;});
+  useEffect(()=>{if(typeof window==="undefined")return undefined;
+    const an=(e)=>{const r=tasteDeuten(e,tastenStand.current);tastenStand.current=r.stand;
+      if(!r.aktion||r.aktion==="lupe")return;
+      e.preventDefault();
+      if(r.aktion==="zurueck")window.history.back();
+      else if(r.aktion==="vor")window.history.forward();
+      else if(r.aktion==="blatt")setTastenBlatt(true);
+      else if(r.aktion==="gehe")tastenGo.current(r.view);
+      else if(r.aktion==="suchfeld"){
+        const f=document.querySelector(".fsearch input");
+        if(f&&f.focus)f.focus();else setSucheOpen(true);}};
+    window.addEventListener("keydown",an);return()=>window.removeEventListener("keydown",an);},[]);
+  const favoritGeste=()=>{const r=favoritUmschalten(merk,ortPfad,ortTitel);
+    if(r.voll){props.toast&&props.toast(tt("Höchstens sieben Favoriten. Entferne zuerst einen."),"warn");return;}
+    merkSetzen(r.stand);};
+  // ============================================================
   //  tauschAnwenden — LE VORSCHLAG DEVIENT UN ÉCHANGE RÉEL.
   //
   //  Wilfrid a tranché : « Vorschlag puis confirmation ». L'accord de
@@ -4837,6 +4916,21 @@ function Dispo(props){
           le libellé n'a plus de parenthèse (règle ⑥). Aucune entrée ne
           disparaît, aucune ne change de nom : `ohneKlammer` ne fait que
           déplacer l'explication du bouton vers son infobulle. */}
+      {/* 07.10.2026 · clause 407, lot N4 (réponse 5A) — LE GROUPE « FAVORITEN »,
+          AU-DESSUS DES QUINZE. Un favori est une COPIE : l'entrée d'origine ne
+          quitte pas son groupe et ne change pas de nom (n°60). Sans favori, le
+          groupe n'existe pas. Ouvrir relit l'adresse, donc passe par `go`. */}
+      {merk.favoriten.length>0&&<div className="side-grp gopen nav-fav" data-anker="menue-favoriten" data-gruppe="FAVORITEN">
+        <div className="side-grp-h nav-fav-kopf"><span>{tt("FAVORITEN")}</span></div>
+        <div className="side-grp-items">{merk.favoriten.map((f,i)=>(
+          <div className="nav-fav-zeile" key={f.pfad}>
+            <button type="button" data-anker={"menue-favorit-"+i} className={f.pfad===ortPfad?"on":""} title={f.titel}
+              onClick={()=>{ortOeffnen(f.pfad);setMenuOpen(false);}}>
+              <span aria-hidden="true">★</span><span>{f.titel}</span></button>
+            {i>0&&<button type="button" className="nav-fav-hoch" data-anker={"menue-favorit-hoch-"+i}
+              title={tt("Nach oben")} aria-label={tt("Nach oben")} onClick={()=>merkSetzen(favoritHoch(merk,f.pfad))}>▲</button>}
+          </div>))}</div>
+      </div>}
       {NAVS.map(([grp,items])=>{
         const zugeklappt=istGruppeZu(menueGeraet,grp);
         const gopen=!zugeklappt&&openGrp===grp;
@@ -5125,17 +5219,20 @@ function Dispo(props){
       {/* Clause 407, lots N1 et N2 : le fil d'Ariane, toujours sous le titre, et
           « Link kopieren » au bout de sa ligne (dans la barre du haut il la
           faisait déborder à 1024 px, mesuré au navigateur). */}
-      <NavFaden teile={navFaden} onTeil={fadenGeste} onLink={linkKopieren}/>
+      <NavFaden teile={navFaden} onTeil={fadenGeste} onLink={linkKopieren}
+        favorit={istFavorit(merk,ortPfad)} onFavorit={favoritGeste}/>
       {/* n°281 : `fin` porte les factures SAISIES A LA MAIN — sans lui la loupe
           ne relit qu'une des deux portes par lesquelles l'argent entre. */}
       {/* 07.10.2026 · clause 407, lot N3 — la loupe connaît les écrans du menu
           DU PROFIL (`NAV`, déjà filtré par les droits) et les décisions de sa
           file ; elle ouvre la chose trouvée (Akte, Personalakte, dossier) et
           passe la phrase à Josan quand rien ne répond. */}
+      {tastenBlatt&&<Tastenblatt allow={allow} onClose={()=>setTastenBlatt(false)}/>}
       {sucheOpen&&<GlobalSearch data={data} antraege={antraege} rechnreg={props.rechnreg} fin={props.fin} allow={allow}
         schirme={NAV.flatMap(([grp,items])=>items.map(([id,lbl])=>({view:id,label:lbl,gruppe:grp})))}
         entscheidungen={sucheEntscheidungen}
         onFragen={(satz)=>{setAssistentStart({text:String(satz||""),t:Date.now()});go("assistent");}}
+        favoriten={merk.favoriten} zuletzt={merk.zuletzt.filter(x=>x.pfad!==ortPfad)} onOrt={ortOeffnen}
         onClose={()=>setSucheOpen(false)}
         onNavigate={(v,z)=>{if(!v)return;
           if(z&&z.weekTag){const idx=data.weeks.findIndex(w=>w.tag===z.weekTag);if(idx>=0)setWi(idx);}
@@ -5175,8 +5272,13 @@ function Dispo(props){
           la chaîne, les participants, la condition de clôture, le Verlauf. Les
           sources que cette coque ne lit pas (les chaînes, le Verlauf) arrivent
           absentes et la page le dit section par section, jamais un vide. */}
-      {smartDossier&&<aside className="jd-tiroir" data-anker="dossier.tor" aria-label={tt("Dossier")}>
-        <div className="jd-tiroir-kopf"><b>{tt("Dossier")}</b>
+      {/* Clause 427 (« la partie dossier doit etre mieux designer ») : un voile
+          derrière le tiroir, qui le referme au toucher, et un en-tête marqué du
+          signe de Josan. Les ancres ne bougent pas. */}
+      {smartDossier&&<div className="jd-tiroir-schleier no-print" aria-hidden="true" onClick={()=>setSmartDossier(null)}/>}
+      {smartDossier&&<aside className="jd-tiroir" data-anker="dossier.tor" aria-label={tt("Dossier")}
+        onKeyDown={(e)=>{if(e.key==="Escape")setSmartDossier(null);}}>
+        <div className="jd-tiroir-kopf"><span className="jd-tiroir-titel"><JosanMarke/><b>{tt("Dossier")}</b></span>
           <button type="button" className="jd-g" data-anker="dossier.schliessen" onClick={()=>setSmartDossier(null)}>{tt("Dossier schließen")}</button></div>
         <DossierSchirm dossier={dossierFuer(smartDossier,{welt:menueWelt,profil:drole,aufschuebe:smartAufschuebe,jetzt:new Date().toISOString()})}
           onGehZu={(z)=>{setSmartDossier(null);go(z.view,z.anker?{anker:z.anker}:undefined);}}/>
@@ -5208,6 +5310,9 @@ function Dispo(props){
             menu, à un clic, et elle dit où il en est. SANS CETTE LIGNE, le
             menu portait une entrée que la coque ne rendait pas. */}
         {view==="qmcockpit"&&<div data-anker="qmcockpit.tor"><QmUebersicht welt={menueWelt} profil={drole} onGehZu={(v)=>go(v)}/></div>}
+        {/* 08.10.2026 · clause 396 (lot Q6) — l Audit-Mappe, son hôte. */}
+        {view==="auditmappe"&&<div data-anker="auditmappe.tor"><AuditMappe drole={drole}
+          schreibRechte={(data.stammdaten&&data.stammdaten.schreibrechte)||null} onGehZu={(v)=>go(v)}/></div>}
         {/* n°105 : la Disposition se fait DIRECTEMENT dans l'app — créer une
             semaine est le chemin premier, l'Excel une simple option. */}
         {!data.weeks.length&&istAdmin(drole)&&<div className="import-banner no-print">
@@ -5458,9 +5563,14 @@ function Dispo(props){
             // attend. veilleSetzen pose une Wache sur l appareil (lib/assistent/veille.js) ;
             // ketteStarten mene a l ecran des absences, ou la chaine de remplacement s ouvre sur la
             // personne (son remplacant est un choix humain, jamais celui de l assistant) ;
-            // unterkunftEntscheiden mene a la Pruefung de l Unterkunft. planSchreiben n est PAS
-            // offerte : la creation d une ligne par phrase n a pas encore sa porte, et l ordre le dit
-            // (fehlt: tuer:planSchreiben) au lieu de fabriquer.
+            // unterkunftEntscheiden mene a la Pruefung de l Unterkunft. planSchreiben (08.10.2026)
+            // ecrit UNE personne sur UNE Schicht existante, par `updateWeek` : la porte de qualification
+            // du Wochenplan (`planTuerDarf`) juge avant, une ligne libre seule est ecrite (clause 436 :
+            // la personne planifiee est celle de « abgerechnet als »), la cloche part a la personne, et
+            // le Verlauf recoit `schicht_zugewiesen` signe Josan avec celui qui a dit oui. Un refus
+            // leve, avec son motif : rien n est ecrit.
+            planSchreiben:planSchreibenTuer({weeks:()=>data.weeks,anzeige:()=>wi,stammdaten:()=>data.stammdaten,
+              darf:planTuerDarf,updateWeek:props.updateWeek,logEreignis,sende:(n)=>notificationsRepository.sende(n)}),
             veilleSetzen:({text,art,ziel}={})=>{const w=wacheNeu({text,art,ziel,sprache:LANG});if(!w)return {ok:false,refus:"ohne_art"};const l=wacheMerken(smartSpeicher(),w);return l?{ok:true,wache:w.id}:{ok:false,refus:"speicher_stumm"};},
             ketteStarten:({kette,person}={})=>{if(String(kette||"")!=="abwesenheit")return {ok:false,refus:"unbekannte_kette"};oeffneZiel({view:"abwesenheiten"});return {ok:true,geoeffnet:"abwesenheiten",person:person||null};},
             unterkunftEntscheiden:({ort,person}={})=>{oeffneZiel({view:"unterkunft",anker:"unterkunft-entscheidung"});return {ok:true,geoeffnet:"unterkunft",ort:ort||null,person:person||null};}}}/></div>}
@@ -8604,6 +8714,28 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // plus aucun champ — mesure a l'ecran en production, R08-A6-REPETITION.json.
   // Le fait est d'ECRAN, jamais ecrit dans la semaine : aucune ligne fantome
   // ne doit survivre a un rechargement (K-0079, les seize « (offen) »).
+  // Wortlaut 435 (07.10.2026) : « on doit pouvoir löschen une ligne ». La
+  // LIGNE DE PERSONNE du Kasten ouvert. Une rangée se recrée en dix secondes :
+  // une question, pas de mot à taper. Elle nomme la personne effective de la
+  // rangée (« abgerechnet als » d abord) et ses jours ; vide, pas de question.
+  // Les confirmés des jours touchés reconfirment (meldeAenderung, comme setTitle).
+  const delPersonenZeile=async(bi,pi)=>{
+    if(nurLesen)return;
+    const row=week&&week.blocks[bi]&&week.blocks[bi].pers[pi];
+    if(!row)return;
+    const tageMitName=[];const namen=[];
+    for(let d=0;d<7;d++){const pd=row.perDay&&row.perDay[d];if(!pd)continue;
+      const n=clean(effektiveZelle(pd).name);
+      if(n){tageMitName.push(d);if(!namen.includes(n))namen.push(n);}}
+    if(namen.length&&!await frage({titel:tt("Diese Personenzeile löschen?"),gefahr:true,text:namen.join(", "),
+      details:tt("Betroffene Tage")+": "+tageMitName.map(d=>tt(DAYS_S[d])).join(", "),
+      okLabel:tt("Zeile löschen")}))return;
+    tageMitName.forEach(d=>{try{meldeAenderung(bi,d);}catch(err){console.warn("[plan] Änderungs-Notif",err);}});
+    mut(w=>{w.blocks[bi].pers.splice(pi,1);});
+    logEreignis({domaene:"plan",aktion:"personenzeile_geloescht",ref:week.tag,vorher:namen.join(", ")||null,nachher:null,
+      details:{bi,pi}}).catch(()=>{});
+    toast(tt("Zeile gelöscht"));
+  };
   const addP=(bi,d)=>{
     const pi=(week&&week.blocks[bi]&&week.blocks[bi].pers.length)||0;
     mut(w=>{const row=leereZeile();
@@ -9887,7 +10019,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                   onWahl={({wert})=>setP(bi,pi,d,"gemeldet",wert)}
                   onLeeren={()=>setP(bi,pi,d,"gemeldet","")}
                   zeileChips={(en)=>(<>{auslChip(en.name)}{ruheChip(en.name,week.tag,d)}{noteChip(en.name,{gemeldet:en.name,maId:en.maId})}</>)}
-                  chips={<>{auslChip(nmC)}{ruheChip(nmC,week.tag,d)}{noteChip(nmC,pd)}{a&&<span className="wchip red">{a}!</span>}{/* 02.10.2026 · SMART v1 §6 — la personne est absente sur sa Schicht : la chaîne du remplacement s ouvre ICI, là où l absence se voit. */}{a&&!nurLesen&&<button type="button" className="wchip" data-anker="kette.oeffnen" title={tt("Ersatz vorbereiten")} onClick={()=>setErsatzKette({bi,pi,d})}>🔁 {tt("Ersatz vorbereiten")}</button>}{dbl&&<span className="wchip amber" title={tt("Am selben Tag mehrfach eingeplant")+": "+dblWo}>{tt("Doppel:")} {dayCount[pd.gemeldet+"|"+d]}{tt("×")}</span>}{exp.length>0&&<span className="wchip red" title={exp.join(", ")}>⚠ {tt("Zert. abgelaufen")}</span>}{az.map((w,wj)=><span key={wj} className="wchip amber" title="Arbeitszeitgesetz">⚠ {w}</span>)}</>}/></td>
+                  chips={<>{auslChip(nmC)}{ruheChip(nmC,week.tag,d)}{noteChip(nmC,pd)}{a&&<span className="wchip red">{a}!</span>}{/* 02.10.2026 · SMART v1 §6 — la personne est absente sur sa Schicht : la chaîne du remplacement s ouvre ICI, là où l absence se voit. */}{a&&!nurLesen&&<button type="button" className="wchip" data-anker="kette.oeffnen" title={tt("Ersatz vorbereiten")} onClick={()=>setErsatzKette({bi,pi,d})}>🔁 {tt("Ersatz vorbereiten")}</button>}{dbl&&<span className="wchip amber" title={tt("Am selben Tag mehrfach eingeplant")+": "+dblWo}>{tt("Doppel:")} {dayCount[pd.gemeldet+"|"+d]}{tt("×")}</span>}{exp.length>0&&<span className="wchip red" title={exp.join(", ")}>⚠ {tt("Zert. abgelaufen")}</span>}{az.map((w,wj)=><span key={wj} className="wchip amber" title="Arbeitszeitgesetz">⚠ {w}</span>)}</>}/>{!nurLesen&&<button type="button" className="k2-mini danger k2-zeile-weg" data-anker="kasten.person-loeschen"
+                  title={tt("Diese Personenzeile löschen")} onClick={()=>delPersonenZeile(bi,pi)}>🗑</button>}</td>
                 <td><NamensWahl anker="k2-abgerechnet" wert={pd.abgerechnet||""} eintraege={maEintraegeFuer(pd.funktion)} tt={tt}
                   className={"k2-in cell"+(bstFarbe&&bstAufAb?" bst-nm-"+bstFarbe:"")}
                   title={bstAufAb?bstTitel:""} platzhalter={tt("wie gemeldet")} disabled={nurLesen}
@@ -13876,6 +14009,8 @@ function KraftstoffFuelView(props){
          jusqu'au Leitstand : sans elle, le droit retiré au tableau des droits
          ne mordait ni sur l'écran ni sur la porte qui libère l'argent. */
       schreibRechte={(props.data.stammdaten||{}).schreibrechte||null}
+      /* Clauses 416 et 419 : les domiciles des Mitarbeiter, depart du trajet estime. */
+      mitarbeiter={(props.data.stammdaten||{}).mitarbeiter||[]}
       kaesten={kaesten} zuordnung={tbZuordnungQ.data||{}} onZuordnen={tbZuordnen} onAufheben={tbAufheben}/>}
     {seg==="v1"&&<KraftstoffView {...props} anfragen={lt.anfragen} onBeleg={()=>setSeg("leitstand")}/>}
   </div>);
@@ -14444,7 +14579,12 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
     </div>}
     {seg==="woche"&&engpass.length>0&&<section className="mat-engpass"><div className="mat-engpass-h"><span className="mat-engpass-ic">!</span><div>
       <b>{tt("Materialprüfung vor Einsatz erforderlich")}</b><small>{tt("Der aktuelle Lagerbestand reicht für die folgenden Planungen nicht vollständig aus.")}</small></div></div>
-      <div className="mat-engpass-grid">{engpass.map((e,i)=><article key={i} className="mat-engpass-card"><b>{e.name}</b><span>🚧 {e.baustelle} · {tt("geplant")} {e.benoetigt} · {e.imBestand?`${tt("verfügbar")} ${e.imLager} · ${tt("fehlt")} ${e.fehlt}`:tt("nicht im Lagerbestand angelegt")}</span></article>)}</div></section>}
+      {/* 08.10.2026 · Wortlaut 457 : « Rien dans l app ne doit etre long a caise des donnés ». Une ligne par
+          matériel (le nom, ce qui manque), le détail au dépli ; la liste défile dans sa borne
+          (bloc WORTLAUT 442 et 443 de styles.js), l en-tête reste au-dessus. */}
+      <div className="mat-engpass-grid" data-anker="mat.engpass.liste">{engpass.map((e,i)=><details key={i} className="mat-engpass-card" data-anker="mat.engpass.position">
+        <summary className="mat-engpass-zeile"><b>{e.name}</b><span className="mat-engpass-kurz">{e.imBestand?`${tt("fehlt")} ${e.fehlt}`:tt("nicht im Lagerbestand angelegt")}</span></summary>
+        <span>🚧 {e.baustelle} · {tt("geplant")} {e.benoetigt} · {e.imBestand?`${tt("verfügbar")} ${e.imLager} · ${tt("fehlt")} ${e.fehlt}`:tt("nicht im Lagerbestand angelegt")}</span></details>)}</div></section>}
     {seg==="woche"&&(week?<>
     {planBloecke.map(({b,bi},anzeigeIndex)=>{const title=b.titles.find(Boolean)||("Baustelle "+(anzeigeIndex+1));
       return(<Sec key={bi} anker="mat.baustelle" n={String(anzeigeIndex+1).padStart(2,"0")} t={title.toUpperCase()}
@@ -18308,6 +18448,31 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
   // change, c'est l'écran sur lequel on ARRIVE — celui qui dit ce qui se passe
   // aujourd'hui, au lieu d'une semaine entière qu'il faut parcourir.
   const[tab,setTab]=useState("heute");
+  // ============================================================
+  //  07.10.2026 · CLAUSE 407, LOT N6 — L'ONGLET DU MITARBEITER A UNE ADRESSE.
+  //  (`/ma/<onglet>`, `lib/navigation/adresse.js`.) Le téléphone est son
+  //  premier écran : sans adresse, le geste retour fermait l'app au lieu de
+  //  revenir à l'onglet d'avant. Les sept onglets ne bougent pas (n°60).
+  //  La vue EMPRUNTÉE (`viewAs`, l'Administrator qui regarde) n'écrit rien :
+  //  elle ne remplit pas l'historique de celui qui regarde (concept §5).
+  //  L'adresse du chargement est relue PENDANT le premier rendu (aucun
+  //  second rendu), et le Retour par `popstate`.
+  // ============================================================
+  const[maOrtGelesen,setMaOrtGelesen]=useState(false);
+  if(!maOrtGelesen){setMaOrtGelesen(true);
+    if(!viewAs&&typeof window!=="undefined"){const t0=maAdresseLesen(window.location.pathname);if(t0&&t0!==tab)setTab(t0);}}
+  const maOrtGeschrieben=useRef(false);
+  useEffect(()=>{if(viewAs||typeof window==="undefined"||!window.history)return;
+    const pfad=maAdresseBauen(tab);
+    try{if(window.location.pathname!==pfad){
+      const z=pfad+window.location.search;
+      if(maOrtGeschrieben.current)window.history.pushState({josanOrt:pfad},"",z);else window.history.replaceState({josanOrt:pfad},"",z);}}
+    catch{/* historique refusé : l'onglet est ouvert, cela suffit */}
+    maOrtGeschrieben.current=true;},[tab,viewAs]);
+  useEffect(()=>{if(viewAs||typeof window==="undefined")return undefined;
+    const an=(e)=>{if(e&&e.state&&e.state.kundenmodus)return;
+      const t=maAdresseLesen(window.location.pathname);if(t)setTab(t);};
+    window.addEventListener("popstate",an);return()=>window.removeEventListener("popstate",an);},[viewAs]);
   // n°303 · Wortlaut 162 — LA VUE EMPRUNTÉE REGARDE, ELLE N'AGIT PAS.
   // Une seule autorité : `roles.js#maAnsichtSchreibrecht`. Ce drapeau
   // descend dans TOUS les enfants qui écrivent ; l'affichage, lui, ne
@@ -18531,7 +18696,10 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
     {bd&&<div className="bday-banner">🎂 {tt("Alles Gute zum Geburtstag")}, {(me?.name||"").split(" ")[0]}! 🎉</div>}
     <header className="mahead">
       <div className="mahead-l"><LogoChip h={24}/>
-        <div><div className="ma-name">{name}</div><div className="ma-sub">Josan-Bahnbetrieb</div></div></div>
+        {/* 08.10.2026 · Wortlaut 444 : « l application doit etre tres acceuillante..et vivante ». L écran salue l homme selon l heure, avec les mots déjà traduits de la salutation d entrée (WelcomeSplash) ; aucun mot nouveau. */}
+        <div>{(()=>{const h=new Date().getHours();
+          return <div className="ma-gruss" data-anker="ma-gruss">{h<5?tt("Schöne Nacht"):h<11?tt("Guten Morgen"):h<14?tt("Hallo"):h<18?tt("Guten Tag"):tt("Guten Abend")}</div>;})()}
+          <div className="ma-name">{name}</div><div className="ma-sub">Josan-Bahnbetrieb</div></div></div>
       <div className="mahead-r">
         {/* 02.10.2026 · Wortlaut 346 : l onglet « Tutorial », en haut, pour le Mitarbeiter aussi. */}
         {/* Wortlaut 364 : dans la tête du Mitarbeiter, le point a la forme de ses voisins (recherche, cloche) : un bouton d icône, son nom en infobulle et pour le lecteur d écran. */}<button type="button" className="iconbtn no-print" data-anker="ma-tutorial" title={tt("Tutorial")} aria-label={tt("Tutorial")} onClick={()=>onTutorial&&onTutorial(tab)}>🎓</button>

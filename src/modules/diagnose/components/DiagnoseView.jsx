@@ -1002,7 +1002,12 @@ export default function DiagnoseView(props) {
         actions={fehler.length > 0 && <button className="linkbtn" onClick={journalLeeren}>{tt("Journal leeren")}</button>}>
         {nurFehler.length === 0
           ? <Empty>{tt("Keine Fehler erfasst — sauber. 🎉")}</Empty>
-          : nurFehler.map((e) => (
+          : <>
+          {/* 08.10.2026 · Wortlaut 462 : « on doit scrollen partt pour que ca ne soit pas trop long ».
+              Le compte au-dessus, le journal défile dans sa borne (styles.js, WORTLAUT 442 et 443). */}
+          <div className="dg-err-zahl fns" data-anker="diagnose.fehler.zahl">{nurFehler.length} {tt("Einträge")}</div>
+          <div className="dg-err-liste" data-anker="diagnose.fehler.liste">
+          {nurFehler.map((e) => (
             <div key={e.id} className="dg-err">
               <span className="dg-err-ic">{e.kategorie === "promise" ? "⛓️" : "🐛"}</span>
               <div className="dg-err-b">
@@ -1011,6 +1016,8 @@ export default function DiagnoseView(props) {
               </div>
             </div>
           ))}
+          </div>
+          </>}
       </Sec>
 
       {/* (b) Warnungen aller Bereiche */}

@@ -26,7 +26,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { emptyBlock } from "../woche.js";
-import { neuesDokument, neueVersion, zustandSetzen, offenePflicht, ZU_ERGAENZEN_TEXT, Z_GESENDET }
+import { neuesDokument, neueVersion, zustandSetzen, offenePflicht, offeneErgaenzungen, Z_GESENDET }
   from "../dokument/objekt.js";
 import { messeDokumentPdf, dokumentPdfBytes, dokumentPdfAusgabe, dokumentDateiName } from "../dokument/pdf.js";
 import { akteKonsolidieren, normAktenRegister } from "../akte.js";
@@ -36,6 +36,8 @@ import {
 } from "../checkliste.js";
 
 await import("jspdf");
+// Wortlaut 451 : les zones de signature que la maison aurait écrites d'elle-même.
+const a451 = (a) => a.protokoll.geschrieben.filter((g) => /^unterschrift\./.test(g.ort));
 const pdfjs = await import("pdfjs-dist/legacy/build/pdf.mjs");
 
 /** Relit des octets de PDF comme la sonde de la maison le fait — même build
@@ -189,7 +191,9 @@ describe("U3 chaîne · le PDF relu par pdfjs-dist", () => {
     const a = await dokumentPdfAusgabe(gabarit, dok);
     expect(a.original).toBe("baustellen-checkliste");
     expect(a.formularSeiten, "les deux pages du formulaire").toBe(2);
-    expect(a.beiblattSeiten, "puis la feuille annexe").toBeGreaterThanOrEqual(1);
+    // 08.10.2026 · Wortlaut 451 : l'original de Wilfrid, et rien après lui.
+    expect(a.beiblattSeiten, "aucune feuille annexe (Wortlaut 451)").toBe(0);
+    expect(a.seiten).toBe(a.formularSeiten);
   });
 
   it("l'en-tête porte l'AKTE, la période et le donneur d'ordre — pas un exemple", async () => {
@@ -211,9 +215,12 @@ describe("U3 chaîne · le PDF relu par pdfjs-dist", () => {
     }
     // Les trois zones de signature existent, et rien n'est écrit dedans :
     // le libellé sort SOUS le trait, et pas une date ne l'accompagne.
-    expect(lu.text).toContain("Einsatzleitung");
-    expect(lu.text).toContain("Sicherungsaufsicht (SA)");
-    expect(lu.text).toContain("Lagerist");
+    // 08.10.2026 · Wortlaut 451 : ce sont les libellés de l'ORIGINAL, en
+    // capitales ; la feuille de la maison qui les répétait ne suit plus.
+    expect(lu.text).toContain("EINSATZLEITUNG");
+    expect(lu.text).toContain("SICHERUNGSAUFSICHT (SA)");
+    expect(lu.text).toContain("LAGERIST");
+    expect(a451(await dokumentPdfAusgabe(gabarit, dok)), "aucune zone écrite par la maison").toEqual([]);
     expect(/Einsatzleitung[^\n]{0,40}(Anna|Bodo|Cem) Muster/.test(lu.text),
       "aucun nom n'est proposé comme signataire").toBe(false);
     expect(lu.text.includes("unterschrieben am"), "aucune date de signature").toBe(false);
@@ -226,11 +233,14 @@ describe("U3 chaîne · le PDF relu par pdfjs-dist", () => {
     // ne disparaît pas pour autant : la feuille annexe le nomme.
     const a = await dokumentPdfAusgabe(gabarit, dok);
     expect(a.protokoll.geschrieben.filter((g) => /\.ist$/.test(g.ort)), "rien n'est écrit dans la colonne IST").toEqual([]);
-    expect(lu.text, "la liste « à compléter » est imprimée AVEC la feuille")
-      .toContain("Noch zu ergänzen");
-    expect(lu.text).toContain(ZU_ERGAENZEN_TEXT);
-    expect(lu.text).toContain("Update 12");
-    expect(lu.text, "un carré vide n'est pas un OK, et la feuille l'écrit")
+    // 08.10.2026 · Wortlaut 451 (clause 450 étendue) : la liste « Noch zu
+    // ergänzen » et l'avertissement des cases ne se joignent plus au PDF. Le
+    // manque reste NOMMÉ dans le document (l'écran le montre), et ce que la
+    // feuille aurait porté est rendu à l'écran (`ausserhalb`).
+    expect(lu.text, "rien de la maison après l'original").not.toContain("Noch zu ergänzen");
+    expect(lu.text).not.toContain("Ein leeres Kästchen ist kein OK");
+    expect(offeneErgaenzungen(dok).length, "le manque est toujours nommé").toBeGreaterThan(0);
+    expect(a.ausserhalb.abschnitte.map((x) => x.text || "").join(" "), "l'avertissement vit à l'écran")
       .toContain("Ein leeres Kästchen ist kein OK");
   });
 
@@ -304,7 +314,12 @@ describe("U3 chaîne · le PDF relu par pdfjs-dist", () => {
   it("le pied porte la version SUIVIE — le PDF vierge, jamais le DOCX", async () => {
     const { gabarit, dok } = dossier();
     const lu = await pdfLesen(await dokumentPdfBytes(gabarit, dok));
-    expect(lu.text).toContain(CHECKLISTE_VORLAGE_VERSION);
+    // 08.10.2026 · Wortlaut 451 : la version est celle que l'ORIGINAL imprime
+    // (« JOS-QM-CL-BAU-001 | V1.0 ») ; le pied de la maison ne suit plus.
+    expect(CHECKLISTE_VORLAGE_VERSION.startsWith("V1.0")).toBe(true);
+    expect(lu.text).toContain("JOS-QM-CL-BAU-001");
+    expect(lu.text).toContain("V1.0");
+    expect(lu.text).not.toContain("automatisch erzeugt");
     expect(dokumentDateiName(gabarit, dok)).toContain("AKTE-2026-0001");
     expect(dokumentDateiName(gabarit, dok)).toMatch(/\.pdf$/);
   });

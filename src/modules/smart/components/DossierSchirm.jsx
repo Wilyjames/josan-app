@@ -121,7 +121,14 @@ export default function DossierSchirm({ dossier, onGehZu = null }) {
           </div>
         </div>
         <div className="ds-stand" data-anker="dossier.stand">
-          <b>{stand.gelesen}</b>/{stand.gesamt} {tt("Abschnitte gelesen")}
+          <span><b>{stand.gelesen}</b>/{stand.gesamt} {tt("Abschnitte gelesen")}</span>
+          {/* Clause 427 : la même lecture, en jauge. Elle ne dit rien de plus
+              que le chiffre ; elle le dit d'un coup d'œil. */}
+          {stand.gesamt > 0 && (
+            <span className="ds-stand-balken" aria-hidden="true">
+              <i style={{ width: `${Math.round((100 * stand.gelesen) / stand.gesamt)}%` }} />
+            </span>
+          )}
         </div>
       </header>
 

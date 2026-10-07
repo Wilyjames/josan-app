@@ -46,7 +46,12 @@
 //  aucune couleur en dur, aucun `!important`, une colonne sous 430 px, cibles
 //  de 44 px, mode sombre complet. Chaque texte d'écran passe par `tt()`.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useRef, useState } from "react";
+// 08.10.2026 · Wortlaut 452 : la préparation suit le plan, en temps réel.
+import {
+  nachfuehrEntscheid, planStaendeDesKastens, vorbereitungInhalt,
+  NACHFUEHRUNG, NACHFUEHRUNG_GRUND, NACHFUEHRUNG_GRUND_OHNE_DATUM,
+} from "../../../lib/dokument/nachfuehrung.js";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 // Les sept jours en abrégé viennent de `lib/dates.js` : on ne recopie pas la
@@ -115,6 +120,40 @@ export default function KontrolleVorbereiten({
   const schonDa = useMemo(() => schonVorbereitet(dokumente, {
     baustelle: entwurf ? entwurf.baustelle : "", tage: gewaehlt,
   }), [dokumente, entwurf, gewaehlt]);
+
+  // ------------------------------------------------------------
+  //  08.10.2026 · Wortlaut 452 : le dernier état est le réel. Quand la
+  //  Kontrolle VIVANTE du chantier (`aktuellesDokument`) couvre exactement la
+  //  portée affichée et que le plan a changé depuis (le dernier état daté est
+  //  tranché par la fonction commune `dokumentLetzterStand`, lot 410, sur les
+  //  dates des Schichten du Kasten), la préparation se relie
+  //  d'elle-même par la porte de l'hôte (`onVorbereiten`, donc
+  //  `dokumentAblage.nachfuehren`, avec sa trace au Verlauf). « Vorbereitet
+  //  von » n'entre pas dans la comparaison : il dit qui regarde, pas ce que le
+  //  plan porte. Une version signée reste telle quelle ; la porte relie la
+  //  suivante. Un même contenu ne déclenche qu'une fois.
+  // ------------------------------------------------------------
+  const nachgefuehrt = useRef("");
+  useEffect(() => {
+    if (!darfSchreiben || !onVorbereiten || !freigabeGelesen || !entwurf || vorbereitung.refus) return;
+    if (!aktuellesDokument || !schonDa.some((d) => d && d.id === aktuellesDokument.id)) return;
+    const u = nachfuehrEntscheid({
+      letzte: aktuellesDokument, entwurf, planStaende: planStaendeDesKastens(week, bi), ohneFelder: ["vorbereitet_von"],
+    });
+    if (u.art !== NACHFUEHRUNG.NACHZIEHEN) return;
+    const zeichen = aktuellesDokument.id + "|" + vorbereitungInhalt(u.inhalt, { ohneFelder: ["vorbereitet_von"] });
+    if (nachgefuehrt.current === zeichen) return;
+    nachgefuehrt.current = zeichen;
+    Promise.resolve(onVorbereiten({ ...entwurf, ...u.inhalt }, {
+      gabarit, umfang: vorbereitung.umfang, nachfuehrung: true, von: u.von || null,
+      grund: u.ohneDatum ? NACHFUEHRUNG_GRUND_OHNE_DATUM : NACHFUEHRUNG_GRUND,
+    }))
+      .then((r) => { if (r && r.refus) setRefusText(r.refus.text || ""); })
+      .catch(() => { /* le bouton reste là, et dira le motif */ });
+    // Seuls le plan et la version rangée déclenchent ; les fils de l'hôte
+    // changent d'identité à chaque rendu.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [entwurf, aktuellesDokument, schonDa, darfSchreiben, freigabeGelesen]);
 
   // Choisir « une Schicht » ramène à UN jour : le formulaire n'a qu'un
   // `Datum:`, et laisser trois jours cochés sous ce mot serait un mensonge de

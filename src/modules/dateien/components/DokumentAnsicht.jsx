@@ -67,6 +67,7 @@ import {
 } from "../../../lib/dokument/objekt.js";
 import { normGabarit, unterschriftZeile } from "../../../lib/dokument/pdf.js";
 import { originalSchluessel } from "../../../lib/dokument/original/tabelle.js";
+import { vomSystemErzeugt, SYSTEM_ERZEUGT_LABEL } from "../../../lib/dokument/nurOriginal.js";
 import { versandSperre } from "../../../lib/dokument/teilen.js";
 // Wortlaut 260 — la signature dans l'app : les zones, leur état, le pad.
 import { zonenVon, unterschriftenStand, papierPflichten, RECHT_ART, GERAET_DES_SAKRA } from "../../../lib/dokument/unterschrift.js";
@@ -692,6 +693,15 @@ export default function DokumentAnsicht({
       {refusText &&
         <div className="dka-refus" role="alert" data-testid="dka-refus" data-anker="dokument.refus">{tt(refusText)}</div>}
 
+      {/* 08.10.2026 · Wortlaut 451 : la pièce déjà rangée de cette version a
+          été tirée par l'app sur autre chose que l'original seul. Elle reste
+          au magasin, hors de sa catégorie ; l'écran le dit, et ce qui sort
+          désormais est l'original de Wilfrid rempli. */}
+      {vomSystemErzeugt(d) &&
+        <p className="dka-hinweis" role="note" data-testid="dka-system-erzeugt" data-anker="dokument.system-erzeugt">
+          ⚙️ {tt(SYSTEM_ERZEUGT_LABEL)}: {tt("Die abgelegte Ausgabe dieser Version wurde vom System erzeugt und zählt nicht zu den Dokumenten dieser Kategorie. Maßgeblich ist allein das Original, ausgefüllt.")}
+        </p>}
+
       {/* ---- les gestes. Un geste impossible n'est pas affiché grisé : il
               n'est pas là. Un geste possible dit ce qu'il fait. ---- */}
       <div className="dka-akt" data-anker="dokument.aktionen">
@@ -1315,7 +1325,7 @@ export default function DokumentAnsicht({
 
       {/* ---- les versions chaînées ---- */}
       <section className="dka-block" data-anker="dokument.versionen">
-        <h4>{tt("Versionen")}</h4>
+        <h4>{tt("Versionen")} <span className="dka-zahl">({(kette.length ? kette : [d]).length})</span></h4>
         <ol className="dka-versionen" data-testid="dka-versionen">
           {(kette.length ? kette : [d]).map((v) => (
             <li key={v.id} className={"dka-version" + (v.id === d.id ? " aktuell" : "")}>
@@ -1334,7 +1344,7 @@ export default function DokumentAnsicht({
       {/* ---- la trace des états, pour que rien ne s'explique tout seul ---- */}
       {!!(d.verlauf || []).length &&
         <section className="dka-block" data-anker="dokument.verlauf">
-          <h4>{tt("Verlauf dieses Dokuments")}</h4>
+          <h4>{tt("Verlauf dieses Dokuments")} <span className="dka-zahl">({d.verlauf.length})</span></h4>
           <ul className="dka-liste">
             {d.verlauf.map((s, i) => (
               <li key={"s-" + i}>

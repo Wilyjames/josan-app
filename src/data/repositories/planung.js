@@ -45,7 +45,10 @@ import { matNormalisieren, istAtws, boxenZahl } from "../../lib/atws.js";
 import { leereZeile } from "../../modules/einsatzsteuerung/logic.js";
 import { clean, isX, slug, splitUhrzeit } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
-import { verlaufAkteur, logEreignis } from "../../lib/verlauf.js";
+import { verlaufAkteur, logEreignis, akteurPerson } from "../../lib/verlauf.js";
+// 07.10.2026 · Wortlaut 410 ① : chaque Schicht changée est datée à l'écriture.
+import { planStandStempeln, ohneStand } from "../../lib/planStand.js";
+import { standNormalisieren } from "../../lib/schichtStand.js";
 import { darfSchreiben, schreibRechteAktuell } from "../../lib/roles.js";
 
 // ------------------------------------------------------------
@@ -218,6 +221,9 @@ export function weekToRows(week) {
           // seulement quand il en reste une : une Schicht sans marque écrit
           // la même colonne `notiz` qu'avant, octet pour octet.
           ...(markenNormalisieren(D.marken) ? { mk: markenNormalisieren(D.marken) } : {}),
+          // Wortlaut 410 ① : la date du dernier changement de la Schicht
+          // traverse le sidecar comme les marques, posée seulement si elle existe.
+          ...(standNormalisieren(D.stand) ? { st: standNormalisieren(D.stand) } : {}),
           // S1 (29.09.2026, clause 231) : le Nachweis du KASTEN voyage ici,
           // redondant d'une Schicht à l'autre du même Kasten — exactement
           // comme `addr`, `titel` et `bsid`, et pour la même raison : les
@@ -347,7 +353,8 @@ export function rowsToWeek(tag, schichtRows) {
       // Update 2 : le Zusatz n'est restitue que s'il a ete enregistre — meme
       // regle que `boxen` plus bas, la relecture n'invente pas un champ.
       ...(zTag ? { z: zTag } : {}),
-      ...(markenNormalisieren(x.mk) ? { marken: markenNormalisieren(x.mk) } : {}) };
+      ...(markenNormalisieren(x.mk) ? { marken: markenNormalisieren(x.mk) } : {}),
+      ...(standNormalisieren(x.st) ? { stand: standNormalisieren(x.st) } : {}) };
     (x.p || []).forEach((row, pi) => {
       while (b.pers.length <= pi) b.pers.push(leereZeile());
       // S1 : la lettre du gabarit n'est restituée que si elle a été
@@ -594,7 +601,8 @@ async function planRechtFehler(tag, week) {
   if (tag && week && (darfSchreiben("ln", drole, rechte) || darfSchreiben("material", drole, rechte))) {
     const alt = await kv.readWeek(tag);
     if (alt) {
-      const pfade = pfadeGeaendert(unpackWeek(packWeek(alt)), unpackWeek(packWeek(week)));
+      // Wortlaut 410 ① : la date d'une Schicht n'est pas une colonne écrite.
+      const pfade = pfadeGeaendert(unpackWeek(packWeek(ohneStand(alt))), unpackWeek(packWeek(ohneStand(week))));
       const spalte = darfSchreiben("material", drole, rechte) && !darfSchreiben("ln", drole, rechte)
         ? MATERIAL_SPALTE
         : darfSchreiben("ln", drole, rechte) && !darfSchreiben("material", drole, rechte)
@@ -695,6 +703,46 @@ export function praesenzLebend(roh, jetzt = Date.now()) {
     .sort((a, b) => String(a.seit || "").localeCompare(String(b.seit || "")));
 }
 
+/** 07.10.2026 · Wortlaut 410 ① — le corps de `writeWeek`, qui rend la
+ *  semaine DATÉE. `writeWeek` garde son contrat (rien rendu, douze bancs le
+ *  tiennent) ; la porte qui fusionne lit la semaine datée et la rend à
+ *  l'écran. Hors de l'objet, pour que la garde de domaine ne la voie pas
+ *  comme une porte de plus. */
+async function wocheSchreiben(tag, roh) {
+  // VT10F-G1-003 — le droit AVANT le magasin, KV et tables confondus.
+  const rf = await planRechtFehler(tag, roh);
+  if (rf) throw new Error(rf);
+  // 07.10.2026 · Wortlaut 410 ① — LA DATE DE CHAQUE SCHICHT CHANGÉE, ICI ET
+  // NULLE PART AILLEURS. La base de la comparaison est la semaine que CETTE
+  // page a lue du serveur ou y a écrite (`planBasis`, W2). Surtout PAS une
+  // relecture ici : elle avancerait la version lue, et le compare-and-swap
+  // du n°428 laisserait une page périmée réécrire la semaine. Sans base,
+  // rien n'est daté : on ne sait pas ce qui a changé.
+  const vorher = planBasis(tag);
+  const a = verlaufAkteur();
+  const week = planStandStempeln(vorher, roh, {
+    jetzt: new Date().toISOString(), von: akteurPerson(a && a.name),
+  }).woche;
+  const backend = planungBackend();
+  if (backend === "tables") {
+    // ORDRE VOULU : le KV D'ABORD (il ne peut pas échouer côté droits) —
+    // la saisie n'est JAMAIS perdue et reste rejouable par le backfill.
+    // Puis les tables, qui sont la source LUE : si elles refusent (droit
+    // manquant, contrainte), l'erreur REMONTE à l'utilisateur au lieu de
+    // lui laisser croire que c'est enregistré alors qu'il ne le reverra pas.
+    await kv.writeWeek(tag, week);
+    await queueTablesWrite(tag, week);
+    basisMerken(tag, week);   // W2 : ce qui vient de passer EST l'état serveur
+    return week;
+  }
+  await kv.writeWeek(tag, week);
+  if (backend === "dual") queueTablesWrite(tag, week).catch((e) => logSyncFehler(tag, e));
+  basisMerken(tag, week);   // W2 : ce qui vient de passer EST l'état serveur
+  // Wortlaut 410 ① : la semaine DATÉE revient à l'appelant, pour que son
+  // écran porte les mêmes dates que le magasin.
+  return week;
+}
+
 const _planungRepositoryRoh = {
   /** Semaine dépliée (unpackWeek) ou null. */
   /** En 'tables', une semaine SANS Schicht n'a aucune ligne → rowsToWeek rend
@@ -715,24 +763,7 @@ const _planungRepositoryRoh = {
   /** `week` est la semaine dépliée. 'kv' = comportement historique exact ;
    *  'dual' = KV (vérité) puis tables best-effort ; 'tables' = tables seules. */
   async writeWeek(tag, week) {
-    // VT10F-G1-003 — le droit AVANT le magasin, KV et tables confondus.
-    const rf = await planRechtFehler(tag, week);
-    if (rf) throw new Error(rf);
-    const backend = planungBackend();
-    if (backend === "tables") {
-      // ORDRE VOULU : le KV D'ABORD (il ne peut pas échouer côté droits) —
-      // la saisie n'est JAMAIS perdue et reste rejouable par le backfill.
-      // Puis les tables, qui sont la source LUE : si elles refusent (droit
-      // manquant, contrainte), l'erreur REMONTE à l'utilisateur au lieu de
-      // lui laisser croire que c'est enregistré alors qu'il ne le reverra pas.
-      await kv.writeWeek(tag, week);
-      await queueTablesWrite(tag, week);
-      basisMerken(tag, week);   // W2 : ce qui vient de passer EST l'état serveur
-      return;
-    }
-    await kv.writeWeek(tag, week);
-    if (backend === "dual") queueTablesWrite(tag, week).catch((e) => logSyncFehler(tag, e));
-    basisMerken(tag, week);   // W2 : ce qui vient de passer EST l'état serveur
+    await wocheSchreiben(tag, week);
   },
 
   // ------------------------------------------------------------
@@ -768,25 +799,28 @@ const _planungRepositoryRoh = {
     // SANS BASE DE CONFIANCE, PAS DE FUSION. n°428 : une page périmée ne
     // réécrit pas sans condition — et la condition, c'est la base.
     if (!basis) {
-      await this.writeWeek(tag, week);
-      return { gespeichert: true, zusammengefuehrt: false, woche: week, uebernommen: [], konflikte: [], hinweise: [] };
+      const geschrieben = await wocheSchreiben(tag, week);
+      return { gespeichert: true, zusammengefuehrt: false, woche: geschrieben || week, uebernommen: [], konflikte: [], hinweise: [] };
     }
     return sSeriell("plan:week:" + tag, async () => {
       const server = await this.readWeek(tag);
       // Le second enregistrement qui ne change rien ne part pas : il ne ferait
       // que consommer une version et réveiller le CAS du voisin (K1690).
-      const unveraendert = gleichwertig(server, week);
+      // Wortlaut 410 ① : les dates des Schichten ne sont pas une saisie. Elles
+      // sortent de la comparaison et de la fusion, et `writeWeek` les repose.
+      const unveraendert = gleichwertig(ohneStand(server), ohneStand(week));
       if (unveraendert) {
         return { gespeichert: false, zusammengefuehrt: false, unveraendert: true, woche: server, uebernommen: [], konflikte: [], hinweise: [] };
       }
-      const f = planZusammenfuehren(basis, week, server);
-      try { await this.writeWeek(tag, f.ergebnis); }
+      const f = planZusammenfuehren(ohneStand(basis), ohneStand(week), ohneStand(server));
+      let geschrieben;
+      try { geschrieben = await wocheSchreiben(tag, f.ergebnis); }
       catch (e) { basisZurueck(tag, basis); throw e; }
       _konflikte.set(tag, f.konflikte);
       // LA TRACE, seulement quand il s'est VRAIMENT passé quelque chose entre
       // deux personnes : une semaine enregistrée sans que le serveur ait bougé
       // ne raconte rien (le journal se remplirait toutes les 400 ms de frappe).
-      if (!gleichwertig(server, basis)) {
+      if (!gleichwertig(ohneStand(server), ohneStand(basis))) {
         try {
           await logEreignis({
             domaene: "plan", aktion: "plan_zusammengefuehrt", ref: tag,
@@ -795,7 +829,7 @@ const _planungRepositoryRoh = {
         } catch (e) { console.warn("[planung] Verlauf der Zusammenführung", e); }
       }
       return {
-        gespeichert: true, zusammengefuehrt: true, woche: f.ergebnis,
+        gespeichert: true, zusammengefuehrt: true, woche: geschrieben || f.ergebnis,
         uebernommen: f.uebernommen, konflikte: f.konflikte, hinweise: f.hinweise,
       };
     });

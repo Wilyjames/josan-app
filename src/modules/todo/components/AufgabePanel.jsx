@@ -329,7 +329,7 @@ export function AufgabeDetail({ t, todos, profil, akteur, now, busy, onBefehl, o
 
       {/* L'HISTORIQUE. La même tâche montre le même historique partout. */}
       <div className="aufg-d-verlauf" data-anker="aufgabe-panel-verlauf">
-        <span className="aufg-d-etikett">{tt("Verlauf")}</span>
+        <span className="aufg-d-etikett">{tt("Verlauf")}{lauf.length ? ` (${lauf.length})` : ""}</span>
         {lauf.length
           ? (
             <ol>

@@ -8152,7 +8152,26 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    KW 41 et 42, et l'import depuis l'écran produit les mêmes Kästen que le
    remplacement de la clause 433.]
 
-[Le numéro 441 est pris par la fenêtre QM (branche wochenplan-435, sha 6797d700e, non encore posée) : « quand on agrandit ce n espas harmonieux... », la largeur du menu suit l'échelle de la police. Il s'inscrit ici à sa pose.]
+« quand on agrandit ce n espas harmonieux... » (07.10.2026, Wilfrid, CEO, au soir, avec une capture du menu de gauche au cran 140 %)
+
+[→ (441) AU CRAN 140 % LE MENU DE GAUCHE PERD SA TENUE, ET LA LARGEUR DU MENU
+   SUIT DESORMAIS L'ECHELLE DE LA POLICE. Reçu le 07.10.2026, en rappel de la
+   clause 403 (« et mme lorsquon augmente la taille de la police tout doit
+   etre harmonieux »). Mesure du même soir, au cran 140 : le menu tient
+   320 px et son contenu en demande 327, le bouton de la clé dépasse de 7 px,
+   et cinq libellés sont coupés, dont « Abweichungen & Maßnahmen » à qui il
+   manque 81 px. La cause n'était pas dans les libellés : la colonne du menu
+   était écrite en pixels (236 px au bureau, 200 px sous 1020 px, 320 px pour
+   le tiroir) pendant que tout ce qu'elle contient suit « --fs-* ». Ces trois
+   largeurs passent maintenant par la même porte que la police. Les libellés,
+   eux, ne changent pas de règle : la clause du 18.07 (« les noms ne doivent
+   pas déborder ou avoir d'Umbruch ») tient, une ligne et une ellipse, et
+   c'est le contenant qui suit. Mesuré après : de 140 % à 200 %, zéro coupure
+   et zéro débordement, au tiroir comme à la colonne du bureau. Reste nommé,
+   non corrigé : aux crans 100, 110 et 125 l'en-tête de groupe « UNTERKUNFT &
+   FAHRTEN » reste coupé, et « Nach Nutzung ordnen » aux crans 100 et 110 ;
+   ces coupures sont antérieures et les réparer demande d'élargir la colonne
+   au cran 100, donc de toucher un dessin approuvé, ce qui revient à Wilfrid.]
 
 « meme a josan denkt mit...il doit avoir partout un system pour scroller...de tell en sorte que tout aie une taille standart et ne devient pas indefiniment long... » (07.10.2026, Wilfrid, CEO, à 23 h 59, dans la fenêtre de coordination, après la clause 437)
 
@@ -8203,3 +8222,273 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    forme que Wilfrid choisira (réponse attendue à la question posée par la
    coordination : dédicace dans le noyau, parole visible, salutation, ou les
    trois).]
+
+« dans les 4 mais rien ne doit etre visible..c est l application de l entreprise ..mais tu peux faire ressorti le 3 et le 4 » (08.10.2026, Wilfrid, CEO, à 0 h 12, réponse aux quatre formes proposées pour la clause 445 : ① dédicace dans le noyau, ② parole visible, ③ la voix de l'app, ④ la droiture)
+
+[→ (446) LA CONSÉCRATION (445) VIT DANS LES QUATRE FORMES, MAIS RIEN N'EST
+   VISIBLE À L'ÉCRAN : C'EST L'APPLICATION DE L'ENTREPRISE ; LA VOIX DE L'APP
+   ET SA DROITURE SONT CE QUI RESSORT. Reçu le 08.10.2026. ① la dédicace se
+   pose en tête du point d'entrée (src/main.jsx), en commentaire de source
+   avec les mots de la clause 445, jamais dans le paquet servi ; ② aucune
+   parole ni signe à l'écran ; ③ les salutations et les messages de l'app
+   sont chaleureux, vrais, soucieux de chaque personne (lot des agents 444) ;
+   ④ rien de caché, rien de faux, chaque chiffre honnête, chaque refus avec
+   son motif (la règle de la maison, réaffirmée).]
+
+« Je trouve le menu mobile trop serrer..meme l app mitarbeiter sur mobile est trop touffu...c est a redesigner..mm version dektop..ca doit etre extrement et divinement beau..cote mitarbeiter comme cote disposition » (08.10.2026, Wilfrid, CEO, à 0 h 15, dans la fenêtre de coordination, avec une capture du téléphone : l'onglet Material du Mitarbeiter en démo, « Mein Verlauf (3) », et la barre du bas à sept onglets Heute · Plan · Stunden · Chat · Material · Anträge · Profil)
+
+[→ (447) LE MENU MOBILE EST TROP SERRÉ ET L'APP MITARBEITER SUR MOBILE TROP
+   TOUFFUE : À REDESSINER, EN VERSION BUREAU AUSSI, EXTRÊMEMENT ET
+   DIVINEMENT BEAU, CÔTÉ MITARBEITER COMME CÔTÉ DISPOSITION. Reçu le
+   08.10.2026, précision de la clause 444 sur capture. La barre du bas à
+   sept onglets respire (moins d'onglets visibles, ou un « Mehr », espacement
+   et cibles de 44 px, étiquettes lisibles) ; les cartes du Mitarbeiter
+   perdent leurs cadres dans des cadres, leurs pastilles en aplat et leur
+   densité ; l'écran s'aère sans perdre une information. Lot des agents 444
+   ① (Mitarbeiter) et ② (Dispo).]
+
+« peut on deja unterschreiben de l app directement sur les eistungsnachweis? » puis « ca doit etre fait... » (08.10.2026, Wilfrid, CEO, à 0 h 22, dans la fenêtre de coordination)
+
+[→ (448) ON SIGNE DIRECTEMENT DANS L'APP SUR LE LEISTUNGSNACHWEIS, ET CELA DOIT
+   ÊTRE FAIT. Reçu le 08.10.2026. État constaté dans le code : un pavé de
+   signature (src/components/SignaturPad.jsx, VorlageUnterschrift.jsx), des
+   zones de signature relevées sur l'original (lib/dokument/original/
+   unterschriftFelder.js), la signature du client en mode client
+   (KundenModus, « Unterschrift bestätigen »), la zone « Unterschrift
+   Kontrolleur » ouverte à tous (393), le Postfach qui libère « Bereit zur
+   Unterschrift » et qui nomme « Es fehlt die Unterschrift ». À faire : la
+   chaîne complète et vérifiée au navigateur, pour chaque zone du
+   Leistungsnachweis (Mitarbeiter, Kontrolleur, Kunde) : signer au doigt ou
+   à la souris sur l'original, au téléphone comme au bureau, le PDF rempli
+   sur l'original avec la signature à sa place, la pièce archivée avec sa
+   version, le Verlauf qui dit qui a signé et quand, le Postfach qui le
+   montre, et rien d'inventé quand une zone manque.]
+
+« la version  du leistungsnachweis est uniquement celui du template que j ai donné...les template du leistungnacweis fait par le systeme lui meme dit etre ignorer. » (08.10.2026, Wilfrid, CEO, à 0 h 26, dans la fenêtre de coordination, après la clause 448)
+
+[→ (449) LA VERSION DU LEISTUNGSNACHWEIS EST UNIQUEMENT CELLE DU TEMPLATE
+   DONNÉ PAR WILFRID ; LES TEMPLATES DE LEISTUNGSNACHWEIS FABRIQUÉS PAR LE
+   SYSTÈME LUI-MÊME SONT IGNORÉS. Reçu le 08.10.2026, dans la suite des
+   clauses 230 (manuels LNW Cockpit, six Abbildungen par client), 393, 448.
+   Partout où l'app produit, remplit, signe, prépare ou archive un
+   Leistungsnachweis, la Vorlage est l'original fourni par Wilfrid (fichiers
+   d'original relevés, lib/dokument/original) ; toute Vorlage engendrée par
+   le code (gabarit maison, PDF reconstruit) ne se propose plus, ne se
+   remplit plus et ne se signe plus ; là où l'original manque pour un
+   client, l'écran le dit et n'invente pas de modèle.]
+
+« Ceci n a pas sa place » (08.10.2026, Wilfrid, CEO, à 0 h 28, dans la fenêtre de coordination, avec une capture d'une page PDF « Leistungsnachweis · Beiblatt zur Vorbereitung · nicht Teil der Vorlage · Vorlage 2.1 · Version 1 », en-tête Josan-Bahnbetrieb, « Noch zu ergänzen » avec la liste des manques, pied « automatisch erzeugt aus dem Josan-Cockpit »)
+
+[→ (450) LE « BEIBLATT ZUR VORBEREITUNG » FABRIQUÉ PAR LE SYSTÈME N'A PAS SA
+   PLACE DANS LE LEISTUNGSNACHWEIS. Reçu le 08.10.2026, application de la
+   clause 449 : la sortie du Leistungsnachweis est l'original de Wilfrid
+   rempli, et rien d'autre ; la page « Noch zu ergänzen » (Pflicht, A-Nr.,
+   Blatt, Sakra…) ne se joint plus au PDF ni à l'envoi ; ce qu'elle disait
+   vit à l'écran de la Vorbereitung et dans le Postfach (liste des manques),
+   pas dans le document remis au client.]
+
+« Ca ne doit pas etre parmis les document des leistungsnachweis..pareil pour lrs checkliste et le baustelle kontrol..pour ces 3 cathegories de document c est le template que je t ai donné qui fait foi..pas celui erzeugt par l app » (08.10.2026, Wilfrid, CEO, à 0 h 30, dans la fenêtre de coordination, après la clause 450)
+
+[→ (451) POUR TROIS CATÉGORIES DE DOCUMENTS, LEISTUNGSNACHWEIS, CHECKLISTE ET
+   BAUSTELLENKONTROLLE, LE TEMPLATE DONNÉ PAR WILFRID FAIT FOI, PAS CELUI
+   ENGENDRÉ PAR L'APP ; LES DOCUMENTS ENGENDRÉS PAR L'APP NE FIGURENT PAS
+   PARMI LES DOCUMENTS DE CES CATÉGORIES. Reçu le 08.10.2026, généralisation
+   des clauses 449 et 450. Dans la Ablage, le Postfach, l'Akte, le Datencenter
+   et les envois : seuls les originaux de Wilfrid remplis (et leurs scans
+   signés) sont des documents de ces trois catégories ; les pièces « erzeugt
+   aus dem Josan-Cockpit » de ces catégories ne se produisent plus, ne se
+   classent plus et ne s'envoient plus ; celles qui existent déjà sont
+   écartées de la liste (marquées comme engendrées par le système, hors
+   catégorie), sans effacer de donnée.]
+
+« tout ces document doivent etre connecter et update en echtzeit avec tout modifcation dans le wochenplan..ou par celui qui fait la derniere modification..c est le dernier etat de modification qui est reel et tout doit se recalculer et se faire exactement selon les anforderung de comment remplir le template » (08.10.2026, Wilfrid, CEO, à 0 h 34, dans la fenêtre de coordination, après la clause 451)
+
+[→ (452) LES TROIS DOCUMENTS (LEISTUNGSNACHWEIS, CHECKLISTE, BAUSTELLENKONTROLLE)
+   SONT CONNECTÉS AU WOCHENPLAN ET SE METTENT À JOUR EN TEMPS RÉEL À CHAQUE
+   MODIFICATION, DU WOCHENPLAN OU DE CELUI QUI FAIT LA DERNIÈRE MODIFICATION ;
+   LE DERNIER ÉTAT DE MODIFICATION EST LE RÉEL ; TOUT SE RECALCULE ET SE
+   REMPLIT EXACTEMENT SELON LES ANFORDERUNGEN DE REMPLISSAGE DU TEMPLATE.
+   Reçu le 08.10.2026, dans la suite des clauses 230 (les manuels de
+   remplissage), 410 ① à ③ (dater les changements, prendre le dernier état),
+   413 (statuts du matériel), 436 (abgerechnet als), 449 à 451. Chaque
+   changement daté et signé par son acteur ; la préparation de chaque
+   document se recalcule depuis la source la plus récente (plan ou correction)
+   et le dit ; le remplissage de l'original suit à la lettre les manuels
+   (LNW Cockpit, Checkliste par A-Nummer, Kontrolle) ; aucune valeur figée
+   dans un document préparé ne survit à une modification plus récente, sauf
+   un document déjà signé, qui reste tel quel avec sa version et dont la
+   suite se fait sur une version nouvelle.]
+
+« Navigation intuitive : l'utilisateur comprend immédiatement où aller sans devoir apprendre l'application.
+Responsive parfait : l'application reste élégante sur ordinateur, tablette et smartphone.
+Cohérence absolue : mêmes espacements, couleurs, tailles de boutons, styles de tableaux et comportements dans toute l'application.
+Micro-interactions premium : par exemple un bouton qui réagit légèrement au clic, une validation avec une petite animation, un menu qui apparaît avec fluidité.
+Très peu de couleurs simultanément : le luxe vient souvent de la sobriété.
+Messages bien rédigés : éviter les textes techniques ou agressifs comme "ERROR 500". Préférer des messages clairs et élégants.
+Performance rapide : une application prestigieuse ne doit pas sembler lente ou instable.l app doit etre ergonomique + intuitive + fluide + cohérente + rapide + intelligente + rassurante + élégante + structurée + efficace.Prédictive : l'app anticipe ce que l'utilisateur veut faire ensuite.
+Tolérante aux erreurs : possibilité d'annuler, de corriger, messages d'erreur clairs.
+Guidée : l'utilisateur sait toujours où il se trouve et quelle est la prochaine étape.
+Personnalisable : filtres, favoris, raccourcis, affichage adapté au rôle de l'utilisateur.
+Contextuelle : elle affiche les bonnes informations au bon moment au lieu de tout montrer en permanence. Rassurante : confirmations après sauvegarde, suppression, envoi, modification, etc.
+Consistante : aucun comportement inattendu d'un écran à l'autre.
+Efficace : les tâches fréquentes doivent demander le moins de clics possible.
+Smart : auto-complétion, suggestions, mémorisation des choix, calculs automatiques, préremplissage.
+Professionnelle : aucune impression de prototype ou d'interface bricolée.
+Évolutive : elle peut accueillir de nouvelles fonctions sans devenir chaotique.
+Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutilement les étapes pour l'utilisateur. Les agent doivent reconcevoir l app dans ce sens » (08.10.2026, Wilfrid, CEO, à 0 h 40, dans la fenêtre de coordination)
+
+[→ (453) LA CHARTE DE L'EXPÉRIENCE : LES AGENTS RECONÇOIVENT L'APP DANS CE
+   SENS. Reçu le 08.10.2026. Vingt principes, tous retenus tels quels :
+   navigation intuitive, responsive parfait, cohérence absolue,
+   micro-interactions premium, très peu de couleurs, messages bien rédigés,
+   performance rapide, prédictive, tolérante aux erreurs (annuler, corriger),
+   guidée, personnalisable, contextuelle, rassurante (confirmations),
+   consistante, efficace (le moins de clics), smart (auto-complétion,
+   suggestions, mémoire des choix, calculs, préremplissage),
+   professionnelle, évolutive, sécurisée sans être pénible. Cadre de toutes
+   les clauses 438 à 452 : chaque agent le lit avant de dessiner ; une charte
+   écrite (docs/KONZEPT-ERLEBNIS-453.md) traduit chaque principe en règles
+   mesurables de la maison (jetons, gestes, messages, délais), et un audit
+   écran par écran donne les lots.]
+
+« Le system des dossier doit etre programmer.. » (08.10.2026, Wilfrid, CEO, à 0 h 42, dans la fenêtre de coordination, avec une capture du téléphone en production : écran « Dossier », bouton « Dossier schließen », texte « Dossier geschlossen · Der Fakt steht nicht mehr in der Liste: das Dossier hat sich auf einem Fakt geschlossen. », le reste de l'écran vide)
+
+[→ (454) LE SYSTÈME DES DOSSIERS EST PROGRAMMÉ EN ENTIER. Reçu le 08.10.2026,
+   sur le lot F du concept SMART v2 (le dossier de décision : en-tête,
+   Ursprung, Folgen par dimension, Kette, Beteiligte, Abschluss, Verlauf,
+   Aufschub ; clause 427 pour le dessin). Constaté sur la capture : un
+   dossier qui se « ferme » parce que son fait a quitté la liste, et qui ne
+   montre plus rien. À faire : un dossier est une chose qui dure (magasin
+   avec identité, versions, Verlauf), ouvert sur un fait et gardé après sa
+   résolution avec ce qui l'a résolu (qui, quand, quelle décision) ; la liste
+   des dossiers (ouverts, résolus, ajournés) ; chaque dossier lisible au
+   téléphone comme au bureau, avec ses sections, jamais un écran vide ; la
+   Kette et les gestes depuis le dossier passent par les portes de l'hôte
+   avec leur trace ; adresse dans le chemin (N1) ; six langues ; cadre 453.]
+
+« Bref tout ce qui manque doit etre programmer..regarde le seitenabdeckung ,le gatesweet et regarde s iö ya pas un ecran manquant qui n a pas ete programmer..teste en temps reel..lance egalement les agents pour ca » (08.10.2026, Wilfrid, CEO, à 0 h 45, dans la fenêtre de coordination)
+
+[→ (455) TOUT CE QUI MANQUE EST PROGRAMMÉ : LA SEITENABDECKUNG ET LE GATE SWEEP
+   SE LISENT POUR TROUVER TOUT ÉCRAN NON PROGRAMMÉ, ON TESTE EN TEMPS RÉEL,
+   ET DES AGENTS SONT LANCÉS POUR CELA. Reçu le 08.10.2026. Sources : la
+   couverture du Wortlaut (docs/AUTOPILOT/V10/WORTLAUT-ABDECKUNG.md, les
+   clauses sans banc ni écran), le Gate Sweep (src/diagnose/gate-sweep.json,
+   les portes rouges ou absentes), le registre des écrans P5 et la
+   navigation (les adresses sans écran, les écrans sans adresse), le menu des
+   seize profils (les entrées qui mènent à un écran vide ou « Wird
+   geladen »), les ancres déclarées sans élément ; chaque manque trouvé
+   devient un lot programmé avec son banc, et se vérifie au navigateur sur
+   l'app locale, profil par profil.]
+
+« Oui regarde egalement tout les concept pour voir sil ya pas un ecran manquant » (08.10.2026, Wilfrid, CEO, à 0 h 47, précision de la clause 455)
+
+[→ (455 bis) LES CONCEPTS AUSSI : CHAQUE CONCEPT DE docs/ (KONZEPT-*.md, les
+   concepts de navigation, SMART et Assistant V5, Wochenplan en lignes,
+   Datencenter, Kraftstoff, professionnalisation, optimisation) SE RELIT
+   POUR Y TROUVER TOUT ÉCRAN, PANNEAU OU GESTE PROMIS ET NON PROGRAMMÉ ;
+   chaque manque entre à l'inventaire de la clause 455 avec le concept et
+   le paragraphe qui le promettent.]
+
+« Ne te bloqur pas a cause d une decision a prendre s il ya une decision u le fait u tranches selon tes recommendation » (08.10.2026, Wilfrid, CEO, à 0 h 36, dans la fenêtre de coordination)
+
+[→ (456) AUCUN BLOCAGE SUR UNE DÉCISION À PRENDRE : LA COORDINATION TRANCHE
+   SELON SES RECOMMANDATIONS. Reçu le 08.10.2026. Chaque décision tranchée
+   s'inscrit ici avec son motif, pour que Wilfrid puisse la renverser d'un
+   mot. Tranchées : ① la fonction serveur admin-accounts doit être en
+   production (409, 390) ; le classifieur de l'outil refuse ce geste à la
+   coordination, la commande est remise à Wilfrid ; ② « Nach Nutzung ordnen »
+   coupé au cran 100 % : la colonne du menu s'élargit de ce qu'il faut, la
+   clause 443 prime sur le dessin approuvé (fenêtre QM) ; ③ après
+   l'effacement d'une ligne de personne, les rangées suivantes se réindexent
+   avec leur cascade (confirmations, chat), comme dupB et delB (lot à
+   programmer) ; ④ l'Assistant appelle ses ordres depuis l'écran
+   (zuAuftrag), et l'annulation d'un ordre de plan se câble (lot à
+   programmer) ; ⑤ une porte qui refuse sans lever compte comme refus, jamais
+   comme « durch » (correctif à programmer).]
+
+« Rien dans l app ne doit etre long a caise des donnés .il doit avoir un systeme de taille fixe et un systeme de scroll pour eviter les taille indefinie » (08.10.2026, Wilfrid, CEO, à 0 h 41, dans la fenêtre de coordination, avec une capture du téléphone en production : écran « Material », KW 42 · 12.10-18.10.26, une carte par matériel (FA, Erdungsgarnituren, Sh2 Scheiben, Einweisung SAS mit LN…) avec « geplant N · nicht im Lagerbestand angelegt », la liste jusqu'en bas de l'écran, barre du bas Material · Wochenplan · Mehr)
+
+[→ (457) RIEN DANS L'APP N'EST LONG À CAUSE DES DONNÉES : UN SYSTÈME DE TAILLE
+   FIXE ET UN SYSTÈME DE DÉFILEMENT ÉVITENT TOUTE TAILLE INDÉFINIE. Reçu le
+   08.10.2026, réaffirmation de la clause 442 sur capture : l'écran Material
+   (la liste des matériels de la semaine, côté Dispo comme côté Mitarbeiter)
+   entre dans l'inventaire du défilement ; chaque liste de cartes a sa borne
+   en hauteur d'écran, son en-tête fixe et son défilement intérieur, au
+   téléphone comme au bureau. Les cartes elles-mêmes s'allègent (une ligne
+   par matériel, le détail au dépli), dans le cadre des clauses 443 et 453.]
+
+[Clause 409, FAIT par Wilfrid le 08.10.2026 à 0 h 50 : `npx supabase functions deploy admin-accounts --project-ref uvtruhrykxkvjutbzkup`, « Deployed Functions on project uvtruhrykxkvjutbzkup: admin-accounts » (Docker absent, sans conséquence). Le bouton de la Verwaltung (390) a son droit en production. La décision ① de la clause 456 est close.]
+
+« La fonction vocale de josan assisgant ne fonctionne pas..ca doit etre corriger » (08.10.2026, Wilfrid, CEO, à 0 h 35, dans la fenêtre du Qualitätsmanagements)
+
+[→ (458) LA FONCTION VOCALE DU JOSAN-ASSISTENT NE FONCTIONNE PAS ET DOIT ÊTRE
+   CORRIGÉE. Reçu le 08.10.2026. Premier relevé fait dans la source, sans
+   appareil : le module `src/modules/assistent/stimme.js` est sain et il est
+   BRANCHÉ (AssistentFrage.jsx appelle `vorlesen`, `diktieren`,
+   `vorlesenStoppen`, et le TutorialSpieler lit ses phrases). Le défaut n'est
+   donc pas un déclencheur manquant. Trois causes restent à départager sur un
+   vrai téléphone : les voix de la synthèse ne sont pas chargées au moment du
+   `speak()` (sur Android `getVoices()` est asynchrone et un `speak()` trop
+   tôt ne rend aucun son), le navigateur bloque la reconnaissance ou la
+   synthèse (Brave le fait par défaut sur la capture de Wilfrid), ou la
+   permission du micro n'est pas accordée dans l'application installée. UN
+   DÉFAUT DE CE CORRECTIF EST DÉJÀ CERTAIN, lui, et se corrige sans appareil :
+   quand `vorlesen` rend `false`, l'écran ne dit RIEN. Un refus sans motif est
+   interdit dans cette maison ; la voix doit nommer la raison de son silence.]
+
+« C trop moche ca » (08.10.2026, Wilfrid, CEO, à 0 h 37, avec une capture du téléphone en production : le choix de stratégie du Planungsassistent rendu par la liste NATIVE d'Android, grand panneau gris, boutons radio du système, par-dessus le Wochenplan)
+
+[→ (459) LES LISTES DE CHOIX NATIVES NE PARAISSENT PLUS DANS L'APP : UNE
+   FEUILLE DE LA MAISON LES REMPLACE. Reçu le 08.10.2026, dans la suite des
+   clauses 443 et 453. Ce que la capture montre : les six stratégies du
+   Planungsassistent (Ausgewogen, Zuerst wer sich gemeldet hat, Zuerst die
+   erfahrensten Leute, Zuerst die günstigsten Stundensätze, Die Arbeit
+   gleichmäßig verteilen, Den bestehenden Plan möglichst wenig ändern)
+   affichées par le menu déroulant du système, sans un seul trait de l'app,
+   recouvrant l'écran. La règle vaut pour TOUT choix de l'app, pas pour
+   celui-ci seulement : un choix se présente dans une feuille de la maison,
+   avec ses jetons, sa hauteur de pouce et son défilement propre.]
+
+« Ameliore la gestion des anforderung de lapp egalement..appareil foto , micro etc..la gestion des autorisation pour le meilleurs fonctionement » (08.10.2026, Wilfrid, CEO, à 0 h 39)
+
+[→ (460) LA GESTION DES AUTORISATIONS DE L'APPAREIL EST REPRISE : APPAREIL
+   PHOTO, MICRO ET LES AUTRES, POUR LE MEILLEUR FONCTIONNEMENT. Reçu le
+   08.10.2026, en lien avec la clause 458. Ce qu'il faut : une porte unique
+   qui demande une permission au moment où elle sert et jamais au démarrage,
+   qui dit à quoi elle sert avant de la demander, qui distingue les trois
+   états (accordée, refusée, pas encore demandée) sans jamais prendre un
+   inconnu pour un refus, qui nomme le motif quand une fonction est éteinte
+   faute de permission, et qui montre dans un écran ce que l'appareil a
+   accordé avec le chemin pour le changer. Vaut pour le navigateur comme pour
+   l'application installée.]
+
+« Les agents doivent programmer tt ca » (08.10.2026, Wilfrid, CEO, à 0 h 40, juste après)
+
+[→ (461) LES CLAUSES 458, 459 ET 460 SONT PROGRAMMÉES PAR DES AGENTS. Reçu le
+   08.10.2026, rappel de la clause 438. La fenêtre qui reçoit une de ces
+   paroles l'inscrit et la confie, elle ne la garde pas pour elle.]
+
+« Mm öes protokol..on doit scrollen partt pour que ca ne soit pas trop long » (08.10.2026, Wilfrid, CEO, peu après la clause 442)
+
+[→ (462) LES PROTOKOLLE AUSSI : ON DÉFILE PARTOUT, POUR QUE RIEN NE SOIT TROP
+   LONG. Reçu le 08.10.2026, extension nommée de la clause 442. Les écrans de
+   protocole et de journal (le Verlauf d'un objet, le protocole d'un document,
+   le journal de la Diagnose, les listes d'événements) sont ceux dont la
+   hauteur suit les données sans aucune borne : ils reçoivent la même règle
+   que les panneaux de la 442, une hauteur maximale en hauteur d'écran, un
+   défilement intérieur propre, leur en-tête hors du défilement, et le compte
+   de ce qui est montré sur le total. Aucun écran de l'app ne grandit sans
+   fin.]
+
+« 1 oui  2 ) regarde sur lenachweis pdf 3) oui » (08.10.2026, Wilfrid, CEO, à 1 h 12, réponses aux trois questions de l'import 440 : ① « Absperrposten » vaut-il SIPO, code 100 ? ② « Helfer ATWS », « ATWS Helfer », « HFE Helfer » : quelle fonction paie ? ③ « RINGO » en KW 41 est-ce Ringo Fischer ?)
+
+[→ (463) IMPORT DE L'EINSATZPLANUNG, TROIS RÈGLES : ① « ABSPERRPOSTEN » EST
+   SIPO (CODE 100) ; ② POUR « HELFER ATWS », « ATWS HELFER » ET « HFE HELFER »,
+   LA FONCTION QUI PAIE SE LIT SUR LE LEISTUNGSNACHWEIS PDF (l'original de
+   Wilfrid et ses manuels, clause 230) ; ③ « RINGO » EST RINGO FISCHER. Reçu
+   le 08.10.2026. Le lecteur applique ① et ③ (fiche de Ringo Fischer par son
+   identifiant Stammdaten), et ② se lit dans les colonnes de fonction de
+   l'original du Leistungsnachweis : le rôle qui y a sa colonne est celui qui
+   paie, l'autre mot est une précision, et le résultat s'inscrit ici.]
+
+[Clause 463, appliquée (bab3902ce, fusionné) : ① « Absperrposten » lu SIPO (100), l'original FWD et FSG imprime « A = Sicherungsposten / Absperrposten » ; ② « HFE Helfer » lu 425 (« V: HFE-Bediener ATWS » sur l'original InfraGO), « Helfer ATWS » et « ATWS Helfer » lus 375 HIB (« F: HIB » sur l'InfraGO, « G = Helfer im Bahnbetrieb » sur le FWD ; les originaux n'impriment ATWS que comme Bediener) : lecture de la légende par la coordination (456), à renverser d'un mot si Wilfrid veut 400 ; ③ « RINGO » lu Ringo Fischer par le nom, sans identifiant (aucune fiche dans le dépôt ; à relever dans les Stammdaten de production). KW 41 : 146 personnes, KW 42 : 99, plus aucune cellule inconnue.]
