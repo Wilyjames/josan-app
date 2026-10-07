@@ -1,0 +1,51 @@
+{
+  "Vor der Baustelle": {
+    "fr": "Avant le chantier",
+    "en": "Before the site",
+    "tr": "Şantiyeden önce",
+    "pl": "Przed budową",
+    "ro": "Înainte de șantier"
+  },
+  "Auf der Baustelle": {
+    "fr": "Sur le chantier",
+    "en": "At the site",
+    "tr": "Şantiyede",
+    "pl": "Na budowie",
+    "ro": "Pe șantier"
+  },
+  "Nach der Baustelle": {
+    "fr": "Après le chantier",
+    "en": "After the site",
+    "tr": "Şantiyeden sonra",
+    "pl": "Po budowie",
+    "ro": "După șantier"
+  },
+  "Was noch vermeidbar ist: Qualifikationen zum geplanten Tag, Unterweisung, Sicherungsplan, Material, freigegebene Vorlage.": {
+    "fr": "Ce qui est encore évitable : qualifications au jour prévu, instruction, plan de sécurité, matériel, modèle libéré.",
+    "en": "What can still be avoided: qualifications for the planned day, briefing, safety plan, material, released template.",
+    "tr": "Hâlâ önlenebilecek olanlar: planlanan güne ait yeterlilikler, eğitim, güvenlik planı, malzeme, onaylı şablon.",
+    "pl": "Co jeszcze da się uniknąć: kwalifikacje na planowany dzień, instruktaż, plan zabezpieczenia, materiał, zatwierdzony wzór.",
+    "ro": "Ce mai poate fi evitat: calificări pentru ziua planificată, instruire, plan de siguranță, material, șablon eliberat."
+  },
+  "Was sich nur vor Ort feststellen lässt und sich nachher nicht rekonstruieren lässt: Kontrolle, Feststellung, Abweichung.": {
+    "fr": "Ce qui ne se constate que sur place et ne se reconstitue pas après : contrôle, constat, écart.",
+    "en": "What can only be established on site and cannot be reconstructed later: inspection, finding, deviation.",
+    "tr": "Yalnızca yerinde tespit edilebilen ve sonradan yeniden kurulamayan: kontrol, tespit, sapma.",
+    "pl": "Co da się stwierdzić tylko na miejscu i czego nie da się odtworzyć później: kontrola, ustalenie, odchylenie.",
+    "ro": "Ce se poate constata doar la fața locului și nu se poate reconstitui ulterior: control, constatare, abatere."
+  },
+  "Was vor einem Dritten bestehen muss: Leistungsnachweis, Unterschrift, Wirksamkeit, Nachweis-Paket, Bericht.": {
+    "fr": "Ce qui doit tenir devant un tiers : justificatif de prestation, signature, efficacité, dossier de preuves, rapport.",
+    "en": "What must hold up before a third party: performance record, signature, effectiveness, evidence pack, report.",
+    "tr": "Üçüncü bir taraf önünde geçerli olması gerekenler: hizmet belgesi, imza, etkinlik, kanıt paketi, rapor.",
+    "pl": "Co musi obronić się przed osobą trzecią: potwierdzenie usługi, podpis, skuteczność, pakiet dowodowy, raport.",
+    "ro": "Ce trebuie să reziste în fața unui terț: dovada de prestație, semnătura, eficacitatea, pachetul de dovezi, raportul."
+  },
+  "Maßnahmen zu Nichtkonformitäten erfassen & melden": {
+    "fr": "Saisir et signaler les mesures sur les non-conformités",
+    "en": "Record and report measures for non-conformities",
+    "tr": "Uygunsuzluklara ilişkin önlemleri kaydet ve bildir",
+    "pl": "Rejestrowanie i zgłaszanie działań wobec niezgodności",
+    "ro": "Înregistrarea și raportarea măsurilor pentru neconformități"
+  }
+}

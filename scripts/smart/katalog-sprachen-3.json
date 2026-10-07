@@ -1,0 +1,282 @@
+{
+  "Wer braucht in der nächsten Woche ein Bett?": {
+    "fr": "Qui a besoin d'un lit la semaine prochaine ?",
+    "en": "Who needs a bed next week?",
+    "tr": "Önümüzdeki hafta kimin yatağa ihtiyacı var?",
+    "pl": "Kto potrzebuje łóżka w przyszłym tygodniu?",
+    "ro": "Cine are nevoie de un pat săptămâna viitoare?"
+  },
+  "Welche Häuser sind frei?": {
+    "fr": "Quels logements sont libres ?",
+    "en": "Which houses are free?",
+    "tr": "Hangi evler boş?",
+    "pl": "Które domy są wolne?",
+    "ro": "Ce locuințe sunt libere?"
+  },
+  "Wo wohnt eine Person gerade?": {
+    "fr": "Où loge une personne en ce moment ?",
+    "en": "Where does a person currently stay?",
+    "tr": "Bir kişi şu anda nerede kalıyor?",
+    "pl": "Gdzie obecnie mieszka dana osoba?",
+    "ro": "Unde stă acum o persoană?"
+  },
+  "Was kostet eine Baustelle mit Unterkunft gegen Fahrt?": {
+    "fr": "Que coûte un chantier avec hébergement contre trajet ?",
+    "en": "What does a site cost with accommodation versus travel?",
+    "tr": "Bir şantiye konaklamayla mı yolculukla mı daha pahalı?",
+    "pl": "Ile kosztuje budowa z zakwaterowaniem w porównaniu z dojazdem?",
+    "ro": "Cât costă un șantier cu cazare față de deplasare?"
+  },
+  "Welche Entscheidungen hat die Prüfung vorbereitet?": {
+    "fr": "Quelles décisions l'examen a-t-il préparées ?",
+    "en": "Which decisions did the check prepare?",
+    "tr": "Denetim hangi kararları hazırladı?",
+    "pl": "Jakie decyzje przygotowała kontrola?",
+    "ro": "Ce decizii a pregătit verificarea?"
+  },
+  "Was war beim letzten Aufenthalt zu beachten?": {
+    "fr": "Qu'y avait-il à savoir lors du dernier séjour ?",
+    "en": "What had to be considered during the last stay?",
+    "tr": "Son konaklamada nelere dikkat edilmesi gerekiyordu?",
+    "pl": "Na co trzeba było uważać podczas ostatniego pobytu?",
+    "ro": "La ce trebuia ținut cont la ultima ședere?"
+  },
+  "Buche eine Unterkunft für mehrere Personen und Nächte.": {
+    "fr": "Réserve un hébergement pour plusieurs personnes et nuits.",
+    "en": "Book accommodation for several people and nights.",
+    "tr": "Birkaç kişi ve gece için konaklama ayırt.",
+    "pl": "Zarezerwuj zakwaterowanie dla kilku osób i nocy.",
+    "ro": "Rezervă cazare pentru mai multe persoane și nopți."
+  },
+  "Beende die Unterkunft einer Person.": {
+    "fr": "Mets fin à l'hébergement d'une personne.",
+    "en": "End a person's accommodation.",
+    "tr": "Bir kişinin konaklamasını sonlandır.",
+    "pl": "Zakończ zakwaterowanie osoby.",
+    "ro": "Încheie cazarea unei persoane."
+  },
+  "Vergleiche Fahrt gegen Unterkunft für einen Auftrag.": {
+    "fr": "Compare trajet et hébergement pour une commande.",
+    "en": "Compare travel against accommodation for an order.",
+    "tr": "Bir sipariş için yolculuk ile konaklamayı karşılaştır.",
+    "pl": "Porównaj dojazd z zakwaterowaniem dla zlecenia.",
+    "ro": "Compară deplasarea cu cazarea pentru o comandă."
+  },
+  "Prüfe die Fälle, die nicht beurteilbar sind.": {
+    "fr": "Examine les cas qui ne peuvent pas être jugés.",
+    "en": "Check the cases that cannot be judged.",
+    "tr": "Değerlendirilemeyen durumları incele.",
+    "pl": "Sprawdź przypadki, których nie da się ocenić.",
+    "ro": "Verifică situațiile care nu pot fi evaluate."
+  },
+  "Wer fährt morgen von wo?": {
+    "fr": "Qui part d'où demain ?",
+    "en": "Who drives from where tomorrow?",
+    "tr": "Yarın kim nereden hareket ediyor?",
+    "pl": "Kto jutro skąd jedzie?",
+    "ro": "Cine pleacă de unde mâine?"
+  },
+  "Wer hat keinen Platz im Auto?": {
+    "fr": "Qui n'a pas de place en voiture ?",
+    "en": "Who has no seat in a car?",
+    "tr": "Arabada yeri olmayan kim?",
+    "pl": "Kto nie ma miejsca w samochodzie?",
+    "ro": "Cine nu are loc în mașină?"
+  },
+  "Welche Fahrt ist nach einer Planänderung zu prüfen?": {
+    "fr": "Quel trajet est à revoir après un changement de plan ?",
+    "en": "Which journey must be checked after a plan change?",
+    "tr": "Plan değişikliğinden sonra hangi sefer gözden geçirilmeli?",
+    "pl": "Który przejazd trzeba sprawdzić po zmianie planu?",
+    "ro": "Ce deplasare trebuie verificată după o schimbare de plan?"
+  },
+  "Wie viele Kilometer spart die Woche?": {
+    "fr": "Combien de kilomètres la semaine économise-t-elle ?",
+    "en": "How many kilometres does the week save?",
+    "tr": "Hafta kaç kilometre tasarruf sağlıyor?",
+    "pl": "Ile kilometrów oszczędza tydzień?",
+    "ro": "Câți kilometri economisește săptămâna?"
+  },
+  "Stell die Autos für eine Schicht zusammen.": {
+    "fr": "Compose les voitures d'une vacation.",
+    "en": "Put together the cars for a shift.",
+    "tr": "Bir vardiya için araçları oluştur.",
+    "pl": "Zestaw samochody na zmianę.",
+    "ro": "Alcătuiește mașinile pentru o tură."
+  },
+  "Informiere die Besatzung eines Autos.": {
+    "fr": "Informe l'équipage d'une voiture.",
+    "en": "Inform a car's crew.",
+    "tr": "Bir aracın ekibini bilgilendir.",
+    "pl": "Poinformuj załogę samochodu.",
+    "ro": "Informează echipajul unei mașini."
+  },
+  "Bestätige eine Fahrt.": {
+    "fr": "Confirme un trajet.",
+    "en": "Confirm a journey.",
+    "tr": "Bir seferi onayla.",
+    "pl": "Potwierdź przejazd.",
+    "ro": "Confirmă o deplasare."
+  },
+  "Prüfe die Fahrten nach einem Ersatz.": {
+    "fr": "Vérifie les trajets après un remplacement.",
+    "en": "Check the journeys after a replacement.",
+    "tr": "Bir yedek sonrası seferleri kontrol et.",
+    "pl": "Sprawdź przejazdy po zastępstwie.",
+    "ro": "Verifică deplasările după o înlocuire."
+  },
+  "Wie ist die Marge eines Auftrags?": {
+    "fr": "Quelle est la marge d'une commande ?",
+    "en": "What is an order's margin?",
+    "tr": "Bir siparişin kârı ne durumda?",
+    "pl": "Ile wynosi marża zlecenia?",
+    "ro": "Care este marja unei comenzi?"
+  },
+  "Woher kommt eine schlechte Marge?": {
+    "fr": "D'où vient une mauvaise marge ?",
+    "en": "Where does a poor margin come from?",
+    "tr": "Kötü kâr nereden geliyor?",
+    "pl": "Skąd bierze się słaba marża?",
+    "ro": "De unde vine o marjă slabă?"
+  },
+  "Vergleiche zwei Monate bei einer Kostenart.": {
+    "fr": "Compare deux mois sur un type de coût.",
+    "en": "Compare two months for one cost type.",
+    "tr": "Bir masraf türünde iki ayı karşılaştır.",
+    "pl": "Porównaj dwa miesiące dla rodzaju kosztów.",
+    "ro": "Compară două luni pentru un tip de cost."
+  },
+  "Welche Kosten sind keiner Baustelle zugeordnet?": {
+    "fr": "Quels coûts ne sont rattachés à aucun chantier ?",
+    "en": "Which costs are not assigned to a site?",
+    "tr": "Hangi masraflar bir şantiyeye bağlı değil?",
+    "pl": "Które koszty nie są przypisane do budowy?",
+    "ro": "Ce costuri nu sunt alocate niciunui șantier?"
+  },
+  "Welche Kosten sind auffällig?": {
+    "fr": "Quels coûts ressortent ?",
+    "en": "Which costs stand out?",
+    "tr": "Hangi masraflar dikkat çekiyor?",
+    "pl": "Które koszty zwracają uwagę?",
+    "ro": "Ce costuri ies în evidență?"
+  },
+  "Wie viele Stunden hat ein Kunde bekommen?": {
+    "fr": "Combien d'heures un client a-t-il reçues ?",
+    "en": "How many hours did a customer receive?",
+    "tr": "Bir müşteri kaç saat aldı?",
+    "pl": "Ile godzin otrzymał klient?",
+    "ro": "Câte ore a primit un client?"
+  },
+  "Was hat Josan in dieser Woche verhindert?": {
+    "fr": "Qu'est-ce que Josan a évité cette semaine ?",
+    "en": "What did Josan prevent this week?",
+    "tr": "Josan bu hafta neyi önledi?",
+    "pl": "Czemu Josan zapobiegł w tym tygodniu?",
+    "ro": "Ce a prevenit Josan în această săptămână?"
+  },
+  "Erstell den Wochenbericht.": {
+    "fr": "Établis le rapport de la semaine.",
+    "en": "Create the weekly report.",
+    "tr": "Haftalık raporu oluştur.",
+    "pl": "Utwórz raport tygodniowy.",
+    "ro": "Creează raportul săptămânal."
+  },
+  "Ordne die offenen Kosten zu.": {
+    "fr": "Affecte les coûts ouverts.",
+    "en": "Assign the open costs.",
+    "tr": "Açık masrafları ata.",
+    "pl": "Przypisz otwarte koszty.",
+    "ro": "Alocă costurile deschise."
+  },
+  "Simuliere einen Auftrag mit Unterkunft statt Fahrt.": {
+    "fr": "Simule une commande avec hébergement au lieu du trajet.",
+    "en": "Simulate an order with accommodation instead of travel.",
+    "tr": "Bir siparişi yolculuk yerine konaklamayla simüle et.",
+    "pl": "Zasymuluj zlecenie z zakwaterowaniem zamiast dojazdu.",
+    "ro": "Simulează o comandă cu cazare în loc de deplasare."
+  },
+  "Bereite den Monatsbericht für die Geschäftsführung vor.": {
+    "fr": "Prépare le rapport mensuel pour la direction.",
+    "en": "Prepare the monthly report for management.",
+    "tr": "Yönetim için aylık raporu hazırla.",
+    "pl": "Przygotuj raport miesięczny dla zarządu.",
+    "ro": "Pregătește raportul lunar pentru conducere."
+  },
+  "Speichere diese Variante.": {
+    "fr": "Enregistre cette variante.",
+    "en": "Save this variant.",
+    "tr": "Bu varyantı kaydet.",
+    "pl": "Zapisz ten wariant.",
+    "ro": "Salvează această variantă."
+  },
+  "Können wir einen Auftrag annehmen?": {
+    "fr": "Pouvons-nous accepter une commande ?",
+    "en": "Can we accept an order?",
+    "tr": "Bir siparişi kabul edebilir miyiz?",
+    "pl": "Czy możemy przyjąć zlecenie?",
+    "ro": "Putem accepta o comandă?"
+  },
+  "Was fehlt uns für diesen Auftrag?": {
+    "fr": "Que nous manque-t-il pour cette commande ?",
+    "en": "What do we lack for this order?",
+    "tr": "Bu sipariş için neyimiz eksik?",
+    "pl": "Czego nam brakuje do tego zlecenia?",
+    "ro": "Ce ne lipsește pentru această comandă?"
+  },
+  "Wie steht Soll gegen Ist auf einer Baustelle?": {
+    "fr": "Où en est le prévu contre le réel sur un chantier ?",
+    "en": "How does target compare with actual at a site?",
+    "tr": "Bir şantiyede hedef ile gerçekleşen nasıl?",
+    "pl": "Jak wygląda plan wobec wykonania na budowie?",
+    "ro": "Cum stă planificatul față de realizat pe un șantier?"
+  },
+  "Welche Nachträge sind fällig?": {
+    "fr": "Quels avenants sont dus ?",
+    "en": "Which supplements are due?",
+    "tr": "Hangi ek işler bekliyor?",
+    "pl": "Które aneksy są należne?",
+    "ro": "Ce suplimente sunt scadente?"
+  },
+  "Welche Ketten laufen auf einer Baustelle?": {
+    "fr": "Quelles chaînes tournent sur un chantier ?",
+    "en": "Which chains are running at a site?",
+    "tr": "Bir şantiyede hangi zincirler işliyor?",
+    "pl": "Jakie łańcuchy działają na budowie?",
+    "ro": "Ce lanțuri rulează pe un șantier?"
+  },
+  "Prüfe die Machbarkeit eines Auftrags.": {
+    "fr": "Examine la faisabilité d'une commande.",
+    "en": "Check the feasibility of an order.",
+    "tr": "Bir siparişin yapılabilirliğini incele.",
+    "pl": "Sprawdź wykonalność zlecenia.",
+    "ro": "Verifică fezabilitatea unei comenzi."
+  },
+  "Lege die Baustelle aus dem Auftrag an.": {
+    "fr": "Crée le chantier à partir de la commande.",
+    "en": "Create the site from the order.",
+    "tr": "Siparişten şantiyeyi oluştur.",
+    "pl": "Utwórz budowę na podstawie zlecenia.",
+    "ro": "Creează șantierul din comandă."
+  },
+  "Schließ eine Baustelle ab.": {
+    "fr": "Clôture un chantier.",
+    "en": "Close a site.",
+    "tr": "Bir şantiyeyi kapat.",
+    "pl": "Zamknij budowę.",
+    "ro": "Închide un șantier."
+  },
+  "Bereite den Kundentermin vor.": {
+    "fr": "Prépare le rendez-vous client.",
+    "en": "Prepare the customer meeting.",
+    "tr": "Müşteri randevusunu hazırla.",
+    "pl": "Przygotuj spotkanie z klientem.",
+    "ro": "Pregătește întâlnirea cu clientul."
+  },
+  "Erstell einen Nachtrag.": {
+    "fr": "Établis un avenant.",
+    "en": "Create a supplement.",
+    "tr": "Bir ek iş oluştur.",
+    "pl": "Utwórz aneks.",
+    "ro": "Creează un supliment."
+  }
+}
