@@ -100,8 +100,24 @@ const PERTES = [
 //  sans clé forme sa propre ligne. Compter les seules valeurs distinctes
 //  sous-compterait toutes les Baustellen solitaires.
 // ------------------------------------------------------------
+//  OÙ VIVENT LES KÄSTEN, ET LA FAUTE QUE CETTE LIGNE A COÛTÉE.
+//
+//  07.10.2026 : j'avais écrit `woche.blocks`. `dispoLesen` rend pourtant, par
+//  semaine, l'enveloppe de `fertig` : `{ blatt, tag, montag, week, zellen,
+//  statistik, absenzen }`, et les Kästen vivent dans `week.blocks`. Le premier
+//  tour de cette recette a donc compté ZÉRO Kasten sur deux semaines qui en
+//  portent vingt-sept, et elle a REFUSÉ l'import — avec le bon verdict et un
+//  motif entièrement faux : elle croyait avoir mesuré des pertes alors qu'elle
+//  avait mesuré le vide. Un refus juste par accident est pire qu'un refus
+//  clair, parce qu'on le croit.
+//
+//  Le repli sur `woche.blocks` reste, parce que deux formes ont existé ; mais
+//  ZÉRO Kasten n'est jamais lu comme « zéro » : la lecture s'arrête et le dit.
+const blocksVon = (woche) => (woche && woche.week && woche.week.blocks)
+  || (woche && woche.blocks) || [];
+
 function zaehlen(woche) {
-  const blocks = (woche && woche.blocks) || [];
+  const blocks = blocksVon(woche);
   const zeilen = new Set();
   let ohneZeile = 0;
   for (const b of blocks) {
@@ -142,7 +158,7 @@ function zaehlen(woche) {
 //  `unbekannt` avec sa cause, et l'appelant décide. Un booléen aurait écrit
 //  « réparé » sur une absence.
 // ------------------------------------------------------------
-const alleBlocks = (lese) => (lese.wochen || []).flatMap((w) => (w.blocks || []).map((b) => ({ b, w })));
+const alleBlocks = (lese) => (lese.wochen || []).flatMap((w) => blocksVon(w).map((b) => ({ b, w })));
 const titelVon = (b) => ((b && b.titles) || []).find(Boolean) || "";
 const allePerDay = (b) => ((b && b.pers) || []).flatMap((p) => ((p && p.perDay) || []));
 
@@ -183,6 +199,10 @@ function pruefePerson(lese, name, anr) {
 }
 
 function pruefeUhrzeiten(lese, perte) {
+  //  LES DEUX MOITIÉS, ICI AUSSI. Chercher la fraction de jour et conclure
+  //  « réparé » quand on ne la trouve pas laisserait passer un lecteur qui
+  //  JETTE l'heure : zéro fraction de jour, zéro heure, et un vert. La
+  //  Baustelle nommée par la mesure doit donc porter une VRAIE heure.
   const schlecht = [];
   for (const { b } of alleBlocks(lese)) {
     ((b && b.days) || []).forEach((d, i) => {
@@ -190,8 +210,26 @@ function pruefeUhrzeiten(lese, perte) {
       if (u && perte.verbotenesMuster.test(u)) schlecht.push({ baustelle: titelVon(b), tag: i, uhrzeit: u });
     });
   }
-  if (schlecht.length) return { stand: "offen", grund: "une heure arrive en fraction de jour au lieu d'une heure", schlecht };
-  return { stand: "behoben", geprueft: "aucune Uhrzeit en fraction de jour" };
+
+  //  L'heure d'Offenbach est celle que la mesure a prise en flagrant délit
+  //  (cellule E30 de l'onglet du 05.10, rendue « 0.875 », c'est à dire 21:00).
+  const offenbach = alleBlocks(lese).filter(({ b }) => titelVon(b).toLowerCase().includes("offenbach"));
+  const UHR = /\d{1,2}\s*[:.]\s*\d{2}/;
+  let mitUhr = 0;
+  const gelesen = [];
+  for (const { b } of offenbach) {
+    for (const d of (b && b.days) || []) {
+      const u = String((d && d.uhrzeit) || "").trim();
+      if (!u) continue;
+      gelesen.push({ baustelle: titelVon(b), uhrzeit: u });
+      if (UHR.test(u)) mitUhr += 1;
+    }
+  }
+
+  if (schlecht.length) return { stand: "offen", grund: "une heure arrive en fraction de jour au lieu d'une heure", schlecht, offenbach: gelesen };
+  if (!offenbach.length) return { stand: "unbekannt", grund: "aucune Baustelle « Offenbach » dans la fenêtre lue : le témoin de ce défaut est introuvable" };
+  if (!mitUhr) return { stand: "offen", grund: "Offenbach ne porte aucune heure lisible : l'heure n'a pas été réparée, elle a été perdue", offenbach: gelesen };
+  return { stand: "behoben", geprueft: "aucune Uhrzeit en fraction de jour, et Offenbach porte une heure", offenbach: gelesen };
 }
 
 function pruefeMaterial(lese, perte) {
@@ -213,22 +251,80 @@ function pruefeMaterial(lese, perte) {
 }
 
 function pruefeNummernfelder(lese, perte) {
-  //  La perte est un DÉPLACEMENT : la valeur existe, mais dans les remarques.
-  //  Le contrôle cherche donc la marque dans les notes ; l'y trouver est le
-  //  défaut, ne pas l'y trouver est la réparation.
-  const inNotizen = [];
+  //  La perte est un DÉPLACEMENT : la valeur existe, mais dans les remarques au
+  //  lieu de son champ. Le lecteur corrigé pose les trois sur le JOUR, dans
+  //  `sap`, `shareId` et `pnr` (dispoImport.js, Wortlaut 377).
+  //
+  //  PREMIÈRE VERSION DE CE CONTRÔLE, ET POURQUOI ELLE ÉTAIT FAUSSE. Elle
+  //  cherchait la marque dans les notes et concluait « réparé » quand elle ne
+  //  l'y trouvait pas. Un lecteur qui aurait JETÉ les trois valeurs au lieu de
+  //  les déplacer l'aurait donc fait passer au vert : une source absente et un
+  //  zéro ne disent pas la même chose, et c'est exactement ce que la clause 377
+  //  appelle « oublier un détail ». Le contrôle exige donc les DEUX moitiés.
+  //
+  //  ① LES CHAMPS SONT REMPLIS QUELQUE PART. Sinon le déplacement n'a pas été
+  //     réparé, il a été remplacé par une perte sèche.
+  const gefuellt = { sap: 0, shareId: 0, pnr: 0 };
   for (const { b } of alleBlocks(lese)) {
     for (const d of (b && b.days) || []) {
+      for (const f of Object.keys(gefuellt)) if (String((d && d[f]) || "").trim()) gefuellt[f] += 1;
+    }
+  }
+  const leereFelder = Object.keys(gefuellt).filter((f) => gefuellt[f] === 0);
+
+  //  ② UNE MARQUE RESTÉE EN REMARQUE N'EST UNE PERTE QUE SI SON CHAMP EST VIDE
+  //     CE JOUR-LÀ. 07.10.2026, fenêtre Wochenplan : deux exceptions sont
+  //     VOULUES et ne doivent pas être comptées comme des pertes.
+  //       · la forme couplée dont la suite n'est pas un numéro
+  //         (« FFM-16115 / DUA Stopfen ») : la Share-ID part dans son champ et
+  //         le reste demeure en remarque ;
+  //       · une seconde valeur différente pour un champ déjà rempli le même
+  //         jour : le texte brut entier reste en remarque et le premier gagne.
+  //     Dans les deux cas le champ EST rempli, donc rien n'a été perdu, et un
+  //     contrôle aveugle à cela aurait refusé l'import pour une règle de la
+  //     maison.
+  //     « G.016183825 » (05.10!A49, Lohr am Main) n'est reconnu ni comme SAP ni
+  //     comme Share-ID et reste en remarque, puisque personne ne sait ce que
+  //     c'est. Il ne porte aucune des trois marques et n'est donc pas vu ici.
+  const FELD_VON_MARKE = { SAP: "sap", "Share-ID": "shareId", Projekt: "pnr" };
+  const verloren = [], geduldet = [];
+  for (const { b } of alleBlocks(lese)) {
+    ((b && b.days) || []).forEach((d, tag) => {
       for (const n of (d && d.notizen) || []) {
         const t = String((n && n.roh) || (n && n.text) || n || "");
         for (const marke of perte.marken) {
-          if (t.toLowerCase().includes(marke.toLowerCase())) inNotizen.push({ baustelle: titelVon(b), marke, text: t.slice(0, 80) });
+          if (!t.toLowerCase().includes(marke.toLowerCase())) continue;
+          const feld = FELD_VON_MARKE[marke];
+          const wert = String((d && d[feld]) || "").trim();
+          const fall = { baustelle: titelVon(b), tag, marke, feld, text: t.slice(0, 80) };
+          if (wert) geduldet.push({ ...fall, feldWert: wert, grund: "le champ est rempli ce jour-là : règle voulue" });
+          else verloren.push(fall);
         }
       }
-    }
+    });
   }
-  if (inNotizen.length) return { stand: "offen", grund: "SAP, Share-ID ou Projekt Nr se lisent encore comme une remarque", inNotizen };
-  return { stand: "behoben", geprueft: "aucune des trois marques dans les remarques" };
+
+  if (leereFelder.length) {
+    return {
+      stand: "offen",
+      grund: `des champs ne sont remplis nulle part : ${leereFelder.join(", ")}`,
+      gefuellt, verloren, geduldet,
+    };
+  }
+  if (verloren.length) {
+    return {
+      stand: "offen",
+      grund: "une marque reste en remarque alors que son champ est VIDE ce jour-là",
+      gefuellt, verloren, geduldet,
+    };
+  }
+  return {
+    stand: "behoben",
+    gefuellt,
+    //  Ce qui a été toléré reste ÉCRIT : un contrôle qui ne dit pas ce qu'il a
+    //  laissé passer ne se relit pas.
+    geduldet,
+  };
 }
 
 // ------------------------------------------------------------
@@ -250,6 +346,29 @@ function main() {
   }
 
   const wochen = (lese.wochen || []).map((w) => ({ montag: w.montag || w.tag || "", ...zaehlen(w) }));
+
+  //  UNE LECTURE VIDE N'EST PAS UNE LECTURE. Sans ce garde, tous les contrôles
+  //  qui suivent passeraient sur du néant : « la personne n'est lue nulle
+  //  part », « le matériel ne devient pas du matériel », et la recette aurait
+  //  l'air de mesurer sept pertes alors qu'elle ne mesure rien. C'est la faute
+  //  que cette recette a commise à son premier tour.
+  if (!wochen.length) {
+    console.error(`REFUS : aucune semaine dans la fenêtre ${FENSTER.von} au ${FENSTER.bis}.\n  Le classeur a été lu, mais ses onglets ne coupent pas cette fenêtre.`);
+    process.exit(2);
+  }
+  const ohneKasten = wochen.filter((w) => w.kaesten === 0);
+  if (ohneKasten.length) {
+    console.error([
+      "REFUS : une semaine est lue sans un seul Kasten, et ce n'est pas un zéro.",
+      ...ohneKasten.map((w) => `  semaine du ${w.montag} : 0 Kasten`),
+      "  Soit le lecteur ne comprend pas cet onglet, soit la forme de sa réponse",
+      "  a changé et cette recette lit la mauvaise clé (les Kästen vivent dans",
+      "  week.blocks). Les contrôles ne sont PAS joués : sur une lecture vide,",
+      "  ils auraient tous annoncé une perte.",
+    ].join("\n"));
+    process.exit(2);
+  }
+
   const kontrollen = {};
   for (const p of PERTES) {
     if (p.cle === "offene-posten") kontrollen[p.cle] = { mot: p.mot, ...pruefeOffenePosten(lese, p) };
