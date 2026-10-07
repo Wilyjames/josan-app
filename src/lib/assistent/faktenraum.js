@@ -32,6 +32,12 @@
 //     états, et une source absente se dit absente (`gemessen: false`).
 // ============================================================
 import { clean, slug } from "../format.js";
+import {
+  normalisieren, relativesDatum, RELATIV, datumAus, uhrzeitAus, kwAus, jahrAus, monatVon,
+} from "./lesehilfe.js";
+// 07.10.2026 · SMART lot C partie 2 — le SECOND lecteur. Il ne remplace pas
+// les motifs : il prend la phrase que les motifs n'ont pas reconnue.
+import { lesen as grammatikLesen, zuFrage as grammatikZuFrage } from "./grammatik.js";
 import { dayDate, isoDay, isoWeek } from "../dates.js";
 import { weekEinsaetze } from "../woche.js";
 import { maByName } from "../lohn.js";
@@ -79,13 +85,15 @@ export const FRAGE = Object.freeze({
 //  « ' ». C'est sur ce texte que les motifs cherchent ; les NOMS (lieu,
 //  client, fonction) se lisent sur le texte d'origine, casse comprise.
 // ------------------------------------------------------------
-export function normalisieren(text) {
-  return String(text == null ? "" : text)
-    .replace(/[’`´]/g, "'")
-    .replace(/ı/g, "i").replace(/İ/g, "I").replace(/ł/g, "l").replace(/Ł/g, "L")
-    .normalize("NFD").replace(/[̀-ͯ]/g, "")
-    .toLowerCase();
-}
+//  07.10.2026 · SMART lot C — CES LECTEURS ONT DÉMÉNAGÉ, et c'est une
+//  correction, pas un rangement : la grammaire du lot C (`grammatik.js`) lit
+//  les mêmes dates, les mêmes heures et les mêmes semaines. Deux copies
+//  auraient dérivé au premier correctif. Elles vivent maintenant dans
+//  `lesehilfe.js` et sont RÉ-EXPORTÉES ici, pour que rien de ce qui les
+//  importait déjà ne change de chemin.
+export {
+  normalisieren, relativesDatum, datumAus, uhrzeitAus, kwAus, jahrAus,
+} from "./lesehilfe.js";
 
 // ------------------------------------------------------------
 //  ① LA RECONNAISSANCE — un motif par question et par langue.
@@ -155,28 +163,6 @@ export const WER_WORT = Object.freeze({
   de: /\bwer\b/, fr: /\bqui\b/, en: /\bwho\b/, tr: /\bkim\b/, pl: /\bkto\b/, ro: /\bcine\b/,
 });
 
-/** Les jours relatifs, texte normalisé : décalage en jours depuis aujourd'hui. */
-const RELATIV = Object.freeze([
-  [/\b(ubermorgen|uebermorgen|apres[- ]demain|day after tomorrow|obur gun|pojutrze|poimaine)\b/, 2],
-  [/\b(morgen|demain|tomorrow|yarin|jutro|maine)\b/, 1],
-  [/\b(heute|aujourd'?hui|today|bugun|dzis|dzisiaj|azi|astazi)\b/, 0],
-]);
-
-/** Le jour relatif de la question, en ISO, ou `null`. `jetzt` vient de l'hôte
- *  (`welt.jetzt`) ; sans lui, l'heure de l'appareil. */
-export function relativesDatum(text, jetzt = null) {
-  const n = normalisieren(text);
-  for (const [re, plus] of RELATIV) {
-    if (re.test(n)) {
-      const d = jetzt instanceof Date && !isNaN(jetzt) ? new Date(jetzt) : new Date();
-      d.setHours(12, 0, 0, 0);
-      d.setDate(d.getDate() + plus);
-      return isoDay(d);
-    }
-  }
-  return null;
-}
-
 /** La question reconnue et la langue dans laquelle elle a été posée, ou
  *  `null` : aucune question connue. Jamais une devinette. */
 export function frageErkennen(text) {
@@ -213,75 +199,9 @@ export function frageErkennen(text) {
 // ------------------------------------------------------------
 //  ② LES PARAMÈTRES — chacun par son motif, aucun deviné.
 // ------------------------------------------------------------
-/** Les mois, par RACINE, dans les six langues (texte normalisé). */
-const MONATS_STAMM = [
-  ["jan", "ocak", "stycz", "ian"], ["feb", "fev", "subat", "lut"],
-  ["mar"], ["apr", "avr", "nisan", "kwie"], ["mai", "may", "maj"],
-  ["jun", "juin", "haziran", "czerw", "iun"], ["jul", "juil", "temmuz", "lip", "iul"],
-  ["aug", "aou", "agust", "sierp"], ["sep", "eylul", "wrzes"],
-  ["okt", "oct", "ekim", "pazdz"], ["nov", "kasim", "listop", "noi"],
-  ["dez", "dec", "aralik", "grud"],
-];
-const monatVon = (wort) => {
-  const w = String(wort || "");
-  if (w.length < 3) return null;
-  const i = MONATS_STAMM.findIndex((st) => st.some((s) => w.startsWith(s)));
-  return i < 0 ? null : i + 1;
-};
-const gueltigerTag = (j, m, t) => {
-  if (!(m >= 1 && m <= 12 && t >= 1 && t <= 31)) return false;
-  if (j == null) return true;
-  const d = new Date(j, m - 1, t, 12);
-  return d.getMonth() === m - 1 && d.getDate() === t;
-};
-const vierstellig = (j) => (j == null ? null : (j < 100 ? 2000 + j : j));
-
-/** La date de la question : `{ tag, monat, jahr|null, roh }` ou `null`.
- *  Trois écritures : ISO, « 2.10.(2026) » / « 2/10 », et le mois en toutes
- *  lettres (« 2. Oktober », « 2 octobre », « October 2 », « 2 Ekim'de »,
- *  « 2 października », « 2 octombrie »). L'année n'est JAMAIS inventée :
- *  absente, elle vaut `null`, et c'est le contexte qui dira s'il l'établit. */
-export function datumAus(text) {
-  const n = normalisieren(text);
-  let m = /\b(\d{4})-(\d{2})-(\d{2})\b/.exec(n);
-  if (m && gueltigerTag(+m[1], +m[2], +m[3])) return { tag: +m[3], monat: +m[2], jahr: +m[1], roh: m[0] };
-  m = /\b(\d{1,2})[./](\d{1,2})(?:[./](\d{2,4}))?\b/.exec(n);
-  if (m && gueltigerTag(vierstellig(m[3] ? +m[3] : null), +m[2], +m[1])) {
-    return { tag: +m[1], monat: +m[2], jahr: m[3] ? vierstellig(+m[3]) : null, roh: m[0] };
-  }
-  const re = /\b(\d{1,2})\.?\s*(?:de\s+|of\s+)?([a-z]+)(?:'?[a-z]*)?(?:\s+(\d{4}))?/g;
-  for (let x = re.exec(n); x; x = re.exec(n)) {
-    const monat = monatVon(x[2]);
-    if (monat && gueltigerTag(x[3] ? +x[3] : null, monat, +x[1])) {
-      return { tag: +x[1], monat, jahr: x[3] ? +x[3] : null, roh: x[0] };
-    }
-  }
-  const en = /\b([a-z]+)\s+(\d{1,2})(?:st|nd|rd|th)?\b(?:,?\s+(\d{4}))?/g;
-  for (let x = en.exec(n); x; x = en.exec(n)) {
-    const monat = monatVon(x[1]);
-    if (monat && gueltigerTag(x[3] ? +x[3] : null, monat, +x[2])) {
-      return { tag: +x[2], monat, jahr: x[3] ? +x[3] : null, roh: x[0] };
-    }
-  }
-  return null;
-}
-
-const zweistellig = (h, mi) => `${String(h).padStart(2, "0")}:${String(mi || 0).padStart(2, "0")}`;
-
-/** La plage horaire : `{ von, bis }` en « HH:MM », ou `null`.
- *  « von 22 bis 6 Uhr », « de 22 h à 6 h », « from 22 to 6 »,
- *  « 22'den 6'ya », « od 22 do 6 », « de la 22 la 6 ». La date est retirée
- *  du texte d'abord : son « 2. » ne doit pas devenir une heure. */
-export function uhrzeitAus(text, datumRoh = "") {
-  let n = normalisieren(text);
-  if (datumRoh) n = n.replace(datumRoh, " ");
-  const re = /(\d{1,2})(?:[:.h](\d{2}))?\s*(?:uhr|h)?\s*(?:'?(?:den|dan|ten|tan)\s*(?:(?:bis|a|to|until|till|do|la|-|–)\s*)?|(?:bis|a|to|until|till|do|la|-|–)\s*)(\d{1,2})(?:[:.h](\d{2}))?/;
-  const m = re.exec(n);
-  if (!m) return null;
-  const [vh, vm, bh, bm] = [+m[1], m[2] ? +m[2] : 0, +m[3], m[4] ? +m[4] : 0];
-  if (vh > 24 || bh > 24 || vm > 59 || bm > 59) return null;
-  return { von: zweistellig(vh % 24, vm), bis: zweistellig(bh % 24, bm) };
-}
+//  Les mois, la date et l'horaire se lisent dans `lesehilfe.js` (SMART lot C) :
+//  la grammaire du lot C les lit aux mêmes caractères, et deux copies auraient
+//  dérivé au premier correctif. `monatVon` est importé pour `ortAus`.
 
 /** La fonction, lue au CATALOGUE de la maison (`FUNKTIONS_KATALOG`) : un code
  *  à trois chiffres, ou un sigle écrit en capitales (« SA », « BÜP »). Le
@@ -323,22 +243,7 @@ export function ortAus(text) {
   return null;
 }
 
-/** La semaine calendaire demandée : « KW 40 », « semaine 40 », « week 40 »,
- *  « hafta 40 » / « 40. hafta », « tydzień 40 », « săptămâna 40 ». */
-export function kwAus(text) {
-  const n = normalisieren(text);
-  const m = /\b(?:kw|week|semaine|hafta|tydzien|tygodni[ua]|saptamana|saptamanii)\s*(\d{1,2})\b/.exec(n)
-    || /\b(\d{1,2})\.?\s*(?:kw|hafta)\b/.exec(n);
-  if (!m) return null;
-  const kw = +m[1];
-  return kw >= 1 && kw <= 53 ? kw : null;
-}
-
-/** Une année écrite en toutes lettres dans la question, ou `null`. */
-export const jahrAus = (text) => {
-  const m = /\b(20\d{2})\b/.exec(String(text == null ? "" : text));
-  return m ? +m[1] : null;
-};
+//  `kwAus` et `jahrAus` vivent aussi dans `lesehilfe.js`.
 
 // ------------------------------------------------------------
 //  LE PLAN CHARGÉ — les seules semaines dont on peut parler.
@@ -1154,11 +1059,69 @@ export const FRAGEN = Object.freeze({
  *  Un profil sans droit ne reçoit même pas la précision demandée, qui
  *  trahirait que la question aurait eu une réponse.
  */
+/**
+ *  LES MOTS DE LA MAISON, pour le second lecteur.
+ *
+ *  La grammaire ne connaît aucun nom : elle reçoit ceux de la maison, lus là
+ *  où ils vivent déjà (le plan pour les chantiers, les Stammdaten pour les
+ *  personnes et les clients, le catalogue pour les fonctions). Une source
+ *  absente donne une liste VIDE, et la grammaire nommera le manque au lieu
+ *  d'inventer un lieu sur un mot en capitale.
+ */
+export function woerterDerWelt(welt) {
+  const sd = welt && welt.data ? welt.data.stammdaten : null;
+  const weeks = wochenVon(welt) || [];
+  const baustellen = new Set();
+  for (const w of weeks) {
+    for (const b of (Array.isArray(w && w.blocks) ? w.blocks : [])) {
+      for (const t of (Array.isArray(b && b.titles) ? b.titles : [])) if (txt(t)) baustellen.add(txt(t));
+    }
+  }
+  return {
+    baustellen: [...baustellen],
+    kunden: sd && Array.isArray(sd.kunden) ? sd.kunden.map(txt).filter(Boolean) : [],
+    personen: sd && Array.isArray(sd.mitarbeiter)
+      ? sd.mitarbeiter.map((m) => txt(m && m.name)).filter(Boolean) : [],
+    funktionen: FUNKTIONS_KATALOG.map((f) => txt(f.kuerzel)).filter(Boolean),
+  };
+}
+
+/**
+ *  LE SECOND LECTEUR (SMART lot C partie 2, concept V2 §3 et §6).
+ *
+ *  Les motifs fixes sont le PREMIER lecteur : sûrs, et étroits. Quand ils ne
+ *  reconnaissent rien, la grammaire (`grammatik.js`) découpe la phrase en
+ *  cases et dit si ces cases suffisent à poser une famille connue. Elle ne
+ *  devine pas davantage : sans assez de cases, elle rend `null`, et la
+ *  question reste non reconnue exactement comme avant.
+ */
+export function grammatikErkennen(text, welt = null) {
+  const lesart = grammatikLesen(text, {
+    woerter: woerterDerWelt(welt), jetzt: welt && welt.jetzt,
+  });
+  const ziel = grammatikZuFrage(lesart);
+  if (!ziel || !ziel.familie) return null;
+  return { id: ziel.familie, sprache: lesart.sprache, ausGrammatik: true, lesart };
+}
+
 export function frageStellen(text, kontext = null, welt = null) {
   const leer = { erkannt: false, frage: null, spracheDerFrage: null, parameter: null,
     fehlend: [], praezisierung: null, refus: null, antwort: null };
   if (!txt(text)) return { ...leer, refus: REFUS.leer };
-  const erk = frageErkennen(text);
+  //  L'ORDRE DES DEUX LECTEURS. Les motifs d'abord : ils sont sûrs. La
+  //  grammaire ensuite, dans DEUX cas seulement — quand les motifs n'ont rien
+  //  reconnu, et quand ils sont tombés sur leur règle LARGE (« le mot et la
+  //  date suffisent », Wortlaut 320) alors que la phrase nommait en plus une
+  //  fonction : « Wer kan morgen die SIPO in Kandel ubernehmn ? » n'est pas la
+  //  journée, c'est la question des candidats, et la lecture la plus RICHE des
+  //  deux gagne. Hors de ces deux cas, rien ne change.
+  const motiv = frageErkennen(text);
+  const gram = (!motiv || motiv.nurWortUndDatum) ? grammatikErkennen(text, welt) : null;
+  //  Quand les deux lisent la MÊME famille, le motif garde la main : il porte
+  //  ses marques (`nurWortUndDatum` ouvre la journée sur « qui peut », clause
+  //  320), et la grammaire n'a rien à ajouter. Elle ne l'emporte que si elle
+  //  lit une famille AUTRE, donc plus précise que la règle large.
+  const erk = (gram && (!motiv || gram.id !== motiv.id)) ? gram : motiv;
   if (!erk) return { ...leer, refus: REFUS.nicht_erkannt };
   const def = FRAGEN[erk.id];
   const kopf = { ...leer, erkannt: true, frage: erk.id, spracheDerFrage: erk.sprache };
