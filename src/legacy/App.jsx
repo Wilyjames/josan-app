@@ -5580,7 +5580,6 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
   useEffect(()=>{if(typeof window==="undefined"||!week)return;
     try{const mb=document.querySelector(".mainbar");if(mb)document.documentElement.style.setProperty("--wm-kopf-oben",mb.offsetHeight+"px");}catch{/* l'en-tête manque : la barre colle en haut */}
     if(window.innerWidth<=620){const d=tagFuer(week);if(d>0)zuTag(d);}
-  // eslint-disable-next-line react-hooks/exhaustive-deps
   },[week&&week.tag]);
   if(!week)return null;
   // n°400 : le mosaique ne decide plus tout seul ce qu'est un jour actif —
