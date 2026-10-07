@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Dieser Fakt wurde zur Bearbeitung übergeben. Hier wird dazu gesprochen.": "Ce fait a été confié pour traitement. C'est ici qu'on en parle.",
+    "Die Aufgabe ist geschrieben; der Gesprächsfaden wurde nicht geöffnet.": "La tâche est écrite ; le fil de discussion n'a pas été ouvert.",
     // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Du wirst gleich abgemeldet, weil nichts mehr passiert ist.": "Tu vas être déconnecté, parce que plus rien ne s'est passé.",
     "Sekunden": "secondes",
@@ -12793,6 +12795,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    "Dieser Fakt wurde zur Bearbeitung übergeben. Hier wird dazu gesprochen.": "This fact has been handed over for processing. This is where it is discussed.",
+    "Die Aufgabe ist geschrieben; der Gesprächsfaden wurde nicht geöffnet.": "The task is written; the conversation thread was not opened.",
     // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Du wirst gleich abgemeldet, weil nichts mehr passiert ist.": "You are about to be signed out, because nothing has happened.",
     "Sekunden": "seconds",
@@ -25564,6 +25568,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    "Dieser Fakt wurde zur Bearbeitung übergeben. Hier wird dazu gesprochen.": "Bu olgu işlenmek üzere devredildi. Burada bunun üzerine konuşulur.",
+    "Die Aufgabe ist geschrieben; der Gesprächsfaden wurde nicht geöffnet.": "Görev yazıldı; konuşma dizisi açılmadı.",
     // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Du wirst gleich abgemeldet, weil nichts mehr passiert ist.": "Hiçbir şey olmadığı için birazdan oturumun kapatılacak.",
     "Sekunden": "saniye",
@@ -38335,6 +38341,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    "Dieser Fakt wurde zur Bearbeitung übergeben. Hier wird dazu gesprochen.": "Ten fakt został przekazany do obsługi. Tutaj się o nim rozmawia.",
+    "Die Aufgabe ist geschrieben; der Gesprächsfaden wurde nicht geöffnet.": "Zadanie zostało zapisane; wątek rozmowy nie został otwarty.",
     // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Du wirst gleich abgemeldet, weil nichts mehr passiert ist.": "Zaraz zostaniesz wylogowany, bo nic się już nie działo.",
     "Sekunden": "sekund",
@@ -51112,6 +51120,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    "Dieser Fakt wurde zur Bearbeitung übergeben. Hier wird dazu gesprochen.": "Acest fapt a fost predat spre tratare. Aici se discută despre el.",
+    "Die Aufgabe ist geschrieben; der Gesprächsfaden wurde nicht geöffnet.": "Sarcina este scrisă; firul de discuție nu a fost deschis.",
     // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Du wirst gleich abgemeldet, weil nichts mehr passiert ist.": "Vei fi deconectat în curând, pentru că nu s-a mai întâmplat nimic.",
     "Sekunden": "secunde",

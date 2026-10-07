@@ -47,6 +47,8 @@ import { clean } from "../../../lib/format.js";
 import { dateLabel } from "../../../lib/dates.js";
 import { DROLE_IC, DROLE_LABEL } from "../../../lib/roles.js";
 import { logEreignis } from "../../../lib/verlauf.js";
+// 07.10.2026 · Q5 — la logique PURE du fil attache au fait delegue.
+import { faktFadenEroeffnung } from "../../chat/faktFaden.js";
 // `KOORD_UEBER` vit chez la coordination depuis le 04.09 (« le décideur ou
 // plus haut ») : on cite la table, on n'en écrit pas une seconde.
 import { KOORD_UEBER } from "../logic.js";
@@ -447,6 +449,14 @@ export default function Entscheidungsfeld({
   onGoto = () => {},
   onAufgabe = null,
   onEntscheidungSchliessen = null,
+  // 07.10.2026 · Q5 — LA PORTE DU FIL. Ordre de Wilfrid : « quand il delegue
+  // une tache par rapport a ce quil voit au niveau de entscheidungen il doit
+  // pouvoir avoir un chat avec le gerant du profil concerné ». Comme les
+  // trois autres, elle vit chez l intégrateur : cet écran ne connaît aucun
+  // magasin. Non branchée, la délégation se fait comme avant et le fil ne
+  // s ouvre pas — un geste qui ne mène nulle part serait pire que pas de
+  // geste du tout.
+  onFadenEroeffnen = null,
   toast = null,
   // Le filtre d'ouverture. Une cloche, un compteur de menu ou une ancre
   // envoient sur CETTE file avec une question déjà posée (« mes décisions »,
@@ -523,6 +533,19 @@ export default function Entscheidungsfeld({
         ref: e.id,
         details: { regel: e.regel, ziel: e.ziel, besitzer: entwurf.besitzerRolle, sid: e.sid },
       });
+      // 07.10.2026 · Q5 — LE FIL NAÎT AVEC LE FAIT, et seulement s il a été
+      // délégué à un profil : se déléguer à soi-même n ouvre aucune
+      // conversation. L échec du fil ne défait PAS la tâche — elle est
+      // écrite, elle vaut ; le fil se dit manquant, il ne ment pas.
+      if (rolle && typeof onFadenEroeffnen === "function") {
+        const ouverture = faktFadenEroeffnung(e, { vonRolle: profil, anRolle: rolle, vonName: akteur });
+        if (ouverture) {
+          try { await onFadenEroeffnen(ouverture, e); }
+          catch (errF) {
+            melden(`${tt("Die Aufgabe ist geschrieben; der Gesprächsfaden wurde nicht geöffnet.")} ${clean(errF && errF.message)}`.trim());
+          }
+        }
+      }
       setOffenBox("");
       setFehler("");
     } catch (err) {
@@ -532,7 +555,7 @@ export default function Entscheidungsfeld({
     } finally {
       setBusy(false);
     }
-  }, [onAufgabe, akteur, melden]);
+  }, [onAufgabe, akteur, melden, onFadenEroeffnen, profil]);
 
   const schliessen = useCallback(async (e, grund) => {
     if (typeof onEntscheidungSchliessen !== "function") {
