@@ -1,0 +1,11 @@
+{
+  "Ersatz suchen": { "fr": "Chercher un remplaçant", "en": "Find a replacement", "tr": "Yedek ara", "pl": "Znajdź zastępstwo", "ro": "Caută un înlocuitor" },
+  "Bescheid geben, wenn es eintrifft": { "fr": "Prévenir quand ça arrive", "en": "Tell me when it arrives", "tr": "Geldiğinde haber ver", "pl": "Daj znać, gdy nadejdzie", "ro": "Anunță când sosește" },
+  "Nachricht senden": { "fr": "Envoyer un message", "en": "Send a message", "tr": "Mesaj gönder", "pl": "Wyślij wiadomość", "ro": "Trimite un mesaj" },
+  "Nach der Verfügbarkeit fragen": { "fr": "Demander la disponibilité", "en": "Ask about availability", "tr": "Müsaitliği sor", "pl": "Zapytaj o dostępność", "ro": "Întreabă despre disponibilitate" },
+  "Leistungsnachweise vorbereiten": { "fr": "Préparer les Leistungsnachweise", "en": "Prepare the Leistungsnachweise", "tr": "Leistungsnachweise hazırla", "pl": "Przygotuj Leistungsnachweise", "ro": "Pregătește Leistungsnachweise" },
+  "Den Monat prüfen": { "fr": "Vérifier le mois", "en": "Check the month", "tr": "Ayı kontrol et", "pl": "Sprawdź miesiąc", "ro": "Verifică luna" },
+  "Im Plan schreiben": { "fr": "Écrire dans le plan", "en": "Write into the plan", "tr": "Plana yaz", "pl": "Wpisz do planu", "ro": "Scrie în plan" },
+  "Unterkunft entscheiden": { "fr": "Décider le logement", "en": "Decide the lodging", "tr": "Konaklamaya karar ver", "pl": "Zdecyduj o noclegu", "ro": "Decide cazarea" },
+  "Öffnen und zeigen": { "fr": "Ouvrir et montrer", "en": "Open and show", "tr": "Aç ve göster", "pl": "Otwórz i pokaż", "ro": "Deschide și arată" }
+}

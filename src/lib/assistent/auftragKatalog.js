@@ -98,8 +98,6 @@ const ORDNUNG = [
     schritte: (l) => [
       S(TUER.SENDE, { an: l.person || l.ort || null, typ: "erinnerung", betreff: l.roh },
         "Die Erinnerung an die zuständige Person senden"),
-      S(TUER.LOG, { domaene: "assistent", aktion: "assistent_anfrage_gesendet" },
-        "Den Versand im Verlauf eintragen"),
     ],
   },
   {
@@ -110,8 +108,6 @@ const ORDNUNG = [
     schritte: (l) => [
       S(TUER.SENDE, { an: l.person || l.ort || null, typ: "mitteilung", betreff: l.roh },
         "Die Nachricht in der Sprache der Empfänger senden, gelesen auf « abgerechnet als »"),
-      S(TUER.LOG, { domaene: "assistent", aktion: "assistent_anfrage_gesendet" },
-        "Den Versand im Verlauf eintragen"),
     ],
   },
   {
@@ -123,8 +119,6 @@ const ORDNUNG = [
     schritte: (l) => [
       S(TUER.SENDE, { an: l.person, typ: "anfrage", betreff: "Verfügbarkeit", zeit: zeitWort(l.zeit) },
         "Die Person nach ihrer Verfügbarkeit fragen"),
-      S(TUER.LOG, { domaene: "assistent", aktion: "assistent_anfrage_gesendet" },
-        "Die Anfrage im Verlauf eintragen"),
     ],
   },
   {
@@ -227,8 +221,11 @@ export function zuAuftrag(lesart, opt = {}) {
       stufe: treffer.stufe,
       schritte,
       //  L'APERÇU : ce que la personne lit AVANT de dire oui. Une étape par
-      //  ligne, dans l'ordre où elle partira, et rien d'autre.
-      vorschau: schritte.map((s) => s.text),
+      //  ligne, dans l'ordre où elle partira, PUIS la trace — qui n'est pas une
+      //  étape de l'ordre (elle est faite une fois par `auftragLauf.js`, avec
+      //  le compte rendu entier), mais qui arrive bel et bien, et qu'on ne
+      //  cache donc pas à celui qui dit oui.
+      vorschau: [...schritte.map((s) => s.text), "Den Vorgang im Verlauf eintragen"],
     },
     fehlt: [],
   };

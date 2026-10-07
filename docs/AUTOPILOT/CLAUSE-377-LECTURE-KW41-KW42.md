@@ -87,6 +87,36 @@ d'une ligne à l'autre (le même homme sur plusieurs postes) et ne sont pas
 inquiétants ; les inconnues, elles, demandent le même traitement que le ① avant
 toute écriture.
 
+## 3 bis. La décision de Wilfrid du 07.10 : on supprime, mais on sauvegarde avant
+
+Question posée : la fusion d'un import reconnaît un Kasten par ses titres sur
+les sept jours. Si la production porte déjà, pour les semaines du 05.10 et du
+12.10, des Kästen venus d'un import plus ancien avec l'autre découpage, un
+nouvel import ne les fusionnerait pas : il en poserait d'autres à côté, et la
+semaine serait doublée.
+
+Réponse de Wilfrid, mot pour mot : « on supprime mais avant on sauvegarde ».
+
+La marche à suivre, dans cet ordre, et aucun pas ne se saute :
+
+1. LIRE l'état de production des deux semaines et l'écrire dans un fichier
+   daté, hors de l'app : la semaine entière, Kasten par Kasten, avec ses
+   personnes, son matériel et ses marques. Ce fichier est la sauvegarde, et il
+   est relu et compté avant tout le reste.
+2. COMPTER ce qui va disparaître, et le dire : combien de Kästen, combien de
+   personnes posées, et si l'un d'eux porte déjà un acte vécu (une
+   confirmation, une Ist-Zeit, un scan). Un Kasten qui porte du VÉCU ne se
+   supprime pas sans que Wilfrid le voie nommé : la clause 375 dit que le vécu
+   ne se copie pas, et il ne s'efface pas davantage par commodité.
+3. SUPPRIMER les Kästen de ces deux semaines, et seulement ceux-là.
+4. IMPORTER depuis le classeur, avec la fenêtre 05.10 au 18.10.
+5. RELIRE les deux semaines et les comparer au plan lu au §5 : même nombre de
+   Kästen, mêmes personnes, mêmes heures. Ce qui diverge est nommé.
+
+La sauvegarde du point 1 n'est pas la sauvegarde automatique de la base (elle
+est en pause depuis l'annulation du 01.10) : c'est un fichier à nous, écrit
+pour ce geste, et conservé avec le rapport de l'import.
+
 ## 4. Ce qui reste à faire, et dans quel ordre
 
 1. La grille en lignes de la clause 374 doit être commitée, vérifiée et en ligne
