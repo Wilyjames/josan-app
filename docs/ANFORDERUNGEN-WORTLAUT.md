@@ -8151,3 +8151,25 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    blanc (dispo-trockenlauf, dispo-unklar) ne laisse rien d'inconnu sur les
    KW 41 et 42, et l'import depuis l'écran produit les mêmes Kästen que le
    remplacement de la clause 433.]
+
+[Le numéro 441 est pris par la fenêtre QM (branche wochenplan-435, sha 6797d700e, non encore posée) : « quand on agrandit ce n espas harmonieux... », la largeur du menu suit l'échelle de la police. Il s'inscrit ici à sa pose.]
+
+« meme a josan denkt mit...il doit avoir partout un system pour scroller...de tell en sorte que tout aie une taille standart et ne devient pas indefiniment long... » (07.10.2026, Wilfrid, CEO, à 23 h 59, dans la fenêtre de coordination, après la clause 437)
+
+[→ (442) PARTOUT DANS L'APP, Y COMPRIS « JOSAN DENKT MIT », UN SYSTÈME DE
+   DÉFILEMENT : CHAQUE PANNEAU A UNE TAILLE STANDARD ET NE DEVIENT JAMAIS
+   INDÉFINIMENT LONG. Reçu le 07.10.2026, généralisation de la clause 437.
+   Tout bloc dont la hauteur dépend des données (la bande Josan denkt mit, les
+   listes de la Lage, des Entscheidungen, du Zu tun, des notifications, du
+   Verlauf, des Aufträge, les blocs de faits de l'Assistant) reçoit une
+   hauteur maximale en hauteur d'écran, un défilement intérieur propre, son
+   en-tête hors du défilement ; au téléphone comme au bureau.]
+
+« mais tout doit etre premium ultra beau et raffiné » (07.10.2026, Wilfrid, CEO, à 23 h 59, juste après)
+
+[→ (443) TOUT EST PREMIUM, ULTRA BEAU ET RAFFINÉ. Reçu le 07.10.2026, dans la
+   suite des clauses 228, 418, 421 à 426, 427 et 430 : la finition du
+   Wochenplan est le niveau de référence pour chaque écran que les clauses
+   438 à 442 touchent ; aucun défilement ne se voit comme un cadre gris, les
+   bords se fondent (dégradé de fin de liste aux jetons, barre fine), rien ne
+   crie.]
