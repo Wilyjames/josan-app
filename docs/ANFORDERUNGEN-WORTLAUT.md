@@ -8276,3 +8276,13 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    le code (gabarit maison, PDF reconstruit) ne se propose plus, ne se
    remplit plus et ne se signe plus ; là où l'original manque pour un
    client, l'écran le dit et n'invente pas de modèle.]
+
+« Ceci n a pas sa place » (08.10.2026, Wilfrid, CEO, à 0 h 28, dans la fenêtre de coordination, avec une capture d'une page PDF « Leistungsnachweis · Beiblatt zur Vorbereitung · nicht Teil der Vorlage · Vorlage 2.1 · Version 1 », en-tête Josan-Bahnbetrieb, « Noch zu ergänzen » avec la liste des manques, pied « automatisch erzeugt aus dem Josan-Cockpit »)
+
+[→ (450) LE « BEIBLATT ZUR VORBEREITUNG » FABRIQUÉ PAR LE SYSTÈME N'A PAS SA
+   PLACE DANS LE LEISTUNGSNACHWEIS. Reçu le 08.10.2026, application de la
+   clause 449 : la sortie du Leistungsnachweis est l'original de Wilfrid
+   rempli, et rien d'autre ; la page « Noch zu ergänzen » (Pflicht, A-Nr.,
+   Blatt, Sakra…) ne se joint plus au PDF ni à l'envoi ; ce qu'elle disait
+   vit à l'écran de la Vorbereitung et dans le Postfach (liste des manques),
+   pas dans le document remis au client.]
