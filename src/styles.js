@@ -14299,7 +14299,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .wm-zl:hover{border-color:${C.primSoft}}
 .wm-zl:focus-visible{outline:2px solid ${C.prim};outline-offset:2px}
 .wm-zl-name{font-size:var(--fs-md);font-weight:800;color:${C.ink};line-height:1.25;overflow-wrap:break-word}
-.wm-zl-meta{font-size:var(--fs-xs);font-weight:700;color:${C.slate};overflow-wrap:break-word;min-width:0;line-height:1.3}
+.wm-zl-meta{font-size:var(--fs-xs);font-weight:700;color:${C.slate};overflow-wrap:break-word;line-height:1.3}
 .wm-zl-zahl{font-size:var(--fs-xs);font-weight:700;color:${C.slate}}
 .wm-zl-neu{cursor:default;border-style:dashed;background:${C.paper};box-shadow:none;justify-content:center}
 .wm-zelle{display:flex;flex-direction:column;min-width:0}
@@ -14419,9 +14419,9 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .wm-dichte{display:inline-flex;gap:6px;flex-wrap:wrap}
 .wm-dichte-uebersicht .wm-crew,.wm-dichte-uebersicht .wm-mat,.wm-dichte-uebersicht .wm-luecken>span,.wm-dichte-normal .wm-mat{display:none}
 .wm-dichte-uebersicht .wm-card{min-height:0}
-.wm-zl-soll{font-size:var(--fs-xs);font-weight:700;color:${C.ink};overflow-wrap:break-word;min-width:0}
+.wm-zl-soll{font-size:var(--fs-xs);font-weight:700;color:${C.ink};overflow-wrap:break-word}
 .soll-zeile{flex-direction:row;align-items:center;justify-content:space-between}
-.soll-fn{overflow-wrap:break-word;min-width:0}
+.soll-fn{overflow-wrap:break-word}
 .soll-zahl{min-width:2ch;text-align:center;font-variant-numeric:tabular-nums}
 .wm{page:wochenplan}
 @page wochenplan{size:A4 landscape;margin:8mm}
