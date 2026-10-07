@@ -8513,3 +8513,30 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    et sa paie), l'import lit « Helfer ATWS » et « ATWS Helfer » SANS fonction,
    avec la tête entière en remarque, et l'écran le montre comme poste à
    classer, jamais comme HIB ni comme ATWS BED.]
+
+« je crois  que Helfer atws = arbeiter » (08.10.2026, Wilfrid, CEO, à 1 h 58, sur la clause 465)
+
+[→ (466) « HELFER ATWS » ET « ATWS HELFER » SONT ARBEITER, CODE 200 ARB. Reçu
+   le 08.10.2026 : la clause 465 est close. L'import lit ces deux têtes comme
+   200 ARB, « Helfer » et « ATWS » restent en remarque ; « HFE Helfer » reste
+   425. Si Wilfrid revient sur son « je crois », un mot suffit.]
+
+« dans le leistungsnachweis arbeiter ne remonte pas...mais ca monte au lohn... » (08.10.2026, Wilfrid, CEO, à 2 h 00, après la clause 466)
+
+[→ (467) L'ARBEITER (200 ARB, 225 ARB W, DONC AUSSI « HELFER ATWS » PAR LA
+   CLAUSE 466) NE REMONTE PAS DANS LE LEISTUNGSNACHWEIS, MAIS MONTE AU LOHN.
+   Reçu le 08.10.2026, confirmation de la clause 410 ④ (en ligne depuis le
+   07.10 à 21 h 41) : la Vorbereitung et le remplissage de l'original
+   écartent les codes 200 et 225 ; la paie les compte avec leur taux ; les
+   bancs de 410 ④ et de l'import gardent que « Helfer ATWS » suit ce chemin.]
+
+« ignore ca...c est annuler Les concepts relus donnent neuf écrans écrits mais jamais montés, une porte absente (l'ArbZG à l'écriture du plan, pour la déclaration DB du 13.10) » (08.10.2026, Wilfrid, CEO, à 2 h 02, sur le rapport de la couverture 455)
+
+[→ (468) LE LOT A DE LA COUVERTURE EST ANNULÉ : LA DÉCLARATION DB DU 13.10
+   (ZUSTÄNDIGKEITSMATRIX, MATRICE DES EXIGENCES) ET LA PORTE ArbZG À
+   L'ÉCRITURE DU PLAN NE SE PROGRAMMENT PAS. Reçu le 08.10.2026 ; l'agent du
+   lot A est arrêté, sa branche w455-lot-a n'est pas fusionnée. Les lots C
+   et D (écrans SMART et Datencenter) restent en cours jusqu'au mot de
+   Wilfrid sur les neuf écrans.]
+
+[CINQUIÈME CHAÎNE FAITE, 08.10.2026 à 1 h 55 : tête 779d41e7a (c9005ce86 plus les corrections des dix rouges 131dfd4c3 et des quatre vrais rouges de la suite), suite complète EXIT=1 à 1 h 37 sur 2 014 fichiers (4 délais dépassés rejoués verts, 4 vrais rouges corrigés), rejeu des 17 fichiers 215 verts, build et lint à zéro, deploy:beide EXIT=0 de 1 h 53 à 1 h 55, paquet index-BBdSkgyv.js, staging Version 831dbd59, production Version bbcf90c8, sonde : 216 morceaux et 21 marques sur les deux mondes, identiques (428, 429). Le socle est en avance d'une quarantaine de commits (lots de la nuit) : la sixième chaîne les porte.]
