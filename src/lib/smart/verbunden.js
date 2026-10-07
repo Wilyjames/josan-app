@@ -68,6 +68,7 @@ import { maFahrtAm } from "../../modules/fahrgemeinschaft/logic.js";
 import { DIMENSION_IDS } from "./dimensionen.js";
 import { matNormalisieren, matAnzeige } from "../atws.js";
 import { koepfeAm } from "../../modules/unterkunft/logic.js";
+import { lehrenFuer, LEHRE_BEREICHE } from "../erfahrung/lehren.js";
 import { dayDate, isoDay } from "../dates.js";
 
 const txt = (v) => clean(v == null ? "" : String(v));
@@ -825,6 +826,85 @@ function margeDerBaustelle(welt, name) {
 }
 
 // ------------------------------------------------------------
+//  LES LEÇONS — `lehrenFuer`, ET SES TROIS SORTIES, QUI NE SE RÉDUISENT PAS.
+//
+//  Elle rend `{ treffen, unklar, geschlossen }`, et la distinction EST la
+//  règle, écrite chez elle :
+//   · `treffen`     — rien ne contredit, tout ce qui compte est connu ;
+//   · `unklar`      — rien ne contredit, mais un champ de la portée est
+//                     INCONNU ici. « La cacher serait le garde-fou qui cache
+//                     le manque ; la montrer comme valable serait un inconnu
+//                     montré comme un fait. » Elle entre donc, AVEC le nom du
+//                     champ qui manque ;
+//   · `geschlossen` — close, rangée à part, jamais remontée comme valable.
+//  N'en montrer que `treffen` ferait disparaître précisément les leçons dont
+//  on ne sait pas si elles s'appliquent — celles qu'il faut lire.
+//
+//  `lehren == null` rend `null` : le magasin n'a pas été lu, et cela se dit
+//  « nicht gelesen », pas « aucune leçon ».
+//
+//  TROIS DOMAINES (`LEHRE_BEREICHE`), parcourus tous les trois, et chacun
+//  mène à SON écran : une leçon de logement ne doit ni manquer parce que le
+//  volet n'aurait lu que les Leistungsnachweise, ni renvoyer au mauvais écran.
+// ------------------------------------------------------------
+const LEHRE_ZIEL = Object.freeze({ ln: "ln", unterkunft: "unterkunft", material: "material" });
+
+function lektionenFuer(welt, kontext) {
+  if (!hat(welt, "lehren")) return ungelesen("Lektionen", "erfahrung", "quelle_fehlt");
+  const eintraege = [];
+  let gelesen = false;
+  for (const bereich of LEHRE_BEREICHE) {
+    const r = lehrenFuer({ lehren: welt.lehren, bereich, kontext });
+    if (r == null) continue;
+    gelesen = true;
+    const ziel = { view: LEHRE_ZIEL[bereich] || null, anker: "erfahrung.lehren" };
+    for (const t of r.treffen) {
+      eintraege.push(eintrag("Lektion gilt hier", {
+        namen: [bereich, txt(t.lehre && t.lehre.text)].filter(Boolean), ziel }));
+    }
+    for (const u of r.unklar) {
+      eintraege.push(eintrag("Lektion vielleicht einschlägig", {
+        namen: [bereich, txt(u.lehre && u.lehre.text), ...(u.fehlt || [])].filter(Boolean), ziel }));
+    }
+  }
+  if (!gelesen) return ungelesen("Lektionen", "erfahrung", "quelle_fehlt");
+  return gruppe("Lektionen", "erfahrung", eintraege);
+}
+
+// ------------------------------------------------------------
+//  L'AUDIT-PROBE — LA PROBE DÉJÀ TIRÉE, PAS UNE NOUVELLE.
+//
+//  Troisième refus de rejouer, et le plus net des trois. `auditProbe` LÈVE
+//  quand son `ziel` manque, et ses six lignes dépendent entièrement de ce que
+//  l'appelant lui a donné à lire : « `quellen` absent n'est PAS un objet vide,
+//  c'est "rien n'a été lu", et les six lignes doivent le dire ». La tirer ici
+//  avec un `quellen` que le volet aurait assemblé lui-même produirait une
+//  probe MOINS informée que celle de l'écran de l'AKTE — et personne ne saurait
+//  laquelle des deux le contrôleur a sous les yeux.
+//
+//  Le volet lit donc la probe que l'écran a tirée. Ses `zeilen` portent déjà
+//  `gedeckt` : `true`, `false`, ou `null` pour « non évalué », qui est un
+//  état à part entière et non un « non ».
+// ------------------------------------------------------------
+function auditProbeDerBaustelle(welt, name) {
+  if (!hat(welt, "auditProbe")) return ungelesen("Audit-Probe", "radar", "quelle_fehlt");
+  const p = welt.auditProbe;
+  // La probe du monde vise-t-elle CE chantier ? Une probe tirée ailleurs ne
+  // dit rien d'ici, et la montrer serait pire que de ne rien montrer.
+  const ziel = p && p.ziel;
+  if (!ziel || txt(ziel.id).toLowerCase() !== txt(name).toLowerCase()) {
+    return ungelesen("Audit-Probe", "radar", "quelle_fehlt");
+  }
+  const eintraege = (p.zeilen || []).map((z) => eintrag(
+    z && z.gedeckt === true ? "Prüfpunkt gedeckt"
+      : z && z.gedeckt === false ? "Prüfpunkt offen"
+        : "Prüfpunkt nicht bewertet",
+    { namen: [txt(z && (z.punkt || z.titel)), txt(z && z.ergebnis)].filter(Boolean),
+      ziel: { view: "projekte", anker: "akte.audit-probe" } }));
+  return gruppe("Audit-Probe", "radar", eintraege);
+}
+
+// ------------------------------------------------------------
 //  LES GROUPES ENCORE À BRANCHER (§2.4), NOMMÉS UN PAR UN.
 //
 //  Ils rendent `gelesen: false` avec `nicht_angeschlossen` — PAS
@@ -834,13 +914,8 @@ function margeDerBaustelle(welt, name) {
 //  dise se lit comme une table complète.
 // ------------------------------------------------------------
 const NOCH_NICHT = Object.freeze({
-  person: [
-    ["Lektionen", "erfahrung"],
-  ],
-  baustelle: [
-    ["Lektionen", "erfahrung"],
-    ["Audit-Probe", "radar"],
-  ],
+  person: [],
+  baustelle: [],
   schicht: [],
 });
 
@@ -877,6 +952,7 @@ export function verbundenFuer(objekt, welt, { profil = null } = {}) {
       antraegeDerPerson(welt, name),
       unterweisungenDerPerson(welt, name),
       fahrgemeinschaftDerPerson(welt, name),
+      lektionenFuer(welt, { funktion: null }),
       aufgabenZu(welt, profil, (e) => betrifftPerson(e, name)),
       ...nochNicht("person"),
     ] };
@@ -891,6 +967,8 @@ export function verbundenFuer(objekt, welt, { profil = null } = {}) {
       auftragDerBaustelle(welt, name),
       unterkuenfteDerBaustelle(welt, name),
       margeDerBaustelle(welt, name),
+      lektionenFuer(welt, { kunde: null }),
+      auditProbeDerBaustelle(welt, name),
       maengelDerBaustelle(welt, name),
       aufgabenZu(welt, profil, (e) => betrifftSchicht(e, { baustelle: name })),
       ...nochNicht("baustelle"),
