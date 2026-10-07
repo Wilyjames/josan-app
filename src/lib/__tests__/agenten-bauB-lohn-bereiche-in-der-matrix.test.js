@@ -27,7 +27,7 @@ import { describe, it, expect } from "vitest";
 import {
   SCHREIB_BEREICHE, DISPO_ALLOW, DROLE_START,
   schreibRollen, darfSchreiben, unentziehbar, schreibRechteFehler,
-  istProfil, ansichtenVon, startAnsicht,
+  istProfil, ansichtenVon, startAnsicht, metierAnsicht,
 } from "../roles.js";
 
 const PROFILE = Object.keys(DISPO_ALLOW);
@@ -254,8 +254,11 @@ describe("④ AUCUN domaine preexistant n'a bouge d'un profil", () => {
   it("et rien du reste de la matrice n'a bouge : accueils et vues intacts", () => {
     for (const p of PROFILE) {
       expect(ansichtenVon(p), `accueil ${p}`).toContain(startAnsicht(p));
-      if (DROLE_START[p]) expect(startAnsicht(p), p).toBe(DROLE_START[p]);
+      // 07.10.2026 · clause 384 (réponse 1) : l'arrivée est la Lage pour tous ;
+      // l'écran de métier, lui, n'a pas bougé et se lit par metierAnsicht.
+      expect(startAnsicht(p), p).toBe("lage");
+      if (DROLE_START[p]) expect(metierAnsicht(p), p).toBe(DROLE_START[p]);
     }
-    expect(startAnsicht("lohn"), "la paie ouvre toujours sur Lohn (automatisch)").toBe("lohnauto");
+    expect(metierAnsicht("lohn"), "la paie garde Lohn (automatisch) pour métier").toBe("lohnauto");
   });
 });

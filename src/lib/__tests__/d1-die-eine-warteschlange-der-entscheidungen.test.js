@@ -96,6 +96,11 @@ function weltAC23(zusatz = {}) {
     unterkunftFehlt: [],
     fahrtNachPlanaenderung: [],
     lohnIstAbweichung: [],
+    // 07.10.2026 · clause 385 : les quatre sources de la Vorschau étendue.
+    fahrzeugTuevLaeuftAb: [],
+    fuehrerscheinLaeuftAb: [],
+    materialRueckgabeUeberfaellig: [],
+    monatNichtAbschliessbar: [],
     berichtKritisch: [],
     todosBlockiert: [],
     // 30.09.2026 · E4 — LA SEIZIÈME SOURCE. « Un monde entièrement mesuré »
@@ -197,10 +202,17 @@ describe("① la file reprend les huit sortes d'eskalationen et ferme les huit m
   // Puis VINGT-NEUF : la ligne du compas du Lohn (`lohn_ist_abweichung`) pose
   // « l heure réelle confirmée est-elle décomptée ? », avant que la règle du
   // décompte non vu ne prenne le relais.
-  it("vingt-neuf règles, pas une de plus, pas une de moins", () => {
-    expect(ENTSCHEIDUNG_REGELN.length).toBe(29);
+  // 07.10.2026 · clause 385 (SMART v2, lot J partie 1) : TRENTE-TROIS. La
+  // Vorschau regarde aussi le Fuhrpark (TÜV, permis d'un conducteur planifié),
+  // le Material (retour dû et dépassé) et le Lohn (mois qui ne pourra pas être
+  // clos, à partir du 25). Quatre questions que les vingt-neuf ne posaient pas.
+  it("trente-trois règles, pas une de plus, pas une de moins", () => {
+    expect(ENTSCHEIDUNG_REGELN.length).toBe(33);
     const codes = ENTSCHEIDUNG_REGELN.map((r) => r.regel);
-    expect(new Set(codes).size, "deux règles portent le même code").toBe(29);
+    expect(new Set(codes).size, "deux règles portent le même code").toBe(33);
+    expect(ENTSCHEIDUNG_REGELN.filter((r) => r.herkunft === "konzept-smart-v2-j").map((r) => r.regel))
+      .toEqual(["fahrzeug_tuev_laeuft_ab", "fuehrerschein_laeuft_ab",
+        "material_rueckgabe_ueberfaellig", "monat_nicht_abschliessbar"]);
     expect(codes, "la règle du Lohn manque").toContain("lohn_ist_abweichung");
     expect(codes, "la règle de la Fahrgemeinschaft manque").toContain("fahrt_nach_planaenderung");
     expect(codes, "la règle de la veille du Datencenter manque").toContain("dokument_auffaelligkeit");
@@ -358,9 +370,9 @@ describe("② une source muette dit « nicht gemessen », jamais zéro", () => {
     expect(quelleLesen([]).art).toBe("liste");
   });
 
-  it("un monde vide rend VINGT-NEUF « nicht gemessen », et aucun fait", () => {
+  it("un monde vide rend TRENTE-TROIS « nicht gemessen » (clause 385), et aucun fait", () => {
     const f = entscheidungen({ jetzt: JETZT });
-    expect(f.length).toBe(29);
+    expect(f.length).toBe(33);
     expect(f.every((e) => e.nichtGemessen)).toBe(true);
     expect(f.every((e) => e.anzahl === null)).toBe(true);
     for (const e of f) expect(e.text).toContain(NICHT_GEMESSEN);

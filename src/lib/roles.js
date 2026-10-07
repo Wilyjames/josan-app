@@ -187,7 +187,14 @@ export function dispoEintragFaellig({email,drole,dispoProfiles,zuletzt}={}){
 // virtuel de CHAQUE profil (concept version 4). L ecran est au socle commun ;
 // ce que l assistant repond se juge question par question, par le droit du
 // profil (lib/assistent/faktenraum.js), jamais par l entree du menu.
-export const STATS_BASE=["plan","quartal","bilanz","monat","postfach","datencenter","dokumentation","abweichungen","assistent"];
+// 07.10.2026 · SMART v2, lot B (clause 384, réponse 1 : « Écran d'arrivée »,
+// et réponse 2 : le groupe SMART au menu) — « lage » ENTRE AU SOCLE COMMUN.
+// La Lage est l'écran par lequel CHAQUE profil entre désormais : son Kompass,
+// ses horizons, les sept dimensions et ses ordres à Josan. Le droit de la voir
+// est celui d'avoir un profil ; ce qu'elle MONTRE reste jugé fait par fait par
+// la file unique (entscheidungenFuer), jamais par l'entrée du menu.
+export const LAGE_ANSICHT="lage";
+export const STATS_BASE=[LAGE_ANSICHT,"plan","quartal","bilanz","monat","postfach","datencenter","dokumentation","abweichungen","assistent"];
 export const DISPO_ALLOW={
  // P5 : GF (chefin) refondue → atterrit sur le Zahlen-Cockpit (gfcockpit) ;
  // Berichte = rapports remontés par toutes les Abteilungen. La GF peut aussi
@@ -212,8 +219,8 @@ export const DISPO_ALLOW={
  //  d'atterrissage (`startAnsicht`, n°156), et personne ne doit se retrouver
  //  devant un autre écran que celui qu'il ouvrait hier.
  // ------------------------------------------------------------
- master:["datencenter","dokumentation","abweichungen","qmcockpit","unterkunft","fahrgemeinschaft","cockpit","gfcockpit","berichte","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","lohn","lohnmonat","loehne","speicher","verlauf","projekte","diagnose","stamm","dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch","notation","todos","konto","showroom","entscheidungen","assistent"],
- chefin:["datencenter","dokumentation","abweichungen","qmcockpit","unterkunft","fahrgemeinschaft","gfcockpit","berichte","cockpit","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","lohn","lohnmonat","loehne","speicher","verlauf","projekte","stamm","dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch","notation","todos","konto","showroom","entscheidungen","assistent"],
+ master:["datencenter","dokumentation","abweichungen","qmcockpit","unterkunft","fahrgemeinschaft","cockpit","gfcockpit","berichte","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","lohn","lohnmonat","loehne","speicher","verlauf","projekte","diagnose","stamm","dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch","notation","todos","konto","showroom","entscheidungen","assistent","lage"],
+ chefin:["datencenter","dokumentation","abweichungen","qmcockpit","unterkunft","fahrgemeinschaft","gfcockpit","berichte","cockpit","koord","todosall","ziele","ueberwachung","monat","finanzen","rentab","statzuord","statkosten","defizit","plan","quartal","bilanz","postfach","fuel","fzliste","fzzuord","fzprotokoll","fzpostfach","fzfuehrerschein","fzadac","fzwartung","fzereignis","fzfahrten","fzversicherung","fzkosten","material","matverfolgung","ln","wa","unbest","durchfuehrung","msgs","antr","abwesenheiten","lohnauto","lohn","lohnmonat","loehne","speicher","verlauf","projekte","stamm","dokumente","schulungen","urlaubverw","bestaetigungen","kosten","psakleidung","medizinisch","notation","todos","konto","showroom","entscheidungen","assistent","lage"],
  // Décision 18.07 : le Teamleiter coordonne et überwacht TOUT (objectifs
  // jour/semaine, s'assure que tous les Anfragen sont répondus, tâches
  // bidirectionnelles avec la GF, escalades LN/Bestätigungen, canal Sakras,
@@ -650,7 +657,22 @@ export function startAnsicht(drole){
   const allow=istProfil(drole)?DISPO_ALLOW[drole]:null;
   if(!allow)return "konto";
   const s=DROLE_START[drole];
+  // 07.10.2026 · SMART v2, lot B (clause 384, réponse 1) — LA LAGE EST L'ÉCRAN
+  // D'ARRIVÉE DE CHAQUE PROFIL. La règle du n°156 (« on entre par la porte que
+  // la fiche annonce en premier ») est levée par cette décision de Wilfrid,
+  // pour cet écran et pour lui seul : la Lage porte le Kompass du profil et
+  // mène à son écran de métier en un clic. L'écran de métier, lui, reste
+  // déclaré dans DROLE_START et se lit par `metierAnsicht`.
+  if(allow.includes(LAGE_ANSICHT))return LAGE_ANSICHT;
   return (s&&allow.includes(s))?s:(allow[0]||"cockpit");}
+/** L'écran de MÉTIER d'un profil (la table DROLE_START), celui par lequel il
+ *  entrait avant la Lage et vers lequel sa Lage mène. */
+export function metierAnsicht(drole){
+  if(drole===KEIN_PROFIL)return "konto";
+  const allow=istProfil(drole)?DISPO_ALLOW[drole]:null;
+  if(!allow)return "konto";
+  const s=DROLE_START[drole];
+  return (s&&allow.includes(s))?s:(allow.find((v)=>v!==LAGE_ANSICHT)||"cockpit");}
 // ------------------------------------------------------------
 //  n°297 (20.08.2026) — LA SORTIE DIT L'ACTE QU'ELLE ACCOMPLIT.
 //

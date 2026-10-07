@@ -79,12 +79,20 @@ describe("D5 — l'entrée « Entscheidungen », la seule vue neuve du concept",
     expect(startAnsicht("chefin")).not.toBe("entscheidungen");
   });
 
-  it("elle est PREMIÈRE dans le groupe GESCHÄFTSFÜHRUNG du menu, et le groupe garde ses deux autres", () => {
+  // 07.10.2026 · SMART v2 (clause 384, réponse 2 : « Groupe SMART dans le menu
+  // (Lage, Josan-Assistent, Entscheidungen) ») — l'entrée a DÉMÉNAGÉ dans le
+  // groupe SMART en tête du menu ; le groupe GESCHÄFTSFÜHRUNG garde ses deux
+  // autres. Rien n'est retiré : la clause 384 succède à la clause 219 sur ce
+  // seul point.
+  it("elle est dans le groupe SMART en tête du menu, et GESCHÄFTSFÜHRUNG garde ses deux autres", () => {
+    const sm = /\["SMART",\[(.*?)\]\],\n/s.exec(APP);
+    expect(sm, "le groupe SMART est introuvable dans NAVG").toBeTruthy();
+    const smIds = [...sm[1].matchAll(/\["([a-z0-9]+)"/g)].map((x) => x[1]);
+    expect(smIds).toEqual(["lage", "assistent", "entscheidungen"]);
     const m = /\["GESCHÄFTSFÜHRUNG",\[(.*?)\]\],\n/s.exec(APP);
     expect(m, "le groupe GESCHÄFTSFÜHRUNG est introuvable dans NAVG").toBeTruthy();
-    const ids = [...m[1].matchAll(/\["([a-z]+)",/g)].map((x) => x[1]);
-    expect(ids[0], "« Entscheidungen » n'est pas en première position").toBe("entscheidungen");
-    expect(ids).toEqual(["entscheidungen", "gfcockpit", "berichte"]);
+    const ids = [...m[1].matchAll(/\["([a-z0-9]+)"/g)].map((x) => x[1]);
+    expect(ids).toEqual(["gfcockpit", "berichte"]);
   });
 
   it("elle a un ÉCRAN : la vue est routée, et vers la file unique", () => {

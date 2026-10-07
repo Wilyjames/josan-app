@@ -398,7 +398,12 @@ describe("② chaque entrée rendue porte les sept choses que le concept exige",
       // 02.10.2026 · Wortlaut 368 (SMART v1 §5) : le covoiturage qui ne colle plus
       // au plan (vue « fahrgemeinschaft », que le Teamleiter atteint) et l écart
       // d heures réel du Lohn. Même cas, même raison : il a rougi seul.
-      "fahrtNachPlanaenderung", "lohnIstAbweichung"]) tout[q] = [];
+      "fahrtNachPlanaenderung", "lohnIstAbweichung",
+      // 07.10.2026 · clause 385 (SMART v2, lot J partie 1) : la Vorschau du
+      // Fuhrpark, du Material et du Lohn. Le Teamleiter atteint « matverfolgung » :
+      // ce cas a rougi seul quand la règle est arrivée, la garde tient.
+      "fahrzeugTuevLaeuftAb", "fuehrerscheinLaeuftAb",
+      "materialRueckgabeUeberfaellig", "monatNichtAbschliessbar"]) tout[q] = [];
     for (const q of ["bestaetigungOffen", "kraftstoffOffen", "belegeFehlen",
       "maNichtPlanbar", "todosUeberfaellig",
       // 30.09.2026 · E4 (update 16, Wortlaut 222) : le décompte du Lohn-Manager

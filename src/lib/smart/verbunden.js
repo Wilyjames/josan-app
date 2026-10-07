@@ -64,6 +64,8 @@ import { bestandJeBaustelle, DRAUSSEN_STATUS } from "../../modules/material/logi
 import { varianteText } from "../zwilling/variante.js";
 import { antragOffen, statusInfo } from "../../modules/antraege/logic.js";
 import { unterweisungStand } from "../unterweisung-stand.js";
+import { maFahrtAm } from "../../modules/fahrgemeinschaft/logic.js";
+import { dayDate, isoDay } from "../dates.js";
 
 const txt = (v) => clean(v == null ? "" : String(v));
 
@@ -639,6 +641,82 @@ function unterweisungenDerPerson(welt, name) {
 }
 
 // ------------------------------------------------------------
+//  LA FAHRGEMEINSCHAFT — `maFahrtAm`, qui dit AUSSI le rôle.
+//
+//  Elle rend `{ fahrt, rolle }` : conducteur ou passager. Les deux ne se
+//  valent pas — l'un répond du véhicule et du carburant, l'autre non (clause
+//  269 : « le carburant appartient à la voiture, pas au passager »). Le volet
+//  garde donc le rôle à côté du trajet, et ne le réduit pas à « il voyage ».
+//
+//  UN JOUR À LA FOIS, parce que `maFahrtAm` demande une date : on parcourt les
+//  jours où la personne est PRÉVUE au plan, pas un calendrier inventé.
+// ------------------------------------------------------------
+function fahrgemeinschaftDerPerson(welt, name) {
+  if (!hat(welt, "fahrten") || !hat(welt, "weeks")) {
+    return ungelesen("Fahrgemeinschaft", "zwilling", "quelle_fehlt");
+  }
+  const tage = new Set();
+  for (const e of alleEinsaetze(welt.weeks)) {
+    if (!gleicherName(e.name, name) || !geplanteSchicht(e)) continue;
+    const d = dayDate(e.monday, e.tag);
+    if (d) tage.add(isoDay(d));
+  }
+  const eintraege = [];
+  for (const tag of [...tage].sort()) {
+    const treffer = maFahrtAm(welt.fahrten, name, tag);
+    if (!treffer) continue;
+    eintraege.push(eintrag("Fahrt an diesem Tag", {
+      namen: [tag, txt(treffer.rolle), txt(treffer.fahrt && treffer.fahrt.baustelle)].filter(Boolean),
+      ziel: { view: "fahrgemeinschaft", anker: "fahrgemeinschaft.fahrten" },
+    }));
+  }
+  return gruppe("Fahrgemeinschaft", "zwilling", eintraege);
+}
+
+// ------------------------------------------------------------
+//  LE LOGEMENT ET LE TRAJET D'UNE SCHICHT — les deux lecteurs déjà employés,
+//  au JOUR de la Schicht.
+//
+//  Ce groupe ne répond pas « pour la personne » mais « pour cette vacation » :
+//  il parcourt donc les hommes de la Schicht, et lit pour CHACUN le logement
+//  occupé cette nuit-là et le trajet de ce jour-là. Deux lectures déjà écrites
+//  plus haut, appliquées à une autre question — pas un troisième calcul.
+// ------------------------------------------------------------
+function unterkunftUndFahrtDerSchicht(welt, sid) {
+  if (!hat(welt, "weeks")) return ungelesen("Unterkunft & Fahrt", "zwilling", "quelle_fehlt");
+  if (!hat(welt, "unterkuenfte") && !hat(welt, "fahrten")) {
+    return ungelesen("Unterkunft & Fahrt", "zwilling", "quelle_fehlt");
+  }
+  const eintraege = [];
+  for (const e of einsaetzeDerSchicht(welt, sid)) {
+    const d = dayDate(e.monday, e.tag);
+    const tag = d ? isoDay(d) : "";
+    if (!tag) continue;
+    if (hat(welt, "unterkuenfte")) {
+      for (const u of welt.unterkuenfte || []) {
+        for (const b of belegungAm(u, tag)) {
+          if (!gleicherName(b && b.name, e.name)) continue;
+          eintraege.push(eintrag("Untergebracht", {
+            namen: [txt(e.name), txt(u && (u.name || u.titel || u.id))].filter(Boolean),
+            ziel: { view: "unterkunft", anker: "unterkunft.haeuser" },
+          }));
+        }
+      }
+    }
+    if (hat(welt, "fahrten")) {
+      const f = maFahrtAm(welt.fahrten, e.name, tag);
+      if (f) {
+        eintraege.push(eintrag("Fahrt an diesem Tag", {
+          namen: [txt(e.name), txt(f.rolle)].filter(Boolean),
+          ziel: { view: "fahrgemeinschaft", anker: "fahrgemeinschaft.fahrten" },
+        }));
+      }
+    }
+  }
+  return gruppe("Unterkunft & Fahrt", "zwilling", eintraege);
+}
+
+// ------------------------------------------------------------
 //  LES GROUPES ENCORE À BRANCHER (§2.4), NOMMÉS UN PAR UN.
 //
 //  Ils rendent `gelesen: false` avec `nicht_angeschlossen` — PAS
@@ -649,7 +727,6 @@ function unterweisungenDerPerson(welt, name) {
 // ------------------------------------------------------------
 const NOCH_NICHT = Object.freeze({
   person: [
-    ["Fahrgemeinschaft", "zwilling"],
     ["Lektionen", "erfahrung"],
   ],
   baustelle: [
@@ -660,7 +737,6 @@ const NOCH_NICHT = Object.freeze({
   ],
   schicht: [
     ["Material", "zwilling"],
-    ["Unterkunft & Fahrt", "zwilling"],
   ],
 });
 
@@ -696,6 +772,7 @@ export function verbundenFuer(objekt, welt, { profil = null } = {}) {
       fahrzeugDerPerson(welt, name),
       antraegeDerPerson(welt, name),
       unterweisungenDerPerson(welt, name),
+      fahrgemeinschaftDerPerson(welt, name),
       aufgabenZu(welt, profil, (e) => betrifftPerson(e, name)),
       ...nochNicht("person"),
     ] };
@@ -721,6 +798,7 @@ export function verbundenFuer(objekt, welt, { profil = null } = {}) {
       ruhezeitDerSchicht(welt, sid),
       lnDerSchicht(welt, sid),
       istZeitenVon(welt, (teile) => txt(teile.sid) === txt(sid)),
+      unterkunftUndFahrtDerSchicht(welt, sid),
       aufgabenZu(welt, profil, (e) => betrifftSchicht(e, { sid })),
       ...nochNicht("schicht"),
     ] };

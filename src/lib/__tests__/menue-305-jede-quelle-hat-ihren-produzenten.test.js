@@ -128,14 +128,28 @@ const QUELLEN = {
     dette: dette(F1, "non assignée par l'ordre : aucun producteur nulle part") },
   nachweisLaeuftAb: { produzent: ["../vorschauAblauf.js", "vorschauQuelle"], menue: null,
     dette: dette(F1, "non assignée par l'ordre : producteur pur existant (cockpit GF), ligne du menu à poser") },
+
+  // · 07.10.2026 · clause 385, SMART v2 lot J partie 1 : la Vorschau du
+  //   Fuhrpark, du Material et du Lohn. Producteurs purs livrés ; la fenêtre
+  //   qui coordonne branche les sources dans `menueWelt`. ·
+  fahrzeugTuevLaeuftAb: { produzent: ["../vorschau/fuhrpark.js", "fahrzeugTuevQuelle"], menue: null,
+    dette: dette(F1, "producteur livré (clause 385) ; la source se branche dans menueWelt par la fenêtre qui coordonne") },
+  fuehrerscheinLaeuftAb: { produzent: ["../vorschau/fuhrpark.js", "fuehrerscheinQuelle"], menue: null,
+    dette: dette(F1, "producteur livré (clause 385) ; la source se branche dans menueWelt par la fenêtre qui coordonne") },
+  materialRueckgabeUeberfaellig: { produzent: ["../vorschau/material.js", "materialRueckgabeQuelle"], menue: null,
+    dette: dette(F1, "producteur livré (clause 385) ; la source se branche dans menueWelt par la fenêtre qui coordonne") },
+  monatNichtAbschliessbar: { produzent: ["../vorschau/lohn.js", "monatAbschlussQuelle"], menue: null,
+    dette: dette(F1, "producteur livré (clause 385) ; la source se branche dans menueWelt par la fenêtre qui coordonne") },
 };
 
 /** LA LISTE ENTIÈRE DES DETTES, écrite en clair. Elle se tient à jour dans
  *  les deux sens : une dette réglée retire sa ligne ici ET dans la table. */
 const DETTEN = [
   "abwesenheitOffen", "belegeFehlen", "berichtKritisch", "dokumentAuffaelligkeiten", "einweisungFehlt",
+  "fahrzeugTuevLaeuftAb", "fuehrerscheinLaeuftAb",
   "kontrolleOffen", "kraftstoffOffen", "lnFehlt", "lohnAbrechnungUngesehen",
-  "maNichtPlanbar", "nachweisLaeuftAb", "pflichtVorEinsatz", "schichtUnbestaetigt",
+  "maNichtPlanbar", "materialRueckgabeUeberfaellig", "monatNichtAbschliessbar",
+  "nachweisLaeuftAb", "pflichtVorEinsatz", "schichtUnbestaetigt",
   "todosBlockiert", "todosUeberfaellig", "unterkunftFehlt",
 ];
 
