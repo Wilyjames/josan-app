@@ -8151,3 +8151,24 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    blanc (dispo-trockenlauf, dispo-unklar) ne laisse rien d'inconnu sur les
    KW 41 et 42, et l'import depuis l'écran produit les mêmes Kästen que le
    remplacement de la clause 433.]
+
+« quand on agrandit ce n espas harmonieux... » (07.10.2026, Wilfrid, CEO, au soir, avec une capture du menu de gauche au cran 140 %)
+
+[→ (441) AU CRAN 140 % LE MENU DE GAUCHE PERD SA TENUE, ET LA LARGEUR DU MENU
+   SUIT DESORMAIS L'ECHELLE DE LA POLICE. Reçu le 07.10.2026, en rappel de la
+   clause 403 (« et mme lorsquon augmente la taille de la police tout doit
+   etre harmonieux »). Mesure du même soir, au cran 140 : le menu tient
+   320 px et son contenu en demande 327, le bouton de la clé dépasse de 7 px,
+   et cinq libellés sont coupés, dont « Abweichungen & Maßnahmen » à qui il
+   manque 81 px. La cause n'était pas dans les libellés : la colonne du menu
+   était écrite en pixels (236 px au bureau, 200 px sous 1020 px, 320 px pour
+   le tiroir) pendant que tout ce qu'elle contient suit « --fs-* ». Ces trois
+   largeurs passent maintenant par la même porte que la police. Les libellés,
+   eux, ne changent pas de règle : la clause du 18.07 (« les noms ne doivent
+   pas déborder ou avoir d'Umbruch ») tient, une ligne et une ellipse, et
+   c'est le contenant qui suit. Mesuré après : de 140 % à 200 %, zéro coupure
+   et zéro débordement, au tiroir comme à la colonne du bureau. Reste nommé,
+   non corrigé : aux crans 100, 110 et 125 l'en-tête de groupe « UNTERKUNFT &
+   FAHRTEN » reste coupé, et « Nach Nutzung ordnen » aux crans 100 et 110 ;
+   ces coupures sont antérieures et les réparer demande d'élargir la colonne
+   au cran 100, donc de toucher un dessin approuvé, ce qui revient à Wilfrid.]
