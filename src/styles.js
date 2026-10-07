@@ -18451,4 +18451,23 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 .k2-mini[data-anker="kasten.zeile-loeschen"]{width:auto;padding:0 10px;font-size:var(--t-klein);font-weight:var(--fw-text);white-space:nowrap}
 /* ---- fin WORTLAUT 435 ---- */
 
+/* ============================================================
+   WORTLAUT 437 . 07.10.2026 - LE PLANUNGSASSISTENT A UNE HAUTEUR NORMALE.
+   « le plannungsassistant ne doit pas etre long en fonction des données.il
+   doit avoir une taille normal..pour resoudre le probleme on peut
+   scroller...faut pas que les infos le rende extrement long ».
+   Mesure a 1280 x 900 avant ce bloc : le panneau rendait 859 px, dont 769
+   pour son corps, sur la semaine de demo. Le corps (.pa2-koerper : la phrase,
+   les onglets, la liste Zu tun, les propositions) recoit une hauteur
+   maximale et defile a l interieur ; l en-tete (.pa2-kopf) reste au-dessus,
+   hors du defilement. Le tiroir du telephone garde sa propre hauteur.
+   ============================================================ */
+@media (min-width:621px){
+ .pa2-koerper{max-height:min(56vh,560px);overflow-y:auto;overscroll-behavior:contain;
+  padding-right:var(--sp-1);scrollbar-gutter:stable}
+}
+/* Sous 621 px, le corps est le TIROIR (.pa2-koerper.pa2-auf, 86vh, defile
+   deja) : la regle du bureau ne le touche pas. */
+/* ---- fin WORTLAUT 437 ---- */
+
 `;
