@@ -17502,7 +17502,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 }
 .vb-zeile:first-child { border-top: 0; }
 
-.vb-text { flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; }
+.vb-text { flex: 1 1 auto; min-width: min(100%, 18ch); overflow-wrap: break-word; }
 .vb-zahl { font-variant-numeric: tabular-nums; font-weight: 700; flex: 0 0 auto; }
 .vb-namen { flex: 1 1 100%; font-size: var(--fs-sm); color: var(--muted); overflow-wrap: break-word; }
 

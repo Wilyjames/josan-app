@@ -167,9 +167,6 @@ export async function attendreHttp(url, essais = 40, proTryMs = 2000) {
  *  serveur répondait, ailleurs. */
 export async function serveurLocal(repo, base) {
   if (await attendreHttp(base, 2)) return null;
-  if (!existsSync(join(repo, "dist", "index.html"))) {
-    throw new Error("dist/ absent. Lancer d'abord: npm run build");
-  }
   let port = "4173";
   try { port = new URL(base).port || (new URL(base).protocol === "https:" ? "443" : "80"); }
   catch { throw new Error(`Adresse locale illisible : ${base}`); }
@@ -184,6 +181,11 @@ export async function serveurLocal(repo, base) {
   // AVANT de lancer vite, en nommant la vraie cause.
   const hafen = hafenErlaubt(port);
   if (!hafen.ok) throw new Error(`Port refuse pour ${base} : ${hafen.grund}`);
+  // 07.10.2026 — le build se demande APRÈS le port : un port interdit ne
+  // servira jamais, build ou pas, et c'est la cause à nommer en premier.
+  if (!existsSync(join(repo, "dist", "index.html"))) {
+    throw new Error("dist/ absent. Lancer d'abord: npm run build");
+  }
   const vite = viteBin();
   const s = spawn(process.execPath, [vite, "preview", "--port", port, "--strictPort"], {
     cwd: repo, stdio: "ignore",

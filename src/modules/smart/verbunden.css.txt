@@ -20,7 +20,7 @@
 
 .vb-stand {
   display: flex; align-items: baseline; gap: 6px;
-  font-size: 12px; color: var(--muted);
+  font-size:var(--fs-sm); color: var(--muted);
   padding: 2px 2px 6px;
 }
 .vb-stand-zahl { font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
@@ -49,7 +49,7 @@
 /* La dimension qui a produit le groupe (§2.5) : un jeton, pas une phrase. */
 .vb-dim {
   flex: 0 0 auto;
-  font-size: 10px; letter-spacing: .04em; text-transform: uppercase;
+  font-size:var(--fs-xxs); letter-spacing: .04em; text-transform: uppercase;
   color: var(--muted);
   border: 1px solid var(--line); border-radius: 999px;
   padding: 2px 8px;
@@ -64,7 +64,7 @@
 /* « nicht gelesen » : un aveu, pas une alarme. Il se distingue sans crier. */
 .vb-ungelesen {
   flex: 0 0 auto;
-  font-size: 11px; font-style: italic; color: var(--muted);
+  font-size:var(--fs-xs); font-style: italic; color: var(--muted);
 }
 
 .vb-liste { list-style: none; margin: 0; padding: 0 12px 10px; }
@@ -77,23 +77,23 @@
 }
 .vb-zeile:first-child { border-top: 0; }
 
-.vb-text { flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; }
+.vb-text { flex: 1 1 auto; min-width: min(100%, 18ch); overflow-wrap: break-word; }
 .vb-zahl { font-variant-numeric: tabular-nums; font-weight: 700; flex: 0 0 auto; }
-.vb-namen { flex: 1 1 100%; font-size: 12px; color: var(--muted); overflow-wrap: break-word; }
+.vb-namen { flex: 1 1 100%; font-size:var(--fs-sm); color: var(--muted); overflow-wrap: break-word; }
 
 .vb-geh {
   flex: 0 0 auto; min-height: 32px;
   padding: 4px 10px;
   border: 1px solid var(--line); border-radius: 8px;
   background: var(--card); color: var(--text);
-  font: inherit; font-size: 12px; cursor: pointer;
+  font: inherit; font-size:var(--fs-sm); cursor: pointer;
 }
 .vb-geh:hover { background: var(--line-soft); }
 
 /* Mesuré et vide d'un côté, non lu de l'autre : deux phrases, deux tons. */
 .vb-leer, .vb-grund {
   padding: 8px 12px 12px;
-  font-size: 12px; color: var(--muted);
+  font-size:var(--fs-sm); color: var(--muted);
 }
 .vb-grund { font-style: italic; }
 

@@ -249,12 +249,18 @@ describe("⑥ la liste vide et la recherche vide ne disent PAS la même chose", 
   });
 
   it("le filtre de fonction ne propose que les fonctions que CETTE maison emploie", () => {
-    const html = rendre();
+    // 07.10.2026 · clause 393 : le CHOIX À LA MAIN offre, lui, tout le
+    // catalogue (on classe aussi dans une fonction que personne n'exerce
+    // encore). La loi de ce test vaut pour le FILTRE : on le lit seul.
+    const page = rendre();
+    const a = page.indexOf('data-testid="fnl-funktion"');
+    const html = page.slice(a, page.indexOf("</select>", a));
     expect(html).toContain("Alle Funktionen");
     expect(html).toContain("100 SI · Sicherungsposten");
     expect(html).toContain("150 SA · Sakra");
-    // « 400 ATWS » n'est employée par personne ici : elle n'encombre pas le choix
+    // « 400 ATWS » n'est employée par personne ici : elle n'encombre pas le filtre
     expect(html).not.toContain("400 ATWS");
+    expect(page, "TÉMOIN : le choix à la main, lui, l'offre").toContain("400 ATWS");
   });
 });
 
@@ -456,5 +462,49 @@ describe("⑨ la forme, mesurée dans la feuille construite (clause 228)", () =>
     expect(andere).toMatch(/^#[0-9A-Fa-f]{3,8}$/);
     expect(keine, "les deux raisons se ressemblent : un seul geste pour deux problèmes")
       .not.toBe(andere);
+  });
+});
+
+// ============================================================
+//  07.10.2026 · CLAUSE 393 — LE CHOIX À LA MAIN (⑤ de l'en-tête).
+//  Mesuré : la seule action était « Übernehmen » sur une proposition, et une
+//  proposition naît d'un Schein, d'une Schicht ou d'une Dispo. Dans l'app
+//  réelle, un nom sans trace restait sans aucun bouton. TÉMOIN : « West
+//  Dorin » n'a ni Schein, ni Schicht, ni Dispo — il n'a aucune proposition,
+//  et c'est lui qui doit pouvoir être classé.
+// ============================================================
+describe("W7 · clause 393 — classer à la main celui dont le système ne sait rien", () => {
+  it("TÉMOIN : West Dorin n'a aucune proposition, mais il a le choix du catalogue", () => {
+    const l = funktionslisteBauen({ sd: SD, wochen: WOCHEN, qualis: QUALIS, heute: HEUTE, maFunktionen: null });
+    const dorin = l.zeilen.find((z) => z.maId === "MA-4");
+    expect(dorin.vorgeschlagen).toEqual([]);
+    const h = rendre();
+    expect(h).toContain('data-testid="fnl-wahl-MA-4"');
+    expect(h).toContain('data-testid="fnl-zuordnen-MA-4"');
+    expect(h).toContain("Zuerst eine Funktion wählen.");
+  });
+  it("le catalogue offert ne repropose pas ce que la personne porte déjà", async () => {
+    const h = rendre();
+    const alma = h.slice(h.indexOf('data-testid="fnl-wahl-MA-1"'), h.indexOf("</select>", h.indexOf('data-testid="fnl-wahl-MA-1"')));
+    expect(alma).not.toMatch(/value="150 SA"/);
+    expect(alma).toMatch(/value="100 SI"/);
+  });
+  it("sans droit, le choix est fermé et dit pourquoi", () => {
+    const h = rendre({ darfSchreiben: false });
+    const i = h.indexOf('data-testid="fnl-zuordnen-MA-4"');
+    const knopf = h.slice(h.lastIndexOf("<button", i), h.indexOf(">", i));
+    expect(knopf).toContain("disabled");
+    expect(knopf).toContain("Berechtigung");
+  });
+  it("chaque fonction du catalogue passe la porte (normCodes ne l'efface pas)", async () => {
+    const { normCodes } = await import("../../../lib/funktionsliste.js");
+    const { FUNKTIONEN } = await import("../../../lib/funktionen.js");
+    expect(FUNKTIONEN.length).toBeGreaterThan(5);
+    expect(normCodes(FUNKTIONEN).length).toBe(FUNKTIONEN.length);
+  });
+  it("les phrases neuves ont leurs cinq langues", () => {
+    for (const de of ["Von Hand zuordnen", "Funktion wählen", "Zuerst eine Funktion wählen.",
+      "Eine Funktion aus dem Katalog wählen", "Von Hand zugeordnet"])
+      for (const l of LANGS5) expect(deklariert(l, de), `${l} : ${de}`).toBeTruthy();
   });
 });

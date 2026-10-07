@@ -461,6 +461,12 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       "koordination/KoordinationWaechter",
       "kraftstoff/DateiLink",              // `if (!dateiId) return null`
       "kraftstoff/KraftstoffWaechter",
+      // 07.10.2026 · clause 385 — le bloc d'une chaîne à tâches ne sait QUELLE
+      // chaîne poser que par son hôte (`code`). Sans elle, un bouton nommé
+      // « kette.undefined » serait un geste qui ne mène nulle part. Il PEINT dès
+      // qu'on lui passe un code ; son banc de livraison le mesure ainsi
+      // (modules/ketten/__tests__/smart-j3-die-drei-hosts).
+      "ketten/AufgabenKetteBlock",
       "ln/LnPruefPanel",                   // liste vide
       // 30.09.2026 · Wortlaut 263 ② — `if (!dokument || !gabarit) return null`.
       // L'écran de correction du Leistungsnachweis-Manager se monte DANS
@@ -481,6 +487,17 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // meuble qui ne mène nulle part. Elle peint dès qu'on lui passe `nav` ;
       // son banc de livraison la mesure ainsi (p3.coque, section 8).
       "schale/Mobbar",
+      // 07.10.2026 · SMART v2 — les écrans de Josan ne peignent pas sans leur
+      // objet : la bande sans `beifahrer` (la file pas lue par la coque), le
+      // bouton sans porte `onOeffnen`, la Lage sans `lage`, la provenance sans
+      // `herkunft`. Une bande, un bouton ou une Lage vides seraient des meubles
+      // sans contenu. Ils PEIGNENT avec ce que la coque leur donne, nourris par
+      // les vrais producteurs : modules/smart/__tests__/smart-schirme-gemalt
+      // (bande, bouton, Lage) et lib/smart/__tests__/smart-i-herkunft.
+      "smart/Herkunft",
+      "smart/JosanBand",
+      "smart/JosanKnopf",
+      "smart/Lage",
       // 01.10.2026 · Wortlaut 322 : le veilleur de l'Unterkunft. Il tourne en
       // arrière-plan, inscrit des candidats et sonne ; il ne peint rien, comme
       // les trois autres veilleurs de cette liste.
