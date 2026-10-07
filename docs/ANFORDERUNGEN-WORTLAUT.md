@@ -7960,10 +7960,15 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
 « c est beau mais ca peut etre bien plus chic rafinnee ,professionnel et beau » (07.10.2026, Wilfrid, CEO), dit sur les clichés de la grille raffinée construite (branche wp-399-402, 55672be0 ; 1333 et 375 px, clair et sombre).
 
 [→ (420) LE WOCHENPLAN MONTE ENCORE D'UN CRAN : PLUS CHIC, PLUS RAFFINÉ, PLUS
-   PROFESSIONNEL. Lu sur les clichés : des émojis là où il faut des icônes
-   fines, des contrôles qui pèsent (densité en pastilles dorées, bouton rouge
-   plein « Schichten unvollständig »), des sigles sur des pavés, trop de
-   cadres. La finition passe aux icônes au trait, aux contrôles discrets, aux
-   filets fins, à une hiérarchie typographique tenue ; clichés montrés avant
-   la pose.]
+   PROFESSIONNEL. Lu sur les clichés : des contrôles qui pèsent (densité en
+   pastilles dorées, bouton rouge plein « Schichten unvollständig »), des
+   sigles sur des pavés, trop de cadres. La finition passe aux contrôles
+   discrets, aux filets fins, à une hiérarchie typographique tenue ; les
+   émojis restent (clause 421) ; clichés montrés avant la pose.]
+
+« non les emojis sont bien j aime » (07.10.2026, Wilfrid, CEO), réponse à la lecture de la clause 420 qui voulait remplacer 🧰 🚗 ⚠ par des icônes au trait.
+
+[→ (421) LES ÉMOJIS DU WOCHENPLAN RESTENT. 🧰 matériel, 🚗 véhicule, ⚠
+   avertissement gardent leur place dans les cartes ; la finition de la
+   clause 420 porte sur tout le reste.]
 
