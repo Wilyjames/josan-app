@@ -644,6 +644,8 @@ const NkRegister=faul(()=>import("../modules/audit/components/NkRegister.jsx"));
 const MaAbweichungMelden=faul(()=>import("../modules/audit/components/MaAbweichungMelden.jsx"));
 // 01.10.2026 · QM3 (fenêtre 5) — l Écran d accueil du Qualitätsmanager.
 const QmUebersicht=faul(()=>import("../modules/audit/components/QmUebersicht.jsx"));
+// 08.10.2026 · clause 396 (lot Q6) — l Audit-Mappe : preparer un audit de la DB.
+const AuditMappe=faul(()=>import("../modules/audit/components/AuditMappe.jsx"));
 const AssistentFrage=faul(()=>import("../modules/assistent/components/AssistentFrage.jsx"));
 const PlanungsPanel=faul(()=>import("../modules/einsatzsteuerung/components/PlanungsPanel.jsx"));
 const TodoEcke=faul(()=>import("../modules/todo/components/TodoEcke.jsx"));
@@ -3306,7 +3308,8 @@ const NAVG=[
  // 01.10.2026 · QM3 — l Übersicht EN TÊTE du groupe : c est l écran que le
  // profil ouvre (DROLE_START.qm), et un menu qui ne porte pas son écran
  // d accueil laisse une vue sans porte de retour.
- ["QUALITÄT",[["qmcockpit","QM-Übersicht",I.grid],["abweichungen","Abweichungen & Maßnahmen",I.alert]]],
+ // 08.10.2026 · clause 396 (lot Q6) — l Audit-Mappe, en fin de groupe.
+ ["QUALITÄT",[["qmcockpit","QM-Übersicht",I.grid],["abweichungen","Abweichungen & Maßnahmen",I.alert],["auditmappe","Audit-Mappe",I.check]]],
  ["PROTOKOLL",[["dokumentation","Dokumentation",I.doc],["verlauf","Verlauf (wer hat was getan)",I.doc]]],
  ["SYSTEM",[["diagnose","System-Health",I.alert]]],
  ["TEAM",[["konto","Mein Konto",I.user],["showroom","Showroom",I.chat]]]];
@@ -5208,6 +5211,9 @@ function Dispo(props){
             menu, à un clic, et elle dit où il en est. SANS CETTE LIGNE, le
             menu portait une entrée que la coque ne rendait pas. */}
         {view==="qmcockpit"&&<div data-anker="qmcockpit.tor"><QmUebersicht welt={menueWelt} profil={drole} onGehZu={(v)=>go(v)}/></div>}
+        {/* 08.10.2026 · clause 396 (lot Q6) — l Audit-Mappe, son hôte. */}
+        {view==="auditmappe"&&<div data-anker="auditmappe.tor"><AuditMappe drole={drole}
+          schreibRechte={(data.stammdaten&&data.stammdaten.schreibrechte)||null} onGehZu={(v)=>go(v)}/></div>}
         {/* n°105 : la Disposition se fait DIRECTEMENT dans l'app — créer une
             semaine est le chemin premier, l'Excel une simple option. */}
         {!data.weeks.length&&istAdmin(drole)&&<div className="import-banner no-print">

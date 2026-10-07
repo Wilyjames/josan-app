@@ -18470,4 +18470,111 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    deja) : la regle du bureau ne le touche pas. */
 /* ---- fin WORTLAUT 437 ---- */
 
+/* ============================================================
+   CLAUSE 396 . 08.10.2026 - L AUDIT-MAPPE (lot Q6, avec Q7 branche).
+   « il doi avoir tout les outils necessaires pour preparer un audit de la
+   DB ». Quatre pas numerotes, une carte par chantier qui s ouvre sur ses
+   treize maillons et sa Gleissicherung. Trois etats, trois pastilles, et
+   celle d un inconnu (trait pointille) ne ressemble ni a un manque (rouge)
+   ni a un fait present (vert). Au telephone : une colonne, cibles de 44 px,
+   aucun defilement horizontal. Jetons seulement, aucune couleur en dur.
+   ============================================================ */
+.amp{display:flex;flex-direction:column;gap:var(--sp-3);max-width:1080px;margin:0 auto;
+ color:var(--tinte);padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
+.amp-kopf{display:flex;align-items:flex-end;gap:var(--sp-3);flex-wrap:wrap;
+ padding-bottom:var(--sp-2);border-bottom:1px solid var(--linie)}
+.amp-h3{margin:0;flex:1 1 240px;font-size:var(--t-titel)}
+.amp-h4{margin:0;display:flex;align-items:center;gap:var(--sp-2);font-size:var(--t-kopf);font-weight:var(--fw-stark)}
+.amp-n{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;
+ border-radius:var(--r-voll);background:var(--st-neutral-fl);font-size:var(--t-mikro);font-weight:var(--fw-zahl)}
+.amp-info{display:inline-block;margin-left:var(--sp-2);font-size:var(--t-klein);
+ font-weight:var(--fw-text);color:var(--tx-muted);cursor:help}
+.amp-info:focus-visible{outline:2px solid var(--fokus);outline-offset:2px;border-radius:var(--r-voll)}
+.amp-version{font-size:var(--t-klein);color:var(--tx-muted)}
+.amp-teil{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-3);
+ border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-1)}
+.amp-satz{margin:0;font-size:var(--t-klein);max-width:var(--lese);overflow-wrap:break-word}
+.amp-graine{color:var(--tx-muted)}
+.amp-leer{margin:0;font-size:var(--t-klein);color:var(--tx-muted)}
+.amp-warn{margin:0;padding:var(--sp-2);border-left:3px solid var(--st-warn);border-radius:var(--r-s);
+ background:var(--st-warn-fl);font-size:var(--t-klein);overflow-wrap:break-word}
+.amp-stumm{margin:0;display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;padding:var(--sp-2);
+ border:1px dashed var(--linie);border-radius:var(--r-s);background:var(--flaeche-tief);
+ font-size:var(--t-klein);color:var(--tx-muted)}
+.amp-stumm em{font-style:normal}
+.amp-anlegen,.amp-zeile,.amp-gesten{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;min-width:0}
+.amp-felder{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,180px),1fr));
+ gap:var(--sp-2);align-items:end}
+.amp-feld{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0;font-size:var(--t-klein);color:var(--tx-muted)}
+.amp-inp{min-height:var(--tap);min-width:0;max-width:100%;padding:0 var(--sp-2);border:1px solid var(--linie);
+ border-radius:var(--r-s);background:var(--flaeche);color:var(--tinte);font-family:inherit;font-size:var(--t-klein)}
+.amp-inp:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+/* Un champ qui pousse dans une rangee a bouton garde un PLANCHER : il ne
+   s ecrase pas sous le bouton (balayage des rangees flex, Wortlaut 308). */
+.amp-zeile .amp-inp{flex:1 1 120px;min-width:min(100%,10ch)}
+.amp-anlegen .amp-inp{flex:1 1 220px;min-width:min(100%,14ch)}
+.amp-btn{min-height:var(--tap);padding:0 var(--sp-3);border-radius:var(--r-s);border:1px solid var(--linie);
+ background:var(--flaeche);color:var(--tinte);font-family:inherit;font-size:var(--t-klein);font-weight:var(--fw-text)}
+.amp-btn:hover{border-color:var(--akzent)}
+.amp-btn:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.amp-btn:disabled{opacity:.55;cursor:not-allowed}
+.amp-btn-stark{border-color:var(--akzent);font-weight:var(--fw-stark)}
+
+/* -- LES TROIS ETATS. -- */
+.amp-z{display:inline-block;min-width:2ch;padding:1px var(--sp-2);text-align:center;border-radius:var(--r-voll);
+ background:var(--st-neutral-fl);color:var(--tinte);font-size:var(--t-mikro);font-weight:var(--fw-zahl)}
+.amp-z-da{background:var(--st-ok-fl);color:var(--st-ok)}
+.amp-z-fehlt{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
+.amp-z-stumm{background:none;border:1px dashed var(--linie);color:var(--tx-muted);font-weight:var(--fw-text)}
+.amp-summe{display:inline-flex;align-items:center;gap:var(--sp-1);flex-wrap:wrap}
+.amp-summe-gross{gap:var(--sp-2);font-size:var(--t-klein);color:var(--tx-muted)}
+.amp-stand{display:inline-block;padding:1px var(--sp-2);border-radius:var(--r-voll);font-size:var(--t-mikro);
+ white-space:nowrap;border:1px solid transparent}
+.amp-stand-vorhanden{background:var(--st-ok-fl);color:var(--st-ok)}
+.amp-stand-fehlt{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
+.amp-stand-nicht_gemessen{background:none;border:1px dashed var(--linie);color:var(--tx-muted)}
+.amp-herkunft{font-size:var(--t-mikro);color:var(--tx-muted)}
+
+/* -- UNE CARTE PAR CHANTIER. -- */
+.amp-baustellen,.amp-glieder,.amp-liste,.amp-posten{list-style:none;margin:0;padding:0;
+ display:flex;flex-direction:column;gap:var(--sp-2)}
+.amp-bs{border:1px solid var(--linie-weich);border-radius:var(--r-s);background:var(--flaeche-tief);min-width:0}
+.amp-bs-kopf{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;width:100%;min-height:var(--tap);
+ padding:var(--sp-2);border:0;background:none;color:var(--tinte);font-family:inherit;text-align:left;cursor:pointer}
+.amp-bs-kopf:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.amp-bs-t{flex:1 1 min(100%,18ch);min-width:0;font-size:var(--t-text);overflow-wrap:break-word}
+.amp-bs-inhalt{display:flex;flex-direction:column;gap:var(--sp-3);padding:0 var(--sp-2) var(--sp-2)}
+.amp-glied{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;min-width:0;padding:var(--sp-1) 0;
+ border-bottom:1px solid var(--linie-weich);font-size:var(--t-klein)}
+.amp-glied-t{flex:1 1 min(100%,22ch);min-width:min(100%,14ch);overflow-wrap:break-word}
+.amp-inp-klein{min-height:32px}
+.amp-luecke{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;min-width:0;padding:var(--sp-2);
+ border-left:3px solid var(--linie);border-radius:var(--r-s);background:var(--flaeche-tief);font-size:var(--t-klein)}
+.amp-luecke-fehlt{border-left-color:var(--st-gefahr)}
+
+/* -- LA GLEISSICHERUNG (Q7). -- */
+.amp-gleis{display:flex;flex-direction:column;gap:var(--sp-2);padding-top:var(--sp-2);border-top:1px solid var(--linie)}
+.amp-gleis-t{font-size:var(--t-klein);font-weight:var(--fw-stark);letter-spacing:.4px;text-transform:uppercase;color:var(--tx-muted)}
+.amp-posten-z{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,150px),1fr));gap:var(--sp-2);
+ align-items:end;padding:var(--sp-2);border:1px solid var(--linie-weich);border-radius:var(--r-s);background:var(--flaeche)}
+.amp-urteil{display:flex;flex-direction:column;gap:2px;font-size:var(--t-mikro);color:var(--tx-muted)}
+.amp-urteil [data-stand=abgelaufen],.amp-urteil [data-stand=papier]{color:var(--st-gefahr)}
+.amp-urteil [data-stand=ja],.amp-urteil [data-stand=elba]{color:var(--st-ok)}
+.amp-versionen summary,.amp-rueckzug summary{min-height:var(--tap);display:flex;align-items:center;cursor:pointer;font-size:var(--t-klein)}
+.amp-rueckzug summary{color:var(--tx-muted)}
+div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+
+@media (min-width:621px){
+ .amp-inp-klein{min-height:32px}
+}
+@media (max-width:620px){
+ .amp-inp-klein{min-height:var(--tap)}
+}
+@media (max-width:430px){
+ .amp-felder,.amp-posten-z{grid-template-columns:1fr}
+ .amp-anlegen .amp-inp{flex:1 1 100%}
+ .amp-glied{align-items:flex-start}
+}
+/* ---- fin CLAUSE 396 ---- */
+
 `;
