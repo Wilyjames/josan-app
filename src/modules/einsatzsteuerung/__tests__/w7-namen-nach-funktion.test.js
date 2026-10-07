@@ -47,8 +47,8 @@ const SD = {
     { id: "MA-3", name: "Alman Carla" },
     // La PAIRE écrite dans une seule case, sous ses deux formes : le code de
     // combinaison de la maison, et la barre oblique de la Dispo.
-    { id: "MA-4", name: "Almo Dorin", funktionen: ["302 SAS/BE"] },
-    { id: "MA-5", name: "Almut Edda", funktionen: ["300 SAS / 250 BE"] },
+    { id: "MA-4", name: "Almo Dorin", funktionen: ["302 SAS/BAE"] },
+    { id: "MA-5", name: "Almut Edda", funktionen: ["300 SAS / 250 BAE"] },
   ],
 };
 
@@ -102,12 +102,12 @@ describe("① la marque, et ses deux silences (Wortlaut 259)", () => {
 
 // ============================================================
 describe("② la fonction COMBINÉE compte pour ses deux moitiés", () => {
-  it("« 302 SAS/BE » est bien la paire que la maison écrit", () => {
-    expect(funktionenTeilen("302 SAS/BE")).toEqual({ funktion: "300 SAS", zweitfunktion: "250 BE" });
+  it("« 302 SAS/BAE » est bien la paire que la maison écrit", () => {
+    expect(funktionenTeilen("302 SAS/BAE")).toEqual({ funktion: "300 SAS", zweitfunktion: "250 BAE" });
   });
 
   it("l'homme enregistré par sa paire est qualifié pour CHACUNE de ses deux fonctions", () => {
-    for (const funktion of ["300 SAS", "250 BE"]) {
+    for (const funktion of ["300 SAS", "250 BAE"]) {
       const m = fuerFunktionMarkieren(namenEintraege(SD), SD, funktion);
       expect(par(m, "Almo Dorin").passt, `code de combinaison, ${funktion}`).toBe(true);
       expect(par(m, "Almut Edda").passt, `barre oblique de la Dispo, ${funktion}`).toBe(true);
@@ -117,8 +117,8 @@ describe("② la fonction COMBINÉE compte pour ses deux moitiés", () => {
   it("sans ce dépliage, un homme enregistré par sa paire passerait pour non qualifié DEUX fois", () => {
     // La démonstration à l'envers : la comparaison naïve (code brut) échoue
     // sur les deux moitiés, et c'est le défaut que ② referme.
-    expect(["302 SAS/BE"].includes("300 SAS")).toBe(false);
-    expect(["302 SAS/BE"].includes("250 BE")).toBe(false);
+    expect(["302 SAS/BAE"].includes("300 SAS")).toBe(false);
+    expect(["302 SAS/BAE"].includes("250 BAE")).toBe(false);
   });
 });
 

@@ -91,7 +91,7 @@ function welt({ eigentum = { massnahme: "josan" }, mitSipla = true, mitSakra = t
             2: { funktion: "150 SA", gemeldet: "P-Anna Muster", abgerechnet: "", auto: "" } }
           : { 0: { funktion: "100 SI", gemeldet: "P-Anna Muster", abgerechnet: "", auto: "" } }),
         person({
-          0: { funktion: "100 SI", gemeldet: "P-Bert Beispiel", abgerechnet: "", auto: "", zweitfunktion: "250 BE" },
+          0: { funktion: "100 SI", gemeldet: "P-Bert Beispiel", abgerechnet: "", auto: "", zweitfunktion: "250 BAE" },
           1: { funktion: "100 SI", gemeldet: "P-Bert Beispiel", abgerechnet: "", auto: "" },
         }),
       ],
@@ -409,7 +409,7 @@ describe("U4 ⑦ · les annexes distinguent le PLANIFIÉ du CONFIRMÉ, et n'inve
     const p = r.entwurf.tabellen.personal;
     expect(p.length).toBe(4);            // 2 personnes × 2 jours
     expect(p[0]).toMatchObject({ name: "P-Anna Muster", funktion: "150 SA", datum: "28.09.2026" });
-    expect(p[1]).toMatchObject({ name: "P-Bert Beispiel", zweitfunktion: "250 BE" });
+    expect(p[1]).toMatchObject({ name: "P-Bert Beispiel", zweitfunktion: "250 BAE" });
     for (const z of p) expect(["geplant", "bestätigt", "durchgeführt"]).toContain(z.ebene);
   });
 

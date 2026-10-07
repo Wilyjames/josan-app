@@ -56,22 +56,35 @@ const gross = (s) => clean(s).toUpperCase().replace(/\s+/g, " ");
 //  mise en page, pas l'interdiction d'une fonction nouvelle ; l'écran le dit
 //  à celui qui ajoute, pour que personne ne le découvre sur un bulletin.
 // ============================================================
-/** Les treize lignes officielles du Nachweis. Elles ne se suppriment pas. */
+/** Les treize lignes officielles du Nachweis. Elles ne se suppriment pas.
+ *  07.10.2026, Wilfrid, mot pour mot : « BE ( Bahnerder ) doit etre BAE et
+ *  ATWS -B doit etre ATWS -BED ». Les CODES ne bougent pas (250, 400) : c'est
+ *  le code qui porte la paie, les taux et le Nachweis ; seul le sigle change.
+ *  Les anciens sigles restent lus (`ALTE_SCHREIBWEISEN`), et `normSd` réécrit
+ *  à la lecture les clés déjà enregistrées (« 250 BE » → « 250 BAE »). */
 const EINGEBAUT = Object.freeze([
   { code: "100", kuerzel: "SI",      name: "Sicherungsposten" },
   { code: "150", kuerzel: "SA",      name: "Sakra" },
   { code: "175", kuerzel: "SA W",    name: "Sakra Weiche" },
   { code: "200", kuerzel: "ARB",     name: "Arbeiter" },
   { code: "225", kuerzel: "ARB W",   name: "Arbeiter Weiche" },
-  { code: "250", kuerzel: "BE",      name: "Bahnerder" },
+  { code: "250", kuerzel: "BAE",     name: "Bahnerder" },
   { code: "275", kuerzel: "MO LF",   name: "Monteur / Lokführer" },
   { code: "300", kuerzel: "SAS",     name: "Sakra Selbstsicherung" },
   { code: "325", kuerzel: "BÜP",     name: "Bahnübergangsposten" },
   { code: "350", kuerzel: "HBÜP",    name: "Hilfs-Bahnübergangsposten" },
   { code: "375", kuerzel: "HIB",     name: "Hilfsbediener" },
-  { code: "400", kuerzel: "ATWS B",  name: "ATWS-Bediener" },
+  { code: "400", kuerzel: "ATWS BED", name: "ATWS-Bediener" },
   { code: "425", kuerzel: "WS HFE",  name: "Weichenschließer / HFE" },
 ].map((f) => Object.freeze(f)));
+
+/** Les sigles OFFICIELS d'avant un renommage, par code. La maison les lit
+ *  encore (`ALTE_SCHREIBWEISEN`) ; ceux qui cherchent un sigle dans une PHRASE
+ *  (l'assistant) les lisent aussi, parce que les gens diront « BE » longtemps. */
+export const FRUEHERE_KUERZEL = Object.freeze({
+  "250": Object.freeze(["BE"]),
+  "400": Object.freeze(["ATWS B"]),
+});
 
 /** Les codes qu'on ne peut ni renommer ni retirer depuis l'écran. */
 export const EINGEBAUTE_CODES = Object.freeze(EINGEBAUT.map((f) => f.code));
@@ -242,13 +255,16 @@ const ALTE_SCHREIBWEISEN = {
   "SA W": "175", "SAW": "175",
   "ARB": "200", "ARBEITER": "200",
   "ARB W": "225", "ARBW": "225",
-  "BE": "250", "BAHNERDER": "250",
+  // 07.10.2026 : le sigle officiel devient BAE ; « BE » reste lu, c'est
+  // l'écriture de tout ce qui a été enregistré avant.
+  "BAE": "250", "BE": "250", "BAHNERDER": "250",
   "MO LF": "275", "MOLF": "275", "MO": "275", "LF": "275",
   "SAS": "300",
   "BÜP": "325", "BUEP": "325", "BUP": "325",
   "HBÜP": "350", "HBUEP": "350", "HBUP": "350",
   "HIB": "375", "HIBA": "375",
-  "ATWS B": "400", "ATWS-BED": "400", "ATWSBED": "400", "ATWS": "400",
+  // 07.10.2026 : le sigle officiel devient ATWS BED ; « ATWS B » reste lu.
+  "ATWS BED": "400", "ATWS B": "400", "ATWS-BED": "400", "ATWSBED": "400", "ATWS-B": "400", "ATWS": "400",
   "WS HFE": "425", "HFE": "425", "WSHFE": "425",
   // Trois fonctions vivaient dans l'app sans figurer au Nachweis. Elles sont
   // rattachées à la ligne officielle la plus proche plutôt que jetées : les
@@ -328,7 +344,16 @@ export const kombiAusText = (text) => {
   if (!s) return null;
   const m = s.match(/^(\d{3})\b/);
   if (m && KOMBI_CODES.has(m[1])) return KOMBINATIONEN.find((k) => k.code === m[1]) || null;
-  return KOMBINATIONEN.find((k) => gross(k.kuerzel) === s) || null;
+  const direkt = KOMBINATIONEN.find((k) => gross(k.kuerzel) === s);
+  if (direkt) return direkt;
+  // 07.10.2026 — UN SIGLE PEUT CHANGER, UN CODE NON. « SAS/BE » écrit avant le
+  // renommage (BE → BAE) désigne toujours la paire 300/250 : on lit chaque
+  // moitié par son code, et l'ORDRE reste un fait (BE/SAS n'est pas SAS/BE).
+  const teile = s.split("/").map((x) => x.trim());
+  if (teile.length !== 2) return null;
+  const a = funktionsCode(teile[0]), b = funktionsCode(teile[1]);
+  if (!a || !b) return null;
+  return KOMBINATIONEN.find((k) => k.erste === a && k.zweite === b) || null;
 };
 
 /** LE CODE SOUS LEQUEL LA PAIE COMPTE — Wortlaut 229 (29.09.2026) : « les
@@ -426,7 +451,7 @@ export const doppelfunktionOptionen = (sd) => doppelfunktionenVon(sd).map(([a, b
 // ============================================================
 /** La seule combinaison préréglée. Wortlaut 219 : « 302 = SAS/BE ». */
 export const KOMBINATIONEN_STANDARD = Object.freeze([
-  Object.freeze({ code: "302", kuerzel: "SAS/BE", name: "Sakra Selbstsicherung / Bahnerder",
+  Object.freeze({ code: "302", kuerzel: "SAS/BAE", name: "Sakra Selbstsicherung / Bahnerder",
     erste: "300", zweite: "250", aktiv: true, gueltigAb: "" }),
 ]);
 
@@ -526,7 +551,15 @@ export function kombinationGrund(k, sd, vergeben) {
   const erste = funktionsCode(k && k.erste), zweite = funktionsCode(k && k.zweite);
   if (!erste || !zweite) return refus("unbekannt", "Beide Funktionen müssen im Funktionskatalog stehen.");
   if (erste === zweite) return refus("gleich", "Erste und zweite Funktion müssen verschieden sein.");
-  const kuerzel = clean(k && k.kuerzel) || `${funktionsKuerzel(erste)}/${funktionsKuerzel(zweite)}`;
+  // 07.10.2026 — un sigle qui n'est que l'écriture courte de ses deux codes
+  // (« SAS/BE ») suit le catalogue : il se réécrit avec les sigles du jour
+  // (« SAS/BAE »). Un libellé choisi par la maison, lui, ne se touche pas.
+  const roh = clean(k && k.kuerzel);
+  const kurz = `${funktionsKuerzel(erste)}/${funktionsKuerzel(zweite)}`;
+  const rohTeile = roh.split("/").map((x) => x.trim());
+  const nurKurzform = rohTeile.length === 2
+    && funktionsCode(rohTeile[0]) === erste && funktionsCode(rohTeile[1]) === zweite;
+  const kuerzel = !roh || nurKurzform ? kurz : roh;
   return { ok: true, grund: "", code, text: "", wert: {
     code, kuerzel, erste, zweite,
     name: clean(k && k.name) || `${funktionsName(erste)} / ${funktionsName(zweite)}`,

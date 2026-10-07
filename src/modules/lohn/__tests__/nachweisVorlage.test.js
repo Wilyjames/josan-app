@@ -26,7 +26,7 @@ const einsatz = (over = {}) => ({
 
 const n = nachweisMonat({
   monat: "2026-08", name: "Lili Muster", sd,
-  einsaetze: [einsatz(), einsatz({ tag: 1, funktion: "250 BE", net: 480 })],
+  einsaetze: [einsatz(), einsatz({ tag: 1, funktion: "250 BAE", net: 480 })],
   kategorien: [{ datum: "2026-08-12", kuerzel: "Krank", stunden: 8 }],
   azkVormonat: 10,
 });
@@ -71,7 +71,7 @@ describe("Bloc 15b — la structure du template, section par section", () => {
     expect(labels.slice(19, 21)).toEqual(["AZK Auf", "AZK Ab"]);
     // Décision Wilfrid 07.08 : FZ = la règle de la paie (125 %), une seule source.
     expect(labels.slice(21)).toEqual(["ÜZ - 25%", "NZ - 25%", "SZ - 50%", "FZ - 125%"]);
-    const be = d.lohnkosten.zeilen.find((z) => z.label === "250 - BE");
+    const be = d.lohnkosten.zeilen.find((z) => z.label === "250 - BAE");
     expect(be.total, "la ligne de code ne porte que le ZUSATZ").toBe(8);
     expect(be.menge).toBe(1);
     const azkAuf = d.lohnkosten.zeilen.find((z) => z.label === "AZK Auf");

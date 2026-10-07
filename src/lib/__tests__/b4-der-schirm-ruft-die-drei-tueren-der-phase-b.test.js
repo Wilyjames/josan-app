@@ -143,11 +143,11 @@ describe("UNITÉ · les portes rendent ce que l'écran doit montrer et écrire",
     for (const j of paquet.blocks[0].d) expect(j.length).toBe(13);
   });
 
-  it("③ le menu du Wochenplan montre « 302 SAS/BE » sans changer la valeur de la cellule", () => {
+  it("③ le menu du Wochenplan montre « 302 SAS/BAE » sans changer la valeur de la cellule", () => {
     const sd = { doppelfunktionen: [{ erste: "300", zweite: "250" }, { erste: "150", zweite: "250" }] };
     const opts = kombiOptionen(sd, new Date(2026, 8, 28));
     const paire = opts.find((o) => o.erste === "300" && o.zweite === "250");
-    expect(paire.label).toBe("302 SAS/BE");
+    expect(paire.label).toBe("302 SAS/BAE");
     expect(paire.code).toBe("302");
     // LA VALEUR NE BOUGE PAS : c'est elle que `setP` découpe en deux
     // composantes, et le code combiné n'entre JAMAIS dans une cellule.
@@ -163,10 +163,10 @@ describe("UNITÉ · les portes rendent ce que l'écran doit montrer et écrire",
   it("④ un code qui ne vaut pas encore ce jour-là ne nomme pas la Schicht", () => {
     const sd = { doppelfunktionen: [{ erste: "300", zweite: "250" }],
       kombinationen: [{ ...KOMBINATIONEN_STANDARD[0], gueltigAb: "2026-10-01" }] };
-    expect(kombiLabel("300 SAS", "250 BE", sd, new Date(2026, 8, 28))).not.toContain("302");
-    expect(kombiLabel("300 SAS", "250 BE", sd, new Date(2026, 9, 1))).toBe("302 SAS/BE");
-    // L'ORDRE EST UN FAIT : BE/SAS ne trouve pas l'entrée de SAS/BE.
-    expect(kombiLabel("250 BE", "300 SAS", sd, new Date(2026, 9, 1))).not.toContain("302");
+    expect(kombiLabel("300 SAS", "250 BAE", sd, new Date(2026, 8, 28))).not.toContain("302");
+    expect(kombiLabel("300 SAS", "250 BAE", sd, new Date(2026, 9, 1))).toBe("302 SAS/BAE");
+    // L'ORDRE EST UN FAIT : BAE/SAS ne trouve pas l'entrée de SAS/BAE.
+    expect(kombiLabel("250 BAE", "300 SAS", sd, new Date(2026, 9, 1))).not.toContain("302");
   });
 
   it("⑤ la collision porte son motif, et la fonction existante n'est jamais écrasée", () => {

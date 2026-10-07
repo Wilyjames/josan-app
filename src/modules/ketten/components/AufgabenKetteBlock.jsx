@@ -89,6 +89,9 @@ export function KettenLage({ code, lage }) {
 /** Le bloc complet. `lage` est la lecture pure de la chaîne (ou `null`). */
 export default function AufgabenKetteBlock({
   code, kontext, lage = null, drole = null, von = null, toast = null, offen: offenStart = false,
+  // L'hôte qui ouvre le bloc par SON geste le referme aussi : sans lui, le ✕
+  // ramène le bouton du bloc lui-même.
+  onSchliessen = null,
 }) {
   const [offen, setOffen] = useState(!!offenStart);
   // 07.10.2026 (audit-schirm-rendu) : sans code de chaîne CONNU, le bloc
@@ -106,7 +109,7 @@ export default function AufgabenKetteBlock({
           <KettenLage code={code} lage={lage} />
           <ErsatzKetteHost ketteCode={code} titel={t.titel} oeffnenLabel={t.oeffnen}
             kontext={kontext} drole={drole} von={von} toast={toast}
-            onSchliessen={() => setOffen(false)} />
+            onSchliessen={() => { setOffen(false); if (typeof onSchliessen === "function") onSchliessen(); }} />
         </>}
     </section>
   );

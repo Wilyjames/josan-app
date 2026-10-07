@@ -89,8 +89,13 @@ export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
     // somme était STRUCTURELLEMENT toujours 0 et la règle ⑧ morte depuis sa
     // naissance. On demande le nom SAISI (n°321/n°345, `maName`) et l'id, sans
     // perdre la forme d'un Vorschuss-like (`name`/`mitarbeiterId`).
-    const kr = kraftstoff.filter((k) => gleicherName(k.maName || k.name, r.name)
-      || (r.maId && (k.maId === r.maId || k.mitarbeiterId === r.maId)));
+    // 07.10.2026 — `null` = les retenues n'ont PAS été lues (le volet
+    // Verbunden n'a pas l'écran du Lohn) : la retenue reste inconnue
+    // (`undefined`), jamais « 0 € », et la règle ⑧ ne se prononce pas.
+    const kr = Array.isArray(kraftstoff)
+      ? kraftstoff.filter((k) => gleicherName(k.maName || k.name, r.name)
+        || (r.maId && (k.maId === r.maId || k.mitarbeiterId === r.maId)))
+      : null;
     const ma = ((sd && sd.mitarbeiter) || []).find((m) => m.id === r.maId) || {};
     const schichten = (r.rows || []).map((e) => ({
       // `isoDay` lit la date LOCALE. `toISOString()` recule d'un jour pour
@@ -161,7 +166,7 @@ export function lohnZeilenAus({ res = {}, vorschuesse = [], kraftstoff = [],
       // argent : jamais deux autorités pour un même centime).
       vorschussOffen: R2(vor.reduce((s, v) => s + vorschussRest(v,
         vorschussAbzuegeVon(v).map((z) => ({ antragId: v.id, betrag: z.betrag }))).rest, 0)),
-      kraftstoffAbzugOffen: R2(kr.reduce((s, k) => s + (+k.betrag || 0), 0)),
+      kraftstoffAbzugOffen: kr === null ? undefined : R2(kr.reduce((s, k) => s + (+k.betrag || 0), 0)),
       // BEFUND LNS-006 : le champ que la règle ④ attendait depuis toujours.
       // `abwesendTage` NOMME les journées en cause — un constat qui ne dit pas
       // son jour oblige à rechercher, et le §8.2 veut le contraire.

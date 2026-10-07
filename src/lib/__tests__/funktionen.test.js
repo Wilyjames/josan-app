@@ -31,7 +31,7 @@ describe("Le catalogue officiel", () => {
   it("chaque fonction s'écrit « code + kürzel », comme sur le papier", () => {
     expect(funktionsLabel("100")).toBe("100 SI");
     expect(funktionsLabel("150")).toBe("150 SA");
-    expect(funktionsLabel("400"), "celle-ci n'avait aucun code avant").toBe("400 ATWS B");
+    expect(funktionsLabel("400"), "celle-ci n'avait aucun code avant").toBe("400 ATWS BED");
     expect(funktionsLabel("425"), "celle-là non plus").toBe("425 WS HFE");
   });
 
@@ -47,7 +47,7 @@ describe("Le catalogue officiel", () => {
 describe("Lire une fonction, quelle que soit son écriture", () => {
   it("l'écriture officielle est reconnue", () => {
     expect(funktionsCode("150 SA")).toBe("150");
-    expect(funktionsCode("400 ATWS B")).toBe("400");
+    expect(funktionsCode("400 ATWS BED")).toBe("400");
   });
 
   it("LE PASSÉ EST RECONNU — sinon des mois de planning perdraient leur sens", () => {
@@ -83,7 +83,7 @@ describe("Lire une fonction, quelle que soit son écriture", () => {
     // Wortlaut 04.08 : « je ne veux que les fonctions avec numero de code..
     // c est ca qui remontera au lohn..pas de fonction sans code..les anciennes
     // fonctions sans code doivent etre effacées ».
-    expect(normFunktion("ATWS-BED"), "l'ancienne devient l'officielle").toBe("400 ATWS B");
+    expect(normFunktion("ATWS-BED"), "l'ancienne devient l'officielle").toBe("400 ATWS BED");
     expect(normFunktion("100 SiPO")).toBe("100 SI");
     expect(normFunktion("Chef de chantier"),
       "une chaîne sans code est effacée — rien sans code ne remonte au Lohn").toBe("");
@@ -112,8 +112,8 @@ describe("Le Funktionszusatz — la clé du calcul de paie", () => {
 
   it("le supplément se règle PAR CODE, comme le demande le cahier", () => {
     // « Bahnerder : Grundlohn + 1 € · ATWS-Bediener : Grundlohn + 2 € »
-    expect(funktionsZusatz("250 BE", zusaetze), "Bahnerder +1 €").toBe(1);
-    expect(funktionsZusatz("400 ATWS B", zusaetze), "ATWS +2 €").toBe(2);
+    expect(funktionsZusatz("250 BAE", zusaetze), "Bahnerder +1 €").toBe(1);
+    expect(funktionsZusatz("400 ATWS BED", zusaetze), "ATWS +2 €").toBe(2);
     expect(funktionsZusatz("150 SA", zusaetze), "rien de réglé pour le Sakra").toBe(0);
   });
 
@@ -124,14 +124,14 @@ describe("Le Funktionszusatz — la clé du calcul de paie", () => {
   });
 
   it("sans réglage, aucun supplément inventé", () => {
-    expect(funktionsZusatz("250 BE", {})).toBe(0);
-    expect(funktionsZusatz("250 BE")).toBe(0);
+    expect(funktionsZusatz("250 BAE", {})).toBe(0);
+    expect(funktionsZusatz("250 BAE")).toBe(0);
     expect(funktionsZusatz("999 XY", zusaetze), "fonction inconnue : zéro").toBe(0);
   });
 
   it("une valeur illisible vaut zéro, pas NaN", () => {
-    expect(funktionsZusatz("250 BE", { "250": "abc" })).toBe(0);
-    expect(funktionsZusatz("250 BE", { "250": "" })).toBe(0);
+    expect(funktionsZusatz("250 BAE", { "250": "abc" })).toBe(0);
+    expect(funktionsZusatz("250 BAE", { "250": "" })).toBe(0);
   });
 
   it("le catalogue enrichi sert l'écran de réglage", () => {
