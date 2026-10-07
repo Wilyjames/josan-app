@@ -8405,3 +8405,14 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    (zuAuftrag), et l'annulation d'un ordre de plan se câble (lot à
    programmer) ; ⑤ une porte qui refuse sans lever compte comme refus, jamais
    comme « durch » (correctif à programmer).]
+
+« Rien dans l app ne doit etre long a caise des donnés .il doit avoir un systeme de taille fixe et un systeme de scroll pour eviter les taille indefinie » (08.10.2026, Wilfrid, CEO, à 0 h 41, dans la fenêtre de coordination, avec une capture du téléphone en production : écran « Material », KW 42 · 12.10-18.10.26, une carte par matériel (FA, Erdungsgarnituren, Sh2 Scheiben, Einweisung SAS mit LN…) avec « geplant N · nicht im Lagerbestand angelegt », la liste jusqu'en bas de l'écran, barre du bas Material · Wochenplan · Mehr)
+
+[→ (457) RIEN DANS L'APP N'EST LONG À CAUSE DES DONNÉES : UN SYSTÈME DE TAILLE
+   FIXE ET UN SYSTÈME DE DÉFILEMENT ÉVITENT TOUTE TAILLE INDÉFINIE. Reçu le
+   08.10.2026, réaffirmation de la clause 442 sur capture : l'écran Material
+   (la liste des matériels de la semaine, côté Dispo comme côté Mitarbeiter)
+   entre dans l'inventaire du défilement ; chaque liste de cartes a sa borne
+   en hauteur d'écran, son en-tête fixe et son défilement intérieur, au
+   téléphone comme au bureau. Les cartes elles-mêmes s'allègent (une ligne
+   par matériel, le détail au dépli), dans le cadre des clauses 443 et 453.]
