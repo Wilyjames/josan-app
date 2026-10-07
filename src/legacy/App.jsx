@@ -206,6 +206,8 @@ import MaSearch from "../components/MaSearch.jsx";
 import { JosanBand, JosanKnopf, Lage as LageSchirm, LageMitarbeiter, KatalogSchirm, WoerterbuchSchirm, geraeteSpeicher as smartSpeicher } from "../modules/smart/index.js";
 import { beifahrerFuer, josanZahl } from "../lib/smart/beifahrer.js";
 import { kastenAnker } from "../lib/smart/beifahrerPlan.js";
+import { herkunftVon, HERKUNFT_ART } from "../lib/smart/herkunft.js";
+import Herkunft from "../modules/smart/components/Herkunft.jsx";
 import { lageFuer } from "../lib/smart/lage.js";
 import { DIMENSIONEN } from "../lib/smart/dimensionen.js";
 import { lageMitarbeiter } from "../lib/smart/lageMitarbeiter.js";
@@ -10316,6 +10318,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         <b>{tt("Optimierbar")}</b>
         <span className="fns" style={{color:o.bewertbar.length?C.green:C.slate}}>
           {o.bewertbar.length} / {o.gesamt}</span>
+        {/* SMART lot I — « Warum ? » : d'où vient ce compte. La provenance
+            LIT `o` et `rep`, les objets mêmes que ce bandeau affiche ; elle
+            ne recalcule rien, sinon l'explication démentirait le chiffre. */}
+        <Herkunft herkunft={herkunftVon(HERKUNFT_ART.OPTIMIERBAR,{optimierbar:o,reparaturen:rep})} titel="Optimierbar"/>
         {/* DEUX PUCES « Unterkunft » COTE A COTE, mesure a l'ecran : le meme
             poste manque pour DEUX raisons differentes (pas de logement
             attribue / pas de contrat). `reparaturenListe` groupe bien par
@@ -10551,11 +10557,20 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       // doit etre expressement demandee. » La garde ne l'interdit pas — elle
       // exige qu'on l'assume.
       const garde=systematikOhnePersonenurteil(zeilen,{achse:ACHSE.STUNDEN});
+      // SMART lot I — « Warum ? » du bandeau : l'écart des heures sur les
+      // Schichten MESURÉES, rendu par `achsenAbweichung` elle-même et passé
+      // tel quel. Sans mesure, la somme planifiée seule : la fonction dit
+      // alors « keine_messung », et le volet nomme le côté qui manque.
+      const gemesseneAchsen=zeilen.map(z=>z.achsen[ACHSE.STUNDEN]).filter(a=>a.vergleichbar);
+      const planIst=gemesseneAchsen.length
+        ?achsenAbweichung(gemesseneAchsen.reduce((s,a)=>s+a.plan,0),gemesseneAchsen.reduce((s,a)=>s+a.ist,0))
+        :achsenAbweichung(zeilen.reduce((s,z)=>s+(z.achsen[ACHSE.STUNDEN].plan||0),0)||null,null);
       const echte=(garde.befunde||[]).filter(b=>b.systematisch);
       return(<div className="geld-banner no-print reihe">
         <b>{`${tt("Plan")} / ${tt("Ist")}`}</b>
         <span className="fns" style={{color:gemessen?C.slate:"#B0893C"}}>
           {`${gemessen} / ${zeilen.length} ${tt("gemessen")}`}</span>
+        <Herkunft herkunft={herkunftVon(HERKUNFT_ART.PLAN_IST,{abweichung:planIst,einheit:"Minuten"})} titel="Plan / Ist"/>
         {!gemessen&&<span className="wchip amber" title={tt("Ohne Ist-Zeiten kann keine Abweichung berechnet werden")}>
           {tt("keine Ist-Zeiten erfasst")}</span>}
         {/* J'AVAIS REECRIT CETTE PHRASE A LA MAIN. `systematikText` (U8.2) la
