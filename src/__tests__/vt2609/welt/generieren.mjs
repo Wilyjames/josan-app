@@ -61,8 +61,8 @@ const ABSCHNITTE = [
 //  LES FONCTIONS — le catalogue de la maison et ses Zusätze (VT10F)
 // ------------------------------------------------------------
 const FUNKTIONEN = {
-  100: "100 SI", 150: "150 SA", 175: "175 SA W", 200: "200 ARB", 225: "225 ARB W", 250: "250 BE",
-  275: "275 MO LF", 300: "300 SAS", 325: "325 BÜP", 350: "350 HBÜP", 375: "375 HIB", 400: "400 ATWS B", 425: "425 WS HFE",
+  100: "100 SI", 150: "150 SA", 175: "175 SA W", 200: "200 ARB", 225: "225 ARB W", 250: "250 BAE",
+  275: "275 MO LF", 300: "300 SAS", 325: "325 BÜP", 350: "350 HBÜP", 375: "375 HIB", 400: "400 ATWS BED", 425: "425 WS HFE",
 };
 const ZUSATZ = { 100: 0, 150: 1.2, 175: 1.2, 200: 0, 225: 0.8, 250: 1.2, 275: 2.4, 300: 2.4, 325: 1.2, 350: 2.4, 375: 1.2, 400: 2.4, 425: 1.2 };
 /** Un code dont le taux (Grundlohn + Zusatz) reste multiple de 1,20 € : centimes ENTIERS par minute. */

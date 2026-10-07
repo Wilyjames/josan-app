@@ -163,7 +163,7 @@
       "funktionen": [
         "100 SI",
         "150 SA",
-        "250 BE",
+        "250 BAE",
         "300 SAS",
         "325 BÜP"
       ],
@@ -215,7 +215,7 @@
       "funktionen": [
         "100 SI",
         "175 SA W",
-        "250 BE",
+        "250 BAE",
         "350 HBÜP",
         "375 HIB"
       ],
@@ -265,7 +265,7 @@
         "200 ARB",
         "275 MO LF",
         "325 BÜP",
-        "400 ATWS B"
+        "400 ATWS BED"
       ],
       "grundlohn": 45.6,
       "zusaetze": {},
@@ -311,7 +311,7 @@
       "funktionen": [
         "175 SA W",
         "225 ARB W",
-        "250 BE",
+        "250 BAE",
         "300 SAS",
         "425 WS HFE"
       ],
@@ -365,7 +365,7 @@
         "150 SA",
         "275 MO LF",
         "350 HBÜP",
-        "400 ATWS B"
+        "400 ATWS BED"
       ],
       "grundlohn": 46.8,
       "zusaetze": {},
@@ -415,7 +415,7 @@
       "funktionen": [
         "200 ARB",
         "225 ARB W",
-        "250 BE",
+        "250 BAE",
         "325 BÜP",
         "375 HIB"
       ],
@@ -508,7 +508,7 @@
         "200 ARB",
         "275 MO LF",
         "325 BÜP",
-        "400 ATWS B"
+        "400 ATWS BED"
       ],
       "grundlohn": 45.6,
       "zusaetze": {},
@@ -545,7 +545,7 @@
       "funktionen": [
         "175 SA W",
         "225 ARB W",
-        "250 BE",
+        "250 BAE",
         "375 HIB",
         "425 WS HFE"
       ],
@@ -641,10 +641,10 @@
       "lohnkostenZiel": 6700,
       "funktionen": [
         "175 SA W",
-        "250 BE",
+        "250 BAE",
         "275 MO LF",
         "350 HBÜP",
-        "400 ATWS B"
+        "400 ATWS BED"
       ],
       "grundlohn": 52.8,
       "zusaetze": {},
@@ -742,7 +742,7 @@
       "funktionen": [
         "150 SA",
         "175 SA W",
-        "250 BE",
+        "250 BAE",
         "325 BÜP",
         "425 WS HFE"
       ],
@@ -794,7 +794,7 @@
         "225 ARB W",
         "275 MO LF",
         "350 HBÜP",
-        "400 ATWS B"
+        "400 ATWS BED"
       ],
       "grundlohn": 60,
       "zusaetze": {
@@ -842,7 +842,7 @@
       "funktionen": [
         "150 SA",
         "200 ARB",
-        "250 BE",
+        "250 BAE",
         "375 HIB",
         "425 WS HFE"
       ],
@@ -2803,7 +2803,7 @@
           },
           {
             "datum": "2026-09-26",
-            "funktion": "250 BE",
+            "funktion": "250 BAE",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B05",
@@ -2844,7 +2844,7 @@
           },
           {
             "datum": "2026-10-03",
-            "funktion": "250 BE",
+            "funktion": "250 BAE",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B05",
@@ -2930,7 +2930,7 @@
           },
           {
             "datum": "2026-09-26",
-            "funktion": "250 BE",
+            "funktion": "250 BAE",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B05",
@@ -2971,7 +2971,7 @@
           },
           {
             "datum": "2026-10-03",
-            "funktion": "250 BE",
+            "funktion": "250 BAE",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B05",
@@ -3073,7 +3073,7 @@
           },
           {
             "datum": "2026-09-28",
-            "funktion": "400 ATWS B",
+            "funktion": "400 ATWS BED",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B01"
@@ -3224,7 +3224,7 @@
           },
           {
             "datum": "2026-10-01",
-            "funktion": "250 BE",
+            "funktion": "250 BAE",
             "von": "13:00",
             "bis": "19:00",
             "baustelle": "B01",
@@ -3330,7 +3330,7 @@
           },
           {
             "datum": "2026-09-28",
-            "funktion": "400 ATWS B",
+            "funktion": "400 ATWS BED",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B01"
@@ -3438,7 +3438,7 @@
           },
           {
             "datum": "2026-09-26",
-            "funktion": "250 BE",
+            "funktion": "250 BAE",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B02",
@@ -3478,7 +3478,7 @@
           },
           {
             "datum": "2026-10-03",
-            "funktion": "250 BE",
+            "funktion": "250 BAE",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B02",
@@ -3709,7 +3709,7 @@
           },
           {
             "datum": "2026-09-28",
-            "funktion": "400 ATWS B",
+            "funktion": "400 ATWS BED",
             "von": "06:00",
             "bis": "16:00",
             "baustelle": "B03",
@@ -3748,7 +3748,7 @@
           },
           {
             "datum": "2026-10-06",
-            "funktion": "400 ATWS B",
+            "funktion": "400 ATWS BED",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B03"
@@ -3819,7 +3819,7 @@
           },
           {
             "datum": "2026-09-26",
-            "funktion": "250 BE",
+            "funktion": "250 BAE",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B02",
@@ -3869,7 +3869,7 @@
           },
           {
             "datum": "2026-10-04",
-            "funktion": "250 BE",
+            "funktion": "250 BAE",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B02",
@@ -4068,7 +4068,7 @@
           },
           {
             "datum": "2026-09-25",
-            "funktion": "250 BE",
+            "funktion": "250 BAE",
             "von": "13:00",
             "bis": "19:00",
             "baustelle": "B03",
@@ -4094,7 +4094,7 @@
           },
           {
             "datum": "2026-09-28",
-            "funktion": "400 ATWS B",
+            "funktion": "400 ATWS BED",
             "von": "06:00",
             "bis": "12:00",
             "baustelle": "B03",
@@ -4110,7 +4110,7 @@
           },
           {
             "datum": "2026-10-01",
-            "funktion": "250 BE",
+            "funktion": "250 BAE",
             "von": "13:00",
             "bis": "19:00",
             "baustelle": "B03",
@@ -4134,7 +4134,7 @@
           },
           {
             "datum": "2026-10-06",
-            "funktion": "400 ATWS B",
+            "funktion": "400 ATWS BED",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B07",
@@ -4338,7 +4338,7 @@
           },
           {
             "datum": "2026-09-26",
-            "funktion": "250 BE",
+            "funktion": "250 BAE",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B04",
@@ -4378,7 +4378,7 @@
           },
           {
             "datum": "2026-10-03",
-            "funktion": "250 BE",
+            "funktion": "250 BAE",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B04",
@@ -4481,7 +4481,7 @@
           },
           {
             "datum": "2026-09-28",
-            "funktion": "400 ATWS B",
+            "funktion": "400 ATWS BED",
             "von": "06:00",
             "bis": "19:00",
             "baustelle": "B06",
@@ -4586,7 +4586,7 @@
           },
           {
             "datum": "2026-09-26",
-            "funktion": "250 BE",
+            "funktion": "250 BAE",
             "von": "06:00",
             "bis": "18:00",
             "baustelle": "B06",
