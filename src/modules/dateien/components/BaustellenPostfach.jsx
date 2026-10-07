@@ -1098,14 +1098,23 @@ export default function BaustellenPostfach(props) {
               `audit-knopf-ohne-grund` mesure. Un bouton grisé sans phrase est
               le défaut que cette maison a fermé partout ailleurs.
               ============================================================ */}
+          {/* 07.10.2026 · LES TROIS PORTES PORTENT UNE ANCRE, et c'est une
+              correction. Les chapitres du Tutorial du Qualitätsmanagements
+              commençaient sur les écrans qui vivent DERRIÈRE ces boutons
+              (`kontrolle.*`, `akte.audit-*`). Le moteur se rend à la vue du
+              chapitre et s'arrête : sans ancre sur la porte, aucun pas ne
+              pouvait ni la montrer ni la franchir, et dix-sept pas sur
+              dix-neuf restaient muets, sans halo et sans « fehlt ». L'ancre
+              est à l'HÔTE, elle se pose donc ici et non dans la donnée du
+              chapitre qui la cite. */}
           <div className="kf-lt-akt no-print" style={{ marginTop: 8 }}>
-            <button type="button" className="btn-ghost" disabled={!kasten.key}
+            <button type="button" className="btn-ghost" disabled={!kasten.key} data-anker="bau-postfach.akte"
               title={kasten.key ? tt("Akte dieser Baustelle öffnen") : tt("Ohne Baustelle lässt sich der Schirm nicht öffnen.")}
               onClick={() => phaseCTor(PHASEC_SCHIRME.AKTE)}>{tt("Akte")}</button>
-            <button type="button" className="btn-ghost" disabled={!kasten.key}
+            <button type="button" className="btn-ghost" disabled={!kasten.key} data-anker="bau-postfach.checkliste"
               title={kasten.key ? tt("Baustellen-Checkliste dieser Akte öffnen") : tt("Ohne Baustelle lässt sich der Schirm nicht öffnen.")}
               onClick={() => phaseCTor(PHASEC_SCHIRME.CHECKLISTE)}>{tt("Checkliste")}</button>
-            <button type="button" className="btn-ghost" disabled={!kasten.key}
+            <button type="button" className="btn-ghost" disabled={!kasten.key} data-anker="bau-postfach.kontrolle"
               title={kasten.key ? tt("Baustellenkontrolle für diese Baustelle vorbereiten") : tt("Ohne Baustelle lässt sich der Schirm nicht öffnen.")}
               onClick={() => phaseCTor(PHASEC_SCHIRME.KONTROLLE)}>{tt("Kontrolle vorbereiten")}</button>
           </div>
