@@ -8099,3 +8099,13 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    confirmation qui nomme ce qui part, passe par la porte d'écriture du plan
    avec sa trace au Verlauf, et laisse un retour possible ; au téléphone
    comme au bureau, dans les six langues.]
+
+« toutees les indications par rapport au mitarbeiter planifier doit etre baser sur le mitarbeiter qui est sur abgerechnet als..tout doit tourner autour du mitarbeiter qui est sur abgerechnet als..sauf le doppelschicht qui regarde le gemeldet als » (07.10.2026, Wilfrid, CEO, à 23 h 36, dans la fenêtre de coordination, avec une capture de trois lignes de personnes du Kasten : « Σ 60:30 H/W · DOPPEL: 2× · ⚠ >10H » sous Franck Nami)
+
+[→ (436) TOUTES LES INDICATIONS SUR LE MITARBEITER PLANIFIÉ SE FONDENT SUR
+   CELUI QUI EST EN « ABGERECHNET ALS » (heures de la semaine Σ, >10 h, repos,
+   absences, documents, Unterkunft, paie, Nachweis, cloches) ; SEULE LA
+   DOPPELSCHICHT REGARDE « GEMELDET ALS ». Reçu le 07.10.2026, dans la suite
+   des clauses 241 ① (effektiveZelle) et 378 (« Doppelschicht : garder
+   gemeldet »). Toute lecture directe de « gemeldet » hors Doppelschicht est
+   un défaut à corriger, et le banc le garde.]
