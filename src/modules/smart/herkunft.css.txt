@@ -14,7 +14,7 @@
 .hk-wrap{display:inline-flex;flex-direction:column;align-items:flex-start;gap:var(--sp-1);max-width:100%}
 
 .hk-knopf{min-height:var(--tap);padding:0 var(--sp-1);background:none;border:0;cursor:pointer;
-  font:var(--t-mikro);color:var(--tx-muted);text-decoration:underline;text-underline-offset:3px}
+  font-size:var(--t-mikro);color:var(--tx-muted);text-decoration:underline;text-underline-offset:3px}
 .hk-knopf:hover{color:var(--akzent-tx)}
 .hk-knopf:focus-visible{outline:2px solid var(--fokus);outline-offset:2px;border-radius:var(--r-s)}
 
@@ -23,31 +23,31 @@
   border-radius:var(--r-m);box-shadow:var(--sh-1)}
 
 .hk-kopf{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:var(--sp-2)}
-.hk-titel{font:var(--t-kopf);color:var(--tinte)}
-.hk-stand{font:var(--t-mikro);font-weight:var(--fw-stark);padding:2px var(--sp-1);border-radius:var(--r-voll)}
+.hk-titel{font-size:var(--t-kopf);color:var(--tinte)}
+.hk-stand{font-size:var(--t-mikro);font-weight:var(--fw-stark);padding:2px var(--sp-1);border-radius:var(--r-voll)}
 .hk-stand-gemessen{color:var(--st-ok);background:var(--st-ok-fl)}
 .hk-stand-teilweise{color:var(--st-warn);background:var(--st-warn-fl)}
 .hk-stand-nicht_gemessen{color:var(--st-neutral);background:var(--st-neutral-fl)}
 
-.hk-regel{margin:0;font:var(--t-text);color:var(--tinte)}
-.hk-grund{margin:0;font:var(--t-klein);color:var(--st-warn)}
+.hk-regel{margin:0;font-size:var(--t-text);color:var(--tinte)}
+.hk-grund{margin:0;font-size:var(--t-klein);color:var(--st-warn)}
 
 .hk-abschnitt{display:flex;flex-direction:column;gap:var(--sp-1)}
-.hk-h{margin:0;font:var(--t-mikro);font-weight:var(--fw-stark);text-transform:uppercase;
+.hk-h{margin:0;font-size:var(--t-mikro);font-weight:var(--fw-stark);text-transform:uppercase;
   letter-spacing:.04em;color:var(--tx-muted)}
 .hk-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:2px}
 
 .hk-quelle,.hk-schritt{display:flex;align-items:baseline;gap:var(--sp-2);
-  font:var(--t-klein);color:var(--tinte)}
+  font-size:var(--t-klein);color:var(--tinte)}
 .hk-quelle-name,.hk-schritt-text{flex:1 1 auto;min-width:0;overflow-wrap:break-word}
-.hk-quelle-stand{flex:0 0 auto;font:var(--t-mikro);color:var(--tx-muted)}
+.hk-quelle-stand{flex:0 0 auto;font-size:var(--t-mikro);color:var(--tx-muted)}
 .hk-quelle-stumm .hk-quelle-name,.hk-quelle-stumm .hk-quelle-stand{color:var(--st-warn)}
 .hk-zahl{flex:0 0 auto;min-width:3.5ch;text-align:right;font-variant-numeric:tabular-nums;
   font-weight:var(--fw-zahl)}
 
-.hk-fehlt{margin:0;font:var(--t-mikro);color:var(--tx-muted)}
+.hk-fehlt{margin:0;font-size:var(--t-mikro);color:var(--tx-muted)}
 .hk-was-waere{align-self:flex-start;min-height:var(--tap);padding:0 var(--sp-2);
-  font:var(--t-klein);color:var(--akzent-tx);background:none;
+  font-size:var(--t-klein);color:var(--akzent-tx);background:none;
   border:1px solid var(--linie);border-radius:var(--r-s);cursor:pointer}
 .hk-was-waere:hover{border-color:var(--akzent)}
 .hk-was-waere:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
