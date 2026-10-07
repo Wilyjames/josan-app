@@ -158,3 +158,9 @@ A. La barre du bas inchangée, la palette par la loupe du haut, le geste retour 
 B. Une case « Suche » de plus dans la barre du bas.
 C. « Mehr » ouvre une feuille qui réunit palette, favoris et menu.
 Recommandation : A. Ta clause 215 dit la barre du bas surchargée ; on n'y ajoute rien.
+
+## 8 Les réponses de Wilfrid
+
+Clause 417 (07.10.2026, au soir), mot pour mot : 1 « Dans le chemin, lisible (Recommandé) » ; 2 « L'écran et la chose ouverte (Recommandé) » ; 3 « La loupe existante s'étend (Recommandé) » ; 4 « Sur l'appareil d'abord (Recommandé) » ; 5 « Groupe « Favoriten » en tête du menu (Recommandé) » ; 6 « Toujours visible sous le titre (Recommandé) » ; 7 « Le jeu court (Recommandé) » ; 8 « Barre du bas inchangée, loupe en haut, geste retour (Recommandé) ».
+
+Les huit recommandations sont retenues (1A, 2B, 3A, 4A, 5A, 6A, 7A, 8A). Le concept est accepté ; la construction suit les lots N1 à N6 du §6, dans l'ordre.
