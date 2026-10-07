@@ -67,6 +67,11 @@ import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";
 import { kopieDurchDieTuer } from "../lib/kopieTuer.js";
 import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, parseHM, fmtH, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
 import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt } from "../lib/planNachricht.js";
+// SMART · lot E (§2.4) — « Verbunden » : tout ce qui est relié à une personne,
+// à travers les modules. Le volet ne lit rien lui-même ; cet écran lui donne le
+// monde qu'il a MESURÉ, et une source non lue reste absente plutôt que vide.
+import { verbundenFuer } from "../lib/smart/verbunden.js";
+import VerbundenPanel from "../modules/smart/components/VerbundenPanel.jsx";
 import { urlaubsAnspruchStandard } from "../lib/vertrag.js";
 // S24 (KONF2) : `sperrGruendeText` — la phrase du motif vient de la règle.
 import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubAnspruchAnzeige, urlaubRestAnzeige, urlaubKontoAnzeige, uebertragGueltig, belegteTageAusFakten, urlaubGenommenEffektiv, sperrGruendeText } from "../modules/verwaltung/logic.js";
@@ -17123,6 +17128,32 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
   // homme sans adresse — et rien du tout tant que la liste n'est pas lue.
   const einladbare=(sd.mitarbeiter||[]).filter(m=>["einladbar","erneut"].includes(einladeStand(m).st));
   const[sammelLauf,setSammelLauf]=useState(null); // {gesamt,fertig,name} pendant l'envoi
+  // ============================================================
+  //  SMART · LOT E (§2.4) — « VERBUNDEN » SUR LA PERSONNE.
+  //
+  //  « Toute personne […] ouvre un volet Verbunden qui montre tout ce qui lui
+  //  est relié à travers les modules, et mène à chacun d'un clic. »
+  //
+  //  UN SEUL TIROIR OUVERT À LA FOIS, et il s'ouvre SOUS la ligne de l'homme :
+  //  le volet répond d'une personne, et une réponse posée loin de sa question
+  //  oblige à se souvenir de qui on parlait.
+  //
+  //  LE MONDE EST CELUI QUE CET ÉCRAN A LU, et il est maigre ici : les
+  //  Stammdaten portent les fiches, les documents et les qualifications, pas
+  //  le plan ni la paie. C'est voulu et c'est honnête — chaque groupe dont la
+  //  source manque dira « nicht gelesen » au lieu d'un vide, et la fenêtre qui
+  //  montera le volet sur le Kasten lui donnera les clés qu'elle a.
+  // ============================================================
+  const[verbundenFuerMa,setVerbundenFuerMa]=useState("");
+  const verbundenWelt=useMemo(()=>{
+    const w={jetzt:heuteIso()};
+    if(data&&Array.isArray(data.weeks)&&data.weeks.length)w.weeks=data.weeks;
+    if(sd)w.stammdaten=sd;
+    if(Array.isArray(qualis))w.unterweisungen=qualis;
+    if(vwFn.maDokumente!=null)w.maDokumente=vwFn.maDokumente;
+    if(vwFn.dokumentTypen!=null)w.dokumentTypen=vwFn.dokumentTypen;
+    return w;
+  },[data,sd,qualis,vwFn.maDokumente,vwFn.dokumentTypen]);
   const alleEinladen=async()=>{
     if(!einladbare.length||sammelLauf)return;
     const neu=einladbare.filter(m=>einladeStand(m).st==="einladbar");
@@ -17592,7 +17623,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
             même geste que `.ma-ohne-note` posé pour S75 la veille. Il ne
             change rien pour l'œil ; il rend la ligne DÉSIGNABLE.
             ============================================================ */}
-        <tbody>{sd.mitarbeiter.map((m,i)=>(<tr key={m.id||i} data-ma={m.name||""}>
+        <tbody>{sd.mitarbeiter.map((m,i)=>([<tr key={m.id||i} data-ma={m.name||""}>
           <td data-lbl={tt("Name")}><StammTextFeld className="inp cell" wert={m.name} title={m.name} onSpeichern={v=>upd(m.id,"name",v)}/></td>
           <td data-lbl={tt("Startpunkt")}><StammTextFeld className="inp cell" wert={m.start||""} onSpeichern={v=>upd(m.id,"start",v)}/></td>
           <td data-lbl={tt("Telefon")}><StammTextFeld className="inp cell mono" inputMode="tel" autoComplete="tel" wert={m.tel||""}
@@ -17645,7 +17676,18 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
                 onClick={()=>reinviteMA(m)}>{busyK===m.id?"…":tt("Erneut senden")}</button>}
               {isAdmin&&a&&<button className="linkbtn" disabled={busyK===m.email} onClick={()=>resetPw(a)}>Reset</button>}
               {isAdmin&&a&&<button className="linkbtn del" style={{color:C.red}} disabled={busyK===a.email} onClick={()=>deleteAcc(a)}>{tt("Löschen")}</button>}</span>);})()}</td>}
-          <td><button className="edp-del" onClick={()=>del(i)}>{tt("×")}</button></td></tr>))}</tbody></table></div>
+          {/* SMART · lot E (§2.4) — le volet s'ouvre SOUS la ligne de l'homme :
+              il répond de LUI, et une réponse posée loin de sa question oblige
+              à se souvenir de qui on parlait. Un seul tiroir à la fois. */}
+          <td data-lbl={tt("Verbunden")}><button className="btn-ghost sm" data-anker="stammdaten.verbunden-oeffnen"
+            aria-expanded={verbundenFuerMa===m.id}
+            title={tt("Alles, was mit dieser Person verbunden ist")}
+            onClick={()=>setVerbundenFuerMa((x)=>x===m.id?"":m.id)}>🔗</button></td>
+          <td><button className="edp-del" onClick={()=>del(i)}>{tt("×")}</button></td></tr>,
+          verbundenFuerMa===m.id?(<tr key={m.id+":verbunden"} className="edp-verbunden">
+            <td colSpan={99} data-anker="stammdaten.verbunden-tiroir">
+              <VerbundenPanel ergebnis={verbundenFuer({art:"person",name:clean(m.name)},verbundenWelt,{profil:drole})}/>
+            </td></tr>):null]))}</tbody></table></div>
       <button className="btn-addp" style={{marginTop:10}} onClick={add}>{tt("+ Mitarbeiter")}</button>
       {/* 07.10.2026 · Wortlaut 391 — « UN BOUTON QUI PERMET D'INVITER TOUT CEUX
           QUI SONT INVITABLES EN MÊME TEMPS ». Il ne propose QUE ce qui reste
