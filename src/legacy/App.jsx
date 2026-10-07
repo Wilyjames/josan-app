@@ -5935,7 +5935,6 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
                 {/* n°160 : la marque se pose CONTRE le statut démenti — c'est
                     cette carte-là qui affiche encore « AUSFALL · UNBEZAHLT ». */}
                 <RichtigstellungMarke bezug={{weekTag:week.tag,bi:c.bi,tag:d}}/>
-                {c.warn&&<span className="wm-warn" title={tt("Hinweis: Zertifikat / Arbeitszeit prüfen")}>⚠</span>}
                 {c.luecken.length>0&&<span className="wm-marke" data-anker="wochenplan.luecken"
                   aria-label={tt("Unvollständig")+": "+c.luecken.map(l=>lueckeKurz(l,tt)).join(", ")}>{c.luecken.length}</span>}
                 {/* Wortlaut 374 : « dupliquer completement toutes ls infos du
@@ -5961,6 +5960,8 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
                 <span key={i}>🧰 {m.name}{m.text?" · "+m.text:""}</span>))}</div>}
               <div className="wm-foot" data-anker="wochenplan.fuss">
                 <span className="wm-ticks"><span className={"wm-tick"+(c.ln?" on":"")}>LN</span><span className={"wm-tick"+(c.re?" on":"")}>RE</span><span className={"wm-tick"+(c.lo?" on":"")}>LO</span></span>
+                {/* Wortlaut 418 : l'alerte descend au pied, l'heure garde sa ligne. */}
+                {c.warn&&<span className="wm-warn" title={tt("Hinweis: Zertifikat / Arbeitszeit prüfen")}>⚠</span>}
                 <span className={"wm-conf"+(c.names&&c.confd===c.names?" done":"")}>{c.names&&c.confd===c.names?"✓ ":""}{c.confd}/{c.names}</span>
               </div>
             </div>);

@@ -14532,6 +14532,12 @@ input[type=month].inp{width:calc(15ch + 44px)}
 [data-theme=dark] .wm-marke{background:${C.nachtRotLinie}}
 [data-theme=dark] .wm-band-tag,[data-theme=dark] .wm-schicht-tuer,[data-theme=dark] .wm-navi-knopf,[data-theme=dark] .wm-inhalt summary,[data-theme=dark] .wm-inhalt-liste{background:${C.nachtFlaeche};border-color:${C.nachtLinie};color:${C.nachtText}}
 [data-theme=dark] .wm-zeit,[data-theme=dark] .wm-linien .wm-band .wm-zl-name,[data-theme=dark] .wm-linien .wm-crow b,[data-theme=dark] .wm-inhalt-liste button{color:${C.card}}
+[data-theme=dark] .wm-linien .wm-leer{border-color:${C.nachtLinie}}
+[data-theme=dark] .wm-linien .wm-zl-plus{background:${C.nachtFlaeche};border-color:${C.nachtLinie};color:${C.card}}
+[data-theme=dark] .wm-schicht-tuer button{color:${C.card};border-right-color:${C.nachtLinie}}
+[data-theme=dark] .wm-schicht-tuer button:hover{background:${C.nachtLinie}}
+[data-theme=dark] .wm-linien .wm-foot{border-top-color:${C.nachtLinie}}
+[data-theme=dark] .wm-band{border-bottom-color:${C.nachtLinie}}
 [data-theme=dark] .wm-band-tag.wm-zl-luecken,[data-theme=dark] .wm-linien .wm-crow.offen b{color:${C.nachtRotText}}
 @media (max-width:620px){
  .wm-grid.wm-zeilen.wm-linien{width:max-content;min-width:100%}
@@ -14546,8 +14552,12 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .wm-schicht-tuer .wm-kurz{display:inline}
  .wm-navi{margin-left:0}
  .wm-navi-knopf,.wm-inhalt summary{min-height:44px}
- .wm-linien .wm-k1{flex-wrap:wrap;row-gap:2px}
- .wm-linien .wm-k1 .wm-warn{order:9;flex-basis:100%;margin-left:0;line-height:1.25}
+ .wm-linien .wm-zelle{height:auto;min-height:var(--wm-karte-h)}
+ .wm-linien .wm-zelle.wm-leer{min-height:44px}
+ .wm-linien .wm-leer .wm-tag-plus{opacity:1}
+ .wm-linien .wm-crew{overflow:visible}
+ .wm-linien .wm-foot{flex-wrap:wrap;row-gap:2px}
+ .wm-linien .wm-foot .wm-warn{order:9;flex-basis:100%;margin-left:0;line-height:1.25}
 }
 /* ---- fin WOCHENPLAN EN LIGNES ---- */
 
