@@ -17730,16 +17730,8 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 .ds-paare { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 6px 0 0; }
 .ds-paare dt { font-size: var(--fs-sm); color: var(--muted); }
 .ds-paare dd { margin: 0; overflow-wrap: break-word; min-width: 0; }
-
-/* 07.10.2026 : UN MOT DE LA MAISON, ET UNE CLE BRUTE QUI SE VOIT COMME TELLE.
-   La section Ursprung montrait des cles de machine comme des phrases (vu au
-   navigateur sur la tete deployee). Elles sont traduites ; celle qu aucune
-   table ne connait reste visible mais MARQUEE, pour qu un homme distingue
-   d un coup d oeil une phrase d un identifiant. */
-.ds-wort { display: inline; }
-.ds-roh { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
-  font-size: var(--fs-xs); padding: 1px 5px; border-radius: var(--r-xs, 5px);
-  background: var(--line-soft); color: var(--muted); }
+/* 07.10.2026 : la provenance en morceaux (mot, nombre, renvoi), jamais une cle de machine. */
+.ds-herkunft-teil { display: inline; }
 
 @media (max-width: 480px) {
   .ds-dim { display: none; }

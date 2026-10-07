@@ -189,9 +189,11 @@ describe("SMART · F — la page du dossier, rendue", () => {
       "materialNichtBereit", "eskalationen"]) {
       expect(mots, `« ${cle} » se lit encore en clair`).not.toContain(cle);
     }
-    // ET L ÉTIQUETTE A CHANGÉ : « Schicht » disait vacation et portait une
-    // couche de preuve.
-    expect(section).toContain("Nachweisebene");
+    // ET L ÉTIQUETTE A CHANGÉ : « Schicht » disait VACATION a qui lit, et
+    // portait une couche de preuve. Un nom qui ne dit pas ce que la valeur est
+    // ne se corrige pas en traduisant la valeur.
+    expect(section, "l etiquette dit encore « Schicht »").not.toMatch(/>\s*Schicht\s*</);
+    expect(section).toContain("Ebene");
 
     // TÉMOIN DE L INSTRUMENT : le détecteur voit bien une clé quand il y en a une.
     expect("x nichtErhaltenGemeldet y").toMatch(/[a-z][A-Z]/);
@@ -209,8 +211,7 @@ describe("SMART · F — la page du dossier, rendue", () => {
 describe("SMART · E et F — les deux feuilles de classes", () => {
   const FEUILLES = [
     ["verbunden.css.txt", ["vb-gruppe", "vb-ungelesen", "vb-leer", "vb-geh", "vb-zahl", "vb-namen"]],
-    ["dossier.css.txt", ["ds-teil", "ds-ungelesen", "ds-leer", "ds-geh", "ds-zahl", "ds-schritt",
-      "ds-wort", "ds-roh"]],
+    ["dossier.css.txt", ["ds-teil", "ds-ungelesen", "ds-leer", "ds-geh", "ds-zahl", "ds-schritt"]],
   ];
 
   it("⑩  chaque classe employée par le composant a sa règle", () => {
