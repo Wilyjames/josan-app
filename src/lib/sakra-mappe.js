@@ -66,6 +66,10 @@ import { materialEigentum } from "../modules/material/nichterhalten.js";
 import { CHECKLISTE_VORLAGE, checklisteGrappen, gruppenKaesten } from "./checkliste.js";
 import { KONTROLLE_VORLAGE_ID } from "./kontrolle.js";
 import { istLnwVorlage } from "./lnwVordruck.js";
+// 07.10.2026 — la MÊME définition de « Sakra » que la coque (MaAnschlaege
+// reçoit `istSakra(data, name)`) : les avis réservés aux Sakra se lisent sous
+// les mêmes jetons dans la Mappe et dans le Schwarzes Brett.
+import { istSakra as istSakraVon } from "../modules/ln/logic.js";
 
 /** Le mot que l'écran écrit quand une source ne s'est pas exprimée. Il est le
  *  MÊME que celui de la file unique : deux mots pour une seule idée finiraient
@@ -739,7 +743,8 @@ export function sakraMappe(data, name, quellen = {}) {
   // exactement le cas qui la laissait sans rien.
   const zurUnterschrift = dokumenteZurUnterschrift(data, q.dokumente, q.person);
   const sch = schichtenHeute(data, name, jetzt);
-  if (!sch.gemessen) return { tag: heute, gemessen: false, schichten: null, zurUnterschrift };
+  const istSakra = istSakraVon(data, name);
+  if (!sch.gemessen) return { tag: heute, gemessen: false, schichten: null, zurUnterschrift, istSakra };
   const schichten = sch.liste.map((e) => {
     const z = zusatzDerSchicht(data, e);
     const [von, bis] = splitUhrzeit(e.uhrzeit);
@@ -791,7 +796,7 @@ export function sakraMappe(data, name, quellen = {}) {
       }),
     };
   });
-  return { tag: heute, gemessen: true, schichten, zurUnterschrift };
+  return { tag: heute, gemessen: true, schichten, zurUnterschrift, istSakra };
 }
 
 /** Les sections d'une Schicht qui n'ont PAS été mesurées, par leur nom. La
