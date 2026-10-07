@@ -231,6 +231,35 @@ export function lesungGueltig(anschlag, wann) {
   return String(wann) > String(stand);
 }
 
+// ============================================================
+//  07.10.2026 — CE QU'UNE PERSONNE A ENCORE À CONFIRMER, ET POURQUOI.
+//
+//  Concept SMART, table des rôles : « Sakra : consigne modifiée depuis sa
+//  dernière consultation ». `offeneLesebestaetigungen` rend un COMPTE par
+//  personne (le bandeau du Wochenplan n'a besoin que de lui) ; la Mappe du
+//  Mitarbeiter, elle, doit dire QUEL avis et POURQUOI : jamais confirmé
+//  (« neu »), ou confirmé sur un texte qui a changé depuis (« geaendert »).
+//  Mêmes règles, appelées et non recopiées : `istGueltig`, `sichtbarFuer`,
+//  `hatGueltigGelesen`.
+//
+//  `null` quand l'une des deux sources n'a pas été lue : « rien à confirmer »
+//  serait alors un fait inventé. `[]` = lu, et tout est confirmé.
+// ============================================================
+export function aushaengeZuBestaetigen(anschlaege, lesungen, leser = {},
+  { jetzt = new Date() } = {}) {
+  if (anschlaege == null || lesungen == null) return null;
+  const id = leserId(leser);
+  if (!id) return null;
+  const tokens = leserTokens({ istSakra: !!(leser && leser.istSakra) });
+  return alleAnschlaege(anschlaege)
+    .filter((a) => istGueltig(a, jetzt) && sichtbarFuer(a, tokens) && !hatGueltigGelesen(a, lesungen, id))
+    .map((a) => {
+      const wann = ((lesungen || {})[a.id] || {})[id] || null;
+      return { id: a.id, titel: a.titel || "", grund: wann ? "geaendert" : "neu",
+        geaendertAm: inhaltStandVon(a) || a.geaendertAm || null };
+    });
+}
+
 /** A-t-il lu la VERSION ACTUELLE de cette annonce ? */
 export function hatGueltigGelesen(anschlag, lesungen, leserId) {
   if (!leserId || !anschlag) return false;

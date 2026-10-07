@@ -82,9 +82,13 @@ export const SMART_DOMAENEN = Object.freeze([
 //  `satz` est la clé allemande, celle que `tt` traduira ; `ansicht` est la vue
 //  du menu qui porte la porte (null pour le Mitarbeiter, qui a ses onglets) ;
 //  `familie` nomme la famille du Faktenraum quand elle existe, sinon null.
-const E = (id, domaene, art, satz, ansicht, familie = null) => ({
-  id, domaene, art, satz, ansicht, familie,
-  stand: familie ? STAND.LESBAR : STAND.GEPLANT,
+//  07.10.2026 — `auftrag` nomme, pour un ORDRE, l'entrée du catalogue des
+//  ordres (`lib/assistent/auftragKatalog.js`, `AUFTRAG_IDS`) qui le porte : un
+//  ordre ne se LIT pas, il se prépare, et c'est cette entrée qui le prouve. Le
+//  banc vérifie qu'elle existe, comme il le fait pour une famille.
+const E = (id, domaene, art, satz, ansicht, familie = null, auftrag = null) => ({
+  id, domaene, art, satz, ansicht, familie, auftrag,
+  stand: familie || auftrag ? STAND.LESBAR : STAND.GEPLANT,
 });
 
 export const SMART_KATALOG = Object.freeze([
@@ -314,8 +318,8 @@ export const SMART_KATALOG = Object.freeze([
   E("ma-f9", "mitarbeiter", ART.FRAGE, "Was bedeutet ein Fachbegriff aus meiner Unterweisung?", null),
   E("ma-a1", "mitarbeiter", ART.AUFTRAG, "Bestätige meine Schicht.", null),
   E("ma-a2", "mitarbeiter", ART.AUFTRAG, "Melde meine Ist-Zeiten für heute.", null),
-  E("ma-a3", "mitarbeiter", ART.AUFTRAG, "Lade meinen Tankbeleg hoch.", null),
-  E("ma-a4", "mitarbeiter", ART.AUFTRAG, "Beantrage Urlaub für mehrere Tage.", null),
+  E("ma-a3", "mitarbeiter", ART.AUFTRAG, "Lade meinen Tankbeleg hoch.", null, null, "tankbeleg-hochladen"),
+  E("ma-a4", "mitarbeiter", ART.AUFTRAG, "Beantrage Urlaub für mehrere Tage.", null, null, "urlaub-beantragen"),
   E("ma-a5", "mitarbeiter", ART.AUFTRAG, "Melde Material als nicht erhalten.", null),
   E("ma-a6", "mitarbeiter", ART.AUFTRAG, "Melde eine Abweichung.", null),
   E("ma-a7", "mitarbeiter", ART.AUFTRAG, "Sag der Dispo, dass ich krank bin.", null),
