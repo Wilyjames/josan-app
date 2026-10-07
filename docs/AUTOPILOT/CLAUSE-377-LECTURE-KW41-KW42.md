@@ -113,9 +113,30 @@ La marche à suivre, dans cet ordre, et aucun pas ne se saute :
 5. RELIRE les deux semaines et les comparer au plan lu au §5 : même nombre de
    Kästen, mêmes personnes, mêmes heures. Ce qui diverge est nommé.
 
+   DEUX COMPTES, PAS UN. La fenêtre du Wochenplan a nommé le piège le 07.10 :
+   « une ligne de la Dispo qui porte Früh et Nacht donne deux Kästen sur la
+   même ligne ». Le nombre de LIGNES (zeile, spur) et le nombre de KÄSTEN sont
+   donc deux grandeurs distinctes, et un seul des deux comptes peut coller
+   pendant que l'autre a perdu une vacation. Les deux se comptent avant la
+   suppression (pas 2) et après l'import (ce pas), et les deux se comparent.
+
 La sauvegarde du point 1 n'est pas la sauvegarde automatique de la base (elle
 est en pause depuis l'annulation du 01.10) : c'est un fichier à nous, écrit
 pour ce geste, et conservé avec le rapport de l'import.
+
+LE SIGNAL QUI OUVRE CE GESTE, mesuré et non supposé. La fenêtre du Wochenplan a
+lu le 07.10 à 15:06 le morceau servi par josan-cockpit.de (`App-BUzL-8Vs.js`) :
+il ne porte pas `wm-zeilen`. La grille en lignes n'existe donc que sur
+`v2-socle` (posée en 33aa6b72, dernier commit qui la touche 4952cb14), et
+l'import reste en attente, sans quoi les deux semaines seraient écrites dans
+l'ancien découpage. Le feu vert est un FAIT à vérifier, pas un message : la
+production sert un morceau qui porte `wm-zeilen`.
+
+Et une inquiétude est levée : rien n'a été semé dans les KW 41 ou 42, ni en
+staging ni en production. Les essais de duplication de la fenêtre du Wochenplan
+ont tourné dans le monde de démo local (`?dev=dispo`), qui n'écrit dans aucune
+base. Les deux semaines à supprimer sont donc des semaines propres, et le pas 2
+devrait ne nommer aucun vécu — ce qui ne le dispense pas de regarder.
 
 ## 4. Ce qui reste à faire, et dans quel ordre
 
