@@ -8417,9 +8417,8 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    téléphone comme au bureau. Les cartes elles-mêmes s'allègent (une ligne
    par matériel, le détail au dépli), dans le cadre des clauses 443 et 453.]
 
-<<<<<<< HEAD
 [Clause 409, FAIT par Wilfrid le 08.10.2026 à 0 h 50 : `npx supabase functions deploy admin-accounts --project-ref uvtruhrykxkvjutbzkup`, « Deployed Functions on project uvtruhrykxkvjutbzkup: admin-accounts » (Docker absent, sans conséquence). Le bouton de la Verwaltung (390) a son droit en production. La décision ① de la clause 456 est close.]
-=======
+
 « La fonction vocale de josan assisgant ne fonctionne pas..ca doit etre corriger » (08.10.2026, Wilfrid, CEO, à 0 h 35, dans la fenêtre du Qualitätsmanagements)
 
 [→ (458) LA FONCTION VOCALE DU JOSAN-ASSISTENT NE FONCTIONNE PAS ET DOIT ÊTRE
@@ -8480,4 +8479,3 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    défilement intérieur propre, leur en-tête hors du défilement, et le compte
    de ce qui est montré sur le total. Aucun écran de l'app ne grandit sans
    fin.]
->>>>>>> f8d5d034f
