@@ -17742,6 +17742,8 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 .ds-paare { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 6px 0 0; }
 .ds-paare dt { font-size: var(--fs-sm); color: var(--muted); }
 .ds-paare dd { margin: 0; overflow-wrap: break-word; min-width: 0; }
+/* 07.10.2026 : la provenance en morceaux (mot, nombre, renvoi), jamais une cle de machine. */
+.ds-herkunft-teil { display: inline; }
 
 @media (max-width: 480px) {
   .ds-dim { display: none; }
