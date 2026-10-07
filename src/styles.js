@@ -146,7 +146,7 @@ input,select,textarea{font-family:inherit}
 .inp.mini{height:auto;padding:7px 9px;font-size:var(--fs-md);border-radius:9px;width:9ch} /* R4 : plus le .mini du bouton-icone */
 .inp.w-menge{width:calc(6ch + 24px)}.inp.w-zeit{width:calc(8ch + 24px)}.inp.w-betrag{width:calc(10ch + 24px)}.inp.w-kurz{width:20ch}.inp.w-text{width:100%;min-width:24ch} /* R8 : largeurs nommees en ch — + le padding de .inp (border-box), sinon « 100 » ne tient pas (Wilfrid 17 h 10, Bewertungsregeln) */
 @media(max-width:390px){.inp[class*="w-"]{max-width:100%}}
-.lbl{font-size:var(--fs-xxs);font-weight:900;color:var(--tx-muted);letter-spacing:.5px;text-transform:uppercase;margin:8px 0 5px;display:block}
+.lbl{font-size:var(--fs-xxs);font-weight:var(--fw-text);color:var(--tx-muted);letter-spacing:.5px;text-transform:uppercase;margin:8px 0 5px;display:block}
 .hint{font-size:var(--fs-sm);color:var(--tx-muted);line-height:1.55;background:${C.lineSoft};padding:10px 12px;border-radius:10px;margin-top:8px}
 .errbox{background:${C.redSoft};color:${C.red};border:1px solid #F0C9C9;padding:10px;border-radius:10px;font-size:var(--fs-md);margin-top:8px}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -392,7 +392,7 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
 .kv.long{font-size:var(--fs-xl)}
 .kpi{min-width:0}
 .kic{opacity:.75}
-.kl{font-size:var(--fs-3xs);font-weight:900;color:var(--tx-muted);margin-top:8px;text-transform:uppercase;letter-spacing:.4px}
+.kl{font-size:var(--fs-3xs);font-weight:var(--fw-text);color:var(--tx-muted);margin-top:8px;text-transform:uppercase;letter-spacing:.4px}
 .sec{background:#fff;border-radius:var(--r2);margin-bottom:16px;overflow:hidden;box-shadow:var(--sh);border:1px solid ${C.line}}
 .sec-h{background:${C.shell};display:flex;align-items:center;border-bottom:2px solid ${C.prim}}
 .sec-n{background:${C.prim};color:#221A08;font-weight:900;font-size:var(--fs-sm);padding:9px 13px;min-width:38px;text-align:center}
@@ -459,7 +459,7 @@ td.r,th.r{white-space:nowrap}
 .kmauto{font-style:normal;background:${C.primPale};color:var(--tx-gold);font-size:var(--fs-3xs);font-weight:900;padding:2px 6px;border-radius:7px;text-transform:uppercase}
 .totrow2 td{border-top:2px solid ${C.prim};background:${C.lineSoft}}
 .daychips{display:flex;gap:6px;padding:10px 14px;border-bottom:1px solid ${C.lineSoft};flex-wrap:wrap}
-.daychip{border:1.5px solid ${C.line};background:${C.lineSoft};color:var(--tx-muted);font-weight:900;font-size:var(--fs-sm);padding:8px 0;width:46px;border-radius:10px;transition:all .13s}
+.daychip{border:1.5px solid ${C.line};background:${C.lineSoft};color:var(--tx-muted);font-weight:var(--fw-text);font-size:var(--fs-sm);padding:8px 0;width:46px;border-radius:10px;transition:all .13s}
 .daychip:hover{border-color:${C.slate2}}
 .daychip.on{background:${C.prim};border-color:${C.prim};color:#221A08;box-shadow:0 3px 10px rgba(47,115,119,.3)}
 .edday{padding:11px 14px;border-bottom:1px solid ${C.lineSoft}}
@@ -605,14 +605,14 @@ td.r,th.r{white-space:nowrap}
 .k2{border:1px solid ${C.line}}
 .k2-head{background:linear-gradient(120deg,${C.shell},${C.shell2});padding:12px 16px;display:flex;align-items:center;gap:12px}
 .k2-rail{width:5px;align-self:stretch;min-height:26px;border-radius:3px;background:linear-gradient(${C.primSoft},${C.prim});flex-shrink:0}
-.k2-name{background:transparent;border:none;color:${C.primSoft};font-size:var(--fs-xl);font-weight:900;flex:1;letter-spacing:.2px;min-width:80px}
+.k2-name{background:transparent;border:none;color:${C.primSoft};font-size:var(--fs-xl);font-weight:var(--fw-stark);flex:1;letter-spacing:.2px;min-width:80px}
 .k2-name::placeholder{color:#6b7482}.k2-name:focus{outline:none;border-bottom:1px solid ${C.prim}}
-.k2-span{background:rgba(185,154,86,.16);border:1px solid rgba(185,154,86,.5);color:${C.primSoft};font-size:var(--fs-xs);font-weight:900;padding:3px 10px;border-radius:20px;white-space:nowrap;flex-shrink:0}
+.k2-span{background:rgba(185,154,86,.16);border:1px solid rgba(185,154,86,.5);color:${C.primSoft};font-size:var(--fs-xs);font-weight:var(--fw-text);padding:3px 10px;border-radius:20px;white-space:nowrap;flex-shrink:0}
 .k2-hbtns{display:flex;gap:7px;flex-shrink:0}
 .k2-mini{background:rgba(255,255,255,.08);border:none;color:${C.primSoft};width:30px;height:30px;border-radius:8px;font-size:var(--fs-lg);display:inline-flex;align-items:center;justify-content:center}
 .k2-mini:hover{background:rgba(255,255,255,.16)}.k2-mini.danger{color:#E3A0A0}
 .k2-strip{display:flex;align-items:center;gap:10px;background:${C.primPale};padding:8px 16px;border-bottom:1px solid ${C.line}}
-.k2-ic{color:${C.primDeep};font-weight:900;flex-shrink:0}
+.k2-ic{color:${C.primDeep};font-weight:var(--fw-stark);flex-shrink:0}
 .k2-in{border:1.5px solid ${C.line};border-radius:9px;padding:7px 9px;font-size:var(--fs-md);background:#fff;color:${C.ink}}
 .k2-in:focus{outline:none;border-color:${C.prim};box-shadow:0 0 0 3px rgba(185,154,86,.15)}
 .k2-in.flat{border:none;background:transparent;flex:1;padding:5px 0;min-width:80px}.k2-in.flat:focus{box-shadow:none}
@@ -621,7 +621,7 @@ td.r,th.r{white-space:nowrap}
 .k2-days{display:flex;gap:6px;padding:10px 16px;border-bottom:1px solid ${C.lineSoft};flex-wrap:wrap}
 .k2-day{padding:13px 16px;border-bottom:1px solid ${C.lineSoft}}
 .k2-dayh{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:10px}
-.k2-dn{font-size:var(--fs-md);font-weight:900;color:${C.ink};min-width:78px}
+.k2-dn{font-size:var(--fs-md);font-weight:var(--fw-stark);color:${C.ink};min-width:78px}
 .k2-logi{display:flex;gap:10px;flex-wrap:wrap;margin-bottom:12px}
 .k2-teamwrap{overflow-x:auto}
 .k2-team{width:100%;border-collapse:collapse;min-width:540px}
@@ -660,7 +660,7 @@ td.r,th.r{white-space:nowrap}
 .k2-chk{display:inline-flex;align-items:center;gap:5px;font-size:var(--fs-sm);font-weight:800;color:var(--tx-body);background:#fff;border:1px solid ${C.line};padding:5px 10px;border-radius:20px;cursor:pointer}
 .k2-chk.kr.on{color:${C.red};border-color:${C.red}}
 .k2-flags{margin-left:auto;display:flex;gap:8px}
-.k2-close{background:${C.primPale};border:1px solid ${C.primSoft};color:var(--tx-gold);font-size:var(--fs-xs);font-weight:900;padding:6px 11px;border-radius:8px;white-space:nowrap;cursor:pointer}
+.k2-close{background:${C.primPale};border:1px solid ${C.primSoft};color:var(--tx-gold);font-size:var(--fs-xs);font-weight:var(--fw-text);padding:6px 11px;border-radius:8px;white-space:nowrap;cursor:pointer}
 .k2-close:hover{background:#fff}
 .k2-full{margin:0;box-shadow:var(--sh2)}
 .k2-modal{position:fixed;inset:0;z-index:1000;background:rgba(8,14,22,.6);overflow-y:auto;padding:22px 14px}
@@ -899,8 +899,8 @@ td.r,th.r{white-space:nowrap}
 .mp.center{display:flex;justify-content:center;margin-bottom:14px}
 .mp button{width:34px;height:34px;border-radius:10px;border:1.5px solid ${C.line};background:#fff;font-size:var(--fs-xl);cursor:pointer;color:${C.ink};font-weight:800}
 .mp button:disabled{opacity:.3;cursor:default}
-.mp-l{font-weight:900;font-size:var(--fs-lg);color:${C.ink};min-width:160px;text-align:center}
-.sakra-chip{display:inline-flex;align-items:center;background:#FFF3CF;color:var(--tx-gold);font-weight:900;font-size:var(--fs-xxs);padding:3px 8px;border-radius:9px;letter-spacing:.3px}
+.mp-l{font-weight:var(--fw-stark);font-size:var(--fs-lg);color:${C.ink};min-width:160px;text-align:center}
+.sakra-chip{display:inline-flex;align-items:center;background:#FFF3CF;color:var(--tx-gold);font-weight:var(--fw-text);font-size:var(--fs-xxs);padding:3px 8px;border-radius:9px;letter-spacing:.3px}
 .ed-line2{display:flex;gap:8px;margin:-2px 0 10px;padding-left:88px}
 .ed-line2 .grow{flex:1;min-width:120px}
 .st-big{display:inline-block;margin:4px 8px 4px 0;padding:8px 13px;border-radius:10px;font-size:var(--fs-sm);font-weight:700}
@@ -1022,7 +1022,7 @@ td.r,th.r{white-space:nowrap}
 @media(max-width:980px){.ed-line2{padding-left:0;flex-wrap:wrap}.lohn-form{grid-template-columns:1fr 1fr}}
 
 .psa-row{display:grid;grid-template-columns:150px 1fr 1fr;gap:10px;margin-bottom:12px;align-items:start}
-.psa-fn{font-weight:900;font-size:var(--fs-sm);color:${C.ink};padding-top:8px}
+.psa-fn{font-weight:var(--fw-stark);font-size:var(--fs-sm);color:${C.ink};padding-top:8px}
 .inp.ta{resize:vertical;min-height:64px;font-size:var(--fs-sm);line-height:1.55;font-family:inherit}
 @media(max-width:1020px){
  .shell{grid-template-columns:1fr;display:block}
@@ -2586,7 +2586,7 @@ button.kf-item-z-klick:focus-visible{outline:2px solid var(--c-gold,#C29A4B);out
 .kf-spring{opacity:.45;font-size:1.1em;line-height:1}
 button.kf-item-z-klick:hover .kf-spring{opacity:.9}
 .kf-frei{color:${C.green};font-weight:700}
-.kf-chip{font-size:var(--fs-xxs);font-weight:900;padding:3px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.3px;white-space:nowrap}
+.kf-chip{font-size:var(--fs-xxs);font-weight:var(--fw-text);padding:3px 9px;border-radius:999px;text-transform:uppercase;letter-spacing:.3px;white-space:nowrap}
 /* F1 (04.09) : .wchip a recu ce filet apres « Ausfallschicht unbezahlt » ; ses cinq soeurs gardaient le nowrap qui les fait deborder — un jeton de deux lignes reste un jeton. */
 /* Meme regle, memes raisons : ce sont des jetons de STATUT, faits de mots. */
 .kf-chip,.bst-pill,.ub-chip,.tagfn,.nc-akt{max-width:100%;overflow-wrap:break-word;white-space:normal}
@@ -4967,7 +4967,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 @media(max-width:560px){.btn-prim.uk-btn{width:100%}}
 .tbl.schmal{max-width:420px}
 @media(max-width:620px){.tbl.schmal{max-width:none}}
-.ma-punkt{font-weight:900;width:20px;flex:0 0 auto;text-align:center}
+.ma-punkt{font-weight:var(--fw-stark);width:20px;flex:0 0 auto;text-align:center}
 .hint.rot{background:${C.redSoft};color:${C.red};border-left:3px solid ${C.red};font-weight:600}
 [data-theme=dark] .hint.rot{background:#2E1616;color:#E39A96;border-left-color:#E39A96}
 .tbl td.rot{color:${C.red}}
@@ -18921,5 +18921,269 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    portait une classe sans feuille. Le texte se coupe dans sa ligne. */
 .suche-josan-text{min-width:0;overflow-wrap:break-word}
 /* ---- fin CLAUSES 416 ET 419 ---- */
+
+/* ============================================================
+   WORTLAUT 444 · LA DISPO ET L UNIFORMITE. 08.10.2026.
+   « le compte  mitarbeiter et dispo doit etre egalement etre  redesigner
+   ...version mobile comme dektop..tout doit etre premium chic et beau...les
+   tailles , polices couleurs , beautée doivent etre uniforme dans tout
+   l app...l application doit etre tres acceuillante..et vivante ». Et 447 :
+   « ca doit etre extrement et divinement beau..cote mitarbeiter comme cote
+   disposition » : au telephone on aere, les cadres dans des cadres, les
+   pastilles en aplat et les boutons gris pleins s effacent.
+   Le niveau de reference est LA FINITION (421 a 426) et S10 quater (430).
+   Ce bloc vient en dernier et ne reecrit aucune regle : il pose la voix de
+   la finition sur le Kasten ouvert (.k2-*), sur les panneaux de la Dispo
+   (.geld-banner.reihe : Planungsqualitaet, Optimierbar, Plan / Ist,
+   Unterkunft-Faelle, Simulation, Entfernungs-Matrix), puis ramene les
+   primitives partagees a une seule echelle (--t-*), deux graisses (600 et
+   800 ; 900 reste au chiffre, --fw-zahl) et des liseres de 1 px.
+   Jetons seulement : aucune couleur en dur, aucun !important. Le sombre suit
+   par les jetons ; la ou une ancienne regle sombre est plus precise, elle
+   est repetee ici avec les memes jetons. Le pouce garde 44 px sous 621 px.
+   Hors de ce bloc : la grille et la bande du Wochenplan, l Assistent, le
+   compte Mitarbeiter, le dossier de decision, le menu de gauche, le
+   Planungsassistent.
+   AUCUN ACCENT GRAVE : styles.js est un GABARIT.
+   ============================================================ */
+
+/* 1 · LE KASTEN OUVERT, LA TETE. Une surface claire, un filet d or de
+   3 px, le nom a la graisse forte de la maison ; la periode est un jeton a
+   lisere, les petits gestes sont des carres a lisere, plus des aplats. */
+.k2-head{background:var(--flaeche);border-bottom:1px solid var(--linie-weich);gap:var(--sp-3)}
+.k2-rail{width:3px;background:var(--akzent);border-radius:2px}
+.k2-name{color:var(--tinte);font-size:var(--t-titel);font-weight:var(--fw-stark);letter-spacing:-.01em}
+.k2-name-edit{border:1px solid var(--linie);border-radius:var(--r-s);background:var(--flaeche)}
+.k2-name-edit:focus-within{border-color:var(--akzent);box-shadow:var(--ring)}
+.k2-name-label{font-size:var(--t-mikro);font-weight:var(--fw-text);letter-spacing:.1em;color:var(--tx-muted)}
+.k2-span{background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--r-s);color:var(--tinte);
+ font-size:var(--t-klein);font-weight:var(--fw-text);font-variant-numeric:tabular-nums}
+.k2-mini{background:var(--flaeche);border:1px solid var(--linie);border-radius:var(--r-s);color:var(--tinte);
+ font-size:var(--t-kopf);transition:background var(--tr-fix),border-color var(--tr-fix)}
+.k2-mini:hover:not(:disabled){background:var(--flaeche-tief);border-color:var(--linie-stark)}
+.k2-mini:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.k2-mini.danger{color:var(--st-gefahr)}
+.k2-mini.danger:hover:not(:disabled){border-color:var(--st-gefahr);background:var(--st-gefahr-fl)}
+[data-theme=dark] .k2-head{background:var(--flaeche);border-bottom-color:var(--linie-weich)}
+[data-theme=dark] .k2-name{color:var(--tinte)}
+[data-theme=dark] .k2-name-edit{background:var(--flaeche);border-color:var(--linie)}
+[data-theme=dark] .k2-span{background:var(--flaeche);border-color:var(--linie);color:var(--tinte)}
+[data-theme=dark] .k2-mini{background:var(--flaeche);color:var(--tinte)}
+[data-theme=dark] .k2-mini:hover:not(:disabled){background:var(--flaeche-tief)}
+
+/* 2 · LES BANDES ET LES CHAMPS. La bande d en-tete est une surface a
+   peine plus profonde, sans or ; les champs ont le lisere de la maison et
+   son anneau ; l etiquette d un champ est une petite capitale en 600, plus
+   un 900. La bande des Zusatz n est plus un cadre dans le cadre : une surface
+   sans lisere, son geste eclaircit a l or pale au survol. */
+.k2-strip{background:var(--flaeche-tief);border-bottom:1px solid var(--linie-weich)}
+.k2-strip .wchip{box-shadow:none}
+.k2-strip.st-banner{background:var(--st-gefahr-fl);border-top:1px solid var(--st-gefahr-fl);border-bottom:1px solid var(--st-gefahr-fl)}
+.k2-ic{color:var(--akzent-tx);font-weight:var(--fw-stark)}
+.k2-in{border:1px solid var(--linie);border-radius:var(--r-s);background:var(--flaeche);color:var(--tinte);font-size:var(--t-text)}
+.k2-in:focus{outline:none;border-color:var(--akzent);box-shadow:var(--ring)}
+.k2-in.flat{background:transparent}
+.k2-feld::before{font-size:var(--t-mikro);font-weight:var(--fw-text);letter-spacing:.08em;color:var(--tx-muted)}
+.k2-strip.k2-zusatz{background:var(--flaeche-tief);border:0;border-radius:var(--r-s)}
+.k2-zusatz .linkbtn{border:1px solid var(--linie);border-radius:var(--r-s);background:var(--flaeche);color:var(--tinte);font-weight:var(--fw-text);font-size:var(--t-klein)}
+.k2-zusatz .linkbtn:hover{background:var(--akzent-weich);border-color:var(--linie-stark)}
+[data-theme=dark] .k2-strip{background:var(--flaeche-tief);border-bottom-color:var(--linie-weich)}
+[data-theme=dark] .k2-strip.st-banner{background:var(--st-gefahr-fl);border-color:var(--st-gefahr-fl)}
+[data-theme=dark] .k2-in{background:var(--flaeche);border-color:var(--linie);color:var(--tinte)}
+[data-theme=dark] .k2-in.flat{background:transparent}
+
+/* 3 · LES JOURS. Le selecteur des sept jours est un rang de jetons fins ;
+   le jour choisi est a l encre, comme le seul geste plein de la bande
+   Josan. Le nom du jour a la graisse forte, plus le 900. */
+.k2-days{border-bottom:1px solid var(--linie-weich);gap:var(--sp-1)}
+.k2-days .daychip{border:1px solid var(--linie);border-radius:var(--r-s);background:var(--flaeche);color:var(--tx-muted);
+ font-weight:var(--fw-text);font-size:var(--t-klein);box-shadow:none;transition:background var(--tr-fix),border-color var(--tr-fix),color var(--tr-fix)}
+.k2-days .daychip:hover{border-color:var(--linie-stark);color:var(--tinte)}
+.k2-days .daychip.on{background:var(--tinte);border-color:var(--tinte);color:var(--flaeche);box-shadow:none}
+[data-theme=dark] .k2-days .daychip{background:var(--flaeche);border-color:var(--linie);color:var(--tx-muted)}
+[data-theme=dark] .k2-days .daychip.on{background:var(--tinte);border-color:var(--tinte);color:var(--flaeche)}
+.k2-day{border-bottom:1px solid var(--linie-weich)}
+.k2-dn{font-size:var(--t-kopf);font-weight:var(--fw-stark);color:var(--tinte)}
+
+/* 4 · LE TABLEAU DES PERSONNES. L en-tete est une petite capitale sur un
+   filet de 1 px, plus un trait d or de 2 px ; les lignes sont des filets
+   doux ; la couleur d etat d un nom passe par les jetons d etat. */
+.k2-team th{font-size:var(--t-mikro);font-weight:var(--fw-text);letter-spacing:.08em;color:var(--tx-muted);border-bottom:1px solid var(--linie)}
+.k2-team td{border-bottom:1px solid var(--linie-weich)}
+.k2-teamwrap thead th{background:var(--flaeche)}
+.k2-team tbody tr:hover>td{background:var(--flaeche-tief)}
+.k2-team input.k2-in.bst-nm-gruen{color:var(--st-ok);font-weight:var(--fw-stark)}
+.k2-team input.k2-in.bst-nm-orange{color:var(--st-warn);font-weight:var(--fw-stark)}
+.k2-team input.k2-in.bst-nm-rot{color:var(--st-gefahr);font-weight:var(--fw-stark)}
+[data-theme=dark] .k2-team td{border-bottom-color:var(--linie-weich)}
+[data-theme=dark] .k2-teamwrap thead th{background:var(--flaeche)}
+[data-theme=dark] .k2-team input.k2-in.bst-nm-gruen{color:var(--st-ok)}
+[data-theme=dark] .k2-team input.k2-in.bst-nm-orange{color:var(--st-warn)}
+[data-theme=dark] .k2-team input.k2-in.bst-nm-rot{color:var(--st-gefahr)}
+.k2-subh{font-size:var(--t-mikro);font-weight:var(--fw-text);letter-spacing:.1em;color:var(--tx-muted)}
+
+/* 5 · LES MARQUES ET LES RESUMES. L alerte des Schichten incompletes est
+   un filet rouge sur un fond pale, plus un aplat bordeaux plein ; la somme
+   du carburant et les Tagesberichte sont des cartes fines a filet. */
+.k2-luecken.rot{background:var(--st-gefahr-fl);color:var(--tinte);border-left:2px solid var(--st-gefahr);border-radius:var(--r-s)}
+.k2-luecken-t{font-size:var(--t-klein);font-weight:var(--fw-text)}
+.k2-marke{font-size:var(--t-klein);font-weight:var(--fw-text)}
+.k2-marke>input,.k2-luecken.rot .k2-marke>input{accent-color:var(--akzent)}
+.k2-nurtag{border:1px solid var(--linie);border-radius:var(--r-s);background:var(--flaeche-tief);color:var(--tinte);font-size:var(--t-klein)}
+.k2-fuelsum{background:var(--flaeche);border:1px solid var(--linie-weich);border-left:2px solid var(--akzent);border-radius:var(--r-s);color:var(--tinte);font-size:var(--t-text)}
+.k2-fuelsum b{font-weight:var(--fw-stark);color:var(--tinte)}
+.k2-fuelsum-l{font-size:var(--t-mikro);font-weight:var(--fw-text);letter-spacing:.08em;color:var(--tx-muted)}
+.k2-tblist li{background:var(--flaeche);border:1px solid var(--linie-weich);border-left:2px solid var(--st-warn);border-radius:var(--r-s);color:var(--tinte);font-size:var(--t-klein)}
+.k2-tb-ma{font-weight:var(--fw-stark);color:var(--tinte)}
+.k2-tb-note{color:var(--tx-body)}
+[data-theme=dark] .k2-fuelsum{background:var(--flaeche);border-color:var(--linie-weich);color:var(--tinte)}
+[data-theme=dark] .k2-fuelsum b{color:var(--tinte)}
+[data-theme=dark] .k2-fuelsum-l,[data-theme=dark] .k2-subh{color:var(--tx-muted)}
+[data-theme=dark] .k2-tblist li{background:var(--flaeche);border-color:var(--linie-weich);color:var(--tinte)}
+.k2-ph{border:1px dashed var(--linie);border-radius:var(--r-m);background:var(--flaeche);color:var(--tx-muted);font-size:var(--t-text);font-weight:var(--fw-text)}
+.k2-empty{color:var(--tx-muted);font-size:var(--t-text);font-weight:var(--fw-text)}
+.k2-ph-ic,.k2-empty-ic{background:var(--akzent-weich);border:1px solid var(--linie)}
+[data-theme=dark] .k2-ph-ic,[data-theme=dark] .k2-empty-ic{background:var(--akzent-weich);border-color:var(--linie)}
+
+/* 6 · LE PIED. Une surface claire a filet, plus un aplat gris ; les
+   cases a cocher et le geste de fermeture parlent comme la bande Josan :
+   lisere de 1 px, graisse 600, le survol eclaircit. */
+.k2-foot{background:var(--flaeche);border-top:1px solid var(--linie-weich)}
+.k2-chk{border:1px solid var(--linie);border-radius:var(--r-s);background:var(--flaeche);color:var(--tinte);
+ font-size:var(--t-klein);font-weight:var(--fw-text)}
+.k2-chk:hover{background:var(--flaeche-tief);border-color:var(--linie-stark)}
+.k2-close{border:1px solid var(--linie);border-radius:var(--r-s);background:var(--flaeche);color:var(--tinte);
+ font-size:var(--t-klein);font-weight:var(--fw-text)}
+.k2-close:hover{background:var(--flaeche-tief);border-color:var(--linie-stark)}
+[data-theme=dark] .k2-foot{background:var(--flaeche);border-top-color:var(--linie-weich)}
+[data-theme=dark] .k2-chk,[data-theme=dark] .k2-close{background:var(--flaeche);border-color:var(--linie);color:var(--tinte)}
+.k2-full{box-shadow:var(--sh-2)}
+@media screen and (min-width:621px){
+ .k2-mini{width:32px;height:32px}
+ .k2-mini[data-anker="kasten.zeile-loeschen"]{width:auto}
+ .k2-chk,.k2-close,.k2-zusatz .linkbtn{min-height:32px}
+}
+/* Au telephone, on aere (447) : plus d air autour des jours et des
+   bandes, et le pouce garde ses 44 px. */
+@media screen and (max-width:620px){
+ .k2-head{padding:var(--sp-3) var(--sp-3)}
+ .k2-day{padding:var(--sp-4) var(--sp-3)}
+ .k2-dayh{gap:var(--sp-3);margin-bottom:var(--sp-3)}
+ .k2-foot{gap:var(--sp-3);padding:var(--sp-3)}
+ .k2-mini,.k2-days .daychip{min-height:var(--tap)}
+ .k2-chk,.k2-close,.k2-zusatz .linkbtn{min-height:var(--tap)}
+}
+
+/* 7 · LES PANNEAUX DE LA DISPO (.geld-banner.reihe). Une carte claire a
+   lisere fin, plus un degrade ; le titre est une petite capitale, comme
+   l en-tete de la bande Josan ; le texte d appui est en petit, les gestes
+   en lien a 600. */
+.geld-banner.reihe{background:var(--flaeche);color:var(--tx-body);border:1px solid var(--linie-weich);
+ border-radius:var(--r-m);box-shadow:var(--sh-1);font-size:var(--t-klein);font-weight:var(--fw-text);gap:var(--sp-2) var(--sp-3)}
+.geld-banner.reihe>b{font-size:var(--t-mikro);font-weight:var(--fw-text);letter-spacing:.1em;text-transform:uppercase;color:var(--tx-muted)}
+.geld-banner.reihe .fns{font-size:var(--t-klein)}
+.geld-banner.reihe .linkbtn{font-weight:var(--fw-text)}
+.geld-banner.reihe .wchip{box-shadow:none}
+[data-theme=dark] .geld-banner.reihe{background:var(--flaeche);color:var(--tx-body);border-color:var(--linie-weich)}
+[data-theme=dark] .geld-banner.reihe>b{color:var(--tx-muted)}
+@media screen and (max-width:620px){
+ .geld-banner.reihe{padding:var(--sp-3) var(--sp-4);gap:var(--sp-3)}
+}
+
+/* 8 · LES JETONS DE STATUT (.wchip), PARTOUT. Une seule voix : petite
+   capitale en 600 sur un fond pale, coin de la maison, plus de pilule en
+   800 ou 900 ni d ombre. Les couleurs d etat ne bougent pas. */
+.wchip{font-weight:var(--fw-text);border-radius:var(--r-s);letter-spacing:.04em;box-shadow:none}
+
+/* 9 · LES ETIQUETTES PARTAGEES. .lbl (l etiquette d un champ) et .kl
+   (l etiquette d un chiffre) passent du 900 a 600 : une etiquette
+   etiquette, elle ne crie pas. Le chiffre (.kv) garde --fw-zahl. */
+.lbl{font-size:var(--t-mikro);font-weight:var(--fw-text);letter-spacing:.08em;color:var(--tx-muted)}
+.kl{font-size:var(--t-mikro);font-weight:var(--fw-text);letter-spacing:.08em}
+.kv{font-weight:var(--fw-zahl)}
+
+/* 10 · LES DEUX GRAISSES DE LA MAISON, MESUREES ECRAN PAR ECRAN. La mesure
+   du 08.10 (docs/AUTOPILOT/DISPO-444) trouvait du 700 partout ou un <b> ou
+   un <th> n avait pas de regle : c est la graisse du navigateur, pas celle
+   de la maison. Le selecteur d element ne bat aucune regle de classe : il
+   ne remplace que le defaut du navigateur. Puis les jetons qui criaient en
+   900 ou en pilule (Kasten, Stammdaten, Zahlen-Cockpit) prennent la voix
+   du .wchip, et les cartes du Cockpit leur filet de 2 px, comme la bande
+   Josan. */
+b,strong{font-weight:var(--fw-stark)}
+th{font-weight:var(--fw-text)}
+.k2-ic{font-size:var(--t-kopf)}
+.bei-seg-b{font-weight:var(--fw-text)}
+.btn-addp{font-weight:var(--fw-text);font-size:var(--t-klein);border:1px dashed var(--linie-stark);border-radius:var(--r-s);
+ background:var(--flaeche);color:var(--tinte)}
+.btn-addp:hover{border-color:var(--akzent);color:var(--akzent-tx);background:var(--flaeche)}
+[data-theme=dark] .btn-addp{background:var(--flaeche);border-color:var(--linie-stark);color:var(--tinte)}
+.sakra-chip{font-weight:var(--fw-text);border-radius:var(--r-s);letter-spacing:.04em}
+.psa-fn{font-weight:var(--fw-stark)}
+.kf-chip{font-weight:var(--fw-text);border-radius:var(--r-s);letter-spacing:.04em}
+.kf-item{border-left-width:2px}
+.team-pill{font-weight:var(--fw-text)}
+.sec-n{font-weight:var(--fw-stark)}
+
+/* 10 bis · CE QUE LA SECONDE MESURE A ENCORE TROUVE. Les Entscheidungen
+   (.ef-*) ecrivaient tout en 700 et leurs comptes dans une police a chasse
+   fixe : une seule police, Inter, et ses chiffres tabulaires. Le Zahlen-
+   Cockpit, le Lohn et les en-tetes de tableau gardaient du 700 et du 900. */
+.ef-e-t,.ef-schicht,.ef-box-l,.ef-fuss-r,.ef-zahl{font-weight:var(--fw-stark)}
+.ef-paar dt,.ef-chip,.ef-betroffen-t{font-weight:var(--fw-text)}
+.ef-akt>.ef-btn-stark{font-weight:var(--fw-text)}
+.ef-chip,.ef-zahl{border-radius:var(--r-s)}
+.ef-f-z,.ef-mono,.ef-zahl{font-family:var(--jf);font-variant-numeric:tabular-nums}
+.gf-metrik.alarm{font-weight:var(--fw-stark)}
+.chip-pick{font-weight:var(--fw-text);border-width:1px}
+.ma-punkt,.mp-l{font-weight:var(--fw-stark)}
+.ln-h4{font-weight:var(--fw-stark)}
+th>small{font-weight:var(--fw-text)}
+
+/* 10 ter · LES LISTES QUI DEPENDENT DES DONNEES SONT BORNEES (Wortlaut 442
+   et 457 : « Rien dans l app ne doit etre long a caise des donnés .il doit
+   avoir un systeme de taille fixe et un systeme de scroll »). Dans ce lot :
+   la somme de l import Excel (une ligne par personne du classeur), les
+   sections de l import (absences, inconnus) et les Tagesberichte du Kasten.
+   Borne en vh avec plafond en px, en-tete colle, defilement interieur ; le
+   tableau des personnes du Kasten l etait deja (.k2-teamwrap, 52vh). */
+[data-anker="import-vorschau.summe"]{max-height:min(52vh,460px);overflow:auto;overscroll-behavior:contain}
+[data-anker="import-vorschau.summe"] thead th{position:sticky;top:0;z-index:1;background:var(--flaeche)}
+.iv-sek{max-height:min(40vh,360px);overflow-y:auto;overscroll-behavior:contain}
+.iv-sek>.iv-sek-h{position:sticky;top:0;z-index:1;margin-top:0;padding:var(--sp-1) 0;background:var(--flaeche)}
+.k2-tblist{max-height:min(40vh,360px);overflow-y:auto;overscroll-behavior:contain}
+
+/* 11 · LES MICRO-INTERACTIONS COMMUNES (Wortlaut 453 : « un bouton qui
+   reagit legerement au clic, une validation avec une petite animation, un
+   menu qui apparait avec fluidite »). Trois gestes, aux jetons de cadence
+   (--tr-fix 120 ms, --tr-ein 200 ms), qui tombent a zero quand l appareil
+   demande moins de mouvement :
+   a. le geste presse s enfonce d un rien (.98), sur les classes de gestes
+      de la maison seulement : un transform global casserait les boutons
+      centres par translate ;
+   b. les menus, listes deroulantes, tiroirs et le Kasten ouvert entrent en
+      fondu, par l opacite seule (aucun transform : un dialogue centre par
+      translate ne doit pas sauter) ; le tiroir du telephone monte de 8 px ;
+   c. une case qui se coche, un jour qui se choisit, un geste qui passe a
+      « oui » respirent une fois, d un anneau pale a l or de la maison. */
+.btn,.btn-ghost,.btn-prim,.btn-addp,.k2-mini,.k2-chk,.k2-close,.k2-tag-dup,.k2-days .daychip,.k2-zusatz .linkbtn{
+ transition:background var(--tr-fix),border-color var(--tr-fix),color var(--tr-fix),box-shadow var(--tr-fix),transform var(--tr-fix)}
+.btn:active:not(:disabled),.btn-ghost:active:not(:disabled),.btn-prim:active:not(:disabled),.btn-addp:active:not(:disabled),
+.k2-mini:active:not(:disabled),.k2-chk:active,.k2-close:active,.k2-tag-dup:active,.k2-days .daychip:active,.k2-zusatz .linkbtn:active{transform:scale(.98)}
+@keyframes j444-ein{from{opacity:0}to{opacity:1}}
+@keyframes j444-hoch{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes j444-ja{0%{box-shadow:0 0 0 0 var(--akzent-weich)}45%{box-shadow:0 0 0 4px var(--akzent-weich)}100%{box-shadow:0 0 0 0 transparent}}
+[role=menu],[role=listbox],.k2-full,.k2-modal,.geld-banner.reihe{animation:j444-ein var(--tr-ein)}
+@media screen and (max-width:620px){
+ .k2-detail{animation:j444-hoch var(--tr-ein)}
+}
+input[type=checkbox]:checked,.k2-days .daychip.on,[aria-pressed=true]{animation:j444-ja 420ms ease-out 1}
+@media (prefers-reduced-motion:reduce){
+ [role=menu],[role=listbox],.k2-full,.k2-modal,.geld-banner.reihe,.k2-detail,
+ input[type=checkbox]:checked,.k2-days .daychip.on,[aria-pressed=true]{animation:none}
+ .btn:active:not(:disabled),.btn-ghost:active:not(:disabled),.btn-prim:active:not(:disabled),.btn-addp:active:not(:disabled),
+ .k2-mini:active:not(:disabled),.k2-chk:active,.k2-close:active,.k2-tag-dup:active,.k2-days .daychip:active,.k2-zusatz .linkbtn:active{transform:none}
+}
+/* ---- fin WORTLAUT 444 ---- */
 
 `;
