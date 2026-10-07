@@ -203,6 +203,28 @@ La marche à suivre, dans cet ordre, et aucun pas ne se saute :
    confirmation, une Ist-Zeit, un scan). Un Kasten qui porte du VÉCU ne se
    supprime pas sans que Wilfrid le voie nommé : la clause 375 dit que le vécu
    ne se copie pas, et il ne s'efface pas davantage par commodité.
+
+   L'outil : `node scripts/dispo/gelebtes-nennen.mjs <sauvegarde.json>`. Il
+   nomme chaque Kasten et ce qu'il porte, en clair. Codes de sortie : 1 si du
+   vécu est trouvé (la suppression s'arrête et remonte à Wilfrid), 0 si les
+   cases sont nettes, 2 si le fichier n'est pas lisible.
+
+   **AUCUN DE SES CODES NE VEUT DIRE « VAS-Y », ET IL FAUT LE SAVOIR AVANT DE
+   LE JOUER.** Le vécu ne vit pas tout entier dans la cellule :
+   `tagDuplizieren.js` le dit, « les confirmations et les Ist-Zeiten ne vivent
+   pas dans la cellule ». Un 0 signifie donc « rien DANS LES CASES », et l'outil
+   nomme lui-même les trois sources qu'il n'a pas lues. Elles se vérifient à la
+   main.
+
+   **ET IL NE SAIT PAS DÉMÊLER UNE CROIX IMPORTÉE D'UNE CROIX COCHÉE À LA
+   MAIN**, mesuré le 07.10 sur le vrai classeur : il nomme « Lohr Am Main »,
+   lundi et mardi, coche LN = « X ». Ces croix viennent du CLASSEUR, donc les
+   supprimer et réimporter les rendrait à l'identique ; une croix cochée DANS
+   L'APP après l'import, elle, serait perdue. Ces champs ne portent aucune
+   provenance, et l'application ne sait pas davantage trancher. Ignorer LN pour
+   « réparer » l'outil reviendrait à choisir au hasard de perdre la seconde
+   sorte. C'est donc l'outil qui NOMME et Wilfrid qui tranche, ce que le pas 2
+   demande depuis le début.
 3. SUPPRIMER les Kästen de ces deux semaines, et seulement ceux-là.
 4. IMPORTER depuis le classeur, avec la fenêtre 05.10 au 18.10, ET PAR LA PORTE
    DE L'APP, c'est à dire la Dispo-Vorschau. Ce n'est pas une préférence de
