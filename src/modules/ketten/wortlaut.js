@@ -30,6 +30,24 @@ export const SCHRITT_WORT = Object.freeze({
   "kette.schritt.unterkunft_beenden": "Unterkunft beenden",
   "kette.schritt.unterlagen_nachfordern": "Fehlende Unterlagen nachfordern",
   "kette.schritt.abschluss_vorbereiten": "Abschluss vorbereiten",
+  // 07.10.2026 · clause 385 (SMART v2, lot J partie 2) — le nouveau chantier.
+  "kette.schritt.baustelle_anlegen": "Baustelle im Wochenplan anlegen",
+  "kette.schritt.machbarkeit_entscheiden": "Machbarkeit prüfen und entscheiden",
+  "kette.schritt.posten_eroeffnen": "Offene Posten je Funktion eröffnen",
+  "kette.schritt.material_planen": "Material planen",
+  "kette.schritt.unterkunft_pruefen": "Unterkunft prüfen",
+  "kette.schritt.einweisung_vorbereiten": "Einweisung vorbereiten",
+  // — l'entrée d'une personne.
+  "kette.schritt.stammdaten_anlegen": "Stammdaten anlegen",
+  "kette.schritt.pflichtdokumente_einholen": "Pflichtdokumente einholen",
+  "kette.schritt.unterweisungen_zuweisen": "Unterweisungen zuweisen",
+  "kette.schritt.konto_einladen": "App-Zugang einladen",
+  "kette.schritt.planbar_pruefen": "Planbarkeit prüfen",
+  // — l'Audit-Probe.
+  "kette.schritt.probe_ziehen": "Audit-Probe ziehen",
+  "kette.schritt.luecken_schliessen": "Lücken schließen",
+  "kette.schritt.nachweis_paket_erstellen": "Nachweis-Paket erstellen",
+  "kette.schritt.meldung_vorbereiten": "Meldung vorbereiten",
 });
 
 /** L'effet annoncé AVANT le oui (§10). Aucune ne promet plus que la porte. */
@@ -46,6 +64,15 @@ export const WIRKUNG_WORT = Object.freeze({
   "kette.wirkung.unterlagen_nachfordern": "Eine Aufgabe geht an die zuständige Stelle. Sie entscheidet selbst.",
   "kette.wirkung.abschluss_vorbereiten": "Eine Aufgabe geht an die zuständige Stelle. Sie entscheidet selbst.",
   "kette.wirkung.kundeninformation": "Eine Aufgabe geht an das berechtigte Profil. Es sendet selbst, mit seinem Recht.",
+  // 07.10.2026 · clause 385 — les trois chaînes du lot J partie 2 : la phrase
+  // de la maison, sauf deux étapes qui ont quelque chose de plus à dire.
+  ...Object.fromEntries(["baustelle_anlegen", "machbarkeit_entscheiden", "posten_eroeffnen",
+    "material_planen", "unterkunft_pruefen", "einweisung_vorbereiten", "stammdaten_anlegen",
+    "pflichtdokumente_einholen", "unterweisungen_zuweisen", "planbar_pruefen", "probe_ziehen",
+    "luecken_schliessen", "nachweis_paket_erstellen"].map((c) =>
+    ["kette.wirkung." + c, "Eine Aufgabe geht an die zuständige Stelle. Sie entscheidet selbst."])),
+  "kette.wirkung.konto_einladen": "Eine Aufgabe geht an das berechtigte Profil. Es lädt selbst ein, mit seinem Recht; eine verschickte Einladung lässt sich nicht zurückholen.",
+  "kette.wirkung.meldung_vorbereiten": "Eine Aufgabe geht an die zuständige Stelle. Für diesen Schritt gibt es in der App keine Tür: er geschieht außerhalb.",
 });
 
 /** Ce qui ne se défait pas, et pourquoi. */
