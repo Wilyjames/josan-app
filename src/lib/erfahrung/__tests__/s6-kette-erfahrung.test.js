@@ -352,6 +352,26 @@ describe("S6-K ⑥ la leçon propose, la porte décide — prouvé dans la sourc
       // 02.10.2026 · Wortlaut 345 : le semis de démonstration écrit des leçons
       // d exemple par la porte de la mémoire ; il ne décide de rien.
       "lib/demo/erfahrung.demodata.js",
+      // ------------------------------------------------------------
+      //  07.10.2026 · SMART lot E (§2.4) — LE VOLET « VERBUNDEN ».
+      //
+      //  CE QUE CE CAS DÉFEND, et pourquoi le volet n'y contrevient pas : la
+      //  règle est qu'aucune porte qui ÉCRIT le plan, la paie, les
+      //  qualifications ou les droits ne lise l'Erfahrungsgedächtnis. Une
+      //  leçon est un souvenir, pas une autorisation, et le cas suivant garde
+      //  la frontière dans l'autre sens.
+      //
+      //  `lib/smart/verbunden.js` n'écrit rien du tout. Il RASSEMBLE ce qui est
+      //  relié à un objet en appelant les lectures qui servent déjà les écrans,
+      //  et pour les leçons c'est `lehrenFuer` — dont il garde les TROIS
+      //  sorties, `unklar` compris, avec le nom du champ qui manque. Il n'en
+      //  déduit aucune décision, n'en ferme aucune, n'en écrit aucune : son
+      //  seul effet est de MONTRER, avec un lien vers l'écran du domaine.
+      //
+      //  La frontière reste donc entière, parce que ce qui entre ici est une
+      //  lecture d'AFFICHAGE. Le jour où un fichier de ce nom se mettrait à
+      //  écrire, le cas suivant (`VERBOTEN`) et le Gate Sweep le diraient.
+      "lib/smart/verbunden.js",
     ]);
     expect(importeurs.filter((r) => !erlaubt.has(r))).toEqual([]);
   });

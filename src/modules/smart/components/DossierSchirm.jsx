@@ -37,8 +37,15 @@ import { DOSSIER_GRUND, dossierStandLesen } from "../../../lib/smart/dossier.js"
 import { dimensionWort } from "../../../lib/smart/dimensionen.js";
 
 /** Une section repliable. Fermée d'office quand elle n'a rien à montrer : on
- *  ne fait pas déplier une liste vide à quelqu'un qui cherche un fait. */
-function Teil({ titel, anker, leer = false, children }) {
+ *  ne fait pas déplier une liste vide à quelqu'un qui cherche un fait.
+ *
+ *  07.10.2026 — MAIS CE QUI EXPLIQUE UN SILENCE NE SE REPLIE PAS. Une section
+ *  non lue est fermée d'office, et son motif se trouvait DANS le pli : la
+ *  phrase qui dit pourquoi on ne sait rien n'apparaissait qu'après un clic.
+ *  Mesuré par le banc de rendu, qui monte vraiment la page. C'est la faute que
+ *  la maison connaît sous « la loi du pouce ne voit pas les dépliants ».
+ *  `ausserhalb` sort donc du pli ; le reste y demeure. */
+function Teil({ titel, anker, leer = false, ausserhalb = null, children }) {
   const [offen, setOffen] = useState(!leer);
   return (
     <section className={`ds-teil${leer ? " ds-leer-teil" : ""}`} data-anker={anker}>
@@ -46,6 +53,7 @@ function Teil({ titel, anker, leer = false, children }) {
         onClick={() => setOffen((x) => !x)}>
         <span className="ds-titel">{tt(titel)}</span>
       </button>
+      {ausserhalb}
       {offen && <div className="ds-inhalt">{children}</div>}
     </section>
   );
@@ -114,7 +122,8 @@ export default function DossierSchirm({ dossier, onGehZu = null }) {
       </header>
 
       {/* ---- L'ORIGINE : la Herkunft de chaque fait (§9) ---- */}
-      <Teil titel="Ursprung" anker="dossier.ursprung">
+      <Teil titel="Ursprung" anker="dossier.ursprung"
+        ausserhalb={ursprung.gelesen ? null : <Ungelesen grund={ursprung.grund} />}>
         {ursprung.gelesen ? (
           <dl className="ds-paare">
             <dt>{tt("Schicht")}</dt><dd>{ursprung.schicht || "—"}</dd>
@@ -127,14 +136,14 @@ export default function DossierSchirm({ dossier, onGehZu = null }) {
             <dt>{tt("Erfasst am")}</dt><dd>{ursprung.zeit || tt("nicht angegeben")}</dd>
             {!!ursprung.grundText && (<><dt>{tt("Grund")}</dt><dd>{ursprung.grundText}</dd></>)}
           </dl>
-        ) : <Ungelesen grund={ursprung.grund} />}
+        ) : null}
       </Teil>
 
       {/* ---- LES CONSÉQUENCES, module par module (§8.1) ---- */}
       <Teil titel="Folgen in anderen Modulen" anker="dossier.folgen"
-        leer={folgen.gelesen && !folgen.anzahl}>
-        {!folgen.gelesen ? <Ungelesen grund={folgen.grund} />
-          : folgen.anzahl ? folgen.gruppen.map((g) => (
+        leer={folgen.gelesen && !folgen.anzahl}
+        ausserhalb={folgen.gelesen ? null : <Ungelesen grund={folgen.grund} />}>
+        {!folgen.gelesen ? null : folgen.anzahl ? folgen.gruppen.map((g) => (
             <div key={g.dimension} className="ds-folge-gruppe" data-anker="dossier.folge-gruppe">
               <div className="ds-folge-dim">{tt(dimensionWort(g.dimension))}</div>
               <ul className="ds-liste">
@@ -156,8 +165,9 @@ export default function DossierSchirm({ dossier, onGehZu = null }) {
       </Teil>
 
       {/* ---- LA CHAÎNE, étape par étape ---- */}
-      <Teil titel="Kette" anker="dossier.kette" leer={!kette.gelesen}>
-        {!kette.gelesen ? <Ungelesen grund={kette.grund} /> : (
+      <Teil titel="Kette" anker="dossier.kette" leer={!kette.gelesen}
+        ausserhalb={kette.gelesen ? null : <Ungelesen grund={kette.grund} />}>
+        {!kette.gelesen ? null : (
           <>
             <div className="ds-kette-kopf">
               {!!kette.code && <span className="ds-name">{kette.code}</span>}
@@ -186,7 +196,8 @@ export default function DossierSchirm({ dossier, onGehZu = null }) {
       </Teil>
 
       {/* ---- LES PARTICIPANTS (§8.2 : chacun voit la part qui est à lui) ---- */}
-      <Teil titel="Beteiligte" anker="dossier.beteiligte">
+      <Teil titel="Beteiligte" anker="dossier.beteiligte"
+        ausserhalb={beteiligte.gelesen ? null : <Ungelesen grund={beteiligte.grund} />}>
         {beteiligte.gelesen ? (
           <ul className="ds-liste">
             {beteiligte.profile.map((p) => (
@@ -196,11 +207,12 @@ export default function DossierSchirm({ dossier, onGehZu = null }) {
               </li>
             ))}
           </ul>
-        ) : <Ungelesen grund={beteiligte.grund} />}
+        ) : null}
       </Teil>
 
       {/* ---- LA CLÔTURE : une condition, pas un bouton (§8.3) ---- */}
-      <Teil titel="Abschluss" anker="dossier.abschluss">
+      <Teil titel="Abschluss" anker="dossier.abschluss"
+        ausserhalb={abschluss.gelesen ? null : <Ungelesen grund={abschluss.grund} />}>
         {abschluss.gelesen ? (
           <>
             <div className="ds-abschluss">
@@ -211,13 +223,14 @@ export default function DossierSchirm({ dossier, onGehZu = null }) {
               {tt("Ein Dossier schließt sich auf einem Fakt, nie auf einen Klick.")}
             </div>
           </>
-        ) : <Ungelesen grund={abschluss.grund} />}
+        ) : null}
       </Teil>
 
       {/* ---- LE REPORT OU LE REFUS EN COURS ---- */}
       <Teil titel="Aufschub" anker="dossier.aufschub"
-        leer={aufschub.gelesen && !aufschub.vertagt && !(aufschub.ablehnungen || []).length}>
-        {!aufschub.gelesen ? <Ungelesen grund={aufschub.grund} /> : (
+        leer={aufschub.gelesen && !aufschub.vertagt && !(aufschub.ablehnungen || []).length}
+        ausserhalb={aufschub.gelesen ? null : <Ungelesen grund={aufschub.grund} />}>
+        {!aufschub.gelesen ? null : (
           <>
             {aufschub.vertagt && (
               <div className="ds-zeile" data-anker="dossier.vertagt">
@@ -247,9 +260,9 @@ export default function DossierSchirm({ dossier, onGehZu = null }) {
 
       {/* ---- L'HISTORIQUE, du premier geste au dernier ---- */}
       <Teil titel="Verlauf" anker="dossier.verlauf"
-        leer={verlauf.gelesen && !verlauf.eintraege.length}>
-        {!verlauf.gelesen ? <Ungelesen grund={verlauf.grund} />
-          : verlauf.eintraege.length ? (
+        leer={verlauf.gelesen && !verlauf.eintraege.length}
+        ausserhalb={verlauf.gelesen ? null : <Ungelesen grund={verlauf.grund} />}>
+        {!verlauf.gelesen ? null : verlauf.eintraege.length ? (
             <ol className="ds-liste ds-verlauf">
               {verlauf.eintraege.map((v) => (
                 <li key={v.id} className="ds-zeile">
