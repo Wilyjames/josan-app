@@ -2,6 +2,12 @@
 export default {
   "fr": {
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Aushänge zu bestätigen": "Avis à confirmer",
+    "Eine Anweisung hat sich seit deiner letzten Bestätigung geändert.": "Une consigne a changé depuis ta dernière confirmation.",
+    "geändert seit deiner Bestätigung": "modifié depuis ta confirmation",
+    "Im Schwarzen Brett lesen und bestätigen": "Lire et confirmer au tableau d'affichage",
+    "Lesen und bestätigen": "Lire et confirmer",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Nur die Administration schreibt im Wörterbuch.": "Seule l'administration écrit dans le dictionnaire.",
     "Wort für das Wörterbuch vorgeschlagen": "Mot proposé pour le dictionnaire",
     "Wort ins Wörterbuch aufgenommen": "Mot admis au dictionnaire",
@@ -12824,6 +12830,12 @@ export default {
   },
   "en": {
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Aushänge zu bestätigen": "Notices to confirm",
+    "Eine Anweisung hat sich seit deiner letzten Bestätigung geändert.": "An instruction has changed since your last confirmation.",
+    "geändert seit deiner Bestätigung": "changed since your confirmation",
+    "Im Schwarzen Brett lesen und bestätigen": "Read and confirm on the notice board",
+    "Lesen und bestätigen": "Read and confirm",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Nur die Administration schreibt im Wörterbuch.": "Only the administration writes to the dictionary.",
     "Wort für das Wörterbuch vorgeschlagen": "Word proposed for the dictionary",
     "Wort ins Wörterbuch aufgenommen": "Word added to the dictionary",
@@ -25625,6 +25637,12 @@ export default {
   },
   "tr": {
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Aushänge zu bestätigen": "Onaylanacak duyurular",
+    "Eine Anweisung hat sich seit deiner letzten Bestätigung geändert.": "Son onayından bu yana bir talimat değişti.",
+    "geändert seit deiner Bestätigung": "onayından bu yana değişti",
+    "Im Schwarzen Brett lesen und bestätigen": "Duyuru panosunda oku ve onayla",
+    "Lesen und bestätigen": "Oku ve onayla",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Nur die Administration schreibt im Wörterbuch.": "Sözlüğe yalnızca yönetim yazar.",
     "Wort für das Wörterbuch vorgeschlagen": "Sözlük için sözcük önerildi",
     "Wort ins Wörterbuch aufgenommen": "Sözcük sözlüğe alındı",
@@ -38425,6 +38443,12 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Aushänge zu bestätigen": "Ogłoszenia do potwierdzenia",
+    "Eine Anweisung hat sich seit deiner letzten Bestätigung geändert.": "Od twojego ostatniego potwierdzenia zmieniła się instrukcja.",
+    "geändert seit deiner Bestätigung": "zmienione od twojego potwierdzenia",
+    "Im Schwarzen Brett lesen und bestätigen": "Przeczytaj i potwierdź na tablicy ogłoszeń",
+    "Lesen und bestätigen": "Przeczytaj i potwierdź",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Nur die Administration schreibt im Wörterbuch.": "Do słownika pisze tylko administracja.",
     "Wort für das Wörterbuch vorgeschlagen": "Zaproponowano słowo do słownika",
@@ -51232,6 +51256,12 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Aushänge zu bestätigen": "Anunțuri de confirmat",
+    "Eine Anweisung hat sich seit deiner letzten Bestätigung geändert.": "O instrucțiune s-a schimbat de la ultima ta confirmare.",
+    "geändert seit deiner Bestätigung": "modificat de la confirmarea ta",
+    "Im Schwarzen Brett lesen und bestätigen": "Citește și confirmă pe avizier",
+    "Lesen und bestätigen": "Citește și confirmă",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Nur die Administration schreibt im Wörterbuch.": "Doar administrația scrie în dicționar.",
     "Wort für das Wörterbuch vorgeschlagen": "Cuvânt propus pentru dicționar",
