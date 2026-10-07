@@ -8490,3 +8490,5 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    identifiant Stammdaten), et ② se lit dans les colonnes de fonction de
    l'original du Leistungsnachweis : le rôle qui y a sa colonne est celui qui
    paie, l'autre mot est une précision, et le résultat s'inscrit ici.]
+
+[Clause 463, appliquée (bab3902ce, fusionné) : ① « Absperrposten » lu SIPO (100), l'original FWD et FSG imprime « A = Sicherungsposten / Absperrposten » ; ② « HFE Helfer » lu 425 (« V: HFE-Bediener ATWS » sur l'original InfraGO), « Helfer ATWS » et « ATWS Helfer » lus 375 HIB (« F: HIB » sur l'InfraGO, « G = Helfer im Bahnbetrieb » sur le FWD ; les originaux n'impriment ATWS que comme Bediener) : lecture de la légende par la coordination (456), à renverser d'un mot si Wilfrid veut 400 ; ③ « RINGO » lu Ringo Fischer par le nom, sans identifiant (aucune fiche dans le dépôt ; à relever dans les Stammdaten de production). KW 41 : 146 personnes, KW 42 : 99, plus aucune cellule inconnue.]
