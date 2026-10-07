@@ -6,6 +6,18 @@
    écrivent en même temps. La fenêtre qui tient le style y verse ce bloc d'un
    seul geste (clause 387). Ce fichier est la matière, pas la pose.
 
+   07.10.2026, au soir — LE DOSSIER REDESSINÉ (clause 427, Wilfrid : « la
+   partie dossier doit etre mieux designer »). Rendu seul : aucune ancre,
+   aucune phrase, aucune règle ne bouge. Ce qui change : la tête devient une
+   carte avec un filet de gravité en haut, le signe dans un médaillon, la
+   phrase en titre, et la lecture des sections en jauge ; chaque section est
+   une carte calme dont l'en-tête est en petites capitales d'or avec un
+   chevron qui tourne ; la chaîne est un fil vertical à pastilles (fait, à
+   approuver, bloqué, échoué, ouvert) ; la clôture est un encart d'or ; le
+   Verlauf est une frise. Les anciens noms de variables (--line, --card,
+   --muted, --rot) sont remplacés par les jetons de rôle de la coque, que
+   les deux thèmes définissent.
+
    AUCUNE COULEUR EN DUR : tout vient des variables du thème. Une couleur
    écrite ici serait fausse en mode sombre, et personne ne le verrait avant la
    première capture.
@@ -16,100 +28,207 @@
    « non remplie ».
    ============================================================ */
 
-.ds { display: flex; flex-direction: column; gap: 10px; }
+.ds { display: flex; flex-direction: column; gap: var(--sp-3); color: var(--tinte); }
 
 /* ---- la tête : le fait, et son urgence ---- */
 .ds-head {
-  display: flex; align-items: flex-start; gap: 10px;
-  padding: 12px 14px;
-  border: 1px solid var(--line); border-left-width: 4px;
-  border-radius: 10px; background: var(--card);
+  position: relative; display: flex; align-items: flex-start; gap: var(--sp-3);
+  padding: var(--sp-4) var(--sp-4) var(--sp-3);
+  border: 1px solid var(--linie); border-radius: var(--r-l);
+  background: var(--flaeche); box-shadow: var(--sh-1); overflow: hidden;
 }
-.ds-head-text { flex: 1 1 auto; min-width: 0; }
-.ds-ic { flex: 0 0 auto; font-size:var(--fs-xl); line-height: 1.2; }
-.ds-satz { font-weight: 800; overflow-wrap: break-word; }
-.ds-ursache { margin-top: 2px; font-size:var(--fs-sm); color: var(--muted); overflow-wrap: break-word; }
-.ds-stand { flex: 0 0 auto; font-size:var(--fs-xs); color: var(--muted); white-space: nowrap; }
-
+.ds-head::before {
+  content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px; background: var(--akzent);
+}
 /* L'urgence vient de la file ('schwere') et ne se réinvente pas ici. */
-.ds-rot { border-left-color: var(--rot, var(--line)); }
-.ds-orange { border-left-color: var(--orange, var(--line)); }
-.ds-info { border-left-color: var(--line); }
+.ds-rot::before { background: var(--st-gefahr); }
+.ds-orange::before { background: var(--st-warn); }
+.ds-info::before { background: var(--akzent); }
+.ds-head-text { flex: 1 1 auto; min-width: 0; }
+.ds-head > .ds-ic {
+  flex: 0 0 auto; display: inline-flex; align-items: center; justify-content: center;
+  width: 44px; height: 44px; border-radius: var(--r-voll);
+  background: var(--akzent-weich); border: 1px solid var(--linie);
+  font-size: var(--fs-xl); line-height: 1;
+}
+.ds-rot > .ds-ic { background: var(--st-gefahr-fl); }
+.ds-orange > .ds-ic { background: var(--st-warn-fl); }
+.ds-satz {
+  font-size: var(--fs-xl); font-weight: var(--fw-stark); line-height: var(--lh-eng);
+  color: var(--tinte); overflow-wrap: break-word;
+}
+.ds-rot .ds-satz { color: var(--st-gefahr); }
+.ds-ursache {
+  margin-top: var(--sp-1); font-size: var(--t-klein); line-height: var(--lh-text);
+  color: var(--tx-muted); overflow-wrap: break-word;
+}
+.ds-stand {
+  flex: 0 0 auto; display: flex; flex-direction: column; align-items: flex-end; gap: 4px;
+  font-size: var(--t-mikro); color: var(--tx-muted); white-space: nowrap;
+}
+.ds-stand b { font-size: var(--t-text); color: var(--tinte); font-variant-numeric: tabular-nums; }
+.ds-stand-balken {
+  display: block; width: 88px; height: 4px; border-radius: var(--r-voll);
+  background: var(--flaeche-tief); overflow: hidden;
+}
+.ds-stand-balken > i { display: block; height: 100%; border-radius: var(--r-voll); background: var(--akzent); }
 
 /* ---- les jetons : un état ou un nom, jamais une phrase ---- */
-.ds-marken { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; align-items: center; }
+.ds-marken { display: flex; flex-wrap: wrap; gap: 6px; margin-top: var(--sp-2); align-items: center; }
 .ds-dim {
-  font-size:var(--fs-xxs); letter-spacing: .04em; text-transform: uppercase;
-  color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px;
+  font-size: var(--fs-xxs); font-weight: var(--fw-stark); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--akzent-tx); background: var(--akzent-weich);
+  border: 1px solid var(--linie); border-radius: var(--r-voll); padding: 2px var(--sp-2);
 }
-.ds-zahl { font-variant-numeric: tabular-nums; font-weight: 800; }
-.ds-name { font-size:var(--fs-sm); color: var(--muted); overflow-wrap: break-word; }
-.ds-stumm { font-size:var(--fs-xs); font-style: italic; color: var(--muted); }
-.ds-ok { font-size:var(--fs-xs); font-weight: 700; }
-.ds-offen { font-size:var(--fs-xs); font-weight: 700; color: var(--muted); }
+.ds-zahl { font-variant-numeric: tabular-nums; font-weight: var(--fw-zahl); }
+.ds-marken .ds-zahl {
+  padding: 1px var(--sp-2); border-radius: var(--r-voll); background: var(--flaeche-tief); font-size: var(--t-klein);
+}
+.ds-name { font-size: var(--t-klein); color: var(--tx-muted); overflow-wrap: break-word; }
+.ds-marken .ds-name {
+  padding: 1px var(--sp-2); border: 1px solid var(--linie-weich); border-radius: var(--r-voll);
+}
+.ds-stumm { font-size: var(--t-mikro); font-style: italic; color: var(--tx-muted); }
+.ds-ok {
+  font-size: var(--t-mikro); font-weight: var(--fw-stark); color: var(--st-ok);
+  padding: 1px var(--sp-2); border-radius: var(--r-voll); background: var(--st-ok-fl);
+}
+.ds-offen {
+  font-size: var(--t-mikro); font-weight: var(--fw-stark); color: var(--tx-muted);
+  padding: 1px var(--sp-2); border-radius: var(--r-voll); border: 1px dashed var(--linie);
+}
 
-/* ---- les sections repliables ---- */
-.ds-teil { border: 1px solid var(--line); border-radius: 10px; background: var(--card); overflow: hidden; }
-.ds-kopf {
-  display: flex; align-items: center; width: 100%; min-height: 44px;
-  padding: 8px 12px; background: none; border: 0; cursor: pointer;
-  text-align: left; color: var(--text); font: inherit;
+/* ---- les sections : des cartes calmes, en-tête en petites capitales ---- */
+.ds-teil {
+  border: 1px solid var(--linie); border-radius: var(--r-m);
+  background: var(--flaeche); overflow: hidden; box-shadow: var(--sh-1);
 }
-.ds-kopf:hover { background: var(--line-soft); }
-.ds-titel { font-weight: 700; }
-.ds-inhalt { padding: 0 12px 12px; }
-.ds-leer-teil { opacity: .8; }
+.ds-kopf {
+  display: flex; align-items: center; gap: var(--sp-2); width: 100%; min-height: var(--tap);
+  padding: var(--sp-2) var(--sp-3); background: none; border: 0; cursor: pointer;
+  text-align: left; color: var(--akzent-tx); font: inherit;
+  transition: background var(--tr);
+}
+.ds-kopf:hover { background: var(--flaeche-tief); }
+.ds-kopf:focus-visible { outline: 2px solid var(--fokus); outline-offset: -2px; }
+.ds-kopf::after {
+  content: "›"; margin-left: auto; font-size: var(--fs-lg); line-height: 1; color: var(--tx-muted);
+  transition: transform var(--tr);
+}
+.ds-kopf[aria-expanded="true"]::after { transform: rotate(90deg); }
+.ds-titel {
+  font-size: var(--t-mikro); font-weight: var(--fw-stark); letter-spacing: .12em; text-transform: uppercase;
+}
+.ds-inhalt { padding: 0 var(--sp-3) var(--sp-3); }
+.ds-leer-teil { box-shadow: none; background: var(--flaeche-tief); }
+.ds-leer-teil .ds-kopf { color: var(--tx-muted); }
 
 /* ---- une source non lue : grise, mais JAMAIS cachée ---- */
-.ds-ungelesen { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; }
-.ds-ungelesen-wort { font-size:var(--fs-xs); font-style: italic; color: var(--muted); }
-.ds-grund { font-size:var(--fs-sm); color: var(--muted); overflow-wrap: break-word; }
+.ds-ungelesen {
+  display: flex; flex-direction: column; gap: 2px;
+  margin: 0 var(--sp-3) var(--sp-3); padding: var(--sp-2) var(--sp-3);
+  border: 1px dashed var(--linie); border-radius: var(--r-s); background: var(--flaeche-tief);
+}
+.ds > .ds-ungelesen { margin: 0; }
+.ds-ungelesen-wort {
+  font-size: var(--t-mikro); font-weight: var(--fw-stark); letter-spacing: .06em; text-transform: uppercase;
+  color: var(--tx-muted);
+}
+.ds-grund { font-size: var(--t-klein); color: var(--tx-muted); overflow-wrap: break-word; }
 
 /* ---- les listes ---- */
 .ds-liste { list-style: none; margin: 0; padding: 0; }
 .ds-zeile {
-  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
-  padding: 6px 0; border-top: 1px solid var(--line-soft);
+  display: flex; align-items: center; gap: var(--sp-2); flex-wrap: wrap;
+  padding: var(--sp-2) 0; border-top: 1px solid var(--linie-weich);
 }
 .ds-zeile:first-child { border-top: 0; }
-.ds-text { flex: 1 1 auto; min-width: min(100%, 18ch); overflow-wrap: break-word; }
-.ds-zeit { font-size:var(--fs-xs); color: var(--muted); font-variant-numeric: tabular-nums; }
+.ds-zeile > .ds-ic { font-size: var(--t-text); }
+.ds-text { flex: 1 1 12ch; min-width: 0; font-size: var(--t-text); overflow-wrap: break-word; }
+.ds-zeit { font-size: var(--t-mikro); color: var(--tx-muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 
 .ds-geh {
-  flex: 0 0 auto; min-height: 32px; padding: 4px 10px;
-  border: 1px solid var(--line); border-radius: 8px;
-  background: var(--card); color: var(--text); font: inherit; font-size:var(--fs-sm); cursor: pointer;
+  flex: 0 0 auto; display: inline-flex; align-items: center; min-height: 34px; padding: 0 var(--sp-3);
+  border: 1px solid var(--akzent); border-radius: var(--r-voll);
+  background: var(--akzent-weich); color: var(--akzent-tx);
+  font: inherit; font-size: var(--t-klein); font-weight: var(--fw-stark); cursor: pointer;
+  transition: background var(--tr), color var(--tr);
 }
-.ds-geh:hover { background: var(--line-soft); }
+.ds-geh:hover { background: var(--akzent); color: var(--akzent-tinte); }
+.ds-geh:focus-visible { outline: 2px solid var(--fokus); outline-offset: 1px; }
 
 /* ---- les conséquences, groupées par dimension ---- */
-.ds-folge-gruppe { padding: 6px 0; }
+.ds-folge-gruppe { padding: var(--sp-1) 0 var(--sp-2); }
+.ds-folge-gruppe + .ds-folge-gruppe { border-top: 1px solid var(--linie-weich); padding-top: var(--sp-2); }
 .ds-folge-dim {
-  font-size:var(--fs-xxs); letter-spacing: .04em; text-transform: uppercase;
-  color: var(--muted); margin-bottom: 2px;
+  font-size: var(--fs-xxs); font-weight: var(--fw-stark); letter-spacing: .08em; text-transform: uppercase;
+  color: var(--tx-muted); margin-bottom: 2px;
 }
 
-/* ---- la chaîne ---- */
-.ds-kette-kopf { display: flex; gap: 8px; align-items: center; padding: 4px 0 8px; flex-wrap: wrap; }
-.ds-kette-stand { font-size:var(--fs-xs); color: var(--muted); }
-.ds-schritt { font-size:var(--fs-xs); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
-.ds-schritt-erledigt { font-weight: 700; }
-.ds-schritt-offen { color: var(--muted); }
+/* ---- la chaîne : un fil vertical à pastilles ---- */
+.ds-kette-kopf { display: flex; gap: var(--sp-2); align-items: center; padding: 0 0 var(--sp-2); flex-wrap: wrap; }
+.ds-kette-stand {
+  font-size: var(--t-mikro); font-weight: var(--fw-stark); letter-spacing: .06em; text-transform: uppercase;
+  color: var(--akzent-tx);
+}
+.ds-kette-kopf .ds-zahl { margin-left: auto; font-size: var(--t-klein); }
+[data-anker="dossier.kette"] .ds-liste { position: relative; padding-left: var(--sp-4); }
+[data-anker="dossier.kette"] .ds-liste::before {
+  content: ""; position: absolute; left: 6px; top: var(--sp-3); bottom: var(--sp-3);
+  width: 2px; border-radius: var(--r-voll); background: var(--linie);
+}
+[data-anker="dossier.kette"] .ds-zeile { position: relative; border-top: 0; }
+[data-anker="dossier.kette"] .ds-zeile::before {
+  content: ""; position: absolute; left: calc(-1 * var(--sp-4) + 1px); top: 50%;
+  width: 12px; height: 12px; margin-top: -6px; border-radius: var(--r-voll);
+  background: var(--flaeche); border: 2px solid var(--linie);
+}
+[data-anker="dossier.kette"] .ds-zeile:has(.ds-schritt-erledigt)::before { background: var(--st-ok); border-color: var(--st-ok); }
+[data-anker="dossier.kette"] .ds-zeile:has(.ds-schritt-zu_genehmigen)::before { border-color: var(--akzent); background: var(--akzent-weich); }
+[data-anker="dossier.kette"] .ds-zeile:has(.ds-schritt-blockiert)::before { border-color: var(--st-warn); background: var(--st-warn-fl); }
+[data-anker="dossier.kette"] .ds-zeile:has(.ds-schritt-fehlgeschlagen)::before { border-color: var(--st-gefahr); background: var(--st-gefahr-fl); }
+.ds-schritt {
+  font-size: var(--t-mikro); font-weight: var(--fw-stark);
+  border: 1px solid var(--linie); border-radius: var(--r-voll); padding: 1px var(--sp-2); color: var(--tx-muted);
+}
+.ds-schritt-erledigt { color: var(--st-ok); border-color: var(--st-ok); background: var(--st-ok-fl); }
+.ds-schritt-zu_genehmigen { color: var(--akzent-tx); border-color: var(--akzent); background: var(--akzent-weich); }
+.ds-schritt-blockiert { color: var(--st-warn); border-color: var(--st-warn); background: var(--st-warn-fl); }
+.ds-schritt-fehlgeschlagen { color: var(--st-gefahr); border-color: var(--st-gefahr); background: var(--st-gefahr-fl); }
+.ds-schritt-offen { color: var(--tx-muted); border-style: dashed; }
 
 /* ---- la clôture : une condition, pas un bouton ---- */
-.ds-abschluss { padding: 6px 0; overflow-wrap: break-word; }
-.ds-hinweis { font-size:var(--fs-sm); font-style: italic; color: var(--muted); padding-top: 4px; }
-.ds-leer { padding: 6px 0; font-size:var(--fs-sm); color: var(--muted); }
+.ds-abschluss {
+  padding: var(--sp-2) var(--sp-3); border-left: 3px solid var(--akzent);
+  border-radius: 0 var(--r-s) var(--r-s) 0; background: var(--akzent-weich);
+  font-size: var(--t-text); font-weight: var(--fw-stark); color: var(--tinte); overflow-wrap: break-word;
+}
+.ds-hinweis { font-size: var(--t-klein); font-style: italic; color: var(--tx-muted); padding-top: var(--sp-2); }
+.ds-leer { padding: var(--sp-1) 0; font-size: var(--t-klein); color: var(--tx-muted); }
 
 /* ---- les paires clé/valeur de l'origine ---- */
-.ds-paare { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 6px 0 0; }
-.ds-paare dt { font-size:var(--fs-sm); color: var(--muted); }
-.ds-paare dd { margin: 0; overflow-wrap: break-word; min-width: 0; }
+.ds-paare {
+  display: grid; grid-template-columns: max-content minmax(0, 1fr); gap: var(--sp-2) var(--sp-4); margin: var(--sp-1) 0 0;
+}
+.ds-paare dt {
+  font-size: var(--fs-xxs); font-weight: var(--fw-stark); letter-spacing: .06em; text-transform: uppercase;
+  color: var(--tx-muted); padding-top: 2px;
+}
+.ds-paare dd { margin: 0; font-size: var(--t-text); overflow-wrap: break-word; min-width: 0; }
+/* 07.10.2026 : la provenance en morceaux (mot, nombre, renvoi), jamais une cle de machine. */
+.ds-herkunft-teil { display: inline; }
+
+/* ---- le Verlauf : une frise ---- */
+.ds-verlauf .ds-zeile { align-items: baseline; }
+.ds-verlauf .ds-zeit { flex: 0 0 auto; min-width: 11ch; }
 
 @media (max-width: 480px) {
-  .ds-dim { display: none; }
-  .ds-paare { grid-template-columns: 1fr; gap: 0 0; }
-  .ds-paare dt { margin-top: 6px; }
-  .ds-head { padding: 10px; }
+  .ds-paare { grid-template-columns: minmax(0, 1fr); gap: 0; }
+  .ds-paare dt { margin-top: var(--sp-2); }
+  .ds-head { padding: var(--sp-3); gap: var(--sp-2); }
+  .ds-head > .ds-ic { width: 36px; height: 36px; font-size: var(--fs-lg); }
+  .ds-satz { font-size: var(--fs-lg); }
   .ds-stand { display: none; }
+  .ds-geh { min-height: var(--tap); }
+  .ds-verlauf .ds-zeit { min-width: 0; }
 }
