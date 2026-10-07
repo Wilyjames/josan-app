@@ -27,7 +27,7 @@ import {
   DISPO_ALLOW, DROLE_ORDER, DROLE_LABEL, DROLE_IC, DROLE_DESC, DROLE_START,
   STATS_BASE, SCHREIB_BEREICHE, DARF_RECHTE_AENDERN, BILANZ_SECS, ROLE_TOPICS, TOPICS,
   KEIN_PROFIL, KEIN_PROFIL_TEXT,
-  istProfil, ansichtenVon, startAnsicht, droleListe, bilanzAbschnitte,
+  istProfil, ansichtenVon, startAnsicht, metierAnsicht, droleListe, bilanzAbschnitte,
   schreibRollen, darfSchreiben, schreibRechteFehler, unentziehbar, istAdmin, themenVon,
 } from "../roles.js";
 
@@ -100,7 +100,9 @@ describe("A1 · la matrice complete : quatorze profils fois quatre verbes", () =
     }
     // l autre cote, au meme instant : le master a toujours son menu entier
     expect(ansichtenVon("master")).toContain("diagnose");
-    expect(startAnsicht("master")).toBe("datencenter");
+    // 07.10.2026 · clause 384 (réponse 1) : l'arrivée est la Lage ; le métier du Master reste le Datencenter.
+    expect(startAnsicht("master")).toBe("lage");
+    expect(metierAnsicht("master")).toBe("datencenter");
     expect(bilanzAbschnitte("master")).toHaveLength(9);
     expect(droleListe({ drole: "master" })).toEqual(["master"]);
   });

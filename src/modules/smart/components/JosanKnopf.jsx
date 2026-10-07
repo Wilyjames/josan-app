@@ -14,7 +14,6 @@
 // ============================================================
 import { tt } from "../../../i18n.js";
 import { JosanMarke } from "./JosanBand.jsx";
-import { SMART_ANKER as A } from "../anker.js";
 
 /**
  * @param {object}   p
@@ -32,11 +31,11 @@ export default function JosanKnopf({ zahl = null, onOeffnen = null, beruf = "" }
   return (
     <button type="button"
       className={"jd-knopf no-print" + (z.gelesen ? "" : " jd-knopf-stumm") + (dringend ? " jd-knopf-rot" : "")}
-      data-anker={A.KNOPF} title={titel} aria-label={tt("Josan öffnen")}
+      data-anker="josan-knopf" title={titel} aria-label={tt("Josan öffnen")}
       onClick={onOeffnen}>
       <JosanMarke gross />
       {z.gelesen && Number.isFinite(+z.zahl) && +z.zahl > 0
-        ? <i className="jd-zahl" data-anker={A.KNOPF_ZAHL}>{z.zahl > 99 ? "99+" : z.zahl}</i>
+        ? <i className="jd-zahl" data-anker="josan-knopf-zahl">{z.zahl > 99 ? "99+" : z.zahl}</i>
         : null}
     </button>
   );

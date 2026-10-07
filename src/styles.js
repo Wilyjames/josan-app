@@ -17219,4 +17219,48 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
  .jd-band,.jd-knopf{display:none}
 }
 /* ---- fin SMART v2 - LOT A ---- */
+/* ============================================================
+   SMART v2 - LOT B (07.10.2026, clause 384 reponse 1) : LA LAGE, l ecran
+   d arrivee de chaque profil. Salutation et poste, Kompass, horizons en
+   onglets, sept cartes de dimension, livre des ordres. Jetons de P0.
+   ============================================================ */
+.lage{display:flex;flex-direction:column;gap:var(--sp-4);max-width:1100px}
+.lage-kopf{display:flex;align-items:center;gap:var(--sp-3);color:var(--akzent)}
+.lage-kopf-text{min-width:0}
+.lage-gruss{margin:0;font-size:var(--fs-2xl);line-height:1.3;font-weight:800;color:var(--tinte);overflow-wrap:break-word}
+.lage-beruf{margin:var(--sp-1) 0 0;font-size:var(--t-text);color:var(--tx-muted)}
+.lage-h{margin:0 0 var(--sp-2);font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.6px;
+ text-transform:uppercase;color:var(--tx-muted)}
+.lage-horizonte{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-3);
+ border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-1)}
+.lage-tabs{display:flex;gap:var(--sp-2);flex-wrap:wrap}
+.lage-tab{display:inline-flex;align-items:center;gap:var(--sp-2);min-height:var(--tap);padding:0 var(--sp-3);
+ border:1px solid var(--linie);border-radius:var(--r-voll);background:var(--flaeche);color:var(--tinte);
+ font-size:var(--t-klein);font-weight:var(--fw-stark);cursor:pointer}
+.lage-tab-an{background:var(--akzent-weich);border-color:var(--akzent);color:var(--akzent-tx)}
+.lage-liste{margin-top:var(--sp-2)}
+.lage-dim-liste{list-style:none;margin:0;padding:0;display:grid;gap:var(--sp-3);
+ grid-template-columns:repeat(auto-fill,minmax(240px,1fr))}
+.lage-dim{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0;padding:var(--sp-3);
+ border:1px solid var(--linie);border-left:3px solid var(--akzent);border-radius:var(--r-m);
+ background:var(--flaeche);box-shadow:var(--sh-1)}
+.lage-dim-stumm{border-left-color:var(--linie)}
+.lage-dim-kopf{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;min-width:0}
+.lage-dim-ic{font-size:var(--fs-lg)}
+.lage-dim-wort{font-size:var(--t-text);font-weight:var(--fw-stark);color:var(--tinte)}
+.lage-dim-zahl{margin-left:auto}
+.lage-dim-nicht{margin-left:auto;font-size:var(--t-mikro);color:var(--tx-muted);white-space:nowrap}
+.lage-dim-satz{margin:0;font-size:var(--t-klein);color:var(--tinte);overflow-wrap:break-word}
+.lage-dim-grund{margin:0;font-size:var(--t-mikro);color:var(--tx-muted);overflow-wrap:break-word}
+.lage-dim .jd-g{align-self:flex-start}
+@media (max-width:430px){
+ .lage{gap:var(--sp-3)}
+ .lage-dim-liste{grid-template-columns:1fr}
+ .lage-tab{flex:1 1 auto;justify-content:center}
+}
+@media screen and (min-width:1900px){
+ .lage{max-width:1400px}
+ .lage-dim-liste{grid-template-columns:repeat(auto-fill,minmax(300px,1fr))}
+}
+/* ---- fin SMART v2 - LOT B ---- */
 `;

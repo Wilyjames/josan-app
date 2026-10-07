@@ -45,6 +45,9 @@ import { DC_PAKET_ANKER, DC_PAKET_BAUTEIL, DC_PAKET_TOR } from "../../src/module
 // 01.10.2026 · S6 (Wortlaut 268 et 274) — les ancres de la carte « Erfahrung »
 // viennent de LEUR source, comme celles de la « Deckung ».
 import { ERFAHRUNG_ANKER, ERFAHRUNG_WIRT_ANKER } from "../../src/modules/erfahrung/anker.js";
+// 07.10.2026 · SMART v2, lot B (clauses 380 à 388) — les ancres de la Lage, de
+// leur source, comme les listes au-dessus.
+import { SMART_ANKER } from "../../src/modules/smart/anker.js";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const RACINE = join(ICI, "..", "..");
@@ -1176,6 +1179,12 @@ const maAbweichungGemountet = appQuelle.includes("<MaAbweichungMelden")
 // a demande le meme jour : « un module qui guide le Qualitatsmanager a avoir
 // un Ubersicht general de tt ce qu il a a faire ». Meme regle que les deux
 // autres : il n entre que si la coque le monte.
+// SMART v2, lot B (07.10.2026) — LA LAGE, l'écran d'arrivée de chaque profil
+// (clause 384, réponse 1). Même règle : le composant et sa porte vivent dans
+// l'hôte ; tant que la ligne d'hôte manque, le registre ne l'affirme pas.
+const lageGemountet = appQuelle.includes("<LageSchirm")
+  && appQuelle.includes('view==="lage"') && appQuelle.includes('data-anker="lage.tor"');
+
 const qmUebersichtGemountet = appQuelle.includes("<QmUebersicht")
   && appQuelle.includes('view==="qmcockpit"')
   // L ANCRE DE LA PORTE EST A L HOTE : une recette clique la porte avant que
@@ -1716,6 +1725,46 @@ const alt = JSON.parse(readFileSync(ZIEL, "utf8"));
  *  chaque passage, et n'y rentrent que si la mesure le permet — sans quoi une
  *  inscription faite un jour survivrait au jour où sa porte disparaît, et le
  *  registre affirmerait une porte qui n'existe plus. */
+if (lageGemountet) schirme.push({
+  id: "lage",
+  titel: "Lage — l'écran d'arrivée de chaque profil : Kompass, horizons, les sept dimensions, les ordres à Josan",
+  geboren: "2026-10-07",
+  klausel: "380 à 388 (le concept SMART V2, ses onze réponses, l'exécution), 384 réponse 1 (l'écran d'arrivée), 384 réponse 2 (le groupe SMART)",
+  phase: "SMART v2, lot B",
+  datei: "src/modules/smart/components/Lage.jsx",
+  // AU SOCLE COMMUN : chaque profil de disposition entre par sa Lage. Ce
+  // qu'elle MONTRE reste jugé fait par fait par la file unique.
+  profile: ["master", "chefin", "teamleiter", "einsatzleiter", "unterkunft",
+    "fahrgemeinschaft", "statistiker", "projektmanager", "lohn", "kraftstoff",
+    "fuhrpark", "verwaltung", "material", "lnb", "qm"],
+  tueren: [{
+    weg: "SMART > Lage",
+    sicht: "lage", wirt: "src/legacy/App.jsx", anker: ["lage.tor"],
+  }],
+  anker: ["lage.schirm", "lage.kopf", "lage.kompass", "lage.horizonte", "lage.horizont", "lage.horizont.leer", "lage.nicht-gelesen", "lage.dimensionen", "lage.dimension", "lage.dimension.zahl", "lage.dimension.stumm", "lage.dimension.oeffnen", "lage.auftraege"],
+  ankerGabarit: [],
+  rezepte: [
+    {
+      id: "lage-r1",
+      titel: "Une file non lue n'est pas une file vide",
+      gesten: ["Ouvrir lage.schirm avant que la file ait répondu."],
+      lesen: ["lage.nicht-gelesen est rendu ; aucun lage.horizont ne porte de compte ; la carte Kompass de lage.dimension porte lage.dimension.stumm et non zéro."],
+    },
+    {
+      id: "lage-r2",
+      titel: "Les sept dimensions, nommées, chacune avec son compte ou le mot de son manque",
+      gesten: ["Ouvrir lage.schirm avec une file lue."],
+      lesen: ["Sept lage.dimension, dans l'ordre Zwilling, Vorschau, Assistent, Erfahrung, Kompass, Kette, Radar ; chacune porte lage.dimension.zahl OU lage.dimension.stumm, jamais les deux, jamais aucun."],
+    },
+    {
+      id: "lage-r3",
+      titel: "Später reporte à demain six heures, et la tâche revient avec le matin",
+      gesten: ["Sur une phrase de lage.horizonte, cliquer josan-spaeter."],
+      lesen: ["La phrase disparaît ; la pastille de josan-knopf baisse d'une unité ; josan:smart:aufschuebe porte une entrée vertagt avec bis à six heures du lendemain."],
+    },
+  ],
+});
+
 if (qmUebersichtGemountet) schirme.push({
   id: "qm-uebersicht",
   titel: "QM-Übersicht — les six espaces du concept, ranges depuis la file unique",
@@ -1877,7 +1926,7 @@ if (maAbweichungGemountet) schirme.push({
 });
 
 const BEDINGTE_IDS = ["ma-dokument", "ln-postfach", "pflichten-deckung", "machbarkeit", "datencenter-nachweis-paket",
-  "nk-register", "qm-uebersicht", "ma-abweichung", "erfahrung-karte"];
+  "nk-register", "qm-uebersicht", "ma-abweichung", "erfahrung-karte", "lage"];
 const neuIds = new Set([...schirme.map((s) => s.id), ...BEDINGTE_IDS]);
 const neu = {
   ...alt,

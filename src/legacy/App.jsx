@@ -193,13 +193,15 @@ import MaSearch from "../components/MaSearch.jsx";
 // Mitarbeiter. L'écran ne calcule rien : `lib/sakra-mappe.js` lui remet une
 // Mappe où chaque section dit elle-même si elle a été mesurée.
 // 01.10.2026 · S4 (Wortlaut 268 §5, Wortlaut 274 §9)
-import Kompass from "../components/Kompass.jsx";
-import { kompassFuerProfil, KOMPASS_HEIMAT } from "../lib/kompass.js";
+// 07.10.2026 · SMART v2, lot B — le Kompass vit dans la Lage (modules/smart/Lage.jsx) ;
+// la coque ne le monte plus elle-même, et ne lit plus KOMPASS_HEIMAT.
 // 07.10.2026 · SMART v2, lot A (clauses 380 a 388) — la couche visible : la bande
 // « Josan denkt mit » en tête de chaque écran, le bouton Josan fixe, et les
 // reports du Kompass gardés sur l'appareil.
-import { JosanBand, JosanKnopf, geraeteSpeicher as smartSpeicher } from "../modules/smart/index.js";
+import { JosanBand, JosanKnopf, Lage as LageSchirm, geraeteSpeicher as smartSpeicher } from "../modules/smart/index.js";
 import { beifahrerFuer, josanZahl } from "../lib/smart/beifahrer.js";
+import { lageFuer } from "../lib/smart/lage.js";
+import { auftraegeLesen as smartAuftraegeLesen, auftragSetzen as smartAuftragSetzen, STAND as SMART_AUFTRAG_STAND } from "../lib/assistent/auftraege.js";
 import { aufschuebeLesen as smartAufschuebeLesen, spaeter as smartSpaeter } from "../lib/smart/aufschub.js";
 import { berufFuer as assistentBeruf } from "../lib/assistent/lesart.js";
 import { materialNichtErhaltenQuelle } from "../modules/material/nichterhalten.js";
@@ -3196,7 +3198,15 @@ const NAVG=[
  // unique, en première position ». C'est la SEULE entrée neuve de tout le
  // concept, et elle n'en remplace aucune : Zahlen-Cockpit et Berichte gardent
  // leur place à la lettre (menus sacrés, n°60).
- ["GESCHÄFTSFÜHRUNG",[["entscheidungen","Entscheidungen",I.alert],["gfcockpit","Zahlen-Cockpit",I.chart],["berichte","Berichte",I.doc]]],
+ // 07.10.2026 · SMART v2, lot B (clause 384, réponse 2 : « Groupe SMART dans le
+ // menu ») — LE GROUPE SMART EN TÊTE : la Lage (écran d'arrivée de chaque
+ // profil, réponse 1), le Josan-Assistent et les Entscheidungen. Les deux
+ // dernières entrées DÉMÉNAGENT ici, elles ne disparaissent pas : la clause 384
+ // succède à la clause 219 (D5) qui posait Entscheidungen en tête du groupe
+ // GESCHÄFTSFÜHRUNG, et au groupe ASSISTENT de la clause 325. L'Audit-Probe
+ // reste dans la QM-Übersicht (QUALITÄT) ; la Lage y mène par sa carte Radar.
+ ["SMART",[["lage","Lage",I.cockpit],["assistent","Josan-Assistent",I.chat],["entscheidungen","Entscheidungen",I.alert]]],
+ ["GESCHÄFTSFÜHRUNG",[["gfcockpit","Zahlen-Cockpit",I.chart],["berichte","Berichte",I.doc]]],
  // P5 : profil TEAMLEITER — coordination : todos de toutes les Abteilungen,
  // assigner, objectifs jour/semaine, überwachung de l'avancée, escalades.
  ["KOORDINATION",[["koord","Koordination",I.cockpit],["todosall","Alle Aufgaben",I.inbox],["ziele","Ziele",I.check],["ueberwachung","Überwachung",I.chart]]],
@@ -3212,7 +3222,7 @@ const NAVG=[
  // version comme c etait » — les DEUX entrées reviennent, à l'identique.
  // 01.10.2026 · Wortlaut 325 — LE JOSAN-ASSISTENT, le collegue virtuel de chaque
  // profil (concept version 4). En tete du menu : c est a lui qu on parle d abord.
- ["ASSISTENT",[["assistent","Josan-Assistent",I.chat]]],
+ // 07.10.2026 · SMART v2, lot B — le groupe ASSISTENT (clause 325) est absorbé par le groupe SMART en tête.
  ["PLANUNG",[["plan","Wochenplan",I.plan],["quartal","Wochen-Übersicht",I.grid],["bilanz","Wochenbilanz",I.rows],["postfach","Baustellen-Postfach",I.box],["datencenter","Datencenter",I.box],["fuel","Kraftstoff",I.fuel],["material","Material",I.box],["matverfolgung","Material-QR",I.qr],["ln","Leistungsnachweise",I.check],["notation","Notation & Stellungnahme",I.alert]]],
  ["KOMMUNIKATION",[["wa","WhatsApp",I.send],["unbest","Bestätigungen",I.clock],["durchfuehrung","Durchführung",I.check],["msgs","Mitteilungen",I.mail],["antr","Anträge",I.inbox],["abwesenheiten","Abwesenheiten",I.users]]],
  // P6 (Wortlaut §25) : réception des fichiers classés — chaque profil Dispo voit
@@ -4901,11 +4911,21 @@ function Dispo(props){
       <JosanBand beifahrer={beifahrerFuer(drole,view,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebe,erlaubt:allow})}
         onGehZu={(a)=>go(a.view,a.anker?{anker:a.anker}:undefined)}
         onSpaeter={(satz)=>{smartSpaeter(smartSpeicher(),{aufgabe:satz,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});setSmartAufschubTick(t=>t+1);}}
-        onLage={()=>go(KOMPASS_HEIMAT[drole]||startAnsicht(drole))}/>
-      {view===KOMPASS_HEIMAT[drole]&&<Kompass
-        kompass={kompassFuerProfil(drole,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebe})}
-        onGehZu={(v)=>go(v)}
-        onVertagen={(a)=>{smartSpaeter(smartSpeicher(),{aufgabe:a,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});setSmartAufschubTick(t=>t+1);}}/>}
+        onLage={()=>go("lage")}/>
+      {/* 07.10.2026 · SMART v2, lot B (clause 384, réponse 1) — LA LAGE, écran
+          d'arrivée de chaque profil : le Kompass y déménage depuis l'écran de
+          métier (KOMPASS_HEIMAT), avec les horizons, les sept dimensions et le
+          livre des ordres. Les sources que la coque ne lit pas encore (chaînes,
+          variantes, leçons) arrivent `undefined` : la Lage écrit « nicht
+          gemessen » et le mot de ce qui manque, jamais zéro. */}
+      {view==="lage"&&<div data-anker="lage.tor"><LageSchirm drole={drole} name={akteurPerson(verlaufAkteur())||""} jetzt={new Date().toISOString()}
+        lage={lageFuer(drole,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebe,erlaubt:allow,
+          quellen:{auftraege:smartAuftraegeLesen(smartSpeicher())}})}
+        onGehZu={(z)=>go(z.view,z.anker?{anker:z.anker}:undefined)}
+        onSpaeter={(satz)=>{smartSpaeter(smartSpeicher(),{aufgabe:satz,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});setSmartAufschubTick(t=>t+1);}}
+        onVertagen={(a)=>{smartSpaeter(smartSpeicher(),{aufgabe:a,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});setSmartAufschubTick(t=>t+1);}}
+        onAuftragAnnehmen={(a)=>{smartAuftragSetzen(smartSpeicher(),a&&a.id,SMART_AUFTRAG_STAND.ERLEDIGT);setSmartAufschubTick(t=>t+1);}}
+        onAuftragVerwerfen={(a)=>{smartAuftragSetzen(smartSpeicher(),a&&a.id,SMART_AUFTRAG_STAND.VERWORFEN,"Verworfen");setSmartAufschubTick(t=>t+1);}}/></div>}
         {/* 01.10.2026 · QM3 (fenêtre 5) — L ÜBERSICHT DU QUALITÄTSMANAGER.
             Wilfrid, le 01.10 : « il manque un module dans ce profil
             qui guide le Qualitatsmanager a avoir un übersicht general de tt ce

@@ -24,7 +24,6 @@ import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import { dimension, dimensionWort } from "../../../lib/smart/dimensionen.js";
 import { BEIFAHRER_GRUND } from "../../../lib/smart/beifahrer.js";
-import { SMART_ANKER as A } from "../anker.js";
 
 /** L'emblème de la couche : un « J » dans un cercle, dessiné sur place pour
  *  qu'aucune image ne se charge et qu'il suive la couleur d'accent. */
@@ -39,15 +38,22 @@ export function JosanMarke({ gross = false }) {
   );
 }
 
+/** UNE PHRASE DE JOSAN, exportée : la bande et la Lage la rendent de la même
+ *  façon. Sans `offen`/`onWarum` (la Lage), elle tient son « Warum » seule. */
+export function JosanSatz({ s, onGehZu = null, onSpaeter = null }) {
+  const [offen, setOffen] = useState(false);
+  return <Satz s={s} offen={offen} onWarum={() => setOffen((o) => !o)} onGehZu={onGehZu} onSpaeter={onSpaeter} />;
+}
+
 function Satz({ s, offen, onWarum, onGehZu, onSpaeter }) {
   const d = dimension(s.dimension);
   const namen = [...s.namen];
   if (s.wochentag && !s.namen.length) namen.push(tt(s.wochentag));
   return (
-    <li className={"jd-satz jd-" + (s.schwere || "info")} data-anker={A.SATZ}
+    <li className={"jd-satz jd-" + (s.schwere || "info")} data-anker="josan-satz"
       data-regel={s.regel} data-dimension={s.dimension} data-entscheidung={s.id}>
       <div className="jd-zeile">
-        <span className="jd-dim" data-anker={A.DIMENSION} title={d ? tt(d.satz) : ""}>
+        <span className="jd-dim" data-anker="josan-dimension" title={d ? tt(d.satz) : ""}>
           <span aria-hidden="true">{d ? d.ic : ""}</span> {tt(dimensionWort(s.dimension))}
         </span>
         {s.ic ? <span className="jd-ic" aria-hidden="true">{s.ic}</span> : null}
@@ -56,19 +62,19 @@ function Satz({ s, offen, onWarum, onGehZu, onSpaeter }) {
         {namen.length ? <span className="jd-namen">{namen.join(" · ")}</span> : null}
       </div>
       <div className="jd-gesten">
-        <button type="button" className="jd-g" data-anker={A.WARUM} aria-expanded={offen}
+        <button type="button" className="jd-g" data-anker="josan-warum" aria-expanded={offen}
           onClick={() => onWarum(offen ? null : s.id)}>{tt("Warum?")}</button>
         {onGehZu && s.aktion && s.aktion.view
-          ? <button type="button" className="jd-g jd-g-tun" data-anker={A.ERLEDIGEN}
+          ? <button type="button" className="jd-g jd-g-tun" data-anker="josan-erledigen"
             onClick={() => onGehZu(s.aktion, s)}>{tt("Erledigen")}</button>
           : null}
         {onSpaeter
-          ? <button type="button" className="jd-g" data-anker={A.SPAETER}
+          ? <button type="button" className="jd-g" data-anker="josan-spaeter"
             onClick={() => onSpaeter(s)}>{tt("Später")}</button>
           : null}
       </div>
       {offen
-        ? <div className="jd-warum" data-anker={A.WARUM + "-text"}>
+        ? <div className="jd-warum" data-anker="josan-warum-text">
           {s.ursache ? <p>{tt(s.ursache)}</p> : null}
           {d ? <p className="jd-warum-dim">{tt(d.satz)}</p> : null}
           {s.verantwortlichLabel
@@ -96,9 +102,9 @@ export default function JosanBand({ beifahrer, onGehZu = null, onSpaeter = null,
 
   if (!b.gelesen) {
     return (
-      <section className="jd-band jd-band-stumm no-print" data-anker={A.BAND} aria-label={tt("Josan denkt mit")}>
-        <div className="jd-kopf" data-anker={A.BAND_KOPF}><JosanMarke /><b>{tt("Josan denkt mit")}</b></div>
-        <p className="jd-leer" data-anker={A.NICHT_GELESEN}>{tt("Josan hat die Warteschlange noch nicht gelesen.")}</p>
+      <section className="jd-band jd-band-stumm no-print" data-anker="josan-band" aria-label={tt("Josan denkt mit")}>
+        <div className="jd-kopf" data-anker="josan-band-kopf"><JosanMarke /><b>{tt("Josan denkt mit")}</b></div>
+        <p className="jd-leer" data-anker="josan-nicht-gelesen">{tt("Josan hat die Warteschlange noch nicht gelesen.")}</p>
       </section>
     );
   }
@@ -106,8 +112,8 @@ export default function JosanBand({ beifahrer, onGehZu = null, onSpaeter = null,
   if (b.grund === BEIFAHRER_GRUND.NICHTS) return null;
 
   return (
-    <section className="jd-band no-print" data-anker={A.BAND} aria-label={tt("Josan denkt mit")}>
-      <div className="jd-kopf" data-anker={A.BAND_KOPF}>
+    <section className="jd-band no-print" data-anker="josan-band" aria-label={tt("Josan denkt mit")}>
+      <div className="jd-kopf" data-anker="josan-band-kopf">
         <JosanMarke /><b>{tt("Josan denkt mit")}</b>
         {b.weitere > 0 ? <span className="sm-chip" data-anker="josan-band-weitere" title={tt("Weitere Punkte auf diesem Bildschirm")}>+{b.weitere}</span> : null}
       </div>
@@ -120,7 +126,7 @@ export default function JosanBand({ beifahrer, onGehZu = null, onSpaeter = null,
         </ul>
         : null}
       {b.grund === BEIFAHRER_GRUND.ANDERSWO && onLage
-        ? <p className="jd-leer jd-anderswo" data-anker={A.ANDERSWO}>
+        ? <p className="jd-leer jd-anderswo" data-anker="josan-anderswo">
           <span>{tt("Hier ist nichts zu entscheiden; in deiner Lage wartet etwas.")}</span>
           <span className="sm-chip" data-anker="josan-anderswo-zahl">{b.anderswo}</span>
           <button type="button" className="jd-g jd-g-tun" onClick={onLage}>{tt("Lage öffnen")}</button>

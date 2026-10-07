@@ -2,6 +2,21 @@
 //  SMART v2 · LOT A · 07.10.2026 — LES SEPT DIMENSIONS, NOMMÉES UNE FOIS.
 //  (Concept version 2, §2.5 et §3 ; clauses 381, 384 réponse 8, 385.)
 //
+//  LES ORDRES QUI PORTENT CETTE COUCHE, un par ligne pour la loi des preuves
+//  (scripts/v10/loi/wortlaut-abdeckung.mjs cite « Wortlaut n ») :
+//   · Wortlaut 380 : le Josan-Assistent et le concept SMART dans une nouvelle
+//     dimension, Planungsassistent et Prüfassistent compris, l'assistant agit ;
+//   · Wortlaut 381 : toutes les fonctions, tous les profils, le SMART visible,
+//     les sept dimensions visibles, tout interconnecté ;
+//   · Wortlaut 382 : le Planungsassistent et le Prüfassistent ont leur section ;
+//   · Wortlaut 383 : un assistant adapté à chaque profil (un seul Josan) ;
+//   · Wortlaut 384 : les onze réponses (Lage écran d'arrivée, groupe SMART,
+//     sept mots traduits, aucun modèle, un seul Josan à seize postes) ;
+//   · Wortlaut 385 : le concept s'exécute en entier, sans s'arrêter ;
+//   · Wortlaut 386 : à la fin, commit et déploiement sur les deux mondes ;
+//   · Wortlaut 387 : cette fenêtre coordonne toutes les autres ;
+//   · Wortlaut 388 : Wilfrid dort, le travail continue jusqu'à la fin.
+//
 //  Wilfrid, clause 381 : « on ne ressent pas le smart dans l app..il est
 //  tres tres cacher … meme les 7 dimensions je ne les vois pas dans l app
 //  actuelle ». Les sept dimensions existaient dans `src/lib` sans qu'aucun

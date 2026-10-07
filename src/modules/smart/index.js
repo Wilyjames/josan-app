@@ -6,7 +6,8 @@
 //  `src/lib/smart/` (pures, jouées au banc sans DOM) ; les faits viennent de
 //  la file unique (`lib/entscheidungen.js`) par le Kompass (`lib/kompass.js`).
 // ============================================================
-export { default as JosanBand, JosanMarke } from "./components/JosanBand.jsx";
+export { default as JosanBand, JosanMarke, JosanSatz } from "./components/JosanBand.jsx";
+export { default as Lage } from "./components/Lage.jsx";
 export { default as JosanKnopf } from "./components/JosanKnopf.jsx";
 export { SMART_ANKER, SMART_ANKER_LISTE } from "./anker.js";
 export { geraeteSpeicher } from "./speicher.js";

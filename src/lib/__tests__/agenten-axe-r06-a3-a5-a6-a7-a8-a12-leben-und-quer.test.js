@@ -21,7 +21,7 @@ import { EVENTLOG_KEY } from "../verlauf.js";
 import { ttFor, LANGS } from "../../i18n.js";
 import {
   DISPO_ALLOW, DROLE_LABEL, SCHREIB_BEREICHE, KEIN_PROFIL, KEIN_PROFIL_TEXT,
-  istProfil, ansichtenVon, startAnsicht, droleListe, bilanzAbschnitte,
+  istProfil, ansichtenVon, startAnsicht, metierAnsicht, droleListe, bilanzAbschnitte,
   schreibRollen, darfSchreiben, schreibRechteFehler, unentziehbar,
   dispoEintragFaellig, MA_ANSICHT_SPERRWORT,
 } from "../roles.js";
@@ -57,7 +57,9 @@ describe("A3 · le cycle de vie d un droit, et ce que perd un homme retrograde",
     // ① CREE — le compte porte le profil ; il voit son ecran de metier
     const konto = { email: "eva@josan.de", droles: ["verwaltung"] };
     expect(droleListe(konto)).toEqual(["verwaltung"]);
-    expect(startAnsicht("verwaltung")).toBe("dokumente");
+    // 07.10.2026 · clause 384 (réponse 1) : l'arrivée est la Lage, le métier reste « dokumente ».
+    expect(startAnsicht("verwaltung")).toBe("lage");
+    expect(metierAnsicht("verwaltung")).toBe("dokumente");
     expect(darfSchreiben("abschluss", "verwaltung")).toBe(false);
 
     // ② DOTE — la GF lui ouvre la porte du mois
