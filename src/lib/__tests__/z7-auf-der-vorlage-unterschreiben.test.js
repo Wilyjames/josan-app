@@ -23,7 +23,7 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { feldInProzent } from "../dokument/original/unterschriftFelder.js";
+import { feldInProzent } from "../../components/vorlageFeld.js";
 import {
   UNTERSCHRIFT_FELDER, unterschriftFeld, lnwArt, vorlageArt, feldSeitenIndex,
   CHECKLISTE_VORLAGE_ID, KONTROLLE_VORLAGE_ID,

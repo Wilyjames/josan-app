@@ -66,7 +66,10 @@ export function planeNachholen(fehler, {
 } = {}) {
   if (!istVeralteterChunk(fehler) || !fenster) return null;
   const nochmal = () => versucheNeuLaden(fehler);
-  let besetzt = false;
+  // 07.10.2026 : declaree SANS valeur. Les deux branches ci-dessous
+  // l ecrivent, et une valeur initiale qu aucune lecture ne voit est une
+  // ligne morte que le lint nomme a juste titre.
+  let besetzt;
   try { besetzt = !!saisieLaeuftIrgendwo(); } catch { besetzt = false; }
   if (besetzt) return nachDerEingabe(() => saisieLaeuftIrgendwo(), nochmal);
   if (typeof navigator !== "undefined" && navigator.onLine === false) {
@@ -74,7 +77,7 @@ export function planeNachholen(fehler, {
     fenster.addEventListener("online", beiNetz, { once: true });
     return () => fenster.removeEventListener("online", beiNetz);
   }
-  let schon = 0;
+  let schon;
   try { schon = +sessionStorage.getItem(NACHGEHOLT) || 0; } catch { schon = 1; }
   if (schon >= 1) return null;
   try { sessionStorage.setItem(NACHGEHOLT, "1"); } catch { return null; }

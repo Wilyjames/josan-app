@@ -49,6 +49,22 @@ export default function SitzungsWache({
   const [lage, setLage] = useState({ lesbar: false, warnt: false, abgelaufen: false, restSekunden: null });
   const abgemeldet = useRef(false);
 
+  //  07.10.2026, MESURÉ AU NAVIGATEUR — LA PORTE VIT DANS UNE RÉFÉRENCE, ET
+  //  C'EST TOUT LE DÉFAUT QUE LE BANC NE POUVAIT PAS VOIR.
+  //
+  //  Premier jet : `onAbmelden` était dans les dépendances de l'effet. L'hôte
+  //  la passe en flèche (`onAbmelden={() => onHome()}`), donc une fonction
+  //  NEUVE à chaque rendu : l'effet se démontait et se remontait à chaque
+  //  rendu, et le montage compte comme un geste. Le compteur repartait donc de
+  //  zéro plusieurs fois par minute, et la session ne se fermait JAMAIS. Un
+  //  garde qui ne garde rien, et vert partout : aucun banc ne monte la coque,
+  //  et l'écran ne montrait rien — c'est précisément ce qu'il fallait voir.
+  //
+  //  La porte est donc tenue par une référence, mise à jour à part, et elle
+  //  sort des dépendances : l'effet se monte UNE fois, et l'horloge court.
+  const porte = useRef(onAbmelden);
+  useEffect(() => { porte.current = onAbmelden; }, [onAbmelden]);
+
   useEffect(() => {
     if (!aktiv || typeof window === "undefined") return undefined;
     const jetztMs = () => (jetzt ? new Date(jetzt).getTime() : Date.now());
@@ -61,9 +77,9 @@ export default function SitzungsWache({
       const l = sitzungsLage(letzte.current, jetztMs(), { fristMs, warnungMs });
       setLage(l);
       //  LA DÉCONNEXION N'ARRIVE QU'UNE FOIS, et seulement si la porte existe.
-      if (l.lesbar && l.abgelaufen && !abgemeldet.current && typeof onAbmelden === "function") {
+      if (l.lesbar && l.abgelaufen && !abgemeldet.current && typeof porte.current === "function") {
         abgemeldet.current = true;
-        onAbmelden({ grund: "inaktiv", fristMinuten: fristMinuten(fristMs) });
+        porte.current({ grund: "inaktiv", fristMinuten: fristMinuten(fristMs) });
       }
     };
     const uhr = window.setInterval(schlagen, Math.max(1000, Number(taktMs) || SITZUNG_TAKT_MS));
@@ -71,7 +87,7 @@ export default function SitzungsWache({
       window.clearInterval(uhr);
       for (const e of AKTIVITAET_EREIGNISSE) window.removeEventListener(e, merken);
     };
-  }, [aktiv, fristMs, warnungMs, jetzt, taktMs, onAbmelden]);
+  }, [aktiv, fristMs, warnungMs, jetzt, taktMs]);
 
   if (!aktiv || !lage.lesbar || !lage.warnt) return null;
 

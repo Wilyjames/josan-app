@@ -88,22 +88,3 @@ export function feldSeitenIndex(feld) {
   const n = feld && Number(feld.seite);
   return n > 0 ? n - 1 : 0;
 }
-
-// 07.10.2026 — venue de components/VorlageUnterschrift.jsx (un fichier de
-// composants n'exporte que des composants) : la case EN POURCENTAGES de la
-// feuille, que l'écran pose en calque.
-/** La case d'une feuille, en pourcentages de cette feuille, ou `null`. Pure :
- *  un banc la mesure sans navigateur. */
-export function feldInProzent(seite, feld) {
-  if (!seite || !feld) return null;
-  const B = Number(seite.pdfBreite), H = Number(seite.pdfHoehe);
-  if (!(B > 0) || !(H > 0)) return null;
-  const { x, y, w, h } = feld;
-  if (![x, y, w, h].every((v) => Number.isFinite(Number(v)))) return null;
-  return {
-    left: (x / B) * 100,
-    top: ((H - y - h) / H) * 100,
-    width: (w / B) * 100,
-    height: (h / H) * 100,
-  };
-}

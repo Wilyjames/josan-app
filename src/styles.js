@@ -17596,6 +17596,10 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 .ja-vst-chip{min-height:var(--tap);max-width:100%;overflow-wrap:break-word;text-align:left}
 .ja-vst-wort{font-weight:var(--fw-stark);color:var(--tx-muted)}
 
+/*  07.10.2026, MESURE AU NAVIGATEUR A 375 px : la correction ouverte sortait
+    de l ecran de 23 px (un champ de 230 px et un bouton de 129 px sur une
+    ligne qui ne se repliait pas). Au bureau, rien ne bouge : meme ligne,
+    meme bord droit a 1 280 px. */
 .ja-vst-edit{display:inline-flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1);max-width:100%}
 .ja-vst-feld{min-height:var(--tap);min-width:0;flex:1 1 140px;padding:0 var(--sp-2);
   font:var(--t-text);color:var(--tinte);background:var(--flaeche);
@@ -17848,5 +17852,57 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 
 
 
+
+/* ============================================================
+   07.10.2026 - LE BANDEAU DE LA SESSION QUI VA SE FERMER (clause 395).
+
+   SitzungsWache peignait quatre classes que la feuille ne connaissait pas :
+   .sw-band, .sw-text, .sw-rest et .sw-bleiben. Mesure du banc
+   design.klassen-existieren : « le texte s affiche sans mise en forme, sans
+   erreur ». C est le pire des deux mondes — l avertissement le PLUS urgent
+   de l application sortait en texte nu, sans fond, sans bouton reconnaissable,
+   au moment ou le lecteur a quinze secondes pour reagir.
+
+   OU IL SE POSE. En haut, fixe, au-dessus de tout : une session qui se ferme
+   n attend pas qu on fasse defiler. Le meme coin que la salutation .wtoast,
+   et un z-index plus haut qu elle, parce qu un avertissement passe devant une
+   politesse. Il reste SOUS les voiles et les modales (1000 et plus) : on ne
+   couvre pas une question posee par un bandeau qui informe.
+
+   POURQUOI IL N EST PAS ROUGE. Rien n est casse et personne n a fauté : la
+   session s endort, voila tout. Le jeton d avertissement (--st-warn) dit
+   « regarde maintenant » sans dire « tu as fait une erreur ». Le rouge est
+   reserve a ce qui bloque.
+
+   LE COMPTEUR EN CHIFFRES TABULAIRES, et ce n est pas un detail : sans
+   font-variant-numeric, « 15 » puis « 14 » puis « 9 » font sauter la ligne
+   entiere a chaque seconde, et l oeil suit la danse au lieu de lire.
+
+   AUCUNE COULEUR EN DUR, AUCUN ACCENT GRAVE : styles.js est un GABARIT.
+   ============================================================ */
+.sw-band{position:fixed;top:calc(var(--sp-2) + env(safe-area-inset-top));left:50%;
+ transform:translateX(-50%);z-index:9600;display:flex;align-items:center;
+ gap:var(--sp-3);flex-wrap:wrap;justify-content:center;
+ max-width:calc(100vw - 2 * var(--sp-3));box-sizing:border-box;
+ padding:var(--sp-2) var(--sp-3);border-radius:var(--r-voll);
+ border:1px solid var(--st-warn);background:var(--st-warn-fl);
+ box-shadow:var(--sh-2);color:var(--tinte)}
+.sw-text{font-size:var(--fs-sm);font-weight:var(--fw-stark);min-width:0;
+ overflow-wrap:break-word;max-width:var(--lese)}
+.sw-rest{flex:0 0 auto;font-size:var(--fs-sm);font-weight:var(--fw-zahl);
+ color:var(--st-warn);font-variant-numeric:tabular-nums}
+.sw-bleiben{flex:0 0 auto;min-height:var(--tap);padding:0 var(--sp-3);
+ border:1px solid var(--st-warn);border-radius:var(--r-voll);
+ background:var(--flaeche);color:var(--tinte);
+ font-family:inherit;font-size:var(--fs-sm);font-weight:var(--fw-stark);cursor:pointer}
+.sw-bleiben:hover{background:var(--flaeche-tief)}
+.sw-bleiben:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+/* Le telephone : le bandeau tient la largeur et le bouton reste au pouce. */
+@media screen and (max-width:430px){
+ .sw-band{left:var(--sp-2);right:var(--sp-2);transform:none;max-width:none;
+  border-radius:var(--r-m)}
+ .sw-bleiben{flex:1 1 100%}
+}
+/* ---- fin LE BANDEAU DE LA SESSION ---- */
 
 `;

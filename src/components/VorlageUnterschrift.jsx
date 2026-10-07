@@ -33,9 +33,9 @@
 // ============================================================
 import { tt } from "../i18n.js";
 import SignaturPad from "./SignaturPad.jsx";
-// La géométrie de la case vit avec la table des cases : ce fichier n'exporte
-// que des composants (react-refresh).
-import { feldInProzent } from "../lib/dokument/original/unterschriftFelder.js";
+// 07.10.2026 : la case vit dans son propre fichier — un fichier de composant
+// qui exporte aussi une fonction perd le rechargement a chaud.
+import { feldInProzent } from "./vorlageFeld.js";
 
 export default function VorlageUnterschrift({
   seite = null, feld = null, label = "", bild = null, onChange, padHoehe = 180,
