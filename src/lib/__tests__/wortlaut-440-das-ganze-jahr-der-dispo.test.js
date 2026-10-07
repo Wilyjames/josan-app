@@ -186,9 +186,10 @@ describe("⑤ Wortlaut 463 : Absperrposten est SIPO, le Helfer paie selon la lé
     expect(fn("Artem, Zuentin")).toMatchObject({ funktion: "100 SI", abgerechnet: "Artem, Zuentin" });
     expect(fn("Annie Begue")).toMatchObject({ funktion: "100 SI", abgerechnet: "Frau von Juri" });
   });
-  it("« Helfer » avec ATWS : 375 HIB, la lettre « F: HIB » de l'original InfraGO", () => {
-    expect(fn("Noute Michel").funktion).toMatch(/HIB/);
-    expect(fn("Honnore Nzoupet").funktion).toMatch(/HIB/);
+  it("« Helfer » avec ATWS : ni 375 ni 400, aucune fonction tant que Wilfrid n'a pas donné le code (Wortlaut 464 et 465)", () => {
+    expect(fn("Noute Michel").funktion).toBe("");
+    expect(fn("Honnore Nzoupet").funktion).toBe("");
+    expect(JSON.stringify(b.days[3].z.bemerkungen)).toContain("Helfer ATWS: Honnore Nzoupet");
     expect(JSON.stringify(b.days[3].z.bemerkungen)).toContain("Atws Helfer: Noute Michel");
   });
   it("« Helfer » avec HFE : 425, la lettre « V: HFE-Bediener ATWS »", () => {

@@ -31,7 +31,7 @@ import { describe, it, expect } from "vitest";
 import * as XLSX from "xlsx";
 import {
   DISPO_BLATT_MUSTER, DISPO_TAG_SPALTEN, DISPO_SPALTEN_SCHRITT, DISPO_TD_ARTIKEL,
-  DISPO_SCHREIBWEISEN, spalteName, kundeAnrTeilen, dispoMengeTeilen, dispoKontaktLesen,
+  DISPO_SCHREIBWEISEN, DISPO_HELFER_MIT, spalteName, kundeAnrTeilen, dispoMengeTeilen, dispoKontaktLesen,
   dispoAbsenzLesen, dispoTextErkennen, dispoErkennen, dispoLesen, dispoZusammenfuehren,
 } from "../dispoImport.js";
 import { packWeek, unpackWeek, zusatzZusammenfassen } from "../woche.js";
@@ -222,6 +222,11 @@ describe("UNITÉ · la grille et la découpe", () => {
     // 08.10.2026 : Wortlaut 463 ①, « Absperrposten » est SIPO (Wilfrid : « oui »).
     expect(DISPO_SCHREIBWEISEN).toEqual({ BED: "ATWS BED", ABSPERRPOSTEN: "SIPO" });
     expect(funktionsCode("SIPO"), "Wortlaut 463 ① : Absperrposten = 100").toBe("100");
+    // Wortlaut 463 ② puis 464 et 465 : seul « HFE » mène le Helfer à une
+    // fonction (425) ; « Helfer ATWS » n'est ni 375 ni 400 tant que Wilfrid
+    // n'a pas donné le code, donc ATWS n'a AUCUNE entrée.
+    expect(DISPO_HELFER_MIT).toEqual({ "425": "HFE" });
+    expect(funktionsCode("HFE")).toBe("425");
     expect(funktionsCode("BAE"), "Wortlaut 223 §28 : BAE = 250 BAE").toBe("250");
     expect(funktionsCode("BE"), "l'ancien sigle reste lu").toBe("250");
     // « BED » est entré le 29.09 : Wortlaut 250 (4), « BED = Bedienner », et la
