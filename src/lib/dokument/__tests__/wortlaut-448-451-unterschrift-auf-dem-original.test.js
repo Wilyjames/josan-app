@@ -31,6 +31,8 @@ import {
   LNW_ORIGINAL_SCHLUESSEL, lnwStueckGilt, gueltigeAusgabe, ausgabeAusserKategorie, stueckAufOriginal,
 } from "../lnwOriginal.js";
 import { sammleDokumente } from "../../../modules/datencenter/logic.js";
+import { emptyBlock } from "../../woche.js";
+import { fassungUeberholt, planStaendeDesDokuments } from "../fassungStand.js";
 import { postfachLesen } from "../../../modules/ln/postfach.js";
 
 await import("jspdf");
@@ -233,5 +235,40 @@ describe("452 · la version signée reste telle qu'elle est ; un changement fait
     expect(n.dokument.version).toBe(v1.version + 1);
     expect(n.dokument.unterschriften).toEqual([]);
     expect(v1.unterschriften.map((u) => u.zone)).toEqual(["sakra"]);
+  });
+});
+
+// ============================================================
+describe("452 · la porte de signature lit le dernier état du plan (lnwStand.js, lot 410)", () => {
+  function welt(stand) {
+    const b = emptyBlock();
+    b.titles = Array(7).fill("P-Baustelle Muster");
+    b.days[0] = { ...b.days[0], uhrzeit: "07:00-15:00", kunde: "P-Kunde", anr: "A-9001", sid: "s-448-0",
+      ...(stand ? { stand } : {}) };
+    b.pers = [{ perDay: Array(7).fill(null).map((_, i) => (i === 0 ? { funktion: "150 SA", gemeldet: "P-Sakra Muster" } : {})) }];
+    return [{ tag: "15.06-21.06.26", monday: "2026-06-15", blocks: [b] }];
+  }
+  const dok = { id: "dok-452", vorlage: "LNW-INFRAGO", version: 1, zustand: "gesendet",
+    baustelle: "15.06-21.06.26|0", zeitraum: { von: "2026-06-15", bis: "2026-06-21" },
+    erstelltAm: "2026-06-18T06:00:00.000Z", erstelltVon: "P-Manager", unterschriften: [] };
+
+  it("le plan changé APRÈS la version : la signature se refuse, et le refus dit quand et par qui", () => {
+    const weeks = welt({ am: "2026-06-19T08:00:00.000Z", von: "P-Planer" });
+    expect(planStaendeDesDokuments(weeks, dok).map((p) => p.sid)).toContain("s-448-0");
+    const r = fassungUeberholt(dok, weeks);
+    expect(r && r.code).toBe("fassung_vom_plan_ueberholt");
+    expect(r.planAm).toBe("2026-06-19T08:00:00.000Z");
+    expect(r.planVon).toBe("P-Planer");
+    expect(r.text).toMatch(/neue Fassung/);
+  });
+
+  it("le plan changé AVANT la version, ou sans date : rien n'est bloqué sur une inconnue", () => {
+    expect(fassungUeberholt(dok, welt({ am: "2026-06-17T08:00:00.000Z", von: "P-Planer" }))).toBe(null);
+    expect(fassungUeberholt(dok, welt(null))).toBe(null);
+    expect(fassungUeberholt(dok, null), "le plan non lu ne refuse rien").toBe(null);
+  });
+
+  it("hors Leistungsnachweis, ce lot ne juge pas", () => {
+    expect(fassungUeberholt({ ...dok, vorlage: "Baustellen-Checkliste" }, welt({ am: "2026-06-19T08:00:00.000Z" }))).toBe(null);
   });
 });

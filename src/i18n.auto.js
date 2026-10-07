@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Der Wochenplan wurde nach dieser Fassung geändert. Unterschrieben wird erst die neue Fassung mit dem letzten Stand.": "Le planning de la semaine a été modifié après cette version. On ne signe que la nouvelle version, au dernier état.",
     // 08.10.2026 - Wortlaut 410, 449, 452 : le dernier etat modifie, dit a l ecran
     "Letzter Stand": "Dernier état",
     "Korrektur des Leistungsnachweis-Managers": "Correction du gestionnaire des Leistungsnachweise",
@@ -13053,6 +13055,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Der Wochenplan wurde nach dieser Fassung geändert. Unterschrieben wird erst die neue Fassung mit dem letzten Stand.": "The weekly plan was changed after this version. Only the new version with the latest state is signed.",
     // 08.10.2026 - Wortlaut 410, 449, 452 : le dernier etat modifie, dit a l ecran
     "Letzter Stand": "Latest state",
     "Korrektur des Leistungsnachweis-Managers": "Correction by the Leistungsnachweis manager",
@@ -26084,6 +26088,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Der Wochenplan wurde nach dieser Fassung geändert. Unterschrieben wird erst die neue Fassung mit dem letzten Stand.": "Haftalık plan bu sürümden sonra değiştirildi. Yalnızca son durumu içeren yeni sürüm imzalanır.",
     // 08.10.2026 - Wortlaut 410, 449, 452 : le dernier etat modifie, dit a l ecran
     "Letzter Stand": "Son durum",
     "Korrektur des Leistungsnachweis-Managers": "Leistungsnachweis yöneticisinin düzeltmesi",
@@ -39115,6 +39121,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Der Wochenplan wurde nach dieser Fassung geändert. Unterschrieben wird erst die neue Fassung mit dem letzten Stand.": "Plan tygodniowy zmieniono po tej wersji. Podpisuje się dopiero nową wersję z najnowszym stanem.",
     // 08.10.2026 - Wortlaut 410, 449, 452 : le dernier etat modifie, dit a l ecran
     "Letzter Stand": "Ostatni stan",
     "Korrektur des Leistungsnachweis-Managers": "Korekta menedżera Leistungsnachweis",
@@ -52152,6 +52160,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Der Wochenplan wurde nach dieser Fassung geändert. Unterschrieben wird erst die neue Fassung mit dem letzten Stand.": "Planul săptămânal a fost modificat după această versiune. Se semnează doar noua versiune, cu ultima stare.",
     // 08.10.2026 - Wortlaut 410, 449, 452 : le dernier etat modifie, dit a l ecran
     "Letzter Stand": "Ultima stare",
     "Korrektur des Leistungsnachweis-Managers": "Corectura managerului Leistungsnachweis",
