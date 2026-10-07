@@ -8286,3 +8286,17 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    Blatt, Sakra…) ne se joint plus au PDF ni à l'envoi ; ce qu'elle disait
    vit à l'écran de la Vorbereitung et dans le Postfach (liste des manques),
    pas dans le document remis au client.]
+
+« Ca ne doit pas etre parmis les document des leistungsnachweis..pareil pour lrs checkliste et le baustelle kontrol..pour ces 3 cathegories de document c est le template que je t ai donné qui fait foi..pas celui erzeugt par l app » (08.10.2026, Wilfrid, CEO, à 0 h 30, dans la fenêtre de coordination, après la clause 450)
+
+[→ (451) POUR TROIS CATÉGORIES DE DOCUMENTS, LEISTUNGSNACHWEIS, CHECKLISTE ET
+   BAUSTELLENKONTROLLE, LE TEMPLATE DONNÉ PAR WILFRID FAIT FOI, PAS CELUI
+   ENGENDRÉ PAR L'APP ; LES DOCUMENTS ENGENDRÉS PAR L'APP NE FIGURENT PAS
+   PARMI LES DOCUMENTS DE CES CATÉGORIES. Reçu le 08.10.2026, généralisation
+   des clauses 449 et 450. Dans la Ablage, le Postfach, l'Akte, le Datencenter
+   et les envois : seuls les originaux de Wilfrid remplis (et leurs scans
+   signés) sont des documents de ces trois catégories ; les pièces « erzeugt
+   aus dem Josan-Cockpit » de ces catégories ne se produisent plus, ne se
+   classent plus et ne s'envoient plus ; celles qui existent déjà sont
+   écartées de la liste (marquées comme engendrées par le système, hors
+   catégorie), sans effacer de donnée.]
