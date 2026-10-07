@@ -17,7 +17,10 @@ export function letzterTagMitTeam(block, d) {
   if (!block) return -1;
   for (let x = d - 1; x >= 0; x--) {
     const on = block.days[x] && (tagGeplant(block.days[x]));
-    const hat = (block.pers || []).some((pp) => clean(pp.perDay[x]?.gemeldet) || clean(pp.perDay[x]?.funktion));
+    // Wortlaut 436 (07.10.2026) : la personne planifiee est celle de
+    // « abgerechnet als » ; une ligne substituee sans « gemeldet » est une
+    // equipe aussi. Seule la Doppelschicht lit « gemeldet » seul.
+    const hat = (block.pers || []).some((pp) => clean(pp.perDay[x]?.abgerechnet) || clean(pp.perDay[x]?.gemeldet) || clean(pp.perDay[x]?.funktion));
     if (on && hat) return x;
   }
   return -1;

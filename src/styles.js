@@ -18484,4 +18484,37 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 
 /* ---- fin S10 quater JOSAN-ASSISTENT ---- */
 
+/* ============================================================
+   WORTLAUT 435 . 07.10.2026 - EFFACER UNE LIGNE, EFFACER UNE BAUSTELLE.
+   « on doit egalement pouvoir löschen un baustelle..ce n est pas le cas
+   actuelement...on doit pouvoir löschen une ligne.. ». Les deux gestes
+   vivent sur le bandeau de la ligne (a cote de Soll) et dans le Kasten
+   ouvert. Ils ont la voix des autres gestes de filet ; le rouge ne vient
+   qu au survol, et seulement sur le lisere et le mot : un geste destructeur
+   se reconnait, il ne crie pas avant qu on le touche. Jetons seulement.
+   ============================================================ */
+.wm-zl-loeschen:hover,.wm-zl-loeschen:focus-visible{border-color:var(--st-gefahr);color:var(--st-gefahr);background:var(--st-gefahr-fl)}
+[data-theme=dark] .wm-zl-loeschen:hover,[data-theme=dark] .wm-zl-loeschen:focus-visible{background:var(--st-gefahr-fl);color:var(--st-gefahr)}
+.k2-mini[data-anker="kasten.zeile-loeschen"]{width:auto;padding:0 10px;font-size:var(--t-klein);font-weight:var(--fw-text);white-space:nowrap}
+/* ---- fin WORTLAUT 435 ---- */
+
+/* ============================================================
+   WORTLAUT 437 . 07.10.2026 - LE PLANUNGSASSISTENT A UNE HAUTEUR NORMALE.
+   « le plannungsassistant ne doit pas etre long en fonction des données.il
+   doit avoir une taille normal..pour resoudre le probleme on peut
+   scroller...faut pas que les infos le rende extrement long ».
+   Mesure a 1280 x 900 avant ce bloc : le panneau rendait 859 px, dont 769
+   pour son corps, sur la semaine de demo. Le corps (.pa2-koerper : la phrase,
+   les onglets, la liste Zu tun, les propositions) recoit une hauteur
+   maximale et defile a l interieur ; l en-tete (.pa2-kopf) reste au-dessus,
+   hors du defilement. Le tiroir du telephone garde sa propre hauteur.
+   ============================================================ */
+@media (min-width:621px){
+ .pa2-koerper{max-height:min(56vh,560px);overflow-y:auto;overscroll-behavior:contain;
+  padding-right:var(--sp-1);scrollbar-gutter:stable}
+}
+/* Sous 621 px, le corps est le TIROIR (.pa2-koerper.pa2-auf, 86vh, defile
+   deja) : la regle du bureau ne le touche pas. */
+/* ---- fin WORTLAUT 437 ---- */
+
 `;

@@ -8109,3 +8109,45 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    des clauses 241 ① (effektiveZelle) et 378 (« Doppelschicht : garder
    gemeldet »). Toute lecture directe de « gemeldet » hors Doppelschicht est
    un défaut à corriger, et le banc le garde.]
+
+« le plannungsassistant ne doit pas etre long en fonction des données.il doit avoir une taille normal..pour resoudre le probleme on peut scroller...faut pas que les infos le rende extrement long » (07.10.2026, Wilfrid, CEO, à 23 h 45, dans la fenêtre de coordination)
+
+[→ (437) LE PLANUNGSASSISTENT A UNE HAUTEUR NORMALE, QUELLES QUE SOIENT LES
+   DONNÉES : SES INFORMATIONS DÉFILENT À L'INTÉRIEUR, ELLES NE L'ALLONGENT
+   PLUS. Reçu le 07.10.2026. Le panneau (Planungsassistent du Wochenplan, ses
+   bandeaux Optimierbar, Unterkunft-Fälle, Plan / Ist, Simulation, et sa liste
+   de propositions) reçoit une hauteur maximale au niveau de l'écran, un
+   défilement propre à l'intérieur, l'en-tête qui reste visible ; au
+   téléphone comme au bureau, clair et sombre.]
+
+« pour faire tout ca tu vas lancer les agent sonnet 5.5 ou opus 5 selon la neccité ..u les lancera en parallel pour faire en une fois tout ce qui reste..tu lance le nombre d agent neccessaire..meme dans l autre fenetre... » (07.10.2026, Wilfrid, CEO, à 23 h 52, dans la fenêtre de coordination, sur la liste de ce qui reste)
+
+[→ (438) TOUT CE QUI RESTE SE FAIT EN UNE FOIS, PAR DES AGENTS LANCÉS EN
+   PARALLÈLE, SONNET 5.5 OU OPUS 5 SELON LE BESOIN, AUTANT QU'IL EN FAUT, ET
+   AUSSI DANS L'AUTRE FENÊTRE. Reçu le 07.10.2026. Règles tenues : chaque
+   agent dans son worktree et sa branche, aucune suite complète pendant la
+   chaîne, la RAM décide du nombre, merge-tree avant de poser, le sha annoncé
+   à la coordination qui juge et fusionne ; les gestes réservés à Wilfrid
+   (production, admin-accounts) restent à lui.]
+
+« tu prend tou ce que tu fais now et tout ce qui reste a faire et tu confie cela aux agents » (07.10.2026, Wilfrid, CEO, à 23 h 54, dans la fenêtre de coordination)
+
+[→ (439) CE QUE LA COORDINATION FAIT MAINTENANT ET TOUT CE QUI RESTE EST CONFIÉ
+   AUX AGENTS. Reçu le 07.10.2026, précision de la clause 438 : la coordination
+   ne code plus elle-même ; elle lance, juge, fusionne et tient le registre.
+   Confié : la cinquième chaîne (dix rouges à corriger, suite, déploiement,
+   mesure), l'effacement d'une ligne de personne dans le Kasten (435, seconde
+   lecture), 410 ① à ③, Kraftstoff (416, 419), l'Audit-Mappe et Q7 (396),
+   dossier-chic (427), N4 à N6 (407, 417), la porte planSchreiben.]
+
+« n oublie pas aussi d adapter l import du einsatzplannung par rapport au fichier excel que j ai mis ici.. » (07.10.2026, Wilfrid, CEO, à 23 h 56, dans la fenêtre de coordination, avec le chemin "C:\Users\wilfr\Downloads\Einsatzplanung Dispo 2026 (3).xlsx" donné à la clause 434)
+
+[→ (440) L'IMPORT DE L'EINSATZPLANUNG DANS L'APP S'ADAPTE AU CLASSEUR
+   « Einsatzplanung Dispo 2026 (3).xlsx » DU DOSSIER Downloads, DANS SON ÉTAT
+   DU 07.10 À 23 H 28. Reçu le 07.10.2026, dans la suite de la clause 397
+   (le lecteur de la Dispo adapté à ce classeur) : chaque feuille de semaine
+   se lit colonne par colonne sans perte (postes ouverts, rôles, Fahrer,
+   Scheibensteller, heures Excel, SAP, Share-ID, remarques), l'import à
+   blanc (dispo-trockenlauf, dispo-unklar) ne laisse rien d'inconnu sur les
+   KW 41 et 42, et l'import depuis l'écran produit les mêmes Kästen que le
+   remplacement de la clause 433.]

@@ -1,6 +1,13 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Diese Zeile wirklich löschen?": "Supprimer vraiment cette ligne ?",
+    "nur diese Woche": "cette semaine seulement",
+    "Die Baustelle bleibt in den anderen Wochen bestehen.": "Le chantier reste présent dans les autres semaines.",
+    "OK, Zeile löschen": "OK, supprimer la ligne",
+    "Nur diese Zeile löschen: die Kästen dieser Baustelle in dieser Woche": "Supprimer seulement cette ligne : les Kästen de ce chantier dans cette semaine",
+    "Baustelle überall löschen: alle Wochen, mit allem, was dazugehört": "Supprimer le chantier partout : toutes les semaines, avec tout ce qui s'y rattache",
     "Bewerten, Maßnahme, Wirksamkeit, Abschluss: jeder Fall geht diese Schritte, und das Register nennt bei jedem, was noch fehlt.": "Évaluer, mesure, efficacité, clôture : chaque cas suit ces étapes, et le registre indique à chacune ce qui manque encore.",
     "Der Kopf nennt den Stand des Registers: wie viele Fälle offen sind und wie viele auf ihre Wirksamkeit warten.": "L'en-tête donne l'état du registre : combien de cas sont ouverts et combien attendent leur vérification d'efficacité.",
     "Die Akte einer Baustelle sammelt ihre Nachweise. Dieser Knopf öffnet sie.": "Le dossier d'un chantier rassemble ses justificatifs. Ce bouton l'ouvre.",
@@ -12954,6 +12961,13 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Diese Zeile wirklich löschen?": "Really delete this row?",
+    "nur diese Woche": "this week only",
+    "Die Baustelle bleibt in den anderen Wochen bestehen.": "The site remains in the other weeks.",
+    "OK, Zeile löschen": "OK, delete row",
+    "Nur diese Zeile löschen: die Kästen dieser Baustelle in dieser Woche": "Delete only this row: this site's boxes in this week",
+    "Baustelle überall löschen: alle Wochen, mit allem, was dazugehört": "Delete the site everywhere: all weeks, with everything that belongs to it",
     "Bewerten, Maßnahme, Wirksamkeit, Abschluss: jeder Fall geht diese Schritte, und das Register nennt bei jedem, was noch fehlt.": "Assessment, action, effectiveness, closure: every case goes through these steps, and the register names what is still missing at each one.",
     "Der Kopf nennt den Stand des Registers: wie viele Fälle offen sind und wie viele auf ihre Wirksamkeit warten.": "The header gives the state of the register: how many cases are open and how many are waiting for their effectiveness check.",
     "Die Akte einer Baustelle sammelt ihre Nachweise. Dieser Knopf öffnet sie.": "A site's file gathers its evidence. This button opens it.",
@@ -25886,6 +25900,13 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Diese Zeile wirklich löschen?": "Bu satır gerçekten silinsin mi?",
+    "nur diese Woche": "yalnızca bu hafta",
+    "Die Baustelle bleibt in den anderen Wochen bestehen.": "Şantiye diğer haftalarda kalmaya devam eder.",
+    "OK, Zeile löschen": "Tamam, satırı sil",
+    "Nur diese Zeile löschen: die Kästen dieser Baustelle in dieser Woche": "Yalnızca bu satırı sil: bu şantiyenin bu haftadaki kutuları",
+    "Baustelle überall löschen: alle Wochen, mit allem, was dazugehört": "Şantiyeyi her yerden sil: tüm haftalar, ona ait her şeyle birlikte",
     "Bewerten, Maßnahme, Wirksamkeit, Abschluss: jeder Fall geht diese Schritte, und das Register nennt bei jedem, was noch fehlt.": "Değerlendirme, önlem, etkinlik, kapanış: her vaka bu adımlardan geçer ve kayıt her birinde neyin eksik olduğunu belirtir.",
     "Der Kopf nennt den Stand des Registers: wie viele Fälle offen sind und wie viele auf ihre Wirksamkeit warten.": "Başlık kaydın durumunu verir: kaç vaka açık ve kaç tanesi etkinlik kontrolünü bekliyor.",
     "Die Akte einer Baustelle sammelt ihre Nachweise. Dieser Knopf öffnet sie.": "Bir şantiyenin dosyası kanıtlarını toplar. Bu düğme onu açar.",
@@ -38818,6 +38839,13 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Diese Zeile wirklich löschen?": "Czy na pewno usunąć ten wiersz?",
+    "nur diese Woche": "tylko ten tydzień",
+    "Die Baustelle bleibt in den anderen Wochen bestehen.": "Budowa pozostaje w pozostałych tygodniach.",
+    "OK, Zeile löschen": "OK, usuń wiersz",
+    "Nur diese Zeile löschen: die Kästen dieser Baustelle in dieser Woche": "Usuń tylko ten wiersz: Kästen tej budowy w tym tygodniu",
+    "Baustelle überall löschen: alle Wochen, mit allem, was dazugehört": "Usuń budowę wszędzie: wszystkie tygodnie, ze wszystkim, co do niej należy",
     "Bewerten, Maßnahme, Wirksamkeit, Abschluss: jeder Fall geht diese Schritte, und das Register nennt bei jedem, was noch fehlt.": "Ocena, działanie, skuteczność, zamknięcie: każdy przypadek przechodzi te etapy, a rejestr wskazuje przy każdym, czego jeszcze brakuje.",
     "Der Kopf nennt den Stand des Registers: wie viele Fälle offen sind und wie viele auf ihre Wirksamkeit warten.": "Nagłówek podaje stan rejestru: ile przypadków jest otwartych i ile czeka na sprawdzenie skuteczności.",
     "Die Akte einer Baustelle sammelt ihre Nachweise. Dieser Knopf öffnet sie.": "Akta budowy gromadzą jej dowody. Ten przycisk je otwiera.",
@@ -51756,6 +51784,13 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Diese Zeile wirklich löschen?": "Chiar ștergeți acest rând?",
+    "nur diese Woche": "doar săptămâna aceasta",
+    "Die Baustelle bleibt in den anderen Wochen bestehen.": "Șantierul rămâne în celelalte săptămâni.",
+    "OK, Zeile löschen": "OK, șterge rândul",
+    "Nur diese Zeile löschen: die Kästen dieser Baustelle in dieser Woche": "Șterge doar acest rând: casetele acestui șantier din această săptămână",
+    "Baustelle überall löschen: alle Wochen, mit allem, was dazugehört": "Șterge șantierul peste tot: toate săptămânile, cu tot ce ține de el",
     "Bewerten, Maßnahme, Wirksamkeit, Abschluss: jeder Fall geht diese Schritte, und das Register nennt bei jedem, was noch fehlt.": "Evaluare, măsură, eficacitate, închidere: fiecare caz parcurge acești pași, iar registrul spune la fiecare ce lipsește încă.",
     "Der Kopf nennt den Stand des Registers: wie viele Fälle offen sind und wie viele auf ihre Wirksamkeit warten.": "Antetul dă starea registrului: câte cazuri sunt deschise și câte așteaptă verificarea eficacității.",
     "Die Akte einer Baustelle sammelt ihre Nachweise. Dieser Knopf öffnet sie.": "Dosarul unui șantier adună dovezile sale. Acest buton îl deschide.",
