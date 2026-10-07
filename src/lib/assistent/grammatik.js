@@ -374,7 +374,7 @@ function alleAusTabelle(tabelle, n, sprache) {
     const staemme = [...(eintrag[sprache] || []), ...SPRACHEN.flatMap((s) => (s === sprache ? [] : eintrag[s] || []))];
     for (const stamm of staemme) {
       if (stamm.includes(" ")) {
-        if (n.includes(stamm)) { out.push({ id, text: stamm }); break; }
+        if (n.includes(stamm)) { out.push({ id, text: stamm, laenge: stamm.length }); break; }
         continue;
       }
       //  LA TOLÉRANCE AUX FAUTES NE VAUT PAS POUR LES MOTS COURTS. Mesuré le
@@ -385,16 +385,12 @@ function alleAusTabelle(tabelle, n, sprache) {
       //  entre deux langues n'existe plus.
       const treffer = w.find((m) => m === stamm || m.startsWith(stamm)
         || (stamm.length >= 6 && fastGleich(m, stamm)));
-      if (treffer) { out.push({ id, text: treffer }); break; }
+      if (treffer) { out.push({ id, text: treffer, laenge: stamm.length }); break; }
     }
   }
   return out;
 }
 
-/** Le premier mot de la table que la phrase porte. */
-function ausTabelle(tabelle, n, sprache) {
-  return alleAusTabelle(tabelle, n, sprache)[0] || null;
-}
 
 /** L'objet de la phrase quand elle en porte plusieurs : le plus précis gagne
  *  (`OBJEKT_RANG`). Les autres restent lisibles dans `objekte`. */
@@ -451,8 +447,23 @@ export function lesen(text, optionen = {}) {
     return wert;
   };
 
-  const v = roh ? ausTabelle(VERBEN, n, sprache) : null;
   const o = roh ? objektAus(n, sprache) : { beste: null, alle: [] };
+  // 07.10.2026 — DEUX RÈGLES DE LECTURE DU VERBE, mesurées sur « Je pose un
+  // congé » et « Cere concediu » :
+  //  ① un mot déjà lu comme OBJET n'est pas aussi un verbe — la racine
+  //    polonaise « co » prenait « congé » et « combustibil » pour « zeig ».
+  //    Sauf pour les verbes qui portent le nom de leur objet (`material`,
+  //    `abweichung`), où le même mot dit les deux ;
+  //  ② sur un MÊME mot, la racine la plus longue gagne : « cere » est le verbe
+  //    de la demande, pas la racine roumaine « ce » de la question.
+  //  Hors de ces deux cas, l'ordre de la table décide comme avant.
+  const objektWort = new Map(o.alle.map((x) => [x.text, x.id]));
+  const verbKandidaten = roh ? alleAusTabelle(VERBEN, n, sprache)
+    .filter((x) => !objektWort.has(x.text) || objektWort.get(x.text) === x.id) : [];
+  const v = verbKandidaten.length
+    ? verbKandidaten.filter((x) => x.text === verbKandidaten[0].text)
+      .sort((a, b) => b.laenge - a.laenge)[0]
+    : null;
   const verb = v ? merken("verb", v.id, v.text) : null;
   const objekt = o.beste ? merken("objekt", o.beste.id, o.beste.text) : null;
   const objekte = o.alle.map((x) => x.id);

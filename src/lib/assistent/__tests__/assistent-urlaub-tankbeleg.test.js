@@ -84,10 +84,12 @@ describe("UNIT · ④ TÉMOINS : rien d'autre ne change de sens", () => {
       expect(bei, w).toEqual(["erinnere"]);
     }
   });
-  it("une question sur le congé reste une question", () => {
+  it("une question sur le congé ne devient pas une demande de congé", () => {
     const l = lire("Wie viel Urlaub habe ich noch?");
     expect(l.objekt).toBe("urlaub");
-    expect(zuAuftrag(l).auftrag).toBeNull();
+    expect(l.verb).toBe("zeig");
+    const a = zuAuftrag(l).auftrag;
+    expect(a && a.id).not.toBe("urlaub-beantragen");
   });
 });
 
