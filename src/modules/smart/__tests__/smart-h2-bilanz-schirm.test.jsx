@@ -13,7 +13,8 @@ import { describe, it, expect } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { readFileSync } from "node:fs";
-import BilanzSchirm, { BILANZ_LISTEN, DANACH_WORT, GRUND_WORT } from "../components/BilanzSchirm.jsx";
+import BilanzSchirm from "../components/BilanzSchirm.jsx";
+import { BILANZ_LISTEN, DANACH_WORT, GRUND_WORT } from "../bilanzWorte.js";
 import { bilanzFuer, DANACH } from "../../../lib/smart/bilanz.js";
 
 const ZR = { von: "2026-10-05", bis: "2026-10-11" };

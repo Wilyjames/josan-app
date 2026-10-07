@@ -13,33 +13,11 @@
 // ============================================================
 import { tt } from "../../../i18n.js";
 import { BILANZ_STAND } from "../../../lib/smart/bilanz.js";
+import { BILANZ_LISTEN, DANACH_WORT, GRUND_WORT, QUELLE_WORT } from "../bilanzWorte.js";
 
 /** Les cinq listes, dans l'ordre où l'on raisonne : ce qui a marché, ce qui
  *  a disparu sans qu'on sache pourquoi, puis les reports, les refus, les
  *  décisions. Les mots sont des clés de traduction. */
-export const BILANZ_LISTEN = Object.freeze([
-  { id: "angenommen", titel: "Angenommen und erledigt", hinweis: "Verschwunden nach einer protokollierten Handlung." },
-  { id: "verschwunden", titel: "Verschwunden, Ursache nicht gemessen", hinweis: "Keine protokollierte Handlung, oder die Quelle hat geschwiegen." },
-  { id: "vertagt", titel: "Vertagt", hinweis: "Was aus dem Aufschub geworden ist." },
-  { id: "abgelehnt", titel: "Abgelehnt", hinweis: "Mit Grund, und ob es trotzdem eingetreten ist." },
-  { id: "geschlossen", titel: "Mit Entscheidung geschlossen", hinweis: "Von einer Person mit Grund geschlossen." },
-]);
-
-export const DANACH_WORT = Object.freeze({
-  wieder_da: "wieder da", geloest: "erledigt", noch_vertagt: "noch vertagt",
-  trotzdem_da: "trotzdem eingetreten", verschaerft: "verschärft", unklar: "unklar",
-});
-export const GRUND_WORT = Object.freeze({
-  ohne_geste: "ohne protokollierte Handlung",
-  quelle_stumm: "Quelle hat geschwiegen",
-  verlauf_nicht_gelesen: "Verlauf nicht gelesen",
-});
-
-/** La SOURCE d'une ligne, dite par un mot de la maison : un identifiant de
- *  code (« aufschuebe ») ne s'affiche jamais. */
-export const QUELLE_WORT = Object.freeze({
-  verlauf: "Verlauf", aufschuebe: "Kompass", akten: "Entscheidung", entscheidungen: "Aufgabenliste",
-});
 
 const datum = (z) => String(z || "").slice(0, 10);
 
