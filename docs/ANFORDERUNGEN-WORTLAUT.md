@@ -8263,3 +8263,16 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    sur l'original avec la signature à sa place, la pièce archivée avec sa
    version, le Verlauf qui dit qui a signé et quand, le Postfach qui le
    montre, et rien d'inventé quand une zone manque.]
+
+« la version  du leistungsnachweis est uniquement celui du template que j ai donné...les template du leistungnacweis fait par le systeme lui meme dit etre ignorer. » (08.10.2026, Wilfrid, CEO, à 0 h 26, dans la fenêtre de coordination, après la clause 448)
+
+[→ (449) LA VERSION DU LEISTUNGSNACHWEIS EST UNIQUEMENT CELLE DU TEMPLATE
+   DONNÉ PAR WILFRID ; LES TEMPLATES DE LEISTUNGSNACHWEIS FABRIQUÉS PAR LE
+   SYSTÈME LUI-MÊME SONT IGNORÉS. Reçu le 08.10.2026, dans la suite des
+   clauses 230 (manuels LNW Cockpit, six Abbildungen par client), 393, 448.
+   Partout où l'app produit, remplit, signe, prépare ou archive un
+   Leistungsnachweis, la Vorlage est l'original fourni par Wilfrid (fichiers
+   d'original relevés, lib/dokument/original) ; toute Vorlage engendrée par
+   le code (gabarit maison, PDF reconstruit) ne se propose plus, ne se
+   remplit plus et ne se signe plus ; là où l'original manque pour un
+   client, l'écran le dit et n'invente pas de modèle.]
