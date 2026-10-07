@@ -1,5 +1,5 @@
 // ============================================================
-//  Module `smart` — SMART v2 · 07.10.2026 (clauses 380 à 387).
+//  Module `smart` — SMART v2 · 07.10.2026 (Wortlaut, clauses 380 à 387).
 //
 //  L'écran seulement : la couche visible du concept (la bande « Josan denkt
 //  mit », le bouton Josan, puis la Lage). Les règles vivent dans

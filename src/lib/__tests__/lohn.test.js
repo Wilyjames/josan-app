@@ -106,6 +106,18 @@ describe("zuschlaegeFuer — règles par défaut (sd=null → ZUSCHLAG_DEF), tau
     expect(z.list[1].h).toBeCloseTo(5.625, 5);
     expect(z.sum).toBeCloseTo(93.75, 5);
   });
+  // 08.10.2026 · Wortlaut 455 : le jour suivant se comptait en millisecondes.
+  // Le dimanche 25.10.2026 dure 25 heures en Allemagne : minuit + 24 h tombait
+  // à 23 h le MÊME dimanche, et la nuit du dimanche au lundi gardait le
+  // Sonntagszuschlag jusqu'à 06:00. Le banc ne mord que dans un fuseau à heure
+  // d'été (celui de la maison) ; ailleurs il passe sans rien prouver, et le dit.
+  it("nuit du dimanche 25.10.2026 (heure d'hiver) : le lundi n'est pas un dimanche", () => {
+    const fuseauAvecEte = new Date(2026, 9, 25).getTimezoneOffset() !== new Date(2026, 9, 26).getTimezoneOffset();
+    const z = zuschlaegeFuer(null, mkE("22:00", "06:00"), new Date(2026, 9, 25), 20);
+    const sonntag = z.list.find(x => x.name === "Sonntagszuschlag");
+    expect(sonntag, "22:00-24:00 dimanche").toBeTruthy();
+    expect(sonntag.h, fuseauAvecEte ? "deux heures brutes, ratio 450/480" : "fuseau sans heure d'été").toBeCloseTo(1.875, 5);
+  });
   it("jour de semaine en journée → aucun Zuschlag", () => {
     expect(zuschlaegeFuer(null, mkE("08:00", "16:00"), new Date(2026, 6, 15), 20).sum).toBe(0);
   });

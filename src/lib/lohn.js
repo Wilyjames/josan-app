@@ -547,7 +547,10 @@ export function zuschlaegeFuer(sd,e,date,rate){
       const t=(a+i)%1440;const off=Math.floor((a+i)/1440);
       let hit=false;
       if(r.typ==="nacht")hit=inWin(t);
-      else{const d=base?new Date(base.getTime()+off*86400000):null;
+      // 08.10.2026 · Wortlaut 455 : le jour suivant se compte en jours du
+      // calendrier. `base + 24 h` tombait à 23 h le dimanche 25.10.2026 (jour
+      // de 25 h) : la nuit du dimanche au lundi gardait le Zuschlag du dimanche.
+      else{const d=base?new Date(base.getFullYear(),base.getMonth(),base.getDate()+off):null;
         const wd=d?(d.getDay()+6)%7:0;
         if(r.typ==="tag")hit=!!d&&(r.tage||[]).includes(wd)&&inWin(t);
         else if(r.typ==="feiertag")hit=!!d&&fey.has(isoDay(d))&&inWin(t);

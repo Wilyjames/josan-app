@@ -45,7 +45,7 @@ export const FS_SKALA = {
 };
 
 // ============================================================
-//  CLAUSE 437 (07.10.2026) — LA LARGEUR DU MENU SUIT L'ECHELLE DE LA POLICE.
+//  CLAUSE 441 (07.10.2026, citee 437 par erreur jusqu au 08.10) — LA LARGEUR DU MENU SUIT L'ECHELLE DE LA POLICE.
 //
 //  « quand on agrandit ce n espas harmonieux... », dit avec une capture du
 //  menu au cran 140 %. Mesure du meme soir, cran 140 : le menu tient 320 px,
@@ -18589,7 +18589,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
  .ja-reit{font-size:var(--t-klein)}
 }
 /* ============================================================
-   CLAUSE 437 — CE QUI DEBORDAIT AU PIED DU MENU.
+   CLAUSE 441 — CE QUI DEBORDAIT AU PIED DU MENU.
 
    Les LIBELLES ne changent pas de regle : une clause du 18.07 dit « les noms
    ne doivent pas deborder ou avoir d'Umbruch », donc une ligne et une
@@ -18609,7 +18609,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    le glyphe se trouvait dans une boite de 10 px alors qu il en demande 25.
    Un signe n est pas un nom, il ne s ellipse pas, il ne retrecit pas. */
 .side-nav .side-ordnung-b>span:first-child{flex:0 0 auto;overflow:visible;text-overflow:clip}
-/* ---- fin CLAUSE 437 ---- */
+/* ---- fin CLAUSE 441 ---- */
 
 /* ---- fin S10 quater JOSAN-ASSISTENT ---- */
 

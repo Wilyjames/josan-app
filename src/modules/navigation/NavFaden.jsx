@@ -1,5 +1,5 @@
 // ============================================================
-//  LE FIL D'ARIANE, sous la barre du haut. (Clause 407, lot N2 ; clause
+//  LE FIL D'ARIANE, sous la barre du haut. (Wortlaut, clause 407, lot N2 ; clause
 //  417 : 6A, « toujours visible sous le titre ».)
 //
 //  Il ne calcule rien : les morceaux viennent de `fadenBauen`

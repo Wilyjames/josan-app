@@ -245,3 +245,18 @@ describe("G1 ⑦ le compte et la portée", () => {
     expect(Object.isFrozen(DB_TRAEGER)).toBe(true);
   });
 });
+
+// 08.10.2026 · Wortlaut 455 (inventaire des manques) : le constat recopiait
+// `a.titel`, un champ renommé `anforderung` le 01.10. Chaque constat sortait
+// avec `anforderung: undefined`, et l'auditeur aurait lu dix-sept lignes sans
+// la phrase de la Deutsche Bahn qu'elles mesurent.
+describe("G1 le constat porte la phrase de l'exigence", () => {
+  it("chaque dbBefund rend le texte de la lettre, jamais undefined", () => {
+    for (const a of DB_ANFORDERUNGEN) {
+      const b = dbBefund(a.code, alleQuellenVon(a.code));
+      expect(b.anforderung, a.code).toBe(a.anforderung);
+      expect(typeof b.anforderung, a.code).toBe("string");
+      expect(dbBefund(a.code, null).anforderung, a.code).toBe(a.anforderung);
+    }
+  });
+});

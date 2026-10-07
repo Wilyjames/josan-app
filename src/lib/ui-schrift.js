@@ -96,7 +96,7 @@ export function fsVariablen(prozent) {
   const p = naechsteStufe(prozent) / 100;
   const out = {};
   for (const [nom, px] of Object.entries(FS_SKALA)) out[nom] = `${Math.max(7, Math.round(px * p))}px`;
-  // Clause 437 : la largeur du MENU suit le même cran que la police. Sans
+  // Clause 441 (et non 437, le Planungsassistent) : la largeur du MENU suit le même cran que la police. Sans
   // elle, le texte grandissait dans un contenant écrit en pixels, et cinq
   // libellés se coupaient au cran 140 %. Le plancher n'est pas 7 px comme
   // pour une lettre : une colonne de menu sous sa valeur de cent pour cent
