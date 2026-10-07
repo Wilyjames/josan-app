@@ -8036,3 +8036,15 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    elle se corrige avant toute autre chose, par un nouveau deploy:beide.
    Constat au 07.10 à 23 h 05 : page index-DeaJZlxm.js, 216 morceaux, toutes
    les marques, sur les deux mondes.]
+
+« le module josan assistant soit etre redesigner ..la police , les ecriture etc.. » (07.10.2026, Wilfrid, CEO, à 23 h 25, dans la fenêtre de coordination)
+
+[→ (430) LE MODULE JOSAN-ASSISTANT EST REDESSINÉ : LA POLICE, LES ÉCRITURES, ET
+   LE RESTE. Reçu le 07.10.2026, dans la suite des clauses 353 (« le module
+   josan-assistant est très moche »), 418 (le Wochenplan comme niveau de
+   référence), 420 (la bande) et 427 (le dossier mieux dessiné). Ce qui change
+   est le rendu, pas la règle ni les ancres : la famille et les tailles de
+   police de la maison (jetons --t-*, --fw-*), la hiérarchie des écritures
+   (titre, phrase, détail, noms), les cartes et les boutons au niveau du
+   Wochenplan raffiné, clair et sombre, 375 et 1280 px, mesuré au navigateur
+   avant la pose.]
