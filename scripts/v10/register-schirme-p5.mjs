@@ -577,7 +577,7 @@ schirme.push({
     weg: "N'importe quel écran du menu > la ligne sous la barre du haut",
     sicht: "*", wirt: "src/legacy/App.jsx", anker: ["schale-schirm-titel"],
   }],
-  anker: ["nav.faden", "nav.faden-zurueck", "nav.link-kopieren"],
+  anker: ["nav.faden", "nav.faden-zurueck", "nav.link-kopieren", "nav.favorit"],
   ankerGabarit: [
     { praefix: "nav.faden-", beispiel: "nav.faden-schirm", was: "un morceau du fil qui se clique : gruppe, schirm ou woche ; le dernier morceau n'en porte pas, il est aria-current" },
   ],
@@ -756,6 +756,74 @@ schirme.push({
       titel: "Quand rien ne répond, la phrase passe à Josan",
       gesten: ["Ouvrir schale-suche-oeffnen, taper « wer hat morgen frei », toucher schale-suche-josan."],
       lesen: ["La ligne lit « Josan fragen : wer hat morgen frei » ; l'écran Josan-Assistent s'ouvre avec la phrase déjà écrite dans son champ."],
+    },
+  ],
+});
+
+// 07.10.2026 · clause 407, lots N4 et N5 — le groupe Favoriten du menu, et la
+// feuille des raccourcis.
+schirme.push({
+  id: "nav-favoriten",
+  titel: "Le groupe « Favoriten » — au-dessus des quinze groupes du menu, une copie",
+  geboren: "2026-10-07",
+  klausel: "407, 417 (réponses 4A et 5A)",
+  phase: "Navigation · N4 (récents et favoris)",
+  datei: "src/legacy/App.jsx",
+  profile: ["einsatzleiter", "teamleiter", "lnb", "verwaltung", "lohn",
+    "material", "fuhrpark", "kraftstoff", "unterkunft", "fahrgemeinschaft",
+    "statistiker", "projektmanager", "chefin", "master"],
+  tueren: [{
+    weg: "N'importe quel écran > le bouton ☰ (le groupe naît de l'étoile du fil, nav.favorit)",
+    sicht: "*", wirt: "src/legacy/App.jsx", anker: ["menue-oeffnen"],
+  }],
+  anker: ["menue-favoriten"],
+  ankerGabarit: [
+    { praefix: "menue-favorit-", beispiel: "menue-favorit-0", was: "un favori du groupe, dans l'ordre choisi" },
+    { praefix: "menue-favorit-hoch-", beispiel: "menue-favorit-hoch-1", was: "monter un favori d'un rang (absent sur le premier)" },
+  ],
+  rezepte: [
+    {
+      id: "fav-r1",
+      titel: "L'étoile retient l'endroit, chose comprise, au-dessus des quinze groupes",
+      gesten: ["Ouvrir PLANUNG > Wochenplan puis un Kasten, toucher nav.favorit, ouvrir le menu."],
+      lesen: ["menue-favoriten est le premier groupe du menu, au-dessus de SMART ; menue-favorit-0 lit « Wochenplan · KW <n> · <Baustelle> » ; l'entrée Wochenplan reste dans PLANUNG, avec son nom."],
+    },
+    {
+      id: "fav-r2",
+      titel: "Un favori rouvre l'endroit, et un huitième ne s'ajoute pas",
+      gesten: ["Depuis la Lage, toucher menue-favorit-0 ; puis retenir sept autres endroits par nav.favorit."],
+      lesen: ["Le Kasten retenu se rouvre ; au huitième, un avis dit « Höchstens sieben Favoriten » et la liste ne change pas."],
+    },
+  ],
+});
+
+schirme.push({
+  id: "nav-tasten",
+  titel: "La feuille des raccourcis — ouverte par « ? »",
+  geboren: "2026-10-07",
+  klausel: "407, 417 (réponse 7A)",
+  phase: "Navigation · N5 (raccourcis)",
+  datei: "src/modules/navigation/Tastenblatt.jsx",
+  profile: ["einsatzleiter", "teamleiter", "lnb", "verwaltung", "lohn",
+    "material", "fuhrpark", "kraftstoff", "unterkunft", "fahrgemeinschaft",
+    "statistiker", "projektmanager", "chefin", "master"],
+  tueren: [{
+    weg: "N'importe quel écran > la touche « ? » hors d'un champ de saisie",
+    sicht: "*", wirt: "src/legacy/App.jsx", anker: ["schale-schirm-titel"],
+  }],
+  anker: ["nav.tasten", "nav.tasten-schliessen"],
+  rezepte: [
+    {
+      id: "tasten-r1",
+      titel: "« ? » ouvre la feuille, qui ne montre que les écrans du profil",
+      gesten: ["Sur la Lage, le curseur hors d'un champ, taper « ? » ; lire nav.tasten, puis nav.tasten-schliessen."],
+      lesen: ["La feuille liste Ctrl+K, Alt+←, Alt+→, « / », les « G puis lettre » des seuls écrans du profil, et « ? » ; Échap ou nav.tasten-schliessen la ferme."],
+    },
+    {
+      id: "tasten-r2",
+      titel: "« G puis W » ouvre le Wochenplan ; dans un champ, rien ne part",
+      gesten: ["Taper « g » puis « w » hors d'un champ ; puis cliquer dans la loupe et taper « g » puis « w »."],
+      lesen: ["Le premier geste ouvre le Wochenplan (schale-schirm-titel lit « Wochenplan ») ; le second écrit « gw » dans le champ et n'ouvre rien."],
     },
   ],
 });
@@ -2138,7 +2206,9 @@ const neu = {
   // 01.10.2026 · S6 — `erfahrung.wirt` est l'ancre de porte des TROIS hôtes de
   // la carte « Erfahrung » ; elle n'est déclarée partagée que si la carte est
   // au registre, sinon la déclaration mentirait.
-  gemeinsameWirtAnker: ["phasec.voile", "phasec.panel",
+  // 07.10.2026 · clause 407 : le titre de l'écran est la porte de la
+  // navigation (N1, N2) et de la feuille des raccourcis (N5).
+  gemeinsameWirtAnker: ["phasec.voile", "phasec.panel", "schale-schirm-titel", "menue-oeffnen",
     ...(erfahrungGemountet ? [ERFAHRUNG_WIRT_ANKER] : [])],
   schirme: [...alt.schirme.filter((s) => !neuIds.has(s.id)), ...schirme],
 };

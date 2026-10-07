@@ -26,7 +26,7 @@
 //  d'impression écrivent leurs tailles en dur) : la lisibilité à l'écran d'un
 //  lecteur ne doit pas déplacer le texte d'une pièce qui part chez un client.
 // ============================================================
-import { FS_SKALA, FONT_STACK, FONT_MONO } from "../styles.js";
+import { FS_SKALA, SEITE_SKALA, FONT_STACK, FONT_MONO } from "../styles.js";
 import { UI_LOKAL_KEY } from "./geraete-schluessel.js";
 
 /** Les crans, en pour cent. Du plus petit lisible au très grand. */
@@ -96,6 +96,13 @@ export function fsVariablen(prozent) {
   const p = naechsteStufe(prozent) / 100;
   const out = {};
   for (const [nom, px] of Object.entries(FS_SKALA)) out[nom] = `${Math.max(7, Math.round(px * p))}px`;
+  // Clause 437 : la largeur du MENU suit le même cran que la police. Sans
+  // elle, le texte grandissait dans un contenant écrit en pixels, et cinq
+  // libellés se coupaient au cran 140 %. Le plancher n'est pas 7 px comme
+  // pour une lettre : une colonne de menu sous sa valeur de cent pour cent
+  // ne tiendrait plus ses libellés dans AUCUNE langue, donc elle ne
+  // rétrécit pas en dessous.
+  for (const [nom, px] of Object.entries(SEITE_SKALA)) out[nom] = `${Math.max(px, Math.round(px * p))}px`;
   return out;
 }
 

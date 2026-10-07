@@ -53,7 +53,7 @@ const corps = (debut, fin) => {
 const copyWeek = corps("const copyWeek=(srcI", "const loadFile=(f)=>{");
 // 04.09.2026, ronde 7 — `dupB` est devenu ASYNC (confirmation `frage()` posée
 // avant la duplication) : l'ancre suit le code, elle ne le fige pas.
-const dupB = corps("const dupB=async(bi)=>{", "const delB=async(bi)=>{");
+const dupB = corps("const dupB=async(bi)=>{", "const delB=async(bi,{nurZeile=false}={})=>{");
 
 // ------------------------------------------------------------
 //  LA TRANSFORMATION, REJOUEE VERBATIM.
