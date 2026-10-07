@@ -81,6 +81,8 @@ export const UNUMKEHRBAR_WORT = Object.freeze({
   "kette.unumkehrbar.version": "Eine neue Version bleibt erhalten; bestehende Unterschriften werden nicht übernommen.",
   "kette.unumkehrbar.kunde": "Eine an den Auftraggeber gesendete Information wird nicht gelöscht.",
   "kette.unumkehrbar.kein_weg": "Für diesen Schritt ist kein Rückweg gebaut.",
+  // 07.10.2026 · clause 385 : l invitation de la chaîne d entrée (lot J partie 2).
+  "kette.unumkehrbar.einladung": "Eine verschickte Einladung lässt sich nicht zurückholen; sie läuft ab oder wird ersetzt.",
 });
 
 /** Les cinq états d'une étape. `blockiert` n'est pas `fehlgeschlagen` : l'un
