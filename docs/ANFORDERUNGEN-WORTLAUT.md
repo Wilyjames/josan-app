@@ -8048,3 +8048,21 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    (titre, phrase, détail, noms), les cartes et les boutons au niveau du
    Wochenplan raffiné, clair et sombre, 375 et 1280 px, mesuré au navigateur
    avant la pose.]
+
+« tu n as pas fait ce que je t ai demander » (07.10.2026, Wilfrid, CEO, à 23 h 30, dans la fenêtre de coordination, pendant le redessin de l'Assistant)
+
+[→ (431) CE QUI A ÉTÉ DEMANDÉ N'EST PAS FAIT : LA FENÊTRE S'ARRÊTE ET DEMANDE
+   LEQUEL DES ORDRES EST EN CAUSE AVANT DE CONTINUER. Reçu le 07.10.2026. En
+   cause possible, dans l'ordre : la correction du nom en KW 42 (414), la
+   police et les écritures de l'Assistant (430, en cours), la vérification
+   contre l'Excel (faite, cellule conforme). La réponse de Wilfrid s'inscrit
+   sous le numéro suivant.]
+
+« Écrire le nom en KW 42 maintenant » (07.10.2026, Wilfrid, CEO, à 23 h 32, réponse à la question de la clause 431)
+
+[→ (432) LE NOM EN KW 42 S'ÉCRIT MAINTENANT EN PRODUCTION : « Demeuni Prado
+   Dimitri » devient « Dimitri Deumeni » (fiche 0pufre4) dans la seule cellule
+   qui le porte, Kasten 0, mercredi, Kirch Göns, 250 BAE, semaine 12.10-18.10.26.
+   Outil kw42-name-korrigieren.mjs avec --anwenden, photo relue avant écriture,
+   compare-and-swap sur la version 245, trace au Verlauf, relecture par
+   kw41-42-sauvegarde.mjs. Les clauses 414 et 431 sont closes par celle-ci.]
