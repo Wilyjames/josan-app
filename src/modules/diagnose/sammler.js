@@ -7,7 +7,7 @@
 //  réussi. C'est tout l'intérêt : on sait ce qu'on ne sait pas.
 // ============================================================
 import { BACKUP_KEYS } from "../../lib/backup.js";
-import { UI_LOKAL_KEY, LOGIN_SPRACHE_KEY, PROFIL_OFFLINE_KEY, PUSH_INHABER_KEY, KUNDENMODUS_KEY } from "../../lib/geraete-schluessel.js";
+import { UI_LOKAL_KEY, LOGIN_SPRACHE_KEY, PROFIL_OFFLINE_KEY, PUSH_INHABER_KEY, KUNDENMODUS_KEY, WOCHENPLAN_DICHTE_KEY } from "../../lib/geraete-schluessel.js";
 import { weekEinsaetze } from "../../lib/woche.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { clean } from "../../lib/format.js";
@@ -70,6 +70,9 @@ export const ERLAUBTE_PREFIXE = [
   // que la quatrième récidive n'ait pas lieu : le verrou d'un téléphone tendu
   // à un client (concept LN digital §3.5).
   KUNDENMODUS_KEY,        // le mode client est ouvert sur cet appareil
+  // 07.10.2026 · Wortlaut 374 — née avec le Wochenplan en lignes : sa densité
+  // sur cet appareil. Inscrite par le banc du préfixe, avant toute production.
+  WOCHENPLAN_DICHTE_KEY,  // la densité du Wochenplan sur cet appareil
   // 01.10.2026 · L6 — née avec le LN hors ligne et inscrite LE MÊME JOUR : la
   // Mappe du jour, la file des gestes sans réseau et leur panier
   // (lib/geraete-schluessel.js, UNTERWEGS_*).

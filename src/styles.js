@@ -14427,7 +14427,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 @page wochenplan{size:A4 landscape;margin:8mm}
 @media print{
  .wm .wm-scroll{overflow:visible;max-height:none;border-radius:0}
- .wm .wm-grid.wm-zeilen{min-width:0;grid-template-columns:92px repeat(7,minmax(0,1fr));gap:3px;font-size:8px}
+ .wm .wm-grid.wm-zeilen{min-width:0;grid-template-columns:92px repeat(7,minmax(0,1fr));gap:3px;font-size:6pt}
  .wm .wm-ecke,.wm .wm-kopf,.wm .wm-zl{position:static;box-shadow:none}
  .wm .wm-dup,.wm .wm-del,.wm .wm-tag-plus,.wm .wm-zl-plus,.wm .wm-neu,.wm .wm-zl-neu,.wm .wm-tage-leiste,.wm .wm-dichte,.wm .wm-luecken-leiste{display:none}
  .wm .wm-card{box-shadow:none;min-height:0;break-inside:avoid}
@@ -17417,10 +17417,16 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    ============================================================ */
 
 .vb { display: flex; flex-direction: column; gap: 8px; }
+/* 07.10.2026 : les deux hôtes du volet dans le legacy. Le détail d'une
+   Schicht porte la ligne du bouton « Verbunden » au-dessus de la fiche ; la
+   table MITARBEITER ouvre le volet dans une ligne sous la personne. */
+.vb-leiste { display: flex; justify-content: flex-end; margin: 0 0 8px; }
+.vb-leiste + .vb { margin-bottom: 12px; }
+.edp-verbunden > td { padding: 8px 10px 12px; background: var(--card); }
 
 .vb-stand {
   display: flex; align-items: baseline; gap: 6px;
-  font-size: 12px; color: var(--muted);
+  font-size: var(--fs-sm); color: var(--muted);
   padding: 2px 2px 6px;
 }
 .vb-stand-zahl { font-weight: 800; color: var(--text); font-variant-numeric: tabular-nums; }
@@ -17449,7 +17455,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 /* La dimension qui a produit le groupe (§2.5) : un jeton, pas une phrase. */
 .vb-dim {
   flex: 0 0 auto;
-  font-size: 10px; letter-spacing: .04em; text-transform: uppercase;
+  font-size: var(--fs-xxs); letter-spacing: .04em; text-transform: uppercase;
   color: var(--muted);
   border: 1px solid var(--line); border-radius: 999px;
   padding: 2px 8px;
@@ -17464,7 +17470,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 /* « nicht gelesen » : un aveu, pas une alarme. Il se distingue sans crier. */
 .vb-ungelesen {
   flex: 0 0 auto;
-  font-size: 11px; font-style: italic; color: var(--muted);
+  font-size: var(--fs-xs); font-style: italic; color: var(--muted);
 }
 
 .vb-liste { list-style: none; margin: 0; padding: 0 12px 10px; }
@@ -17479,21 +17485,21 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 
 .vb-text { flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; }
 .vb-zahl { font-variant-numeric: tabular-nums; font-weight: 700; flex: 0 0 auto; }
-.vb-namen { flex: 1 1 100%; font-size: 12px; color: var(--muted); overflow-wrap: break-word; }
+.vb-namen { flex: 1 1 100%; font-size: var(--fs-sm); color: var(--muted); overflow-wrap: break-word; }
 
 .vb-geh {
   flex: 0 0 auto; min-height: 32px;
   padding: 4px 10px;
   border: 1px solid var(--line); border-radius: 8px;
   background: var(--card); color: var(--text);
-  font: inherit; font-size: 12px; cursor: pointer;
+  font: inherit; font-size: var(--fs-sm); cursor: pointer;
 }
 .vb-geh:hover { background: var(--line-soft); }
 
 /* Mesuré et vide d'un côté, non lu de l'autre : deux phrases, deux tons. */
 .vb-leer, .vb-grund {
   padding: 8px 12px 12px;
-  font-size: 12px; color: var(--muted);
+  font-size: var(--fs-sm); color: var(--muted);
 }
 .vb-grund { font-style: italic; }
 

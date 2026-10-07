@@ -21,7 +21,7 @@ import { zaehlerFuerMenue, zaehlerUnvollstaendig } from "../lib/entscheidungen.j
 // La SEULE fabrique du monde que les écrans passent à la file (D4) : une source
 // absente y reste absente, et la file la rend « nicht gemessen ».
 import { weltFuerKoordination } from "../modules/koordination/sichten.js";
-import { wirdVomCacheGeleert } from "../lib/geraete-schluessel.js";
+import { wirdVomCacheGeleert, WOCHENPLAN_DICHTE_KEY } from "../lib/geraete-schluessel.js";
 import { kundenModusGemerkt } from "../lib/kundenmodus-sperre.js";
 import { LOGO } from "../lib/logo.js";
 // 03.09 (renvoi de la vague 2) : un NOM de chantier n est pas une adresse. Seul
@@ -5661,8 +5661,8 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
   // Concept §8.4 : trois densités d'affichage, retenues sur l'appareil.
   // « Übersicht » : nom, heure, comptes ; « Normal » : l'équipe sans le
   // matériel ; « Detail » : tout (l'affichage d'avant, par défaut).
-  const [dichte,setDichteRoh]=useState(()=>{try{const v=localStorage.getItem("josan:wochenplan:dichte");return ["uebersicht","normal","detail"].includes(v)?v:"detail";}catch{return "detail";}});
-  const setDichte=(v)=>{setDichteRoh(v);try{localStorage.setItem("josan:wochenplan:dichte",v);}catch{/* stockage refusé : la densité vaut pour cette visite */}};
+  const [dichte,setDichteRoh]=useState(()=>{try{const v=localStorage.getItem(WOCHENPLAN_DICHTE_KEY);return ["uebersicht","normal","detail"].includes(v)?v:"detail";}catch{return "detail";}});
+  const setDichte=(v)=>{setDichteRoh(v);try{localStorage.setItem(WOCHENPLAN_DICHTE_KEY,v);}catch{/* stockage refusé : la densité vaut pour cette visite */}};
   const tagFuer=(w)=>{if(!w||!w.monday)return -1;const h=isoDay(new Date());for(let d=0;d<7;d++){const dt=dayDate(w.monday,d);if(dt&&isoDay(dt)===h)return d;}return -1;};
   const zuTag=(d)=>{try{const sc=rahmenRef.current;if(!sc)return;const k=sc.querySelector(`.wm-kopf[data-tag="${d}"]`);const zl=sc.querySelector(".wm-ecke");
     if(k)sc.scrollTo({left:Math.max(0,k.offsetLeft-(zl?zl.offsetWidth+8:0)),behavior:"instant"});}catch(e){console.warn("[plan] zum Tag",e);}};

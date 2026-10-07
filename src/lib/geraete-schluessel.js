@@ -51,6 +51,11 @@ export const PUSH_INHABER_KEY = "josan:push:inhaber";
  *  Elle n'est PAS du cache : vider le cache de l'app ne lève pas un verrou,
  *  et `wirdVomCacheGeleert` le sait déjà, puisqu'il ne nomme que ce qui part. */
 export const KUNDENMODUS_KEY = "josan:kundenmodus";
+/** 07.10.2026 · Wortlaut 374 (concept §7.4) — la densité du Wochenplan en
+ *  lignes (Übersicht, Normal, Detail), choisie sur CET appareil : un écran de
+ *  bureau et un téléphone n'ont pas la même. Une préférence d'affichage, pas
+ *  du cache, et rien qu'un autre appareil doive voir. */
+export const WOCHENPLAN_DICHTE_KEY = "josan:wochenplan:dichte";
 /** 01.10.2026 · L6, concept LN digital §8 — LE TERRAIN SANS RÉSEAU. Trois
  *  clés de nature différente, et c'est pourquoi elles ne sont PAS du cache :
  *    · la Mappe du jour est une COPIE de lecture, mais datée et liée à un

@@ -77,7 +77,9 @@ const LOHN = lire("../modules/lohn/components/LohnBereich.jsx");
 describe("S20 · ① le geste qui cree une Schicht est un vrai bouton", () => {
   it("la tuile « ＋ Baustelle » du Wochenplan est un <button type=\"button\">", () => {
     expect(APP, "le chemin de creation d'un Kasten sur un jour doit etre un bouton")
-      .toContain('<button key={"e"+i} type="button" className="wm-slot"');
+      // Wortlaut 374 (07.10.2026) : la tuile vit dans la ligne « ＋ Neue
+      // Baustelle » de la grille en lignes, une par jour ; toujours un bouton.
+      .toContain('<button type="button" className="wm-slot" disabled={!onAddDay}');
     expect(APP.includes('className="wm-slot" role="button"'),
       "un div role=button ne rend ni la barre d'espace ni le nom accessible").toBe(false);
   });

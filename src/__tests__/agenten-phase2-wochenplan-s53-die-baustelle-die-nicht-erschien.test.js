@@ -87,16 +87,21 @@ describe("S53 · le geste qui crée une Baustelle aboutit, une fois, et se voit"
     expect(APP).toContain("{!nurLesen&&<button className=\"btn-dark\" onClick={addB}>");
   });
 
-  it("④ S20 — la tuile « ＋ Baustelle » du mosaïque est un vrai <button>", () => {
-    expect(APP).toContain("<button key={\"e\"+i} type=\"button\" className=\"wm-slot\" disabled={!onAddDay}");
+  // Wortlaut 374 (07.10.2026) : la mosaïque est devenue la grille en lignes ;
+  // la tuile vit dans la dernière ligne, « ＋ Neue Baustelle », une par jour.
+  // Ce qui est gardé ne change pas : un vrai bouton, refusé en lecture seule.
+  it("④ S20 — la tuile « ＋ Baustelle » de la grille est un vrai <button>", () => {
+    expect(APP).toContain("<button type=\"button\" className=\"wm-slot\" disabled={!onAddDay}");
     expect(APP, "en lecture seule, le navigateur porte le refus lui-même")
       .toContain("onAddDay={nurLesen?null:addForDay}");
   });
 
   it("⑤ S04 — le commentaire JSX est AU-DESSUS du .map, jamais dans son retour", () => {
-    const iMap = APP.indexOf("{!hasFilter&&Array.from({length:Math.max(0,3-cards.length)}).map((_,i)=>(");
+    // Wortlaut 374 : le .map de la ligne « ＋ Neue Baustelle ».
+    const iMap = APP.indexOf("<div className=\"wm-zl wm-zl-neu\">");
     expect(iMap).toBeGreaterThan(0);
-    const retour = APP.slice(iMap, APP.indexOf("</button>))}", iMap));
+    const retour = APP.slice(iMap, APP.indexOf("</button></div>))}", iMap));
+    expect(retour).toContain("days.map(");
     expect(retour, "deux expressions collées dans un `=>( … )` : le fichier ne se parsait plus")
       .not.toContain("{/*");
   });

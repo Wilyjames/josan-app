@@ -1,6 +1,10 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    "Tag dupliziert": "Jour dupliqué",
+    "Duplizieren eines Tages zurückgenommen": "Duplication d'un jour annulée",
+    "Schichten der Baustelle angelegt": "Services du chantier créés",
+    "Sollbesetzung festgelegt": "Effectif prévu fixé",
     "Alles, was mit dieser Person verbunden ist": "Tout ce qui est lié à cette personne",
     "Ersatz suchen": "Chercher un remplaçant",
     "Bescheid geben, wenn es eintrifft": "Prévenir quand cela arrive",
@@ -12686,6 +12690,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    "Tag dupliziert": "Day duplicated",
+    "Duplizieren eines Tages zurückgenommen": "Day duplication undone",
+    "Schichten der Baustelle angelegt": "Site shifts created",
+    "Sollbesetzung festgelegt": "Target staffing set",
     "Alles, was mit dieser Person verbunden ist": "Everything connected to this person",
     "Ersatz suchen": "Find a replacement",
     "Bescheid geben, wenn es eintrifft": "Notify when it arrives",
@@ -25350,6 +25358,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    "Tag dupliziert": "Gün çoğaltıldı",
+    "Duplizieren eines Tages zurückgenommen": "Gün çoğaltma geri alındı",
+    "Schichten der Baustelle angelegt": "Şantiye vardiyaları oluşturuldu",
+    "Sollbesetzung festgelegt": "Hedef kadro belirlendi",
     "Alles, was mit dieser Person verbunden ist": "Bu kişiyle bağlantılı her şey",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Ersatz suchen": "Yedek ara",
@@ -38015,6 +38027,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    "Tag dupliziert": "Dzień zduplikowany",
+    "Duplizieren eines Tages zurückgenommen": "Duplikowanie dnia cofnięte",
+    "Schichten der Baustelle angelegt": "Zmiany budowy utworzone",
+    "Sollbesetzung festgelegt": "Obsada docelowa ustalona",
     "Alles, was mit dieser Person verbunden ist": "Wszystko, co jest powiązane z tą osobą",
     "Ersatz suchen": "Szukaj zastępstwa",
     "Bescheid geben, wenn es eintrifft": "Powiadom, gdy dotrze",
@@ -50686,6 +50702,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    "Tag dupliziert": "Zi duplicată",
+    "Duplizieren eines Tages zurückgenommen": "Duplicarea unei zile anulată",
+    "Schichten der Baustelle angelegt": "Turele șantierului create",
+    "Sollbesetzung festgelegt": "Efectivul planificat stabilit",
     "Alles, was mit dieser Person verbunden ist": "Tot ce este legat de această persoană",
     "Ersatz suchen": "Caută un înlocuitor",
     "Bescheid geben, wenn es eintrifft": "Anunță când sosește",

@@ -1172,6 +1172,11 @@ export const AKTION_LABEL = {
   zeitbefund_qualifizierung_zurueck: "Qualifizierung der Anwesenheit zurückgenommen",
   zeitbefund_abwesenheit_zurueck: "Abwesenheit zurückgenommen",
   zeitbefund_nach_plan_zurueck: "Planzeiten als Ist zurückgenommen",
+  // 07.10.2026 · Wortlaut 374 et 375 — les gestes du Wochenplan en lignes.
+  tag_dupliziert: "Tag dupliziert",
+  tag_duplizieren_zurueck: "Duplizieren eines Tages zurückgenommen",
+  schichten_angelegt: "Schichten der Baustelle angelegt",
+  sollbesetzung_gesetzt: "Sollbesetzung festgelegt",
 };
 
 /** 03.09.2026 (14 h) — les clés HISTORIQUES : plus aucun écran ne les émet,
