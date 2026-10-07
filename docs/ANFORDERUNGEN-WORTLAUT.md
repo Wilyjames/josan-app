@@ -7838,3 +7838,22 @@ Quatre réponses de Wilfrid, données le 07.10.2026 dans la fenêtre « Reprise 
 
 [→ (403) L'APPLICATION S'ADAPTE À TOUTES LES TAILLES D'ÉCRAN SANS PROBLÈME, TOTALEMENT RESPONSIVE, ET RESTE HARMONIEUSE QUAND LA TAILLE DE POLICE AUGMENTE.
    Tous les écrans de tous les profils tiennent à toute largeur (du téléphone de 320 px à l'écran de travail 21:9) sans défilement horizontal de la page, sans texte coupé ni chevauchement, et restent harmonieux quand la police grandit (le réglage de l'app, de 100 % à 150 %, et le zoom du navigateur) : les tailles viennent de l'échelle --fs-* et des jetons d'espacement, jamais de pixels fixes posés sur un texte ; les hauteurs ne sont pas figées autour d'un texte ; une largeur de colonne ne coupe pas un mot. Se mesure par sonde à trois largeurs au moins (375, 1024, 1280) et à deux tailles de police, écran par écran, et par la cascade hors ligne pour ce qu'une sonde ne voit pas. Travail à répartir par la coordination, lot par lot, pour les bascules suivantes.]
+
+« quand on clicke sur un kasten on doit pouvoir uniquement voir le kasten du jour ciiquer pas tout le kasten avecles autres jours
+le mode noir doit etre ameliorer  et optimiser
+quan un schicht a le fruh le spaet , nacht tout reste sur le kasten...pas besoin de prendre une ligne suplementaire pour le fruh , le spaet ou le nacht.  tout doit se faire dans une ligne... donc un les 3 schichts restent sur une ligne
+il doit avoir un systeme tres moderne et professionel de navigation
+un systeme de navigation tres pousser dans l app
+cntinu » (07.10.2026, Wilfrid, CEO ; après la seconde chaîne de 17 h 27)
+
+[→ (404) UN CLIC SUR UN KASTEN N'OUVRE QUE LE KASTEN DU JOUR CLIQUÉ, PAS LE KASTEN ENTIER AVEC LES AUTRES JOURS.
+   Le détail qui s'ouvre au clic sur une case du Wochenplan montre la Schicht de CE jour (heure, client, A-Nummer, équipe, matériel, remarques de ce jour) ; les autres jours de la même ligne ne s'y mêlent pas. Passer à un autre jour est un geste explicite (barre des jours ou flèches), jamais une liste de tous les jours dans le même détail. Fenêtre du Wochenplan.]
+
+[→ (405) LE MODE SOMBRE EST AMÉLIORÉ ET OPTIMISÉ.
+   Tous les écrans de tous les profils se lisent en mode sombre avec les jetons sombres de la maison (aucune couleur en dur qui ne connaît qu'un thème, contraste mesuré selon la règle du design), sans fond blanc résiduel, sans texte qui disparaît, sans image de pictogramme illisible ; se mesure par la cascade hors ligne et par sonde avec prefers-color-scheme sombre à 375 et 1280 px, écran par écran. Fenêtre « Tâches manquantes », avec la clause 403 (même inventaire, même sonde).]
+
+[→ (406) FRÜH, SPÄT ET NACHT RESTENT SUR LA MÊME LIGNE DU KASTEN : AUCUNE LIGNE SUPPLÉMENTAIRE POUR UNE SCHICHT.
+   Quand une Baustelle tourne en Früh, Spät et Nacht (ou Tag et Nacht), les trois Schichten se posent DANS la ligne de la Baustelle, chacune visible dans la case du jour (trois bandes ou trois miniatures dans la même case, à écart identique, clause 399), et non en sous-rangées comme aujourd'hui (clauses 374 et 375, Spuren en `grid-row: span n`). Les Spuren restent dans le modèle (zeile, spur) ; seul le rendu change : une ligne par Baustelle, toujours. Fenêtre du Wochenplan, avec 399 à 402 et 404.]
+
+[→ (407) L'APPLICATION A UN SYSTÈME DE NAVIGATION TRÈS MODERNE, PROFESSIONNEL ET TRÈS POUSSÉ.
+   Au-delà du Wochenplan (clause 402) : une navigation d'ensemble de l'app, pour tous les profils, qui permet d'aller vite à n'importe quel écran, n'importe quelle Baustelle, personne, semaine ou dossier, de revenir en arrière et de savoir où l'on est (fil d'Ariane, recherche globale au clavier, raccourcis, historique récent, favoris), au bureau et au téléphone, dans les jetons de la maison et sans toucher aux droits ni aux menus sacrés (n°60). D'abord le concept, court, avec ses questions en QCM à Wilfrid, puis l'exécution lot par lot ; menus sacrés et registre des écrans (P5) gardés. Confié par la coordination après les lots du Mitarbeiter de la fenêtre Reprise.]
