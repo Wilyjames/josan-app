@@ -8300,3 +8300,21 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    classent plus et ne s'envoient plus ; celles qui existent déjà sont
    écartées de la liste (marquées comme engendrées par le système, hors
    catégorie), sans effacer de donnée.]
+
+« tout ces document doivent etre connecter et update en echtzeit avec tout modifcation dans le wochenplan..ou par celui qui fait la derniere modification..c est le dernier etat de modification qui est reel et tout doit se recalculer et se faire exactement selon les anforderung de comment remplir le template » (08.10.2026, Wilfrid, CEO, à 0 h 34, dans la fenêtre de coordination, après la clause 451)
+
+[→ (452) LES TROIS DOCUMENTS (LEISTUNGSNACHWEIS, CHECKLISTE, BAUSTELLENKONTROLLE)
+   SONT CONNECTÉS AU WOCHENPLAN ET SE METTENT À JOUR EN TEMPS RÉEL À CHAQUE
+   MODIFICATION, DU WOCHENPLAN OU DE CELUI QUI FAIT LA DERNIÈRE MODIFICATION ;
+   LE DERNIER ÉTAT DE MODIFICATION EST LE RÉEL ; TOUT SE RECALCULE ET SE
+   REMPLIT EXACTEMENT SELON LES ANFORDERUNGEN DE REMPLISSAGE DU TEMPLATE.
+   Reçu le 08.10.2026, dans la suite des clauses 230 (les manuels de
+   remplissage), 410 ① à ③ (dater les changements, prendre le dernier état),
+   413 (statuts du matériel), 436 (abgerechnet als), 449 à 451. Chaque
+   changement daté et signé par son acteur ; la préparation de chaque
+   document se recalcule depuis la source la plus récente (plan ou correction)
+   et le dit ; le remplissage de l'original suit à la lettre les manuels
+   (LNW Cockpit, Checkliste par A-Nummer, Kontrolle) ; aucune valeur figée
+   dans un document préparé ne survit à une modification plus récente, sauf
+   un document déjà signé, qui reste tel quel avec sa version et dont la
+   suite se fait sur une version nouvelle.]
