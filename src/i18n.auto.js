@@ -2,6 +2,14 @@
 export default {
   "fr": {
     // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
+    "Zuerst mindestens einen Tag wählen.": "Choisis d'abord au moins un jour.",
+    "Für die gewählten Tage bestehen die Schichten bereits.": "Pour les jours choisis, les vacations existent déjà.",
+    "Für diese Auswahl bleibt kein Tag übrig.": "Pour cette sélection, il ne reste aucun jour.",
+    "Zuerst mindestens einen Zieltag wählen.": "Choisis d'abord au moins un jour cible.",
+    "Es stehen noch Entscheidungen offen.": "Des décisions restent ouvertes.",
+    "Nichts ausgewählt, was dupliziert werden könnte.": "Rien de sélectionné qui puisse être dupliqué.",
+    "Unter diesem Filter steht nichts offen.": "Sous ce filtre, rien n'est ouvert.",
+    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Ersatz suchen": "Chercher un remplaçant",
     "Bescheid geben, wenn es eintrifft": "Prévenir dès que cela arrive",
     "Nachricht senden": "Envoyer un message",
@@ -12767,6 +12775,14 @@ export default {
   },
   "en": {
     // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
+    "Zuerst mindestens einen Tag wählen.": "First select at least one day.",
+    "Für die gewählten Tage bestehen die Schichten bereits.": "For the selected days the shifts already exist.",
+    "Für diese Auswahl bleibt kein Tag übrig.": "No day is left for this selection.",
+    "Zuerst mindestens einen Zieltag wählen.": "First select at least one target day.",
+    "Es stehen noch Entscheidungen offen.": "Decisions are still open.",
+    "Nichts ausgewählt, was dupliziert werden könnte.": "Nothing selected that could be duplicated.",
+    "Unter diesem Filter steht nichts offen.": "Nothing is open under this filter.",
+    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Ersatz suchen": "Find a replacement",
     "Bescheid geben, wenn es eintrifft": "Report back when it arrives",
     "Nachricht senden": "Send a message",
@@ -25509,6 +25525,14 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
+    "Zuerst mindestens einen Tag wählen.": "Önce en az bir gün seç.",
+    "Für die gewählten Tage bestehen die Schichten bereits.": "Seçilen günler için vardiyalar zaten var.",
+    "Für diese Auswahl bleibt kein Tag übrig.": "Bu seçim için geriye gün kalmıyor.",
+    "Zuerst mindestens einen Zieltag wählen.": "Önce en az bir hedef gün seç.",
+    "Es stehen noch Entscheidungen offen.": "Hâlâ açık kararlar var.",
+    "Nichts ausgewählt, was dupliziert werden könnte.": "Çoğaltılabilecek bir şey seçilmedi.",
+    "Unter diesem Filter steht nichts offen.": "Bu filtre altında açık bir şey yok.",
     // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Ersatz suchen": "Yedek bul",
     "Bescheid geben, wenn es eintrifft": "Geldiğinde haber ver",
@@ -38254,6 +38278,14 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
+    "Zuerst mindestens einen Tag wählen.": "Najpierw wybierz co najmniej jeden dzień.",
+    "Für die gewählten Tage bestehen die Schichten bereits.": "Dla wybranych dni zmiany już istnieją.",
+    "Für diese Auswahl bleibt kein Tag übrig.": "Dla tego wyboru nie zostaje żaden dzień.",
+    "Zuerst mindestens einen Zieltag wählen.": "Najpierw wybierz co najmniej jeden dzień docelowy.",
+    "Es stehen noch Entscheidungen offen.": "Nadal są otwarte decyzje.",
+    "Nichts ausgewählt, was dupliziert werden könnte.": "Nie wybrano niczego, co można by powielić.",
+    "Unter diesem Filter steht nichts offen.": "Pod tym filtrem nic nie jest otwarte.",
     // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Ersatz suchen": "Znajdź zastępstwo",
     "Bescheid geben, wenn es eintrifft": "Dać znać, gdy to nadejdzie",
@@ -51004,6 +51036,14 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
+    "Zuerst mindestens einen Tag wählen.": "Alege mai întâi cel puțin o zi.",
+    "Für die gewählten Tage bestehen die Schichten bereits.": "Pentru zilele alese turele există deja.",
+    "Für diese Auswahl bleibt kein Tag übrig.": "Pentru această selecție nu rămâne nicio zi.",
+    "Zuerst mindestens einen Zieltag wählen.": "Alege mai întâi cel puțin o zi țintă.",
+    "Es stehen noch Entscheidungen offen.": "Mai sunt decizii deschise.",
+    "Nichts ausgewählt, was dupliziert werden könnte.": "Nu este selectat nimic care să poată fi duplicat.",
+    "Unter diesem Filter steht nichts offen.": "Sub acest filtru nu este nimic deschis.",
     // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Ersatz suchen": "Caută un înlocuitor",
     "Bescheid geben, wenn es eintrifft": "Anunță când sosește",
