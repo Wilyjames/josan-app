@@ -8500,3 +8500,16 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    La fonction revient à 400 (Helfer ATWS, la lecture d'avant par le premier
    mot) ; « HFE Helfer » reste 425. À confirmer par Wilfrid si 400 n'est pas
    le bon code.]
+
+« athelfer atws et hib n est pas la meme chose » puis « 400 est mit pourquoi? » (08.10.2026, Wilfrid, CEO, à 1 h 46, sur la clause 464)
+
+[→ (465) « HELFER ATWS » N'EST NI HIB (375, HILFSBEDIENER) NI 400 (ATWS BED,
+   LE BEDIENER) : C'EST UNE AUTRE CHOSE. Reçu le 08.10.2026 ; la clause 464
+   est corrigée : aucun code n'est posé par la coordination. La table des
+   fonctions de la maison (src/lib/funktionen.js) ne connaît pas de « Helfer
+   ATWS » : 100 SI, 150 SA, 175 SA W, 200 ARB, 225 ARB W, 250 BAE, 275 MO LF,
+   300 SAS, 325 BÜP, 350 HBÜP, 375 HIB, 400 ATWS BED, 425 WS HFE. Tant que
+   Wilfrid n'a pas dit quel code (existant ou nouveau, avec son sigle, son nom
+   et sa paie), l'import lit « Helfer ATWS » et « ATWS Helfer » SANS fonction,
+   avec la tête entière en remarque, et l'écran le montre comme poste à
+   classer, jamais comme HIB ni comme ATWS BED.]
