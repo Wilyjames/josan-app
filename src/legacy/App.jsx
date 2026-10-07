@@ -4942,8 +4942,14 @@ function Dispo(props){
             repli VOULU, et il est le seul à survivre au rechargement. Les deux
             gestes sont séparés : refermer d'un clic n'a jamais rien mémorisé,
             et le faire soudain mémoriser surprendrait tout le monde. */}
+        {/* 08.10.2026 · clause 441 et charte : UN NOM ABREGE DOIT RESTER
+            LISIBLE QUELQUE PART. Le span de cet en-tete s ellipse quand la
+            place manque (regle du 18.07, une ligne et une ellipse), et il n
+            avait AUCUN title : le nom coupe etait alors perdu, ce que la
+            charte interdit et ce que le banc p3.coque ⑭ reproche a son
+            jumeau de la coque. Le nom entier est donc toujours a portee. */}
         <button className="side-grp-h" data-anker={"menue-gruppe-kopf-"+grp}
-          aria-expanded={gopen} aria-controls={"menue-gruppe-b-"+grp}
+          aria-expanded={gopen} aria-controls={"menue-gruppe-b-"+grp} title={tt(grp)}
           onClick={()=>{if(zugeklappt)menueSetzen(menueZuSchalten(menueGeraet,grp));setOpenGrp(gopen?null:grp);}}>
           <span>{tt(grp)}</span>
           {gztext&&<i className={"grp-alert"+(gz.zahl==null?" grp-alert-stumm":"")}
