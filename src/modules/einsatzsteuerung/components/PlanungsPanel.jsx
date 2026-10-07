@@ -274,6 +274,7 @@ export default function PlanungsPanel({
                       [ZU_TUN_FILTER.OFFEN, "Offene Posten", g.offen]].map(([id, label, zahl]) => (
                       <button key={id} type="button" className={"pa2-chip" + (zuTunFilter === id ? " pa2-chip-an" : "")}
                         aria-pressed={zuTunFilter === id} disabled={!zahl && id !== ZU_TUN_FILTER.ALLE}
+                        title={!zahl && id !== ZU_TUN_FILTER.ALLE ? tt("Unter diesem Filter steht nichts offen.") : undefined}
                         onClick={() => setZuTunFilter(id)}>{tt(label)} <span className="pa2-zahl">{zahl}</span></button>
                     ))}
                   </div>
