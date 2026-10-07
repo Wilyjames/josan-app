@@ -8529,3 +8529,12 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    07.10 à 21 h 41) : la Vorbereitung et le remplissage de l'original
    écartent les codes 200 et 225 ; la paie les compte avec leur taux ; les
    bancs de 410 ④ et de l'import gardent que « Helfer ATWS » suit ce chemin.]
+
+« ignore ca...c est annuler Les concepts relus donnent neuf écrans écrits mais jamais montés, une porte absente (l'ArbZG à l'écriture du plan, pour la déclaration DB du 13.10) » (08.10.2026, Wilfrid, CEO, à 2 h 02, sur le rapport de la couverture 455)
+
+[→ (468) LE LOT A DE LA COUVERTURE EST ANNULÉ : LA DÉCLARATION DB DU 13.10
+   (ZUSTÄNDIGKEITSMATRIX, MATRICE DES EXIGENCES) ET LA PORTE ArbZG À
+   L'ÉCRITURE DU PLAN NE SE PROGRAMMENT PAS. Reçu le 08.10.2026 ; l'agent du
+   lot A est arrêté, sa branche w455-lot-a n'est pas fusionnée. Les lots C
+   et D (écrans SMART et Datencenter) restent en cours jusqu'au mot de
+   Wilfrid sur les neuf écrans.]
