@@ -118,7 +118,70 @@ export const NK_REFUS = {
   //  la garde (quel profil, quel domaine) voyage dans `grund`, parce qu'un
   //  refus sans motif n'apprend rien.
   keine_berechtigung: "Keine Berechtigung für diesen Schritt.",
+  //  07.10.2026 — l'explication du Mitarbeiter (concept QM, table des rôles).
+  ohne_frage: "Ohne Frage: wozu soll die Person Stellung nehmen?",
+  ohne_person: "Ohne Person: wer soll seine Erklärung geben?",
+  erklaerung_unbekannt: "Diese Anfrage steht nicht in diesem Dossier.",
+  nicht_angefragt: "Diese Frage ist an eine andere Person gerichtet.",
+  ohne_erklaerung: "Ohne Text: die Erklärung muss geschrieben sein.",
+  schon_erklaert: "Diese Frage ist bereits beantwortet.",
+  erklaerung_zurueckgezogen: "Diese Frage wurde zurückgezogen.",
+  ohne_rueckzugsgrund: "Ohne Grund: warum wird die Frage zurückgezogen?",
 };
+
+// ============================================================
+//  07.10.2026 — L'EXPLICATION DU MITARBEITER LORS D'UNE ANALYSE.
+//
+//  Concept Qualitätsmanager, table des rôles, mot pour mot : « Mitarbeiter :
+//  peut signaler une erreur et apporter son explication lors d'une analyse
+//  qualité. … aucune sanction automatique liée au constat QM ». Et au §7 :
+//  « recueillir les explications ». Rien ne le permettait : le Mitarbeiter ne
+//  voyait que ses propres signalements.
+//
+//  UNE QUESTION ADRESSÉE À UNE PERSONNE, PAS À UN PROFIL. C'est pourquoi le
+//  fil de fait entre profils (Q5, `chat/faktFaden.js`, « jamais à une
+//  personne ») ne la porte pas : la question est rangée DANS le dossier, avec
+//  sa réponse, et part dans le paquet de preuves avec lui.
+//
+//  LE MITARBEITER NE VOIT QUE SA QUESTION. `erklaerungenFuer` rend le titre du
+//  dossier, la question et sa propre réponse — jamais l'évaluation, les
+//  mesures ni d'autres noms : il explique, il ne lit pas le dossier.
+// ============================================================
+/** Le même homme ? Par l'identifiant d'abord, puis par le nom. */
+const gleichePerson = (e, person) => {
+  const p = person && typeof person === "object" ? person : { name: person };
+  const id = txt(p.maId || p.id);
+  if (id && txt(e.maId)) return txt(e.maId) === id;
+  return !!txt(p.name) && txt(e.name).toLowerCase() === txt(p.name).toLowerCase();
+};
+
+/** CE MITARBEITER peut-il répondre à CETTE question ? Il le peut s'il est la
+ *  personne interrogée, et si la question attend encore sa réponse. */
+export function darfErklaerungAbgeben(n, erklaerungId, person) {
+  const e = liste(n && n.erklaerungen).find((x) => x && x.id === txt(erklaerungId));
+  if (!e) return { ok: false, code: "erklaerung_unbekannt" };
+  if (!gleichePerson(e, person)) return { ok: false, code: "nicht_angefragt" };
+  if (e.zurueckgezogenAm) return { ok: false, code: "erklaerung_zurueckgezogen" };
+  if (e.antwortAm) return { ok: false, code: "schon_erklaert" };
+  return { ok: true, code: null };
+}
+
+/** Les questions posées à cette personne, sur tous les dossiers : ce qu'elle
+ *  voit, et rien de plus. `null` quand le registre n'a pas été lu. */
+export function erklaerungenFuer(alle, person) {
+  if (alle == null) return null;
+  const aus = [];
+  for (const n of liste(alle)) {
+    for (const e of liste(n && n.erklaerungen)) {
+      // Une question retirée ne l'attend plus : elle sort de sa vue, et reste
+      // dans le dossier avec son motif.
+      if (!e || !gleichePerson(e, person) || e.zurueckgezogenAm) continue;
+      aus.push({ nkId: n.id, titel: txt(n.titel), erklaerungId: e.id, frage: e.frage,
+        angefordertAm: e.angefordertAm, antwort: e.antwort || null, antwortAm: e.antwortAm || null });
+    }
+  }
+  return aus.sort((a, b) => txt(b.angefordertAm).localeCompare(txt(a.angefordertAm)));
+}
 
 export const nkRefus = (code, extra) => ({ refus: { code, text: NK_REFUS[code], ...(extra || null) } });
 
@@ -647,6 +710,98 @@ const _nkRoh = {
     });
   },
 
+  /** L'EXPLICATION DEMANDÉE. Le profil qui évalue pose UNE question à UNE
+   *  personne ; la question entre dans le dossier, la cloche part chez elle
+   *  (`ma:<id>`), le Verlauf la garde. Ni question ni personne : refusé. */
+  async erklaerungAnfordern({ id, maId = "", name = "", frage = "", von = null, drole = null, jetzt = null } = {}) {
+    if (!txt(frage)) return nkRefus("ohne_frage");
+    // Le NOM est exigé : c'est sous lui que la personne répondra, et la porte
+    // de réponse juge la personne de la session, pas ce qu'on lui passe.
+    if (!txt(name)) return nkRefus("ohne_person");
+    let anfrage = null;
+    const r = await aendern(id, von, drole, jetzt, (n, person, rolle, am) => {
+      const e = {
+        id: `${n.id}-E${String(liste(n.erklaerungen).length + 1).padStart(2, "0")}`,
+        maId: txt(maId) || null, name: txt(name) || null, frage: txt(frage),
+        angefordertAm: am, angefordertVon: person, antwort: null, antwortAm: null,
+      };
+      anfrage = e;
+      return {
+        neu: { ...n, erklaerungen: [...liste(n.erklaerungen), e] },
+        spur: { aktion: "nichtkonformitaet_erklaerung_angefordert", vorher: null,
+          nachher: `${e.name || e.maId} · ${e.frage}`, details: { erklaerung: e.id } },
+        art: "erklaerung_angefordert", rolleDesAktes: rolle, zusatz: { erklaerung: e },
+      };
+    });
+    if (r && !r.refus && anfrage && anfrage.maId) {
+      try {
+        await notificationsRepository.sende({
+          id: `nk-erklaerung:${anfrage.id}`, an: `ma:${anfrage.maId}`, typ: "nichtkonformitaet",
+          prioritaet: "wichtig", titel: "Deine Erklärung ist gefragt",
+          text: anfrage.frage, ziel: { tab: "antr" },
+        });
+      } catch (err) { console.warn("[nichtkonformitaet] Erklärung", err); }
+    }
+    return r;
+  },
+
+  /** LE CHEMIN DE RETOUR D'UNE DEMANDE, avec son motif. Une question posée
+   *  par erreur, ou à la mauvaise personne, se retire tant qu'elle n'a pas
+   *  reçu sa réponse. Rien ne s'efface : la question reste au dossier, marquée
+   *  retirée, avec qui, quand et pourquoi ; la cloche partie chez la personne
+   *  est retirée. Une réponse déjà donnée est un fait daté, elle ne se retire
+   *  pas avec la question.
+   *  @rueckweg erklaerungAnfordern */
+  async erklaerungZurueckziehen({ id, erklaerungId, grund = "", von = null, drole = null, jetzt = null } = {}) {
+    if (!clean(grund)) return nkRefus("ohne_rueckzugsgrund");
+    const r = await aendern(id, von, drole, jetzt, (n, person, rolle, am) => {
+      const e = liste(n.erklaerungen).find((x) => x && x.id === txt(erklaerungId));
+      if (!e) return { refus: nkRefus("erklaerung_unbekannt").refus };
+      if (e.zurueckgezogenAm) return { refus: nkRefus("erklaerung_zurueckgezogen").refus };
+      if (e.antwortAm) return { refus: nkRefus("schon_erklaert").refus };
+      return {
+        neu: { ...n, erklaerungen: liste(n.erklaerungen).map((x) => (x.id === e.id
+          ? { ...x, zurueckgezogenAm: am, zurueckgezogenVon: person, zurueckgezogenGrund: clean(grund) } : x)) },
+        spur: { aktion: "nichtkonformitaet_erklaerung_zurueckgezogen", vorher: e.frage, nachher: null,
+          grund: clean(grund), details: { erklaerung: e.id } },
+        art: "erklaerung_zurueckgezogen", rolleDesAktes: rolle,
+      };
+    });
+    if (r && !r.refus) {
+      try { await notificationsRepository.zurueckziehen(`nk-erklaerung:${txt(erklaerungId)}`); }
+      catch (err) { console.warn("[nichtkonformitaet] Erklärung zurückziehen", err); }
+    }
+    return r;
+  },
+
+  /** L'EXPLICATION DONNÉE, sous le nom de la personne interrogée et d'elle
+   *  seule. Elle n'emporte aucune décision : le dossier la range, la file
+   *  prévient ceux qui l'évaluent. */
+  async erklaerungAbgeben({ id, erklaerungId, antwort = "", von = null, drole = null, jetzt = null } = {}) {
+    if (!txt(antwort)) return nkRefus("ohne_erklaerung");
+    return aendern(id, von, drole, jetzt, (n, person, rolle, am) => {
+      // La personne de la SESSION (`handelnde`), jamais celle qu'un appelant
+      // prétend : on ne répond pas à la place d'un autre.
+      const d = darfErklaerungAbgeben(n, erklaerungId,
+        { name: akteurPerson(verlaufAkteur()) || person });
+      if (!d.ok) return { refus: nkRefus(d.code).refus };
+      const erklaerungen = liste(n.erklaerungen).map((e) => (e.id === txt(erklaerungId)
+        ? { ...e, antwort: txt(antwort), antwortAm: am } : e));
+      return {
+        neu: { ...n, erklaerungen },
+        spur: { aktion: "nichtkonformitaet_erklaerung_abgegeben", vorher: null, nachher: txt(antwort),
+          details: { erklaerung: txt(erklaerungId) } },
+        art: "erklaerung_abgegeben", rolleDesAktes: rolle,
+        meldung: {
+          id: `nk-erklaerung-antwort:${txt(erklaerungId)}`, typ: "nichtkonformitaet", prioritaet: "normal",
+          titel: "Erklärung eingegangen",
+          text: `${n.titel} · ${txt(antwort)}`,
+          ziel: { view: NK_ZIEL_VIEW, anker: "nk.dossier", nk: n.id },
+        },
+      };
+    });
+  },
+
   /** LA CLÔTURE. Refusée tant que l'efficacité n'est pas vérifiée ET
    *  confirmée : c'est le point que la lettre de la DB regarde. */
   async schliessen({ id, text = "", von = null, drole = null, jetzt = null } = {}) {
@@ -727,6 +882,10 @@ export const nichtkonformitaetenRepository = seriellesRepository(NK_KEY, _nkRoh,
     wache: torWache("nichtkonformitaet", {
       je: {
         erfassen: "nichtkonformitaet_melden",
+        // 07.10.2026 — répondre est le geste de la personne interrogée : le
+        // domaine de ceux qui signalent (tous), et le prédicat
+        // `darfErklaerungAbgeben` dans la porte ne laisse passer qu'ELLE.
+        erklaerungAbgeben: "nichtkonformitaet_melden",
         schliessen: "nichtkonformitaet_abschluss",
         wiedereroeffnen: "nichtkonformitaet_abschluss",
       },

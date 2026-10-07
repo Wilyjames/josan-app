@@ -366,6 +366,31 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
         </ul>
         : null}
 
+      {/* 07.10.2026 — LES EXPLICATIONS DEMANDÉES (concept QM, table des rôles :
+          « recueillir les explications »). Chaque question, à qui, et sa
+          réponse — ou l'attente, dite. */}
+      {Array.isArray(n.erklaerungen) && n.erklaerungen.length
+        ? <ul className="nk-m-liste" data-anker="nk.erklaerungen">
+          {n.erklaerungen.map((e) => (
+            <li key={e.id} className="nk-m" data-anker="nk.erklaerung" data-erklaerung={e.id}>
+              <span><b>{e.name || e.maId}</b>{" · "}{e.frage}</span>
+              {e.zurueckgezogenAm
+                ? <span className="nk-m-s" data-anker="nk.erklaerung.zurueckgezogen">
+                  {tt("Zurückgezogen")}{e.zurueckgezogenGrund ? " · " + e.zurueckgezogenGrund : ""}</span>
+                : e.antwortAm
+                  ? <span className="nk-m-s nk-m-ok" data-anker="nk.erklaerung.antwort">{e.antwort}</span>
+                  : <span className="nk-m-s" data-anker="nk.erklaerung.offen">{tt("Antwort ausstehend")}</span>}
+              {!geschlossen && !e.antwortAm && !e.zurueckgezogenAm
+                ? <Geste anker="nk.geste.erklaerung-zurueck" wort="Frage zurückziehen"
+                  titel={tt("Die Frage zurückziehen — mit Grund. Sie bleibt im Dossier, als zurückgezogen.")}
+                  bereich={NK_BEREICH.bearbeiten} drole={drole} schreibRechte={schreibRechte} busy={busy}
+                  onClick={() => onPanel({ geste: "erklaerung-zurueck", massnahmeId: e.id })} />
+                : null}
+            </li>
+          ))}
+        </ul>
+        : null}
+
       <div className="nk-d-akt">
         {!geschlossen && !n.bewertung
           ? <Geste anker="nk.geste.bewerten" wort="Bewerten" stark
@@ -384,6 +409,12 @@ function Dossier({ n, drole, schreibRechte, busy, panel, onPanel, onPorte, mitar
             titel={tt("Die fünf Warum, geschrieben. Eine Ursachenanalyse ohne Worte ist keine.")}
             bereich={NK_BEREICH.bearbeiten} drole={drole} schreibRechte={schreibRechte} busy={busy}
             onClick={p("ursache")} />
+          : null}
+        {!geschlossen
+          ? <Geste anker="nk.geste.erklaerung" wort="Erklärung anfordern"
+            titel={tt("Eine Person um ihre Erklärung bitten. Das ist keine Sanktion: sie erklärt, sie wird nicht beurteilt.")}
+            bereich={NK_BEREICH.bearbeiten} drole={drole} schreibRechte={schreibRechte} busy={busy}
+            onClick={p("erklaerung")} />
           : null}
         {!geschlossen
           ? <Geste anker="nk.geste.massnahme" wort="Maßnahme hinzufügen"
@@ -565,6 +596,44 @@ function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrechen, on
               appareils qui n'ont pas ce type. DatumFeld est le seul endroit du
               dépôt où une date se saisit, et la chaîne du banc le tient. */}
           <DatumFeld className="nk-inp" value={frist} onChange={(e) => setFrist(e.target.value)} />
+        </Feld>
+      </PanelRahmen>
+    );
+  }
+
+  if (geste === "erklaerung") {
+    const wahl = (mitarbeiter || []).find((m) => (m.name || m.id) === verantwortlich) || null;
+    return (
+      <PanelRahmen anker="nk.panel.erklaerung" titel="Erklärung anfordern" senden="Frage senden"
+        busy={busy} onAbbrechen={onAbbrechen}
+        kannSenden={!!wahl && !!eins.trim()}
+        grund="Person oder Frage fehlt."
+        onSenden={() => onPorte("erklaerungAnfordern", {
+          id, maId: (wahl && wahl.id) || "", name: (wahl && (wahl.name || wahl.id)) || "", frage: eins,
+        })}>
+        <Feld label="Person" anker="nk.panel.erklaerung-person">
+          <select className="nk-inp" value={verantwortlich} onChange={(e) => setVerantwortlich(e.target.value)}>
+            <option value="">{tt("Person wählen")}</option>
+            {(mitarbeiter || []).map((m) => (
+              <option key={m.id || m.name} value={m.name || m.id}>{m.name || m.id}</option>))}
+          </select>
+        </Feld>
+        <Feld label="Frage" anker="nk.panel.erklaerung-frage">
+          <textarea className="nk-inp" rows={2} value={eins} onChange={(e) => setEins(e.target.value)} />
+        </Feld>
+      </PanelRahmen>
+    );
+  }
+
+  if (geste === "erklaerung-zurueck") {
+    return (
+      <PanelRahmen anker="nk.panel.erklaerung-zurueck" titel="Frage zurückziehen" senden="Zurückziehen"
+        busy={busy} onAbbrechen={onAbbrechen}
+        kannSenden={!!eins.trim()}
+        grund="Ohne Grund: warum wird die Frage zurückgezogen?"
+        onSenden={() => onPorte("erklaerungZurueckziehen", { id, erklaerungId: massnahmeId, grund: eins })}>
+        <Feld label="Grund" anker="nk.panel.erklaerung-zurueck-grund">
+          <textarea className="nk-inp" rows={2} value={eins} onChange={(e) => setEins(e.target.value)} />
         </Feld>
       </PanelRahmen>
     );
