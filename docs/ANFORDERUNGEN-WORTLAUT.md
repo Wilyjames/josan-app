@@ -8416,3 +8416,5 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    en hauteur d'écran, son en-tête fixe et son défilement intérieur, au
    téléphone comme au bureau. Les cartes elles-mêmes s'allègent (une ligne
    par matériel, le détail au dépli), dans le cadre des clauses 443 et 453.]
+
+[Clause 409, FAIT par Wilfrid le 08.10.2026 à 0 h 50 : `npx supabase functions deploy admin-accounts --project-ref uvtruhrykxkvjutbzkup`, « Deployed Functions on project uvtruhrykxkvjutbzkup: admin-accounts » (Docker absent, sans conséquence). Le bouton de la Verwaltung (390) a son droit en production. La décision ① de la clause 456 est close.]
