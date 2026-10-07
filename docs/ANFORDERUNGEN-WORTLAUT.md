@@ -7865,5 +7865,7 @@ cntinu » (07.10.2026, Wilfrid, CEO ; après la seconde chaîne de 17 h 27)
 
 « dans le wochenplan...la colonne baustelle n a pas sa place...tout ces paramentre peuvent deja etre inclu danle baustelleksten » (07.10.2026, Wilfrid, CEO ; même regard sur la production)
 
+« cette colonne n a pas sa place....tout ces einstellung peuvent entrer directement dans le baustelle  kasten » (07.10.2026, Wilfrid, CEO, redit avec une capture de la colonne : la carte « FSG(NW) · A831495 · FSG - Fwd · 7 Schichten · 2 Personen · 6 unvollständig · Soll · + Schicht », puis « Rastatt · A650864 · InfraGo - SAG · 4 Schichten · 2 Personen · 4 unvollständig »)
+
 [→ (411) LA COLONNE « BAUSTELLE » DU WOCHENPLAN DISPARAÎT : SES PARAMÈTRES VIVENT DANS LE KASTEN DE LA BAUSTELLE.
    La colonne d'étiquette à gauche de la grille (nom de la Baustelle, boutons Soll et « ＋ Schicht », marque rund um die Uhr) n'a pas sa place comme colonne séparée : tout ce qu'elle porte entre dans le Kasten de la Baustelle lui-même (dans la case du jour ou en tête de la ligne, à l'intérieur de la ligne), pour que la grille ne montre que les lignes de Baustellen et les jours. Les ancres existantes (wochenplan.zeile, wochenplan.soll, wochenplan.schichten) sont gardées sur leurs nouveaux hôtes. Avec les clauses 399 à 402, 404 et 406, fenêtre du Wochenplan, mesuré à 1280 et 375 px.]
