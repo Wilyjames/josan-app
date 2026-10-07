@@ -32,6 +32,8 @@ import { varianteText } from "../../zwilling/variante.js";
 import { antragOffen, statusInfo } from "../../../modules/antraege/logic.js";
 import { unterweisungStand } from "../../unterweisung-stand.js";
 import { maFahrtAm } from "../../../modules/fahrgemeinschaft/logic.js";
+import { matNormalisieren, matAnzeige } from "../../atws.js";
+import { koepfeAm } from "../../../modules/unterkunft/logic.js";
 import { DIMENSION_IDS } from "../dimensionen.js";
 
 const ALLE_ANSICHTEN = new Set(Object.values(DISPO_ALLOW).flat());
@@ -87,12 +89,15 @@ describe("SMART · E1 · les trois états d'un groupe", () => {
     const r = verbundenFuer({ art: "person", name: "Adel Mansour" }, {});
     const g = nachTitel(r);
     expect(g["Schichten"].grund, "la source manque au monde").toBe("quelle_fehlt");
-    // « Lektionen » n'a pas encore de lecteur : sa dette est ICI, pas chez
-    // l'écran. (« Fahrzeug » puis « Fahrgemeinschaft » ont tenu ce rôle tour à
-    // tour ; tous deux sont branchés depuis, et le cas ㉒ garde qu'ils ne
-    // retombent pas dans la liste. Ce cas suit la dette, il ne la fige pas.)
-    expect(g["Lektionen"].grund, "le lecteur n'est pas écrit : c'est une dette de code, pas une absence")
-      .toBe("nicht_angeschlossen");
+    // 07.10.2026 — IL N'Y A PLUS AUCUN GROUPE NON BRANCHÉ, et c'est la fin du
+    // lot E : les quinze de la table du §2.4 lisent tous leur source. Ce cas
+    // gardait jusqu'ici un témoin vivant (« Fahrzeug », puis
+    // « Fahrgemeinschaft », puis « Lektionen ») qui tombait à chaque pose. Le
+    // motif `nicht_angeschlossen` RESTE au catalogue et garde son sens — il
+    // servira au premier groupe d'un objet neuf (LN, véhicule, mois, dossier,
+    // §2.4) — mais plus aucun groupe ne le porte aujourd'hui, et le cas ㉒ le
+    // vérifie plutôt que de faire semblant.
+    expect(VERBUNDEN_GRUND.nicht_angeschlossen, "le motif existe toujours au catalogue").toBeTruthy();
     // `{}` EST un monde lu — c'est la règle de `fileGelesen` (« `null` ≠ un
     // objet vide ») : ce qui manque alors n'est pas la file, c'est le profil.
     expect(g["Offene Aufgaben"].grund).toBe("ohne_profil");
@@ -442,7 +447,68 @@ describe("SMART · E1 · les six sources branchées", () => {
     expect(g.eintraege.some((e) => e.namen.includes("Haus Kandel"))).toBe(true);
   });
 
-  it("㉒  les six groupes ont QUITTÉ la liste des non branchés", () => {
+  it("㉙  le matériel d'une Schicht vient du PLAN, pas du stock du chantier", () => {
+    setBestaetigungsTor(null);
+    // Deux questions différentes, et le volet les garde séparées : le groupe
+    // « Material » de la Baustelle dit ce qui est DEHORS, celui de la Schicht
+    // dit ce qui est ATTENDU ce jour-là. Même mot, deux sources.
+    const w = macheWoche();
+    w.blocks[0].mat = [
+      { tag: MO, name: "Warnkegel", menge: "12", standort: "LKW 7" },
+      { tag: DI, name: "Absperrband", menge: "1" },
+    ];
+    const eins = weekEinsaetze(w).filter((e) => e.tag === MO);
+    const g = nachTitel(verbundenFuer({ art: "schicht", sid: eins[0].id }, { weeks: [w] }))["Material"];
+    expect(g.gelesen).toBe(true);
+    // Seul le matériel du JOUR de la Schicht, pas celui du lendemain.
+    expect(g.eintraege).toHaveLength(1);
+    expect(g.eintraege[0].namen).toContain("Warnkegel");
+    expect(g.eintraege[0].namen.join(" ")).not.toContain("Absperrband");
+    // Le libellé vient de `matAnzeige` : une quantité absente ne s'écrit pas « 0 ».
+    expect(g.eintraege[0].namen).toContain(matAnzeige(matNormalisieren(w.blocks[0].mat[0])));
+  });
+
+  it("㉚  les logements d'un chantier : les têtes se comptent par `koepfeAm`", () => {
+    const welt = {
+      jetzt: "2026-10-07",
+      unterkuenfte: [
+        { id: "u1", name: "Haus Kandel", baustelle: "Kandel", plaetze: 6,
+          belegungen: [{ name: "Adel Mansour", von: "2026-10-01", bis: "2026-10-31" }] },
+        { id: "u2", name: "Haus Woerth", baustelle: "Woerth", plaetze: 4, belegungen: [] },
+      ],
+    };
+    const g = nachTitel(verbundenFuer({ art: "baustelle", name: "Kandel" }, welt))["Unterkünfte"];
+    expect(g.gelesen).toBe(true);
+    expect(g.eintraege).toHaveLength(1);
+    expect(g.eintraege[0].namen).toContain("Haus Kandel");
+    // Le nombre vient de la règle, qui connaît les Zuordnungen et prend le
+    // maximum entre prévu et réel — on ne recompte pas les têtes à la main.
+    expect(g.eintraege[0].zahl).toBe(koepfeAm(welt.unterkuenfte[0], "2026-10-07", null));
+  });
+
+  it("㉛  la Marge : la ligne DÉJÀ calculée, recopiée poste par poste", () => {
+    const g0 = nachTitel(verbundenFuer({ art: "baustelle", name: "Kandel" }, {}))["Marge"];
+    expect(g0.gelesen).toBe(false);
+    expect(g0.grund).toBe("quelle_fehlt");
+    const welt = { rentabilitaet: { zeilen: [
+      { baustelle: "Kandel", kunde: "InfraGO", lohn: 1200, kraftstoff: 300,
+        material: 0, unterkunft: 450, kfz: 0, gewinn: -250 },
+      { baustelle: "Woerth", kunde: "Fwd", lohn: 900, gewinn: 100 },
+    ] } };
+    const g = nachTitel(verbundenFuer({ art: "baustelle", name: "Kandel" }, welt))["Marge"];
+    expect(g.gelesen).toBe(true);
+    // Le résultat d'abord, puis les postes — et AUCUNE somme refaite ici :
+    // les euros sont déjà arrondis comme la paie les arrondit.
+    expect(g.eintraege[0].zahl, "le résultat est recopié, négatif compris").toBe(-250);
+    expect(g.eintraege.some((e) => e.namen.includes("Unterkunft") && e.zahl === 450)).toBe(true);
+    // Un poste à zéro EXISTE et se montre : ce n'est pas une absence.
+    expect(g.eintraege.some((e) => e.namen.includes("Material") && e.zahl === 0)).toBe(true);
+    // Le chantier voisin n'entre pas.
+    expect(g.eintraege.some((e) => e.namen.includes("Fwd"))).toBe(false);
+  });
+
+
+  it("㉒  aucun groupe ne se dit plus « non branché » — le lot E est complet", () => {
     const r = verbundenFuer(PERSON, {});
     const g = nachTitel(r);
     for (const titel of ["Offene Leistungsnachweise", "Lohn des Monats", "Fahrzeug", "Unterkunft"])
@@ -450,8 +516,18 @@ describe("SMART · E1 · les six sources branchées", () => {
     const s = nachTitel(verbundenFuer({ art: "schicht", sid: "x" }, {}));
     expect(s["Bestätigung"].grund).not.toBe("nicht_angeschlossen");
     expect(s["Ist-Zeiten"].grund).not.toBe("nicht_angeschlossen");
-    // …et ceux qui restent le disent toujours, sans se déguiser en absence.
-    expect(g["Lektionen"].grund).toBe("nicht_angeschlossen");
+    // Et PLUS AUCUN groupe, nulle part, ne se dit non branché : le lot E est
+    // complet. Un groupe neuf qui arriverait sans lecteur ferait rougir ce cas
+    // — c'est exactement ce qu'on veut, il faudra alors le brancher ou dire
+    // pourquoi on ne le fait pas.
+    const alle = [...r.gruppen,
+      ...verbundenFuer({ art: "baustelle", name: "Kandel" }, {}).gruppen,
+      ...verbundenFuer({ art: "schicht", sid: "x" }, {}).gruppen];
+    // Un balayage qui ne verrait presque rien rendrait « aucun non branché »
+    // sans rien mesurer — le faux vert que ce dépôt traque depuis le n°97.
+    expect(alle.length, "les trois objets sont bien parcourus").toBeGreaterThan(25);
+    const offen = alle.filter((x) => x.grund === "nicht_angeschlossen").map((x) => x.titel);
+    expect(offen, `groupes sans lecteur : ${offen.join(", ")}`).toEqual([]);
   });
 });
 

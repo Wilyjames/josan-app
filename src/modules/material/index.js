@@ -55,7 +55,7 @@ export { materialRepository, materialBackend, seedeDemoMaterial, MATERIAL_KEY } 
 export { useMaterial } from "./hooks.js";
 // 01.10.2026 · clause 305 (mission MENU-305) : la source du menu, et le
 // crochet qui la lit pour la coque.
-export { useMaterialMenueQuellen } from "./hooks.js";
+export { useMaterialMenueQuellen , useMaterialVorschauQuellen } from "./hooks.js";
 export { materialNichtBereitQuelle } from "./nichterhalten.js";
 export { default as MaterialVerfolgung } from "./components/MaterialVerfolgung.jsx";
 export { default as MaterialVorschlaege } from "./components/MaterialVorschlaege.jsx";

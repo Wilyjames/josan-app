@@ -66,6 +66,9 @@ import { antragOffen, statusInfo } from "../../modules/antraege/logic.js";
 import { unterweisungStand } from "../unterweisung-stand.js";
 import { maFahrtAm } from "../../modules/fahrgemeinschaft/logic.js";
 import { DIMENSION_IDS } from "./dimensionen.js";
+import { matNormalisieren, matAnzeige } from "../atws.js";
+import { koepfeAm } from "../../modules/unterkunft/logic.js";
+import { lehrenFuer, LEHRE_BEREICHE } from "../erfahrung/lehren.js";
 import { dayDate, isoDay } from "../dates.js";
 
 const txt = (v) => clean(v == null ? "" : String(v));
@@ -724,6 +727,184 @@ function unterkunftUndFahrtDerSchicht(welt, sid) {
 }
 
 // ------------------------------------------------------------
+//  LE MATÉRIEL D'UNE SCHICHT — CE QUE LE PLAN PRÉVOIT CE JOUR-LÀ.
+//
+//  Le matériel d'un Kasten est daté (`mat[].tag`) : c'est la même lecture que
+//  le message envoyé au Mitarbeiter (`planNachricht` : « 🧰 Material »), et
+//  c'est elle qu'il faut, pas le stock du module Material — ce dernier dit ce
+//  qui est DEHORS sur le chantier, le plan dit ce qui est ATTENDU ce jour-là.
+//  Les deux questions sont différentes, et le volet les garde séparées : le
+//  groupe « Material » de la Baustelle lit le stock, celui de la Schicht lit
+//  le plan.
+//
+//  `matAnzeige` compose le libellé (« 130 m · 4 Box ») — une quantité absente
+//  ne s'y écrit pas « 0 » et des Box absentes ne s'écrivent pas du tout.
+// ------------------------------------------------------------
+function materialDerSchicht(welt, sid) {
+  if (!hat(welt, "weeks")) return ungelesen("Material", "zwilling", "quelle_fehlt");
+  const eintraege = [];
+  for (const w of welt.weeks || []) {
+    if (!w) continue;
+    for (const e of weekEinsaetze(w)) {
+      if (txt(e.sid) !== txt(sid) && txt(e.id) !== txt(sid)) continue;
+      const blk = (w.blocks || [])[e.block] || {};
+      for (const m of blk.mat || []) {
+        if (+m.tag !== e.tag) continue;
+        eintraege.push(eintrag("Material für diesen Tag", {
+          namen: [txt(m.name), matAnzeige(matNormalisieren(m)), txt(m.standort)].filter(Boolean),
+          ziel: { view: "material", anker: "material.bestand" },
+        }));
+      }
+    }
+  }
+  return gruppe("Material", "zwilling", eintraege);
+}
+
+// ------------------------------------------------------------
+//  LES LOGEMENTS D'UN CHANTIER — `unterkunftFuerBaustelle` rend CELUI QUI A
+//  ENCORE DE LA PLACE, pas la liste.
+//
+//  C'est sa question à elle, et elle est utile ailleurs. Ici on veut TOUS les
+//  logements rattachés au chantier, avec leur occupation du jour : on filtre
+//  donc sur `u.baustelle` et on compte par `koepfeAm`, la fonction que la
+//  première emploie elle-même. On ne recompte pas les têtes à la main — cette
+//  règle connaît les Zuordnungen et le maximum entre prévu et réel.
+// ------------------------------------------------------------
+function unterkuenfteDerBaustelle(welt, name) {
+  if (!hat(welt, "unterkuenfte") || !hat(welt, "jetzt")) {
+    return ungelesen("Unterkünfte", "zwilling", "quelle_fehlt");
+  }
+  const tag = txt(welt.jetzt).slice(0, 10);
+  const ziel = txt(name).toLowerCase();
+  const eintraege = (welt.unterkuenfte || [])
+    .filter((u) => txt(u && u.baustelle).toLowerCase() === ziel)
+    .map((u) => eintrag("Unterkunft dieser Baustelle", {
+      namen: [txt(u.name || u.titel || u.id)].filter(Boolean),
+      zahl: koepfeAm(u, tag, welt.unterkunftZuordnungen || null),
+      ziel: { view: "unterkunft", anker: "unterkunft.haeuser" },
+    }));
+  return gruppe("Unterkünfte", "zwilling", eintraege);
+}
+
+// ------------------------------------------------------------
+//  LA MARGE — LA LIGNE DÉJÀ CALCULÉE, JAMAIS RECALCULÉE.
+//
+//  Même refus que pour la Machbarkeit, et pour la même raison.
+//  `rentabilitaetJeBaustelle` demande les Einsätze, la paie dépliée par
+//  Lohnart, le carburant, les recettes, les positions de coût, les décisions
+//  de rattachement, le matériel valorisé, la période et les réglages — puis
+//  elle JUGE. La rejouer ici donnerait un second chiffre sur la même
+//  question, et deux écrans annonceraient deux marges pour le même chantier.
+//
+//  L'écran de la Statistik met son résultat dans le monde ; le volet y prend
+//  la LIGNE de ce chantier et recopie ses postes. Il n'additionne rien : les
+//  euros sont déjà arrondis comme la paie les arrondit (décision 4 du 05.09),
+//  et refaire la somme ici les ferait diverger d'un centime, ce qui suffit à
+//  faire douter des deux.
+// ------------------------------------------------------------
+function margeDerBaustelle(welt, name) {
+  if (!hat(welt, "rentabilitaet")) return ungelesen("Marge", "radar", "quelle_fehlt");
+  const zeilen = (welt.rentabilitaet && welt.rentabilitaet.zeilen) || welt.rentabilitaet || [];
+  const zeile = (Array.isArray(zeilen) ? zeilen : [])
+    .find((z) => txt(z && z.baustelle).toLowerCase() === txt(name).toLowerCase());
+  if (!zeile) return gruppe("Marge", "radar", []);
+  const posten = [["Lohn", zeile.lohn], ["Kraftstoff", zeile.kraftstoff],
+    ["Material", zeile.material], ["Unterkunft", zeile.unterkunft], ["Kfz", zeile.kfz]];
+  const eintraege = posten
+    .filter(([, wert]) => Number.isFinite(+wert))
+    .map(([posten_, wert]) => eintrag("Kostenposten", {
+      namen: [posten_], zahl: +wert,
+      ziel: { view: "rentab", anker: "statistik.rentabilitaet" },
+    }));
+  if (Number.isFinite(+zeile.gewinn)) {
+    eintraege.unshift(eintrag("Ergebnis der Baustelle", {
+      namen: [txt(zeile.kunde)].filter(Boolean), zahl: +zeile.gewinn,
+      ziel: { view: "rentab", anker: "statistik.rentabilitaet" },
+    }));
+  }
+  return gruppe("Marge", "radar", eintraege);
+}
+
+// ------------------------------------------------------------
+//  LES LEÇONS — `lehrenFuer`, ET SES TROIS SORTIES, QUI NE SE RÉDUISENT PAS.
+//
+//  Elle rend `{ treffen, unklar, geschlossen }`, et la distinction EST la
+//  règle, écrite chez elle :
+//   · `treffen`     — rien ne contredit, tout ce qui compte est connu ;
+//   · `unklar`      — rien ne contredit, mais un champ de la portée est
+//                     INCONNU ici. « La cacher serait le garde-fou qui cache
+//                     le manque ; la montrer comme valable serait un inconnu
+//                     montré comme un fait. » Elle entre donc, AVEC le nom du
+//                     champ qui manque ;
+//   · `geschlossen` — close, rangée à part, jamais remontée comme valable.
+//  N'en montrer que `treffen` ferait disparaître précisément les leçons dont
+//  on ne sait pas si elles s'appliquent — celles qu'il faut lire.
+//
+//  `lehren == null` rend `null` : le magasin n'a pas été lu, et cela se dit
+//  « nicht gelesen », pas « aucune leçon ».
+//
+//  TROIS DOMAINES (`LEHRE_BEREICHE`), parcourus tous les trois, et chacun
+//  mène à SON écran : une leçon de logement ne doit ni manquer parce que le
+//  volet n'aurait lu que les Leistungsnachweise, ni renvoyer au mauvais écran.
+// ------------------------------------------------------------
+const LEHRE_ZIEL = Object.freeze({ ln: "ln", unterkunft: "unterkunft", material: "material" });
+
+function lektionenFuer(welt, kontext) {
+  if (!hat(welt, "lehren")) return ungelesen("Lektionen", "erfahrung", "quelle_fehlt");
+  const eintraege = [];
+  let gelesen = false;
+  for (const bereich of LEHRE_BEREICHE) {
+    const r = lehrenFuer({ lehren: welt.lehren, bereich, kontext });
+    if (r == null) continue;
+    gelesen = true;
+    const ziel = { view: LEHRE_ZIEL[bereich] || null, anker: "erfahrung.lehren" };
+    for (const t of r.treffen) {
+      eintraege.push(eintrag("Lektion gilt hier", {
+        namen: [bereich, txt(t.lehre && t.lehre.text)].filter(Boolean), ziel }));
+    }
+    for (const u of r.unklar) {
+      eintraege.push(eintrag("Lektion vielleicht einschlägig", {
+        namen: [bereich, txt(u.lehre && u.lehre.text), ...(u.fehlt || [])].filter(Boolean), ziel }));
+    }
+  }
+  if (!gelesen) return ungelesen("Lektionen", "erfahrung", "quelle_fehlt");
+  return gruppe("Lektionen", "erfahrung", eintraege);
+}
+
+// ------------------------------------------------------------
+//  L'AUDIT-PROBE — LA PROBE DÉJÀ TIRÉE, PAS UNE NOUVELLE.
+//
+//  Troisième refus de rejouer, et le plus net des trois. `auditProbe` LÈVE
+//  quand son `ziel` manque, et ses six lignes dépendent entièrement de ce que
+//  l'appelant lui a donné à lire : « `quellen` absent n'est PAS un objet vide,
+//  c'est "rien n'a été lu", et les six lignes doivent le dire ». La tirer ici
+//  avec un `quellen` que le volet aurait assemblé lui-même produirait une
+//  probe MOINS informée que celle de l'écran de l'AKTE — et personne ne saurait
+//  laquelle des deux le contrôleur a sous les yeux.
+//
+//  Le volet lit donc la probe que l'écran a tirée. Ses `zeilen` portent déjà
+//  `gedeckt` : `true`, `false`, ou `null` pour « non évalué », qui est un
+//  état à part entière et non un « non ».
+// ------------------------------------------------------------
+function auditProbeDerBaustelle(welt, name) {
+  if (!hat(welt, "auditProbe")) return ungelesen("Audit-Probe", "radar", "quelle_fehlt");
+  const p = welt.auditProbe;
+  // La probe du monde vise-t-elle CE chantier ? Une probe tirée ailleurs ne
+  // dit rien d'ici, et la montrer serait pire que de ne rien montrer.
+  const ziel = p && p.ziel;
+  if (!ziel || txt(ziel.id).toLowerCase() !== txt(name).toLowerCase()) {
+    return ungelesen("Audit-Probe", "radar", "quelle_fehlt");
+  }
+  const eintraege = (p.zeilen || []).map((z) => eintrag(
+    z && z.gedeckt === true ? "Prüfpunkt gedeckt"
+      : z && z.gedeckt === false ? "Prüfpunkt offen"
+        : "Prüfpunkt nicht bewertet",
+    { namen: [txt(z && (z.punkt || z.titel)), txt(z && z.ergebnis)].filter(Boolean),
+      ziel: { view: "projekte", anker: "akte.audit-probe" } }));
+  return gruppe("Audit-Probe", "radar", eintraege);
+}
+
+// ------------------------------------------------------------
 //  LES GROUPES ENCORE À BRANCHER (§2.4), NOMMÉS UN PAR UN.
 //
 //  Ils rendent `gelesen: false` avec `nicht_angeschlossen` — PAS
@@ -733,18 +914,9 @@ function unterkunftUndFahrtDerSchicht(welt, sid) {
 //  dise se lit comme une table complète.
 // ------------------------------------------------------------
 const NOCH_NICHT = Object.freeze({
-  person: [
-    ["Lektionen", "erfahrung"],
-  ],
-  baustelle: [
-    ["Unterkünfte", "zwilling"],
-    ["Marge", "radar"],
-    ["Lektionen", "erfahrung"],
-    ["Audit-Probe", "radar"],
-  ],
-  schicht: [
-    ["Material", "zwilling"],
-  ],
+  person: [],
+  baustelle: [],
+  schicht: [],
 });
 
 const nochNicht = (art) => (NOCH_NICHT[art] || [])
@@ -780,6 +952,7 @@ export function verbundenFuer(objekt, welt, { profil = null } = {}) {
       antraegeDerPerson(welt, name),
       unterweisungenDerPerson(welt, name),
       fahrgemeinschaftDerPerson(welt, name),
+      lektionenFuer(welt, { funktion: null }),
       aufgabenZu(welt, profil, (e) => betrifftPerson(e, name)),
       ...nochNicht("person"),
     ] };
@@ -792,6 +965,10 @@ export function verbundenFuer(objekt, welt, { profil = null } = {}) {
       lnDerBaustelle(welt, name),
       materialDerBaustelle(welt, name),
       auftragDerBaustelle(welt, name),
+      unterkuenfteDerBaustelle(welt, name),
+      margeDerBaustelle(welt, name),
+      lektionenFuer(welt, { kunde: null }),
+      auditProbeDerBaustelle(welt, name),
       maengelDerBaustelle(welt, name),
       aufgabenZu(welt, profil, (e) => betrifftSchicht(e, { baustelle: name })),
       ...nochNicht("baustelle"),
@@ -806,6 +983,7 @@ export function verbundenFuer(objekt, welt, { profil = null } = {}) {
       lnDerSchicht(welt, sid),
       istZeitenVon(welt, (teile) => txt(teile.sid) === txt(sid)),
       unterkunftUndFahrtDerSchicht(welt, sid),
+      materialDerSchicht(welt, sid),
       aufgabenZu(welt, profil, (e) => betrifftSchicht(e, { sid })),
       ...nochNicht("schicht"),
     ] };

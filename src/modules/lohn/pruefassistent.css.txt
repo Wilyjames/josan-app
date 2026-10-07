@@ -1,0 +1,21 @@
+/* ============================================================
+   SMART v2 . LOT H du §13 . 07.10.2026 : LE PRUEFASSISTENT (classes pa-*).
+   A poser dans src/styles.js par la fenetre qui coordonne.
+   Jetons seulement : aucune couleur en dur, aucun degrade, aucun important.
+   AUCUN ACCENT GRAVE : styles.js est un gabarit.
+   La phrase de tete de Josan en premier, les causes en pastilles qui passent
+   a la ligne ; les onglets a 44 px au pouce.
+   ============================================================ */
+.pa-kopf{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);padding:var(--sp-2) var(--sp-3);
+ margin-bottom:var(--sp-2);border:var(--bd);border-radius:var(--r-s);background:var(--flaeche);min-width:0}
+.pa-marke{display:inline-flex;align-items:center;gap:var(--sp-1);color:var(--akzent-tx);font-size:var(--fs-sm)}
+.pa-satz{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);color:var(--tinte);
+ font-weight:var(--fw-stark);overflow-wrap:break-word;min-width:0}
+.pa-punkt{display:inline-flex;align-items:center;gap:4px;font-weight:400;color:var(--tx-body)}
+.pa-tabs{display:flex;flex-wrap:wrap;gap:var(--sp-2);margin-top:var(--sp-2)}
+.pa-tabs>.chip-pick{min-height:var(--tap);padding-left:var(--sp-3)}
+.pa-wer{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1);margin-top:var(--sp-1)}
+.pa-label{font-size:var(--fs-sm);color:var(--tx-muted)}
+.pa-gedaechtnis{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.pa-erfahrung{font-weight:400;color:var(--tx-muted)}
+/* ---- fin PRUEFASSISTENT ---- */

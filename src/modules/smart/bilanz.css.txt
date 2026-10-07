@@ -1,0 +1,32 @@
+/* ============================================================
+   SMART v2 . LOT H . 07.10.2026 : LA BOUCLE FERMEE (classes bz-*).
+   A poser dans src/styles.js par la fenetre qui monte le composant.
+   Jetons seulement : aucune couleur en dur, aucun degrade, aucun important.
+   AUCUN ACCENT GRAVE : styles.js est un gabarit.
+   Cinq blocs : une colonne au telephone, une grille au bureau. Les comptes
+   sont des pastilles ; l etat d un report ou d un refus a sa teinte d etat.
+   ============================================================ */
+.bz{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
+.bz-t{margin:0;font-size:var(--t-kopf);font-weight:var(--fw-zahl);color:var(--tinte)}
+.bz-zeitraum{margin:0;font-size:var(--fs-sm);color:var(--tx-muted);font-variant-numeric:tabular-nums}
+.bz-listen{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:var(--sp-3);min-width:0}
+.bz-block{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-3);border:var(--bd);
+ border-radius:var(--r-s);background:var(--flaeche);min-width:0}
+.bz-h{margin:0;display:flex;align-items:center;justify-content:space-between;gap:var(--sp-2);
+ font-weight:var(--fw-stark);color:var(--tinte)}
+.bz-zahl{min-width:28px;padding:2px var(--sp-2);border-radius:999px;background:var(--akzent-weich);
+ color:var(--tinte);text-align:center;font-variant-numeric:tabular-nums}
+.bz-hinweis{margin:0;font-size:var(--fs-sm);color:var(--tx-muted);overflow-wrap:break-word}
+.bz-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}
+.bz-zeile{display:flex;flex-wrap:wrap;align-items:baseline;gap:2px var(--sp-2);padding-bottom:var(--sp-1);
+ border-bottom:var(--bd);min-width:0;overflow-wrap:break-word}
+.bz-was{font-weight:var(--fw-stark);color:var(--tx-body)}
+.bz-grund{font-size:var(--fs-sm);color:var(--tx-body)}
+.bz-her{width:100%;font-size:var(--fs-sm);color:var(--tx-muted)}
+.bz-danach{font-size:var(--fs-sm);font-weight:var(--fw-stark);padding:0 var(--sp-1);border-radius:var(--r-s)}
+.bz-danach-geloest{color:var(--st-ok)}
+.bz-danach-wieder_da,.bz-danach-trotzdem_da{color:var(--st-warn)}
+.bz-danach-verschaerft{color:var(--st-gefahr)}
+.bz-danach-noch_vertagt,.bz-danach-unklar{color:var(--tx-muted)}
+.bz-leer{margin:0;font-size:var(--fs-sm);color:var(--tx-muted)}
+/* ---- fin BOUCLE FERMEE ---- */

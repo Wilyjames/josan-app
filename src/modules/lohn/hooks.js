@@ -10,6 +10,8 @@ import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../data/queryClient.js";
 import { lohnRepository } from "./repository.js";
 import { LOHN_KONFIG_DEF } from "./logic.js";
+// 07.10.2026 · SMART v2 §7.5.5 : la Vorschau du mois, rendue à la file.
+import { monatAbschlussQuelle } from "../../lib/vorschau/lohn.js";
 
 export function useLohnKonfig() {
   const q = useQuery({
@@ -32,4 +34,26 @@ export function useLohnKonfig() {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [q.data, q.isLoading]);
+}
+
+// ============================================================
+//  07.10.2026 · SMART v2, lot H du §13 (concept V2 §7.5.5, second alinéa) —
+//  LA VORSCHAU DU MOIS RENDUE À LA FILE.
+//
+//  À partir du 25, le mois que la porte de clôture ne laisserait pas fermer
+//  devient une tâche de la file unique (règle `monat_nicht_abschliessbar`).
+//  Ce hook ne calcule rien : il passe la Prüfung que l'écran du Lohn a DÉJÀ
+//  faite (`abschlussPruefung`) au producteur pur, et rend la source sous son
+//  nom de file. La fenêtre qui coordonne la branche dans `menueWelt`.
+//  `pruefung` absente = la source dit `null` (« nicht gemessen »), jamais
+//  « rien à clore ».
+// ============================================================
+
+export function useLohnVorschauQuellen(monat, pruefung, { geschlossen = false, jetzt = null } = {}) {
+  return useMemo(() => ({
+    monatNichtAbschliessbar: monatAbschlussQuelle({
+      monat, pruefung: pruefung || null, geschlossen: geschlossen === true,
+      jetzt: jetzt instanceof Date ? jetzt : new Date(),
+    }),
+  }), [monat, pruefung, geschlossen, jetzt]);
 }

@@ -1,0 +1,241 @@
+// ============================================================
+//  DES MOTS À L'ACTE — SMART lot D partie 1 (concept V2 §7.1 et §7.2).
+//
+//  07.10.2026, clause 380 : « il ne doit pas se contenter de répondre … on
+//  doit aussi pouvoir lui demander d'accomplir des tâches … et il le fait ».
+//  Ce fichier est le pont entre la grammaire (`grammatik.js`, qui range une
+//  phrase en cases) et les PORTES de la maison. Il prépare, il n'exécute rien.
+//
+//  LES TROIS RÈGLES DU §7.2, TENUES ICI ET MESURÉES PAR UN BANC.
+//
+//  ① RIEN NE PART SANS UN OUI. `zuAuftrag` rend un plan : un titre, un niveau
+//    (`STUFE`), et des ÉTAPES nommées, chacune avec la porte qu'elle empruntera
+//    et ses arguments. L'exécution est le geste de `geste.js`, après le clic.
+//
+//  ② L'APERÇU AVANT LE OUI. `vorschau` est la liste lisible de ce qui va se
+//    passer, dans l'ordre, en phrases allemandes traduisibles. Personne ne dit
+//    oui à un acte qu'il n'a pas lu.
+//
+//  ③ UNE PORTE QUI MANQUE SE DIT. Un ordre dont la porte n'existe pas encore
+//    chez l'hôte ne se fabrique pas à moitié : il rend `fehlt: ["tuer:<nom>"]`,
+//    l'écran l'affiche en clair, et le travail de l'hôte est nommé. C'est le
+//    cas de `planSchreiben` (la grille en lignes, clause 374) et de
+//    `unterkunftEntscheiden`.
+//
+//  CE FICHIER EST PUR : aucune porte n'est appelée ici, aucun magasin n'est lu,
+//  rien n'est importé d'un écran. Il ne connaît même pas l'hôte : il NOMME les
+//  portes, et c'est `geste.js` qui les reçoit.
+// ============================================================
+import { clean } from "../format.js";
+import { STUFE } from "./auftraege.js";
+
+/** Les portes que les ordres empruntent. Trois existent déjà chez l'hôte
+ *  (`geste.js` : `sende`, `logEreignis`, `gehZu`) ; les trois autres sont
+ *  NOMMÉES ici et attendues de l'hôte. Un ordre qui en demande une absente le
+ *  dit au lieu de faire semblant. */
+export const TUER = Object.freeze({
+  SENDE: "sende",
+  LOG: "logEreignis",
+  GEH_ZU: "gehZu",
+  VEILLE: "veilleSetzen",
+  KETTE: "ketteStarten",
+  PLAN: "planSchreiben",
+  UNTERKUNFT: "unterkunftEntscheiden",
+});
+
+/** Les portes qu'un hôte offre AUJOURD'HUI, mesurées dans `geste.js`. Les
+ *  autres sont déclarées et attendues : c'est la liste que la fenêtre qui
+ *  tient la coque doit fournir, et elle est ici pour qu'on puisse la lire. */
+export const TUEREN_VORHANDEN = Object.freeze([TUER.SENDE, TUER.LOG, TUER.GEH_ZU]);
+
+/** Le nom d'une étape, en allemand : la clé que `tt` traduira. */
+const S = (porte, args, text) => ({ porte, args, text });
+
+const txt = (v) => clean(v == null ? "" : String(v));
+const zeitWort = (zeit) => {
+  if (!zeit) return "";
+  if (zeit.datum) return `${zeit.datum.tag}.${zeit.datum.monat}.${zeit.datum.jahr || ""}`.replace(/\.$/, ".");
+  if (zeit.iso) return zeit.iso;
+  if (zeit.kw != null) return `KW ${zeit.kw}`;
+  return "";
+};
+
+/**
+ *  LES DIX PREMIERS ORDRES.
+ *
+ *  Chacun dit : par quel verbe on le reconnaît, ce qu'il exige d'avoir compris
+ *  (`braucht`), son niveau, et les étapes qu'il prépare. L'ordre de la liste
+ *  compte : le premier qui reconnaît la phrase gagne, et les ordres les plus
+ *  précis sont écrits en premier.
+ */
+const ORDNUNG = [
+  {
+    id: "ersatz-suchen",
+    verben: ["such"],
+    objekte: ["kette", "person"],
+    stufe: STUFE.VORBEREITEN,
+    titel: "Ersatz suchen",
+    schritte: (l) => [
+      S(TUER.KETTE, { kette: "abwesenheit", person: l.person || null, zeit: l.zeit || null },
+        "Die Ersatz-Kette für die ausgefallene Person öffnen"),
+    ],
+  },
+  {
+    id: "veille-setzen",
+    verben: ["sag_mir_wenn"],
+    stufe: STUFE.VORBEREITEN,
+    titel: "Bescheid geben, wenn es eintrifft",
+    schritte: (l) => [
+      S(TUER.VEILLE, { text: l.roh, art: l.objekt || "frage", ziel: l.ort || l.kunde || null },
+        "Eine Wache setzen, die meldet, sobald es eintrifft"),
+    ],
+  },
+  {
+    id: "erinnern",
+    verben: ["erinnere"],
+    stufe: STUFE.AUSFUEHREN,
+    titel: "Erinnern",
+    schritte: (l) => [
+      S(TUER.SENDE, { an: l.person || l.ort || null, typ: "erinnerung", betreff: l.roh },
+        "Die Erinnerung an die zuständige Person senden"),
+    ],
+  },
+  {
+    id: "nachricht-senden",
+    verben: ["schick"],
+    stufe: STUFE.AUSFUEHREN,
+    titel: "Nachricht senden",
+    schritte: (l) => [
+      S(TUER.SENDE, { an: l.person || l.ort || null, typ: "mitteilung", betreff: l.roh },
+        "Die Nachricht in der Sprache der Empfänger senden, gelesen auf « abgerechnet als »"),
+    ],
+  },
+  {
+    id: "verfuegbarkeit-fragen",
+    verben: ["frage_an"],
+    braucht: ["person"],
+    stufe: STUFE.AUSFUEHREN,
+    titel: "Nach der Verfügbarkeit fragen",
+    schritte: (l) => [
+      S(TUER.SENDE, { an: l.person, typ: "anfrage", betreff: "Verfügbarkeit", zeit: zeitWort(l.zeit) },
+        "Die Person nach ihrer Verfügbarkeit fragen"),
+    ],
+  },
+  {
+    id: "ln-vorbereiten",
+    verben: ["bereite_vor"],
+    objekte: ["ln"],
+    stufe: STUFE.VORBEREITEN,
+    titel: "Leistungsnachweise vorbereiten",
+    schritte: (l) => [
+      S(TUER.GEH_ZU, { ziel: "ln", kw: l.zeit && l.zeit.kw != null ? l.zeit.kw : null, kunde: l.kunde || null },
+        "Das LN-Management mit der Woche und dem Kunden öffnen"),
+    ],
+  },
+  {
+    id: "monat-pruefen",
+    verben: ["pruefe"],
+    objekte: ["monat"],
+    stufe: STUFE.ZEIGEN,
+    titel: "Den Monat prüfen",
+    schritte: () => [
+      S(TUER.GEH_ZU, { ziel: "lohnmonat" }, "Den Lohn-Monat öffnen und den Prüfassistenten lesen"),
+    ],
+  },
+  {
+    id: "plan-schreiben",
+    verben: ["plane", "dupliziere", "tausche"],
+    stufe: STUFE.AUSFUEHREN,
+    titel: "Im Plan schreiben",
+    tuer: TUER.PLAN,
+    schritte: (l) => [
+      S(TUER.PLAN, { was: l.verb, ort: l.ort || null, zeit: l.zeit || null, funktion: l.funktion || null },
+        "Die Zeile der Baustelle im Wochenplan schreiben"),
+    ],
+  },
+  {
+    id: "unterkunft-buchen",
+    verben: ["bereite_vor", "beende"],
+    objekte: ["unterkunft"],
+    stufe: STUFE.AUSFUEHREN,
+    titel: "Unterkunft entscheiden",
+    tuer: TUER.UNTERKUNFT,
+    schritte: (l) => [
+      S(TUER.UNTERKUNFT, { ort: l.ort || null, zeit: l.zeit || null, person: l.person || null },
+        "Die Entscheidung über die Unterkunft vorbereiten"),
+    ],
+  },
+  {
+    id: "oeffnen",
+    verben: ["zeig", "erklaere"],
+    stufe: STUFE.ZEIGEN,
+    titel: "Öffnen und zeigen",
+    schritte: (l) => [
+      S(TUER.GEH_ZU, { ziel: zielVon(l) }, "Den Schirm öffnen, der das zeigt"),
+    ],
+  },
+];
+
+/** L'écran que « zeig » ouvre, d'après l'objet lu. Inconnu : la vue du plan,
+ *  qui est l'écran d'arrivée du métier — et JAMAIS une vue inventée. */
+function zielVon(l) {
+  const nach = {
+    ln: "ln", dokument: "datencenter", fahrzeug: "fzliste", unterkunft: "unterkunft",
+    monat: "lohnmonat", auftrag: "projekte", abweichung: "abweichungen", material: "material",
+    posten: "plan", schicht: "plan", baustelle: "plan", person: "stamm", kette: "abwesenheiten",
+  };
+  return nach[l.objekt] || "plan";
+}
+
+/**
+ *  L'ORDRE QUE CES CASES PRÉPARENT, ou `null` avec ce qui manque.
+ *
+ *  @param lesart  la lecture de `grammatik.js`.
+ *  @param opt.tueren  les noms des portes que l'hôte offre VRAIMENT. Par
+ *         défaut, celles que `geste.js` sait déjà ouvrir.
+ *  @returns `{ auftrag: { id, titel, stufe, schritte, vorschau }, fehlt: [] }`
+ *           ou `{ auftrag: null, fehlt: [...] }` — `fehlt` nomme une case
+ *           manquante (« person », « zeit ») ou une porte absente
+ *           (« tuer:planSchreiben »).
+ */
+export function zuAuftrag(lesart, opt = {}) {
+  const l = lesart || {};
+  const tueren = Array.isArray(opt.tueren) ? opt.tueren : TUEREN_VORHANDEN;
+  if (!l.verb) return { auftrag: null, fehlt: ["verb"] };
+
+  const treffer = ORDNUNG.find((o) => o.verben.includes(l.verb)
+    && (!o.objekte || o.objekte.includes(l.objekt))
+    && (!o.braucht || o.braucht.every((f) => l[f])));
+  if (!treffer) return { auftrag: null, fehlt: ["auftrag"] };
+
+  const fehlt = [];
+  for (const f of (treffer.braucht || [])) if (!l[f]) fehlt.push(f);
+  const schritte = treffer.schritte(l);
+  for (const s of schritte) if (!tueren.includes(s.porte)) fehlt.push(`tuer:${s.porte}`);
+  if (fehlt.length) return { auftrag: null, fehlt, titel: treffer.titel, id: treffer.id };
+
+  return {
+    auftrag: {
+      id: treffer.id,
+      titel: treffer.titel,
+      stufe: treffer.stufe,
+      schritte,
+      //  L'APERÇU : ce que la personne lit AVANT de dire oui. Une étape par
+      //  ligne, dans l'ordre où elle partira, PUIS la trace — qui n'est pas une
+      //  étape de l'ordre (elle est faite une fois par `auftragLauf.js`, avec
+      //  le compte rendu entier), mais qui arrive bel et bien, et qu'on ne
+      //  cache donc pas à celui qui dit oui.
+      vorschau: [...schritte.map((s) => s.text), "Den Vorgang im Verlauf eintragen"],
+    },
+    fehlt: [],
+  };
+}
+
+/** Les ordres connus, pour un écran qui veut les montrer (et pour le banc). */
+export const AUFTRAG_IDS = Object.freeze(ORDNUNG.map((o) => o.id));
+
+/** Le titre d'un ordre, par son identifiant. */
+export const auftragTitel = (id) => {
+  const o = ORDNUNG.find((x) => x.id === txt(id));
+  return o ? o.titel : null;
+};

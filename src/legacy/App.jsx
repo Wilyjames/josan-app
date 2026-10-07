@@ -5,7 +5,7 @@
 // ============================================================
 import { tagGeplant, markeSetzen, markenVon } from "../lib/tagMarken.js";
 import { schichtLuecken, lueckeKurz } from "../lib/schichtVollstaendig.js";
-import { tagDuplizieren, zielBelegt, zielAnsicht, zielTage, DUP_MODUS } from "../lib/tagDuplizieren.js";
+import { tagDuplizieren, tagUebertragen, zeileInWoche, kastenFortsetzen, zielBelegt, zielAnsicht, zielTage, DUP_MODUS } from "../lib/tagDuplizieren.js";
 import { zeilenBilden, spurenAnlegen, tagesDeckung, ausDerZeile, SPUREN, SPUR_CODES } from "../lib/schichtSpuren.js";
 import { sollNormalisieren, sollText } from "../lib/sollBesetzung.js";
 import React from "react";
@@ -67,6 +67,11 @@ import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";
 import { kopieDurchDieTuer } from "../lib/kopieTuer.js";
 import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, parseHM, fmtH, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
 import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt } from "../lib/planNachricht.js";
+// SMART · lot E (§2.4) — « Verbunden » : tout ce qui est relié à une personne,
+// à travers les modules. Le volet ne lit rien lui-même ; cet écran lui donne le
+// monde qu'il a MESURÉ, et une source non lue reste absente plutôt que vide.
+import { verbundenFuer } from "../lib/smart/verbunden.js";
+import VerbundenPanel from "../modules/smart/components/VerbundenPanel.jsx";
 import { urlaubsAnspruchStandard } from "../lib/vertrag.js";
 // S24 (KONF2) : `sperrGruendeText` — la phrase du motif vient de la règle.
 import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubAnspruchAnzeige, urlaubRestAnzeige, urlaubKontoAnzeige, uebertragGueltig, belegteTageAusFakten, urlaubGenommenEffektiv, sperrGruendeText } from "../modules/verwaltung/logic.js";
@@ -198,11 +203,14 @@ import MaSearch from "../components/MaSearch.jsx";
 // 07.10.2026 · SMART v2, lot A (clauses 380 a 388) — la couche visible : la bande
 // « Josan denkt mit » en tête de chaque écran, le bouton Josan fixe, et les
 // reports du Kompass gardés sur l'appareil.
-import { JosanBand, JosanKnopf, Lage as LageSchirm, geraeteSpeicher as smartSpeicher } from "../modules/smart/index.js";
+import { JosanBand, JosanKnopf, Lage as LageSchirm, LageMitarbeiter, KatalogSchirm, WoerterbuchSchirm, geraeteSpeicher as smartSpeicher } from "../modules/smart/index.js";
 import { beifahrerFuer, josanZahl } from "../lib/smart/beifahrer.js";
 import { lageFuer } from "../lib/smart/lage.js";
+import { DIMENSIONEN } from "../lib/smart/dimensionen.js";
+import { lageMitarbeiter } from "../lib/smart/lageMitarbeiter.js";
 import { auftraegeLesen as smartAuftraegeLesen, auftragSetzen as smartAuftragSetzen, STAND as SMART_AUFTRAG_STAND } from "../lib/assistent/auftraege.js";
 import { aufschuebeLesen as smartAufschuebeLesen, spaeter as smartSpaeter } from "../lib/smart/aufschub.js";
+import { wacheNeu, wacheMerken } from "../lib/assistent/veille.js";
 import { berufFuer as assistentBeruf } from "../lib/assistent/lesart.js";
 import { materialNichtErhaltenQuelle } from "../modules/material/nichterhalten.js";
 import { faul } from "../components/FaulerBildschirm.jsx";
@@ -353,12 +361,12 @@ import { reTageDesBlocks, boxKey } from "../modules/ln/management.js";
 // Leistungsnachweis, des Nichtkonformitäten et du Material, lus par `menueWelt`.
 import { useLnMenueQuellen } from "../modules/ln/postfachLage.js";
 import { useNkQuellen } from "../lib/audit/nkLage.js";
-import { useMaterialMenueQuellen } from "../modules/material/index.js";
+import { useMaterialMenueQuellen, useMaterialVorschauQuellen } from "../modules/material/index.js";
 // 05.09.2026, S61 — `dispoIch` : l'identité de l'accès Dispo connecté, pour
 // que le bureau signe le fil de chantier de son NOM et pas de son rôle.
 import { seedeDemoChat, chatRepository, dispoIch, wocheZuKonvId } from "../modules/chat/index.js";
 import { seedeDemoDateien } from "../modules/dateien/index.js";
-import { FuhrparkWaechter, FahrzeugProtokollSheet, useFuhrpark, fuehrerscheinStatus } from "../modules/fuhrpark/index.js";
+import { FuhrparkWaechter, FahrzeugProtokollSheet, useFuhrpark, fuehrerscheinStatus, useFuhrparkVorschauQuellen } from "../modules/fuhrpark/index.js";
 // U0.2 : maPlanbar / funktionenVon / PRUEF_LABEL ne sont plus importes ici —
 // la regle des documents a quitte le monolithe avec la porte unique.
 // 01.10.2026 · W7 (Wortlaut 259) — `funktionenRepository` : la SEULE écriture
@@ -4154,6 +4162,13 @@ function Dispo(props){
   const lnMenue=useLnMenueQuellen({week,lnState:props.lnState});
   const nkMenue=useNkQuellen();
   const matMenue=useMaterialMenueQuellen(data?data.weeks:null);
+  // 07.10.2026 · SMART v2, lot J partie 1 (clauses 384, 385) — LES SOURCES DE LA
+  // VORSCHAU ÉTENDUE : TÜV et permis (Fuhrpark), retours de matériel dus
+  // (Material). Même magasin que leurs écrans, producteurs purs de
+  // lib/vorschau ; `undefined` tant que rien n'a été lu. Le mois non clôturable
+  // (Lohn) se branche depuis l'écran du Lohn, qui seul tient sa Prüfung.
+  const fzVorschau=useFuhrparkVorschauQuellen(data?data.weeks:null,(data&&data.stammdaten&&Array.isArray(data.stammdaten.mitarbeiter))?data.stammdaten.mitarbeiter:null);
+  const matVorschau=useMaterialVorschauQuellen(data?data.weeks:null);
   const ukMenueQ=useQuery({queryKey:UNTERKUNFT_QK,queryFn:()=>unterkunftRepository.liste()});
   // 02.10.2026 · SMART v1 §5 — les covoiturages confirmés, la MÊME clé que les
   // trois autres lecteurs de la coque : un seul cache, une seule vérité.
@@ -4199,6 +4214,8 @@ function Dispo(props){
     ...lnMenue,
     ...nkMenue,
     ...matMenue,
+    ...fzVorschau,
+    ...matVorschau,
     kraftstoffOffen:kraftstoffOffenZahl(anfragenMenue),
     belegeFehlen:belegeFehlenZahl(anfragenMenue),
     unterkunftFehlt:unterkunftFehltListe({week,einsaetze:week?weekEinsaetze(week):null,
@@ -4211,7 +4228,7 @@ function Dispo(props){
     fahrtNachPlanaenderung:fahrtNachPlanaenderungListe({week,einsaetze:week?weekEinsaetze(week):null,
       fahrgemeinschaften:fgMenueQ.isSuccess&&Array.isArray(fgMenueQ.data)?fgMenueQ.data:null}),
   }),[week,ub.laedt,ub.badge,lnOffen,props.lohnAbrechnungUngesehen,props.lohnIstAbweichung,antraege,
-    anfragenMenue,ukMenueQ.isSuccess,ukMenueQ.data,fgMenueQ.isSuccess,fgMenueQ.data,data.stammdaten,lnMenue,nkMenue,matMenue]);
+    anfragenMenue,ukMenueQ.isSuccess,ukMenueQ.data,fgMenueQ.isSuccess,fgMenueQ.data,data.stammdaten,lnMenue,nkMenue,matMenue,fzVorschau,matVorschau]);
   const fileZaehler=useMemo(()=>zaehlerFuerMenue(drole,menueWelt),[drole,menueWelt]);
   const fileUnvollstaendig=useMemo(()=>zaehlerUnvollstaendig(drole,menueWelt),[drole,menueWelt]);
   // Les badges d'avant, sous forme de table : la file a le dernier mot là où
@@ -4287,6 +4304,9 @@ function Dispo(props){
   // un compteur force la relecture après chaque écriture (trois états : null
   // = stockage muet, [] = rien, liste = lu).
   const[smartAufschubTick,setSmartAufschubTick]=useState(0);
+  // 07.10.2026 · SMART v2, lot C — une phrase du catalogue devient la question de
+  // l'assistant : un jeton de temps force le remontage avec son texte de départ.
+  const[assistentStart,setAssistentStart]=useState({text:"",t:0});
   const smartAufschuebe=useMemo(()=>smartAufschuebeLesen(smartSpeicher()),[smartAufschubTick]);
   const go=(v,ziel)=>{if(rechtNochDa()&&allow.includes(v)){setView(v);
     if(ziel&&ziel.anker)zumAnker(ziel.anker);
@@ -5175,14 +5195,34 @@ function Dispo(props){
             favoris, historique, voix. `ctxFuer` vaut null ici : le contexte du
             Planungsassistent vit dans le Wochenplan, et « wer kann » le dit
             (« nicht gelesen ») au lieu de classer des candidats sans lui. */}
-        {view==="assistent"&&<div data-anker="assistent.tor"><AssistentFrage gross sprache={LANG}
+        {view==="assistent"&&<div data-anker="assistent.tor"><AssistentFrage gross sprache={LANG} key={assistentStart.t} startText={assistentStart.text}
           kontext={{drole,person:{name:akteurPerson(verlaufAkteur())||"",maId:""},
             schreibRechte:(data.stammdaten&&data.stammdaten.schreibrechte)||null}}
           welt={()=>({data,ctxFuer:null,verfuegbarGelesen:false,lnState:props.lnState,abweichungen:abwWelt,
             verfuegbarkeit:props.verf!=null?props.verf:null,qualis:Array.isArray(props.qualis)?props.qualis:null,
             maFunktionen:(vwAssistent&&vwAssistent.maFunktionen)||null,
             antraege:Array.isArray(antraege)?antraege:null,kunden:null,zeitbefunde:null,ersatzKette:false})}
-          tueren={{sende:(n)=>notificationsRepository.sende(n),logEreignis,gehZu:(z)=>{oeffneZiel(z);}}}/></div>}
+          tueren={{sende:(n)=>notificationsRepository.sende(n),logEreignis,gehZu:(z)=>{oeffneZiel(z);},
+            // 07.10.2026 · SMART v2, lot D partie 1 (clauses 380, 385 ; concept V2 §7) — LES PORTES
+            // QUE L ASSISTANT OUVRE SUR ORDRE, aux noms et arguments que lib/assistent/auftragKatalog.js
+            // attend. veilleSetzen pose une Wache sur l appareil (lib/assistent/veille.js) ;
+            // ketteStarten mene a l ecran des absences, ou la chaine de remplacement s ouvre sur la
+            // personne (son remplacant est un choix humain, jamais celui de l assistant) ;
+            // unterkunftEntscheiden mene a la Pruefung de l Unterkunft. planSchreiben n est PAS
+            // offerte : la creation d une ligne par phrase n a pas encore sa porte, et l ordre le dit
+            // (fehlt: tuer:planSchreiben) au lieu de fabriquer.
+            veilleSetzen:({text,art,ziel}={})=>{const w=wacheNeu({text,art,ziel,sprache:LANG});if(!w)return {ok:false,refus:"ohne_art"};const l=wacheMerken(smartSpeicher(),w);return l?{ok:true,wache:w.id}:{ok:false,refus:"speicher_stumm"};},
+            ketteStarten:({kette,person}={})=>{if(String(kette||"")!=="abwesenheit")return {ok:false,refus:"unbekannte_kette"};oeffneZiel({view:"abwesenheiten"});return {ok:true,geoeffnet:"abwesenheiten",person:person||null};},
+            unterkunftEntscheiden:({ort,person}={})=>{oeffneZiel({view:"unterkunft",anker:"unterkunft-entscheidung"});return {ok:true,geoeffnet:"unterkunft",ort:ort||null,person:person||null};}}}/></div>}
+        {/* 07.10.2026 · SMART v2, lot C (clause 381 : « on doit savoir tout ce
+            qu'on peut lui demander ») — LE CATALOGUE « Was kann ich dich fragen ? »
+            de la fenêtre « Tâches manquantes », sous l'assistant : chaque phrase
+            cliquée devient la question. Et pour l'Administrator (clause 384,
+            réponse 9) le WÖRTERBUCH de la maison : son magasin (une clé d'état
+            et sa porte SQL) attend la décision de Wilfrid ; d'ici là l'écran dit
+            « nicht gelesen » et n'invente aucune liste. */}
+        {view==="assistent"&&<div data-anker="katalog.tor"><KatalogSchirm profil={drole} onFrage={(satz)=>{setAssistentStart({text:String(satz||""),t:Date.now()});if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo({top:0,behavior:"instant"});}}/></div>}
+        {view==="assistent"&&istAdmin(drole)&&<div data-anker="woerterbuch.tor"><WoerterbuchSchirm liste={null} nurLesen={true}/></div>}
         {view==="abweichungen"&&<div data-anker="abweichungen.tor"><NkRegister drole={drole}
           person={akteurPerson(verlaufAkteur())?{name:akteurPerson(verlaufAkteur())}:null}
           schreibRechte={(data.stammdaten&&data.stammdaten.schreibrechte)||null}
@@ -5664,9 +5704,11 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
     const warn=team.some(t=>t.nm&&((qualis?expiredCerts(qualis,t.nm,dd,t.maId).length:0)||arbzgHinweise(arbzg,t.nm,d).length));
     // Wortlaut 374/375 : ce qui manque à la Schicht, NOMMÉ (lib/schichtVollstaendig.js).
     const luecken=schichtLuecken(b,d);
-    const kv=markenVon(D).kopiertVon;
+    const kv0=markenVon(D).kopiertVon;
+    // « <semaine>:6 » : copiée depuis le dimanche de la semaine d'avant.
+    const kv=Number.isInteger(kv0)?kv0:(typeof kv0==="string"&&/:6$/.test(kv0)?"vorwoche":null);
     const spurCode=clean(b.spur).toUpperCase();
-    return{bi,luecken,spur:SPUREN[spurCode]?spurCode:"",kopiertVon:Number.isInteger(kv)?kv:null,cls:wbStatus(D),status:clean(D.status),title:clean(b.titles[d])||b.titles.find(Boolean)||"—",kunde:clean(D.kunde),anr:clean(D.anr),uhrzeit:clean(D.uhrzeit),warn,
+    return{bi,luecken,spur:SPUREN[spurCode]?spurCode:"",kopiertVon:kv,cls:wbStatus(D),status:clean(D.status),title:clean(b.titles[d])||b.titles.find(Boolean)||"—",kunde:clean(D.kunde),anr:clean(D.anr),uhrzeit:clean(D.uhrzeit),warn,
       // n°326 : la carte lit ce que le geste va lire — le libellé du « × »
       // ne peut plus promettre une Schicht quand la cascade attend derrière.
       letzte:istLetzteSchicht(b,d),
@@ -5797,14 +5839,14 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
                 {c.warn&&<span className="wm-warn" title={tt("Hinweis: Zertifikat / Arbeitszeit prüfen")}>⚠</span>}
                 {/* Wortlaut 374 : « dupliquer completement toutes ls infos du
                     baustellekasten pour le jour suivant ». */}
-                {onDuplizieren&&d<6&&<button type="button" className="wm-dup" data-anker="wochenplan.duplizieren"
+                {onDuplizieren&&<button type="button" className="wm-dup" data-anker="wochenplan.duplizieren"
                   title={tt("Tag duplizieren")} aria-label={tt("Tag duplizieren")+" · "+tt(DAYS[d])}
                   onClick={e=>{e.stopPropagation();onDuplizieren(c.bi,d);}}>⧉</button>}
                 {onDelSchicht&&<button className={"wm-del"+(c.letzte?" kaskade":"")}
                   title={c.letzte?tt("Letzte Schicht dieses Kastens — löscht die Baustelle in der ganzen Anwendung"):tt("Schicht löschen")}
                   onClick={e=>{e.stopPropagation();onDelSchicht(c.bi,d);}}>{tt("×")}</button>}
               </div>
-              {c.kopiertVon!=null&&<span className="wm-kopie" title={tt("Dupliziert, noch nicht angepasst")}>⧉ {tt("von")} {tt(DAYS_S[c.kopiertVon])}</span>}
+              {c.kopiertVon!=null&&<span className="wm-kopie" title={tt("Dupliziert, noch nicht angepasst")}>⧉ {tt("von")} {c.kopiertVon==="vorwoche"?tt(DAYS_S[6])+" ("+tt("Vorwoche")+")":tt(DAYS_S[c.kopiertVon])}</span>}
               {c.luecken.length>0&&<div className="wm-luecken" data-anker="wochenplan.luecken">
                 <b>⛔ {tt("UNVOLLSTÄNDIG")} · {c.luecken.length} {tt("fehlen")}</b>
                 <span>{c.luecken.slice(0,3).map(l=>lueckeKurz(l,tt)).join(" · ")}{c.luecken.length>3?" · …":""}</span>
@@ -7085,14 +7127,23 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   //  personnes (`kopieDurchDieTuer` sur le jour CIBLE), un message par
   //  personne et dix secondes pour annuler.
   // ============================================================
+  // Concept §5.6 et §8.2 : le dimanche se duplique « vers le lundi » de la
+  // semaine SUIVANTE, sur la même ligne de Baustelle. La case cible porte
+  // alors l'index 7 dans la feuille.
+  const naechsteWoche=()=>{try{const m=revDate(week.monday);if(!m)return null;
+    const n=new Date(m.getFullYear(),m.getMonth(),m.getDate()+7);const iso=isoDay(n);
+    const wi2=(data.weeks||[]).findIndex(w=>w&&w.monday&&isoDay(revDate(w.monday))===iso);
+    return wi2<0?{fehlt:true,montag:n}:{wi2,woche:data.weeks[wi2],montag:n};}catch{return null;}};
   const dupOeffnen=(bi,von)=>{if(nurLesen)return;const b=week.blocks[bi];if(!b)return;
-    const ziele=zielTage(von,"folgetag");
+    const ziele=von===6?[]:zielTage(von,"folgetag");
     setDupBogen({bi,von,ziele,teile:{infos:true,team:true,material:true},
       modi:Object.fromEntries(ziele.map(d=>[d,zielBelegt(b,d)?"":DUP_MODUS.UEBERSCHREIBEN]))});};
   const dupAusfuehren=(bogen)=>{if(nurLesen||!bogen)return;
     const {bi,von,teile}=bogen;
-    const ziele=bogen.ziele.filter(d=>bogen.modi[d]&&bogen.modi[d]!=="ueberspringen"&&!monatSperrt(d));
-    if(!ziele.length){setDupBogen(null);return;}
+    const alleZiele=bogen.ziele.filter(d=>bogen.modi[d]&&bogen.modi[d]!=="ueberspringen");
+    const ziele=alleZiele.filter(d=>d<7&&!monatSperrt(d));
+    const inNaechste=alleZiele.includes(7);
+    if(!ziele.length&&!inNaechste){setDupBogen(null);return;}
     const vorher=JSON.parse(JSON.stringify(week.blocks[bi]));
     let raus=[];let bericht={personen:0,material:0};let nachher=null;let personenIds=new Map();
     mut(w=>{let b=w.blocks[bi];if(!b)return;const r0=[];const rep={personen:0,material:0};const ids=new Map();
@@ -7116,19 +7167,58 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         abgewiesen:raus.map(a=>({name:a.name,tag:a.tag,gruende:a.gruende}))}}).catch(()=>{});
     const refus=[...new Map(raus.map(a=>[a.name+"|"+a.tag,a])).values()].map(a=>{const gr=sperrText(a.gruende,tt,dateLabel);
       return "⛔ "+a.name+" ("+tt(DAYS_S[a.tag])+") "+tt("kann nicht eingeplant werden")+(gr?" — "+gr:"");}).join(" · ");
-    toast(`⧉ ${tt("Dupliziert")}: ${tt(DAYS_S[von])} → ${ziele.map(d=>tt(DAYS_S[d])).join(", ")}${refus?" · "+refus:""}`,refus?"warn":"ok");
-    setDupZurueck({bi,vorher,nachher,bis:Date.now()+10000});};
+    const eintraege=ziele.length?[{wi,bi,vorher,nachher}]:[];
+    // ---- le lundi de la semaine suivante (concept §5.6) ----
+    let naechsteText="";
+    if(inNaechste){const nw=naechsteWoche();
+      if(!nw||nw.fehlt){toast(tt("Die nächste Woche ist noch nicht angelegt — zuerst „+ Woche“."),"warn");}
+      else{const quelleNeu=nachher||vorher;
+        // Le Kasten cible se CALCULE ici, sur la semaine telle qu'elle est lue,
+        // et l'écriture ne fait que le poser : React rejoue un updater quand il
+        // veut, et l'annulation a besoin du résultat tout de suite (mesuré au
+        // navigateur le 07.10 : le bandeau « Rückgängig » ne venait pas).
+        const w2=nw.woche;const gefunden=zeileInWoche(w2,quelleNeu);const neu=gefunden<0;
+        const zielBi=neu?(w2.blocks||[]).length:gefunden;
+        const vorher2=neu?null:JSON.parse(JSON.stringify(w2.blocks[zielBi]));
+        const r2=tagUebertragen(quelleNeu,6,neu?kastenFortsetzen(quelleNeu,emptyBlock()):w2.blocks[zielBi],0,
+          {modus:bogen.modi[7],teile,kopiertVon:`${week.tag}:6`});
+        let nachher2=null;const raus2=[];const ids2=new Set();
+        if(!r2.refus){const b2=r2.block;
+          (b2.pers||[]).forEach(pp=>{const pd=pp.perDay&&pp.perDay[0];if(!pd)return;
+            for(const x of kopieDurchDieTuer(pd,(nm)=>tuerFuerName(nm,nw.montag,clean(pd.funktion),clean(pd.zweitfunktion))))
+              raus2.push({name:x.name,tag:0,gruende:x.gruende});
+            const eff=effektivePerson(pd,data.stammdaten);if(eff.maId)ids2.add(eff.maId);});
+          nachher2=JSON.parse(JSON.stringify(b2));
+          updateWeek(nw.wi2,w=>{if(!w||!Array.isArray(w.blocks))return;
+            const kopie=JSON.parse(JSON.stringify(nachher2));
+            if(neu)w.blocks.push(kopie);else w.blocks[zielBi]=kopie;});}
+        ids2.forEach(id=>{const key=`${w2.tag}:${zielBi}:dup:${id}:0`;if(zuweisNotifiziert.current.has(key))return;zuweisNotifiziert.current.add(key);
+          melde({...schichtZuweisungNotif(id,baustelle,{wi:nw.wi2,weekTag:w2.tag,block:zielBi,tag:0}),
+            text:`${baustelle} · ${tt(DAYS_S[0])} ${w2.tag} — ${tt("bitte bestätigen.")}`});});
+        logEreignis({domaene:"plan",aktion:"tag_dupliziert",ref:w2.tag,vorher:null,nachher:baustelle,
+          details:{woche:w2.tag,von:`${week.tag}:6`,block:zielBi,nach:[0],neu,teile,
+            abgewiesen:raus2.map(a=>({name:a.name,tag:a.tag,gruende:a.gruende}))}}).catch(()=>{});
+        if(nachher2)eintraege.push({wi:nw.wi2,bi:zielBi,vorher:vorher2,nachher:nachher2,neu});
+        const refus2=raus2.map(a=>"⛔ "+a.name+" ("+tt(DAYS_S[0])+") "+tt("kann nicht eingeplant werden")+(sperrText(a.gruende,tt,dateLabel)?" — "+sperrText(a.gruende,tt,dateLabel):"")).join(" · ");
+        if(nachher2)naechsteText=`${tt(DAYS_S[0])} (${tt("nächste Woche")})${refus2?" · "+refus2:""}`;}}
+    const zielListe=[...ziele.map(d=>tt(DAYS_S[d])),...(naechsteText?[naechsteText]:[])].join(", ");
+    if(zielListe)toast(`⧉ ${tt("Dupliziert")}: ${tt(DAYS_S[von])} → ${zielListe}${refus?" · "+refus:""}`,refus||naechsteText.includes("⛔")?"warn":"ok");
+    if(eintraege.length)setDupZurueck({eintraege,bis:Date.now()+10000});};
   const dupRueckgaengig=()=>{const u=dupZurueck;if(!u||nurLesen)return;
     // On ne défait que ce qu'on a fait : si le Kasten a bougé depuis (un
     // collègue, une autre saisie), l'annulation se refuse et le dit.
     // La comparaison se fait sur la forme STOCKÉE (packWeek) : le Kasten relu
     // après l'écriture est normalisé (champs vides complétés), et un JSON brut
     // y voyait une différence qui n'existe pas (mesuré au navigateur le 07.10).
-    const jetzt=week.blocks[u.bi];
-    const form=(b)=>JSON.stringify(packWeek({tag:week.tag,monday:week.monday,blocks:[b]}).blocks[0]);
-    if(!jetzt||form(jetzt)!==form(u.nachher)){toast(tt("Der Kasten wurde inzwischen geändert — nichts zurückgenommen."),"warn");setDupZurueck(null);return;}
-    mut(w=>{w.blocks[u.bi]=JSON.parse(JSON.stringify(u.vorher));});
-    logEreignis({domaene:"plan",aktion:"tag_duplizieren_zurueck",ref:week.tag,details:{woche:week.tag,block:u.bi}}).catch(()=>{});
+    const form=(w,b)=>JSON.stringify(packWeek({tag:w.tag,monday:w.monday,blocks:[b]}).blocks[0]);
+    for(const e of u.eintraege){const w=(data.weeks||[])[e.wi];const jetzt=w&&w.blocks[e.bi];
+      if(!jetzt||form(w,jetzt)!==form(w,e.nachher)){toast(tt("Der Kasten wurde inzwischen geändert — nichts zurückgenommen."),"warn");setDupZurueck(null);return;}}
+    for(const e of u.eintraege){
+      // Un Kasten né de la duplication (la ligne continuée dans la semaine
+      // suivante) repart s'il est encore le dernier : aucun index ne glisse.
+      updateWeek(e.wi,w=>{if(e.neu&&!e.vorher){if(w.blocks.length-1===e.bi)w.blocks.pop();else w.blocks[e.bi]=emptyBlock();}
+        else w.blocks[e.bi]=JSON.parse(JSON.stringify(e.vorher));});
+      logEreignis({domaene:"plan",aktion:"tag_duplizieren_zurueck",ref:(data.weeks[e.wi]||{}).tag,details:{block:e.bi}}).catch(()=>{});}
     setDupZurueck(null);toast(tt("Duplizierung zurückgenommen"),"ok");};
   const spurenOeffnen=(bi)=>{if(nurLesen)return;const b=week.blocks[bi];if(!b)return;
     const zl=clean(b.zeile);const da=zl?week.blocks.filter(x=>x&&clean(x.zeile)===zl).map(x=>clean(x.spur)).filter(Boolean):[];
@@ -10659,6 +10749,23 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 <button key={k} type="button" className="pa2-chip" disabled={!zielTage(bg.von,k).length} onClick={()=>setZiele(zielTage(bg.von,k))}>{tt(l)}</button>))}
             </div>
             <div className="dup-tage">
+              {(()=>{const nw=bg.von===6?naechsteWoche():null;if(!nw)return null;
+                const zb=nw.fehlt?-1:zeileInWoche(nw.woche,b);const zk=zb>=0?nw.woche.blocks[zb]:null;
+                const an=bg.ziele.includes(7);const belegt=!!(zk&&zielBelegt(zk,0));const zs=zk?zielAnsicht(zk,0):null;
+                return(<div className={"dup-tag"+(an?" an":"")+(belegt?" belegt":"")} data-anker="wochenplan.duplizieren-naechste">
+                  <label className="dup-tag-wahl"><input type="checkbox" checked={an} disabled={!!nw.fehlt}
+                    onChange={e=>setDupBogen(x=>({...x,ziele:e.target.checked?[...x.ziele,7]:x.ziele.filter(y=>y!==7),
+                      modi:{...x.modi,[7]:x.modi[7]!==undefined?x.modi[7]:(belegt?"":DUP_MODUS.UEBERSCHREIBEN)}}))}/>
+                    <b>{tt(DAYS[0])} · {tt("nächste Woche")}</b>
+                    <span className="dup-tag-stand">{nw.fehlt?tt("Die nächste Woche ist noch nicht angelegt — zuerst „+ Woche“.")
+                      :belegt?[zs.uhrzeit||tt("ohne Uhrzeit"),zs.personen+" "+tt("Personen"),zs.material+" "+tt("Material")].join(" · ")
+                      :zk?tt("frei"):tt("die Zeile wird in der nächsten Woche angelegt")}</span></label>
+                  {an&&belegt&&<span className="dup-modus" role="group" aria-label={tt("Der Tag ist schon belegt")}>
+                    {[[DUP_MODUS.UEBERSCHREIBEN,"Überschreiben"],[DUP_MODUS.ERGAENZEN,"Nur leere Felder ergänzen"],["ueberspringen","Diesen Tag überspringen"]].map(([m,l])=>(
+                      <button key={m} type="button" className={"pa2-chip"+(bg.modi[7]===m?" pa2-chip-an":"")} aria-pressed={bg.modi[7]===m}
+                        onClick={()=>setDupBogen(x=>({...x,modi:{...x.modi,[7]:m}}))}>{tt(l)}</button>))}
+                  </span>}
+                </div>);})()}
               {[0,1,2,3,4,5,6].filter(d=>d>bg.von).map(d=>{const an=bg.ziele.includes(d);const belegt=zielBelegt(b,d);const zs=zielAnsicht(b,d);
                 return(<div key={d} className={"dup-tag"+(an?" an":"")+(belegt?" belegt":"")}>
                   <label className="dup-tag-wahl"><input type="checkbox" checked={an} disabled={monatSperrt(d)}
@@ -17056,6 +17163,32 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
   // homme sans adresse — et rien du tout tant que la liste n'est pas lue.
   const einladbare=(sd.mitarbeiter||[]).filter(m=>["einladbar","erneut"].includes(einladeStand(m).st));
   const[sammelLauf,setSammelLauf]=useState(null); // {gesamt,fertig,name} pendant l'envoi
+  // ============================================================
+  //  SMART · LOT E (§2.4) — « VERBUNDEN » SUR LA PERSONNE.
+  //
+  //  « Toute personne […] ouvre un volet Verbunden qui montre tout ce qui lui
+  //  est relié à travers les modules, et mène à chacun d'un clic. »
+  //
+  //  UN SEUL TIROIR OUVERT À LA FOIS, et il s'ouvre SOUS la ligne de l'homme :
+  //  le volet répond d'une personne, et une réponse posée loin de sa question
+  //  oblige à se souvenir de qui on parlait.
+  //
+  //  LE MONDE EST CELUI QUE CET ÉCRAN A LU, et il est maigre ici : les
+  //  Stammdaten portent les fiches, les documents et les qualifications, pas
+  //  le plan ni la paie. C'est voulu et c'est honnête — chaque groupe dont la
+  //  source manque dira « nicht gelesen » au lieu d'un vide, et la fenêtre qui
+  //  montera le volet sur le Kasten lui donnera les clés qu'elle a.
+  // ============================================================
+  const[verbundenFuerMa,setVerbundenFuerMa]=useState("");
+  const verbundenWelt=useMemo(()=>{
+    const w={jetzt:heuteIso()};
+    if(data&&Array.isArray(data.weeks)&&data.weeks.length)w.weeks=data.weeks;
+    if(sd)w.stammdaten=sd;
+    if(Array.isArray(qualis))w.unterweisungen=qualis;
+    if(vwFn.maDokumente!=null)w.maDokumente=vwFn.maDokumente;
+    if(vwFn.dokumentTypen!=null)w.dokumentTypen=vwFn.dokumentTypen;
+    return w;
+  },[data,sd,qualis,vwFn.maDokumente,vwFn.dokumentTypen]);
   const alleEinladen=async()=>{
     if(!einladbare.length||sammelLauf)return;
     const neu=einladbare.filter(m=>einladeStand(m).st==="einladbar");
@@ -17525,7 +17658,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
             même geste que `.ma-ohne-note` posé pour S75 la veille. Il ne
             change rien pour l'œil ; il rend la ligne DÉSIGNABLE.
             ============================================================ */}
-        <tbody>{sd.mitarbeiter.map((m,i)=>(<tr key={m.id||i} data-ma={m.name||""}>
+        <tbody>{sd.mitarbeiter.map((m,i)=>([<tr key={m.id||i} data-ma={m.name||""}>
           <td data-lbl={tt("Name")}><StammTextFeld className="inp cell" wert={m.name} title={m.name} onSpeichern={v=>upd(m.id,"name",v)}/></td>
           <td data-lbl={tt("Startpunkt")}><StammTextFeld className="inp cell" wert={m.start||""} onSpeichern={v=>upd(m.id,"start",v)}/></td>
           <td data-lbl={tt("Telefon")}><StammTextFeld className="inp cell mono" inputMode="tel" autoComplete="tel" wert={m.tel||""}
@@ -17578,7 +17711,18 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
                 onClick={()=>reinviteMA(m)}>{busyK===m.id?"…":tt("Erneut senden")}</button>}
               {isAdmin&&a&&<button className="linkbtn" disabled={busyK===m.email} onClick={()=>resetPw(a)}>Reset</button>}
               {isAdmin&&a&&<button className="linkbtn del" style={{color:C.red}} disabled={busyK===a.email} onClick={()=>deleteAcc(a)}>{tt("Löschen")}</button>}</span>);})()}</td>}
-          <td><button className="edp-del" onClick={()=>del(i)}>{tt("×")}</button></td></tr>))}</tbody></table></div>
+          {/* SMART · lot E (§2.4) — le volet s'ouvre SOUS la ligne de l'homme :
+              il répond de LUI, et une réponse posée loin de sa question oblige
+              à se souvenir de qui on parlait. Un seul tiroir à la fois. */}
+          <td data-lbl={tt("Verbunden")}><button className="btn-ghost sm" data-anker="stammdaten.verbunden-oeffnen"
+            aria-expanded={verbundenFuerMa===m.id}
+            title={tt("Alles, was mit dieser Person verbunden ist")}
+            onClick={()=>setVerbundenFuerMa((x)=>x===m.id?"":m.id)}>🔗</button></td>
+          <td><button className="edp-del" onClick={()=>del(i)}>{tt("×")}</button></td></tr>,
+          verbundenFuerMa===m.id?(<tr key={m.id+":verbunden"} className="edp-verbunden">
+            <td colSpan={99} data-anker="stammdaten.verbunden-tiroir">
+              <VerbundenPanel ergebnis={verbundenFuer({art:"person",name:clean(m.name)},verbundenWelt,{profil:drole})}/>
+            </td></tr>):null]))}</tbody></table></div>
       <button className="btn-addp" style={{marginTop:10}} onClick={add}>{tt("+ Mitarbeiter")}</button>
       {/* 07.10.2026 · Wortlaut 391 — « UN BOUTON QUI PERMET D'INVITER TOUT CEUX
           QUI SONT INVITABLES EN MÊME TEMPS ». Il ne propose QUE ce qui reste
@@ -18101,6 +18245,15 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
           signer, déposer, répondre — restent aux onglets qui les portent, et
           la Mappe y envoie par `onGehZu`. C'est le même `setTab` que la
           cloche emploie déjà. */}
+      {/* 07.10.2026 · SMART v2, lot B (clause 384, réponse 1 ; concept V2 §2.3
+          dernier alinéa) — LA LAGE DU MITARBEITER, de la fenêtre « Reprise »,
+          au-dessus de la Mappe : trois horizons et sept comptes, agrégés sur SES
+          Schichten, sans doubler ce que la Mappe montre Schicht par Schicht.
+          La Vorschau de ses pièces n'est pas calculée côté Mitarbeiter : null,
+          et la carte dit « nicht gemessen ». */}
+      {tab==="heute"&&!maDokId&&<div data-anker="lage-ma.tor"><LageMitarbeiter dimensionen={DIMENSIONEN}
+        lage={lageMitarbeiter({data,person:maPerson,jetzt:new Date(),welt:maWelt,vorschau:null,auftraege:smartAuftraegeLesen(smartSpeicher())})}
+        onDimension={(id)=>{setTab(id==="vorschau"?"profil":"heute");if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo({top:0,behavior:"instant"});}}/></div>}
       {tab==="heute"&&!maDokId&&<SakraMappe name={name}
         jetztText={dateLabel(isoDay(new Date()))}
         mappe={sakraMappeFn?sakraMappeFn(data,name,{jetzt:new Date(),lnState,
