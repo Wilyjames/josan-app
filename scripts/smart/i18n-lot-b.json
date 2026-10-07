@@ -1,0 +1,12 @@
+{
+  "SMART": { "fr": "SMART", "en": "SMART", "tr": "SMART", "pl": "SMART", "ro": "SMART" },
+  "Dieser Monat": { "fr": "Ce mois-ci", "en": "This month", "tr": "Bu ay", "pl": "W tym miesiącu", "ro": "Luna aceasta" },
+  "Ohne Datum": { "fr": "Sans date", "en": "Without a date", "tr": "Tarihsiz", "pl": "Bez daty", "ro": "Fără dată" },
+  "Die sieben Dimensionen": { "fr": "Les sept dimensions", "en": "The seven dimensions", "tr": "Yedi boyut", "pl": "Siedem wymiarów", "ro": "Cele șapte dimensiuni" },
+  "Deine Aufträge an Josan": { "fr": "Tes ordres à Josan", "en": "Your orders to Josan", "tr": "Josan'a verdiğin görevler", "pl": "Twoje zlecenia dla Josan", "ro": "Comenzile tale către Josan" },
+  "Für diesen Horizont steht nichts an.": { "fr": "Rien n'est prévu pour cet horizon.", "en": "Nothing is pending for this horizon.", "tr": "Bu ufuk için bekleyen bir şey yok.", "pl": "Na ten horyzont nic nie czeka.", "ro": "Nimic nu este în așteptare pentru acest orizont." },
+  "Die Warteschlange wurde nicht gelesen.": { "fr": "La file n'a pas été lue.", "en": "The queue has not been read.", "tr": "Kuyruk okunmadı.", "pl": "Kolejka nie została odczytana.", "ro": "Coada nu a fost citită." },
+  "Keine Quelle liest diese Dimension noch.": { "fr": "Aucune source ne lit encore cette dimension.", "en": "No source reads this dimension yet.", "tr": "Bu boyutu henüz hiçbir kaynak okumuyor.", "pl": "Żadne źródło nie odczytuje jeszcze tego wymiaru.", "ro": "Nicio sursă nu citește încă această dimensiune." },
+  "Die Quellen dieser Dimension wurden nicht gelesen.": { "fr": "Les sources de cette dimension n'ont pas été lues.", "en": "The sources of this dimension have not been read.", "tr": "Bu boyutun kaynakları okunmadı.", "pl": "Źródła tego wymiaru nie zostały odczytane.", "ro": "Sursele acestei dimensiuni nu au fost citite." },
+  "Der Speicher des Geräts hat nicht geantwortet.": { "fr": "Le stockage de l'appareil n'a pas répondu.", "en": "The device storage did not respond.", "tr": "Cihazın depolama alanı yanıt vermedi.", "pl": "Pamięć urządzenia nie odpowiedziała.", "ro": "Stocarea dispozitivului nu a răspuns." }
+}

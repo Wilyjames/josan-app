@@ -113,6 +113,12 @@ export const ABSCHLUSS_BEDINGUNG = Object.freeze({
   // 01.10.2026 · K3 : une tâche acceptée ne vaut pas résolution ; la veille
   // RECALCULÉE en est seule juge (concept Datencenter v3 §10).
   dokument_auffaelligkeit: "Geschlossen, wenn die Neuberechnung die Auffälligkeit nicht mehr findet und die Quelle geantwortet hat.",
+  // 07.10.2026 · SMART v2, lot J partie 1 (clause 385) : la Vorschau du
+  // Fuhrpark, du Material et du Lohn. Chaque phrase se vérifie dans la source.
+  fahrzeug_tuev_laeuft_ab: "Ein neues TÜV-Datum jenseits der nächsten 30 Tage ist eingetragen, oder das Fahrzeug ist stillgelegt.",
+  fuehrerschein_laeuft_ab: "Ein am Schichttag gültiger Führerschein ist erfasst, oder der Mitarbeiter fährt an diesem Tag kein Fahrzeug.",
+  material_rueckgabe_ueberfaellig: "Die Rückgabe ist gebucht oder zur Prüfung eingereicht, für die ganze Menge.",
+  monat_nicht_abschliessbar: "Die Abschlussprüfung des Monats meldet keinen offenen Punkt mehr, oder der Monat ist abgeschlossen.",
 });
 
 /** Le mot que le Kompass écrit quand une règle n'a pas déclaré sa condition

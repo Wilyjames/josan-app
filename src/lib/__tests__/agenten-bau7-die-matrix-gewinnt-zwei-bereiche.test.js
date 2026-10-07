@@ -171,6 +171,10 @@ describe("③ « stamm » pour le Teamleiter — le droit existait, l'écran ét
       expect(ansichtenVon(r), `${r} ne doit PAS voir les Stammdaten`).not.toContain("stamm");
   });
 
+  // 07.10.2026 · SMART v2 (clause 384, réponse 1) — « lage » entre au SOCLE
+  // COMMUN comme « dokumentation » et « abweichungen » : ce n'est pas un gain du
+  // Teamleiter, c'est celui de la maison, et c'est l'écran par lequel chacun
+  // entre désormais. Un gain non annoncé reste un rouge : le voici annoncé.
   it("aucun profil ne perd une seule de ses vues : la liste du Teamleiter est un SUR-ENSEMBLE", () => {
     const AVANT_TEAMLEITER = ["unterkunft", "fahrgemeinschaft", "koord", "todosall", "ziele",
       "ueberwachung", "cockpit", "plan", "quartal", "bilanz", "monat", "postfach", "datencenter",
@@ -203,7 +207,7 @@ describe("③ « stamm » pour le Teamleiter — le droit existait, l'écran ét
     // tant qu'il n'était pas annoncé ici.
     expect(jetzt.filter((v) => !AVANT_TEAMLEITER.includes(v)),
       "quatre ajouts, nommés : le socle commun (dokumentation 11.09, abweichungen 01.10), stamm, et rentab (décision du 17.09)")
-      .toEqual(["dokumentation", "abweichungen", "assistent", "stamm", "rentab"]);
+      .toEqual(["lage", "dokumentation", "abweichungen", "assistent", "stamm", "rentab"]);
   });
 
   it("les vues réservées à l'Administrator ne se sont pas ouvertes en même temps", () => {

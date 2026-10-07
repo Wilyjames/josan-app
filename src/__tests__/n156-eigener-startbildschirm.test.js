@@ -30,7 +30,13 @@
 // ============================================================
 import { describe, it, expect } from "vitest";
 import { readFileSync } from "node:fs";
-import { DISPO_ALLOW, DROLE_DESC, DROLE_LABEL, startAnsicht } from "../lib/roles.js";
+import { DISPO_ALLOW, DROLE_DESC, DROLE_LABEL, startAnsicht, metierAnsicht, LAGE_ANSICHT } from "../lib/roles.js";
+// 07.10.2026 · SMART v2 (clause 384, réponse 1 : « Écran d'arrivée ») — la
+// Lage est l'écran par lequel CHAQUE profil entre désormais ; l'écran de
+// MÉTIER, celui que la fiche annonce en premier, se lit par `metierAnsicht`
+// et la Lage y mène. La règle du 15.08 (« on entre par la porte que la fiche
+// annonce ») reste vraie pour le métier ; l'arrivée, elle, est la décision
+// de Wilfrid du 07.10.
 // vrai voisin, pas un mock : c'est lui qui décide où atterrit un clic de cloche
 // dont la cible n'est pas permise — l'autre endroit où « allow[0] » servait de repli.
 import { sicheresZiel } from "../modules/notifications/logic.js";
@@ -77,10 +83,11 @@ describe("n°156 · UNIT — chaque profil déclare l'écran par lequel on entre
     }
   });
 
-  it("② la fiche COMMENCE par l'écran d'accueil — le cas mesuré à l'écran", () => {
+  it("② la fiche COMMENCE par l'écran de MÉTIER, et chaque profil ARRIVE sur sa Lage (clause 384)", () => {
     const fautifs = [];
     for (const d of MIT_FICHE) {
-      const start = startAnsicht(d);
+      expect(startAnsicht(d), `${DROLE_LABEL[d]} n'arrive pas sur la Lage`).toBe(LAGE_ANSICHT);
+      const start = metierAnsicht(d);
       const re = METIER[start];
       expect(re, `écran d'accueil « ${start} » sans mot de métier connu`).toBeTruthy();
       if (!re.test(ersterTeil(DROLE_DESC[d])))
@@ -97,7 +104,7 @@ describe("n°156 · UNIT — chaque profil déclare l'écran par lequel on entre
       lnb: "Wochenplan", statistiker: "Wochenplan", chefin: "Datencenter",
     };
     for (const [d, falsch] of Object.entries(gemessen)) {
-      const start = startAnsicht(d);
+      const start = metierAnsicht(d);
       expect(METIER[start], `${DROLE_LABEL[d]} : accueil « ${start} » inconnu`).toBeTruthy();
       // l'écran d'alors ne doit plus être celui d'aujourd'hui
       expect(METIER[start].test(falsch), `${DROLE_LABEL[d]} ouvre encore sur ${falsch}`).toBe(false);

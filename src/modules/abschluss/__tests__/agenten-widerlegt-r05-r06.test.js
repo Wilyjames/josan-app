@@ -26,7 +26,7 @@ import { MEM, setDemo } from "../../../lib/storage.js";
 import { abschlussRepository, ABSCHLUSS_KEY } from "../repository.js";
 import { schnappschuss, abweichungZumSchnappschuss } from "../logic.js";
 import {
-  droleListe, ansichtenVon, istAdmin, istProfil, startAnsicht,
+  droleListe, ansichtenVon, istAdmin, istProfil, startAnsicht, metierAnsicht,
   schreibRollen, darfSchreiben, KEIN_PROFIL, DISPO_ALLOW,
 } from "../../../lib/roles.js";
 
@@ -134,7 +134,9 @@ describe("R06 · un compte dont le profil a ete renomme/supprime", () => {
     const start = startAnsicht("controlling");
     expect(start).not.toBe("diagnose");
     // Un profil VRAI garde le sien (non-regression du n°156).
-    expect(startAnsicht("lohn")).toBe("lohnauto");
+    // 07.10.2026 · clause 384 (réponse 1) : l'arrivée est la Lage ; le métier du Lohn reste lohnauto.
+    expect(startAnsicht("lohn")).toBe("lage");
+    expect(metierAnsicht("lohn")).toBe("lohnauto");
   });
 });
 
