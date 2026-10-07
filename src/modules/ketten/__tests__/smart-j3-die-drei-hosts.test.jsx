@@ -25,7 +25,8 @@ import { neuerAuftragAusVarianten, laengsteFolge, VARIANTE_QUELLE, LAGE_STAND, K
 import { KETTE_AUFNAHME, aufnahmeLage } from "../../../lib/ketten/aufnahme.js";
 import { KETTE_AUDIT_PROBE } from "../../../lib/ketten/auditProbe.js";
 import { maPlanbar } from "../../verwaltung/logic.js";
-import AufgabenKetteBlock, { KettenLage, AUFGABEN_KETTE_TEXT } from "../components/AufgabenKetteBlock.jsx";
+import AufgabenKetteBlock, { KettenLage } from "../components/AufgabenKetteBlock.jsx";
+import { AUFGABEN_KETTE_TEXT } from "../aufgabenKetteText.js";
 
 const ergebnis = (status) => ({
   zeilen: [{ art: "personal", status, text: "Personal" }, { art: "material", status: "gedeckt", text: "Material" }],

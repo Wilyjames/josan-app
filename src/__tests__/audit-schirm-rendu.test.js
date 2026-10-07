@@ -491,10 +491,27 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // arrière-plan, inscrit des candidats et sonne ; il ne peint rien, comme
       // les trois autres veilleurs de cette liste.
       "unterkunft/UnterkunftWaechter",
+      // 07.10.2026 · SMART v2 — cinq hôtes qui ne peignent que ce qu'on leur
+      // donne, et dont le silence est la règle écrite dans le composant :
+      // `ketten/AufgabenKetteBlock` sans code de chaîne connu (un bouton qui ne
+      // nomme pas sa chaîne en ouvrirait une que personne n'a choisie) ;
+      // `smart/Herkunft` sans provenance (pas de « Warum ? » qui ouvre du
+      // vide, lib/smart/herkunft.js) ; `smart/JosanBand` sans bande lue, ou
+      // quand le Kompass est déjà sur l'écran, ou quand rien ne presse (« le
+      // silence quand il n'a rien à dire », lib/smart/beifahrer.js) ;
+      // `smart/JosanKnopf` sans geste d'ouverture (un bouton qui ne mène
+      // nulle part) ; `smart/Lage` sans Lage calculée. Chacun peint dès qu'on
+      // lui passe sa donnée ; leurs bancs de livraison le mesurent
+      // (lib/smart/__tests__, modules/ketten/__tests__).
+      "ketten/AufgabenKetteBlock",
+      "smart/Herkunft",
+      "smart/JosanBand",
+      "smart/JosanKnopf",
+      "smart/Lage",
     ];
     const vides = RAPPORT.filter((r) => r.art === "ok" && r.laenge === 0).map((r) => r.nom).sort();
     expect(vides,
-      "un écran s'est éteint, ou l'un de ces vingt s'est rallumé").toEqual([...VIDE_PAR_DESSEIN].sort());
+      "un écran s'est éteint, ou l'un de ces vingt-cinq s'est rallumé").toEqual([...VIDE_PAR_DESSEIN].sort());
   });
 
   it("⑩ la toile n'est pas blanche : soixante-seize écrans peints, huit cent mille caractères", () => {

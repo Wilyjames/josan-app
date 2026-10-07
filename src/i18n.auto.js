@@ -1,6 +1,10 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
+    "Du wirst gleich abgemeldet, weil nichts mehr passiert ist.": "Tu vas être déconnecté, parce que plus rien ne s'est passé.",
+    "Sekunden": "secondes",
+    "Angemeldet bleiben": "Rester connecté",
     "Tag dupliziert": "Jour dupliqué",
     "Duplizieren eines Tages zurückgenommen": "Duplication d'un jour annulée",
     "Schichten der Baustelle angelegt": "Services du chantier créés",
@@ -12794,6 +12798,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
+    "Du wirst gleich abgemeldet, weil nichts mehr passiert ist.": "You are about to be signed out, because nothing has happened.",
+    "Sekunden": "seconds",
+    "Angemeldet bleiben": "Stay signed in",
     "Tag dupliziert": "Day duplicated",
     "Duplizieren eines Tages zurückgenommen": "Day duplication undone",
     "Schichten der Baustelle angelegt": "Site shifts created",
@@ -25566,6 +25574,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
+    "Du wirst gleich abgemeldet, weil nichts mehr passiert ist.": "Hiçbir şey olmadığı için birazdan oturumun kapatılacak.",
+    "Sekunden": "saniye",
+    "Angemeldet bleiben": "Oturumu açık tut",
     "Tag dupliziert": "Gün çoğaltıldı",
     "Duplizieren eines Tages zurückgenommen": "Gün çoğaltma geri alındı",
     "Schichten der Baustelle angelegt": "Şantiye vardiyaları oluşturuldu",
@@ -38338,6 +38350,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
+    "Du wirst gleich abgemeldet, weil nichts mehr passiert ist.": "Zaraz zostaniesz wylogowany, bo nic się już nie działo.",
+    "Sekunden": "sekund",
+    "Angemeldet bleiben": "Pozostań zalogowany",
     "Tag dupliziert": "Dzień zduplikowany",
     "Duplizieren eines Tages zurückgenommen": "Duplikowanie dnia cofnięte",
     "Schichten der Baustelle angelegt": "Zmiany budowy utworzone",
@@ -51116,6 +51132,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
+    "Du wirst gleich abgemeldet, weil nichts mehr passiert ist.": "Vei fi deconectat în curând, pentru că nu s-a mai întâmplat nimic.",
+    "Sekunden": "secunde",
+    "Angemeldet bleiben": "Rămâi conectat",
     "Tag dupliziert": "Zi duplicată",
     "Duplizieren eines Tages zurückgenommen": "Duplicarea unei zile anulată",
     "Schichten der Baustelle angelegt": "Turele șantierului create",

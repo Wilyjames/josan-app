@@ -17523,6 +17523,9 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 .vb-grund { font-style: italic; }
 
 .vb-ungelesen-gruppe, .vb-gruppe.vb-ungelesen { opacity: .72; }
+/* Un groupe lu ET qui a quelque chose : son compte se lit d'abord, avant le
+   groupe lu et vide (« Nichts verbunden. ») et le groupe non lu. */
+.vb-gruppe.vb-voll .vb-anzahl { color: var(--text); font-weight: 800; }
 
 @media (max-width: 480px) {
   .vb-dim { display: none; }            /* le jeton cède la place au titre */

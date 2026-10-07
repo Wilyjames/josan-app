@@ -23,13 +23,7 @@ import ErsatzKetteHost from "./ErsatzKetteHost.jsx";
 import { KETTE_NEUER_AUFTRAG } from "../../../lib/ketten/neuerAuftrag.js";
 import { KETTE_AUFNAHME } from "../../../lib/ketten/aufnahme.js";
 import { KETTE_AUDIT_PROBE } from "../../../lib/ketten/auditProbe.js";
-
-/** Le titre et les deux gestes de chaque chaîne (clés de traduction). */
-export const AUFGABEN_KETTE_TEXT = Object.freeze({
-  [KETTE_NEUER_AUFTRAG]: { titel: "Neue Baustelle aus dem Auftrag", knopf: "Baustelle aus dem Auftrag anlegen", oeffnen: "Kette vorbereiten" },
-  [KETTE_AUFNAHME]: { titel: "Aufnahme einer Person", knopf: "Aufnahme starten", oeffnen: "Kette vorbereiten" },
-  [KETTE_AUDIT_PROBE]: { titel: "Audit-Probe als Kette", knopf: "Audit-Probe als Kette vorbereiten", oeffnen: "Kette vorbereiten" },
-});
+import { AUFGABEN_KETTE_TEXT } from "../aufgabenKetteText.js";
 
 const stumm = (code) => (
   <div className="kf-item-g" data-anker={`kette.${code}.lage-stumm`}>{tt("nicht gemessen")}</div>);
@@ -97,10 +91,12 @@ export default function AufgabenKetteBlock({
   code, kontext, lage = null, drole = null, von = null, toast = null, offen: offenStart = false,
 }) {
   const [offen, setOffen] = useState(!!offenStart);
-  // Une chaîne inconnue n'a ni titre ni geste : le bloc ne peint rien plutôt
-  // qu'un bouton « kette.undefined » (audit de rendu, 07.10.2026).
-  const t = AUFGABEN_KETTE_TEXT[code] || null;
-  if (!t) return null;
+  // 07.10.2026 (audit-schirm-rendu) : sans code de chaîne CONNU, le bloc
+  // n'a rien à offrir. Il peignait « ⛓️ undefined » et l'ancre
+  // « kette.undefined.block » ; un bouton qui ne nomme pas sa chaîne ouvrirait
+  // une chaîne que personne n'a choisie. Il se tait, comme les autres hôtes.
+  if (!AUFGABEN_KETTE_TEXT[code]) return null;
+  const t = AUFGABEN_KETTE_TEXT[code];
   return (
     <section className="kf-liste" data-anker={`kette.${code}.block`}>
       {!offen

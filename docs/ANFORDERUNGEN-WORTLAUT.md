@@ -7770,3 +7770,19 @@ Quatre réponses de Wilfrid, données le 07.10.2026 dans la fenêtre « Reprise 
    du Wörterbuch en production (POSEE, prouvée par le schéma) et la suppression
    des cinq branches hotfix jugées ; les dossiers vides de leurs anciens
    worktrees restent sur le disque, leur effacement a été décliné.]
+
+« corrige et continu...il faut aussi que l orsque quelqun ouvre une session et est incactif pendant 25 min..la session se deconnecte automatiquement » (07.10.2026, Wilfrid, CEO)
+
+[→ (395) UNE SESSION INACTIVE PENDANT VINGT-CINQ MINUTES SE FERME TOUTE SEULE.
+   Reçu le 07.10.2026. Livré : `lib/sitzungsablauf.js` (pur : le délai, la
+   dernière minute d'avertissement, et les gestes qui comptent comme une
+   présence) et `components/SitzungsWache.jsx` (il écoute, il avertit, il
+   appelle la porte de déconnexion de la coque). Trois refus écrits dans la
+   règle, parce qu'une déconnexion injuste coûte plus cher qu'une session
+   ouverte une minute de trop : une horloge illisible ne déconnecte pas, une
+   horloge qui recule non plus, et un garde sans porte ne fait rien. Un
+   mouvement de souris seul n'est pas une présence ; un clic, une touche, un
+   défilement, un doigt ou le retour sur l'onglet en sont. Ce qui attend d'être
+   envoyé reste sur l'appareil et appartient au compte, comme après une
+   déconnexion à la main. Le montage d'une ligne dans la coque revient à la
+   fenêtre qui tient App.jsx.]
