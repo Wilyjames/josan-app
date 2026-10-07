@@ -7828,3 +7828,8 @@ Quatre réponses de Wilfrid, données le 07.10.2026 dans la fenêtre « Reprise 
 
 [→ (401) LA RECHERCHE DU WOCHENPLAN SE FAIT À CÔTÉ DE LA GRILLE, PAS LOIN EN HAUT.
    Le champ de recherche (Suchen : Baustelle, A-Nr., Mitarbeiter, Material, Treffpunkt, Funktion, avec son filtre) se place à côté du Wochenplan, à portée de la grille qu'il filtre, et non loin au-dessus dans la barre de la page comme aujourd'hui. Il reste le même champ, avec la même ancre et la même règle de filtre ; seule sa place change, mesurée à 1280 et 375 px (au téléphone, au-dessus de la barre des jours, jamais sous la grille). Fenêtre du Wochenplan, avec les clauses 399 et 400, pour la bascule suivante.]
+
+« il doit avoir un systeme de navigation qui permet de vite remonter ou de descendre bis unten sans  trop scroller » (07.10.2026, Wilfrid, CEO ; même regard sur la production, à la suite des clauses 399 à 401)
+
+[→ (402) LE WOCHENPLAN A UNE NAVIGATION POUR REMONTER EN HAUT ET DESCENDRE TOUT EN BAS SANS TROP FAIRE DÉFILER.
+   Sur le Wochenplan, un système de navigation permet d'aller vite en haut et tout en bas (bis unten) de la grille, et d'une Baustelle à l'autre, sans défilement long : flèches haut/bas toujours visibles, ou sommaire des lignes (une entrée par Baustelle, cliquable), ou les deux ; au téléphone, au pouce (44 px), au-dessus de la barre des jours et sans cacher la grille. Chaque geste porte son ancre et sa porte. Fenêtre du Wochenplan, avec 399 à 401, pour la bascule suivante.]
