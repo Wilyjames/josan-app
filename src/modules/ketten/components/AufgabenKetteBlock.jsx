@@ -20,16 +20,10 @@
 import { useState } from "react";
 import { tt } from "../../../i18n.js";
 import ErsatzKetteHost from "./ErsatzKetteHost.jsx";
+import { AUFGABEN_KETTE_TEXT } from "../wortlaut.js";
 import { KETTE_NEUER_AUFTRAG } from "../../../lib/ketten/neuerAuftrag.js";
 import { KETTE_AUFNAHME } from "../../../lib/ketten/aufnahme.js";
 import { KETTE_AUDIT_PROBE } from "../../../lib/ketten/auditProbe.js";
-
-/** Le titre et les deux gestes de chaque chaîne (clés de traduction). */
-export const AUFGABEN_KETTE_TEXT = Object.freeze({
-  [KETTE_NEUER_AUFTRAG]: { titel: "Neue Baustelle aus dem Auftrag", knopf: "Baustelle aus dem Auftrag anlegen", oeffnen: "Kette vorbereiten" },
-  [KETTE_AUFNAHME]: { titel: "Aufnahme einer Person", knopf: "Aufnahme starten", oeffnen: "Kette vorbereiten" },
-  [KETTE_AUDIT_PROBE]: { titel: "Audit-Probe als Kette", knopf: "Audit-Probe als Kette vorbereiten", oeffnen: "Kette vorbereiten" },
-});
 
 const stumm = (code) => (
   <div className="kf-item-g" data-anker={`kette.${code}.lage-stumm`}>{tt("nicht gemessen")}</div>);
