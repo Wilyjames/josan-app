@@ -36,7 +36,9 @@ export function nachDerEingabe(besetzt, ausfuehren, {
   let id = null;
   const pruefe = () => {
     if (fertig) return;
-    let b = true;
+    // Pas de valeur de depart : les deux chemins ecrivent (voir
+    // FaulerBildschirm, meme tournure et meme raison).
+    let b;
     try { b = !!besetzt(); } catch { b = false; }
     if (b) return;
     fertig = true;

@@ -23,13 +23,8 @@ import ErsatzKetteHost from "./ErsatzKetteHost.jsx";
 import { KETTE_NEUER_AUFTRAG } from "../../../lib/ketten/neuerAuftrag.js";
 import { KETTE_AUFNAHME } from "../../../lib/ketten/aufnahme.js";
 import { KETTE_AUDIT_PROBE } from "../../../lib/ketten/auditProbe.js";
+import { AUFGABEN_KETTE_TEXT } from "../ketteTexte.js";
 
-/** Le titre et les deux gestes de chaque chaîne (clés de traduction). */
-export const AUFGABEN_KETTE_TEXT = Object.freeze({
-  [KETTE_NEUER_AUFTRAG]: { titel: "Neue Baustelle aus dem Auftrag", knopf: "Baustelle aus dem Auftrag anlegen", oeffnen: "Kette vorbereiten" },
-  [KETTE_AUFNAHME]: { titel: "Aufnahme einer Person", knopf: "Aufnahme starten", oeffnen: "Kette vorbereiten" },
-  [KETTE_AUDIT_PROBE]: { titel: "Audit-Probe als Kette", knopf: "Audit-Probe als Kette vorbereiten", oeffnen: "Kette vorbereiten" },
-});
 
 const stumm = (code) => (
   <div className="kf-item-g" data-anker={`kette.${code}.lage-stumm`}>{tt("nicht gemessen")}</div>);
@@ -92,12 +87,39 @@ export function KettenLage({ code, lage }) {
     </div>);
 }
 
-/** Le bloc complet. `lage` est la lecture pure de la chaîne (ou `null`). */
+/** Le bloc complet. `lage` est la lecture pure de la chaîne (ou `null`).
+ *
+ *  ============================================================
+ *  07.10.2026 — SANS CODE, LE BLOC SE REFUSE ET DIT POURQUOI.
+ *
+ *  La première version se repliait sur `{ titel: code, knopf: code }`. Avec un
+ *  `code` absent, le bouton portait le mot « undefined » en toutes lettres et
+ *  l'ancre devenait `kette.undefined.block` — un nom qui ne désigne aucune
+ *  chaîne et qu'une recette ne peut pas viser. Le banc du rendu hors ligne
+ *  (`audit-schirm-rendu`) l'a vu DEUX FOIS : au rendu ordinaire et sur le
+ *  chemin du refus.
+ *
+ *  Un code INCONNU est la même faute qu'un code absent : le catalogue ne le
+ *  connaît pas, donc ni titre, ni libellé de bouton, ni étapes. Dans les deux
+ *  cas le bloc ne se peint PAS à moitié : il nomme ce qui manque, à l'endroit
+ *  où on l'aurait vu. Un bloc muet aurait laissé croire qu'il n'y a pas de
+ *  chaîne ici ; un bloc avec « undefined » aurait laissé croire qu'elle
+ *  s'appelle ainsi.
+ *  ============================================================ */
 export default function AufgabenKetteBlock({
   code, kontext, lage = null, drole = null, von = null, toast = null, offen: offenStart = false,
 }) {
   const [offen, setOffen] = useState(!!offenStart);
-  const t = AUFGABEN_KETTE_TEXT[code] || { titel: code, knopf: code, oeffnen: code };
+  const t = AUFGABEN_KETTE_TEXT[code] || null;
+  if (!t) {
+    return (
+      <section className="kf-liste" data-anker="kette.ohne-code">
+        <div className="kf-item-g" data-anker="kette.ohne-code-grund">
+          {tt("Diese Kette ist dem Katalog nicht bekannt: der Block zeigt nichts an.")}
+        </div>
+      </section>
+    );
+  }
   return (
     <section className="kf-liste" data-anker={`kette.${code}.block`}>
       {!offen

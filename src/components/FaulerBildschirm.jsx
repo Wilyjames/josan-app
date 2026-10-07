@@ -66,7 +66,9 @@ export function planeNachholen(fehler, {
 } = {}) {
   if (!istVeralteterChunk(fehler) || !fenster) return null;
   const nochmal = () => versucheNeuLaden(fehler);
-  let besetzt = false;
+  // Pas de valeur de depart : les deux chemins ci-dessous ecrivent, et en
+  // poser une laisserait croire a un troisieme cas qui n existe pas.
+  let besetzt;
   try { besetzt = !!saisieLaeuftIrgendwo(); } catch { besetzt = false; }
   if (besetzt) return nachDerEingabe(() => saisieLaeuftIrgendwo(), nochmal);
   if (typeof navigator !== "undefined" && navigator.onLine === false) {
@@ -74,7 +76,7 @@ export function planeNachholen(fehler, {
     fenster.addEventListener("online", beiNetz, { once: true });
     return () => fenster.removeEventListener("online", beiNetz);
   }
-  let schon = 0;
+  let schon;
   try { schon = +sessionStorage.getItem(NACHGEHOLT) || 0; } catch { schon = 1; }
   if (schon >= 1) return null;
   try { sessionStorage.setItem(NACHGEHOLT, "1"); } catch { return null; }

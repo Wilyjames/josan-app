@@ -51,7 +51,7 @@ import { gleicherName } from "../format.js";
 import { istProfil } from "../roles.js";
 import {
   normDokument, refus, offenePflicht, dokumentZelle, entscheidungEintrag, letzteFreigabe,
-  D_FREIGABE, D_FREIGABE_ZURUECK, D_ANGENOMMEN, D_KORREKTUR,
+  D_FREIGABE_ZURUECK, D_ANGENOMMEN, D_KORREKTUR,
   Z_ENTWURF, Z_ZU_ERGAENZEN, Z_GESENDET, Z_ZURUECK,
   Z_UNTERSCHRIEBEN, Z_ABGELEHNT, Z_ARCHIVIERT,
 } from "./objekt.js";

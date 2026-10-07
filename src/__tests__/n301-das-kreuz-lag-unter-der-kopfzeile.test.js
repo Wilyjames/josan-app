@@ -222,7 +222,40 @@ describe("n°301 · KETTE — la feuille et les écrans, aux deux bouts", () => 
     // sélecteur porte donc jusqu'à elle.
     const i = app.indexOf('<div className="content">');
     expect(i).toBeGreaterThan(0);
-    const bloc = app.slice(i, i + 6000);
+    // ============================================================
+    //  07.10.2026 — LE BLOC SE CALCULE, IL NE SE COMPTE PLUS EN OCTETS.
+    //
+    //  La première version prenait `app.slice(i, i + 6000)`. Six mille, c était
+    //  la distance MESURÉE en août entre l ouverture de `.content` et ce
+    //  montage. Chaque vue posée depuis l a repoussée ; au 07.10 elle vaut
+    //  6 625, et le banc est devenu rouge sans qu aucune règle ait bougé.
+    //  C est le « chiffre périmé » : un seuil qui dit la taille d hier et
+    //  qu on relance à la hausse à chaque fois, jusqu à ce qu il n interdise
+    //  plus rien.
+    //
+    //  Le bloc de `.content` se délimite donc par ses PROPRES balises : on
+    //  compte les `<div>` ouvrants et fermants jusqu à revenir à zéro. Ce
+    //  n est pas un analyseur de JSX, et ça n a pas à l être : si le compte
+    //  dérapait, le bloc déborderait ou s arrêterait trop tôt, et les deux
+    //  témoins ci-dessous le diraient tout de suite.
+    // ============================================================
+    let profondeur = 0;
+    let fin = -1;
+    for (const m of app.slice(i).matchAll(/<div\b[^>]*?(\/?)>|<\/div>/g)) {
+      if (m[0] === "</div>") profondeur -= 1;
+      else if (m[1] !== "/") profondeur += 1;
+      if (profondeur === 0) { fin = i + m.index + m[0].length; break; }
+    }
+    expect(fin, "la balise `.content` ne se referme pas : le compte a dérapé")
+      .toBeGreaterThan(i);
+    const bloc = app.slice(i, fin);
+    // TÉMOINS DE L INSTRUMENT. Sans eux, un compte cassé rendrait soit le
+    // fichier entier (et tout serait « dans `.content` »), soit presque rien.
+    expect(bloc.length, "le bloc avale tout le fichier").toBeLessThan(app.length / 2);
+    expect(bloc.length, "le bloc est trop court pour être `.content`").toBeGreaterThan(5000);
+    expect(bloc, "la bande de Josan vit DANS `.content`").toContain("<JosanBand");
+    expect(bloc, "le bouton de Josan vit HORS de `.content`").not.toContain("<JosanKnopf");
+
     expect(bloc).toContain("<MatVerfolgungStandalone");
     // aucun élément intermédiaire : le montage est `{view===... && <Vue/>}`
     expect(bloc).toMatch(/\{\s*view\s*===\s*"matverfolgung"\s*&&\s*<MatVerfolgungStandalone/);

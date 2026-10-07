@@ -25,7 +25,10 @@ import { neuerAuftragAusVarianten, laengsteFolge, VARIANTE_QUELLE, LAGE_STAND, K
 import { KETTE_AUFNAHME, aufnahmeLage } from "../../../lib/ketten/aufnahme.js";
 import { KETTE_AUDIT_PROBE } from "../../../lib/ketten/auditProbe.js";
 import { maPlanbar } from "../../verwaltung/logic.js";
-import AufgabenKetteBlock, { KettenLage, AUFGABEN_KETTE_TEXT } from "../components/AufgabenKetteBlock.jsx";
+import AufgabenKetteBlock, { KettenLage } from "../components/AufgabenKetteBlock.jsx";
+// 07.10.2026 : la table des mots vit hors du composant
+// (`react-refresh/only-export-components`), et le banc la lit la ou elle est.
+import { AUFGABEN_KETTE_TEXT } from "../ketteTexte.js";
 
 const ergebnis = (status) => ({
   zeilen: [{ art: "personal", status, text: "Personal" }, { art: "material", status: "gedeckt", text: "Material" }],
@@ -81,6 +84,31 @@ describe("Hôtes des chaînes · UNIT", () => {
 
 describe("Hôtes des chaînes · RENDU", () => {
   const rendre = (props) => renderToStaticMarkup(createElement(AufgabenKetteBlock, props));
+  it("sans code, ou avec un code inconnu, le bloc SE REFUSE et dit pourquoi", () => {
+    // ============================================================
+    //  07.10.2026 — CE QUE CE CAS GARDE.
+    //
+    //  Le bloc se repliait sur `{ titel: code, knopf: code }`. Sans code, le
+    //  bouton portait le mot « undefined » en toutes lettres et l ancre
+    //  devenait `kette.undefined.block` — un nom qui ne désigne aucune
+    //  chaîne et qu une recette ne peut pas viser. Le banc du rendu hors
+    //  ligne l a vu DEUX FOIS, au rendu ordinaire et sur le chemin du refus.
+    //
+    //  Un bloc muet aurait laissé croire qu il n y a pas de chaîne ici ; un
+    //  bloc avec « undefined » aurait laissé croire qu elle s appelle ainsi.
+    // ============================================================
+    for (const code of [undefined, null, "", "kette_erfunden"]) {
+      const h = rendre({ code, kontext: {} });
+      expect(h, String(code)).toContain('data-anker="kette.ohne-code"');
+      expect(h, "le refus porte son motif").toContain('data-anker="kette.ohne-code-grund"');
+      expect(h, "aucun mot de machine à l écran").not.toContain("undefined");
+      expect(h, "ni bouton qui n ouvrirait rien").not.toContain("<button");
+    }
+    // TÉMOIN — une chaîne CONNUE ne tombe pas dans le refus.
+    expect(rendre({ code: KETTE_AUFNAHME, kontext: {} }))
+      .not.toContain('data-anker="kette.ohne-code"');
+  });
+
   it("fermé : un bouton nommé, ni lecture ni étapes", () => {
     for (const code of [KETTE_NEUER_AUFTRAG, KETTE_AUFNAHME, KETTE_AUDIT_PROBE]) {
       const h = rendre({ code, kontext: {} });
