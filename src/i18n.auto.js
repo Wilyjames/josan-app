@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Status für diesen Tag setzen oder abwählen: mehrere Status sind möglich, sie schlagen den aus dem Zeitraum abgeleiteten Status": "Poser ou retirer un statut pour ce jour : plusieurs statuts sont possibles, ils l'emportent sur le statut déduit de la période",
     "Auf dieser Baustelle ist noch niemand eingeplant — ein Leistungsnachweis braucht mindestens eine eingeplante Person.": "Personne n'est encore planifié sur ce chantier — un Leistungsnachweis a besoin d'au moins une personne planifiée.",
     "Diese Baustelle hat weder Namen noch A-Nummer noch Projekt-Nr. — ohne eines davon gibt es keine Akte.": "Ce chantier n'a ni nom, ni A-Nummer, ni numéro de projet — sans l'un d'eux, il n'y a pas d'Akte.",
     "Sobald im Wochenplan eine Person auf dieser Baustelle steht, öffnet sich die Vorbereitung hier.": "Dès qu'une personne figure sur ce chantier dans le Wochenplan, la préparation s'ouvre ici.",
@@ -12916,6 +12918,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Status für diesen Tag setzen oder abwählen: mehrere Status sind möglich, sie schlagen den aus dem Zeitraum abgeleiteten Status": "Set or unset a status for this day: several statuses are possible, they override the status derived from the period",
     "Auf dieser Baustelle ist noch niemand eingeplant — ein Leistungsnachweis braucht mindestens eine eingeplante Person.": "Nobody is planned on this site yet — a Leistungsnachweis needs at least one planned person.",
     "Diese Baustelle hat weder Namen noch A-Nummer noch Projekt-Nr. — ohne eines davon gibt es keine Akte.": "This site has no name, no A-number and no project number — without one of them there is no Akte.",
     "Sobald im Wochenplan eine Person auf dieser Baustelle steht, öffnet sich die Vorbereitung hier.": "As soon as a person is on this site in the Wochenplan, the preparation opens here.",
@@ -25810,6 +25814,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Status für diesen Tag setzen oder abwählen: mehrere Status sind möglich, sie schlagen den aus dem Zeitraum abgeleiteten Status": "Bu gün için durum ekle veya kaldır: birden fazla durum mümkündür, bunlar dönemden türetilen durumun önüne geçer",
     "Auf dieser Baustelle ist noch niemand eingeplant — ein Leistungsnachweis braucht mindestens eine eingeplante Person.": "Bu şantiyede henüz kimse planlanmadı — bir Leistungsnachweis en az bir planlanmış kişi gerektirir.",
     "Diese Baustelle hat weder Namen noch A-Nummer noch Projekt-Nr. — ohne eines davon gibt es keine Akte.": "Bu şantiyenin ne adı ne A-numarası ne de proje numarası var — bunlardan biri olmadan Akte olmaz.",
     "Sobald im Wochenplan eine Person auf dieser Baustelle steht, öffnet sich die Vorbereitung hier.": "Wochenplan'da bu şantiyede bir kişi olduğu anda hazırlık burada açılır.",
@@ -38704,6 +38710,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Status für diesen Tag setzen oder abwählen: mehrere Status sind möglich, sie schlagen den aus dem Zeitraum abgeleiteten Status": "Ustaw lub usuń status na ten dzień: możliwych jest kilka statusów, mają pierwszeństwo przed statusem wynikającym z okresu",
     "Auf dieser Baustelle ist noch niemand eingeplant — ein Leistungsnachweis braucht mindestens eine eingeplante Person.": "Na tej budowie nikt nie jest jeszcze zaplanowany — Leistungsnachweis wymaga co najmniej jednej zaplanowanej osoby.",
     "Diese Baustelle hat weder Namen noch A-Nummer noch Projekt-Nr. — ohne eines davon gibt es keine Akte.": "Ta budowa nie ma ani nazwy, ani numeru A, ani numeru projektu — bez jednego z nich nie ma Akte.",
     "Sobald im Wochenplan eine Person auf dieser Baustelle steht, öffnet sich die Vorbereitung hier.": "Gdy tylko w Wochenplan na tej budowie pojawi się osoba, przygotowanie otworzy się tutaj.",
@@ -51604,6 +51612,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Status für diesen Tag setzen oder abwählen: mehrere Status sind möglich, sie schlagen den aus dem Zeitraum abgeleiteten Status": "Setează sau elimină un statut pentru această zi: sunt posibile mai multe statute, ele prevalează asupra statutului dedus din perioadă",
     "Auf dieser Baustelle ist noch niemand eingeplant — ein Leistungsnachweis braucht mindestens eine eingeplante Person.": "Nimeni nu este încă planificat pe acest șantier — un Leistungsnachweis are nevoie de cel puțin o persoană planificată.",
     "Diese Baustelle hat weder Namen noch A-Nummer noch Projekt-Nr. — ohne eines davon gibt es keine Akte.": "Acest șantier nu are nici nume, nici număr A, nici număr de proiect — fără unul dintre ele nu există Akte.",
     "Sobald im Wochenplan eine Person auf dieser Baustelle steht, öffnet sich die Vorbereitung hier.": "De îndată ce o persoană apare pe acest șantier în Wochenplan, pregătirea se deschide aici.",

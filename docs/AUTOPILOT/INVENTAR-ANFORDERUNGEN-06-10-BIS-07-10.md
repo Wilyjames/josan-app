@@ -55,6 +55,7 @@ Le registre fait foi : `docs/ANFORDERUNGEN-WORTLAUT.md`, clauses 374 à 411 (408
 | 410 | La LN-Vorbereitung prend le dernier état modifié ; tout se recalcule ; Helfer et Arbeiter n'entrent jamais dans le Leistungsnachweis | Fenêtre de coordination : ④ fait (exclusion par code 200 et 225, banc wortlaut-410), ① à ③ en conception (il faut dater les changements du plan et les corrections pour que « le dernier » se mesure) |
 | 411 | La colonne « Baustelle » du Wochenplan disparaît, ses paramètres entrent dans le Kasten | Fenêtre Wochenplan, en cours |
 | 412 | Le Wochenplan est trop grossier et trop laid sur l'écran de travail : stylé, raffiné, responsive, adapté à l'écran | Fenêtre Wochenplan, conçu d'un trait avec 399 à 411, clichés avant/après à Wilfrid avant de poser |
+| 413 | Plusieurs statuts par matériel dans le détail d'une Schicht (Vorhalten, usw.), repris dans la LN-Vorbereitung | Fait, poussé sur le socle (puces qui se posent et se retirent, chaîne « Aufbau · Vorhaltung » dans la remarque), banc wortlaut-413 ; à déployer avec la bascule suivante |
 
 ## Reçu sans numéro, en cours d'exécution par les fenêtres
 
