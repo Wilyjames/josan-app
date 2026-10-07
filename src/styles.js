@@ -14449,6 +14449,106 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .wm .wm-zl-luecken{background:${C.card};color:black;border:1px solid black}
  .wm .wm-leer{border-color:${C.line}}
 }
+/* ---- WOCHENPLAN RAFFINE, 07.10.2026. Wortlaut 399 a 402, 404, 406, 411, 412 :
+   « les miniature doivent avoir un ecart identique … meme taille et plus
+   premium », « la colonne baustelle n a pas sa place », « trop grossier ».
+   Plus de colonne d etiquette : chaque Baustelle est une ligne avec son
+   bandeau, puis sept jours ; toutes les miniatures ont la meme hauteur (la
+   densite la fixe), le meme ecart, et defilent en dedans. L incomplet est un
+   liseré et une marque, dans le rouge de la maison (C.red), plus le bordeaux
+   plein. Aucun degrade, aucun !important, aucune couleur en dur. ---- */
+.wm-grid.wm-zeilen.wm-linien{display:block;min-width:0;--wm-karte-h:150px;--wm-abstand:8px}
+.wm-dichte-normal .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:122px}
+.wm-dichte-uebersicht .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:64px}
+.wm-linien .wm-kopfzeile{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--wm-abstand);position:sticky;top:0;z-index:3;background:${C.paper};padding:2px 0 8px}
+.wm-linien .wm-kopfzeile .wm-kopf{position:static;box-shadow:none}
+.wm-linie{background:${C.card};border:1px solid ${C.wmLinie};border-radius:12px;margin:0 0 12px;overflow:hidden}
+.wm-linie.wm-zl-rot{box-shadow:inset 3px 0 0 ${C.red}}
+.wm-band{display:flex;flex-wrap:wrap;align-items:center;gap:6px 10px;padding:8px 12px;border-bottom:1px solid ${C.lineSoft}}
+.wm-linien .wm-band .wm-zl{position:static;display:flex;flex-direction:row;align-items:baseline;gap:8px;min-width:0;min-height:0;padding:0;margin:0;background:none;border:0;box-shadow:none;cursor:pointer;grid-row:auto}
+.wm-linien .wm-band .wm-zl-name{font-size:var(--fs-md);font-weight:700;color:${C.ink}}
+.wm-linien .wm-band .wm-zl-meta{font-size:var(--fs-sm);font-weight:500;color:${C.slate}}
+.wm-band-tag{display:inline-flex;align-items:center;gap:4px;border:1px solid ${C.line};border-radius:999px;padding:1px 8px;font-size:var(--fs-xs);font-weight:500;color:${C.slate};background:${C.paper};white-space:nowrap}
+.wm-band-tag.wm-zl-rund{color:${C.lilac};background:${C.lilacSoft};border-color:${C.lilacSoft}}
+.wm-band-tag.wm-zl-soll{color:${C.primDeep};background:${C.primPale};border-color:${C.primSoft}}
+.wm-band-tag.wm-zl-luecken{color:${C.red};background:${C.redSoft};border-color:${C.redSoft}}
+.wm-band-tag.wm-zl-deckung{color:${C.amber};background:${C.amberSoft};border-color:${C.amberSoft}}
+.wm-band-tun{margin-left:auto;display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.wm-schicht-tuer{display:inline-flex;border:1px solid ${C.line};border-radius:8px;overflow:hidden;background:${C.card}}
+.wm-schicht-tuer button{border:0;border-right:1px solid ${C.lineSoft};background:none;padding:4px 9px;min-height:30px;font:inherit;font-size:var(--fs-xs);color:${C.body};cursor:pointer;white-space:nowrap}
+.wm-schicht-tuer button:last-child{border-right:0}
+.wm-schicht-tuer button:hover{background:${C.primPale};color:${C.ink}}
+.wm-schicht-tuer .wm-tuer-kopf{color:${C.slate};font-weight:600}
+.wm-schicht-tuer .wm-kurz{display:none}
+.wm-woche{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:var(--wm-abstand);padding:var(--wm-abstand)}
+.wm-fach{display:flex;flex-direction:column;gap:var(--wm-abstand);min-width:0}
+.wm-linien .wm-zelle{height:var(--wm-karte-h);min-height:0;display:flex;min-width:0}
+.wm-linien .wm-card{flex:1;min-width:0;min-height:0;height:100%;display:flex;flex-direction:column;overflow:hidden;padding:0;border:1px solid ${C.wmLinie};border-radius:10px;background:${C.card};box-shadow:none;transition:box-shadow .15s,border-color .15s}
+.wm-linien .wm-card:hover{border-color:${C.primSoft};box-shadow:0 4px 14px rgba(12,24,38,.08)}
+.wm-linien .wm-card .wm-spine{display:none}
+.wm-linien .wm-card.wm-unvollstaendig{background:${C.card};border-color:${C.redSoft};box-shadow:inset 3px 0 0 ${C.red}}
+.wm-linien .wm-card.wm-storniert{opacity:.62}
+.wm-linien .wm-card.wm-storniert .wm-zeit{text-decoration:line-through}
+.wm-k1{display:flex;align-items:center;gap:6px;padding:6px 8px 3px;min-width:0}
+.wm-linien .wm-k1 .wm-spur{flex:0 0 auto;width:18px;height:18px;padding:0;display:inline-flex;align-items:center;justify-content:center;border-radius:5px;font-size:var(--fs-3xs);font-weight:800}
+.wm-zeit{font-size:var(--fs-sm);font-weight:700;color:${C.ink};white-space:nowrap;font-variant-numeric:tabular-nums;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.wm-marke{margin-left:auto;flex:0 0 auto;min-width:18px;height:18px;padding:0 5px;border-radius:999px;background:${C.red};color:${C.card};font-size:var(--fs-3xs);font-weight:800;display:inline-flex;align-items:center;justify-content:center}
+.wm-k1 .wm-dup{margin-left:auto}
+.wm-linien .wm-k1 .wm-dup,.wm-linien .wm-k1 .wm-del{display:none}
+.wm-linien .wm-card:hover .wm-k1 .wm-dup,.wm-linien .wm-card:hover .wm-k1 .wm-del,.wm-linien .wm-card:focus-within .wm-k1 .wm-dup,.wm-linien .wm-card:focus-within .wm-k1 .wm-del{display:inline-flex}
+.wm-linien .wm-k1 .wm-state{flex:0 0 auto;padding:0;margin:0;border:0;background:none;display:inline-flex}
+.wm-linien .wm-k1 .wm-state .wm-sd{width:8px;height:8px;margin:0}
+.wm-k1 .wm-marke~.wm-dup{margin-left:0}
+.wm-linien .wm-crew{flex:1;min-height:0;overflow-y:auto;display:block;padding:0 8px;scrollbar-width:thin}
+.wm-linien .wm-crow{display:grid;grid-template-columns:minmax(18px,max-content) minmax(0,1fr) auto;gap:5px;align-items:baseline;padding:0;margin:0;background:none;border:0;font-size:var(--fs-sm);line-height:1.5;white-space:nowrap}
+.wm-fn{max-width:44px;font-style:normal;font-size:var(--fs-3xs);font-weight:700;letter-spacing:.03em;color:${C.slate};overflow:hidden;text-overflow:ellipsis}
+.wm-linien .wm-crow b{overflow:hidden;text-overflow:ellipsis;font-weight:500;color:${C.ink}}
+.wm-linien .wm-crow.offen b{color:${C.red};font-style:italic}
+.wm-crew-leer{flex:1;padding:2px 8px;font-size:var(--fs-xs);font-style:italic;color:${C.slate}}
+.wm-linien .wm-meta{padding:0 8px;font-size:var(--fs-xs);color:${C.slate};white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wm-linien .wm-kopie{margin:0 8px;font-size:var(--fs-3xs)}
+.wm-linien .wm-mat{padding:2px 8px;font-size:var(--fs-xs);color:${C.slate};white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.wm-linien .wm-foot{margin-top:auto;padding:3px 8px 5px;border-top:1px solid ${C.lineSoft}}
+.wm-linien .wm-leer{border:1px dashed ${C.wmLeer};border-radius:10px;background:none;min-height:0;align-items:center;justify-content:center}
+.wm-linien .wm-leer .wm-tag-plus{opacity:0;transition:opacity .15s}
+.wm-linien .wm-leer:hover .wm-tag-plus,.wm-linien .wm-leer:focus-within .wm-tag-plus{opacity:1}
+.wm-linien .wm-leer .wm-spur-leer{opacity:.35}
+.wm-linien .wm-linie-neu .wm-zelle{height:auto;min-height:44px}
+.wm-navi{display:inline-flex;gap:6px;align-items:center;margin-left:auto;flex-wrap:wrap}
+.wm-navi-knopf{border:1px solid ${C.line};background:${C.card};border-radius:8px;padding:4px 10px;min-height:32px;font:inherit;font-size:var(--fs-xs);color:${C.ink};cursor:pointer;white-space:nowrap}
+.wm-inhalt{position:relative}
+.wm-inhalt summary{list-style:none;cursor:pointer;display:inline-flex;align-items:center;min-height:32px;padding:4px 10px;border:1px solid ${C.line};border-radius:8px;background:${C.card};font-size:var(--fs-xs);color:${C.ink}}
+.wm-inhalt-liste{position:absolute;right:0;top:calc(100% + 4px);z-index:20;min-width:260px;max-height:60vh;overflow:auto;padding:6px;background:${C.card};border:1px solid ${C.line};border-radius:10px;box-shadow:0 10px 30px rgba(12,24,38,.14)}
+.wm-inhalt-liste button{display:flex;align-items:center;gap:8px;width:100%;padding:6px 8px;border:0;border-radius:7px;background:none;font:inherit;font-size:var(--fs-sm);text-align:left;color:${C.ink};cursor:pointer}
+.wm-inhalt-liste button:hover{background:${C.lineSoft}}
+.wm-inhalt-liste i{flex:0 0 auto;width:7px;height:7px;border-radius:999px;background:${C.green}}
+.wm-inhalt-liste i.rot{background:${C.red}}
+.wm-inhalt-liste small{margin-left:auto;color:${C.slate}}
+.k2-nurtag{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin:6px 0;padding:6px 10px;border:1px solid ${C.primSoft};border-radius:8px;background:${C.primPale};font-size:var(--fs-sm);color:${C.ink}}
+[data-theme=dark] .wm-linie{background:${C.nachtFlaeche};border-color:${C.nachtLinie}}
+[data-theme=dark] .wm-linien .wm-kopfzeile{background:${C.nachtTief}}
+[data-theme=dark] .wm-linien .wm-card,[data-theme=dark] .wm-linien .wm-card.wm-unvollstaendig{background:${C.nachtTief};border-color:${C.nachtLinie}}
+[data-theme=dark] .wm-linien .wm-card.wm-unvollstaendig,[data-theme=dark] .wm-linie.wm-zl-rot{box-shadow:inset 3px 0 0 ${C.nachtRotLinie}}
+[data-theme=dark] .wm-marke{background:${C.nachtRotLinie}}
+[data-theme=dark] .wm-band-tag,[data-theme=dark] .wm-schicht-tuer,[data-theme=dark] .wm-navi-knopf,[data-theme=dark] .wm-inhalt summary,[data-theme=dark] .wm-inhalt-liste{background:${C.nachtFlaeche};border-color:${C.nachtLinie};color:${C.nachtText}}
+[data-theme=dark] .wm-zeit,[data-theme=dark] .wm-linien .wm-band .wm-zl-name,[data-theme=dark] .wm-linien .wm-crow b,[data-theme=dark] .wm-inhalt-liste button{color:${C.card}}
+[data-theme=dark] .wm-band-tag.wm-zl-luecken,[data-theme=dark] .wm-linien .wm-crow.offen b{color:${C.nachtRotText}}
+@media (max-width:620px){
+ .wm-grid.wm-zeilen.wm-linien{width:max-content;min-width:100%}
+ .wm-linien .wm-kopfzeile,.wm-linien .wm-woche{grid-template-columns:repeat(7,260px)}
+ .wm-linie{overflow:visible}
+ .wm-band{position:sticky;left:0;width:calc(100vw - 32px);z-index:2;background:${C.card};border-radius:12px 12px 0 0}
+ [data-theme=dark] .wm-band{background:${C.nachtFlaeche}}
+ .wm-band-tun{margin-left:0;width:100%}
+ .wm-schicht-tuer{flex:1}
+ .wm-schicht-tuer button{flex:1;padding:6px 4px;min-height:44px}
+ .wm-schicht-tuer .wm-tuer-kopf,.wm-schicht-tuer .wm-lang{display:none}
+ .wm-schicht-tuer .wm-kurz{display:inline}
+ .wm-navi{margin-left:0}
+ .wm-navi-knopf,.wm-inhalt summary{min-height:44px}
+ .wm-linien .wm-k1{flex-wrap:wrap;row-gap:2px}
+ .wm-linien .wm-k1 .wm-warn{order:9;flex-basis:100%;margin-left:0;line-height:1.25}
+}
 /* ---- fin WOCHENPLAN EN LIGNES ---- */
 
 /* ============================================================

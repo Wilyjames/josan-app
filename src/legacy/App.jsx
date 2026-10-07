@@ -5731,10 +5731,7 @@ function wbStatus(D){
   if(s==="Storniert")return"x";
   return"b";
 }
-// Wochenplan « Atelier » : pastilles d'équipe + libellés de statut
-const WM_AVA=["linear-gradient(135deg,#3C6598,#294B72)","linear-gradient(135deg,#3E7A4C,#255233)","linear-gradient(135deg,#7A5CA8,#4A3670)","linear-gradient(135deg,#B06A22,#7C4713)","linear-gradient(135deg,#B0893C,#7A5B20)","linear-gradient(135deg,#46616E,#2C3E46)"];
-function wmInitials(n){if(!n)return"–";const p=String(n).trim().split(/\s+/).filter(Boolean);if(!p.length)return"–";return((p[0][0]||"")+(p.length>1?(p[p.length-1][0]||""):(p[0][1]||""))).toUpperCase();}
-function wmAva(n){let h=0;const s=String(n||"");for(let i=0;i<s.length;i++)h=(h*31+s.charCodeAt(i))>>>0;return WM_AVA[h%WM_AVA.length];}
+// Wochenplan : libellés de statut (les pastilles d'équipe sont parties avec la miniature raffinée, Wortlaut 399)
 // Le libellé de la pastille vient du STATUT RÉEL (lib/woche.js — même endroit
 // que le catalogue STATUS, pour qu'ils ne puissent plus diverger), jamais de la
 // classe de couleur. Le drapeau `kritisch` garde sa couleur et son ⚠ : ce n'est
@@ -5914,20 +5911,33 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
   const fmtJahr=(dt)=>dt?dt.toLocaleDateString(activeLocale(),
     {day:"2-digit",month:"2-digit",year:"numeric"}).replace(/\.$/,""):"";
   const tagKlasse=(d,dt)=>(d>=5?" we":"")+(dt&&isoDay(dt)===todayISO?" today":"");
-  const karteVon=(c,d)=>(
-            <div className={"wm-card st-"+c.cls+(c.passt?"":" wm-gedimmt")+(c.luecken.length?" wm-unvollstaendig":"")} data-anker="wochenplan.karte" role="button" tabIndex={0}
-              title={c.luecken.length?tt("Unvollständig")+": "+c.luecken.map(l=>lueckeKurz(l,tt)).join(", "):undefined}
-              onClick={()=>onOpen(c.bi)} onKeyDown={e=>{if(e.key==="Enter")onOpen(c.bi);}}>
-              <span className="wm-spine"/>
-              {c.spur&&<span className={"wm-spur s-"+c.spur} title={tt(SPUREN[c.spur].name)}>{tt(SPUREN[c.spur].kurz)}</span>}
-              {c.multi&&<span className="wm-span">⇥ {tt(DAYS_S[c.from])}–{tt(DAYS_S[c.to])} · {c.durchgehend?tt("durchgehend"):`${c.tage} ${tt("Tage")}`}</span>}
-              <div className="wm-top">
-                <span className="wm-name">{c.title}</span>
-                {statusLabel(c.status)&&<span className={"wm-state st-"+c.cls}><span className="wm-sd"/>{tt(statusLabel(c.status))}</span>}
+  // ============================================================
+  //  07.10.2026 · Wortlaut 399, 400, 404, 406, 411 et 412 — LA MINIATURE.
+  //  « les miniature doivent avoir un ecart identique … la miniature doit etre
+  //  de meme taille et plus premium », « trop grossier et trop moche ».
+  //  Toutes les miniatures ont la MÊME hauteur (la densité la fixe) ; plus de
+  //  Mitarbeiter défilent EN DEDANS. On y lit, comme dans le classeur,
+  //  « fonction · nom ». Ce qui vaut pour la ligne (Kunde, plage « Mo–Do ·
+  //  durchgehend ») n'y est plus répété : le bandeau de la Baustelle le porte
+  //  une fois. L'incomplet est une marque fine (le nombre de ce qui manque),
+  //  le détail au survol et dans le Kasten. Un clic ouvre CE jour (404).
+  // ============================================================
+  const karteVon=(c,d,L)=>(
+            <div className={"wm-card st-"+c.cls+(c.passt?"":" wm-gedimmt")+(c.luecken.length?" wm-unvollstaendig":"")+(c.status==="Storniert"?" wm-storniert":"")} data-anker="wochenplan.karte" role="button" tabIndex={0}
+              title={c.luecken.length?tt("Unvollständig")+": "+c.luecken.map(l=>lueckeKurz(l,tt)).join(", "):tt("Nur diesen Tag öffnen")}
+              onClick={()=>onOpen(c.bi,d)} onKeyDown={e=>{if(e.key==="Enter")onOpen(c.bi,d);}}>
+              <div className="wm-k1">
+                {c.spur&&<span className={"wm-spur s-"+c.spur} title={tt(SPUREN[c.spur].name)}>{c.spur}</span>}
+                <b className="wm-zeit">{c.uhrzeit||tt("ohne Uhrzeit")}</b>
+                {/* Wortlaut 412 : le statut est une pastille, son mot en infobulle —
+                    l'heure garde sa ligne au lieu de céder sa place au libellé. */}
+                {statusLabel(c.status)&&<span className={"wm-state st-"+c.cls} title={tt(statusLabel(c.status))} aria-label={tt(statusLabel(c.status))}><span className="wm-sd"/></span>}
                 {/* n°160 : la marque se pose CONTRE le statut démenti — c'est
                     cette carte-là qui affiche encore « AUSFALL · UNBEZAHLT ». */}
                 <RichtigstellungMarke bezug={{weekTag:week.tag,bi:c.bi,tag:d}}/>
                 {c.warn&&<span className="wm-warn" title={tt("Hinweis: Zertifikat / Arbeitszeit prüfen")}>⚠</span>}
+                {c.luecken.length>0&&<span className="wm-marke" data-anker="wochenplan.luecken"
+                  aria-label={tt("Unvollständig")+": "+c.luecken.map(l=>lueckeKurz(l,tt)).join(", ")}>{c.luecken.length}</span>}
                 {/* Wortlaut 374 : « dupliquer completement toutes ls infos du
                     baustellekasten pour le jour suivant ». */}
                 {onDuplizieren&&<button type="button" className="wm-dup" data-anker="wochenplan.duplizieren"
@@ -5938,14 +5948,12 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
                   onClick={e=>{e.stopPropagation();onDelSchicht(c.bi,d);}}>{tt("×")}</button>}
               </div>
               {c.kopiertVon!=null&&<span className="wm-kopie" title={tt("Dupliziert, noch nicht angepasst")}>⧉ {tt("von")} {c.kopiertVon==="vorwoche"?tt(DAYS_S[6])+" ("+tt("Vorwoche")+")":tt(DAYS_S[c.kopiertVon])}</span>}
-              {c.luecken.length>0&&<div className="wm-luecken" data-anker="wochenplan.luecken">
-                <b>⛔ {tt("UNVOLLSTÄNDIG")} · {c.luecken.length} {tt("fehlen")}</b>
-                <span>{c.luecken.slice(0,3).map(l=>lueckeKurz(l,tt)).join(" · ")}{c.luecken.length>3?" · …":""}</span>
-              </div>}
-              <div className="wm-meta">{c.uhrzeit&&<b>{c.uhrzeit}</b>}{c.uhrzeit&&(c.kunde||c.anr)&&<i className="wm-dot"/>}{c.kunde&&<span className="wm-kunde">{c.kunde}</span>}{c.anr&&<span className="wm-anr">{c.anr}</span>}</div>
-              {c.team.length>0&&<div className="wm-crew" data-anker="wochenplan.besetzung">{c.team.map((t,i)=>(
-                <div key={i} className="wm-crow"><span className="wm-ava" style={{backgroundImage:wmAva(t.nm||t.fn)}}>{wmInitials(t.nm)}</span>
-                  <span className="wm-ci"><b className={t.nm&&t.farbe?"bst-nm-"+t.farbe:""}>{t.nm||tt("(offen)")}</b><em>{t.fn||"—"}</em></span>{t.auto&&<span className="wm-car">🚗</span>}</div>))}</div>}
+              {(c.anr&&L&&c.anr!==L.anr)||(c.kunde&&L&&c.kunde!==L.kunde)?<div className="wm-meta">{[c.kunde!==(L&&L.kunde)?c.kunde:"",c.anr!==(L&&L.anr)?c.anr:""].filter(Boolean).join(" · ")}</div>:null}
+              {c.team.length>0
+                ?<div className="wm-crew" data-anker="wochenplan.besetzung">{c.team.map((t,i)=>(
+                  <div key={i} className={"wm-crow"+(t.nm?"":" offen")}><em className="wm-fn" title={t.fn||""}>{t.fn?t.fn.replace(/\b\d+\s+/g,""):"—"}</em>
+                    <b className={t.nm&&t.farbe?"bst-nm-"+t.farbe:""}>{t.nm||tt("offen")}</b>{t.auto&&<span className="wm-car" title={tt("mit Fahrzeug")}>🚗</span>}</div>))}</div>
+                :<div className="wm-crew wm-crew-leer">{tt("Noch niemand eingeplant")}</div>}
               {/* Les puces ne portent aucune classe : la seule règle neuve de
                   cette session est celle du conteneur, et `design.klassen-
                   existieren` refuse à juste titre une classe qui ne fait rien. */}
@@ -5956,6 +5964,11 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
                 <span className={"wm-conf"+(c.names&&c.confd===c.names?" done":"")}>{c.names&&c.confd===c.names?"✓ ":""}{c.confd}/{c.names}</span>
               </div>
             </div>);
+  // Wortlaut 402 : le sommaire des lignes et les deux sauts, sans long défilement.
+  const linieAnker=(k)=>"wp-l-"+String(k).replace(/[^A-Za-z0-9_-]/g,"_");
+  const zuLinie=(k)=>{try{const el=document.getElementById(linieAnker(k));if(el)el.scrollIntoView({block:"start",behavior:"instant"});}catch{/* sans DOM, rien */}};
+  const zuRand=(unten)=>{try{const sc=rahmenRef.current;const ziel=unten?(sc&&sc.querySelector(".wm-linie-neu")):(sc&&sc.querySelector(".wm-kopfzeile"));
+    if(ziel)ziel.scrollIntoView({block:unten?"end":"start",behavior:"instant"});}catch{/* sans DOM, rien */}};
   return(<div className={"wm wm-dichte-"+dichte}>
     <div className="wm-head"><span className="wm-kw">{tt("KW")} {kw}</span>
       <span className="wm-range">{mon?`${tt(DAYS[0])} ${fmt(mon)} – ${tt(DAYS[6])} ${fmtJahr(sun)}`:""}</span>
@@ -5969,7 +5982,19 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
           title={nurLuecken?tt("Alle Schichten zeigen"):tt("Nur unvollständige Schichten zeigen")}
           onClick={()=>{setNurLuecken(v=>!v);setSprung(0);}}>⛔ {unvollstaendig} {unvollstaendig===1?tt("Schicht unvollständig"):tt("Schichten unvollständig")}</button>
         <button type="button" className="wm-luecken-sprung" title={tt("Zur nächsten unvollständigen Schicht")} onClick={springe}>{tt("Nächste")} ↓</button>
-      </span>}</div>
+      </span>}
+      {/* Wortlaut 402 : « vite remonter ou descendre bis unten sans trop
+          scroller ». Le sommaire (une entrée par Baustelle) et les deux sauts. */}
+      <span className="wm-navi no-print" data-anker="wochenplan.navigation">
+        <details className="wm-inhalt" data-anker="wochenplan.inhalt">
+          <summary title={tt("Zu einer Baustelle springen")}>{tt("Baustellen")} ▾</summary>
+          <div className="wm-inhalt-liste">{linien.map(L=>(
+            <button key={L.schluessel} type="button" onClick={e=>{zuLinie(L.schluessel);const dt=e.currentTarget.closest("details");if(dt)dt.open=false;}}>
+              <i className={L.offen?"rot":""}/>{L.titel||tt("(ohne Namen)")}<small>{L.schichten}</small></button>))}</div>
+        </details>
+        <button type="button" className="wm-navi-knopf" data-anker="wochenplan.oben" title={tt("Zum Anfang des Plans")} onClick={()=>zuRand(false)}>↑ {tt("Anfang")}</button>
+        <button type="button" className="wm-navi-knopf" data-anker="wochenplan.unten" title={tt("Zum Ende des Plans")} onClick={()=>zuRand(true)}>↓ {tt("Ende")}</button>
+      </span></div>
     {/* Lot E (concept §7.3) : la barre des jours du téléphone. Chaque jour
         dit son nombre de Schichten et porte un point bordeaux quand l'une
         d'elles est incomplète ; un appui amène la grille sur ce jour. */}
@@ -5980,58 +6005,81 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
           <b>{tt(DAYS_S[d])}</b><span>{dt?String(dt.getDate()).padStart(2,"0"):""}</span>
           <i className="wm-tag-zahl">{n||""}{rot&&<span className="wm-tag-rot" aria-hidden="true"/>}</i></button>);})}
     </div>
-    <div className="wm-scroll" ref={rahmenRef} style={maxH?{maxHeight:maxH+"px"}:undefined}><div className="wm-grid wm-zeilen" data-anker="wochenplan.raster">
-      <div className="wm-ecke"><span className="wm-ecke-t">{tt("Baustelle")}</span></div>
+    <div className="wm-scroll" ref={rahmenRef} style={maxH?{maxHeight:maxH+"px"}:undefined}><div className="wm-grid wm-zeilen wm-linien" data-anker="wochenplan.raster">
+      {/* Wortlaut 411 : « la colonne baustelle n a pas sa place ». Plus de
+          colonne d'étiquette : la grille ne montre que les lignes et les jours,
+          et la Baustelle porte son bandeau DANS sa ligne. */}
+      <div className="wm-kopfzeile">
       {days.map(({d,dt})=>(
         <div key={"k"+d} data-tag={d} className={"wm-dh wm-kopf"+tagKlasse(d,dt)}><span className="wm-n">{dt?String(dt.getDate()).padStart(2,"0"):""}</span><span className="wm-d">{tt(DAYS_S[d])}</span>{dt&&isoDay(dt)===todayISO&&<span className="wm-today">{tt("Heute")}</span>}</div>))}
-      {linien.map(L=>(<React.Fragment key={"l"+L.schluessel}>
-        <div className={"wm-zl"+(L.offen?" wm-zl-rot":"")+(L.spuren.length>1?" wm-zl-spuren":"")} data-anker="wochenplan.zeile" role="button" tabIndex={0}
-          style={L.spuren.length>1?{gridRow:`span ${L.spuren.length}`}:undefined}
-          title={L.titel||tt("Baustelle")} onClick={()=>onOpen(L.kopf.bi)} onKeyDown={e=>{if(e.key==="Enter"&&e.target===e.currentTarget)onOpen(L.kopf.bi);}}>
-          <b className="wm-zl-name">{L.titel||tt("(ohne Namen)")}</b>
-          {(L.anr||L.kunde)&&<span className="wm-zl-meta">{[L.anr,L.kunde].filter(Boolean).join(" · ")}</span>}
-          {L.spurCodes.length>0&&<span className="wm-zl-spuren" aria-label={tt("Schichten")}>
-            {L.spurCodes.includes("N")&&L.spurCodes.length>1&&<span className="wm-zl-rund">◷ {tt("rund um die Uhr")}</span>}
-            {L.spurCodes.map(c=><span key={c} className={"wm-spur s-"+c} title={tt(SPUREN[c].name)}>{tt(SPUREN[c].kurz)}</span>)}</span>}
-          <span className="wm-zl-zahl">{L.schichten} {L.schichten===1?tt("Schicht"):tt("Schichten")} · {L.personen} {L.personen===1?tt("Person"):tt("Personen")}</span>
-          {L.offen>0&&<span className="wm-zl-luecken">⛔ {L.offen} {tt("unvollständig")}</span>}
+      </div>
+      {linien.map(L=>{const alleTage=[...new Set(L.spuren.flatMap(z=>z.aktiv))].sort((a,b)=>a-b);const sp=tagesSpanne(alleTage);
+        const rund=L.spurCodes.includes("N")&&L.spurCodes.length>1;
+        return(<section key={"l"+L.schluessel} id={linieAnker(L.schluessel)} className={"wm-linie"+(L.offen?" wm-zl-rot":"")}>
+        <div className="wm-band">
+          <div className="wm-zl" data-anker="wochenplan.zeile" role="button" tabIndex={0}
+            title={L.titel||tt("Baustelle")} onClick={()=>onOpen(L.kopf.bi)} onKeyDown={e=>{if(e.key==="Enter"&&e.target===e.currentTarget)onOpen(L.kopf.bi);}}>
+            <b className="wm-zl-name">{L.titel||tt("(ohne Namen)")}</b>
+            {(L.kunde||L.anr)&&<span className="wm-zl-meta">{[L.kunde,L.anr].filter(Boolean).join(" · ")}</span>}
+          </div>
+          {alleTage.length>1&&<span className="wm-band-tag">{tt(DAYS_S[sp.von])}–{tt(DAYS_S[sp.bis])}{sp.durchgehend?" · "+tt("durchgehend"):""}</span>}
+          {rund&&<span className="wm-band-tag wm-zl-rund">◷ {tt("rund um die Uhr")}</span>}
+          {(()=>{const st=sollText(L.kopf.b.soll);return st?<span className="wm-band-tag wm-zl-soll" title={tt("Sollbesetzung")}>{tt("Soll")}: {st}</span>:null;})()}
+          {L.offen>0&&<span className="wm-band-tag wm-zl-luecken">{L.offen} {tt("unvollständig")}</span>}
           {L.deckung.map(x=>x.befund.map((f,i)=>(
-            <span key={x.d+"-"+i} className="wm-zl-deckung" title={tt("Rund um die Uhr: Abdeckung der 24 Stunden")}>
+            <span key={x.d+"-"+i} className="wm-band-tag wm-zl-deckung" title={tt("Rund um die Uhr: Abdeckung der 24 Stunden")}>
               ⚠ {tt(DAYS_S[x.d])} {f.art==="luecke"?tt("Lücke"):tt("Überlappung")} {f.von}–{f.bis}</span>)))}
-          {(()=>{const st=sollText(L.kopf.b.soll);return st?<span className="wm-zl-soll" title={tt("Sollbesetzung")}>{tt("Soll")}: {st}</span>:null;})()}
-          {onSoll&&<button type="button" className="wm-zl-plus" data-anker="wochenplan.soll"
-            title={tt("Sollbesetzung der Baustelle festlegen")}
-            onClick={e=>{e.stopPropagation();onSoll(L.kopf.bi);}}>{tt("Soll")}</button>}
-          {onSpuren&&<button type="button" className="wm-zl-plus" data-anker="wochenplan.schichten"
-            title={tt("Früh-, Spät-, Nacht- oder Tagschicht hinzufügen")}
-            onClick={e=>{e.stopPropagation();onSpuren(L.kopf.bi);}}>＋ {tt("Schicht")}</button>}
+          <span className="wm-band-tun no-print">
+            {/* Wortlaut 400 : « ou est l option programmer fruh , spaet ,
+                nacht? ». La porte se voit sur chaque ligne, avec ses mots ;
+                « ＋ Schicht » ouvre la feuille complète (ancre gardée). */}
+            {onSpuren&&<span className="wm-schicht-tuer" role="group" aria-label={tt("Schicht hinzufügen")}>
+              <button type="button" className="wm-tuer-kopf" data-anker="wochenplan.schichten"
+                title={tt("Früh-, Spät-, Nacht- oder Tagschicht hinzufügen")}
+                onClick={e=>{e.stopPropagation();onSpuren(L.kopf.bi);}}>＋ {tt("Schicht")}</button>
+              {["F","S","N"].map(code=>(
+                <button key={code} type="button" title={tt(SPUREN[code].name)+" · "+tt("anlegen")}
+                  onClick={e=>{e.stopPropagation();onSpuren(L.kopf.bi,[code]);}}><b className="wm-kurz">＋ </b>{tt(SPUREN[code].kurz)}</button>))}
+              <button type="button" title={tt("Rund um die Uhr: zwei oder drei Schichten")}
+                onClick={e=>{e.stopPropagation();onSpuren(L.kopf.bi,["F","S","N"]);}}><span className="wm-lang">{tt("Rund um die Uhr")}</span><span className="wm-kurz">◷ 24 h</span></button>
+            </span>}
+            {onSoll&&<button type="button" className="wm-zl-plus" data-anker="wochenplan.soll"
+              title={tt("Sollbesetzung der Baustelle festlegen")}
+              onClick={e=>{e.stopPropagation();onSoll(L.kopf.bi);}}>{tt("Soll")}</button>}
+          </span>
         </div>
-        {L.spuren.map(z=>(<React.Fragment key={"z"+z.bi}>
-        {days.map(({d,dt})=>{const c=z.karten[d];
-          // SMART §7.4.7 : la case porte l'ancre où mène une phrase du Beifahrer
-          // (lib/smart/beifahrerPlan.js fabrique la même, d'un seul fabricant).
-          if(c)return<div key={d} id={kastenAnker(z.bi,d)} className={"wm-zelle"+tagKlasse(d,dt)}>{karteVon(c,d)}</div>;
-          // Une case vide ENTRE le premier et le dernier jour de la Baustelle
-          // est une interruption : elle se voit (concept §8.3), prévue ou
-          // oubliée. Avant et après, la case est simplement libre.
-          const luecke=z.von!=null&&d>z.von&&d<z.bis;
-          return<div key={d} className={"wm-zelle wm-leer"+(luecke?" wm-luecke":"")+tagKlasse(d,dt)}>
-            {luecke&&<span className="wm-luecke-t">{tt("kein Einsatz")}</span>}
-            {z.spur&&<span className={"wm-spur wm-spur-leer s-"+z.spur} aria-hidden="true">{z.spur}</span>}
-            {onTagAktivieren&&!filterAn&&<button type="button" className="wm-tag-plus" title={tt("Tag für diese Baustelle planen")}
-              aria-label={tt("Tag für diese Baustelle planen")+" · "+tt(DAYS[d])} onClick={()=>onTagAktivieren(z.bi,d)}>＋</button>}
-          </div>;})}
-        </React.Fragment>))}
-      </React.Fragment>))}
-      {!filterAn&&<>
-        <div className="wm-zl wm-zl-neu"><b className="wm-zl-name">＋ {tt("Neue Baustelle")}</b><span className="wm-zl-zahl">{tt("am gewählten Tag")}</span></div>
+        {/* Wortlaut 406 : Früh, Spät et Nacht restent dans la MÊME ligne, dans
+            la case du jour, chacune à sa hauteur, alignées sur les sept jours. */}
+        <div className="wm-woche">
+          {days.map(({d,dt})=>(<div key={d} data-tag={d} className={"wm-fach"+tagKlasse(d,dt)}>
+            {L.spuren.map(z=>{const c=z.karten[d];
+              // SMART §7.4.7 : la case porte l'ancre où mène une phrase du Beifahrer
+              // (lib/smart/beifahrerPlan.js fabrique la même, d'un seul fabricant).
+              if(c)return<div key={z.bi} id={kastenAnker(z.bi,d)} className="wm-zelle">{karteVon(c,d,L)}</div>;
+              // Une case vide ENTRE le premier et le dernier jour de la Baustelle
+              // est une interruption : elle se voit (concept §8.3), prévue ou
+              // oubliée. Avant et après, la case est simplement libre, et discrète.
+              const luecke=z.von!=null&&d>z.von&&d<z.bis;
+              return<div key={z.bi} className={"wm-zelle wm-leer"+(luecke?" wm-luecke":"")}>
+                {luecke&&<span className="wm-luecke-t">{tt("kein Einsatz")}</span>}
+                {z.spur&&<span className={"wm-spur wm-spur-leer s-"+z.spur} aria-hidden="true">{z.spur}</span>}
+                {onTagAktivieren&&!filterAn&&<button type="button" className="wm-tag-plus" title={tt("Tag für diese Baustelle planen")}
+                  aria-label={tt("Tag für diese Baustelle planen")+" · "+tt(DAYS[d])} onClick={()=>onTagAktivieren(z.bi,d)}>＋</button>}
+              </div>;})}
+          </div>))}
+        </div>
+      </section>);})}
+      {!filterAn&&<section className="wm-linie wm-linie-neu">
+        <div className="wm-band"><div className="wm-zl wm-zl-neu"><b className="wm-zl-name">＋ {tt("Neue Baustelle")}</b><span className="wm-zl-zahl">{tt("am gewählten Tag")}</span></div></div>
+        <div className="wm-woche">
         {days.map(({d,dt})=>(
           <div key={"n"+d} className={"wm-zelle wm-leer wm-neu"+tagKlasse(d,dt)}>
             <button type="button" className="wm-slot" disabled={!onAddDay}
               style={{font:"inherit",color:"inherit"}} title={tt("Baustelle hinzufügen")}
               onClick={()=>onAddDay&&onAddDay(d)}>
               <span className="wm-slot-ic">＋</span><span className="wm-slot-t">{tt("Baustelle")}</span></button></div>))}
-      </>}
+        </div>
+      </section>}
       {filterAn&&!zeilen.length&&<div className="wm-free wm-free-zeile">—</div>}
     </div></div>
   </div>);
@@ -6098,6 +6146,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // « Noch keine Woche vorhanden ».
   const [dupBogen,setDupBogen]=useState(null);   // {bi,von,ziele:[d],teile:{infos,team,material},modi:{d:modus}}
   const [dupZurueck,setDupZurueck]=useState(null); // {bi,vorher,nachher,bis}
+  // Wortlaut 404 : « un clic sur un Kasten n'ouvre que le Kasten du jour
+  // cliqué ». Le jour ouvert ; `null` montre la semaine entière du Kasten.
+  const [kastenTag,setKastenTag]=useState(null);
   // Wortlaut 374/375 : la feuille des Spuren d'une Baustelle (Früh, Spät,
   // Nacht, Tag ; « rund um die Uhr » sur deux ou trois Schichten, au choix).
   const [spurBogen,setSpurBogen]=useState(null);   // {bi,wahl:[codes]}
@@ -7183,7 +7234,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     if(tagWert!==undefined&&matSperrt(tagWert))return;
     updateWeek(wi,fn);};
   const scrollDetail=()=>setTimeout(()=>{const el=typeof document!=="undefined"&&document.getElementById("k2-detail");el&&el.scrollIntoView({behavior:"smooth",block:"start"});},70);
-  const openKasten=(bi)=>{setOpenBi(bi);scrollDetail();};
+  const openKasten=(bi,d)=>{setOpenBi(bi);setKastenTag(Number.isInteger(d)?d:null);scrollDetail();};
   // Une carte existante n'est jamais supprimee implicitement en fermant le
   // detail : la suppression doit passer par delB et sa cascade documentee.
   const closeDetail=()=>setOpenBi(null);
@@ -7320,9 +7371,12 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         else w.blocks[e.bi]=JSON.parse(JSON.stringify(e.vorher));});
       logEreignis({domaene:"plan",aktion:"tag_duplizieren_zurueck",ref:(data.weeks[e.wi]||{}).tag,details:{block:e.bi}}).catch(()=>{});}
     setDupZurueck(null);toast(tt("Duplizierung zurückgenommen"),"ok");};
-  const spurenOeffnen=(bi)=>{if(nurLesen)return;const b=week.blocks[bi];if(!b)return;
+  // Wortlaut 400 : « ＋ Früh », « ＋ Nacht », « Rund um die Uhr » ouvrent la
+  // MÊME feuille, avec la Schicht demandée déjà cochée ; rien ne s'écrit avant OK.
+  const spurenOeffnen=(bi,vorwahl)=>{if(nurLesen)return;const b=week.blocks[bi];if(!b)return;
     const zl=clean(b.zeile);const da=zl?week.blocks.filter(x=>x&&clean(x.zeile)===zl).map(x=>clean(x.spur)).filter(Boolean):[];
-    setSpurBogen({bi,da,wahl:da.slice()});};
+    const wahl=Array.isArray(vorwahl)&&vorwahl.length?[...new Set([...da,...vorwahl])]:da.slice();
+    setSpurBogen({bi,da,wahl});};
   const spurenAusfuehren=(bogen)=>{if(nurLesen||!bogen)return;
     const neu=bogen.wahl.filter(c=>!bogen.da.includes(c));if(!neu.length&&bogen.da.length){setSpurBogen(null);return;}
     // La Spur du Kasten de départ, s'il n'en a pas : la première choisie.
@@ -8867,7 +8921,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       <div className="k2-days">{DAYS_S.map((ds,d)=>{const D=b.days[d];const on=!!(tagGeplant(D));
         return<button key={d} className={"daychip"+(on?" on":"")} onClick={()=>toggleDay(bi,d)}>{ds}</button>;})}</div>
       {!act.length&&<div className="k2-empty"><span className="k2-empty-ic">🗓</span><span>{tt("Oben die Tage wählen — dann Mitarbeiter, Material und Status planen.")}</span></div>}
+      {kastenTag!=null&&openBi===bi&&act.includes(kastenTag)&&<div className="k2-nurtag no-print" data-anker="kasten.nur-tag">
+        <span>{tt("Nur dieser Tag")}: <b>{tt(DAYS[kastenTag])}</b></span>
+        <button type="button" className="linkbtn" onClick={()=>setKastenTag(null)}>{tt("Ganze Woche zeigen")}</button></div>}
       {b.days.map((D,d)=>{const on=tagGeplant(D);if(!on)return null;
+        if(kastenTag!=null&&openBi===bi&&act.includes(kastenTag)&&d!==kastenTag)return null;
         const kr=clean(D.kritisch).toUpperCase()==="JA";
         const stC=kr?C.red:D.status==="Erfolgreich"?C.green:D.status==="Ausfallschicht bezahlt"?C.amber:String(D.status||"").startsWith("Ausfallschicht")?C.red:D.status==="Problem"?C.amber:D.status==="Storniert"?C.slate:C.line;
         const dd=dayDate(week.monday,d);
@@ -10025,22 +10083,6 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     {nurLesen&&<div className="hint no-print" style={{margin:"0 0 10px"}}>🔒 {kannAuto
       ?tt("Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Deine Spalte: „mit Auto“ 🚗 (im Kasten-Detail änderbar).")
       :tt("Nur Lesen — der Wochenplan wird von der Einsatzplanung gepflegt. Änderungen nimmst du in deinem eigenen Bereich vor.")}</div>}
-    {(()=>{const kunden=[...new Set((week.blocks||[]).flatMap(b=>b.days.map(D=>clean(D.kunde))).filter(Boolean))].sort();
-      const nf=[filters.status,filters.kunde,filters.ma,filters.funktion,filters.auto].filter(v=>v&&v!==false).length;
-      const clearAll=()=>{setSearch("");setFilters({status:"",kunde:"",ma:"",funktion:"",auto:false});};
-      return(<div className="fsearch no-print">
-        <div className="fsearch-bar"><span className="fsearch-ic">🔍</span>
-          <input value={search} onChange={e=>setSearch(e.target.value)} placeholder={tt("Suchen — Baustelle · A-Nr. · Mitarbeiter · Material · Treffpunkt · Funktion …")}/>
-          <button className={"fsearch-fbtn"+(filterOpen||nf?" on":"")} onClick={()=>setFilterOpen(!filterOpen)}>⚙ {tt("Filter")}{nf?` · ${nf}`:""}</button>
-          {(search||nf)&&<button className="fsearch-x" onClick={clearAll} title={tt("Zurücksetzen")}>{tt("×")}</button>}</div>
-        {filterOpen&&<div className="fsearch-facets">
-          <select value={filters.status} onChange={e=>setFilters({...filters,status:e.target.value})}><option value="">{tt("Status: alle")}</option>{STATUS.filter(Boolean).map(s=><option key={s} value={s}>{tt(s)}</option>)}</select>
-          <select value={filters.kunde} onChange={e=>setFilters({...filters,kunde:e.target.value})}><option value="">{tt("Kunde: alle")}</option>{kunden.map(k=><option key={k} value={k}>{k}</option>)}</select>
-          <select value={filters.ma} onChange={e=>setFilters({...filters,ma:e.target.value})}><option value="">{tt("Mitarbeiter: alle")}</option>{maNames.map(n=><option key={n} value={n}>{n}</option>)}</select>
-          <select value={filters.funktion} onChange={e=>setFilters({...filters,funktion:e.target.value})}><option value="">{tt("Funktion: alle")}</option>{FUNKTIONEN.map(f=><option key={f} value={f}>{f}</option>)}</select>
-          <label className="fsearch-chk"><input type="checkbox" checked={filters.auto} onChange={e=>setFilters({...filters,auto:e.target.checked})}/>🚗 {tt("mit Auto")}</label>
-        </div>}
-      </div>);})()}
     {["master","chefin","einsatzleiter"].includes(drole||"")&&(()=>{
       // CORRECTION 08.08 (S001, navigateur) : ce bandeau annonce des heures
       // « GEPLANT » et un Lohn ESTIME — deux chiffres de PLANIFICATION. Le
@@ -10801,6 +10843,25 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         <button className="linkbtn" onClick={()=>setSim(null)}>{tt("Verwerfen")}</button>
       </div>);
     })()}
+    {/* Wortlaut 401 : « la recherche doit se faire a cote du wochenplannung pas
+        loin en haut ». Le même champ, la même règle de filtre, à côté de la
+        grille qu'il filtre. */}
+    {(()=>{const kunden=[...new Set((week.blocks||[]).flatMap(b=>b.days.map(D=>clean(D.kunde))).filter(Boolean))].sort();
+      const nf=[filters.status,filters.kunde,filters.ma,filters.funktion,filters.auto].filter(v=>v&&v!==false).length;
+      const clearAll=()=>{setSearch("");setFilters({status:"",kunde:"",ma:"",funktion:"",auto:false});};
+      return(<div className="fsearch no-print">
+        <div className="fsearch-bar"><span className="fsearch-ic">🔍</span>
+          <input value={search} onChange={e=>setSearch(e.target.value)} placeholder={tt("Suchen — Baustelle · A-Nr. · Mitarbeiter · Material · Treffpunkt · Funktion …")}/>
+          <button className={"fsearch-fbtn"+(filterOpen||nf?" on":"")} onClick={()=>setFilterOpen(!filterOpen)}>⚙ {tt("Filter")}{nf?` · ${nf}`:""}</button>
+          {(search||nf)&&<button className="fsearch-x" onClick={clearAll} title={tt("Zurücksetzen")}>{tt("×")}</button>}</div>
+        {filterOpen&&<div className="fsearch-facets">
+          <select value={filters.status} onChange={e=>setFilters({...filters,status:e.target.value})}><option value="">{tt("Status: alle")}</option>{STATUS.filter(Boolean).map(s=><option key={s} value={s}>{tt(s)}</option>)}</select>
+          <select value={filters.kunde} onChange={e=>setFilters({...filters,kunde:e.target.value})}><option value="">{tt("Kunde: alle")}</option>{kunden.map(k=><option key={k} value={k}>{k}</option>)}</select>
+          <select value={filters.ma} onChange={e=>setFilters({...filters,ma:e.target.value})}><option value="">{tt("Mitarbeiter: alle")}</option>{maNames.map(n=><option key={n} value={n}>{n}</option>)}</select>
+          <select value={filters.funktion} onChange={e=>setFilters({...filters,funktion:e.target.value})}><option value="">{tt("Funktion: alle")}</option>{FUNKTIONEN.map(f=><option key={f} value={f}>{f}</option>)}</select>
+          <label className="fsearch-chk"><input type="checkbox" checked={filters.auto} onChange={e=>setFilters({...filters,auto:e.target.checked})}/>🚗 {tt("mit Auto")}</label>
+        </div>}
+      </div>);})()}
     <WochenboardGrid week={week} wi={wi} conf={conf} bestVon={(bi,d,pi)=>best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`)} search={search} filters={filters} maxH={openBi!=null?mosaicH:null} qualis={qualis} arbzg={arbzg} onOpen={openKasten} onAddDay={nurLesen?null:addForDay} onDelSchicht={nurLesen?null:delSchicht} onTagAktivieren={nurLesen?null:(bi,d)=>{toggleDay(bi,d).catch(e=>console.warn("[plan] Tag aktivieren",e));}}
       onDuplizieren={nurLesen?null:dupOeffnen} onSpuren={nurLesen?null:spurenOeffnen} onSoll={nurLesen?null:sollOeffnen}/>
     {sollBogen&&week.blocks[sollBogen.bi]&&(()=>{const bg=sollBogen;const b=week.blocks[bg.bi];
