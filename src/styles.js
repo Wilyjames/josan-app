@@ -61,9 +61,19 @@ export const FS_SKALA = {
 //  que les variables. Au cran 100 % les valeurs sont celles d'avant, au
 //  pixel pres ; aucune autre largeur de l'app ne bouge.
 // ============================================================
+//  08.10.2026 · CLAUSES 443 ET 459 — LA COLONNE S'ELARGIT AU CRAN NORMAL.
+//  Wilfrid : « Je trouve le menu mobile trop serrer... c est a redesigner »,
+//  puis « tout doit etre premium ultra beau et raffine ». Mesure au cran
+//  100 % sur un ecran de 1440 px, APRES la correction de l'en-tete de groupe :
+//  il manquait 36 px a « UNTERKUNFT & FAHRTEN » et 19 px a « Nach Nutzung
+//  ordnen », qui s'abregeaient tous les deux, et un libelle de nav sortait du
+//  menu de 7 px. Une ellipse sur un nom est un dernier recours, pas un
+//  dessin. La colonne passe donc de 236 a 280 px, soit le besoin mesure plus
+//  huit pixels de marge pour les cinq autres langues ; la colonne etroite
+//  (sous 1020 px) suit dans la meme proportion.
 export const SEITE_SKALA = {
-  "--side-w": 236,      // la colonne du menu au bureau
-  "--side-w-eng": 200,  // la meme sous 1020 px, ou l'ecran est compte
+  "--side-w": 280,      // la colonne du menu au bureau
+  "--side-w-eng": 236,  // la meme sous 1020 px, ou l'ecran est compte
   "--side-w-max": 320,  // le plafond du tiroir, sous 86vw
 };
 
@@ -18653,6 +18663,48 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    (grp-alert) et le chevron gardent leur taille : ce sont des signes. */
 .side-grp-h>span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .side-grp-h>.grp-alert,.side-grp-h>.grp-caret{flex:0 0 auto}
+/* ============================================================
+   CLAUSE 459 — LA LISTE DE CHOIX DE LA MAISON (JosanWahl).
+
+   Un <select> natif ouvre la liste du SYSTEME, que nulle feuille ne peut
+   dessiner : grand panneau gris, boutons radio d Android, par-dessus
+   l ecran. Ces regles habillent le remplacant. Jetons seulement, hauteur de
+   pouce sur chaque ligne, et la feuille DEFILE au lieu de grandir sans fin
+   (clauses 442 et 462).
+   ============================================================ */
+.jw{position:relative;display:inline-flex;min-width:0;width:100%}
+.jw-knopf{display:flex;align-items:center;gap:var(--sp-2);width:100%;min-height:44px;
+ padding:0 var(--sp-3);border:var(--bd-soft);border-radius:var(--r-s);
+ background:var(--flaeche);color:var(--tx-body);font-family:inherit;font-size:var(--fs-md);
+ font-weight:600;text-align:left;cursor:pointer;
+ transition:border-color var(--tr-fix),background var(--tr-fix)}
+.jw-knopf:hover:not(:disabled){border-color:var(--akzent)}
+.jw-knopf:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.jw-knopf:disabled{opacity:.55;cursor:not-allowed}
+.jw-wert{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jw-leer{color:var(--tx-muted)}
+.jw-pfeil{flex:0 0 auto;color:var(--tx-muted);font-size:var(--fs-sm)}
+.jw-blatt{position:absolute;z-index:70;top:calc(100% + 4px);left:0;right:0;
+ max-height:min(52vh,420px);overflow-y:auto;overscroll-behavior:contain;
+ background:var(--flaeche);border:var(--bd-soft);border-radius:var(--r-s);
+ box-shadow:var(--sh2);padding:4px;scrollbar-width:thin}
+.jw-zeile{display:flex;align-items:center;gap:var(--sp-2);width:100%;min-height:44px;
+ padding:6px var(--sp-2);border:none;border-radius:var(--r-s);background:none;
+ color:var(--tx-body);font-family:inherit;font-size:var(--fs-md);text-align:left;cursor:pointer}
+.jw-zeile-t{flex:1 1 auto;min-width:0;overflow-wrap:break-word}
+.jw-zeile:disabled{opacity:.5;cursor:not-allowed}
+.jw-zeiger:not(:disabled){background:var(--flaeche-tief)}
+.jw-an{font-weight:700}
+.jw-haken{flex:0 0 auto;color:var(--akzent)}
+.jw-leer-text{margin:0;padding:var(--sp-3);color:var(--tx-muted);font-size:var(--fs-sm)}
+/* Au telephone la feuille se pose en bas, pleine largeur : une liste longue
+   ne doit pas depasser l ecran ni se coller sous le doigt. */
+@media(max-width:560px){
+ .jw-blatt{position:fixed;top:auto;bottom:0;left:0;right:0;max-height:70dvh;
+  border-radius:var(--r2) var(--r2) 0 0;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
+}
+/* ---- fin CLAUSE 459 ---- */
+
 /* ---- fin CLAUSE 437 ---- */
 
 /* ---- fin S10 quater JOSAN-ASSISTENT ---- */
