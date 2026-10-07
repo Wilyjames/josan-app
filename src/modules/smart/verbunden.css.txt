@@ -114,8 +114,12 @@
 
 /* Les mots autour du compte de la tete : « 7 von 15 Gruppen gelesen ». Le
    nombre est deja gras (vb-stand-zahl) ; les mots restent discrets, sinon la
-   phrase pese autant que le chiffre qu elle explique. */
-.vb-stand-text { color: var(--muted); font-size: 12px; }
+   phrase pese autant que le chiffre qu elle explique.
+
+   ECRITE ICI TELLE QU ELLE EST DEJA DANS styles.js, avec les jetons de la
+   maison : la feuille vit la-bas, ce fichier en est la source, et deux textes
+   differents pour une meme classe se contrediraient au prochain collage. */
+.vb-stand-text { font-size: var(--t-klein); color: var(--tx-muted); overflow-wrap: break-word; }
 
 @media (max-width: 480px) {
   .vb-dim { display: none; }            /* le jeton cède la place au titre */
