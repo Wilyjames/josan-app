@@ -48,7 +48,7 @@ Deno.serve(async (req) => {
     const isAdmin = prof?.role === "disposition" && meineRollen.some((r) => r === "master" || r === "chefin");
 
     // ============================================================
-    //  07.10.2026 · Wortlaut 378 — « IL DOIT AVOIR LA POSSIBILITÉ D'INVITER
+    //  07.10.2026 · Wortlaut 390 — « IL DOIT AVOIR LA POSSIBILITÉ D'INVITER
     //  LES MITARBEITER... SEULEMENT LES MITARBEITER, PAS LES GÉRANTS DES
     //  PROFILS. »
     //
@@ -168,7 +168,7 @@ Deno.serve(async (req) => {
         // Envoie l'e-mail d'invitation + crée l'utilisateur (sans mot de passe)
         const { data: gesendet, error: invErr } = await admin.auth.admin.inviteUserByEmail(email, redirectTo ? { redirectTo } : undefined);
         // ============================================================
-        //  07.10.2026 · Wortlaut 379 — « ÇA C'EST BLOQUÉ PARCE QUE J'AI
+        //  07.10.2026 · Wortlaut 391 — « ÇA C'EST BLOQUÉ PARCE QUE J'AI
         //  INVITÉ PLUSIEURS MITARBEITER À LA FOIS. »
         //
         //  CE QUI EST REMPLACÉ : `return json({ error: invErr.message }, 400)`.
@@ -226,7 +226,7 @@ Deno.serve(async (req) => {
     // ============================================================
     //  --- RENVOI D'UNE INVITATION RESTÉE SANS RÉPONSE ---
     //
-    //  07.10.2026 · Wortlaut 379. Un compte créé par `invite` et jamais
+    //  07.10.2026 · Wortlaut 391. Un compte créé par `invite` et jamais
     //  confirmé n'avait AUCUN chemin de retour : l'écran montrait
     //  « ⏳ Eingel. » et seulement « Reset » et « Löschen ». Si le courriel
     //  s'était perdu — boîte pleine, spam, limite d'envoi atteinte au milieu

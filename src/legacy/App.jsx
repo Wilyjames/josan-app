@@ -16547,7 +16547,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
   // ---- Gestion des comptes (Master/Chefin) via l'Edge Function "admin-accounts" ----
   const isAdmin=istAdmin(drole);
   // ============================================================
-  //  07.10.2026 · Wortlaut 378 — LE DOSSIER SANS LA CLÉ.
+  //  07.10.2026 · Wortlaut 390 — LE DOSSIER SANS LA CLÉ.
   //  `istAdmin` commandait la colonne « Konto » : la Verwaltung tenait la
   //  fiche entière de l'homme — nom, e-mail, langue, congés, documents,
   //  fonctions — et ne pouvait pas lui ouvrir son accès. Le droit ÉTROIT
@@ -16588,7 +16588,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
         : "Einladung gesendet an "+m.email);
       await loadKonten();}catch(e){toast&&toast(e.message,"warn");}setBusyK("");};
   // ============================================================
-  //  07.10.2026 · Wortlaut 379 — « ÇA C'EST BLOQUÉ PARCE QUE J'AI INVITÉ
+  //  07.10.2026 · Wortlaut 391 — « ÇA C'EST BLOQUÉ PARCE QUE J'AI INVITÉ
   //  PLUSIEURS MITARBEITER À LA FOIS... ÇA DOIT ÊTRE DE NOUVEAU DISPONIBLE...
   //  IL DOIT AVOIR UN BOUTON QUI PERMET D'INVITER TOUT CEUX QUI SONT
   //  INVITABLES EN MÊME TEMPS ÉGALEMENT. »
@@ -17160,7 +17160,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
               {isAdmin&&a&&<button className="linkbtn del" style={{color:C.red}} disabled={busyK===a.email} onClick={()=>deleteAcc(a)}>{tt("Löschen")}</button>}</span>);})()}</td>}
           <td><button className="edp-del" onClick={()=>del(i)}>{tt("×")}</button></td></tr>))}</tbody></table></div>
       <button className="btn-addp" style={{marginTop:10}} onClick={add}>{tt("+ Mitarbeiter")}</button>
-      {/* 07.10.2026 · Wortlaut 379 — « UN BOUTON QUI PERMET D'INVITER TOUT CEUX
+      {/* 07.10.2026 · Wortlaut 391 — « UN BOUTON QUI PERMET D'INVITER TOUT CEUX
           QUI SONT INVITABLES EN MÊME TEMPS ». Il ne propose QUE ce qui reste
           à envoyer : ni les comptes actifs, ni les comptes désactivés, ni
           ceux sans adresse — et rien tant que la liste des comptes n'a pas

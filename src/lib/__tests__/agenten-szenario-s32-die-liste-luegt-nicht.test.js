@@ -171,7 +171,7 @@ describe("S32 ④ l'écran lui-même — la ligne qui mentait, le bouton qui men
     //      disabled={!m.email||busyK===m.id||!!kontenFehler}
     //  Elle portait DEUX faits dans un même `||` : « on ne sait pas » et
     //  « il n'y a pas d'adresse » — exactement les deux que S32 sépare
-    //  partout ailleurs. Le Wortlaut 379 a fait entrer trois états de plus
+    //  partout ailleurs. Le Wortlaut 391 a fait entrer trois états de plus
     //  (einladbar, erneut, gesperrt) et un envoi groupé qui doit DÉCIDER à
     //  partir d'eux : une condition ne décide pas, elle grise.
     //

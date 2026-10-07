@@ -7676,3 +7676,60 @@ Réponses de Wilfrid du 07.10.2026 aux quatre questions posées sur la clause 37
    écriture non commitée dans l'arbre principal, git add par chemin explicite,
    merge-tree avant de poser, le sha annoncé avant la fusion, une seule chaîne
    de déploiement à la fin, tenue par cette fenêtre.]
+
+« il ya un probleme avec ces onglet whassap..dabord il ya repetion dans ces 2 onglet et deplus..lemessage qui doit etre envoyer sur whassap n est pas conplet.dans le module whassap tout les mitarbeiter ne sont pas localiser...c est comme ci il ne recoit pas la liste des mitarbeiter...et dans le module durchfuhrung le message n est ps complet... dans le mssage j avais dit tout ce que je voulais avoir a l interieur..corrige et optimiseles 2 modules..ou fusionne selon ton vorschlag »
+
+[→ (389) LES DEUX ONGLETS WHATSAPP ET BESTÄTIGUNGEN SE RÉPÈTENT, LE MESSAGE EST
+   INCOMPLET, ET TOUS LES MITARBEITER NE SONT PAS LOCALISÉS. Reçu le
+   07.10.2026, avec deux captures : l'onglet WhatsApp (KW 41, « 1/5 gesendet »,
+   cinq noms, un message d'une seule journée annulée) et l'onglet Bestätigungen
+   (« WER HAT NICHT BESTÄTIGT (24) »). Wilfrid nomme « le module durchfuhrung »
+   pour le second message incomplet ; les deux captures montrent WhatsApp et
+   Bestätigungen, et c'est là que la mesure a trouvé le défaut — Durchführung
+   ne porte aucun message. UNE SEULE CAUSE pour les trois symptômes : l'écran
+   d'envoi lisait `e.wirk.zaehlt`, faux tant qu'une Schicht n'est pas
+   confirmée, donc il excluait exactement la population dont il attend la
+   confirmation, et le même filtre amputait le texte de ses jours, de son
+   équipe et de son Sakra. Corrigé par `geplanteSchicht` (n°462, eedbc936,
+   4bfee6da). La répétition est traitée en séparant les deux écrans : l'envoi
+   d'un côté, la réponse et la relance de l'autre, chacun avec un seul
+   fabricant de texte et un seul juge pour ses nombres. La fusion proposée
+   (« ou fusionne selon ton vorschlag ») n'a PAS été faite : les deux vues ont
+   chacune leur hôte, leurs ancres et leurs bancs, et le gain se gagnait en
+   supprimant les gestes en double, pas les écrans.]
+
+« quand u as fini avec whassap tu update les droit du profil verwaltung..il doit avoirla possibilité d inviter les mitarbeiter... seleulement les mitarbeiters..pas les gerants des profils... il doit aussi attribuer les fonctions au mitarbeiter..verifie s il a l ecran necessaire pour cela et s il a la possibilité de le faire.. »
+
+[→ (390) LE PROFIL VERWALTUNG INVITE LES MITARBEITER, ET EUX SEULS — JAMAIS LES
+   GÉRANTS DES PROFILS — ET IL ATTRIBUE LES FONCTIONS. Reçu le 07.10.2026. Le
+   droit est ÉTROIT et vaut aux deux bouts : `darfMitarbeiterEinladen`
+   (roles.js) ouvre `list`, `invite` et `reinvite`, et l'Edge Function
+   `admin-accounts` rejoue la même liste et refuse un `invite` dont le rôle
+   n'est pas « mitarbeiter » ; `setRole`, `setDroles`, `resetPassword`,
+   `setActive` et `delete` restent Master et Chefin, parce que ce sont les
+   gestes qui touchent au pouvoir dans la maison. La surcharge Schreibrechte
+   n'entre pas dans ce droit : elle vit dans le magasin de l'application, que
+   la fonction serveur ne lit pas, et un droit accordé par réglage montrerait
+   le bouton puis récolterait un 403. VÉRIFIÉ pour les fonctions, comme
+   l'ordre le demande : l'écran existait déjà (`FunktionsListe` dans
+   Stammdaten, W7) et la Verwaltung y a le droit d'écriture par le domaine
+   `verwaltung` ; rien n'a été ajouté là. (n°463, dff61f08, 4bfee6da.)]
+
+« ensite tu travaillera egalement sur le einladung des mitarbeiter...ca c est bloquer parceque j ai invité plusieurs mitarbeiter a la fois...ca doit etre de nouveau disponible..il doit avoir un bouton qui permet d inviter tout ceux qui sont invitable en meme temps egalemnt... »
+
+[→ (391) L'INVITATION EST BLOQUÉE APRÈS UN ENVOI GROUPÉ : ELLE DOIT REDEVENIR
+   DISPONIBLE, ET UN BOUTON DOIT INVITER D'UN COUP TOUS CEUX QUI SONT
+   INVITABLES. Reçu le 07.10.2026. CE QUI S'ÉTAIT PASSÉ, et rien n'était cassé :
+   inviter plusieurs personnes de suite atteint la limite d'envoi d'Auth ;
+   l'échec revenait en 400 avec une phrase anglaise, pendant que le compte
+   pouvait déjà exister — la ligne passait à « ⏳ Eingel. », le bouton
+   « Einladen » disparaissait, et il ne restait que « Reset » et « Löschen ».
+   Pour renvoyer un courriel perdu, il fallait DÉTRUIRE l'accès et le recréer.
+   Il n'y avait plus aucun chemin de retour. Trois réponses : une action
+   `reinvite` (la personne reçoit un lien pour poser son mot de passe, et
+   l'écran le DIT, parce que ce n'est pas une nouvelle invitation) ; un envoi
+   groupé qui part un par un, s'arrête NET au premier `versand_limit` et NOMME
+   qui reste — les invitations déjà remises sont en route, et le même bouton
+   reprend les autres plus tard ; et le statut HTTP enfin préservé, avec un
+   motif en un mot (`versand_limit`, `konto_besteht`), pour que l'écran puisse
+   conseiller d'attendre au lieu de dire « réessaie ». (n°463, 4bfee6da.)]
