@@ -33,7 +33,7 @@
 import { readFileSync, writeFileSync, mkdirSync, existsSync } from "node:fs";
 import { dirname, resolve } from "node:path";
 import * as XLSX from "xlsx";
-import { dispoLesen } from "../../src/lib/dispoImport.js";
+import { dispoLesen, dispoMengeTeilen } from "../../src/lib/dispoImport.js";
 
 const CLASSEUR_PAR_DEFAUT =
   "C:\\Users\\wilfr\\Downloads\\Einsatzplanung Dispo 2026 (3).xlsx";
@@ -136,7 +136,10 @@ function zaehlen(woche) {
         else offenePosten += 1;
       }
     }
-    material += ((b && b.mat) || []).filter((m) => String(m || "").trim()).length;
+    //  Un matériel est un OBJET, pas une chaîne : `String(m).trim()` rendait
+    //  « [object Object] », non vide, donc TOUJOURS vrai. Le compte tombait
+    //  juste par accident et aurait compté une entrée vide comme du matériel.
+    material += ((b && b.mat) || []).filter((m) => String((m && m.name) || "").trim()).length;
   }
   return {
     kaesten: blocks.length,
@@ -232,22 +235,62 @@ function pruefeUhrzeiten(lese, perte) {
   return { stand: "behoben", geprueft: "aucune Uhrzeit en fraction de jour, et Offenbach porte une heure", offenbach: gelesen };
 }
 
+//  LA FORME SE LIT CHEZ SON PRODUCTEUR, ET J'AI PAYÉ DEUX FOIS POUR L'APPRENDRE.
+//
+//  07.10.2026, trouvé par la fenêtre Wochenplan en JOUANT cette recette contre
+//  sa branche : je lisais un matériel comme `String(m.text || m)`. Or
+//  `dispoLesen` rend dans `b.mat` un OBJET
+//  `{ tag, name, menge, einheit, status, standort }`, et `String(objet)` donne
+//  « [object Object] », qui ne contiendra jamais « FA 55 M ». La recette
+//  annonçait donc une perte de matériel sur un lecteur qui le lisait
+//  parfaitement — le même défaut que `woche.blocks` contre `week.blocks`, et
+//  encore un refus au motif faux.
+//
+//  La réparation ne consiste pas à recomposer la chaîne moi-même : ce serait
+//  une troisième supposition sur la forme. Le lecteur EXPORTE son propre
+//  découpeur, `dispoMengeTeilen` (« 130m ATWS » → `{ menge: "130",
+//  einheit: "m", name: "ATWS" }`). Les deux côtés passent donc par LUI, et la
+//  comparaison porte sur le triplet nom, quantité, unité. Si le classeur change
+//  d'écriture demain, les deux côtés changeront ensemble.
+const matNorm = (s) => String(s || "").replace(/\s+/g, "").toLowerCase();
+const matDrilling = (x) => `${matNorm(x && x.name)}|${matNorm(x && x.menge)}|${matNorm(x && x.einheit)}`;
+
 function pruefeMaterial(lese, perte) {
-  const alleMat = alleBlocks(lese).flatMap(({ b }) => ((b && b.mat) || []).map((m) => String((m && m.text) || m || "")));
-  const roh = alleBlocks(lese).flatMap(({ b }) => ((b && b.pers) || []).map((p) => String((p && p.funktion) || "")));
-  const fehlen = perte.material.filter((m) => {
-    const n = m.replace(/\s+/g, "").toLowerCase();
-    return !alleMat.some((x) => x.replace(/\s+/g, "").toLowerCase().includes(n));
-  });
-  if (fehlen.length) {
-    //  La cause se distingue : non lu du tout, ou lu AILLEURS (comme un poste).
-    const ailleurs = fehlen.filter((m) => {
-      const n = m.replace(/\s+/g, "").toLowerCase();
-      return roh.some((x) => x.replace(/\s+/g, "").toLowerCase().includes(n));
-    });
-    return { stand: "offen", grund: "du matériel ne devient pas du matériel", fehlen, alsPostenGelesen: ailleurs };
+  const gelesen = alleBlocks(lese).flatMap(({ b }) => ((b && b.mat) || []).map((m) => ({
+    drilling: matDrilling(m), name: (m && m.name) || "", menge: (m && m.menge) || "",
+    einheit: (m && m.einheit) || "", baustelle: titelVon(b),
+  })));
+  //  Le même découpeur sur la cible : c'est la seule façon d'être sûr de
+  //  comparer deux choses de même nature.
+  const gesucht = perte.material.map((m) => ({ mot: m, ...dispoMengeTeilen(m) }));
+
+  const fehlen = [], gefunden = [];
+  for (const g of gesucht) {
+    const d = matDrilling(g);
+    const treffer = gelesen.filter((x) => x.drilling === d);
+    if (treffer.length) gefunden.push({ mot: g.mot, drilling: d, baustellen: [...new Set(treffer.map((t) => t.baustelle))] });
+    else fehlen.push({ mot: g.mot, drilling: d, gesucht: { name: g.name, menge: g.menge, einheit: g.einheit } });
   }
-  return { stand: "behoben", gefunden: perte.material };
+
+  if (fehlen.length) {
+    //  LA CAUSE SE DISTINGUE : lu AILLEURS (comme un poste de personnel) n'est
+    //  pas la même panne que pas lu du tout, et ne se corrige pas au même
+    //  endroit.
+    const alsPosten = alleBlocks(lese).flatMap(({ b }) => allePerDay(b).map((x) => matNorm((x && x.funktion) || "")));
+    for (const f of fehlen) {
+      const n = matNorm(f.mot);
+      f.cause = alsPosten.some((p) => p.includes(n)) ? "lu comme un poste de personnel" : "pas lu du tout";
+    }
+    return {
+      stand: "offen",
+      grund: "du matériel ne devient pas du matériel",
+      fehlen, gefunden,
+      //  Ce que la recette a VU est dans le rapport : sans cela, un désaccord
+      //  sur la forme se rejoue en aveugle.
+      gelesenCount: gelesen.length,
+    };
+  }
+  return { stand: "behoben", gefunden, gelesenCount: gelesen.length };
 }
 
 function pruefeNummernfelder(lese, perte) {
