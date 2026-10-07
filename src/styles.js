@@ -18862,4 +18862,64 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 }
 /* ---- fin WORTLAUT 444 ---- */
 
+/* ============================================================
+   CLAUSES 416 ET 419 . 07.10.2026 - LE KRAFTSTOFF DE LA SEMAINE.
+   « le repere general c est l estimation de la consommation pour le woche
+   qui s update en temps reels ». La table par semaine du Leitstand, la ligne
+   du Mitarbeiter, la Schicht du jour proposee et la liste fermee des motifs.
+   Filets fins, chiffres alignes, le depassement dit par un lisere et un mot,
+   jamais par un pave. Jetons seulement.
+   ============================================================ */
+.kfv-wahl{display:flex;align-items:center;gap:var(--sp-2);margin:var(--sp-3) 0}
+.kfv-woche{flex:1 1 auto;min-width:0;max-width:340px}
+.kfv-rahmen{overflow-x:auto;overscroll-behavior-x:contain;border:1px solid var(--linie-weich);border-radius:var(--r-s);margin-top:var(--sp-2)}
+.kfv-tab{width:100%;border-collapse:collapse;font-size:var(--t-klein)}
+.kfv-tab th,.kfv-tab td{padding:var(--sp-2) var(--sp-3);border-bottom:1px solid var(--linie-weich);text-align:right;vertical-align:top;white-space:nowrap}
+.kfv-tab thead th{font-size:var(--t-mikro);font-weight:var(--fw-text);letter-spacing:.08em;text-transform:uppercase;color:var(--tx-muted);border-bottom:1px solid var(--linie)}
+.kfv-tab th[scope=row],.kfv-tab thead th:first-child{text-align:left;white-space:normal;min-width:160px}
+.kfv-tab tbody tr:last-child th,.kfv-tab tbody tr:last-child td{border-bottom:0}
+.kfv-tab .kfv-tag{color:var(--tx-muted)}
+.kfv-tab .kfv-aus{color:var(--tx-muted)}
+.kfv-tab tr.kfv-ueber th[scope=row]{box-shadow:inset 2px 0 0 var(--st-warn)}
+.kfv-name{display:block;font-weight:var(--fw-stark);color:var(--tinte)}
+.kfv-quelle{display:block;font-size:var(--t-mikro);color:var(--tx-muted)}
+.kfv-quelle.kfv-flotte{font-style:italic}
+.kfv-schaetz{display:inline-flex;flex-direction:column;align-items:flex-end;gap:2px}
+.kfv-klein{font-size:var(--t-mikro);color:var(--tx-muted)}
+.kfv-offen{display:block;font-size:var(--t-mikro);color:var(--st-warn)}
+.kfv-leer{font-size:var(--t-klein);color:var(--tx-muted)}
+.kfv-neg{color:var(--st-gefahr)}
+.kfv-warn{display:block;font-size:var(--t-mikro);font-weight:var(--fw-text);color:var(--st-warn)}
+.kfv-alarm{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);margin:0 0 var(--sp-3);padding:var(--sp-2) var(--sp-3);
+ border:1px solid var(--linie-weich);border-left:2px solid var(--st-warn);border-radius:var(--r-s);background:var(--st-warn-fl);
+ font-size:var(--t-klein);color:var(--tinte)}
+.kfv-schwelle{margin-top:var(--sp-4);padding-top:var(--sp-3);border-top:1px solid var(--linie-weich)}
+.kfv-schwelle-zeile{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+.kfv-schwelle-feld{width:96px;flex:0 0 auto}
+.kfv-mein-zahlen{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:var(--sp-3)}
+.kfv-mein-z{display:flex;flex-direction:column;gap:2px;padding:var(--sp-2) var(--sp-3);border:1px solid var(--linie-weich);border-radius:var(--r-s);background:var(--flaeche)}
+.kfv-mein-z>span:first-child{font-size:var(--t-mikro);letter-spacing:.08em;text-transform:uppercase;color:var(--tx-muted)}
+.kfv-mein-z .kfv-schaetz{align-items:flex-start}
+.kfs-motive{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);margin-top:var(--sp-3)}
+.kfs-motive-t{flex:1 0 100%;font-size:var(--t-mikro);letter-spacing:.08em;text-transform:uppercase;color:var(--tx-muted)}
+.kfs-motiv{min-height:var(--tap);padding:0 var(--sp-3);border:1px solid var(--linie);border-radius:var(--r-s);background:var(--flaeche);color:var(--tinte);
+ font-size:var(--t-klein);font-weight:var(--fw-text);cursor:pointer}
+.kfs-motiv:hover{border-color:var(--linie-stark);background:var(--flaeche-tief)}
+.kfs-motiv:focus-visible{outline:none;border-color:var(--akzent);box-shadow:var(--ring)}
+.kfs-motiv.on{border-color:var(--akzent);background:var(--akzent-weich);color:var(--akzent-tx)}
+.kfs-heute{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);margin-bottom:var(--sp-3);padding:var(--sp-2) var(--sp-3);
+ border:1px solid var(--linie-weich);border-left:2px solid var(--akzent);border-radius:var(--r-s);background:var(--flaeche)}
+.kfs-heute-t{font-size:var(--t-mikro);letter-spacing:.08em;text-transform:uppercase;color:var(--tx-muted)}
+.kfs-heute-s{flex:1 1 auto;min-width:0;font-size:var(--t-klein);color:var(--tinte)}
+[data-theme=dark] .kfv-mein-z,[data-theme=dark] .kfs-motiv,[data-theme=dark] .kfs-heute{background:var(--flaeche);color:var(--tinte)}
+[data-theme=dark] .kfs-motiv.on{background:var(--akzent-weich);color:var(--akzent-tx)}
+@media screen and (min-width:621px){
+ .kfs-motiv{min-height:32px}
+}
+/* Rouge trouve en passant (design.klassen-existieren, deja rouge sur
+   c9005ce86) : la ligne « Josan fragen » de la loupe (GlobalSearch.jsx, lot N3)
+   portait une classe sans feuille. Le texte se coupe dans sa ligne. */
+.suche-josan-text{min-width:0;overflow-wrap:break-word}
+/* ---- fin CLAUSES 416 ET 419 ---- */
+
 `;

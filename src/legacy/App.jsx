@@ -14003,6 +14003,8 @@ function KraftstoffFuelView(props){
          jusqu'au Leitstand : sans elle, le droit retiré au tableau des droits
          ne mordait ni sur l'écran ni sur la porte qui libère l'argent. */
       schreibRechte={(props.data.stammdaten||{}).schreibrechte||null}
+      /* Clauses 416 et 419 : les domiciles des Mitarbeiter, depart du trajet estime. */
+      mitarbeiter={(props.data.stammdaten||{}).mitarbeiter||[]}
       kaesten={kaesten} zuordnung={tbZuordnungQ.data||{}} onZuordnen={tbZuordnen} onAufheben={tbAufheben}/>}
     {seg==="v1"&&<KraftstoffView {...props} anfragen={lt.anfragen} onBeleg={()=>setSeg("leitstand")}/>}
   </div>);
