@@ -274,7 +274,7 @@ Registre : L'APPLICATION A UN SYSTÈME DE NAVIGATION TRÈS MODERNE, PROFESSIONNE
 
 Registre : LE LN-MANAGEMENT PEUT OUVRIR L'AKTE LUI-MÊME, ET UN GUIDE LUI DIT LES PAS. Reçu le 07.10.2026 vers 20h30. Mesuré d'abord sur les semaines réelles (sauvegarde de production de 16h53) : sur 62 Baustellen offertes à la LNW-Vorbereitung, 49 répondaient « keine Akte » et renvoyaient à la Checkliste, un écran que ce profil n'a pas. Deux causes : 44 cases vides du plan (ni nom, ni A-Nummer, ni personne) …
 
-État : Posé sur le socle (cc873960), vu au navigateur : liste sans cases vides, vraie cause, « Akte anlegen » sur place, guide en quatre pas. À déployer.
+État : En ligne depuis 21 h 41 (troisième bascule) : liste sans cases vides, vraie cause, « Akte anlegen » sur place, guide en quatre pas.
 
 ## Clause 409
 
@@ -290,7 +290,7 @@ Registre : LA VERWALTUNG INVITE LES MITARBEITER, ET LE SERVEUR L'ACCEPTE. Reçu 
 
 Registre : LA LEISTUNGSNACHWEIS-VORBEREITUNG PREND LE DERNIER ÉTAT MODIFIÉ, D'OÙ QU'IL VIENNE ; TOUT SE RECALCULE À CHAQUE MODIFICATION ; HELFER ET ARBEITER N'ENTRENT JAMAIS DANS LE LEISTUNGSNACHWEIS. ① Le dernier état modifié prime, qu'il vienne du Leistungsnachweis-Manager ou d'un changement du Wochenplan : la Vorbereitung lit l'état le plus récent des deux, daté, et le dit (quelle source, quand). ② Une mo…
 
-État : ④ fait et poussé : Arbeiter et Helfer (codes 200, 225) n'entrent jamais dans le Leistungsnachweis. ① à ③ en conception : dater les changements du plan et les corrections pour que « le dernier » se mesure.
+État : ④ en ligne depuis 21 h 41 : Arbeiter et Helfer (codes 200, 225) n'entrent jamais dans le Leistungsnachweis. ① à ③ en conception : dater les changements du plan et les corrections pour que « le dernier » se mesure.
 
 ## Clause 411
 
@@ -316,7 +316,7 @@ Registre : LE WOCHENPLAN EST TROP GROSSIER ET TROP LAID SUR L'ÉCRAN DE TRAVAIL 
 
 Registre : DANS LE DÉTAIL D'UNE SCHICHT, UN MATÉRIEL PEUT PORTER PLUSIEURS STATUTS (AUFBAU, VORHALTUNG, ABBAU, AUFBAU UND ABBAU…), ET ILS RESSORTENT DANS LA LEISTUNGSNACHWEIS-VORBEREITUNG. Le statut du matériel d'un jour (clause 237 : Aufbau le premier jour, Vorhaltung entre, Abbau le dernier, « Aufbau und Abbau » pour un montage et démontage quotidien) se choisit dans le détail de la Schicht, PAR matériel e…
 
-État : Fait et poussé : puces qui se posent et se retirent dans le détail de la Schicht, chaîne « Aufbau · Vorhaltung » reprise dans la remarque de la Vorbereitung. À déployer.
+État : En ligne depuis 21 h 41 : puces qui se posent et se retirent dans le détail de la Schicht, chaîne « Aufbau · Vorhaltung » reprise dans la remarque de la Vorbereitung ; « Nutzung » proposé comme statut de la maison (419).
 
 ## Mots de Wilfrid donnés à d'autres fenêtres le 07.10, pas encore au registre
 
