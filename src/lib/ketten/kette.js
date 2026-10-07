@@ -126,6 +126,14 @@ export const SAMMEL_JA_ERLAUBT = false;
  *  un libellé recopié diverge au premier remaniement. */
 export const KETTE_START_LABEL = "Ersatz bestätigen und Kette starten";
 
+/** 07.10.2026 · SMART v2, lot J partie 2 (clause 385) — LA PORTE QUI MANQUE.
+ *  Quand aucune porte de la maison ne fait le geste d'une étape, l'étape le
+ *  DIT par ce mot dans son `zielTor`, au lieu d'en nommer une qui n'existe
+ *  pas : la tâche est posée chez son responsable, et la chaîne avoue qu'il
+ *  devra faire le geste hors de l'app. */
+export const OHNE_TUER = "ohne Tür";
+export const istOhneTuer = (schritt) => !!schritt && schritt.zielTor === OHNE_TUER;
+
 // ------------------------------------------------------------
 //  LA DÉFINITION D'UNE ÉTAPE.
 // ------------------------------------------------------------
