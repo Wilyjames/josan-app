@@ -61,7 +61,7 @@ const APP = fs.readFileSync(path.resolve(SRC, "legacy", "App.jsx"), "utf8");
 // Le corps de `delB`, borné par son voisin immédiat `setTitle` — on ne
 // mesure jamais l'ordre d'un geste sur le fichier entier.
 const delBQuelle = (() => {
-  const a = APP.indexOf("const delB=async(bi)=>{");
+  const a = APP.indexOf("const delB=async(bi,{nurZeile=false}={})=>{");
   const b = APP.indexOf("const setTitle=(bi,val)=>{", a);
   expect(a, "delB doit exister dans App.jsx").toBeGreaterThan(0);
   expect(b, "setTitle doit suivre delB").toBeGreaterThan(a);
@@ -120,12 +120,17 @@ describe("S77 · la cascade qui travaille doit se voir et ne repartir qu'une foi
   //  relancer, et il ne se tait pas : il porte « wird gelöscht … ».
   // ------------------------------------------------------------
   it("④ le bouton « × » du Kasten se désarme et s'explique pendant sa cascade", () => {
-    const knopf = APP.match(/<button className="k2-mini danger"[\s\S]{0,320}?<\/button>/);
-    expect(knopf, "le bouton de suppression du Kasten doit exister").toBeTruthy();
-    const txt = knopf[0];
-    expect(txt).toContain("disabled={loeschtBi===bi}");
-    expect(txt).toContain("tt(\"wird gelöscht …\")");
-    expect(txt).toContain("onClick={()=>delB(bi)}");
+    // Wortlaut 435 : deux boutons, deux portees (la ligne de cette semaine,
+    // la Baustelle partout). Chacun se desarme et s'explique.
+    const knoepfe = APP.match(/<button className="k2-mini danger"[\s\S]{0,360}?<\/button>/g) || [];
+    const zeile = knoepfe.find((k) => k.includes("onClick={()=>delB(bi,{nurZeile:true})}"));
+    const ganz = knoepfe.find((k) => k.includes("onClick={()=>delB(bi)}"));
+    expect(zeile, "le bouton « Zeile » du Kasten doit exister").toBeTruthy();
+    expect(ganz, "le bouton « × » du Kasten doit exister").toBeTruthy();
+    for (const txt of [zeile, ganz]) {
+      expect(txt).toContain("disabled={loeschtBi===bi}");
+      expect(txt).toContain("tt(\"wird gelöscht …\")");
+    }
     // L'état visible est bien un état de rendu — le verrou seul ne
     // repeindrait rien.
     expect(APP).toContain("const[loeschtBi,setLoeschtBi]=useState(null);");

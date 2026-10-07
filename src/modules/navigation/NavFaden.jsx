@@ -7,14 +7,15 @@
 //  l'endroit où l'on est (`aria-current="page"`) et ne se clique pas ; les
 //  autres rendent leur niveau par `onTeil`. Au téléphone, la feuille de
 //  style replie la liste sur le seul parent, derrière « ‹ ». Au bout de la
-//  ligne, « Link kopieren » (lot N1) donne l'adresse de l'endroit.
+//  ligne, l'étoile (lot N4) retient l'endroit dans les favoris de l'appareil,
+//  et « Link kopieren » (lot N1) donne son adresse.
 // ============================================================
 import { tt } from "../../i18n.js";
 import { fadenEltern } from "../../lib/navigation/faden.js";
 
 const wort = (t) => (t.art === "gruppe" || t.art === "schirm" ? tt(t.text) : t.text);
 
-export default function NavFaden({ teile, onTeil, onLink }) {
+export default function NavFaden({ teile, onTeil, onLink, favorit = false, onFavorit = null }) {
   if (!Array.isArray(teile) || teile.length < 2) return null;
   const eltern = fadenEltern(teile);
   return (
@@ -36,6 +37,13 @@ export default function NavFaden({ teile, onTeil, onLink }) {
           </li>
         ))}
       </ol>
+      {onFavorit && (
+        <button type="button" className={"nav-faden-stern" + (favorit ? " an" : "")} data-anker="nav.favorit"
+          aria-pressed={favorit} title={favorit ? tt("Aus den Favoriten entfernen") : tt("Zu den Favoriten")}
+          aria-label={favorit ? tt("Aus den Favoriten entfernen") : tt("Zu den Favoriten")} onClick={onFavorit}>
+          <span aria-hidden="true">{favorit ? "★" : "☆"}</span>
+        </button>
+      )}
       {onLink && (
         <button type="button" className="nav-faden-link" data-anker="nav.link-kopieren"
           title={tt("Link kopieren")} aria-label={tt("Link kopieren")} onClick={onLink}>

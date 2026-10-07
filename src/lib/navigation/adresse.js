@@ -176,3 +176,21 @@ export function akteObjekt(weeks, baustelleKey) {
   const kw = w ? kwSegment(w.monday) : "";
   return kw ? { art: "akte", kw, bi: Number(m[2]) } : null;
 }
+
+// ============================================================
+//  LOT N6 — L'ADRESSE DU MITARBEITER. Ses sept onglets ne bougent pas
+//  (n°60) ; chacun reçoit une adresse `/ma/<onglet>`, pour que le geste
+//  retour du téléphone, le premier écran du Mitarbeiter, revienne à
+//  l'onglet d'avant au lieu de fermer l'app.
+// ============================================================
+export const MA_ADRESS_TABS = Object.freeze(["heute", "plan", "stunden", "chat", "material", "antr", "profil"]);
+
+export function maAdresseBauen(tab) {
+  return MA_ADRESS_TABS.includes(tab) ? `/ma/${tab}` : "/ma";
+}
+
+/** L'onglet d'une adresse `/ma/<onglet>`, ou null. */
+export function maAdresseLesen(pfad) {
+  const m = /^\/ma\/([a-z]+)\/?$/.exec(String(pfad || "").split(/[?#]/)[0]);
+  return m && MA_ADRESS_TABS.includes(m[1]) ? m[1] : null;
+}
