@@ -43,7 +43,15 @@ export const HERKUNFT_ART = Object.freeze({
   LAGE_HORIZONT: "lage-horizont",
   JOSAN_KNOPF: "josan-knopf",
   OPTIMIERBAR: "optimierbar",
-  UNTERKUNFT_FAELLE: "unterkunft-faelle",
+  //  07.10.2026 — ELLE S'APPELAIT « unterkunft-faelle », ET CE NOM INVITAIT LA
+  //  FAUTE. La fenêtre du Wochenplan a refusé de l'accrocher à son bandeau
+  //  « Unterkunft-Fälle », et elle avait raison : ce bandeau-là compte des
+  //  personnes sans lit (`fallEinordnen`), pas les cas de la Prüfung. Y poser
+  //  `uebergangenGrund` aurait donné une explication qui DÉMENT son chiffre,
+  //  exactement ce que ce fichier interdit. Le nom dit donc maintenant son
+  //  seul hôte honnête : le compte rendu du tour de la Prüfung
+  //  (`laufFassen`), rendu à l'écran de l'Unterkunft-Entscheidung.
+  UNTERKUNFT_PRUEFUNG: "unterkunft-pruefung",
   PLAN_IST: "plan-ist",
 });
 
@@ -54,7 +62,7 @@ export const HERKUNFT_REGEL = Object.freeze({
   [HERKUNFT_ART.LAGE_HORIZONT]: "Die Aufgaben der Warteschlange, nach ihrem Tag oder ihrer Frist geordnet.",
   [HERKUNFT_ART.JOSAN_KNOPF]: "Alle Aufgaben der Warteschlange für dieses Profil, und davon die dringenden.",
   [HERKUNFT_ART.OPTIMIERBAR]: "Schichten, deren Kosten vollständig genug für einen Vergleich sind.",
-  [HERKUNFT_ART.UNTERKUNFT_FAELLE]: "Die Fälle der automatischen Prüfung, nach dem Grund geordnet, der sie aufhält.",
+  [HERKUNFT_ART.UNTERKUNFT_PRUEFUNG]: "Die Fälle der automatischen Prüfung, nach dem Grund geordnet, der sie aufhält.",
   [HERKUNFT_ART.PLAN_IST]: "Der Abstand zwischen geplanter und gemessener Zahl, wenn beide gelesen sind.",
 });
 
@@ -184,22 +192,39 @@ function vonOptimierbar(d) {
   });
 }
 
-/** Le bandeau « Unterkunft-Fälle » : les cas de la prüfung, par cause. Les
- *  libellés sont ceux de `UEBERGANGEN_TEXT`, pas des copies. */
-function vonUnterkunftFaelle(d) {
-  const faelle = d && Array.isArray(d.faelle) ? d.faelle : null;
-  if (faelle === null && !(d && d.gruende)) return null;
+/**
+ *  LE TOUR DE LA PRÜFUNG DE L'UNTERKUNFT, et lui seul.
+ *
+ *  On lui passe `{ lauf }`, le compte rendu que `laufFassen` a déjà fait : ses
+ *  cas comptés, ses prémisses lues ou non, et son `bericht`, où chaque cause
+ *  porte DÉJÀ son libellé (`UEBERGANGEN_TEXT`) et son compte. On ne recompte
+ *  rien et on ne retraduit rien : la cause affichée ici est celle que l'écran
+ *  affiche à la ligne voisine, au caractère près.
+ *
+ *  `gruende` reste accepté pour un appelant qui n'aurait que des comptes bruts
+ *  par clé de cause ; dans ce cas, et dans ce cas seulement, les libellés sont
+ *  pris dans `UEBERGANGEN_TEXT`.
+ */
+function vonUnterkunftPruefung(d) {
+  const lauf = d && d.lauf && typeof d.lauf === "object" ? d.lauf : null;
   const gruende = d && d.gruende && typeof d.gruende === "object" ? d.gruende : null;
-  const quellen = [quelle("Automatische Prüfung der Unterkunft", faelle !== null || !!gruende,
-    { zahl: faelle ? faelle.length : null })];
-  const zeilen = gruende
-    ? Object.keys(gruende).map((g) => schritt(UEBERGANGEN_TEXT[g] || g, gruende[g]))
-    : [];
-  return fertig(HERKUNFT_ART.UNTERKUNFT_FAELLE, {
-    wert: faelle ? faelle.length : null, einheit: "Fälle",
-    quellen,
-    rechnung: [schritt("Geprüfte Fälle", faelle ? faelle.length : null), ...zeilen],
-    grund: faelle === null && !gruende ? HERKUNFT_GRUND.NICHT_GELESEN : null,
+  if (!lauf && !gruende) return null;
+
+  const gelesen = lauf ? !!lauf.gelesen : true;
+  const faelle = lauf && Number.isFinite(lauf.faelle) ? lauf.faelle : null;
+  const zeilen = lauf
+    ? (Array.isArray(lauf.bericht) ? lauf.bericht : []).map((b) => schritt(txt(b.text) || txt(b.grund), b.anzahl))
+    : Object.keys(gruende).map((g) => schritt(UEBERGANGEN_TEXT[g] || g, gruende[g]));
+
+  return fertig(HERKUNFT_ART.UNTERKUNFT_PRUEFUNG, {
+    wert: gelesen ? faelle : null, einheit: "Fälle",
+    quellen: [quelle("Automatische Prüfung der Unterkunft", gelesen, { zahl: faelle, zeit: lauf ? lauf.am : null })],
+    rechnung: [schritt("Geprüfte Fälle", faelle), ...zeilen],
+    //  Les prémisses manquantes sont le vrai motif quand le tour n'a rien pu
+    //  juger : elles sont nommées par la Prüfung, on les reprend telles quelles.
+    grund: gelesen ? null
+      : (lauf && Array.isArray(lauf.fehlt) && lauf.fehlt.length
+        ? lauf.fehlt.join(", ") : HERKUNFT_GRUND.NICHT_GELESEN),
   });
 }
 
@@ -248,7 +273,7 @@ export function herkunftVon(art, daten = {}) {
     case HERKUNFT_ART.LAGE_HORIZONT: return vonLageHorizont(daten);
     case HERKUNFT_ART.JOSAN_KNOPF: return vonJosanKnopf(daten);
     case HERKUNFT_ART.OPTIMIERBAR: return vonOptimierbar(daten);
-    case HERKUNFT_ART.UNTERKUNFT_FAELLE: return vonUnterkunftFaelle(daten);
+    case HERKUNFT_ART.UNTERKUNFT_PRUEFUNG: return vonUnterkunftPruefung(daten);
     case HERKUNFT_ART.PLAN_IST: return vonPlanIst(daten);
     default: return null;
   }

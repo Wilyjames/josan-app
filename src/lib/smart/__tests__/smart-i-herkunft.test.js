@@ -91,14 +91,38 @@ describe("UNITÉ · ③ les bandeaux du Planungsassistent", () => {
     expect(h.rechnung[3].zahl).toBe(2);
   });
 
-  it("« Unterkunft-Fälle » reprend les libellés de la prüfung, pas des copies", () => {
-    const h = herkunftVon(HERKUNFT_ART.UNTERKUNFT_FAELLE, {
-      faelle: [{}, {}, {}],
-      gruende: { nicht_beurteilbar: 2, wohnort_unbekannt: 1 },
+  //  LE SEUL HÔTE HONNÊTE EST LE TOUR DE LA PRÜFUNG. Le bandeau du Wochenplan
+  //  qui s'appelle « Unterkunft-Fälle » compte autre chose (des personnes sans
+  //  lit) : une explication posée là démentirait son chiffre. La nature porte
+  //  donc le nom de son hôte, et elle lit le compte rendu de `laufFassen`.
+  it("« Unterkunft-Prüfung » lit le compte rendu du tour, sans rien retraduire", () => {
+    const h = herkunftVon(HERKUNFT_ART.UNTERKUNFT_PRUEFUNG, {
+      lauf: {
+        am: "2026-10-07T08:00:00.000Z", gelesen: true, fehlt: [], faelle: 26,
+        bericht: [
+          { grund: "nicht_beurteilbar", text: UEBERGANGEN_TEXT.nicht_beurteilbar, anzahl: 2, namen: [] },
+          { grund: "wohnort_unbekannt", text: UEBERGANGEN_TEXT.wohnort_unbekannt, anzahl: 1, namen: [] },
+        ],
+      },
     });
-    expect(h.wert).toBe(3);
+    expect(h.wert).toBe(26);
+    expect(h.quellen[0].zeit).toBe("2026-10-07T08:00:00.000Z");
     expect(h.rechnung.some((r) => r.text === UEBERGANGEN_TEXT.nicht_beurteilbar && r.zahl === 2)).toBe(true);
     expect(h.rechnung.some((r) => r.text === UEBERGANGEN_TEXT.wohnort_unbekannt)).toBe(true);
+  });
+
+  it("un tour sans prémisses ne rend aucun chiffre, et nomme ce qui lui manque", () => {
+    const h = herkunftVon(HERKUNFT_ART.UNTERKUNFT_PRUEFUNG, {
+      lauf: { am: "2026-10-07T08:00:00.000Z", gelesen: false, fehlt: ["Wohnorte", "Baustellen-Adressen"], faelle: 0, bericht: [] },
+    });
+    expect(h.wert).toBeNull();
+    expect(h.stand).toBe(HERKUNFT_STAND.NICHT_GEMESSEN);
+    expect(h.grund).toBe("Wohnorte, Baustellen-Adressen");
+  });
+
+  it("des comptes bruts par cause restent lisibles, avec les libellés de la maison", () => {
+    const h = herkunftVon(HERKUNFT_ART.UNTERKUNFT_PRUEFUNG, { gruende: { kein_objekt: 4 } });
+    expect(h.rechnung.some((r) => r.text === UEBERGANGEN_TEXT.kein_objekt && r.zahl === 4)).toBe(true);
   });
 
   it("« Plan / Ist » : deux sources, et l'écart n'existe que si les deux sont lues", () => {
