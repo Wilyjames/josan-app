@@ -17982,5 +17982,16 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
  .nav-faden-stern{min-height:var(--tap);min-width:var(--tap)}
 }
 /* ---- fin LES FAVORIS ET LES RECENTS ---- */
+/* ---- LA FEUILLE DES RACCOURCIS (clause 407, lot N5 ; clause 417, 7A) ---- */
+.tasten-blatt{max-width:460px;width:94vw}
+.tasten-liste{margin:var(--sp-3) 0 0;display:flex;flex-direction:column;gap:var(--sp-2)}
+.tasten-zeile{display:flex;align-items:center;gap:var(--sp-3);min-width:0}
+.tasten-zeile dt{flex:0 0 112px;display:flex;gap:4px;margin:0}
+.tasten-zeile dd{flex:1 1 auto;min-width:0;margin:0;font-size:var(--t-klein);color:var(--tinte);overflow-wrap:break-word}
+.tasten-zeile kbd{display:inline-flex;align-items:center;justify-content:center;min-width:26px;height:26px;padding:0 6px;
+ border:1px solid var(--linie);border-bottom-width:2px;border-radius:var(--r-s);background:var(--flaeche-tief);
+ font-family:inherit;font-size:var(--t-mikro);font-weight:var(--fw-stark);color:var(--tinte)}
+.tasten-hinweis{margin:var(--sp-3) 0 0;font-size:var(--t-mikro);color:var(--tx-muted)}
+/* ---- fin LA FEUILLE DES RACCOURCIS ---- */
 
 `;

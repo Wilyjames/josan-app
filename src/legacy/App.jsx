@@ -237,6 +237,9 @@ import { ortAbonnieren, ortMelden, ortStand } from "../lib/navigation/ort.js";
 import { fadenBauen, kwText } from "../lib/navigation/faden.js";
 import NavFaden from "../modules/navigation/NavFaden.jsx";
 // Clause 407, lot N4 : les récents et les favoris, sur l'appareil.
+// Clause 407, lot N5 : le jeu court de raccourcis et sa feuille.
+import { tasteDeuten } from "../lib/navigation/tasten.js";
+import Tastenblatt from "../modules/navigation/Tastenblatt.jsx";
 import { merkLesen, merkSchreiben, zuletztMerken, favoritUmschalten, favoritHoch, istFavorit } from "../lib/navigation/merkliste.js";
 import { phaseCOeffnen, phaseCSchliessen, phaseCStand } from "../lib/phasec.js";
 import DossierSchirm from "../modules/smart/components/DossierSchirm.jsx";
@@ -4618,6 +4621,29 @@ function Dispo(props){
   useEffect(()=>{if(!ortZiel.current)zuletztNotieren(ortPfad,ortTitel);},[ortPfad]);
   const ortOeffnen=(pfad)=>{const a=adresseLesen(pfad);if(!a){props.toast&&props.toast(tt("Nicht mehr vorhanden"),"warn");return;}
     ortAnwenden(a);};
+  // ============================================================
+  //  07.10.2026 · CLAUSE 407, LOT N5 — LE JEU COURT DE RACCOURCIS. (Concept
+  //  §3.4 ; clause 417 : 7A.) La touche est DÉCIDÉE par `tasteDeuten` (pure,
+  //  muette dans un champ de saisie) ; ici on n'exécute que la décision.
+  //  Ctrl+K reste à l'effet d'origine de la loupe. « G puis lettre » passe
+  //  par `go`, qui refuse avec son motif un écran hors du profil.
+  // ============================================================
+  const[tastenBlatt,setTastenBlatt]=useState(false);
+  const tastenStand=useRef({gSeit:null});
+  const tastenGo=useRef(go);
+  useEffect(()=>{tastenGo.current=go;});
+  useEffect(()=>{if(typeof window==="undefined")return undefined;
+    const an=(e)=>{const r=tasteDeuten(e,tastenStand.current);tastenStand.current=r.stand;
+      if(!r.aktion||r.aktion==="lupe")return;
+      e.preventDefault();
+      if(r.aktion==="zurueck")window.history.back();
+      else if(r.aktion==="vor")window.history.forward();
+      else if(r.aktion==="blatt")setTastenBlatt(true);
+      else if(r.aktion==="gehe")tastenGo.current(r.view);
+      else if(r.aktion==="suchfeld"){
+        const f=document.querySelector(".fsearch input");
+        if(f&&f.focus)f.focus();else setSucheOpen(true);}};
+    window.addEventListener("keydown",an);return()=>window.removeEventListener("keydown",an);},[]);
   const favoritGeste=()=>{const r=favoritUmschalten(merk,ortPfad,ortTitel);
     if(r.voll){props.toast&&props.toast(tt("Höchstens sieben Favoriten. Entferne zuerst einen."),"warn");return;}
     merkSetzen(r.stand);};
@@ -5168,6 +5194,7 @@ function Dispo(props){
           DU PROFIL (`NAV`, déjà filtré par les droits) et les décisions de sa
           file ; elle ouvre la chose trouvée (Akte, Personalakte, dossier) et
           passe la phrase à Josan quand rien ne répond. */}
+      {tastenBlatt&&<Tastenblatt allow={allow} onClose={()=>setTastenBlatt(false)}/>}
       {sucheOpen&&<GlobalSearch data={data} antraege={antraege} rechnreg={props.rechnreg} fin={props.fin} allow={allow}
         schirme={NAV.flatMap(([grp,items])=>items.map(([id,lbl])=>({view:id,label:lbl,gruppe:grp})))}
         entscheidungen={sucheEntscheidungen}

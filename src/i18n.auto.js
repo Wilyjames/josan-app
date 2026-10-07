@@ -1,6 +1,12 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 07.10.2026 - clause 407, navigation, lot N5 : raccourcis
+    "Vor": "Avancer",
+    "Suchfeld dieses Bildschirms": "Champ de recherche de cet écran",
+    "Diese Übersicht": "Cet aperçu",
+    "Tastenkürzel": "Raccourcis clavier",
+    "Im Eingabefeld gelten die Kürzel nicht. Alles bleibt auch mit Maus und Finger erreichbar.": "Dans un champ de saisie, les raccourcis ne s'appliquent pas. Tout reste accessible à la souris et au doigt.",
     // 07.10.2026 - clause 407, navigation, lot N4 : recents et favoris
     "FAVORITEN": "FAVORIS",
     "Zuletzt geöffnet": "Ouverts récemment",
@@ -12935,6 +12941,12 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 07.10.2026 - clause 407, navigation, lot N5 : raccourcis
+    "Vor": "Forward",
+    "Suchfeld dieses Bildschirms": "This screen's search field",
+    "Diese Übersicht": "This overview",
+    "Tastenkürzel": "Keyboard shortcuts",
+    "Im Eingabefeld gelten die Kürzel nicht. Alles bleibt auch mit Maus und Finger erreichbar.": "Shortcuts do not apply inside an input field. Everything stays reachable with mouse and finger.",
     // 07.10.2026 - clause 407, navigation, lot N4 : recents et favoris
     "FAVORITEN": "FAVOURITES",
     "Zuletzt geöffnet": "Recently opened",
@@ -25848,6 +25860,12 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 07.10.2026 - clause 407, navigation, lot N5 : raccourcis
+    "Vor": "İleri",
+    "Suchfeld dieses Bildschirms": "Bu ekranın arama alanı",
+    "Diese Übersicht": "Bu genel bakış",
+    "Tastenkürzel": "Klavye kısayolları",
+    "Im Eingabefeld gelten die Kürzel nicht. Alles bleibt auch mit Maus und Finger erreichbar.": "Giriş alanında kısayollar geçerli değildir. Her şey fare ve parmakla da erişilebilir kalır.",
     // 07.10.2026 - clause 407, navigation, lot N4 : recents et favoris
     "FAVORITEN": "FAVORİLER",
     "Zuletzt geöffnet": "Son açılanlar",
@@ -38761,6 +38779,12 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 07.10.2026 - clause 407, navigation, lot N5 : raccourcis
+    "Vor": "Dalej",
+    "Suchfeld dieses Bildschirms": "Pole wyszukiwania tego ekranu",
+    "Diese Übersicht": "Ten przegląd",
+    "Tastenkürzel": "Skróty klawiszowe",
+    "Im Eingabefeld gelten die Kürzel nicht. Alles bleibt auch mit Maus und Finger erreichbar.": "W polu wprowadzania skróty nie działają. Wszystko pozostaje dostępne myszą i palcem.",
     // 07.10.2026 - clause 407, navigation, lot N4 : recents et favoris
     "FAVORITEN": "ULUBIONE",
     "Zuletzt geöffnet": "Ostatnio otwarte",
@@ -51680,6 +51704,12 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 07.10.2026 - clause 407, navigation, lot N5 : raccourcis
+    "Vor": "Înainte",
+    "Suchfeld dieses Bildschirms": "Câmpul de căutare al acestui ecran",
+    "Diese Übersicht": "Această privire de ansamblu",
+    "Tastenkürzel": "Comenzi rapide de la tastatură",
+    "Im Eingabefeld gelten die Kürzel nicht. Alles bleibt auch mit Maus und Finger erreichbar.": "În câmpul de introducere comenzile rapide nu se aplică. Totul rămâne accesibil cu mouse-ul și cu degetul.",
     // 07.10.2026 - clause 407, navigation, lot N4 : recents et favoris
     "FAVORITEN": "FAVORITE",
     "Zuletzt geöffnet": "Deschise recent",
