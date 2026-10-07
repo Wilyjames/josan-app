@@ -215,6 +215,9 @@ import { auftraegeLesen as smartAuftraegeLesen, auftragSetzen as smartAuftragSet
 import { aufschuebeLesen as smartAufschuebeLesen, spaeter as smartSpaeter } from "../lib/smart/aufschub.js";
 import { wacheNeu, wacheMerken } from "../lib/assistent/veille.js";
 import { useWoerterbuch } from "../modules/smart/hooks.js";
+// 07.10.2026 · SMART v2, lot D3 (relais entre profils, fenêtre « Tâches manquantes ») :
+// la réponse d'un relais revient dans le fil de l'assistant par la cloche du profil.
+import { useNotifications as useSmartMeldungen } from "../modules/notifications/hooks.js";
 import { berufFuer as assistentBeruf } from "../lib/assistent/lesart.js";
 import { materialNichtErhaltenQuelle } from "../modules/material/nichterhalten.js";
 import { faul } from "../components/FaulerBildschirm.jsx";
@@ -4320,6 +4323,9 @@ function Dispo(props){
   // il a lu sa Prüfung ; tant qu'il n'a pas été ouvert, la clé reste absente et
   // la règle dit « nicht gelesen ». La coque ne recalcule pas la Prüfung.
   const[lohnVorschau,setLohnVorschau]=useState(null);
+  // 07.10.2026 · SMART v2, lot D3 — la cloche du profil, passée sans filtre à
+  // l'assistant : c'est lui qui reconnaît une réponse de relais (istRelaisAntwort).
+  const smartMeldungen=useSmartMeldungen({art:"dispo",drole});
   // 07.10.2026 · SMART v2, lot H (clause 384 réponse 9, clause 392) — le Wörterbuch
   // de la maison : magasin « state:woerterbuch », porte SQL posée par la
   // migration 20261007050000 (seul l'Administrator écrit, tous lisent).
@@ -5224,7 +5230,7 @@ function Dispo(props){
             favoris, historique, voix. `ctxFuer` vaut null ici : le contexte du
             Planungsassistent vit dans le Wochenplan, et « wer kann » le dit
             (« nicht gelesen ») au lieu de classer des candidats sans lui. */}
-        {view==="assistent"&&<div data-anker="assistent.tor"><AssistentFrage gross sprache={LANG} key={assistentStart.t} startText={assistentStart.text}
+        {view==="assistent"&&<div data-anker="assistent.tor"><AssistentFrage gross sprache={LANG} key={assistentStart.t} startText={assistentStart.text} meldungen={smartMeldungen.list}
           kontext={{drole,person:{name:akteurPerson(verlaufAkteur())||"",maId:""},
             schreibRechte:(data.stammdaten&&data.stammdaten.schreibrechte)||null}}
           welt={()=>({data,ctxFuer:null,verfuegbarGelesen:false,lnState:props.lnState,abweichungen:abwWelt,
