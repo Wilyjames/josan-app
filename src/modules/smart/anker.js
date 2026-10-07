@@ -32,6 +32,54 @@ export const SMART_ANKER = Object.freeze({
   LAGE_DIMENSION_STUMM: "lage.dimension.stumm",
   LAGE_DIMENSION_OEFFNEN: "lage.dimension.oeffnen",
   LAGE_AUFTRAEGE: "lage.auftraege",
+  // ============================================================
+  //  LOT E (§2.4) — LE VOLET « VERBUNDEN ».
+  //
+  //  POURQUOI ELLES N ONT PAS DE PRÉFIXE D ÉCRAN, et c est le point.
+  //  `VerbundenPanel` n est pas un écran : c est un volet que PLUSIEURS écrans
+  //  montent (l AKTE le fait déjà, le Kasten et la fiche d une personne
+  //  suivent). Un préfixe d écran aurait menti sur deux des trois, et un
+  //  préfixe par hôte aurait fait trois noms pour une seule prise. Elles
+  //  suivent donc la forme de `josan-*`, la bande, qui vit sous la même
+  //  contrainte et pour la même raison.
+  //
+  //  ET ELLES SONT DÉCLARÉES ICI, PAS CHEZ L HÔTE. Le banc des ancres de la
+  //  phase C a trouvé ces huit noms peints dans l AKTE et déclarés nulle part :
+  //  le réflexe aurait été de les inscrire au registre de la phase C. C eût été
+  //  faux deux fois — la forme de ce registre exige un préfixe d écran, et le
+  //  jour où le Kasten monte le même volet, les mêmes noms seraient déclarés
+  //  une seconde fois ailleurs. Une prise a UN registre, celui de son
+  //  composant ; les hôtes n y ajoutent que LEUR section.
+  // ============================================================
+  VERBUNDEN: "verbunden-schirm",
+  VERBUNDEN_STAND: "verbunden-stand",
+  VERBUNDEN_GRUPPE: "verbunden-gruppe",
+  VERBUNDEN_GRUPPE_KOPF: "verbunden-gruppe-kopf",
+  VERBUNDEN_ZEILE: "verbunden-zeile",
+  VERBUNDEN_UNGELESEN: "verbunden-ungelesen",
+  VERBUNDEN_GRUND: "verbunden-grund",
+  VERBUNDEN_LEER: "verbunden-leer",
+  VERBUNDEN_KEIN_OBJEKT: "verbunden-kein-objekt",
+  VERBUNDEN_GEHZU: "verbunden-gehzu",
+  // LOT F (§8) — la page du dossier d une décision.
+  DOSSIER: "dossier.schirm",
+  DOSSIER_KOPF: "dossier.kopf",
+  DOSSIER_URSPRUNG: "dossier.ursprung",
+  DOSSIER_FOLGEN: "dossier.folgen",
+  DOSSIER_KETTE: "dossier.kette",
+  DOSSIER_KETTE_SCHRITT: "dossier.kette-schritt",
+  DOSSIER_BETEILIGTE: "dossier.beteiligte",
+  DOSSIER_ABSCHLUSS: "dossier.abschluss",
+  DOSSIER_AUFSCHUB: "dossier.aufschub",
+  DOSSIER_VERLAUF: "dossier.verlauf",
+  DOSSIER_STAND: "dossier.stand",
+  DOSSIER_UNGELESEN: "dossier.ungelesen",
+  DOSSIER_FOLGE_GRUPPE: "dossier.folge-gruppe",
+  DOSSIER_VERTAGT: "dossier.vertagt",
+  DOSSIER_VERTAGUNG_FAELLIG: "dossier.vertagung-faellig",
+  DOSSIER_ABGELEHNT: "dossier.abgelehnt",
+  DOSSIER_NICHT_LESBAR: "dossier.nicht-lesbar",
+  DOSSIER_GEHZU: "dossier.gehzu",
 });
 
 export const SMART_ANKER_LISTE = Object.freeze(Object.values(SMART_ANKER));

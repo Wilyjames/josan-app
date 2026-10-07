@@ -99,6 +99,28 @@
 
 .vb-ungelesen-gruppe, .vb-gruppe.vb-ungelesen { opacity: .72; }
 
+/* ============================================================
+   LES TROIS ETATS D UN GROUPE PORTENT CHACUN SA REGLE.
+
+   Le composant ecrit vb-ungelesen, vb-voll ou vb-leer selon qu il n a pas
+   lu, qu il a trouve, ou qu il a lu et trouve vide. Les deux premiers
+   avaient leur regle, vb-voll non : l ecran le peignait et la feuille
+   l ignorait, ce qu un banc de rendu a dit. Un groupe PLEIN se tient droit,
+   et c est tout ce que la regle doit faire ici : la difference se lit dans
+   les deux autres, qui s effacent.
+   ============================================================ */
+.vb-gruppe.vb-voll { opacity: 1; }
+.vb-gruppe.vb-leer { opacity: .85; }
+
+/* Les mots autour du compte de la tete : « 7 von 15 Gruppen gelesen ». Le
+   nombre est deja gras (vb-stand-zahl) ; les mots restent discrets, sinon la
+   phrase pese autant que le chiffre qu elle explique.
+
+   ECRITE ICI TELLE QU ELLE EST DEJA DANS styles.js, avec les jetons de la
+   maison : la feuille vit la-bas, ce fichier en est la source, et deux textes
+   differents pour une meme classe se contrediraient au prochain collage. */
+.vb-stand-text { font-size: var(--t-klein); color: var(--tx-muted); overflow-wrap: break-word; }
+
 @media (max-width: 480px) {
   .vb-dim { display: none; }            /* le jeton cède la place au titre */
   .vb-kopf { padding: 8px 10px; }

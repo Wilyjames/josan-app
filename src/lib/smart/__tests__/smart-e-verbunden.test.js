@@ -242,15 +242,23 @@ describe("SMART · E1 · les six sources branchées", () => {
   });
 
   it("⑲  le Lohn : les anomalies du Prüfassistent, leur TYPE en clé", () => {
-    const g = nachTitel(verbundenFuer(PERSON, {}))["Lohn des Monats"];
-    expect(g.gelesen).toBe(false);
-    expect(g.grund).toBe("quelle_fehlt");
-    // Le résultat de paie SEUL ne suffit pas : sans les retenues carburant,
-    // un « rien » serait inventé (audit-gesten ③, 07.10).
-    const ohne = nachTitel(verbundenFuer(PERSON, { lohnRes: { rows: [] } }))["Lohn des Monats"];
-    expect(ohne.gelesen).toBe(false);
-    // Avec un résultat de paie vide et des retenues lues, le groupe se lit — et ne trouve rien.
-    const mit = nachTitel(verbundenFuer(PERSON, { lohnRes: { rows: [] }, kraftstoffAbzuege: [] }))["Lohn des Monats"];
+    const lohn = (welt) => nachTitel(verbundenFuer(PERSON, welt))["Lohn des Monats"];
+    expect(lohn({}).gelesen).toBe(false);
+    expect(lohn({}).grund).toBe("quelle_fehlt");
+    // ============================================================
+    //  07.10.2026 — LE GROUPE EXIGE SES DEUX SOURCES, et c'est un durcissement.
+    //  La première version lisait les retenues carburant en `|| []`, sur un
+    //  champ que PERSONNE n'écrit : la règle ⑧ du Prüfassistent ne pouvait
+    //  rien trouver, et le groupe concluait « Keine Abweichung im Lohn ». Un
+    //  calme faux, produit par le repli. Avec le résultat de paie SEUL, le
+    //  groupe dit maintenant qu'une source lui manque.
+    // ============================================================
+    expect(lohn({ lohnRes: { rows: [] } }).gelesen,
+      "le résultat de paie seul ne suffit pas : la retenue carburant est une règle").toBe(false);
+    expect(lohn({ lohnRes: { rows: [] } }).grund).toBe("quelle_fehlt");
+    expect(lohn({ lohnabzuege: [] }).gelesen, "et les retenues seules non plus").toBe(false);
+    // Les DEUX données, une paie vide : le groupe se lit — et ne trouve rien.
+    const mit = lohn({ lohnRes: { rows: [] }, lohnabzuege: [] });
     expect(mit.gelesen).toBe(true);
     expect(mit.eintraege).toEqual([]);
   });

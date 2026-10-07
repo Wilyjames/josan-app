@@ -126,6 +126,28 @@ export const PHASEC_SCHIRME_ANKER = [
       // chaîne qu elle ouvre a ses propres ancres (`kette.*`, modules/ketten).
       zone("akte.abschluss-schirm", "la section « Abschluss der Baustelle » de l AKTE"),
       geste("akte.abschluss-oeffnen", "ouvrir la chaîne de fin de chantier, ses cinq tâches et leurs oui"),
+      // ============================================================
+      //  07.10.2026 · clause 385 et SMART v2 §2.4 — TROIS SECTIONS NEUVES DE
+      //  L AKTE, et ce que ce registre déclare d elles.
+      //
+      //  Chacune MONTE un composant qui vit ailleurs : les deux chaînes
+      //  (`AufgabenKetteBlock`, modules/ketten) et le volet « Verbunden »
+      //  (`VerbundenPanel`, modules/smart). Ce registre déclare la SECTION de
+      //  l AKTE, pas les ancres du composant monté.
+      //
+      //  POURQUOI PAS LES AUTRES, ET C EST LA RÈGLE DE CE FICHIER. Le préfixe
+      //  EST l écran ; `verbunden-schirm` et `kette.audit_probe.block` n ont
+      //  pas de préfixe d écran, et ils n en auront pas : leurs composants se
+      //  montent dans PLUSIEURS écrans, et un préfixe d hôte ferait autant de
+      //  noms que d hôtes pour une seule prise. Ils sont déclarés au registre
+      //  de LEUR composant (`modules/smart/anker.js`,
+      //  `modules/ketten/anker.js`), et le banc de ce fichier va les y
+      //  chercher : une ancre peinte et déclarée dans AUCUN des trois reste
+      //  rouge.
+      // ============================================================
+      zone("akte.audit-kette", "la chaîne de l Audit-Probe, montée dans l AKTE qui porte son objet"),
+      zone("akte.verbunden-schirm", "la section « Verbunden » : tout ce qui est relié à ce chantier"),
+      zone("akte.neuer-auftrag-schirm", "la section « Neue Baustelle aus dem Auftrag » et sa chaîne"),
     ],
     rezept: [
       "Ouvrir un Kasten du Wochenplan, puis « Akte » : la zone akte.kopf porte « Akte » et un numéro, ou « zu ergänzen » — jamais un vide.",
