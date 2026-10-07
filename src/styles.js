@@ -18519,5 +18519,14 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 /* ---- WORTLAUT 435 bis : le geste « Zeile löschen » de la ligne de personne ---- */
 .k2-zeile-weg{margin-left:var(--sp-1,4px);padding:var(--sp-1,4px) var(--sp-2,8px);flex:none}
 /* ---- fin WORTLAUT 435 bis ---- */
+/* ============================================================
+   WORTLAUT 448 . 08.10.2026 - LE POSTFACH DIT QUI A SIGNE QUELLE ZONE.
+   Une ligne par signature : la pastille, la zone du modele, le nom, l heure
+   et la version. Jetons seulement.
+   ============================================================ */
+.lnsig{list-style:none;margin:var(--sp-1) 0 0;padding:0;display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.lnsig-z{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1);min-width:0}
+.lnsig-l{font-weight:var(--fw-text);overflow-wrap:break-word;min-width:0}
+/* ---- fin WORTLAUT 448 ---- */
 
 `;

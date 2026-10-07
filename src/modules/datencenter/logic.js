@@ -22,6 +22,7 @@
 import { clean, euro } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
 import { herkunftText } from "../../lib/herkunft.js";
+import { lnwStueckGilt } from "../../lib/dokument/lnwOriginal.js";
 
 /** Catégories automatiques. `ord` = ordre d'affichage par défaut, que
  *  l'utilisateur peut réordonner (Wortlaut : « on peut nous meme modifier le
@@ -637,7 +638,10 @@ export function sammleDokumente({ weeks = [], lnState = {}, fuelreq = null, fuhr
     const stand = d.zustand === "unterschrieben" || d.zustand === "archiviert" ? "bearbeitet"
       : d.zustand === "gesendet" || d.zustand === "zurück erhalten" ? "in_bearbeitung" : "neu";
     const bezug = [d.akte, d.vorlage, "Version " + d.version].filter(Boolean).join(" · ");
-    if (d.ausgabe && d.ausgabe.dateiId) {
+    // 08.10.2026 · Wortlaut 451 : une pièce de Leistungsnachweis que l'app a
+    // tirée hors de l'original de Wilfrid n'est pas un document de la
+    // catégorie. Elle reste au magasin, elle n'entre pas ici.
+    if (d.ausgabe && d.ausgabe.dateiId && lnwStueckGilt(d, d.ausgabe)) {
       out.push(dok({
         id: "ausgangsdokument:" + d.id, dateiId: d.ausgabe.dateiId,
         name: d.ausgabe.name || d.vorlage,

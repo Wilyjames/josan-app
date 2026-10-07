@@ -226,7 +226,7 @@ async function pdfAblegen(gabarit, dok, { von = null, plan = null } = {}) {
   // 02.10.2026 · Wortlaut 336 et 337 — la pièce sort sur le formulaire
   // original : ses pages sont celles de la pièce RÉELLE (le formulaire, puis
   // la feuille annexe), pas celles de la mesure. Le nombre rangé est le vrai.
-  const { datei, seiten } = await dokumentPdfDatei(gabarit, dok, { plan: mass });
+  const { datei, seiten, original, beiblattSeiten } = await dokumentPdfDatei(gabarit, dok, { plan: mass });
   const gemessen = { ...mass, seiten };
   const dateiId = "dokp-" + uid();
   await saveFile(dateiId, datei);
@@ -237,6 +237,12 @@ async function pdfAblegen(gabarit, dok, { von = null, plan = null } = {}) {
       dateiId, name: datei.name, am: new Date().toISOString(), von: akteurPerson(von),
       seiten: gemessen.seiten, ueberlaeufe: gemessen.ueberlaeufe.length,
       empreinte: empreinte || null,
+      // 08.10.2026 · Wortlaut 451 : la pièce dit sur QUOI elle est sortie,
+      // l'original de Wilfrid (sa clé) et le nombre de feuilles de la maison
+      // ajoutées (0 pour un Leistungsnachweis). Une pièce qui ne le dit pas
+      // reste hors de la catégorie (`lnwOriginal.js`).
+      original: original || null,
+      beiblattSeiten: Number.isFinite(Number(beiblattSeiten)) ? Number(beiblattSeiten) : null,
     },
   };
 }
@@ -380,6 +386,8 @@ async function rueckmeldungVorbereiten(dok, gabarit, { von = null } = {}) {
     // n'est ouvert. Les deux ne se lisent pas pareil, surtout dans un retour.
     papierOffen,
     empreinte: tirage.empreinte || null,
+    // Wortlaut 451 : le retour porte la marque de sa pièce, comme `ausgabe`.
+    original: tirage.ausgabe.original, beiblattSeiten: tirage.ausgabe.beiblattSeiten,
   };
   const neu = { ...d, ausgabe: tirage.ausgabe, rueckmeldung };
   const meldungen = managerMeldungen(neu, gabarit, drolen, {

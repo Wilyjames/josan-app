@@ -519,6 +519,25 @@ export default function LnPostfach({
         <div className="lnp-lage" data-anker="ln-postfach.lage">
           {d.lageTeile.map((t, i) => <LageChip key={d.id + "-l" + i} teil={t} />)}
         </div>
+        {/* 08.10.2026 · Wortlaut 448 : qui a signé quelle zone, et quand, sur
+            CETTE version. Rien n'est montré pour une zone que personne n'a
+            signée : son manque est déjà dit plus haut (« Es fehlt die
+            Unterschrift »). */}
+        {d.nachweise && Array.isArray(d.nachweise.unterschriften) && d.nachweise.unterschriften.length > 0 &&
+          <ul className="lnsig" data-anker="ln-postfach.unterschriften">
+            {d.nachweise.unterschriften.map((u) => (
+              <li key={d.id + "-u-" + u.zone} className="lnsig-z" data-anker="ln-postfach.unterschrift" data-zone={u.zone}>
+                <span className="wchip green">{tt("unterschrieben")}</span>
+                <span className="lnsig-l">{u.label ? tt(u.label) : u.zone}</span>
+                <span className="fns">{[clean(u.name), signZeit(u.zeit)].filter(Boolean).join(" · ")}
+                  {d.version ? ` · ${tt("Version")} ${d.version}` : ""}</span>
+              </li>))}
+          </ul>}
+        {/* Wortlaut 451 : une pièce tirée par le système hors de l'original est
+            écartée de la catégorie ; le dossier le dit, il ne la montre pas. */}
+        {d.ausgabeAusserKategorie &&
+          <p className="lnp-hinweis" data-anker="ln-postfach.ausser-kategorie">
+            {tt("Eine vom System erzeugte Fassung gehört nicht zu den Leistungsnachweisen. Es gilt nur die Vorlage im Original.")}</p>}
         <div className="lnp-naechste">
           <span className="fns">{tt("Nächste Handlung")}: {d.aktion.text ? tt(d.aktion.text) : tt("nichts offen")}</span>
           <span className="fns">
@@ -1132,6 +1151,14 @@ export default function LnPostfach({
 
 /** Le mot du support. Séparé du modèle (§4) : un InfraGO scanné est
  *  « modèle InfraGO, support papier ». */
+/** L'heure d'un geste de signature, à l'heure de Berlin (celle du chantier). */
+function signZeit(z) {
+  const d = new Date(clean(z));
+  return isNaN(d) ? "" : d.toLocaleString("de-DE", {
+    timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit",
+  });
+}
+
 function traegerWort(t) {
   return t === "digital" ? "Digital" : t === "papier" ? "Papier" : "Digital und Papier";
 }
