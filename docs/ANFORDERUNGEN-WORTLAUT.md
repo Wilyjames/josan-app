@@ -7972,3 +7972,14 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    avertissement gardent leur place dans les cartes ; la finition de la
    clause 420 porte sur tout le reste.]
 
+« mm ceci doit etre plus raffiner et plus premium et ce partt ds l app » (07.10.2026, Wilfrid, CEO), dit sur une capture de la bande « Josan denkt mit » (Kompass, trois phrases, boutons « Warum? », « Erledigen », « Später », le Warum déplié avec « Dossier öffnen »).
+
+[→ (422) LA BANDE « JOSAN DENKT MIT » ET, PARTOUT DANS L'APP, LES MÊMES
+   PRIMITIVES MONTENT AU RAFFINÉ. Lu sur la capture : des pilules de 44 px
+   en gras lourd, un aplat beige sur le geste principal, des titres entiers
+   en rouge, un pavé beige pour le Warum. La finition : gestes compacts et
+   fins au bureau (le pouce garde ses 44 px au téléphone), la gravité dite
+   par un point et non par une phrase rouge, le Warum en filet, graisses
+   allégées ; et parce que « partout dans l'app », la même finition sur les
+   boutons et pastilles partagés. Les émojis restent (clause 421).]
+
