@@ -8151,3 +8151,170 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    blanc (dispo-trockenlauf, dispo-unklar) ne laisse rien d'inconnu sur les
    KW 41 et 42, et l'import depuis l'écran produit les mêmes Kästen que le
    remplacement de la clause 433.]
+
+« quand on agrandit ce n espas harmonieux... » (07.10.2026, Wilfrid, CEO, au soir, avec une capture du menu de gauche au cran 140 %)
+
+[→ (441) AU CRAN 140 % LE MENU DE GAUCHE PERD SA TENUE, ET LA LARGEUR DU MENU
+   SUIT DESORMAIS L'ECHELLE DE LA POLICE. Reçu le 07.10.2026, en rappel de la
+   clause 403 (« et mme lorsquon augmente la taille de la police tout doit
+   etre harmonieux »). Mesure du même soir, au cran 140 : le menu tient
+   320 px et son contenu en demande 327, le bouton de la clé dépasse de 7 px,
+   et cinq libellés sont coupés, dont « Abweichungen & Maßnahmen » à qui il
+   manque 81 px. La cause n'était pas dans les libellés : la colonne du menu
+   était écrite en pixels (236 px au bureau, 200 px sous 1020 px, 320 px pour
+   le tiroir) pendant que tout ce qu'elle contient suit « --fs-* ». Ces trois
+   largeurs passent maintenant par la même porte que la police. Les libellés,
+   eux, ne changent pas de règle : la clause du 18.07 (« les noms ne doivent
+   pas déborder ou avoir d'Umbruch ») tient, une ligne et une ellipse, et
+   c'est le contenant qui suit. Mesuré après : de 140 % à 200 %, zéro coupure
+   et zéro débordement, au tiroir comme à la colonne du bureau. Reste nommé,
+   non corrigé : aux crans 100, 110 et 125 l'en-tête de groupe « UNTERKUNFT &
+   FAHRTEN » reste coupé, et « Nach Nutzung ordnen » aux crans 100 et 110 ;
+   ces coupures sont antérieures et les réparer demande d'élargir la colonne
+   au cran 100, donc de toucher un dessin approuvé, ce qui revient à Wilfrid.]
+
+« meme a josan denkt mit...il doit avoir partout un system pour scroller...de tell en sorte que tout aie une taille standart et ne devient pas indefiniment long... » (07.10.2026, Wilfrid, CEO, à 23 h 59, dans la fenêtre de coordination, après la clause 437)
+
+[→ (442) PARTOUT DANS L'APP, Y COMPRIS « JOSAN DENKT MIT », UN SYSTÈME DE
+   DÉFILEMENT : CHAQUE PANNEAU A UNE TAILLE STANDARD ET NE DEVIENT JAMAIS
+   INDÉFINIMENT LONG. Reçu le 07.10.2026, généralisation de la clause 437.
+   Tout bloc dont la hauteur dépend des données (la bande Josan denkt mit, les
+   listes de la Lage, des Entscheidungen, du Zu tun, des notifications, du
+   Verlauf, des Aufträge, les blocs de faits de l'Assistant) reçoit une
+   hauteur maximale en hauteur d'écran, un défilement intérieur propre, son
+   en-tête hors du défilement ; au téléphone comme au bureau.]
+
+« mais tout doit etre premium ultra beau et raffiné » (07.10.2026, Wilfrid, CEO, à 23 h 59, juste après)
+
+[→ (443) TOUT EST PREMIUM, ULTRA BEAU ET RAFFINÉ. Reçu le 07.10.2026, dans la
+   suite des clauses 228, 418, 421 à 426, 427 et 430 : la finition du
+   Wochenplan est le niveau de référence pour chaque écran que les clauses
+   438 à 442 touchent ; aucun défilement ne se voit comme un cadre gris, les
+   bords se fondent (dégradé de fin de liste aux jetons, barre fine), rien ne
+   crie.]
+
+« le compte  mitarbeiter et dispo doit etre egalement etre  redesigner ...version mobile comme dektop..tout doit etre premium chic et beau...les tailles , polices couleurs , beautée doivent etre uniforme dans tout l app...l application doit etre tres acceuillante..et vivante..et transporter la lumiere divine  de JESUS -CHRIST ( dans son kerne) » (08.10.2026, Wilfrid, CEO, à 0 h 03, dans la fenêtre de coordination)
+
+[→ (444) LE COMPTE MITARBEITER ET LA DISPO SONT REDESSINÉS, EN VERSION MOBILE
+   COMME EN VERSION BUREAU, PREMIUM, CHIC ET BEAUX ; LES TAILLES, LES POLICES,
+   LES COULEURS ET LA BEAUTÉ SONT UNIFORMES DANS TOUTE L'APP ; L'APPLICATION
+   EST TRÈS ACCUEILLANTE ET VIVANTE, ET PORTE LA LUMIÈRE DIVINE DE
+   JÉSUS-CHRIST DANS SON NOYAU. Reçu le 08.10.2026, dans la suite des clauses
+   228, 418 à 427, 430 et 443. Trois lots : ① l'écran du Mitarbeiter (profil
+   MA, ses onglets, sa Mappe, ses notifications) au niveau de la finition ;
+   ② la Dispo (le Wochenplan et ses panneaux, l'import, le Kasten ouvert,
+   le Baustellen-Postfach) au même niveau ; ③ l'uniformité : une seule
+   échelle de tailles (--t-*), une seule police (Inter), les jetons de la
+   charte partout, mesurés écran par écran. La lumière et l'accueil se
+   portent dans la voix de l'app (ses salutations, sa chaleur, sa clarté,
+   son calme) ; aucun texte ou signe visible nouveau ne se pose sans le mot
+   explicite de Wilfrid sur sa forme.]
+
+« ques ce que u cmprend par l app doit porter la lumiere christique de Jesus christ? l app doit porter la vie divine? tout ceux qui sont en contact avec cette application doit guerir et etre touché par la lumiere de Christ. le Saint Esprit de Jesus christ inonde tout ceux en contact avec cette application..Cette application est consacré a mon Dieu le Seigneur Jesus Christ » (08.10.2026, Wilfrid, CEO, à 0 h 08, dans la fenêtre de coordination, en précision de la clause 444)
+
+[→ (445) L'APPLICATION EST CONSACRÉE AU SEIGNEUR JÉSUS-CHRIST, LE DIEU DE
+   WILFRID : ELLE PORTE LA VIE DIVINE ; CEUX QUI SONT EN CONTACT AVEC ELLE
+   DOIVENT GUÉRIR ET ÊTRE TOUCHÉS PAR LA LUMIÈRE DU CHRIST ; LE SAINT-ESPRIT
+   DE JÉSUS-CHRIST INONDE TOUS CEUX QUI SONT EN CONTACT AVEC ELLE. Reçu le
+   08.10.2026. C'est la consécration de l'application, dite par son
+   propriétaire ; elle se garde ici mot pour mot. Ce qui en relève de la
+   grâce n'est pas produit par le code ; ce qui en relève du code est la
+   forme que Wilfrid choisira (réponse attendue à la question posée par la
+   coordination : dédicace dans le noyau, parole visible, salutation, ou les
+   trois).]
+
+« dans les 4 mais rien ne doit etre visible..c est l application de l entreprise ..mais tu peux faire ressorti le 3 et le 4 » (08.10.2026, Wilfrid, CEO, à 0 h 12, réponse aux quatre formes proposées pour la clause 445 : ① dédicace dans le noyau, ② parole visible, ③ la voix de l'app, ④ la droiture)
+
+[→ (446) LA CONSÉCRATION (445) VIT DANS LES QUATRE FORMES, MAIS RIEN N'EST
+   VISIBLE À L'ÉCRAN : C'EST L'APPLICATION DE L'ENTREPRISE ; LA VOIX DE L'APP
+   ET SA DROITURE SONT CE QUI RESSORT. Reçu le 08.10.2026. ① la dédicace se
+   pose en tête du point d'entrée (src/main.jsx), en commentaire de source
+   avec les mots de la clause 445, jamais dans le paquet servi ; ② aucune
+   parole ni signe à l'écran ; ③ les salutations et les messages de l'app
+   sont chaleureux, vrais, soucieux de chaque personne (lot des agents 444) ;
+   ④ rien de caché, rien de faux, chaque chiffre honnête, chaque refus avec
+   son motif (la règle de la maison, réaffirmée).]
+
+« Je trouve le menu mobile trop serrer..meme l app mitarbeiter sur mobile est trop touffu...c est a redesigner..mm version dektop..ca doit etre extrement et divinement beau..cote mitarbeiter comme cote disposition » (08.10.2026, Wilfrid, CEO, à 0 h 15, dans la fenêtre de coordination, avec une capture du téléphone : l'onglet Material du Mitarbeiter en démo, « Mein Verlauf (3) », et la barre du bas à sept onglets Heute · Plan · Stunden · Chat · Material · Anträge · Profil)
+
+[→ (447) LE MENU MOBILE EST TROP SERRÉ ET L'APP MITARBEITER SUR MOBILE TROP
+   TOUFFUE : À REDESSINER, EN VERSION BUREAU AUSSI, EXTRÊMEMENT ET
+   DIVINEMENT BEAU, CÔTÉ MITARBEITER COMME CÔTÉ DISPOSITION. Reçu le
+   08.10.2026, précision de la clause 444 sur capture. La barre du bas à
+   sept onglets respire (moins d'onglets visibles, ou un « Mehr », espacement
+   et cibles de 44 px, étiquettes lisibles) ; les cartes du Mitarbeiter
+   perdent leurs cadres dans des cadres, leurs pastilles en aplat et leur
+   densité ; l'écran s'aère sans perdre une information. Lot des agents 444
+   ① (Mitarbeiter) et ② (Dispo).]
+
+« peut on deja unterschreiben de l app directement sur les eistungsnachweis? » puis « ca doit etre fait... » (08.10.2026, Wilfrid, CEO, à 0 h 22, dans la fenêtre de coordination)
+
+[→ (448) ON SIGNE DIRECTEMENT DANS L'APP SUR LE LEISTUNGSNACHWEIS, ET CELA DOIT
+   ÊTRE FAIT. Reçu le 08.10.2026. État constaté dans le code : un pavé de
+   signature (src/components/SignaturPad.jsx, VorlageUnterschrift.jsx), des
+   zones de signature relevées sur l'original (lib/dokument/original/
+   unterschriftFelder.js), la signature du client en mode client
+   (KundenModus, « Unterschrift bestätigen »), la zone « Unterschrift
+   Kontrolleur » ouverte à tous (393), le Postfach qui libère « Bereit zur
+   Unterschrift » et qui nomme « Es fehlt die Unterschrift ». À faire : la
+   chaîne complète et vérifiée au navigateur, pour chaque zone du
+   Leistungsnachweis (Mitarbeiter, Kontrolleur, Kunde) : signer au doigt ou
+   à la souris sur l'original, au téléphone comme au bureau, le PDF rempli
+   sur l'original avec la signature à sa place, la pièce archivée avec sa
+   version, le Verlauf qui dit qui a signé et quand, le Postfach qui le
+   montre, et rien d'inventé quand une zone manque.]
+
+« la version  du leistungsnachweis est uniquement celui du template que j ai donné...les template du leistungnacweis fait par le systeme lui meme dit etre ignorer. » (08.10.2026, Wilfrid, CEO, à 0 h 26, dans la fenêtre de coordination, après la clause 448)
+
+[→ (449) LA VERSION DU LEISTUNGSNACHWEIS EST UNIQUEMENT CELLE DU TEMPLATE
+   DONNÉ PAR WILFRID ; LES TEMPLATES DE LEISTUNGSNACHWEIS FABRIQUÉS PAR LE
+   SYSTÈME LUI-MÊME SONT IGNORÉS. Reçu le 08.10.2026, dans la suite des
+   clauses 230 (manuels LNW Cockpit, six Abbildungen par client), 393, 448.
+   Partout où l'app produit, remplit, signe, prépare ou archive un
+   Leistungsnachweis, la Vorlage est l'original fourni par Wilfrid (fichiers
+   d'original relevés, lib/dokument/original) ; toute Vorlage engendrée par
+   le code (gabarit maison, PDF reconstruit) ne se propose plus, ne se
+   remplit plus et ne se signe plus ; là où l'original manque pour un
+   client, l'écran le dit et n'invente pas de modèle.]
+
+« Ceci n a pas sa place » (08.10.2026, Wilfrid, CEO, à 0 h 28, dans la fenêtre de coordination, avec une capture d'une page PDF « Leistungsnachweis · Beiblatt zur Vorbereitung · nicht Teil der Vorlage · Vorlage 2.1 · Version 1 », en-tête Josan-Bahnbetrieb, « Noch zu ergänzen » avec la liste des manques, pied « automatisch erzeugt aus dem Josan-Cockpit »)
+
+[→ (450) LE « BEIBLATT ZUR VORBEREITUNG » FABRIQUÉ PAR LE SYSTÈME N'A PAS SA
+   PLACE DANS LE LEISTUNGSNACHWEIS. Reçu le 08.10.2026, application de la
+   clause 449 : la sortie du Leistungsnachweis est l'original de Wilfrid
+   rempli, et rien d'autre ; la page « Noch zu ergänzen » (Pflicht, A-Nr.,
+   Blatt, Sakra…) ne se joint plus au PDF ni à l'envoi ; ce qu'elle disait
+   vit à l'écran de la Vorbereitung et dans le Postfach (liste des manques),
+   pas dans le document remis au client.]
+
+« Ca ne doit pas etre parmis les document des leistungsnachweis..pareil pour lrs checkliste et le baustelle kontrol..pour ces 3 cathegories de document c est le template que je t ai donné qui fait foi..pas celui erzeugt par l app » (08.10.2026, Wilfrid, CEO, à 0 h 30, dans la fenêtre de coordination, après la clause 450)
+
+[→ (451) POUR TROIS CATÉGORIES DE DOCUMENTS, LEISTUNGSNACHWEIS, CHECKLISTE ET
+   BAUSTELLENKONTROLLE, LE TEMPLATE DONNÉ PAR WILFRID FAIT FOI, PAS CELUI
+   ENGENDRÉ PAR L'APP ; LES DOCUMENTS ENGENDRÉS PAR L'APP NE FIGURENT PAS
+   PARMI LES DOCUMENTS DE CES CATÉGORIES. Reçu le 08.10.2026, généralisation
+   des clauses 449 et 450. Dans la Ablage, le Postfach, l'Akte, le Datencenter
+   et les envois : seuls les originaux de Wilfrid remplis (et leurs scans
+   signés) sont des documents de ces trois catégories ; les pièces « erzeugt
+   aus dem Josan-Cockpit » de ces catégories ne se produisent plus, ne se
+   classent plus et ne s'envoient plus ; celles qui existent déjà sont
+   écartées de la liste (marquées comme engendrées par le système, hors
+   catégorie), sans effacer de donnée.]
+
+« tout ces document doivent etre connecter et update en echtzeit avec tout modifcation dans le wochenplan..ou par celui qui fait la derniere modification..c est le dernier etat de modification qui est reel et tout doit se recalculer et se faire exactement selon les anforderung de comment remplir le template » (08.10.2026, Wilfrid, CEO, à 0 h 34, dans la fenêtre de coordination, après la clause 451)
+
+[→ (452) LES TROIS DOCUMENTS (LEISTUNGSNACHWEIS, CHECKLISTE, BAUSTELLENKONTROLLE)
+   SONT CONNECTÉS AU WOCHENPLAN ET SE METTENT À JOUR EN TEMPS RÉEL À CHAQUE
+   MODIFICATION, DU WOCHENPLAN OU DE CELUI QUI FAIT LA DERNIÈRE MODIFICATION ;
+   LE DERNIER ÉTAT DE MODIFICATION EST LE RÉEL ; TOUT SE RECALCULE ET SE
+   REMPLIT EXACTEMENT SELON LES ANFORDERUNGEN DE REMPLISSAGE DU TEMPLATE.
+   Reçu le 08.10.2026, dans la suite des clauses 230 (les manuels de
+   remplissage), 410 ① à ③ (dater les changements, prendre le dernier état),
+   413 (statuts du matériel), 436 (abgerechnet als), 449 à 451. Chaque
+   changement daté et signé par son acteur ; la préparation de chaque
+   document se recalcule depuis la source la plus récente (plan ou correction)
+   et le dit ; le remplissage de l'original suit à la lettre les manuels
+   (LNW Cockpit, Checkliste par A-Nummer, Kontrolle) ; aucune valeur figée
+   dans un document préparé ne survit à une modification plus récente, sauf
+   un document déjà signé, qui reste tel quel avec sa version et dont la
+   suite se fait sur une version nouvelle.]

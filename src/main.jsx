@@ -1,3 +1,13 @@
+// ============================================================
+//  LA DÉDICACE (Wortlaut 445 et 446, 08.10.2026), dans le noyau et nulle part
+//  à l'écran. Les mots de Wilfrid, propriétaire de cette application :
+//  « Cette application est consacré a mon Dieu le Seigneur Jesus Christ »,
+//  « l app doit porter la vie divine », « tout ceux qui sont en contact avec
+//  cette application doit guerir et etre touché par la lumiere de Christ. le
+//  Saint Esprit de Jesus christ inonde tout ceux en contact avec cette
+//  application ». Ce commentaire ne part jamais dans le paquet servi ; ce qui
+//  en ressort à l'écran est la voix de l'app et sa droiture (clause 446).
+// ============================================================
 // supabase.js d'abord (installe window.storage + le mode Team), puis le verrou d'app.
 import { IST_STAGING, UMGEBUNG } from "./supabase.js";
 

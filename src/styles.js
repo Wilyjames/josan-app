@@ -44,10 +44,34 @@ export const FS_SKALA = {
   "--fs-4xl": 26, "--fs-5xl": 30,
 };
 
+// ============================================================
+//  CLAUSE 437 (07.10.2026) — LA LARGEUR DU MENU SUIT L'ECHELLE DE LA POLICE.
+//
+//  « quand on agrandit ce n espas harmonieux... », dit avec une capture du
+//  menu au cran 140 %. Mesure du meme soir, cran 140 : le menu tient 320 px,
+//  son contenu en demande 327, le bouton de la cle depasse de 7 px, et cinq
+//  libelles sont coupes, dont « Abweichungen & Maßnahmen » a qui il manque
+//  81 px. La cause n'est pas dans les libelles : la colonne du menu etait
+//  ecrite en PIXELS (236 px au bureau, 200 px sous 1020 px, 320 px pour le
+//  tiroir) pendant que tout ce qu'elle contient suit « --fs-* ». Le texte
+//  grandissait dans un contenant qui ne grandissait pas.
+//
+//  Ces trois largeurs passent donc par la meme porte que la police :
+//  « fsVariablen » les recalcule au meme cran, et la feuille ne connait plus
+//  que les variables. Au cran 100 % les valeurs sont celles d'avant, au
+//  pixel pres ; aucune autre largeur de l'app ne bouge.
+// ============================================================
+export const SEITE_SKALA = {
+  "--side-w": 236,      // la colonne du menu au bureau
+  "--side-w-eng": 200,  // la meme sous 1020 px, ou l'ecran est compte
+  "--side-w-max": 320,  // le plafond du tiroir, sous 86vw
+};
+
 export const css=`
 :root{--r:14px;--r2:18px;--sh:0 1px 2px rgba(16,19,25,.05),0 4px 16px rgba(16,19,25,.06);--sh2:0 8px 30px rgba(16,19,25,.12);
  --jf:${FONT_STACK};--jf-mono:${FONT_MONO};
- ${Object.entries(FS_SKALA).map(([n, v]) => `${n}:${v}px`).join(";")}}
+ ${Object.entries(FS_SKALA).map(([n, v]) => `${n}:${v}px`).join(";")};
+ ${Object.entries(SEITE_SKALA).map(([n, v]) => `${n}:${v}px`).join(";")}}
 *{box-sizing:border-box}body{margin:0}button{cursor:pointer;font-family:inherit}a{font-family:inherit;text-decoration:none}
 .app-bg{min-height:100vh;background:${C.paper};font-family:var(--jf);color:${C.ink};
  background-image:radial-gradient(1100px 480px at 85% -8%,rgba(194,154,75,.06),transparent 60%),radial-gradient(900px 420px at -8% 2%,rgba(47,115,119,.05),transparent 55%)}
@@ -165,7 +189,7 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
 .lg-foot{margin-top:18px;color:${C.slate2};font-size:var(--fs-xs)}
 
 /* ---------- Dispo Shell ---------- */
-.shell{display:grid;grid-template-columns:236px 1fr;min-height:100vh}
+.shell{display:grid;grid-template-columns:var(--side-w) 1fr;min-height:100vh}
 /* Capture du 11.09.2026 : "le menu doit rester accessible meme en defilant".
    La coquille est deja pensee pour ca -- position:sticky + height:100vh ici,
    .side-nav plus bas garde son propre defilement interne (flex:1;
@@ -818,7 +842,7 @@ td.r,th.r{white-space:nowrap}
 }
 
 /* ---------- Responsive ---------- */
-@media(max-width:1020px){.shell{grid-template-columns:200px 1fr}.kpis.big{grid-template-columns:repeat(4,1fr)}.cock-cols{grid-template-columns:1fr}}
+@media(max-width:1020px){.shell{grid-template-columns:var(--side-w-eng) 1fr}.kpis.big{grid-template-columns:repeat(4,1fr)}.cock-cols{grid-template-columns:1fr}}
 @media(max-width:820px){
  .login{grid-template-columns:1fr}.lg-brand{padding:34px 24px}.lg-brand h1{font-size:42px}
  .shell{grid-template-columns:1fr}
@@ -5081,7 +5105,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
       tiroir qui defile, pas la page derriere (le corps est verrouille par la
       coquille, App.jsx). -- */
 @media(max-width:820px){
-  .side.no-print{width:min(86vw,320px);max-width:320px;overscroll-behavior:contain}
+  .side.no-print{width:min(86vw,var(--side-w-max));max-width:var(--side-w-max);overscroll-behavior:contain}
   .side-nav{overflow-y:auto;overscroll-behavior:contain;-webkit-overflow-scrolling:touch}
   .side-foot{position:relative;z-index:1}
   /* deux colonnes de tuiles entre 420 et 820 px (une seule sous 420, bloc V19) */
@@ -18435,6 +18459,29 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
  .ja-reiter{gap:0}
  .ja-reit{font-size:var(--t-klein)}
 }
+/* ============================================================
+   CLAUSE 437 — CE QUI DEBORDAIT AU PIED DU MENU.
+
+   Les LIBELLES ne changent pas de regle : une clause du 18.07 dit « les noms
+   ne doivent pas deborder ou avoir d'Umbruch », donc une ligne et une
+   ellipse, et c'est la LARGEUR du menu qui doit suivre l'echelle, pas le
+   texte qui doit se replier. Un premier essai les faisait passer a la ligne :
+   il contredisait cette clause, il est retire.
+
+   Reste ce qui n'est pas un nom : la rangee du pied (lune, crans, cle,
+   police) depassait de 7 px au cran 140 parce qu'elle ne se replie pas. Elle
+   se replie maintenant, et les entrees gardent leur hauteur de pouce.
+   ============================================================ */
+.side-foot{flex-wrap:wrap}
+.side-grp-items button,.side-grp-h,.side-ordnung-b{min-height:44px}
+/* La case a cocher de « Nach Nutzung ordnen » etait coupee en deux. Les deux
+   span du bouton sont freres, et la regle generique du menu
+   (.side-nav button:not(.side-grp-h)>span) les rend tous deux retractables :
+   le glyphe se trouvait dans une boite de 10 px alors qu il en demande 25.
+   Un signe n est pas un nom, il ne s ellipse pas, il ne retrecit pas. */
+.side-nav .side-ordnung-b>span:first-child{flex:0 0 auto;overflow:visible;text-overflow:clip}
+/* ---- fin CLAUSE 437 ---- */
+
 /* ---- fin S10 quater JOSAN-ASSISTENT ---- */
 
 /* ============================================================
@@ -18469,5 +18516,8 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 /* Sous 621 px, le corps est le TIROIR (.pa2-koerper.pa2-auf, 86vh, defile
    deja) : la regle du bureau ne le touche pas. */
 /* ---- fin WORTLAUT 437 ---- */
+/* ---- WORTLAUT 435 bis : le geste « Zeile löschen » de la ligne de personne ---- */
+.k2-zeile-weg{margin-left:var(--sp-1,4px);padding:var(--sp-1,4px) var(--sp-2,8px);flex:none}
+/* ---- fin WORTLAUT 435 bis ---- */
 
 `;
