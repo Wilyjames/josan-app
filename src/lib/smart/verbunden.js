@@ -372,15 +372,36 @@ function bestaetigungDerSchicht(welt, sid) {
 //  Les LIGNES viennent de l'écran : `lohnZeilenAus` demande le résultat d'un
 //  calcul de paie (`res`), les avances et les retenues carburant, que seul
 //  l'écran du Lohn possède. On les lit du monde, on ne les refabrique pas.
+//
+//  ============================================================
+//  07.10.2026 — DEUX SOURCES, DEUX GARDES, ET UN `|| []` QUI MENTAIT.
+//
+//  La première version écrivait `welt.kraftstoffAbzuege || []`. Personne
+//  n'écrit ce champ : NULLE PART dans la maison. La liste des retenues était
+//  donc toujours vide, la règle ⑧ du Prüfassistent (« la retenue carburant en
+//  attente est invisible ») ne pouvait rien trouver, et le groupe concluait
+//  « Keine Abweichung im Lohn ». Un calme FAUX, produit par le repli lui-même,
+//  et c'est exactement le garde-fou qui cache le manque. Le banc
+//  `audit-gesten-und-gardes` ③ l'a nommé par son fichier et sa ligne.
+//
+//  LE NOM VIENT DE SON PRODUCTEUR, pas de moi : ces objets sont les Lohnabzüge
+//  de `modules/kraftstoff` (`useLohnabzuege().offen`), ce que `LohnBereich`
+//  passe au Prüfassistent. Le monde les porte donc sous `lohnabzuege`.
+//
+//  ET AUCUN ÉCRAN NE LES DONNE ENCORE. Le groupe dit alors « cette source ne
+//  m'a pas été donnée », ce qui est vrai, visible, et réparable par une ligne
+//  chez l'hôte. Il ne dit pas « rien à signaler », ce qui serait faux et
+//  invisible. Une source absente et un zéro ne disent pas la même chose.
 // ------------------------------------------------------------
 function lohnDerPerson(welt, name) {
   if (!hat(welt, "lohnRes")) return ungelesen("Lohn des Monats", "radar", "quelle_fehlt");
+  if (!hat(welt, "lohnabzuege")) return ungelesen("Lohn des Monats", "radar", "quelle_fehlt");
   const zeilen = lohnZeilenAus({
     res: welt.lohnRes,
-    vorschuesse: welt.vorschuesse || [],
-    kraftstoff: welt.kraftstoffAbzuege || [],
-    statusMap: welt.statusMap || null,
-    sd: welt.stammdaten || null,
+    vorschuesse: hat(welt, "vorschuesse") ? welt.vorschuesse : [],
+    kraftstoff: welt.lohnabzuege,
+    statusMap: hat(welt, "statusMap") ? welt.statusMap : null,
+    sd: hat(welt, "stammdaten") ? welt.stammdaten : null,
   });
   const meine = zeilen.filter((z) => gleicherName(z.name, name));
   const anomalien = lohnAnomalien(meine, welt.lohnRegeln || null, welt.jetzt || null)

@@ -36,6 +36,37 @@ import { describe, it, expect, vi } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { PHASEC_SCHIRME_ANKER, PHASEC_ANKER, schirmVonAnker } from "../anker.js";
+import { SMART_ANKER_LISTE } from "../../smart/anker.js";
+import { KETTEN_ANKER, KETTEN_SCHRITT_ANKER, KETTEN_KANDIDAT_ANKER, istKettenBlockAnker } from "../../ketten/anker.js";
+
+// ============================================================
+//  LES ANCRES QUI NE SONT PAS À CES ÉCRANS, ET QUI SONT QUAND MÊME PEINTES.
+//
+//  07.10.2026. L AKTE monte désormais trois composants qui vivent ailleurs :
+//  deux blocs de chaîne (modules/ketten) et le volet « Verbunden »
+//  (modules/smart). Leurs ancres apparaissent donc au rendu de l AKTE, et le
+//  sens ② les a vues : peintes, déclarées nulle part.
+//
+//  CE QU IL NE FALLAIT PAS FAIRE : les inscrire ici. La forme de ce registre
+//  exige un préfixe d ÉCRAN, et ces composants se montent dans PLUSIEURS
+//  écrans : le jour où le Kasten montre le même volet, les mêmes noms seraient
+//  déclarés une seconde fois, et deux registres diraient la même prise.
+//
+//  CE QUE CE BLOC FAIT À LA PLACE, et il RESSERRE la garde au lieu de la
+//  relâcher : une ancre étrangère est acceptée SEULEMENT si elle est déclarée
+//  au registre de son propre composant. Peinte et déclarée dans AUCUN des
+//  trois, elle reste rouge. Avant, on aurait pu la faire taire en l écrivant
+//  ici, où elle n a rien à faire.
+// ============================================================
+const FREMDE_REGISTER = new Set([...SMART_ANKER_LISTE, ...KETTEN_ANKER]);
+
+/** Vrai quand l ancre est déclarée au registre d un AUTRE module. */
+function istFremdErklaert(nom) {
+  if (FREMDE_REGISTER.has(nom)) return true;
+  if (istKettenBlockAnker(nom)) return true;
+  // Les ancres indexées des chaînes : un code d étape, un rang de candidat.
+  return nom.startsWith(KETTEN_SCHRITT_ANKER) || nom.startsWith(KETTEN_KANDIDAT_ANKER);
+}
 
 // Les écrans lisent : on leur rend du vide LU (`[]`) plutôt que du non-lu
 // (`undefined`), pour que leurs listes se peignent au lieu de rester sur
@@ -367,9 +398,28 @@ describe("REGISTRE · ① bis les ancres qu un rendu statique n atteint pas", ()
 describe("REGISTRE · ② toute ancre PEINTE est déclarée", () => {
   it("aucune ancre n entre dans le code sans entrer au registre", () => {
     const inconnues = [...PEINTES.entries()]
-      .filter(([nom]) => !PHASEC_ANKER.has(nom))
+      .filter(([nom]) => !PHASEC_ANKER.has(nom) && !istFremdErklaert(nom))
       .map(([nom, v]) => nom + " (peinte par : " + v.passe + ")");
     expect(inconnues, "ancre peinte à l écran et déclarée nulle part").toEqual([]);
+  });
+
+  it("TÉMOIN — l échappatoire ne couvre que ce qui est VRAIMENT déclaré ailleurs", () => {
+    // Sans ce cas, `istFremdErklaert` pourrait s élargir jusqu à tout laisser
+    // passer, et le sens ② serait vert en ne mesurant plus rien.
+    expect(istFremdErklaert("verbunden-schirm"), "déclarée chez smart").toBe(true);
+    expect(istFremdErklaert("kette.audit_probe.block"), "déclarée chez ketten").toBe(true);
+    for (const faux of ["verbunden-erfunden", "kette.audit_probe.erfunden",
+      "kette.erfunden", "dossier.erfunden", "akte.erfunden"]) {
+      expect(istFremdErklaert(faux), faux + " ne devrait être déclarée nulle part").toBe(false);
+    }
+  });
+
+  it("les ancres étrangères peintes ici le sont par un composant monté, et elles existent", () => {
+    const fremde = [...PEINTES.keys()].filter((n) => !PHASEC_ANKER.has(n));
+    expect(fremde.length, "aucune ancre étrangère : le bloc mesurerait du vide")
+      .toBeGreaterThan(0);
+    expect(fremde.filter((n) => !istFremdErklaert(n)), "étrangère et déclarée nulle part")
+      .toEqual([]);
   });
 });
 

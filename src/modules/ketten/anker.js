@@ -52,3 +52,42 @@ export const KETTEN_SCHRITT_ANKER = "kette.schritt-";
 
 /** Le préfixe d'une ancre de candidat, suivi de son rang. */
 export const KETTEN_KANDIDAT_ANKER = "kette.kandidat-";
+
+// ============================================================
+//  07.10.2026 · LES ANCRES D'UN BLOC DE CHAÎNE POSÉ DANS UN ÉCRAN HÔTE.
+//
+//  `AufgabenKetteBlock` se monte DANS un écran qui existe déjà (l'AKTE porte
+//  la chaîne de l'Audit-Probe et celle du nouveau chantier). Il écrit quatre
+//  ancres, et chacune porte le CODE de sa chaîne : deux blocs dans le même
+//  écran auraient sinon le même nom, et `querySelector` en prendrait un au
+//  hasard — exactement ce que la règle d'unicité interdit.
+//
+//  POURQUOI ELLES VIVENT ICI ET PAS CHEZ L'HÔTE. Le banc des ancres de la
+//  phase C les a trouvées peintes dans l'AKTE et déclarées nulle part. Les
+//  inscrire au registre de la phase C aurait été faux : sa forme exige un
+//  préfixe d'ÉCRAN, et ces noms sont ceux d'un composant que plusieurs écrans
+//  montent. Une prise a UN registre, celui de son composant ; l'hôte ne
+//  déclare que SA section (`akte.audit-kette`, `akte.neuer-auftrag-schirm`).
+//
+//  LE CODE N'EST PAS LIBRE : c'est celui d'une chaîne du catalogue, et il
+//  porte des traits bas (`audit_probe`, `neuer_auftrag`). Le nom complet ne
+//  suit donc pas la forme `<ecran>.<nom>` des registres d'écran — il a deux
+//  points et un trait bas —, et c'est voulu : il nomme un bloc, pas un écran.
+// ============================================================
+
+/** Les quatre suffixes d'un bloc de chaîne, après `kette.<code>`. */
+export const KETTEN_BLOCK_TEILE = Object.freeze(["block", "oeffnen", "lage", "lage-stumm"]);
+
+/** L'ancre d'un bloc de chaîne, pour un code et un suffixe donnés. Écrite
+ *  aussi en clair dans le composant, pour la même raison que
+ *  `KETTEN_SCHRITT_ANKER` : le juge du registre lit les sources et n'interpole
+ *  pas une constante. Le banc de rendu croise les deux. */
+export const kettenBlockAnker = (code, teil) => `kette.${String(code || "")}.${String(teil || "")}`;
+
+/** Vrai pour un nom de la forme `kette.<code>.<suffixe connu>`. Un suffixe
+ *  INCONNU rend faux : une ancre neuve posée dans ce composant doit entrer
+ *  dans `KETTEN_BLOCK_TEILE`, sinon elle n'est déclarée nulle part. */
+export function istKettenBlockAnker(nom) {
+  const m = /^kette\.([a-z0-9_]+)\.([a-z-]+)$/.exec(String(nom || ""));
+  return !!m && KETTEN_BLOCK_TEILE.includes(m[2]);
+}
