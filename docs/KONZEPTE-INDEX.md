@@ -54,6 +54,7 @@ for f in docs/KONZEPT*.md; do d=$(git log --diff-filter=A --format=%ad --date=sh
 
 20. [Josan-Assistent version 5 et SMART, deuxième étage](KONZEPT-JOSAN-ASSISTENT-V5-SMART-2026-10-07.md). Un seul collègue qui comprend, qui prévient, qui exécute ; le Planungsassistent et le Prüfassistent deviennent ses deux mains ; clause 380 ; remplacé le même jour par la version 2.
 21. [Josan-Assistent et SMART, version 2](KONZEPT-JOSAN-ASSISTENT-V5-SMART-2026-10-07-V2.md). Visible partout (bouton, bande, Lage, « Verbunden », les sept mots), complet pour les seize profils, le catalogue de tout ce qu'on peut demander et confier à Josan, le dossier de décision comme fil ; clauses 381 à 384 ; les onze questions tranchées le 07.10, réponses au §15 ; accepté ; en exécution par la clause 385.
+22. [La navigation : aller partout, revenir, savoir où l'on est](KONZEPT-NAVIGATION-2026-10-07.md). Chaque endroit de l'app a une adresse (Retour du navigateur et du téléphone, lien, rechargement), le fil d'Ariane, la loupe Ctrl+K qui ouvre la chose trouvée, les récents, les favoris au-dessus des quinze groupes, les raccourcis ; droits, menus sacrés (n°60) et registre P5 gardés ; clause 407 ; en attente des huit réponses de son §7.
 
 ## Les quatre versions de l'assistant, et pourquoi elles coexistent
 
