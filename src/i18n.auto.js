@@ -1,6 +1,11 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 07.10.2026 - clause 407, navigation, lot N1 : l adresse de l endroit
+    "Link kopieren": "Copier le lien",
+    "Link kopiert": "Lien copié",
+    "Nicht mehr vorhanden": "N'existe plus",
+    "Diese Woche ist nicht mehr vorhanden.": "Cette semaine n'existe plus.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Status für diesen Tag setzen oder abwählen: mehrere Status sind möglich, sie schlagen den aus dem Zeitraum abgeleiteten Status": "Poser ou retirer un statut pour ce jour : plusieurs statuts sont possibles, ils l'emportent sur le statut déduit de la période",
     "Auf dieser Baustelle ist noch niemand eingeplant — ein Leistungsnachweis braucht mindestens eine eingeplante Person.": "Personne n'est encore planifié sur ce chantier — un Leistungsnachweis a besoin d'au moins une personne planifiée.",
@@ -12918,6 +12923,11 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 07.10.2026 - clause 407, navigation, lot N1 : l adresse de l endroit
+    "Link kopieren": "Copy link",
+    "Link kopiert": "Link copied",
+    "Nicht mehr vorhanden": "No longer exists",
+    "Diese Woche ist nicht mehr vorhanden.": "This week no longer exists.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Status für diesen Tag setzen oder abwählen: mehrere Status sind möglich, sie schlagen den aus dem Zeitraum abgeleiteten Status": "Set or unset a status for this day: several statuses are possible, they override the status derived from the period",
     "Auf dieser Baustelle ist noch niemand eingeplant — ein Leistungsnachweis braucht mindestens eine eingeplante Person.": "Nobody is planned on this site yet — a Leistungsnachweis needs at least one planned person.",
@@ -25814,6 +25824,11 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 07.10.2026 - clause 407, navigation, lot N1 : l adresse de l endroit
+    "Link kopieren": "Bağlantıyı kopyala",
+    "Link kopiert": "Bağlantı kopyalandı",
+    "Nicht mehr vorhanden": "Artık mevcut değil",
+    "Diese Woche ist nicht mehr vorhanden.": "Bu hafta artık mevcut değil.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Status für diesen Tag setzen oder abwählen: mehrere Status sind möglich, sie schlagen den aus dem Zeitraum abgeleiteten Status": "Bu gün için durum ekle veya kaldır: birden fazla durum mümkündür, bunlar dönemden türetilen durumun önüne geçer",
     "Auf dieser Baustelle ist noch niemand eingeplant — ein Leistungsnachweis braucht mindestens eine eingeplante Person.": "Bu şantiyede henüz kimse planlanmadı — bir Leistungsnachweis en az bir planlanmış kişi gerektirir.",
@@ -38710,6 +38725,11 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 07.10.2026 - clause 407, navigation, lot N1 : l adresse de l endroit
+    "Link kopieren": "Kopiuj link",
+    "Link kopiert": "Link skopiowany",
+    "Nicht mehr vorhanden": "Już nie istnieje",
+    "Diese Woche ist nicht mehr vorhanden.": "Ten tydzień już nie istnieje.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Status für diesen Tag setzen oder abwählen: mehrere Status sind möglich, sie schlagen den aus dem Zeitraum abgeleiteten Status": "Ustaw lub usuń status na ten dzień: możliwych jest kilka statusów, mają pierwszeństwo przed statusem wynikającym z okresu",
     "Auf dieser Baustelle ist noch niemand eingeplant — ein Leistungsnachweis braucht mindestens eine eingeplante Person.": "Na tej budowie nikt nie jest jeszcze zaplanowany — Leistungsnachweis wymaga co najmniej jednej zaplanowanej osoby.",
@@ -51612,6 +51632,11 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 07.10.2026 - clause 407, navigation, lot N1 : l adresse de l endroit
+    "Link kopieren": "Copiază linkul",
+    "Link kopiert": "Link copiat",
+    "Nicht mehr vorhanden": "Nu mai există",
+    "Diese Woche ist nicht mehr vorhanden.": "Această săptămână nu mai există.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Status für diesen Tag setzen oder abwählen: mehrere Status sind möglich, sie schlagen den aus dem Zeitraum abgeleiteten Status": "Setează sau elimină un statut pentru această zi: sunt posibile mai multe statute, ele prevalează asupra statutului dedus din perioadă",
     "Auf dieser Baustelle ist noch niemand eingeplant — ein Leistungsnachweis braucht mindestens eine eingeplante Person.": "Nimeni nu este încă planificat pe acest șantier — un Leistungsnachweis are nevoie de cel puțin o persoană planificată.",

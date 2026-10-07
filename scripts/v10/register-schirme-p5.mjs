@@ -557,6 +557,48 @@ schirme.push({
   ],
 });
 
+// ============================================================
+//  07.10.2026 · CLAUSE 407 (concept de la navigation, réponses de la clause
+//  417) — LA NAVIGATION D'ENSEMBLE. Une entrée qui grandit lot par lot :
+//  N1 l'adresse de l'endroit et « Link kopieren ».
+// ============================================================
+schirme.push({
+  id: "navigation",
+  titel: "La navigation — l'adresse de l'endroit, Retour, lien",
+  geboren: "2026-10-07",
+  klausel: "407, 417",
+  phase: "Navigation · N1 (l'adresse)",
+  datei: "src/legacy/App.jsx",
+  profile: ["einsatzleiter", "teamleiter", "lnb", "verwaltung", "lohn",
+    "material", "fuhrpark", "kraftstoff", "unterkunft", "fahrgemeinschaft",
+    "statistiker", "projektmanager", "chefin", "master"],
+  tueren: [{
+    weg: "N'importe quel écran > la barre du haut",
+    sicht: "*", wirt: "src/legacy/App.jsx", anker: ["schale-schirm-titel"],
+  }],
+  anker: ["nav.link-kopieren"],
+  rezepte: [
+    {
+      id: "nav-r1",
+      titel: "Chaque endroit a une adresse, et Retour y revient",
+      gesten: ["Ouvrir PLANUNG > Wochenplan, ouvrir le Kasten d'une Baustelle, puis ouvrir la Lage, puis Retour du navigateur deux fois, en lisant schale-schirm-titel à chaque pas."],
+      lesen: ["La barre du navigateur lit /plan/kw<semaine>-<année>/kasten-<n>, puis /lage ; le premier Retour rouvre le Wochenplan avec le même Kasten ouvert, le second le referme ; la page n'a jamais quitté l'app."],
+    },
+    {
+      id: "nav-r2",
+      titel: "Un rechargement rouvre le même endroit, et une adresse n'est pas un droit",
+      gesten: ["Sur /plan/kw<semaine>-<année>/kasten-<n>, recharger ; puis, sous un profil qui n'a pas le Wochenplan, ouvrir la même adresse, et lire schale-schirm-titel."],
+      lesen: ["Après le rechargement le même Kasten est ouvert ; sous l'autre profil l'écran d'arrivée reste, un avis nomme l'écran et le profil, et le Verlauf porte zugriff_verweigert."],
+    },
+    {
+      id: "nav-r3",
+      titel: "« Link kopieren » donne l'adresse, sans nom",
+      gesten: ["Ouvrir le dossier d'une décision depuis la bande, puis toucher nav.link-kopieren."],
+      lesen: ["L'avis dit « Link kopiert » ; l'adresse copiée finit par /dossier-<empreinte> et ne contient aucun nom de personne ni de client."],
+    },
+  ],
+});
+
 schirme.push({
   id: "sakra-mappe",
   titel: "Sakra-Mappe — l'accueil du jour du Mitarbeiter (section 5, écran 16)",

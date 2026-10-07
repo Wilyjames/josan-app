@@ -17,7 +17,7 @@ import { schriftAnwenden, normUi, stufeVerschieben, SCHRIFTEN, SCHRIFT_STUFEN, l
 import { menueAnsichtNorm, menueZuSchalten, istGruppeZu, menueZaehler, zaehlerAnzeige,
   gruppenZaehler, ohneKlammer, nutzungJeAnsicht, gruppenOrdnen, mobbarAnsichten } from "../lib/menue.js";
 // La file unique (F5, D1) : un chiffre par module, une seule source.
-import { zaehlerFuerMenue, zaehlerUnvollstaendig } from "../lib/entscheidungen.js";
+import { zaehlerFuerMenue, zaehlerUnvollstaendig, entscheidungenFuer } from "../lib/entscheidungen.js";
 // La SEULE fabrique du monde que les écrans passent à la file (D4) : une source
 // absente y reste absente, et la file la rend « nicht gemessen ».
 import { weltFuerKoordination } from "../modules/koordination/sichten.js";
@@ -228,6 +228,10 @@ import Herkunft from "../modules/smart/components/Herkunft.jsx";
 import { lageFuer } from "../lib/smart/lage.js";
 // 07.10.2026 · SMART v2, lot F (fenêtre WhatsApp) — la page du dossier de décision.
 import { dossierFuer } from "../lib/smart/dossier.js";
+// Clause 407, lot N1 : l'adresse de l'endroit (chemin, Retour, lien).
+import { adresseBauen, adresseLesen, adresseNormal, akteObjekt, akteSchluessel, idZurEmpreinte, wocheAusSegment } from "../lib/navigation/adresse.js";
+import { ortAbonnieren, ortMelden, ortStand } from "../lib/navigation/ort.js";
+import { phaseCOeffnen, phaseCSchliessen, phaseCStand } from "../lib/phasec.js";
 import DossierSchirm from "../modules/smart/components/DossierSchirm.jsx";
 import { DIMENSIONEN } from "../lib/smart/dimensionen.js";
 import { lageMitarbeiter } from "../lib/smart/lageMitarbeiter.js";
@@ -4455,6 +4459,100 @@ function Dispo(props){
     // la REGLE (`z.name`), jamais devine ici.
     if(z.view==="loehne"&&z.name)setSatzZiel({name:z.name,t:Date.now()});};
   // ============================================================
+  //  07.10.2026 · CLAUSE 407, LOT N1 — CHAQUE ENDROIT A UNE ADRESSE.
+  //  (docs/KONZEPT-NAVIGATION-2026-10-07.md §3.1 ; clause 417 : 1A, 2B.)
+  //
+  //  L'écran vivait dans un état React et jamais dans la barre du
+  //  navigateur : Retour quittait l'app, le geste retour du téléphone aussi,
+  //  un rechargement ramenait à l'écran d'arrivée. L'adresse s'écrit
+  //  maintenant à chaque changement d'écran, de semaine ou de chose ouverte
+  //  (Kasten, Akte, dossier), et se relit au chargement et au Retour.
+  //
+  //  UNE ADRESSE N'EST PAS UN DROIT : la relecture passe par `go`, qui refuse
+  //  avec son motif et l'écrit au Verlauf comme pour un clic. Une chose qui
+  //  n'existe plus se DIT (« Nicht mehr vorhanden »), elle n'ouvre pas un
+  //  écran vide.
+  //
+  //  UNE RELECTURE PREND PLUSIEURS RENDUS (l'écran, puis la semaine, puis le
+  //  Kasten que le Wochenplan ouvre à son montage). Pendant qu'elle arrive,
+  //  rien ne s'écrit : sinon chaque étape poserait une entrée d'historique,
+  //  et Retour reviendrait sur un endroit à moitié ouvert. Au bout d'une
+  //  seconde et demie, ce qui est réellement ouvert remplace l'adresse.
+  // ============================================================
+  const[ortDerSchirme,setOrtDerSchirme]=useState(()=>ortStand());
+  useEffect(()=>ortAbonnieren(setOrtDerSchirme),[]);
+  const ortObjekt=(()=>{
+    if(smartDossier)return{art:"dossier",id:smartDossier};
+    const pc=ortDerSchirme.phasec;
+    if(pc&&pc.schirm==="akte"&&pc.baustelleKey){const o=akteObjekt(data.weeks,pc.baustelleKey);if(o)return o;}
+    if(view==="plan"&&ortDerSchirme.kasten!=null)return{art:"kasten",bi:ortDerSchirme.kasten};
+    return null;})();
+  const ortPfad=adresseBauen({view,montag:data.weeks[wi]&&data.weeks[wi].monday,objekt:ortObjekt});
+  const ortPfadRef=useRef(ortPfad);
+  const ortGeschrieben=useRef(false);
+  const ortZiel=useRef(null);
+  const ortDossierWartet=useRef(null);
+  const ortSchreiben=(pfad,ersetzen)=>{try{
+    if(window.location.pathname===pfad)return;
+    const z=pfad+window.location.search;
+    if(ersetzen)window.history.replaceState({josanOrt:pfad},"",z);else window.history.pushState({josanOrt:pfad},"",z);
+  }catch{/* historique refusé (contexte restreint) : l'écran est ouvert, cela suffit */}};
+  const ortAnwenden=(a)=>{
+    if(!a)return;
+    const zielPfad=adresseNormal(a);
+    ortZiel.current={pfad:zielPfad};
+    setTimeout(()=>{if(ortZiel.current&&ortZiel.current.pfad===zielPfad){ortZiel.current=null;ortSchreiben(ortPfadRef.current,true);}},1500);
+    if(a.view!==view&&!go(a.view)){ortZiel.current=null;ortSchreiben(ortPfadRef.current,true);return;}
+    let idx=wi;
+    if(a.kw){const i=wocheAusSegment(data.weeks,a.kw);
+      if(i>=0){idx=i;if(i!==wi)setWi(i);}
+      else props.toast&&props.toast(tt("Diese Woche ist nicht mehr vorhanden."),"warn");}
+    const o=a.objekt;
+    // Ce qui est ouvert et que l'adresse ne vise pas se referme : Retour
+    // depuis un dossier ouvert revient à l'écran sans dossier.
+    if(smartDossier&&!(o&&o.art==="dossier"))setSmartDossier(null);
+    const pc=phaseCStand();
+    if(pc&&pc.schirm==="akte"&&!(o&&o.art==="akte"))phaseCSchliessen();
+    if(ortDerSchirme.kasten!=null&&!(o&&o.art==="kasten"))setPlanZiel({zu:true,t:Date.now()});
+    if(!o)return;
+    const nichtMehr=()=>props.toast&&props.toast(tt("Nicht mehr vorhanden"),"warn");
+    if(o.art==="kasten"){const w=data.weeks[idx];
+      if(a.view==="plan"&&w&&w.blocks&&w.blocks[o.bi])setPlanZiel({bi:o.bi,weekTag:w.tag,t:Date.now()});else nichtMehr();}
+    else if(o.art==="akte"){const k=akteSchluessel(data.weeks,o);
+      if(k)phaseCOeffnen({schirm:"akte",baustelleKey:k});else nichtMehr();}
+    else if(o.art==="dossier"){ortDossierWartet.current=o.empreinte;ortDossierAufloesen();}};
+  // Le dossier se retrouve par son empreinte parmi les décisions du profil ;
+  // tant que la file n'est pas lue, il attend (effet ci-dessous).
+  const ortDossierAufloesen=()=>{const e=ortDossierWartet.current;if(!e||!menueWelt)return;
+    let ids;try{ids=entscheidungenFuer(drole,menueWelt).map(x=>x&&x.id);}catch{ids=[];}
+    if(!ids.length)return;
+    ortDossierWartet.current=null;
+    const id=idZurEmpreinte(ids,e);
+    if(id)setSmartDossier(id);else props.toast&&props.toast(tt("Nicht mehr vorhanden"),"warn");};
+  const ortAnwendenRef=useRef(ortAnwenden);
+  // Les deux références suivent le dernier rendu (jamais écrites pendant le rendu).
+  useEffect(()=>{ortPfadRef.current=ortPfad;ortAnwendenRef.current=ortAnwenden;});
+  useEffect(()=>{ortDossierAufloesen();},[menueWelt,drole]);
+  // Au montage : l'adresse du chargement (lien, rechargement, retour après
+  // la fin de session) est relue une fois.
+  useEffect(()=>{if(typeof window==="undefined"||!window.location)return;
+    ortAnwendenRef.current(adresseLesen(window.location.pathname));},[]);
+  // Retour et Avance du navigateur, geste retour du téléphone. Le mode client
+  // garde son propre piège (`KundenModus.jsx`) : ses entrées ne sont pas les nôtres.
+  useEffect(()=>{if(typeof window==="undefined")return undefined;
+    const an=(e)=>{if(e&&e.state&&e.state.kundenmodus)return;
+      ortAnwendenRef.current(adresseLesen(window.location.pathname));};
+    window.addEventListener("popstate",an);return()=>window.removeEventListener("popstate",an);},[]);
+  useEffect(()=>{if(typeof window==="undefined"||!window.history)return;
+    const z=ortZiel.current;
+    if(z){if(z.pfad===ortPfad){ortZiel.current=null;ortSchreiben(ortPfad,true);}return;}
+    ortSchreiben(ortPfad,!ortGeschrieben.current);ortGeschrieben.current=true;
+  },[ortPfad]);
+  const linkKopieren=()=>{const url=window.location.origin+ortPfad;
+    const ok=()=>props.toast&&props.toast(tt("Link kopiert"),"ok");
+    try{navigator.clipboard.writeText(url).then(ok,()=>props.toast&&props.toast(url,"info"));}
+    catch{props.toast&&props.toast(url,"info");}};
+  // ============================================================
   //  tauschAnwenden — LE VORSCHLAG DEVIENT UN ÉCHANGE RÉEL.
   //
   //  Wilfrid a tranché : « Vorschlag puis confirmation ». L'accord de
@@ -4967,6 +5065,7 @@ function Dispo(props){
           <NotificationBell who={{art:"dispo",drole}} toast={props.toast}
             onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole}))}/>
           <button className="mbt" title={tt("Suche in der ganzen App")} onClick={()=>setSucheOpen(true)}>🔎</button>
+          <button className="mbt m-dup" data-anker="nav.link-kopieren" title={tt("Link kopieren")} aria-label={tt("Link kopieren")} onClick={linkKopieren}>🔗</button>
           {/* m-dup : outils déjà présents dans le pied du tiroir ☰ → masqués sur
               petit écran pour que la barre tienne sur UNE ligne (titre lisible). */}
           <button className="mbt m-dup" title={tt("Hell / Dunkel")} onClick={()=>setUi({...ui,theme:ui.theme==="dunkel"?"hell":"dunkel"})}>{ui.theme==="dunkel"?"☀️":"🌙"}</button>
@@ -6748,8 +6847,13 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // Deep-link cloche : au clic sur une notif « plan », ouvrir le Kasten concerné
   // EN GRAND (Wortlaut 18.07). Déclencheur = planZiel.t. Placé AVANT le early-return
   // (règle des hooks) ; openKasten est résolu à l'exécution du callback.
-  useEffect(()=>{if(planZiel&&planZiel.bi!=null&&week&&week.blocks[planZiel.bi])openKasten(planZiel.bi);
+  useEffect(()=>{if(planZiel&&planZiel.zu){setOpenBi(null);return;}
+    if(planZiel&&planZiel.bi!=null&&week&&week.blocks[planZiel.bi])openKasten(planZiel.bi);
   },[planZiel&&planZiel.t]);
+  // Clause 407, lot N1 : le Kasten ouvert entre dans l'adresse (`/plan/kw41-2026/kasten-3`).
+  // `zu` vient du Retour du navigateur, qui referme le Kasten que l'adresse ne vise plus.
+  useEffect(()=>{ortMelden("kasten",openBi);},[openBi]);
+  useEffect(()=>()=>ortMelden("kasten",null),[]);
   // E6 : l'etat de simulation est un HOOK — il doit vivre au-dessus du retour
   // anticipe, comme le contexte juste en dessous. Pose plus bas, il n'etait
   // appele que sur les rendus qui atteignent cette ligne : l'ordre des hooks

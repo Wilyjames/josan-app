@@ -20,6 +20,7 @@
 import { useEffect, useState } from "react";
 import { faul } from "../../components/FaulerBildschirm.jsx";
 import { phaseCHostSetzen } from "../../lib/phasec.js";
+import { ortMelden } from "../../lib/navigation/ort.js";
 
 const PhaseCSchirme = faul(() => import("./PhaseCSchirme.jsx"));
 
@@ -29,6 +30,10 @@ export default function PhaseCTor(props) {
   // L'abonnement se pose au montage et se retire au démontage : la porte
   // rend elle-même la fonction de retrait, comme `frageHostSetzen`.
   useEffect(() => phaseCHostSetzen(setZiel), []);
+  // Clause 407, lot N1 : l'écran ouvert ici (l'Akte) entre dans l'adresse de
+  // la coque, qui l'écoute par `lib/navigation/ort.js`.
+  useEffect(() => { ortMelden("phasec", ziel); }, [ziel]);
+  useEffect(() => () => ortMelden("phasec", null), []);
 
   if (!ziel) return null;
   return <PhaseCSchirme {...props} ziel={ziel} />;
