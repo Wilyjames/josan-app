@@ -1,0 +1,115 @@
+/* ============================================================
+   SMART · LOT F — LES CLASSES DE LA PAGE DU DOSSIER (§8).
+
+   POURQUOI UN `.css.txt` ET PAS `styles.js` : ce dernier est un GABARIT de
+   chaîne JavaScript, où l'accent grave est interdit, et plusieurs fenêtres y
+   écrivent en même temps. La fenêtre qui tient le style y verse ce bloc d'un
+   seul geste (clause 387). Ce fichier est la matière, pas la pose.
+
+   AUCUNE COULEUR EN DUR : tout vient des variables du thème. Une couleur
+   écrite ici serait fausse en mode sombre, et personne ne le verrait avant la
+   première capture.
+
+   CE QUI DOIT SE VOIR SANS LIRE : une section non lue est grise et porte sa
+   phrase, elle n'est jamais cachée ; une étape remplie, ouverte ou non
+   observée se distingue à l'œil, parce que « non observée » n'est pas
+   « non remplie ».
+   ============================================================ */
+
+.ds { display: flex; flex-direction: column; gap: 10px; }
+
+/* ---- la tête : le fait, et son urgence ---- */
+.ds-head {
+  display: flex; align-items: flex-start; gap: 10px;
+  padding: 12px 14px;
+  border: 1px solid var(--line); border-left-width: 4px;
+  border-radius: 10px; background: var(--card);
+}
+.ds-head-text { flex: 1 1 auto; min-width: 0; }
+.ds-ic { flex: 0 0 auto; font-size: 18px; line-height: 1.2; }
+.ds-satz { font-weight: 800; overflow-wrap: break-word; }
+.ds-ursache { margin-top: 2px; font-size: 12px; color: var(--muted); overflow-wrap: break-word; }
+.ds-stand { flex: 0 0 auto; font-size: 11px; color: var(--muted); white-space: nowrap; }
+
+/* L'urgence vient de la file (`schwere`) et ne se réinvente pas ici. */
+.ds-rot { border-left-color: var(--rot, var(--line)); }
+.ds-orange { border-left-color: var(--orange, var(--line)); }
+.ds-info { border-left-color: var(--line); }
+
+/* ---- les jetons : un état ou un nom, jamais une phrase ---- */
+.ds-marken { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; align-items: center; }
+.ds-dim {
+  font-size: 10px; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px;
+}
+.ds-zahl { font-variant-numeric: tabular-nums; font-weight: 800; }
+.ds-name { font-size: 12px; color: var(--muted); overflow-wrap: break-word; }
+.ds-stumm { font-size: 11px; font-style: italic; color: var(--muted); }
+.ds-ok { font-size: 11px; font-weight: 700; }
+.ds-offen { font-size: 11px; font-weight: 700; color: var(--muted); }
+
+/* ---- les sections repliables ---- */
+.ds-teil { border: 1px solid var(--line); border-radius: 10px; background: var(--card); overflow: hidden; }
+.ds-kopf {
+  display: flex; align-items: center; width: 100%; min-height: 44px;
+  padding: 8px 12px; background: none; border: 0; cursor: pointer;
+  text-align: left; color: var(--text); font: inherit;
+}
+.ds-kopf:hover { background: var(--line-soft); }
+.ds-titel { font-weight: 700; }
+.ds-inhalt { padding: 0 12px 12px; }
+.ds-leer-teil { opacity: .8; }
+
+/* ---- une source non lue : grise, mais JAMAIS cachée ---- */
+.ds-ungelesen { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; }
+.ds-ungelesen-wort { font-size: 11px; font-style: italic; color: var(--muted); }
+.ds-grund { font-size: 12px; color: var(--muted); overflow-wrap: break-word; }
+
+/* ---- les listes ---- */
+.ds-liste { list-style: none; margin: 0; padding: 0; }
+.ds-zeile {
+  display: flex; align-items: center; gap: 8px; flex-wrap: wrap;
+  padding: 6px 0; border-top: 1px solid var(--line-soft);
+}
+.ds-zeile:first-child { border-top: 0; }
+.ds-text { flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; }
+.ds-zeit { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+
+.ds-geh {
+  flex: 0 0 auto; min-height: 32px; padding: 4px 10px;
+  border: 1px solid var(--line); border-radius: 8px;
+  background: var(--card); color: var(--text); font: inherit; font-size: 12px; cursor: pointer;
+}
+.ds-geh:hover { background: var(--line-soft); }
+
+/* ---- les conséquences, groupées par dimension ---- */
+.ds-folge-gruppe { padding: 6px 0; }
+.ds-folge-dim {
+  font-size: 10px; letter-spacing: .04em; text-transform: uppercase;
+  color: var(--muted); margin-bottom: 2px;
+}
+
+/* ---- la chaîne ---- */
+.ds-kette-kopf { display: flex; gap: 8px; align-items: center; padding: 4px 0 8px; flex-wrap: wrap; }
+.ds-kette-stand { font-size: 11px; color: var(--muted); }
+.ds-schritt { font-size: 11px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
+.ds-schritt-erledigt { font-weight: 700; }
+.ds-schritt-offen { color: var(--muted); }
+
+/* ---- la clôture : une condition, pas un bouton ---- */
+.ds-abschluss { padding: 6px 0; overflow-wrap: break-word; }
+.ds-hinweis { font-size: 12px; font-style: italic; color: var(--muted); padding-top: 4px; }
+.ds-leer { padding: 6px 0; font-size: 12px; color: var(--muted); }
+
+/* ---- les paires clé/valeur de l'origine ---- */
+.ds-paare { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 6px 0 0; }
+.ds-paare dt { font-size: 12px; color: var(--muted); }
+.ds-paare dd { margin: 0; overflow-wrap: break-word; min-width: 0; }
+
+@media (max-width: 480px) {
+  .ds-dim { display: none; }
+  .ds-paare { grid-template-columns: 1fr; gap: 0 0; }
+  .ds-paare dt { margin-top: 6px; }
+  .ds-head { padding: 10px; }
+  .ds-stand { display: none; }
+}
