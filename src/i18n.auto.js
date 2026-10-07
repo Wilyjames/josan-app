@@ -2,6 +2,14 @@
 export default {
   "fr": {
     // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
+    "Das darf ich für dich nicht. Soll ich fragen?": "Je n'ai pas le droit de le faire pour toi. Dois-je demander ?",
+    "Frage von Josan, für eine andere Stelle": "Question de Josan, pour un autre service",
+    "Antwort auf deine Frage": "Réponse à ta question",
+    "Diese Frage darf hier niemand beantworten; sie geht an niemanden.": "Personne ici n'a le droit de répondre à cette question ; elle ne part à personne.",
+    "Dafür fehlt dir das Recht auf diesem Schirm.": "Le droit te manque pour cela sur cet écran.",
+    "Ja, fragen": "Oui, demande",
+    "Die Frage an die zuständige Stelle weitergeben": "Transmettre la question au service compétent",
+    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Ohne vorbereiteten Auftrag wird nichts ausgeführt.": "Sans ordre préparé, rien ne s'exécute.",
     "Ein Auftrag ohne Schritte führt nichts aus.": "Un ordre sans étapes n'exécute rien.",
     "Diese Tür gibt der Schirm nicht her; der Schritt wird nicht ausgeführt.": "L'écran ne donne pas cette porte ; l'étape n'est pas exécutée.",
@@ -12737,6 +12745,14 @@ export default {
   },
   "en": {
     // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
+    "Das darf ich für dich nicht. Soll ich fragen?": "I am not allowed to do this for you. Shall I ask?",
+    "Frage von Josan, für eine andere Stelle": "Question from Josan, for another department",
+    "Antwort auf deine Frage": "Answer to your question",
+    "Diese Frage darf hier niemand beantworten; sie geht an niemanden.": "Nobody here may answer this question; it goes to nobody.",
+    "Dafür fehlt dir das Recht auf diesem Schirm.": "You lack the right for this on this screen.",
+    "Ja, fragen": "Yes, ask",
+    "Die Frage an die zuständige Stelle weitergeben": "Pass the question on to the responsible department",
+    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Ohne vorbereiteten Auftrag wird nichts ausgeführt.": "Without a prepared order nothing is carried out.",
     "Ein Auftrag ohne Schritte führt nichts aus.": "An order without steps carries out nothing.",
     "Diese Tür gibt der Schirm nicht her; der Schritt wird nicht ausgeführt.": "The screen does not provide this door; the step is not carried out.",
@@ -25450,6 +25466,14 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
+    "Das darf ich für dich nicht. Soll ich fragen?": "Bunu senin için yapma yetkim yok. Sorayım mı?",
+    "Frage von Josan, für eine andere Stelle": "Josan'dan soru, başka bir birim için",
+    "Antwort auf deine Frage": "Sorunun yanıtı",
+    "Diese Frage darf hier niemand beantworten; sie geht an niemanden.": "Bu soruyu burada kimse yanıtlayamaz; kimseye gitmez.",
+    "Dafür fehlt dir das Recht auf diesem Schirm.": "Bunun için bu ekranda yetkin yok.",
+    "Ja, fragen": "Evet, sor",
+    "Die Frage an die zuständige Stelle weitergeben": "Soruyu yetkili birime ilet",
     // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Ohne vorbereiteten Auftrag wird nichts ausgeführt.": "Hazırlanmış bir görev olmadan hiçbir şey yapılmaz.",
     "Ein Auftrag ohne Schritte führt nichts aus.": "Adımı olmayan bir görev hiçbir şey yapmaz.",
@@ -38165,6 +38189,14 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
+    "Das darf ich für dich nicht. Soll ich fragen?": "Nie wolno mi tego dla ciebie zrobić. Mam zapytać?",
+    "Frage von Josan, für eine andere Stelle": "Pytanie od Josana, do innego działu",
+    "Antwort auf deine Frage": "Odpowiedź na twoje pytanie",
+    "Diese Frage darf hier niemand beantworten; sie geht an niemanden.": "Nikt tutaj nie może odpowiedzieć na to pytanie; nie trafia do nikogo.",
+    "Dafür fehlt dir das Recht auf diesem Schirm.": "Brakuje ci do tego uprawnienia na tym ekranie.",
+    "Ja, fragen": "Tak, zapytaj",
+    "Die Frage an die zuständige Stelle weitergeben": "Przekaż pytanie do właściwego działu",
     // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Ohne vorbereiteten Auftrag wird nichts ausgeführt.": "Bez przygotowanego zlecenia nic nie jest wykonywane.",
     "Ein Auftrag ohne Schritte führt nichts aus.": "Zlecenie bez kroków niczego nie wykonuje.",
@@ -50886,6 +50918,14 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
+    "Das darf ich für dich nicht. Soll ich fragen?": "Nu am voie să fac asta pentru tine. Să întreb?",
+    "Frage von Josan, für eine andere Stelle": "Întrebare de la Josan, pentru alt departament",
+    "Antwort auf deine Frage": "Răspuns la întrebarea ta",
+    "Diese Frage darf hier niemand beantworten; sie geht an niemanden.": "Nimeni de aici nu are voie să răspundă la această întrebare; nu pleacă nicăieri.",
+    "Dafür fehlt dir das Recht auf diesem Schirm.": "Îți lipsește dreptul pentru asta pe acest ecran.",
+    "Ja, fragen": "Da, întreabă",
+    "Die Frage an die zuständige Stelle weitergeben": "Transmite întrebarea departamentului responsabil",
     // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
     "Ohne vorbereiteten Auftrag wird nichts ausgeführt.": "Fără o comandă pregătită nu se execută nimic.",
     "Ein Auftrag ohne Schritte führt nichts aus.": "O comandă fără pași nu execută nimic.",

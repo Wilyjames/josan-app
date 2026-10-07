@@ -22,6 +22,12 @@
 //  AUCUN NOMBRE DANS UN TEXTE. Les phrases du calcul sont des clés de
 //  traduction ; la valeur voyage à côté, dans `zahl`. Une phrase qui porte un
 //  nombre n'est pas une clé, et elle vieillit le jour même.
+//
+//  CE N'EST PAS `lib/herkunft.js`, ET LE MOT EST LE MÊME. Celui-là dit QUI a
+//  posé une Zuordnung et QUAND (un nom et une date lus sur un enregistrement,
+//  Wortlaut du 24.07) ; celui-ci dit D'OÙ VIENT UN NOMBRE calculé. Deux sens
+//  pour un mot, et deux fichiers : qui cherche l'auteur d'une attribution va
+//  là-bas, qui cherche l'histoire d'un chiffre reste ici.
 // ============================================================
 import { clean } from "../format.js";
 import { DIMENSION } from "./dimensionen.js";
