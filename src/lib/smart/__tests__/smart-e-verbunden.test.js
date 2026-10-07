@@ -26,6 +26,9 @@ import { maPlanbar } from "../../../modules/verwaltung/logic.js";
 import { lnWarteschlange, dossierMeta } from "../../../modules/ln/dossier.js";
 import { wasFehlt, zeitbefundId } from "../../../modules/zeitbefund/logic.js";
 import { fahrzeugFuerMitarbeiterAm } from "../../../modules/fuhrpark/logic.js";
+import { arbzgMessung, ARBZG_MINUTEN } from "../../arbzg.js";
+import { DRAUSSEN_STATUS } from "../../../modules/material/logic.js";
+import { varianteText } from "../../zwilling/variante.js";
 
 const ALLE_ANSICHTEN = new Set(Object.values(DISPO_ALLOW).flat());
 
@@ -271,6 +274,88 @@ describe("SMART · E1 · les six sources branchées", () => {
       { ...welt, stammdaten: { mitarbeiter: [] } }))["Fahrzeug"];
     expect(ohneAkte.gelesen).toBe(true);
     expect(ohneAkte.eintraege).toEqual([]);
+  });
+
+  it("㉒bis  la Ruhezeit : `arbzgMessung` et SON seuil, jamais un nombre écrit ici", () => {
+    setBestaetigungsTor(null);
+    const eins = weekEinsaetze(WOCHE);
+    const welt = { weeks: [WOCHE] };
+    const g = nachTitel(verbundenFuer({ art: "schicht", sid: eins[0].id }, welt))["Ruhezeit"];
+    // La semaine est lue : `arbzgMessung` a mesuré.
+    expect(arbzgMessung(WOCHE, eins[0].name).gemessen).toBe(true);
+    expect(g.gelesen).toBe(true);
+    // Le seuil vient de sa source. Un banc qui garde un chiffre périmé ment le
+    // jour où la loi change : on compare à `ARBZG_MINUTEN.ruhe`, pas à 660.
+    for (const e of g.eintraege)
+      expect(e.zahl, "seule une lacune SOUS le seuil entre").toBeLessThan(ARBZG_MINUTEN.ruhe);
+  });
+
+  it("㉒ter  …et une semaine NON LUE ne se lit pas « tout va bien »", () => {
+    // `arbzgMessung` dit elle-même qu'un objet sans `blocks` est une semaine
+    // qu'on n'a pas lue, pas une semaine vide. Le volet recopie ce fait.
+    const ohne = { weeks: [{ tag: "x", monday: "" }] };
+    expect(arbzgMessung(ohne.weeks[0], "Adel Mansour").gemessen).toBe(false);
+    const g = nachTitel(verbundenFuer({ art: "schicht", sid: "s-1" }, ohne))["Ruhezeit"];
+    expect(g.gelesen).toBe(false);
+    expect(g.eintraege).toEqual([]);
+  });
+
+  it("㉒quater  le LN d'une Schicht vient de SON Kasten, pas du titre du chantier", () => {
+    setBestaetigungsTor(null);
+    const eins = weekEinsaetze(WOCHE);
+    const welt = { weeks: [WOCHE], lnState: {}, stammdaten: { mitarbeiter: [] } };
+    const g = nachTitel(verbundenFuer({ art: "schicht", sid: eins[0].id }, welt))["Leistungsnachweis"];
+    expect(g.gelesen).toBe(true);
+    // Chaque entrée doit correspondre à un dossier du MÊME `weekTag` et `bi` :
+    // chercher par le titre rapprocherait deux Kästen homonymes de deux semaines.
+    const dossiers = lnWarteschlange(welt.weeks, welt.lnState, { stammdaten: welt.stammdaten });
+    const erlaubt = new Set(dossiers
+      .filter((d) => d.weekTag === eins[0].weekTag && d.bi === eins[0].block)
+      .map((d) => d.titel));
+    for (const e of g.eintraege)
+      expect([...erlaubt].some((t) => e.namen.includes(t))).toBe(true);
+  });
+
+  it("㉓  le matériel : la DERNIÈRE écriture par article, jamais une somme", () => {
+    // `bestandJeBaustelle` replie l'historique : une ligne par couple
+    // chantier|article, la plus récente. Additionner les mouvements ici
+    // donnerait un stock qui n'est celui de personne.
+    const verlauf = [
+      { baustelle: "Kandel", name: "Warnkegel", menge: 10, status: "auf Baustelle", monday: 1, dtag: 1 },
+      { baustelle: "Kandel", name: "Warnkegel", menge: 3, status: "auf Baustelle", monday: 2, dtag: 1 },
+      { baustelle: "Kandel", name: "Absperrband", menge: 1, status: "zurück", monday: 1, dtag: 1 },
+      { baustelle: "Woerth", name: "Handlampe", menge: 2, status: "auf Baustelle", monday: 1, dtag: 1 },
+    ];
+    const g = nachTitel(verbundenFuer({ art: "baustelle", name: "Kandel" },
+      { materialVerlauf: verlauf }))["Material"];
+    expect(g.gelesen).toBe(true);
+    // Un seul article dehors sur ce chantier, à sa DERNIÈRE quantité.
+    expect(g.eintraege).toHaveLength(1);
+    expect(g.eintraege[0].namen).toContain("Warnkegel");
+    expect(g.eintraege[0].zahl, "3, la dernière écriture — pas 13").toBe(3);
+    // Et « dehors » est ce que la source nomme, pas une liste écrite ici.
+    expect(DRAUSSEN_STATUS).toContain("auf Baustelle");
+  });
+
+  it("㉔  l'Auftrag : les variantes DÉJÀ décidées, et ce qui leur manquait", () => {
+    const g0 = nachTitel(verbundenFuer({ art: "baustelle", name: "Kandel" }, {}))["Auftrag & Machbarkeit"];
+    expect(g0.gelesen).toBe(false);
+    expect(g0.grund).toBe("quelle_fehlt");
+    const welt = { varianten: [
+      { option: "A", status: "angenommen", anfrage: { baustelle: "Kandel" },
+        schnappschuss: { fehlendeQuellen: ["verfuegbarkeit"] } },
+      { option: "B", status: "erfasst", anfrage: { baustelle: "Woerth" }, schnappschuss: { fehlendeQuellen: [] } },
+    ] };
+    const g = nachTitel(verbundenFuer({ art: "baustelle", name: "Kandel" }, welt))["Auftrag & Machbarkeit"];
+    expect(g.gelesen).toBe(true);
+    // La variante de l'autre chantier n'entre pas.
+    expect(g.eintraege.some((e) => e.namen.includes("Variante B"))).toBe(false);
+    expect(g.eintraege.some((e) => e.namen.includes("Variante A"))).toBe(true);
+    // Le mot vient de `varianteText`, pas d'une phrase écrite ici.
+    expect(g.eintraege[0].namen).toContain(varianteText(welt.varianten[0]));
+    // Et ce qui MANQUAIT à la simulation se dit : une variante calculée sur
+    // des sources incomplètes n'est pas un verdict.
+    expect(g.eintraege.some((e) => e.namen.includes("verfuegbarkeit"))).toBe(true);
   });
 
   it("㉒  les six groupes ont QUITTÉ la liste des non branchés", () => {
