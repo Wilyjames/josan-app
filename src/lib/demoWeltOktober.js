@@ -59,6 +59,37 @@ export function lageVon(d) {
  *  Rend `{ stand, fehler }` : par semis, ce qu'il dit avoir posé ; et la liste
  *  des semis qui ont échoué, avec leur motif.
  */
+// ============================================================
+//  07.10.2026 — CE QUE CE SEMIS DIT N'ÉTAIT ENTENDU PAR PERSONNE.
+//
+//  Ce fichier a été écrit pour NOMMER celui qui échoue au lieu de se taire :
+//  il rend `{ stand, fehler }`, et `fehler` porte le module et son motif. Ses
+//  deux appelants, dans `src/legacy/App.jsx`, jetaient ce retour. Ils
+//  n'attrapaient qu'une exception — que le `try` de la boucle empêche
+//  justement de sortir. Un semis de module raté était donc MUET par
+//  construction.
+//
+//  CE QUE ÇA A COÛTÉ, mesuré le 07.10 : le registre des Abweichungen était à
+//  zéro sur ses cinq filtres alors que le semis « qualitaet » doit y poser
+//  cinq dossiers, et rien ne l'a dit. Cinq pas d'un chapitre du Tutorial
+//  visaient des ancres qui, faute de dossier, n'existaient pas.
+//
+//  `semisOktoberSatz` transforme le retour en UNE phrase, ou en `null` quand
+//  il n'y a rien à dire. Les trois états sont distincts, et c'est le fond :
+//  un retour ABSENT n'est pas un semis réussi, et un `fehler` vide n'est pas
+//  un inconnu. L'appelant montre cette phrase ; il ne décide pas de ce
+//  qu'elle contient.
+// ============================================================
+/** La phrase à montrer, ou `null` si tout a posé. */
+export function semisOktoberSatz(ergebnis) {
+  if (!ergebnis || typeof ergebnis !== "object") return "Demo-Saat: kein Ergebnis gelesen.";
+  const fehler = Array.isArray(ergebnis.fehler) ? ergebnis.fehler : null;
+  if (fehler === null) return "Demo-Saat: kein Ergebnis gelesen.";
+  if (!fehler.length) return null;
+  const namen = fehler.map((f) => String(f).split(":")[0].trim()).filter(Boolean);
+  return `Demo-Saat unvollständig: ${namen.join(", ")} (${fehler.length} von ${SCHRITTE.length})`;
+}
+
 export async function seedeDemoOktober(d, { schritte = SCHRITTE } = {}) {
   const l = lageVon(d);
   if (!l.ma.length || !l.w1) return { fehler: ["demoData sans Mitarbeiter ou sans semaine"], stand: {} };

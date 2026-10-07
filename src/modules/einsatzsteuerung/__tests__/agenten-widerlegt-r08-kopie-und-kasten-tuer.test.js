@@ -69,7 +69,10 @@ function quelltext(debut, fin) {
   expect(a, `ancre introuvable : ${debut}`).toBeGreaterThan(-1);
   const b = APP.indexOf(fin, a);
   expect(b, `ancre de fin introuvable : ${fin}`).toBeGreaterThan(a);
-  return APP.slice(a + debut.length, b).trim().replace(/;$/, "");
+  // 07.10.2026 (Wortlaut 435) : le commentaire qui annonce `delB` se pose
+  // entre les deux fonctions. Les lignes `//` de queue sont retirees avant
+  // le `;` final, sinon la source evaluee se terminait par `};` + commentaire.
+  return APP.slice(a + debut.length, b).replace(/(\s*\/\/[^\n]*)+\s*$/, "").trim().replace(/;$/, "");
 }
 
 /** La fonction de production, RENDUE APPELABLE : sa source est evaluee avec
@@ -256,7 +259,7 @@ describe("R08 rejoue · dupB, EXECUTE avec la vraie porte", () => {
   function bank(tuer) {
     const week = KW35();
     const toasts = [];
-    const dup = ausApp("const dupB=", "const delB=async(bi)=>{", {
+    const dup = ausApp("const dupB=", "const delB=async(bi,{nurZeile=false}={})=>{", {
       mut: (fn) => { fn(week); },
       // 03.09.2026 (rejeu des « refutes ») — `dupB` a gagne un DEUXIEME
       // decalage : les Bestaetigungen (conf2) suivent desormais les fils de

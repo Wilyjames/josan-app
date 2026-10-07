@@ -2,6 +2,12 @@
 export default {
   "fr": {
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Diese Personenzeile löschen?": "Supprimer cette ligne de personne ?",
+    "Betroffene Tage": "Jours concernés",
+    "Zeile löschen": "Supprimer la ligne",
+    "Diese Personenzeile löschen": "Supprimer cette ligne de personne",
+    "Zeile gelöscht": "Ligne supprimée",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Diese Zeile wirklich löschen?": "Supprimer vraiment cette ligne ?",
     "nur diese Woche": "cette semaine seulement",
     "Die Baustelle bleibt in den anderen Wochen bestehen.": "Le chantier reste présent dans les autres semaines.",
@@ -12962,6 +12968,12 @@ export default {
   },
   "en": {
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Diese Personenzeile löschen?": "Delete this person row?",
+    "Betroffene Tage": "Affected days",
+    "Zeile löschen": "Delete row",
+    "Diese Personenzeile löschen": "Delete this person row",
+    "Zeile gelöscht": "Row deleted",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Diese Zeile wirklich löschen?": "Really delete this row?",
     "nur diese Woche": "this week only",
     "Die Baustelle bleibt in den anderen Wochen bestehen.": "The site remains in the other weeks.",
@@ -25901,6 +25913,12 @@ export default {
   },
   "tr": {
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Diese Personenzeile löschen?": "Bu kişi satırı silinsin mi?",
+    "Betroffene Tage": "Etkilenen günler",
+    "Zeile löschen": "Satırı sil",
+    "Diese Personenzeile löschen": "Bu kişi satırını sil",
+    "Zeile gelöscht": "Satır silindi",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Diese Zeile wirklich löschen?": "Bu satır gerçekten silinsin mi?",
     "nur diese Woche": "yalnızca bu hafta",
     "Die Baustelle bleibt in den anderen Wochen bestehen.": "Şantiye diğer haftalarda kalmaya devam eder.",
@@ -38839,6 +38857,12 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Diese Personenzeile löschen?": "Usunąć ten wiersz osoby?",
+    "Betroffene Tage": "Dotknięte dni",
+    "Zeile löschen": "Usuń wiersz",
+    "Diese Personenzeile löschen": "Usuń ten wiersz osoby",
+    "Zeile gelöscht": "Wiersz usunięty",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Diese Zeile wirklich löschen?": "Czy na pewno usunąć ten wiersz?",
     "nur diese Woche": "tylko ten tydzień",
@@ -51784,6 +51808,12 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Diese Personenzeile löschen?": "Ștergi acest rând de persoană?",
+    "Betroffene Tage": "Zile afectate",
+    "Zeile löschen": "Șterge rândul",
+    "Diese Personenzeile löschen": "Șterge acest rând de persoană",
+    "Zeile gelöscht": "Rând șters",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Diese Zeile wirklich löschen?": "Chiar ștergeți acest rând?",
     "nur diese Woche": "doar săptămâna aceasta",
