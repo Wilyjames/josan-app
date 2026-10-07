@@ -52,8 +52,9 @@ Le registre fait foi : `docs/ANFORDERUNGEN-WORTLAUT.md`, clauses 374 à 411 (408
 | 407 | Un système de navigation très moderne, professionnel et très poussé dans l'app | Fenêtre Reprise, après ses lots du Mitarbeiter : concept court en QCM d'abord |
 | 408 | Le LN-Manager peut faire une Akte pour faire le Leistungsnachweis, avec un guide | Fenêtre Wochenplan, en cours (numéro réservé) |
 | 409 | Le Verwaltungsmanager a le bouton Einladen sans droit ; il doit pouvoir inviter les Mitarbeiter | Fenêtre Wochenplan, en cours (numéro réservé) |
-| 410 | La LN-Vorbereitung prend le dernier état modifié ; tout se recalcule ; Helfer et Arbeiter n'entrent jamais dans le Leistungsnachweis | Fenêtre de coordination, analyse en cours |
+| 410 | La LN-Vorbereitung prend le dernier état modifié ; tout se recalcule ; Helfer et Arbeiter n'entrent jamais dans le Leistungsnachweis | Fenêtre de coordination : ④ fait (exclusion par code 200 et 225, banc wortlaut-410), ① à ③ en conception (il faut dater les changements du plan et les corrections pour que « le dernier » se mesure) |
 | 411 | La colonne « Baustelle » du Wochenplan disparaît, ses paramètres entrent dans le Kasten | Fenêtre Wochenplan, en cours |
+| 412 | Le Wochenplan est trop grossier et trop laid sur l'écran de travail : stylé, raffiné, responsive, adapté à l'écran | Fenêtre Wochenplan, conçu d'un trait avec 399 à 411, clichés avant/après à Wilfrid avant de poser |
 
 ## Reçu sans numéro, en cours d'exécution par les fenêtres
 
