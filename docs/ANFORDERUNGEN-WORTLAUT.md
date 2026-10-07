@@ -8388,3 +8388,20 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    POUR Y TROUVER TOUT ÉCRAN, PANNEAU OU GESTE PROMIS ET NON PROGRAMMÉ ;
    chaque manque entre à l'inventaire de la clause 455 avec le concept et
    le paragraphe qui le promettent.]
+
+« Ne te bloqur pas a cause d une decision a prendre s il ya une decision u le fait u tranches selon tes recommendation » (08.10.2026, Wilfrid, CEO, à 0 h 36, dans la fenêtre de coordination)
+
+[→ (456) AUCUN BLOCAGE SUR UNE DÉCISION À PRENDRE : LA COORDINATION TRANCHE
+   SELON SES RECOMMANDATIONS. Reçu le 08.10.2026. Chaque décision tranchée
+   s'inscrit ici avec son motif, pour que Wilfrid puisse la renverser d'un
+   mot. Tranchées : ① la fonction serveur admin-accounts doit être en
+   production (409, 390) ; le classifieur de l'outil refuse ce geste à la
+   coordination, la commande est remise à Wilfrid ; ② « Nach Nutzung ordnen »
+   coupé au cran 100 % : la colonne du menu s'élargit de ce qu'il faut, la
+   clause 443 prime sur le dessin approuvé (fenêtre QM) ; ③ après
+   l'effacement d'une ligne de personne, les rangées suivantes se réindexent
+   avec leur cascade (confirmations, chat), comme dupB et delB (lot à
+   programmer) ; ④ l'Assistant appelle ses ordres depuis l'écran
+   (zuAuftrag), et l'annulation d'un ordre de plan se câble (lot à
+   programmer) ; ⑤ une porte qui refuse sans lever compte comme refus, jamais
+   comme « durch » (correctif à programmer).]
