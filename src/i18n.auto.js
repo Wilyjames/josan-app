@@ -1,6 +1,14 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
+    "Gemeint": "Demande",
+    "Einschränkung": "Restriction",
+    "Falsch verstanden? Hier ändern.": "Mal compris ? Corrige ici.",
+    "Die nächste Woche ist noch nicht angelegt — zuerst „+ Woche“.": "La semaine suivante n'est pas encore créée — d'abord « + Woche ».",
+    "nächste Woche": "semaine suivante",
+    "Vorwoche": "semaine précédente",
+    "die Zeile wird in der nächsten Woche angelegt": "la ligne sera créée dans la semaine suivante",
     "Die Einladung läuft gerade.": "L'invitation est en cours d'envoi.",
     "Ein Sammelversand läuft gerade — bitte abwarten.": "Un envoi groupé est en cours ; merci de patienter.",
     "Niemand ist einladbar: alle haben einen Zugang, oder es fehlt die E-Mail.": "Personne n'est invitable : tous ont un accès, ou l'adresse e-mail manque.",
@@ -12569,6 +12577,14 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
+    "Gemeint": "Meant",
+    "Einschränkung": "Restriction",
+    "Falsch verstanden? Hier ändern.": "Misunderstood? Change it here.",
+    "Die nächste Woche ist noch nicht angelegt — zuerst „+ Woche“.": "The next week has not been created yet — first “+ Woche”.",
+    "nächste Woche": "next week",
+    "Vorwoche": "previous week",
+    "die Zeile wird in der nächsten Woche angelegt": "the row will be created in the next week",
     "Die Einladung läuft gerade.": "The invitation is being sent.",
     "Ein Sammelversand läuft gerade — bitte abwarten.": "A bulk send is running — please wait.",
     "Niemand ist einladbar: alle haben einen Zugang, oder es fehlt die E-Mail.": "Nobody can be invited: everyone has access, or the e-mail address is missing.",
@@ -25116,6 +25132,14 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
+    "Gemeint": "Kastedilen",
+    "Einschränkung": "Kısıtlama",
+    "Falsch verstanden? Hier ändern.": "Yanlış mı anlaşıldı? Buradan değiştir.",
+    "Die nächste Woche ist noch nicht angelegt — zuerst „+ Woche“.": "Sonraki hafta henüz oluşturulmadı — önce „+ Woche“.",
+    "nächste Woche": "sonraki hafta",
+    "Vorwoche": "önceki hafta",
+    "die Zeile wird in der nächsten Woche angelegt": "satır sonraki haftada oluşturulacak",
     "Die Einladung läuft gerade.": "Davet gönderiliyor.",
     "Ein Sammelversand läuft gerade — bitte abwarten.": "Toplu gönderim sürüyor — lütfen bekleyin.",
     "Niemand ist einladbar: alle haben einen Zugang, oder es fehlt die E-Mail.": "Davet edilebilecek kimse yok: herkesin erişimi var ya da e-posta adresi eksik.",
@@ -37664,6 +37688,14 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
+    "Gemeint": "Zamiar",
+    "Einschränkung": "Ograniczenie",
+    "Falsch verstanden? Hier ändern.": "Źle zrozumiane? Zmień tutaj.",
+    "Die nächste Woche ist noch nicht angelegt — zuerst „+ Woche“.": "Następny tydzień nie jest jeszcze utworzony — najpierw „+ Woche”.",
+    "nächste Woche": "następny tydzień",
+    "Vorwoche": "poprzedni tydzień",
+    "die Zeile wird in der nächsten Woche angelegt": "wiersz zostanie utworzony w następnym tygodniu",
     "Die Einladung läuft gerade.": "Zaproszenie jest właśnie wysyłane.",
     "Ein Sammelversand läuft gerade — bitte abwarten.": "Trwa wysyłka zbiorcza — proszę czekać.",
     "Niemand ist einladbar: alle haben einen Zugang, oder es fehlt die E-Mail.": "Nikogo nie można zaprosić: wszyscy mają dostęp albo brakuje adresu e-mail.",
@@ -50218,6 +50250,14 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
+    "Gemeint": "Intenție",
+    "Einschränkung": "Restricție",
+    "Falsch verstanden? Hier ändern.": "Înțeles greșit? Schimbă aici.",
+    "Die nächste Woche ist noch nicht angelegt — zuerst „+ Woche“.": "Săptămâna următoare nu este încă creată — mai întâi „+ Woche”.",
+    "nächste Woche": "săptămâna următoare",
+    "Vorwoche": "săptămâna precedentă",
+    "die Zeile wird in der nächsten Woche angelegt": "rândul va fi creat în săptămâna următoare",
     "Die Einladung läuft gerade.": "Invitația este în curs de trimitere.",
     "Ein Sammelversand läuft gerade — bitte abwarten.": "O trimitere în masă este în curs — vă rugăm așteptați.",
     "Niemand ist einladbar: alle haben einen Zugang, oder es fehlt die E-Mail.": "Nimeni nu poate fi invitat: toți au acces sau lipsește adresa de e-mail.",

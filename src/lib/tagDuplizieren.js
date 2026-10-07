@@ -70,28 +70,45 @@ export function zielAnsicht(block, tag) {
 }
 
 /**
+ * Dupliquer un jour dans le MÊME Kasten (le cas courant de la feuille).
  * @param {object} block  le Kasten déplié (non muté : une copie est rendue)
  * @param {number} von    le jour source, 0..6
  * @param {number} nach   le jour cible, 0..6
  * @param {{modus?:string, teile?:{infos?:boolean,team?:boolean,material?:boolean}}} opts
  * @returns {{block:object, kopiert:{infos:boolean,personen:number,material:number}} | {refus:{code:string}}}
  */
-export function tagDuplizieren(block, von, nach, { modus = DUP_MODUS.UEBERSCHREIBEN, teile = {} } = {}) {
+export function tagDuplizieren(block, von, nach, opts = {}) {
+  if (von === nach) return { refus: { code: "gleicher_tag" } };
+  return tagUebertragen(block, von, block, nach, opts);
+}
+
+/**
+ * 07.10.2026 · concept §5.6 et §8.2 — LE MÊME GESTE, D'UN KASTEN À UN AUTRE.
+ * Le dimanche dupliqué « vers le lundi » passe dans la semaine suivante :
+ * la source et la cible sont alors deux Kästen de deux semaines (la même
+ * ligne de Baustelle). Les lignes de personnel se répondent par leur rang ;
+ * la cible en reçoit autant qu'il en faut.
+ * `kopiertVon` dit d'où vient la case : l'index du jour dans le même Kasten,
+ * ou « <tag de semaine>:<index> » quand la source est dans une autre semaine.
+ */
+export function tagUebertragen(quelle, von, ziel, nach, { modus = DUP_MODUS.UEBERSCHREIBEN, teile = {}, kopiertVon = null } = {}) {
   const t = { infos: teile.infos !== false, team: teile.team !== false, material: teile.material !== false };
-  if (!block || !Array.isArray(block.days)) return { refus: { code: "kein_kasten" } };
+  if (!quelle || !Array.isArray(quelle.days) || !ziel || !Array.isArray(ziel.days)) return { refus: { code: "kein_kasten" } };
   if (!Number.isInteger(von) || !Number.isInteger(nach) || von < 0 || nach < 0 || von > 6 || nach > 6)
     return { refus: { code: "tag_ungueltig" } };
-  if (von === nach) return { refus: { code: "gleicher_tag" } };
-  const Q = block.days[von];
+  const Q = quelle.days[von];
   if (!tagGeplant(Q)) return { refus: { code: "quelle_leer" } };
-  const b = tief(block);
+  const qPers = (quelle.pers || []).map((p) => (p && Array.isArray(p.perDay) ? p.perDay[von] || {} : {}));
+  const qMat = (quelle.mat || []).filter((m) => m && Number(m.tag) === Number(von) && clean(m.name)).map(tief);
+  const qTitel = clean((quelle.titles || [])[von]) || clean((quelle.titles || []).find(Boolean));
+  const b = tief(ziel);
+  if (!Array.isArray(b.titles)) b.titles = Array(7).fill("");
   const ueber = modus !== DUP_MODUS.ERGAENZEN;
   const Z = b.days[nach] || (b.days[nach] = {});
   const kopiert = { infos: false, personen: 0, material: 0 };
 
   if (t.infos) {
-    const titel = clean(b.titles[von]) || clean((b.titles || []).find(Boolean));
-    if (ueber || leer(b.titles[nach])) b.titles[nach] = titel;
+    if (ueber || leer(b.titles[nach])) b.titles[nach] = qTitel;
     for (const f of INFO_FELDER) if (ueber || leer(Z[f])) Z[f] = Q[f] || "";
     if (Q.z && (ueber || !Z.z)) Z.z = tief(Q.z);
     else if (ueber && !Q.z) delete Z.z;
@@ -102,7 +119,7 @@ export function tagDuplizieren(block, von, nach, { modus = DUP_MODUS.UEBERSCHREI
   // Les marques : le jour est planifié ; les deux réponses d'information
   // suivent la part « infos » ; la case dit d'où elle vient.
   const mq = markenVon(Q);
-  const mz = { ...markenVon(Z), geplant: true, kopiertVon: von };
+  const mz = { ...markenVon(Z), geplant: true, kopiertVon: kopiertVon == null ? von : kopiertVon };
   if (t.infos) for (const k of ["ohneMaterial", "ohneFahrzeug"]) {
     if (ueber) { if (mq[k]) mz[k] = true; else delete mz[k]; }
     else if (mq[k] && !mz[k]) mz[k] = true;
@@ -111,11 +128,20 @@ export function tagDuplizieren(block, von, nach, { modus = DUP_MODUS.UEBERSCHREI
   if (n) Z.marken = n; else delete Z.marken;
 
   if (t.team) {
-    (b.pers || []).forEach((p) => {
-      if (!p || !Array.isArray(p.perDay)) return;
-      const q = p.perDay[von] || {};
-      const z = p.perDay[nach] || (p.perDay[nach] = {});
+    if (!Array.isArray(b.pers)) b.pers = [];
+    const leerZeile = () => ({ perDay: Array.from({ length: 7 }, () => ({ funktion: "", gemeldet: "", abgerechnet: "", auto: "" })) });
+    const zeilen = Math.max(b.pers.length, qPers.length);
+    for (let i = 0; i < zeilen; i++) {
+      const q = qPers[i] || {};
       const qHat = clean(q.funktion) || clean(q.gemeldet) || clean(q.abgerechnet);
+      // Jamais de trou dans le tableau : une ligne manquante AVANT une ligne
+      // remplie devient une ligne vide (mesuré le 07.10 : un trou faisait
+      // tomber le gardien de l'Unterkunft, qui lit chaque ligne).
+      if (!b.pers[i]) { if (!qHat) continue; while (b.pers.length <= i) b.pers.push(leerZeile()); }
+      if (!b.pers[i]) b.pers[i] = leerZeile();
+      const p = b.pers[i];
+      if (!Array.isArray(p.perDay)) p.perDay = leerZeile().perDay;
+      const z = p.perDay[nach] || (p.perDay[nach] = {});
       const zHat = clean(z.funktion) || clean(z.gemeldet) || clean(z.abgerechnet);
       if (!qHat) {
         // La source n'a personne sur cette ligne : en écrasant, la cible
@@ -125,26 +151,54 @@ export function tagDuplizieren(block, von, nach, { modus = DUP_MODUS.UEBERSCHREI
           for (const f of PERSON_FELDER) delete z[f];
           Object.assign(z, { funktion: "", gemeldet: "", abgerechnet: "", auto: "" });
         }
-        return;
+        continue;
       }
-      if (!ueber && zHat) return;
+      if (!ueber && zHat) continue;
       for (const f of PERSON_FELDER) { if (q[f] !== undefined) z[f] = q[f]; else delete z[f]; }
       kopiert.personen += (clean(q.gemeldet) || clean(q.abgerechnet)) ? 1 : 0;
-    });
+    }
   }
 
   if (t.material) {
-    const quelle = (b.mat || []).filter((m) => m && Number(m.tag) === Number(von) && clean(m.name));
-    if (ueber) b.mat = (b.mat || []).filter((m) => !(m && Number(m.tag) === Number(nach)));
-    const da = new Set((b.mat || []).filter((m) => m && Number(m.tag) === Number(nach)).map((m) => clean(m.name).toLowerCase()));
-    for (const m of quelle) {
+    if (!Array.isArray(b.mat)) b.mat = [];
+    if (ueber) b.mat = b.mat.filter((m) => !(m && Number(m.tag) === Number(nach)));
+    const da = new Set(b.mat.filter((m) => m && Number(m.tag) === Number(nach)).map((m) => clean(m.name).toLowerCase()));
+    for (const m of qMat) {
       if (!ueber && da.has(clean(m.name).toLowerCase())) continue;
       // L'état d'un matériel (sorti, scanné) est du vécu : il ne suit pas.
-      b.mat.push({ ...tief(m), tag: nach, status: "" });
+      b.mat.push({ ...m, tag: nach, status: "" });
       kopiert.material++;
     }
   }
   return { block: b, kopiert };
+}
+
+/**
+ * Concept §8.2 — LA MÊME LIGNE DANS UNE AUTRE SEMAINE : le Kasten qui porte
+ * la même `zeile` (et la même Spur), sinon le même nom de Baustelle et la
+ * même Spur. Rend l'index, ou -1.
+ */
+export function zeileInWoche(week, quelle) {
+  const blocks = (week && week.blocks) || [];
+  const zl = clean(quelle && quelle.zeile), sp = clean(quelle && quelle.spur);
+  if (zl) {
+    const i = blocks.findIndex((b) => b && clean(b.zeile) === zl && clean(b.spur) === sp);
+    if (i >= 0) return i;
+  }
+  const name = clean(((quelle && quelle.titles) || []).find(Boolean)).toLowerCase();
+  if (!name) return -1;
+  return blocks.findIndex((b) => b && clean((b.titles || []).find(Boolean)).toLowerCase() === name && clean(b.spur) === sp);
+}
+
+/** Le Kasten neuf qui continue une ligne dans une autre semaine : même ligne,
+ *  même Spur, même Sollbesetzung, même adresse ; aucun jour encore planifié. */
+export function kastenFortsetzen(quelle, leer) {
+  const b = leer;
+  if (clean(quelle && quelle.zeile)) b.zeile = quelle.zeile;
+  if (clean(quelle && quelle.spur)) b.spur = quelle.spur;
+  if (Array.isArray(quelle && quelle.soll)) b.soll = tief(quelle.soll);
+  b.addr = (quelle && quelle.addr) || "";
+  return b;
 }
 
 /** Les jours cibles d'un choix rapide de la feuille, à partir du jour source.

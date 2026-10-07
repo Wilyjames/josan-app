@@ -107,8 +107,75 @@ function Block({ b }) {
   );
 }
 
+/** Le nom de chaque case, pour la ligne « Verstanden ». */
+const FELD_WORT = Object.freeze({
+  verb: "Gemeint", objekt: "Thema", zeit: "Zeit", ort: "Baustelle",
+  kunde: "Kunde", person: "Person", funktion: "Funktion", bedingung: "Einschränkung",
+});
+
+/**
+ *  LA LIGNE « VERSTANDEN » — ce que Josan a compris, et comment le corriger.
+ *
+ *  07.10.2026, concept V2 §3 (SMART lot C). Une réponse fausse vient presque
+ *  toujours d'une lecture fausse, et cette lecture était invisible : on voyait
+ *  la réponse, jamais la compréhension. Chaque case comprise devient une
+ *  pastille qui porte le MORCEAU DE PHRASE qui l'a donnée ; un clic l'ouvre,
+ *  on corrige le morceau, et la question repart avec la correction à sa place.
+ *  Rien n'est réécrit dans le dos de la personne : la question corrigée est
+ *  posée comme si elle l'avait tapée.
+ */
+function VerstandenLeiste({ eintrag, onKorrektur }) {
+  const [offen, setOffen] = useState(null);
+  const [wert, setWert] = useState("");
+  const liste = (eintrag && eintrag.e && Array.isArray(eintrag.e.verstanden)) ? eintrag.e.verstanden : [];
+  if (!liste.length) return null;
+
+  const korrigieren = (fall) => {
+    const neu = String(wert || "").trim();
+    const alt = String(fall.text || "");
+    setOffen(null);
+    if (!neu || neu === alt || typeof onKorrektur !== "function") return;
+    const frage = String(eintrag.text || "");
+    const i = frage.toLowerCase().indexOf(alt.toLowerCase());
+    onKorrektur(i < 0 ? `${frage} ${neu}` : frage.slice(0, i) + neu + frage.slice(i + alt.length));
+  };
+
+  return (
+    <div className="ja-verstanden" data-anker="assistent.verstanden">
+      <span className="ja-quelle">{tt("Verstanden")}</span>
+      <div className="ja-chips">
+        {liste.map((x, i) => (
+          <span key={`${x.feld}-${i}`} className="ja-vst">
+            {offen === i ? (
+              <span className="ja-vst-edit">
+                <input className="ja-vst-feld" value={wert} autoFocus
+                  aria-label={tt(FELD_WORT[x.feld] || x.feld)}
+                  onChange={(ev) => setWert(ev.target.value)}
+                  onKeyDown={(ev) => {
+                    if (ev.key === "Enter") korrigieren(x);
+                    if (ev.key === "Escape") setOffen(null);
+                  }} />
+                <button type="button" className="ja-chip" data-anker="assistent.verstanden-ok"
+                  onClick={() => korrigieren(x)}>{tt("Übernehmen")}</button>
+              </span>
+            ) : (
+              <button type="button" className="ja-chip ja-vst-chip"
+                data-anker={`assistent.verstanden-${x.feld}`}
+                title={tt("Falsch verstanden? Hier ändern.")}
+                onClick={() => { setOffen(i); setWert(String(x.text || "")); }}>
+                <span className="ja-vst-wort">{tt(FELD_WORT[x.feld] || x.feld)}</span>
+                {": "}{String(x.text || "")}
+              </button>
+            )}
+          </span>
+        ))}
+      </div>
+    </div>
+  );
+}
+
 /** Une réponse entière, à l'anatomie du concept. */
-function Antwort({ eintrag, sprache, laeuft, spricht, kannLesen, onLesen, onVorschlag, onGeste }) {
+function Antwort({ eintrag, sprache, laeuft, spricht, kannLesen, onLesen, onVorschlag, onGeste, onKorrektur }) {
   const { f } = eintrag;
   const g = gliedern(f);
   const anker = f.art === "refus" ? "assistent.refus" : f.art === "praezisierung" ? "assistent.praezisierung" : "assistent.antwort";
@@ -126,6 +193,7 @@ function Antwort({ eintrag, sprache, laeuft, spricht, kannLesen, onLesen, onVors
           </button>
         ) : null}
       </header>
+      <VerstandenLeiste eintrag={eintrag} onKorrektur={onKorrektur} />
       {g.kopf ? (
         <p className="ja-kopf" data-anker={g.kopf.grenze ? "assistent.grenze" : "assistent.satz"}>{g.kopf.text}</p>
       ) : null}
@@ -430,7 +498,8 @@ export default function AssistentFrage({
                 </div>
               ) : null}
               <Antwort eintrag={x} sprache={sprache} laeuft={laeuft} kannLesen={kannLesen}
-                spricht={spricht === x.id} onLesen={() => lesen(x)} onVorschlag={vorschlag} onGeste={ausfuehren} />
+                spricht={spricht === x.id} onLesen={() => lesen(x)} onVorschlag={vorschlag} onGeste={ausfuehren}
+                onKorrektur={(neu) => stellen(neu)} />
               {/* LOT M — le retour se pose sous une REPONSE, jamais sous un
                   refus ni sous une question de precision : on ne demande pas
                   si une porte fermee a ete utile. L indicateur ne parait que
