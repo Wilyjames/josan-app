@@ -8513,3 +8513,10 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    et sa paie), l'import lit « Helfer ATWS » et « ATWS Helfer » SANS fonction,
    avec la tête entière en remarque, et l'écran le montre comme poste à
    classer, jamais comme HIB ni comme ATWS BED.]
+
+« je crois  que Helfer atws = arbeiter » (08.10.2026, Wilfrid, CEO, à 1 h 58, sur la clause 465)
+
+[→ (466) « HELFER ATWS » ET « ATWS HELFER » SONT ARBEITER, CODE 200 ARB. Reçu
+   le 08.10.2026 : la clause 465 est close. L'import lit ces deux têtes comme
+   200 ARB, « Helfer » et « ATWS » restent en remarque ; « HFE Helfer » reste
+   425. Si Wilfrid revient sur son « je crois », un mot suffit.]
