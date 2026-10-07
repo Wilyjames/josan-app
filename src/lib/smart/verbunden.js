@@ -116,19 +116,24 @@ const hat = (welt, schluessel) => !!welt && typeof welt === "object"
 //  « gemeldet als » sinon). On lit donc `e.name` et rien d'autre — reconstruire
 //  la règle ici donnerait un troisième juge du même nom.
 // ------------------------------------------------------------
+// 07.10.2026 (Beifahrer du plan) : `weekEinsaetze` ne porte pas le `sid` de
+// la Schicht (woche.js, F1 Z3), et le détail d'une Schicht ouvre ce volet
+// avec CE sid-là. Sans le relire sur la case, les Personnes, la
+// Bestätigung, le repos, le LN et le matériel d'une vraie Schicht disaient
+// « Nichts verbunden » ou « nicht gelesen » : mesuré au navigateur sur
+// Kaiserslautern Hbf. Tous les lecteurs d'une Schicht passent par ici.
+function einsaetzeMitSid(w) {
+  return weekEinsaetze(w).map((e) => {
+    const D = w.blocks && w.blocks[e.block] && w.blocks[e.block].days && w.blocks[e.block].days[e.tag];
+    return { ...e, sid: txt(e.sid) || txt(D && D.sid) };
+  });
+}
+
 function alleEinsaetze(weeks) {
   const out = [];
   for (const w of weeks || []) {
     if (!w) continue;
-    // 07.10.2026 (Beifahrer du plan) : `weekEinsaetze` ne porte pas le `sid`
-    // de la Schicht (woche.js, F1 Z3) ; le détail d'une Schicht ouvre ce
-    // volet avec CE sid-là. Sans le relire sur la case, les Personnes, la
-    // Bestätigung et le repos d'une vraie Schicht disaient « Nichts
-    // verbunden » : un vide affirmé sur une Schicht pleine.
-    for (const e of weekEinsaetze(w)) {
-      const D = w.blocks && w.blocks[e.block] && w.blocks[e.block].days && w.blocks[e.block].days[e.tag];
-      out.push({ ...e, sid: txt(e.sid) || txt(D && D.sid), weekTag: w.tag, monday: w.monday });
-    }
+    for (const e of einsaetzeMitSid(w)) out.push({ ...e, weekTag: w.tag, monday: w.monday });
   }
   return out;
 }
@@ -356,7 +361,7 @@ function bestaetigungDerSchicht(welt, sid) {
   for (const w of welt.weeks || []) {
     if (!w) continue;
     const karte = wochenStatus(w, welt.conf || {}, welt.conf2);
-    for (const e of weekEinsaetze(w)) {
+    for (const e of einsaetzeMitSid(w)) {
       if (txt(e.sid) !== txt(sid) && txt(e.id) !== txt(sid)) continue;
       const st = (karte.get(e.id) || {}).st || "offen";
       eintraege.push(eintrag("Antwort des Mitarbeiters", {
@@ -495,7 +500,7 @@ function ruhezeitDerSchicht(welt, sid) {
   let gemessen = false;
   for (const w of welt.weeks || []) {
     if (!w) continue;
-    const treffer = weekEinsaetze(w).filter((e) => txt(e.sid) === txt(sid) || txt(e.id) === txt(sid));
+    const treffer = einsaetzeMitSid(w).filter((e) => txt(e.sid) === txt(sid) || txt(e.id) === txt(sid));
     for (const e of treffer) {
       const m = arbzgMessung(w, e.name);
       if (!m.gemessen) continue;
@@ -529,7 +534,7 @@ function lnDerSchicht(welt, sid) {
   const kaesten = new Set();
   for (const w of welt.weeks || []) {
     if (!w) continue;
-    for (const e of weekEinsaetze(w)) {
+    for (const e of einsaetzeMitSid(w)) {
       if (txt(e.sid) !== txt(sid) && txt(e.id) !== txt(sid)) continue;
       kaesten.add(`${txt(e.weekTag)}|${e.block}`);
     }
@@ -753,7 +758,7 @@ function materialDerSchicht(welt, sid) {
   const eintraege = [];
   for (const w of welt.weeks || []) {
     if (!w) continue;
-    for (const e of weekEinsaetze(w)) {
+    for (const e of einsaetzeMitSid(w)) {
       if (txt(e.sid) !== txt(sid) && txt(e.id) !== txt(sid)) continue;
       const blk = (w.blocks || [])[e.block] || {};
       for (const m of blk.mat || []) {

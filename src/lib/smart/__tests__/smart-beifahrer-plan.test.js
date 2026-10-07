@@ -249,6 +249,17 @@ describe("⑧ « Verbunden » ouvert par le sid d'une vraie Schicht", () => {
     expect(JSON.stringify(g.eintraege)).toContain("Karim");
   });
 
+  it("le repos et le matériel de la même Schicht se lisent par ce sid (mesuré au navigateur le 07.10)", () => {
+    const w2 = woche(
+      kasten("Kandel", { 0: { ...tagVoll({ uhrzeit: "14:00-22:00" }), sid: "s-k-mo" } }, [{ 0: sipo("Adel") }]),
+      kasten("Hanau", { 1: { ...tagVoll({ uhrzeit: "06:00-14:00" }), sid: "s-h-di" } }, [{ 1: sipo("Adel") }]),
+    );
+    const r = titel(verbundenFuer({ art: "schicht", sid: "s-h-di" }, { weeks: [w2] }));
+    expect(r.Ruhezeit.gelesen).toBe(true);
+    expect(r.Ruhezeit.eintraege.length).toBe(1);
+    expect(r.Material.eintraege.length).toBe(1);
+  });
+
   it("un sid inconnu reste vide, mesuré et non inventé", () => {
     const g = titel(verbundenFuer({ art: "schicht", sid: "s-inconnu" }, { weeks: [w] })).Personen;
     expect(g.gelesen).toBe(true);
