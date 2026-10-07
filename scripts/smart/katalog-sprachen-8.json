@@ -1,0 +1,14 @@
+{
+  "ABWEICHEND": { "fr": "DIVERGENT", "en": "DEVIATING", "tr": "SAPMALI", "pl": "ODBIEGA", "ro": "DIVERGENT" },
+  "Anforderungsdeckung": { "fr": "Couverture des exigences", "en": "Requirement coverage", "tr": "Gereklilik kapsamı", "pl": "Pokrycie wymagań", "ro": "Acoperirea cerințelor" },
+  "Erklärte Lücken": { "fr": "Lacunes déclarées", "en": "Declared gaps", "tr": "Beyan edilen boşluklar", "pl": "Zadeklarowane luki", "ro": "Lacune declarate" },
+  "Gelesener Umfang": { "fr": "Étendue lue", "en": "Scope read", "tr": "Okunan kapsam", "pl": "Odczytany zakres", "ro": "Domeniul citit" },
+  "Prüfpunkte": { "fr": "Points de contrôle", "en": "Check points", "tr": "Kontrol noktaları", "pl": "Punkty kontrolne", "ro": "Puncte de control" },
+  "Prüfung dieses Pakets": { "fr": "Contrôle de ce dossier de preuves", "en": "Check of this pack", "tr": "Bu paketin denetimi", "pl": "Kontrola tego pakietu", "ro": "Verificarea acestui pachet" },
+  "Stückliste": { "fr": "Nomenclature", "en": "Parts list", "tr": "Parça listesi", "pl": "Wykaz części", "ro": "Lista pieselor" },
+  "Was dieses Paket NICHT belegt": { "fr": "Ce que ce dossier ne prouve PAS", "en": "What this pack does NOT prove", "tr": "Bu paketin kanıtlamadığı", "pl": "Czego ten pakiet NIE dowodzi", "ro": "Ce NU dovedește acest pachet" },
+  "Was dieses Paket belegt": { "fr": "Ce que ce dossier prouve", "en": "What this pack proves", "tr": "Bu paketin kanıtladığı", "pl": "Czego dowodzi ten pakiet", "ro": "Ce dovedește acest pachet" },
+  "Diese Gruppe ist noch nicht angeschlossen.": { "fr": "Ce groupe n'est pas encore raccordé.", "en": "This group is not connected yet.", "tr": "Bu grup henüz bağlı değil.", "pl": "Ta grupa nie jest jeszcze podłączona.", "ro": "Acest grup nu este încă conectat." },
+  "Diese Quelle wurde dem Schirm nicht mitgegeben.": { "fr": "Cette source n'a pas été donnée à l'écran.", "en": "This source was not handed to the screen.", "tr": "Bu kaynak ekrana verilmedi.", "pl": "Tego źródła nie przekazano ekranowi.", "ro": "Această sursă nu a fost dată ecranului." },
+  "Ohne Profil wird die Aufgabenliste nicht gelesen: sie trägt Rechte.": { "fr": "Sans profil, la liste des tâches n'est pas lue : elle porte des droits.", "en": "Without a profile the task list is not read: it carries rights.", "tr": "Profil olmadan görev listesi okunmaz: haklar taşır.", "pl": "Bez profilu lista zadań nie jest czytana: niesie prawa.", "ro": "Fără profil, lista de sarcini nu este citită: ea poartă drepturi." }
+}

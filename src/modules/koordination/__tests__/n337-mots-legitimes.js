@@ -28,7 +28,10 @@
 // ============================================================
 export const MOTS_LEGITIMES = {
   // « heures cibles » : le nom commun au pluriel, et non le participe « ciblés ».
-  fr: new Set(["cibles"]),
+  // 07.10.2026 : « Duplique un jour sur un autre. » est l'impératif du verbe ;
+  // le soupçon est né quand le participe « Dupliqué » est entré au
+  // dictionnaire (Wochenplan, Wortlaut 374). Ce n'est pas un accent perdu.
+  fr: new Set(["cibles", "duplique"]),
   // 02.10.2026 : « YARIN » est la capitale exacte de « yarın » (le I sans point
   // reste I en capitale) ; le soupçon est né le jour où « yarın » en minuscules
   // est entré au dictionnaire. JavaScript le rabaisse en « yarin ».
