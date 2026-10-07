@@ -229,8 +229,11 @@ import { lageFuer } from "../lib/smart/lage.js";
 // 07.10.2026 · SMART v2, lot F (fenêtre WhatsApp) — la page du dossier de décision.
 import { dossierFuer } from "../lib/smart/dossier.js";
 // Clause 407, lot N1 : l'adresse de l'endroit (chemin, Retour, lien).
-import { adresseBauen, adresseLesen, adresseNormal, akteObjekt, akteSchluessel, idZurEmpreinte, wocheAusSegment } from "../lib/navigation/adresse.js";
+import { adresseBauen, adresseLesen, adresseNormal, akteObjekt, akteSchluessel, idZurEmpreinte, wocheAusSegment, WOCHEN_SICHTEN } from "../lib/navigation/adresse.js";
 import { ortAbonnieren, ortMelden, ortStand } from "../lib/navigation/ort.js";
+// Clause 407, lot N2 : le fil d'Ariane sous la barre du haut.
+import { fadenBauen, kwText } from "../lib/navigation/faden.js";
+import NavFaden from "../modules/navigation/NavFaden.jsx";
 import { phaseCOeffnen, phaseCSchliessen, phaseCStand } from "../lib/phasec.js";
 import DossierSchirm from "../modules/smart/components/DossierSchirm.jsx";
 import { DIMENSIONEN } from "../lib/smart/dimensionen.js";
@@ -4497,6 +4500,13 @@ function Dispo(props){
     const z=pfad+window.location.search;
     if(ersetzen)window.history.replaceState({josanOrt:pfad},"",z);else window.history.pushState({josanOrt:pfad},"",z);
   }catch{/* historique refusé (contexte restreint) : l'écran est ouvert, cela suffit */}};
+  // Referme la chose ouverte (sauf celle de l'art `ausser`) : Retour, et le
+  // fil d'Ariane quand on remonte d'un niveau.
+  const objektSchliessen=(ausser)=>{
+    if(smartDossier&&ausser!=="dossier")setSmartDossier(null);
+    const pc=phaseCStand();
+    if(pc&&pc.schirm==="akte"&&ausser!=="akte")phaseCSchliessen();
+    if(ortDerSchirme.kasten!=null&&ausser!=="kasten")setPlanZiel({zu:true,t:Date.now()});};
   const ortAnwenden=(a)=>{
     if(!a)return;
     const zielPfad=adresseNormal(a);
@@ -4510,10 +4520,7 @@ function Dispo(props){
     const o=a.objekt;
     // Ce qui est ouvert et que l'adresse ne vise pas se referme : Retour
     // depuis un dossier ouvert revient à l'écran sans dossier.
-    if(smartDossier&&!(o&&o.art==="dossier"))setSmartDossier(null);
-    const pc=phaseCStand();
-    if(pc&&pc.schirm==="akte"&&!(o&&o.art==="akte"))phaseCSchliessen();
-    if(ortDerSchirme.kasten!=null&&!(o&&o.art==="kasten"))setPlanZiel({zu:true,t:Date.now()});
+    objektSchliessen(o&&o.art);
     if(!o)return;
     const nichtMehr=()=>props.toast&&props.toast(tt("Nicht mehr vorhanden"),"warn");
     if(o.art==="kasten"){const w=data.weeks[idx];
@@ -4552,6 +4559,28 @@ function Dispo(props){
     const ok=()=>props.toast&&props.toast(tt("Link kopiert"),"ok");
     try{navigator.clipboard.writeText(url).then(ok,()=>props.toast&&props.toast(url,"info"));}
     catch{props.toast&&props.toast(url,"info");}};
+  // ============================================================
+  //  07.10.2026 · CLAUSE 407, LOT N2 — LE FIL D'ARIANE. (Concept §3.2 ;
+  //  clause 417 : 6A.) Gruppe › Schirm › Woche › Sache, les mots du menu.
+  //  Le groupe ouvre le menu sur lui ; l'écran et la semaine referment la
+  //  chose ouverte et rendent l'écran.
+  // ============================================================
+  const blockTitel=(w,bi)=>{const b=w&&w.blocks&&w.blocks[bi];return b?((b.titles||[]).find(Boolean)||""):"";};
+  const fadenSache=(()=>{const o=ortObjekt;if(!o)return null;
+    if(o.art==="dossier")return{art:"dossier",text:tt("Dossier")};
+    if(o.art==="kasten")return{art:"kasten",text:blockTitel(data.weeks[wi],o.bi)};
+    if(o.art==="akte"){const k=akteSchluessel(data.weeks,o);const i=k?data.weeks.findIndex(w=>w.tag===k.split("|")[0]):-1;
+      const t=i>=0?blockTitel(data.weeks[i],o.bi):"";return{art:"akte",text:t?tt("Akte")+" · "+t:tt("Akte")};}
+    return null;})();
+  const navFaden=fadenBauen({navg:NAVG,view,
+    woche:WOCHEN_SICHTEN.includes(view)&&data.weeks[wi]?kwText(data.weeks[wi].monday,tt("KW")):"",
+    sache:fadenSache});
+  const fadenGeste=(t)=>{if(!t)return;
+    if(t.art==="gruppe"){setOpenGrp(t.wert);
+      try{if(window.matchMedia&&window.matchMedia("(max-width:1020px)").matches)setMenuOpen(true);}catch{/* pas de matchMedia : le menu de côté est visible */}
+      return;}
+    objektSchliessen(null);
+    if(t.art==="schirm"&&t.wert!==view)go(t.wert);};
   // ============================================================
   //  tauschAnwenden — LE VORSCHLAG DEVIENT UN ÉCHANGE RÉEL.
   //
@@ -5074,6 +5103,8 @@ function Dispo(props){
           <button className="mbt" title={tt("Abmelden")} onClick={onHome}>{I.logout}</button>
         </div>
       </header>
+      {/* Clause 407, lot N2 : le fil d'Ariane, toujours sous le titre. */}
+      <NavFaden teile={navFaden} onTeil={fadenGeste}/>
       {/* n°281 : `fin` porte les factures SAISIES A LA MAIN — sans lui la loupe
           ne relit qu'une des deux portes par lesquelles l'argent entre. */}
       {sucheOpen&&<GlobalSearch data={data} antraege={antraege} rechnreg={props.rechnreg} fin={props.fin} allow={allow}

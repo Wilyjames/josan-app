@@ -17928,4 +17928,30 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 }
 /* ---- fin LE BANDEAU DE LA SESSION ---- */
 
+/* ---- LE FIL D ARIANE (clause 407, lot N2 ; clause 417, reponse 6A) ----
+   Une ligne fine sous la barre du haut : Gruppe, Schirm, Woche, Sache.
+   Les jetons de role de la coque seulement (--tinte, --tx-muted,
+   --akzent-tx, --fokus) : les deux themes suivent sans une ligne de plus.
+   Au telephone la liste se replie sur le seul niveau parent, derriere
+   « ‹ », a hauteur de pouce. */
+.nav-faden{display:flex;align-items:center;gap:var(--sp-2);min-width:0;
+ padding:var(--sp-1) 26px var(--sp-2);font-size:var(--t-klein);line-height:var(--lh-eng);color:var(--tx-muted)}
+.nav-faden-liste{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1);min-width:0;
+ list-style:none;margin:0;padding:0}
+.nav-faden-liste>li{display:inline-flex;align-items:center;gap:var(--sp-1);min-width:0}
+.nav-faden-sep{opacity:.55}
+.nav-faden-teil,.nav-faden-zurueck{background:none;border:0;border-radius:var(--sp-1);padding:2px var(--sp-1);
+ font:inherit;color:inherit;cursor:pointer;overflow-wrap:break-word;text-align:left}
+.nav-faden-teil:hover,.nav-faden-zurueck:hover{color:var(--akzent-tx);text-decoration:underline;text-underline-offset:3px}
+.nav-faden-teil:focus-visible,.nav-faden-zurueck:focus-visible{outline:2px solid var(--fokus);outline-offset:1px}
+.nav-faden-hier{font-weight:var(--fw-stark);color:var(--tinte);overflow-wrap:break-word}
+.nav-faden-zurueck{display:none}
+@media screen and (max-width:640px){
+ .nav-faden{padding:0 14px var(--sp-1)}
+ .nav-faden-liste{display:none}
+ .nav-faden-zurueck{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:var(--tap);font-weight:var(--fw-stark)}
+}
+@media print{.nav-faden{display:none}}
+/* ---- fin LE FIL D ARIANE ---- */
+
 `;
