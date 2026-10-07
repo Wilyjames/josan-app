@@ -236,6 +236,8 @@ import { ortAbonnieren, ortMelden, ortStand } from "../lib/navigation/ort.js";
 // Clause 407, lot N2 : le fil d'Ariane sous la barre du haut.
 import { fadenBauen, kwText } from "../lib/navigation/faden.js";
 import NavFaden from "../modules/navigation/NavFaden.jsx";
+// Clause 407, lot N4 : les récents et les favoris, sur l'appareil.
+import { merkLesen, merkSchreiben, zuletztMerken, favoritUmschalten, favoritHoch, istFavorit } from "../lib/navigation/merkliste.js";
 import { phaseCOeffnen, phaseCSchliessen, phaseCStand } from "../lib/phasec.js";
 import DossierSchirm from "../modules/smart/components/DossierSchirm.jsx";
 import { DIMENSIONEN } from "../lib/smart/dimensionen.js";
@@ -4602,6 +4604,24 @@ function Dispo(props){
     objektSchliessen(null);
     if(t.art==="schirm"&&t.wert!==view)go(t.wert);};
   // ============================================================
+  //  07.10.2026 · CLAUSE 407, LOT N4 — LES RÉCENTS ET LES FAVORIS. (Concept
+  //  §3.5 et §3.6 ; clause 417 : 4A, 5A.) Sur l'appareil seulement
+  //  (`lib/navigation/merkliste.js`), jamais au Verlauf. Un récent s'écrit
+  //  quand l'adresse est ARRIVÉE (pas pendant une relecture) ; ouvrir un
+  //  récent ou un favori relit son adresse, donc passe par `go`.
+  // ============================================================
+  const[merk,setMerk]=useState(()=>merkLesen());
+  const merkSetzen=(n)=>{setMerk(n);merkSchreiben(n);};
+  const ortTitel=navFaden.filter(t=>t.art!=="gruppe").map(t=>t.art==="schirm"?tt(t.text):t.text).join(" · ");
+  const zuletztNotieren=(pfad,titel)=>{if(!pfad||pfad==="/"||!titel)return;
+    setMerk(m=>{const n=zuletztMerken(m,pfad,titel);merkSchreiben(n);return n;});};
+  useEffect(()=>{if(!ortZiel.current)zuletztNotieren(ortPfad,ortTitel);},[ortPfad]);
+  const ortOeffnen=(pfad)=>{const a=adresseLesen(pfad);if(!a){props.toast&&props.toast(tt("Nicht mehr vorhanden"),"warn");return;}
+    ortAnwenden(a);};
+  const favoritGeste=()=>{const r=favoritUmschalten(merk,ortPfad,ortTitel);
+    if(r.voll){props.toast&&props.toast(tt("Höchstens sieben Favoriten. Entferne zuerst einen."),"warn");return;}
+    merkSetzen(r.stand);};
+  // ============================================================
   //  tauschAnwenden — LE VORSCHLAG DEVIENT UN ÉCHANGE RÉEL.
   //
   //  Wilfrid a tranché : « Vorschlag puis confirmation ». L'accord de
@@ -4837,6 +4857,21 @@ function Dispo(props){
           le libellé n'a plus de parenthèse (règle ⑥). Aucune entrée ne
           disparaît, aucune ne change de nom : `ohneKlammer` ne fait que
           déplacer l'explication du bouton vers son infobulle. */}
+      {/* 07.10.2026 · clause 407, lot N4 (réponse 5A) — LE GROUPE « FAVORITEN »,
+          AU-DESSUS DES QUINZE. Un favori est une COPIE : l'entrée d'origine ne
+          quitte pas son groupe et ne change pas de nom (n°60). Sans favori, le
+          groupe n'existe pas. Ouvrir relit l'adresse, donc passe par `go`. */}
+      {merk.favoriten.length>0&&<div className="side-grp gopen nav-fav" data-anker="menue-favoriten" data-gruppe="FAVORITEN">
+        <div className="side-grp-h nav-fav-kopf"><span>{tt("FAVORITEN")}</span></div>
+        <div className="side-grp-items">{merk.favoriten.map((f,i)=>(
+          <div className="nav-fav-zeile" key={f.pfad}>
+            <button type="button" data-anker={"menue-favorit-"+i} className={f.pfad===ortPfad?"on":""} title={f.titel}
+              onClick={()=>{ortOeffnen(f.pfad);setMenuOpen(false);}}>
+              <span aria-hidden="true">★</span><span>{f.titel}</span></button>
+            {i>0&&<button type="button" className="nav-fav-hoch" data-anker={"menue-favorit-hoch-"+i}
+              title={tt("Nach oben")} aria-label={tt("Nach oben")} onClick={()=>merkSetzen(favoritHoch(merk,f.pfad))}>▲</button>}
+          </div>))}</div>
+      </div>}
       {NAVS.map(([grp,items])=>{
         const zugeklappt=istGruppeZu(menueGeraet,grp);
         const gopen=!zugeklappt&&openGrp===grp;
@@ -5125,7 +5160,8 @@ function Dispo(props){
       {/* Clause 407, lots N1 et N2 : le fil d'Ariane, toujours sous le titre, et
           « Link kopieren » au bout de sa ligne (dans la barre du haut il la
           faisait déborder à 1024 px, mesuré au navigateur). */}
-      <NavFaden teile={navFaden} onTeil={fadenGeste} onLink={linkKopieren}/>
+      <NavFaden teile={navFaden} onTeil={fadenGeste} onLink={linkKopieren}
+        favorit={istFavorit(merk,ortPfad)} onFavorit={favoritGeste}/>
       {/* n°281 : `fin` porte les factures SAISIES A LA MAIN — sans lui la loupe
           ne relit qu'une des deux portes par lesquelles l'argent entre. */}
       {/* 07.10.2026 · clause 407, lot N3 — la loupe connaît les écrans du menu
@@ -5136,6 +5172,7 @@ function Dispo(props){
         schirme={NAV.flatMap(([grp,items])=>items.map(([id,lbl])=>({view:id,label:lbl,gruppe:grp})))}
         entscheidungen={sucheEntscheidungen}
         onFragen={(satz)=>{setAssistentStart({text:String(satz||""),t:Date.now()});go("assistent");}}
+        favoriten={merk.favoriten} zuletzt={merk.zuletzt.filter(x=>x.pfad!==ortPfad)} onOrt={ortOeffnen}
         onClose={()=>setSucheOpen(false)}
         onNavigate={(v,z)=>{if(!v)return;
           if(z&&z.weekTag){const idx=data.weeks.findIndex(w=>w.tag===z.weekTag);if(idx>=0)setWi(idx);}

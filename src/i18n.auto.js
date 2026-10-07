@@ -1,6 +1,13 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 07.10.2026 - clause 407, navigation, lot N4 : recents et favoris
+    "FAVORITEN": "FAVORIS",
+    "Zuletzt geöffnet": "Ouverts récemment",
+    "Zu den Favoriten": "Ajouter aux favoris",
+    "Aus den Favoriten entfernen": "Retirer des favoris",
+    "Höchstens sieben Favoriten. Entferne zuerst einen.": "Sept favoris au plus. Retire d'abord un favori.",
+    "Nach oben": "Monter",
     // 07.10.2026 - clause 407, navigation, lot N3 : la loupe
     "Bildschirm": "Écran",
     "Josan fragen": "Demander à Josan",
@@ -12928,6 +12935,13 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 07.10.2026 - clause 407, navigation, lot N4 : recents et favoris
+    "FAVORITEN": "FAVOURITES",
+    "Zuletzt geöffnet": "Recently opened",
+    "Zu den Favoriten": "Add to favourites",
+    "Aus den Favoriten entfernen": "Remove from favourites",
+    "Höchstens sieben Favoriten. Entferne zuerst einen.": "Seven favourites at most. Remove one first.",
+    "Nach oben": "Move up",
     // 07.10.2026 - clause 407, navigation, lot N3 : la loupe
     "Bildschirm": "Screen",
     "Josan fragen": "Ask Josan",
@@ -25834,6 +25848,13 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 07.10.2026 - clause 407, navigation, lot N4 : recents et favoris
+    "FAVORITEN": "FAVORİLER",
+    "Zuletzt geöffnet": "Son açılanlar",
+    "Zu den Favoriten": "Favorilere ekle",
+    "Aus den Favoriten entfernen": "Favorilerden çıkar",
+    "Höchstens sieben Favoriten. Entferne zuerst einen.": "En fazla yedi favori. Önce birini çıkar.",
+    "Nach oben": "Yukarı taşı",
     // 07.10.2026 - clause 407, navigation, lot N3 : la loupe
     "Bildschirm": "Ekran",
     "Josan fragen": "Josan'a sor",
@@ -38740,6 +38761,13 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 07.10.2026 - clause 407, navigation, lot N4 : recents et favoris
+    "FAVORITEN": "ULUBIONE",
+    "Zuletzt geöffnet": "Ostatnio otwarte",
+    "Zu den Favoriten": "Dodaj do ulubionych",
+    "Aus den Favoriten entfernen": "Usuń z ulubionych",
+    "Höchstens sieben Favoriten. Entferne zuerst einen.": "Najwyżej siedem ulubionych. Najpierw usuń jeden.",
+    "Nach oben": "Przenieś wyżej",
     // 07.10.2026 - clause 407, navigation, lot N3 : la loupe
     "Bildschirm": "Ekran",
     "Josan fragen": "Zapytaj Josana",
@@ -51652,6 +51680,13 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 07.10.2026 - clause 407, navigation, lot N4 : recents et favoris
+    "FAVORITEN": "FAVORITE",
+    "Zuletzt geöffnet": "Deschise recent",
+    "Zu den Favoriten": "Adaugă la favorite",
+    "Aus den Favoriten entfernen": "Elimină din favorite",
+    "Höchstens sieben Favoriten. Entferne zuerst einen.": "Cel mult șapte favorite. Elimină mai întâi unul.",
+    "Nach oben": "Mută mai sus",
     // 07.10.2026 - clause 407, navigation, lot N3 : la loupe
     "Bildschirm": "Ecran",
     "Josan fragen": "Întreabă-l pe Josan",

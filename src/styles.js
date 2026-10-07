@@ -17959,5 +17959,28 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 }
 @media print{.nav-faden{display:none}}
 /* ---- fin LE FIL D ARIANE ---- */
+/* ---- LES FAVORIS ET LES RECENTS (clause 407, lot N4 ; clause 417, 4A et 5A) ----
+   L etoile au bout de la ligne du fil, le groupe « Favoriten » au-dessus des
+   quinze groupes du menu (une copie, les entrees d origine ne bougent pas),
+   et les deux listes de la loupe avant la premiere lettre. Jetons seulement. */
+.nav-faden-stern{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;
+ min-width:28px;background:none;border:0;border-radius:var(--sp-1);padding:2px var(--sp-1);
+ font:inherit;color:inherit;cursor:pointer}
+.nav-faden-stern.an{color:var(--akzent)}
+.nav-faden-stern:hover{color:var(--akzent-tx)}
+.nav-faden-stern:focus-visible{outline:2px solid var(--fokus);outline-offset:1px}
+.nav-faden-stern+.nav-faden-link{margin-left:0}
+.nav-fav-zeile{display:flex;align-items:center;gap:2px;min-width:0}
+.nav-fav-zeile>button:first-child{flex:1 1 auto;min-width:0}
+.nav-fav-zeile>button:first-child>span:last-child{min-width:0;overflow-wrap:break-word}
+.side-nav .nav-fav-hoch{flex:0 0 auto;padding:6px var(--sp-2);font-size:var(--fs-xxs);opacity:.7}
+.side-nav .nav-fav-hoch:hover{opacity:1}
+.suche-merk{display:flex;flex-direction:column;gap:6px;margin-top:var(--sp-3)}
+.suche-merk-kopf{font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:1px;text-transform:uppercase;color:var(--tx-muted)}
+.suche-merk-titel{flex:1 1 auto;min-width:0;text-align:left;overflow-wrap:break-word}
+@media screen and (max-width:640px){
+ .nav-faden-stern{min-height:var(--tap);min-width:var(--tap)}
+}
+/* ---- fin LES FAVORIS ET LES RECENTS ---- */
 
 `;
