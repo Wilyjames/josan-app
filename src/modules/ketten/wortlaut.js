@@ -15,6 +15,9 @@
 //  `react-refresh/only-export-components`. Le composant et le banc citent la
 //  même table — une seule table, deux lecteurs.
 // ============================================================
+import { KETTE_NEUER_AUFTRAG } from "../../lib/ketten/neuerAuftrag.js";
+import { KETTE_AUFNAHME } from "../../lib/ketten/aufnahme.js";
+import { KETTE_AUDIT_PROBE } from "../../lib/ketten/auditProbe.js";
 
 /** Les six étapes du §6, par leur code de définition. */
 export const SCHRITT_WORT = Object.freeze({
@@ -180,4 +183,15 @@ export const SCHIRM_WORT = Object.freeze({
   zielTor: "Die zuständige Stelle geht durch",
   traeger: "Zuständig",
   vorbedingung: "Vorbedingung",
+});
+
+// 07.10.2026 · clause 385 — le titre et les deux gestes de chaque chaîne à
+// tâches (AufgabenKetteBlock). Ici et non dans le composant : un fichier de
+// composants n'exporte que des composants (react-refresh).
+
+/** Le titre et les deux gestes de chaque chaîne (clés de traduction). */
+export const AUFGABEN_KETTE_TEXT = Object.freeze({
+  [KETTE_NEUER_AUFTRAG]: { titel: "Neue Baustelle aus dem Auftrag", knopf: "Baustelle aus dem Auftrag anlegen", oeffnen: "Kette vorbereiten" },
+  [KETTE_AUFNAHME]: { titel: "Aufnahme einer Person", knopf: "Aufnahme starten", oeffnen: "Kette vorbereiten" },
+  [KETTE_AUDIT_PROBE]: { titel: "Audit-Probe als Kette", knopf: "Audit-Probe als Kette vorbereiten", oeffnen: "Kette vorbereiten" },
 });
