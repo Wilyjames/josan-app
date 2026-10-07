@@ -1,31 +1,42 @@
 {
- "erzeugtAm": "2026-10-07T03:38:48.805Z",
+ "erzeugtAm": "2026-10-07T08:23:42.950Z",
  "quelle": "scripts/v10/gardes/flex-zeilen-sweep.mjs",
  "vokabular": {
-  "reihen": 404,
-  "wachsend": 212,
+  "reihen": 417,
+  "wachsend": 221,
   "festeBreiten": 11
  },
  "summe": {
-  "ohneBoden": 0,
+  "ohneBoden": 1,
   "feldOhneBoden": 0,
   "ohneBelang": 1,
   "festeBreite": 0,
   "nichtGelesen": 7,
-  "dateien": 0,
-  "gelesene": 186
+  "dateien": 1,
+  "gelesene": 187
  },
- "proDatei": {},
+ "proDatei": {
+  "src/modules/smart/components/VerbundenPanel.jsx": 1
+ },
  "faelle": [
   {
    "art": "ohne_belang",
    "datei": "src/legacy/App.jsx",
-   "zeile": 5797,
+   "zeile": 5839,
    "reihe": "wm-top",
    "spalte": "wm-warn",
    "knoepfe": 2,
    "text": "{c.warn&&<span className=\"wm-warn\" title={tt(\"Hinweis: Zertifikat / Arbeitszeit prüfen\")}>",
    "urteil": "sans objet : le contenu tient en un signe, il ne s ecrase pas"
+  },
+  {
+   "art": "ohne_boden",
+   "datei": "src/modules/smart/components/VerbundenPanel.jsx",
+   "zeile": 43,
+   "reihe": "vb-zeile",
+   "spalte": "vb-text",
+   "knoepfe": 1,
+   "text": "<span className=\"vb-text\">{tt(eintrag.text)}</span>"
   }
  ]
 }

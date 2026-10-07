@@ -10727,6 +10727,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             </div>
             <p className="hint">{tt("Jede neue Schicht übernimmt Name, Kunde, A-Nummer, Ansprechpartner und Treffpunkt der Baustelle an ihren Tagen. Uhrzeit und Team bleiben leer: die trägst du selbst ein.")}</p>
             <button type="button" className="btn-prim" data-anker="wochenplan.schichten-ok" disabled={!neu.length&&bg.da.length>0||!bg.wahl.length}
+              title={!bg.wahl.length?tt("Zuerst mindestens einen Tag wählen."):(!neu.length&&bg.da.length>0?tt("Für die gewählten Tage bestehen die Schichten bereits."):undefined)}
               onClick={()=>spurenAusfuehren(bg)}>◷ {tt("Schichten anlegen")}{neu.length?` (${neu.length})`:""}</button>
             <button type="button" className="btn-ghost" onClick={()=>setSpurBogen(null)}>{tt("Abbrechen")}</button>
           </div></div></div>);})()}
@@ -10746,7 +10747,9 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             <div className="lbl">{tt("Auf welche Tage?")}</div>
             <div className="dup-schnell">
               {[["folgetag","Folgetag"],["freitag","Bis Freitag"],["sonntag","Bis Sonntag"],["werktage","Nur Werktage"]].map(([k,l])=>(
-                <button key={k} type="button" className="pa2-chip" disabled={!zielTage(bg.von,k).length} onClick={()=>setZiele(zielTage(bg.von,k))}>{tt(l)}</button>))}
+                <button key={k} type="button" className="pa2-chip" disabled={!zielTage(bg.von,k).length}
+                  title={!zielTage(bg.von,k).length?tt("Für diese Auswahl bleibt kein Tag übrig."):undefined}
+                  onClick={()=>setZiele(zielTage(bg.von,k))}>{tt(l)}</button>))}
             </div>
             <div className="dup-tage">
               {(()=>{const nw=bg.von===6?naechsteWoche():null;if(!nw)return null;
@@ -10789,6 +10792,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             {offen.length>0&&<p className="dup-frage">{tt("Für belegte Tage bitte wählen: überschreiben, ergänzen oder überspringen.")}</p>}
             <button type="button" className="btn-prim" data-anker="wochenplan.duplizieren-ok"
               disabled={!bg.ziele.length||offen.length>0||keinTeil}
+              title={!bg.ziele.length?tt("Zuerst mindestens einen Zieltag wählen."):(offen.length>0?tt("Es stehen noch Entscheidungen offen."):(keinTeil?tt("Nichts ausgewählt, was dupliziert werden könnte."):undefined))}
               onClick={()=>dupAusfuehren(bg)}>⧉ {tt("Duplizieren")}{bg.ziele.length?` (${bg.ziele.length})`:""}</button>
             <button type="button" className="btn-ghost" onClick={()=>setDupBogen(null)}>{tt("Abbrechen")}</button>
           </div></div></div>);})()}

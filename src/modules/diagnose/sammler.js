@@ -52,6 +52,12 @@ export const ERLAUBTE_PREFIXE = [
   "state:", "plan:", "app:", "chat:", "file:", "foto:", "backup:", "demo:",
   // — le poste de travail —
   "spiegel:",    // miroir local d'une clé KV
+  // 07.10.2026 — le Wochenplan en lignes memorise la DENSITE choisie par le
+  // lecteur (clause 379). C'est un reglage d'affichage de CET appareil, au
+  // meme titre que le theme : il s'ecrit en local et ne remonte nulle part.
+  // Le controle le denoncait parce que la liste ne le connaissait pas ; on
+  // ajoute la cle a la liste, jamais l'inverse.
+  "josan:wochenplan:",
   "spiegelstand:", // version du miroir, utilisée par la reprise hors ligne
   "ausstand:",   // file des écritures en attente (hors ligne)
   "diag:",       // journal d'erreurs de l'écran Diagnose
