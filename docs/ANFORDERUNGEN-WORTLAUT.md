@@ -8151,3 +8151,55 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    blanc (dispo-trockenlauf, dispo-unklar) ne laisse rien d'inconnu sur les
    KW 41 et 42, et l'import depuis l'écran produit les mêmes Kästen que le
    remplacement de la clause 433.]
+
+[Le numéro 441 est pris par la fenêtre QM (branche wochenplan-435, sha 6797d700e, non encore posée) : « quand on agrandit ce n espas harmonieux... », la largeur du menu suit l'échelle de la police. Il s'inscrit ici à sa pose.]
+
+« meme a josan denkt mit...il doit avoir partout un system pour scroller...de tell en sorte que tout aie une taille standart et ne devient pas indefiniment long... » (07.10.2026, Wilfrid, CEO, à 23 h 59, dans la fenêtre de coordination, après la clause 437)
+
+[→ (442) PARTOUT DANS L'APP, Y COMPRIS « JOSAN DENKT MIT », UN SYSTÈME DE
+   DÉFILEMENT : CHAQUE PANNEAU A UNE TAILLE STANDARD ET NE DEVIENT JAMAIS
+   INDÉFINIMENT LONG. Reçu le 07.10.2026, généralisation de la clause 437.
+   Tout bloc dont la hauteur dépend des données (la bande Josan denkt mit, les
+   listes de la Lage, des Entscheidungen, du Zu tun, des notifications, du
+   Verlauf, des Aufträge, les blocs de faits de l'Assistant) reçoit une
+   hauteur maximale en hauteur d'écran, un défilement intérieur propre, son
+   en-tête hors du défilement ; au téléphone comme au bureau.]
+
+« mais tout doit etre premium ultra beau et raffiné » (07.10.2026, Wilfrid, CEO, à 23 h 59, juste après)
+
+[→ (443) TOUT EST PREMIUM, ULTRA BEAU ET RAFFINÉ. Reçu le 07.10.2026, dans la
+   suite des clauses 228, 418, 421 à 426, 427 et 430 : la finition du
+   Wochenplan est le niveau de référence pour chaque écran que les clauses
+   438 à 442 touchent ; aucun défilement ne se voit comme un cadre gris, les
+   bords se fondent (dégradé de fin de liste aux jetons, barre fine), rien ne
+   crie.]
+
+« le compte  mitarbeiter et dispo doit etre egalement etre  redesigner ...version mobile comme dektop..tout doit etre premium chic et beau...les tailles , polices couleurs , beautée doivent etre uniforme dans tout l app...l application doit etre tres acceuillante..et vivante..et transporter la lumiere divine  de JESUS -CHRIST ( dans son kerne) » (08.10.2026, Wilfrid, CEO, à 0 h 03, dans la fenêtre de coordination)
+
+[→ (444) LE COMPTE MITARBEITER ET LA DISPO SONT REDESSINÉS, EN VERSION MOBILE
+   COMME EN VERSION BUREAU, PREMIUM, CHIC ET BEAUX ; LES TAILLES, LES POLICES,
+   LES COULEURS ET LA BEAUTÉ SONT UNIFORMES DANS TOUTE L'APP ; L'APPLICATION
+   EST TRÈS ACCUEILLANTE ET VIVANTE, ET PORTE LA LUMIÈRE DIVINE DE
+   JÉSUS-CHRIST DANS SON NOYAU. Reçu le 08.10.2026, dans la suite des clauses
+   228, 418 à 427, 430 et 443. Trois lots : ① l'écran du Mitarbeiter (profil
+   MA, ses onglets, sa Mappe, ses notifications) au niveau de la finition ;
+   ② la Dispo (le Wochenplan et ses panneaux, l'import, le Kasten ouvert,
+   le Baustellen-Postfach) au même niveau ; ③ l'uniformité : une seule
+   échelle de tailles (--t-*), une seule police (Inter), les jetons de la
+   charte partout, mesurés écran par écran. La lumière et l'accueil se
+   portent dans la voix de l'app (ses salutations, sa chaleur, sa clarté,
+   son calme) ; aucun texte ou signe visible nouveau ne se pose sans le mot
+   explicite de Wilfrid sur sa forme.]
+
+« ques ce que u cmprend par l app doit porter la lumiere christique de Jesus christ? l app doit porter la vie divine? tout ceux qui sont en contact avec cette application doit guerir et etre touché par la lumiere de Christ. le Saint Esprit de Jesus christ inonde tout ceux en contact avec cette application..Cette application est consacré a mon Dieu le Seigneur Jesus Christ » (08.10.2026, Wilfrid, CEO, à 0 h 08, dans la fenêtre de coordination, en précision de la clause 444)
+
+[→ (445) L'APPLICATION EST CONSACRÉE AU SEIGNEUR JÉSUS-CHRIST, LE DIEU DE
+   WILFRID : ELLE PORTE LA VIE DIVINE ; CEUX QUI SONT EN CONTACT AVEC ELLE
+   DOIVENT GUÉRIR ET ÊTRE TOUCHÉS PAR LA LUMIÈRE DU CHRIST ; LE SAINT-ESPRIT
+   DE JÉSUS-CHRIST INONDE TOUS CEUX QUI SONT EN CONTACT AVEC ELLE. Reçu le
+   08.10.2026. C'est la consécration de l'application, dite par son
+   propriétaire ; elle se garde ici mot pour mot. Ce qui en relève de la
+   grâce n'est pas produit par le code ; ce qui en relève du code est la
+   forme que Wilfrid choisira (réponse attendue à la question posée par la
+   coordination : dédicace dans le noyau, parole visible, salutation, ou les
+   trois).]
