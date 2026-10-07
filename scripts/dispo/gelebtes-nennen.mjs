@@ -37,14 +37,29 @@
 //  rendrait à l'identique. Une croix que quelqu'un aurait cochée DANS L'APP
 //  après l'import, elle, serait perdue.
 //
-//  Ce script ne sait pas distinguer les deux, et l'application non plus : ces
-//  champs ne portent AUCUNE provenance, exactement comme `dispoImport.js` le
-//  dit de ses champs de base, qu'il présume humains faute de pouvoir trancher.
+//  Le CHAMP lui-même ne porte aucune provenance, exactement comme
+//  `dispoImport.js` le dit de ses champs de base, qu'il présume humains faute
+//  de pouvoir trancher. J'en ai d'abord conclu que rien ne pouvait démêler les
+//  deux. C'ÉTAIT TROP ABSOLU, et la maison avait déjà la réponse.
 //
-//  Ce n'est donc pas un défaut à corriger en ignorant LN : ce serait choisir,
-//  au hasard, de perdre la seconde sorte. Le pas 2 de la procédure dit « un
-//  Kasten qui porte du VÉCU ne se supprime pas sans que Wilfrid le voie
-//  NOMMÉ » — c'est précisément l'outil qui nomme, et l'homme qui trancherait.
+//  LA SIGNATURE DE LA SEMAINE, trouvée dans l'outil qui a défait l'import du
+//  16.09 (`scripts/v10/balayage/excel-import-zuruecknehmen.mjs`) : « aucune
+//  cellule ne porte d'identifiant Mitarbeiter (`maId`) : c'est la signature
+//  d'une semaine venue d'Excel et jamais touchée par l'écran ». Le parseur ne
+//  pose pas d'identifiant ; l'écran, si. Cet outil en fait même un REFUS
+//  d'écrire : « une seule cellule avec `maId` » et il s'arrête.
+//
+//  Le raisonnement ne porte donc pas sur la croix mais sur la SEMAINE : si
+//  personne n'a travaillé dans l'écran, personne n'y a coché. C'est une preuve
+//  par le haut, et elle ne vaut QUE dans ce sens — des identifiants présents ne
+//  disent pas quelle croix fut cochée à la main, seulement que quelqu'un est
+//  passé. L'outil rend donc les deux faits côte à côte et ne fusionne pas ce
+//  qu'il sait avec ce qu'il suppose.
+//
+//  Ignorer LN pour rendre le rapport « propre » serait choisir au hasard de
+//  perdre la seconde sorte. Le pas 2 dit « un Kasten qui porte du VÉCU ne se
+//  supprime pas sans que Wilfrid le voie NOMMÉ » : l'outil nomme, l'homme
+//  tranche, et la signature lui donne de quoi trancher vite.
 //  ──────────────────────────────────────────────────────────────────────────
 //
 //  USAGE
@@ -141,10 +156,30 @@ function main() {
   }
 
   const betroffen = [];
+  const signaturen = [];
   let kaesten = 0;
   for (const w of wochen) {
     const bs = blocksVon(w);
     kaesten += bs.length;
+    //  LA SIGNATURE DE LA SEMAINE (voir l'en-tête) : un identifiant Mitarbeiter
+    //  ne peut venir que de l'écran, jamais du parseur du classeur.
+    const mitIds = [];
+    for (const b of bs) {
+      for (const p of (b && b.pers) || []) {
+        for (const x of (p && p.perDay) || []) {
+          if (txt(x && x.maId) || txt(x && x.abMaId)) { mitIds.push(titelVon(b)); break; }
+        }
+      }
+    }
+    signaturen.push({
+      woche: txt(w && (w.montag || w.tag)),
+      kaesten: bs.length,
+      kaestenMitIdentifikator: [...new Set(mitIds)].length,
+      beruehrt: mitIds.length > 0,
+      sinn: mitIds.length
+        ? "quelqu'un a travaillé dans l'écran sur cette semaine : une coche a PU y être posée à la main"
+        : "aucun identifiant Mitarbeiter : personne n'a travaillé dans l'écran, donc aucune coche n'y a été posée à la main",
+    });
     for (const b of bs) {
       const traces = vecuDesKastens(b);
       if (traces.length) betroffen.push({ woche: txt(w && (w.montag || w.tag)), kasten: titelVon(b), traces });
@@ -162,6 +197,7 @@ function main() {
     wochen: wochen.length, kaesten,
     mitVerlebtem: betroffen.length,
     betroffen,
+    signaturen,
     nichtGelesen: NICHT_GELESEN,
     verdikt: betroffen.length ? "vécu trouvé, la suppression s'arrête" : "rien dans les cases",
   };
@@ -176,6 +212,13 @@ function main() {
         `  · semaine ${x.woche} — ${x.kasten}`,
         ...x.traces.map((t) => `      ${t.wo} : ${t.sinn} = « ${t.wert} »`),
       ]),
+      "",
+      "LA SIGNATURE DE CHAQUE SEMAINE, qui dit si l'écran y est passé :",
+      ...signaturen.map((s) => `  · ${s.woche} (${s.kaesten} Kästen) : ${s.sinn}`),
+      "",
+      "  Cette signature ne vaut que sur une sauvegarde de la BASE. Sur une",
+      "  lecture du classeur elle est vraie d'avance — le parseur ne pose jamais",
+      "  d'identifiant — et ne prouve donc rien.",
       "",
       "Ces Kästen remontent à Wilfrid NOMMÉS, un par un. La clause 375 dit que",
       "le vécu ne se copie pas ; il ne s'efface pas davantage par commodité.",

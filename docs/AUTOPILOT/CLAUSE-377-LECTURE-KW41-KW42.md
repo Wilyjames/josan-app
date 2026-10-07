@@ -216,15 +216,41 @@ La marche à suivre, dans cet ordre, et aucun pas ne se saute :
    nomme lui-même les trois sources qu'il n'a pas lues. Elles se vérifient à la
    main.
 
-   **ET IL NE SAIT PAS DÉMÊLER UNE CROIX IMPORTÉE D'UNE CROIX COCHÉE À LA
-   MAIN**, mesuré le 07.10 sur le vrai classeur : il nomme « Lohr Am Main »,
-   lundi et mardi, coche LN = « X ». Ces croix viennent du CLASSEUR, donc les
-   supprimer et réimporter les rendrait à l'identique ; une croix cochée DANS
-   L'APP après l'import, elle, serait perdue. Ces champs ne portent aucune
-   provenance, et l'application ne sait pas davantage trancher. Ignorer LN pour
-   « réparer » l'outil reviendrait à choisir au hasard de perdre la seconde
-   sorte. C'est donc l'outil qui NOMME et Wilfrid qui tranche, ce que le pas 2
-   demande depuis le début.
+   **UNE CROIX IMPORTÉE ET UNE CROIX COCHÉE À LA MAIN SE RESSEMBLENT**, mesuré
+   le 07.10 sur le vrai classeur : l'outil nomme « Lohr Am Main », lundi et
+   mardi, coche LN = « X ». Ces croix viennent du CLASSEUR, donc les supprimer
+   et réimporter les rendrait à l'identique ; une croix cochée DANS L'APP après
+   l'import, elle, serait perdue. Le CHAMP ne porte aucune provenance.
+
+   **MAIS LA SEMAINE, SI**, et la maison le savait avant moi. L'outil qui a
+   défait l'import du 16.09
+   (`scripts/v10/balayage/excel-import-zuruecknehmen.mjs`) le dit : « aucune
+   cellule ne porte d'identifiant Mitarbeiter (`maId`) : c'est la signature
+   d'une semaine venue d'Excel et jamais touchée par l'écran ». Le parseur ne
+   pose pas d'identifiant, l'écran si — et cet outil en fait un REFUS d'écrire
+   dès « une seule cellule avec `maId` ».
+
+   Le raisonnement porte donc sur la SEMAINE et non sur la croix : si personne
+   n'a travaillé dans l'écran, personne n'y a coché. La preuve ne vaut que dans
+   ce sens, et `gelebtes-nennen.mjs` rend les deux faits CÔTE À CÔTE sans les
+   fusionner — des identifiants présents disent seulement que quelqu'un est
+   passé, pas quelle croix il a posée. Et la signature ne vaut que sur une
+   sauvegarde de la BASE : sur une lecture du classeur elle est vraie d'avance
+   et ne prouve rien.
+
+   Ignorer LN pour « réparer » l'outil reviendrait à choisir au hasard de
+   perdre la seconde sorte. C'est donc l'outil qui NOMME et Wilfrid qui tranche,
+   ce que le pas 2 demande depuis le début — la signature lui donne de quoi
+   trancher vite.
+
+   **ET LE GESTE DE SUPPRESSION A DÉJÀ SON PATRON**, éprouvé en production le
+   16.09 par ce même outil : deux temps (rien n'est écrit sans `--anwenden`),
+   `--welt=prod|staging` obligatoire et jamais de monde par défaut, REFUS si le
+   monde n'est plus celui mesuré, PHOTO avant écriture relue dans la base,
+   compare-and-swap sur chaque clé, trace au Verlauf, et un chemin de retour
+   (`--wiederherstellen=<ts>`). Le pas 3 ne s'invente donc pas : il se calque
+   sur ce patron, jusqu'au chemin d'accès (jeton du coffre Windows, référence
+   du projet lue dans `.env`).
 3. SUPPRIMER les Kästen de ces deux semaines, et seulement ceux-là.
 4. IMPORTER depuis le classeur, avec la fenêtre 05.10 au 18.10, ET PAR LA PORTE
    DE L'APP, c'est à dire la Dispo-Vorschau. Ce n'est pas une préférence de
