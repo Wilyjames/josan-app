@@ -254,7 +254,8 @@ describe("S35 · KONF2 ② — « abgelaufen · bis 06.08.26 » ne sort PAS de l
     // Une semaine créée vide (décision 25) n'affiche AUCUN bouton Assistent :
     // la mesure exige de poser d'abord une Baustelle P-KETTE avec un jour actif.
     expect(src, "la journée ne se rend que si elle est renseignée")
-      .toContain("const on=D.uhrzeit||D.kunde||D.anr;if(!on)return null;");
+      // 07.10.2026 (Wortlaut 374) : la condition vit dans le prédicat unique tagGeplant.
+      .toContain("const on=tagGeplant(D);if(!on)return null;");
   });
 });
 

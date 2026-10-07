@@ -1,3 +1,4 @@
+import { tagGeplant } from "./tagMarken.js";
 import * as XLSX from "xlsx";
 import { tt } from "../i18n.js";
 import { clean, isX, normTel, slug, fmtH } from "./format.js";
@@ -237,7 +238,7 @@ export function exportWorkbook(data){
           S(addr(c+4,r),mt.status);S(addr(c+5,r),mt.standort);r++;});}
       S(`A${r}`,"G");S(addr(2,r),"Rechnung / Ref.");
       if(clean(b.rechnr||""))for(let d=0;d<7;d++){const D=b.days[d];
-        if(D.uhrzeit||D.kunde||D.anr)S(addr(2+d*9+4,r),clean(b.rechnr));}r++;
+        if(tagGeplant(D))S(addr(2+d*9+4,r),clean(b.rechnr));}r++;
       S(`A${r}`,"S");for(let d=0;d<7;d++){const D=b.days[d],c=2+d*9;S(addr(c+4,r),D.status);S(addr(c+6,r),D.kritisch);}r++;
       r++;});
     S(`A${r}`,"■");ws["!ref"]=`A1:BL${r+2}`;
@@ -302,7 +303,7 @@ export async function exportBaukastenExcel(data,toast){
       t.fill={type:"pattern",pattern:"solid",fgColor:{argb:NAVY}};t.font={color:{argb:GOLD},bold:true,size:14};t.alignment={vertical:"middle",indent:1};ws.getRow(1).height=28;
       let r=3;
       (w.blocks||[]).forEach(b=>{
-        const act=[];for(let d=0;d<7;d++){const D=b.days[d];if(D.uhrzeit||D.kunde||D.anr)act.push(d);}
+        const act=[];for(let d=0;d<7;d++){const D=b.days[d];if(tagGeplant(D))act.push(d);}
         if(!act.length)return;
         const title=(b.titles||[]).find(Boolean)||"—";
         ws.mergeCells(r,1,r,6);const bh=ws.getCell(r,1);bh.value="   "+title;

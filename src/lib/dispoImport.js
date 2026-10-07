@@ -44,7 +44,7 @@
 //  seul endroit où cette règle peut être tenue : un défaut « toutes les
 //  semaines » ici ferait entrer 54 onglets au premier clic distrait.
 // ============================================================
-import { clean, isX } from "./format.js";
+import { clean, isX, slug } from "./format.js";
 import { isoDay, revDate, weekTagFor } from "./dates.js";
 import { emptyBlock, zusatzNormalisieren } from "./woche.js";
 // Wortlaut 254 : la marque du Kasten a UNE règle, celle de `zusatz.js`.
@@ -423,13 +423,25 @@ function deutschesDatum(s) {
   const j = Number(m[3]);
   return isoDay(new Date(j < 100 ? 2000 + j : j, Number(m[2]) - 1, Number(m[1])));
 }
+// 07.10.2026 · Wortlaut 377 — LA SECONDE FORME. L'onglet de la KW 41 écrit
+// « Boris Mbatchou  06.10.2026  Bahnarzt » : un nom, UNE date, un motif, et
+// l'heure et le lieu dans les colonnes D et E de la même ligne (« 13h », « In
+// frankfurt »). La première forme n'acceptait que « von … bis … » : ces trois
+// lignes revenaient « unbekannt », et la lecture rendait `absenzen: []` alors
+// que l'onglet en portait. Une date seule vaut pour ce jour (von = bis).
+const ABSENZ_TAG_MUSTER = /^(.+?)\s+(\d{1,2}\.\d{1,2}\.\d{2,4})\s*(.*)$/;
 /** Une ligne d'absence, ou `null`. Le nom n'est PAS rapproché d'un
  *  Mitarbeiter : c'est une décision humaine. Fonction PURE. */
 export function dispoAbsenzLesen(text) {
   const roh = String(text == null ? "" : text);
   const m = ABSENZ_MUSTER.exec(clean(roh));
-  if (!m) return null;
-  return { name: clean(m[1]), von: deutschesDatum(m[2]), bis: deutschesDatum(m[3]), roh };
+  if (m) return { name: clean(m[1]), von: deutschesDatum(m[2]), bis: deutschesDatum(m[3]), roh };
+  const t = ABSENZ_TAG_MUSTER.exec(clean(roh));
+  if (!t) return null;
+  const tag = deutschesDatum(t[2]);
+  if (!tag) return null;
+  const grund = clean(t[3]);
+  return { name: clean(t[1]), von: tag, bis: tag, ...(grund ? { grund } : {}), roh };
 }
 
 // ------------------------------------------------------------
@@ -537,7 +549,14 @@ function titelZeile(ws, b, r, d, cur, zellen, gemein) {
     if (clean(v)) zelleNotieren(zellen, { ...gemein, adresse: adr(o), wert: v, ziel: null, art: "etikette", regel: "ln-lo-re" });
   }
   const zeit = zellText(ws, b + 4, r);
-  if (clean(zeit)) {
+  // 07.10.2026 · Wortlaut 377 : « BETRA » écrit à la place de l'heure (onglet
+  // de la KW 41, K29) n'est pas une heure. Il entre dans la Betra du jour
+  // (Zusatz, Wortlaut 247), et l'heure reste VIDE : la Schicht se montre alors
+  // incomplète (Wortlaut 374), au lieu de porter une fausse heure.
+  if (clean(zeit) && /^betra\b/i.test(clean(zeit)) && !/\d{1,2}[:.h]\d{0,2}/i.test(clean(zeit))) {
+    zHolen(cur.days[d]).betra = clean(zeit);
+    zelleNotieren(zellen, { ...gemein, adresse: adr(4), wert: zeit, ziel: "feld", art: "titel", feld: "z.betra", regel: "betra-statt-uhrzeit" });
+  } else if (clean(zeit)) {
     cur.days[d].uhrzeit = clean(zeit);
     zelleNotieren(zellen, { ...gemein, adresse: adr(4), wert: zeit, ziel: "tag", art: "titel", feld: "uhrzeit", regel: "titelzeile" });
   }
@@ -808,33 +827,100 @@ function blattLesen(ws, erkannt) {
   const datumVon = (d) => (montag ? isoDay(new Date(montag.getFullYear(), montag.getMonth(), montag.getDate() + d)) : "");
   const maxZeile = blattMaxZeile(ws);
   const karte = fusionKarte(ws);
-  let cur = null, kastenNr = -1;
+  // 07.10.2026 · Wortlaut 374 et 377 — CHAQUE JOUR LIT SA PROPRE COLONNE.
+  // Le classeur empile, jour par jour, ses Baustellen de haut en bas ; deux
+  // jours ne s'arrêtent pas à la même ligne. L'ancienne lecture ouvrait un
+  // Kasten pour les SEPT jours dès qu'un titre paraissait dans l'un d'eux :
+  // mesuré sur la KW 41, les huit dernières personnes du mercredi
+  // « Niederbrechen/Bad Camberg » tombaient dans le Kasten ouvert le mardi
+  // (« ( FSG ) Bf Lambrecht ») et son Ansprechpartner dans un troisième.
+  // Désormais chaque jour garde SON Kasten courant jusqu'à son prochain titre.
+  // Un même nom sur une même ligne est la même Baustelle (plusieurs jours) ;
+  // un nom déjà ouvert dans la semaine, dont ce jour est encore libre, est
+  // repris : une Baustelle, une ligne (Wortlaut 374).
+  const proTag = Array(7).fill(null);       // { cur, nr } par jour
+  let imAbsenzBlock = false;
+  const titelSchluessel = (t) => clean(t).toLowerCase().replace(/\s+/g, " ");
+  // Sur UNE MÊME ligne de titre, deux noms presque identiques sont la même
+  // Baustelle mal recopiée (mesuré : « (FSG) Gelnhausen 5.17 » le lundi,
+  // « (FSG) Gelnhause 5.17 » le mardi) : deux lettres d'écart au plus, sur
+  // des noms d'au moins huit lettres. Une même A-Nummer le dit aussi.
+  const fastGleich = (a, b) => {
+    if (a === b) return true;
+    if (Math.min(a.length, b.length) < 8 || Math.abs(a.length - b.length) > 2) return false;
+    const v = Array.from({ length: b.length + 1 }, (_, j) => j);
+    for (let i = 1; i <= a.length; i++) {
+      let prev = v[0]; v[0] = i;
+      for (let j = 1; j <= b.length; j++) {
+        const tmp = v[j];
+        v[j] = Math.min(v[j] + 1, v[j - 1] + 1, prev + (a[i - 1] === b[j - 1] ? 0 : 1));
+        prev = tmp;
+      }
+    }
+    return v[b.length] <= 2;
+  };
+  const anrDerZeile = (d, r) => kundeAnrTeilen(zellText(ws, DISPO_TAG_SPALTEN[d] + 5, r)).anr || "";
+  const tagFrei = (blk, d) => !clean(blk.titles[d]) && !clean(blk.days[d].uhrzeit) && !clean(blk.days[d].kunde);
 
   for (let r = 1; r <= maxZeile; r++) {
     // La colonne A sert DEUX choses (D1 §2.3) : l'offset 0 du lundi, et le
     // bandeau d'absences tout en haut de l'onglet. Les absences se lisent
     // d'abord, sinon « X. Muster : Von … bis … » partirait en nom de chantier.
     const aRoh = zellText(ws, 1, r);
-    if (aRoh) {
+    const titelGruppen = DISPO_TAG_SPALTEN.map((b) => istTitelGruppe(ws, b, r));
+    if (titelGruppen.some(Boolean)) imAbsenzBlock = false;
+    if (aRoh && !titelGruppen[0]) {
       const abs = dispoAbsenzLesen(aRoh);
       if (abs) {
-        absenzen.push(abs);
+        // L'heure et le lieu de la même ligne (colonnes D et E) font partie
+        // de l'absence : « 13h », « In frankfurt ». Ils sont gardés tels quels.
+        const zeit = clean(zellText(ws, 4, r)), ort = clean(zellText(ws, 5, r));
+        absenzen.push({ ...abs, ...(zeit ? { zeit } : {}), ...(ort ? { ort } : {}) });
         zelleNotieren(zellen, { adresse: zellAdresse(1, r), wert: aRoh, ziel: null, art: "absenz", regel: "abwesenheit" });
+        for (const [c, w] of [[4, zeit], [5, ort]]) if (w)
+          zelleNotieren(zellen, { adresse: zellAdresse(c, r), wert: w, ziel: null, art: "absenz", regel: "abwesenheit" });
         continue;
       }
       if (ABSENZ_BANNER.test(norm(aRoh))) {
+        imAbsenzBlock = true;
         zelleNotieren(zellen, { adresse: zellAdresse(1, r), wert: aRoh, ziel: null, art: "etikette", regel: "banner" });
         continue;
       }
+      // Sous le bandeau, un nom sans date (« Hermann ») est une absence
+      // INCOMPLÈTE : elle se montre comme telle, elle ne devient ni un
+      // chantier ni une cellule inconnue.
+      if (imAbsenzBlock && !DISPO_TAG_SPALTEN.slice(1).some((b) => clean(zellText(ws, b, r)))) {
+        absenzen.push({ name: clean(aRoh), von: "", bis: "", unvollstaendig: true, roh: aRoh });
+        zelleNotieren(zellen, { adresse: zellAdresse(1, r), wert: aRoh, ziel: null, art: "absenz", regel: "abwesenheit-ohne-datum" });
+        continue;
+      }
     }
-    // Une ligne de titre dans N'IMPORTE lequel des sept groupes ouvre un
-    // Kasten : le modèle de la maison porte sept jours par Kasten, et le
-    // classeur écrit le même chantier sur plusieurs colonnes de la même ligne.
-    const titelGruppen = DISPO_TAG_SPALTEN.map((b) => istTitelGruppe(ws, b, r));
-    if (titelGruppen.some(Boolean)) { cur = emptyBlock(); week.blocks.push(cur); kastenNr = week.blocks.length - 1; }
+    // Une ligne de titre : chaque jour qui en porte un reçoit SON Kasten.
+    if (titelGruppen.some(Boolean)) {
+      const dieseZeile = new Map();
+      for (let d = 0; d < 7; d++) {
+        if (!titelGruppen[d]) continue;
+        const name = titelSchluessel(zellText(ws, DISPO_TAG_SPALTEN[d], r));
+        const anr = anrDerZeile(d, r);
+        let ziel = name ? dieseZeile.get(name) : null;
+        if (!ziel && name) for (const [n, z] of dieseZeile) {
+          if (fastGleich(n, name) || (anr && z.anr === anr)) { ziel = z; break; }
+        }
+        if (!ziel && name) {
+          const nr = week.blocks.findIndex((blk) => titelSchluessel(blk.titles.find(Boolean) || "") === name && tagFrei(blk, d));
+          if (nr >= 0) ziel = { cur: week.blocks[nr], nr };
+        }
+        if (!ziel) { const neu = emptyBlock(); week.blocks.push(neu); ziel = { cur: neu, nr: week.blocks.length - 1 }; }
+        if (anr && !ziel.anr) ziel.anr = anr;
+        if (name && !dieseZeile.has(name)) dieseZeile.set(name, ziel);
+        proTag[d] = ziel;
+      }
+    }
 
     for (let d = 0; d < 7; d++) {
       const b = DISPO_TAG_SPALTEN[d];
+      const cur = proTag[d] ? proTag[d].cur : null;
+      const kastenNr = proTag[d] ? proTag[d].nr : null;
       const gemein = { tag: d, datum: datumVon(d), kasten: cur ? kastenNr : null,
         baustelle: cur ? clean(cur.titles[d] || cur.titles.find(Boolean) || "") : "" };
       if (r === 1) { kopfZeile(ws, b, r, zellen, gemein); continue; }
@@ -842,7 +928,59 @@ function blattLesen(ws, erkannt) {
       inhaltsZeile(ws, b, r, d, cur, zellen, gemein, karte);
     }
   }
+  zeilenZuordnen(week);
   return fertig(erkannt.blatt, week, zellen, absenzen);
+}
+
+// ------------------------------------------------------------
+//  07.10.2026 · Wortlaut 374 et 375 — UNE BAUSTELLE, UNE LIGNE, SES SPUREN.
+//
+//  Le classeur écrit une Baustelle qui tourne « rund um die Uhr » en deux ou
+//  trois bandes, une par Schicht (mesuré : « Main KORIDOR » 06:00-18:00 et
+//  18:00-06:00, sept jours). Ces Kästen sont la MÊME Baustelle : même nom ET
+//  même A-Nummer. Ils reçoivent la même ligne (`zeile`) et chacun sa Spur,
+//  lue sur l'heure de son premier jour : un début entre 4 h et 11 h est une
+//  Früh (une Tag s'il dure plus de dix heures), entre 11 h et 18 h une Spät,
+//  sinon une Nacht. Une heure illisible ne devine rien : la Spur reste vide.
+//  Deux A-Nummern différentes sous le même nom restent deux Baustellen.
+// ------------------------------------------------------------
+function spurAusUhrzeit(uz) {
+  const m = /^\s*(\d{1,2})[:.h]?(\d{2})?\s*[-–]\s*(\d{1,2})[:.h]?(\d{2})?/i.exec(clean(uz));
+  if (!m) return "";
+  const a = Number(m[1]) * 60 + Number(m[2] || 0);
+  let e = Number(m[3]) * 60 + Number(m[4] || 0);
+  if (e <= a) e += 1440;
+  const dauer = e - a, h = a / 60;
+  if (h >= 4 && h < 11) return dauer > 600 ? "T" : "F";
+  if (h >= 11 && h < 18) return "S";
+  return "N";
+}
+function zeilenZuordnen(week) {
+  const gruppen = new Map();
+  (week.blocks || []).forEach((b, bi) => {
+    const name = clean((b.titles || []).find(Boolean) || "").toLowerCase().replace(/\s+/g, " ");
+    if (!name) return;
+    const anr = clean(((b.days || []).find((D) => clean(D && D.anr)) || {}).anr);
+    const k = `${name}\u0001${anr}`;
+    if (!gruppen.has(k)) gruppen.set(k, []);
+    gruppen.get(k).push(bi);
+  });
+  for (const [k, liste] of gruppen) {
+    if (liste.length < 2) continue;
+    // Un nom tronqué ferait se rencontrer deux Baustelles au même début de
+    // nom : l'identifiant porte une empreinte du nom ENTIER (et de la semaine).
+    let h = 5381;
+    for (const ch of `${week.tag || ""}\u0001${k}`) h = ((h * 33) ^ ch.codePointAt(0)) >>> 0;
+    const id = `zl-dispo-${slug(k.split("\u0001")[0]).slice(0, 16)}-${h.toString(36)}`;
+    const vergeben = new Set();
+    for (const bi of liste) {
+      const b = week.blocks[bi];
+      b.zeile = id;
+      const erster = (b.days || []).find((D) => clean(D && D.uhrzeit));
+      const sp = erster ? spurAusUhrzeit(erster.uhrzeit) : "";
+      if (sp && !vergeben.has(sp)) { b.spur = sp; vergeben.add(sp); }
+    }
+  }
 }
 
 /**
@@ -980,6 +1118,11 @@ function blockFusionieren(ziel, quelle) {
   // suit la règle des champs de base : une marque DÉJÀ posée ne bouge pas, une
   // case vide prend celle de l'import. La Dispo ne la pose jamais elle-même ;
   // ce chemin existe pour qu'une fusion ne l'efface pas le jour où elle le fera.
+  // Wortlaut 374/375 : la ligne et la Spur suivent la règle des champs de
+  // base : déjà posées, elles ne bougent pas ; absentes, l'import les donne.
+  if (!clean(ziel.zeile) && clean(quelle && quelle.zeile)) ziel.zeile = quelle.zeile;
+  if (!clean(ziel.spur) && clean(quelle && quelle.spur)) ziel.spur = quelle.spur;
+  if (!Array.isArray(ziel.soll) && Array.isArray(quelle && quelle.soll)) ziel.soll = JSON.parse(JSON.stringify(quelle.soll));
   if (!kastenEigentumNormalisieren(ziel.eigentum)) {
     const eig = kastenEigentumNormalisieren(quelle && quelle.eigentum);
     if (eig) ziel.eigentum = eig; else delete ziel.eigentum;

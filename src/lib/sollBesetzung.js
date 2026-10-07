@@ -1,0 +1,56 @@
+// ============================================================
+//  07.10.2026 · Wortlaut 374, concept §8.1 — LA SOLLBESETZUNG D'UNE BAUSTELLE.
+//
+//  On décrit une fois l'équipe requise (« 1 × 150 SA, 2 × 100 SI ») ; chaque
+//  Schicht de la Baustelle se compare à elle, et une fonction requise qui
+//  manque rend la Schicht incomplète (rouge foncé, Wortlaut 374/375), nommée
+//  avec ce qui manque : « 100 SI · 1 fehlt ». Une fonction en trop n'est PAS
+//  un manque : elle ne colore rien.
+//
+//  STOCKAGE : `soll` sur le Kasten, `[{ funktion, anzahl }]`, posé seulement
+//  quand il en reste une ligne après normalisation (clé `sl` au stockage) ;
+//  un Kasten sans Sollbesetzung se relit sans en gagner une.
+// ============================================================
+import { clean } from "./format.js";
+
+/** La forme normalisée, ou `null` quand il ne reste rien. Les doublons d'une
+ *  même fonction s'additionnent ; un nombre absent, nul ou négatif tombe. */
+export function sollNormalisieren(roh) {
+  if (!Array.isArray(roh)) return null;
+  const summe = new Map();
+  for (const x of roh) {
+    const f = clean(x && x.funktion);
+    const n = Math.floor(Number(x && x.anzahl));
+    if (!f || !Number.isFinite(n) || n <= 0) continue;
+    summe.set(f, (summe.get(f) || 0) + Math.min(n, 99));
+  }
+  const out = [...summe].map(([funktion, anzahl]) => ({ funktion, anzahl }));
+  return out.length ? out : null;
+}
+
+/** Ce qui manque à la Schicht (Kasten `b`, jour `d`) face à sa Sollbesetzung :
+ *  `[{ funktion, soll, ist, fehlt }]`, vide quand tout est là. Une personne
+ *  compte pour sa Funktion ET sa Zweitfunktion (17.09.2026 : « une personne,
+ *  deux fonctions »), et seulement si elle a un nom (l'homme qui part,
+ *  Wortlaut 376). */
+export function sollAbgleich(b, d) {
+  const soll = sollNormalisieren(b && b.soll);
+  if (!soll) return [];
+  const ist = new Map();
+  for (const p of (b.pers || [])) {
+    const x = p && p.perDay && p.perDay[d];
+    if (!x || !(clean(x.abgerechnet) || clean(x.gemeldet))) continue;
+    for (const f of [clean(x.funktion), clean(x.zweitfunktion)]) if (f) ist.set(f, (ist.get(f) || 0) + 1);
+  }
+  const out = [];
+  for (const s of soll) {
+    const n = ist.get(s.funktion) || 0;
+    if (n < s.anzahl) out.push({ funktion: s.funktion, soll: s.anzahl, ist: n, fehlt: s.anzahl - n });
+  }
+  return out;
+}
+
+/** « 1 × 150 SA, 2 × 100 SI » */
+export function sollText(soll) {
+  return (sollNormalisieren(soll) || []).map((s) => `${s.anzahl} × ${s.funktion}`).join(", ");
+}

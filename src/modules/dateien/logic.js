@@ -18,6 +18,7 @@
 //
 //  Fonctions pures et testables sans React.
 // ============================================================
+import { tagGeplant } from "../../lib/tagMarken.js";
 import { clean } from "../../lib/format.js";
 import { herkunftText } from "../../lib/herkunft.js";
 import { dayDate } from "../../lib/dates.js";
@@ -159,7 +160,7 @@ export function postfachBaustellen(weeks) {
       for (let d = 0; d < 7; d++) {
         const D = (b.days && b.days[d]) || {};
         if (tagStorniert(D)) continue;
-        if (D.uhrzeit || D.kunde || D.anr) tage.push(d);
+        if (tagGeplant(D)) tage.push(d);
         if (D.anr) anrs.add(clean(D.anr));
         if (D.pnr) pnrs.add(clean(D.pnr));
         if (D.shareId) shareIds.add(clean(D.shareId));
@@ -192,7 +193,7 @@ export function postfachLn(week, bi, lnState = {}) {
   const tage = [];
   for (let d = 0; d < 7; d++) {
     const D = (b.days && b.days[d]) || {};
-    if (!(D.uhrzeit || D.kunde || D.anr)) continue;
+    if (!(tagGeplant(D))) continue;
     const rec = lnState[`${week.tag}|${bi}|${d}`] || null;
     const lnVor = isX(D.ln) || (rec && (rec.st === "geprueft" || rec.st === "akzeptiert"));
     tage.push({
@@ -341,7 +342,7 @@ export function postfachEreignisse(week, bi, stellungnahmen = []) {
   if (b) {
     for (let d = 0; d < 7; d++) {
       const D = (b.days && b.days[d]) || {};
-      if (!(D.uhrzeit || D.kunde || D.anr)) continue;
+      if (!(tagGeplant(D))) continue;
       const st = clean(D.status);
       const kr = clean(D.kritisch).toUpperCase() === "JA";
       if (!st && !kr) continue;

@@ -59,6 +59,7 @@ import { chatRepository } from "../../chat/repository.js";
 // desormais une dependance de `dupB` : il entre au banc comme les autres.
 import { bestaetigungRepository } from "../../bestaetigung/repository.js";
 import { kopieDurchDieTuer } from "../../../lib/kopieTuer.js";
+import { ausDerZeile } from "../../../lib/schichtSpuren.js";
 
 const APP = readFileSync(path.join(process.cwd(), "src", "legacy", "App.jsx"), "utf8");
 
@@ -263,7 +264,7 @@ describe("R08 rejoue · dupB, EXECUTE avec la vraie porte", () => {
       // « bestaetigungRepository is not defined » et les quatre cas de ce
       // describe etaient ROUGES : le banc mesurait un code qu'il ne pouvait
       // plus executer. La vraie porte du magasin est injectee telle quelle.
-      week, clean, dayDate, dateLabel, sperrText, logEreignis, chatRepository, console, kopieDurchDieTuer,
+      week, clean, dayDate, dateLabel, sperrText, logEreignis, chatRepository, console, kopieDurchDieTuer, ausDerZeile,
       bestaetigungRepository,
       // 28.09.2026 · A5 (F1) — les sept cellules du clone recoivent des
       // identites neuves, et les six magasins indexes par position sont

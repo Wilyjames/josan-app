@@ -147,6 +147,11 @@ const FENSTER_28 = { von: "2026-09-28", bis: "2026-10-04" };
 const lesen = (f = FENSTER_28) => dispoLesen(WB, f);
 const woche28 = () => lesen().wochen.find((w) => w.blatt === BLATT_28);
 const woche21 = () => dispoLesen(WB, { von: "2026-09-21", bis: "2026-09-27" }).wochen.find((w) => w.blatt === BLATT_21);
+// 07.10.2026 · Wortlaut 374 et 377 — UNE BAUSTELLE, UNE LIGNE. La lecture ne
+// range plus quatre chantiers d'une même ligne de titre dans UN Kasten : chaque
+// jour lit sa colonne, et deux noms différents font deux Kästen. Le banc
+// cherche donc le Kasten qui PORTE un jour, au lieu de prendre le premier.
+const kastenMit = (week, tag) => week.blocks.find((b) => (b.titles[tag] || "").trim());
 
 // ============================================================
 //  UNITÉ
@@ -336,7 +341,7 @@ describe("CHAÎNE · les cinq faits de la recette D1", () => {
 
   it("⑮ FAIT ④ — l'annulation reste sur CE jour, et n'annule rien", () => {
     const { week } = woche21();
-    const freitag = week.blocks[0].days[4];
+    const freitag = kastenMit(week, 4).days[4];
     const h = freitag.z.hinweise[0];
     expect(h.kritisch).toBe(true);
     expect(h.text, "la cause d'annulation est conservée mot pour mot").toBe(ABGESAGT);
@@ -347,17 +352,17 @@ describe("CHAÎNE · les cinq faits de la recette D1", () => {
     expect(freitag.kritisch).toBe("");
     // Et le mercredi, lui, n'a reçu AUCUN avertissement : l'annulation du
     // vendredi ne s'est pas répandue sur les autres jours du Kasten.
-    expect((week.blocks[0].days[2].z.hinweise || []).some((x) => x.kritisch)).toBe(false);
-    expect(JSON.stringify(week.blocks[0].days[2])).not.toContain("Abgesagt");
+    expect(((kastenMit(week, 2).days[2].z || {}).hinweise || []).some((x) => x.kritisch)).toBe(false);
+    expect(JSON.stringify(kastenMit(week, 2).days[2])).not.toContain("Abgesagt");
     // Enfin : la colonne « Gemeldet als » n'a fabriqué AUCUN faux Mitarbeiter.
-    const noms = week.blocks[0].pers.flatMap((p) => p.perDay.map((x) => x.gemeldet)).filter(Boolean);
+    const noms = week.blocks.flatMap((b) => b.pers.flatMap((p) => p.perDay.map((x) => x.gemeldet))).filter(Boolean);
     expect(noms).not.toContain(ABGESAGT);
     expect(noms.some((n) => /abgesagt/i.test(n))).toBe(false);
   });
 
   it("⑯ FAIT ⑤ — G9 apparaît comme consigne DOCUMENTAIRE", () => {
     const { week, zellen } = woche28();
-    const dienstag = week.blocks[0].days[1];
+    const dienstag = kastenMit(week, 1).days[1];
     const h = dienstag.z.hinweise.find((x) => x.roh === UNTERLAGEN);
     expect(h.kategorie).toBe("dokumente");
     expect(h.text).toBe(UNTERLAGEN);
@@ -374,22 +379,27 @@ describe("CHAÎNE · ce que la lecture rend, et ce qu'elle ne touche pas", () =>
   it("⑰ la grille est lue : titres, horaires, Kunde et A-Nr, croix et fonctions", () => {
     const { week } = woche28();
     expect(week.tag).toBe("28.09-04.10.26");
-    expect(week.blocks).toHaveLength(1);
-    const b = week.blocks[0];
+    // Quatre titres sur une ligne, trois chantiers : « FSG (Musterkarl) » le
+    // lundi et le mercredi (une Baustelle, une ligne), « Musterheim. » le mardi,
+    // « Musterstadt Nord » le jeudi (Wortlaut 374).
+    expect(week.blocks).toHaveLength(3);
+    const b = kastenMit(week, 0);
     // Le titre est NETTOYÉ, comme partout dans la maison (le classeur écrit
     // « ␣FSG␣␣␣(Musterkarl) ») ; le brut reste dans la cellule de l'aperçu.
-    expect(b.titles.slice(0, 4)).toEqual(["FSG (Musterkarl)", "Musterheim.", "FSG (Musterkarl)", "Musterstadt Nord"]);
+    expect(b.titles.slice(0, 4)).toEqual(["FSG (Musterkarl)", "", "FSG (Musterkarl)", ""]);
+    expect(kastenMit(week, 1).titles.slice(0, 4)).toEqual(["", "Musterheim.", "", ""]);
+    expect(kastenMit(week, 3).titles.slice(0, 4)).toEqual(["", "", "", "Musterstadt Nord"]);
     expect(b.days[0]).toMatchObject({ uhrzeit: "21:00 - 06:00", kunde: "FWD", anr: "A831300" });
-    expect(b.days[1]).toMatchObject({ uhrzeit: "Ab 08:50-17:00", kunde: "", anr: "" });
+    expect(kastenMit(week, 1).days[1]).toMatchObject({ uhrzeit: "Ab 08:50-17:00", kunde: "", anr: "" });
     expect(b.days[2]).toMatchObject({ uhrzeit: "22:00 - 06:00", kunde: "FWD", anr: "" });
-    expect(b.days[3]).toMatchObject({ kunde: "Infrago", anr: "STG-5335" });
+    expect(kastenMit(week, 3).days[3]).toMatchObject({ kunde: "Infrago", anr: "STG-5335" });
     expect(b.days[0].ap).toBe("F. Muster : 01512345678");
     const k = b.days[0].z.kontakte;
     expect(k.map((x) => x.art)).toEqual(["einweisung_sas", "ansprechpartner"]);
     expect(k[1]).toMatchObject({ name: "F. Muster", tel: "01512345678" });
     const w21 = woche21().week;
-    expect(w21.blocks[0].days[2]).toMatchObject({ ln: "X", re: "X", lo: "" });
-    expect(w21.blocks[0].pers[0].perDay[2]).toMatchObject({ funktion: "SA", gemeldet: "M. Mustermann", abgerechnet: "M. Mustermann" });
+    expect(kastenMit(w21, 2).days[2]).toMatchObject({ ln: "X", re: "X", lo: "" });
+    expect(kastenMit(w21, 2).pers[0].perDay[2]).toMatchObject({ funktion: "SA", gemeldet: "M. Mustermann", abgerechnet: "M. Mustermann" });
   });
 
   it("⑰ bis « BAE » et « BED » sont traduits parce que le Wortlaut les a tranchés (223 §28, 250 (4))", () => {
@@ -459,7 +469,7 @@ describe("CHAÎNE · ce que la lecture rend, et ce qu'elle ne touche pas", () =>
     // catégorie proposée et sans `kritisch`, et il attend un humain.
     const z = zellen.find((x) => x.adresse === "G12");
     expect(z).toMatchObject({ art: "unbekannt", ziel: "feld", klassifizierung: "vorgeschlagen" });
-    const h = woche28().week.blocks[0].days[1].z.hinweise.find((x) => x.roh === "Arge Musterfirma");
+    const h = kastenMit(woche28().week, 1).days[1].z.hinweise.find((x) => x.roh === "Arge Musterfirma");
     expect(h.text).toBe("Arge Musterfirma");
     expect(Object.prototype.hasOwnProperty.call(h, "kategorie")).toBe(false);
     expect(Object.prototype.hasOwnProperty.call(h, "kritisch")).toBe(false);
@@ -491,15 +501,15 @@ describe("CHAÎNE · dispoZusammenfuehren", () => {
     const a = woche28().week;
     const b = woche28().week;
     const m = dispoZusammenfuehren(a, b);
-    expect(m.blocks).toHaveLength(1);
-    const lundiA = a.blocks[0].days[0], lundiM = m.blocks[0].days[0];
+    expect(m.blocks).toHaveLength(3);
+    const lundiA = kastenMit(a, 0).days[0], lundiM = kastenMit(m, 0).days[0];
     expect(lundiM.z.hinweise).toHaveLength(lundiA.z.hinweise.length);
     expect(lundiM.z.kontakte).toHaveLength(lundiA.z.kontakte.length);
-    expect(m.blocks[0].days[2].z.bemerkungen.map((x) => x.roh)).toEqual(["130m ATWS", "4TD"]);
-    expect(m.blocks[0].mat).toHaveLength(3);
-    expect(m.blocks[0].pers).toHaveLength(a.blocks[0].pers.length);
+    expect(kastenMit(m, 2).days[2].z.bemerkungen.map((x) => x.roh)).toEqual(["130m ATWS", "4TD"]);
+    expect(kastenMit(m, 0).mat).toHaveLength(3);
+    for (const tag of [0, 1, 3]) expect(kastenMit(m, tag).pers).toHaveLength(kastenMit(a, tag).pers.length);
     // Et un troisième tour ne change plus rien.
-    expect(JSON.stringify(dispoZusammenfuehren(m, woche28().week).blocks[0].days[0].z))
+    expect(JSON.stringify(kastenMit(dispoZusammenfuehren(m, woche28().week), 0).days[0].z))
       .toBe(JSON.stringify(lundiM.z));
   });
 
@@ -546,8 +556,8 @@ describe("CHAÎNE · dispoZusammenfuehren", () => {
   it("㉖ un Kasten INCONNU de la maison s'ajoute, il n'écrase personne", () => {
     const maison = { tag: "28.09-04.10.26", monday: woche28().week.monday, blocks: [] };
     const m = dispoZusammenfuehren(maison, woche28().week);
-    expect(m.blocks).toHaveLength(1);
-    expect(m.blocks[0].days[0].z.eigentum.massnahme).toBe("fremd");
+    expect(m.blocks).toHaveLength(3);
+    expect(kastenMit(m, 0).days[0].z.eigentum.massnahme).toBe("fremd");
     // Elle est PURE : ni l'une ni l'autre des deux entrées n'a bougé.
     expect(maison.blocks).toHaveLength(0);
     expect(dispoZusammenfuehren(null, null)).toBeNull();
