@@ -121,10 +121,17 @@ lecteur CORRIGÉ, et le §5 ne sert plus qu'à une seule chose, qui reste utile 
 montrer, par différence, que les sept pertes ont bien disparu.
 
 Les deux conditions du feu vert sont maintenant trois, et elles tiennent
-ensemble :
-1. la production sert un morceau qui porte `wm-zeilen` (la grille en lignes) ;
+ensemble. La fenêtre qui coordonne a tranché le 07.10 : la chaîne part SANS le
+correctif du lecteur, cette bascule est l'INTERMÉDIAIRE de la clause 392, et le
+lecteur corrigé entre dans la FINALE. L'import ne tombe donc pas entre les deux
+bascules, il attend la seconde.
+1. la production sert un morceau qui porte `wm-zeilen` (la grille en lignes) :
+   c'est la bascule intermédiaire ;
 2. le lecteur corrigé est déployé, avec son banc construit sur les cellules
-   exactes de ces deux onglets ;
+   exactes de ces deux onglets : c'est la bascule finale. La fenêtre Wochenplan
+   ne pose son correctif sur `v2-socle` qu'après le verdict de la suite de
+   Responsive et après le « chaîne finie » de la coordination, sinon la tête
+   bouge sous la suite ;
 3. une relecture à blanc du classeur par le lecteur corrigé rend les quatre
    Baustellen avec leurs postes, les trois personnes retrouvées, l'heure
    d'Offenbach en heure, le matériel en matériel, et SAP, Share-ID et Projekt Nr
