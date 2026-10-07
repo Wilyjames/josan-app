@@ -7912,3 +7912,28 @@ cntinu » (07.10.2026, Wilfrid, CEO ; après la seconde chaîne de 17 h 27)
 
 [→ (413) DANS LE DÉTAIL D'UNE SCHICHT, UN MATÉRIEL PEUT PORTER PLUSIEURS STATUTS (AUFBAU, VORHALTUNG, ABBAU, AUFBAU UND ABBAU…), ET ILS RESSORTENT DANS LA LEISTUNGSNACHWEIS-VORBEREITUNG.
    Le statut du matériel d'un jour (clause 237 : Aufbau le premier jour, Vorhaltung entre, Abbau le dernier, « Aufbau und Abbau » pour un montage et démontage quotidien) se choisit dans le détail de la Schicht, PAR matériel et non pour la Schicht entière, et plusieurs statuts peuvent se cocher sur le même matériel le même jour (par exemple Aufbau et Vorhaltung) ; ce qui est coché l'emporte sur le statut que le moteur déduit du premier et du dernier jour. La Leistungsnachweis-Vorbereitung reprend ces statuts tels quels dans la remarque de la ligne de la Sakra (« 2 x Sh2, Aufbau · Vorhaltung »), selon l'écriture des manuels (clause 230), et le recalcul suit chaque modification (clause 410). Se mesure par banc de source (lnwMaterial) et au navigateur sur le détail d'une Schicht et la Vorbereitung.]
+
+Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fenêtre « Wochenplan restructuring et optimisation », en choisissant une option parmi celles qu'on lui proposait ; le libellé choisi est cité tel quel, et la question avec lui.
+· À la question « Les KW 41 et 42 contiennent déjà 64 Kästen planifiés dans l'app (dont une annulation sur six jours). Que fait-on avec l'Excel ? » : « Comparer d'abord (Recommandé) ».
+· À la question « Quelle règle pour écrire KW 41 et 42 ? » : « Excel fait foi, vécu gardé (Recommandé) », décrit ainsi : « Sur les jours présents des deux côtés, l'Excel donne heures et personnes. Ce qui est vécu dans l'app (Storniert, Ausfallschicht bezahlt, confirmations) est gardé. Ce qui n'est que dans l'Excel est ajouté. Les 58 cases vides sont retirées. Ce qui n'est que dans l'app (Karlsruhe, Erzhausen…) est gardé et te sera listé. »
+· À la question « On écrit cette fusion en production (sauvegarde déjà faite, écriture par la fenêtre « Tâches manquantes ») ? », après la liste complète des retraits, ajouts, Kästen neufs et éléments gardés : « Oui, écris-la ».
+
+[→ (414) KW 41 ET 42 : L'EXCEL FAIT FOI, LE VÉCU EST GARDÉ, ET L'ÉCRITURE A ÉTÉ
+   ACCORDÉE SUR LA LISTE MONTRÉE. Outil : scripts/dispo-fusion-kw41-42.mjs,
+   branche kw41-42-fusion (00d38812). Deux pièges tenus : la personne
+   s'apparie par identité (« Alain Nguemnang » est « Alain Pierre Nguemnang »,
+   sa fiche et sa confirmation restent), aucun index de Kasten ne bouge (les
+   neufs vont à la fin). L'ÉCRITURE N'A PAS EU LIEU : à 20h28 les versions de
+   production étaient 910 et 244, et non 901 et 239 sur lesquelles la fusion
+   avait été calculée ; Wilfrid avait écrit quatorze fois dans ces semaines
+   après la sauvegarde. Son « Oui, écris-la » portait sur l'état d'avant ; la
+   fusion se rejoue sur une sauvegarde fraîche, et le delta lui est montré
+   avant toute écriture.]
+
+« continu » (07.10.2026, Wilfrid, CEO), dit après que la maquette du Wochenplan raffiné (docs/AUTOPILOT/WOCHENPLAN-MAQUETTE-399/maquette.html, a44c9937) lui a été montrée.
+
+[→ (415) LA MAQUETTE DU WOCHENPLAN SE CONSTRUIT. Lu comme un feu vert pour
+   construire la maquette dans l'application (clauses 399 à 402, 404, 406,
+   411, 412), et non comme un verdict de détail : les clichés de la grille
+   construite lui sont montrés avant la pose.]
+
