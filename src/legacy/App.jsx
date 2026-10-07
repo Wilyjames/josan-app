@@ -5031,7 +5031,8 @@ function Dispo(props){
         onSpaeter={(satz)=>{smartSpaeter(smartSpeicher(),{aufgabe:satz,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});setSmartAufschubTick(t=>t+1);}}
         onVertagen={(a)=>{smartSpaeter(smartSpeicher(),{aufgabe:a,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});setSmartAufschubTick(t=>t+1);}}
         onAuftragAnnehmen={(a)=>{smartAuftragSetzen(smartSpeicher(),a&&a.id,SMART_AUFTRAG_STAND.ERLEDIGT);setSmartAufschubTick(t=>t+1);}}
-        onAuftragVerwerfen={(a)=>{smartAuftragSetzen(smartSpeicher(),a&&a.id,SMART_AUFTRAG_STAND.VERWORFEN,"Verworfen");setSmartAufschubTick(t=>t+1);}}/></div>}
+        onAuftragVerwerfen={(a)=>{smartAuftragSetzen(smartSpeicher(),a&&a.id,SMART_AUFTRAG_STAND.VERWORFEN,"Verworfen");setSmartAufschubTick(t=>t+1);}}
+        onDossier={(s)=>setSmartDossier(s&&s.id?s.id:null)}/></div>}
         {/* 01.10.2026 · QM3 (fenêtre 5) — L ÜBERSICHT DU QUALITÄTSMANAGER.
             Wilfrid, le 01.10 : « il manque un module dans ce profil
             qui guide le Qualitatsmanager a avoir un übersicht general de tt ce

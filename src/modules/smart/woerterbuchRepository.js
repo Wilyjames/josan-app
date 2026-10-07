@@ -66,10 +66,15 @@ async function melde(n) {
 }
 
 const roh = {
-  /** Lecture pure, hors file : `null` si le magasin n'a pas répondu. */
+  /** Lecture pure, hors file. UNE CLÉ ABSENTE EST UN WÖRTERBUCH VIDE, pas un
+   *  magasin muet : avant la première proposition, la base n'a aucune ligne
+   *  sous « state:woerterbuch », et `sGet` rend son défaut. L'écran disait
+   *  alors « nicht gelesen » pour toujours (vu au navigateur le 07.10 à 17 h,
+   *  Administrator de la démo). Le silence du magasin, lui, LÈVE : react-query
+   *  le porte dans `fehler`, et l'écran le dit par ce chemin-là. */
   async liste() {
     const v = await sGet(WOERTERBUCH_KEY, null);
-    return v === null || v === undefined ? null : (nurListe(v) || []);
+    return nurListe(v) || [];
   },
 
   /** Une proposition. Seul l'Administrator écrit, proposer compris (la porte

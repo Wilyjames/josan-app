@@ -58,11 +58,12 @@ function Dimension({ d, lage, onGehZu }) {
  * @param {Function} [p.onSpaeter] (satz) => void
  * @param {Function} [p.onVertagen] (aufgabe) => void — pour le Kompass
  * @param {Function} [p.onAuftragAnnehmen] / [p.onAuftragVerwerfen]
+ * @param {Function} [p.onDossier]  (satz) => void — la page du dossier (lot F)
  */
 export default function Lage({
   lage, drole, name = "", jetzt = undefined,
   onGehZu = null, onSpaeter = null, onVertagen = null,
-  onAuftragAnnehmen = null, onAuftragVerwerfen = null,
+  onAuftragAnnehmen = null, onAuftragVerwerfen = null, onDossier = null,
 }) {
   const [horizont, setHorizont] = useState(HORIZONT.HEUTE);
   const l = lage || null;
@@ -100,7 +101,7 @@ export default function Lage({
           ? <p className="jd-leer" data-anker="lage.nicht-gelesen">{tt("Die Warteschlange wurde nicht gelesen.")}</p>
           : saetze.length
             ? <ul className="jd-liste lage-liste">
-              {saetze.map((s) => <JosanSatz key={s.id} s={s} onGehZu={onGehZu} onSpaeter={onSpaeter} />)}
+              {saetze.map((s) => <JosanSatz key={s.id} s={s} onGehZu={onGehZu} onSpaeter={onSpaeter} onDossier={onDossier} />)}
             </ul>
             : <p className="jd-leer" data-anker="lage.horizont.leer">{tt("Für diesen Horizont steht nichts an.")}</p>}
       </section>

@@ -17,6 +17,12 @@
 //  voyagent dans leurs propres éléments. Le jour de semaine est une clé
 //  (il se traduit), le jour daté une valeur (il ne se traduit pas).
 //
+//  07.10.2026, 17 h, VU AU NAVIGATEUR sur la tête déployée : la coque passait
+//  `onDossier` à la bande, mais la bande ne le recevait pas et ne le passait pas
+//  à la phrase ; « Dossier öffnen » (lot F) n'existait donc nulle part à
+//  l'écran, et la page du dossier était un écran livré sans hôte. La porte
+//  traverse maintenant ; sans porte, toujours pas de bouton.
+//
 //  QUAND ELLE NE REND RIEN. Sur l'écran du Kompass, et quand il n'y a rien
 //  nulle part : `null`. Le silence est une phrase du concept.
 // ============================================================
@@ -101,8 +107,9 @@ function Satz({ s, offen, onWarum, onGehZu, onSpaeter, onDossier = null }) {
  * @param {Function} [p.onGehZu]  (aktion, satz) => void — la navigation de la coque
  * @param {Function} [p.onSpaeter] (satz) => void — le report sur l'appareil
  * @param {Function} [p.onLage]   () => void — ouvre la Lage (ou l'écran du Kompass)
+ * @param {Function} [p.onDossier] (satz) => void — ouvre la page du dossier (lot F) ; sans porte, pas de bouton
  */
-export default function JosanBand({ beifahrer, onGehZu = null, onSpaeter = null, onLage = null }) {
+export default function JosanBand({ beifahrer, onGehZu = null, onSpaeter = null, onLage = null, onDossier = null }) {
   const [offen, setOffen] = useState(null);
   const b = beifahrer || null;
   if (!b) return null;
@@ -128,7 +135,7 @@ export default function JosanBand({ beifahrer, onGehZu = null, onSpaeter = null,
         ? <ul className="jd-liste">
           {b.saetze.map((s) => (
             <Satz key={s.id} s={s} offen={offen === s.id} onWarum={setOffen}
-              onGehZu={onGehZu} onSpaeter={onSpaeter} />
+              onGehZu={onGehZu} onSpaeter={onSpaeter} onDossier={onDossier} />
           ))}
         </ul>
         : null}
