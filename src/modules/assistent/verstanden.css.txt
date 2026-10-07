@@ -1,0 +1,31 @@
+/* ============================================================
+   SMART lot C — la ligne « Verstanden » sous une réponse de Josan.
+
+   Ce fichier N'EST PAS chargé par l'app : il attend d'être collé dans
+   src/styles.js par la fenêtre qui tient ce fichier (clause 387). Les classes
+   ja-* de l'assistant existent déjà ; celles-ci s'y ajoutent sans en toucher
+   une seule.
+
+   Aucune couleur inventée : les jetons de la maison. La pastille est un bouton,
+   donc elle garde la hauteur d'une cible tactile, et la ligne se replie au
+   téléphone au lieu de pousser la réponse hors de l'écran.
+   ============================================================ */
+
+.ja-verstanden{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);
+  margin:0 0 var(--sp-2);padding-bottom:var(--sp-1);border-bottom:1px solid var(--linie-weich)}
+.ja-verstanden .ja-chips{display:flex;flex-wrap:wrap;gap:var(--sp-1)}
+
+.ja-vst{display:inline-flex;align-items:center}
+.ja-vst-chip{min-height:var(--tap);max-width:100%;overflow-wrap:break-word;text-align:left}
+.ja-vst-wort{font-weight:var(--fw-stark);color:var(--tx-muted)}
+
+.ja-vst-edit{display:inline-flex;align-items:center;gap:var(--sp-1)}
+.ja-vst-feld{min-height:var(--tap);min-width:0;flex:1 1 140px;padding:0 var(--sp-2);
+  font:var(--t-text);color:var(--tinte);background:var(--flaeche);
+  border:1px solid var(--linie);border-radius:var(--r-s)}
+.ja-vst-feld:focus-visible{outline:2px solid var(--fokus);outline-offset:1px}
+
+@media (max-width:420px){
+  .ja-verstanden{gap:var(--sp-1)}
+  .ja-vst-edit{flex:1 1 100%}
+}

@@ -1115,16 +1115,23 @@ export function frageStellen(text, kontext = null, welt = null) {
   //  fonction : « Wer kan morgen die SIPO in Kandel ubernehmn ? » n'est pas la
   //  journée, c'est la question des candidats, et la lecture la plus RICHE des
   //  deux gagne. Hors de ces deux cas, rien ne change.
+  //  La grammaire lit TOUJOURS, parce que l'écran doit pouvoir montrer « ce
+  //  que Josan a compris » sous chaque question (concept V2 §3), motifs ou
+  //  pas. Mais elle ne DÉCIDE que dans les deux cas ci-dessus.
+  const lesart = grammatikLesen(text, {
+    woerter: woerterDerWelt(welt), jetzt: welt && welt.jetzt,
+  });
+  const ziel = grammatikZuFrage(lesart);
+  const gram = ziel && ziel.familie
+    ? { id: ziel.familie, sprache: lesart.sprache, ausGrammatik: true, lesart } : null;
   const motiv = frageErkennen(text);
-  const gram = (!motiv || motiv.nurWortUndDatum) ? grammatikErkennen(text, welt) : null;
-  //  Quand les deux lisent la MÊME famille, le motif garde la main : il porte
-  //  ses marques (`nurWortUndDatum` ouvre la journée sur « qui peut », clause
-  //  320), et la grammaire n'a rien à ajouter. Elle ne l'emporte que si elle
-  //  lit une famille AUTRE, donc plus précise que la règle large.
-  const erk = (gram && (!motiv || gram.id !== motiv.id)) ? gram : motiv;
-  if (!erk) return { ...leer, refus: REFUS.nicht_erkannt };
+  const erk = (gram && (!motiv || (motiv.nurWortUndDatum && gram.id !== motiv.id))) ? gram : motiv;
+  if (!erk) return { ...leer, refus: REFUS.nicht_erkannt, verstanden: lesart.verstanden };
   const def = FRAGEN[erk.id];
-  const kopf = { ...leer, erkannt: true, frage: erk.id, spracheDerFrage: erk.sprache };
+  const kopf = { ...leer, erkannt: true, frage: erk.id, spracheDerFrage: erk.sprache,
+    //  Une LECTURE, jamais une décision : `verstanden` se montre, il n'entre
+    //  pas dans `erk` et ne change aucune réponse.
+    verstanden: lesart.verstanden };
   const recht = def.darf(kontext);
   if (recht) return { ...kopf, refus: recht };
   if (erk.id === FRAGE.WAS_FEHLT) {

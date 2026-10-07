@@ -1,6 +1,10 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
+    "Gemeint": "Demande",
+    "Einschränkung": "Restriction",
+    "Falsch verstanden? Hier ändern.": "Mal compris ? Corrige ici.",
     "Die nächste Woche ist noch nicht angelegt — zuerst „+ Woche“.": "La semaine suivante n'est pas encore créée — d'abord « + Woche ».",
     "nächste Woche": "semaine suivante",
     "Vorwoche": "semaine précédente",
@@ -12568,6 +12572,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
+    "Gemeint": "Meant",
+    "Einschränkung": "Restriction",
+    "Falsch verstanden? Hier ändern.": "Misunderstood? Change it here.",
     "Die nächste Woche ist noch nicht angelegt — zuerst „+ Woche“.": "The next week has not been created yet — first “+ Woche”.",
     "nächste Woche": "next week",
     "Vorwoche": "previous week",
@@ -25114,6 +25122,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
+    "Gemeint": "Kastedilen",
+    "Einschränkung": "Kısıtlama",
+    "Falsch verstanden? Hier ändern.": "Yanlış mı anlaşıldı? Buradan değiştir.",
     "Die nächste Woche ist noch nicht angelegt — zuerst „+ Woche“.": "Sonraki hafta henüz oluşturulmadı — önce „+ Woche“.",
     "nächste Woche": "sonraki hafta",
     "Vorwoche": "önceki hafta",
@@ -37661,6 +37673,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
+    "Gemeint": "Zamiar",
+    "Einschränkung": "Ograniczenie",
+    "Falsch verstanden? Hier ändern.": "Źle zrozumiane? Zmień tutaj.",
     "Die nächste Woche ist noch nicht angelegt — zuerst „+ Woche“.": "Następny tydzień nie jest jeszcze utworzony — najpierw „+ Woche”.",
     "nächste Woche": "następny tydzień",
     "Vorwoche": "poprzedni tydzień",
@@ -50214,6 +50230,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 07.10.2026 - SMART lot C : le catalogue des phrases de Josan
+    "Gemeint": "Intenție",
+    "Einschränkung": "Restricție",
+    "Falsch verstanden? Hier ändern.": "Înțeles greșit? Schimbă aici.",
     "Die nächste Woche ist noch nicht angelegt — zuerst „+ Woche“.": "Săptămâna următoare nu este încă creată — mai întâi „+ Woche”.",
     "nächste Woche": "săptămâna următoare",
     "Vorwoche": "săptămâna precedentă",
