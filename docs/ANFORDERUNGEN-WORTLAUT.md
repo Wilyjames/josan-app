@@ -8246,3 +8246,20 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
    perdent leurs cadres dans des cadres, leurs pastilles en aplat et leur
    densité ; l'écran s'aère sans perdre une information. Lot des agents 444
    ① (Mitarbeiter) et ② (Dispo).]
+
+« peut on deja unterschreiben de l app directement sur les eistungsnachweis? » puis « ca doit etre fait... » (08.10.2026, Wilfrid, CEO, à 0 h 22, dans la fenêtre de coordination)
+
+[→ (448) ON SIGNE DIRECTEMENT DANS L'APP SUR LE LEISTUNGSNACHWEIS, ET CELA DOIT
+   ÊTRE FAIT. Reçu le 08.10.2026. État constaté dans le code : un pavé de
+   signature (src/components/SignaturPad.jsx, VorlageUnterschrift.jsx), des
+   zones de signature relevées sur l'original (lib/dokument/original/
+   unterschriftFelder.js), la signature du client en mode client
+   (KundenModus, « Unterschrift bestätigen »), la zone « Unterschrift
+   Kontrolleur » ouverte à tous (393), le Postfach qui libère « Bereit zur
+   Unterschrift » et qui nomme « Es fehlt die Unterschrift ». À faire : la
+   chaîne complète et vérifiée au navigateur, pour chaque zone du
+   Leistungsnachweis (Mitarbeiter, Kontrolleur, Kunde) : signer au doigt ou
+   à la souris sur l'original, au téléphone comme au bureau, le PDF rempli
+   sur l'original avec la signature à sa place, la pièce archivée avec sa
+   version, le Verlauf qui dit qui a signé et quand, le Postfach qui le
+   montre, et rien d'inventé quand une zone manque.]
