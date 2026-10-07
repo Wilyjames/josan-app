@@ -82,6 +82,31 @@ describe("Hôtes des chaînes · UNIT", () => {
 
 describe("Hôtes des chaînes · RENDU", () => {
   const rendre = (props) => renderToStaticMarkup(createElement(AufgabenKetteBlock, props));
+  it("sans code, ou avec un code inconnu, le bloc SE REFUSE et dit pourquoi", () => {
+    // ============================================================
+    //  07.10.2026 — CE QUE CE CAS GARDE.
+    //
+    //  Le bloc se repliait sur `{ titel: code, knopf: code }`. Sans code, le
+    //  bouton portait le mot « undefined » en toutes lettres et l ancre
+    //  devenait `kette.undefined.block` — un nom qui ne désigne aucune
+    //  chaîne et qu une recette ne peut pas viser. Le banc du rendu hors
+    //  ligne l a vu DEUX FOIS, au rendu ordinaire et sur le chemin du refus.
+    //
+    //  Un code INCONNU est la même faute qu un code absent : le catalogue ne
+    //  le connaît pas, donc ni titre, ni libellé, ni étapes. Dans les deux cas
+    //  le bloc ne se peint PAS à moitié.
+    // ============================================================
+    for (const code of [undefined, null, "", "kette_erfunden"]) {
+      const h = rendre({ code, kontext: {} });
+      expect(h, String(code) + " : rien ne se peint").toBe("");
+    }
+    // TÉMOIN — une chaîne CONNUE, elle, se peint, avec son bouton nommé.
+    const connu = rendre({ code: KETTE_AUFNAHME, kontext: {} });
+    expect(connu, "sinon ce cas prouverait seulement qu on jette tout").not.toBe("");
+    expect(connu).toContain("<button");
+    expect(connu, "aucun mot de machine à l écran").not.toContain("undefined");
+  });
+
   it("fermé : un bouton nommé, ni lecture ni étapes", () => {
     for (const code of [KETTE_NEUER_AUFTRAG, KETTE_AUFNAHME, KETTE_AUDIT_PROBE]) {
       const h = rendre({ code, kontext: {} });

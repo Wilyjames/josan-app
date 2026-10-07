@@ -107,6 +107,13 @@ import { frage } from "../lib/frage.js";
 import OfflineLeiste from "../components/OfflineLeiste.jsx";
 // 07.10.2026 · CLAUSE 395 — le garde de la session : vingt-cinq minutes sans
 // un geste, un avertissement la derniere minute, puis la sortie.
+//
+// IMPORTE UNE SEULE FOIS, et il l a ete DEUX fois : deux fenetres ont pose le
+// meme garde le meme jour, chacune pour son ecran (le tiroir du bureau, et la
+// coque du Mitarbeiter qui n a pas ce tiroir). Les deux montages sont justes
+// et restent ; le second import, lui, redeclarait le meme nom, et un module
+// qui redeclare un nom NE SE PARSE PAS. App.jsx etait casse sur v2-socle, le
+// lint le disait en un mot et aucun banc ne le lisait.
 import SitzungsWache from "../components/SitzungsWache.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
 import { qualisVon, qualisMit, qualisOhne, qualisMitDatei, qualisAusLesung, QUALIS_UNGELESEN_TEXT } from "../lib/qualisStand.js";
@@ -182,7 +189,6 @@ import { personDerZelle, leereZelle, leereZeile, zeileSichtbarAmTag, darfEingepl
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";
-// Clause 395 (07.10.2026) : le garde qui ferme une session restée sans geste.
 import DatumFeld from "../components/DatumFeld.jsx";
 import RichtigstellungMarke from "../components/RichtigstellungMarke.jsx";
 import DurchfuehrungBoard from "../modules/durchfuehrung/components/DurchfuehrungBoard.jsx";

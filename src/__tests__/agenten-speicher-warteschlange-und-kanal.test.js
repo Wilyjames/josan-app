@@ -59,6 +59,26 @@ import {
 //  délai, jamais un préchauffage global dans setupFiles.
 await import("../lib/backup.js");
 
+// ============================================================
+//  07.10.2026 — CE BANC NE TOUCHE PAS LE RESEAU, ET IL NE LE TOUCHAIT PAS
+//  EXPRES.
+//
+//  Le cas ⒜ appelle `dashboardsZuruecksetzen`, qui commence par
+//  `tabellenFotografieren`. Celle-ci importe `../supabase.js` et lance DEUX
+//  `rpc`. Le monde du banc remplace `window.storage`, pas le client
+//  Supabase : ces deux appels partaient donc pour de vrai, et le cas
+//  attendait le delai du reseau. Vingt secondes, puis soixante, puis plus
+//  que soixante le 07.10 — et pas une seconde de cette attente ne mesurait
+//  la regle. Un seuil releve a chaque fois ne dit plus de quoi il parle.
+//
+//  Sans client, `tabellenFotografieren` rend « kein Server » tout de suite,
+//  et le cas mesure ce qu il affirme : qu un Werksreset lance hors ligne
+//  avorte AVANT de vider quoi que ce soit. La case source qui lit
+//  `supabase.js` le lit sur le DISQUE (`SUPA_SRC`) : elle ne passe pas par
+//  ce module et ne perd rien.
+// ============================================================
+vi.mock("../supabase.js", () => ({ supabase: null, default: null }));
+
 const SPEICHER_SRC = readFileSync(new URL("../lib/storage.js", import.meta.url), "utf8");
 const SUPA_SRC = readFileSync(new URL("../supabase.js", import.meta.url), "utf8");
 
@@ -302,11 +322,29 @@ describe("SPEICHER · la file promise au rechargement", () => {
 //  CE QUI EST SAIN — mesure aussi, et elle protege.
 // ------------------------------------------------------------
 describe("SPEICHER · SAIN — ce que le banc a verifie et trouve juste", () => {
-  beforeEach(() => { U = welt(); vi.resetModules(); });
+  // ============================================================
+  //  07.10.2026 — LE CHARGEMENT SE PAIE AVANT LA MONTRE.
+  //
+  //  `vi.resetModules()` fait recharger A FROID tout le graphe de
+  //  `backup.js`. Tant que ce chargement vivait DANS le cas, la montre
+  //  comptait l import et pas la regle : la limite est passee de 5 a 20,
+  //  puis a 60 secondes, et au 07.10 elle a saute encore. Un seuil qu on
+  //  releve a chaque fois finit par ne plus rien interdire, et il ne dit
+  //  meme plus de quoi il parle : du chargement, ou de la regle.
+  //
+  //  Les deux chargements se font donc ICI, dans le crochet, qui tient sa
+  //  propre montre. Le cas ne mesure plus que ce qu il affirme : qu un
+  //  Werksreset lance hors ligne avorte AVANT de vider quoi que ce soit.
+  // ============================================================
+  let S = null;
+  let B = null;
+  beforeEach(async () => {
+    U = welt(); vi.resetModules();
+    S = await laden();
+    B = await import("../lib/backup.js");
+  }, 120000);
 
   it("⒜ un Werksreset lance HORS LIGNE avorte AVANT de vider quoi que ce soit", async () => {
-    const S = await laden();
-    const B = await import("../lib/backup.js");
     U.saeen("state:antraege", [{ id: "A1" }], 1);
     await S.sGet("state:antraege", null);
     U.zustand.offline = true;
@@ -316,11 +354,7 @@ describe("SPEICHER · SAIN — ce que le banc a verifie et trouve juste", () => 
       .rejects.toThrow();
     U.zustand.offline = false;
     expect(U.lies("state:antraege"), "rien n'a ete detruit").toEqual([{ id: "A1" }]);
-    // 02.10.2026 : `vi.resetModules` avant chaque cas fait recharger A FROID tout
-    // le graphe de `backup.js` DANS la montre. Seul, 9 a 10 s ; sous la charge
-    // de la suite complete, plus de 20 s, et le cas rougissait sans defaut de
-    // l app (suite sur 94063116). La limite suit le chargement, pas la regle.
-  }, 60000);
+  });
 
   it("⒝ `beimStartSenden` tient ses bords : rien a envoyer, hors ligne, deja envoye", async () => {
     const S = await laden();

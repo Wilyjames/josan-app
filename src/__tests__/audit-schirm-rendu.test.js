@@ -497,6 +497,18 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // nulle part) ; `smart/Lage` sans Lage calculée. Chacun peint dès qu'on
       // lui passe sa donnée ; leurs bancs de livraison le mesurent
       // (lib/smart/__tests__, modules/ketten/__tests__).
+      //
+      // 07.10.2026, plus tard — ET LE VIDE DES QUATRE ÉCRANS SMART EST
+      // DÉSORMAIS CONTREDIT PAR UN RENDU, ce qui est la seule chose qui rende
+      // cette excuse honnête. Quand ils sont tombés dans cette liste, AUCUN
+      // banc ne les MONTAIT avec leur prop : on écrivait une raison sans
+      // contrepartie, et un écran qui se serait éteint pour de bon aurait eu
+      // la même tête. Ils ont maintenant la leur,
+      // modules/smart/__tests__/smart-band-knopf-lage-gerendert, qui les rend
+      // nourris et mesure que la bande DIT une file non lue au lieu de se
+      // taire, que le bouton ne se peint pas sans porte, qu une dimension
+      // muette ne se confond pas avec une dimension à zéro, et qu aucune
+      // phrase ne porte de chiffre.
       "ketten/AufgabenKetteBlock",
       "smart/Herkunft",
       "smart/JosanBand",

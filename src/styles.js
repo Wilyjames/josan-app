@@ -17527,6 +17527,15 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    groupe lu et vide (« Nichts verbunden. ») et le groupe non lu. */
 .vb-gruppe.vb-voll .vb-anzahl { color: var(--text); font-weight: 800; }
 
+/* 07.10.2026 : LES TROIS ETATS D UN GROUPE PORTENT CHACUN SA REGLE.
+   Le volet ecrit vb-ungelesen, vb-voll ou vb-leer selon qu il n a pas lu,
+   qu il a trouve, ou qu il a lu et trouve vide. Les deux premiers avaient
+   leur regle, vb-voll non : l ecran la peignait et la feuille l ignorait,
+   ce que le banc de rendu de la phase C a dit. Un groupe PLEIN se tient
+   droit ; la difference se lit dans les deux autres, qui s effacent. */
+.vb-gruppe.vb-voll { opacity: 1; }
+.vb-gruppe.vb-leer { opacity: .85; }
+
 @media (max-width: 480px) {
   .vb-dim { display: none; }            /* le jeton cède la place au titre */
   .vb-kopf { padding: 8px 10px; }

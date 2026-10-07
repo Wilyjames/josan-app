@@ -134,6 +134,14 @@ export const STATE_KEYS = [
   // l'équipe croit couverts) ET elle part à la sortie d'usine (une maison
   // neuve n'hérite pas des leçons d'une autre).
   "state:lehren",
+  // 07.10.2026 · SMART v2, lot H — LE DICTIONNAIRE DE LA MAISON
+  // (`modules/smart/woerterbuchRepository.js`). Un mot, sa définition et qui
+  // l a proposé sont du SAISI : une restauration qui le perdrait rendrait
+  // muets des écrans qui expliquent leur propre vocabulaire, et personne ne
+  // verrait qu il manque — une clé absente ne fait pas de bruit. Il part
+  // aussi à la sortie d usine : une maison neuve n hérite pas du
+  // vocabulaire d une autre, exactement comme pour les leçons au-dessus.
+  "state:woerterbuch",
   "state:tankbelegzuordnung", "state:verf", "state:verwaltung", "state:wa", "state:warueck",
   // Audit 23.07 : index incrémentaux (pas d'API de listage de clés) — ils
   // permettent au backup d'emporter chat:konv:* et file:*.
@@ -510,6 +518,10 @@ const RESET_DEFAULTS = {
   // VIDE. « Aucune leçon n'a été écrite » est un fait ; `null` serait un
   // inconnu, et la porte le lit déjà comme tel (`sGet(LEHREN_KEY, null)`).
   "state:lehren": [],
+  // 07.10.2026 · lot H — la forme vide du dictionnaire : la liste existe, et
+  // elle est VIDE. « Aucun mot n a été proposé » est un fait ; `null` serait
+  // un inconnu, et la porte le lit déjà comme tel (`sGet(WOERTERBUCH_KEY, null)`).
+  "state:woerterbuch": [],
   "state:koordination": { todos: [], ziele: [], berichte: [] },
   "state:ln": {}, "state:lohn": [], "state:lohnabschluss": {}, "state:lohnkonfig": {},
   // 30.09.2026 · Wortlaut 266 — la forme vide du Postfach : la liste existe,

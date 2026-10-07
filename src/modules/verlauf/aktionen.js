@@ -1172,7 +1172,22 @@ export const AKTION_LABEL = {
   zeitbefund_qualifizierung_zurueck: "Qualifizierung der Anwesenheit zurückgenommen",
   zeitbefund_abwesenheit_zurueck: "Abwesenheit zurückgenommen",
   zeitbefund_nach_plan_zurueck: "Planzeiten als Ist zurückgenommen",
-  // 07.10.2026 · Wortlaut 374 et 375 — les gestes du Wochenplan en lignes.
+  // ============================================================
+  //  07.10.2026 · Wortlaut 374 et 375 — LES GESTES DU WOCHENPLAN EN LIGNES.
+  //
+  //  Sans libelle, le Verlauf retombe sur le repli brut — « tag dupliziert »,
+  //  en allemand bricole, hors de tt() et donc hors des cinq langues.
+  //  L ecran qui prouve QUI A FAIT QUOI doit dire le QUOI dans la langue du
+  //  lecteur.
+  //
+  //  CES QUATRE CODES ETAIENT ECRITS DEUX FOIS, en tete de table et ici, par
+  //  deux fenetres le meme jour, avec des mots DIFFERENTS. Un objet ne garde
+  //  que la derniere valeur : les quatre libelles du haut etaient morts a la
+  //  naissance, et personne ne pouvait le voir en lisant le haut de la table.
+  //  C est le lint qui l a dit (no-dupe-keys). Les mots gardes sont CEUX QUI
+  //  PARLAIENT DEJA a l ecran — changer un libelle en passant aurait fait
+  //  bouger ce que Wilfrid lit, sans que ce soit le sujet.
+  // ============================================================
   tag_dupliziert: "Tag dupliziert",
   tag_duplizieren_zurueck: "Duplizieren eines Tages zurückgenommen",
   schichten_angelegt: "Schichten der Baustelle angelegt",
