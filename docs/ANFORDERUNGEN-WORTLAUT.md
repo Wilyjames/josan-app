@@ -7956,3 +7956,14 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
 
 [→ (419) LE CONCEPT KRAFTSTOFF (CLAUSE 416) EST TRANCHÉ EN CINQ RÉPONSES, ET « PLUS NUTZUNG » DÉSIGNE LES STATUTS DU MATÉRIEL (CLAUSE 413).
    ① L'estimation repose sur les trajets du plan (aller et retour entre domicile ou Unterkunft et Baustelle, par Schicht) fois la consommation du véhicule attribué dans le Fuhrpark ; sans véhicule attribué, la moyenne de la flotte, et l'estimation le dit. ② Une demande de Tankgeld propose la Schicht du jour du plan ; le Mitarbeiter confirme ou choisit un motif hors planning. ③ Les motifs hors planning forment une liste fermée (Materialabholung, Werkstatt, Fahrt für das Büro, Sonstiges avec un mot obligatoire), chacun avec sa colonne dans le suivi. ④ Quand le décaissé dépasse l'estimation de la semaine, le reste devient négatif et se voit ; au-delà d'un seuil réglable (défaut 20 %) une alerte à la Kraftstoff-Leitung et une ligne du Prüfassistent du Lohn ; rien n'est bloqué. ⑤ Le suivi se lit dans le profil Kraftstoff (une table par semaine, tous les Mitarbeiter) et sur le profil du Mitarbeiter (sa propre ligne : estimation, décaissé, reste, hors planning). Le mot « plus nutzung » de Wilfrid désigne les statuts du matériel : la clause 413 y répond, et « Nutzung » entre dans les statuts proposés aux côtés des quatre des manuels. Exécution : concept court écrit d'après ces réponses, puis lots.]
+
+« c est beau mais ca peut etre bien plus chic rafinnee ,professionnel et beau » (07.10.2026, Wilfrid, CEO), dit sur les clichés de la grille raffinée construite (branche wp-399-402, 55672be0 ; 1333 et 375 px, clair et sombre).
+
+[→ (420) LE WOCHENPLAN MONTE ENCORE D'UN CRAN : PLUS CHIC, PLUS RAFFINÉ, PLUS
+   PROFESSIONNEL. Lu sur les clichés : des émojis là où il faut des icônes
+   fines, des contrôles qui pèsent (densité en pastilles dorées, bouton rouge
+   plein « Schichten unvollständig »), des sigles sur des pavés, trop de
+   cadres. La finition passe aux icônes au trait, aux contrôles discrets, aux
+   filets fins, à une hiérarchie typographique tenue ; clichés montrés avant
+   la pose.]
+
