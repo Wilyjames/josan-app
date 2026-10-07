@@ -440,3 +440,126 @@ export function lohnErklaerung({ grundlohn = 0, zulagen = [], zuschlagProzent = 
   const satz = R2(basis * (1 + (+zuschlagProzent || 0) / 100));
   return { zeilen, stundensatz: satz, summe: R2(satz * (+stunden || 0)) };
 }
+
+// ============================================================
+//  07.10.2026 · SMART v2, LOT H du §13 (concept V2 §7.5) — LE PRÜFASSISTENT,
+//  MAIN DE JOSAN DANS LA PAIE.
+//
+//  Les douze règles ci-dessus ne bougent pas. Ce qui s'ajoute, en logique
+//  pure : chaque CAUSE avec sa phrase (une clé DE nue, le compte voyage à
+//  côté), ses RESPONSABLES selon le tableau du §7.5.3, et son GESTE (l'écran
+//  que la règle nomme déjà, `a.ziel`) ; le regroupement par cause ou par
+//  personne ; la phrase de tête du Beifahrer (§7.5.5) ; la mémoire des trois
+//  derniers mois (§7.5.6). La clôture reste le clic de la Lohn : rien ici ne
+//  ferme, ne retient ni ne corrige.
+// ============================================================
+
+/** Les responsables, par profil de la maison (§7.5.3, colonne « Le
+ *  responsable »). Le Mitarbeiter n'est pas un profil Dispo : il se nomme
+ *  par son mot, et l'écran le traduit. */
+export const PRUEF_URSACHE = Object.freeze({
+  nicht_bestaetigt: { satz: "Schichten nicht bestätigt", verantwortlich: ["einsatzleiter", "mitarbeiter"] },
+  stunden_ohne_durchfuehrung: { satz: "Stunden ohne Durchführung", verantwortlich: ["einsatzleiter", "mitarbeiter"] },
+  abwesend_mit_stunden: { satz: "Abwesend und trotzdem Stunden", verantwortlich: ["einsatzleiter", "verwaltung"] },
+  doppelte_stunden: { satz: "Doppelte Stunden am selben Tag", verantwortlich: ["einsatzleiter"] },
+  stunden_tag_hoch: { satz: "Zu viele Stunden an einem Tag", verantwortlich: ["einsatzleiter"] },
+  zukunft_gezaehlt: { satz: "Schicht nach heute schon gezählt", verantwortlich: ["lohn"] },
+  zulage_falsch: { satz: "Zulage passt nicht zur Funktion", verantwortlich: ["lohn", "verwaltung"] },
+  zuschlag_ungewoehnlich: { satz: "Zuschläge ungewöhnlich hoch", verantwortlich: ["lohn"] },
+  azk_abweichung: { satz: "AZK weicht deutlich ab", verantwortlich: ["lohn", "verwaltung"] },
+  vertrag_ueberschritten: { satz: "Über dem Vertrag", verantwortlich: ["lohn", "chefin"] },
+  vorschuss_offen: { satz: "Vorschuss noch offen", verantwortlich: ["lohn"] },
+  kraftstoff_abzug_offen: { satz: "Kraftstoff-Abzug wartet auf Entscheidung", verantwortlich: ["kraftstoff", "lohn"] },
+  // Pas une anomalie : un MANQUE qui rend un euro faux (S08). Il vient de
+  // `lohnBlocker` (`ohneSatz`), et se groupe avec les autres causes.
+  ohne_stundensatz: { satz: "Kein Stundensatz hinterlegt", verantwortlich: ["lohn"] },
+});
+
+/** Les types que le Beifahrer compte comme bloquant la clôture : les graves,
+ *  et le taux manquant (les deux que `lohnBlocker` additionne). */
+const blockiert = (typ, schwere) => typ === "ohne_stundensatz" || schwere === "hoch";
+
+/** Les anomalies + les Schichten à zéro euro, sous une seule forme. */
+export function pruefPunkte(anomalien = [], res = null) {
+  const punkte = (anomalien || []).filter(Boolean).map((a) => ({
+    typ: a.typ, name: clean(a.name), maId: a.maId || null, schwere: a.schwere, text: a.text, ziel: a.ziel || null,
+  }));
+  for (const r of ((res && res.rows) || [])) {
+    const n = +r.ohneSatz || 0;
+    if (n > 0) punkte.push({ typ: "ohne_stundensatz", name: clean(r.name), maId: r.maId || null,
+      schwere: "hoch", text: "Kein Stundensatz hinterlegt", anzahl: n, ziel: { view: "loehne", name: clean(r.name) } });
+  }
+  return punkte;
+}
+
+/**
+ *  LE REGROUPEMENT, au choix : par cause (« nicht bestätigt : 7 Schichten »)
+ *  ou par personne (« Stefan : 3 Punkte »). Une cause inconnue de la table
+ *  garde son code : rien ne lui invente une phrase.
+ *  @returns [{ key, satz, anzahl, personen, verantwortlich, ziel, blockiert, punkte }]
+ */
+export function pruefGruppen(punkte = [], nach = "ursache") {
+  const m = new Map();
+  for (const p of punkte || []) {
+    const key = nach === "person" ? (p.name || "—") : p.typ;
+    if (!m.has(key)) m.set(key, []);
+    m.get(key).push(p);
+  }
+  const anzahlVon = (liste) => liste.reduce((s, p) => s + (+p.anzahl || 1), 0);
+  return [...m.entries()].map(([key, liste]) => {
+    const u = nach === "person" ? null : (PRUEF_URSACHE[key] || null);
+    const verantwortlich = [...new Set(liste.flatMap((p) => (PRUEF_URSACHE[p.typ] || {}).verantwortlich || []))];
+    return {
+      key, satz: u ? u.satz : (nach === "person" ? null : key),
+      anzahl: anzahlVon(liste),
+      personen: [...new Set(liste.map((p) => p.name).filter(Boolean))],
+      verantwortlich,
+      ziel: (liste.find((p) => p.ziel) || {}).ziel || null,
+      blockiert: liste.some((p) => blockiert(p.typ, p.schwere)),
+      punkte: liste,
+    };
+  }).sort((a, b) => (b.blockiert - a.blockiert) || (b.anzahl - a.anzahl) || String(a.key).localeCompare(String(b.key)));
+}
+
+/**
+ *  LA PHRASE DE TÊTE DU BEIFAHRER (§7.5.5) : « Der Monat ist ohne N Punkte
+ *  nicht abschließbar » avec les points NOMMÉS — chaque point est une cause
+ *  qui bloque, son compte à côté. Elle se raccourcit à mesure que les causes
+ *  tombent ; vide, « Keine Auffälligkeiten ». Les causes qui ne bloquent pas
+ *  restent dans la liste, pas dans la phrase de tête.
+ */
+export function beifahrerKopf(punkte = []) {
+  const blockierend = pruefGruppen((punkte || []).filter((p) => blockiert(p.typ, p.schwere)), "ursache");
+  if (!blockierend.length) return { abschliessbar: true, punkte: [] };
+  return { abschliessbar: false,
+    punkte: blockierend.map((g) => ({ typ: g.key, satz: g.satz, anzahl: g.anzahl, ziel: g.ziel })) };
+}
+
+/**
+ *  LA MÉMOIRE (§7.5.6) : les causes qui REVIENNENT chez une même personne sur
+ *  les trois derniers mois. `monate` = [{ monat, anomalien }] du plus récent au
+ *  plus ancien, ou `null` quand l'écran ne les a pas : « nicht gemessen ».
+ *  Une cause revient quand elle touche la personne dans au moins deux des
+ *  mois lus — c'est un fait compté, pas une tendance devinée.
+ */
+export function pruefGedaechtnis(monate = null) {
+  if (!Array.isArray(monate)) return { gemessen: false, wiederholt: [] };
+  const drei = monate.filter((m) => m && Array.isArray(m.anomalien)).slice(0, 3);
+  const je = new Map();
+  for (const m of drei) {
+    const gesehen = new Set();
+    for (const a of m.anomalien) {
+      if (!a) continue;
+      const k = `${clean(a.name)}\u0000${a.typ}`;
+      if (gesehen.has(k)) continue;
+      gesehen.add(k);
+      const e = je.get(k) || { name: clean(a.name), typ: a.typ, monate: [] };
+      e.monate.push(clean(m.monat));
+      je.set(k, e);
+    }
+  }
+  const wiederholt = [...je.values()].filter((e) => e.monate.length >= 2)
+    .map((e) => ({ ...e, satz: (PRUEF_URSACHE[e.typ] || {}).satz || e.typ, gelesen: drei.length }))
+    .sort((a, b) => b.monate.length - a.monate.length || a.name.localeCompare(b.name));
+  return { gemessen: true, monateGelesen: drei.length, wiederholt };
+}

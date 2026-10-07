@@ -58,12 +58,16 @@ describe("UNITÉ · ① la préparation n'ouvre aucune porte", () => {
 });
 
 describe("UNITÉ · ② l'aperçu existe, et les niveaux sont ceux de la maison", () => {
-  it("« Erinnere … » prépare deux étapes, et les deux sont lisibles d'avance", () => {
+  //  LA TRACE N'EST PAS UNE ÉTAPE : elle est faite une fois par
+  //  `auftragLauf.js`, avec le compte rendu entier et la tâche résolue. Elle
+  //  reste dans l'aperçu, parce qu'elle arrive et qu'on ne la cache pas.
+  it("« Erinnere … » prépare une étape, et l'aperçu nomme aussi la trace", () => {
     const r = zuAuftrag(lire("Erinnere Alain Nguemnang an seine Bestätigung."), { tueren: TUEREN_VORHANDEN });
     expect(r.auftrag).not.toBeNull();
-    expect(r.auftrag.schritte.map((s) => s.porte)).toEqual([TUER.SENDE, TUER.LOG]);
+    expect(r.auftrag.schritte.map((s) => s.porte)).toEqual([TUER.SENDE]);
     expect(r.auftrag.vorschau).toHaveLength(2);
     expect(r.auftrag.vorschau[0]).toMatch(/Erinnerung/);
+    expect(r.auftrag.vorschau[1]).toMatch(/Verlauf/);
   });
 
   it("le niveau d'un ordre est un niveau de la maison, et un acte exige un oui", () => {
