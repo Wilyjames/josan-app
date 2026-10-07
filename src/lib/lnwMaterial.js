@@ -127,6 +127,15 @@ export const MATERIAL_STATUS = Object.freeze({
  *  `statusVon` juste en dessous. */
 export const MATERIAL_STATI = Object.freeze(Object.values(MATERIAL_STATUS));
 
+/** 07.10.2026 · Wortlaut 419 : les statuts DE LA MAISON, proposés à l'écran à
+ *  côté des quatre des manuels. « Nutzung » est le mot de Wilfrid (« plus
+ *  nutzung ») : le matériel est là et sert, sans montage ni démontage ce
+ *  jour-là. Ils s'écrivent dans la remarque comme les autres. */
+export const HAUS_STATI = Object.freeze(["Nutzung"]);
+/** Les statuts dont l'écriture est fixée (manuels puis maison) : qui tape
+ *  « nutzung » veut dire « Nutzung ». */
+export const FESTE_STATI = Object.freeze([...MATERIAL_STATI, ...HAUS_STATI]);
+
 /**
  *  LE STATUT POSE POUR DIRE « PAS DE STATUT ICI ».
  *
@@ -179,7 +188,7 @@ function einStatusVon(v) {
   // les deux comme deux statuts differents, et le document facture porterait
   // l un ou l autre selon qui a tape. Ce repli ne vaut QUE pour les quatre ;
   // un statut de la maison garde exactement l ecriture qu on lui a donnee.
-  const connu = MATERIAL_STATI.find((x) => x.toLowerCase() === s.toLowerCase());
+  const connu = FESTE_STATI.find((x) => x.toLowerCase() === s.toLowerCase());
   if (connu) return connu;
   return s.length > MATERIAL_STATUS_MAX ? s.slice(0, MATERIAL_STATUS_MAX).trim() : s;
 }

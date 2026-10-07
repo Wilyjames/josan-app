@@ -330,6 +330,8 @@ export const PHASEC_SCHIRME_ANKER = [
       zone("lnw.schirm", "l'onglet entier"),
       zone("lnw.wahl", "le choix de la Baustelle"),
       zone("lnw.leer", "l'état vide, avec le motif du manque"),
+      // 07.10.2026 · Wortlaut 408 : le guide en quatre pas qui mène à l'Akte.
+      zone("lnw.leitfaden", "le guide en quatre pas vers l'Akte et le Nachweis"),
       geste("lnw.baustelle-waehlen", "choisir la Baustelle"),
     ],
     rezept: [

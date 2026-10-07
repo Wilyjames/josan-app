@@ -50,7 +50,7 @@ import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 import { vorlageDesKastens } from "../kastenAuftrag.js";
 import KastenAuftrag from "./KastenAuftrag.jsx";
 import {
-  VORLAGE, MATERIAL_MODUS, MATERIAL_STATI, OHNE_STATUS, statusTeile, statusUmschalten,
+  VORLAGE, MATERIAL_MODUS, MATERIAL_STATI, HAUS_STATI, OHNE_STATUS, statusTeile, statusUmschalten,
   artikelVon, spaltenVorlage,
   nachweisNormalisieren, lnwTagNormalisieren,
   materialEntfernen, materialStatusSetzen,
@@ -364,6 +364,7 @@ export default function NachweisPanel({
                                 fois se repropose, sans qu'on ait à le retaper. */}
                             {[...new Set([
                               ...MATERIAL_STATI,
+                              ...HAUS_STATI,
                               ...material.flatMap((m) => Object.values((m && m.statusProTag) || {}))
                                 .flatMap((x) => statusTeile(x)).filter((x) => x && x !== OHNE_STATUS),
                             ])].map((x) => (
