@@ -74,6 +74,11 @@ import {
 } from "./abwesenheit.js";
 // 02.10.2026 · SMART v1 §6 — la seconde chaîne, celle de la fin de chantier.
 import { BAUSTELLENENDE_KETTE, KETTE_BAUSTELLENENDE, BAUSTELLENENDE_AUFGABE } from "./baustellenende.js";
+// 07.10.2026 · SMART v2, lot J partie 2 (clause 385) — les trois chaînes qui
+// manquaient au concept : nouveau chantier, entrée d'une personne, audit.
+import { NEUER_AUFTRAG_KETTE, KETTE_NEUER_AUFTRAG, NEUER_AUFTRAG_AUFGABE } from "./neuerAuftrag.js";
+import { AUFNAHME_KETTE, KETTE_AUFNAHME, AUFNAHME_AUFGABE } from "./aufnahme.js";
+import { AUDIT_PROBE_KETTE, KETTE_AUDIT_PROBE, AUDIT_PROBE_AUFGABE } from "./auditProbe.js";
 import { ersatzEinsetzen, ersatzZurueck, planLage } from "./planErsatz.js";
 
 export const KETTEN_KEY = "state:ketten";
@@ -89,7 +94,46 @@ export const KETTEN_DEFINITIONEN = Object.freeze({
   [KETTE_ABWESENHEIT]: ABWESENHEIT_KETTE,
   // 02.10.2026 · SMART v1 §6 : « la même logique s applique à une fin de chantier ».
   [KETTE_BAUSTELLENENDE]: BAUSTELLENENDE_KETTE,
+  [KETTE_NEUER_AUFTRAG]: NEUER_AUFTRAG_KETTE,
+  [KETTE_AUFNAHME]: AUFNAHME_KETTE,
+  [KETTE_AUDIT_PROBE]: AUDIT_PROBE_KETTE,
 });
+
+/**
+ *  07.10.2026 · clause 385 — LES CHAÎNES À TÂCHES, DÉCRITES UNE FOIS.
+ *
+ *  Toutes les chaînes sauf l'absence posent leurs étapes comme des tâches
+ *  chez leur responsable (aucune ne touche le plan). Ce qui les distingue :
+ *  le dossier qu'elles ouvrent (`id`, déterministe donc idempotent), ce
+ *  qu'il leur faut pour s'ouvrir (`pflicht`, avec son refus nommé), et le
+ *  titre de chaque tâche. La fin de chantier était écrite à part dans
+ *  `ketteId`, `vorbereiten` et `zurueck` ; elle est maintenant UNE ligne de
+ *  cette table, et se comporte exactement comme avant.
+ */
+export const AUFGABEN_KETTEN = Object.freeze({
+  [KETTE_BAUSTELLENENDE]: Object.freeze({
+    id: (k) => txt(k.baustelleKey) || txt(k.baustelle).toLowerCase(),
+    pflicht: (k) => (txt(k.baustelleKey) || txt(k.baustelle) ? null : "ohne_baustelle"),
+    titel: BAUSTELLENENDE_AUFGABE,
+  }),
+  [KETTE_NEUER_AUFTRAG]: Object.freeze({
+    id: (k) => txt(k.auftragId) || txt(k.anr).toLowerCase(),
+    pflicht: (k) => (txt(k.auftragId) || txt(k.anr) ? null : "ohne_auftrag"),
+    titel: NEUER_AUFTRAG_AUFGABE,
+  }),
+  [KETTE_AUFNAHME]: Object.freeze({
+    id: (k) => txt(k.maId) || txt(k.name).toLowerCase(),
+    pflicht: (k) => (txt(k.maId) || txt(k.name) ? null : "ohne_person"),
+    titel: AUFNAHME_AUFGABE,
+  }),
+  [KETTE_AUDIT_PROBE]: Object.freeze({
+    id: (k) => txt(k.akte) || txt(k.baustelleKey) || txt(k.baustelle).toLowerCase(),
+    pflicht: (k) => (txt(k.akte) || txt(k.baustelleKey) || txt(k.baustelle) ? null : "ohne_ziel"),
+    titel: AUDIT_PROBE_AUFGABE,
+  }),
+});
+const aufgabenKette = (code) =>
+  Object.prototype.hasOwnProperty.call(AUFGABEN_KETTEN, txt(code)) ? AUFGABEN_KETTEN[txt(code)] : null;
 
 const txt = (v) => clean(v);
 const nurListe = (v) => (Array.isArray(v) ? v.filter(Boolean) : []);
@@ -130,8 +174,8 @@ export function ketteId(code, kontext) {
   const k = kontext || {};
   // La fin d UN chantier est UN dossier : rejouer « Abschluss vorbereiten » sur
   // la même Akte rend le même, quel que soit le jour où on le rouvre.
-  if (txt(code) === KETTE_BAUSTELLENENDE)
-    return `${txt(code)}:${txt(k.baustelleKey) || txt(k.baustelle).toLowerCase()}`;
+  const ak = aufgabenKette(code);
+  if (ak) return `${txt(code)}:${ak.id(k)}`;
   const schicht = txt(k.sid) || [txt(k.weekTag), txt(k.block), txt(k.tag), txt(k.pi)].join("_");
   return `${txt(code)}:${schicht}:${txt(k.abwesender).toLowerCase()}`;
 }
@@ -147,6 +191,10 @@ export const KETTEN_REFUS = Object.freeze({
   unbekannte_kette: "Diese Handlungskette ist nicht definiert.",
   ohne_kontext: "Ohne Schicht und ohne abwesende Person wird keine Kette geöffnet.",
   ohne_baustelle: "Ohne Baustelle wird kein Abschluss vorbereitet.",
+  // 07.10.2026 · clause 385 : les trois chaînes du lot J partie 2.
+  ohne_auftrag: "Ohne Auftrag wird keine neue Baustelle vorbereitet.",
+  ohne_person: "Ohne benannte Person wird keine Aufnahme vorbereitet.",
+  ohne_ziel: "Ohne Akte oder Baustelle wird keine Audit-Probe vorbereitet.",
   ohne_ersatz: "Ohne benannten Ersatz wird keine Kette geöffnet.",
   ohne_grund: "Ohne Grund wird nichts zurückgenommen.",
   schon_abgebrochen: "Diese Kette ist schon abgebrochen.",
@@ -502,8 +550,11 @@ const AUSFUEHRER = {
   },
   // 02.10.2026 · SMART v1 §6 — LES CINQ TÂCHES DE LA FIN DE CHANTIER. Chacune
   //  chez son responsable, avec le titre qu il lira ; aucune ne fait le geste.
-  ...Object.fromEntries(BAUSTELLENENDE_KETTE.schritte.map((s) => [s.code, (kette, opt) =>
-    aufgabeFuer(kette, s.code, { ...opt, besitzerRolle: s.traeger, titel: BAUSTELLENENDE_AUFGABE[s.code] })])),
+  // 07.10.2026 · clause 385 : les étapes de TOUTES les chaînes à tâches, par
+  // la même table (fin de chantier comprise, à l'identique).
+  ...Object.fromEntries(Object.entries(AUFGABEN_KETTEN).flatMap(([code, ak]) =>
+    KETTEN_DEFINITIONEN[code].schritte.map((s) => [s.code, (kette, opt) =>
+      aufgabeFuer(kette, s.code, { ...opt, besitzerRolle: s.traeger, titel: ak.titel[s.code] })]))),
   kundeninformation: (kette, opt) => aufgabeFuer(kette, "kundeninformation", {
     ...opt, besitzerRolle: "teamleiter", titel: "Kunden über den Personalwechsel informieren" }),
 };
@@ -559,9 +610,13 @@ const _kettenRoh = {
     const ktx = kontext && typeof kontext === "object" ? { ...kontext } : null;
     // Chaque chaîne dit ce qu il lui faut pour s ouvrir : une Schicht et deux
     // personnes pour l absence, un chantier pour la fin de chantier.
-    const ende = def.code === KETTE_BAUSTELLENENDE;
-    if (ende) {
-      if (!ktx || (!txt(ktx.baustelleKey) && !txt(ktx.baustelle))) return kRefus("ohne_baustelle");
+    // 07.10.2026 · clause 385 : la table des chaînes à tâches dit ce qu'il faut
+    // à chacune ; la fin de chantier en est une ligne (même refus qu'avant).
+    const ak = aufgabenKette(def.code);
+    const ende = !!ak;
+    if (ak) {
+      const fehlt = ak.pflicht(ktx || {});
+      if (!ktx || fehlt) return kRefus(fehlt || "ohne_kontext");
     } else {
       if (!ktx || (!txt(ktx.sid) && !txt(ktx.weekTag)) || !txt(ktx.abwesender)) return kRefus("ohne_kontext");
       if (!txt(ktx.ersatz)) return kRefus("ohne_ersatz");
@@ -855,7 +910,7 @@ const _kettenRoh = {
       catch (e) { return { art: "fehlgeschlagen", fehler: { code: "meldung_nicht_zurueck", text: String((e && e.message) || e) } }; }
       r = { ok: true, ergebnis: { tor: "notificationsRepository.zurueckziehen", zurueck: true } };
     } else if (code === "unterkunft_fahrt" || code === "kundeninformation"
-      || (def.code === KETTE_BAUSTELLENENDE && (schrittVon(def, code) || {}).zugewiesen)) {
+      || (aufgabenKette(def.code) && (schrittVon(def, code) || {}).zugewiesen)) {
       const { todoRepository } = await import("../../modules/todo/repository.js");
       // Toutes les tâches que l étape a posées, telles que son résultat les
       // nomme ; un dossier d avant n en nomme aucune et n en avait qu une.

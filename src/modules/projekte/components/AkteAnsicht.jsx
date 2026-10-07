@@ -69,6 +69,12 @@ import { auditProbe, probeMaengel } from "../../../lib/audit/probe.js";
 import { nichtkonformitaetenRepository, NK_QK, nkFuerProbe } from "../../../lib/audit/nichtkonformitaeten.js";
 // K2 (01.10.2026, Wortlaut 330) : le paquet se prépare AVEC sa couverture.
 import { nachweisPaketVorbereiten } from "../../datencenter/nachweisPaketVorbereiten.js";
+// SMART · lot E (§2.4) — « Verbunden » : tout ce qui est relié à cette
+// Baustelle, à travers les modules. Le volet ne lit rien lui-même ; c'est cet
+// écran qui lui donne le monde qu'il a MESURÉ, et une source qu'il n'a pas lue
+// reste absente plutôt que de devenir un vide.
+import { verbundenFuer } from "../../../lib/smart/verbunden.js";
+import VerbundenPanel from "../../smart/components/VerbundenPanel.jsx";
 // 02.10.2026 · SMART v1 §6 — la fin de chantier, par la même porte que l absence.
 import ErsatzKetteHost from "../../ketten/components/ErsatzKetteHost.jsx";
 import { KETTE_BAUSTELLENENDE } from "../../../lib/ketten/baustellenende.js";
@@ -294,6 +300,29 @@ export default function AkteAnsicht({
   //  afficherait six lignes vertes parce qu'il n'a rien lu.
   // ------------------------------------------------------------
   const probeZiel = { art: "akte", id: nummer || baustelleKey, bezeichnung: clean(kasten && kasten.title) };
+
+  // ------------------------------------------------------------
+  //  LE MONDE DE « VERBUNDEN » — CE QUE CET ÉCRAN A VRAIMENT LU.
+  //
+  //  Même règle que `probeQuellen` vingt lignes plus bas, et pour la même
+  //  raison : une clé ABSENTE se lit « nicht gelesen », une clé posée à vide
+  //  se lit « rien n'est relié ». Les deux sont des phrases différentes, et
+  //  seule la première est vraie quand une requête n'a pas répondu.
+  //  `q.data === undefined` veut dire « pas encore là » : on n'écrit alors
+  //  rien, surtout pas `[]`.
+  // ------------------------------------------------------------
+  const verbundenWelt = useMemo(() => {
+    const w = { jetzt: isoDay(new Date()) };
+    if (Array.isArray(weeks) && weeks.length) w.weeks = weeks;
+    if (nkQ.data !== undefined) w.nichtkonformitaeten = nkQ.data || [];
+    if (data && data.stammdaten) w.stammdaten = data.stammdaten;
+    if (probe) w.auditProbe = probe;
+    return w;
+  }, [weeks, nkQ.data, data, probe]);
+
+  const verbunden = useMemo(
+    () => verbundenFuer({ art: "baustelle", name: clean(kasten && kasten.title) }, verbundenWelt),
+    [kasten, verbundenWelt]);
   // LA PÉRIODE PART EN JOURS ISO, PAS EN OBJETS DATE. `postfachDerGruppe` rend
   // `zeitraum` en objets `Date` (c'est ce dont l'affichage a besoin) ; la probe
   // et le manifeste, eux, COMPARENT des jours (`"2026-09-21" <= …`) et ÉCRIVENT
@@ -746,6 +775,20 @@ export default function AkteAnsicht({
           FIN DE CHANTIER : retours LN, matériel rendu, logement terminé, pièces
           manquantes et clôture à préparer. » Cinq tâches, une par responsable,
           chacune avec SON oui ; le dossier se ferme quand les cinq ont répondu. */}
+      {/* ============================================================
+          SMART · lot E (§2.4) — « VERBUNDEN ».
+          « Toute personne, Baustelle, Schicht […] ouvre un volet Verbunden qui
+          montre tout ce qui lui est relié à travers les modules. »
+          Pas de `onGehZu` ici : cet écran est ouvert en panneau depuis la
+          phase C et n'a pas de porte de navigation à lui. Le volet montre donc
+          les liens SANS bouton, plutôt que d'offrir un clic qui ne mènerait
+          nulle part — c'est sa règle, et elle est tenue à l'appel.
+          ============================================================ */}
+      <section className="akt-sek" data-anker="akte.verbunden-schirm">
+        <h4 className="akt-h4">{tt("Verbunden")}</h4>
+        <VerbundenPanel ergebnis={verbunden} />
+      </section>
+
       <section className="akt-sek" data-anker="akte.abschluss-schirm">
         <h4 className="akt-h4">{tt("Abschluss der Baustelle")}</h4>
         <div className="akt-akt">

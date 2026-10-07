@@ -89,12 +89,15 @@ describe("SMART · E1 · les trois états d'un groupe", () => {
     const r = verbundenFuer({ art: "person", name: "Adel Mansour" }, {});
     const g = nachTitel(r);
     expect(g["Schichten"].grund, "la source manque au monde").toBe("quelle_fehlt");
-    // « Lektionen » n'a pas encore de lecteur : sa dette est ICI, pas chez
-    // l'écran. (« Fahrzeug » puis « Fahrgemeinschaft » ont tenu ce rôle tour à
-    // tour ; tous deux sont branchés depuis, et le cas ㉒ garde qu'ils ne
-    // retombent pas dans la liste. Ce cas suit la dette, il ne la fige pas.)
-    expect(g["Lektionen"].grund, "le lecteur n'est pas écrit : c'est une dette de code, pas une absence")
-      .toBe("nicht_angeschlossen");
+    // 07.10.2026 — IL N'Y A PLUS AUCUN GROUPE NON BRANCHÉ, et c'est la fin du
+    // lot E : les quinze de la table du §2.4 lisent tous leur source. Ce cas
+    // gardait jusqu'ici un témoin vivant (« Fahrzeug », puis
+    // « Fahrgemeinschaft », puis « Lektionen ») qui tombait à chaque pose. Le
+    // motif `nicht_angeschlossen` RESTE au catalogue et garde son sens — il
+    // servira au premier groupe d'un objet neuf (LN, véhicule, mois, dossier,
+    // §2.4) — mais plus aucun groupe ne le porte aujourd'hui, et le cas ㉒ le
+    // vérifie plutôt que de faire semblant.
+    expect(VERBUNDEN_GRUND.nicht_angeschlossen, "le motif existe toujours au catalogue").toBeTruthy();
     // `{}` EST un monde lu — c'est la règle de `fileGelesen` (« `null` ≠ un
     // objet vide ») : ce qui manque alors n'est pas la file, c'est le profil.
     expect(g["Offene Aufgaben"].grund).toBe("ohne_profil");
@@ -505,7 +508,7 @@ describe("SMART · E1 · les six sources branchées", () => {
   });
 
 
-  it("㉒  les six groupes ont QUITTÉ la liste des non branchés", () => {
+  it("㉒  aucun groupe ne se dit plus « non branché » — le lot E est complet", () => {
     const r = verbundenFuer(PERSON, {});
     const g = nachTitel(r);
     for (const titel of ["Offene Leistungsnachweise", "Lohn des Monats", "Fahrzeug", "Unterkunft"])
@@ -513,8 +516,18 @@ describe("SMART · E1 · les six sources branchées", () => {
     const s = nachTitel(verbundenFuer({ art: "schicht", sid: "x" }, {}));
     expect(s["Bestätigung"].grund).not.toBe("nicht_angeschlossen");
     expect(s["Ist-Zeiten"].grund).not.toBe("nicht_angeschlossen");
-    // …et ceux qui restent le disent toujours, sans se déguiser en absence.
-    expect(g["Lektionen"].grund).toBe("nicht_angeschlossen");
+    // Et PLUS AUCUN groupe, nulle part, ne se dit non branché : le lot E est
+    // complet. Un groupe neuf qui arriverait sans lecteur ferait rougir ce cas
+    // — c'est exactement ce qu'on veut, il faudra alors le brancher ou dire
+    // pourquoi on ne le fait pas.
+    const alle = [...r.gruppen,
+      ...verbundenFuer({ art: "baustelle", name: "Kandel" }, {}).gruppen,
+      ...verbundenFuer({ art: "schicht", sid: "x" }, {}).gruppen];
+    // Un balayage qui ne verrait presque rien rendrait « aucun non branché »
+    // sans rien mesurer — le faux vert que ce dépôt traque depuis le n°97.
+    expect(alle.length, "les trois objets sont bien parcourus").toBeGreaterThan(25);
+    const offen = alle.filter((x) => x.grund === "nicht_angeschlossen").map((x) => x.titel);
+    expect(offen, `groupes sans lecteur : ${offen.join(", ")}`).toEqual([]);
   });
 });
 

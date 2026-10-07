@@ -67,6 +67,11 @@ import { letzterTagMitTeam, teamVomVortagAnwenden } from "../lib/vortag.js";
 import { kopieDurchDieTuer } from "../lib/kopieTuer.js";
 import { emLow, tsLabel, clean, gleicherName, namensSchluessel, arbzgHinweise, schluesselKarteNormalisieren, isX, euro, parseHM, fmtH, initials, normTel, formatTel, waLink, slug, uid, fmtCountdown, splitUhrzeit } from "../lib/format.js";
 import { planNachricht, planNachrichtenAlle, planEmpfaenger, spracheVon, findetStatt } from "../lib/planNachricht.js";
+// SMART · lot E (§2.4) — « Verbunden » : tout ce qui est relié à une personne,
+// à travers les modules. Le volet ne lit rien lui-même ; cet écran lui donne le
+// monde qu'il a MESURÉ, et une source non lue reste absente plutôt que vide.
+import { verbundenFuer } from "../lib/smart/verbunden.js";
+import VerbundenPanel from "../modules/smart/components/VerbundenPanel.jsx";
 import { urlaubsAnspruchStandard } from "../lib/vertrag.js";
 // S24 (KONF2) : `sperrGruendeText` — la phrase du motif vient de la règle.
 import { DOKUMENT_REGELN, dokumentRegel, dokumentRegelLabel, schulungsSperren, urlaubAnspruchAnzeige, urlaubRestAnzeige, urlaubKontoAnzeige, uebertragGueltig, belegteTageAusFakten, urlaubGenommenEffektiv, sperrGruendeText } from "../modules/verwaltung/logic.js";
@@ -198,10 +203,12 @@ import MaSearch from "../components/MaSearch.jsx";
 // 07.10.2026 · SMART v2, lot A (clauses 380 a 388) — la couche visible : la bande
 // « Josan denkt mit » en tête de chaque écran, le bouton Josan fixe, et les
 // reports du Kompass gardés sur l'appareil.
-import { JosanBand, JosanKnopf, Lage as LageSchirm, geraeteSpeicher as smartSpeicher } from "../modules/smart/index.js";
+import { JosanBand, JosanKnopf, Lage as LageSchirm, LageMitarbeiter, KatalogSchirm, WoerterbuchSchirm, geraeteSpeicher as smartSpeicher } from "../modules/smart/index.js";
 import { beifahrerFuer, josanZahl } from "../lib/smart/beifahrer.js";
 import { kastenAnker } from "../lib/smart/beifahrerPlan.js";
 import { lageFuer } from "../lib/smart/lage.js";
+import { DIMENSIONEN } from "../lib/smart/dimensionen.js";
+import { lageMitarbeiter } from "../lib/smart/lageMitarbeiter.js";
 import { auftraegeLesen as smartAuftraegeLesen, auftragSetzen as smartAuftragSetzen, STAND as SMART_AUFTRAG_STAND } from "../lib/assistent/auftraege.js";
 import { aufschuebeLesen as smartAufschuebeLesen, spaeter as smartSpaeter } from "../lib/smart/aufschub.js";
 import { berufFuer as assistentBeruf } from "../lib/assistent/lesart.js";
@@ -354,12 +361,12 @@ import { reTageDesBlocks, boxKey } from "../modules/ln/management.js";
 // Leistungsnachweis, des Nichtkonformitäten et du Material, lus par `menueWelt`.
 import { useLnMenueQuellen } from "../modules/ln/postfachLage.js";
 import { useNkQuellen } from "../lib/audit/nkLage.js";
-import { useMaterialMenueQuellen } from "../modules/material/index.js";
+import { useMaterialMenueQuellen, useMaterialVorschauQuellen } from "../modules/material/index.js";
 // 05.09.2026, S61 — `dispoIch` : l'identité de l'accès Dispo connecté, pour
 // que le bureau signe le fil de chantier de son NOM et pas de son rôle.
 import { seedeDemoChat, chatRepository, dispoIch, wocheZuKonvId } from "../modules/chat/index.js";
 import { seedeDemoDateien } from "../modules/dateien/index.js";
-import { FuhrparkWaechter, FahrzeugProtokollSheet, useFuhrpark, fuehrerscheinStatus } from "../modules/fuhrpark/index.js";
+import { FuhrparkWaechter, FahrzeugProtokollSheet, useFuhrpark, fuehrerscheinStatus, useFuhrparkVorschauQuellen } from "../modules/fuhrpark/index.js";
 // U0.2 : maPlanbar / funktionenVon / PRUEF_LABEL ne sont plus importes ici —
 // la regle des documents a quitte le monolithe avec la porte unique.
 // 01.10.2026 · W7 (Wortlaut 259) — `funktionenRepository` : la SEULE écriture
@@ -4157,6 +4164,13 @@ function Dispo(props){
   const lnMenue=useLnMenueQuellen({week,lnState:props.lnState});
   const nkMenue=useNkQuellen();
   const matMenue=useMaterialMenueQuellen(data?data.weeks:null);
+  // 07.10.2026 · SMART v2, lot J partie 1 (clauses 384, 385) — LES SOURCES DE LA
+  // VORSCHAU ÉTENDUE : TÜV et permis (Fuhrpark), retours de matériel dus
+  // (Material). Même magasin que leurs écrans, producteurs purs de
+  // lib/vorschau ; `undefined` tant que rien n'a été lu. Le mois non clôturable
+  // (Lohn) se branche depuis l'écran du Lohn, qui seul tient sa Prüfung.
+  const fzVorschau=useFuhrparkVorschauQuellen(data?data.weeks:null,(data&&data.stammdaten&&Array.isArray(data.stammdaten.mitarbeiter))?data.stammdaten.mitarbeiter:null);
+  const matVorschau=useMaterialVorschauQuellen(data?data.weeks:null);
   const ukMenueQ=useQuery({queryKey:UNTERKUNFT_QK,queryFn:()=>unterkunftRepository.liste()});
   // 02.10.2026 · SMART v1 §5 — les covoiturages confirmés, la MÊME clé que les
   // trois autres lecteurs de la coque : un seul cache, une seule vérité.
@@ -4202,6 +4216,8 @@ function Dispo(props){
     ...lnMenue,
     ...nkMenue,
     ...matMenue,
+    ...fzVorschau,
+    ...matVorschau,
     kraftstoffOffen:kraftstoffOffenZahl(anfragenMenue),
     belegeFehlen:belegeFehlenZahl(anfragenMenue),
     unterkunftFehlt:unterkunftFehltListe({week,einsaetze:week?weekEinsaetze(week):null,
@@ -4214,7 +4230,7 @@ function Dispo(props){
     fahrtNachPlanaenderung:fahrtNachPlanaenderungListe({week,einsaetze:week?weekEinsaetze(week):null,
       fahrgemeinschaften:fgMenueQ.isSuccess&&Array.isArray(fgMenueQ.data)?fgMenueQ.data:null}),
   }),[week,ub.laedt,ub.badge,lnOffen,props.lohnAbrechnungUngesehen,props.lohnIstAbweichung,antraege,
-    anfragenMenue,ukMenueQ.isSuccess,ukMenueQ.data,fgMenueQ.isSuccess,fgMenueQ.data,data.stammdaten,lnMenue,nkMenue,matMenue]);
+    anfragenMenue,ukMenueQ.isSuccess,ukMenueQ.data,fgMenueQ.isSuccess,fgMenueQ.data,data.stammdaten,lnMenue,nkMenue,matMenue,fzVorschau,matVorschau]);
   const fileZaehler=useMemo(()=>zaehlerFuerMenue(drole,menueWelt),[drole,menueWelt]);
   const fileUnvollstaendig=useMemo(()=>zaehlerUnvollstaendig(drole,menueWelt),[drole,menueWelt]);
   // Les badges d'avant, sous forme de table : la file a le dernier mot là où
@@ -4290,6 +4306,9 @@ function Dispo(props){
   // un compteur force la relecture après chaque écriture (trois états : null
   // = stockage muet, [] = rien, liste = lu).
   const[smartAufschubTick,setSmartAufschubTick]=useState(0);
+  // 07.10.2026 · SMART v2, lot C — une phrase du catalogue devient la question de
+  // l'assistant : un jeton de temps force le remontage avec son texte de départ.
+  const[assistentStart,setAssistentStart]=useState({text:"",t:0});
   const smartAufschuebe=useMemo(()=>smartAufschuebeLesen(smartSpeicher()),[smartAufschubTick]);
   const go=(v,ziel)=>{if(rechtNochDa()&&allow.includes(v)){setView(v);
     if(ziel&&ziel.anker)zumAnker(ziel.anker);
@@ -5178,7 +5197,7 @@ function Dispo(props){
             favoris, historique, voix. `ctxFuer` vaut null ici : le contexte du
             Planungsassistent vit dans le Wochenplan, et « wer kann » le dit
             (« nicht gelesen ») au lieu de classer des candidats sans lui. */}
-        {view==="assistent"&&<div data-anker="assistent.tor"><AssistentFrage gross sprache={LANG}
+        {view==="assistent"&&<div data-anker="assistent.tor"><AssistentFrage gross sprache={LANG} key={assistentStart.t} startText={assistentStart.text}
           kontext={{drole,person:{name:akteurPerson(verlaufAkteur())||"",maId:""},
             schreibRechte:(data.stammdaten&&data.stammdaten.schreibrechte)||null}}
           welt={()=>({data,ctxFuer:null,verfuegbarGelesen:false,lnState:props.lnState,abweichungen:abwWelt,
@@ -5186,6 +5205,15 @@ function Dispo(props){
             maFunktionen:(vwAssistent&&vwAssistent.maFunktionen)||null,
             antraege:Array.isArray(antraege)?antraege:null,kunden:null,zeitbefunde:null,ersatzKette:false})}
           tueren={{sende:(n)=>notificationsRepository.sende(n),logEreignis,gehZu:(z)=>{oeffneZiel(z);}}}/></div>}
+        {/* 07.10.2026 · SMART v2, lot C (clause 381 : « on doit savoir tout ce
+            qu'on peut lui demander ») — LE CATALOGUE « Was kann ich dich fragen ? »
+            de la fenêtre « Tâches manquantes », sous l'assistant : chaque phrase
+            cliquée devient la question. Et pour l'Administrator (clause 384,
+            réponse 9) le WÖRTERBUCH de la maison : son magasin (une clé d'état
+            et sa porte SQL) attend la décision de Wilfrid ; d'ici là l'écran dit
+            « nicht gelesen » et n'invente aucune liste. */}
+        {view==="assistent"&&<div data-anker="katalog.tor"><KatalogSchirm profil={drole} onFrage={(satz)=>{setAssistentStart({text:String(satz||""),t:Date.now()});if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo({top:0,behavior:"instant"});}}/></div>}
+        {view==="assistent"&&istAdmin(drole)&&<div data-anker="woerterbuch.tor"><WoerterbuchSchirm liste={null} nurLesen={true}/></div>}
         {view==="abweichungen"&&<div data-anker="abweichungen.tor"><NkRegister drole={drole}
           person={akteurPerson(verlaufAkteur())?{name:akteurPerson(verlaufAkteur())}:null}
           schreibRechte={(data.stammdaten&&data.stammdaten.schreibrechte)||null}
@@ -17147,6 +17175,32 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
   // homme sans adresse — et rien du tout tant que la liste n'est pas lue.
   const einladbare=(sd.mitarbeiter||[]).filter(m=>["einladbar","erneut"].includes(einladeStand(m).st));
   const[sammelLauf,setSammelLauf]=useState(null); // {gesamt,fertig,name} pendant l'envoi
+  // ============================================================
+  //  SMART · LOT E (§2.4) — « VERBUNDEN » SUR LA PERSONNE.
+  //
+  //  « Toute personne […] ouvre un volet Verbunden qui montre tout ce qui lui
+  //  est relié à travers les modules, et mène à chacun d'un clic. »
+  //
+  //  UN SEUL TIROIR OUVERT À LA FOIS, et il s'ouvre SOUS la ligne de l'homme :
+  //  le volet répond d'une personne, et une réponse posée loin de sa question
+  //  oblige à se souvenir de qui on parlait.
+  //
+  //  LE MONDE EST CELUI QUE CET ÉCRAN A LU, et il est maigre ici : les
+  //  Stammdaten portent les fiches, les documents et les qualifications, pas
+  //  le plan ni la paie. C'est voulu et c'est honnête — chaque groupe dont la
+  //  source manque dira « nicht gelesen » au lieu d'un vide, et la fenêtre qui
+  //  montera le volet sur le Kasten lui donnera les clés qu'elle a.
+  // ============================================================
+  const[verbundenFuerMa,setVerbundenFuerMa]=useState("");
+  const verbundenWelt=useMemo(()=>{
+    const w={jetzt:heuteIso()};
+    if(data&&Array.isArray(data.weeks)&&data.weeks.length)w.weeks=data.weeks;
+    if(sd)w.stammdaten=sd;
+    if(Array.isArray(qualis))w.unterweisungen=qualis;
+    if(vwFn.maDokumente!=null)w.maDokumente=vwFn.maDokumente;
+    if(vwFn.dokumentTypen!=null)w.dokumentTypen=vwFn.dokumentTypen;
+    return w;
+  },[data,sd,qualis,vwFn.maDokumente,vwFn.dokumentTypen]);
   const alleEinladen=async()=>{
     if(!einladbare.length||sammelLauf)return;
     const neu=einladbare.filter(m=>einladeStand(m).st==="einladbar");
@@ -17616,7 +17670,7 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
             même geste que `.ma-ohne-note` posé pour S75 la veille. Il ne
             change rien pour l'œil ; il rend la ligne DÉSIGNABLE.
             ============================================================ */}
-        <tbody>{sd.mitarbeiter.map((m,i)=>(<tr key={m.id||i} data-ma={m.name||""}>
+        <tbody>{sd.mitarbeiter.map((m,i)=>([<tr key={m.id||i} data-ma={m.name||""}>
           <td data-lbl={tt("Name")}><StammTextFeld className="inp cell" wert={m.name} title={m.name} onSpeichern={v=>upd(m.id,"name",v)}/></td>
           <td data-lbl={tt("Startpunkt")}><StammTextFeld className="inp cell" wert={m.start||""} onSpeichern={v=>upd(m.id,"start",v)}/></td>
           <td data-lbl={tt("Telefon")}><StammTextFeld className="inp cell mono" inputMode="tel" autoComplete="tel" wert={m.tel||""}
@@ -17669,7 +17723,18 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
                 onClick={()=>reinviteMA(m)}>{busyK===m.id?"…":tt("Erneut senden")}</button>}
               {isAdmin&&a&&<button className="linkbtn" disabled={busyK===m.email} onClick={()=>resetPw(a)}>Reset</button>}
               {isAdmin&&a&&<button className="linkbtn del" style={{color:C.red}} disabled={busyK===a.email} onClick={()=>deleteAcc(a)}>{tt("Löschen")}</button>}</span>);})()}</td>}
-          <td><button className="edp-del" onClick={()=>del(i)}>{tt("×")}</button></td></tr>))}</tbody></table></div>
+          {/* SMART · lot E (§2.4) — le volet s'ouvre SOUS la ligne de l'homme :
+              il répond de LUI, et une réponse posée loin de sa question oblige
+              à se souvenir de qui on parlait. Un seul tiroir à la fois. */}
+          <td data-lbl={tt("Verbunden")}><button className="btn-ghost sm" data-anker="stammdaten.verbunden-oeffnen"
+            aria-expanded={verbundenFuerMa===m.id}
+            title={tt("Alles, was mit dieser Person verbunden ist")}
+            onClick={()=>setVerbundenFuerMa((x)=>x===m.id?"":m.id)}>🔗</button></td>
+          <td><button className="edp-del" onClick={()=>del(i)}>{tt("×")}</button></td></tr>,
+          verbundenFuerMa===m.id?(<tr key={m.id+":verbunden"} className="edp-verbunden">
+            <td colSpan={99} data-anker="stammdaten.verbunden-tiroir">
+              <VerbundenPanel ergebnis={verbundenFuer({art:"person",name:clean(m.name)},verbundenWelt,{profil:drole})}/>
+            </td></tr>):null]))}</tbody></table></div>
       <button className="btn-addp" style={{marginTop:10}} onClick={add}>{tt("+ Mitarbeiter")}</button>
       {/* 07.10.2026 · Wortlaut 391 — « UN BOUTON QUI PERMET D'INVITER TOUT CEUX
           QUI SONT INVITABLES EN MÊME TEMPS ». Il ne propose QUE ce qui reste
@@ -18192,6 +18257,15 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
           signer, déposer, répondre — restent aux onglets qui les portent, et
           la Mappe y envoie par `onGehZu`. C'est le même `setTab` que la
           cloche emploie déjà. */}
+      {/* 07.10.2026 · SMART v2, lot B (clause 384, réponse 1 ; concept V2 §2.3
+          dernier alinéa) — LA LAGE DU MITARBEITER, de la fenêtre « Reprise »,
+          au-dessus de la Mappe : trois horizons et sept comptes, agrégés sur SES
+          Schichten, sans doubler ce que la Mappe montre Schicht par Schicht.
+          La Vorschau de ses pièces n'est pas calculée côté Mitarbeiter : null,
+          et la carte dit « nicht gemessen ». */}
+      {tab==="heute"&&!maDokId&&<div data-anker="lage-ma.tor"><LageMitarbeiter dimensionen={DIMENSIONEN}
+        lage={lageMitarbeiter({data,person:maPerson,jetzt:new Date(),welt:maWelt,vorschau:null,auftraege:smartAuftraegeLesen(smartSpeicher())})}
+        onDimension={(id)=>{setTab(id==="vorschau"?"profil":"heute");if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo({top:0,behavior:"instant"});}}/></div>}
       {tab==="heute"&&!maDokId&&<SakraMappe name={name}
         jetztText={dateLabel(isoDay(new Date()))}
         mappe={sakraMappeFn?sakraMappeFn(data,name,{jetzt:new Date(),lnState,

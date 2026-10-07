@@ -183,8 +183,19 @@ describe("S32 ④ l'écran lui-même — la ligne qui mentait, le bouton qui men
     expect(APP, "l'état d'accès a un seul fabricant").toContain("const einladeStand=(m)=>{");
     expect(APP, "« on ne sait pas » est un état nommé, pas un vide")
       .toContain('if(kontenFehler||konten===null)return{st:"unbekannt"');
-    expect(APP, "et dans cet état le bouton reste en place, inerte")
-      .toMatch(/stand\.st==="unbekannt"\|\|stand\.st==="ohne_mail"[\s\S]{0,320}?disabled onClick=/);
+    // Le bouton reste EN PLACE et inerte : un vide se lit comme une panne, pas
+    // comme un refus (S38). On garde le `disabled`, pas la forme exacte du
+    // gestionnaire — un `onClick` vide a disparu depuis, et c'est mieux ainsi :
+    // un bouton désactivé n'a pas besoin d'un geste qui ne fait rien.
+    // Écrit en `toContain` et non en expression régulière : la version
+    // précédente de ce cas portait un motif dont les antislashs avaient été
+    // perdus à l'écriture — il contenait une alternative VIDE et matchait
+    // n'importe quoi. Il est resté vert en ne mesurant rien. Une chaîne
+    // littérale ne peut pas se décomposer ainsi.
+    const inert = APP.indexOf('if(stand.st==="unbekannt"||stand.st==="ohne_mail")');
+    expect(inert, "l'état inerte existe dans l'écran").toBeGreaterThan(0);
+    expect(APP.slice(inert, inert + 320), "et dans cet état le bouton reste en place, inerte")
+      .toContain("disabled");
     expect(APP, "l'ancienne condition fourre-tout a disparu")
       .not.toContain("disabled={!m.email||busyK===m.id||!!kontenFehler}");
   });
