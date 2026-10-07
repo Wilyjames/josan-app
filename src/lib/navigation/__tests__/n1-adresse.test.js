@@ -127,6 +127,14 @@ describe("N1 · étage 2 : l'hôte écrit, relit et juge par `go`", () => {
     expect(APP).toMatch(/ortAnwendenRef\.current\(adresseLesen\(window\.location\.pathname\)\)/);
   });
 
+  it("après une relecture, le geste suivant POSE une entrée au lieu de remplacer", () => {
+    // TÉMOIN, vu au navigateur le 07.10 : sans ce drapeau, le premier geste
+    // après un chargement sur une adresse remplaçait l'entrée, et Retour
+    // depuis un dossier quittait la page au lieu de revenir au Wochenplan.
+    const anwenden = APP.slice(APP.indexOf("const ortAnwenden=(a)=>{"), APP.indexOf("const ortAnwendenRef="));
+    expect(anwenden).toMatch(/ortGeschrieben\.current=true;/);
+  });
+
   it("une adresse n'est pas un droit : la relecture passe par `go`", () => {
     expect(APP).toMatch(/if\(a\.view!==view&&!go\(a\.view\)\)/);
   });
@@ -150,7 +158,11 @@ describe("N1 · étage 2 : l'hôte écrit, relit et juge par `go`", () => {
   });
 
   it("« Link kopieren » porte son ancre et ses mots dans les cinq langues", () => {
-    expect(APP).toMatch(/data-anker="nav\.link-kopieren"/);
+    // Au bout de la ligne du fil : dans la barre du haut, il la faisait
+    // déborder de 22 px à 1024 px (mesuré au navigateur, clause 403).
+    expect(lire("modules/navigation/NavFaden.jsx")).toMatch(/data-anker="nav\.link-kopieren"/);
+    expect(APP).toMatch(/onLink=\{linkKopieren\}/);
+    expect(APP).not.toMatch(/className="mbt[^"]*" data-anker="nav\.link-kopieren"/);
     for (const lang of ["fr", "en", "tr", "pl", "ro"]) {
       for (const k of ["Link kopieren", "Link kopiert", "Nicht mehr vorhanden", "Diese Woche ist nicht mehr vorhanden."]) {
         expect(auto[lang][k], `${lang}: ${k}`).toBeTruthy();

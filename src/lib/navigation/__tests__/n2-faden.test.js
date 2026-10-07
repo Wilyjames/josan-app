@@ -62,7 +62,7 @@ describe("N2 · étage 2 : la coque, la feuille, les langues", () => {
   const FADEN = lire("modules/navigation/NavFaden.jsx");
 
   it("la coque monte le fil juste sous la barre du haut, sur les mots du menu", () => {
-    expect(APP).toMatch(/<\/header>\s*\{\/\*[^*]*\*\/\}\s*<NavFaden teile=\{navFaden\} onTeil=\{fadenGeste\}\/>/);
+    expect(APP).toMatch(/<\/header>\s*\{\/\*[^*]*\*\/\}\s*<NavFaden teile=\{navFaden\} onTeil=\{fadenGeste\} onLink=\{linkKopieren\}\/>/);
     expect(APP).toMatch(/fadenBauen\(\{navg:NAVG,view,/);
   });
 

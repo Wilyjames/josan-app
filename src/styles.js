@@ -17946,10 +17946,16 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 .nav-faden-teil:focus-visible,.nav-faden-zurueck:focus-visible{outline:2px solid var(--fokus);outline-offset:1px}
 .nav-faden-hier{font-weight:var(--fw-stark);color:var(--tinte);overflow-wrap:break-word}
 .nav-faden-zurueck{display:none}
+.nav-faden-link{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;gap:var(--sp-1);
+ background:none;border:0;border-radius:var(--sp-1);padding:2px var(--sp-1);font:inherit;color:inherit;cursor:pointer;white-space:nowrap}
+.nav-faden-link:hover{color:var(--akzent-tx)}
+.nav-faden-link:focus-visible{outline:2px solid var(--fokus);outline-offset:1px}
 @media screen and (max-width:640px){
  .nav-faden{padding:0 14px var(--sp-1)}
  .nav-faden-liste{display:none}
  .nav-faden-zurueck{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:var(--tap);font-weight:var(--fw-stark)}
+ .nav-faden-link{min-height:var(--tap);min-width:var(--tap);justify-content:center}
+ .nav-faden-link-wort{display:none}
 }
 @media print{.nav-faden{display:none}}
 /* ---- fin LE FIL D ARIANE ---- */

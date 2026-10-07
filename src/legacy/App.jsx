@@ -4511,6 +4511,11 @@ function Dispo(props){
     if(!a)return;
     const zielPfad=adresseNormal(a);
     ortZiel.current={pfad:zielPfad};
+    // La première écriture est faite par la relecture : la suivante POSE une
+    // entrée. Sans ce drapeau, le premier geste après un chargement sur une
+    // adresse REMPLAÇAIT l'entrée (mesuré au navigateur : Retour depuis un
+    // dossier quittait la page au lieu de revenir au Wochenplan).
+    ortGeschrieben.current=true;
     setTimeout(()=>{if(ortZiel.current&&ortZiel.current.pfad===zielPfad){ortZiel.current=null;ortSchreiben(ortPfadRef.current,true);}},1500);
     if(a.view!==view&&!go(a.view)){ortZiel.current=null;ortSchreiben(ortPfadRef.current,true);return;}
     let idx=wi;
@@ -5094,7 +5099,6 @@ function Dispo(props){
           <NotificationBell who={{art:"dispo",drole}} toast={props.toast}
             onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole}))}/>
           <button className="mbt" title={tt("Suche in der ganzen App")} onClick={()=>setSucheOpen(true)}>🔎</button>
-          <button className="mbt m-dup" data-anker="nav.link-kopieren" title={tt("Link kopieren")} aria-label={tt("Link kopieren")} onClick={linkKopieren}>🔗</button>
           {/* m-dup : outils déjà présents dans le pied du tiroir ☰ → masqués sur
               petit écran pour que la barre tienne sur UNE ligne (titre lisible). */}
           <button className="mbt m-dup" title={tt("Hell / Dunkel")} onClick={()=>setUi({...ui,theme:ui.theme==="dunkel"?"hell":"dunkel"})}>{ui.theme==="dunkel"?"☀️":"🌙"}</button>
@@ -5103,8 +5107,10 @@ function Dispo(props){
           <button className="mbt" title={tt("Abmelden")} onClick={onHome}>{I.logout}</button>
         </div>
       </header>
-      {/* Clause 407, lot N2 : le fil d'Ariane, toujours sous le titre. */}
-      <NavFaden teile={navFaden} onTeil={fadenGeste}/>
+      {/* Clause 407, lots N1 et N2 : le fil d'Ariane, toujours sous le titre, et
+          « Link kopieren » au bout de sa ligne (dans la barre du haut il la
+          faisait déborder à 1024 px, mesuré au navigateur). */}
+      <NavFaden teile={navFaden} onTeil={fadenGeste} onLink={linkKopieren}/>
       {/* n°281 : `fin` porte les factures SAISIES A LA MAIN — sans lui la loupe
           ne relit qu'une des deux portes par lesquelles l'argent entre. */}
       {sucheOpen&&<GlobalSearch data={data} antraege={antraege} rechnreg={props.rechnreg} fin={props.fin} allow={allow}

@@ -1961,11 +1961,11 @@
   },
   {
    "id": "navigation",
-   "titel": "La navigation — l'adresse de l'endroit, Retour, lien",
+   "titel": "La navigation — l'adresse de l'endroit, Retour, lien, et le fil d'Ariane sous la barre du haut",
    "geboren": "2026-10-07",
-   "klausel": "407, 417",
-   "phase": "Navigation · N1 (l'adresse)",
-   "datei": "src/legacy/App.jsx",
+   "klausel": "407, 417 (réponses 1A, 2B, 6A)",
+   "phase": "Navigation · N1 (l'adresse), N2 (le fil)",
+   "datei": "src/modules/navigation/NavFaden.jsx",
    "profile": [
     "einsatzleiter",
     "teamleiter",
@@ -1984,7 +1984,7 @@
    ],
    "tueren": [
     {
-     "weg": "N'importe quel écran > la barre du haut",
+     "weg": "N'importe quel écran du menu > la ligne sous la barre du haut",
      "sicht": "*",
      "wirt": "src/legacy/App.jsx",
      "anker": [
@@ -1993,7 +1993,16 @@
     }
    ],
    "anker": [
+    "nav.faden",
+    "nav.faden-zurueck",
     "nav.link-kopieren"
+   ],
+   "ankerGabarit": [
+    {
+     "praefix": "nav.faden-",
+     "beispiel": "nav.faden-schirm",
+     "was": "un morceau du fil qui se clique : gruppe, schirm ou woche ; le dernier morceau n'en porte pas, il est aria-current"
+    }
    ],
    "rezepte": [
     {
@@ -2025,54 +2034,7 @@
      "lesen": [
       "L'avis dit « Link kopiert » ; l'adresse copiée finit par /dossier-<empreinte> et ne contient aucun nom de personne ni de client."
      ]
-    }
-   ]
-  },
-  {
-   "id": "nav-faden",
-   "titel": "Le fil d'Ariane — Gruppe, Schirm, Woche, Sache, sous la barre du haut",
-   "geboren": "2026-10-07",
-   "klausel": "407, 417 (réponse 6A)",
-   "phase": "Navigation · N2 (le fil)",
-   "datei": "src/modules/navigation/NavFaden.jsx",
-   "profile": [
-    "einsatzleiter",
-    "teamleiter",
-    "lnb",
-    "verwaltung",
-    "lohn",
-    "material",
-    "fuhrpark",
-    "kraftstoff",
-    "unterkunft",
-    "fahrgemeinschaft",
-    "statistiker",
-    "projektmanager",
-    "chefin",
-    "master"
-   ],
-   "tueren": [
-    {
-     "weg": "N'importe quel écran du menu > la ligne sous la barre du haut",
-     "sicht": "*",
-     "wirt": "src/legacy/App.jsx",
-     "anker": [
-      "schale-schirm-titel"
-     ]
-    }
-   ],
-   "anker": [
-    "nav.faden",
-    "nav.faden-zurueck"
-   ],
-   "ankerGabarit": [
-    {
-     "praefix": "nav.faden-",
-     "beispiel": "nav.faden-schirm",
-     "was": "un morceau du fil qui se clique : gruppe, schirm ou woche ; le dernier morceau n'en porte pas, il est aria-current"
-    }
-   ],
-   "rezepte": [
+    },
     {
      "id": "faden-r1",
      "titel": "Le fil dit où l'on est, avec les mots du menu",
@@ -4074,7 +4036,6 @@
  "gemeinsameWirtAnker": [
   "phasec.voile",
   "phasec.panel",
-  "schale-schirm-titel",
   "erfahrung.wirt"
  ]
 }
