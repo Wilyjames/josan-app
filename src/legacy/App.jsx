@@ -179,6 +179,8 @@ import { personDerZelle, leereZelle, leereZeile, zeileSichtbarAmTag, darfEingepl
 import GlobalSearch from "../components/GlobalSearch.jsx";
 import DateiVorschau from "../components/DateiVorschau.jsx";
 import StabilesFeld from "../components/StabilesFeld.jsx";
+// Clause 395 (07.10.2026) : le garde qui ferme une session restée sans geste.
+import SitzungsWache from "../components/SitzungsWache.jsx";
 import DatumFeld from "../components/DatumFeld.jsx";
 import RichtigstellungMarke from "../components/RichtigstellungMarke.jsx";
 import DurchfuehrungBoard from "../modules/durchfuehrung/components/DurchfuehrungBoard.jsx";
@@ -3694,6 +3696,16 @@ function WarteschlangeFuss({onHome,toast}){
     onHome&&onHome();
   };
   return(<>
+    {/* CLAUSE 395 (07.10.2026) — « lorsque quelqu'un ouvre une session et est
+        inactif pendant 25 min, la session se déconnecte automatiquement ».
+        La sortie automatique ne passe PAS par la question d'`abmelden` :
+        personne n'est devant l'écran pour y répondre, et ce qui attend d'être
+        envoyé reste de toute façon sur l'appareil et appartient au compte —
+        c'est ce que cette même question dit quand on part à la main.
+        Ce pied vit dans le tiroir du bureau, qui est TOUJOURS rendu (la classe
+        « open » ne fait que l'ouvrir) : le garde ne se démonte donc jamais, et
+        son compteur ne se remet pas à zéro quand on referme le menu. */}
+    <SitzungsWache onAbmelden={()=>{onHome&&onHome();}} />
     {offen>0&&<div className="fuss-warte no-print" role="status">
       <b>{offen}</b> {offen===1?tt("Änderung wartet"):tt("Änderungen warten")}
       {zurueck>0&&<span className="fuss-warte-halt"> · <b>{zurueck}</b> {tt("verweigert — wartet auf dein OK")}</span>}
@@ -18218,6 +18230,14 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
       ts:new Date().toISOString(),rd:false,rm:false}]);
   },[!!bd]);
   return(<div className="maapp">
+    {/* CLAUSE 395 — ET LE MITARBEITER D'ABORD. Le garde posé dans le pied du
+        tiroir ne couvre que les profils de bureau : cet écran-ci n'a pas ce
+        tiroir, et sa session ne se serait donc JAMAIS fermée. C'est pourtant
+        le cas que la clause vise en premier — un téléphone posé sur un tableau
+        de bord reste ouvert plus souvent qu'un écran de bureau. Même porte que
+        son bouton « Abmelden », et la bande respecte la zone sûre du
+        téléphone : elle ne recouvre pas sa barre d'onglets. */}
+    <SitzungsWache onAbmelden={()=>{onHome&&onHome();}} />
     {bd&&<div className="bday-banner">🎂 {tt("Alles Gute zum Geburtstag")}, {(me?.name||"").split(" ")[0]}! 🎉</div>}
     <header className="mahead">
       <div className="mahead-l"><LogoChip h={24}/>
