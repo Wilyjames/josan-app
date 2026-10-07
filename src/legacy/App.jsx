@@ -14444,7 +14444,12 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
     </div>}
     {seg==="woche"&&engpass.length>0&&<section className="mat-engpass"><div className="mat-engpass-h"><span className="mat-engpass-ic">!</span><div>
       <b>{tt("Materialprüfung vor Einsatz erforderlich")}</b><small>{tt("Der aktuelle Lagerbestand reicht für die folgenden Planungen nicht vollständig aus.")}</small></div></div>
-      <div className="mat-engpass-grid">{engpass.map((e,i)=><article key={i} className="mat-engpass-card"><b>{e.name}</b><span>🚧 {e.baustelle} · {tt("geplant")} {e.benoetigt} · {e.imBestand?`${tt("verfügbar")} ${e.imLager} · ${tt("fehlt")} ${e.fehlt}`:tt("nicht im Lagerbestand angelegt")}</span></article>)}</div></section>}
+      {/* 08.10.2026 · Wortlaut 457 : « Rien dans l app ne doit etre long a caise des donnés ». Une ligne par
+          matériel (le nom, ce qui manque), le détail au dépli ; la liste défile dans sa borne
+          (bloc WORTLAUT 442 et 443 de styles.js), l en-tête reste au-dessus. */}
+      <div className="mat-engpass-grid" data-anker="mat.engpass.liste">{engpass.map((e,i)=><details key={i} className="mat-engpass-card" data-anker="mat.engpass.position">
+        <summary className="mat-engpass-zeile"><b>{e.name}</b><span className="mat-engpass-kurz">{e.imBestand?`${tt("fehlt")} ${e.fehlt}`:tt("nicht im Lagerbestand angelegt")}</span></summary>
+        <span>🚧 {e.baustelle} · {tt("geplant")} {e.benoetigt} · {e.imBestand?`${tt("verfügbar")} ${e.imLager} · ${tt("fehlt")} ${e.fehlt}`:tt("nicht im Lagerbestand angelegt")}</span></details>)}</div></section>}
     {seg==="woche"&&(week?<>
     {planBloecke.map(({b,bi},anzeigeIndex)=>{const title=b.titles.find(Boolean)||("Baustelle "+(anzeigeIndex+1));
       return(<Sec key={bi} anker="mat.baustelle" n={String(anzeigeIndex+1).padStart(2,"0")} t={title.toUpperCase()}

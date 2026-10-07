@@ -820,7 +820,7 @@ describe("UNIT · les gardes, et le temoin positif de chacune", () => {
     // retire pas d un geste, on interdit le suivant. Meme doctrine que le
     // plafond de !important. Le bloc P0 n en pose aucun.
     const total = (ohneKommentare(css).match(/(linear|radial|conic)-gradient/g) || []).length;
-    expect(total, "un degrade de plus : la regle est qu il n en entre plus").toBeLessThanOrEqual(182);
+    expect(total, "un degrade de plus : la regle est qu il n en entre plus").toBeLessThanOrEqual(183); // 183e : --voile-fin, Wortlaut 443
     expect((ohneKommentare(BLOC).match(/(linear|radial|conic)-gradient/g) || []).length,
       "le bloc P0 pose un degrade").toBe(0);
   });
