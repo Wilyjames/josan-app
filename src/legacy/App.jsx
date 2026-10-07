@@ -105,6 +105,16 @@ import Bestaetigen from "../components/Bestaetigen.jsx";
 import FrageHost from "../components/FrageHost.jsx";
 import { frage } from "../lib/frage.js";
 import OfflineLeiste from "../components/OfflineLeiste.jsx";
+// 07.10.2026 · CLAUSE 395 — le garde de la session : vingt-cinq minutes sans
+// un geste, un avertissement la derniere minute, puis la sortie.
+//
+// IMPORTE UNE SEULE FOIS, et il l a ete DEUX fois : deux fenetres ont pose le
+// meme garde le meme jour, chacune pour son ecran (le tiroir du bureau, et la
+// coque du Mitarbeiter qui n a pas ce tiroir). Les deux montages sont justes
+// et restent ; le second import, lui, redeclarait le meme nom, et un module
+// qui redeclare un nom NE SE PARSE PAS. App.jsx etait casse sur v2-socle, le
+// lint le disait en un mot et aucun banc ne le lisait.
+import SitzungsWache from "../components/SitzungsWache.jsx";
 import { expiredCerts, arbzgMap, kandidatenBefund } from "../lib/planungsAssistent.js";
 import { qualisVon, qualisMit, qualisOhne, qualisMitDatei, qualisAusLesung, QUALIS_UNGELESEN_TEXT } from "../lib/qualisStand.js";
 import { frischGelesen, kontoAktuell } from "../lib/storage.js";
@@ -3687,6 +3697,16 @@ function WarteschlangeFuss({onHome,toast}){
     onHome&&onHome();
   };
   return(<>
+    {/* CLAUSE 395 (07.10.2026) — « lorsque quelqu'un ouvre une session et est
+        inactif pendant 25 min, la session se déconnecte automatiquement ».
+        La sortie automatique ne passe PAS par la question d'`abmelden` :
+        personne n'est devant l'écran pour y répondre, et ce qui attend d'être
+        envoyé reste de toute façon sur l'appareil et appartient au compte —
+        c'est ce que cette même question dit quand on part à la main.
+        Ce pied vit dans le tiroir du bureau, qui est TOUJOURS rendu (la classe
+        « open » ne fait que l'ouvrir) : le garde ne se démonte donc jamais, et
+        son compteur ne se remet pas à zéro quand on referme le menu. */}
+    <SitzungsWache onAbmelden={()=>{onHome&&onHome();}} />
     {offen>0&&<div className="fuss-warte no-print" role="status">
       <b>{offen}</b> {offen===1?tt("Änderung wartet"):tt("Änderungen warten")}
       {zurueck>0&&<span className="fuss-warte-halt"> · <b>{zurueck}</b> {tt("verweigert — wartet auf dein OK")}</span>}
@@ -4188,6 +4208,17 @@ function Dispo(props){
   // liste NON LUE en zéro mesuré. On lit donc le succès de la requête.
   const anfragenMenue=ltMenueQ.isSuccess&&ltMenueQ.data?ltMenueQ.data.anfragen:undefined;
   const startVonMenue=(n)=>{const m=maByName(data.stammdaten,n);return (m&&m.start)||"";};
+  // 07.10.2026 · SMART v2, lot J — LA VORSCHAU DU LOHN, DÉCLARÉE AVANT D'ÊTRE
+  // LUE. Elle était déclarée cent lignes PLUS BAS que le `useMemo` qui la lit :
+  // au premier rendu, « Cannot access 'lohnVorschau' before initialization », et
+  // l'écran entier de l'Administrator ne se chargeait plus (vu au navigateur le
+  // 07.10 à 11 h 50, sur origin/v2-socle). Une `const` se déclare avant sa
+  // première lecture, et c'est la deuxième fois en une nuit : la coque est
+  // longue, et l'ordre des lignes y est une règle, pas un détail.
+  // L'écran du Lohn remonte { monatNichtAbschliessbar } quand il a lu sa
+  // Prüfung ; tant qu'il n'a pas été ouvert, la clé reste absente et la règle
+  // dit « nicht gelesen ». La coque ne recalcule pas la Prüfung.
+  const[lohnVorschau,setLohnVorschau]=useState(null);
   const menueWelt=useMemo(()=>weltFuerKoordination({
     jetzt:new Date().toISOString(),
     // La semaine ouverte porte ses Schichten en défaut (S-075). Sans semaine,
@@ -4321,11 +4352,8 @@ function Dispo(props){
   // 07.10.2026 · SMART v2, lot F (concept V2 §8) — le dossier de décision ouvert
   // depuis « Warum ? » : l'identifiant de la tâche de la file, ou null.
   const[smartDossier,setSmartDossier]=useState(null);
-  // 07.10.2026 · SMART v2, lot J (fenêtre Reprise, lohn-vorschau-file) — la
-  // Vorschau du Lohn : l'écran du Lohn remonte { monatNichtAbschliessbar } quand
-  // il a lu sa Prüfung ; tant qu'il n'a pas été ouvert, la clé reste absente et
-  // la règle dit « nicht gelesen ». La coque ne recalcule pas la Prüfung.
-  const[lohnVorschau,setLohnVorschau]=useState(null);
+  // (La Vorschau du Lohn est déclarée plus haut, avant le `useMemo` du menu
+  //  qui la lit : voir la note du 07.10 au-dessus de `menueWelt`.)
   // 07.10.2026 · SMART v2, lot D3 — la cloche du profil, passée sans filtre à
   // l'assistant : c'est lui qui reconnaît une réponse de relais (istRelaisAntwort).
   const smartMeldungen=useSmartMeldungen({art:"dispo",drole});
@@ -18171,6 +18199,14 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
       ts:new Date().toISOString(),rd:false,rm:false}]);
   },[!!bd]);
   return(<div className="maapp">
+    {/* CLAUSE 395 — ET LE MITARBEITER D'ABORD. Le garde posé dans le pied du
+        tiroir ne couvre que les profils de bureau : cet écran-ci n'a pas ce
+        tiroir, et sa session ne se serait donc JAMAIS fermée. C'est pourtant
+        le cas que la clause vise en premier — un téléphone posé sur un tableau
+        de bord reste ouvert plus souvent qu'un écran de bureau. Même porte que
+        son bouton « Abmelden », et la bande respecte la zone sûre du
+        téléphone : elle ne recouvre pas sa barre d'onglets. */}
+    <SitzungsWache onAbmelden={()=>{onHome&&onHome();}} />
     {bd&&<div className="bday-banner">🎂 {tt("Alles Gute zum Geburtstag")}, {(me?.name||"").split(" ")[0]}! 🎉</div>}
     <header className="mahead">
       <div className="mahead-l"><LogoChip h={24}/>

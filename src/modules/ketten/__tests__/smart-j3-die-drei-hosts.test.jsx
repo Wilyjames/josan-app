@@ -26,9 +26,7 @@ import { KETTE_AUFNAHME, aufnahmeLage } from "../../../lib/ketten/aufnahme.js";
 import { KETTE_AUDIT_PROBE } from "../../../lib/ketten/auditProbe.js";
 import { maPlanbar } from "../../verwaltung/logic.js";
 import AufgabenKetteBlock, { KettenLage } from "../components/AufgabenKetteBlock.jsx";
-// 07.10.2026 : la table des mots vit hors du composant
-// (`react-refresh/only-export-components`), et le banc la lit la ou elle est.
-import { AUFGABEN_KETTE_TEXT } from "../ketteTexte.js";
+import { AUFGABEN_KETTE_TEXT } from "../aufgabenKetteText.js";
 
 const ergebnis = (status) => ({
   zeilen: [{ art: "personal", status, text: "Personal" }, { art: "material", status: "gedeckt", text: "Material" }],
@@ -94,19 +92,19 @@ describe("Hôtes des chaînes · RENDU", () => {
     //  chaîne et qu une recette ne peut pas viser. Le banc du rendu hors
     //  ligne l a vu DEUX FOIS, au rendu ordinaire et sur le chemin du refus.
     //
-    //  Un bloc muet aurait laissé croire qu il n y a pas de chaîne ici ; un
-    //  bloc avec « undefined » aurait laissé croire qu elle s appelle ainsi.
+    //  Un code INCONNU est la même faute qu un code absent : le catalogue ne
+    //  le connaît pas, donc ni titre, ni libellé, ni étapes. Dans les deux cas
+    //  le bloc ne se peint PAS à moitié.
     // ============================================================
     for (const code of [undefined, null, "", "kette_erfunden"]) {
       const h = rendre({ code, kontext: {} });
-      expect(h, String(code)).toContain('data-anker="kette.ohne-code"');
-      expect(h, "le refus porte son motif").toContain('data-anker="kette.ohne-code-grund"');
-      expect(h, "aucun mot de machine à l écran").not.toContain("undefined");
-      expect(h, "ni bouton qui n ouvrirait rien").not.toContain("<button");
+      expect(h, String(code) + " : rien ne se peint").toBe("");
     }
-    // TÉMOIN — une chaîne CONNUE ne tombe pas dans le refus.
-    expect(rendre({ code: KETTE_AUFNAHME, kontext: {} }))
-      .not.toContain('data-anker="kette.ohne-code"');
+    // TÉMOIN — une chaîne CONNUE, elle, se peint, avec son bouton nommé.
+    const connu = rendre({ code: KETTE_AUFNAHME, kontext: {} });
+    expect(connu, "sinon ce cas prouverait seulement qu on jette tout").not.toBe("");
+    expect(connu).toContain("<button");
+    expect(connu, "aucun mot de machine à l écran").not.toContain("undefined");
   });
 
   it("fermé : un bouton nommé, ni lecture ni étapes", () => {

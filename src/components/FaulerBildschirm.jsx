@@ -66,8 +66,9 @@ export function planeNachholen(fehler, {
 } = {}) {
   if (!istVeralteterChunk(fehler) || !fenster) return null;
   const nochmal = () => versucheNeuLaden(fehler);
-  // Pas de valeur de depart : les deux chemins ci-dessous ecrivent, et en
-  // poser une laisserait croire a un troisieme cas qui n existe pas.
+  // 07.10.2026 : declaree SANS valeur. Les deux branches ci-dessous
+  // l ecrivent, et une valeur initiale qu aucune lecture ne voit est une
+  // ligne morte que le lint nomme a juste titre.
   let besetzt;
   try { besetzt = !!saisieLaeuftIrgendwo(); } catch { besetzt = false; }
   if (besetzt) return nachDerEingabe(() => saisieLaeuftIrgendwo(), nochmal);

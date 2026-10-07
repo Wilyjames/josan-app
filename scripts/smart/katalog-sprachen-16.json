@@ -1,0 +1,5 @@
+{
+  "Du wirst gleich abgemeldet, weil nichts mehr passiert ist.": { "fr": "Tu vas être déconnecté, parce que plus rien ne s'est passé.", "en": "You are about to be signed out, because nothing has happened.", "tr": "Hiçbir şey olmadığı için birazdan oturumun kapatılacak.", "pl": "Zaraz zostaniesz wylogowany, bo nic się już nie działo.", "ro": "Vei fi deconectat în curând, pentru că nu s-a mai întâmplat nimic." },
+  "Sekunden": { "fr": "secondes", "en": "seconds", "tr": "saniye", "pl": "sekund", "ro": "secunde" },
+  "Angemeldet bleiben": { "fr": "Rester connecté", "en": "Stay signed in", "tr": "Oturumu açık tut", "pl": "Pozostań zalogowany", "ro": "Rămâi conectat" }
+}

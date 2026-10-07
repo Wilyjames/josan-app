@@ -33,10 +33,9 @@
 // ============================================================
 import { tt } from "../i18n.js";
 import SignaturPad from "./SignaturPad.jsx";
-// 07.10.2026 : le calcul de la case vit hors de la vue
-// (`react-refresh/only-export-components`), et il est pur.
-import { feldInProzent } from "../lib/dokument/vorlageFeld.js";
-
+// 07.10.2026 : la case vit dans son propre fichier — un fichier de composant
+// qui exporte aussi une fonction perd le rechargement a chaud.
+import { feldInProzent } from "./vorlageFeld.js";
 
 export default function VorlageUnterschrift({
   seite = null, feld = null, label = "", bild = null, onChange, padHoehe = 180,

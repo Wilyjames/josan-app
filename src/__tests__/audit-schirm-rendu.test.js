@@ -481,40 +481,43 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // meuble qui ne mène nulle part. Elle peint dès qu'on lui passe `nav` ;
       // son banc de livraison la mesure ainsi (p3.coque, section 8).
       "schale/Mobbar",
-      // ============================================================
-      //  07.10.2026 · SMART v2 — QUATRE ÉCRANS DE LA COUCHE JOSAN.
-      //
-      //  Chacun rend `null` tant que sa SEULE prop obligatoire n'est pas là :
-      //  `beifahrer` pour la bande, `onOeffnen` pour le bouton, `lage` pour
-      //  l'écran d'arrivée, `herkunft` pour la provenance d'un nombre. Ce
-      //  banc-ci les monte sans aucune prop : leur vide est donc juste, et il
-      //  ne dit rien sur les poisons.
-      //
-      //  ET CE VIDE EST DÉSORMAIS CONTREDIT AILLEURS, ce qui est la seule
-      //  chose qui rende cette excuse honnête. Quand ils sont tombés dans
-      //  cette liste, AUCUN banc ne les montait avec leur prop : on aurait
-      //  écrit une raison sans contrepartie. Ils ont maintenant la leur,
-      //  modules/smart/__tests__/smart-band-knopf-lage-gerendert, qui les rend
-      //  nourris et mesure que la bande dit une file non lue au lieu de se
-      //  taire, que le bouton ne se peint pas sans porte, et qu'une dimension
-      //  muette ne se confond pas avec une dimension à zéro.
-      //
-      //  POUR LE BOUTON, le vide est même la RÈGLE et pas un accident : un
-      //  geste qui ne mène nulle part ne se peint pas, plutôt que d'offrir un
-      //  clic sans destination.
-      // ============================================================
-      "smart/Herkunft",
-      "smart/JosanBand",
-      "smart/JosanKnopf",
-      "smart/Lage",
       // 01.10.2026 · Wortlaut 322 : le veilleur de l'Unterkunft. Il tourne en
       // arrière-plan, inscrit des candidats et sonne ; il ne peint rien, comme
       // les trois autres veilleurs de cette liste.
       "unterkunft/UnterkunftWaechter",
+      // 07.10.2026 · SMART v2 — cinq hôtes qui ne peignent que ce qu'on leur
+      // donne, et dont le silence est la règle écrite dans le composant :
+      // `ketten/AufgabenKetteBlock` sans code de chaîne connu (un bouton qui ne
+      // nomme pas sa chaîne en ouvrirait une que personne n'a choisie) ;
+      // `smart/Herkunft` sans provenance (pas de « Warum ? » qui ouvre du
+      // vide, lib/smart/herkunft.js) ; `smart/JosanBand` sans bande lue, ou
+      // quand le Kompass est déjà sur l'écran, ou quand rien ne presse (« le
+      // silence quand il n'a rien à dire », lib/smart/beifahrer.js) ;
+      // `smart/JosanKnopf` sans geste d'ouverture (un bouton qui ne mène
+      // nulle part) ; `smart/Lage` sans Lage calculée. Chacun peint dès qu'on
+      // lui passe sa donnée ; leurs bancs de livraison le mesurent
+      // (lib/smart/__tests__, modules/ketten/__tests__).
+      //
+      // 07.10.2026, plus tard — ET LE VIDE DES QUATRE ÉCRANS SMART EST
+      // DÉSORMAIS CONTREDIT PAR UN RENDU, ce qui est la seule chose qui rende
+      // cette excuse honnête. Quand ils sont tombés dans cette liste, AUCUN
+      // banc ne les MONTAIT avec leur prop : on écrivait une raison sans
+      // contrepartie, et un écran qui se serait éteint pour de bon aurait eu
+      // la même tête. Ils ont maintenant la leur,
+      // modules/smart/__tests__/smart-band-knopf-lage-gerendert, qui les rend
+      // nourris et mesure que la bande DIT une file non lue au lieu de se
+      // taire, que le bouton ne se peint pas sans porte, qu une dimension
+      // muette ne se confond pas avec une dimension à zéro, et qu aucune
+      // phrase ne porte de chiffre.
+      "ketten/AufgabenKetteBlock",
+      "smart/Herkunft",
+      "smart/JosanBand",
+      "smart/JosanKnopf",
+      "smart/Lage",
     ];
     const vides = RAPPORT.filter((r) => r.art === "ok" && r.laenge === 0).map((r) => r.nom).sort();
     expect(vides,
-      "un écran s'est éteint, ou l'un de ces vingt-quatre s'est rallumé").toEqual([...VIDE_PAR_DESSEIN].sort());
+      "un écran s'est éteint, ou l'un de ces vingt-cinq s'est rallumé").toEqual([...VIDE_PAR_DESSEIN].sort());
   });
 
   it("⑩ la toile n'est pas blanche : soixante-seize écrans peints, huit cent mille caractères", () => {

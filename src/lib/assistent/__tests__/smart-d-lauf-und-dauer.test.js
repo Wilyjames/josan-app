@@ -186,7 +186,6 @@ describe("UNITÉ · ③ « Mach das rückgängig » ne renvoie jamais un message
 });
 
 describe("UNITÉ · ④ les ordres permanents reviennent, et attendent leur oui", () => {
-
   it("le rythme ne se devine pas : une heure fausse n'est pas un rythme", () => {
     expect(uhrzeitLesen("15")).toBe("15:00");
     expect(uhrzeitLesen("15:30")).toBe("15:30");

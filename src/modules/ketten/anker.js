@@ -78,17 +78,6 @@ export const KETTEN_KANDIDAT_ANKER = "kette.kandidat-";
 /** Les quatre suffixes d'un bloc de chaîne, après `kette.<code>`. */
 export const KETTEN_BLOCK_TEILE = Object.freeze(["block", "oeffnen", "lage", "lage-stumm"]);
 
-/** Les deux ancres FIXES du bloc : celles du refus. Elles ne portent pas de
- *  code, justement parce qu il n y en a pas — `kette.undefined.block` ne
- *  désignait aucune chaîne et aucune recette ne pouvait le viser. Elles sont
- *  à part de `KETTEN_ANKER`, qui est le registre de l écran « Ersatz
- *  vorbereiten » et dont le banc exige que chacune soit peinte PAR CET
- *  ÉCRAN-LÀ. */
-export const KETTEN_BLOCK_ANKER = Object.freeze([
-  "kette.ohne-code",       // le bloc refusé, à la place du bloc
-  "kette.ohne-code-grund", // et le motif, en toutes lettres
-]);
-
 /** L'ancre d'un bloc de chaîne, pour un code et un suffixe donnés. Écrite
  *  aussi en clair dans le composant, pour la même raison que
  *  `KETTEN_SCHRITT_ANKER` : le juge du registre lit les sources et n'interpole
@@ -99,8 +88,6 @@ export const kettenBlockAnker = (code, teil) => `kette.${String(code || "")}.${S
  *  INCONNU rend faux : une ancre neuve posée dans ce composant doit entrer
  *  dans `KETTEN_BLOCK_TEILE`, sinon elle n'est déclarée nulle part. */
 export function istKettenBlockAnker(nom) {
-  const n = String(nom || "");
-  if (KETTEN_BLOCK_ANKER.includes(n)) return true;
-  const m = /^kette\.([a-z0-9_]+)\.([a-z-]+)$/.exec(n);
+  const m = /^kette\.([a-z0-9_]+)\.([a-z-]+)$/.exec(String(nom || ""));
   return !!m && KETTEN_BLOCK_TEILE.includes(m[2]);
 }
