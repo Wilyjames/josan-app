@@ -7751,3 +7751,13 @@ Réponses de Wilfrid du 07.10.2026 aux quatre questions posées sur la clause 37
    vers 04h20. La règle « prod à Wilfrid » est levée pour ces migrations-ci,
    par cet ordre ; chaque migration se joue sur le staging d'abord, se juge par
    le schéma et non par le registre, et s'écrit au registre des migrations.]
+
+Quatre réponses de Wilfrid, données le 07.10.2026 dans la fenêtre « Reprise déploiement » (boîte de question, choix mot pour mot, relayées à la fenêtre qui tient le registre) : langue du mode client « Allemand d'office » ; zone « Unterschrift Kontrolleur » de la Baustellenkontrolle « Laisser ouvert à tous » ; oui collectif des Ketten (§16) « Un oui par étape » ; Zuordnung des fonctions dans les Stammdaten « je ne sais pas ».
+
+[→ (393) LE MODE CLIENT PASSE EN ALLEMAND DÈS QU'IL S'OUVRE ET REVIENT À LA
+   LANGUE DE LA SAKRA À LA SORTIE ; LA ZONE « UNTERSCHRIFT KONTROLLEUR » RESTE
+   OUVERTE À TOUS ; LES KETTEN GARDENT UN OUI PAR ÉTAPE (SAMMEL_JA_ERLAUBT
+   RESTE FAUX) ; LA ZUORDNUNG DES FONCTIONS DANS LES STAMMDATEN SE VÉRIFIE PAR
+   LA MESURE, APP NORMALE CONTRE DÉMO. Reçu le 07.10.2026 vers 05h. Exécution :
+   fenêtre Reprise, branche smart-ketten-hosts, KundenModus.jsx en commit
+   séparé pour la langue.]

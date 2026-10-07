@@ -211,6 +211,7 @@ import { lageMitarbeiter } from "../lib/smart/lageMitarbeiter.js";
 import { auftraegeLesen as smartAuftraegeLesen, auftragSetzen as smartAuftragSetzen, STAND as SMART_AUFTRAG_STAND } from "../lib/assistent/auftraege.js";
 import { aufschuebeLesen as smartAufschuebeLesen, spaeter as smartSpaeter } from "../lib/smart/aufschub.js";
 import { wacheNeu, wacheMerken } from "../lib/assistent/veille.js";
+import { useWoerterbuch } from "../modules/smart/hooks.js";
 import { berufFuer as assistentBeruf } from "../lib/assistent/lesart.js";
 import { materialNichtErhaltenQuelle } from "../modules/material/nichterhalten.js";
 import { faul } from "../components/FaulerBildschirm.jsx";
@@ -4307,6 +4308,10 @@ function Dispo(props){
   // 07.10.2026 · SMART v2, lot C — une phrase du catalogue devient la question de
   // l'assistant : un jeton de temps force le remontage avec son texte de départ.
   const[assistentStart,setAssistentStart]=useState({text:"",t:0});
+  // 07.10.2026 · SMART v2, lot H (clause 384 réponse 9, clause 392) — le Wörterbuch
+  // de la maison : magasin « state:woerterbuch », porte SQL posée par la
+  // migration 20261007050000 (seul l'Administrator écrit, tous lisent).
+  const smartWb=useWoerterbuch();
   const smartAufschuebe=useMemo(()=>smartAufschuebeLesen(smartSpeicher()),[smartAufschubTick]);
   const go=(v,ziel)=>{if(rechtNochDa()&&allow.includes(v)){setView(v);
     if(ziel&&ziel.anker)zumAnker(ziel.anker);
@@ -5218,11 +5223,14 @@ function Dispo(props){
             qu'on peut lui demander ») — LE CATALOGUE « Was kann ich dich fragen ? »
             de la fenêtre « Tâches manquantes », sous l'assistant : chaque phrase
             cliquée devient la question. Et pour l'Administrator (clause 384,
-            réponse 9) le WÖRTERBUCH de la maison : son magasin (une clé d'état
-            et sa porte SQL) attend la décision de Wilfrid ; d'ici là l'écran dit
-            « nicht gelesen » et n'invente aucune liste. */}
+            réponse 9) le WÖRTERBUCH de la maison : magasin « state:woerterbuch »,
+            porte SQL posée par la migration 20261007050000 (clause 392), seul
+            l'Administrator accepte ou refuse, tous lisent. */}
         {view==="assistent"&&<div data-anker="katalog.tor"><KatalogSchirm profil={drole} onFrage={(satz)=>{setAssistentStart({text:String(satz||""),t:Date.now()});if(typeof window!=="undefined"&&window.scrollTo)window.scrollTo({top:0,behavior:"instant"});}}/></div>}
-        {view==="assistent"&&istAdmin(drole)&&<div data-anker="woerterbuch.tor"><WoerterbuchSchirm liste={null} nurLesen={true}/></div>}
+        {view==="assistent"&&istAdmin(drole)&&<div data-anker="woerterbuch.tor"><WoerterbuchSchirm liste={smartWb.liste}
+          nurLesen={false}
+          onAnnehmen={async(id)=>{const r=await smartWb.annehmen({id,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});if(r&&r.refus)props.toast&&props.toast(tt(r.refus.text||"Nicht angenommen"),"err");}}
+          onAblehnen={async(id,grund)=>{const r=await smartWb.ablehnen({id,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole,grund});if(r&&r.refus)props.toast&&props.toast(tt(r.refus.text||"Nicht abgelehnt"),"err");}}/></div>}
         {view==="abweichungen"&&<div data-anker="abweichungen.tor"><NkRegister drole={drole}
           person={akteurPerson(verlaufAkteur())?{name:akteurPerson(verlaufAkteur())}:null}
           schreibRechte={(data.stammdaten&&data.stammdaten.schreibrechte)||null}
