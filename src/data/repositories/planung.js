@@ -32,6 +32,7 @@ import { packWeek, unpackWeek, emptyBlock, zusatzNormalisieren, markenNormalisie
 // partirait en silence dès qu'une semaine passe par le backend.
 import { nachweisNormalisieren, buchstabeVon } from "../../lib/nachweis.js";
 import { kastenEigentumNormalisieren } from "../../modules/einsatzsteuerung/zusatz.js";
+import { sollNormalisieren } from "../../lib/sollBesetzung.js";
 // W2 (29.09.2026, clause 241 ②) — la fusion à trois voies, PURE et à part :
 // ce fichier-ci tient la porte, `planMerge.js` tient la règle.
 import { planZusammenfuehren, konfliktAnwenden, gleichwertig } from "../../lib/planMerge.js";
@@ -242,6 +243,7 @@ export function weekToRows(week) {
           // voyagent comme l'Eigentum, redondantes sur chaque Schicht.
           ...(clean(b.zeile) ? { zl: clean(b.zeile) } : {}),
           ...(clean(b.spur) ? { sp: clean(b.spur) } : {}),
+          ...(sollNormalisieren(b.soll) ? { sl: sollNormalisieren(b.soll) } : {}),
           p: (b.pers || []).map((p) => {
             const x = (p.perDay || [])[d] || {};
             // U0.1 : le sidecar transporte AUSSI les identifiants (indices 4-5).
@@ -335,6 +337,7 @@ export function rowsToWeek(tag, schichtRows) {
     // Wortlaut 374/375 : restituées seulement si elles ont été enregistrées.
     if (!b.zeile && /^[A-Za-z0-9_-]{4,40}$/.test(clean(x.zl))) b.zeile = clean(x.zl);
     if (!b.spur && ["F", "T", "S", "N"].includes(clean(x.sp))) b.spur = clean(x.sp);
+    if (!b.soll) { const sl = sollNormalisieren(x.sl); if (sl) b.soll = sl; }
     b.titles[x.t] = x.titel || "";
     const zTag = zusatzNormalisieren(x.z);
     b.days[x.t] = { uhrzeit: x.uhrzeit, kunde: x.kunde, anr: x.anr, ln: x.ln, lo: x.lo,

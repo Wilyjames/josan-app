@@ -1122,6 +1122,7 @@ function blockFusionieren(ziel, quelle) {
   // base : déjà posées, elles ne bougent pas ; absentes, l'import les donne.
   if (!clean(ziel.zeile) && clean(quelle && quelle.zeile)) ziel.zeile = quelle.zeile;
   if (!clean(ziel.spur) && clean(quelle && quelle.spur)) ziel.spur = quelle.spur;
+  if (!Array.isArray(ziel.soll) && Array.isArray(quelle && quelle.soll)) ziel.soll = JSON.parse(JSON.stringify(quelle.soll));
   if (!kastenEigentumNormalisieren(ziel.eigentum)) {
     const eig = kastenEigentumNormalisieren(quelle && quelle.eigentum);
     if (eig) ziel.eigentum = eig; else delete ziel.eigentum;

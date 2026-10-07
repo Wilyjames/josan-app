@@ -26,6 +26,7 @@
 // ============================================================
 import { clean, isX, splitUhrzeit } from "./format.js";
 import { tagGeplant, markenVon } from "./tagMarken.js";
+import { sollAbgleich } from "./sollBesetzung.js";
 
 /** Les manques, dans l'ordre où l'œil les cherche dans le Kasten. Les
  *  libellés sont des clés que `tt()` traduit. */
@@ -42,6 +43,8 @@ export const LUECKE = Object.freeze({
   FUNKTION_ZUM_NAMEN: { code: "funktion_zum_namen", text: "Funktion zum Namen" },
   MATERIAL: { code: "material", text: "Material (oder „Kein Material nötig“)" },
   FAHRZEUG: { code: "fahrzeug", text: "Fahrzeug (oder „Ohne Fahrzeug“)" },
+  // Concept §8.1 : une fonction de la Sollbesetzung qui manque ce jour-là.
+  SOLL: { code: "soll", text: "Sollbesetzung" },
 });
 
 const effektiverName = (pd) => clean(pd && pd.abgerechnet) || clean(pd && pd.gemeldet);
@@ -80,6 +83,7 @@ export function schichtLuecken(b, d) {
     if (nm && !fn) out.push({ ...LUECKE.FUNKTION_ZUM_NAMEN, pi, name: nm });
   });
   if (!personen) out.push({ ...LUECKE.PERSONAL });
+  for (const m of sollAbgleich(b, d)) out.push({ ...LUECKE.SOLL, funktion: m.funktion, fehlt: m.fehlt });
 
   const marken = markenVon(D);
   const material = (b.mat || []).some((m) => m && Number(m.tag) === Number(d) && clean(m.name));
@@ -105,5 +109,6 @@ export function wocheLuecken(week) {
 export function lueckeKurz(l, tt = (x) => x) {
   if (l.code === LUECKE.NAME_ZUR_FUNKTION.code) return `${l.funktion} · ${tt("Name fehlt")}`;
   if (l.code === LUECKE.FUNKTION_ZUM_NAMEN.code) return `${l.name} · ${tt("Funktion fehlt")}`;
+  if (l.code === LUECKE.SOLL.code) return `${l.funktion} · ${l.fehlt} × ${tt("laut Sollbesetzung fehlt")}`;
   return tt(l.text);
 }

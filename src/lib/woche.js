@@ -9,6 +9,7 @@ import { psaFor, safeFor } from "./psa.js";
 import { neueSid, sidFuer } from "./schichtId.js";
 import { istAtws, boxenZahl } from "./atws.js";
 import { markenNormalisieren, tagGeplant } from "./tagMarken.js";
+import { sollNormalisieren } from "./sollBesetzung.js";
 // La ligne et la Spur : la règle de lecture vit ici, sans dépendance (schichtSpuren.js importe woche.js).
 const zeileVon=(x)=>{const c=clean(x);return /^[A-Za-z0-9_-]{4,40}$/.test(c)?c:"";};
 const spurVon=(x)=>{const c=clean(x).toUpperCase();return ["F","T","S","N"].includes(c)?c:"";};
@@ -508,7 +509,9 @@ export function packWeek(w){return {tag:w&&w.tag,monday:revDate(w&&w.monday)?.to
     // et `sp` (lib/schichtSpuren.js). Posées seulement quand elles existent :
     // un Kasten sans ligne ni Spur garde exactement le volume qu'il avait.
     ...(zeileVon(b.zeile)?{zl:zeileVon(b.zeile)}:{}),
-    ...(spurVon(b.spur)?{sp:spurVon(b.spur)}:{})}))};}
+    ...(spurVon(b.spur)?{sp:spurVon(b.spur)}:{}),
+    // Concept §8.1 : la Sollbesetzung, clé `sl`, posée seulement si elle existe.
+    ...(sollNormalisieren(b.soll)?{sl:sollNormalisieren(b.soll)}:{})}))};}
 // ============================================================
 //  05.09.2026 · S60 — LA SEMAINE À CINQ CASES TUAIT TOUTE L'APPLICATION.
 //
@@ -607,7 +610,8 @@ export function unpackWeek(x){return {tag:x.tag,monday:x.monday,
     // Wortlaut 374/375 : la ligne et la Spur ne sont RESTITUÉES que si elles
     // ont été enregistrées (invariant d'aller-retour sans perte ni gain).
     ...(zeileVon(b.zl)?{zeile:zeileVon(b.zl)}:{}),
-    ...(spurVon(b.sp)?{spur:spurVon(b.sp)}:{})}))};}
+    ...(spurVon(b.sp)?{spur:spurVon(b.sp)}:{}),
+    ...(sollNormalisieren(b.sl)?{soll:sollNormalisieren(b.sl)}:{})}))};}
 // La forme vide du bloc n'a qu'UNE définition (`leererTag`) : deux copies
 // auraient divergé au premier champ ajouté, et c'est justement l'écart entre
 // la forme promise et la forme relue qui a fait le défaut du 05.09.

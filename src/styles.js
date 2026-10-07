@@ -14372,6 +14372,31 @@ input[type=month].inp{width:calc(15ch + 44px)}
  .k2-detail{position:fixed;left:0;right:0;bottom:0;margin:0;max-width:none;max-height:72vh;overflow:auto;z-index:70;background:${C.paper};border-radius:18px 18px 0 0;box-shadow:0 -12px 40px rgba(12,24,38,.28);padding:10px 8px calc(18px + env(safe-area-inset-bottom));overscroll-behavior:contain}
  .wm-resize{display:none}
 }
+/* Lot F (concept 8.4 et 8.5) : trois densites, et l impression. La grille
+   n etait jamais imprimee (la racine portait no-print) : elle s imprime
+   desormais en paysage, une Baustelle par ligne, sans aucun bouton. Pas de
+   !important (plafond tenu) : la specificite suffit. */
+.wm-dichte{display:inline-flex;gap:6px;flex-wrap:wrap}
+.wm-dichte-uebersicht .wm-crew,.wm-dichte-uebersicht .wm-mat,.wm-dichte-uebersicht .wm-luecken>span,.wm-dichte-normal .wm-mat{display:none}
+.wm-dichte-uebersicht .wm-card{min-height:0}
+.wm-zl-soll{font-size:var(--fs-xs);font-weight:700;color:${C.ink};overflow-wrap:anywhere}
+.soll-zeile{flex-direction:row;align-items:center;justify-content:space-between}
+.soll-fn{overflow-wrap:anywhere}
+.soll-zahl{min-width:2ch;text-align:center;font-variant-numeric:tabular-nums}
+.wm{page:wochenplan}
+@page wochenplan{size:A4 landscape;margin:8mm}
+@media print{
+ .wm .wm-scroll{overflow:visible;max-height:none;border-radius:0}
+ .wm .wm-grid.wm-zeilen{min-width:0;grid-template-columns:92px repeat(7,minmax(0,1fr));gap:3px;font-size:8px}
+ .wm .wm-ecke,.wm .wm-kopf,.wm .wm-zl{position:static;box-shadow:none}
+ .wm .wm-dup,.wm .wm-del,.wm .wm-tag-plus,.wm .wm-zl-plus,.wm .wm-neu,.wm .wm-zl-neu,.wm .wm-tage-leiste,.wm .wm-dichte,.wm .wm-luecken-leiste{display:none}
+ .wm .wm-card{box-shadow:none;min-height:0;break-inside:avoid}
+ .wm .wm-card.wm-unvollstaendig{background:${C.card};border:2px solid black}
+ .wm .wm-luecken{background:${C.card};color:black;border:1.5px solid black}
+ .wm .wm-luecken>span{color:black}
+ .wm .wm-zl-luecken{background:${C.card};color:black;border:1px solid black}
+ .wm .wm-leer{border-color:${C.line}}
+}
 /* ---- fin WOCHENPLAN EN LIGNES ---- */
 
 /* ============================================================

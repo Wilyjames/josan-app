@@ -7,6 +7,7 @@ import { tagGeplant, markeSetzen, markenVon } from "../lib/tagMarken.js";
 import { schichtLuecken, lueckeKurz } from "../lib/schichtVollstaendig.js";
 import { tagDuplizieren, zielBelegt, zielAnsicht, zielTage, DUP_MODUS } from "../lib/tagDuplizieren.js";
 import { zeilenBilden, spurenAnlegen, tagesDeckung, ausDerZeile, SPUREN, SPUR_CODES } from "../lib/schichtSpuren.js";
+import { sollNormalisieren, sollText } from "../lib/sollBesetzung.js";
 import React from "react";
 import { C, css, FONT_STACK } from "../styles.js";
 import { schriftAnwenden, normUi, stufeVerschieben, SCHRIFTEN, SCHRIFT_STUFEN, lokaleAnzeigeSchreiben, lokaleAnzeigeLoeschen, ohneAnzeige, mitLokalerAnzeige, lokalesMenue, lokalesMenueSchreiben } from "../lib/ui-schrift.js";
@@ -5559,7 +5560,7 @@ function wmAva(n){let h=0;const s=String(n||"");for(let i=0;i<s.length;i++)h=(h*
 // que le catalogue STATUS, pour qu'ils ne puissent plus diverger), jamais de la
 // classe de couleur. Le drapeau `kritisch` garde sa couleur et son ⚠ : ce n'est
 // pas un statut, il ne s'affiche donc pas comme tel.
-function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onOpen,onAddDay,onDelSchicht,onTagAktivieren,onDuplizieren,onSpuren}){
+function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onOpen,onAddDay,onDelSchicht,onTagAktivieren,onDuplizieren,onSpuren,onSoll}){
   // Wortlaut 374 : l'état du compteur de l'incomplet (filtre et saut). Posé
   // AVANT le retour anticipé : un hook ne vit jamais derrière une condition.
   const [nurLuecken,setNurLuecken]=useState(false);
@@ -5568,6 +5569,11 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
   // AUJOURD'HUI, et la barre des jours colle sous l'en-tête de l'écran (qui
   // colle lui-même, et dont la hauteur varie : elle est mesurée).
   const rahmenRef=useRef(null);
+  // Concept §8.4 : trois densités d'affichage, retenues sur l'appareil.
+  // « Übersicht » : nom, heure, comptes ; « Normal » : l'équipe sans le
+  // matériel ; « Detail » : tout (l'affichage d'avant, par défaut).
+  const [dichte,setDichteRoh]=useState(()=>{try{const v=localStorage.getItem("josan:wochenplan:dichte");return ["uebersicht","normal","detail"].includes(v)?v:"detail";}catch{return "detail";}});
+  const setDichte=(v)=>{setDichteRoh(v);try{localStorage.setItem("josan:wochenplan:dichte",v);}catch{/* stockage refusé : la densité vaut pour cette visite */}};
   const tagFuer=(w)=>{if(!w||!w.monday)return -1;const h=isoDay(new Date());for(let d=0;d<7;d++){const dt=dayDate(w.monday,d);if(dt&&isoDay(dt)===h)return d;}return -1;};
   const zuTag=(d)=>{try{const sc=rahmenRef.current;if(!sc)return;const k=sc.querySelector(`.wm-kopf[data-tag="${d}"]`);const zl=sc.querySelector(".wm-ecke");
     if(k)sc.scrollTo({left:Math.max(0,k.offsetLeft-(zl?zl.offsetWidth+8:0)),behavior:"instant"});}catch(e){console.warn("[plan] zum Tag",e);}};
@@ -5770,11 +5776,15 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
                 <span className={"wm-conf"+(c.names&&c.confd===c.names?" done":"")}>{c.names&&c.confd===c.names?"✓ ":""}{c.confd}/{c.names}</span>
               </div>
             </div>);
-  return(<div className="wm no-print">
+  return(<div className={"wm wm-dichte-"+dichte}>
     <div className="wm-head"><span className="wm-kw">{tt("KW")} {kw}</span>
       <span className="wm-range">{mon?`${tt(DAYS[0])} ${fmt(mon)} – ${tt(DAYS[6])} ${fmtJahr(sun)}`:""}</span>
       {hasFilter&&<span className="wm-found">{totalMatch} {tt("Treffer")}</span>}
-      {unvollstaendig>0&&<span className="wm-luecken-leiste" data-anker="wochenplan.unvollstaendig">
+      <span className="wm-dichte no-print" role="group" aria-label={tt("Ansicht")} data-anker="wochenplan.dichte">
+        {[["uebersicht","Übersicht"],["normal","Normal"],["detail","Detail"]].map(([k,l])=>(
+          <button key={k} type="button" className={"pa2-chip"+(dichte===k?" pa2-chip-an":"")} aria-pressed={dichte===k} onClick={()=>setDichte(k)}>{tt(l)}</button>))}
+      </span>
+      {unvollstaendig>0&&<span className="wm-luecken-leiste no-print" data-anker="wochenplan.unvollstaendig">
         <button type="button" className={"wm-luecken-zahl"+(nurLuecken?" an":"")} aria-pressed={nurLuecken}
           title={nurLuecken?tt("Alle Schichten zeigen"):tt("Nur unvollständige Schichten zeigen")}
           onClick={()=>{setNurLuecken(v=>!v);setSprung(0);}}>⛔ {unvollstaendig} {unvollstaendig===1?tt("Schicht unvollständig"):tt("Schichten unvollständig")}</button>
@@ -5808,6 +5818,10 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
           {L.deckung.map(x=>x.befund.map((f,i)=>(
             <span key={x.d+"-"+i} className="wm-zl-deckung" title={tt("Rund um die Uhr: Abdeckung der 24 Stunden")}>
               ⚠ {tt(DAYS_S[x.d])} {f.art==="luecke"?tt("Lücke"):tt("Überlappung")} {f.von}–{f.bis}</span>)))}
+          {(()=>{const st=sollText(L.kopf.b.soll);return st?<span className="wm-zl-soll" title={tt("Sollbesetzung")}>{tt("Soll")}: {st}</span>:null;})()}
+          {onSoll&&<button type="button" className="wm-zl-plus" data-anker="wochenplan.soll"
+            title={tt("Sollbesetzung der Baustelle festlegen")}
+            onClick={e=>{e.stopPropagation();onSoll(L.kopf.bi);}}>{tt("Soll")}</button>}
           {onSpuren&&<button type="button" className="wm-zl-plus" data-anker="wochenplan.schichten"
             title={tt("Früh-, Spät-, Nacht- oder Tagschicht hinzufügen")}
             onClick={e=>{e.stopPropagation();onSpuren(L.kopf.bi);}}>＋ {tt("Schicht")}</button>}
@@ -5898,6 +5912,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // Wortlaut 374/375 : la feuille des Spuren d'une Baustelle (Früh, Spät,
   // Nacht, Tag ; « rund um die Uhr » sur deux ou trois Schichten, au choix).
   const [spurBogen,setSpurBogen]=useState(null);   // {bi,wahl:[codes]}
+  // Concept §8.1 : la feuille de la Sollbesetzung d'une Baustelle.
+  const [sollBogen,setSollBogen]=useState(null);   // {bi,zeilen:[{funktion,anzahl}]}
   useEffect(()=>{if(!dupZurueck)return;const t=setTimeout(()=>setDupZurueck(null),Math.max(0,dupZurueck.bis-Date.now()));return()=>clearTimeout(t);},[dupZurueck]);
   const befundKarteHier=useMemo(()=>karteOder(befund,{ist}),[befund,ist]);
   // 03.09.2026 (R08/A6) — LES POSTES OUVERTS A L'INSTANT, PAR CLE
@@ -7082,6 +7098,17 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     logEreignis({domaene:"plan",aktion:"schichten_angelegt",ref:week.tag,nachher:titel,
       details:{woche:week.tag,block:bogen.bi,zeile:ergebnis.zeile,spuren:wunsch,neu:ergebnis.neu}}).catch(()=>{});
     toast(`◷ ${titel}: ${wunsch.map(c=>tt(SPUREN[c].kurz)).join(", ")} — ${tt("ohne Uhrzeit angelegt, bitte Uhrzeit und Team eintragen.")}`,"ok");};
+  const sollOeffnen=(bi)=>{if(nurLesen)return;const b=week.blocks[bi];if(!b)return;
+    setSollBogen({bi,zeilen:(sollNormalisieren(b.soll)||[]).map(x=>({...x}))});};
+  const sollSpeichern=(bogen)=>{if(nurLesen||!bogen)return;
+    const soll=sollNormalisieren(bogen.zeilen);
+    const b0=week.blocks[bogen.bi];if(!b0)return;
+    const zl=clean(b0.zeile);
+    // La Sollbesetzung vaut pour la BAUSTELLE : toutes les Spuren de la ligne.
+    mut(w=>{w.blocks.forEach((b,i)=>{if(!b)return;if(i===bogen.bi||(zl&&clean(b.zeile)===zl)){if(soll)b.soll=soll.map(x=>({...x}));else delete b.soll;}});});
+    logEreignis({domaene:"plan",aktion:"sollbesetzung_gesetzt",ref:week.tag,
+      vorher:sollText(b0.soll)||null,nachher:sollText(soll)||null,details:{woche:week.tag,block:bogen.bi,zeile:zl||null}}).catch(()=>{});
+    setSollBogen(null);toast(soll?`${tt("Sollbesetzung")}: ${sollText(soll)}`:tt("Sollbesetzung entfernt"),"ok");};
   const setMarke=(bi,d,name,wert)=>{if(nurLesen||monatSperrt(d))return;
     mut(w=>{const D=w.blocks[bi]&&w.blocks[bi].days[d];if(D)markeSetzen(D,name,wert?true:null);});};
   const addForDay=(d)=>{if(monatSperrt(d))return;if(nurLesen)return;const idx=week.blocks.length;mut(w=>{const nb=emptyBlock();
@@ -10511,7 +10538,34 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       </div>);
     })()}
     <WochenboardGrid week={week} wi={wi} conf={conf} bestVon={(bi,d,pi)=>best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`)} search={search} filters={filters} maxH={openBi!=null?mosaicH:null} qualis={qualis} arbzg={arbzg} onOpen={openKasten} onAddDay={nurLesen?null:addForDay} onDelSchicht={nurLesen?null:delSchicht} onTagAktivieren={nurLesen?null:(bi,d)=>{toggleDay(bi,d).catch(e=>console.warn("[plan] Tag aktivieren",e));}}
-      onDuplizieren={nurLesen?null:dupOeffnen} onSpuren={nurLesen?null:spurenOeffnen}/>
+      onDuplizieren={nurLesen?null:dupOeffnen} onSpuren={nurLesen?null:spurenOeffnen} onSoll={nurLesen?null:sollOeffnen}/>
+    {sollBogen&&week.blocks[sollBogen.bi]&&(()=>{const bg=sollBogen;const b=week.blocks[bg.bi];
+      const titel=clean((b.titles||[]).find(Boolean))||tt("Baustelle");
+      const setZ=(i,patch)=>setSollBogen(x=>({...x,zeilen:x.zeilen.map((z,j)=>j===i?{...z,...patch}:z)}));
+      const frei=FUNKTIONEN.filter(f=>!bg.zeilen.some(z=>z.funktion===f));
+      return(<div className="modal-bg" data-anker="wochenplan.soll-bogen" onClick={e=>e.target===e.currentTarget&&setSollBogen(null)}>
+        <div className="modal" role="dialog" aria-label={tt("Sollbesetzung")}>
+          <div className="modal-h"><b>{tt("Sollbesetzung")}</b></div>
+          <div className="modal-b dup-bogen">
+            <p className="dup-quelle"><b>{titel}</b></p>
+            <p className="hint">{tt("Die Sollbesetzung gilt für alle Schichten dieser Baustelle. Fehlt an einem Tag eine Funktion, wird die Schicht dunkelrot.")}</p>
+            <div className="dup-tage">
+              {bg.zeilen.map((z,i)=>(
+                <div key={z.funktion} className="dup-tag an soll-zeile">
+                  <span className="soll-fn"><b>{z.funktion}</b></span>
+                  <span className="dup-modus">
+                    <button type="button" className="pa2-chip" aria-label={tt("weniger")} onClick={()=>setZ(i,{anzahl:Math.max(0,(z.anzahl||0)-1)})}>−</button>
+                    <b className="soll-zahl">{z.anzahl||0}</b>
+                    <button type="button" className="pa2-chip" aria-label={tt("mehr")} onClick={()=>setZ(i,{anzahl:Math.min(99,(z.anzahl||0)+1)})}>＋</button>
+                  </span>
+                </div>))}
+            </div>
+            {frei.length>0&&<label className="k2-marke">{tt("Funktion hinzufügen")}
+              <select className="inp" value="" onChange={e=>{const f=e.target.value;if(f)setSollBogen(x=>({...x,zeilen:[...x.zeilen,{funktion:f,anzahl:1}]}));}}>
+                <option value="">—</option>{frei.map(f=><option key={f} value={f}>{f}</option>)}</select></label>}
+            <button type="button" className="btn-prim" data-anker="wochenplan.soll-ok" onClick={()=>sollSpeichern(bg)}>{tt("Speichern")}</button>
+            <button type="button" className="btn-ghost" onClick={()=>setSollBogen(null)}>{tt("Abbrechen")}</button>
+          </div></div></div>);})()}
     {spurBogen&&week.blocks[spurBogen.bi]&&(()=>{const bg=spurBogen;const b=week.blocks[bg.bi];
       const titel=clean((b.titles||[]).find(Boolean))||tt("Baustelle");
       const setWahl=(wahl)=>setSpurBogen(x=>({...x,wahl:[...new Set([...x.da,...wahl])]}));
