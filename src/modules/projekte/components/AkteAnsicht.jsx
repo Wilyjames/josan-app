@@ -153,15 +153,6 @@ export default function AkteAnsicht({
   const [fehler, setFehler] = useState("");
   // 02.10.2026 · SMART v1 §6 : la chaîne de fin de chantier, ouverte ou non.
   const [endeOffen, setEndeOffen] = useState(false);
-  // Clause 385 : les deux chaînes à tâches de l'AKTE s'ouvrent par un geste de
-  // l'AKTE, comme la fin de chantier — leurs ancres (`kette.*`) n'entrent à
-  // l'écran qu'après lui (registre de la phase C, une ancre = un écran).
-  const [neuOffen, setNeuOffen] = useState(false);
-  const [auditKetteOffen, setAuditKetteOffen] = useState(false);
-  // Le volet Verbunden s'ouvre par SON geste, comme la fin de chantier : ses
-  // ancres (`verbunden-*`, celles du composant commun) n'entrent dans l'AKTE
-  // qu'après lui (registre de la phase C, une ancre = un écran).
-  const [verbundenOffen, setVerbundenOffen] = useState(false);
   const weeks = useMemo(() => (data && data.weeks) || [], [data]);
 
   // Le Kasten cliqué, puis LA GRAPPE à laquelle il appartient : un dossier
@@ -777,16 +768,11 @@ export default function AkteAnsicht({
             probe dont elle part (la QM-Übersicht n'a pas d'Akte à viser : la
             chaîne exige son objet). Sans probe tirée, la lecture dit « nicht
             gemessen » ; chaque étape attend SON oui. */}
-        <div className="akt-akt" data-anker="akte.audit-kette">
-          <button type="button" className="akt-mehr" data-anker="akte.audit-kette-oeffnen"
-            aria-expanded={auditKetteOffen} onClick={() => setAuditKetteOffen((x) => !x)}
-            title={tt("Probe, Lücken, Nachweis-Paket und Meldung als Kette vorbereiten — jeder Schritt mit seinem Ja")}
-          >{tt("Audit-Probe als Kette vorbereiten")}</button>
-        </div>
-        {auditKetteOffen && (
-          <AufgabenKetteBlock code={KETTE_AUDIT_PROBE} offen onSchliessen={() => setAuditKetteOffen(false)}
+        <div data-anker="akte.audit-kette">
+          <AufgabenKetteBlock code={KETTE_AUDIT_PROBE}
             kontext={{ akte: nummer || baustelleKey || "", baustelle: clean(kasten && kasten.title) }}
-            lage={auditProbeLage({ probe })} />)}
+            lage={auditProbeLage({ probe })} />
+        </div>
 
         {/* LE PAQUET PRÉPARÉ. Il dit son périmètre, son nombre de pièces et
             SES LACUNES — et il porte la phrase que l'écran ne doit jamais
@@ -825,13 +811,7 @@ export default function AkteAnsicht({
           ============================================================ */}
       <section className="akt-sek" data-anker="akte.verbunden-schirm">
         <h4 className="akt-h4">{tt("Verbunden")}</h4>
-        <div className="akt-akt">
-          <button type="button" className="akt-mehr" data-anker="akte.verbunden-oeffnen"
-            aria-expanded={verbundenOffen} onClick={() => setVerbundenOffen((x) => !x)}
-            title={tt("Alles, was mit dieser Baustelle über die Module verbunden ist")}
-          >{tt("Verbunden anzeigen")}</button>
-        </div>
-        {verbundenOffen && <VerbundenPanel ergebnis={verbunden} />}
+        <VerbundenPanel ergebnis={verbunden} />
       </section>
 
       <section className="akt-sek" data-anker="akte.abschluss-schirm">
@@ -856,17 +836,10 @@ export default function AkteAnsicht({
           ============================================================ */}
       <section className="akt-sek" data-anker="akte.neuer-auftrag-schirm">
         <h4 className="akt-h4">{tt("Neue Baustelle aus dem Auftrag")}</h4>
-        <div className="akt-akt">
-          <button type="button" className="akt-mehr" data-anker="akte.neuer-auftrag-oeffnen"
-            aria-expanded={neuOffen} onClick={() => setNeuOffen((x) => !x)}
-            title={tt("Machbarkeit, Unterkunft und die Schritte bis zur laufenden Baustelle — jeder Schritt mit seinem Ja")}
-          >{tt("Baustelle aus dem Auftrag anlegen")}</button>
-        </div>
-        {neuOffen && (
-          <AufgabenKetteBlock code={KETTE_NEUER_AUFTRAG} offen onSchliessen={() => setNeuOffen(false)}
-            kontext={{ anr: ((kasten && kasten.anrs) || [])[0] || "", baustelle: clean(kasten && kasten.title),
-              projekt: (neuerAuftrag.projekt && neuerAuftrag.projekt.id) || "" }}
-            lage={neuerAuftrag.lage} />)}
+        <AufgabenKetteBlock code={KETTE_NEUER_AUFTRAG}
+          kontext={{ anr: ((kasten && kasten.anrs) || [])[0] || "", baustelle: clean(kasten && kasten.title),
+            projekt: (neuerAuftrag.projekt && neuerAuftrag.projekt.id) || "" }}
+          lage={neuerAuftrag.lage} />
       </section>
 
       {/* LES GESTES. Chacun dit POURQUOI quand il refuse — un bouton muet

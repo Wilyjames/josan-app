@@ -26,6 +26,15 @@ import { konditionenAnwenden } from "../konditionen.js";
 
 const HIER = JSON.parse(readFileSync(new URL("./e2b-octets-hier.json", import.meta.url), "utf8"));
 const sha = (s) => createHash("sha256").update(s, "utf8").digest("hex");
+// 07.10.2026 — LA SEULE RÉÉCRITURE ADMISE DE LA RÉFÉRENCE : le renommage des
+// sigles ordonné par Wilfrid (« BE ( Bahnerder ) doit etre BAE et ATWS -B doit
+// etre ATWS -BED »). Le code (250, 400) ne bouge pas, donc ni les heures ni les
+// euros : seul le libellé imprimé change. La référence d'hier reste intacte ;
+// une sortie qui diffère de son empreinte n'est admise que si ses OCTETS BRUTS
+// d'hier (`.roh.json`), passés par cette règle et par elle seule, donnent
+// exactement ceux d'aujourd'hui.
+const ROH = JSON.parse(readFileSync(new URL("./e2b-octets-hier.roh.json", import.meta.url), "utf8"));
+const nachSigleRegel = (s) => String(s).replace(/\b250 BE\b/g, "250 BAE").replace(/\bATWS B\b(?!ED)/g, "ATWS BED");
 const MONATE = ["2026-09", "2026-10"];
 
 const vergleichen = () => {
@@ -34,7 +43,10 @@ const vergleichen = () => {
     const o = oktette(monat);
     for (const [k, ref] of Object.entries(HIER.monate[monat])) {
       if (o[k] == null) { abweichend.push(`${monat} ${k} fehlt`); continue; }
-      if (sha(o[k]) !== ref.sha256 || o[k].length !== ref.laenge) abweichend.push(`${monat} ${k}`);
+      if (sha(o[k]) === ref.sha256 && o[k].length === ref.laenge) continue;
+      const roh = ROH[monat] && ROH[monat][k];
+      if (roh != null && nachSigleRegel(roh) === o[k]) continue;
+      abweichend.push(`${monat} ${k}`);
     }
   }
   return abweichend;
