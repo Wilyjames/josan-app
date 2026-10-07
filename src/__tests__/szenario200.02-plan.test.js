@@ -108,8 +108,8 @@ describe("② la planification et ses verrous", () => {
   });
 
   it("053 · le décompte par FONCTION suit le catalogue, pas le texte libre", () => {
-    const c = computeWeek(woche([kasten({ leute: [{ name: "A", funktion: "250 BE" }] })]));
-    expect(Object.keys(c.perFn)).toContain("250 BE");
+    const c = computeWeek(woche([kasten({ leute: [{ name: "A", funktion: "250 BAE" }] })]));
+    expect(Object.keys(c.perFn)).toContain("250 BAE");
   });
 
   // ---------- Ce qui traverse plusieurs semaines ----------

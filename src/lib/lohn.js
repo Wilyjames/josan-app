@@ -825,6 +825,18 @@ export function lohnStamm(sd,name){
 // E2b : `datum` (facultatif) est le JOUR que l'appelant chiffre. Absent, le
 // barème reçu est lu tel quel, exactement comme avant ; présent, il passe par
 // `sdZumTag`, la seule porte du barème daté.
+// 07.10.2026 — UN SIGLE PEUT CHANGER, UN CODE NON (BE → BAE, ATWS B → ATWS BED).
+// Le taux explicite se lit par l'écriture officielle, puis la clé brute, puis
+// PAR CODE : un barème encore clé « 250 BE » (pas encore re-clé par normSd)
+// paie toujours la fonction 250. Sans ce dernier pas, renommer un sigle
+// aurait changé une paie sans un mot.
+function explizitFuer(l,fn,nf){
+  if(nf&&l[nf]!=null&&l[nf]!=="")return l[nf];
+  if(l[fn]!=null&&l[fn]!=="")return l[fn];
+  const c=funktionsCode(fn);if(!c)return null;
+  for(const[k,v]of Object.entries(l)){if(k==="std"||k==="zusaetze")continue;
+    if(v!=null&&v!==""&&funktionsCode(k)===c)return v;}
+  return null;}
 export function rateFor(sd,maId,fn,datum){sd=sdZumTag(sd,datum);const l=sd.loehne?.[maId];if(!l)return 0;
   // Cahier §6 + Wortlaut 37 : le taux se compose — GRUNDLOHN INDIVIDUEL du
   // Mitarbeiter + FUNKTIONSZUSATZ du code (Bahnerder +1 €, ATWS +2 €…), les
@@ -833,7 +845,7 @@ export function rateFor(sd,maId,fn,datum){sd=sdZumTag(sd,datum);const l=sd.loehn
   // Le barème est clé par l'écriture officielle (re-clé par normSd) ; on lit
   // la fonction normalisée d'abord, puis la clé brute (pas encore re-clée).
   const nf=normFunktion(fn);
-  const expl=(nf&&l[nf]!=null&&l[nf]!=="")?l[nf]:(l[fn]!=null&&l[fn]!==""?l[fn]:null);
+  const expl=explizitFuer(l,fn,nf);
   if(expl!=null)return Number(expl||0);
   const std=Number(l.std||0);
   // Sans Grundlohn, pas de paie estimée — un Zusatz seul ne paie personne.
@@ -895,7 +907,7 @@ export function satzHerkunft(sd,maId,fn,datum){
   const l=(sd&&sd.loehne&&sd.loehne[maId])||null;
   if(!l)return leer;
   const nf=normFunktion(fn);
-  const expl=(nf&&l[nf]!=null&&l[nf]!=="")?l[nf]:(l[fn]!=null&&l[fn]!==""?l[fn]:null);
+  const expl=explizitFuer(l,fn,nf);
   if(expl!=null){const s=Number(expl||0);
     return{satz:s,art:"fest",grund:s,zusatz:0,zusatzQuelle:null};}
   const grund=Number(l.std||0);

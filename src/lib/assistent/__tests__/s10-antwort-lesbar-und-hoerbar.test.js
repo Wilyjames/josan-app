@@ -121,7 +121,7 @@ describe("S10 · chaîne — qui PEUT travailler, au-delà du plan (Wortlaut 327
     // Vu à l'écran le 01.10 : « niemand frei » alors que cinq personnes l'étaient.
     const e = kann("Wer kann am 02.10.2026 die BE machen?");
     const g = gliedern(formulieren(e, "de"));
-    expect(g.kopf.text).toBe("Am Freitag, 2. Oktober ist niemand mit der Funktion 250 BE frei; 4 Personen sind frei, aber ohne diese Funktion.");
+    expect(g.kopf.text).toBe("Am Freitag, 2. Oktober ist niemand mit der Funktion 250 BAE frei; 4 Personen sind frei, aber ohne diese Funktion.");
     expect(g.bloecke.find((b) => b.id === "ohne_nachweis").zahl).toBe(4);
   });
   it("la tête répond à « qui peut travailler », et les blocs suivent la déclaration", () => {

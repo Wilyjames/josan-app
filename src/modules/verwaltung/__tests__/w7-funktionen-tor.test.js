@@ -194,7 +194,7 @@ describe("④ la trace — avant, après, l'acteur, et le libellé en cinq langu
     await funktionenRepository.funktionenBestaetigen({ maId: MA.id, codes: ["150 SA"] });
     expect((await spuren("funktionen_bestaetigt"))[0].akteur).toContain("Verwalterin");
     await funktionenRepository.funktionenBestaetigen({
-      maId: MA.id, codes: ["150 SA", "250 BE"], von: "P-W7 Chefin" });
+      maId: MA.id, codes: ["150 SA", "250 BAE"], von: "P-W7 Chefin" });
     expect((await spuren("funktionen_bestaetigt"))[0].akteur).toBe("P-W7 Chefin");
   });
 
@@ -246,9 +246,9 @@ describe("⑤ la cloche — celui que ça concerne l'apprend (contrôle 10 : NOT
   });
 
   it("un retrait PARTIEL laisse la cloche, avec ce qui reste", async () => {
-    await funktionenRepository.funktionenBestaetigen({ maId: MA.id, codes: ["150 SA", "250 BE"] });
+    await funktionenRepository.funktionenBestaetigen({ maId: MA.id, codes: ["150 SA", "250 BAE"] });
     await funktionenRepository.funktionenZuruecknehmen({
-      maId: MA.id, codes: ["250 BE"], grund: "nie in dieser Funktion gefahren" });
+      maId: MA.id, codes: ["250 BAE"], grund: "nie in dieser Funktion gefahren" });
     const [g] = await glocken(MA.id);
     expect(g.text).toBe("150 SA");
   });
@@ -266,9 +266,9 @@ describe("⑥ le chemin de retour, et il EXIGE son motif (contrôles 5 et 11)", 
   });
 
   it("`codes: null` reprend TOUT ; une liste ne reprend QUE ces codes-là", async () => {
-    await funktionenRepository.funktionenBestaetigen({ maId: MA.id, codes: ["150 SA", "250 BE", "300 SAS"] });
+    await funktionenRepository.funktionenBestaetigen({ maId: MA.id, codes: ["150 SA", "250 BAE", "300 SAS"] });
     await funktionenRepository.funktionenZuruecknehmen({
-      maId: MA.id, codes: ["250 BE"], grund: "eine Zeile war falsch" });
+      maId: MA.id, codes: ["250 BAE"], grund: "eine Zeile war falsch" });
     expect((await ficheAus(MA.id)).funktionen, "corriger une ligne a effacé les autres")
       .toEqual(["150 SA", "300 SAS"]);
     await funktionenRepository.funktionenZuruecknehmen({ maId: MA.id, grund: "Akte neu aufgesetzt" });
@@ -276,13 +276,13 @@ describe("⑥ le chemin de retour, et il EXIGE son motif (contrôles 5 et 11)", 
   });
 
   it("le motif VOYAGE jusqu'au journal — un retrait sans mot ne se relit pas six mois après", async () => {
-    await funktionenRepository.funktionenBestaetigen({ maId: MA.id, codes: ["150 SA", "250 BE"] });
+    await funktionenRepository.funktionenBestaetigen({ maId: MA.id, codes: ["150 SA", "250 BAE"] });
     await funktionenRepository.funktionenZuruecknehmen({
-      maId: MA.id, codes: ["250 BE"], grund: "Schein abgelaufen" });
+      maId: MA.id, codes: ["250 BAE"], grund: "Schein abgelaufen" });
     const [spur] = await spuren("funktionen_zurueckgenommen");
     expect(spur.grund).toBe("Schein abgelaufen");
-    expect(spur.details.entfernt).toEqual(["250 BE"]);
-    expect(spur.vorher).toBe("150 SA, 250 BE");
+    expect(spur.details.entfernt).toEqual(["250 BAE"]);
+    expect(spur.vorher).toBe("150 SA, 250 BAE");
     expect(spur.nachher).toBe("150 SA");
   });
 

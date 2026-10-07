@@ -84,9 +84,9 @@ const woche = (tag, monday, eintraege) => ({
 // KW 37 — PASSÉE (7–11 septembre). KW 41 — À VENIR (5–9 octobre).
 const VERGANGEN = () => woche("KW37", "2026-09-07", [
   { name: "Süd Carla", funktion: "100 SI", tage: [0, 1, 2] },
-  { name: "Alt Ferdi", funktion: "250 BE", tage: [0] },
+  { name: "Alt Ferdi", funktion: "250 BAE", tage: [0] },
   // Une Zweitfunktion : un homme, deux fonctions dans la MÊME Schicht.
-  { name: "Nord Alma", funktion: "150 SA", zweitfunktion: "250 BE", tage: [3, 4] },
+  { name: "Nord Alma", funktion: "150 SA", zweitfunktion: "250 BAE", tage: [3, 4] },
 ]);
 const KUENFTIG = () => woche("KW41", "2026-10-05", [
   { name: "Süd Carla", funktion: "325 BÜP", tage: [0, 1] },
@@ -148,7 +148,7 @@ describe("② les comptes du plan : le passé constate, l'avenir est un projet",
   it("la Zweitfunktion compte AUTANT que la première (un homme, deux fonctions)", () => {
     const alma = z.get("nord alma");
     expect(alma.get("150 SA").vergangen).toBe(2);
-    expect(alma.get("250 BE").vergangen).toBe(2);
+    expect(alma.get("250 BAE").vergangen).toBe(2);
   });
 
   it("la dernière date passée et la prochaine date à venir sont NOMMÉES", () => {
@@ -282,7 +282,7 @@ describe("⑤ la liste entière — la réponse à la clause 259", () => {
     expect(alma.bestaetigt).toEqual(["150 SA"]);
     expect(vorschlag(alma, "150 SA")).toBe(undefined);
     // mais sa Zweitfunction, elle, n'est PAS confirmée — donc elle se propose
-    expect(vorschlag(alma, "250 BE").quelle).toBe("schicht");
+    expect(vorschlag(alma, "250 BAE").quelle).toBe("schicht");
   });
 
   it("celui dont personne ne sait RIEN le dit tel quel — aucune fonction inventée pour remplir sa ligne", () => {
@@ -359,7 +359,7 @@ describe("⑤ la liste entière — la réponse à la clause 259", () => {
   });
 
   it("le filtre de l'écran ne propose que les fonctions que CETTE maison emploie", () => {
-    expect(liste.funktionen).toEqual(["100 SI", "150 SA", "175 SA W", "250 BE", "325 BÜP"]);
+    expect(liste.funktionen).toEqual(["100 SI", "150 SA", "175 SA W", "250 BAE", "325 BÜP"]);
     // l'ordre est celui des codes, pas celui de l'alphabet
     expect(liste.funktionen).toEqual([...liste.funktionen].sort(vergleicheCodes));
   });
@@ -450,7 +450,7 @@ describe("⑧ les sortis — à part, marqués, et sans fiche inventée", () => 
     expect(ferdi.bestaetigt).toEqual([]);
     expect(ferdi.quelleBestaetigt).toBe(null);
     expect(ferdi.austrittAm).toBe("2026-06-30");
-    expect(vorschlag(ferdi, "250 BE").quelle).toBe("schicht");
+    expect(vorschlag(ferdi, "250 BAE").quelle).toBe("schicht");
   });
 
   it("un sorti REVENU (sa fiche existe de nouveau) ne figure plus deux fois", () => {

@@ -47,7 +47,7 @@ function mkWeek() {
   b.pers = [{ perDay: pd() }, { perDay: pd() }];
   // L'ancienne graphie ENTRE encore par une vieille donnée — elle doit
   // ressortir codée (Wortlaut 35).
-  b.pers[0].perDay[6] = { funktion: "250 BE", gemeldet: "Anna Muster", abgerechnet: "", auto: "" };
+  b.pers[0].perDay[6] = { funktion: "250 BAE", gemeldet: "Anna Muster", abgerechnet: "", auto: "" };
   b.pers[1].perDay[6] = { funktion: "ATWS-BED", gemeldet: "Bernd Klein", abgerechnet: "", auto: "" };
   return { tag: TAG, monday: MONTAG, blocks: [b] };
 }
@@ -65,7 +65,7 @@ describe("17A — du catalogue codé à la paie, porte comprise", () => {
     // ① Le catalogue : la vieille graphie ressort codée.
     setBestaetigungsTor(null);
     const vorher = weekEinsaetze(w);
-    expect(vorher.find((e) => e.name === "Bernd Klein").funktion).toBe("400 ATWS B");
+    expect(vorher.find((e) => e.name === "Bernd Klein").funktion).toBe("400 ATWS BED");
 
     // ② La porte : personne n'a confirmé — RIEN ne compte.
     setBestaetigungsTor({ conf: {}, conf2: {} });

@@ -5,7 +5,7 @@ export const PSA={"100 SI":[...PSA_BASE,"Schutzhelm","Rottenwarnhorn / Signalmit
 "150 SA":[...PSA_BASE,"Schutzhelm","Funkgerät","Sicherungsplan (aktuell)","Dokumentationsunterlagen"],
 "175 SA W":[...PSA_BASE,"Schutzhelm","Funkgerät","Sicherungsplan (aktuell)","Wetterschutz"],
 "200 ARB":[...PSA_BASE,"Schutzhelm","Schutzhandschuhe","Gehörschutz"],
-"250 BE":[...PSA_BASE,"Schutzhelm","Funkgerät"],
+"250 BAE":[...PSA_BASE,"Schutzhelm","Funkgerät"],
 "300 SAS":[...PSA_BASE,"Schutzhelm","Selbstsicherungs-Ausrüstung geprüft"],
 "325 BÜP":[...PSA_BASE,"Signalflagge / Warnhorn","Handlampe (Dämmerung/Nacht)","Warnweste zusätzlich sichtbar"],
 "375 HIB":[...PSA_BASE,"Schutzhelm","Schutzhandschuhe"]};

@@ -4410,9 +4410,9 @@ export default {
     "nicht in Kraft": "pas en vigueur",
     "Kombination entfernen": "Retirer la combinaison",
     "Kombination hinzufügen": "Ajouter une combinaison",
-    "Die Reihenfolge zählt: SAS/BE und BE/SAS sind nicht dasselbe. Eine leere Liste bedeutet: keine Kombination — nicht der Standard.": "L'ordre compte : SAS/BE et BE/SAS ne sont pas la même chose. Une liste vide signifie : aucune combinaison — et non le standard.",
+    "Die Reihenfolge zählt: SAS/BAE und BAE/SAS sind nicht dasselbe. Eine leere Liste bedeutet: keine Kombination — nicht der Standard.": "L'ordre compte : SAS/BAE et BAE/SAS ne sont pas la même chose. Une liste vide signifie : aucune combinaison — et non le standard.",
     "KOMBINATIONEN — EIGENER CODE FÜR EIN PAAR": "COMBINAISONS — UN CODE PROPRE POUR UNE PAIRE",
-    "Ein Paar kann einen eigenen dreistelligen Code bekommen, zum Beispiel 302 für SAS/BE. Der Code erscheint im Planmenü und in den Exporten; gezahlt wird weiter nach der ersten Funktion. Ist der Code schon eine Funktion, wird die Kollision hier genannt — die bestehende Funktion bleibt unangetastet.": "Une paire peut recevoir son propre code à trois chiffres, par exemple 302 pour SAS/BE. Le code apparaît dans le menu du plan et dans les exports ; la paie suit toujours la première fonction. Si le code est déjà une fonction, la collision est nommée ici — la fonction existante reste intacte.",
+    "Ein Paar kann einen eigenen dreistelligen Code bekommen, zum Beispiel 302 für SAS/BAE. Der Code erscheint im Planmenü und in den Exporten; gezahlt wird weiter nach der ersten Funktion. Ist der Code schon eine Funktion, wird die Kollision hier genannt — die bestehende Funktion bleibt unangetastet.": "Une paire peut recevoir son propre code à trois chiffres, par exemple 302 pour SAS/BAE. Le code apparaît dans le menu du plan et dans les exports ; la paie suit toujours la première fonction. Si le code est déjà une fonction, la collision est nommée ici — la fonction existante reste intacte.",
   // 29.09.2026 — UPDATE 2, MISSION B2 : les deux écrans du Zusatz (Schicht-Detail
   // et Import-Vorschau) et les refus levés par la règle pure (zusatz.js), qui
   // s'affichent par tt(e.message). « Josan » et « Flapo » restent des noms propres.
@@ -4702,7 +4702,7 @@ export default {
   // 17.09.2026 — Doppelfunktionen (les paires du menu du plan, « SA/BE »).
     "Doppelfunktionen": "Doubles fonctions",
     "DOPPELFUNKTIONEN — PAARE FÜR DAS PLANMENÜ": "DOUBLES FONCTIONS — LES PAIRES DU MENU DU PLAN",
-    "Eine Person kann am selben Tag zwei Funktionen halten. Die Paare hier erscheinen im Funktionsmenü des Wochenplans als ein Eintrag, zum Beispiel SA/BE. Die erste Funktion zählt für den Lohn; die Dokumente werden für beide geprüft.": "Une personne peut tenir deux fonctions le même jour. Les paires réglées ici apparaissent dans le menu Fonction du plan hebdomadaire comme une seule entrée, par exemple SA/BE. La première fonction compte pour le salaire ; les documents sont contrôlés pour les deux.",
+    "Eine Person kann am selben Tag zwei Funktionen halten. Die Paare hier erscheinen im Funktionsmenü des Wochenplans als ein Eintrag, zum Beispiel SA/BAE. Die erste Funktion zählt für den Lohn; die Dokumente werden für beide geprüft.": "Une personne peut tenir deux fonctions le même jour. Les paires réglées ici apparaissent dans le menu Fonction du plan hebdomadaire comme une seule entrée, par exemple SA/BAE. La première fonction compte pour le salaire ; les documents sont contrôlés pour les deux.",
     "Erste Funktion (zählt für den Lohn)": "Première fonction (compte pour le salaire)",
     "Zweite Funktion": "Seconde fonction",
     "Im Menü": "Dans le menu",
@@ -17162,9 +17162,9 @@ export default {
     "nicht in Kraft": "not in force",
     "Kombination entfernen": "Remove combination",
     "Kombination hinzufügen": "Add combination",
-    "Die Reihenfolge zählt: SAS/BE und BE/SAS sind nicht dasselbe. Eine leere Liste bedeutet: keine Kombination — nicht der Standard.": "Order matters: SAS/BE and BE/SAS are not the same. An empty list means no combination — not the default.",
+    "Die Reihenfolge zählt: SAS/BAE und BAE/SAS sind nicht dasselbe. Eine leere Liste bedeutet: keine Kombination — nicht der Standard.": "Order matters: SAS/BAE and BAE/SAS are not the same. An empty list means no combination — not the default.",
     "KOMBINATIONEN — EIGENER CODE FÜR EIN PAAR": "COMBINATIONS — AN OWN CODE FOR A PAIR",
-    "Ein Paar kann einen eigenen dreistelligen Code bekommen, zum Beispiel 302 für SAS/BE. Der Code erscheint im Planmenü und in den Exporten; gezahlt wird weiter nach der ersten Funktion. Ist der Code schon eine Funktion, wird die Kollision hier genannt — die bestehende Funktion bleibt unangetastet.": "A pair can be given its own three-digit code, for example 302 for SAS/BE. The code appears in the planning menu and in the exports; pay still follows the first function. If the code is already a function, the collision is named here — the existing function is left untouched.",
+    "Ein Paar kann einen eigenen dreistelligen Code bekommen, zum Beispiel 302 für SAS/BAE. Der Code erscheint im Planmenü und in den Exporten; gezahlt wird weiter nach der ersten Funktion. Ist der Code schon eine Funktion, wird die Kollision hier genannt — die bestehende Funktion bleibt unangetastet.": "A pair can be given its own three-digit code, for example 302 for SAS/BAE. The code appears in the planning menu and in the exports; pay still follows the first function. If the code is already a function, the collision is named here — the existing function is left untouched.",
   // 29.09.2026 — UPDATE 2, MISSION B2 : les deux écrans du Zusatz (Schicht-Detail
   // et Import-Vorschau) et les refus levés par la règle pure (zusatz.js).
     "Originaltext": "Original text",
@@ -17453,7 +17453,7 @@ export default {
   // 17.09.2026 — Doppelfunktionen (les paires du menu du plan, « SA/BE »).
     "Doppelfunktionen": "Double functions",
     "DOPPELFUNKTIONEN — PAARE FÜR DAS PLANMENÜ": "DOUBLE FUNCTIONS — PAIRS FOR THE PLAN MENU",
-    "Eine Person kann am selben Tag zwei Funktionen halten. Die Paare hier erscheinen im Funktionsmenü des Wochenplans als ein Eintrag, zum Beispiel SA/BE. Die erste Funktion zählt für den Lohn; die Dokumente werden für beide geprüft.": "One person can hold two functions on the same day. The pairs set here appear in the function menu of the weekly plan as a single entry, for example SA/BE. The first function counts for pay; documents are checked for both.",
+    "Eine Person kann am selben Tag zwei Funktionen halten. Die Paare hier erscheinen im Funktionsmenü des Wochenplans als ein Eintrag, zum Beispiel SA/BAE. Die erste Funktion zählt für den Lohn; die Dokumente werden für beide geprüft.": "One person can hold two functions on the same day. The pairs set here appear in the function menu of the weekly plan as a single entry, for example SA/BAE. The first function counts for pay; documents are checked for both.",
     "Erste Funktion (zählt für den Lohn)": "First function (counts for pay)",
     "Zweite Funktion": "Second function",
     "Im Menü": "In the menu",
@@ -29906,9 +29906,9 @@ export default {
     "nicht in Kraft": "yürürlükte değil",
     "Kombination entfernen": "Kombinasyonu kaldır",
     "Kombination hinzufügen": "Kombinasyon ekle",
-    "Die Reihenfolge zählt: SAS/BE und BE/SAS sind nicht dasselbe. Eine leere Liste bedeutet: keine Kombination — nicht der Standard.": "Sıra önemlidir: SAS/BE ile BE/SAS aynı değildir. Boş liste kombinasyon yok demektir — varsayılan değil.",
+    "Die Reihenfolge zählt: SAS/BAE und BAE/SAS sind nicht dasselbe. Eine leere Liste bedeutet: keine Kombination — nicht der Standard.": "Sıra önemlidir: SAS/BAE ile BAE/SAS aynı değildir. Boş liste kombinasyon yok demektir — varsayılan değil.",
     "KOMBINATIONEN — EIGENER CODE FÜR EIN PAAR": "KOMBİNASYONLAR — BİR ÇİFT İÇİN KENDİ KODU",
-    "Ein Paar kann einen eigenen dreistelligen Code bekommen, zum Beispiel 302 für SAS/BE. Der Code erscheint im Planmenü und in den Exporten; gezahlt wird weiter nach der ersten Funktion. Ist der Code schon eine Funktion, wird die Kollision hier genannt — die bestehende Funktion bleibt unangetastet.": "Bir çift kendi üç haneli kodunu alabilir, örneğin SAS/BE için 302. Kod plan menüsünde ve dışa aktarmalarda görünür; ücret yine ilk fonksiyona göre ödenir. Kod zaten bir fonksiyonsa çakışma burada belirtilir — mevcut fonksiyona dokunulmaz.",
+    "Ein Paar kann einen eigenen dreistelligen Code bekommen, zum Beispiel 302 für SAS/BAE. Der Code erscheint im Planmenü und in den Exporten; gezahlt wird weiter nach der ersten Funktion. Ist der Code schon eine Funktion, wird die Kollision hier genannt — die bestehende Funktion bleibt unangetastet.": "Bir çift kendi üç haneli kodunu alabilir, örneğin SAS/BAE için 302. Kod plan menüsünde ve dışa aktarmalarda görünür; ücret yine ilk fonksiyona göre ödenir. Kod zaten bir fonksiyonsa çakışma burada belirtilir — mevcut fonksiyona dokunulmaz.",
   // 29.09.2026 — UPDATE 2, MISSION B2 : les deux écrans du Zusatz (Schicht-Detail
   // et Import-Vorschau) et les refus levés par la règle pure (zusatz.js).
     "Originaltext": "Özgün metin",
@@ -30197,7 +30197,7 @@ export default {
   // 17.09.2026 — Doppelfunktionen (les paires du menu du plan, « SA/BE »).
     "Doppelfunktionen": "Çift görevler",
     "DOPPELFUNKTIONEN — PAARE FÜR DAS PLANMENÜ": "ÇİFT GÖREVLER — PLAN MENÜSÜ İÇİN ÇİFTLER",
-    "Eine Person kann am selben Tag zwei Funktionen halten. Die Paare hier erscheinen im Funktionsmenü des Wochenplans als ein Eintrag, zum Beispiel SA/BE. Die erste Funktion zählt für den Lohn; die Dokumente werden für beide geprüft.": "Bir kişi aynı gün iki görev üstlenebilir. Burada ayarlanan çiftler haftalık planın görev menüsünde tek bir kayıt olarak görünür, örneğin SA/BE. Ücret için ilk görev sayılır; belgeler her ikisi için de kontrol edilir.",
+    "Eine Person kann am selben Tag zwei Funktionen halten. Die Paare hier erscheinen im Funktionsmenü des Wochenplans als ein Eintrag, zum Beispiel SA/BAE. Die erste Funktion zählt für den Lohn; die Dokumente werden für beide geprüft.": "Bir kişi aynı gün iki görev üstlenebilir. Burada ayarlanan çiftler haftalık planın görev menüsünde tek bir kayıt olarak görünür, örneğin SA/BAE. Ücret için ilk görev sayılır; belgeler her ikisi için de kontrol edilir.",
     "Erste Funktion (zählt für den Lohn)": "Birinci görev (ücret için sayılır)",
     "Zweite Funktion": "İkinci görev",
     "Im Menü": "Menüde",
@@ -42650,9 +42650,9 @@ export default {
     "nicht in Kraft": "nie obowiązuje",
     "Kombination entfernen": "Usuń kombinację",
     "Kombination hinzufügen": "Dodaj kombinację",
-    "Die Reihenfolge zählt: SAS/BE und BE/SAS sind nicht dasselbe. Eine leere Liste bedeutet: keine Kombination — nicht der Standard.": "Kolejność ma znaczenie: SAS/BE i BE/SAS to nie to samo. Pusta lista oznacza brak kombinacji — a nie standard.",
+    "Die Reihenfolge zählt: SAS/BAE und BAE/SAS sind nicht dasselbe. Eine leere Liste bedeutet: keine Kombination — nicht der Standard.": "Kolejność ma znaczenie: SAS/BAE i BAE/SAS to nie to samo. Pusta lista oznacza brak kombinacji — a nie standard.",
     "KOMBINATIONEN — EIGENER CODE FÜR EIN PAAR": "KOMBINACJE — WŁASNY KOD DLA PARY",
-    "Ein Paar kann einen eigenen dreistelligen Code bekommen, zum Beispiel 302 für SAS/BE. Der Code erscheint im Planmenü und in den Exporten; gezahlt wird weiter nach der ersten Funktion. Ist der Code schon eine Funktion, wird die Kollision hier genannt — die bestehende Funktion bleibt unangetastet.": "Para może otrzymać własny trzycyfrowy kod, na przykład 302 dla SAS/BE. Kod pojawia się w menu planu i w eksportach; wynagrodzenie nadal idzie za pierwszą funkcją. Jeśli kod jest już funkcją, kolizja jest tu nazwana — istniejąca funkcja pozostaje nienaruszona.",
+    "Ein Paar kann einen eigenen dreistelligen Code bekommen, zum Beispiel 302 für SAS/BAE. Der Code erscheint im Planmenü und in den Exporten; gezahlt wird weiter nach der ersten Funktion. Ist der Code schon eine Funktion, wird die Kollision hier genannt — die bestehende Funktion bleibt unangetastet.": "Para może otrzymać własny trzycyfrowy kod, na przykład 302 dla SAS/BAE. Kod pojawia się w menu planu i w eksportach; wynagrodzenie nadal idzie za pierwszą funkcją. Jeśli kod jest już funkcją, kolizja jest tu nazwana — istniejąca funkcja pozostaje nienaruszona.",
   // 29.09.2026 — UPDATE 2, MISSION B2 : les deux écrans du Zusatz (Schicht-Detail
   // et Import-Vorschau) et les refus levés par la règle pure (zusatz.js).
     "Originaltext": "Tekst oryginalny",
@@ -42941,7 +42941,7 @@ export default {
   // 17.09.2026 — Doppelfunktionen (les paires du menu du plan, « SA/BE »).
     "Doppelfunktionen": "Podwójne funkcje",
     "DOPPELFUNKTIONEN — PAARE FÜR DAS PLANMENÜ": "PODWÓJNE FUNKCJE — PARY DO MENU PLANU",
-    "Eine Person kann am selben Tag zwei Funktionen halten. Die Paare hier erscheinen im Funktionsmenü des Wochenplans als ein Eintrag, zum Beispiel SA/BE. Die erste Funktion zählt für den Lohn; die Dokumente werden für beide geprüft.": "Jedna osoba może tego samego dnia pełnić dwie funkcje. Ustawione tu pary pojawiają się w menu funkcji planu tygodniowego jako jeden wpis, na przykład SA/BE. Do wynagrodzenia liczy się pierwsza funkcja; dokumenty są sprawdzane dla obu.",
+    "Eine Person kann am selben Tag zwei Funktionen halten. Die Paare hier erscheinen im Funktionsmenü des Wochenplans als ein Eintrag, zum Beispiel SA/BAE. Die erste Funktion zählt für den Lohn; die Dokumente werden für beide geprüft.": "Jedna osoba może tego samego dnia pełnić dwie funkcje. Ustawione tu pary pojawiają się w menu funkcji planu tygodniowego jako jeden wpis, na przykład SA/BAE. Do wynagrodzenia liczy się pierwsza funkcja; dokumenty są sprawdzane dla obu.",
     "Erste Funktion (zählt für den Lohn)": "Pierwsza funkcja (liczy się do wynagrodzenia)",
     "Zweite Funktion": "Druga funkcja",
     "Im Menü": "W menu",
@@ -55401,9 +55401,9 @@ export default {
     "nicht in Kraft": "nu este în vigoare",
     "Kombination entfernen": "Elimină combinația",
     "Kombination hinzufügen": "Adaugă combinație",
-    "Die Reihenfolge zählt: SAS/BE und BE/SAS sind nicht dasselbe. Eine leere Liste bedeutet: keine Kombination — nicht der Standard.": "Ordinea contează: SAS/BE și BE/SAS nu sunt același lucru. O listă goală înseamnă nicio combinație — nu standardul.",
+    "Die Reihenfolge zählt: SAS/BAE und BAE/SAS sind nicht dasselbe. Eine leere Liste bedeutet: keine Kombination — nicht der Standard.": "Ordinea contează: SAS/BAE și BAE/SAS nu sunt același lucru. O listă goală înseamnă nicio combinație — nu standardul.",
     "KOMBINATIONEN — EIGENER CODE FÜR EIN PAAR": "COMBINAȚII — UN COD PROPRIU PENTRU O PERECHE",
-    "Ein Paar kann einen eigenen dreistelligen Code bekommen, zum Beispiel 302 für SAS/BE. Der Code erscheint im Planmenü und in den Exporten; gezahlt wird weiter nach der ersten Funktion. Ist der Code schon eine Funktion, wird die Kollision hier genannt — die bestehende Funktion bleibt unangetastet.": "O pereche poate primi propriul cod din trei cifre, de exemplu 302 pentru SAS/BE. Codul apare în meniul planului și în exporturi; plata urmează în continuare prima funcție. Dacă acel cod este deja o funcție, coliziunea este numită aici — funcția existentă rămâne neatinsă.",
+    "Ein Paar kann einen eigenen dreistelligen Code bekommen, zum Beispiel 302 für SAS/BAE. Der Code erscheint im Planmenü und in den Exporten; gezahlt wird weiter nach der ersten Funktion. Ist der Code schon eine Funktion, wird die Kollision hier genannt — die bestehende Funktion bleibt unangetastet.": "O pereche poate primi propriul cod din trei cifre, de exemplu 302 pentru SAS/BAE. Codul apare în meniul planului și în exporturi; plata urmează în continuare prima funcție. Dacă acel cod este deja o funcție, coliziunea este numită aici — funcția existentă rămâne neatinsă.",
   // 29.09.2026 — UPDATE 2, MISSION B2 : les deux écrans du Zusatz (Schicht-Detail
   // et Import-Vorschau) et les refus levés par la règle pure (zusatz.js).
     "Originaltext": "Text original",
@@ -55692,7 +55692,7 @@ export default {
   // 17.09.2026 — Doppelfunktionen (les paires du menu du plan, « SA/BE »).
     "Doppelfunktionen": "Funcții duble",
     "DOPPELFUNKTIONEN — PAARE FÜR DAS PLANMENÜ": "FUNCȚII DUBLE — PERECHI PENTRU MENIUL PLANULUI",
-    "Eine Person kann am selben Tag zwei Funktionen halten. Die Paare hier erscheinen im Funktionsmenü des Wochenplans als ein Eintrag, zum Beispiel SA/BE. Die erste Funktion zählt für den Lohn; die Dokumente werden für beide geprüft.": "O persoană poate deține două funcții în aceeași zi. Perechile setate aici apar în meniul de funcții al planului săptămânal ca o singură intrare, de exemplu SA/BE. Prima funcție contează pentru salariu; documentele se verifică pentru ambele.",
+    "Eine Person kann am selben Tag zwei Funktionen halten. Die Paare hier erscheinen im Funktionsmenü des Wochenplans als ein Eintrag, zum Beispiel SA/BAE. Die erste Funktion zählt für den Lohn; die Dokumente werden für beide geprüft.": "O persoană poate deține două funcții în aceeași zi. Perechile setate aici apar în meniul de funcții al planului săptămânal ca o singură intrare, de exemplu SA/BAE. Prima funcție contează pentru salariu; documentele se verifică pentru ambele.",
     "Erste Funktion (zählt für den Lohn)": "Prima funcție (contează pentru salariu)",
     "Zweite Funktion": "A doua funcție",
     "Im Menü": "În meniu",
