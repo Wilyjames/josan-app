@@ -17631,10 +17631,10 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
   border-radius: 10px; background: var(--card);
 }
 .ds-head-text { flex: 1 1 auto; min-width: 0; }
-.ds-ic { flex: 0 0 auto; font-size: 18px; line-height: 1.2; }
+.ds-ic { flex: 0 0 auto; font-size: var(--fs-xl); line-height: 1.2; }
 .ds-satz { font-weight: 800; overflow-wrap: break-word; }
-.ds-ursache { margin-top: 2px; font-size: 12px; color: var(--muted); overflow-wrap: break-word; }
-.ds-stand { flex: 0 0 auto; font-size: 11px; color: var(--muted); white-space: nowrap; }
+.ds-ursache { margin-top: 2px; font-size: var(--fs-sm); color: var(--muted); overflow-wrap: break-word; }
+.ds-stand { flex: 0 0 auto; font-size: var(--fs-xs); color: var(--muted); white-space: nowrap; }
 
 /* L'urgence vient de la file ('schwere') et ne se réinvente pas ici. */
 .ds-rot { border-left-color: var(--rot, var(--line)); }
@@ -17644,14 +17644,14 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 /* ---- les jetons : un état ou un nom, jamais une phrase ---- */
 .ds-marken { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; align-items: center; }
 .ds-dim {
-  font-size: 10px; letter-spacing: .04em; text-transform: uppercase;
+  font-size: var(--fs-xxs); letter-spacing: .04em; text-transform: uppercase;
   color: var(--muted); border: 1px solid var(--line); border-radius: 999px; padding: 2px 8px;
 }
 .ds-zahl { font-variant-numeric: tabular-nums; font-weight: 800; }
-.ds-name { font-size: 12px; color: var(--muted); overflow-wrap: break-word; }
-.ds-stumm { font-size: 11px; font-style: italic; color: var(--muted); }
-.ds-ok { font-size: 11px; font-weight: 700; }
-.ds-offen { font-size: 11px; font-weight: 700; color: var(--muted); }
+.ds-name { font-size: var(--fs-sm); color: var(--muted); overflow-wrap: break-word; }
+.ds-stumm { font-size: var(--fs-xs); font-style: italic; color: var(--muted); }
+.ds-ok { font-size: var(--fs-xs); font-weight: 700; }
+.ds-offen { font-size: var(--fs-xs); font-weight: 700; color: var(--muted); }
 
 /* ---- les sections repliables ---- */
 .ds-teil { border: 1px solid var(--line); border-radius: 10px; background: var(--card); overflow: hidden; }
@@ -17667,8 +17667,8 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 
 /* ---- une source non lue : grise, mais JAMAIS cachée ---- */
 .ds-ungelesen { display: flex; flex-direction: column; gap: 2px; padding: 8px 0; }
-.ds-ungelesen-wort { font-size: 11px; font-style: italic; color: var(--muted); }
-.ds-grund { font-size: 12px; color: var(--muted); overflow-wrap: break-word; }
+.ds-ungelesen-wort { font-size: var(--fs-xs); font-style: italic; color: var(--muted); }
+.ds-grund { font-size: var(--fs-sm); color: var(--muted); overflow-wrap: break-word; }
 
 /* ---- les listes ---- */
 .ds-liste { list-style: none; margin: 0; padding: 0; }
@@ -17678,37 +17678,37 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 }
 .ds-zeile:first-child { border-top: 0; }
 .ds-text { flex: 1 1 auto; min-width: 0; overflow-wrap: break-word; }
-.ds-zeit { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.ds-zeit { font-size: var(--fs-xs); color: var(--muted); font-variant-numeric: tabular-nums; }
 
 .ds-geh {
   flex: 0 0 auto; min-height: 32px; padding: 4px 10px;
   border: 1px solid var(--line); border-radius: 8px;
-  background: var(--card); color: var(--text); font: inherit; font-size: 12px; cursor: pointer;
+  background: var(--card); color: var(--text); font: inherit; font-size: var(--fs-sm); cursor: pointer;
 }
 .ds-geh:hover { background: var(--line-soft); }
 
 /* ---- les conséquences, groupées par dimension ---- */
 .ds-folge-gruppe { padding: 6px 0; }
 .ds-folge-dim {
-  font-size: 10px; letter-spacing: .04em; text-transform: uppercase;
+  font-size: var(--fs-xxs); letter-spacing: .04em; text-transform: uppercase;
   color: var(--muted); margin-bottom: 2px;
 }
 
 /* ---- la chaîne ---- */
 .ds-kette-kopf { display: flex; gap: 8px; align-items: center; padding: 4px 0 8px; flex-wrap: wrap; }
-.ds-kette-stand { font-size: 11px; color: var(--muted); }
-.ds-schritt { font-size: 11px; border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
+.ds-kette-stand { font-size: var(--fs-xs); color: var(--muted); }
+.ds-schritt { font-size: var(--fs-xs); border: 1px solid var(--line); border-radius: 999px; padding: 1px 8px; }
 .ds-schritt-erledigt { font-weight: 700; }
 .ds-schritt-offen { color: var(--muted); }
 
 /* ---- la clôture : une condition, pas un bouton ---- */
 .ds-abschluss { padding: 6px 0; overflow-wrap: break-word; }
-.ds-hinweis { font-size: 12px; font-style: italic; color: var(--muted); padding-top: 4px; }
-.ds-leer { padding: 6px 0; font-size: 12px; color: var(--muted); }
+.ds-hinweis { font-size: var(--fs-sm); font-style: italic; color: var(--muted); padding-top: 4px; }
+.ds-leer { padding: 6px 0; font-size: var(--fs-sm); color: var(--muted); }
 
 /* ---- les paires clé/valeur de l'origine ---- */
 .ds-paare { display: grid; grid-template-columns: max-content 1fr; gap: 2px 12px; margin: 6px 0 0; }
-.ds-paare dt { font-size: 12px; color: var(--muted); }
+.ds-paare dt { font-size: var(--fs-sm); color: var(--muted); }
 .ds-paare dd { margin: 0; overflow-wrap: break-word; min-width: 0; }
 
 @media (max-width: 480px) {
