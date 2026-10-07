@@ -126,17 +126,15 @@ export const DISPO_SCHREIBWEISEN = Object.freeze({ BED: "ATWS BED",
  *    · « HFE » : l'original InfraGO imprime « V: HFE-Bediener ATWS », la
  *      lettre de 425 WS HFE (`ROLLEN_MAPPING`, kunden.js). « HFE Helfer » et
  *      « Helfer HFE » se lisent 425.
- *    · « ATWS » : l'original n'imprime ATWS QUE comme « U: Bediener ATWS »
- *      (InfraGO) et « U = AWS - Bediener » (FWD). Un Helfer n'est pas le
- *      Bediener : l'aide du Bediener a sa propre lettre, « F: HIB »
- *      (InfraGO, 375 Hilfsbediener ; « G = Helfer im Bahnbetrieb » sur le
- *      FWD). Mesuré le 02.02.2026 : le Kasten « Ashaffenburg » porte « BED »
- *      (Diffi Nidelle, A161) ET « Atws Helfer » (A164) ; le Bediener y est un
- *      autre homme. « Helfer ATWS » et « ATWS Helfer » se lisent donc 375 HIB,
- *      comme « HELFER FA » dans la maison (`ALTE_SCHREIBWEISEN`).
+ *    · « ATWS » : AUCUNE ENTRÉE. Wilfrid, le 08.10.2026 : « helfer atws n est
+ *      pas hiba » (Wortlaut 464), puis « athelfer atws et hib n est pas la
+ *      meme chose » et « 400 est mit pourquoi? » (Wortlaut 465). Ni 375 HIB,
+ *      ni 400 ATWS BED : « Helfer ATWS » et « ATWS Helfer » se lisent SANS
+ *      fonction, la tête entière en remarque, jusqu'à ce que Wilfrid donne
+ *      le code.
  *  Clé : le code de l'AUTRE mot ; valeur : la fonction posée.
  */
-export const DISPO_HELFER_MIT = Object.freeze({ "400": "HIB", "425": "HFE" });
+export const DISPO_HELFER_MIT = Object.freeze({ "425": "HFE" });
 /**
  *  08.10.2026 · Wortlaut 463 ③ : « RINGO » (05.10!G30, seul dans la colonne
  *  fonction du mardi de « Bf Einsiedlerhof ») est Ringo Fischer ; Wilfrid :
