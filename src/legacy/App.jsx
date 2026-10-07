@@ -1344,7 +1344,15 @@ export default function App({account,onSignOut}={}){
     // Unterkunft, Durchführung, Personalakte, Projekte, Freigaben, Statistik) — après les vingt semis, jamais avant.
     import("../lib/demoWeltRest.js").then((m)=>m.seedeDemoRest(d)).catch((e)=>console.warn("[demo] Rest",e))
     // 02.10.2026 · Wortlaut 345 : le semis des modules nes depuis le 28.09, APRES celui du reste (il lit ce qu il a pose).
-      .then(()=>import("../lib/demoWeltOktober.js")).then((m)=>m.seedeDemoOktober(d)).catch((e)=>console.warn("[demo] Oktober",e));
+      // 07.10.2026 : CE RETOUR ETAIT JETE. `seedeDemoOktober` nomme le semis
+      // qui echoue dans `fehler` ; le `.catch` seul n attrapait rien, parce que
+      // la boucle du semis avale deja l exception. Un module rate etait donc
+      // muet, et le registre des Abweichungen restait vide sans un mot.
+      .then(()=>import("../lib/demoWeltOktober.js"))
+      .then(async(m)=>{const satz=m.semisOktoberSatz(await m.seedeDemoOktober(d));
+        if(satz){console.warn("[demo] Oktober",satz);toast(satz,"err");}})
+      .catch((e)=>{console.warn("[demo] Oktober",e);
+        toast("Demo-Saat fehlgeschlagen: "+String((e&&e.message)||e).slice(0,90),"err");});
   },[account,data]);
 
   const[demoGlobal,setDemoGlobalS]=useState(false);
@@ -2832,7 +2840,11 @@ export default function App({account,onSignOut}={}){
     seedeDemoNotifications();
     await import("../lib/demoWeltRest.js").then((m)=>m.seedeDemoRest(d)).catch((e)=>console.warn("[demo] Rest",e)); // 11.09.2026 : le semis du reste (toute l app)
     // 02.10.2026 · Wortlaut 345 : le semis des modules nes depuis le 28.09, APRES celui du reste (il lit ce qu il a pose).
-    await import("../lib/demoWeltOktober.js").then((m)=>m.seedeDemoOktober(d)).catch((e)=>console.warn("[demo] Oktober",e));
+    await import("../lib/demoWeltOktober.js")
+      .then(async(m)=>{const satz=m.semisOktoberSatz(await m.seedeDemoOktober(d));
+        if(satz){console.warn("[demo] Oktober",satz);toast(satz,"err");}})
+      .catch((e)=>{console.warn("[demo] Oktober",e);
+        toast("Demo-Saat fehlgeschlagen: "+String((e&&e.message)||e).slice(0,90),"err");});
     toast("Demo geladen — alle Rollen & Szenarien aktiv (Rollen-PINs 1111–7777, Master 2026)");};
 
   if(kundenSperre)return<div className="app-bg"><style>{css}</style>
