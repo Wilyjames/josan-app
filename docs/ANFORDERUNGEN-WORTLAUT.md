@@ -7957,43 +7957,56 @@ Trois réponses de Wilfrid, données le 07.10.2026 entre 17h et 18h dans la fen�
 [→ (419) LE CONCEPT KRAFTSTOFF (CLAUSE 416) EST TRANCHÉ EN CINQ RÉPONSES, ET « PLUS NUTZUNG » DÉSIGNE LES STATUTS DU MATÉRIEL (CLAUSE 413).
    ① L'estimation repose sur les trajets du plan (aller et retour entre domicile ou Unterkunft et Baustelle, par Schicht) fois la consommation du véhicule attribué dans le Fuhrpark ; sans véhicule attribué, la moyenne de la flotte, et l'estimation le dit. ② Une demande de Tankgeld propose la Schicht du jour du plan ; le Mitarbeiter confirme ou choisit un motif hors planning. ③ Les motifs hors planning forment une liste fermée (Materialabholung, Werkstatt, Fahrt für das Büro, Sonstiges avec un mot obligatoire), chacun avec sa colonne dans le suivi. ④ Quand le décaissé dépasse l'estimation de la semaine, le reste devient négatif et se voit ; au-delà d'un seuil réglable (défaut 20 %) une alerte à la Kraftstoff-Leitung et une ligne du Prüfassistent du Lohn ; rien n'est bloqué. ⑤ Le suivi se lit dans le profil Kraftstoff (une table par semaine, tous les Mitarbeiter) et sur le profil du Mitarbeiter (sa propre ligne : estimation, décaissé, reste, hors planning). Le mot « plus nutzung » de Wilfrid désigne les statuts du matériel : la clause 413 y répond, et « Nutzung » entre dans les statuts proposés aux côtés des quatre des manuels. Exécution : concept court écrit d'après ces réponses, puis lots.]
 
+« toutles JOSAN DENKT MIT A CHaque mdul et profil doivent etre redesigner et rendu chic » (07.10.2026, Wilfrid, CEO, au soir, dans la fenêtre Reprise)
+
+[→ (420) TOUTES LES BANDES « JOSAN DENKT MIT », DANS CHAQUE MODULE ET POUR CHAQUE PROFIL, SONT REDESSINÉES ET RENDUES CHIC.
+   La bande (JosanBand.jsx, bloc CSS « SMART v2, lot A ») change de rendu, pas de règle : mêmes ancres (josan-band, josan-satz, josan-warum, josan-erledigen, josan-spaeter, josan-dossier), mêmes phrases, mêmes trois sources (clause 384 et lot J) ; la Lage hérite de la même phrase et le Mitarbeiter de la même bande. Le niveau est celui du Wochenplan (clause 418) : hiérarchie typographique nette, jetons de la maison, espaces réguliers, signes fins, clair et sombre, 375 et 1280 px, mesuré au navigateur avant la pose. Fenêtre Reprise, branche josan-band-chic ; la navigation N3 reprend ensuite.]
+
 « c est beau mais ca peut etre bien plus chic rafinnee ,professionnel et beau » (07.10.2026, Wilfrid, CEO), dit sur les clichés de la grille raffinée construite (branche wp-399-402, 55672be0 ; 1333 et 375 px, clair et sombre).
 
-[→ (420) LE WOCHENPLAN MONTE ENCORE D'UN CRAN : PLUS CHIC, PLUS RAFFINÉ, PLUS
+[→ (421) LE WOCHENPLAN MONTE ENCORE D'UN CRAN : PLUS CHIC, PLUS RAFFINÉ, PLUS
    PROFESSIONNEL. Lu sur les clichés : des contrôles qui pèsent (densité en
    pastilles dorées, bouton rouge plein « Schichten unvollständig »), des
    sigles sur des pavés, trop de cadres. La finition passe aux contrôles
    discrets, aux filets fins, à une hiérarchie typographique tenue ; les
-   émojis restent (clause 421) ; clichés montrés avant la pose.]
+   émojis restent (clause 422) ; clichés montrés avant la pose.]
 
-« non les emojis sont bien j aime » (07.10.2026, Wilfrid, CEO), réponse à la lecture de la clause 420 qui voulait remplacer 🧰 🚗 ⚠ par des icônes au trait.
+« non les emojis sont bien j aime » (07.10.2026, Wilfrid, CEO), réponse à la lecture de la clause 421 qui voulait remplacer 🧰 🚗 ⚠ par des icônes au trait.
 
-[→ (421) LES ÉMOJIS DU WOCHENPLAN RESTENT. 🧰 matériel, 🚗 véhicule, ⚠
+[→ (422) LES ÉMOJIS DU WOCHENPLAN RESTENT. 🧰 matériel, 🚗 véhicule, ⚠
    avertissement gardent leur place dans les cartes ; la finition de la
-   clause 420 porte sur tout le reste.]
+   clause 421 porte sur tout le reste.]
 
 « mm ceci doit etre plus raffiner et plus premium et ce partt ds l app » (07.10.2026, Wilfrid, CEO), dit sur une capture de la bande « Josan denkt mit » (Kompass, trois phrases, boutons « Warum? », « Erledigen », « Später », le Warum déplié avec « Dossier öffnen »).
 
-[→ (422) LA BANDE « JOSAN DENKT MIT » ET, PARTOUT DANS L'APP, LES MÊMES
+[→ (423) LA BANDE « JOSAN DENKT MIT » ET, PARTOUT DANS L'APP, LES MÊMES
    PRIMITIVES MONTENT AU RAFFINÉ. Lu sur la capture : des pilules de 44 px
    en gras lourd, un aplat beige sur le geste principal, des titres entiers
    en rouge, un pavé beige pour le Warum. La finition : gestes compacts et
    fins au bureau (le pouce garde ses 44 px au téléphone), la gravité dite
    par un point et non par une phrase rouge, le Warum en filet, graisses
    allégées ; et parce que « partout dans l'app », la même finition sur les
-   boutons et pastilles partagés. Les émojis restent (clause 421).]
+   boutons et pastilles partagés. Les émojis restent (clause 422). Rejoint la
+   clause 420 (fenêtre Reprise) : même bande, mêmes ancres, rendu seul.]
 
-« n oublie pas les outils de duplication ,et tt ce que je t ai demander..qui doit etre dans le baustellekasten..fruhschicht , spaet usw » puis « je trouve que ca peut etre plus beau » (07.10.2026, Wilfrid, CEO), pendant la finition des clauses 420 à 422.
+« n oublie pas les outils de duplication ,et tt ce que je t ai demander..qui doit etre dans le baustellekasten..fruhschicht , spaet usw » puis « je trouve que ca peut etre plus beau » (07.10.2026, Wilfrid, CEO), pendant la finition des clauses 421 à 422.
 
-[→ (423) LE BAUSTELLENKASTEN PORTE SES OUTILS. Ce que la clause 374
+[→ (424) LE BAUSTELLENKASTEN PORTE SES OUTILS. Ce que la clause 374
    demandait pour la ligne vit aussi dans le Kasten, là où l'on planifie :
    une rangée « Schichten » (Früh, Tag, Spät, Nacht, rund um die Uhr, Soll)
    et « Tag duplizieren » sur chaque jour, à 100 %. Sur la carte de la
    grille, la duplication ne mange jamais l'heure : au bureau elle se pose
    par-dessus au survol, au téléphone elle reste visible.]
 
-[→ (424) ENCORE PLUS BEAU. La finition continue au-delà de 420 : un seul
+[→ (425) ENCORE PLUS BEAU. La finition continue au-delà de 421 : un seul
    liseré rouge (celui de la Schicht, pas celui de la ligne en plus), des
    jours vides qui ne dessinent plus de cadre tant qu'on ne les survole pas,
    des étiquettes alignées sur le nom. Clichés montrés avant la pose.]
+
+« j aime bcp le wochen plan c est top c est chic » (07.10.2026, Wilfrid, CEO), sur la grille raffinée des clauses 421 à 425.
+
+[→ (426) LE WOCHENPLAN RAFFINÉ EST ACCEPTÉ PAR WILFRID. La finition des
+   clauses 421 à 425 (bandeau par ligne, contrôles discrets, un seul liseré
+   rouge, jours vides sans cadre, émojis gardés, outils dans le Kasten) est
+   le niveau de référence ; elle se pose et se déploie.]
 

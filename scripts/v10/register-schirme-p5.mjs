@@ -557,6 +557,70 @@ schirme.push({
   ],
 });
 
+// ============================================================
+//  07.10.2026 · CLAUSE 407 (concept de la navigation, réponses de la clause
+//  417) — LA NAVIGATION D'ENSEMBLE. Une entrée qui grandit lot par lot :
+//  N1 l'adresse de l'endroit et « Link kopieren », N2 le fil d'Ariane ; les
+//  deux vivent sur la ligne du fil (`NavFaden.jsx`), sous le titre.
+// ============================================================
+schirme.push({
+  id: "navigation",
+  titel: "La navigation — l'adresse de l'endroit, Retour, lien, et le fil d'Ariane sous la barre du haut",
+  geboren: "2026-10-07",
+  klausel: "407, 417 (réponses 1A, 2B, 6A)",
+  phase: "Navigation · N1 (l'adresse), N2 (le fil)",
+  datei: "src/modules/navigation/NavFaden.jsx",
+  profile: ["einsatzleiter", "teamleiter", "lnb", "verwaltung", "lohn",
+    "material", "fuhrpark", "kraftstoff", "unterkunft", "fahrgemeinschaft",
+    "statistiker", "projektmanager", "chefin", "master"],
+  tueren: [{
+    weg: "N'importe quel écran du menu > la ligne sous la barre du haut",
+    sicht: "*", wirt: "src/legacy/App.jsx", anker: ["schale-schirm-titel"],
+  }],
+  anker: ["nav.faden", "nav.faden-zurueck", "nav.link-kopieren"],
+  ankerGabarit: [
+    { praefix: "nav.faden-", beispiel: "nav.faden-schirm", was: "un morceau du fil qui se clique : gruppe, schirm ou woche ; le dernier morceau n'en porte pas, il est aria-current" },
+  ],
+  rezepte: [
+    {
+      id: "nav-r1",
+      titel: "Chaque endroit a une adresse, et Retour y revient",
+      gesten: ["Ouvrir PLANUNG > Wochenplan, ouvrir le Kasten d'une Baustelle, puis ouvrir la Lage, puis Retour du navigateur deux fois, en lisant schale-schirm-titel à chaque pas."],
+      lesen: ["La barre du navigateur lit /plan/kw<semaine>-<année>/kasten-<n>, puis /lage ; le premier Retour rouvre le Wochenplan avec le même Kasten ouvert, le second le referme ; la page n'a jamais quitté l'app."],
+    },
+    {
+      id: "nav-r2",
+      titel: "Un rechargement rouvre le même endroit, et une adresse n'est pas un droit",
+      gesten: ["Sur /plan/kw<semaine>-<année>/kasten-<n>, recharger ; puis, sous un profil qui n'a pas le Wochenplan, ouvrir la même adresse, et lire schale-schirm-titel."],
+      lesen: ["Après le rechargement le même Kasten est ouvert ; sous l'autre profil l'écran d'arrivée reste, un avis nomme l'écran et le profil, et le Verlauf porte zugriff_verweigert."],
+    },
+    {
+      id: "nav-r3",
+      titel: "« Link kopieren » donne l'adresse, sans nom",
+      gesten: ["Ouvrir le dossier d'une décision depuis la bande, puis toucher nav.link-kopieren."],
+      lesen: ["L'avis dit « Link kopiert » ; l'adresse copiée finit par /dossier-<empreinte> et ne contient aucun nom de personne ni de client."],
+    },
+    {
+      id: "faden-r1",
+      titel: "Le fil dit où l'on est, avec les mots du menu",
+      gesten: ["À 1280 px, ouvrir PLANUNG > Wochenplan puis le Kasten d'une Baustelle, et lire nav.faden."],
+      lesen: ["nav.faden lit « PLANUNG › Wochenplan › KW <n> › <Baustelle> » ; le dernier morceau porte aria-current=\"page\" et ne se clique pas."],
+    },
+    {
+      id: "faden-r2",
+      titel: "Remonter d'un niveau referme la chose ouverte",
+      gesten: ["Le Kasten ouvert, toucher nav.faden-schirm."],
+      lesen: ["Le Kasten se referme, le fil lit « PLANUNG › Wochenplan › KW <n> », l'adresse perd son /kasten-<n>."],
+    },
+    {
+      id: "faden-r3",
+      titel: "Au téléphone, le seul parent, à hauteur de pouce",
+      gesten: ["À 375 px, sur le même Kasten ouvert, lire nav.faden-zurueck puis le toucher."],
+      lesen: ["Seul « ‹ KW <n> » est visible, d'au moins 44 px de haut ; le toucher referme le Kasten."],
+    },
+  ],
+});
+
 schirme.push({
   id: "sakra-mappe",
   titel: "Sakra-Mappe — l'accueil du jour du Mitarbeiter (section 5, écran 16)",

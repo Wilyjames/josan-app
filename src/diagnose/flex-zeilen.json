@@ -1,8 +1,8 @@
 {
- "erzeugtAm": "2026-10-07T15:21:26.460Z",
+ "erzeugtAm": "2026-10-07T19:58:44.526Z",
  "quelle": "scripts/v10/gardes/flex-zeilen-sweep.mjs",
  "vokabular": {
-  "reihen": 426,
+  "reihen": 428,
   "wachsend": 227,
   "festeBreiten": 11
  },
@@ -13,7 +13,7 @@
   "festeBreite": 0,
   "nichtGelesen": 7,
   "dateien": 1,
-  "gelesene": 191
+  "gelesene": 194
  },
  "proDatei": {
   "src/modules/smart/components/DossierSchirm.jsx": 1
@@ -22,7 +22,7 @@
   {
    "art": "ohne_belang",
    "datei": "src/legacy/App.jsx",
-   "zeile": 5929,
+   "zeile": 6066,
    "reihe": "wm-top",
    "spalte": "wm-warn",
    "knoepfe": 2,
@@ -32,7 +32,7 @@
   {
    "art": "ohne_boden",
    "datei": "src/modules/smart/components/DossierSchirm.jsx",
-   "zeile": 153,
+   "zeile": 162,
    "reihe": "ds-zeile",
    "spalte": "ds-text",
    "knoepfe": 1,

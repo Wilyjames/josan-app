@@ -1,0 +1,167 @@
+// ============================================================
+//  NAVIGATION · L'ADRESSE D'UN ENDROIT. (Clause 407, concept
+//  docs/KONZEPT-NAVIGATION-2026-10-07.md ; réponses de la clause 417 :
+//  1A « dans le chemin, lisible », 2B « l'écran et la chose ouverte ».)
+//
+//  CE QUI MANQUAIT. L'écran vivait dans un état React et jamais dans la barre
+//  du navigateur : le bouton Retour quittait l'app, le geste retour du
+//  téléphone aussi, un rechargement ramenait à l'écran d'arrivée, et aucun
+//  lien ne pouvait viser un écran.
+//
+//  LA FORME. `/<écran>[/kw<semaine>-<année>][/<chose>]`, par exemple
+//  `/plan/kw41-2026/kasten-3`. La chose ouverte est l'une de trois :
+//    kasten-<bi>                 le Kasten d'une Baustelle dans le Wochenplan
+//    akte-kw<s>-<année>-<bi>     l'Akte de la Baustelle (porte de la phase C)
+//    dossier-<empreinte>         le dossier d'une décision de la file
+//
+//  RÈGLE 2 DU CONCEPT : une adresse porte des identifiants, JAMAIS un nom. La
+//  clé d'une décision peut contenir le nom d'un homme (`entscheidungen.js`,
+//  `norm(o.name)` en dernier recours) : le dossier ne s'écrit donc que par son
+//  EMPREINTE, retrouvée au retour parmi les décisions du profil. Un lien
+//  copié dans une messagerie ne dit rien de la personne.
+//
+//  RÈGLE 1 : une adresse n'est pas un droit. Ce module ne fait que lire et
+//  écrire des chemins ; l'écran passe toujours par `go`, qui juge.
+// ============================================================
+import { isoWeek, revDate } from "../dates.js";
+
+/** Les écrans qui portent une semaine (le sélecteur de semaine de la coque). */
+export const WOCHEN_SICHTEN = Object.freeze(["plan", "bilanz", "wa", "unbest", "fuel", "material", "ln", "durchfuehrung", "msgs"]);
+
+const SICHT_RE = /^[a-z][a-z0-9_]{0,40}$/;
+const KW_RE = /^kw(\d{1,2})-(\d{4})$/;
+
+/** L'année ISO d'un lundi : celle de son jeudi. Le 29.12.2025 est en KW 1 de 2026. */
+function isoJahr(montag) {
+  const d = new Date(montag.getTime());
+  d.setDate(d.getDate() + 3);
+  return d.getFullYear();
+}
+
+/** « kw41-2026 » pour le lundi donné ; "" pour une date illisible. */
+export function kwSegment(montag) {
+  const m = revDate(montag);
+  if (!m) return "";
+  return `kw${isoWeek(m)}-${isoJahr(m)}`;
+}
+
+/** L'index de la semaine que vise un segment, ou -1. */
+export function wocheAusSegment(weeks, segment) {
+  const s = String(segment || "");
+  if (!KW_RE.test(s) || !Array.isArray(weeks)) return -1;
+  return weeks.findIndex((w) => w && kwSegment(w.monday) === s);
+}
+
+/** Empreinte courte et stable d'un identifiant (FNV-1a 32 bits, base 36). */
+export function empreinte(text) {
+  let h = 0x811c9dc5;
+  const s = String(text == null ? "" : text);
+  for (let i = 0; i < s.length; i++) {
+    h ^= s.charCodeAt(i);
+    h = Math.imul(h, 0x01000193) >>> 0;
+  }
+  return h.toString(36);
+}
+
+const ganz = (x) => (Number.isInteger(Number(x)) && Number(x) >= 0 && String(x).trim() !== "" ? Number(x) : null);
+
+/** Le segment de la chose ouverte, ou "" quand rien ne s'écrit. */
+export function objektSegment(objekt) {
+  if (!objekt || typeof objekt !== "object") return "";
+  if (objekt.art === "kasten") {
+    const bi = ganz(objekt.bi);
+    return bi == null ? "" : `kasten-${bi}`;
+  }
+  if (objekt.art === "akte") {
+    const kw = String(objekt.kw || "");
+    const bi = ganz(objekt.bi);
+    return KW_RE.test(kw) && bi != null ? `akte-${kw}-${bi}` : "";
+  }
+  if (objekt.art === "dossier") {
+    const id = String(objekt.id || "").trim();
+    return id ? `dossier-${empreinte(id)}` : "";
+  }
+  return "";
+}
+
+/** Lit un segment de chose ; `null` quand ce n'en est pas un. */
+export function objektLesen(segment) {
+  const s = String(segment || "");
+  let m = /^kasten-(\d{1,4})$/.exec(s);
+  if (m) return { art: "kasten", bi: Number(m[1]) };
+  m = /^akte-(kw\d{1,2}-\d{4})-(\d{1,4})$/.exec(s);
+  if (m) return { art: "akte", kw: m[1], bi: Number(m[2]) };
+  m = /^dossier-([0-9a-z]{1,8})$/.exec(s);
+  if (m) return { art: "dossier", empreinte: m[1] };
+  return null;
+}
+
+/**
+ *  Le chemin d'un endroit.
+ *  @param ort { view, montag?, objekt? } ; `montag` n'est écrit que pour un
+ *         écran de WOCHEN_SICHTEN.
+ *  @returns "/" quand l'écran manque ou ne se lit pas.
+ */
+export function adresseBauen({ view, montag = null, objekt = null } = {}) {
+  const v = String(view || "");
+  if (!SICHT_RE.test(v)) return "/";
+  const teile = [v];
+  if (WOCHEN_SICHTEN.includes(v)) {
+    const kw = kwSegment(montag);
+    if (kw) teile.push(kw);
+  }
+  const o = objektSegment(objekt);
+  if (o) teile.push(o);
+  return "/" + teile.join("/");
+}
+
+/**
+ *  Lit un chemin. `null` pour la racine ou un chemin qui n'est pas une
+ *  adresse de la maison (un fichier, un segment inconnu) : rien ne se devine.
+ */
+export function adresseLesen(pfad) {
+  const roh = String(pfad || "").split(/[?#]/)[0];
+  const teile = roh.split("/").filter(Boolean);
+  if (!teile.length || teile.length > 3) return null;
+  const view = teile[0];
+  if (!SICHT_RE.test(view)) return null;
+  let kw = null, objekt = null;
+  for (const t of teile.slice(1)) {
+    if (!kw && !objekt && KW_RE.test(t)) { kw = t; continue; }
+    if (!objekt) { const o = objektLesen(t); if (o) { objekt = o; continue; } }
+    return null;
+  }
+  return { view, kw, objekt };
+}
+
+/** Le chemin canonique d'une adresse LUE (l'inverse d'`adresseLesen`). */
+export function adresseNormal(a) {
+  if (!a || !SICHT_RE.test(String(a.view || ""))) return "/";
+  const o = a.objekt;
+  const seg = !o ? "" : o.art === "dossier" ? `dossier-${o.empreinte}` : objektSegment(o);
+  return "/" + [a.view, a.kw, seg].filter(Boolean).join("/");
+}
+
+/** Retrouve, parmi des ids, celui dont l'empreinte est donnée ; null sinon. */
+export function idZurEmpreinte(ids, e) {
+  const ziel = String(e || "");
+  if (!ziel || !ids) return null;
+  for (const id of ids) if (id != null && empreinte(id) === ziel) return String(id);
+  return null;
+}
+
+/** La clé d'Akte d'une adresse, à partir des semaines chargées ; null si la semaine manque. */
+export function akteSchluessel(weeks, objekt) {
+  if (!objekt || objekt.art !== "akte") return null;
+  const i = wocheAusSegment(weeks, objekt.kw);
+  return i < 0 ? null : `${weeks[i].tag}|${objekt.bi}`;
+}
+
+/** L'objet « akte » d'une clé `<weekTag>|<bi>`, à partir des semaines chargées. */
+export function akteObjekt(weeks, baustelleKey) {
+  const m = /^(.*)\|(\d{1,4})$/.exec(String(baustelleKey || ""));
+  if (!m || !Array.isArray(weeks)) return null;
+  const w = weeks.find((x) => x && x.tag === m[1]);
+  const kw = w ? kwSegment(w.monday) : "";
+  return kw ? { art: "akte", kw, bi: Number(m[2]) } : null;
+}

@@ -18038,8 +18038,40 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 }
 /* ---- fin LE BANDEAU DE LA SESSION ---- */
 
+/* ---- LE FIL D ARIANE (clause 407, lot N2 ; clause 417, reponse 6A) ----
+   Une ligne fine sous la barre du haut : Gruppe, Schirm, Woche, Sache.
+   Les jetons de role de la coque seulement (--tinte, --tx-muted,
+   --akzent-tx, --fokus) : les deux themes suivent sans une ligne de plus.
+   Au telephone la liste se replie sur le seul niveau parent, derriere
+   « ‹ », a hauteur de pouce. */
+.nav-faden{display:flex;align-items:center;gap:var(--sp-2);min-width:0;
+ padding:var(--sp-1) 26px var(--sp-2);font-size:var(--t-klein);line-height:var(--lh-eng);color:var(--tx-muted)}
+.nav-faden-liste{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1);min-width:0;
+ list-style:none;margin:0;padding:0}
+.nav-faden-liste>li{display:inline-flex;align-items:center;gap:var(--sp-1);min-width:0}
+.nav-faden-sep{opacity:.55}
+.nav-faden-teil,.nav-faden-zurueck{background:none;border:0;border-radius:var(--sp-1);padding:2px var(--sp-1);
+ font:inherit;color:inherit;cursor:pointer;overflow-wrap:break-word;text-align:left}
+.nav-faden-teil:hover,.nav-faden-zurueck:hover{color:var(--akzent-tx);text-decoration:underline;text-underline-offset:3px}
+.nav-faden-teil:focus-visible,.nav-faden-zurueck:focus-visible{outline:2px solid var(--fokus);outline-offset:1px}
+.nav-faden-hier{font-weight:var(--fw-stark);color:var(--tinte);overflow-wrap:break-word}
+.nav-faden-zurueck{display:none}
+.nav-faden-link{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;gap:var(--sp-1);
+ background:none;border:0;border-radius:var(--sp-1);padding:2px var(--sp-1);font:inherit;color:inherit;cursor:pointer;white-space:nowrap}
+.nav-faden-link:hover{color:var(--akzent-tx)}
+.nav-faden-link:focus-visible{outline:2px solid var(--fokus);outline-offset:1px}
+@media screen and (max-width:640px){
+ .nav-faden{padding:0 14px var(--sp-1)}
+ .nav-faden-liste{display:none}
+ .nav-faden-zurueck{display:inline-flex;align-items:center;gap:var(--sp-1);min-height:var(--tap);font-weight:var(--fw-stark)}
+ .nav-faden-link{min-height:var(--tap);min-width:var(--tap);justify-content:center}
+ .nav-faden-link-wort{display:none}
+}
+@media print{.nav-faden{display:none}}
+/* ---- fin LE FIL D ARIANE ---- */
+
 /* ============================================================
-   LA FINITION, 07.10.2026. Wortlaut 420, 421, 422 :
+   LA FINITION, 07.10.2026. Wortlaut 421, 422, 423 (et 420, la bande Josan) :
    « c est beau mais ca peut etre bien plus chic rafinnee ,professionnel et
    beau », « non les emojis sont bien j aime », « mm ceci doit etre plus
    raffiner et plus premium et ce partt ds l app ».
@@ -18047,13 +18079,13 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    bureau, des aplats beiges sur le geste principal, des phrases entieres en
    rouge, des cadres dans des cadres. Ce bloc vient EN DERNIER dans la
    feuille : il ne reecrit aucune regle, il pose la finition par-dessus.
-   Les emojis restent (421). Le pouce garde ses 44 px au telephone : toutes
+   Les emojis restent (422). Le pouce garde ses 44 px au telephone : toutes
    les hauteurs compactes vivent sous min-width:621px, la regle generale du
    telephone (button, .btn, .chip : 44 px) reste maitresse sous 620 px.
    Jetons seulement : aucune couleur en dur, aucun degrade, aucun !important.
    ============================================================ */
 
-/* 1 · LES PRIMITIVES PARTAGEES, PARTOUT DANS L APP (422). La graisse du
+/* 1 · LES PRIMITIVES PARTAGEES, PARTOUT DANS L APP (423). La graisse du
    geste passe de 800 a 600, le liseré de 1,5 px a 1 px, le survol ne saute
    plus : il eclaircit. Le bouton principal garde l or de la maison, mais
    plus son halo de 18 px. */
@@ -18067,7 +18099,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 .pa2-chip-an{background:var(--akzent-weich);border-color:var(--akzent);color:var(--akzent-tx)}
 .sm-chip{font-weight:var(--fw-text)}
 
-/* 2 · JOSAN DENKT MIT (422). La gravite se dit par un point devant la
+/* 2 · JOSAN DENKT MIT (423). La gravite se dit par un point devant la
    phrase, plus par la phrase entiere en rouge ; la dimension est une
    petite capitale avec son embleme, plus une pastille ; les trois gestes
    sont compacts et fins, a droite de la phrase au bureau ; le geste qui
@@ -18114,7 +18146,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
  .jd-g{min-height:32px;padding:0 var(--sp-3)}
 }
 
-/* 3 · LE WOCHENPLAN, LA TETE (420). La densite est un selecteur segmente
+/* 3 · LE WOCHENPLAN, LA TETE (421). La densite est un selecteur segmente
    fin, plus trois pilules dorees ; le compte des incompletes est une
    etiquette rouge pale, plus un aplat bordeaux plein ; le sommaire et les
    deux sauts sont des gestes de filet. */
@@ -18140,7 +18172,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
  .wm-inhalt summary{display:inline-flex;align-items:center}
 }
 
-/* 4 · LE WOCHENPLAN, LA GRILLE (420). Les etiquettes du bandeau perdent
+/* 4 · LE WOCHENPLAN, LA GRILLE (421). Les etiquettes du bandeau perdent
    leur pastille : du texte fin, la couleur reservee au point qui le
    precede. Les sigles de fonction perdent leur pave beige. Les jours vides
    ne dessinent plus un pointille appuye : un filet a peine visible, le +
@@ -18170,7 +18202,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 .wm-linien .wm-kopf .wm-n{font-weight:var(--fw-text)}
 .wm-linien .wm-kopf.today{border-bottom:2px solid var(--akzent)}
 .wm-linien .wm-kopf.today .wm-n{color:var(--akzent-tx)}
-/* 5 · LES OUTILS DANS LE BAUSTELLENKASTEN (423). « n oublie pas les outils
+/* 5 · LES OUTILS DANS LE BAUSTELLENKASTEN (424). « n oublie pas les outils
    de duplication ,et tt ce que je t ai demander..qui doit etre dans le
    baustellekasten..fruhschicht , spaet usw ». Une rangee « Schichten »
    (Frueh, Tag, Spaet, Nacht, rund um die Uhr, Soll) sous les jours, et
@@ -18210,7 +18242,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
  .wm-linien .wm-band .wm-zl-plus{min-height:var(--tap)}
  .wm-linien .wm-k1 .wm-dup{display:inline-flex}
 }
-/* 6 · ENCORE PLUS BEAU (424, « je trouve que ca peut etre plus beau »).
+/* 6 · ENCORE PLUS BEAU (425, « je trouve que ca peut etre plus beau »).
    Un seul liseré rouge : la Schicht incomplete le porte, la ligne ne le
    double plus (sa marque reste dans le bandeau, « N unvollstaendig »).
    Les etiquettes du bandeau se centrent sur le nom au lieu de s aligner
