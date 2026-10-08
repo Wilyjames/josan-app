@@ -23,7 +23,13 @@ describe("Wortlaut 435 bis · effacer une ligne de personne", () => {
     const q = corps.indexOf("await frage(");
     expect(q).toBeGreaterThan(0);
     expect(q).toBeLessThan(corps.indexOf("splice(pi,1)"));
-    expect(corps).toMatch(/namen\.length&&!await frage/);
+    // 08.10.2026 · LAUF 3 (Gate Sweep G2) : la question n'est posée que si la
+    // rangée porte des noms, et elle demande désormais le motif (pflicht) ;
+    // un abandon ou un motif vide n'efface rien.
+    expect(corps).toMatch(/if\(namen\.length\)\{\s*const a=await frage\(/);
+    expect(corps).toMatch(/eingabe:\{label:tt\("Grund \(Pflicht\)"\),pflicht:true\}/);
+    expect(corps).toMatch(/if\(!\(a&&a\.ok\)\)return;/);
+    expect(corps).toMatch(/if\(!zeileGrund\)return;/);
   });
   it("les confirmés reconfirment avant le retrait", () => {
     expect(corps.indexOf("meldeAenderung(bi,d)")).toBeGreaterThan(0);
@@ -34,7 +40,8 @@ describe("Wortlaut 435 bis · effacer une ligne de personne", () => {
   });
   it("trace au Verlauf et toast", () => {
     expect(corps).toMatch(/logEreignis\(\{domaene:"plan",aktion:"personenzeile_geloescht",ref:week\.tag/);
-    expect(corps).toContain('details:{bi,pi}');
+    // le motif entre au Verlauf avec la rangée (08.10, Gate Sweep G2)
+    expect(corps).toContain('details:{bi,pi,grund:zeileGrund}');
     expect(corps).toContain('toast(tt("Zeile gelöscht"))');
   });
   it("le bouton porte l ancre, caché en nurLesen, dans la rangée du Kasten", () => {
