@@ -18,7 +18,8 @@
 //  et un sous-fait qui rattache REFUSE de choisir quand deux Rechnungen
 //  répondent pour la même Baustelle.
 // ============================================================
-import { gestenLesen, gesteErgebnis, uhrSetzen, berlin, texte, baustelleName, maName, warten, klick, feld, schreibungenAbwarten } from "./_vt2609-kampagne.mjs";
+import { gestenLesen, gesteErgebnis, uhrSetzen, berlin, texte, baustelleName, maName, warten, klick, feld, schreibungenAbwarten, DATENSATZ } from "./_vt2609-kampagne.mjs";
+import { wahlOptionenLesen } from "./_hauswahl.mjs";
 import { naviZu, aufDerMaison } from "./_a9-navi.mjs";
 import { anfangLnb, dateLabelDe, semaineDuJour, karteLire, karteKlick, atteindreEcran, unGeste } from "./rz-lnb-ln.schirm.mjs";
 import { unGesteRechnung, lignesZugeordnet, choisirOptionContenant } from "./rz-lnb-rechnung.schirm.mjs";
@@ -186,7 +187,20 @@ async function reopenPoser(page, o, tag, baustelle) {
   if (etat.disabled) return { statut: "BLOCKED", lu: avant.slice(0, 240), grund: `bouton « Entscheidung zurücknehmen » DÉSACTIVÉ${etat.titel ? " — " + etat.titel : ""}` };
   if (!(await karteKlick(page, baustelleTxt, tagLabel, "Entscheidung zurücknehmen"))) return { statut: "BLOCKED", lu: avant.slice(0, 240), grund: "clic impossible" };
   await warten(700);
-  const motif = await feld(page, "Grund (Pflicht)", "Sonde VT2609 (F3) — reprise de décision, fin de l'Abschnitt 2");
+  // Audit 3 (08.10) : le motif se pose DANS la carte épinglée (panneau
+  // « ↩ Entscheidung zurücknehmen », LnManagementView.jsx l.617). `feld` sur
+  // toute la page prenait le premier « Grund (Pflicht) » venu, celui d'une
+  // autre carte ou d'un autre panneau resté ouvert.
+  const motif = await page.evaluate(({ baustelleTxt, tagLabel, uhr, wert }) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const c = [...document.querySelectorAll(".ln-card")].find((el) => { const t = n(el.innerText); return t.includes(baustelleTxt) && t.includes(tagLabel) && (!uhr || t.includes(uhr)); });
+    const el = c && [...c.querySelectorAll(".ln-panel input.inp")].find((x) => x.placeholder === "Grund (Pflicht)" && x.getBoundingClientRect().width > 0);
+    if (!el) return false;
+    el.focus(); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, wert);
+    el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true }));
+    return true;
+  }, { baustelleTxt, tagLabel, uhr: uhr || "", wert: "Sonde VT2609 (F3) — reprise de décision, fin de l'Abschnitt 2" });
+  await warten(400);
   if (!motif) return { statut: "FAIL", lu: avant.slice(0, 240), grund: "le champ « Grund (Pflicht) » ne s'est pas rempli" };
   const avantToasts = await toastsLire(page);
   if (!(await karteKlick(page, baustelleTxt, tagLabel, "Zurücknehmen"))) return { statut: "FAIL", lu: avant.slice(0, 240), grund: "bouton « Zurücknehmen » introuvable ou désactivé (motif vide ?)" };
@@ -263,6 +277,21 @@ async function anschreibenPoser(page, o, tag, baustelle) {
 }
 
 const BAUSTELLEN = KEYS_DES_SOLS;
+
+/** L'homme que nomme une carte : son code (« M07 ») ou son nom du sol, le
+ *  premier rencontré dans le texte. `null` quand la carte n'en nomme aucun. */
+function maIdAusKarte(texteCarte) {
+  const t = String(texteCarte || "");
+  let best = null;
+  for (const m of (DATENSATZ.mitarbeiter || [])) {
+    const marken = [String(m.id || "").toUpperCase(), m.name].filter(Boolean);
+    for (const mk of marken) {
+      const i = mk.length > 3 ? t.indexOf(mk) : t.search(new RegExp(`\\b${mk}\\b`));
+      if (i >= 0 && (!best || i < best.i)) best = { i, id: m.id };
+    }
+  }
+  return best ? best.id : null;
+}
 
 /** 11.09 (F3) — MÊME GARDE QUE LA SONDE MASTER. « Execution context was
  *  destroyed » (BEFUNDE n°31) tue le premier geste et laisse les suivants
@@ -493,8 +522,15 @@ async function gesteFinAbschnitt1(page, o, g) {
     // maId inconnu à l'avance : on relit l'équipe de la carte pour le nommer.
     const lu = await septCartesLire(page, o, tag);
     const carte = lu.ok ? lu.cartes.find((c) => c.baustelle === baustelle) : null;
-    const nomEquipe = carte && carte.texte ? (carte.texte.match(/M\d\d [A-ZÄÖÜ][\wäöüß]+(?: [A-ZÄÖÜ][\wäöüß]+)?/) || [])[0] : null;
-    gg.params.maId = nomEquipe ? nomEquipe.slice(0, 3).toLowerCase() : "m01";
+    // Audit 3 (08.10) : depuis les formes réelles (décision 456) la carte écrit
+    // le NOM du sol, plus le code « M01 » ; et quand personne n'était lu, la
+    // recette prenait « m01 » au hasard. L'homme se reconnaît par son code OU
+    // son nom ; si la carte n'en nomme aucun, l'état n'est pas posé.
+    gg.params.maId = carte && carte.texte ? maIdAusKarte(carte.texte) : null;
+    if (!gg.params.maId) {
+      resultats[label] = { statut: "BLOCKED", lu: carte && carte.texte ? carte.texte.slice(0, 200) : null, grund: `la carte ${baustelle} du ${tag} ne nomme aucun homme du sol (ni code ni nom) : l'état « ${zustand} » n'est pas posé sur un homme deviné` };
+      return;
+    }
     const capture = { assertions: [], mesures: {} };
     const oLocal = { ok: (c, p) => capture.assertions.push({ ok: c, phrase: p }), mesure: (k, v) => { capture.mesures[k] = v; }, attendre: warten };
     await unGeste(page, oLocal, gg);
@@ -639,10 +675,12 @@ async function gesteRechnungB05B07(page, o, g) {
       await warten(700);
       await klick(page, "Manuell (eine Baustelle)");
       await warten(400);
-      const options = await page.evaluate(() => {
-        const sel = [...document.querySelectorAll("select")].find((s) => [...s.options].some((o) => /^Nr\./.test(o.text || "")));
-        return sel ? [...sel.options].map((o) => o.text) : null;
-      });
+      // Audit 3 (08.10) : le choix « ① Rechnung aus dem Ausgang » est une
+      // JosanWahl (RechnungAbgleich.jsx l.181) ; ses options n'existent que
+      // feuille ouverte. On les lit par le sélecteur de la maison, la feuille
+      // est refermée sans rien choisir.
+      const lesOptions = await wahlOptionenLesen(page, { innerhalb: { sel: ".ln-panel", hat: ".jw-knopf", text: "Rechnung aus dem Ausgang", textSel: ".ln-panel-t", genau: false }, index: 0 });
+      const options = lesOptions.ok ? lesOptions.optionen.map((x) => x.text) : null;
       // Le numéro de la Rechnung STORNÉE se lit dans la PHRASE du geste : le
       // cahier est son seul écrivain, le sol ne la porte pas (voir plus bas).
       const stornoNr = (String(g.text || "").match(/\bRE-[A-Z0-9-]*-S\b/) || [])[0] || null;
@@ -755,8 +793,13 @@ async function gesteFinAbschnitt3(page, o, g) {
   const resultats = {};
   const lu = await septCartesLire(page, o, tag);
   const cibleKlaerung = lu.ok ? lu.cartes.find((c) => c.texte && /ANGEFORDERT/i.test(c.texte)) : null;
-  if (cibleKlaerung) {
-    const gg = { id: `${g.id}:klaerung`, tag, params: { baustelle: cibleKlaerung.baustelle, maId: "m01", tag, zustand: "klaerung" } };
+  // Audit 3 (08.10) : l'homme de la Klärung est celui que la carte nomme,
+  // jamais « m01 » écrit ici.
+  const maKlaerung = cibleKlaerung ? maIdAusKarte(cibleKlaerung.texte) : null;
+  if (cibleKlaerung && !maKlaerung) {
+    resultats.klaerung = { statut: "BLOCKED", grund: `la carte ${cibleKlaerung.baustelle} ne nomme aucun homme du sol : la Klärung n'est pas posée sur un homme deviné` };
+  } else if (cibleKlaerung) {
+    const gg = { id: `${g.id}:klaerung`, tag, params: { baustelle: cibleKlaerung.baustelle, maId: maKlaerung, tag, zustand: "klaerung" } };
     const cap = { mesures: {} };
     await unGeste(page, { ok: () => {}, mesure: (k, v) => { cap.mesures[k] = v; }, attendre: warten }, gg);
     resultats.klaerung = cap.mesures[`geste:${gg.id}`] || { statut: "FAIL" };

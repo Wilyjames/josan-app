@@ -413,7 +413,7 @@ export const probe = {
               const k = document.querySelector('#k2-detail [data-anker="plan-assistent-knopf"]');
               const bouton = k ? n(k.innerText) : null;
               const gesperrtLigne = [...document.querySelectorAll("#k2-detail .fns")].map((e) => n(e.innerText)).find((t) => /^⛔ Gesperrt/.test(t));
-              // Les écartés par la porte : « Nom — motif », tels que le panneau les nomme.
+              // Les écartés par la porte : le nom puis le motif, tels que le panneau les nomme.
               const gesperrtPills = [...document.querySelectorAll('#k2-detail [data-anker^="w4-kandidat-gesperrt-"]')]
                 .map((c) => `${n((c.querySelector(".w4a-kandidat-n") || {}).textContent)} ${n((c.querySelector(".w4a-kandidat-m") || {}).textContent)}`.trim());
               // « 🔒 Nicht verfügbar » : les `.team-pill` de l'en-tête du panneau (App.jsx l.10390).

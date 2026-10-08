@@ -14,6 +14,7 @@
 //  recettes, parce qu'eux seuls savent quel écran ils regardent.
 // ============================================================
 import { warten } from "./_vt2609-kampagne.mjs";
+import { waehlen } from "./_hauswahl.mjs";
 
 export const N = (s) => String(s || "").replace(/\s+/g, " ").trim();
 
@@ -85,22 +86,25 @@ export async function klickIn(page, wurzel, txt, { genau = false, nth = 0, tag =
   }, { wurzel, txt, genau, nth, tag });
 }
 
-/** Pose la valeur d'un <select> par le TEXTE d'une de ses options
- *  (comparaison insensible à la casse, sur inclusion). */
+/** Pose la valeur d'une liste de choix par le TEXTE d'une de ses options
+ *  (égalité d'abord, puis inclusion insensible à la casse).
+ *
+ *  08.10.2026, audit 3 du LAUF 3 : depuis la clause 459 les listes de l'app
+ *  sont des JosanWahl (un bouton `.jw-knopf`, options seulement feuille
+ *  ouverte). L'ancien corps lisait `el.options` sur ce qu'il trouvait : sur
+ *  une JosanWahl il ne trouvait rien (« select absent »), et sur un élément
+ *  sans `.options` il levait une TypeError. Le geste passe maintenant par le
+ *  sélecteur de la maison (_hauswahl.mjs), qui parle aux DEUX formes et le
+ *  dit (`art`). Un sélecteur qui nomme `select` vise aussi la JosanWahl au
+ *  même endroit (`.jw`), dans l'ordre du document : le rang `nth` garde son
+ *  sens d'une forme à l'autre. */
 export async function selectParText(page, selecteur, textContient, { nth = 0 } = {}) {
-  return page.evaluate(({ selecteur, textContient, nth }) => {
-    const n = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
-    const els = [...document.querySelectorAll(selecteur)].filter((e) => e.getBoundingClientRect().height > 0);
-    const el = els[nth];
-    if (!el) return { ok: false, grund: `select « ${selecteur} » #${nth} absent (${els.length} vu(s))` };
-    const opt = [...el.options].find((o) => n(o.text) === n(textContient))
-      || [...el.options].find((o) => n(o.text).includes(n(textContient)));
-    if (!opt) return { ok: false, grund: `aucune option « ${textContient} »`, optionen: [...el.options].map((o) => String(o.text || "").trim()).slice(0, 40) };
-    const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-    setter.call(el, opt.value);
-    el.dispatchEvent(new Event("change", { bubbles: true }));
-    return { ok: true, gewaehlt: String(opt.text || "").trim() };
-  }, { selecteur, textContient, nth });
+  const variante = String(selecteur).split(",").map((s) => s.trim()).filter(Boolean)
+    .flatMap((s) => (/(^|[\s>+~])select$/.test(s) ? [s, s.replace(/select$/, ".jw")] : [s])).join(", ");
+  const r = await waehlen(page, null, { sel: variante, index: nth, sichtbar: true }, textContient);
+  return r.ok
+    ? { ok: true, art: r.art, gewaehlt: r.text, treffer: r.treffer }
+    : { ok: false, art: r.art || null, grund: r.grund, optionen: r.optionen || null };
 }
 
 /** Pose une valeur dans le n-ième champ correspondant à `selecteur`

@@ -372,7 +372,11 @@ async function gesteOktober(page, o, g) {
   if (!lu.a110) manque.push(`la retenue Kraftstoff de 110,00 € (somme lue dans l'onglet Abzüge : ${lu.kraftstoff_summe == null ? "—" : lu.kraftstoff_summe.toFixed(2).replace(".", ",")} €)`);
   if (!lu.a1300) manque.push(`les Vorschüsse de 1 300,00 € (somme lue dans l'onglet Abzüge : ${lu.vorschuss_summe == null ? "—" : lu.vorschuss_summe.toFixed(2).replace(".", ",")} €)`);
   if (!lu.datev_erreicht) manque.push(`l'export DATEV (${(lu.datev || {}).grund || "non déclenché"})`);
-  if (lu.nachweise_gerendert !== lu.nachweise_erwartet) manque.push(`les ${lu.nachweise_erwartet} Nachweise (rendus : ${lu.nachweise_gerendert})`);
+  // Audit 3 (08.10) : zéro homme lu donnait « 0 rendu sur 0 attendu », un vert
+  // qui ne pouvait pas rougir. Le choix du Mitarbeiter du Nachweis est une
+  // JosanWahl depuis la clause 459 : `.content select` ne le voit plus.
+  if (!namen.length) manque.push("les Nachweise : aucun Mitarbeiter lu dans le choix du Nachweis (le sélecteur n'est plus un <select>, il faut _hauswahl.mjs)");
+  else if (lu.nachweise_gerendert !== lu.nachweise_erwartet) manque.push(`les ${lu.nachweise_erwartet} Nachweise (rendus : ${lu.nachweise_gerendert})`);
   if (!lu.fuellgrad_im_schirm) manque.push("le « Nachweis-Füllgrad » : le mot n'existe dans AUCUN composant de src/ (cherché) ni sur cet écran — l'application ne porte pas cette notion");
   return { statut: manque.length ? "BLOCKED" : "PASS", lu,
     grund: manque.length
@@ -389,6 +393,16 @@ export const probe = {
     if (!(await anfang(page, o))) { for (const g of gesten) gesteErgebnis(o, g, "BLOCKED", null, "session absente"); return; }
     for (const g of [...gesten].sort((a, b) => String(a.tag).localeCompare(String(b.tag)))) {
       const was = (g.params || {}).was;
+      // 08.10.2026, audit 3 : LA GARDE DE FENÊTRE. Ce corps pose l'horloge au
+      // 02.10 et au 07.10 et libère la paie de SEPTEMBRE : il est écrit pour le
+      // LAUF 2. Appelé par un geste d'une autre fenêtre (le LAUF 3 joue du
+      // 26.11 au 09.12), il reculerait l'horloge et écrirait une Freigabe sur
+      // un mois que ce lauf ne joue pas. On refuse avant d'agir, motif nommé.
+      if (!/^2026-10-/.test(String(g.tag || ""))) {
+        gesteErgebnis(o, g, "BLOCKED", { tag: g.tag, was },
+          `rz-frei-lohn-f1 est écrit pour octobre 2026 (horloge au 02.10 et au 07.10, Freigabe de septembre) : le geste du ${g.tag} est hors de sa fenêtre, rien n'est ouvert ni posé`);
+        continue;
+      }
       try {
         const r = was === "freigabe-zyklus" ? await gesteFreigabeZyklus(page, o, g)
           : was === "oktober" ? await gesteOktober(page, o, g)

@@ -88,7 +88,7 @@ export const probe = {
       return { ok: true, texte: n(b.innerText) };
     });
     o.mesure("ouverture_fil", ouvert);
-    o.ok(ouvert.ok, `un fil de chat est ouvert${ouvert.ok ? "" : " — l'onglet ma-tab-chat est absent de l'ecran"}`);
+    o.ok(ouvert.ok, `un fil de chat est ouvert${ouvert.ok ? "" : " : l'onglet ma-tab-chat est absent de l'ecran"}`);
     if (!ouvert.ok) return;
     await warten(2500);
 
