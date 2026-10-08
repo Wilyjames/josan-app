@@ -564,7 +564,7 @@ import { AUSGABE_TYPEN, FIN_DEF, normFin, KM_EINHEIT, KM_KAT, isRegStorno, build
 // enfin, comme la suppression le fait depuis toujours. La fonction est PURE :
 // cet écran lui passe ce qu'il a lu, elle rend ce qu'il doit écrire.
 import { baustellenLoeschplan, baustelleSidecarsLoeschen, nachDuplikationReindexieren,
-  DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER } from "../lib/baustelleCascade.js";
+  DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER, nachZeilenLoeschungReindexieren } from "../lib/baustelleCascade.js";
 import { VERTRAGSARTEN, STEUERKLASSEN, steuerklasseLabel } from "../lib/vertrag.js";
 // Bloc 6 (Wortlaut 41/42) : les deux interrupteurs du master.
 import { setGlobalDemo, kuerzlichGeschrieben, antwortAnwenden } from "../lib/storage.js";
@@ -8735,6 +8735,21 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
     logEreignis({domaene:"plan",aktion:"personenzeile_geloescht",ref:week.tag,vorher:namen.join(", ")||null,nachher:null,
       details:{bi,pi}}).catch(()=>{});
     toast(tt("Zeile gelöscht"));
+    // Wortlaut 456 ③ (08.10.2026) : les rangées sous `pi` sont remontées d'un
+    // cran ; leurs Bestätigungen et leurs constats de Durchführung, clés par
+    // POSITION (`b:t:p`), remontent avec elles, celles de la rangée effacée
+    // partent (lib/schichtSpeicher.js). Les fils de chat ne portent pas la
+    // rangée : rien à déplacer. Best-effort APRÈS le geste, comme dupB ; un
+    // échec se DIT, un décalage muet serait la faute qu'on répare.
+    const tagW=week.tag;
+    (async()=>{try{
+      await bestaetigungRepository.zeileEntfernt(tagW,bi,pi);
+      const alt=await sGet("state:durchfuehrung",{});
+      const r=nachZeilenLoeschungReindexieren({weekTag:tagW,speicher:{"state:durchfuehrung":alt||{}}},bi,pi);
+      if(r.geaendert.length){const neu=r.speicher["state:durchfuehrung"];
+        await sSeriell("state:durchfuehrung",()=>sSet("state:durchfuehrung",neu));setDurchfuehrung(neu);}
+    }catch(e){console.warn("[plan] zeile-reindex",e);
+      toast(tt("Die Nummerierung konnte nicht überall nachgezogen werden — bitte die Seite neu laden."),"err");}})();
   };
   const addP=(bi,d)=>{
     const pi=(week&&week.blocks[bi]&&week.blocks[bi].pers.length)||0;
