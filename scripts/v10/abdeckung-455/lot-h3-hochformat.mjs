@@ -148,7 +148,11 @@ async function wochenplanLesen(page, fenster) {
     await page.evaluate(() => scrollTo(0, 0)); await warte(300);
     r[th] = await page.evaluate(() => {
       const q = (a) => document.querySelector(`[data-anker="${a}"]`);
-      const raster = q("wochenplan.raster");
+      // La grille se mesure à son conteneur .wm (sa barre des jours comprise), comme le relevé de la clause
+      // 474 (responsive-474-messen.mjs) et la mesure du 502 (1 203 px à 375 x 812) : wochenplan.raster vit
+      // dans .wm, sous la barre des jours qui fait partie de la grille.
+      const raster0 = q("wochenplan.raster");
+      const raster = raster0 ? (raster0.closest(".wm") || raster0) : null;
       const rTop = raster ? raster.getBoundingClientRect().top + scrollY : null;
       const vis = (e) => { const b = e.getBoundingClientRect(); const s = getComputedStyle(e); return b.width > 0 && b.height > 0 && s.display !== "none" && s.visibility !== "hidden"; };
       const darueber = rTop == null ? [] : [...document.querySelectorAll(".geld-banner, .pa2, .jd-band, .josan-band, [data-anker='josan-band'], .card.ja")]
