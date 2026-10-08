@@ -163,11 +163,11 @@ describe("② S59 — la prop est le SEUL arbitre entre la liste gravee et la ma
     // Ce que le mesureur a lu : selecteurs armes, et le chip « ↺ » de la
     // ligne reglee BIEN PRESENT — il faut qu'il existe pour que sa
     // disparition prouve quelque chose.
-    expect(avant).toMatch(/class="inp ki-wahl"/);
-    expect(avant).not.toMatch(/class="inp ki-wahl"[^>]*disabled/);
+    expect(avant).toMatch(/class="jw inp ki-wahl"/);
+    expect(avant).not.toMatch(/class="jw inp ki-wahl"><button[^>]*disabled/);
     expect(avant).toContain("ki-reset");
     // Ce que le tableau d'impact demande : selecteurs desarmes, chip parti.
-    expect(pendant).toMatch(/class="inp ki-wahl"[^>]*disabled/);
+    expect(pendant).toMatch(/class="jw inp ki-wahl"><button[^>]*disabled/);
     expect(pendant).not.toContain("ki-reset");
     // Retirer le droit d'ECRIRE n'aveugle pas : les chiffres restent lisibles.
     expect(pendant).toContain("KOSTEN-INVENTAR");

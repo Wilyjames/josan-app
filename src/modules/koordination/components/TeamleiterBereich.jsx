@@ -12,6 +12,7 @@
 //    · ueberwachung  — Überwachung der zugewiesenen Aufgaben (Organisation)
 // ============================================================
 import { useMemo, useRef, useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { isoDay, dateLabel } from "../../../lib/dates.js";
@@ -527,14 +528,14 @@ function AufgabeFormular({ start, onSave, onClose, akteur }) {
       <div className="kf-item-h"><b className="kf-item-t">📌 {tt("Aufgabe zuweisen")}</b></div>
       <div className="fp-form">
         <label className="lbl">{tt("An Abteilung")} *
-          <select className="inp" value={f.besitzerRolle} onChange={(e) => patch({ besitzerRolle: e.target.value })}>
+          <JosanWahl className="inp" value={f.besitzerRolle} onChange={(e) => patch({ besitzerRolle: e.target.value })}>
             <option value="">{tt("— wählen —")}</option>
             {KOORD_ROLLEN.map((r) => <option key={r} value={r}>{rolleLabel(r)}</option>)}
-          </select></label>
+          </JosanWahl></label>
         <label className="lbl">{tt("Priorität")}
-          <select className="inp" value={f.prioritaet} onChange={(e) => patch({ prioritaet: e.target.value })}>
+          <JosanWahl className="inp" value={f.prioritaet} onChange={(e) => patch({ prioritaet: e.target.value })}>
             {TODO_PRIO.map((p) => <option key={p} value={p}>{tt(prioInfo(p).label)}</option>)}
-          </select></label>
+          </JosanWahl></label>
         {/* 04.09 (18 h 20), Wilfrid : « là où il y a les dates, il y a trop
             d'espace ». Une date se lit en 12 caractères — largeur NOMMÉE
             (`.inp.w-datum`), jamais une colonne pleine largeur. */}
@@ -988,26 +989,26 @@ export function AlleAufgaben({ ko, toast, akteur, startRolle = "" }) {
               largeur d'une date (`.w-datum`) — Wilfrid, 18 h 20. */}
           <div className="taa-filter no-print">
             <div className="taa-f"><span className="lbl">{tt("Abteilung")}</span>
-              <select className="inp sm" aria-label={tt("Abteilung")} value={fRolle} onChange={(e) => setFRolle(e.target.value)}>
+              <JosanWahl className="inp sm" aria-label={tt("Abteilung")} value={fRolle} onChange={(e) => setFRolle(e.target.value)}>
                 <option value="">{tt("alle Abteilungen")}</option>
                 {KOORD_ROLLEN.map((r) => <option key={r} value={r}>{rolleLabel(r)}</option>)}
-              </select></div>
+              </JosanWahl></div>
             <div className="taa-f"><span className="lbl">{tt("Status")}</span>
-              <select className="inp sm" aria-label={tt("Status")} value={fStatus} onChange={(e) => setFStatus(e.target.value)}>
+              <JosanWahl className="inp sm" aria-label={tt("Status")} value={fStatus} onChange={(e) => setFStatus(e.target.value)}>
                 <option value="">{tt("alle Status")}</option>
                 {TODO_STATUS.map((s) => <option key={s} value={s}>{tt(statusInfo(s).label)}</option>)}
-              </select></div>
+              </JosanWahl></div>
             <div className="taa-f"><span className="lbl">{tt("Quelle")}</span>
-              <select className="inp sm" aria-label={tt("Quelle")} value={fQuelle} onChange={(e) => setFQuelle(e.target.value)}>
+              <JosanWahl className="inp sm" aria-label={tt("Quelle")} value={fQuelle} onChange={(e) => setFQuelle(e.target.value)}>
                 <option value="">{tt("alle Quellen")}</option>
                 {TODO_QUELLE.map((q) => <option key={q} value={q}>{tt(quelleInfo(q).label)}</option>)}
-              </select></div>
+              </JosanWahl></div>
             {/* Bloc 26 : priorité, Mitarbeiter, échéance (von–bis), date. */}
             <div className="taa-f"><span className="lbl">{tt("Priorität")}</span>
-              <select className="inp sm" aria-label={tt("Priorität")} value={fPrio} onChange={(e) => setFPrio(e.target.value)}>
+              <JosanWahl className="inp sm" aria-label={tt("Priorität")} value={fPrio} onChange={(e) => setFPrio(e.target.value)}>
                 <option value="">{tt("alle Prioritäten")}</option>
                 {TODO_PRIO.map((p) => <option key={p} value={p}>{tt(prioInfo(p).label)}</option>)}
-              </select></div>
+              </JosanWahl></div>
             <div className="taa-f"><span className="lbl">{tt("Mitarbeiter")}</span>
               <input className="inp sm w-kurz" aria-label={tt("Mitarbeiter")} placeholder={tt("Mitarbeiter …")}
                 value={fPerson} onChange={(e) => setFPerson(e.target.value)} /></div>
@@ -1289,16 +1290,16 @@ function ZieleTab({ ko, toast, akteur = "teamleiter" }) {
             <div className="kf-item blau koo-form">
               <div className="fp-form">
                 <label className="lbl">{tt("Periode")}
-                  <select className="inp" value={form.periode} onChange={(e) => setForm({ ...form, periode: e.target.value })}>
+                  <JosanWahl className="inp" value={form.periode} onChange={(e) => setForm({ ...form, periode: e.target.value })}>
                     <option value="tag">{tt("Tag")}</option><option value="woche">{tt("Woche")}</option>
-                  </select></label>
+                  </JosanWahl></label>
                 <label className="lbl">{tt("Datum")} *
                   <DatumFeld className="inp" value={form.datum} onChange={(e) => setForm({ ...form, datum: e.target.value })} /></label>
                 <label className="lbl">{tt("Abteilung (optional)")}
-                  <select className="inp" value={form.rolle} onChange={(e) => setForm({ ...form, rolle: e.target.value })}>
+                  <JosanWahl className="inp" value={form.rolle} onChange={(e) => setForm({ ...form, rolle: e.target.value })}>
                     <option value="">{tt("— alle —")}</option>
                     {KOORD_ROLLEN.map((r) => <option key={r} value={r}>{rolleLabel(r)}</option>)}
-                  </select></label>
+                  </JosanWahl></label>
                 <label className="lbl taa-breit">{tt("Titel")} *
                   <input className="inp" value={form.titel} onChange={(e) => setForm({ ...form, titel: e.target.value })} /></label>
                 <label className="lbl taa-breit">{tt("Beschreibung")}

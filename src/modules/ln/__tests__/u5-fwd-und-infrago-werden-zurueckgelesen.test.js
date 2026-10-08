@@ -143,17 +143,20 @@ describe("FWD — trois jours, vingt salariés", () => {
     expect(gelesen.text).not.toMatch(/\bOK\b/);
   }, 60000);
 
-  it("ce que la maison ne sait pas s'imprime « zu ergänzen », jamais un exemple", async () => {
+  // 08.10.2026 · Wortlaut 450 : la feuille annexe (« Noch zu ergänzen », les
+  // avertissements de la maison) n'a plus sa place dans la pièce. Le manque
+  // reste dit à l'écran ; la pièce ne l'invente pas, et ne le recopie pas.
+  it("ce que la maison ne sait pas reste un manque de l'écran, jamais un exemple, plus une feuille de la pièce", async () => {
     const einsaetze = dreiTageZwanzig().slice(0, 3);
     const v = lnwVorbereiten({ kunde: FWD, einsaetze, ist: istAlle(einsaetze), kopf: KOPF }).vorbereitungen[0];
     const dok = neuesDokument({ id: "dok-p-fwd3", jetzt: "2026-09-30T06:00:00.000Z", ...v.entwurf });
     const gelesen = await pdfLesen(await dokumentPdfBytes(v.gabarit, dok, { erstelltAm: "30.09.2026" }));
-    expect(gelesen.text).toContain(ZU_ERGAENZEN_TEXT);
-    expect(gelesen.text).toContain("Noch zu ergänzen");
+    expect(gelesen.text).not.toContain(ZU_ERGAENZEN_TEXT);
+    expect(gelesen.text).not.toContain("Noch zu ergänzen");
     // Le numéro du carnet FWD vaut sept chiffres sur la pièce mesurée : aucun
     // numéro de cette forme ne doit apparaître sur une feuille de la maison.
     expect(gelesen.text).not.toMatch(/\b2478386\b/);
-    expect(gelesen.text).toContain(MATERIAL_HINWEIS.slice(0, 40));
+    expect(gelesen.text).not.toContain(MATERIAL_HINWEIS.slice(0, 40));
   }, 60000);
 });
 
@@ -224,7 +227,10 @@ describe("InfraGO — une nuit", () => {
     expect(gelesen.text).toContain("Leistungsnachweis - Nr.:");
     expect(gelesen.text).toContain("Einsatzort:");
     // La zone bureau est là, et elle dit à qui elle appartient.
-    expect(gelesen.text).toContain(INFRAGO_BUERO_HINWEIS.slice(0, 45));
+    // 08.10.2026 · Wortlaut 450 : c'est l'ORIGINAL qui le dit ; l'avertissement
+    // de la maison ne sort plus sur une feuille annexe.
+    expect(gelesen.text).toContain("*** Im Büro auszufüllen!!! ***");
+    expect(gelesen.text).not.toContain(INFRAGO_BUERO_HINWEIS.slice(0, 45));
     // Les douze lignes provisoires de la clause 223 sont TOMBÉES : les trois
     // manuels écrivent « Ein Blatt hat 10 Zeilen », et il n'y a plus de
     // question ouverte à afficher.

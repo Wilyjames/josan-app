@@ -8,6 +8,7 @@
 //  et boutons d'appel (tel:/WhatsApp) sur chaque membre — Wortlaut §14 + §16.
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { berlinZeit } from "../../../lib/dates.js";
 import { aktiveBaustellenNamen } from "../../../lib/woche.js";
@@ -156,22 +157,22 @@ export default function SakraKanal({ data, mich, toast }) {
             <div className="kanal-compose no-print">
               {/* Bloc 8 : une personne précise OU PLUSIEURS destinataires (chips). */}
               <div className="kf-lt-akt" style={{ marginBottom: 4 }}>
-                <select className="inp no-print w-kurz" value=""
+                <JosanWahl className="inp no-print w-kurz" value=""
                   onChange={(e) => zielHinzu(e.target.value)}
                   title={tt("Eine Nachricht kann EINE Person oder MEHRERE gezielt erreichen — archiviert mit Datum, Absender und Empfängern")}>
                   <option value="">{ziele.length ? tt("+ weiterer Empfänger") : tt("An alle im Kanal")}</option>
                   {(kanal.mitglieder || []).map((m) => <option key={m.id || m.name} value={m.id || m.name}>@ {m.name}</option>)}
-                </select>
+                </JosanWahl>
                 {ziele.map((z) => (
                   <span key={z.id || z.name} className="wchip">@ {z.name}
                     <button className="linkbtn" style={{ marginLeft: 4 }}
                       onClick={() => setZiele((l) => l.filter((x) => (x.id || x.name) !== (z.id || z.name)))}>✕</button></span>))}
                 {/* Bloc 8 : rattacher le message à une BAUSTELLE (sans Schicht précise). */}
-                <select className="inp no-print w-kurz" value={anBaustelle}
+                <JosanWahl className="inp no-print w-kurz" value={anBaustelle}
                   onChange={(e) => setAnBaustelle(e.target.value)} title={tt("Nachricht an eine Baustelle heften — im Baustellen-Postfach wiederfindbar")}>
                   <option value="">{tt("🚧 ohne Baustelle")}</option>
                   {baustellen.map((b) => <option key={b} value={b}>🚧 {b}</option>)}
-                </select>
+                </JosanWahl>
               </div>
               <textarea className="inp" rows={2} value={txt} onChange={(e) => setTxt(e.target.value)} onKeyDown={onKey}
                 placeholder={tt("Nachricht an alle Sakras und BÜPs … (Strg/⌘ + Enter zum Senden)")} />

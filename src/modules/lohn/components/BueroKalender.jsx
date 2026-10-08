@@ -57,6 +57,7 @@
 //  lui, une ancre retirée par distraction ne se verrait nulle part.
 // ============================================================
 import { useMemo, useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
@@ -264,12 +265,12 @@ export default function BueroKalender({ monat, sd, bkonfig = {}, liste = null,
             {tt("Anwesend nach Vertrag — geklickt wird nur, wer NICHT da war.")}</span>
         </div>
         <div className="bk-kopf-a">
-          <select className="inp bk-ma" data-anker="bk-mitarbeiter" value={maId}
+          <JosanWahl className="inp bk-ma" data-anker="bk-mitarbeiter" value={maId}
             onChange={(e) => { setMaWahl(e.target.value); zurueck(); }}
             aria-label={tt("Mitarbeiter")}>
             <option value="">{tt("— Mitarbeiter —")}</option>
             {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
-          </select>
+          </JosanWahl>
         </div>
       </div>
 

@@ -46,6 +46,7 @@
 //  est un `GeduldigesFeld` — elle ne refuse pas lettre par lettre.
 // ============================================================
 import { useMemo, useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
@@ -493,12 +494,12 @@ export default function LnDossier({
               <div className="lnd-entscheidung" data-anker="lnd-entscheidung">
                 <label className="lnd-feld">
                   <span className="lbl">{tt("Phase")}</span>
-                  <select className="inp" data-anker="lnd-phase-wahl" value={phaseWahl}
+                  <JosanWahl className="inp" data-anker="lnd-phase-wahl" value={phaseWahl}
                     onChange={(e) => setPhaseWahl(e.target.value)}>
                     {["entwurf", "rueckgabe_erhalten", "in_korrektur", "archiviert"].map((p) => (
                       <option key={p} value={p}>{tt(dossierMeta(p).label)}</option>
                     ))}
-                  </select>
+                  </JosanWahl>
                 </label>
                 <label className="lnd-feld lnd-feld-weit">
                   <span className="lbl">{tt("Grund")}</span>

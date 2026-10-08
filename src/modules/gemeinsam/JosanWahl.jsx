@@ -44,7 +44,13 @@ import { optionenVon } from "./josanWahlOptionen.js";
 // name, required, autoFocus, data-*, style, les gestionnaires de focus. Le
 // reste part donc sur le bouton, tel quel.
 export default function JosanWahl({
-  value, onChange, children, disabled = false, className = "", platzhalter, ...reste
+  // FUSION DU 08.10, et les deux cotes avaient raison sur un point. L autre
+  // fenetre a nomme `data-testid` et `style` un par un ; c est juste, mais le
+  // prochain attribut inconnu se perdrait de nouveau. Le reste part donc en
+  // bloc, ce qui ferme la famille entiere. Et `style` reste sur l ENVELOPPE,
+  // comme elle l avait vu : un `style` pose sur un select visait sa boite,
+  // pas son bouton interieur.
+  value, onChange, children, disabled = false, className = "", platzhalter, style, ...reste
 }) {
   const anker = reste["data-anker"];
   const [offen, setOffen] = useState(false);
@@ -120,7 +126,7 @@ export default function JosanWahl({
   };
 
   return (
-    <div className={"jw" + (className ? " " + className : "")}>
+    <div className={"jw" + (className ? " " + className : "")} style={style}>
       <button type="button" ref={knopf} className="jw-knopf"
         disabled={disabled} {...reste}
         aria-haspopup="listbox" aria-expanded={offen}

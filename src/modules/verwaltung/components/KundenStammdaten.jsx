@@ -31,6 +31,7 @@
 //  de 44 px, mode sombre complet. Chaque texte passe par `tt()`.
 // ============================================================
 import { useMemo, useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 // Les champs libres gardent le texte tapé : le magasin RENVOIE sa valeur, et
@@ -274,7 +275,7 @@ export default function KundenStammdaten({
           <div className="kst-gitter">
             <label className="kst-feld">
               <span>{tt("LNW-Typ")}</span>
-              <select value={fiche.lnwTyp || ""} disabled={!darfSchreiben} title={ohneRecht}
+              <JosanWahl value={fiche.lnwTyp || ""} disabled={!darfSchreiben} title={ohneRecht}
                 onChange={(e) => feldSetzen("lnwTyp", e.target.value)} data-anker="kunden.typ" data-testid="kst-typ">
                 <option value="">{tt("zu ergänzen")}</option>
                 {/* Wortlaut 257 : trois gabarits au choix, et seulement ces trois « pour
@@ -282,7 +283,7 @@ export default function KundenStammdaten({
                     « manuell » garde sa valeur visible pour être corrigée. */}
                 {LNW_TYPEN_MIT_MUSTER.concat(LNW_TYPEN.filter((t) => !LNW_TYPEN_MIT_MUSTER.includes(t) && t === fiche.lnwTyp))
                   .map((t) => <option key={t} value={t}>{tt(LNW_TYP_LABEL[t])}</option>)}
-              </select>
+              </JosanWahl>
             </label>
 
             <label className="kst-feld">
@@ -302,20 +303,20 @@ export default function KundenStammdaten({
 
             <label className="kst-feld">
               <span>{tt("Periodizität")}</span>
-              <select value={fiche.periodizitaet || ""} disabled={!darfSchreiben} title={ohneRecht}
+              <JosanWahl value={fiche.periodizitaet || ""} disabled={!darfSchreiben} title={ohneRecht}
                 onChange={(e) => feldSetzen("periodizitaet", e.target.value)} data-anker="kunden.periode" data-testid="kst-periode">
                 <option value="">{tt("Standardregel des Hauses")}</option>
                 {PERIODIZITAETEN.map((p) => <option key={p} value={p}>{tt(PERIODIZITAET_LABEL[p])}</option>)}
-              </select>
+              </JosanWahl>
             </label>
 
             <label className="kst-feld kst-breit">
               <span>{tt("Ausfallschichten laut Vertrag")}</span>
-              <select value={fiche.ausfallRegel || ""} disabled={!darfSchreiben} title={ohneRecht}
+              <JosanWahl value={fiche.ausfallRegel || ""} disabled={!darfSchreiben} title={ohneRecht}
                 onChange={(e) => feldSetzen("ausfallRegel", e.target.value)} data-anker="kunden.ausfall" data-testid="kst-ausfall">
                 <option value="">{tt("zu ergänzen")}</option>
                 {AUSFALL_REGELN.map((a) => <option key={a} value={a}>{tt(AUSFALL_REGEL_LABEL[a])}</option>)}
-              </select>
+              </JosanWahl>
             </label>
           </div>
 
