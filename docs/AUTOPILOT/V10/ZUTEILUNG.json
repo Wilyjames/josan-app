@@ -365,7 +365,8 @@
   "478": "FENSTER-Koordination (die Seitenabdeckung ist nicht in Kette 7, sie geht in eigener Kette)",
   "483": "FENSTER-Koordination (jede Kette deployt auch in Produktion, die Koordination geht weiter)",
   "484": "FENSTER-Koordination (Kette 8: die Demodaten fuer alle Funktionen, die Demo erklaert die ganze App)",
-  "485": "FENSTER-Koordination (Kette 8 die Demodaten, Kette 9 die Seitenabdeckung)"
+  "485": "FENSTER-Koordination (Kette 8 die Demodaten, Kette 9 die Seitenabdeckung)",
+  "486": "FENSTER-Koordination (der Film des Mitarbeiters ist weder in Kette 7 noch 7 bis, er kommt direkt vor der Seitenabdeckung)"
  },
  "defekte": {
   "n339": "R23",

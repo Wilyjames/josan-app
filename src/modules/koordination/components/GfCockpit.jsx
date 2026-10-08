@@ -1014,6 +1014,11 @@ export default function GfCockpit({ view, toast, akteur = "chefin", benutzerVorn
   // explique le refus. Le défaut est donc le comportement d'hier, pas un
   // droit inventé ici.
   istErreichbar = () => true,
+  // 08.10.2026 · 444 ② — LA PORTE DU DOSSIER, EN TRANSIT. Ce cockpit ne
+  // l'emploie pas lui-même : il la passe à la file des décisions, qui est
+  // l'endroit où un fait se lit un par un. Comme `onGoto`, elle appartient à
+  // l'hôte, seul à tenir le registre des dossiers.
+  onDossier = null,
   // 01.10.2026 · I1 (update 16, clause 222) — LES ÉCARTS DU LOHN-MANAGER QUE
   // LES TROIS N'ONT PAS TOUS VUS, mesurés par l'hôte et non par ce cockpit.
   //
@@ -1128,7 +1133,7 @@ export default function GfCockpit({ view, toast, akteur = "chefin", benutzerVorn
       akteur={person || akteur} rollen={KOORD_ROLLEN}
       istErreichbar={istErreichbar} onGoto={goto}
       onAufgabe={ko.todoSpeichern} onEntscheidungSchliessen={ko.entscheidungSchliessen}
-      onFadenEroeffnen={ko.fadenEroeffnen}
+      onFadenEroeffnen={ko.fadenEroeffnen} onDossier={onDossier}
       toast={toast} />;
     case "gfcockpit":
     default:         return <ZahlenCockpit zahlen={zahlen} mitarbeiter={mitarbeiter || []} noten={(data && data.stammdaten && data.stammdaten.noten) || {}} ko={ko} akteur={akteur} benutzerVorname={benutzerVorname} toast={toast} oeffne={goto} welt={welt} istErreichbar={istErreichbar} />;

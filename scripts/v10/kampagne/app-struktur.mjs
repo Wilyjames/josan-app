@@ -40,6 +40,7 @@ import { execFileSync } from "node:child_process";
 import { join, relative, sep } from "node:path";
 import { pathToFileURL } from "node:url";
 import { REPO_WURZEL } from "../repo-wurzel.mjs";
+import { eintragTitel } from "../../wortlaut-registre.mjs";
 
 const REPO = REPO_WURZEL;
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i >= 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith("--") ? process.argv[i + 1] : d; };
@@ -88,10 +89,11 @@ gehen("src/modules");
 // 6. Les clauses depuis la 195.
 const reg = lesen("docs/ANFORDERUNGEN-WORTLAUT.md").replace(/\r\n/g, "\n");
 const klauseln = [];
-for (const m of reg.matchAll(/\[→ \((\d+)( bis| ter)?\)\s+([\s\S]*?)(?=Reçu le|\]\n)/g)) {
-  const nr = Number(m[1]);
+// Le motif du registre vit dans scripts/wortlaut-registre.mjs (banc n298 ⑭).
+for (const e of eintragTitel(reg)) {
+  const nr = e.nummer;
   if (nr < ERSTE_KLAUSEL) continue;
-  klauseln.push({ id: `${nr}${m[2] || ""}`.replace(" ", ""), nr, titel: m[3].replace(/\s+/g, " ").trim().slice(0, 220) });
+  klauseln.push({ id: `${nr}${e.zusatz}`.replace(" ", ""), nr, titel: e.titel.replace(/\s+/g, " ").trim().slice(0, 220) });
 }
 
 // Les modules des portes.

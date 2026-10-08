@@ -8731,3 +8731,19 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    lecture avant signature 475, notifications et migrations 477, la carte des
    Entscheidungen, le film du Mitarbeiter) entrent dans la chaîne prête au
    moment de leur pose.]
+
+[Clause 477, état lu dans les terminaux de Wilfrid le 08.10.2026 vers 6 h 45 : ① core.hooksPath remis à scripts/githooks par Wilfrid (n298 ⑪ redevient vert) ; ② chaîne push en PRODUCTION : push-dispatch v5 et notify déployées par Wilfrid, `push-uhr-stellen.mjs production --anwenden` joué : 7/7 fonctions, secret Vault, VAPID posés, horloge active, interrupteur LEVÉ, sonde revenue, 0 appareil inscrit, 17 avis sans abonné en 24 h ; reste la preuve de bout en bout sur un téléphone (Profil, Benachrichtigungen, activer, Testbenachrichtigung) ; pg_net reste ouvert à PUBLIC, hors de portée du projet ; ③ les trois migrations W477 en production N'ONT PAS été appliquées : le `git pull` de C:\Users\wilfr\josan-app a été refusé (arbre principal avec des modifications et des fichiers non suivis d'une fenêtre fermée) et les fichiers manquaient (« Datei fehlt ») ; à rejouer depuis l'arbre de l'agent des migrations, qui porte les fichiers et le .env.]
+
+[Clause 477, suite, lu dans les terminaux de Wilfrid le 08.10.2026 vers 7 h 10 : les trois migrations W477 ONT ÉTÉ APPLIQUÉES en production par Wilfrid depuis C:UserswilfrAppDataLocalTempjosan-mig477 avec `migration-anwenden.mjs production … --anwenden` : 20261008100000 (cinq reprises, 1 103 lignes agissantes, cinq fonctions relues security definer, search_path public, pg_temp, execute postgres et service_role, authenticated seulement sur reprise_lohn_buero_pruefen), 20261008110000 (anon n'exécute plus aucune fonction), 20261008120000 (le registre ne ment plus) ; chacune inscrite dans schema_migrations et relue. Puis `migrationen-477-audit.mjs` : 0 lecture en échec sur les deux mondes ; registre 120 et 120 (il était 77 en production, 103 au staging) ; fonctions différentes 0 (il y en avait 68) ; policies 504 et 504, grants 1 039 et 1 039, matrice 531 et 531, rôles, types, cron, publication identiques. Ce qui reste et qui est voulu ou hors de nous, tel que l'AUDIT.md l'explique : 207 tables, 2 768 colonnes, 3 index et 9 fonctions au staging seul sont be_schluss_photo (supabase/nur-staging, jamais en production) ; 3 triggers storage.buckets.protect_bucket_control_* en production seule et pg_net 0.20.3 contre 0.20.4 sont la plateforme Supabase ; les 11 lignes de registre « différentes » portent le même numéro, le nom sans .sql au staging et avec .sql en production, cosmétique et non touché. Verdict : les migrations sont au même état dans les deux mondes.]
+
+« ques ce qu il ya dans la chaine 7 et la chaine 7 bis? j espere que le film video n y ai pas compter...ca vient en avant derniere position avant le seitenabdeckung » (08.10.2026, Wilfrid, CEO, à 7 h 20, dans la fenêtre de coordination)
+
+[→ (486) LE FILM VIDÉO DU MITARBEITER NE FAIT PAS PARTIE DE LA CHAÎNE 7 NI
+   DE LA CHAÎNE 7 BIS : IL VIENT EN AVANT-DERNIÈRE POSITION, JUSTE AVANT LA
+   SEITENABDECKUNG. Reçu le 08.10.2026. Ordre des chaînes corrigé par rapport
+   à 485 : 7 bis (socle de la nuit, en cours), 8 (données de démo, 484), puis
+   le film (chaîne 8 bis), puis 9 (Seitenabdeckung à 100 %, 473, 478). Vérifié
+   dans le socle : entre la chaîne 6 (d9d8d1137) et la tête de la chaîne 7 bis
+   (6ce9a8e7e), aucun commit, aucun fichier du film (scripts/handbuch/video-*,
+   mp4, concept vidéo) ; le film reste dans sa fenêtre et son arbre
+   josan-video jusqu'à son tour.]

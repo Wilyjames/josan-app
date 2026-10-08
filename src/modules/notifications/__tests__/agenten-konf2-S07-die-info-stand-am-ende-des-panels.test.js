@@ -125,7 +125,9 @@ describe("KONF2 · S07 — la cloche du Stundenzettel est la DERNIÈRE ligne du 
     const iGruppen = SRC_CENTER.indexOf("gruppen.map((g)");
     const iEinzeln = SRC_CENTER.indexOf("zuErledigen.map((n)");
     const iSecInfos = SRC_CENTER.indexOf('{infos.length > 0 && <div className="nc-sec">');
-    const iInfos = SRC_CENTER.indexOf("infos.map((n)");
+    // 08.10.2026 (477, clause 442) : la section Infos se lit par pages —
+    // `infos.slice(0, infosZahl).map((n)` ; l'ordre prouvé ici ne change pas.
+    const iInfos = SRC_CENTER.indexOf("infos.slice(0, infosZahl).map((n)");
     for (const [nom, i] of [["gruppen.map", iGruppen], ["zuErledigen.map", iEinzeln],
       ["section Infos", iSecInfos], ["infos.map", iInfos]]) {
       expect(i, `${nom} introuvable dans NotificationCenter.jsx`).toBeGreaterThan(-1);

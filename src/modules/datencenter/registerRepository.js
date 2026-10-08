@@ -116,11 +116,27 @@ export const ZEIGER_GLOCKE = "dokumentregister_zeiger";
 
 const glockeId = (z) => `${VORSCHLAG_GLOCKE}:${z.id}`;
 
+// ------------------------------------------------------------
+//  08.10.2026 · Wortlaut 477 — DEUX ADRESSES QUE LA CLOCHE NE SAIT PAS LIRE.
+//  Ces deux cloches partaient vers « bereich:dateien » et « person:<nom> ».
+//  `passtZuWho` ne connaît que dispo, dispo:<profil>, ma:*, ma:<id> et
+//  konto:<id> : AUCUNE cloche ne les recevait, et `pruefeEmpfaenger` le
+//  criait dans la console à chaque envoi. Et « person:<nom> » visait par le
+//  NOM, ce que la clause 436 interdit.
+//  Tranché (456, recommandation de l'agent) : elles vont à la Verwaltung, la
+//  boîte qui tient déjà les documents de la maison (dokument_ablauf,
+//  dokument_geloescht, dokumenttyp_wiederhergestellt y vont) ; l'Administrator
+//  les voit comme tout avis de la Disposition. Neuf profils écrivent le
+//  domaine `dateien` : leur envoyer à chacun une question d'information
+//  aurait fait neuf cloches pour une proposition.
+// ------------------------------------------------------------
+export const DATEIEN_GLOCKE_AN = "dispo:verwaltung";
+
 /** La question d'une proposition, posée à ceux qui rangent les pièces. */
 async function vorschlagGlocke(z) {
   try {
     return await notificationsRepository.sende({
-      an: "bereich:dateien", typ: VORSCHLAG_GLOCKE, prioritaet: "info",
+      an: DATEIEN_GLOCKE_AN, typ: VORSCHLAG_GLOCKE, prioritaet: "info",
       id: glockeId(z),
       titel: "Vorgeschlagener Zeiger wartet auf Bestätigung",
       text: `${z.ziel.art} ${z.ziel.id} · ${z.rolle}`,
@@ -139,17 +155,20 @@ async function vorschlagGlockeZurueck(z) {
  *  Défaut C7 du concept : « un retrait de pièce ne dit pas quelle décision
  *  perd son appui ». Un lien jamais confirmé, lui, ne sonne pas : personne ne
  *  s'appuyait dessus. */
+// 477 : `gesetztVon` est un NOM (clause 436 : jamais une cible) ; il reste
+// dans le texte, pour que le lecteur sache qui l'avait posé.
+const poseurVon = (z, von) => (z.gesetztVon && z.gesetztVon !== von ? String(z.gesetztVon) : "");
 async function zeigerGlocke(z, { art, grund, von }) {
   if (!z.bestaetigt) return null;
-  const an = z.gesetztVon && z.gesetztVon !== von ? "person:" + z.gesetztVon : "bereich:dateien";
+  const poseur = poseurVon(z, von);
   try {
     return await notificationsRepository.sende({
-      an, typ: ZEIGER_GLOCKE, prioritaet: "wichtig",
+      an: DATEIEN_GLOCKE_AN, typ: ZEIGER_GLOCKE, prioritaet: "wichtig",
       id: `${ZEIGER_GLOCKE}:${art}:${z.id}`,
       titel: art === "geschlossen"
         ? "Zuordnung eines Dokuments wurde zurückgenommen"
         : "Zurückgenommene Zuordnung wurde wieder geöffnet",
-      text: `${z.ziel.art} ${z.ziel.id} · ${z.rolle}${grund ? " · " + grund : ""}`,
+      text: `${z.ziel.art} ${z.ziel.id} · ${z.rolle}${poseur ? " · " + poseur : ""}${grund ? " · " + grund : ""}`,
       ziel: { view: "datencenter" },   // 01.10 : « tab » est le monde du Mitarbeiter ; le Datencenter est une VUE de la Disposition (banc interaktion.notif-ziele-existent)
     });
   } catch (e) { console.warn("[dokumentregister] Zeiger-Glocke nicht zugestellt", e); return null; }

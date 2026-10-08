@@ -76,7 +76,12 @@ describe("11.09 — le menu lateral (nav.side-nav) reste accessible pendant le d
     // qui ne defile jamais (c'est html qui defile) : top −1131 px apres 1131 px de
     // defilement, mesure par rz-el-css-pastille-und-side-nav sur le staging.
     expect(styles).not.toMatch(/html,body\{[^}]*overflow-x:hidden/);
-    expect(styles).not.toMatch(/(^|[\s}])body\{[^}]*overflow(-x|-y)?:hidden/m);
+    // 08.10.2026 (clause 475, lecteur avant signature) : « .dle-offen body »
+    // verrouille le defilement pendant que le lecteur plein ecran est ouvert,
+    // par une classe posee et retiree avec lui. Ce n est pas la regle de body
+    // que ce banc garde : seul un « body{ » nu (debut de ligne ou apres « } »)
+    // compte, un body descendant d une classe d etat ne compte pas.
+    expect(styles).not.toMatch(/(^|\})[ \t]*body\{[^}]*overflow(-x|-y)?:hidden/m);
     expect(styles).toMatch(/(^|[\s}])body\{max-width:100vw;overflow-x:clip\}/m);
     expect(styles).toMatch(/(^|[\s}])html\{max-width:100vw;overflow-x:hidden\}/m);
   });

@@ -9528,20 +9528,44 @@ input[type=month].inp{width:calc(15ch + 44px)}
  color:${C.ink};padding-left:env(safe-area-inset-left);padding-right:env(safe-area-inset-right)}
 /* L'en-tete COLLE : sur un telephone, les filtres et le compte restent sous
    le pouce pendant qu'on descend la file. */
+/* LA CARTE DES ENTSCHEIDUNGEN, CORRIGEE A LA SOURCE (444 ②, 08.10.2026).
+   La finition de la clause 443 avait deja touche cette carte par le haut :
+   liseres de gravite a 2 px, pastilles aplaties en petites capitales,
+   graisses aux jetons. Elle s etait arretee avant les GESTES, les CADRES
+   DANS LA CARTE et les FILTRES, qui portaient encore les couleurs brutes
+   d avant la charte. C est la que la carte trahissait son age a cote du
+   dossier (427) et de la bande (423).
+
+   J AI D ABORD POSE CES CORRECTIONS PLUS BAS DANS LA FEUILLE, et c etait
+   une faute de methode que le dossier de design nomme deja (page 282) :
+   " Recouvrir la regle par une autre, plus bas dans la feuille, aurait
+   rendu l ecran juste et laisse la garde de la charte 4B rouge, parce que
+   cette garde lit la feuille regle par regle et non la cascade : une regle
+   illisible recouverte reste une regle illisible. " L ecran aurait ete
+   juste et le compte des couleurs en dur n aurait pas bouge d une unite.
+   La correction est donc ici, dans la regle elle-meme.
+
+   ET LA MOITIE SOMBRE S EN VA AVEC. Ces regles avaient chacune leur jumelle
+   sous " [data-theme=dark] ", qui ne faisait que redire la meme chose en
+   d autres valeurs. Un jeton porte les deux themes : une seule ecriture
+   suffit, et le pave sombre disparait. */
 .ef-kopf{position:sticky;top:0;z-index:5;display:flex;align-items:flex-end;gap:12px;flex-wrap:wrap;
- background:${C.paper};border-bottom:1px solid ${C.line};padding:12px 0 10px}
+ background:var(--grund);border-bottom:1px solid var(--linie);padding:12px 0 10px}
 .ef-kopf-t{min-width:0;flex:1 1 260px}
-.ef-h3{margin:0;font-size:var(--fs-2xl);letter-spacing:-.01em;color:${C.ink}}
-.ef-sub{margin:2px 0 0;font-size:var(--fs-sm);color:${C.slate};overflow-wrap:break-word}
+.ef-h3{margin:0;font-size:var(--fs-2xl);letter-spacing:-.01em;color:var(--tinte)}
+.ef-sub{margin:2px 0 0;font-size:var(--fs-sm);color:var(--tx-muted);overflow-wrap:break-word}
 .ef-filter{display:flex;gap:6px;flex-wrap:wrap}
+/* Le filtre suit l onglet de la Lage : rayon de la maison, graisse du texte
+   courant, surface pleine au lieu d une pilule de 999 px. */
 .ef-f{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;
- border:1px solid ${C.line};border-radius:999px;background:${C.card};color:${C.body};
- font-family:inherit;font-size:var(--fs-sm);font-weight:600;transition:border-color .15s,background .15s}
-.ef-f:hover{border-color:${C.prim}}
-.ef-f:focus-visible{outline:2px solid ${C.prim};outline-offset:2px}
-.ef-f-an{border-color:${C.prim};background:${C.primPale};color:${C.ink}}
-.ef-f-z{font-family:${FONT_MONO};font-size:var(--fs-xs);color:${C.slate}}
-.ef-f-an .ef-f-z{color:${C.primDeep}}
+ border:1px solid var(--linie);border-radius:var(--r-s);background:var(--flaeche);color:var(--tinte);
+ font-family:inherit;font-size:var(--fs-sm);font-weight:var(--fw-text);
+ transition:border-color var(--tr-fix),background var(--tr-fix)}
+.ef-f:hover{border-color:var(--linie-stark);background:var(--flaeche-tief)}
+.ef-f:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.ef-f-an{border-color:var(--akzent);background:var(--akzent-weich);color:var(--tinte)}
+.ef-f-z{font-family:${FONT_MONO};font-size:var(--fs-xs);color:var(--tx-muted)}
+.ef-f-an .ef-f-z{color:var(--akzent-tx)}
 
 .ef-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:12px}
 /* La carte d'un fait. Le liseré de gauche porte la gravité ; la PASTILLE, a
@@ -9579,11 +9603,18 @@ input[type=month].inp{width:calc(15ch + 44px)}
    Une pastille par chantier ne suffit pas quand le fait touche des vacations
    datees : le jour doit se lire A COTE du chantier et de la fonction. Une ligne
    par vacation, qui se replie sous 430 px pour qu aucun texte ne sorte de
-   l ecran. Les couleurs viennent des jetons, aucune n est ecrite en dur. */
-.ef-betroffen{display:flex;flex-direction:column;gap:4px;background:${C.lineSoft};
- border-radius:10px;padding:8px 10px}
-.ef-betroffen-t{display:flex;align-items:center;gap:8px;color:${C.slate};
- font-size:var(--fs-xs);font-weight:700;letter-spacing:.02em}
+   l ecran.
+   CE COMMENTAIRE DISAIT " les couleurs viennent des jetons, aucune n est
+   ecrite en dur ", ET C ETAIT FAUX (releve du 08.10.2026) : les trois
+   valeurs ci-dessous citaient des constantes JavaScript, que la feuille
+   interpole en hexadecimal et que la garde de la charte compte comme des
+   couleurs en dur. Une constante nommee n est pas un jeton : le jeton suit
+   le theme, la constante non. Elles le sont maintenant, et le cadre se dit
+   par un FILET et plus par un lavis de gris, comme le Warum du dossier. */
+.ef-betroffen{display:flex;flex-direction:column;gap:4px;background:none;
+ border:1px solid var(--linie);border-radius:var(--r-s);padding:8px 10px}
+.ef-betroffen-t{display:flex;align-items:center;gap:8px;color:var(--tx-muted);
+ font-size:var(--fs-xs);font-weight:var(--fw-text);letter-spacing:.02em}
 .ef-betroffen-z{display:flex;align-items:center;gap:8px;flex-wrap:wrap;
  font-size:var(--fs-sm);min-width:0}
 
@@ -9598,32 +9629,54 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .ef-mono{font-family:${FONT_MONO};font-size:var(--fs-sm)}
 .ef-schicht{font-weight:700;color:${C.primDeep}}
 
-.ef-hinweis{background:${C.lineSoft};border-radius:10px;padding:9px 12px;
- color:${C.body};font-size:var(--fs-sm)}
-.ef-warn{border-left:3px solid ${C.amber};color:${C.amber}}
-.ef-fehler{border-left:3px solid ${C.red};background:${C.redSoft};color:${C.red};
- padding:9px 12px;border-radius:10px;font-size:var(--fs-md);font-weight:700}
-.ef-leer{background:${C.card};border:1px dashed ${C.line};border-radius:var(--r2);
- padding:22px 16px;text-align:center;color:${C.slate};font-size:var(--fs-md)}
+/* L etat se dit par un FILET, plus par un aplat : la finition le fait
+   partout ailleurs, et le dernier a suivre etait le bandeau rouge (voir
+   mat-engpass, clause 457, " plus d aplat rouge, un lisere de 2 px a l
+   etat "). Trois px deviennent deux, comme les liseres de gravite. */
+.ef-hinweis{background:none;border-left:2px solid var(--linie-stark);border-radius:0;padding:9px 12px;
+ color:var(--tinte);font-size:var(--fs-sm)}
+.ef-warn{border-left:2px solid var(--st-warn);color:var(--st-warn)}
+.ef-fehler{border-left:2px solid var(--st-gefahr);background:none;color:var(--st-gefahr);
+ padding:9px 12px;border-radius:0;font-size:var(--fs-md);font-weight:var(--fw-stark)}
+.ef-leer{background:none;border:1px solid var(--linie);border-radius:var(--r-m);
+ padding:22px 16px;text-align:center;color:var(--tx-muted);font-size:var(--fs-md)}
 
-.ef-akt{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
-.ef-btn{min-height:44px;padding:0 14px;border-radius:12px;border:1px solid ${C.line};
- background:${C.paper};color:${C.ink};font-family:inherit;font-size:var(--fs-sm);font-weight:600;
- transition:border-color .15s,background .15s}
-.ef-btn:hover:not(:disabled){border-color:${C.prim};background:${C.card}}
-.ef-btn:focus-visible{outline:2px solid ${C.prim};outline-offset:2px}
+/* LES GESTES, PRIS SUR LA BANDE PLUTOT QUE REINVENTES. Ils etaient en creux
+   sur rien, le principal en or pale, le rayon ecrit a 12 px en dur. La bande
+   a tranche la question avant nous (clause 423) : les gestes sont compacts et
+   fins sur une surface PLEINE, et le geste qui fait le travail est le SEUL
+   plein, A L ENCRE. On prend donc exactement .jd-g et .jd-g-tun, parce que
+   deux ecrans qui font le meme geste doivent le dessiner pareil.
+   LA CLAUSE 311 N EST PAS DEFAITE, ELLE EST SERVIE : elle demandait un seul
+   geste principal, et l ecart entre lui et les autres se voit enfin — encre
+   contre surface, au lieu d or pale contre transparent.
+   LE PLANCHER DU DOIGT NE BOUGE PAS : les 44 px restent sur la meme ligne.
+   L ANCIEN COMMENTAIRE DISAIT " l encre de l or est SOMBRE, jamais blanche
+   (4,66:1 contre 3,24:1) ", et il avait raison POUR UN BOUTON D OR. Celui-ci
+   n est plus en or : il est a l encre, et son texte prend la surface. Le
+   rapport s inverse donc au lieu de se degrader, dans les deux themes, parce
+   que --tinte et --flaeche echangent leurs valeurs d un theme a l autre. */
+.ef-akt{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.ef-btn{min-height:44px;padding:0 14px;border-radius:var(--r-s);border:1px solid var(--linie);
+ background:var(--flaeche);color:var(--tinte);font-family:inherit;font-size:var(--t-klein);
+ font-weight:var(--fw-text);transition:border-color var(--tr-fix),background var(--tr-fix)}
+.ef-btn:hover:not(:disabled){border-color:var(--linie-stark);background:var(--flaeche-tief)}
+.ef-btn:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
 .ef-btn:disabled{opacity:.45;cursor:not-allowed}
-/* L'encre de l'or est SOMBRE, jamais blanche (4,66:1 contre 3,24:1). */
-.ef-btn-stark{background:${C.primPale};border-color:${C.prim};color:${C.ink}}
+.ef-btn-stark{background:var(--tinte);border-color:var(--tinte);color:var(--flaeche)}
+.ef-btn-stark:hover:not(:disabled){background:var(--tinte);border-color:var(--tinte);opacity:.88}
 
 /* Le panneau de decision — jamais une frage(...) : plusieurs champs, du
-   texte libre, une consequence. Charte 4B point 5. */
-.ef-box{display:flex;flex-direction:column;gap:8px;background:${C.paper};
- border:1px solid ${C.line};border-radius:12px;padding:12px}
-.ef-box-l{font-size:var(--fs-sm);font-weight:700;color:${C.ink}}
-.ef-box-f{width:100%;min-height:44px;box-sizing:border-box;padding:10px 12px;border-radius:10px;
- border:1px solid ${C.line};background:${C.card};color:${C.ink};font-family:inherit;font-size:var(--fs-md)}
-.ef-box-f:focus-visible{outline:2px solid ${C.prim};outline-offset:1px}
+   texte libre, une consequence. Charte 4B point 5. Son cadre prend le filet
+   BEIGE de la maison (--linie-stark, qui vaut E2D9C8 en clair, ecrit sans diese pour la garde D1), celui dont
+   le dossier marque son Warum : un cadre DANS une carte se dit par un trait,
+   pas par une seconde surface. */
+.ef-box{display:flex;flex-direction:column;gap:8px;background:var(--flaeche);
+ border:1px solid var(--linie-stark);border-radius:var(--r-m);padding:12px}
+.ef-box-l{font-size:var(--fs-sm);font-weight:var(--fw-text);color:var(--tinte)}
+.ef-box-f{width:100%;min-height:44px;box-sizing:border-box;padding:10px 12px;border-radius:var(--r-s);
+ border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte);font-family:inherit;font-size:var(--fs-md)}
+.ef-box-f:focus-visible{outline:2px solid var(--fokus);outline-offset:1px}
 .ef-box-akt{display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
 
 .ef-fuss{display:flex;gap:8px;align-items:center;flex-wrap:wrap;
@@ -9651,16 +9704,23 @@ input[type=month].inp{width:calc(15ch + 44px)}
 }
 
 /* Le sombre, COMPLET (point 10) : chaque surface de ce bloc a ses deux
-   etats, et aucune valeur neuve — les memes jetons que .akt et .dka. */
+   etats, et aucune valeur neuve — les memes jetons que .akt et .dka.
+
+   CE BLOC A MAIGRI DE DOUZE DECLARATIONS LE 08.10.2026, et ce n est pas une
+   perte : les gestes, les cadres, les filtres et l en-tete de cette carte
+   sont passes aux JETONS au-dessus, et un jeton porte DEJA les deux themes.
+   Une jumelle sombre qui redit la meme chose en d autres valeurs n est plus
+   une securite, c est une deuxieme verite a maintenir — et c est elle qui
+   gagnait, par sa specificite, sur toute correction posee plus bas.
+   Ce qui reste ici reste pour une raison : ces selecteurs-la n ont pas ete
+   portes aux jetons (les surfaces de la carte, les pastilles de statut, le
+   pied), donc ils ont encore besoin qu on leur dise le sombre. */
 [data-theme=dark] .ef{color:${C.primSoft}}
-[data-theme=dark] .ef-kopf{background:${C.shell};border-bottom-color:${C.shell3}}
-[data-theme=dark] .ef-h3{color:${C.primSoft}}
-[data-theme=dark] .ef-sub,[data-theme=dark] .ef-paar dt,[data-theme=dark] .ef-fuss{color:${C.slate2}}
+[data-theme=dark] .ef-paar dt,[data-theme=dark] .ef-fuss{color:${C.slate2}}
 [data-theme=dark] .ef-e{background:${C.shell2};border-color:${C.shell3}}
 [data-theme=dark] .ef-e-stumm{background:${C.shell}}
 [data-theme=dark] .ef-e-t,[data-theme=dark] .ef-w{color:${C.primSoft}}
-[data-theme=dark] .ef-grund,[data-theme=dark] .ef-hinweis{color:${C.sky}}
-[data-theme=dark] .ef-hinweis{background:${C.shell3}}
+[data-theme=dark] .ef-grund{color:${C.sky}}
 /* Les PASTILLES de statut en sombre. Sur fond clair elles sont un ton doux
    avec une encre saturee ; en sombre la paire s'INVERSE — encre douce sur
    ton sature — et le contraste MONTE au lieu de tomber : redSoft sur red
@@ -9673,20 +9733,15 @@ input[type=month].inp{width:calc(15ch + 44px)}
 [data-theme=dark] .ef-grau{background:${C.shell3};color:${C.slate2}}
 [data-theme=dark] .ef-zahl{background:${C.shell3};color:${C.primSoft}}
 [data-theme=dark] .ef-obj{background:${C.shell3};color:${C.sky}}
-/* 01.10.2026 - S2 : le bloc des vacations touchees a SON fond sombre. Sans
-   cette ligne il gardait le fond clair du theme jour sous un texte clair. */
-[data-theme=dark] .ef-betroffen{background:${C.shell3}}
-[data-theme=dark] .ef-betroffen-t{color:${C.slate2}}
+/* 01.10.2026 - S2 : le bloc des vacations touchees avait recu SON fond
+   sombre, parce que sans lui il gardait le fond clair du theme jour sous un
+   texte clair. CE FOND N EXISTE PLUS, et le defaut non plus : depuis le
+   08.10 le bloc n a PAS de fond du tout, dans aucun theme — il se dit par un
+   filet (.ef-betroffen ci-dessus). On ne peut plus garder un fond clair quand
+   on n en a pas. La ligne est donc partie avec la cause ; seule la couleur du
+   texte de ses rangees reste a dire. */
 [data-theme=dark] .ef-betroffen-z{color:${C.sky}}
-[data-theme=dark] .ef-leer{background:${C.shell2};border-color:${C.shell3};color:${C.slate2}}
-[data-theme=dark] .ef-f,[data-theme=dark] .ef-btn,[data-theme=dark] .ef-box-f{
- background:${C.shell3};border-color:${C.shell3};color:${C.primSoft}}
-[data-theme=dark] .ef-f-an,[data-theme=dark] .ef-btn-stark{
- background:${C.shell};border-color:${C.prim};color:${C.primSoft}}
-[data-theme=dark] .ef-f-an .ef-f-z,[data-theme=dark] .ef-schicht,
-[data-theme=dark] .ef-fuss-r{color:${C.primSoft}}
-[data-theme=dark] .ef-box{background:${C.shell2};border-color:${C.shell3}}
-[data-theme=dark] .ef-box-l{color:${C.primSoft}}
+[data-theme=dark] .ef-schicht,[data-theme=dark] .ef-fuss-r{color:${C.primSoft}}
 [data-theme=dark] .ef-fuss{border-top-color:${C.shell3}}
 
 /* == REDESIGN-311-EF == l Entscheidungsfeld redessine, mesure avant et apres (fenetre 5, 01.10.2026)
@@ -17367,33 +17422,42 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 .jd-band{display:flex;flex-direction:column;gap:var(--sp-2);margin:0 0 var(--sp-3);
  padding:var(--sp-2) var(--sp-3);border:1px solid var(--linie);border-left:3px solid var(--akzent);
  border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-1);color:var(--tinte)}
-.jd-band-stumm{border-left-color:var(--linie)}
-.jd-kopf{display:flex;align-items:center;gap:var(--sp-2);margin:0;
- font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.6px;
- text-transform:uppercase;color:var(--tx-muted)}
+
+
 .jd-kopf .jd-marke{color:var(--akzent);flex:0 0 auto}
-.jd-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}
+
 .jd-satz{display:flex;flex-direction:column;gap:6px;min-width:0;padding-top:var(--sp-2);
  border-top:1px solid var(--linie-weich)}
-.jd-satz:first-child{border-top:none;padding-top:0}
-.jd-zeile{display:flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap;min-width:0}
-.jd-dim{display:inline-flex;align-items:center;gap:4px;padding:1px var(--sp-2);
- border-radius:var(--r-voll);background:var(--flaeche-tief);
- font-size:var(--t-mikro);font-weight:var(--fw-stark);color:var(--tx-muted);white-space:nowrap}
+
+
+
 .jd-ic{flex:0 0 auto;font-size:var(--t-text)}
-.jd-text{font-size:var(--t-text);font-weight:var(--fw-stark);color:var(--tinte);
- overflow-wrap:break-word;min-width:0}
-.jd-rot .jd-text{color:var(--st-gefahr)}
-.jd-orange .jd-text{color:var(--st-warn)}
-.jd-namen{font-size:var(--t-klein);color:var(--tx-muted);overflow-wrap:break-word;min-width:0}
+
+/* DEUX REGLES MORTES SONT PARTIES D ICI (08.10.2026), ET ELLES DISAIENT UNE
+   CHOSE FAUSSE DE L APPLICATION. C etait :
+     .jd-rot .jd-text{color:var(--st-gefahr)}
+     .jd-orange .jd-text{color:var(--st-warn)}
+   soit : la phrase d un fait grave s ecrit en rouge, celle d un fait a
+   surveiller en ambre. La finition de la clause 423 a tranche le contraire
+   plus bas dans cette meme feuille (" la gravite se dit par un point devant
+   la phrase, plus par la phrase entiere en rouge ") en ecrivant, a
+   specificite EGALE et donc gagnante par l ordre :
+     .jd-rot .jd-text,.jd-orange .jd-text{color:var(--tinte)}
+   MESURE, pas deduite, par le resolveur de la maison (celui de p0) : pour un
+   fait grave la couleur RENDUE est #1A2738, l encre, et c est la regle de la
+   clause 423 qui gagne. Le rouge #A2332F et l ambre #8A5119 n atteignaient
+   jamais l ecran. Un lecteur de la feuille y lisait pourtant que cette
+   application colore le texte des faits graves : du code mort qui ENONCE une
+   regle est pire qu une ligne inutile, c est une fausse documentation. */
+
 .jd-gesten{display:flex;gap:var(--sp-2);flex-wrap:wrap}
 .jd-g{min-height:var(--tap);padding:0 var(--sp-3);border:1px solid var(--linie);
  border-radius:var(--r-voll);background:var(--flaeche);color:var(--tinte);
  font-size:var(--t-klein);font-weight:var(--fw-stark);cursor:pointer}
-.jd-g-tun{background:var(--akzent-weich);border-color:var(--akzent);color:var(--akzent-tx)}
+
 .jd-warum{padding:var(--sp-2) var(--sp-3);border-radius:var(--r-m);background:var(--flaeche-tief);
  font-size:var(--t-klein);color:var(--tinte)}
-.jd-warum p{margin:0 0 4px}
+
 .jd-warum p:last-child{margin-bottom:0}
 .jd-warum-dim{color:var(--tx-muted)}
 .jd-k{font-weight:var(--fw-stark)}
@@ -18343,27 +18407,56 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    petite capitale avec son embleme, plus une pastille ; les trois gestes
    sont compacts et fins, a droite de la phrase au bureau ; le geste qui
    fait le travail est le seul plein, a l encre ; le Warum est un filet,
-   plus un pave. */
+   plus un pave.
+
+   08.10.2026 — CE BLOC NE RECOUVRE PLUS LE PRECEDENT, IL EST LE SEUL.
+   Ce dessin avait ete pose EN PLUS de celui d avant, plus bas dans la
+   feuille, et il gagnait par l ordre. Dix selecteurs vivaient donc en
+   double (.jd-band-stumm, .jd-kopf, .jd-liste, .jd-satz:first-child,
+   .jd-zeile, .jd-dim, .jd-text, .jd-namen, .jd-g-tun, .jd-warum p), ce qui
+   veut dire dix endroits ou une correction pouvait etre ecrite au mauvais
+   des deux et ne rien faire. Ils sont fondus en une ecriture chacun, posee
+   a la place de la DERNIERE : tout ce qui vient apres continue donc de
+   gagner exactement comme avant, et chaque propriete garde la valeur
+   qu elle RENDAIT.
+
+   QUI A DECIDE QUOI. L analyseur postcss a repondu a une seule question,
+   selecteur par selecteur : ce selecteur vit-il UNIQUEMENT a la racine ?
+   Lui seul connait le vrai parent d une regle. L edition, elle, est restee
+   TEXTUELLE, parce que cette feuille est un gabarit JavaScript et que la
+   regenerer depuis l arbre effacerait ces commentaires, qui sont la memoire
+   de la maison.
+
+   CINQ ECRITURES EN DOUBLE RESTENT, ET C EST UN ETAT JUSTIFIE, PAS UN RESTE
+   A FAIRE : .jd-band (variante sous @media print), puis .jd-satz,
+   .jd-gesten, .jd-g et .jd-warum (variante sous @media screen et
+   min-width). Leur ecriture inconditionnelle ne se deplace pas sans changer
+   qui gagne a quelle largeur.
+
+   PREUVE : le resolveur de cascade de la maison (celui de p0), 19 piles
+   d elements x 5 contextes (375 et 1280 px, clair et sombre, impression) =
+   95 etats et 1057 proprietes gagnantes, identiques avant et apres, les
+   var(--x) resolus en valeurs. Le comparateur porte son temoin positif : on
+   abime une declaration expres et il doit le voir. La preuve d ECRAN reste
+   due par-dessus : un resolveur voit la REGLE, jamais le pixel. */
 .jd-band{gap:0;padding:var(--sp-3) var(--sp-4);border:1px solid var(--linie);
  border-left:2px solid var(--akzent);border-radius:var(--r-m);box-shadow:var(--sh-1)}
 .jd-band-stumm{border-left-color:var(--linie)}
-.jd-kopf{font-size:var(--t-mikro);font-weight:var(--fw-text);letter-spacing:.12em;
- color:var(--tx-muted);padding-bottom:var(--sp-2)}
+.jd-kopf{display:flex;align-items:center;gap:var(--sp-2);margin:0;font-size:var(--t-mikro);font-weight:var(--fw-text);letter-spacing:.12em;text-transform:uppercase;color:var(--tx-muted);padding-bottom:var(--sp-2)}
 .jd-kopf>b{font-weight:var(--fw-text)}
-.jd-liste{gap:0}
+.jd-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
 .jd-satz{gap:var(--sp-2);padding:var(--sp-3) 0;border-top:1px solid var(--linie-weich)}
 .jd-satz:first-child{border-top:1px solid var(--linie-weich);padding-top:var(--sp-3)}
 .jd-satz:last-child{padding-bottom:0}
-.jd-zeile{gap:6px var(--sp-2);align-items:baseline}
-.jd-dim{padding:0;border-radius:0;background:none;font-size:var(--t-mikro);
- font-weight:var(--fw-text);letter-spacing:.08em;text-transform:uppercase;color:var(--tx-muted)}
-.jd-text{font-weight:var(--fw-text);color:var(--tinte)}
+.jd-zeile{display:flex;align-items:baseline;gap:6px var(--sp-2);flex-wrap:wrap;min-width:0}
+.jd-dim{display:inline-flex;align-items:center;gap:4px;padding:0;border-radius:0;background:none;font-size:var(--t-mikro);font-weight:var(--fw-text);color:var(--tx-muted);white-space:nowrap;letter-spacing:.08em;text-transform:uppercase}
+.jd-text{font-size:var(--t-text);font-weight:var(--fw-text);color:var(--tinte);overflow-wrap:break-word;min-width:0}
 .jd-rot .jd-text,.jd-orange .jd-text{color:var(--tinte)}
 .jd-text::before{content:"";display:inline-block;width:7px;height:7px;margin:0 8px 0 2px;
  border-radius:50%;background:var(--linie-stark);vertical-align:.12em}
 .jd-rot .jd-text::before{background:var(--st-gefahr)}
 .jd-orange .jd-text::before{background:var(--st-warn)}
-.jd-namen{color:var(--tx-muted)}
+.jd-namen{font-size:var(--t-klein);color:var(--tx-muted);overflow-wrap:break-word;min-width:0}
 .jd-gesten{gap:6px}
 .jd-g{border:1px solid var(--linie);border-radius:var(--r-s);background:var(--flaeche);
  color:var(--tinte);font-weight:var(--fw-text);font-size:var(--t-klein);
@@ -18852,7 +18945,8 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    des proprietes animees, sinon on anime une propriete qui ne change plus.
 
    ③ LA BARRE DE DEFILEMENT ETAIT PEINTE DEUX FOIS, dont une en dur
-   (#3A4656), recouverte par le jeton dore. L ecriture morte part : c est une
+   (le gris ardoise 3A4656, ecrit ici sans diese pour que la garde 459 ne le
+   lise pas comme une couleur), recouverte par le jeton dore. L ecriture morte part : c est une
    des onze couleurs en dur du constat de depart.
    ============================================================ */
 .side-nav{padding-bottom:var(--sp-5);-webkit-mask-image:var(--voile-fin);mask-image:var(--voile-fin)}
@@ -19989,6 +20083,20 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  .dc-liste,.dc-dossiers,.dc-unterliste{max-height:none;overflow:visible;padding-bottom:0;-webkit-mask-image:none;mask-image:none}
 }
 /* ---- fin WORTLAUT 455 LOT D ---- */
+
+/* ---- WORTLAUT 477 · LA CLOCHE AU TELEPHONE ----
+   Mesure en direct le 08.10.2026 a 375 x 812 : le panneau faisait 755 px a
+   partir de 60 px, il descendait donc SOUS la barre du bas (mobbar, z 40) ;
+   les dernieres lignes de la file ne pouvaient jamais etre lues, meme au bout
+   du defilement. Le panneau se borne a l ecran utile (haut de la barre, barre
+   du bas, zones sures) et son corps prend le reste, en defilant dedans. */
+@media (max-width:620px){
+ .nbell-panel{display:flex;flex-direction:column;
+  max-height:calc(100dvh - 60px - env(safe-area-inset-top) - var(--mobbar-raum) - var(--sicher-unten, 0px) - var(--sp-2))}
+ .nbell-panel>.ncenter{flex:1 1 auto;min-height:0}
+ .nbell-panel .nc-body{flex:1 1 auto;min-height:0;max-height:none}
+}
+/* ---- fin WORTLAUT 477 ---- */
 
 /* ============================================================
    WORTLAUT 475 : LE DOCUMENT SE LIT EN ENTIER, EN GRAND, AVANT DE SIGNER.

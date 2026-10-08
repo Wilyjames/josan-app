@@ -379,7 +379,7 @@ import { NotificationBell, PushOptIn } from "../modules/notifications/index.js";
 // la personne EFFECTIVE et par identifiant. La garde n'est pas retirée, elle
 // est remplacée par plus fin ; la fonction reste exportée pour ses autres
 // lecteurs et pour son banc.
-import { notificationsRepository, seedeDemoNotifications } from "../modules/notifications/repository.js";
+import { notificationsRepository, seedeDemoNotifications, schichtGlockenErledigen } from "../modules/notifications/repository.js";
 // 05.09.2026 · S23 (KONF2) — `abwesenheitDatumFehler` et son mot entrent AVANT
 // les trois noms du chevauchement : le banc S36 ⑧ lit la FIN de cette ligne mot
 // pour mot (« … ueberschneidungZeitraum } from … »), et un garde voisin ne se
@@ -4313,7 +4313,12 @@ function Dispo(props){
   // absente et la règle dit « nicht gelesen ». La coque ne recalcule rien.
   const[lohnVorschau,setLohnVorschau]=useState(null);
   // Lot D3 : la cloche du profil, passée sans filtre à l'assistant.
-  const smartMeldungen=useSmartMeldungen({art:"dispo",drole});
+  // 08.10.2026 · Wortlaut 477 — LA CLOCHE PORTE ENFIN LE COMPTE. Les avis
+  // `konto:<id>` (Recht geändert, Zugang deaktiviert, Q21) partaient depuis le
+  // 03.09 et AUCUNE cloche ne passait `kontoId` : ils n'atteignaient personne.
+  // Même `who` ici et sur la cloche, donc la même clé de cache : une lecture.
+  const glockeWer=useMemo(()=>({art:"dispo",drole,kontoId:(props.account&&props.account.id)||null}),[drole,props.account]);
+  const smartMeldungen=useSmartMeldungen(glockeWer);
   // Lot H (clause 384 réponse 9, clause 392) : le Wörterbuch de la maison.
   const smartWb=useWoerterbuch();
   const smartAufschuebe=useMemo(()=>smartAufschuebeLesen(smartSpeicher()),[smartAufschubTick]);
@@ -5413,7 +5418,7 @@ function Dispo(props){
           <KoordinationWaechter/>
           {/* P2 : cloche unifiée (PLAN-V2 §5) — le ziel navigue vers la vue legacy concernée.
               A5 : sicheresZiel garantit une cible ouvrable par le rôle courant (jamais de clic mort). */}
-          <NotificationBell who={{art:"dispo",drole}} toast={props.toast}
+          <NotificationBell who={glockeWer} toast={props.toast}
             onOpen={(n)=>oeffneZiel(sicheresZiel(n,{art:"dispo",drole}))}/>
           <button className="mbt" data-anker="schale-suche-oeffnen" title={tt("Suche in der ganzen App")} onClick={()=>setSucheOpen(true)}>🔎</button>
           {/* m-dup : outils déjà présents dans le pied du tiroir ☰ → masqués sur
@@ -5922,6 +5927,11 @@ function Dispo(props){
             mitarbeiter={data.stammdaten.mitarbeiter} data={data} fin={props.fin} fuelwk={props.fuelwk}
             week={week} lnState={props.lnState} waState={props.waState} goto={go}
             istErreichbar={(v)=>allow.includes(v)}
+            /* 08.10.2026 · 444 ② — LA MÊME PORTE QUE LA BANDE ET LA LAGE.
+               Trois endroits montrent le même fait ; ils ouvrent donc le
+               dossier par le MÊME geste, et c'est l'effet de la coque
+               (Wortlaut 454 ①) qui transforme l'id du fait en dossier. */
+            onDossier={(s)=>setSmartDossier(s&&s.id?s.id:null)}
             lohnAbrechnungUngesehen={props.lohnAbrechnungUngesehen}
             qualis={props.qualis}/>}
         {/* 30.09.2026 · D5 — L'AUFGABE-PANEL REMPLACE LE DÉPLIANT DE MEINE
@@ -8400,7 +8410,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       setHinweise(await sGet("state:hinweise",{}));
       setLnState(await sGet("state:ln",{}));
       await Promise.allSettled([...maZiele.keys()].map(id=>
-        notificationsRepository.sende(baustelleGeloeschtNotif(id,titel))));
+        notificationsRepository.sende(baustelleGeloeschtNotif(id,titel,Object.keys(proWoche).sort().join(",")))));
       toast(`✓ ${titel} · ${erg.kaesten} ${tt("Kasten vollständig gelöscht")}`);
     // 03.09.2026 (soir) · K-1691 — MESURÉ à l'écran le 03.09 (piece
     // R08-C77-KOLLISION-ODER-REFUS.json) : la cascade partielle rendait
@@ -9134,6 +9144,12 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // retrait ordinaire, dont le texte se suffit.
   const meldeEntfernt=(bi,pi,d,altName,altId,grund)=>{
     if(nurLesen||!clean(altName))return;
+    // 08.10.2026 · Wortlaut 477 — retiré AVANT d'avoir répondu, il gardait sa
+    // cloche « Neue Schicht zugewiesen — bitte bestätigen », boutons actifs,
+    // pour une Schicht qui n'était plus la sienne. Elle tombe ici, confirmée
+    // ou non ; l'avis « Aus Schicht entfernt » reste réservé à qui avait dit oui.
+    const altMaId=clean(altId)||maByName(data.stammdaten,clean(altName))?.id;
+    if(altMaId)schichtGlockenErledigen(altMaId,{weekTag:week.tag,block:bi,tag:d});
     const bs=best.statusMap&&best.statusMap.get(`${week.tag}_${bi}_${d}_${pi}`);
     if(!bs||(bs.st!=="bestaetigt"&&bs.st!=="geaendert"))return; // jamais confirmé → rien à annuler
     const id=clean(altId)||maByName(data.stammdaten,clean(altName))?.id;if(!id)return;
@@ -19959,7 +19975,23 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
     setMsgs([...msgs,{id:uid(),maId:me.id,name,from:"ma",topic:"problem",
       text:`⚠ PROBLEM · ${prob.baustelle} · ${tt(DAYS[prob.tag])}${dd}: ${t}`,ts:new Date().toISOString(),rd:false,rm:true}]);
     setProb(null);setPtxt("");toast(tt("Problem gemeldet — Einsatzleitung & Cockpit sind informiert"));};
-  const[notif,setNotif]=useState(typeof Notification!=="undefined"?Notification.permission:"unsupported");
+  // ============================================================
+  //  08.10.2026 · Wortlaut 477 et clause 460 — LE BOUTON « BROWSER-ERINNERUNG »
+  //  ÉTAIT UNE SECONDE PORTE DE PERMISSION, ET IL MENTAIT.
+  //  Il demandait `Notification.requestPermission()` sans dire à quoi elle
+  //  servirait, puis affichait « 🔔 Erinnerung aktiv — solange App offen ».
+  //  Aucun code de l'app ne montre jamais une notification locale
+  //  (`new Notification` : zéro occurrence) : la promesse ne se tenait pas, et
+  //  l'appareil n'était abonné à rien. Le bouton passe désormais par la SEULE
+  //  chaîne qui livre (push.js : permission, abonnement, porte serveur),
+  //  explique avant de demander (la question de la maison), et lit son état
+  //  dans `getPushStatus` : actif, bloqué par le navigateur, ou à demander.
+  //  Un état illisible n'est jamais pris pour un refus : il reste « à demander ».
+  // ============================================================
+  const[notif,setNotif]=useState("inaktiv");
+  useEffect(()=>{let lebt=true;
+    import("../modules/notifications/push.js").then(m=>m.getPushStatus()).then(s=>{if(lebt)setNotif(s);},()=>{});
+    return()=>{lebt=false;};},[]);
   // n°323 : la sonde du banc a trouvé ce troisième fabricant de la même clé.
   // Il ne sert aujourd'hui qu'à préfixer un identifiant local (l. 9186), mais
   // une clé de personne ne se fabrique plus qu'à un seul endroit.
@@ -19971,9 +20003,18 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
   // et `✱ Passwort ändern`, absentes sous `viewAs`) — la permission demandée
   // serait celle du navigateur du VISITEUR, pas celle du salarié.
   const askNotif=async()=>{if(nurLesen)return sperrHinweis();
-    if(typeof Notification==="undefined")return;
-    const p=await Notification.requestPermission();setNotif(p);
-    if(p==="granted")toast(tt("Browser-Erinnerung aktiv"));};
+    if(notif==="aktiv")return;
+    if(notif==="verweigert"){toast(tt("Vom Browser blockiert — bitte Benachrichtigungen in den Browser-Einstellungen erlauben."),"warn");return;}
+    // Clause 460 : dire à quoi elle sert AVANT de la demander.
+    const a=await frage({titel:tt("Benachrichtigungen aktivieren"),
+      text:tt("Erhalte eine Nachricht auf dein Handy, sobald sich dein Plan ändert — auch wenn die App geschlossen ist."),
+      okLabel:tt("Benachrichtigungen aktivieren")});
+    if(!a||(a&&a.ok===false))return;
+    const m=await import("../modules/notifications/push.js");
+    const r=await m.subscribeToPush().catch(e=>({ok:false,grund:String((e&&e.message)||e)}));
+    if(r.ok)toast(tt("Benachrichtigungen aktiviert ✓"));
+    else toast(tt(r.grund==="verweigert"?"Vom Browser blockiert — bitte Benachrichtigungen in den Browser-Einstellungen erlauben.":"Aktivierung fehlgeschlagen"),"warn");
+    m.getPushStatus().then(setNotif,()=>{});};
   return(<>
     <div className="ma-week"><WeekPicker data={data} wi={wi} setWi={setWi}/>
       <span className="ma-hsum">{eins.length} {tt("Einsätze ·")} {fmtH(total)} h</span></div>
@@ -20053,9 +20094,9 @@ function MaPlan({data,name,wi,setWi,week,me,hinweise,conf,setConf,abs,toast,msgs
     <div className="wecker-row">
       <button className="btn-ics" onClick={()=>{downloadText(`Josan_Schichten_${slug(name)}.ics`,buildICS(name,data,hinweise),"text/calendar");toast(tt("Kalender geladen"));}}>
         {tt("⏰ Wecker laden (.ics)")}<small>{tt("3 Tage · 1 Tag · 2 Std vorher")}</small></button>
-      <button className={"btn-notif "+(notif==="granted"?"on":"")} onClick={askNotif}
-        title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} disabled={notif==="unsupported"||nurLesen}>
-        {notif==="granted"?tt("🔔 Erinnerung aktiv"):tt("🔕 Browser-Erinnerung")}<small>{notif==="granted"?tt("solange App offen"):tt("antippen")}</small></button></div>
+      <button className={"btn-notif "+(notif==="aktiv"?"on":"")} onClick={askNotif} data-anker="ma-plan.push"
+        title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} disabled={nurLesen||!["aktiv","inaktiv","verweigert"].includes(notif)}>
+        {notif==="aktiv"?"🔔 "+tt("Push ist aktiv"):"🔕 "+tt("Push aufs Handy")}<small>{notif==="aktiv"?tt("aktiv"):notif==="verweigert"?tt("Im Browser blockiert"):notif==="inaktiv"?tt("antippen"):tt("nicht verfügbar")}</small></button></div>
     {me?.start&&eins.some(e=>e.auto)&&<div className="autochip">{tt("🚗 Fahrzeug · Start:")} {me.start}</div>}
     {week&&(()=>{const freie=DAYS.map((day,d)=>({day,d,dd:dayDate(week.monday,d)}))
         .filter(x=>!eins.some(e=>e.tag===x.d)&&!isAbsent(abs,name,x.dd));
