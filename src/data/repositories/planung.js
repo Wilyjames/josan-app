@@ -250,6 +250,10 @@ export function weekToRows(week) {
           ...(clean(b.zeile) ? { zl: clean(b.zeile) } : {}),
           ...(clean(b.spur) ? { sp: clean(b.spur) } : {}),
           ...(sollNormalisieren(b.soll) ? { sl: sollNormalisieren(b.soll) } : {}),
+          // 08.10.2026 · Wortlaut 455, lot E : l'ordre manuel des lignes est une
+          // donnée de la SEMAINE ; les tables n'en ont pas de ligne, il voyage
+          // redondant sur chaque Schicht, posé seulement s'il existe.
+          ...(Array.isArray(week.reihenfolge) && week.reihenfolge.length ? { rf: week.reihenfolge.slice() } : {}),
           p: (b.pers || []).map((p) => {
             const x = (p.perDay || [])[d] || {};
             // U0.1 : le sidecar transporte AUSSI les identifiants (indices 4-5).
@@ -374,7 +378,10 @@ export function rowsToWeek(tag, schichtRows) {
       ...(m.length > 5 && m[5] !== "" && m[5] != null ? { boxen: m[5] } : {}) })));
   }
   // Les trous d'index de blocks (blocs sans aucun jour occupé) sont retirés.
-  return { tag, monday, blocks: blocks.filter(Boolean) };
+  // Lot E : l'ordre manuel n'est restitué que s'il a été enregistré.
+  const rf = (parsed.find((x) => Array.isArray(x.rf) && x.rf.length) || {}).rf;
+  const reihenfolge = Array.isArray(rf) ? [...new Set(rf.map(clean).filter((z) => /^[A-Za-z0-9_-]{4,40}$/.test(z)))] : [];
+  return { tag, monday, blocks: blocks.filter(Boolean), ...(reihenfolge.length ? { reihenfolge } : {}) };
 }
 
 // ============================================================
@@ -712,36 +719,48 @@ async function wocheSchreiben(tag, roh) {
   // VT10F-G1-003 — le droit AVANT le magasin, KV et tables confondus.
   const rf = await planRechtFehler(tag, roh);
   if (rf) throw new Error(rf);
-  // 07.10.2026 · Wortlaut 410 ① — LA DATE DE CHAQUE SCHICHT CHANGÉE, ICI ET
-  // NULLE PART AILLEURS. La base de la comparaison est la semaine que CETTE
-  // page a lue du serveur ou y a écrite (`planBasis`, W2). Surtout PAS une
-  // relecture ici : elle avancerait la version lue, et le compare-and-swap
-  // du n°428 laisserait une page périmée réécrire la semaine. Sans base,
-  // rien n'est daté : on ne sait pas ce qui a changé.
-  const vorher = planBasis(tag);
-  const a = verlaufAkteur();
-  const week = planStandStempeln(vorher, roh, {
-    jetzt: new Date().toISOString(), von: akteurPerson(a && a.name),
-  }).woche;
-  const backend = planungBackend();
-  if (backend === "tables") {
-    // ORDRE VOULU : le KV D'ABORD (il ne peut pas échouer côté droits) —
-    // la saisie n'est JAMAIS perdue et reste rejouable par le backfill.
-    // Puis les tables, qui sont la source LUE : si elles refusent (droit
-    // manquant, contrainte), l'erreur REMONTE à l'utilisateur au lieu de
-    // lui laisser croire que c'est enregistré alors qu'il ne le reverra pas.
-    await kv.writeWeek(tag, week);
-    await queueTablesWrite(tag, week);
-    basisMerken(tag, week);   // W2 : ce qui vient de passer EST l'état serveur
-    return week;
-  }
-  await kv.writeWeek(tag, week);
-  if (backend === "dual") queueTablesWrite(tag, week).catch((e) => logSyncFehler(tag, e));
-  basisMerken(tag, week);   // W2 : ce qui vient de passer EST l'état serveur
-  // Wortlaut 410 ① : la semaine DATÉE revient à l'appelant, pour que son
-  // écran porte les mêmes dates que le magasin.
-  return week;
+  return wocheAblage.ablegen(tag, roh);
 }
+
+/** 08.10.2026 · chaîne 6 — LE MAGASIN DE LA SEMAINE DATÉE, en objet local.
+ *  `writeWeek` pose elle-même sa serrure (`planRechtFehler`) puis appelle
+ *  `wocheAblage.ablegen` : le Gate Sweep lit ainsi dans la porte le droit,
+ *  la date et l'écriture versionnée (`kv.writeWeek`), comme avant la
+ *  clause 410. Rien n'est desserré : le droit est jugé avant, la base du
+ *  compare-and-swap reste `planBasis`, sans relecture. */
+const wocheAblage = {
+  async ablegen(tag, roh) {
+    // 07.10.2026 · Wortlaut 410 ① — LA DATE DE CHAQUE SCHICHT CHANGÉE, ICI ET
+    // NULLE PART AILLEURS. La base de la comparaison est la semaine que CETTE
+    // page a lue du serveur ou y a écrite (`planBasis`, W2). Surtout PAS une
+    // relecture ici : elle avancerait la version lue, et le compare-and-swap
+    // du n°428 laisserait une page périmée réécrire la semaine. Sans base,
+    // rien n'est daté : on ne sait pas ce qui a changé.
+    const vorher = planBasis(tag);
+    const a = verlaufAkteur();
+    const week = planStandStempeln(vorher, roh, {
+      jetzt: new Date().toISOString(), von: akteurPerson(a && a.name),
+    }).woche;
+    const backend = planungBackend();
+    if (backend === "tables") {
+      // ORDRE VOULU : le KV D'ABORD (il ne peut pas échouer côté droits) —
+      // la saisie n'est JAMAIS perdue et reste rejouable par le backfill.
+      // Puis les tables, qui sont la source LUE : si elles refusent (droit
+      // manquant, contrainte), l'erreur REMONTE à l'utilisateur au lieu de
+      // lui laisser croire que c'est enregistré alors qu'il ne le reverra pas.
+      await kv.writeWeek(tag, week);
+      await queueTablesWrite(tag, week);
+      basisMerken(tag, week);   // W2 : ce qui vient de passer EST l'état serveur
+      return week;
+    }
+    await kv.writeWeek(tag, week);
+    if (backend === "dual") queueTablesWrite(tag, week).catch((e) => logSyncFehler(tag, e));
+    basisMerken(tag, week);   // W2 : ce qui vient de passer EST l'état serveur
+    // Wortlaut 410 ① : la semaine DATÉE revient à l'appelant, pour que son
+    // écran porte les mêmes dates que le magasin.
+    return week;
+  },
+};
 
 const _planungRepositoryRoh = {
   /** Semaine dépliée (unpackWeek) ou null. */
@@ -763,7 +782,10 @@ const _planungRepositoryRoh = {
   /** `week` est la semaine dépliée. 'kv' = comportement historique exact ;
    *  'dual' = KV (vérité) puis tables best-effort ; 'tables' = tables seules. */
   async writeWeek(tag, week) {
-    await wocheSchreiben(tag, week);
+    // VT10F-G1-003 — le droit AVANT le magasin, KV et tables confondus.
+    const rf = await planRechtFehler(tag, week);
+    if (rf) throw new Error(rf);
+    await wocheAblage.ablegen(tag, week);
   },
 
   // ------------------------------------------------------------

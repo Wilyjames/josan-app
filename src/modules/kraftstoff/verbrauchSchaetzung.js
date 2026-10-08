@@ -315,6 +315,66 @@ export function verbrauchPruefPunkte(wochen = [], monat = "") {
     }));
 }
 
+// ------------------------------------------------------------
+//  LA CLOCHE DU DEPASSEMENT (decision de la coordination, lot G du 455).
+//
+//  Le seuil se franchit au moment ou un Tankgeld est LIBERE (porte
+//  `annehmen` du magasin) : la ligne de la semaine se recalcule alors avec
+//  la demande acceptee, et si l ecart passe le seuil, le profil Kraftstoff
+//  l apprend dans la file des cloches, pas seulement en ouvrant l ecran.
+//  Rien n est bloque (reponse ④ du 419) : c est un avis, jamais un refus.
+//
+//  UNE SEMAINE, UNE PERSONNE, UN IDENTIFIANT : `ks-schaetzung:<semaine>:<maId>`
+//  (l identifiant de la personne, jamais son nom qui peut en designer deux).
+//  Rejouer le calcul remplace l avis ; quand l ecart repasse sous le seuil
+//  (une Freigabe corrigee, une demande rouverte), l id sort du soll et la
+//  cloche part (§11.1). Une ligne SANS identifiant de personne ne sonne pas
+//  et se compte dans `ohneId` : l ecran la montre, la cloche ne la devine pas.
+// ------------------------------------------------------------
+export const KS_SCHAETZ_PRAEFIX = "ks-schaetzung:";
+export const KS_SCHAETZ_EMPFAENGER = Object.freeze(["kraftstoff"]);
+
+/** Le prefixe d UNE semaine : le balayage ne touche qu a elle. */
+export const ksSchaetzPraefixDerWoche = (weekTag) => `${KS_SCHAETZ_PRAEFIX}${weekTag}:`;
+
+export const ksSchaetzGlockenId = (weekTag, maId) => `${ksSchaetzPraefixDerWoche(weekTag)}${maId}`;
+
+const zahlDe = (x) => String(Math.round(x * 10) / 10).replace(".", ",");
+const euroDe = (x) => `${(Math.round(x * 100) / 100).toFixed(2).replace(".", ",")} €`;
+
+/**
+ * Les cloches d une ou plusieurs semaines calculees.
+ * @returns {{ lot: Array, jeWoche: Array<{ weekTag, praefix, sollIds }>, ohneId: number }}
+ *  `jeWoche` porte UNE entree par semaine LUE (meme sans alerte) : la sortie
+ *  ne balaie que les semaines qu elle a effectivement regardees.
+ */
+export function verbrauchAlarmGlocken(wochen = [], { tt = (x) => x } = {}) {
+  const lot = [], jeWoche = [];
+  let ohneId = 0;
+  for (const w of wochen || []) {
+    if (!w || !w.weekTag) continue;
+    const sollIds = [];
+    for (const z of w.zeilen || []) {
+      if (!z.ueberSchwelle) continue;
+      if (!z.maId) { ohneId += 1; continue; }
+      for (const drole of KS_SCHAETZ_EMPFAENGER) {
+        const id = ksSchaetzGlockenId(w.weekTag, z.maId);
+        sollIds.push(id);
+        lot.push({
+          id, an: "dispo:" + drole, typ: VERBRAUCH_PRUEF_TYP, prioritaet: "warnung",
+          titel: tt("Kraftstoff über der Wochenschätzung"),
+          text: `${clean(z.name)} · ${w.weekTag}: ${euroDe(z.ausgezahlt)} ${tt("ausgezahlt")}, `
+            + `${tt("Schätzung")} ${euroDe(z.schaetzung.eur)} (+${zahlDe(z.abweichungPz)} %, `
+            + `${tt("Schwelle")} ${zahlDe(w.schwelle)} %)`,
+          ziel: { view: "fuel" },
+        });
+      }
+    }
+    jeWoche.push({ weekTag: w.weekTag, praefix: ksSchaetzPraefixDerWoche(w.weekTag), sollIds });
+  }
+  return { lot, jeWoche, ohneId };
+}
+
 /** La semaine du plan qui contient `heuteIsoTag`, sinon `null`. */
 export function aktuelleWoche(weeks = [], heuteIsoTag = "") {
   const h = String(heuteIsoTag || "").slice(0, 10);

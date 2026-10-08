@@ -355,6 +355,7 @@ export const AKTION_LABEL = {
   // K-1676 ②) : l'effacement d'une ligne de personne au Wochenplan
   // (App.jsx) et la règle de seuil du Kraftstoff (clauses 416 et 419).
   personenzeile_geloescht: "Personenzeile gelöscht",
+  zeile_verschoben: "Zeile im Wochenplan verschoben", // 08.10 (Wortlaut 455, lot E)
   verbrauch_schwelle_gespeichert: "Verbrauchsschwelle gespeichert",
   // 01.10.2026 · S5 — LE REGISTRE DES NICHTKONFORMITÄTEN (concept DB R13,
   // lib/audit/nichtkonformitaeten.js). Les neuf gestes des six étapes ; une
@@ -432,9 +433,6 @@ export const AKTION_LABEL = {
   dossier_wieder_geoeffnet: "Dossier wieder geöffnet",
   dossier_weitergegeben: "Dossier weitergegeben",
   dossier_kette_geoeffnet: "Dossier: Kette geöffnet",
-  // 08.10.2026 — rouge trouvé en passant (balayage K-1676) : la ligne de
-  // personne effacée du Wochenplan (Wortlaut 435 bis) n'avait pas de libellé.
-  personenzeile_geloescht: "Personenzeile gelöscht",
   // S22 (05.09.2026) — changer les paliers change QUAND la maison est
   // prévenue d'une échéance : le geste a son nom, comme la bascule Pflicht.
   dokumenttyp_warnstufen_geaendert: "Warnstufen der Dokumentart geändert",

@@ -41,7 +41,7 @@ import { MACHBARKEIT_ANKER, MACHBARKEIT_ANKER_GABARIT, MACHBARKEIT_WIRT_ANKER } 
 import { UNTERKUNFT_ENTSCHEIDUNG_ANKER, UNTERKUNFT_UEBERSICHT_ANKER,
   UNTERKUNFT_HAEUSER_ANKER } from "../../src/modules/unterkunft/anker.js";
 // 01.10.2026 · K2 : les ancres du panneau du Nachweis-Paket, de LEUR source.
-import { DC_PAKET_ANKER, DC_PAKET_BAUTEIL, DC_PAKET_TOR } from "../../src/modules/datencenter/anker.js";
+import { DC_PAKET_ANKER, DC_PAKET_BAUTEIL, DC_PAKET_TOR, DC_BLICK_ANKER } from "../../src/modules/datencenter/anker.js";
 // 01.10.2026 · S6 (Wortlaut 268 et 274) — les ancres de la carte « Erfahrung »
 // viennent de LEUR source, comme celles de la « Deckung ».
 import { ERFAHRUNG_ANKER, ERFAHRUNG_WIRT_ANKER } from "../../src/modules/erfahrung/anker.js";
@@ -1456,6 +1456,27 @@ const maAbweichungGemountet = appQuelle.includes("<MaAbweichungMelden")
 const lageGemountet = appQuelle.includes("<LageSchirm")
   && appQuelle.includes('view==="lage"') && appQuelle.includes('data-anker="lage.tor"');
 
+// 08.10.2026 · chaîne 6 (clause 396, lot Q6) — L'AUDIT-MAPPE. Même règle que
+// la QM-Übersicht : elle n'entre que si la coque la monte sous sa vue, avec
+// l'ancre de sa porte à l'hôte.
+const auditMappeGemountet = appQuelle.includes("<AuditMappe")
+  && appQuelle.includes('view==="auditmappe"')
+  && appQuelle.includes('data-anker="auditmappe.tor"');
+
+// Les ancres FIXES de l'écran (src/modules/audit/components/AuditMappe.jsx).
+// Les pastilles d'état reçoivent leur ancre par paramètre : elles ne sont pas
+// listées ici, une recette ne les cite pas.
+const Q6_AMP = [
+  "auditmappe.schirm", "auditmappe.ungelesen", "auditmappe.laedt", "auditmappe.kopf",
+  "auditmappe.wahl", "auditmappe.version", "auditmappe.meldung", "auditmappe.nurlesen",
+  "auditmappe.anlegen", "auditmappe.leer", "auditmappe.umfang", "auditmappe.ziehen",
+  "auditmappe.kette", "auditmappe.glied", "auditmappe.luecken", "auditmappe.luecke",
+  "auditmappe.paket", "auditmappe.paket.summe", "auditmappe.versionen",
+  "auditmappe.zurueckziehen", "auditmappe.wiederherstellen",
+  "auditmappe.gleis", "auditmappe.gleis.erwartet", "auditmappe.gleis.vorhanden",
+  "auditmappe.gleis.posten", "auditmappe.gleis.person", "auditmappe.gleis.speichern",
+];
+
 const qmUebersichtGemountet = appQuelle.includes("<QmUebersicht")
   && appQuelle.includes('view==="qmcockpit"')
   // L ANCRE DE LA PORTE EST A L HOTE : une recette clique la porte avant que
@@ -1504,6 +1525,124 @@ if (dcPaketGemountet) schirme.push({
       titel: "Sans choix, le bouton refuse en le disant",
       gesten: ["Ouvrir datencenter.nachweis-paket sans rien choisir et survoler datencenter.nachweis-paket.vorbereiten."],
       lesen: ["Le bouton est grisé et son title dit « Zuerst einen Kasten wählen. » ; après le choix du Kasten seul, « Zuerst den Zeitraum wählen. »."],
+    },
+  ],
+});
+
+// ------------------------------------------------------------
+//  WORTLAUT 455, LOT D · 08.10.2026 : LES TROIS REGARDS DU DATENCENTER.
+//  (Concept Datencenter §7, §8, §10, §11.) Quatre écrans, chacun dans son
+//  fichier, et leurs ancres viennent de LEUR source (`DC_BLICK_ANKER`) : le
+//  banc du lot vérifie que chacune est posée, ce registre dit où.
+// ------------------------------------------------------------
+const DC_BLICK = (praefix) => DC_BLICK_ANKER.filter((a) => a.startsWith(praefix));
+const DC_VIEW_EIGEN = ["datencenter.blicke", "datencenter.suche.volltext", "datencenter.suche.stand",
+  "datencenter.suche.text-lesen", "datencenter.suche.gruende"]
+  .filter((a) => DC_BLICK_ANKER.includes(a));
+const DC_LOT_D_PROFILE = ["master", "chefin", "teamleiter", "lnb", "verwaltung"];
+schirme.push({
+  id: "datencenter-blicke-suche",
+  titel: "Datencenter : les trois regards et la recherche avec les mots de la maison et le texte des pièces",
+  geboren: "2026-10-08",
+  klausel: "455 (tout ce qui manque est programmé), 267 (le Datencenter source de tout document)",
+  phase: "Lot D de l'inventaire 455 (concept Datencenter §10 « Retrouver », §11 « trois regards »)",
+  datei: DC_VIEW,
+  profile: DC_LOT_D_PROFILE,
+  // L'écran EST son hôte (il vit dans DatencenterView) ; sa porte est
+  // l'onglet « Dokumente », les deux autres onglets sont celles des regards.
+  tueren: [{ weg: "DATEN > Datencenter > « Dokumente »", sicht: "datencenter", wirt: DC_VIEW, anker: ["datencenter.blick.dokumente"] }],
+  anker: DC_VIEW_EIGEN,
+  ankerGabarit: [],
+  rezepte: [
+    {
+      id: "dcb-r1",
+      titel: "Les trois regards s'ouvrent, et le chemin les porte",
+      gesten: ["Presser datencenter.blick.dossiers, puis datencenter.blick.situationen, puis datencenter.blick.dokumente."],
+      lesen: ["L'adresse devient /datencenter/dc-dossiers puis /datencenter/dc-situationen puis /datencenter ; Retour revient au regard précédent ; un rechargement sur /datencenter/dc-dossiers rouvre ce regard."],
+    },
+    {
+      id: "dcb-r2",
+      titel: "La recherche comprend les mots de la maison et dit ce qu'elle n'a pas lu",
+      gesten: ["Presser datencenter.suche.volltext, taper « AKTE-2026-0001 » puis un mot libre dans le champ de recherche."],
+      lesen: ["datencenter.suche.stand dit « Verstanden: AKTE-2026-0001 (Akte) » ; chaque ligne trouvée porte datencenter.suche.gruende « Gefunden über » ; pour un mot libre, la ligne dit « Text der Dateien nicht gelesen » tant que datencenter.suche.text-lesen n'a pas été pressé, jamais « rien trouvé » en silence."],
+    },
+  ],
+});
+schirme.push({
+  id: "datencenter-zu-klaeren",
+  titel: "Datencenter : « Zu klären », la file des Zeiger à confirmer, les exigences ouvertes, les pièces sans Zeiger",
+  geboren: "2026-10-08",
+  klausel: "455, 267 ; concept Datencenter §7 (vorschlagBestaetigen, vorschlagVerwerfen) et §10",
+  phase: "Lot D de l'inventaire 455",
+  datei: "src/modules/datencenter/components/DatencenterSituationen.jsx",
+  profile: DC_LOT_D_PROFILE,
+  tueren: [{ weg: "DATEN > Datencenter > « Zu klären »", sicht: "datencenter", wirt: DC_VIEW, anker: ["datencenter.blick.situationen"] }],
+  anker: [...DC_BLICK("datencenter.situationen"), ...DC_BLICK("datencenter.vorschlag")],
+  ankerGabarit: [],
+  rezepte: [
+    {
+      id: "dcz-r1",
+      titel: "Confirmer une proposition la retire de la file et la compte comme preuve",
+      gesten: ["Dans datencenter.situationen, presser datencenter.vorschlaege.suchen, puis sur une ligne datencenter.vorschlag presser datencenter.vorschlag.bestaetigen."],
+      lesen: ["Un toast « Zuordnung bestätigt » ; la ligne quitte datencenter.vorschlaege ; le Verlauf du domaine Dateien porte « dokumentregister_zeiger_bestaetigt » avec le nom de la session."],
+    },
+    {
+      id: "dcz-r2",
+      titel: "Écarter exige un motif, et un profil hors du domaine est refusé avec le sien",
+      gesten: ["Presser datencenter.vorschlag.verwerfen et valider la boîte sans motif ; puis sous un profil sans droit « Dateien & Postfach », presser datencenter.vorschlag.bestaetigen."],
+      lesen: ["La boîte refuse sans « Grund (Pflicht) » ; sous le profil sans droit, le toast dit « Keine Berechtigung: Rolle … darf im Bereich „Dateien & Postfach“ nicht schreiben » et la proposition reste dans la file."],
+    },
+    {
+      id: "dcz-r3",
+      titel: "Une source absente se dit absente",
+      gesten: ["Ouvrir datencenter.situationen avant que le registre ou la Verwaltung soient lus."],
+      lesen: ["datencenter.situationen.deckung et la file disent « Nicht gemessen », jamais « 0 » ; datencenter.situationen.quellen nomme les sources non lues."],
+    },
+  ],
+});
+schirme.push({
+  id: "datencenter-dossiers",
+  titel: "Datencenter : les dossiers par objet, avec la couverture des personnes et la rubrique « Vom System erzeugt »",
+  geboren: "2026-10-08",
+  klausel: "455, 267, 451 (les pièces engendrées par le système à part, rien ne s'efface)",
+  phase: "Lot D de l'inventaire 455 (concept Datencenter §8 et §11)",
+  datei: "src/modules/datencenter/components/DatencenterDossiers.jsx",
+  profile: DC_LOT_D_PROFILE,
+  tueren: [{ weg: "DATEN > Datencenter > « Dossiers »", sicht: "datencenter", wirt: DC_VIEW, anker: ["datencenter.blick.dossiers"] }],
+  anker: DC_BLICK("datencenter.dossiers"),
+  ankerGabarit: [],
+  rezepte: [
+    {
+      id: "dcd-r1",
+      titel: "Un dossier par objet, la couverture d'une personne dite ou « nicht gemessen »",
+      gesten: ["Ouvrir datencenter.dossiers et déplier un datencenter.dossiers.gruppe de type Person."],
+      lesen: ["La pastille datencenter.dossiers.deckung dit « gedeckt », « Pflicht offen: n » ou « nicht gemessen » ; les pièces du dossier sont listées avec le sens du lien ; une proposition porte « Vorschlag »."],
+    },
+    {
+      id: "dcd-r2",
+      titel: "Clause 451 : les pièces du système sont à part et restent lisibles",
+      gesten: ["Déplier datencenter.dossiers.system quand il existe, et datencenter.dossiers.ohne-zeiger."],
+      lesen: ["Les pièces « Vom System erzeugt » n'apparaissent dans aucun autre dossier ; leur phrase dit que l'original fait foi ; rien n'est effacé."],
+    },
+  ],
+});
+schirme.push({
+  id: "datencenter-fiche",
+  titel: "Datencenter : la fiche d'une pièce, origine, versions, « qui s'en sert », liens clos, exigences couvertes",
+  geboren: "2026-10-08",
+  klausel: "455, 267 ; concept Datencenter §11",
+  phase: "Lot D de l'inventaire 455",
+  datei: "src/modules/datencenter/components/DokumentFiche.jsx",
+  profile: DC_LOT_D_PROFILE,
+  tueren: [{ weg: "DATEN > Datencenter > une ligne > « Details »", sicht: "datencenter", wirt: DC_VIEW, anker: ["datencenter.fiche.oeffnen"] }],
+  anker: DC_BLICK("datencenter.fiche").filter((a) => a !== "datencenter.fiche.oeffnen"),
+  ankerGabarit: [],
+  rezepte: [
+    {
+      id: "dcf-r1",
+      titel: "La fiche s'ouvre même sans fichier, et son adresse se copie",
+      gesten: ["Sur une ligne du tableau, presser datencenter.fiche.oeffnen."],
+      lesen: ["datencenter.fiche montre datencenter.fiche.herkunft, datencenter.fiche.versionen, datencenter.fiche.zeiger, datencenter.fiche.geschlossen et datencenter.fiche.anforderungen ; l'adresse devient /datencenter/dc-dok-<empreinte> et un rechargement rouvre la même fiche."],
     },
   ],
 });
@@ -2112,6 +2251,36 @@ if (qmUebersichtGemountet) schirme.push({
       titel: "Un fait ouvert mene a l ecran ou il se traite",
       gesten: ["Cliquer qm.fakt.oeffnen sur un fait d un espace."],
       lesen: ["L ecran change pour la vue que la regle donne a CE profil, et le fait y est."],
+    },
+  ],
+});
+
+if (auditMappeGemountet) schirme.push({
+  id: "audit-mappe",
+  titel: "Audit-Mappe — préparer un audit de la DB, de la chaîne des preuves au paquet",
+  geboren: "2026-10-08",
+  klausel: "396 (lot Q6, l'Audit-Mappe)",
+  phase: "Q6",
+  datei: "src/modules/audit/components/AuditMappe.jsx",
+  profile: ["qm", "chefin", "master"],
+  tueren: [{
+    weg: "QUALITÄT > Audit-Mappe",
+    sicht: "auditmappe", wirt: "src/legacy/App.jsx", anker: ["auditmappe.tor"],
+  }],
+  anker: Q6_AMP,
+  ankerGabarit: [],
+  rezepte: [
+    {
+      id: "amp-r1",
+      titel: "Un monde non lu n'est pas une Mappe vide",
+      gesten: ["Ouvrir auditmappe.schirm avant que le magasin ait répondu."],
+      lesen: ["auditmappe.laedt ou auditmappe.ungelesen est rendu ; aucune auditmappe.kette n'est peinte."],
+    },
+    {
+      id: "amp-r2",
+      titel: "La Mappe choisie montre sa version et sa chaîne",
+      gesten: ["Ouvrir auditmappe.schirm avec le profil Qualitätsmanagement, une Mappe existante, la choisir dans auditmappe.wahl."],
+      lesen: ["auditmappe.version porte la version de la Mappe ; auditmappe.kette porte ses auditmappe.glied."],
     },
   ],
 });
