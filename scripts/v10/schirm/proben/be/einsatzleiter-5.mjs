@@ -718,8 +718,12 @@ export const GESTE = {
     let gesetzt;
     if (zeile.stand_art === "hauswahl") {
       const markiert = await dcZeileMarkieren(page, dateiName);
-      const r = markiert ? await waehlen(page, null, { innerhalb: "[data-be-ziel=\"dc-zeile\"]", index: 0 }, DC_STAND_RANG.bearbeitet, { marke: "dc-stand" }) : { ok: false };
-      gesetzt = !!(r.ok && String(r.text || "").startsWith(DC_STAND_ICON.bearbeitet));
+      // `standSetzen` ecrit au magasin et le bouton ne change qu a son retour :
+      // 15 s de relecture ; un clic parti sur la bonne ligne que le bouton ne
+      // montre pas encore se juge plus bas, apres l aller-retour.
+      const r = markiert ? await waehlen(page, null, { innerhalb: "[data-be-ziel=\"dc-zeile\"]", index: 0 }, DC_STAND_RANG.bearbeitet, { marke: "dc-stand", ms: 15000 }) : { ok: false };
+      gesetzt = !!((r.ok && String(r.text || "").startsWith(DC_STAND_ICON.bearbeitet))
+        || (r.gewollt && String(r.gewollt).startsWith(DC_STAND_ICON.bearbeitet)));
     } else {
       gesetzt = await evaluateGeduldig(page, ({ datei, wert }) => {
         const n2 = (s) => String(s || "").replace(/\s+/g, " ").trim();
