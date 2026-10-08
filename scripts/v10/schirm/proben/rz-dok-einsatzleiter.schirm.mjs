@@ -158,6 +158,45 @@ const KAMPAGNE_BAUSTELLE = (process.env.JOSAN_V10_DOK_EL_BAUSTELLE || "B01").toU
 /** Quelle moitié jouer — par défaut, l'horloge décide. */
 const TEIL_VORGABE = (process.env.JOSAN_V10_DOK_EL_TEIL || "").trim().toLowerCase();
 
+// ============================================================
+//  AUDIT DU 08.10.2026 (lot 1) · L'ORACLE DE LA PIÈCE SUIT LE BUCH.
+//
+//  08.10.2026, tranché par la fenêtre du lauf : Wortlaut 200/201 et décision
+//  ⑦ du 12.09 font foi. Cette recette (11.09) attendait dans la pièce la
+//  section « Schichten je Tag », la colonne « Abgerechnet als », le KPI
+//  « Vorgänge im Verlauf » et le paragraphe « Anordnung vom 11.09.2026 ».
+//  Depuis le 12.09 l'Einsatzleitung a un Buch (repository.js BUECHER
+//  .einsatzleitung, buecher/einsatzleitung.js#bautagebuch), et `zusammenstellen`
+//  ne passe plus par SAMMLER.einsatzleitung. Ce qui est lu chez le producteur :
+//   · un objet de la chronique par BAUSTELLE (titre = le titre du Kasten,
+//     `lib/woche.js` l.808), rendu en titre de niveau 1 par buchZuDokument
+//     (buch.js l.169) et compté dans l'aperçu par son nombre de lignes ;
+//   · la colonne des hommes s'appelle « Mitarbeiter » (spaltenTag, l.269) ;
+//   · aucune Schicht n'est écartée (logic.js#einsatzZeilen : `ohneAbrechnung:
+//     0`), le nom est celui de la case « Abgerechnet als », sinon le gemeldet ;
+//   · la pièce ne dit pas d'où vient le nom (n°201) : ni « Abgerechnet als »,
+//     ni « Anordnung vom 11.09.2026 », ni « nur gemeldet » ; le seul mot d'un
+//     nom couvert est « [Name entfernt] » (logic.js#MASKE_TEXT) ;
+//   · les Kennzahlen sont celles du métier (l.458) : aucun KPI de journal ;
+//   · l'annexe s'appelle « Anhang: Vorgangsprotokoll » (buch.js l.208) et ne
+//     naît que case cochée, en dernier ; avant elle, les
+//     parties « Offene Posten am Ende des Zeitraums », « Korrekturen … » et
+//     « Anlagen » ferment la chronique.
+//  Le GESTE ne change pas (poser la case « Abgerechnet als » au Kasten, relire
+//  après rechargement) : seule la lecture de la pièce suit l'app d'aujourd'hui.
+// ============================================================
+const BUCH = Object.freeze({
+  spalteMitarbeiter: "Mitarbeiter",
+  auffaelligkeiten: "Auffälligkeiten",
+  offenePosten: "Offene Posten am Ende des Zeitraums",
+  anhang: "Anhang: Vorgangsprotokoll",
+});
+/** Les mots qui trahiraient la règle (n°201), les mêmes que rz-dok-bautagebuch. */
+const VERBOTEN = [
+  "Abgerechnet als", "Mitarbeiter laut", "Anordnung vom 11.09.2026",
+  "nur gemeldet", "nicht abgerechnet", "unter anderem Namen abgerechnet",
+];
+
 /** Le temps qu'on laisse à UNE écriture du plan pour partir : les 400 ms de
  *  repos de `schreibFile` plus le voyage (même valeur que rz-el-schicht). */
 const SCHREIBEN_MS = 2100;
@@ -361,7 +400,9 @@ export const probe = {
   nom: "rz-dok-einsatzleiter",
   braucht: "sitzung",
   origine: "Wortlaut n°189 (11.09.2026) · preuves 3 et 4, reprise du soir : la colonne « Abgerechnet als » posée à l'écran"
-    + " par l'Einsatzleitung, puis relue dans le PDF — décision de Wilfrid du 11.09 à 17 h 40, aucun repli sur « gemeldet »",
+    + " par l'Einsatzleitung, puis relue dans le PDF — décision de Wilfrid du 11.09 à 17 h 40, aucun repli sur « gemeldet »"
+    + " · oracle de la pièce aligné le 08.10.2026, tranché par la fenêtre du lauf : Wortlaut 200/201 et décision ⑦ du 12.09"
+    + " font foi (le Buch de l'Einsatzleitung, colonne « Mitarbeiter », aucune « Abgerechnet als »)",
   joue: async (page, o) => {
     await page.setViewport({ width: 1280, height: 900 });
     const a = await anfangRolle(page, o, ROLLE);
@@ -429,7 +470,7 @@ export const probe = {
 
     /** Documente `tag` en période « Tag » : aperçu, nom de fichier, PDF lu.
      *  Rend { ok, vorschau, zeilen, items, texte, lu, datei }. */
-    const dokumentieren = async (tag, marke) => {
+    const dokumentieren = async (tag, marke, baustelle) => {
       const n = await zumDokumentation(page, o);
       if (!n.ok) return { ok: false, grund: `retour à la Dokumentation impossible : ${n.grund}` };
       await abteilungWaehlen(page, WORTE.abtEinsatz);
@@ -448,7 +489,12 @@ export const probe = {
       o.mesure(`${marke}_vorschau`, vor);
       if (!vor.ok) return { ok: false, grund: `aucun aperçu pour le ${tag} : ${vor.grund}` };
       const v = vor.vorschau;
-      const sec = (v.abschnitte || []).find((s) => enthaelt(s.titel, WORTE.abschnittEinsatz)) || null;
+      // Audit lot 1 : l'objet du Buch est la Baustelle, son titre exact (plus
+      // de section « Schichten je Tag »). Le titre qui le suit borne sa tranche.
+      const abschnitte = v.abschnitte || [];
+      const iSec = abschnitte.findIndex((s) => norm(s.titel) === norm(baustelle));
+      const sec = iSec >= 0 ? abschnitte[iSec] : null;
+      const naechsterTitel = iSec >= 0 && abschnitte[iSec + 1] ? abschnitte[iSec + 1].titel : "";
       const zeilen = sec ? zahlAus(sec.chip) : null;
       const vorgaenge = zahlAus(((v.kopfChips || []).find((c) => enthaelt(c.text, WORTE.vorgaenge)) || {}).text);
 
@@ -480,28 +526,51 @@ export const probe = {
       if (lu.fehler) { o.ok(false, `le texte du PDF se lit (pdfjs) — ${lu.fehler}`); return { ok: false, grund: lu.fehler }; }
 
       const items = pdfItems(lu).map((s) => String(s).replace(/\s+/g, " ").trim());
-      return { ok: true, vorschau: v, zeilen, vorgaenge, items, texte: ohneAnfuehrung(lu.text), lu, datei };
+      return { ok: true, vorschau: v, zeilen, vorgaenge, items, texte: ohneAnfuehrung(lu.text), lu, datei,
+        baustelle, naechsterTitel };
     };
 
-    /** Les mesures communes à toute pièce de l'Einsatzleitung. */
+    /** Les mesures communes à toute pièce de l'Einsatzleitung, lues sur la
+     *  forme du Buch (audit lot 1, 08.10.2026 : Wortlaut 200/201 et décision
+     *  ⑦ du 12.09 font foi). La tranche de la Baustelle va de son titre exact
+     *  (cherché APRÈS « Auffälligkeiten », dont la table nomme aussi le
+     *  chantier) au titre de l'objet suivant, ou à « Offene Posten ». */
     const pieceLesen = (d, marke) => {
-      o.ok(enthaelt(d.texte, WORTE.abschnittEinsatz), `la pièce porte la section « ${WORTE.abschnittEinsatz} »`);
-      o.ok(enthaelt(d.texte, WORTE.spalteAbgerechnet), `la colonne « ${WORTE.spalteAbgerechnet} » est dans la pièce`);
-      o.ok(enthaelt(d.texte, WORTE.kpiVorgaenge), `la pièce porte le KPI « ${WORTE.kpiVorgaenge} »`);
+      const iAuff = d.items.findIndex((s) => s === BUCH.auffaelligkeiten);
+      const iObjekt = d.items.findIndex((s, i) => i > iAuff && s === norm(d.baustelle));
+      const iEnde = iObjekt >= 0
+        ? d.items.findIndex((s, i) => i > iObjekt && ((d.naechsterTitel && s === norm(d.naechsterTitel)) || s === BUCH.offenePosten))
+        : -1;
+      const iVerlauf = d.items.findIndex((s) => s === BUCH.anhang);
+      o.ok(iObjekt >= 0, `la pièce porte l'objet « ${d.baustelle} » dans sa chronique (index lu : ${iObjekt})`);
+      const kopfDerTranche = iObjekt >= 0 ? d.items.slice(iObjekt, iEnde >= 0 ? iEnde : d.items.length) : [];
+      o.ok(kopfDerTranche.includes(BUCH.spalteMitarbeiter),
+        `la colonne des hommes de « ${d.baustelle} » s'appelle « ${BUCH.spalteMitarbeiter} »`);
+
+      // n°201 : la pièce ne dit pas d'où vient le nom, même lettre à lettre.
+      const text = String(d.lu.text || "");
+      const ohneLeer = text.replace(/\s+/g, "").toLowerCase();
+      const verraten = VERBOTEN.filter((w) => enthaelt(d.texte, w) || ohneLeer.includes(w.replace(/\s+/g, "").toLowerCase()));
+      o.mesure(`${marke}_verbotene_woerter`, verraten);
+      o.ok(verraten.length === 0,
+        `la pièce ne dit pas d'où vient le nom, aucune « ${WORTE.spalteAbgerechnet} » (mots trouvés : ${JSON.stringify(verraten)})`);
+      // Les Kennzahlen du Buch sont celles du métier : aucun KPI de journal.
+      o.ok(!enthaelt(d.texte, WORTE.kpiVorgaenge), `la pièce ne porte pas le KPI de journal « ${WORTE.kpiVorgaenge} »`);
 
       const markeRe = new RegExp(WORTE.maske.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"), "g");
-      const markeAnzahl = (String(d.lu.text).match(markeRe) || []).length;
-      const anordnungDa = enthaelt(d.texte, WORTE.anordnungAnfang);
-      o.mesure(`${marke}_maske`, { anzahl: markeAnzahl, anordnung_paragraph: anordnungDa });
+      const markeAnzahl = (text.match(markeRe) || []).length;
+      o.mesure(`${marke}_maske`, { anzahl: markeAnzahl });
 
-      const iSchichten = itemIndex(d.items, WORTE.abschnittEinsatz);
-      const iVerlauf = itemIndex(d.items, WORTE.abschnittVerlauf);
-      const namenSchichten = iSchichten >= 0 ? namenIn(d.items, iSchichten, iVerlauf >= 0 ? iVerlauf : -1) : [];
+      const namenSchichten = iObjekt >= 0 ? namenIn(d.items, iObjekt, iEnde >= 0 ? iEnde : -1) : [];
+      // Les hommes que la chronique NOMME, tous chantiers du jour confondus
+      // (jusqu'à « Offene Posten ») : c'est contre eux que se juge le journal.
+      const iOffen = d.items.findIndex((s) => s === BUCH.offenePosten);
+      const namenChronik = namenIn(d.items, 0, iOffen >= 0 ? iOffen : (iVerlauf >= 0 ? iVerlauf : -1));
       const namenVerlauf = iVerlauf >= 0 ? namenIn(d.items, iVerlauf, -1) : [];
-      const namenGesamt = MA_NAMEN.filter((n) => String(d.lu.text).includes(n));
-      o.mesure(`${marke}_namen`, { im_tableau: namenSchichten, im_verlauf: namenVerlauf,
-        im_ganzen_dokument: namenGesamt, index_schichten: iSchichten, index_verlauf: iVerlauf });
-      return { markeAnzahl, anordnungDa, namenSchichten, namenVerlauf, namenGesamt };
+      const namenGesamt = MA_NAMEN.filter((n) => text.includes(n));
+      o.mesure(`${marke}_namen`, { im_tableau: namenSchichten, in_der_chronik: namenChronik, im_verlauf: namenVerlauf,
+        im_ganzen_dokument: namenGesamt, index_objekt: iObjekt, index_ende: iEnde, index_offen: iOffen, index_verlauf: iVerlauf });
+      return { markeAnzahl, namenSchichten, namenChronik, namenVerlauf, namenGesamt };
     };
 
     // ============================================================
@@ -602,31 +671,27 @@ export const probe = {
       await o.attendre(600);
 
       // ---------- la pièce du jour ----------
-      const dok = await dokumentieren(tag, "kampagne");
+      const dok = await dokumentieren(tag, "kampagne", welt.titel);
       if (!dok.ok) { o.ok(false, `la documentation du ${tag} n'a pas pu être produite : ${dok.grund}`); return; }
       o.mesure("kampagne_tag", { tag, zeilen: dok.zeilen, vorgaenge: dok.vorgaenge });
+      // Audit lot 1 (Wortlaut 200) : aucune Schicht n'est plus écartée, la
+      // ligne existait donc avant le geste ; l'aperçu doit porter l'objet du
+      // chantier avec au moins une ligne.
       o.ok((dok.zeilen || 0) > 0,
-        `l'aperçu du ${tag} porte au moins une ligne dans « ${WORTE.abschnittEinsatz} » (lu : ${dok.zeilen})`
-        + " — c'est la conséquence directe du geste : sans « Abgerechnet als », ce tableau reste vide (einsatzZeilen)");
+        `l'aperçu du ${tag} porte l'objet « ${welt.titel} » avec au moins une ligne (lu : ${dok.zeilen})`);
 
       const p = pieceLesen(dok, "kampagne");
       o.ok(p.namenSchichten.includes(welt.gemeldet),
-        `le PDF du ${tag} NOMME « ${welt.gemeldet} » dans la colonne « ${WORTE.spalteAbgerechnet} » du tableau`
-        + ` (noms lus dans le tableau : ${JSON.stringify(p.namenSchichten)})`);
-      const verbotene = p.namenVerlauf.filter((n) => !p.namenSchichten.includes(n));
+        `le PDF du ${tag} NOMME « ${welt.gemeldet} » dans la colonne « ${BUCH.spalteMitarbeiter} » de « ${welt.titel} »`
+        + ` (noms lus dans cet objet : ${JSON.stringify(p.namenSchichten)})`);
+      const verbotene = p.namenVerlauf.filter((n) => !p.namenChronik.includes(n));
       o.ok(verbotene.length === 0,
-        "aucun nom qui n'est pas « abgerechnet als » ne paraît dans le Verlauf de la pièce"
+        "aucun nom que la chronique ne nomme pas ne paraît dans le Verlauf de la pièce"
         + ` (intrus : ${JSON.stringify(verbotene)} — la règle ne masque JAMAIS la colonne « Wer » de l'acteur :`
         + " un intrus ici est soit un remplacé mal masqué, soit un Mitarbeiter qui a agi lui-même dans ce domaine)");
-      if (p.anordnungDa) {
-        o.ok(p.markeAnzahl >= 1,
-          `le marqueur « ${WORTE.maske} » est dans la pièce (occurrences : ${p.markeAnzahl} ; une seule = la règle est`
-          + " énoncée, deux et plus = un nom a vraiment été remplacé dans le Verlauf)");
-      } else {
-        o.ohneMessung("la pièce ne porte pas le paragraphe « Anordnung vom 11.09.2026 » : aucun nom n'était à masquer"
-          + " sur ce jour, le marqueur n'a donc rien à couvrir (logic.js l.507 : le paragraphe n'est écrit que si"
-          + " au moins un nom est seulement gemeldet).");
-      }
+      // Le même homme des deux côtés : personne n'est remplacé, rien à couvrir.
+      o.mesure("kampagne_marqueur", { anzahl: p.markeAnzahl,
+        note: "même homme gemeldet et abgerechnet : aucun nom à couvrir, le marqueur n'est pas exigé" });
       return;
     }
 
@@ -818,14 +883,14 @@ export const probe = {
     await o.attendre(600);
 
     // ---------- la pièce du 12.10 ----------
-    const dok = await dokumentieren(PROBE_TAG, "essai");
+    const dok = await dokumentieren(PROBE_TAG, "essai", PROBE_TITEL);
     let p = null;
     if (!dok.ok) {
       o.ok(false, `la documentation du ${PROBE_TAG} n'a pas pu être produite : ${dok.grund}`);
     } else {
       o.mesure("essai_tag", { tag: PROBE_TAG, zeilen: dok.zeilen, vorgaenge: dok.vorgaenge });
       o.ok((dok.zeilen || 0) > 0,
-        `l'aperçu du ${PROBE_TAG} porte la ligne d'essai dans « ${WORTE.abschnittEinsatz} » (lu : ${dok.zeilen})`);
+        `l'aperçu du ${PROBE_TAG} porte la ligne d'essai dans l'objet « ${PROBE_TITEL} » (lu : ${dok.zeilen})`);
       p = pieceLesen(dok, "essai");
 
       o.ok(p.namenSchichten.includes(abgerechnetSoll),
@@ -852,13 +917,17 @@ export const probe = {
           `le journal de la pièce ne nomme pas le gemeldet remplacé « ${gemeldetSoll} » hors de la colonne « Wer »`
           + ` (noms lus dans le Verlauf : ${JSON.stringify(p.namenVerlauf)} ; marqueur « ${WORTE.maske} » : ${p.markeAnzahl} fois)`);
       }
-      o.ok(p.anordnungDa,
-        "la pièce porte le paragraphe « Anordnung vom 11.09.2026 … » : un homme n'est que gemeldet sur ce jour,"
-        + ` la règle le DIT au lieu de retrancher en silence (lu : ${p.anordnungDa})`);
+      // Audit lot 1, 08.10.2026, tranché par la fenêtre du lauf : Wortlaut
+      // 200/201 et décision ⑦ du 12.09 font foi. L'ancienne attente (« la
+      // pièce porte le paragraphe Anordnung vom 11.09.2026 ») contredit
+      // l'ordre n°201 : la règle n'est plus ÉNONCÉE dans la pièce. Le silence
+      // est vérifié dans pieceLesen (mots interdits) ; ce qui reste à dire
+      // ici, c'est que le remplacé est COUVERT là où il paraissait.
+      o.mesure("essai_marqueur", { anzahl: p.markeAnzahl, mot: WORTE.maske });
       o.ok(!enthaelt(dok.texte, gemeldetSoll),
         `le nom du remplacé « ${gemeldetSoll} » n'apparaît NULLE PART dans la pièce entière`
-        + ` (noms du monde trouvés : ${JSON.stringify(p.namenGesamt)}) — et le paragraphe de la règle ne recopie pas`
-        + " non plus les noms qu'il écarte (logic.js l.512 : « on ne recopie surtout pas les noms qu'elle exclut »)");
+        + ` (noms du monde trouvés : ${JSON.stringify(p.namenGesamt)}) — buecher/einsatzleitung.js : la ligne ne porte`
+        + " pas `gm`, les phrases et l'annexe passent par namenMaskieren (« [Name entfernt] »)");
     }
 
     // ---------- nettoyage : la ligne, puis le Kasten d'essai ----------
