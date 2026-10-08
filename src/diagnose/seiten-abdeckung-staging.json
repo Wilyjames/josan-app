@@ -30,6 +30,7 @@
   { "anker": "master-mois-reouvrir", "klausel": "500", "motif": "Suit lohn-abschluss-schliessen : rouvrir exige le mois clos du staging." },
   { "anker": "master-backup-mois-reouvert", "klausel": "500", "motif": "Suit master-mois-reouvrir : le point de sauvegarde d un mois rouvert vit sur le staging." },
   { "anker": "master-personalakte-trennen", "klausel": "500", "motif": "Exige une Personalakte encore liée à séparer, présente seulement dans les données du staging ; la démo locale n a rien à déplacer ({verschoben:0})." },
+  { "anker": "lnp-r9", "klausel": "500", "motif": "La scène du §13 se joue sur « Baustelle Muster A » et « Baustelle Beispiel B », Kunde InfraGO, Schichten du 27.09 au 01.10 : le monde U310 semé sur le staging (U310-WELT.json) ; la démo locale ne porte ni ces Kästen ni ce client." },
   { "anker": "uw-r2", "klausel": "500", "motif": "La copie de l appareil hors réseau n existe qu en mode équipe (storage.js : frischGelesen vaut vrai en démo par construction) ; le mode équipe est le staging, avec un compte Mitarbeiter semé." },
   { "anker": "uw-r3", "klausel": "500", "motif": "Signer hors réseau exige un Leistungsnachweis libéré pour la zone SAKRA d un compte Mitarbeiter en mode équipe : semé sur le staging seulement." },
   { "anker": "uw-r4", "klausel": "500", "motif": "Suit uw-r3 : le retour du réseau et la confirmation par la porte n existent qu en mode équipe, sur le staging." },

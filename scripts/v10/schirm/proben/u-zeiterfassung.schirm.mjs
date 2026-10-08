@@ -659,7 +659,9 @@ export const probe = {
       const pose = await warte(page, ({ ri }) => { const z = document.querySelectorAll('[data-anker="ze-zeile"]')[ri];
         const v = z ? z.querySelector('[data-anker="ze-ist-von"]') : null; return { ok: !!(v && v.value), von: v ? v.value : null }; }, { ri: leer[0].ri }, 20);
       const l2 = await ze(page);
-      const g2 = l2.zeilen[gemessen.ri];
+      // Lot H3 : la ligne mesurée se relit par sa CLÉ (Kasten|jour|personne), pas par son rang : après la pose,
+      // la grille se re-rend et le rang d'une ligne peut changer (le 08.10 à 11 h 26, le rang lisait une autre ligne).
+      const g2 = l2.zeilen.find((z) => z.schluessel === gemessen.schluessel) || l2.zeilen[gemessen.ri];
       const hist = await historieText(page, l2.rootI, leer[0].ri);
       merk.nachPlan.rootI = l2.rootI;
       lu.apres = { posee: { ligne: leer[0].schluessel, von: l2.zeilen[leer[0].ri].von, bis: l2.zeilen[leer[0].ri].bis },
@@ -689,7 +691,7 @@ export const probe = {
       const weg = await warte(page, ({ ris }) => ({ ok: ris.every((ri) => { const z = document.querySelectorAll('[data-anker="ze-zeile"]')[ri];
         const v = z ? z.querySelector('[data-anker="ze-ist-von"]') : null; return v && !v.value; }) }), { ris: np.leer }, 20);
       const l2 = await ze(page);
-      const g2 = l2.zeilen[np.gemessen.ri];
+      const g2 = l2.zeilen.find((z) => z.schluessel === np.gemessen.schluessel) || l2.zeilen[np.gemessen.ri];
       const lu = { sans_motif: { question: f0, meldung: m0.meldung, heures_toujours_la: nochDa },
         avec_motif: { ok: r.ok, grund: r.grund || null, posees_retirees: weg.ok, mesuree: { von: g2.von, bis: g2.bis }, meldung: l2.meldung } };
       np.zurueck = !!(r.ok && weg.ok);
