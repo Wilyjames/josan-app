@@ -1439,8 +1439,12 @@ export const GESTE = {
     const analyse = await page.evaluate(() => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const sec = [...document.querySelectorAll("section.sec")].find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "🎯");
-      const b = sec && [...sec.querySelectorAll(".sec-h button")].find((x) => !x.disabled);
-      if (!b) return false;
+      // Audit lot 1 : le premier bouton de l en-tete est desormais celui de
+      // la liste de la maison (FgVorschlaege.jsx l.224, avant l Analyse l.230) ;
+      // l Analyse se vise par son ancre `fg.analyse`.
+      const b = sec && (sec.querySelector('.sec-h button[data-anker="fg.analyse"]')
+        || [...sec.querySelectorAll(".sec-h button:not(.jw-knopf)")].find((x) => !x.disabled));
+      if (!b || b.disabled) return false;
       b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
     });
     if (!analyse) return { statut: "BLOCKED", lu, grund: "le bouton « 🔄 Analyse aktualisieren » reste ferme apres le choix du Probekasten" };

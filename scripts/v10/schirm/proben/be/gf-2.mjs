@@ -214,6 +214,7 @@ import {
   warten, klick, feld, baustelleName, eur, hatBetrag, DATENSATZ, schreibungenAbwarten,
 } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+import { waehlen } from "../_hauswahl.mjs";
 // 24.09.2026 — la Freigabe-Probe (semoirs SAAT en fin de fichier) : le moyeu
 // du lot einsatzleiter-2, son samedi, et la couleur de m01 sur sa carte.
 import { BE_HUB, arbeitsWoche, eigeneKarten, farbeAufKarte } from "./einsatzleiter-2.mjs";
@@ -1568,7 +1569,9 @@ export const GESTE = {
       return { statut: "BLOCKED", lu: { karte, ziel, rueckstand: "aucun : la fiche n'a rien pose" },
         grund: `la carte que la porte vient d'ouvrir (${ziel}) ne se lit pas dans NOTEN-ÜBERSICHT avec ses boutons de notation (${ueber.wartete_s} s) : la fiche ne se joue que sur elle, et ne seme rien sur un autre homme` };
     }
-    if (!karte.da && !(karte.saat && karte.saat.da && karte.saat.anzahl > 0)) {
+    // Audit lot 1 : sur la JosanWahl le compte est inconnu (null) ; la liste
+    // vide se constate alors au choix lui-meme (rang 1 absent de la feuille).
+    if (!karte.da && !(karte.saat && karte.saat.da && (karte.saat.anzahl > 0 || karte.saat.anzahl === null))) {
       return { statut: "BLOCKED", lu: karte,
         grund: "NOTEN-ÜBERSICHT ne porte NI carte notee NI la porte du premier point : la liste est vide (« Noch keine Bewertungen. ») et le bloc `.ma-ohne-note` (StellungnahmeBereich.jsx, chercher `ohneNote.length > 0` et `Mitarbeiter auswählen`) n'offre aucun Mitarbeiter a choisir. Precondition a fabriquer par le pupitre : au moins un Mitarbeiter dans les Stammdaten" };
     }
@@ -1625,17 +1628,14 @@ export const GESTE = {
         return { statut: "BLOCKED", lu: { karte, rueckstand: "aucun : rien n'a ete pose sur la note de personne" },
           grund: "la porte de retour n'est visible NULLE PART dans NOTEN-ÜBERSICHT : aucune carte ne porte « ✎ Bearbeiten » (NotenPosten, rendu sous `darfNoteKorrigieren(drole)`), et le bloc du premier point (.ma-ohne-note) s'ouvre pour tout le monde sans rien prouver. Semer le PREMIER point d'un Mitarbeiter de la campagne sans savoir le retirer laisserait un malus sur la note interne d'un homme reel. Precondition a fabriquer par le pupitre : au moins un Mitarbeiter DEJA note (sa carte rendra « ✎ Bearbeiten » et prouvera le droit), ou le droit de correction rendu a ce profil" };
       }
-      const gewaehlt = await page.evaluate(() => {
-        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-        const tor = document.querySelector(".ma-ohne-note");
-        const sel = tor && tor.querySelector("select");
-        const opt = sel && [...sel.options].find((o) => o.value);
-        if (!opt) return { ok: false, grund: "le selecteur « Mitarbeiter auswählen … » de la porte du premier point est vide" };
-        sel.scrollIntoView({ block: "center", behavior: "instant" });
-        Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(sel, opt.value);
-        sel.dispatchEvent(new Event("change", { bubbles: true }));
-        return { ok: true, name: n(opt.text) };
-      });
+      // AUDIT DU 08.10.2026 (lot 1) : le choix est une JosanWahl
+      // (StellungnahmeBereich.jsx l.879) : rang 0 « Mitarbeiter auswählen … »,
+      // le premier homme sans note au rang 1, relu sur le bouton.
+      const gewaehlt = await (async () => {
+        const r = await waehlen(page, null, { innerhalb: ".ma-ohne-note", index: 0 }, 1, { marke: "ma-ohne-note" });
+        return r.ok ? { ok: true, name: r.text, art: r.art }
+          : { ok: false, grund: `le selecteur « Mitarbeiter auswählen … » de la porte du premier point ne rend aucun homme : ${r.grund}` };
+      })();
       if (!gewaehlt.ok) {
         return { statut: "BLOCKED", lu: { karte, gewaehlt }, grund: `le point a reprendre ne peut pas etre seme : ${gewaehlt.grund}` };
       }
@@ -1644,7 +1644,9 @@ export const GESTE = {
       const saat = await page.evaluate(() => {
         const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
         const tor = document.querySelector(".ma-ohne-note");
-        const b = tor && [...tor.querySelectorAll(".kf-lt-akt.st-akt button")]
+        // Audit lot 1 : le bouton de la liste de la maison vit dans la meme
+        // rangee ; il n est pas un bouton de notation.
+        const b = tor && [...tor.querySelectorAll(".kf-lt-akt.st-akt button:not(.jw-knopf)")]
           .filter((x) => !x.disabled && x.getBoundingClientRect().width > 0)[0];
         if (!b) return { ok: false, grund: "les boutons de notation de la porte restent fermes alors qu'un Mitarbeiter est choisi (`disabled={!ersterMa}`)" };
         const wort = n(b.innerText);
