@@ -8660,3 +8660,39 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    correctifs) est défaite sur le socle par un revert, et la chaîne 7 repart
    sur cette tête ; le lot H et le lot H2 continuent sur leurs branches et
    seront reposés d'un bloc, par un revert du revert, pour leur chaîne.]
+
+« tu te rappel du dernier test qui simulait la vie de l entreprise sur  2 semaines? des que tout sera planifier on va le lancer..mais avant on doit l adapter aux nouveaux update de l app et utiliser tout ce qui est deja semer dans le staging. le gatezweep et le seitenabdeckung...elabore donc sur cette mm base un concept de test qui simule toute la vie de l entreprise sur lapp sur 2 semaine comme la derniere fois..le test doit etre le plus optimiser possible..le but c st tester tout egalement  la tranversalité de toutes les fonctons , les interactions, le richtigkeit des chiffres etc » (08.10.2026, Wilfrid, CEO, dans la fenêtre du test d'entreprise)
+
+[→ (479) LE TEST D'ENTREPRISE DE QUATORZE JOURS EST REPRIS POUR L'APP
+   D'AUJOURD'HUI. Reçu le 08.10.2026. Même base que le VT2609 de
+   septembre (cahier V10 sur 14 jours, monde déjà semé sur le staging,
+   Gate Sweep et Seitenabdeckung), adapté à tout ce qui est né depuis ; il
+   teste tout, la transversalité, les interactions et la justesse des
+   chiffres, de la façon la plus économe. Concept :
+   docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-3-2026-10-08.md.]
+
+« non  je ne veux plus que u surcharge l app de nouveau donner..supbase me dit que lapp runningout du disc..doncsoit on erase completment le staging pour resemer a zero ..soit tu fais le concepten utlisant tout les semi qui sont deja la et tu ne resemme que les update » (08.10.2026, Wilfrid, CEO, dans la fenêtre du test d'entreprise)
+
+[→ (480) AUCUNE NOUVELLE DONNÉE N'ENTRE ; LE TEST UTILISE LES SEMIS QUI
+   SONT LÀ ET NE RESÈME QUE LES MISES À JOUR. Reçu le 08.10.2026. Voie
+   retenue : la seconde. Mesure du jour en lecture seule : staging 85 Mo
+   (monde 6 Mo, photos de sauvegarde 60 Mo, fichiers de sonde 26 Mo),
+   production 42 Mo ; l'alerte ne vient pas du volume stocké, le débit
+   d'écriture est soupçonné (concept §2 bis).]
+
+« tu dois lancer les agent sonnet 5 et opus 5 pour le test le maxi quil te faut » (08.10.2026, Wilfrid, CEO, dans la fenêtre du test d'entreprise)
+
+[→ (481) LE TEST SE PRÉPARE ET SE JOUE PAR DES AGENTS SONNET 5 ET OPUS 5,
+   AUTANT QU'IL EN FAUT. Reçu le 08.10.2026. Exception explicite à « pas
+   d'agents » pour ce test. Le nombre en vol est commandé par la mémoire
+   libre de la machine (clause du 24.09, tout en fonction de la RAM) ; un
+   seul jeu d'écran à la fois.]
+
+« s il ya les decisions a prendre tu les prend selon ton vorschlag » (08.10.2026, Wilfrid, CEO, dans la fenêtre du test d'entreprise)
+
+[→ (482) LES DÉCISIONS DU TEST SE PRENNENT SELON MA PROPOSITION. Reçu le
+   08.10.2026. Prises et motivées au §11 du concept : fenêtre du 26.11 au
+   09.12.2026, agents par Workflow, coût agrégé de la main d'oeuvre pour le
+   Statistiker, gel du paquet au J0, données gardées à la fin, lest non
+   supprimé. Restent à Wilfrid les gestes sur les comptes et sur la
+   production.]
