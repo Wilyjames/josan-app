@@ -1579,7 +1579,7 @@ async function zumPostfach(page, o) {
  *  `label`, et ses options se lisent feuille ouverte, par leur LIBELLE. Leur
  *  valeur (la cle du Postfach) n est pas dans le DOM : `wert` vaut donc null
  *  sur cette forme, et le RANG (`i`) est la clef qui vaut des deux cotes. */
-const POSTFACH_BST_WURZEL = { sel: "label", hat: "select, .jw-knopf", text: "Baustelle", genau: false, selbst: true };
+const POSTFACH_BST_WURZEL = { sel: "label", hat: "select, .jw-knopf", text: "🗂", genau: false, selbst: true };
 
 async function postfachBaustellen(page) {
   const lu = await lireWahl(page, { innerhalb: POSTFACH_BST_WURZEL, index: 0 });

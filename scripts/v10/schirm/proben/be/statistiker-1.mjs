@@ -179,6 +179,48 @@ import { toastsHorchen, toastsHolen } from "../_rz-el-gemeinsam.mjs";
 // `zuruecksetzenImFenster` en fin de fichier.
 import { SCHLUSS_PHASE } from "./_verwaltung-gemeinsam.mjs";
 import { stagingWache } from "./_master-gemeinsam.mjs";
+import { waehlen, wahlOptionenLesen } from "../_hauswahl.mjs";
+
+// 09.10.2026, audit lot 1 : LA WIRKUNG EST UNE JOSANWAHL (KostenInventar.jsx
+// l.165, clause 459). `select.ki-wahl` ne trouvait plus rien : aucune ligne
+// n etait « offen » et le geste sortait BLOCKED. La valeur n est pas dans le
+// DOM ; le pictogramme de WIRKUNG_META (statistik/logic.js l.188) ne se
+// traduit pas et la nomme, l ordre de KOSTEN_WIRKUNG (l.186) donne le rang.
+// Meme table que be/gf-4.
+const KOSTEN_WIRKUNG = ["pauschal_tage", "pauschal_umsatz", "pauschal_schichten", "pauschal_gleich", "direkt", "aufteilen", "nicht_umlegen"];
+const WIRKUNG_IC = { pauschal_tage: "⚖", pauschal_umsatz: "📊", pauschal_schichten: "🔢", pauschal_gleich: "🟰", direkt: "🎯", aufteilen: "✂", nicht_umlegen: "∅" };
+const wirkungVonText = (t) => {
+  const s = String(t || "").replace(/\s+/g, " ").trim();
+  return KOSTEN_WIRKUNG.find((w) => s.startsWith(WIRKUNG_IC[w] + " ")) || null;
+};
+
+// 09.10.2026, audit lot 1 : le choix de Baustelle du mode « manuell »
+// d une carte de Kosten-Zuordnung est lui aussi une JosanWahl
+// (StatistikBereich.jsx l.647) ; ses options ecrivent le nom tel quel
+// (valeur = libelle). La carte visee recoit un repere dans l evaluate qui
+// relit son identite, puis la feuille se lit ou se choisit hors de lui.
+const MANUELL_ZIEL = "st1-manuell";
+const MANUELL_WAHL = { innerhalb: `[data-be-ziel="${MANUELL_ZIEL}"]`, index: 0 };
+const nuS = (s) => String(s || "").replace(/\s+/g, " ").trim();
+/** Les noms offerts : la lecture native telle quelle, ou la feuille. */
+async function manuellNamen(page, roh) {
+  if (roh !== "HAUSWAHL") return roh;
+  const r = await wahlOptionenLesen(page, MANUELL_WAHL);
+  return r.ok ? (r.optionen || []).map((x) => nuS(x.text)) : null;
+}
+/** Le choix : meme loi que la voie native, l egalite d abord, puis le
+ *  premier nom qui CONTIENT celui demande. */
+async function manuellSetzen(page, name, roh) {
+  if (!roh || !roh.ok || !roh.hauswahl) return roh;
+  const namen = await manuellNamen(page, "HAUSWAHL");
+  if (!namen) return { ok: false, ist: roh.ist, grund: "la liste de Baustelle du mode manuel ne se lit pas" };
+  let i = namen.findIndex((x) => x === nuS(name));
+  if (i < 0) i = namen.findIndex((x) => x.includes(nuS(name)));
+  if (i < 0) return { ok: false, ist: roh.ist, grund: `la Baustelle « ${name} » n est pas proposee par le selecteur`, angeboten: namen.slice(0, 12) };
+  const w = await waehlen(page, null, MANUELL_WAHL, i, { marke: "st1-manuell" });
+  if (!w.ok) return { ok: false, ist: roh.ist, grund: w.grund };
+  return { ok: true, gewaehlt: nuS(w.text), ist: roh.ist, art: "hauswahl" };
+}
 
 // ------------------------------------------------------------
 //  LES CONSTANTES DU LOT
@@ -482,32 +524,47 @@ const sektionLesen = (page, sigel) => page.evaluate((sigel) => {
  *     ne pas suivre le reglage, et ce n est pas un defaut (BEFUND LNS-010).
  *  La cle de la ligne est la CATEGORIE ; on la retrouve par la position de la
  *  ligne dans le tableau, jamais par son libelle, qui se traduit. */
-const inventarLesen = (page) => page.evaluate(() => {
+const inventarLesen = (page) => page.evaluate(({ reihe, ic }) => {
   const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const vonIc = (t) => { const s = nu(t); return reihe.find((w) => s.startsWith(ic[w] + " ")) || null; };
   const t = document.querySelector(".ki-tabelle");
   if (!t) return null;
   return [...t.querySelectorAll(".ki-zeile")].map((z, i) => {
     const sel = z.querySelector("select.ki-wahl");
+    const jw = sel ? null : z.querySelector(".ki-wahl .jw-knopf, .ki-wahl-z .jw-knopf");
     return {
       i,
       kategorie: nu((z.querySelector(".ki-kat b") || {}).innerText),
       unterzeile: nu((z.querySelector(".ki-kat-sub") || {}).innerText),
-      wahl: sel ? sel.value : null,
-      wahlAus: sel ? !!sel.disabled : null,
-      optionen: sel ? [...sel.options].map((x) => x.value) : [],
+      wahl: sel ? sel.value : (jw ? vonIc((jw.querySelector(".jw-wert") || {}).innerText) : null),
+      wahlAus: sel ? !!sel.disabled : (jw ? !!jw.disabled : null),
+      optionen: sel ? [...sel.options].map((x) => x.value) : (jw ? reihe.slice() : []),
       standardKnopf: !!z.querySelector(".ki-status button.ki-reset"),
       eigeneRegel: nu((z.querySelector(".ki-status .wchip.amber") || {}).innerText) || null,
       ergebnis: nu((z.querySelector(".ki-wirkt-t") || {}).innerText),
       betrag: nu((z.querySelector(".ki-betrag") || {}).innerText),
     };
   });
-});
+}, { reihe: KOSTEN_WIRKUNG, ic: WIRKUNG_IC });
 
 /** Pose une Wirkung sur la ligne n° `i`. Le `<select>` est CONTROLE : React
  *  reposera sa valeur d avant des le prochain rendu (la question est
  *  asynchrone, et un « non » ne change aucune prop) — on ne lit donc JAMAIS
  *  le select juste apres ce geste, on lit l etat APRES la confirmation. */
-const wirkungWaehlen = (page, i, wirkung, erwarteteKategorie = null) => page.evaluate(({ i, wirkung, erwarteteKategorie }) => {
+const wirkungWaehlen = async (page, i, wirkung, erwarteteKategorie = null) => {
+  const r = await wirkungWaehlenRoh(page, i, wirkung, erwarteteKategorie);
+  if (!r.ok || !r.hauswahl) return r;
+  // 09.10.2026 : la ligne porte son repere, l identite vient d etre relue ;
+  // le choix se fait par le rang de la Wirkung dans KOSTEN_WIRKUNG. Le
+  // bouton ne montre la nouvelle valeur qu apres la boite : la ligne
+  // cliquee (`r.text`, ou `gewollt` si la relecture a devance la boite)
+  // doit nommer la Wirkung voulue par son pictogramme.
+  const w = await waehlen(page, null, { innerhalb: "[data-be-ziel=\"st1-ki-zeile\"]", index: 0 }, KOSTEN_WIRKUNG.indexOf(wirkung), { marke: "st1-ki-wahl" });
+  const geklickt = w.ok ? w.text : w.gewollt;
+  if (geklickt && wirkungVonText(geklickt) === wirkung) return { ok: true, vorher: null, kategorie: r.kategorie, art: "hauswahl" };
+  return { ok: false, grund: w.grund || `la ligne choisie dans la feuille (« ${geklickt || "rien"} ») n est pas « ${wirkung} »` };
+};
+const wirkungWaehlenRoh = (page, i, wirkung, erwarteteKategorie = null) => page.evaluate(({ i, wirkung, erwarteteKategorie, reihe }) => {
   const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const t = document.querySelector(".ki-tabelle");
   const z = t && [...t.querySelectorAll(".ki-zeile")][i];
@@ -526,6 +583,14 @@ const wirkungWaehlen = (page, i, wirkung, erwarteteKategorie = null) => page.eva
         + " (le tableau s est reordonne entre la lecture et le geste) : la Wirkung n a PAS ete posee" };
   }
   const sel = z.querySelector("select.ki-wahl");
+  const jw = sel ? null : z.querySelector(".ki-wahl .jw-knopf, .ki-wahl-z .jw-knopf");
+  if (jw) {
+    if (jw.disabled) return { ok: false, grund: "le selecteur de Wirkung est ferme (domaine « kosten » refuse a ce profil ?)" };
+    if (!reihe.includes(wirkung)) return { ok: false, grund: `la Wirkung « ${wirkung} » n est pas dans la liste (${reihe.join(", ")})` };
+    document.querySelectorAll("[data-be-ziel=\"st1-ki-zeile\"]").forEach((x) => x.removeAttribute("data-be-ziel"));
+    z.setAttribute("data-be-ziel", "st1-ki-zeile");
+    return { ok: true, hauswahl: true, kategorie: ist };
+  }
   if (!sel) return { ok: false, grund: "la ligne de l inventaire ne porte aucun selecteur de Wirkung" };
   if (sel.disabled) return { ok: false, grund: "le selecteur de Wirkung est ferme (domaine « kosten » refuse a ce profil ?)" };
   if (![...sel.options].some((x) => x.value === wirkung)) {
@@ -536,7 +601,7 @@ const wirkungWaehlen = (page, i, wirkung, erwarteteKategorie = null) => page.eva
   setter.call(sel, wirkung);
   sel.dispatchEvent(new Event("change", { bubbles: true }));
   return { ok: true, vorher: null, kategorie: ist };
-}, { i, wirkung, erwarteteKategorie });
+}, { i, wirkung, erwarteteKategorie, reihe: KOSTEN_WIRKUNG });
 
 /** Clique « ↺ Standard » sur la ligne n° `i`, identite relue dans le MEME
  *  evaluate. Ce bouton-la est le plus dangereux de l ecran : la porte SUPPRIME
@@ -680,7 +745,7 @@ const kartenLesen = (page, sigel) => page.evaluate((sigel) => {
       nachPfeil: pfeil >= 0 ? nu(zielRein.slice(pfeil + 3)) : null,
       gewaehlt: (() => { const c = k.querySelector(".st-wahl input[type=checkbox]"); return c ? !!c.checked : null; })(),
       knoepfe: [...k.querySelectorAll(".st-actions button")].map((b) => ({ text: nu(b.innerText), klassen: String(b.className) })),
-      manuellOffen: !!k.querySelector(".st-actions select"),
+      manuellOffen: !!k.querySelector(".st-actions select, .st-actions .jw-knopf"),
       // LE SEUL MORCEAU DU `.kf-item-g` QUI PEUT VRAIMENT MANQUER. Le gabarit
       // ecrit « 🎯 {tt("Vorschlag")}: <b>{kp.vorschlag.label}</b> » (ancre :
       // `grep -n "kf-item-g" src/modules/statistik/components/StatistikBereich.jsx`) :
@@ -842,7 +907,7 @@ const karteGeste = (page, sigel, teil, selektor, { manuellModus = false } = {}) 
   if (!k) return { ok: false, grund: `aucune carte « ${teil} » dans la section « ${sigel} »` };
   const actions = k.querySelector(".st-actions");
   if (!actions) return { ok: false, grund: `la carte « ${teil} » n offre aucune action (droit « kosten » refuse ?)`, hinweis: nu((k.querySelector(".hint") || {}).innerText) || null };
-  const imManuell = !!actions.querySelector("select");
+  const imManuell = !!actions.querySelector("select, .jw-knopf");
   if (imManuell !== !!manuellModus) {
     return { ok: false, grund: imManuell
       ? `la carte « ${teil} » est en mode manuel (un selecteur de Baustelle est ouvert) : le geste demande ne s y trouve pas`
@@ -860,13 +925,19 @@ const karteGeste = (page, sigel, teil, selektor, { manuellModus = false } = {}) 
 }, { sigel, teil, selektor, manuellModus });
 
 /** En mode manuel : pose la Baustelle dans le `select` de la carte. */
-const manuellBaustelle = (page, sigel, teil, name) => page.evaluate(({ sigel, teil, name }) => {
+const manuellBaustelle = async (page, sigel, teil, name) => manuellSetzen(page, name, await manuellBaustelleRoh(page, sigel, teil, name));
+const manuellBaustelleRoh = (page, sigel, teil, name) => page.evaluate(({ sigel, teil, name, ZIEL }) => {
   const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const ohne = (s) => nu(s).replace(/️/g, "");
   const s = [...document.querySelectorAll("section.sec")]
     .find((x) => ohne((x.querySelector(".sec-n") || {}).innerText) === ohne(sigel));
   const k = s && [...s.querySelectorAll(".kf-liste .kf-item")].find((x) => nu((x.querySelector(".kf-item-t") || {}).innerText).includes(teil));
   const sel = k && k.querySelector(".st-actions select");
+  if (!sel && k && k.querySelector(".st-actions .jw-knopf")) {
+    document.querySelectorAll(`[data-be-ziel="${ZIEL}"]`).forEach((x) => x.removeAttribute("data-be-ziel"));
+    k.querySelector(".st-actions").setAttribute("data-be-ziel", ZIEL);
+    return { ok: true, hauswahl: true };
+  }
   if (!sel) return { ok: false, grund: `la carte « ${teil} » n est pas en mode manuel (aucun selecteur de Baustelle)` };
   const opt = [...sel.options].find((x) => nu(x.value) === nu(name)) || [...sel.options].find((x) => nu(x.value).includes(nu(name)));
   if (!opt) {
@@ -877,7 +948,7 @@ const manuellBaustelle = (page, sigel, teil, name) => page.evaluate(({ sigel, te
   setter.call(sel, opt.value);
   sel.dispatchEvent(new Event("change", { bubbles: true }));
   return { ok: true, gewaehlt: nu(opt.value) };
-}, { sigel, teil, name });
+}, { sigel, teil, name, ZIEL: MANUELL_ZIEL });
 
 // ------------------------------------------------------------
 //  VISER UNE CARTE PAR SA PLACE, ET VERIFIER SON IDENTITE AVANT DE CLIQUER
@@ -926,7 +997,7 @@ const karteGesteAn = (page, sigel, index, selektor, { manuellModus = false, erwa
     }
     const actions = k.querySelector(".st-actions");
     if (!actions) return { ok: false, ist, grund: `la carte n° ${index} n offre aucune action (droit « kosten » refuse ?)` };
-    const imManuell = !!actions.querySelector("select");
+    const imManuell = !!actions.querySelector("select, .jw-knopf");
     if (imManuell !== !!manuellModus) {
       return { ok: false, ist, grund: imManuell
         ? `la carte n° ${index} est en mode manuel (un selecteur de Baustelle est ouvert) : le geste demande ne s y trouve pas`
@@ -945,8 +1016,10 @@ const karteGesteAn = (page, sigel, index, selektor, { manuellModus = false, erwa
 
 /** En mode manuel : pose la Baustelle dans le `select` de la carte n° `index`,
  *  identite verifiee de la meme facon, dans le meme evaluate. */
-const manuellBaustelleAn = (page, sigel, index, name, erwartet = null) =>
-  page.evaluate(({ sigel, index, name, erwartet }) => {
+const manuellBaustelleAn = async (page, sigel, index, name, erwartet = null) =>
+  manuellSetzen(page, name, await manuellBaustelleAnRoh(page, sigel, index, name, erwartet));
+const manuellBaustelleAnRoh = (page, sigel, index, name, erwartet = null) =>
+  page.evaluate(({ sigel, index, name, erwartet, ZIEL }) => {
     const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const ohne = (s) => nu(s).replace(/️/g, "");
     const liesTitel = (k) => nu((k.querySelector(".kf-item-t") || {}).innerText).replace(/^\u{1F4B6}\s*/u, "").trim();
@@ -964,6 +1037,11 @@ const manuellBaustelleAn = (page, sigel, index, name, erwartet = null) =>
       }
     }
     const sel = k.querySelector(".st-actions select");
+    if (!sel && k.querySelector(".st-actions .jw-knopf")) {
+      document.querySelectorAll(`[data-be-ziel="${ZIEL}"]`).forEach((x) => x.removeAttribute("data-be-ziel"));
+      k.querySelector(".st-actions").setAttribute("data-be-ziel", ZIEL);
+      return { ok: true, hauswahl: true, ist };
+    }
     if (!sel) return { ok: false, ist, grund: `la carte n° ${index} n est pas en mode manuel (aucun selecteur de Baustelle)` };
     const opt = [...sel.options].find((x) => nu(x.value) === nu(name)) || [...sel.options].find((x) => nu(x.value).includes(nu(name)));
     if (!opt) {
@@ -974,7 +1052,7 @@ const manuellBaustelleAn = (page, sigel, index, name, erwartet = null) =>
     setter.call(sel, opt.value);
     sel.dispatchEvent(new Event("change", { bubbles: true }));
     return { ok: true, gewaehlt: nu(opt.value), ist };
-  }, { sigel, index, name, erwartet });
+  }, { sigel, index, name, erwartet, ZIEL: MANUELL_ZIEL });
 
 /** Les noms que le selecteur du mode manuel propose, LUS SANS RIEN DECIDER.
  *  Ouvrir le mode manuel puis l annuler n ecrit rien : `setManuell` est un
@@ -986,15 +1064,20 @@ async function baustellenAngebot(page, sigel, teil) {
   const auf = await karteGeste(page, sigel, teil, KARTE_GESTE.manuell, { manuellModus: false });
   if (!auf.ok) return { ok: false, grund: auf.grund };
   await warten(500);
-  const namen = await page.evaluate(({ sigel, teil }) => {
+  const namen = await manuellNamen(page, await page.evaluate(({ sigel, teil, ZIEL }) => {
     const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const ohne = (s) => nu(s).replace(/️/g, "");
     const s = [...document.querySelectorAll("section.sec")]
       .find((x) => ohne((x.querySelector(".sec-n") || {}).innerText) === ohne(sigel));
     const k = s && [...s.querySelectorAll(".kf-liste .kf-item")].find((x) => nu((x.querySelector(".kf-item-t") || {}).innerText).includes(teil));
     const sel = k && k.querySelector(".st-actions select");
+    if (!sel && k && k.querySelector(".st-actions .jw-knopf")) {
+      document.querySelectorAll(`[data-be-ziel="${ZIEL}"]`).forEach((x) => x.removeAttribute("data-be-ziel"));
+      k.querySelector(".st-actions").setAttribute("data-be-ziel", ZIEL);
+      return "HAUSWAHL";
+    }
     return sel ? [...sel.options].map((x) => nu(x.value)) : null;
-  }, { sigel, teil }).catch(() => null);
+  }, { sigel, teil, ZIEL: MANUELL_ZIEL }).catch(() => null));
   // « Abbrechen » : en mode manuel, c est le seul `button.btn.ghost` de la
   // rangee (l en-tete du fichier le dit).
   await karteGeste(page, sigel, teil, KARTE_GESTE.zuruecksetzen, { manuellModus: true }).catch(() => null);
@@ -1012,15 +1095,20 @@ async function baustellenAngebotAn(page, sigel, index, erwartet = null) {
   const auf = await karteGesteAn(page, sigel, index, KARTE_GESTE.manuell, { manuellModus: false, erwartet });
   if (!auf.ok) return { ok: false, grund: auf.grund };
   await warten(500);
-  const namen = await page.evaluate(({ sigel, index }) => {
+  const namen = await manuellNamen(page, await page.evaluate(({ sigel, index, ZIEL }) => {
     const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const ohne = (s) => nu(s).replace(/️/g, "");
     const s = [...document.querySelectorAll("section.sec")]
       .find((x) => ohne((x.querySelector(".sec-n") || {}).innerText) === ohne(sigel));
     const k = s && [...s.querySelectorAll(".kf-liste .kf-item")][index];
     const sel = k && k.querySelector(".st-actions select");
+    if (!sel && k && k.querySelector(".st-actions .jw-knopf")) {
+      document.querySelectorAll(`[data-be-ziel="${ZIEL}"]`).forEach((x) => x.removeAttribute("data-be-ziel"));
+      k.querySelector(".st-actions").setAttribute("data-be-ziel", ZIEL);
+      return "HAUSWAHL";
+    }
     return sel ? [...sel.options].map((x) => nu(x.value)) : null;
-  }, { sigel, index }).catch(() => null);
+  }, { sigel, index, ZIEL: MANUELL_ZIEL }).catch(() => null));
   // « Abbrechen » : en mode manuel, c est le seul `button.btn.ghost` de la rangee.
   await karteGesteAn(page, sigel, index, KARTE_GESTE.zuruecksetzen, { manuellModus: true }).catch(() => null);
   await warten(400);
@@ -1220,7 +1308,25 @@ const alleZuruecksetzenKlick = (page) => page.evaluate(() => {
  *  un ordre (StatistikBereich.jsx l.1320-1454). Avec une categorie autre que
  *  « frei », le champ « Freie Kategorie » disparait : on pose donc la
  *  categorie D ABORD, on laisse React repeindre, puis le reste. */
-const formularKategorie = (page, kategorie) => page.evaluate((kategorie) => {
+// 09.10.2026, audit lot 1 : les cinq listes de `.st-form` sont des
+// JosanWahl (StatistikBereich.jsx l.1360 a l.1480). Leurs valeurs ne sont
+// plus dans le DOM : la Kategorie se pose par son rang dans
+// EIGEN_KATEGORIEN (statistik/logic.js l.1520), la Baustelle par son nom
+// (l option l ecrit tel quel), la Verteilung par le rang de sa Wirkung dans
+// KOSTEN_WIRKUNG (Kostenart « Fester Betrag », les sept sont offertes) et se
+// relit par son pictogramme.
+const EIGEN_KATEGORIEN = ["steuern", "psa_kleidung", "verpflegung", "ausbildung", "leasing", "material", "fremdleistung", "verwaltung", "frei"];
+const REGEL_VON_WIRKUNG = { pauschal_tage: "pro_kopf_tag", pauschal_umsatz: "umsatzanteil", pauschal_schichten: "schichtenanteil", pauschal_gleich: "gleichverteilung", direkt: "direkt", aufteilen: "aufteilen", nicht_umlegen: "nicht_umlegen" };
+const ST_FORM_LISTE = (i) => ({ innerhalb: ".st-form", index: i });
+const formularKategorie = async (page, kategorie) => {
+  const jw = await page.evaluate(() => { const f = document.querySelector(".st-form"); return !!(f && !f.querySelector("select") && f.querySelector(".jw-knopf")); });
+  if (!jw) return formularKategorieNativ(page, kategorie);
+  const i = EIGEN_KATEGORIEN.indexOf(kategorie);
+  if (i < 0) return { ok: false, grund: `la categorie « ${kategorie} » n est pas dans EIGEN_KATEGORIEN` };
+  const r = await waehlen(page, null, ST_FORM_LISTE(0), i, { marke: "st-form-kategorie" });
+  return r.ok ? { ok: true, art: "hauswahl", text: r.text } : { ok: false, grund: `la categorie « ${kategorie} » ne se pose pas : ${r.grund}` };
+};
+const formularKategorieNativ = (page, kategorie) => page.evaluate((kategorie) => {
   const f = document.querySelector(".st-form");
   if (!f) return { ok: false, grund: "le formulaire ➕ EIGENE KOSTEN ERFASSEN n est pas rendu (.st-form absent)" };
   const sel = f.querySelector("select");
@@ -1234,7 +1340,27 @@ const formularKategorie = (page, kategorie) => page.evaluate((kategorie) => {
   return { ok: true };
 }, kategorie);
 
-const formularFuellen = (page, d) => page.evaluate((d) => {
+const formularFuellen = async (page, d) => {
+  const r = await formularFuellenRoh(page, d);
+  if (!r.hauswahl) return r;
+  // Les listes, chacune dans son propre geste et avec une respiration : la
+  // Baustelle (rang 2) par son nom exact, la Verteilung (rang 3) par sa
+  // Wirkung, relue au pictogramme.
+  if (d.baustelle != null) {
+    const w = await waehlen(page, null, ST_FORM_LISTE(2), String(d.baustelle), { genau: true, marke: "st-form-baustelle" });
+    r.getan.baustelle = !!w.ok;
+    await warten(300);
+  }
+  if (d.verteilung != null) {
+    const key = Object.keys(REGEL_VON_WIRKUNG).find((k) => REGEL_VON_WIRKUNG[k] === String(d.verteilung));
+    const w = key ? await waehlen(page, null, ST_FORM_LISTE(3), KOSTEN_WIRKUNG.indexOf(key), { marke: "st-form-verteilung" }) : { ok: false };
+    r.getan.verteilung = !!(w.ok && wirkungVonText(w.text) === key);
+    await warten(300);
+  }
+  const fehlt = Object.entries(r.getan).filter(([, v]) => !v).map(([k]) => k);
+  return { ...r, ok: !fehlt.length, fehlt };
+};
+const formularFuellenRoh = (page, d) => page.evaluate((d) => {
   const f = document.querySelector(".st-form");
   if (!f) return { ok: false, grund: "le formulaire ➕ EIGENE KOSTEN ERFASSEN n est pas rendu (.st-form absent)" };
   const setzen = (el, wert, wahl = false) => {
@@ -1263,15 +1389,16 @@ const formularFuellen = (page, d) => page.evaluate((d) => {
   // Les listes : [0] Kategorie, [1] Kostenart, [2] Baustelle, [3] Verteilung,
   // [4] Rhythmus — l ordre du JSX quand la Kostenart est « Fester Betrag ».
   const listen = [...f.querySelectorAll("select")];
+  const hauswahl = !listen.length && !!f.querySelector(".jw-knopf");
   const getan = {};
   if (d.bezeichnung != null) getan.bezeichnung = setzen(texte[0], d.bezeichnung);
   if (d.betrag != null) getan.betrag = setzen(texte[1], d.betrag);
   if (d.datum != null) getan.datum = setzen(datum, d.datum);
-  if (d.baustelle != null) getan.baustelle = setzen(listen[2], d.baustelle, true);
-  if (d.verteilung != null) getan.verteilung = setzen(listen[3], d.verteilung, true);
+  if (!hauswahl && d.baustelle != null) getan.baustelle = setzen(listen[2], d.baustelle, true);
+  if (!hauswahl && d.verteilung != null) getan.verteilung = setzen(listen[3], d.verteilung, true);
   const fehlt = Object.entries(getan).filter(([, v]) => !v).map(([k]) => k);
-  return { ok: !fehlt.length, getan, fehlt,
-    felder: { texte: texte.length, datum: !!datum, listen: listen.length } };
+  return { ok: !fehlt.length, getan, fehlt, hauswahl,
+    felder: { texte: texte.length, datum: !!datum, listen: hauswahl ? f.querySelectorAll(".jw-knopf").length : listen.length } };
 }, d);
 
 const formularSpeichern = (page) => page.evaluate(() => {
@@ -1551,12 +1678,34 @@ async function zeitraumEntfernen(page, o, nr) {
 // ------------------------------------------------------------
 /** L etat du PeriodSwitch : les quatre boutons, celui qui porte `on`, le
  *  titre de la periode, et la valeur du tri. */
-const periodeLesen = (page) => page.evaluate(() => {
+// 09.10.2026, audit lot 1 : « Sortierung » est une JosanWahl
+// (StatistikBereich.jsx l.1080) ; ses options suivent SORT_FELDER
+// (statistik/logic.js l.1309) et ecrivent un libelle traduit. Les libelles
+// se lisent UNE fois dans la feuille (ils ne changent pas pendant le geste),
+// puis la valeur se retrouve par le rang du libelle que montre le bouton.
+const SORT_FELDER = ["gewinn", "erloes", "kosten", "marge", "name"];
+const SORT_WAHL = { innerhalb: ".st-sortl", index: 0 };
+let sortLibelle = null;
+async function sortLibelleLesen(page) {
+  if (sortLibelle) return sortLibelle;
+  const r = await wahlOptionenLesen(page, SORT_WAHL);
+  if (r.ok && (r.optionen || []).length === SORT_FELDER.length) sortLibelle = r.optionen.map((x) => nuS(x.text));
+  return sortLibelle;
+}
+const periodeLesen = async (page) => {
+  const p = await periodeLesenRoh(page);
+  if (!p || p.sortText == null) return p;
+  const lib = await sortLibelleLesen(page);
+  const i = lib ? lib.indexOf(nuS(p.sortText)) : -1;
+  return { ...p, sortierung: i >= 0 ? SORT_FELDER[i] : null, sortOptionen: SORT_FELDER.slice() };
+};
+const periodeLesenRoh = (page) => page.evaluate(() => {
   const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const p = document.querySelector(".st-period");
   if (!p) return null;
   const knoepfe = [...p.querySelectorAll(".seg button")].map((b, i) => ({ i, text: nu(b.innerText), on: b.classList.contains("on") }));
   const sort = document.querySelector(".st-sortl select");
+  const sortJw = sort ? null : document.querySelector(".st-sortl .jw-knopf .jw-wert");
   let gemerkt = null;
   try { gemerkt = window.sessionStorage.getItem("statistik:periode"); } catch { gemerkt = "__unlesbar__"; }
   return {
@@ -1567,6 +1716,7 @@ const periodeLesen = (page) => page.evaluate(() => {
     heuteKnopf: !!p.querySelector(".st-heute"),
     sortierung: sort ? sort.value : null,
     sortOptionen: sort ? [...sort.options].map((x) => x.value) : [],
+    sortText: sortJw ? nu(sortJw.textContent) : null,
     gemerkt,
   };
 });
@@ -1598,7 +1748,16 @@ const periodeNavi = (page, was) => page.evaluate((was) => {
 }, was);
 
 /** Pose le tri (`gewinn`, `erloes`, `kosten`, `marge`, `name`). */
-const sortierungSetzen = (page, wert) => page.evaluate((wert) => {
+const sortierungSetzen = async (page, wert) => {
+  const jw = await page.evaluate(() => !document.querySelector(".st-sortl select") && !!document.querySelector(".st-sortl .jw-knopf"));
+  if (!jw) return sortierungSetzenNativ(page, wert);
+  const i = SORT_FELDER.indexOf(wert);
+  if (i < 0) return { ok: false, grund: `le tri « ${wert} » n est pas dans SORT_FELDER (${SORT_FELDER.join(", ")})` };
+  await sortLibelleLesen(page);
+  const r = await waehlen(page, null, SORT_WAHL, i, { marke: "st-sortierung" });
+  return r.ok ? { ok: true, art: "hauswahl" } : { ok: false, grund: `le tri « ${wert} » ne se pose pas : ${r.grund}` };
+};
+const sortierungSetzenNativ = (page, wert) => page.evaluate((wert) => {
   const sel = document.querySelector(".st-sortl select");
   if (!sel) return { ok: false, grund: "le selecteur « Sortierung » n est pas rendu" };
   if (![...sel.options].some((x) => x.value === wert)) {

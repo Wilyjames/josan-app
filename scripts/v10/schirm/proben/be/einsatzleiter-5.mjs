@@ -89,7 +89,7 @@ import { waehlen, wahlOptionenLesen } from "../_hauswahl.mjs";
 //  Les options n existent que feuille ouverte, leur valeur jamais : le rang
 //  et le libelle relu sur le bouton remplacent la valeur.
 // ------------------------------------------------------------
-const POSTFACH_BST = { sel: ".ln-mgmt .plan-toolbar label", hat: "select, .jw-knopf", text: "Baustelle", genau: false, selbst: true };
+const POSTFACH_BST = { sel: ".ln-mgmt .plan-toolbar label", hat: "select, .jw-knopf", text: "🗂", genau: false, selbst: true };
 const DC_STAND_RANG = { neu: 0, in_bearbeitung: 1, bearbeitet: 2, archiviert: 3 };
 const DC_STAND_ICON = { neu: "●", in_bearbeitung: "◐", bearbeitet: "✓", archiviert: "📦" };
 

@@ -201,7 +201,7 @@ import { waehlen, wahlOptionenLesen } from "../_hauswahl.mjs";
 // JosanWahl sans ancre (BaustellenPostfach.jsx l.1056), dans le label
 // « 🗂 Baustelle » de `.plan-toolbar`. `.plan-toolbar select.inp` ne la
 // trouvait plus : le Postfach sortait « selecteur absent » sur un ecran sain.
-const PF_BAUSTELLE = { sel: ".plan-toolbar label", hat: "select, .jw-knopf", text: "Baustelle", genau: false, selbst: true };
+const PF_BAUSTELLE = { sel: ".plan-toolbar label", hat: "select, .jw-knopf", text: "🗂", genau: false, selbst: true };
 // 24.09.2026 — la fenetre de la sequence finale : le depot du Postfach, son
 // retrait, le calcul d une semaine et le rapport s y jouent pour de vrai.
 import { writeFileSync } from "node:fs";
