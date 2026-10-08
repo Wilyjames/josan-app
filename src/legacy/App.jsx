@@ -20907,7 +20907,7 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
   const meId=me?me.id:null;
   const[meineUw,setMeineUw]=useState(null);
   useEffect(()=>{if(!meId)return undefined;
-    let vivant=true;eigeneUnterweisungen().then(r=>{if(vivant)setMeineUw(r);});return()=>{vivant=false;};},[meId]);
+    let vivant=true;eigeneUnterweisungen(meId).then(r=>{if(vivant)setMeineUw(r);});return()=>{vivant=false;};},[meId]);
   // Même place, même raison que les deux lignes au-dessus : un crochet ne se
   // pose jamais après un retour anticipé (react-hooks/rules-of-hooks).
   const[vomServer,setVomServer]=useState(null);
@@ -21075,12 +21075,13 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
     <Sec n="🛡" t="MEINE UNTERWEISUNGEN & SCHULUNGEN"
       sub="Was die Verwaltung für dich eingetragen hat — nur zum Lesen (ArbSchG §12).">
       {meineUw===null?<div className="hint">{tt("wird geladen …")}</div>
-        :!meineUw.ok?<div className="hint">{tt("Zurzeit nicht abrufbar")} — {meineUw.grund}</div>
-        :!meineUw.zeilen.length?<Empty>{tt("Noch keine Unterweisung eingetragen.")}</Empty>
+        :!meineUw.ok?<div className="hint" data-uw-stand="unlesbar">{tt("Zurzeit nicht abrufbar")} · {tt(meineUw.grund)}</div>
+        :!meineUw.zeilen.length?<div data-uw-stand="keine"><Empty>{tt("Noch keine Unterweisung eingetragen.")}</Empty></div>
         :meineUw.zeilen.map(z=>(
           <div key={z.id} className="drow">
             <span className="b w150">{z.thema||tt("Unterweisung")}</span>
-            <span className="mono">{z.datum||"—"}</span>
+            <span className="mono">{z.datum||"—"}{z.bis&&z.bis!==z.datum?" – "+z.bis:""}</span>
+            {z.gruppe&&<span className="wchip">{tt("Gruppenschulung")}</span>}
             {z.ablaufAm&&<span className="mono">{tt("bis")} {z.ablaufAm}</span>}
             {z.stand==="abgelaufen"&&<span className="wchip red">{tt("abgelaufen")}</span>}
             {z.stand==="laeuft_ab"&&<span className="wchip amber">{tt("noch")} {z.tage} {tt("Tage")}</span>}
