@@ -199,6 +199,11 @@ export function SeitenAbdeckung() {
         <span>{PASS_WORT}: <b>{s.pass}</b></span>
         <span>{tt("Abdeckung")}: <b>{quote} %</b></span>
         <span>{tt("nicht gespielt")}: <b>{s.nichtGespielt}</b></span>
+        {/* Wortlaut 497 : les fonctions laissées sortent du compte du jouable, avec leur motif. */}
+        {s.ausgelassen ? (
+          <span title={tt("Auf Anweisung ausgelassen (497): nicht spielbar ohne echte E-Mail oder ohne die gemeinsame Testwelt zu zerstören.")}>
+            {tt("ausgelassen (497)")}: <b>{s.ausgelassen}</b>
+            {s.quoteSpielbar != null ? ` · ${tt("Abdeckung des Spielbaren")}: ${s.quoteSpielbar} %` : ""}</span>) : null}
       </div>
 
       <div className="kf-lt-akt dg-tools">

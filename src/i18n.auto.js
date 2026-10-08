@@ -2,6 +2,10 @@
 export default {
   "fr": {
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "ausgelassen (497)": "laissé (497)",
+    "Abdeckung des Spielbaren": "Couverture du jouable",
+    "Auf Anweisung ausgelassen (497): nicht spielbar ohne echte E-Mail oder ohne die gemeinsame Testwelt zu zerstören.": "Laissé sur instruction (497) : impossible à jouer sans vrai courriel ou sans détruire le monde de test partagé.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Die Momentaufnahmen wurden nicht gelesen.": "Les instantanés n'ont pas été lus.",
     "Noch keine Momentaufnahme: sie wird beim ersten Öffnen der Woche angelegt.": "Pas encore d'instantané : il est créé à la première ouverture de la semaine.",
     "Josan": "Josan",
@@ -13421,6 +13425,10 @@ export default {
   },
   "en": {
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "ausgelassen (497)": "left out (497)",
+    "Abdeckung des Spielbaren": "Coverage of what can be played",
+    "Auf Anweisung ausgelassen (497): nicht spielbar ohne echte E-Mail oder ohne die gemeinsame Testwelt zu zerstören.": "Left out on instruction (497): cannot be played without a real e-mail or without destroying the shared test world.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Die Momentaufnahmen wurden nicht gelesen.": "The snapshots were not read.",
     "Noch keine Momentaufnahme: sie wird beim ersten Öffnen der Woche angelegt.": "No snapshot yet: it is created the first time the week is opened.",
     "Josan": "Josan",
@@ -26819,6 +26827,10 @@ export default {
   },
   "tr": {
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "ausgelassen (497)": "dışarıda bırakıldı (497)",
+    "Abdeckung des Spielbaren": "Oynanabilir olanın kapsamı",
+    "Auf Anweisung ausgelassen (497): nicht spielbar ohne echte E-Mail oder ohne die gemeinsame Testwelt zu zerstören.": "Talimatla dışarıda bırakıldı (497): gerçek bir e-posta olmadan ya da ortak test dünyasını bozmadan oynanamaz.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Die Momentaufnahmen wurden nicht gelesen.": "Anlık görüntüler okunmadı.",
     "Noch keine Momentaufnahme: sie wird beim ersten Öffnen der Woche angelegt.": "Henüz anlık görüntü yok: haftanın ilk açılışında oluşturulur.",
     "Josan": "Josan",
@@ -40216,6 +40228,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "ausgelassen (497)": "pominięte (497)",
+    "Abdeckung des Spielbaren": "Pokrycie tego, co można zagrać",
+    "Auf Anweisung ausgelassen (497): nicht spielbar ohne echte E-Mail oder ohne die gemeinsame Testwelt zu zerstören.": "Pominięte na polecenie (497): nie da się zagrać bez prawdziwego e-maila lub bez zniszczenia wspólnego świata testowego.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Die Momentaufnahmen wurden nicht gelesen.": "Migawki nie zostały odczytane.",
     "Noch keine Momentaufnahme: sie wird beim ersten Öffnen der Woche angelegt.": "Brak jeszcze migawki: zostanie utworzona przy pierwszym otwarciu tygodnia.",
@@ -53620,6 +53636,10 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "ausgelassen (497)": "lăsat deoparte (497)",
+    "Abdeckung des Spielbaren": "Acoperirea a ceea ce se poate juca",
+    "Auf Anweisung ausgelassen (497): nicht spielbar ohne echte E-Mail oder ohne die gemeinsame Testwelt zu zerstören.": "Lăsat deoparte la cerere (497): nu se poate juca fără un e-mail real sau fără a distruge lumea de test comună.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Die Momentaufnahmen wurden nicht gelesen.": "Instantaneele nu au fost citite.",
     "Noch keine Momentaufnahme: sie wird beim ersten Öffnen der Woche angelegt.": "Încă niciun instantaneu: se creează la prima deschidere a săptămânii.",

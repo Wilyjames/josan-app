@@ -351,6 +351,27 @@ function zeilenAusZweiterQuelle(reg) {
 const ZEILEN_DOKUMENT = FICHEN.map(zeileVon);
 const ZEILEN_NEU = zeilenAusZweiterQuelle(ZWEITE);
 const ZEILEN = [...ZEILEN_DOKUMENT, ...ZEILEN_NEU];
+
+// ------------------------------------------------------------
+//  WORTLAUT 497 (08.10.2026) — « ok laisse ce qui ne peut pas se faire ».
+//  Une fonction LAISSÉE n'est ni PASS ni FAIL : elle sort du compte du jouable,
+//  avec sa clause et son motif, lus dans `src/diagnose/seiten-abdeckung-
+//  ausgelassen.json`. Le témoin rend deux chiffres : le taux du jouable, et le
+//  compte exact des laissées. Une ligne laissée qui devient PASS doit quitter la
+//  liste (un garde le refuse), jamais être cachée sous « ausgelassen ».
+// ------------------------------------------------------------
+const AUSGELASSEN_PFAD = join(RACINE, "src", "diagnose", "seiten-abdeckung-ausgelassen.json");
+const AUSGELASSEN = existsSync(AUSGELASSEN_PFAD) ? JSON.parse(readFileSync(AUSGELASSEN_PFAD, "utf8")) : { ausgelassen: [] };
+export const AUSGELASSEN_RESULT = "ausgelassen (497)";
+const AUSGELASSEN_JE_ANKER = new Map((AUSGELASSEN.ausgelassen || []).map((x) => [x.anker, x]));
+const SCHON_PASS = [];
+for (const z of ZEILEN) {
+  const a = AUSGELASSEN_JE_ANKER.get(z.anker);
+  if (!a) continue;
+  if (z.result === "PASS") { SCHON_PASS.push(z.anker); continue; }
+  z.result = AUSGELASSEN_RESULT;
+  z.ausgelassen = { klausel: a.klausel, motif: a.motif };
+}
 const SUMME = {
   funktionen: ZEILEN.length,
   // Les deux sources, nommées : 469 du document du 05.09, et ce que les
@@ -361,6 +382,7 @@ const SUMME = {
   pass: ZEILEN.filter((z) => z.result === "PASS").length,
   fail: ZEILEN.filter((z) => z.result === "FAIL").length,
   nichtGespielt: ZEILEN.filter((z) => z.result === "nicht gespielt").length,
+  ausgelassen: ZEILEN.filter((z) => z.result === AUSGELASSEN_RESULT).length,
   gesten: GESTEN.length,
   seiten: KARTE ? KARTE.seiten : null,
   // Combien de lignes tiennent leur couleur d'une ancre nommée par la recette,
@@ -372,6 +394,9 @@ const SUMME = {
 };
 SUMME.quote = SUMME.funktionen ? Math.round((SUMME.pass / SUMME.funktionen) * 1000) / 10 : 0;
 SUMME.beruehrt = SUMME.funktionen ? Math.round(((SUMME.pass + SUMME.fail) / SUMME.funktionen) * 1000) / 10 : 0;
+// Wortlaut 497 : le taux du JOUABLE (les laissées hors du dénominateur), arrondi vers le bas.
+SUMME.spielbar = SUMME.funktionen - SUMME.ausgelassen;
+SUMME.quoteSpielbar = SUMME.spielbar ? Math.floor((SUMME.pass / SUMME.spielbar) * 1000) / 10 : 0;
 
 // ------------------------------------------------------------
 //  ① LE DOCUMENT — il fait bien 191 pages, et chaque fonction a la sienne.
@@ -511,9 +536,26 @@ describe("SEITEN-ABDECKUNG · ce que Result vaut", () => {
   });
 
   it("le taux est rendu tel qu'il est, jamais arrondi vers le haut", () => {
-    expect(SUMME.pass + SUMME.fail + SUMME.nichtGespielt).toBe(SUMME.funktionen);
+    expect(SUMME.pass + SUMME.fail + SUMME.nichtGespielt + SUMME.ausgelassen).toBe(SUMME.funktionen);
     expect(SUMME.quote).toBeGreaterThan(0);
     expect(SUMME.quote).toBeLessThanOrEqual(100);
+    expect(SUMME.quoteSpielbar).toBeLessThanOrEqual(100);
+  });
+
+  it("GARDE 497 — une fonction laissée porte la clause 497 et son motif, existe, et n'est pas PASS", () => {
+    const liste = AUSGELASSEN.ausgelassen || [];
+    const ohne = liste.filter((x) => x.klausel !== "497" || !String(x.motif || "").trim()).map((x) => x.anker);
+    expect(ohne, `laissée(s) sans clause 497 ou sans motif : ${ohne.join(", ")}`).toEqual([]);
+    const bekannt = new Set(ZEILEN.map((z) => z.anker));
+    const fremd = liste.filter((x) => !bekannt.has(x.anker)).map((x) => x.anker);
+    expect(fremd, `laissée(s) qui ne sont pas des lignes du registre : ${fremd.join(", ")}`).toEqual([]);
+    expect(SCHON_PASS, `déjà PASS, à retirer de la liste des laissées : ${SCHON_PASS.join(", ")}`).toEqual([]);
+    const doppelt = liste.map((x) => x.anker).filter((a, i, l) => l.indexOf(a) !== i);
+    expect(doppelt).toEqual([]);
+    for (const z of ZEILEN.filter((x) => x.result === AUSGELASSEN_RESULT)) {
+      expect(z.ausgelassen && z.ausgelassen.klausel).toBe("497");
+      expect(String(z.ausgelassen.motif || "").length).toBeGreaterThan(10);
+    }
   });
 });
 
