@@ -672,7 +672,8 @@ async function sammelUrteil(page, o, ctx) {
   const kand = sm.wahl.optionen.filter((x) => x.v);
   if (sm.wahl.wert !== "") return { statut: "FAIL", grund: `un responsable est preselectionne (« ${sm.wahl.wert} »)`, lu };
   if (!kand.length) return { statut: "FAIL", grund: "le choix est rendu sans aucun candidat et sans la phrase « Zuständige Person fehlt »", lu };
-  const absents = sakras.filter((n) => !kand.some((k) => k.v === n));
+  // Lot H2 : une JosanWahl montre « Nom — Sakra der Schicht » ; le nom ouvre l option.
+  const absents = sakras.filter((n) => !kand.some((k) => k.v === n || String(k.v).startsWith(n + " —")));
   if (!sakras.length) lu.non_exerce.push("aucune Sakra de Schicht parmi les destinataires : leur presence parmi les candidats n a pas d objet");
   if (absents.length) return { statut: "FAIL", grund: `Sakra(s) de Schicht absente(s) des candidats : ${absents.join(", ")}`, lu };
   return { statut: "PASS", lu };
@@ -713,6 +714,23 @@ async function korrekturAnfordernUrteil(page, o, ctx) {
   if (!box.okKnopf || !box.okKnopf.off) return { statut: "FAIL", grund: "le motif n est pas obligatoire : « Korrektur anfordern » est actif, champ vide", lu };
   if (!lu.annule) return { statut: "BLOCKED", grund: "la boite n a pas pu etre annulee : la sonde s arrete la pour ne rien poser", lu };
   if (lu.demandes_apres !== vorher) return { statut: "FAIL", grund: `annuler a change le nombre de demandes (${vorher} → ${lu.demandes_apres})`, lu };
+  // Lot H2 : dans le monde jetable, la demande se POSE avec son motif et se relit au dossier.
+  if (process.env.JOSAN_U310_JETABLE === "1") {
+    const k2 = await klick(page, '[data-anker="dokument.korrektur-anfordern"]');
+    if (!k2.ok) return { statut: "FAIL", grund: `dokument.korrektur-anfordern (second clic) : ${k2.grund}`, lu };
+    await warte(page, () => ({ ok: !!document.querySelector(".frage-box .frage-voll") }), null, 8000);
+    const feld = await page.$(".frage-box .frage-voll");
+    if (feld) await feld.type("H2 Probe: Unterschrift fehlt", { delay: 10 });
+    await schlaf(300);
+    await evaluateGeduldig(page, () => { const b = document.querySelector(".frage-box .m-actions .btn-prim"); if (b && !b.disabled) b.click(); return true; });
+    const w = await warte(page, (v) => ({ ok: !document.querySelector(".frage-box") }), vorher, 10000);
+    await schlaf(1500);
+    const d3 = await lies(page);
+    lu.demandes_apres_pose = d3.korrekturanfragen.length;
+    // une demande déjà ouverte (posée par r12 dans ce tour) ne se double pas : elle se relit avec son motif
+    lu.motif_relu = JSON.stringify(d3.korrekturanfragen).includes("H2 Probe");
+    return w.ok && (d3.korrekturanfragen.length === vorher + 1 || lu.motif_relu) ? { statut: "PASS", lu } : { statut: "FAIL", grund: `la demande posee avec son motif ne se relit pas au dossier (${vorher} → ${d3.korrekturanfragen.length})`, lu };
+  }
   return { statut: "BLOCKED", lu,
     grund: "motif obligatoire RELU, boite annulee sans rien poser ; poser la demande ecrit une decision au dossier de la preparation B01, non reversible (« une decision ne s efface pas »). Precondition : accord de Wilfrid, ou un document U310 seme pour recevoir la demande" };
 }
