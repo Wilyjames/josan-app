@@ -9005,3 +9005,7 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
 « Ensuite tu fera le deuxieme theme ensuite tu fera tt le reste en 1 fois » (08.10.2026, Wilfrid, CEO, à 10 h 56, même sujet)
 
 [→ (504) LE FILM : LES CAPTURES EXISTANTES SERVENT, ON Y AJOUTE CE QU IL FAUT POUR QUE LA VIDÉO SOIT LA PLUS EXPLICATIVE POSSIBLE ; EN URGENCE LES DEUX VIDÉOS (ALLEMAND, TURC) DU PREMIER THÈME ; PUIS LE DEUXIÈME THÈME ; PUIS TOUT LE RESTE EN UNE FOIS. Reçu le 08.10.2026, précise 503. L agent Fable 5.1 du film rend le thème 1 « Start » en DE et TR sans attendre de planche ni de oui, puis le thème 2 « Heute », puis les treize autres ; chaque vidéo est remise à Wilfrid dans la fenêtre de coordination dès qu elle existe.]
+
+« Pas ub agent fabie..ici sur la fenetre.. » (08.10.2026, Wilfrid, CEO, à 10 h 58, dans la fenêtre de coordination)
+
+[→ (505) LE FILM NE SE FAIT PAS PAR UN AGENT FABLE 5.1 : IL SE FAIT ICI, DANS LA FENÊTRE DE COORDINATION, PAR ELLE-MÊME (FABLE 5.1). Reçu le 08.10.2026, précise 503 et 504. L agent film lancé à 10 h 52 est arrêté ; la fenêtre de coordination tient le lot elle-même, dans l ordre 504 (thème 1 DE et TR en urgence, thème 2, puis le reste), tout en gardant la coordination des chaînes.]
