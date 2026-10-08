@@ -60,6 +60,10 @@ import { chatRepository } from "../../chat/repository.js";
 import { bestaetigungRepository } from "../../bestaetigung/repository.js";
 import { kopieDurchDieTuer } from "../../../lib/kopieTuer.js";
 import { ausDerZeile } from "../../../lib/schichtSpuren.js";
+// 08.10.2026 (477, rouge du socle corrigé en passant) : `copyWeek` numérote
+// et ordonne les lignes depuis le lot E du Wochenplan ; ses deux aides
+// voyagent avec elle dans le banc.
+import { zeilenIdsVergeben, reihenfolgeFuerKopie } from "../../../lib/wochenplanZeilen.js";
 
 const APP = readFileSync(path.join(process.cwd(), "src", "legacy", "App.jsx"), "utf8");
 
@@ -157,7 +161,7 @@ describe("R08 rejoue · copyWeek, EXECUTE avec la vraie porte", () => {
       setData: (fn) => { d = fn(d); },
       revDate, weekTagFor, dateLabel, clean, sperrText, logEreignis, kopieDurchDieTuer,
       // 28.09.2026 · A5 — la copie de semaine pose des `sid` NEUFS.
-      wocheMitNeuenSids,
+      wocheMitNeuenSids, zeilenIdsVergeben, reihenfolgeFuerKopie,
       JAHR_MIN: 2000, JAHR_MAX: 2099,
       tt: (x) => x,
       toast: (msg, art) => toasts.push({ msg, art }),

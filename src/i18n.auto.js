@@ -2,6 +2,15 @@
 export default {
   "fr": {
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Antwort senden": "Envoyer la réponse",
+    "Antwort gesendet ✓": "Réponse envoyée ✓",
+    "Die Antwort geht zurück an": "La réponse retourne à",
+    "Die Disposition hat diese Baustelle vollständig aus dem Plan entfernt.": "La Disposition a entièrement retiré ce chantier du planning.",
+    "Push aufs Handy": "Notifications sur le téléphone",
+    "Push ist aktiv": "Les notifications sont actives",
+    "Im Browser blockiert": "Bloqué dans le navigateur",
+    "Weitere Infos zeigen": "Afficher d'autres infos",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Die Momentaufnahmen wurden nicht gelesen.": "Les instantanés n'ont pas été lus.",
     "Noch keine Momentaufnahme: sie wird beim ersten Öffnen der Woche angelegt.": "Pas encore d'instantané : il est créé à la première ouverture de la semaine.",
     "Josan": "Josan",
@@ -13421,6 +13430,15 @@ export default {
   },
   "en": {
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Antwort senden": "Send reply",
+    "Antwort gesendet ✓": "Reply sent ✓",
+    "Die Antwort geht zurück an": "The reply goes back to",
+    "Die Disposition hat diese Baustelle vollständig aus dem Plan entfernt.": "Dispatch has removed this site from the plan entirely.",
+    "Push aufs Handy": "Push to your phone",
+    "Push ist aktiv": "Push is active",
+    "Im Browser blockiert": "Blocked in the browser",
+    "Weitere Infos zeigen": "Show more info",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Die Momentaufnahmen wurden nicht gelesen.": "The snapshots were not read.",
     "Noch keine Momentaufnahme: sie wird beim ersten Öffnen der Woche angelegt.": "No snapshot yet: it is created the first time the week is opened.",
     "Josan": "Josan",
@@ -26819,6 +26837,15 @@ export default {
   },
   "tr": {
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Antwort senden": "Yanıtı gönder",
+    "Antwort gesendet ✓": "Yanıt gönderildi ✓",
+    "Die Antwort geht zurück an": "Yanıt şuraya geri gider:",
+    "Die Disposition hat diese Baustelle vollständig aus dem Plan entfernt.": "Planlama bu şantiyeyi plandan tamamen kaldırdı.",
+    "Push aufs Handy": "Telefona bildirim",
+    "Push ist aktiv": "Bildirimler etkin",
+    "Im Browser blockiert": "Tarayıcıda engellendi",
+    "Weitere Infos zeigen": "Daha fazla bilgi göster",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Die Momentaufnahmen wurden nicht gelesen.": "Anlık görüntüler okunmadı.",
     "Noch keine Momentaufnahme: sie wird beim ersten Öffnen der Woche angelegt.": "Henüz anlık görüntü yok: haftanın ilk açılışında oluşturulur.",
     "Josan": "Josan",
@@ -40216,6 +40243,15 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Antwort senden": "Wyślij odpowiedź",
+    "Antwort gesendet ✓": "Odpowiedź wysłana ✓",
+    "Die Antwort geht zurück an": "Odpowiedź wraca do",
+    "Die Disposition hat diese Baustelle vollständig aus dem Plan entfernt.": "Dyspozycja całkowicie usunęła tę budowę z planu.",
+    "Push aufs Handy": "Powiadomienia na telefon",
+    "Push ist aktiv": "Powiadomienia są aktywne",
+    "Im Browser blockiert": "Zablokowane w przeglądarce",
+    "Weitere Infos zeigen": "Pokaż więcej informacji",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Die Momentaufnahmen wurden nicht gelesen.": "Migawki nie zostały odczytane.",
     "Noch keine Momentaufnahme: sie wird beim ersten Öffnen der Woche angelegt.": "Brak jeszcze migawki: zostanie utworzona przy pierwszym otwarciu tygodnia.",
@@ -53620,6 +53656,15 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Antwort senden": "Trimite răspunsul",
+    "Antwort gesendet ✓": "Răspuns trimis ✓",
+    "Die Antwort geht zurück an": "Răspunsul se întoarce la",
+    "Die Disposition hat diese Baustelle vollständig aus dem Plan entfernt.": "Dispeceratul a eliminat complet acest șantier din plan.",
+    "Push aufs Handy": "Notificări pe telefon",
+    "Push ist aktiv": "Notificările sunt active",
+    "Im Browser blockiert": "Blocat în browser",
+    "Weitere Infos zeigen": "Arată mai multe informații",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Die Momentaufnahmen wurden nicht gelesen.": "Instantaneele nu au fost citite.",
     "Noch keine Momentaufnahme: sie wird beim ersten Öffnen der Woche angelegt.": "Încă niciun instantaneu: se creează la prima deschidere a săptămânii.",

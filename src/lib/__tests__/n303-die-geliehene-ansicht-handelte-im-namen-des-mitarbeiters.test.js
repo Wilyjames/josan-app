@@ -222,7 +222,7 @@ describe("n303 SOURCE — les contrôles armés lisent enfin le drapeau", () => 
     expect(APP).toMatch(/const upFoto=async\(e\)=>\{const f=e\.target\.files\?\.\[0\];if\(!f\)return;\s*\n\s*if\(nurLesen\)\{e\.target\.value="";return sperrHinweis\(\);\}/);
     expect(APP).toMatch(/className=\{"verf-day"[^\n]*\} \{\.\.\.gesperrt\} onClick=\{\(\)=>cycVerf\(iso\)\}/);
     // les DEUX contrôles de langue (en-tête + section) — le recensement en comptait deux
-    expect(APP).toMatch(/<select className="lang-sel ma-lang" disabled=\{nurLesen\}/);
+    expect(APP).toMatch(/<JosanWahl className="lang-sel ma-lang" disabled=\{nurLesen\}/);
     // ce qui RESTE : ses bulletins se téléchargent toujours
     expect(APP).toMatch(/<button className="linkbtn" onClick=\{\(\)=>down\(l\)\}>\{tt\("Herunterladen"\)\}<\/button>/);
   });

@@ -27,7 +27,7 @@ import { isoWeek } from "../../lib/dates.js";
 import { clean, gleicherName } from "../../lib/format.js";
 import { weekEinsaetze, setBestaetigungsTor } from "../../lib/woche.js";
 import { queryClient } from "../../data/queryClient.js";
-import { notificationsRepository } from "../notifications/repository.js";
+import { notificationsRepository, schichtGlockenErledigen, schichtenGlockenErledigen } from "../notifications/repository.js";
 import { zuweisungStatusNotif } from "../notifications/ereignisse.js";
 import { fingerprint, schnappschuss, sKey, wKey, leseLegacyConf, wochenStatus } from "./logic.js";
 import { wendeRueckAn, gedeckteEinsaetze, istRueckwirkend } from "./rueck.js";
@@ -315,6 +315,10 @@ const _bestaetigungRepositoryRoh = {
     if (args && args.status)
       melde(zuweisungStatusNotif({ name: args.name, status: args.status, baustelle: args.baustelle,
         tag: args.tag, grund: args.grund, ziel: args.ziel || {} }));
+    // 477 : la réponse donnée solde la cloche qui la demandait, quel que soit
+    // le chemin (carte du plan, cloche, procuration). Best-effort.
+    if (args && args.status && args.maId && args.ziel)
+      await schichtGlockenErledigen(args.maId, { weekTag: args.tag, block: args.ziel.bi, tag: args.ziel.tag });
     return res;
   },
 
@@ -331,6 +335,11 @@ const _bestaetigungRepositoryRoh = {
       melde(zuweisungStatusNotif({ name: args.name, status: "bestaetigt",
         baustelle: `Ganze Woche · ${args.tag}`, tag: args.tag,
         ziel: { weekTag: args.tag } }));
+    // 477 : chaque Schicht confirmée solde sa cloche « bitte bestätigen ».
+    if (n > 0) await schichtenGlockenErledigen((args.faellige || []).map((f) => {
+      const m = String((f && f.schichtKey) || "").match(/^b(\d+):t(\d+)/);
+      return m && f.maId ? { maId: f.maId, ziel: { weekTag: args.tag, block: Number(m[1]), tag: Number(m[2]) } } : null;
+    }).filter(Boolean));
     return n;
   },
 
