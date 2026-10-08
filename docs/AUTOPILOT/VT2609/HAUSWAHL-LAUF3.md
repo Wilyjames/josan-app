@@ -49,9 +49,11 @@ Importé par **45 sondes**. Il garde son contrat à trois valeurs (`true` / `fal
 - `feldWaehlen(page, selektor, ziel, opts)` — le geste nommé, pour le code neuf (rang, fragments, `{ wert, text }`).
 - `feldGrund(selektor)` — le motif du dernier refus, qu'un retour `false` ne porte pas ([[refus-motif-obligatoire]]).
 
-### La garde contre le vrai « oui » — 46 endroits, 35 fichiers
+### La garde contre le vrai « oui » — 105 endroits, 80 fichiers
 
-Tout endroit du dossier des sondes qui choisit son prototype de setter sur `el.tagName === "SELECT"` est désormais **précédé d'une garde** qui refuse une JosanWahl et **lève**, avec un motif qui nomme la clause, la dette et le bon outil. Une recette sort alors BLOCKED en **disant** pourquoi, au lieu de rendre un vert faux. Les archives `_archiv-*` sont écartées : elles ne se rejouent pas.
+Tout endroit du dossier des sondes qui branche un setter sur la balise `el.tagName === "SELECT"`, sous ses **trois écritures**, est désormais **précédé d'une garde** qui refuse une JosanWahl et **lève**, avec un motif qui nomme la clause, la dette et le bon outil. Une recette sort alors BLOCKED en **disant** pourquoi, au lieu de rendre un vert faux.
+
+La loi distingue ce qu'elle protège de ce qu'elle punirait à tort, et c'est pourquoi elle tient : les archives `_archiv-*` sont écartées (elles ne se rejouent pas) ; un RELEVÉ qui lit la balise sans rien écrire n'est pas un poseur ; et un lookup qui NOMME déjà `.jw-knopf` est sûr sans garde, parce qu'il n'a jamais cru qu'une liste était un `<select>`. Un rouge injuste finit par être désarmé, et le banc porte ces trois témoins.
 
 ## CE QUI EST REFUSÉ, ET POURQUOI
 
@@ -95,13 +97,13 @@ Les deux dernières colonnes comptent ce qui **reste** à convertir dans le fich
 | `be/kraftstoff-3.mjs` | — | — | 4 | 2 |
 | `be/lnb-1.mjs` | — | _hauswahl | 3 | 1 |
 | `be/lnb-3.mjs` | — | _hauswahl | 4 | 2 |
-| `be/lohn-3.mjs` | — | — | 4 | 4 |
-| `be/material-2.mjs` | — | feldSetzen | 4 | 3 |
+| `be/lohn-3.mjs` | oui | _hauswahl | 3 | 2 |
+| `be/material-2.mjs` | oui | feldSetzen | 4 | 3 |
 | `be/material-3.mjs` | — | feldSetzen | 3 | 3 |
-| `be/material-4.mjs` | — | feldSetzen | 1 | 1 |
+| `be/material-4.mjs` | oui | feldSetzen | 1 | 1 |
 | `be/mitarbeiter-1.mjs` | — | _hauswahl | 0 | 0 |
 | `be/mitarbeiter-3.mjs` | oui | — | 6 | 1 |
-| `be/mitarbeiter-4.mjs` | — | — | 2 | 1 |
+| `be/mitarbeiter-4.mjs` | oui | — | 2 | 1 |
 | `be/statistiker-1.mjs` | — | feldSetzen | 1 | 6 |
 | `be/statistiker-2.mjs` | oui | feldSetzen | 5 | 5 |
 | `be/statistiker-3.mjs` | — | _hauswahl+feldSetzen | 3 | 3 |
@@ -109,13 +111,13 @@ Les deux dernières colonnes comptent ce qui **reste** à convertir dans le fich
 | `be/teamleiter-3.mjs` | oui | — | 5 | 2 |
 | `be/unterkunft-1.mjs` | oui | feldSetzen | 1 | 3 |
 | `be/verwaltung-2.mjs` | oui | _hauswahl | 0 | 2 |
-| `be/verwaltung-3.mjs` | — | — | 2 | 1 |
+| `be/verwaltung-3.mjs` | oui | — | 2 | 1 |
 | `be/verwaltung-4.mjs` | — | _hauswahl | 0 | 0 |
 | `rz-abschluss-blick.schirm.mjs` | — | — | 1 | 0 |
 | `rz-abschluss-sperre.schirm.mjs` | — | — | 1 | 0 |
 | `rz-dok-lnb-postfach.schirm.mjs` | — | — | 2 | 1 |
 | `rz-fp-ereignis.schirm.mjs` | — | — | 1 | 1 |
-| `rz-fp-frei.schirm.mjs` | — | — | 1 | 2 |
+| `rz-fp-frei.schirm.mjs` | oui | — | 1 | 2 |
 | `rz-fp-kfzkosten.schirm.mjs` | — | — | 1 | 1 |
 | `rz-frei-fahrgemeinschaft.schirm.mjs` | — | — | 2 | 1 |
 | `rz-frei-lnb.schirm.mjs` | — | — | 1 | 0 |
@@ -126,9 +128,9 @@ Les deux dernières colonnes comptent ce qui **reste** à convertir dans le fich
 | `rz-lohn-monatsabschluss.schirm.mjs` | — | — | 2 | 2 |
 | `rz-ma-rueckgabe.schirm.mjs` | — | — | 1 | 1 |
 | `rz-master-gate-sweep.schirm.mjs` | — | — | 2 | 1 |
-| `rz-vw-frei.schirm.mjs` | — | — | 1 | 2 |
+| `rz-vw-frei.schirm.mjs` | oui | — | 1 | 2 |
 | `rz-vw-reparatur.schirm.mjs` | — | — | 1 | 1 |
-| `u-akte.schirm.mjs` | — | — | 3 | 2 |
+| `u-akte.schirm.mjs` | oui | — | 3 | 2 |
 | `u-dokument-ansicht.schirm.mjs` | — | wahlSetzen | 2 | 0 |
 | `u-import-vorschau.schirm.mjs` | oui | — | 1 | 1 |
 | `u-nachweis-panel.schirm.mjs` | oui | — | 1 | 1 |
@@ -159,6 +161,10 @@ Les deux dernières colonnes comptent ce qui **reste** à convertir dans le fich
 | `be/lnb-3.mjs` | `postfachBaustellen` / `…Waehlen` | `BaustellenPostfach.jsx` l.1056 | hauswahl | conteneur `{ sel: "label", text: "Baustelle", selbst: true }` ; les 6 appels passent le rang |
 | `be/lnb-3.mjs` | `postfachFeld(…, "select", …)` | `BaustellenPostfach.jsx` l.423, 430, 477 | hauswahl | `postfachSelect` par rang visible dans la section ➕ |
 | `be/lnb-3.mjs` | `wochenLesen` / `wocheWaehlen(tagISO)` | `.wp` | hauswahl | `hwWocheLesen` + `wocheSetzen(ziel.i)` |
+| `be/lohn-3.mjs` | la carte des Konditionen, reconnue par son contenu | `BueroTab.jsx` l.489, 494, 566 | hauswahl ×3 | conteneurs `{ sel: ".uk-karte", ohne: 'input[type=date]', hatMind: { sel: "select, .jw-knopf", n: 2 } }` ; le Mitarbeiter par égalité (le « ⚙ » de son option est retiré aux deux bouts), le Modus par son rang |
+| `be/lohn-3.mjs` | `kondiLesen` (relevé) | idem | hauswahl | rend le LIBELLÉ quand la valeur n'est pas lisible, et dit sous quelle forme |
+| `be/lohn-3.mjs` | `nachweisWahl` (l'homme et LE MOIS) | `NachweisTab.jsx` l.295, 302 | hauswahl ×2 | l'homme : sa valeur EST son nom ; le mois : `monatSetzen` recalcule `monthLabel` dans les **six langues** de la maison et cherche l'égalité |
+| `be/lohn-3.mjs` | `verlaufWahl` | la barre du Mitarbeiter-Verlauf | hauswahl | la valeur EST le nom : le geste passe des deux côtés |
 | `be/material-1.mjs` | `wochenLesen` / `wocheWaehlen(i)` / `materialDa` | `.wp` | hauswahl | `wocheLesen` / `wocheSetzen` ; la présence lit **les deux** formes |
 | `be/material-2.mjs` | `wochenwahl` (présence) | `.wp` | hauswahl | lit `select, .jw-knopf` |
 | `be/mitarbeiter-1.mjs` | `heuteSpalteSichern` (parcourt les semaines) | `.wp` | hauswahl | les semaines lues **une fois**, le choix par rang |
@@ -169,7 +175,7 @@ Les deux dernières colonnes comptent ce qui **reste** à convertir dans le fich
 | `be/verwaltung-2.mjs` | « Bezahlt? » remis à « offen » | 3ᵉ liste de la fiche 🎓 | hauswahl | par le rang 0 : la valeur `bezahlt` de l'autre option n'existe plus dans la feuille |
 | `be/verwaltung-4.mjs` | `selectSetzen` (6 appels) | `pruef-status`, `bestaetigungen-ma`, Vertraege, Bestellungen | hauswahl | `waehlen` avec `genau`, conteneur par le pictogramme de section ; **refus nommé** quand l'appel ne donne qu'une valeur |
 | `vt2609-vier-schirme.schirm.mjs` | la semaine du Wochenplan | `.wp` | hauswahl | `wocheSetzen(WOCHE)` |
-| 35 fichiers du dossier | tout poseur de champ générique | tout élément visé | les deux | garde qui **lève** au lieu de rendre un vert faux (46 endroits) |
+| 80 fichiers du dossier | tout poseur de champ qui branche sur la balise | tout élément visé | les deux | garde qui **lève** au lieu de rendre un vert faux (105 endroits, trois écritures du poseur) |
 
 ## CE QUI RESTE, ET POURQUOI
 
@@ -188,8 +194,14 @@ Les chiffres du tableau ci-dessus le disent fichier par fichier. Ce qui reste, c
 
 `scripts/v10/schirm/proben/_archiv-v6-lohn-august/*` (12 fichiers) : archive d'un lauf d'août, qui ne se rejoue pas. Les sondes `s01`–`s99`, `k0*`, `mesureur-*`, `zz-*`, `m8-*`, `p-*`, `l2-*`, `lohn-*`, `anmeldung-*`, `cache-leeren-*` et `vt10f-*` appartiennent à des campagnes closes (les 500 exécutions, VT10F du 10.09) ; elles ont **reçu la garde** mais pas la conversion, et elles ne sont pas sur le chemin du LAUF 3.
 
+## LE MOIS N'EST PLUS UNE DETTE, ET VOICI POURQUOI
+
+Le sélecteur de mois du Nachweis portait `value="2026-09"` et un libellé traduit : la sonde posait la valeur, et la clause 459 l'a retirée du DOM. C'est la seconde recette que le 08.10 au soir a vue tomber (`vt2609-buero-monat`).
+
+Ce libellé n'est pas un mot traduit à la main : il est **calculé**, et la formule est écrite chez son producteur — `new Date(annee, mois - 1, 1).toLocaleDateString(activeLocale(), { month: "long", year: "numeric" })` (`src/lib/dates.js` l.199). `monatMarken` / `monatSetzen` le **recalculent**, pour les **six langues** de la maison (`src/i18n.js` l.2828), et cherchent l'**égalité**. Aucune devinette : la même fonction, les mêmes données, et l'égalité vérifiée sur ce que l'écran montre ([[lire-la-forme-chez-son-producteur]]). Les six langues sont essayées, pas seulement celle qu'on croit : un compte de la campagne peut rendre une autre langue, et une sonde qui n'essaierait que l'allemand rougirait sur un écran parfait.
+
 ## LA DETTE DE L'APP, NOMMÉE
 
-Un geste qui doit désigner une option **par sa clé** ne peut plus le faire : `JosanWahl` garde la valeur dans son état React et n'en met rien dans le DOM. Trois gestes du LAUF 3 en dépendent, et ils sortent BLOCKED en le disant.
+Un geste qui doit désigner une option **par sa clé** ne peut plus le faire : `JosanWahl` garde la valeur dans son état React et n'en met rien dans le DOM. Trois gestes du LAUF 3 en dépendent encore, et ils sortent BLOCKED en le disant : deux Baustellenkästen de `be/lnb-3` et un appel de `selectSetzen` dans `be/verwaltung-4`. Partout ailleurs, la clef a pu être remplacée sans rien perdre — par le **rang** quand l'ordre du JSX le fixe, par le **nom** quand la valeur EST le nom, par le **libellé recalculé** quand une formule le produit.
 
 Le remède est dans l'app, pas dans les sondes : que l'option de `JosanWahl` porte sa valeur dans le DOM de la feuille (un `data-wert` sur le `[role="option"]`). Une ligne dans le composant rouvrirait les trois gestes, et rendrait au passage le rang inutile partout où la valeur est la vraie clef. **Ce lot ne touche aucun fichier de l'app** : la décision revient à Wilfrid.

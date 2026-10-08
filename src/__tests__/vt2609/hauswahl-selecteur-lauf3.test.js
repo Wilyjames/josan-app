@@ -23,7 +23,11 @@
 import { describe, test, expect } from "vitest";
 import {
   waehlen, lireWahl, wahlFinden, wahlOptionenLesen, treffer, istSelektor, selektorVon,
+  monatMarken, monatSetzen, JOSAN_LOCALES,
 } from "../../../scripts/v10/schirm/proben/_hauswahl.mjs";
+import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
+import { join, dirname } from "node:path";
 import { atelier, nativSelect, hauswahl, Elt } from "./hauswahl-doublure-dom.js";
 
 const BAUSTELLEN = [
@@ -581,6 +585,117 @@ describe("⑧ un conteneur se désigne aussi par ce qu'il PORTE et par le texte 
       { innerhalb: { sel: "section.sec", hat: ".ln-panel", textSel: ".sec-n", text: "🎯" }, index: 0 }, "x");
     expect(r.ok).toBe(false);
     expect(r.grund).toMatch(/1 candidat\(s\), 0 après le contenu/);
+  });
+});
+
+// ------------------------------------------------------------
+//  ⑩ LE MOIS, QUAND SA VALEUR N'EST PLUS LISIBLE.
+//
+//  C'est la seconde recette que le 08.10 au soir a vue tomber
+//  (`vt2609-buero-monat`). Le sélecteur de mois du Nachweis porte
+//  `value="2026-09"` et un libellé TRADUIT. La valeur n'est plus dans le DOM,
+//  mais le libellé est CALCULÉ, et la formule vit chez son producteur
+//  (src/lib/dates.js l.199) : il se recalcule, pour les six langues, et se
+//  cherche en ÉGALITÉ. Aucune devinette.
+// ------------------------------------------------------------
+describe("⑩ un mois se retrouve par son libellé recalculé, dans les six langues de la maison", () => {
+  const RACINE = join(dirname(fileURLToPath(import.meta.url)), "..", "..", "..");
+
+  test("témoin POSITIF — les six locales sont CELLES de l'app, lues chez elle et non recopiées de mémoire", () => {
+    // La liste vit à deux endroits ([[un-plafond-vit-a-deux-endroits]]) : le
+    // banc les met face à face, pour qu'une septième langue ajoutée à l'app
+    // sans l'être ici rougisse ICI, le jour même.
+    const src = readFileSync(join(RACINE, "src", "i18n.js"), "utf8");
+    const m = src.match(/const LOCALES=\{([^}]+)\}/);
+    expect(m, "src/i18n.js doit porter sa table LOCALES").toBeTruthy();
+    const ausApp = m[1].split(",").map((x) => x.split(":")[1].replace(/["']/g, "").trim()).filter(Boolean);
+    expect([...JOSAN_LOCALES].sort()).toEqual([...ausApp].sort());
+  });
+
+  test("témoin POSITIF — « 2026-09 » rend l'allemand, le français, le turc, le polonais et le roumain", () => {
+    const mk = monatMarken("2026-09");
+    expect(mk).toContain("September 2026");
+    expect(mk).toContain("septembre 2026");
+    expect(mk.length).toBeGreaterThanOrEqual(5);
+    // L'anglais rend le MÊME texte que l'allemand : une écriture ne se répète
+    // pas dans la liste, sinon le motif d'un refus les compterait deux fois.
+    expect(new Set(mk).size).toBe(mk.length);
+  });
+
+  test("témoin NÉGATIF — ce qui n'est pas un mois ne rend AUCUNE écriture, et non une liste vide par hasard", () => {
+    for (const faux of ["", null, undefined, "2026", "2026-13", "2026-00", "septembre"]) {
+      expect(monatMarken(faux)).toEqual([]);
+    }
+  });
+
+  test("témoin POSITIF — sur une JosanWahl, le mois se choisit par son libellé, et la MARQUE dit en quelle langue", async () => {
+    const h = hauswahl({ anker: "nachweis.monat", optionen: [
+      { wert: "2026-08", text: "August 2026" },
+      { wert: "2026-09", text: "September 2026" },
+    ] });
+    const { page } = atelier([h.hülle]);
+    const r = await monatSetzen(page, null, "nachweis.monat", "2026-09");
+    expect(r.ok).toBe(true);
+    expect(r.art).toBe("hauswahl");
+    expect(r.text).toBe("September 2026");
+    expect(r.marke).toBe("September 2026");
+    expect(h.spanne.textContent).toBe("September 2026");
+  });
+
+  test("témoin POSITIF — un écran rendu en TURC se laisse lire aussi", async () => {
+    const h = hauswahl({ anker: "nachweis.monat", optionen: [
+      { wert: "2026-08", text: "Ağustos 2026" },
+      { wert: "2026-09", text: "Eylül 2026" },
+    ] });
+    const { page } = atelier([h.hülle]);
+    const r = await monatSetzen(page, null, "nachweis.monat", "2026-09");
+    expect(r.ok).toBe(true);
+    expect(r.marke).toBe("Eylül 2026");
+    expect(h.spanne.textContent).toBe("Eylül 2026");
+  });
+
+  test("témoin POSITIF — sur un <select> natif, c'est la VALEUR qui sert, et la marque le dit", async () => {
+    const sel = nativSelect({ anker: "nachweis.monat", optionen: [
+      { wert: "2026-08", text: "August 2026" },
+      { wert: "2026-09", text: "September 2026" },
+    ] });
+    const { page } = atelier([sel]);
+    const r = await monatSetzen(page, null, "nachweis.monat", "2026-09");
+    expect(r.ok).toBe(true);
+    expect(r.art).toBe("nativ");
+    expect(r.marke).toBe("wert");
+    expect(sel.value).toBe("2026-09");
+  });
+
+  test("témoin NÉGATIF — un mois absent de la liste dit les écritures CHERCHÉES et les libellés LUS", async () => {
+    const h = hauswahl({ anker: "nachweis.monat", optionen: [{ wert: "2026-08", text: "August 2026" }] });
+    const { page } = atelier([h.hülle]);
+    const r = await monatSetzen(page, null, "nachweis.monat", "2026-09");
+    expect(r.ok).toBe(false);
+    expect(r.grund).toMatch(/September 2026/);
+    expect(r.grund).toMatch(/septembre 2026/);
+    expect(r.grund).toMatch(/August 2026/);
+    expect(h.spanne.textContent).toBe("— wählen —");
+  });
+
+  test("témoin NÉGATIF — un mois de la MAUVAISE ANNÉE n'est pas pris pour le bon", async () => {
+    const h = hauswahl({ anker: "nachweis.monat", optionen: [
+      { wert: "2025-09", text: "September 2025" },
+      { wert: "2027-09", text: "September 2027" },
+    ] });
+    const { page } = atelier([h.hülle]);
+    const r = await monatSetzen(page, null, "nachweis.monat", "2026-09");
+    expect(r.ok).toBe(false);
+    expect(h.spanne.textContent).toBe("— wählen —");
+  });
+
+  test("témoin NÉGATIF — une clef qui n'est pas un mois est refusée AVANT de toucher l'écran", async () => {
+    const h = hauswahl({ anker: "nachweis.monat", optionen: [{ wert: "2026-09", text: "September 2026" }] });
+    const { page } = atelier([h.hülle]);
+    const r = await monatSetzen(page, null, "nachweis.monat", "2026-13");
+    expect(r.ok).toBe(false);
+    expect(r.grund).toMatch(/n'est pas un mois de la forme AAAA-MM/);
+    expect(h.knopf.getroffen).not.toContain("click");
   });
 });
 

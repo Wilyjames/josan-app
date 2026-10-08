@@ -66,6 +66,15 @@ function bueroKarteChamp(page, { labelExact = null, dateInput = false, wert }) {
       el = lab && lab.querySelector("input, select");
     }
     if (!el) return { ok: false, grund: `champ « ${labelExact || "Datum"} » absent de la carte` };
+    // CLAUSE 459 — une JosanWahl est un BOUTON : le setter de
+    // HTMLInputElement y poserait une propriete "value" que personne ne lit,
+    // et ce poseur rendrait VRAI pour un geste qui n a rien fait. On LEVE,
+    // avec le motif et le bon outil (_hauswahl.mjs).
+    if (el.classList && (el.classList.contains("jw-knopf") || el.classList.contains("jw"))) {
+      throw new Error("CLAUSE 459 : l element vise est une liste de choix de la maison (JosanWahl), pas un champ. "
+        + "Sa valeur ne se pose pas par un setter : il faut ouvrir sa feuille et cliquer une option. "
+        + "Appeler waehlen()/lireWahl() de scripts/v10/schirm/proben/_hauswahl.mjs.");
+    }
     if (el.tagName === "SELECT") {
       const opt = [...el.options].find((o) => o.value === wert);
       if (!opt) {

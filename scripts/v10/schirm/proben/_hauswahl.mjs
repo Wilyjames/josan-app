@@ -155,6 +155,13 @@ export async function wahlFinden(page, cible, opts = {}) {
       catch (e) { return { ok: false, art: null, grund: `le sélecteur de conteneur « ${w.sel} » est refusé par le navigateur : ${String((e && e.message) || e).slice(0, 160)}` }; }
       const alle = cand.length;
       if (w.hat) cand = cand.filter((x) => !!x.querySelector(w.hat));
+      // `ohne` et `hatMind` : les cartes de l'app ne portent pas de nom, et
+      // les sondes les distinguaient par ce qu'elles N'ONT PAS (la carte des
+      // Konditionen est celle qui n'a aucun champ de date) ou par un NOMBRE
+      // (celle qui porte au moins deux listes de choix). Ces deux formes
+      // n'ont pas d'écriture CSS : elles sont dites ici, une fois.
+      if (w.ohne) cand = cand.filter((x) => !x.querySelector(w.ohne));
+      if (w.hatMind) cand = cand.filter((x) => x.querySelectorAll(w.hatMind.sel).length >= (w.hatMind.n || 1));
       const nachHat = cand.length;
       let gelesen = [];
       if (w.text) {
@@ -180,7 +187,7 @@ export async function wahlFinden(page, cible, opts = {}) {
       }
       if (!wurzel) {
         return { ok: false, art: null,
-          grund: `aucun conteneur ${w.sel}${w.hat ? ` qui contienne ${w.hat}` : ""}${w.text ? ` et dont ${w.selbst ? "le texte" : (w.textSel || ".sec-n")} dise « ${w.text} »` : ""} : ${alle} candidat(s), ${nachHat} après le contenu${w.text ? `, textes lus : ${JSON.stringify(gelesen)}` : ""}` };
+          grund: `aucun conteneur ${w.sel}${w.hat ? ` qui contienne ${w.hat}` : ""}${w.ohne ? ` et qui ne contienne PAS ${w.ohne}` : ""}${w.hatMind ? ` et qui porte au moins ${w.hatMind.n || 1} « ${w.hatMind.sel} »` : ""}${w.text ? ` et dont ${w.selbst ? "le texte" : (w.textSel || ".sec-n")} dise « ${w.text} »` : ""} : ${alle} candidat(s), ${nachHat} après le contenu${w.text ? `, textes lus : ${JSON.stringify(gelesen)}` : ""}` };
       }
     }
 
@@ -386,7 +393,10 @@ export function treffer(optionen, texte, art) {
   // nom du cahier, et le refus disait « absente » pour une option présente —
   // [[un-format-qui-ne-colle-pas-se-lit-comme-une-absence]]). C'est toujours
   // une ÉGALITÉ ENTIÈRE : un homonyme n'y passe pas.
-  const ohne = (x) => n(x).toLowerCase().replace(/^[^\p{L}\p{N}]+/u, "").trim();
+  // Aux DEUX bouts : la liste des Büro-Konditionen ecrit « {nom} ⚙ » quand
+  // l homme porte deja une condition (BueroTab.jsx l.491), et le nom du
+  // cahier n a pas cette roue. C est toujours une EGALITE ENTIERE du nom.
+  const ohne = (x) => n(x).toLowerCase().replace(/^[^\p{L}\p{N}]+/u, "").replace(/[^\p{L}\p{N})\].]+$/u, "").trim();
   const oz = ohne(z);
   if (oz) {
     i = optionen.findIndex((o) => ohne(o.text) === oz);
@@ -707,4 +717,85 @@ export async function wocheSetzen(page, ziel) {
       grund: `le sélecteur de semaine (.wp) n'a pas pris « ${typeof ziel === "object" ? JSON.stringify(ziel) : ziel} » : ${r.grund}` };
   }
   return { ok: true, art: r.art, woche: r.text, grund: null };
+}
+
+// ------------------------------------------------------------
+//  ⑤ LE MOIS, QUAND SA VALEUR N'EST PLUS LISIBLE.
+//
+//  LE DÉFAUT MESURÉ. `vt2609-buero-monat` est la seconde recette que le 08.10
+//  au soir a vue tomber. Son sélecteur de mois (NachweisTab.jsx l.302) rend
+//  `<option value={m}>{monthLabel(m)}</option>` : la VALEUR est la clef
+//  « 2026-09 », le LIBELLÉ est « September 2026 ». La sonde posait la valeur ;
+//  depuis la clause 459, la feuille de la maison ne porte que des libellés, et
+//  la valeur n'existe plus dans le DOM.
+//
+//  CE N'EST PAS UNE DETTE ICI, ET C'EST POURQUOI CE BLOC EXISTE. Le libellé
+//  n'est pas un mot traduit à la main : il est CALCULÉ, et la formule est
+//  écrite chez son producteur (src/lib/dates.js l.196-199) —
+//  `new Date(annee, mois - 1, 1).toLocaleDateString(activeLocale(),
+//  { month: "long", year: "numeric" })`. La sonde peut donc le recalculer,
+//  elle-même, pour les SIX langues de la maison (src/i18n.js l.2828), et
+//  chercher l'ÉGALITÉ. Aucune devinette : la même fonction, les mêmes
+//  données, et l'égalité vérifiée sur ce que l'écran montre
+//  ([[lire-la-forme-chez-son-producteur]]).
+//
+//  LES SIX LANGUES SONT ESSAYÉES, pas seulement celle qu'on croit : un compte
+//  de la campagne peut rendre une autre langue (Wortlaut n°208), et une sonde
+//  qui n'essaierait que l'allemand rougirait sur un écran parfait
+//  ([[un-mot-se-verifie-chez-celui-qui-le-lit]]).
+// ------------------------------------------------------------
+
+/** Les locales de la maison, recopiées de src/i18n.js l.2828. Le banc les
+ *  COMPARE à cette source : une septième langue ajoutée à l'app sans l'être
+ *  ici rendrait cette liste muette au lieu de fausse. */
+export const JOSAN_LOCALES = ["de-DE", "fr-FR", "en-GB", "tr-TR", "pl-PL", "ro-RO"];
+
+/** Les écritures possibles du libellé d'un mois « AAAA-MM », une par langue de
+ *  la maison, par la MÊME formule que `monthLabel` (src/lib/dates.js l.199).
+ *  Rend `[]` quand la clef n'est pas un mois — un format qui ne colle pas se
+ *  dit, il ne se maquille pas. */
+export function monatMarken(monatKey) {
+  const m = /^(\d{4})-(\d{1,2})$/.exec(String(monatKey === undefined || monatKey === null ? "" : monatKey).trim());
+  if (!m) return [];
+  const mo = Number(m[2]);
+  if (mo < 1 || mo > 12) return [];
+  const d = new Date(Number(m[1]), mo - 1, 1);
+  const aus = [];
+  for (const loc of JOSAN_LOCALES) {
+    try {
+      const t = n(d.toLocaleDateString(loc, { month: "long", year: "numeric" }));
+      if (t && !aus.includes(t)) aus.push(t);
+    } catch { /* une locale absente de cet ICU ne fait pas échouer les autres */ }
+  }
+  return aus;
+}
+
+/** Choisit le mois `monatKey` dans la liste `cible`. Sur un `<select>` natif
+ *  c'est la VALEUR qui sert ; sur une JosanWahl, le libellé recalculé, en
+ *  ÉGALITÉ. Rend `{ ok, art, text, marke, grund }` — `marke` dit par quelle
+ *  écriture le mois a été reconnu, pour qu'une mesure faite en turc se lise
+ *  comme telle. */
+export async function monatSetzen(page, o, cible, monatKey, opts = {}) {
+  const marken = monatMarken(monatKey);
+  if (!marken.length) {
+    return { ok: false, art: null, text: null, marke: null,
+      grund: `« ${monatKey} » n'est pas un mois de la forme AAAA-MM : aucun libellé ne peut en être calculé` };
+  }
+  const f = await wahlFinden(page, cible, opts);
+  if (!f.ok) return { ok: false, art: f.art || null, text: null, marke: null, grund: f.grund };
+  if (f.art === "nativ") {
+    const r = await waehlen(page, o, cible, { wert: monatKey, text: marken[0] }, { ...opts, genau: true });
+    return r.ok ? { ok: true, art: "nativ", text: r.text, marke: "wert", grund: null }
+      : { ok: false, art: "nativ", text: null, marke: null, grund: r.grund };
+  }
+  const alle = await wahlOptionenLesen(page, cible, opts);
+  if (!alle.ok) return { ok: false, art: "hauswahl", text: null, marke: null, grund: alle.grund };
+  const treffer2 = marken.find((mk) => alle.optionen.some((x) => n(x.text).toLowerCase() === mk.toLowerCase()));
+  if (!treffer2) {
+    return { ok: false, art: "hauswahl", text: null, marke: null,
+      grund: `le mois « ${monatKey} » n'est pas dans la liste : aucune des ${marken.length} écriture(s) de la maison (${marken.join(" | ")}) n'égale un libellé lu (${JSON.stringify(alle.optionen.map((x) => x.text).slice(0, 20))})` };
+  }
+  const r = await waehlen(page, o, cible, treffer2, { ...opts, genau: true });
+  return r.ok ? { ok: true, art: "hauswahl", text: r.text, marke: treffer2, grund: null }
+    : { ok: false, art: "hauswahl", text: null, marke: treffer2, grund: r.grund };
 }

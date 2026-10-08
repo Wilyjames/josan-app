@@ -94,6 +94,9 @@
 // ============================================================
 import { DATENSATZ, maName, warten } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+// CLAUSE 459 — le selecteur de la maison : il lit la FORME de la liste de
+// choix, joue le geste de cette forme, et la NOMME dans son verdict.
+import { waehlen, monatSetzen } from "../_hauswahl.mjs";
 
 // ------------------------------------------------------------
 //  LE MONDE, NOMME PAR SON SOL — jamais un nom ecrit en dur.
@@ -266,7 +269,7 @@ const BUERO_DOM = `
   const n = (s) => String(s || "").replace(/\\s+/g, " ").trim();
   const karten = () => [...document.querySelectorAll(".uk-karte")];
   const erfassenKarte = () => karten().find((k) => k.querySelector('input[type="date"]') && k.querySelector("button.btn-prim"));
-  const kondiKarte = () => karten().find((k) => k.querySelectorAll("select").length >= 2 && !k.querySelector('input[type="date"]'));
+  const kondiKarte = () => karten().find((k) => k.querySelectorAll("select, .jw-knopf").length >= 2 && !k.querySelector('input[type="date"]'));
   const korrKarte = () => karten().find((k) => { const h = k.querySelector(".uk-name"); return h && /\\u270e/.test(h.innerText || ""); });
   const korbKarte = () => karten().find((k) => { const h = k.querySelector(".uk-name"); return h && /\\ud83d\\uddd1/.test(h.innerText || ""); });
   const eintragTabelle = () => {
@@ -324,6 +327,36 @@ const bueroMonatSetzen = (page, monat) => page.evaluate((monat) => {
   return { ok: true, schon: false };
 }, monat);
 
+// ------------------------------------------------------------
+//  CLAUSE 459 — LES LISTES DE CHOIX DU BÜRO SONT DES JosanWahl.
+//
+//  BueroTab.jsx l.489 (le Mitarbeiter des Konditionen), l.494 (le Modus) et
+//  l.566 (le Mitarbeiter de la carte de saisie) : trois boutons, aucune ancre,
+//  et leurs options n existent dans le DOM qu une fois la feuille ouverte. Les
+//  deux cartes ne portent pas de nom non plus — les sondes les reconnaissaient
+//  par ce qu elles ONT et par ce qu elles N ONT PAS. C est dit ici une fois.
+//
+//  ET LE « ⚙ » DE LA LISTE DES KONDITIONEN. L option d un homme qui porte
+//  deja une condition s ecrit « nom ⚙ » (BueroTab.jsx l.491) : le nom du
+//  cahier n a pas cette roue. L egalite du selecteur partage la retire, aux
+//  deux bouts, et le niveau rendu le DIT (ohne-zeichen) — ce n est pas une
+//  inclusion, c est le meme nom.
+//
+//  LE MODUS SE PREND PAR SON RANG : ses deux libelles passent par tt()
+//  (0 = Stundenlohn, 1 = Fixgehalt, dans l ordre du JSX) et un mot traduit ne
+//  se cherche pas.
+// ------------------------------------------------------------
+const ERFASSEN_KARTE = { sel: ".uk-karte", hat: 'input[type="date"]' };
+const KONDI_KARTE = { sel: ".uk-karte", ohne: 'input[type="date"]', hatMind: { sel: "select, .jw-knopf", n: 2 } };
+
+/** La liste de choix n° `idx` d une des deux cartes du Büro. `ziel` est un
+ *  libelle, un rang, ou { wert, text }. */
+async function bueroWahl(page, karte, idx, ziel, opts = {}) {
+  const r = await waehlen(page, null, { innerhalb: karte, index: idx }, ziel, opts);
+  if (!r.ok) return { ok: false, art: r.art || null, grund: r.grund, optionen: r.optionen || undefined };
+  return { ok: true, art: r.art, gelesen: r.wert, text: r.text, treffer: r.treffer };
+}
+
 /** UN champ de la carte de saisie, pose SEUL (React ne voit l etat precedent
  *  qu entre deux `evaluate` : tout poser dans un meme bloc synchrone ferait
  *  lire a chaque onChange le `form` d AVANT, et seul le dernier champ
@@ -341,6 +374,15 @@ const erfassenFeld = (page, welches, wert) => page.evaluate(new Function("welche
     .filter((x) => x.placeholder !== "09:00" && x.placeholder !== "17:00").pop();
   if (!el) return { ok: false, grund: "le champ « " + welches + " » est absent de la carte de saisie" };
   el.scrollIntoView({ block: "center", behavior: "instant" });
+  // CLAUSE 459 — une JosanWahl est un BOUTON : le setter de
+  // HTMLInputElement y poserait une propriete "value" que personne ne lit,
+  // et ce poseur rendrait VRAI pour un geste qui n a rien fait. On LEVE,
+  // avec le motif et le bon outil (_hauswahl.mjs).
+  if (el.classList && (el.classList.contains("jw-knopf") || el.classList.contains("jw"))) {
+    throw new Error("CLAUSE 459 : l element vise est une liste de choix de la maison (JosanWahl), pas un champ. "
+      + "Sa valeur ne se pose pas par un setter : il faut ouvrir sa feuille et cliquer une option. "
+      + "Appeler waehlen()/lireWahl() de scripts/v10/schirm/proben/_hauswahl.mjs.");
+  }
   if (el.tagName === "SELECT") {
     const opt = [...el.options].find((o) => o.value === wert);
     if (!opt) return { ok: false, grund: "le Mitarbeiter « " + wert + " » est absent du sélecteur",
@@ -357,6 +399,31 @@ const erfassenFeld = (page, welches, wert) => page.evaluate(new Function("welche
   el.dispatchEvent(new Event("change", { bubbles: true }));
   return { ok: true, gelesen: el.value };
 `), welches, wert);
+
+/** Le MEME geste que `erfassenFeld`, mais pour sa liste de choix : le
+ *  Mitarbeiter de la carte de saisie. L ID est passe tel quel (il sert encore
+ *  sur un <select> natif) ET le NOM, le seul que la feuille de la maison
+ *  porte. Toutes les sondes passent par ici : voir `erfassenFelder`. */
+const erfassenMaWahl = (page, maId) =>
+  bueroWahl(page, ERFASSEN_KARTE, 0, { wert: maId, text: maName(maId) },
+    { genau: true, marke: "buero_erfassen_ma" });
+
+/** Le MEME geste que `kondiFeld` pour ses deux listes. */
+const kondiMaWahl = (page, maId) =>
+  bueroWahl(page, KONDI_KARTE, 0, { wert: maId, text: maName(maId) },
+    { genau: true, marke: "buero_kondi_ma" });
+const kondiModusWahl = (page, modus) =>
+  bueroWahl(page, KONDI_KARTE, 1, (String(modus) === "fix" ? 1 : 0), { marke: "buero_kondi_modus" });
+
+/** LA PORTE UNIQUE des deux poseurs : une liste de choix part au selecteur de
+ *  la maison, un champ reste sur son setter. Les sondes n ont pas a savoir
+ *  laquelle est laquelle. */
+const erfassenFeldH = (page, welches, wert) =>
+  (welches === "ma" ? erfassenMaWahl(page, wert) : erfassenFeld(page, welches, wert));
+const kondiFeldH = (page, welches, wert) =>
+  (welches === "ma" ? kondiMaWahl(page, wert)
+    : welches === "modus" ? kondiModusWahl(page, wert)
+      : kondiFeld(page, welches, wert));
 
 const erfassenKlick = (page) => page.evaluate(new Function(`${BUERO_DOM}
   const k = erfassenKarte();
@@ -524,6 +591,15 @@ const kondiFeld = (page, welches, wert) => page.evaluate(new Function("welches",
   else if (welches === "sollMonat") el = zahlen[3];
   if (!el) return { ok: false, grund: "le champ « " + welches + " » est absent de la carte des Konditionen (" + zahlen.length + " champ(s) numérique(s), " + labels.length + " label(s))" };
   el.scrollIntoView({ block: "center", behavior: "instant" });
+  // CLAUSE 459 — une JosanWahl est un BOUTON : le setter de
+  // HTMLInputElement y poserait une propriete "value" que personne ne lit,
+  // et ce poseur rendrait VRAI pour un geste qui n a rien fait. On LEVE,
+  // avec le motif et le bon outil (_hauswahl.mjs).
+  if (el.classList && (el.classList.contains("jw-knopf") || el.classList.contains("jw"))) {
+    throw new Error("CLAUSE 459 : l element vise est une liste de choix de la maison (JosanWahl), pas un champ. "
+      + "Sa valeur ne se pose pas par un setter : il faut ouvrir sa feuille et cliquer une option. "
+      + "Appeler waehlen()/lireWahl() de scripts/v10/schirm/proben/_hauswahl.mjs.");
+  }
   if (el.tagName === "SELECT") {
     const opt = [...el.options].find((o) => o.value === wert);
     if (!opt) return { ok: false, grund: "la valeur « " + wert + " » est absente du sélecteur",
@@ -547,9 +623,19 @@ const kondiLesen = (page) => page.evaluate(new Function(`${BUERO_DOM}
   const k = kondiKarte();
   if (!k) return { ok: false };
   const zahlen = [...k.querySelectorAll('input[type="number"]')].map((x) => x.value);
-  const sel = [...k.querySelectorAll("select")].map((x) => x.value);
+  // CLAUSE 459 — sur une JosanWahl il n y a PAS de valeur dans le DOM : ce
+  // releve rend ce que l ecran MONTRE, et il dit sous quelle forme il l a lu.
+  // maId et modus gardent leur nom mais portent le LIBELLE quand la liste
+  // est une hauswahl : un champ qui ne peut plus dire la valeur le DIT, au
+  // lieu de rendre "" comme s il n y avait rien de choisi.
+  const listen = [...k.querySelectorAll("select, .jw-knopf")].map((x) => (x.tagName === "SELECT"
+    ? { art: "nativ", wert: x.value, text: n((x.options[x.selectedIndex] || {}).text) }
+    : { art: "hauswahl", wert: null, text: n((x.querySelector(".jw-wert") || x).innerText) }));
   const fns = [...k.querySelectorAll(".fns")].map((x) => n(x.innerText)).filter(Boolean);
-  return { ok: true, maId: sel[0] || "", modus: sel[1] || "", fix: zahlen[0], sollTag: zahlen[1],
+  return { ok: true, listen,
+    maId: listen[0] ? (listen[0].wert !== null ? listen[0].wert : listen[0].text) : "",
+    modus: listen[1] ? (listen[1].wert !== null ? listen[1].wert : listen[1].text) : "",
+    fix: zahlen[0], sollTag: zahlen[1],
     sollWoche: zahlen[2], sollMonat: zahlen[3], zuletzt: fns[0] || null };
 `));
 
@@ -582,22 +668,32 @@ const kondiEntfernenKlick = (page) => page.evaluate(new Function(`${BUERO_DOM}
 // ------------------------------------------------------------
 //  L ONGLET NACHWEIS — les deux selects, le champ AZK, les deux documents.
 // ------------------------------------------------------------
-const nachweisWahl = (page, welches, wert) => page.evaluate(({ welches, wert }) => {
-  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  const bar = document.querySelector(".kf-lt-akt");
-  if (!bar) return { ok: false, grund: "la barre de choix du Nachweis (.kf-lt-akt) est absente" };
-  const sels = [...bar.querySelectorAll("select")];
-  const el = welches === "ma" ? sels[0] : sels[1];
-  if (!el) return { ok: false, grund: `le sélecteur « ${welches} » est absent de la barre (${sels.length} vu(s))` };
-  const opt = [...el.options].find((o) => o.value === wert);
-  if (!opt) return { ok: false, grund: `« ${wert} » est absent du sélecteur « ${welches} »`,
-    optionen: [...el.options].map((o) => o.value).filter(Boolean).slice(0, 30) };
-  const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
-  el.scrollIntoView({ block: "center", behavior: "instant" });
-  setter.call(el, opt.value);
-  el.dispatchEvent(new Event("change", { bubbles: true }));
-  return { ok: true, gewaehlt: n(opt.text) };
-}, { welches, wert });
+/** CLAUSE 459 — les deux listes de la barre du Nachweis sont des JosanWahl
+ *  (NachweisTab.jsx l.295 et l.302), dans l ordre du JSX : 0 l homme,
+ *  1 le mois.
+ *
+ *  L HOMME passe sans peine : son option porte `value={m.name}` — la valeur et
+ *  le libelle sont le MEME texte.
+ *
+ *  LE MOIS est le cas que Wilfrid a vu tomber le 08.10 (vt2609-buero-monat).
+ *  Son option porte `value="2026-09"` et le libelle `monthLabel(m)`, calcule
+ *  par `toLocaleDateString(activeLocale(), { month: "long", year: "numeric" })`
+ *  (src/lib/dates.js l.199). La valeur n est plus dans le DOM, mais le libelle
+ *  se RECALCULE — et `monatSetzen` l essaie dans les six langues de la maison,
+ *  en EGALITE. Ce n est pas une devinette : la meme formule, chez son
+ *  producteur. */
+const NACHWEIS_BAR = ".kf-lt-akt";
+const nachweisWahl = async (page, welches, wert) => {
+  if (welches === "monat") {
+    const r = await monatSetzen(page, null, { innerhalb: NACHWEIS_BAR, index: 1 }, wert, { marke: "nachweis_monat" });
+    return r.ok ? { ok: true, art: r.art, gewaehlt: r.text, marke: r.marke }
+      : { ok: false, art: r.art, grund: `le mois du Nachweis : ${r.grund}` };
+  }
+  const r = await waehlen(page, null, { innerhalb: NACHWEIS_BAR, index: 0 }, { wert, text: wert },
+    { genau: true, marke: "nachweis_ma" });
+  return r.ok ? { ok: true, art: r.art, gewaehlt: r.text, treffer: r.treffer }
+    : { ok: false, art: r.art, grund: `le Mitarbeiter du Nachweis : ${r.grund}`, optionen: r.optionen };
+};
 
 /** Ce que le Stundenzettel montre a l ecran : son en-tete, ses tableaux, le
  *  panneau AZK, et la bascule Baustelle/Büro. C est exactement ce que le PDF
@@ -729,19 +825,18 @@ const bereichKlick = (page, index) => page.evaluate((index) => {
 //  L ONGLET MITARBEITER-VERLAUF — le choix de l homme, la periode, les trois
 //  exports.
 // ------------------------------------------------------------
-const verlaufWahl = (page, name) => page.evaluate((name) => {
-  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  const bar = document.querySelector(".sec-act.kf-lt-akt") || document.querySelector(".kf-lt-akt");
+/** CLAUSE 459 — la liste du Mitarbeiter-Verlauf est une JosanWahl. Sa valeur
+ *  est le NOM lui-meme : la valeur et le libelle sont le meme texte, et le
+ *  geste passe des deux cotes sans rien perdre. */
+const verlaufWahl = async (page, name) => {
+  const bar = await page.evaluate(() => (document.querySelector(".sec-act.kf-lt-akt") ? ".sec-act.kf-lt-akt"
+    : (document.querySelector(".kf-lt-akt") ? ".kf-lt-akt" : null)));
   if (!bar) return { ok: false, grund: "la barre du Mitarbeiter-Verlauf est absente" };
-  const el = bar.querySelector("select");
-  if (!el) return { ok: false, grund: "la barre du Mitarbeiter-Verlauf n'offre pas de sélecteur de nom" };
-  const opt = [...el.options].find((o) => o.value === name);
-  if (!opt) return { ok: false, grund: `« ${name} » est absent du sélecteur`, optionen: [...el.options].map((o) => o.value).slice(0, 30) };
-  const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
-  setter.call(el, opt.value);
-  el.dispatchEvent(new Event("change", { bubbles: true }));
-  return { ok: true, gewaehlt: n(opt.text) };
-}, name);
+  const r = await waehlen(page, null, { innerhalb: bar, index: 0 }, { wert: name, text: name },
+    { genau: true, marke: "verlauf_ma" });
+  return r.ok ? { ok: true, art: r.art, gewaehlt: r.text, treffer: r.treffer }
+    : { ok: false, art: r.art, grund: `le Mitarbeiter du Verlauf : ${r.grund}`, optionen: r.optionen };
+};
 
 /** Les trois boutons d export de la barre, dans l ordre du composant :
  *  0 = PDF (Vorlage), 1 = Übersicht, 2 = CSV (LohnBereich.jsx:1398-1400). */
@@ -876,7 +971,7 @@ async function zeileErfassen(page, o, { datum = BE_TAG, notiz, von = BE_VON, bis
       grund: `la carte de saisie du Büro-Tag n'est pas offerte sur ${BE_MONAT} : soit le domaine « buero » est refusé à ce profil, soit le mois du bureau est clos (cartes vues : ${JSON.stringify((schirm && schirm.kartenNamen) || [])})` };
   }
   for (const [welches, wert] of [["ma", MA_BUERO], ["datum", datum], ["von", von], ["bis", bis], ["notiz", notiz]]) {
-    const r = await erfassenFeld(page, welches, wert);
+    const r = await erfassenFeldH(page, welches, wert);
     o.mesure(`be_lohn3_feld_${welches}`, r);
     if (!r.ok) return { ok: false, klasse: "BLOCKED", grund: r.grund };
     await o.attendre(350);
@@ -1906,7 +2001,7 @@ export const GESTE = {
       return { statut: "BLOCKED", lu,
         grund: `la carte des Büro-Konditionen n'est pas offerte à ce profil (cartes vues : ${JSON.stringify(schirm.kartenNamen)})` };
     }
-    const wahl = await kondiFeld(page, "ma", MA_BUERO);
+    const wahl = await kondiFeldH(page, "ma", MA_BUERO);
     lu.wahl = wahl;
     if (!wahl.ok) return { statut: "BLOCKED", lu, grund: wahl.grund };
     await o.attendre(900);
@@ -1923,7 +2018,7 @@ export const GESTE = {
       // obligatoire, frage()) et on relit l'absence — voir l'en-tête de ce
       // geste pour ce que chaque étape prouve.
       const SOLL_MARQUE = "163";
-      const pose = await kondiFeld(page, "sollMonat", SOLL_MARQUE);
+      const pose = await kondiFeldH(page, "sollMonat", SOLL_MARQUE);
       lu.pose = pose;
       if (!pose.ok) return { statut: "BLOCKED", lu, grund: pose.grund };
       await o.attendre(400);
@@ -2000,7 +2095,7 @@ export const GESTE = {
     lu.soll_alt = altSoll;
     lu.soll_neu = neuSoll;
 
-    const pose = await kondiFeld(page, "sollMonat", neuSoll);
+    const pose = await kondiFeldH(page, "sollMonat", neuSoll);
     lu.pose = pose;
     if (!pose.ok) return { statut: "BLOCKED", lu, grund: pose.grund };
     await o.attendre(400);
@@ -2026,7 +2121,7 @@ export const GESTE = {
 
     // Le monde repart comme il était : on rend la valeur d'avant, et on
     // relit ce retour — sans quoi ce geste laisserait un réglage derrière lui.
-    const zurueck = await kondiFeld(page, "sollMonat", altSoll);
+    const zurueck = await kondiFeldH(page, "sollMonat", altSoll);
     lu.retour = zurueck;
     if (zurueck.ok) {
       await o.attendre(400);

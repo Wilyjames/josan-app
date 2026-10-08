@@ -988,6 +988,15 @@ const letzteZeileSetzen = (page, ab, feld, wert) => page.evaluate(({ ab, feld, w
   const el = feld === "funktion" ? tr.querySelector("select.k2-in.cell") : [...tr.querySelectorAll("input.k2-in.cell")][0];
   if (!el) return { ok: false, grund: `le champ « ${feld} » manque a la ligne` };
   el.scrollIntoView({ block: "center", behavior: "instant" });
+  // CLAUSE 459 — une JosanWahl est un BOUTON : le setter de
+  // HTMLInputElement y poserait une propriete "value" que personne ne lit,
+  // et ce poseur rendrait VRAI pour un geste qui n a rien fait. On LEVE,
+  // avec le motif et le bon outil (_hauswahl.mjs).
+  if (el.classList && (el.classList.contains("jw-knopf") || el.classList.contains("jw"))) {
+    throw new Error("CLAUSE 459 : l element vise est une liste de choix de la maison (JosanWahl), pas un champ. "
+      + "Sa valeur ne se pose pas par un setter : il faut ouvrir sa feuille et cliquer une option. "
+      + "Appeler waehlen()/lireWahl() de scripts/v10/schirm/proben/_hauswahl.mjs.");
+  }
   if (el.tagName === "SELECT") {
     const opt = [...el.options].find((x) => x.value === String(wert) || (x.text || "").trim() === String(wert));
     if (!opt) return { ok: false, grund: `la fonction « ${wert} » n est pas offerte par le selecteur` };
@@ -3591,6 +3600,15 @@ export const GESTE = {
         const f = document.querySelector(".st-formular");
         if (!f) return { ok: false, grund: "le formulaire « Stellungnahme erfassen » (.st-formular) ne s ouvre pas" };
         const setz = (el, v) => {
+          // CLAUSE 459 — une JosanWahl est un BOUTON : le setter de
+          // HTMLInputElement y poserait une propriete "value" que personne ne lit,
+          // et ce poseur rendrait VRAI pour un geste qui n a rien fait. On LEVE,
+          // avec le motif et le bon outil (_hauswahl.mjs).
+          if (el.classList && (el.classList.contains("jw-knopf") || el.classList.contains("jw"))) {
+            throw new Error("CLAUSE 459 : l element vise est une liste de choix de la maison (JosanWahl), pas un champ. "
+              + "Sa valeur ne se pose pas par un setter : il faut ouvrir sa feuille et cliquer une option. "
+              + "Appeler waehlen()/lireWahl() de scripts/v10/schirm/proben/_hauswahl.mjs.");
+          }
           const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype
             : el.tagName === "SELECT" ? HTMLSelectElement.prototype : HTMLInputElement.prototype;
           el.focus();

@@ -55,28 +55,64 @@ function alleSonden(wurzel = PROBEN, aus = []) {
   return aus;
 }
 
-/** Les endroits où un fichier choisit son prototype de setter sur la BALISE,
- *  avec le morceau de source qui PRÉCÈDE chacun (400 caractères : la garde y
- *  tient quatre fois). */
-const POSEUR = /const proto = el\.tagName === "SELECT" \? (?:window\.)?HTMLSelectElement\.prototype/g;
+/** Les endroits où un fichier branche sur la BALISE `el.tagName === "SELECT"`.
+ *  Trois écritures existent dans le dossier, et toutes trois mènent au même
+ *  danger : `const proto = el.tagName === …`, la même sur deux lignes, et
+ *  `if (el.tagName === "SELECT") { … }` suivi du setter d'`input`.
+ *
+ *  UN RELEVÉ N'EST PAS UN POSEUR, et la loi le distingue. Deux endroits du
+ *  dossier lisent `el.tagName === "SELECT" ? [...el.options] : undefined` pour
+ *  DÉCRIRE un champ (un diagnostic de formulaire) : rien n'y est écrit, donc
+ *  aucun faux « oui » n'y est possible. Le poseur se reconnaît à ce qu'il
+ *  FAIT : un setter de prototype posé sur l'élément, tout près. Une loi qui
+ *  exigerait la garde sur un relevé ferait rougir du code juste, et un rouge
+ *  injuste finit par être désarmé.
+ */
+const BALISE = /el\.tagName === "SELECT"/g;
+const SETZT = /, "value"\)\.set/;
 
 function poseurStellen(src) {
   const aus = [];
   let m;
-  POSEUR.lastIndex = 0;
-  while ((m = POSEUR.exec(src))) {
-    aus.push({ index: m.index, davor: src.slice(Math.max(0, m.index - 600), m.index) });
+  BALISE.lastIndex = 0;
+  while ((m = BALISE.exec(src))) {
+    // Le setter suit le branchement de près : au-delà, c'est un autre geste.
+    if (!SETZT.test(src.slice(m.index, m.index + 500))) continue;
+    aus.push({ index: m.index, davor: src.slice(Math.max(0, m.index - 900), m.index) });
   }
   return aus;
 }
 
-/** La garde se reconnaît à ce qu'elle FAIT, pas à son commentaire : elle lit
- *  les deux classes de la maison, et elle interrompt (`throw`) ou rend un code
- *  (`return`) avant que le setter ne soit choisi. */
+/** UN POSEUR EST SÛR SOUS DEUX FORMES, et toutes deux se reconnaissent à ce
+ *  que le CODE fait, jamais à un commentaire.
+ *
+ *  ① LA GARDE : il lit les deux classes de la maison sur l'élément
+ *    (`classList`) et il interrompt (`throw`) ou rend un code (`return`) avant
+ *    que le setter ne soit choisi. C'est la forme posée par le lot du 08.10
+ *    sur les 80 endroits qui l'ignoraient.
+ *
+ *  ② LE LOOKUP QUI CONNAÎT DÉJÀ LES DEUX FORMES : l'élément a été cherché par
+ *    un sélecteur qui NOMME `.jw-knopf` (`querySelectorAll(".ln-mgmt
+ *    .jw-knopf, .ln-mgmt select")`). Un tel code n'a pas besoin de garde : il
+ *    n'a jamais cru qu'une liste était un `<select>`. Exiger la garde là
+ *    rendrait un rouge injuste, et un rouge injuste finit désarmé
+ *    ([[une-garde-se-respecte-elle-ne-se-contourne-pas]] vaut dans les deux
+ *    sens : une loi se respecte, et elle ne punit pas ce qu'elle protège).
+ */
+const LOOKUP_KENNT = /querySelectorAll?\(\s*["'`][^"'`]*\.jw-knopf/;
 const gardeDa = (davor) =>
-  /jw-knopf/.test(davor)
-  && /classList/.test(davor)
-  && /(throw new Error|return \{ code: "hauswahl")/.test(davor);
+  (/jw-knopf/.test(davor)
+    && /classList/.test(davor)
+    && /(throw new Error|return \{ code: "hauswahl")/.test(davor))
+  || LOOKUP_KENNT.test(davor);
+
+/** CONFIÉ À UN AUTRE LOT, et donc hors de cette loi tant qu'il y travaille :
+ *  `l3-rezepte2` tient ces fichiers le 08.10, et deux agents qui écrivent le
+ *  même fichier se marchent dessus ([[ne-pas-ecraser-l-autre-fenetre]]). Le
+ *  nom est écrit ICI pour que l'exemption soit VISIBLE : une dispense muette
+ *  est une dispense qu'on oublie de retirer. */
+const ANDEREM_LOS = ["rz-frei-statistiker-defizit.schirm.mjs", "rz-frei-statistiker-erloes.schirm.mjs",
+  "rz-frei-master.schirm.mjs", "rz-frei-verwaltung.schirm.mjs"];
 
 const SONDEN = alleSonden();
 
@@ -86,9 +122,19 @@ describe("① le dossier des sondes est bien celui qu'on croit", () => {
     expect(SONDEN.some((p) => p.includes("_archiv-"))).toBe(false);
   });
 
-  test("le poseur générique existe vraiment, et dans plusieurs lots — sinon ce banc ne garderait rien", () => {
+  test("le poseur générique existe vraiment, et dans plusieurs dizaines de lots — sinon ce banc ne garderait rien", () => {
     const mit = SONDEN.filter((p) => poseurStellen(readFileSync(p, "utf8")).length > 0);
-    expect(mit.length).toBeGreaterThanOrEqual(15);
+    expect(mit.length).toBeGreaterThanOrEqual(40);
+  });
+
+  test("témoin NÉGATIF — un RELEVÉ qui lit la balise sans rien écrire n'est PAS compté comme un poseur", () => {
+    const releve = `
+      const champs = [...row.querySelectorAll("input, select, textarea")].map((el) => ({
+        tag: el.tagName,
+        options: el.tagName === "SELECT" ? [...el.options].map((o) => o.textContent.trim()) : undefined,
+      }));
+    `;
+    expect(poseurStellen(releve)).toEqual([]);
   });
 });
 
@@ -97,6 +143,7 @@ describe("② AUCUN poseur de champ ne remplit une liste de la maison", () => {
     const ohne = [];
     for (const p of SONDEN) {
       const src = readFileSync(p, "utf8");
+      if (ANDEREM_LOS.some((x) => p.endsWith(x))) continue;
       poseurStellen(src).forEach((st, i) => {
         if (!gardeDa(st.davor)) {
           ohne.push(`${relative(RACINE, p).split("\\").join("/")} (poseur n° ${i + 1}, caractère ${st.index})`);
@@ -120,12 +167,56 @@ describe("② AUCUN poseur de champ ne remplit une liste de la maison", () => {
     expect(gardeDa(st[0].davor)).toBe(false);
   });
 
+  test("témoin NÉGATIF — la SECONDE écriture du poseur est détectée aussi", () => {
+    const faux = `
+      const el = k.querySelector("select");
+      if (el.tagName === "SELECT") {
+        const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
+        setter.call(el, opt.value);
+      }
+      const setter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+      setter.call(el, String(wert));
+    `;
+    const st = poseurStellen(faux);
+    expect(st).toHaveLength(1);
+    expect(gardeDa(st[0].davor)).toBe(false);
+  });
+
   test("témoin NÉGATIF — un COMMENTAIRE qui parle de la clause ne tient pas lieu de garde", () => {
     const faux = `
       // CLAUSE 459 : attention, ceci peut être une JosanWahl (.jw-knopf).
       const proto = el.tagName === "SELECT" ? HTMLSelectElement.prototype : HTMLInputElement.prototype;
+      Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(wert));
     `;
     expect(gardeDa(poseurStellen(faux)[0].davor)).toBe(false);
+  });
+
+  test("témoin POSITIF — un lookup qui NOMME `.jw-knopf` est sûr sans garde", () => {
+    const klug = `
+      const el = document.querySelectorAll(".ln-mgmt .jw-knopf, .ln-mgmt select")[idx];
+      if (!el) return { ok: false };
+      if (el.tagName === "SELECT") {
+        Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(el, opt.value);
+      }
+    `;
+    const st = poseurStellen(klug);
+    expect(st).toHaveLength(1);
+    expect(gardeDa(st[0].davor)).toBe(true);
+  });
+
+  test("témoin NÉGATIF — un lookup qui ne nomme QUE `select` n'est pas sûr pour autant", () => {
+    const naiv = `
+      const el = document.querySelectorAll(".ln-mgmt select")[idx];
+      if (el.tagName === "SELECT") {
+        Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(el, opt.value);
+      }
+    `;
+    expect(gardeDa(poseurStellen(naiv)[0].davor)).toBe(false);
+  });
+
+  test("l'exemption de l'autre lot est NOMMÉE, et elle est courte", () => {
+    expect(ANDEREM_LOS.length).toBeLessThanOrEqual(5);
+    for (const x of ANDEREM_LOS) expect(x).toMatch(/^rz-frei-/);
   });
 
   test("témoin POSITIF — la garde telle qu'elle est posée est bien reconnue, sous ses DEUX formes", () => {
@@ -134,12 +225,14 @@ describe("② AUCUN poseur de champ ne remplit une liste de la maison", () => {
         throw new Error("CLAUSE 459 : l element vise est une liste de choix de la maison.");
       }
       const proto = el.tagName === "SELECT" ? HTMLSelectElement.prototype : HTMLInputElement.prototype;
+      Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(wert));
     `;
     const quiRend = `
       if (el.classList.contains("jw-knopf") || el.classList.contains("jw") || el.querySelector(".jw-knopf")) {
         return { code: "hauswahl" };
       }
       const proto = el.tagName === "SELECT" ? HTMLSelectElement.prototype : HTMLInputElement.prototype;
+      Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(wert));
     `;
     expect(gardeDa(poseurStellen(quiLeve)[0].davor)).toBe(true);
     expect(gardeDa(poseurStellen(quiRend)[0].davor)).toBe(true);
