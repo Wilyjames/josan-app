@@ -217,11 +217,24 @@ window.storage = {
   // ----------------------------------------------------------
   PRAEFIX_MAX: 20000,
   async getPraefix(praefix) {
-    // `%` et `_` sont les jokers de `like` : une clef qui en porterait
-    // élargirait la famille sans le dire. Nos préfixes n'en ont pas, et on
-    // refuse plutôt que de rendre trop.
-    if (typeof praefix !== "string" || !praefix || /[%_]/.test(praefix)) {
-      throw new Error("getPraefix : préfixe vide ou portant un joker (% ou _) — " + praefix);
+    // 08.10.2026 · chaîne 14 : LA PORTE REFUSAIT LE SEUL PRÉFIXE QU'ON LUI
+    // DONNE. La garde d'origine refusait tout préfixe portant `_`, joker de
+    // `like` ; or la famille qu'elle sert s'appelle
+    // `state:eventlog_archiv_tag_`, quatre soulignés. En production, chaque
+    // appel aurait levé : la sauvegarde refusée, la sortie d'usine refusée,
+    // et le Verlauf rendu sans aucune entrée archivée depuis le déploiement.
+    // Les bancs ne le voyaient pas : leurs doublures de `window.storage` ne
+    // portaient pas cette garde.
+    // LE MOTIF N'EST PAS ÉCHAPPÉ, il est FILTRÉ. `_` dans `like` accepte
+    // n'importe quel caractère, donc aussi le souligné : la requête rend un
+    // sur-ensemble de la famille, jamais un sous-ensemble. On le ramène à la
+    // famille exacte ici, par `startsWith`, plutôt que de compter sur un
+    // échappement que PostgREST transmettrait ou non. `%` et `*` (que
+    // PostgREST lit comme `%`) restent refusés : eux élargiraient sans borne.
+    // Le plafond se juge sur ce que le serveur a RENDU, avant le filtre : une
+    // réponse coupée reste dite coupée.
+    if (typeof praefix !== "string" || !praefix || /[%*]/.test(praefix)) {
+      throw new Error("getPraefix : préfixe vide ou portant un joker (% ou *) : " + praefix);
     }
     const { data, error, status } = await supabase
       .from("app_state").select("key,value")
@@ -229,8 +242,9 @@ window.storage = {
       .order("key", { ascending: true })
       .limit(window.storage.PRAEFIX_MAX);
     if (error) throw mitStatus(error, status);
-    const zeilen = Array.isArray(data) ? data : [];
-    return { zeilen, abgeschnitten: zeilen.length >= window.storage.PRAEFIX_MAX };
+    const roh = Array.isArray(data) ? data : [];
+    const zeilen = roh.filter((z) => z && typeof z.key === "string" && z.key.startsWith(praefix));
+    return { zeilen, abgeschnitten: roh.length >= window.storage.PRAEFIX_MAX };
   },
 
   /** Écrit la clé. `erwartung` = { da, v } tel que lu ; absent ou version

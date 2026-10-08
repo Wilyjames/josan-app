@@ -19,7 +19,7 @@
 //     personnes connectées ». Sauvegarde COMPLÈTE d'abord, puis :
 //     la CONFIGURATION reste, les SAISIES d'exploitation partent.
 // ============================================================
-import { sGet, sSet, setGlobalDemo, istGlobalDemo, DEMO } from "../../lib/storage.js";
+import { sGet, sSet, sGetPraefix, setGlobalDemo, istGlobalDemo, DEMO } from "../../lib/storage.js";
 // R25 (03.09) : la clé photo d'un accès Disposition — la règle vit dans
 // roles.js, on ne la ré-écrit pas ici.
 import { dpAvatarId } from "../../lib/roles.js";
@@ -28,7 +28,7 @@ import { BACKUP_KEYS, sammleBackup, sicherungAblegen, WERKSRESET_BACKUP_KEY,
 // 08.10.2026 · clause 480 — `archivScheiben` nomme les tranches de jour du
 // journal archivé, que la sortie d'usine doit vider comme le reste.
 import { logEreignis, archivScheiben,
-  EVENTLOG_ARCHIV_STAND_KEY } from "../../lib/verlauf.js";
+  EVENTLOG_ARCHIV_STAND_KEY, EVENTLOG_ARCHIV_TAG_PRAEFIX } from "../../lib/verlauf.js";
 // 12.09.2026 : la forme de reference du tiroir des finances — `kostenmodell`
 // est une LISTE, `margeZiel` vaut 20. Les replis de la sortie d usine s y
 // tiennent, au lieu d inventer une forme que le reste de l app refuse.
@@ -181,6 +181,24 @@ async function demoWeltFotografieren(akteur) {
     const k = "foto:" + dpAvatarId(em);
     const v = await sGet(k, null);
     if (v != null) { await sSet("demo:" + k, tief(v)); kopierteDateien++; }
+  }
+  // 08.10.2026 · chaîne 14, clause 480 : LES TRANCHES DE JOUR DU JOURNAL
+  //  ARCHIVÉ. Depuis la clause 480, ce qui sort de la fenêtre vive du Verlauf
+  //  vit dans `state:eventlog_archiv_tag_<jour>`, une famille qu'aucune liste
+  //  écrite à la main ne suit ; `BACKUP_KEYS` n'en porte que l'ancienne clef
+  //  et le compteur. Sans cette passe, la démo globale ouvrait un Verlauf
+  //  amputé de tout ce qui a été archivé depuis le 08.10 (garde R25,
+  //  « magasin jamais photographié »). Une lecture tombée ou tronquée ne
+  //  bloque pas l'allumage : la démo s'ouvre, et la console dit ce qui manque.
+  try {
+    const { zeilen, abgeschnitten } = await archivScheiben();
+    if (abgeschnitten) {
+      console.warn("[demo] tranches du journal archivé tronquées par le plafond du serveur : "
+        + zeilen.length + " copiées");
+    }
+    for (const z of zeilen) { await sSet("demo:" + z.key, tief(z.wert)); kopierteDateien++; }
+  } catch (e) {
+    console.warn("[demo] tranches du journal archivé non photographiées", e);
   }
   await logEreignis({ domaene: "system", aktion: "demo_global_an", akteur,
     details: { kopiert: kopien.length, dateien: kopierteDateien } });
@@ -465,6 +483,18 @@ export async function demoRaumLeeren() {
     ...Object.keys((await sGet("state:dispoprofiles", {})) || {})])
     await leer("foto:" + dpAvatarId(em));
   for (const tag of await beideIndizes("plan:index")) await leer("plan:week:" + tag);
+  // 08.10.2026 · chaîne 14, clause 480 : les tranches de jour du journal
+  // archivé partent par le même chemin que celui qui les a copiées, celles
+  // du réel ET celles que la démo a écrites elle-même ; sinon le Verlauf de
+  // la démo d'hier survivrait à la remise à zéro de l'espace démo.
+  try {
+    for (const z of (await archivScheiben()).zeilen) await leer(z.key);
+    for (const z of (await sGetPraefix("demo:" + EVENTLOG_ARCHIV_TAG_PRAEFIX)).zeilen) {
+      if (z.key.startsWith("demo:")) await leer(z.key.slice("demo:".length));
+    }
+  } catch (e) {
+    console.warn("[demo] tranches du journal archivé de l espace démo non vidées", e);
+  }
   for (const k of BACKUP_KEYS) await leer(k);
   await leer("app:stammdaten"); await leer("plan:index");
   return n;

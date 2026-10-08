@@ -126,6 +126,12 @@ function selbstGeschriebeneSchluessel() {
 // Aucun d'eux n'invente un magasin nouveau.
 const DYNAMISCHE_STELLEN = [
   "legacy/App.jsx  k",
+  // 08.10.2026 · chaîne 14, clause 480 : regardé à la main : `sGetPraefix`
+  // (storage.js) LIT `localStorage.getItem(k)` pour des clefs qu'il vient
+  // d'énumérer dans localStorage même, filtrées par le préfixe demandé. Il
+  // n'écrit rien et ne fabrique aucun nom : aucune clef neuve ne peut en
+  // sortir.
+  "lib/storage.js  k",
   "lib/storage.js  key",
   // 01.10.2026 · L6 — regardé à la main : `platteLesen`, `platteSchreiben` et
   // `platteLoeschen` ne reçoivent que les trois clés UNTERWEGS_* de

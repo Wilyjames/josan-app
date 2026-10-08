@@ -147,6 +147,14 @@ describe("S94 · la coupure se DÉPOSE — cellule « Backup (coupure) » du tab
     if (!hatteWindow) globalThis.window = {};
     globalThis.window.storage = {
       async get(key) { const v = LAGER.get(key); return v == null ? null : { value: v, version: 1 }; },
+      // 08.10.2026, chaîne 14 : la lecture par préfixe du vrai backend
+      // (supabase.js, clause 480), que la sauvegarde appelle pour les
+      // tranches de jour du journal archivé. Même forme de réponse.
+      async getPraefix(p) {
+        const zeilen = [...LAGER].filter(([k]) => k.startsWith(p)).sort(([a], [b]) => (a < b ? -1 : 1))
+          .map(([key, value]) => ({ key, value }));
+        return { zeilen, abgeschnitten: false };
+      },
       async set(key, json) {
         if (VERWEIGERT && key === VERWEIGERT) {
           const e = new Error("Kollision (veraltet): " + key); e.kollision = true; throw e;
@@ -328,6 +336,14 @@ describe("C · la restauration relit une cle refusee, une fois, et pas plus", ()
     if (!hatteWindow) globalThis.window = {};
     globalThis.window.storage = {
       async get(key) { const v = LAGER.get(key); return v == null ? null : { value: v, version: 1 }; },
+      // 08.10.2026, chaîne 14 : la lecture par préfixe du vrai backend
+      // (supabase.js, clause 480), que la sauvegarde appelle pour les
+      // tranches de jour du journal archivé. Même forme de réponse.
+      async getPraefix(p) {
+        const zeilen = [...LAGER].filter(([k]) => k.startsWith(p)).sort(([a], [b]) => (a < b ? -1 : 1))
+          .map(([key, value]) => ({ key, value }));
+        return { zeilen, abgeschnitten: false };
+      },
       async set(key, json) {
         if (REFUS && key === REFUS && REFUS_RESTE > 0) {
           REFUS_RESTE -= 1;

@@ -43,6 +43,14 @@ function teamModusAn() {
       const v = LAGER.get(key);
       return v == null ? null : { value: v, version: 1 };
     },
+    // 08.10.2026, chaîne 14 : la lecture par préfixe du vrai backend
+    // (supabase.js, clause 480), que la sauvegarde appelle pour les tranches
+    // de jour du journal archivé. Même forme de réponse.
+    async getPraefix(p) {
+      const zeilen = [...LAGER].filter(([k]) => k.startsWith(p)).sort(([a], [b]) => (a < b ? -1 : 1))
+        .map(([key, value]) => ({ key, value }));
+      return { zeilen, abgeschnitten: false };
+    },
     async set(key, json) {
       if (VERWEIGERT && key === VERWEIGERT) {
         // Le seul refus qu'une clef d'etat remonte a l'appelant (storage.js
