@@ -2520,8 +2520,10 @@ if (befehlGemountet) schirme.push({
 //  menu du harnais `?dev=dispo`, l'arrivée de chaque tuile de profil et
 //  chaque onglet de `?dev=ma`, à 360 x 740, 375 x 812 et 412 x 915, clair et
 //  sombre. Chaque écran mesuré reçoit ici la recette qui GARDE le portrait ;
-//  le Wochenplan reçoit en plus celle de l'ordre (la grille d'abord, la
-//  rangée des dépliants après). La liste est celle que le relevé a ouverte,
+//  le Wochenplan reçoit en plus celle de l'ordre. WORTLAUT 502 (08.10.2026,
+//  10 h 45, « Ca doit etre en haut du tel ») : la rangée des dépliants,
+//  repliée, AVANT la grille (338, 344) ; le lot 474 l'avait mise après, sans
+//  que personne le demande. La liste est celle que le relevé a ouverte,
 //  écrite ici : une vue qui disparaîtrait du menu laisserait sa recette
 //  nommer une porte morte, et le relevé suivant le dirait.
 // ------------------------------------------------------------
@@ -2557,7 +2559,7 @@ const HOCH474_DISPO = [
 const HOCH474_MA = ["heute", "plan", "stunden", "chat", "material", "antr", "profil"];
 schirme.push({
   id: "telefon-hochformat-474",
-  titel: "Le téléphone en portrait : chaque écran tient dans sa largeur, le Wochenplan d'abord, la Dispo repliée après la grille",
+  titel: "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502)",
   geboren: "2026-10-08",
   klausel: "474 (dans la suite de 403, 405, 442, 443, 444, 447, 453, 457, 469)",
   phase: "Wortlaut 474",
@@ -2573,11 +2575,11 @@ schirme.push({
   rezepte: [
     {
       id: "hoch474-wochenplan-reihe",
-      titel: "Au téléphone, la grille arrive d'abord, la Dispo vient après, repliée",
-      gesten: [HOCH474_FENSTER + ", ouvrir le Wochenplan, ne pas défiler ; puis défiler jusqu'à dispo.falten, toucher un dispo.falte.kopf, puis la ligne du Planungsassistent."],
+      titel: "Au téléphone, la Dispo vient d'abord, repliée, la grille après (502)",
+      gesten: [HOCH474_FENSTER + ", ouvrir le Wochenplan, ne pas défiler : dispo.falten est dans le premier écran ; toucher un dispo.falte.kopf, puis la ligne du Planungsassistent ; puis défiler jusqu'à wochenplan.raster."],
       lesen: [
-        "wochenplan.raster commence dans le premier écran sous la barre de la semaine (au plus une hauteur d'écran) ; aucun .geld-banner, .pa2 ni josan-band ne se trouve au-dessus de lui.",
-        "dispo.falten vient APRÈS wochenplan.raster ; chaque dispo.falte est fermée, une ligne de 48 px avec son titre en petite capitale, dispo.falte.zahl à droite quand le panneau a un compte, un chevron.",
+        "dispo.falten commence dans le premier écran, sous le Nur-Lesen et les gestes de la semaine, AVANT wochenplan.raster (502, dans la suite de 338 et 344) ; aucun .geld-banner, .pa2 ni josan-band déplié ne se trouve hors de la rangée.",
+        "wochenplan.raster vient APRÈS dispo.falten, à au plus un écran et demi sous le haut de la page (les dépliants repliés) ; chaque dispo.falte est fermée, une ligne de 48 px avec son titre en petite capitale, dispo.falte.zahl à droite quand le panneau a un compte, un chevron.",
         "Ouvert, un dispo.falte.koerper a une hauteur au plus min(56vh, 480px) et défile à l'intérieur ; le panneau n'y porte ni cadre ni titre double.",
         "La ligne du Planungsassistent ouvre le tiroir (planung.tiroir) ; planung.woche-vorschlagen y vit, à l'encre, jamais en aplat d'or.",
         "Au bureau (1280 x 900), l'ordre d'hier : les panneaux au-dessus de la grille, aucun dispo.falten dans la page.",

@@ -10701,10 +10701,12 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // « L application n est pas responsive lorsque le  telephone est en mode
   // vertical.. » : au telephone, les panneaux de la Dispo s empilaient AVANT
   // la grille, chacun en pleine hauteur. Les blocs sont nommes ici, leur ordre
-  // vient de `blockReihenfolge` (une seule source) : au bureau rien ne bouge ;
-  // au telephone en portrait la recherche et la grille d abord, puis les
-  // gestes de la semaine, puis la rangee des depliants (<DispoFalten>). Le
-  // contenu de chaque bloc est celui d hier, ligne pour ligne.
+  // vient de `blockReihenfolge` (une seule source) : au bureau rien ne bouge.
+  // WORTLAUT 502 (08.10.2026, 10 h 45) : « Qui t a demander de mettre ceci en
+  // bas du plannung  dans la version mobile? Ca doit etre en haut du tel ».
+  // Au telephone en portrait : le Nur-Lesen, les gestes de la semaine, la
+  // rangee des depliants (<DispoFalten>, replies), la recherche, la grille
+  // (338, 344). Le contenu de chaque bloc est celui d hier, ligne pour ligne.
   // ============================================================
   const planBloecke={
     werkzeug:(<>
