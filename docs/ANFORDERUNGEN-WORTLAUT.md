@@ -9085,3 +9085,18 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    motif ; les champs manquants (A-Nr., interne Nr. / Objektnr.) ne bloquent
    pas la signature et peuvent être complétés sur place par la Sakra ; preuve
    au navigateur avec cet état ; chaîne 12 immédiate.]
+
+« ici beuague je ne peux pas selectionner le chantier pour le LN-vorbereitung » (08.10.2026, Wilfrid, CEO, à 15 h 12, dans la fenêtre de coordination, avec une capture du bureau en production, paquet index-DbRPTrJb.js : l'écran « LNW · Leistungsnachweis vorbereiten », la liste « Baustelle wählen » ouverte sur trois chantiers (Bf Bad Friedrichshall · Infrago · 12.10.26, Göppingen-Süßen · Infrago · 12.10.26, Main KORIDOR · Arge Stölting · 12.10.26), une ligne survolée, et la sélection qui ne se fait pas)
+
+[→ (511) AU BUREAU, DANS LA LNW-VORBEREITUNG, ON NE PEUT PAS SÉLECTIONNER LE
+   CHANTIER DANS LA LISTE « BAUSTELLE WÄHLEN ». Reçu le 08.10.2026. Lecture de
+   la coordination : cette liste est une liste maison JosanWahl (459, les
+   select natifs remplacés) ; le clic sur une ligne ne pose pas la valeur, ou
+   la liste se referme avant, ou le menu est coupé par un conteneur qui
+   l'empêche de recevoir le clic. Exécution : agent Fable 5.1, urgent :
+   reproduire au bureau (1 280 x 900, souris) sur l'écran LN-Management,
+   Vorbereitung, mesurer pourquoi la sélection échoue (événement reçu, valeur
+   posée, fermeture, overflow ou z-index du conteneur, clavier), corriger dans
+   JosanWahl si la cause est la liste maison (alors toutes les listes de l'app
+   sont touchées : prouver sur trois autres écrans) ou dans l'écran si la
+   cause est locale ; banc ; chaîne 12 avec 510.]
