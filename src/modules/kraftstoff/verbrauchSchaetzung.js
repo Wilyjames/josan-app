@@ -32,7 +32,7 @@
 // ============================================================
 import { weekEinsaetze } from "../../lib/woche.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
-import { clean, gleicherName } from "../../lib/format.js";
+import { clean, gleicherName, euro } from "../../lib/format.js";
 import { planungsDistanz, MATRIX_ART, DISTANZ_GRUND } from "../einsatzsteuerung/logic.js";
 import { maUnterkunftAm } from "../unterkunft/logic.js";
 import { istGenehmigt, betragDerAnfrage, schichtKoordinaten, schichtWaehlbar } from "./logic.js";
@@ -340,7 +340,8 @@ export const ksSchaetzPraefixDerWoche = (weekTag) => `${KS_SCHAETZ_PRAEFIX}${wee
 export const ksSchaetzGlockenId = (weekTag, maId) => `${ksSchaetzPraefixDerWoche(weekTag)}${maId}`;
 
 const zahlDe = (x) => String(Math.round(x * 10) / 10).replace(".", ",");
-const euroDe = (x) => `${(Math.round(x * 100) / 100).toFixed(2).replace(".", ",")} €`;
+// 08.10.2026 · n°91 : aucun euro ne se compose a la main ; la porte de format.js.
+const euroDe = (x) => euro(Math.round(x * 100) / 100);
 
 /**
  * Les cloches d une ou plusieurs semaines calculees.
