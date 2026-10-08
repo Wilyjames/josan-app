@@ -58,6 +58,58 @@ describe("abdeckungsGesten (rattrapage 08.10.2026) — l'équilibrage ne déplac
     expect(couvertes.size).toBe(16);
   });
 
+  // ============================================================
+  //  08.10.2026 (jour 1 et soir) — LA BALANCE VOIT ENFIN CE QUE LE JOUR PORTE
+  //  DÉJÀ, ET ELLE COMPTE EN GESTES.
+  //
+  //  Deux défauts se tenaient ensemble et se cachaient l'un l'autre :
+  //   ① le compteur de charge partait de ZÉRO alors que le jour portait déjà le
+  //      mouvement du sol, la couche vivante, le covoiturage, le chat et les
+  //      maillons des chaînes (111 gestes au 26.11 contre 49 au dimanche
+  //      29.11) : la passe ajoutait donc le plus au jour qui en portait le plus,
+  //      et creusait l'écart qu'elle croyait combler (161 contre 85) ;
+  //   ② elle pesait un paquet par le nombre de FONCTIONS qu'il porte (jusqu'à
+  //      huit) alors que la charge d'un jour se compte en GESTES — l'unité du
+  //      concept et celle de `vorlast`. Les deux unités mêlées gonflaient la
+  //      charge de cette passe d'environ trois fois, et le nivellement s'en
+  //      allait (mesuré : 131, 149, 112, 106, 124 au lieu de 125, 125, 124,
+  //      124, 124).
+  // ============================================================
+  it("témoin positif : la charge déjà posée est prise en compte — un jour déjà lourd ne reçoit rien de plus", () => {
+    const vorlast = { J1: 100, J2: 0, J3: 0, J4: 0, J5: 0 };
+    const gesten = abdeckungsGesten({ abdeckung: { zeilen: [] }, struktur: strukturDeTest(), repere: REPERE, dejaDeckt: new Set(), profilsConnus: PROFILS, vorlast });
+    const parJour = {};
+    for (const g of gesten) parJour[g.tag] = (parJour[g.tag] || 0) + 1;
+    expect(parJour[REPERE.J1] || 0, "le 26.11 porte déjà cent gestes : il n'en reçoit aucun de plus").toBe(0);
+    expect(gesten.length).toBe(2);
+  });
+
+  it("témoin négatif : sans `vorlast`, la passe garde exactement son ancien comportement — l'ajout est purement additif", () => {
+    const sans = abdeckungsGesten({ abdeckung: { zeilen: [] }, struktur: strukturDeTest(), repere: REPERE, dejaDeckt: new Set(), profilsConnus: PROFILS });
+    const zero = abdeckungsGesten({ abdeckung: { zeilen: [] }, struktur: strukturDeTest(), repere: REPERE, dejaDeckt: new Set(), profilsConnus: PROFILS, vorlast: { J1: 0, J2: 0, J3: 0, J4: 0, J5: 0 } });
+    expect(sans.map((g) => g.tag)).toEqual(zero.map((g) => g.tag));
+    expect(sans.some((g) => g.tag === REPERE.J1), "sans charge de départ, le premier jour reçoit bien un paquet").toBe(true);
+  });
+
+  it("témoin positif : l'unité de la balance est le GESTE — un paquet de huit fonctions pèse un, pas huit", () => {
+    // Deux groupes de huit fonctions, un geste chacun. Avec une charge de
+    // départ d'un seul geste sur J1, les deux paquets vont sur deux jours
+    // DISTINCTS et aucun sur J1. Si la balance comptait les fonctions, le
+    // premier paquet aurait ajouté huit d'un coup là où le jour n'en portait
+    // qu'un : la charge mentait d'un facteur huit.
+    const vorlast = { J1: 1, J2: 0, J3: 0, J4: 0, J5: 0 };
+    const jours = abdeckungsGesten({ abdeckung: { zeilen: [] }, struktur: strukturDeTest(), repere: REPERE, dejaDeckt: new Set(), profilsConnus: PROFILS, vorlast }).map((g) => g.tag);
+    expect(jours.length).toBe(2);
+    expect(new Set(jours).size, "deux gestes, deux jours distincts").toBe(2);
+    expect(jours).not.toContain(REPERE.J1);
+  });
+
+  it("témoin négatif : une `vorlast` illisible (texte, null, absente) vaut zéro et ne devient jamais NaN", () => {
+    const gesten = abdeckungsGesten({ abdeckung: { zeilen: [] }, struktur: strukturDeTest(), repere: REPERE, dejaDeckt: new Set(), profilsConnus: PROFILS, vorlast: { J1: "beaucoup", J2: null } });
+    expect(gesten.length).toBe(2);
+    for (const g of gesten) expect(Object.values(REPERE)).toContain(g.tag);
+  });
+
   it("témoin négatif : la même entrée, rejouée deux fois, rend exactement les mêmes jours (déterministe, pour que les verdicts du registre restent indexés à la même position)", () => {
     const g1 = abdeckungsGesten({ abdeckung: { zeilen: [] }, struktur: strukturDeTest(), repere: REPERE, dejaDeckt: new Set(), profilsConnus: PROFILS });
     const g2 = abdeckungsGesten({ abdeckung: { zeilen: [] }, struktur: strukturDeTest(), repere: REPERE, dejaDeckt: new Set(), profilsConnus: PROFILS });

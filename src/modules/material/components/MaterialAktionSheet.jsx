@@ -251,9 +251,17 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
               {/* S38 (11.09.2026) — SOURCE UNIQUE : `einheitSperre` est déjà la
                   phrase affichée au-dessus ; chaque bouton reprend CELLE qui
                   le concerne, et la liste vide a la sienne. */}
+              {/* LOT 523 (08.10.2026, audit LAUF 3, classe C) : sans plan du
+                  jour, la Baustelle n'est plus presélectionnée. Elle prenait la
+                  PREMIERE de la liste, que personne n'avait choisie, et une
+                  Ausgabe pouvait partir sur un chantier que personne n'avait
+                  désigné. Le champ demande son choix (« Baustelle wählen ») et
+                  la serrure dit « Fehlt: Baustelle » tant qu'il est vide. Avec
+                  une vorgabe du plan, le préremplissage reste : il vient d'une
+                  décision. */}
               <button className="btn-prim" disabled={!!einheitAusgabeFehler}
                 title={einheitAusgabeFehler ? tt(einheitAusgabeFehler) : ""}
-                onClick={() => { setModus("ausgabe"); setBaustelle(vorgabe?.baustelle || baustellen[0] || ""); setMenge(einheitNr ? "1" : (vorgabe?.menge ? String(vorgabe.menge) : "")); }}>➡ {tt("Materialausgabe starten")}</button>
+                onClick={() => { setModus("ausgabe"); setBaustelle(vorgabe?.baustelle || ""); setMenge(einheitNr ? "1" : (vorgabe?.menge ? String(vorgabe.menge) : "")); }}>➡ {tt("Materialausgabe starten")}</button>
               <button className="btn-ghost" disabled={!draussenListe.length || !!einheitRueckgabeFehler}
                 title={einheitRueckgabeFehler ? tt(einheitRueckgabeFehler)
                   : (!draussenListe.length ? tt("Von diesem Artikel ist nichts draußen") : "")}
@@ -280,13 +288,19 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
                 </JosanWahl></label>
               <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Wer nimmt es mit? (für die Rückverfolgung)")} *
                 {geplanteAuf ? (
-                  <select className="inp" value={empfaenger} onChange={(e) => setEmpfaenger(e.target.value)}>
+                  /* LOT 524 (clause 459, reste du lot 523) : la derniere liste
+                     native de ce fichier. JosanWahl ne lit pas d'optgroup ; les
+                     deux groupes deviennent deux lignes d'en-tete gesperrt, que
+                     ni le clic ni le clavier ne choisissent, et dont la valeur
+                     ne peut etre celle d'aucun nom. Meme valeur, meme
+                     gestionnaire, meme classe. */
+                  <JosanWahl className="inp" value={empfaenger} onChange={(e) => setEmpfaenger(e.target.value)}>
                     <option value="">{tt("Empfänger wählen")}…</option>
-                    {geplant.length > 0 && <optgroup label={tt("Auf dieser Baustelle eingeplant")}>
-                      {geplant.map((n) => <option key={"g" + n} value={n}>{n}</option>)}</optgroup>}
-                    {andere.length > 0 && <optgroup label={tt("Andere (Grund Pflicht)")}>
-                      {andere.map((n) => <option key={"a" + n} value={n}>{n}</option>)}</optgroup>}
-                  </select>
+                    {geplant.length > 0 && <option value="__gruppe_geplant" disabled>{tt("Auf dieser Baustelle eingeplant")}</option>}
+                    {geplant.map((n) => <option key={"g" + n} value={n}>{n}</option>)}
+                    {andere.length > 0 && <option value="__gruppe_andere" disabled>{tt("Andere (Grund Pflicht)")}</option>}
+                    {andere.map((n) => <option key={"a" + n} value={n}>{n}</option>)}
+                  </JosanWahl>
                 ) : (<>
                   <input className="inp" list="mat-empfaenger" value={empfaenger} placeholder={tt("Mitarbeiter")}
                     onChange={(e) => setEmpfaenger(e.target.value)} />

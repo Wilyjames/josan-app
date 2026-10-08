@@ -14,7 +14,7 @@ import { euro } from "../../../lib/format.js";
 import { monthKey, heuteIso as heute } from "../../../lib/dates.js";
 import { unterkunftVertragRepository, unterkunftZahlungRepository,
   unterkunftRegelnRepository } from "../repository.js";
-import { zahlungStatus, zahlungDifferenz, zahlungVorgabe, kuendigungsDeadline,
+import { zahlungStatus, zahlungDifferenz, zahlungVorgabe, zahlungBetragFehler, kuendigungsDeadline,
   vertragBezeichnung, VERTRAG_ZYKLEN } from "../logic.js";
 // n°124 : la boîte de la maison remplace la fenêtre système —
 // invisible en WebView native, et validée d'un geste distrait.
@@ -69,6 +69,11 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
     try {
       const plan = await unterkunftZahlungRepository.planErzeugen(v.id, monthKey(new Date()), akteur);
       toast && toast(tt("Zahlungsplan erzeugt ✓") + ` (${plan.length} ${tt("Monate")})`);
+      // LOT 524 : un mois clos est saute, pas tu. L'ecran nomme les mois
+      // sans echeance et pourquoi.
+      const ueber = (plan && plan.uebersprungen) || [];
+      if (ueber.length && toast)
+        toast(`${tt("Monat geschlossen, keine Fälligkeit angelegt")}: ${ueber.map((u) => u.monat).join(", ")}`, "err");
     } catch (e) { toast && toast(e.message, "err"); }
   };
   const erfassen = async (z) => {
@@ -78,12 +83,29 @@ export default function UnterkunftVertraege({ unterkuenfte = [], vertraege = [],
     // loyer ENTIER, que `erfassen` AJOUTE : mille euros encaissés deux fois,
     // proposés par l'écran lui-même. `zahlungVorgabe` est la seule autorité
     // du RESTE — 0 quand il n'y a plus rien à payer.
-    const a = await frage({ titel: tt("Gezahlter Betrag €?"), text: z.monat || "",
-      eingabe: { label: tt("Betrag €"), pflicht: true,
-        vorgabe: String(zahlungVorgabe(z)) }, okLabel: tt("Erfassen") });
-    if (!a || !a.ok) return;
-    const betrag = String(a.text).replace(",", ".");
-    if (!(+betrag > 0)) return;
+    // LOT 524 (09.10.2026, audit LAUF 3, classe C) : UN REFUS DIT SON MOTIF.
+    // Un montant nul, negatif ou illisible faisait `return` en silence : la
+    // boite se fermait et rien ne disait pourquoi rien n'etait encaisse.
+    // Desormais la boite revient avec la saisie et le motif, et rien n'est
+    // ecrit tant que le montant n'est pas positif.
+    // La premiere boite propose le reste (zahlungVorgabe) ; apres un refus,
+    // elle rend la saisie refusee, pour que la personne la corrige.
+    let letzte = null;
+    let fehler = null;
+    let betrag;
+    for (;;) {
+      const a = await frage({ titel: tt("Gezahlter Betrag €?"), text: z.monat || "",
+        details: fehler,
+        eingabe: { label: tt("Betrag €"), pflicht: true,
+          ...(letzte != null ? { vorgabe: letzte } : { vorgabe: String(zahlungVorgabe(z)) }) },
+        okLabel: tt("Erfassen") });
+      if (!a || !a.ok) return;
+      const grund = zahlungBetragFehler(a.text);
+      if (!grund) { betrag = String(a.text).trim().replace(",", "."); break; }
+      fehler = tt(grund);
+      letzte = String(a.text);
+      toast && toast(fehler, "err");
+    }
     try {
       await unterkunftZahlungRepository.erfassen(z.id, { betrag: +betrag }, akteur);
       toast && toast(tt("Zahlung erfasst ✓"));

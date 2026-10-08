@@ -1424,6 +1424,17 @@ export const zahlungDifferenz = (z) => R2((+(z && z.betragSoll) || 0) - (+(z && 
  *  Une seule autorité pour ce chiffre, et elle est ici. */
 export const zahlungVorgabe = (z) => Math.max(0, zahlungDifferenz(z));
 
+/** LOT 524 (09.10.2026, audit LAUF 3, classe C) : le motif du refus d'un
+ *  montant encaisse. Rend "" quand le montant est positif, sinon la phrase
+ *  (cle de traduction) que l'ecran montre. La virgule vaut le point. */
+export const ZAHLUNG_BETRAG_NICHT_POSITIV =
+  "Der Betrag muss größer als 0 sein, nichts wurde gespeichert.";
+export const zahlungBetragFehler = (text) => {
+  const roh = String(text == null ? "" : text).trim().replace(",", ".");
+  const n = roh === "" ? NaN : Number(roh);
+  return Number.isFinite(n) && n > 0 ? "" : ZAHLUNG_BETRAG_NICHT_POSITIV;
+};
+
 /** La date limite pour résilier : Vertragsende − Kündigungsfrist. */
 export function kuendigungsDeadline(v) {
   const ende = tag(v && v.bis);

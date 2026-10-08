@@ -129,7 +129,7 @@
   {
    "anker": "fg-startpunkt",
    "gesten": [
-    "2026-11-26|fahrgemeinschaft|T9 3"
+    "2026-11-27|fahrgemeinschaft|T9 3"
    ]
   },
   {
@@ -141,7 +141,7 @@
   {
    "anker": "fuhrpark-kosten",
    "gesten": [
-    "2026-11-26|fuhrpark|T10 2"
+    "2026-11-30|fuhrpark|T10 2"
    ]
   },
   {
@@ -354,7 +354,7 @@
   {
    "anker": "ma-tab.zeit",
    "gesten": [
-    "2026-11-28|mitarbeiter"
+    "2026-11-27|mitarbeiter"
    ]
   },
   {
@@ -372,7 +372,7 @@
   {
    "anker": "master-gate-sweep",
    "gesten": [
-    "2026-11-26|master|T14 2"
+    "2026-11-29|master|T14 2"
    ]
   },
   {
@@ -408,7 +408,7 @@
   {
    "anker": "menue",
    "gesten": [
-    "2026-11-26|mitarbeiter|T13 5"
+    "2026-11-29|mitarbeiter|T13 5"
    ]
   },
   {
@@ -450,7 +450,7 @@
   {
    "anker": "monatsabschluss.oktober",
    "gesten": [
-    "2026-11-26|lohn|T8 1"
+    "2026-11-27|lohn|T8 1"
    ]
   },
   {
@@ -468,121 +468,121 @@
   {
    "anker": "nav-lupe",
    "gesten": [
-    "2026-11-26|einsatzleiter|T13 4"
+    "2026-11-29|einsatzleiter|T13 4"
    ]
   },
   {
    "anker": "navg.bestaetigungen",
    "gesten": [
-    "2026-11-27|master"
+    "2026-11-29|master"
    ]
   },
   {
    "anker": "navg.datencenter",
    "gesten": [
-    "2026-11-29|master"
+    "2026-11-28|master"
    ]
   },
   {
    "anker": "navg.defizit",
    "gesten": [
-    "2026-11-29|master"
+    "2026-11-28|master"
    ]
   },
   {
    "anker": "navg.finanzen",
    "gesten": [
-    "2026-11-29|master"
+    "2026-11-28|master"
    ]
   },
   {
    "anker": "navg.kosten",
    "gesten": [
-    "2026-11-26|master"
+    "2026-11-30|master"
    ]
   },
   {
    "anker": "navg.loehne",
    "gesten": [
-    "2026-11-27|master"
+    "2026-11-29|master"
    ]
   },
   {
    "anker": "navg.lohn",
    "gesten": [
-    "2026-11-27|master"
+    "2026-11-29|master"
    ]
   },
   {
    "anker": "navg.lohnauto",
    "gesten": [
-    "2026-11-27|master"
+    "2026-11-29|master"
    ]
   },
   {
    "anker": "navg.material",
    "gesten": [
-    "2026-11-27|master"
+    "2026-11-29|master"
    ]
   },
   {
    "anker": "navg.monat",
    "gesten": [
-    "2026-11-29|master"
+    "2026-11-28|master"
    ]
   },
   {
    "anker": "navg.plan",
    "gesten": [
-    "2026-11-29|master"
+    "2026-11-28|master"
    ]
   },
   {
    "anker": "navg.projekte",
    "gesten": [
-    "2026-11-27|master"
+    "2026-11-29|master"
    ]
   },
   {
    "anker": "navg.quartal",
    "gesten": [
-    "2026-11-29|master"
+    "2026-11-28|master"
    ]
   },
   {
    "anker": "navg.rentab",
    "gesten": [
-    "2026-11-29|master"
+    "2026-11-28|master"
    ]
   },
   {
    "anker": "navg.stamm",
    "gesten": [
-    "2026-11-27|master"
+    "2026-11-29|master"
    ]
   },
   {
    "anker": "navg.ueberwachung",
    "gesten": [
-    "2026-11-29|master"
+    "2026-11-28|master"
    ]
   },
   {
    "anker": "navg.unbest",
    "gesten": [
-    "2026-11-27|master"
+    "2026-11-29|master"
    ]
   },
   {
    "anker": "navigation",
    "gesten": [
-    "2026-11-26|einsatzleiter|T13 2"
+    "2026-11-28|einsatzleiter|T13 1"
    ]
   },
   {
    "anker": "navigation.link",
    "gesten": [
-    "2026-11-26|einsatzleiter|T13 3"
+    "2026-11-28|einsatzleiter|T13 2"
    ]
   },
   {
@@ -684,7 +684,7 @@
   {
    "anker": "statistik-zuordnung",
    "gesten": [
-    "2026-11-26|statistiker|T10 3"
+    "2026-11-30|statistiker|T10 3"
    ]
   },
   {
@@ -732,7 +732,7 @@
   {
    "anker": "tutorial",
    "gesten": [
-    "2026-11-26|master|T13 1"
+    "2026-11-29|master|T13 3"
    ]
   },
   {
@@ -750,7 +750,7 @@
   {
    "anker": "unterkunft-uebersicht",
    "gesten": [
-    "2026-11-26|unterkunft|T9 1"
+    "2026-11-27|unterkunft|T9 1"
    ]
   },
   {
@@ -768,7 +768,7 @@
   {
    "anker": "unterkunft.entfernung",
    "gesten": [
-    "2026-11-26|unterkunft|T9 2"
+    "2026-11-27|unterkunft|T9 2"
    ]
   },
   {
@@ -792,7 +792,7 @@
   {
    "anker": "verwaltung-dokumente",
    "gesten": [
-    "2026-11-26|verwaltung|T6 1"
+    "2026-11-27|verwaltung|T6 1"
    ]
   },
   {
@@ -804,7 +804,7 @@
   {
    "anker": "verwaltung-pruefungsschein",
    "gesten": [
-    "2026-11-26|verwaltung|T6 2"
+    "2026-11-27|verwaltung|T6 2"
    ]
   },
   {
