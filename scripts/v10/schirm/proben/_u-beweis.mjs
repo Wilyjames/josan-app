@@ -55,6 +55,11 @@ export function rezeptErgebnis(o, v) {
     throw new Error(`recette ${rezept} : un PASS sans lecture n'est pas un PASS`);
   if (statut !== "PASS" && !String(v.grund || "").trim())
     throw new Error(`recette ${rezept} : un ${statut} dit sa raison`);
+  // Lot H4 (517) : un rejeu LOCAL peut viser quelques recettes d'un écran (JOSAN_U_NUR="r8,r21") ; les
+  // autres verdicts de la sonde ne sont alors PAS écrits, pour qu'un rejeu sur un autre chantier n'écrase
+  // pas un PASS lu ailleurs. Variable posée à la main, jamais par le couloir du staging.
+  const nur = String(process.env.JOSAN_U_NUR || "").split(",").map((x) => x.trim()).filter(Boolean);
+  if (nur.length && !nur.includes(rezept)) return { id: `U|${schirm}|${rezept}`, statut, uebersprungen: "JOSAN_U_NUR" };
   const jetzt = new Date();
   const zeile = {
     id: `U|${schirm}|${rezept}`,

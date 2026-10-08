@@ -1686,14 +1686,19 @@ export function seedeDemoSonstigeAntraege(mitarbeiter = [], week = null) {
 
   // Check-ins de démo (documentation) — la Pünktlichkeit est déjà reflétée
   // dans les événements de note seedés par seedeDemoNotation.
+  // 08.10.2026 · Lot H4 (473, 517) : le champ `baustelle` d'un check-in porte un NOM de chantier
+  // (checkinBuchen). Le semis y écrivait le code de fonction (« 100 SI », « 300 SAS ») ; le
+  // ramassage des chantiers orphelins les lisait comme deux chantiers sans plan, et le nettoyage
+  // ne pouvait jamais les faire taire. Les noms viennent maintenant du plan de la semaine.
+  const titel = (week && Array.isArray(week.blocks) ? week.blocks : [])
+    .map((b) => clean((b && b.titles && b.titles.find((t) => clean(t))) || "")).filter(Boolean);
   const checkins = [
     { id: "ci-1", zuweisungRef: "demo-z1", mitarbeiterId: id(0) || "dorian-hellmann",
-      am: j, startIso: j, baustelle: "100 SI", minuten: -4, stufe: "puenktlich" },
+      am: j, startIso: j, baustelle: titel[0] || null, minuten: -4, stufe: "puenktlich" },
     { id: "ci-2", zuweisungRef: "demo-z2", mitarbeiterId: timon,
-      am: j, startIso: j, baustelle: "300 SAS", minuten: 18, stufe: "spaet" },
+      am: j, startIso: j, baustelle: titel[1] || titel[0] || null, minuten: 18, stufe: "spaet" },
   ];
 
   sSet(SONSTIGE_KEY, { antraege, checkins });
-  void week;
   try { queryClient.invalidateQueries({ queryKey: ["sonstige_antraege"] }); } catch { /* hors React */ }
 }

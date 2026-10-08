@@ -194,7 +194,9 @@ describe("S02 ③ — `naviZu` ne balaie plus tout le menu", () => {
   });
 
   it("les trois repères que le banc S37 épingle sur cet outil sont intacts", () => {
-    expect(NAVI).toContain(".filter((x) => nu(x.innerText) === nu(e))");
+    // 08.10.2026, chaine 15 : la branche de la parenthese devenue infobulle
+    // (LAUF 3, fde022a2e) suit l egalite stricte ; celle ci reste la premiere.
+    expect(NAVI).toMatch(/\.filter\(\(x\) => nu\(x\.innerText\) === nu\(e\)(\)|\s*\|\|)/);
     expect(NAVI).toContain('document.querySelector(".side-grp-items button.on")');
     // 14.09.2026 — CE BANC EPINGLAIT UNE LIGNE, PAS UNE PROPRIETE.
     // Il exigeait le texte exact `return { ok: sansBadge(aktiv) === ... };`.

@@ -1,6 +1,13 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 08.10.2026 - chaine 15 : la reparation des cloches sans destinataire (520), traduite
+    "zurückgezogen": "retirées",
+    "Nichts zurückgezogen — nichts wurde geschrieben.": "Rien retiré : rien n'a été écrit.",
+    "Diese Benachrichtigungen zurückziehen — sie erreichen niemanden": "Retirer ces notifications : elles n'atteignent personne",
+    "Diese Benachrichtigungen erreichen niemanden. Zurückziehen?": "Ces notifications n'atteignent personne. Les retirer ?",
+    "läuft …": "en cours …",
+    "Jetzt reparieren": "Réparer maintenant",
     // 08.10.2026 - Wortlaut 516 : le Leistungsnachweis nait du plan sur les vraies donnees, ce qui manque s ecrit dedans
     "Leistungsnachweis abgeleitet": "Justificatif de prestation dérivé",
     "Dokument öffnen": "Ouvrir le document",
@@ -13498,6 +13505,13 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 08.10.2026 - chaine 15 : la reparation des cloches sans destinataire (520), traduite
+    "zurückgezogen": "withdrawn",
+    "Nichts zurückgezogen — nichts wurde geschrieben.": "Nothing withdrawn: nothing was written.",
+    "Diese Benachrichtigungen zurückziehen — sie erreichen niemanden": "Withdraw these notifications: they reach no one",
+    "Diese Benachrichtigungen erreichen niemanden. Zurückziehen?": "These notifications reach no one. Withdraw them?",
+    "läuft …": "running …",
+    "Jetzt reparieren": "Repair now",
     // 08.10.2026 - Wortlaut 516 : le Leistungsnachweis nait du plan sur les vraies donnees, ce qui manque s ecrit dedans
     "Leistungsnachweis abgeleitet": "Performance record derived",
     "Dokument öffnen": "Open document",
@@ -26974,6 +26988,13 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 08.10.2026 - chaine 15 : la reparation des cloches sans destinataire (520), traduite
+    "zurückgezogen": "geri çekildi",
+    "Nichts zurückgezogen — nichts wurde geschrieben.": "Hiçbir şey geri çekilmedi: hiçbir şey yazılmadı.",
+    "Diese Benachrichtigungen zurückziehen — sie erreichen niemanden": "Bu bildirimleri geri çek: kimseye ulaşmıyorlar",
+    "Diese Benachrichtigungen erreichen niemanden. Zurückziehen?": "Bu bildirimler kimseye ulaşmıyor. Geri çekilsin mi?",
+    "läuft …": "çalışıyor …",
+    "Jetzt reparieren": "Şimdi onar",
     // 08.10.2026 - Wortlaut 516 : le Leistungsnachweis nait du plan sur les vraies donnees, ce qui manque s ecrit dedans
     "Leistungsnachweis abgeleitet": "Hizmet belgesi türetildi",
     "Dokument öffnen": "Belgeyi aç",
@@ -40450,6 +40471,13 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 08.10.2026 - chaine 15 : la reparation des cloches sans destinataire (520), traduite
+    "zurückgezogen": "wycofano",
+    "Nichts zurückgezogen — nichts wurde geschrieben.": "Nic nie wycofano: nic nie zostało zapisane.",
+    "Diese Benachrichtigungen zurückziehen — sie erreichen niemanden": "Wycofaj te powiadomienia: nie docierają do nikogo",
+    "Diese Benachrichtigungen erreichen niemanden. Zurückziehen?": "Te powiadomienia nie docierają do nikogo. Wycofać?",
+    "läuft …": "w toku …",
+    "Jetzt reparieren": "Napraw teraz",
     // 08.10.2026 - Wortlaut 516 : le Leistungsnachweis nait du plan sur les vraies donnees, ce qui manque s ecrit dedans
     "Leistungsnachweis abgeleitet": "Dowód wykonania wyprowadzony",
     "Dokument öffnen": "Otwórz dokument",
@@ -53932,6 +53960,13 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 08.10.2026 - chaine 15 : la reparation des cloches sans destinataire (520), traduite
+    "zurückgezogen": "retrase",
+    "Nichts zurückgezogen — nichts wurde geschrieben.": "Nimic retras: nu s-a scris nimic.",
+    "Diese Benachrichtigungen zurückziehen — sie erreichen niemanden": "Retrage aceste notificări: nu ajung la nimeni",
+    "Diese Benachrichtigungen erreichen niemanden. Zurückziehen?": "Aceste notificări nu ajung la nimeni. Le retragi?",
+    "läuft …": "în curs …",
+    "Jetzt reparieren": "Repară acum",
     // 08.10.2026 - Wortlaut 516 : le Leistungsnachweis nait du plan sur les vraies donnees, ce qui manque s ecrit dedans
     "Leistungsnachweis abgeleitet": "Dovadă de prestație derivată",
     "Dokument öffnen": "Deschide documentul",

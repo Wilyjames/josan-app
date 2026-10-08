@@ -2235,6 +2235,11 @@ const kv = {
         + ` — ${offen[0].empfaenger || mitarbeiterId} wurde entfernt. Nichts wurde automatisch`
         + " zurückgebucht: bitte Rückgabe, Fehlschlag oder Verlust entscheiden.",
       ziel: { view: "matverfolgung" } });
+    // 08.10.2026 · Lot H4 (473, 517), recette material-mitarbeiter-entfernt : la marque était
+    // écrite au magasin, mais l'écran « Material-Verfolgung » déjà ouvert une fois gardait sa
+    // copie en cache (clé ["material"]) : après le retrait du porteur, « 🚪 Empfänger entfernt »
+    // ne paraissait pas. Chaque autre écriture de ce module invalide la clé ; la cascade aussi.
+    try { queryClient.invalidateQueries({ queryKey: ["material"] }); } catch { /* hors React */ }
     return { positionen: offen.length, artikel: new Set(offen.map((b) => b.artikelId)).size };
   },
 };

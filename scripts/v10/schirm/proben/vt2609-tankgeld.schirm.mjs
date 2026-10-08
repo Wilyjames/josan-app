@@ -38,11 +38,25 @@ export const probe = {
     o.ok(segAtteint, "le segment « 🧭 Entscheidung » est atteint");
     if (!segAtteint) return;
     await o.attendre(1200);
-    const ouvert = await page.evaluate(() => {
-      const b = [...document.querySelectorAll("button")].find((x) => /Parameter bearbeiten/i.test((x.innerText || "")));
-      if (b) { b.click(); return true; }
-      return false;
+    // 08.10.2026 — par les ancres de l'écran (UnterkunftEntscheidung.jsx), pas par
+    // le libellé, et en DEUX temps : la section « Parameter » se déplie d'abord
+    // (aria-expanded), et seulement après le rendu naît « Parameter bearbeiten ».
+    // La première lecture sur CbCej41A ne trouvait pas le bouton : il n'existe
+    // pas tant que la section est repliée.
+    await page.evaluate(() => {
+      const auf = document.querySelector('[data-anker="unterkunft-entscheidung.parameter"] button.uke-param-auf');
+      if (auf && auf.getAttribute("aria-expanded") !== "true") auf.click();
     });
+    let ouvert = false;
+    for (let t = 0; t < 12 && !ouvert; t++) {
+      await o.attendre(400);
+      ouvert = await page.evaluate(() => {
+        const b = document.querySelector('[data-anker="unterkunft-entscheidung.parameter.bearbeiten"]');
+        if (!b) return false;
+        if (b.getAttribute("aria-expanded") !== "true") b.click();
+        return true;
+      });
+    }
     o.ok(ouvert, "« Parameter bearbeiten » ouvre l'éditeur des seuils");
     if (!ouvert) return;
     await o.attendre(900);

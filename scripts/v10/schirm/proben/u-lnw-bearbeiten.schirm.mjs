@@ -258,6 +258,27 @@ async function r1(page, o, ctx) {
   const d1 = await lies(page);
   Object.assign(lu, { saisies: [s1, s2, s3].map((x) => ({ ok: x.ok, champ: x.label, grund: x.grund })),
     compteur_apres_trois: d1.zaehler, enregistrer: d1.speichern, valeurs_tenues: [d1.felder[feld] && d1.felder[feld].wert === MARQUE, d1.zellen[zellen[0].i] && d1.zellen[zellen[0].i].wert === MARQUE, d1.zellen[zellen[1].i] && d1.zellen[zellen[1].i].wert === MARQUE] });
+  // Lot H4 (517), MONDE JETABLE : la correction s'enregistre et se relit (toast, Verlauf, pastille « von Hand »,
+  // aperçu). Le monde de démo renaît au chargement : rien ne survit à la sonde.
+  if (process.env.JOSAN_U310_JETABLE === "1" && w.ok && [s1, s2, s3].every((x) => x.ok)) {
+    const vorL = await page.evaluate(async () => { const st = await import("/src/lib/storage.js"); return ((await st.sGet("state:eventlog", [])) || []).filter((e) => e && e.aktion === "ausgangsdokument_korrigiert").length; });
+    const sk = await klick(page, '[data-anker="lnw-bearbeiten.speichern"]');
+    const t = await warte(page, () => { const x = [...document.querySelectorAll('[data-testid="toast"]')].map((e) => (e.textContent || "").trim()).find((y) => /Von Hand korrigiert/.test(y)); return { ok: !!x, text: x || null }; }, null, 10000);
+    await schlaf(1200);
+    const nachL = await page.evaluate(async () => { const st = await import("/src/lib/storage.js"); return ((await st.sGet("state:eventlog", [])) || []).filter((e) => e && e.aktion === "ausgangsdokument_korrigiert").map((e) => ({ details: e.details || null })); });
+    const vorschau = await page.evaluate((m) => { const v = document.querySelector('[data-anker="dokument.vorschau"]'); return v ? ((v.textContent || "").split(m).length - 1) : null; }, MARQUE);
+    const z2 = await page.evaluate(() => { const c = document.querySelector('[data-anker="lnw-bearbeiten"] .lnwb-kopf .wchip'); return c ? (c.textContent || "").trim() : null; });
+    // On rouvre le correcteur : chaque case corrigée porte « von Hand ».
+    const offen = await page.evaluate(() => !!document.querySelector('[data-anker="lnw-bearbeiten"]'));
+    if (!offen) { await klick(page, '[data-anker="dokument.bearbeiten"]'); await schlaf(1500); }
+    const hand = await page.evaluate((m) => [...document.querySelectorAll('[data-anker="lnw-bearbeiten"] .wchip')].filter((c) => /von Hand/.test(c.textContent || "")).length, MARQUE);
+    Object.assign(lu, { enregistrement: { klick: sk.ok || sk.grund, toast: t.text, compteur_apres: z2, verlauf_neu: nachL.slice(vorL), vorschau_marques: vorschau, pastilles_von_hand: hand } });
+    if (!t.ok) return { statut: "FAIL", lu, grund: "« lnw-bearbeiten.speichern » n a pas rendu « Von Hand korrigiert »" };
+    if (nachL.length <= vorL) return { statut: "FAIL", lu, grund: "le Verlauf ne gagne pas « Leistungsnachweis von Hand korrigiert »" };
+    if (hand < 3) return { statut: "FAIL", lu, grund: `après l enregistrement, ${hand} case(s) portent « von Hand » pour trois corrigées` };
+    if (!vorschau || vorschau < 1) return { statut: "FAIL", lu, grund: "l aperçu dokument.vorschau ne montre pas les nouvelles valeurs" };
+    return { statut: "PASS", lu };
+  }
   // ON JETTE : rien n a ete enregistre, et rien ne doit survivre a la sonde.
   const vk = await klick(page, '[data-anker="lnw-bearbeiten.verwerfen"]');
   const w0 = await warte(page, () => {

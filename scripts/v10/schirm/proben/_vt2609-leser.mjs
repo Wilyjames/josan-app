@@ -85,16 +85,36 @@ export const wirtschaftLesen = (page) => page.evaluate(() => {
 /** Pose la Baustelle sur la Wahl de Wirtschaft (`wirtschaft.baustelle-wahl`).
  *  Rend `false` quand l'écran ne l'offre pas — un choix qui n'existe pas ne
  *  se devine pas. */
-export const wirtschaftBaustelleWaehlen = (page, name) => page.evaluate((nom) => {
-  const sel = document.querySelector('[data-anker="wirtschaft.baustelle-wahl"]');
-  if (!sel) return false;
-  const op = [...sel.options].find((x) => x.value === nom || x.textContent.includes(nom));
-  if (!op) return false;
-  const set = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
-  set.call(sel, op.value);
-  sel.dispatchEvent(new Event("change", { bubbles: true }));
-  return true;
-}, name);
+// 08.10.2026 — LA LISTE NATIVE N'EXISTE PLUS (clause 459) : la Baustelle-Wahl
+// est la feuille de la maison (JosanWahl.jsx). On ouvre son bouton, on attend
+// la feuille `<ancre>.blatt` posée par portail, et on clique l'option
+// `role="option"` qui porte le nom. Prouvé à l'écran sur CbCej41A (première
+// lecture du LAUF 3) : la version <select>, factorisée ici avant cette preuve,
+// ne trouvait aucun chantier, ni pour vt2609-wirtschaft ni pour
+// vt2609-gleich-ueberall.
+export async function wirtschaftBaustelleWaehlen(page, name) {
+  const ouverte = await page.evaluate(() => {
+    const w = document.querySelector('[data-anker="wirtschaft.baustelle-wahl"]');
+    const k = w && (w.matches("button") ? w : w.querySelector("button.jw-knopf, button"));
+    if (!k) return false;
+    k.click();
+    return true;
+  });
+  if (!ouverte) return false;
+  for (let t = 0; t < 10; t++) {
+    await new Promise((r) => setTimeout(r, 300));
+    const r = await page.evaluate((nom) => {
+      const blatt = document.querySelector('[data-anker="wirtschaft.baustelle-wahl.blatt"]');
+      if (!blatt) return null;
+      const op = [...blatt.querySelectorAll('[role="option"]')].find((x) => (x.innerText || "").includes(nom));
+      if (!op) return false;
+      op.click();
+      return true;
+    }, name);
+    if (r !== null) return r;
+  }
+  return false;
+}
 
 /** --- LOHN-MONAT (VERWALTUNG › Lohn (automatisch)), la ligne d'UN homme.
  *  Producteur : src/legacy/App.jsx — section « LOHN-MONAT — AUTOMATISCH »,

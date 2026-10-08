@@ -76,6 +76,10 @@ export const ASSISTENT_ANKER = Object.freeze([
   "assistent.befehl.zurueck-vorschau", // l'aperçu du retour
   "assistent.befehl.zurueck",          // le oui du retour
   "assistent.befehl.zurueck-bericht",  // le compte rendu du retour
+  // Wortlaut 455 lots C et F (08.10.2026) — vivaient dans AssistentFrage.jsx
+  // sans être déclarées ici ; relevées par le relecteur du LAUF 3 le 08.10.
+  "assistent.block",                   // un bloc de la réponse (titre et lignes)
+  "assistent.rueckfrage",              // la question en retour sous un geste
 ]);
 
 /** Le préfixe d'une ancre de geste, suivi de son identifiant. Écrit en

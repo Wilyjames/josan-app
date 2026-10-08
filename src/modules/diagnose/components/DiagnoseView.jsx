@@ -203,7 +203,10 @@ function AutoPruefung({ befunde, toast }) {
     if (!r || repariert) return;
     const ids = (b.betroffen || []).filter(Boolean);
     if (!ids.length) return;
-    if (!window.confirm(`${tt(r.frage)} (${ids.length})`)) return;
+    // Chaîne 15 : la boîte de la maison, pas la fenêtre système (n°124) ;
+    // invisible en WebView native, elle ne dirait pas ce qu'on perd.
+    if (!await frage({ titel: tt(r.frage), text: `${ids.length} ${tt("Einträge")}`,
+      details: tt(r.titel), gefahr: true, okLabel: tt("Zurückziehen") })) return;
     setRepariert(b.pruefung);
     try {
       const res = await r.lauf(ids);

@@ -396,11 +396,23 @@ try {
       const ta = await page.$(".ln-panel textarea");
       if (ta) { await ta.click({ clickCount: 3 }); await ta.type(note, { delay: 8 }); }
       await page.evaluate(() => [...document.querySelectorAll(".ln-panel button")].find((x) => x.textContent.trim() === "Zuordnen")?.click());
-      await warte(3000);
-      const t = (await toasts(page)).map((x) => x.text).find((x) => /Zeitraum/.test(x)) || null;
-      const karte = await page.evaluate((n) => { const c = [...document.querySelectorAll(".content .ln-card")].find((x) => x.textContent.includes(n)); return c ? { note: (c.querySelector(".ln-card-z") ? [...c.querySelectorAll(".ln-card-z")].map((z) => z.textContent.trim()).find((z) => z.includes(n)) : null), kaesten: (c.textContent.match(/(\d+) Kästen/) || [])[1] || null } : null; }, note);
-      const lu = { geste: k, toast: t ? t.replace(/\d+ Baustellen/, "<n> Baustellen") : null, carte: karte };
-      return karte && karte.note ? { statut: "PASS", lu } : { statut: "FAIL", lu, grund: "après « Zuordnen » par Leistungszeitraum, l écran ne relit pas la note du Tankbeleg" };
+      // Lot H4 : le toast de la porte, attendu dès le clic (il passe), pas celui du refus (« Bitte einen Zeitraum wählen » disait aussi « Zeitraum »).
+      const tz = await toastDa(page, "per Zeitraum", 20000);
+      const t = tz ? tz.text : null;
+      await warte(2000);
+      const n = t ? Number((t.match(/(\d+) Baustellen/) || [])[1] || 0) : 0;
+      // Lot H4 : un Tankbeleg attribué QUITTE « OHNE KASTEN » et se relit sous « PRO BAUSTELLENKASTEN », une ligne
+      // (.drow) par Kasten couvert, la note dans sa colonne .fns. L ancienne lecture cherchait .ln-card-z, qui n existe
+      // que sur la carte d un Tankbeleg encore sans Kasten : elle ne pouvait que rendre FAIL.
+      const karte = await page.evaluate((nt) => {
+        const zeilen = [...document.querySelectorAll(".content .ln-card .drow")].filter((r) => (r.querySelector(".fns")?.textContent || "").includes(nt));
+        return { kaesten_mit_note: zeilen.length, erste: zeilen[0] ? zeilen[0].closest(".ln-card").querySelector(".ln-card-t")?.textContent.trim() || null : null,
+          note: zeilen[0] ? zeilen[0].querySelector(".fns").textContent.trim() : null };
+      }, note);
+      const lu = { geste: k, toast: t ? t.replace(/\d+ Baustellen/, "<n> Baustellen") : null, baustellen_toast: n, carte: karte };
+      if (!t) return { statut: "FAIL", lu, grund: "« Zuordnen » par Leistungszeitraum n a pas rendu le toast de la porte (« Tankbeleg per Zeitraum → n Baustellen »)" };
+      return karte.note && karte.kaesten_mit_note === n ? { statut: "PASS", lu }
+        : { statut: "FAIL", lu, grund: `après « Zuordnen » par Leistungszeitraum (${n} Baustellen), ${karte.kaesten_mit_note} ligne(s) de « PRO BAUSTELLENKASTEN » relisent la note du Tankbeleg` };
     }, tally);
   }
   // ================= EINSATZLEITUNG : les Ist-Zeiten hors tolérance (Wortlaut 497 ③) =================

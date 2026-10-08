@@ -40,6 +40,10 @@
   { "anker": "mad-r2", "klausel": "500", "motif": "Exige un vrai compte Mitarbeiter en 100 SI sur la Schicht du document (la vue empruntée ne calcule pas le droit, MaDokument.jsx) : semé sur le staging seulement." },
   { "anker": "mad-r3", "klausel": "500", "motif": "Le renvoi au manager exige le vrai compte du receveur et un document signable, semés sur le staging seulement." },
   { "anker": "mad-r4", "klausel": "500", "motif": "Un document du jour sans modèle connu et un document disparu exigent les semis du staging ; la démo locale n en porte pas." },
-  { "anker": "sm-r4", "klausel": "500", "motif": "Une Schicht du jour en 150 SA avec un Leistungsnachweis déposé, et la même journée pour une personne en 100 SI : semées sur le staging seulement." }
+  { "anker": "sm-r4", "klausel": "500", "motif": "Une Schicht du jour en 150 SA avec un Leistungsnachweis déposé, et la même journée pour une personne en 100 SI : semées sur le staging seulement." },
+  { "anker": "mitarbeiter-push", "klausel": "500", "motif": "Lot H4 (517) : le geste exige une session Mitarbeiter connectée sur le staging, où la clé VAPID est servie ; aucun mot de passe n est entré sur un hôte non local, et la démo locale n a ni serveur push ni appareil abonné." },
+  { "anker": "mb-r2", "klausel": "500", "motif": "Lot H4 (517) : « une source non lue » n existe que lorsque les dossiers du personnel ou les décisions d hébergement viennent d un magasin distant qui n a pas encore répondu (staging) ; la démo locale lit tout en mémoire au même tour, et le mode hors ligne n y coupe rien (mesuré le 08.10 : toutes les sources déjà lues)." },
+  { "anker": "pfl-r3", "klausel": "500", "motif": "Lot H4 (517) : « aucune source n a répondu » exige un magasin distant muet au moment de l ouverture du dossier (staging) ; l hôte local passe le magasin déjà lu, et aucune source d Unterweisung n y est interrogée." },
+  { "anker": "lnp-r5", "klausel": "500", "motif": "Lot H4 (517) : la clôture grisée « sans que les Schichten du radar aient été lues » n existe que pendant la lecture distante des Schichten (staging) ; dans la démo locale la lecture est immédiate et le bouton s ouvre à juste titre (mesuré le 08.10 : actif, title « Die Woche dokumentarisch abschließen — das ist weder eine Freigabe zur Rechnung noch ein Monatsabschluss. »)." }
  ]
 }

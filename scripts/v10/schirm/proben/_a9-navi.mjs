@@ -221,7 +221,17 @@ async function naviZuEinmal(page, o, gruppe, eintrag, opts = {}) {
   //  DANS TOUS LES CAS on exclut `.mvs-grp` : le groupe « Mitarbeiter-Ansicht »
   //  emprunte la MEME classe `.side-grp-items`, et ses entrees sont des NOMS DE
   //  SALARIES — jamais une entree de navigation.
-  const clique = await evaluateGeduldig(page, (e, g, vue) => {
+  //  08.10.2026 — LA PARENTHÈSE EST DEVENUE UNE INFOBULLE. La règle ⑥ du menu
+  //  (src/lib/menue.js#ohneKlammer, clause 219 section 4A) rend « Lohn
+  //  (automatisch) » sous le libellé « Lohn » et met « automatisch » dans le
+  //  `title`. Les recettes qui nomment encore l'entrée avec sa parenthèse la
+  //  lisaient « absente du groupe » (première lecture des sondes du LAUF 3 sur
+  //  le paquet CbCej41A). On la reconnaît par les DEUX : le libellé sans la
+  //  parenthèse ET l'infobulle qui porte son contenu, jamais par le libellé
+  //  seul, pour ne pas confondre deux entrées.
+  const mk = String(eintrag || "").match(/^(.*?)\s*\(([^()]*)\)\s*$/);
+  const klammer = mk ? { basis: mk[1].trim(), inhalt: mk[2].trim() } : null;
+  const clique = await evaluateGeduldig(page, (e, g, vue, kl) => {
     // 17.09.2026 — LE BADGE EST COLLE AU LIBELLE, SANS ESPACE. Premier tour
     // des 469 : l ecran rendait « Ohne LN (Zeitraum)52 », « Rechnungen52 »,
     // et ce helper, par lequel TOUTES les recettes atteignent leurs ecrans,
@@ -250,7 +260,8 @@ async function naviZuEinmal(page, o, gruppe, eintrag, opts = {}) {
     const dansGruppe = grpEl ? [...grpEl.querySelectorAll(".side-grp-items button")] : [];
     const ueberall = [...document.querySelectorAll(".side-grp:not(.mvs-grp) .side-grp-items button")];
     const waehle = (liste) => liste
-      .filter((x) => nu(x.innerText) === nu(e))
+      .filter((x) => nu(x.innerText) === nu(e)
+        || (kl && nu(x.innerText) === nu(kl.basis) && String(x.getAttribute("title") || "").includes(kl.inhalt)))
       .sort((a, b2) => (b2.getClientRects().length - a.getClientRects().length))[0];
     const b = parVue[0] || waehle(dansGruppe) || waehle(ueberall);
     if (!b) return false;
@@ -258,7 +269,7 @@ async function naviZuEinmal(page, o, gruppe, eintrag, opts = {}) {
     b.scrollIntoView({ block: "center", behavior: "instant" });
     b.click();
     return { wo, imGruppe: dansGruppe.length, imMenu: ueberall.length };
-  }, eintrag, gruppe, opts.vue || null);
+  }, eintrag, gruppe, opts.vue || null, klammer);
   if (!clique) {
     return { ok: false, grund: `entree « ${eintrag} » absente du groupe « ${gruppe} »`, eintraege: await eintraege(page) };
   }
@@ -298,11 +309,16 @@ async function naviZuEinmal(page, o, gruppe, eintrag, opts = {}) {
     const b = document.querySelector(".side-grp-items button.on");
     return b ? (b.innerText || "").replace(/\s+/g, " ").trim() : null;
   });
+  const lireAktivTitel = () => page.evaluate(() => {
+    const b = document.querySelector(".side-grp-items button.on");
+    return b ? String(b.getAttribute("title") || "") : "";
+  });
   let aktiv = null, ok = false;
   const finAktiv = Date.now() + 20000;
   for (;;) {
     aktiv = await lireAktiv();
-    ok = sansBadge(aktiv) === sansBadge(eintrag);
+    ok = sansBadge(aktiv) === sansBadge(eintrag)
+      || (!!klammer && sansBadge(aktiv) === sansBadge(klammer.basis) && (await lireAktivTitel()).includes(klammer.inhalt));
     if (ok || Date.now() > finAktiv) break;
     await o.attendre(400);
   }
