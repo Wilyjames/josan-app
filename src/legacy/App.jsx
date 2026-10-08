@@ -6213,7 +6213,10 @@ function Cockpit({data,antraege,msgs,goto,qualis,drole,waState,fin,fuelwk,abschl
       {istOffen.map(([id,r])=>{const e=allEinsaetze(data).find(x=>x.id===id);
         return(<div key={id} className="drow"><span className="b w150">{e?e.name:id}</span>
           <span className="fns">{e?`${e.baustelle} · ${tt(DAYS_S[e.tag])}`:""}</span>
-          <span className="mono">{tt("Plan")} {e?fmtH(e.net):""} {tt("→ Ist")} {r.von}–{r.bis} ({fmtH(netMinutes(r.von,r.bis))})</span>
+          {/* Wortlaut 497 ③ (08.10.2026, décision tranchée) : l'Ist-Zeit mesurée se lit avec sa SOURCE, et
+              « nicht gemessen » quand elle manque — un inconnu ne se montre pas comme un fait. */}
+          <span className="mono">{tt("Plan")} {e?fmtH(e.net):tt("nicht gemessen")} {tt("→ Ist")} {r.von&&r.bis?`${r.von}–${r.bis} (${fmtH(netMinutes(r.von,r.bis))})`:tt("nicht gemessen")}</span>
+          <span className="fns" data-anker="cockpit.ist-quelle">{tt("Quelle")}: {r.wer||(r.quelle&&r.quelle.wer)||tt("nicht gemessen")}{r.ts?` · ${new Date(r.ts).toLocaleString()}`:""}</span>
           <span className="grow"/>
           {/* 04.09.2026, règle (1) + décision de la session (§F) — A1-16. Ces
               deux boutons décident d'un relevé d'heures qui ENTRE DANS LE LOHN.
