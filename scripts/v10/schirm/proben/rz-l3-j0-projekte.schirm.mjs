@@ -50,15 +50,62 @@ const PROJEKTE = [
   { baustelle: "VT2609-B07", nom: "Kaiserslautern", budget: "19000" },
 ];
 
-async function ficheLire(page, baustelle) {
-  return page.evaluate((b) => {
-    const cartes = [...document.querySelectorAll(".kf-item, [data-projekt]")];
-    const carte = cartes.find((c) => (c.innerText || "").includes(b));
-    if (!carte) return { da: false };
-    const t = (carte.innerText || "").replace(/\s+/g, " ").trim();
-    const zr = /📆\s*([^\s→]+)\s*→\s*([^\s]+)/.exec(t);
-    return { da: true, texteCarte: t, von: zr ? zr[1] : null, bis: zr ? zr[2] : null };
+// 08.10.2026, premier jeu du J0 à l'écran (ProjekteBereich.jsx) : la liste
+// rend des cartes `[data-anker="projekte.projekt"]` ; le détail n'a PAS de
+// bouton « Speichern », chaque champ du bloc SOLL s'écrit à son onBlur
+// (« Budget (€, vom Kunden) », « Zeitraum von », « bis »). Un champ se
+// cherche donc par le texte PROPRE de son label, jamais par une sous-chaîne
+// (« von » se trouve aussi dans « vom Kunden »).
+async function listeSicher(page) {
+  await page.evaluate(() => { const z = document.querySelector('[data-anker="projekte.zurueck"]'); if (z) z.click(); });
+  for (let i = 0; i < 10; i++) {
+    await warten(400);
+    const n = await page.evaluate(() => document.querySelectorAll('[data-anker="projekte.projekt"]').length);
+    if (n) return true;
+  }
+  return false;
+}
+async function ficheOuvrir(page, baustelle) {
+  const clic = await page.evaluate((b) => {
+    const c = [...document.querySelectorAll('[data-anker="projekte.projekt"]')].find((x) => { const t = x.querySelector(".kf-item-t"); return t && (t.innerText || "").includes(b); });
+    if (!c) return false;
+    c.scrollIntoView({ block: "center", behavior: "instant" }); c.click(); return true;
   }, baustelle);
+  if (!clic) return { ok: false, grund: `carte « ${baustelle} » introuvable dans la liste des Projekte` };
+  for (let i = 0; i < 10; i++) {
+    await warten(400);
+    const titre = await page.evaluate(() => { const t = document.querySelector('[data-anker="projekte.titel"]'); return t ? t.innerText : null; });
+    if (titre != null) return titre.includes(baustelle) ? { ok: true } : { ok: false, grund: `détail ouvert sur « ${titre} », pas sur « ${baustelle} » : rien n'est écrit` };
+  }
+  return { ok: false, grund: "le détail du Projekt ne s'ouvre pas" };
+}
+// Lit ou écrit les trois champs du bloc SOLL du détail ouvert.
+async function sollFelder(page, werte) {
+  return page.evaluate((werte) => {
+    const sec = document.querySelector('[data-anker="projekte.soll"]');
+    const bloc = sec && sec.closest(".sec");
+    if (!bloc) return { da: false };
+    const propre = (l) => [...l.childNodes].filter((n) => n.nodeType === 3).map((n) => n.textContent).join("").replace(/\s+/g, " ").trim();
+    const champ = (nom) => { const l = [...bloc.querySelectorAll("label")].find((x) => propre(x) === nom); return l ? l.querySelector("input") : null; };
+    const els = { budget: champ("Budget (€, vom Kunden)"), von: champ("Zeitraum von"), bis: champ("bis") };
+    const lu = () => ({ da: true, budget: els.budget && els.budget.value, von: els.von && els.von.value, bis: els.bis && els.bis.value, manque: Object.keys(els).filter((k) => !els[k]) });
+    if (!werte) return lu();
+    const setter = Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set;
+    for (const k of Object.keys(werte)) {
+      const el = els[k]; if (!el || el.disabled) continue;
+      el.focus(); setter.call(el, String(werte[k]));
+      el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true }));
+      el.blur();
+    }
+    const r = lu(); r.gesperrt = Object.keys(els).filter((k) => els[k] && els[k].disabled); return r;
+  }, werte || null);
+}
+async function bandeauLire(page) {
+  return page.evaluate(() => {
+    const t = (document.body.innerText || "").replace(/\s+/g, " ");
+    const zr = /📆\s*([0-9]{4}-[0-9]{2}-[0-9]{2})\s*→\s*([0-9]{4}-[0-9]{2}-[0-9]{2})/.exec(t);
+    return { von: zr ? zr[1] : null, bis: zr ? zr[2] : null };
+  });
 }
 
 export const probe = {
@@ -74,26 +121,34 @@ export const probe = {
     for (const p of PROJEKTE) {
       const g = { id: `l3-j0-projekte|projektmanager|${p.baustelle}`, tag: "2026-11-25", profil: "projektmanager", text: `Leistungszeitraum et Budget ${p.baustelle} (${p.nom})` };
       try {
-        const avant = await ficheLire(page, p.baustelle);
-        if (!avant.da) { gesteErgebnis(o, g, "BLOCKED", avant, `fiche « ${p.baustelle} » introuvable dans Projekte`); continue; }
-        if (avant.von === VON && avant.bis === BIS) {
-          gesteErgebnis(o, g, "PASS", avant, null, "schonZu");
-          continue;
+        if (!(await listeSicher(page))) { gesteErgebnis(o, g, "BLOCKED", null, "la liste des Projekte ne se rend pas"); continue; }
+        const ouvre = await ficheOuvrir(page, p.baustelle);
+        if (!ouvre.ok) { gesteErgebnis(o, g, ouvre.grund.startsWith("carte") ? "BLOCKED" : "FAIL", null, ouvre.grund); continue; }
+        const avant = await sollFelder(page);
+        if (!avant.da || avant.manque.length) { gesteErgebnis(o, g, "FAIL", avant, `bloc SOLL incomplet, champs absents : ${(avant.manque || []).join(", ") || "le bloc"}`); continue; }
+        const cible = { budget: p.budget, von: VON, bis: BIS };
+        if (avant.von === VON && avant.bis === BIS && String(avant.budget) === String(p.budget)) { gesteErgebnis(o, g, "PASS", avant, null, "schonZu"); continue; }
+        // Jamais écraser une valeur posée par quelqu'un d'autre : seul un champ vide ou nul s'écrit.
+        const autre = ["von", "bis"].filter((k) => avant[k] && avant[k] !== cible[k]).concat(avant.budget && avant.budget !== "0" && String(avant.budget) !== String(p.budget) ? ["budget"] : []);
+        if (autre.length) { gesteErgebnis(o, g, "BLOCKED", avant, `valeur déjà posée par quelqu'un d'autre (${autre.map((k) => `${k}=${avant[k]}`).join(", ")}) : rien n'est écrit`); continue; }
+        // UN CHAMP À LA FOIS, 1,5 s entre deux. Constat du 08.10 (BEFUNDE,
+        // ProjekteBereich.jsx sollSetzen) : « von » et « bis » s'écrivent
+        // chacun en `{ ...projekt.zeitraum, x }` sur le projet du dernier
+        // rendu ; deux blurs rapprochés, le second efface le premier.
+        let pose = {};
+        for (const k of ["budget", "von", "bis"]) {
+          pose = await sollFelder(page, { [k]: cible[k] });
+          if (pose.gesperrt && pose.gesperrt.length) break;
+          await warten(1500);
         }
-        const ouvre = await klick(page, p.baustelle, { nth: 0 });
-        if (!ouvre) { gesteErgebnis(o, g, "FAIL", avant, "la fiche ne s'ouvre pas au clic"); continue; }
-        await warten(400);
-        const poseVon = await feld(page, "von", VON);
-        const poseBis = await feld(page, "bis", BIS);
-        const poseBudget = await feld(page, "Budget", p.budget);
-        if (!poseVon || !poseBis || !poseBudget) { gesteErgebnis(o, g, "FAIL", avant, `champ introuvable — von:${poseVon} bis:${poseBis} budget:${poseBudget}`); continue; }
-        const sauve = await klick(page, "Speichern");
-        if (!sauve) { gesteErgebnis(o, g, "FAIL", avant, "bouton « Speichern » introuvable"); continue; }
-        await wartenAufText(page, "gespeichert", 8).catch(() => {});
-        await warten(600);
-        const apres = await ficheLire(page, p.baustelle);
-        const ok = apres.da && apres.von === VON && apres.bis === BIS;
-        gesteErgebnis(o, g, ok ? "PASS" : "FAIL", apres, ok ? null : `relecture après enregistrement : attendu ${VON} → ${BIS}, lu ${apres.von} → ${apres.bis}`);
+        if (pose.gesperrt && pose.gesperrt.length) { gesteErgebnis(o, g, "FAIL", pose, `champs verrouillés pour ce profil : ${pose.gesperrt.join(", ")}`); continue; }
+        // Relecture sur un détail rouvert : la liste, puis la fiche.
+        await listeSicher(page);
+        const re = await ficheOuvrir(page, p.baustelle);
+        const apres = re.ok ? await sollFelder(page) : { da: false };
+        const bandeau = re.ok ? await bandeauLire(page) : {};
+        const ok = apres.da && apres.von === VON && apres.bis === BIS && String(apres.budget) === String(p.budget) && bandeau.von === VON && bandeau.bis === BIS;
+        gesteErgebnis(o, g, ok ? "PASS" : "FAIL", { ...apres, bandeau }, ok ? null : `relecture : attendu ${VON} → ${BIS}, budget ${p.budget} ; lu ${apres.von} → ${apres.bis}, budget ${apres.budget}, bandeau ${bandeau.von} → ${bandeau.bis}`);
       } catch (e) {
         gesteErgebnis(o, g, "FAIL", null, String((e && e.message) || e).slice(0, 200));
       }

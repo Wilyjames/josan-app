@@ -55,12 +55,62 @@ const CIBLES = [
     cible: "2026-12-07",
     motif: "VT2609 LAUF 3 J0 · TÜV-Nachuntersuchung hors fenêtre (05.10) → 07.12.2026, comme le Drehbuch jour 14 l'attend",
   },
+  // RÉPARATION du 08.10.2026, 22 h 30. Le premier jeu cliquait le PREMIER
+  // « Bearbeiten » de la liste, pas celui de la carte : les deux dates sont
+  // allées sur AB-VT 2608 et BE-FP1 A. Leurs dates d'origine sont lues dans
+  // backup:lauf3-namen-formen:state:fuhrpark:2026-10-08T20-03-40-380Z.
+  {
+    id: "vt2609-fz-08",
+    kennzeichen: "AB-VT 2608",
+    nom: "réparation",
+    attendueAvant: "2026-12-03",
+    cible: "2027-06-30",
+    motif: "VT2609 LAUF 3 J0 · réparation : date du J0 posée par erreur, retour au 30.06.2027 de la sauvegarde",
+  },
+  {
+    id: "8e4a0901-513f-4454-b242-e0d4b8abd35a",
+    kennzeichen: "BE-FP1 A",
+    nom: "réparation",
+    attendueAvant: "2026-12-07",
+    cible: "2027-09-30",
+    motif: "VT2609 LAUF 3 J0 · réparation : date du J0 posée par erreur, retour au 30.09.2027 de la sauvegarde",
+  },
 ];
+
+// Ouvre le formulaire de LA carte qui porte le Kennzeichen, jamais une autre,
+// puis relit le champ Kennzeichen du formulaire ouvert.
+async function carteOuvrir(page, kennzeichen) {
+  const clic = await page.evaluate((kz) => {
+    const carte = [...document.querySelectorAll(".kf-item")].find((c) => {
+      const t = c.querySelector(".kf-item-t");
+      return t && (t.innerText || "").replace(/\s+/g, " ").includes(kz);
+    });
+    if (!carte) return false;
+    const b = carte.querySelector('[data-anker="fp.fahrzeug-bearbeiten"]');
+    if (!b) return false;
+    b.scrollIntoView({ block: "center", behavior: "instant" });
+    b.click();
+    return true;
+  }, kennzeichen);
+  if (!clic) return { ok: false, grund: "bouton « Bearbeiten » introuvable dans la carte" };
+  // Le libellé est mis en capitales par la feuille (innerText rend
+  // « KENNZEICHEN ») : on lit le premier champ du formulaire du véhicule.
+  let lu = null;
+  for (let i = 0; i < 6 && !lu; i++) {
+    await warten(500);
+    lu = await page.evaluate(() => {
+      const el = document.querySelector(".fp-form label.lbl input.inp");
+      return el ? el.value : null;
+    });
+  }
+  if ((lu || "").replace(/\s+/g, " ").trim() !== kennzeichen) return { ok: false, grund: `formulaire ouvert sur « ${lu} », pas sur « ${kennzeichen} » : rien n'est écrit` };
+  return { ok: true };
+}
 
 async function carteLire(page, kennzeichen) {
   return page.evaluate((kz) => {
     const cartes = [...document.querySelectorAll(".kf-item, .kf-karte, [data-fz]")];
-    const carte = cartes.find((c) => (c.innerText || "").includes(kz));
+    const carte = cartes.find((c) => { const t = c.querySelector(".kf-item-t"); return ((t || c).innerText || "").replace(/\s+/g, " ").includes(kz); });
     if (!carte) return { da: false };
     const t = (carte.innerText || "").replace(/\s+/g, " ").trim();
     const m = /TÜV\s+([0-9]{2}\.[0-9]{2}\.[0-9]{4}|[0-9]{2}\.[0-9]{2}\.[0-9]{2}(?![0-9])|[0-9]{4}-[0-9]{2}-[0-9]{2}|abgelaufen)/.exec(t);
@@ -98,20 +148,34 @@ export const probe = {
           gesteErgebnis(o, g, "PASS", avant, null, "schonZu");
           continue;
         }
-        const ouvre = await klick(page, "Bearbeiten", { nth: 0 });
-        if (!ouvre) { gesteErgebnis(o, g, "FAIL", avant, "bouton « Bearbeiten » introuvable sur la carte"); continue; }
-        await warten(400);
+        if (!avant.tuevLu || isoDatum(avant.tuevLu) !== c.attendueAvant) { gesteErgebnis(o, g, "BLOCKED", avant, `date lue ${avant.tuevLu || "rien"}, attendue ${c.attendueAvant} avant correction : la fiche n'est pas celle qu'on croit, rien n'est écrit`); continue; }
+        const ouvre = await carteOuvrir(page, c.kennzeichen);
+        if (!ouvre.ok) { gesteErgebnis(o, g, "FAIL", avant, ouvre.grund); continue; }
         const pose = await feld(page, "TÜV bis", c.cible);
         if (!pose) { gesteErgebnis(o, g, "FAIL", avant, "champ « TÜV bis » introuvable dans le formulaire"); continue; }
         // Le bouton du formulaire du véhicule s'appelle « Fahrzeug speichern »
         // (FuhrparkBereich.jsx) ; « Speichern » seul n'existe pas ici.
         const sauve = await klick(page, "Fahrzeug speichern");
         if (!sauve) { gesteErgebnis(o, g, "FAIL", avant, "bouton « Fahrzeug speichern » introuvable"); continue; }
-        await wartenAufText(page, "gespeichert", 8).catch(() => {});
-        await warten(600);
+        // Le formulaire se ferme quand l'écriture est faite ; s'il reste
+        // ouvert, sa phrase d'erreur est le motif du rouge.
+        let formReste = true;
+        for (let i = 0; i < 16 && formReste; i++) {
+          await warten(500);
+          formReste = await page.evaluate(() => !!document.querySelector(".fp-form"));
+        }
+        if (formReste) {
+          const phrase = await page.evaluate(() => { const f = document.querySelector(".fp-form"); const k = f && f.closest(".kf-item"); return k ? (k.innerText || "").replace(/\s+/g, " ").slice(-240) : ""; });
+          gesteErgebnis(o, g, "FAIL", avant, `le formulaire reste ouvert après « Fahrzeug speichern » : ${phrase}`);
+          await klick(page, "Abbrechen").catch(() => {});
+          continue;
+        }
+        // Relecture sur une liste fraîche : on y retourne par le menu.
+        await naviZu(page, o, "FUHRPARK", "Fahrzeugliste", { vue: "fzliste" });
+        await warten(800);
         const apres = await carteLire(page, c.kennzeichen);
         const okLu = apres.da && apres.tuevLu && isoDatum(apres.tuevLu) === c.cible;
-        gesteErgebnis(o, g, okLu ? "PASS" : "FAIL", apres, okLu ? null : `relecture après enregistrement : attendu ${c.cible}, lu ${apres.tuevLu || "rien"}`);
+        gesteErgebnis(o, g, okLu ? "PASS" : "FAIL", apres, okLu ? null : `relecture après enregistrement : attendu ${c.cible}, lu ${apres.tuevLu || "rien"} (carte ${apres.da ? "trouvée" : "absente"})`);
       } catch (e) {
         gesteErgebnis(o, g, "FAIL", null, String((e && e.message) || e).slice(0, 200));
       }
