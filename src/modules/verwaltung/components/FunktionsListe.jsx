@@ -103,8 +103,19 @@ export default function FunktionsListe({
   const [zuerst, setZuerst] = useState(true);
   const [refusText, setRefusText] = useState("");
   const [laeuft, setLaeuft] = useState("");
-  const [offenerRueckweg, setOffenerRueckweg] = useState("");
+  // LE CHEMIN DE RETOUR, OUVERT SUR UN HOMME OU SUR UNE SEULE DE SES
+  // FONCTIONS (clause 518, 08.10.2026). `null` = fermé ; `{maId, code:null}`
+  // = on reprend TOUT ; `{maId, code:"250 BE"}` = on ne reprend que
+  // celle-là. Deux formes dans un seul état, parce que c'est le MÊME geste
+  // avec la même exigence de motif : deux états auraient permis d'ouvrir
+  // les deux à la fois et de ne plus savoir lequel le motif sert.
+  const [offenerRueckweg, setOffenerRueckweg] = useState(null);
   const [grund, setGrund] = useState("");
+  /** Le retrait ouvert SUR CETTE PERSONNE, ou `null`. Rend l'entrée entière
+   *  (et non un booléen) parce que l'écran a besoin de savoir LAQUELLE de
+   *  ses fonctions est visée pour l'écrire au-dessus du champ de motif. */
+  const rueckwegFuer = (maId) =>
+    (offenerRueckweg && offenerRueckweg.maId === maId ? offenerRueckweg : null);
   // ⑤ le choix à la main, ligne par ligne : { [maId]: code }.
   const [wahl, setWahl] = useState({});
 
@@ -134,7 +145,7 @@ export default function FunktionsListe({
         return;
       }
       await f(args);
-      if (was === "zurueck") { setOffenerRueckweg(""); setGrund(""); }
+      if (was === "zurueck") { setOffenerRueckweg(null); setGrund(""); }
       toast && toast(`✓ ${tt(was === "zurueck" ? "Funktionen zurückgenommen" : "Funktion übernommen")}`);
     } catch (e) {
       setRefusText(tt((e && e.message) || "Nicht möglich"));
@@ -160,8 +171,20 @@ export default function FunktionsListe({
     return FUNKTIONEN.filter((f) => !hat.has(normFunktion(f)));
   };
 
-  const zuruecknehmen = (z) =>
-    rufen("zurueck", { maId: z.maId, codes: null, grund: clean(grund) });
+  // LE RETRAIT, ENTIER OU D UNE SEULE FONCTION (clause 518, 08.10.2026).
+  //
+  //  `codes: null` reprend TOUT ; `codes: [c]` ne reprend que celle-là. La
+  //  porte `funktionenZuruecknehmen` savait déjà faire les deux et le disait
+  //  dans son propre commentaire (« corriger une seule ligne fausse ne doit
+  //  pas effacer les trois autres ») ; c'est cet écran qui n'avait jamais
+  //  demandé le partiel, et un homme à trois fonctions dont une seule était
+  //  fausse devait les perdre toutes les trois.
+  //
+  //  LE MOTIF RESTE OBLIGATOIRE DANS LES DEUX CAS, et c'est voulu : retirer
+  //  « 150 SA » sort un homme de ses Schichten, qu'on lui retire une
+  //  qualification ou quatre.
+  const zuruecknehmen = (z, code = null) =>
+    rufen("zurueck", { maId: z.maId, codes: code ? [code] : null, grund: clean(grund) });
 
   const kopfZahl = `${liste.zahl.gesamt} ${tt("Mitarbeiter")} · ${liste.zahl.nichtEingeordnet} ${tt("nicht eingeordnet")}`;
 
@@ -247,8 +270,28 @@ export default function FunktionsListe({
                   {tt("nicht eingeordnet")}
                 </span>
                 : <span className="fnl-chips" data-anker="funktionsliste.bestaetigt">
-                  {z.bestaetigt.map((c) =>
-                    <span key={c} className="wchip green" title={codeTitel(c)}>{c}</span>)}
+                  {/* UN HOMME PORTE PLUSIEURS FONCTIONS, ET CHACUNE SE RETIRE
+                      SEULE (clause 518). LA PASTILLE RESTE UNE PASTILLE : elle
+                      dit un état et ne devient pas un bouton (charte 4B point
+                      6, « un statut se lit dans sa pastille, jamais dans la
+                      couleur d'un bouton »). Le geste vit donc À CÔTÉ d'elle,
+                      dans son propre bouton, et il n'apparaît que pour qui a
+                      le droit d'écrire. */}
+                  {z.bestaetigt.map((c) => (
+                    <span key={c} className="fnl-chip-paar">
+                      <span className="wchip green" title={codeTitel(c)}>{c}</span>
+                      {!!z.maId && !z.ausgetreten && darfSchreiben &&
+                        <button type="button" className="fnl-chip-weg"
+                          data-anker="funktionsliste.funktion-weg"
+                          data-testid={"fnl-weg-" + z.maId + "-" + c}
+                          disabled={laeuft !== ""}
+                          aria-label={`${tt("Diese Funktion zurücknehmen")}: ${c}`}
+                          title={`${tt("Diese Funktion zurücknehmen")}: ${codeTitel(c)}`}
+                          onClick={() => { setOffenerRueckweg({ maId: z.maId, code: c }); setGrund(""); }}>
+                          ×
+                        </button>}
+                    </span>
+                  ))}
                 </span>}
             </div>
 
@@ -326,36 +369,45 @@ export default function FunktionsListe({
             {/* LE CHEMIN DE RETOUR, AVEC SON MOTIF. Retirer « 150 SA » sort
                 un homme de ses Schichten : le bouton reste mort tant que le
                 motif est vide, et il dit pourquoi. */}
-            {!z.nichtEingeordnet && darfSchreiben &&
-              (offenerRueckweg === z.maId
-                ? <div className="fnl-rueckweg" data-anker="funktionsliste.rueckweg">
-                  <label className="field fnl-feld fnl-breit">
-                    <span>{tt("Grund")}</span>
-                    <input value={grund} onChange={(e) => setGrund(e.target.value)}
-                      placeholder={tt("Warum wird die Einordnung zurückgenommen?")}
-                      data-testid={"fnl-grund-" + z.maId} data-anker="funktionsliste.grund" />
-                  </label>
-                  <div className="aktionen-unten">
-                    <button type="button" className="btn-ghost"
-                      onClick={() => { setOffenerRueckweg(""); setGrund(""); }}
-                      title={tt("Abbrechen")}>{tt("Abbrechen")}</button>
-                    <button type="button" className="btn-danger"
-                      data-anker="funktionsliste.zuruecknehmen"
-                      data-testid={"fnl-zurueck-ok-" + z.maId}
-                      disabled={!clean(grund) || laeuft !== ""}
-                      title={clean(grund) ? tt("Einordnung zurücknehmen") : tt("Ohne Grund wird nichts zurückgenommen.")}
-                      onClick={() => zuruecknehmen(z)}>
-                      {tt("Zurücknehmen")}
-                    </button>
-                  </div>
+            {/* LE PANNEAU DU MOTIF SERT LES DEUX RETRAITS (clause 518) : la
+                croix d'une pastille l'ouvre sur UNE fonction, le lien du bas
+                sur TOUTES. Il DIT laquelle, parce qu'un motif écrit sans
+                savoir ce qu'on retire est un oui signé en blanc. */}
+            {!z.nichtEingeordnet && darfSchreiben && rueckwegFuer(z.maId) &&
+              <div className="fnl-rueckweg" data-anker="funktionsliste.rueckweg">
+                <p className="fnl-rueckweg-was" data-testid={"fnl-was-" + z.maId}>
+                  {rueckwegFuer(z.maId).code
+                    ? `${tt("Diese Funktion zurücknehmen")}: ${codeTitel(rueckwegFuer(z.maId).code)}`
+                    : `${tt("Einordnung dieses Mitarbeiters zurücknehmen")} (${z.bestaetigt.join(", ")})`}
+                </p>
+                <label className="field fnl-feld fnl-breit">
+                  <span>{tt("Grund")}</span>
+                  <input value={grund} onChange={(e) => setGrund(e.target.value)}
+                    placeholder={tt("Warum wird die Einordnung zurückgenommen?")}
+                    data-testid={"fnl-grund-" + z.maId} data-anker="funktionsliste.grund" />
+                </label>
+                <div className="aktionen-unten">
+                  <button type="button" className="btn-ghost"
+                    onClick={() => { setOffenerRueckweg(null); setGrund(""); }}
+                    title={tt("Abbrechen")}>{tt("Abbrechen")}</button>
+                  <button type="button" className="btn-danger"
+                    data-anker="funktionsliste.zuruecknehmen"
+                    data-testid={"fnl-zurueck-ok-" + z.maId}
+                    disabled={!clean(grund) || laeuft !== ""}
+                    title={clean(grund) ? tt("Einordnung zurücknehmen") : tt("Ohne Grund wird nichts zurückgenommen.")}
+                    onClick={() => zuruecknehmen(z, rueckwegFuer(z.maId).code)}>
+                    {tt("Zurücknehmen")}
+                  </button>
                 </div>
-                : <button type="button" className="fnl-rueckweg-auf"
-                  data-anker="funktionsliste.rueckweg-auf"
-                  data-testid={"fnl-zurueck-" + z.maId}
-                  title={tt("Einordnung dieses Mitarbeiters zurücknehmen")}
-                  onClick={() => { setOffenerRueckweg(z.maId); setGrund(""); }}>
-                  {tt("Einordnung zurücknehmen")}
-                </button>)}
+              </div>}
+            {!z.nichtEingeordnet && darfSchreiben && !rueckwegFuer(z.maId) &&
+              <button type="button" className="fnl-rueckweg-auf"
+                data-anker="funktionsliste.rueckweg-auf"
+                data-testid={"fnl-zurueck-" + z.maId}
+                title={tt("Einordnung dieses Mitarbeiters zurücknehmen")}
+                onClick={() => { setOffenerRueckweg({ maId: z.maId, code: null }); setGrund(""); }}>
+                {tt("Einordnung zurücknehmen")}
+              </button>}
           </div>
         ))}
         {!zeilen.length &&

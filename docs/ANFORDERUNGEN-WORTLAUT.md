@@ -9265,3 +9265,41 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    défilement est une LISTE NOMMÉE dans la feuille ; tout écran qui ajoute
    une liste doit s'y inscrire, et c'est ce qu'un banc devrait vérifier au
    lieu d'attendre une capture de Wilfrid.]
+
+« un mitarbeiter peut avoir plusieurs fonctions a la fois...update cela dans le zuordnung » puis « Et on peut rechanger ou modifier a tt moment » (08.10.2026, Wilfrid, CEO, dans la fenêtre du Wochenplan)
+
+[→ (518) UN MITARBEITER PORTE PLUSIEURS FONCTIONS À LA FOIS, ET SA ZUORDNUNG
+   SE MODIFIE À TOUT MOMENT, FONCTION PAR FONCTION. Reçu le 08.10.2026.
+   RELEVÉ AVANT DE CORRIGER, parce que la moitié existait déjà et qu'il ne
+   fallait pas la refaire :
+   ① LE MODÈLE EST DÉJÀ MULTIPLE. `funktionen` est un TABLEAU dans la fiche ;
+     la porte `funktionenBestaetigen({maId, codes})` prend une LISTE ; les
+     pastilles de l'écran les montrent toutes. Rien à changer là.
+   ② ON PEUT DÉJÀ EN AJOUTER. Le choix à la main (clause 393) écrit
+     `[...bestaetigt, code]` : il AJOUTE, il ne remplace pas, et le catalogue
+     n'offre que ce que la personne n'a pas déjà.
+   ③ CE QUI MANQUAIT, ET C'EST LA SECONDE PHRASE DE WILFRID : on ne pouvait
+     pas MODIFIER. Le seul chemin de retour de l'écran envoyait
+     `codes: null`, c'est à dire « retire TOUT » : un homme à trois fonctions
+     dont une seule est fausse devait les perdre toutes les trois et être
+     reclassé de zéro. « rechanger ou modifier » veut dire retirer CELLE qui
+     est fausse et garder les autres.
+   ④ LA PORTE SAVAIT DÉJÀ LE FAIRE, et elle le disait dans son propre
+     commentaire : « `codes: null` = TOUT reprendre ; une liste = ces
+     codes-là seulement. La nuance compte : corriger une seule ligne fausse
+     ne doit pas effacer les trois autres. » C'est l'ÉCRAN qui n'a jamais
+     demandé le retrait partiel.
+   CE QUI NE CHANGE PAS : un retrait exige toujours son MOTIF (une
+   qualification retirée sort un homme de ses Schichten) ; la pastille reste
+   une pastille et ne devient pas un bouton (charte 4B point 6, un état ne
+   se lit pas dans un bouton) ; le Verlauf garde le avant et le après ; la
+   cloche part à l'intéressé.
+   NE PAS CONFONDRE AVEC LA ZWEITFUNKTION (clause du 17.09) : celle-ci est
+   la paire portée par UNE CELLULE du plan, un jour donné, et la première
+   seule compte pour le Lohn. La Zuordnung, elle, dit ce que l'homme SAIT
+   faire. Les deux sont multiples et ne se mélangent pas.
+   RESTE NOMMÉ, NON FAIT : dans la Verwaltung, les fonctions d'une fiche
+   s'éditent en TEXTE LIBRE séparé par des virgules (`fnText.split(",")`),
+   sans catalogue ni garde visible. C'est multiple, donc conforme à la
+   demande, mais ce n'est pas la même qualité de saisie que la Zuordnung.
+   Décision à prendre, pas tranchée ici.]

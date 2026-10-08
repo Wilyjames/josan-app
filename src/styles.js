@@ -14209,6 +14209,25 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .fnl-name{flex:1 1 200px;min-width:0;font-size:var(--t-kopf);font-weight:var(--fw-stark);
  color:var(--tinte);overflow-wrap:break-word}
 .fnl-chips{display:flex;align-items:center;gap:var(--sp-1);flex-wrap:wrap;min-width:0}
+/* CLAUSE 518 (08.10.2026) : UN HOMME PORTE PLUSIEURS FONCTIONS, ET CHACUNE
+   SE RETIRE SEULE. La pastille ne devient PAS un bouton (charte 4B point 6,
+   un etat ne se lit pas dans un bouton) : la croix vit a cote d elle, dans
+   la meme paire, et c est la paire qui ne se coupe pas en fin de ligne.
+   LA CROIX PORTE SES 44 PX AU DOIGT. Elle est petite a l oeil, pas a la
+   main : le dessin reste discret, c est la SURFACE qui atteint le plancher
+   (meme recette que .chk, « on agrandit la zone, pas le dessin »). */
+.fnl-chip-paar{display:inline-flex;align-items:center;gap:2px;white-space:nowrap}
+.fnl-chip-weg{display:inline-flex;align-items:center;justify-content:center;
+ min-width:var(--tap);min-height:var(--tap);margin:calc(var(--tap) / -2 + 11px) 0;
+ padding:0;border:none;background:none;color:var(--tx-muted);
+ font:inherit;font-size:var(--t-text);line-height:1;cursor:pointer;border-radius:var(--r-s);
+ transition:color var(--tr-fix),background var(--tr-fix)}
+.fnl-chip-weg:hover,.fnl-chip-weg:focus-visible{color:var(--st-gefahr);background:var(--flaeche-tief)}
+.fnl-chip-weg:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.fnl-chip-weg:disabled{opacity:.45;cursor:not-allowed}
+/* CE QU ON S APPRETE A RETIRER, ECRIT AU-DESSUS DU MOTIF : un motif signe
+   sans savoir ce qu il vise est un oui en blanc. */
+.fnl-rueckweg-was{margin:0;font-weight:var(--fw-stark);color:var(--tinte);overflow-wrap:break-word}
 .fnl-quelle{margin:0;font-size:var(--t-mikro);text-transform:uppercase;letter-spacing:.4px;
  font-weight:var(--fw-stark);color:var(--tx-muted)}
 
