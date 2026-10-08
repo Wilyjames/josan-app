@@ -158,8 +158,38 @@ describe("VT2609 · la couverture des 1 300 éléments (concept §5 bis)", () =>
   for (const g of GESTEN) for (const d of g.deckt || []) gedeckt.add(d);
   const motifsParId = new Map(MOTIVE.map((m) => [m.id, m]));
 
-  it("l'inventaire porte bien 1 300 éléments, et chacun a un geste OU un motif, jamais aucun des deux", () => {
-    expect(ids.size).toBe(1300);
+  // ============================================================
+  //  08.10.2026 (couverture 2) — TROIS NOMBRES ÉTAIENT ÉCRITS EN DUR, ET UNE
+  //  LOI ÉCRITE EN ARITHMÉTIQUE DÉRIVE ([[une-loi-ecrite-en-arithmetique-derive]]).
+  //
+  //  Ce banc épinglait « 1 300 éléments », « 688 fonctions » et « la photo
+  //  s'arrête à la clause 485 ». Les trois étaient vrais le 08.10 à 02 h 08 et
+  //  faux huit heures plus tard : l'inventaire régénéré sur la tête du lot H
+  //  porte 1 415 éléments, 765 fonctions et va jusqu'à la clause 521. Un banc
+  //  qui garde un chiffre périmé ne mesure plus la règle, il mesure la date de
+  //  sa dernière lecture ([[un-banc-qui-garde-un-chiffre-perime]]).
+  //
+  //  CE QUI REMPLACE LE CHIFFRE N'EST PAS « RIEN », C'EST UN SECOND LECTEUR.
+  //  L'inventaire écrit ses totaux DEUX fois, par deux chemins : la liste
+  //  `elemente` et le bloc `summe`, écrit par un compteur séparé dans
+  //  app-struktur.mjs. Les confronter prouve la règle sans épingler l'année :
+  //  si les deux divergent, l'inventaire s'est écrit de travers, et le banc le
+  //  dit. Un plancher garde en plus contre un inventaire VIDE, qui passerait
+  //  toutes les égalités : zéro élément, zéro orphelin
+  //  ([[une-source-absente-et-un-zero-disent-deux-choses]]).
+  // ============================================================
+  it("l'inventaire se compte LUI-MÊME deux fois sans se contredire, et chacun de ses éléments a un geste OU un motif, jamais aucun des deux", () => {
+    // ① aucun identifiant deux fois : `art:id` est la clef, et elle est unique.
+    expect(ids.size, "deux éléments portent le même art:id").toBe(STRUKTUR.elemente.length);
+    // ② le bloc `summe` de l'inventaire et sa liste disent le même nombre.
+    const parArt = {};
+    for (const e of STRUKTUR.elemente) parArt[e.art] = (parArt[e.art] || 0) + 1;
+    const clefDeSumme = { ansicht: "ansicht", "ma-tab": "maTab", "schirm-p5": "schirmP5", funktion: "funktion", komponente: "komponente", klausel: "klausel" };
+    for (const [art, clef] of Object.entries(clefDeSumme)) {
+      expect(STRUKTUR.summe[clef].gesamt, `l'inventaire se contredit sur l'art ${art}`).toBe(parArt[art] || 0);
+    }
+    // ③ et il n'est pas vide : un inventaire vide passerait les deux égalités.
+    expect(ids.size, "un inventaire presque vide n'est pas une mesure de l'app").toBeGreaterThan(1000);
     const orphelins = [...ids].filter((x) => !gedeckt.has(x) && !motifsParId.has(x));
     expect(orphelins.slice(0, 20)).toEqual([]);
   });
@@ -169,13 +199,30 @@ describe("VT2609 · la couverture des 1 300 éléments (concept §5 bis)", () =>
     expect(doubles.slice(0, 20)).toEqual([]);
   });
 
-  it("les 688 fonctions de l'app ont toutes un geste, sauf celles qu'une DÉCISION ÉCRITE exclut", () => {
+  it("TOUTES les fonctions de l'app ont un geste, sauf celles qu'une DÉCISION ÉCRITE exclut", () => {
     // Une fonction se joue à l'écran : elle n'a pas de motif de « processus »
-    // ni de « banc ». La SEULE exception admise est une décision écrite, et
-    // elle doit être nommée ici, une par une, jamais par une exemption en bloc.
-    const EXCLUES = { "funktion:BE|master|master-werksreset": "217" };
+    // ni de « banc ». La SEULE exception admise est une décision écrite.
+    //
+    // 08.10.2026 (couverture 2) — LA LISTE DES EXCLUSIONS SE LIT CHEZ SON
+    // ÉCRIVAIN. Elle ne portait que le Werksreset (décision 217) ; le registre
+    // de couverture en écrit onze, par son champ `ausgelassen: {klausel,
+    // motif}`, au titre de la clause 497 (« ce qui ne peut pas se faire est
+    // laissé, NOMMÉ »). Les recopier ici en ferait une seconde liste à tenir,
+    // et un désaccord entre les deux passerait pour une vérité : le banc lit
+    // donc le registre, et il exige en plus que la décision 217 y soit TOUJOURS
+    // (une exclusion antérieure au registre ne doit pas disparaître avec lui).
+    const ABDECKUNG = lire("../../../../src/diagnose/seiten-abdeckung.json");
+    const EXCLUES = {};
+    for (const z of ABDECKUNG.zeilen || []) {
+      if (z.szenario && z.ausgelassen) EXCLUES[`funktion:${z.szenario}`] = String(z.ausgelassen.klausel);
+    }
+    EXCLUES["funktion:BE|master|master-werksreset"] = "217";
+    expect(Object.keys(EXCLUES).length, "le registre doit porter ses exclusions écrites").toBeGreaterThan(1);
     const fonctions = STRUKTUR.elemente.filter((e) => e.art === "funktion").map((e) => `funktion:${e.id}`);
-    expect(fonctions.length).toBe(688);
+    // Le nombre de fonctions n'est plus épinglé : il se CONFRONTE au compteur
+    // séparé que l'inventaire écrit lui-même (voir le cas précédent).
+    expect(fonctions.length).toBe(STRUKTUR.summe.funktion.gesamt);
+    expect(fonctions.length, "un inventaire sans fonctions ne mesure rien").toBeGreaterThan(500);
     const sans = fonctions.filter((x) => !gedeckt.has(x));
     // chaque fonction sans geste est exactement une des exclusions nommées…
     expect(sans.sort()).toEqual(Object.keys(EXCLUES).sort());
@@ -217,26 +264,33 @@ describe("VT2609 · la couverture des 1 300 éléments (concept §5 bis)", () =>
   // qui disparaît avec la sortie du terminal : ici il devient une DETTE
   // NOMMÉE, et la liste ne peut plus grandir en silence
   // ([[une-source-absente-et-un-zero-disent-deux-choses]]).
-  const HORS_PHOTO = {
-    "klausel:489": "le cockpit et son voile de bord, figé le 08.10",
-    "klausel:490": "le Planungsassistent replié",
-    "klausel:494": "ordre du 08.10, postérieur à la photo de l'inventaire",
-    "klausel:495": "ordre du 08.10, postérieur à la photo de l'inventaire",
-  };
-
-  it("les SEULS éléments couverts hors de la photo de l'inventaire sont les quatre nommés, et chacun est une clause qui existe VRAIMENT", () => {
+  // 08.10.2026 (couverture 2) — LA DERNIÈRE CLAUSE DE LA PHOTO ÉTAIT ÉCRITE EN
+  // DUR ELLE AUSSI (« la photo s'arrête à la clause 485 »), et avec elle la
+  // liste des quatre dettes. L'inventaire régénéré va jusqu'à la 521 : les
+  // quatre dettes sont désormais DANS la photo, et la liste en dur rendait le
+  // banc rouge pour un rattrapage réussi. La RÈGLE, elle, ne change pas et
+  // c'est elle qu'on écrit : un geste peut couvrir une clause plus récente que
+  // la photo — c'est un bien — mais JAMAIS un identifiant que le registre des
+  // ordres ne porte pas, et jamais un élément d'un autre art.
+  it("un geste ne couvre hors de la photo que des clauses POSTÉRIEURES à elle, et chacune existe vraiment au registre", () => {
     const hors = [...gedeckt].filter((x) => !ids.has(x)).sort();
-    expect(hors, "un geste qui couvre un élément inconnu doit être nommé ici, avec son motif").toEqual(Object.keys(HORS_PHOTO).sort());
-    // … et chacun est une clause du registre des ordres, pas un identifiant inventé.
     const WORTLAUT = readFileSync(auDepot("docs/ANFORDERUNGEN-WORTLAUT.md"), "utf8");
+    // La dernière clause que la photo porte : lue dans la photo, jamais écrite.
+    const num = STRUKTUR.elemente.filter((e) => e.art === "klausel").map((e) => Number(e.id)).filter((n) => !Number.isNaN(n));
+    expect(num.length, "la photo doit porter des clauses").toBeGreaterThan(100);
+    const derniere = Math.max(...num);
     for (const x of hors) {
-      const n = x.split(":")[1];
+      // ① seule une CLAUSE peut être hors de la photo : une vue, un onglet, un
+      // écran P5, une fonction ou un composant hors inventaire serait un
+      // fantôme, et le geste le couvrirait pour rien.
+      expect(x.split(":")[0], `${x} : seul un art « klausel » peut être hors de la photo`).toBe("klausel");
+      // ② elle est POSTÉRIEURE à la photo : une clause antérieure et absente
+      // voudrait dire que la photo en a perdu une.
+      const n = Number(x.split(":")[1]);
+      expect(n, `${x} doit être postérieure à la dernière clause de la photo (${derniere})`).toBeGreaterThan(derniere);
+      // ③ et elle existe au registre des ordres, pas seulement dans un geste.
       expect(new RegExp(`\\(${n}[),\\s]`).test(WORTLAUT), `${x} : aucune clause de ce numéro dans ANFORDERUNGEN-WORTLAUT.md`).toBe(true);
     }
-    // La photo s'arrête bien AVANT ces clauses : c'est ce qui rend la dette lisible.
-    const num = STRUKTUR.elemente.filter((e) => e.art === "klausel").map((e) => Number(e.id)).filter((n) => !Number.isNaN(n));
-    expect(Math.max(...num), "la photo de l'inventaire s'arrête à la clause 485").toBe(485);
-    for (const x of hors) expect(Number(x.split(":")[1]), `${x} est bien postérieure à la photo`).toBeGreaterThan(485);
   });
 
   it("témoin contraire : un identifiant qui n'est NI dans la photo NI une clause du registre serait vu", () => {

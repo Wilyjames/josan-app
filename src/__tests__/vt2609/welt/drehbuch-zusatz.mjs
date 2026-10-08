@@ -135,5 +135,69 @@ export function zusatzGesten({ repere, ketten, profils }) {
     "COMPTES · la Verwaltung INVITE un Mitarbeiter, et elle seule : `list`, `invite` et `reinvite` lui sont ouverts, `setRole`, `resetPassword`, `setActive` et `delete` lui sont REFUSÉS avec leur motif ; après un envoi groupé qui atteint la limite d'Auth, l'invitation redevient disponible au lieu de disparaître, et un bouton invite d'un coup tous les invitables. Si la fonction serveur admin-accounts n'est pas en ligne sur le staging (clause 409), le geste sort BLOCKED en la nommant",
     { anker: ["verwaltung-einladen"], deckt: ["klausel:390", "klausel:391", "ansicht:konto"] });
 
+  // ----------------------------------------------------------
+  //  7. LES CLAUSES 507 À 521 QUI CHANGENT CE QUE L'ÉCRAN MONTRE
+  //     (08.10.2026, couverture 2)
+  //
+  //  La photo de l'inventaire s'arrête maintenant à la clause 521. Les
+  //  trente-six clauses nées après la 485 ont été relues une par une au
+  //  registre ; dix-neuf sont du processus (le film du Mitarbeiter, qui
+  //  n'entre PAS dans l'app par la clause 491 ; l'ordre des chaînes ; la
+  //  conduite de la Seitenabdeckung), trois sont la seconde marque d'un acte
+  //  déjà joué, une se prouve au banc — et les NEUF ci-dessous changent ce que
+  //  l'écran montre. Elles reçoivent donc un geste, au profil qui pousse la
+  //  porte et au jour où leur objet existe (concept §5).
+  //
+  //  POURQUOI CES GESTES NE SONT PAS DES MOTIFS, ALORS QUE QUATRE D'ENTRE EUX
+  //  NOMMENT UN DÉFAUT NON ENCORE CORRIGÉ (507, 510, 511, 516). Un défaut
+  //  ouvert n'est pas une raison de ne pas jouer : c'est la raison exacte de
+  //  jouer. Le geste CONSTATE à l'écran ce que Wilfrid a constaté, et il sort
+  //  FAIL en nommant ce qui manque — jamais vert, jamais BLOCKED
+  //  ([[garde-fou-cache-manque]], [[refus-motif-obligatoire]]).
+  //
+  //  POURQUOI SUR UN OBJET DU LAUF ET JAMAIS SUR LA DÉMO. Les clauses 510 et
+  //  516 disent la même chose deux fois : « ce qui marche ne marche qu'en
+  //  démo ». Un geste joué sur un LN semé ne prouverait donc rien
+  //  ([[demo-semee-cache-le-geste-manquant]]) : ces gestes portent le LN né de
+  //  la Schicht de référence de T1, posée le premier jour.
+  // ----------------------------------------------------------
+
+  // ① LE TÉLÉPHONE : LE DÉFILEMENT, ET L'ÉCRAN DE SIGNATURE (clause 507)
+  // Les deux défauts de la clause sont UN SEUL geste parce que Wilfrid les a
+  // constatés dans la même main, sur le même appareil, et que le banc de la
+  // maison les tient déjà ensemble (wortlaut-507-ln-unterschrift-scroll).
+  g(repere.J2, "mitarbeiter",
+    "TÉLÉPHONE, LES DEUX DÉFAUTS DU 507 · ① le doigt défile NORMALEMENT partout, zone après zone : aucun endroit où la page refuse de bouger, et un corps qui ne déborde pas ne retient pas le doigt (`overscroll-behavior: contain` réservé aux voiles) ; ② l'écran du Leistungsnachweis OFFRE un geste de signature, et les écrans des Vorlagen existent. Le geste se joue sur le LN né de la Schicht de référence de T1, jamais sur un objet de la démonstration ; s'il manque, il sort FAIL en nommant l'écran et l'ancre absents",
+    { anker: ["ma-tab.ln"], deckt: ["klausel:507"] });
+
+  // ② SIGNER LE LEISTUNGSNACHWEIS, SUR LES VRAIES DONNÉES (clauses 510 et 513)
+  g(repere.J2, "mitarbeiter",
+    "SIGNER LE LEISTUNGSNACHWEIS · sur le LN né de la Schicht de référence de T1 et non sur la démonstration, le Mitarbeiter trouve le geste de signature à l'écran du document, et le Bauüberwacher signe de la manière LA PLUS SIMPLE POSSIBLE : la zone à signer se montre sur la feuille, un seul geste suffit, et rien n'exige de quitter l'écran. Le défaut de la clause 510 se constate ici le premier jour utile, nommé, jamais passé en vert",
+    { anker: ["sakra-mappe"], deckt: ["klausel:510", "klausel:513"] });
+
+  // ③ CHOISIR LA BAUSTELLE DANS LA LNW-VORBEREITUNG (clause 511)
+  g(repere.J2, "lnb",
+    "LNW-VORBEREITUNG, « BAUSTELLE WÄHLEN » · la liste s'ouvre et le chantier SE SÉLECTIONNE : le choix se pose, il se relit après, et la préparation suit. Un menu maison posé dans une section à débordement caché se coupe ([[une-feuille-absolue-dans-une-section-a-overflow-cache-se-coupe]]) : la mesure se fait par elementFromPoint sur l'option visée, jamais à l'œil sur une capture",
+    { anker: ["lnw-vorbereitung"], deckt: ["klausel:511"] });
+
+  // ④ « GEPLANT » AVERTIT, ELLE NE BLOQUE PLUS (clause 514)
+  g(repere.J3, "lnb",
+    "LA MARQUE « GEPLANT » N'EST PLUS UNE PORTE · un Leistungsnachweis dont des lignes portent « geplant » S'ENVOIE au client : l'app AVERTIT au lieu de refuser, et le message DIT quoi faire. Un avertissement qui n'explique rien vaudrait un refus muet ([[refuser-ou-avertir-la-regle-de-partage]])",
+    { anker: ["lnw-bearbeiten"], deckt: ["klausel:514"] });
+
+  // ⑤ LA QM-ÜBERSICHT DANS L'INVENTAIRE DU DÉFILEMENT (clause 518)
+  // Au J11 : la QM-Übersicht ne porte une file d'attente et six colonnes
+  // PLEINES qu'après l'acte 2 (T7 ① à ⑦ ont rempli le registre R13).
+  g(repere.J11, "qm",
+    "QM-ÜBERSICHT, HAUTEUR BORNÉE ET DÉFILEMENT INTÉRIEUR · les six colonnes et la file d'attente de l'Übersicht prennent une hauteur BORNÉE, et chacune défile DANS son cadre, son en-tête hors du défilement : la hauteur ne suit plus le nombre d'écarts. Mesuré sur l'écran plein de l'acte 3, après quatorze jours d'écarts, et jamais sur trois lignes",
+    { anker: ["qm-uebersicht"], deckt: ["klausel:518"] });
+
+  // ⑥ PLUSIEURS FONCTIONS PAR PERSONNE, EN UN SEUL GESTE (519, 520, 521)
+  // Le même écran porte les trois clauses, et un seul geste les joue : la
+  // Zuordnung des fonctions d'un Mitarbeiter, à l'Unterlagenkasten.
+  g(repere.J4, "verwaltung",
+    "LES FONCTIONS D'UNE PERSONNE, PLUSIEURS À LA FOIS · à l'Unterlagenkasten, « Funktionen bearbeiten » porte PLUSIEURS fonctions sur le même homme (519), elles s'assignent EN UN SEUL GESTE et non une par clic (521), et la liste des préfixes offerte est celle que le CODE connaît, « réparer » comprise comme un geste à part entière (520). La Zuordnung se modifie ensuite à tout moment, fonction par fonction, et le Prüfungsschein de T6 ② relit la même matrice : une valeur, deux lecteurs",
+    { anker: ["verwaltung-funktionen"], deckt: ["klausel:519", "klausel:520", "klausel:521"] });
+
   return G;
 }

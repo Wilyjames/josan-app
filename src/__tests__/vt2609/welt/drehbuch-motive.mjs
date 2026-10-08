@@ -31,7 +31,7 @@
 //  du lauf. C'est le garde-fou : il ne cache aucun manque, il le nomme.
 // ============================================================
 
-import { AUSGESCHLOSSEN } from "./drehbuch-abdeckung.mjs";
+import { ausgeschlosseneFunktionen } from "./drehbuch-abdeckung.mjs";
 
 /**
  *  LES CLAUSES QUI N'ONT RIEN À L'ÉCRAN, ET POURQUOI.
@@ -166,6 +166,54 @@ const KLAUSEL_MOTIVE = {
   "483": { motif: "prozess", texte: "Chaque chaîne déploie aussi en production : un déploiement." },
   "485": { motif: "prozess", texte: "L'ordre des chaînes 7, 8 et 9 : un ordre de chaînes." },
 
+  // ============================================================
+  //  08.10.2026 (couverture 2) — LES CLAUSES 486 À 521, RELUES UNE PAR UNE AU
+  //  REGISTRE AVANT D'ÊTRE CLASSÉES.
+  //
+  //  La photo de l'inventaire s'arrêtait à la clause 485 ; elle en porte
+  //  maintenant 331, jusqu'à la 521. Les trente-six nouvelles se partagent en
+  //  trois familles, et le partage ne vient pas de leur titre mais de leur
+  //  corps dans docs/ANFORDERUNGEN-WORTLAUT.md ([[le-wortlaut-fait-foi]]) :
+  //    · DIX-NEUF sont du PROCESSUS — le film vidéo du Mitarbeiter (486, 491 à
+  //      493, 496, 499, 503 à 506, 508, 509 : il ne va PAS dans l'app, il est
+  //      remis à Wilfrid en téléchargement et sert à l'Unterweisung par
+  //      WhatsApp, donc il n'a AUCUN écran et n'en aura pas), l'ordre des
+  //      chaînes et leur déploiement (487, 488, 501), la conduite de la
+  //      Seitenabdeckung (497, 500, 517) et un geste d'écriture en PRODUCTION
+  //      hors du lauf (515, la KW 41 effacée) ;
+  //    · TROIS sont la SECONDE MARQUE d'une clause qui a déjà son geste (498
+  //      valide le 495, 502 précise le portrait du 474, 516 répète le 510) ;
+  //    · UNE se prouve au banc et nulle part ailleurs (512) ;
+  //    · les NEUF AUTRES changent ce que l'écran montre, et ont donc un GESTE,
+  //      jamais un motif : 489, 490, 494, 495 (déjà portés par les chaînes et
+  //      la passe d'expérience), puis 507, 510, 511, 513, 514, 518, 519, 520 et
+  //      521, posés dans drehbuch-zusatz.mjs §7.
+  // ============================================================
+  "486": { motif: "prozess", texte: "Le film vidéo du Mitarbeiter vient en avant-dernière position, juste avant la Seitenabdeckung : un ordre de chaînes." },
+  "487": { motif: "prozess", texte: "Dès qu'une chaîne est verte, elle part en production : une cadence de déploiement." },
+  "488": { motif: "prozess", texte: "La chaîne 7 bis se déploie vite : un ordre de chaînes." },
+  "491": { motif: "prozess", texte: "Le film du Mitarbeiter ne va PAS dans l'app : il est retiré des profils et remis à Wilfrid en téléchargement. La clause ÔTE un écran au lieu d'en poser un ; il n'y a donc rien à jouer, et c'est la clause elle-même qui le dit." },
+  "492": { motif: "prozess", texte: "Le film est à refaire, captures premium, une vidéo par thème, avec Fable 5.1 : un ordre de production vidéo, hors de l'app (clause 491)." },
+  "493": { motif: "prozess", texte: "Tous les films se font avec Fable 5.1, captures raffinées, téléphone moderne : un ordre de production vidéo. Ce que la clause exige de l'APP (disposition raffinée, moderne, premium) est mesuré par la passe d'expérience de l'acte 3." },
+  "496": { motif: "prozess", texte: "Le film reste à la fenêtre du film, autant de vidéos qu'il faut, voix douce, musique premium : un ordre de production vidéo. Les fonctions du Mitarbeiter qu'il montre (l'onglet Leistungsnachweis, la Checkliste) ont chacune leur geste dans T1 et T2." },
+  "497": { motif: "prozess", texte: "La Seitenabdeckung va à 100 % de ce qui PEUT se jouer, et ce qui ne peut pas est laissé, NOMMÉ : c'est la règle de conduite de la couverture, pas un geste d'écran. Elle s'applique ici même : les onze fonctions que le registre a laissées de côté portent toutes le motif `ausgeschlossen` avec leur numéro et leur raison." },
+  "499": { motif: "prozess", texte: "Le film n'est dans aucune chaîne, il n'entre pas dans l'app et sert à l'Unterweisung par WhatsApp : un ordre de diffusion, hors de l'app." },
+  "500": { motif: "prozess", texte: "La Seitenabdeckung ne peut pas être à 100 % parce que des recettes ont besoin des semis du staging, et on ne la force pas : une règle de conduite de la couverture. Le registre compte 38 fonctions `brauchtStaging`, et le lauf est précisément ce qui leur donne leur sol." },
+  "501": { motif: "prozess", texte: "La chaîne 9 part tout de suite, sans attendre les captures du film : un ordre de chaînes." },
+  "503": { motif: "prozess", texte: "Le film revient à la coordination, captures refaites ultra premium : un ordre de production vidéo." },
+  "504": { motif: "prozess", texte: "Le film : les captures existantes servent, deux vidéos du premier thème en urgence, puis le reste : un ordre de production vidéo." },
+  "505": { motif: "prozess", texte: "Le film se fait dans la fenêtre de coordination elle-même : une coordination de fenêtres, levée par la clause 506." },
+  "506": { motif: "prozess", texte: "Le film se fait par un agent Fable 5.1 piloté depuis la coordination, et 505 est levée : une coordination d'agents." },
+  "508": { motif: "prozess", texte: "À partir de maintenant le film ne se fait qu'en allemand : une règle de production vidéo. La LANGUE de l'app, elle, est jouée par l'Einführung Mitarbeiter en trois langues (T6 ⑧)." },
+  "509": { motif: "prozess", texte: "Le film continue avec un agent Opus 5, dans le même sens : une coordination d'agents." },
+  "515": { motif: "prozess", texte: "Effacer toute la planification de la KW 41 en PRODUCTION, Baustellen comprises : un geste d'écriture en production, hors du lauf, de la même famille que les clauses 432 et 433. La RÈGLE d'effacement en cascade qu'il exerce est jouée par T2 ⑧ (une ligne, puis une Baustelle partout, la confirmation qui nomme ce qui part)." },
+  "517": { motif: "prozess", texte: "La Seitenabdeckung continue, puis Wilfrid teste à l'écran : un ordre de travail et une vérification humaine, pas un geste du lauf." },
+
+  // --- teil-von : la seconde marque d'un acte déjà joué -----------------
+  "498": { motif: "teil-von", cible: "klausel:495", texte: "L'écran Mitarbeiter au téléphone redessiné est VALIDÉ par Wilfrid (« C est top »). La validation n'est pas un acte de plus : l'écran lui-même est la clause 495, mesurée par la passe d'expérience de l'acte 3 (téléphone vertical à 375 px)." },
+  "502": { motif: "teil-von", cible: "schirm-p5:telefon-hochformat-474", texte: "Au téléphone, les panneaux de la Dispo du Wochenplan vont EN HAUT, au-dessus du plan. C'est le point que l'écran « telefon-hochformat-474 » du registre P5 mesure, ancre par ancre (la Dispo repliée au-dessus de la grille) : il a son geste, et cette clause en est la règle." },
+  "516": { motif: "teil-von", cible: "klausel:510", texte: "« En production, sur les vraies données, il n'y a toujours pas d'écran pour signer : ce qui marche ne marche qu'en démo. » C'est le MÊME défaut que la clause 510, redit après un essai : un seul geste le constate, celui du 510, et il se joue sur un LN né du lauf et non d'un semis de démo ([[demo-semee-cache-le-geste-manquant]])." },
+
   // --- banc : prouvé au banc, et nulle part ailleurs --------------------
   "204": { motif: "banc", banc: "src/__tests__/design.schrift-einheitlich.test.js", texte: "Les deux défauts trouvés par la console (la police Inter refusée par notre propre politique de sécurité, et un banc qui gardait l'état cassé). Ce qui se mesure est la présence de la police dans le paquet et la politique des en-têtes : un banc statique le voit, un écran non — à l'œil, une retombée sur la police du système ne se distingue pas." },
   // 08.10.2026 (relecture de la phase 0) — CE MOTIF NOMMAIT UNE MÉMOIRE, PAS
@@ -177,6 +225,17 @@ const KLAUSEL_MOTIVE = {
   // du conteneur), et drehbuch-v3.test.js vérifie désormais que chaque banc
   // cité par un motif EXISTE.
   "308": { motif: "banc", banc: "src/__tests__/wortlaut-308-die-textspalte-hat-wieder-einen-boden.test.js et src/__tests__/flex-zeilen.sweep.test.js (le balayage du conteneur)", texte: "« .grow{flex:1} » puis « .drow .grow{min-width:0} » laissait une colonne de texte se comprimer jusqu'à une lettre. La cause est une règle de la feuille de style, et c'est la cascade hors ligne qui la trouve PARTOUT ([[banc-cascade-css-hors-ligne]]) ; l'écran n'en voit qu'un endroit à la fois. Le symptôme, lui, est mesuré par la passe d'expérience." },
+  // 08.10.2026 (couverture 2) — « LES LISTES RENDENT LEURS LIGNES ÉCRASÉES EN
+  // UNE COLONNE ILLISIBLE, IL Y A BEAUCOUP D'ERREURS DE CE GENRE DANS
+  // L'APPLICATION. » Le mot qui décide est « BEAUCOUP » : la cause est une
+  // règle de la feuille de style, et l'écran n'en montre qu'un endroit à la
+  // fois ; c'est le balayage de la cascade hors ligne qui la trouve PARTOUT
+  // ([[banc-cascade-css-hors-ligne]], [[recouvrir-une-regle-nest-pas-la-corriger]]).
+  // Même raisonnement, même instrument que la clause 308, dont celle-ci est la
+  // généralisation. Le SYMPTÔME reste mesuré à l'écran par la passe
+  // d'expérience de l'acte 3 : deux gardes, jamais une.
+  "512": { motif: "banc", banc: "src/__tests__/flex-zeilen.sweep.test.js (le balayage du conteneur) et src/__tests__/wortlaut-308-die-textspalte-hat-wieder-einen-boden.test.js", texte: "Les lignes des listes écrasées en une colonne illisible, « beaucoup d'erreurs de ce genre dans l'application ». Un écran en montre un endroit ; le balayage de la cascade hors ligne les montre tous, rangée par rangée, colonne par colonne, et le registre src/diagnose/flex-zeilen.json les garde. Le symptôme visible est repris par la passe d'expérience (aucun texte coupé, aucune colonne sans plancher de lecture)." },
+
   "196": { motif: "ausgeschlossen", decision: "concept §11 point 5", texte: "Le Verlauf remis à zéro. Le geste existe sous la Diagnose du Master (« Alle System- und Materialprotokolle endgültig leeren »), mais l'effacer pendant le lauf DÉTRUIRAIT le journal des actes que le lauf produit, et qui est sa preuve. Comme le Werksreset et le cleanup, il reste hors du lauf. La LECTURE du Verlauf, elle, est jouée en T14 ⑥." },
 };
 
@@ -219,7 +278,10 @@ const MODUL_AM_BANC = {
  * @returns {{liste: Array, zaehlung: object, ohne: Array}}
  */
 export function motiveSchreiben({ struktur, abdeckung, gedeckt }) {
-  void abdeckung;
+  // Les exclusions écrites viennent de l'autre fichier, et pour onze d'entre
+  // elles du REGISTRE DE COUVERTURE lui-même : c'est lui qui a écrit la
+  // décision, et il la garde ([[lire-la-forme-chez-son-producteur]]).
+  const EXCLUES = ausgeschlosseneFunktionen(abdeckung);
   const liste = [];
   const ohne = [];
   const zaehlung = { prozess: 0, banc: 0, ausgeschlossen: 0, "teil-von": 0 };
@@ -228,7 +290,7 @@ export function motiveSchreiben({ struktur, abdeckung, gedeckt }) {
     const id = `${el.art}:${el.id}`;
     if (gedeckt.has(id)) continue;
 
-    let m = AUSGESCHLOSSEN[id] || null;
+    let m = EXCLUES[id] || null;
     if (!m && el.art === "klausel") {
       m = KLAUSEL_MOTIVE[el.id] || null;
     } else if (el.art === "komponente") {
