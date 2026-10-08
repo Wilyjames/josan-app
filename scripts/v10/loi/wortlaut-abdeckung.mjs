@@ -52,10 +52,22 @@ export function wortlautEintraege() {
 //  souvent un numero de DEFAUT et non une entree du Wortlaut — « GARDE DU
 //  n°307 » date du 03.09, quand le Wortlaut 307 est du 01.10. L accepter
 //  ferait entrer de fausses preuves, ce qui serait pire que la dette.
+//
+//  08.10.2026 . H5 — LA MEME LECON, UN CRAN PLUS LOIN : LA CASSE.
+//  Mesure du 08.10 : la 517 etait declaree sans preuve alors qu elle est
+//  citee cinq fois, deux dans src/styles.js et trois dans son propre banc,
+//  sous la forme que la maison ECRIT dans ses en-tetes : « WORTLAUT 517 »,
+//  en capitales. Le balayage etait sensible a la casse, donc aveugle a la
+//  forme la plus repandue du depot. C etait le meme desaccord de vocabulaire
+//  que le 01.10, et la dette n en etait pas une.
+//  CE QUE LA CASSE N OUVRE PAS. Le motif exige toujours une ESPACE puis des
+//  chiffres : « wortlaut-474 », le nom d un fichier de banc, ne compte pas,
+//  et « WORTLAUT-ABDECKUNG » non plus. Le refus de la forme « n°N » reste
+//  entier : c est le SENS qui est ambigu la-bas, pas la casse.
 export function zitateImCode() {
   let brut = "";
   try {
-    brut = execSync('git grep -o -E "(Wortlaut|[Cc]lause) ((n°|no) ?)?[0-9]{1,3}" -- src', { cwd: repo, encoding: "utf8" });
+    brut = execSync('git grep -o -i -E "(Wortlaut|clause) ((n°|no) ?)?[0-9]{1,3}" -- src', { cwd: repo, encoding: "utf8" });
   } catch (err) {
     // 03.09 (agent doc-WORTLAUT-ABDECKUNG) : git grep sort 1 quand il ne trouve RIEN
     // — zero legitime — et plus de 1 sur panne. Le catch muet annoncait alors

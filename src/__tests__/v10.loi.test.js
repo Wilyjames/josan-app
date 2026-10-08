@@ -39,6 +39,31 @@ describe("v10 · C1 — la couverture est un calcul, pas un registre a la main",
     expect([...(code.get(168) || [])].some((f) => f.includes("unterkunft"))).toBe(true);
   });
 
+  // 08.10.2026 . H5 — LA CASSE DE L EN-TETE COMPTE COMME PREUVE.
+  // La 517 etait declaree sans preuve alors qu elle est citee dans styles.js
+  // et dans son banc sous la forme que la maison ECRIT, « WORTLAUT 517 » en
+  // capitales : le balayage etait aveugle a sa propre forme la plus repandue.
+  // Ce banc garde l elargissement ET sa borne, sinon il se refermerait sans
+  // bruit, ou s ouvrirait jusqu a prendre un nom de fichier pour une preuve.
+  it("②b la forme en CAPITALES des en-tetes est une preuve, un nom de fichier non", () => {
+    const code = zitateImCode();
+    const f517 = [...(code.get(517) || [])];
+    expect(f517.some((f) => f.includes("styles.js"))).toBe(true);
+    expect(f517.length).toBeGreaterThanOrEqual(2);
+    // Et le motif lui-meme, JOUE et pas relu : on le prend dans la commande
+    // du compilateur (jamais recopie ici, sinon le banc garderait sa propre
+    // copie) et on lui soumet les formes qui doivent passer et celles qui ne
+    // doivent pas.
+    const brut = readFileSync(join(RACINE, "scripts", "v10", "loi", "wortlaut-abdeckung.mjs"), "utf8");
+    const cmd = (brut.match(/git grep -o (-i )?-E "([^"]+)"/) || []);
+    expect(cmd[1], "la casse est ouverte").toBe("-i ");
+    const motif = new RegExp(cmd[2], "i");
+    for (const oui of ["WORTLAUT 517", "Wortlaut 517", "clause 520", "CLAUSE 520", "clause n°307"])
+      expect(motif.test(oui), oui + " doit compter").toBe(true);
+    for (const non of ["wortlaut-474", "WORTLAUT-ABDECKUNG 455", "wortlaut_308", "n°307"])
+      expect(motif.test(non), non + " ne doit PAS compter").toBe(false);
+  });
+
   it("③ la compilation ecrit le document, nomme la dette et les ambigus separement", () => {
     const r = kompiliere();
     const doc = readFileSync(join(RACINE, "docs", "AUTOPILOT", "V10", "WORTLAUT-ABDECKUNG.md"), "utf8");

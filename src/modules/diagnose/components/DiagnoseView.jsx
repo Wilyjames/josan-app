@@ -94,7 +94,7 @@ import GateSweepTafel from "./GateSweepTafel.jsx";
 // 24.09.2026 — le MÊME registre que le tableau ci-dessous : le contrôle ⑥ et
 //  la surface qui le montre lisent un seul fichier, jamais deux vérités.
 import GATE_SWEEP from "../../../diagnose/gate-sweep.json";
-// clause 519 : la porte qui retire une cloche, la MEME que les sentinelles.
+// clause 520 : la porte qui retire une cloche, la MEME que les sentinelles.
 import { notificationsRepository } from "../../notifications/repository.js";
 
 // 05.09.2026, ronde PREMIUM — LA TEINTE DU FEU EST UNE CLASSE, PLUS UNE
@@ -169,7 +169,7 @@ function StatusKarte({ stufe, ic, titel, wert, hint, children }) {
 // ============================================================
 const SCHWERE_ICON = { fehler: "🔴", warnung: "🟠", hinweis: "🟢" };
 
-/** LES RÉPARATIONS QUI ONT VRAIMENT UNE PORTE (clause 519, 08.10.2026).
+/** LES RÉPARATIONS QUI ONT VRAIMENT UNE PORTE (clause 520, 08.10.2026).
  *
  *  Une entrée par contrôle, et seulement quand le geste existe DÉJÀ
  *  ailleurs : on ne fabrique pas une seconde mécanique de suppression pour

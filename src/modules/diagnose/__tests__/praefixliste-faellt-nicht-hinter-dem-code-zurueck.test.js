@@ -46,7 +46,7 @@ function quellDateien(dir, aus = []) {
   return aus;
 }
 
-/** LE GESTE DE RANGER, PAS LE NOM DU MAGASIN (08.10.2026, clause 519).
+/** LE GESTE DE RANGER, PAS LE NOM DU MAGASIN (08.10.2026, clause 520).
  *
  *  Cette expression cherchait « localStorage.setItem( », c'est à dire un
  *  NOM. Deux modules reçoivent leur magasin en PARAMÈTRE et écrivent
