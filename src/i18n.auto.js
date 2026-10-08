@@ -1,6 +1,16 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 08.10.2026 - Wortlaut 516 : le Leistungsnachweis nait du plan sur les vraies donnees, ce qui manque s ecrit dedans
+    "Leistungsnachweis abgeleitet": "Justificatif de prestation dérivé",
+    "Dokument öffnen": "Ouvrir le document",
+    "LNW-Typ des Kunden bestätigen": "Confirmer le type de LN du client",
+    "Für diesen Kunden ist in den Stammdaten kein LNW-Typ geregelt. Der Nachweis wurde auf dem Standard-Vordruck angelegt; der Typ ist beim Kunden zu bestätigen.": "Aucun type de LN n'est réglé pour ce client dans les données de base. Le justificatif a été créé sur le formulaire standard ; le type est à confirmer chez le client.",
+    "Im Wochenplan trägt diese Baustelle keinen Kunden.": "Dans le planning hebdomadaire, ce chantier ne porte aucun client.",
+    "Auf keiner Schicht dieser Baustelle ist eine Sakra geplant. Der Nachweis geht an das ganze Team, bis eine Sakra eingetragen ist.": "Aucune Sakra n'est planifiée sur les postes de ce chantier. Le justificatif va à toute l'équipe jusqu'à ce qu'une Sakra soit inscrite.",
+    "Unterschrieben": "Signé",
+    "Aus dem Wochenplan abgeleitete Leistungsnachweise": "Justificatifs de prestation dérivés du planning hebdomadaire",
+    "Noch kein Leistungsnachweis aus dem Wochenplan abgeleitet.": "Aucun justificatif de prestation n'a encore été dérivé du planning hebdomadaire.",
     // 08.10.2026 - Wortlaut 514 : les heures du plan avertissent, elles ne bloquent plus
     "Zeile trägt noch Planzeiten.": "ligne porte encore des heures du plan.",
     "Zeilen tragen noch Planzeiten.": "lignes portent encore des heures du plan.",
@@ -13483,6 +13493,16 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 08.10.2026 - Wortlaut 516 : le Leistungsnachweis nait du plan sur les vraies donnees, ce qui manque s ecrit dedans
+    "Leistungsnachweis abgeleitet": "Performance record derived",
+    "Dokument öffnen": "Open document",
+    "LNW-Typ des Kunden bestätigen": "Confirm the customer's LN type",
+    "Für diesen Kunden ist in den Stammdaten kein LNW-Typ geregelt. Der Nachweis wurde auf dem Standard-Vordruck angelegt; der Typ ist beim Kunden zu bestätigen.": "No LN type is set for this customer in the master data. The record was created on the standard form; the type must be confirmed for the customer.",
+    "Im Wochenplan trägt diese Baustelle keinen Kunden.": "In the weekly plan this site has no customer.",
+    "Auf keiner Schicht dieser Baustelle ist eine Sakra geplant. Der Nachweis geht an das ganze Team, bis eine Sakra eingetragen ist.": "No Sakra is planned on any shift of this site. The record goes to the whole team until a Sakra is entered.",
+    "Unterschrieben": "Signed",
+    "Aus dem Wochenplan abgeleitete Leistungsnachweise": "Performance records derived from the weekly plan",
+    "Noch kein Leistungsnachweis aus dem Wochenplan abgeleitet.": "No performance record has been derived from the weekly plan yet.",
     // 08.10.2026 - Wortlaut 514 : les heures du plan avertissent, elles ne bloquent plus
     "Zeile trägt noch Planzeiten.": "line still carries planned times.",
     "Zeilen tragen noch Planzeiten.": "lines still carry planned times.",
@@ -26944,6 +26964,16 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 08.10.2026 - Wortlaut 516 : le Leistungsnachweis nait du plan sur les vraies donnees, ce qui manque s ecrit dedans
+    "Leistungsnachweis abgeleitet": "Hizmet belgesi türetildi",
+    "Dokument öffnen": "Belgeyi aç",
+    "LNW-Typ des Kunden bestätigen": "Müşterinin LN türünü onayla",
+    "Für diesen Kunden ist in den Stammdaten kein LNW-Typ geregelt. Der Nachweis wurde auf dem Standard-Vordruck angelegt; der Typ ist beim Kunden zu bestätigen.": "Bu müşteri için ana verilerde LN türü belirlenmemiş. Belge standart formda oluşturuldu; tür müşteride onaylanmalı.",
+    "Im Wochenplan trägt diese Baustelle keinen Kunden.": "Haftalık planda bu şantiyenin müşterisi yok.",
+    "Auf keiner Schicht dieser Baustelle ist eine Sakra geplant. Der Nachweis geht an das ganze Team, bis eine Sakra eingetragen ist.": "Bu şantiyenin hiçbir vardiyasında Sakra planlanmamış. Bir Sakra girilene kadar belge tüm ekibe gider.",
+    "Unterschrieben": "İmzalandı",
+    "Aus dem Wochenplan abgeleitete Leistungsnachweise": "Haftalık plandan türetilen hizmet belgeleri",
+    "Noch kein Leistungsnachweis aus dem Wochenplan abgeleitet.": "Haftalık plandan henüz hizmet belgesi türetilmedi.",
     // 08.10.2026 - Wortlaut 514 : les heures du plan avertissent, elles ne bloquent plus
     "Zeile trägt noch Planzeiten.": "satır hâlâ plan saatleri taşıyor.",
     "Zeilen tragen noch Planzeiten.": "satır hâlâ plan saatleri taşıyor.",
@@ -40405,6 +40435,16 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 08.10.2026 - Wortlaut 516 : le Leistungsnachweis nait du plan sur les vraies donnees, ce qui manque s ecrit dedans
+    "Leistungsnachweis abgeleitet": "Dowód wykonania wyprowadzony",
+    "Dokument öffnen": "Otwórz dokument",
+    "LNW-Typ des Kunden bestätigen": "Potwierdź typ LN klienta",
+    "Für diesen Kunden ist in den Stammdaten kein LNW-Typ geregelt. Der Nachweis wurde auf dem Standard-Vordruck angelegt; der Typ ist beim Kunden zu bestätigen.": "Dla tego klienta w danych podstawowych nie ustalono typu LN. Dokument utworzono na formularzu standardowym; typ należy potwierdzić u klienta.",
+    "Im Wochenplan trägt diese Baustelle keinen Kunden.": "W planie tygodniowym ta budowa nie ma klienta.",
+    "Auf keiner Schicht dieser Baustelle ist eine Sakra geplant. Der Nachweis geht an das ganze Team, bis eine Sakra eingetragen ist.": "Na żadnej zmianie tej budowy nie zaplanowano Sakry. Dokument trafia do całego zespołu, dopóki nie zostanie wpisana Sakra.",
+    "Unterschrieben": "Podpisano",
+    "Aus dem Wochenplan abgeleitete Leistungsnachweise": "Dowody wykonania wyprowadzone z planu tygodniowego",
+    "Noch kein Leistungsnachweis aus dem Wochenplan abgeleitet.": "Z planu tygodniowego nie wyprowadzono jeszcze żadnego dowodu wykonania.",
     // 08.10.2026 - Wortlaut 514 : les heures du plan avertissent, elles ne bloquent plus
     "Zeile trägt noch Planzeiten.": "wiersz nadal zawiera godziny z planu.",
     "Zeilen tragen noch Planzeiten.": "wierszy nadal zawiera godziny z planu.",
@@ -53872,6 +53912,16 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 08.10.2026 - Wortlaut 516 : le Leistungsnachweis nait du plan sur les vraies donnees, ce qui manque s ecrit dedans
+    "Leistungsnachweis abgeleitet": "Dovadă de prestație derivată",
+    "Dokument öffnen": "Deschide documentul",
+    "LNW-Typ des Kunden bestätigen": "Confirmă tipul de LN al clientului",
+    "Für diesen Kunden ist in den Stammdaten kein LNW-Typ geregelt. Der Nachweis wurde auf dem Standard-Vordruck angelegt; der Typ ist beim Kunden zu bestätigen.": "Pentru acest client nu este stabilit niciun tip de LN în datele de bază. Documentul a fost creat pe formularul standard; tipul trebuie confirmat la client.",
+    "Im Wochenplan trägt diese Baustelle keinen Kunden.": "În planul săptămânal acest șantier nu are client.",
+    "Auf keiner Schicht dieser Baustelle ist eine Sakra geplant. Der Nachweis geht an das ganze Team, bis eine Sakra eingetragen ist.": "Pe nicio tură a acestui șantier nu este planificată o Sakra. Documentul merge la întreaga echipă până când este înscrisă o Sakra.",
+    "Unterschrieben": "Semnat",
+    "Aus dem Wochenplan abgeleitete Leistungsnachweise": "Dovezi de prestație derivate din planul săptămânal",
+    "Noch kein Leistungsnachweis aus dem Wochenplan abgeleitet.": "Nicio dovadă de prestație nu a fost încă derivată din planul săptămânal.",
     // 08.10.2026 - Wortlaut 514 : les heures du plan avertissent, elles ne bloquent plus
     "Zeile trägt noch Planzeiten.": "rând poartă încă ore din plan.",
     "Zeilen tragen noch Planzeiten.": "rânduri poartă încă ore din plan.",

@@ -355,6 +355,9 @@ export function lnwTypAusName(name) {
   if (!n) return null;
   if (/(^|[^A-Z0-9])INFRA\s?GO([^A-Z0-9]|$)/.test(n)) return LNW_INFRAGO;
   if (/(^|[^A-Z0-9])FWD([^A-Z0-9]|$)/.test(n)) return LNW_FWD;
+  // 516 : « Fahrwegdienste » EST le FWD (DB Fahrwegdienste GmbH) ; le nom
+  // écrit en toutes lettres dans le plan déduit le même gabarit que le sigle.
+  if (/FAHRWEGDIENST/.test(n)) return LNW_FWD;
   if (/(^|[^A-Z0-9])FSG([^A-Z0-9]|$)/.test(n)) return LNW_FSG;
   return null;
 }
