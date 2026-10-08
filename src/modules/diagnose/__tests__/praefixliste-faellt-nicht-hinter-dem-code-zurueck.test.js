@@ -187,6 +187,11 @@ const DYNAMISCHE_STELLEN = [
   "legacy/App.jsx  k",
   "lib/assistent/gedaechtnis.js  key",
   "lib/sitzungsmagazin.js  k",
+  // 08.10.2026, arrivé avec le socle du jour : `lib/storage.js` balaie les
+  // tranches « spiegel:<préfixe> » qu'une version d'avant un correctif
+  // aurait pu recopier. Il parcourt des clés DÉJÀ posées pour les retirer,
+  // sur une copie de la liste, et n'en invente aucune.
+  "lib/storage.js  k",
   "lib/storage.js  key",
   // 01.10.2026 · L6 — regardé à la main : `platteLesen`, `platteSchreiben` et
   // `platteLoeschen` ne reçoivent que les trois clés UNTERWEGS_* de
