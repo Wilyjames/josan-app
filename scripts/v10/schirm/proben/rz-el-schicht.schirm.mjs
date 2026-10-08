@@ -57,6 +57,17 @@
 //      du plan (`zellenEntscheidung` → `darfEingeplantWerden`, l.5430) juge
 //      le nom AVEC la fonction déjà posée dans la cellule.
 //
+//  AUDIT DU 08.10.2026 (lot 2), relu dans App.jsx. Le chemin a changé sur
+//  quatre points, et la recette les suit : ① la tuile est celle de la ligne
+//  « Neue Baustelle » de la grille en lignes (clause 374), et le jour neuf
+//  naît SANS heure (Wortlaut 374 : « c est tjrs a nous meme de mettre
+//  l heure »), marqué seulement « geplant » ; ② l'heure et l'A-Nr sont des
+//  GeduldigesFeld qui n'écrivent qu'au blur, le Kunde une NamensWahl (ancre
+//  `k2-kunde-feld`) ; ③ « Gemeldet als » est une NamensWahl (ancre
+//  `k2-gemeldet-feld`) qui écrit à la sortie et dit son refus sous le champ ;
+//  ④ le statut du jour est une JosanWahl. Les helpers partagés lisent la
+//  grille en lignes (`_rz-el-gemeinsam.mjs`).
+//
 //  Tout se fait DANS LA SECTION DU JOUR (`.k2-day`, l.5665) : un Kasten en
 //  rend une par jour allumé, chacune avec sa table d'équipe, son bouton
 //  « + Mitarbeiter » et son statut. `tagAbschnitt` en donne l'index.
@@ -154,6 +165,11 @@ const zeileAnlegen = (page, abschnitt) => page.evaluate((abschnitt) => {
  *  pousser en fin de `pers`. `feld` vaut "funktion" (le `<select>`) ou
  *  "gemeldet" (le premier `input.k2-in.cell` de la ligne : le second est
  *  « Abgerechnet als »). */
+//  AUDIT DU 08.10.2026 (lot 2). « Gemeldet als » est une NamensWahl depuis
+//  W3/W5 (App.jsx, `<NamensWahl anker="k2-gemeldet">`) : son champ porte
+//  l'ancre `k2-gemeldet-feld`, et il n'écrit qu'à la SORTIE (`onBlur` puis
+//  `abschliessen`), jamais à la frappe. On le vise par son ancre ; le premier
+//  `input.k2-in.cell` de la ligne reste le repli.
 const zeileSetzen = (page, abschnitt, feld, wert) => page.evaluate(({ abschnitt, feld, wert }) => {
   const tg = [...document.querySelectorAll("#k2-detail .k2-day")][abschnitt];
   if (!tg) return { ok: false, grund: `la section du jour n° ${abschnitt} manque au Kasten` };
@@ -161,7 +177,7 @@ const zeileSetzen = (page, abschnitt, feld, wert) => page.evaluate(({ abschnitt,
   const tr = zeilen[zeilen.length - 1];
   if (!tr) return { ok: false, grund: "aucune ligne de Mitarbeiter dans le Kasten" };
   const el = feld === "funktion" ? tr.querySelector("select.k2-in.cell")
-    : [...tr.querySelectorAll("input.k2-in.cell")][0];
+    : (tr.querySelector('input[data-anker="k2-gemeldet-feld"]') || [...tr.querySelectorAll("input.k2-in.cell")][0]);
   if (!el) return { ok: false, grund: `le champ « ${feld} » manque à la ligne` };
   el.scrollIntoView({ block: "center" });
   if (el.tagName === "SELECT") {
@@ -188,7 +204,7 @@ const zeileVerlassen = (page, abschnitt) => page.evaluate((abschnitt) => {
   const tg = [...document.querySelectorAll("#k2-detail .k2-day")][abschnitt];
   const zeilen = tg ? [...tg.querySelectorAll("table.k2-team:not(.k2-mat) tbody tr")] : [];
   const tr = zeilen[zeilen.length - 1];
-  const el = tr ? [...tr.querySelectorAll("input.k2-in.cell")][0] : null;
+  const el = tr ? (tr.querySelector('input[data-anker="k2-gemeldet-feld"]') || [...tr.querySelectorAll("input.k2-in.cell")][0]) : null;
   if (!el) return false;
   if (el.blur) el.blur();
   el.dispatchEvent(new FocusEvent("blur", { bubbles: false }));
@@ -208,11 +224,21 @@ const zeileVerlassen = (page, abschnitt) => page.evaluate((abschnitt) => {
  *  tick de page se calculeraient sur le même état de départ, et le dernier
  *  effacerait les trois autres. Séparés, ils tombent quand même tous dans la
  *  fenêtre de repos de 400 ms de `schreibFile` : une seule écriture. */
+//
+//  AUDIT DU 08.10.2026 (lot 2). TROIS CHAMPS, TROIS PORTES, ET AUCUNE
+//  N'ÉCRIT À LA FRAPPE. L'heure (`input.k2-in.t`) et l'A-Nr sont des
+//  GeduldigesFeld : ils n'appellent `setDay` qu'au blur ou à Entrée
+//  (`onCommit`). Le Kunde est une NamensWahl (ancre `k2-kunde-feld`) : la
+//  datalist `k2-kunden` n'existe plus depuis la clause 310, et la recette ne
+//  trouvait plus le champ, si bien que le client n'était jamais posé, sans un
+//  mot. Chaque champ est donc posé, PUIS quitté par son propre blur, avec une
+//  pause entre deux : deux blurs coup sur coup sur le même jour se calculent
+//  sur le même état de départ (la perte d'écriture connue des champs onBlur).
 const tagFeldSetzen = (page, abschnitt, was, wert) => page.evaluate(({ abschnitt, was, wert }) => {
   const tg = [...document.querySelectorAll("#k2-detail .k2-day")][abschnitt];
   if (!tg) return { ok: false, grund: `la section du jour n° ${abschnitt} manque au Kasten` };
   const el = was === "uhrzeit" ? tg.querySelector("input.k2-in.t")
-    : was === "kunde" ? [...tg.querySelectorAll("input.k2-in")].find((e) => e.getAttribute("list") === "k2-kunden")
+    : was === "kunde" ? tg.querySelector('input[data-anker="k2-kunde-feld"]')
       : [...tg.querySelectorAll("input.k2-in.s")].filter((e) => !e.closest(".k2-rech"))[0];
   if (!el) return { ok: false, grund: `le champ « ${was} » manque à l'en-tête du jour` };
   el.scrollIntoView({ block: "center" });
@@ -223,34 +249,74 @@ const tagFeldSetzen = (page, abschnitt, was, wert) => page.evaluate(({ abschnitt
   return { ok: true };
 }, { abschnitt, was, wert });
 
-/** Le blur de l'heure du jour : `zeitSitzt` (App.jsx l.5811) écrit au blur. */
+/** Le blur d'un champ de l'en-tête du jour : c'est LUI qui écrit (heure et
+ *  A-Nr : `onCommit` du GeduldigesFeld ; Kunde : `onWahl` de la NamensWahl).
+ *  Rend aussi la valeur relue et le refus éventuel que le champ affiche. */
 const tagFeldVerlassen = (page, abschnitt, was) => page.evaluate(({ abschnitt, was }) => {
   const tg = [...document.querySelectorAll("#k2-detail .k2-day")][abschnitt];
-  const el = tg ? (was === "uhrzeit" ? tg.querySelector("input.k2-in.t") : null) : null;
+  if (!tg) return false;
+  const el = was === "uhrzeit" ? tg.querySelector("input.k2-in.t")
+    : was === "kunde" ? tg.querySelector('input[data-anker="k2-kunde-feld"]')
+      : [...tg.querySelectorAll("input.k2-in.s")].filter((e) => !e.closest(".k2-rech"))[0];
   if (!el) return false;
   if (el.blur) el.blur();
   el.dispatchEvent(new FocusEvent("blur", { bubbles: false }));
   return true;
 }, { abschnitt, was });
 
-/** Le statut DU JOUR (`select.k2-in.st-sel`, dans `.k2-foot` de la section). */
+/** Le statut DU JOUR. Depuis la clause 459 c'est une JosanWahl
+ *  (`.jw.k2-in.st-sel`, dans `.k2-foot` de la section) : sa valeur se lit dans
+ *  son bouton, et l'option vide (« Status » entre deux traits, classe
+ *  `jw-leer`) vaut vide. `select.k2-in.st-sel` reste lu s'il revient. */
 const statusLesen = (page, abschnitt) => page.evaluate((abschnitt) => {
   const tg = [...document.querySelectorAll("#k2-detail .k2-day")][abschnitt];
-  const s = tg ? tg.querySelector("select.k2-in.st-sel") : null;
-  return s ? s.value : null;
+  if (!tg) return null;
+  const s = tg.querySelector("select.k2-in.st-sel");
+  if (s) return s.value;
+  const jw = tg.querySelector(".jw.k2-in.st-sel");
+  if (!jw) return null;
+  const w = jw.querySelector(".jw-wert");
+  if (!w || w.classList.contains("jw-leer")) return "";
+  const txt = (w.textContent || "").replace(/\s+/g, " ").trim();
+  const strich = String.fromCharCode(0x2014);
+  return txt.startsWith(strich) && txt.endsWith(strich) ? "" : txt;
 }, abschnitt);
 
-const statusSetzen = (page, abschnitt, wert) => page.evaluate(({ abschnitt, wert }) => {
-  const tg = [...document.querySelectorAll("#k2-detail .k2-day")][abschnitt];
-  const s = tg ? tg.querySelector("select.k2-in.st-sel") : null;
-  if (!s) return { ok: false, grund: "le sélecteur de statut manque à la section du jour" };
-  const opt = [...s.options].find((x) => x.value === String(wert));
-  if (!opt) return { ok: false, grund: `le statut « ${wert} » n'est pas offert`, angeboten: [...s.options].map((o) => o.value) };
-  s.scrollIntoView({ block: "center" });
-  Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(s, opt.value);
-  s.dispatchEvent(new Event("change", { bubbles: true }));
-  return { ok: true };
-}, { abschnitt, wert });
+/** Pose le statut du jour : on ouvre la feuille de la JosanWahl de CETTE
+ *  section, on choisit la ligne dont le texte est exactement `wert`, puis on
+ *  relit le bouton. */
+const statusSetzen = async (page, abschnitt, wert) => {
+  const auf = await page.evaluate(({ abschnitt, wert }) => {
+    const tg = [...document.querySelectorAll("#k2-detail .k2-day")][abschnitt];
+    if (!tg) return { ok: false, grund: "la section du jour manque" };
+    const s = tg.querySelector("select.k2-in.st-sel");
+    if (s) {
+      const opt = [...s.options].find((x) => x.value === String(wert));
+      if (!opt) return { ok: false, grund: `le statut « ${wert} » n'est pas offert`, angeboten: [...s.options].map((o) => o.value) };
+      s.scrollIntoView({ block: "center" });
+      Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(s, opt.value);
+      s.dispatchEvent(new Event("change", { bubbles: true }));
+      return { ok: true, nativ: true };
+    }
+    const k = tg.querySelector(".jw.k2-in.st-sel .jw-knopf");
+    if (!k) return { ok: false, grund: "le sélecteur de statut manque à la section du jour" };
+    if (k.disabled) return { ok: false, grund: "le sélecteur de statut est fermé (lecture seule)" };
+    k.scrollIntoView({ block: "center" });
+    if (k.getAttribute("aria-expanded") !== "true") k.click();
+    return { ok: true, nativ: false };
+  }, { abschnitt, wert });
+  if (!auf.ok || auf.nativ) return auf;
+  await new Promise((r) => setTimeout(r, 300));
+  return page.evaluate((wert) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const zeilen = [...document.querySelectorAll(".jw-blatt .jw-zeile")];
+    const z = zeilen.find((x) => n((x.querySelector(".jw-zeile-t") || x).textContent) === n(wert));
+    if (!z) return { ok: false, grund: `le statut « ${wert} » n'est pas offert`, angeboten: zeilen.map((x) => n(x.textContent)).slice(0, 20) };
+    if (z.disabled) return { ok: false, grund: `le statut « ${wert} » est fermé` };
+    z.click();
+    return { ok: true };
+  }, wert);
+};
 
 export const probe = {
   nom: "rz-el-schicht",
@@ -401,11 +467,29 @@ export const probe = {
         schritte.abschnitt_kopf = ab0;
         if (!ab0.ok) return { ok: false, beansprucht, schritte, grund: `la section du jour manque au Kasten neuf : ${ab0.grund}` };
         schritte.name = await feldSetzen(page, "input.k2-name", k.bs.name, { wurzel: "#k2-detail" });
+        await o.attendre(600);
+        // AUDIT DU 08.10.2026 (lot 2) : chaque champ posé PUIS quitté, une
+        // pause entre deux. Avant, seule l'heure recevait son blur ; l'A-Nr
+        // restait en suspens jusqu'au focus suivant, et le Kunde n'était
+        // jamais trouvé (ancre `k2-kunde-feld`, plus de datalist).
         schritte.uhrzeit = await tagFeldSetzen(page, ab0.index, "uhrzeit", k.zeit);
-        if (k.bs.kunde) schritte.kunde = await tagFeldSetzen(page, ab0.index, "kunde", k.bs.kunde);
-        if (k.bs.anr) schritte.anr = await tagFeldSetzen(page, ab0.index, "anr", k.bs.anr);
-        await tagFeldVerlassen(page, ab0.index, "uhrzeit");
+        await o.attendre(300);
+        schritte.uhrzeit_verlassen = await tagFeldVerlassen(page, ab0.index, "uhrzeit");
+        await o.attendre(900);
+        if (k.bs.kunde) {
+          schritte.kunde = await tagFeldSetzen(page, ab0.index, "kunde", k.bs.kunde);
+          await o.attendre(300);
+          schritte.kunde_verlassen = await tagFeldVerlassen(page, ab0.index, "kunde");
+          await o.attendre(900);
+        }
+        if (k.bs.anr) {
+          schritte.anr = await tagFeldSetzen(page, ab0.index, "anr", k.bs.anr);
+          await o.attendre(300);
+          schritte.anr_verlassen = await tagFeldVerlassen(page, ab0.index, "anr");
+        }
         await o.attendre(SCHREIBEN_MS);
+        const kopfGelesen = await kastenLesen(page, ab0.index);
+        schritte.kopf_relu = { uhrzeit: kopfGelesen.uhrzeit, kunde: kopfGelesen.kunde, anr: kopfGelesen.anr };
       }
 
       // 3b. LES LIGNES : une par homme, jamais deux fois le même.
@@ -423,7 +507,12 @@ export const probe = {
         if (!neu.ok) return { ok: false, beansprucht, schritte, grund: neu.grund };
         await o.attendre(900);
         const funktion = await zeileSetzen(page, ab.index, "funktion", l.code);
+        // AUDIT DU 08.10.2026 (lot 2) : la liste des noms que propose la
+        // NamensWahl dépend de la fonction de la ligne (`maEintraegeFuer`) ;
+        // on laisse React rendre la fonction posée avant de taper le nom.
+        await o.attendre(600);
         const gemeldet = await zeileSetzen(page, ab.index, "gemeldet", l.nom);
+        await o.attendre(300);
         await zeileVerlassen(page, ab.index);
         await o.attendre(SCHREIBEN_MS);
         // ============================================================
@@ -444,15 +533,20 @@ export const probe = {
         // ============================================================
         const toasts = await page.evaluate(() => [...document.querySelectorAll(".toasts .toast, .toast")]
           .map((t) => String(t.innerText || "").replace(/\s+/g, " ").trim()).filter(Boolean).slice(0, 4));
+        // AUDIT DU 08.10.2026 (lot 2) : un nom refusé par la porte ne passe
+        // plus seulement par un toast ; la NamensWahl l'écrit SOUS le champ
+        // (`data-anker="k2-gemeldet-refus"`). On relit les deux.
         const posee = await page.evaluate(({ abschnitt }) => {
           const tg = [...document.querySelectorAll("#k2-detail .k2-day")][abschnitt];
           const zeilen = tg ? [...tg.querySelectorAll("table.k2-team:not(.k2-mat) tbody tr")] : [];
           const tr = zeilen[zeilen.length - 1];
-          const el = tr ? [...tr.querySelectorAll("input.k2-in.cell")][0] : null;
-          return el ? String(el.value || "") : null;
+          const el = tr ? (tr.querySelector('input[data-anker="k2-gemeldet-feld"]') || [...tr.querySelectorAll("input.k2-in.cell")][0]) : null;
+          const refus = tr ? tr.querySelector('[data-anker="k2-gemeldet-refus"]') : null;
+          return { wert: el ? String(el.value || "") : null, refus: refus ? String(refus.textContent || "").replace(/\s+/g, " ").trim() : "" };
         }, { abschnitt: ab.index });
+        if (posee.refus) toasts.push(posee.refus);
         if (toasts.length) o.mesure(`schicht:${l.nom}:toasts`, toasts);
-        schritte.zeilen.push({ nom: l.nom, code: l.code, funktion, gemeldet, relu_apres_blur: posee, toasts });
+        schritte.zeilen.push({ nom: l.nom, code: l.code, funktion, gemeldet, relu_apres_blur: posee.wert, refus_am_feld: posee.refus, toasts });
       }
 
       schritte.gelesen = await kastenLesen(page, ab.index);

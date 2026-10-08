@@ -47,7 +47,7 @@
 // ============================================================
 import {
   WORTE, anfangRolle, zumDokumentation, schirmLesen,
-  zeitraumWaehlen, datumSetzen, inhaltAnzeigen,
+  zeitraumWaehlen, datumSetzen, inhaltAnzeigen, protokollSetzen,
   fangeDownload, ablage, pdfLesen, klick,
   KAMPAGNE_TAGE, KAMPAGNE_JAHR, dateinameFuer, enthaelt, ohneAnfuehrung, warten,
 } from "./_rz-dok-gemeinsam.mjs";
@@ -89,6 +89,11 @@ export const probe = {
     o.ok(!!kopf && kopf.dateiname === erwarteterName,
       `l'écran annonce « ${erwarteterName} » (lu : « ${kopf && kopf.dateiname} »)`);
 
+    // AUDIT DU 08.10.2026 (lot 2) : les pastilles « N Vorgänge im Verlauf » et
+    // « N aus dem Archiv » ne naissent que case « Vorgangsprotokoll » cochée
+    // (décision ⑨ du 12.09, décochée à l'ouverture). La recette la coche,
+    // comme l'homme qui veut voir le journal de l'année.
+    o.ok(await protokollSetzen(page, true), `la case du Vorgangsprotokoll est cochée (sans elle, aucune pastille du journal)`);
     // Une année de journal et sept magasins : on lui laisse trois minutes.
     const vor = await inhaltAnzeigen(page, { sekunden: 200 });
     o.mesure("vorschau_jahr", vor);

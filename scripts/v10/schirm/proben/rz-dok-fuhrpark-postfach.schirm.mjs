@@ -205,6 +205,15 @@ export const probe = {
     o.mesure("fiche_vor_temoin", fiche);
     o.ok(!!fiche, "la fiche du Fahrzeugpostfach est montée (.modal-bg > .modal)");
     if (!fiche) return;
+    // AUDIT DU 08.10.2026 (lot 2) : GARDE AVANT D'ÉCRIRE. Le témoin se dépose
+    // dans la fiche OUVERTE ; on vérifie qu'elle est celle du véhicule visé
+    // (son titre « 📮 Fahrzeugpostfach · <Kennzeichen> … » porte le
+    // Kennzeichen de la carte), sinon rien n'est déposé.
+    const zielKz = String(ziel.titel || "").replace(/^🚗\s*/, "").split("·")[0].trim();
+    o.mesure("fiche_kennzeichen", { erwartet: zielKz, titel: fiche.titel });
+    o.ok(!!zielKz && String(fiche.titel || "").includes(zielKz),
+      `la fiche ouverte est celle de « ${zielKz} » (titre lu : « ${fiche.titel} ») : le témoin peut y être déposé`);
+    if (!zielKz || !String(fiche.titel || "").includes(zielKz)) return;
 
     await toastsHorchen(page);
     const pfadTemoin = temoinSchreiben();
