@@ -18,7 +18,7 @@
 //  complément. Lecture seule : aucune saisie, aucune version créée.
 // ============================================================
 import { naviZu } from "./_a9-navi.mjs";
-import { ORAKEL, NAME, euro, gleich, anfang } from "./_vt2609-gemeinsam.mjs";
+import { ORAKEL, NAME, eur as euro, gleich, anfang } from "./_vt2609-gemeinsam.mjs";
 
 export const probe = {
   nom: "vt2609-satz-datiert",
