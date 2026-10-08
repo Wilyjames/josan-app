@@ -47,7 +47,9 @@ import { urlaubsAnspruchStandard } from "../../../lib/vertrag.js";
 import PflichtenDeckung from "../../pflichten/components/PflichtenDeckung.jsx";
 import AufgabenKetteBlock from "../../ketten/components/AufgabenKetteBlock.jsx";
 import { KETTE_AUFNAHME, aufnahmeLage } from "../../../lib/ketten/aufnahme.js";
-import { funktionsKuerzel, funktionsCode, FUNKTIONS_KATALOG } from "../../../lib/funktionen.js";
+import { funktionsKuerzel, funktionsCode, FUNKTIONS_KATALOG, normFunktion } from "../../../lib/funktionen.js";
+// clause 519 : la MEME garde du catalogue que la porte de la Zuordnung.
+import { normCodes } from "../../../lib/funktionsliste.js";
 import {
   DOKUMENT_KATEGORIEN, KOSTEN_KATEGORIEN, KOSTEN_VERTEILUNG,
   kategorieLabel, kostenKategorieLabel, verteilungLabel, statusInfo,
@@ -910,10 +912,32 @@ function MaDokumente({ vw, maId, mitarbeiter, toast, akteur, rolle = "", darfRue
     return e.grund === "sitzung" ? tt(NICHT_GESENDET) : haltGrundSatz(e.grund);
   };
 
+  //  08.10.2026 · CLAUSE 519 — « PAS DE FONCTION SANS CODE », ICI AUSSI.
+  //
+  //  Ce champ écrit la MÊME donnée que la Zuordnung (clause 519 : plusieurs
+  //  fonctions à la fois, modifiables à tout moment), mais il l'écrivait en
+  //  texte libre et SANS la garde du catalogue. La porte de la Zuordnung,
+  //  elle, refuse depuis toujours, et sa raison est écrite chez elle :
+  //  « `normCodes` efface ce qui ne désigne aucune fonction du catalogue, et
+  //  refuser ici vaut mieux que d'écrire une liste raccourcie en silence. »
+  //  Sans cette garde, « 100 SL » au lieu de « 100 SI » s'enregistrait, puis
+  //  tombait au premier `normCodes` d'un lecteur : la personne croyait avoir
+  //  classé un homme, et rien n'avait été classé.
+  //
+  //  ON REFUSE, ON NE RACCOURCIT PAS, et le refus NOMME ce qu'il refuse :
+  //  une liste silencieusement écourtée est pire qu'une erreur, parce qu'elle
+  //  a l'air d'avoir marché.
   const speichernFn = async () => {
     const arr = fnText.split(",").map((s) => clean(s)).filter(Boolean);
+    const gueltig = normCodes(arr);
+    const abgelehnt = arr.filter((x) => !normFunktion(x));
+    if (abgelehnt.length) {
+      toast && toast("⛔ " + tt("Keine dieser Funktionen steht im Katalog")
+        + " : " + abgelehnt.join(", "), "err");
+      return;
+    }
     const vorher = stempelNehmen();
-    await vw.funktionenSetzen(maId, arr);
+    await vw.funktionenSetzen(maId, gueltig);
     const wort = zurueckgehalten(vorher);
     if (wort) { toast && toast("⛔ " + wort, "err"); return; }
     toast && toast("✓ " + tt("Funktionen gespeichert"));

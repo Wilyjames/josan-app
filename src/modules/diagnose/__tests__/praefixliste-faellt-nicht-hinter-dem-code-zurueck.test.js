@@ -191,6 +191,11 @@ const DYNAMISCHE_STELLEN = [
   // tranches « spiegel:<préfixe> » qu'une version d'avant un correctif
   // aurait pu recopier. Il parcourt des clés DÉJÀ posées pour les retirer,
   // sur une copie de la liste, et n'en invente aucune.
+  // Chaîne 14, clause 480, la même entrée couvre un second endroit : `sGetPraefix`
+  // (storage.js) LIT `localStorage.getItem(k)` pour des clefs qu'il vient
+  // d'énumérer dans localStorage même, filtrées par le préfixe demandé. Il
+  // n'écrit rien et ne fabrique aucun nom : aucune clef neuve ne peut en
+  // sortir.
   "lib/storage.js  k",
   "lib/storage.js  key",
   // 01.10.2026 · L6 — regardé à la main : `platteLesen`, `platteSchreiben` et

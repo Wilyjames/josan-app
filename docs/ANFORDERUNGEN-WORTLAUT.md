@@ -9344,3 +9344,38 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    le GESTE, jamais le nom de celui qui le fait.]
 
 [Coordination, 08.10.2026 vers 19 h 20. Incident des cinq comptes de test clos, sur l ordre de Wilfrid donné à la fenêtre du test d entreprise (« oui retire les 5 comptes ») : lecture seule d abord (aucune clé étrangère, aucune session, aucune ligne au journal ; seulement cinq auth.users, cinq identités, cinq profiles), sauvegarde des quinze lignes, retrait en une transaction gardée (exactement cinq profils role disposition et cinq comptes p-rolle-*@josan-test.invalid créés entre 16:15 et 16:16 UTC jamais connectés, sinon tout annulé), relecture : zéro compte p-*@josan-test.invalid en production ; rien d autre touché. L outil rollen-konten.mjs exige désormais --staging ou --prod et --help ne fait rien (778e85e60).]
+
+
+« On doit pouvoir  zuordnen  plusieurs foncrions a un meme mitarbeiter » (08.10.2026, Wilfrid, CEO, dans la fenêtre du Wochenplan, en redite de la clause 519)
+
+[→ (521) ON ASSIGNE PLUSIEURS FONCTIONS EN UN SEUL GESTE, PAS UNE PAR CLIC.
+   Reçu le 08.10.2026. LA REDITE EST LE RENSEIGNEMENT : la clause 519 avait
+   rendu la Zuordnung multiple et modifiable, et Wilfrid redemande la même
+   chose. Deux causes, et toutes deux vraies.
+   ① CE QUI ÉTAIT FAIT N'ÉTAIT PAS EN LIGNE. La 519 vit sur le socle et part
+     avec la chaîne ; l'app que Wilfrid regarde porte encore l'ancien écran.
+     « Non déployé = inexistant » vaut aussi pour ce qu'on vient de finir :
+     tant que ce n'est pas servi, répondre « c'est fait » est faux de son
+     point de vue, et c'est le sien qui compte.
+   ② ET LA 519 NE RÉPONDAIT QU'À MOITIÉ. L'écran assignait UNE fonction par
+     clic : choisir dans une liste déroulante, valider, recommencer. Trois
+     fonctions demandaient trois gestes. « Pouvoir en assigner plusieurs »
+     veut dire les cocher ensemble et les poser d'un coup. Une liste
+     déroulante ne rend qu'UNE valeur ; elle est remplacée par des cases.
+   UNE SEULE ÉCRITURE POUR TOUTE LA POIGNÉE, et ce n'est pas qu'un
+   raccourci : trois appels auraient fait trois lignes de Verlauf et trois
+   cloches pour UNE décision. La porte prend une liste depuis toujours ; on
+   la lui donne entière.
+   LA LISTE DES CASES ENTRE DANS L'INVENTAIRE DU DÉFILEMENT (442, 457, 510),
+   aux cinq endroits, le jour où elle naît : le catalogue grandit, la boîte
+   non. C'est la leçon de la 510 appliquée tout de suite au lieu d'attendre
+   une capture.
+   ET LA MÊME GARDE DES DEUX CÔTÉS. Le champ des fonctions de la Verwaltung
+   écrit la MÊME donnée en texte libre séparé par des virgules, sans
+   catalogue : « 100 SL » au lieu de « 100 SI » s'enregistrait puis tombait
+   au premier lecteur, et la personne croyait avoir classé un homme. Il
+   refuse désormais, et il NOMME ce qu'il refuse, comme la porte de la
+   Zuordnung le fait depuis toujours : « refuser vaut mieux que d'écrire une
+   liste raccourcie en silence ». C'était le reste nommé de la clause 519.]
+
+[Clauses 512, 513 et 480, exécution. CHAÎNE 14 FAITE : 03be75974 en ligne sur les deux mondes le 08.10.2026 à 20 h 11, paquet index-CbCej41A.js, Version IDs staging 40ecbd14-c4c2-4656-a9b5-35a34d755651 et production 65363493-d4ad-434c-9029-2e04d196fb9c, une seule commande deploy:beide, DEPLOY_EXIT=0, témoin .deploy-zeuge.json. Elle porte la largeur de toutes les listes (512), la signature du Bauüberwacher en trois gestes (513) et le correctif de la charge d'écriture du journal (480 : l'archive par tranches d'un jour). Suite complète sur 29ea16503 de 18 h 29 à 19 h 03 avec six agents du test d'entreprise à côté : 29 780 verts, 18 rouges dans six fichiers de la famille sauvegarde, restauration, Werksreset et liste des préfixes, qui lisaient l'ancienne forme de l'archive ; corrigés par l'agent (03be75974), rejoués seuls. Vérifié par la coordination à 20 h 13 : josan-cockpit.de et le staging servent index-CbCej41A.js. Rapport détaillé de l'agent à suivre. En ligne depuis la chaîne 6 : 7 bis, 8, 8 bis, 9, 10, 11, 12, 13, 14. Chaîne 15 lancée à 20 h 16 sur 7f9900394 avec 516, 519, 520, 521 et l3-gate-2.]
