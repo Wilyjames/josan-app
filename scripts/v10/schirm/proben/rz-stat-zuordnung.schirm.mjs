@@ -33,68 +33,70 @@
 //  chercher) — ils vivent nus dans `.st-actions`, à l'intérieur de la carte
 //  `.kf-item` qui vient de basculer en mode manuel. On les retrouve donc
 //  par LA CARTE (bezeichnung + betrag), jamais par un label.
+//
+//  AUDIT LOT 7 (08.10.2026) · CINQ FAUTES DE L'INSTRUMENT, AUCUNE DU GESTE.
+//  (1) Le choix de la Baustelle cherchait `carte.querySelector("select")` :
+//      c'est une JosanWahl depuis la clause 459. « aucune carte en mode
+//      manuel (select nu) » sortait FAIL à chaque geste. Le choix passe par
+//      `waehlen()` (_hauswahl.mjs), dans la carte marquée, et se relit.
+//  (2) La carte se cherchait par `innerText.includes("50,00")` : une carte
+//      à 150,00 € la contient. Le montant se compare ENTIER, dans sa case.
+//  (3) La bezeichnung se cherchait par sous-chaîne dans toute la carte : le
+//      titre (`.kf-item-t`, « 💶 Kfz-Steuer », suivi d'une source entre
+//      crochets pour une position dérivée) se compare lui-même.
+//  (4) Le staging garde les Kfz-Kosten du LAUF 2 (septembre, octobre) : une
+//      carte encore ouverte de ce temps-là, au même libellé et au même
+//      montant, pouvait recevoir l'affectation du LAUF 3, et une carte déjà
+//      « manuell zugeordnet → B01 » du LAUF 2 suffisait au PASS. Seules les
+//      positions DATÉES dans la fenêtre du LAUF 3 (📅 26.11 au 09.12, écrit
+//      « 30.11.26 » par `dateLabel`) sont visées et relues.
+//  (5) Le PASS se juge par un COMPTE : le nombre de cartes « manuell
+//      zugeordnet → <Baustelle> » de ce libellé, de ce montant et de la
+//      fenêtre doit monter d'une unité ; une carte qui existait avant ne
+//      prouve plus le geste.
 // ============================================================
 import { gestenLesen, gesteErgebnis, warten, baustelleName } from "./_vt2609-kampagne.mjs";
 import { anfang } from "./_vt2609-gemeinsam.mjs";
 import { naviZu } from "./_a9-navi.mjs";
+import { selWaehlen, knopfIn, LAUF3_VON, LAUF3_BIS } from "./_rz-lot7-gemeinsam.mjs";
 
-/** Clique « Manuell zuordnen » sur la PREMIÈRE carte encore ouverte
- *  (« Vorschlag offen ») qui porte bezeichnung + betrag. */
-async function ouvrirManuel(page, { bezeichnung, betrag }) {
-  return page.evaluate(({ bezeichnung, betrag }) => {
+/** Les cartes de la position (libellé, montant, date dans la fenêtre), avec
+ *  leur statut lu dans la pastille et leur cible (« → … »). Rend aussi le
+ *  sélecteur de la PREMIÈRE carte ouverte, marquée `data-sonde`. */
+async function positionen(page, { bezeichnung, betrag, von, bis }) {
+  return page.evaluate(({ bezeichnung, betrag, von, bis }) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const betragTxt = Number(betrag).toFixed(2).replace(".", ",");
-    const cartes = [...document.querySelectorAll(".kf-item")];
-    const carte = cartes.find((el) => {
-      const t = n(el.innerText);
-      return t.includes(bezeichnung) && t.includes(betragTxt) && /Vorschlag offen/i.test(t);
+    for (const x of document.querySelectorAll('[data-sonde="lot7-zuord"]')) x.removeAttribute("data-sonde");
+    const iso = (t) => { const m = /(\d{2})\.(\d{2})\.(\d{2,4})/.exec(t || ""); return m ? `${m[3].length === 2 ? "20" + m[3] : m[3]}-${m[2]}-${m[1]}` : null; };
+    const karten = [...document.querySelectorAll(".kf-item")].map((el) => {
+      const titel = n((el.querySelector(".kf-item-t") || {}).innerText).replace(/^💶\s*/, "");
+      const spans = [...el.querySelectorAll(".kf-item-z > span")].map((s) => n(s.innerText));
+      const datum = iso((spans.find((s) => s.startsWith("📅")) || ""));
+      return {
+        el, titel, betrag: spans[0] || "", datum,
+        status: n((el.querySelector(".kf-chip") || {}).innerText).toLowerCase(),
+        ziel: n((el.querySelector(".kf-item-g") || {}).innerText),
+      };
     });
-    if (!carte) {
-      return { ok: false, motif: "aucune carte « Vorschlag offen » ne porte ce libellé et ce montant",
-        candidates: cartes.filter((el) => n(el.innerText).includes(bezeichnung)).map((el) => n(el.innerText).slice(0, 120)) };
-    }
-    const bouton = [...carte.querySelectorAll("button")].find((b) => n(b.innerText) === "Manuell zuordnen");
-    if (!bouton) return { ok: false, motif: "bouton « Manuell zuordnen » absent de la carte", carte: n(carte.innerText).slice(0, 200) };
-    bouton.click();
-    return { ok: true };
-  }, { bezeichnung, betrag });
+    const passt = (k) => (k.titel === bezeichnung || k.titel.startsWith(bezeichnung + " ["))
+      && new RegExp("^" + betragTxt + "\\s*€$").test(k.betrag)
+      && !!k.datum && k.datum >= von && k.datum <= bis;
+    const meine = karten.filter(passt);
+    const offen = meine.filter((k) => k.status === "vorschlag offen");
+    if (offen[0]) offen[0].el.setAttribute("data-sonde", "lot7-zuord");
+    return {
+      offen: offen.length,
+      manuell: meine.filter((k) => k.status === "manuell zugeordnet").map((k) => k.ziel),
+      sel: offen[0] ? '[data-sonde="lot7-zuord"]' : null,
+      ausserhalb: karten.filter((k) => (k.titel === bezeichnung || k.titel.startsWith(bezeichnung + " [")) && new RegExp("^" + betragTxt + "\\s*€$").test(k.betrag) && !passt(k)).length,
+    };
+  }, { bezeichnung, betrag, von, bis });
 }
 
-/** Dans la carte qui vient de basculer en mode manuel (bezeichnung + betrag
- *  + un <select> nu désormais présent), choisit la Baustelle et clique
- *  « Zuordnen ». */
-async function choisirEtValider(page, { bezeichnung, betrag, baustelleVoll }) {
-  return page.evaluate(({ bezeichnung, betrag, baustelleVoll }) => {
-    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-    const betragTxt = Number(betrag).toFixed(2).replace(".", ",");
-    const cartes = [...document.querySelectorAll(".kf-item")];
-    const carte = cartes.find((el) => n(el.innerText).includes(bezeichnung) && n(el.innerText).includes(betragTxt) && el.querySelector("select"));
-    if (!carte) return { ok: false, motif: "aucune carte en mode manuel (select nu) ne porte ce libellé et ce montant" };
-    const sel = carte.querySelector("select");
-    const opt = [...sel.options].find((o) => n(o.value) === n(baustelleVoll) || n(o.textContent) === n(baustelleVoll));
-    if (!opt) return { ok: false, motif: `Baustelle absente du choix — options : ${[...sel.options].map((o) => o.textContent).join(" | ")}` };
-    const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
-    setter.call(sel, opt.value);
-    sel.dispatchEvent(new Event("change", { bubbles: true }));
-    const bouton = [...carte.querySelectorAll("button")].find((b) => n(b.innerText) === "Zuordnen" && !b.disabled);
-    if (!bouton) return { ok: false, motif: "bouton « Zuordnen » absent ou désactivé" };
-    bouton.click();
-    return { ok: true };
-  }, { bezeichnung, betrag, baustelleVoll });
-}
-
-/** Relit « BEREITS ZUGEORDNET » : une carte doit porter bezeichnung, betrag,
- *  « manuell zugeordnet » et « → <baustelleVoll> » ENSEMBLE. */
-async function relire(page, { bezeichnung, betrag, baustelleVoll }) {
-  return page.evaluate(({ bezeichnung, betrag, baustelleVoll }) => {
-    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-    const betragTxt = Number(betrag).toFixed(2).replace(".", ",");
-    const cartes = [...document.querySelectorAll(".kf-item")].map((el) => n(el.innerText));
-    const carte = cartes.find((t) => t.includes(bezeichnung) && t.includes(betragTxt)
-      && t.includes("manuell zugeordnet") && t.includes("→ " + baustelleVoll)) || null;
-    return { carte, cartes_nb: cartes.length };
-  }, { bezeichnung, betrag, baustelleVoll });
-}
+/** Combien de cartes de la position, dans la fenêtre, sont « manuell
+ *  zugeordnet » vers `baustelleVoll` (le « → <nom> » de la ligne 🎯). */
+const zaehleZiel = (lage, baustelleVoll) => lage.manuell.filter((z) => z.includes("→ " + baustelleVoll)).length;
 
 export const probe = {
   nom: "rz-stat-zuordnung",
@@ -122,26 +124,39 @@ export const probe = {
       try {
         const p = g.params || {};
         const baustelleVoll = baustelleName(p.baustelle);
+        const suche = { bezeichnung: p.bezeichnung, betrag: p.betrag, von: LAUF3_VON, bis: LAUF3_BIS };
 
-        const ouv = await ouvrirManuel(page, { bezeichnung: p.bezeichnung, betrag: p.betrag });
+        const avant = await positionen(page, suche);
+        o.mesure(`stat_zuordnung_avant_${g.id}`, { ...avant, sel: undefined });
+        if (!avant.sel) {
+          gesteErgebnis(o, g, "BLOCKED", avant, `aucune carte « Vorschlag offen » « ${p.bezeichnung} » à ${Number(p.betrag).toFixed(2).replace(".", ",")} € datée dans la fenêtre du LAUF 3 (${avant.ausserhalb} carte(s) du même libellé et du même montant hors de la fenêtre, laissées intactes)`);
+          continue;
+        }
+        const ziel0 = zaehleZiel(avant, baustelleVoll);
+
+        const ouv = await knopfIn(page, avant.sel, "Manuell zuordnen", { genau: true });
         o.mesure(`stat_zuordnung_ouvrir_${g.id}`, ouv);
-        if (!ouv.ok) { gesteErgebnis(o, g, "BLOCKED", ouv, `Manuell zuordnen : ${ouv.motif}`); continue; }
+        if (!ouv.ok) { gesteErgebnis(o, g, "BLOCKED", ouv, `Manuell zuordnen : ${ouv.grund}`); continue; }
         await warten(600);
 
-        const choix = await choisirEtValider(page, { bezeichnung: p.bezeichnung, betrag: p.betrag, baustelleVoll });
+        const choix = await selWaehlen(page, o, `${avant.sel} .st-actions .jw-knopf`, baustelleVoll, { marke: "stat-zuord-baustelle" });
         o.mesure(`stat_zuordnung_choisir_${g.id}`, choix);
-        if (!choix.ok) { gesteErgebnis(o, g, "FAIL", choix, `Zuordnen : ${choix.motif}`); continue; }
+        if (!choix.ok) { await knopfIn(page, avant.sel, "Abbrechen", { genau: true }); gesteErgebnis(o, g, "FAIL", choix, `Baustelle « ${baustelleVoll} » : ${choix.grund}`); continue; }
+        if (choix.relu !== baustelleVoll) { await knopfIn(page, avant.sel, "Abbrechen", { genau: true }); gesteErgebnis(o, g, "FAIL", choix, `la liste affiche « ${choix.relu} » et non « ${baustelleVoll} » : rien n'est affecté`); continue; }
+
+        const zu = await knopfIn(page, avant.sel, "Zuordnen", { genau: true });
+        if (!zu.ok) { gesteErgebnis(o, g, "FAIL", zu, `Zuordnen : ${zu.grund}`); continue; }
 
         // L'écriture n'est pas toujours relue tout de suite (doctrine
         // « écriture échouée ») : on relit plusieurs fois avant de conclure.
         let lu = null;
-        for (let essai = 0; essai < 6; essai++) {
+        for (let essai = 0; essai < 10; essai++) {
           await warten(1000);
-          lu = await relire(page, { bezeichnung: p.bezeichnung, betrag: p.betrag, baustelleVoll });
-          if (lu.carte) break;
+          lu = await positionen(page, suche);
+          if (zaehleZiel(lu, baustelleVoll) === ziel0 + 1) break;
         }
-        const pass = !!lu.carte;
-        gesteErgebnis(o, g, pass ? "PASS" : "FAIL", lu, pass ? "" : `aucune carte « manuell zugeordnet » → ${baustelleVoll} avec ce libellé/montant`);
+        const pass = zaehleZiel(lu, baustelleVoll) === ziel0 + 1;
+        gesteErgebnis(o, g, pass ? "PASS" : "FAIL", { ...lu, sel: undefined, avant: ziel0 }, pass ? "" : `les cartes « manuell zugeordnet → ${baustelleVoll} » de ce libellé et de ce montant (fenêtre du LAUF 3) restent ${zaehleZiel(lu, baustelleVoll)}, ${ziel0 + 1} attendue(s)`);
       } catch (e) {
         gesteErgebnis(o, g, "FAIL", null, String((e && e.message) || e).slice(0, 200));
       }

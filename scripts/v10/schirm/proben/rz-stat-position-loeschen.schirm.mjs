@@ -17,37 +17,48 @@
 import { gestenLesen, gesteErgebnis, warten } from "./_vt2609-kampagne.mjs";
 import { aufDerMaison, naviZu } from "./_a9-navi.mjs";
 
-/** La carte de CETTE position propre, et ses boutons. */
+// AUDIT LOT 7 (08.10.2026). La carte se cherchait dans TOUTE la page par
+// sous-chaîne (« 1000,00 » dans « 11000,00 € », le libellé n'importe où) ;
+// et surtout, une position supprimée ne disparaît pas de l'écran : elle
+// passe dans la section du Papierkorb (gelöschte eigene Kosten), avec son
+// libellé et son montant. La relecture la retrouvait donc là et rendait FAIL
+// « se relit encore » après une suppression réussie. La carte se cherche
+// désormais dans la seule section « EIGENE KOSTEN (n) », titre comparé
+// entier (`.kf-item-t` sans 💶) et montant entier dans sa pastille.
+/** La carte de CETTE position propre, et ses boutons ; elle est marquée
+ *  `data-sonde="lot7-position"` pour que le clic vise la même. `sektion`
+ *  faux veut dire « section pas encore rendue », jamais « position partie ». */
 function lirePosition(page, bez, betrag) {
   return page.evaluate(({ bez, betrag }) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const euro = Number(betrag).toFixed(2).replace(".", ",");
-    const boites = [...document.querySelectorAll(".kf-item, li, tr, .karte")];
-    const cible = boites.find((k) => {
-      const t = n(k.innerText);
-      return t.includes(bez) && t.includes(euro);
-    });
-    if (!cible) return { gefunden: false, vus: boites.map((k) => n(k.innerText).slice(0, 70)).filter(Boolean).slice(0, 14) };
-    return { gefunden: true, texte: n(cible.innerText).slice(0, 240), boutons: [...cible.querySelectorAll("button")].map((b) => n(b.innerText)) };
+    for (const x of document.querySelectorAll('[data-sonde="lot7-position"]')) x.removeAttribute("data-sonde");
+    const sek = [...document.querySelectorAll("section.sec")].find((s) => /^EIGENE KOSTEN \(\d+\)$/i.test(n((s.querySelector(".sec-t") || {}).innerText)));
+    if (!sek) return { gefunden: false, sektion: false, vus: [] };
+    const boites = [...sek.querySelectorAll(".kf-item")];
+    const alle = boites.filter((k) => n((k.querySelector(".kf-item-t") || {}).innerText).replace(/^💶\s*/, "") === bez
+      && new RegExp("^" + euro + "\\s*€$").test(n((k.querySelector(".kf-chip") || {}).innerText)));
+    const cible = alle[0];
+    if (!cible) return { gefunden: false, sektion: true, anzahl: 0, vus: boites.map((k) => n(k.innerText).slice(0, 70)).filter(Boolean).slice(0, 14) };
+    cible.setAttribute("data-sonde", "lot7-position");
+    return { gefunden: true, sektion: true, anzahl: alle.length, texte: n(cible.innerText).slice(0, 240), boutons: [...cible.querySelectorAll("button")].map((b) => n(b.innerText)) };
   }, { bez, betrag });
 }
 
-/** Clique le bouton de suppression de CETTE position. */
-function cliquerLoeschen(page, bez, betrag) {
-  return page.evaluate(({ bez, betrag }) => {
+/** Clique le bouton de suppression de la position marquée par lirePosition. */
+async function cliquerLoeschen(page, bez, betrag) {
+  const lu = await lirePosition(page, bez, betrag);
+  if (!lu.gefunden) return { ok: false, grund: "position introuvable au moment du clic" };
+  return page.evaluate(() => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-    const euro = Number(betrag).toFixed(2).replace(".", ",");
-    const cible = [...document.querySelectorAll(".kf-item, li, tr, .karte")].find((k) => {
-      const t = n(k.innerText);
-      return t.includes(bez) && t.includes(euro);
-    });
+    const cible = document.querySelector('[data-sonde="lot7-position"]');
     if (!cible) return { ok: false, grund: "position introuvable au moment du clic" };
-    const b = [...cible.querySelectorAll("button")].find((x) => /löschen|🗑/i.test(n(x.innerText)));
+    const b = [...cible.querySelectorAll("button")].find((x) => n(x.innerText) === "Löschen");
     if (!b) return { ok: false, grund: `aucun bouton de suppression (vus : ${[...cible.querySelectorAll("button")].map((x) => n(x.innerText)).join(" | ") || "aucun"})` };
     if (b.disabled) return { ok: false, grund: "bouton de suppression désactivé" };
     b.scrollIntoView({ block: "center" }); b.click();
     return { ok: true };
-  }, { bez, betrag });
+  });
 }
 
 /** La boîte du domaine : elle exige un motif, on le donne, puis on valide. */
@@ -94,16 +105,22 @@ export const probe = {
       const { bezeichnung, betrag } = g.params || {};
       try {
         let lu = await lirePosition(page, bezeichnung, betrag);
+        for (let i = 0; i < 20 && !lu.sektion; i++) { await warten(500); lu = await lirePosition(page, bezeichnung, betrag); }
+        if (!lu.sektion) { gesteErgebnis(o, g, "BLOCKED", lu, "la section « EIGENE KOSTEN » ne se rend pas : l'absence de la position ne se conclut pas sur un écran vide"); continue; }
         if (!lu.gefunden) { gesteErgebnis(o, g, "PASS", lu, "la position n'existe plus : rien à retirer"); continue; }
+        const vorher = lu.anzahl;
         const clic = await cliquerLoeschen(page, bezeichnung, betrag);
         if (!clic.ok) { gesteErgebnis(o, g, "BLOCKED", { ...lu, clic }, clic.grund); continue; }
         const q = await confirmer(page, "Position d'essai de la campagne VT2609, retirée pour rendre le monde à son état");
         o.mesure(`geste:${g.id}:frage`, q);
+        // Une position de MÊME libellé et de même montant peut rester (un
+        // doublon) : la preuve est un compte qui baisse d'une unité, sur une
+        // section rendue.
         let parti = false;
         for (let i = 0; i < 16 && !parti; i++) {
           await warten(600);
           lu = await lirePosition(page, bezeichnung, betrag);
-          parti = !lu.gefunden;
+          parti = lu.sektion && (lu.anzahl || 0) === vorher - 1;
         }
         gesteErgebnis(o, g, parti ? "PASS" : "FAIL", lu,
           parti ? "" : `la position « ${bezeichnung} » se relit encore après la suppression et sa confirmation`);

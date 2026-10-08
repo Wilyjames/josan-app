@@ -23,55 +23,24 @@
 //  ajoutée par le bouton « + Baustelle » vit dans un <div class="st-aufteilung-z">
 //  sans <label> — le <select> et l'<input> de la DERNIÈRE ligne ajoutée sont
 //  donc ceux qu'on vient de poser.
+//
+//  AUDIT LOT 7 (08.10.2026). Toutes les listes de ce formulaire, y compris
+//  la Baustelle de chaque ligne d'aufteilung, sont des JosanWahl depuis la
+//  clause 459 : la ligne cherchait `zeile.querySelector("select")` et sortait
+//  « select ou input manquant », Kategorie et Verteilung rendaient faux par
+//  `feld`. Le bouton « + Baustelle » se cliquait par sous-chaîne dans toute
+//  la page (`klick(page, "Baustelle")`) ; il se vise dans `.st-aufteilung`,
+//  texte exact. Le formulaire se remplit par `eigeneKostenErfassen`
+//  (_rz-lot7-gemeinsam.mjs), qui relit chaque valeur. La relecture se fait
+//  dans la section « EIGENE KOSTEN » seule, montant entier, date de la
+//  fenêtre du LAUF 3, et chaque part « <Baustelle> <n>% » de la ligne ✂.
 // ============================================================
-import { gestenLesen, gesteErgebnis, klick, feld, warten, baustelleName } from "./_vt2609-kampagne.mjs";
+import { gestenLesen, gesteErgebnis, warten, baustelleName } from "./_vt2609-kampagne.mjs";
 import { anfang } from "./_vt2609-gemeinsam.mjs";
 import { naviZu } from "./_a9-navi.mjs";
+import { eigeneKostenErfassen, eigeneKostenLesen, STAT_KAT_LABEL, imLauf3 } from "./_rz-lot7-gemeinsam.mjs";
 
-async function ligneAjouterEtRemplir(page, { baustelleVoll, prozent }) {
-  const ajoute = await klick(page, "Baustelle", { tag: "button" }); // « + Baustelle »
-  if (!ajoute) return { ok: false, motif: "bouton « + Baustelle » introuvable" };
-  await warten(400);
-  return page.evaluate(({ baustelleVoll, prozent }) => {
-    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-    const zeilen = [...document.querySelectorAll(".st-aufteilung-z")];
-    const zeile = zeilen[zeilen.length - 1];
-    if (!zeile) return { ok: false, motif: "aucune ligne d'aufteilung dans le DOM après ajout" };
-    const sel = zeile.querySelector("select");
-    const inp = zeile.querySelector("input");
-    if (!sel || !inp) return { ok: false, motif: "select ou input manquant dans la ligne ajoutée" };
-    const opt = [...sel.options].find((o) => o.value === String(baustelleVoll) || n(o.textContent) === n(baustelleVoll));
-    if (!opt) return { ok: false, motif: `Baustelle absente du choix — options : ${[...sel.options].map((o) => o.textContent).join(" | ")}` };
-    const selSetter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
-    selSetter.call(sel, opt.value);
-    sel.dispatchEvent(new Event("change", { bubbles: true }));
-    const inpSetter = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
-    inp.focus();
-    inpSetter.call(inp, String(prozent));
-    inp.dispatchEvent(new Event("input", { bubbles: true }));
-    inp.dispatchEvent(new Event("change", { bubbles: true }));
-    return { ok: true };
-  }, { baustelleVoll, prozent });
-}
-
-async function relire(page, { katLabel, bezeichnung, betrag, teilesAttendus }) {
-  return page.evaluate(({ katLabel, bezeichnung, betrag, teilesAttendus }) => {
-    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-    const betragTxt = Number(betrag).toFixed(2).replace(".", ",");
-    const entete = document.body.innerText.match(/EIGENE KOSTEN\s*\((\d+)\)/);
-    const nb = entete ? Number(entete[1]) : null;
-    const cartes = [...document.querySelectorAll(".kf-item")].map((el) => n(el.innerText));
-    const carte = cartes.find((t) => t.includes(bezeichnung) && t.includes(betragTxt) && t.includes(katLabel)
-      && teilesAttendus.every((tz) => t.includes(tz))) || null;
-    return { nb, carte, cartes_nb: cartes.length };
-  }, { katLabel, bezeichnung, betrag, teilesAttendus });
-}
-
-const KAT_LABEL = {
-  steuern: "Steuern & Versicherung (Kfz)", psa_kleidung: "PSA & Kleidung", verpflegung: "Verpflegung",
-  ausbildung: "Ausbildung", leasing: "Leasing (Fahrzeuge)", unterkunft: "Unterkunft",
-  material: "Material", fremdleistung: "fremdleistung", verwaltung: "verwaltung", frei: "Freie Kategorie",
-};
+const eur = (b) => Number(b).toFixed(2).replace(".", ",");
 
 export const probe = {
   nom: "rz-stat-aufteilen",
@@ -88,56 +57,45 @@ export const probe = {
       return;
     }
     const nav = await naviZu(page, o, "STATISTIK", "Kostenmodell");
-    o.ok(nav.ok, `écran « Kostenmodell » atteint${nav.ok ? "" : " — " + (nav.grund || nav.aktiv)}`);
+    o.ok(nav.ok, `écran « Kostenmodell » atteint${nav.ok ? "" : " : " + (nav.grund || nav.aktiv)}`);
     if (!nav.ok) {
       for (const g of gestenLesen()) gesteErgebnis(o, g, "BLOCKED", null, `écran Kostenmodell hors d'atteinte : ${nav.grund || nav.aktiv}`);
       return;
     }
     await warten(1800);
 
-    let attendu = await page.evaluate(() => {
-      const m = document.body.innerText.match(/EIGENE KOSTEN\s*\((\d+)\)/);
-      return m ? Number(m[1]) : null;
-    });
+    let attendu = (await eigeneKostenLesen(page)).nb;
     o.mesure("stat_aufteilen_depart", attendu);
 
     for (const g of gestenLesen()) {
       try {
         const p = g.params || {};
         const kategorie = p.kategorie || "material";
-        const teiles = (p.teile || []).map((t) => ({ ...t, baustelleVoll: baustelleName(t.baustelle) }));
+        const teile = (p.teile || []).map((t) => ({ ...t, baustelleVoll: baustelleName(t.baustelle) }));
+        // La part se relit sous sa forme écrite (« 63.4127% ») ou sous sa
+        // forme nombre (« 50% » pour « 50.0000 ») : la porte peut ranger un
+        // nombre, et l'écran l'écrit alors sans ses zéros.
+        const teilDa = (w, t) => w.includes(`${t.baustelleVoll} ${t.prozent}%`) || w.includes(`${t.baustelleVoll} ${Number(t.prozent)}%`);
+        const passt = (k) => k.titel === p.bezeichnung && new RegExp("^" + eur(p.betrag) + "\\s*€$").test(k.betrag)
+          && k.kategorie === (STAT_KAT_LABEL[kategorie] || kategorie) && k.wirkung.startsWith("✂ ")
+          && teile.every((t) => teilDa(k.wirkung, t)) && imLauf3(k.datum);
+        const vorher = (await eigeneKostenLesen(page)).karten.filter(passt).length;
 
-        const okKat = await feld(page, "Kategorie", kategorie); await warten(400);
-        const okBez = await feld(page, "Bezeichnung", p.bezeichnung); await warten(400);
-        const okBet = await feld(page, "Betrag (€)", String(p.betrag)); await warten(400);
-        const okVer = await feld(page, "Verteilung", "aufteilen"); await warten(600);
+        const r = await eigeneKostenErfassen(page, o, { kategorie, bezeichnung: p.bezeichnung, betrag: p.betrag, regel: "aufteilen", teile });
+        o.mesure(`stat_aufteilen_remplir_${g.id}`, r);
+        if (!r.ok) { gesteErgebnis(o, g, "FAIL", r.detail, r.grund); continue; }
 
-        const lignes = [];
-        for (const t of teiles) {
-          const r = await ligneAjouterEtRemplir(page, { baustelleVoll: t.baustelleVoll, prozent: t.prozent });
-          lignes.push(r);
-          await warten(400);
-        }
-        const okLignes = lignes.every((r) => r.ok);
-        o.mesure(`stat_aufteilen_remplir_${g.id}`, { okKat, okBez, okBet, okVer, lignes });
-        if (!(okKat && okBez && okBet && okVer && okLignes)) {
-          gesteErgebnis(o, g, "FAIL", { okKat, okBez, okBet, okVer, lignes }, "un champ (ou une ligne d'aufteilung) n'a pas pu être posé");
-          continue;
-        }
-
-        await klick(page, "Speichern", { tag: "button" });
-        const teilesAttendus = teiles.map((t) => `${t.baustelleVoll} ${t.prozent}%`);
-        let lu = null;
-        for (let essai = 0; essai < 6; essai++) {
+        let lu = null, treffer = 0;
+        for (let essai = 0; essai < 10; essai++) {
           await warten(1000);
-          lu = await relire(page, { katLabel: KAT_LABEL[kategorie] || kategorie, bezeichnung: p.bezeichnung, betrag: p.betrag, teilesAttendus });
-          if (lu.carte && (attendu == null || lu.nb === attendu + 1)) break;
+          lu = await eigeneKostenLesen(page);
+          treffer = lu.karten.filter(passt).length;
+          if (treffer === vorher + 1 && (attendu == null || lu.nb === attendu + 1)) break;
         }
-        const compteurOk = attendu == null || lu.nb === attendu + 1;
-        const pass = compteurOk && !!lu.carte;
+        const pass = treffer === vorher + 1 && (attendu == null || lu.nb === attendu + 1);
         if (pass) attendu = lu.nb;
-        gesteErgebnis(o, g, pass ? "PASS" : "FAIL", lu,
-          pass ? "" : `compteur EIGENE KOSTEN attendu ${attendu != null ? attendu + 1 : "?"}, lu ${lu.nb} ; carte ${lu.carte ? "trouvée" : "absente"} (somme des % refusée si ≠ 100 ± 0,01)`);
+        gesteErgebnis(o, g, pass ? "PASS" : "FAIL", { nb: lu.nb, treffer, vorher },
+          pass ? "" : `compteur EIGENE KOSTEN attendu ${attendu != null ? attendu + 1 : "?"}, lu ${lu.nb} ; cartes réparties ${teile.map((t) => t.baustelleVoll + " " + t.prozent + "%").join(" · ")} de la fenêtre : ${treffer}, ${vorher + 1} attendue(s) (somme des % refusée si différente de 100 à 0,01 près)`);
       } catch (e) {
         gesteErgebnis(o, g, "FAIL", null, String((e && e.message) || e).slice(0, 200));
       }
