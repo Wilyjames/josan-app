@@ -15,113 +15,102 @@
 //
 //  PASS quand le compteur d'en-tête « EREIGNISSE (n) » avance de un ET
 //  qu'une carte de la liste porte à la fois le type, le véhicule
-//  (kennzeichen), la description et le montant.
+//  (kennzeichen), la description, le montant et la date du geste.
 //
-//  PIÈGE DE CHAMP : ce formulaire vit dans la MÊME boîte `.kf-item.blau`,
-//  mais l'écran porte AUSSI un filtre « Filter Fahrzeug » (un <select> hors
-//  de cette boîte, affiché AVANT le formulaire) — un repérage par texte de
-//  label global l'aurait pris pour le champ Fahrzeug du formulaire. On
-//  scope donc TOUJOURS la recherche à `.kf-item.blau` : les deux <select>
-//  qu'elle contient sont, dans l'ordre du JSX, Fahrzeug puis Ereignistyp ;
-//  le <input type=number> est Kosten ; le <textarea> est Beschreibung.
+//  PIÈGE DE CHAMP : l'écran porte AUSSI un filtre « Filter Fahrzeug » hors
+//  du formulaire, affiché AVANT lui : un repérage global l'aurait pris pour
+//  le champ Fahrzeug. La recherche reste donc DANS le formulaire.
+//
+//  AUDIT LOT 7 (08.10.2026). (1) Le formulaire cherchait « deux <select> »
+//  (Fahrzeug, Ereignistyp) : deux JosanWahl depuis la clause 459, le geste
+//  sortait FAIL « 0 select(s) ». Elles se choisissent par `waehlen()` sur
+//  leur libellé (« N-VT 2606 · Sprinter Nürnberg », « Panne »), dans le
+//  formulaire marqué, et le véhicule choisi se RELIT. (2) Les champs se
+//  trouvent par étiquette exacte (« Kosten (€) », Beschreibung, Datum,
+//  posée au jour du geste) et se relisent. (3) La relecture cherchait le
+//  texte par sous-chaîne dans toute la carte, et une panne identique du
+//  LAUF 2 (même véhicule, même texte, même montant) suffisait au PASS si le
+//  compteur avançait pour une autre raison. Chaque partie se compare dans
+//  SON élément (titre, 📅 date du geste, pastille du montant entière,
+//  description), et le nombre de ces cartes doit monter d'une unité.
 // ============================================================
-import { gestenLesen, gesteErgebnis, klick, warten } from "./_vt2609-kampagne.mjs";
+import { gestenLesen, gesteErgebnis, warten } from "./_vt2609-kampagne.mjs";
 import { anfang } from "./_vt2609-gemeinsam.mjs";
 import { naviZu } from "./_a9-navi.mjs";
+import { labelFeld, labelWaehlen, knopfIn } from "./_rz-lot7-gemeinsam.mjs";
 
 /** logic.js#ereignisTypLabel — le libellé que l'écran affiche pour chaque type. */
 const TYP_LABEL = {
   panne: "Panne", unfall: "Unfall", wartung: "Wartung", tuev: "TÜV / HU", sonstiges: "Sonstiges",
 };
 
-/** Remplit le formulaire « ＋ Ereignis », déjà ouvert, scopé à sa boîte
- *  `.kf-item.blau` — jamais le filtre « Filter Fahrzeug » qui vit à côté. */
-async function formulaireRemplir(page, { art, kennzeichen, text, betrag }) {
-  return page.evaluate(({ art, kennzeichen, text, betrag }) => {
-    const n = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
-    const box = document.querySelector(".kf-item.blau");
-    if (!box) return { ok: false, motif: "formulaire introuvable (.kf-item.blau absent)" };
-    const selects = [...box.querySelectorAll("select")];
-    if (selects.length < 2) return { ok: false, motif: `${selects.length} select(s) trouvé(s) dans la boîte, 2 attendus (Fahrzeug, Ereignistyp)` };
-    const [selFz, selTyp] = selects;
-    const setSel = (sel, wert) => {
-      const opt = [...sel.options].find((o) => o.value === String(wert) || n(o.textContent).includes(n(wert)));
-      if (!opt) return false;
-      const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
-      setter.call(sel, opt.value);
-      sel.dispatchEvent(new Event("change", { bubbles: true }));
-      return true;
-    };
-    const setChamp = (el, wert) => {
-      const proto = el.tagName === "TEXTAREA" ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype;
-      const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
-      el.focus();
-      setter.call(el, String(wert));
-      el.dispatchEvent(new Event("input", { bubbles: true }));
-      el.dispatchEvent(new Event("change", { bubbles: true }));
-      return true;
-    };
-    const okFz = setSel(selFz, kennzeichen);
-    const okTyp = setSel(selTyp, art);
-    const inputs = [...box.querySelectorAll("input")];
-    const kostenInput = inputs.find((i) => i.type === "number");
-    const textarea = box.querySelector("textarea");
-    const okKosten = betrag > 0 ? (kostenInput ? setChamp(kostenInput, betrag) : false) : true;
-    const okText = textarea ? setChamp(textarea, text) : false;
-    return {
-      ok: okFz && okTyp && okKosten && okText,
-      detail: { okFz, okTyp, okKosten, okText, selects_nb: selects.length, a_textarea: !!textarea, a_kostenInput: !!kostenInput },
-    };
-  }, { art, kennzeichen, text, betrag });
+/** « 01.12.26 » pour « 2026-12-01 » (tagLbl, année sur deux chiffres). */
+const tagLabelVon = (iso) => { const [y, m, d] = String(iso || "").split("-"); return d ? `${d}.${m}.${y.slice(2)}` : ""; };
+
+/** Marque la section « EREIGNISSE (n) » et, s'il est ouvert, son formulaire. */
+async function sektionMarkieren(page) {
+  return page.evaluate(() => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    for (const x of document.querySelectorAll('[data-sonde="lot7-er"],[data-sonde="lot7-er-form"]')) x.removeAttribute("data-sonde");
+    const sek = [...document.querySelectorAll("section.sec")].find((s) => /^EREIGNISSE \(\d+\)$/i.test(n((s.querySelector(".sec-t") || {}).innerText)));
+    if (!sek) return { sek: false, form: false };
+    sek.setAttribute("data-sonde", "lot7-er");
+    const f = sek.querySelector(".kf-item.blau .fp-form");
+    if (f) f.closest(".kf-item.blau").setAttribute("data-sonde", "lot7-er-form");
+    return { sek: true, form: !!f };
+  });
 }
 
-/** Ouvre le formulaire d'ajout : le bouton commence par « ＋ » et n'est
- *  JAMAIS celui du menu latéral (même piège que rz-fp-kfzkosten, mesuré à
- *  l'écran le 11.09 — le menu latéral est lui aussi fait de <button>, et
- *  `klick` choisit le plus PETIT élément qui porte le texte demandé). */
-// 11.09.2026 (campagne, jour 2) — LE BOUTON QUI DISPARAÎT. L'écran ne rend
-// « ＋ … » que si AUCUN formulaire n'est ouvert (« {!form && <button… »,
-// FuhrparkBereich.jsx). L'enregistrement referme le formulaire, mais un
-// enregistrement REFUSÉ le laisse ouvert : le geste suivant ne trouve plus le
-// bouton, et toute la série tombe en cascade sur un seul premier échec. Un
-// rechargement remet le formulaire à zéro : on récupère au lieu de renoncer.
-async function boutonChercher(page, motif) {
-  return page.evaluate((motif) => {
+async function formularOeffnen(page) {
+  let m = await sektionMarkieren(page);
+  if (!m.sek) return { ok: false, grund: "section « EREIGNISSE » absente de l'écran" };
+  if (!m.form) {
+    const k = await knopfIn(page, '[data-sonde="lot7-er"] .sec-h', "＋ Ereignis", { genau: true });
+    if (!k.ok) return k;
+  }
+  for (let i = 0; i < 12 && !m.form; i++) { await warten(300); m = await sektionMarkieren(page); }
+  return m.form ? { ok: true } : { ok: false, grund: "le formulaire « ＋ Ereignis » ne s'ouvre pas" };
+}
+
+async function formulaireRemplir(page, o, { art, kennzeichen, text, betrag }, datum) {
+  const F = '[data-sonde="lot7-er-form"]';
+  const detail = {};
+  const fz = await labelWaehlen(page, o, "Fahrzeug", kennzeichen, { innerhalb: F, genau: false });
+  detail.fahrzeug = fz.ok ? fz.relu : fz.grund;
+  if (!fz.ok) return { ok: false, motif: `Fahrzeug : ${fz.grund}`, detail };
+  if (!(fz.relu === kennzeichen || String(fz.relu || "").startsWith(kennzeichen + " "))) return { ok: false, motif: `la liste Fahrzeug affiche « ${fz.relu} » et non « ${kennzeichen} »`, detail };
+  const typ = await labelWaehlen(page, o, "Ereignistyp", TYP_LABEL[art] || art, { innerhalb: F });
+  detail.typ = typ.ok ? typ.relu : typ.grund;
+  if (!typ.ok) return { ok: false, motif: `Ereignistyp : ${typ.grund}`, detail };
+  const felder = [["Datum", datum], ["Beschreibung", text]];
+  if (Number(betrag) > 0) felder.push(["Kosten (€)", String(betrag)]);
+  for (const [l, v] of felder) {
+    const r = await labelFeld(page, l, v, { innerhalb: F });
+    detail[l] = r.ok ? r.relu : r.grund;
+    if (!r.ok) return { ok: false, motif: `${l} : ${r.grund}`, detail };
+  }
+  return { ok: true, detail };
+}
+
+/** Relit la liste de la section : le compteur, et le nombre de cartes dont
+ *  chaque partie vaut ce qu'on attend. */
+async function relire(page, { typLabel, kennzeichen, text, betrag, tagLabel }) {
+  await sektionMarkieren(page);
+  return page.evaluate(({ typLabel, kennzeichen, text, betrag, tagLabel }) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-    const b = [...document.querySelectorAll("button")].find((el) => {
-      if (el.closest(".side-nav")) return false;
-      const t = n(el.innerText);
-      return t.startsWith("＋") && t.includes(motif);
+    const sek = document.querySelector('[data-sonde="lot7-er"]');
+    if (!sek) return { nb: null, carte: null, treffer: 0, sektion: false };
+    const nb = Number((/\((\d+)\)/.exec(n((sek.querySelector(".sec-t") || {}).innerText)) || [])[1]);
+    const betragRe = Number(betrag) > 0 ? new RegExp("^" + Number(betrag).toFixed(2).replace(".", ",") + "\\s*€$") : null;
+    const cartes = [...sek.querySelectorAll(".kf-liste > .kf-item")].map((el) => {
+      const chips = [...el.querySelectorAll(".kf-item-h .kf-chip")].map((c) => n(c.innerText));
+      return { titel: n((el.querySelector(".kf-item-t") || {}).innerText), chips, text: n((el.querySelector(".kf-item-g") || {}).innerText) };
     });
-    if (!b) return false;
-    b.scrollIntoView({ block: "center" });
-    b.click();
-    return true;
-  }, motif);
-}
-
-async function formularOeffnen(page, motif, o = null) {
-  if (await boutonChercher(page, motif)) return true;
-  // 11.09.2026 — RECHARGER NE SUFFIT PAS : la page revient à son écran par
-  // défaut et le bouton est alors introuvable pour une autre raison. On
-  // REVIENT à l écran avant de rechercher.
-  await page.reload({ waitUntil: "domcontentloaded" });
-  await new Promise((r) => setTimeout(r, 2500));
-  if (o) { await naviZu(page, o, "FUHRPARK", "Ereignisse"); await new Promise((r) => setTimeout(r, 1200)); }
-  return boutonChercher(page, motif);
-}
-
-/** Relit la liste et l'en-tête après enregistrement. */
-async function relire(page, { typLabel, kennzeichen, text, betrag }) {
-  return page.evaluate(({ typLabel, kennzeichen, text, betrag }) => {
-    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-    const betragTxt = Number(betrag) > 0 ? Number(betrag).toFixed(2).replace(".", ",") : null;
-    const entete = document.body.innerText.match(/EREIGNISSE\s*\((\d+)\)/);
-    const nb = entete ? Number(entete[1]) : null;
-    const cartes = [...document.querySelectorAll(".kf-liste .kf-item")].map((el) => n(el.innerText));
-    const carte = cartes.find((t) => t.includes(typLabel) && t.includes(kennzeichen) && t.includes(text) && (!betragTxt || t.includes(betragTxt))) || null;
-    return { nb, carte, cartes_nb: cartes.length };
-  }, { typLabel, kennzeichen, text, betrag });
+    const passt = (c) => (c.titel.includes(` ${typLabel} · ${kennzeichen} ·`) || c.titel.endsWith(` ${typLabel} · ${kennzeichen}`))
+      && c.text === text && c.chips.includes("📅 " + tagLabel) && (!betragRe || c.chips.some((x) => betragRe.test(x)));
+    const t = cartes.filter(passt);
+    return { nb: Number.isFinite(nb) ? nb : null, carte: t[0] ? `${t[0].titel} | ${t[0].chips.join(" ")} | ${t[0].text}` : null, treffer: t.length, sektion: true };
+  }, { typLabel, kennzeichen, text, betrag, tagLabel });
 }
 
 export const probe = {
@@ -129,59 +118,49 @@ export const probe = {
   braucht: "sitzung",
   origine: "VT2609 · famille fp-ereignis (Drehbuch, profil fuhrpark) — écran Ereignisse (FuhrparkBereich.jsx#EreignisseTab)",
   joue: async (page, o) => {
-    // 12.09.2026 — SORTIR MUET LAISSAIT LE GESTE « SANS VERDICT ». Le joueur
-    // de campagne l'inscrivait alors « OHNE, la recette n'a pas rendu de
-    // verdict », ce qui est vrai mais ne dit pas POURQUOI. Le motif est
-    // pourtant connu ici : la porte d'entree n'a pas rendu la main.
     if (!(await anfang(page, o))) {
       for (const g of gestenLesen()) gesteErgebnis(o, g, "BLOCKED", null,
         "session non atteinte : la porte d'entree n'a pas rendu la main");
       return;
     }
     const nav = await naviZu(page, o, "FUHRPARK", "Ereignisse");
-    o.ok(nav.ok, `écran « Ereignisse » atteint${nav.ok ? "" : " — " + (nav.grund || nav.aktiv)}`);
+    o.ok(nav.ok, `écran « Ereignisse » atteint${nav.ok ? "" : " : " + (nav.grund || nav.aktiv)}`);
     if (!nav.ok) {
       for (const g of gestenLesen()) gesteErgebnis(o, g, "BLOCKED", null, `écran Ereignisse hors d'atteinte : ${nav.grund || nav.aktiv}`);
       return;
     }
     await warten(1800);
 
-    let attendu = await page.evaluate(() => {
-      const m = document.body.innerText.match(/EREIGNISSE\s*\((\d+)\)/);
-      return m ? Number(m[1]) : null;
-    });
-    o.mesure("fp_ereignis_depart", attendu);
-
     for (const g of gestenLesen()) {
       try {
         const p = g.params || {};
-        const ouvert = await formularOeffnen(page, "Ereignis", o);
-        if (!ouvert) { gesteErgebnis(o, g, "BLOCKED", null, "bouton « ＋ Ereignis » introuvable"); continue; }
-        await warten(700);
+        const typLabel = TYP_LABEL[p.art] || p.art;
+        const suche = { typLabel, kennzeichen: p.kennzeichen, text: p.text, betrag: p.betrag, tagLabel: tagLabelVon(g.tag) };
+        const vorher = await relire(page, suche);
+        if (!vorher.sektion) { gesteErgebnis(o, g, "BLOCKED", vorher, "section « EREIGNISSE » non rendue : rien n'est posé"); continue; }
 
-        const rempli = await formulaireRemplir(page, p);
+        const ouvert = await formularOeffnen(page);
+        if (!ouvert.ok) { gesteErgebnis(o, g, "BLOCKED", ouvert, `formulaire « ＋ Ereignis » : ${ouvert.grund}`); continue; }
+
+        const rempli = await formulaireRemplir(page, o, p, g.tag);
         o.mesure(`fp_ereignis_remplir_${g.id}`, rempli);
         if (!rempli.ok) {
           gesteErgebnis(o, g, "FAIL", rempli.detail || rempli, `formulaire Ereignis : ${rempli.motif || "un champ n'a pas pu être posé"}`);
-          await klick(page, "Abbrechen", { tag: "button" });
+          await knopfIn(page, '[data-sonde="lot7-er-form"]', "Abbrechen", { genau: true });
           continue;
         }
 
-        await klick(page, "Speichern", { tag: "button" });
-        // Voir rz-fp-kfzkosten : l'écriture n'est pas toujours relue tout de
-        // suite, on relit plusieurs fois avant de conclure.
-        const typLabel = TYP_LABEL[p.art] || p.art;
+        const sauve = await knopfIn(page, '[data-sonde="lot7-er-form"]', "Speichern", { genau: true });
+        if (!sauve.ok) { gesteErgebnis(o, g, "FAIL", rempli.detail, `Speichern : ${sauve.grund}`); continue; }
         let lu = null;
-        for (let essai = 0; essai < 6; essai++) {
+        for (let essai = 0; essai < 15; essai++) {
           await warten(1000);
-          lu = await relire(page, { typLabel, kennzeichen: p.kennzeichen, text: p.text, betrag: p.betrag });
-          if (lu.carte && (attendu == null || lu.nb === attendu + 1)) break;
+          lu = await relire(page, suche);
+          if (lu.treffer === vorher.treffer + 1 && (vorher.nb == null || lu.nb === vorher.nb + 1)) break;
         }
-        const compteurOk = attendu == null || lu.nb === attendu + 1;
-        const pass = compteurOk && !!lu.carte;
-        if (pass) attendu = lu.nb;
-        gesteErgebnis(o, g, pass ? "PASS" : "FAIL", lu,
-          pass ? "" : `compteur EREIGNISSE attendu ${attendu != null ? attendu + 1 : "?"}, lu ${lu.nb} ; carte ${lu.carte ? "trouvée" : "absente"}`);
+        const pass = lu.treffer === vorher.treffer + 1 && (vorher.nb == null || lu.nb === vorher.nb + 1);
+        gesteErgebnis(o, g, pass ? "PASS" : "FAIL", { ...lu, vorher: { nb: vorher.nb, treffer: vorher.treffer } },
+          pass ? "" : `compteur EREIGNISSE ${vorher.nb} → ${lu.nb} (un de plus attendu) ; cartes « ${typLabel} · ${p.kennzeichen} · ${suche.tagLabel} » au texte et au montant du geste : ${vorher.treffer} → ${lu.treffer}`);
       } catch (e) {
         gesteErgebnis(o, g, "FAIL", null, String((e && e.message) || e).slice(0, 200));
       }

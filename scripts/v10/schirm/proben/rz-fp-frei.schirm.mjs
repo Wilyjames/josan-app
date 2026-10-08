@@ -26,11 +26,81 @@
 //     TÜV périmé (`tuevSperrGrund`) et par le permis (`fuehrerscheinSperre`).
 //     Une Rückgabe rend le véhicule sans conducteur : la recette rejoue
 //     donc l'Übernahme derrière, pour laisser le parc tel qu'elle l'a pris.
+//
+//  AUDIT LOT 7 (08.10.2026), les fautes de l'instrument relevées et réparées :
+//   · « Status » de la fiche véhicule, Fahrzeug et Ereignistyp du formulaire
+//     « ＋ Ereignis », Tankstand du protocole sont des JosanWahl depuis la
+//     clause 459. `feldSetzen` ne trouvait aucun champ dans leur étiquette
+//     et rendait { ok:false } que personne ne lisait : le véhicule ne passait
+//     jamais en « Werkstatt », l'Ereignis tuev sortait FAIL « 0 select(s) ».
+//     Ils se choisissent par `waehlen()` (labelWaehlen) et se relisent.
+//   · La carte du véhicule se trouvait par `innerText.includes(kz)` sur toute
+//     la carte, et la fiche s'ouvrait sans vérifier QUELLE fiche s'ouvrait :
+//     la faute qui a écrit deux TÜV sur les mauvais véhicules au J0. La carte
+//     se vise par son titre, le bouton par son ancre
+//     (`fp.fahrzeug-bearbeiten`), et rien ne s'écrit tant que le champ
+//     Kennzeichen du formulaire ouvert ne porte pas le véhicule attendu.
+//   · Le geste « ereignis-tuev » ne reçoit du joueur que `{ was }` (FAMILIEN,
+//     spielen.mjs) : `p.kennzeichen`, `p.art` et `p.text` valaient undefined.
+//     Ils se lisent dans la phrase du geste (« Ereignis tuev · KL-VT 2607 … ·
+//     TÜV-Nachuntersuchung ») quand le joueur ne les donne pas.
+//   · « Déjà fait » se lisait sur une carte ou un protocole de N'IMPORTE quel
+//     jour : la contre-visite et les deux procès-verbaux du 05.10 (LAUF 2)
+//     rendaient le geste du 07.12 PASS sans un clic. Seuls comptent les
+//     faits datés du jour du geste.
 // ============================================================
 import { gestenLesen, gesteErgebnis, uhrSetzen, berlin, warten, texte, maName } from "./_vt2609-kampagne.mjs";
 import { aufDerMaison, naviZu } from "./_a9-navi.mjs";
 import { gesteSpielen } from "./_vt2609-l3-anker.mjs";
 import { sousFaitInconnu } from "./_vt2609-l3-recours-verdikt.mjs";
+import { labelFeld, labelWaehlen, knopfIn } from "./_rz-lot7-gemeinsam.mjs";
+
+/** « 07.12.26 » pour « 2026-12-07 » (dateLabel / tagLbl, année sur deux chiffres). */
+const kurzDatum = (iso) => { const [y, m, d] = String(iso || "").split("-"); return d ? `${d}.${m}.${String(y).slice(2)}` : ""; };
+
+/** Ouvre la fiche du véhicule `kz` par l'ancre de SA carte, et marque le
+ *  formulaire (`data-sonde="lot7-fzform"`) seulement si son champ
+ *  Kennzeichen porte bien `kz`. Rend { ok, grund }. */
+async function fahrzeugFormular(page, kz) {
+  const clic = await page.evaluate((kz) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const karte = [...document.querySelectorAll('[data-anker="fp.fahrzeug"]')].find((c) => {
+      const t = n((c.querySelector(".kf-item-t") || {}).innerText).replace(/^\S+\s/, "");
+      return t === kz || t.startsWith(kz + " ·");
+    });
+    const b = karte && karte.querySelector('[data-anker="fp.fahrzeug-bearbeiten"]');
+    if (!b) return false;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
+  }, kz);
+  if (!clic) return { ok: false, grund: `« ✎ Bearbeiten » introuvable sur la carte ${kz}` };
+  let lu = null;
+  for (let i = 0; i < 12; i++) {
+    await warten(400);
+    lu = await page.evaluate((kz) => {
+      for (const x of document.querySelectorAll('[data-sonde="lot7-fzform"]')) x.removeAttribute("data-sonde");
+      const formen = [...document.querySelectorAll(".kf-item.blau")].filter((f) => f.querySelector(".fp-form"));
+      for (const f of formen) {
+        const inp = f.querySelector(".fp-form label.lbl input.inp");
+        if (inp && inp.value.replace(/\s+/g, " ").trim() === kz) { f.setAttribute("data-sonde", "lot7-fzform"); return { ok: true }; }
+      }
+      return { ok: false, gelesen: formen.map((f) => { const i = f.querySelector(".fp-form label.lbl input.inp"); return i ? i.value : null; }) };
+    }, kz);
+    if (lu.ok) return lu;
+  }
+  return { ok: false, grund: `formulaire ouvert sur « ${(lu && lu.gelesen || []).join(", ") || "rien"} », pas sur « ${kz} » : rien n'est écrit` };
+}
+
+/** Enregistre la fiche marquée et attend qu'elle se referme. */
+async function fahrzeugSpeichern(page) {
+  const k = await knopfIn(page, '[data-sonde="lot7-fzform"]', "Fahrzeug speichern", { genau: true });
+  if (!k.ok) return k;
+  for (let i = 0; i < 20; i++) {
+    await warten(500);
+    if (!(await page.evaluate(() => !!document.querySelector('[data-sonde="lot7-fzform"]')))) return { ok: true };
+  }
+  const phrase = await page.evaluate(() => { const f = document.querySelector('[data-sonde="lot7-fzform"] .fp-form-fehler'); return f ? (f.innerText || "").trim() : null; });
+  return { ok: false, grund: `la fiche reste ouverte après « Fahrzeug speichern »${phrase ? " : " + phrase : ""}` };
+}
 
 const jetzt = (page) => page.evaluate(() => new Date().toISOString());
 
@@ -94,18 +164,17 @@ const ereignisse = (page) => page.evaluate(() => {
 /** La carte d'un véhicule dans la Fahrzeugliste. */
 const fahrzeugKarte = (page, kz) => page.evaluate((kz) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  const e = [...document.querySelectorAll(".kf-liste .kf-item")].find((x) => (x.innerText || "").includes(kz));
+  // Lot 7 : la carte se reconnaît par son TITRE (« 🚗 KL-VT 2607 · … »).
+  const e = [...document.querySelectorAll('[data-anker="fp.fahrzeug"]')].find((c) => {
+    const t = n((c.querySelector(".kf-item-t") || {}).innerText).replace(/^\S+\s/, "");
+    return t === kz || t.startsWith(kz + " ·");
+  });
   return e ? n(e.innerText).slice(0, 260) : null;
 }, kz);
 
-/** Ouvre la fiche d'un véhicule (« ✎ Bearbeiten » sur sa carte). */
-const fahrzeugBearbeiten = (page, kz) => page.evaluate((kz) => {
-  const e = [...document.querySelectorAll(".kf-liste .kf-item")].find((x) => (x.innerText || "").includes(kz));
-  if (!e) return false;
-  const b = [...e.querySelectorAll("button")].find((x) => /Bearbeiten/.test(x.innerText || ""));
-  if (!b) return false;
-  b.scrollIntoView({ block: "center" }); b.click(); return true;
-}, kz);
+// (Lot 7 : l'ancien `fahrzeugBearbeiten`, qui ouvrait la fiche de la
+// première carte CONTENANT le Kennzeichen sans relire laquelle s'ouvrait,
+// est remplacé par `fahrzeugFormular`, plus haut.)
 
 /** Remplit un champ du formulaire ouvert, repéré par son `<label>`. */
 const feldSetzen = (page, label, wert, { dans = ".kf-item.blau" } = {}) => page.evaluate(({ label, wert, dans }) => {
@@ -179,12 +248,16 @@ async function gestePanne(page, o, g) {
   nav = await naviZu(page, o, "FUHRPARK", "Fahrzeugliste");
   await warten(2400);
   lu.fahrzeug_vorher = await fahrzeugKarte(page, KZ);
-  if (!(await fahrzeugBearbeiten(page, KZ))) return { statut: "BLOCKED", lu, grund: `« ✎ Bearbeiten » introuvable sur la carte ${KZ}` };
-  await warten(900);
-  lu.form_status = await feldSetzen(page, "Status", "Werkstatt");
-  lu.form_notiz = await feldSetzen(page, "Notiz", "Getriebeschaden — Werkstatt Nürnberg, Reparatur 2200 € (VT2609)");
-  await knopf(page, "Fahrzeug speichern");
-  await warten(2600);
+  const fiche = await fahrzeugFormular(page, KZ);
+  if (!fiche.ok) return { statut: "BLOCKED", lu, grund: fiche.grund };
+  lu.form_status = await labelWaehlen(page, o, "Status", "Werkstatt", { innerhalb: '[data-sonde="lot7-fzform"]' });
+  lu.form_notiz = await labelFeld(page, "Notiz (optional)", "Getriebeschaden — Werkstatt Nürnberg, Reparatur 2200 € (VT2609)", { innerhalb: '[data-sonde="lot7-fzform"]' });
+  if (!lu.form_status.ok || !lu.form_notiz.ok) {
+    await knopfIn(page, '[data-sonde="lot7-fzform"]', "Abbrechen", { genau: true });
+    return { statut: "FAIL", lu, grund: `fiche ${KZ} : ${lu.form_status.ok ? "" : "Status : " + lu.form_status.grund} ${lu.form_notiz.ok ? "" : "Notiz : " + lu.form_notiz.grund}`.trim() };
+  }
+  lu.speichern = await fahrzeugSpeichern(page);
+  await warten(800);
   lu.toast = await toasts(page);
   await page.reload({ waitUntil: "domcontentloaded" });
   await warten(3200);
@@ -263,43 +336,51 @@ async function gesteTuevSb(page, o, g) {
 
 /** 05.10 — l'Ereignis « tuev » du Kombi de Kaiserslautern. */
 async function gesteEreignisTuev(page, o, g) {
-  const p = g.params || {};
+  // Le joueur ne passe que `{ was }` : le reste se lit dans la phrase du
+  // geste, « Ereignis tuev · KL-VT 2607 Kombi Kaiserslautern · TÜV-Nachuntersuchung ».
+  const m = /^Ereignis (\S+) · (\S+ \S+) [^·]+ · (.+?)\s*$/.exec(String(g.text || ""));
+  const p = { art: m && m[1], kennzeichen: m && m[2], text: m && m[3], ...(g.params || {}) };
+  if (!p.kennzeichen || !p.text || !p.art) return { statut: "BLOCKED", lu: { text: g.text, params: g.params || null }, grund: "ni les params ni la phrase du geste ne nomment le véhicule, le type et le texte de l'Ereignis" };
+  const TYP = { panne: "Panne", unfall: "Unfall", wartung: "Wartung", tuev: "TÜV / HU", sonstiges: "Sonstiges" };
+  const tagK = kurzDatum(g.tag);
+  // Une carte compte si elle porte CE véhicule, CE texte, et la date du geste.
+  const meine = (karten) => (karten || []).filter((k) => k.includes(p.kennzeichen) && k.includes(p.text) && k.includes("📅 " + tagK));
   const lu = { uhr: await jetzt(page) };
   const nav = await naviZu(page, o, "FUHRPARK", "Ereignisse");
   await warten(2200);
   if (!nav.ok) return { statut: "BLOCKED", lu, grund: `écran « Ereignisse » hors d'atteinte : ${nav.grund || nav.aktiv}` };
   lu.vorher = await ereignisse(page);
-  const deja = (lu.vorher.karten || []).find((k) => k.includes(p.kennzeichen) && k.includes(p.text));
+  const deja = meine(lu.vorher.karten)[0];
   if (deja) return { statut: "PASS", lu: { ...lu, karte: deja }, grund: "" };
 
-  if (!(await knopf(page, "Ereignis"))) return { statut: "BLOCKED", lu, grund: "bouton « ＋ Ereignis » introuvable" };
+  // Le « ＋ Ereignis » de l'en-tête de la SECTION, jamais une autre case.
+  const auf = await page.evaluate(() => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    for (const x of document.querySelectorAll('[data-sonde="lot7-er"]')) x.removeAttribute("data-sonde");
+    const sek = [...document.querySelectorAll("section.sec")].find((s) => /^EREIGNISSE \(\d+\)$/i.test(n((s.querySelector(".sec-t") || {}).innerText)));
+    if (!sek) return false;
+    sek.setAttribute("data-sonde", "lot7-er");
+    return true;
+  });
+  if (!auf) return { statut: "BLOCKED", lu, grund: "section « EREIGNISSE » absente" };
+  const ouvre = await knopfIn(page, '[data-sonde="lot7-er"] .sec-h', "＋ Ereignis", { genau: true });
+  if (!ouvre.ok) return { statut: "BLOCKED", lu, grund: `bouton « ＋ Ereignis » : ${ouvre.grund}` };
   await warten(900);
-  const rempli = await page.evaluate(({ kennzeichen, art, text }) => {
-    const n = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
-    const box = document.querySelector(".kf-item.blau");
-    if (!box) return { ok: false, grund: "formulaire absent" };
-    const selects = [...box.querySelectorAll("select")];
-    if (selects.length < 2) return { ok: false, grund: `${selects.length} select(s), 2 attendus` };
-    const set = (sel, w) => {
-      const opt = [...sel.options].find((op) => op.value === String(w) || n(op.textContent).includes(n(w)));
-      if (!opt) return false;
-      Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set.call(sel, opt.value);
-      sel.dispatchEvent(new Event("change", { bubbles: true }));
-      return true;
-    };
-    const ta = box.querySelector("textarea");
-    if (ta) {
-      ta.focus();
-      Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, "value").set.call(ta, text);
-      ta.dispatchEvent(new Event("input", { bubbles: true }));
-      ta.dispatchEvent(new Event("change", { bubbles: true }));
-    }
-    return { ok: set(selects[0], kennzeichen) && set(selects[1], art) && !!ta };
-  }, { kennzeichen: p.kennzeichen, art: p.art, text: p.text });
+  const F = '[data-sonde="lot7-er"] .kf-item.blau';
+  const fz = await labelWaehlen(page, o, "Fahrzeug", p.kennzeichen, { innerhalb: F, genau: false });
+  const typ = fz.ok ? await labelWaehlen(page, o, "Ereignistyp", TYP[p.art] || p.art, { innerhalb: F }) : null;
+  const da = typ && typ.ok ? await labelFeld(page, "Datum", g.tag, { innerhalb: F }) : null;
+  const be = da && da.ok ? await labelFeld(page, "Beschreibung", p.text, { innerhalb: F }) : null;
+  const fzOk = fz.ok && (fz.relu === p.kennzeichen || String(fz.relu || "").startsWith(p.kennzeichen + " "));
+  const rempli = { ok: fzOk && !!(typ && typ.ok) && !!(da && da.ok) && !!(be && be.ok),
+    fahrzeug: fz.ok ? fz.relu : fz.grund, typ: typ && (typ.ok ? typ.relu : typ.grund), datum: da && (da.ok ? da.relu : da.grund), text: be && (be.ok ? be.relu : be.grund) };
   lu.formulaire = rempli;
-  if (!rempli.ok) return { statut: "FAIL", lu, grund: `le formulaire « ＋ Ereignis » n'a pas reçu ses champs : ${rempli.grund || ""}` };
-  await feldSetzen(page, "Datum", g.tag);
-  await knopf(page, "Speichern");
+  if (!rempli.ok) {
+    await knopfIn(page, F, "Abbrechen", { genau: true });
+    return { statut: "FAIL", lu, grund: `le formulaire « ＋ Ereignis » n'a pas reçu ses champs : ${JSON.stringify(rempli)}` };
+  }
+  const sauve = await knopfIn(page, F, "Speichern", { genau: true });
+  if (!sauve.ok) return { statut: "FAIL", lu, grund: `Speichern : ${sauve.grund}` };
   await warten(2800);
   lu.toast = await toasts(page);
   await page.reload({ waitUntil: "domcontentloaded" });
@@ -307,7 +388,7 @@ async function gesteEreignisTuev(page, o, g) {
   await naviZu(page, o, "FUHRPARK", "Ereignisse");
   await warten(2200);
   lu.nachher = await ereignisse(page);
-  const carte = (lu.nachher.karten || []).find((k) => k.includes(p.kennzeichen) && k.includes(p.text));
+  const carte = meine(lu.nachher.karten)[0];
   lu.karte = carte || null;
   const compteur = lu.vorher.n == null || lu.nachher.n === lu.vorher.n + 1;
   const pass = !!carte && compteur;
@@ -356,7 +437,9 @@ async function protokoll(page, { art, maName: nom, km, tank, zustand }) {
   const setz = (label, wert) => feldSetzen(page, label, wert, { dans: ".modal.ma-mat-sheet" });
   out.ma = await setz("Mitarbeiter", nom);
   out.km = await setz("Kilometerstand", String(km));
-  out.tank = await setz("Tankstand", tank);
+  // Lot 7 : le Tankstand est une JosanWahl (clause 459), `feldSetzen` n'y
+  // trouvait aucun champ et rendait { ok:false } en silence.
+  out.tank = await labelWaehlen(page, null, "Tankstand", tank, { innerhalb: ".modal.ma-mat-sheet" });
   out.zustand = await setz("Zustand des Fahrzeugs", zustand);
   await setz("Mängel", "keine neuen Schäden festgestellt");
   if (art === "uebernahme") {
@@ -406,12 +489,17 @@ async function gesteNachuntersuchung(page, o, g) {
   await warten(2400);
   if (!nav.ok) return { statut: "BLOCKED", lu, grund: `écran « Fahrzeugliste » hors d'atteinte : ${nav.grund || nav.aktiv}` };
   lu.karte_vorher = await fahrzeugKarte(page, KZ);
-  if (!(await fahrzeugBearbeiten(page, KZ))) return { statut: "BLOCKED", lu, grund: `« ✎ Bearbeiten » introuvable sur la carte ${KZ}` };
-  await warten(900);
-  lu.tuev_gesetzt = await feldSetzen(page, "TÜV bis", tuevBis);
-  await feldSetzen(page, "Notiz", `TÜV-Nachuntersuchung bestanden am ${jj}.${mm}.${aaaa} (VT2609)`);
-  await knopf(page, "Fahrzeug speichern");
-  await warten(2800);
+  const fiche = await fahrzeugFormular(page, KZ);
+  if (!fiche.ok) return { statut: "BLOCKED", lu, grund: fiche.grund };
+  const FF = '[data-sonde="lot7-fzform"]';
+  lu.tuev_gesetzt = await labelFeld(page, "TÜV bis", tuevBis, { innerhalb: FF });
+  lu.notiz_gesetzt = lu.tuev_gesetzt.ok ? await labelFeld(page, "Notiz (optional)", `TÜV-Nachuntersuchung bestanden am ${jj}.${mm}.${aaaa} (VT2609)`, { innerhalb: FF }) : null;
+  if (!lu.tuev_gesetzt.ok || !(lu.notiz_gesetzt && lu.notiz_gesetzt.ok)) {
+    await knopfIn(page, FF, "Abbrechen", { genau: true });
+    return { statut: "FAIL", lu, grund: `fiche ${KZ} : ${lu.tuev_gesetzt.ok ? "Notiz : " + (lu.notiz_gesetzt && lu.notiz_gesetzt.grund) : "TÜV bis : " + lu.tuev_gesetzt.grund}` };
+  }
+  lu.speichern_tuev = await fahrzeugSpeichern(page);
+  await warten(800);
   lu.toast_tuev = await toasts(page);
   await page.reload({ waitUntil: "domcontentloaded" });
   await warten(3200);
@@ -419,7 +507,9 @@ async function gesteNachuntersuchung(page, o, g) {
   await warten(2400);
   lu.karte_nachher = await fahrzeugKarte(page, KZ);
   lu.tuev_bis = tuevBis;
-  lu.tuev_gelesen = new RegExp(tuevKurz.replace(/\./g, "\\.")).test(String(lu.karte_nachher));
+  // La date se lit dans le chip « TÜV jj.mm.aa » de la carte, pas n'importe
+  // où dans son texte (« seit jj.mm.aa » y figure aussi).
+  lu.tuev_gelesen = new RegExp("TÜV " + tuevKurz.replace(/\./g, "\\.") + "(?![0-9])").test(String(lu.karte_nachher));
 
   // ② l'efficacité du véhicule : ce que le parc coûte pour rien
   const tf = await texte(page);
@@ -438,13 +528,23 @@ async function gesteNachuntersuchung(page, o, g) {
   // Si la table des protocoles porte déjà la Rückgabe ET l'Übernahme du jour,
   // la recette se contente de les RELIRE (contrat §2.3 : le verdict se prend
   // sur ce que l'écran rend, pas sur le nombre de clics).
-  const tabelle = () => page.evaluate((kz) => [...document.querySelectorAll("table tbody tr")]
-    .map((tr) => (tr.innerText || "").replace(/\s+/g, " ").trim()).filter((x) => x.includes(kz)).slice(0, 8), KZ);
+  // Lot 7 : seules les lignes du tableau des protocoles (ancre
+  // `fp.protokolle`) datées du JOUR DU GESTE (« 07.12.26 », dateLabel) et
+  // non widerrufen comptent ; celles du 05.10 (LAUF 2) ne prouvent rien.
+  const tagK = kurzDatum(g.tag);
+  const tabelle = () => page.evaluate(({ kz, tagK }) => [...document.querySelectorAll('[data-anker="fp.protokolle"] table tbody tr')]
+    .map((tr) => [...tr.querySelectorAll("td")].map((td) => (td.innerText || "").replace(/\s+/g, " ").trim()))
+    .filter((c) => c[0] === tagK && c[1] === kz && !/widerrufen/i.test(c.join(" ")))
+    .map((c) => c.join(" ")).slice(0, 8), { kz: KZ, tagK });
   lu.protokolle_vorher = await tabelle();
   const schonDa = (l) => (l || []).some((x) => /Rückgabe/.test(x)) && (l || []).some((x) => /Übernahme/.test(x));
 
   const ouvrir = schonDa(lu.protokolle_vorher) ? "schon" : await page.evaluate((kz) => {
-    const e = [...document.querySelectorAll(".kf-liste .kf-item, .sec-b .kf-item")].find((x) => (x.innerText || "").includes(kz));
+    // Lot 7 : la carte du véhicule par son TITRE, pas par tout son texte.
+    const e = [...document.querySelectorAll(".kf-liste .kf-item, .sec-b .kf-item")].find((x) => {
+      const t = ((x.querySelector(".kf-item-t") || {}).innerText || "").replace(/\s+/g, " ").trim().replace(/^\S+\s/, "");
+      return t === kz || t.startsWith(kz + " ·");
+    });
     if (!e) return false;
     const b = [...e.querySelectorAll("button")].find((x) => /Protokoll unterschreiben/.test(x.innerText || ""));
     if (!b) return false;
@@ -476,7 +576,11 @@ async function gesteNachuntersuchung(page, o, g) {
     return (t.match(/LETZTE PROTOKOLLE[^]{0,600}/) || [])[0] || (t.match(/ÜBERGABE \/ RÜCKGABE JE FAHRZEUG[^]{0,500}/) || [])[0] || null;
   });
   const ouvrir2 = await page.evaluate((kz) => {
-    const e = [...document.querySelectorAll(".kf-liste .kf-item, .sec-b .kf-item")].find((x) => (x.innerText || "").includes(kz));
+    // Lot 7 : la carte du véhicule par son TITRE, pas par tout son texte.
+    const e = [...document.querySelectorAll(".kf-liste .kf-item, .sec-b .kf-item")].find((x) => {
+      const t = ((x.querySelector(".kf-item-t") || {}).innerText || "").replace(/\s+/g, " ").trim().replace(/^\S+\s/, "");
+      return t === kz || t.startsWith(kz + " ·");
+    });
     if (!e) return false;
     const b = [...e.querySelectorAll("button")].find((x) => /Protokoll unterschreiben/.test(x.innerText || ""));
     if (!b) return false;
@@ -495,8 +599,7 @@ async function gesteNachuntersuchung(page, o, g) {
   await warten(2600);
   const tpp = await texte(page);
   lu.protokolle_schluss = (tpp.match(new RegExp(KZ + "[^]{0,260}")) || [])[0] || null;
-  lu.protokoll_tabelle = await page.evaluate((kz) => [...document.querySelectorAll("table tbody tr")]
-    .map((tr) => (tr.innerText || "").replace(/\s+/g, " ").trim()).filter((x) => x.includes(kz)).slice(0, 6), KZ);
+  lu.protokoll_tabelle = await tabelle();
 
   // LE VERDICT SE PREND SUR LA TABLE DES PROTOCOLES, PAS SUR LA FENÊTRE.
   // 11.09 — premier lauf : les deux PV étaient ENREGISTRÉS (la table les

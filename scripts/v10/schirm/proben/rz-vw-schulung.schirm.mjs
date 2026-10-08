@@ -26,26 +26,46 @@
 //  Compte de bureau : allemand seul (aucune langue posée sur les 14
 //  profils du sol, datensatz.json → profile[]).
 // ============================================================
-import { gestenLesen, gesteErgebnis, maName, feld, klick, warten } from "./_vt2609-kampagne.mjs";
+import { gestenLesen, gesteErgebnis, maName, warten } from "./_vt2609-kampagne.mjs";
 import { aufDerMaison, naviZu } from "./_a9-navi.mjs"; // aufDerMaison sert aussi après un rechargement (ouvrirFormular)
+import { labelFeld, labelWaehlen, knopfIn } from "./_rz-lot7-gemeinsam.mjs";
 
 const THEMA = "Sicherheitsunterweisung (UP)";
 
-/** La ligne du tableau (`.vw-tbl tbody tr`) qui porte `nom` et `thema` —
- *  et si elle porte aussi `notiz` et la date du jour, calculée CÔTÉ
- *  NAVIGATEUR (même moteur que `tag()`, VerwaltungBereich.jsx l.52 :
- *  `dateLabel(new Date(iso))`) pour ne dépendre d'aucun fuseau du poste
- *  qui joue la recette. */
+// ============================================================
+//  AUDIT LOT 7 (08.10.2026) · LES QUINZE GESTES DU LAUF 3 PASSENT ICI.
+//  (1) Le Mitarbeiter est une JosanWahl depuis la clause 459 :
+//      `feld(page, "Mitarbeiter", nom)` rendait faux et chaque geste sortait
+//      FAIL « option introuvable dans le select ». Il se choisit par
+//      `waehlen()` (étiquette exacte « Mitarbeiter (leer = alle) »).
+//  (2) Thema, Von, Notiz se cherchaient par sous-chaîne dans toute la page
+//      (« von » est contenu dans bien des libellés) : étiquettes exactes,
+//      dans le formulaire de la section, chaque valeur relue.
+//  (3) LA RELECTURE PRENAIT LA PREMIÈRE LIGNE DE L'HOMME. La liste garde les
+//      Schulungen du LAUF 2 (même homme, même Thema, fin septembre) : la
+//      première ligne trouvée était l'ancienne, sa date n'était jamais celle
+//      du geste, et la ligne neuve, bien écrite, ne se relisait jamais (les
+//      FAIL « ne relit pas … 30.09.26 · 8 h » du LAUF 2 ont cette forme). La
+//      ligne se cherche désormais par TOUS ses faits à la fois, cellule par
+//      cellule : Thema et heures, homme, date du geste.
+// ============================================================
+
+/** La ligne du tableau des Schulungen qui porte À LA FOIS `thema` (avec
+ *  `notiz`), `nom` et la date du geste en tête de sa période, calculée CÔTÉ
+ *  NAVIGATEUR (même moteur que `tag()`, VerwaltungBereich.jsx :
+ *  `dateLabel(new Date(iso))`, année sur deux chiffres). */
 async function ligneSchulung(page, { nom, thema, notiz, iso }) {
   return page.evaluate(({ nom, thema, notiz, iso }) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const erwartet = new Date(iso).toLocaleDateString("de-DE", { day: "2-digit", month: "2-digit", year: "2-digit" });
-    const rows = [...document.querySelectorAll(".vw-tbl tbody tr")];
-    const zeilen = rows.map((r) => n(r.innerText));
-    const idx = zeilen.findIndex((t) => t.includes(nom) && t.includes(thema));
-    if (idx < 0) return { gefunden: false, erwartet, zeilen: zeilen.slice(0, 10) };
-    const t = zeilen[idx];
-    return { gefunden: true, erwartet, texte: t.slice(0, 260), datumOk: t.includes(erwartet), notizOk: notiz ? t.includes(notiz) : true };
+    const sek = [...document.querySelectorAll("section.sec")].find((s) => /^AUSBILDUNG & SCHULUNGEN \(\d+\)/i.test(n((s.querySelector(".sec-t") || {}).innerText)));
+    const rows = sek ? [...sek.querySelectorAll(".vw-tbl tbody tr")] : [];
+    const zellen = rows.map((r) => [...r.querySelectorAll("td")].map((td) => n(td.innerText)));
+    const themaZelle = `🎓 ${thema}${notiz ? " · " + notiz : ""}`;
+    const meine = zellen.filter((c) => c[1] === nom || String(c[1] || "").startsWith(nom + " ·"));
+    const treffer = meine.find((c) => c[0] === themaZelle && String(c[2] || "").startsWith(erwartet));
+    if (!treffer) return { gefunden: false, sektion: !!sek, erwartet, zeilen: meine.map((c) => c.slice(0, 3).join(" | ")).slice(0, 10) };
+    return { gefunden: true, erwartet, texte: treffer.join(" | ").slice(0, 260), datumOk: true, notizOk: true };
   }, { nom, thema, notiz, iso });
 }
 
@@ -118,13 +138,31 @@ export const probe = {
         const ouvert = await ouvrirFormular(page, o);
         if (!ouvert) { gesteErgebnis(o, g, "BLOCKED", null, "bouton « + Schulung » absent de l'écran"); continue; }
         await warten(500);
-        if (!(await feld(page, "Thema", THEMA))) { gesteErgebnis(o, g, "FAIL", null, "champ Thema introuvable"); continue; }
-        if (!(await feld(page, "Mitarbeiter", nom))) { gesteErgebnis(o, g, "FAIL", null, `option Mitarbeiter « ${nom} » introuvable dans le select`); continue; }
-        if (!(await feld(page, "Von", iso))) { gesteErgebnis(o, g, "FAIL", null, "champ Von introuvable"); continue; }
-        if (!(await feld(page, "Notiz", notiz))) { gesteErgebnis(o, g, "FAIL", null, "champ Notiz introuvable"); continue; }
-        await warten(300);
-        const sauve = await klick(page, "Speichern", { tag: "button" });
-        if (!sauve) { gesteErgebnis(o, g, "FAIL", null, "bouton « Speichern » introuvable"); continue; }
+        // Le formulaire de LA section des Schulungen, marqué.
+        const F = await page.evaluate(() => {
+          const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+          for (const x of document.querySelectorAll('[data-sonde="lot7-schulung"]')) x.removeAttribute("data-sonde");
+          const sek = [...document.querySelectorAll("section.sec")].find((s) => /^AUSBILDUNG & SCHULUNGEN \(\d+\)/i.test(n((s.querySelector(".sec-t") || {}).innerText)));
+          const f = sek && [...sek.querySelectorAll(".kf-item.blau")].find((x) => x.querySelector(".fp-form"));
+          if (!f) return null;
+          f.setAttribute("data-sonde", "lot7-schulung");
+          return '[data-sonde="lot7-schulung"]';
+        });
+        if (!F) { gesteErgebnis(o, g, "BLOCKED", null, "le formulaire « ＋ Schulung » ne s'ouvre pas dans la section AUSBILDUNG & SCHULUNGEN"); continue; }
+        const schritte = [
+          ["Thema", () => labelFeld(page, "Thema", THEMA, { innerhalb: F })],
+          ["Mitarbeiter", () => labelWaehlen(page, o, "Mitarbeiter (leer = alle)", nom, { innerhalb: F })],
+          ["Von", () => labelFeld(page, "Von", iso, { innerhalb: F })],
+          ["Notiz", () => labelFeld(page, "Notiz", notiz, { innerhalb: F })],
+        ];
+        let rate = null;
+        for (const [nomChamp, fn] of schritte) {
+          const r = await fn();
+          if (!r.ok) { rate = `${nomChamp} : ${r.grund}`; break; }
+        }
+        if (rate) { await knopfIn(page, F, "Abbrechen", { genau: true }); gesteErgebnis(o, g, "FAIL", null, `formulaire « ＋ Schulung » : ${rate}`); continue; }
+        const sauve = await knopfIn(page, F, "Speichern", { genau: true });
+        if (!sauve.ok) { gesteErgebnis(o, g, "FAIL", null, `Speichern : ${sauve.grund}`); continue; }
         // 11.09.2026 — LAUF 2, jour 7 : une seule lecture 1,8 s après « Speichern »
         // rendait cinq FAIL pendant que la ligne arrivait quelques secondes plus tard
         // (M01 relue au geste suivant, M14 au geste d'après). On attend le FAIT jusqu'à

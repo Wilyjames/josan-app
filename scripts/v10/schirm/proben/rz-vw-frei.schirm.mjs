@@ -33,6 +33,23 @@
 // ============================================================
 import { gestenLesen, gesteErgebnis, uhrSetzen, berlin, warten, texte, maName } from "./_vt2609-kampagne.mjs";
 import { aufDerMaison, naviZu } from "./_a9-navi.mjs";
+import { selWaehlen } from "./_rz-lot7-gemeinsam.mjs";
+// ============================================================
+//  AUDIT LOT 7 (08.10.2026), fautes de l'instrument :
+//   · le Mitarbeiter de l'Unterlagenkasten (ancre `verwaltung.ma-wahl`), le
+//     Dokumenttyp du dépôt, l'Artikel et le Status d'une Bestellung PSA sont
+//     des JosanWahl depuis la clause 459 : `maWaehlen` cherchait un
+//     `select.inp.w-text`, `feldSetzen` levait l'exception CLAUSE 459 ou ne
+//     trouvait aucun champ. `maWaehlen` passe par `waehlen()` et relit le
+//     nom ; `feldSetzen` reconnaît la liste de la maison dans l'étiquette et
+//     la joue par `waehlen()`.
+//   · le radar et la liste des Krankmeldungen se lisaient par « M06 » et
+//     « M02 » : depuis la décision 456, les comptes portent le nom nu. Ils
+//     se lisent par le nom (`maName`).
+// ============================================================
+const echapper = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+const M06 = () => maName("m06");
+const M02 = () => maName("m02");
 
 const NL = String.fromCharCode(10);
 
@@ -96,16 +113,10 @@ async function glocke(page) {
 }
 
 /** Choisit un Mitarbeiter dans le `select` de l'UNTERLAGENKASTEN. */
-const maWaehlen = (page, nom) => page.evaluate((nom) => {
-  const sel = [...document.querySelectorAll("select.inp.w-text")]
-    .find((s) => [...s.options].some((o) => /Mitarbeiter wählen/.test(o.textContent || "")));
-  if (!sel) return false;
-  const opt = [...sel.options].find((o) => (o.textContent || "").trim() === nom);
-  if (!opt) return false;
-  Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set.call(sel, opt.value);
-  sel.dispatchEvent(new Event("change", { bubbles: true }));
-  return true;
-}, nom);
+const maWaehlen = async (page, nom) => {
+  const r = await selWaehlen(page, null, '[data-anker="verwaltung.ma-wahl"]', nom, { marke: "vw-ma-wahl" });
+  return !!(r.ok && r.relu === nom);
+};
 
 /** Le texte de la section dont le titre `.sec-t` contient `motif`. */
 const sektion = (page, motif) => page.evaluate((motif) => {
@@ -123,7 +134,8 @@ const radare = (page) => page.evaluate(() => {
   const sec = (motif) => {
     const s = [...document.querySelectorAll("section.sec")]
       .find((x) => new RegExp(motif).test(((x.querySelector(".sec-t") || {}).innerText || "")));
-    return s ? n(s.innerText).slice(0, 900) : null;
+    // Lot 7 : la section entière ; une tranche de 900 signes coupait avant le nom cherché.
+    return s ? n(s.innerText).slice(0, 6000) : null;
   };
   return {
     nicht_planbar_n: nichtPlanbar == null ? null : Number(nichtPlanbar),
@@ -154,7 +166,24 @@ const knopf = (page, motif, { dans = null } = {}) => page.evaluate(({ motif, dan
 }, { motif, dans });
 
 /** Remplit un champ d'un formulaire ouvert, repéré par son `<label>`. */
-const feldSetzen = (page, label, wert, { dans = ".kf-item.blau" } = {}) => page.evaluate(({ label, wert, dans }) => {
+// Lot 7 : une étiquette qui porte une JosanWahl se joue par `waehlen()`.
+const feldSetzen = async (page, label, wert, { dans = ".kf-item.blau" } = {}) => {
+  const jw = await page.evaluate(({ label, dans }) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
+    for (const x of document.querySelectorAll('[data-sonde="vw-frei-feld"]')) x.removeAttribute("data-sonde");
+    const box = document.querySelector(dans);
+    const lab = box && [...box.querySelectorAll("label")].find((l) => n(l.innerText).startsWith(n(label)));
+    if (!lab || lab.querySelector("input, textarea, select") || !lab.querySelector(".jw-knopf")) return false;
+    lab.setAttribute("data-sonde", "vw-frei-feld");
+    return true;
+  }, { label, dans });
+  if (jw) {
+    const r = await selWaehlen(page, null, '[data-sonde="vw-frei-feld"]', String(wert), { genau: false, marke: "vw-frei-feld" });
+    return r.ok ? { ok: true, relu: r.relu } : { ok: false, grund: r.grund };
+  }
+  return feldSetzenNativ(page, label, wert, { dans });
+};
+const feldSetzenNativ = (page, label, wert, { dans = ".kf-item.blau" } = {}) => page.evaluate(({ label, wert, dans }) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
   const box = document.querySelector(dans);
   if (!box) return { ok: false, grund: `formulaire ${dans} absent` };
@@ -291,17 +320,18 @@ async function gesteJ7(page, o, g) {
   await warten(2000);
   lu.au = await sektion(page, "KRANKMELDUNG OHNE AU");
   lu.au_erinnert_3 = /ERINNERT · 3 TAGE/i.test(String(lu.au));
-  lu.au_m02 = /M02[^·]*· [^·]*·[^·]*ohne AU/i.test(String(lu.au)) ? (String(lu.au).match(/M02[^🤒]*/) || [""])[0].slice(0, 120) : null;
+  const reM02 = echapper(M02());
+  lu.au_m02 = new RegExp(reM02 + "[^·]*· [^·]*·[^·]*ohne AU", "i").test(String(lu.au)) ? (String(lu.au).match(new RegExp(reM02 + "[^🤒]*")) || [""])[0].slice(0, 120) : null;
   lu.au_ecran = nav2.ok;
 
-  const radarOk = lu.radar.laeuft_ab_n >= 1 && /M06/.test(String(lu.radar.laeuft_ab));
+  const radarOk = lu.radar.laeuft_ab_n >= 1 && String(lu.radar.laeuft_ab).includes(M06());
   const glockeOk = /Dokument läuft ab|Dokument ABGELAUFEN/i.test(String(lu.glocke.texte || ""));
   // La phrase du Drehbuch nomme M02 : sa Krankmeldung sans AU du 24.09 est un
   // geste libre de la voie « mitarbeiter » qui n'a jamais été joué, si bien
   // que la seule Krankmeldung de M02 au monde date du 30.09 — elle n'a pas
   // trois jours le 29.09. Le palier J+3 EXISTE et se lit (un autre dossier),
   // le fait NOMMÉ, non. Contrat §8.4 : partie seulement jouable → BLOCKED.
-  lu.au_j3_fuer_m02 = /M02[^🤒]*ERINNERT · 3 TAGE/.test(String(lu.au || ""));
+  lu.au_j3_fuer_m02 = new RegExp(reM02 + "[^🤒]*ERINNERT · 3 TAGE").test(String(lu.au || ""));
   const manque = [];
   if (!radarOk) manque.push("la ligne de M06 au radar « LÄUFT DEMNÄCHST AB »");
   if (!glockeOk) manque.push("la demande de document à la cloche (« Dokument läuft ab »)");

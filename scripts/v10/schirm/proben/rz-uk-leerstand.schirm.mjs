@@ -56,7 +56,15 @@ export const probe = {
         const mTuile = /leerstand\s*\(bezahlt,\s*unbewohnt\)/i.exec(t);
         if (!mTuile) { gesteErgebnis(o, g, "FAIL", { extrait: t.slice(0, 300) }, "la tuile « Leerstand (bezahlt, unbewohnt) » n'est pas rendue sur l'Übersicht"); continue; }
         const apresTuile = t.slice(mTuile.index, mTuile.index + 100);
-        const montant = apresTuile.match(/([\d.]+,\d{2})\s*€/);
+        // AUDIT LOT 7 (08.10.2026) : le montant se lit d'abord dans SA case,
+        // par l'ancre `unterkunft.uebersicht.kennzahl.leerstand`
+        // (UnterkunftUebersicht.jsx), et non dans les cent signes qui suivent
+        // le libellé ; la lecture par le texte reste le repli.
+        const parAnker = await page.evaluate(() => {
+          const el = document.querySelector('[data-anker="unterkunft.uebersicht.kennzahl.leerstand"]');
+          return el ? String(el.innerText || "").replace(/\s+/g, " ").trim() : null;
+        });
+        const montant = (parAnker && parAnker.match(/^([\d.]+,\d{2})\s*€$/)) || apresTuile.match(/([\d.]+,\d{2})\s*€/);
         if (!montant) { gesteErgebnis(o, g, "FAIL", { extrait: apresTuile }, "la tuile Leerstand ne porte pas de montant en euros lisible juste après son libellé"); continue; }
 
         const ligneQuote = t.match(/([\d.,]+)\s*%\s*genutzt[^%]*?([\d.,]+)\s*%\s*leer \(heute\)/i);

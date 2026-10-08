@@ -25,7 +25,16 @@
 //  jamais sur un vrai résident.
 // ============================================================
 import { gestenLesen, gesteErgebnis, warten } from "./_vt2609-kampagne.mjs";
-import { connecte, zuUnterkunft, zeilenInHaus, toastsAttendre, hausKarteInfo, einquartierenEssai } from "./_vt2609-uk-gemeinsam.mjs";
+import { connecte, zuUnterkunft, toastsAttendre, hausKarteInfo } from "./_vt2609-uk-gemeinsam.mjs";
+// AUDIT LOT 7 (08.10.2026). Le cœur de ce geste est le LIT, et c'est lui que
+// l'ancien chemin ne posait jamais : `feld(page, "Bett (optional)", "B1")`
+// ne cherche que des input, textarea et select, et le lit est une JosanWahl
+// (un bouton) depuis la clause 459. Les deux séjours partaient donc SANS lit,
+// aucun « ⚠ doppelt » ne pouvait naître, et le geste sortait FAIL pour une
+// faute de l'instrument (quand le formulaire, attendu comme `select`, ne le
+// faisait pas déjà sortir BLOCKED). `einquartierenL3` choisit le lit par
+// `waehlen()` (« 🛏 B1 ») et relit le formulaire avant l'envoi.
+import { einquartierenL3, zeilenInHausL3 } from "./_rz-lot7-gemeinsam.mjs";
 
 const HAUS = "VT2609-U01";
 const BETT = "B1";
@@ -51,14 +60,14 @@ export const probe = {
         const NOM_A = `VT2609-TEST Konflikt A ${suffixe}`;
         const NOM_B = `VT2609-TEST Konflikt B ${suffixe}`;
         // A : un séjour d'un jour, déjà clos à sa création (bis = von).
-        const a = await einquartierenEssai(page, HAUS, { nom: NOM_A, von: g.tag, bis: g.tag, bett: BETT });
+        const a = await einquartierenL3(page, o, HAUS, { nom: NOM_A, von: g.tag, bis: g.tag, bett: BETT });
         if (!a.ok) { gesteErgebnis(o, g, "BLOCKED", a, `séjour A non posé : ${a.grund || "cause inconnue"}`); continue; }
         const toastsA = await toastsAttendre(page, 6);
         await warten(1200);
 
         // B : le même lit, ouvert à partir du même jour — le conflit tient
         // tant que les deux périodes se recouvrent au moins un jour.
-        const b = await einquartierenEssai(page, HAUS, { nom: NOM_B, von: g.tag, bis: "", bett: BETT });
+        const b = await einquartierenL3(page, o, HAUS, { nom: NOM_B, von: g.tag, bis: "", bett: BETT });
         if (!b.ok) { gesteErgebnis(o, g, "BLOCKED", { a, b }, `séjour B non posé : ${b.grund || "cause inconnue"}`); continue; }
         const toastsB = await toastsAttendre(page, 6);
         o.mesure(`geste:${g.id}:toasts`, { toastsA, toastsB, betePoseA: a.betePose, betePoseB: b.betePose });
@@ -79,7 +88,7 @@ export const probe = {
         // 11.09.2026 — même patience que rz-uk-auszug-heute (charge mesurée
         // jusqu'à vingt Chrome concurrents) : 30 s plutôt que 7.
         for (let i = 0; i < 50 && !conflitLu; i++) {
-          lu = await zeilenInHaus(page, HAUS, NOM_B);
+          lu = await zeilenInHausL3(page, HAUS, NOM_B);
           const derniere = lu && lu.gefunden ? lu.lignes[lu.lignes.length - 1] : null;
           conflitLu = !!(derniere && /doppelt/i.test(derniere));
           if (!conflitLu) await warten(600);

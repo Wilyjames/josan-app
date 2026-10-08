@@ -254,6 +254,7 @@ import {
   kartenLesen, karteOeffnen, kastenAnlegen, kastenSchliessen, kastenLesen,
   tagAbschnitt, feldSetzen, toastsHorchen, toastsHolen,
 } from "./_rz-el-gemeinsam.mjs";
+import { selWaehlen, labelFeld } from "./_rz-lot7-gemeinsam.mjs";
 
 // ------------------------------------------------------------
 //  LE CATALOGUE, RECOPIÉ DE src/lib/funktionen.js (FUNKTIONS_KATALOG).
@@ -670,23 +671,19 @@ const typNeuKnopf = (page) => page.evaluate(() => {
   return { ok: true, text: n(b.innerText) };
 });
 
-/** Choisit le Mitarbeiter dans le sélecteur de l'Unterlagenkasten. */
-const maWaehlen = (page, name) => page.evaluate((name) => {
-  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  const sek = [...document.querySelectorAll("section.sec")]
-    .find((x) => /UNTERLAGENKASTEN/i.test(n((x.querySelector(".sec-t") || {}).innerText)));
-  if (!sek) return { ok: false, grund: "la section « UNTERLAGENKASTEN — JE MITARBEITER » manque à l'écran" };
-  const sel = sek.querySelector("select.inp");
-  if (!sel) return { ok: false, grund: "le sélecteur de Mitarbeiter manque à la section" };
-  const opt = [...sel.options].find((o) => n(o.text) === n(name))
-    || [...sel.options].find((o) => n(o.text).includes(n(name)));
-  if (!opt) return { ok: false, grund: `« ${name} » n'est pas dans la liste des Mitarbeiter`,
-    angeboten: [...sel.options].map((o) => n(o.text)).slice(0, 20) };
-  sel.scrollIntoView({ block: "center" });
-  Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(sel, opt.value);
-  sel.dispatchEvent(new Event("change", { bubbles: true }));
-  return { ok: true, gewaehlt: n(opt.text) };
-}, name);
+/** Choisit le Mitarbeiter dans le sélecteur de l'Unterlagenkasten.
+ *  AUDIT LOT 7 (08.10.2026) : ce sélecteur est une JosanWahl (ancre
+ *  `verwaltung.ma-wahl`) depuis la clause 459 ; `sek.querySelector("select.inp")`
+ *  ne trouvait plus rien et la passe « vw » s'arrêtait là. Le choix passe par
+ *  `waehlen()` et la liste doit RELIRE le nom choisi. */
+const maWaehlen = async (page, name) => {
+  const sekDa = await page.evaluate(() => !!document.querySelector('[data-anker="verwaltung.unterlagenkasten"]'));
+  if (!sekDa) return { ok: false, grund: "la section « UNTERLAGENKASTEN — JE MITARBEITER » manque à l'écran" };
+  const r = await selWaehlen(page, null, '[data-anker="verwaltung.ma-wahl"]', name, { marke: "vw-ma-wahl" });
+  if (!r.ok) return { ok: false, grund: `« ${name} » : ${r.grund}` };
+  if (norm(r.relu) !== norm(name)) return { ok: false, grund: `la liste affiche « ${r.relu} » et non « ${name} »` };
+  return { ok: true, gewaehlt: r.relu };
+};
 
 /** L'ÉTAT PAR FONCTION du dossier ouvert — le bloc `[data-testid=funktions-lage]`. */
 const lageLesen = (page) => page.evaluate(() => {
@@ -780,41 +777,30 @@ const dokNeuKnopf = (page) => page.evaluate(() => {
   return { ok: true };
 });
 
-/** Remplit le formulaire de document ouvert : le type (par son libellé exact
- *  dans le `select`), la date d'émission et l'échéance (deux `input[type=date]`
- *  nichés dans leur `<label class="lbl">` par `DatumFeld`). */
-const dokFormularFuellen = (page, { typName, ausgestellt, ablauf }) => page.evaluate(({ typName, ausgestellt, ablauf }) => {
-  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  const sek = [...document.querySelectorAll("section.sec")]
-    .find((x) => /UNTERLAGENKASTEN/i.test(n((x.querySelector(".sec-t") || {}).innerText)));
-  const form = sek ? sek.querySelector(".kf-item.blau") : null;
-  if (!form) return { ok: false, grund: "aucun formulaire de document n'est ouvert" };
-  const setzeInput = (el, wert) => {
-    el.scrollIntoView({ block: "center" });
-    el.focus();
-    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, String(wert));
-    el.dispatchEvent(new Event("input", { bubbles: true }));
-    el.dispatchEvent(new Event("change", { bubbles: true }));
-  };
-  const sel = form.querySelector("select.inp");
-  if (!sel) return { ok: false, grund: "le sélecteur « Dokumenttyp » manque au formulaire" };
-  // Le libellé de l'option porte « 🔒 » en queue pour un type médical.
-  const opt = [...sel.options].find((o) => n(o.text).replace(/\s*🔒$/, "") === n(typName));
-  if (!opt) return { ok: false, grund: `le type « ${typName} » n'est pas au catalogue`,
-    angeboten: [...sel.options].map((o) => n(o.text)).slice(0, 30) };
-  Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(sel, opt.value);
-  sel.dispatchEvent(new Event("change", { bubbles: true }));
-  const daten = [...form.querySelectorAll("label.lbl")]
-    .map((l) => ({ lbl: n(l.innerText), el: l.querySelector('input[type="date"]') }))
-    .filter((x) => x.el);
-  const aus = daten.find((x) => /Ausgestellt/i.test(x.lbl));
-  const ab = daten.find((x) => /Ablaufdatum/i.test(x.lbl));
-  if (!aus) return { ok: false, grund: "le champ « Ausgestellt am » manque au formulaire" };
-  if (!ab) return { ok: false, grund: "le champ « Ablaufdatum (leer = unbefristet) » manque au formulaire" };
-  setzeInput(aus.el, ausgestellt);
-  setzeInput(ab.el, ablauf);
-  return { ok: true, typ: n(opt.text), felder: daten.map((x) => x.lbl) };
-}, { typName, ausgestellt, ablauf });
+/** Remplit le formulaire de document ouvert : le type, la date d'émission
+ *  et l'échéance (deux `input[type=date]` nichés dans leur `<label class="lbl">`
+ *  par `DatumFeld`).
+ *
+ *  AUDIT LOT 7 (08.10.2026). (1) « Dokumenttyp * » est une JosanWahl depuis
+ *  la clause 459 : `form.querySelector("select.inp")` ne trouvait plus rien.
+ *  Le type se choisit par `waehlen()` (l'option porte « 🔒 » en queue pour un
+ *  type médical : `waehlen` l'égale au nom nu) et se relit. (2) Les deux
+ *  dates partaient dans le MÊME `page.evaluate` : le formulaire écrit par
+ *  `setForm({ ...form, … })`, et React n'a pas rendu entre les deux
+ *  événements, si bien que la seconde date écrasait la première avec
+ *  l'ancien état. Chaque date part seule, par son étiquette exacte, et se
+ *  relit (`labelFeld`). */
+const DOK_FORM = '[data-anker="verwaltung.dokument-form"]';
+const dokFormularFuellen = async (page, { typName, ausgestellt, ablauf }) => {
+  const w = await selWaehlen(page, null, `${DOK_FORM} .jw-knopf`, typName, { marke: "vw-dokumenttyp" });
+  if (!w.ok) return { ok: false, grund: `le type « ${typName} » : ${w.grund}` };
+  if (norm(String(w.relu || "").replace(/\s*🔒$/, "")) !== norm(typName)) return { ok: false, grund: `la liste affiche « ${w.relu} » et non « ${typName} »` };
+  const aus = await labelFeld(page, "Ausgestellt am", ausgestellt, { innerhalb: DOK_FORM });
+  if (!aus.ok) return { ok: false, grund: `« Ausgestellt am » : ${aus.grund}` };
+  const ab = await labelFeld(page, "Ablaufdatum (leer = unbefristet)", ablauf, { innerhalb: DOK_FORM });
+  if (!ab.ok) return { ok: false, grund: `« Ablaufdatum (leer = unbefristet) » : ${ab.grund}` };
+  return { ok: true, typ: w.relu, felder: ["Ausgestellt am", "Ablaufdatum (leer = unbefristet)"] };
+};
 
 /** « Speichern » ou « Abbrechen » du formulaire de document. */
 const dokFormularKnopf = (page, text) => page.evaluate((text) => {

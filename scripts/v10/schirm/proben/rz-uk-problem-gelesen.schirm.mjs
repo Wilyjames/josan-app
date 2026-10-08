@@ -35,8 +35,21 @@ async function clocheLire(page) {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const panneau = document.querySelector(".nbell-panel");
     if (!panneau) return { ouverte: false, items: [] };
-    const items = [...panneau.querySelectorAll(".nc-item")].map((it) => n(it.innerText).slice(0, 400));
-    return { ouverte: true, items };
+    // AUDIT LOT 7 (08.10.2026). Le marqueur est une constante du joueur
+    // (« VT2609-UK-PROBLEM-TEST ») : la cloche du LAUF 2 qui le porte est
+    // encore là, et elle suffisait au PASS. Une cloche de plus de sept jours
+    // ne montre plus « Std. » ou « Tg. » mais sa date (« 29.09. »,
+    // notifications/logic.js#relZeit) : seules les cloches récentes, ou
+    // datées dans la fenêtre du LAUF 3 (26.11 au 09.12), comptent.
+    const recent = (z) => {
+      const m = /^(\d{2})\.(\d{2})\.(\d{4})?$/.exec(z);
+      if (!m) return true;
+      const iso = `${m[3] || "2026"}-${m[2]}-${m[1]}`;
+      return iso >= "2026-11-26" && iso <= "2026-12-09";
+    };
+    const tous = [...panneau.querySelectorAll(".nc-item")].map((it) => ({ t: n(it.innerText).slice(0, 400), z: n((it.querySelector(".nc-zeit") || {}).innerText) }));
+    const items = tous.filter((x) => recent(x.z)).map((x) => x.t);
+    return { ouverte: true, items, anciennes: tous.length - items.length };
   });
 }
 

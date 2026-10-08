@@ -16,7 +16,16 @@
 //  dans une seule page n'a plus à deviner.
 // ============================================================
 import { gestenLesen, gesteErgebnis, warten } from "./_vt2609-kampagne.mjs";
-import { connecte, zuUnterkunft, klickEnLigne, zeilenInHaus, toastsAttendre, einquartierenEssai, datumDe } from "./_vt2609-uk-gemeinsam.mjs";
+import { connecte, zuUnterkunft, toastsAttendre, datumDe } from "./_vt2609-uk-gemeinsam.mjs";
+// AUDIT LOT 7 (08.10.2026). `einquartierenEssai` du module partagé attendait
+// un `select[data-testid^="uk-bett-"]` pour croire le formulaire ouvert ; le
+// lit est une JosanWahl depuis la clause 459 (un bouton), le formulaire
+// « ne s'ouvrait » donc jamais et le geste sortait BLOCKED. Il posait aussi
+// « von » et « bis » par sous-chaîne, et cherchait la maison dans TOUT le
+// texte des cartes (le chip « ⚠ auch VT2609-U01 » d'une autre maison le
+// porte). Les versions du lot 7 visent la carte par son nom, les champs par
+// leur étiquette exacte, et relisent le formulaire avant l'envoi.
+import { einquartierenL3, klickEnLigneL3, zeilenInHausL3 } from "./_rz-lot7-gemeinsam.mjs";
 
 const HAUS = "VT2609-U01";
 
@@ -42,7 +51,7 @@ export const probe = {
         // point). Un nom unique par lancement n'a plus rien à deviner.
         const NOM = `VT2609-TEST Auszug Heute ${Date.now()}`;
         // Le séjour d'essai : posé OUVERT (bis vide), pour ce geste seul.
-        const pose = await einquartierenEssai(page, HAUS, { nom: NOM, von: g.tag, bis: "" });
+        const pose = await einquartierenL3(page, o, HAUS, { nom: NOM, von: g.tag, bis: "" });
         if (!pose.ok) { gesteErgebnis(o, g, "BLOCKED", pose, `séjour d'essai non posé : ${pose.grund || "cause inconnue"}`); continue; }
         const toastsPose = await toastsAttendre(page, 6);
         await warten(1000);
@@ -50,7 +59,7 @@ export const probe = {
         // Ferme AUJOURD'HUI la ligne qu'on vient de poser — `belegen` APPEND
         // toujours en fin de tableau, donc klickEnLigne (qui préfère la
         // DERNIÈRE ligne du nom qui porte encore le bouton) vise la bonne.
-        const clic = await klickEnLigne(page, HAUS, NOM, "auszieht heute");
+        const clic = await klickEnLigneL3(page, HAUS, NOM, "auszieht heute");
         if (!clic.ok) { gesteErgebnis(o, g, "FAIL", { pose, toastsPose, clic }, `le séjour vient d'être posé (ouvert), mais « auszieht heute » : ${clic.grund}`); continue; }
         const toasts = await toastsAttendre(page, 6);
         o.mesure(`geste:${g.id}:toasts`, { toastsPose, toasts });
@@ -68,7 +77,7 @@ export const probe = {
         // que 7 s à se relire — jusqu'à 30 s accordées, même ordre de
         // grandeur que rz-ks-freigabe (45 s) pour la même raison.
         for (let i = 0; i < 50 && !ferme; i++) {
-          lu = await zeilenInHaus(page, HAUS, NOM);
+          lu = await zeilenInHausL3(page, HAUS, NOM);
           derniere = lu && lu.gefunden ? lu.lignes[lu.lignes.length - 1] : null;
           ferme = !!(derniere && derniere.includes("↺") && derniere.includes(datumDe(g.tag)));
           if (!ferme) await warten(600);

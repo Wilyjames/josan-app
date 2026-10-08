@@ -78,21 +78,43 @@ import { naviZu } from "./_a9-navi.mjs";
 
 const VEHICULE_MOTIFS = ["N-VT 2606", "Sprinter Nürnberg"];
 
+// ============================================================
+//  AUDIT LOT 7 (08.10.2026). Le staging garde les Ereignisse du LAUF 2 :
+//  une panne de N-VT 2606 déjà « bei der Leitung » ou « erledigt » depuis
+//  septembre rendait les trois actes « déjà franchis » et le geste PASS sans
+//  un seul clic. Et les clics visaient « la première carte du véhicule qui
+//  porte ce bouton », pas la carte lue : « Kosten schätzen » pouvait poser
+//  le montant sur une panne ancienne restée « gemeldet ». La carte de la
+//  panne est désormais choisie UNE fois par lecture (titre « Panne · N-VT
+//  2606 », pastille de cycle présente, 📅 dans la fenêtre du LAUF 3, 26.11
+//  au 09.12), marquée `data-sonde="lot7-panne"`, et tous les gestes visent
+//  CETTE carte.
+// ============================================================
+const FENSTER = { von: "2026-11-26", bis: "2026-12-09" };
+
 /** Cherche, parmi toutes les cartes d'Ereignis, celle du véhicule visé
- *  (Kennzeichen OU nom) dont le typ est « Panne » ET qui porte déjà une
- *  pastille de cycle (`.kf-lt-akt .kf-chip`, présente seulement si
- *  `e.panneStatus` est posé — FuhrparkBereich.jsx l.1651). Rend
- *  { trouve, texte, panneStatusLabel } — jamais un panneStatus deviné : la
- *  pastille EST le fait, lue telle quelle. */
+ *  (Kennzeichen OU nom) dont le typ est « Panne », datée dans la fenêtre
+ *  du LAUF 3, ET qui porte déjà une pastille de cycle (`.kf-lt-akt
+ *  .kf-chip`, présente seulement si `e.panneStatus` est posé). La marque.
+ *  Rend { trouve, texte, panneStatusLabel }, jamais un panneStatus deviné :
+ *  la pastille EST le fait, lue telle quelle. */
 async function ereignisPanneAvecCycle(page, motifs) {
-  return page.evaluate((motifs) => {
+  return page.evaluate(({ motifs, von, bis }) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-    const cartes = [...document.querySelectorAll(".kf-liste .kf-item")]
-      .filter((c) => motifs.some((m) => n(c.innerText).includes(m)))
+    for (const x of document.querySelectorAll('[data-sonde="lot7-panne"]')) x.removeAttribute("data-sonde");
+    const datum = (c) => {
+      const ch = [...c.querySelectorAll(".kf-item-h .kf-chip")].map((x) => n(x.innerText)).find((x) => x.startsWith("📅"));
+      const m = /(\d{2})\.(\d{2})\.(\d{2,4})/.exec(ch || "");
+      return m ? `${m[3].length === 2 ? "20" + m[3] : m[3]}-${m[2]}-${m[1]}` : null;
+    };
+    const alle = [...document.querySelectorAll(".kf-liste .kf-item")]
+      .filter((c) => motifs.some((m) => n((c.querySelector(".kf-item-t") || {}).innerText).includes(m)))
       .filter((c) => /panne/i.test((c.querySelector(".kf-item-t") || {}).innerText || ""));
+    const cartes = alle.filter((c) => { const d = datum(c); return d && d >= von && d <= bis; });
     for (const c of cartes) {
       const pastille = c.querySelector(".kf-lt-akt .kf-chip");
       if (pastille) {
+        c.setAttribute("data-sonde", "lot7-panne");
         return {
           trouve: true,
           texte: n(c.innerText).slice(0, 300),
@@ -100,18 +122,16 @@ async function ereignisPanneAvecCycle(page, motifs) {
         };
       }
     }
-    return { trouve: false, cartes_panne_sans_cycle: cartes.map((c) => n(c.innerText).slice(0, 160)) };
-  }, motifs);
+    return { trouve: false, cartes_panne_sans_cycle: cartes.map((c) => n(c.innerText).slice(0, 160)), pannes_hors_fenetre: alle.length - cartes.length };
+  }, { motifs, ...FENSTER });
 }
 
-/** Clique, DANS la carte qui porte `motifs`, le plus petit bouton dont le
- *  texte contient `texteBouton`. */
+/** Clique, DANS la carte marquée par la dernière lecture, le plus petit
+ *  bouton dont le texte contient `texteBouton`. */
 async function carteKlick(page, motifs, texteBouton) {
-  return page.evaluate(({ motifs, texteBouton }) => {
+  return page.evaluate(({ texteBouton }) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-    const cartes = [...document.querySelectorAll(".kf-liste .kf-item")]
-      .filter((c) => motifs.some((m) => n(c.innerText).includes(m)))
-      .sort((a, b) => a.innerText.length - b.innerText.length);
+    const cartes = [...document.querySelectorAll('[data-sonde="lot7-panne"]')];
     for (const c of cartes) {
       const btns = [...c.querySelectorAll("button")]
         .filter((b) => n(b.innerText).toLowerCase().includes(texteBouton.toLowerCase()) && b.getBoundingClientRect().width > 0 && !b.disabled)
@@ -119,16 +139,14 @@ async function carteKlick(page, motifs, texteBouton) {
       if (btns[0]) { btns[0].scrollIntoView({ block: "center" }); btns[0].click(); return true; }
     }
     return false;
-  }, { motifs, texteBouton });
+  }, { texteBouton });
 }
 
 /** Pose une valeur dans le champ Kosten (`input.inp.w-betrag`) DANS la
- *  carte qui porte `motifs` — FuhrparkBereich.jsx l.1660-1663. */
+ *  carte marquée (FuhrparkBereich.jsx l.1660-1663). */
 async function kostenPoser(page, motifs, betrag) {
-  return page.evaluate(({ motifs, betrag }) => {
-    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-    const cartes = [...document.querySelectorAll(".kf-liste .kf-item")]
-      .filter((c) => motifs.some((m) => n(c.innerText).includes(m)));
+  return page.evaluate(({ betrag }) => {
+    const cartes = [...document.querySelectorAll('[data-sonde="lot7-panne"]')];
     for (const c of cartes) {
       const inp = c.querySelector("input.inp.w-betrag");
       if (!inp) continue;
@@ -140,7 +158,7 @@ async function kostenPoser(page, motifs, betrag) {
       return true;
     }
     return false;
-  }, { motifs, betrag });
+  }, { betrag });
 }
 
 /** Attend que la pastille du cycle (motif RegExp sur son texte, en
@@ -246,10 +264,11 @@ export const probe = {
             choisi = true;
           } catch (e) { choisi = String((e && e.message) || e).slice(0, 160); }
           await warten(1500);
-          const relit = await page.evaluate((motifs) => {
-            const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-            const cartes = [...document.querySelectorAll(".kf-liste .kf-item")]
-              .filter((c) => motifs.some((m) => n(c.innerText).includes(m)));
+          // La pièce se relit sur la carte de LA panne du lauf (relue et
+          // marquée), jamais sur n'importe quelle carte du véhicule.
+          await ereignisPanneAvecCycle(page, VEHICULE_MOTIFS);
+          const relit = await page.evaluate(() => {
+            const cartes = [...document.querySelectorAll('[data-sonde="lot7-panne"]')];
             for (const c of cartes) {
               const b = [...c.querySelectorAll("button")].find((x) => /öffnen/i.test(x.innerText || ""));
               if (b) return true;

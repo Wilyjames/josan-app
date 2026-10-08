@@ -7,21 +7,27 @@
 // ============================================================
 import { gestenLesen, gesteErgebnis, uhrSetzen, berlin, warten, maName } from "./_vt2609-kampagne.mjs";
 import { aufDerMaison, naviZu } from "./_a9-navi.mjs";
+import { selWaehlen } from "./_rz-lot7-gemeinsam.mjs";
 
-const maWaehlen = (page, nom) => page.evaluate((nom) => {
-  const sel = [...document.querySelectorAll("select.inp.w-text")]
-    .find((s) => [...s.options].some((o) => /Mitarbeiter wählen/.test(o.textContent || "")));
-  if (!sel) return false;
-  const opt = [...sel.options].find((o) => (o.textContent || "").trim() === nom);
-  if (!opt) return false;
-  Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set.call(sel, opt.value);
-  sel.dispatchEvent(new Event("change", { bubbles: true }));
-  return true;
-}, nom);
+// ============================================================
+//  AUDIT LOT 7 (08.10.2026). (1) Le Mitarbeiter de l'Unterlagenkasten est
+//  une JosanWahl (ancre `verwaltung.ma-wahl`) depuis la clause 459 :
+//  `maWaehlen` cherchait un `select.inp.w-text`, rendait faux, et ce faux
+//  n'était pas lu ; le dossier lu ensuite était celui d'AUCUN homme (ou du
+//  précédent), et `kastenLesen` rendait null, d'où une exception. Le choix
+//  passe par `waehlen()`, et la liste doit RELIRE l'homme avant toute
+//  lecture ou écriture. (2) La pièce à rendre se cherchait dans le PREMIER
+//  `details.vw-archiv` de la page : l'écran Dokumente & Scheine en porte
+//  un autre plus haut, l'archive des TYPES de documents. Elle se cherche
+//  dans l'archive de l'Unterlagenkasten (ancre `verwaltung.unterlagenkasten`).
+// ============================================================
+const maWaehlen = async (page, nom) => {
+  const r = await selWaehlen(page, null, '[data-anker="verwaltung.ma-wahl"]', nom, { marke: "vw-ma-wahl" });
+  return r.ok && r.relu === nom;
+};
 
 const kastenLesen = (page) => page.evaluate(() => {
-  const s = [...document.querySelectorAll("section.sec")]
-    .find((x) => /UNTERLAGENKASTEN/.test(((x.querySelector(".sec-t") || {}).innerText || "")));
+  const s = document.querySelector('[data-anker="verwaltung.unterlagenkasten"]');
   if (!s) return null;
   return {
     aktiv: [...s.querySelectorAll(".kf-liste > .kf-item")].map((e) => (e.innerText || "").replace(/\s+/g, " ").trim().slice(0, 160)),
@@ -69,16 +75,17 @@ export const probe = {
         await warten(2200);
         if (!nav.ok) { gesteErgebnis(o, g, "BLOCKED", null, `écran hors d'atteinte : ${nav.grund}`); continue; }
         const nom = maName(p.maId);
-        await maWaehlen(page, nom);
+        if (!(await maWaehlen(page, nom))) { gesteErgebnis(o, g, "BLOCKED", null, `l'Unterlagenkasten n'affiche pas « ${nom} » après le choix : aucun dossier n'est lu ni touché`); continue; }
         await warten(1500);
         const avant = await kastenLesen(page);
+        if (!avant) { gesteErgebnis(o, g, "BLOCKED", null, "section UNTERLAGENKASTEN absente de l'écran"); continue; }
         if ((avant.aktiv || []).some((x) => x.includes(p.typ))) {
           gesteErgebnis(o, g, "PASS", { avant, deja: true }, "");
           continue;
         }
-        // Déplier l'archive et rendre la pièce, avec son motif.
+        // Déplier l'archive DE L'UNTERLAGENKASTEN et rendre la pièce, avec son motif.
         const klick = await page.evaluate((typ) => {
-          const d = [...document.querySelectorAll("details.vw-archiv")][0];
+          const d = document.querySelector('[data-anker="verwaltung.unterlagenkasten"] details.vw-archiv');
           if (!d) return { ok: false, grund: "bloc d'archive absent" };
           d.open = true;
           const carte = [...d.querySelectorAll(".kf-item")].find((e) => (e.innerText || "").includes(typ));
@@ -94,9 +101,10 @@ export const probe = {
         await warten(3400);
         await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
         await warten(2200);
-        await maWaehlen(page, nom);
+        const relu = await maWaehlen(page, nom);
         await warten(1500);
-        const apres = await kastenLesen(page);
+        const apres = relu ? await kastenLesen(page) : null;
+        if (!apres) { gesteErgebnis(o, g, "FAIL", { avant, dialog: rep }, `après rechargement, l'Unterlagenkasten de « ${nom} » ne se relit pas`); continue; }
         const radar = await page.evaluate(() => {
           const t = (document.body.innerText || "").replace(/\s+/g, " ");
           return (t.match(/WER IST NICHT PLANBAR \(\d+\)[^⏳]*/) || [])[0] || null;

@@ -45,6 +45,8 @@
 import { gestenLesen, gesteErgebnis, maName, warten } from "./_vt2609-kampagne.mjs";
 import { anfang } from "./_vt2609-gemeinsam.mjs";
 import { naviZu } from "./_a9-navi.mjs";
+import { lireWahl } from "./_hauswahl.mjs";
+import { labelFeld, labelWaehlen } from "./_rz-lot7-gemeinsam.mjs";
 
 /** Les deux renouvellements décidés. `typ` est le libellé exact que l'écran
  *  donne au document, tel que le toast de refus le nomme. */
@@ -69,9 +71,23 @@ const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
  *  On lit donc TOUTES les fiches du dossier, et on dit de chacune si elle
  *  offre le crayon : c'est un fait a relever, jamais un critere de tri.
  *  ============================================================ */
+// ============================================================
+//  AUDIT LOT 7 (08.10.2026). (1) « Dokumenttyp * » est une JosanWahl
+//  depuis la clause 459 : `feldSetzen` ne trouvait aucun champ dans son
+//  étiquette et le dépôt sortait BLOCKED « l'étiquette ne porte aucun
+//  champ ». Le type se choisit par `waehlen()` (l'option porte « 🔒 » en fin
+//  pour un document médical, que `waehlen` sait ignorer). (2) Les
+//  étiquettes se cherchaient par sous-chaîne ; elles se visent exactes
+//  (« Ausgestellt am », « Ablaufdatum (leer = unbefristet) ») dans le
+//  formulaire ancré `verwaltung.dokument-form`, et chaque valeur se relit.
+//  (3) Le clic sur la ligne de la matrice ne vérifiait pas QUEL dossier
+//  s'ouvrait : la liste `verwaltung.ma-wahl` doit relire l'homme avant
+//  toute écriture. (4) Le dossier se lit dans l'Unterlagenkasten seul.
+// ============================================================
 const dossierLesen = (page) => page.evaluate(() => {
   const nn = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  return [...document.querySelectorAll(".kf-item")]
+  const kasten = document.querySelector('[data-anker="verwaltung.unterlagenkasten"]') || document;
+  return [...kasten.querySelectorAll(".kf-item")]
     .map((x, i) => ({
       i,
       titre: nn((x.querySelector(".kf-item-t") || {}).innerText),
@@ -84,53 +100,44 @@ const dossierLesen = (page) => page.evaluate(() => {
 
 /** La ligne de cet homme dans la matrice (`tr.vw-ma-zeile`) : le clic ouvre
  *  son dossier. */
-const maWaehlen = (page, nom) => page.evaluate((nom) => {
-  const nn = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  const tr = [...document.querySelectorAll("tr.vw-ma-zeile")].find((x) => nn(x.innerText).includes(nom));
-  if (!tr) return false;
-  tr.scrollIntoView({ block: "center" });
-  tr.click();
-  return true;
-}, nom);
+const maWaehlen = async (page, nom) => {
+  const clic = await page.evaluate((nom) => {
+    const nn = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const tr = [...document.querySelectorAll("tr.vw-ma-zeile")].find((x) => nn(x.innerText).includes(nom));
+    if (!tr) return false;
+    tr.scrollIntoView({ block: "center" });
+    tr.click();
+    return true;
+  }, nom);
+  if (!clic) return false;
+  // Le dossier ouvert est-il CELUI de cet homme ? La liste de l'Unterlagenkasten le dit.
+  for (let i = 0; i < 10; i++) {
+    await warten(300);
+    const l = await lireWahl(page, "verwaltung.ma-wahl");
+    if (l.ok && l.text === nom) return true;
+  }
+  return false;
+};
 
-/** Pose une valeur dans un champ du formulaire ouvert, de la façon que React
- *  entend : le setter natif du prototype, puis les deux événements. */
-const feldSetzen = (page, quoi, valeur) => page.evaluate(({ quoi, valeur }) => {
-  const nn = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  const form = document.querySelector(".kf-item.blau");
-  if (!form) return { ok: false, grund: "le formulaire n'est pas ouvert" };
-  const labels = [...form.querySelectorAll("label.lbl")];
-  const lbl = labels.find((l) => nn(l.innerText).toLowerCase().includes(quoi.toLowerCase()));
-  if (!lbl) return { ok: false, grund: `aucune étiquette « ${quoi} » (vues : ${labels.map((l) => nn(l.innerText).slice(0, 28)).join(" | ")})` };
-  const el = lbl.querySelector("select, input[type=date], input, textarea");
-  if (!el) return { ok: false, grund: `l'étiquette « ${quoi} » ne porte aucun champ` };
-  // CLAUSE 459 — une JosanWahl est un BOUTON : le setter de
-  // HTMLInputElement y poserait une propriete "value" que personne ne lit,
-  // et ce poseur rendrait VRAI pour un geste qui n a rien fait. On LEVE,
-  // avec le motif et le bon outil (_hauswahl.mjs).
-  if (el.classList && (el.classList.contains("jw-knopf") || el.classList.contains("jw"))) {
-    throw new Error("CLAUSE 459 : l element vise est une liste de choix de la maison (JosanWahl), pas un champ. "
-      + "Sa valeur ne se pose pas par un setter : il faut ouvrir sa feuille et cliquer une option. "
-      + "Appeler waehlen()/lireWahl() de scripts/v10/schirm/proben/_hauswahl.mjs.");
+const FORM = '[data-anker="verwaltung.dokument-form"]';
+/** Les étiquettes EXACTES du formulaire de dépôt (VerwaltungBereich.jsx). */
+const ETIKETT = { Dokumenttyp: "Dokumenttyp", Ausgestellt: "Ausgestellt am", Ablaufdatum: "Ablaufdatum (leer = unbefristet)" };
+
+/** Pose une valeur dans le formulaire ouvert : la liste du type par
+ *  `waehlen()`, les dates par leur étiquette exacte ; chaque valeur relue. */
+const feldSetzen = async (page, quoi, valeur) => {
+  if (quoi === "Dokumenttyp") {
+    const r = await labelWaehlen(page, null, ETIKETT.Dokumenttyp, valeur, { innerhalb: FORM });
+    return r.ok ? { ok: true, pose: r.relu } : { ok: false, grund: r.grund };
   }
-  const proto = el.tagName === "SELECT" ? window.HTMLSelectElement.prototype : window.HTMLInputElement.prototype;
-  let v = valeur;
-  if (el.tagName === "SELECT") {
-    const opt = [...el.options].find((o) => nn(o.text) === valeur || o.value === valeur || nn(o.text).includes(valeur));
-    if (!opt) return { ok: false, grund: `« ${valeur} » n'est pas offert (offres : ${[...el.options].map((o) => nn(o.text)).slice(0, 12).join(" | ")})` };
-    v = opt.value;
-  }
-  el.scrollIntoView({ block: "center" });
-  Object.getOwnPropertyDescriptor(proto, "value").set.call(el, v);
-  el.dispatchEvent(new Event("input", { bubbles: true }));
-  el.dispatchEvent(new Event("change", { bubbles: true }));
-  return { ok: true, pose: v };
-}, { quoi, valeur });
+  const r = await labelFeld(page, ETIKETT[quoi] || quoi, valeur, { innerhalb: FORM });
+  return r.ok ? { ok: true, pose: r.relu } : { ok: false, grund: r.grund };
+};
 
 /** Clique un bouton, par son texte, dans la racine donnée. */
-const klick = (page, txt, dansForm = false) => page.evaluate(({ txt, dansForm }) => {
+const klick = (page, txt, dansForm = false) => page.evaluate(({ txt, dansForm, FORM }) => {
   const nn = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  const racine = dansForm ? document.querySelector(".kf-item.blau") : document;
+  const racine = dansForm ? document.querySelector(FORM) : document;
   if (!racine) return false;
   const b = [...racine.querySelectorAll("button")]
     .filter((x) => nn(x.innerText).includes(txt) && !x.disabled)
@@ -139,7 +146,7 @@ const klick = (page, txt, dansForm = false) => page.evaluate(({ txt, dansForm })
   b.scrollIntoView({ block: "center" });
   b.click();
   return true;
-}, { txt, dansForm });
+}, { txt, dansForm, FORM });
 
 export const probe = {
   nom: "rz-vw-dokument-erneuern",
@@ -244,7 +251,9 @@ export const probe = {
           // L'indice vient de `dossierLesen`, qui numerote AVANT de filtrer :
           // on vise donc le meme ensemble, sans filtre, sous peine de cliquer
           // sur la voisine (mesure du 13.09 : `kontrolle_geklickt = false`).
-          const c = [...document.querySelectorAll(".kf-item")][i];
+          // Le même périmètre que `dossierLesen` : l'indice i y a été compté.
+          const kasten = document.querySelector('[data-anker="verwaltung.unterlagenkasten"]') || document;
+          const c = [...kasten.querySelectorAll(".kf-item")][i];
           if (!c) return false;
           const b = [...c.querySelectorAll("button, .linkbtn")].find((x) => /^✓\s*gepr/i.test(nn(x.innerText)));
           if (!b || b.disabled) return false;

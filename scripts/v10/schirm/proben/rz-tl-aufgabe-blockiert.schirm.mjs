@@ -81,6 +81,27 @@
 // ============================================================
 import { gestenLesen, gesteErgebnis, warten, schreibungenAbwarten } from "./_vt2609-kampagne.mjs";
 import { naviZu, aufDerMaison } from "./_a9-navi.mjs";
+// ============================================================
+//  AUDIT LOT 7 (08.10.2026) · TROIS FAUTES DE L'INSTRUMENT.
+//  (1) « An Abteilung » est une JosanWahl depuis la clause 459 :
+//      `selectDansLabel` y cherchait un <select>, rendait faux, et les trois
+//      Aufgaben d'essai ne naissaient jamais (BLOCKED « formulaire
+//      incomplet »). L'Abteilung se choisit par `waehlen()` sur son LIBELLÉ
+//      (DROLE_LABEL, lib/roles.js : « Verwaltung », « Teamleiter »,
+//      « Lohnbuchhaltung ») : la valeur brute n'existe plus dans la feuille.
+//  (2) Titel et « Zuweisen » se trouvaient par sous-chaîne dans toute la
+//      page ; ils se visent dans le formulaire `.taa-form`, étiquette et
+//      texte exacts, et le titre se relit.
+//  (3) « ⛔ Blockiert » n'écrit plus d'un clic depuis le 29.09 (D2) : il
+//      ouvre la boîte de la maison « Aufgabe blockieren? », motif Pflicht
+//      (`aufgabeBlockierenFrage`). La recette cliquait et attendait la
+//      pastille ; la boîte restait ouverte, rien ne s'écrivait. Le motif est
+//      maintenant donné et la boîte validée (`frageValider`).
+// ============================================================
+import { labelFeld, labelWaehlen, knopfIn } from "./_rz-lot7-gemeinsam.mjs";
+import { frageValider } from "./_vt2609-uk-gemeinsam.mjs";
+/** lib/roles.js#DROLE_LABEL, mot pour mot, pour les trois Abteilungen visées. */
+const ABTEILUNG_LABEL = { verwaltung: "Verwaltung", teamleiter: "Teamleiter", lohn: "Lohnbuchhaltung" };
 
 /** Clique le plus PETIT bouton (hors menu latéral) dont le texte contient `txt`. */
 async function klickTxt(page, txt) {
@@ -98,50 +119,9 @@ async function klickTxt(page, txt) {
   }, txt);
 }
 
-/** Pose une valeur dans un champ (input/textarea) trouvé par son label/placeholder/aria-label. */
-async function feldTxt(page, marque, wert) {
-  return page.evaluate(({ marque, wert }) => {
-    const n = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
-    const m = n(marque);
-    const champs = [...document.querySelectorAll("input, textarea")].filter((el) => {
-      const r = el.getBoundingClientRect();
-      if (!(r.width > 0 && r.height > 0)) return false;
-      const lab = el.closest("label");
-      const textes = [el.placeholder, el.getAttribute("aria-label"), lab && lab.innerText];
-      return textes.some((t) => t && n(t).includes(m));
-    });
-    const el = champs[0];
-    if (!el) return false;
-    el.scrollIntoView({ block: "center" });
-    const proto = el.tagName === "TEXTAREA" ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype;
-    const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
-    el.focus();
-    setter.call(el, String(wert));
-    el.dispatchEvent(new Event("input", { bubbles: true }));
-    el.dispatchEvent(new Event("change", { bubbles: true }));
-    return true;
-  }, { marque, wert });
-}
-
-/** Choisit une option d'un <select> DANS le <label> dont le texte contient
- *  `marqueLabel` — par VALEUR brute d'abord (jamais un libellé traduit). */
-async function selectDansLabel(page, marqueLabel, valeurBrute) {
-  return page.evaluate(({ marqueLabel, valeurBrute }) => {
-    const n = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
-    const labels = [...document.querySelectorAll("label")].filter((l) => n(l.innerText).includes(n(marqueLabel)));
-    for (const lab of labels) {
-      const sel = lab.querySelector("select");
-      if (!sel) continue;
-      const opt = [...sel.options].find((o) => o.value === valeurBrute) || [...sel.options].find((o) => n(o.text).includes(n(valeurBrute)));
-      if (!opt) continue;
-      const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
-      setter.call(sel, opt.value);
-      sel.dispatchEvent(new Event("change", { bubbles: true }));
-      return true;
-    }
-    return false;
-  }, { marqueLabel, valeurBrute });
-}
+// (Lot 7 : `feldTxt` et `selectDansLabel`, qui cherchaient un champ par
+// sous-chaîne dans toute la page et un <select> que la clause 459 a
+// remplacé, cèdent la place à labelFeld et labelWaehlen.)
 
 /** La plus petite carte (.kf-item / .taa-zeile) qui porte `texteCarte`. */
 const carteSel = ".kf-item, .taa-zeile";
@@ -207,7 +187,7 @@ async function attendreCarte(page, texteCarte, motifRe, sekondes = 40) {
 async function ouvrirAufgabeZuweisen(page) {
   const formOuvert = () => page.evaluate(() => !!document.querySelector(".taa-form"));
   if (await formOuvert()) {
-    await klickTxt(page, "Abbrechen");
+    await knopfIn(page, ".taa-form", "Abbrechen", { genau: true });
     for (let i = 0; i < 20 && (await formOuvert()); i++) await warten(500);
   }
   for (let i = 0; i < 30; i++) {
@@ -229,9 +209,15 @@ async function aufgabeAssurer(page, o, titre, role) {
   const ouvert = await ouvrirAufgabeZuweisen(page);
   if (!ouvert) return { ok: false, grund: "bouton « ＋ Aufgabe zuweisen » introuvable" };
   await warten(500);
-  const roleChoisi = await selectDansLabel(page, "An Abteilung", role);
-  const titrePose = await feldTxt(page, "Titel", titre);
-  const zuweisen = await klickTxt(page, "Zuweisen");
+  const wahl = await labelWaehlen(page, o, "An Abteilung", ABTEILUNG_LABEL[role] || role, { innerhalb: ".taa-form" });
+  const roleChoisi = wahl.ok;
+  const titel = roleChoisi ? await labelFeld(page, "Titel", titre, { innerhalb: ".taa-form" }) : { ok: false };
+  const titrePose = titel.ok;
+  const zuweisen = roleChoisi && titrePose ? (await knopfIn(page, ".taa-form", "Zuweisen", { genau: true })).ok : false;
+  if (!roleChoisi || !titrePose) {
+    await knopfIn(page, ".taa-form", "Abbrechen", { genau: true });
+    return { ok: false, grund: `formulaire « Aufgabe zuweisen » : ${roleChoisi ? "Titel : " + titel.grund : "An Abteilung : " + wahl.grund}` };
+  }
   const relu = await attendreCarte(page, titre, /./, 60);
   await schreibungenAbwarten(page, 60);
   if (!(roleChoisi && titrePose && zuweisen && relu))
@@ -256,10 +242,21 @@ async function acteBlockiert(page, o, g) {
     return { statut: "PASS", lu: { pastille, deja: true }, grund: "" };
   }
   const clic = await carteKlick(page, titre, "Blockiert");
-  const pass = clic && await attendreCarte(page, titre, /blockiert/i, 40);
+  // La boîte « Aufgabe blockieren? » exige son motif (Pflicht) : sans lui,
+  // rien ne s'écrit.
+  const frage = clic ? await frageValider(page, `Sonde VT2609 ${g.id} : bloquée pour le test, en attente d'une pièce (test automatisé).`) : null;
+  // La relecture vise la PASTILLE : le texte de la carte porte toujours le
+  // mot « Blockiert » par son bouton, et `attendreCarte(/blockiert/)` était
+  // vrai avant tout geste.
+  let pass = false;
+  for (let i = 0; clic && frage && frage.ok && i < 80 && !pass; i++) {
+    pastille = await pastilleLire(page, titre);
+    pass = !!pastille && pastille.includes("blockiert");
+    if (!pass) await warten(500);
+  }
   pastille = await pastilleLire(page, titre);
-  o.mesure(`geste:${id}`, { pastille, clic, cree });
-  o.ok(pass, `${id} · Aufgabe blockiert : ${pass ? "PASS" : "FAIL"}${pass ? "" : ` — pastille lue « ${pastille} », clic=${clic}`}`);
+  o.mesure(`geste:${id}`, { pastille, clic, frage, cree });
+  o.ok(pass, `${id} · Aufgabe blockiert : ${pass ? "PASS" : "FAIL"}${pass ? "" : ` : pastille lue « ${pastille} », clic=${clic}, boîte=${frage ? (frage.ok ? "validée" : frage.grund) : "non ouverte"}`}`);
   return { statut: pass ? "PASS" : "FAIL", lu: { pastille, clic }, grund: pass ? "" : `la pastille ne relit pas « blockiert » (lue : « ${pastille} »)` };
 }
 

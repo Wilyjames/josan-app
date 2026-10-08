@@ -82,9 +82,22 @@
 //  rejouée dix fois, elle relit le même écran et rend le même verdict tant
 //  que le monde n'a pas changé.
 // ============================================================
-import { gestenLesen, gesteErgebnis, warten } from "./_vt2609-kampagne.mjs";
+import { gestenLesen, gesteErgebnis, warten, maName } from "./_vt2609-kampagne.mjs";
 import { anfang } from "./_vt2609-gemeinsam.mjs";
 import { naviZu } from "./_a9-navi.mjs";
+
+// ============================================================
+//  AUDIT LOT 7 (08.10.2026). Le radar et la liste des Krankmeldungen se
+//  lisaient par l'IDENTIFIANT « M06 », « M02 » dans le texte de l'écran.
+//  Depuis la décision 456 (réalignement des formes du LAUF 3), les comptes
+//  du staging portent le nom nu (« Andrei Popescu », sans « M06 ») : le
+//  motif ne pouvait plus jamais se trouver, et le geste sortait FAIL « M06
+//  n'apparaît pas au radar » sur un radar qui le portait. Les deux lectures
+//  cherchent maintenant le NOM, lu dans le monde (`maName`, datensatz.json).
+//  Les sections se relisent en entier (la tranche de 1 200 signes pouvait
+//  couper avant le nom quand le radar est long).
+// ============================================================
+const echapper = (s) => String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
 
 /** Les deux radars de l'écran « Dokumente & Scheine », tels qu'ils
  *  s'écrivent (VerwaltungBereich.jsx l.147-148/l.203-204). */
@@ -97,7 +110,7 @@ async function radare(page) {
     const sec = (motif) => {
       const s = [...document.querySelectorAll("section.sec")]
         .find((x) => new RegExp(motif, "i").test(((x.querySelector(".sec-t") || {}).innerText || "")));
-      return s ? n(s.innerText).slice(0, 1200) : null;
+      return s ? n(s.innerText).slice(0, 6000) : null;
     };
     return {
       nicht_planbar_n: nichtPlanbar == null ? null : Number(nichtPlanbar),
@@ -176,7 +189,7 @@ export const probe = {
         // « nicht planbar » à J-7 est un raccourci du cahier (voir l'en-tête) :
         // on mesure les DEUX compteurs, on n'exige jamais que M06 soit DÉJÀ
         // bloqué à cette date — seulement qu'il apparaisse au radar J-30/J-7.
-        const m06AuRadar = radar.laeuft_ab_n >= 1 && new RegExp(maId).test(String(radar.laeuft_ab || ""));
+        const m06AuRadar = radar.laeuft_ab_n >= 1 && String(radar.laeuft_ab || "").includes(maName(maId.toLowerCase()));
         o.mesure(`geste:${idJ7}`, { radar, m06AuRadar, maId });
         o.ok(m06AuRadar, `${idJ7} · Dokument ${maId} à J-7 (radar « LÄUFT DEMNÄCHST AB ») : ${m06AuRadar ? "PASS" : "FAIL"}${m06AuRadar ? "" : ` — radar lu : ${JSON.stringify(radar)}`}`);
 
@@ -200,8 +213,9 @@ export const probe = {
           // La ligne de M02 (🤒 M02 …) puis, si un palier est atteint, sa puce
           // « erinnert · N Tage » — on lit le PALIER, jamais un simple « M02
           // apparaît » (une ligne peut exister sans avoir encore 3 jours).
-          const reAu = new RegExp(auMaId + "[^🤒]*ERINNERT · 3 TAGE", "i");
-          auM02 = reAu.test(String(au || "")) ? (String(au).match(new RegExp(auMaId + "[^🤒]*", "i")) || [""])[0].slice(0, 160) : null;
+          const auNom = echapper(maName(auMaId.toLowerCase()));
+          const reAu = new RegExp(auNom + "[^🤒]*ERINNERT · 3 TAGE", "i");
+          auM02 = reAu.test(String(au || "")) ? (String(au).match(new RegExp(auNom + "[^🤒]*", "i")) || [""])[0].slice(0, 160) : null;
           auPass = !!auM02;
           o.mesure(`geste:${idAu}`, { au, auM02 });
           if (auPass) {
