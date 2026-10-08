@@ -177,7 +177,9 @@ describe("K036 · ② l'écran — la boîte « Fahrzeug anfragen » porte enfin
   });
 
   it("① LE CŒUR DU ROUGE : un `<select>` de véhicules vit DANS la boîte", () => {
-    expect(BOX, "c'est la cellule que le mesureur a lue vide deux fois").toContain("<select");
+    // 08.10.2026 · Wortlaut 459 : le <select> natif est devenu la liste maison
+    // <JosanWahl>, meme id, memes options ; l'une ou l'autre balise compte.
+    expect(BOX, "c'est la cellule que le mesureur a lue vide deux fois").toMatch(/<(?:select|JosanWahl) id="ma-anfrage-fz"/);
     expect(BOX).toContain("id=\"ma-anfrage-fz\"");
     expect(BOX, "et il est nourri par le parc, pas par une liste écrite en dur")
       .toContain("(fp.fahrzeuge||[])");
