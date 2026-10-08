@@ -38,7 +38,10 @@ import { kraftstoffRepository } from "../../../modules/kraftstoff/repository.js"
 import { materialRepository } from "../../../modules/material/repository.js";
 import { fuhrparkRepository } from "../../../modules/fuhrpark/repository.js";
 import { statistikRepository } from "../../../modules/statistik/repository.js";
-import { AKTEURE, DATENSATZ, KALENDER, alsAkteur, baustelleName, baustelleVon, maVon,
+// 08.10.2026 — `KALENDER` n'est plus lu ici : le dépliage du calendrier a
+// déménagé dans `entfalten.js`, qui lit le sol lui-même. Le nom restait
+// importé sans lecteur, et le lint le disait.
+import { AKTEURE, DATENSATZ, alsAkteur, baustelleName, baustelleVon, maVon,
   rechnungenSchreiben } from "./welt.js";
 
 export const IST_KEY = "state:ist";
@@ -57,8 +60,18 @@ const imFenster = (iso) => (iso > DATENSATZ.periode.bis ? DATENSATZ.periode.bis 
 //  (node, hors banc) lise la MÊME vérité que ce rejeu. Rien de ce qui
 //  importait `kalenderEntfalten` ou `bisFuerNetto` d'ici ne change de chemin :
 //  les deux sont ré-exportées, et il n'en existe qu'une.
+//
+//  08.10.2026 — POURQUOI IL Y A UN `import` EN PLUS DU `export … from`.
+//  Un ré-export (`export { x } from "…"`) ne crée AUCUNE liaison locale : il
+//  branche le nom sur la sortie du module, et rien de plus. `kalenderSpielen`
+//  appelle `kalenderEntfalten()` dans SON corps ; avec le seul ré-export, le
+//  banc maître rendait « ReferenceError: kalenderEntfalten is not defined » et
+//  ses vingt-deux cas étaient SAUTÉS — un module qui s'importe « OK » et dont
+//  une fonction ne trouve pas son propre nom. On importe donc pour soi, et on
+//  ré-exporte pour les autres ; le dépliage reste unique.
 // ------------------------------------------------------------
-export { bisFuerNetto, kalenderEntfalten, absenzTage } from "./entfalten.js";
+import { bisFuerNetto, kalenderEntfalten, absenzTage } from "./entfalten.js";
+export { bisFuerNetto, kalenderEntfalten, absenzTage };
 
 // ------------------------------------------------------------
 //  ② Les semaines du plan — un Kasten par (semaine, Baustelle, homme).

@@ -10,7 +10,12 @@
 //  liste écrite en dur. Lecture seule.
 // ============================================================
 import { naviZu } from "./_a9-navi.mjs";
-import { ORAKEL, KEYS, BAUSTELLE, zahl, gleich, anfang, tabelleLesen, seitenText } from "./_vt2609-gemeinsam.mjs";
+import { ORAKEL, KEYS, BAUSTELLE, zahl, gleich, anfang, seitenText } from "./_vt2609-gemeinsam.mjs";
+// 08.10.2026 — LE LECTEUR DU TABLEAU A DEMENAGE. `vt2609-gleich-ueberall`
+// relit la MEME Rentabilitaet pour croiser ses nombres avec Wirtschaft : le
+// lecteur (en-tete, lignes, index des colonnes) vit dans `_vt2609-leser.mjs`,
+// une seule fois, et les deux sondes suivent ensemble quand il bouge.
+import { rentabilitaetLesen } from "./_vt2609-leser.mjs";
 
 /** « 189300,00 » ou « 189.300,00 » — l'écran n'ajoute pas de séparateur de
  *  milliers (eur()), mais on tolère l'un ou l'autre comme le faisait déjà
@@ -41,12 +46,12 @@ export const probe = {
     });
     o.mesure("periode", periode);
     await o.attendre(1500);
-    const t = await tabelleLesen(page, "Baustelle.*Erl.s.*Lohn.*Kraftstoff");
+    const t = await rentabilitaetLesen(page);
     o.mesure("tabelle_kopf", t && t.kopf);
     o.ok(!!t, "le tableau Baustelle · Erlös · Lohn · Kraftstoff · Material · … · Kosten · Gewinn est rendu");
     if (!t) { o.mesure("texte", (await seitenText(page)).slice(0, 600)); return; }
     const col = (nom) => t.kopf.findIndex((k) => new RegExp(nom, "i").test(k));
-    const C = { erloes: col("Erl.s"), lohn: col("^Lohn"), kraftstoff: col("Kraftstoff"), material: col("Material"), kosten: col("^Kosten"), gewinn: col("Gewinn") };
+    const C = t.spalten;
     o.mesure("colonnes", C);
     for (const key of KEYS) {
       const name = BAUSTELLE[key];

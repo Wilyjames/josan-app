@@ -17,31 +17,11 @@
 // ============================================================
 import { naviZu } from "./_a9-navi.mjs";
 import { ORAKEL, KEYS, BAUSTELLE, zahl, gleich, anfang } from "./_vt2609-gemeinsam.mjs";
-
-/** Les ancres de Wirtschaft.jsx sont STABLES (`data-anker`, voir le fichier)
- *  et ne dépendent d'aucun libellé traduit — on les lit par attribut. */
-const lireWirtschaft = (page) => page.evaluate(() => {
-  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  const voll = document.querySelector('[data-anker="wirtschaft.vollstaendigkeit"]');
-  const urteil = document.querySelector('[data-anker="wirtschaft.urteil"]');
-  const stufe = (anker) => {
-    const el = document.querySelector(`[data-anker="${anker}"] .wis-stufe-zahl`);
-    return el ? n(el.innerText) : null;
-  };
-  const kosten = document.querySelector('[data-anker="wirtschaft.kosten"]');
-  const kostenB = kosten ? [...kosten.querySelectorAll("b")].map((b) => n(b.innerText)) : [];
-  return {
-    presente: !!voll,
-    vollTexte: voll ? n(voll.innerText) : null,
-    urteilMot: urteil ? urteil.getAttribute("data-urteil") : null,
-    urteilTexte: urteil ? n(urteil.innerText) : null,
-    fakturiert: stufe("wirtschaft.erloes.fakturiert"),
-    eingegangen: stufe("wirtschaft.erloes.eingegangen"),
-    erbracht: stufe("wirtschaft.erloes.erbracht"),
-    // kostenB = [Kosten, Ergebnis, Marge] dans l'ordre d'affichage (wis-gegen).
-    kostenB,
-  };
-});
+// 08.10.2026 — LE LECTEUR A DEMENAGE. `lireWirtschaft` et le choix de la
+// Baustelle vivaient ici ; la sonde transversale `vt2609-gleich-ueberall`
+// relit le MEME ecran. Deux lecteurs d un seul ecran divergent au premier
+// deplacement d ancre : ils vivent donc dans `_vt2609-leser.mjs`, une fois.
+import { wirtschaftLesen, wirtschaftBaustelleWaehlen } from "./_vt2609-leser.mjs";
 
 export const probe = {
   nom: "vt2609-wirtschaft",
@@ -55,21 +35,12 @@ export const probe = {
     await o.attendre(1500);
     for (const key of KEYS) {
       const name = BAUSTELLE[key];
-      const wahl = await page.evaluate((n) => {
-        const sel = document.querySelector('[data-anker="wirtschaft.baustelle-wahl"]');
-        if (!sel) return false;
-        const op = [...sel.options].find((x) => x.value === n || x.textContent.includes(n));
-        if (!op) return false;
-        const set = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
-        set.call(sel, op.value);
-        sel.dispatchEvent(new Event("change", { bubbles: true }));
-        return true;
-      }, name);
+      const wahl = await wirtschaftBaustelleWaehlen(page, name);
       o.ok(wahl, `${name} : sélectionnable dans la Baustelle-Wahl de Wirtschaft`);
       if (!wahl) continue;
       await o.attendre(900);
       const W = ORAKEL.wirtschaft[key];
-      const lu = await lireWirtschaft(page);
+      const lu = await wirtschaftLesen(page);
       o.mesure(`wirtschaft_${key}`, lu);
       o.ok(lu.presente, `${name} : la carte « complétude » (wirtschaft.vollstaendigkeit) est rendue AVANT le verdict`);
       if (!lu.presente) continue;

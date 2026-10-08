@@ -13,6 +13,10 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { assurerAdministrator, naviZu, aufDerMaison } from "./_a9-navi.mjs";
 import { monatSuchenNachLabel, monatFehlschlagSatz } from "../lohn-monat-suchen.mjs";
+// 08.10.2026 — le lecteur de la ligne du Lohn-Monat a demenage dans
+// `_vt2609-leser.mjs` : `vt2609-gleich-ueberall` relit la meme ligne, et un
+// seul lecteur suit l ecran quand son ancre bouge.
+import { lmZeileLesen } from "./_vt2609-leser.mjs";
 
 const ORAKEL = JSON.parse(readFileSync(fileURLToPath(new URL("../../../../src/__tests__/vt2609/welt/orakel.json", import.meta.url)), "utf8"));
 const DATENSATZ = JSON.parse(readFileSync(fileURLToPath(new URL("../../../../src/__tests__/vt2609/welt/datensatz.json", import.meta.url)), "utf8"));
@@ -42,14 +46,6 @@ const abzugFuerMonat = (id, monat) => {
   return somme;
 };
 
-const lieLmRow = (page, nomMuster) => page.evaluate((nomMuster) => {
-  const s = [...document.querySelectorAll("section.sec")].find((x) => /LOHN-MONAT — AUTOMATISCH/.test((x.querySelector(".sec-t") || {}).innerText || ""));
-  if (!s) return null;
-  const tr = [...s.querySelectorAll("tr.lm-row")].find((r) => ((r.querySelector("td") || {}).innerText || "").includes(nomMuster));
-  if (!tr) return null;
-  return [...tr.querySelectorAll("td")].map((td) => td.innerText.trim());
-}, nomMuster);
-
 async function moisPruefen(page, o, monat, label) {
   const auf = await monatSuchenNachLabel(page, o, label);
   o.mesure(`monat_${monat}`, auf);
@@ -57,7 +53,7 @@ async function moisPruefen(page, o, monat, label) {
   if (!auf.trouve) return;
   for (const id of MA_IDS) {
     const nom = NAME[id]; if (!nom) continue;
-    const ligne = await lieLmRow(page, nom);
+    const ligne = await lmZeileLesen(page, nom);
     o.mesure(`ligne_${monat}_${id}`, ligne);
     const brutto = eur(ORAKEL.bruttoJeMitarbeiter[id][monat]);
     const aus = eur(ORAKEL.auszahlung[id][monat]);
