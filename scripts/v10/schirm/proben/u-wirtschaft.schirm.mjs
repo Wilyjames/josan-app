@@ -31,6 +31,7 @@
 // ============================================================
 import { assurerAdministrator, aufDerMaison, menuAbwarten, evaluateGeduldig } from "./_a9-navi.mjs";
 import { rezepteVon, rezeptErgebnis } from "./_u-beweis.mjs";
+import { wahlSetzen, wahlOptionen } from "./_josan-wahl.mjs";
 
 const SCHIRM = "wirtschaft";
 
@@ -174,6 +175,15 @@ async function ankommen(page, o) {
 
 const WI = '[data-anker="wirtschaft.schirm"]';
 
+// Lot H2 : wirtschaft.baustelle-wahl est une JosanWahl (clause 459) ; ses options se lisent feuille ouverte.
+const wiLesen = async (page) => {
+  const st = await evaluateGeduldig(page, WI_LESEN, WI);
+  if (st && st.schirm && st.optionen === null) {
+    const o = await wahlOptionen(page, '[data-anker="wirtschaft.schirm"] [data-anker="wirtschaft.baustelle-wahl"]');
+    st.optionen = (o || []).map((x) => x.text).filter(Boolean);
+  }
+  return st;
+};
 const WI_LESEN = (sel) => {
   const t = (e) => (e ? (e.textContent || "").replace(/\s+/g, " ").trim() : "");
   const s = document.querySelector(sel);
@@ -189,8 +199,8 @@ const WI_LESEN = (sel) => {
   const art = ur ? ur.querySelector(".wis-art") : null;
   return {
     schirm: true,
-    baustelle: w ? w.value : null,
-    optionen: w ? [...w.options].map((o) => o.value) : [],
+    baustelle: !w ? null : w.tagName === "SELECT" ? w.value : ((w.querySelector(".jw-wert") && w.querySelector(".jw-wert").classList.contains("jw-leer")) ? "" : t(w.querySelector(".jw-wert"))),
+    optionen: !w ? [] : w.tagName === "SELECT" ? [...w.options].map((o) => o.value) : null,
     voll: t(v), voll_y: v ? Math.round(v.getBoundingClientRect().top) : null,
     urteil: u ? u.getAttribute("data-urteil") : null, urteil_t: t(u), urteil_y: u ? Math.round(u.getBoundingClientRect().top) : null,
     voll_vor_urteil: !!(v && u && (v.compareDocumentPosition(u) & Node.DOCUMENT_POSITION_FOLLOWING)),
@@ -208,17 +218,17 @@ async function wirtschaftOeffnen(page, o) {
   if (!nav.ok) return nav;
   const da = await warten(page, () => !!(document.querySelector('[data-anker="wirtschaft.schirm"]') || document.querySelector('[data-anker="wirtschaft.ungelesen"]')), [], 40000);
   if (!da.ok) return { ok: false, grund: "ni wirtschaft.schirm ni wirtschaft.ungelesen en 40 s sous statistik.wirtschaft" };
-  const st = await evaluateGeduldig(page, WI_LESEN, WI);
+  const st = await wiLesen(page);
   if (!st.schirm) return { ok: false, grund: st.ungelesen ? "l écran dit « nicht gemessen » (wirtschaft.ungelesen : la Rentabilität n est pas construite)" : "wirtschaft.schirm absent" };
   return { ok: true, stand: st };
 }
 
 async function baustelleWaehlen(page, name) {
-  const s = await setzen(page, '[data-anker="wirtschaft.baustelle-wahl"]', name);
+  const s = await wahlSetzen(page, '[data-anker="wirtschaft.schirm"] [data-anker="wirtschaft.baustelle-wahl"]', name);
   if (!s.ok) return s;
-  const w = await warten(page, (sel, n) => { const x = document.querySelector(`${sel} [data-anker="wirtschaft.baustelle-wahl"]`); return !!(x && x.value === n); }, [WI, name], 5000);
+  const w = await warten(page, (sel, n) => { const x = document.querySelector(`${sel} [data-anker="wirtschaft.baustelle-wahl"]`); if (!x) return false; const v = x.tagName === "SELECT" ? x.value : (x.querySelector(".jw-wert") || x).textContent.trim(); return v === n; }, [WI, name], 5000);
   await schlaf(300);
-  return w.ok ? { ok: true, stand: await evaluateGeduldig(page, WI_LESEN, WI) } : { ok: false, grund: `la Baustelle « ${name} » ne se choisit pas` };
+  return w.ok ? { ok: true, stand: await wiLesen(page) } : { ok: false, grund: `la Baustelle « ${name} » ne se choisit pas` };
 }
 
 /** Les requêtes qui pourraient écrire (tout ce qui n'est pas GET/HEAD/OPTIONS) ;
@@ -260,7 +270,7 @@ export const probe = {
       let ersatz = null;
       const gesehen = [];
       for (const name of optionen) {
-        const r = name === anfang ? { ok: true, stand: await evaluateGeduldig(page, WI_LESEN, WI) } : await baustelleWaehlen(page, name);
+        const r = name === anfang ? { ok: true, stand: await wiLesen(page) } : await baustelleWaehlen(page, name);
         if (!r.ok) continue;
         const st = r.stand;
         const fehlt = st.luecken.some((l) => l.art === "rechnung_fehlt");
@@ -271,7 +281,7 @@ export const probe = {
       const st = gefunden || ersatz;
       if (!st) return { statut: "BLOCKED", lu: { baustellen_lues: gesehen.slice(0, 15) }, grund: "aucune Baustelle de la Rentabilität ne porte une lacune « rechnung_fehlt » : semer, sur un Kasten U310 d un mois passé, une Leistung erbracht sans facture au Rechnungsregister" };
       if (!gefunden) gefunden = st;
-      if (st.baustelle !== (await evaluateGeduldig(page, WI_LESEN, WI)).baustelle) await baustelleWaehlen(page, st.baustelle);
+      if (st.baustelle !== (await wiLesen(page)).baustelle) await baustelleWaehlen(page, st.baustelle);
       const lu = { baustelle: st.baustelle, vollstaendigkeit: st.voll, urteil: st.urteil, urteil_texte: st.urteil_t,
         positions: { vollstaendigkeit_y: st.voll_y, urteil_y: st.urteil_y, ordre_dom: st.voll_vor_urteil },
         luecken: st.luecken, erloes: st.erloes, baustellen_lues: gesehen.slice(0, 10) };
@@ -291,7 +301,7 @@ export const probe = {
     //  wi-r2 · « Befund anlegen » refuse en le disant ; une corrélation n'est pas une cause
     // ---------------------------------------------------------------
     await spielen(o, gespielt, "wi-r2", async () => {
-      let st = await evaluateGeduldig(page, WI_LESEN, WI);
+      let st = await wiLesen(page);
       const lu = { baustelle: st.baustelle, anlegen_formulaire_vide: st.anlegen };
       if (!st.anlegen) return { statut: "FAIL", lu, grund: "wirtschaft.befund.anlegen est absent" };
       if (!st.anlegen.disabled || !st.anlegen.title) {
@@ -319,7 +329,7 @@ export const probe = {
       }, WI, hyp);
       if (!k) return { statut: "FAIL", lu, grund: "wirtschaft.beitrag.vorschlagen de l écart ne se presse pas" };
       const nach = await warten(page, (sel) => { const x = document.querySelector(`${sel} [data-anker="wirtschaft.befund.titel"]`); return !!(x && x.value); }, [WI], 5000);
-      const st2 = await evaluateGeduldig(page, WI_LESEN, WI);
+      const st2 = await wiLesen(page);
       lu.apres_proposition = { titre: st2.titel_formulaire, ursache: st2.ursache, anlegen: st2.anlegen };
       if (!nach.ok) return { statut: "FAIL", lu, grund: "la proposition ne remplit pas le formulaire du Befund" };
       if (!st2.ursache || !/wis-art-hypothese/.test(st2.ursache.klasse)) return { statut: "FAIL", lu, grund: `une cause issue d une comparaison ne revient pas à « Hypothese » (wirtschaft.befund.ursache : ${JSON.stringify(st2.ursache)})` };

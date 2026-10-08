@@ -351,6 +351,49 @@ function zeilenAusZweiterQuelle(reg) {
 const ZEILEN_DOKUMENT = FICHEN.map(zeileVon);
 const ZEILEN_NEU = zeilenAusZweiterQuelle(ZWEITE);
 const ZEILEN = [...ZEILEN_DOKUMENT, ...ZEILEN_NEU];
+
+// ------------------------------------------------------------
+//  WORTLAUT 497 (08.10.2026) — « ok laisse ce qui ne peut pas se faire ».
+//  Une fonction LAISSÉE n'est ni PASS ni FAIL : elle sort du compte du jouable,
+//  avec sa clause et son motif, lus dans `src/diagnose/seiten-abdeckung-
+//  ausgelassen.json`. Le témoin rend deux chiffres : le taux du jouable, et le
+//  compte exact des laissées. Une ligne laissée qui devient PASS doit quitter la
+//  liste (un garde le refuse), jamais être cachée sous « ausgelassen ».
+// ------------------------------------------------------------
+const AUSGELASSEN_PFAD = join(RACINE, "src", "diagnose", "seiten-abdeckung-ausgelassen.json");
+const AUSGELASSEN = existsSync(AUSGELASSEN_PFAD) ? JSON.parse(readFileSync(AUSGELASSEN_PFAD, "utf8")) : { ausgelassen: [] };
+export const AUSGELASSEN_RESULT = "ausgelassen (497)";
+const AUSGELASSEN_JE_ANKER = new Map((AUSGELASSEN.ausgelassen || []).map((x) => [x.anker, x]));
+const SCHON_PASS = [];
+for (const z of ZEILEN) {
+  const a = AUSGELASSEN_JE_ANKER.get(z.anker);
+  if (!a) continue;
+  if (z.result === "PASS") { SCHON_PASS.push(z.anker); continue; }
+  z.result = AUSGELASSEN_RESULT;
+  z.ausgelassen = { klausel: a.klausel, motif: a.motif };
+}
+// ------------------------------------------------------------
+//  WORTLAUT 500 (08.10.2026, 10 h 56) — « Nn le seitenabdeckung ne pourra pas ette 100% puisqu il ya
+//  le test qui a besoin des semi qui sont sur le stagin..donc ». Un troisième état hors PASS et FAIL :
+//  « braucht Staging (500) ». Une recette dont la précondition vit dans les semis du staging (monde de
+//  démo trop mince sans geste d'écran qui la pose, ou donnée qui n'existe que sur le staging) et ne se
+//  rejoue pas honnêtement en local sort, comme une laissée, du compte du jouable en local ; elle porte la
+//  clause 500 et son motif, lus dans `src/diagnose/seiten-abdeckung-staging.json`. Jamais en double avec
+//  une laissée, jamais un PASS caché : une ligne devenue PASS doit quitter la liste (un garde le refuse).
+// ------------------------------------------------------------
+const STAGING_PFAD = join(RACINE, "src", "diagnose", "seiten-abdeckung-staging.json");
+const STAGING = existsSync(STAGING_PFAD) ? JSON.parse(readFileSync(STAGING_PFAD, "utf8")) : { brauchtStaging: [] };
+export const STAGING_RESULT = "braucht Staging (500)";
+const STAGING_JE_ANKER = new Map((STAGING.brauchtStaging || []).map((x) => [x.anker, x]));
+const STAGING_SCHON_PASS = [];
+for (const z of ZEILEN) {
+  const a = STAGING_JE_ANKER.get(z.anker);
+  if (!a) continue;
+  if (z.result === "PASS") { STAGING_SCHON_PASS.push(z.anker); continue; }
+  if (z.result === AUSGELASSEN_RESULT) continue; // le garde 500 le refuse : jamais deux états
+  z.result = STAGING_RESULT;
+  z.brauchtStaging = { klausel: a.klausel, motif: a.motif };
+}
 const SUMME = {
   funktionen: ZEILEN.length,
   // Les deux sources, nommées : 469 du document du 05.09, et ce que les
@@ -361,6 +404,8 @@ const SUMME = {
   pass: ZEILEN.filter((z) => z.result === "PASS").length,
   fail: ZEILEN.filter((z) => z.result === "FAIL").length,
   nichtGespielt: ZEILEN.filter((z) => z.result === "nicht gespielt").length,
+  ausgelassen: ZEILEN.filter((z) => z.result === AUSGELASSEN_RESULT).length,
+  brauchtStaging: ZEILEN.filter((z) => z.result === STAGING_RESULT).length,
   gesten: GESTEN.length,
   seiten: KARTE ? KARTE.seiten : null,
   // Combien de lignes tiennent leur couleur d'une ancre nommée par la recette,
@@ -372,6 +417,10 @@ const SUMME = {
 };
 SUMME.quote = SUMME.funktionen ? Math.round((SUMME.pass / SUMME.funktionen) * 1000) / 10 : 0;
 SUMME.beruehrt = SUMME.funktionen ? Math.round(((SUMME.pass + SUMME.fail) / SUMME.funktionen) * 1000) / 10 : 0;
+// Wortlaut 497 : le taux du JOUABLE (les laissées hors du dénominateur), arrondi vers le bas.
+// Wortlaut 500 : le jouable EN LOCAL ôte aussi les recettes qui ont besoin des semis du staging.
+SUMME.spielbar = SUMME.funktionen - SUMME.ausgelassen - SUMME.brauchtStaging;
+SUMME.quoteSpielbar = SUMME.spielbar ? Math.floor((SUMME.pass / SUMME.spielbar) * 1000) / 10 : 0;
 
 // ------------------------------------------------------------
 //  ① LE DOCUMENT — il fait bien 191 pages, et chaque fonction a la sienne.
@@ -511,9 +560,44 @@ describe("SEITEN-ABDECKUNG · ce que Result vaut", () => {
   });
 
   it("le taux est rendu tel qu'il est, jamais arrondi vers le haut", () => {
-    expect(SUMME.pass + SUMME.fail + SUMME.nichtGespielt).toBe(SUMME.funktionen);
+    expect(SUMME.pass + SUMME.fail + SUMME.nichtGespielt + SUMME.ausgelassen + SUMME.brauchtStaging).toBe(SUMME.funktionen);
     expect(SUMME.quote).toBeGreaterThan(0);
     expect(SUMME.quote).toBeLessThanOrEqual(100);
+    expect(SUMME.quoteSpielbar).toBeLessThanOrEqual(100);
+  });
+
+  it("GARDE 497 — une fonction laissée porte la clause 497 et son motif, existe, et n'est pas PASS", () => {
+    const liste = AUSGELASSEN.ausgelassen || [];
+    const ohne = liste.filter((x) => x.klausel !== "497" || !String(x.motif || "").trim()).map((x) => x.anker);
+    expect(ohne, `laissée(s) sans clause 497 ou sans motif : ${ohne.join(", ")}`).toEqual([]);
+    const bekannt = new Set(ZEILEN.map((z) => z.anker));
+    const fremd = liste.filter((x) => !bekannt.has(x.anker)).map((x) => x.anker);
+    expect(fremd, `laissée(s) qui ne sont pas des lignes du registre : ${fremd.join(", ")}`).toEqual([]);
+    expect(SCHON_PASS, `déjà PASS, à retirer de la liste des laissées : ${SCHON_PASS.join(", ")}`).toEqual([]);
+    const doppelt = liste.map((x) => x.anker).filter((a, i, l) => l.indexOf(a) !== i);
+    expect(doppelt).toEqual([]);
+    for (const z of ZEILEN.filter((x) => x.result === AUSGELASSEN_RESULT)) {
+      expect(z.ausgelassen && z.ausgelassen.klausel).toBe("497");
+      expect(String(z.ausgelassen.motif || "").length).toBeGreaterThan(10);
+    }
+  });
+
+  it("GARDE 500 — une recette « braucht Staging » porte la clause 500 et son motif, existe, n'est ni PASS ni laissée, et n'est pas en double", () => {
+    const liste = STAGING.brauchtStaging || [];
+    const ohne = liste.filter((x) => x.klausel !== "500" || String(x.motif || "").trim().length <= 10).map((x) => x.anker);
+    expect(ohne, `sans clause 500 ou sans motif : ${ohne.join(", ")}`).toEqual([]);
+    const bekannt = new Set(ZEILEN.map((z) => z.anker));
+    const fremd = liste.filter((x) => !bekannt.has(x.anker)).map((x) => x.anker);
+    expect(fremd, `pas des lignes du registre : ${fremd.join(", ")}`).toEqual([]);
+    expect(STAGING_SCHON_PASS, `déjà PASS, à retirer de la liste du staging : ${STAGING_SCHON_PASS.join(", ")}`).toEqual([]);
+    const doppelt = liste.map((x) => x.anker).filter((a, i, l) => l.indexOf(a) !== i);
+    expect(doppelt, `en double : ${doppelt.join(", ")}`).toEqual([]);
+    const auchAusgelassen = liste.filter((x) => AUSGELASSEN_JE_ANKER.has(x.anker)).map((x) => x.anker);
+    expect(auchAusgelassen, `à la fois laissée (497) et « braucht Staging » (500) : ${auchAusgelassen.join(", ")}`).toEqual([]);
+    for (const z of ZEILEN.filter((x) => x.result === STAGING_RESULT)) {
+      expect(z.brauchtStaging && z.brauchtStaging.klausel).toBe("500");
+      expect(String(z.brauchtStaging.motif || "").length).toBeGreaterThan(10);
+    }
   });
 });
 

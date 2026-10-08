@@ -30,6 +30,12 @@ export default {
     "Im Browser blockiert": "Bloqué dans le navigateur",
     "Weitere Infos zeigen": "Afficher d'autres infos",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "ausgelassen (497)": "laissé (497)",
+    "Abdeckung des Spielbaren": "Couverture du jouable",
+    "braucht Staging (500)": "a besoin du staging (500)",
+    "Braucht die Testwelt des Staging (500): die Voraussetzung liegt nur in den Daten des Staging und lässt sich lokal nicht ehrlich nachstellen.": "A besoin du monde de test du staging (500) : la condition préalable n existe que dans les données du staging et ne se reproduit pas honnêtement en local.",
+    "Auf Anweisung ausgelassen (497): nicht spielbar ohne echte E-Mail oder ohne die gemeinsame Testwelt zu zerstören.": "Laissé sur instruction (497) : impossible à jouer sans vrai courriel ou sans détruire le monde de test partagé.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Die Momentaufnahmen wurden nicht gelesen.": "Les instantanés n'ont pas été lus.",
     "Noch keine Momentaufnahme: sie wird beim ersten Öffnen der Woche angelegt.": "Pas encore d'instantané : il est créé à la première ouverture de la semaine.",
     "Josan": "Josan",
@@ -13479,6 +13485,12 @@ export default {
     "Im Browser blockiert": "Blocked in the browser",
     "Weitere Infos zeigen": "Show more info",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "ausgelassen (497)": "left out (497)",
+    "Abdeckung des Spielbaren": "Coverage of what can be played",
+    "braucht Staging (500)": "needs staging (500)",
+    "Braucht die Testwelt des Staging (500): die Voraussetzung liegt nur in den Daten des Staging und lässt sich lokal nicht ehrlich nachstellen.": "Needs the staging test world (500): the precondition only exists in the staging data and cannot be honestly reproduced locally.",
+    "Auf Anweisung ausgelassen (497): nicht spielbar ohne echte E-Mail oder ohne die gemeinsame Testwelt zu zerstören.": "Left out on instruction (497): cannot be played without a real e-mail or without destroying the shared test world.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Die Momentaufnahmen wurden nicht gelesen.": "The snapshots were not read.",
     "Noch keine Momentaufnahme: sie wird beim ersten Öffnen der Woche angelegt.": "No snapshot yet: it is created the first time the week is opened.",
     "Josan": "Josan",
@@ -26907,6 +26919,12 @@ export default {
     "Im Browser blockiert": "Tarayıcıda engellendi",
     "Weitere Infos zeigen": "Daha fazla bilgi göster",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "ausgelassen (497)": "dışarıda bırakıldı (497)",
+    "Abdeckung des Spielbaren": "Oynanabilir olanın kapsamı",
+    "braucht Staging (500)": "staging gerekli (500)",
+    "Braucht die Testwelt des Staging (500): die Voraussetzung liegt nur in den Daten des Staging und lässt sich lokal nicht ehrlich nachstellen.": "Staging test dünyası gerekli (500): ön koşul yalnızca staging verilerinde var ve yerelde dürüstçe yeniden kurulamaz.",
+    "Auf Anweisung ausgelassen (497): nicht spielbar ohne echte E-Mail oder ohne die gemeinsame Testwelt zu zerstören.": "Talimatla dışarıda bırakıldı (497): gerçek bir e-posta olmadan ya da ortak test dünyasını bozmadan oynanamaz.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Die Momentaufnahmen wurden nicht gelesen.": "Anlık görüntüler okunmadı.",
     "Noch keine Momentaufnahme: sie wird beim ersten Öffnen der Woche angelegt.": "Henüz anlık görüntü yok: haftanın ilk açılışında oluşturulur.",
     "Josan": "Josan",
@@ -40334,6 +40352,12 @@ export default {
     "Push ist aktiv": "Powiadomienia są aktywne",
     "Im Browser blockiert": "Zablokowane w przeglądarce",
     "Weitere Infos zeigen": "Pokaż więcej informacji",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "ausgelassen (497)": "pominięte (497)",
+    "Abdeckung des Spielbaren": "Pokrycie tego, co można zagrać",
+    "braucht Staging (500)": "wymaga stagingu (500)",
+    "Braucht die Testwelt des Staging (500): die Voraussetzung liegt nur in den Daten des Staging und lässt sich lokal nicht ehrlich nachstellen.": "Wymaga świata testowego stagingu (500): warunek wstępny istnieje tylko w danych stagingu i nie da się go uczciwie odtworzyć lokalnie.",
+    "Auf Anweisung ausgelassen (497): nicht spielbar ohne echte E-Mail oder ohne die gemeinsame Testwelt zu zerstören.": "Pominięte na polecenie (497): nie da się zagrać bez prawdziwego e-maila lub bez zniszczenia wspólnego świata testowego.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Die Momentaufnahmen wurden nicht gelesen.": "Migawki nie zostały odczytane.",
     "Noch keine Momentaufnahme: sie wird beim ersten Öffnen der Woche angelegt.": "Brak jeszcze migawki: zostanie utworzona przy pierwszym otwarciu tygodnia.",
@@ -53768,6 +53792,12 @@ export default {
     "Push ist aktiv": "Notificările sunt active",
     "Im Browser blockiert": "Blocat în browser",
     "Weitere Infos zeigen": "Arată mai multe informații",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "ausgelassen (497)": "lăsat deoparte (497)",
+    "Abdeckung des Spielbaren": "Acoperirea a ceea ce se poate juca",
+    "braucht Staging (500)": "necesită staging (500)",
+    "Braucht die Testwelt des Staging (500): die Voraussetzung liegt nur in den Daten des Staging und lässt sich lokal nicht ehrlich nachstellen.": "Necesită lumea de test din staging (500): condiția prealabilă există doar în datele din staging și nu poate fi refăcută onest local.",
+    "Auf Anweisung ausgelassen (497): nicht spielbar ohne echte E-Mail oder ohne die gemeinsame Testwelt zu zerstören.": "Lăsat deoparte la cerere (497): nu se poate juca fără un e-mail real sau fără a distruge lumea de test comună.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Die Momentaufnahmen wurden nicht gelesen.": "Instantaneele nu au fost citite.",
     "Noch keine Momentaufnahme: sie wird beim ersten Öffnen der Woche angelegt.": "Încă niciun instantaneu: se creează la prima deschidere a săptămânii.",

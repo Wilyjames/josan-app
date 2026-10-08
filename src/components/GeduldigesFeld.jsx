@@ -107,7 +107,10 @@ export default function GeduldigesFeld({
     "aria-invalid": motifSichtbar ? "true" : undefined,
     // Un refus dit toujours pourquoi ; sans refus, le champ annonce QUAND il
     // jugera, pour que l'attente ne passe pas pour une panne.
-    title: motifSichtbar || tt("Wird geprüft, wenn das Feld verlassen wird"),
+    // WORTLAUT 473, LOT H2 (08.10.2026), mesuré au navigateur (recette kunden-r3) : un champ FERMÉ
+    // annonçait « Wird geprüft, wenn das Feld verlassen wird » et écrasait le motif que l'hôte lui
+    // passait (« pourquoi tu n'écris pas ») : un refus sans sa raison. Fermé, il garde le title de l'hôte.
+    title: motifSichtbar || (rest.disabled && rest.title ? rest.title : tt("Wird geprüft, wenn das Feld verlassen wird")),
     "data-anker": ankerName || undefined,
     onFocus: (e) => { hatFokus.current = true; if (onFocus) onFocus(e); },
     onChange: (e) => { schritt({ art: "tippen", text: e.target.value }); },

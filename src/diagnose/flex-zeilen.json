@@ -1,8 +1,8 @@
 {
- "erzeugtAm": "2026-10-08T05:19:18.972Z",
+ "erzeugtAm": "2026-10-08T09:30:40.640Z",
  "quelle": "scripts/v10/gardes/flex-zeilen-sweep.mjs",
  "vokabular": {
-  "reihen": 467,
+  "reihen": 465,
   "wachsend": 256,
   "festeBreiten": 11
  },
@@ -13,7 +13,7 @@
   "festeBreite": 0,
   "nichtGelesen": 7,
   "dateien": 1,
-  "gelesene": 210
+  "gelesene": 211
  },
  "proDatei": {
   "src/modules/smart/components/DossierSchirm.jsx": 1

@@ -174,7 +174,8 @@ export default function MaChatSchichten({ data, name, me, tt = (s) => s, nurLese
               <span className="cak-ic" aria-hidden="true">{f.abteilung.ikone}</span>
               <span className="cak-txt">
                 <b>{tt(f.abteilung.label)}</b>
-                <small>{f.anzahl
+                {/* Lot H3 (hoch474-ma-chat) : l aperçu s ellipse au téléphone ; son title le dit en entier. */}
+                <small title={f.anzahl ? (f.vomBuero ? tt("Antwort") + " · " : "") + (f.letzterText || tt("Datei")) : tt("Noch keine Nachricht")}>{f.anzahl
                   ? (f.vomBuero ? tt("Antwort") + " · " : "") + (f.letzterText || tt("Datei"))
                   : tt("Noch keine Nachricht")}</small>
               </span>
@@ -194,7 +195,7 @@ export default function MaChatSchichten({ data, name, me, tt = (s) => s, nurLese
                   <span className="cak-ic" aria-hidden="true">{f.abteilung.ikone}</span>
                   <span className="cak-txt">
                     <b>{tt(f.abteilung.label)}</b>
-                    <small>{f.letzterText || tt("Datei")}</small>
+                    <small title={f.letzterText || tt("Datei")}>{f.letzterText || tt("Datei")}</small>
                   </span>
                 </button>
               ))}
@@ -218,7 +219,7 @@ export default function MaChatSchichten({ data, name, me, tt = (s) => s, nurLese
               return (
                 <button key={s.id} className="chat-schicht-karte" onClick={() => oeffneGruppe(s)}>
                   <div className="csk-head">
-                    <span className="csk-bst">{s.baustelle}</span>
+                    <span className="csk-bst" title={s.baustelle}>{s.baustelle}</span>
                     {s.archiviert
                       ? <span className="csk-tag archiv">{tt("archiviert")}</span>
                       : <span className="csk-tag aktiv">{tt("aktiv")}</span>}

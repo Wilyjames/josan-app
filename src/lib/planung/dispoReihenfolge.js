@@ -12,10 +12,38 @@
 //  rangée des dépliants, et le banc wortlaut-474 lit cette liste.
 //
 //  Au bureau, rien ne bouge : les panneaux de la Dispo au-dessus de la grille,
-//  comme avant. Au téléphone en portrait : le Nur-Lesen, la recherche (une
+//  comme avant.
+//
+//  08.10.2026, 10 h 45 · WORTLAUT 502 — AU TÉLÉPHONE AUSSI, LES PANNEAUX VONT
+//  EN HAUT, AU-DESSUS DU PLAN.
+//
+//  « Qui t a demander de mettre ceci en bas du plannung  dans la version
+//  mobile? Ca doit etre en haut du tel » (Wilfrid, devant deux captures de
+//  son téléphone : les dépliants Josan denkt mit, Planungsqualität,
+//  Entfernungs-Matrix, Planungsassistent, Reihenfolge, Optimierbar,
+//  Unterkunft-Fälle, Plan / Ist, Zwilling, Kosten, Frage an Josan rendus
+//  SOUS la grille).
+//
+//  Le lot 474 avait rangé au téléphone : Nur-Lesen, recherche, grille, gestes
+//  de la semaine, puis la rangée des dépliants. Personne ne l'avait demandé,
+//  et les clauses 338 (au téléphone, le Planungsassistent reste en haut,
+//  avant le planning), 344 (au téléphone, tout l'ensemble est au-dessus du
+//  plan) et 348 le disaient déjà. L'ordre du téléphone en portrait devient :
+//  le Nur-Lesen, les gestes de la semaine, LA RANGÉE DES DÉPLIANTS (repliés,
+//  une ligne de 48 px chacun, la bande Josan dedans), la recherche (une
 //  ligne, le filtre de la grille, collé à ce qu'il filtre), la grille et ce
-//  qui s'ouvre sous elle (le Kasten), puis les gestes de la semaine, puis la
-//  rangée des dépliants.
+//  qui s'ouvre sous elle (le Kasten).
+//
+//  La grille reste atteignable parce que les dépliants sont REPLIÉS : la
+//  rangée fait au plus treize lignes de 48 px (environ 620 px, un écran et
+//  demi à 375 x 812). Mesuré le 08.10.2026 (docs/AUTOPILOT/DISPO-502/BERICHT.md),
+//  haut de la grille en px de page : 341 après le lot 474, 1 203 à 375 x 812
+//  (1,48 écran) et 1 111 à 412 x 915 (1,21 écran) après ce lot, onze lignes
+//  en démo, aucune ouverte. Décision (456) : c'est dans la borne, la ligne
+//  reste à 48 px (la cible du pouce de la maison, 443, 444) et il n'y a pas
+//  de geste « Zum Plan » ; une rangée de 40 px gagnerait 88 px en rognant
+//  la cible, et un raccourci vers la grille ferait sauter ce que Wilfrid
+//  veut voir en premier.
 // ============================================================
 
 /** La largeur du téléphone en portrait : la même borne que le tiroir du
@@ -33,7 +61,8 @@ export const PLAN_BLOECKE = Object.freeze({
 
 const B = PLAN_BLOECKE;
 const BUERO = Object.freeze([B.WERKZEUG, B.HINWEIS, B.DISPO, B.SUCHE, B.PLAN]);
-const TELEFON = Object.freeze([B.HINWEIS, B.SUCHE, B.PLAN, B.WERKZEUG, B.DISPO]);
+// 502 : au téléphone, les dépliants AVANT la grille (338, 344), repliés.
+const TELEFON = Object.freeze([B.HINWEIS, B.WERKZEUG, B.DISPO, B.SUCHE, B.PLAN]);
 
 /** L'ordre des blocs de la page du Wochenplan. */
 export function blockReihenfolge(telefon) {

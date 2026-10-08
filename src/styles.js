@@ -165,7 +165,10 @@ textarea.inp{resize:vertical;font-size:var(--fs-sm);line-height:1.55;font-family
 textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois lignes au moins pour un motif, une question, un message */
 
 /* ---------- Toasts ---------- */
-.toasts{position:fixed;bottom:18px;right:18px;display:flex;flex-direction:column;gap:8px;z-index:100}
+/* Lot H3 (Wortlaut 473, U-ZE-04 et U-ZE-05) : au telephone le toast prend toute la largeur en bas
+   et couvrait le bouton ze-ruecknahme, que le doigt ne pouvait plus atteindre. Un toast ne porte
+   aucun geste : il laisse passer le doigt (pointer-events:none). */
+.toasts{position:fixed;bottom:18px;right:18px;display:flex;flex-direction:column;gap:8px;z-index:100;pointer-events:none}
 .toast{background:${C.shell};color:#fff;padding:11px 16px;border-radius:12px;font-size:var(--fs-md);font-weight:700;box-shadow:var(--sh2);animation:tin .18s ease}
 .toast.warn{background:${C.amber}}.toast.err{background:${C.red}}
 @keyframes tin{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}
@@ -20194,7 +20197,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 .dispo-falte-kopf::marker{content:""}
 .dispo-falte-kopf:active{background:var(--flaeche-tief)}
 .dispo-falte-kopf:focus-visible{outline:2px solid var(--fokus);outline-offset:-2px}
-.dispo-falte-titel{flex:1 1 auto;min-width:0;text-align:left;font-size:var(--t-mikro);font-weight:var(--fw-text);
+.dispo-falte-titel{flex:1 1 auto;min-width:min(100%,14ch);text-align:left;font-size:var(--t-mikro);font-weight:var(--fw-text);
  letter-spacing:.1em;text-transform:uppercase;color:var(--tx-muted);overflow-wrap:break-word}
 .dispo-falte-zahl{flex:none;font-size:var(--t-klein);font-weight:var(--fw-stark);
  font-variant-numeric:tabular-nums;color:var(--tinte)}
@@ -20261,6 +20264,12 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  [data-anker="unterkunft-entscheidung.fall.festhalten"].btn-prim,[data-anker="unterkunft-entscheidung.fall.schritt.weiter"].btn-prim,
  [data-theme=dark] .kp-akt>.btn-prim,[data-theme=dark] .mat-msg>.btn-prim.sendbtn,[data-theme=dark] .stk .btn.ok,
  [data-theme=dark] [data-anker="unterkunft-entscheidung.fall.festhalten"].btn-prim,[data-theme=dark] [data-anker="unterkunft-entscheidung.fall.schritt.weiter"].btn-prim{
+  background:var(--tinte);border-color:var(--tinte);color:var(--flaeche);box-shadow:none}
+ /* Lot H3 (recettes hoch474-fzprotokoll, fzpostfach et lohnauto, jouees a 375 px) : trois listes
+    gardaient leur geste repete en aplat d or, un par carte ou par ligne (Protokoll unterschreiben
+    et Postfach oeffnen de chaque vehicule, Lohn freigeben de chaque personne). Meme voix que d. */
+ .kf-item .fp-einst-btn.btn-prim,.lohn-zeile-freigeben.btn-prim,
+ [data-theme=dark] .kf-item .fp-einst-btn.btn-prim,[data-theme=dark] .lohn-zeile-freigeben.btn-prim{
   background:var(--tinte);border-color:var(--tinte);color:var(--flaeche);box-shadow:none}
 }
 /* e. La cloche du Mitarbeiter (constat de la fenetre du film, 08.10.2026,
@@ -20346,5 +20355,142 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 @media screen and (min-width:1900px){:root{--kurve-tiefe:180px;--kurve-seite:120px}}
 @media screen and (min-width:2400px){:root{--kurve-tiefe:220px;--kurve-seite:200px}}
 /* ---- fin WORTLAUT 489 ---- */
+
+/* ============================================================
+   WORTLAUT 495, 08.10.2026 : LE MITARBEITER AU TELEPHONE, MODERNE, AERE,
+   PREMIUM. Les mots de Wilfrid, devant les captures : « non le menu en
+   bas du tel n es pas ok » (494), « sur ton tel l app a l air trop serrer
+   et touffu », « sur ton tel tt doit etre moderne et beau » (495).
+   Mesure avant ce bloc (docs/AUTOPILOT/MA-495/MESSUNG.md, 375 x 812) :
+   la bande « Josan denkt mit » prenait 215 des 650 px utiles de CHAQUE
+   onglet (un tiers du premier ecran), ses deux gestes en paves de 48 px ;
+   la tete portait quatre boites sombres de 44 px alignees a droite ; la
+   barre du bas serrait sept onglets de 52 px sans aucun ecart, etiquettes
+   a 11,5 px et libelles « Material » et « Antraege » bord a bord ; les
+   cartes a 12 ou 13 px de rembourrage avec un rail dore de 4 px, les
+   alertes en pave rouge plein, 30 textes sous 12 px sur l onglet Heute,
+   72 sur le Profil ; le corps a 13 et 14 px.
+   Ce bloc vient EN DERNIER, apres 489, et ne reecrit aucune regle : il
+   pose, sous .maapp et SOUS 621 PX seulement, l aeration du telephone.
+   Au bureau rien ne bouge. Jetons seulement, aucune couleur en dur,
+   aucun degrade, aucune regle forcee, aucune graisse au-dessus de 800.
+   AUCUN ACCENT GRAVE : styles.js est un GABARIT.
+   Decisions (456) : (1) SEPT entrees gardees dans la barre du bas, pas
+   de « Mehr » : les sept destinations restent a un geste, les libelles
+   tiennent a 11 px des 360 px (mesure : le plus long, « Stunden », fait
+   45 px dans un onglet de 50) ; un « Mehr » aurait cache deux destinations
+   derriere un second geste et ajoute une phrase a traduire. (2) La bande
+   « Josan denkt mit » reste visible sur chaque onglet (clause 384) mais
+   se resserre : ses gestes deviennent des mots, « Erledigen » seul a
+   l encre. (3) La salutation du jour (444) reste au-dessus du nom : les
+   deux lignes tiennent dans la hauteur du pouce, la tete fait une seule
+   rangee. (4) Les boites sombres de la tete deviennent des icones nues
+   de 44 px : la tete lit le nom et la cloche, rien ne crie.
+   ============================================================ */
+@media (max-width:620px){
+ /* 1 · L ECHELLE DU TELEPHONE. Le corps monte a 15 px (--fs-lg), rien ne
+    descend sous 12 px (--fs-xs) : les deux roles sont redefinis sous le
+    compte, tout ce qui les cite suit. L interligne du texte est 1,5. */
+ .maapp{--t-text:var(--fs-lg);--t-mikro:var(--fs-xs);--t-kopf:var(--fs-xl);--t-titel:var(--fs-2xl)}
+ .maapp .macontent{font-size:var(--t-text);line-height:var(--lh-text);
+  padding:var(--sp-4) var(--sp-4) calc(var(--mobbar-raum) + var(--sp-6) + env(safe-area-inset-bottom))}
+ .maapp .macontent :is(small,.fns,.kf-entry small,.ma-mat-meta span,.csk-meta,.ze-funktion,.ze-name,.lbl,.ma-an-item small,.antr-item small){font-size:var(--t-klein)}
+ .maapp .macontent :is(.wchip,.tagfn,.vd-w,.vd-d,.csk-tag,.csk-ini,.st-chip,.kf-chip,.next-kick,.fs-wert,.today-dot,em){font-size:var(--t-mikro)}
+
+ /* 2 · LA TETE : une seule rangee. Les gestes perdent leur boite sombre et
+    leur liseré, gardent le pouce ; la salutation et le nom tiennent dans
+    la hauteur du pouce, le nom a 17 px. */
+ .maapp .mahead{padding:calc(var(--sp-2) + env(safe-area-inset-top)) var(--sp-3) var(--sp-2) var(--sp-4);gap:var(--sp-2);min-height:calc(var(--tap) + var(--sp-4) + env(safe-area-inset-top))}
+ .maapp .mahead-l{gap:var(--sp-2)}
+ .maapp .mahead-r{gap:0}
+ .maapp .mahead-r .iconbtn,.maapp .mahead .nbell{background:none;border:0;box-shadow:none;width:var(--tap);height:var(--tap);border-radius:var(--r-s)}
+ .maapp .mahead-r .iconbtn:active,.maapp .mahead .nbell:active{background:var(--flaeche-tief);transform:none}
+ .maapp .mahead-r .iconbtn:focus-visible,.maapp .mahead .nbell:focus-visible{outline:2px solid var(--fokus);outline-offset:-2px}
+ .maapp .ma-gruss{font-size:var(--fs-3xs);letter-spacing:.14em;line-height:var(--lh-eng)}
+ .maapp .ma-name{font-size:var(--t-kopf);line-height:var(--lh-eng);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+
+ /* 3 · LA BARRE DU BAS (494) : sept onglets qui tiennent. L icone au-dessus,
+    le libelle a 11 px sans espacement de lettres, 4 px entre les deux ;
+    chaque onglet fait le pouce de haut et de large, un ecart d un pixel
+    entre voisins et la zone sure en bas. Le libelle qui ne tiendrait pas se
+    coupe en points de suspension au lieu de deborder sur son voisin. */
+ .maapp .tabbar{gap:1px;padding:var(--sp-1) var(--sp-1) max(env(safe-area-inset-bottom),var(--sp-1));
+  border-top:1px solid var(--linie);background:var(--flaeche)}
+ .maapp .tabbar button{flex:1 1 0;min-width:0;min-height:calc(var(--tap) + var(--sp-3));gap:var(--sp-1);
+  padding:var(--sp-2) 1px var(--sp-1);border-radius:var(--r-s);font-size:var(--fs-3xs);letter-spacing:0;line-height:var(--lh-eng)}
+ .maapp .tabbar button svg{width:22px;height:22px;flex:0 0 auto}
+ .maapp .tabbar button span{display:block;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .maapp .tabbar button:active{background:var(--flaeche-tief)}
+ .maapp .tabbar button.on::before{left:28%;right:28%}
+ .maapp .tab-badge{top:2px;right:calc(50% - 20px)}
+
+ /* 4 · LA BANDE « JOSAN DENKT MIT » : visible, mais resserree. La tete en
+    etiquette, les phrases a un filet, les gestes en mots sur une ligne :
+    « Warum? » et « Später » a l encre sans liseré, « Erledigen » seul
+    plein. Le pouce reste (44 px) mais ne se voit plus. */
+ .maapp .jd-band{padding:var(--sp-3) var(--sp-4);margin-bottom:var(--sp-4);border-radius:var(--r-m);box-shadow:var(--sh-1)}
+ .maapp .jd-kopf{padding-bottom:var(--sp-1)}
+ .maapp .jd-satz{padding:var(--sp-2) 0;gap:var(--sp-1)}
+ /* La phrase coule en un seul paragraphe : la dimension, le texte et les
+    noms a la suite, au lieu de trois rangees de flex ; deux lignes au lieu
+    de quatre pour la meme phrase. */
+ .maapp .jd-zeile{display:block;line-height:var(--lh-text)}
+ .maapp .jd-zeile>*{display:inline;vertical-align:baseline}
+ .maapp .jd-dim{margin-right:var(--sp-2)}
+ .maapp .jd-namen{margin-left:var(--sp-1)}
+ .maapp .jd-text{font-size:var(--t-text);line-height:var(--lh-text)}
+ .maapp .jd-gesten{gap:var(--sp-2);flex-wrap:nowrap;align-items:center;margin:calc(var(--sp-1) * -1) 0 calc(var(--sp-2) * -1)}
+ .maapp .jd-gesten .jd-g{flex:0 0 auto;min-height:var(--tap);padding:0 var(--sp-2);border-color:transparent;background:none;
+  font-size:var(--t-klein);font-weight:var(--fw-stark);color:var(--tinte)}
+ .maapp .jd-gesten .jd-g:hover{background:var(--flaeche-tief);border-color:transparent}
+ .maapp .jd-gesten .jd-g-tun{margin-left:auto;padding:0 var(--sp-4);background:var(--tinte);border-color:var(--tinte);color:var(--flaeche);min-height:var(--tap)}
+
+ /* 5 · LES CARTES : un seul niveau d ombre, 16 px de rembourrage, 16 px
+    entre deux cartes, le rail dore de 4 px devient un trait de 3 px (il
+    porte un etat : il reste), l alerte rouge n est plus un pave mais un
+    trait a gauche et son mot. */
+ .maapp .macontent :is(.card,.sec,.mcard,.lma,.uk-karte,.kf-item,.ma-an-item){box-shadow:var(--sh-1);border-radius:var(--r-m)}
+ .maapp .macontent :is(.card,.mcard,.uk-karte,.kf-item,.ma-an-item){padding:var(--sp-4)}
+ .maapp .macontent :is(.card,.sec,.mcard,.uk-karte,.ma-an-item){margin-bottom:var(--sp-4)}
+ .maapp .macontent .sec-b{padding:var(--sp-4)}
+ .maapp .macontent :is(.mcard,.uk-karte){border-left-width:3px}
+ .maapp .macontent :is(.ma-warn,.ln-warn,.warn-gross){background:none;border:0;border-left:2px solid var(--st-gefahr);border-radius:0;box-shadow:none;
+  padding:var(--sp-1) 0 var(--sp-1) var(--sp-3);margin:var(--sp-2) 0 var(--sp-4);font-weight:var(--fw-text);color:var(--tinte);font-size:var(--t-klein);line-height:var(--lh-text)}
+ .maapp .macontent .warn-gross b{color:var(--st-gefahr);letter-spacing:0}
+ .maapp .macontent .warn-gross{animation:none}
+ /* La barre des semaines garde son libelle entier : la police du corps monte a 15 px, le bouton de la semaine reste a 14 (--fs-md) et ses fleches au pouce. */
+ .maapp .wp .jw .jw-knopf{font-size:var(--fs-md);padding:0 var(--sp-2)}
+ .maapp .wp .jw{min-width:0}
+ .maapp .sm-mappe{gap:var(--sp-4)}
+ .maapp .lma{gap:var(--sp-3)}
+ .maapp .lma-t{font-size:var(--t-kopf);line-height:var(--lh-eng)}
+ .maapp .lma-h{padding:var(--sp-3) 0 var(--sp-3) var(--sp-3)}
+ .maapp .lma-dimensionen{gap:var(--sp-1) var(--sp-3)}
+ .maapp .lma-dimensionen>*{min-width:0;max-width:100%;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+
+ /* 6 · LES TITRES : la tete d une carte a 17 px, l etiquette de section
+    en petites capitales espacees a 12 px, 1,25 d interligne. */
+ .maapp .macontent :is(h2,h3,.mc-t,.ma-an-head){line-height:var(--lh-eng)}
+ .maapp .macontent :is(.sec-t,.sm-s-titel,.ma-mat-eyebrow){font-size:var(--t-mikro);letter-spacing:.12em;text-transform:uppercase;font-weight:var(--fw-text);color:var(--tx-muted)}
+ .maapp .sec-h{min-height:var(--tap)}
+ .maapp .gh-l{font-size:var(--t-mikro);letter-spacing:.12em}
+
+ /* 7 · LES LISTES : une ligne par element, 48 px au moins, le texte a
+    gauche, le compte ou l etat a droite, un filet entre deux. */
+ .maapp .macontent :is(.prof-row,.antr-item,.ze-zeile,.ma-mat-history-row){min-height:48px;padding:var(--sp-3) 0;align-items:center;font-size:var(--t-text)}
+ .maapp .macontent .prof-row>*:last-child{text-align:right;font-variant-numeric:tabular-nums}
+ .maapp .macontent :is(.prof-row,.antr-item):last-child{border-bottom:0}
+
+ /* 8 · LE CHOIX A DEUX (Schichten / Disposition) : une ligne de deux
+    cases de la hauteur du pouce, un filet, pas d ombre. */
+ .maapp .seg2{width:100%;padding:2px;border-radius:var(--r-s);margin-bottom:var(--sp-4)}
+ .maapp .seg2 button{flex:1 1 0;min-height:var(--tap);padding:0 var(--sp-3);font-size:var(--t-klein);border-radius:var(--r-s)}
+ .maapp .seg2 button.on{box-shadow:var(--sh-1);background:var(--flaeche);color:var(--tinte)}
+
+ /* 9 · LE BOUTON FLOTTANT DE JOSAN se range au-dessus de la barre, plus
+    petit, pour ne plus recouvrir la derniere ligne d une carte. */
+ .maapp .jd-knopf{width:48px;height:48px;right:var(--sp-3);bottom:calc(var(--mobbar-raum) + var(--sp-3) + env(safe-area-inset-bottom))}
+}
+/* ---- fin WORTLAUT 495 ---- */
 
 `;

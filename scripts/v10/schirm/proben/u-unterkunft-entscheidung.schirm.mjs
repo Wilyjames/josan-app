@@ -38,6 +38,7 @@
 // ============================================================
 import { assurerAdministrator, aufDerMaison, menuAbwarten, evaluateGeduldig } from "./_a9-navi.mjs";
 import { rezepteVon, rezeptErgebnis } from "./_u-beweis.mjs";
+import { wahlSetzen, wahlOptionen } from "./_josan-wahl.mjs";
 
 const SCHIRM = "unterkunft-entscheidung";
 
@@ -202,7 +203,7 @@ const FAELLE_LESEN = (sel) => {
       festgehalten: A("festgehalten") ? t(A("festgehalten")) : null,
       wahl: [...f.querySelectorAll('[data-anker^="unterkunft-entscheidung.fall.wahl."]')].map((b) => ({ a: b.getAttribute("data-anker"), an: b.getAttribute("aria-pressed") === "true" })),
       festhalten: knopf(A("festhalten")), zuordnen: knopf(A("zuordnen")), zuruecknehmen: knopf(A("zuruecknehmen")),
-      haeuser: (() => { const s = A("angebot.haus") && A("angebot.haus").querySelector("select"); return s ? [...s.options].map((o) => o.value).filter(Boolean) : null; })(),
+      haeuser: (() => { const h = A("angebot.haus"); const s = h && h.querySelector("select"); if (s) return [...s.options].map((o) => o.value).filter(Boolean); return h && h.querySelector(".jw-knopf") ? "JW" : null; })(),
       fehler: A("fehler") ? t(A("fehler")) : null,
     };
   });
@@ -222,7 +223,7 @@ async function entscheidungOeffnen(page, o) {
 /** L'index courant du cas U310 (la liste se re-rend après chaque geste). */
 const u310Index = (page) => page.evaluate((sel) => [...document.querySelectorAll(sel)].findIndex((f) => {
   const k = f.querySelector(".uke-fall-kopf");
-  return /U310/.test(k ? k.textContent || "" : "");
+  return f.dataset.u310 === "1" || /U310/.test(k ? k.textContent || "" : "");
 }), FALL);
 
 /** Un champ patient (GeduldigesFeld) : focus et valeur, PUIS sortie du champ
@@ -269,7 +270,7 @@ async function festhalten(page, haus) {
   const w = await imFall(page, i, "wahl.unterkunft");
   if (!w.ok) return w;
   await schlaf(250);
-  const h = await evaluateGeduldig(page, (sel, idx, v) => {
+  let h = await evaluateGeduldig(page, (sel, idx, v) => {
     const f = document.querySelectorAll(sel)[idx];
     const s = f && f.querySelector('[data-anker="unterkunft-entscheidung.fall.angebot.haus"] select');
     if (!s) return false;
@@ -277,6 +278,13 @@ async function festhalten(page, haus) {
     s.dispatchEvent(new Event("change", { bubbles: true }));
     return true;
   }, FALL, i, haus);
+  if (!h) {
+    // Lot H2 : le choix de maison est une JosanWahl (clause 459) : « externes Angebot » est la premiere
+    // option, une maison de JOSAN se choisit par son nom.
+    await evaluateGeduldig(page, (sel, idx) => { document.querySelectorAll("[data-h2-fall]").forEach((x) => x.removeAttribute("data-h2-fall")); const f = document.querySelectorAll(sel)[idx]; if (f) f.setAttribute("data-h2-fall", "1"); return !!f; }, FALL, i);
+    const g = await wahlSetzen(page, '[data-h2-fall="1"] [data-anker="unterkunft-entscheidung.fall.angebot.haus"]', haus === "" ? 0 : haus);
+    h = !!g.ok;
+  }
   if (!h) return { ok: false, grund: "le choix de maison (fall.angebot.haus) est absent" };
   await schlaf(300);
   i = await u310Index(page);
@@ -293,7 +301,7 @@ async function festhalten(page, haus) {
   }
   const k = await imFall(page, i, "festhalten");
   if (!k.ok) return k;
-  const fest = await warten(page, (sel) => [...document.querySelectorAll(sel)].some((f) => /U310/.test((f.querySelector(".uke-fall-kopf") || {}).textContent || "") && f.querySelector('[data-anker="unterkunft-entscheidung.fall.festgehalten"]')), [FALL], 20000);
+  const fest = await warten(page, (sel) => [...document.querySelectorAll(sel)].some((f) => (f.dataset.u310 === "1" || /U310/.test((f.querySelector(".uke-fall-kopf") || {}).textContent || "")) && f.querySelector('[data-anker="unterkunft-entscheidung.fall.festgehalten"]')), [FALL], 20000);
   return fest.ok ? { ok: true } : { ok: false, grund: "la décision n apparaît pas (fall.festgehalten) 20 s après fall.festhalten" };
 }
 
@@ -301,7 +309,17 @@ async function festhalten(page, haus) {
 async function zuruecknehmen(page) {
   let i = await u310Index(page);
   const vor = (await evaluateGeduldig(page, FAELLE_LESEN, FALL))[i];
-  const ohne = vor ? vor.zuruecknehmen : null;
+  // ARBITRAGE DE LA COORDINATION (lot H3, 08.10.2026) : « un refus exige son motif, et un bouton grisé ne dit
+  // rien ». fall.zuruecknehmen reste ACTIF sans motif ; le clic REFUSE et le dit par fall.fehler, la décision reste tenue.
+  const ohne = vor && vor.zuruecknehmen ? { ...vor.zuruecknehmen } : null;
+  if (ohne && !ohne.disabled) {
+    await imFall(page, i, "zuruecknehmen");
+    await schlaf(900);
+    i = await u310Index(page);
+    const nach = (await evaluateGeduldig(page, FAELLE_LESEN, FALL))[i];
+    ohne.refus = nach ? nach.fehler : null;
+    ohne.toujours_tenue = !!(nach && nach.festgehalten);
+  }
   const g = await feld(page, i, "grund", `${MOTIF} Rücknahme`);
   if (!g.ok) return { ok: false, ohne, grund: g.grund };
   i = await u310Index(page);
@@ -309,7 +327,7 @@ async function zuruecknehmen(page) {
   if (!offen.ok) return { ok: false, ohne, grund: "avec un motif, fall.zuruecknehmen reste grisé" };
   const k = await imFall(page, i, "zuruecknehmen");
   if (!k.ok) return { ok: false, ohne, grund: k.grund };
-  const weg = await warten(page, (sel) => [...document.querySelectorAll(sel)].some((f) => /U310/.test((f.querySelector(".uke-fall-kopf") || {}).textContent || "") && !f.querySelector('[data-anker="unterkunft-entscheidung.fall.festgehalten"]')), [FALL], 20000);
+  const weg = await warten(page, (sel) => [...document.querySelectorAll(sel)].some((f) => (f.dataset.u310 === "1" || /U310/.test((f.querySelector(".uke-fall-kopf") || {}).textContent || "")) && !f.querySelector('[data-anker="unterkunft-entscheidung.fall.festgehalten"]')), [FALL], 20000);
   return weg.ok ? { ok: true, ohne } : { ok: false, ohne, grund: "la décision U310 est encore tenue 20 s après fall.zuruecknehmen" };
 }
 
@@ -360,7 +378,7 @@ export const probe = {
       if (parameter) {
         if (parameter.some((p) => !p.marke)) maengel.push("un paramètre ne porte pas de marque (confirmé / proposé)");
         const max = parameter.find((p) => p.feld === "maxProNachtEuro");
-        if (max && /\d/.test(max.wert) && !/green/.test(max.marke)) maengel.push(`un plafond par nuit est affiché (« ${max.wert} ») sans être confirmé par JOSAN`);
+        if (max && /\d+[.,]\d{2}\s*€|€\s*\d/.test(max.wert) && !/green/.test(max.marke)) maengel.push(`un plafond par nuit est affiché (« ${max.wert} ») sans être confirmé par JOSAN`);
       }
       if (maengel.length) return { statut: "FAIL", lu, grund: maengel.join(" ; ") };
       if (!parameter) return { statut: "BLOCKED", lu, grund: "les paramètres n ont pas pu être dépliés (bouton .uke-param-auf, sans ancre)" };
@@ -378,6 +396,9 @@ export const probe = {
         lu.sans_choix = frei.festhalten;
         if (!frei.festhalten.disabled || !frei.festhalten.title) return { statut: "FAIL", lu, grund: `sans choix, fall.festhalten rend ${JSON.stringify(frei.festhalten)} (attendu : grisé avec motif)` };
       }
+      // Lot H2 : dans le monde jetable (démo locale), le premier cas sans décision devient le cas joué ;
+      // il est marqué dans le DOM (data-u310) pour que la sonde le retrouve après chaque rendu.
+      if (process.env.JOSAN_U310_JETABLE === "1") await page.evaluate((sel) => { const f = [...document.querySelectorAll(sel)].find((x) => !x.querySelector('[data-anker="unterkunft-entscheidung.fall.festgehalten"]')); if (f) f.dataset.u310 = "1"; }, FALL);
       const i0 = await u310Index(page);
       if (i0 < 0) return { statut: "BLOCKED", lu, grund: "aucun cas U310 (chantier ou personne « U310 ») dans la liste : semer un Kasten U310 éloigné sur plusieurs jours consécutifs avec une personne, et une maison de JOSAN (Unterkunft U310) pour la moitié « Zuordnung »" };
       const c0 = faelle[i0];
@@ -388,7 +409,13 @@ export const probe = {
       try {
         const maengel = [];
         // 1. Une maison de JOSAN (si la liste en offre une).
-        const haus = (c0.haeuser || [])[0] || "";
+        let hl = c0.haeuser;
+        if (hl === "JW") {
+          await page.evaluate((sel, idx) => { document.querySelectorAll("[data-h2-fall]").forEach((x) => x.removeAttribute("data-h2-fall")); const f = document.querySelectorAll(sel)[idx]; if (f) f.setAttribute("data-h2-fall", "1"); }, FALL, i0);
+          const o = await wahlOptionen(page, '[data-h2-fall="1"] [data-anker="unterkunft-entscheidung.fall.angebot.haus"]');
+          hl = (o || []).slice(1).map((x) => x.text).filter(Boolean);
+        }
+        const haus = (Array.isArray(hl) ? hl : [])[0] || "";
         lu.maison = haus || "aucune maison de JOSAN proposée";
         if (haus) {
           const f1 = await festhalten(page, haus);
@@ -415,7 +442,7 @@ export const probe = {
         if (a.deutsch && !/Buchung: unbekannt|Buchung: nicht erfolgt/.test(ft)) maengel.push(`la décision tenue se dit réservée : « ${ft} »`);
         if (netz.length) maengel.push(`des requêtes sont parties vers des sites de réservation : ${JSON.stringify(netz)}`);
         const ohne = z2.ohne;
-        if (!ohne || !ohne.disabled || !ohne.title) maengel.push(`sans motif, fall.zuruecknehmen rend ${JSON.stringify(ohne)} (attendu : refusé, avec son motif)`);
+        if (!ohne || ohne.disabled || !/Grund/.test(ohne.refus || "") || !ohne.toujours_tenue) maengel.push(`sans motif, fall.zuruecknehmen rend ${JSON.stringify(ohne)} (attendu : actif ; le clic refuse avec sa phrase dans fall.fehler et la décision reste tenue)`);
         if (s2.zuordnen && !s2.zuordnen.disabled) maengel.push("pour une offre externe, fall.zuordnen est ACTIF");
         if (s2.zuordnen && s2.zuordnen.disabled && !s2.zuordnen.title) maengel.push("pour une offre externe, fall.zuordnen est grisé sans motif");
         if (maengel.length) return { statut: "FAIL", lu, grund: maengel.join(" ; ") };

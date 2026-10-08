@@ -25,9 +25,10 @@
 import { assurerAdministrator, aufDerMaison, menuAbwarten, evaluateGeduldig } from "./_a9-navi.mjs";
 import { ladewacheSchliessen } from "../ladewache.mjs";
 import { rezepteVon, rezeptErgebnis } from "./_u-beweis.mjs";
+import { wahlSetzen, wahlOptionen } from "./_josan-wahl.mjs";
 
 const SCHIRM = "lnw-vorbereitung";
-const B01 = "VT2609-B01";
+const B01 = process.env.JOSAN_U310_BAUSTELLE || "VT2609-B01"; // Wortlaut 455 lot H : la Baustelle se règle, la sonde ne vise plus un seul monde
 const schlaf = (ms) => new Promise((r) => setTimeout(r, ms));
 const kurz = (e) => String((e && e.message) || e).slice(0, 240);
 const deutsch = (lang) => !lang || /^de/i.test(String(lang));
@@ -140,20 +141,25 @@ async function zuLnw(page, o) {
 /** Choisit une option par sa valeur (etat local de React, aucune ecriture),
  *  puis attend le FAIT : l etat vide, ou la preparation rendue. */
 async function waehle(page, wert) {
-  await evaluateGeduldig(page, (v) => {
-    const s = document.querySelector('[data-anker="lnw.baustelle-waehlen"]');
-    if (s.value !== v) {
-      const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-      setter.call(s, v);
-      s.dispatchEvent(new Event("change", { bubbles: true }));
-    }
-    return true;
-  }, wert);
+  // Lot H2 : lnw.baustelle-waehlen est une JosanWahl (clause 459) : le choix se fait par le TEXTE
+  // de l option, feuille ouverte ; "" revient a l option vide (la premiere). Un <select> reste servi.
+  const SEL = '[data-anker="lnw.baustelle-waehlen"]';
+  const nativ = await evaluateGeduldig(page, (sel) => { const e = document.querySelector(sel); return !!e && e.tagName === "SELECT"; }, SEL);
+  if (nativ) {
+    await evaluateGeduldig(page, (v) => {
+      const s = document.querySelector('[data-anker="lnw.baustelle-waehlen"]');
+      if (s.value !== v) { Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(s, v); s.dispatchEvent(new Event("change", { bubbles: true })); }
+      return true;
+    }, wert);
+  } else {
+    await wahlSetzen(page, SEL, wert === "" ? 0 : wert);
+  }
   return warte(page, (v) => {
     const s = document.querySelector('[data-anker="lnw.baustelle-waehlen"]');
+    const w = !s ? null : s.tagName === "SELECT" ? s.value : (s.querySelector(".jw-wert") && s.querySelector(".jw-wert").classList.contains("jw-leer") ? "" : (s.querySelector(".jw-wert") || s).textContent.trim());
     const leer = document.querySelector('[data-anker="lnw.schirm"] [data-anker="lnw.leer"]');
     const vb = document.querySelector('[data-anker="lnw.schirm"] [data-testid="lnw-vorbereitung"]');
-    return { ok: !!s && s.value === v && (!!leer || !!vb), leer: !!leer, vb: !!vb };
+    return { ok: !!s && (v === "" ? w === "" : w === v) && (!!leer || !!vb), leer: !!leer, vb: !!vb };
   }, wert, 15000);
 }
 
@@ -169,8 +175,9 @@ const LIES_LNW = () => {
   const vb = schirm.querySelector('[data-testid="lnw-vorbereitung"]');
   return {
     da: true, lang: document.documentElement.lang || "",
-    wert: s ? s.value : null, title: s ? s.getAttribute("title") || "" : null,
-    optionen: s ? [...s.options].map((x) => ({ v: x.value, t: t(x) })) : [],
+    wert: !s ? null : s.tagName === "SELECT" ? s.value : ((s.querySelector(".jw-wert") && s.querySelector(".jw-wert").classList.contains("jw-leer")) ? "" : t(s.querySelector(".jw-wert"))),
+    title: s ? s.getAttribute("title") || "" : null,
+    optionen: !s ? [] : s.tagName === "SELECT" ? [...s.options].map((x) => ({ v: x.value, t: t(x) })) : null,
     leer: leer ? { haupt, grund: t(grund) } : null,
     vorbereitung: vb ? {
       nachWahl: !!(wahl && (wahl.compareDocumentPosition(vb) & Node.DOCUMENT_POSITION_FOLLOWING)),
@@ -185,7 +192,14 @@ const LIES_LNW = () => {
     } : null,
   };
 };
-const lies = (page) => evaluateGeduldig(page, LIES_LNW);
+const lies = async (page) => {
+  const d = await evaluateGeduldig(page, LIES_LNW);
+  if (d && d.da && d.optionen === null) {
+    const o = await wahlOptionen(page, '[data-anker="lnw.baustelle-waehlen"]');
+    d.optionen = (o || []).map((x, i) => ({ v: i === 0 && /^—|wählen/i.test(x.text) ? "" : x.text, t: x.text }));
+  }
+  return d;
+};
 
 /** « JJ.MM-JJ.MM.AA » → { von, bis } en ISO. L annee du debut est celle de la
  *  fin, sauf quand la semaine traverse le Nouvel An. */

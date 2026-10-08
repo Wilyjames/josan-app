@@ -226,7 +226,8 @@ export const PHASEC_SCHIRME_ANKER = [
       "Lire dokument.empfaenger : les personnes des Schichten du document, sous leur nom « abgerechnet als » ; une personne sans fiche porte « ohne Zugang zur App » et n'a pas de case.",
       "Lire dokument.synthese : quatre lignes AVANT l'aperçu — Pflichtangaben manquantes, lignes sans fonction du vordruck, écarts signalés par le terrain, signatures exigées par la vorlage ; une ligne non mesurée porte « nicht gemessen », jamais zéro.",
       "Lire dokument.dimensionen : les cinq dimensions avec leur situation et leur phrase, la synthèse en une ligne (« Kunde unterschrieben — interne Kontrolle fehlt »), et la prochaine action utile ; une situation non mesurée porte la pastille neutre, jamais la verte.",
-      "Avec une Pflichtangabe ouverte : dokument.freigeben est grisé ET son title nomme la vérification qui refuse ; après l'avoir complétée, le cliquer pose « Bereit zur Unterschrift » dans la pastille de dokument.kopf, avec le nom de qui a libéré et l'heure.",
+      // Wortlaut 473, lot H2 : premisse corrigee. Decision de Wilfrid du 02.10.2026 (« des que le LN-Manager freigeben, ca doit etre considere comme complet », vertrauen.js freigabePflichtPruefen) : une Pflichtangabe ouverte ne refuse plus la liberation.
+      "Avec une Pflichtangabe ouverte : dokument.freigeben reste actif (décision de Wilfrid du 02.10 : la libération du LN-Manager vaut complétude) ; le cliquer pose « Bereit zur Unterschrift » dans la pastille de dokument.kopf, avec le nom de qui a libéré et l'heure, et la Pflichtangabe reste nommée « Noch zu ergänzen ».",
       // 01.10.2026 — CETTE RECETTE NE VISAIT AUCUNE ANCRE D'ÉCRAN. Elle ne
       // nommait que `dokument.bearbeiten`, qui est une ancre de PORTE et non
       // de cet écran : le registre la déclarait sans cible, et la déclarer

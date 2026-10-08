@@ -31,6 +31,7 @@ import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { MEM, setDemo, sGet } from "../../../lib/storage.js";
 import { kraftstoffRepository } from "../repository.js";
+import { transaktionsPhase } from "../logic.js";
 import { abschlussRepository } from "../../abschluss/repository.js";
 import { notificationsRepository, _resetDemo } from "../../notifications/repository.js";
 import { verlaufListe } from "../../../lib/verlauf.js";
@@ -86,7 +87,10 @@ describe("PORTE — un Tankbeleg contrôlé se remet en question", () => {
     const lt = await kraftstoffRepository.leitstand();
     expect(lt.anfragen.find((x) => x.id === anfrageId).status,
       "la demande n'est plus close : son justificatif attend de nouveau une décision")
-      .toBe("angenommen");
+      .toBe("beleg_erhalten");
+    // Lot H2 (08.10.2026) : la carte revient dans « BELEG ERHALTEN — PRÜFUNG », où se trouvent
+    // les boutons de la seconde décision, et non dans « FREIGEGEBEN — BELEG FEHLT ».
+    expect(transaktionsPhase(lt.anfragen.find((x) => x.id === anfrageId))).toBe("beleg_erhalten");
 
     // …et le second contrôle rebooke EXACTEMENT la différence, sans la doubler.
     await kraftstoffRepository.belegPruefen({ belegId, betragFinal: 84.1, bearbeiter: "Kraftstoff" });

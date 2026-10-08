@@ -90,8 +90,11 @@ function messen(vue) {
   const panneaux = alle.filter((e) => e.matches(".geld-banner.reihe, .pa2:not(.pa2-zeile)") && !e.closest(".dispo-falte"));
   const raster = document.querySelector(".wm");
   const rasterTop = raster && vis(raster) ? Math.round(raster.getBoundingClientRect().top + scrollY) : null;
-  const avant = rasterTop == null ? [] : [...document.querySelectorAll(".geld-banner, .pa2, .jd-band, .card.ja, .dispo-falten")]
-    .filter((e) => vis(e) && !e.closest(".dispo-falte") && e.getBoundingClientRect().top + scrollY < rasterTop);
+  // 502 (08.10.2026) : la rangée des dépliants, repliée, vit AU-DESSUS de la
+  // grille par ordre de Wilfrid (338, 344) ; seul un panneau DÉPLIÉ hors de
+  // la rangée compte encore comme « avant la grille ».
+  const avant = rasterTop == null ? [] : [...document.querySelectorAll(".geld-banner, .pa2, .jd-band, .card.ja")]
+    .filter((e) => vis(e) && !e.closest(".dispo-falten") && e.getBoundingClientRect().top + scrollY < rasterTop);
   // 5. les aplats d'or : un geste dont le fond est doré plein
   const gold = (r, g, b) => { const mx = Math.max(r, g, b), mn = Math.min(r, g, b); if (mx - mn < 40) return false; let h; const d = mx - mn;
     if (mx === r) h = ((g - b) / d) % 6; else if (mx === g) h = (b - r) / d + 2; else h = (r - g) / d + 4; h *= 60; if (h < 0) h += 360;

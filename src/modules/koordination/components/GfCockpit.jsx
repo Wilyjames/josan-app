@@ -96,7 +96,7 @@ import { BerichtFilterLeiste, BerichtGelesenZeile, BerichtStatusAktionen, Berich
 import BerichtLeser from "./BerichtLeser.jsx";
 // 01.10.2026 · L3b (concept Postfach v1, §8) — les six sources du
 // Leistungsnachweis-Postfach, par la même composition que son écran.
-import { useLnPostfachQuellen } from "../../ln/postfachLage.js";
+import { useLnMenueQuellen } from "../../ln/postfachLage.js";
 
 const rolleLabel = (r) => tt(DROLE_LABEL[r] || r);
 
@@ -1071,17 +1071,42 @@ export default function GfCockpit({ view, toast, akteur = "chefin", benutzerVorn
   //  file de décision générale pointent sur cette même tâche. » Les cinq
   //  règles nées avec le Postfach (Wortlaut 266) n'avaient AUCUNE source dans
   //  ce monde : elles disaient « nicht gemessen » ici pendant que l'écran du
-  //  Postfach montrait les tâches. Elles entrent par `useLnPostfachQuellen`,
-  //  qui appelle la composition même de l'écran (`postfachLage.js`) : mêmes
-  //  identifiants (`<règle>:<dossier>`), même fait.
+  //  Postfach montrait les tâches. Elles entraient alors par
+  //  `useLnPostfachQuellen` (le 08.10 c'est `useLnMenueQuellen` qui l'appelle
+  //  pour nous, voir plus bas), qui appelle la composition même de l'écran
+  //  (`postfachLage.js`) : mêmes identifiants (`<règle>:<dossier>`), même fait.
   //  LA SEMAINE OUVERTE SEULE, comme `lnFehlt` plus haut : le radar d'une
   //  prestation confirmée sans LN (`lnLeistungOhneNachweis`, par `sid`) passe
   //  devant elle dans la règle `ln_fehlt` quand il a été lu, et les deux
   //  lisent alors la MÊME semaine. `undefined` tant qu'une requête n'a pas
   //  répondu : la clé reste absente, et `lnFehlt` reste le repli.
   // ============================================================
-  const lnPostfachWochen = useMemo(() => (week ? [week] : null), [week]);
-  const lnPostfach = useLnPostfachQuellen({ weeks: lnPostfachWochen, lnState });
+  //  08.10.2026 — L ECRAN PROPRIETAIRE AVAIT MOINS DE SOURCES QUE LA COQUE,
+  //  ET C EST L INVERSE DE LA DOCTRINE. App.jsx écrit, au-dessus de son
+  //  `menueWelt` : « la coque mesure ce qu'elle tient déjà dans ses mains,
+  //  elle le DIT, et l'écran propriétaire reste l'endroit où le compte est
+  //  complet ». Or la coque appelait `useLnMenueQuellen`, qui rend HUIT
+  //  sources du Leistungsnachweis, pendant que ce cockpit appelait
+  //  `useLnPostfachQuellen`, qui n'en rend que SIX. Les deux manquantes sont
+  //  `lnAbgelehnt2x` et `lnKorrekturAngefordert`.
+  //
+  //  CE QUE CA FAISAIT VOIR. La règle `ln_korrektur_angefordert` n'avait
+  //  aucune source ICI, donc elle sortait « nicht gemessen », donc le module
+  //  `ln` portait à la fois des faits comptés et un fait muet, donc
+  //  `zaehlerUnvollstaendig` le nommait et la file affichait « Unvollständig
+  //  gezählt — mindestens eine Quelle schweigt ». Mesuré à l'écran le 08.10 :
+  //  14 faits non mesurés sur 29, et `ln_korrektur_angefordert` en faisait
+  //  partie.
+  //
+  //  ET LA DONNEE ETAIT DEJA LA. `useLnPostfachQuellen` interroge déjà
+  //  `dokumentAblage.liste()` (même clé de requête) : il ne manquait pas une
+  //  lecture, il manquait les DEUX CALCULS que `lnMenueQuellen` pose par
+  //  dessus. Le crochet du menu appelle d'ailleurs celui du Postfach et y
+  //  ajoute ces deux-là : c'est un remplacement, pas un second lecteur, et
+  //  react-query partage le cache. Aucune clé n'est écrite deux fois :
+  //  `zahlen.welt` ne pose ni l'une ni l'autre (vérifié), et `lnFehlt`
+  //  continue de venir de lui seul.
+  const lnPostfach = useLnMenueQuellen({ week, lnState });
   const nkOffen = useMemo(
     () => (nkQ.data === undefined ? null : nkOffeneSchritte(nkQ.data || [], { jetzt: new Date().toISOString() })),
     [nkQ.data]);

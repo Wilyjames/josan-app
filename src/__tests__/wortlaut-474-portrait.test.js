@@ -4,7 +4,11 @@
 //
 //  Ce banc garde, dans la source :
 //   ① l'ordre des blocs du Wochenplan vient d'UNE source (dispoReihenfolge) :
-//     au bureau rien ne bouge, au téléphone la grille passe avant la Dispo ;
+//     au bureau rien ne bouge ; au téléphone, depuis le WORTLAUT 502
+//     (08.10.2026, 10 h 45 : « Qui t a demander de mettre ceci en bas du
+//     plannung  dans la version mobile? Ca doit etre en haut du tel »), la
+//     rangée des dépliants, repliée, passe AVANT la grille (338, 344), la
+//     recherche collée à la grille qu'elle filtre ;
 //   ② PlanEdit rend ses blocs par cette source, et chaque panneau de la Dispo
 //     est dans son dépliant (<DispoFalte k=…>) ;
 //   ③ la coque descend la bande « Josan denkt mit » dans la rangée au
@@ -43,11 +47,14 @@ describe("Wortlaut 474 ① — l'ordre des blocs, une seule source", () => {
   it("au bureau, rien ne bouge : la Dispo au-dessus de la recherche et de la grille", () => {
     expect(blockReihenfolge(false)).toEqual(["werkzeug", "hinweis", "dispo", "suche", "plan"]);
   });
-  it("au téléphone, la grille avant la Dispo, la recherche collée à la grille", () => {
+  it("au téléphone (502), la Dispo repliée AVANT la grille, la recherche collée à la grille", () => {
+    // Le lot 474 rangeait la grille avant la Dispo ; Wilfrid le 08.10.2026 à
+    // 10 h 45 : « Ca doit etre en haut du tel » (502, déjà dit par 338 et 344).
     const o = blockReihenfolge(true);
-    expect(o.indexOf(PLAN_BLOECKE.PLAN)).toBeLessThan(o.indexOf(PLAN_BLOECKE.DISPO));
+    expect(o).toEqual(["hinweis", "werkzeug", "dispo", "suche", "plan"]);
+    expect(o.indexOf(PLAN_BLOECKE.DISPO)).toBeLessThan(o.indexOf(PLAN_BLOECKE.PLAN));
     expect(o.indexOf(PLAN_BLOECKE.SUCHE)).toBe(o.indexOf(PLAN_BLOECKE.PLAN) - 1);
-    expect(o.indexOf(PLAN_BLOECKE.DISPO)).toBe(o.length - 1);
+    expect(o.indexOf(PLAN_BLOECKE.PLAN)).toBe(o.length - 1);
     expect([...o].sort()).toEqual([...blockReihenfolge(false)].sort());
   });
   it("la borne du téléphone est celle du tiroir du Planungsassistent (620 px)", () => {
@@ -154,10 +161,19 @@ describe("Wortlaut 474 ⑥ — la feuille", () => {
   const debut = CSS.indexOf("WORTLAUT 474 . 08.10.2026");
   const fin = CSS.indexOf("/* ---- fin WORTLAUT 474 ---- */");
   const BLOC = CSS.slice(debut, fin);
-  it("le bloc existe et vient en dernier", () => {
+  it("le bloc existe et ne vient qu avant des blocs WORTLAUT plus recents", () => {
+    // Chaine 8 : le banc exigeait que 474 soit le DERNIER bloc de la feuille ;
+    // la clause 489 (le cockpit) a pose son bloc apres lui, comme la maison
+    // le veut (blocs de fin etiquetes, le plus recent en dernier), et le banc
+    // rougissait sans que 474 ait bouge. La regle gardee : apres 474, rien
+    // que des blocs WORTLAUT de numero superieur, et la feuille se ferme.
     expect(debut).toBeGreaterThan(0);
     expect(fin).toBeGreaterThan(debut);
-    expect(CSS.slice(fin).replace("/* ---- fin WORTLAUT 474 ---- */", "").trim()).toBe("`;");
+    const reste = CSS.slice(fin).replace("/* ---- fin WORTLAUT 474 ---- */", "").trim();
+    expect(reste.endsWith("`;")).toBe(true);
+    const nummern = [...reste.matchAll(/^\s*WORTLAUT (\d+)\b/gm)].map((m) => Number(m[1]));
+    if (reste !== "`;") expect(reste.startsWith("/*")).toBe(true);
+    for (const n of nummern) expect(n).toBeGreaterThan(474);
   });
   it("jetons seulement : aucune couleur en dur, aucun !important, aucun 900, aucun accent grave", () => {
     expect(BLOC).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);

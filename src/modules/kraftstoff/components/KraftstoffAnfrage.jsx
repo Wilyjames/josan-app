@@ -11,7 +11,8 @@ import { tt } from "../../../i18n.js";
 import { euro, clean, uid } from "../../../lib/format.js";
 import { DAYS, dateLabel } from "../../../lib/dates.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
-import { schrittFehler, ersteOffeneStufe, verbrauchFuer, betragVorschlag, routenPunkte, umwegGueltig } from "../logic.js";
+import { stufeFehler } from "../stufeFehler.js";
+import { ersteOffeneStufe, verbrauchFuer, betragVorschlag, routenPunkte, umwegGueltig } from "../logic.js";
 // Bloc 17 : validation d'adresse réelle (Nominatim/OSM, Allemagne).
 import { adressePruefen } from "../../../lib/geo.js";
 import { schaetzeRoute } from "../km.js";
@@ -23,17 +24,10 @@ import { useVerbrauchEinstellungen } from "../../fuhrpark/hooks.js";
 import { tuevAnfrageSperre, tuevAnfrageSperrText } from "../../fuhrpark/logic.js";
 // Clause 419 ② et ③ (07.10.2026) : la Schicht du jour proposee, le Mitarbeiter
 // confirme ; hors planning, une liste fermee de motifs, « Sonstiges » avec un mot.
-import { FAHRT_MOTIVE, motivInfo, motivFehler, motivDerAnfrage, schichtDesTages } from "../verbrauchSchaetzung.js";
+import { FAHRT_MOTIVE, motivInfo, motivDerAnfrage, schichtDesTages } from "../verbrauchSchaetzung.js";
 import { heuteIso } from "../../../lib/dates.js";
 
-/** L etape ① juge aussi le motif : la meme porte que le magasin. */
-const stufeFehler = (s, e) => {
-  const f = schrittFehler(s, e);
-  if (f || s !== 1) return f;
-  const m = motivFehler(e);
-  return m ? tt(m) : null;
-};
-
+// L etape ① juge aussi le motif (lot H2) : la porte vit dans ../stufeFehler.js.
 const SCHRITTE = ["Schicht", "Start", "Umwege", "Fahrzeug", "Senden"];
 
 const LEERER_ENTWURF = {
