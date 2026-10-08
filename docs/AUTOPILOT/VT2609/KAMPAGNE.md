@@ -216,7 +216,13 @@ Bancs : scripts/v10/kampagne/__tests__/orchestre-lauf3.test.mjs, parties pures s
 | Plan de couverture, liste 2 (gestes sans famille) | 0 |
 | Plan de couverture, liste 3 (familles sans recette sur disque) | 3, nommées : `rz-frei-mitarbeiter`, `rz-frei-qm`, `rz-frei-statistiker` |
 
-### 11.3 Trois décisions, avec leur motif
+### 11.3 Les ancres se vérifient, et celles qui n'existent pas se disent
+
+Un maillon de chaîne porte l'ancre attendue à l'écran. Une ancre écrite à la main est une promesse : si elle n'existe pas dans l'app, la recette la cherchera sans la trouver et le rouge accusera l'application d'un défaut qui est dans le Drehbuch. Le générateur construit donc l'ensemble des ancres que l'app écrit vraiment, en trois sources indépendantes (la colonne `anker` du registre de couverture, les `tueren[].anker` du registre P5, et les littéraux du code de l'application), puis il sépare les ancres confirmées des ancres seulement proposées. Résultat : 685 ancres de geste confirmées, 138 seulement proposées, écrites dans `DREHBUCH-ANKER-VORSCHLAEGE.json` sous le champ `ankerVorschlag` et jamais sous `anker` ; aucune recette ne cherchera ce qui n'existe pas.
+
+Deux garde-fous trop larges ont été resserrés en écrivant cet outil, et les deux cachaient un manque. Le premier avalait toutes les valeurs du registre P5 et non les seules clefs `anker` : il déclarait connues les identifiants d'écran. Le second balayait `src` en entier, donc `src/__tests__` : il lisait les littéraux de ce Drehbuch-ci et confirmait mes propres inventions. Six ancres formées par moi sortaient ainsi « confirmées » à tort. Un instrument qui se relit lui-même ne prouve rien.
+
+### 11.4 Trois décisions, avec leur motif
 
 1. **La liste à couvrir est `APP-STRUKTUR-LAUF-3.json`, pas `src/diagnose/seiten-abdeckung.json`.** Motif : le registre de couverture bouge. Mesuré le 08.10, la photo dont l'inventaire a été tiré portait 688 fonctions, celle de ce worktree 600, et la tête de la branche du lot H 765. Si la liste à couvrir était le registre local, le Drehbuch dirait « tout est couvert » en ignorant 88 fonctions que le plan de couverture, lui, rendrait « sans geste ». Deux lecteurs, deux listes : la forme exacte d'une valeur à deux écrivains. L'inventaire est donc la liste, et le registre n'est plus qu'un enrichisseur (il donne l'ancre et l'écran quand il connaît la fonction).
 2. **`deckung-plan.mjs` passe de la maille du profil à la maille de la fonction, et lit `deckt` comme une LISTE de `art:id`.** Motif : l'approximation de la veille rendait zéro quoi qu'il arrive dès que les seize profils étaient orchestrés, et l'ancienne lecture prenait un tableau de huit identifiants pour un seul élément, en silence.

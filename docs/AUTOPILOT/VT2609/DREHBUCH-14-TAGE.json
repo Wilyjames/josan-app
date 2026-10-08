@@ -54,7 +54,7 @@
       "ref": null,
       "kette": "T12",
       "maillon": 1,
-      "anker": [
+      "ankerVorschlag": [
        "lage"
       ],
       "deckt": [
@@ -96,7 +96,7 @@
       "ref": null,
       "kette": "T13",
       "maillon": 1,
-      "anker": [
+      "ankerVorschlag": [
        "tutorial"
       ],
       "deckt": [
@@ -131,7 +131,7 @@
       "ref": null,
       "kette": "T14",
       "maillon": 2,
-      "anker": [
+      "ankerVorschlag": [
        "master-gate-sweep"
       ]
      },
@@ -188,7 +188,7 @@
      {
       "text": "Couverture · les vues du menu de ce profil (1/3) : chacune s'ouvre et rend son écran (jamais « Wird geladen » ni un écran vide) — datencenter, ueberwachung, monat, finanzen, rentab, defizit, plan, quartal",
       "ref": null,
-      "anker": [
+      "ankerVorschlag": [
        "navg.datencenter",
        "navg.ueberwachung",
        "navg.monat",
@@ -232,7 +232,7 @@
       "ref": null,
       "kette": "T11",
       "maillon": 1,
-      "anker": [
+      "ankerVorschlag": [
        "gf-ziele"
       ],
       "deckt": [
@@ -310,7 +310,7 @@
       "ref": null,
       "kette": "T11",
       "maillon": 2,
-      "anker": [
+      "ankerVorschlag": [
        "teamleiter-aufgaben"
       ],
       "deckt": [
@@ -624,7 +624,7 @@
       "ref": null,
       "kette": "T1",
       "maillon": 4,
-      "anker": [
+      "ankerVorschlag": [
        "einsatzleiter-durchfuehrung"
       ],
       "deckt": [
@@ -636,7 +636,7 @@
       "ref": null,
       "kette": "T1",
       "maillon": 5,
-      "anker": [
+      "ankerVorschlag": [
        "zeiterfassung.tabelle"
       ],
       "deckt": [
@@ -649,7 +649,7 @@
       "ref": null,
       "kette": "T2",
       "maillon": 1,
-      "anker": [
+      "ankerVorschlag": [
        "planungsassistent"
       ],
       "deckt": [
@@ -665,7 +665,7 @@
       "ref": null,
       "kette": "T2",
       "maillon": 2,
-      "anker": [
+      "ankerVorschlag": [
        "planungsassistent.woche"
       ],
       "deckt": [
@@ -678,7 +678,7 @@
       "ref": null,
       "kette": "T4",
       "maillon": 2,
-      "anker": [
+      "ankerVorschlag": [
        "baustellen-checkliste.material"
       ],
       "deckt": [
@@ -690,7 +690,7 @@
       "ref": null,
       "kette": "T13",
       "maillon": 2,
-      "anker": [
+      "ankerVorschlag": [
        "navigation"
       ],
       "deckt": [
@@ -704,7 +704,7 @@
       "ref": null,
       "kette": "T13",
       "maillon": 3,
-      "anker": [
+      "ankerVorschlag": [
        "navigation.link"
       ]
      },
@@ -713,7 +713,7 @@
       "ref": null,
       "kette": "T13",
       "maillon": 4,
-      "anker": [
+      "ankerVorschlag": [
        "nav-lupe"
       ],
       "deckt": [
@@ -1078,7 +1078,7 @@
       "ref": null,
       "kette": "T8",
       "maillon": 1,
-      "anker": [
+      "ankerVorschlag": [
        "monatsabschluss.oktober"
       ]
      },
@@ -1119,7 +1119,7 @@
       "ref": null,
       "kette": "T6",
       "maillon": 1,
-      "anker": [
+      "ankerVorschlag": [
        "verwaltung-dokumente"
       ],
       "deckt": [
@@ -1131,7 +1131,7 @@
       "ref": null,
       "kette": "T6",
       "maillon": 2,
-      "anker": [
+      "ankerVorschlag": [
        "verwaltung-pruefungsschein"
       ],
       "deckt": [
@@ -1289,7 +1289,7 @@
       "ref": null,
       "kette": "T4",
       "maillon": 1,
-      "anker": [
+      "ankerVorschlag": [
        "material-qr"
       ],
       "deckt": [
@@ -1362,7 +1362,7 @@
       "ref": null,
       "kette": "T10",
       "maillon": 1,
-      "anker": [
+      "ankerVorschlag": [
        "fuhrpark-zuordnung"
       ],
       "deckt": [
@@ -1377,7 +1377,7 @@
       "ref": null,
       "kette": "T10",
       "maillon": 2,
-      "anker": [
+      "ankerVorschlag": [
        "fuhrpark-kosten"
       ],
       "deckt": [
@@ -1480,7 +1480,7 @@
       "ref": null,
       "kette": "T3",
       "maillon": 3,
-      "anker": [
+      "ankerVorschlag": [
        "kraftstoff-verbrauch-woche"
       ],
       "deckt": [
@@ -1506,7 +1506,7 @@
       "ref": null,
       "kette": "T9",
       "maillon": 1,
-      "anker": [
+      "ankerVorschlag": [
        "unterkunft-uebersicht"
       ],
       "deckt": [
@@ -1520,7 +1520,7 @@
       "ref": null,
       "kette": "T9",
       "maillon": 2,
-      "anker": [
+      "ankerVorschlag": [
        "unterkunft.entfernung"
       ],
       "deckt": [
@@ -1635,7 +1635,7 @@
       "ref": null,
       "kette": "T9",
       "maillon": 7,
-      "anker": [
+      "ankerVorschlag": [
        "fg-startpunkt"
       ],
       "deckt": [
@@ -1667,7 +1667,7 @@
       "ref": null,
       "kette": "T10",
       "maillon": 3,
-      "anker": [
+      "ankerVorschlag": [
        "statistik-zuordnung"
       ],
       "deckt": [
@@ -1921,7 +1921,7 @@
       "ref": null,
       "kette": "T3",
       "maillon": 1,
-      "anker": [
+      "ankerVorschlag": [
        "kraftstoff-anfrage-motiv"
       ],
       "deckt": [
@@ -1935,7 +1935,7 @@
       "ref": null,
       "kette": "T3",
       "maillon": 2,
-      "anker": [
+      "ankerVorschlag": [
        "kraftstoff-meine-woche"
       ],
       "deckt": [
@@ -1961,7 +1961,7 @@
       "ref": null,
       "kette": "T13",
       "maillon": 5,
-      "anker": [
+      "ankerVorschlag": [
        "menue"
       ],
       "deckt": [
@@ -1979,7 +1979,7 @@
      {
       "text": "PORTE D'ENTRÉE · l'écran de connexion se lit sur TROIS lignes et pas quatre ; la pastille qui bascule vers un autre profil se voit, à côté d'« Anmelden » ; ni « lokal » ni « Team-Modus » ni le « Aa » n'y paraissent ; la langue se choisit avant d'entrer",
       "ref": null,
-      "anker": [
+      "ankerVorschlag": [
        "authgate"
       ],
       "deckt": [
@@ -2105,7 +2105,7 @@
      {
       "text": "Couverture · les onglets de l'app Mitarbeiter (1/2) : chacun s'ouvre et rend son contenu — baustellen, bericht, daten, dispo, ma, profil, renta, stunden",
       "ref": null,
-      "anker": [
+      "ankerVorschlag": [
        "ma-tab.baustellen",
        "ma-tab.bericht",
        "ma-tab.daten",
@@ -2140,7 +2140,7 @@
       "ref": null,
       "kette": "T12",
       "maillon": 4,
-      "anker": [
+      "ankerVorschlag": [
        "assistent-heute"
       ],
       "deckt": [
@@ -2154,7 +2154,7 @@
       "ref": null,
       "kette": "T12",
       "maillon": 5,
-      "anker": [
+      "ankerVorschlag": [
        "assistent.stimme"
       ],
       "deckt": [
@@ -2190,7 +2190,7 @@
      {
       "text": "Couverture · les vues du menu de ce profil (2/3) : chacune s'ouvre et rend son écran (jamais « Wird geladen » ni un écran vide) — material, unbest, lohnauto, lohn, loehne, projekte, stamm, bestaetigungen",
       "ref": null,
-      "anker": [
+      "ankerVorschlag": [
        "navg.material",
        "navg.unbest",
        "navg.lohnauto",
@@ -2240,7 +2240,7 @@
       "ref": null,
       "kette": "T5",
       "maillon": 8,
-      "anker": [
+      "ankerVorschlag": [
        "gf-vorschuss"
       ]
      },
@@ -2249,7 +2249,7 @@
       "ref": null,
       "kette": "T11",
       "maillon": 4,
-      "anker": [
+      "ankerVorschlag": [
        "schwarzes-brett"
       ],
       "deckt": [
@@ -2512,7 +2512,7 @@
       "ref": null,
       "kette": "T1",
       "maillon": 6,
-      "anker": [
+      "ankerVorschlag": [
        "nachweis-panel"
       ],
       "deckt": [
@@ -2552,7 +2552,7 @@
       "ref": null,
       "kette": "T2",
       "maillon": 5,
-      "anker": [
+      "ankerVorschlag": [
        "wochenplan.zusatz"
       ],
       "deckt": [
@@ -2704,7 +2704,7 @@
       "ref": null,
       "kette": "T8",
       "maillon": 2,
-      "anker": [
+      "ankerVorschlag": [
        "buero-kalender"
       ],
       "deckt": [
@@ -3088,7 +3088,7 @@
       "ref": null,
       "kette": "T2",
       "maillon": 6,
-      "anker": [
+      "ankerVorschlag": [
        "lnw-vorbereitung.bemerkung"
       ],
       "deckt": [
@@ -3381,7 +3381,7 @@
       "ref": null,
       "kette": "T3",
       "maillon": 4,
-      "anker": [
+      "ankerVorschlag": [
        "mitarbeiter-tankbeleg"
       ],
       "deckt": [
@@ -3393,7 +3393,7 @@
       "ref": null,
       "kette": "T5",
       "maillon": 1,
-      "anker": [
+      "ankerVorschlag": [
        "mitarbeiter-krankmeldung"
       ],
       "deckt": [
@@ -3508,7 +3508,7 @@
      {
       "text": "Couverture · les onglets de l'app Mitarbeiter (2/2) : chacun s'ouvre et rend son contenu — zeit",
       "ref": null,
-      "anker": [
+      "ankerVorschlag": [
        "ma-tab.zeit"
       ],
       "deckt": [
@@ -3570,7 +3570,7 @@
      {
       "text": "Couverture · les vues du menu de ce profil (3/3) : chacune s'ouvre et rend son écran (jamais « Wird geladen » ni un écran vide) — kosten",
       "ref": null,
-      "anker": [
+      "ankerVorschlag": [
        "navg.kosten"
       ],
       "deckt": [
@@ -3812,7 +3812,7 @@
       "ref": null,
       "kette": "T12",
       "maillon": 6,
-      "anker": [
+      "ankerVorschlag": [
        "assistent-befehl"
       ],
       "deckt": [
@@ -4135,7 +4135,7 @@
       "ref": null,
       "kette": "T3",
       "maillon": 6,
-      "anker": [
+      "ankerVorschlag": [
        "kraftstoff-lohnabzug"
       ],
       "glocke": "lohn"
@@ -4361,7 +4361,7 @@
       "ref": null,
       "kette": "T2",
       "maillon": 9,
-      "anker": [
+      "ankerVorschlag": [
        "machbarkeit"
       ],
       "deckt": [
@@ -4529,7 +4529,7 @@
       "ref": null,
       "kette": "T4",
       "maillon": 3,
-      "anker": [
+      "ankerVorschlag": [
        "mitarbeiter-rueckgabe"
       ],
       "deckt": [
@@ -5422,7 +5422,7 @@
       "ref": null,
       "kette": "T1",
       "maillon": 11,
-      "anker": [
+      "ankerVorschlag": [
        "datencenter-nachweis-paket"
       ],
       "deckt": [
@@ -5527,7 +5527,7 @@
       "ref": null,
       "kette": "T12",
       "maillon": 8,
-      "anker": [
+      "ankerVorschlag": [
        "bilanz"
       ],
       "deckt": [
@@ -5777,7 +5777,7 @@
       "ref": null,
       "kette": "T2",
       "maillon": 11,
-      "anker": [
+      "ankerVorschlag": [
        "wochenplan.import"
       ],
       "deckt": [
@@ -6323,7 +6323,7 @@
       "ref": null,
       "kette": "T5",
       "maillon": 2,
-      "anker": [
+      "ankerVorschlag": [
        "mitarbeiter-au-upload"
       ],
       "glocke": "verwaltung"
@@ -6420,7 +6420,7 @@
       "ref": null,
       "kette": "T14",
       "maillon": 3,
-      "anker": [
+      "ankerVorschlag": [
        "rechte-live"
       ]
      }
@@ -6527,7 +6527,7 @@
       "ref": null,
       "kette": "T5",
       "maillon": 3,
-      "anker": [
+      "ankerVorschlag": [
        "einsatzleiter-antrag-krank"
       ],
       "deckt": [
@@ -6539,7 +6539,7 @@
       "ref": null,
       "kette": "T5",
       "maillon": 4,
-      "anker": [
+      "ankerVorschlag": [
        "planungsassistent.ersatz"
       ],
       "deckt": [
@@ -6554,7 +6554,7 @@
       "ref": null,
       "kette": "T3",
       "maillon": 11,
-      "anker": [
+      "ankerVorschlag": [
        "pruefassistent"
       ],
       "deckt": [
@@ -6656,7 +6656,7 @@
       "ref": null,
       "kette": "T10",
       "maillon": 4,
-      "anker": [
+      "ankerVorschlag": [
        "fuhrpark-ereignis"
       ],
       "deckt": [
@@ -6713,7 +6713,7 @@
       "ref": null,
       "kette": "T9",
       "maillon": 3,
-      "anker": [
+      "ankerVorschlag": [
        "unterkunft-vertrag"
       ]
      },
@@ -6722,7 +6722,7 @@
       "ref": null,
       "kette": "T9",
       "maillon": 4,
-      "anker": [
+      "ankerVorschlag": [
        "unterkunft-belegung"
       ],
       "glocke": "einsatzleiter"
@@ -6732,7 +6732,7 @@
       "ref": null,
       "kette": "T9",
       "maillon": 8,
-      "anker": [
+      "ankerVorschlag": [
        "unterkunft.waechter"
       ],
       "deckt": [
@@ -6797,7 +6797,7 @@
       "ref": null,
       "kette": "T7",
       "maillon": 2,
-      "anker": [
+      "ankerVorschlag": [
        "nk-register"
       ],
       "deckt": [
@@ -6952,7 +6952,7 @@
       "ref": null,
       "kette": "T3",
       "maillon": 9,
-      "anker": [
+      "ankerVorschlag": [
        "tankgeld.alarm"
       ],
       "deckt": [
@@ -6978,7 +6978,7 @@
       "ref": null,
       "kette": "T7",
       "maillon": 1,
-      "anker": [
+      "ankerVorschlag": [
        "ma-abweichung"
       ],
       "deckt": [
@@ -7024,7 +7024,7 @@
       "ref": null,
       "kette": "T14",
       "maillon": 4,
-      "anker": [
+      "ankerVorschlag": [
        "cas-zwei-sitzungen"
       ]
      }
@@ -7112,7 +7112,7 @@
       "ref": null,
       "kette": "T2",
       "maillon": 8,
-      "anker": [
+      "ankerVorschlag": [
        "kasten.loeschen"
       ],
       "deckt": [
@@ -7124,7 +7124,7 @@
       "ref": null,
       "kette": "T6",
       "maillon": 5,
-      "anker": [
+      "ankerVorschlag": [
        "wochenplan.refus-dokument"
       ],
       "deckt": [
@@ -7184,7 +7184,7 @@
       "ref": null,
       "kette": "T6",
       "maillon": 4,
-      "anker": [
+      "ankerVorschlag": [
        "dokument-regel"
       ],
       "glocke": "einsatzleiter"
@@ -7200,7 +7200,7 @@
       "ref": null,
       "kette": "T4",
       "maillon": 5,
-      "anker": [
+      "ankerVorschlag": [
        "material-verlust"
       ]
      },
@@ -7209,7 +7209,7 @@
       "ref": null,
       "kette": "T4",
       "maillon": 7,
-      "anker": [
+      "ankerVorschlag": [
        "material-storno"
       ]
      }
@@ -7261,7 +7261,7 @@
       "ref": null,
       "kette": "T7",
       "maillon": 3,
-      "anker": [
+      "ankerVorschlag": [
        "nk-register.schritte"
       ]
      },
@@ -7270,7 +7270,7 @@
       "ref": null,
       "kette": "T7",
       "maillon": 4,
-      "anker": [
+      "ankerVorschlag": [
        "nk-massnahme"
       ],
       "glocke": "teamleiter"
@@ -7404,7 +7404,7 @@
       "ref": null,
       "kette": "T4",
       "maillon": 4,
-      "anker": [
+      "ankerVorschlag": [
        "material-schaden"
       ]
      }
@@ -7668,7 +7668,7 @@
       "ref": null,
       "kette": "T1",
       "maillon": 12,
-      "anker": [
+      "ankerVorschlag": [
        "lohn-monat"
       ],
       "deckt": [
@@ -7681,7 +7681,7 @@
       "ref": null,
       "kette": "T3",
       "maillon": 7,
-      "anker": [
+      "ankerVorschlag": [
        "lohn-abzuege"
       ],
       "deckt": [
@@ -7693,7 +7693,7 @@
       "ref": null,
       "kette": "T5",
       "maillon": 5,
-      "anker": [
+      "ankerVorschlag": [
        "lohn-absenzen"
       ]
      },
@@ -7702,7 +7702,7 @@
       "ref": null,
       "kette": "T8",
       "maillon": 3,
-      "anker": [
+      "ankerVorschlag": [
        "monatsabschluss.lohn"
       ]
      },
@@ -7711,7 +7711,7 @@
       "ref": null,
       "kette": "T8",
       "maillon": 4,
-      "anker": [
+      "ankerVorschlag": [
        "monatsabschluss.buero"
       ]
      },
@@ -7720,7 +7720,7 @@
       "ref": null,
       "kette": "T8",
       "maillon": 7,
-      "anker": [
+      "ankerVorschlag": [
        "lohn-konditionen"
       ]
      },
@@ -7729,7 +7729,7 @@
       "ref": null,
       "kette": "T14",
       "maillon": 5,
-      "anker": [
+      "ankerVorschlag": [
        "lohn-sigles"
       ]
      }
@@ -7778,7 +7778,7 @@
       "ref": null,
       "kette": "T10",
       "maillon": 5,
-      "anker": [
+      "ankerVorschlag": [
        "fuhrpark-tuev"
       ]
      }
@@ -7843,7 +7843,7 @@
       "ref": null,
       "kette": "T8",
       "maillon": 6,
-      "anker": [
+      "ankerVorschlag": [
        "unterkunft.monatssperre"
       ]
      }
@@ -7899,7 +7899,7 @@
       "ref": null,
       "kette": "T1",
       "maillon": 13,
-      "anker": [
+      "ankerVorschlag": [
        "statistik.kosten"
       ],
       "deckt": [
@@ -7911,7 +7911,7 @@
       "ref": null,
       "kette": "T3",
       "maillon": 8,
-      "anker": [
+      "ankerVorschlag": [
        "statistik.quellen"
       ]
      },
@@ -7920,7 +7920,7 @@
       "ref": null,
       "kette": "T4",
       "maillon": 6,
-      "anker": [
+      "ankerVorschlag": [
        "statistik.material"
       ]
      },
@@ -7929,7 +7929,7 @@
       "ref": null,
       "kette": "T8",
       "maillon": 5,
-      "anker": [
+      "ankerVorschlag": [
        "monatsabschluss.statistik"
       ]
      },
@@ -7938,7 +7938,7 @@
       "ref": null,
       "kette": "T9",
       "maillon": 6,
-      "anker": [
+      "ankerVorschlag": [
        "statistik.unterkunft"
       ]
      },
@@ -7947,7 +7947,7 @@
       "ref": null,
       "kette": "T10",
       "maillon": 8,
-      "anker": [
+      "ankerVorschlag": [
        "statistik.fuhrpark"
       ]
      }
@@ -8077,7 +8077,7 @@
      {
       "text": "Couverture · l'écran « Datencenter : les trois regards et la recherche avec les mots de la maison et le texte des pièces » du registre P5, qu'aucune fonction déclarée ne porte encore : il s'ouvre, rend son contenu et ses ancres se relèvent",
       "ref": null,
-      "anker": [
+      "ankerVorschlag": [
        "datencenter-blicke-suche"
       ],
       "deckt": [
@@ -8087,7 +8087,7 @@
      {
       "text": "Couverture · l'écran « Datencenter : « Zu klären », la file des Zeiger à confirmer, les exigences ouvertes, les pièces sans Zeiger » du registre P5, qu'aucune fonction déclarée ne porte encore : il s'ouvre, rend son contenu et ses ancres se relèvent",
       "ref": null,
-      "anker": [
+      "ankerVorschlag": [
        "datencenter-zu-klaeren"
       ],
       "deckt": [
@@ -8097,7 +8097,7 @@
      {
       "text": "Couverture · l'écran « Datencenter : les dossiers par objet, avec la couverture des personnes et la rubrique « Vom System erzeugt » » du registre P5, qu'aucune fonction déclarée ne porte encore : il s'ouvre, rend son contenu et ses ancres se relèvent",
       "ref": null,
-      "anker": [
+      "ankerVorschlag": [
        "datencenter-dossiers"
       ],
       "deckt": [
@@ -8107,7 +8107,7 @@
      {
       "text": "Couverture · l'écran « Datencenter : la fiche d'une pièce, origine, versions, « qui s'en sert », liens clos, exigences couvertes » du registre P5, qu'aucune fonction déclarée ne porte encore : il s'ouvre, rend son contenu et ses ancres se relèvent",
       "ref": null,
-      "anker": [
+      "ankerVorschlag": [
        "datencenter-fiche"
       ],
       "deckt": [
@@ -8251,7 +8251,7 @@
       "ref": null,
       "kette": "T6",
       "maillon": 6,
-      "anker": [
+      "ankerVorschlag": [
        "verwaltung-dokument-erneuern"
       ]
      },
@@ -8260,7 +8260,7 @@
       "ref": null,
       "kette": "T6",
       "maillon": 7,
-      "anker": [
+      "ankerVorschlag": [
        "akte"
       ],
       "deckt": [
@@ -8423,7 +8423,7 @@
       "ref": null,
       "kette": "T13",
       "maillon": 6,
-      "anker": [
+      "ankerVorschlag": [
        "neue-version"
       ],
       "deckt": [
@@ -8807,7 +8807,7 @@
       "ref": null,
       "kette": "T13",
       "maillon": 8,
-      "anker": [
+      "ankerVorschlag": [
        "ma-chat"
       ],
       "deckt": [
@@ -8855,14 +8855,14 @@
       "ref": null,
       "kette": "T8",
       "maillon": 9,
-      "anker": [
+      "ankerVorschlag": [
        "master-monat-oeffnen"
       ]
      },
      {
       "text": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
       "ref": null,
-      "anker": [
+      "ankerVorschlag": [
        "erfahrung-karte"
       ],
       "deckt": [
@@ -8906,7 +8906,7 @@
       "ref": null,
       "kette": "T11",
       "maillon": 5,
-      "anker": [
+      "ankerVorschlag": [
        "notation"
       ],
       "deckt": [
@@ -9088,14 +9088,14 @@
       "ref": null,
       "kette": "T8",
       "maillon": 10,
-      "anker": [
+      "ankerVorschlag": [
        "lohn-datev"
       ]
      },
      {
       "text": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
       "ref": null,
-      "anker": [
+      "ankerVorschlag": [
        "erfahrung-karte"
       ]
      }
@@ -9132,7 +9132,7 @@
      {
       "text": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
       "ref": null,
-      "anker": [
+      "ankerVorschlag": [
        "erfahrung-karte"
       ]
      }
@@ -9171,7 +9171,7 @@
      {
       "text": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
       "ref": null,
-      "anker": [
+      "ankerVorschlag": [
        "erfahrung-karte"
       ]
      }
@@ -9188,7 +9188,7 @@
       "ref": null,
       "kette": "T7",
       "maillon": 5,
-      "anker": [
+      "ankerVorschlag": [
        "nk-wirksamkeit"
       ]
      },
@@ -9206,7 +9206,7 @@
       "ref": null,
       "kette": "T7",
       "maillon": 8,
-      "anker": [
+      "ankerVorschlag": [
        "qm-uebersicht"
       ],
       "deckt": [
@@ -9397,7 +9397,7 @@
      {
       "text": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
       "ref": null,
-      "anker": [
+      "ankerVorschlag": [
        "erfahrung-karte"
       ]
      }
@@ -9438,7 +9438,7 @@
      {
       "text": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
       "ref": null,
-      "anker": [
+      "ankerVorschlag": [
        "erfahrung-karte"
       ]
      }
@@ -9461,7 +9461,7 @@
       "ref": null,
       "kette": "T10",
       "maillon": 6,
-      "anker": [
+      "ankerVorschlag": [
        "fuhrpark-nachuntersuchung"
       ]
      },
@@ -9470,7 +9470,7 @@
       "ref": null,
       "kette": "T10",
       "maillon": 7,
-      "anker": [
+      "ankerVorschlag": [
        "fuhrpark-postfach"
       ],
       "deckt": [
@@ -9494,14 +9494,14 @@
       "ref": null,
       "kette": "T9",
       "maillon": 9,
-      "anker": [
+      "ankerVorschlag": [
        "unterkunft-auszug"
       ]
      },
      {
       "text": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
       "ref": null,
-      "anker": [
+      "ankerVorschlag": [
        "erfahrung-karte"
       ]
      }
@@ -9530,7 +9530,7 @@
      {
       "text": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
       "ref": null,
-      "anker": [
+      "ankerVorschlag": [
        "erfahrung-karte"
       ]
      }
@@ -9541,7 +9541,7 @@
       "ref": null,
       "kette": "T7",
       "maillon": 9,
-      "anker": [
+      "ankerVorschlag": [
        "qm-lohn-lesen"
       ],
       "deckt": [
@@ -9680,7 +9680,7 @@
      {
       "text": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
       "ref": null,
-      "anker": [
+      "ankerVorschlag": [
        "erfahrung-karte"
       ]
      }
@@ -9804,7 +9804,7 @@
      {
       "text": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
       "ref": null,
-      "anker": [
+      "ankerVorschlag": [
        "erfahrung-karte"
       ]
      }
@@ -9833,7 +9833,7 @@
       "ref": null,
       "kette": "T9",
       "maillon": 5,
-      "anker": [
+      "ankerVorschlag": [
        "unterkunft-zahlung"
       ]
      }
@@ -9842,7 +9842,7 @@
      {
       "text": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
       "ref": null,
-      "anker": [
+      "ankerVorschlag": [
        "erfahrung-karte"
       ]
      }
@@ -9871,7 +9871,7 @@
       "ref": null,
       "kette": "T1",
       "maillon": 14,
-      "anker": [
+      "ankerVorschlag": [
        "lnb-rechnung"
       ],
       "deckt": [
@@ -9901,7 +9901,7 @@
      {
       "text": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
       "ref": null,
-      "anker": [
+      "ankerVorschlag": [
        "erfahrung-karte"
       ]
      }
@@ -10013,7 +10013,7 @@
       "ref": null,
       "kette": "T12",
       "maillon": 9,
-      "anker": [
+      "ankerVorschlag": [
        "assistent.profile"
       ],
       "deckt": [
@@ -10025,7 +10025,7 @@
       "ref": null,
       "kette": "T14",
       "maillon": 6,
-      "anker": [
+      "ankerVorschlag": [
        "master-diagnose"
       ],
       "deckt": [
@@ -10037,7 +10037,7 @@
      {
       "text": "SESSION DE 25 MINUTES · au TEMPS RÉEL, hors de l'horloge de test, une seule fois et seule sur le pool : une session ouverte reste inactive vingt-cinq minutes, l'avertissement de la dernière minute paraît, puis la session se ferme d'elle-même ; un mouvement de souris pendant l'attente la prolonge, et une horloge illisible ou qui recule ne déconnecte PAS",
       "ref": null,
-      "anker": [
+      "ankerVorschlag": [
        "sitzungswache"
       ],
       "deckt": [
@@ -10061,7 +10061,7 @@
      {
       "text": "CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T5 7, T10 4) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi",
       "ref": null,
-      "anker": [
+      "ankerVorschlag": [
        "glocke"
       ]
      }
@@ -10070,7 +10070,7 @@
      {
       "text": "CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T7 4) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi",
       "ref": null,
-      "anker": [
+      "ankerVorschlag": [
        "glocke"
       ]
      }
@@ -10207,7 +10207,7 @@
       "ref": null,
       "kette": "T11",
       "maillon": 7,
-      "anker": [
+      "ankerVorschlag": [
        "dokumentation.bautagebuch"
       ]
      },
@@ -10234,14 +10234,14 @@
      {
       "text": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
       "ref": null,
-      "anker": [
+      "ankerVorschlag": [
        "erfahrung-karte"
       ]
      },
      {
       "text": "CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T6 4, T9 4) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi",
       "ref": null,
-      "anker": [
+      "ankerVorschlag": [
        "glocke"
       ],
       "deckt": [
@@ -10290,7 +10290,7 @@
       "ref": null,
       "kette": "T5",
       "maillon": 9,
-      "anker": [
+      "ankerVorschlag": [
        "lohn-vorschuss-abzug"
       ]
      },
@@ -10299,7 +10299,7 @@
       "ref": null,
       "kette": "T8",
       "maillon": 11,
-      "anker": [
+      "ankerVorschlag": [
        "lohn-azk"
       ]
      },
@@ -10308,7 +10308,7 @@
       "ref": null,
       "kette": "T11",
       "maillon": 6,
-      "anker": [
+      "ankerVorschlag": [
        "dokumentation"
       ],
       "deckt": [
@@ -10323,7 +10323,7 @@
      {
       "text": "CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T3 6) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi",
       "ref": null,
-      "anker": [
+      "ankerVorschlag": [
        "glocke"
       ]
      }
@@ -10336,14 +10336,14 @@
      {
       "text": "CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T5 1, T5 2) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi",
       "ref": null,
-      "anker": [
+      "ankerVorschlag": [
        "glocke"
       ]
      },
      {
       "text": "COMPTES · la Verwaltung INVITE un Mitarbeiter, et elle seule : `list`, `invite` et `reinvite` lui sont ouverts, `setRole`, `resetPassword`, `setActive` et `delete` lui sont REFUSÉS avec leur motif ; après un envoi groupé qui atteint la limite d'Auth, l'invitation redevient disponible au lieu de disparaître, et un bouton invite d'un coup tous les invitables. Si la fonction serveur admin-accounts n'est pas en ligne sur le staging (clause 409), le geste sort BLOCKED en la nommant",
       "ref": null,
-      "anker": [
+      "ankerVorschlag": [
        "verwaltung-einladen"
       ],
       "deckt": [
@@ -10357,7 +10357,7 @@
      {
       "text": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
       "ref": null,
-      "anker": [
+      "ankerVorschlag": [
        "erfahrung-karte"
       ]
      }
@@ -10366,7 +10366,7 @@
      {
       "text": "CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T3 1) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi",
       "ref": null,
-      "anker": [
+      "ankerVorschlag": [
        "glocke"
       ]
      }
@@ -10375,7 +10375,7 @@
      {
       "text": "CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T3 9, T9 8) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi",
       "ref": null,
-      "anker": [
+      "ankerVorschlag": [
        "glocke"
       ]
      }
@@ -10425,7 +10425,7 @@
      {
       "text": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
       "ref": null,
-      "anker": [
+      "ankerVorschlag": [
        "erfahrung-karte"
       ]
      }
@@ -10438,7 +10438,7 @@
      {
       "text": "CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T1 9) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi",
       "ref": null,
-      "anker": [
+      "ankerVorschlag": [
        "glocke"
       ]
      }
@@ -10449,7 +10449,7 @@
       "ref": null,
       "kette": "T7",
       "maillon": 10,
-      "anker": [
+      "ankerVorschlag": [
        "audit-mappe"
       ],
       "deckt": [
@@ -10461,7 +10461,7 @@
      {
       "text": "CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T7 1) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi",
       "ref": null,
-      "anker": [
+      "ankerVorschlag": [
        "glocke"
       ]
      }
@@ -10490,21 +10490,21 @@
       "ref": null,
       "kette": "T13",
       "maillon": 9,
-      "anker": [
+      "ankerVorschlag": [
        "push"
       ]
      },
      {
       "text": "EXPÉRIENCE · les écrans de ce profil sont mesurés à TROIS réglages, par les instruments de la maison et jamais à l'œil : téléphone vertical à 375 px, mode sombre (prefers-color-scheme), police au cran 140 %. La règle : aucun défilement horizontal de la page, aucun texte coupé ni chevauchant, aucune hauteur qui suit les données sans borne, chaque panneau défile dans son cadre avec son en-tête hors du défilement, et le menu reste tenu au cran 140 %",
       "ref": null,
-      "anker": [
+      "ankerVorschlag": [
        "erfahrung-karte"
       ]
      },
      {
       "text": "CLOCHES · ce profil relit les cloches que les maillons de chaîne lui ont envoyées (T1 1, T11 4) : chacune est ARRIVÉE, elle nomme son objet, elle s'ouvre sur lui, et elle se retire une fois lue. Une cloche attendue qui manque est un défaut, et une cloche arrivée chez le mauvais profil aussi",
       "ref": null,
-      "anker": [
+      "ankerVorschlag": [
        "glocke"
       ]
      }

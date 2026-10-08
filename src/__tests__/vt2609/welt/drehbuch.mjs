@@ -20,6 +20,7 @@ import { kettenBauen } from "./drehbuch-ketten.mjs";
 import { zusatzGesten } from "./drehbuch-zusatz.mjs";
 import { abdeckungsGesten } from "./drehbuch-abdeckung.mjs";
 import { motiveSchreiben } from "./drehbuch-motive.mjs";
+import { ankerWelt, ankerPruefen } from "./drehbuch-anker.mjs";
 
 const DATENSATZ = JSON.parse(readFileSync(new URL("./datensatz.json", import.meta.url), "utf8"));
 const ZIEL = join(process.cwd(), "docs", "AUTOPILOT", "VT2609");
@@ -529,6 +530,12 @@ for (const a of abdeckungsGesten({ abdeckung: ABDECKUNG, struktur: STRUKTUR, rep
 // — l'écriture
 const akt1 = DATENSATZ.phasen;
 const akteVon = (iso) => (akt1.find((p) => iso >= p.von && iso <= p.bis) || {}).name || "";
+// — LES ANCRES SE VÉRIFIENT AVANT D'ÊTRE ÉCRITES (drehbuch-anker.mjs).
+// Une ancre que l'app n'écrit nulle part n'est pas une ancre attendue, c'est
+// une promesse : elle passe sous `ankerVorschlag` et jamais sous `anker`.
+const ANKER = ankerWelt(process.cwd());
+const PRUEFUNG = ankerPruefen(tage, ANKER.set);
+
 const J0 = plusTage(DATENSATZ.periode.von, -1);
 let md = `# VT2609 : le Drehbuch des 14 jours, jour par jour et profil par profil\n\n`;
 md += `**Version 3**, générée le ${new Date().toISOString().slice(0, 10)} par \`src/__tests__/vt2609/welt/drehbuch.mjs\` depuis le sol (\`datensatz.json\`), le registre de couverture (\`src/diagnose/seiten-abdeckung.json\`), la structure de l'app (\`APP-STRUKTUR-LAUF-3.json\`) et le cahier (\`CAHIER-V10-14-TAGE.md\`, bloc BB bis). Chaque ligne est un geste à jouer sur l'application par le profil nommé ; l'oracle qui juge le résultat est \`orakel.json\`.\n\n`;
@@ -548,13 +555,14 @@ for (const iso of TAGE) {
       const marques = [];
       if (x.kette) marques.push(`${x.kette}·${x.maillon}`);
       if (x.anker && x.anker.length) marques.push(`ancre ${x.anker.join(", ")}`);
+      if (x.ankerVorschlag && x.ankerVorschlag.length) marques.push(`ancre PROPOSÉE, à confirmer : ${x.ankerVorschlag.join(", ")}`);
       if (x.glocke) marques.push(`cloche chez ${x.glocke}`);
       md += `${i + 1}. ${x.text}${marques.length ? ` _(${marques.join(" — ")})_` : ""}\n`;
     });
     md += "\n";
     jt.profile[profil] = g.map((x) => {
       const o = { text: x.text, ref: x.ref };
-      for (const k of ["kette", "maillon", "anker", "deckt", "glocke"]) if (x[k] != null) o[k] = x[k];
+      for (const k of ["kette", "maillon", "anker", "ankerVorschlag", "deckt", "glocke"]) if (x[k] != null) o[k] = x[k];
       return o;
     });
   }
@@ -568,6 +576,15 @@ const nKette = KETTEN.length;
 const gedeckt = new Set();
 for (const t of json.tage) for (const gs of Object.values(t.profile)) for (const g of gs) for (const d of g.deckt || []) gedeckt.add(d);
 console.log(`VT2609 · Drehbuch v3 écrit — ${TAGE.length} jours, ${ORDNUNG.length} profils, ${n} gestes, ${nKette} maillons de chaîne, ${gedeckt.size} éléments couverts par un geste (${ZIEL})`);
+console.log(`VT2609 · ancres — ${ANKER.set.size} ancres connues de l'app (trois sources : registre de couverture, registre P5, code), ${PRUEFUNG.bestaetigt} ancres de geste CONFIRMÉES, ${PRUEFUNG.vorschlaege.size} seulement PROPOSÉES`);
+if (PRUEFUNG.vorschlaege.size) {
+  const liste = [...PRUEFUNG.vorschlaege.entries()].sort();
+  writeFileSync(join(ZIEL, "DREHBUCH-ANKER-VORSCHLAEGE.json"), JSON.stringify(
+    { _: "Les ancres que le Drehbuch v3 attend et qu'AUCUNE des trois sources de l'app ne connaît. Elles ne sont pas écrites comme des ancres (champ `ankerVorschlag`, jamais `anker`) : une recette ne doit pas chercher ce qui n'existe pas. À chacune, la fenêtre des recettes nomme l'ancre réelle, ou l'app la pose.",
+      erzeugt: new Date().toISOString().slice(0, 10), anzahl: liste.length,
+      vorschlaege: liste.map(([anker, gesten]) => ({ anker, gesten })) }, null, 1) + "\n");
+  console.log(`VT2609 · ${liste.length} ancre(s) seulement proposée(s), écrites dans DREHBUCH-ANKER-VORSCHLAEGE.json`);
+}
 
 // Le fichier des motifs, écrit par le même geste que le Drehbuch : un élément
 // de l'app a un geste OU un motif, et les deux listes doivent se tenir à jour
