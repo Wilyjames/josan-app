@@ -13,7 +13,16 @@
 //   · les trois destinataires du Wortlaut sont là, et les trois périodes ;
 //   · la règle « Abgerechnet als » se lit AVANT de produire la pièce.
 // ============================================================
-import { describe, it, expect } from "vitest";
+import { describe, it, expect, vi } from "vitest";
+
+// 08.10.2026 · Wortlaut 459 : les choix de l ecran passent par la liste maison
+// (JosanWahl), qui ne rend ses lignes qu ouverte. Ce banc juge ce qui est
+// OFFERT, pas la feuille : la liste maison est rendue ici comme un <select>,
+// avec exactement les memes <option> que l ecran lui passe.
+vi.mock("../../gemeinsam/JosanWahl.jsx", async () => {
+  const { createElement: ce } = await import("react");
+  return { default: ({ children, value, onChange, className }) => ce("select", { value, onChange, className }, children) };
+});
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import DokumentationBereich, { PostfachDownload } from "../components/DokumentationBereich.jsx";

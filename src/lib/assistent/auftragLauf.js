@@ -43,7 +43,40 @@ export const LAUF_REFUS = Object.freeze({
   nicht_versucht: { code: "nicht_versucht", text: "Nicht versucht: ein früherer Schritt ist nicht durchgegangen." },
   nichts_zu_widerrufen: { code: "nichts_zu_widerrufen", text: "An diesem Schritt gibt es nichts zu widerrufen." },
   schon_gesendet: { code: "schon_gesendet", text: "Die Nachricht ist unterwegs: sie wird nicht gelöscht, eine zweite wird vorgeschlagen." },
+  tuer_nein: { code: "tuer_nein", text: "Die Tür hat den Schritt abgelehnt." },
 });
+
+// ============================================================
+//  08.10.2026 · Wortlaut 456 ⑤ — UNE PORTE QUI REFUSE SANS LEVER EST UN REFUS.
+//
+//  « une porte qui refuse sans lever compte comme refus, jamais comme
+//  « durch » » (décision ⑤ de la coordination). Mesuré dans l'hôte (App.jsx,
+//  les portes de l'Assistant) : `veilleSetzen` rend `{ ok:false,
+//  refus:"speicher_stumm" }` et `ketteStarten` rend `{ ok:false,
+//  refus:"unbekannte_kette" }` SANS lever. Le livre des ordres ne regardait
+//  que l'exception : ces deux refus passaient « durch », l'ordre se soldait
+//  « erledigt », et la Wache que le stockage n'avait pas gardée se lisait
+//  posée. Un compte rendu qui dit fait ce qui n'a pas eu lieu ment.
+//
+//  La règle, une seule fois : une porte a refusé quand elle rend `false`, ou
+//  un objet `{ ok:false }`, ou un objet qui porte un `refus` sans `ok:true`.
+//  Le motif est celui de la porte (texte, sinon son code), sinon la phrase
+//  fixe `tuer_nein` : jamais un refus muet.
+// ============================================================
+/** Le refus qu'une porte a RENDU sans lever, ou `null` si elle est passée. */
+export function tuerAntwortRefus(ergebnis) {
+  if (ergebnis === false) return LAUF_REFUS.tuer_nein;
+  if (!ergebnis || typeof ergebnis !== "object") return null;
+  const r = ergebnis.refus;
+  const abgelehnt = ergebnis.ok === false || (r != null && r !== false && ergebnis.ok !== true);
+  if (!abgelehnt) return null;
+  if (r && typeof r === "object") {
+    const text = txt(r.text) || txt(r.code);
+    return { code: txt(r.code) || "tuer_nein", text: text || LAUF_REFUS.tuer_nein.text };
+  }
+  if (typeof r === "string" && txt(r)) return { code: txt(r), text: LAUF_REFUS.tuer_nein.text };
+  return LAUF_REFUS.tuer_nein;
+}
 
 /** L'état d'une étape du compte rendu. */
 export const SCHRITT_STAND = Object.freeze({
@@ -100,6 +133,12 @@ export async function auftragAusfuehren(auftrag, opt = {}) {
     }
     try {
       const ergebnis = await tuer({ ...(s.args || {}), von: name });
+      const nein2 = tuerAntwortRefus(ergebnis);
+      if (nein2) {
+        bericht.push({ porte: s.porte, text: s.text, stand: SCHRITT_STAND.GESCHEITERT, refus: nein2, ergebnis });
+        gefallen = true;
+        continue;
+      }
       bericht.push({ porte: s.porte, text: s.text, stand: SCHRITT_STAND.DURCH, ergebnis: ergebnis == null ? null : ergebnis });
       getan.push({ porte: s.porte, args: s.args || {}, text: s.text, ergebnis: ergebnis == null ? null : ergebnis });
     } catch (err) {
@@ -115,7 +154,10 @@ export async function auftragAusfuehren(auftrag, opt = {}) {
   //  L'ÉTAT FINAL. `zeigen` est déjà soldé à la naissance : on ne le solde pas
   //  deux fois (la liste refuserait, et elle aurait raison).
   if (eintrag.stand !== STAND.ERLEDIGT && gemerkt) {
-    const grund = ok ? null : (bericht.find((b) => b.stand === SCHRITT_STAND.GESCHEITERT) || {}).text || LAUF_REFUS.ohne_tuer.text;
+    //  Wortlaut 456 ⑤ : le motif est celui du REFUS de la porte ; le nom de
+    //  l'étape ne vient qu'à défaut (avant, c'était toujours lui).
+    const gef = bericht.find((b) => b.stand === SCHRITT_STAND.GESCHEITERT) || {};
+    const grund = ok ? null : (gef.refus && gef.refus.text) || gef.text || LAUF_REFUS.ohne_tuer.text;
     auftragSetzen(speicher, eintrag.id, ok ? STAND.ERLEDIGT : STAND.GESCHEITERT, grund, jetzt);
   }
 
@@ -173,7 +215,9 @@ export function rueckgaengigPlan(lauf) {
       };
     }
     const w = WIDERRUF[s.porte];
-    if (w) return { art: "widerruf", porte: w.porte, text: w.text, args: s.args || {} };
+    //  Wortlaut 456 ④ : la porte du retour reçoit aussi ce que l'aller a RENDU
+    //  (`ergebnis`) ; c'est lui qui dit quelle cellule a été écrite.
+    if (w) return { art: "widerruf", porte: w.porte, text: w.text, args: { ...(s.args || {}), ergebnis: s.ergebnis == null ? null : s.ergebnis } };
     return { art: "nichts", porte: s.porte, text: s.text, refus: LAUF_REFUS.nichts_zu_widerrufen };
   });
 }
@@ -199,8 +243,11 @@ export async function rueckgaengigAusfuehren(lauf, opt = {}) {
       continue;
     }
     try {
-      await tuer({ ...(p.args || {}) });
-      bericht.push({ porte: p.porte, text: p.text, stand: SCHRITT_STAND.DURCH });
+      //  Le nom de celui qui dit oui au retour, comme à l'aller (`von`).
+      const ergebnis = await tuer({ ...(p.args || {}), von: auftragPerson(opt.akteur) || null });
+      const nein3 = tuerAntwortRefus(ergebnis);
+      if (nein3) { bericht.push({ porte: p.porte, text: p.text, stand: SCHRITT_STAND.GESCHEITERT, refus: nein3 }); continue; }
+      bericht.push({ porte: p.porte, text: p.text, stand: SCHRITT_STAND.DURCH, ergebnis: ergebnis == null ? null : ergebnis });
     } catch (err) {
       bericht.push({
         porte: p.porte, text: p.text, stand: SCHRITT_STAND.GESCHEITERT,

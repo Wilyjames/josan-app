@@ -34,10 +34,18 @@
 //  sont les mêmes que ceux de ces deux fichiers.
 // ============================================================
 
+// 08.10.2026 · Wortlaut 448 à 451, lot du Leistungsnachweis : « la version du
+// leistungsnachweis est uniquement celui du template que j ai donné » (449).
+// Les trois Leistungsnachweise (FWD, FSG, InfraGO) entrent dans les deux
+// listes, et le Papier-LN aussi : c'est un scan, le système ne lui dessine
+// jamais de feuille (sans original, la sortie refuse, `pdf.js`).
+const LNW_GABARITE = ["LNW-FWD", "LNW-FSG", "LNW-INFRAGO", "LNW-PAPIER"];
+
 /** Les identifiants de GABARIT (ceux de `original/tabelle.js`). */
-export const NUR_ORIGINAL_GABARITE = Object.freeze(["Baustellen-Checkliste", "JOS-QM-FB-IBK-001"]);
-/** Les modèles des DOCUMENTS rangés (`CHECKLISTE_VORLAGE`, `KONTROLLE_VORLAGE_ID`). */
-export const NUR_ORIGINAL_VORLAGEN = Object.freeze(["baustellen-checkliste", "JOS-QM-FB-IBK-001"]);
+export const NUR_ORIGINAL_GABARITE = Object.freeze(["Baustellen-Checkliste", "JOS-QM-FB-IBK-001", ...LNW_GABARITE]);
+/** Les modèles des DOCUMENTS rangés (`CHECKLISTE_VORLAGE`, `KONTROLLE_VORLAGE_ID`,
+ *  et les modèles de Leistungsnachweis, qui sont les mêmes identifiants). */
+export const NUR_ORIGINAL_VORLAGEN = Object.freeze(["baustellen-checkliste", "JOS-QM-FB-IBK-001", ...LNW_GABARITE]);
 
 export const KEIN_ORIGINAL_TEXT = "Für diese Vorlage ist kein Original hinterlegt. Das Cockpit erzeugt keine eigene Vorlage.";
 export const SYSTEM_ERZEUGT_LABEL = "Vom System erzeugt";
@@ -49,7 +57,10 @@ const txt = (v) => String(v == null ? "" : v).trim();
 
 /** Ce gabarit ne sort-il QUE sur l'original ? */
 export function nurOriginalGabarit(gabarit) {
-  return NUR_ORIGINAL_GABARITE.includes(txt(gabarit && gabarit.id));
+  const id = txt(gabarit && gabarit.id);
+  // Lot 448 : tout modèle de Leistungsnachweis (« LNW-… »), même un
+  // identifiant que la liste ne connaît pas, ne sort que sur un original.
+  return NUR_ORIGINAL_GABARITE.includes(id) || /^LNW-/i.test(id);
 }
 
 /** Ce document rangé est-il d'une des deux catégories ? */

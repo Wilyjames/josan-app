@@ -174,3 +174,21 @@ export function tagesDeckung(week, kaesten, d, { rund = (kaesten || []).some((k)
   else if (ende > tagEnde) out.push({ art: "ueberlappung", von: hm(tagEnde), bis: hm(ende), minuten: ende - tagEnde });
   return out;
 }
+
+/**
+ *  08.10.2026 · Wortlaut 455, lot E (concept §3.4) — « La Nacht est rangée au
+ *  jour où elle commence. Une Nacht de « 22:00-06:00 » le lundi est dans la
+ *  case du lundi, avec la mention « bis Di 06:00 ». » Le passage de minuit est
+ *  celui que `intervall` lit déjà (fin ≤ début). Une heure illisible ne passe
+ *  pas minuit : on ne devine pas.
+ *  @param uhrzeit « 22:00-06:00 »
+ *  @param d       le jour de la case (0 = lundi) ; le lendemain du dimanche
+ *                 est le lundi de la semaine suivante (6 → 0).
+ *  @returns `{ tag, bis }` (le jour suivant et l'heure de fin) ou `null`.
+ */
+export function ueberMitternacht(uhrzeit, d) {
+  const iv = intervall(uhrzeit);
+  if (!iv || iv[1] <= 1440) return null;
+  const tag = Number.isInteger(d) && d >= 0 && d <= 6 ? (d + 1) % 7 : null;
+  return { tag, bis: hm(iv[1]) };
+}

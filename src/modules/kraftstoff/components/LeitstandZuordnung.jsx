@@ -12,6 +12,7 @@
 //  niveau legacy avec le repository partagé).
 // ============================================================
 import { useMemo, useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { tankbelegeLeitstand } from "../logic.js";
@@ -97,9 +98,9 @@ export default function LeitstandZuordnung({ lt, kaesten = [], zuordnung = {}, o
     <div className="kf-lt-form no-print">
       <label className="kf-k">{tt("Baustellenkasten wählen")}</label>
       {kaesten.length
-        ? <select className="inp" value={pickKey} onChange={(e) => setPickKey(e.target.value)}>
+        ? <JosanWahl className="inp" value={pickKey} onChange={(e) => setPickKey(e.target.value)}>
             {kaesten.map((k) => <option key={k.key} value={k.key}>{k.title}</option>)}
-          </select>
+          </JosanWahl>
         : <div className="hint">{tt("Keine Baustelle in den geladenen Wochen.")}</div>}
       <textarea className="inp" rows={2} value={note}
         placeholder={tt("Erklärende Notiz (z. B. „Diesel Materialfahrt Lager → Baustelle“)")}

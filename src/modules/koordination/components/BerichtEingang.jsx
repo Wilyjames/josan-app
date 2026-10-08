@@ -27,6 +27,7 @@
 //  sans monter un DOM.
 // ============================================================
 import { tt } from "../../../i18n.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import {
   BERICHT_STATUS, BERICHT_SORTIERUNG, berichtStatusMeta,
@@ -62,24 +63,24 @@ export function BerichtFilterLeiste({ f, setF, abteilungen = [], rolleLabel = (r
         </span>
       )}
       <label className="lbl">{tt("Status")}
-        <select className="inp" data-testid="bericht-f-status" value={f.status || ""}
+        <JosanWahl className="inp" data-testid="bericht-f-status" value={f.status || ""}
           onChange={(e) => setz({ status: e.target.value })}>
           <option value="">{tt("alle Status")}</option>
           {BERICHT_STATUS.map((s) => (
             <option key={s} value={s}>{tt(berichtStatusMeta(s).label)}</option>
           ))}
-        </select></label>
+        </JosanWahl></label>
       <label className="lbl">{tt("Abteilung")}
-        <select className="inp" data-testid="bericht-f-abteilung" value={f.abteilung || ""}
+        <JosanWahl className="inp" data-testid="bericht-f-abteilung" value={f.abteilung || ""}
           onChange={(e) => setz({ abteilung: e.target.value })}>
           <option value="">{tt("alle Abteilungen")}</option>
           {abteilungen.map((r) => <option key={r} value={r}>{rolleLabel(r)}</option>)}
-        </select></label>
+        </JosanWahl></label>
       <label className="lbl">{tt("Sortierung")}
-        <select className="inp" data-testid="bericht-f-sort" value={f.sortierung || "datum"}
+        <JosanWahl className="inp" data-testid="bericht-f-sort" value={f.sortierung || "datum"}
           onChange={(e) => setz({ sortierung: e.target.value })}>
           {BERICHT_SORTIERUNG.map((s) => <option key={s} value={s}>{tt(SORT_LABEL[s] || s)}</option>)}
-        </select></label>
+        </JosanWahl></label>
       <label className="lbl">{tt("Suche")}
         {/* Le placeholder reprend le mot du label (« Suche »), déjà traduit :
             une phrase neuve pour une aide de saisie coûterait cinq langues et

@@ -9,6 +9,7 @@
 //  Accès : Admin, Teamleiter, Chef, Einsatzplaner, Material-Manager.
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 // 04.09.2026, R7 — la matrice d'écriture, lue par l'écran (comme
@@ -244,11 +245,11 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
               .map((m) => <option key={m.id} value={m.name}>{m.name}</option>)}</optgroup>
         </select></label>
         <label className="lbl">{tt("Zustand")}
-        <select className="inp w-kurz" value={transfer.zustand}
+        <JosanWahl className="inp w-kurz" value={transfer.zustand}
           onChange={(e) => setTransfer({ ...transfer, zustand: e.target.value })}>
           <option value="einsatzbereit">{tt("einsatzbereit")}</option>
           <option value="defekt">{tt("defekt")}</option>
-        </select></label>
+        </JosanWahl></label>
         <label className="lbl">{tt("Grund (Pflicht)")}
           <input className="inp w-text" placeholder={tt("Grund (Pflicht)")}
             value={transfer.grund} onChange={(e) => setTransfer({ ...transfer, grund: e.target.value })} /></label>
@@ -781,11 +782,11 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
           <div className="sec-h"><span className="sec-n">📡</span>
             <span className="sec-t">{tt("ECHTZEIT-ÜBERSICHT — MATERIAL")} ({echtzeit.length})</span>
             <span className="grow" />
-            <select className="inp sm no-print w-kurz" style={{ margin: "0 12px" }}
+            <JosanWahl className="inp sm no-print w-kurz" style={{ margin: "0 12px" }}
               value={echtzeitStatus} onChange={(e) => setEchtzeitStatus(e.target.value)}>
               <option value="">{tt("— alle Status —")}</option>
               {MAT_STATUS.filter(Boolean).map((s) => <option key={s} value={s}>{tt(s)}</option>)}
-            </select>
+            </JosanWahl>
           </div>
           <div className="sec-b">
             <div className="hint">{tt("Jede Zeile sagt: was, wie viel, wo, für welche Baustelle, bei wem, letzte Bewegung, wann, Status — live aus QR-Bewegungen UND Einsatzplan (Mosaik).")}</div>
@@ -835,12 +836,12 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
             {/* §6.4 — le retour groupé : tout est rentré, sauf … */}
             {offen.length > 1 && (
               <div className="kf-lt-akt no-print" style={{ marginTop: 8, flexWrap: "wrap" }}>
-                <select className="inp sm w-text" value={sammelOrt || ""}
+                <JosanWahl className="inp sm w-text" value={sammelOrt || ""}
                   onChange={(e) => { setSammelOrt(e.target.value || null); setSammelAus({}); }}>
                   <option value="">{tt("Sammel-Rückgabe: Baustelle wählen …")}</option>
                   {[...new Set(offen.map((o) => o.baustelle).filter(Boolean))].map((b) => (
                     <option key={b} value={b}>{b}</option>))}
-                </select>
+                </JosanWahl>
               </div>
             )}
             {sammelOrt && (
@@ -860,13 +861,13 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
                       <span><b>{z.gesamt}</b> {z.name}</span>
                       <span className={"kf-chip " + (z.ausnahmen.length ? "orange" : "gruen")}>{tt(z.text)}</span>
                       <span className="grow" />
-                      <select className="inp sm" value={a.art || ""}
+                      <JosanWahl className="inp sm" value={a.art || ""}
                         onChange={(e) => setSammelAus((x) => ({ ...x,
                           [z.id]: { art: e.target.value, menge: e.target.value ? (a.menge ?? "") : "" } }))}>
                         <option value="">{tt("alles zurück")}</option>
                         {AUSNAHME_ARTEN.map((k) => (
                           <option key={k} value={k}>{tt(AUSNAHME_WORT[k])}</option>))}
-                      </select>
+                      </JosanWahl>
                       {/* 04.09.2026, audit des champs (B, territoire 3, l.745-777) :
                           la Sammel-Rückgabe est le MÊME formulaire que la barre
                           de transfert plus haut, écrit une deuxième fois. Il
@@ -1523,13 +1524,13 @@ export default function MaterialVerfolgung({ mat, weeks = [], mitarbeiter = [], 
         </div>
         <div className="plan-toolbar no-print mat-print-toolbar">
           <input className="inp search" placeholder={tt("Artikel / Code suchen …")} value={suche} onChange={(e) => setSuche(e.target.value)} />
-          <select className="inp" value={druckArt} onChange={(e) => { setDruckArt(e.target.value); setDruckWert(""); }}>
+          <JosanWahl className="inp" value={druckArt} onChange={(e) => { setDruckArt(e.target.value); setDruckWert(""); }}>
             <option value="alle">{tt("Alle Artikel")}</option><option value="kategorie">{tt("Nach Kategorie")}</option><option value="gruppe">{tt("Nach Gruppe")}</option>
-          </select>
-          {druckArt !== "alle" && <select className="inp" value={druckWert} onChange={(e) => setDruckWert(e.target.value)}>
+          </JosanWahl>
+          {druckArt !== "alle" && <JosanWahl className="inp" value={druckWert} onChange={(e) => setDruckWert(e.target.value)}>
             <option value="">{tt("Auswahl …")}</option>
             {(druckArt === "kategorie" ? kategorien : gruppen).map((x) => <option key={x} value={x}>{druckArt === "kategorie" ? tt(matKategorieLabel(x)) : x}</option>)}
-          </select>}
+          </JosanWahl>}
           {/* S38 (11.09.2026) — `druckGesperrt` couvrait DEUX refus très
               différents sous un seul gris : un lager vide, et une sélection
               pas encore faite. Chacun a maintenant sa phrase ; le troisième

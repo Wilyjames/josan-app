@@ -64,7 +64,10 @@ const regle = (selecteur) => {
 
 describe("11.09 — le menu lateral (nav.side-nav) reste accessible pendant le defilement, sur ordinateur", () => {
   it("la grille .shell reserve la colonne du menu — le contenu ne peut pas passer dessous", () => {
-    expect(styles).toMatch(/\.shell\{display:grid;grid-template-columns:236px 1fr;min-height:100vh\}/);
+    // 08.10.2026 · charte du menu (181549454) : la colonne est un jeton, `--side-w`,
+    // défini une fois avec ses deux variantes. La garde tient la grille, pas le chiffre.
+    expect(styles).toMatch(/\.shell\{display:grid;grid-template-columns:var\(--side-w\) 1fr;min-height:100vh\}/);
+    expect(styles).toMatch(/"--side-w":\s*\d+/);
   });
 
   it("body n'est PAS un conteneur de defilement : overflow-x:clip, jamais hidden (mesure d'ecran du 11.09, 17 h 20 : la barre defilait avec le contenu)", () => {
@@ -86,7 +89,9 @@ describe("11.09 — le menu lateral (nav.side-nav) reste accessible pendant le d
     // menu tenait toujours. Une garde doit s'accrocher a CE QU'ELLE GARDE :
     // ici la tenue au defilement, jamais la teinte du fond, que Wilfrid peut
     // changer quand il veut sans rien casser.
-    const r = regle(".side{background:linear-gradient(");
+    // 08.10.2026 · charte du menu : le fond est devenu un jeton (`var(--navy)`) ;
+    // la garde s accroche donc au debut de la regle, pas a la forme du fond.
+    const r = regle(".side{background:");
     expect(r, "la regle desktop de .side existe").toBeTruthy();
     expect(r).toContain("position:sticky");
     expect(r).toContain("top:0");

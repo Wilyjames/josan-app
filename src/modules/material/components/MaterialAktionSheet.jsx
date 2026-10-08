@@ -7,6 +7,7 @@
 //  Chaque mouvement est tracé (qui/quand). Objectif : que tout revienne au Lager.
 // ============================================================
 import { useMemo, useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
@@ -264,19 +265,19 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
             <div className="fp-form" style={{ marginTop: 10 }}>
               {vorgabe && <div className="okrow" style={{gridColumn:"1 / -1"}}>📅 <span>{tt("Aus Einsatzplan übernommen")}: <b>{vorgabe.baustelle}</b> · {vorgabe.menge} {artikel.einheit || tt("Stück")}</span></div>}
               <label className="lbl">{tt("Baustelle (aus der Einsatzplanung)")} *
-                <select className="inp" value={baustelleGueltig ? baustelle : ""} onChange={(e) => setBaustelle(e.target.value)}>
+                <JosanWahl className="inp" value={baustelleGueltig ? baustelle : ""} onChange={(e) => setBaustelle(e.target.value)}>
                   <option value="">{tt("Baustelle wählen")}</option>
                   {baustellen.map((b) => <option key={b} value={b}>{b}</option>)}
-                </select>
+                </JosanWahl>
               </label>
               <label className="lbl">{tt("Menge")} *
                 <input className="inp" type="number" step="0.01" min="0" inputMode="decimal" value={menge} readOnly={!!einheitNr}
                   placeholder={"max " + stand.imLager} onChange={(e) => setMenge(e.target.value)} /></label>
               <label className="lbl">{tt("Übergabeart")}
-                <select className="inp" value={uebergabeArt} onChange={(e)=>setUebergabeArt(e.target.value)}>
+                <JosanWahl className="inp" value={uebergabeArt} onChange={(e)=>setUebergabeArt(e.target.value)}>
                   <option value="direkt">{tt("Direkt an Mitarbeiter / Baustelle")}</option>
                   <option value="depot">{tt("Am Ausgabeort ablegen — spätere Bestätigung")}</option>
-                </select></label>
+                </JosanWahl></label>
               <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Wer nimmt es mit? (für die Rückverfolgung)")} *
                 {geplanteAuf ? (
                   <select className="inp" value={empfaenger} onChange={(e) => setEmpfaenger(e.target.value)}>
@@ -298,11 +299,11 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
                     placeholder={tt("z. B. kurzfristig eingesprungen, holt für das Team ab")} />
                 </label>)}
               <label className="lbl">{tt("Zustand bei Ausgabe")} *
-                <select className="inp" value={zustand} onChange={(e)=>setZustand(e.target.value)}>
+                <JosanWahl className="inp" value={zustand} onChange={(e)=>setZustand(e.target.value)}>
                   <option value="einsatzbereit">{tt("Einsatzbereit")}</option><option value="gebraucht">{tt("Gebraucht")}</option>
                   <option value="beschaedigt">{tt("Beschädigt")}</option><option value="unvollstaendig">{tt("Unvollständig")}</option>
                   <option value="defekt">{tt("Defekt")}</option>
-                </select></label>
+                </JosanWahl></label>
               {/* 04.09.2026, constructeur B — L'AUSGABE PRÉPARÉE POUR PLUS
                   TARD. Le Lager sort le matériel d'un chantier qui commence
                   lundi : la pièce existe dès aujourd'hui (elle réserve le
@@ -330,18 +331,18 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
           {modus === "rueckgabe" && (
             <div className="fp-form" style={{ marginTop: 10 }}>
               <label className="lbl">{tt("Von welcher Baustelle zurück?")} *
-                <select className="inp" value={baustelle} onChange={(e) => setBaustelle(e.target.value)}>
+                <JosanWahl className="inp" value={baustelle} onChange={(e) => setBaustelle(e.target.value)}>
                   {draussenListe.map(([b, m]) => <option key={b} value={b}>{b} ({m})</option>)}
-                </select></label>
+                </JosanWahl></label>
               <label className="lbl">{tt("Menge")} *
                 <input className="inp" type="number" step="0.01" min="0" inputMode="decimal" value={menge} readOnly={!!einheitNr}
                   placeholder={"max " + rueckgabeMoeglich} onChange={(e) => setMenge(e.target.value)} /></label>
               <label className="lbl">{tt("Zustand bei Rückgabe")} *
-                <select className="inp" value={zustand} onChange={(e)=>setZustand(e.target.value)}>
+                <JosanWahl className="inp" value={zustand} onChange={(e)=>setZustand(e.target.value)}>
                   <option value="einsatzbereit">{tt("Einsatzbereit")}</option><option value="gebraucht">{tt("Gebraucht")}</option>
                   <option value="beschaedigt">{tt("Beschädigt")}</option><option value="unvollstaendig">{tt("Unvollständig")}</option>
                   <option value="defekt">{tt("Defekt")}</option>
-                </select></label>
+                </JosanWahl></label>
               <label className="lbl">{tt("Dokumentation / Notiz")}
                 <input className="inp" value={notiz} onChange={(e)=>setNotiz(e.target.value)} placeholder={tt("Zustand, Zubehör, Besonderheiten")}/></label>
               {/* n°288 : `startModus` peut ouvrir CE formulaire sans passer par

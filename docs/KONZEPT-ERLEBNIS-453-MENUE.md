@@ -26,6 +26,8 @@ Une règle qui ne se mesure pas n'entre pas dans cette section. Chaque point don
 
 **2.4 Un nom tient sur une ligne, et la place lui est donnée.** La règle du 18.07 tient : une ligne, une ellipse, jamais de retour à la ligne. Mais l'ellipse est un dernier recours, pas un dessin. Mesure : au cran 100 %, aucun libellé d'entrée ni d'en-tête de groupe n'est abrégé dans aucune des six langues ; au delà, l'abrègement n'apparaît que lorsque la largeur d'écran l'impose.
 
+**2.4 bis Un nom abrégé reste lisible quelque part.** L'abrègement est permis, la perte ne l'est pas : tout libellé susceptible d'être ellipsé porte son texte entier dans son `title`. La maison avait deux doctrines opposées sur le même élément, découvertes le 08.10 : l'en-tête de groupe de la coque doit passer à la ligne (banc `p3.coque` ⑭, au motif qu'un texte coupé sans `title` est interdit par la charte), tandis que l'en-tête hérité s'ellipse par la règle du 18.07, et il n'avait aucun `title`. Les deux se concilient par cette règle, et non par le choix de l'une contre l'autre : on s'ellipse avec un `title`, ou on passe à la ligne sans. Mesure : aucun libellé du menu dont le contenu dépasse sa boîte n'est dépourvu de `title`.
+
 **2.5 Un signe n'est pas un nom.** Les pastilles, chevrons, compteurs et cases à cocher gardent leur taille et ne rétrécissent jamais. Mesure : pour chacun, la largeur rendue vaut sa largeur demandée, au pixel.
 
 **2.6 La hauteur du pouce.** Toute entrée, tout en-tête de groupe et tout bouton du pied mesure au moins 44 px de haut et de large, à tous les crans. Mesure : le balayage des cibles du menu ne rend aucune cible sous 44 px, en comptant les dépliants que la loi du pouce oublie d'ordinaire.

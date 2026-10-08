@@ -13,6 +13,7 @@
 //  potentiel. Les seuils du module se règlent ICI, jamais dans le code.
 // ============================================================
 import { useMemo, useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { euro, prozent } from "../../../lib/format.js";
 import { fgRegelnRepository } from "../repository.js";
@@ -189,15 +190,15 @@ export default function FgStatistik({ fahrgemeinschaften = [], vorschlaege = [],
                   <input className="inp" type="number" min="1" value={form.minMitfahrer}
                     onChange={(e) => setForm({ ...form, minMitfahrer: +e.target.value })} /></label>
                 <label>{tt("Dienstwagen zuerst")}
-                  <select className="inp" value={form.dienstZuerst ? "ja" : "nein"}
+                  <JosanWahl className="inp" value={form.dienstZuerst ? "ja" : "nein"}
                     onChange={(e) => setForm({ ...form, dienstZuerst: e.target.value === "ja" })}>
                     <option value="ja">{tt("ja")}</option><option value="nein">{tt("nein")}</option>
-                  </select></label>
+                  </JosanWahl></label>
                 <label>{tt("Privatautos erlaubt")}
-                  <select className="inp" value={form.privatAutosErlaubt ? "ja" : "nein"}
+                  <JosanWahl className="inp" value={form.privatAutosErlaubt ? "ja" : "nein"}
                     onChange={(e) => setForm({ ...form, privatAutosErlaubt: e.target.value === "ja" })}>
                     <option value="ja">{tt("ja")}</option><option value="nein">{tt("nein")}</option>
-                  </select></label>
+                  </JosanWahl></label>
                 <div className="fakt">
                   <button className="btn-ghost sm" onClick={() => setForm(null)}>{tt("Abbrechen")}</button>
                   <button className="btn-prim fp-einst-btn" onClick={speichern}>{tt("Speichern")}</button>

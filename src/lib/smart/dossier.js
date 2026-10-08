@@ -56,6 +56,10 @@ export const DOSSIER_GRUND = Object.freeze({
   quelle_fehlt: "Diese Quelle wurde dem Schirm nicht mitgegeben.",
   ohne_profil: "Ohne Profil wird die Aufgabenliste nicht gelesen: sie trägt Rechte.",
   nicht_gefunden: "Zu dieser Kennung steht keine Aufgabe in der Liste.",
+  // Wortlaut 454 : le fait a quitté la file, le dossier GARDÉ montre le
+  // dernier état lu. On le dit, au lieu de laisser croire que c'est l'état
+  // d'aujourd'hui.
+  fakt_weg: "Der Fakt steht nicht mehr in der Liste. Gezeigt wird der zuletzt gelesene Stand.",
 });
 
 const teil = (gelesen, inhalt, grund = null) => ({ gelesen, grund: gelesen ? null : grund, ...inhalt });
@@ -287,29 +291,35 @@ function verlaufVon(verlauf, id) {
  */
 export function dossierFuer(entscheidungId, {
   welt = null, profil = null, ketten = null, verlauf = null,
-  aufschuebe = null, jetzt = null,
+  aufschuebe = null, jetzt = null, akte = null,
 } = {}) {
   const id = txt(entscheidungId);
-  if (!fileGelesen(welt)) return { gelesen: false, grund: "quelle_fehlt", id };
-  if (!txt(profil)) return { gelesen: false, grund: "ohne_profil", id };
+  // Wortlaut 454 : un dossier GARDÉ (`akte`, le registre des dossiers) se
+  // montre même quand la file n'a pas été lue ou que le fait l'a quittée :
+  // c'est son dernier état lu, et la page le dit section par section.
+  const gehalten = akte && akte.fakt && txt(akte.fakt.id) ? akte.fakt : null;
+  if (!fileGelesen(welt) && !gehalten) return { gelesen: false, grund: "quelle_fehlt", id };
+  if (!txt(profil) && !gehalten) return { gelesen: false, grund: "ohne_profil", id };
 
-  const alle = entscheidungenFuer(profil, welt);
-  const e = alle.find((x) => x && txt(x.id) === id) || null;
+  const alle = fileGelesen(welt) && txt(profil) ? entscheidungenFuer(profil, welt) : [];
+  const live = alle.find((x) => x && txt(x.id) === id) || null;
+  const e = live || gehalten;
 
-  // LA TÂCHE N'EST PLUS DANS LA FILE. Ce n'est PAS une erreur : c'est ainsi
-  // qu'un dossier se ferme (« le dossier se ferme sur un fait »). On le dit,
-  // et l'hôte décide s'il montre un dossier clos ou s'il renvoie ailleurs.
+  // LA TÂCHE N'EST PLUS DANS LA FILE et aucun dossier n a été gardé. Ce n'est
+  // PAS une erreur : on le dit, et l'hôte renvoie à la liste des dossiers.
   if (!e) return { gelesen: false, grund: "nicht_gefunden", id, geschlossen: true };
 
   const kette = ketteVon(ketten);
   return {
     gelesen: true, grund: null, id,
+    // `ausAkte` : la page montre le dernier état GARDÉ, pas la file du jour.
+    ausAkte: !live,
     kopf: kopfVon(e),
     ursprung: ursprungVon(e),
-    folgen: folgenVon(e, alle),
+    folgen: alle.length || live ? folgenVon(e, alle) : teil(false, { gruppen: [], anzahl: 0 }, "fakt_weg"),
     kette,
     beteiligte: beteiligteVon(e, kette),
-    abschluss: abschlussVon(e, true),
+    abschluss: abschlussVon(e, !!live),
     verlauf: verlaufVon(verlauf, id),
     aufschub: Array.isArray(aufschuebe)
       ? teil(true, { ...aufschubFuer(e, aufschuebe, txt(jetzt) || null) })

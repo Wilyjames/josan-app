@@ -32,6 +32,7 @@
 //  la liste et la recette sont dans le rapport (registre F7).
 // ============================================================
 import { useMemo, useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import GeduldigesFeld from "../../../components/GeduldigesFeld.jsx";
 import {
@@ -353,14 +354,14 @@ export default function MaterialLageVerbrauch({
         <div className="mlv-neu" data-anker="mlv-neu">
           <label className="field" data-anker="mlv-neu-artikel">
             <span className="lbl">{tt("Artikel")}</span>
-            <select className="inp" value={neu.schluessel}
+            <JosanWahl className="inp" value={neu.schluessel}
               aria-label={tt("Artikel des Verbrauchs")}
               onChange={(e) => setNeu((n) => ({ ...n, schluessel: e.target.value }))}>
               <option value="">{tt("Artikel wählen …")}</option>
               {bilanz.zeilen.map((z) => (
                 <option key={z.schluessel} value={z.schluessel}>{z.name}</option>
               ))}
-            </select>
+            </JosanWahl>
           </label>
           <label className="field" data-anker="mlv-neu-menge">
             <span className="lbl">

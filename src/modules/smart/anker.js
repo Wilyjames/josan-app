@@ -32,6 +32,26 @@ export const SMART_ANKER = Object.freeze({
   LAGE_DIMENSION_STUMM: "lage.dimension.stumm",
   LAGE_DIMENSION_OEFFNEN: "lage.dimension.oeffnen",
   LAGE_AUFTRAEGE: "lage.auftraege",
+  // Wortlaut 455, lot C (08.10.2026) — « Was hat Josan verhindert ? » dans la
+  // Lage, et le tiroir de Josan sur l'écran courant (concept V2 §2.1, §9).
+  LAGE_BILANZ: "lage.bilanz",
+  LAGE_BILANZ_TOR: "lage.bilanz-tor",
+  BILANZ_TOR: "bilanz.tor",
+  BILANZ_WOCHEN: "bilanz.wochen",
+  BILANZ_WOCHE: "bilanz.woche",
+  BILANZ_WOCHEN_LEER: "bilanz.wochen-leer",
+  BILANZ_WOCHEN_UNGELESEN: "bilanz.wochen-ungelesen",
+  TIROIR_TOR: "josan-tiroir.tor",
+  TIROIR: "josan-tiroir",
+  TIROIR_ZU: "josan-tiroir-zu",
+  TIROIR_KONTEXT: "josan-tiroir-kontext",
+  TIROIR_SAETZE: "josan-tiroir-saetze",
+  TIROIR_UNGELESEN: "josan-tiroir-ungelesen",
+  TIROIR_STILL: "josan-tiroir-still",
+  TIROIR_WEITERE: "josan-tiroir-weitere",
+  TIROIR_LAGE: "josan-tiroir-lage",
+  TIROIR_FRAGE: "josan-tiroir-frage",
+  TIROIR_GANZ: "josan-tiroir-ganz",
   // ============================================================
   //  LOT E (§2.4) — LE VOLET « VERBUNDEN ».
   //
@@ -80,6 +100,30 @@ export const SMART_ANKER = Object.freeze({
   DOSSIER_ABGELEHNT: "dossier.abgelehnt",
   DOSSIER_NICHT_LESBAR: "dossier.nicht-lesbar",
   DOSSIER_GEHZU: "dossier.gehzu",
+  // WORTLAUT 454 — le dossier qui DURE : son état, ses décisions, ses gestes
+  // (chacun avec son oui), et la liste des dossiers avec son adresse.
+  DOSSIER_ZUSTAND: "dossier.zustand",
+  DOSSIER_LOESUNG: "dossier.loesung",
+  DOSSIER_ERLEDIGT_VERMERK: "dossier.erledigt-vermerk",
+  DOSSIER_AUS_AKTE: "dossier.aus-akte",
+  DOSSIER_ENTSCHEIDUNGEN: "dossier.entscheidungen",
+  DOSSIER_ENTSCHEIDUNG: "dossier.entscheidung",
+  DOSSIER_GESTEN: "dossier.gesten",
+  DOSSIER_GESTE: "dossier.geste",
+  DOSSIER_BESTAETIGUNG: "dossier.bestaetigung",
+  DOSSIER_JA: "dossier.ja",
+  DOSSIER_ABBRECHEN: "dossier.abbrechen",
+  DOSSIER_QUITTUNG: "dossier.quittung",
+  DOSSIER_ZUR_LISTE: "dossier.zur-liste",
+  DOSSIERS_TOR: "dossiers.tor",
+  DOSSIERS_SCHLIESSEN: "dossiers.schliessen",
+  DOSSIERS: "dossiers.schirm",
+  DOSSIERS_REITER: "dossiers.reiter",
+  DOSSIERS_ZEILE: "dossiers.zeile",
+  DOSSIERS_LEER: "dossiers.leer",
+  DOSSIERS_NICHT_GELESEN: "dossiers.nicht-gelesen",
+  LAGE_DOSSIERS: "lage.dossiers",
+  LAGE_DOSSIERS_OEFFNEN: "lage.dossiers.oeffnen",
 });
 
 export const SMART_ANKER_LISTE = Object.freeze(Object.values(SMART_ANKER));

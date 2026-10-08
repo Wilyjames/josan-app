@@ -124,6 +124,10 @@ export const STATE_KEYS = [
   // sauvegarde (une restauration qui le perdrait ferait recommencer une
   // préparation de plusieurs jours) ET il part à la sortie d'usine.
   "state:auditmappen",
+  // 08.10.2026 · clause 454 — LES DOSSIERS DE JOSAN (`modules/smart/dossierRepository.js`).
+  // Chaque dossier porte une décision humaine, son auteur et son heure : c est
+  // du SAISI, il se sauvegarde et la démo le photographie.
+  "state:dossiers",
   // 01.10.2026 · S3 — LES DOSSIERS DES HANDLUNGSKETTEN (`lib/ketten/`).
   // Chaque dossier porte les OUI des humains, avec leur auteur, leur heure et
   // leur rang, et le résultat conservé de chaque étape. C'est du SAISI : il se
@@ -519,6 +523,8 @@ const RESET_DEFAULTS = {
   // 08.10.2026 · clause 396 — la forme vide des Audit-Mappen : la liste
   // existe, et elle est VIDE. « Aucune Mappe n a été ouverte » est un fait.
   "state:auditmappen": [],
+  // 08.10.2026 · clause 454 — la forme vide des dossiers : une liste vide.
+  "state:dossiers": [],
   // 01.10.2026 · S3 — la forme vide des dossiers de chaîne : la liste existe,
   // et elle est VIDE. « Aucune chaîne n'a été ouverte » est un fait ; `null`
   // serait un inconnu, et la porte le lit déjà comme tel (`sGet(KETTEN_KEY, null)`).

@@ -345,7 +345,12 @@ describe("④ l'écran est dessiné : téléphone, bureau, deux thèmes", () => 
       .toContain("flex-direction:row");
     expect(regelLetzte(".ef-akt>.ef-btn"), "un bouton secondaire reprend toute la largeur")
       .toContain("flex:1 1 auto");
-    expect(regelLetzte(".ef-akt>.ef-btn-stark"), "le geste principal ne prend plus sa ligne")
+    // 08.10.2026 · Wortlaut 444 : une regle plus tardive ne dit que la GRAISSE
+    // du geste principal. Ce qui compte ici est la derniere regle qui parle de
+    // `flex` : c est elle que le navigateur applique a la largeur.
+    const starke = [...CSS.matchAll(/\.ef-akt>\.ef-btn-stark\{([^}]*)\}/g)].map((m) => m[1]).filter((d) => /(^|;)flex:/.test(d));
+    expect(starke.length, "le geste principal ne prend plus sa ligne").toBeGreaterThan(0);
+    expect(starke[starke.length - 1], "le geste principal ne prend plus sa ligne")
       .toContain("flex:1 1 100%");
   });
 
