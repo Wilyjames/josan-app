@@ -8618,3 +8618,20 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    ligne ; la zone à signer se montre sur la feuille ; le pavé de signature
    s'ouvre depuis cette vue ; au bureau la même lecture en grand ; mesuré
    au téléphone en portrait et en paysage.]
+
+« c est bien comme ca laisse » (08.10.2026, Wilfrid, CEO, sur les deux clichés avant et après de la respiration du menu de gauche)
+
+[→ (476) LA RESPIRATION DU MENU EST ACCEPTÉE TELLE QUELLE, ET LA CHARTE DU
+   MENU EST CLOSE. Reçu le 08.10.2026. Le choix soumis et retenu : du RYTHME
+   plutôt que de l'écartement. Les entrées d'un même groupe restent serrées
+   et sur l'échelle de la maison (4 px au lieu de 3), l'espace entre les
+   groupes s'ouvre à 12 px, et le menu ne s'allonge pas. Le calcul qui a
+   écarté la réponse évidente se garde avec la décision : élargir l'écart
+   partout aurait ajouté plus de cinq cents pixels à dérouler sur cent dix
+   entrées, et on ne soigne pas un menu touffu en l'allongeant.
+   Ce que la charte du menu (clause 453, section docs/KONZEPT-ERLEBNIS-453-MENUE.md)
+   laisse derrière elle, tout mesuré avant et après : la largeur qui suit la
+   police aux neuf crans (441), douze couches de règles fondues sur
+   vingt-sept et quinze justifiées par la cascade, la respiration, le voile
+   de fin de liste, plus aucune cible qui se déplace sous le doigt, et
+   l'entrée active distinguée par quatre signes avec un contraste de 17,98.]
