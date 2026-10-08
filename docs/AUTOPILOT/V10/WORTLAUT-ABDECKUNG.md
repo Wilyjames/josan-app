@@ -2,21 +2,24 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-10-08 04:03.
+Compile le 2026-10-08 05:05.
 
 ## Le compte
 
-458 entrees marquees dans le Wortlaut, dont 5 aux numeros
+470 entrees marquees dans le Wortlaut, dont 5 aux numeros
 ambigus d'avant la numerotation continue (section dediee). Sur les
-autres, 450 portent au moins une preuve (citation au code
-livre, Revier a la table, dossier) ; 3 n'en portent AUCUNE : la
+autres, 459 portent au moins une preuve (citation au code
+livre, Revier a la table, dossier) ; 6 n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
 ## Les regles sans preuve
 
-447 : LE MENU MOBILE EST TROP SERRÉ ET L'APP MITARBEITER SUR MOBILE TROP
 460 : LA GESTION DES AUTORISATIONS DE L'APPAREIL EST REPRISE : APPAREIL
 461 : LES CLAUSES 458, 459 ET 460 SONT PROGRAMMÉES PAR DES AGENTS. Reçu le
+479 : LE TEST D'ENTREPRISE DE QUATORZE JOURS EST REPRIS POUR L'APP
+480 : AUCUNE NOUVELLE DONNÉE N'ENTRE ; LE TEST UTILISE LES SEMIS QUI
+481 : LE TEST SE PRÉPARE ET SE JOUE PAR DES AGENTS SONNET 5 ET OPUS 5,
+482 : LES DÉCISIONS DU TEST SE PRENNENT SELON MA PROPOSITION. Reçu le
 
 ## Les numeros ambigus par construction (lecon G4)
 
@@ -459,11 +462,11 @@ Modules de src/modules sans UNE citation du Wortlaut :
 | 440 | L'IMPORT DE L'EINSATZPLANUNG DANS L'APP S'ADAPTE AU CLASSEUR | FENSTER-Import (w440-import: der Import der Einsatzplanung passt sich der Mappe an) | 2 | — |
 | 441 | AU CRAN 140 % LE MENU DE GAUCHE PERD SA TENUE, ET LA LARGEUR DU MENU | — | 2 | — |
 | 442 | PARTOUT DANS L'APP, Y COMPRIS « JOSAN DENKT MIT », UN SYSTÈME DE | FENSTER-Scroll (scroll442: Standardgroesse und Scrollen ueberall, Josan denkt mit eingeschlossen) | 4 | — |
-| 443 | TOUT EST PREMIUM, ULTRA BEAU ET RAFFINÉ. Reçu le 07.10.2026, dans la | FENSTER-Scroll (scroll442: alles premium, ultra schoen, raffiniert) | 3 | — |
+| 443 | TOUT EST PREMIUM, ULTRA BEAU ET RAFFINÉ. Reçu le 07.10.2026, dans la | FENSTER-Scroll (scroll442: alles premium, ultra schoen, raffiniert) | 4 | — |
 | 444 | LE COMPTE MITARBEITER ET LA DISPO SONT REDESSINÉS, EN VERSION MOBILE | FENSTER-Dispo (dispo444 und w444-mitarbeiter: Mitarbeiterkonto und Dispo neu gezeichnet) | 4 | — |
 | 445 | L'APPLICATION EST CONSACRÉE AU SEIGNEUR JÉSUS-CHRIST, LE DIEU DE | FENSTER-Koordination (die Widmung, im Kern als Quellkommentar) | 1 | — |
 | 446 | LA CONSÉCRATION (445) VIT DANS LES QUATRE FORMES, MAIS RIEN N'EST | — | 1 | — |
-| 447 | LE MENU MOBILE EST TROP SERRÉ ET L'APP MITARBEITER SUR MOBILE TROP | — | 0 | — |
+| 447 | LE MENU MOBILE EST TROP SERRÉ ET L'APP MITARBEITER SUR MOBILE TROP | — | 1 | — |
 | 448 | ON SIGNE DIRECTEMENT DANS L'APP SUR LE LEISTUNGSNACHWEIS, ET CELA DOIT | — | 5 | — |
 | 449 | LA VERSION DU LEISTUNGSNACHWEIS EST UNIQUEMENT CELLE DU TEMPLATE | — | 4 | — |
 | 450 | LE « BEIBLATT ZUR VORBEREITUNG » FABRIQUÉ PAR LE SYSTÈME N'A PAS SA | — | 7 | — |
@@ -471,7 +474,7 @@ Modules de src/modules sans UNE citation du Wortlaut :
 | 452 | LES TROIS DOCUMENTS (LEISTUNGSNACHWEIS, CHECKLISTE, BAUSTELLENKONTROLLE) | — | 10 | — |
 | 453 | LA CHARTE DE L'EXPÉRIENCE : LES AGENTS RECONÇOIVENT L'APP DANS CE | — | 1 | — |
 | 454 | LE SYSTÈME DES DOSSIERS EST PROGRAMMÉ EN ENTIER. Reçu le 08.10.2026, | — | 8 | — |
-| 455 | TOUT CE QUI MANQUE EST PROGRAMMÉ : LA SEITENABDECKUNG ET LE GATE SWEEP | — | 48 | — |
+| 455 | TOUT CE QUI MANQUE EST PROGRAMMÉ : LA SEITENABDECKUNG ET LE GATE SWEEP | — | 47 | — |
 | 456 | AUCUN BLOCAGE SUR UNE DÉCISION À PRENDRE : LA COORDINATION TRANCHE | — | 15 | — |
 | 457 | RIEN DANS L'APP N'EST LONG À CAUSE DES DONNÉES : UN SYSTÈME DE TAILLE | — | 2 | — |
 | 458 | LA FONCTION VOCALE DU JOSAN-ASSISTENT NE FONCTIONNE PAS ET DOIT ÊTRE | — | 2 | — |
@@ -490,3 +493,15 @@ Modules de src/modules sans UNE citation du Wortlaut :
 | 471 | LES ROUGES DE LA CHAÎNE 6 SE CORRIGENT ET LA CHAÎNE DÉPLOIE. Reçu le | FENSTER-Koordination (die Roten der Kette 6 werden korrigiert, die Kette deployt) | 0 | — |
 | 472 | LE LOT H (SEITENABDECKUNG) NE FREINE AUCUN DÉPLOIEMENT : ON NE | FENSTER-Koordination (Los H der Seitenabdeckung bremst kein Deployment, es geht in der letzten Kette mit) | 0 | — |
 | 473 | LA SEITENABDECKUNG VA À 100 % : IMPÉRATIF ET OBLIGATOIRE ; LES ÉCRANS | FENSTER-Koordination (Los H2: die Seitenabdeckung geht auf 100 %, fehlende Bildschirme entstehen) | 0 | — |
+| 474 | L'APPLICATION EST RESPONSIVE AU TÉLÉPHONE EN MODE VERTICAL. Reçu le | FENSTER-Koordination (das Telefon im Hochformat: die App ist responsive) | 0 | — |
+| 475 | AU MOMENT DE LA SIGNATURE, LA SAKRA COMME LE BAUÜBERWACHER VOIENT LE | FENSTER-Koordination (bei der Unterschrift sehen SAKRA und Bauüberwacher das Dokument; kein Fenster Dokument) | 0 | — |
+| 476 | LA RESPIRATION DU MENU EST ACCEPTÉE TELLE QUELLE, ET LA CHARTE DU | FENSTER-Koordination (die Atmung des Menues ist angenommen, die Charta des Menues geschlossen; kein Fenster Menue) | 0 | — |
+| 477 | LE SYSTÈME DE NOTIFICATION ET LES MIGRATIONS SONT EXAMINÉS ; SI TOUT | FENSTER-Koordination (Benachrichtigungssystem und Migrationen pruefen, verbessern wenn noetig) | 0 | — |
+| 478 | LA SEITENABDECKUNG N'EST PAS DANS LA CHAÎNE 7 : ELLE PART À PART, PAR | FENSTER-Koordination (die Seitenabdeckung ist nicht in Kette 7, sie geht in eigener Kette) | 0 | — |
+| 479 | LE TEST D'ENTREPRISE DE QUATORZE JOURS EST REPRIS POUR L'APP | — | 0 | — |
+| 480 | AUCUNE NOUVELLE DONNÉE N'ENTRE ; LE TEST UTILISE LES SEMIS QUI | — | 0 | — |
+| 481 | LE TEST SE PRÉPARE ET SE JOUE PAR DES AGENTS SONNET 5 ET OPUS 5, | — | 0 | — |
+| 482 | LES DÉCISIONS DU TEST SE PRENNENT SELON MA PROPOSITION. Reçu le | — | 0 | — |
+| 483 | CHAQUE CHAÎNE DÉPLOIE AUSSI EN PRODUCTION, ET LA COORDINATION | FENSTER-Koordination (jede Kette deployt auch in Produktion, die Koordination geht weiter) | 0 | — |
+| 484 | LA CHAÎNE 8 MET À JOUR LES DONNÉES DE DÉMO POUR TOUTES LES FONCTIONS | FENSTER-Koordination (Kette 8: die Demodaten fuer alle Funktionen, die Demo erklaert die ganze App) | 0 | — |
+| 485 | L'ORDRE DES CHAÎNES : LA CHAÎNE 7 (EN COURS) PORTE LE SOCLE DE LA | FENSTER-Koordination (Kette 8 die Demodaten, Kette 9 die Seitenabdeckung) | 0 | — |
