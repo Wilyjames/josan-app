@@ -259,7 +259,9 @@ const uhrQuelle = (offsetMs) => `(() => {
   // repartaient sans jeton et rendaient 401, puis l ecran de connexion.
   // Trois Mitarbeiter sur trois. Poser l heure, c est faire venir la personne
   // a cette heure-la : on le signale comme le ferait son doigt, par un
-  // pointerdown sur window (le garde ecoute window). Un clic pose par le DOM
+  // pointerdown sur window (le garde ecoute window). Un evenement emis sur
+  // window ne descend pas au document : la Sentinelle (fenetre de chargement)
+  // et la cloche, qui ecoutent le document, ne le voient pas. Un clic pose par le DOM
   // (.click()) n emet aucun pointerdown : sans cette ligne, aucun geste de
   // recette ne compte comme une presence.
   window.__josanUhr = {
