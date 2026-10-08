@@ -8997,3 +8997,11 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
 « Prend le travail des videos..refait toi meme les captures ultra premium ..le maxi de capture possible par video et par theme..donne moi un resultat hyper mega premium » (08.10.2026, Wilfrid, CEO, à 10 h 50, dans la fenêtre de coordination)
 
 [→ (503) LE FILM DU MITARBEITER REVIENT À LA COORDINATION, QUI LE FAIT FAIRE PAR FABLE 5.1 : LES CAPTURES SONT REFAITES, ULTRA PREMIUM, AU MAXIMUM DE CAPTURES PAR VIDÉO ET PAR THÈME ; LE RÉSULTAT DOIT ÊTRE HYPER PREMIUM. Reçu le 08.10.2026, prime sur 496 pour la tenue du lot ; 491, 499 (hors app, livré ici, WhatsApp), 492, 493 et 498 (écran 495 validé) restent. Exécution : la fenêtre du film s arrête et passe son état (worktree, scènes des quinze thèmes, voix DE et TR, musique, moteur d image, commandes) ; un agent Fable 5.1 reprend, capture l app sur le socle (495 compris) au facteur 3 dans un vrai cadre de téléphone, un maximum de vues par thème (chaque écran, chaque état, chaque geste, clair et sombre quand le thème s y prête), monte une vidéo par thème jusqu à 2 min 30, DE puis TR, et livre chaque vidéo dans la fenêtre de coordination au fur et à mesure.]
+
+« Fait la capture ou ajoute sur les capture disponible ce qu il te faut pourquebla video soit la plus explicative possible » (08.10.2026, Wilfrid, CEO, à 10 h 55, dans la fenêtre de coordination)
+
+« Fait urgemment les 2 videos en allemand et  turques pour le premier theme » (08.10.2026, Wilfrid, CEO, à 10 h 56, même sujet)
+
+« Ensuite tu fera le deuxieme theme ensuite tu fera tt le reste en 1 fois » (08.10.2026, Wilfrid, CEO, à 10 h 56, même sujet)
+
+[→ (504) LE FILM : LES CAPTURES EXISTANTES SERVENT, ON Y AJOUTE CE QU IL FAUT POUR QUE LA VIDÉO SOIT LA PLUS EXPLICATIVE POSSIBLE ; EN URGENCE LES DEUX VIDÉOS (ALLEMAND, TURC) DU PREMIER THÈME ; PUIS LE DEUXIÈME THÈME ; PUIS TOUT LE RESTE EN UNE FOIS. Reçu le 08.10.2026, précise 503. L agent Fable 5.1 du film rend le thème 1 « Start » en DE et TR sans attendre de planche ni de oui, puis le thème 2 « Heute », puis les treize autres ; chaque vidéo est remise à Wilfrid dans la fenêtre de coordination dès qu elle existe.]
