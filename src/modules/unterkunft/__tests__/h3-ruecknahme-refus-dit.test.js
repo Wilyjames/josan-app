@@ -26,9 +26,17 @@ describe("ue-r2 · la reprise sans motif refuse en le disant", () => {
   });
 
   it("le clic passe par la porte, et l'erreur de la porte s'affiche dans fall.fehler", () => {
-    const f = SRC.slice(SRC.indexOf("async function zuruecknehmen"), SRC.indexOf("async function zuruecknehmen") + 600);
+    const f = SRC.slice(SRC.indexOf("async function zuruecknehmen"), SRC.indexOf("async function zuruecknehmen") + 1400);
     expect(f).toContain("entscheidungZuruecknehmen");
     expect(f).toMatch(/catch \(e\) \{ sage\(k,/);
+  });
+
+  it("le motif d'une reprise s'efface avec elle : la décision suivante du même cas en exige un nouveau", () => {
+    const f = SRC.slice(SRC.indexOf("async function zuruecknehmen"), SRC.indexOf("async function zuruecknehmen") + 1400);
+    const iTor = f.indexOf("entscheidungZuruecknehmen");
+    const iWeg = f.indexOf("delete n[k]");
+    expect(iWeg, "gruende[k] doit s'effacer après une reprise réussie").toBeGreaterThan(iTor);
+    expect(iWeg).toBeLessThan(f.indexOf("catch (e)"));
   });
 
   it("la porte refuse sans motif, avec la phrase nommée", async () => {

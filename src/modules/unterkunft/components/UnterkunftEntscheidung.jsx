@@ -446,6 +446,10 @@ export default function UnterkunftEntscheidung({
       await unterkunftEntscheidungRepository.entscheidungZuruecknehmen({
         id: eintrag.id, grund: gruende[k] || "", akteur,
       });
+      // Lot H3 (ue-r2, rejoué à 11 h 21) : le motif d'une reprise servait encore à la décision
+      // SUIVANTE du même cas, qui se reprenait alors sans qu'on écrive un mot. Un motif vaut pour
+      // une reprise : il s'efface avec elle.
+      setGruende((g) => { const n = { ...g }; delete n[k]; return n; });
       await qE.refetch();
       if (toast) toast(tt("Entscheidung zurückgenommen."));
     } catch (e) { sage(k, tt(e && e.message ? e.message : "Unbekannter Fehler")); }
