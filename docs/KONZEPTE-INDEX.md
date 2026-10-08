@@ -61,6 +61,7 @@ for f in docs/KONZEPT*.md; do d=$(git log --diff-filter=A --format=%ad --date=sh
 ### Jeudi 08.10
 
 25. [Vollunternehmenstest, troisième lauf](KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-3-2026-10-08.md). La vie de l'entreprise sur 14 jours rejouée sur l'app d'aujourd'hui : le monde VT2609 déjà semé sur le staging, rien de nouveau semé hors des mises à jour (480), fenêtre du 26.11 au 09.12.2026, les 644 fonctions couvertes avant de jouer, quatorze chaînes transversales, « même nombre partout », Gate Sweep et Seitenabdeckung à 100 % ; clauses 479 à 482 ; décisions prises au §11 ; préparé par des agents.
+26. [Un Postfach par profil, les extensions du Datencenter](KONZEPT-POSTFACH-PRO-PROFIL-2026-10-09.md). Une seule coque de boîte, déclinée par domaine (Kraftstoff, Material, Lohn, Unterkunft, Fuhrpark, Verwaltung, Dispo, QM, et « Mein Postfach » du Mitarbeiter) : ce que ce profil doit traiter, ce qu'il a reçu, ses alarmes et ses périodes figées, lus dans le Datencenter et les files du domaine, chaque entrée avec son geste vers l'écran qui traite ; trois lectures (zu erledigen, nach Zeitraum, Abdeckung) ; une source muette se dit ; clauses 523 ③, 524, 525 ; sept questions en QCM au §8.
 
 ## Les quatre versions de l'assistant, et pourquoi elles coexistent
 
