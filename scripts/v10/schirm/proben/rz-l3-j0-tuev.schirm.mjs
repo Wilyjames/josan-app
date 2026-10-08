@@ -30,7 +30,7 @@
 //    node scripts/v10/schirm/schirm.mjs --url https://josan-app-staging.josan-cockpit.workers.dev \
 //      --profil C:\Users\wilfr\JosanV10\profil-vt2609-fuhrpark --filtre rz-l3-j0-tuev
 // ============================================================
-import { gesteErgebnis, klick, feld, wartenAufText, warten, texte } from "./_vt2609-kampagne.mjs";
+import { gesteErgebnis, klick, feld, feldGrund, wartenAufText, warten, texte } from "./_vt2609-kampagne.mjs";
 import { naviZu } from "./_a9-navi.mjs";
 import { anfang } from "./_vt2609-gemeinsam.mjs";
 
@@ -145,14 +145,16 @@ export const probe = {
         const avant = await carteLire(page, c.kennzeichen);
         if (!avant.da) { gesteErgebnis(o, g, "BLOCKED", avant, `carte « ${c.kennzeichen} » introuvable dans la Fahrzeugliste`); continue; }
         if (avant.tuevLu && isoDatum(avant.tuevLu) === c.cible) {
-          gesteErgebnis(o, g, "PASS", avant, null, "schonZu");
+          // « schonZu » dans `lu` : le sixième argument est la liste des
+          // ANCRES jouées (audit du lot 9, 09.10).
+          gesteErgebnis(o, g, "PASS", { ...avant, schonZu: true }, null);
           continue;
         }
         if (!avant.tuevLu || isoDatum(avant.tuevLu) !== c.attendueAvant) { gesteErgebnis(o, g, "BLOCKED", avant, `date lue ${avant.tuevLu || "rien"}, attendue ${c.attendueAvant} avant correction : la fiche n'est pas celle qu'on croit, rien n'est écrit`); continue; }
         const ouvre = await carteOuvrir(page, c.kennzeichen);
         if (!ouvre.ok) { gesteErgebnis(o, g, "FAIL", avant, ouvre.grund); continue; }
         const pose = await feld(page, "TÜV bis", c.cible);
-        if (!pose) { gesteErgebnis(o, g, "FAIL", avant, "champ « TÜV bis » introuvable dans le formulaire"); continue; }
+        if (!pose) { gesteErgebnis(o, g, "FAIL", avant, `champ « TÜV bis » non posé : ${feldGrund() || "introuvable dans le formulaire"}`); continue; }
         // Le bouton du formulaire du véhicule s'appelle « Fahrzeug speichern »
         // (FuhrparkBereich.jsx) ; « Speichern » seul n'existe pas ici.
         const sauve = await klick(page, "Fahrzeug speichern");

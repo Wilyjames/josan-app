@@ -347,15 +347,15 @@ export function atelier(kinder, { punktRendert = null } = {}) {
       try { return await fn(...args); }
       finally { Object.assign(globalThis, alt); }
     },
-    keyboard: { press: async (k) => { escapes.push(k); if (k === "Escape") fermerToutes(dok); } },
+    // 09.10.2026 (audit lot 9) : Échap NE REFERME RIEN ici, comme dans l'app.
+    // JosanWahl n'écoute la touche que sur son bouton et sa feuille, et une
+    // sonde qui ouvre par `element.click()` ne leur donne jamais le focus : la
+    // touche part vers `body`. La doublure d'avant refermait toutes les
+    // feuilles sur Échap, et rendait vert un module qui laissait la feuille
+    // ouverte dans le vrai navigateur.
+    keyboard: { press: async (k) => { escapes.push(k); } },
   };
   return { page, document: dok, body, escapes };
-}
-
-function fermerToutes(dok) {
-  for (const k of dok.body.nachkommen()) {
-    if (k.classList && k.classList.contains("jw-knopf") && k.getAttribute("aria-expanded") === "true") schliessenBlatt(k);
-  }
 }
 
 export { Elt };

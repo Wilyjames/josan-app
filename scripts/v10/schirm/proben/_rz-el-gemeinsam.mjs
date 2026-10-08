@@ -118,15 +118,14 @@ export function wochenTage(tag) {
  *  terminée, et la liste « BEENDETE SCHICHTEN » restait vide : un rouge
  *  d'instrument. Le calcul se fait en UTC pur, sans dépendre du fuseau de
  *  la machine qui joue la recette. */
+//
+// AUDIT DU 09.10.2026 (lot 9) : la règle vivait DEUX fois, ici et dans
+// `_berlin-zeit.mjs`, écrites à la main chacune ([[un-plafond-vit-a-deux-endroits]]).
+// Elle n'est plus écrite qu'une fois : cette signature (année, mois, jour,
+// heure, minute) est gardée pour ses appelants, et délègue au module pur.
 export function berlinVersatz(y, m, d, h = 12, mi = 0) {
-  const letzterSonntag = (jahr, monat0) => {
-    const ende = new Date(Date.UTC(jahr, monat0 + 1, 0));
-    return ende.getUTCDate() - ende.getUTCDay();
-  };
-  const t = Date.UTC(y, m - 1, d, h - 1, mi);   // l'heure locale lue comme si c'était l'hiver
-  const start = Date.UTC(y, 2, letzterSonntag(y, 2), 1, 0);
-  const ende = Date.UTC(y, 9, letzterSonntag(y, 9), 1, 0);
-  return t >= start && t < ende ? "+02:00" : "+01:00";
+  const z = (x) => String(x).padStart(2, "0");
+  return berlinVersatzTag(`${String(y).padStart(4, "0")}-${z(m)}-${z(d)}`, `${z(h)}:${z(mi)}`);
 }
 
 /** L'instant de FIN d'une Schicht, en ISO Berlin : « bis » le jour même, ou
@@ -150,6 +149,7 @@ export function endeIso(tag, von, bis, plusMinuten = 0) {
 }
 
 import { waehlen, wahlFinden, wahlOptionenLesen, wocheLesen, wocheSetzen } from "./_hauswahl.mjs";
+import { berlinVersatz as berlinVersatzTag } from "./_berlin-zeit.mjs";
 
 // ------------------------------------------------------------
 //  LES TOASTS. Un refus de la porte du plan (`zellenRefusText`) ne laisse

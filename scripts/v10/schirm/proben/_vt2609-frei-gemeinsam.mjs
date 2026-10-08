@@ -15,6 +15,7 @@
 // ============================================================
 import { warten } from "./_vt2609-kampagne.mjs";
 import { MA_TAB_IDS, maTabZiel } from "./_vt2609-antraege-gemeinsam.mjs";
+import { waehlen, wahlFinden, wahlOptionenLesen, lireWahl } from "./_hauswahl.mjs";
 export {
   sessionMitarbeiter, maTabZu, MA_TAB_ANTRAEGE, MA_TAB_IDS, maTabZiel, klickIcone,
   modalDatum, modalSenden, datumIso, ligneAntragMitarbeiter, bestaetigenBoite,
@@ -40,21 +41,60 @@ const N = (s) => String(s || "").replace(/\s+/g, " ").trim();
 
 // ---------- la modale AntragModal (urlaub/krank/gespraech/sonstige/vorschuss) ----------
 
-/** Pose `wert` (la VALEUR de l'<option>, jamais son mot traduit) dans le
- *  n-ième <select> de la modale ouverte — App.jsx l.14804 : le <select>
- *  "Art" de la modale Urlaub (Urlaub/Unbezahlt frei/Fortbildung/Sonstiges). */
-export async function modalSelect(page, nth, wert) {
-  return page.evaluate(({ nth, wert }) => {
-    const els = [...document.querySelectorAll(".modal select, .modal-bg select")];
-    const el = els[nth];
-    if (!el) return false;
-    const opt = [...el.options].find((o) => o.value === wert);
-    if (!opt) return false;
-    const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-    setter.call(el, opt.value);
-    el.dispatchEvent(new Event("change", { bubbles: true }));
-    return true;
-  }, { nth, wert });
+/** Les valeurs de la liste « Art » de la modale Urlaub, DANS L'ORDRE DU CODE
+ *  (App.jsx l.21330 : `["Urlaub","Unbezahlt frei","Fortbildung","Sonstiges"]`,
+ *  `<option value={a}>{tt(a)}</option>`). Le rang de la feuille est le rang
+ *  de ce tableau, quelle que soit la langue de l'homme. */
+export const URLAUB_ARTEN = ["Urlaub", "Unbezahlt frei", "Fortbildung", "Sonstiges"];
+
+/** `sel` élargi à la liste de la maison : chaque morceau qui finit par la
+ *  balise `select` gagne son jumeau `.jw-knopf` (« .fp-form select » vise
+ *  aussi « .fp-form .jw-knopf »). Le DOM rend les deux dans leur ordre. */
+export function auchHauswahl(sel) {
+  const teile = String(sel).split(",").map((x) => x.trim()).filter(Boolean);
+  const aus = [];
+  for (const t of teile) {
+    aus.push(t);
+    if (/(^|[\s>])select$/.test(t)) aus.push(t.replace(/select$/, ".jw-knopf"));
+  }
+  return aus.join(", ");
+}
+
+/** Pose `wert` (la VALEUR de l'<option>, jamais son mot traduit) dans la
+ *  n-ième liste de choix de la modale ouverte : le « Art » de la modale
+ *  Urlaub (Urlaub/Unbezahlt frei/Fortbildung/Sonstiges).
+ *
+ *  AUDIT DU 09.10.2026 (lot 9, reporté du lot 6). Depuis la clause 459 cette
+ *  liste est une JosanWahl (App.jsx l.21329) : la balise `select` n'existait
+ *  plus, et le helper rendait faux sans rien dire. Les deux formes passent
+ *  maintenant par `waehlen()` de _hauswahl.mjs. Sur un `<select>` la VALEUR
+ *  sert, comme avant. Sur une JosanWahl la valeur n'existe pas dans le DOM :
+ *  `werte` (la liste des valeurs dans l'ordre du code, par défaut
+ *  URLAUB_ARTEN) donne le RANG, qui ne dépend pas de la langue ; une valeur
+ *  hors de cette liste se cherche par son texte affiché, en égalité. */
+export async function modalSelect(page, nth, wert, { werte = URLAUB_ARTEN, o = null } = {}) {
+  const cible = { sel: auchHauswahl(".modal select, .modal-bg select"), index: nth };
+  const f = await wahlFinden(page, cible);
+  if (!f.ok) { modalSelect.dernierEchec = f.grund; return false; }
+  let r;
+  if (f.art === "nativ") r = await waehlen(page, o, cible, { wert: String(wert) }, { marke: "modal_select" });
+  else {
+    const rang = Array.isArray(werte) ? werte.indexOf(wert) : -1;
+    if (rang >= 0) {
+      // Le rang ne vaut que si la feuille porte EXACTEMENT ces options : une
+      // liste d'une autre longueur n'est pas celle que `werte` décrit.
+      const alle = await wahlOptionenLesen(page, cible);
+      if (!alle.ok) { modalSelect.dernierEchec = alle.grund; return false; }
+      if (alle.optionen.length !== werte.length) {
+        modalSelect.dernierEchec = `la liste n° ${nth} de la modale porte ${alle.optionen.length} option(s) (${alle.optionen.map((x) => x.text).join(" | ")}) et non les ${werte.length} de ${JSON.stringify(werte)} : le rang ne désigne rien, aucun choix n'est fait`;
+        return false;
+      }
+    }
+    r = rang >= 0 ? await waehlen(page, o, cible, rang, { marke: "modal_select" })
+      : await waehlen(page, o, cible, String(wert), { genau: true, marke: "modal_select" });
+  }
+  modalSelect.dernierEchec = r.ok ? null : r.grund;
+  return !!r.ok;
 }
 
 /** Pose `texte` dans le n-ième <textarea> de la modale ouverte (Gespräch :
@@ -330,45 +370,57 @@ export async function antrBoutonsLire(page) {
 
 // ---------- Schicht-Tausch (module antraege — MaSonstigeAntraege.jsx) ----------
 
-/** Sélectionne, dans le <select> `sel`, la première option non vide et non
+// AUDIT DU 09.10.2026 (lot 9, reporté du lot 6). Les deux listes du
+// Schicht-Tausch (« Welche Schicht », « Tausch mit », MaSonstigeAntraege.jsx
+// l.224 et l.233) sont des JosanWahl depuis la clause 459 : ces helpers
+// cherchaient la balise `select` et rendaient « absent » sur un écran
+// présent. Ils passent maintenant par _hauswahl.mjs pour les deux formes,
+// avec la même règle : la première option UTILISABLE (non vide et non
+// désactivée sur un natif ; non désactivée et qui n'est pas une invite
+// « — … — » sur une JosanWahl, dont les invites du Tausch sont `disabled`),
+// ou celle dont le texte contient `contient`. La forme du retour est gardée :
+// `{ ok, texte }` ou `{ ok:false, grund, options }`, plus `art`.
+const istEinladung = (t) => /^—.*—$/.test(N(t));
+
+async function ersteBrauchbare(page, cible, contient) {
+  const alle = await wahlOptionenLesen(page, cible);
+  if (!alle.ok) return { ok: false, grund: alle.grund, art: alle.art || null };
+  const brauchbar = alle.optionen.map((x, i) => ({ ...x, i }))
+    .filter((x) => !x.gesperrt && (alle.art === "nativ" ? !!x.wert : !istEinladung(x.text)));
+  const opt = contient ? brauchbar.find((x) => (x.text || "").includes(contient)) : brauchbar[0];
+  if (!opt) return { ok: false, art: alle.art, grund: "aucune option utilisable", options: alle.optionen.map((x) => x.text) };
+  const r = await waehlen(page, null, cible, opt.i, { marke: "frei_select" });
+  if (!r.ok) return { ok: false, art: r.art, grund: r.grund, options: alle.optionen.map((x) => x.text) };
+  return { ok: true, art: r.art, texte: r.text };
+}
+
+/** Sélectionne, dans la liste `sel`, la première option non vide et non
  *  désactivée (ou celle dont le texte contient `contient`). */
 export async function selectPremiereOption(page, sel, contient = null) {
-  return page.evaluate(({ sel, contient }) => {
-    const el = document.querySelector(sel);
-    if (!el) return { ok: false, grund: `select « ${sel} » absent` };
-    const opts = [...el.options].filter((o) => o.value && !o.disabled);
-    const opt = contient ? opts.find((o) => (o.text || "").includes(contient)) : opts[0];
-    if (!opt) return { ok: false, grund: "aucune option utilisable", options: [...el.options].map((o) => o.text) };
-    const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-    setter.call(el, opt.value);
-    el.dispatchEvent(new Event("change", { bubbles: true }));
-    return { ok: true, texte: opt.text };
-  }, { sel, contient });
+  return ersteBrauchbare(page, { sel: auchHauswahl(sel), index: 0 }, contient);
 }
 
-/** Comme selectPremiereOption, mais vise le n-ième <select> qui correspond
- *  à `containerSel` (Tausch : le 1er est « Welche Schicht », le 2e
- *  « Tausch mit » — MaSonstigeAntraege.jsx l.196-217). */
+/** Comme selectPremiereOption, mais vise la n-ième liste qui correspond
+ *  à `containerSel` (Tausch : la 1re est « Welche Schicht », la 2e
+ *  « Tausch mit », MaSonstigeAntraege.jsx l.224-236). */
 export async function selectParIndex(page, containerSel, index, contient = null) {
-  return page.evaluate(({ containerSel, index, contient }) => {
-    const els = [...document.querySelectorAll(containerSel)];
-    const el = els[index];
-    if (!el) return { ok: false, grund: `select #${index} absent de « ${containerSel} » (${els.length} trouvé(s))` };
-    const opts = [...el.options].filter((o) => o.value && !o.disabled);
-    const opt = contient ? opts.find((o) => (o.text || "").includes(contient)) : opts[0];
-    if (!opt) return { ok: false, grund: "aucune option utilisable", options: [...el.options].map((o) => o.text) };
-    const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-    setter.call(el, opt.value);
-    el.dispatchEvent(new Event("change", { bubbles: true }));
-    return { ok: true, texte: opt.text };
-  }, { containerSel, index, contient });
+  return ersteBrauchbare(page, { sel: auchHauswahl(containerSel), index }, contient);
 }
 
+/** Les listes du formulaire Tausch : `value` est la valeur d'un natif (null
+ *  sur une JosanWahl, dont la valeur n'est pas dans le DOM), `text` ce que
+ *  la liste AFFICHE, `options` les libellés. */
 export async function tauschFormLire(page) {
-  return page.evaluate(() => {
-    const sels = [...document.querySelectorAll(".fp-form select")];
-    return { selects: sels.map((s) => ({ value: s.value, options: [...s.options].map((o) => o.text) })) };
-  });
+  const sel = auchHauswahl(".fp-form select");
+  const anzahl = await page.evaluate((s) => document.querySelectorAll(s).length, sel);
+  const selects = [];
+  for (let i = 0; i < anzahl; i++) {
+    const l = await lireWahl(page, { sel, index: i });
+    const alle = await wahlOptionenLesen(page, { sel, index: i });
+    selects.push({ art: l.art || null, value: l.ok ? l.wert : null, text: l.ok ? l.text : null,
+      options: alle.ok ? alle.optionen.map((x) => x.text) : [], ...(l.ok ? {} : { grund: l.grund }) });
+  }
+  return { selects };
 }
 
 export async function tauschGrundEcrire(page, texte) {
@@ -591,14 +643,23 @@ export async function chatEnvoyer(page, texte, { pieceJointe = null } = {}) {
   }
 }
 
+/** Les bulles du fil ouvert.
+ *
+ *  AUDIT DU 09.10.2026 (lot 9, reporté du lot 6). `aEditer` et `aSupprimer`
+ *  se lisaient par le `title` ALLEMAND des boutons (« Bearbeiten »,
+ *  « Löschen ») : ce title passe par `tt()` (MaChatSchichten.jsx l.487-490),
+ *  et chez un homme qui lit le turc ou le polonais les deux valaient faux sur
+ *  une bulle corrigeable. Ils se lisent maintenant par le PICTOGRAMME du
+ *  bouton (« ✎ », « 🗑 »), jamais traduit, dans `.bub-akt`. */
 export async function chatBullesLire(page) {
   return page.evaluate(() => {
     const n = (s) => (s || "").replace(/\s+/g, " ").trim();
+    const knopf = (b, bild) => [...b.querySelectorAll(".bub-akt button")].some((x) => (x.textContent || "").includes(bild));
     return [...document.querySelectorAll(".bubbles .bub")].map((b) => ({
       texte: n(b.innerText), mine: b.classList.contains("me"),
       aPieceJointe: !!b.querySelector(".chat-anhang, .chat-datei"),
-      aEditer: !!b.querySelector('button[title="Bearbeiten"]'),
-      aSupprimer: !!b.querySelector('button[title="Löschen"]'),
+      aEditer: knopf(b, "✎"),
+      aSupprimer: knopf(b, "🗑"),
     }));
   });
 }
@@ -651,8 +712,18 @@ export async function chatDerniereBulleEditer(page, nouveauTexte) {
   return { ok: false, grund: "la boîte d'édition (.bub-edit) reste ouverte après 20 s — Speichern n'a rien conclu" };
 }
 
-/** Supprime (zurückziehen) la DERNIÈRE bulle « mine » — passe par frage(). */
-export async function chatDerniereBulleSupprimer(page) {
+/** Supprime (zurückziehen) la DERNIÈRE bulle « mine », par frage().
+ *
+ *  AUDIT DU 09.10.2026 (lot 9, reporté du lot 6). Depuis le 23.09 (Gate
+ *  Sweep ⑤, MaChatSchichten.jsx `zieheZurueck` l.311-322) la boîte demande
+ *  un MOTIF obligatoire (`eingabe: { label: "Grund (Pflicht)", pflicht:
+ *  true }`), et Bestaetigen.jsx garde son bouton fermé tant que le champ est
+ *  vide : le `frageOk` que l'appelant joue ensuite tombait sur un bouton
+ *  fermé, à chaque lauf. Le helper attend la boîte et y écrit le motif
+ *  `grund`. Il NE CONFIRME PAS par défaut, comme avant : l'appelant garde
+ *  son `frageOk` ; `bestaetigen: true` confirme ici et attend que la boîte
+ *  se referme. Rend `{ ok, motif, bestaetigt?, grund? }`. */
+export async function chatDerniereBulleSupprimer(page, { grund = "VT2609 : message de test retiré par la recette", bestaetigen = false, sekunden = 6 } = {}) {
   const ouvert = await page.evaluate(() => {
     const bulles = [...document.querySelectorAll(".bubbles .bub.me")];
     const derniere = bulles[bulles.length - 1];
@@ -661,7 +732,40 @@ export async function chatDerniereBulleSupprimer(page) {
     if (!btn) return false;
     btn.click(); return true;
   });
-  return { ok: ouvert };
+  if (!ouvert) return { ok: false, grund: "bouton 🗑 absent de la dernière bulle mienne (fenêtre de 30 min ?)" };
+  // La boîte frage() s'ouvre après un rendu : on l'ATTEND, puis on écrit le
+  // motif dans son champ de saisie (celui dont le placeholder n'est pas un
+  // mot de confirmation : `.frage-voll` sans `placeholder` égal au mot).
+  const fin = Date.now() + sekunden * 1000;
+  let motif = null;
+  for (;;) {
+    motif = await page.evaluate((g) => {
+      const box = document.querySelector(".modal-bg .frage-box");
+      if (!box) return { da: false };
+      const wortEl = [...box.querySelectorAll(".frage-lbl b")].pop();
+      const wort = wortEl ? (wortEl.textContent || "").trim() : "";
+      const el = [...box.querySelectorAll(".frage-voll")].find((x) => !wort || (x.getAttribute("placeholder") || "") !== wort);
+      if (!el) return { da: true, motif: "aucun champ" };
+      const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+      el.focus(); Object.getOwnPropertyDescriptor(proto, "value").set.call(el, g);
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+      return { da: true, motif: "posé" };
+    }, grund);
+    if (motif.da || Date.now() > fin) break;
+    await warten(300);
+  }
+  if (!motif.da) return { ok: false, grund: `la boîte de confirmation ne s'est pas ouverte ${sekunden} s après le clic 🗑` };
+  if (!bestaetigen) return { ok: true, motif: motif.motif };
+  await warten(300);
+  const ok = await frageOk(page);
+  if (!ok) return { ok: false, motif: motif.motif, grund: "bouton de confirmation de la boîte absent ou fermé après le motif" };
+  for (;;) {
+    const offen = await page.evaluate(() => !!document.querySelector(".modal-bg .frage-box"));
+    if (!offen) return { ok: true, motif: motif.motif, bestaetigt: true };
+    if (Date.now() > fin + 10000) return { ok: false, motif: motif.motif, grund: "la boîte de confirmation reste ouverte" };
+    await warten(400);
+  }
 }
 
 // ---------- Mon Unterkunft (App.jsx MaUnterkunftPanel l.13246-13303) ----------

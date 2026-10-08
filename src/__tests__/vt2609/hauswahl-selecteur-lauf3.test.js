@@ -183,7 +183,10 @@ describe("③ `waehlen` pose la valeur sous les deux formes, et dit laquelle", (
     expect(r.grund).toMatch(/B77/);
     expect(r.grund).toMatch(/B04 · Gleis 7 Süd/);
     expect(r.optionen).toContain("B01 · Hauptbahnhof Nord");
-    expect(escapes).toContain("Escape");
+    // La feuille se referme par un second clic sur son bouton, pas par
+    // Échap, qui n'atteint pas la feuille (audit lot 9, 09.10).
+    expect(escapes).not.toContain("Escape");
+    expect(h.knopf.getAttribute("aria-expanded")).toBe("false");
     expect(dok.querySelector(".jw-blatt")).toBe(null);
     // Et rien n'a été choisi : un refus ne pose pas une valeur voisine.
     expect(h.spanne.textContent).toBe("— wählen —");
