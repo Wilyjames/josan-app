@@ -20273,5 +20273,76 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
       reste sous les tiroirs et les voiles (59 et plus). */
 .mahead{z-index:30}
 /* ---- fin WORTLAUT 474 ---- */
+   WORTLAUT 489, 08.10.2026 : LE COCKPIT. Les mots de Wilfrid : « rend la
+   version actuelle du code avec encore un peut plus cette effet ... on
+   doit avoir l impression qu on est sur un cockpit d un avion bref l effet
+   curve la est tres beau ... rend ca plus premium », puis : « n oublie pas
+   egalmen l ecran sur lequel on travaille au bureau ... c est un ecran
+   incurver ... mais meme sur l ordi (ecran normal) il doit avoir cet
+   effet ... sur l ecran incurver ca doit egalement etre tres tres beau ».
+
+   CE QUE L OEIL APPELLE « INCURVE ». Un ecran courbe ne deforme pas ce
+   qu il montre : il ASSOMBRIT SES BORDS, parce que la lumiere y arrive de
+   biais, et il pose un REFLET fin le long de son arete haute. La page
+   gagne donc ces deux choses, et rien d autre. Le voile de bord est une
+   seule couche fixe posee au dessus de l ecran (.app-bg::after) : elle ne
+   recoit aucun clic (pointer-events:none) et vit SOUS les tiroirs, les
+   modales et les toasts (z-index 40 ; les voiles de la maison sont a 1000
+   et plus, la barre de demo a 9500). Le reflet est une ombre interieure
+   d un pixel a l arete haute. Les deux sont des OMBRES INTERIEURES et non
+   des degrades : le plafond des degrades et celui des couleurs en dur ne
+   bougent pas, et aucun !important n entre. Les coins sont arrondis
+   (--kurve-rund) : c est le coin d une dalle, pas celui d une feuille.
+
+   LA COLONNE DU MENU est eclairee par le haut et s assombrit vers le bas,
+   comme le montant d une cabine : .side::after, meme principe, meme couche
+   muette. Le voile du bas s arrete au dessus du pied (ecart negatif) pour
+   que le contraste mesure du menu (charte du menu, regle 2.11) ne bouge
+   pas la ou on lit.
+
+   LES DEUX ECRANS DU BUREAU. Sur un ecran normal (1021 a 1899 px) le
+   voile fait 140 px et ferme les quatre bords a egalite : la profondeur
+   est la meme en haut, en bas, a gauche, a droite. Sur le LG 34 pouces
+   21:9 du bureau (2560 x 1080, lui meme incurve), la courbure physique est
+   sur les COTES : deux bandes laterales plus larges s y ajoutent (paliers
+   1900 et 2400 px, --kurve-seite), et le voile du haut et du bas reste
+   celui de l ecran normal, car la hauteur, elle, n a pas change. Sous 1900
+   px les deux bandes ont un ecart negatif egal a leur flou : elles
+   n existent pas, et le voile n est pas compte deux fois.
+
+   LE TELEPHONE N EN A PAS. Sous 1021 px rien de tout cela ne s applique :
+   une vignette sur 375 px mangerait la lecture, et la mise en page y est
+   une colonne sans menu lateral. Le papier non plus : les regles vivent
+   sous « screen and ». En sombre le voile est noir et plus profond, en
+   clair il est l encre de la maison a 18 pour cent, pour que l ivoire
+   reste propre. Jetons : --kurve-rand (le voile), --kurve-licht (le
+   reflet), --kurve-tiefe (la profondeur), --kurve-seite (les bandes du
+   21:9), --kurve-rund (le coin de la dalle).
+   ============================================================ */
+:root{
+ --kurve-rand:rgba(26,39,56,.18);
+ --kurve-licht:rgba(255,255,255,.65);
+ --kurve-tiefe:140px;
+ --kurve-seite:0px;
+ --kurve-rund:22px;
+}
+[data-theme=dark]{
+ --kurve-rand:rgba(0,0,0,.55);
+ --kurve-licht:rgba(255,255,255,.07);
+}
+@media screen and (min-width:1021px){
+ .app-bg::after{content:"";position:fixed;inset:0;pointer-events:none;z-index:40;
+  border-radius:var(--kurve-rund);
+  box-shadow:
+   inset 0 1px 0 var(--kurve-licht),
+   inset 0 0 var(--kurve-tiefe) calc(var(--kurve-tiefe) / -5) var(--kurve-rand),
+   inset var(--kurve-seite) 0 var(--kurve-tiefe) calc(var(--kurve-seite) - var(--kurve-tiefe)) var(--kurve-rand),
+   inset calc(var(--kurve-seite) * -1) 0 var(--kurve-tiefe) calc(var(--kurve-seite) - var(--kurve-tiefe)) var(--kurve-rand)}
+ .side::after{content:"";position:absolute;inset:0;pointer-events:none;
+  box-shadow:inset 0 1px 0 rgba(255,255,255,.10),inset 0 70px 90px -80px rgba(255,255,255,.09),inset 0 -90px 120px -110px rgba(0,0,0,.6)}
+}
+@media screen and (min-width:1900px){:root{--kurve-tiefe:180px;--kurve-seite:120px}}
+@media screen and (min-width:2400px){:root{--kurve-tiefe:220px;--kurve-seite:200px}}
+/* ---- fin WORTLAUT 489 ---- */
 
 `;
