@@ -15655,7 +15655,6 @@ input[type=month].inp{width:calc(15ch + 44px)}
 [data-theme=dark] .qmu-stumm-p{background:var(--st-neutral-fl);color:var(--st-neutral)}
 [data-theme=dark] .qmu-btn{background:var(--flaeche);color:var(--tinte)}
 /* ---- fin QM3-QMU ---- */
-=======
 /* == REDESIGN-311 · KONDITIONEN (groupe B, 01.10.2026) ==
    Wortlaut 311. Mesure avant (docs/AUTOPILOT/REDESIGN-311/konditionen/) :
    le bouton Speichern faisait 1 118 px pour un mot, le jour du Stichtag se
@@ -16289,7 +16288,6 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
 [data-theme=dark] .mam-btn{background:var(--flaeche);color:var(--tinte)}
 [data-theme=dark] .mam-btn-stark{background:var(--akzent-weich)}
 /* ---- fin QM4-MAM ---- */
-=======
 /* == REDESIGN-311 · DATENCENTER (reprise de la fenetre 3, 01.10.2026) ==
    Mesure avant (docs/AUTOPILOT/REDESIGN-311/datencenter/MESURES.md) : au
    telephone le premier document a 1 159 px du haut de l ecran (quatre
