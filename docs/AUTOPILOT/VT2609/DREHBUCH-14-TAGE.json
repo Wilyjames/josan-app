@@ -2800,7 +2800,8 @@
       "text": "LNW-VORBEREITUNG, « BAUSTELLE WÄHLEN » · la liste s'ouvre et le chantier SE SÉLECTIONNE : le choix se pose, il se relit après, et la préparation suit. Un menu maison posé dans une section à débordement caché se coupe ([[une-feuille-absolue-dans-une-section-a-overflow-cache-se-coupe]]) : la mesure se fait par elementFromPoint sur l'option visée, jamais à l'œil sur une capture",
       "ref": null,
       "anker": [
-       "lnw-vorbereitung"
+       "lnw.baustelle-waehlen",
+       "lnw.wahl"
       ],
       "deckt": [
        "klausel:511"
@@ -3087,8 +3088,9 @@
      {
       "text": "TÉLÉPHONE, LES DEUX DÉFAUTS DU 507 · ① le doigt défile NORMALEMENT partout, zone après zone : aucun endroit où la page refuse de bouger, et un corps qui ne déborde pas ne retient pas le doigt (`overscroll-behavior: contain` réservé aux voiles) ; ② l'écran du Leistungsnachweis OFFRE un geste de signature, et les écrans des Vorlagen existent. Le geste se joue sur le LN né de la Schicht de référence de T1, jamais sur un objet de la démonstration ; s'il manque, il sort FAIL en nommant l'écran et l'ancre absents",
       "ref": null,
-      "ankerVorschlag": [
-       "ma-tab.ln"
+      "anker": [
+       "ma-tabbar",
+       "sakra-mappe-zur-unterschrift"
       ],
       "deckt": [
        "klausel:507"
@@ -3098,7 +3100,7 @@
       "text": "SIGNER LE LEISTUNGSNACHWEIS · sur le LN né de la Schicht de référence de T1 et non sur la démonstration, le Mitarbeiter trouve le geste de signature à l'écran du document, et le Bauüberwacher signe de la manière LA PLUS SIMPLE POSSIBLE : la zone à signer se montre sur la feuille, un seul geste suffit, et rien n'exige de quitter l'écran. Le défaut de la clause 510 se constate ici le premier jour utile, nommé, jamais passé en vert",
       "ref": null,
       "anker": [
-       "sakra-mappe"
+       "sakra-mappe-zur-unterschrift"
       ],
       "deckt": [
        "klausel:510",
@@ -9457,8 +9459,9 @@
      {
       "text": "QM-ÜBERSICHT, HAUTEUR BORNÉE ET DÉFILEMENT INTÉRIEUR · les six colonnes et la file d'attente de l'Übersicht prennent une hauteur BORNÉE, et chacune défile DANS son cadre, son en-tête hors du défilement : la hauteur ne suit plus le nombre d'écarts. Mesuré sur l'écran plein de l'acte 3, après quatorze jours d'écarts, et jamais sur trois lignes",
       "ref": null,
-      "ankerVorschlag": [
-       "qm-uebersicht"
+      "anker": [
+       "qm.schirm",
+       "qm.raeume"
       ],
       "deckt": [
        "klausel:518"

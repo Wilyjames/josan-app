@@ -1,7 +1,7 @@
 {
  "_": "Les ancres que le Drehbuch v3 attend et qu'AUCUNE des trois sources de l'app ne connaît. Elles ne sont pas écrites comme des ancres (champ `ankerVorschlag`, jamais `anker`) : une recette ne doit pas chercher ce qui n'existe pas. À chacune, la fenêtre des recettes nomme l'ancre réelle, ou l'app la pose.",
  "erzeugt": "2026-10-08",
- "anzahl": 135,
+ "anzahl": 134,
  "vorschlaege": [
   {
    "anker": "akte",
@@ -325,12 +325,6 @@
    "anker": "ma-tab.dispo",
    "gesten": [
     "2026-11-26|mitarbeiter"
-   ]
-  },
-  {
-   "anker": "ma-tab.ln",
-   "gesten": [
-    "2026-11-27|mitarbeiter"
    ]
   },
   {
@@ -666,8 +660,7 @@
   {
    "anker": "qm-uebersicht",
    "gesten": [
-    "2026-12-06|qm|T7 8",
-    "2026-12-06|qm"
+    "2026-12-06|qm|T7 8"
    ]
   },
   {

@@ -168,17 +168,24 @@ export function zusatzGesten({ repere, ketten, profils }) {
   // maison les tient déjà ensemble (wortlaut-507-ln-unterschrift-scroll).
   g(repere.J2, "mitarbeiter",
     "TÉLÉPHONE, LES DEUX DÉFAUTS DU 507 · ① le doigt défile NORMALEMENT partout, zone après zone : aucun endroit où la page refuse de bouger, et un corps qui ne déborde pas ne retient pas le doigt (`overscroll-behavior: contain` réservé aux voiles) ; ② l'écran du Leistungsnachweis OFFRE un geste de signature, et les écrans des Vorlagen existent. Le geste se joue sur le LN né de la Schicht de référence de T1, jamais sur un objet de la démonstration ; s'il manque, il sort FAIL en nommant l'écran et l'ancre absents",
-    { anker: ["ma-tab.ln"], deckt: ["klausel:507"] });
+    // Les ancres sont celles que l'app écrit VRAIMENT (registre P5) : la barre
+    // d'onglets du téléphone pour le doigt, la zone à signer de la Mappe pour
+    // le second défaut. `ma-tab.ln` n'existe nulle part et aurait fait chercher
+    // une ancre inventée ([[sonde-libelle-par-ancre-pas-par-mot]]).
+    { anker: ["ma-tabbar", "sakra-mappe-zur-unterschrift"], deckt: ["klausel:507"] });
 
   // ② SIGNER LE LEISTUNGSNACHWEIS, SUR LES VRAIES DONNÉES (clauses 510 et 513)
   g(repere.J2, "mitarbeiter",
     "SIGNER LE LEISTUNGSNACHWEIS · sur le LN né de la Schicht de référence de T1 et non sur la démonstration, le Mitarbeiter trouve le geste de signature à l'écran du document, et le Bauüberwacher signe de la manière LA PLUS SIMPLE POSSIBLE : la zone à signer se montre sur la feuille, un seul geste suffit, et rien n'exige de quitter l'écran. Le défaut de la clause 510 se constate ici le premier jour utile, nommé, jamais passé en vert",
-    { anker: ["sakra-mappe"], deckt: ["klausel:510", "klausel:513"] });
+    { anker: ["sakra-mappe-zur-unterschrift"], deckt: ["klausel:510", "klausel:513"] });
 
   // ③ CHOISIR LA BAUSTELLE DANS LA LNW-VORBEREITUNG (clause 511)
   g(repere.J2, "lnb",
     "LNW-VORBEREITUNG, « BAUSTELLE WÄHLEN » · la liste s'ouvre et le chantier SE SÉLECTIONNE : le choix se pose, il se relit après, et la préparation suit. Un menu maison posé dans une section à débordement caché se coupe ([[une-feuille-absolue-dans-une-section-a-overflow-cache-se-coupe]]) : la mesure se fait par elementFromPoint sur l'option visée, jamais à l'œil sur une capture",
-    { anker: ["lnw-vorbereitung"], deckt: ["klausel:511"] });
+    // L ancre est celle de la LISTE elle-meme (lnw.baustelle-waehlen), pas celle
+    // de l ecran : c est la liste qui refuse, et une marque se choisit la ou
+    // elle manque ([[une-marque-se-choisit-la-ou-elle-manque]]).
+    { anker: ["lnw.baustelle-waehlen", "lnw.wahl"], deckt: ["klausel:511"] });
 
   // ④ « GEPLANT » AVERTIT, ELLE NE BLOQUE PLUS (clause 514)
   g(repere.J3, "lnb",
@@ -190,7 +197,7 @@ export function zusatzGesten({ repere, ketten, profils }) {
   // PLEINES qu'après l'acte 2 (T7 ① à ⑦ ont rempli le registre R13).
   g(repere.J11, "qm",
     "QM-ÜBERSICHT, HAUTEUR BORNÉE ET DÉFILEMENT INTÉRIEUR · les six colonnes et la file d'attente de l'Übersicht prennent une hauteur BORNÉE, et chacune défile DANS son cadre, son en-tête hors du défilement : la hauteur ne suit plus le nombre d'écarts. Mesuré sur l'écran plein de l'acte 3, après quatorze jours d'écarts, et jamais sur trois lignes",
-    { anker: ["qm-uebersicht"], deckt: ["klausel:518"] });
+    { anker: ["qm.schirm", "qm.raeume"], deckt: ["klausel:518"] });
 
   // ⑥ PLUSIEURS FONCTIONS PAR PERSONNE, EN UN SEUL GESTE (519, 520, 521)
   // Le même écran porte les trois clauses, et un seul geste les joue : la
