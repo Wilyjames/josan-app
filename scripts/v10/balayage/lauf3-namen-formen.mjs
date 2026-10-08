@@ -415,7 +415,11 @@ const sqlText = (s) => `'${String(s).replace(/'/g, "''")}'`;
 export function portePruefen(env, R = refs) {
   if (env !== "staging") throw new Error(`cet outil n'écrit que sur le staging ; monde demandé : « ${env} »`);
   if (!R.staging) throw new Error("la ref du staging est inconnue : .env doit porter VITE_SUPABASE_URL_STAGING");
-  if (R.produktion && R.staging === R.produktion)
+  // 08.10.2026 — la clef de sql-mondes.mjs est `production` ; cette garde
+  // lisait `produktion`, qui n'existe pas, et ne pouvait donc jamais tomber.
+  const prod = R.production || R.produktion;
+  if (!prod) throw new Error("la ref de la production est inconnue : impossible de prouver que le staging n'est pas elle, refus");
+  if (R.staging === prod)
     throw new Error("la ref du staging et celle de la production sont la MÊME : refus, rien ne part");
   return R.staging;
 }

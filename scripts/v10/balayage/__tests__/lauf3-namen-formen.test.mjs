@@ -34,6 +34,7 @@
 //       jamais là où un appelant écrirait.
 // ============================================================
 import { describe, it, expect } from "vitest";
+import { refs } from "../sql-mondes.mjs";
 import { formenTabelle, schluesselErlaubt, planFuerSchluessel, planBauen,
   portePruefen, ERLAUBTE_SCHLUESSEL, ERZAEHLUNG_UNBERUEHRT, PRAEFIX, auszug,
   alteAnrForm, ANR_SOL_FORM, felderVon, eintragFuer, refuseBauen } from "../lauf3-namen-formen.mjs";
@@ -165,19 +166,25 @@ describe("LAUF 3 · le passage du staging aux formes réelles", () => {
   });
 
   it("⑥ la porte refuse la production, et refuse deux refs identiques", () => {
-    expect(() => portePruefen("production", { staging: "aaa", produktion: "bbb" }))
+    // 08.10.2026 — LA CLEF EST CELLE DU PRODUCTEUR. sql-mondes.mjs exporte
+    // `refs.production` ; ce banc nommait `produktion`, le MÊME faux nom que la
+    // garde, et il était vert pendant que la garde ne pouvait jamais tomber.
+    // Un banc qui recopie l'implémentation ne prouve que la constance de
+    // l'erreur : on lit la forme chez son producteur.
+    expect(Object.keys(refs)).toContain("production");
+    expect(() => portePruefen("production", { staging: "aaa", production: "bbb" }))
       .toThrow(/n'écrit que sur le staging/);
-    expect(() => portePruefen("staging", { staging: undefined, produktion: "bbb" }))
+    expect(() => portePruefen("staging", { staging: undefined, production: "bbb" }))
       .toThrow(/ref du staging est inconnue/);
     // Le piège : un .env mal rempli où les deux mondes portent la MÊME ref.
     // Le nom du monde dirait « staging » et la requête partirait en production.
-    expect(() => portePruefen("staging", { staging: "aaa", produktion: "aaa" }))
+    expect(() => portePruefen("staging", { staging: "aaa", production: "aaa" }))
       .toThrow(/la MÊME/);
     // Le témoin positif : un staging distinct passe, et rend sa ref.
-    expect(portePruefen("staging", { staging: "aaa", produktion: "bbb" })).toBe("aaa");
-    // Et un monde sans production du tout passe aussi : l'absence d'une ref de
-    // production n'est pas une ref de production.
-    expect(portePruefen("staging", { staging: "aaa" })).toBe("aaa");
+    expect(portePruefen("staging", { staging: "aaa", production: "bbb" })).toBe("aaa");
+    // 08.10.2026, décision : sans ref de production, rien ne PROUVE que le
+    // staging n'est pas elle ; la porte refuse au lieu de supposer.
+    expect(() => portePruefen("staging", { staging: "aaa" })).toThrow(/production est inconnue/);
   });
 
   it("⑦ rien n'est perdu : hors les formes remplacées, les deux textes sont le même", () => {
