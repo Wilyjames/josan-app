@@ -73,59 +73,93 @@ describe("l'ordre des vagues (LAUF 3, §8 de l'orchestre)", () => {
 });
 
 describe("planDeCouverture (LAUF 3, §5 et §5 bis) sur un petit exemple construit ici", () => {
+  // 08.10.2026 — CE BLOC A ÉTÉ RÉÉCRIT AVEC L'OUTIL, ET VOICI POURQUOI.
+  // Le Drehbuch v3 écrit enfin le champ `deckt`, et deux choses ont changé
+  // dans le contrat que ce banc garde :
+  //   ① un identifiant d'élément est `art:id` (les identifiants de
+  //      l'inventaire ne sont uniques que préfixés de leur art), et `deckt`
+  //      est une LISTE (un geste couvre les treize fonctions d'un écran) ;
+  //   ② la liste 1 ne se compte plus à la maille du PROFIL mais à celle de la
+  //      FONCTION, et elle se lit dans l'inventaire des 1 300, pas dans le
+  //      registre de couverture local — qui est une photo et qui bouge.
+  // La maille du profil n'est pas perdue : elle devient `profilsSansVoie`, et
+  // ce banc la garde aussi, parce qu'elle dit autre chose (un profil qu'aucune
+  // voie n'orchestre n'a sûrement aucune de ses fonctions jouée).
   const abdeckungMini = { zeilen: [
-    { anker: "x-connu", profil: "mitarbeiter", funktion: "une fonction jouée" },
-    { anker: "x-inconnu", profil: "profil-fantome", funktion: "une fonction d'un profil que rien ne joue" },
+    { szenario: "el-couvert", anker: "x-connu", profil: "mitarbeiter", funktion: "une fonction jouée" },
+    { szenario: "el-orphelin", anker: "x-inconnu", profil: "profil-fantome", funktion: "une fonction d'un profil que rien ne joue" },
   ] };
   const drehbuchMini = { tage: [
     { datum: "2026-11-26", profile: { mitarbeiter: [{ text: "ceci ne correspond à aucune famille connue", ref: null }] } },
   ] };
   const strukturMini = { elemente: [
-    { id: "el-couvert", art: "funktion", titel: "couvert par un geste" },
-    { id: "el-motif", art: "funktion", titel: "couvert par un motif prozess" },
-    { id: "el-orphelin", art: "funktion", titel: "ni geste ni motif" },
+    { id: "el-couvert", art: "funktion", titel: "couvert par un geste", profile: ["mitarbeiter"] },
+    { id: "el-motif", art: "funktion", titel: "couvert par un motif prozess", profile: ["mitarbeiter"] },
+    { id: "el-orphelin", art: "funktion", titel: "ni geste ni motif", profile: ["profil-fantome"] },
   ] };
-  // le Drehbuch mini ne pose aucun `deckt` : on le simule en ajoutant un
-  // second jour qui, lui, porte le champ — exactement la forme attendue du
-  // Drehbuch v3 (APP-STRUKTUR-LAUF-3.md §2).
+  // Le geste porte `deckt` sous sa forme réelle : une LISTE de `art:id`.
   const drehbuchAvecDeckt = { tage: [
     ...drehbuchMini.tage,
-    { datum: "2026-11-27", profile: { master: [{ text: "geste qui couvre el-couvert", ref: null, deckt: "el-couvert" }] } },
+    { datum: "2026-11-27", profile: { master: [{ text: "geste qui couvre el-couvert", ref: null, deckt: ["funktion:el-couvert"] }] } },
   ] };
-  const motifsMini = [{ id: "el-motif", motif: "prozess", texte: "ordre de méthode, rien à l'écran" }];
+  const motifsMini = [{ id: "funktion:el-motif", motif: "prozess", texte: "ordre de méthode, rien à l'écran" }];
 
   it("témoin positif : un élément couvert par un geste `deckt` n'apparaît jamais dans les orphelins", () => {
     const plan = planDeCouverture({ abdeckung: abdeckungMini, drehbuch: drehbuchAvecDeckt, struktur: strukturMini, motifs: motifsMini });
     const ids = plan.elements1300.elementsSansGesteNiMotif.map((e) => e.id);
-    expect(ids).not.toContain("el-couvert");
-    expect(ids).not.toContain("el-motif");
+    expect(ids).not.toContain("funktion:el-couvert");
+    expect(ids).not.toContain("funktion:el-motif");
   });
 
   it("témoin négatif : un élément sans geste et sans motif ressort bien comme orphelin (le refus ne se tait jamais)", () => {
     const plan = planDeCouverture({ abdeckung: abdeckungMini, drehbuch: drehbuchAvecDeckt, struktur: strukturMini, motifs: motifsMini });
     const ids = plan.elements1300.elementsSansGesteNiMotif.map((e) => e.id);
-    expect(ids).toContain("el-orphelin");
+    expect(ids).toContain("funktion:el-orphelin");
     expect(plan.ok).toBe(false);
   });
 
-  it("témoin positif : une fonction d'un profil orchestré (mitarbeiter, présent au Drehbuch) n'est pas dite « sans geste »", () => {
-    const plan = planDeCouverture({ abdeckung: abdeckungMini, drehbuch: drehbuchAvecDeckt, struktur: { elemente: [] }, motifs: [] });
-    expect(plan.fonctionsSansGeste.some((f) => f.anker === "x-connu")).toBe(false);
+  it("témoin négatif : un `deckt` lu comme une CHAÎNE au lieu d'une liste ne couvrirait rien — la liste est bien dépliée", () => {
+    const deuxEnUn = { tage: [{ datum: "2026-11-27", profile: { master: [{ text: "un geste, deux éléments",
+      deckt: ["funktion:el-couvert", "funktion:el-motif"] }] } }] };
+    const plan = planDeCouverture({ abdeckung: abdeckungMini, drehbuch: deuxEnUn, struktur: strukturMini, motifs: [] });
+    expect(plan.elements1300.couvertsParGeste).toBe(2);
+    expect(plan.elements1300.elementsSansGesteNiMotif.map((e) => e.id)).toEqual(["funktion:el-orphelin"]);
   });
 
-  it("témoin négatif : une fonction d'un profil qu'AUCUNE voie n'orchestre ressort « sans geste »", () => {
-    const plan = planDeCouverture({ abdeckung: abdeckungMini, drehbuch: drehbuchAvecDeckt, struktur: { elemente: [] }, motifs: [] });
-    expect(plan.fonctionsSansGeste.some((f) => f.anker === "x-inconnu")).toBe(true);
+  it("témoin positif : une fonction que `deckt` nomme n'est pas dite « sans geste »", () => {
+    const plan = planDeCouverture({ abdeckung: abdeckungMini, drehbuch: drehbuchAvecDeckt, struktur: strukturMini, motifs: motifsMini });
+    expect(plan.fonctionsSansGeste.some((f) => f.id === "el-couvert")).toBe(false);
+  });
+
+  it("témoin négatif : une fonction de l'inventaire qu'aucun geste ne nomme ressort « sans geste », avec son ancre lue au registre", () => {
+    const plan = planDeCouverture({ abdeckung: abdeckungMini, drehbuch: drehbuchAvecDeckt, struktur: strukturMini, motifs: motifsMini });
+    const sans = plan.fonctionsSansGeste.find((f) => f.id === "el-orphelin");
+    expect(sans).toBeTruthy();
+    expect(sans.anker).toBe("x-inconnu");
+  });
+
+  it("témoin négatif : un profil qu'AUCUNE voie n'orchestre est nommé à part (la maille du profil n'est pas perdue)", () => {
+    const plan = planDeCouverture({ abdeckung: abdeckungMini, drehbuch: drehbuchAvecDeckt, struktur: strukturMini, motifs: motifsMini });
+    expect(plan.profilsSansVoie).toContain("profil-fantome");
+    expect(plan.profilsSansVoie).not.toContain("mitarbeiter");
   });
 
   it("témoin négatif : un motif hors de la liste fermée (prozess, banc, ausgeschlossen, teil-von) fait lever l'outil plutôt que l'accepter en silence", () => {
-    expect(() => planDeCouverture({ abdeckung: abdeckungMini, drehbuch: drehbuchAvecDeckt, struktur: strukturMini, motifs: [{ id: "el-motif", motif: "pas-dans-la-liste" }] })).toThrow(/motif/);
+    expect(() => planDeCouverture({ abdeckung: abdeckungMini, drehbuch: drehbuchAvecDeckt, struktur: strukturMini, motifs: [{ id: "funktion:el-motif", motif: "pas-dans-la-liste" }] })).toThrow(/motif/);
   });
 
   it("témoin négatif : un motif teil-von dont la cible n'a elle-même aucun geste reste un orphelin (la règle de APP-STRUKTUR-LAUF-3.md §2)", () => {
     const struktur = { elemente: [...strukturMini.elemente, { id: "el-teil", art: "komponente", titel: "partie d'un écran" }] };
-    const motifs = [...motifsMini, { id: "el-teil", motif: "teil-von", cible: "el-sans-geste-du-tout" }];
+    const motifs = [...motifsMini, { id: "komponente:el-teil", motif: "teil-von", cible: "funktion:el-sans-geste-du-tout" }];
     const plan = planDeCouverture({ abdeckung: abdeckungMini, drehbuch: drehbuchAvecDeckt, struktur, motifs });
-    expect(plan.elements1300.elementsSansGesteNiMotif.some((e) => e.id === "el-teil")).toBe(true);
+    expect(plan.elements1300.elementsSansGesteNiMotif.some((e) => e.id === "komponente:el-teil")).toBe(true);
+  });
+
+  it("témoin positif : le même motif teil-von, mais vers une cible QUI a un geste, est accepté", () => {
+    const struktur = { elemente: [...strukturMini.elemente, { id: "el-teil", art: "komponente", titel: "partie d'un écran" }] };
+    const motifs = [...motifsMini, { id: "komponente:el-teil", motif: "teil-von", cible: "funktion:el-couvert" }];
+    const plan = planDeCouverture({ abdeckung: abdeckungMini, drehbuch: drehbuchAvecDeckt, struktur, motifs });
+    expect(plan.elements1300.elementsSansGesteNiMotif.some((e) => e.id === "komponente:el-teil")).toBe(false);
+    expect(plan.elements1300.parMotif["teil-von"]).toBe(1);
   });
 });
