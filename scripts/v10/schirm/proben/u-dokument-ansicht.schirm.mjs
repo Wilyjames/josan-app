@@ -41,6 +41,7 @@
 import { assurerAdministrator, aufDerMaison, menuAbwarten, evaluateGeduldig } from "./_a9-navi.mjs";
 import { ladewacheSchliessen } from "../ladewache.mjs";
 import { rezepteVon, rezeptErgebnis } from "./_u-beweis.mjs";
+import { wahlSetzen } from "./_josan-wahl.mjs";
 
 const SCHIRM = "dokument-ansicht";
 // Le nom de la Baustelle semee : une DONNEE du monde, pas un mot de l ecran.
@@ -175,17 +176,10 @@ async function zuLnwB01(page, o) {
   }
   const sch = await warte(page, () => ({ ok: !!document.querySelector('[data-anker="ln.lnw-vorbereitung"] [data-anker="lnw.baustelle-waehlen"]') }), null, 20000);
   if (!sch.ok) return { ok: false, grund: "ln.lnw-vorbereitung / lnw.baustelle-waehlen absent 20 s apres l onglet" };
-  const mis = await evaluateGeduldig(page, (nom) => {
-    const s = document.querySelector('[data-anker="lnw.baustelle-waehlen"]');
-    const opt = [...s.options].find((x) => (x.textContent || "").includes(nom));
-    if (!opt) return { ok: false, grund: `${nom} absent du choix de Baustelle`, options: [...s.options].map((x) => (x.textContent || "").trim().slice(0, 50)).slice(0, 10) };
-    if (s.value !== opt.value) {
-      const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-      setter.call(s, opt.value);
-      s.dispatchEvent(new Event("change", { bubbles: true }));
-    }
-    return { ok: true, option: (opt.textContent || "").replace(/\s+/g, " ").trim().slice(0, 80) };
-  }, B01);
+  // Clause 459 : le choix de Baustelle est une JosanWahl (ancre sur le bouton, options feuille ouverte).
+  const gew = await wahlSetzen(page, '[data-anker="lnw.baustelle-waehlen"]', B01);
+  const mis = gew.ok ? { ok: true, option: String(gew.text || "").replace(/\s+/g, " ").trim().slice(0, 80) }
+    : { ok: false, grund: `${B01} absent du choix de Baustelle (${gew.grund})`, options: gew.optionen || [] };
   if (!mis.ok) return mis;
   const vb = await warte(page, () => ({ ok: !!document.querySelector('[data-anker="lnw.schirm"] [data-testid="lnw-vorbereitung"]') }), null, 20000);
   if (!vb.ok) return { ok: false, grund: "la LNW-Vorbereitung de B01 n est pas rendue 20 s apres le choix" };
@@ -198,6 +192,17 @@ async function lnwDokumentOeffnen(page, o) {
   if (!z.ok) return { ok: false, grund: z.grund };
   const l = await zuLnwB01(page, o);
   if (!l.ok) return l;
+  // WORTLAUT 473, LOT H2 : dans un monde JETABLE (le monde de démo local, qui renaît à chaque chargement),
+  // la précondition « une préparation de Leistungsnachweis » se pose par le geste de l'écran lui-même,
+  // « Vorbereitung anlegen ». Jamais sur le staging : la variable n'y est pas posée.
+  if (process.env.JOSAN_U310_JETABLE === "1") {
+    const schon = await evaluateGeduldig(page, () => !![...document.querySelectorAll('[data-anker="lnw.schirm"] [data-testid^="lnwv-oeffnen-"]')].find((x) => !x.disabled));
+    if (!schon) {
+      const a = await klick(page, '[data-anker="lnw.schirm"] [data-testid^="lnwv-anlegen-"]:not([disabled])');
+      if (!a.ok) return { ok: false, grund: `aucune préparation et « Vorbereitung anlegen » refusé : ${a.grund}` };
+      await schlaf(2500);
+    }
+  }
   const knopf = await warte(page, () => {
     const b = [...document.querySelectorAll('[data-anker="lnw.schirm"] [data-testid^="lnwv-oeffnen-"]')].find((x) => !x.disabled);
     return { ok: !!b, n: document.querySelectorAll('[data-anker="lnw.schirm"] [data-testid^="lnwv-oeffnen-"]').length };

@@ -261,11 +261,27 @@ export const probe = {
         }
       });
 
-      // ---- r6 : creer un client ; sans porte de retour, jamais joue ici
+      // ---- r6 : creer un client ; sans porte de retour, donc joue seulement dans le monde jetable (lot H2)
       await U.spiele("kunden-r6", async () => {
         L = await listeLesen(page);
         const lu = { tuer: TUER, kunden_neu_present: L.neu, clients_lus: L.zeilen.length, banniere: L.ungeregelt && L.ungeregelt.titre };
-        return { statut: "BLOCKED", lu, grund: "kunden.neu-anlegen range une fiche dans sd.kundenStammdaten et ni l ecran ni lib/kunden.js n ont de retrait de fiche : un « U310 Musterkunde » resterait dans les Stammdaten ; semis a decider : une porte de retrait d une fiche Kunde (ou l accord de laisser une fiche U310)" };
+        if (process.env.JOSAN_U310_JETABLE !== "1") {
+          return { statut: "BLOCKED", lu, grund: "kunden.neu-anlegen range une fiche dans sd.kundenStammdaten et ni l ecran ni lib/kunden.js n ont de retrait de fiche : un « U310 Musterkunde » resterait dans les Stammdaten ; semis a decider : une porte de retrait d une fiche Kunde (ou l accord de laisser une fiche U310)" };
+        }
+        const NAME = "U310 Musterkunde H2";
+        const champ = await page.$('[data-anker="kunden.neu-name"]');
+        if (!champ) return { statut: "FAIL", lu, grund: "kunden.neu-name absent" };
+        await champ.click({ clickCount: 3 }); await champ.type(NAME, { delay: 15 });
+        const k = await klick(page, '[data-anker="kunden.neu-anlegen"]');
+        if (!k.ok) return { statut: "FAIL", lu, grund: `kunden.neu-anlegen : ${k.grund}` };
+        const w = await warte(page, (n) => ({ ok: [...document.querySelectorAll('[data-anker="kunden.waehlen"] .kst-name')].some((e) => (e.textContent || "").includes(n)) }), NAME, { sekunden: 15 });
+        const nach = await listeLesen(page);
+        const zahl = (t) => { const m = String(t || "").match(/(\d+)/); return m ? Number(m[1]) : null; };
+        lu.apres = { dans_la_liste: w.ok, clients: nach.zeilen.length, banniere: nach.ungeregelt && nach.ungeregelt.titre, nomme_dans_la_banniere: !!(nach.ungeregelt && nach.ungeregelt.noms.some((x) => x.includes(NAME))) };
+        if (!w.ok) return { statut: "FAIL", lu, grund: "le client cree ne parait pas dans kunden.liste" };
+        const vorher = zahl(lu.banniere) || 0, nachher = zahl(lu.apres.banniere);
+        if (!(nachher === vorher + 1 || lu.apres.nomme_dans_la_banniere)) return { statut: "FAIL", lu, grund: `la banniere kunden.ungeregelt ne compte pas le client neuf (${vorher} -> ${nachher})` };
+        return { statut: "PASS", lu };
       });
 
       // ---- r3 : sans droit d ecriture, chaque champ refuse ET porte le motif en title

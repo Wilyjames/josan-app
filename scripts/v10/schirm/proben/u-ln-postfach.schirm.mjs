@@ -567,7 +567,8 @@ export const probe = {
           return { statut: "FAIL", lu, grund: `sans motif, ln-postfach.erw-bestaetigen rend ${JSON.stringify(ohneGrund.bestaetigen)} (attendu : grisé, title qui le dit)` };
         }
       }
-      const iU = d0.erwartungen.findIndex((e) => /U310/.test(e.texte) && e.bestaetigen && !e.zuruecknehmen);
+      // Lot H2 : dans le monde jetable (démo locale), toute attente du semis se joue ; sur le staging, seule une attente U310.
+      const iU = d0.erwartungen.findIndex((e) => (process.env.JOSAN_U310_JETABLE === "1" || /U310/.test(e.texte)) && e.bestaetigen && !e.zuruecknehmen);
       if (iU < 0) {
         return { statut: "BLOCKED", lu, grund: "aucune attente « Zu bestätigen » sur une Schicht d un Kasten U310 : semer un Kasten U310 avec une Schicht planifiée dans une semaine passée, sans constat de Durchführung (le Postfach la tirera du plan)" };
       }

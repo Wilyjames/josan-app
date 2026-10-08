@@ -201,20 +201,37 @@ export const probe = {
       });
       L = await cklLesen(page);
 
-      // ---- r2 : « Akte anlegen » ; irreversible, jamais joue ici
+      // ---- r2 : « Akte anlegen » ; irreversible sur le staging, joue seulement dans le monde jetable (lot H2)
       await U.spiele("baustellen-checkliste-r2", async () => {
         const a = L.abgleich || {};
         const lu = { ...basis, abgleich: a.klasse, pastille: a.pastille, akte_anlegen_present: a.anlegen, numero: a.akte };
-        if (a.anlegen) {
+        if (!a.anlegen) return { statut: "BLOCKED", lu, grund: `${BAUSTELLE} a deja son AKTE (ou le rapprochement n est pas « sans Akte ») : checkliste.akte-anlegen n est pas pose ; semis : un chantier sans AKTE` };
+        if (process.env.JOSAN_U310_JETABLE !== "1") {
           return { statut: "BLOCKED", lu, grund: "checkliste.akte-anlegen est present, mais le geste tire un numero au compteur et range une AKTE sans porte de retour (aktenRepository n a aucune suppression) : non joue sur un chantier de la campagne ; semis a decider : un chantier U310 sans AKTE ET une porte de retrait" };
         }
-        return { statut: "BLOCKED", lu, grund: `${BAUSTELLE} a deja son AKTE (ou le rapprochement n est pas « sans Akte ») : checkliste.akte-anlegen n est pas pose ; semis : un chantier U310 sans AKTE, et une porte de retrait de l AKTE pour defaire le geste` };
+        const k = await klick(page, '[data-anker="checkliste.akte-anlegen"]');
+        if (!k.ok) return { statut: "FAIL", lu, grund: `checkliste.akte-anlegen : ${k.grund}` };
+        const w = await warte(page, () => { const e = document.querySelector('[data-anker="checkliste.abgleich"] .ckl-akte'); const t = e ? (e.textContent || "").trim() : ""; return { ok: /\d/.test(t), t }; }, null, { sekunden: 30 });
+        L = await cklLesen(page);
+        lu.apres = { numero: w.t || null, abgleich: L.abgleich };
+        return w.ok ? { statut: "PASS", lu } : { statut: "FAIL", lu, grund: "apres checkliste.akte-anlegen, aucun numero n apparait dans checkliste.abgleich" };
       });
 
-      // ---- r7 : « Entwurf ins Postfach » ; irreversible, jamais joue ici
+      // ---- r7 : « Entwurf ins Postfach » ; irreversible sur le staging, joue seulement dans le monde jetable (lot H2)
       await U.spiele("baustellen-checkliste-r7", async () => {
+        L = await cklLesen(page);
         const lu = { ...basis, aktionen_present: L.aktionen, entwurf_present: L.entwurf, versions_lues: L.versionen };
-        return { statut: "BLOCKED", lu, grund: "checkliste.entwurf-speichern range une version dans la Dokumentenablage (dokumentAblage.nachfuehren) ; la Dokumentenablage n a pas de suppression (seulement archivieren, zustand, versionAnlegen) : non joue sur un chantier de la campagne ; semis a decider : un chantier U310 et une porte de retrait du document" };
+        if (process.env.JOSAN_U310_JETABLE !== "1") {
+          return { statut: "BLOCKED", lu, grund: "checkliste.entwurf-speichern range une version dans la Dokumentenablage (dokumentAblage.nachfuehren) ; la Dokumentenablage n a pas de suppression (seulement archivieren, zustand, versionAnlegen) : non joue sur un chantier de la campagne ; semis a decider : un chantier U310 et une porte de retrait du document" };
+        }
+        if (!L.entwurf) return { statut: "FAIL", lu, grund: "checkliste.entwurf-speichern absent alors que le dossier est choisi" };
+        const vor = L.versionen || 0;
+        const k = await klick(page, '[data-anker="checkliste.entwurf-speichern"]');
+        if (!k.ok) return { statut: "FAIL", lu, grund: `checkliste.entwurf-speichern : ${k.grund}` };
+        const w = await warte(page, (n) => ({ ok: document.querySelectorAll('[data-anker="checkliste.versionen"] [data-anker="checkliste.version-oeffnen"]').length > n }), vor, { sekunden: 30 });
+        L = await cklLesen(page);
+        lu.versions_apres = L.versionen;
+        return w.ok ? { statut: "PASS", lu } : { statut: "FAIL", lu, grund: `apres checkliste.entwurf-speichern, checkliste.versionen ne gagne aucune version (${vor} -> ${L.versionen})` };
       });
 
       // ---- r8 : a 375 px, une colonne ; checkliste.aktionen colle au bas

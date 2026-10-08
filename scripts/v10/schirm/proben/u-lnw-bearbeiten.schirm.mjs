@@ -27,6 +27,7 @@
 import { assurerAdministrator, aufDerMaison, menuAbwarten, evaluateGeduldig } from "./_a9-navi.mjs";
 import { ladewacheSchliessen } from "../ladewache.mjs";
 import { rezepteVon, rezeptErgebnis } from "./_u-beweis.mjs";
+import { wahlSetzen } from "./_josan-wahl.mjs";
 
 const SCHIRM = "lnw-bearbeiten";
 const B01 = process.env.JOSAN_U310_BAUSTELLE || "VT2609-B01"; // Wortlaut 455 lot H : la Baustelle se règle, la sonde ne vise plus un seul monde
@@ -141,18 +142,19 @@ async function lnwDokumentOeffnen(page, o) {
   }
   const sch = await warte(page, () => ({ ok: !!document.querySelector('[data-anker="ln.lnw-vorbereitung"] [data-anker="lnw.baustelle-waehlen"]') }), null, 20000);
   if (!sch.ok) return { ok: false, grund: "lnw.baustelle-waehlen absent 20 s apres l onglet" };
-  const mis = await evaluateGeduldig(page, (nom) => {
-    const s = document.querySelector('[data-anker="lnw.baustelle-waehlen"]');
-    const opt = [...s.options].find((x) => (x.textContent || "").includes(nom));
-    if (!opt) return { ok: false, grund: `${nom} absent du choix de Baustelle` };
-    if (s.value !== opt.value) {
-      const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-      setter.call(s, opt.value);
-      s.dispatchEvent(new Event("change", { bubbles: true }));
-    }
-    return { ok: true };
-  }, B01);
+  // Clause 459 : le choix de Baustelle est une JosanWahl (ancre sur le bouton, options feuille ouverte).
+  const gew = await wahlSetzen(page, '[data-anker="lnw.baustelle-waehlen"]', B01);
+  const mis = gew.ok ? { ok: true } : { ok: false, grund: `${B01} absent du choix de Baustelle (${gew.grund})` };
   if (!mis.ok) return mis;
+  // WORTLAUT 473, LOT H2 : monde jetable (démo locale) seulement, la préparation se pose par « Vorbereitung anlegen ».
+  if (process.env.JOSAN_U310_JETABLE === "1") {
+    const schon = await evaluateGeduldig(page, () => [...document.querySelectorAll('[data-anker="lnw.schirm"] [data-testid^="lnwv-oeffnen-"]')].some((x) => !x.disabled));
+    if (!schon) {
+      const a = await klick(page, '[data-anker="lnw.schirm"] [data-testid^="lnwv-anlegen-"]:not([disabled])');
+      if (!a.ok) return { ok: false, grund: `aucune préparation et « Vorbereitung anlegen » refusé : ${a.grund}` };
+      await schlaf(2500);
+    }
+  }
   const knopf = await warte(page, () => ({ ok: [...document.querySelectorAll('[data-anker="lnw.schirm"] [data-testid^="lnwv-oeffnen-"]')].some((x) => !x.disabled) }), null, 20000);
   if (!knopf.ok) return { ok: false, grund: "aucun « Öffnen » actif pour B01 : la preparation semee n est pas ouvrable" };
   const k = await klick(page, '[data-anker="lnw.schirm"] [data-testid^="lnwv-oeffnen-"]:not([disabled])');

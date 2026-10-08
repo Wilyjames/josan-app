@@ -42,7 +42,11 @@ const A = (a) => `[data-anker="${a}"]`;
 const ZE = A("ze-schirm");
 const schlaf = (ms) => new Promise((r) => setTimeout(r, ms));
 const kurz = (e) => String((e && e.message) || e).slice(0, 240);
-const istU310 = (s) => new RegExp(`^\\s*${MARKE}\\b`, "i").test(String(s || ""));
+// WORTLAUT 473, LOT H2 : dans le monde JETABLE (démo locale, JOSAN_U310_JETABLE=1, posé par
+// lot-h-probe-lokal.mjs), toute ligne du semis est jouable : le monde renaît au chargement suivant.
+// Sur le staging partagé, seule une ligne marquée « U310 » l'est, comme avant.
+const JETABLE = process.env.JOSAN_U310_JETABLE === "1";
+const istU310 = (s) => (JETABLE ? String(s || "").trim() !== "" : new RegExp(`^\\s*${MARKE}\\b`, "i").test(String(s || "")));
 
 // ------------------------------------------------------------
 //  LE JUGE : un verdict par recette, une fois, et les oubliees nommees.
@@ -483,19 +487,37 @@ export const probe = {
       return { statut: "PASS", lu };
     });
 
-    // U-ZE-12 se LIT ici ; il ne clique jamais une sortie.
+    // U-ZE-12. La porte Durchfuehrung n a pas d hote pour les sorties : elle donne la seconde lecture
+    // (« ohne Ziel »). Depuis le 01.10 (clause 311 ③), la porte LN passe `onExport` avec exportZiele ["lnw"] :
+    // « An die LNW-Vorbereitung » ouvre l onglet LNW-Vorbereitung du meme ecran, sans rien ecrire. La sonde
+    // y lit la premiere lecture (« Übergeben. ») et, sur la meme porte, le refus de la sortie qu elle ne
+    // recoit pas. Lot H2, 08.10.2026 : l effet de la sortie est connu, donc le clic est permis.
     await rezept(R, "U-ZE-12", async () => {
       if (!df.ok) return { statut: "BLOCKED", grund: df.grund };
       const l = await ze(page);
-      const lu = { nachweis: l.exportNachweis, lnw: l.exportLnw };
+      const lu = { porte_durchfuehrung: { nachweis: l.exportNachweis, lnw: l.exportLnw } };
       if (!l.exportNachweis || !l.exportLnw) return { statut: "FAIL", lu, grund: "ze-export-nachweis ou ze-export-lnw absent de l en-tete" };
-      const ohneZiel = (b) => b.aus && /ohne Ziel/i.test(b.title);
-      if (ohneZiel(l.exportNachweis) && ohneZiel(l.exportLnw))
-        return { statut: "BLOCKED", lu, grund: "les deux sorties sont fermees et disent « ohne Ziel » (seconde lecture faite) ; la premiere lecture, « Uebergeben. », n a pas d objet : aucune des cinq portes ne passe `onExport` a la Zeiterfassung (App.jsx l.4786, 4873, 14379, 17826 ; LnManagementView l.1224)" };
-      if (!l.exportNachweis.aus || !l.exportLnw.aus)
-        return { statut: "BLOCKED", lu, grund: "une sortie est ouverte : un hote la recoit, mais la sonde ne clique pas une sortie dont elle ne connait pas l effet (a jouer a la main)" };
-      return { statut: "FAIL", lu, grund: `les sorties sont fermees sans le motif attendu (« ${l.exportNachweis.title} »)` };
+      const ohneZiel = (b) => b && b.aus && /ohne Ziel/i.test(b.title);
+      if (!ohneZiel(l.exportNachweis) || !ohneZiel(l.exportLnw))
+        return { statut: "FAIL", lu, grund: "a la porte Durchfuehrung, qui n a pas d hote, une sortie ne dit pas « ohne Ziel »" };
+      const n = await zurLnZeit(page, o);
+      if (!n.ok) return { statut: "BLOCKED", lu, grund: `porte LN non atteinte : ${n.grund}` };
+      const ln = await ze(page);
+      lu.porte_ln = { nachweis: ln.exportNachweis, lnw: ln.exportLnw };
+      if (!ln.exportLnw || ln.exportLnw.aus) return { statut: "FAIL", lu, grund: "a la porte LN, « An die LNW-Vorbereitung » reste fermee alors que l hote la recoit" };
+      if (!ohneZiel(ln.exportNachweis)) return { statut: "FAIL", lu, grund: "a la porte LN, la sortie « Nachweis » que l hote ne recoit pas ne dit pas « ohne Ziel »" };
+      const k = await klick(page, [[ZE, ln.rootI], [A("ze-export-lnw"), 0]]);
+      if (!k.ok) return { statut: "BLOCKED", lu, grund: `ze-export-lnw : ${k.grund}` };
+      const m = await warte(page, () => {
+        const t = (document.querySelector('[data-anker="ze-meldung"]') || {}).textContent || "";
+        const tl = [...document.querySelectorAll('[data-testid="toast"]')].map((x) => x.textContent.trim());
+        return { ok: /Übergeben\./.test(t) || tl.some((x) => /Übergeben\./.test(x)), meldung: t.trim(), toasts: tl.slice(0, 3) };
+      }, null, 8);
+      lu.apres_clic = { meldung: m.meldung, toasts: m.toasts, onglet_lnw: await evaluateGeduldig(page, () => !!document.querySelector('[data-anker="ln.lnw-vorbereitung"]')) };
+      return m.ok ? { statut: "PASS", lu } : { statut: "FAIL", lu, grund: "« An die LNW-Vorbereitung » cliquee, l ecran ne dit pas « Übergeben. »" };
     });
+    // Retour a la porte Durchfuehrung : les recettes d ecriture qui suivent y jouent.
+    if (df.ok) { const r = await zurDfZeit(page, o); if (!r.ok) { df.ok = false; df.grund = `retour a la porte Durchfuehrung : ${r.grund}`; } }
 
     // ---- LES ECRITURES, SUR UN KASTEN U310 SEULEMENT ----
     if (df.ok) merk.u310 = u310Kaesten(await ze(page));

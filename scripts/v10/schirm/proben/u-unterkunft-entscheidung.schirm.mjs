@@ -222,7 +222,7 @@ async function entscheidungOeffnen(page, o) {
 /** L'index courant du cas U310 (la liste se re-rend après chaque geste). */
 const u310Index = (page) => page.evaluate((sel) => [...document.querySelectorAll(sel)].findIndex((f) => {
   const k = f.querySelector(".uke-fall-kopf");
-  return /U310/.test(k ? k.textContent || "" : "");
+  return f.dataset.u310 === "1" || /U310/.test(k ? k.textContent || "" : "");
 }), FALL);
 
 /** Un champ patient (GeduldigesFeld) : focus et valeur, PUIS sortie du champ
@@ -293,7 +293,7 @@ async function festhalten(page, haus) {
   }
   const k = await imFall(page, i, "festhalten");
   if (!k.ok) return k;
-  const fest = await warten(page, (sel) => [...document.querySelectorAll(sel)].some((f) => /U310/.test((f.querySelector(".uke-fall-kopf") || {}).textContent || "") && f.querySelector('[data-anker="unterkunft-entscheidung.fall.festgehalten"]')), [FALL], 20000);
+  const fest = await warten(page, (sel) => [...document.querySelectorAll(sel)].some((f) => (f.dataset.u310 === "1" || /U310/.test((f.querySelector(".uke-fall-kopf") || {}).textContent || "")) && f.querySelector('[data-anker="unterkunft-entscheidung.fall.festgehalten"]')), [FALL], 20000);
   return fest.ok ? { ok: true } : { ok: false, grund: "la décision n apparaît pas (fall.festgehalten) 20 s après fall.festhalten" };
 }
 
@@ -309,7 +309,7 @@ async function zuruecknehmen(page) {
   if (!offen.ok) return { ok: false, ohne, grund: "avec un motif, fall.zuruecknehmen reste grisé" };
   const k = await imFall(page, i, "zuruecknehmen");
   if (!k.ok) return { ok: false, ohne, grund: k.grund };
-  const weg = await warten(page, (sel) => [...document.querySelectorAll(sel)].some((f) => /U310/.test((f.querySelector(".uke-fall-kopf") || {}).textContent || "") && !f.querySelector('[data-anker="unterkunft-entscheidung.fall.festgehalten"]')), [FALL], 20000);
+  const weg = await warten(page, (sel) => [...document.querySelectorAll(sel)].some((f) => (f.dataset.u310 === "1" || /U310/.test((f.querySelector(".uke-fall-kopf") || {}).textContent || "")) && !f.querySelector('[data-anker="unterkunft-entscheidung.fall.festgehalten"]')), [FALL], 20000);
   return weg.ok ? { ok: true, ohne } : { ok: false, ohne, grund: "la décision U310 est encore tenue 20 s après fall.zuruecknehmen" };
 }
 
@@ -378,6 +378,9 @@ export const probe = {
         lu.sans_choix = frei.festhalten;
         if (!frei.festhalten.disabled || !frei.festhalten.title) return { statut: "FAIL", lu, grund: `sans choix, fall.festhalten rend ${JSON.stringify(frei.festhalten)} (attendu : grisé avec motif)` };
       }
+      // Lot H2 : dans le monde jetable (démo locale), le premier cas sans décision devient le cas joué ;
+      // il est marqué dans le DOM (data-u310) pour que la sonde le retrouve après chaque rendu.
+      if (process.env.JOSAN_U310_JETABLE === "1") await page.evaluate((sel) => { const f = [...document.querySelectorAll(sel)].find((x) => !x.querySelector('[data-anker="unterkunft-entscheidung.fall.festgehalten"]')); if (f) f.dataset.u310 = "1"; }, FALL);
       const i0 = await u310Index(page);
       if (i0 < 0) return { statut: "BLOCKED", lu, grund: "aucun cas U310 (chantier ou personne « U310 ») dans la liste : semer un Kasten U310 éloigné sur plusieurs jours consécutifs avec une personne, et une maison de JOSAN (Unterkunft U310) pour la moitié « Zuordnung »" };
       const c0 = faelle[i0];

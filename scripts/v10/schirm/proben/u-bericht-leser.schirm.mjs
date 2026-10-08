@@ -39,6 +39,10 @@ import { assurerAdministrator, aufDerMaison, menuAbwarten, evaluateGeduldig } fr
 import { rezepteVon, rezeptErgebnis } from "./_u-beweis.mjs";
 
 const SCHIRM = "bericht-leser";
+// Lot H2 (08.10.2026) : dans le monde jetable (démo locale, JOSAN_U310_JETABLE=1), tout rapport du semis se joue.
+const JETABLE = process.env.JOSAN_U310_JETABLE === "1";
+const MARKE_SUCHE = JETABLE ? "" : "U310";
+const istMarke = (x) => JETABLE || /^U310/i.test(x);
 
 // ---- les outils communs du groupe 4 (recopiés dans chaque sonde u-*) ------
 const PROFIL = "master";
@@ -253,9 +257,9 @@ async function schliessen(page) {
 
 /** Un U310 déjà lu : le geste d'ouverture n'écrit plus rien pour ce lecteur. */
 async function u310Gelesen(page) {
-  const f = await filtern(page, "gelesen", "U310");
+  const f = await filtern(page, "gelesen", MARKE_SUCHE);
   if (!f.ok) return { ok: false, grund: f.grund };
-  const i = f.liste.titel.findIndex((x) => /^U310/i.test(x));
+  const i = f.liste.titel.findIndex((x) => istMarke(x));
   return i >= 0 ? { ok: true, index: i, liste: f.liste } : { ok: false, liste: f.liste, grund: "aucun rapport U310 à l état « gelesen » : semer un rapport dont le titre commence par « U310 », l ouvrir une fois sous le master" };
 }
 
@@ -369,9 +373,9 @@ export const probe = {
     //  bl-r4 · « Gelesen » est un accusé, pas un état inventé (U310 « neu », consommé)
     // ---------------------------------------------------------------
     await spielen(o, gespielt, "bl-r4", async () => {
-      const f = await filtern(page, "neu", "U310");
+      const f = await filtern(page, "neu", MARKE_SUCHE);
       if (!f.ok) return { statut: "BLOCKED", grund: f.grund };
-      const i = f.liste.titel.findIndex((x) => /^U310/i.test(x));
+      const i = f.liste.titel.findIndex((x) => istMarke(x));
       if (i < 0) return { statut: "BLOCKED", lu: { liste_filtree: f.liste }, grund: "aucun rapport U310 jamais ouvert (état « neu ») : en semer un (titre préfixé « U310 ») ; la recette le consomme, il faut le ressemer avant chaque tour" };
       const auf = await oeffnen(page, i);
       if (!auf.ok) return { statut: "FAIL", grund: auf.grund };
