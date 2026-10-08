@@ -22,34 +22,43 @@
 //  que le remplissage n'a pas encore eu lieu). Confondre les deux, c'est
 //  exactement la faute que cette maison a payée sous le nom du garde-fou qui
 //  cache le manque.
+//
+//  08.10.2026, LOT 523 (classe A, audit LAUF 3). LA TABLE N'AVAIT PAS
+//  D'ECRIVAIN. Rien ne remplit public.schulungen pour un homme : la
+//  Verwaltung ecrit dans state:verwaltung, et son miroir vers la table ne
+//  porte ni mitarbeiter_id ni ne part sans le drapeau des tables. L'ecran
+//  disait donc « Noch keine » a un homme instruit. La source lue est
+//  desormais celle que la Verwaltung ECRIT (state:verwaltung, lisible par
+//  tout compte connecte depuis que le medical vit dans state:personalakte,
+//  n°403), filtree sur le dossier de l'appelant : voir unterweisung-zeilen.js
+//  pour la mesure et le motif. La table reste un complement, sans doublon.
 // ============================================================
 import { supabase } from "../supabase.js";
+import { sGet } from "./storage.js";
 // Le calcul d'echeance vit seul, sans client : un banc doit le lire sans DOM.
 import { unterweisungStand } from "./unterweisung-stand.js";
+import { UNTERWEISUNG_QUELLE, unterweisungenAusAblage, tabellenZeilenErgaenzen } from "./unterweisung-zeilen.js";
 export { unterweisungStand };
 
-/** Les Unterweisungen du compte connecté, lues à la table.
- *  Rend `{ ok, zeilen, grund }` — `ok: false` veut dire « je n'ai pas pu
- *  regarder », jamais « il n'y en a pas ». */
-export async function eigeneUnterweisungen() {
-  if (!supabase) return { ok: false, zeilen: [], grund: "kein Server" };
+/** Les Unterweisungen du Mitarbeiter `maId` (le dossier du compte connecte).
+ *  Rend `{ ok, zeilen, grund }` : `ok: false` veut dire « je n'ai pas pu
+ *  regarder » et `grund` nomme la source et la cause, jamais « il n'y en a
+ *  pas ». */
+export async function eigeneUnterweisungen(maId) {
+  let ablage;
+  try { ablage = await sGet(UNTERWEISUNG_QUELLE, null); }
+  catch { ablage = null; }
+  const r = unterweisungenAusAblage(ablage, maId);
+  if (!r.ok || !supabase) return r;
+  // Complement : les lignes que la politique schulungen_eigene_select rend a
+  // l'appelant. Un refus ici ne fait pas mentir le magasin, deja lu.
   try {
     const { data, error } = await supabase
       .from("schulungen")
-      .select("id,thema,datum,ablauf_am,notiz")
+      .select("id,source_key,thema,datum,ablauf_am,notiz")
       .order("datum", { ascending: false })
       .limit(100);
-    if (error) return { ok: false, zeilen: [], grund: error.message || "Abfrage abgelehnt" };
-    const zeilen = (data || []).map((z) => ({
-      id: z.id,
-      thema: z.thema || "",
-      datum: z.datum || null,
-      ablaufAm: z.ablauf_am || null,
-      notiz: z.notiz || null,
-      ...unterweisungStand(z.ablauf_am),
-    }));
-    return { ok: true, zeilen, grund: null };
-  } catch (e) {
-    return { ok: false, zeilen: [], grund: String((e && e.message) || e).slice(0, 160) };
-  }
+    if (error) return r;
+    return tabellenZeilenErgaenzen(r, data || []);
+  } catch { return r; }
 }

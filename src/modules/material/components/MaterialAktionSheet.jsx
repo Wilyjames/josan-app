@@ -251,9 +251,17 @@ export default function MaterialAktionSheet({ artikel, bewegungen, baustellen = 
               {/* S38 (11.09.2026) — SOURCE UNIQUE : `einheitSperre` est déjà la
                   phrase affichée au-dessus ; chaque bouton reprend CELLE qui
                   le concerne, et la liste vide a la sienne. */}
+              {/* LOT 523 (08.10.2026, audit LAUF 3, classe C) : sans plan du
+                  jour, la Baustelle n'est plus presélectionnée. Elle prenait la
+                  PREMIERE de la liste, que personne n'avait choisie, et une
+                  Ausgabe pouvait partir sur un chantier que personne n'avait
+                  désigné. Le champ demande son choix (« Baustelle wählen ») et
+                  la serrure dit « Fehlt: Baustelle » tant qu'il est vide. Avec
+                  une vorgabe du plan, le préremplissage reste : il vient d'une
+                  décision. */}
               <button className="btn-prim" disabled={!!einheitAusgabeFehler}
                 title={einheitAusgabeFehler ? tt(einheitAusgabeFehler) : ""}
-                onClick={() => { setModus("ausgabe"); setBaustelle(vorgabe?.baustelle || baustellen[0] || ""); setMenge(einheitNr ? "1" : (vorgabe?.menge ? String(vorgabe.menge) : "")); }}>➡ {tt("Materialausgabe starten")}</button>
+                onClick={() => { setModus("ausgabe"); setBaustelle(vorgabe?.baustelle || ""); setMenge(einheitNr ? "1" : (vorgabe?.menge ? String(vorgabe.menge) : "")); }}>➡ {tt("Materialausgabe starten")}</button>
               <button className="btn-ghost" disabled={!draussenListe.length || !!einheitRueckgabeFehler}
                 title={einheitRueckgabeFehler ? tt(einheitRueckgabeFehler)
                   : (!draussenListe.length ? tt("Von diesem Artikel ist nichts draußen") : "")}
