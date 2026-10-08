@@ -8812,3 +8812,96 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
 « au niveau de ersatzt vorschlag..ca doit etre verborgen » (08.10.2026, Wilfrid, CEO, vers 8 h 18, même fenêtre)
 
 [→ (490) LE PLANUNGSASSISTENT S'OUVRE REPLIÉ : TOUS LES JOURS FERMÉS PAR DÉFAUT, LA FLÈCHE LES OUVRE, ET « ERSATZ VORSCHLAGEN » EST CACHÉ AVEC EUX. Reçu le 08.10.2026. Lecture : « au niveau de wochenplan vorschlagen » désigne le panneau Planungsassistent du Wochenplan (celui qui porte « Woche vorschlagen ») ; « juste ça » borne l'ordre à ce panneau, les autres dépliants de la Dispo (Planungsqualität, Entfernungs-Matrix, Optimierbar) ne sont pas touchés. « Ersatz vorschlagen » n'est pas une section : c'est le bouton posé sur la ligne d'un conflit, à l'intérieur du groupe d'un jour ; il est donc caché par le repli du jour, et il reparaît quand on ouvre le jour par la flèche. Ce qui était : les jours s'ouvraient tous quand la liste comptait huit postes ou moins, et seul le premier quand elle était plus longue (`lang && i > 0`). Exécution : `PlanungsPanel.jsx`, `istZu` rend `true` par défaut pour tout jour que la personne n'a pas ouvert ; l'en-tête du jour garde ses comptes (conflits, postes ouverts), donc rien n'est caché sans être compté. Un jour ouvert à la main reste ouvert tant que le panneau vit (`zuTunZu`, mémoire du panneau, comme avant). Posé sur la branche w489-cockpit-kurve avec la clause 489, même départ.]
+
+[Clauses 484 et 485, exécution. CHAÎNE 8 FAITE : 8f6c693bd en ligne sur les deux mondes le 08.10.2026 à 8 h 41, paquet index-CTXytXpQ.js, Version IDs staging b44045ba-e06d-4578-a8af-50bbc43e3e95 et production e49128eb-f3f0-4474-946f-9d62b56ffeef, une seule commande deploy:beide, DEPLOY_EXIT=0, témoin .deploy-zeuge.json. Tête testée : fa432604b (démo 484, portrait 474, garde D1 et budget f2, notifications 477, dossier) ; suite complète de 8 h 03 à 8 h 28, seule sur la machine, 2 rouges sur 29 533 : flex-zeilen.sweep (code du 474 : le titre pa2-zeile>dispo-falte-titel sans plancher de lecture, corrigé par min-width:min(100%,14ch) dans styles.js, registre flex-zeilen.json régénéré) et smart-beifahrer-plan (banc qui épinglait une fin de signature, élargi avec motif) ; correction 8f6c693bd, son équivalent rebasé sur le socle 67549a312 ; rejoués seuls 3 bancs puis 43 bancs des planchers, 1 017 tests verts ; lint zéro sur 26 fichiers. 489 et 490 (cockpit, Planungsassistent replié) posés à 8 h 06 et 8 h 15, APRÈS le départ de la suite : NON déployés, selon l'ordre « après le démarrage, tu ne bouges plus de tête » ; le banc wortlaut-474-portrait qui exigeait le bloc 474 en dernier accepte désormais des blocs WORTLAUT de numéro supérieur (bb2cb8f61). Sondes à partir de 8 h 45 : les deux mondes servent index-CTXytXpQ.js et sw.js le porte ; 39 marques sur 39 sur les deux mondes, 235 morceaux, 0 illisible (sonde marken-lesen-kette8.mjs, liste corrigée : nurOriginal retiré, nav.link-kopieren) ; démo 484 et portrait 474 lus dans le paquet servi ; porte du staging dans un profil neuf à 375 et 1 280 px : 0 select, mot de passe présent, pas de débordement. Vérifié par la coordination à 8 h 47 : josan-cockpit.de et le staging servent index-CTXytXpQ.js. Prochaine bascule, chaîne 8 bis : 489, 490, bb2cb8f61 et le film du Mitarbeiter (486), avec leur suite complète.]
+
+[Clauses 486, 489 et 490, coordination, 08.10.2026 à 8 h 55. CHAÎNE 8 BIS LANCÉE sur la tête du socle (au moins 3ad335c2f) avec le cockpit 489, le Planungsassistent replié 490, les rouges rebasés 67549a312 et le banc du portrait bb2cb8f61 : suite complète seule, build, deploy:beide, sondes. Décision (456) : le cockpit validé par Wilfrid (« super genau muss es sein et ca ne doit plus changer ») n attend pas le film, dont la pose est annoncée vers 10 h 30 (DE 2/3 rendus à 8 h 49, TR à suivre) ; le film devient la CHAÎNE 8 TER, toujours en avant-dernière position avant la Seitenabdeckung (486 tenu). Pose du film acceptée dans le dépôt : six mp4 (trois parties par langue, de et tr, chacun sous 25 Mo, 60 à 70 Mo au total) et deux posters, en UN commit à part du lecteur, pour qu'une réécriture future vers un stockage objet (R2) puisse l'ôter ; la dette R2 est nommée, aucun bucket sans Wilfrid.]
+
+« Bon enleve cela dws profil..donne les mois juste ixi en tellechargement » (08.10.2026, Wilfrid, CEO, à 9 h 05, dans la fenêtre de coordination, en réponse à la question du stockage des six vidéos du film du Mitarbeiter)
+
+« Ca va peser pour rien dans l app » (08.10.2026, Wilfrid, CEO, à 9 h 06, dans la fenêtre de coordination, même sujet)
+
+« Les videos u me les donnes juste ici sans les mettres dans l app chez les mitarbeiter » (08.10.2026, Wilfrid, CEO, à 9 h 08, dans la fenêtre de coordination, même sujet)
+
+[→ (491) LE FILM DU MITARBEITER NE VA PAS DANS L'APP : IL EST RETIRÉ DES
+   PROFILS, ET LES VIDÉOS SONT REMISES À WILFRID ICI, EN TÉLÉCHARGEMENT.
+   Reçu le 08.10.2026. Conséquences : aucun lecteur vidéo, aucun bouton,
+   aucune clé i18n, aucun mp4 ni poster n'entrent dans le dépôt ni dans un
+   paquet déployé ; la chaîne 8 ter (film) est annulée, la chaîne 9
+   (Seitenabdeckung) suit directement la 8 bis ; la question R2 tombe. Les
+   fichiers mp4 (trois parties par langue, allemand et turc) sont livrés à
+   Wilfrid en téléchargement par la fenêtre vidéo, au fur et à mesure des
+   rendus. Le concept docs/KONZEPT-VIDEO-MITARBEITER-2026-10-08.md reste
+   comme chronique ; le Tutorial et les livrets du Mitarbeiter ne sont pas
+   remplacés par le film dans l'app.]
+
+[Clauses 489 et 490, exécution. CHAÎNE 8 BIS FAITE : 3ad335c2f en ligne sur les deux mondes le 08.10.2026 à 9 h 16, paquet index-Ciki54au.js, Version IDs staging e57fadf1-6d83-49b7-ac0b-22b7110a05b4 et production 63130d0e-f34c-4b1c-86ce-67fbd9078123, une seule commande deploy:beide, DEPLOY_EXIT=0, témoin .deploy-zeuge.json. Suite complète de 8 h 50 à 9 h 13, seule sur la machine : 2 061 fichiers verts, 29 534 cas verts, aucun rouge, aucune correction. Lint zéro sur les quatre fichiers changés depuis 8f6c693bd. Sondes à 9 h 21 : les deux mondes servent index-Ciki54au.js et sw.js le porte ; 41 marques sur 41 sur les deux mondes, 235 morceaux, 0 illisible ; le cockpit 489 se lit par --kurve-rund et --kurve-tiefe:220px dans le paquet servi ; le 490 se lit dans PlanungsPanel par la forme repliée par défaut, l'ancienne forme a disparu ; porte du staging dans un profil neuf à 375 et 1 280 px : 0 select, mot de passe présent, pas de débordement. flex-zeilen.json régénéré et commité (30daf6c54). Vérifié par la coordination à 9 h 24 : josan-cockpit.de et le staging servent index-Ciki54au.js. En ligne désormais, depuis la chaîne 6 de 3 h 58 : 7 bis (socle de la nuit), 8 (démo 484, portrait 474, D1, notifications 477, dossier), 8 bis (cockpit 489, Planungsassistent replié 490). Le film (491) ne va pas dans l'app. Reste la chaîne 9, la Seitenabdeckung.]
+
+« les schreenshot sont tres moches et pas professionelle..reprend les schreenshot..l application est tres moderne et tres beau...le film est moches  et il doit etre diviser meme en 6 parties et pas melanger...dabord start bref ca doit etre diviser par theme...s il fat 13 video fai les 13...s il faut moins ..fait moins...mais les schreenhshot et le darstellung sur le tel est tres tres moche....les captures doivent etre moderne...premium...faiat ca avec fabie 5.1 » (08.10.2026, Wilfrid, CEO, à 9 h 30, dans la fenêtre de coordination, après avoir regardé les parties 1 et 2 du film allemand)
+
+[→ (492) LE FILM DU MITARBEITER EST À REFAIRE : LES CAPTURES D'ÉCRAN SONT
+   LAIDES ET NON PROFESSIONNELLES, ELLES SE REPRENNENT ; L'APPLICATION EST
+   MODERNE ET BELLE, LES CAPTURES DOIVENT L'ÊTRE AUSSI, MODERNES ET PREMIUM ;
+   LE FILM SE DIVISE PAR THÈME, UNE VIDÉO PAR THÈME, SANS MÉLANGE (D'ABORD
+   « START », BREF), SIX, TREIZE OU MOINS SELON LES THÈMES ; LE TRAVAIL SE
+   FAIT AVEC FABLE 5.1. Reçu le 08.10.2026. Lu avec 491 : les vidéos restent
+   hors de l'app et sont remises à Wilfrid en téléchargement. Ce qui est
+   refusé : les parties 1 et 2 allemandes livrées à 8 h 34 et 8 h 47 (deux
+   parties qui mélangent plusieurs thèmes, captures du téléphone ternes).
+   Ce qui est attendu : des captures prises sur l'app telle qu'elle est en
+   ligne (paquet index-Ciki54au.js, cockpit 489, portrait 474, démo 484),
+   en vrai cadre de téléphone, nettes, au thème et à la lumière de l'app,
+   sans élément de test visible ; un découpage par thème (Start, Plan,
+   Schicht, Zeiterfassung, Dokumente, Anträge, Chat, etc.), chaque vidéo
+   courte et close sur son thème ; la première, « Start », brève. Les rendus
+   en cours (DE Teil 3, TR) s'arrêtent : ils reproduiraient le défaut.]
+
+« fait tout les films video avecfabie 5.1..prend les captures premium et rafiner...le tel doit etre moderne...la disposition de l app raffiner et moderne...premim chic » (08.10.2026, Wilfrid, CEO, à 9 h 36, dans la fenêtre de coordination, confirmation de 492)
+
+[→ (493) TOUS LES FILMS VIDÉO SE FONT AVEC FABLE 5.1 ; LES CAPTURES SONT
+   PREMIUM ET RAFFINÉES ; LE TÉLÉPHONE MONTRÉ EST MODERNE ; LA DISPOSITION DE
+   L'APP À L'ÉCRAN EST RAFFINÉE ET MODERNE, PREMIUM, CHIC. Reçu le
+   08.10.2026. Exécution : le lot du film passe de la fenêtre vidéo à un agent
+   Fable 5.1 lancé par la coordination, qui reprend les scripts existants
+   (scripts/handbuch/video-bilder.mjs, output/video-mitarbeiter : drehbuch.json,
+   captures.json, bilder, scènes, voix) mais refait les captures sur l'app en
+   ligne (index-Ciki54au.js, cockpit 489, portrait 474, tête Mitarbeiter
+   redessinée 443 et 447, démo 484), au vrai cadre d'un téléphone moderne,
+   nettes (échelle 3), sans flou ni voile qui ternit l'écran, sans bandeau de
+   test, avec des données de démo pleines ; une planche de six à huit
+   captures est soumise à Wilfrid pour son oui avant tout montage ; puis une
+   vidéo par thème, la première « Start » brève, livrées en téléchargement dans
+   la fenêtre de coordination (491). Constat de la coordination sur les
+   images refusées : les captures datent de 4 h du matin, avant le portrait
+   474 et la tête Mitarbeiter redessinée ; le téléphone est petit dans le
+   cadre, l'écran est assombri par le halo au point que l'app paraît terne,
+   et l'ancienne tête « GUTEN MORGEN » dense y apparaît encore.]
+
+« non le menu en bas du tel n es pas ok » (08.10.2026, Wilfrid, CEO, à 9 h 40, dans la fenêtre de coordination, devant les captures du film : la barre du bas du Mitarbeiter, Heute, Plan, Stunden, Chat, Material, Anträge, Profil)
+
+[→ (494) LE MENU DU BAS DU TÉLÉPHONE (LA BARRE DES ONGLETS DU MITARBEITER) N EST PAS BON. Reçu le 08.10.2026. Sur les captures refusées, la barre est coupée aux deux bords (« ute », « fil ») et serrée à sept entrées ; à vérifier sur l app en ligne à 360, 375 et 412 px avant de trancher si c est la capture ou l app. Lu avec 443 (menu mobile moins dense), 447 (compte Mitarbeiter redessiné) et 476 (respiration du menu).]
+
+« sur ton tel l app a l air trop serrer et touffu » (08.10.2026, Wilfrid, CEO, à 9 h 42, dans la fenêtre de coordination)
+
+« u dois corriger ca...sur ton tel tt doit etre moderne  et beau » (08.10.2026, Wilfrid, CEO, à 9 h 42, même sujet)
+
+« corrige ca... » (08.10.2026, Wilfrid, CEO, à 9 h 43, même sujet)
+
+[→ (495) SUR LE TÉLÉPHONE, L'APP DU MITARBEITER A L'AIR TROP SERRÉE ET
+   TOUFFUE : À CORRIGER, TOUT DOIT Y ÊTRE MODERNE ET BEAU. Reçu le
+   08.10.2026, devant les captures du film (prises à 4 h sur l'ancien paquet)
+   et confirmé comme ordre sur l'app elle-même. Lu avec 443 (menu mobile
+   trop serré, app Mitarbeiter trop touffue), 447 (compte Mitarbeiter
+   redessiné, lumière), 453 (charte des vingt principes), 474 (portrait),
+   476 (respiration du menu) et 494 (la barre du bas n'est pas bonne).
+   Exécution : un agent Fable 5.1, lancé par la coordination, mesure d'abord
+   l'app EN LIGNE (index-Ciki54au.js) au téléphone, profil Mitarbeiter en
+   démo, à 360, 375 et 412 px, et pose des captures « avant » ; puis
+   redessine l'écran du Mitarbeiter au téléphone : la barre du bas (sept
+   entrées serrées et coupées), la tête, les cartes, les espacements, la
+   hiérarchie typographique, les listes, sans rien retirer des fonctions ni
+   des ancres de recette ; jetons seulement, blocs de fin de styles.js
+   étiquetés WORTLAUT 495, bancs verts, empreinte avant et après ; captures
+   « après » soumises à Wilfrid. Ce lot passe AVANT le film (le film se tourne
+   sur l'app corrigée) et avant la Seitenabdeckung : il sera la chaîne 9,
+   la Seitenabdeckung glisse en chaîne 10.]
