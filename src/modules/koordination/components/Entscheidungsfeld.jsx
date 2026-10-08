@@ -231,7 +231,7 @@ function DelegierBox({ eintrag, rollen, onAbbrechen, onDelegieren, busy }) {
 // ------------------------------------------------------------
 function Zeile({
   e, erreichbar, aufgabe, rollen, busy, offenBox, setOffenBox,
-  onOeffnen, onUebernehmen, onDelegieren, onSchliessen,
+  onOeffnen, onUebernehmen, onDelegieren, onSchliessen, onDossier,
 }) {
   const chip = SCHWERE_CHIP[e.schwere] || SCHWERE_CHIP.info;
   const box = offenBox === e.id ? "schliessen" : offenBox === `d:${e.id}` ? "delegieren" : "";
@@ -396,6 +396,37 @@ function Zeile({
         >
           {tt("Schließen")}
         </button>
+        {/* 08.10.2026 · 444 ② — LA PORTE DU DOSSIER, LÀ OÙ ELLE MANQUAIT.
+            Un dossier est la chose qui DURE : il naît sur un fait et reste
+            après sa résolution avec ce qui l'a résolu (454). La bande le sait
+            depuis le 07.10 et porte ce geste ; cette file, qui est pourtant
+            l'endroit où les faits se lisent un par un, n'y donnait pas accès.
+
+            RIEN D'INVENTÉ ICI, ET C'EST VOULU : la clause 444 interdit de
+            poser un texte visible neuf sans le mot de Wilfrid sur sa forme.
+            Le libellé, la clé de traduction et le geste sont ceux que
+            `JosanBand` emploie déjà — on déplace une porte existante, on n'en
+            dessine pas une nouvelle.
+
+            SANS PORTE, PAS DE BOUTON, comme partout ailleurs : un geste qui
+            ne mène nulle part serait pire que pas de geste. Et un fait NON
+            MESURÉ n'ouvre pas de dossier — l'hôte refuse d'en créer un sur
+            un inconnu (il ne retient que `!x.nichtGemessen`), donc le bouton
+            dit non ici plutôt que de laisser l'écran rester muet. */}
+        {typeof onDossier === "function"
+          ? <button
+            type="button"
+            className="ef-btn"
+            data-anker="entscheidungen.dossier"
+            disabled={e.nichtGemessen || busy}
+            title={e.nichtGemessen
+              ? tt("Nicht gemessen — auf einem Unbekannten wird kein Dossier geöffnet.")
+              : tt("Das Dossier zu diesem Fakt öffnen.")}
+            onClick={() => onDossier(e)}
+          >
+            {tt("Dossier öffnen")}
+          </button>
+          : null}
       </div>
 
       {box === "schliessen"
@@ -458,6 +489,10 @@ export default function Entscheidungsfeld({
   // s ouvre pas — un geste qui ne mène nulle part serait pire que pas de
   // geste du tout.
   onFadenEroeffnen = null,
+  // 08.10.2026 · 444 ② — LA PORTE DU DOSSIER (454). Comme les quatre autres,
+  // elle vit chez l'intégrateur : cette file ne connaît aucun magasin et ne
+  // sait pas ouvrir un dossier. Non branchée, le bouton n'existe pas.
+  onDossier = null,
   toast = null,
   // Le filtre d'ouverture. Une cloche, un compteur de menu ou une ancre
   // envoient sur CETTE file avec une question déjà posée (« mes décisions »,
@@ -677,6 +712,7 @@ export default function Entscheidungsfeld({
                 onUebernehmen={(x) => aufgabeAnlegen(x, "")}
                 onDelegieren={(x, rolle) => aufgabeAnlegen(x, rolle)}
                 onSchliessen={schliessen}
+                onDossier={onDossier}
               />
             ))}
           </ul>

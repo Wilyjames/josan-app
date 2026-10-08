@@ -5904,6 +5904,11 @@ function Dispo(props){
             mitarbeiter={data.stammdaten.mitarbeiter} data={data} fin={props.fin} fuelwk={props.fuelwk}
             week={week} lnState={props.lnState} waState={props.waState} goto={go}
             istErreichbar={(v)=>allow.includes(v)}
+            /* 08.10.2026 · 444 ② — LA MÊME PORTE QUE LA BANDE ET LA LAGE.
+               Trois endroits montrent le même fait ; ils ouvrent donc le
+               dossier par le MÊME geste, et c'est l'effet de la coque
+               (Wortlaut 454 ①) qui transforme l'id du fait en dossier. */
+            onDossier={(s)=>setSmartDossier(s&&s.id?s.id:null)}
             lohnAbrechnungUngesehen={props.lohnAbrechnungUngesehen}
             qualis={props.qualis}/>}
         {/* 30.09.2026 · D5 — L'AUFGABE-PANEL REMPLACE LE DÉPLIANT DE MEINE

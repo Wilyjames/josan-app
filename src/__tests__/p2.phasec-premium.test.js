@@ -875,7 +875,18 @@ describe("UNIT · ce que le bloc P2 n écrit pas, et les trois plafonds", () => 
     // plafond ne monte pas : il redescend sous celui de la veille.
     // 08.10.2026 · charte du menu (181549454) : DE 1764 A 1761, les trois bleus
     // du degrade mort de « .side » sont partis avec le code mort.
-    expect((corps.match(/#[0-9a-fA-F]{3,8}\b/g) || []).length, "couleurs en dur").toBe(1761);
+    // 08.10.2026, PLUS TARD · DE 1761 A 1760, ET CE BANC ETAIT ROUGE DEPUIS
+    // CE MATIN SANS QUE PERSONNE NE LE SACHE. La regle 2.9 de la charte du
+    // menu a retire la barre de defilement peinte DEUX fois, dont une en dur
+    // (#3A4656), recouverte par le jeton dore : l ecriture morte est partie
+    // dans « 8a6ddb4e9 » et le plafond du DOCUMENT a suivi, pas celui du
+    // BANC. Mesure du jour, commit par commit, de « d2ee38c7c » (ou ce
+    // chiffre a ete ecrit) jusqu a la tete : 1761 jusqu a 108b286c8, puis
+    // 1760. LA LECON EST SUR MOI : un plafond vit a DEUX endroits, le
+    // document et le banc, et abaisser l un sans l autre ne laisse pas un
+    // document en retard — ca laisse un banc rouge que son auteur ne voit
+    // pas, parce qu il a mesure la feuille et pas relance le banc.
+    expect((corps.match(/#[0-9a-fA-F]{3,8}\b/g) || []).length, "couleurs en dur").toBe(1760);
     // 30.09.2026 · P5 — LE PLAFOND DES `!important` DESCEND DE 105 À 103 (P5), PUIS À 102 (311, 01.10), et
     // c'est la mesure qui le dit. P3 a mesuré 103 le 29.09 en écrivant la
     // loupe ; P2 écrivait encore 105, le compte d'avant. Un plafond qui
@@ -889,7 +900,14 @@ describe("UNIT · ce que le bloc P2 n écrit pas, et les trois plafonds", () => 
     // plafond qui descend ne s assouplit pas : il interdit deux cascades
     // forcees de plus que la veille.
     expect((nu.match(/!important/g) || []).length, "!important").toBe(100);
-    expect((nu.match(/(linear|radial|conic)-gradient/g) || []).length, "dégradés").toBe(183); // 183e : --voile-fin, Wortlaut 443
+    // 08.10.2026 · DE 183 A 180, MEME OUBLI QUE CI-DESSUS, MEME AUTEUR. La
+    // fonte des couches du menu (charte du menu, regle 2.1) a emporte trois
+    // degrades MORTS, recouverts par l ecriture qui gagnait : deux dans
+    // « 0f7439392 » (183 a 181) et un a la fusion « 39009522c » (181 a 180).
+    // Le document les a comptes un par un ; ce banc est reste a 183.
+    // Le 183e etait --voile-fin (Wortlaut 443) et il vit toujours : ce n est
+    // pas lui qui part, ce sont trois morts qui comptaient encore.
+    expect((nu.match(/(linear|radial|conic)-gradient/g) || []).length, "dégradés").toBe(180);
   });
 
   it("le bloc ne porte aucun accent grave — styles.js est un gabarit", () => {
