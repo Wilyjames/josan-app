@@ -17424,33 +17424,42 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 .jd-band{display:flex;flex-direction:column;gap:var(--sp-2);margin:0 0 var(--sp-3);
  padding:var(--sp-2) var(--sp-3);border:1px solid var(--linie);border-left:3px solid var(--akzent);
  border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-1);color:var(--tinte)}
-.jd-band-stumm{border-left-color:var(--linie)}
-.jd-kopf{display:flex;align-items:center;gap:var(--sp-2);margin:0;
- font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.6px;
- text-transform:uppercase;color:var(--tx-muted)}
+
+
 .jd-kopf .jd-marke{color:var(--akzent);flex:0 0 auto}
-.jd-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}
+
 .jd-satz{display:flex;flex-direction:column;gap:6px;min-width:0;padding-top:var(--sp-2);
  border-top:1px solid var(--linie-weich)}
-.jd-satz:first-child{border-top:none;padding-top:0}
-.jd-zeile{display:flex;align-items:baseline;gap:var(--sp-2);flex-wrap:wrap;min-width:0}
-.jd-dim{display:inline-flex;align-items:center;gap:4px;padding:1px var(--sp-2);
- border-radius:var(--r-voll);background:var(--flaeche-tief);
- font-size:var(--t-mikro);font-weight:var(--fw-stark);color:var(--tx-muted);white-space:nowrap}
+
+
+
 .jd-ic{flex:0 0 auto;font-size:var(--t-text)}
-.jd-text{font-size:var(--t-text);font-weight:var(--fw-stark);color:var(--tinte);
- overflow-wrap:break-word;min-width:0}
-.jd-rot .jd-text{color:var(--st-gefahr)}
-.jd-orange .jd-text{color:var(--st-warn)}
-.jd-namen{font-size:var(--t-klein);color:var(--tx-muted);overflow-wrap:break-word;min-width:0}
+
+/* DEUX REGLES MORTES SONT PARTIES D ICI (08.10.2026), ET ELLES DISAIENT UNE
+   CHOSE FAUSSE DE L APPLICATION. C etait :
+     .jd-rot .jd-text{color:var(--st-gefahr)}
+     .jd-orange .jd-text{color:var(--st-warn)}
+   soit : la phrase d un fait grave s ecrit en rouge, celle d un fait a
+   surveiller en ambre. La finition de la clause 423 a tranche le contraire
+   plus bas dans cette meme feuille (" la gravite se dit par un point devant
+   la phrase, plus par la phrase entiere en rouge ") en ecrivant, a
+   specificite EGALE et donc gagnante par l ordre :
+     .jd-rot .jd-text,.jd-orange .jd-text{color:var(--tinte)}
+   MESURE, pas deduite, par le resolveur de la maison (celui de p0) : pour un
+   fait grave la couleur RENDUE est #1A2738, l encre, et c est la regle de la
+   clause 423 qui gagne. Le rouge #A2332F et l ambre #8A5119 n atteignaient
+   jamais l ecran. Un lecteur de la feuille y lisait pourtant que cette
+   application colore le texte des faits graves : du code mort qui ENONCE une
+   regle est pire qu une ligne inutile, c est une fausse documentation. */
+
 .jd-gesten{display:flex;gap:var(--sp-2);flex-wrap:wrap}
 .jd-g{min-height:var(--tap);padding:0 var(--sp-3);border:1px solid var(--linie);
  border-radius:var(--r-voll);background:var(--flaeche);color:var(--tinte);
  font-size:var(--t-klein);font-weight:var(--fw-stark);cursor:pointer}
-.jd-g-tun{background:var(--akzent-weich);border-color:var(--akzent);color:var(--akzent-tx)}
+
 .jd-warum{padding:var(--sp-2) var(--sp-3);border-radius:var(--r-m);background:var(--flaeche-tief);
  font-size:var(--t-klein);color:var(--tinte)}
-.jd-warum p{margin:0 0 4px}
+
 .jd-warum p:last-child{margin-bottom:0}
 .jd-warum-dim{color:var(--tx-muted)}
 .jd-k{font-weight:var(--fw-stark)}
@@ -18400,27 +18409,56 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    petite capitale avec son embleme, plus une pastille ; les trois gestes
    sont compacts et fins, a droite de la phrase au bureau ; le geste qui
    fait le travail est le seul plein, a l encre ; le Warum est un filet,
-   plus un pave. */
+   plus un pave.
+
+   08.10.2026 — CE BLOC NE RECOUVRE PLUS LE PRECEDENT, IL EST LE SEUL.
+   Ce dessin avait ete pose EN PLUS de celui d avant, plus bas dans la
+   feuille, et il gagnait par l ordre. Dix selecteurs vivaient donc en
+   double (.jd-band-stumm, .jd-kopf, .jd-liste, .jd-satz:first-child,
+   .jd-zeile, .jd-dim, .jd-text, .jd-namen, .jd-g-tun, .jd-warum p), ce qui
+   veut dire dix endroits ou une correction pouvait etre ecrite au mauvais
+   des deux et ne rien faire. Ils sont fondus en une ecriture chacun, posee
+   a la place de la DERNIERE : tout ce qui vient apres continue donc de
+   gagner exactement comme avant, et chaque propriete garde la valeur
+   qu elle RENDAIT.
+
+   QUI A DECIDE QUOI. L analyseur postcss a repondu a une seule question,
+   selecteur par selecteur : ce selecteur vit-il UNIQUEMENT a la racine ?
+   Lui seul connait le vrai parent d une regle. L edition, elle, est restee
+   TEXTUELLE, parce que cette feuille est un gabarit JavaScript et que la
+   regenerer depuis l arbre effacerait ces commentaires, qui sont la memoire
+   de la maison.
+
+   CINQ ECRITURES EN DOUBLE RESTENT, ET C EST UN ETAT JUSTIFIE, PAS UN RESTE
+   A FAIRE : .jd-band (variante sous @media print), puis .jd-satz,
+   .jd-gesten, .jd-g et .jd-warum (variante sous @media screen et
+   min-width). Leur ecriture inconditionnelle ne se deplace pas sans changer
+   qui gagne a quelle largeur.
+
+   PREUVE : le resolveur de cascade de la maison (celui de p0), 19 piles
+   d elements x 5 contextes (375 et 1280 px, clair et sombre, impression) =
+   95 etats et 1057 proprietes gagnantes, identiques avant et apres, les
+   var(--x) resolus en valeurs. Le comparateur porte son temoin positif : on
+   abime une declaration expres et il doit le voir. La preuve d ECRAN reste
+   due par-dessus : un resolveur voit la REGLE, jamais le pixel. */
 .jd-band{gap:0;padding:var(--sp-3) var(--sp-4);border:1px solid var(--linie);
  border-left:2px solid var(--akzent);border-radius:var(--r-m);box-shadow:var(--sh-1)}
 .jd-band-stumm{border-left-color:var(--linie)}
-.jd-kopf{font-size:var(--t-mikro);font-weight:var(--fw-text);letter-spacing:.12em;
- color:var(--tx-muted);padding-bottom:var(--sp-2)}
+.jd-kopf{display:flex;align-items:center;gap:var(--sp-2);margin:0;font-size:var(--t-mikro);font-weight:var(--fw-text);letter-spacing:.12em;text-transform:uppercase;color:var(--tx-muted);padding-bottom:var(--sp-2)}
 .jd-kopf>b{font-weight:var(--fw-text)}
-.jd-liste{gap:0}
+.jd-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
 .jd-satz{gap:var(--sp-2);padding:var(--sp-3) 0;border-top:1px solid var(--linie-weich)}
 .jd-satz:first-child{border-top:1px solid var(--linie-weich);padding-top:var(--sp-3)}
 .jd-satz:last-child{padding-bottom:0}
-.jd-zeile{gap:6px var(--sp-2);align-items:baseline}
-.jd-dim{padding:0;border-radius:0;background:none;font-size:var(--t-mikro);
- font-weight:var(--fw-text);letter-spacing:.08em;text-transform:uppercase;color:var(--tx-muted)}
-.jd-text{font-weight:var(--fw-text);color:var(--tinte)}
+.jd-zeile{display:flex;align-items:baseline;gap:6px var(--sp-2);flex-wrap:wrap;min-width:0}
+.jd-dim{display:inline-flex;align-items:center;gap:4px;padding:0;border-radius:0;background:none;font-size:var(--t-mikro);font-weight:var(--fw-text);color:var(--tx-muted);white-space:nowrap;letter-spacing:.08em;text-transform:uppercase}
+.jd-text{font-size:var(--t-text);font-weight:var(--fw-text);color:var(--tinte);overflow-wrap:break-word;min-width:0}
 .jd-rot .jd-text,.jd-orange .jd-text{color:var(--tinte)}
 .jd-text::before{content:"";display:inline-block;width:7px;height:7px;margin:0 8px 0 2px;
  border-radius:50%;background:var(--linie-stark);vertical-align:.12em}
 .jd-rot .jd-text::before{background:var(--st-gefahr)}
 .jd-orange .jd-text::before{background:var(--st-warn)}
-.jd-namen{color:var(--tx-muted)}
+.jd-namen{font-size:var(--t-klein);color:var(--tx-muted);overflow-wrap:break-word;min-width:0}
 .jd-gesten{gap:6px}
 .jd-g{border:1px solid var(--linie);border-radius:var(--r-s);background:var(--flaeche);
  color:var(--tinte);font-weight:var(--fw-text);font-size:var(--t-klein);
