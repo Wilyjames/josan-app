@@ -220,7 +220,13 @@ describe("Q21 KETTE — « Recht geändert » traverse maintenant les deux côt�
     const repo = readFileSync(
       new URL("../modules/notifications/repository.js", import.meta.url), "utf8");
     expect(repo).toMatch(/supabase\.functions\.invoke\("notify"/);
-    expect(repo).toMatch(/an: n && n\.an/);
+    // Lot 522 (08.10.2026) : le corps se bâtit dans notifyForm.js, une fois,
+    // avec la forme que la porte exige ; le miroir l envoie tel quel.
+    expect(repo).toMatch(/const koerper = notifyKoerper\(n\)/);
+    expect(repo).toMatch(/invoke\("notify", \{ body: koerper \}\)/);
+    const form = readFileSync(
+      new URL("../modules/notifications/notifyForm.js", import.meta.url), "utf8");
+    expect(form).toMatch(/an: clean\(x\.an\)/);
   });
 
   it("les cinq formes que le client sait fabriquer sont les cinq que la porte sait lire", () => {
