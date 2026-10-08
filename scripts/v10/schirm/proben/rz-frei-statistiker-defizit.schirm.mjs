@@ -7,10 +7,28 @@
 //  Sortierung, PeriodSwitch, export PDF/Excel/CSV et écritures DATEV NE
 //  SONT PAS rejoués dans cette sonde (budget de temps de la mission) :
 //  BLOCKED le dira explicitement si les autres facettes passent.
+//
+//  08.10.2026 (LAUF 3) — CETTE RECETTE NE CHERCHE PLUS UN IDENTIFIANT ÉCRIT,
+//  ET ELLE NE SE TAIT PLUS. Elle lisait `gesten.find((x) => x.id ===
+//  "2026-10-05|statistiker|1")`, une clef qui porte le jour ET le rang du
+//  geste et que la fenêtre de novembre ne produit plus — le même geste y est
+//  « 2026-12-07|statistiker|1 ». La ligne suivante était `if (!g) return;` :
+//  la recette rendait la main AVANT d'ouvrir un écran, et le geste sortait du
+//  lauf sans AUCUN verdict. Ni BLOCKED, ni FAIL, rien — et un silence ne se
+//  compte même pas comme un trou. C'est la leçon du 13.09 refabriquée, sous sa
+//  deuxième forme.
+//
+//  Elle lit maintenant son SOUS-FAIT, nommé par la PHRASE du geste
+//  (`g.params.was` = « defizit-simulation », _vt2609-l3-recours.mjs), comme
+//  les treize recours ; et `sousFaktGeste` garantit qu'aucun manque ne passe
+//  en silence — quatre manques, quatre motifs. Son horloge se pose sur LE JOUR
+//  DU GESTE, à l'heure que sa table déclare.
 // ============================================================
-import { gestenLesen, gesteErgebnis, warten } from "./_vt2609-kampagne.mjs";
+import { gestenLesen, gesteErgebnis, warten, uhrSetzen, berlin } from "./_vt2609-kampagne.mjs";
 import { anfang } from "./_vt2609-gemeinsam.mjs";
 import { naviZu } from "./_a9-navi.mjs";
+import { eindeutig } from "./_vt2609-l3-recours.mjs";
+import { sousFaktGeste } from "./_vt2609-l3-recours-verdikt.mjs";
 
 export const probe = {
   nom: "rz-frei-statistiker-defizit",
@@ -18,11 +36,11 @@ export const probe = {
   origine: "VT2609 · geste libre, profil statistiker (FREIE-GESTEN.md, joué à la main) — WirtschaftCockpit.jsx",
   joue: async (page, o) => {
     const gesten = gestenLesen();
-    const g = gesten.find((x) => x.id === "2026-10-05|statistiker|1");
+    const g = sousFaktGeste(o, gesten, "rz-frei-statistiker-defizit", "defizit-simulation", eindeutig);
     if (!g) return;
     if (!(await anfang(page, o))) { gesteErgebnis(o, g, "BLOCKED", null, "session absente"); return; }
     try {
-      await page.evaluate(() => window.__josanUhr && window.__josanUhr.setzen("2026-10-05T18:00:00+02:00"));
+      await uhrSetzen(page, berlin(g.tag, (g.params || {}).stunde || "18:00"));
       const nav = await naviZu(page, o, "STATISTIK", "Rentabilität je Baustelle");
       if (!nav.ok) { gesteErgebnis(o, g, "BLOCKED", { nav }, `écran Defizit-Analyse non atteint : ${nav.grund || nav.aktiv}`); return; }
       await warten(1500);

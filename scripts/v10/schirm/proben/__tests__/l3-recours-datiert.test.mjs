@@ -29,7 +29,7 @@ import {
   SOL, DREHBUCH, TAGE, PERIODE, MONATE, SOUS_FAITS, SOUS_FAIT_ANKER,
   rangVon, tagDesRangs, abschnittVon, phaseVon, wocheVon, monatLabel, monatMuster,
   tagLabels, tagKurz, schichtenDesTages, eindeutig, sousFaitVon, kontextVon, recoursParams,
-  RECHNUNGEN, rechnungFuerBaustelle, rechnungVonNummer,
+  RECHNUNGEN, rechnungFuerBaustelle, rechnungVonNummer, maVonCode, codesAusText,
 } from "../_vt2609-l3-recours.mjs";
 import { gestenDesTages, FREI_REZEPTE } from "../../../kampagne/spielen.mjs";
 
@@ -468,20 +468,182 @@ describe("LAUF 3 · un recours appelé sur un jour du lauf 3 vise l'objet du lau
     expect(ecarts, `sous-fait(s) posé(s) hors de la table :\n${ecarts.join("\n")}`).toEqual([]);
   });
 
-  it("témoin positif — les sous-faits NOMMÉS SANS CORPS sont comptés, pas cachés", () => {
+  it("témoin positif — PLUS AUCUN sous-fait n'est nommé sans corps, et les quatre derniers ont le leur", () => {
     const sansCorps = gestesDeRecours()
       .filter((g) => g.pas[0].params.corps === false)
       .map((g) => `${g.pas[0].rezept}/${g.pas[0].params.was}`)
       .sort();
-    // Quatre phrases du Drehbuch v3 n'ont pas encore de main à l'écran. Elles
-    // rendent un refus qui les NOMME (sansCorps, _vt2609-l3-recours-verdikt.mjs),
-    // jamais « jour non couvert ». Le pupitre les voit, et ce banc les tient.
-    expect(sansCorps).toEqual([
-      "rz-frei-master/monat-wieder-oeffnen",
-      "rz-frei-verwaltung/austritt",
-      "rz-frei-verwaltung/dokument-abgelaufen",
-      "rz-frei-verwaltung/dokument-anfordern",
-    ]);
+    // 08.10.2026 (soir) — LES QUATRE DERNIERS CORPS SONT ÉCRITS. Ce banc
+    // attendait exactement ces quatre noms ce matin, et c'était juste : ils
+    // rendaient un refus qui les NOMMAIT, jamais « jour non couvert ». Il
+    // attend maintenant la liste VIDE, et nomme à part les quatre qui l'ont
+    // quittée — un banc qui garde un chiffre périmé passerait au vert sur un
+    // corps effacé ([[un-banc-qui-garde-un-chiffre-perime]]).
+    expect(sansCorps).toEqual([]);
+    // ET LES QUATRE SONT TOUJOURS ATTEINTS. Sans ce témoin, retirer leurs
+    // motifs de la table rendrait la liste vide pour une autre raison.
+    const parSousFait = {};
+    for (const g of gestesDeRecours()) {
+      const p = g.pas[0];
+      parSousFait[`${p.rezept}/${p.params.was}`] = (parSousFait[`${p.rezept}/${p.params.was}`] || 0) + 1;
+    }
+    for (const clef of ["rz-frei-master/monat-wieder-oeffnen", "rz-frei-verwaltung/dokument-anfordern",
+      "rz-frei-verwaltung/dokument-abgelaufen", "rz-frei-verwaltung/austritt"]) {
+      expect(parSousFait[clef], `${clef} : le cahier ne lui conduit plus de geste`).toBe(1);
+      const [rezept, was] = clef.split("/");
+      const s = (SOUS_FAITS[rezept] || []).find((x) => x.was === was);
+      expect(s, clef).toBeTruthy();
+      expect(s.corps, `${clef} : sa table doit dire que son corps est écrit`).not.toBe(false);
+    }
+  });
+});
+
+// ============================================================
+//  08.10.2026 (LAUF 3, soir) — LES QUATRE CORPS ÉCRITS CE SOIR.
+//
+//  Ils ne se jouent qu'à l'écran, dans un navigateur, et ce banc n'en ouvre
+//  aucun. Ce qu'il tient est donc ce qui se tient SANS navigateur, et c'est
+//  précisément là que les défauts de ces corps se cachent : un homme nommé par
+//  un code que le sol ne porte pas, un jour dérivé d'une phrase, une ancre
+//  inventée, un libellé pris pour une ancre.
+// ============================================================
+describe("LAUF 3 · les quatre corps du 08.10 au soir", () => {
+  const QUATRE = [
+    { rezept: "rz-frei-master", was: "monat-wieder-oeffnen", fonction: "gesteMonatWiederOeffnen" },
+    { rezept: "rz-frei-verwaltung", was: "dokument-anfordern", fonction: "gesteDokumentAnfordern" },
+    { rezept: "rz-frei-verwaltung", was: "dokument-abgelaufen", fonction: "gesteDokumentAbgelaufen" },
+    { rezept: "rz-frei-verwaltung", was: "austritt", fonction: "gesteAustritt" },
+  ];
+
+  it("témoin positif — chaque sous-fait a sa fonction, et l'aiguillage y mène", () => {
+    for (const q of QUATRE) {
+      const src = sourceDe(q.rezept) || "";
+      expect(src, `${q.rezept} : ${q.fonction} absente`).toContain(`async function ${q.fonction}(`);
+      // L'AIGUILLAGE Y MÈNE VRAIMENT. Une fonction écrite que rien n'appelle
+      // est un corps qui n'existe pas ([[declencheur-manquant]]) — et c'est
+      // exactement ce qu'un `sansCorps` oublié laisserait croire le contraire.
+      const apres = src.slice(src.indexOf("joue: async"));
+      expect(apres, `${q.rezept} : rien n'appelle ${q.fonction} dans l'aiguillage`).toContain(q.fonction);
+      // Et `sansCorps` ne nomme plus ce sous-fait nulle part.
+      for (const { n, texte } of lignesDeCode(src)) {
+        if (!/sansCorps\s*\(/.test(texte)) continue;
+        expect(texte.includes(q.was), `${q.rezept}:${n} — sansCorps nomme encore « ${q.was} » alors que son corps est écrit`).toBe(false);
+      }
+    }
+  });
+
+  it("témoin positif — l'homme d'un sous-fait se résout à UN SEUL, et par la part de phrase du sous-fait", () => {
+    // LE DÉFAUT MESURÉ AU JEU À SEC : « Dokument M06 à J-7 … ; l'AU de M10 … »
+    // nomme DEUX hommes, qui appartiennent à deux faits. Lire les codes dans la
+    // phrase ENTIÈRE rendait `choix_ambigu` sur un geste parfaitement clair.
+    // La part que le MOTIF du sous-fait a mordue est la bonne source.
+    for (const g of gestesDeRecours()) {
+      const p = g.pas[0];
+      if (!["dokument-anfordern", "dokument-abgelaufen", "austritt"].includes(p.params.was)) continue;
+      const s = (SOUS_FAITS[p.rezept] || []).find((x) => x.was === p.params.was);
+      const m = s.re.exec(String(g.text));
+      expect(m, `${p.params.was} : son propre motif ne reconnaît plus sa phrase`).toBeTruthy();
+      const codes = [...new Set(m[0].match(/\bM\d\d\b/g) || [])];
+      expect(codes.length, `${p.params.was} : la part « ${m[0]} » nomme ${codes.length} homme(s)`).toBe(1);
+      // Et le sol a sa fiche : le code vient de la phrase, le nom du sol.
+      const fiche = maVonCode(codes[0]);
+      expect(fiche.ok, `${p.params.was} : ${fiche.grund || ""}`).toBe(true);
+      expect(fiche.wahl.name, `${p.params.was} : la fiche du sol n'a pas de nom`).toBeTruthy();
+      // TÉMOIN NÉGATIF, sur la phrase ENTIÈRE du même geste : au moins l'un
+      // des trois en nomme deux, et c'est bien le défaut que l'on a corrigé.
+      if (p.params.was === "dokument-anfordern") {
+        expect([...new Set(String(g.text).match(/\bM\d\d\b/g) || [])].length,
+          "la phrase entière de « dokument-anfordern » doit bien nommer deux hommes — sinon ce banc ne prouve rien").toBeGreaterThan(1);
+      }
+    }
+  });
+
+  it("témoin positif et négatif — un code que le sol ne porte pas est refusé, pas deviné", () => {
+    expect(maVonCode("M06").ok).toBe(true);
+    expect(maVonCode("m06").ok, "la casse ne doit pas décider").toBe(true);
+    for (const faux of ["M99", "M0", "", null, "Jonas Weber"]) {
+      const r = maVonCode(faux);
+      expect(r.ok, `« ${faux} » ne doit pas se résoudre`).toBe(false);
+      expect(r.grund, `« ${faux} » : un refus sans motif`).toBeTruthy();
+    }
+  });
+
+  it("témoin positif — le jour d'échéance se dérive de la phrase ET des mois du lauf, jamais écrit", () => {
+    const g = gestesDeRecours().find((x) => x.pas[0].params.was === "dokument-abgelaufen");
+    expect(g, "le cahier ne conduit plus de geste « dokument-abgelaufen »").toBeTruthy();
+    const p = g.pas[0].params;
+    const m = String(g.text).match(/\((\d\d)\.(\d\d)\.?\)/);
+    expect(m, "la phrase ne porte plus la forme courte (jj.mm.) de l'échéance").toBeTruthy();
+    const jours = (p.monate || []).filter((ym) => ym.slice(5, 7) === m[2]).map((ym) => `${ym}-${m[1]}`);
+    const un = eindeutig(jours, "jour", (d) => d);
+    expect(un.ok, `${jours.length} jour(s) candidat(s) : ${jours.join(", ")}`).toBe(true);
+    // Le jour tombe DANS la fenêtre du lauf, et son lendemain aussi ou juste
+    // après : la sonde lit le lendemain, parce que le jour d'échéance compte
+    // encore comme valable (logic.js#maPlanbar).
+    expect(un.wahl >= PERIODE.von && un.wahl <= PERIODE.bis,
+      `${un.wahl} hors de la fenêtre ${PERIODE.von}–${PERIODE.bis}`).toBe(true);
+    const lendemain = new Date(Date.parse(`${un.wahl}T00:00:00Z`) + 86400000).toISOString().slice(0, 10);
+    expect(lendemain > un.wahl).toBe(true);
+    // TÉMOIN NÉGATIF : une phrase sans forme courte, ou un mois hors du lauf,
+    // ne rend aucun jour — et le corps refuse au lieu d'en inventer un.
+    expect(String("Dokument M06 EXPIRÉ : nicht planbar").match(/\((\d\d)\.(\d\d)\.?\)/)).toBeNull();
+    expect((p.monate || []).filter((ym) => ym.slice(5, 7) === "07")).toEqual([]);
+  });
+
+  it("témoin positif — aucun des quatre corps n'écrit une date, un nom d'homme ou un montant", () => {
+    const fautes = [];
+    for (const rezept of ["rz-frei-master", "rz-frei-verwaltung"]) {
+      const src = sourceDe(rezept) || "";
+      for (const { n, texte } of lignesDeCode(src)) {
+        // Une date complète écrite dans le code AGIT (les commentaires sont
+        // déjà écartés par `lignesDeCode`).
+        if (/\b20\d\d-\d\d-\d\d\b/.test(texte)) fautes.push(`${rezept}:${n} date écrite — ${texte.trim().slice(0, 90)}`);
+        // Et un nom des quinze écrit en dur serait le pont code→nom fait à la
+        // main, alors que le sol le porte (décision 456).
+        for (const m of (SOL.mitarbeiter || [])) {
+          if (m.name && texte.includes(m.name)) fautes.push(`${rezept}:${n} nom écrit « ${m.name} » — ${texte.trim().slice(0, 70)}`);
+        }
+      }
+    }
+    expect(fautes, `écriture(s) en dur :\n${fautes.join("\n")}`).toEqual([]);
+  });
+
+  it("témoin positif — le corps de l'Austritt ne clique AUCUNE porte destructrice", () => {
+    // LA DÉCISION, TENUE PAR UN BANC. Le seul chemin de l'app est
+    // « Mitarbeiter entfernen? » avec le mot LÖSCHEN à taper, et il détruirait
+    // l'un des quinze hommes du monde de test. Ce corps le LIT et ne le clique
+    // pas ; sans ce banc, une main pourrait réécrire le corps et le clic
+    // repasserait au vert ([[donnees-de-test-ne-pas-effacer]]).
+    const src = sourceDe("rz-frei-verwaltung") || "";
+    const i = src.indexOf("async function gesteAustritt(");
+    expect(i, "gesteAustritt absente").toBeGreaterThan(0);
+    const fin = src.indexOf("\nexport const probe", i);
+    // LE MOTIF DE LA DÉCISION FAIT PARTIE DU CORPS. On remonte au bloc de
+    // documentation du sous-fait : c'est là que la décision et sa cause sont
+    // écrites, et un corps dont on effacerait le motif ne serait plus le même
+    // corps ([[refus-motif-obligatoire]]).
+    const debut = src.lastIndexOf("SOUS-FAIT « austritt »", i);
+    expect(debut, "le sous-fait « austritt » n'a plus son bloc de documentation").toBeGreaterThan(0);
+    const corps = src.slice(debut, fin > i ? fin : undefined);
+    // IL NE TAPE JAMAIS LE MOT. La loi porte sa condition : le corps NOMME
+    // « LÖSCHEN » dans son motif de refus, et c'est juste — ce qui est
+    // interdit, c'est de le poser comme VALEUR, donc en chaîne de caractères
+    // ([[une-loi-ecrite-en-arithmetique-derive]]).
+    expect(corps, "le mot LÖSCHEN est posé comme valeur dans le corps de l'Austritt")
+      .not.toMatch(/["'`]\s*LÖSCHEN\s*["'`]/);
+    expect(corps, "le corps de l'Austritt doit en revanche NOMMER le mot dans son motif").toContain("LÖSCHEN");
+    expect(corps).not.toContain("frageMitGrund");
+    expect(/\.m-actions\s*\.?btn-prim|btn-prim["')]/.test(corps),
+      "le corps de l'Austritt confirme une question").toBe(false);
+    // Il lit la porte, et son verdict la nomme — un refus exige son motif.
+    expect(corps).toContain("porte_du_retrait");
+    expect(corps).toContain("JE NE JOUE PAS CE RETRAIT");
+    expect(corps).toContain("donnees-de-test-ne-pas-effacer");
+    // TÉMOIN CONTRAIRE : un corps qui AGIT, lui, confirme bien ses questions —
+    // sinon ce banc passerait au vert sur une recette qui ne fait rien.
+    const j = src.indexOf("async function gesteDokumentAnfordern(");
+    const corpsActif = src.slice(j, src.indexOf("async function gesteDokumentAbgelaufen(", j));
+    expect(corpsActif).toContain("frageMitGrund");
   });
 });
 
@@ -513,5 +675,157 @@ describe("LAUF 3 · les deux recours hors fenêtre refusent avant d'agir", () =>
   it("témoin négatif — un recours vivant, lui, n'a pas cette garde (elle refuserait ses gestes)", () => {
     const src = sourceDe("rz-frei-master") || "";
     expect(src).not.toContain("const horsFenster");
+  });
+
+  it("témoin positif — et le motif d'un refus de fenêtre se LIT, il ne lève pas", () => {
+    // 08.10.2026 — le refus de ces deux recours était écrit « la table
+    // SOUS_FAITS de ${rz-frei-unterkunft} », et `rz-frei-unterkunft` dans un
+    // `${}` est une EXPRESSION : trois soustractions sur des variables qui
+    // n'existent pas. Le motif ne s'imprimait donc jamais — il levait une
+    // ReferenceError AU MILIEU de la boucle de refus, et les gestes suivants
+    // n'obtenaient plus rien du tout. Un refus doit rendre son motif, pas une
+    // panne ([[refus-motif-obligatoire]], [[une-porte-rend-son-acte]]).
+    for (const rezept of ["rz-frei-unterkunft", "rz-frei-fahrgemeinschaft"]) {
+      const src = sourceDe(rezept) || "";
+      expect(src, `${rezept} : le motif du refus nomme la recette entre guillemets`)
+        .toContain(`SOUS_FAITS de « ${rezept} »`);
+      // Et aucune interpolation ne porte un nom de recette nu, où qu'elle soit.
+      for (const { n, texte } of lignesDeCode(src)) {
+        expect(/\$\{\s*rz-[a-z0-9-]+\s*\}/.test(texte),
+          `${rezept}:${n} — interpolation d'un nom de recette nu : ${texte.trim().slice(0, 90)}`).toBe(false);
+      }
+    }
+  });
+});
+
+// ============================================================
+//  08.10.2026 (LAUF 3, soir) — LES TROIS RECETTES NOMMÉES DU STATISTIKER.
+//
+//  Elles ne sont pas des recours : une FAMILLE y conduit UN geste chacune. Le
+//  banc ci-dessus ne les regardait donc pas — sa population était
+//  `FREI_REZEPTE` — et elles portaient la MÊME maladie, l'aiguillage par
+//  identifiant de geste écrit, avec sa pire conséquence : `if (!g) return;`.
+//  Le geste sortait du lauf SANS AUCUN verdict, et un silence ne se compte
+//  même pas comme un trou.
+//
+//  La population de ce bloc est donc TOUTE recette qui déclare une table de
+//  sous-faits, recours ou non. Une garde doit porter la CONDITION de sa loi :
+//  « un geste ne se cherche pas par son identifiant » vaut pour toute recette
+//  aiguillée par sous-fait, et non pour la liste qu'on avait en tête ce jour-là
+//  ([[la-garde-doit-porter-la-condition]], [[couverture-par-ancre-pas-par-mot]]).
+// ============================================================
+describe("LAUF 3 · les trois recettes nommées du Statistiker s'aiguillent par sous-fait", () => {
+  /** Toutes les recettes à table de sous-faits non vide, recours ou non. */
+  const AVEC_TABLE = Object.keys(SOUS_FAITS)
+    .filter((r) => Array.isArray(SOUS_FAITS[r]) && SOUS_FAITS[r].length);
+  const TROIS = ["rz-frei-statistiker-defizit", "rz-frei-statistiker-erloes", "rz-frei-statistiker-umlage"];
+
+  it("témoin positif — les trois déclarent leur table, et le cahier y conduit un geste chacune", () => {
+    for (const rezept of TROIS) {
+      expect(AVEC_TABLE, rezept).toContain(rezept);
+      expect(sourceDe(rezept), `${rezept} absent du disque`).toBeTruthy();
+    }
+    const pas = TAGE.flatMap((t) => gestenDesTages(t))
+      .flatMap((g) => (g.pas || []).map((p) => ({ ...p, geste: g })))
+      .filter((p) => TROIS.includes(p.rezept));
+    const parRezept = {};
+    for (const p of pas) (parRezept[p.rezept] = parRezept[p.rezept] || []).push(p);
+    for (const rezept of TROIS) {
+      expect(parRezept[rezept], `${rezept} : aucun geste du cahier n'y arrive`).toBeTruthy();
+      expect(parRezept[rezept].length, `${rezept} : ${(parRezept[rezept] || []).length} geste(s)`).toBe(1);
+      const p = parRezept[rezept][0];
+      // SON SOUS-FAIT EST NOMMÉ, et c'est bien un de ceux de sa table.
+      expect(p.params.was, `${rezept} sans sous-fait`).toBeTruthy();
+      expect(SOUS_FAITS[rezept].map((s) => s.was), rezept).toContain(p.params.was);
+      expect(p.params.corps, `${rezept} : son corps est écrit`).toBe(true);
+      // Et le contexte du jour voyage avec lui, comme pour les treize.
+      expect(p.params.stunde, rezept).toMatch(/^\d\d:\d\d$/);
+      expect(p.params.rang, rezept).toBeGreaterThanOrEqual(0);
+      expect(TAGE, rezept).toContain(p.params.tag);
+    }
+  });
+
+  it("témoin négatif — aucune recette à table de sous-faits ne cherche un geste par son identifiant", () => {
+    const fautes = [];
+    for (const rezept of AVEC_TABLE) {
+      const src = sourceDe(rezept) || "";
+      for (const { n, texte } of lignesDeCode(src)) {
+        if (/\d{4}-\d\d-\d\d\s*\|/.test(texte)) fautes.push(`${rezept}:${n} ${texte.trim().slice(0, 110)}`);
+      }
+    }
+    expect(fautes, `identifiant(s) de geste écrit(s) :\n${fautes.join("\n")}`).toEqual([]);
+  });
+
+  it("témoin négatif — et aucune ne rend plus la main en silence sur un geste absent", () => {
+    // `if (!g) return;` était LA forme du silence : la recette s'arrêtait
+    // avant d'ouvrir un écran, sans un mot.
+    //
+    // LA LOI PORTE SA CONDITION, et c'est tout l'enjeu de ce cas : le même
+    // `return` est MUET quand `g` sort d'un `find` par identifiant, et PARLANT
+    // quand il sort d'une porte qui a déjà posé un verdict pour chacun des
+    // gestes reçus (`sousFaktGeste`, `unDe`). Interdire la forme sans regarder
+    // d'où vient `g` rendrait rouge le correctif lui-même — une loi écrite en
+    // arithmétique dérive ([[une-loi-ecrite-en-arithmetique-derive]]).
+    const PORTES_PARLANTES = /sousFaktGeste\(|unDe\(|gesteDesSousFakts\(/;
+    const fautes = [];
+    for (const rezept of [...new Set([...AVEC_TABLE, ...RECOURS])]) {
+      const src = sourceDe(rezept) || "";
+      const lignes = lignesDeCode(src).filter((l) => l.texte.trim());
+      lignes.forEach((l, i) => {
+        if (!/if\s*\(\s*!\s*g\s*\)\s*return\s*;/.test(l.texte)) return;
+        // D'où vient ce `g` ? La dernière affectation de `g` au-dessus.
+        const source = [...lignes.slice(0, i)].reverse()
+          .find((x) => /\bconst\s+g\s*=|\blet\s+g\s*=/.test(x.texte));
+        if (source && PORTES_PARLANTES.test(source.texte)) return;
+        fautes.push(`${rezept}:${l.n} (g vient de : ${source ? source.texte.trim().slice(0, 80) : "introuvable"})`);
+      });
+    }
+    expect(fautes, `retour muet sur un geste absent :\n${fautes.join("\n")}`).toEqual([]);
+
+    // LE TÉMOIN POSITIF DE LA LOI, sur un faux fichier : la forme muette est
+    // bien vue quand `g` vient d'un `find`, et la forme parlante est bien
+    // laissée passer. Sans lui, un banc vert ne prouverait que son silence.
+    const faux = [
+      "const g = gesten.find((x) => x.id === \"2026-09-25|fahrgemeinschaft|0\");",
+      "if (!g) return;",
+      "const h = sousFaktGeste(o, gesten, \"r\", \"w\", eindeutig);",
+      "const g = sousFaktGeste(o, gesten, \"r\", \"w\", eindeutig);",
+      "if (!g) return;",
+    ].join("\n");
+    const lg = lignesDeCode(faux).filter((l) => l.texte.trim());
+    const vues = [];
+    lg.forEach((l, i) => {
+      if (!/if\s*\(\s*!\s*g\s*\)\s*return\s*;/.test(l.texte)) return;
+      const s = [...lg.slice(0, i)].reverse().find((x) => /\bconst\s+g\s*=/.test(x.texte));
+      if (s && PORTES_PARLANTES.test(s.texte)) return;
+      vues.push(l.n);
+    });
+    expect(vues, "la loi voit le `return` muet (ligne 2) et laisse le parlant (ligne 5)").toEqual([2]);
+  });
+
+  it("témoin positif — les deux recettes rewirées lisent leur sous-fait et leur heure dans les params", () => {
+    for (const [rezept, was] of [["rz-frei-statistiker-defizit", "defizit-simulation"],
+      ["rz-frei-statistiker-erloes", "erloes-kette"]]) {
+      const src = sourceDe(rezept) || "";
+      // La porte unique qui rend toujours quelque chose : le geste, ou un
+      // verdict nommé pour chacun de ceux qu'elle a reçus.
+      expect(src, rezept).toContain("sousFaktGeste(o, gesten,");
+      expect(src, rezept).toContain(`"${was}"`);
+      // Et l'horloge se pose sur LE JOUR DU GESTE, jamais sur une date écrite.
+      expect(src, rezept).toContain("berlin(g.tag,");
+      for (const { n, texte } of lignesDeCode(src)) {
+        expect(/setzen\("2026-/.test(texte), `${rezept}:${n} — horloge posée sur une date écrite`).toBe(false);
+      }
+    }
+  });
+
+  it("témoin positif — l'Erlös attendu se lit dans la phrase du geste, et une phrase muette refuse", () => {
+    // Le plafond ne vit qu'à un endroit : le cahier. La recette le DEMANDE.
+    const src = sourceDe("rz-frei-statistiker-erloes") || "";
+    for (const { n, texte } of lignesDeCode(src)) {
+      expect(/189[ .\u00a0\u202f]?300|130[ .\u00a0\u202f]?830/.test(texte),
+        `rz-frei-statistiker-erloes:${n} — montant écrit dans le code : ${texte.trim().slice(0, 90)}`).toBe(false);
+    }
+    expect(src).toContain("betragAusText(g.text,");
   });
 });

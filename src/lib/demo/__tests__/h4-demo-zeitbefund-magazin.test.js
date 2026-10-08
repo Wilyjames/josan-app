@@ -122,9 +122,17 @@ describe("H4 · la mesure semée de la démo survit à la reprise des Planzeiten
   it("le chargement de la démo dans App.jsx appelle le versement, juste après les cartes de l'hôte", () => {
     const src = readFileSync(new URL("../../../legacy/App.jsx", import.meta.url), "utf8");
     const i = src.indexOf("setIstS(S.ist||{})");
-    const j = src.indexOf("demoHostMagazineVersen(S,{demo:DEMO,sGet,sSet,sSeriell})");
+    // Lot H5 : l'appel a été regroupé avec celui des Stammdaten sous le même
+    // import dynamique, les portes passant par `p`. On garde ce qui compte,
+    // l'appel ET les portes qu'il reçoit, chacun cherché pour lui-même.
+    const j = src.indexOf("m.demoHostMagazineVersen(S,p)");
+    const portes = src.indexOf("const p={demo:DEMO,sGet,sSet,sSeriell}");
     expect(i).toBeGreaterThan(0);
+    expect(portes, "les portes du versement").toBeGreaterThan(0);
     expect(j - i, "le versement suit la pose des cartes de l'hôte").toBeGreaterThan(0);
-    expect(j - i).toBeLessThan(400);
+    // 728 caractères mesurés : la mémoire de maison posée au-dessus de l'appel
+    // compte dans l'écart. Le fichier en fait un million, donc 900 prouve
+    // toujours le VOISINAGE, pas un appel égaré quelque part.
+    expect(j - i).toBeLessThan(900);
   });
 });

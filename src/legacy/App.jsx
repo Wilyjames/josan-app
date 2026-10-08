@@ -1403,7 +1403,13 @@ export default function App({account,onSignOut}={}){
     setAntraegeS(S.antraege||[]);setMsgsS(S.msgs||[]);setBrettS(S.brett||[]);setBrettAckS(S.brettack||{});
     setLnStateS(S.ln||{});setIstS(S.ist||{});setVerfS(S.verf||{});setAnwesenS(S.anwesen||{});setPsaqS(S.psaq||{});
     // Lot H4 (473, 517) : ist, anwesen et psaq aussi dans le magasin, sinon la première écriture du Zeitbefund efface la mesure semée.
-    import("../lib/demo/hostMagazine.demodata.js").then((m)=>m.demoHostMagazineVersen(S,{demo:DEMO,sGet,sSet,sSeriell})).catch((e)=>console.warn("[demo] Magazine",e));
+    // Lot H5 : et les GENS, pour la même raison. L'écran reçoit `normSd(d.stammdaten)` par sa propriété ; les portes
+    // (Funktionsliste, Zuordnung) relisent `app:stammdaten`. Sans ce versement elles n'y trouvent personne et refusent
+    // « Diese Personalakte gibt es nicht mehr » sur quelqu'un qui est à l'écran. On verse EXACTEMENT la valeur donnée à l'écran.
+    import("../lib/demo/hostMagazine.demodata.js").then((m)=>{
+      const p={demo:DEMO,sGet,sSet,sSeriell};
+      return Promise.all([m.demoHostMagazineVersen(S,p),m.demoStammdatenVersen(normSd(d.stammdaten),p)]);
+    }).catch((e)=>console.warn("[demo] Magazine",e));
     setQualisS(Array.isArray(S.qualis)?S.qualis:[]);setFuelwkS(S.fuelwk||{});setHinweiseS(S.hinweise||{});setConfS(S.conf||{});
     setRechnregS(S.rechnreg||{stand:"",rows:[]});setFinS(normFin(S.finanzen||null));
     setDispoProfilesS(S.dispoprofiles||{});setDispoMsgsS(S.dispomsgs||[]);setShowroomS(S.showroom||[]);

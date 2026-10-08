@@ -39,6 +39,59 @@ describe("v10 · C1 — la couverture est un calcul, pas un registre a la main",
     expect([...(code.get(168) || [])].some((f) => f.includes("unterkunft"))).toBe(true);
   });
 
+  // 08.10.2026 . H5 — LA CASSE DE L EN-TETE COMPTE COMME PREUVE.
+  // La 517 etait declaree sans preuve alors qu elle est citee dans styles.js
+  // et dans son banc sous la forme que la maison ECRIT, « WORTLAUT 517 » en
+  // capitales : le balayage etait aveugle a sa propre forme la plus repandue.
+  // Ce banc garde l elargissement ET sa borne, sinon il se refermerait sans
+  // bruit, ou s ouvrirait jusqu a prendre un nom de fichier pour une preuve.
+  it("②b la forme en CAPITALES des en-tetes est une preuve, un nom de fichier non", () => {
+    const code = zitateImCode();
+    const f517 = [...(code.get(517) || [])];
+    expect(f517.some((f) => f.includes("styles.js"))).toBe(true);
+    expect(f517.length).toBeGreaterThanOrEqual(2);
+    // Et le motif lui-meme, JOUE et pas relu : on le prend dans la commande
+    // du compilateur (jamais recopie ici, sinon le banc garderait sa propre
+    // copie) et on lui soumet les formes qui doivent passer et celles qui ne
+    // doivent pas.
+    const brut = readFileSync(join(RACINE, "scripts", "v10", "loi", "wortlaut-abdeckung.mjs"), "utf8");
+    const cmd = (brut.match(/git grep -o (-i )?-E "([^"]+)"/) || []);
+    expect(cmd[1], "la casse est ouverte").toBe("-i ");
+    const motif = new RegExp(cmd[2], "i");
+    for (const oui of ["WORTLAUT 517", "Wortlaut 517", "clause 520", "CLAUSE 520", "clause n°307"])
+      expect(motif.test(oui), oui + " doit compter").toBe(true);
+    for (const non of ["wortlaut-474", "WORTLAUT-ABDECKUNG 455", "wortlaut_308", "n°307"])
+      expect(motif.test(non), non + " ne doit PAS compter").toBe(false);
+  });
+
+  // 08.10.2026 . H7 — « AU MOINS UNE PREUVE » RECOUVRAIT DEUX CHOSES.
+  // 134 entrees ne tiennent a RIEN de verifiable : ni citation au code, ni
+  // dossier, seulement un nom dans ZUTEILUNG.json. Ce n'est pas une dette (le
+  // travail hors de src, clause 491, n'a pas d'autre preuve possible), mais ce
+  // n'est pas une preuve qu'on peut aller lire. Le document les nomme et les
+  // compte ; ce banc garde le PLAFOND, qui ne peut que descendre : une
+  // revendication de plus doit etre une decision, jamais un glissement.
+  it("③b les preuves qui ne sont qu'une revendication de Revier sont comptees, listees et plafonnees", () => {
+    const r = kompiliere();
+    const doc = readFileSync(join(RACINE, "docs", "AUTOPILOT", "V10", "WORTLAUT-ABDECKUNG.md"), "utf8");
+    expect(doc).toContain("## Les regles prouvees SEULEMENT par une revendication de Revier");
+    // Jamais un compte muet : autant de lignes listees que le compte annonce.
+    const section = doc.slice(doc.indexOf("## Les regles prouvees SEULEMENT"), doc.indexOf("## La table"));
+    expect((section.match(/^\d+ · /gm) || []).length).toBe(r.nurRevier);
+    expect(r.nurRevier).toBeLessThanOrEqual(134);
+    // Et la sorte de preuve se lit entree par entree, au lieu d'etre aplatie.
+    expect(doc).toContain("| n | titre (tronque) | preuve | Revier | fichiers de code | dossiers |");
+    // Le cas qui a motive la mesure : le film vit hors de src (491), sa preuve
+    // est une revendication. Une clause citee dans le code n'y est PAS.
+    expect(r.nurRevierNummern).toContain(508);
+    expect(r.nurRevierNummern).not.toContain(520);
+    // La section « sans preuve » reste intacte et SEPAREE : scripts/reprise/
+    // wortlaut-tableau.mjs decoupe la tranche jusqu'aux numeros ambigus, et y
+    // faire entrer cette liste la lui ferait lire comme autant de dettes.
+    const dette = doc.slice(doc.indexOf("## Les regles sans preuve"), doc.indexOf("## Les numeros ambigus"));
+    expect(dette).not.toContain(" · ");
+  });
+
   it("③ la compilation ecrit le document, nomme la dette et les ambigus separement", () => {
     const r = kompiliere();
     const doc = readFileSync(join(RACINE, "docs", "AUTOPILOT", "V10", "WORTLAUT-ABDECKUNG.md"), "utf8");

@@ -46,3 +46,51 @@ export async function demoHostMagazineVersen(S, { demo, sGet, sSet, sSeriell } =
   }
   return geschrieben;
 }
+
+// ============================================================
+//  08.10.2026 · LOT H5 : LES GENS DE LA DÉMO VIVENT AUSSI DANS LE MAGASIN.
+//
+//  CE QUI A ÉTÉ MESURÉ. Dans la démo, assigner une fonction à quelqu'un par
+//  la Funktionsliste était refusé avec « Diese Personalakte gibt es nicht
+//  mehr », alors que la personne était À L'ÉCRAN, nommée, avec ses lignes.
+//
+//  LA CAUSE, et elle n'est PAS dans la porte. L'effet « Charge la DÉMO en
+//  local » d'App.jsx pose `demoData().stammdaten` dans l'état React de
+//  l'hôte, et l'écran reçoit cette copie par sa propriété `stammdaten`. Le
+//  magasin `app:stammdaten`, lui, reste vide : la démo ne le sème nulle part.
+//  La porte `funktionenBestaetigen` relit le magasin (c'est la vérité fraîche,
+//  et c'est juste), n'y trouve personne, et refuse. Hors de la démo les deux
+//  côtés sont le MÊME magasin : l'hôte charge par `stammdatenLesen()`, qui
+//  lit `app:stammdaten`, et se réabonne à cette clé. Le refus mesuré était
+//  donc un artefact de la démo, pas un défaut de la porte, et le refus
+//  lui-même est le bon dans le seul cas réel qui l'atteigne : une fiche
+//  supprimée ailleurs pendant que l'écran est périmé.
+//
+//  LA RÈGLE, la même que ci-dessus. Le magasin porte ce que l'écran montre.
+//  Ici le semis est un blob écrit d'un seul tenant par ses propres portes
+//  (`stammdatenSchreiben`), pas une carte case par case : si le magasin porte
+//  déjà des gens, il a été écrit, et il l'emporte ENTIER. Fondre à moitié un
+//  blob et un semis inventerait un état qu'aucune porte ne produit jamais.
+//  Hors de la démo, rien n'est écrit.
+// ============================================================
+
+import { STAMMDATEN_KEY } from "../lohnsaetze.js";
+
+/** Verse les gens semés de la démo dans le magasin que les portes relisent.
+ *  @param {object} sd le `stammdaten` de `demoData()`
+ *  @param {{demo:boolean, sGet:Function, sSet:Function, sSeriell:Function}} portes
+ *  @returns {Promise<string|null>} la clé écrite, ou null si rien n'était à verser */
+export async function demoStammdatenVersen(sd, { demo, sGet, sSet, sSeriell } = {}) {
+  if (!demo || !sd || typeof sd !== "object") return null;
+  if (!Array.isArray(sd.mitarbeiter) || !sd.mitarbeiter.length) return null;
+  let geschrieben = null;
+  await sSeriell(STAMMDATEN_KEY, async () => {
+    const frisch = await sGet(STAMMDATEN_KEY, null);
+    const schonDa = frisch && typeof frisch === "object"
+      && Array.isArray(frisch.mitarbeiter) && frisch.mitarbeiter.length;
+    if (schonDa) return;
+    await sSet(STAMMDATEN_KEY, sd);
+    geschrieben = STAMMDATEN_KEY;
+  });
+  return geschrieben;
+}

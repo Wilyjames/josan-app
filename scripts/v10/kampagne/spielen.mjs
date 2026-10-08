@@ -410,12 +410,27 @@ export const FAMILIEN = [
   //  Les motifs visent le DEBUT de la ligne, jamais son entier : le Drehbuch
   //  reecrit sa prose plus souvent que ses actes.
   // ============================================================
+  //  08.10.2026 (LAUF 3) — ET ELLES RECEVAIENT UN SAC VIDE (`params: {}`).
+  //  Les trois sondes s'aiguillaient sur un IDENTIFIANT DE GESTE ECRIT
+  //  (`x.id === "2026-10-05|statistiker|1"`), une clef qui porte le jour ET le
+  //  rang du geste et que la fenetre de novembre ne produit plus. Deux d'entre
+  //  elles enchainaient sur `if (!g) return;` : la recette s'arretait sans
+  //  ouvrir un ecran, et le geste ne recevait AUCUN verdict. La lecon du 13.09
+  //  ci-dessus, sous sa deuxieme forme, et en pire : un silence ne se compte
+  //  meme pas comme un trou.
+  //  Elles recoivent maintenant `recoursParams` comme les treize recours — leur
+  //  SOUS-FAIT, nomme par la phrase du geste (_vt2609-l3-recours.mjs), et le
+  //  contexte du jour derive du sol. Le motif de l'Erlos ne porte plus le
+  //  montant : une phrase qui porte un nombre n'est pas une clef.
   { profil: "statistiker", re: /^Umlage du Statistiker saisie en « aufteilen »/, familie: "stat-umlage-frei",
-    pas: () => [{ profil: "statistiker", rezept: "rz-frei-statistiker-umlage", params: {} }] },
+    pas: (g) => [{ profil: "statistiker", rezept: "rz-frei-statistiker-umlage",
+      params: recoursParams("rz-frei-statistiker-umlage", g) }] },
   { profil: "statistiker", re: /^Defizit-Analyse B04/, familie: "stat-defizit-frei",
-    pas: () => [{ profil: "statistiker", rezept: "rz-frei-statistiker-defizit", params: {} }] },
-  { profil: "statistiker", re: /^Erlös 189 300 € reconstruit par la chaîne/, familie: "stat-erloes-frei",
-    pas: () => [{ profil: "statistiker", rezept: "rz-frei-statistiker-erloes", params: {} }] },
+    pas: (g) => [{ profil: "statistiker", rezept: "rz-frei-statistiker-defizit",
+      params: recoursParams("rz-frei-statistiker-defizit", g) }] },
+  { profil: "statistiker", re: /^Erlös .* reconstruit par la chaîne/, familie: "stat-erloes-frei",
+    pas: (g) => [{ profil: "statistiker", rezept: "rz-frei-statistiker-erloes",
+      params: recoursParams("rz-frei-statistiker-erloes", g) }] },
   // ============================================================
   //  13.09.2026 (soir) — LE FUHRPARK N'A JAMAIS RECU SA CLEF.
   //

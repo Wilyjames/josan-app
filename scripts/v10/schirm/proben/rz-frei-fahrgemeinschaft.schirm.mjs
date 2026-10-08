@@ -42,13 +42,24 @@ export const probe = {
     if (horsFenster.length) {
       for (const x of horsFenster) {
         gesteErgebnis(o, x, "BLOCKED", { was: null, lauf_von: PERIODE.von, lauf_bis: PERIODE.bis },
-          `cette recette a été écrite pour une autre fenêtre et son corps porte des dates écrites qui partiraient dans l'application : aucun sous-fait ne reconnaît la phrase de ce geste, et rien n'a été posé. La fenêtre du lauf est ${PERIODE.von} au ${PERIODE.bis} (datensatz.json#periode) ; la table SOUS_FAITS de ${rz-frei-fahrgemeinschaft} est vide et le dit`);
+          `cette recette a été écrite pour une autre fenêtre et son corps porte des dates écrites qui partiraient dans l'application : aucun sous-fait ne reconnaît la phrase de ce geste, et rien n'a été posé. La fenêtre du lauf est ${PERIODE.von} au ${PERIODE.bis} (datensatz.json#periode) ; la table SOUS_FAITS de « rz-frei-fahrgemeinschaft » est vide et le dit`);
       }
       return;
     }
 
+    // 08.10.2026 — LE DERNIER SILENCE DE CETTE RECETTE. La garde ci-dessus
+    // refuse tout geste du LAUF 3 par un motif nommé ; il restait ce chemin,
+    // pris quand la recette ne reçoit AUCUN geste : `if (!g) return;` rendait
+    // la main sans rien dire. Un corps écrit pour la fenêtre de septembre
+    // appelé à la main dans le monde de novembre doit le DIRE
+    // ([[refus-motif-obligatoire]]).
     const g = gesten.find((x) => x.id === "2026-09-25|fahrgemeinschaft|0");
-    if (!g) return;
+    if (!g) {
+      o.ok(false, `rz-frei-fahrgemeinschaft : aucun geste ne lui est conduit, et son corps est écrit pour `
+        + `la fenêtre de septembre (il porte des dates écrites qui partiraient dans l'application). `
+        + `La fenêtre du lauf est ${PERIODE.von} au ${PERIODE.bis} ; rien n'a été ouvert ni posé.`);
+      return;
+    }
     if (!(await connecte(page, o))) { gesteErgebnis(o, g, "BLOCKED", null, "session absente"); return; }
     try {
       await page.evaluate(() => window.__josanUhr && window.__josanUhr.setzen("2026-09-25T18:00:00+02:00"));
