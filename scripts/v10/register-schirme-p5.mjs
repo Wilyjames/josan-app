@@ -2512,6 +2512,98 @@ if (befehlGemountet) schirme.push({
   }],
 });
 
+// ------------------------------------------------------------
+//  08.10.2026 · WORTLAUT 474 — LE TÉLÉPHONE EN PORTRAIT, UNE RECETTE PAR ÉCRAN.
+//  « C est quoi ca? L application n est pas responsive lorsque le  telephone
+//  est en mode vertical.. ». Le relevé (docs/AUTOPILOT/RESPONSIVE-474/RELEVE.md,
+//  scripts/handbuch/responsive-474-messen.mjs) a mesuré chaque entrée du
+//  menu du harnais `?dev=dispo`, l'arrivée de chaque tuile de profil et
+//  chaque onglet de `?dev=ma`, à 360 x 740, 375 x 812 et 412 x 915, clair et
+//  sombre. Chaque écran mesuré reçoit ici la recette qui GARDE le portrait ;
+//  le Wochenplan reçoit en plus celle de l'ordre (la grille d'abord, la
+//  rangée des dépliants après). La liste est celle que le relevé a ouverte,
+//  écrite ici : une vue qui disparaîtrait du menu laisserait sa recette
+//  nommer une porte morte, et le relevé suivant le dirait.
+// ------------------------------------------------------------
+const HOCH474_FENSTER = "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre";
+const HOCH474_LESEN = "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément "
+  + "ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte "
+  + "n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est "
+  + "déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or.";
+const HOCH474_DISPO = [
+  ["lage", "Lage"], ["assistent", "Josan-Assistent"], ["entscheidungen", "Entscheidungen"],
+  ["gfcockpit", "Zahlen-Cockpit"], ["berichte", "Berichte"], ["koord", "Koordination"],
+  ["todosall", "Alle Aufgaben"], ["ziele", "Ziele"], ["ueberwachung", "Überwachung"], ["cockpit", "Cockpit"],
+  ["monat", "Monat & Statistik"], ["finanzen", "Kosten & Erlöse"], ["rentab", "Rentabilität je Baustelle"],
+  ["statzuord", "Kosten-Zuordnung"], ["statkosten", "Kostenmodell"], ["defizit", "Wirtschaft"],
+  ["plan", "Wochenplan"], ["quartal", "Wochen-Übersicht"], ["bilanz", "Wochenbilanz"],
+  ["postfach", "Baustellen-Postfach"], ["datencenter", "Datencenter"], ["fuel", "Kraftstoff"],
+  ["material", "Material"], ["matverfolgung", "Material-QR"], ["ln", "Leistungsnachweise"],
+  ["notation", "Notation & Stellungnahme"], ["wa", "WhatsApp"], ["unbest", "Bestätigungen (Dispo)"],
+  ["durchfuehrung", "Durchführung"], ["msgs", "Mitteilungen"], ["antr", "Anträge"],
+  ["abwesenheiten", "Abwesenheiten"], ["todos", "Meine Aufgaben"], ["unterkunft", "Unterkunft"],
+  ["fahrgemeinschaft", "Fahrgemeinschaft"], ["fzliste", "Fahrzeugliste"], ["fzzuord", "Auto und Mitarbeiter"],
+  ["fzprotokoll", "Übergabe-Protokolle"], ["fzpostfach", "Fahrzeugpostfach"], ["fzfuehrerschein", "Führerscheine"],
+  ["fzadac", "ADAC"], ["fzwartung", "TÜV & Wartung"], ["fzereignis", "Ereignisse"],
+  ["fzfahrten", "Fahrten je Fahrzeug"], ["fzversicherung", "Versicherung"], ["fzkosten", "Kfz-Kosten"],
+  ["dokumente", "Dokumente & Scheine"], ["schulungen", "Schulungen"], ["urlaubverw", "Urlaub"],
+  ["bestaetigungen", "Bestätigungen"], ["kosten", "Kosten"], ["psakleidung", "PSA & Kleidung"],
+  ["medizinisch", "Medizin. Unterlagen"], ["lohnauto", "Lohn"], ["lohn", "Lohnabrechnungen"],
+  ["lohnmonat", "Lohn-Monat"], ["loehne", "Stundenlöhne"], ["speicher", "Speicher"], ["stamm", "Stammdaten"],
+  ["projekte", "Projekte & Nachträge"], ["qmcockpit", "QM-Übersicht"], ["abweichungen", "Abweichungen & Maßnahmen"],
+  ["auditmappe", "Audit-Mappe"], ["dokumentation", "Dokumentation"], ["verlauf", "Verlauf"],
+  ["diagnose", "System-Health"], ["konto", "Mein Konto"], ["showroom", "Showroom"],
+];
+const HOCH474_MA = ["heute", "plan", "stunden", "chat", "material", "antr", "profil"];
+schirme.push({
+  id: "telefon-hochformat-474",
+  titel: "Le téléphone en portrait : chaque écran tient dans sa largeur, le Wochenplan d'abord, la Dispo repliée après la grille",
+  geboren: "2026-10-08",
+  klausel: "474 (dans la suite de 403, 405, 442, 443, 444, 447, 453, 457, 469)",
+  phase: "Wortlaut 474",
+  datei: "src/modules/einsatzsteuerung/components/DispoFalten.jsx",
+  profile: ["mitarbeiter", ...ALLE_DISPO.filter((p) => p !== "mitarbeiter")],
+  tueren: [
+    { weg: "PLANUNG > Wochenplan, au téléphone en portrait", sicht: "plan", wirt: "src/legacy/App.jsx", anker: ["wochenplan.raster"] },
+    { weg: "Chaque entrée du menu, au téléphone en portrait", sicht: "lage", wirt: "src/legacy/App.jsx", anker: ["schale-schirm-titel"] },
+    { weg: "?dev=ma, la barre des onglets du Mitarbeiter, au téléphone en portrait", sicht: "ma", wirt: "src/legacy/App.jsx", anker: ["ma-tabbar"] },
+  ],
+  anker: ["dispo.falten", "dispo.falte", "dispo.falte.kopf", "dispo.falte.zahl", "dispo.falte.koerper"],
+  ankerGabarit: [],
+  rezepte: [
+    {
+      id: "hoch474-wochenplan-reihe",
+      titel: "Au téléphone, la grille arrive d'abord, la Dispo vient après, repliée",
+      gesten: [HOCH474_FENSTER + ", ouvrir le Wochenplan, ne pas défiler ; puis défiler jusqu'à dispo.falten, toucher un dispo.falte.kopf, puis la ligne du Planungsassistent."],
+      lesen: [
+        "wochenplan.raster commence dans le premier écran sous la barre de la semaine (au plus une hauteur d'écran) ; aucun .geld-banner, .pa2 ni josan-band ne se trouve au-dessus de lui.",
+        "dispo.falten vient APRÈS wochenplan.raster ; chaque dispo.falte est fermée, une ligne de 48 px avec son titre en petite capitale, dispo.falte.zahl à droite quand le panneau a un compte, un chevron.",
+        "Ouvert, un dispo.falte.koerper a une hauteur au plus min(56vh, 480px) et défile à l'intérieur ; le panneau n'y porte ni cadre ni titre double.",
+        "La ligne du Planungsassistent ouvre le tiroir (planung.tiroir) ; planung.woche-vorschlagen y vit, à l'encre, jamais en aplat d'or.",
+        "Au bureau (1280 x 900), l'ordre d'hier : les panneaux au-dessus de la grille, aucun dispo.falten dans la page.",
+      ],
+    },
+    {
+      id: "hoch474-wochenplan-woche",
+      titel: "La barre de la semaine tient dans la largeur, ses deux flèches comprises",
+      gesten: [HOCH474_FENSTER + ", ouvrir le Wochenplan et lire la barre de la semaine au-dessus de wochenplan.raster."],
+      lesen: ["Le bouton de la semaine suivante est entièrement dans l'écran (bord droit au plus innerWidth) ; le libellé de la semaine s'ellipse s'il le faut et son title la dit en entier."],
+    },
+    ...HOCH474_DISPO.map(([vue, label]) => ({
+      id: "hoch474-" + vue,
+      titel: label + " tient au téléphone en portrait",
+      gesten: [HOCH474_FENSTER + ", ouvrir « " + label + " » (vue " + vue + ") par son entrée du menu ; schale-schirm-titel porte son titre."],
+      lesen: [HOCH474_LESEN],
+    })),
+    ...HOCH474_MA.map((tab) => ({
+      id: "hoch474-ma-" + tab,
+      titel: "L'onglet " + tab + " du Mitarbeiter tient au téléphone en portrait",
+      gesten: [HOCH474_FENSTER + ", ouvrir ?dev=ma et l'onglet ma-tab-" + tab + " de ma-tabbar."],
+      lesen: [HOCH474_LESEN],
+    })),
+  ],
+});
+
 const BEDINGTE_IDS = ["ma-dokument", "ln-postfach", "pflichten-deckung", "machbarkeit", "datencenter-nachweis-paket",
   "nk-register", "qm-uebersicht", "ma-abweichung", "erfahrung-karte", "lage",
   "bilanz", "bilanz-listen", "josan-tiroir", "assistent-heute", "assistent-befehl"];
@@ -2525,7 +2617,9 @@ const neu = {
   // au registre, sinon la déclaration mentirait.
   // 07.10.2026 · clause 407 : le titre de l'écran est la porte de la
   // navigation (N1, N2) et de la feuille des raccourcis (N5).
-  gemeinsameWirtAnker: ["phasec.voile", "phasec.panel", "schale-schirm-titel", "menue-oeffnen",
+  // 08.10.2026 · Wortlaut 474 : la barre des onglets du Mitarbeiter ouvre la
+  // Sakra-Mappe ET les recettes du portrait.
+  gemeinsameWirtAnker: ["phasec.voile", "phasec.panel", "schale-schirm-titel", "menue-oeffnen", "ma-tabbar",
     ...(erfahrungGemountet ? [ERFAHRUNG_WIRT_ANKER] : [])],
   schirme: [...alt.schirme.filter((s) => !neuIds.has(s.id)), ...schirme],
 };

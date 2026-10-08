@@ -4981,6 +4981,842 @@
      ]
     }
    ]
+  },
+  {
+   "id": "telefon-hochformat-474",
+   "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, le Wochenplan d'abord, la Dispo repliée après la grille",
+   "geboren": "2026-10-08",
+   "klausel": "474 (dans la suite de 403, 405, 442, 443, 444, 447, 453, 457, 469)",
+   "phase": "Wortlaut 474",
+   "datei": "src/modules/einsatzsteuerung/components/DispoFalten.jsx",
+   "profile": [
+    "mitarbeiter",
+    "master",
+    "chefin",
+    "teamleiter",
+    "einsatzleiter",
+    "unterkunft",
+    "fahrgemeinschaft",
+    "statistiker",
+    "projektmanager",
+    "lohn",
+    "kraftstoff",
+    "fuhrpark",
+    "verwaltung",
+    "material",
+    "lnb",
+    "qm"
+   ],
+   "tueren": [
+    {
+     "weg": "PLANUNG > Wochenplan, au téléphone en portrait",
+     "sicht": "plan",
+     "wirt": "src/legacy/App.jsx",
+     "anker": [
+      "wochenplan.raster"
+     ]
+    },
+    {
+     "weg": "Chaque entrée du menu, au téléphone en portrait",
+     "sicht": "lage",
+     "wirt": "src/legacy/App.jsx",
+     "anker": [
+      "schale-schirm-titel"
+     ]
+    },
+    {
+     "weg": "?dev=ma, la barre des onglets du Mitarbeiter, au téléphone en portrait",
+     "sicht": "ma",
+     "wirt": "src/legacy/App.jsx",
+     "anker": [
+      "ma-tabbar"
+     ]
+    }
+   ],
+   "anker": [
+    "dispo.falten",
+    "dispo.falte",
+    "dispo.falte.kopf",
+    "dispo.falte.zahl",
+    "dispo.falte.koerper"
+   ],
+   "ankerGabarit": [],
+   "rezepte": [
+    {
+     "id": "hoch474-wochenplan-reihe",
+     "titel": "Au téléphone, la grille arrive d'abord, la Dispo vient après, repliée",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir le Wochenplan, ne pas défiler ; puis défiler jusqu'à dispo.falten, toucher un dispo.falte.kopf, puis la ligne du Planungsassistent."
+     ],
+     "lesen": [
+      "wochenplan.raster commence dans le premier écran sous la barre de la semaine (au plus une hauteur d'écran) ; aucun .geld-banner, .pa2 ni josan-band ne se trouve au-dessus de lui.",
+      "dispo.falten vient APRÈS wochenplan.raster ; chaque dispo.falte est fermée, une ligne de 48 px avec son titre en petite capitale, dispo.falte.zahl à droite quand le panneau a un compte, un chevron.",
+      "Ouvert, un dispo.falte.koerper a une hauteur au plus min(56vh, 480px) et défile à l'intérieur ; le panneau n'y porte ni cadre ni titre double.",
+      "La ligne du Planungsassistent ouvre le tiroir (planung.tiroir) ; planung.woche-vorschlagen y vit, à l'encre, jamais en aplat d'or.",
+      "Au bureau (1280 x 900), l'ordre d'hier : les panneaux au-dessus de la grille, aucun dispo.falten dans la page."
+     ]
+    },
+    {
+     "id": "hoch474-wochenplan-woche",
+     "titel": "La barre de la semaine tient dans la largeur, ses deux flèches comprises",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir le Wochenplan et lire la barre de la semaine au-dessus de wochenplan.raster."
+     ],
+     "lesen": [
+      "Le bouton de la semaine suivante est entièrement dans l'écran (bord droit au plus innerWidth) ; le libellé de la semaine s'ellipse s'il le faut et son title la dit en entier."
+     ]
+    },
+    {
+     "id": "hoch474-lage",
+     "titel": "Lage tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Lage » (vue lage) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-assistent",
+     "titel": "Josan-Assistent tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Josan-Assistent » (vue assistent) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-entscheidungen",
+     "titel": "Entscheidungen tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Entscheidungen » (vue entscheidungen) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-gfcockpit",
+     "titel": "Zahlen-Cockpit tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Zahlen-Cockpit » (vue gfcockpit) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-berichte",
+     "titel": "Berichte tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Berichte » (vue berichte) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-koord",
+     "titel": "Koordination tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Koordination » (vue koord) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-todosall",
+     "titel": "Alle Aufgaben tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Alle Aufgaben » (vue todosall) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-ziele",
+     "titel": "Ziele tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Ziele » (vue ziele) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-ueberwachung",
+     "titel": "Überwachung tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Überwachung » (vue ueberwachung) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-cockpit",
+     "titel": "Cockpit tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Cockpit » (vue cockpit) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-monat",
+     "titel": "Monat & Statistik tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Monat & Statistik » (vue monat) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-finanzen",
+     "titel": "Kosten & Erlöse tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Kosten & Erlöse » (vue finanzen) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-rentab",
+     "titel": "Rentabilität je Baustelle tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Rentabilität je Baustelle » (vue rentab) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-statzuord",
+     "titel": "Kosten-Zuordnung tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Kosten-Zuordnung » (vue statzuord) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-statkosten",
+     "titel": "Kostenmodell tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Kostenmodell » (vue statkosten) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-defizit",
+     "titel": "Wirtschaft tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Wirtschaft » (vue defizit) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-plan",
+     "titel": "Wochenplan tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Wochenplan » (vue plan) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-quartal",
+     "titel": "Wochen-Übersicht tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Wochen-Übersicht » (vue quartal) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-bilanz",
+     "titel": "Wochenbilanz tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Wochenbilanz » (vue bilanz) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-postfach",
+     "titel": "Baustellen-Postfach tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Baustellen-Postfach » (vue postfach) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-datencenter",
+     "titel": "Datencenter tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Datencenter » (vue datencenter) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-fuel",
+     "titel": "Kraftstoff tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Kraftstoff » (vue fuel) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-material",
+     "titel": "Material tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Material » (vue material) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-matverfolgung",
+     "titel": "Material-QR tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Material-QR » (vue matverfolgung) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-ln",
+     "titel": "Leistungsnachweise tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Leistungsnachweise » (vue ln) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-notation",
+     "titel": "Notation & Stellungnahme tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Notation & Stellungnahme » (vue notation) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-wa",
+     "titel": "WhatsApp tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « WhatsApp » (vue wa) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-unbest",
+     "titel": "Bestätigungen (Dispo) tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Bestätigungen (Dispo) » (vue unbest) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-durchfuehrung",
+     "titel": "Durchführung tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Durchführung » (vue durchfuehrung) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-msgs",
+     "titel": "Mitteilungen tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Mitteilungen » (vue msgs) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-antr",
+     "titel": "Anträge tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Anträge » (vue antr) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-abwesenheiten",
+     "titel": "Abwesenheiten tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Abwesenheiten » (vue abwesenheiten) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-todos",
+     "titel": "Meine Aufgaben tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Meine Aufgaben » (vue todos) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-unterkunft",
+     "titel": "Unterkunft tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Unterkunft » (vue unterkunft) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-fahrgemeinschaft",
+     "titel": "Fahrgemeinschaft tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Fahrgemeinschaft » (vue fahrgemeinschaft) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-fzliste",
+     "titel": "Fahrzeugliste tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Fahrzeugliste » (vue fzliste) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-fzzuord",
+     "titel": "Auto und Mitarbeiter tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Auto und Mitarbeiter » (vue fzzuord) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-fzprotokoll",
+     "titel": "Übergabe-Protokolle tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Übergabe-Protokolle » (vue fzprotokoll) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-fzpostfach",
+     "titel": "Fahrzeugpostfach tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Fahrzeugpostfach » (vue fzpostfach) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-fzfuehrerschein",
+     "titel": "Führerscheine tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Führerscheine » (vue fzfuehrerschein) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-fzadac",
+     "titel": "ADAC tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « ADAC » (vue fzadac) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-fzwartung",
+     "titel": "TÜV & Wartung tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « TÜV & Wartung » (vue fzwartung) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-fzereignis",
+     "titel": "Ereignisse tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Ereignisse » (vue fzereignis) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-fzfahrten",
+     "titel": "Fahrten je Fahrzeug tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Fahrten je Fahrzeug » (vue fzfahrten) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-fzversicherung",
+     "titel": "Versicherung tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Versicherung » (vue fzversicherung) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-fzkosten",
+     "titel": "Kfz-Kosten tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Kfz-Kosten » (vue fzkosten) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-dokumente",
+     "titel": "Dokumente & Scheine tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Dokumente & Scheine » (vue dokumente) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-schulungen",
+     "titel": "Schulungen tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Schulungen » (vue schulungen) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-urlaubverw",
+     "titel": "Urlaub tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Urlaub » (vue urlaubverw) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-bestaetigungen",
+     "titel": "Bestätigungen tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Bestätigungen » (vue bestaetigungen) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-kosten",
+     "titel": "Kosten tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Kosten » (vue kosten) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-psakleidung",
+     "titel": "PSA & Kleidung tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « PSA & Kleidung » (vue psakleidung) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-medizinisch",
+     "titel": "Medizin. Unterlagen tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Medizin. Unterlagen » (vue medizinisch) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-lohnauto",
+     "titel": "Lohn tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Lohn » (vue lohnauto) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-lohn",
+     "titel": "Lohnabrechnungen tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Lohnabrechnungen » (vue lohn) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-lohnmonat",
+     "titel": "Lohn-Monat tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Lohn-Monat » (vue lohnmonat) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-loehne",
+     "titel": "Stundenlöhne tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Stundenlöhne » (vue loehne) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-speicher",
+     "titel": "Speicher tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Speicher » (vue speicher) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-stamm",
+     "titel": "Stammdaten tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Stammdaten » (vue stamm) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-projekte",
+     "titel": "Projekte & Nachträge tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Projekte & Nachträge » (vue projekte) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-qmcockpit",
+     "titel": "QM-Übersicht tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « QM-Übersicht » (vue qmcockpit) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-abweichungen",
+     "titel": "Abweichungen & Maßnahmen tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Abweichungen & Maßnahmen » (vue abweichungen) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-auditmappe",
+     "titel": "Audit-Mappe tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Audit-Mappe » (vue auditmappe) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-dokumentation",
+     "titel": "Dokumentation tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Dokumentation » (vue dokumentation) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-verlauf",
+     "titel": "Verlauf tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Verlauf » (vue verlauf) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-diagnose",
+     "titel": "System-Health tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « System-Health » (vue diagnose) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-konto",
+     "titel": "Mein Konto tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Mein Konto » (vue konto) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-showroom",
+     "titel": "Showroom tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir « Showroom » (vue showroom) par son entrée du menu ; schale-schirm-titel porte son titre."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-ma-heute",
+     "titel": "L'onglet heute du Mitarbeiter tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir ?dev=ma et l'onglet ma-tab-heute de ma-tabbar."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-ma-plan",
+     "titel": "L'onglet plan du Mitarbeiter tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir ?dev=ma et l'onglet ma-tab-plan de ma-tabbar."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-ma-stunden",
+     "titel": "L'onglet stunden du Mitarbeiter tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir ?dev=ma et l'onglet ma-tab-stunden de ma-tabbar."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-ma-chat",
+     "titel": "L'onglet chat du Mitarbeiter tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir ?dev=ma et l'onglet ma-tab-chat de ma-tabbar."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-ma-material",
+     "titel": "L'onglet material du Mitarbeiter tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir ?dev=ma et l'onglet ma-tab-material de ma-tabbar."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-ma-antr",
+     "titel": "L'onglet antr du Mitarbeiter tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir ?dev=ma et l'onglet ma-tab-antr de ma-tabbar."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    },
+    {
+     "id": "hoch474-ma-profil",
+     "titel": "L'onglet profil du Mitarbeiter tient au téléphone en portrait",
+     "gesten": [
+      "À 360 x 740, 375 x 812 et 412 x 915 (téléphone en portrait), en clair puis en sombre, ouvrir ?dev=ma et l'onglet ma-tab-profil de ma-tabbar."
+     ],
+     "lesen": [
+      "La page ne défile pas en largeur (scrollWidth de la racine au plus innerWidth) et aucun élément ne dépasse le bord droit hors d'un défileur ; aucun geste visible n'a moins de 44 px de haut ; aucun texte n'est coupé sans un title qui le dise en entier ; aucun panneau de bureau (.geld-banner.reihe, .pa2) n'est déplié hors de dispo.falten ; aucun geste répété d'une liste n'est un aplat d'or."
+     ]
+    }
+   ]
   }
  ],
  "gemeinsameWirtAnker": [
@@ -4988,6 +5824,7 @@
   "phasec.panel",
   "schale-schirm-titel",
   "menue-oeffnen",
+  "ma-tabbar",
   "erfahrung.wirt"
  ]
 }
