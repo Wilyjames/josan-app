@@ -153,9 +153,11 @@ const LEBENDIG = {
   ],
   "2026-12-03": [
     ["lohn", "Monatswechsel : Lohn NOVEMBRE, 15 paies ; les 15 Klärungen ouvertes (AH) ; 30 Nachweise ; AZK Vormonat → Aufbau → Abbau → NEU ; Vorschuss-Abzug de décembre annoncé ; Freigabe bloquée par Pflichtdokument (M06) et par Klärung"],
-    ["lohn", "Monatsabschluss NOVEMBRE posé (Lohn-Monat et Büro-Monat verrouillés) ; le mois clos refuse une saisie d'Ist en NOMMANT son motif"],
-    ["statistiker", "Monatsabschluss NOVEMBRE : Statistik et Rechnungen du mois verrouillées, la Kostenzuordnung de novembre ne bouge plus"],
-    ["unterkunft", "Monatsabschluss NOVEMBRE : Monatssperre de l'Unterkunft posée, une Zahlung de novembre refuse avec son motif"],
+    // 08.10.2026 — LE MONATSABSCHLUSS NOVEMBER N'EST ÉCRIT QU'UNE FOIS. Trois
+    // lignes de prose l'annonçaient ici (Lohn, Statistik, Unterkunft) alors que
+    // la chaîne T8 ③ à ⑥ le joue déjà, maillon par maillon, chez les mêmes
+    // quatre profils. Deux écrivains pour un même fait donnent deux verdicts
+    // sur un seul acte : la prose cède, la chaîne garde.
     ["einsatzleiter", "Planungsassistent dans le monde perturbé de l'acte 2 (les Krankmeldungen du 01.12. et du 02.12., les Sicherheitsunterweisungen, M06 bloqué par son document expiré, le Kombi SB-VT 2604 immobilisé par son TÜV, un Tausch en cours, M10 chargé de deux cellules le 01.12.) ; les nuits de l'acte ; Ersatzplanung"],
     ["fuhrpark", "TÜV du Kombi Saarbrücken (SB-VT 2604) expiré le 03.12. : Kraftstoff refuse (nr 29) ; Fahrzeug-Anfrage"],
     ["lohn", "Date d'effet d'un Lohnsatz au 01.12 (Konditionen : M03 monte de 45,60 à 48,00 €, M08 baisse de 45,60 à 44,40 €) : Konditionen → Lohnberechnung → Nachweis → DATEV → Statistik"],

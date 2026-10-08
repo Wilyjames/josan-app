@@ -467,8 +467,8 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 16. Kraftstoff-Anfrage nr 10 pour M11, VT2609-B03 Karlsruhe, 335 € · Beleg inférieur → Lohnabzug (Klärung M11)
 17. Kraftstoff-Anfrage nr 21 pour M14, VT2609-B06 Nürnberg, 400 € · refus puis reopen
 18. T12 ⑥ Une DÉLÉGATION est confiée à l'Assistant (« schlage die Woche vor ») : il exécute, le Kasten existe après, et rien n'a été écrit sans un oui _(T12·6 — ancre PROPOSÉE, à confirmer : assistent-befehl)_
-19. T2 ⑨ Import-Vorschau du classeur de la semaine · Import-Vorschau du classeur DISPO-LAUF3-REGELN-463-466.xlsx, EN LECTURE SEULE : l'aperçu « cellule → chantier, jour, champ » se relit entièrement ; les quatre têtes de la Dispo y sont jugées une par une — « Absperrposten » doit être lu SIPO 100 (règle 463 ①), « BED » 400 ATWS BED (règle 250 (4)), « Helfer ATWS » et « ATWS Helfer » 200 ARB (règle 466). Le banc à blanc du 08.10 annonce que les DEUX dernières tombent aujourd'hui en note (`z.hinweise[]`) et non en fonction : la cause est nommée (un nom qui porte un chiffre, src/lib/dispoImport.js#personenName), et ce geste doit le CONSTATER à l'écran, jamais le passer en vert _(T2·9 — ancre import-vorschau)_
-20. T2 ⑩ Import RÉEL du classeur de la semaine · Import RÉEL du classeur DISPO-LAUF3-KW49.xlsx dans le Wochenplan : la semaine du 30.11 au 06.12 entre par l'import, et ses 73 lignes de plan se retrouvent dans la grille, puis dans le Lohn et dans le Leistungsnachweis. Un réimport du même classeur ne duplique rien et n'écrase aucune correction humaine (règle 31 du Wortlaut 223) _(T2·10 — ancre PROPOSÉE, à confirmer : wochenplan.import)_
+19. T2 ⑨ Import-Vorschau du classeur DISPO-LAUF3-REGELN-463-466.xlsx, EN LECTURE SEULE : l'aperçu « cellule → chantier, jour, champ » se relit entièrement ; les quatre têtes de la Dispo y sont jugées une par une — « Absperrposten » doit être lu SIPO 100 (règle 463 ①), « BED » 400 ATWS BED (règle 250 (4)), « Helfer ATWS » et « ATWS Helfer » 200 ARB (règle 466). Le banc à blanc du 08.10 annonce que les DEUX dernières tombent aujourd'hui en note (`z.hinweise[]`) et non en fonction : la cause est nommée (un nom qui porte un chiffre, src/lib/dispoImport.js#personenName), et ce geste doit le CONSTATER à l'écran, jamais le passer en vert _(T2·9 — ancre import-vorschau)_
+20. T2 ⑩ Import RÉEL du classeur DISPO-LAUF3-KW49.xlsx dans le Wochenplan : la semaine du 30.11 au 06.12 entre par l'import, et ses 73 lignes de plan se retrouvent dans la grille, puis dans le Lohn et dans le Leistungsnachweis. Un réimport du même classeur ne duplique rien et n'écrase aucune correction humaine (règle 31 du Wortlaut 223) _(T2·10 — ancre PROPOSÉE, à confirmer : wochenplan.import)_
 21. Couverture · Baustellen-Postfach : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Baustellen-Postfach — ajouter/valider une photo de chantier [einsatzleiter-postfach-foto] _(ancre einsatzleiter-postfach-foto)_
 22. Couverture · Fuhrpark : 1 fonction(s) de l'app jouées PAR LEUR ANCRE — Fuhrpark — lire véhicules et Führerscheine en planifiant [einsatzleiter-plan-fuhrpark-lecture] _(ancre einsatzleiter-plan-fuhrpark-lecture)_
 23. Couverture · import-vorschau : 3 fonction(s) de l'app jouées PAR LEUR ANCRE — Les quatre états, un par écran [iv-r1] ; La porte refuse et dit pourquoi [iv-r2] ; Les comptes s'alignent à droite [iv-r3] _(ancre iv-r1, iv-r2, iv-r3)_
@@ -1119,15 +1119,14 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 11. Bürotag M13 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)
 12. Bürotag M15 08:00-12:00, saisi puis CONTRÔLÉ (bloc 15)
 13. Monatswechsel : Lohn NOVEMBRE, 15 paies ; les 15 Klärungen ouvertes (AH) ; 30 Nachweise ; AZK Vormonat → Aufbau → Abbau → NEU ; Vorschuss-Abzug de décembre annoncé ; Freigabe bloquée par Pflichtdokument (M06) et par Klärung
-14. Monatsabschluss NOVEMBRE posé (Lohn-Monat et Büro-Monat verrouillés) ; le mois clos refuse une saisie d'Ist en NOMMANT son motif
-15. Date d'effet d'un Lohnsatz au 01.12 (Konditionen : M03 monte de 45,60 à 48,00 €, M08 baisse de 45,60 à 44,40 €) : Konditionen → Lohnberechnung → Nachweis → DATEV → Statistik
-16. T1 ⑫ Le Lohn-Monat November rend les mêmes heures pour la même Schicht (détail `tr.lm-det`), et le nom qu'il paie est l'« abgerechnet als » _(T1·12 — ancre PROPOSÉE, à confirmer : lohn-monat)_
-17. T14 ⑤ La paie lit les sigles PAR CODE et non par leur nom : BAE (250) et ATWS BED (400) ont changé de nom le 07.10, et le montant n'a pas bougé d'un centime _(T14·5 — ancre PROPOSÉE, à confirmer : lohn-sigles)_
-18. T3 ⑩ Le Lohn CONFIRME la retenue ; elle entre au Lohn-Monat du mois où le Kraftstoff l'a proposée, pas d'un autre _(T3·10 — ancre PROPOSÉE, à confirmer : lohn-abzuege)_
-19. T5 ⑧ Le Lohn paie ou ne paie pas l'absence SELON LA VERTRAGSART, et la ligne dit laquelle ; les Zuschläge de l'absence payée se comptent à part _(T5·8 — ancre PROPOSÉE, à confirmer : lohn-absenzen)_
-20. T8 ③ Le Lohn-Monat NOVEMBER est posé, puis VERROUILLÉ ; il ne porte que le LAUF 3, et la somme des deux mois vaut le Lohn total du lauf _(T8·3 — ancre PROPOSÉE, à confirmer : monatsabschluss.lohn)_
-21. T8 ④ Le Büro-Monat de novembre est verrouillé avec lui _(T8·4 — ancre PROPOSÉE, à confirmer : monatsabschluss.buero)_
-22. T8 ⑦ Un Lohnsatz à DATE D'EFFET au 01.12. (M03 de 45,60 à 48,00 €, M08 de 45,60 à 44,40 €) coupe au bon jour : novembre garde l'ancien taux, décembre prend le neuf _(T8·7 — ancre PROPOSÉE, à confirmer : lohn-konditionen)_
+14. Date d'effet d'un Lohnsatz au 01.12 (Konditionen : M03 monte de 45,60 à 48,00 €, M08 baisse de 45,60 à 44,40 €) : Konditionen → Lohnberechnung → Nachweis → DATEV → Statistik
+15. T1 ⑫ Le Lohn-Monat November rend les mêmes heures pour la même Schicht (détail `tr.lm-det`), et le nom qu'il paie est l'« abgerechnet als » _(T1·12 — ancre PROPOSÉE, à confirmer : lohn-monat)_
+16. T14 ⑤ La paie lit les sigles PAR CODE et non par leur nom : BAE (250) et ATWS BED (400) ont changé de nom le 07.10, et le montant n'a pas bougé d'un centime _(T14·5 — ancre PROPOSÉE, à confirmer : lohn-sigles)_
+17. T3 ⑩ Le Lohn CONFIRME la retenue ; elle entre au Lohn-Monat du mois où le Kraftstoff l'a proposée, pas d'un autre _(T3·10 — ancre PROPOSÉE, à confirmer : lohn-abzuege)_
+18. T5 ⑧ Le Lohn paie ou ne paie pas l'absence SELON LA VERTRAGSART, et la ligne dit laquelle ; les Zuschläge de l'absence payée se comptent à part _(T5·8 — ancre PROPOSÉE, à confirmer : lohn-absenzen)_
+19. T8 ③ Le Lohn-Monat NOVEMBER est posé, puis VERROUILLÉ ; il ne porte que le LAUF 3, et la somme des deux mois vaut le Lohn total du lauf _(T8·3 — ancre PROPOSÉE, à confirmer : monatsabschluss.lohn)_
+20. T8 ④ Le Büro-Monat de novembre est verrouillé avec lui _(T8·4 — ancre PROPOSÉE, à confirmer : monatsabschluss.buero)_
+21. T8 ⑦ Un Lohnsatz à DATE D'EFFET au 01.12. (M03 de 45,60 à 48,00 €, M08 de 45,60 à 44,40 €) coupe au bon jour : novembre garde l'ancien taux, décembre prend le neuf _(T8·7 — ancre PROPOSÉE, à confirmer : lohn-konditionen)_
 
 ### VT2609 Verwaltung · Petra Sommer
 
@@ -1158,8 +1157,7 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 
 ### VT2609 Unterkunft · Rita Falk
 
-1. Monatsabschluss NOVEMBRE : Monatssperre de l'Unterkunft posée, une Zahlung de novembre refuse avec son motif
-2. T8 ⑥ La Monatssperre de l'Unterkunft est posée ; une Zahlung de novembre refuse avec son motif _(T8·6 — ancre PROPOSÉE, à confirmer : unterkunft.monatssperre)_
+1. T8 ⑥ La Monatssperre de l'Unterkunft est posée ; une Zahlung de novembre refuse avec son motif _(T8·6 — ancre PROPOSÉE, à confirmer : unterkunft.monatssperre)_
 
 ### VT2609 Fahrgemeinschaft · Nils Broder
 
@@ -1171,14 +1169,13 @@ Les champs qu'un geste peut porter : `kette` et `maillon` (sa place dans une cha
 
 ### VT2609 Statistik · Jonas Reuter
 
-1. Monatsabschluss NOVEMBRE : Statistik et Rechnungen du mois verrouillées, la Kostenzuordnung de novembre ne bouge plus
-2. Umlage du Statistiker saisie en « aufteilen » à quatre décimales ; les sept modes KOSTEN_WIRKUNG passés en revue
-3. T1 ⑬ La Statistik rend les mêmes heures et le même coût de main d'œuvre pour la même Baustelle _(T1·13 — ancre PROPOSÉE, à confirmer : statistik.kosten)_
-4. T10 ⑥ La Statistik rend 4 910 € par la source fuhrpark, chaque position sur SA Baustelle _(T10·6 — ancre PROPOSÉE, à confirmer : statistik.fuhrpark)_
-5. T3 ⑪ La Statistik rend Σ Belege à 8 400 € par la source kraftstoff ; le Leitstand rend Σ LIBÉRÉ, un autre chiffre, et les deux se lisent _(T3·11 — ancre PROPOSÉE, à confirmer : statistik.quellen)_
-6. T4 ⑦ La Statistik rend 5 950 € par la source material, et la Kostenzuordnung dit par quelle Baustelle _(T4·7 — ancre PROPOSÉE, à confirmer : statistik.material)_
-7. T8 ⑤ La Statistik et les Rechnungen de novembre se verrouillent ; une Kostenzuordnung de novembre refuse avec son motif _(T8·5 — ancre PROPOSÉE, à confirmer : monatsabschluss.statistik)_
-8. T9 ⑦ La Statistik rend 6 500 € par la source unterkunft, par chantier _(T9·7 — ancre PROPOSÉE, à confirmer : statistik.unterkunft)_
+1. Umlage du Statistiker saisie en « aufteilen » à quatre décimales ; les sept modes KOSTEN_WIRKUNG passés en revue
+2. T1 ⑬ La Statistik rend les mêmes heures et le même coût de main d'œuvre pour la même Baustelle _(T1·13 — ancre PROPOSÉE, à confirmer : statistik.kosten)_
+3. T10 ⑥ La Statistik rend 4 910 € par la source fuhrpark, chaque position sur SA Baustelle _(T10·6 — ancre PROPOSÉE, à confirmer : statistik.fuhrpark)_
+4. T3 ⑪ La Statistik rend Σ Belege à 8 400 € par la source kraftstoff ; le Leitstand rend Σ LIBÉRÉ, un autre chiffre, et les deux se lisent _(T3·11 — ancre PROPOSÉE, à confirmer : statistik.quellen)_
+5. T4 ⑦ La Statistik rend 5 950 € par la source material, et la Kostenzuordnung dit par quelle Baustelle _(T4·7 — ancre PROPOSÉE, à confirmer : statistik.material)_
+6. T8 ⑤ La Statistik et les Rechnungen de novembre se verrouillent ; une Kostenzuordnung de novembre refuse avec son motif _(T8·5 — ancre PROPOSÉE, à confirmer : monatsabschluss.statistik)_
+7. T9 ⑦ La Statistik rend 6 500 € par la source unterkunft, par chantier _(T9·7 — ancre PROPOSÉE, à confirmer : statistik.unterkunft)_
 
 ### VT2609 Mitarbeiter (les quinze comptes)
 

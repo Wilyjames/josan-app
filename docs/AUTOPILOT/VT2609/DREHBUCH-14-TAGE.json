@@ -3807,7 +3807,7 @@
       ]
      },
      {
-      "text": "T2 ⑨ Import-Vorschau du classeur de la semaine · Import-Vorschau du classeur DISPO-LAUF3-REGELN-463-466.xlsx, EN LECTURE SEULE : l'aperçu « cellule → chantier, jour, champ » se relit entièrement ; les quatre têtes de la Dispo y sont jugées une par une — « Absperrposten » doit être lu SIPO 100 (règle 463 ①), « BED » 400 ATWS BED (règle 250 (4)), « Helfer ATWS » et « ATWS Helfer » 200 ARB (règle 466). Le banc à blanc du 08.10 annonce que les DEUX dernières tombent aujourd'hui en note (`z.hinweise[]`) et non en fonction : la cause est nommée (un nom qui porte un chiffre, src/lib/dispoImport.js#personenName), et ce geste doit le CONSTATER à l'écran, jamais le passer en vert",
+      "text": "T2 ⑨ Import-Vorschau du classeur DISPO-LAUF3-REGELN-463-466.xlsx, EN LECTURE SEULE : l'aperçu « cellule → chantier, jour, champ » se relit entièrement ; les quatre têtes de la Dispo y sont jugées une par une — « Absperrposten » doit être lu SIPO 100 (règle 463 ①), « BED » 400 ATWS BED (règle 250 (4)), « Helfer ATWS » et « ATWS Helfer » 200 ARB (règle 466). Le banc à blanc du 08.10 annonce que les DEUX dernières tombent aujourd'hui en note (`z.hinweise[]`) et non en fonction : la cause est nommée (un nom qui porte un chiffre, src/lib/dispoImport.js#personenName), et ce geste doit le CONSTATER à l'écran, jamais le passer en vert",
       "ref": null,
       "kette": "T2",
       "maillon": 9,
@@ -3827,7 +3827,7 @@
       ]
      },
      {
-      "text": "T2 ⑩ Import RÉEL du classeur de la semaine · Import RÉEL du classeur DISPO-LAUF3-KW49.xlsx dans le Wochenplan : la semaine du 30.11 au 06.12 entre par l'import, et ses 73 lignes de plan se retrouvent dans la grille, puis dans le Lohn et dans le Leistungsnachweis. Un réimport du même classeur ne duplique rien et n'écrase aucune correction humaine (règle 31 du Wortlaut 223)",
+      "text": "T2 ⑩ Import RÉEL du classeur DISPO-LAUF3-KW49.xlsx dans le Wochenplan : la semaine du 30.11 au 06.12 entre par l'import, et ses 73 lignes de plan se retrouvent dans la grille, puis dans le Lohn et dans le Leistungsnachweis. Un réimport du même classeur ne duplique rien et n'écrase aucune correction humaine (règle 31 du Wortlaut 223)",
       "ref": null,
       "kette": "T2",
       "maillon": 10,
@@ -7656,10 +7656,6 @@
       "ref": null
      },
      {
-      "text": "Monatsabschluss NOVEMBRE posé (Lohn-Monat et Büro-Monat verrouillés) ; le mois clos refuse une saisie d'Ist en NOMMANT son motif",
-      "ref": null
-     },
-     {
       "text": "Date d'effet d'un Lohnsatz au 01.12 (Konditionen : M03 monte de 45,60 à 48,00 €, M08 baisse de 45,60 à 44,40 €) : Konditionen → Lohnberechnung → Nachweis → DATEV → Statistik",
       "ref": null
      },
@@ -7835,10 +7831,6 @@
     ],
     "unterkunft": [
      {
-      "text": "Monatsabschluss NOVEMBRE : Monatssperre de l'Unterkunft posée, une Zahlung de novembre refuse avec son motif",
-      "ref": null
-     },
-     {
       "text": "T8 ⑥ La Monatssperre de l'Unterkunft est posée ; une Zahlung de novembre refuse avec son motif",
       "ref": null,
       "kette": "T8",
@@ -7886,10 +7878,6 @@
      }
     ],
     "statistiker": [
-     {
-      "text": "Monatsabschluss NOVEMBRE : Statistik et Rechnungen du mois verrouillées, la Kostenzuordnung de novembre ne bouge plus",
-      "ref": null
-     },
      {
       "text": "Umlage du Statistiker saisie en « aufteilen » à quatre décimales ; les sept modes KOSTEN_WIRKUNG passés en revue",
       "ref": null
