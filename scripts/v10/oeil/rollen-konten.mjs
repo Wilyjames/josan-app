@@ -448,6 +448,31 @@ const main = async () => {
 // garde, un simple `import { ROLLEN }` (rollen-probe.mjs le fait) rejouait
 // toute la creation de comptes en production — mesure du 28.08, attrape
 // au premier usage. Un module qui AGIT a l'import n'est pas un module.
+// 08.10.2026, 18 h 15 — LA CIBLE SE NOMME, ELLE NE SE DEVINE PLUS. Un
+// `--help` lancé pour « voir si l'outil démarre » a créé cinq comptes de test
+// en PRODUCTION : l'outil ignorait l'option inconnue et sa cible par défaut
+// était la production. Désormais : `--help` ou `-h` rend l'usage et ne fait
+// rien ; sans `--staging` ni `--prod` explicite, l'outil refuse ; une option
+// inconnue refuse aussi. Mémoire : rollen-konten-help-ecrit-la-production.
+export const OPTIONEN = ["--staging", "--prod", "--pruefen", "--vt2609", "--help", "-h"];
+export function zielPruefen(argv) {
+  const opts = argv.filter((a) => a.startsWith("-"));
+  if (opts.includes("--help") || opts.includes("-h")) return { hilfe: true };
+  const unbekannt = opts.filter((a) => !OPTIONEN.includes(a));
+  if (unbekannt.length) return { refus: `option inconnue : ${unbekannt.join(" ")}` };
+  const st = opts.includes("--staging"), pr = opts.includes("--prod");
+  if (st && pr) return { refus: "--staging et --prod ensemble : une seule cible" };
+  if (!st && !pr) return { refus: "aucune cible : ecrire --staging (base de test) ou --prod (production), jamais par defaut" };
+  return { ziel: st ? "staging" : "prod" };
+}
 if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) {
+  const z = zielPruefen(process.argv.slice(2));
+  if (z.hilfe) {
+    console.log("usage : node scripts/v10/oeil/rollen-konten.mjs --staging|--prod [--pruefen] [--vt2609]\n"
+      + "  --staging  comptes de test sur la base de test\n  --prod     comptes de test en PRODUCTION\n"
+      + "  --pruefen  lecture seule\n  --vt2609   aussi les quinze Mitarbeiter de la campagne\nRien n'a ete fait.");
+    process.exit(0);
+  }
+  if (z.refus) { console.log(`REFUS · ${z.refus}. Rien n'a ete fait.`); process.exit(2); }
   main().catch((e) => { console.log(`ROUGE · ${e.message}`); process.exit(1); });
 }
