@@ -8605,3 +8605,129 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    les gestes au niveau de la finition (443, 444) ; puis le même audit sur
    tous les écrans à 360, 375 et 412 px en portrait, clair et sombre, avec
    une recette par écran ; mesuré avant et après.]
+
+« Au moment de la signature le sakra comme le bauüberwacher doivent pouvoir voir le leistungsnachweis dans toute sa taille ..il doit pouvoir bien lire le leistungsnachweis de facon vollständigt » (08.10.2026, Wilfrid, CEO, à 4 h 26, dans la fenêtre de coordination, avec une capture du téléphone en production : « Kundenmodus · auf dem Gerät des Sakra Fabian Nack », « Das Dokument · Karlsruhe Gbf · 28.09.2026 – 05.10.2026 · Version 1 · Ihre Zone Nr. 12 · Sachlich richtig durch Auftraggeber », un bouton « Vergrößern », l'original du Leistungsnachweis rendu en vignette illisible de la largeur de l'écran, puis « Ihr Name »)
+
+[→ (475) AU MOMENT DE LA SIGNATURE, LA SAKRA COMME LE BAUÜBERWACHER VOIENT LE
+   LEISTUNGSNACHWEIS DANS TOUTE SA TAILLE ET LE LISENT EN ENTIER. Reçu le
+   08.10.2026, dans la suite des clauses 448 à 452. Avant de signer (mode
+   client sur l'appareil de la Sakra, Mappe de la Sakra, Disposition) :
+   une vue plein écran de l'original rempli, pinçable et déplaçable au doigt,
+   avec le zoom à la largeur de la feuille et à la largeur de l'écran, la
+   rotation en paysage proposée, page par page si plusieurs, lisible ligne à
+   ligne ; la zone à signer se montre sur la feuille ; le pavé de signature
+   s'ouvre depuis cette vue ; au bureau la même lecture en grand ; mesuré
+   au téléphone en portrait et en paysage.]
+
+« c est bien comme ca laisse » (08.10.2026, Wilfrid, CEO, sur les deux clichés avant et après de la respiration du menu de gauche)
+
+[→ (476) LA RESPIRATION DU MENU EST ACCEPTÉE TELLE QUELLE, ET LA CHARTE DU
+   MENU EST CLOSE. Reçu le 08.10.2026. Le choix soumis et retenu : du RYTHME
+   plutôt que de l'écartement. Les entrées d'un même groupe restent serrées
+   et sur l'échelle de la maison (4 px au lieu de 3), l'espace entre les
+   groupes s'ouvre à 12 px, et le menu ne s'allonge pas. Le calcul qui a
+   écarté la réponse évidente se garde avec la décision : élargir l'écart
+   partout aurait ajouté plus de cinq cents pixels à dérouler sur cent dix
+   entrées, et on ne soigne pas un menu touffu en l'allongeant.
+   Ce que la charte du menu (clause 453, section docs/KONZEPT-ERLEBNIS-453-MENUE.md)
+   laisse derrière elle, tout mesuré avant et après : la largeur qui suit la
+   police aux neuf crans (441), douze couches de règles fondues sur
+   vingt-sept et quinze justifiées par la cascade, la respiration, le voile
+   de fin de liste, plus aucune cible qui se déplace sous le doigt, et
+   l'entrée active distinguée par quatre signes avec un contraste de 17,98.]
+
+« tu doisaussi untersuchen le systeme de notification...et les migration si tout es ok sinon tu les verbessern et les optimise » (08.10.2026, Wilfrid, CEO, à 4 h 34, dans la fenêtre de coordination)
+
+[→ (477) LE SYSTÈME DE NOTIFICATION ET LES MIGRATIONS SONT EXAMINÉS ; SI TOUT
+   EST BON, RIEN NE BOUGE ; SINON ILS SONT AMÉLIORÉS ET OPTIMISÉS. Reçu le
+   08.10.2026. Notifications : la chaîne entière (cloches en app, file,
+   lecteurs par profil, retrait, push vers l'appareil, fonction serveur,
+   abonnements, permissions, Android installé et navigateur) auditée en
+   source puis en direct, avec ses mesures ; ce qui est muet, doublé, perdu
+   ou lent se répare. Migrations : le registre des migrations contre l'état
+   réel des deux bases (staging et production, lecture seule), les
+   migrations non appliquées ou appliquées sans trace, les politiques RLS,
+   les fonctions security definer, les index manquants sur les lectures
+   fréquentes ; staging corrigé par l'agent, production préparée et remise
+   à Wilfrid commande par commande (décision du 08.08, classifieur).]
+
+« j ai dit que le seitenabdeckung n est pas dans la chaine 7...ca partira a part » (08.10.2026, Wilfrid, CEO, à 4 h 48, dans la fenêtre de coordination)
+
+[→ (478) LA SEITENABDECKUNG N'EST PAS DANS LA CHAÎNE 7 : ELLE PART À PART, PAR
+   SA PROPRE CHAÎNE, QUAND ELLE EST À 100 % (473). Reçu le 08.10.2026,
+   précision de la clause 472 que la coordination avait mal lue. La chaîne 7
+   en cours est arrêtée ; la fusion du lot H (ee288d01b et ses deux
+   correctifs) est défaite sur le socle par un revert, et la chaîne 7 repart
+   sur cette tête ; le lot H et le lot H2 continuent sur leurs branches et
+   seront reposés d'un bloc, par un revert du revert, pour leur chaîne.]
+
+« tu te rappel du dernier test qui simulait la vie de l entreprise sur  2 semaines? des que tout sera planifier on va le lancer..mais avant on doit l adapter aux nouveaux update de l app et utiliser tout ce qui est deja semer dans le staging. le gatezweep et le seitenabdeckung...elabore donc sur cette mm base un concept de test qui simule toute la vie de l entreprise sur lapp sur 2 semaine comme la derniere fois..le test doit etre le plus optimiser possible..le but c st tester tout egalement  la tranversalité de toutes les fonctons , les interactions, le richtigkeit des chiffres etc » (08.10.2026, Wilfrid, CEO, dans la fenêtre du test d'entreprise)
+
+[→ (479) LE TEST D'ENTREPRISE DE QUATORZE JOURS EST REPRIS POUR L'APP
+   D'AUJOURD'HUI. Reçu le 08.10.2026. Même base que le VT2609 de
+   septembre (cahier V10 sur 14 jours, monde déjà semé sur le staging,
+   Gate Sweep et Seitenabdeckung), adapté à tout ce qui est né depuis ; il
+   teste tout, la transversalité, les interactions et la justesse des
+   chiffres, de la façon la plus économe. Concept :
+   docs/KONZEPT-VOLLUNTERNEHMENSTEST-LAUF-3-2026-10-08.md.]
+
+« non  je ne veux plus que u surcharge l app de nouveau donner..supbase me dit que lapp runningout du disc..doncsoit on erase completment le staging pour resemer a zero ..soit tu fais le concepten utlisant tout les semi qui sont deja la et tu ne resemme que les update » (08.10.2026, Wilfrid, CEO, dans la fenêtre du test d'entreprise)
+
+[→ (480) AUCUNE NOUVELLE DONNÉE N'ENTRE ; LE TEST UTILISE LES SEMIS QUI
+   SONT LÀ ET NE RESÈME QUE LES MISES À JOUR. Reçu le 08.10.2026. Voie
+   retenue : la seconde. Mesure du jour en lecture seule : staging 85 Mo
+   (monde 6 Mo, photos de sauvegarde 60 Mo, fichiers de sonde 26 Mo),
+   production 42 Mo ; l'alerte ne vient pas du volume stocké, le débit
+   d'écriture est soupçonné (concept §2 bis).]
+
+« tu dois lancer les agent sonnet 5 et opus 5 pour le test le maxi quil te faut » (08.10.2026, Wilfrid, CEO, dans la fenêtre du test d'entreprise)
+
+[→ (481) LE TEST SE PRÉPARE ET SE JOUE PAR DES AGENTS SONNET 5 ET OPUS 5,
+   AUTANT QU'IL EN FAUT. Reçu le 08.10.2026. Exception explicite à « pas
+   d'agents » pour ce test. Le nombre en vol est commandé par la mémoire
+   libre de la machine (clause du 24.09, tout en fonction de la RAM) ; un
+   seul jeu d'écran à la fois.]
+
+« s il ya les decisions a prendre tu les prend selon ton vorschlag » (08.10.2026, Wilfrid, CEO, dans la fenêtre du test d'entreprise)
+
+[→ (482) LES DÉCISIONS DU TEST SE PRENNENT SELON MA PROPOSITION. Reçu le
+   08.10.2026. Prises et motivées au §11 du concept : fenêtre du 26.11 au
+   09.12.2026, agents par Workflow, coût agrégé de la main d'oeuvre pour le
+   Statistiker, gel du paquet au J0, données gardées à la fin, lest non
+   supprimé. Restent à Wilfrid les gestes sur les comptes et sur la
+   production.]
+
+« u deploie egalement en production et tu continue » (08.10.2026, Wilfrid, CEO, à 5 h 02, dans la fenêtre de coordination)
+
+[→ (483) CHAQUE CHAÎNE DÉPLOIE AUSSI EN PRODUCTION, ET LA COORDINATION
+   CONTINUE SANS S'ARRÊTER. Reçu le 08.10.2026, confirmation des clauses 386,
+   428 et 429 : deploy:beide, staging puis production dans la même commande,
+   les deux mondes identiques ; les agents en cours finissent leurs lots, la
+   coordination juge, fusionne et enchaîne les chaînes jusqu'à ce que tout
+   soit en ligne.]
+
+« Comme chaine 8 tu update les données demos pour toutes les nouvelles fonctions..et meme celles qui n en avait pas..les donnèes demo doivent expliquer tt l app » (08.10.2026, Wilfrid, CEO, à 5 h 12, dans la fenêtre de coordination)
+
+[→ (484) LA CHAÎNE 8 MET À JOUR LES DONNÉES DE DÉMO POUR TOUTES LES FONCTIONS
+   NOUVELLES, ET MÊME CELLES QUI N'EN AVAIENT PAS : LES DONNÉES DE DÉMO
+   EXPLIQUENT TOUTE L'APP. Reçu le 08.10.2026. Chaque écran, chaque profil,
+   chaque geste né cette nuit (dossiers, bilan, tiroir Josan, ordres de
+   l'Assistant, Audit-Mappe, Datencenter à trois regards, Kraftstoff
+   estimation et seuil, cloches FG et Unterkunft, signature sur l'original,
+   Checkliste et Kontrolle originaux, dernier état daté, import, listes
+   maison, favoris et raccourcis) et chaque écran ancien qui montrait un sol
+   vide en démo reçoivent un semis qui raconte un cas vrai, cohérent avec le
+   monde de démo (mêmes personnes, chantiers, semaines), rejouable, sans
+   nom réel ; le semis se vérifie écran par écran au navigateur sur les
+   seize profils ; la démo reste séparée du monde réel (Werksreset, données
+   de test gardées). Puis la chaîne 8 déploie.]
+
+« La chaine 9 sera donc le seitenabdeckung.. » (08.10.2026, Wilfrid, CEO, à 5 h 14, dans la fenêtre de coordination)
+
+[→ (485) L'ORDRE DES CHAÎNES : LA CHAÎNE 7 (EN COURS) PORTE LE SOCLE DE LA
+   NUIT SANS LA SEITENABDECKUNG ; LA CHAÎNE 8 PORTE LES DONNÉES DE DÉMO
+   (484) ; LA CHAÎNE 9 PORTE LA SEITENABDECKUNG À 100 % (473, 478). Reçu le
+   08.10.2026. Les lots revenus entre-temps (responsive en portrait 474,
+   lecture avant signature 475, notifications et migrations 477, la carte des
+   Entscheidungen, le film du Mitarbeiter) entrent dans la chaîne prête au
+   moment de leur pose.]
