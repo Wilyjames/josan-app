@@ -363,7 +363,23 @@ async function gestePsaBestellung(page, o, g) {
  *  POSTÉRIEURE aux deux échéances, où l'ancien exemplaire est mort et où seul
  *  le neuf peut tenir l'homme ouvert. Il ne pose rien, il lit. */
 async function gesteRadarNachErneuerung(page, o, g) {
-  const noms = (g.params || {}).namen || ["Andrei Popescu", "Ioana Dumitru"];
+  // 08.10.2026 (soir) — DEUX NOMS DES QUINZE ÉTAIENT ÉCRITS ICI, et ils
+  // venaient de l'ancien cahier. `(g.params||{}).namen` n'est posé par aucun
+  // câblage : le repli « Andrei Popescu, Ioana Dumitru » s'appliquait donc
+  // TOUJOURS, et ces deux-là étaient les renouvellements du LAUF 2. Le geste
+  // du Drehbuch v3 nomme un autre homme, et il le nomme par son CODE.
+  // Le code vient de la phrase, le nom du sol — jamais deux fois le même fait
+  // ([[un-plafond-vit-a-deux-endroits]], décision 456).
+  const codes = codesAusText(g && g.text);
+  const fiches = codes.map((c) => ({ code: c, fiche: maVonCode(c) }));
+  const inconnus = fiches.filter((x) => !x.fiche.ok);
+  if (!codes.length || inconnus.length) {
+    return { statut: "BLOCKED", lu: { codes, inconnus: inconnus.map((x) => `${x.code} : ${x.fiche.grund}`) },
+      grund: codes.length
+        ? `la phrase de ce geste nomme ${codes.join(", ")} et le sol n'a pas la fiche de ${inconnus.map((x) => x.code).join(", ")} : ${inconnus.map((x) => x.fiche.grund).join(" ; ")}. Rien n'a été lu — le nom d'un homme vient du sol, pas de cette recette`
+        : `la phrase de ce geste ne nomme aucun Mitarbeiter (motif « M<nn> ») : « ${String((g && g.text) || "").slice(0, 110)} ». Ce geste lit le radar POUR des hommes nommés ; sans eux il n'y a rien à mesurer, et la recette n'en invente pas` };
+  }
+  const noms = fiches.map((x) => x.fiche.wahl.name);
   const nav = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
   await warten(2600);
   if (!nav.ok) return { statut: "BLOCKED", lu: { sektionen: await sektionsTitel(page) }, grund: `écran « Dokumente & Scheine » hors d'atteinte : ${nav.grund || nav.aktiv}` };

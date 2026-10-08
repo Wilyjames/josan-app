@@ -618,9 +618,20 @@ describe("LAUF 3 · les quatre corps du 08.10 au soir", () => {
     const i = src.indexOf("async function gesteAustritt(");
     expect(i, "gesteAustritt absente").toBeGreaterThan(0);
     const fin = src.indexOf("\nexport const probe", i);
-    const corps = src.slice(i, fin > i ? fin : undefined);
-    // Il ne tape jamais le mot, et il ne confirme jamais une question.
-    expect(corps).not.toContain("LÖSCHEN");
+    // LE MOTIF DE LA DÉCISION FAIT PARTIE DU CORPS. On remonte au bloc de
+    // documentation du sous-fait : c'est là que la décision et sa cause sont
+    // écrites, et un corps dont on effacerait le motif ne serait plus le même
+    // corps ([[refus-motif-obligatoire]]).
+    const debut = src.lastIndexOf("SOUS-FAIT « austritt »", i);
+    expect(debut, "le sous-fait « austritt » n'a plus son bloc de documentation").toBeGreaterThan(0);
+    const corps = src.slice(debut, fin > i ? fin : undefined);
+    // IL NE TAPE JAMAIS LE MOT. La loi porte sa condition : le corps NOMME
+    // « LÖSCHEN » dans son motif de refus, et c'est juste — ce qui est
+    // interdit, c'est de le poser comme VALEUR, donc en chaîne de caractères
+    // ([[une-loi-ecrite-en-arithmetique-derive]]).
+    expect(corps, "le mot LÖSCHEN est posé comme valeur dans le corps de l'Austritt")
+      .not.toMatch(/["'`]\s*LÖSCHEN\s*["'`]/);
+    expect(corps, "le corps de l'Austritt doit en revanche NOMMER le mot dans son motif").toContain("LÖSCHEN");
     expect(corps).not.toContain("frageMitGrund");
     expect(/\.m-actions\s*\.?btn-prim|btn-prim["')]/.test(corps),
       "le corps de l'Austritt confirme une question").toBe(false);
