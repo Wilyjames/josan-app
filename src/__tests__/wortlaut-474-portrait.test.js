@@ -154,10 +154,19 @@ describe("Wortlaut 474 ⑥ — la feuille", () => {
   const debut = CSS.indexOf("WORTLAUT 474 . 08.10.2026");
   const fin = CSS.indexOf("/* ---- fin WORTLAUT 474 ---- */");
   const BLOC = CSS.slice(debut, fin);
-  it("le bloc existe et vient en dernier", () => {
+  it("le bloc existe et ne vient qu avant des blocs WORTLAUT plus recents", () => {
+    // Chaine 8 : le banc exigeait que 474 soit le DERNIER bloc de la feuille ;
+    // la clause 489 (le cockpit) a pose son bloc apres lui, comme la maison
+    // le veut (blocs de fin etiquetes, le plus recent en dernier), et le banc
+    // rougissait sans que 474 ait bouge. La regle gardee : apres 474, rien
+    // que des blocs WORTLAUT de numero superieur, et la feuille se ferme.
     expect(debut).toBeGreaterThan(0);
     expect(fin).toBeGreaterThan(debut);
-    expect(CSS.slice(fin).replace("/* ---- fin WORTLAUT 474 ---- */", "").trim()).toBe("`;");
+    const reste = CSS.slice(fin).replace("/* ---- fin WORTLAUT 474 ---- */", "").trim();
+    expect(reste.endsWith("`;")).toBe(true);
+    const nummern = [...reste.matchAll(/^\s*WORTLAUT (\d+)\b/gm)].map((m) => Number(m[1]));
+    if (reste !== "`;") expect(reste.startsWith("/*")).toBe(true);
+    for (const n of nummern) expect(n).toBeGreaterThan(474);
   });
   it("jetons seulement : aucune couleur en dur, aucun !important, aucun 900, aucun accent grave", () => {
     expect(BLOC).not.toMatch(/#[0-9a-fA-F]{3,8}\b/);
