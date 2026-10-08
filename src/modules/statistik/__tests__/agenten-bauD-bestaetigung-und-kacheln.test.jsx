@@ -118,7 +118,7 @@ describe("① KostenInventar demande avant d'écrire (A1-9, A1-10)", () => {
     // c'est plus serré qu'un nom de champ écrit deux fois.
     expect(c).toMatch(/if \(!ja\) \{ if \(feld\) feld\.value = gestellt; return; \}/);
     expect(KI, "…et c'est bien la valeur du sélecteur")
-      .toMatch(/<select className="inp ki-wahl" value=\{gestellt\}/);
+      .toMatch(/<JosanWahl className="inp ki-wahl" value=\{gestellt\}/);
     expect(KI, "le champ voyage avec le geste")
       .toMatch(/onChange=\{\(e\) => aendern\(e\.target\.value, e\.target\)\}/);
   });

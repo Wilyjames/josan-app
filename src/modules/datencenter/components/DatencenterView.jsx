@@ -7,6 +7,7 @@
 //  et l'ORDRE DES CATÉGORIES sont réglables et persistés.
 // ============================================================
 import { useEffect, useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { C } from "../../../styles.js";
@@ -284,10 +285,10 @@ export default function DatencenterView({ data, toast, drole = "" }) {
               onChange={(e) => dz.setSuche(e.target.value)}
               placeholder={tt("Suchen: Name, Zuordnung, Person …")} />
             <label className="fns">{tt("Sortieren nach")}{" "}
-              <select className="inp" value={dz.einst.sortFeld}
+              <JosanWahl className="inp" value={dz.einst.sortFeld}
                 onChange={(e) => dz.sortSetzen(e.target.value, dz.einst.sortRichtung)}>
                 {SORT_FELDER.map((f) => <option key={f.id} value={f.id}>{tt(f.label)}</option>)}
-              </select></label>
+              </JosanWahl></label>
             <button className="btn-ghost sm"
               onClick={() => dz.sortSetzen(dz.einst.sortFeld, dz.einst.sortRichtung === "asc" ? "desc" : "asc")}>
               {dz.einst.sortRichtung === "asc" ? "↑ " + tt("aufsteigend") : "↓ " + tt("absteigend")}</button>
@@ -388,11 +389,11 @@ export default function DatencenterView({ data, toast, drole = "" }) {
                     <td data-l={tt("Datum")}>{datumLabel(d.datum)}</td>
                     <td data-l={tt("Von")}>{d.wer || "—"}</td>
                     <td className="no-print" data-l={tt("Stand")}>
-                      <select className="inp sm" value={d.bearbStatus || "neu"}
+                      <JosanWahl className="inp sm" value={d.bearbStatus || "neu"}
                         onChange={(e) => standSetzen(d, e.target.value)}>
                         {BEARB_STATUS.map((st) =>
                           <option key={st} value={st}>{bearbMeta(st).ic + " " + tt(bearbMeta(st).label)}</option>)}
-                      </select>
+                      </JosanWahl>
                       {/* S68 — la note SE LIT sans ouvrir la boîte : une raison
                           qu'il faut aller chercher n'est pas une raison. */}
                       {d.bearbNotiz &&
@@ -563,10 +564,10 @@ export default function DatencenterView({ data, toast, drole = "" }) {
                 <input className="inp" value={bearbeiten.name}
                   onChange={(e) => setBearbeiten({ ...bearbeiten, name: e.target.value })} /></label>
               <label className="lbl">{tt("Kategorie")}
-                <select className="inp" value={bearbeiten.kategorie}
+                <JosanWahl className="inp" value={bearbeiten.kategorie}
                   onChange={(e) => setBearbeiten({ ...bearbeiten, kategorie: e.target.value })}>
                   {KATEGORIEN.map((k) => <option key={k.id} value={k.id}>{k.ic} {tt(k.label)}</option>)}
-                </select></label>
+                </JosanWahl></label>
               <div className="hint" style={{ marginTop: 8 }}>
                 {tt("Gilt nur im Datencenter: das Originaldokument, seine Akte und alle Daten der App bleiben unverändert.")}</div>
               <div className="m-actions">

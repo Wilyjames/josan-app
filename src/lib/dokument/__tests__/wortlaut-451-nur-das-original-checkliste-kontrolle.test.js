@@ -53,11 +53,15 @@ const quelle = (p) => readFileSync(new URL(p, import.meta.url), "utf8");
 
 describe("451 ① la règle nomme les deux catégories, et chacune a son original", () => {
   it("les identifiants sont ceux des modules", () => {
-    expect([...NUR_ORIGINAL_VORLAGEN].sort()).toEqual([CHECKLISTE_VORLAGE, KONTROLLE_VORLAGE_ID].sort());
-    expect([...NUR_ORIGINAL_GABARITE].sort()).toEqual([checklisteGabarit().id, kontrolleGabarit(null).id].sort());
-    for (const id of NUR_ORIGINAL_GABARITE) expect(originalSchluessel({ id }), id).toBeTruthy();
+    // 08.10.2026 · lot 448 : le Leistungsnachweis a rejoint les deux listes
+    // (ses trois modèles, et le Papier-LN, un scan sans original).
+    const LNW = ["LNW-FWD", "LNW-FSG", "LNW-INFRAGO", "LNW-PAPIER"];
+    expect([...NUR_ORIGINAL_VORLAGEN].sort()).toEqual([CHECKLISTE_VORLAGE, KONTROLLE_VORLAGE_ID, ...LNW].sort());
+    expect([...NUR_ORIGINAL_GABARITE].sort()).toEqual([checklisteGabarit().id, kontrolleGabarit(null).id, ...LNW].sort());
+    for (const id of NUR_ORIGINAL_GABARITE.filter((x) => x !== "LNW-PAPIER")) expect(originalSchluessel({ id }), id).toBeTruthy();
+    expect(originalSchluessel({ id: "LNW-PAPIER" }), "le Papier-LN est un scan : aucun original, aucune feuille").toBe(null);
     expect(nurOriginalGabarit(checklisteGabarit())).toBe(true);
-    expect(nurOriginalGabarit({ id: "LNW-FWD" }), "le LNW est l'autre lot").toBe(false);
+    expect(nurOriginalGabarit({ id: "LNW-FWD" }), "le LNW suit la même règle (lot 448)").toBe(true);
     expect(nurOriginalDokument({ vorlage: KONTROLLE_VORLAGE_ID })).toBe(true);
   });
 
@@ -68,7 +72,7 @@ describe("451 ① la règle nomme les deux catégories, et chacune a son origina
     expect(ausgabeStand(ck({ dateiId: "dokp-1", original: "baustellen-checkliste", beiblattSeiten: 1 })),
       "original suivi d'une Beiblatt").toBe(AUSGABE_STAND.VOM_SYSTEM);
     expect(ausgabeStand(ck({ dateiId: "dokp-1", original: "baustellen-checkliste", beiblattSeiten: 0 }))).toBe(AUSGABE_STAND.ORIGINAL);
-    expect(ausgabeStand({ vorlage: "LNW-FWD", ausgabe: { dateiId: "x" } }), "hors de ce lot").toBe(null);
+    expect(ausgabeStand({ vorlage: "LNW-FWD", ausgabe: { dateiId: "x" } }), "lot 448 : la pièce LNW sans marque").toBe(AUSGABE_STAND.VOM_SYSTEM);
     expect(vomSystemErzeugt(ck({ dateiId: "dokp-1" }))).toBe(true);
   });
 });
@@ -124,7 +128,7 @@ describe("451 ⑤ au Datencenter, la pièce engendrée quitte la catégorie, rie
     expect(kat("ausgangsdokument:dok-alt"), "la pièce reste, hors catégorie").toBe(KATEGORIE_SYSTEM_ERZEUGT);
     expect(kat("ausgangsdokument-rueckgabe:dok-alt"), "le scan signé est le papier de Wilfrid").toBe("ausgangsdokument");
     expect(kat("ausgangsdokument:dok-neu")).toBe("ausgangsdokument");
-    expect(kat("ausgangsdokument:dok-lnw"), "l'autre lot décide du LNW").toBe("ausgangsdokument");
+    expect(kat("ausgangsdokument:dok-lnw"), "lot 448 : la pièce LNW sans marque rejoint la rubrique").toBe(KATEGORIE_SYSTEM_ERZEUGT);
   });
 });
 

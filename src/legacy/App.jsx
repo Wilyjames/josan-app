@@ -249,7 +249,15 @@ import { auftraegeLesen as smartAuftraegeLesen, auftragSetzen as smartAuftragSet
 import { aufschuebeLesen as smartAufschuebeLesen, spaeter as smartSpaeter } from "../lib/smart/aufschub.js";
 import { wacheNeu, wacheMerken } from "../lib/assistent/veille.js";
 import { planSchreibenTuer } from "../lib/assistent/planTuer.js";
-import { useWoerterbuch } from "../modules/smart/hooks.js";
+import { useWoerterbuch, useDossiers } from "../modules/smart/hooks.js";
+// Wortlaut 454 (08.10.2026) : le système des dossiers. Le registre (magasin,
+// états, gestes), la liste et ses trois piles, la chaîne d'un fait, le relais.
+import DossierListe from "../modules/smart/components/DossierListe.jsx";
+import { dossierFinden, dossierListe as dossierListeLesen, istDossierId, dossierVerlaufFuerSchirm,
+  dossiersAbgleichen, ketteFuerFakt, DOSSIER_STAND } from "../lib/smart/dossierBestand.js";
+import { traegerFuer, profilWort } from "../lib/assistent/staffelstab.js";
+import { kettenRepository } from "../lib/ketten/repository.js";
+import { useKoordination } from "../modules/koordination/hooks.js";
 // 07.10.2026 · SMART v2, lot D3 (relais entre profils, fenêtre « Tâches manquantes ») :
 // la réponse d'un relais revient dans le fil de l'assistant par la cloche du profil.
 import { useNotifications as useSmartMeldungen } from "../modules/notifications/hooks.js";
@@ -4258,7 +4266,16 @@ function Dispo(props){
   // Lot C : une phrase du catalogue devient la question de l'assistant.
   const[assistentStart,setAssistentStart]=useState({text:"",t:0});
   // Lot F (concept V2 §8) : le dossier ouvert depuis « Warum ? », ou null.
+  // Wortlaut 454 : un id de FAIT à l'ouverture (depuis la Lage, la bande, la
+  // loupe), puis l'id du DOSSIER gardé dès que le registre l'a rendu.
   const[smartDossier,setSmartDossier]=useState(null);
+  // Wortlaut 454 : la liste des dossiers, ouverte sur une pile, ou null.
+  const[dossierStapel,setDossierStapel]=useState(null);
+  const smartDossiers=useDossiers();
+  // Wortlaut 454 : le registre des décisions nommées et des reports de la
+  // Koordination. Les décisions nommées FERMENT leur fait (`welt.akten`) ; un
+  // dossier décidé quitte donc la Lage comme il quitte l'Entscheidungsfeld.
+  const koSchale=useKoordination({drole});
   // Lot J (fenêtre Reprise) : l'écran du Lohn remonte { monatNichtAbschliessbar }
   // quand il a lu sa Prüfung ; tant qu'il n'a pas été ouvert, la clé reste
   // absente et la règle dit « nicht gelesen ». La coque ne recalcule rien.
@@ -4268,6 +4285,11 @@ function Dispo(props){
   // Lot H (clause 384 réponse 9, clause 392) : le Wörterbuch de la maison.
   const smartWb=useWoerterbuch();
   const smartAufschuebe=useMemo(()=>smartAufschuebeLesen(smartSpeicher()),[smartAufschubTick]);
+  // Wortlaut 454 : les reports de l'appareil ET ceux de la Koordination (la
+  // porte que le dossier appelle). Un des deux non lu : on garde l'appareil
+  // seul, comme hier, et rien ne passe pour un report absent.
+  const smartAufschuebeAlle=useMemo(()=>Array.isArray(smartAufschuebe)&&Array.isArray(koSchale.entscheidungAufschuebe)
+    ?[...smartAufschuebe,...koSchale.entscheidungAufschuebe]:smartAufschuebe,[smartAufschuebe,koSchale.entscheidungAufschuebe]);
   // 07.10.2026 · SMART v2, lot J partie 2 (concept V2 §3 ligne Erfahrung, §7.4.7) —
   // LES CHANTIERS DE LA SEMAINE AFFICHÉE, les leçons qui les concernent, et le
   // Beifahrer du plan. Les leçons : la MÊME lecture pour la Lage (compte de la
@@ -4357,8 +4379,13 @@ function Dispo(props){
     // pas lus : la file dit alors « nicht gemessen », jamais « rien à faire ».
     fahrtNachPlanaenderung:fahrtNachPlanaenderungListe({week,einsaetze:week?weekEinsaetze(week):null,
       fahrgemeinschaften:fgMenueQ.isSuccess&&Array.isArray(fgMenueQ.data)?fgMenueQ.data:null}),
+    // Wortlaut 454 : les décisions NOMMÉES ferment leur entrée, et rien d'autre
+    // ne la ferme (lib/entscheidungen.js). Tant que la Koordination n'a pas
+    // répondu, la clé reste absente : on ne ferme rien sur un inconnu.
+    akten:koSchale.gelesen?koSchale.entscheidungen:undefined,
   }),[week,ub.laedt,ub.badge,lnOffen,props.lohnAbrechnungUngesehen,props.lohnIstAbweichung,antraege,
-    anfragenMenue,ukFehltMenue,fgMenueQ.isSuccess,fgMenueQ.data,data.stammdaten,lnMenue,nkMenue,matMenue,fzVorschau,matVorschau,lohnVorschau]);
+    anfragenMenue,ukFehltMenue,fgMenueQ.isSuccess,fgMenueQ.data,data.stammdaten,lnMenue,nkMenue,matMenue,fzVorschau,matVorschau,lohnVorschau,
+    koSchale.gelesen,koSchale.entscheidungen]);
   const fileZaehler=useMemo(()=>zaehlerFuerMenue(drole,menueWelt),[drole,menueWelt]);
   const fileUnvollstaendig=useMemo(()=>zaehlerUnvollstaendig(drole,menueWelt),[drole,menueWelt]);
   // Les badges d'avant, sous forme de table : la file a le dernier mot là où
@@ -4502,7 +4529,9 @@ function Dispo(props){
     // S08 (05.09, KONF2) : « ouvre PRECISEMENT l'homme sans taux » — l'ecran
     // seul laissait le Lohnbuero chercher Piotr parmi les 66. Le nom vient de
     // la REGLE (`z.name`), jamais devine ici.
-    if(z.view==="loehne"&&z.name)setSatzZiel({name:z.name,t:Date.now()});};
+    if(z.view==="loehne"&&z.name)setSatzZiel({name:z.name,t:Date.now()});
+    // Wortlaut 454 : un dossier passé par la cloche (le relais) s'ouvre lui-même.
+    if(z.dossierId){setDossierStapel(null);setSmartDossier(z.dossierId);}};
   // ============================================================
   //  07.10.2026 · CLAUSE 407, LOT N1 — CHAQUE ENDROIT A UNE ADRESSE.
   //  (docs/KONZEPT-NAVIGATION-2026-10-07.md §3.1 ; clause 417 : 1A, 2B.)
@@ -4528,6 +4557,7 @@ function Dispo(props){
   useEffect(()=>ortAbonnieren(setOrtDerSchirme),[]);
   const ortObjekt=(()=>{
     if(smartDossier)return{art:"dossier",id:smartDossier};
+    if(dossierStapel)return{art:"dossiers",stapel:dossierStapel};
     const pc=ortDerSchirme.phasec;
     if(pc&&pc.schirm==="akte"&&pc.baustelleKey){const o=akteObjekt(data.weeks,pc.baustelleKey);if(o)return o;}
     if(view==="plan"&&ortDerSchirme.kasten!=null)return{art:"kasten",bi:ortDerSchirme.kasten};
@@ -4538,6 +4568,9 @@ function Dispo(props){
   const ortGeschrieben=useRef(false);
   const ortZiel=useRef(null);
   const ortDossierWartet=useRef(null);
+  // Wortlaut 454 : quand l'id du fait devient l'id du dossier gardé, l'adresse
+  // se REMPLACE (Retour ne doit pas revenir sur le même dossier sous un autre nom).
+  const ortErsetzenNaechst=useRef(false);
   const ortSchreiben=(pfad,ersetzen)=>{try{
     if(window.location.pathname===pfad)return;
     const z=pfad+window.location.search;
@@ -4547,6 +4580,7 @@ function Dispo(props){
   // fil d'Ariane quand on remonte d'un niveau.
   const objektSchliessen=(ausser)=>{
     if(smartDossier&&ausser!=="dossier")setSmartDossier(null);
+    if(dossierStapel&&ausser!=="dossiers"&&ausser!=="dossier")setDossierStapel(null);
     const pc=phaseCStand();
     if(pc&&pc.schirm==="akte"&&ausser!=="akte")phaseCSchliessen();
     if(ortDerSchirme.kasten!=null&&ausser!=="kasten")setPlanZiel({zu:true,t:Date.now()});
@@ -4577,22 +4611,102 @@ function Dispo(props){
     else if(o.art==="akte"){const k=akteSchluessel(data.weeks,o);
       if(k)phaseCOeffnen({schirm:"akte",baustelleKey:k});else nichtMehr();}
     else if(o.art==="dossier"){ortDossierWartet.current=o.empreinte;ortDossierAufloesen();}
+    else if(o.art==="dossiers"){setSmartDossier(null);setDossierStapel(o.stapel||DOSSIER_STAND.OFFEN);}
     else if(o.art==="person"){
       // Par l'empreinte de l'id, jamais par l'id : un id peut être le nom.
       const id=idZurEmpreinte((data.stammdaten.mitarbeiter||[]).map(m=>m&&m.id),o.empreinte);
       if(id)setPersonZiel({id,t:Date.now()});else nichtMehr();}};
   // Le dossier se retrouve par son empreinte parmi les décisions du profil ;
   // tant que la file n'est pas lue, il attend (effet ci-dessous).
-  const ortDossierAufloesen=()=>{const e=ortDossierWartet.current;if(!e||!menueWelt)return;
-    let ids;try{ids=entscheidungenFuer(drole,menueWelt).map(x=>x&&x.id);}catch{ids=[];}
-    if(!ids.length)return;
+  // Wortlaut 454 : et parmi les dossiers GARDÉS, qui survivent à leur fait.
+  const ortDossierAufloesen=()=>{const e=ortDossierWartet.current;if(!e)return;
+    const gespeichert=smartDossiers.liste;
+    let ids=[];if(menueWelt){try{ids=entscheidungenFuer(drole,menueWelt).map(x=>x&&x.id);}catch{ids=[];}}
+    const dIds=Array.isArray(gespeichert)?gespeichert.map(d=>d&&d.id):[];
+    const id=idZurEmpreinte([...dIds,...ids],e);
+    if(id){ortDossierWartet.current=null;setSmartDossier(id);return;}
+    if(!Array.isArray(gespeichert)||!ids.length)return;
     ortDossierWartet.current=null;
-    const id=idZurEmpreinte(ids,e);
-    if(id)setSmartDossier(id);else props.toast&&props.toast(tt("Nicht mehr vorhanden"),"warn");};
+    props.toast&&props.toast(tt("Nicht mehr vorhanden"),"warn");};
   const ortAnwendenRef=useRef(ortAnwenden);
   // Les deux références suivent le dernier rendu (jamais écrites pendant le rendu).
   useEffect(()=>{ortPfadRef.current=ortPfad;ortAnwendenRef.current=ortAnwenden;});
-  useEffect(()=>{ortDossierAufloesen();},[menueWelt,drole]);
+  useEffect(()=>{ortDossierAufloesen();},[menueWelt,drole,smartDossiers.liste]);
+  // ============================================================
+  //  WORTLAUT 454 · 08.10.2026 — LE SYSTÈME DES DOSSIERS DANS LA COQUE.
+  //  (« Le system des dossier doit etre programmer.. »)
+  //
+  //  ① UN DOSSIER NAÎT SUR UN FAIT. Ouvert depuis la Lage, la bande ou la
+  //    loupe, `smartDossier` porte l'id du FAIT ; le registre rend le dossier
+  //    en cours (ou en ouvre un), et `smartDossier` prend l'id du DOSSIER :
+  //    c'est lui qui survit au fait.
+  //  ② LA FILE PARLE, LE DOSSIER CONSTATE. À chaque lecture de la file, les
+  //    dossiers non erledigt se rapprochent d'elle par le juge de la maison
+  //    (`entscheidungAbgleich`) ; rien n'est écrit si rien n'a changé.
+  //  ③ CHAQUE GESTE PASSE PAR SA PORTE, avec un oui dans la page et sa ligne
+  //    au Verlauf (dossierRepository).
+  // ============================================================
+  const dossierWer=()=>akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole;
+  const dossierWoche=week&&week.monday?isoDay(revDate(week.monday)):null;
+  const dossierAkte=useMemo(()=>smartDossier?dossierFinden(smartDossiers.liste,smartDossier):null,
+    [smartDossier,smartDossiers.liste]);
+  const dossierFaktId=dossierAkte?dossierAkte.faktId:(smartDossier&&!istDossierId(smartDossier)?smartDossier:null);
+  const dossierUebersicht=useMemo(()=>dossierListeLesen(smartDossiers.liste,{profil:drole}),[smartDossiers.liste,drole]);
+  const dossierAnlegenLaeuft=useRef(null);
+  useEffect(()=>{
+    if(!smartDossier||istDossierId(smartDossier))return;
+    const l=smartDossiers.liste;if(!Array.isArray(l))return;
+    let fakt=null;
+    if(menueWelt){try{fakt=entscheidungenFuer(drole,menueWelt).find(x=>x&&x.id===smartDossier&&!x.nichtGemessen)||null;}catch{fakt=null;}}
+    const schon=dossierFinden(l,smartDossier);
+    // Le dossier en cours, ou un dossier erledigt dont le fait n'est pas revenu.
+    if(schon&&(schon.stand!==DOSSIER_STAND.ERLEDIGT||!fakt)){ortErsetzenNaechst.current=true;setSmartDossier(schon.id);return;}
+    if(!fakt||dossierAnlegenLaeuft.current===smartDossier)return;
+    dossierAnlegenLaeuft.current=smartDossier;
+    const faktId=smartDossier;
+    smartDossiers.anlegen({fakt,profil:drole,wer:dossierWer(),rolle:drole,woche:dossierWoche,jetzt:new Date().toISOString()})
+      .then(r=>{if(r&&r.dossier){ortErsetzenNaechst.current=true;setSmartDossier(cur=>cur===faktId?r.dossier.id:cur);}})
+      .catch(err=>console.warn("[dossier] anlegen",err))
+      .finally(()=>{dossierAnlegenLaeuft.current=null;});
+  },[smartDossier,smartDossiers.liste,menueWelt,drole]);
+  const dossierAbgleichLaeuft=useRef(false);
+  useEffect(()=>{
+    const l=smartDossiers.liste;
+    if(!Array.isArray(l)||!l.length||!menueWelt||dossierAbgleichLaeuft.current)return;
+    const jetzt=new Date().toISOString();
+    let probe;try{probe=dossiersAbgleichen(l,{welt:menueWelt,profil:drole,woche:dossierWoche,jetzt});}catch{probe=null;}
+    if(!probe||!probe.geaendert)return;
+    dossierAbgleichLaeuft.current=true;
+    smartDossiers.abgleichen({welt:menueWelt,profil:drole,woche:dossierWoche,jetzt})
+      .catch(err=>console.warn("[dossier] abgleichen",err))
+      .finally(()=>{dossierAbgleichLaeuft.current=false;});
+  },[smartDossiers.liste,menueWelt,drole,dossierWoche]);
+  // La chaîne du fait : lue seulement quand un dossier est ouvert.
+  const dossierKettenQ=useQuery({queryKey:["ketten","dossier-liste"],queryFn:()=>kettenRepository.liste(),enabled:!!dossierAkte});
+  const dossierKette=useMemo(()=>dossierAkte&&dossierKettenQ.isSuccess?ketteFuerFakt(dossierKettenQ.data,dossierAkte.fakt):null,
+    [dossierAkte,dossierKettenQ.isSuccess,dossierKettenQ.data]);
+  const dossierKetteStandQ=useQuery({queryKey:["ketten","dossier-stand",dossierKette?dossierKette.id:""],
+    queryFn:()=>kettenRepository.dossierStand({ketteId:dossierKette.id}),enabled:!!dossierKette});
+  const dossierKetten=!dossierAkte||!dossierKettenQ.isSuccess?null
+    :!dossierKette?{kette:null}:(dossierKetteStandQ.isSuccess?dossierKetteStandQ.data:null);
+  const dossierTraeger=useMemo(()=>{const f=dossierAkte&&dossierAkte.fakt;if(!f)return [];
+    return traegerFuer({besitzer:f.besitzer,ansicht:f.ziel,profil:drole}).map(code=>({code,label:profilWort(code)}));},[dossierAkte,drole]);
+  const dossierZu=()=>{setSmartDossier(null);setDossierStapel(null);};
+  const dossierGeste=async(art,args)=>{const a=dossierAkte;
+    if(!a)return{refus:{code:"unbekannt",text:"Dieses Dossier gibt es nicht."}};
+    const basis={...args,id:a.id,wer:dossierWer(),rolle:drole};
+    if(art==="entscheiden")return smartDossiers.entscheiden(basis);
+    if(art==="aufschieben")return smartDossiers.aufschieben(basis);
+    if(art==="loesung")return smartDossiers.loesungBestaetigen(basis);
+    if(art==="wieder")return smartDossiers.wiederOeffnen(basis);
+    if(art==="weitergeben")return smartDossiers.weitergeben(basis);
+    if(art==="kette"){
+      const r=await smartDossiers.ketteVermerken({id:a.id,ketteId:dossierKette?dossierKette.id:null,wer:dossierWer(),rolle:drole});
+      if(r&&r.refus)return r;
+      const f=a.fakt||{};dossierZu();
+      if(f.ziel)go(f.ziel,f.anker?{anker:f.anker}:undefined);
+      return r;}
+    return{refus:{code:"unbekannt",text:"Unbekannter Schritt."}};};
   // Au montage : l'adresse du chargement (lien, rechargement, retour après
   // la fin de session) est relue une fois.
   useEffect(()=>{if(typeof window==="undefined"||!window.location)return;
@@ -4606,7 +4720,8 @@ function Dispo(props){
   useEffect(()=>{if(typeof window==="undefined"||!window.history)return;
     const z=ortZiel.current;
     if(z){if(z.pfad===ortPfad){ortZiel.current=null;ortSchreiben(ortPfad,true);}return;}
-    ortSchreiben(ortPfad,!ortGeschrieben.current);ortGeschrieben.current=true;
+    const ersetzen=!ortGeschrieben.current||ortErsetzenNaechst.current;ortErsetzenNaechst.current=false;
+    ortSchreiben(ortPfad,ersetzen);ortGeschrieben.current=true;
   },[ortPfad]);
   const linkKopieren=()=>{const url=window.location.origin+ortPfad;
     const ok=()=>props.toast&&props.toast(tt("Link kopiert"),"ok");
@@ -4621,6 +4736,7 @@ function Dispo(props){
   const blockTitel=(w,bi)=>{const b=w&&w.blocks&&w.blocks[bi];return b?((b.titles||[]).find(Boolean)||""):"";};
   const fadenSache=(()=>{const o=ortObjekt;if(!o)return null;
     if(o.art==="dossier")return{art:"dossier",text:tt("Dossier")};
+    if(o.art==="dossiers")return{art:"dossiers",text:tt("Dossiers")};
     if(o.art==="kasten")return{art:"kasten",text:blockTitel(data.weeks[wi],o.bi)};
     if(o.art==="akte"){const k=akteSchluessel(data.weeks,o);const i=k?data.weeks.findIndex(w=>w.tag===k.split("|")[0]):-1;
       const t=i>=0?blockTitel(data.weeks[i],o.bi):"";return{art:"akte",text:t?tt("Akte")+" · "+t:tt("Akte")};}
@@ -4943,8 +5059,14 @@ function Dispo(props){
             repli VOULU, et il est le seul à survivre au rechargement. Les deux
             gestes sont séparés : refermer d'un clic n'a jamais rien mémorisé,
             et le faire soudain mémoriser surprendrait tout le monde. */}
+        {/* 08.10.2026 · clause 441 et charte : UN NOM ABREGE DOIT RESTER
+            LISIBLE QUELQUE PART. Le span de cet en-tete s ellipse quand la
+            place manque (regle du 18.07, une ligne et une ellipse), et il n
+            avait AUCUN title : le nom coupe etait alors perdu, ce que la
+            charte interdit et ce que le banc p3.coque ⑭ reproche a son
+            jumeau de la coque. Le nom entier est donc toujours a portee. */}
         <button className="side-grp-h" data-anker={"menue-gruppe-kopf-"+grp}
-          aria-expanded={gopen} aria-controls={"menue-gruppe-b-"+grp}
+          aria-expanded={gopen} aria-controls={"menue-gruppe-b-"+grp} title={tt(grp)}
           onClick={()=>{if(zugeklappt)menueSetzen(menueZuSchalten(menueGeraet,grp));setOpenGrp(gopen?null:grp);}}>
           <span>{tt(grp)}</span>
           {gztext&&<i className={"grp-alert"+(gz.zahl==null?" grp-alert-stumm":"")}
@@ -5261,7 +5383,7 @@ function Dispo(props){
           à décider, trois phrases au plus ; elle se tait sur l'écran du
           Kompass ; « Später » écrit un report sur l'appareil, que le Kompass
           relit (la liste `aufschuebe` que cette coque passait à null). */}
-      <JosanBand beifahrer={beifahrerFuer(drole,view,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebe,erlaubt:allow,
+      <JosanBand beifahrer={beifahrerFuer(drole,view,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebeAlle,erlaubt:allow,
           // lot J partie 2 : le Beifahrer du plan (sur le plan seulement) et les leçons de l'Erfahrung.
           planSaetze:view==="plan"?planSaetze:undefined,lektionen:erfahrungLage.lektionen,baustellen:wochenBaustellen})}
         onGehZu={(a)=>go(a.view,a.anker?{anker:a.anker}:undefined)}
@@ -5276,13 +5398,34 @@ function Dispo(props){
       {/* Clause 427 (« la partie dossier doit etre mieux designer ») : un voile
           derrière le tiroir, qui le referme au toucher, et un en-tête marqué du
           signe de Josan. Les ancres ne bougent pas. */}
-      {smartDossier&&<div className="jd-tiroir-schleier no-print" aria-hidden="true" onClick={()=>setSmartDossier(null)}/>}
+      {/* Wortlaut 454 : le tiroir porte le DOSSIER gardé (`akte`) avec son état,
+          ses décisions et ses gestes, ou la LISTE des dossiers. Le bouton du haut
+          ne ferme pas le dossier (seule une décision le ferme) : il revient d'où
+          l'on venait. Le voile et Échap referment tout. */}
+      {(smartDossier||dossierStapel)&&<div className="jd-tiroir-schleier no-print" aria-hidden="true" onClick={dossierZu}/>}
       {smartDossier&&<aside className="jd-tiroir" data-anker="dossier.tor" aria-label={tt("Dossier")}
-        onKeyDown={(e)=>{if(e.key==="Escape")setSmartDossier(null);}}>
+        onKeyDown={(e)=>{if(e.key==="Escape")dossierZu();}}>
         <div className="jd-tiroir-kopf"><span className="jd-tiroir-titel"><JosanMarke/><b>{tt("Dossier")}</b></span>
-          <button type="button" className="jd-g" data-anker="dossier.schliessen" onClick={()=>setSmartDossier(null)}>{tt("Dossier schließen")}</button></div>
-        <DossierSchirm dossier={dossierFuer(smartDossier,{welt:menueWelt,profil:drole,aufschuebe:smartAufschuebe,jetzt:new Date().toISOString()})}
-          onGehZu={(z)=>{setSmartDossier(null);go(z.view,z.anker?{anker:z.anker}:undefined);}}/>
+          <span className="jd-tiroir-knoepfe">
+            <button type="button" className="jd-g" data-anker="dossier.zur-liste"
+              onClick={()=>{setSmartDossier(null);setDossierStapel(dossierStapel||(dossierAkte?dossierAkte.stand:DOSSIER_STAND.OFFEN));}}>{tt("Alle Dossiers")}</button>
+            <button type="button" className="jd-g" data-anker="dossier.schliessen"
+              onClick={()=>{if(dossierStapel)setSmartDossier(null);else dossierZu();}}>{tt("Zurück")}</button>
+          </span></div>
+        <DossierSchirm dossier={dossierFuer(dossierFaktId||smartDossier,{welt:menueWelt,profil:drole,aufschuebe:smartAufschuebeAlle,
+            ketten:dossierKetten,verlauf:dossierVerlaufFuerSchirm(dossierAkte),akte:dossierAkte,jetzt:new Date().toISOString()})}
+          akte={dossierAkte} onGeste={dossierGeste} traeger={dossierTraeger}
+          mitKette={!!(dossierKette&&dossierAkte&&dossierAkte.fakt&&dossierAkte.fakt.ziel)}
+          jetzt={new Date().toISOString()}
+          onListe={()=>{setSmartDossier(null);setDossierStapel(DOSSIER_STAND.OFFEN);}}
+          onGehZu={(z)=>{dossierZu();go(z.view,z.anker?{anker:z.anker}:undefined);}}/>
+      </aside>}
+      {!smartDossier&&dossierStapel&&<aside className="jd-tiroir" data-anker="dossiers.tor" aria-label={tt("Dossiers")}
+        onKeyDown={(e)=>{if(e.key==="Escape")dossierZu();}}>
+        <div className="jd-tiroir-kopf"><span className="jd-tiroir-titel"><JosanMarke/><b>{tt("Dossiers")}</b></span>
+          <button type="button" className="jd-g" data-anker="dossiers.schliessen" onClick={dossierZu}>{tt("Zurück")}</button></div>
+        <DossierListe liste={dossierUebersicht} stapel={dossierStapel} onStapel={setDossierStapel}
+          onOeffnen={(id)=>setSmartDossier(id)} onLage={()=>{dossierZu();go("lage");}}/>
       </aside>}
       {/* 07.10.2026 · SMART v2, lot B (clause 384, réponse 1) — LA LAGE, écran
           d'arrivée de chaque profil : le Kompass y déménage depuis l'écran de
@@ -5291,13 +5434,14 @@ function Dispo(props){
           variantes, leçons) arrivent `undefined` : la Lage écrit « nicht
           gemessen » et le mot de ce qui manque, jamais zéro. */}
       {view==="lage"&&<div data-anker="lage.tor"><LageSchirm drole={drole} name={akteurPerson(verlaufAkteur())||""} jetzt={new Date().toISOString()}
-        lage={lageFuer(drole,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebe,erlaubt:allow,
+        lage={lageFuer(drole,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebeAlle,erlaubt:allow,
           quellen:{auftraege:smartAuftraegeLesen(smartSpeicher()),lektionen:erfahrungLage.lektionen}})}
         onGehZu={(z)=>go(z.view,z.anker?{anker:z.anker}:undefined)}
         onSpaeter={(satz)=>{smartSpaeter(smartSpeicher(),{aufgabe:satz,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});setSmartAufschubTick(t=>t+1);}}
         onVertagen={(a)=>{smartSpaeter(smartSpeicher(),{aufgabe:a,wer:akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||drole});setSmartAufschubTick(t=>t+1);}}
         onAuftragAnnehmen={(a)=>{smartAuftragSetzen(smartSpeicher(),a&&a.id,SMART_AUFTRAG_STAND.ERLEDIGT);setSmartAufschubTick(t=>t+1);}}
         onAuftragVerwerfen={(a)=>{smartAuftragSetzen(smartSpeicher(),a&&a.id,SMART_AUFTRAG_STAND.VERWORFEN,"Verworfen");setSmartAufschubTick(t=>t+1);}}
+        dossiers={dossierUebersicht} onDossiers={(k)=>{setSmartDossier(null);setDossierStapel(k);}}
         onDossier={(s)=>setSmartDossier(s&&s.id?s.id:null)}/></div>}
         {/* 01.10.2026 · QM3 (fenêtre 5) — L ÜBERSICHT DU QUALITÄTSMANAGER.
             Wilfrid, le 01.10 : « il manque un module dans ce profil
@@ -5712,7 +5856,7 @@ function Dispo(props){
         (concept V2 §2.1). La pastille compte ce qui attend le profil, tous
         écrans confondus ; sans lecture de la file, pas de pastille. Il ouvre
         l'écran de l'assistant, le tiroir vient avec le lot C. */}
-    {allow.includes("assistent")&&<JosanKnopf zahl={josanZahl(drole,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebe})}
+    {allow.includes("assistent")&&<JosanKnopf zahl={josanZahl(drole,menueWelt,{jetzt:new Date().toISOString(),aufschuebe:smartAufschuebeAlle})}
       beruf={assistentBeruf(drole)} onOeffnen={()=>go("assistent")}/>}
     {/* ============================================================
         30.09.2026 · D5 (clause 219, section 4A, règle ⑤) — LA BARRE MOBILE :

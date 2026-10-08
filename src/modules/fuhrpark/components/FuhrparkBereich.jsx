@@ -12,6 +12,7 @@
 //    · fzkosten   — Kfz-Kosten (Steuer/Versicherung/Leasing/Reparatur)
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 
 /** Wortlaut 24.07 : « on clique sur bearbeiten en bas de liste, il faut
  *  remonter en haut ». Les formulaires des TABLEAUX (Versicherung, Kfz-Kosten)
@@ -320,10 +321,10 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
           <DatumFeld className="inp" value={f.tuevBis || ""}
             onChange={(e) => patch({ tuevBis: e.target.value })} /></label>
         <label className="lbl">{tt("Status")}
-          <select className="inp" value={f.status}
+          <JosanWahl className="inp" value={f.status}
             onChange={(e) => patch({ status: e.target.value })}>
             {FAHRZEUG_STATUS.map((s) => <option key={s} value={s}>{tt(statusInfo(s).label)}</option>)}
-          </select></label>
+          </JosanWahl></label>
         <label className="lbl fz-prot-check">{/* Wortlaut 23.07 : quelles voitures ont déjà l'ADAC */}
           <input type="checkbox" checked={!!f.adac} onChange={(e) => patch({ adac: e.target.checked })} />
           <span>🛟 {tt("Hat ADAC-Schutz")}</span></label>
@@ -815,11 +816,11 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
       {!sperre && warnung && <div className="kf-abl kf-hinweis">⚠ {tt(warnung)}</div>}
       <div className="kf-lt-form no-print">
         <label className="lbl">{tt("Aktueller Fahrer (sofort)")}</label>
-        <select className="inp" disabled={busy} value={f.mitarbeiterId || ""}
+        <JosanWahl className="inp" disabled={busy} value={f.mitarbeiterId || ""}
           onChange={(e) => tuZuordnen(e.target.value)}>
           <option value="">{tt("— niemand (Fahrzeug freigeben) —")}</option>
           {fahrerOptionen}
-        </select>
+        </JosanWahl>
       </div>
       {/* Saisie rapide d'une PÉRIODE précise (von→bis) — les conducteurs changent vite */}
       <div className="kf-lt-form no-print" style={{ marginTop: 6 }}>
@@ -827,10 +828,10 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
           ? <button className="linkbtn" onClick={() => { setPeriodeOffen(true); setPMa(f.mitarbeiterId || ""); }}>➕ {tt("Neue Periode (von–bis)")}</button>
           : <div className="fp-periode-form">
               <label className="lbl">{tt("Fahrer für Periode")}</label>
-              <select className="inp" disabled={busy} value={pMa} onChange={(e) => setPMa(e.target.value)}>
+              <JosanWahl className="inp" disabled={busy} value={pMa} onChange={(e) => setPMa(e.target.value)}>
                 <option value="">{tt("— Mitarbeiter wählen —")}</option>
                 {fahrerOptionen}
-              </select>
+              </JosanWahl>
               <div className="rowbtns" style={{ marginTop: 4 }}>
                 <label className="lbl">{tt("Von")} <DatumFeld className="inp" value={pVon} onChange={(e) => setPVon(e.target.value)} /></label>
                 <label className="lbl">{tt("Bis (leer = laufend)")} <DatumFeld className="inp" value={pBis} onChange={(e) => setPBis(e.target.value)} /></label>
@@ -908,8 +909,8 @@ function FuehrerscheinPanel({ fp, mitarbeiter, toast }) {
         {edit && <div className="kf-item blau" style={{ marginBottom: 8 }}>
           <div className="fp-form">
             <label className="lbl">{tt("Führerschein-Nr.")} *<input className="inp" value={edit.nummer || ""} onChange={(e) => setEdit({ ...edit, nummer: e.target.value })} /></label>
-            <label className="lbl">{tt("Klasse")}<select className="inp" value={edit.klasse || "B"} onChange={(e) => setEdit({ ...edit, klasse: e.target.value })}>
-              {FS_KLASSEN.map((k) => <option key={k} value={k}>{k}</option>)}</select></label>
+            <label className="lbl">{tt("Klasse")}<JosanWahl className="inp" value={edit.klasse || "B"} onChange={(e) => setEdit({ ...edit, klasse: e.target.value })}>
+              {FS_KLASSEN.map((k) => <option key={k} value={k}>{k}</option>)}</JosanWahl></label>
             <label className="lbl">{tt("Gültig bis")}<DatumFeld className="inp" value={edit.gueltigBis || ""} onChange={(e) => setEdit({ ...edit, gueltigBis: e.target.value })} /></label>
             <label className="lbl fz-prot-check">{/* Wortlaut 23.07 (11) : le planner doit savoir qui a une voiture privée */}
               <input type="checkbox" checked={!!edit.privatAuto} onChange={(e) => setEdit({ ...edit, privatAuto: e.target.checked })} />
@@ -1054,8 +1055,8 @@ function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose, drole = "" }) 
                 la maison nomme ses largeurs en ch (`.inp.w-kurz` = 20 ch, R8),
                 et `select.inp{max-width:100%}` sous 1020 px les borne. */}
             <label className="lbl">{tt("Art")}
-              <select className="inp w-kurz" value={art} onChange={(e) => setArt(e.target.value)}>
-                {DOK_ARTEN.map(([k, l]) => <option key={k} value={k}>{tt(l)}</option>)}</select></label>
+              <JosanWahl className="inp w-kurz" value={art} onChange={(e) => setArt(e.target.value)}>
+                {DOK_ARTEN.map(([k, l]) => <option key={k} value={k}>{tt(l)}</option>)}</JosanWahl></label>
             <button className="btn-prim fp-einst-btn" disabled={busy} onClick={() => fileRef.current && fileRef.current.click()}>
               📎 {busy ? tt("…") : tt("Dokument hochladen")}</button>
             <input ref={fileRef} type="file" accept="image/*,application/pdf" style={{ display: "none" }} onChange={upload} />
@@ -1646,23 +1647,23 @@ function EreignisseTab({ fp, toast }) {
         </div>
         <div style={{ marginBottom: 10 }}>
           <label className="lbl" style={{ display: "inline-block" }}>{tt("Filter Fahrzeug")}
-            <select className="inp" value={fzFilter} onChange={(e) => setFzFilter(e.target.value)}>
+            <JosanWahl className="inp" value={fzFilter} onChange={(e) => setFzFilter(e.target.value)}>
               <option value="">{tt("— alle Fahrzeuge —")}</option>
               {fp.fahrzeuge.map((f) => <option key={f.id} value={f.id}>{fahrzeugAuswahlLabel(f)}</option>)}
-            </select></label>
+            </JosanWahl></label>
         </div>
 
         {form && (
           <div className="kf-item blau" style={{ marginBottom: 10 }}>
             <div className="fp-form">
               <label className="lbl">{tt("Fahrzeug")} *
-                <select className="inp" value={form.fahrzeugId} onChange={(e) => setForm({ ...form, fahrzeugId: e.target.value })}>
+                <JosanWahl className="inp" value={form.fahrzeugId} onChange={(e) => setForm({ ...form, fahrzeugId: e.target.value })}>
                   {fp.fahrzeuge.map((f) => <option key={f.id} value={f.id}>{fahrzeugAuswahlLabel(f)}</option>)}
-                </select></label>
+                </JosanWahl></label>
               <label className="lbl">{tt("Ereignistyp")} *
-                <select className="inp" value={form.typ} onChange={(e) => setForm({ ...form, typ: e.target.value })}>
+                <JosanWahl className="inp" value={form.typ} onChange={(e) => setForm({ ...form, typ: e.target.value })}>
                   {EREIGNIS_TYPEN.map((t) => <option key={t} value={t}>{tt(ereignisTypLabel(t))}</option>)}
-                </select></label>
+                </JosanWahl></label>
               <label className="lbl">{tt("Datum")} *
                 <DatumFeld className="inp" value={form.datum || ""} onChange={(e) => setForm({ ...form, datum: e.target.value })} /></label>
               <label className="lbl">{tt("Kosten (€)")}
@@ -1879,7 +1880,7 @@ function VersicherungTab({ fp, toast }) {
       <div className="hint">{tt("Versicherungsnummer, Zeitraum und Beiträge je Fahrzeug. Importierte Daten können geprüft, bearbeitet oder gelöscht werden.")}</div>
       <div className="kf-lt-betraege" style={{marginTop:10}}><div className="kf-lt-b frei"><span className="lbl" style={{margin:0}}>{tt("Gesamte Versicherungsbeiträge")}</span><b>{euro(summe)}</b></div></div>
       {form&&<div ref={vsRef} className="kf-item blau" style={{margin:"12px 0"}}><div className="fp-form">
-        <label className="lbl">{tt("Fahrzeug")} *<select className="inp" value={form.fahrzeugId||""} onChange={(e)=>{const f=byId.get(e.target.value);setForm({...form,fahrzeugId:e.target.value,kennzeichen:f?.kennzeichen||""});}}>{fp.fahrzeuge.map((f)=><option key={f.id} value={f.id}>{fahrzeugAuswahlLabel(f)}</option>)}</select></label>
+        <label className="lbl">{tt("Fahrzeug")} *<JosanWahl className="inp" value={form.fahrzeugId||""} onChange={(e)=>{const f=byId.get(e.target.value);setForm({...form,fahrzeugId:e.target.value,kennzeichen:f?.kennzeichen||""});}}>{fp.fahrzeuge.map((f)=><option key={f.id} value={f.id}>{fahrzeugAuswahlLabel(f)}</option>)}</JosanWahl></label>
         <label className="lbl">{tt("Versicherungsnummer")} *<input className="inp" value={form.versicherungsnummer||""} onChange={(e)=>setForm({...form,versicherungsnummer:e.target.value})}/></label>
         <label className="lbl">{tt("Von")}<DatumFeld className="inp" value={form.von||""} onChange={(e)=>setForm({...form,von:e.target.value})}/></label>
         <label className="lbl">{tt("Bis")}<DatumFeld className="inp" value={form.bis||""} onChange={(e)=>setForm({...form,bis:e.target.value})}/></label>
@@ -1961,14 +1962,14 @@ function KfzKostenTab({ fp, toast }) {
           <div ref={kkRef} className="kf-item blau" style={{ margin: "12px 0" }}>
             <div className="fp-form">
               <label className="lbl">{tt("Kostenart")} *
-                <select className="inp" value={form.art} onChange={(e) => setForm({ ...form, art: e.target.value })}>
+                <JosanWahl className="inp" value={form.art} onChange={(e) => setForm({ ...form, art: e.target.value })}>
                   {KFZ_KOSTEN_ART.map((a) => <option key={a} value={a}>{tt(kfzKostenArtLabel(a))}</option>)}
-                </select></label>
+                </JosanWahl></label>
               <label className="lbl">{tt("Fahrzeug")}
-                <select className="inp" value={form.fahrzeugId || ""} onChange={(e) => setForm({ ...form, fahrzeugId: e.target.value })}>
+                <JosanWahl className="inp" value={form.fahrzeugId || ""} onChange={(e) => setForm({ ...form, fahrzeugId: e.target.value })}>
                   <option value="">{tt("— kein Fahrzeug (Flotte) —")}</option>
                   {fp.fahrzeuge.map((f) => <option key={f.id} value={f.id}>{fahrzeugAuswahlLabel(f)}</option>)}
-                </select></label>
+                </JosanWahl></label>
               <label className="lbl">{tt("Bezeichnung")}
                 <input className="inp" value={form.bezeichnung} onChange={(e) => setForm({ ...form, bezeichnung: e.target.value })} /></label>
               <label className="lbl">{tt("Betrag (€)")} *

@@ -27,6 +27,7 @@
 //  (react-dom/server) sans Provider — c'est ce que le banc mesure.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { heuteIso } from "../../../lib/dates.js";
@@ -259,13 +260,13 @@ export default function DokumentationBereich({ drole = "", akteur = "",
 
       <div className="dok-wahl" data-anker="dokumentation.wahl">
         <label className="lbl">{tt("Abteilung")}
-          <select className="inp" value={abteilungId} onChange={(e) => { setAbteilungId(e.target.value); zuruecksetzen(); }}>
+          <JosanWahl className="inp" value={abteilungId} onChange={(e) => { setAbteilungId(e.target.value); zuruecksetzen(); }}>
             {meine.map((a) => <option key={a.id} value={a.id}>{a.ikone} {tt(a.label)}</option>)}
-          </select></label>
+          </JosanWahl></label>
         <label className="lbl">{tt("Zeitraum")}
-          <select className="inp" value={art} onChange={(e) => { setArt(e.target.value); zuruecksetzen(); }}>
+          <JosanWahl className="inp" value={art} onChange={(e) => { setArt(e.target.value); zuruecksetzen(); }}>
             {PERIODEN.map((p) => <option key={p} value={p}>{tt(PERIODE_LABEL[p])}</option>)}
-          </select></label>
+          </JosanWahl></label>
         <label className="lbl">{tt("Datum")}
           <DatumFeld className="inp" value={datum} onChange={(e) => { setDatum(e.target.value); zuruecksetzen(); }} /></label>
         {/* 12.09.2026, ordre de Wilfrid : « on peut sélectionner le Mitarbeiter
@@ -274,10 +275,10 @@ export default function DokumentationBereich({ drole = "", akteur = "",
             main se trompe d'une lettre et rend un livre vide sans le dire. */}
         {abteilungId === "mitarbeiter" ? (
           <label className="lbl">{tt("Mitarbeiter")}
-            <select className="inp" value={fokus} onChange={(e) => { setFokus(e.target.value); zuruecksetzen(); }}>
+            <JosanWahl className="inp" value={fokus} onChange={(e) => { setFokus(e.target.value); zuruecksetzen(); }}>
               <option value="">{tt("— Mitarbeiter wählen —")}</option>
               {(mitarbeiter || []).map((m) => <option key={m.id || m.name} value={m.name}>{m.name}</option>)}
-            </select></label>
+            </JosanWahl></label>
         ) : (
           <label className="lbl">{tt("Fokus")}
             <input className="inp" value={fokus}
@@ -387,9 +388,9 @@ export default function DokumentationBereich({ drole = "", akteur = "",
             🏗 {busy === "kunde" ? tt("…") : tt("Für den Auftraggeber (PDF)")}</button>}
         <span className="grow" />
         <label className="lbl">{tt("Senden an")}
-          <select className="inp w-kurz" value={an} onChange={(e) => setAn(e.target.value)}>
+          <JosanWahl className="inp w-kurz" value={an} onChange={(e) => setAn(e.target.value)}>
             {EMPFAENGER.map((e) => <option key={e.id} value={e.id}>{tt(e.label)}</option>)}
-          </select></label>
+          </JosanWahl></label>
         <button className="btn-prim" disabled={!!busy || !freigegeben}
           title={!freigegeben ? tt("Zuerst „Inhalt anzeigen“: die Dokumentation wird vor dem Herunterladen oder Senden auf dem Bildschirm gelesen.") : ""}
           onClick={senden}>

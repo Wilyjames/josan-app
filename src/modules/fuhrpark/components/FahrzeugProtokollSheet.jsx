@@ -7,6 +7,7 @@
 //  Modèle d'UX : MaterialAktionSheet (mobile-first, fermeture après Buchung).
 // ============================================================
 import { useRef, useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { saveFile } from "../../../lib/files.js";
@@ -143,8 +144,8 @@ export default function FahrzeugProtokollSheet({ fahrzeug, fp, mitarbeiter = [],
                 <span className="fns fz-prot-kmvor">📍 {tt("Zuletzt eingetragen")}: {letzte.km} {tt("km")} · {letzte.art === "uebernahme" ? "➡ " + tt("Übernahme") : "↩ " + tt("Rückgabe")}{letzte.ts ? " · " + dateLabel(new Date(letzte.ts)) : ""}</span>
               )}</label>
             <label className="lbl">{tt("Tankstand")}
-              <select className="inp" value={tank} onChange={(e) => setTank(e.target.value)}>
-                {TANKSTAND.map((tk) => <option key={tk} value={tk}>{tk}</option>)}</select></label>
+              <JosanWahl className="inp" value={tank} onChange={(e) => setTank(e.target.value)}>
+                {TANKSTAND.map((tk) => <option key={tk} value={tk}>{tk}</option>)}</JosanWahl></label>
             {/* 04.09.2026, audit des champs (B, territoire 3, lignes 99/101/104) :
                 un constat SIGNÉ tient rarement sur une ligne. Les trois champs
                 passent en `.inp.ta` — la hauteur de départ montre ce qu'on

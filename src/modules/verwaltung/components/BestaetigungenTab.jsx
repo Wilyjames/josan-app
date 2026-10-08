@@ -25,6 +25,7 @@
 //     leur validation : `erfasst_von`, `quelle`, `antwort`, `grund`.
 // ============================================================
 import { useEffect, useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { sGet } from "../../../lib/storage.js";
 import { dateLabel } from "../../../lib/dates.js";
@@ -77,12 +78,12 @@ export default function BestaetigungenTab({ mitarbeiter = [], maId, setMaId,
         <span className="grow" />
         {/* ronde RESPONSIVE : largeur nommee (`.inp.w-text` : 100 %, min 24ch,
             ramenee a 100 % sous 390 px) au lieu d'un maxWidth de 260 px. */}
-        <select className="inp w-text no-print"
+        <JosanWahl className="inp w-text no-print"
           data-testid="bestaetigungen-ma" value={maId || ""}
           onChange={(e) => setMaId && setMaId(e.target.value)}>
           <option value="">{tt("— Mitarbeiter wählen —")}</option>
           {(mitarbeiter || []).map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
-        </select>
+        </JosanWahl>
       </div>
       <div className="sec-b">
         <div className="hint">{tt("Nur lesen. Die Einsatzplanung darf an Stelle eines Mitarbeiters bestätigen (WhatsApp, Telefon) — dann steht hier, WER unterschrieben hat, wann und über welchen Kanal. Entschieden wird die Bestätigung in der Einsatzsteuerung, nicht hier.")}</div>

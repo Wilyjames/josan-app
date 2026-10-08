@@ -7,6 +7,7 @@
 //  actuel (§14) : un conducteur tombé passe en Problem, cloches ciblées.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { fahrgemeinschaftBestaetigen, fahrgemeinschaftAblehnen } from "../../../lib/befehle.metier.js";
 import { euro, gleicherName } from "../../../lib/format.js";
@@ -220,11 +221,11 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
               section replie et ce champ prend sa propre ligne — sans
               etiquette, rien ne disait ce qu'il choisit. */}
           <label className="lbl">{tt("Baustelle")}
-          <select className="inp no-print" data-anker="fg.baustelle-wahl" value={gewaehlt} onChange={(e) => setZielBs(e.target.value)}>
+          <JosanWahl className="inp no-print" data-anker="fg.baustelle-wahl" value={gewaehlt} onChange={(e) => setZielBs(e.target.value)}>
             {!bedarf.length && <option value="">{tt("— an diesem Tag niemand zu zweit —")}</option>}
             {bedarf.map((b) => (
               <option key={b.baustelle} value={b.baustelle}>{b.baustelle} ({b.anzahl} 👷)</option>))}
-          </select></label>
+          </JosanWahl></label>
           {/* S38 (11.09.2026) — sans Baustelle choisie il n'y a rien à
               analyser ; le sélecteur le dit à sa façon (« niemand zu
               zweit »), le bouton le dit à la sienne. */}
