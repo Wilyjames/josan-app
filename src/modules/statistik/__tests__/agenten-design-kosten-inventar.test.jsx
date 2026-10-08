@@ -105,7 +105,7 @@ describe("① le tableau rendu nomme le rôle de chaque texte au lieu de le pein
     }
     expect(h, "seconde grammaire de cartes").not.toMatch(/\sdata-l="/);
     // …et le sélecteur garde un nom accessible, que le CSS soit là ou non.
-    expect(h).toMatch(/<select class="inp ki-wahl"[^>]*aria-label="Wirkung"/);
+    expect(h).toMatch(/<div class="jw inp ki-wahl"><button[^>]*aria-label="Wirkung"/);
   });
 
   it("les trois positions de test donnent des lignes, et la colonne Ergebnis est une seule structure", () => {

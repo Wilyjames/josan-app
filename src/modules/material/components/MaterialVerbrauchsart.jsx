@@ -19,6 +19,7 @@
 //  et relance la même porte : le refus nomme sa sortie, l'écran l'ouvre.
 // ============================================================
 import { useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import {
@@ -96,13 +97,13 @@ export default function MaterialVerbrauchsart({ artikel, lesen = false, sperrGru
       {lesen || !onSetzen
         ? <span className={"wchip " + (art == null ? "amber" : "slate")}
           title={sperrGrund ? tt(sperrGrund) : tt(VERBRAUCHSART_WORT[k])}>{tt(KURZ[art == null ? "" : art])}</span>
-        : <select className="inp cell" value={art == null ? "" : art} disabled={laeuft}
+        : <JosanWahl className="inp cell" value={art == null ? "" : art} disabled={laeuft}
           aria-label={tt("Verbrauchsart")} data-anker={anker + "-wahl"}
           onChange={(e) => setzen(e.target.value)}>
           <option value="">{tt(KURZ[""])}</option>
           <option value={VERBRAUCHSART.VERBRAUCHBAR}>{tt(KURZ[VERBRAUCHSART.VERBRAUCHBAR])}</option>
           <option value={VERBRAUCHSART.DAUERHAFT}>{tt(KURZ[VERBRAUCHSART.DAUERHAFT])}</option>
-        </select>}
+        </JosanWahl>}
       {art == null || hinweis
         ? <span className="mvb-zeile">
           {art == null && <span className="wchip amber" data-anker={anker + "-offen"}>{tt("zählt als dauerhaft")}</span>}

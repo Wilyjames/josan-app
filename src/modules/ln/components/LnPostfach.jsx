@@ -569,10 +569,10 @@ export default function LnPostfach({
                 <div className="lnp-felder">
                   <label className="lnp-feld">
                     <span className="lnp-label">{tt("Priorität")}</span>
-                    <select className="inp" value={prioStufe} data-anker="ln-postfach.prio-stufe"
+                    <JosanWahl className="inp" value={prioStufe} data-anker="ln-postfach.prio-stufe"
                       onChange={(e) => setPrioStufe(e.target.value)}>
                       {PRIO_STUFEN.map((x) => <option key={x} value={x}>{tt(PRIO_WORT[x])}</option>)}
-                    </select>
+                    </JosanWahl>
                   </label>
                   <label className="lnp-feld lnp-breit">
                     <span className="lnp-label">{tt("Grund")}</span>
@@ -688,11 +688,11 @@ export default function LnPostfach({
               </label>
               <label className="lnp-feld">
                 <span className="lnp-label">{tt("Vorlage")}</span>
-                <select className="inp" value={zuModell} data-anker="ln-postfach.zu-modell"
+                <JosanWahl className="inp" value={zuModell} data-anker="ln-postfach.zu-modell"
                   onChange={(e) => setZuModell(e.target.value)}>
                   <option value="">{tt("Vorlage unbekannt")}</option>
                   {LNW_TYPEN.map((m) => <option key={m} value={m}>{m}</option>)}
-                </select>
+                </JosanWahl>
               </label>
               <label className="lnp-feld lnp-breit">
                 <span className="lnp-label">{tt("Grund")}</span>
@@ -812,24 +812,24 @@ export default function LnPostfach({
         <input className="inp" type="search" value={suche} data-anker="ln-postfach.suche"
           placeholder={tt("Baustelle, A-Nr., Kunde oder LN-Nummer")}
           aria-label={tt("Suchen")} onChange={(e) => setSuche(e.target.value)} />
-        <select className="inp" value={fModell} aria-label={tt("Vorlage")}
+        <JosanWahl className="inp" value={fModell} aria-label={tt("Vorlage")}
           data-anker="ln-postfach.filter-modell" onChange={(e) => setFModell(e.target.value)}>
           <option value="">{tt("Alle Vorlagen")}</option>
           {LNW_TYPEN.map((m) => <option key={m} value={m}>{m}</option>)}
           <option value="unbekannt">{tt("Vorlage unbekannt")}</option>
-        </select>
-        <select className="inp" value={fTraeger} aria-label={tt("Träger")}
+        </JosanWahl>
+        <JosanWahl className="inp" value={fTraeger} aria-label={tt("Träger")}
           data-anker="ln-postfach.filter-traeger" onChange={(e) => setFTraeger(e.target.value)}>
           <option value="">{tt("Digital und Papier")}</option>
           {LN_TRAEGER.map((t) => <option key={t} value={t}>{tt(traegerWort(t))}</option>)}
-        </select>
-        <select className="inp" value={fKontrolle} aria-label={tt("Prüfung durch den Manager")}
+        </JosanWahl>
+        <JosanWahl className="inp" value={fKontrolle} aria-label={tt("Prüfung durch den Manager")}
           data-anker="ln-postfach.filter-kontrolle" onChange={(e) => setFKontrolle(e.target.value)}>
           <option value="">{tt("Jede Prüfung")}</option>
           <option value={KONTROLLE_OFFEN}>{tt("Prüfung durch den Manager steht aus")}</option>
           <option value={KONTROLLE_KORREKTUR}>{tt("Korrektur angefordert")}</option>
           <option value={KONTROLLE_ANGENOMMEN}>{tt("Angenommen")}</option>
-        </select>
+        </JosanWahl>
         <label className="lnp-nur" data-anker="ln-postfach.filter-nicht-zugeordnet">
           <input type="checkbox" checked={nurOffen} onChange={(e) => setNurOffen(e.target.checked)}
             aria-label={tt("Nur nicht zugeordnete")} />
