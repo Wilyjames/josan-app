@@ -19661,6 +19661,8 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 .lage-dossier-knopf{min-width:0}
 .lage-dossier-knopf .sm-chip{white-space:normal;max-width:100%;overflow-wrap:anywhere;text-align:left}
 /* ---- fin WORTLAUT 454 ---- */
+
+/* ============================================================
    WORTLAUT 455, LOT D . 08.10.2026 - LES TROIS REGARDS DU DATENCENTER,
    LA FILE DES ZEIGER A CONFIRMER, LA RECHERCHE DANS LE TEXTE, LA FICHE.
    Concept Datencenter 2026-09-30, paragraphes 7, 8, 10 et 11. Onglets
@@ -19669,7 +19671,8 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
    recette que le bloc WORTLAUT 442), 44 px au doigt sur telephone.
    Jetons seulement, aucune couleur en dur, aucun !important.
    ============================================================ */
-.dc-blicke{display:flex;gap:var(--sp-1);margin:var(--sp-2) 0 var(--sp-3);border-bottom:1px solid var(--linie);
+/* La barre des regards reste une ligne, qui defile si elle deborde. */
+.dc-blicke{display:flex;flex-wrap:nowrap;gap:var(--sp-1);margin:var(--sp-2) 0 var(--sp-3);border-bottom:1px solid var(--linie);
  overflow-x:auto;scrollbar-width:none}
 .dc-blick-tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:var(--sp-1);padding:var(--sp-2) var(--sp-3);
  background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--tx-muted);
@@ -19721,7 +19724,8 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  .dc-dossiers{max-height:min(70vh,620px)}
  .dc-unterliste{max-height:min(56vh,480px)}
  .dc-tap{min-height:var(--tap);min-width:var(--tap)}
- .dc-blick-tab{min-height:var(--tap)}
+ .dc-blicke{gap:0}
+ .dc-blick-tab{min-height:var(--tap);padding:var(--sp-2)}
  .dc-akt>button{flex:1 1 auto}
 }
 @media print{

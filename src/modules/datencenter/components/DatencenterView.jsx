@@ -138,15 +138,18 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
   const zeilen = fundGruende ? dz.sichtbarOhneSuche.filter((d) => fundGruende.has(String(d.id))) : dz.sichtbar;
   const textStand = suchErgebnis ? textStandAnzeige(suchErgebnis.stand) : null;
   const textLesen = async () => {
-    // Les fichiers des lignes montrées, par paquet borné, un à la fois.
-    const basis = (fundGruende ? zeilen : dz.sichtbarOhneSuche).map((d) => eintragZurZeile(eintraege, d.id)).filter(Boolean);
+    // Les fichiers de la liste AVANT la recherche (ce sont les pièces non
+    // trouvées dont le texte manque), ceux qui ne sont pas encore lus, par
+    // paquet borné, un à la fois. Un fichier déjà tenté n'est pas retenté.
+    const basis = dz.sichtbarOhneSuche.map((d) => eintragZurZeile(eintraege, d.id)).filter(Boolean);
     const ids = [...new Set(basis.flatMap((e) => (Array.isArray(e.dateien) ? e.dateien.map((x) => x.dateiId) : [])).filter(Boolean))];
-    const paket = ids.slice(0, TEXT_PAKET).map((dateiId) => ({ dateien: [{ dateiId }] }));
+    const offen = ids.filter((id) => !geraeteTextIndex().eintraege.has(id));
+    const paket = offen.slice(0, TEXT_PAKET).map((dateiId) => ({ dateien: [{ dateiId }] }));
     if (!paket.length) { toast && toast(tt("Keine Datei zu lesen."), "info"); return; }
     setTextLaeuft(true);
     try {
       const r = await textFuerEintraege(paket);
-      toast && toast(`${tt("Text gelesen")}: ${r.gelesen + r.schon} / ${ids.length}${r.fehler ? ` · ${tt("unlesbar")}: ${r.fehler}` : ""}`, r.fehler ? "warn" : "ok");
+      toast && toast(`${tt("Text gelesen")}: ${r.gelesen + r.schon} / ${paket.length}${r.fehler ? ` · ${tt("unlesbar")}: ${r.fehler}` : ""}`, r.fehler ? "warn" : "ok");
     } catch (e) {
       toast && toast(tt((e && e.message) || "Öffnen fehlgeschlagen"), "err");
     }
@@ -206,11 +209,21 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
     if (!ziel.empreinte) { setAnsicht(null); setZielWartet(null); }
     else setZielWartet(ziel.empreinte);
   }
+  // MESURÉ AU NAVIGATEUR (08.10) : au rechargement, les sources répondent
+  // avant le plan et avant les pièces écrites juste après le chargement ; la
+  // fiche se déclarait « nicht mehr vorhanden » à tort. Elle attend donc que
+  // la pièce arrive, chaque nouvelle lecture la recherche, et ce n'est qu'au
+  // bout de six secondes sans elle que l'absence se dit.
+  const [zielAbgelaufen, setZielAbgelaufen] = useState(null);
+  useEffect(() => {
+    if (!zielWartet) return undefined;
+    const t = setTimeout(() => setZielAbgelaufen(zielWartet), 6000);
+    return () => clearTimeout(t);
+  }, [zielWartet]);
   if (zielWartet && !dz.laedt) {
     const zeile = dz.alle.find((d) => empreinte(String(d.id)) === zielWartet);
-    setZielWartet(null);
-    if (zeile) setAnsicht({ dok: zeile, datei: null });
-    else setZielFehltNr((n) => n + 1);
+    if (zeile) { setZielWartet(null); setAnsicht({ dok: zeile, datei: null }); }
+    else if (zielAbgelaufen === zielWartet) { setZielWartet(null); setZielFehltNr((n) => n + 1); }
   }
   // Une pièce qui n'existe plus se DIT (« Nicht mehr vorhanden »), elle
   // n'ouvre pas une fiche vide.
