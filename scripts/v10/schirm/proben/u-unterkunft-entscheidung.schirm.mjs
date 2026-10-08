@@ -309,7 +309,17 @@ async function festhalten(page, haus) {
 async function zuruecknehmen(page) {
   let i = await u310Index(page);
   const vor = (await evaluateGeduldig(page, FAELLE_LESEN, FALL))[i];
-  const ohne = vor ? vor.zuruecknehmen : null;
+  // ARBITRAGE DE LA COORDINATION (lot H3, 08.10.2026) : « un refus exige son motif, et un bouton grisé ne dit
+  // rien ». fall.zuruecknehmen reste ACTIF sans motif ; le clic REFUSE et le dit par fall.fehler, la décision reste tenue.
+  const ohne = vor && vor.zuruecknehmen ? { ...vor.zuruecknehmen } : null;
+  if (ohne && !ohne.disabled) {
+    await imFall(page, i, "zuruecknehmen");
+    await schlaf(900);
+    i = await u310Index(page);
+    const nach = (await evaluateGeduldig(page, FAELLE_LESEN, FALL))[i];
+    ohne.refus = nach ? nach.fehler : null;
+    ohne.toujours_tenue = !!(nach && nach.festgehalten);
+  }
   const g = await feld(page, i, "grund", `${MOTIF} Rücknahme`);
   if (!g.ok) return { ok: false, ohne, grund: g.grund };
   i = await u310Index(page);
@@ -432,7 +442,7 @@ export const probe = {
         if (a.deutsch && !/Buchung: unbekannt|Buchung: nicht erfolgt/.test(ft)) maengel.push(`la décision tenue se dit réservée : « ${ft} »`);
         if (netz.length) maengel.push(`des requêtes sont parties vers des sites de réservation : ${JSON.stringify(netz)}`);
         const ohne = z2.ohne;
-        if (!ohne || !ohne.disabled || !ohne.title) maengel.push(`sans motif, fall.zuruecknehmen rend ${JSON.stringify(ohne)} (attendu : refusé, avec son motif)`);
+        if (!ohne || ohne.disabled || !/Grund/.test(ohne.refus || "") || !ohne.toujours_tenue) maengel.push(`sans motif, fall.zuruecknehmen rend ${JSON.stringify(ohne)} (attendu : actif ; le clic refuse avec sa phrase dans fall.fehler et la décision reste tenue)`);
         if (s2.zuordnen && !s2.zuordnen.disabled) maengel.push("pour une offre externe, fall.zuordnen est ACTIF");
         if (s2.zuordnen && s2.zuordnen.disabled && !s2.zuordnen.title) maengel.push("pour une offre externe, fall.zuordnen est grisé sans motif");
         if (maengel.length) return { statut: "FAIL", lu, grund: maengel.join(" ; ") };
