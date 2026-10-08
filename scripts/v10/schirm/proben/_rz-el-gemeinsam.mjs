@@ -54,6 +54,18 @@
 //  Aucune recette ne clique ce « × » : pour défaire un essai, on vide les
 //  lignes (`button.edp-del`, `delP`) puis le titre et les champs du jour.
 //
+//  AUDIT DU 08.10.2026 (lot 2). CE RELEVÉ DATE DU 11.09, L'ÉCRAN A BOUGÉ.
+//  Relu dans src/legacy/App.jsx le 08.10 : la grille est en LIGNES (clause
+//  374, `.wm-linie` > `.wm-woche` > `.wm-fach[data-tag]` > `.wm-zelle` >
+//  `.wm-card`, id de case `wp-k-<bi>-<d>`), le sélecteur de semaine, le
+//  statut du jour et toutes les listes sont des JosanWahl (clause 459, plus
+//  de `<select>` sauf la fonction de la ligne), le Kunde et les deux noms
+//  d'une ligne sont des NamensWahl qui n'écrivent qu'à la SORTIE du champ,
+//  l'heure et l'A-Nr sont des GeduldigesFeld qui n'écrivent qu'au blur ou à
+//  Entrée, une carte ouvre son Kasten sur ce seul jour (`.k2-nurtag`), et les
+//  suppressions du plan demandent un mot tapé (« LÖSCHEN »). Les lecteurs
+//  ci-dessous suivent cet écran ; chaque endroit dit ce qu'il a corrigé.
+//
 //  AUCUN `eval` DANS LA PAGE : une application servie avec une politique de
 //  contenu stricte le refuserait sans un mot, et la recette rendrait « champ
 //  absent » sur un champ parfaitement présent — un rouge d'instrument.
@@ -64,6 +76,7 @@
 // ============================================================
 import { warten, norm } from "./_vt2609-kampagne.mjs";
 import { aufDerMaison, naviZu, groupes, eintraege } from "./_a9-navi.mjs";
+import { wahlOptionen, wahlSetzen } from "./_josan-wahl.mjs";
 
 // ------------------------------------------------------------
 //  LES DATES. Aucune ne passe par toISOString() : `new Date(2026,8,24)`
@@ -94,17 +107,46 @@ export function wochenTage(tag) {
   if (!m) return [];
   return Array.from({ length: 7 }, (_, i) => { const d = new Date(m); d.setDate(d.getDate() + i); return d.getDate(); });
 }
+/** Le décalage de Berlin pour une heure LOCALE donnée : « +02:00 » entre le
+ *  dernier dimanche de mars et le dernier dimanche d'octobre (01:00 UTC),
+ *  « +01:00 » le reste de l'année.
+ *
+ *  AUDIT DU 08.10.2026 (lot 2). `endeIso` écrivait « +02:00 » en dur. Le
+ *  LAUF 3 se joue du 26.11 au 09.12, en heure d'HIVER : une fin de Schicht
+ *  à 18:00 devenait 17:00 à Berlin, et l'horloge de la page se posait une
+ *  heure AVANT la fin. `istFaellig` voyait alors une Schicht pas encore
+ *  terminée, et la liste « BEENDETE SCHICHTEN » restait vide : un rouge
+ *  d'instrument. Le calcul se fait en UTC pur, sans dépendre du fuseau de
+ *  la machine qui joue la recette. */
+export function berlinVersatz(y, m, d, h = 12, mi = 0) {
+  const letzterSonntag = (jahr, monat0) => {
+    const ende = new Date(Date.UTC(jahr, monat0 + 1, 0));
+    return ende.getUTCDate() - ende.getUTCDay();
+  };
+  const t = Date.UTC(y, m - 1, d, h - 1, mi);   // l'heure locale lue comme si c'était l'hiver
+  const start = Date.UTC(y, 2, letzterSonntag(y, 2), 1, 0);
+  const ende = Date.UTC(y, 9, letzterSonntag(y, 9), 1, 0);
+  return t >= start && t < ende ? "+02:00" : "+01:00";
+}
+
 /** L'instant de FIN d'une Schicht, en ISO Berlin : « bis » le jour même, ou
  *  le LENDEMAIN quand la Schicht franchit minuit (22:00-06:00) — la règle est
- *  celle d'`istFaellig` (src/modules/durchfuehrung/logic.js l.201). */
+ *  celle d'`istFaellig` (src/modules/durchfuehrung/logic.js l.201). Le
+ *  décalage est celui de la DATE (voir `berlinVersatz`), jamais « +02:00 »
+ *  d'office. */
 export function endeIso(tag, von, bis, plusMinuten = 0) {
-  const d = alsDatum(tag);
+  const m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(String(tag || "").trim());
   const mv = /^(\d{1,2})[:.](\d{2})$/.exec(String(von || "").trim());
   const mb = /^(\d{1,2})[:.](\d{2})$/.exec(String(bis || "").trim());
-  if (!d || !mb) return null;
-  if (mv && (+mb[1] * 60 + +mb[2]) <= (+mv[1] * 60 + +mv[2])) d.setDate(d.getDate() + 1);
-  d.setHours(+mb[1], +mb[2] + plusMinuten, 0, 0);
-  return `${isoTag(d)}T${String(d.getHours()).padStart(2, "0")}:${String(d.getMinutes()).padStart(2, "0")}:00+02:00`;
+  if (!m || !mb) return null;
+  let tagPlus = 0;
+  if (mv && (+mb[1] * 60 + +mb[2]) <= (+mv[1] * 60 + +mv[2])) tagPlus = 1;
+  // Une heure « naïve » (sans fuseau), normalisée par Date.UTC : minuit et le
+  // changement de mois se règlent seuls.
+  const n = new Date(Date.UTC(+m[1], +m[2] - 1, +m[3] + tagPlus, +mb[1], +mb[2] + plusMinuten, 0));
+  const z = (x) => String(x).padStart(2, "0");
+  const y = n.getUTCFullYear(), mo = n.getUTCMonth() + 1, dd = n.getUTCDate(), hh = n.getUTCHours(), mi = n.getUTCMinutes();
+  return `${y}-${z(mo)}-${z(dd)}T${z(hh)}:${z(mi)}:00${berlinVersatz(y, mo, dd, hh, mi)}`;
 }
 
 import { waehlen, wahlFinden, wahlOptionenLesen, wocheLesen, wocheSetzen } from "./_hauswahl.mjs";
@@ -388,22 +430,64 @@ export const zurDurchfuehrung = (page, o) => naviZu(page, o, "KOMMUNIKATION", "D
 //  différemment. On lit les QUANTIÈMES rendus par les en-têtes de colonnes
 //  (`.wm-dh .wm-n`, App.jsx l.3582) : des chiffres, dans toutes les langues.
 // ------------------------------------------------------------
+//
+//  AUDIT DU 08.10.2026 (lot 2). DEUX LECTURES MORTES DEPUIS LES CLAUSES 374
+//  ET 459. ① La grille n'est plus faite de sept colonnes `.wm-col` : elle est
+//  faite de LIGNES (une par Baustelle, `.wm-linie`), et les sept en-têtes de
+//  jour vivent dans `.wm-kopfzeile > .wm-dh[data-tag]` (App.jsx, Wochen-
+//  boardGrid). `tage` rendait donc une liste vide, et aucune semaine ne
+//  « passait ». ② Le sélecteur de semaine est une JosanWahl (WeekPicker,
+//  `aria-label="Woche wählen"`) : `.wp select` n'existe plus, ses options ne
+//  vivent dans le DOM que feuille ouverte. `wochen` est donc lu à la demande
+//  (`wochenOptionen`), plus à chaque relevé.
 export const wochenKopf = (page) => page.evaluate(() => {
+  const t = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
   const kopf = document.querySelector(".wm .wm-head");
-  const cols = [...document.querySelectorAll(".wm .wm-grid > .wm-col")];
+  let koepfe = [...document.querySelectorAll(".wm .wm-kopfzeile .wm-dh")];
+  if (!koepfe.length) koepfe = [...document.querySelectorAll(".wm .wm-grid > .wm-col")];
+  const nativ = document.querySelector(".wp select");
+  const wahl = document.querySelector(".wp .jw-knopf");
   return {
     da: !!kopf,
-    kw: kopf ? ((kopf.querySelector(".wm-kw") || {}).innerText || "").replace(/\s+/g, " ").trim() : "",
-    spanne: kopf ? ((kopf.querySelector(".wm-range") || {}).innerText || "").replace(/\s+/g, " ").trim() : "",
-    tage: cols.map((c) => Number(((c.querySelector(".wm-n") || {}).innerText || "").trim())),
-    // CLAUSE 459 : les semaines ne se lisent plus ici — la feuille d'une
-    // JosanWahl n'existe pas feuille fermee. `wochenKopf` ne rend donc que ce
-    // que la PAGE montre ; les semaines sont jointes par `wochenKopfVoll`.
-    wochen: null,
-    gewaehlt: null,
+    kw: kopf ? t(kopf.querySelector(".wm-kw")) : "",
+    spanne: kopf ? t(kopf.querySelector(".wm-range")) : "",
+    tage: koepfe.map((c) => Number(t(c.querySelector(".wm-n")))),
+    wochen: nativ ? [...nativ.options].map((op) => t(op)) : [],
+    gewaehlt: nativ ? nativ.selectedIndex : null,
+    gewaehltText: nativ ? t(nativ.selectedOptions[0]) : (wahl ? t(wahl.querySelector(".jw-wert")) : ""),
+    wahlArt: nativ ? "select" : (wahl ? "josanwahl" : null),
     leer: /Noch keine Woche/i.test(document.body.innerText || ""),
   };
 });
+
+/** Ferme la feuille d'une JosanWahl si elle est restée ouverte : la touche
+ *  Échap ne l'atteint pas quand le focus n'est pas sur elle, un second clic
+ *  sur son bouton la referme (`basculer`). */
+export const wahlZu = (page, sel) => page.evaluate((s) => {
+  const k = document.querySelector(s);
+  if (k && k.getAttribute("aria-expanded") === "true") k.click();
+  return true;
+}, sel);
+
+/** Les semaines offertes par le sélecteur (texte de chaque ligne). */
+export async function wochenOptionen(page) {
+  const kopf = await wochenKopf(page);
+  if (kopf.wahlArt === "select") return kopf.wochen;
+  if (kopf.wahlArt !== "josanwahl") return [];
+  const opts = await wahlOptionen(page, ".wp .jw-knopf");
+  await wahlZu(page, ".wp .jw-knopf");
+  return (opts || []).map((x) => x.text);
+}
+
+/** Le numéro ISO de la semaine d'un lundi « 2026-11-23 », sur deux chiffres. */
+function kwVon(montag) {
+  const d = alsDatum(montag);
+  if (!d) return "";
+  const t = new Date(Date.UTC(d.getFullYear(), d.getMonth(), d.getDate()));
+  t.setUTCDate(t.getUTCDate() + 4 - (t.getUTCDay() || 7));
+  const j1 = new Date(Date.UTC(t.getUTCFullYear(), 0, 1));
+  return String(Math.ceil(((t - j1) / 86400000 + 1) / 7)).padStart(2, "0");
+}
 
 /** Amène le plan sur la semaine du jour `tag`. Crée la semaine si elle
  *  n'existe pas encore (`.addweek`, ou l'écran vide « Woche anlegen »). */
@@ -425,19 +509,24 @@ export async function wocheSichern(page, o, tag) {
   if (passt(kopf)) return { ok: true, wie: "déjà affichée", kopf };
 
   // 1) La semaine existe-t-elle dans le sélecteur ? On l'essaie option par
-  //    option et on VÉRIFIE sur les quantièmes — un label ne prouve rien.
-  const anzahl = (kopf.wochen || []).length;
-  for (let i = 0; i < anzahl; i++) {
-    if (i === kopf.gewaehlt) continue;
-    // CLAUSE 459 — le selecteur de semaine est une JosanWahl : on pose le
-    // RANG, qui est ici le MEME nombre que l'ancienne valeur (`value={i}`,
-    // App.jsx l.3341). Un `feldSetzen` avec `String(i)` chercherait ce chiffre
-    // dans les LIBELLES et attraperait « KW 43 » en croyant poser l'index 3.
-    const ok = await wocheSetzen(page, i);
-    if (!ok.ok) break;
+  //    option et on VÉRIFIE sur les quantièmes — un label ne prouve rien. Les
+  //    lignes qui portent le numéro de la semaine et le jour du lundi
+  //    (« KW 48 · 23.11-29.11.26 ») passent d'abord : c'est l'ordre, pas le
+  //    verdict, que le libellé décide.
+  const wochen = await wochenOptionen(page);
+  const kw = kwVon(montag);
+  const lundi = montag ? `${montag.slice(8, 10)}.${montag.slice(5, 7)}` : "";
+  const reihe = wochen.map((text, i) => ({ text, i }))
+    .sort((a, b) => Number(!(a.text.includes(kw) && a.text.includes(lundi))) - Number(!(b.text.includes(kw) && b.text.includes(lundi))));
+  for (const { text, i } of reihe) {
+    if (kopf.wahlArt === "select" ? i === kopf.gewaehlt : text === kopf.gewaehltText) continue;
+    let ok = false;
+    if (kopf.wahlArt === "select") ok = (await feldSetzen(page, ".wp select", String(i))) === true;
+    else ok = !!((await wahlSetzen(page, ".wp .jw-knopf", i)) || {}).ok;
+    if (!ok) { await wahlZu(page, ".wp .jw-knopf"); break; }
     await o.attendre(1200);
-    kopf = await wochenKopfVoll(page);
-    if (passt(kopf)) return { ok: true, wie: `sélecteur, option ${i}`, kopf };
+    kopf = await wochenKopf(page);
+    if (passt(kopf)) return { ok: true, wie: `sélecteur, option ${i} (${text})`, kopf };
   }
 
   // 2) Elle n'existe pas : on la crée. Le champ est un input[type=date],
@@ -459,49 +548,112 @@ export async function wocheSichern(page, o, tag) {
 }
 
 // ------------------------------------------------------------
-//  CE QUE LA MOSAÏQUE REND, POUR UN JOUR. Rien n'est déduit : le titre,
+//  CE QUE LA GRILLE REND, POUR UN JOUR. Rien n'est déduit : le titre,
 //  l'heure, le client, l'A-Nr et l'équipe se lisent chacun dans son propre
-//  élément (App.jsx l.3588-3606).
+//  élément.
+//
+//  AUDIT DU 08.10.2026 (lot 2). LA GRILLE EST FAITE DE LIGNES DEPUIS LA
+//  CLAUSE 374 (App.jsx, WochenboardGrid, `karteVon`). Une ligne `.wm-linie`
+//  par Baustelle, son nom dans le bandeau (`.wm-zl-name`), et sept cases
+//  `.wm-fach[data-tag=d]` dont chaque `.wm-zelle` porte au plus UNE carte
+//  `.wm-card` (une par Kasten de la ligne, Früh, Spät, Nacht). La carte ne
+//  porte plus le nom du chantier : il se lit sur la ligne. L'heure est
+//  `.wm-zeit` (« ohne Uhrzeit » quand elle manque), l'équipe `.wm-crow`
+//  (`em.wm-fn` la fonction abrégée, son `title` la fonction entière, `b` le
+//  nom, classe `offen` quand la case est vide), le client et l'A-Nr ne se
+//  répètent sur la carte que s'ils diffèrent de la ligne. La case porte
+//  l'identité du Kasten dans son `id` : `wp-k-<bi>-<d>` (smart/beifahrerPlan
+//  .js#kastenAnker). L'ancienne lecture, `.wm-grid > .wm-col`, rendait une
+//  colonne absente sur chaque jour. Le texte se lit par `textContent` : la
+//  densité « Übersicht » cache l'équipe, et `innerText` d'un élément caché
+//  ne dit rien de sûr.
+//
+//  La forme rendue ne change pas : { spalten, kopf, karten: [{ i, titel,
+//  zustand, uhrzeit, kunde, anr, team: [{ nm, fn }] }] }, plus `bi`.
 // ------------------------------------------------------------
 export const kartenLesen = (page, d) => page.evaluate((d) => {
-  const t = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
-  const cols = [...document.querySelectorAll(".wm .wm-grid > .wm-col")];
-  const col = cols[d];
-  if (!col) return { spalten: cols.length, fehlt: true, karten: [] };
+  const t = (e) => (e ? (e.textContent || "").replace(/\s+/g, " ").trim() : "");
+  const koepfe = [...document.querySelectorAll(".wm .wm-kopfzeile .wm-dh")];
+  const kopf = document.querySelector(`.wm .wm-kopfzeile .wm-dh[data-tag="${d}"]`) || koepfe[d] || null;
+  if (!kopf) return { spalten: koepfe.length, fehlt: true, karten: [] };
+  const out = [];
+  for (const L of document.querySelectorAll(".wm .wm-linie:not(.wm-linie-neu)")) {
+    const fach = L.querySelector(`.wm-woche > .wm-fach[data-tag="${d}"]`);
+    if (!fach) continue;
+    for (const zelle of fach.querySelectorAll(".wm-zelle")) {
+      const c = zelle.querySelector(".wm-card");
+      if (c) out.push({ L, zelle, c });
+    }
+  }
+  const ohneName = (s) => (/^\(.*\)$/.test(s) ? "" : s);
   return {
-    spalten: cols.length,
-    kopf: t(col.querySelector(".wm-dh")),
-    karten: [...col.querySelectorAll(".wm-card")].map((c, i) => ({
-      i,
-      titel: t(c.querySelector(".wm-name")),
-      zustand: t(c.querySelector(".wm-state")),
-      uhrzeit: t(c.querySelector(".wm-meta b")),
-      kunde: t(c.querySelector(".wm-kunde")),
-      anr: t(c.querySelector(".wm-anr")),
-      team: [...c.querySelectorAll(".wm-crow")].map((r) => ({
-        nm: t(r.querySelector(".wm-ci b")), fn: t(r.querySelector(".wm-ci em")),
-      })),
-    })),
+    spalten: koepfe.length,
+    kopf: t(kopf),
+    karten: out.map(({ L, zelle, c }, i) => {
+      const m = /^wp-k-(\d+)-(\d+)$/.exec(zelle.id || "");
+      const zeit = t(c.querySelector(".wm-zeit"));
+      const zust = c.querySelector(".wm-state");
+      const meta = t(c.querySelector(".wm-meta")) || t(L.querySelector(".wm-zl-meta"));
+      const teile = meta ? meta.split(" · ") : [];
+      const letzte = teile.length > 1 ? teile[teile.length - 1] : "";
+      const istAnr = /\d{4,}/.test(letzte);
+      return {
+        i,
+        bi: m ? Number(m[1]) : null,
+        titel: ohneName(t(L.querySelector(".wm-zl-name"))),
+        zustand: zust ? (zust.getAttribute("title") || zust.getAttribute("aria-label") || "") : "",
+        uhrzeit: /\d{1,2}[:.]\d{2}/.test(zeit) ? zeit : "",
+        kunde: istAnr ? teile.slice(0, -1).join(" · ") : meta,
+        anr: istAnr ? letzte : "",
+        meta,
+        team: [...c.querySelectorAll(".wm-crow")].map((r) => ({
+          nm: r.classList.contains("offen") ? "" : t(r.querySelector("b")),
+          fn: (r.querySelector("em.wm-fn") && r.querySelector("em.wm-fn").getAttribute("title")) || t(r.querySelector("em.wm-fn")),
+        })),
+      };
+    }),
   };
 }, d);
 
-/** Ouvre le Kasten de la carte d'index `i` dans la colonne `d` (clic sur le
- *  NOM, jamais sur le « × » de suppression — App.jsx l.3595). */
+/** Ouvre le Kasten de la carte d'index `i` dans la colonne `d`. La carte
+ *  entière est le bouton (`role="button"`, `onClick` → `onOpen(bi,d)`) ; on
+ *  clique la CARTE, jamais ses petits boutons « ⧉ » et « × » qui vivent
+ *  dedans. Le Kasten s'ouvre alors sur CE jour seul (« Nur dieser Tag »). */
 export const karteOeffnen = (page, d, i) => page.evaluate(({ d, i }) => {
-  const col = [...document.querySelectorAll(".wm .wm-grid > .wm-col")][d];
-  const c = col ? [...col.querySelectorAll(".wm-card")][i] : null;
+  const out = [];
+  for (const L of document.querySelectorAll(".wm .wm-linie:not(.wm-linie-neu)")) {
+    const fach = L.querySelector(`.wm-woche > .wm-fach[data-tag="${d}"]`);
+    if (!fach) continue;
+    for (const zelle of fach.querySelectorAll(".wm-zelle")) {
+      const c = zelle.querySelector(".wm-card");
+      if (c) out.push(c);
+    }
+  }
+  const c = out[i];
   if (!c) return false;
-  const ziel = c.querySelector(".wm-name") || c.querySelector(".wm-meta") || c;
-  ziel.scrollIntoView({ block: "center", behavior: "instant" });
-  ziel.click();
+  c.scrollIntoView({ block: "center", behavior: "instant" });
+  c.click();
   return true;
 }, { d, i });
 
-/** Crée un Kasten sur le jour `d` : la tuile « ＋ Baustelle » de la colonne,
- *  ou son bouton « + Schicht » quand la colonne porte déjà trois cartes. */
+/** Crée un Kasten sur le jour `d` : la tuile « ＋ Baustelle » de la ligne
+ *  « Neue Baustelle » (la dernière de la grille, `.wm-linie-neu`), case du
+ *  jour. L'ancienne grille en colonnes portait aussi un « + Schicht »
+ *  (`.wm-add`) : il n'existe plus. */
 export const kastenAnlegen = (page, d) => page.evaluate((d) => {
+  const neu = document.querySelector(".wm .wm-linie-neu");
+  if (neu) {
+    const zelle = [...neu.querySelectorAll(".wm-woche > .wm-zelle")][d];
+    const b = zelle ? zelle.querySelector("button.wm-slot") : null;
+    if (!b || b.disabled || !b.getClientRects().length) {
+      return { ok: false, grund: "la tuile « ＋ Baustelle » du jour est absente ou désactivée (droit d'écriture du plan ?)" };
+    }
+    b.scrollIntoView({ block: "center", behavior: "instant" });
+    b.click();
+    return { ok: true, wie: "tuile ＋ Baustelle (ligne Neue Baustelle)" };
+  }
   const col = [...document.querySelectorAll(".wm .wm-grid > .wm-col")][d];
-  if (!col) return { ok: false, grund: "colonne du jour absente" };
+  if (!col) return { ok: false, grund: "ni ligne « Neue Baustelle » ni colonne du jour (un filtre est-il posé ?)" };
   const slot = [...col.querySelectorAll("button.wm-slot")].find((b) => !b.disabled && b.getClientRects().length > 0);
   const add = [...col.querySelectorAll("button.wm-add")].find((b) => !b.disabled && b.getClientRects().length > 0);
   const b = slot || add;
@@ -525,17 +677,27 @@ export const kastenAnlegen = (page, d) => page.evaluate((d) => {
 //  dans le même ordre, par une CLASSE (`on`) : rien à traduire, rien à
 //  deviner. On compte donc les puces allumées avant le jour cherché.
 // ------------------------------------------------------------
+//
+//  AUDIT DU 08.10.2026 (lot 2). « NUR DIESER TAG ». Depuis la clause 404,
+//  un clic sur une CARTE ouvre le Kasten sur ce seul jour (`openKasten(bi,d)`
+//  pose `kastenTag`) : une seule section `.k2-day` est rendue, et le bandeau
+//  `.k2-nurtag` le dit. Compter les puces allumées donnait alors l'index n
+//  d'une section qui n'existe pas dès que le jour n'était pas le premier du
+//  Kasten. Dans ce mode, la section unique EST celle du jour de la carte.
 export const tagAbschnitt = (page, d) => page.evaluate((d) => {
   const w = document.querySelector("#k2-detail");
   if (!w) return { ok: false, grund: "aucun Kasten ouvert (#k2-detail absent)" };
   const chips = [...w.querySelectorAll(".k2-days .daychip")];
   if (chips.length !== 7) return { ok: false, grund: `le Kasten rend ${chips.length} puce(s) de jour au lieu de sept` };
   if (!chips[d].classList.contains("on")) return { ok: false, grund: "le jour du geste n'est pas allumé dans ce Kasten" };
+  const tageAn = chips.map((c, i) => (c.classList.contains("on") ? i : -1)).filter((x) => x >= 0);
+  const abschnitte = [...w.querySelectorAll(".k2-day")];
+  const nurTag = !!w.querySelector(".k2-nurtag");
+  if (nurTag && abschnitte.length === 1) return { ok: true, index: 0, abschnitte: 1, tageAn, nurTag: true };
   let n = 0;
   for (let i = 0; i < d; i++) if (chips[i].classList.contains("on")) n++;
-  const abschnitte = [...w.querySelectorAll(".k2-day")];
   if (!abschnitte[n]) return { ok: false, grund: `le Kasten rend ${abschnitte.length} section(s) de jour, pas ${n + 1}` };
-  return { ok: true, index: n, abschnitte: abschnitte.length, tageAn: chips.map((c, i) => (c.classList.contains("on") ? i : -1)).filter((x) => x >= 0) };
+  return { ok: true, index: n, abschnitte: abschnitte.length, tageAn, nurTag };
 }, d);
 
 /** Ce que le Kasten OUVERT rend. `abschnitt` est l'index de la section de jour
@@ -564,6 +726,27 @@ export const kastenLesen = (page, abschnitt = null) => page.evaluate((abschnitt)
   const kunde = w.querySelector('input[data-anker="k2-kunde-feld"]')
     || [...w.querySelectorAll("input.k2-in")].find((e) => e.getAttribute("list") === "k2-kunden");
   const anr = [...w.querySelectorAll("input.k2-in.s")].filter((e) => !e.closest(".k2-rech"))[0];
+  // AUDIT DU 08.10.2026 (lot 2) : le statut du jour est une JosanWahl depuis
+  // la clause 459 (`<JosanWahl className="k2-in st-sel">`, dans `.k2-foot`).
+  // `select.k2-in.st-sel` n'existe plus : la lecture rendait `null` et la
+  // recette de la Schicht ne posait jamais « Erfolgreich ». La valeur se lit
+  // dans le bouton (`.jw-wert`) ; l'option vide « Status » entre deux traits
+  // (classe `jw-leer`, ou le texte encadré de deux tirets cadratins) vaut vide.
+  const status = (() => {
+    const nativ = w.querySelector("select.k2-in.st-sel");
+    if (nativ) return nativ.value;
+    const jw = w.querySelector(".jw.k2-in.st-sel");
+    if (!jw) return null;
+    const wert = jw.querySelector(".jw-wert");
+    if (!wert || wert.classList.contains("jw-leer")) return "";
+    const txt = (wert.textContent || "").replace(/\s+/g, " ").trim();
+    const strich = String.fromCharCode(0x2014);
+    return txt.startsWith(strich) && txt.endsWith(strich) ? "" : txt;
+  })();
+  // Les deux cellules de nom se visent par leur ANCRE (NamensWahl, W3/W5) ;
+  // l'ordre des `input.k2-in.cell` reste le repli.
+  const nameIn = (tr, anker, idx) => tr.querySelector(`input[data-anker="${anker}"]`)
+    || [...tr.querySelectorAll("input.k2-in.cell")][idx] || null;
   return {
     offen: true,
     id: k.id || "",
@@ -572,20 +755,72 @@ export const kastenLesen = (page, abschnitt = null) => page.evaluate((abschnitt)
     uhrzeit: v("input.k2-in.t"),
     kunde: kunde ? kunde.value : null,
     anr: anr ? anr.value : null,
-    status: v("select.k2-in.st-sel"),
+    status,
     tageAn,
     zeilen: [...w.querySelectorAll("table.k2-team:not(.k2-mat) tbody tr")].map((tr) => {
       const sel = tr.querySelector("select.k2-in.cell");
-      const inp = [...tr.querySelectorAll("input.k2-in.cell")];
+      const gm = nameIn(tr, "k2-gemeldet-feld", 0);
+      const ab = nameIn(tr, "k2-abgerechnet-feld", 1);
+      const refus = tr.querySelector('[data-anker="k2-gemeldet-refus"], [data-anker="k2-abgerechnet-refus"]');
       return {
         funktion: sel ? sel.value : "",
-        gemeldet: inp[0] ? inp[0].value : "",
-        abgerechnet: inp[1] ? inp[1].value : "",
+        gemeldet: gm ? gm.value : "",
+        abgerechnet: ab ? ab.value : "",
+        refus: refus ? t(refus) : "",
         marken: [...tr.querySelectorAll(".wchip")].map((c) => t(c)).slice(0, 6),
       };
     }),
   };
 }, abschnitt);
+
+/** La boîte de confirmation de la maison (`frage()`, components/Bestaetigen
+ *  .jsx), validée. AUDIT DU 08.10.2026 (lot 2) : les suppressions du plan
+ *  (« Diese Zeile wirklich löschen? », « Baustelle wirklich vollständig
+ *  löschen? ») demandent de TAPER un mot (`wort`, « LÖSCHEN ») avant que
+ *  `btn-prim` ne s'ouvre. Un simple clic sur le bouton tombait sur un bouton
+ *  `disabled` et le Kasten d'essai restait au plan. Le mot se lit dans la
+ *  boîte (`.frage-lbl b`, traduit) et se pose dans `input.frage-voll`, puis
+ *  on laisse React rendre le bouton avant de cliquer. Rend { da, ok, grund }. */
+export async function frageBestaetigen(page, { sekunden = 7 } = {}) {
+  const lage = await frageWortSetzen(page, { sekunden });
+  if (!lage.da) return { da: false, ok: false, grund: "aucune boîte de confirmation" };
+  await warten(400);
+  const klick = await page.evaluate(() => {
+    const b = document.querySelector(".modal-bg .frage-box .m-actions button.btn-prim");
+    if (!b) return { ok: false, grund: "bouton de validation absent" };
+    if (b.disabled) return { ok: false, grund: `bouton de validation fermé (${b.getAttribute("title") || "motif non dit"})` };
+    b.click();
+    return { ok: true };
+  });
+  return { da: true, ...lage, ...klick };
+}
+
+/** La moitié de `frageBestaetigen` qui ne clique pas : attend la boîte et y
+ *  tape le mot demandé, s'il y en a un. Pour les recettes qui valident
+ *  ensuite par `bestaetigenBoite` (_vt2609-antraege-gemeinsam.mjs). Rend
+ *  { da, wort, titel }. */
+export async function frageWortSetzen(page, { sekunden = 7 } = {}) {
+  const fin = Date.now() + sekunden * 1000;
+  let lage = null;
+  for (;;) {
+    lage = await page.evaluate(() => {
+      const box = document.querySelector(".modal-bg .frage-box");
+      if (!box) return { da: false };
+      const wortEl = [...box.querySelectorAll(".frage-lbl b")].pop();
+      const wort = wortEl ? (wortEl.textContent || "").trim() : "";
+      const feld = wort ? [...box.querySelectorAll("input.frage-voll")].find((i) => (i.getAttribute("placeholder") || "") === wort) : null;
+      if (feld && feld.value !== wort) {
+        feld.focus();
+        Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(feld, wort);
+        feld.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+      return { da: true, wort, titel: ((box.querySelector(".modal-h") || {}).textContent || "").replace(/\s+/g, " ").trim().slice(0, 120) };
+    });
+    if (lage.da || Date.now() > fin) break;
+    await warten(400);
+  }
+  return lage;
+}
 
 /** Referme le détail du Kasten (« ✕ Zuklappen », App.jsx l.5630). */
 export const kastenSchliessen = (page) => klickSelektor(page, "#k2-detail button.k2-close");

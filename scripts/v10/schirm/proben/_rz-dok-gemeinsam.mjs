@@ -93,6 +93,15 @@
 //     central à la main (noms + méthode), pour ne jamais rendre « archive
 //     illisible » là où la maison, elle, a su écrire.
 //
+//  ⑤ AUDIT DU 08.10.2026 (lot 2), relu dans DokumentationBereich.jsx : le
+//     relevé ② date du 11.09. Depuis, les trois listes sont des JosanWahl
+//     (clause 459, plus aucun `<select>`), la ligne « Erfasster Zeitraum …
+//     Datei … » vit dans `.dok-meta`, la règle de l'Einsatzleitung dans
+//     `.dok-hinweis`, l'écran a gagné un Fokus, la Woche et trois cases
+//     (Vorgangsprotokoll, Belege, Bilder), et les pastilles du journal ne
+//     paraissent que case « Vorgangsprotokoll » cochée. `schirmLesen`,
+//     `selectSetzen` et `protokollSetzen` suivent cet écran.
+//
 //  CE QUE CE JEU DE RECETTES ÉCRIT DANS LE MONDE — la liste complète, tenue à
 //  jour, parce qu'une recette qui écrit sans le dire est un défaut de plus.
 //   · rz-dok-lohn-senden : l'envoi d'une documentation (une cloche chez la
@@ -121,11 +130,11 @@ import { fileURLToPath } from "node:url";
 import { warten, norm, klick, klickGeduldig, wartenAufText, schreibungenAbwarten,
   DATENSATZ, NAME } from "./_vt2609-kampagne.mjs";
 import { aufDerMaison, naviZu, evaluateGeduldig, groupes, eintraege } from "./_a9-navi.mjs";
-import { toastsHorchen, toastsHolen, klickSelektor, feldSetzen } from "./_rz-el-gemeinsam.mjs";
+import { toastsHorchen, toastsHolen, klickSelektor, feldSetzen, feldVerlassen, frageBestaetigen } from "./_rz-el-gemeinsam.mjs";
 
 export {
   warten, norm, klick, klickGeduldig, wartenAufText, schreibungenAbwarten,
-  toastsHorchen, toastsHolen, klickSelektor, feldSetzen,
+  toastsHorchen, toastsHolen, klickSelektor, feldSetzen, feldVerlassen, frageBestaetigen,
   aufDerMaison, naviZu, evaluateGeduldig, groupes, eintraege,
   DATENSATZ, NAME,
 };
@@ -363,50 +372,119 @@ async function sektionAbwarten(page, sekunden) {
 // ============================================================
 /** Tout ce que la section 📘 porte : titre, sous-titre, listes des trois
  *  sélecteurs, la ligne « Erfasster Zeitraum … Datei … », la règle de
- *  l'Einsatzleitung si elle est là, et les boutons avec leur état. */
-export const schirmLesen = (page) => page.evaluate(() => {
+ *  l'Einsatzleitung si elle est là, et les boutons avec leur état.
+ *
+ *  AUDIT DU 08.10.2026 (lot 2), relu dans DokumentationBereich.jsx :
+ *   ① LES TROIS LISTES NE SONT PLUS DES `<select>` (clause 459) : ce sont des
+ *     JosanWahl, `<div class="jw inp"><button class="jw-knopf">` dans leur
+ *     `label.lbl`. Leurs options n'existent dans le DOM que feuille ouverte
+ *     (`.jw-blatt .jw-zeile`, posée dans le corps du document). La lecture
+ *     était vide : « aucune Abteilung offerte », sur un écran qui en offrait.
+ *     `schirmLesen` ouvre donc chaque liste, lit ses lignes et la referme.
+ *     La valeur interne (`value`) d'une option JosanWahl n'est pas dans le
+ *     DOM : `value` vaut null, le texte fait foi (il est celui du JSX,
+ *     « {ikone} {label} »).
+ *   ② LA LIGNE « Erfasster Zeitraum … Datei … » vit dans `.dok-meta`, la
+ *     règle de l'Einsatzleitung dans `.dok-hinweis` : ni l'une ni l'autre
+ *     n'est un `.hint`. `hinweise` les lit toutes.
+ *   ③ Le bouton PDF peut dire « Mit Belegen herunterladen (ZIP) » quand la
+ *     case est cochée : il se vise par sa place dans `.dok-ausgabe`. */
+export async function schirmLesen(page) {
+  const basis = await page.evaluate(() => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const sek = [...document.querySelectorAll("section.sec")]
+      .find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "📘");
+    if (!sek) return null;
+    const labels = [...sek.querySelectorAll("label")].filter((l) => l.querySelector("select") || l.querySelector(".jw"));
+    const knoepfeAlle = [...sek.querySelectorAll(".jw-knopf")];
+    //  Par le LABEL d'abord ; à défaut (écran dans une autre langue), par la
+    //  place que le JSX leur donne : Abteilung puis Zeitraum dans `.dok-wahl`,
+    //  « Senden an » dans `.dok-ausgabe`.
+    const parLabel = (mot, ersatz) => labels.find((l) => n(l.textContent).toLowerCase().startsWith(String(mot).toLowerCase()))
+      || ersatz || null;
+    const wahlLabels = [...sek.querySelectorAll(".dok-wahl label")].filter((l) => l.querySelector("select") || l.querySelector(".jw"));
+    const ausgabeLabel = [...sek.querySelectorAll(".dok-ausgabe label")].find((l) => l.querySelector("select") || l.querySelector(".jw"));
+    const lesen = (l) => {
+      if (!l) return null;
+      const s = l.querySelector("select");
+      if (s) return { nativ: true, opts: [...s.options].map((o) => ({ value: o.value, text: n(o.text) })),
+        gewaehlt: n((s.selectedOptions[0] || {}).text), wert: s.value };
+      const w = l.querySelector(".jw .jw-wert");
+      return { nativ: false, opts: null, gewaehlt: w && !w.classList.contains("jw-leer") ? n(w.textContent) : "", wert: null,
+        knopf: knoepfeAlle.indexOf(l.querySelector(".jw-knopf")) };
+    };
+    const datum = sek.querySelector(".datum-feld input[type=date]") || sek.querySelector("input[type=date]");
+    const hinweise = [...sek.querySelectorAll(".hint, .dok-hinweis, .dok-meta > span")].map((h) => n(h.innerText));
+    const knopf = (txt) => {
+      const b = [...sek.querySelectorAll("button")].find((x) => n(x.innerText).includes(txt));
+      return b ? { text: n(b.innerText), aus: !!b.disabled } : null;
+    };
+    const pdfKnopf = sek.querySelector(".dok-ausgabe > button.btn-prim");
+    return {
+      titel: n((sek.querySelector(".sec-t") || {}).innerText),
+      untertitel: n((sek.querySelector(".sec-sub") || {}).innerText),
+      rollenChip: n((sek.querySelector(".sec-act .kf-chip") || {}).innerText),
+      wahlen: {
+        abteilung: lesen(parLabel("Abteilung", wahlLabels[0])),
+        zeitraum: lesen(parLabel("Zeitraum", wahlLabels[1])),
+        senden: lesen(parLabel("Senden an", ausgabeLabel)),
+      },
+      datumWert: datum ? datum.value : null,
+      hinweise,
+      dateiname: n((sek.querySelector(".dok-meta .fns") || sek.querySelector(".fns") || {}).innerText),
+      knoepfe: {
+        anzeigen: knopf("Inhalt"),
+        pdf: pdfKnopf && !/📨/.test(pdfKnopf.innerText) ? { text: n(pdfKnopf.innerText), aus: !!pdfKnopf.disabled } : knopf("PDF"),
+        senden: knopf("📨"),
+      },
+      volltext: n(sek.innerText).slice(0, 3000),
+    };
+  });
+  if (!basis) return null;
+  const optionen = async (wahl) => {
+    if (!wahl) return [];
+    if (wahl.nativ) return wahl.opts;
+    if (wahl.knopf == null || wahl.knopf < 0) return [];
+    return (await wahlLesen(page, wahl.knopf)).map((text) => ({ value: null, text }));
+  };
+  const { wahlen, ...rest } = basis;
+  return {
+    ...rest,
+    abteilungen: await optionen(wahlen.abteilung),
+    abteilungGewaehlt: wahlen.abteilung ? wahlen.abteilung.gewaehlt : null,
+    abteilungWert: wahlen.abteilung ? wahlen.abteilung.wert : null,
+    zeitraeume: await optionen(wahlen.zeitraum),
+    zeitraumGewaehlt: wahlen.zeitraum ? wahlen.zeitraum.gewaehlt : null,
+    empfaenger: await optionen(wahlen.senden),
+    empfaengerGewaehlt: wahlen.senden ? wahlen.senden.gewaehlt : null,
+  };
+}
+
+/** Le bouton de la JosanWahl n° `index` de la section 📘 (dans l'ordre du
+ *  DOM), ouvert ou refermé selon `auf`. */
+const wahlKnopf = (page, index, auf) => page.evaluate(({ index, auf }) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const sek = [...document.querySelectorAll("section.sec")]
     .find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "📘");
-  if (!sek) return null;
-  const selects = [...sek.querySelectorAll("select")];
-  const parLabel = (mot) => selects.find((s) => {
-    const l = s.closest("label");
-    return l && n(l.innerText).toLowerCase().startsWith(String(mot).toLowerCase());
-  }) || null;
-  const opts = (s) => (s ? [...s.options].map((o) => ({ value: o.value, text: n(o.text) })) : []);
-  //  Les trois `select` de la section, dans l'ordre du JSX : Abteilung,
-  //  Zeitraum, « Senden an ». On les vise par leur LABEL (`label.innerText`
-  //  porte le mot PUIS l'option choisie : « Senden an Geschäftsführung »),
-  //  et on ne retombe sur la position qu'à défaut.
-  const abteilung = parLabel("Abteilung") || selects[0] || null;
-  const zeitraum = parLabel("Zeitraum") || selects[1] || null;
-  const senden = parLabel("Senden an")
-    || (selects.length >= 3 && selects[selects.length - 1] !== abteilung ? selects[selects.length - 1] : null);
-  const datum = sek.querySelector(".datum-feld input[type=date]") || sek.querySelector("input[type=date]");
-  const hinweise = [...sek.querySelectorAll(".hint")].map((h) => n(h.innerText));
-  const knopf = (txt) => {
-    const b = [...sek.querySelectorAll("button")].find((x) => n(x.innerText).includes(txt));
-    return b ? { text: n(b.innerText), aus: !!b.disabled } : null;
-  };
-  return {
-    titel: n((sek.querySelector(".sec-t") || {}).innerText),
-    untertitel: n((sek.querySelector(".sec-sub") || {}).innerText),
-    rollenChip: n((sek.querySelector(".sec-act .kf-chip") || {}).innerText),
-    abteilungen: opts(abteilung),
-    abteilungGewaehlt: abteilung ? n((abteilung.selectedOptions[0] || {}).text) : null,
-    abteilungWert: abteilung ? abteilung.value : null,
-    zeitraeume: opts(zeitraum),
-    zeitraumGewaehlt: zeitraum ? n((zeitraum.selectedOptions[0] || {}).text) : null,
-    empfaenger: opts(senden),
-    empfaengerGewaehlt: senden ? n((senden.selectedOptions[0] || {}).text) : null,
-    datumWert: datum ? datum.value : null,
-    hinweise,
-    dateiname: n((sek.querySelector(".fns") || {}).innerText),
-    knoepfe: { anzeigen: knopf("Inhalt"), pdf: knopf("PDF"), senden: knopf("📨") },
-    volltext: n(sek.innerText).slice(0, 3000),
-  };
-});
+  const k = sek ? [...sek.querySelectorAll(".jw-knopf")][index] : null;
+  if (!k || k.disabled) return false;
+  const offen = k.getAttribute("aria-expanded") === "true";
+  if (offen !== auf) { k.scrollIntoView({ block: "center", behavior: "instant" }); k.click(); }
+  return true;
+}, { index, auf });
+
+/** Ouvre la JosanWahl n° `index` de la section 📘, lit le texte de ses
+ *  lignes, et la REFERME par un second clic sur son bouton (Échap n'atteint
+ *  pas la feuille quand le focus n'y est pas). Rend la liste des textes. */
+export async function wahlLesen(page, index) {
+  if (!(await wahlKnopf(page, index, true))) return [];
+  await warten(300);
+  const texte = await page.evaluate(() => [...document.querySelectorAll(".jw-blatt .jw-zeile")]
+    .map((z) => String((z.querySelector(".jw-zeile-t") || z).textContent || "").replace(/\s+/g, " ").trim()));
+  await wahlKnopf(page, index, false);
+  await warten(200);
+  return texte;
+}
 
 /** L'écran est-il celui d'un profil À QUI LA GF A RETIRÉ LE DROIT ? (le même
  *  écran, mais sans sélecteur et avec la phrase du refus — DokumentationBereich.jsx
@@ -416,30 +494,99 @@ export const keinRecht = (schirm) => !!schirm
   && (schirm.abteilungen || []).length === 0
   && enthaelt(schirm.volltext, WORTE.keinRecht);
 
-/** Pose la valeur d'un des `select` de la section, choisi par son label. */
+/** Pose la valeur d'une des listes de la section, choisie par son label.
+ *
+ *  AUDIT DU 08.10.2026 (lot 2) : les listes sont des JosanWahl (clause 459).
+ *  On ouvre la feuille, on choisit la ligne dont le texte est EXACTEMENT
+ *  celui demandé (puis, à défaut, celle qui le contient, comme avant), on la
+ *  clique, et on RELIT le bouton : le choix n'est vrai que s'il s'y lit. Le
+ *  `<select>` natif reste servi s'il revient. */
 export async function selectSetzen(page, labelAnfang, text) {
-  const ok = await page.evaluate(({ labelAnfang, text }) => {
+  const lage = await page.evaluate(({ labelAnfang, text }) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const sek = [...document.querySelectorAll("section.sec")]
+      .find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "📘");
+    if (!sek) return { ok: false };
+    const labels = [...sek.querySelectorAll("label")].filter((l) => l.querySelector("select") || l.querySelector(".jw"));
+    const ersatz = labelAnfang === "Abteilung" ? [...sek.querySelectorAll(".dok-wahl label")].filter((l) => l.querySelector("select") || l.querySelector(".jw"))[0]
+      : labelAnfang === "Zeitraum" ? [...sek.querySelectorAll(".dok-wahl label")].filter((l) => l.querySelector("select") || l.querySelector(".jw"))[1]
+        : labelAnfang === "Senden an" ? [...sek.querySelectorAll(".dok-ausgabe label")].find((l) => l.querySelector("select") || l.querySelector(".jw"))
+          : null;
+    const l = labels.find((x) => n(x.textContent).toLowerCase().startsWith(String(labelAnfang).toLowerCase())) || ersatz;
+    if (!l) return { ok: false };
+    const sel = l.querySelector("select");
+    const cible = n(text).toLowerCase();
+    if (sel) {
+      const opt = [...sel.options].find((o) => n(o.text).toLowerCase() === cible)
+        || [...sel.options].find((o) => n(o.text).toLowerCase().includes(cible))
+        || [...sel.options].find((o) => String(o.value).toLowerCase() === cible);
+      if (!opt) return { ok: false };
+      const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
+      setter.call(sel, opt.value);
+      sel.dispatchEvent(new Event("change", { bubbles: true }));
+      return { ok: true, nativ: true };
+    }
+    const k = l.querySelector(".jw-knopf");
+    if (!k || k.disabled) return { ok: false };
+    return { ok: true, nativ: false, index: [...sek.querySelectorAll(".jw-knopf")].indexOf(k) };
+  }, { labelAnfang, text });
+  if (!lage.ok) return false;
+  if (lage.nativ) { await warten(600); return true; }
+  if (!(await wahlKnopf(page, lage.index, true))) return false;
+  await warten(300);
+  const gewaehlt = await page.evaluate((text) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const cible = n(text).toLowerCase();
+    const zeilen = [...document.querySelectorAll(".jw-blatt .jw-zeile")];
+    const t = (z) => n((z.querySelector(".jw-zeile-t") || z).textContent).toLowerCase();
+    const z = zeilen.find((x) => t(x) === cible) || zeilen.find((x) => t(x).includes(cible));
+    if (!z || z.disabled) return null;
+    z.click();
+    return n((z.querySelector(".jw-zeile-t") || z).textContent);
+  }, text);
+  if (!gewaehlt) { await wahlKnopf(page, lage.index, false); return false; }
+  await warten(600);
+  return page.evaluate(({ index, gewaehlt }) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const sek = [...document.querySelectorAll("section.sec")]
+      .find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "📘");
+    const k = sek ? [...sek.querySelectorAll(".jw-knopf")][index] : null;
+    return !!k && n((k.querySelector(".jw-wert") || {}).textContent) === gewaehlt;
+  }, { index: lage.index, gewaehlt });
+}
+
+/** La case « mit Vorgangsprotokoll (Anhang) » (décision ⑨ du concept du
+ *  12.09 : décochée à l'ouverture). AUDIT DU 08.10.2026 (lot 2) : les
+ *  pastilles « N Vorgänge im Verlauf » et « N aus dem Archiv » de l'aperçu ne
+ *  naissent QUE case cochée (`{mitVerlauf && …}`, DokumentationBereich.jsx),
+ *  et l'annexe du journal n'entre dans la pièce qu'à la même condition. Une
+ *  recette qui mesure ces pastilles doit donc cocher la case, comme
+ *  l'homme qui veut les voir ; sinon elle mesure un écran qu'elle n'a pas
+ *  demandé. Rend true quand la case porte l'état voulu. */
+export async function protokollSetzen(page, an = true) {
+  const ok = await page.evaluate((an) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const sek = [...document.querySelectorAll("section.sec")]
       .find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "📘");
     if (!sek) return false;
-    const sel = [...sek.querySelectorAll("select")].find((s) => {
-      const l = s.closest("label");
-      return l && n(l.innerText).toLowerCase().startsWith(String(labelAnfang).toLowerCase());
-    });
-    if (!sel) return false;
-    const cible = n(text).toLowerCase();
-    const opt = [...sel.options].find((o) => n(o.text).toLowerCase() === cible)
-      || [...sel.options].find((o) => n(o.text).toLowerCase().includes(cible))
-      || [...sel.options].find((o) => String(o.value).toLowerCase() === cible);
-    if (!opt) return false;
-    const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-    setter.call(sel, opt.value);
-    sel.dispatchEvent(new Event("change", { bubbles: true }));
+    // La première case de `.dok-wahl` est celle du Vorgangsprotokoll (ordre
+    // du JSX : Vorgangsprotokoll, Belege, Bilder) ; le libellé la confirme.
+    const cases = [...sek.querySelectorAll(".dok-wahl label.dok-check input[type=checkbox]")];
+    const cb = cases.find((c) => /Vorgangsprotokoll/i.test(n((c.closest("label") || {}).textContent))) || cases[0];
+    if (!cb) return false;
+    if (!!cb.checked !== !!an) { cb.scrollIntoView({ block: "center", behavior: "instant" }); cb.click(); }
     return true;
-  }, { labelAnfang, text });
-  await warten(600);
-  return ok;
+  }, an);
+  await warten(500);
+  if (!ok) return false;
+  return page.evaluate((an) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const sek = [...document.querySelectorAll("section.sec")]
+      .find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "📘");
+    const cases = sek ? [...sek.querySelectorAll(".dok-wahl label.dok-check input[type=checkbox]")] : [];
+    const cb = cases.find((c) => /Vorgangsprotokoll/i.test(n((c.closest("label") || {}).textContent))) || cases[0];
+    return !!cb && !!cb.checked === !!an;
+  }, an);
 }
 
 export const abteilungWaehlen = (page, text) => selectSetzen(page, "Abteilung", text);

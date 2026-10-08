@@ -27,7 +27,7 @@
 // ============================================================
 import { gestenLesen, gesteErgebnis, maName, baustelleName, warten } from "./_vt2609-kampagne.mjs";
 import { naviZu } from "./_a9-navi.mjs";
-import { anfangEinsatzleitung } from "./_rz-el-gemeinsam.mjs";
+import { anfangEinsatzleitung, zumWochenplan, wocheSichern, montagVon } from "./_rz-el-gemeinsam.mjs";
 
 const marque = (g) => `[VT2609 ${g.id}]`;
 
@@ -67,18 +67,48 @@ async function attendreBulle(page, contient, { sekunden = 15 } = {}) {
  *  choix de carte ambigu. On préfère donc la carte qui porte AUSSI `heures`
  *  (§, chip ⏰) ; à défaut, on retombe sur la première par Baustelle seule
  *  (rétro-compatible avec un fil qui n'a encore qu'un seul jour). */
-async function fadenOuvrir(page, contient, heures = null) {
-  return page.evaluate(({ contient, heures }) => {
+//
+//  AUDIT DU 08.10.2026 (lot 2). Le titre de la carte est le nom ENTIER du
+//  chantier (`faden.baustelle`, « VT2609-B05 Darmstadt ») ; la recette lui
+//  passait la CLÉ du geste (« B05 ») et cherchait une sous-chaîne, ce qui
+//  attrape tout titre qui la contient. On compare désormais au nom d'affichage
+//  du monde, à l'égalité. Et l'heure cherchée est la plage « von-bis » de la
+//  ligne méta (`⏰ 06:00-18:00`, FadenMeta), pas le seul début : deux
+//  Kästen du même chantier commencent souvent à la même heure.
+async function fadenOuvrir(page, titel, heures = null, debut = null) {
+  return page.evaluate(({ titel, heures, debut }) => {
     const n = (s) => (s || "").replace(/\s+/g, " ").trim();
-    const cartes = [...document.querySelectorAll(".kf-item.klickbar")];
-    const correspond = (x) => { const t = x.querySelector(".kf-item-t"); return t && n(t.textContent).includes(contient); };
-    const tousLesTextes = cartes.map((x) => n(x.innerText).slice(0, 120));
+    const liste = document.querySelector(".dispo-chat .chat-schichtliste") || document;
+    const cartes = [...liste.querySelectorAll(".kf-item.klickbar")];
+    const correspond = (x) => { const t = x.querySelector(".kf-item-t"); return t && n(t.textContent) === n(titel); };
+    const tousLesTextes = cartes.map((x) => n(x.textContent).slice(0, 120));
     const candidats = cartes.filter(correspond);
-    const c = (heures && candidats.find((x) => n(x.innerText).includes(heures))) || candidats[0];
-    if (!c) return { ok: false, cartes: tousLesTextes };
+    const meta = (x) => n((x.querySelector(".kf-item-z") || {}).textContent);
+    const voll = heures ? candidats.find((x) => meta(x).includes(heures)) : null;
+    const halb = !voll && debut ? candidats.find((x) => meta(x).includes(debut)) : null;
+    const c = voll || halb || candidats[0];
+    if (!c) return { ok: false, cartes: tousLesTextes, candidats: 0 };
     c.scrollIntoView({ block: "center" }); c.click();
-    return { ok: true, cartes: tousLesTextes, candidats: candidats.length, choisie: n(c.innerText).slice(0, 120) };
-  }, { contient, heures });
+    return { ok: true, cartes: tousLesTextes, candidats: candidats.length,
+      wahl: voll ? "titre et plage" : halb ? "titre et début" : (candidats.length > 1 ? "titre seul, AMBIGU" : "titre seul"),
+      choisie: n(c.textContent).slice(0, 120) };
+  }, { titel, heures, debut });
+}
+
+/** Revient du fil ouvert à la liste des fils (« ‹ Zurück » de DispoFaden) :
+ *  sans ce retour, le geste suivant cherchait ses cartes sur l'écran d'un
+ *  fil, où il n'y en a aucune. */
+async function zurListe(page) {
+  const r = await page.evaluate(() => {
+    const n = (s) => (s || "").replace(/\s+/g, " ").trim();
+    if (document.querySelector(".dispo-chat .chat-schichtliste")) return "liste";
+    const b = [...document.querySelectorAll(".dispo-chat .sec-h button.btn-ghost.sm")].find((x) => n(x.textContent).startsWith("‹"));
+    if (!b) return "kein-zurueck";
+    b.click();
+    return "zurueck";
+  });
+  await warten(800);
+  return r;
 }
 
 async function capture(page, nom) {
@@ -99,18 +129,41 @@ export const probe = {
     o.ok(start.ok, `la session de la Disposition est vivante${start.ok ? "" : " — " + start.grund}`);
     if (!start.ok) { for (const g of gestes) gesteErgebnis(o, g, "BLOCKED", start, `session non atteinte : ${start.grund}`); return; }
 
-    const nav = await naviZu(page, o, "KOMMUNIKATION", "Mitteilungen");
+    // AUDIT DU 08.10.2026 (lot 2). La liste des fils est celle de la SEMAINE
+    // AFFICHÉE (`wochenFaeden(week)`, App.jsx : `<DispoChatFaeden week={week}>`)
+    // et la semaine se choisit au Wochenplan. Sans ce choix, la recette lisait
+    // les fils de la semaine que la session avait laissée, et un fil absent
+    // d'une autre semaine passait pour un fil absent tout court.
+    const zuDenFaeden = async (tag) => {
+      const plan = await zumWochenplan(page, o);
+      if (!plan.ok) return { ok: false, grund: `Wochenplan non atteint : ${plan.grund || plan.aktiv}` };
+      const w = await wocheSichern(page, o, tag);
+      if (!w.ok) return { ok: false, grund: `la semaine du ${tag} n'est pas affichée : ${w.wie}` };
+      const nav = await naviZu(page, o, "KOMMUNIKATION", "Mitteilungen");
+      if (!nav.ok) return { ok: false, grund: `écran Mitteilungen non atteint : ${nav.grund || nav.aktiv}`, nav };
+      await warten(1200);
+      return { ok: true, woche: w.wie, nav };
+    };
+    let tagAffiche = gestes[0].tag;
+    const nav = await zuDenFaeden(tagAffiche);
     o.mesure("chat_lesen_navi", nav);
-    o.ok(nav.ok, `l'écran « Mitteilungen » (BAUSTELLEN-CHAT) se rend${nav.ok ? "" : ` — ${nav.grund || "actif : " + nav.aktiv}`}`);
-    if (!nav.ok) { for (const g of gestes) gesteErgebnis(o, g, "BLOCKED", nav, `écran Mitteilungen non atteint : ${nav.grund || nav.aktiv}`); return; }
-    await warten(1200);
+    o.ok(nav.ok, `l'écran « Mitteilungen » (BAUSTELLEN-CHAT) se rend sur la semaine du ${tagAffiche}${nav.ok ? "" : ` : ${nav.grund}`}`);
+    if (!nav.ok) { for (const g of gestes) gesteErgebnis(o, g, "BLOCKED", nav, nav.grund); return; }
     await capture(page, "liste");
 
     for (const g of gestes) {
-      const { maId, baustelle, von, kollegeId } = g.params || {};
+      const { maId, baustelle, von, bis, kollegeId } = g.params || {};
       if (!maId || !baustelle || !kollegeId) { gesteErgebnis(o, g, "BLOCKED", g.params || null, "paramètres incomplets (maId/baustelle/kollegeId attendus)"); continue; }
       try {
-        const ouverture = await fadenOuvrir(page, baustelle, von);
+        if (montagVon(g.tag) !== montagVon(tagAffiche)) {
+          const wieder = await zuDenFaeden(g.tag);
+          o.mesure(`geste:${g.id}:semaine`, wieder);
+          if (!wieder.ok) { gesteErgebnis(o, g, "BLOCKED", wieder, wieder.grund); continue; }
+          tagAffiche = g.tag;
+        } else {
+          o.mesure(`geste:${g.id}:retour_liste`, await zurListe(page));
+        }
+        const ouverture = await fadenOuvrir(page, baustelleName(baustelle), von && bis ? `${von}-${bis}` : null, von || null);
         o.mesure(`geste:${g.id}:fils_vus`, ouverture);
         if (!ouverture.ok) { gesteErgebnis(o, g, "BLOCKED", ouverture, `aucun fil « BAUSTELLEN-CHAT » ne porte ${baustelleName(baustelle)} (fils vus : ${JSON.stringify(ouverture.cartes || [])})`); continue; }
         await warten(1200);

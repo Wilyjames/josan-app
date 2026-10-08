@@ -124,7 +124,10 @@ export const probe = {
 
     // ---------- la pièce elle-même ----------
     const ordner = ablage("rz-dok-bautagebuch");
-    const dl = await fangeDownload(page, o, { ordner, tun: () => klick(page, "📄", { tag: "button" }), mindestens: 1, sekunden: 180 });
+    // AUDIT DU 08.10.2026 (lot 2) : le bouton se vise par son libellé entier
+    // (WORTE.pdf), plus par le seul pictogramme « 📄 » que portent aussi les
+    // boutons « 📄 Öffnen » de l'archive des documentations.
+    const dl = await fangeDownload(page, o, { ordner, tun: () => klick(page, WORTE.pdf, { tag: "button" }), mindestens: 1, sekunden: 180 });
     o.mesure("download", { ok: dl.ok, dateien: dl.dateien, grund: dl.grund, dauer_s: dl.dauer_s });
     o.ok(dl.ok, `le PDF du livre se télécharge${dl.ok ? "" : " — " + dl.grund}`);
     if (!dl.ok) return;

@@ -32,9 +32,9 @@
 import { warten, schreibungenAbwarten } from "./_vt2609-kampagne.mjs";
 import {
   anfangEinsatzleitung, zumWochenplan, wocheSichern, tagIndex,
-  kastenAnlegen, kartenLesen, feldSetzen, klickSelektor, toastsHorchen, toastsHolen,
+  kastenAnlegen, kartenLesen, kastenLesen, feldSetzen, feldVerlassen, klickSelektor, toastsHorchen, toastsHolen,
+  frageBestaetigen,
 } from "./_rz-el-gemeinsam.mjs";
-import { bestaetigenBoite } from "./_vt2609-antraege-gemeinsam.mjs";
 
 const TAG = process.env.JOSAN_V10_CSS_TAG || "2026-10-12";
 const ARTIKEL = "CSS-Probe Artikel ohne Bestand";
@@ -152,12 +152,24 @@ export const probe = {
     }
 
     // ---------- 3. la pastille : un article qui n'est pas dans l'inventaire ----------
-    const plus = await klickSelektor(page, "#k2-detail button.btn-addp", { text: "Material" });
+    // AUDIT DU 08.10.2026 (lot 2). Le bouton se vise par son ancre
+    // (`wochenplan.material.hinzufuegen`). Le nom de l'article est une
+    // NamensWahl (`anker="k2-material"`, `freieEingabe`) : la frappe n'écrit
+    // RIEN, c'est la sortie du champ qui pose le nom (`onWahl` → `setMat`).
+    // Sans ce blur, `m.name` restait vide et la pastille, qui ne naît que
+    // d'un nom posé (`clean(m.name)&&!art`), ne pouvait pas paraître. Le blur
+    // part dans un second appel : dans le même, React n'a pas encore rendu le
+    // texte tapé et la sortie jugerait l'ancien.
+    const plus = await klickSelektor(page, '#k2-detail [data-anker="wochenplan.material.hinzufuegen"]');
     o.ok(plus, "bouton « + Material » cliqué dans le Kasten d'essai");
     if (!plus) return;
     await warten(700);
-    const gesetzt = await feldSetzen(page, "#k2-detail table.k2-mat tbody tr:last-child td:first-child input.k2-in", ARTIKEL);
-    o.ok(gesetzt, `nom d'article posé : « ${ARTIKEL} »`);
+    const feldSel = '#k2-detail table.k2-mat tbody tr:last-child input[data-anker="k2-material-feld"]';
+    const gesetzt = await feldSetzen(page, feldSel, ARTIKEL);
+    await warten(400);
+    const verlassen = await feldVerlassen(page, feldSel);
+    o.mesure("artikel_feld", { gesetzt, verlassen });
+    o.ok(gesetzt === true && verlassen, `nom d'article posé puis quitté : « ${ARTIKEL} »`);
     let pastille = null;
     for (let i = 0; i < 20 && !pastille; i++) { await warten(500); pastille = await pastilleLesen(page); }
     o.mesure("pastille", pastille);
@@ -183,24 +195,45 @@ export const probe = {
     await warten(800);
 
     // ---------- 5. nettoyage : la ligne, puis le Kasten d'essai ----------
+    // AUDIT DU 08.10.2026 (lot 2). ① La croix de la ligne se vise par son
+    // ancre (`wochenplan.material.loeschen`) dans la ligne qui porte NOTRE
+    // article. ② Le Kasten a deux boutons `.k2-mini.danger` depuis le
+    // Wortlaut 435 : « 🗑 Zeile » (cette semaine seule) puis « × » (la
+    // Baustelle dans toute l'application). On vise « Zeile » par son ancre
+    // (`kasten.zeile-loeschen`) : c'est le Kasten d'essai qu'on retire, rien
+    // d'autre. ③ Sa question demande de TAPER « LÖSCHEN » : `frageBestaetigen`
+    // le pose avant de valider. ④ Garde : on ne supprime que si le Kasten
+    // ouvert est bien celui de l'essai, sans nom, le jour de l'essai.
     await toastsHorchen(page);
-    const zeileWeg = await page.evaluate(() => {
+    const zeileWeg = await page.evaluate((artikel) => {
       const rows = [...document.querySelectorAll("#k2-detail table.k2-mat tbody tr")];
-      const tr = rows.find((r) => /nicht im bestand/i.test((r.querySelector("td.c .wchip.red") || {}).textContent || ""));
-      const b = tr && tr.querySelector("td.c button.edp-del");
+      const tr = rows.find((r) => {
+        const f = r.querySelector('input[data-anker="k2-material-feld"]');
+        return f && f.value === artikel;
+      });
+      const b = tr && tr.querySelector('[data-anker="wochenplan.material.loeschen"]');
       if (!b) return false;
       b.click(); return true;
-    });
+    }, ARTIKEL);
     await warten(600);
-    if (zeileWeg) await bestaetigenBoite(page);
+    const zeileFrage = zeileWeg ? await frageBestaetigen(page) : null;
     await warten(1200);
-    const geloescht = await klickSelektor(page, "#k2-detail button.k2-mini.danger");
-    await warten(600);
-    if (geloescht) await bestaetigenBoite(page);
+    const offen = await kastenLesen(page);
+    const istEssai = !!offen.offen && !String(offen.titel || "").trim();
+    o.mesure("kasten_vor_loeschen", { titel: offen.titel, tageAn: offen.tageAn, istEssai });
+    let geloescht = false;
+    let kastenFrage = null;
+    if (istEssai) {
+      geloescht = await klickSelektor(page, '#k2-detail [data-anker="kasten.zeile-loeschen"]');
+      await warten(600);
+      if (geloescht) kastenFrage = await frageBestaetigen(page);
+    }
+    o.mesure("loeschen_fragen", { zeileFrage, kastenFrage });
     await warten(1500);
     const ruhe = await schreibungenAbwarten(page, 120);
     const karten = await kartenLesen(page, d);
     o.mesure("aufraeumen", { zeileWeg, geloescht, ruhe, kartenDanach: Array.isArray(karten) ? karten.length : karten, toasts: await toastsHolen(page) });
-    o.ok(zeileWeg && geloescht, "la ligne d'essai et le Kasten d'essai sont retirés (rien ne reste hors de la fenêtre de la campagne)");
+    o.ok(zeileWeg && geloescht && !!(kastenFrage && kastenFrage.ok),
+      `la ligne d'essai et le Kasten d'essai sont retirés (rien ne reste hors de la fenêtre de la campagne)${istEssai ? "" : " : le Kasten ouvert n'était pas celui de l'essai, rien n'a été supprimé"}`);
   },
 };

@@ -76,7 +76,9 @@ const glockeLesen = (page) => page.evaluate(() => {
       titel: n((it.querySelector(".nc-t") || {}).innerText),
       zeit: n((it.querySelector(".nc-zeit") || {}).innerText),
       text: n((it.querySelector(".nc-x") || {}).innerText),
-      anhaenge: [...it.querySelectorAll("button.nc-akt")].map((b) => n(b.innerText)),
+      // AUDIT DU 08.10.2026 (lot 2) : `button.nc-akt` porte aussi les actions
+      // de la cloche ; seuls les boutons au trombone sont des pièces.
+      anhaenge: [...it.querySelectorAll("button.nc-akt")].map((b) => n(b.innerText)).filter((t) => t.startsWith("📎")),
       fehlend: [...it.querySelectorAll("span.nc-x")].map((s) => n(s.innerText)).filter((t) => t.startsWith("📎")),
     })),
   };
@@ -87,7 +89,7 @@ const anhangKlicken = (page, index) => page.evaluate((i) => {
   if (!panel) return false;
   const it = [...panel.querySelectorAll(".nc-item")][i];
   if (!it) return false;
-  const b = it.querySelector("button.nc-akt");
+  const b = [...it.querySelectorAll("button.nc-akt")].find((x) => String(x.textContent || "").trim().startsWith("📎"));
   if (!b || b.disabled) return false;
   b.scrollIntoView({ block: "center" });
   b.click();

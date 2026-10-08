@@ -133,14 +133,14 @@ import { fileURLToPath } from "node:url";
 
 import {
   WORTE, anfangRolle, zumDokumentation, schirmLesen,
-  abteilungWaehlen, zeitraumWaehlen, datumSetzen, inhaltAnzeigen,
+  abteilungWaehlen, zeitraumWaehlen, datumSetzen, inhaltAnzeigen, protokollSetzen,
   fangeDownload, ablage, pdfLesen, pdfItems, klick,
   KAMPAGNE_TAGE, MA_NAMEN, NAME, dateinameFuer, enthaelt, ohneAnfuehrung,
   warten, norm, schreibungenAbwarten, toastsHorchen, toastsHolen,
 } from "./_rz-dok-gemeinsam.mjs";
 import {
   zumWochenplan, wocheSichern, tagIndex, kartenLesen, karteOeffnen,
-  kastenAnlegen, kastenLesen, kastenSchliessen, tagAbschnitt, feldSetzen,
+  kastenAnlegen, kastenLesen, kastenSchliessen, tagAbschnitt, feldSetzen, frageWortSetzen,
 } from "./_rz-el-gemeinsam.mjs";
 import { bestaetigenBoite } from "./_vt2609-antraege-gemeinsam.mjs";
 
@@ -232,27 +232,48 @@ const namensFelderLesen = (page, abschnitt, zi) => page.evaluate(({ abschnitt, z
  *  abgerechnet) de la ligne `zi`. Depuis W3 les deux champs sont des
  *  `NamensWahl` : la frappe ne commet rien (clause 249), c'est la SORTIE du
  *  champ qui juge et qui écrit — d'où le blur, ici comme au doigt. */
-const namensFeldSetzen = (page, abschnitt, zi, spalte, wert) => page.evaluate(({ abschnitt, zi, spalte, wert }) => {
-  const tg = [...document.querySelectorAll("#k2-detail .k2-day")][abschnitt];
-  if (!tg) return { ok: false, grund: `la section du jour n° ${abschnitt} manque au Kasten` };
-  const tr = [...tg.querySelectorAll("table.k2-team:not(.k2-mat) tbody tr")][zi];
-  if (!tr) return { ok: false, grund: `la ligne n° ${zi} manque à la table d'équipe` };
-  const felder = [...tr.querySelectorAll("input.k2-in.cell")];
-  const el = felder[spalte];
-  if (!el) return { ok: false, grund: `la colonne de nom n° ${spalte} manque (lu : ${felder.length} champ(s))` };
-  const anker = el.getAttribute("data-anker") || "";
-  if (anker !== "k2-gemeldet-feld" && anker !== "k2-abgerechnet-feld") {
-    return { ok: false, grund: `le champ visé n'est pas une cellule de nom (data-anker = « ${anker} »)` };
-  }
-  el.scrollIntoView({ block: "center" });
-  el.focus();
-  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, String(wert));
-  el.dispatchEvent(new Event("input", { bubbles: true }));
-  el.dispatchEvent(new Event("change", { bubbles: true }));
-  if (el.blur) el.blur();
-  el.dispatchEvent(new FocusEvent("blur", { bubbles: false }));
-  return { ok: true, platzhalter: el.getAttribute("placeholder") || "" };
-}, { abschnitt, zi, spalte, wert });
+//
+//  AUDIT DU 08.10.2026 (lot 2) : la frappe et la sortie partaient dans le
+//  MÊME appel à la page. React (racine concurrente) rend la frappe dans une
+//  micro-tâche, APRÈS la fin de l'appel : le `onBlur` de la NamensWahl jugeait
+//  donc l'état d'AVANT la frappe (texte vide), et le nom n'était jamais posé,
+//  ou pire, une cellule pleine pouvait être vidée. Deux appels, une pause
+//  entre les deux, et la cellule visée par son ANCRE, jamais par son rang.
+const namensFeldSetzen = async (page, abschnitt, zi, spalte, wert) => {
+  const anker = spalte === 0 ? "k2-gemeldet-feld" : "k2-abgerechnet-feld";
+  const gesetzt = await page.evaluate(({ abschnitt, zi, spalte, wert, anker }) => {
+    const tg = [...document.querySelectorAll("#k2-detail .k2-day")][abschnitt];
+    if (!tg) return { ok: false, grund: `la section du jour n° ${abschnitt} manque au Kasten` };
+    const tr = [...tg.querySelectorAll("table.k2-team:not(.k2-mat) tbody tr")][zi];
+    if (!tr) return { ok: false, grund: `la ligne n° ${zi} manque à la table d'équipe` };
+    const felder = [...tr.querySelectorAll("input.k2-in.cell")];
+    const el = tr.querySelector(`input[data-anker="${anker}"]`) || felder[spalte];
+    if (!el) return { ok: false, grund: `la colonne de nom n° ${spalte} manque (lu : ${felder.length} champ(s))` };
+    const gelesen = el.getAttribute("data-anker") || "";
+    if (gelesen !== anker) {
+      return { ok: false, grund: `le champ visé n'est pas la cellule « ${anker} » (data-anker = « ${gelesen} »)` };
+    }
+    el.scrollIntoView({ block: "center" });
+    el.focus();
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, String(wert));
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+    return { ok: true, platzhalter: el.getAttribute("placeholder") || "" };
+  }, { abschnitt, zi, spalte, wert, anker });
+  if (!gesetzt.ok) return gesetzt;
+  await warten(400);
+  const raus = await page.evaluate(({ abschnitt, zi, anker }) => {
+    const tg = [...document.querySelectorAll("#k2-detail .k2-day")][abschnitt];
+    const tr = tg ? [...tg.querySelectorAll("table.k2-team:not(.k2-mat) tbody tr")][zi] : null;
+    const el = tr ? tr.querySelector(`input[data-anker="${anker}"]`) : null;
+    if (!el) return { ok: false, grund: "la cellule a disparu avant la sortie du champ" };
+    if (el.blur) el.blur();
+    el.dispatchEvent(new FocusEvent("blur", { bubbles: false }));
+    const refus = tr.querySelector(`[data-anker="${anker.replace(/-feld$/, "-refus")}"]`);
+    return { ok: true, refus: refus ? String(refus.textContent || "").replace(/\s+/g, " ").trim() : "" };
+  }, { abschnitt, zi, anker });
+  return { ...gesetzt, ...raus, ok: gesetzt.ok && raus.ok };
+};
 
 /** La fonction (le code) d'une ligne — `select.k2-in.cell`. */
 const funktionSetzen = (page, abschnitt, zi, wert) => page.evaluate(({ abschnitt, zi, wert }) => {
@@ -294,14 +315,24 @@ const zeileLoeschen = (page, abschnitt, zi) => page.evaluate(({ abschnitt, zi })
   return { ok: true };
 }, { abschnitt, zi });
 
-/** La croix du Kasten (`button.k2-mini.danger`) — `delB` passe par `frage()`. */
-const kastenLoeschen = (page) => page.evaluate(() => {
-  const b = document.querySelector("#k2-detail button.k2-mini.danger");
-  if (!b || b.disabled) return { ok: false, grund: "la croix du Kasten est absente ou déjà en travail" };
+/** Le retrait du Kasten d'essai. AUDIT DU 08.10.2026 (lot 2) : le Kasten
+ *  porte DEUX `button.k2-mini.danger` depuis le Wortlaut 435, « 🗑 Zeile »
+ *  (cette semaine seule, `delB(bi,{nurZeile:true})`) puis « × » (la Baustelle
+ *  dans toute l'application). On vise « Zeile » par son ancre
+ *  (`kasten.zeile-loeschen`), et seulement si le Kasten ouvert porte le titre
+ *  de l'essai : jamais un chantier du monde. */
+const kastenLoeschen = (page, titel) => page.evaluate((titel) => {
+  const name = document.querySelector("#k2-detail input.k2-name");
+  if (!name || String(name.value || "").trim() !== titel) {
+    return { ok: false, grund: `le Kasten ouvert n'est pas celui de l'essai (titre lu : « ${name ? name.value : "aucun"} ») : rien n'est supprimé` };
+  }
+  const b = [...document.querySelectorAll("#k2-detail button.k2-mini.danger")]
+    .find((x) => x.getAttribute("data-anker") === "kasten.zeile-loeschen");
+  if (!b || b.disabled) return { ok: false, grund: "le bouton « 🗑 Zeile » du Kasten est absent ou déjà en travail" };
   b.scrollIntoView({ block: "center" });
   b.click();
   return { ok: true };
-});
+}, titel);
 
 // ============================================================
 //  LIRE LA PIÈCE
@@ -405,6 +436,12 @@ export const probe = {
       await zeitraumWaehlen(page, "Tag");
       const gesetzt = await datumSetzen(page, tag);
       if (!gesetzt) return { ok: false, grund: `le champ « ${WORTE.datum} » n'a pas pris le ${tag}` };
+      // AUDIT DU 08.10.2026 (lot 2) : la pastille « N Vorgänge im Verlauf » et
+      // l'annexe du journal ne naissent que case « Vorgangsprotokoll » cochée
+      // (décision ⑨ du 12.09). La recette mesure le Verlauf de la pièce : elle
+      // coche la case, comme l'homme qui le demande.
+      const protokoll = await protokollSetzen(page, true);
+      o.mesure(`${marke}_vorgangsprotokoll`, protokoll);
       await warten(800);
 
       const vor = await inhaltAnzeigen(page, { sekunden: 120 });
@@ -652,7 +689,12 @@ export const probe = {
 
     if (!alt) {
       const name = await feldSetzen(page, "input.k2-name", PROBE_TITEL, { wurzel: "#k2-detail" });
-      const zeit = await page.evaluate(({ abschnitt, wert }) => {
+      await warten(600);
+      // AUDIT DU 08.10.2026 (lot 2) : l'heure est un GeduldigesFeld, qui
+      // n'écrit qu'à la sortie (`onCommit` au blur). Frappe et sortie dans le
+      // même appel : le blur jugeait l'état d'avant la frappe, et l'heure
+      // n'était jamais posée. Deux appels, une pause.
+      const zeitGesetzt = await page.evaluate(({ abschnitt, wert }) => {
         const tg = [...document.querySelectorAll("#k2-detail .k2-day")][abschnitt];
         const el = tg ? tg.querySelector("input.k2-in.t") : null;
         if (!el) return false;
@@ -660,10 +702,17 @@ export const probe = {
         Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, String(wert));
         el.dispatchEvent(new Event("input", { bubbles: true }));
         el.dispatchEvent(new Event("change", { bubbles: true }));
+        return true;
+      }, { abschnitt: ab.index, wert: PROBE_ZEIT });
+      await warten(400);
+      const zeit = zeitGesetzt && await page.evaluate(({ abschnitt }) => {
+        const tg = [...document.querySelectorAll("#k2-detail .k2-day")][abschnitt];
+        const el = tg ? tg.querySelector("input.k2-in.t") : null;
+        if (!el) return false;
         if (el.blur) el.blur();
         el.dispatchEvent(new FocusEvent("blur", { bubbles: false }));
         return true;
-      }, { abschnitt: ab.index, wert: PROBE_ZEIT });
+      }, { abschnitt: ab.index });
       o.mesure("essai_kopf", { name, zeit });
       o.ok(name === true && zeit === true, `le Kasten d'essai porte son nom « ${PROBE_TITEL} » et son heure ${PROBE_ZEIT}`);
       await o.attendre(SCHREIBEN_MS);
@@ -724,7 +773,9 @@ export const probe = {
         await o.attendre(SCHREIBEN_MS);
         const z = ((await kastenLesen(page, ab.index)).zeilen || [])[zi] || {};
         const toasts = await toastsHolen(page);
-        const refus = (toasts || []).some((t) => /⛔|kann nicht eingeplant|abgeschlossen/i.test(String(t.text || "")));
+        // Le refus se lit aussi SOUS le champ (`k2-abgerechnet-refus`, NamensWahl).
+        const refus = (toasts || []).some((t) => /⛔|kann nicht eingeplant|abgeschlossen/i.test(String(t.text || "")))
+          || !!(b && b.refus);
         versuche.push({ spalte: "abgerechnet", nom, gesetzt: b, gelesen: z.abgerechnet, refus,
           toasts: (toasts || []).map((t) => t.text) });
         if (!refus && norm(z.abgerechnet) === norm(nom)) { abgerechnetSoll = nom; break; }
@@ -844,9 +895,13 @@ export const probe = {
     } else {
       zeileWeg.push({ ok: false, grund: ab3.grund });
     }
-    const kastenWeg = await kastenLoeschen(page);
+    const kastenWeg = await kastenLoeschen(page, PROBE_TITEL);
     await warten(700);
-    const bestaetigt = kastenWeg.ok ? await bestaetigenBoite(page) : false;
+    // La question demande de TAPER « LÖSCHEN » : `frageWortSetzen` le pose,
+    // puis `bestaetigenBoite` valide (son bouton est fermé tant que le mot manque).
+    const wort = kastenWeg.ok ? await frageWortSetzen(page) : null;
+    await warten(400);
+    const bestaetigt = kastenWeg.ok && wort && wort.da ? await bestaetigenBoite(page) : false;
     await o.attendre(2500);
     const ruhe3 = await schreibungenAbwarten(page, 120);
     const lage4 = await kartenLesen(page, d);

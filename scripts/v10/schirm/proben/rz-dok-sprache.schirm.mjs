@@ -62,29 +62,77 @@ const ROLLE = process.env.JOSAN_V10_DOK_ROLLE || "Verwaltung";
  *  que le dictionnaire fr porte les trois entrées qui comptent. */
 const PROBE_SPRACHE = process.env.JOSAN_V10_DOK_SPRACHE || "fr";
 
-/** Le sélecteur de langue de la maison (pied du tiroir, ou barre du haut). */
-const spracheLesen = (page) => page.evaluate(() => {
-  const s = document.querySelector("select.lang-sel") || document.querySelector("select.mbt-lang");
-  if (!s) return null;
+//  AUDIT DU 08.10.2026 (lot 2), relu dans App.jsx. Depuis le 12.09 (ordre de
+//  Wilfrid) la langue ne se règle plus au pied du tiroir mais dans la barre
+//  du haut, et depuis la clause 459 ce sélecteur est une JosanWahl
+//  (`<JosanWahl className="mbt-lang">`, options LANGS de i18n.js :
+//  « Deutsch », « Français », …). `select.lang-sel` et `select.mbt-lang`
+//  n'existent plus : la recette ne trouvait aucun sélecteur. PIÈGE ÉVITÉ :
+//  la classe `lang-sel` est encore portée par le sélecteur de POLICE
+//  (`lang-sel schrift-sel`) ; viser `.lang-sel` aurait changé la police au
+//  lieu de la langue. On vise `.jw.mbt-lang`, et l'ancien `select.lang-sel`
+//  ne reste qu'en repli s'il revenait. La valeur interne d'une option
+//  JosanWahl n'est pas dans le DOM : le code de langue se déduit du libellé,
+//  par la table de la maison recopiée ici.
+const LANG_LABEL = { de: "Deutsch", fr: "Français", en: "English", tr: "Türkçe", pl: "Polski", ro: "Română" };
+const codeVon = (label) => Object.keys(LANG_LABEL).find((k) => LANG_LABEL[k] === String(label || "").trim()) || null;
+
+/** Le bouton de langue de la barre du haut, ouvert (`auf` vrai) ou refermé.
+ *  Rend le libellé affiché, ou null s'il manque. */
+const sprachKnopf = (page, auf) => page.evaluate((auf) => {
+  const k = document.querySelector(".jw.mbt-lang .jw-knopf");
+  if (!k) return null;
+  if ((k.getAttribute("aria-expanded") === "true") !== auf) k.click();
+  return String((k.querySelector(".jw-wert") || {}).textContent || "").trim();
+}, auf);
+
+/** Le sélecteur de langue de la maison (barre du haut). */
+const spracheLesen = async (page) => {
+  const nativ = await page.evaluate(() => {
+    const s = document.querySelector("select.lang-sel") || document.querySelector("select.mbt-lang");
+    if (!s) return null;
+    return { wert: s.value, wo: s.className, angeboten: [...s.options].map((o) => o.value),
+      htmlLang: document.documentElement ? document.documentElement.lang : null };
+  });
+  if (nativ) return nativ;
+  const label = await sprachKnopf(page, true);
+  if (label === null) return null;
+  await warten(300);
+  const texte = await page.evaluate(() => [...document.querySelectorAll(".jw-blatt .jw-zeile")]
+    .map((z) => String((z.querySelector(".jw-zeile-t") || z).textContent || "").trim()));
+  await sprachKnopf(page, false);
+  await warten(200);
   return {
-    wert: s.value,
-    wo: s.className,
-    angeboten: [...s.options].map((o) => o.value),
-    htmlLang: document.documentElement ? document.documentElement.lang : null,
+    wert: codeVon(label),
+    wo: "jw mbt-lang",
+    angeboten: texte.map(codeVon).filter(Boolean),
+    htmlLang: await page.evaluate(() => (document.documentElement ? document.documentElement.lang : null)),
   };
-});
+};
 
 const spracheSetzen = async (page, wert) => {
-  const ok = await page.evaluate((w) => {
+  const nativ = await page.evaluate((w) => {
     const s = document.querySelector("select.lang-sel") || document.querySelector("select.mbt-lang");
-    if (!s) return false;
+    if (!s) return null;
     const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
     setter.call(s, w);
     s.dispatchEvent(new Event("change", { bubbles: true }));
     return s.value === w;
   }, wert);
+  if (nativ !== null) { await warten(2500); return nativ; }
+  const ziel = LANG_LABEL[wert];
+  if (!ziel || (await sprachKnopf(page, true)) === null) return false;
+  await warten(300);
+  const geklickt = await page.evaluate((ziel) => {
+    const z = [...document.querySelectorAll(".jw-blatt .jw-zeile")]
+      .find((x) => String((x.querySelector(".jw-zeile-t") || x).textContent || "").trim() === ziel);
+    if (!z) return false;
+    z.click();
+    return true;
+  }, ziel);
+  if (!geklickt) { await sprachKnopf(page, false); return false; }
   await warten(2500);
-  return ok;
+  return (await sprachKnopf(page, false)) === ziel;
 };
 
 export const probe = {
@@ -111,7 +159,7 @@ export const probe = {
 
     const vorher = await spracheLesen(page);
     o.mesure("sprache_vorher", vorher);
-    o.ok(!!vorher, "le sélecteur de langue de la maison est là (`select.lang-sel`, pied du tiroir)");
+    o.ok(!!vorher, "le sélecteur de langue de la maison est là (JosanWahl `.mbt-lang`, barre du haut)");
     if (!vorher) return;
     o.ok((vorher.angeboten || []).includes(PROBE_SPRACHE),
       `la langue d'essai « ${PROBE_SPRACHE} » est offerte (lu : ${JSON.stringify(vorher.angeboten)})`);

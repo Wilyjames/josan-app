@@ -76,20 +76,25 @@ const glockeLesen = (page) => page.evaluate(() => {
       index: i,
       titel: n((it.querySelector(".nc-t") || {}).innerText),
       text: n((it.querySelector(".nc-x") || {}).innerText),
-      anhaenge: [...it.querySelectorAll("button.nc-akt")].map((b) => n(b.innerText)),
+      // AUDIT DU 08.10.2026 (lot 2) : `button.nc-akt` est aussi la classe des
+      // boutons d'ACTION de la cloche (« Gelesen », « ⏰ 24 h », les
+      // Rückmeldungen, NotificationCenter.jsx). Seuls ceux qui portent le
+      // trombone sont des pièces jointes.
+      anhaenge: [...it.querySelectorAll("button.nc-akt")].map((b) => n(b.innerText)).filter((t) => t.startsWith("📎")),
       fehlend: [...it.querySelectorAll("span.nc-x")].map((s) => n(s.innerText))
         .filter((t) => t.startsWith("📎")),
     })),
   };
 });
 
-/** Clique la pièce jointe de la carte `index` — le bouton, JAMAIS la carte. */
+/** Clique la pièce jointe de la carte `index` — le bouton, JAMAIS la carte,
+ *  et jamais un bouton d'action de la même cloche. */
 const anhangKlicken = (page, index) => page.evaluate((i) => {
   const panel = document.querySelector(".nbell-panel");
   if (!panel) return false;
   const it = [...panel.querySelectorAll(".nc-item")][i];
   if (!it) return false;
-  const b = it.querySelector("button.nc-akt");
+  const b = [...it.querySelectorAll("button.nc-akt")].find((x) => String(x.textContent || "").trim().startsWith("📎"));
   if (!b || b.disabled) return false;
   b.scrollIntoView({ block: "center" });
   b.click();
@@ -157,7 +162,11 @@ export const probe = {
     o.ok(!!panel, "le panneau `.nbell-panel` est monté");
     if (!panel) return;
 
-    const karte = (panel.eintraege || []).find((e) => enthaelt(e.titel, TITEL_ANFANG));
+    // AUDIT DU 08.10.2026 (lot 2) : la cloche trie un groupe par `created_at`
+    // CROISSANT (NotificationCenter.jsx) ; le premier avis au titre est le plus
+    // ANCIEN. rz-dok-empfang l'a appris le 12.09 et prend le DERNIER : on fait
+    // de même, sinon on juge l'envoi d'un lauf précédent.
+    const karte = (panel.eintraege || []).filter((e) => enthaelt(e.titel, TITEL_ANFANG)).pop();
     o.mesure("karte_dokumentation", karte || null);
     if (!karte) {
       o.ohneMessung(`aucune cloche « ${TITEL_ANFANG} — … » dans le panneau : joue d'abord rz-dok-lohn-senden`

@@ -54,8 +54,9 @@ export async function uhrSetzen(page, iso) {
   return page.evaluate((z) => (window.__josanUhr ? window.__josanUhr.setzen(z) : null), iso);
 }
 export const uhrLesen = (page) => page.evaluate(() => new Date().toISOString());
-/** L'instant ISO (heure de Berlin, été) d'un jour et d'une heure « hh:mm ». */
-export const berlin = (tag, hhmm) => `${tag}T${hhmm || "06:00"}:00+02:00`;
+// 08.10.2026 : l'heure de Berlin vit dans un module pur (_berlin-zeit.mjs),
+// été ou hiver selon la date ; elle était « +02:00 » pour toutes les dates.
+export { berlin, berlinVersatz } from "./_berlin-zeit.mjs";
 
 /** Le nom d'affichage d'un Mitarbeiter du monde (« M01 Jonas Weber »). */
 export const maName = (maId) => NAME[maId] || maId;

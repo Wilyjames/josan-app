@@ -28,6 +28,10 @@ import { REPO_WURZEL } from "../repo-wurzel.mjs";
 // 08.10.2026 (LAUF 3) — LE SOUS-FAIT D'UN RECOURS ET LE CONTEXTE DE SON JOUR.
 // Le module n'importe aucun navigateur, pour que `--trocken` le traverse.
 import { recoursParams } from "../schirm/proben/_vt2609-l3-recours.mjs";
+// 08.10.2026 (LAUF 3, audit lot 2) : l'horloge du jour se pose à 06:00 heure
+// de Berlin, avec le décalage de la DATE ; « +02:00 » d'office la mettait à
+// 05:00 en hiver.
+import { berlin } from "../schirm/proben/_berlin-zeit.mjs";
 
 // 24.09.2026 : la racine se TROUVE (scripts/v10/repo-wurzel.mjs) — elle ne
 // s'écrit plus en dur, sinon l'outil ne tourne que sur un seul poste.
@@ -823,7 +827,7 @@ export function rezeptSpielen({ tag, profil, rezept, gesten, uhr = null }) {
   const rapport = `VT2609-RZ-${profil}-${rezept}.json`;
   const kamera = rezept === "rz-mat-ausgabe-qr" ? kameraFuerGesten(gesten, { profil }) : null;
   const env = {
-    ...process.env, JOSAN_V10_KAMPAGNE: "1", JOSAN_V10_UHR: uhr || `${tag}T06:00:00+02:00`,
+    ...process.env, JOSAN_V10_KAMPAGNE: "1", JOSAN_V10_UHR: uhr || berlin(tag, "06:00"),
     JOSAN_V10_GESTEN: JSON.stringify(gesten), JOSAN_V10_SCHIRM_RAPPORT: rapport,
     ...(kamera ? { JOSAN_V10_KAMERA: kamera } : {}),
   };

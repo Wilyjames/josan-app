@@ -79,17 +79,36 @@ import {
 const ROLLE = "LN-Management";
 const DATUM_RE = /^\d{2}\.\d{2}\.\d{4}$/;
 
-/** Les chantiers offerts par le sélecteur de l'écran. */
-const baustellenLesen = (page) => page.evaluate(() => {
+//  AUDIT DU 08.10.2026 (lot 2), relu dans BaustellenPostfach.jsx : le
+//  sélecteur « 🗂 Baustelle » est une JosanWahl depuis la clause 459
+//  (`<JosanWahl className="inp w-text">` dans `.plan-toolbar label.lbl`).
+//  `select.inp` n'existe plus : la recette rendait « aucun sélecteur » sur un
+//  écran qui en offrait un. Ses lignes ne vivent dans le DOM que feuille
+//  ouverte ; la valeur interne (la clé du chantier) n'y est pas, on vise donc
+//  une ligne par son RANG, et on relit le bouton après le choix.
+/** Le bouton de la liste des chantiers, ouvert (`auf` vrai) ou refermé. */
+const baustellenKnopf = (page, auf) => page.evaluate((auf) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  const sel = [...document.querySelectorAll("select.inp")].find((s) => {
-    const l = s.closest("label");
-    return l && /Baustelle/i.test(n(l.innerText));
-  });
-  if (!sel) return null;
-  return { anzahl: sel.options.length,
-    optionen: [...sel.options].map((o) => ({ value: o.value, text: n(o.text) })).filter((o) => o.value) };
-});
+  const l = [...document.querySelectorAll(".plan-toolbar label.lbl")]
+    .find((x) => x.querySelector(".jw-knopf") && /Baustelle/i.test(n(x.textContent)));
+  const k = l ? l.querySelector(".jw-knopf") : null;
+  if (!k || k.disabled) return null;
+  if ((k.getAttribute("aria-expanded") === "true") !== auf) { k.scrollIntoView({ block: "center", behavior: "instant" }); k.click(); }
+  return n((k.querySelector(".jw-wert") || {}).textContent);
+}, auf);
+
+/** Les chantiers offerts par le sélecteur de l'écran (`value` = rang). */
+const baustellenLesen = async (page) => {
+  const vorher = await baustellenKnopf(page, true);
+  if (vorher === null) return null;
+  await warten(300);
+  const texte = await page.evaluate(() => [...document.querySelectorAll(".jw-blatt .jw-zeile")]
+    .map((z) => String((z.querySelector(".jw-zeile-t") || z).textContent || "").replace(/\s+/g, " ").trim()));
+  await baustellenKnopf(page, false);
+  await warten(200);
+  return { anzahl: texte.length, gewaehlt: vorher,
+    optionen: texte.map((text, i) => ({ value: i, text })).filter((o) => o.text && o.text !== "Keine Treffer") };
+};
 
 /** Le bouton du Postfach, tel que l'écran le rend en ce moment. */
 const knopfLesen = (page) => page.evaluate(() => {
@@ -100,22 +119,22 @@ const knopfLesen = (page) => page.evaluate(() => {
   return { text: n(b.innerText), aus: !!b.disabled, anzahl: m ? Number(m[1]) : 0, titel: n(b.getAttribute("title")) };
 });
 
-/** Le chantier posé dans le sélecteur, par sa valeur. */
+/** Le chantier posé dans le sélecteur, par son rang ; vrai seulement si le
+ *  bouton relit ensuite le texte de la ligne choisie. */
 const baustelleWaehlen = async (page, value) => {
-  const ok = await page.evaluate((v) => {
-    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-    const sel = [...document.querySelectorAll("select.inp")].find((s) => {
-      const l = s.closest("label");
-      return l && /Baustelle/i.test(n(l.innerText));
-    });
-    if (!sel) return false;
-    const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-    setter.call(sel, v);
-    sel.dispatchEvent(new Event("change", { bubbles: true }));
-    return sel.value === v;
+  if ((await baustellenKnopf(page, true)) === null) return false;
+  await warten(300);
+  const text = await page.evaluate((i) => {
+    const z = [...document.querySelectorAll(".jw-blatt .jw-zeile")][i];
+    if (!z || z.disabled) return null;
+    const t = String((z.querySelector(".jw-zeile-t") || z).textContent || "").replace(/\s+/g, " ").trim();
+    z.click();
+    return t;
   }, value);
+  if (text === null) { await baustellenKnopf(page, false); return false; }
   await warten(1800);
-  return ok;
+  const gelesen = await baustellenKnopf(page, false);
+  return gelesen === text;
 };
 
 export const probe = {
