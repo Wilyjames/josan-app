@@ -214,7 +214,7 @@ export default function JosanWahl({
           <p className="jw-leer-text">{tt("Nichts zur Auswahl.")}</p>
         ) : options.map((o, i) => (
           <button type="button" key={o.wert + "|" + i} id={blattId + "-o-" + i} role="option"
-            aria-selected={o.wert === wert} disabled={o.gesperrt}
+            data-wert={o.wert} aria-selected={o.wert === wert} disabled={o.gesperrt}
             title={o.gesperrt ? tt("Gesperrt") : o.text}
             className={"jw-zeile" + (o.wert === wert ? " jw-an" : "") + (i === zeiger ? " jw-zeiger" : "")}
             onMouseEnter={() => setZeiger(i)} onClick={() => waehlen(o)}>
