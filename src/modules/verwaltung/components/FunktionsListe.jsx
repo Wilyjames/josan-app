@@ -311,7 +311,7 @@ export default function FunktionsListe({
                           aria-label={`${tt("Diese Funktion zurücknehmen")}: ${c}`}
                           title={`${tt("Diese Funktion zurücknehmen")}: ${codeTitel(c)}`}
                           onClick={() => { setOffenerRueckweg({ maId: z.maId, code: c }); setGrund(""); }}>
-                          ×
+                          {tt("×")}
                         </button>}
                     </span>
                   ))}
