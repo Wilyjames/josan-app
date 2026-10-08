@@ -162,7 +162,16 @@ describe("Z7 · la case sur la feuille", () => {
     const src = lies("../../modules/dateien/components/DokumentAnsicht.jsx");
     expect(src).toMatch(/<VorlageUnterschrift/);
     expect(src).toMatch(/unterschriftFeld\(d\.vorlage, z\.id\)/);
-    expect(src, "un pad seul est revenu dans l'écran de document").not.toMatch(/<SignaturPad /);
+    // 08.10.2026 · 513 : le pad du Bauüberwacher (KundePad) est un SignaturPad
+    // posé DANS le lecteur 475, sous la feuille en pleine taille, et son trait
+    // se montre dans la case de la feuille (`feldBild`) : ce n'est pas un pad
+    // sans feuille. Tout autre SignaturPad seul reste interdit ici.
+    const pads = [...src.matchAll(/<SignaturPad /g)].length;
+    const kundePad = src.indexOf("function KundePad(");
+    expect(kundePad).toBeGreaterThan(0);
+    expect(pads, "un pad seul est revenu dans l'écran de document").toBe(1);
+    expect(src.indexOf("<SignaturPad ")).toBeGreaterThan(kundePad);
+    expect(src).toMatch(/feldBild=\{kundePad\.bild\}/);
   });
 });
 

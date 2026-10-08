@@ -20553,4 +20553,46 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 .jw-blatt.jw-schwebt{position:fixed;top:auto;bottom:auto;right:auto}
 /* ---- fin WORTLAUT 511 ---- */
 
+/* ============================================================
+   WORTLAUT 513, 08.10.2026 : LA SIGNATURE DU BAUUEBERWACHER LA PLUS SIMPLE
+   POSSIBLE.
+   « la signature du  bauüberwacher doit etre le plus simple possible...
+   corrige stp et integre tout.. » (Wilfrid, CEO, 16 h 40). Mesure a
+   390 x 844 : huit taps, six ecrans, 4 728 px a derouler. Ici : le pad du
+   Bauueberwacher pose DANS le lecteur 475, sous la feuille quand le
+   telephone est debout, a sa droite quand il est couche (le corps
+   .dle-mitte passe en rangee) ; le trait se montre dans la case de la
+   feuille (.dle-strich) ; au bureau le voile se ferme sur l ecran de la
+   Sakra (aucune transparence pendant que le client tient l appareil).
+   Jetons seulement, aucune couleur en dur, aucun !important.
+   ============================================================ */
+.dle-mitte{display:flex;flex-direction:column;flex:1 1 auto;min-height:0;min-width:0}
+.dle-mitte>.dle-flaeche{flex:1 1 auto;min-height:120px}
+.dle-pad{box-sizing:border-box;flex:0 0 auto;max-height:58%;overflow-y:auto;overscroll-behavior:contain;
+ padding:var(--sp-2) var(--sp-3) calc(var(--sp-2) + env(safe-area-inset-bottom));
+ border-top:1px solid var(--linie);background:var(--flaeche)}
+.dka-kpad{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
+.dka-kpad-name{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
+.dka-kpad-name>span{font-size:var(--fs-sm);font-weight:var(--fw-text);color:var(--akzent-tx)}
+.dka-kpad-name>.inp{min-height:var(--tap);font-size:var(--fs-md)}
+.dka-kpad .signatur-pad{width:100%;box-sizing:border-box}
+.dka-kpad-fertig{min-height:var(--tap);width:100%}
+.dka-bauue{white-space:normal}
+.dka-unterschrift-leiste{margin-top:var(--sp-2)}
+.dka-unterschrift-leiste>.dka-e-grund{flex:1 1 100%;margin:0}
+.dle-feld-voll{animation:none}
+.dle-strich{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+@media (max-height:500px) and (orientation:landscape){
+ .dle-mitte{flex-direction:row}
+ .dle-mitte>.dle-flaeche{min-height:0}
+ .dle-pad{flex:0 0 46%;max-height:none;max-width:420px;border-top:0;border-left:1px solid var(--linie);
+  padding-bottom:var(--sp-2)}
+ .dka-kpad{gap:var(--sp-1)}
+}
+@media (min-width:1024px) and (min-height:600px){
+ .dle-voile:has(.dle-pad){background:var(--flaeche)}
+ .dle-pad{max-height:46%}
+}
+/* ---- fin WORTLAUT 513 ---- */
+
 `;
