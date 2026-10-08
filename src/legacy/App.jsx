@@ -2640,6 +2640,9 @@ export default function App({account,onSignOut}={}){
         //  lieu de disparaître. Aucun défaut muet.
         // ============================================================
         setDispoVorschau({ergebnis:null,laedt:true,fehler:"",von,bis,datei:fnameRoh});
+        // Lot H3 (iv-r1) : « laedt » était posé puis remplacé dans le même tour synchrone, jamais
+        // peint. Une image passe avant la lecture : l'écran dit qu'il lit pendant qu'il lit.
+        await new Promise((r)=>{ if(typeof requestAnimationFrame==="function") requestAnimationFrame(()=>setTimeout(r,0)); else setTimeout(r,0); });
         try{
           const gelesen=dispoLesen(wb,{von,bis});
           setDispoVorschau({ergebnis:gelesen,laedt:false,fehler:"",von,bis,datei:fnameRoh});

@@ -165,7 +165,10 @@ textarea.inp{resize:vertical;font-size:var(--fs-sm);line-height:1.55;font-family
 textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois lignes au moins pour un motif, une question, un message */
 
 /* ---------- Toasts ---------- */
-.toasts{position:fixed;bottom:18px;right:18px;display:flex;flex-direction:column;gap:8px;z-index:100}
+/* Lot H3 (Wortlaut 473, U-ZE-04 et U-ZE-05) : au telephone le toast prend toute la largeur en bas
+   et couvrait le bouton ze-ruecknahme, que le doigt ne pouvait plus atteindre. Un toast ne porte
+   aucun geste : il laisse passer le doigt (pointer-events:none). */
+.toasts{position:fixed;bottom:18px;right:18px;display:flex;flex-direction:column;gap:8px;z-index:100;pointer-events:none}
 .toast{background:${C.shell};color:#fff;padding:11px 16px;border-radius:12px;font-size:var(--fs-md);font-weight:700;box-shadow:var(--sh2);animation:tin .18s ease}
 .toast.warn{background:${C.amber}}.toast.err{background:${C.red}}
 @keyframes tin{from{transform:translateY(8px);opacity:0}to{transform:none;opacity:1}}

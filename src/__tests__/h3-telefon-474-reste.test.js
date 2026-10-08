@@ -26,6 +26,16 @@ describe("Lot H3 · le téléphone en portrait, les restes du 474", () => {
     expect(ohne.map((m) => m[0])).toEqual([]);
   });
 
+  it("un toast ne porte aucun geste et laisse passer le doigt (U-ZE-04, U-ZE-05 : ze-ruecknahme couvert)", () => {
+    const css = lies("styles.js");
+    expect(css).toMatch(/\.toasts\{position:fixed;[^}]*pointer-events:none\}/);
+    expect(css).not.toMatch(/\.toasts?\{[^}]*pointer-events:(auto|all)/);
+    // le conteneur des toasts n'a aucun gestionnaire de clic : rien ne s'y joue au doigt
+    const app = lies("legacy/App.jsx");
+    const i = app.indexOf('data-testid="toasts"');
+    expect(app.slice(app.lastIndexOf("<div", i), app.indexOf("</div></div>", i))).not.toMatch(/onClick|<button/);
+  });
+
   it("au téléphone, les gestes répétés des cartes du Fuhrpark et des lignes du Lohn sont à l'encre", () => {
     const css = lies("styles.js");
     const debut = css.indexOf("WORTLAUT 474 . 08.10.2026");
