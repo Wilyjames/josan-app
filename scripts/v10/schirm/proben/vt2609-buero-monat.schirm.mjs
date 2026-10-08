@@ -48,7 +48,6 @@
 //  Lecture seule : aucun clic de case (poser une case écrirait le monde).
 // ============================================================
 import { naviZu } from "./_a9-navi.mjs";
-import { monatSuchenNachLabel, monatFehlschlagSatz } from "../lohn-monat-suchen.mjs";
 import { ORAKEL, NAME, zahl, gleich, anfang } from "./_vt2609-gemeinsam.mjs";
 import { bueroBilanzLesen, bueroVentilationLesen } from "./_vt2609-leser.mjs";
 
@@ -82,24 +81,47 @@ export const probe = {
 
     let gemessen = 0, abweichend = 0;
 
+    // AUDIT 8, 08.10.2026 : L'ONGLET BÜRO A SON PROPRE MOIS. BueroTab.jsx l.61
+    // tient `monat` dans son état (le mois de l'horloge à l'ouverture) et le
+    // pose par un `<input type="month">` (l.478) ; la barre des mois `.mp`
+    // que la recette parcourait appartient au seul onglet Lohn-Monat
+    // (LohnBereich.jsx l.940) et ne gouverne pas le Büro. La première version
+    // lisait donc la Ventilation du mois courant sous l'étiquette de chaque
+    // mois de l'oracle, et au second tour, sur l'onglet Büro déjà ouvert, la
+    // barre n'existait plus et le mois tombait « introuvable ». L'onglet
+    // s'ouvre une fois ; le mois se pose dans SON champ et se relit.
+    const ouvert = await page.evaluate(() => {
+      const b = [...document.querySelectorAll(".lohn-bar .seg2 button")].find((x) => (x.innerText || "").trim() === "Büro");
+      if (b) { b.click(); return true; }
+      return false;
+    });
+    o.ok(ouvert, "l'onglet « Büro » du Lohn (automatisch) s'ouvre");
+    if (!ouvert) return;
+    await o.attendre(1400);
+
     for (const [monat, parMann] of Object.entries(ORAKEL.bueroMonat)) {
       if (monat === "_") continue;
-      const label = new RegExp(moisLabel(monat));
-      const auf = await monatSuchenNachLabel(page, o, label);
-      o.mesure(`monat_${monat}`, auf);
-      o.ok(auf.trouve, auf.trouve ? `la barre des mois s'ouvre sur ${label.source}`
-        : monatFehlschlagSatz(label.source, auf));
-      if (!auf.trouve) continue;
-      await o.attendre(1000);
-
-      const ouvert = await page.evaluate(() => {
-        const b = [...document.querySelectorAll("button")].find((x) => (x.innerText || "").trim() === "Büro");
-        if (b) { b.click(); return true; }
-        return false;
-      });
-      o.ok(ouvert, `l'onglet « Büro » du Lohn (automatisch) s'ouvre sur ${monat}`);
-      if (!ouvert) continue;
+      const pose = await page.evaluate((m) => {
+        const champs = [...document.querySelectorAll('input[type="month"]')];
+        if (champs.length !== 1) return { ok: false, grund: `${champs.length} champ(s) de mois sur l'onglet Büro, un seul attendu (BueroTab.jsx l.478)` };
+        const el = champs[0];
+        const avant = el.value;
+        if (avant !== m) {
+          const set = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+          set.call(el, m);
+          el.dispatchEvent(new Event("input", { bubbles: true }));
+          el.dispatchEvent(new Event("change", { bubbles: true }));
+        }
+        return { ok: true, avant };
+      }, monat);
       await o.attendre(1400);
+      const lu = await page.evaluate(() => {
+        const el = document.querySelector('input[type="month"]');
+        return el ? el.value : null;
+      });
+      o.mesure(`monat_${monat}`, { ...pose, lu, label: moisLabel(monat) });
+      o.ok(pose.ok && lu === monat, `l'onglet Büro se pose sur ${monat} (champ de mois relu « ${lu} »)${pose.ok ? "" : `, motif : ${pose.grund}`}`);
+      if (!(pose.ok && lu === monat)) continue;
 
       // ---------- LA VENTILATION : la comparaison ASSERTIVE.
       const vent = await bueroVentilationLesen(page);

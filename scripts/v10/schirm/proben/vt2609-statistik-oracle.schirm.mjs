@@ -37,15 +37,26 @@ export const probe = {
     if (!nav.ok) return;
     await o.attendre(2000);
     // La période « Jahr », si l'écran l'offre — l'oracle est calculé sur l'année.
+    // AUDIT 8, 08.10.2026 : le choix de période est le `PeriodSwitch` de
+    // StatistikBereich.jsx l.204 : quatre boutons dans `.st-period .seg`, le
+    // dernier étant « Jahr » (PERIODEN = tag, woche, monat, jahr ; libellé
+    // traduit par tt). Le premier « Jahr » de la PAGE pouvait être un autre
+    // bouton ; il n'existe aucun <select> de période. On vise donc le
+    // quatrième bouton du PeriodSwitch, et on RELIT qu'il porte « on ».
     const periode = await page.evaluate(() => {
-      const b = [...document.querySelectorAll("button, .seg button, .tabs button")].find((x) => /^Jahr$/i.test((x.innerText || "").trim()));
-      if (b) { b.click(); return "Jahr (bouton)"; }
-      const sel = [...document.querySelectorAll("select")].find((s) => [...s.options].some((op) => /jahr/i.test(op.textContent + op.value)));
-      if (sel) { const op = [...sel.options].find((x) => /jahr/i.test(x.textContent + x.value)); const set = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set; set.call(sel, op.value); sel.dispatchEvent(new Event("change", { bubbles: true })); return "Jahr (select)"; }
-      return null;
+      const bs = [...document.querySelectorAll(".st-period .seg button")];
+      if (bs.length !== 4) return { gesetzt: false, grund: `PeriodSwitch introuvable ou inattendu : ${bs.length} bouton(s)` };
+      const b = bs[3];
+      if (!b.classList.contains("on")) b.click();
+      return { gesetzt: true, text: (b.innerText || "").trim() };
     });
-    o.mesure("periode", periode);
     await o.attendre(1500);
+    const periodeOn = await page.evaluate(() => {
+      const bs = [...document.querySelectorAll(".st-period .seg button")];
+      return bs.length === 4 && bs[3].classList.contains("on");
+    });
+    o.mesure("periode", { ...periode, on: periodeOn });
+    o.ok(periodeOn, `la période « Jahr » est posée et relue sur le PeriodSwitch (l'oracle est calculé sur l'année)${periodeOn ? "" : `, motif : ${periode.grund || "le bouton ne porte pas « on »"}`}`);
     const t = await rentabilitaetLesen(page);
     o.mesure("tabelle_kopf", t && t.kopf);
     o.ok(!!t, "le tableau Baustelle · Erlös · Lohn · Kraftstoff · Material · … · Kosten · Gewinn est rendu");

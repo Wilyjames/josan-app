@@ -9,7 +9,16 @@
 //  Lecture seule : aucun clic, aucune écriture.
 //    JOSAN_V10_UHR=2026-11-26T06:00:00+01:00 node scripts/v10/schirm/schirm.mjs --url <staging> --profil <profil> --filtre vt2609-uhr-neuladen
 // ============================================================
-import { anfang } from "./_vt2609-gemeinsam.mjs";
+import { anfang, sitzungsLage } from "./_vt2609-gemeinsam.mjs";
+
+// AUDIT 8, 08.10.2026 : « la session survit » se lisait au seul `.side-nav`.
+// Deux maisons vivantes n'en ont pas : la coquille du Mitarbeiter (`.maapp`,
+// `nav.tabbar`, App.jsx) et la porte « Profil wählen » qu'un compte à
+// plusieurs profils retrouve après un rechargement. Toutes deux sont une
+// session VIVANTE ; les lire comme une perte faisait un faux rouge. L'état se
+// nomme par la grille de la page de garde (`sitzungsLage`, lecture seule,
+// aucun clic), la même que `nachDemNeuladen`.
+const LEBENDIG = ["angemeldet", "profilwahl", "angemeldet_ma", "ma_ohne_akte"];
 
 const VEILLE = "2026-11-30T23:59:30+01:00";
 
@@ -28,13 +37,14 @@ export const probe = {
     // témoin que _vt2609-gemeinsam.mjs). La première version cherchait
     // « nav, aside, .side » et lisait un faux rouge sur une session vivante.
     const t0 = Date.now();
-    let barre = false;
+    let lage = null;
     while (Date.now() - t0 < 60000) {
-      barre = await page.evaluate(() => !!document.querySelector(".side-nav")).catch(() => false);
-      if (barre) break;
+      lage = await sitzungsLage(page).catch(() => null);
+      if (lage && (LEBENDIG.includes(lage.zustand) || lage.zustand === "anmeldeformular")) break;
       await o.attendre(1000);
     }
     o.mesure("barre_apres_ms", Date.now() - t0);
+    o.mesure("zustand_apres_rechargement", lage ? { zustand: lage.zustand, titel: lage.titel } : null);
     const apres = await page.evaluate(() => ({
       da: !!window.__josanUhr, iso: new Date().toISOString(),
       angemeldet: !!document.querySelector(".side-nav"),
@@ -46,7 +56,8 @@ export const probe = {
     o.ok(apres.da, "l'horloge est réinstallée après le rechargement");
     const ecart = new Date(apres.iso).getTime() - new Date(VEILLE).getTime();
     o.ok(ecart >= 0 && ecart < 90000, `après rechargement l heure continue depuis le 30.11 23:59:30, sans revenir au temps réel (lu ${apres.iso})`);
-    o.ok(apres.angemeldet && !apres.abgelaufen && !apres.anmeldeformular, `la session survit au rechargement sous l horloge feinte (barre .side-nav, aucun formulaire de connexion)`);
+    const vivante = !!lage && LEBENDIG.includes(lage.zustand);
+    o.ok(vivante && !apres.abgelaufen && !apres.anmeldeformular, `la session survit au rechargement sous l horloge feinte (état « ${lage ? lage.zustand : "illisible"} », barre .side-nav ${apres.angemeldet ? "présente" : "absente"}, aucun formulaire de connexion)`);
 
     await o.attendre(45000);
     const minuit = await page.evaluate(() => {

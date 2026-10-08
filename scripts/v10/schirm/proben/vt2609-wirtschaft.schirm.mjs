@@ -21,7 +21,35 @@ import { ORAKEL, KEYS, BAUSTELLE, zahl, gleich, anfang } from "./_vt2609-gemeins
 // Baustelle vivaient ici ; la sonde transversale `vt2609-gleich-ueberall`
 // relit le MEME ecran. Deux lecteurs d un seul ecran divergent au premier
 // deplacement d ancre : ils vivent donc dans `_vt2609-leser.mjs`, une fois.
-import { wirtschaftLesen, wirtschaftBaustelleWaehlen } from "./_vt2609-leser.mjs";
+import { wirtschaftLesen } from "./_vt2609-leser.mjs";
+// AUDIT 8, 08.10.2026 : la Baustelle-Wahl est une JosanWahl dont chaque
+// option porte le nom EXACT de la Baustelle (Wirtschaft.jsx l.303). Le
+// lecteur partagé `wirtschaftBaustelleWaehlen` prend la première option qui
+// CONTIENT le nom et ne relit pas le bouton ; le sélecteur de la maison
+// exige l'égalité et relit ce que le bouton affiche après le clic.
+import { waehlen } from "./_hauswahl.mjs";
+
+/** La période « Jahr » sur le PeriodSwitch que la vue Wirtschaft porte sous
+ *  la carte (DefizitTab, StatistikBereich.jsx l.1725 : quatre boutons dans
+ *  `.st-period .seg`, le quatrième est « Jahr »). L'oracle `statistik` est
+ *  calculé sur l'année ; la période est MÉMORISÉE par onglet
+ *  (`periodeSchreiben`), et un passage antérieur sur « Woche » ferait lire
+ *  une autre Kosten sans que rien ne le dise. Rend `{ da, on }`. */
+async function jahrSetzen(page, o) {
+  const da = await page.evaluate(() => {
+    const bs = [...document.querySelectorAll(".st-period .seg button")];
+    if (bs.length !== 4) return false;
+    if (!bs[3].classList.contains("on")) bs[3].click();
+    return true;
+  });
+  if (!da) return { da: false, on: false };
+  await o.attendre(1200);
+  const on = await page.evaluate(() => {
+    const bs = [...document.querySelectorAll(".st-period .seg button")];
+    return bs.length === 4 && bs[3].classList.contains("on");
+  });
+  return { da: true, on };
+}
 
 export const probe = {
   nom: "vt2609-wirtschaft",
@@ -33,11 +61,14 @@ export const probe = {
     o.ok(nav.ok, `écran Wirtschaft atteint${nav.ok ? "" : " — " + nav.grund}`);
     if (!nav.ok) return;
     await o.attendre(1500);
+    const jahr = await jahrSetzen(page, o);
+    o.mesure("periode", jahr);
+    if (jahr.da) o.ok(jahr.on, "la période « Jahr » est posée et relue sur le PeriodSwitch de la vue (l'oracle est annuel)");
     for (const key of KEYS) {
       const name = BAUSTELLE[key];
-      const wahl = await wirtschaftBaustelleWaehlen(page, name);
-      o.ok(wahl, `${name} : sélectionnable dans la Baustelle-Wahl de Wirtschaft`);
-      if (!wahl) continue;
+      const wahl = await waehlen(page, o, "wirtschaft.baustelle-wahl", name, { genau: true, marke: `wirtschaft_${key}` });
+      o.ok(wahl.ok, `${name} : sélectionnable dans la Baustelle-Wahl de Wirtschaft${wahl.ok ? "" : `, motif : ${wahl.grund}`}`);
+      if (!wahl.ok) continue;
       await o.attendre(900);
       const W = ORAKEL.wirtschaft[key];
       const lu = await wirtschaftLesen(page);

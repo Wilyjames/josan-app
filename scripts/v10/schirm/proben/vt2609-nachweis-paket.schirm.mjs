@@ -33,6 +33,22 @@
 // ============================================================
 import { naviZu } from "./_a9-navi.mjs";
 import { anfang } from "./_vt2609-gemeinsam.mjs";
+// AUDIT 8, 08.10.2026 : trois lectures réparées, lues chez le producteur
+// (DatencenterNachweisPaket.jsx).
+//  ① La liste des Kästen est une JosanWahl (l.66) : `sel.options` valait
+//    `undefined` et `[...undefined]` jetait avant toute mesure. Elle se lit et
+//    se pose par le sélecteur de la maison ; le rang 0 est « Bitte wählen ».
+//  ② DatumFeld (src/components/DatumFeld.jsx l.86) pose l'ancre SUR l'input
+//    lui-même (`{...rest}`), pas sur une enveloppe : `[ancre] input` ne
+//    trouvait rien, les deux bornes restaient vides et le bouton restait
+//    éteint (« Zuerst den Zeitraum wählen. »).
+//  ③ Le texte du manifeste contient TOUJOURS le mot « vollständig » (la
+//    phrase `nachweis-paket.aussage`, l.106) ; le verdict se lit sur la
+//    pastille (`.wchip`, classe gruen ou amber, l.90), qu'aucune langue ne
+//    traduit. Et le manifeste naît après une préparation ASYNCHRONE : il est
+//    attendu, pas lu une seule fois après 2,5 s.
+import { waehlen, wahlOptionenLesen } from "./_hauswahl.mjs";
+const KASTEN = "datencenter.nachweis-paket.kasten";
 
 export const probe = {
   nom: "vt2609-nachweis-paket",
@@ -47,39 +63,49 @@ export const probe = {
     const presente = await page.evaluate(() => !!document.querySelector('[data-anker="datencenter.nachweis-paket"]'));
     o.ok(presente, "le panneau Nachweis-Paket (datencenter.nachweis-paket) est rendu");
     if (!presente) return;
-    const kaesten = await page.evaluate(() => {
-      const sel = document.querySelector('[data-anker="datencenter.nachweis-paket.kasten"]');
-      if (!sel) return [];
-      return [...sel.options].filter((o) => o.value).map((o) => ({ valeur: o.value, texte: o.textContent }));
-    });
-    o.mesure("kaesten_offerts", kaesten);
-    o.ok(kaesten.length > 0, `au moins un Kasten est offert au choix (lu ${kaesten.length})`);
+    const liste = await wahlOptionenLesen(page, KASTEN);
+    // Le rang 0 est l'invitation « Bitte wählen » (value vide) : les Kästen
+    // commencent au rang 1, et leur texte est « titel · weekTag ».
+    const kaesten = liste.ok ? liste.optionen.map((x, i) => ({ rang: i, texte: x.text })).slice(1) : [];
+    o.mesure("kaesten_offerts", { art: liste.art || null, kaesten, grund: liste.grund || null });
+    o.ok(kaesten.length > 0, `au moins un Kasten est offert au choix (lu ${kaesten.length})${liste.ok ? "" : `, motif : ${liste.grund}`}`);
     if (!kaesten.length) return;
     // Un seul Kasten de la fenêtre suffit à prouver le mécanisme : chaque
     // Kasten supplémentaire répète le même geste, et le concept (§10 point 2)
     // demande d'économiser la régression — « chaque fonction se prouve une
     // fois, à l'étage qui lui convient ».
     const k = kaesten[0];
-    const choisi = await page.evaluate((v) => {
-      const sel = document.querySelector('[data-anker="datencenter.nachweis-paket.kasten"]');
-      const set = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
-      set.call(sel, v); sel.dispatchEvent(new Event("change", { bubbles: true }));
-      return sel.value === v;
-    }, k.valeur);
-    o.ok(choisi, `le Kasten « ${k.texte} » est sélectionné`);
+    const wahl = await waehlen(page, o, KASTEN, k.rang, { marke: "kasten" });
+    const choisi = wahl.ok && wahl.text === k.texte;
+    o.ok(choisi, `le Kasten « ${k.texte} » est sélectionné${choisi ? "" : `, motif : ${wahl.grund || `le bouton affiche « ${wahl.text} »`}`}`);
+    if (!choisi) return;
     const dates = await page.evaluate(() => {
-      const von = document.querySelector('[data-anker="datencenter.nachweis-paket.von"] input');
-      const bis = document.querySelector('[data-anker="datencenter.nachweis-paket.bis"] input');
+      // L'ancre est portée par l'input lui-même ; une enveloppe éventuelle
+      // reste lue en repli.
+      const champ = (a) => {
+        const el = document.querySelector(`[data-anker="${a}"]`);
+        if (!el) return null;
+        return el.tagName === "INPUT" ? el : el.querySelector("input");
+      };
+      const von = champ("datencenter.nachweis-paket.von");
+      const bis = champ("datencenter.nachweis-paket.bis");
       const set = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+      const poser = (el, v) => { set.call(el, v); el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true })); };
       // Une semaine pleine : le préremplissage du champ suffit la plupart du
       // temps (DatumFeld part souvent d'une valeur par défaut) ; on force
       // sinon une fenêtre large couvrant tout le lauf, jamais inventée :
       // les deux bornes du monde (concept §3).
-      if (von && !von.value) { set.call(von, "2026-11-26"); von.dispatchEvent(new Event("change", { bubbles: true })); }
-      if (bis && !bis.value) { set.call(bis, "2026-12-09"); bis.dispatchEvent(new Event("change", { bubbles: true })); }
-      return { von: von && von.value, bis: bis && bis.value };
+      if (von && !von.value) poser(von, "2026-11-26");
+      if (bis && !bis.value) poser(bis, "2026-12-09");
+      return { vonDa: !!von, bisDa: !!bis };
     });
-    o.mesure("zeitraum", dates);
+    await o.attendre(500);
+    const relu = await page.evaluate(() => {
+      const v = (a) => { const el = document.querySelector(`[data-anker="${a}"]`); const i = el && (el.tagName === "INPUT" ? el : el.querySelector("input")); return i ? i.value : null; };
+      return { von: v("datencenter.nachweis-paket.von"), bis: v("datencenter.nachweis-paket.bis") };
+    });
+    o.mesure("zeitraum", { ...dates, ...relu });
+    o.ok(!!relu.von && !!relu.bis, `le Zeitraum du paquet est posé et relu (${relu.von || "vide"} au ${relu.bis || "vide"})`);
     const prepare = await page.evaluate(() => {
       const b = document.querySelector('[data-anker="datencenter.nachweis-paket.vorbereiten"]');
       if (!b || b.disabled) return false;
@@ -88,15 +114,19 @@ export const probe = {
     });
     o.ok(prepare, "« Nachweis-Paket vorbereiten » est cliquable et cliqué");
     if (!prepare) return;
-    await o.attendre(2500);
-    const resultat = await page.evaluate(() => {
-      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const stand = document.querySelector('[data-anker="datencenter.nachweis-paket.stand"]');
-      if (!stand) return null;
-      const vollstaendig = /vollständig/.test(n(stand.innerText)) && !/nicht vollständig/.test(n(stand.innerText));
-      const offen = document.querySelector('[data-anker="datencenter.nachweis-paket.offen"]');
-      return { texte: n(stand.innerText), vollstaendig, lignesOuvertes: offen ? offen.querySelectorAll("li").length : 0 };
-    });
+    let resultat = null;
+    for (let i = 0; i < 30 && !resultat; i++) {
+      await o.attendre(700);
+      resultat = await page.evaluate(() => {
+        const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+        const stand = document.querySelector('[data-anker="datencenter.nachweis-paket.stand"]');
+        if (!stand) return null;
+        const chip = stand.querySelector(".wchip");
+        const vollstaendig = !!chip && chip.classList.contains("gruen");
+        const offen = document.querySelector('[data-anker="datencenter.nachweis-paket.offen"]');
+        return { texte: n(stand.innerText).slice(0, 400), pastille: chip ? n(chip.innerText) : null, vollstaendig, lignesOuvertes: offen ? offen.querySelectorAll("li").length : 0 };
+      });
+    }
     o.mesure("resultat", resultat);
     o.ok(!!resultat, "le manifeste du paquet (datencenter.nachweis-paket.stand) s'affiche après préparation");
     if (resultat) {
