@@ -430,4 +430,80 @@ describe("VT2609 · les gestes BLOCKED de septembre deviennent jouables", () => 
     const fautifs = GESTEN.filter((g) => /Feiertag \(FZ\)|Feiertag :/.test(g.text));
     expect(fautifs.map((g) => `${g.tag}|${g.text.slice(0, 60)}`)).toEqual([]);
   });
+
+  // ============================================================
+  //  08.10.2026 (jour 1 et soir) — LES KFZ-KOSTEN NE SE JOUENT PAS LE JOUR OÙ
+  //  LE SOL N'EN POSE AUCUN.
+  //  Les maillons T10 ② (saisie) et ③ (affectation « le jour même ») étaient
+  //  rangés au 26.11, où le sol n'en porte pas une seule : ils jouaient un
+  //  objet avant le jour où il existe, et le ③ affectait des positions que
+  //  personne n'avait posées. Ce cas garde la correction.
+  // ============================================================
+  it("un maillon qui saisit ou affecte des Kfz-Kosten tombe un jour où le sol en porte", () => {
+    const joursDuSol = new Set(DATENSATZ.kfzKosten.map((k) => k.datum));
+    expect(joursDuSol.size, "le sol porte bien des Kfz-Kosten").toBeGreaterThan(1);
+    const maillons = MAILLONS.filter((g) => /Kfz-Kosten/.test(g.text));
+    expect(maillons.length, "la chaîne T10 porte bien des maillons de Kfz-Kosten").toBeGreaterThan(1);
+    const fautifs = maillons.filter((g) => !joursDuSol.has(g.tag));
+    expect(fautifs.map((g) => `${g.tag}|${g.kette}·${g.maillon}|${g.text.slice(0, 50)}`)).toEqual([]);
+  });
+
+  it("témoin contraire : le garde ci-dessus verrait bien un jour que le sol ne porte pas", () => {
+    const joursDuSol = new Set(DATENSATZ.kfzKosten.map((k) => k.datum));
+    expect(joursDuSol.has(DREHBUCH.periode.von), "le sol ne pose aucun Kfz-Kosten le premier jour — c'était la faute").toBe(false);
+  });
+});
+
+// ============================================================
+//  08.10.2026 (jour 1 et soir) — LA CHARGE DE L'ACTE 1 EST NIVELÉE, ET ELLE
+//  DOIT LE RESTER.
+//
+//  CE QUI A ÉTÉ MESURÉ, ET CORRIGÉ. Le 26.11 portait 161 gestes contre 85 au
+//  dimanche 29.11. Trois causes, chacune nommée à sa place : dix-sept maillons
+//  de chaîne rangés au premier jour sans qu'un fait les y retienne
+//  (drehbuch-ketten.mjs), un compteur de charge qui partait de zéro sur une
+//  balance déjà chargée, et une unité de poids qui comptait les fonctions au
+//  lieu des gestes (drehbuch-abdeckung.mjs). Après correction : 125, 125, 124,
+//  124, 124.
+//
+//  LE PLANCHER EST ARITHMÉTIQUE, ET CE BANC NE PRÉTEND PAS LE FRANCHIR. L'acte
+//  1 porte 622 gestes sur cinq jours, soit 124,4 par jour nivelé : aucun
+//  rangement ne descend sous cette moyenne tant que la passe de régression
+//  reste enfermée dans l'acte 1 par le concept §10 point 5. Ce banc garde donc
+//  l'ÉCART à la moyenne, et jamais un chiffre
+//  ([[un-banc-qui-garde-un-chiffre-perime]]).
+// ============================================================
+describe("VT2609 · la charge des jours de l'acte 1 (concept §10 point 5)", () => {
+  const ACTE_1 = DREHBUCH.tage[0].akt;
+  const parJour = DREHBUCH.tage.map((t) => ({ tag: t.datum, akt: t.akt,
+    n: Object.values(t.profile).reduce((s, g) => s + g.length, 0) }));
+  const acte1 = parJour.filter((x) => x.akt === ACTE_1);
+  const moyenne = acte1.reduce((s, x) => s + x.n, 0) / acte1.length;
+  const ECART_MAX = 6;
+
+  it("l'acte 1 compte bien cinq jours, et chacun porte des gestes", () => {
+    expect(acte1.length).toBe(5);
+    for (const x of acte1) expect(x.n, `${x.tag} est vide`).toBeGreaterThan(0);
+  });
+
+  it("aucun jour de l'acte 1 ne s'écarte de plus de six gestes de la moyenne de l'acte", () => {
+    for (const x of acte1) {
+      expect(Math.abs(x.n - moyenne), `${x.tag} : ${x.n} gestes contre une moyenne de ${Math.round(moyenne)} — la balance de drehbuch-abdeckung.mjs ne voit plus la charge du jour`).toBeLessThanOrEqual(ECART_MAX);
+    }
+  });
+
+  it("témoin contraire : le garde ci-dessus reconnaîtrait bien le déséquilibre d'avant (161 contre 85)", () => {
+    const avant = [161, 135, 117, 85, 124];
+    const m = avant.reduce((s, n) => s + n, 0) / avant.length;
+    expect(Math.max(...avant.map((n) => Math.abs(n - m)))).toBeGreaterThan(ECART_MAX);
+  });
+
+  it("le jour le plus chargé de tout le lauf est un jour de l'acte 1, et il ne dépasse pas la moyenne de l'acte de plus de six", () => {
+    // Si un jour des actes 2 ou 3 devenait le plus chargé, c'est qu'un geste de
+    // la passe de régression y aurait été déplacé — ce que le concept §10
+    // point 5 interdit.
+    const plusCharge = parJour.reduce((a, b) => (b.n > a.n ? b : a));
+    expect(plusCharge.akt).toBe(ACTE_1);
+    expect(plusCharge.n - moyenne).toBeLessThanOrEqual(ECART_MAX);
+  });
 });
