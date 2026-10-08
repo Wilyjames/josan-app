@@ -80,15 +80,10 @@ const text = (h) => String(h || "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "
   .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#39;/g, "'").replace(/&quot;/g, '"')
   .replace(/\s+/g, " ").trim();
 
-// Chaîne 7, 08.10.2026 : couper en unités UTF-16 fendait un émoji en deux
-// (« KW 41☆\ud83d… ») ; la moitié orpheline d'une paire de substitution est
-// acceptée par JSON.parse mais refusée par le lecteur JSON de Vite 8, et le
-// build tombait (« unexpected end of hex escape »). On coupe donc par point
-// de code, jamais au milieu d'un caractère.
-const kurz = (s, n = 150) => {
-  const zeichen = Array.from(s);
-  return zeichen.length > n ? zeichen.slice(0, n - 1).join("") + "…" : s;
-};
+// 08.10.2026 (lot H2) : couper par POINT DE CODE. Couper par unité UTF-16 tranchait un émoji en deux
+// (« ☆\ud83d… », ligne 586 du témoin) : JSON.parse de Node le tolère, le greffon JSON de Vite le refuse
+// (« unexpected end of hex escape ») et l'app entière ne se chargeait plus, App.jsx important le témoin.
+const kurz = (s, n = 150) => { const z = Array.from(String(s)); return z.length > n ? z.slice(0, n - 1).join("") + "…" : String(s); };
 
 /** Les 469 fiches du document : ancre, titre, profil, et les sept termes. */
 export function fichenAusHtml(html) {
@@ -559,5 +554,12 @@ describe("SEITEN-ABDECKUNG · le registre", () => {
     mkdirSync(dirname(ZIEL), { recursive: true });
     writeFileSync(ZIEL, alsJson(neu, ["zeilen"]), "utf8");
     expect(JSON.parse(readFileSync(ZIEL, "utf8")).zeilen.length).toBe(ZEILEN.length);
+  });
+
+  it("le témoin ne porte aucune moitié d'émoji : Vite refuse « \\ud83d » seul et l'app ne se charge plus", () => {
+    const roh = readFileSync(ZIEL, "utf8");
+    // Une moitié haute non suivie d'une moitié basse, écrite telle quelle ou en échappement.
+    expect(/[\ud800-\udbff](?![\udc00-\udfff])/.test(roh)).toBe(false);
+    expect(/\\ud[89ab][0-9a-f]{2}(?!\\ud[c-f][0-9a-f]{2})/i.test(roh)).toBe(false);
   });
 });
