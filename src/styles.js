@@ -20273,6 +20273,8 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
       reste sous les tiroirs et les voiles (59 et plus). */
 .mahead{z-index:30}
 /* ---- fin WORTLAUT 474 ---- */
+
+/* ============================================================
    WORTLAUT 489, 08.10.2026 : LE COCKPIT. Les mots de Wilfrid : « rend la
    version actuelle du code avec encore un peut plus cette effet ... on
    doit avoir l impression qu on est sur un cockpit d un avion bref l effet

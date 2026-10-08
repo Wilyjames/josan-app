@@ -317,11 +317,15 @@ export default function PlanungsPanel({
             : !liste.punkte.length ? <p className="pa2-stumm">{tt("Für diese Woche ist nichts offen.")}</p>
               : (() => {
                 const g = zuTunGruppieren(liste.punkte, { offenArt: ZU_TUN.OFFEN, filter: zuTunFilter });
-                // Repliés par défaut au-delà du premier jour quand la liste est
-                // longue : l'en-tête du jour porte ses comptes, rien n'est caché
-                // sans être compté.
-                const lang = liste.punkte.length > 8;
-                const istZu = (t, i) => (zuTunZu[t.d] !== undefined ? zuTunZu[t.d] : (lang && i > 0));
+                // Wortlaut 490 (08.10.2026) : « par defaut tous les menus du
+                // Planungsassistent doivent etre verborgen, avec la fleche » et
+                // « au niveau de Ersatz-Vorschlag, ca doit etre verborgen ».
+                // TOUS les jours sont replies par defaut, le premier compris, et
+                // le bouton « Ersatz vorschlagen » qui vit dans leurs lignes avec
+                // eux. L'en-tete du jour porte ses comptes (conflits, postes
+                // ouverts) : rien n'est cache sans etre compte. Un jour que la
+                // personne a ouvert reste ouvert tant que la semaine ne change pas.
+                const istZu = (t) => (zuTunZu[t.d] !== undefined ? zuTunZu[t.d] : true);
                 const einzelZeile = (p, key) => (
 <div key={key} className="pa2-zeile" data-anker={"planung.zutun-" + p.art}>
                   <span className="pa2-tag">{tagText(p.datum, sprache)}</span>
@@ -381,8 +385,8 @@ export default function PlanungsPanel({
                         onClick={() => setZuTunFilter(id)}>{tt(label)} <span className="pa2-zahl">{zahl}</span></button>
                     ))}
                   </div>
-                  {g.tage.map((t, i) => {
-                    const zu = istZu(t, i);
+                  {g.tage.map((t) => {
+                    const zu = istZu(t);
                     return (
                       <section key={t.d} className="pa2-tag-gruppe" data-anker="planung.zutun-tag">
                         <button type="button" className="pa2-tag-kopf" aria-expanded={!zu}
