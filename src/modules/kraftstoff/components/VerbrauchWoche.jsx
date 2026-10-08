@@ -14,6 +14,7 @@
 //  Rien n est bloque : un depassement se voit, il ne refuse rien.
 // ============================================================
 import { useMemo, useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { DAYS_S, dateLabel, revDate, heuteIso } from "../../../lib/dates.js";
@@ -124,10 +125,10 @@ export default function VerbrauchWoche({ lt, weeks = [], mitarbeiter = [], preis
         <div className="kfv-wahl no-print" data-anker="kraftstoff.verbrauch-woche-wahl">
           <button type="button" className="btn-ghost sm" aria-label={tt("Vorherige Woche")}
             disabled={pos <= 0} onClick={() => setWahl(sortiert[pos - 1].tag)}>‹</button>
-          <select className="inp kfv-woche" value={wahl || ""} aria-label={tt("Woche")}
+          <JosanWahl className="inp kfv-woche" value={wahl || ""} aria-label={tt("Woche")}
             onChange={(e) => setWahl(e.target.value)}>
             {sortiert.map((x) => <option key={x.tag} value={x.tag}>{wocheVon(x)}</option>)}
-          </select>
+          </JosanWahl>
           <button type="button" className="btn-ghost sm" aria-label={tt("Nächste Woche")}
             disabled={pos < 0 || pos >= sortiert.length - 1} onClick={() => setWahl(sortiert[pos + 1].tag)}>›</button>
         </div>

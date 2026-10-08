@@ -36,6 +36,7 @@ import { optionenVon } from "./josanWahlOptionen.js";
 export default function JosanWahl({
   value, onChange, children, disabled = false, className = "", id,
   "data-anker": anker, "aria-label": ariaLabel, title, platzhalter,
+  "data-testid": testid, style,
 }) {
   const [offen, setOffen] = useState(false);
   const [zeiger, setZeiger] = useState(-1);
@@ -110,8 +111,8 @@ export default function JosanWahl({
   };
 
   return (
-    <div className={"jw" + (className ? " " + className : "")}>
-      <button type="button" ref={knopf} id={id} data-anker={anker} className="jw-knopf"
+    <div className={"jw" + (className ? " " + className : "")} style={style}>
+      <button type="button" ref={knopf} id={id} data-anker={anker} data-testid={testid} className="jw-knopf"
         disabled={disabled} title={title} aria-label={ariaLabel}
         aria-haspopup="listbox" aria-expanded={offen}
         onClick={basculer} onKeyDown={taste}>

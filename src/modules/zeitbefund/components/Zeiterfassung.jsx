@@ -34,6 +34,7 @@
 //  thèmes. Chaque texte passe par `tt()`.
 // ============================================================
 import { useEffect, useMemo, useState, useRef } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { sGet } from "../../../lib/storage.js";
 import { tt } from "../../../i18n.js";
@@ -773,28 +774,28 @@ export default function Zeiterfassung({
         ))}
         <label className="ze-f-feld">
           <span className="lbl">{tt("Baustelle")}</span>
-          <select className="inp" data-anker="ze-filter-baustelle" value={wahl.baustelle}
+          <JosanWahl className="inp" data-anker="ze-filter-baustelle" value={wahl.baustelle}
             onChange={(e) => setWahl({ ...wahl, baustelle: e.target.value })}>
             <option value="">{tt("Alle")}</option>
             {(werte ? werte.baustellen : []).map((b) => <option key={b} value={b}>{b}</option>)}
-          </select>
+          </JosanWahl>
         </label>
         <label className="ze-f-feld">
           <span className="lbl">{tt("Person")}</span>
-          <select className="inp" data-anker="ze-filter-person" value={wahl.person}
+          <JosanWahl className="inp" data-anker="ze-filter-person" value={wahl.person}
             onChange={(e) => setWahl({ ...wahl, person: e.target.value })}>
             <option value="">{tt("Alle")}</option>
             {(werte ? werte.personen : []).map((p) => <option key={p} value={p}>{p}</option>)}
-          </select>
+          </JosanWahl>
         </label>
         <label className="ze-f-feld">
           <span className="lbl">{tt("Erfasst von")}</span>
-          <select className="inp" data-anker="ze-filter-kanal" value={wahl.kanal}
+          <JosanWahl className="inp" data-anker="ze-filter-kanal" value={wahl.kanal}
             onChange={(e) => setWahl({ ...wahl, kanal: e.target.value })}>
             <option value="">{tt("Alle")}</option>
             {(werte ? werte.kanaele : []).map((k) =>
               <option key={k} value={k}>{tt(KANAL_WORT[k] || k)}</option>)}
-          </select>
+          </JosanWahl>
         </label>
       </div>
 
@@ -1074,7 +1075,7 @@ function ZeiterfassungZeile({ z, darf, refus, laeuft, sicht, zelle, setZelle,
         </span>
         <div className="ze-zeit" data-zelle={zid("praesenz")} tabIndex={0}
           onFocus={() => setZelle(zid("praesenz"))}>
-          <select className="inp ze-inp" value={abwesendOffen ? "abwesend" : z.praesenz.status} aria-label={tt("Präsenz")}
+          <JosanWahl className="inp ze-inp" value={abwesendOffen ? "abwesend" : z.praesenz.status} aria-label={tt("Präsenz")}
             data-anker="ze-praesenz-wahl" disabled={!!sperrGrund || laeuft} title={sperrGrund}
             onChange={(e) => {
               const wert = e.target.value;
@@ -1085,7 +1086,7 @@ function ZeiterfassungZeile({ z, darf, refus, laeuft, sicht, zelle, setZelle,
             }}>
             {PRAESENZ_STATUS.map((s) =>
               <option key={s} value={s}>{tt(praesenzMeta(s).wort)}</option>)}
-          </select>
+          </JosanWahl>
           {zeigtAbwesend && sicht !== "sakra" ? (
             <input className="inp ze-inp" value={grund} data-anker="ze-praesenz-grund" autoFocus={abwesendOffen}
               aria-label={tt("Grund")} placeholder={tt("Grund (Pflicht)")}
@@ -1118,21 +1119,21 @@ function ZeiterfassungZeile({ z, darf, refus, laeuft, sicht, zelle, setZelle,
         </span>
         <div className="ze-zeit" data-zelle={zid("durchfuehrung")} tabIndex={0}
           onFocus={() => setZelle(zid("durchfuehrung"))}>
-          <select className="inp ze-inp" value={z.durchfuehrung.status}
+          <JosanWahl className="inp ze-inp" value={z.durchfuehrung.status}
             aria-label={tt("Durchführung")} data-anker="ze-durch-wahl"
             disabled={!!sperrGrund || laeuft} title={sperrGrund}
             onChange={(e) => onDurchfuehrung(z, e.target.value, z.durchfuehrung.grundId)}>
             {DURCH_STATUS.map((s) =>
               <option key={s} value={s}>{tt(durchMeta(s).label)}</option>)}
-          </select>
+          </JosanWahl>
           {z.durchfuehrung.status === "nicht_durchgefuehrt" ? (
-            <select className="inp ze-inp" value={z.durchfuehrung.grundId || ""}
+            <JosanWahl className="inp ze-inp" value={z.durchfuehrung.grundId || ""}
               aria-label={tt("Grund")} data-anker="ze-durch-grund"
               disabled={!!sperrGrund || laeuft} title={sperrGrund}
               onChange={(e) => onDurchfuehrung(z, "nicht_durchgefuehrt", e.target.value)}>
               <option value="">{tt("Grund wählen")}</option>
               {AUSFALL_GRUENDE.map((g) => <option key={g.id} value={g.id}>{tt(g.label)}</option>)}
-            </select>
+            </JosanWahl>
           ) : null}
         </div>
       </td>
@@ -1436,12 +1437,12 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
           </label>
           <label className="ze-abr-feld">
             <span className="ze-abr-l">{tt("Kategorie")}</span>
-            <select className="inp ze-inp" value={kategorie} data-anker="ze-abr-eingabe-kategorie"
+            <JosanWahl className="inp ze-inp" value={kategorie} data-anker="ze-abr-eingabe-kategorie"
               aria-label={tt("Kategorie")} onChange={(e) => setKategorie(e.target.value)}>
               <option value="">{tt("Kategorie wählen")}</option>
               {ABRECHNUNG_KATEGORIEN.map((k) =>
                 <option key={k.id} value={k.id}>{tt(k.label)}</option>)}
-            </select>
+            </JosanWahl>
           </label>
           <label className="ze-abr-feld ze-abr-feld-breit">
             <span className="ze-abr-l">{tt("Was war vor Ort?")}</span>
@@ -1463,7 +1464,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
               champ de fichier ici, donc aucun second magasin. Facultative. */}
           <label className="ze-abr-feld ze-abr-feld-breit">
           <span className="ze-abr-l">{tt("Beleg")}</span>
-          <select className="inp ze-inp" value={belegId} data-anker="ze-abr-eingabe-beleg"
+          <JosanWahl className="inp ze-inp" value={belegId} data-anker="ze-abr-eingabe-beleg"
             aria-label={tt("Beleg aus der Dokumentenablage (freiwillig)")}
             disabled={!Array.isArray(belegListe) || !belegListe.length}
             title={!Array.isArray(belegListe)
@@ -1473,7 +1474,7 @@ function AbrechnungZelle({ z, laeuft, darfAbrechnen, refusAbrechnen,
             <option value="">{tt("Ohne Beleg")}</option>
             {(Array.isArray(belegListe) ? belegListe : []).map((b) =>
               <option key={b.id} value={b.id}>{b.eigeneBaustelle ? `★ ${b.name}` : b.name}</option>)}
-          </select>
+          </JosanWahl>
           </label>
           <div className="ze-abr-tat ze-abr-form-tat">
             <button type="button" className="btn-prim ze-mini" data-anker="ze-abr-speichern"

@@ -12,6 +12,7 @@
 //  et le Mitarbeiter est prévenu (repository).
 // ============================================================
 import { useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
@@ -565,10 +566,10 @@ export default function DurchfuehrungBoard({ week, data, drole = "", toast, ist 
                 {offenAusfall &&
                   <div className="kf-lt-form no-print">
                     <label className="kf-k">{tt("Grund (Pflicht — die Schicht wird nicht vergütet)")}</label>
-                    <select className="inp" value={grundId} onChange={(e) => setGrundId(e.target.value)}>
+                    <JosanWahl className="inp" value={grundId} onChange={(e) => setGrundId(e.target.value)}>
                       <option value="">{tt("— Grund wählen —")}</option>
                       {AUSFALL_GRUENDE.map((g) => <option key={g.id} value={g.id}>{tt(g.label)}</option>)}
-                    </select>
+                    </JosanWahl>
                     <StabilesFeld mehrzeilig className="inp" rows={3} value={notiz}
                       placeholder={tt("Ergänzung (optional) — z. B. „telefonisch um 06:40 abgemeldet“")}
                       onChange={(e) => setNotiz(e.target.value)} />

@@ -8540,3 +8540,17 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    Wilfrid sur les neuf écrans.]
 
 [CINQUIÈME CHAÎNE FAITE, 08.10.2026 à 1 h 55 : tête 779d41e7a (c9005ce86 plus les corrections des dix rouges 131dfd4c3 et des quatre vrais rouges de la suite), suite complète EXIT=1 à 1 h 37 sur 2 014 fichiers (4 délais dépassés rejoués verts, 4 vrais rouges corrigés), rejeu des 17 fichiers 215 verts, build et lint à zéro, deploy:beide EXIT=0 de 1 h 53 à 1 h 55, paquet index-BBdSkgyv.js, staging Version 831dbd59, production Version bbcf90c8, sonde : 216 morceaux et 21 marques sur les deux mondes, identiques (428, 429). Le socle est en avance d'une quarantaine de commits (lots de la nuit) : la sixième chaîne les porte.]
+
+« je t ai dit que dans le wochenplan les baustellenkasten doivent avoir la meme taille..si il ya plus demitarbeitr il doit avoir un systeme de scrolling dans la miniature...mais chaque baustellnkasten (miniature )doivent avoir la meme taille » (08.10.2026, Wilfrid, CEO, à 2 h 24, dans la fenêtre de coordination)
+
+[→ (469) DANS LE WOCHENPLAN, CHAQUE MINIATURE DE BAUSTELLENKASTEN A LA MÊME
+   TAILLE ; QUAND IL Y A PLUS DE MITARBEITER, LA MINIATURE DÉFILE À
+   L'INTÉRIEUR. Reçu le 08.10.2026, rappel d'un ordre déjà donné et
+   application des clauses 442 et 457 à la grille : la carte d'un jour
+   (wm-card dans la ligne de la Baustelle) a une hauteur fixe par densité
+   (Übersicht, Normal, Detail), la liste des personnes y défile avec la
+   recette de la maison (barre fine, voile de fin, en-tête hors du corps),
+   et les cartes d'une même ligne et d'une même grille sont toutes de la
+   même hauteur ; au téléphone comme au bureau ; mesuré au navigateur.]
+
+« ca semble pas encore le cas sur le telephone les tailles des miniatures » (08.10.2026, Wilfrid, CEO, à 2 h 27, sur la clause 469 ; le téléphone sert alors la cinquième chaîne, 779d41e7a, antérieure à l'ordre : la clause 469 n'est pas encore en ligne, elle part avec la chaîne qui suit le sha mesuré de l'agent du Wochenplan)

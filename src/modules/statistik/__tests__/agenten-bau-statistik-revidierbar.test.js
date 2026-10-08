@@ -211,8 +211,8 @@ describe("② le profil sans droit est refusé par la PORTE, pas seulement par l
       createElement(KostenInventar, { st, drole: "kraftstoff", akteur: "Kraftstoff" }));
     // Le <select> qui déplace les milliers d'euros : actif d'un côté, désactivé de l'autre.
     expect(mit).toContain("ki-wahl");
-    expect(mit).not.toMatch(/class="inp ki-wahl"[^>]*disabled/);
-    expect(ohne).toMatch(/class="inp ki-wahl"[^>]*disabled/);
+    expect(mit).not.toMatch(/class="jw inp ki-wahl"><button[^>]*disabled/);
+    expect(ohne).toMatch(/class="jw inp ki-wahl"><button[^>]*disabled/);
     // Et le retour au standard n'est même pas rendu pour le profil sans droit.
     expect(ohne).not.toContain("linkbtn");
   });

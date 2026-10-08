@@ -276,7 +276,7 @@ describe("D38 ⑤ — MaterialVerbrauchsart dit le défaut comme un défaut", ()
     const h = html({ artikel: fiche(), onSetzen: async () => {} });
     expect(h).toContain('data-verbrauchsart=""');
     expect(h).toContain("zählt als dauerhaft");
-    expect(h).toContain("<select");
+    expect(h).toContain('aria-haspopup="listbox"');
   });
   // 01.10.2026 · audit-schirm-rendu : une liste vide passée pour `artikel`
   // peignait « mat-verbrauchsart-undefined » et une pastille « nicht angegeben ».
@@ -287,13 +287,13 @@ describe("D38 ⑤ — MaterialVerbrauchsart dit le défaut comme un défaut", ()
       expect(h).toContain("Artikel nicht gelesen");
       expect(h).not.toContain("undefined");
       expect(h).not.toContain("zählt als dauerhaft");
-      expect(h).not.toContain("<select");
+      expect(h).not.toContain('aria-haspopup="listbox"');
     }
   });
   it("en lecture : la valeur et pas de sélecteur ; l'ausgebucht se nomme", () => {
     const h = html({ artikel: { ...fiche({ verbrauchsart: VERBRAUCHSART.VERBRAUCHBAR }), verbrauchAusgebucht: 6 },
       lesen: true, sperrGrund: "Nur die Materialverwaltung darf die Verbrauchsart eines Artikels festlegen" });
-    expect(h).not.toContain("<select");
+    expect(h).not.toContain('aria-haspopup="listbox"');
     expect(h).toContain("Verbrauchsmaterial");
     expect(h).toContain("durch Verbrauch ausgebucht");
     expect(h).toContain("6 Stk");
