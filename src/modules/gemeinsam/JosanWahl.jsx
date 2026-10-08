@@ -1,3 +1,6 @@
+// Wortlaut 459 : « Partt dans l app ou c est comme ca doit etre rapidement
+// corriger » (Wilfrid, CEO). Les listes de choix natives ne paraissent plus
+// dans l'app ; ce module en est la loi écrite.
 // ============================================================
 //  CLAUSE 459 — UNE LISTE DE CHOIX DE LA MAISON, À LA PLACE DE CELLE DU
 //  SYSTÈME.

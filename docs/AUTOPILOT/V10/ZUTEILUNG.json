@@ -352,7 +352,11 @@
   "465": "FENSTER-Import (w440-import: Helfer ATWS ist weder HiB noch ATWS BED)",
   "466": "FENSTER-Import (w440-import: Helfer ATWS ist Arbeiter, 200 ARB)",
   "467": "FENSTER-Import (w440-import: der Arbeiter steigt nicht in den Leistungsnachweis, aber in den Lohn)",
-  "468": "FENSTER-Koordination (Lot A der Abdeckung annulliert)"
+  "468": "FENSTER-Koordination (Lot A der Abdeckung annulliert)",
+  "469": "FENSTER-Wochenplan (jede Miniatur eines Baustellenkastens gleich hoch, die Liste scrollt darin)",
+  "470": "FENSTER-Koordination (Kette 7 startet, sobald Kette 6 fertig ist, mit der Eingangstuer im Staging)",
+  "471": "FENSTER-Koordination (die Roten der Kette 6 werden korrigiert, die Kette deployt)",
+  "472": "FENSTER-Koordination (Los H der Seitenabdeckung bremst kein Deployment, es geht in der letzten Kette mit)"
  },
  "defekte": {
   "n339": "R23",
