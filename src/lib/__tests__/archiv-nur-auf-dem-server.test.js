@@ -23,8 +23,24 @@
 // ============================================================
 import { describe, it, expect, beforeEach, afterEach, vi } from "vitest";
 
+// ============================================================
+//  08.10.2026 · clause 480 — MÊME DOCTRINE, SUR UNE CLEF QUI A CHANGÉ DE NOM.
+//
+//  L'archive ne vit plus dans UNE valeur réécrite à chaque acte (1,46 Mo en
+//  production, mesuré le 08.10) : le débordement part dans la TRANCHE DU JOUR
+//  de l'entrée (`state:eventlog_archiv_tag_<date>`, lib/verlauf.js). Ce que ce
+//  banc garde reste vrai et reste gardé — pas de copie locale, et jamais
+//  d'écriture par-dessus un repli — mais la clef sur laquelle il faut couper
+//  le réseau est désormais la TRANCHE, et non l'ancienne clef unique. Couper
+//  l'ancienne ne prouverait plus rien : plus personne ne l'écrit, et c'est
+//  justement ce qu'un témoin vérifie ici (elle doit rester INTACTE).
+// ============================================================
 const EVENTLOG_MAX = 500;   // lib/verlauf.js, fenêtre vive
 const EVENTLOG_KEY = "state:eventlog", EVENTLOG_ARCHIV_KEY = "state:eventlog_archiv";
+// La date est celle que porte `eintraege()` plus bas : c'est l'horodatage de
+// l'entrée qui nomme sa tranche, donc le banc la nomme de la même façon.
+const TAG_PRAEFIX = "state:eventlog_archiv_tag_";
+const TAG_KEY = TAG_PRAEFIX + "2026-10-07";
 
 let alterWindow, alterLocal, daten, coupees, lectureCoupee, lokal;
 let setDemo, sGet, frischGelesen, logEreignis;
@@ -33,6 +49,11 @@ beforeEach(async () => {
   alterWindow = globalThis.window; alterLocal = globalThis.localStorage;
   daten = new Map(); coupees = new Set(); lectureCoupee = new Set(); lokal = new Map();
   globalThis.localStorage = {
+    // 08.10.2026 — `length` et `key()` : depuis la clause 480, le nettoyage du
+    // miroir balaie AUSSI les tranches, et il les cherche en parcourant le
+    // disque. Sans ces deux-là, la doublure ne jouait pas ce parcours.
+    get length() { return lokal.size; },
+    key: (i) => [...lokal.keys()][i] ?? null,
     getItem: (k) => (lokal.has(k) ? lokal.get(k) : null),
     setItem: (k, v) => { lokal.set(k, String(v)); },
     removeItem: (k) => { lokal.delete(k); },
@@ -50,6 +71,16 @@ beforeEach(async () => {
         const version = (jetzt || 0) + 1;
         daten.set(key, { value, version });
         return { version };
+      },
+      // 08.10.2026 · clause 480 — la porte par préfixe (supabase.js), que la
+      // lecture de l'archive et le compteur du seuil empruntent désormais.
+      async getPraefix(praefix) {
+        if (coupees.has(praefix) || lectureCoupee.has(praefix)) throw new Error("Failed to fetch");
+        const zeilen = [...daten.entries()]
+          .filter(([k]) => k.startsWith(praefix))
+          .map(([k, r]) => ({ key: k, value: r.value }))
+          .sort((a, b) => (a.key < b.key ? -1 : a.key > b.key ? 1 : 0));
+        return { zeilen, abgeschnitten: false };
       },
     },
     addEventListener() {}, removeEventListener() {}, dispatchEvent() { return true; },
@@ -127,22 +158,38 @@ describe("frischGelesen", () => {
 });
 
 describe("KETTE · logEreignis ne réécrit jamais l'archive sur un repli", () => {
-  it("archive illisible mais écriture ouverte : elle reste intacte au serveur, et rien ne sort de la fenêtre vive", async () => {
+  it("tranche illisible mais écriture ouverte : rien ne sort de la fenêtre vive", async () => {
     // Le cas qui détruisait : la lecture tombe (repli `[]`, plus de miroir),
-    // l'écriture passe — sans version connue, donc sans condition.
+    // l'écriture passe — sans version connue, donc sans condition. Depuis la
+    // clause 480, la clef que l'archivage lit et réécrit est la TRANCHE DU
+    // JOUR ; c'est donc elle qu'on coupe. Le danger n'a pas bougé d'un pouce :
+    // écrire le débordement par-dessus un repli `[]` effacerait la journée.
     serveur(EVENTLOG_KEY, eintraege(EVENTLOG_MAX));
-    serveur(EVENTLOG_ARCHIV_KEY, eintraege(1200, 10000));
-    lectureCoupee.add(EVENTLOG_ARCHIV_KEY);
+    serveur(TAG_KEY, eintraege(1200, 10000));
+    lectureCoupee.add(TAG_KEY);
     await logEreignis({ aktion: "probe_neu", akteur: "Banc", domaene: "system" });
-    expect(lire(EVENTLOG_ARCHIV_KEY), "les 1 200 archives réelles sont toujours là").toHaveLength(1200);
+    expect(lire(TAG_KEY), "les 1 200 entrées réelles du jour sont toujours là").toHaveLength(1200);
     expect(lire(EVENTLOG_KEY), "la fenêtre garde tout, débordement compris").toHaveLength(EVENTLOG_MAX + 1);
   });
 
-  it("archive relue au serveur : le débordement la rejoint, comme avant", async () => {
+  it("tranche relue au serveur : le débordement la rejoint", async () => {
+    serveur(EVENTLOG_KEY, eintraege(EVENTLOG_MAX));
+    serveur(TAG_KEY, eintraege(1200, 10000));
+    await logEreignis({ aktion: "probe_neu", akteur: "Banc", domaene: "system" });
+    expect(lire(TAG_KEY)).toHaveLength(1201);
+    expect(lire(EVENTLOG_KEY)).toHaveLength(EVENTLOG_MAX);
+  });
+
+  it("témoin de la clause 480 : l'ancienne clef unique n'est PLUS JAMAIS écrite", async () => {
+    // C'est le correctif lui-même. L'archive des temps anciens se lit encore
+    // (banc `clause-480-schreiblast`), et elle ne bouge plus : à chaque acte,
+    // c'est 1,46 Mo que la base ne reçoit plus.
     serveur(EVENTLOG_KEY, eintraege(EVENTLOG_MAX));
     serveur(EVENTLOG_ARCHIV_KEY, eintraege(1200, 10000));
+    const version = daten.get(EVENTLOG_ARCHIV_KEY).version;
     await logEreignis({ aktion: "probe_neu", akteur: "Banc", domaene: "system" });
-    expect(lire(EVENTLOG_ARCHIV_KEY)).toHaveLength(1201);
-    expect(lire(EVENTLOG_KEY)).toHaveLength(EVENTLOG_MAX);
+    expect(lire(EVENTLOG_ARCHIV_KEY), "intacte").toHaveLength(1200);
+    expect(daten.get(EVENTLOG_ARCHIV_KEY).version, "et pas une écriture dessus").toBe(version);
+    expect(lire(TAG_KEY), "le débordement est allé dans la tranche du jour").toHaveLength(1);
   });
 });
