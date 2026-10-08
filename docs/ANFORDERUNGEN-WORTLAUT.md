@@ -9210,3 +9210,32 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
 « tu as corriger? » (08.10.2026, Wilfrid, CEO, à 17 h 17, dans la fenêtre de coordination, avec la même capture de la liste des semaines écrasée en colonne, en production)
 
 [Clause 512, exécution, posée sur le socle le 08.10.2026 à 17 h 25 (avance rapide de origin/w512-listen-breite, dcffa589f, agent Fable 5.1, trois commits : cf4e0229f la mesure d'avant et la sonde, 1196056df la correction, dcffa589f la revue d'après). DEUX CAUSES, l'une derrière l'autre, prouvées par le résolveur de cascade : ① en production (sans 511) la feuille vivait sous son bouton dans la barre .wp, et la règle .wp button{width:34px;height:36px} écrite pour les flèches habillait chaque ligne de la liste, pendant que .jw-zeile-t{overflow-wrap:break-word} repliait le libellé caractère par caractère : la capture de Wilfrid à la lettre ; même mécanique dans la modale Sollbesetzung ; le lot 511 (portail dans body) sort déjà la feuille de ces conteneurs ; ② sur le socle avec 511, la feuille prenait la largeur du bouton et rien d'autre : Lohnsteuerklasse bouton 58 px pour un texte de 302, Wirkung 220 pour 323, Funktionsliste 148 pour 247 ; 34 listes distinctes repliées (71 relevés). CE QUI CHANGE, dans JosanWahl à la source : la feuille mesure la ligne la plus longue (canvas), loi blattBreite : au moins la largeur du bouton, au moins le contenu plus 60, au plus la fenêtre moins 16 px de chaque côté, décalée à gauche devant le bord droit ; lignes en nowrap avec ellipse et texte entier en title ; 36 px la ligne au bureau, 44 au téléphone (bloc WORTLAUT 512 en fin de styles.js, après 513) ; le tiroir du téléphone garde sa pleine largeur ; aucune ancre renommée, aucune couleur ; empreinte de cascade 0 changement sur 489, 474, 495, 507. LA REVUE (sonde wortlaut-512-listen-revue.mjs, table docs/AUTOPILOT/LISTEN-512/REVUE.md, captures avant et après) : profil Administrator (il porte les 63 vues du menu, donc toutes les listes), Mitarbeiter, modale Sollbesetzung, bureau 1 280 x 900 et téléphone 390 x 844 : avant 466 listes mesurées, 91 en défaut (71 repliées, 20 qui dépassent le bas) ; après 418 mesurées, 0 en défaut ; les 20 « dépasse le bas » et 42 « hors fenêtre » d'après sont la même liste dans un dépliant hors d'atteinte de la sonde, limite de sonde et non défaut de rendu ; le vrai compte : 71 relevés repliés vers 0 ; après, Woche wählen 320 px et lignes de 36, Sollbesetzung 364 x 390 dans body avec « 175 SA W » sur une ligne et la dernière ligne qui répond au clic, Lohnsteuerklasse 370 px pour un bouton de 58. Aucune autre erreur de rendu sur ces écrans. Non livré : la passe des quatorze autres profils (mêmes composants, plus de deux heures par phase), commande laissée. Bancs : 33 fichiers, 822 tests verts, banc neuf wortlaut-512-josanwahl-breite (14) ; eslint zéro. Coordination : une première fusion locale avait laissé des marqueurs de conflit dans styles.js (une chaîne gabarit s'importe même en conflit) ; rattrapée avant le push, la branche rebasée de l'agent prise à la place (513 puis 512 en fin de feuille). Chaîne 14.]
+
+« ouvre le server...tume montre comment unterschreiben..il ya pasl ecran....ce que u vois n est que pour la demo.. » (08.10.2026, Wilfrid, CEO, à 17 h 25, dans la fenêtre de coordination) puis « ok va y » et « montre moicomment on signe » (17 h 30)
+
+[→ (516) EN PRODUCTION, SUR LES VRAIES DONNÉES, IL N'Y A TOUJOURS PAS
+   D'ÉCRAN POUR SIGNER : CE QUI MARCHE NE MARCHE QU'EN DÉMO. Reçu le
+   08.10.2026. Vu par la coordination dans le navigateur, serveur local sur le
+   socle (tous les lots jusqu'à 513) relié à la base de production, Wilfrid
+   connecté lui-même en Disposition : KW 42, 35 Schichten, « 35 OHNE LN »,
+   « 0/35 Boxen komplett », onglet Dateien « Keine LN-Dateien gespeichert »,
+   onglet LNW-Vorbereitung qui attend un chemin manuel en quatre pas
+   (Baustelle wählen, Akte anlegen falls es noch keine gibt, Vorbereitung
+   anlegen und prüfen, Zur Unterschrift senden). Donc la dérivation
+   automatique du lot 507 (planFolger) n'a rien produit sur la production :
+   aucun document n'existe, aucun Mitarbeiter ne peut signer. La démo
+   semait les documents (484), d'où « ce que tu vois n'est que pour la
+   démo ». Exécution, urgente, agent Fable 5.1 : ① mesurer POURQUOI
+   planFolger ne dérive rien sur les vraies données (ne part qu'à un
+   changement du plan et non au chargement ; exige une Akte ou un LN-Zeitraum
+   « angenommen » (state:ln) que personne n'a posé ; exige un Kunde avec un
+   LNW-Typ ; porte de la Dokumentenablage refusée au profil ; ou ne s'exécute
+   pas du tout en production) ; ② corriger pour que, sur les vraies données,
+   chaque Schicht du plan ait son Leistungsnachweis dérivé du template de son
+   Kunde sans aucun geste de la Dispo (Zeitraum proposé pris par défaut, Akte
+   créée au besoin, Vorbereitung dérivée), que les écrans Leistungsnachweise
+   le comptent (OHNE LN tombe à 0, Boxen komplett monte), et que la Sakra et
+   le Mitarbeiter voient « Zur Unterschrift » ; ③ prouver sur une COPIE des
+   vraies données de la KW 42 injectée dans le harnais local (sauvegarde de la
+   clause 377 ou plan à blanc 515), jamais en écrivant en production ; puis
+   chaîne immédiate.]
