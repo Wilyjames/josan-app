@@ -8578,3 +8578,15 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    sans la branche w455-lot-h ; elle se fusionne et se déploie en dernier.]
 
 [SIXIÈME CHAÎNE FAITE, 08.10.2026 à 3 h 58 : tête d9d8d1137 (le socle de la nuit entier, lots C, D, E, F, G, dossiers, signature, import, JosanWahl, menu, AuthGate compris), suite complète sur 1fcf9693e de 2 h 54 à 3 h 28 (34 minutes, 20 fichiers rouges corrigés en amont, 356 tests rejoués verts), build et lint à zéro, deploy:beide EXIT=0 de 3 h 56 à 3 h 58, paquet index-dMrSdiLm.js, staging Version 62961652, production Version 603aceac, sonde : 226 morceaux et toutes les marques sur les deux mondes, identiques (428, 429). Un banc reste rouge hors du paquet servi : n298 ⑪, parce que core.hooksPath de C:\Users\wilfr\josan-app a été réécrit en chemin absolu par un agent ; la commande `git config core.hooksPath scripts/githooks` revient à Wilfrid (refusée au classifieur). Le lot H (Seitenabdeckung, ee288d01b) est fusionné ensuite pour la chaîne 7, la dernière (470, 472).]
+
+« oui on doit aller a 100%..c est imperatif et obligatoire..creer les ecrans manquant etc.. » (08.10.2026, Wilfrid, CEO, à 4 h 05, sur la Seitenabdeckung à 523 vertes, 135 rouges, 30 non jouées)
+
+[→ (473) LA SEITENABDECKUNG VA À 100 % : IMPÉRATIF ET OBLIGATOIRE ; LES ÉCRANS
+   MANQUANTS SE CRÉENT. Reçu le 08.10.2026. Lot H2 : chaque recette rouge
+   devient verte par la bonne voie (sonde corrigée, précondition posée dans
+   le monde semé par les portes de l'app, écran ou geste créé quand l'app
+   manque), les 30 recettes des écrans neufs s'écrivent et se jouent, les 14
+   bloquées reçoivent leur précondition ; les seules exceptions admises sont
+   celles qui demandent une décision de Wilfrid, nommées une par une ; le
+   témoin src/diagnose/seiten-abdeckung.json fait foi et se commite sur la
+   tête déployée.]
