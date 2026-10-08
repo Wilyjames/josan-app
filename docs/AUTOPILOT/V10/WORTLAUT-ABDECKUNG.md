@@ -2,23 +2,19 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-10-08 06:59.
+Compile le 2026-10-08 11:38.
 
 ## Le compte
 
-471 entrees marquees dans le Wortlaut, dont 5 aux numeros
+485 entrees marquees dans le Wortlaut, dont 5 aux numeros
 ambigus d'avant la numerotation continue (section dediee). Sur les
-autres, 461 portent au moins une preuve (citation au code
-livre, Revier a la table, dossier) ; 5 n'en portent AUCUNE : la
+autres, 480 portent au moins une preuve (citation au code
+livre, Revier a la table, dossier) ; 0 n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
 ## Les regles sans preuve
 
-461 : LES CLAUSES 458, 459 ET 460 SONT PROGRAMMÉES PAR DES AGENTS. Reçu le
-479 : LE TEST D'ENTREPRISE DE QUATORZE JOURS EST REPRIS POUR L'APP
-480 : AUCUNE NOUVELLE DONNÉE N'ENTRE ; LE TEST UTILISE LES SEMIS QUI
-481 : LE TEST SE PRÉPARE ET SE JOUE PAR DES AGENTS SONNET 5 ET OPUS 5,
-482 : LES DÉCISIONS DU TEST SE PRENNENT SELON MA PROPOSITION. Reçu le
+(aucune)
 
 ## Les numeros ambigus par construction (lecon G4)
 
@@ -411,10 +407,10 @@ Modules de src/modules sans UNE citation du Wortlaut :
 | 390 | LE PROFIL VERWALTUNG INVITE LES MITARBEITER, ET EUX SEULS — JAMAIS LES | — | 3 | — |
 | 391 | L'INVITATION EST BLOQUÉE APRÈS UN ENVOI GROUPÉ : ELLE DOIT REDEVENIR | — | 3 | — |
 | 392 | LES MIGRATIONS SE FONT PAR CETTE FENÊTRE (LE MAGASIN DU WÖRTERBUCH ET | — | 2 | — |
-| 393 | LE MODE CLIENT PASSE EN ALLEMAND DÈS QU'IL S'OUVRE ET REVIENT À LA | — | 4 | — |
+| 393 | LE MODE CLIENT PASSE EN ALLEMAND DÈS QU'IL S'OUVRE ET REVIENT À LA | — | 5 | — |
 | 394 | AUCUNE COMMANDE N'EST LAISSÉE À WILFRID : CETTE FENÊTRE CORRIGE TOUT | FENSTER-Koordination (Regel der Kette: keine Kommandos an Wilfrid, Freigabe per Klick) | 0 | — |
 | 395 | UNE SESSION INACTIVE PENDANT VINGT-CINQ MINUTES SE FERME TOUTE SEULE. | — | 1 | — |
-| 396 | LES LOTS Q5, Q6 ET Q7 DU CONCEPT QUALITÄTSMANAGEMENT ENTRENT DANS CE DÉPLOIEMENT-CI, ENSEMBLE. | FENSTER-Koordination (Umschaltung: Q5 bis Q7 zusammen, eine Fusion) | 11 | — |
+| 396 | LES LOTS Q5, Q6 ET Q7 DU CONCEPT QUALITÄTSMANAGEMENT ENTRENT DANS CE DÉPLOIEMENT-CI, ENSEMBLE. | FENSTER-Koordination (Umschaltung: Q5 bis Q7 zusammen, eine Fusion) | 12 | — |
 | 397 | LE LECTEUR DE LA DISPO EST ADAPTÉ À « EINSATZPLANUNG DISPO 2026 (3).XLSX », | FENSTER-Wochenplan (Dispo-Leser fuer diese Datei; Beweis wortlaut-377-dieses-blatt) | 0 | — |
 | 398 | TOUS LES ROUGES SE CORRIGENT EN AMONT DE LA CHAÎNE, PAS APRÈS. | FENSTER-Koordination (Regel der Kette: alle Roten vor der Kette) | 0 | — |
 | 399 | LE WOCHENPLAN DISPOSE COMME LE CLASSEUR EXCEL : MINIATURES À ÉCART IDENTIQUE, DE MÊME TAILLE, PLUS PREMIUM, ET | FENSTER-Wochenplan (Raster 399 bis 412, Umsetzung auf wp-399-402) | 2 | — |
@@ -428,7 +424,7 @@ Modules de src/modules sans UNE citation du Wortlaut :
 | 407 | L'APPLICATION A UN SYSTÈME DE NAVIGATION TRÈS MODERNE, PROFESSIONNEL ET TRÈS POUSSÉ. | FENSTER-Reprise (Konzept Navigation, Lose N1 bis N6) | 15 | — |
 | 408 | LE LN-MANAGEMENT PEUT OUVRIR L'AKTE LUI-MÊME, ET UN GUIDE LUI DIT LES | — | 3 | — |
 | 409 | LA VERWALTUNG INVITE LES MITARBEITER, ET LE SERVEUR L'ACCEPTE. | FENSTER-Wochenplan (Einladung: Edge Function admin-accounts in Produktion zu deployen) | 0 | — |
-| 410 | LA LEISTUNGSNACHWEIS-VORBEREITUNG PREND LE DERNIER ÉTAT MODIFIÉ, D'OÙ QU'IL VIENNE ; TOUT SE RECALCULE À CHAQUE | — | 18 | — |
+| 410 | LA LEISTUNGSNACHWEIS-VORBEREITUNG PREND LE DERNIER ÉTAT MODIFIÉ, D'OÙ QU'IL VIENNE ; TOUT SE RECALCULE À CHAQUE | — | 19 | — |
 | 411 | LA COLONNE « BAUSTELLE » DU WOCHENPLAN DISPARAÎT : SES PARAMÈTRES VIVENT DANS LE KASTEN DE LA BAUSTELLE. | FENSTER-Wochenplan (Raster 399 bis 412, Umsetzung auf wp-399-402) | 5 | — |
 | 412 | LE WOCHENPLAN EST TROP GROSSIER ET TROP LAID SUR L'ÉCRAN DE TRAVAIL : IL DEVIENT STYLÉ ET RAFFINÉ, RESPONSIVE E | FENSTER-Wochenplan (Raster 399 bis 412, Umsetzung auf wp-399-402) | 1 | — |
 | 413 | DANS LE DÉTAIL D'UNE SCHICHT, UN MATÉRIEL PEUT PORTER PLUSIEURS STATUTS (AUFBAU, VORHALTUNG, ABBAU, AUFBAU UND | — | 6 | — |
@@ -460,7 +456,7 @@ Modules de src/modules sans UNE citation du Wortlaut :
 | 439 | CE QUE LA COORDINATION FAIT MAINTENANT ET TOUT CE QUI RESTE EST CONFIÉ | FENSTER-Koordination (alles Verbleibende den Agenten anvertraut) | 0 | — |
 | 440 | L'IMPORT DE L'EINSATZPLANUNG DANS L'APP S'ADAPTE AU CLASSEUR | FENSTER-Import (w440-import: der Import der Einsatzplanung passt sich der Mappe an) | 2 | — |
 | 441 | AU CRAN 140 % LE MENU DE GAUCHE PERD SA TENUE, ET LA LARGEUR DU MENU | — | 2 | — |
-| 442 | PARTOUT DANS L'APP, Y COMPRIS « JOSAN DENKT MIT », UN SYSTÈME DE | FENSTER-Scroll (scroll442: Standardgroesse und Scrollen ueberall, Josan denkt mit eingeschlossen) | 6 | — |
+| 442 | PARTOUT DANS L'APP, Y COMPRIS « JOSAN DENKT MIT », UN SYSTÈME DE | FENSTER-Scroll (scroll442: Standardgroesse und Scrollen ueberall, Josan denkt mit eingeschlossen) | 7 | — |
 | 443 | TOUT EST PREMIUM, ULTRA BEAU ET RAFFINÉ. Reçu le 07.10.2026, dans la | FENSTER-Scroll (scroll442: alles premium, ultra schoen, raffiniert) | 4 | — |
 | 444 | LE COMPTE MITARBEITER ET LA DISPO SONT REDESSINÉS, EN VERSION MOBILE | FENSTER-Dispo (dispo444 und w444-mitarbeiter: Mitarbeiterkonto und Dispo neu gezeichnet) | 5 | — |
 | 445 | L'APPLICATION EST CONSACRÉE AU SEIGNEUR JÉSUS-CHRIST, LE DIEU DE | FENSTER-Koordination (die Widmung, im Kern als Quellkommentar) | 1 | — |
@@ -479,7 +475,7 @@ Modules de src/modules sans UNE citation du Wortlaut :
 | 458 | LA FONCTION VOCALE DU JOSAN-ASSISTENT NE FONCTIONNE PAS ET DOIT ÊTRE | — | 2 | — |
 | 459 | LES LISTES DE CHOIX NATIVES NE PARAISSENT PLUS DANS L'APP : UNE | — | 16 | — |
 | 460 | LA GESTION DES AUTORISATIONS DE L'APPAREIL EST REPRISE : APPAREIL | — | 2 | — |
-| 461 | LES CLAUSES 458, 459 ET 460 SONT PROGRAMMÉES PAR DES AGENTS. Reçu le | — | 0 | — |
+| 461 | LES CLAUSES 458, 459 ET 460 SONT PROGRAMMÉES PAR DES AGENTS. Reçu le | FENSTER-Koordination (die Klauseln 458, 459 und 460 werden von Agenten programmiert) | 0 | — |
 | 462 | LES PROTOKOLLE AUSSI : ON DÉFILE PARTOUT, POUR QUE RIEN NE SOIT TROP | — | 2 | — |
 | 463 | IMPORT DE L'EINSATZPLANUNG, TROIS RÈGLES : ① « ABSPERRPOSTEN » EST | — | 3 | — |
 | 464 | « HELFER ATWS » ET « ATWS HELFER » NE SONT PAS HIB (375). Reçu le | FENSTER-Import (w440-import: Helfer ATWS ist nicht HiB) | 1 | — |
@@ -492,16 +488,30 @@ Modules de src/modules sans UNE citation du Wortlaut :
 | 471 | LES ROUGES DE LA CHAÎNE 6 SE CORRIGENT ET LA CHAÎNE DÉPLOIE. Reçu le | FENSTER-Koordination (die Roten der Kette 6 werden korrigiert, die Kette deployt) | 0 | — |
 | 472 | LE LOT H (SEITENABDECKUNG) NE FREINE AUCUN DÉPLOIEMENT : ON NE | FENSTER-Koordination (Los H der Seitenabdeckung bremst kein Deployment, es geht in der letzten Kette mit) | 0 | — |
 | 473 | LA SEITENABDECKUNG VA À 100 % : IMPÉRATIF ET OBLIGATOIRE ; LES ÉCRANS | FENSTER-Koordination (Los H2: die Seitenabdeckung geht auf 100 %, fehlende Bildschirme entstehen) | 0 | — |
-| 474 | L'APPLICATION EST RESPONSIVE AU TÉLÉPHONE EN MODE VERTICAL. Reçu le | FENSTER-Koordination (das Telefon im Hochformat: die App ist responsive) | 0 | — |
+| 474 | L'APPLICATION EST RESPONSIVE AU TÉLÉPHONE EN MODE VERTICAL. Reçu le | FENSTER-Koordination (das Telefon im Hochformat: die App ist responsive) | 8 | — |
 | 475 | AU MOMENT DE LA SIGNATURE, LA SAKRA COMME LE BAUÜBERWACHER VOIENT LE | FENSTER-Koordination (bei der Unterschrift sehen SAKRA und Bauüberwacher das Dokument; kein Fenster Dokument) | 8 | — |
 | 476 | LA RESPIRATION DU MENU EST ACCEPTÉE TELLE QUELLE, ET LA CHARTE DU | FENSTER-Koordination (die Atmung des Menues ist angenommen, die Charta des Menues geschlossen; kein Fenster Menue) | 0 | — |
 | 477 | LE SYSTÈME DE NOTIFICATION ET LES MIGRATIONS SONT EXAMINÉS ; SI TOUT | FENSTER-Koordination (Benachrichtigungssystem und Migrationen pruefen, verbessern wenn noetig) | 7 | — |
 | 478 | LA SEITENABDECKUNG N'EST PAS DANS LA CHAÎNE 7 : ELLE PART À PART, PAR | FENSTER-Koordination (die Seitenabdeckung ist nicht in Kette 7, sie geht in eigener Kette) | 0 | — |
-| 479 | LE TEST D'ENTREPRISE DE QUATORZE JOURS EST REPRIS POUR L'APP | — | 0 | — |
-| 480 | AUCUNE NOUVELLE DONNÉE N'ENTRE ; LE TEST UTILISE LES SEMIS QUI | — | 0 | — |
-| 481 | LE TEST SE PRÉPARE ET SE JOUE PAR DES AGENTS SONNET 5 ET OPUS 5, | — | 0 | — |
-| 482 | LES DÉCISIONS DU TEST SE PRENNENT SELON MA PROPOSITION. Reçu le | — | 0 | — |
+| 479 | LE TEST D'ENTREPRISE DE QUATORZE JOURS EST REPRIS POUR L'APP | FENSTER-Koordination (der Unternehmenstest von vierzehn Tagen wird fuer die App wieder aufgenommen, Konzept LAUF 3) | 0 | — |
+| 480 | AUCUNE NOUVELLE DONNÉE N'ENTRE ; LE TEST UTILISE LES SEMIS QUI | FENSTER-Koordination (Unternehmenstest LAUF 3: keine neuen Daten, der Test nutzt die vorhandenen Saaten) | 0 | — |
+| 481 | LE TEST SE PRÉPARE ET SE JOUE PAR DES AGENTS SONNET 5 ET OPUS 5, | FENSTER-Koordination (Unternehmenstest LAUF 3: Vorbereitung und Spiel durch Agenten) | 0 | — |
+| 482 | LES DÉCISIONS DU TEST SE PRENNENT SELON MA PROPOSITION. Reçu le | FENSTER-Koordination (Unternehmenstest LAUF 3: die Entscheidungen folgen dem Vorschlag) | 0 | — |
 | 483 | CHAQUE CHAÎNE DÉPLOIE AUSSI EN PRODUCTION, ET LA COORDINATION | FENSTER-Koordination (jede Kette deployt auch in Produktion, die Koordination geht weiter) | 0 | — |
-| 484 | LA CHAÎNE 8 MET À JOUR LES DONNÉES DE DÉMO POUR TOUTES LES FONCTIONS | FENSTER-Koordination (Kette 8: die Demodaten fuer alle Funktionen, die Demo erklaert die ganze App) | 0 | — |
+| 484 | LA CHAÎNE 8 MET À JOUR LES DONNÉES DE DÉMO POUR TOUTES LES FONCTIONS | FENSTER-Koordination (Kette 8: die Demodaten fuer alle Funktionen, die Demo erklaert die ganze App) | 3 | — |
 | 485 | L'ORDRE DES CHAÎNES : LA CHAÎNE 7 (EN COURS) PORTE LE SOCLE DE LA | FENSTER-Koordination (Kette 8 die Demodaten, Kette 9 die Seitenabdeckung) | 0 | — |
 | 486 | LE FILM VIDÉO DU MITARBEITER NE FAIT PAS PARTIE DE LA CHAÎNE 7 NI | FENSTER-Koordination (der Film des Mitarbeiters ist weder in Kette 7 noch 7 bis, er kommt direkt vor der Seitenabdeckung) | 0 | — |
+| 487 | DÈS QUE LA CHAÎNE EST VERTE, ELLE PART EN PRODUCTION. Reçu le | FENSTER-Koordination (sobald die Kette gruen ist, geht sie in Produktion) | 0 | — |
+| 488 | LA CHAÎNE 7 BIS SE DÉPLOIE VITE. Reçu le 08.10.2026, application | FENSTER-Koordination (Kette 7 bis wird schnell deployt) | 0 | — |
+| 489 | LE COCKPIT : L'EFFET D'ÉCRAN INCURVÉ, PLUS PRÉSENT ET PLUS PREMIUM, SUR LA VERSION ACTUELLE, MONTRÉ AVANT DE PA | — | 2 | — |
+| 490 | LE PLANUNGSASSISTENT S'OUVRE REPLIÉ : TOUS LES JOURS FERMÉS PAR DÉFAUT, LA FLÈCHE LES OUVRE, ET « ERSATZ VORSCH | — | 1 | — |
+| 491 | LE FILM DU MITARBEITER NE VA PAS DANS L'APP : IL EST RETIRÉ DES | FENSTER-Film (der Film des Mitarbeiters geht nicht in die App, er wird zum Herunterladen uebergeben) | 0 | — |
+| 492 | LE FILM DU MITARBEITER EST À REFAIRE : LES CAPTURES D'ÉCRAN SONT | FENSTER-Film (der Film des Mitarbeiters wird neu gemacht, Aufnahmen premium, ein Video pro Thema) | 0 | — |
+| 493 | TOUS LES FILMS VIDÉO SE FONT AVEC FABLE 5.1 ; LES CAPTURES SONT | FENSTER-Film (alle Videofilme mit Fable 5.1, Aufnahmen premium) | 0 | — |
+| 494 | LE MENU DU BAS DU TÉLÉPHONE (LA BARRE DES ONGLETS DU MITARBEITER) N EST PAS BON. Reçu le 08.10.2026. Sur les ca | Los w495-ma-telefon (die untere Leiste des Telefons, Block WORTLAUT 495 am Ende von src/styles.js, Teil 3) | 0 | — |
+| 495 | SUR LE TÉLÉPHONE, L'APP DU MITARBEITER A L'AIR TROP SERRÉE ET | Los w495-ma-telefon (der Mitarbeiter am Telefon, modern und luftig, Block WORTLAUT 495 am Ende von src/styles.js, Kette 9) | 0 | — |
+| 496 | LE FILM DU MITARBEITER RESTE À LA FENÊTRE DU FILM, QUI CONTINUE | FENSTER-Film (der Film bleibt beim Fenster des Films, so viele kurze Videos wie noetig) | 0 | — |
+| 497 | LA SEITENABDECKUNG VA À 100 % DE CE QUI PEUT SE JOUER, SELON LA | FENSTER-Koordination (Los H2 und H3: Seitenabdeckung zu 100 % des Spielbaren, der Rest benannt) | 0 | — |
+| 498 | L ÉCRAN MITARBEITER AU TÉLÉPHONE REDESSINÉ (495) EST VALIDÉ PAR WILFRID : « C est top ». Reçu le 08.10.2026. Il | Los w495-ma-telefon (das neu gezeichnete Mitarbeiter-Telefon ist vom CEO angenommen, Block WORTLAUT 495, Kette 9) | 0 | — |
+| 499 | LE FILM N EST DANS AUCUNE CHAÎNE : IL N ENTRE PAS DANS L APP, IL EST REMIS À WILFRID ICI EN TÉLÉCHARGEMENT, ET | FENSTER-Film (der Film ist in keiner Kette, er wird dem CEO zum Herunterladen uebergeben) | 0 | — |
+| 500 | LA SEITENABDECKUNG NE PEUT PAS ÊTRE À 100 %, PARCE QUE DES RECETTES ONT BESOIN DES SEMIS QUI SONT SUR LE STAGIN | FENSTER-Koordination (Los H3: die Seitenabdeckung kann nicht 100 % erreichen, die Rezepte mit Staging-Saaten werden benannt) | 0 | — |
