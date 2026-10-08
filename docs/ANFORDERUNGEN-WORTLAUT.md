@@ -8747,3 +8747,35 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    (6ce9a8e7e), aucun commit, aucun fichier du film (scripts/handbuch/video-*,
    mp4, concept vidéo) ; le film reste dans sa fenêtre et son arbre
    josan-video jusqu'à son tour.]
+
+« c estdepuis qu il laufen..des  quil est vert il doit etre en prod » (08.10.2026, Wilfrid, CEO, à 7 h 14, dans la fenêtre du Wochenplan)
+
+[→ (487) DÈS QUE LA CHAÎNE EST VERTE, ELLE PART EN PRODUCTION. Reçu le
+   08.10.2026. Le vert n'est plus une fin en soi : il est le DÉCLENCHEUR du
+   déploiement, et l'attente entre les deux n'a pas lieu d'être. « depuis
+   qu'il laufen » dit la durée déjà passée à tourner, et c'est le reproche :
+   une suite qui tourne longtemps puis reste posée sans partir ne sert à
+   personne. Lecture avec les clauses 428 et 429 : « en prod » ne veut pas
+   dire la production SEULE, puisque les deux mondes portent le même paquet
+   morceau par morceau ; le vert déclenche donc `deploy:beide`, un seul
+   build, la garde du staging, le témoin, la garde de la production. Un
+   déploiement d'un seul monde reste soumis à un ordre explicite (428).
+   Lecture avec la clause 426 et la règle « non déployé = inexistant » : un
+   correctif vert et non déployé n'existe pas pour Wilfrid.]
+
+« la chaine 7b doit etre rapidement deployer » (08.10.2026, Wilfrid, CEO, à 7 h 15, dans la fenêtre du Wochenplan, en suite immédiate de la clause 487)
+
+[→ (488) LA CHAÎNE 7 BIS SE DÉPLOIE VITE. Reçu le 08.10.2026, application
+   nommée de la clause 487 à la chaîne en cours. État au moment de l'ordre,
+   relevé et non supposé : la TROISIÈME suite complète de la 7 bis tournait
+   depuis 7 h 03 (marqueur suite-kette7b.start sans .exit, journal écrit à
+   7 h 11) et ne portait QU'UN rouge, `n464-eine-const-vor-ihrer-zeile`,
+   déjà corrigé sur le socle par la coordination (5441b061a). L'ordre est
+   transmis mot pour mot à la fenêtre de coordination, qui tient le build de
+   la 7 bis ; la question « qui déploie » est tranchée entre les deux
+   fenêtres avant le geste, pour qu'il ne soit fait ni à deux ni à zéro. La
+   mesure d'écran des lots 444 ② et des couches .jd-*, qui attendait un
+   créneau navigateur, passe APRÈS le déploiement : un déploiement demandé
+   vite passe devant une vérification de dessin.]
+
+[Clause 488, exécution. CHAÎNE 7 BIS FAITE : c51237abf en ligne sur les deux mondes le 08.10.2026 à 7 h 31, paquet index-Cg01qEtX.js, Version IDs staging d83603af-4686-45ce-a7eb-764fb4880dbe et production dcfb5a2b-2771-4ed4-859e-946725a47057, dans la même commande deploy:beide (production deux secondes après le staging), arbre propre, DEPLOY_EXIT=0, témoin .deploy-zeuge.json. Trois suites complètes, une à la fois : 6e9207bd0 (13 fichiers rouges), 6ce9a8e7e (6), c51237abf (1 seul, n464, défaut du banc corrigé en 5441b061a et vert rejoué seul ; 29 465 tests passés) ; selon 487, aucun autre passage complet. Douze corrections posées en avance rapide sur le socle (bancs JosanWahl 459, R08, a5, D1, side-nav, n298 ⑭, n464, Kraftstoff euro(), ZUTEILUNG 474 à 486, DESIGN-PREMIUM sans tirets, flex-zeilen.json). Sondes, lancées plus de quatre minutes après le dépôt : les deux mondes servent index-Cg01qEtX.js et leur sw.js le porte ; 226 morceaux lisibles ; deux absences de marques sont des faux rouges de la liste (nurOriginal est un nom de module, dossier.link-kopieren n'existe pas, la vraie ancre nav.link-kopieren est présente). Porte d'entrée du staging mesurée dans un profil neuf à 375 et 1 280 px : choix de langue en JosanWahl, aucun select, pas de débordement. Vérifié par la coordination à 7 h 33 : josan-cockpit.de et www servent index-Cg01qEtX.js. Deux commits postérieurs au paquet, 5441b061a (un banc) et 6604d3129 (flex-zeilen.json), entrent dans la chaîne 8.]

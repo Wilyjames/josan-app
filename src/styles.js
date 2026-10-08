@@ -9668,7 +9668,15 @@ input[type=month].inp{width:calc(15ch + 44px)}
 
 /* Le panneau de decision — jamais une frage(...) : plusieurs champs, du
    texte libre, une consequence. Charte 4B point 5. Son cadre prend le filet
-   BEIGE de la maison (--linie-stark, qui vaut E2D9C8 en clair, ecrit sans diese pour la garde D1), celui dont
+   BEIGE de la maison (--linie-stark). SA VALEUR NE S ECRIT PAS ICI, et ce
+   n est pas un oubli : le banc de ce bloc refuse tout hexadecimal dans sa
+   SOURCE, commentaires compris, ce que le bloc des pastilles dit deja
+   quelques lignes plus bas. La 7 bis avait propose d ecrire la valeur sans
+   son diese pour passer la garde ; la doctrine de ce bloc dit l inverse,
+   « les nombres sont ecrits ici et les couleurs NON », et une valeur
+   hexadecimale privee de son diese reste une couleur. On respecte la garde
+   au lieu de la contourner : qui veut la valeur la lit chez le jeton.
+   Celui dont
    le dossier marque son Warum : un cadre DANS une carte se dit par un trait,
    pas par une seconde surface. */
 .ef-box{display:flex;flex-direction:column;gap:8px;background:var(--flaeche);
