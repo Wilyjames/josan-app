@@ -138,10 +138,32 @@ describe("W477 ④ la porte des fonctions", () => {
 });
 
 describe("W477 ⑤ chaque migration a son retour", () => {
+  // 08.10.2026 · W482 — LE LOT DES MIGRATIONS N'EST PLUS FERMÉ À TROIS. La
+  // porte du Statistiker (décision 3 du concept LAUF 3) entre par le même lot
+  // et suit la même forme : un fichier daté, idempotent, et son retour. La
+  // liste se tient donc TOUTE SEULE : chaque migration du 08.10 doit avoir le
+  // sien, celles d'aujourd'hui comme celles qui suivront. Une liste écrite à
+  // la main aurait laissé passer la quatrième sans le dire.
+  const DU_JOUR = DATEIEN.filter((f) => /^20261008\d{6}_/.test(f));
+  const RETOUR_DIR = join(RACINE, "docs/AUTOPILOT/MIGRATION-477/retour");
+
+  it("les migrations du 08.10.2026 sont celles que la coordination a posées", () => {
+    expect(DU_JOUR.map((f) => f.slice(0, 14))).toEqual([
+      "20261008100000", "20261008110000", "20261008120000", "20261008130000",
+    ]);
+  });
+
   it.each([
-    "20261008100000-retour-staging.sql", "20261008110000-retour.sql", "20261008120000-retour.sql",
+    "20261008100000-retour-staging.sql", "20261008110000-retour.sql",
+    "20261008120000-retour.sql", "20261008130000-retour.sql",
   ])("%s existe", (f) => {
-    expect(existsSync(join(RACINE, "docs/AUTOPILOT/MIGRATION-477/retour", f))).toBe(true);
+    expect(existsSync(join(RETOUR_DIR, f))).toBe(true);
+  });
+
+  it("aucune migration du 08.10 n'est sans retour", () => {
+    const noms = readdirSync(RETOUR_DIR);
+    expect(DU_JOUR.filter((f) => !noms.some((r) => r.startsWith(f.slice(0, 14) + "-retour"))))
+      .toEqual([]);
   });
 });
 

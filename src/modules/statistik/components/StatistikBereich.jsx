@@ -27,7 +27,8 @@ import { useLeitstand } from "../../kraftstoff/hooks.js";
 import { istGenehmigt, betragDerAnfrage } from "../../kraftstoff/logic.js";
 import { kostenKategorieLabel } from "../../verwaltung/logic.js";
 import { useStatistik } from "../hooks.js";
-import { lohnkostenRepository, LOHNKOSTEN_QK, agregatVon, mitLohnkosten } from "../lohnkosten.js";
+import { lohnkostenRepository, LOHNKOSTEN_QK, mitLohnkosten,
+  monateDerPeriode, agregatJeMonat, agregatAusMonaten, GRUND } from "../lohnkosten.js";
 // La garde du mois clos — la MÊME fonction que la porte, jamais une copie.
 // `statistikRepository` (04.09, ronde 7) : la reprise EN MASSE et le journal
 // du Leistungszeitraum passent par la porte, pas par un geste d'écran.
@@ -303,28 +304,59 @@ function useRentabilitaet({ data, fin, fuelwk, rechnreg, ist, st, ksAnfragen, pe
   //  Un chantier absent de l'agregat reste compte comme manquant : un agregat
   //  partiel ne se fait pas passer pour un agregat complet.
   // ============================================================
-  const lkQ = useQuery({ queryKey: LOHNKOSTEN_QK, queryFn: () => lohnkostenRepository.liste() });
+  // 08.10.2026 · W482, decision 3 du concept LAUF 3 — LE TRANSPORT PASSE PAR
+  // LA PORTE ETROITE. Les mois que la periode affichee recouvre EXACTEMENT ;
+  // `null` pour « Tag » et « Woche », qui ne se recomposent pas a partir de
+  // mois (voir l'en-tete de ../lohnkosten.js : la semaine d'un homme seul sur
+  // un chantier est, elle aussi, un salaire).
+  const monate = useMemo(
+    () => monateDerPeriode(periode, anker, roh.geld ? roh.geld.all : []),
+    [periode, anker, roh.geld]);
 
-  const fertig = useMemo(() => {
-    if (!roh.lohnDatenFehlen) return { ...roh, ausAgregat: false, fehlend: 0, agregatTs: null };
-    const ag = (lkQ.data || {})[roh.res && roh.res.ankerKey];
-    if (!ag) return { ...roh, ausAgregat: false, fehlend: (roh.res && roh.res.zeilen ? roh.res.zeilen.length : 0), agregatTs: null };
-    const { res: ergaenzt, fehlend } = mitLohnkosten(roh.res, ag);
-    return { ...roh, res: ergaenzt, ausAgregat: true, fehlend, agregatTs: ag._ts || null };
-  }, [roh, lkQ.data]);
-
-  //  LE DEPOT. Il n'a lieu que chez qui CALCULE vraiment (taux en main), et
-  //  `hinterlegen` ne reecrit rien si le contenu n'a pas bouge : un ecran
-  //  qu'on ouvre dix fois n'ecrit pas dix fois.
-  const ankerKey = roh.res && roh.res.ankerKey;
+  //  LE DEPOT. Il n'a lieu que chez qui CALCULE vraiment (taux en main), mois
+  //  par mois, avec le nombre de tetes de chaque cellule ; `monateHinterlegen`
+  //  ne reecrit rien si le contenu n'a pas bouge : un ecran qu'on ouvre dix
+  //  fois n'ecrit pas dix fois.
   useEffect(() => {
-    if (roh.lohnDatenFehlen || !ankerKey || !roh.res || !(roh.res.zeilen || []).length) return;
+    if (roh.lohnDatenFehlen || !monate || !monate.length || !roh.geld) return;
     let vivant = true;
-    lohnkostenRepository.hinterlegen(ankerKey, agregatVon(roh.res.zeilen))
+    lohnkostenRepository.monateHinterlegen(agregatJeMonat({
+      einsaetze: roh.geld.all, lohnBy: roh.geld.lohnBy, lohnTeile: roh.geld.lohnTeileBy, monate,
+    }))
       .then((r) => { if (vivant && r && r.geschrieben) queryClient.invalidateQueries({ queryKey: LOHNKOSTEN_QK }); })
       .catch(() => {});   // un depot qui echoue ne casse pas une lecture
     return () => { vivant = false; };
-  }, [ankerKey, roh.lohnDatenFehlen, roh.res]);
+  }, [monate, roh.lohnDatenFehlen, roh.geld]);
+
+  //  LA LECTURE. Seul celui qui n'a PAS les taux la demande, et seulement pour
+  //  des mois. Un refus du serveur n'est pas un zero : il remonte, et l'ecran
+  //  garde ses « ? » avec le motif.
+  const lkQ = useQuery({
+    queryKey: [...LOHNKOSTEN_QK, monate ? monate.join(",") : "-"],
+    enabled: !!(roh.lohnDatenFehlen && monate && monate.length),
+    queryFn: () => lohnkostenRepository.jeBaustelle(monate),
+  });
+
+  const fertig = useMemo(() => {
+    if (!roh.lohnDatenFehlen) return { ...roh, ausAgregat: false, fehlend: 0, agregatTs: null, lohnGrund: null };
+    const alleZeilen = (roh.res && roh.res.zeilen ? roh.res.zeilen.length : 0);
+    // « Tag » et « Woche » : la porte ne rend que des mois, et elle le dit.
+    if (!monate || !monate.length) {
+      return { ...roh, ausAgregat: false, fehlend: alleZeilen, agregatTs: null, lohnGrund: GRUND.NUR_MONATE };
+    }
+    if (!lkQ.data) {
+      return { ...roh, ausAgregat: false, fehlend: alleZeilen, agregatTs: null,
+        lohnGrund: lkQ.error ? String(lkQ.error.message || lkQ.error) : null };
+    }
+    const { agregat, grundJeBaustelle, stand } = agregatAusMonaten(lkQ.data);
+    if (!Object.keys(agregat).length) {
+      return { ...roh, ausAgregat: false, fehlend: alleZeilen, agregatTs: stand,
+        lohnGrund: grundJeBaustelle[Object.keys(grundJeBaustelle)[0]] || GRUND.NICHT_HINTERLEGT };
+    }
+    const { res: ergaenzt, fehlend } = mitLohnkosten(roh.res, agregat);
+    return { ...roh, res: ergaenzt, ausAgregat: true, fehlend, agregatTs: stand,
+      lohnGrund: fehlend ? (grundJeBaustelle[Object.keys(grundJeBaustelle)[0]] || GRUND.NICHT_HINTERLEGT) : null };
+  }, [roh, lkQ.data, lkQ.error, monate]);
 
   return fertig;
 }
@@ -892,7 +924,7 @@ function NachtragErloesStreifen() {
 // à condition que l'onglet soit atteignable. Aucun appelant de production ne
 // change — `StatistikBereich` continue de le router par sa prop `view`.
 export function RentabilitaetTab({ ctx, goto }) {
-  const { res, geld, lohnDatenFehlen, ausAgregat, fehlend, agregatTs } = ctx.rentab;
+  const { res, geld, lohnDatenFehlen, ausAgregat, fehlend, agregatTs, lohnGrund } = ctx.rentab;
   // Trois etats, pas deux : on calcule soi-meme (rien a dire) ; on lit un
   // agregat depose par qui a les taux (on le dit, avec sa date) ; on n'a ni
   // l'un ni l'autre, et alors seulement la colonne se tait.
@@ -1152,6 +1184,16 @@ export function RentabilitaetTab({ ctx, goto }) {
             <div className="warn-gross" role="alert" data-testid="renta-ohne-lohn">
               ⚠ <b>{tt("Ohne Lohnkosten — die Marge ist unvollständig.")}</b>{" "}
               {tt("Die Lohndaten stehen diesem Profil nicht zur Verfügung: die Spalte „Lohn“ zeigt „?“ und die mit * markierten Kosten, Gewinne und Margen lassen die Arbeitszeit außen vor. Für die vollständige Rechnung die Lohnbuchhaltung oder die Geschäftsführung fragen.")}
+              {/* 08.10.2026 · W482 — UN REFUS REND SON MOTIF, et il n'y en a pas
+                  qu'un : le mois jamais depose, la cellule d'une seule personne,
+                  les tetes inconnues, et la periode qui n'est pas faite de mois.
+                  Se taire sans dire lequel laisserait croire a un droit manquant
+                  la ou c'est la photo qui manque. */}
+              {lohnGrund === GRUND.NUR_MONATE ? " " + tt("Grund: die aggregierte Summe wird nur je Monat ausgegeben — für Tag und Woche steht sie nicht zur Verfügung.")
+                : lohnGrund === GRUND.EINZELPERSON ? " " + tt("Grund: auf mindestens einer Baustelle trägt in einem Monat nur eine Person den Lohn — eine Summe wäre dort ein Einzelgehalt.")
+                : lohnGrund === GRUND.KOEPFE_UNBEKANNT ? " " + tt("Grund: zu mindestens einer Baustelle ist die Zahl der Personen nicht hinterlegt — die Summe bleibt zu, solange sie nicht geprüft werden kann.")
+                : lohnGrund === GRUND.NICHT_HINTERLEGT ? " " + tt("Grund: für diesen Zeitraum hat noch niemand mit Lohnzugriff die Rentabilität geöffnet — es liegt keine hinterlegte Summe vor.")
+                : lohnGrund ? " " + tt("Grund:") + " " + lohnGrund : ""}
             </div>}
 
           {/* L'autre cas : les chiffres VIENNENT d'un dépôt. Un agrégat est une
