@@ -8605,3 +8605,16 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    les gestes au niveau de la finition (443, 444) ; puis le même audit sur
    tous les écrans à 360, 375 et 412 px en portrait, clair et sombre, avec
    une recette par écran ; mesuré avant et après.]
+
+« Au moment de la signature le sakra comme le bauüberwacher doivent pouvoir voir le leistungsnachweis dans toute sa taille ..il doit pouvoir bien lire le leistungsnachweis de facon vollständigt » (08.10.2026, Wilfrid, CEO, à 4 h 26, dans la fenêtre de coordination, avec une capture du téléphone en production : « Kundenmodus · auf dem Gerät des Sakra Fabian Nack », « Das Dokument · Karlsruhe Gbf · 28.09.2026 – 05.10.2026 · Version 1 · Ihre Zone Nr. 12 · Sachlich richtig durch Auftraggeber », un bouton « Vergrößern », l'original du Leistungsnachweis rendu en vignette illisible de la largeur de l'écran, puis « Ihr Name »)
+
+[→ (475) AU MOMENT DE LA SIGNATURE, LA SAKRA COMME LE BAUÜBERWACHER VOIENT LE
+   LEISTUNGSNACHWEIS DANS TOUTE SA TAILLE ET LE LISENT EN ENTIER. Reçu le
+   08.10.2026, dans la suite des clauses 448 à 452. Avant de signer (mode
+   client sur l'appareil de la Sakra, Mappe de la Sakra, Disposition) :
+   une vue plein écran de l'original rempli, pinçable et déplaçable au doigt,
+   avec le zoom à la largeur de la feuille et à la largeur de l'écran, la
+   rotation en paysage proposée, page par page si plusieurs, lisible ligne à
+   ligne ; la zone à signer se montre sur la feuille ; le pavé de signature
+   s'ouvre depuis cette vue ; au bureau la même lecture en grand ; mesuré
+   au téléphone en portrait et en paysage.]
