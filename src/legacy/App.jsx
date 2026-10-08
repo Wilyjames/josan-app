@@ -695,6 +695,10 @@ const MaterialVerbrauchsart=faul(()=>import("../modules/material/components/Mate
 // §6.1/§6.5 : la prévision du besoin et la cascade d'une annulation — la
 // logique est pure et testée, elle s'appelle là où le geste a lieu.
 import { bedarfPrognose, stornoKaskade } from "../modules/material/bestandslage.js";
+// Clause 459 : plus de liste NATIVE. Sur Android un <select> ouvre le
+// panneau du systeme, que nulle feuille ne dessine. JosanWahl prend les
+// memes accessoires et rend le meme evenement { target: { value } }.
+import JosanWahl from "../modules/gemeinsam/JosanWahl.jsx";
 const MaterialMaBereich=faul(()=>import("../modules/material/components/MaterialMaBereich.jsx"));
 
 // ---------- V13: Sprachen (DE Standard · FR · EN · TR · PL · RO) ----------
@@ -3196,15 +3200,15 @@ function Login({data,onFile,onDemo,onDispo,onMA,ui,setUi,onSharePoint}){
       </div></div>
     <div className="lg-form">
       <div className="lg-card">
-        {setUi&&<select className="lang-sel lg-lang no-print" value={(ui&&ui.lang)||"de"} title={tt("Sprache / Language")}
+        {setUi&&<JosanWahl className="lang-sel lg-lang no-print" value={(ui&&ui.lang)||"de"} title={tt("Sprache / Language")}
           onChange={e=>setUi({...ui,lang:e.target.value})}>
-          {LANGS.map(([k,l])=><option key={k} value={k}>{l}</option>)}</select>}
+          {LANGS.map(([k,l])=><option key={k} value={k}>{l}</option>)}</JosanWahl>}
         <div className="seg"><button className={tab==="ma"?"on":""} onClick={()=>{setTab("ma");setErr("");}}>{tt("Mitarbeiter")}</button>
           <button className={tab==="dispo"?"on":""} onClick={()=>{setTab("dispo");setErr("");}}>{tt("Disposition")}</button></div>
         {tab==="ma"?(<>
           <label className="lbl">{tt("Name")}</label>
-          <select className="inp" value={sel} onChange={e=>{setSel(e.target.value);setErr("");}} disabled={!data}>
-            <option value="">{data?tt("— wählen —"):tt("erst Daten laden")}</option>{names.map(n=><option key={n}>{n}</option>)}</select>
+          <JosanWahl className="inp" value={sel} onChange={e=>{setSel(e.target.value);setErr("");}} disabled={!data}>
+            <option value="">{data?tt("— wählen —"):tt("erst Daten laden")}</option>{names.map(n=><option key={n}>{n}</option>)}</JosanWahl>
           <label className="lbl">PIN</label>
           <input className="inp" inputMode="numeric" value={pin} placeholder={tt("4-stellig")} type="password"
             onChange={e=>{setPin(e.target.value);setErr("");}}
@@ -3217,8 +3221,8 @@ function Login({data,onFile,onDemo,onDispo,onMA,ui,setUi,onSharePoint}){
           <div className="hint">{tt("PIN: letzte 4 Ziffern der Telefonnummer, sonst 0000 — änderbar im Profil oder durch die Disposition.")}</div></>)
         :(<>
           <label className="lbl">{tt("Rolle")}</label>
-          <select className="inp" value={dsel} onChange={e=>{setDsel(e.target.value);setErr("");}}>
-            {["master",...DROLE_ORDER].map(k=><option key={k} value={k}>{tt(DROLE_LABEL[k])}</option>)}</select>
+          <JosanWahl className="inp" value={dsel} onChange={e=>{setDsel(e.target.value);setErr("");}}>
+            {["master",...DROLE_ORDER].map(k=><option key={k} value={k}>{tt(DROLE_LABEL[k])}</option>)}</JosanWahl>
           <label className="lbl">PIN</label>
           <input className="inp" inputMode="numeric" type="password" value={dpin}
             placeholder={dsel==="master"?"Standard: 2026":"PIN — Rolle "+DROLE_LABEL[dsel]}
@@ -3250,9 +3254,9 @@ function WeekPicker({data,wi,setWi}){
   return(<div className="wp">
     <button aria-label={tt("Vorherige Woche")} title={tt("Vorherige Woche")}
       onClick={()=>setWi(Math.max(0,wi-1))} disabled={wi===0}>‹</button>
-    <select aria-label={tt("Woche wählen")} title={tt("Woche wählen")}
+    <JosanWahl aria-label={tt("Woche wählen")} title={tt("Woche wählen")}
       value={wi} onChange={e=>setWi(+e.target.value)}>
-      {data.weeks.map((w,i)=><option key={w.tag} value={i}>{weekLabel(w)}</option>)}</select>
+      {data.weeks.map((w,i)=><option key={w.tag} value={i}>{weekLabel(w)}</option>)}</JosanWahl>
     <button aria-label={tt("Nächste Woche")} title={tt("Nächste Woche")}
       onClick={()=>setWi(Math.min(data.weeks.length-1,wi+1))} disabled={wi===data.weeks.length-1}>›</button></div>);
 }
@@ -5206,13 +5210,13 @@ function Dispo(props){
             ecrire. On ne lit plus une etiquette qui promet une fonte, on voit
             la fonte. Un liseré doré discret le distingue enfin du sélecteur
             gris qu'il etait. */}
-        <select className="lang-sel schrift-sel no-print" value={ui.schrift||"standard"}
+        <JosanWahl className="lang-sel schrift-sel no-print" value={ui.schrift||"standard"}
           title={tt("Schriftart")} aria-label={tt("Schriftart")}
           style={{fontFamily:(SCHRIFTEN.find(x=>x.id===(ui.schrift||"standard"))||SCHRIFTEN[0]).stack}}
           onChange={e=>{const v=e.target.value;
             if(v==="")setUiWieImHaus("schrift"); else setUi({...ui,schrift:v});}}>
           <option value="">{tt("Wie im Haus")}</option>
-          {SCHRIFTEN.map(s2=><option key={s2.id} value={s2.id} style={{fontFamily:s2.stack}}>{tt(s2.label)}</option>)}</select>
+          {SCHRIFTEN.map(s2=><option key={s2.id} value={s2.id} style={{fontFamily:s2.stack}}>{tt(s2.label)}</option>)}</JosanWahl>
         {/* 12.09.2026, ordre de Wilfrid : « non, enleve le Lokal » puis « ou
             Team-Modus ». La pastille de mode quitte le pied de la barre. Elle
             n'annoncait rien qui se decide ici : le mode se lit dans
@@ -5333,7 +5337,7 @@ function Dispo(props){
           {/* m-dup : outils déjà présents dans le pied du tiroir ☰ → masqués sur
               petit écran pour que la barre tienne sur UNE ligne (titre lisible). */}
           <button className="mbt m-dup" title={tt("Hell / Dunkel")} onClick={()=>setUi({...ui,theme:ui.theme==="dunkel"?"hell":"dunkel"})}>{ui.theme==="dunkel"?"☀️":"🌙"}</button>
-          <select className="mbt-lang" value={ui.lang||"de"} title={tt("Sprache / Language")} onChange={e=>setUi({...ui,lang:e.target.value})}>{LANGS.map(([k,l])=><option key={k} value={k}>{l}</option>)}</select>
+          <JosanWahl className="mbt-lang" value={ui.lang||"de"} title={tt("Sprache / Language")} onChange={e=>setUi({...ui,lang:e.target.value})}>{LANGS.map(([k,l])=><option key={k} value={k}>{l}</option>)}</JosanWahl>
           <button className="mbt m-dup" title={tt("Passwort ändern")} onClick={()=>setPwModal(true)}>🔑</button>
           <button className="mbt" title={tt("Abmelden")} onClick={onHome}>{I.logout}</button>
         </div>
@@ -10216,7 +10220,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                       // Il est dit maintenant, en clair et en couleur.
                       +(stufe==="andere_baustelle"?` · ⚠ ${stufeText}`:"")
                       +(problem?` · ⚠ ${problem}`:"");})();
-                  return(<select className="k2-in cell k2-in-uk"
+                  return(<JosanWahl className="k2-in cell k2-in-uk"
                     style={{...(stufe&&stufe!=="nicht_notwendig"
                       ?{borderColor:HAUS_FARBE[stufe],boxShadow:stufe==="fehlt"?`0 0 0 1px ${HAUS_FARBE.fehlt}55`:undefined}
                       :{})}} disabled={nurLesen||!nmw||!dd}
@@ -10231,7 +10235,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                     }catch(err){toast(err.message,"err");}}}>
                     <option value="">{tt("—")}</option>
                     {unterkuenfte.map(u=><option key={u.id} value={u.id}>🏠 {u.name}</option>)}
-                  </select>);})()}
+                  </JosanWahl>);})()}
                   {/* n°149 : la couleur ne suffit pas — elle disparaît à
                       l'impression et n'existe pas pour un daltonien. Le fait
                       se lit aussi en toutes lettres. */}
@@ -10360,8 +10364,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                     l'absence est une question (n°450). */}
                 <td className="num" data-anker="wochenplan.material.box">{istAtws(m)?<GeduldigesFeld className="k2-in cell mat-mg" ankerName="mat-boxen" inputMode="numeric" readOnly={!kannMaterial} value={m.boxen??""} placeholder={tt("Box")}
                   pruefen={(v)=>matUrteil(matTagVon(bi,mi))||zahlUrteil(v,{min:0,ganz:true})} onCommit={(v)=>setMat(bi,mi,"boxen",v)}/>:null}</td>
-                <td><select className="k2-in cell" data-anker="wochenplan.material.status" disabled={!kannMaterial} value={m.status||""} onChange={e=>setMat(bi,mi,"status",e.target.value)}>
-                  <option value="">{tt("Automatisch")}: {tt(auto.status)}</option>{[...new Set(MAT_STATUS.filter(Boolean))].map(s=><option key={s} value={s}>{tt(s)}</option>)}</select>
+                <td><JosanWahl className="k2-in cell" data-anker="wochenplan.material.status" disabled={!kannMaterial} value={m.status||""} onChange={e=>setMat(bi,mi,"status",e.target.value)}>
+                  <option value="">{tt("Automatisch")}: {tt(auto.status)}</option>{[...new Set(MAT_STATUS.filter(Boolean))].map(s=><option key={s} value={s}>{tt(s)}</option>)}</JosanWahl>
                   {!m.status&&<span className="fns">{tt("QR ·")} {tt(auto.status)}</span>}</td>
                 <td data-anker="wochenplan.material.standort"><GeduldigesFeld className="k2-in cell" ankerName="mat-standort" readOnly={!kannMaterial} value={m.standort||""} placeholder={auto.standort||tt("Standort")}
                   pruefen={()=>matUrteil(matTagVon(bi,mi))} onCommit={(v)=>setMat(bi,mi,"standort",v)}/></td>
@@ -10377,8 +10381,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 revenait en arrière sans un mot. Les champs matériel et les
                 boutons se désactivent déjà ; ce sélecteur restait seul à
                 paraître actionnable. */}
-            <select className="k2-in st-sel" disabled={nurLesen} value={D.status} onChange={e=>setDay(bi,d,"status",e.target.value)}>
-              {[...new Set([D.status||"",...STATUS])].map(s=><option key={s} value={s}>{s?tt(s):tt("— Status —")}</option>)}</select>
+            <JosanWahl className="k2-in st-sel" disabled={nurLesen} value={D.status} onChange={e=>setDay(bi,d,"status",e.target.value)}>
+              {[...new Set([D.status||"",...STATUS])].map(s=><option key={s} value={s}>{s?tt(s):tt("— Status —")}</option>)}</JosanWahl>
             {statusWirkung(D.status).pending&&<span className="wchip red">{tt("Entscheidung offen: bezahlt / unbezahlt?")}</span>}
             <label className={"k2-chk kr"+(kr?" on":"")}><input type="checkbox" checked={kr} onChange={e=>setDay(bi,d,"kritisch",e.target.checked?"JA":"NEIN")}/>{tt("Kritisch")}</label>
             <span className="k2-flags">
@@ -10764,7 +10768,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             elle ne reordonne que des gens deja autorises. Une strategie qui
             pourrait desserrer un verrou ne serait pas une strategie, ce
             serait une derogation — et une derogation se signe. */}
-        <select className="k2-in" value={strategie}
+        <JosanWahl className="k2-in" value={strategie}
           onChange={e=>{const v=e.target.value;
             // « Personnalise » N ENREGISTRE RIEN tout de suite : il ouvre
             // l editeur. Enregistrer un bareme vide au moment du choix
@@ -10790,7 +10794,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
               liste, sinon le champ montrerait un choix qui n est pas le vrai. */}
           {[...STRATEGIE_REIHENFOLGE,...(strategie===STRATEGIE.BENUTZERDEFINIERT?[STRATEGIE.BENUTZERDEFINIERT]:[])]
             .map(k=><option key={k} value={k}>{tt(STRATEGIE_LABEL[k])}</option>)}
-        </select>
+        </JosanWahl>
         {!nurLesen&&<button type="button" className="linkbtn" data-anker="barem.feinjustierung"
           onClick={()=>setBaremOffen(true)}>{tt("Feinjustierung")}</button>}
         {/* clause 306 ② : ce que le choix en vigueur FAIT, en une phrase, AVANT
@@ -11350,10 +11354,10 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
           <button className={"fsearch-fbtn"+(filterOpen||nf?" on":"")} onClick={()=>setFilterOpen(!filterOpen)}>⚙ {tt("Filter")}{nf?` · ${nf}`:""}</button>
           {(search||nf)&&<button className="fsearch-x" onClick={clearAll} title={tt("Zurücksetzen")}>{tt("×")}</button>}</div>
         {filterOpen&&<div className="fsearch-facets">
-          <select value={filters.status} onChange={e=>setFilters({...filters,status:e.target.value})}><option value="">{tt("Status: alle")}</option>{STATUS.filter(Boolean).map(s=><option key={s} value={s}>{tt(s)}</option>)}</select>
-          <select value={filters.kunde} onChange={e=>setFilters({...filters,kunde:e.target.value})}><option value="">{tt("Kunde: alle")}</option>{kunden.map(k=><option key={k} value={k}>{k}</option>)}</select>
-          <select value={filters.ma} onChange={e=>setFilters({...filters,ma:e.target.value})}><option value="">{tt("Mitarbeiter: alle")}</option>{maNames.map(n=><option key={n} value={n}>{n}</option>)}</select>
-          <select value={filters.funktion} onChange={e=>setFilters({...filters,funktion:e.target.value})}><option value="">{tt("Funktion: alle")}</option>{FUNKTIONEN.map(f=><option key={f} value={f}>{f}</option>)}</select>
+          <JosanWahl value={filters.status} onChange={e=>setFilters({...filters,status:e.target.value})}><option value="">{tt("Status: alle")}</option>{STATUS.filter(Boolean).map(s=><option key={s} value={s}>{tt(s)}</option>)}</JosanWahl>
+          <JosanWahl value={filters.kunde} onChange={e=>setFilters({...filters,kunde:e.target.value})}><option value="">{tt("Kunde: alle")}</option>{kunden.map(k=><option key={k} value={k}>{k}</option>)}</JosanWahl>
+          <JosanWahl value={filters.ma} onChange={e=>setFilters({...filters,ma:e.target.value})}><option value="">{tt("Mitarbeiter: alle")}</option>{maNames.map(n=><option key={n} value={n}>{n}</option>)}</JosanWahl>
+          <JosanWahl value={filters.funktion} onChange={e=>setFilters({...filters,funktion:e.target.value})}><option value="">{tt("Funktion: alle")}</option>{FUNKTIONEN.map(f=><option key={f} value={f}>{f}</option>)}</JosanWahl>
           <label className="fsearch-chk"><input type="checkbox" checked={filters.auto} onChange={e=>setFilters({...filters,auto:e.target.checked})}/>🚗 {tt("mit Auto")}</label>
         </div>}
       </div>);})()}
@@ -11382,8 +11386,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                 </div>))}
             </div>
             {frei.length>0&&<label className="k2-marke">{tt("Funktion hinzufügen")}
-              <select className="inp" value="" onChange={e=>{const f=e.target.value;if(f)setSollBogen(x=>({...x,zeilen:[...x.zeilen,{funktion:f,anzahl:1}]}));}}>
-                <option value="">—</option>{frei.map(f=><option key={f} value={f}>{f}</option>)}</select></label>}
+              <JosanWahl className="inp" value="" onChange={e=>{const f=e.target.value;if(f)setSollBogen(x=>({...x,zeilen:[...x.zeilen,{funktion:f,anzahl:1}]}));}}>
+                <option value="">—</option>{frei.map(f=><option key={f} value={f}>{f}</option>)}</JosanWahl></label>}
             <button type="button" className="btn-prim" data-anker="wochenplan.soll-ok" onClick={()=>sollSpeichern(bg)}>{tt("Speichern")}</button>
             <button type="button" className="btn-ghost" onClick={()=>setSollBogen(null)}>{tt("Abbrechen")}</button>
           </div></div></div>);})()}
@@ -12601,15 +12605,15 @@ function Antraege({antraege,setAntraege,toast,drole,msgs,setMsgs,data}){
       {!teOffen?<button className="btn-ghost" onClick={()=>setTeOffen(true)}>☎ {tt("Abwesenheit erfassen")}</button>
       :<div className="tel-form">
         <label>{tt("Mitarbeiter")}
-          <select className="inp" value={teName} onChange={e=>setTeName(e.target.value)}>
+          <JosanWahl className="inp" value={teName} onChange={e=>setTeName(e.target.value)}>
             <option value="">{tt("— Mitarbeiter —")}</option>
             {(((data||{}).stammdaten||{}).mitarbeiter||[]).map(m=><option key={m.id} value={m.name}>{m.name}</option>)}
-          </select></label>
+          </JosanWahl></label>
         <label>{tt("Art")}
-          <select className="inp" value={teTyp} onChange={e=>setTeTyp(e.target.value)}>
+          <JosanWahl className="inp" value={teTyp} onChange={e=>setTeTyp(e.target.value)}>
             <option value="krank">🤒 {tt("Krankmeldung (AU)")}</option>
             <option value="urlaub">🏖 {tt("Urlaub / Abwesenheit")}</option>
-          </select></label>
+          </JosanWahl></label>
         <label>{tt("von")}
           <DatumFeld className="inp" value={teVon} onChange={e=>setTeVon(e.target.value)}/></label>
         <label>{tt("bis")}
@@ -12923,8 +12927,8 @@ function MsgsView({data,msgs,setMsgs,toast,topics,drole,dispoProfiles}){
         <textarea className="inp chat-ta" rows={3} placeholder={`Mitteilung (${TOPICS[topic]}) an den Mitarbeiter …`} value={txt}
           onChange={e=>setTxt(e.target.value)} onKeyDown={e=>{if(e.key==="Enter"&&!e.shiftKey){e.preventDefault();send();}}}/>
         <div className="chat-send-row">
-          {allowed.length>1&&<select className="inp tsel" value={topic} onChange={e=>setTopic(e.target.value)}>
-            {allowed.map(t=><option key={t} value={t}>{TOPICS[t]}</option>)}</select>}
+          {allowed.length>1&&<JosanWahl className="inp tsel" value={topic} onChange={e=>setTopic(e.target.value)}>
+            {allowed.map(t=><option key={t} value={t}>{TOPICS[t]}</option>)}</JosanWahl>}
           <span className="grow"/>
           <button className="btn-prim sendbtn" onClick={send}>{I.send}</button>
         </div>
@@ -12996,8 +13000,8 @@ function LohnView({data,lohn,setLohn,toast}){
       <div className="lohn-form">
         <div className="lohn-feld">
           <span className="lbl">{tt("Mitarbeiter")}</span>
-          <select className="inp w-kurz" value={sel} onChange={e=>setSel(e.target.value)}>
-            {mas.filter(m=>passt(m.name)).map(m=><option key={m.id} value={m.id}>{m.name}</option>)}</select>
+          <JosanWahl className="inp w-kurz" value={sel} onChange={e=>setSel(e.target.value)}>
+            {mas.filter(m=>passt(m.name)).map(m=><option key={m.id} value={m.id}>{m.name}</option>)}</JosanWahl>
         </div>
         <div className="lohn-feld">
           <span className="lbl">{tt("Monat")}</span>
@@ -13213,20 +13217,20 @@ function LohnSaetze({data,setStammdaten,satzZiel}){
               onClick={()=>setZOffen(zOffen===m.id?null:m.id)}>± {tt("Zusätze")}</button>
             {L.zusaetze&&Object.keys(L.zusaetze).length>0&&<span className="wchip blue" title={tt("hat eigene Zusätze")}>±{Object.keys(L.zusaetze).length}</span>}
           </td>
-            <td><select className="inp cell w-vertrag" value={m.vertrag||""}
+            <td><JosanWahl className="inp cell w-vertrag" value={m.vertrag||""}
               onChange={e=>{journal("vertragsart_geaendert",{mitarbeiter:m.name},m.vertrag,e.target.value);
                 setMa(m.id,{vertrag:e.target.value||undefined});}}>
               <option value="">{tt("— kein Vertrag —")}</option>
-              {VERTRAGSARTEN.map(v=><option key={v.id} value={v.id}>{v.label}{volumenVon(v)?` → ${volumenVon(v)} h`:""}</option>)}</select></td>
+              {VERTRAGSARTEN.map(v=><option key={v.id} value={v.id}>{v.label}{volumenVon(v)?` → ${volumenVon(v)} h`:""}</option>)}</JosanWahl></td>
             {/* n°102 : les six classes portent leur libellé légal (§38b EStG) —
                 la largeur est BORNÉE (classe stkl), le libellé complet vit
                 dans le title et le menu déroulant. */}
-            <td className="r"><select className="inp cell stkl" title={steuerklasseLabel(m.steuerklasse)||tt("Lohnsteuerklasse 1–6 (§38b EStG)")} value={m.steuerklasse||""}
+            <td className="r"><JosanWahl className="inp cell stkl" title={steuerklasseLabel(m.steuerklasse)||tt("Lohnsteuerklasse 1–6 (§38b EStG)")} value={m.steuerklasse||""}
               onChange={e=>{journal("steuerklasse_geaendert",{mitarbeiter:m.name},
                 m.steuerklasse,e.target.value);
                 setMa(m.id,{steuerklasse:e.target.value?+e.target.value:undefined});}}>
               <option value="">{tt("—")}</option>
-              {STEUERKLASSEN.map(k=><option key={k} value={k}>{steuerklasseLabel(k)}</option>)}</select></td>
+              {STEUERKLASSEN.map(k=><option key={k} value={k}>{steuerklasseLabel(k)}</option>)}</JosanWahl></td>
             {/* n282 : la colonne UZ est retiree — il n y a plus qu un regime,
                 et il ne se regle plus (Wortlaut 154). */}
             {/* 03.09 (16 h) : code en souligné — le balayage lit `spur`/`pauseSpur`. */}
@@ -13750,10 +13754,10 @@ function LNView({data,week,wi,updateWeek,lnState,setLnState,msgs,setMsgs,toast,d
                 on voit encore ce que la ligne porte, on ne peut plus le
                 changer ici. */}
             {lnDarf&&
-              <select className="inp cell ln-st" style={{width:"auto",marginRight:6}} value={r.rec&&r.rec.st!=="excel"?r.rec.st:(r.rec?"whatsapp":"")}
+              <JosanWahl className="inp cell ln-st" style={{width:"auto",marginRight:6}} value={r.rec&&r.rec.st!=="excel"?r.rec.st:(r.rec?"whatsapp":"")}
                 onChange={e=>setStatus(r,e.target.value)} disabled={nurLesen}
                 title={nurLesen?tt(lesegrund(r)):tt("Status wählen")}>
-                {LN_STATI.map(([v,l])=><option key={v} value={v}>{tt(l)}</option>)}</select>}
+                {LN_STATI.map(([v,l])=><option key={v} value={v}>{tt(l)}</option>)}</JosanWahl>}
             {/* BOUTON ③ */}
             {(!r.rec||["hochgeladen","digital","abgelehnt"].includes(r.rec.st))&&lnDarf&&
               <button className="linkbtn" style={{marginLeft:4,color:C.green}} disabled={nurLesen}
@@ -14387,8 +14391,8 @@ function KraftstoffView({data,week,fuelwk,setFuelwk,toast,drole,setStammdaten,an
     <Sec n="M" t="MONATS-BERICHT AN DIE CHEFIN"
       sub={chefTel?`Empfängerin: +${chefTel} (Stammdaten → ZUGRIFF änderbar).`:"Keine Chefin-Nummer hinterlegt (Stammdaten → ZUGRIFF) — WhatsApp öffnet mit freier Empfängerwahl."}>
       <div className="fin-form">
-        <select className="inp" style={{maxWidth:190}} value={selM} onChange={e=>setSelM(e.target.value)}>
-          {months.map(m=><option key={m} value={m}>{monthLabel(m)}</option>)}</select>
+        <JosanWahl className="inp" style={{maxWidth:190}} value={selM} onChange={e=>setSelM(e.target.value)}>
+          {months.map(m=><option key={m} value={m}>{monthLabel(m)}</option>)}</JosanWahl>
         <button className="btn-wa" onClick={()=>sendWA(moBericht(selM))}>{I.send}<span>{tt("WhatsApp Monats-Bericht")}</span></button>
         <button className="btn-ghost sm" onClick={()=>{const b=moBericht(selM);b?copy(b):toast(tt("Erst Wochen berechnen"),"warn");}}>{tt("Kopieren")}</button>
       </div>
@@ -14470,8 +14474,8 @@ function MatTeamMsg({week,bi,title,data,msgs,setMsgs,toast}){
     toast(`Material-Mitteilung an ${add.length} MA (${DAYS_S[+md]}) gesendet`);};
   if(!days.length)return null;
   return(<div className="mat-msg no-print">
-    <select className="inp tsel" value={md} onChange={e=>setMd(+e.target.value)}>
-      {days.map(d=>{const dd=dayDate(week.monday,d);return<option key={d} value={d}>{tt(DAYS_S[d])}{dd?" "+dateLabel(dd):""}</option>;})}</select>
+    <JosanWahl className="inp tsel" value={md} onChange={e=>setMd(+e.target.value)}>
+      {days.map(d=>{const dd=dayDate(week.monday,d);return<option key={d} value={d}>{tt(DAYS_S[d])}{dd?" "+dateLabel(dd):""}</option>;})}</JosanWahl>
     <input className="inp" placeholder={`An das Team des Tages (${team.length} MA${team.length?": "+team.map(n=>n.split(" ")[0]).join(", "):""}) …`}
       value={txt} onChange={e=>setTxt(e.target.value)} onKeyDown={e=>e.key==="Enter"&&send()}/>
     <button className="btn-prim sendbtn" onClick={send}>{I.send}</button>
@@ -14740,8 +14744,8 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
               reste vide hors ATWS. Même choix qu'au Wochenplan. */}
           <thead><tr><th>{tt("Tag · Datum")}</th><th>{tt("Material")}</th><th>{tt("Menge")}</th><th>{tt("Box")}</th><th>{tt("Status")}</th><th>{tt("Standort")}</th><th/></tr></thead>
           <tbody>{b.mat.map((m,mi)=>{const auto=materialPlanStatus(m,title,mat.inventar,mat.bewegungen,mat.rueckgaben);return(<tr key={mi} data-anker="mat.position">
-            <td style={{whiteSpace:"nowrap"}}><select className="inp cell" disabled={!kannMaterial} value={m.tag??0} onChange={e=>mut(w=>{w.blocks[bi].mat[mi].tag=+e.target.value;})}>
-              {DAYS_S.map((d,i)=><option key={i} value={i}>{d}</option>)}</select>
+            <td style={{whiteSpace:"nowrap"}}><JosanWahl className="inp cell" disabled={!kannMaterial} value={m.tag??0} onChange={e=>mut(w=>{w.blocks[bi].mat[mi].tag=+e.target.value;})}>
+              {DAYS_S.map((d,i)=><option key={i} value={i}>{d}</option>)}</JosanWahl>
               <span className="fns" style={{marginLeft:6,fontSize:"var(--fs-xs)"}}>{(()=>{const dd=dayDate(week.monday,m.tag??0);return dd?dateLabel(dd):"";})()}</span></td>
             <td><StabilesFeld className="inp cell" readOnly={!kannMaterial} list={`material-stammdaten-${bi}`} value={m.name||""} placeholder={tt("Material")} onChange={e=>setPlanMaterial(bi,mi,"name",e.target.value)}/></td>
             {/* UPDATE 15 : la CELLULE dit la position entière — « 130 m · 4 Box ».
@@ -14766,8 +14770,8 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
                 le texte du fichier, que la valeur sélectionnée porte bien le
                 choix HUMAIN (`m.status`) et non le statut deviné. Le verrou
                 d'écriture se pose APRÈS, il n'a rien à dire sur la provenance. */}
-            <td><select className="inp cell" value={m.status||""} data-anker="mat.position-status" disabled={!kannMaterial} onChange={e=>setPlanMaterial(bi,mi,"status",e.target.value)}>
-              <option value="">{tt("Automatisch")}: {tt(auto.status)}</option>{MAT_STATUS.filter(Boolean).map(s=><option key={s} value={s}>{tt(s)}</option>)}</select>
+            <td><JosanWahl className="inp cell" value={m.status||""} data-anker="mat.position-status" disabled={!kannMaterial} onChange={e=>setPlanMaterial(bi,mi,"status",e.target.value)}>
+              <option value="">{tt("Automatisch")}: {tt(auto.status)}</option>{MAT_STATUS.filter(Boolean).map(s=><option key={s} value={s}>{tt(s)}</option>)}</JosanWahl>
               {!m.status&&<span className="fns">{tt("QR ·")} {tt(auto.status)}</span>}</td>
             <td><StabilesFeld className="inp cell" readOnly={!kannMaterial} value={m.standort||""} placeholder={auto.standort||tt("Standort")} onChange={e=>setPlanMaterial(bi,mi,"standort",e.target.value)}/></td>
             {/* 04.09.2026, règle (1) — A1-38, deuxième porte (Materialplanung). */}
@@ -14822,8 +14826,8 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
         {PERIODEN.map(([k,l])=><button key={k} className={vPer===k?"on":""} onClick={()=>setVPer(k)}>{tt(l)}</button>)}</div>
       {vPer!=="alle"&&<DatumFeld className="inp" style={{maxWidth:160}} value={vAnker} onChange={e=>setVAnker(e.target.value)}/>}
       <input className="inp search" placeholder={tt("Material / Baustelle / Standort suchen …")} value={q} onChange={e=>setQ(e.target.value)}/>
-      <select className="inp" style={{maxWidth:180}} value={stF} onChange={e=>setStF(e.target.value)}>
-        <option value="">{tt("alle Status")}</option>{MAT_STATUS.filter(Boolean).map(s=><option key={s} value={s}>{tt(s)}</option>)}</select>
+      <JosanWahl className="inp" style={{maxWidth:180}} value={stF} onChange={e=>setStF(e.target.value)}>
+        <option value="">{tt("alle Status")}</option>{MAT_STATUS.filter(Boolean).map(s=><option key={s} value={s}>{tt(s)}</option>)}</JosanWahl>
       <div className="conf-pill">{gefiltert.length} {tt("Einträge")}{vPer!=="alle"?` · ${matPeriodenLabel(matPeriodenKey(vAnkerIso,vPer),vPer)}`:""}</div>
     </div>
     <Sec n="⟲" t={`MATERIAL-VERLAUF — ${vPer==="alle"?"ALLE WOCHEN":(matPeriodenLabel(matPeriodenKey(vAnkerIso,vPer),vPer)||"").toUpperCase()}`} sub="Was wurde wann, wo, in welchem Zustand bearbeitet — filterbar pro Tag, Woche, Monat und Jahr (neueste zuerst).">
@@ -14862,13 +14866,13 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
     {seg==="verbrauch"&&<>
       <div className="plan-toolbar no-print" data-anker="mlv-schicht-wahl">
         <label className="lbl" style={{margin:0}}>{tt("Schicht wählen")}</label>
-        <select className="inp cell" style={{width:"auto"}} value={vSchicht}
+        <JosanWahl className="inp cell" style={{width:"auto"}} value={vSchicht}
           onChange={e=>setVSchicht(e.target.value)}
           disabled={!schichten.length}
           title={schichten.length?undefined:tt("Keine Schicht in dieser Woche")}>
           <option value="">{tt("— Schicht —")}</option>
           {schichten.map(s=><option key={s.id} value={s.id}>{s.label}</option>)}
-        </select>
+        </JosanWahl>
       </div>
       {/* « Rien de choisi » et « rien à choisir » sont DEUX états, et ils ont
           deux phrases : sans elles, un bandeau vide se lirait « cette semaine
@@ -14923,8 +14927,8 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
           <label className="lbl">{tt("Bezeichnung")} *
             <input className="inp" value={invForm.name} onChange={e=>setInvForm({...invForm,name:e.target.value})}/></label>
           <label className="lbl">{tt("Kategorie")}
-            <select className="inp" value={invForm.kategorie} onChange={e=>setInvForm({...invForm,kategorie:e.target.value})}>
-              {MAT_KATEGORIEN.map(k=><option key={k} value={k}>{tt(matKategorieLabel(k))}</option>)}</select></label>
+            <JosanWahl className="inp" value={invForm.kategorie} onChange={e=>setInvForm({...invForm,kategorie:e.target.value})}>
+              {MAT_KATEGORIEN.map(k=><option key={k} value={k}>{tt(matKategorieLabel(k))}</option>)}</JosanWahl></label>
           <label className="lbl">{tt("Gruppe")}
             <input className="inp" value={invForm.gruppe||""} onChange={e=>setInvForm({...invForm,gruppe:e.target.value})} placeholder={tt("z. B. ATWS, FA, Signalisierung")}/></label>
           <label className="lbl">{tt("Einheit")}
@@ -14938,8 +14942,8 @@ function MaterialView({data,week,wi,updateWeek,msgs,setMsgs,toast,account,dispoP
           <label className="lbl">{tt("Standort im Lager")}
             <input className="inp" value={invForm.standort||""} onChange={e=>setInvForm({...invForm,standort:e.target.value})}/></label>
           <label className="lbl">{tt("Lager")}
-            <select className="inp" value={invForm.lager||artikelLager(invForm)} onChange={e=>setInvForm({...invForm,lager:e.target.value})}>
-              {MAT_LAGER.map(([l,lb])=><option key={l} value={l}>{matLagerIcon(l)} {tt(lb)}</option>)}</select></label>
+            <JosanWahl className="inp" value={invForm.lager||artikelLager(invForm)} onChange={e=>setInvForm({...invForm,lager:e.target.value})}>
+              {MAT_LAGER.map(([l,lb])=><option key={l} value={l}>{matLagerIcon(l)} {tt(lb)}</option>)}</JosanWahl></label>
           <label className="lbl" title={tt("Jede Einheit bekommt ihren eigenen QR-Code (Nr. 1…N) — alle Etiketten auf einmal druckbar")}>{tt("Anzahl Einzel-QR (optional)")}
             <input className="inp" type="number" min="0" step="1" value={invForm.qrAnzahl??""} placeholder={tt("z. B. 10")} onChange={e=>setInvForm({...invForm,qrAnzahl:e.target.value})}/></label>
         </div>
@@ -15113,10 +15117,10 @@ function ZuschlagConfig({sd,setStammdaten}){
             upd(i,"aktiv",e.target.checked);}}/></td>
           <td><input className="inp cell" value={r.name} {...spur(`zr|${r.id||i}|name`,"zuschlag_regel_geaendert",{regel:r.name||"—",feld:"name"})} onChange={e=>upd(i,"name",e.target.value)}/></td>
           <td className="r"><input className="inp cell lohn" type="number" value={r.proz} {...spur(`zr|${r.id||i}|proz`,"zuschlag_regel_geaendert",{regel:r.name||"—",feld:"prozent"})} onChange={e=>upd(i,"proz",e.target.value===""?"":+e.target.value)}/></td>
-          <td><select className="inp cell" value={r.typ} onChange={e=>{
+          <td><JosanWahl className="inp cell" value={r.typ} onChange={e=>{
             journal("zuschlag_regel_geaendert",{regel:r.name||"—",feld:"art"},ZUSCHLAG_TYP[r.typ]||r.typ,ZUSCHLAG_TYP[e.target.value]||e.target.value);
             upd(i,"typ",e.target.value);}}>
-            {Object.entries(ZUSCHLAG_TYP).map(([k,l])=><option key={k} value={k}>{l}</option>)}</select></td>
+            {Object.entries(ZUSCHLAG_TYP).map(([k,l])=><option key={k} value={k}>{l}</option>)}</JosanWahl></td>
           {/* 04.09.2026, règle (3) : largeur nommée en `ch` (w-zeit) au lieu d'un
               74 px inventé sur place ; `num` aligne l'heure à droite. */}
           <td><input className="inp cell w-zeit num" aria-label={tt("von")} placeholder={tt("––:––")} value={r.von||""} {...spur(`zr|${r.id||i}|von`,"zuschlag_regel_geaendert",{regel:r.name||"—",feld:"von"})} onChange={e=>upd(i,"von",e.target.value)}/></td>
@@ -15933,8 +15937,8 @@ function LohnMonatView({data,lohnAb,setLohnAb,toast,setStammdaten,updateWeek,ist
     <div className="hint">{tt("Häkchen „abgerechnet“ = Monats-Abschluss je Mitarbeiter (gespeichert). Fehlende Stundenlöhne unter „Stundenlöhne“ ergänzen.")}</div></>}
     {seg==="verlauf"&&<>
     <div className="plan-toolbar no-print">
-      <select className="inp w-name" value={selMa} onChange={e=>setSelMa(e.target.value)}>
-        {sd.mitarbeiter.map(m=><option key={m.id} value={m.name}>{m.name}</option>)}</select>
+      <JosanWahl className="inp w-name" value={selMa} onChange={e=>setSelMa(e.target.value)}>
+        {sd.mitarbeiter.map(m=><option key={m.id} value={m.name}>{m.name}</option>)}</JosanWahl>
       <button className="btn-dark sm" onClick={()=>{const maP=maByName(sd,selMa);
         // n°225 : la fiche voit les catégories du mois — même pont que le tableau.
         printLohnabrechnung(data,sd,selMa,mk,ist,toast,maP?kategorienAusDaten({monat:mk,ma:maP,antraege:antraege||[],
@@ -16344,10 +16348,10 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
         <button className={mode==="woche"?"on":""} onClick={()=>setMode("woche")}>{tt("Woche")}</button>
         <button className={mode==="monat"?"on":""} onClick={()=>setMode("monat")}>{tt("Monat")}</button></div>
       {mode==="monat"
-        ?<select className="inp" style={{maxWidth:190}} value={selM} onChange={e=>setSelM(e.target.value)}>
-           {months.map(m=><option key={m} value={m}>{monthLabel(m)}</option>)}</select>
-        :<select className="inp" style={{maxWidth:225}} value={selW} onChange={e=>setSelW(e.target.value)}>
-           {weekTags.map(t=><option key={t} value={t}>{t}</option>)}</select>}
+        ?<JosanWahl className="inp" style={{maxWidth:190}} value={selM} onChange={e=>setSelM(e.target.value)}>
+           {months.map(m=><option key={m} value={m}>{monthLabel(m)}</option>)}</JosanWahl>
+        :<JosanWahl className="inp" style={{maxWidth:225}} value={selW} onChange={e=>setSelW(e.target.value)}>
+           {weekTags.map(t=><option key={t} value={t}>{t}</option>)}</JosanWahl>}
     </div>
     {(rechnreg&&rechnreg.stand)?null:<div className="hint" style={{marginBottom:12}}>{tt("Noch kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen. Bis dahin zählen nur manuell erfasste, bezahlte Rechnungen.")}</div>}
     {tab==="baustellen"&&(()=>{
@@ -16655,12 +16659,12 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
     <Sec n="Σ" t="KOSTENMODELL — PAUSCHALEN JE FUNKTION"
       sub="Ausbildung, PSA/Kleidung, Verpflegung, Fahrzeug (Leasing/Versicherung/Steuer), … als Pauschale. Umlage automatisch auf die Einsätze. Reale Ausgaben derselben Kategorie zählen NICHT doppelt — sie laufen in den Deckungs-Vergleich unten.">
       <div className="fin-form">
-        <select className="inp" value={nk.kat} onChange={e=>setNk({...nk,kat:e.target.value})}>{KM_KAT.map(k=><option key={k}>{k}</option>)}</select>
-        <select className="inp" value={nk.funktion} onChange={e=>setNk({...nk,funktion:e.target.value})}>
-          <option value="">{tt("alle Funktionen")}</option>{FUNKTIONEN.map(f=><option key={f}>{f}</option>)}</select>
+        <JosanWahl className="inp" value={nk.kat} onChange={e=>setNk({...nk,kat:e.target.value})}>{KM_KAT.map(k=><option key={k}>{k}</option>)}</JosanWahl>
+        <JosanWahl className="inp" value={nk.funktion} onChange={e=>setNk({...nk,funktion:e.target.value})}>
+          <option value="">{tt("alle Funktionen")}</option>{FUNKTIONEN.map(f=><option key={f}>{f}</option>)}</JosanWahl>
         <input className="inp" type="number" placeholder={tt("Betrag €")} value={nk.betrag} onChange={e=>setNk({...nk,betrag:e.target.value})}/>
-        <select className="inp" value={nk.einheit} onChange={e=>setNk({...nk,einheit:e.target.value})}>
-          {Object.entries(KM_EINHEIT).map(([k,l])=><option key={k} value={k}>{l}</option>)}</select>
+        <JosanWahl className="inp" value={nk.einheit} onChange={e=>setNk({...nk,einheit:e.target.value})}>
+          {Object.entries(KM_EINHEIT).map(([k,l])=><option key={k} value={k}>{l}</option>)}</JosanWahl>
         <button className="btn-prim" style={{width:"auto"}} onClick={addK}>{tt("+ Pauschale")}</button></div>
       {(F.kostenmodell||[]).length?F.kostenmodell.map(km=>{
         const z=KM.zeilen.find(x=>x.id===km.id);
@@ -16676,13 +16680,13 @@ function FinanzenView({data,fin,setFin,fuelwk,setFuelwk,rechnreg,setRechnreg,ist
     </Sec>
     <Sec n="−€" t="AUSGABEN (real)" sub="Kategorien mit Pauschale zählen nicht doppelt — sie speisen den Deckungs-Vergleich. Monatlich oder einmalig (auch zukünftig = geplant).">
       <div className="fin-form">
-        <select className="inp" value={na.typ} onChange={e=>setNa({...na,typ:e.target.value})}>
-          {[...new Set([...KM_KAT,...AUSGABE_TYPEN])].map(t=><option key={t}>{t}</option>)}</select>
+        <JosanWahl className="inp" value={na.typ} onChange={e=>setNa({...na,typ:e.target.value})}>
+          {[...new Set([...KM_KAT,...AUSGABE_TYPEN])].map(t=><option key={t}>{t}</option>)}</JosanWahl>
         <input className="inp" type="number" placeholder={tt("Betrag €")} value={na.betrag} onChange={e=>setNa({...na,betrag:e.target.value})}/>
         <DatumFeld className="inp" value={na.datum} onChange={e=>setNa({...na,datum:e.target.value})}/>
         <label className="chk"><input type="checkbox" checked={na.monatlich} onChange={e=>setNa({...na,monatlich:e.target.checked})}/>{tt("monatlich")}</label>
-        <select className="inp" value={na.funktion} onChange={e=>setNa({...na,funktion:e.target.value})}>
-          <option value="">{tt("— Funktion —")}</option>{FUNKTIONEN.map(f=><option key={f}>{f}</option>)}</select>
+        <JosanWahl className="inp" value={na.funktion} onChange={e=>setNa({...na,funktion:e.target.value})}>
+          <option value="">{tt("— Funktion —")}</option>{FUNKTIONEN.map(f=><option key={f}>{f}</option>)}</JosanWahl>
         <input className="inp" list="fin-bst3" placeholder={tt("Baustelle (optional)")} value={na.baustelle} onChange={e=>setNa({...na,baustelle:e.target.value})}/>
         <datalist id="fin-bst3">{baustellen.map(b=><option key={b} value={b}/>)}</datalist>
         <input className="inp" placeholder={tt("Notiz")} value={na.notiz} onChange={e=>setNa({...na,notiz:e.target.value})}/>
@@ -16720,8 +16724,8 @@ function ZertPflege({sd,qualis,setQualis,toast}){
     catch(err){toast(err.message,"err");}};
   return(<div>
     <div className="fin-form">
-      <select className="inp" value={maId} onChange={e=>setMaId(e.target.value)}>
-        {sd.mitarbeiter.map(m=><option key={m.id} value={m.id}>{m.name}</option>)}</select>
+      <JosanWahl className="inp" value={maId} onChange={e=>setMaId(e.target.value)}>
+        {sd.mitarbeiter.map(m=><option key={m.id} value={m.id}>{m.name}</option>)}</JosanWahl>
       <input className="inp" placeholder={tt("Bezeichnung (z. B. Sehtest G25, ärztliches Attest …)")} value={n} onChange={e=>setN(e.target.value)}/>
       <DatumFeld className="inp" title={tt("Ablaufdatum")} value={abl} onChange={e=>setAbl(e.target.value)}/>
       <label className="btn-ghost filebtn">{I.doc}<span>{f?.name||tt("Datei (optional)")}</span>
@@ -17098,21 +17102,21 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
       sub="Sprache, Schriftart und Schriftgröße, die für jeden gelten, der sich anmeldet. Nur der Administrator ändert das für die ganze App. Jede Person kann für sich selbst davon abweichen; diese Abweichung bleibt auf ihrem Gerät und ändert nichts für die anderen.">
       <div style={{display:"flex",gap:10,flexWrap:"wrap",alignItems:"flex-end"}}>
         <label className="lbl" style={{flex:"1 1 220px",margin:0}}>{tt("Standard-Schriftart")}
-          <select className="inp" value={(ui&&ui.standard&&ui.standard.schrift)||"standard"}
+          <JosanWahl className="inp" value={(ui&&ui.standard&&ui.standard.schrift)||"standard"}
             style={{fontFamily:(SCHRIFTEN.find(x=>x.id===((ui&&ui.standard&&ui.standard.schrift)||"standard"))||SCHRIFTEN[0]).stack}}
             onChange={e=>setUiStandard({...((ui&&ui.standard)||{}),schrift:e.target.value})}>
             {SCHRIFTEN.map(s2=><option key={s2.id} value={s2.id} style={{fontFamily:s2.stack}}>{tt(s2.label)}</option>)}
-          </select></label>
+          </JosanWahl></label>
         <label className="lbl" style={{flex:"0 1 180px",margin:0}}>{tt("Standard-Sprache")}
-          <select className="inp" value={(ui&&ui.standard&&ui.standard.lang)||"de"}
+          <JosanWahl className="inp" value={(ui&&ui.standard&&ui.standard.lang)||"de"}
             onChange={e=>setUiStandard({...((ui&&ui.standard)||{}),lang:e.target.value})}>
             {LANGS.map(([k,l])=><option key={k} value={k}>{l}</option>)}
-          </select></label>
+          </JosanWahl></label>
         <label className="lbl" style={{flex:"0 1 200px",margin:0}}>{tt("Standard-Schriftgröße")}
-          <select className="inp" value={String((ui&&ui.standard&&ui.standard.fsProzent)||100)}
+          <JosanWahl className="inp" value={String((ui&&ui.standard&&ui.standard.fsProzent)||100)}
             onChange={e=>setUiStandard({...((ui&&ui.standard)||{}),fsProzent:Number(e.target.value)})}>
             {SCHRIFT_STUFEN.map(pz=><option key={pz} value={pz}>{pz} %</option>)}
-          </select></label>
+          </JosanWahl></label>
       </div>
       <div className="hint" style={{marginTop:6}}>{tt("Wer schon selbst gewählt hat, behält seine Wahl. Über „Wie im Haus“ unten in der Leiste kommt er hierher zurück.")}</div>
     </Sec>}
@@ -17121,8 +17125,8 @@ function KontoView({account,drole,data,toast,demoOn,dispoProfiles,setDispoProfil
       sub="Zugänge der Disposition: neue Rolle per E-Mail einladen, die Rolle eines bestehenden Zugangs ändern, Passwort zurücksetzen oder Zugang deaktivieren. Zugang nur auf Einladung — niemand kann sich selbst registrieren.">
       <div className="rowbtns" style={{alignItems:"flex-end",flexWrap:"wrap",gap:10}}>
         <label className="lbl" style={{flex:"1 1 200px",margin:0}}>E-Mail<input className="inp" type="email" value={nrEmail} placeholder="name@…" onChange={e=>setNrEmail(e.target.value)}/></label>
-        <label className="lbl" style={{flex:"0 1 210px",margin:0}}>{tt("Rolle")}<select className="inp" value={nrRole} onChange={e=>setNrRole(e.target.value)}>
-          {["master",...DROLE_ORDER].map(k=><option key={k} value={k}>{tt(DROLE_LABEL[k])}</option>)}</select></label>
+        <label className="lbl" style={{flex:"0 1 210px",margin:0}}>{tt("Rolle")}<JosanWahl className="inp" value={nrRole} onChange={e=>setNrRole(e.target.value)}>
+          {["master",...DROLE_ORDER].map(k=><option key={k} value={k}>{tt(DROLE_LABEL[k])}</option>)}</JosanWahl></label>
         <button className="btn-prim" style={{width:"auto"}} disabled={busyK==="role"} onClick={inviteRole}>{busyK==="role"?"…":tt("Einladen")}</button>
       </div>
       <div className="hint" style={{marginTop:6}}>{tt("Mehrere Profile für eine Person? Nicht dieselbe E-Mail erneut einladen (ein Konto pro E-Mail) — sondern unten beim Konto über „✎ Rollen“ mehrere Rollen zuweisen.")}</div>
@@ -18111,9 +18115,9 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
             const vorher=paarText(p),nachher=paarText(np);
             if(!vorher&&nachher)logEreignis({domaene:"stammdaten",aktion:"doppelfunktion_angelegt",
               ref:`${np.erste}/${np.zweite}`,vorher:"—",nachher}).catch(()=>{});};
-          const wahl=(feld)=>(<select className="inp cell" value={bekannt(p[feld])?funktionsLabel(p[feld]):""}
+          const wahl=(feld)=>(<JosanWahl className="inp cell" value={bekannt(p[feld])?funktionsLabel(p[feld]):""}
             onChange={e=>schreib({...p,[feld]:funktionsCode(e.target.value)||""})}>
-            <option value="">{tt("— Funktion —")}</option>{FUNKTIONEN.map(f=><option key={f}>{f}</option>)}</select>);
+            <option value="">{tt("— Funktion —")}</option>{FUNKTIONEN.map(f=><option key={f}>{f}</option>)}</JosanWahl>);
           return(<tr key={"paar"+i}><td>{wahl("erste")}</td><td>{wahl("zweite")}</td>
             <td><span className="fns">{paarText(p)?<b>{paarText(p)}</b>:tt("unvollständig — erscheint noch nicht im Menü")}</span></td>
             <td><button className="edp-del" title={tt("Paar entfernen")} onClick={()=>{schreibListe(zeilen.filter((_,j)=>j!==i));
@@ -18176,9 +18180,9 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
               const e=kombinationKollisionEreignis(nachher);
               logEreignis({domaene:"stammdaten",aktion:e.aktion,ref:e.detail,
                 vorher:null,nachher:null,details:{grund:e.grund,text:e.text}}).catch(()=>{});}};
-          const wahl=(feld)=>(<select className="inp cell" value={funktionsCode(k[feld])?funktionsLabel(funktionsCode(k[feld])):""}
+          const wahl=(feld)=>(<JosanWahl className="inp cell" value={funktionsCode(k[feld])?funktionsLabel(funktionsCode(k[feld])):""}
             onChange={e=>schreib({...k,[feld]:funktionsCode(e.target.value)||""})}>
-            <option value="">{tt("— Funktion —")}</option>{FUNKTIONEN.map(f=><option key={f}>{f}</option>)}</select>);
+            <option value="">{tt("— Funktion —")}</option>{FUNKTIONEN.map(f=><option key={f}>{f}</option>)}</JosanWahl>);
           return(<tr key={"kombi"+i} data-anker="stammdaten.kombinationen.zeile">
             <td className="num"><input className="inp cell mat-mg" data-anker="stammdaten.kombinationen.code" inputMode="numeric" value={k.code||""} placeholder="302"
               onChange={e=>schreib({...k,code:e.target.value})}/></td>
@@ -18383,8 +18387,8 @@ function Stammdaten({data,setStammdaten,mutiereStammdaten,onExport,onImport,drol
               est cree, tracee comme les autres champs (`upd` ecrit
               `mitarbeiter_geaendert` au Verlauf).
               ============================================================ */}
-          <td data-lbl={tt("Sprache / Language")}><select className="inp cell w-menge" title={tt("Sprache der App (Mitarbeiter-Ansicht)")} value={m.sprache||"de"} onChange={e=>upd(m.id,"sprache",e.target.value)}>
-            {LANGS.map(([k])=><option key={k} value={k}>{k.toUpperCase()}</option>)}</select></td>
+          <td data-lbl={tt("Sprache / Language")}><JosanWahl className="inp cell w-menge" title={tt("Sprache der App (Mitarbeiter-Ansicht)")} value={m.sprache||"de"} onChange={e=>upd(m.id,"sprache",e.target.value)}>
+            {LANGS.map(([k])=><option key={k} value={k}>{k.toUpperCase()}</option>)}</JosanWahl></td>
           {/* la largeur nommee `.w-menge` (6ch) remplace le 62 px en dur — elle
               retombe a 100 % sous 390 px par la regle de la maison (l.89). */}
           <td data-lbl={tt("Urlaub/J.")}><GeduldigesFeld className="inp cell w-menge" ankerName="ma-urlaubtage" type="number" min="0" value={m.urlaubTage??""} placeholder={String(sd.urlaubTage||25)} title={tt("Urlaubsanspruch pro Jahr (leer = Standard)")}
@@ -18847,11 +18851,11 @@ function MA({data,name,wi,setWi,updateWeek,antraege,setAntraege,hinweise,conf,se
       <div className="mahead-r">
         {/* 02.10.2026 · Wortlaut 346 : l onglet « Tutorial », en haut, pour le Mitarbeiter aussi. */}
         {/* Wortlaut 364 : dans la tête du Mitarbeiter, le point a la forme de ses voisins (recherche, cloche) : un bouton d icône, son nom en infobulle et pour le lecteur d écran. */}<button type="button" className="iconbtn no-print" data-anker="ma-tutorial" title={tt("Tutorial")} aria-label={tt("Tutorial")} onClick={()=>onTutorial&&onTutorial(tab)}>🎓</button>
-        <select className="lang-sel ma-lang" disabled={nurLesen}
+        <JosanWahl className="lang-sel ma-lang" disabled={nurLesen}
           title={nurLesen?tt(MA_ANSICHT_SPERRWORT):tt("Sprache / Language")} value={me?.sprache||"de"}
           onChange={e=>{if(nurLesen)return sperrHinweis();const v=e.target.value;
             setStammdaten({...data.stammdaten,mitarbeiter:data.stammdaten.mitarbeiter.map(x=>x.id===me?.id?{...x,sprache:v}:x)});}}>
-          {LANGS.map(([k])=><option key={k} value={k}>{{de:"🇩🇪",fr:"🇫🇷",en:"🇬🇧",tr:"🇹🇷",pl:"🇵🇱",ro:"🇷🇴"}[k]} {k.toUpperCase()}</option>)}</select>
+          {LANGS.map(([k])=><option key={k} value={k}>{{de:"🇩🇪",fr:"🇫🇷",en:"🇬🇧",tr:"🇹🇷",pl:"🇵🇱",ro:"🇷🇴"}[k]} {k.toUpperCase()}</option>)}</JosanWahl>
         <button className="iconbtn" title={tt("Suchen")} onClick={()=>setMaSuche(true)}>🔎</button>
         {/* ============================================================
             24.09.2026, ordre de Wilfrid, en regardant son telephone :
@@ -19417,7 +19421,7 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false
         <button className="m-x" onClick={anfrageSchliessen}>{tt("×")}</button></div>
         <div style={{padding:"14px 18px 22px"}}>
           <label className="lbl" htmlFor="ma-anfrage-fz">{tt("Welches Fahrzeug? (optional)")}</label>
-          <select id="ma-anfrage-fz" className="inp" value={anfrage.fahrzeugId} disabled={anfrage.busy}
+          <JosanWahl id="ma-anfrage-fz" className="inp" value={anfrage.fahrzeugId} disabled={anfrage.busy}
             onChange={e=>setAnfrage(a=>a&&{...a,fahrzeugId:e.target.value})}>
             {/* Le vide EN PREMIER et par défaut : on n'accroche pas la demande
                 d'un homme à une voiture qu'il n'a pas nommée. */}
@@ -19426,7 +19430,7 @@ function MaFahrzeugPanel({me,toast,sichtbar,fzDeepId,onFzConsumed,nurLesen=false
               .sort((a,b)=>String(a.kennzeichen||"").localeCompare(String(b.kennzeichen||"")))
               .map(f=><option key={f.id} value={f.id}>
                 {[f.kennzeichen,f.name,f.modell].filter(Boolean).join(" · ")||f.id}</option>)}
-          </select>
+          </JosanWahl>
           <div className="hint" style={{marginTop:6}}>
             {tt("Nur nötig, wenn die Anfrage genau dieses Auto betrifft — z. B. Ersatz dafür.")}</div>
           <label className="lbl" htmlFor="ma-anfrage-grund" style={{marginTop:10}}>
@@ -20363,8 +20367,8 @@ function MaChat({data,name,me,msgs,setMsgs,toast,viewAs,nurLesen=false}){
           {/* n°310 : le seul contrôle inerte de ce bloc sans son mot — le
               textarea le porte en placeholder, le bouton d'envoi par
               `gesperrt`, ce sélecteur par rien. */}
-          <select className="inp tsel" value={dtopic} disabled={nurLesen} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onChange={e=>setDtopic(e.target.value)}>
-            {Object.keys(TOPICS).map(t=><option key={t} value={t}>{TOPICS[t]}</option>)}</select>
+          <JosanWahl className="inp tsel" value={dtopic} disabled={nurLesen} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onChange={e=>setDtopic(e.target.value)}>
+            {Object.keys(TOPICS).map(t=><option key={t} value={t}>{TOPICS[t]}</option>)}</JosanWahl>
           <span className="grow"/>
           <button className="btn-prim sendbtn" {...gesperrt} onClick={sendDispo}>{I.send}</button></div></div>
       <div className="chat-note">✎ {tt("Eigene Nachrichten kannst du 30 Minuten lang bearbeiten oder löschen.")}</div>
@@ -20721,18 +20725,18 @@ function MaProfil({me,data,lohn,setStammdaten,toast,qualis,setQualis,verf,setVer
             onClick={()=>setUi({...ui,fsProzent:stufeVerschieben(ui.fsProzent,1)})}><span className="fs-zeichen plus" aria-hidden="true" /></button>
         </div></label>
       <label className="lbl">{tt("Schriftart")}
-        <select className="inp lang-sel schrift-sel ma-schrift" value={ui.schrift||"standard"}
+        <JosanWahl className="inp lang-sel schrift-sel ma-schrift" value={ui.schrift||"standard"}
           title={tt("Schriftart")} aria-label={tt("Schriftart")}
           style={{fontFamily:(SCHRIFTEN.find(x=>x.id===(ui.schrift||"standard"))||SCHRIFTEN[0]).stack}}
           onChange={e=>{const v=e.target.value;
             if(v==="")setUiWieImHaus("schrift"); else setUi({...ui,schrift:v});}}>
           <option value="">{tt("Wie im Haus")}</option>
-          {SCHRIFTEN.map(s2=><option key={s2.id} value={s2.id} style={{fontFamily:s2.stack}}>{tt(s2.label)}</option>)}</select></label>
+          {SCHRIFTEN.map(s2=><option key={s2.id} value={s2.id} style={{fontFamily:s2.stack}}>{tt(s2.label)}</option>)}</JosanWahl></label>
       <div className="hint">{tt("Diese drei Einstellungen bleiben auf diesem Gerät. Deine Sprache dagegen gehört zu deinem Dossier — sie folgt dir auf jedes Gerät, und du stellst sie gleich hier darunter ein.")}</div></Sec>
     <Sec n="🌐" t="SPRACHE, GEBURTSTAG & NOTFALLKONTAKT">
       <label className="lbl">{tt("Sprache der App (Mitarbeiter-Ansicht)")}
-        <select className="inp" value={me.sprache||"de"} disabled={nurLesen} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onChange={e=>{if(nurLesen)return sperrHinweis();updMe({sprache:e.target.value});toast(tt("Sprache gespeichert"));}}>
-          {LANGS.map(([k,l])=><option key={k} value={k}>{l}</option>)}</select></label>
+        <JosanWahl className="inp" value={me.sprache||"de"} disabled={nurLesen} title={nurLesen?tt(MA_ANSICHT_SPERRWORT):undefined} onChange={e=>{if(nurLesen)return sperrHinweis();updMe({sprache:e.target.value});toast(tt("Sprache gespeichert"));}}>
+          {LANGS.map(([k,l])=><option key={k} value={k}>{l}</option>)}</JosanWahl></label>
       <label className="lbl">{tt("Geburtstag")} 🎂
         <DatumFeld className="inp" defaultValue={me.geburtstag||""} {...nurLesenFeld}
           onBlur={e=>{if(nurLesen)return;const v=e.target.value;if(v!==(me.geburtstag||"")){updMe({geburtstag:v});toast(tt("Geburtstag gespeichert — wir denken an dich!"));}}}/></label>
@@ -20930,8 +20934,8 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts}){
           const w2=window.open("","_blank");if(w2){w2.document.write(html);w2.document.close();}
         }}>📄 {tt("Urlaubsantrag-Formular herunterladen / drucken")}</button>
         <label className="lbl">{tt("Art")}</label>
-        <select className="inp" value={art} onChange={e=>setArt(e.target.value)}>
-          {["Urlaub","Unbezahlt frei","Fortbildung","Sonstiges"].map(a=><option key={a} value={a}>{tt(a)}</option>)}</select>
+        <JosanWahl className="inp" value={art} onChange={e=>setArt(e.target.value)}>
+          {["Urlaub","Unbezahlt frei","Fortbildung","Sonstiges"].map(a=><option key={a} value={a}>{tt(a)}</option>)}</JosanWahl>
         <div className="row2"><div><label className="lbl">{tt("Von")}</label><DatumFeld className="inp" value={von} onChange={e=>setVon(e.target.value)}/></div>
           <div><label className="lbl">{tt("Bis")}</label><DatumFeld className="inp" value={bis} onChange={e=>setBis(e.target.value)}/></div></div>
         <label className="lbl">{tt("Anmerkung (optional)")}</label>
@@ -20977,10 +20981,10 @@ function AntragModal({typ,maName="",onClose,onSubmit,shifts}){
         <textarea className="inp ta" rows={3} value={detail} onChange={e=>setDetail(e.target.value)} placeholder={tt("Optional …")}/></>}
       {typ==="tausch"&&<>
         <label className="lbl">{tt("Welche Schicht?")}</label>
-        <select className="inp" value={von} onChange={e=>setVon(e.target.value)}>
+        <JosanWahl className="inp" value={von} onChange={e=>setVon(e.target.value)}>
           <option value="">{tt("— Schicht wählen —")}</option>
           {(shifts||[]).map((s,i)=>{const lbl=`${tt(DAYS_S[s.tag])} ${dateLabel(s.start)} · ${s.baustelle} (${funktionAnzeige(s.funktion,s.zweitfunktion)||"—"})`;
-            return<option key={i} value={lbl}>{lbl}</option>;})}</select>
+            return<option key={i} value={lbl}>{lbl}</option>;})}</JosanWahl>
         <label className="lbl">{tt("Tausch-Wunsch (mit wem / warum)")}</label>
         <textarea className="inp ta" rows={3} value={detail} onChange={e=>setDetail(e.target.value)} placeholder={tt("z. B. mit Saad tauschen — Familientermin")}/>
         <div className="hint" style={{marginTop:8}}>{tt("Die Einsatzleitung entscheidet und trägt den Plan um — die Antwort siehst du hier unter „Anträge“.")}</div></>}

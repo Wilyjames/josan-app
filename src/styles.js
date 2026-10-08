@@ -18682,6 +18682,11 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    (clauses 442 et 462).
    ============================================================ */
 .jw{position:relative;display:inline-flex;min-width:0;width:100%}
+/* 08.10.2026 — MESURE A L ECRAN : dans une fente etroite de la barre du haut,
+   « Deutsch » devenait « Deut… ». Un <select> natif se dimensionne sur son
+   contenu ; mon enveloppe imposait width:100%, donc 92 px, donc l ellipse.
+   Les listes qui vivaient dans une fente gardent leur largeur naturelle. */
+.jw.mbt-lang,.jw.lang-sel,.jw.schrift-sel{width:auto;max-width:100%}
 /* W459 : l appel converti garde sa classe « inp » sur l enveloppe (largeur, w-kurz...) ; le CADRE est celui du bouton, pas deux fois. */
 .jw.inp,.jw.inp.cell,.jw.inp.sm{border:0;padding:0;background:transparent;box-shadow:none;border-radius:0}
 .jw-knopf{display:flex;align-items:center;gap:var(--sp-2);width:100%;min-height:44px;
