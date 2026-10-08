@@ -11,9 +11,10 @@ import { describe, it, expect } from "vitest";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { lireDrehbuch, periodeEtJours, PROFILE_C, VAGUE_DOCUMENTAIRE,
+import { lireDrehbuch, periodeEtJours, PROFILE_C, VAGUE_DOCUMENTAIRE, vagueDocumentaireTrouvee, preflightVagueDocumentaire,
   plafondDesVoies, paquets, PLAFOND_DEFAUT, PLAFOND_MAX, REQUETES_VOLUME } from "../tag.mjs";
 import { planDeCouverture } from "../deckung-plan.mjs";
+import { momentDeFamilie } from "../spielen.mjs";
 
 describe("periodeEtJours (LAUF 3, §4 point 1 : la fenêtre n'est plus en dur)", () => {
   const drehbuch = { periode: { von: "2026-11-26", bis: "2026-11-28" }, tage: [{ datum: "2026-11-26" }, { datum: "2026-11-27" }, { datum: "2026-11-28" }] };
@@ -148,11 +149,57 @@ describe("l'ordre des vagues (LAUF 3, §8 de l'orchestre)", () => {
   });
 
   it("témoin positif : la vague documentaire porte ses quatre pas, dans l'ordre du concept §8 point 6 (LNW, Sakra, Postfach, Nachweis)", () => {
-    expect(VAGUE_DOCUMENTAIRE.map((v) => v.familie)).toEqual(["lnw-vorbereitung", "sakra-unterschrift", "postfach-zuordnung", "nachweis-paket"]);
+    expect(VAGUE_DOCUMENTAIRE.map((v) => v.familieDevine)).toEqual(["lnw-vorbereitung", "sakra-unterschrift", "postfach-zuordnung", "nachweis-paket"]);
+  });
+
+  it("témoin positif : chaque entrée de la vague documentaire porte sa clef du Drehbuch (kette, maillon), jamais seulement un nom deviné", () => {
+    for (const v of VAGUE_DOCUMENTAIRE) { expect(v.kette).toBeTruthy(); expect(typeof v.maillon).toBe("number"); }
   });
 
   it("témoin négatif : la vague documentaire ne nomme jamais le profil einsatzleiter (la voie 1 pose et constate, elle ne documente pas)", () => {
     expect(VAGUE_DOCUMENTAIRE.map((v) => v.profil)).not.toContain("einsatzleiter");
+  });
+});
+
+describe("vagueDocumentaireTrouvee / preflightVagueDocumentaire (rattrapage 08.10.2026) — un nom qui ne joue rien se dit, jamais un silence", () => {
+  const drehbuchAvecMaillon = { tage: [
+    { datum: "2026-11-27", profile: { lnb: [{ text: "T1 ⑦ ...", kette: "T1", maillon: 7 }] } },
+    { datum: "2026-11-28", profile: { lnb: [{ text: "autre geste", kette: "T4", maillon: 2 }] } },
+  ] };
+
+  it("témoin positif : trouve le jour exact d'une entrée par sa clef (kette, maillon), jamais par un nom de famille", () => {
+    const jour = vagueDocumentaireTrouvee(drehbuchAvecMaillon, { profil: "lnb", kette: "T1", maillon: 7 });
+    expect(jour).toBe("2026-11-27");
+  });
+
+  it("témoin négatif : une entrée dont la clef n'existe nulle part dans le Drehbuch rend null (jamais un jour deviné)", () => {
+    const jour = vagueDocumentaireTrouvee(drehbuchAvecMaillon, { profil: "lnb", kette: "T1", maillon: 99 });
+    expect(jour).toBeNull();
+  });
+
+  it("témoin négatif : le préflight nomme les entrées introuvables au lieu de les laisser silencieuses", () => {
+    const manquantes = preflightVagueDocumentaire(drehbuchAvecMaillon, [
+      { profil: "lnb", kette: "T1", maillon: 7, familieDevine: "lnw-vorbereitung" },
+      { profil: "master", kette: "T1", maillon: 11, familieDevine: "nachweis-paket" },
+    ]);
+    expect(manquantes.map((m) => m.familieDevine)).toEqual(["nachweis-paket"]);
+  });
+
+  it("témoin positif : le préflight ne signale rien quand toutes les entrées existent", () => {
+    expect(preflightVagueDocumentaire(drehbuchAvecMaillon, [{ profil: "lnb", kette: "T1", maillon: 7, familieDevine: "lnw-vorbereitung" }])).toEqual([]);
+  });
+});
+
+describe("momentDeFamilie (rattrapage 08.10.2026, concept §8 points 2 et 4) — le matin et le soir du Mitarbeiter", () => {
+  it("témoin positif : les familles du soir (Tankbeleg, Rückgabe, Abweichung) sont classées « soir »", () => {
+    expect(momentDeFamilie("ma-tankbeleg")).toBe("soir");
+    expect(momentDeFamilie("ma-rueckgabe")).toBe("soir");
+    expect(momentDeFamilie("kette-T7")).toBe("soir");
+  });
+
+  it("témoin négatif : une famille non déclarée (y compris la confirmation de Schicht) reste « matin » par défaut, sans rien déplacer du LAUF 2", () => {
+    expect(momentDeFamilie("ma-tag")).toBe("matin");
+    expect(momentDeFamilie("une-famille-jamais-vue")).toBe("matin");
   });
 });
 
