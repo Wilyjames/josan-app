@@ -123,8 +123,8 @@ describe("KETTE · l'appel converti, et la feuille qui l'habille", () => {
     expect(css).toMatch(/\.jw-blatt\{[^}]*overflow-y:auto/);
   });
 
-  it("chaque ligne a la hauteur du pouce", () => {
-    expect(css).toMatch(/\.jw-zeile\{[^}]*min-height:44px/);
+  it("chaque ligne a la hauteur du pouce (depuis 512 : au telephone, dans le bloc 512 ; 36 px au bureau, a la souris)", () => {
+    expect(css).toMatch(/@media\(max-width:560px\)\{\s*\.jw-zeile\{min-height:44px\}/);
     expect(css).toMatch(/\.jw-knopf\{[^}]*min-height:44px/);
   });
 

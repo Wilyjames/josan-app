@@ -18902,10 +18902,13 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
  max-height:min(52vh,420px);overflow-y:auto;overscroll-behavior:contain;
  background:var(--flaeche);border:var(--bd-soft);border-radius:var(--r-s);
  box-shadow:var(--sh2);padding:4px;scrollbar-width:thin}
-.jw-zeile{display:flex;align-items:center;gap:var(--sp-2);width:100%;min-height:44px;
+/* Wortlaut 512 : 36 px la ligne au bureau (44 au telephone, bloc 512 en fin de feuille). */
+.jw-zeile{display:flex;align-items:center;gap:var(--sp-2);width:100%;min-height:36px;
  padding:6px var(--sp-2);border:none;border-radius:var(--r-s);background:none;
  color:var(--tx-body);font-family:inherit;font-size:var(--fs-md);text-align:left;cursor:pointer}
-.jw-zeile-t{flex:1 1 auto;min-width:0;overflow-wrap:break-word}
+/* Wortlaut 512 : une ligne ne se replie plus ; la feuille demande sa largeur
+   (blattBreite), et ce qui depasse encore s ellipse, le title dit le reste. */
+.jw-zeile-t{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .jw-zeile:disabled{opacity:.5;cursor:not-allowed}
 .jw-zeiger:not(:disabled){background:var(--flaeche-tief)}
 .jw-an{font-weight:700}
@@ -20594,5 +20597,27 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  .dle-pad{max-height:46%}
 }
 /* ---- fin WORTLAUT 513 ---- */
+
+/* ============================================================
+   WORTLAUT 512, 08.10.2026 : LES LISTES RENDENT LEURS LIGNES ECRASEES.
+   « regarde les erreur c est a corriger....il ya bcp d erreur comme ca
+   dans l application » (Wilfrid, CEO, 16 h 25, deux captures : les
+   semaines du Wochenplan en colonne de quelques pixels, les caracteres
+   empiles ; la modale Sollbesetzung, « 175 · SA W » sur deux lignes dans
+   des cartes de 60 px). Mesure (docs/AUTOPILOT/LISTEN-512) : la feuille
+   prenait la largeur du bouton et rien d autre, un bouton de 58 px rendait
+   six lignes de 140 px ; en production, la feuille vivait encore dans la
+   barre .wp dont « .wp button{width:34px;height:36px} » ecrasait chaque
+   ligne. Le remede vit a sa source : la largeur se demande (blattBreite,
+   josanWahlOptionen.js), la ligne ne se replie plus (.jw-zeile-t, nowrap et
+   ellipse, regle 459 corrigee sur place), 36 px la ligne au bureau (regle
+   459 corrigee sur place). Ici, ce qui n existait pas : 44 px la ligne au
+   telephone, ou le tiroir du bas garde sa pleine largeur (regle 459,
+   left:0;right:0, intacte). Aucune couleur, rien de force.
+   ============================================================ */
+@media(max-width:560px){
+ .jw-zeile{min-height:44px}
+}
+/* ---- fin WORTLAUT 512 ---- */
 
 `;

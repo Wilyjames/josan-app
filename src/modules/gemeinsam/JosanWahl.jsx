@@ -94,12 +94,31 @@ export default function JosanWahl({
   const blattId = useId();
   const knopf = useRef(null);
   const blatt = useRef(null);
+  const leinwand = useRef(null);
+  const options = useMemo(() => optionenVon(children), [children]);
+  // Wortlaut 512 : la ligne la plus longue, mesuree sur une toile avec la
+  // police du bouton, en gras (la ligne choisie l est, et c est la plus
+  // large). Une largeur qui ne se demande pas ne se donne pas : avant, la
+  // feuille prenait celle du bouton et une cellule de 58 px repliait
+  // « Lohnsteuerklasse » sur six lignes de 140 px.
+  const inhaltBreite = useCallback(() => {
+    const k = knopf.current;
+    if (!k || typeof window === "undefined" || typeof document === "undefined") return 0;
+    try {
+      if (!leinwand.current) leinwand.current = document.createElement("canvas").getContext("2d");
+      const z = leinwand.current;
+      if (!z) return 0;
+      const s = window.getComputedStyle(k);
+      z.font = "700 " + s.fontSize + " " + s.fontFamily;
+      return options.reduce((m, o) => Math.max(m, z.measureText(o.text).width), 0);
+    } catch { return 0; }
+  }, [options]);
   const messen = useCallback(() => {
     const k = knopf.current;
     if (!k || typeof k.getBoundingClientRect !== "function" || typeof window === "undefined") return null;
-    return blattLage(k.getBoundingClientRect(), window.innerHeight || 0, istTelefon());
-  }, []);
-  const options = useMemo(() => optionenVon(children), [children]);
+    return blattLage(k.getBoundingClientRect(), window.innerHeight || 0, istTelefon(),
+      { breite: window.innerWidth || 0, inhalt: inhaltBreite() });
+  }, [inhaltBreite]);
   const wert = value === undefined || value === null ? "" : String(value);
   const gewaehlt = options.find((o) => o.wert === wert) || null;
   const text = gewaehlt ? gewaehlt.text : (platzhalter || tt("— wählen —"));
@@ -196,7 +215,7 @@ export default function JosanWahl({
         ) : options.map((o, i) => (
           <button type="button" key={o.wert + "|" + i} id={blattId + "-o-" + i} role="option"
             aria-selected={o.wert === wert} disabled={o.gesperrt}
-            title={o.gesperrt ? tt("Gesperrt") : undefined}
+            title={o.gesperrt ? tt("Gesperrt") : o.text}
             className={"jw-zeile" + (o.wert === wert ? " jw-an" : "") + (i === zeiger ? " jw-zeiger" : "")}
             onMouseEnter={() => setZeiger(i)} onClick={() => waehlen(o)}>
             <span className="jw-zeile-t">{o.text}</span>
