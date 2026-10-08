@@ -999,7 +999,10 @@ const pickWaehlen = (page, titel, nr) => page.evaluate(({ titel, nr }) => {
   if (!panel) return { ok: false, grund: `aucun panneau « Rechnung für ${titel} wählen » n est ouvert` };
   const sel = panel.querySelector(".rg-pick select");
   if (!sel) return { ok: false, grund: "le panneau de choix n a pas de selecteur de Rechnung" };
-  const opt = [...sel.options].find((op) => nl2(op.text).includes(nl2("Nr. " + nr)));
+  // Audit lot 1 : l option s ecrit « Nr. <nr> · <netto> · … » (RechnungAbgleich.jsx
+  // l.163) ; elle se reconnait par ce DEBUT, jamais par une inclusion (« Nr. X1 »
+  // est dans « Nr. X10 »).
+  const opt = [...sel.options].find((op) => nl2(op.text).startsWith(nl2("Nr. " + nr + " ·")));
   if (!opt) return { ok: false, grund: `« Nr. ${nr} » absente du selecteur du panneau`, optionen: [...sel.options].map((op) => n(op.text)).slice(0, 12) };
   const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
   setter.call(sel, opt.value);
@@ -2725,7 +2728,40 @@ async function tbDateiLoeschenFenster(page, such) {
  *  (fenetre seulement). Le depot LN, le numero BE-LNB-RE2 et la piece d essai
  *  s ecrivent sur un Kasten de la famille, vierge, que le semoir pose et
  *  qu aucun tour ne touche ; la restauration de la photo A le rend vierge. */
-const postfachNrWaehlen = (page, nr) => page.evaluate((nr) => {
+// AUDIT DU 08.10.2026 (lot 1) : le numero de Rechnung du panneau ➕ est une
+// JosanWahl (BaustellenPostfach.jsx l.477, options « Nr. <nr> · … », invite
+// « Rechnungs-Nr. aus Ausgangstabelle wählen… ») : `select` ne la voyait
+// plus. Le bouton de CETTE liste se reconnait au texte qu il montre (l invite
+// ou un « Nr. ») et recoit un repere ; l option se retrouve par le DEBUT
+// « Nr. <nr> » suivi d une fin ou de « · », jamais par une inclusion (Nr. 7
+// est dans Nr. 70).
+async function postfachNrWaehlen(page, nr) {
+  const da = await page.evaluate(() => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const sec = [...document.querySelectorAll("section.sec")].find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "➕");
+    if (!sec) return { sec: false };
+    if (sec.querySelector("select")) return { sec: true, nativ: true };
+    document.querySelectorAll("[data-be-ziel=\"pf-nr\"]").forEach((x) => x.removeAttribute("data-be-ziel"));
+    const k = [...sec.querySelectorAll(".jw-knopf")].find((x) => /^(Rechnungs-Nr\.|Nr\. )/.test(n((x.querySelector(".jw-wert") || {}).innerText)));
+    if (!k) return { sec: true, hauswahl: false };
+    k.setAttribute("data-be-ziel", "pf-nr");
+    return { sec: true, hauswahl: true };
+  });
+  if (!da.sec) return { ok: false, grund: "le panneau ➕ n est pas rendu" };
+  if (da.nativ) return postfachNrWaehlenRoh(page, nr);
+  if (!da.hauswahl) return { ok: false, grund: `aucune liste du panneau ➕ n offre de numero de Rechnung (le Rechnungsausgang ne porte pas cette ligne)` };
+  const W = "[data-be-ziel=\"pf-nr\"]";
+  const o = await wahlOptionenLesen(page, W);
+  if (!o.ok) return { ok: false, grund: `la liste des numeros ne se lit pas : ${o.grund}` };
+  const nn = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
+  const kopf = nn(`Nr. ${nr}`);
+  const rang = o.optionen.findIndex((x) => { const t = nn(x.text); return t === kopf || t.startsWith(kopf + " ·"); });
+  if (rang < 0) return { ok: false, grund: `aucun selecteur du panneau ➕ n offre « Nr. ${nr} » (le Rechnungsausgang ne porte pas cette ligne)`, optionen: o.optionen.map((x) => x.text).slice(0, 12) };
+  const r = await waehlen(page, null, W, rang, { marke: "pf-rechnung-nr" });
+  return r.ok ? { ok: true, gewaehlt: r.text, art: r.art } : { ok: false, grund: r.grund };
+}
+
+const postfachNrWaehlenRoh = (page, nr) => page.evaluate((nr) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const nl2 = (s) => n(s).toLowerCase();
   const sec = [...document.querySelectorAll("section.sec")].find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "➕");
