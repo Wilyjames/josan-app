@@ -168,7 +168,15 @@ const KLAUSEL_MOTIVE = {
 
   // --- banc : prouvé au banc, et nulle part ailleurs --------------------
   "204": { motif: "banc", banc: "src/__tests__/design.schrift-einheitlich.test.js", texte: "Les deux défauts trouvés par la console (la police Inter refusée par notre propre politique de sécurité, et un banc qui gardait l'état cassé). Ce qui se mesure est la présence de la police dans le paquet et la politique des en-têtes : un banc statique le voit, un écran non — à l'œil, une retombée sur la police du système ne se distingue pas." },
-  "308": { motif: "banc", banc: "src/__tests__/banc-cascade-css-hors-ligne (le balayage du conteneur)", texte: "« .grow{flex:1} » puis « .drow .grow{min-width:0} » laissait une colonne de texte se comprimer jusqu'à une lettre. La cause est une règle de la feuille de style, et c'est la cascade hors ligne qui la trouve PARTOUT ([[banc-cascade-css-hors-ligne]]) ; l'écran n'en voit qu'un endroit à la fois. Le symptôme, lui, est mesuré par la passe d'expérience." },
+  // 08.10.2026 (relecture de la phase 0) — CE MOTIF NOMMAIT UNE MÉMOIRE, PAS
+  // UN BANC. Il portait « src/__tests__/banc-cascade-css-hors-ligne », qui est
+  // le nom de la LEÇON ([[banc-cascade-css-hors-ligne]]), pas un fichier :
+  // aucun banc de ce nom n'existe sur le disque. Un motif « banc » dont le banc
+  // est introuvable ne motive rien — il dit seulement qu'on a cru prouver. Les
+  // deux fichiers réels sont nommés ici (le banc de la clause, et le balayage
+  // du conteneur), et drehbuch-v3.test.js vérifie désormais que chaque banc
+  // cité par un motif EXISTE.
+  "308": { motif: "banc", banc: "src/__tests__/wortlaut-308-die-textspalte-hat-wieder-einen-boden.test.js et src/__tests__/flex-zeilen.sweep.test.js (le balayage du conteneur)", texte: "« .grow{flex:1} » puis « .drow .grow{min-width:0} » laissait une colonne de texte se comprimer jusqu'à une lettre. La cause est une règle de la feuille de style, et c'est la cascade hors ligne qui la trouve PARTOUT ([[banc-cascade-css-hors-ligne]]) ; l'écran n'en voit qu'un endroit à la fois. Le symptôme, lui, est mesuré par la passe d'expérience." },
   "196": { motif: "ausgeschlossen", decision: "concept §11 point 5", texte: "Le Verlauf remis à zéro. Le geste existe sous la Diagnose du Master (« Alle System- und Materialprotokolle endgültig leeren »), mais l'effacer pendant le lauf DÉTRUIRAIT le journal des actes que le lauf produit, et qui est sa preuve. Comme le Werksreset et le cleanup, il reste hors du lauf. La LECTURE du Verlauf, elle, est jouée en T14 ⑥." },
 };
 

@@ -11,7 +11,8 @@ import { describe, it, expect } from "vitest";
 import { mkdtempSync, writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
-import { lireDrehbuch, periodeEtJours, PROFILE_C, VAGUE_DOCUMENTAIRE } from "../tag.mjs";
+import { lireDrehbuch, periodeEtJours, PROFILE_C, VAGUE_DOCUMENTAIRE,
+  plafondDesVoies, paquets, PLAFOND_DEFAUT, PLAFOND_MAX, REQUETES_VOLUME } from "../tag.mjs";
 import { planDeCouverture } from "../deckung-plan.mjs";
 
 describe("periodeEtJours (LAUF 3, §4 point 1 : la fenêtre n'est plus en dur)", () => {
@@ -31,6 +32,89 @@ describe("periodeEtJours (LAUF 3, §4 point 1 : la fenêtre n'est plus en dur)",
 
   it("témoin négatif : --bis hors Drehbuch est refusé même si --von y est", () => {
     expect(() => periodeEtJours(drehbuch, { von: "2026-11-26", bis: "2026-12-09" })).toThrow(/absent du Drehbuch/);
+  });
+
+  // 08.10.2026 (relecture de la phase 0) — LE TROU ENTRE LES DEUX BORNES.
+  // Les deux cas ci-dessus éprouvaient les BORNES ; aucun n'éprouvait un jour
+  // DÉRIVÉ de l'intervalle. Un Drehbuch dont `tage` saute un jour de sa propre
+  // période passait donc la garde et rendait un jour que le lauf ne joue pas.
+  const troue = { periode: { von: "2026-11-26", bis: "2026-11-28" }, tage: [{ datum: "2026-11-26" }, { datum: "2026-11-28" }] };
+
+  it("témoin négatif : un jour du milieu que `tage` ne liste pas fait REFUSER, il n'est jamais rendu", () => {
+    expect(() => periodeEtJours(troue, {})).toThrow(/2026-11-27/);
+    expect(() => periodeEtJours(troue, {})).toThrow(/jour dérivé/);
+  });
+
+  it("témoin positif : les deux bornes d'un Drehbuch troué restent jouables une par une", () => {
+    expect(periodeEtJours(troue, { tag: "2026-11-26" })).toEqual(["2026-11-26"]);
+    expect(periodeEtJours(troue, { tag: "2026-11-28" })).toEqual(["2026-11-28"]);
+  });
+});
+
+describe("le plafond des voies (clause 198, concept §8) — 08.10.2026, relecture de la phase 0", () => {
+  it("témoin positif : rien de posé rend le plafond par défaut, et il vaut trois (clause 198)", () => {
+    expect(plafondDesVoies(undefined)).toBe(PLAFOND_DEFAUT);
+    expect(plafondDesVoies("")).toBe(3);
+    expect(plafondDesVoies("6")).toBe(6);
+  });
+
+  it("témoin négatif : une valeur qui n'est pas un entier REFUSE, elle ne retombe pas en silence sur trois", () => {
+    // LE DÉFAUT QUE CE CAS GARDE. `Number("drei")` vaut NaN ; le découpage
+    // d'origine faisait alors `slice(i, i + NaN)` — un paquet vide — puis
+    // `i += NaN`, qui sort de la boucle au premier tour. Les quatorze profils
+    // de la vague parallèle n'étaient jamais joués, et la journée se terminait
+    // sans une seule ligne « C ».
+    for (const mauvais of ["drei", "3 voies", "0", "2,5", "-1", "7"]) {
+      expect(() => plafondDesVoies(mauvais), `JOSAN_V10_VOIES = ${mauvais}`).toThrow(/JOSAN_V10_VOIES/);
+    }
+  });
+
+  it("témoin négatif : aucun paquet ne vaut NaN ni le vide — tous les profils partent, exactement une fois", () => {
+    for (let p = 1; p <= PLAFOND_MAX; p++) {
+      const groupes = paquets(PROFILE_C, p);
+      expect(groupes.every((g) => g.length >= 1 && g.length <= p), `plafond ${p}`).toBe(true);
+      expect(groupes.flat(), `plafond ${p}`).toEqual(PROFILE_C);
+    }
+  });
+
+  it("la LOI du §8 : le Statistiker ne part JAMAIS dans le même paquet que le Fuhrpark — pour tout plafond admis", () => {
+    // La loi ne vit pas dans l'ordre de la liste (que le banc d'à côté relit)
+    // mais dans l'arithmétique du découpage. Au-delà de neuf voies les deux
+    // repartiraient ensemble, et le Statistiker relirait un écran vide : c'est
+    // pour cela que le plafond est BORNÉ, et c'est ce que ce cas prouve.
+    for (let p = 1; p <= PLAFOND_MAX; p++) {
+      const groupes = paquets(PROFILE_C, p);
+      const iF = groupes.findIndex((g) => g.includes("fuhrpark"));
+      const iS = groupes.findIndex((g) => g.includes("statistiker"));
+      expect(iF, `plafond ${p} : le Fuhrpark doit précéder le Statistiker, paquet entier`).toBeLessThan(iS);
+    }
+    // Témoin négatif : la loi casserait si le plafond n'était pas borné.
+    expect(paquets(PROFILE_C, PLAFOND_MAX).findIndex((g) => g.includes("statistiker")))
+      .toBeGreaterThan(paquets(PROFILE_C, PLAFOND_MAX).findIndex((g) => g.includes("fuhrpark")));
+    expect(() => paquets(PROFILE_C, 14)).toThrow(/JOSAN_V10_VOIES/);
+  });
+});
+
+describe("la mesure de volume ne LIT que (LAUF 3, §4 point 4)", () => {
+  // `sql()` de sql-mondes.mjs exécute la chaîne qu'on lui passe, quelle
+  // qu'elle soit : la lecture seule n'était promise que par un commentaire.
+  // Ce cas relit les trois requêtes mot pour mot.
+  const ECRITURES = /\b(insert|update|delete|truncate|drop|alter|create|grant|revoke|copy|merge|vacuum|refresh|set\s+role|do\b)\b/i;
+
+  it("témoin positif : les trois requêtes commencent par select et ne portent aucun verbe d'écriture", () => {
+    const toutes = Object.entries(REQUETES_VOLUME);
+    expect(toutes.length).toBe(3);
+    for (const [nom, q] of toutes) {
+      expect(q.trim().toLowerCase().startsWith("select"), `${nom} : « ${q.slice(0, 40)} »`).toBe(true);
+      expect(ECRITURES.test(q), `${nom} porte un verbe d'écriture`).toBe(false);
+      expect(q.split(";").filter((x) => x.trim()).length, `${nom} : une seule instruction, jamais deux enchaînées`).toBe(1);
+    }
+  });
+
+  it("témoin négatif : le garde ci-dessus reconnaît bien une écriture quand on lui en montre une", () => {
+    expect(ECRITURES.test("select 1; update public.app_state set value = '{}'")).toBe(true);
+    expect(ECRITURES.test("delete from public.app_state")).toBe(true);
+    expect("select 1; update x set a=1".split(";").filter((x) => x.trim()).length).toBe(2);
   });
 });
 

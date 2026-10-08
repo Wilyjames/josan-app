@@ -320,6 +320,28 @@ describe.skipIf(MODUS !== "orakel")("dérivation · orakel.json", () => {
     // pas le changement de mois, qui est la raison même de ce choix de fenêtre (concept §3).
     expect(o.lohnJeMonat.summe, "le mois est une TROISIÈME lecture du même argent").toBe(ZIEL.lohnTotal);
     for (const monat of MONATE) expect(o.lohnJeMonat[monat], `Lohn ${monat}`).toBeGreaterThan(0);
+    // 08.10.2026 (relecture de la phase 0) — CETTE LIGNE NE POUVAIT PAS ROUGIR.
+    // Le premier écrit comparait `o.zuschlaegeJeMonat.summe` à
+    // `o.zuschlaege.summe` : deux sommes des MÊMES `A.zuschlagSum`, construites
+    // à quelques lignes d'écart, l'une par mois, l'autre par homme. Changer
+    // l'ordre d'une addition n'est pas une preuve. Le second lecteur du mois
+    // est la VENTILATION par majoration (`A.zuschlaege[*].eur`, ce que
+    // l'écran montre) : c'est un autre chemin dans la donnée du moteur, et la
+    // somme de la ventilation doit faire le total du mois. Témoin positif, et
+    // la ligne d'à côté reste le témoin négatif (un mois vide serait vu).
+    // L'arrondi se pose au MÊME endroit que pour le total du mois (une fois, à
+    // la fin) : un arrondi par terme ferait apparaître un centime qui n'est pas
+    // dans la donnée ([[une-loi-ecrite-en-arithmetique-derive]]).
+    const ventile = {};
+    for (const monat of MONATE) {
+      let s = 0;
+      for (const A of W.monat[monat].rows) for (const v of Object.values(A.zuschlaege || {})) s += +v.eur || 0;
+      ventile[monat] = E2(s);
+    }
+    for (const monat of MONATE)
+      expect(ventile[monat], `Zuschläge ${monat} : la ventilation de l'écran doit faire le total du mois`).toBe(o.zuschlaegeJeMonat[monat]);
+    expect(E2(MONATE.reduce((s, mo) => s + ventile[mo], 0)), "et les deux mois font la masse des majorations").toBe(o.zuschlaege.summe);
+    for (const monat of MONATE) expect(o.zuschlaegeJeMonat[monat], `Zuschläge ${monat} : un mois sans majoration ne jouerait ni dimanche ni nuit`).toBeGreaterThan(0);
     expect(o.zuschlaegeJeMonat.summe).toBe(o.zuschlaege.summe);
     expect(o.kosten.summe).toBe(ZIEL.kostenTotal);
     for (const [quelle, betrag] of Object.entries(ZIEL.kostenQuellen)) expect(o.kosten[quelle], `Kosten · ${quelle}`).toBe(betrag);
