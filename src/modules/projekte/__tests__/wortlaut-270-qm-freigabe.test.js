@@ -318,6 +318,19 @@ describe("⑤ l'écran de la Kontrolle", () => {
     expect(h).not.toContain("kvb-freigeben");
   });
 
+  // Lot H3 (Wortlaut 473, arbitrage de la coordination sur kontrolle-vorbereiten-r9) :
+  // « qui peut libérer » ne dépend pas de l'état. Sur un modèle DÉJÀ libéré, un profil
+  // sans droit le lit aussi, et ne voit ni libérer ni retirer.
+  it("modèle libéré : les autres lisent aussi QUI peut libérer, et aucun geste", () => {
+    const h = rendern({
+      freigabe: { version: "2.0", am: "2099-01-04T09:00:00.000Z", von: "Gerda Beispiel", rolle: "chefin" },
+      darfFreigeben: false, freigabeRollen: DREI, onFreigeben: () => {}, onFreigabeZurueckziehen: () => {},
+    });
+    expect(h).toContain("Freigeben können: Administrator, Geschäftsführung, Teamleiter");
+    expect(h).not.toContain("kvb-freigeben");
+    expect(h).not.toContain("kvb-freigabe-zurueckziehen");
+  });
+
   it("tant que la libération n'est pas lue, rien ne dit « offen », et la feuille attend", () => {
     const h = rendern({ freigabeGelesen: false, darfFreigeben: true, onFreigeben: () => {} });
     expect(h).toMatch(/data-testid="kvb-freigabe-stand">Wird gelesen …</);

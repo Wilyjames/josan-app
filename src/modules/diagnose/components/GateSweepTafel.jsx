@@ -204,6 +204,10 @@ export function SeitenAbdeckung() {
           <span title={tt("Auf Anweisung ausgelassen (497): nicht spielbar ohne echte E-Mail oder ohne die gemeinsame Testwelt zu zerstören.")}>
             {tt("ausgelassen (497)")}: <b>{s.ausgelassen}</b>
             {s.quoteSpielbar != null ? ` · ${tt("Abdeckung des Spielbaren")}: ${s.quoteSpielbar} %` : ""}</span>) : null}
+        {/* Wortlaut 500 : les recettes dont la précondition vit dans les semis du staging sortent du jouable en local. */}
+        {s.brauchtStaging ? (
+          <span title={tt("Braucht die Testwelt des Staging (500): die Voraussetzung liegt nur in den Daten des Staging und lässt sich lokal nicht ehrlich nachstellen.")}>
+            {tt("braucht Staging (500)")}: <b>{s.brauchtStaging}</b></span>) : null}
       </div>
 
       <div className="kf-lt-akt dg-tools">

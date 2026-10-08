@@ -1183,7 +1183,7 @@ function FragmentRow({ A, offen, onToggle, kats, sd = null, austritt = null, fre
               🔒 {dokSperre[0].typName || tt("Dokument")}
               {dokSperre.length > 1 ? ` +${dokSperre.length - 1}` : ""}</span>}
           {darfFreigeben && !frei &&
-            <button className="btn-prim sm no-print" onClick={onFreigeben}>
+            <button className="btn-prim sm no-print lohn-zeile-freigeben" onClick={onFreigeben}>
               💶 {tt("Lohn freigeben")}</button>}
           {darfFreigeben && frei &&
             <button className="btn-ghost sm no-print" onClick={onFreigabeZurueck}>

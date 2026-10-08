@@ -20262,6 +20262,12 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  [data-theme=dark] .kp-akt>.btn-prim,[data-theme=dark] .mat-msg>.btn-prim.sendbtn,[data-theme=dark] .stk .btn.ok,
  [data-theme=dark] [data-anker="unterkunft-entscheidung.fall.festhalten"].btn-prim,[data-theme=dark] [data-anker="unterkunft-entscheidung.fall.schritt.weiter"].btn-prim{
   background:var(--tinte);border-color:var(--tinte);color:var(--flaeche);box-shadow:none}
+ /* Lot H3 (recettes hoch474-fzprotokoll, fzpostfach et lohnauto, jouees a 375 px) : trois listes
+    gardaient leur geste repete en aplat d or, un par carte ou par ligne (Protokoll unterschreiben
+    et Postfach oeffnen de chaque vehicule, Lohn freigeben de chaque personne). Meme voix que d. */
+ .kf-item .fp-einst-btn.btn-prim,.lohn-zeile-freigeben.btn-prim,
+ [data-theme=dark] .kf-item .fp-einst-btn.btn-prim,[data-theme=dark] .lohn-zeile-freigeben.btn-prim{
+  background:var(--tinte);border-color:var(--tinte);color:var(--flaeche);box-shadow:none}
 }
 /* e. La cloche du Mitarbeiter (constat de la fenetre du film, 08.10.2026,
       430 x 900) : ouverte depuis l onglet Plan, le panneau des

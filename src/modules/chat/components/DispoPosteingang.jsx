@@ -138,7 +138,7 @@ export default function DispoPosteingang({ data = null, drole = null, michId = n
             <button className={"chat-schicht-karte" + (f.ungelesen ? " neu" : "") + (f.archiviert ? " archiv" : "")}
               onClick={() => setOffen(f)}>
               <div className="csk-head">
-                <span className="csk-bst">{f.wer}</span>
+                <span className="csk-bst" title={f.wer}>{f.wer}</span>
                 <span className="csk-tag aktiv">{f.abteilung.ikone} {tt(f.abteilung.label)}</span>
                 {f.ungelesen > 0 && <span className="csk-badge">{f.ungelesen}</span>}
               </div>
