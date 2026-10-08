@@ -99,12 +99,13 @@ describe("le plafond des voies (clause 198, concept §8) — 08.10.2026, relectu
 describe("la mesure de volume ne LIT que (LAUF 3, §4 point 4)", () => {
   // `sql()` de sql-mondes.mjs exécute la chaîne qu'on lui passe, quelle
   // qu'elle soit : la lecture seule n'était promise que par un commentaire.
-  // Ce cas relit les trois requêtes mot pour mot.
+  // Ce cas relit les quatre requêtes mot pour mot (la quatrième, 08.10 au
+  // soir : la clef des documents dérivés du plan, state:dokumente).
   const ECRITURES = /\b(insert|update|delete|truncate|drop|alter|create|grant|revoke|copy|merge|vacuum|refresh|set\s+role|do\b)\b/i;
 
-  it("témoin positif : les trois requêtes commencent par select et ne portent aucun verbe d'écriture", () => {
+  it("témoin positif : les quatre requêtes commencent par select et ne portent aucun verbe d'écriture", () => {
     const toutes = Object.entries(REQUETES_VOLUME);
-    expect(toutes.length).toBe(3);
+    expect(toutes.map(([n]) => n).sort()).toEqual(["dix_plus_lourdes", "documents_derives", "par_prefixe", "total"]);
     for (const [nom, q] of toutes) {
       expect(q.trim().toLowerCase().startsWith("select"), `${nom} : « ${q.slice(0, 40)} »`).toBe(true);
       expect(ECRITURES.test(q), `${nom} porte un verbe d'écriture`).toBe(false);
