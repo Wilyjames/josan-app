@@ -637,16 +637,92 @@ async function freigabeErsteHaelfte(page, o, ctx) {
 async function freigabeRuecknahme(page, o, ctx) {
   const s = await sicher(page, o, ctx); if (!s.ok) return ohneTuer(s);
   const d = await lies(page);
+  // r9 et r22 sont la MÊME recette (même geste, même lecture) : le second rend le verdict lu par le premier,
+  // au lieu de corriger une seconde fois un document dont la libération vient d etre reprise.
+  if (ctx.freigabeRuecknahme) return ctx.freigabeRuecknahme;
+  if (process.env.JOSAN_U310_JETABLE === "1") {
+    ctx.freigabeRuecknahme = await freigabeRuecknahmeJetable(page, d);
+    return ctx.freigabeRuecknahme;
+  }
   return { statut: "BLOCKED", lu: { libere_maintenant: d.kopf && d.kopf.freigabe, bearbeiten: d.knoepfe["dokument.bearbeiten"] },
     grund: "la recette exige une version libéree PUIS une cellule corrigee et enregistree : deux ecritures non reversibles (decision de libération, valeur « von Hand ») ; « Freigabe zur Unterschrift zurückgenommen » se lit ensuite au Verlauf du systeme (aktionen.js), le Verlauf du document dit « Freigabe zurückgenommen: der Entwurf wurde nach der Freigabe geändert ». Precondition : accord de Wilfrid, ou un document U310 seme et libéré pour cela" };
+}
+
+async function freigabeRuecknahmeJetable(page, d) {
+  {
+    // Lot H4 (517), MONDE JETABLE : libérer, puis corriger une cellule par le bouton de correction, puis relire.
+    const zaehle = () => page.evaluate(async () => { const st = await import("/src/lib/storage.js"); return ((await st.sGet("state:eventlog", [])) || []).filter((e) => e && e.aktion === "ausgangsdokument_freigabe_zurueck").length; });
+    const lu = { avant: d.kopf && d.kopf.freigabe };
+    if (!(d.kopf && d.kopf.freigabe)) {
+      const f = await klick(page, '[data-anker="dokument.freigeben"]');
+      if (!f.ok) return { statut: "BLOCKED", lu, grund: `la libération ne se pose pas : ${f.grund}` };
+      await schlaf(500);
+      await evaluateGeduldig(page, () => { const b = [...document.querySelectorAll(".frage-box .m-actions button")]; const x = b[b.length - 1]; if (x && !x.disabled) x.click(); return true; });
+      await warte(page, () => ({ ok: !!document.querySelector('[data-testid="dka-freigabe"]') }), null, 8000);
+    }
+    const d1 = await lies(page);
+    lu.liberee = d1.kopf && d1.kopf.freigabe;
+    if (!lu.liberee) return { statut: "BLOCKED", lu, grund: "après « Zur Unterschrift freigeben », la pastille de libération n apparaît pas : la précondition n est pas posée" };
+    const v0 = await zaehle();
+    const offen = await page.evaluate(() => !!document.querySelector('[data-anker="lnw-bearbeiten"]'));
+    if (!offen) { const k = await klick(page, '[data-anker="dokument.bearbeiten"]'); if (!k.ok) return { statut: "FAIL", lu, grund: `dokument.bearbeiten : ${k.grund}` }; await schlaf(1500); }
+    const gesetzt = await page.evaluate(() => {
+      const z = [...document.querySelectorAll('[data-anker="lnw-bearbeiten.zelle"]')].find((e) => !e.disabled && e.offsetParent);
+      if (!z) return false;
+      const proto = z.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+      Object.getOwnPropertyDescriptor(proto, "value").set.call(z, "H4 Korrektur nach Freigabe");
+      z.dispatchEvent(new Event("input", { bubbles: true })); z.dispatchEvent(new Event("change", { bubbles: true })); return true;
+    });
+    if (!gesetzt) return { statut: "BLOCKED", lu, grund: "aucune cellule de correction ouverte après la libération" };
+    await schlaf(400);
+    const sk = await klick(page, '[data-anker="lnw-bearbeiten.speichern"]');
+    const t = await warte(page, () => { const x = [...document.querySelectorAll('[data-testid="toast"]')].map((e) => (e.textContent || "").trim()).find((y) => /Von Hand korrigiert/.test(y)); return { ok: !!x, text: x || null }; }, null, 10000);
+    await schlaf(1200);
+    const d2 = await lies(page);
+    const v1 = await zaehle();
+    Object.assign(lu, { correction: { klick: sk.ok || sk.grund, toast: t.text }, apres: d2.kopf && d2.kopf.freigabe, verlauf_freigabe_zurueck: v1 - v0 });
+    if (!t.ok) return { statut: "FAIL", lu, grund: "la correction ne s enregistre pas (pas de « Von Hand korrigiert »)" };
+    if (d2.kopf && d2.kopf.freigabe) return { statut: "FAIL", lu, grund: `après la correction, la pastille « ${d2.kopf.freigabe.text} » reste dans dokument.kopf` };
+    if (v1 <= v0) return { statut: "FAIL", lu, grund: "le Verlauf ne porte pas « Freigabe zur Unterschrift zurückgenommen »" };
+    return { statut: "PASS", lu };
+  }
+}
+
+// ------------------------------------------------------------
+//  Lot H4 (517), MONDE JETABLE : l'envoi se JOUE. Sur le staging partagé la sonde
+//  s'interdisait « In der App senden » (des personnes réelles l'auraient reçu) ;
+//  dans la démo locale les destinataires sont ceux du semis, le monde renaît au
+//  chargement. Le responsable de collecte se choisit s'il est demandé, la
+//  question se confirme, et le toast de la porte se relit.
+// ------------------------------------------------------------
+async function jetableSenden(page) {
+  const sm = await evaluateGeduldig(page, () => { const k = document.querySelector('[data-anker="dokument.sammelverantwortlicher-waehlen"]'); return k ? { da: true, wert: ((k.querySelector(".jw-wert") || {}).textContent || "").trim(), leer: !!k.querySelector(".jw-leer") } : { da: false }; });
+  if (sm.da && sm.leer) { await wahlSetzen(page, '[data-anker="dokument.sammelverantwortlicher-waehlen"]', 1); await schlaf(300); }
+  const k = await klick(page, '[data-anker="dokument.app-senden"]');
+  if (!k.ok) return { ok: false, grund: `dokument.app-senden : ${k.grund}` };
+  await schlaf(500);
+  await evaluateGeduldig(page, () => { const b = [...document.querySelectorAll(".frage-box .m-actions button")]; const x = b[b.length - 1]; if (x && !x.disabled) x.click(); return true; });
+  const t = await warte(page, () => { const x = [...document.querySelectorAll('[data-testid="toast"]')].map((e) => (e.textContent || "").trim()).find((y) => /In der App gesendet an/.test(y)); return { ok: !!x, text: x || null }; }, null, 10000);
+  const refus = await evaluateGeduldig(page, () => { const r = document.querySelector('[data-anker="dokument.refus"]'); return r ? (r.textContent || "").trim() : null; });
+  return { ok: t.ok, toast: t.text || null, refus, sammel: sm };
 }
 
 async function umlaufUrteil(page, o, ctx) {
   const s = await sicher(page, o, ctx); if (!s.ok) return ohneTuer(s);
   const d = await lies(page);
-  const u = d.umlauf;
+  let u = d.umlauf;
   if (!u) return { statut: "FAIL", grund: "dokument.umlauf absent", lu: { umlauf: null } };
-  const lu = { faits: u.fakten.map((f) => ({ art: f.art, label: f.label, pastille: f.chip && f.chip.text, classe: f.chip && f.chip.klasse })), hinweis: u.hinweis, phrase: u.leer, lang: d.lang };
+  let gesten = null;
+  if (!u.fakten.length && process.env.JOSAN_U310_JETABLE === "1" && (!process.env.JOSAN_U_NUR || /dokument-ansicht-r(10|24)\b/.test(process.env.JOSAN_U_NUR))) {
+    // Les trois gestes de circulation de l écran : l envoi dans l app, le partage, le téléchargement.
+    await page.evaluate(() => { window.open = () => null; });
+    const sendung = await jetableSenden(page);
+    const wa = await klick(page, '[data-anker="dokument.whatsapp"]'); await schlaf(800);
+    const pdf = await klick(page, '[data-anker="dokument.pdf"]'); await schlaf(1200);
+    gesten = { app_senden: sendung, whatsapp: wa.ok || wa.grund, pdf: pdf.ok || pdf.grund };
+    u = (await lies(page)).umlauf || u;
+  }
+  const lu = { faits: u.fakten.map((f) => ({ art: f.art, label: f.label, pastille: f.chip && f.chip.text, classe: f.chip && f.chip.klasse })), hinweis: u.hinweis, phrase: u.leer, lang: d.lang, ...(gesten ? { gestes_joues: gesten } : {}) };
   if (!u.fakten.length) return { statut: "BLOCKED", lu,
     grund: `le Umlauf de cette version n a jamais ete releve : l ecran dit « ${u.hinweis.join(" ")} » au lieu des quatre faits. Precondition : une version passee par la porte d envoi (versenden ou partage consigne), ce que la sonde ne fait pas` };
   const arten = ["app_gesendet", "app_geoeffnet", "whatsapp_angefragt", "heruntergeladen"];
@@ -768,6 +844,34 @@ async function r14(page, o, ctx) {
   Object.assign(lu, { compte_avant: n0, compte_decoche: n1, compte_recoche: w2.v, recoche: k2.ok && w2.ok });
   if (n1 !== n0 - 1) return { statut: "FAIL", grund: `decocher une personne fait passer le compte de ${n0} a ${n1}, pas a ${n0 - 1}`, lu };
   if (!lu.recoche) return { statut: "BLOCKED", grund: "la case n a pas pu etre recochee : l etat local reste modifie (aucune ecriture pour autant)", lu };
+  if (process.env.JOSAN_U310_JETABLE === "1") {
+    // Lot H4 : la seconde moitié se joue. On décoche de nouveau, on envoie, et on relit : le toast compte
+    // les seules personnes cochées, leur cloche porte le PDF (lue par la porte des notifications, sous
+    // l adresse de chacune), et la pastille d état du document dit « gesendet ».
+    const namen = await evaluateGeduldig(page, (r) => [...document.querySelectorAll('[data-anker="dokument.empfaenger-waehlen"]')].map((c, i) => ({ i, an: c.checked && i !== r, name: ((c.closest("label") || c.parentElement || {}).textContent || "").replace(/\s+/g, " ").trim().split(" · ")[0].replace(/\(.*$/, "").trim() })), rang);
+    await klick(page, '[data-anker="dokument.empfaenger-waehlen"]', rang); await schlaf(400);
+    const sendung = await jetableSenden(page);
+    await schlaf(800);
+    const d2 = await lies(page);
+    const gecheckt = namen.filter((x) => x.an).map((x) => x.name);
+    const glocken = await page.evaluate(async (ns) => {
+      const nr = await import("/src/modules/notifications/repository.js");
+      const out = {};
+      for (const n of ns) {
+        const id = n.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
+        const l = (await nr.notificationsRepository.list({ art: "ma", id })) || [];
+        out[n] = l.filter((x) => x && x.an === "ma:" + id && /dokument|pdf|leistungsnachweis/i.test(JSON.stringify(x))).length;
+      }
+      return out;
+    }, gecheckt);
+    Object.assign(lu, { envoi: sendung, destinataires: gecheckt, cloches: glocken, etat_apres: d2.kopf && d2.kopf.zustand });
+    if (!sendung.ok) return { statut: "FAIL", lu, grund: `l envoi n a pas abouti (${sendung.refus || "pas de toast « In der App gesendet an »"})` };
+    const anzahl = Number((String(sendung.toast).match(/an (\d+)/) || [])[1] || 0);
+    if (anzahl !== gecheckt.length) return { statut: "FAIL", lu, grund: `le toast compte ${anzahl} personne(s) pour ${gecheckt.length} cochée(s)` };
+    if (gecheckt.some((n) => !glocken[n])) return { statut: "FAIL", lu, grund: "une personne cochée n a pas de cloche portant le document" };
+    if (!/gesendet/i.test(String((d2.kopf && d2.kopf.zustand && d2.kopf.zustand.text) || ""))) return { statut: "FAIL", lu, grund: `après l envoi, la pastille d état dit « ${d2.kopf && d2.kopf.zustand && d2.kopf.zustand.text} » et non « gesendet »` };
+    return { statut: "PASS", lu };
+  }
   return { statut: "BLOCKED", lu,
     grund: "le compte baisse d une personne (RELU, puis defait) ; cliquer dokument.app-senden sonnerait chez des personnes reelles de la campagne et poserait « gesendet » : envoi interdit a la sonde. Precondition : accord de Wilfrid pour un envoi, ou un document U310 dont les destinataires sont des comptes de test" };
 }
@@ -897,6 +1001,49 @@ async function r18(page, o, ctx) {
   }
 }
 
+// ------------------------------------------------------------
+//  Lot H4 (517), MONDE JETABLE : la signature se trace au doigt, comme les
+//  preuves 507 et 510 (page.touchscreen sur le pad), dans la démo locale qui
+//  renaît au chargement. La zone de la Sakra d'abord, sinon la première ouvrable.
+// ------------------------------------------------------------
+async function jetableSignieren(page, ctx) {
+  if (ctx.signatur) return ctx.signatur;
+  const rang = await evaluateGeduldig(page, () => {
+    const b = [...document.querySelectorAll('[data-anker="dokument.unterschrift-oeffnen"]')];
+    const i = b.findIndex((x) => /sakra/i.test(((x.closest('[data-anker="dokument.unterschrift-zone"]') || x.parentElement || {}).textContent || "")) && !x.disabled);
+    return i >= 0 ? i : b.findIndex((x) => !x.disabled);
+  });
+  if (rang < 0) return { ok: false, grund: "aucune zone de signature ouvrable" };
+  const k = await klick(page, '[data-anker="dokument.unterschrift-oeffnen"]', rang);
+  if (!k.ok) return { ok: false, grund: `dokument.unterschrift-oeffnen : ${k.grund}` };
+  const pad = await warte(page, () => ({ ok: !!document.querySelector('[data-anker="dokument.unterschrift-pad"] canvas') }), null, 8000);
+  if (!pad.ok) return { ok: false, grund: "le pad ne porte pas de surface de trace" };
+  const box = await page.evaluate(() => { const c = document.querySelector('[data-anker="dokument.unterschrift-pad"] canvas'); c.scrollIntoView({ block: "center", behavior: "instant" }); const b = c.getBoundingClientRect(); return { x: b.left, y: b.top, w: b.width, h: b.height }; });
+  await schlaf(300);
+  const zug = async (punkte) => {
+    await page.touchscreen.touchStart(punkte[0][0], punkte[0][1]);
+    for (const [x, y] of punkte.slice(1)) { await page.touchscreen.touchMove(x, y); await schlaf(12); }
+    await page.touchscreen.touchEnd();
+  };
+  const P = (fx, fy) => [box.x + box.w * fx, box.y + box.h * fy];
+  await zug([P(0.15, 0.6), P(0.25, 0.3), P(0.35, 0.65), P(0.45, 0.35), P(0.55, 0.6), P(0.7, 0.4), P(0.85, 0.55)]);
+  await schlaf(300);
+  const sp = await warte(page, () => { const b = document.querySelector('[data-anker="dokument.unterschrift-speichern"]'); return { ok: !!b && !b.disabled, title: b ? b.getAttribute("title") || "" : null }; }, null, 6000);
+  if (!sp.ok) {
+    // repli : la souris, si le pad n entend pas le toucher dans cette fenêtre
+    await page.mouse.move(...P(0.15, 0.5)); await page.mouse.down();
+    for (const f of [0.3, 0.45, 0.6, 0.75, 0.85]) { await page.mouse.move(...P(f, f % 0.3 > 0.15 ? 0.3 : 0.65), { steps: 4 }); }
+    await page.mouse.up(); await schlaf(300);
+  }
+  const s2 = await klick(page, '[data-anker="dokument.unterschrift-speichern"]');
+  if (!s2.ok) return { ok: false, grund: `dokument.unterschrift-speichern : ${s2.grund}` };
+  await warte(page, () => ({ ok: !document.querySelector('[data-anker="dokument.unterschrift-pad"]') }), null, 10000);
+  await schlaf(1200);
+  const d = await lies(page);
+  ctx.signatur = { ok: true, zones: (d.zonen || []).map((z) => ({ zone: z.zone, pastille: z.chip && z.chip.text, classe: z.chip && z.chip.klasse, motif: z.grund })) };
+  return ctx.signatur;
+}
+
 async function r19(page, o, ctx) {
   const s = await sicher(page, o, ctx); if (!s.ok) return ohneTuer(s);
   const d = await lies(page);
@@ -923,6 +1070,17 @@ async function r19(page, o, ctx) {
       if (pad.ok && pad.speichern && !pad.speichern.off) return { statut: "FAIL", grund: "« Unterschrift speichern » est actif alors qu aucun trait n est trace", lu };
     } else lu.pad = { ouvert: false, grund: k.grund };
   }
+  if (process.env.JOSAN_U310_JETABLE === "1" || ctx.signatur) {
+    const sig = await jetableSignieren(page, ctx);
+    lu.signature = sig;
+    if (!sig.ok) return { statut: "FAIL", lu, grund: `la signature ne se pose pas : ${sig.grund}` };
+    const signee = sig.zones.filter((z) => z.classe && /\bgreen\b/.test(z.classe));
+    if (!signee.length) return { statut: "FAIL", lu, grund: "après l enregistrement, aucune zone ne passe au vert" };
+    if (!signee.some((z) => /\d{1,2}:\d{2}/.test(String(z.pastille || "") + " " + [].concat(z.motif || []).join(" ")) && /[A-Za-zÄÖÜäöüß]{3,}/.test(String(z.pastille || "") + " " + [].concat(z.motif || []).join(" ")))) return { statut: "FAIL", lu, grund: `la zone signée ne porte pas le nom et l heure (${JSON.stringify(signee.slice(0, 2))})` };
+    const zuOhne = sig.zones.filter((z) => !(z.classe && /\bgreen\b/.test(z.classe)) && ![].concat(z.motif || []).join("").trim());
+    if (zuOhne.length) return { statut: "FAIL", lu, grund: `une zone qui n est pas la sienne reste fermée SANS motif : ${zuOhne.map((z) => z.zone).join(", ")}` };
+    return { statut: "PASS", lu };
+  }
   return { statut: "BLOCKED", lu,
     grund: "les zones et leurs motifs sont RELUS (pad ouvert puis abandonne) ; tracer et enregistrer une signature au nom de la personne connectee serait une signature fabriquee : interdit. Precondition : un Leistungsnachweis InfraGO recu par une Sakra reelle, qui signe elle-meme sa zone" };
 }
@@ -939,6 +1097,23 @@ async function r20(page, o, ctx) {
   if (!z.off) return { statut: "FAIL", grund: "dokument.zurueck-an-manager est actif avant toute signature", lu };
   if (deutsch(d.lang) && z.title !== ATTENDU) return { statut: "FAIL", grund: `le title dit « ${z.title} »`, lu };
   if (!deutsch(d.lang) && !z.title) return { statut: "FAIL", grund: "dokument.zurueck-an-manager grise sans motif", lu };
+  if (process.env.JOSAN_U310_JETABLE === "1") {
+    // Lot H4 : la seconde moitié. Signer (au doigt), puis renvoyer, puis lire la cloche de chaque profil de la vue « ln ».
+    const sig = await jetableSignieren(page, ctx);
+    lu.signature = sig.ok ? "posee" : sig.grund;
+    if (!sig.ok) return { statut: "FAIL", lu, grund: `la signature ne se pose pas : ${sig.grund}` };
+    const vor = await page.evaluate(async () => { const nr = await import("/src/modules/notifications/repository.js"); const out = {}; for (const r of ["lnb", "master"]) out[r] = ((await nr.notificationsRepository.list({ art: "dispo", drole: r })) || []).map((n) => n.id); return out; });
+    const k = await klick(page, '[data-anker="dokument.zurueck-an-manager"]');
+    if (!k.ok) return { statut: "FAIL", lu, grund: `après la signature, dokument.zurueck-an-manager ne se presse pas : ${k.grund}` };
+    await schlaf(600);
+    await evaluateGeduldig(page, () => { const b = [...document.querySelectorAll(".frage-box .m-actions button")]; const x = b[b.length - 1]; if (x && !x.disabled) x.click(); return true; });
+    await schlaf(1500);
+    const toast = await evaluateGeduldig(page, () => [...document.querySelectorAll('[data-testid="toast"]')].map((e) => (e.textContent || "").trim()).slice(-2));
+    const nach = await page.evaluate(async (v) => { const nr = await import("/src/modules/notifications/repository.js"); const out = {}; for (const r of ["lnb", "master"]) out[r] = ((await nr.notificationsRepository.list({ art: "dispo", drole: r })) || []).filter((n) => !v[r].includes(n.id)).map((n) => ({ an: n.an, titel: String(n.titel || "").slice(0, 80) })); return out; }, vor);
+    Object.assign(lu, { renvoi: { toasts: toast }, cloches_neues: nach });
+    if (!nach.lnb.length) return { statut: "FAIL", lu, grund: "après le renvoi, le profil LN-Management (vue « ln ») ne reçoit aucune cloche" };
+    return { statut: "PASS", lu };
+  }
   return { statut: "BLOCKED", lu,
     grund: "premiere moitie RELUE (grise, motif exact) ; la seconde exige une signature reelle puis un renvoi qui sonne chez les profils de la vue « ln » : interdit a la sonde. Precondition : un Leistungsnachweis signe par sa personne reelle" };
 }

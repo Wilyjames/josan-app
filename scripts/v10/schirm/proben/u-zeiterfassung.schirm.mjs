@@ -120,18 +120,34 @@ async function klick(page, pfad) {
 /** Choisit une valeur dans un <select> par le setter natif, que la fibre de
  *  React voie le changement. */
 async function waehle(page, pfad, wert) {
-  return evaluateGeduldig(page, ({ p, w }) => {
+  // Lot H4 (517) : depuis la clause 459, la liste est une JosanWahl (bouton à ancre, options feuille ouverte) ;
+  // un <select> natif reste servi comme avant. La feuille se lit par le libellé allemand du statut.
+  const LABEL = { offen: "noch offen", anwesend: "anwesend", abwesend: "abwesend" };
+  const r = await evaluateGeduldig(page, ({ p, w }) => {
     let el = document;
     for (const [s, i] of p) { el = el ? el.querySelectorAll(s)[i || 0] : null; }
     if (!el || el === document) return { ok: false, grund: "select absent" };
     if (el.disabled) return { ok: false, gesperrt: true, grund: "select desactive", title: el.getAttribute("title") || "" };
     el.scrollIntoView({ block: "center", behavior: "instant" });
-    const vorher = el.value;
-    const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
-    setter.call(el, w);
-    el.dispatchEvent(new Event("change", { bubbles: true }));
-    return { ok: true, vorher };
+    if (el.tagName === "SELECT") {
+      const vorher = el.value;
+      const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
+      setter.call(el, w);
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+      return { ok: true, vorher, fertig: true };
+    }
+    const vorher = ((el.querySelector(".jw-wert") || {}).textContent || "").trim();
+    if (el.getAttribute("aria-expanded") !== "true") el.click();
+    return { ok: true, vorher, fertig: false };
   }, { p: pfad, w: wert });
+  if (!r || !r.ok || r.fertig) return r;
+  await schlaf(250);
+  const g = await evaluateGeduldig(page, (lbl) => {
+    const z = [...document.querySelectorAll(".jw-blatt .jw-zeile")].find((x) => ((x.querySelector(".jw-zeile-t") || {}).textContent || "").trim() === lbl);
+    if (!z) return { ok: false, grund: `option « ${lbl} » absente de la liste` };
+    z.click(); return { ok: true };
+  }, LABEL[wert] || wert);
+  return g.ok ? { ok: true, vorher: r.vorher } : g;
 }
 
 // La boite de question de la maison (Bestaetigen.jsx) : elle ne porte aucune
@@ -222,7 +238,7 @@ function zeLesen() {
       istAus: von ? !!von.disabled : null, istTitle: von ? von.getAttribute("title") || "" : null,
       istUnbekannt: !!z.querySelector("td.ze-ist > .ze-unbekannt"),
       abw: chip(q("ze-chip-abweichung", z)), abwUnbekannt: t(z.querySelector("td.ze-abw .ze-unbekannt")),
-      praesenz: chip(q("ze-chip-praesenz", z)), praesenzWert: wahl ? wahl.value : null,
+      praesenz: chip(q("ze-chip-praesenz", z)), praesenzWert: wahl ? (wahl.tagName === "SELECT" ? wahl.value : ({ "noch offen": "offen", anwesend: "anwesend", abwesend: "abwesend" })[((wahl.querySelector(".jw-wert") || {}).textContent || "").trim()] || null) : null,
       praesenzAus: wahl ? !!wahl.disabled : null, praesenzTitle: wahl ? wahl.getAttribute("title") || "" : null,
       wahlFarbe: wahl ? (() => { const s = getComputedStyle(wahl); return `${s.backgroundColor}|${s.color}|${s.borderColor}`; })() : null,
       grundFeld: grund ? grund.value : null, ohneBefund: t(q("ze-ohne-befund", z)), kanal: t(q("ze-kanal", z)),

@@ -334,7 +334,66 @@ export const probe = {
       if (!nach.ok) return { statut: "FAIL", lu, grund: "la proposition ne remplit pas le formulaire du Befund" };
       if (!st2.ursache || !/wis-art-hypothese/.test(st2.ursache.klasse)) return { statut: "FAIL", lu, grund: `une cause issue d une comparaison ne revient pas à « Hypothese » (wirtschaft.befund.ursache : ${JSON.stringify(st2.ursache)})` };
       if (!st2.anlegen.disabled || !st2.anlegen.title) return { statut: "FAIL", lu, grund: `sans propriétaire confirmé ni délai, anlegen rend ${JSON.stringify(st2.anlegen)}` };
-      return { statut: "BLOCKED", lu, grund: "les deux premières lignes sont lues ; la troisième (« un Befund posé sonne chez son seul propriétaire et crée une seule tâche ») exige de POSER un Befund, sans porte de retour depuis cet écran, et de lire la cloche du propriétaire sous SON profil : à autoriser sur une Baustelle U310, avec un second profil" };
+      if (process.env.JOSAN_U310_JETABLE !== "1") return { statut: "BLOCKED", lu, grund: "les deux premières lignes sont lues ; la troisième (« un Befund posé sonne chez son seul propriétaire et crée une seule tâche ») exige de POSER un Befund, sans porte de retour depuis cet écran, et de lire la cloche du propriétaire sous SON profil : à autoriser sur une Baustelle U310, avec un second profil" };
+      // Lot H4 (517), MONDE JETABLE : la troisième ligne se joue. Délai et preuve de correction posés par le
+      // formulaire, « Befund anlegen », puis « Aufgabe anlegen » ; la cloche et la file se lisent au magasin de
+      // l'app (module servi par Vite, la même instance que l'écran).
+      const iso = new Date(Date.now() + 14 * 86400000).toISOString().slice(0, 10);
+      await setzen(page, '[data-anker="wirtschaft.befund.frist"]', iso, { innerhalb: WI });
+      const nf = await page.$(`${WI} [data-anker="wirtschaft.befund.nachweis"]`);
+      if (nf) { await nf.click({ clickCount: 3 }); await nf.type("Lot H4 Probe: Kosten je Einsatztag nach der Korrektur", { delay: 4 }); await page.keyboard.press("Tab"); }
+      await schlaf(600);
+      // Une feuille JosanWahl restée ouverte (lue par elementFromPoint) recouvrait le bouton : on la referme.
+      const offen = await page.evaluate(() => { const b = document.querySelector(".jw-blatt"); return b ? (b.getAttribute("data-anker") || "jw-blatt") : null; });
+      if (offen) { await page.keyboard.press("Escape"); await schlaf(300); }
+      lu.feuille_refermee = offen;
+      // La cloche de la démo vit dans la mémoire du module des notifications (backend « demo ») : on la lit
+      // par sa porte de lecture, sous CHAQUE profil propriétaire possible ; une seule adresse doit la recevoir.
+      const glocken = () => page.evaluate(async (t) => {
+        const nr = await import("/src/modules/notifications/repository.js");
+        const alle = [];
+        for (const r of ["verwaltung", "lohn", "kraftstoff", "material", "fuhrpark", "einsatzleiter", "teamleiter", "lnb", "statistiker"]) {
+          const l = (await nr.notificationsRepository.list({ art: "dispo", drole: r })) || [];
+          for (const n of l) if (n && n.typ === "statistik_befund" && String(n.titel || "").includes(t)) alle.push({ id: n.id, an: n.an, empfangen_von: r });
+        }
+        return alle;
+      }, st2.titel_formulaire || "");
+      if (process.env.H4_SPUR) console.log("H4 wi-r2 :", 'const g0 = await glocken();');
+      const g0 = await glocken();
+      const st3 = await wiLesen(page);
+      lu.formulaire_rempli = { anlegen: st3.anlegen };
+      if (st3.anlegen.disabled) return { statut: "FAIL", lu, grund: `titre, cause, effet, propriétaire et délai posés, anlegen reste fermé (${st3.anlegen.title})` };
+      const n0 = await page.evaluate((sel) => document.querySelectorAll(`${sel} [data-anker="wirtschaft.befund"]`).length, WI);
+      // La lecture du formulaire ouvre la feuille du choix de Baustelle pour en lire les options (wahlOptionen) et
+      // l Escape ne la referme pas quand le bouton n a pas le focus : elle recouvrait « Befund anlegen ». On la
+      // referme par son bouton, comme une main le ferait.
+      lu.feuille_refermee = await page.evaluate(() => { const k = document.querySelector('.jw-knopf[aria-expanded="true"]'); if (!k) return null; k.click(); return k.getAttribute("data-anker") || "jw-knopf"; });
+      await schlaf(300);
+      if (process.env.H4_SPUR) console.log("H4 wi-r2 :", 'const kA = await klick(page,');
+      const kA = await klick(page, `${WI} [data-anker="wirtschaft.befund.anlegen"]`);
+      lu.klick_anlegen = kA;
+      if (!kA.ok) return { statut: "FAIL", lu, grund: `wirtschaft.befund.anlegen ne se presse pas : ${kA.grund}` };
+      if (process.env.H4_SPUR) console.log("H4 wi-r2 :", 'const neu = await warten(page,');
+      const neu = await warten(page, (sel, n) => document.querySelectorAll(`${sel} [data-anker="wirtschaft.befund"]`).length > n, [WI, n0], 8000);
+      const meldungen = await page.evaluate(() => [...document.querySelectorAll('[data-testid="toast"]')].map((t) => (t.textContent || "").trim().slice(0, 160)));
+      if (process.env.H4_SPUR) console.log("H4 wi-r2 :", 'const g1 = await glocken();');
+      const g1 = await glocken();
+      const vorIds = new Set(g0.map((x) => x.id));
+      const glocke = g1.filter((x) => !vorIds.has(x.id));
+      if (process.env.H4_SPUR) console.log("H4 wi-r2 :", 'const aufg = await evaluateGed');
+      const aufg = await evaluateGeduldig(page, (sel) => { const l = [...document.querySelectorAll(`${sel} [data-anker="wirtschaft.befund"]`)]; const b = l[l.length - 1]; const k = b && b.querySelector('[data-anker="wirtschaft.befund.aufgabe"]'); if (!k) return false; k.click(); return true; }, WI);
+      if (process.env.H4_SPUR) console.log("H4 wi-r2 :", 'const id1 = await warten(page,');
+      const id1 = await warten(page, (sel) => { const l = [...document.querySelectorAll(`${sel} [data-anker="wirtschaft.befund"]`)]; const b = l[l.length - 1]; const e = b && b.querySelector('[data-anker="wirtschaft.befund.aufgabe-id"]'); return e ? (e.textContent || "").trim() : false; }, [WI], 8000);
+      const zweiter = await page.evaluate((sel) => { const l = [...document.querySelectorAll(`${sel} [data-anker="wirtschaft.befund"]`)]; const b = l[l.length - 1]; return !!(b && b.querySelector('[data-anker="wirtschaft.befund.aufgabe"]')); }, WI);
+      lu.pose = { befunde: [n0, n0 + (neu.ok ? 1 : 0)], toasts: meldungen, cloche: glocke, aufgabe: aufg ? (id1.ok ? id1.wert : null) : "bouton absent", second_bouton_aufgabe: zweiter };
+      if (!neu.ok) return { statut: "FAIL", lu, grund: "« Befund anlegen » n ajoute aucun Befund à la liste" };
+      const an = [...new Set(glocke.map((x) => x.an))];
+      const ids = [...new Set(glocke.map((x) => x.id))];
+      const leser = [...new Set(glocke.map((x) => x.empfangen_von))];
+      if (ids.length !== 1 || an.length !== 1 || !/^dispo:/.test(an[0] || "") || leser.length !== 1 || an[0] !== "dispo:" + leser[0]) return { statut: "FAIL", lu, grund: `le Befund posé sonne ${ids.length} fois, à ${JSON.stringify(an)}, lu par ${JSON.stringify(leser)} (attendu : une cloche, chez son seul propriétaire)` };
+      if (!aufg || !id1.ok) return { statut: "FAIL", lu, grund: "« Aufgabe anlegen » ne rend pas l identifiant de la tâche" };
+      if (zweiter) return { statut: "FAIL", lu, grund: "après la tâche, « Aufgabe anlegen » reste offert : une seconde tâche pourrait naître" };
+      return { statut: "PASS", lu };
     });
 
     // ---------------------------------------------------------------

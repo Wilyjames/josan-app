@@ -291,7 +291,11 @@ export const probe = {
     await spielen(o, gespielt, "bl-r1", async () => {
       const u = await u310Gelesen(page);
       if (!u.ok) return { statut: "BLOCKED", lu: u.liste ? { liste_filtree: u.liste } : undefined, grund: u.grund };
-      const avant = u.liste;
+      // Lot H4 : la position de départ se lit APRÈS la mise en vue de la tuile (le clic de la sonde la centre
+      // avant d'ouvrir) ; sinon on comparerait au retour une position que la sonde elle-même a changée.
+      await page.evaluate((sel, i) => { const e = document.querySelectorAll(sel)[i]; if (e) e.scrollIntoView({ block: "center", behavior: "instant" }); }, KACHEL, u.index);
+      await schlaf(400);
+      const avant = { ...u.liste, scroll: (await evaluateGeduldig(page, LISTE_LESEN, KACHEL)).scroll };
       const auf = await oeffnen(page, u.index);
       if (!auf.ok) return { statut: "FAIL", lu: { avant }, grund: auf.grund };
       const l = await evaluateGeduldig(page, LESER_LESEN, LESER);

@@ -37,6 +37,7 @@
 // ============================================================
 import { assurerAdministrator, aufDerMaison, menuAbwarten, evaluateGeduldig } from "./_a9-navi.mjs";
 import { rezepteVon, rezeptErgebnis } from "./_u-beweis.mjs";
+import { wahlSetzen } from "./_josan-wahl.mjs";
 
 const SCHIRM = "machbarkeit";
 
@@ -217,20 +218,21 @@ async function anfrageFuellen(page) {
   lu.periode_du_projet = daten;
   if (!daten[0]) { const r = await setzen(page, 'input[type="date"]', isoIn(14), { innerhalb: ANF, index: 0 }); if (!r.ok) return { ok: false, grund: `von : ${r.grund}`, lu }; }
   if (!daten[1]) { const r = await setzen(page, 'input[type="date"]', isoIn(16), { innerhalb: ANF, index: 1 }); if (!r.ok) return { ok: false, grund: `bis : ${r.grund}`, lu }; }
-  const u = await setzen(page, ":scope > label:nth-of-type(4) > input", "22:00-06:00", { innerhalb: ANF });
-  if (!u.ok) return { ok: false, grund: `Uhrzeit (4e label du formulaire, sans ancre) : ${u.grund}`, lu };
-  const code = await page.evaluate((s) => { const x = document.querySelector(`${s} select.inp`); return x && x.options[1] ? x.options[1].value : null; }, ANF);
-  if (!code) return { ok: false, grund: "le select de fonction n offre aucun code", lu };
-  const f = await setzen(page, "select.inp", code, { innerhalb: ANF });
-  if (!f.ok) return { ok: false, grund: `Funktion : ${f.grund}`, lu };
+  // Lot H4 (517) : le formulaire a changé depuis le 01.10 (Uhrzeit en deuxième place, la fonction est une
+  // JosanWahl depuis la clause 459). Le champ d'heure se vise par son exemple, la fonction par sa liste.
+  const u = await setzen(page, 'input[placeholder="22:00-06:00"]', "22:00-06:00", { innerhalb: ANF });
+  if (!u.ok) return { ok: false, grund: `Uhrzeit : ${u.grund}`, lu };
+  const w = await wahlSetzen(page, `${ANF} .mbk-funktion .jw-knopf`, 1);
+  if (!w.ok) return { ok: false, grund: `Funktion : ${w.grund}`, lu };
+  const code = String(w.text || "").split(" ")[0];
   await schlaf(200);
   const n = await setzen(page, "input.w-kurz", "40", { innerhalb: ANF });
   if (!n.ok) return { ok: false, grund: `Anzahl : ${n.grund}`, lu };
   await schlaf(200);
   lu.anfrage = await page.evaluate((s) => ({
     dates: [...document.querySelectorAll(`${s} input[type="date"]`)].map((i) => i.value),
-    uhrzeit: (document.querySelector(`${s} > label:nth-of-type(4) > input`) || {}).value,
-    funktion: (document.querySelector(`${s} select.inp`) || {}).value, anzahl: (document.querySelector(`${s} input.w-kurz`) || {}).value,
+    uhrzeit: (document.querySelector(`${s} input[placeholder="22:00-06:00"]`) || {}).value,
+    funktion: ((document.querySelector(`${s} .mbk-funktion .jw-wert`) || {}).textContent || "").trim(), anzahl: (document.querySelector(`${s} input.w-kurz`) || {}).value,
   }), ANF);
   return { ok: true, lu, code };
 }
@@ -263,6 +265,81 @@ async function pruefen(page) {
   if (!k.ok) return k;
   const da = await ankerDa(page, SIM, 10000);
   return da.ok ? { ok: true } : { ok: false, grund: "machbarkeit.simulation ne monte pas 10 s après machbarkeit.pruefen" };
+}
+
+// ------------------------------------------------------------
+//  Lot H4 (517), MONDE JETABLE : mb-r3 se joue entière. La variante est
+//  enregistrée sous l'Administrator, l'acceptation sous la Geschäftsführung
+//  (changement de tuile, page non rechargée : le monde de démo survit), le
+//  Wochenplan et la cloche du Teamleiter se lisent au magasin de l'app (module
+//  servi par Vite, la même instance que l'écran).
+// ------------------------------------------------------------
+const MAGAZIN = (was) => (async (w) => {
+  const st = await import("/src/lib/storage.js");
+  const M = st.MEM || {};
+  if (w === "plan") return Object.keys(M).filter((k) => /^plan:/.test(k)).sort().map((k) => k + JSON.stringify(M[k]).length + ":" + JSON.stringify(M[k]).split("").reduce((h, c) => (h * 31 + c.charCodeAt(0)) | 0, 7)).join("|");
+  if (w === "verlauf") return ((await st.sGet("state:eventlog", [])) || []).filter((e) => e && /variante|machbarkeit/i.test(String(e.aktion))).map((e) => String(e.aktion));
+  // La cloche de la démo vit dans la mémoire du module des notifications : on la lit sous le profil du Teamleiter.
+  const nr = await import("/src/modules/notifications/repository.js");
+  const l = (await nr.notificationsRepository.list({ art: "dispo", drole: "teamleiter" })) || [];
+  return l.filter((n) => n && /unter Bedingungen angenommen/i.test(String(n.titel || "") + String(n.text || ""))).map((n) => ({ an: n.an || null, titel: String(n.titel || "").slice(0, 80), text: String(n.text || "").slice(0, 160) }));
+})(was);
+async function kachel(page, name) {
+  await page.evaluate(() => { const k = document.querySelector(".side-wechsel"); if (k) k.click(); });
+  await warten(page, () => !!document.querySelector(".pw-tile"), [], 20000);
+  const ok = await page.evaluate((n) => { const t = [...document.querySelectorAll(".pw-tile")].find((e) => (e.querySelector(".pw-role")?.textContent || "").trim() === n); if (!t) return false; t.click(); return true; }, name);
+  await schlaf(2500);
+  return ok;
+}
+async function mb3Jetable(page, o, lu) {
+  if (!(await page.$('[data-anker="machbarkeit.variante"]'))) {
+    const f = await anfrageFuellen(page); if (!f.ok) return { statut: "BLOCKED", lu, grund: `Anfrage : ${f.grund}` };
+    const p = await pruefen(page); if (!p.ok) return { statut: "BLOCKED", lu, grund: p.grund };
+    await schlaf(1500);
+  }
+  if (!(await page.$('[data-anker="machbarkeit.variante"]'))) return { statut: "BLOCKED", lu, grund: "le formulaire de variante (machbarkeit.variante) n est pas offert à ce profil" };
+  const plan0 = await page.evaluate(MAGAZIN, "plan");
+  const v0 = await page.evaluate(MAGAZIN, "verlauf");
+  const w = await wahlSetzen(page, '[data-anker="machbarkeit.variante"] .jw-knopf', 1);
+  if (!w.ok) return { statut: "BLOCKED", lu, grund: `aucune option de variante : ${w.grund}` };
+  const grund = "Lot H4 Probe: Nachtschichten auf zwei Teams verteilen";
+  await setzen(page, '[data-anker="machbarkeit.variante"] input.inp', grund);
+  await schlaf(300);
+  const n0 = await page.evaluate(() => document.querySelectorAll('[data-anker="machbarkeit.varianten"] .kf-item').length);
+  await klick(page, '[data-anker="machbarkeit.variante.speichern"]');
+  const gespeichert = await warten(page, (n) => document.querySelectorAll('[data-anker="machbarkeit.varianten"] .kf-item').length > n, [n0], 10000);
+  const liste = () => page.evaluate(() => [...document.querySelectorAll('[data-anker="machbarkeit.varianten"] .kf-item')].map((x) => (x.textContent || "").replace(/\s+/g, " ").trim().slice(0, 300)));
+  const nachSpeichern = (await liste()).slice(-1)[0] || null;
+  lu.variante = { option: w.text, gespeichert: gespeichert.ok, ligne: nachSpeichern };
+  if (!gespeichert.ok) return { statut: "FAIL", lu, grund: "« Variante speichern » n ajoute aucune variante à machbarkeit.varianten" };
+  // L'acceptation, second geste, sous la Geschäftsführung.
+  const gf = await kachel(page, "Geschäftsführung");
+  if (!gf) return { statut: "BLOCKED", lu, grund: "la tuile Geschäftsführung n a pas pu être choisie" };
+  const pr2 = await projektOeffnen(page, o);
+  if (!pr2.ok) return { statut: "BLOCKED", lu, grund: `projet non rouvert sous la Geschäftsführung : ${pr2.grund}` };
+  await warten(page, () => !!document.querySelector('[data-anker^="machbarkeit.annehmen-"]'), [], 15000);
+  const idx = await page.evaluate(() => { const b = [...document.querySelectorAll('[data-anker^="machbarkeit.annehmen-"]')]; const x = b[b.length - 1]; return x ? x.getAttribute("data-anker") : null; });
+  if (!idx) return { statut: "FAIL", lu, grund: "sous la Geschäftsführung, la variante enregistrée n offre pas « Unter Bedingungen annehmen »" };
+  await page.evaluate((a) => { const b = document.querySelector(`[data-anker="${a}"]`); const it = b.closest(".kf-item"); const ta = it.querySelector("textarea"); const ins = it.querySelectorAll("input.inp");
+    const set = (e, v, p) => { Object.getOwnPropertyDescriptor(p, "value").set.call(e, v); e.dispatchEvent(new Event("input", { bubbles: true })); };
+    set(ta, "Zweites Team bis Freitag bestätigt\nUnterkunft für drei Nächte gebucht", HTMLTextAreaElement.prototype); set(ins[ins.length - 1], "Lot H4 Probe: Kunde akzeptiert Bedingungen", HTMLInputElement.prototype); }, idx);
+  await schlaf(300);
+  await klick(page, `[data-anker="${idx}"]`);
+  const ang = await warten(page, () => [...document.querySelectorAll('[data-anker="machbarkeit.varianten"] .kf-item')].some((x) => /Angenommen von/.test(x.textContent || "")), [], 10000);
+  await schlaf(1200);
+  const nachAnnahme = (await liste()).find((x) => /Angenommen von/.test(x)) || null;
+  const plan1 = await page.evaluate(MAGAZIN, "plan");
+  const v1 = await page.evaluate(MAGAZIN, "verlauf");
+  const glocke = await page.evaluate(MAGAZIN, "glocke");
+  lu.annahme = { ligne: nachAnnahme, verlauf_neu: v1.slice(v0.length), plan_inchange: plan0 === plan1, cloche: glocke };
+  const fehlt = [];
+  if (!/Grund: Lot H4 Probe/.test(nachSpeichern || "") || !/ · \d/.test(nachSpeichern || "")) fehlt.push("la variante ne porte pas son auteur, son heure et son motif");
+  if (!ang.ok || !/Bedingungen: Zweites Team/.test(nachAnnahme || "")) fehlt.push("la variante ne passe pas à « Angenommen » avec ses conditions");
+  if (lu.annahme.verlauf_neu.length < 2) fehlt.push(`le Verlauf ne gagne pas les deux lignes (lu : ${JSON.stringify(lu.annahme.verlauf_neu)})`);
+  if (!lu.annahme.plan_inchange) fehlt.push("le Wochenplan a bougé");
+  if (!glocke.some((g) => /teamleiter/i.test(String(g.an)) && /nicht|noch/i.test(g.text + g.titel))) fehlt.push(`la cloche du Teamleiter « Auftrag unter Bedingungen angenommen » qui dit que le plan n est pas encore modifié manque (lu : ${JSON.stringify(glocke)})`);
+  await kachel(page, "Administrator");
+  return fehlt.length ? { statut: "FAIL", lu, grund: fehlt.join(" ; ") } : { statut: "PASS", lu };
 }
 
 export const probe = {
@@ -360,6 +437,7 @@ export const probe = {
       if (s && s.variante && s.variante.speichern && !s.variante.speichern.disabled) {
         return { statut: "FAIL", lu, grund: "sans option ni motif, machbarkeit.variante.speichern est actif" };
       }
+      if (process.env.JOSAN_U310_JETABLE === "1") return mb3Jetable(page, o, lu);
       return { statut: "BLOCKED", lu, grund: "« Variante speichern » et « Unter Bedingungen annehmen » écrivent au projet et au Verlauf sans retour (« Verwerfen » marque, n efface pas), et la cloche du Teamleiter se lit sous SON profil : semer un projet U310 et AUTORISER une variante et une acceptation à sens unique, avec un second profil (teamleiter) pour la cloche et une lecture du Wochenplan inchangé" };
     });
 

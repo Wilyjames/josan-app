@@ -27,14 +27,29 @@ try {
     if (!bst || !name) return { statut: "BLOCKED", lu: ziel, grund: "ni Baustelle ni Mitarbeiter lisible dans la semaine affichée" };
     // Une phrase qui trouve une ligne libre : chaque Baustelle de la semaine, deux jours, trois fonctions.
     // Une phrase refusée (« Keine freie Zeile … ») ne pose rien : on passe à la suivante.
+    // Lot H4 (517) : les essais de H3 visaient lundi à mercredi des cinq premiers chantiers ; la semaine de démo
+    // n y porte aucune ligne libre (45 essais, tous « nicht durchgeführt »). Les lignes LIBRES (une fonction, ni
+    // gemeldet ni abgerechnet) se lisent au semis de la semaine affichée, et la phrase vise l une d elles ; la
+    // personne essayée change tant que la porte de qualification la refuse. Les anciens essais restent en repli.
+    const TAGE = ["Montag", "Dienstag", "Mittwoch", "Donnerstag", "Freitag", "Samstag", "Sonntag"];
+    const dd = demoData(); const wAnz = dd.weeks[dd.weeks.length > 1 ? 1 : 0];
+    const frei = [];
+    (wAnz.blocks || []).forEach((bl) => (bl.pers || []).forEach((p) => (p.perDay || []).forEach((c, t) => {
+      if (c && c.funktion && !c.gemeldet && !c.abgerechnet) frei.push({ b: String((bl.titles || [])[t] || (bl.titles || [])[0] || "").trim(), tag: TAGE[t], fn: String(c.funktion).split(" ").pop() });
+    })));
+    const versuchsListe = [];
+    for (const f of frei) for (const n of alle.slice().reverse().slice(0, 8)) versuchsListe.push({ ...f, name: n });
     const bsts = ziel.titel.map((t) => t.split(/InfraGo|Fwd|DB Netz|DB Bahnbau|·/)[0].trim()).filter(Boolean);
+    for (const b of bsts) for (const tag of ["Montag", "Dienstag", "Mittwoch"]) for (const fn of ["SA", "SI", "Sakra"]) versuchsListe.push({ b, tag, fn, name });
     let satz = "", vorschau = { text: "" }, bericht = { text: "" }, planVor = 0, planNach = 0, versuche = 0;
-    const imPlan = () => page.evaluate(async (n) => { const st = await import("/src/lib/storage.js"); return Object.keys(st.MEM || {}).filter((k) => /plan:week/.test(k)).reduce((s, k) => s + (JSON.stringify(st.MEM[k]).split(JSON.stringify(n).slice(1, -1)).length - 1), 0); }, name);
-    aussen: for (const b of bsts) for (const tag of ["Montag", "Dienstag", "Mittwoch"]) for (const fn of ["SA", "SI", "Sakra"]) {
+    let wer = name;
+    const imPlan = () => page.evaluate(async (n) => { const st = await import("/src/lib/storage.js"); return Object.keys(st.MEM || {}).filter((k) => /plan:week/.test(k)).reduce((s, k) => s + (JSON.stringify(st.MEM[k]).split(JSON.stringify(n).slice(1, -1)).length - 1), 0); }, wer);
+    aussen: for (const v of versuchsListe) {
+      const { b, tag, fn } = v; wer = v.name;
       versuche++;
       await vue(page, "assistent"); await warte(1200);
       if (!(await ankerDa(page, "assistent.eingabe", 10000))) return { statut: "FAIL", grund: "assistent.eingabe absent" };
-      satz = `Plane ${name} am ${tag} in ${b} als ${fn}`;
+      satz = `Plane ${wer} am ${tag} in ${b} als ${fn}`;
       await page.evaluate(() => { const e = document.querySelector('[data-anker="assistent.eingabe"]'); if (e) { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(e, ""); e.dispatchEvent(new Event("input", { bubbles: true })); } });
       await page.focus('[data-anker="assistent.eingabe"]'); await page.keyboard.type(satz, { delay: 5 });
       await klick(page, "assistent.fragen"); await warte(2000);
@@ -61,13 +76,23 @@ try {
     const spur = await page.evaluate(async (n) => {
       const st = await import("/src/lib/storage.js");
       const keys = Object.keys(st.MEM || {});
-      const v = keys.filter((k) => /verlauf/i.test(k)).flatMap((k) => { const x = st.MEM[k]; return Array.isArray(x) ? x : []; });
+      const v = keys.filter((k) => /verlauf|eventlog/i.test(k)).flatMap((k) => { const x = st.MEM[k]; return Array.isArray(x) ? x : []; });
       const entfernt = v.filter((e) => e && /schicht_entfernt/.test(JSON.stringify(e)) && /rueckgaengig|rückgängig/i.test(JSON.stringify(e)));
       const glocke = keys.filter((k) => /glocke|notif|benachricht/i.test(k)).flatMap((k) => { const x = st.MEM[k]; return Array.isArray(x) ? x : (x && typeof x === "object" ? Object.values(x).flat() : []); });
-      const g = glocke.filter((e) => e && /Aus Schicht entfernt/.test(JSON.stringify(e)) && JSON.stringify(e).includes(n));
-      return { verlauf_schicht_entfernt_rueckgaengig: entfernt.length, glocke_aus_schicht_entfernt: g.length, schluessel: keys.filter((k) => /verlauf|glocke|notif/i.test(k)).slice(0, 6) };
-    }, name);
-    const lu = { versuche, satz: satz.replace(name, "<Name>"), vorschau: vorschau.text.slice(0, 200), bericht: bericht.text.slice(0, 200), zurueck_bericht: zb.text.slice(0, 200), verlauf_vor: verlaufVor, nom_au_plan: { avant: planVor, apres_ja: planNach, apres_retour: planZurueck }, ...spur };
+      // Lot H4 : la cloche part à la PERSONNE (« ma:<id> »), son texte nomme le chantier, pas le nom : on la lit par l identifiant de la fiche.
+      const sd = (await st.sGet("app:stammdaten", null)) || {};
+      const ma = (sd.mitarbeiter || []).find((m) => m && m.name === n);
+      // Lot H4 : dans la démo la cloche vit dans la mémoire du module des notifications (backend « demo »), pas
+      // dans un magasin state: ; on la lit par sa porte de lecture, sous l adresse de la personne planifiée.
+      const zMaId = (v.filter((e) => e && e.aktion === "schicht_zugewiesen").slice(-1)[0] || {}).details?.maId || (ma && ma.id) || null;
+      const nr = await import("/src/modules/notifications/repository.js");
+      const seine = zMaId ? await nr.notificationsRepository.list({ art: "ma", id: zMaId }) : [];
+      const g = (seine || []).filter((e) => e && e.titel === "Aus Schicht entfernt" && e.an === "ma:" + zMaId);
+      const roh = glocke.filter((e) => e && /^schicht_/.test(String(e.typ || ""))).slice(-6).map((e) => ({ an: e.an, titel: e.titel, typ: e.typ, erledigt: e.erledigt || e.status || null }));
+      const zug = v.filter((e) => e && e.aktion === "schicht_zugewiesen").slice(-1).map((e) => ({ maId: (e.details || {}).maId || null, nachher: e.nachher }));
+      return { verlauf_schicht_entfernt_rueckgaengig: entfernt.length, glocke_aus_schicht_entfernt: g.length, glocken_gelesen: roh, ma_id: ma ? ma.id : null, zugewiesen: zug, schluessel: keys.filter((k) => /verlauf|eventlog|glocke|notif/i.test(k)).slice(0, 6) };
+    }, wer);
+    const lu = { versuche, satz: satz.replace(wer, "<Name>"), vorschau: vorschau.text.slice(0, 200), bericht: bericht.text.slice(0, 200), zurueck_bericht: zb.text.slice(0, 200), verlauf_vor: verlaufVor, nom_au_plan: { avant: planVor, apres_ja: planNach, apres_retour: planZurueck }, ...spur };
     const ok = /durchgeführt/i.test(bericht.text) && /durchgeführt/i.test(zb.text) && spur.verlauf_schicht_entfernt_rueckgaengig > 0 && spur.glocke_aus_schicht_entfernt > 0 && planNach > planVor && planZurueck === planVor;
     return ok ? { statut: "PASS", lu } : { statut: "FAIL", lu, grund: "le bericht ou le retour ne disent pas « durchgeführt », ou le Verlauf (schicht_entfernt, rueckgaengig) ou la cloche « Aus Schicht entfernt » manquent" };
   }, tally);
