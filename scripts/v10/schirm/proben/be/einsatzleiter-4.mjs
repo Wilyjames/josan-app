@@ -64,6 +64,7 @@
 // ============================================================
 import { warten, maName, schreibungenAbwarten, norm, DATENSATZ } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+import { waehlen } from "../_hauswahl.mjs";
 import { kastenSchliessen, kartenLesen, tagIndex } from "../_rz-el-gemeinsam.mjs";
 // 24.09.2026 — le moyeu du bloc BE (lot 2) et les portes de la Durchführung
 // (lot 3) : les lignes 5 et 6 du rapport de conception s y appuient au lieu
@@ -542,6 +543,31 @@ const fahrtFeld = (page, was, wert, idx = 0) => page.evaluate(({ was, wert, idx 
   return { ok: false, grund: `aucun selecteur du formulaire n offre « ${wert} »` };
 }, { was, wert, idx });
 
+/** AUDIT DU 08.10.2026 (lot 1) · FAHRER ET FAHRZEUG SONT DES JOSANWAHL.
+ *  FahrgemeinschaftBereich.jsx l.522 et l.527 : dans la carte « + Neue
+ *  Fahrt », la PREMIERE liste de la maison du `.fgrid` est le Fahrer
+ *  (« — Fahrer — » puis les noms), la SECONDE le Fahrzeug (« — Fahrzeug — »,
+ *  « Privatauto », puis les plaques, une plaque bloquee portant « — motif »
+ *  et restant desactivee). L ancien geste cherchait `.fgrid select` : il ne
+ *  trouvait rien et rendait « aucun selecteur n offre … ». La carte est
+ *  reperee comme avant (section 🚗, `.uk-name` qui commence par « + »), un
+ *  repere est pose sur elle, et la liste se vise par son RANG dans la carte. */
+async function fahrtWahl(page, welche, wert) {
+  const da = await page.evaluate(() => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const sec = [...document.querySelectorAll("section.sec")].find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🚗");
+    const c = sec && [...sec.querySelectorAll(".uk-karte")].find((x) => n((x.querySelector(".uk-name") || {}).innerText).startsWith("+"));
+    document.querySelectorAll("[data-be-ziel=\"fg-neue-fahrt\"]").forEach((x) => x.removeAttribute("data-be-ziel"));
+    if (!c) return false;
+    c.setAttribute("data-be-ziel", "fg-neue-fahrt");
+    return true;
+  });
+  if (!da) return { ok: false, grund: "la carte « + Neue Fahrt » n est pas rendue" };
+  const r = await waehlen(page, null, { innerhalb: "[data-be-ziel=\"fg-neue-fahrt\"] .fgrid", index: welche === "fahrer" ? 0 : 1 },
+    wert, { marke: `fg-neue-fahrt-${welche}` });
+  return r.ok ? { ok: true, gelesen: r.text, art: r.art, treffer: r.treffer } : { ok: false, art: r.art || null, grund: r.grund };
+}
+
 /** La Fahrt de `fahrer` vers `titel` au jour `tag`, posee par le formulaire
  *  et relue par sa carte (chantier, point de depart, « 👤 » du conducteur). */
 async function fahrtAnlegen(page, o, tag, titel, ort, fahrer, kennzeichen) {
@@ -554,8 +580,8 @@ async function fahrtAnlegen(page, o, tag, titel, ort, fahrer, kennzeichen) {
     plaetze: await fahrtFeld(page, "plaetze", "3"),
     abfahrt: await fahrtFeld(page, "text", "05:30", 1),
     ort: await fahrtFeld(page, "text", ort, 2),
-    fahrzeug: await fahrtFeld(page, "option", kennzeichen),
-    fahrer: await fahrtFeld(page, "option", fahrer),
+    fahrzeug: await fahrtWahl(page, "fahrzeug", kennzeichen),
+    fahrer: await fahrtWahl(page, "fahrer", fahrer),
   };
   const fehlt = Object.entries(gesetzt).filter(([, v]) => !v.ok);
   if (fehlt.length) return { ok: false, gesetzt, grund: `le formulaire refuse : ${fehlt.map(([k, v]) => `${k} — ${v.grund}`).join(" ; ")}` };
@@ -666,9 +692,20 @@ export const GESTE = {
         await warten(700);
       }
 
+      // AUDIT DU 08.10.2026 (lot 1) : les deux listes du formulaire ☎ sont
+      // des JosanWahl (App.jsx l.12968 et l.12973). L ancien geste visait
+      // `.tel-form select` et cherchait « M15 » dans le libelle : depuis la
+      // decision 456 l option porte le NOM nu (`m.name`), et la balise n existe
+      // plus. Le Mitarbeiter se choisit par son nom, en EGALITE ; l Art par son
+      // rang 0 (« 🤒 Krankmeldung (AU) », valeur `krank`, libelle traduit).
+      const maWahl = await waehlen(page, null, { innerhalb: ".tel-form", index: 0 }, nom, { genau: true, marke: "tel-mitarbeiter" });
+      await warten(300);
+      const artWahl = maWahl.ok ? await waehlen(page, null, { innerhalb: ".tel-form", index: 1 }, 0, { marke: "tel-art" }) : null;
+      await warten(300);
       const champs = {
-        mitarbeiter: await setzeFeld(page, ".tel-form select", maId.toUpperCase(), 0),
-        art: await setzeFeld(page, ".tel-form select", "krank", 1),
+        mitarbeiter: maWahl.ok ? maWahl.text : false,
+        mitarbeiter_grund: maWahl.ok ? null : maWahl.grund,
+        art: artWahl && artWahl.ok ? artWahl.text : false,
         von: await setzeFeld(page, ".tel-form input[type=date]", von, 0),
         bis: await setzeFeld(page, ".tel-form input[type=date]", bis, 1),
         notiz: await setzeFeld(page, ".tel-notiz input", notiz, 0),
@@ -1195,25 +1232,28 @@ export const GESTE = {
         return true;
       };
       const dates = [...f.querySelectorAll("input[type=date]")];
-      const bett = f.querySelector("select[data-testid^=uk-bett-]");
-      let bettPose = null;
-      if (bett && bett.options.length > 1) {
-        const opt = bett.options[1];
-        const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-        setter.call(bett, opt.value);
-        bett.dispatchEvent(new Event("change", { bubbles: true }));
-        bettPose = opt.value;
-      }
       return {
         formulaire: true,
         nom: pose(f.querySelector("input[list=uk-manames]"), nom, HTMLInputElement.prototype),
         von: pose(dates[0], von, HTMLInputElement.prototype),
         bis: pose(dates[1], bis, HTMLInputElement.prototype),
-        bett: bettPose,
+        bett: null,
       };
     }, { nom, von, bis });
     if (!champs.formulaire) return { statut: "FAIL", lu: { maison, champs }, grund: "le formulaire d einquartierung (.fgrid input[list=uk-manames]) ne s est pas ouvert apres le clic" };
     await warten(400);
+    // AUDIT DU 08.10.2026 (lot 1) : le lit est une JosanWahl
+    // (UnterkunftHaeuser.jsx l.696, `data-testid="uk-bett-<id>"` sur le
+    // BOUTON) ; `select[data-testid^=uk-bett-]` ne trouvait plus rien et le
+    // sejour partait sans lit. Le premier lit nomme est la ligne de rang 1
+    // (rang 0 = « — kein bestimmtes Bett — ») ; le champ reste facultatif :
+    // une maison sans lit nomme garde `bett: null`, comme avant.
+    {
+      const r = await waehlen(page, null, ".uk-karte .fgrid .jw-knopf[data-testid^=\"uk-bett-\"]", 1, { marke: "uk-bett" });
+      champs.bett = r.ok ? r.text : null;
+      champs.bett_wahl = { ok: r.ok, art: r.art || null, grund: r.ok ? null : r.grund };
+      await warten(300);
+    }
 
     const valide = await page.evaluate(() => {
       const c = [...document.querySelectorAll(".uk-karte")].find((x) => x.querySelector(".fgrid input[list=uk-manames]"));
@@ -1380,17 +1420,16 @@ export const GESTE = {
     }
 
     // ① Le Probekasten dans le selecteur, puis l analyse.
-    const wahl = await page.evaluate((probe) => {
-      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const sec = [...document.querySelectorAll("section.sec")].find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "🎯");
-      const sel = sec && sec.querySelector(".sec-h select");
-      if (!sel) return { ok: false, grund: "la section « 🎯 » ne porte aucun selecteur de Baustelle" };
-      const opt = [...sel.options].find((x) => n(x.text).includes(probe));
-      if (!opt) return { ok: false, grund: `le selecteur ne propose pas « ${probe} »`, angeboten: [...sel.options].map((x) => n(x.text)) };
-      Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(sel, opt.value);
-      sel.dispatchEvent(new Event("change", { bubbles: true }));
-      return { ok: true, option: n(opt.text) };
-    }, probe);
+    // AUDIT DU 08.10.2026 (lot 1) : la Baustelle de la section 🎯 est une
+    // JosanWahl a ancre (FgVorschlaege.jsx l.224, `fg.baustelle-wahl`), son
+    // option s ecrit « <Baustelle> (N 👷) ». `.sec-h select` ne la trouvait
+    // plus. Le nom se cherche suivi de « ( », pour ne pas elire un chantier
+    // dont le nom CONTIENDRAIT celui du Probekasten.
+    const wahl = await (async () => {
+      const r = await waehlen(page, null, "fg.baustelle-wahl", [`${probe} (`], { marke: "fg-baustelle-wahl" });
+      return r.ok ? { ok: true, option: r.text, art: r.art }
+        : { ok: false, grund: `le selecteur ne propose pas « ${probe} » : ${r.grund}`, angeboten: r.optionen || null };
+    })();
     lu.wahl = wahl;
     if (!wahl.ok) {
       return { statut: "BLOCKED", lu,
@@ -1681,20 +1720,34 @@ export const GESTE = {
       const t = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
       const z = [...document.querySelectorAll(".kf-item")].find((x) => /^👤/.test(t(x.querySelector(".kf-item-t")))
         && t(x.querySelector(".kf-item-t")).includes(name) && t(x.querySelector(".kf-item-g")).includes(titel));
-      return !!(z && z.querySelector(".kf-lt-form select.inp"));
+      // Audit lot 1 : le motif est une JosanWahl (DurchfuehrungBoard.jsx
+      // l.569) ; `select.inp` seul ne voyait plus jamais le formulaire.
+      return !!(z && z.querySelector(".kf-lt-form select.inp, .kf-lt-form .jw-knopf"));
     }, { name: m01, titel }, SEK);
     if (!form) return mitMenage({ statut: "FAIL", grund: "le formulaire du motif ne s ouvre pas apres « ✗ Nicht durchgeführt »" });
-    const pose = await page.evaluate(({ name, titel, notiz }) => {
+    // AUDIT DU 08.10.2026 (lot 1) : le formulaire de CETTE ligne recoit un
+    // repere, puis le motif se choisit par waehlen() a son rang : rang 0 =
+    // « — Grund wählen — », puis AUSFALL_GRUENDE (durchfuehrung/logic.js
+    // l.48), « sonstiges » sixieme, donc rang 6 (les libelles passent par
+    // tt()). La note part ensuite, dans un second appel.
+    const markiert = await page.evaluate(({ name, titel }) => {
       const t = (e) => (e ? (e.innerText || "").replace(/\s+/g, " ").trim() : "");
       const z = [...document.querySelectorAll(".kf-item")].find((x) => /^👤/.test(t(x.querySelector(".kf-item-t")))
         && t(x.querySelector(".kf-item-t")).includes(name) && t(x.querySelector(".kf-item-g")).includes(titel));
       const f = z && z.querySelector(".kf-lt-form");
-      const s = f && f.querySelector("select.inp");
-      if (!s) return { ok: false, grund: "le selecteur du motif a disparu" };
-      const opt = [...s.options].find((x) => x.value === "sonstiges");
-      if (!opt) return { ok: false, grund: `le catalogue des motifs ne porte pas « sonstiges » (${[...s.options].map((x) => x.value).join(", ")})` };
-      Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(s, opt.value);
-      s.dispatchEvent(new Event("change", { bubbles: true }));
+      document.querySelectorAll("[data-be-ziel=\"durch-grund\"]").forEach((x) => x.removeAttribute("data-be-ziel"));
+      if (!f) return false;
+      f.setAttribute("data-be-ziel", "durch-grund");
+      return true;
+    }, { name: m01, titel });
+    if (!markiert) return mitMenage({ statut: "FAIL", grund: "le formulaire du motif a disparu" });
+    const grundWahl = await waehlen(page, null, { innerhalb: "[data-be-ziel=\"durch-grund\"]", index: 0 }, 6, { marke: "durch-grund" });
+    lu.grund_wahl = { ok: grundWahl.ok, art: grundWahl.art || null, text: grundWahl.text || null };
+    if (!grundWahl.ok) return mitMenage({ statut: "FAIL", grund: `le motif « sonstiges » ne se choisit pas : ${grundWahl.grund}` });
+    await warten(400);
+    const pose = await page.evaluate(({ notiz }) => {
+      const f = document.querySelector("[data-be-ziel=\"durch-grund\"]");
+      if (!f) return { ok: false, grund: "le formulaire du motif a disparu" };
       const ta = f.querySelector("textarea");
       if (ta) {
         Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set.call(ta, notiz);
@@ -1702,7 +1755,7 @@ export const GESTE = {
         ta.dispatchEvent(new Event("change", { bubbles: true }));
       }
       return { ok: true };
-    }, { name: m01, titel, notiz: `${motif} — wird unmittelbar zurückgenommen` });
+    }, { notiz: `${motif} — wird unmittelbar zurückgenommen` });
     if (!pose.ok) return mitMenage({ statut: "FAIL", grund: pose.grund });
     await warten(500);
     const speichern = await page.evaluate(({ name, titel }) => {
