@@ -233,7 +233,20 @@ async function cliquerDansCarte(page, baustelle, von, zone, pictogramme, tag) {
       //  nombre total de cartes du document. Sans quoi on cherche un defaut
       //  d'application la ou il n'y a peut-etre qu'un ecran pas encore rendu.
       const onglet = n((document.querySelector(".mtabs .on, .seg2 button.on, .mtab.on") || {}).innerText) || null;
-      const entete = n((document.querySelector(".mwk-h, .mplan-h, .mday-h") || {}).innerText).slice(0, 80) || null;
+      // 08.10.2026 (LAUF 3) — DEUX DES TROIS NOMS N'EXISTAIENT PLUS, ET LE
+      // MOTIF DISAIT « en-tête ? » SANS QU'ON SACHE POURQUOI. Balayage de toute
+      // la source de l'app (.jsx, .js et les styles) : `.mwk-h` et `.mplan-h`
+      // n'y sont nulle part ; seul `.mday-h` existe, et c'est l'en-tête d'une
+      // COLONNE de jour, pas celui de la semaine. L'en-tête de semaine de la vue
+      // Mitarbeiter est le bandeau `.bst-woche`
+      // (modules/bestaetigung/components/GanzeWocheLeiste.jsx), et il ne paraît
+      // que si deux Schichten attendent ou si une Schicht est arrivée après la
+      // confirmation — ce qui est en soi une lecture utile au motif. On nomme
+      // donc les deux, et on DIT lequel a été lu : un nom mort dans un motif de
+      // refus fait chercher un défaut d'écran là où il n'y a qu'un sélecteur
+      // périmé.
+      const enteteEl = document.querySelector(".bst-woche .bst-woche-txt") || document.querySelector(".mday.today .mday-h") || document.querySelector(".mday-h");
+      const entete = enteteEl ? `${enteteEl.className || "?"} : ${n(enteteEl.innerText).slice(0, 80)}` : null;
       const corps = n((document.querySelector(".content") || document.body || {}).innerText).slice(0, 160);
       return { ok: false, grund: `carte introuvable — colonne du jour : ${quelle} ; ${jours.length} colonne(s) « .mday », ${document.querySelectorAll(".mcard").length} carte(s) dans TOUT le document ; onglet actif « ${onglet || "?"} » ; en-tête « ${entete || "?"} » ; écran : « ${corps} »` };
     }

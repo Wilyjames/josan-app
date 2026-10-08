@@ -258,3 +258,68 @@ Trois reds du banc `drehbuch-v3.test.js`, tous corrigés à leur cause.
 1. **La liste à couvrir est `APP-STRUKTUR-LAUF-3.json`, pas `src/diagnose/seiten-abdeckung.json`.** Motif : le registre de couverture bouge. Mesuré le 08.10, la photo dont l'inventaire a été tiré portait 688 fonctions, celle de ce worktree 600, et la tête de la branche du lot H 765. Si la liste à couvrir était le registre local, le Drehbuch dirait « tout est couvert » en ignorant 88 fonctions que le plan de couverture, lui, rendrait « sans geste ». Deux lecteurs, deux listes : la forme exacte d'une valeur à deux écrivains. L'inventaire est donc la liste, et le registre n'est plus qu'un enrichisseur (il donne l'ancre et l'écran quand il connaît la fonction).
 2. **`deckung-plan.mjs` passe de la maille du profil à la maille de la fonction, et lit `deckt` comme une LISTE de `art:id`.** Motif : l'approximation de la veille rendait zéro quoi qu'il arrive dès que les seize profils étaient orchestrés, et l'ancienne lecture prenait un tableau de huit identifiants pour un seul élément, en silence.
 3. **Trois recours manquaient à `FREI_REZEPTE` et cela ne se voyait pas.** 86 gestes du Drehbuch v3 sortaient « frei » sans aucun pas, donc sans verdict possible, chez le mitarbeiter (52), le statistiker (22) et le qm (12). Les trois lignes sont ajoutées : le plan nomme maintenant trois fichiers de recette manquants au lieu de 86 gestes anonymes, et la fenêtre des recettes sait quoi écrire.
+
+## 12. LAUF 3 : le câblage des recettes
+
+Écrit le 08.10.2026 au soir, concept §5 et §9 phase 0 points 4 et 5. Le Drehbuch version 3 était posé ; il restait à ce que chacun de ses 1 153 gestes trouve la recette qui le joue.
+
+### 12.1 Ce que la mesure a trouvé avant d'écrire une ligne
+
+1. 441 gestes sur 1 153, soit 38 %, n'étaient reconnus par aucun motif de `FAMILIEN` : les 130 maillons des quatorze chaînes transversales, et les gestes des trente-deux écrans nés depuis le 11.09.
+2. Pire que « sans recette » : treize de ces profils ont un recours écrit pour septembre, qui cherche son geste par son identifiant exact (`2026-09-25|fahrgemeinschaft|0`), mort dans la fenêtre du 26.11 au 09.12. Le joueur trouvait la recette, la recette ne trouvait pas le geste, et le registre inscrivait « la recette n'a pas rendu de verdict ». C'est la leçon du 13.09 prise à l'envers.
+3. Trois profils sur seize n'avaient aucun recours sur le disque : mitarbeiter, qm, statistiker. 86 gestes sans aucun pas.
+4. Les 25 sondes `u-*` ne rendent que des verdicts de recette d'écran. Le joueur de campagne, lui, ne lit qu'une chose : la mesure `geste:<id>`. Conduites telles quelles, elles auraient rendu « la recette n'a pas rendu de verdict » pour chacun des gestes du Drehbuch qui les nomment.
+
+### 12.2 Le câblage, en quatre voies et dans cet ordre
+
+| Voie | Ce qui la déclenche | Qui joue | Gestes |
+|---|---|---|---|
+| Les familles nommées de `FAMILIEN`, inchangées | un motif de prose reconnu | le compte du geste | 712 |
+| ① La sonde de l'écran | le `deckt` du geste nomme un écran du registre P5 qui a sa sonde `u-<id>` sur le disque | master, concept §10 point 2 | 23 |
+| ② La lecture par ancre | le geste porte au moins une ancre confirmée | le compte du profil du geste | 350 |
+| ③ Le recours de septembre, inchangé | ni ancre ni écran sondé | le compte du profil du geste | 67 |
+
+Zéro geste sans pas, zéro recette nommée qui n'existe pas sur le disque. Les 224 lancements à blanc (14 jours fois 16 profils, `spielen.mjs --trocken`) sortent tous en code 0, et aucun n'écrit de ligne « FREI » au registre.
+
+### 12.3 Le routage se fait par les champs du Drehbuch, pas par sa prose
+
+Écrire 441 motifs de prose aurait fabriqué 441 valeurs à deux écrivains : le Drehbuch réécrit sa prose à chaque régénération (sept des quatorze chaînes avaient déjà changé de rang le 08.10 au matin), et un motif dérive en silence dès qu'une phrase bouge. Le Drehbuch v3 porte des champs faits pour cela, et c'est l'agent qui l'a écrit qui le dit dans son rapport : `kette` et `maillon` sont une clef plus sûre que le texte. Le routage lit donc `anker`, `deckt`, `kette` et `maillon` ; les motifs de prose de `FAMILIEN` passent toujours les premiers, parce qu'une recette d'acte pose puis relit, et qu'un acte vaut plus qu'une lecture.
+
+### 12.4 Ce que la lecture par ancre prouve, et ce qu'elle ne prouve pas
+
+Elle ouvre l'écran que le geste nomme, sous le compte du profil qui pose le geste, et relit les ancres que le geste attend. Elle prouve donc : cet écran se rend chez ce profil, et il porte ces ancres, avec le texte qu'elles portent. Elle ne prouve pas l'acte métier, qui reste le travail des familles nommées. Un PASS d'ici est un PASS de lecture, et son `lu` le dit. Les onze contrôles de porte se prouvent au banc sur les 633 portes du Gate Sweep.
+
+Une proposition d'ancre n'est jamais lue comme une ancre : les 138 `ankerVorschlag` du Drehbuch ne routent rien, et le recours rend BLOCKED en nommant la proposition à résoudre. Aucune recette ne cherchera ce qui n'existe pas.
+
+### 12.5 Le plan de couverture compte maintenant une cinquième chose
+
+« Couvert » n'est pas « touché ». Le champ `deckt` est une déclaration du Drehbuch ; il ne dit pas que la recette vers laquelle le geste est routé touche vraiment la fonction nommée. Une fonction nommée par un geste dont la recette ne la touche pas est pire qu'une fonction sans geste : elle sort du compte des trous en se déclarant couverte. `deckung-plan.mjs` mesure donc le lien, fonction par fonction, et par identité seulement.
+
+| Mesure du 08.10 au soir | Valeur |
+|---|---|
+| Fonctions sans geste | 0 sur 688 |
+| Fonctions exclues par une décision écrite | 1, le Werksreset, décision 217 |
+| Gestes sans famille | 0 sur 1 153 |
+| Familles sans recette sur le disque | 0 |
+| Éléments des 1 300 sans geste ni motif | 0 |
+| Lien geste et fonction prouvé par l'ancre | 635 |
+| Lien prouvé par l'écran sondé | 0 |
+| Lien dans une recette d'acte, non lisible statiquement | 0 |
+| Faux couverts possibles | 0 |
+| Fonctions couvertes que le registre de couverture ne connaît pas, donc sans ancre à confronter | 52 |
+
+Les quatre dernières lignes ferment avec la sixième : 635 plus 52 font les 687 fonctions couvertes par un geste. Le code de sortie du plan est désormais 0.
+
+### 12.6 Trois décisions, avec leur motif
+
+1. **Le routage se fait par les champs, et les motifs de prose gardent la main.** Motif au 12.3. Prix du retour : une ligne de `klassifizieren` à retirer, et les 441 gestes retombent au recours.
+2. **Le recours de septembre n'est pas réécrit, et il reçoit un repère.** Motif : les treize recours s'aiguillent sur la date du geste, et plusieurs portent dans leur corps des dates de septembre en dur, comme les cinq jours de l'Abschnitt 1 dans `rz-frei-lnb`. Les aiguiller sur le jour équivalent du LAUF 3 ferait entrer leur corps dans la fenêtre de novembre en lui faisant écrire des dates de septembre : un geste qui agit sur un jour qui n'existe pas dans le lauf. Un BLOCKED qui nomme son jour vaut mieux. Le champ `tagLauf2` donne à qui réécrira ces recettes le jour de septembre dont ce geste est le jumeau, dérivé du décalage de neuf semaines et jamais écrit en dur.
+3. **Le pont vers le registre de campagne vit dans `_u-beweis.mjs`, pas dans les vingt-cinq sondes.** Motif : les vingt-cinq passent toutes par cette porte unique pour rendre un verdict. Un pont écrit là l'est une fois pour les vingt-cinq, aucune des vingt-cinq n'est touchée, et hors campagne il ne fait rien. Le verdict du geste est l'agrégat strict de l'écran : PASS seulement si chacune des recettes que le registre P5 donne à cet écran a rendu PASS, et `be` ne porte que les recettes relues.
+
+### 12.7 Un défaut corrigé à sa cause dans le plan de couverture
+
+Le rapport de l'agent de l'orchestre nommait le risque le matin même : une recette nommée par un gabarit d'exécution resterait invisible aux deux méthodes de détection du plan. Le câblage du soir en a créé vingt-huit. La cause n'était pas le gabarit, c'était la source : on sondait le classeur avec de faux gestes alors que les vrais gestes sont sous la main, et déjà relus juste à côté pour la deuxième liste. Le plan classe maintenant les 1 153 gestes réels et nomme exactement les recettes que le lauf va lancer. La sonde à faux match et la relecture des littéraux restent : elles couvrent les familles qu'aucun geste du Drehbuch d'aujourd'hui ne réveille.
+
+### 12.8 Un sélecteur mort, trouvé par balayage
+
+`rz-ma-schicht` nommait trois classes dans le motif de son refus, `.mwk-h`, `.mplan-h` et `.mday-h` ; les deux premières sont absentes de toute la source de l'application, et la troisième est l'en-tête d'une colonne de jour, pas celui de la semaine. Le motif disait « en-tête ? » sans que personne ne sache pourquoi. L'en-tête de semaine de la vue Mitarbeiter est le bandeau `.bst-woche` de `GanzeWocheLeiste.jsx`. Le motif nomme maintenant les deux, et dit lequel il a lu.
