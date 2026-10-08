@@ -57,8 +57,7 @@
 //  NON LUE bloque l'étape avec son nom au lieu de la laisser passer. `null`
 //  n'est pas `false`, et `false` n'est pas `[]`.
 // ============================================================
-import { sGet, sSet, seriellesRepository, aufSchreiben } from "../storage.js";
-import { queryClient } from "../../data/queryClient.js";
+import { sGet, sSet, seriellesRepository } from "../storage.js";
 import { torWache } from "../torwache.js";
 import { logEreignis, akteurPerson, verlaufAkteur } from "../verlauf.js";
 import { clean } from "../format.js";
@@ -83,17 +82,6 @@ import { AUDIT_PROBE_KETTE, KETTE_AUDIT_PROBE, AUDIT_PROBE_AUFGABE } from "./aud
 import { ersatzEinsetzen, ersatzZurueck, planLage } from "./planErsatz.js";
 
 export const KETTEN_KEY = "state:ketten";
-
-// 08.10.2026 (Wortlaut 455, rouge corrigé en amont par le lot D) : la liste
-// des dossiers (Wortlaut 454) se lit par cache sous la racine « ketten »
-// (App.jsx) et AUCUNE écriture ne l'invalidait : un dossier fermé ou ajourné
-// attendait le balayage global des 15 s (n°39). Toute écriture de la clé,
-// par n'importe quelle porte de ce fichier, invalide désormais sa racine.
-// n°250 : la clé d'invalidation est écrite EN TOUTES LETTRES.
-aufSchreiben((key) => {
-  if (key !== "state:ketten") return;
-  try { queryClient.invalidateQueries({ queryKey: ["ketten"] }); } catch { /* hors React */ }
-});
 export const KETTEN_QK = ["ketten"];
 /** Le domaine de la matrice qui garde le DOSSIER (roles.js). Les EFFETS
  *  gardent le leur. */

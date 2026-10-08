@@ -18,7 +18,6 @@
 //  .grund.<grund>, .nie.hinzufuegen, .nie.entfernen, .speichern, .fehler
 // ============================================================
 import { useMemo, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { heuteIso } from "../../../lib/dates.js";
@@ -83,17 +82,17 @@ export default function UnterkunftParameterEditor({
     if (feld === "kandidatVerknuepfung") return (
       <label key={feld} className="upe-feld" data-anker={"unterkunft-parameter-editor.feld." + feld}>
         <span className="upe-name">{name(feld)}</span>
-        <JosanWahl className="inp" value={form.kandidatVerknuepfung}
+        <select className="inp" value={form.kandidatVerknuepfung}
           onChange={(e) => setze(feld, e.target.value)}>
           {KANDIDAT_VERKNUEPFUNGEN.map((v) => <option key={v} value={v}>{tt(VERKNUEPFUNG_TEXT[v])}</option>)}
-        </JosanWahl>
+        </select>
       </label>);
     if (feld === "fahrtRegel") return (
       <label key={feld} className="upe-feld" data-anker={"unterkunft-parameter-editor.feld." + feld}>
         <span className="upe-name">{name(feld)}</span>
-        <JosanWahl className="inp" value={form.fahrtRegel} onChange={(e) => setze(feld, e.target.value)}>
+        <select className="inp" value={form.fahrtRegel} onChange={(e) => setze(feld, e.target.value)}>
           {["", ...FAHRT_REGELN].map((v) => <option key={v} value={v}>{tt(FAHRT_REGEL_TEXT[v])}</option>)}
-        </JosanWahl>
+        </select>
         {fehler.fahrtRegel ? <span className="upe-fehler" role="alert">{tt(fehler.fahrtRegel)}</span> : null}
       </label>);
     if (feld === "zimmerTeilenErlaubt") return (
@@ -131,11 +130,11 @@ export default function UnterkunftParameterEditor({
             </ul>
             : <p className="hint">{tt("Niemand ist ausgeschlossen: die automatische Prüfung betrachtet alle Mitarbeiter.")}</p>}
           <div className="upe-nie-neu">
-            <JosanWahl className="inp" value={neuName} onChange={(e) => setNeuName(e.target.value)}
+            <select className="inp" value={neuName} onChange={(e) => setNeuName(e.target.value)}
               aria-label={tt("Mitarbeiter ausschließen")}>
               <option value="">{tt("Mitarbeiter wählen")}</option>
               {frei.map((n) => <option key={n} value={n}>{n}</option>)}
-            </JosanWahl>
+            </select>
             <button type="button" className="btn" disabled={!neuName}
               title={!neuName ? tt("Zuerst eine Person in der Liste wählen.") : undefined}
               data-anker="unterkunft-parameter-editor.nie.hinzufuegen"

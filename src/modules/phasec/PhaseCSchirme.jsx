@@ -54,7 +54,6 @@ import { pdfTeilen, pdfHerunterladen, pdfAnsehen, linkOeffnen } from "../../lib/
 // Wortlaut 260 — la signature : la règle pure du droit d'une zone, et la
 // personne de la session telle que le Verlauf la nomme.
 import { darfZoneUnterschreiben } from "../../lib/dokument/unterschrift.js";
-import { fassungUeberholt } from "../../lib/dokument/fassungStand.js";
 import { sammelKandidaten } from "../../lib/dokument/vertrauen.js";
 import { akteurPerson, verlaufAkteur } from "../../lib/verlauf.js";
 // La grappe derrière une clé de Kasten vit dans son propre fichier : un
@@ -705,17 +704,12 @@ export default function PhaseCSchirme({ ziel = null, data, drole = "", akteur = 
     : { name: akteurPerson(verlaufAkteur()) || "", maId: null, drole };
   const unterschriftFuer = (dok) => {
     const einsaetze = (dok && einsaetzeVon(dok)) || [];
-    // 08.10.2026 · Wortlaut 452 : une version que le Wochenplan a dépassée ne
-    // se signe pas ; le refus dit quand le plan a changé (fassungStand.js).
-    const ueberholt = dok ? fassungUeberholt(dok, weeks) : null;
     return {
-      unterschriftPruefen: (zone, o) => ueberholt || darfZoneUnterschreiben(zone, unterzeichner, dok, einsaetze, o),
+      unterschriftPruefen: (zone, o) => darfZoneUnterschreiben(zone, unterzeichner, dok, einsaetze, o),
       onUnterschreiben: async (id, { zone, bild, kundenName = "" } = {}) => {
         const d = dokVon(id);
         const gab = gabaritVon(d);
         if (!d || !gab) return { refus: { text: "Dieses Dokument gibt es nicht" } };
-        const veraltet = fassungUeberholt(d, weeks);
-        if (veraltet) return { refus: veraltet };
         const r = await dokumentAblage.unterschreiben(id, gab, {
           zone, bild, person: unterzeichner, kundenName, einsaetze: einsaetzeVon(d) || [],
         });

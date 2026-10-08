@@ -141,9 +141,6 @@ const ANDERE_LESUNG = new Set([
   "ln-postfach.aufgabe-erwartung", "ln-postfach.uebergang",
   "ln-postfach.erw-grund", "ln-postfach.erw-bestaetigen", "ln-postfach.erw-zuruecknehmen",
   "ln-postfach.ausnahme-setzen", "ln-postfach.ausnahme-zuruecknehmen", "ln-postfach.entfallen",
-  // 08.10.2026 · Wortlaut 448 et 451 — les signatures de la version, et la
-  // pièce du système écartée : un monde qui les porte est rendu plus bas.
-  "ln-postfach.unterschriften", "ln-postfach.unterschrift", "ln-postfach.ausser-kategorie",
 ]);
 
 describe("RENDU · Wortlaut 266 — l'écran porte ses ancres", () => {
@@ -166,11 +163,6 @@ describe("RENDU · Wortlaut 266 — l'écran porte ses ancres", () => {
     const welten = [
       // « Zu tun » sur une source muette : la bannière des sources.
       rendre({ lnState: null }),
-      // Wortlaut 448 et 451 : une version signée dans l'app, dont la pièce
-      // tirée avant le 08.10 ne porte pas la marque de l'original.
-      rendre({}, [{ ...DOK, unterschriften: [{ zone: "sakra", name: "P-Sakra Muster",
-        zeit: "2026-09-30T05:10:00.000Z", bild: "data:image/png;base64,AA==" }],
-      ausgabe: { dateiId: "dokp-alt", name: "alt.pdf", am: "2026-09-30T08:00:00.000Z" } }]),
       // Les quatre axes de « Nach Zeitraum », sur un LN qui déborde.
       ...["tag", "woche", "monat", "jahr"].map(
         (a) => rendre({ sichtAnfang: "zeitraum", achseAnfang: a })),

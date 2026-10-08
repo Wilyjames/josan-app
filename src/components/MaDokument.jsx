@@ -44,7 +44,6 @@ import { pdfAnsehen, pdfHerunterladen, pdfTeilen, linkOeffnen } from "../lib/dok
 import { dokumentBetreff, teilenText, whatsappLink, versandSperre } from "../lib/dokument/teilen.js";
 import { darfZoneUnterschreiben, zonenVon } from "../lib/dokument/unterschrift.js";
 import { einsaetzeDesDokuments } from "../lib/sakra-mappe.js";
-import { fassungUeberholt } from "../lib/dokument/fassungStand.js";
 import DokumentAnsicht from "../modules/dateien/components/DokumentAnsicht.jsx";
 // L5 · 01.10.2026 — le mode client (§3.5).
 import {
@@ -132,11 +131,6 @@ export default function MaDokument({
   // s'ouvre pas « faute de preuve du contraire ».
   const einsaetze = useMemo(
     () => (dokument ? einsaetzeDesDokuments(data, dokument) : null), [data, dokument]);
-  // 08.10.2026 · Wortlaut 452 : une version que le Wochenplan a dépassée ne se
-  // signe pas, ni par le Sakra ni par le client sur son appareil. Le refus dit
-  // quand et par qui le plan a changé (fassungStand.js).
-  const ueberholt = useMemo(
-    () => (dokument ? fassungUeberholt(dokument, data && data.weeks) : null), [data, dokument]);
 
   // 01.10.2026 · concept LN digital §3.4 — L'OUVERTURE CONSTATEE DANS L'APP :
   // un fait, pas une deduction. L'effet vit ici, avant les retours anticipes,
@@ -345,9 +339,8 @@ export default function MaDokument({
   // au moment du geste. Aucun domaine de la matrice.
   const unterschriftFaeden = nurLesen ? {} : {
     unterschriftPruefen: (zone, o) =>
-      ueberholt || darfZoneUnterschreiben(zone, person, dokument, einsaetze || [], o),
+      darfZoneUnterschreiben(zone, person, dokument, einsaetze || [], o),
     onUnterschreiben: async (dokId, { zone, bild, kundenName = "" } = {}) => {
-      if (ueberholt) return { refus: ueberholt };
       // L6 — SANS RÉSEAU : le droit sur la zone se juge ici (le même juge que
       // la porte, qui le rejugera au retour du réseau), puis le geste part
       // dans la file de l'appareil. Rien n'est appliqué à la fiche locale.
@@ -381,7 +374,6 @@ export default function MaDokument({
     //  prend tout l'écran.
     // ------------------------------------------------------------
     onKundenModus: async () => {
-      if (ueberholt) return { refus: ueberholt };
       const r = kundenModusPruefen({ dokument, gabarit, person, einsaetze });
       if (r.refus) return r;
       const sitzung = kundenModusSitzung({ dokument, zone: r.zone, person, am: new Date().toISOString() });

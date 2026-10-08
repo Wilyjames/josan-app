@@ -47,7 +47,6 @@
 //  cette mission les liste avec la recette qui les joue.
 // ============================================================
 import { useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 // 29.09.2026, reprise B2 — `tt` VIENT DU DICTIONNAIRE, PAS DE L APPELANT.
 // Le premier jet recevait `tt` en propriete, avec `(s) => s` par defaut. Deux
 // defauts dans une seule ligne : (i) le contrat de l'ecran (mission B2) ne
@@ -346,10 +345,10 @@ export default function SchichtDetail({
         ))}
         {!lesen && (
           <div className="sd-neu" data-anker="schicht-detail.kontakte.neu">
-            <JosanWahl className="inp sd-kat" aria-label={tt("Art")} value={neuerKontakt.art}
+            <select className="inp sd-kat" aria-label={tt("Art")} value={neuerKontakt.art}
               onChange={(e) => setNeuerKontakt({ ...neuerKontakt, art: e.target.value })}>
               {KONTAKT_ARTEN.map((art) => <option key={art} value={art}>{tt(KONTAKT_LABEL[art])}</option>)}
-            </JosanWahl>
+            </select>
             <input className="inp" aria-label={tt("Name")} placeholder={tt("Name")} value={neuerKontakt.name}
               onChange={(e) => setNeuerKontakt({ ...neuerKontakt, name: e.target.value })} />
             <input className="inp" aria-label={tt("Telefon")} placeholder={tt("Telefon")} value={neuerKontakt.tel}
@@ -440,10 +439,10 @@ export default function SchichtDetail({
             <input className="inp" value={neuerHinweis.text} aria-label={tt("Neuer Hinweis")}
               placeholder={tt("Neuer Hinweis")}
               onChange={(e) => setNeuerHinweis({ ...neuerHinweis, text: e.target.value })} />
-            <JosanWahl className="inp sd-kat" aria-label={tt("Kategorie")} value={neuerHinweis.kategorie}
+            <select className="inp sd-kat" aria-label={tt("Kategorie")} value={neuerHinweis.kategorie}
               onChange={(e) => setNeuerHinweis({ ...neuerHinweis, kategorie: e.target.value })}>
               {HINWEIS_KATEGORIEN.map((k) => <option key={k} value={k}>{tt(KATEGORIE_LABEL[k])}</option>)}
-            </JosanWahl>
+            </select>
             {/* 29.09.2026, reprise B2 : `neuerHinweis.kritisch` existait, etait
                 lu a l'ecriture, et AUCUN geste ne pouvait le mettre a vrai —
                 un etat mort. Une consigne critique saisie a la main naissait

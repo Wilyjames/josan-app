@@ -52,7 +52,6 @@
 //  de 44 px, mode sombre complet. Chaque texte passe par `tt()` (cinq langues).
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { clean } from "../../../lib/format.js";
@@ -1039,7 +1038,7 @@ export default function DokumentAnsicht({
               {Array.isArray(sammelKandidaten) && !!sammelKandidaten.length &&
                 <label className="dka-pad-name">
                   <span>{tt("Zuständige Person")}</span>
-                  <JosanWahl className="inp" value={sammel} disabled={laeuft}
+                  <select className="inp" value={sammel} disabled={laeuft}
                     aria-label={tt("Zuständige Person")}
                     data-anker="dokument.sammelverantwortlicher-waehlen"
                     onChange={(e) => setSammel(e.target.value)}>
@@ -1049,7 +1048,7 @@ export default function DokumentAnsicht({
                         {k.name}{k.grund === "schicht" ? ` — ${tt("Sakra der Schicht")}` : k.drole ? ` — ${tt(k.drole)}` : ""}
                       </option>
                     ))}
-                  </JosanWahl>
+                  </select>
                 </label>}
               <p className="dka-leer">
                 {tt("Das PDF zu erhalten gibt kein Recht zu unterschreiben: das prüft die Zone selbst.")}</p>

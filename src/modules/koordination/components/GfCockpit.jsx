@@ -11,7 +11,6 @@
 //    · berichte  — Berichte, die die Abteilungen hochmelden
 // ============================================================
 import { useMemo, useRef, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 // 01.10.2026 · S5 (concept DB, R13) — LE REGISTRE DES NICHTKONFORMITÄTEN DANS
 // LA FILE. Deux règles de `lib/entscheidungen.js` lisent ces deux sources ; une
@@ -360,14 +359,14 @@ function ZuweisenBox({ ko, akteur, toast }) {
         <div className="sec-b"><div className="kf-item blau">
           <div className="fp-form">
             <label className="lbl">{tt("An Abteilung")} *
-              <JosanWahl className="inp" value={f.besitzerRolle} onChange={(e) => setF({ ...f, besitzerRolle: e.target.value })}>
+              <select className="inp" value={f.besitzerRolle} onChange={(e) => setF({ ...f, besitzerRolle: e.target.value })}>
                 <option value="">{tt("— wählen —")}</option>
                 {KOORD_ROLLEN.map((r) => <option key={r} value={r}>{rolleLabel(r)}</option>)}
-              </JosanWahl></label>
+              </select></label>
             <label className="lbl">{tt("Priorität")}
-              <JosanWahl className="inp" value={f.prioritaet} onChange={(e) => setF({ ...f, prioritaet: e.target.value })}>
+              <select className="inp" value={f.prioritaet} onChange={(e) => setF({ ...f, prioritaet: e.target.value })}>
                 {TODO_PRIO.map((p) => <option key={p} value={p}>{tt(prioInfo(p).label)}</option>)}
-              </JosanWahl></label>
+              </select></label>
             <label className="lbl">{tt("Deadline")}
               <DatumFeld className="inp" value={f.deadline} onChange={(e) => setF({ ...f, deadline: e.target.value })} /></label>
             <label className="lbl taa-breit">{tt("Titel")} *

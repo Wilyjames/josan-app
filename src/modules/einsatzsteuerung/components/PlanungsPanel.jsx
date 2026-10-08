@@ -28,17 +28,6 @@ import PlanungsVergleich from "./PlanungsVergleich.jsx";
 import { zuTunGruppieren, funktionenText, ZU_TUN_FILTER } from "../../../lib/planung/zuTunGruppen.js";
 // Lot H (section 9) : « Plane Hanau am Montag, 22 bis 6, eine SA und zwei SI ».
 import { planSatz, kastenAusSatz } from "../../../lib/planung/planSatz.js";
-// 08.10.2026 · Wortlaut 455, lot F : Tag et Schicht vorschlagen (§4.1), « Woche
-// vorschlagen für <Baustelle> » (V5 §7.4.5), la Schicht annulée (§6.2),
-// l'onglet Einstellungen complet (§3.3, V5 §7.4.3 et §7.4.4).
-import { freiGeworden } from "../../../lib/planung/wochenLots.js";
-import { distanzLage, reparaturenNachVerantwortung, relaisFrage } from "../../../lib/planung/einstellungen.js";
-import { zeilenBilden } from "../../../lib/schichtSpuren.js";
-import { STRATEGIE_REIHENFOLGE, STRATEGIE_LABEL, STRATEGIE_SATZ } from "../logic.js";
-import { relaisVorschlagen, relaisAlsAuftrag } from "../../../lib/assistent/staffelstab.js";
-import { auftragAusfuehren } from "../../../lib/assistent/auftragLauf.js";
-import { satzAbholen } from "../../../lib/planung/satzPost.js";
-import { dayDate, isoDay } from "../../../lib/dates.js";
 
 /** Ce que la phrase n'a pas dit, en mots. Des clés que `tt()` traduit. */
 const SATZ_FEHLT = {
@@ -53,8 +42,6 @@ const tagText = (iso, sprache) => {
   try { return d.toLocaleDateString(sprache, { weekday: "short", day: "2-digit", month: "2-digit" }); } catch { return iso; }
 };
 const schluessel = (z) => `${z.bi}|${z.pi}|${z.d}`;
-/** Le jour `d` de la semaine, en ISO (pour `tagText`). */
-const isoAus = (week, d) => { try { return isoDay(dayDate(week.monday, d)); } catch { return ""; } };
 
 export default function PlanungsPanel({
   week = null, ctxFuer = null, gewichte = null, stammdaten = null, tuerKontext = null,
@@ -70,9 +57,6 @@ export default function PlanungsPanel({
   // Wortlaut 379 : une ligne de postes ouverts ouvre SON Kasten. Sans ce fil,
   // la ligne se lit et ne propose pas de bouton.
   onKastenOeffnen = null,
-  // Wortlaut 455, lot F : ce que l'onglet Einstellungen lit et les portes
-  // qu'il peut ouvrir. `null` : l'onglet dit ce qu'il ne lit pas.
-  einstellungen = null,
 }) {
   const [reiter, setReiter] = useState("zutun");
   const [entwurf, setEntwurf] = useState(null);       // { tag, r } : le brouillon et la semaine qui l'a vu naître
@@ -81,15 +65,12 @@ export default function PlanungsPanel({
   // clic ; jeté avec la semaine, comme le brouillon.
   const [ersatz, setErsatz] = useState({ tag: null, zeilen: {} });
   // Lot H : la phrase tapée, et ce que la maison en a lu.
-  // §9 : une phrase déposée par le Josan-Assistent est retirée UNE fois, ici.
-  const [post] = useState(() => satzAbholen());
-  const [postWeg, setPostWeg] = useState(false);
-  const [satz, setSatz] = useState(post);
+  const [satz, setSatz] = useState("");
   // Lot I (Wortlaut 343) : au téléphone, le contenu du panneau vit dans un
   // TIROIR qui monte du bas. L'entrée (le titre, les comptes, « Woche
   // vorschlagen ») reste en haut, avant le plan (Wortlaut 338). Au bureau, cet
   // état ne joue pas : la feuille montre toujours le contenu.
-  const [tiroir, setTiroir] = useState(() => !!post);
+  const [tiroir, setTiroir] = useState(false);
   // Wortlaut 379 : le filtre de la liste et les jours que l'usager a repliés
   // ou dépliés lui-même (par index de jour ; absent = le choix par défaut).
   const [zuTunFilter, setZuTunFilter] = useState(ZU_TUN_FILTER.ALLE);
@@ -106,36 +87,12 @@ export default function PlanungsPanel({
   // Un brouillon né pour une autre semaine ne se montre pas.
   const r = entwurf && entwurf.tag === wochenTag ? entwurf.r : null;
 
-  // Le même brouillon, sur la semaine, un jour, une Schicht ou une ligne.
-  // `umfang` : { art:"woche"|"tag"|"schicht"|"baustelle", tage?, kaesten?, d?, baustelle? }.
-  const vorschlagen = (umfang = { art: "woche" }) => {
+  const vorschlagen = () => {
     setStand({});
-    const u = umfang && umfang.art ? umfang : { art: "woche" };
-    setEntwurf({ tag: wochenTag, umfang: u,
-      r: wochenVorschlag({ week, ctxFuer, gewichte, tage: u.tage || null, kaesten: u.kaesten || null }) });
+    setEntwurf({ tag: wochenTag, r: wochenVorschlag({ week, ctxFuer, gewichte }) });
     setReiter("vorschlag");
     setTiroir(true);
   };
-  const umfang = entwurf && entwurf.tag === wochenTag ? entwurf.umfang : null;
-  const umfangText = (u) => {
-    if (!u || u.art === "woche") return tt("die ganze Woche");
-    const tag = u.d != null && week ? tagText(isoAus(week, u.d), sprache) : "";
-    if (u.art === "tag") return tag;
-    if (u.art === "schicht") return `${u.baustelle || tt("ohne Titel")} · ${tag}`;
-    return `${u.baustelle || tt("ohne Titel")} · ${tt("die ganze Woche")}`;
-  };
-  // Les Kästen de la LIGNE d'un Kasten (ses Spuren comprises).
-  const linieVon = (bi) => {
-    const L = week ? zeilenBilden(week).find((x) => x.kaesten.some((k) => k.bi === bi)) : null;
-    return L ? L.kaesten.map((k) => k.bi) : [bi];
-  };
-  // Les jours qui ont un poste ouvert : « Tag vorschlagen » ne s'offre que là.
-  const offeneTage = new Set(liste.gemessen ? liste.punkte.filter((p) => p.art === ZU_TUN.OFFEN).map((p) => p.d) : []);
-
-  // §6.2 : la Schicht annulée libère ses hommes ; l'assistant dit où ils manquent.
-  const kannVorschlagen = !nurLesen && !!week && typeof ctxFuer === "function";
-  const frei = useMemo(() => freiGeworden({ week, ctxFuer, gewichte }), [week, ctxFuer, gewichte]);
-  const freiPersonen = frei.gemessen ? frei.personen : [];
   const uebernehmen = (z, name) => {
     if (nurLesen || !onUebernehmen || !name) return;
     onUebernehmen(z, name);
@@ -167,45 +124,13 @@ export default function PlanungsPanel({
 
   // ---- lot H : un Kasten depuis une phrase ----
   const satzLesen = () => setGelesen({ tag: wochenTag, r: planSatz(satz, { week }) });
-  const satzR = gelesen ? (gelesen.tag === wochenTag ? gelesen.r : null)
-    : (post && !postWeg && week ? planSatz(post, { week }) : null);
-  // La phrase venue de l'assistant se lit dès que le plan est là, et le
-  // panneau s'ouvre sur elle : le brouillon se montre, rien ne s'écrit.
-
+  const satzR = gelesen && gelesen.tag === wochenTag ? gelesen.r : null;
   const satzKasten = satzR ? kastenAusSatz(satzR) : null;
   const kastenAnlegen = () => {
     if (nurLesen || !onKastenAnlegen || !satzKasten) return;
     const r0 = onKastenAnlegen(satzKasten, satzR.werte);
     if (r0 === false) return;          // la porte de l'hôte a refusé, et l'a dit
-    setSatz(""); setGelesen(null); setPostWeg(true); setEntwurf(null); setReiter("zutun");
-  };
-
-  // ---- Wortlaut 455, lot F : l'onglet Einstellungen ----
-  const ein = einstellungen && typeof einstellungen === "object" ? einstellungen : null;
-  const einMatrix = ein ? ein.matrix : null;
-  const einDa = !!ein;
-  const dist = useMemo(() => (einDa ? distanzLage({ matrix: einMatrix, week, stammdaten }) : { gemessen: false, grund: "matrix_ungelesen" }),
-    [einDa, einMatrix, week, stammdaten]);
-  const [repRoh, setRep] = useState(null);           // { tag, gruppen } : calculé au clic, jeté avec la semaine
-  const rep = repRoh && repRoh.tag === wochenTag ? repRoh : null;
-  const [relaisStand, setRelaisStand] = useState({}); // par responsable : { ok, text }
-  const [laeuftRelais, setLaeuftRelais] = useState(false);
-  // « Schick das der Lohn » : la question part au profil qui porte l'écran du
-  // responsable, par le relais de la maison (staffelstab), exécutée par le
-  // livre des ordres (la porte `sende`, la trace, le refus dit tel quel).
-  const relaisSchicken = async (g) => {
-    if (!ein || !ein.relais || laeuftRelais) return;
-    const { frage, fakten } = relaisFrage(g, wochenTag);
-    const v = relaisVorschlagen(null, { profil: ein.relais.profil, refus: { code: "kein_recht" }, ansicht: g.ansicht, frage, fakten });
-    if (!v || !v.meldung) { setRelaisStand((s0) => ({ ...s0, [g.wer]: { ok: false, text: tt(v ? v.text : "Niemand kann das übernehmen.") } })); return; }
-    setLaeuftRelais(true);
-    try {
-      const lauf = await auftragAusfuehren(relaisAlsAuftrag(v), { akteur: ein.relais.akteur, tueren: ein.relais.tueren, speicher: null, frage });
-      const gef = (lauf.bericht || []).find((b) => b.refus) || null;
-      setRelaisStand((s0) => ({ ...s0, [g.wer]: lauf.ok
-        ? { ok: true, text: `${tt("Gesendet an")}: ${(v.anLabel || []).map((x) => tt(x)).join(", ")}` }
-        : { ok: false, text: tt((lauf.refus && lauf.refus.text) || (gef && gef.refus && gef.refus.text) || "Die Tür hat den Schritt abgelehnt.") } }));
-    } finally { setLaeuftRelais(false); }
+    setSatz(""); setGelesen(null); setEntwurf(null); setReiter("zutun");
   };
 
   // ---- lot G : les adresses qui manquent, comme une file ----
@@ -220,7 +145,7 @@ export default function PlanungsPanel({
           <button type="button" className="pa2-btn pa2-btn-stark" data-anker="planung.woche-vorschlagen"
             disabled={!week || typeof ctxFuer !== "function"}
             title={!week || typeof ctxFuer !== "function" ? tt("Der Plan ist noch nicht gelesen.") : tt("Für jeden offenen Posten eine Person vorschlagen — nichts wird ohne dein Ja eingetragen.")}
-            onClick={() => vorschlagen({ art: "woche" })}>{tt("Woche vorschlagen")}</button>
+            onClick={vorschlagen}>{tt("Woche vorschlagen")}</button>
         ) : null}
         {/* La poignée du tiroir : visible au téléphone seulement (la feuille). */}
         <button type="button" className="pa2-btn pa2-griff" data-anker="planung.tiroir-oeffnen"
@@ -245,7 +170,7 @@ export default function PlanungsPanel({
           <input className="pa2-satz-feld" data-anker="planung.satz-feld" type="text" value={satz}
             aria-label={tt("In einem Satz planen")}
             placeholder={tt("Plane Hanau am Montag, 22 bis 6, eine SA und zwei SI")}
-            onChange={(e) => { setSatz(e.target.value); setGelesen(null); setPostWeg(true); }}
+            onChange={(e) => { setSatz(e.target.value); setGelesen(null); }}
             onKeyDown={(e) => { if (e.key === "Enter" && satz.trim()) satzLesen(); }} />
           <button type="button" className="pa2-btn" data-anker="planung.satz-lesen" disabled={!satz.trim() || !week}
             title={!week ? tt("Der Plan ist noch nicht gelesen.") : !satz.trim() ? tt("Zuerst einen Satz schreiben.") : ""}
@@ -268,7 +193,7 @@ export default function PlanungsPanel({
                       title={tt("Legt die Baustelle mit ihren offenen Posten in dieser Woche an. Namen trägt erst der Vorschlag ein, nach deinem Ja.")}
                       onClick={kastenAnlegen}>{tt("Baustelle anlegen")}</button>
                     <button type="button" className="pa2-btn" data-anker="planung.satz-verwerfen"
-                      onClick={() => { setGelesen(null); setSatz(""); setPostWeg(true); }}>{tt("Verwerfen")}</button>
+                      onClick={() => { setGelesen(null); setSatz(""); }}>{tt("Verwerfen")}</button>
                   </div>
                 )}
             </div>
@@ -307,10 +232,6 @@ export default function PlanungsPanel({
                       ? <span> · {p.funktion} · {tt("Posten offen")}</span>
                       : <span> · {p.name}{p.funktion ? ` (${p.funktion})` : ""} · {p.grund}</span>}
                   </span>
-                  {p.art === ZU_TUN.OFFEN && kannVorschlagen ? (
-                    <button type="button" className="pa2-btn" data-anker="planung.schicht-vorschlagen"
-                      onClick={() => vorschlagen({ art: "schicht", tage: [p.d], kaesten: [p.bi], d: p.d, baustelle: p.baustelle })}>{tt("Diese Schicht vorschlagen")}</button>
-                  ) : null}
                   {/* Lot E — le conflit se répare là où il se voit. La ligne
                       offre un remplaçant, sa raison et ce que cela coûte à ses
                       heures ; rien n'est écrit avant « Ersetzen ». */}
@@ -379,15 +300,6 @@ export default function PlanungsPanel({
                                 <span> · {z.anzahl} {tt("Posten offen")}</span>
                                 <span className="pa2-funktionen">{funktionenText(z.funktionen)}</span>
                               </span>
-                              {kannVorschlagen ? (
-                                <span className="pa2-akt">
-                                  <button type="button" className="pa2-btn" data-anker="planung.schicht-vorschlagen"
-                                    onClick={() => vorschlagen({ art: "schicht", tage: [t.d], kaesten: [z.bi], d: t.d, baustelle: z.baustelle })}>{tt("Diese Schicht vorschlagen")}</button>
-                                  <button type="button" className="pa2-btn" data-anker="planung.baustelle-vorschlagen"
-                                    onClick={() => vorschlagen({ art: "baustelle", kaesten: linieVon(z.bi), baustelle: z.baustelle })}>
-                                    {tt("Woche vorschlagen für")} {z.baustelle || tt("ohne Titel")}</button>
-                                </span>
-                              ) : null}
                               {onKastenOeffnen ? (
                                 <button type="button" className="pa2-btn" data-anker="planung.kasten-oeffnen"
                                   onClick={() => onKastenOeffnen(z.bi)}>{tt("Öffnen")}</button>
@@ -400,48 +312,11 @@ export default function PlanungsPanel({
               })()}
           {liste.gemessen && !liste.tuerGemessen
             ? <p className="pa2-hinweis">{tt("Die Planungsregeln wurden hier nicht gelesen; gezeigt werden nur die offenen Posten.")}</p> : null}
-          {/* §6.2 — la Schicht annulée libère ses hommes : ils sont nommés, et
-              chacun porte les postes ouverts du même jour que la porte lui
-              ouvre. Rien n'est écrit avant le clic, par la porte de l'écran. */}
-          {freiPersonen.length ? (
-            <section className="pa2-frei" data-anker="planung.frei-geworden">
-              <b>{tt("Frei geworden durch eine stornierte Schicht")}</b>
-              {freiPersonen.map((f) => (
-                <div key={f.name + "|" + f.von.d} className="pa2-zeile">
-                  <span className="pa2-was"><b>{f.name}</b> · {f.von.baustelle || tt("ohne Titel")} · {tagText(isoAus(week, f.von.d), sprache)}</span>
-                  {f.vorschlaege.length ? (
-                    <span className="pa2-akt">
-                      {f.vorschlaege.map((v) => (
-                        <button key={schluessel(v)} type="button" className="pa2-chip" data-anker="planung.frei-einplanen"
-                          disabled={nurLesen || !onUebernehmen}
-                          title={nurLesen || !onUebernehmen ? tt("In dieser Ansicht wird nichts eingetragen.") : tt("Durch dieselbe Planungsregel wie von Hand eintragen")}
-                          onClick={() => uebernehmen({ ...v, art: ZU_TUN.OFFEN }, f.name)}>→ {v.baustelle || tt("ohne Titel")} · {v.funktion}</button>
-                      ))}
-                    </span>
-                  ) : <span className="pa2-leer">{tt("An diesem Tag lässt die Planungsregel keinen offenen Posten für diese Person zu.")}</span>}
-                </div>
-              ))}
-            </section>
-          ) : null}
         </div>
       ) : null}
 
       {reiter === "vorschlag" ? (
         <div className="pa2-liste" data-anker="planung.vorschlag">
-          {/* §4.1 — « Tag vorschlagen » : le même brouillon, sur un seul jour.
-              Un jour sans poste ouvert ne s'offre pas, et le dit. */}
-          {kannVorschlagen ? (
-            <div className="pa2-tage" role="group" aria-label={tt("Tag vorschlagen")} data-anker="planung.tag-vorschlagen">
-              <span className="pa2-alt-t">{tt("Tag vorschlagen")}:</span>
-              {[0, 1, 2, 3, 4, 5, 6].map((d) => (
-                <button key={d} type="button" className={"pa2-chip" + (umfang && umfang.art === "tag" && umfang.d === d ? " pa2-chip-an" : "")}
-                  disabled={!offeneTage.has(d)} aria-pressed={!!(umfang && umfang.art === "tag" && umfang.d === d)}
-                  title={offeneTage.has(d) ? "" : tt("An diesem Tag ist kein Posten offen.")}
-                  onClick={() => vorschlagen({ art: "tag", tage: [d], d })}>{tagText(isoAus(week, d), sprache)}</button>
-              ))}
-            </div>
-          ) : null}
-          {r && umfang ? <p className="pa2-hinweis" data-anker="planung.vorschlag-umfang">{tt("Vorschlag für")}: {umfangText(umfang)}</p> : null}
           {!r ? <p className="pa2-stumm">{tt("Noch kein Vorschlag. „Woche vorschlagen“ füllt die offenen Posten als Entwurf.")}</p>
             : !r.gemessen ? <p className="pa2-stumm">{tt("Der Plan ist noch nicht gelesen.")}</p>
               : !r.zeilen.length ? <p className="pa2-stumm">{tt("Für diese Woche ist nichts offen.")}</p>
@@ -551,79 +426,7 @@ export default function PlanungsPanel({
               {zahlAdressen ? <p className="pa2-hinweis">{tt("Solange eine Adresse fehlt, ist die Entfernung für dieses Paar nicht berechnet; die Reihenfolge wird dann ohne sie gebildet.")}</p> : null}
             </>)}
           </section>
-          {/* §3.3 — l'ordre des propositions : les six choix en phrases de
-              métier, celui qui vaut marqué ; le changer passe par la porte de
-              l'hôte (le barème, tracé). Il change l'ordre, jamais les Sperren. */}
-          <section className="pa2-block" data-anker="planung.reihenfolge">
-            <div className="pa2-block-kopf"><h4 className="pa2-block-t">{tt("Reihenfolge der Vorschläge")}</h4></div>
-            {!ein ? <p className="pa2-stumm">{tt("Hier nicht gelesen.")}</p> : (<>
-              <div className="pa2-tage" role="group" aria-label={tt("Reihenfolge der Vorschläge")}>
-                {STRATEGIE_REIHENFOLGE.map((k) => (
-                  <button key={k} type="button" className={"pa2-chip" + (ein.strategie === k ? " pa2-chip-an" : "")}
-                    aria-pressed={ein.strategie === k} disabled={nurLesen || typeof ein.onStrategie !== "function" || ein.strategie === k}
-                    title={tt(STRATEGIE_SATZ[k] || "")}
-                    onClick={() => ein.onStrategie(k)}>{tt(STRATEGIE_LABEL[k])}</button>
-                ))}
-              </div>
-              <p className="pa2-hinweis">{tt(STRATEGIE_SATZ[ein.strategie] || "")} {tt("Ändert nur die Reihenfolge der Vorschläge — nie die Sperren")}</p>
-            </>)}
-          </section>
-          {/* V5 §7.4.4 — la matrice des distances a sa maison : paires
-              calculées, manquantes par cause, source de chaque distance. Une
-              paire sans valeur est « nicht berechnet », jamais zéro. */}
-          <section className="pa2-block" data-anker="planung.matrix">
-            <div className="pa2-block-kopf"><h4 className="pa2-block-t">{tt("Entfernungs-Matrix")}</h4></div>
-            {!dist.gemessen ? <p className="pa2-stumm">{dist.grund === "matrix_ungelesen" ? tt("Die Entfernungs-Matrix wurde hier nicht gelesen.") : tt("Der Plan ist noch nicht gelesen.")}</p> : (<>
-              <p className="pa2-kopfsatz" data-anker="planung.matrix-paare">
-                {dist.paare.berechnet} / {dist.paare.gesamt} {tt("Strecken berechnet")}
-                {dist.paare.fehlen ? ` · ${dist.paare.fehlen} ${tt("nicht berechnet")}` : ""}
-                {dist.paare.aufgegeben ? ` · ${dist.paare.aufgegeben} ${tt("nicht auffindbar")}` : ""}
-              </p>
-              {dist.ursachen.baustellenOhneAdresse || dist.ursachen.mitarbeiterOhneStart ? (
-                <ul className="pa2-diff" data-anker="planung.matrix-ursachen">
-                  {dist.ursachen.baustellenOhneAdresse ? <li>{dist.ursachen.baustellenOhneAdresse} {tt("Baustellen ohne Adresse")}</li> : null}
-                  {dist.ursachen.mitarbeiterOhneStart ? <li>{dist.ursachen.mitarbeiterOhneStart} / {dist.ursachen.mitarbeiterGesamt} {tt("Mitarbeiter ohne Startadresse")}</li> : null}
-                </ul>
-              ) : null}
-              {dist.quellen.length ? (
-                <p className="pa2-gruende" data-anker="planung.matrix-quellen">{tt("Quelle")}: {dist.quellen.map((q) => `${q.anzahl}× ${tt(q.quelle)}`).join(" · ")}</p>
-              ) : null}
-              {dist.paare.gesamt > dist.paare.berechnet ? <p className="pa2-hinweis">{tt("Solange eine Adresse fehlt, ist die Entfernung für dieses Paar nicht berechnet; die Reihenfolge wird dann ohne sie gebildet.")}</p> : null}
-            </>)}
-          </section>
-          {/* V5 §7.4.3 — ce que « Optimierbar » compte, rangé par celui qui
-              peut le faire baisser, avec l'écran où il agit et le relais
-              (« Schick das … ») quand ce n'est pas à toi de le faire. */}
-          <section className="pa2-block" data-anker="planung.verantwortung">
-            <div className="pa2-block-kopf">
-              <h4 className="pa2-block-t">{tt("Was fehlt, damit die Woche bewertbar ist")}</h4>
-              {!rep ? <button type="button" className="pa2-btn" data-anker="planung.verantwortung-lesen"
-                disabled={!ein || typeof ein.reparaturen !== "function"}
-                title={!ein || typeof ein.reparaturen !== "function" ? tt("Nicht verfügbar") : ""}
-                onClick={() => setRep({ tag: wochenTag, gruppen: reparaturenNachVerantwortung(ein.reparaturen()) })}>{tt("Prüfen")}</button> : null}
-            </div>
-            {!ein || typeof ein.reparaturen !== "function" ? <p className="pa2-stumm">{tt("Hier nicht gelesen.")}</p>
-              : !rep ? <p className="pa2-stumm">{tt("Noch nicht geprüft.")}</p>
-                : !rep.gruppen.length ? <p className="pa2-stumm">{tt("nichts zu reparieren")}</p>
-                  : rep.gruppen.map((g) => (
-                    <div key={g.wer} className="pa2-zeile" data-anker="planung.verantwortung-zeile">
-                      <span className="pa2-was"><b>{tt(g.wer)}</b> · {g.posten.map((x) => `${x.anzahl}× ${tt(x.name)}${x.grund ? " (" + tt(x.grund) + ")" : ""}`).join(", ")}</span>
-                      <span className="pa2-akt">
-                        {g.ansicht && g.geste && typeof ein.onZiel === "function" ? (
-                          <button type="button" className="pa2-btn" data-anker="planung.verantwortung-oeffnen"
-                            onClick={() => ein.onZiel(g.ansicht)}>{tt(g.geste)}</button>
-                        ) : null}
-                        {g.relais && ein.relais ? (
-                          <button type="button" className="pa2-btn" data-anker="planung.verantwortung-schicken"
-                            disabled={laeuftRelais}
-                            onClick={() => relaisSchicken(g)}>{tt("Schick das an")}: {tt(g.wer)}</button>
-                        ) : null}
-                      </span>
-                      {relaisStand[g.wer] ? <span className={relaisStand[g.wer].ok ? "pa2-hinweis" : "pa2-leer"} data-anker="planung.verantwortung-antwort">{relaisStand[g.wer].text}</span> : null}
-                    </div>
-                  ))}
-          </section>
-          <p className="pa2-stumm">{tt("Die Feinjustierung, die Fahrten, Plan / Ist und der Zwilling stehen unter dem Plan.")}</p>
+          <p className="pa2-stumm">{tt("Die Reihenfolge der Vorschläge, die Entfernungs-Matrix und die Simulation stehen unter dem Plan.")}</p>
         </div>
       ) : null}
       </div>

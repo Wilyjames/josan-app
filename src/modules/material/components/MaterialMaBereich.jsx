@@ -6,7 +6,6 @@
 //  Deep-link ?mat=<id> (appareil photo natif iPhone/Android) ouvre l'article ici.
 // ============================================================
 import { useEffect, useMemo, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { clean } from "../../../lib/format.js";
@@ -211,9 +210,9 @@ export default function MaterialMaBereich({ maName, maId, weeks = [], toast, ope
             <UebergabeFoto fileId={b.fotoId} name={b.fotoName} onOpen={setVorschau}
               onLoaded={()=>setUebergabeDetails((x)=>x[b.id]?.fotoGeprueft?x:{...x,[b.id]:{...(x[b.id]||{}),fotoGeprueft:true}})} />
             <div className="hint">{tt("Prüfe Foto, Material und Nachricht. Bestätige den Empfang erst danach.")}</div>
-            <JosanWahl className="inp" value={uebergabeDetails[b.id]?.zustand||"einsatzbereit"} onChange={(e)=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),zustand:e.target.value}}))}>
+            <select className="inp" value={uebergabeDetails[b.id]?.zustand||"einsatzbereit"} onChange={(e)=>setUebergabeDetails(x=>({...x,[b.id]:{...(x[b.id]||{}),zustand:e.target.value}}))}>
               <option value="einsatzbereit">{tt("Einsatzbereit")}</option><option value="gebraucht">{tt("Gebraucht")}</option><option value="beschaedigt">{tt("Beschädigt")}</option><option value="unvollstaendig">{tt("Unvollständig")}</option><option value="defekt">{tt("Defekt")}</option>
-            </JosanWahl>
+            </select>
             {/* 04.09.2026, audit des champs (B, territoire 3, l.187/190) : le
                 placeholder servait d'étiquette et disparaissait à la frappe ;
                 et on décrit un DÉFAUT — pas un mot — dans une `.inp.ta`. */}
@@ -584,7 +583,7 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
               <label className="lbl">{tt("Menge")} *
                 <input className="inp" type="number" step="1" min="0" inputMode="decimal" value={menge} readOnly={!!einheitNr} onChange={(e) => setMenge(e.target.value)} /></label>
               <label className="lbl">{tt("Zustand bei Mitnahme")} *
-                <JosanWahl className="inp" value={zustand} onChange={(e)=>setZustand(e.target.value)}><option value="einsatzbereit">{tt("Einsatzbereit")}</option><option value="gebraucht">{tt("Gebraucht")}</option><option value="beschaedigt">{tt("Beschädigt")}</option><option value="unvollstaendig">{tt("Unvollständig")}</option><option value="defekt">{tt("Defekt")}</option></JosanWahl></label>
+                <select className="inp" value={zustand} onChange={(e)=>setZustand(e.target.value)}><option value="einsatzbereit">{tt("Einsatzbereit")}</option><option value="gebraucht">{tt("Gebraucht")}</option><option value="beschaedigt">{tt("Beschädigt")}</option><option value="unvollstaendig">{tt("Unvollständig")}</option><option value="defekt">{tt("Defekt")}</option></select></label>
               <label className="lbl">{tt("Dokumentation / Notiz")}<input className="inp" value={notiz} onChange={(e)=>setNotiz(e.target.value)} placeholder={tt("Zustand, Zubehör, Besonderheiten")}/></label>
               <div className="kf-lt-akt" style={{ gridColumn: "1 / -1" }}>
                 {/* S38 — trois manques, trois phrases ; celle du stock est déjà
@@ -603,15 +602,15 @@ function MaMaterialSheet({ artikel, bewegungen, rueckgaben = [], maName, maId, b
           {modus === "zurueck" && (
             <div className="fp-form" style={{ marginTop: 10 }}>
               <label className="lbl">{tt("Von welcher Baustelle?")} *
-                <JosanWahl className="inp" value={baustelle} onChange={(e) => setBaustelle(e.target.value)}>
+                <select className="inp" value={baustelle} onChange={(e) => setBaustelle(e.target.value)}>
                   {meineDavon.map((m) => <option key={m.baustelle} value={m.baustelle}>{m.baustelle} ({m.menge})</option>)}
-                </JosanWahl></label>
+                </select></label>
               <label className="lbl">{tt("Menge")} *
                 <input className="inp" type="number" step="1" min="0" inputMode="decimal" value={menge} onChange={(e) => setMenge(e.target.value)} /></label>
               <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Foto des zurückgegebenen Materials")} *
                 <input className="inp" type="file" accept="image/*" capture="environment" onChange={(e) => setFoto(e.target.files && e.target.files[0])} /></label>
               <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Zustand bei Rückgabe")} *
-                <JosanWahl className="inp" value={zustand} onChange={(e)=>setZustand(e.target.value)}><option value="einsatzbereit">{tt("Einsatzbereit")}</option><option value="gebraucht">{tt("Gebraucht")}</option><option value="beschaedigt">{tt("Beschädigt")}</option><option value="unvollstaendig">{tt("Unvollständig")}</option><option value="defekt">{tt("Defekt")}</option></JosanWahl></label>
+                <select className="inp" value={zustand} onChange={(e)=>setZustand(e.target.value)}><option value="einsatzbereit">{tt("Einsatzbereit")}</option><option value="gebraucht">{tt("Gebraucht")}</option><option value="beschaedigt">{tt("Beschädigt")}</option><option value="unvollstaendig">{tt("Unvollständig")}</option><option value="defekt">{tt("Defekt")}</option></select></label>
               <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Notiz (optional)")}
                 <input className="inp" value={notiz} onChange={(e) => setNotiz(e.target.value)} placeholder={tt("Zustand / Besonderheiten")} /></label>
               <div className="hint" style={{ gridColumn: "1 / -1" }}>{tt("Der Lagerbestand wird erst nach der Freigabe durch den Material-Manager aktualisiert.")}</div>

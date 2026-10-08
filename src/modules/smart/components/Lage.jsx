@@ -59,16 +59,11 @@ function Dimension({ d, lage, onGehZu }) {
  * @param {Function} [p.onVertagen] (aufgabe) => void — pour le Kompass
  * @param {Function} [p.onAuftragAnnehmen] / [p.onAuftragVerwerfen]
  * @param {Function} [p.onDossier]  (satz) => void — la page du dossier (lot F)
- * @param {object}   [p.bilanz]     Wortlaut 455 lot C : « Was hat Josan verhindert ? »,
- *                                  rendu par l'hôte pour les profils qui le lisent
- * @param {object}   [p.dossiers]   Wortlaut 454 : ce que `dossierListe` rend (ses `zahlen`)
- * @param {Function} [p.onDossiers] (stapel) => void — la liste des dossiers
  */
 export default function Lage({
   lage, drole, name = "", jetzt = undefined,
   onGehZu = null, onSpaeter = null, onVertagen = null,
-  onAuftragAnnehmen = null, onAuftragVerwerfen = null, onDossier = null, bilanz = null,
-  dossiers = null, onDossiers = null,
+  onAuftragAnnehmen = null, onAuftragVerwerfen = null, onDossier = null,
 }) {
   const [horizont, setHorizont] = useState(HORIZONT.HEUTE);
   const l = lage || null;
@@ -111,35 +106,12 @@ export default function Lage({
             : <p className="jd-leer" data-anker="lage.horizont.leer">{tt("Für diesen Horizont steht nichts an.")}</p>}
       </section>
 
-      {/* Wortlaut 454 — LES DOSSIERS DE LA PERSONNE : trois piles, un geste
-          chacune. Le registre non lu se dit, il ne compte pas zéro. */}
-      {typeof onDossiers === "function" && (
-        <section className="lage-dossiers" data-anker="lage.dossiers" aria-label={tt("Deine Dossiers")}>
-          <h3 className="lage-h">{tt("Deine Dossiers")}</h3>
-          {dossiers && dossiers.gelesen ? (
-            <div className="lage-dossiers-reihe">
-              {[["offen", "Offen"], ["aufgeschoben", "Aufgeschoben"], ["erledigt", "Erledigt"]].map(([k, w]) => (
-                <button key={k} type="button" className="lage-dossier-knopf" data-anker="lage.dossiers.oeffnen" data-stapel={k}
-                  onClick={() => onDossiers(k)}>
-                  <span className="lage-dossier-zahl">{dossiers.zahlen[k]}</span>
-                  <span className="lage-dossier-wort">{tt(w)}</span>
-                  {k === "offen" && dossiers.zahlen.loesungFestgestellt > 0
-                    && <span className="sm-chip">{dossiers.zahlen.loesungFestgestellt} {tt("zu bestätigen")}</span>}
-                </button>
-              ))}
-            </div>
-          ) : <p className="jd-leer">{tt("Die Dossiers wurden noch nicht gelesen.")}</p>}
-        </section>
-      )}
-
       <section className="lage-dimensionen" data-anker="lage.dimensionen" aria-label={tt("Die sieben Dimensionen")}>
         <h3 className="lage-h">{tt("Die sieben Dimensionen")}</h3>
         <ul className="lage-dim-liste">
           {l.dimensionen.map((d) => <Dimension key={d.id} d={d} lage={l} onGehZu={onGehZu} />)}
         </ul>
       </section>
-
-      {bilanz ? <section className="lage-bilanz" data-anker="lage.bilanz">{bilanz}</section> : null}
 
       <section className="lage-auftraege" data-anker="lage.auftraege" aria-label={tt("Deine Aufträge an Josan")}>
         <h3 className="lage-h">{tt("Deine Aufträge an Josan")}</h3>

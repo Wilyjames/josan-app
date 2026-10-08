@@ -6,7 +6,6 @@
 //  Statistiker lisent ce qui s'écrit ici.
 // ============================================================
 import { useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { euro, gleicherName } from "../../../lib/format.js";
 import { monthKey, heuteIso as heute } from "../../../lib/dates.js";
@@ -90,10 +89,10 @@ function UkFelder({ werte, setzen, baustellen, kmBerechnen, toast, id }) {
       <label>{tt("Name")}
         <input className="inp" value={werte.name} onChange={f("name")} /></label>
       <label>{tt("Typ")}
-        <JosanWahl className="inp" value={werte.typ} onChange={f("typ")}>
+        <select className="inp" value={werte.typ} onChange={f("typ")}>
           <option value="">{tt("—")}</option>
           {UNTERKUNFT_TYPEN.map((t) => <option key={t} value={t}>{tt(t)}</option>)}
-        </JosanWahl></label>
+        </select></label>
       <label className="f2">{tt("Adresse")}
         <input className="inp" value={werte.adresse} onChange={f("adresse")} /></label>
       <label>{tt("Baustelle")}
@@ -616,7 +615,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                     DIT ce qu'il regle : le seul champ de cette rangee
                     n'avait qu'un `title`, invisible au doigt (loi 5). */}
                 <label className="lbl">{tt("Status")}
-                <JosanWahl className="inp sm" data-anker="unterkunft.haeuser.karte.status"
+                <select className="inp sm" data-anker="unterkunft.haeuser.karte.status"
                   value={u.status || "Aktiv"}
                   title={tt("Status setzen — Voll wird auch automatisch erkannt")}
                   onChange={async (e) => {
@@ -625,7 +624,7 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                     catch (err) { toast && toast(err.message, "err"); }
                   }}>
                   {UNTERKUNFT_STATUS.map((s) => <option key={s} value={s}>{tt(s)}</option>)}
-                </JosanWahl></label>
+                </select></label>
                 <button className="btn-ghost sm" data-anker="unterkunft.haeuser.karte.loeschen"
                   onClick={async () => {
                   // n°124 : on NOMME la maison, on dit ce qu'elle emporte, et
@@ -693,11 +692,11 @@ export default function UnterkunftHaeuser({ unterkuenfte = [], zuordnungen = [],
                       rien (règle 15) — la porte AVERTIT, le Verlauf le garde
                       et la cloche part au profil Unterkunft. */}
                   <label>{tt("Bett (optional)")}
-                    <JosanWahl className="inp" data-testid={"uk-bett-" + u.id} value={beleg.bett || ""}
+                    <select className="inp" data-testid={"uk-bett-" + u.id} value={beleg.bett || ""}
                       onChange={(e) => setBeleg({ ...beleg, bett: e.target.value })}>
                       <option value="">{tt("— kein bestimmtes Bett —")}</option>
                       {bettenListe(u).map((b) => <option key={b} value={b}>🛏 {b}</option>)}
-                    </JosanWahl></label>
+                    </select></label>
                   <div className="fakt">
                     <button className="btn-ghost sm" onClick={() => setBeleg(null)}>{tt("Abbrechen")}</button>
                     <button className="btn-prim fp-einst-btn" data-anker="unterkunft.haeuser.belegen.speichern"

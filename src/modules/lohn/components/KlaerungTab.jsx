@@ -5,7 +5,6 @@
 //  Les candidats (Ausfall offen, nicht bestätigt) remontent d'eux-mêmes.
 // ============================================================
 import { useMemo, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { monthKey, monthLabel, berlinZeit, berlinDatum } from "../../../lib/dates.js";
@@ -176,9 +175,9 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
               ============================================================ */}
           <div className="hint no-print">{tt("Der Fall trägt sein Gespräch: Frage an die Einsatzleitung, Antwort, Entscheidung — dann für den Lohn freigeben.")}</div>
           <div className="kf-lt-akt klr-leiste no-print">
-            <JosanWahl className="inp" value={monat} onChange={(e) => setMonat(e.target.value)}>
+            <select className="inp" value={monat} onChange={(e) => setMonat(e.target.value)}>
               {monate.map((m) => <option key={m} value={m}>{monthLabel(m)}</option>)}
-            </JosanWahl>
+            </select>
             {zaehler.map(({ s, n }) => n > 0 &&
               <span key={s} className={"wchip " + (STATUS_FARBE[s] || "")}>{tt(s)} · {n}</span>)}
             <span className="grow" />
@@ -221,10 +220,10 @@ export default function KlaerungTab({ einsaetze, sd, toast, suche, drole }) {
             <div className="uk-kopf"><b className="uk-name">⚖ {tt("Fall anlegen")}</b></div>
             <div className="fgrid klr-neu-g">
               <label>{tt("Mitarbeiter")}
-                <JosanWahl className="inp" value={fName} onChange={(e) => setFName(e.target.value)}>
+                <select className="inp" value={fName} onChange={(e) => setFName(e.target.value)}>
                   <option value="">{tt("— Mitarbeiter wählen —")}</option>
                   {(sd.mitarbeiter || []).map((m) => <option key={m.id} value={m.name}>{m.name}</option>)}
-                </JosanWahl></label>
+                </select></label>
               <label>{tt("Schicht/Baustelle (optional)")}
                 <input className="inp" value={fSchicht} onChange={(e) => setFSchicht(e.target.value)} /></label>
               {/* S12, bord 4 : l'échéance de la RÉPONSE. Elle se VOIT (le cas

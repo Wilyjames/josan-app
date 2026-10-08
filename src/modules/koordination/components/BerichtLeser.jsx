@@ -52,7 +52,6 @@
 //  le registre des pages (F7) puisse les citer sans deviner une position.
 // ============================================================
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { clean, euro } from "../../../lib/format.js";
 import { DROLE_LABEL } from "../../../lib/roles.js";
@@ -482,7 +481,7 @@ export default function BerichtLeser({
             onClick={aufgabeNeu}>{tt("Als Aufgabe übernehmen")}</button>
           <label className="lbl blr-aufg-wahl">
             {tt("An bestehende Aufgabe hängen")}
-            <JosanWahl className="inp" data-anker="bericht-leser-aufgabe-wahl"
+            <select className="inp" data-anker="bericht-leser-aufgabe-wahl"
               value={zielAufgabe} disabled={!onAufgabeVerweis || !anhaengbar.length}
               title={!onAufgabeVerweis ? tt("Keine Berechtigung")
                 : (!anhaengbar.length ? tt("Keine Aufgabe, an die dieser Bericht gehängt werden könnte.") : "")}
@@ -491,7 +490,7 @@ export default function BerichtLeser({
               {anhaengbar.map((t) => (
                 <option key={t.id} value={t.id}>{clean(t.titel) || t.id}</option>
               ))}
-            </JosanWahl>
+            </select>
           </label>
           <button type="button" className="btn-ghost sm"
             data-anker="bericht-leser-aufgabe-verweis"

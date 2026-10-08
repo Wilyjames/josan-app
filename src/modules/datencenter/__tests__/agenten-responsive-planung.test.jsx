@@ -110,10 +110,7 @@ describe("ronde responsive · PLANUNG — les six écrans tiennent dans 390 px",
     for (const [nom, n] of attendus) {
       const f = ALLE.find((x) => x.nom === nom);
       expect(f, `${nom} introuvable`).toBeTruthy();
-      // 08.10.2026 (Wortlaut 455, lot D) : la clause 442 a ajouté au journal du
-      // Material sa classe de borne (`mv-journal-wrap`) ; la forme carte reste,
-      // une classe EN PLUS ne la retire pas. Le compte lit donc le préfixe.
-      expect((f.src.match(/className="table-scroll tbl-karten[" ]/g) || []).length, nom).toBe(n);
+      expect((f.src.match(/className="table-scroll tbl-karten"/g) || []).length, nom).toBe(n);
     }
   });
 

@@ -28,7 +28,6 @@
 //  Diagnose, et il appartient au master (DiagnoseView).
 // ============================================================
 import { useMemo, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { tsLabel } from "../../../lib/format.js";
 import GATE from "../../../diagnose/gate-sweep.json";
@@ -89,14 +88,14 @@ export function GateSweep() {
       </div>
 
       <div className="kf-lt-akt dg-tools">
-        <JosanWahl className="inp sm" value={modul} onChange={(e) => { setModul(e.target.value); setDetail(null); }}>
+        <select className="inp sm" value={modul} onChange={(e) => { setModul(e.target.value); setDetail(null); }}>
           <option value="">{tt("Alle Module")}</option>
           {module.map((m) => <option key={m} value={m}>{m}</option>)}
-        </JosanWahl>
-        <JosanWahl className="inp sm" value={kontrolle} onChange={(e) => { setKontrolle(e.target.value); setDetail(null); }}>
+        </select>
+        <select className="inp sm" value={kontrolle} onChange={(e) => { setKontrolle(e.target.value); setDetail(null); }}>
           <option value="">{tt("Alle Kontrollen")}</option>
           {GATE.kontrollen.map((k) => <option key={k} value={k}>{k}</option>)}
-        </JosanWahl>
+        </select>
         <span className="fns">{tt("Der Kontroll-Filter zeigt nur die Tore, die bei dieser Kontrolle rot sind.")}</span>
       </div>
 
@@ -202,14 +201,14 @@ export function SeitenAbdeckung() {
       </div>
 
       <div className="kf-lt-akt dg-tools">
-        <JosanWahl className="inp sm" value={profil} onChange={(e) => { setProfil(e.target.value); setDetail(null); }}>
+        <select className="inp sm" value={profil} onChange={(e) => { setProfil(e.target.value); setDetail(null); }}>
           <option value="">{tt("Alle Profile")}</option>
           {profile.map((p) => <option key={p} value={p}>{p}</option>)}
-        </JosanWahl>
-        <JosanWahl className="inp sm" value={ergebnis} onChange={(e) => { setErgebnis(e.target.value); setDetail(null); }}>
+        </select>
+        <select className="inp sm" value={ergebnis} onChange={(e) => { setErgebnis(e.target.value); setDetail(null); }}>
           <option value="">{tt("Alle Ergebnisse")}</option>
           {ergebnisse.map((r) => <option key={r} value={r}>{tt(r)}</option>)}
-        </JosanWahl>
+        </select>
         <span className="fns">{ABDECKUNG.regel}</span>
       </div>
 

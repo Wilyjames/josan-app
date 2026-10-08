@@ -213,18 +213,7 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
    z-index:20) et rejoint la meme famille que la barre Mitarbeiter (.tabbar,
    z-index:30 -- "toujours visible"), tout en restant sous les tiroirs,
    voiles et modales (side-ov, side-schleier, k2-modal : 1000 et plus). */
-/* 08.10.2026 · CHARTE DU MENU, regle 2.1 : UNE SEULE COUCHE PAR SELECTEUR.
-   « .side » etait ecrit TROIS fois, a 216, 1159 et 3140, et deux de ces
-   ecritures etaient MORTES : le degrade a 180 degres de la premiere et les
-   deux premieres ombres n atteignaient jamais l ecran, la derniere ecriture
-   gagnant a chaque fois. Mesure avant ce rangement, prise au navigateur :
-   fond : le degrade a 135 degres des trois bleus nuit 16/23/34, 27/39/64
-   et 35/51/80, c est-a-dire le jeton --navy, et ombre : le filet or 194/154/75
-   a .16 en dedans, puis le noir a .7 en 6px 0 34px -20px (les valeurs sont
-   ecrites sans leur fonction pour que la digue ne compte que le code).
-   Les trois sont fondues ici, aux valeurs RENDUES : rien ne bouge a l ecran,
-   et trois couleurs en dur disparaissent avec le code mort. */
-.side{background:var(--navy);box-shadow:inset -1px 0 0 rgba(194,154,75,.16),6px 0 34px -20px rgba(0,0,0,.7);display:flex;flex-direction:column;padding:16px 12px;position:sticky;top:0;height:100vh;z-index:30}
+.side{background:linear-gradient(180deg,#1A2740 0%,#152136 55%,#111B2E 100%);box-shadow:inset -1px 0 0 rgba(194,154,75,.13);display:flex;flex-direction:column;padding:16px 12px;position:sticky;top:0;height:100vh;z-index:30}
 .side-brand{display:flex;gap:11px;align-items:center;padding:6px 10px 16px;margin-bottom:6px;border-bottom:1px solid rgba(194,154,75,.12)}
 .side-brand b{color:#fff;font-size:var(--fs-xl);font-weight:900;letter-spacing:1.5px;display:block}
 .side-brand span{color:${C.primSoft};font-size:var(--fs-xxs);font-weight:700;display:block;margin-top:1px}
@@ -1158,6 +1147,8 @@ html{scroll-behavior:smooth}
 .tbl td{padding:9px 10px}
 .tbl tbody tr{transition:background .12s}
 .tbl tbody tr:hover td{background:rgba(194,154,75,.05)}
+/* — Sidebar — */
+.side{background:var(--navy);box-shadow:inset -1px 0 0 rgba(255,255,255,.05)}
 /* Test final 10.08 · S-146 — LES TITRES DE SECTION ÉTAIENT SOUS LE SEUIL.
    Mesuré en thème sombre : rgb(104,120,140) sur rgb(20,25,34) = 3,9:1, pour un
    texte de 11,5 px — le seuil WCAG applicable est 4,5:1 (le seuil allégé de
@@ -3134,6 +3125,8 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .burger,.mbt,.mbt-lang{border:1px solid rgba(19,26,38,.10)!important;background:linear-gradient(180deg,#ffffff,#eef1f5)!important;box-shadow:0 2px 6px -3px rgba(16,26,44,.4),0 1px 0 rgba(255,255,255,.85) inset!important;transition:transform .13s,box-shadow .13s,border-color .13s,background .13s!important}
 .burger:hover,.mbt:hover,.mbt-lang:hover{transform:translateY(-1px);border-color:rgba(194,154,75,.55)!important;box-shadow:0 7px 16px -7px rgba(16,26,44,.55)!important}
 .burger:active,.mbt:active{transform:translateY(0) scale(.95)!important}
+/* --- Tiroir de navigation (drawer / sidebar) --- */
+.side{box-shadow:inset -1px 0 0 rgba(194,154,75,.16),6px 0 34px -20px rgba(0,0,0,.7)}
 /* Marque JOSAN Cockpit (Wortlaut 18.07 : « redesign josan cockpit dans l'app,
    plus beau, desktop » + logo rempli de couleur & lignes d'or retracées). */
 .side-brand{gap:13px;padding:16px 14px 16px;border-bottom:1px solid transparent;position:relative;align-items:center}
@@ -17427,6 +17420,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
  margin:0 calc(-1 * var(--sp-4));padding:var(--sp-3) var(--sp-4);
  background:var(--grund);border-bottom:1px solid var(--linie-weich);
  font-size:var(--t-text);font-weight:var(--fw-stark)}
+.jd-tiroir-gesten{display:inline-flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;justify-content:flex-end}
 .jd-tiroir-titel{display:inline-flex;align-items:center;gap:var(--sp-2);color:var(--akzent-tx);
  font-size:var(--t-mikro);letter-spacing:.14em;text-transform:uppercase}
 .jd-tiroir-titel .jd-marke{color:var(--akzent)}
@@ -18667,73 +18661,8 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    pouce sur chaque ligne, et la feuille DEFILE au lieu de grandir sans fin
    (clauses 442 et 462).
    ============================================================ */
-/* 08.10.2026 — LA LARGEUR, CORRIGEE A LA CAUSE ET NON CAS PAR CAS.
-   Premiere version : width:100% pour tout le monde. Mesure a l ecran : dans
-   la fente etroite de la barre du haut, « Deutsch » devenait « Deut… ». Un
-   <select> natif ne fait pas cela ; sa largeur par defaut est AUTO, il se
-   dimensionne sur son contenu, et c est le champ qui l etire quand il doit
-   l etre. Un remplacant fidele part donc du meme defaut, et les classes de
-   champ (.inp et ses variantes) l etirent comme elles etiraient le natif.
-   Corriger ici ferme la famille entiere ; la corriger ecran par ecran
-   n aurait ferme que ceux qu on aurait pense a regarder. */
-/* Deuxieme mesure, et elle corrige la premiere. Largeur auto ne suffisait
-   pas : dans une BARRE, le parent flex ecrase l enfant sous son contenu, et
-   « KW 41 · 05.10-11.10.26 » perdait 201 px, « Deutsch » huit. Une liste de
-   barre ne se laisse donc plus comprimer (flex:0 0 auto), bornee par la
-   largeur de l ecran ; une liste de CHAMP, elle, s etire comme le champ
-   qu elle remplace et s ellipse si la colonne est etroite, ce que la regle
-   du 18.07 permet pour une valeur. */
-.jw{position:relative;display:inline-flex;width:max-content;max-width:100%;flex:1 1 auto}
-/* « width:auto » ne suffisait toujours pas : le bouton interieur porte
-   min-width:0 pour pouvoir s ellipser, donc sa largeur MINIMALE vaut zero,
-   donc l enveloppe en largeur automatique se calculait a zero, et le parent
-   qui se dimensionne sur son contenu s effondrait avec elle. On demande
-   donc explicitement la largeur du CONTENU, bornee par celle du parent :
-   c est exactement ce que faisait le <select> natif. */
-/* Quatrieme mesure, la bonne, et elle explique les trois precedentes.
-   « min-width:0 » sur l enveloppe la laissait se reduire sous son contenu,
-   et surtout l empechait de CONTRIBUER a la largeur de son parent. A 1280
-   px, la barre .wp du Wochenplan s effondrait donc a 114 px pour un libelle
-   qui en demande 180 : plus d espace a l ecran, et pourtant moins de place,
-   ce qui est la signature de ce defaut. L enveloppe garde desormais
-   min-width:auto, bornee par max-width:100%. Seules les listes de CHAMP,
-   qui vivent dans une colonne etroite et doivent pouvoir s ellipser,
-   gardent le droit de descendre sous leur contenu. */
-.jw.inp,.jw.lnp-in,.jw.k2-in,.jw.cell,.jw.ja-inp{min-width:0}
-/* Troisieme mesure, qui corrige la deuxieme : « flex:0 0 auto » etait le
-   mauvais sens. L enveloppe ne grandissait plus, et sa largeur au contenu
-   s effondrait a 44 px parce que le libelle interieur porte min-width:0 et
-   ne contribue donc pas a la largeur intrinseque. Dans une barre, une
-   liste prend la place LIBRE, comme le select natif le faisait. */
-.jw.inp,.jw.lnp-in,.jw.k2-in,.jw.cell,.jw.ja-inp{width:100%;flex:1 1 auto}
-/* La liste de la langue, dans la barre du haut : son plafond de largeur
-   (calc(6.5em + 24px)) a ete taille pour un <select> natif, dont la fleche
-   est dessinee par le systeme a l interieur du cadre. La notre est un
-   caractere avec son ecart, qui coute seize pixels de plus. Mesure : il
-   manquait exactement 8 px a « Deutsch ». Le plafond suit le chevron. */
-.jw.mbt-lang{max-width:calc(6.5em + 40px)}
-/* LA BARRE DES SEMAINES. Sa regle .wp select (l. 296) habillait et
-   dimensionnait la liste NATIVE ; elle ne s applique plus a un div, et la
-   barre, qui se dimensionne sur son contenu, tombait a 114 px pour un
-   libelle qui en demande 180, alors que la rangee qui la contient offre
-   990 px. Quatre essais de largeur intrinseque n y ont rien fait : la
-   chaine flex interieure, qui doit pouvoir s ellipser, rend une largeur
-   minimale nulle. On pose donc un PLANCHER mesure, et on l ecrit comme
-   tel. Premier plancher a 200 px : il restait 113 px de manque, donc le
-   besoin reel est de 313 px et non 180, le premier chiffre ayant ete pris
-   quand la boite etait deja ecrasee a 34 px. Plancher a 320 px, borne par
-   la largeur du parent pour le telephone. */
-.wp .jw{flex:1 1 auto;min-width:320px}
-.wp .jw .jw-knopf{border:1.5px solid var(--bd-soft);border-radius:10px;padding:0 11px;font-weight:800}
-/* W459 : l appel converti garde sa classe « inp » sur l enveloppe (largeur, w-kurz...) ; le CADRE est celui du bouton, pas deux fois. */
-.jw.inp,.jw.inp.cell,.jw.inp.sm{border:0;padding:0;background:transparent;box-shadow:none;border-radius:0}
-/* Le bouton ne demande plus 100 % de son enveloppe : quand l enveloppe se
-   dimensionne sur son contenu (width:auto), une largeur en pourcentage du
-   PARENT rend le calcul circulaire, et le navigateur retombe sur une
-   largeur minuscule. Mesure : le choix de semaine du Wochenplan tombait a
-   44 px pour un libelle qui en demande 245. Il s etire par le flux, pas
-   par un pourcentage. */
-.jw-knopf{display:flex;align-items:center;gap:var(--sp-2);flex:1 1 auto;min-width:0;min-height:44px;
+.jw{position:relative;display:inline-flex;min-width:0;width:100%}
+.jw-knopf{display:flex;align-items:center;gap:var(--sp-2);width:100%;min-height:44px;
  padding:0 var(--sp-3);border:var(--bd-soft);border-radius:var(--r-s);
  background:var(--flaeche);color:var(--tx-body);font-family:inherit;font-size:var(--fs-md);
  font-weight:600;text-align:left;cursor:pointer;
@@ -18853,15 +18782,6 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
 /* ---- WORTLAUT 435 bis : le geste « Zeile löschen » de la ligne de personne ---- */
 .k2-zeile-weg{margin-left:var(--sp-1,4px);padding:var(--sp-1,4px) var(--sp-2,8px);flex:none}
 /* ---- fin WORTLAUT 435 bis ---- */
-/* ============================================================
-   WORTLAUT 448 . 08.10.2026 - LE POSTFACH DIT QUI A SIGNE QUELLE ZONE.
-   Une ligne par signature : la pastille, la zone du modele, le nom, l heure
-   et la version. Jetons seulement.
-   ============================================================ */
-.lnsig{list-style:none;margin:var(--sp-1) 0 0;padding:0;display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
-.lnsig-z{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1);min-width:0}
-.lnsig-l{font-weight:var(--fw-text);overflow-wrap:break-word;min-width:0}
-/* ---- fin WORTLAUT 448 ---- */
 
 /* ============================================================
    WORTLAUT 444 · LE COMPTE MITARBEITER, 08.10.2026 (et 447).
@@ -19632,312 +19552,5 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 .dka-zahl,.ze-zahl{font-weight:var(--fw-text);color:var(--tx-muted);font-variant-numeric:tabular-nums}
 .dg-err-zahl{margin:0 0 var(--sp-2);color:var(--tx-muted)}
 /* ---- fin WORTLAUT 442 et 443 ---- */
-
-/* ============================================================
-   WORTLAUT 455 LOT C . 08.10.2026 - LES ECRANS SMART QUI N AVAIENT PAS
-   D HOTE : le bilan « Was hat Josan verhindert ? » dans la Lage, le tiroir
-   de Josan, l onglet Heute de l assistant et la carte d un ordre.
-   Cadre 442 et 457 : chaque liste bornee en hauteur d ecran, plafonnee en
-   px, defilement interieur, en-tete hors du corps ; la rangee des semaines
-   defile en largeur. Cadre 453 : jetons seulement, 44 px au telephone.
-   ============================================================ */
-.lage-bilanz{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
-.bzw{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
-.bzw-wochen{display:flex;gap:var(--sp-2);overflow-x:auto;overscroll-behavior:contain;
- scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent;padding-bottom:var(--sp-1)}
-.bzw-woche{flex:0 0 auto;min-height:var(--tap);padding:0 var(--sp-3);border:var(--bd);border-radius:var(--r-s);
- background:var(--flaeche);color:var(--tx-body);font:inherit;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;cursor:pointer}
-.bzw-woche-an{border-color:var(--akzent);color:var(--akzent-tx);font-weight:var(--fw-stark)}
-.bz-liste,.jah-liste,.jab-bericht,.jt-liste{overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;
- scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent;padding-bottom:var(--sp-5);
- -webkit-mask-image:var(--voile-fin);mask-image:var(--voile-fin)}
-.bz-liste{max-height:min(36vh,320px)}
-.jah-liste{max-height:min(40vh,380px)}
-.jab-bericht{max-height:min(36vh,320px)}
-.jt-liste{max-height:min(40vh,360px)}
-.jt-tor{display:contents}
-.jt{display:flex;flex-direction:column;gap:var(--sp-3)}
-.jt-kontext,.jt-saetze{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
-.jt-h,.jah-h{margin:0;font-size:var(--fs-sm);font-weight:var(--fw-stark);color:var(--tinte);letter-spacing:.02em}
-.jt-kv{margin:0;display:flex;flex-direction:column;gap:var(--sp-1)}
-.jt-kv-z{display:flex;gap:var(--sp-2);align-items:baseline;min-width:0}
-.jt-kv-z dt{flex:0 0 auto;font-size:var(--fs-sm);color:var(--tx-muted)}
-.jt-kv-z dd{margin:0;min-width:0;overflow-wrap:break-word;color:var(--tx-body)}
-.jt-mehr{margin:0;font-size:var(--fs-sm);color:var(--tx-muted)}
-.jt-anderswo,.jt-ganz,.kat-oeffnen{min-height:var(--tap)}
-.jt-frage{min-width:0}
-.jah{display:flex;flex-direction:column;gap:var(--sp-4);min-width:0}
-.jah-teil{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
-.jah-sub,.jab-sub{margin:0;font-size:var(--fs-sm);color:var(--tx-muted)}
-.jah-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-1)}
-.jah-zeile{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-1) var(--sp-2);min-height:var(--tap);
- padding:var(--sp-1) 0;border-bottom:1px solid var(--linie-weich)}
-.jah-zeile>span:first-child,.jah-satz{flex:1 1 12em;min-width:0;overflow-wrap:break-word;color:var(--tx-body)}
-.jah-grenze>span:first-child{color:var(--tx-muted)}
-.jah-nicht,.jah-rh{font-size:var(--fs-sm);color:var(--tx-muted)}
-.jah-faellig .jah-satz{font-weight:var(--fw-stark);color:var(--tinte)}
-.jah-pausiert .jah-satz,.jah-beendet .jah-satz{color:var(--tx-muted)}
-.jah-gesten{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
-.jah-neu{display:flex;flex-wrap:wrap;gap:var(--sp-2);align-items:center}
-.jah-neu .inp{min-height:var(--tap)}
-.jah-neu .inp:first-child{flex:1 1 16em;min-width:0}
-.jah-neu .jw.jah-tag{width:auto;flex:0 0 auto;min-width:10em}
-.jab{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
-.jab-t{margin:0;font-size:var(--fs-sm);font-weight:var(--fw-stark);color:var(--tinte)}
-.jab-vorschau,.jab-fehlt{margin:0;padding-left:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-1);color:var(--tx-body)}
-.jab-bericht{margin:0;padding-left:var(--sp-4);display:flex;flex-direction:column;gap:var(--sp-1)}
-.jab-schritt{display:flex;flex-wrap:wrap;gap:2px var(--sp-2);color:var(--tx-body)}
-.jab-stand{font-size:var(--fs-sm);font-weight:var(--fw-stark)}
-.jab-durch .jab-stand{color:var(--st-ok)}
-.jab-gescheitert .jab-stand{color:var(--st-gefahr)}
-.jab-nicht_versucht .jab-stand,.jab-grund{color:var(--tx-muted);font-size:var(--fs-sm)}
-.jab-zurueck{display:flex;flex-direction:column;gap:var(--sp-2);padding-top:var(--sp-2);border-top:1px solid var(--linie-weich)}
-@media (max-width:620px){
- .bz-liste{max-height:min(48vh,420px)}
- .jah-liste{max-height:min(56vh,480px)}
- .jab-bericht{max-height:min(48vh,420px)}
- .jt-liste{max-height:min(52vh,440px)}
- .jah-neu .inp,.jah-neu .ja-btn{flex:1 1 100%}
-}
-/* ---- fin WORTLAUT 455 LOT C ---- */
-   WORTLAUT 454 . 08.10.2026 - LE SYSTEME DES DOSSIERS.
-   « Le system des dossier doit etre programmer.. » : le dossier dure, il a
-   un etat, des decisions, des gestes avec leur oui, et une liste en trois
-   piles. Ce bloc COMPLETE le dessin de la clause 427, il ne le refait pas :
-   memes cartes, memes petites capitales d or, memes jetons de role, aucune
-   couleur en dur, les deux themes par les variables. Au telephone, les
-   gestes passent en pleine largeur avec des cibles de 44 px.
-   ============================================================ */
-.jd-tiroir-knoepfe{display:inline-flex;gap:var(--sp-2);align-items:center;flex-wrap:wrap;justify-content:flex-end}
-
-/* ---- l etat du dossier, en tete ---- */
-.ds-zustand{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-3);
- border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-1)}
-.ds-zustand-zeile{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
-.ds-stand-chip{font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.06em;text-transform:uppercase;
- padding:2px var(--sp-2);border-radius:var(--r-voll);border:1px solid var(--linie);color:var(--tx-muted)}
-.ds-stand-offen{color:var(--akzent-tx);border-color:var(--akzent);background:var(--akzent-weich)}
-.ds-stand-aufgeschoben{color:var(--st-warn);border-color:var(--st-warn);background:var(--st-warn-fl)}
-.ds-stand-erledigt{color:var(--st-ok);border-color:var(--st-ok);background:var(--st-ok-fl)}
-.ds-zustand-zeile .ds-zeit{margin-left:auto}
-.ds-zustand-satz{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-1) var(--sp-2);
- padding:var(--sp-2) var(--sp-3);border-left:3px solid var(--linie);border-radius:0 var(--r-s) var(--r-s) 0;
- background:var(--flaeche-tief);font-size:var(--t-klein)}
-.ds-zustand-satz b{font-size:var(--t-text);color:var(--tinte)}
-.ds-zustand-satz .ds-grund{flex-basis:100%}
-.ds-zustand-loesung{border-left-color:var(--akzent);background:var(--akzent-weich)}
-.ds-zustand-erledigt{border-left-color:var(--st-ok);background:var(--st-ok-fl)}
-.ds-zustand-hinweis{font-size:var(--t-klein);font-style:italic;color:var(--tx-muted)}
-.ds-wortlaut{flex-basis:100%;font-size:var(--t-text);color:var(--tinte);overflow-wrap:break-word;white-space:pre-wrap}
-
-/* ---- les gestes : un clic ouvre la question, seul « Ja » ecrit ---- */
-.ds-gesten{display:flex;flex-direction:column;gap:var(--sp-2)}
-.ds-gesten-reihe{display:flex;flex-wrap:wrap;gap:var(--sp-2)}
-.ds-geste{display:inline-flex;align-items:center;min-height:38px;padding:0 var(--sp-3);
- border:1px solid var(--linie);border-radius:var(--r-voll);background:var(--flaeche);color:var(--tinte);
- font:inherit;font-size:var(--t-klein);font-weight:var(--fw-stark);cursor:pointer;
- transition:background var(--tr),border-color var(--tr),transform var(--tr)}
-.ds-geste:hover{border-color:var(--akzent);background:var(--akzent-weich)}
-.ds-geste:active{transform:scale(.98)}
-.ds-geste:focus-visible{outline:2px solid var(--fokus);outline-offset:1px}
-.ds-geste-erst{border-color:var(--akzent);color:var(--akzent-tx);background:var(--akzent-weich)}
-.ds-geste-an{background:var(--akzent);border-color:var(--akzent);color:var(--akzent-tinte)}
-.ds-bestaetigung{display:flex;flex-direction:column;gap:var(--sp-2);padding:var(--sp-3);
- border:1px solid var(--akzent);border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-1)}
-.ds-frage{margin:0;font-size:var(--t-text);line-height:var(--lh-text);color:var(--tinte)}
-.ds-feld{display:flex;flex-direction:column;gap:4px;font-size:var(--t-klein);color:var(--tx-muted)}
-.ds-feld > span{font-size:var(--fs-xxs);font-weight:var(--fw-stark);letter-spacing:.06em;text-transform:uppercase}
-.ds-feld input,.ds-feld select,.ds-feld textarea{font:inherit;font-size:var(--t-text);color:var(--tinte);
- background:var(--grund);border:1px solid var(--linie);border-radius:var(--r-s);padding:var(--sp-2);min-height:var(--tap);
- width:100%;box-sizing:border-box}
-.ds-feld textarea{resize:vertical;min-height:72px}
-.ds-feld input:focus-visible,.ds-feld select:focus-visible,.ds-feld textarea:focus-visible{outline:2px solid var(--fokus);outline-offset:0}
-.ds-haken{display:flex;align-items:center;gap:var(--sp-2);font-size:var(--t-klein);color:var(--tinte);min-height:var(--tap)}
-.ds-bestaetigung-knoepfe{display:flex;gap:var(--sp-2);flex-wrap:wrap}
-.ds-ja,.ds-nein{min-height:var(--tap);padding:0 var(--sp-4);border-radius:var(--r-voll);font:inherit;
- font-size:var(--t-klein);font-weight:var(--fw-stark);cursor:pointer;transition:background var(--tr),opacity var(--tr)}
-.ds-ja{border:1px solid var(--akzent);background:var(--akzent);color:var(--akzent-tinte)}
-.ds-ja:disabled{opacity:.5;cursor:not-allowed}
-.ds-nein{border:1px solid var(--linie);background:var(--flaeche);color:var(--tinte)}
-.ds-ja:focus-visible,.ds-nein:focus-visible{outline:2px solid var(--fokus);outline-offset:1px}
-.ds-quittung{padding:var(--sp-2) var(--sp-3);border-radius:var(--r-s);font-size:var(--t-klein);
- animation:ds-quittung-ein .18s ease-out}
-.ds-quittung-ok{background:var(--st-ok-fl);color:var(--st-ok);border:1px solid var(--st-ok)}
-.ds-quittung-nein{background:var(--st-gefahr-fl);color:var(--st-gefahr);border:1px solid var(--st-gefahr)}
-@keyframes ds-quittung-ein{from{opacity:0;transform:translateY(-2px)}to{opacity:1;transform:none}}
-@media (prefers-reduced-motion:reduce){.ds-quittung{animation:none}.ds-geste:active{transform:none}}
-.ds-zur-liste{align-self:flex-start}
-
-/* ---- la liste des dossiers : trois piles ---- */
-.dl{display:flex;flex-direction:column;gap:var(--sp-3)}
-.dl-reiter{display:flex;gap:var(--sp-1);padding:4px;border:1px solid var(--linie);border-radius:var(--r-voll);background:var(--flaeche-tief)}
-.dl-reiter-knopf{flex:1 1 0;display:inline-flex;align-items:center;justify-content:center;gap:var(--sp-1);min-height:38px;
- padding:0 var(--sp-2);border:0;border-radius:var(--r-voll);background:none;color:var(--tx-muted);
- font:inherit;font-size:var(--t-klein);font-weight:var(--fw-stark);cursor:pointer;transition:background var(--tr),color var(--tr)}
-.dl-reiter-an{background:var(--flaeche);color:var(--akzent-tx);box-shadow:var(--sh-1)}
-.dl-reiter-knopf:focus-visible{outline:2px solid var(--fokus);outline-offset:1px}
-.dl-hinweis{margin:0;font-size:var(--t-klein);color:var(--tx-muted)}
-.dl-liste{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:var(--sp-2)}
-.dl-zeile{border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);box-shadow:var(--sh-1);
- overflow:hidden;position:relative}
-.dl-zeile::before{content:"";position:absolute;left:0;top:0;bottom:0;width:3px;background:var(--akzent)}
-.dl-rot::before{background:var(--st-gefahr)}
-.dl-orange::before{background:var(--st-warn)}
-.dl-knopf{display:flex;align-items:center;gap:var(--sp-3);width:100%;min-height:var(--tap);padding:var(--sp-3) var(--sp-3) var(--sp-3) var(--sp-4);
- border:0;background:none;color:var(--tinte);font:inherit;text-align:left;cursor:pointer;transition:background var(--tr)}
-.dl-knopf:hover{background:var(--flaeche-tief)}
-.dl-knopf:focus-visible{outline:2px solid var(--fokus);outline-offset:-2px}
-.dl-ic{flex:0 0 auto;font-size:var(--fs-lg);line-height:1}
-.dl-text{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:2px}
-.dl-satz{font-size:var(--t-text);font-weight:var(--fw-stark);overflow-wrap:break-word}
-.dl-namen{font-size:var(--t-klein);color:var(--tx-muted);overflow-wrap:break-word}
-.dl-meta{display:flex;flex-wrap:wrap;gap:var(--sp-1) var(--sp-2);align-items:center;margin-top:2px}
-.dl-marke{font-size:var(--t-mikro);font-weight:var(--fw-stark);padding:1px var(--sp-2);border-radius:var(--r-voll);
- border:1px solid var(--linie);color:var(--tx-muted)}
-.dl-marke-loesung{color:var(--akzent-tx);border-color:var(--akzent);background:var(--akzent-weich)}
-.dl-zeit{font-size:var(--t-mikro);color:var(--tx-muted);font-variant-numeric:tabular-nums}
-.dl-pfeil{flex:0 0 auto;font-size:var(--fs-lg);color:var(--tx-muted)}
-.dl-leer{display:flex;flex-direction:column;gap:var(--sp-2);align-items:flex-start;padding:var(--sp-4);
- border:1px dashed var(--linie);border-radius:var(--r-m);background:var(--flaeche-tief);font-size:var(--t-klein);color:var(--tx-muted)}
-.dl-leer p{margin:0}
-
-/* ---- la Lage : les trois piles en un coup d oeil ---- */
-.lage-dossiers-reihe{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--sp-2)}
-.lage-dossier-knopf{display:flex;flex-direction:column;align-items:flex-start;gap:2px;min-height:var(--tap);
- padding:var(--sp-3);border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);
- color:var(--tinte);font:inherit;cursor:pointer;box-shadow:var(--sh-1);transition:border-color var(--tr),background var(--tr)}
-.lage-dossier-knopf:hover{border-color:var(--akzent);background:var(--akzent-weich)}
-.lage-dossier-knopf:focus-visible{outline:2px solid var(--fokus);outline-offset:1px}
-.lage-dossier-zahl{font-size:var(--fs-xl);font-weight:var(--fw-stark);font-variant-numeric:tabular-nums;line-height:1}
-.lage-dossier-wort{font-size:var(--t-mikro);font-weight:var(--fw-stark);letter-spacing:.08em;text-transform:uppercase;color:var(--akzent-tx)}
-
-@media (max-width:480px){
- .ds-gesten-reihe{display:grid;grid-template-columns:1fr 1fr}
- .ds-geste{min-height:var(--tap);justify-content:center}
- .ds-bestaetigung-knoepfe{flex-direction:column}
- .ds-ja,.ds-nein{width:100%}
- .ds-zustand-zeile .ds-zeit{margin-left:0;flex-basis:100%}
- .jd-tiroir-knoepfe .jd-g{min-height:var(--tap)}
- .lage-dossiers-reihe{gap:var(--sp-1)}
- .lage-dossier-knopf{padding:var(--sp-2)}
- .dl-reiter-knopf{min-height:var(--tap)}
-}
-.lage-dossier-knopf{min-width:0}
-.lage-dossier-knopf .sm-chip{white-space:normal;max-width:100%;overflow-wrap:break-word;text-align:left}
-/* ---- fin WORTLAUT 454 ---- */
-/* ---- WORTLAUT 455, LOT E ET F (08.10.2026) ----
-   Le Wochenplan en lignes, les restes du concept : la Nacht qui passe minuit
-   dit " bis Di 06:00 " sous l heure (concept 3.4) ; la case choisie pour
-   Ctrl+D se voit d un lisere fin (concept 5.1). Le Planungsassistent : la
-   rangee des jours de " Tag vorschlagen ", les blocs de l onglet
-   Einstellungen. Jetons seulement, le dessin de LA FINITION reste. */
-.wm-linien .wm-bis{display:block;margin:0 var(--sp-2);font-size:var(--t-mikro);color:var(--tx-muted);
- font-variant-numeric:tabular-nums;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.wm-linien .wm-card.wm-gewaehlt{outline:1px solid var(--akzent);outline-offset:1px}
-.pa2-tage{display:flex;flex-wrap:wrap;gap:var(--sp-1);margin:var(--sp-1) 0}
-.pa2-frei{display:flex;flex-direction:column;gap:var(--sp-1);padding:var(--sp-2) 0;border-top:1px solid var(--linie-weich)}
-.pa2-zwilling{display:flex;flex-wrap:wrap;align-items:baseline;gap:var(--sp-2);padding:var(--sp-2) var(--sp-3);
- border:1px solid var(--linie);border-left:2px solid var(--akzent);border-radius:var(--r-m);background:var(--flaeche);color:var(--tinte)}
-.pa2-zwilling-verbote{flex-basis:100%;margin:0;font-size:var(--t-mikro);color:var(--tx-muted)}
-@media (max-width:620px){
- .pa2-tage .pa2-chip,.pa2-frei .pa2-chip{min-height:var(--tap)}
-}
-/* WORTLAUT 469 (08.10.2026, 2 h 24) : " chaque baustellnkasten (miniature)
-   doivent avoir la meme taille ", et " si il ya plus demitarbeitr il doit
-   avoir un systeme de scrolling dans la miniature ". La case d un jour a la
-   hauteur FIXE de sa densite, au bureau ET au telephone, carte vide comprise
-   (la ligne " + Baustelle " n est pas une miniature et garde la sienne).
-   L heure, le titre et le pied restent hors du defilement ; seule l equipe
-   defile, avec la recette de 442 et 443 : barre fine aux jetons, voile de
-   fin rattrape par un rembourrage egal, overscroll-behavior:contain. */
-.wm-linien .wm-linie:not(.wm-linie-neu) .wm-zelle{height:var(--wm-karte-h);min-height:var(--wm-karte-h);max-height:var(--wm-karte-h);overflow:hidden}
-.wm-linien .wm-linie:not(.wm-linie-neu) .wm-card{height:100%;min-height:0;max-height:100%}
-.wm-linien .wm-linie:not(.wm-linie-neu) .wm-card .wm-k1,.wm-linien .wm-linie:not(.wm-linie-neu) .wm-card .wm-foot,
-.wm-linien .wm-linie:not(.wm-linie-neu) .wm-card .wm-bis,.wm-linien .wm-linie:not(.wm-linie-neu) .wm-card .wm-kopie{flex:0 0 auto}
-.wm-linien .wm-linie:not(.wm-linie-neu) .wm-crew{flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden;
- overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent;
- padding-bottom:var(--sp-3);--wm-crew-voile:linear-gradient(to bottom,var(--flaeche) calc(100% - var(--sp-3)),transparent);
- -webkit-mask-image:var(--wm-crew-voile);mask-image:var(--wm-crew-voile)}
-.wm-linien .wm-linie:not(.wm-linie-neu) .wm-mat{flex:0 1 auto;min-height:0;overflow:hidden}
-@media (max-width:620px){
- .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:176px}
- .wm-dichte-normal .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:148px}
- .wm-dichte-uebersicht .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:88px}
-}
-/* Le bandeau des dossiers de la Lage (454) portait une classe sans regle
-   (design.klassen-existieren rouge) : un flux en colonne aux jetons. */
-.lage-dossiers{display:flex;flex-direction:column;gap:var(--sp-2)}
-/* ---- fin WORTLAUT 455, LOT E ET F ---- */
-
-/* ============================================================
-   WORTLAUT 455, LOT D . 08.10.2026 - LES TROIS REGARDS DU DATENCENTER,
-   LA FILE DES ZEIGER A CONFIRMER, LA RECHERCHE DANS LE TEXTE, LA FICHE.
-   Concept Datencenter 2026-09-30, paragraphes 7, 8, 10 et 11. Onglets
-   sobres (un filet sous le regard ouvert, aucun aplat), files bornees en
-   hauteur d ecran et defilant a l interieur (clauses 442 et 457, meme
-   recette que le bloc WORTLAUT 442), 44 px au doigt sur telephone.
-   Jetons seulement, aucune couleur en dur, aucun !important.
-   ============================================================ */
-/* La barre des regards reste une ligne, qui defile si elle deborde. */
-.dc-blicke{display:flex;flex-wrap:nowrap;gap:var(--sp-1);margin:var(--sp-2) 0 var(--sp-3);border-bottom:1px solid var(--linie);
- overflow-x:auto;scrollbar-width:none}
-.dc-blick-tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:var(--sp-1);padding:var(--sp-2) var(--sp-3);
- background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--tx-muted);
- font:inherit;font-weight:var(--fw-text);cursor:pointer;transition:color var(--tr),border-color var(--tr)}
-.dc-blick-tab:hover{color:var(--tinte)}
-.dc-blick-tab.an{color:var(--tinte);border-bottom-color:var(--akzent);font-weight:var(--fw-stark)}
-.dc-blick-tab:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
-.dc-zahl{display:inline-block;min-width:1.6em;padding:0 var(--sp-1);border:1px solid var(--linie);border-radius:var(--r-voll);
- color:var(--tx-muted);font-size:var(--t-mikro);font-variant-numeric:tabular-nums;text-align:center}
-.dc-blick{display:flex;flex-direction:column;gap:var(--sp-3)}
-.dc-teil{border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);padding:var(--sp-2) var(--sp-3)}
-.dc-teil-h{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;padding:var(--sp-1) 0 var(--sp-2)}
-.dc-teil-h b{color:var(--tinte);font-weight:var(--fw-stark)}
-.dc-quellen{border-left:2px solid var(--st-warn);padding-left:var(--sp-2)}
-.dc-liste,.dc-unterliste{list-style:none;margin:0;padding:0}
-.dc-zeile{padding:var(--sp-2) 0;border-top:1px solid var(--linie-weich)}
-.dc-zeile:first-child{border-top:0}
-.dc-zeile-eng{padding:var(--sp-1) 0}
-.dc-zeile-kopf{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
-.dc-name{flex:1 1 12em;min-width:0;color:var(--tinte);overflow-wrap:break-word}
-.dc-indizien{list-style:none;margin:var(--sp-1) 0 0;padding:0 0 0 var(--sp-2);border-left:1px solid var(--linie)}
-.dc-akt{display:flex;gap:var(--sp-2);flex-wrap:wrap;margin-top:var(--sp-2)}
-.dc-dossier{border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);margin-bottom:var(--sp-2)}
-.dc-dossier-kopf{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;padding:var(--sp-2) var(--sp-3);
- cursor:pointer;list-style:none}
-.dc-dossier-kopf::-webkit-details-marker{display:none}
-.dc-dossier[open]>.dc-dossier-kopf{border-bottom:1px solid var(--linie-weich)}
-.dc-art{color:var(--tx-muted);font-size:var(--t-mikro);letter-spacing:.08em;text-transform:uppercase;min-width:5.5em}
-.dc-dossier>.dc-unterliste,.dc-dossier>.dc-luecken,.dc-dossier>.dc-leer-zeile{padding:var(--sp-1) var(--sp-3)}
-.dc-luecken{list-style:none;margin:0;border-left:2px solid var(--st-gefahr)}
-.dc-leer-zeile{color:var(--tx-muted)}
-.dc-fiche{display:flex;flex-direction:column;gap:var(--sp-2);margin-top:var(--sp-3)}
-.dc-fiche-teil{border-top:1px solid var(--linie-weich);padding-top:var(--sp-2)}
-.dc-fiche-h{display:flex;align-items:center;gap:var(--sp-2);color:var(--tinte);font-weight:var(--fw-stark);margin-bottom:var(--sp-1)}
-.dc-umfang{color:var(--tx-muted)}
-.dc-suchstand{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;margin:0 0 var(--sp-2);color:var(--tx-muted)}
-.dc-gruende,.dc-textstand{color:var(--tx-muted)}
-/* Les files bornees : en-tete hors du defilement, voile de fin de liste. */
-.dc-liste,.dc-dossiers,.dc-unterliste{overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;
- scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent;padding-bottom:var(--sp-5);
- -webkit-mask-image:var(--voile-fin);mask-image:var(--voile-fin)}
-@media (min-width:621px){
- .dc-liste{max-height:min(52vh,520px)}
- .dc-dossiers{max-height:min(64vh,640px)}
- .dc-unterliste{max-height:min(40vh,400px)}
-}
-@media (max-width:620px){
- .dc-liste{max-height:min(64vh,560px)}
- .dc-dossiers{max-height:min(70vh,620px)}
- .dc-unterliste{max-height:min(56vh,480px)}
- .dc-tap{min-height:var(--tap);min-width:var(--tap)}
- .dc-blicke{gap:0}
- .dc-blick-tab{min-height:var(--tap);padding:var(--sp-2)}
- .dc-akt>button{flex:1 1 auto}
-}
-@media print{
- .dc-liste,.dc-dossiers,.dc-unterliste{max-height:none;overflow:visible;padding-bottom:0;-webkit-mask-image:none;mask-image:none}
-}
-/* ---- fin WORTLAUT 455 LOT D ---- */
 
 `;

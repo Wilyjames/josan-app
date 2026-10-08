@@ -20,8 +20,7 @@
 //  les invente pas : `km` et `naechte` valent `null`, « nicht berechnet ». Un
 //  zéro se lirait comme « aucun kilomètre », ce qui serait faux.
 // ============================================================
-import { wochenVorschlag, offenePosten } from "./wochenVorschlag.js";
-import { kandidatenBefund } from "../planungsAssistent.js";
+import { wochenVorschlag } from "./wochenVorschlag.js";
 import { gewichteFuer, STRATEGIE } from "../../modules/einsatzsteuerung/logic.js";
 import { netMinutes } from "../lohn.js";
 import { clean, splitUhrzeit } from "../format.js";
@@ -274,66 +273,4 @@ export function fehlendeAdressen({ week = null, stammdaten = null } = {}) {
   return { gemessen: true, baustellen, personen, personenGelesen: !!liste,
     zahl: { baustellen: baustellen.length, personen: personen ? personen.length : null,
       personenGesamt: liste ? liste.filter((m) => m && clean(m.name)).length : null } };
-}
-
-// ============================================================
-//  08.10.2026 · Wortlaut 455, lot F — §6.2 du concept : « Une Schicht annulée
-//  libère ses hommes : l'assistant propose où ils manquent. »
-//
-//  Une Schicht est annulée quand son jour porte « Storniert ». Les personnes
-//  qui y figuraient (la personne effective : « abgerechnet als », sinon
-//  « gemeldet als », clause 436) et qui ne sont planifiées nulle part
-//  ailleurs ce jour-là sont LIBRES. Pour chacune, les postes ouverts du MÊME
-//  jour où la porte la laisse passer (`kandidatenBefund`, la même liste et
-//  les mêmes refus que l'écran), dans l'ordre du classement. Rien n'est
-//  écrit : l'écran pose par sa porte, après le oui.
-// ============================================================
-const STORNO = "Storniert";
-const effektiv = (z) => clean(z && z.abgerechnet) || clean(z && z.gemeldet);
-
-/**
- *  @returns `{ gemessen, personen:[{ name, von:{bi,d,baustelle}, vorschlaege:[posten…] }] }`
- *           ou `{ gemessen:false, grund }`.
- */
-export function freiGeworden({ week = null, ctxFuer = null, gewichte = null, max = 3 } = {}) {
-  if (!week || !Array.isArray(week.blocks)) return { gemessen: false, grund: "plan_ungelesen" };
-  if (typeof ctxFuer !== "function") return { gemessen: false, grund: "kontext_ungelesen" };
-  const personen = [];
-  for (let d = 0; d < 7; d++) {
-    const storniert = [];
-    const eingeplant = new Set();
-    week.blocks.forEach((b, bi) => {
-      const D = (b && b.days && b.days[d]) || {};
-      const namen = ((b && b.pers) || []).map((p) => effektiv(p && p.perDay && p.perDay[d])).filter(Boolean);
-      if (clean(D.status) === STORNO) { for (const n of namen) storniert.push({ name: n, bi, baustelle: clean((b.titles && b.titles[d]) || "") }); }
-      else for (const n of namen) eingeplant.add(n.toLowerCase());
-    });
-    if (!storniert.length) continue;
-    const posten = offenePosten(week, { tage: [d] });
-    const befunde = new Map();
-    const befundFuer = (p) => {
-      const k = `${p.funktion}|${p.adresse || ""}`;
-      if (!befunde.has(k)) {
-        const ctx = ctxFuer(new Date(`${p.datum}T12:00:00`));
-        befunde.set(k, kandidatenBefund(week, d, ctx, { funktion: p.funktion, adresse: p.adresse, gewichte }));
-      }
-      return befunde.get(k);
-    };
-    const gesehen = new Set();
-    for (const s of storniert) {
-      const key = s.name.toLowerCase();
-      if (eingeplant.has(key) || gesehen.has(key)) continue;
-      gesehen.add(key);
-      const vorschlaege = [];
-      for (const p of posten) {
-        const bf = befundFuer(p);
-        const hinten = new Set((bf.nachgereiht && bf.nachgereiht.namen) || []);
-        const ok = (bf.kandidaten || []).some((n) => clean(n).toLowerCase() === key) && !hinten.has(s.name);
-        if (ok) vorschlaege.push(p);
-        if (vorschlaege.length >= max) break;
-      }
-      personen.push({ name: s.name, von: { bi: s.bi, d, baustelle: s.baustelle }, vorschlaege });
-    }
-  }
-  return { gemessen: true, personen };
 }

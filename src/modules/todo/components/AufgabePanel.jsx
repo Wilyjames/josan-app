@@ -45,7 +45,6 @@
 //  le registre des pages (F7) puisse les citer sans deviner une position.
 // ============================================================
 import { useCallback, useMemo, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { dateLabel } from "../../../lib/dates.js";
@@ -273,10 +272,10 @@ export function AufgabeDetail({ t, todos, profil, akteur, now, busy, onBefehl, o
             return (
               <div className="field aufg-d-form" data-anker="aufgabe-panel-zuweisen-form">
                 <label className="lbl" htmlFor="aufg-ziel">{tt("Abteilung")}<span className="pflicht">*</span></label>
-                <JosanWahl id="aufg-ziel" className="inp" value={ziel} onChange={(e) => setZiel(e.target.value)}>
+                <select id="aufg-ziel" className="inp" value={ziel} onChange={(e) => setZiel(e.target.value)}>
                   <option value="">{tt("Abteilung wählen …")}</option>
                   {KOORD_ROLLEN.map((r) => <option key={r} value={r}>{rolleLabel(r)}</option>)}
-                </JosanWahl>
+                </select>
                 <div className="aufg-d-form-akt">
                   <button
                     type="button"

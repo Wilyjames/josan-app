@@ -12,7 +12,6 @@
 //    · fzkosten   — Kfz-Kosten (Steuer/Versicherung/Leasing/Reparatur)
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 
 /** Wortlaut 24.07 : « on clique sur bearbeiten en bas de liste, il faut
  *  remonter en haut ». Les formulaires des TABLEAUX (Versicherung, Kfz-Kosten)
@@ -61,7 +60,7 @@ import {
   fahrzeugKaskadeUmfang, fahrzeugKaskadeText,
 } from "../logic.js";
 // Konzept Optimierung 08.08 §4.1 — le repérage de ce qui coûte pour rien.
-import { unnoetigeFahrzeuge, fahrzeugEmpfehlung, effizienzDatenJeFahrzeug, effizienzAnzeige } from "../effizienz.js";
+import { unnoetigeFahrzeuge, fahrzeugEmpfehlung } from "../effizienz.js";
 // La capacité en places vit chez la Fahrgemeinschaft (sitze ou standard
 // par type) — on la LIT, on ne la recopie pas.
 import { sitzplaetze } from "../../fahrgemeinschaft/logic.js";
@@ -147,28 +146,7 @@ function VerbrauchEinstellungen({ einstellungen, speichern, toast }) {
 // ============================================================
 //  ② Carte véhicule (Fahrzeugliste) — TÜV-Ampel, Verbrauch, Status
 // ============================================================
-const EFFIZIENZ_FARBE = { wirtschaftlich: "gruen", in_ordnung: "gruen", pruefen: "orange", unwirtschaftlich: "rot" };
-
-/** Lot G du 455 (OPTIMIERUNG §4.1) : le score d'efficacité d'UN véhicule — le
- *  mot, les points, les raisons, et ce que le Fuhrpark ne mesure pas. */
-export function FahrzeugEffizienz({ e }) {
-  if (!e) return null;
-  return (
-    <div className="kf-item-g kf-effizienz" data-anker="fp.effizienz">
-      <div className="kf-item-z">
-        <span className={"kf-chip " + (EFFIZIENZ_FARBE[e.stufe] || "grau")}>{tt("Effizienz")}: {tt(e.wort)}</span>
-        <span className="fns mono">{e.summe} {tt("Punkte")}</span>
-        {(e.punkte || []).map((pk, i) => <span key={i} className="fns">{pk.grund}</span>)}
-      </div>
-      {e.luecken.length > 0 &&
-        <div className="fns" data-anker="fp.effizienz-luecken">
-          {tt("nicht gemessen")}: {e.luecken.map((x) => tt(x)).join(", ")}
-        </div>}
-    </div>
-  );
-}
-
-function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zuordnungen = [], effizienz = null }) {
+function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zuordnungen = [] }) {
   const st = statusInfo(f.status);
   const tuev = tuevInfo(f.tuevBis);
   const v = effektiverVerbrauch(f, einstellungen);
@@ -205,7 +183,6 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zu
         {f.versicherungsnummer&&<span>🛡️ {tt("Versicherung")}: {f.versicherungsnummer}</span>}
       </div>
       {f.notiz && <div className="kf-item-g">📝 {f.notiz}</div>}
-      {effizienz && <FahrzeugEffizienz e={effizienz} />}
       <div className="kf-lt-akt no-print">
         <button className="btn-ghost sm" data-anker="fp.fahrzeug-bearbeiten" onClick={() => bearbeiten(f)}>✎ {tt("Bearbeiten")}</button>
         <button className="btn-ghost sm" onClick={() => loeschen(f)}>🗑 {tt("Löschen")}</button>
@@ -321,10 +298,10 @@ function FahrzeugFormular({ start, speichern, schliessen, toast }) {
           <DatumFeld className="inp" value={f.tuevBis || ""}
             onChange={(e) => patch({ tuevBis: e.target.value })} /></label>
         <label className="lbl">{tt("Status")}
-          <JosanWahl className="inp" value={f.status}
+          <select className="inp" value={f.status}
             onChange={(e) => patch({ status: e.target.value })}>
             {FAHRZEUG_STATUS.map((s) => <option key={s} value={s}>{tt(statusInfo(s).label)}</option>)}
-          </JosanWahl></label>
+          </select></label>
         <label className="lbl fz-prot-check">{/* Wortlaut 23.07 : quelles voitures ont déjà l'ADAC */}
           <input type="checkbox" checked={!!f.adac} onChange={(e) => patch({ adac: e.target.checked })} />
           <span>🛟 {tt("Hat ADAC-Schutz")}</span></label>
@@ -426,23 +403,33 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
   // Konzept Optimierung 08.08 §4.1 — ce qui coûte pour rien dans le parc.
   // Les chiffres viennent des sources OFFICIELLES du Fuhrpark : Ereignisse
   // (pannes, coûts) et Kfz-Kosten. Ce qui n'est pas connu se tait.
-  const effizienzDaten = useMemo(() => effizienzDatenJeFahrzeug({
-    fahrzeuge: fp.fahrzeuge, ereignisse: fp.ereignisse, kfzKosten: fp.kfzKosten,
-    zuordnungen: fp.zuordnungen, monat: monthKey(new Date()) }),
-  [fp.fahrzeuge, fp.ereignisse, fp.kfzKosten, fp.zuordnungen]);
-  // Lot G du 455 (OPTIMIERUNG §4.1) : le SCORE de chaque véhicule, lu ici et
-  // nulle part ailleurs auparavant. Ce que le Fuhrpark ne mesure pas (km,
-  // consommation réelle, places occupées) est dit « nicht gemessen », jamais 0.
-  const effizienz = useMemo(() => Object.fromEntries((fp.fahrzeuge || []).map((f) =>
-    [f.id, effizienzAnzeige(f, effizienzDaten[f.id], null, { sitzeFn: sitzplaetze })])),
-  [fp.fahrzeuge, effizienzDaten]);
   const unnoetig = useMemo(() => {
+    const heute = new Date();
+    const monat = monthKey(heute);
+    const daten = {};
+    for (const f of fp.fahrzeuge || []) {
+      const eig = (fp.ereignisse || []).filter((e) => e.fahrzeugId === f.id
+        && String(e.datum || "").slice(0, 7) === monat);
+      const kfz = (fp.kfzKosten || []).filter((k) => k.fahrzeugId === f.id
+        && String(k.datum || "").slice(0, 7) === monat);
+      const kostenMonat = eig.reduce((s, e) => s + (+e.kosten || 0), 0)
+        + kfz.reduce((s, k) => s + (+k.betrag || 0), 0);
+      // Jours d'affectation du mois — la seule « utilisation » que le
+      // Fuhrpark connaît de source sûre.
+      const tage = (fp.zuordnungen || []).filter((z) => z.fahrzeugId === f.id
+        && String(z.von || "").slice(0, 7) <= monat
+        && (!z.bis || String(z.bis).slice(0, 7) >= monat)).length > 0 ? 30 : 0;
+      // Le kilométrage n'a AUCUNE source sûre dans le Fuhrpark : on ne le
+      // déclare donc pas — un chiffre absent ne se devine pas (fiche, Bords).
+      daten[f.id] = { periodeTage: 30, einsatzTage: tage,
+        kostenMonat, pannen: eig.filter((e) => e.typ === "panne").length };
+    }
     // Le motif « … ohne gefahrene Kilometer » affirmerait une absence de
     // kilomètres que personne ici n'a relevée : il se tait tant que le parc
     // n'en mesure pas. Les autres motifs, eux, reposent sur des faits du mois.
-    return unnoetigeFahrzeuge(fp.fahrzeuge || [], effizienzDaten, null, { sitzeFn: sitzplaetze })
+    return unnoetigeFahrzeuge(fp.fahrzeuge || [], daten, null, { sitzeFn: sitzplaetze })
       .filter((u) => u.typ !== "kosten_ohne_aktivitaet");
-  }, [fp.fahrzeuge, effizienzDaten]);
+  }, [fp.fahrzeuge, fp.ereignisse, fp.kfzKosten, fp.zuordnungen]);
 
   return (
     <div className="kf-lt">
@@ -492,7 +479,7 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
               ? <FahrzeugFormular key={f.id} start={form} speichern={fp.speichern}
                   schliessen={() => setForm(null)} toast={toast} />
               : <FahrzeugKarte key={f.id} f={f} einstellungen={fp.einstellungen} mitarbeiter={mitarbeiter}
-                  loeschen={loeschen} zuordnungen={fp.zuordnungen} effizienz={effizienz[f.id]}
+                  loeschen={loeschen} zuordnungen={fp.zuordnungen}
                   bearbeiten={(x) => setForm({ ...LEERES_FORMULAR, ...x, verbrauch: x.verbrauch == null ? "" : x.verbrauch, notiz: x.notiz || "", tuevBis: x.tuevBis || "" })} />
           ))}
         </div>
@@ -816,11 +803,11 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
       {!sperre && warnung && <div className="kf-abl kf-hinweis">⚠ {tt(warnung)}</div>}
       <div className="kf-lt-form no-print">
         <label className="lbl">{tt("Aktueller Fahrer (sofort)")}</label>
-        <JosanWahl className="inp" disabled={busy} value={f.mitarbeiterId || ""}
+        <select className="inp" disabled={busy} value={f.mitarbeiterId || ""}
           onChange={(e) => tuZuordnen(e.target.value)}>
           <option value="">{tt("— niemand (Fahrzeug freigeben) —")}</option>
           {fahrerOptionen}
-        </JosanWahl>
+        </select>
       </div>
       {/* Saisie rapide d'une PÉRIODE précise (von→bis) — les conducteurs changent vite */}
       <div className="kf-lt-form no-print" style={{ marginTop: 6 }}>
@@ -828,10 +815,10 @@ function ZuordnungKarte({ f, zuordnungen, mitarbeiter, fuehrerscheine, zuordnen,
           ? <button className="linkbtn" onClick={() => { setPeriodeOffen(true); setPMa(f.mitarbeiterId || ""); }}>➕ {tt("Neue Periode (von–bis)")}</button>
           : <div className="fp-periode-form">
               <label className="lbl">{tt("Fahrer für Periode")}</label>
-              <JosanWahl className="inp" disabled={busy} value={pMa} onChange={(e) => setPMa(e.target.value)}>
+              <select className="inp" disabled={busy} value={pMa} onChange={(e) => setPMa(e.target.value)}>
                 <option value="">{tt("— Mitarbeiter wählen —")}</option>
                 {fahrerOptionen}
-              </JosanWahl>
+              </select>
               <div className="rowbtns" style={{ marginTop: 4 }}>
                 <label className="lbl">{tt("Von")} <DatumFeld className="inp" value={pVon} onChange={(e) => setPVon(e.target.value)} /></label>
                 <label className="lbl">{tt("Bis (leer = laufend)")} <DatumFeld className="inp" value={pBis} onChange={(e) => setPBis(e.target.value)} /></label>
@@ -909,8 +896,8 @@ function FuehrerscheinPanel({ fp, mitarbeiter, toast }) {
         {edit && <div className="kf-item blau" style={{ marginBottom: 8 }}>
           <div className="fp-form">
             <label className="lbl">{tt("Führerschein-Nr.")} *<input className="inp" value={edit.nummer || ""} onChange={(e) => setEdit({ ...edit, nummer: e.target.value })} /></label>
-            <label className="lbl">{tt("Klasse")}<JosanWahl className="inp" value={edit.klasse || "B"} onChange={(e) => setEdit({ ...edit, klasse: e.target.value })}>
-              {FS_KLASSEN.map((k) => <option key={k} value={k}>{k}</option>)}</JosanWahl></label>
+            <label className="lbl">{tt("Klasse")}<select className="inp" value={edit.klasse || "B"} onChange={(e) => setEdit({ ...edit, klasse: e.target.value })}>
+              {FS_KLASSEN.map((k) => <option key={k} value={k}>{k}</option>)}</select></label>
             <label className="lbl">{tt("Gültig bis")}<DatumFeld className="inp" value={edit.gueltigBis || ""} onChange={(e) => setEdit({ ...edit, gueltigBis: e.target.value })} /></label>
             <label className="lbl fz-prot-check">{/* Wortlaut 23.07 (11) : le planner doit savoir qui a une voiture privée */}
               <input type="checkbox" checked={!!edit.privatAuto} onChange={(e) => setEdit({ ...edit, privatAuto: e.target.checked })} />
@@ -1055,8 +1042,8 @@ function FahrzeugPostfach({ f, fp, wer, artStart, toast, onClose, drole = "" }) 
                 la maison nomme ses largeurs en ch (`.inp.w-kurz` = 20 ch, R8),
                 et `select.inp{max-width:100%}` sous 1020 px les borne. */}
             <label className="lbl">{tt("Art")}
-              <JosanWahl className="inp w-kurz" value={art} onChange={(e) => setArt(e.target.value)}>
-                {DOK_ARTEN.map(([k, l]) => <option key={k} value={k}>{tt(l)}</option>)}</JosanWahl></label>
+              <select className="inp w-kurz" value={art} onChange={(e) => setArt(e.target.value)}>
+                {DOK_ARTEN.map(([k, l]) => <option key={k} value={k}>{tt(l)}</option>)}</select></label>
             <button className="btn-prim fp-einst-btn" disabled={busy} onClick={() => fileRef.current && fileRef.current.click()}>
               📎 {busy ? tt("…") : tt("Dokument hochladen")}</button>
             <input ref={fileRef} type="file" accept="image/*,application/pdf" style={{ display: "none" }} onChange={upload} />
@@ -1647,23 +1634,23 @@ function EreignisseTab({ fp, toast }) {
         </div>
         <div style={{ marginBottom: 10 }}>
           <label className="lbl" style={{ display: "inline-block" }}>{tt("Filter Fahrzeug")}
-            <JosanWahl className="inp" value={fzFilter} onChange={(e) => setFzFilter(e.target.value)}>
+            <select className="inp" value={fzFilter} onChange={(e) => setFzFilter(e.target.value)}>
               <option value="">{tt("— alle Fahrzeuge —")}</option>
               {fp.fahrzeuge.map((f) => <option key={f.id} value={f.id}>{fahrzeugAuswahlLabel(f)}</option>)}
-            </JosanWahl></label>
+            </select></label>
         </div>
 
         {form && (
           <div className="kf-item blau" style={{ marginBottom: 10 }}>
             <div className="fp-form">
               <label className="lbl">{tt("Fahrzeug")} *
-                <JosanWahl className="inp" value={form.fahrzeugId} onChange={(e) => setForm({ ...form, fahrzeugId: e.target.value })}>
+                <select className="inp" value={form.fahrzeugId} onChange={(e) => setForm({ ...form, fahrzeugId: e.target.value })}>
                   {fp.fahrzeuge.map((f) => <option key={f.id} value={f.id}>{fahrzeugAuswahlLabel(f)}</option>)}
-                </JosanWahl></label>
+                </select></label>
               <label className="lbl">{tt("Ereignistyp")} *
-                <JosanWahl className="inp" value={form.typ} onChange={(e) => setForm({ ...form, typ: e.target.value })}>
+                <select className="inp" value={form.typ} onChange={(e) => setForm({ ...form, typ: e.target.value })}>
                   {EREIGNIS_TYPEN.map((t) => <option key={t} value={t}>{tt(ereignisTypLabel(t))}</option>)}
-                </JosanWahl></label>
+                </select></label>
               <label className="lbl">{tt("Datum")} *
                 <DatumFeld className="inp" value={form.datum || ""} onChange={(e) => setForm({ ...form, datum: e.target.value })} /></label>
               <label className="lbl">{tt("Kosten (€)")}
@@ -1880,7 +1867,7 @@ function VersicherungTab({ fp, toast }) {
       <div className="hint">{tt("Versicherungsnummer, Zeitraum und Beiträge je Fahrzeug. Importierte Daten können geprüft, bearbeitet oder gelöscht werden.")}</div>
       <div className="kf-lt-betraege" style={{marginTop:10}}><div className="kf-lt-b frei"><span className="lbl" style={{margin:0}}>{tt("Gesamte Versicherungsbeiträge")}</span><b>{euro(summe)}</b></div></div>
       {form&&<div ref={vsRef} className="kf-item blau" style={{margin:"12px 0"}}><div className="fp-form">
-        <label className="lbl">{tt("Fahrzeug")} *<JosanWahl className="inp" value={form.fahrzeugId||""} onChange={(e)=>{const f=byId.get(e.target.value);setForm({...form,fahrzeugId:e.target.value,kennzeichen:f?.kennzeichen||""});}}>{fp.fahrzeuge.map((f)=><option key={f.id} value={f.id}>{fahrzeugAuswahlLabel(f)}</option>)}</JosanWahl></label>
+        <label className="lbl">{tt("Fahrzeug")} *<select className="inp" value={form.fahrzeugId||""} onChange={(e)=>{const f=byId.get(e.target.value);setForm({...form,fahrzeugId:e.target.value,kennzeichen:f?.kennzeichen||""});}}>{fp.fahrzeuge.map((f)=><option key={f.id} value={f.id}>{fahrzeugAuswahlLabel(f)}</option>)}</select></label>
         <label className="lbl">{tt("Versicherungsnummer")} *<input className="inp" value={form.versicherungsnummer||""} onChange={(e)=>setForm({...form,versicherungsnummer:e.target.value})}/></label>
         <label className="lbl">{tt("Von")}<DatumFeld className="inp" value={form.von||""} onChange={(e)=>setForm({...form,von:e.target.value})}/></label>
         <label className="lbl">{tt("Bis")}<DatumFeld className="inp" value={form.bis||""} onChange={(e)=>setForm({...form,bis:e.target.value})}/></label>
@@ -1962,14 +1949,14 @@ function KfzKostenTab({ fp, toast }) {
           <div ref={kkRef} className="kf-item blau" style={{ margin: "12px 0" }}>
             <div className="fp-form">
               <label className="lbl">{tt("Kostenart")} *
-                <JosanWahl className="inp" value={form.art} onChange={(e) => setForm({ ...form, art: e.target.value })}>
+                <select className="inp" value={form.art} onChange={(e) => setForm({ ...form, art: e.target.value })}>
                   {KFZ_KOSTEN_ART.map((a) => <option key={a} value={a}>{tt(kfzKostenArtLabel(a))}</option>)}
-                </JosanWahl></label>
+                </select></label>
               <label className="lbl">{tt("Fahrzeug")}
-                <JosanWahl className="inp" value={form.fahrzeugId || ""} onChange={(e) => setForm({ ...form, fahrzeugId: e.target.value })}>
+                <select className="inp" value={form.fahrzeugId || ""} onChange={(e) => setForm({ ...form, fahrzeugId: e.target.value })}>
                   <option value="">{tt("— kein Fahrzeug (Flotte) —")}</option>
                   {fp.fahrzeuge.map((f) => <option key={f.id} value={f.id}>{fahrzeugAuswahlLabel(f)}</option>)}
-                </JosanWahl></label>
+                </select></label>
               <label className="lbl">{tt("Bezeichnung")}
                 <input className="inp" value={form.bezeichnung} onChange={(e) => setForm({ ...form, bezeichnung: e.target.value })} /></label>
               <label className="lbl">{tt("Betrag (€)")} *

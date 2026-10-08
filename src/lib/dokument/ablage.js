@@ -384,8 +384,6 @@ async function rueckmeldungVorbereiten(dok, gabarit, { von = null } = {}) {
     // n'est ouvert. Les deux ne se lisent pas pareil, surtout dans un retour.
     papierOffen,
     empreinte: tirage.empreinte || null,
-    // Wortlaut 451 : le retour porte la marque de sa pièce, comme `ausgabe`.
-    original: tirage.ausgabe.original, beiblattSeiten: tirage.ausgabe.beiblattSeiten,
   };
   const neu = { ...d, ausgabe: tirage.ausgabe, rueckmeldung };
   const meldungen = managerMeldungen(neu, gabarit, drolen, {

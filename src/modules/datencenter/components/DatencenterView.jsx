@@ -6,8 +6,7 @@
 //  Le classement est automatique (déduit de l'origine du document) ; le TRI
 //  et l'ORDRE DES CATÉGORIES sont réglables et persistés.
 // ============================================================
-import { useEffect, useMemo, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import { useEffect, useState } from "react";
 import { DROLE_LABEL } from "../../../lib/roles.js";
 import { akteurPerson, verlaufAkteur } from "../../../lib/verlauf.js";
 import { C } from "../../../styles.js";
@@ -31,27 +30,6 @@ import DokumentPruefung from "./DokumentPruefung.jsx";
 import DokumentPruefDialog from "./DokumentPruefDialog.jsx";
 import DatencenterNachweisPaket from "./DatencenterNachweisPaket.jsx";
 import { DC_PAKET_TOR } from "../anker.js";
-// WORTLAUT 455, LOT D · 08.10.2026 — les trois regards (§11), la file des
-// Zeiger à confirmer (§7, §10), la recherche dans le texte (§10), la fiche
-// d'une pièce (§11). Logique pure dans `blicke.js`, lecture dans
-// `lesungHook.js`, chaque regard dans son composant.
-import { useDatencenterLesung } from "../lesungHook.js";
-import { BLICK_LABEL, blickNormal, zielNamen, dossiersAus, situationenAus, suchTrefferZeilen,
-  textStandAnzeige, ficheAus, eintragZurZeile, abgedeckteAnforderungen, FUND_FELD_LABEL, SUCH_ART_LABEL } from "../blicke.js";
-import DatencenterDossiers from "./DatencenterDossiers.jsx";
-import DatencenterSituationen from "./DatencenterSituationen.jsx";
-import DokumentFiche from "./DokumentFiche.jsx";
-import { dokumenteSuchen } from "../../../lib/dokument/suche.js";
-import { textIndexFassade } from "../../../lib/dokument/textIndex.js";
-import { geraeteTextIndex, textFuerEintraege } from "../textExtraktion.js";
-import { kaestenAusWochen } from "../../ln/postfachAdapter.js";
-import { ortMelden } from "../../../lib/navigation/ort.js";
-import { empreinte } from "../../../lib/navigation/adresse.js";
-import { isoDay } from "../../../lib/dates.js";
-
-/** Le texte se lit par paquets bornés : un clic ne lance jamais l'OCR de
- *  tout le centre (« le chargement se paie avant la montre »). */
-const TEXT_PAKET = 20;
 
 const datumLabel = (iso) => {
   if (!iso) return "—";
@@ -60,19 +38,7 @@ const datumLabel = (iso) => {
     : d.toLocaleDateString(activeLocale(), { day: "2-digit", month: "2-digit", year: "2-digit" });
 };
 
-/** Un onglet de regard. `anker` est posé tel quel en `data-anker`. */
-function BlickTab({ b, anker, blick, waehlen, zahl = null }) {
-  return (
-    <button role="tab" aria-selected={blick === b}
-      className={"dc-blick-tab dc-tap" + (blick === b ? " an" : "")}
-      data-anker={anker} onClick={() => waehlen(b)}>
-      {tt(BLICK_LABEL[b])}
-      {zahl != null && <span className="dc-zahl">{zahl}</span>}
-    </button>
-  );
-}
-
-export default function DatencenterView({ data, toast, drole = "", ziel = null }) {
+export default function DatencenterView({ data, toast, drole = "" }) {
   const dz = useDatencenter((data && data.weeks) || [], { drole });
   // Wortlaut 24.07 : toute Zuordnung (ici : classer / renommer une pièce)
   // porte le NOM de qui l'a faite et la DATE.
@@ -98,65 +64,6 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
   };
   const reihenfolge = kategorieReihenfolge(dz.einst.kategorien);
 
-  // ------------------------------------------------------------
-  //  WORTLAUT 455, LOT D — LES TROIS REGARDS ET CE QU'ILS LISENT.
-  // ------------------------------------------------------------
-  const weeksRoh = data && data.weeks;
-  const weeks = useMemo(() => weeksRoh || [], [weeksRoh]);
-  const stammdaten = (data && data.stammdaten) || null;
-  const [blick, setBlick] = useState("dokumente");
-  const blickWaehlen = (b) => { setBlick(b); setAnsicht(null); };
-  const [volltext, setVolltext] = useState(false);
-  const [textLaeuft, setTextLaeuft] = useState(false);
-  const [textStandNr, setTextStandNr] = useState(0); // l'index de l'appareil a changé : relire
-  const lz = useDatencenterLesung({ weeks, quellen: dz.quellen, einst: dz.einst, statusOverlay: dz.statusOverlay, stammdaten });
-  const eintraege = useMemo(() => (lz.lesung ? lz.lesung.eintraege : []), [lz.lesung]);
-  const zielName = useMemo(() => zielNamen({
-    personen: (stammdaten && Array.isArray(stammdaten.mitarbeiter)) ? stammdaten.mitarbeiter : ((dz.quellen && dz.quellen.mitarbeiter) || []),
-    weeks, fahrzeuge: dz.quellen && dz.quellen.fuhrpark && Array.isArray(dz.quellen.fuhrpark.fahrzeuge) ? dz.quellen.fuhrpark.fahrzeuge : [],
-  }), [stammdaten, weeks, dz.quellen]);
-  const dossiers = useMemo(() => dossiersAus(eintraege, { zielName, lage: lz.lage }), [eintraege, zielName, lz.lage]);
-  const situationen = useMemo(() => situationenAus({ eintraege, zeiger: lz.zeiger, lage: lz.lage,
-    stand: lz.lesung ? lz.lesung.stand : null }), [eintraege, lz.zeiger, lz.lage, lz.lesung]);
-
-  // LA RECHERCHE AVEC LES MOTS DE LA MAISON ET LE TEXTE DES PIÈCES (§10).
-  // Elle n'agit que quand on l'allume : la recherche d'aujourd'hui reste
-  // celle que les sondes et les habitudes connaissent.
-  const suchErgebnis = useMemo(() => {
-    if (!volltext || !String(dz.suche || "").trim() || !lz.lesung) return null;
-    const dateiIds = eintraege.flatMap((e) => (Array.isArray(e.dateien) ? e.dateien.map((x) => x.dateiId) : [])).filter(Boolean);
-    return dokumenteSuchen(eintraege, dz.suche, {
-      personen: (dz.quellen && dz.quellen.mitarbeiter) || [],
-      kaesten: (kaestenAusWochen(weeks) || []).map((k) => ({ key: k.key, anr: k.anr, funktionen: [] })),
-      fahrzeuge: dz.quellen && dz.quellen.fuhrpark && Array.isArray(dz.quellen.fuhrpark.fahrzeuge) ? dz.quellen.fuhrpark.fahrzeuge : [],
-      textIndex: textIndexFassade(geraeteTextIndex(), dateiIds),
-    });
-    // textStandNr : l'index vit hors de React ; ce compteur dit qu'il a bougé.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [volltext, dz.suche, lz.lesung, eintraege, dz.quellen, weeks, textStandNr]);
-  const fundGruende = useMemo(() => (suchErgebnis ? suchTrefferZeilen(suchErgebnis) : null), [suchErgebnis]);
-  const zeilen = fundGruende ? dz.sichtbarOhneSuche.filter((d) => fundGruende.has(String(d.id))) : dz.sichtbar;
-  const textStand = suchErgebnis ? textStandAnzeige(suchErgebnis.stand) : null;
-  const textLesen = async () => {
-    // Les fichiers de la liste AVANT la recherche (ce sont les pièces non
-    // trouvées dont le texte manque), ceux qui ne sont pas encore lus, par
-    // paquet borné, un à la fois. Un fichier déjà tenté n'est pas retenté.
-    const basis = dz.sichtbarOhneSuche.map((d) => eintragZurZeile(eintraege, d.id)).filter(Boolean);
-    const ids = [...new Set(basis.flatMap((e) => (Array.isArray(e.dateien) ? e.dateien.map((x) => x.dateiId) : [])).filter(Boolean))];
-    const offen = ids.filter((id) => !geraeteTextIndex().eintraege.has(id));
-    const paket = offen.slice(0, TEXT_PAKET).map((dateiId) => ({ dateien: [{ dateiId }] }));
-    if (!paket.length) { toast && toast(tt("Keine Datei zu lesen."), "info"); return; }
-    setTextLaeuft(true);
-    try {
-      const r = await textFuerEintraege(paket);
-      toast && toast(`${tt("Text gelesen")}: ${r.gelesen + r.schon} / ${paket.length}${r.fehler ? ` · ${tt("unlesbar")}: ${r.fehler}` : ""}`, r.fehler ? "warn" : "ok");
-    } catch (e) {
-      toast && toast(tt((e && e.message) || "Öffnen fehlgeschlagen"), "err");
-    }
-    setTextLaeuft(false);
-    setTextStandNr((n) => n + 1);
-  };
-
   /** VISIONNER (Wortlaut 22) : aperçu à l'écran — images en clair, PDF dans
    *  la visionneuse du navigateur ; le téléchargement reste possible. */
   const ansehen = async (d) => {
@@ -168,68 +75,6 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
     } catch (e) { toast && toast(tt(e.message || "Öffnen fehlgeschlagen"), "err"); }
   };
   const herunterladen = (a) => downloadDataUrl((a.datei && a.datei.name) || a.dok.name, a.datei.data);
-
-  // LA FICHE SANS FICHIER (§11) : une pièce sans binaire a quand même une
-  // origine, des Zeiger, des exigences. Elle s'ouvre par le même cadre.
-  const details = (d) => setAnsicht({ dok: d, datei: null });
-  // Depuis un regard (une entrée du lecteur) : la ligne du centre qui la
-  // porte, sinon une ligne lue dans l'entrée elle-même.
-  const ficheVonEintrag = (e) => {
-    const ids = (e && e.herkunft && e.herkunft.quelleIds) || [];
-    const zeile = dz.alle.find((d) => ids.includes(d.id));
-    details(zeile || { id: ids[0] || e.wurzel, name: e.name, kategorie: e.kategorie,
-      datum: e.anzeige ? e.anzeige.datum : null, bezug: e.anzeige ? e.anzeige.bezug : "",
-      dateiId: Array.isArray(e.dateien) && e.dateien[0] ? e.dateien[0].dateiId : null });
-  };
-  const fiche = useMemo(() => {
-    if (!ansicht || !lz.lesung) return null;
-    const e = eintragZurZeile(eintraege, ansicht.dok.id);
-    const anforderungen = e ? abgedeckteAnforderungen({ eintraege, stand: lz.lesung.stand,
-      verwaltung: dz.quellen ? dz.quellen.verwaltung : null, stammdaten, eintrag: e, stichtag: isoDay(new Date()) }) : null;
-    return ficheAus({ eintraege, zeilenId: ansicht.dok.id, quellen: dz.quellen || {}, zeigerAlle: lz.zeiger, anforderungen });
-  }, [ansicht, lz.lesung, lz.zeiger, eintraege, dz.quellen, stammdaten]);
-
-  // L'ADRESSE (clause 407, N1) : le regard et la fiche ouverte s'écrivent
-  // dans le chemin (`/datencenter/dc-dossiers`, `/datencenter/dc-dok-…`),
-  // par l'EMPREINTE de l'identifiant, jamais un nom.
-  const ficheId = ansicht && ansicht.dok ? String(ansicht.dok.id || "") : "";
-  useEffect(() => {
-    ortMelden("datencenter", blick === "dokumente" && !ficheId ? null : { blick, dok: ficheId || null });
-  }, [blick, ficheId]);
-  useEffect(() => () => ortMelden("datencenter", null), []);
-  // L'adresse relue (lien, rechargement, Retour) arrive par `ziel` ; elle
-  // s'applique PENDANT LE RENDU, à son instant `t` (le modèle React d'un état
-  // qui suit une prop), et la fiche attend que les pièces soient lues.
-  const [zielT, setZielT] = useState(null);
-  const [zielWartet, setZielWartet] = useState(null);
-  const [zielFehltNr, setZielFehltNr] = useState(0);
-  if (ziel && ziel.t && ziel.t !== zielT) {
-    setZielT(ziel.t);
-    setBlick(blickNormal(ziel.blick));
-    if (!ziel.empreinte) { setAnsicht(null); setZielWartet(null); }
-    else setZielWartet(ziel.empreinte);
-  }
-  // MESURÉ AU NAVIGATEUR (08.10) : au rechargement, les sources répondent
-  // avant le plan et avant les pièces écrites juste après le chargement ; la
-  // fiche se déclarait « nicht mehr vorhanden » à tort. Elle attend donc que
-  // la pièce arrive, chaque nouvelle lecture la recherche, et ce n'est qu'au
-  // bout de six secondes sans elle que l'absence se dit.
-  const [zielAbgelaufen, setZielAbgelaufen] = useState(null);
-  useEffect(() => {
-    if (!zielWartet) return undefined;
-    const t = setTimeout(() => setZielAbgelaufen(zielWartet), 6000);
-    return () => clearTimeout(t);
-  }, [zielWartet]);
-  if (zielWartet && !dz.laedt) {
-    const zeile = dz.alle.find((d) => empreinte(String(d.id)) === zielWartet);
-    if (zeile) { setZielWartet(null); setAnsicht({ dok: zeile, datei: null }); }
-    else if (zielAbgelaufen === zielWartet) { setZielWartet(null); setZielFehltNr((n) => n + 1); }
-  }
-  // Une pièce qui n'existe plus se DIT (« Nicht mehr vorhanden »), elle
-  // n'ouvre pas une fiche vide.
-  useEffect(() => {
-    if (zielFehltNr > 0 && toast) toast(tt("Nicht mehr vorhanden"), "warn");
-  }, [zielFehltNr]); // eslint-disable-line react-hooks/exhaustive-deps
 
   /** RETIRER / RESTAURER — n'écrit QUE la couche document du centre : la
    *  pièce d'origine, son dossier et les données métier restent intacts. */
@@ -393,28 +238,6 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
             <div className="hint">{tt("Alle Dokumente der App an einem Ort — automatisch nach Herkunft klassiert. Sortierung und Reihenfolge der Kategorien sind frei einstellbar und bleiben gespeichert. Jedes Profil sieht zuerst seinen eigenen Bereich (Posteingang) und kann jederzeit auf das ganze Haus umschalten.")}</div>
           </details>
 
-          {/* WORTLAUT 455, LOT D — LES TROIS REGARDS (§11). Des onglets, pas
-              trois écrans : la place et l'entrée de menu du centre ne bougent
-              pas (« les menus existants ne bougent pas »). Le compte de
-              « Zu klären » est celui des trois files qu'il porte. */}
-          <div className="dc-blicke no-print" role="tablist" data-anker="datencenter.blicke">
-            {/* Une prise LITTÉRALE par onglet (`anker`) : chaque onglet est la
-                porte d'un regard au registre des écrans, et une porte se vise
-                par son nom écrit, jamais par un gabarit. */}
-            <BlickTab b="dokumente" anker="datencenter.blick.dokumente" blick={blick} waehlen={blickWaehlen} />
-            <BlickTab b="dossiers" anker="datencenter.blick.dossiers" blick={blick} waehlen={blickWaehlen}
-              zahl={dossiers.gruppen.length} />
-            <BlickTab b="situationen" anker="datencenter.blick.situationen" blick={blick} waehlen={blickWaehlen}
-              zahl={situationen.anzahl > 0 ? situationen.anzahl : null} />
-          </div>
-
-          {blick === "dossiers" && <DatencenterDossiers dossiers={dossiers} onFiche={ficheVonEintrag} />}
-          {blick === "situationen" &&
-            <DatencenterSituationen situationen={situationen} zielName={zielName} akteur={akteur} weeks={weeks}
-              toast={toast} onFiche={ficheVonEintrag} registerFehler={lz.registerFehler} />}
-
-          {blick === "dokumente" && <>
-
           {/* Posteingang : Bearbeitungsstand — Konzept aus dem früheren
               „Eingang", der hier aufgegangen ist. */}
           <div className="kpis vw-abstand dz-kpis">
@@ -459,44 +282,16 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                 du Datencenter et celui du DokumentWaehler sont LE MÊME champ. */}
             <input className="inp search" value={dz.suche}
               onChange={(e) => dz.setSuche(e.target.value)}
-              placeholder={volltext ? tt("Suchen: A-Nummer, AKTE, KW, Kennzeichen, Betrag, Text …") : tt("Suchen: Name, Zuordnung, Person …")} />
-            {/* WORTLAUT 455, LOT D (§10 « Retrouver ») : la recherche qui
-                comprend les mots de la maison et lit le texte des pièces. */}
-            <button className={"btn-ghost sm dc-tap" + (volltext ? " fp-typ-on" : "")} aria-pressed={volltext}
-              data-anker="datencenter.suche.volltext" onClick={() => setVolltext((v) => !v)}
-              title={tt("Versteht A-Nummer, AKTE, KW, Kennzeichen, Betrag, Belegnummer, Funktion und Person, und sucht im Text der Dateien.")}>
-              ⌕ {tt("Hausbegriffe und Text")}</button>
+              placeholder={tt("Suchen: Name, Zuordnung, Person …")} />
             <label className="fns">{tt("Sortieren nach")}{" "}
-              <JosanWahl className="inp" value={dz.einst.sortFeld}
+              <select className="inp" value={dz.einst.sortFeld}
                 onChange={(e) => dz.sortSetzen(e.target.value, dz.einst.sortRichtung)}>
                 {SORT_FELDER.map((f) => <option key={f.id} value={f.id}>{tt(f.label)}</option>)}
-              </JosanWahl></label>
+              </select></label>
             <button className="btn-ghost sm"
               onClick={() => dz.sortSetzen(dz.einst.sortFeld, dz.einst.sortRichtung === "asc" ? "desc" : "asc")}>
               {dz.einst.sortRichtung === "asc" ? "↑ " + tt("aufsteigend") : "↓ " + tt("absteigend")}</button>
           </div>
-
-          {/* CE QUE LA RECHERCHE A COMPRIS, ET SI LE TEXTE ÉTAIT LÀ. Une
-              recherche dans un texte qui n'a pas été lu ne dit pas « rien
-              trouvé » : elle dit que le texte n'est pas lu, et offre de le
-              lire, par paquet borné. */}
-          {volltext &&
-            <div className="dc-suchstand fns no-print" data-anker="datencenter.suche.stand">
-              {!lz.lesung ? tt("Wird geladen …")
-                : !suchErgebnis ? tt("Begriff eingeben: die Suche versteht die Wörter des Hauses.")
-                  : <>
-                    {suchErgebnis.verstanden.length > 0 &&
-                      <span>{tt("Verstanden")}: {suchErgebnis.verstanden.map((t) => `${t.wort} (${tt(SUCH_ART_LABEL[t.art] || t.art)})`).join(" · ")}</span>}
-                    {textStand && <span className="dc-textstand">
-                      {" · "}{textStand.anzahl == null
-                        ? tt("Text der Dateien nicht gelesen")
-                        : `${tt("Text gelesen")}: ${textStand.frisch} / ${textStand.anzahl}`}</span>}
-                  </>}
-              <button className="btn-ghost sm dc-tap" data-anker="datencenter.suche.text-lesen"
-                disabled={textLaeuft || !lz.lesung} onClick={textLesen}
-                title={tt("Liest den Text der gezeigten Dateien (PDF, sonst Texterkennung), höchstens 20 auf einmal, nur auf diesem Gerät.")}>
-                {textLaeuft ? tt("Wird gelesen …") : "📄 " + tt("Text der Dateien lesen")}</button>
-            </div>}
 
           {/* Réordonnancement des catégories */}
           {ordnen &&
@@ -553,7 +348,7 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
               05.09.2026, premium : les trois phrases sont les mêmes ; ce qui
               change, c'est leur FORME — un état vide écrit (cadre pointillé,
               icône, respiration) au lieu d'un bandeau d'aide. */}
-          {!dz.laedt && !zeilen.length &&
+          {!dz.laedt && !dz.sichtbar.length &&
             <div className="empty vw-leer">
               <span className="empty-ic">🗄</span>
               {!dz.alle.length ? tt("Noch keine Dokumente vorhanden.")
@@ -576,32 +371,28 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
               de s'ajouter à sa classe : deux gardes (charte 4B, ronde
               responsive) lisent `"table-scroll tbl-karten"` et `"tbl"` mot pour
               mot, et le redessin ne touche pas aux prises. */}
-          {!!zeilen.length && <div className="dz-tabelle">
+          {!!dz.sichtbar.length && <div className="dz-tabelle">
             <div className="table-scroll tbl-karten">
               <table className="tbl"><thead><tr>
                 <th>{tt("Kategorie")}</th><th>{tt("Dokument")}</th><th>{tt("Zuordnung")}</th>
                 <th>{tt("Datum")}</th><th>{tt("Von")}</th><th>{tt("Stand")}</th><th />
               </tr></thead><tbody>
-                {zeilen.map((d) => (
+                {dz.sichtbar.map((d) => (
                   <tr key={d.id}>
                     <td data-l={tt("Kategorie")}><span className="wchip">{katMeta(d.kategorie).ic} {tt(katMeta(d.kategorie).label)}</span></td>
                     <td className="b" data-l={tt("Dokument")}>{d.name}
                       {" "}
                       {d.bearbeitet && <span className="wchip blue">{tt("bearbeitet")}</span>}
-                      {d.zuordnungHerkunft && <div className="fns">{tt("Zugeordnet von")} {d.zuordnungHerkunft}</div>}
-                      {/* §10 : chaque résultat dit POURQUOI il est là, jamais un score nu. */}
-                      {fundGruende && fundGruende.get(String(d.id)) && fundGruende.get(String(d.id)).length > 0 &&
-                        <div className="fns dc-gruende" data-anker="datencenter.suche.gruende">
-                          {tt("Gefunden über")}: {fundGruende.get(String(d.id)).map((g) => `${g.wort} → ${tt(FUND_FELD_LABEL[g.feld] || g.feld)}`).join(" · ")}</div>}</td>
+                      {d.zuordnungHerkunft && <div className="fns">{tt("Zugeordnet von")} {d.zuordnungHerkunft}</div>}</td>
                     <td data-l={tt("Zuordnung")}>{d.bezug || "—"}</td>
                     <td data-l={tt("Datum")}>{datumLabel(d.datum)}</td>
                     <td data-l={tt("Von")}>{d.wer || "—"}</td>
                     <td className="no-print" data-l={tt("Stand")}>
-                      <JosanWahl className="inp sm" value={d.bearbStatus || "neu"}
+                      <select className="inp sm" value={d.bearbStatus || "neu"}
                         onChange={(e) => standSetzen(d, e.target.value)}>
                         {BEARB_STATUS.map((st) =>
                           <option key={st} value={st}>{bearbMeta(st).ic + " " + tt(bearbMeta(st).label)}</option>)}
-                      </JosanWahl>
+                      </select>
                       {/* S68 — la note SE LIT sans ouvrir la boîte : une raison
                           qu'il faut aller chercher n'est pas une raison. */}
                       {d.bearbNotiz &&
@@ -612,10 +403,6 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                       {d.dateiId
                         ? <button className="linkbtn" onClick={() => ansehen(d)}>👁 {tt("Ansehen")}</button>
                         : <span className="fns">{tt("ohne Datei")}</span>}
-                      {" "}
-                      {/* WORTLAUT 455, LOT D — la fiche (§11), avec ou sans fichier. */}
-                      <button className="linkbtn" data-anker="datencenter.fiche.oeffnen"
-                        onClick={() => details(d)}>ⓘ {tt("Details")}</button>
                       {" "}
                       {/* ============================================================
                           PHASE C · 29.09.2026 (clause 219) — LA DOKUMENT-ANSICHT
@@ -675,7 +462,6 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                 ))}
               </tbody></table>
             </div></div>}
-          </>}
         </div>
       </section>
 
@@ -749,24 +535,15 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                   téléphone couché, 60 vh de PDF ne laissaient plus voir les
                   boutons. Les deux vues prennent une classe : rayon --r-s,
                   bord de la palette, et une hauteur qui s'ouvre en svh. */}
-              {ansicht.datei && (/^data:image\//.test(ansicht.datei.data || "")
+              {/^data:image\//.test(ansicht.datei.data || "")
                 ? <img className="dz-vorschau" src={ansicht.datei.data} alt={ansicht.dok.name} />
                 : <object className="dz-vorschau-pdf" data={ansicht.datei.data} type="application/pdf">
                     <div className="hint">{tt("Vorschau nicht möglich — bitte herunterladen.")}</div>
-                  </object>)}
-              {/* WORTLAUT 455, LOT D — la fiche (§11) sous l'aperçu : origine,
-                  versions, « qui s'en sert », liens clos, exigences couvertes. */}
-              {!lz.lesung
-                ? <div className="hint dc-fiche">{tt("Wird geladen …")}</div>
-                : <DokumentFiche fiche={fiche} zielName={zielName} />}
+                  </object>}
               <div className="m-actions">
                 <button className="btn-ghost" onClick={() => setAnsicht(null)}>{tt("Schließen")}</button>
-                {ansicht.datei
-                  ? <button className="btn-prim"
-                    onClick={() => herunterladen(ansicht)}>⤓ {tt("Herunterladen")}</button>
-                  : ansicht.dok.dateiId
-                    ? <button className="btn-prim" onClick={() => ansehen(ansicht.dok)}>👁 {tt("Ansehen")}</button>
-                    : null}
+                <button className="btn-prim"
+                  onClick={() => herunterladen(ansicht)}>⤓ {tt("Herunterladen")}</button>
               </div>
             </div>
           </div>
@@ -786,10 +563,10 @@ export default function DatencenterView({ data, toast, drole = "", ziel = null }
                 <input className="inp" value={bearbeiten.name}
                   onChange={(e) => setBearbeiten({ ...bearbeiten, name: e.target.value })} /></label>
               <label className="lbl">{tt("Kategorie")}
-                <JosanWahl className="inp" value={bearbeiten.kategorie}
+                <select className="inp" value={bearbeiten.kategorie}
                   onChange={(e) => setBearbeiten({ ...bearbeiten, kategorie: e.target.value })}>
                   {KATEGORIEN.map((k) => <option key={k.id} value={k.id}>{k.ic} {tt(k.label)}</option>)}
-                </JosanWahl></label>
+                </select></label>
               <div className="hint" style={{ marginTop: 8 }}>
                 {tt("Gilt nur im Datencenter: das Originaldokument, seine Akte und alle Daten der App bleiben unverändert.")}</div>
               <div className="m-actions">

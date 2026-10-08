@@ -27,20 +27,7 @@
 //
 //  Fixtures inventées, aucune donnée personnelle.
 // ============================================================
-import { describe, it, expect, afterAll, vi } from "vitest";
-
-// W459 : en balisage statique, la feuille de JosanWahl est FERMEE : ses
-// options ne se rendent pas. Ce banc juge CE QUI EST OFFERT (quelles
-// fonctions le filtre et le choix a la main proposent), pas l'habillage de la
-// liste : un double minimal rend les memes <option> dans un <select>, de sorte
-// que la regle (le catalogue offert) reste mesuree, jamais effacee.
-vi.mock("../../gemeinsam/JosanWahl.jsx", async () => {
-  const { createElement } = await import("react");
-  return {
-    default: ({ children, value, className, "data-testid": tid, "aria-label": al }) =>
-      createElement("select", { value, className, "data-testid": tid, "aria-label": al, onChange: () => {} }, children),
-  };
-});
+import { describe, it, expect, afterAll } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import FunktionsListe from "../components/FunktionsListe.jsx";

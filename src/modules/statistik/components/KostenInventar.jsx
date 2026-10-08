@@ -16,7 +16,6 @@
 //  il y a de l'argent.
 // ============================================================
 import { useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { darfSchreiben } from "../../../lib/roles.js";
@@ -162,13 +161,13 @@ function Zeile({ z, setzen, zuruecksetzen, toast, akteur, drole, darf = true, mo
           ouvrir une seconde). Un `<select>` ne porte pas de `::before` : il vit
           donc dans une cellule qui, elle, peut en porter un. */}
       <div className="ki-wahl-z" data-lbl={tt("Wirkung")}>
-        <JosanWahl className="inp ki-wahl" value={gestellt} disabled={busy || !darf}
+        <select className="inp ki-wahl" value={gestellt} disabled={busy || !darf}
           aria-label={tt("Wirkung")}
           onChange={(e) => aendern(e.target.value, e.target)}>
           {KOSTEN_WIRKUNG.map((w) => (
             <option key={w} value={w}>{wirkungMeta(w).ic} {tt(wirkungMeta(w).label)}</option>
           ))}
-        </JosanWahl>
+        </select>
       </div>
 
       {/* 04.09.2026 — UN SEUL OBJET PAR ÉTAT. La colonne mêlait un lien nu

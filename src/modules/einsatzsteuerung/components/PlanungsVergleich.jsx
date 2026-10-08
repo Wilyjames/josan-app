@@ -20,7 +20,6 @@
 //  rendu fait ramer le plan qu'il est censé aider.
 // ============================================================
 import { useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { fairness, variantenVergleich, wasWaereWenn, stundenText } from "../../../lib/planung/wochenLots.js";
 import { offenText } from "../../../lib/planung/wochenVorschlag.js";
@@ -119,11 +118,11 @@ export default function PlanungsVergleich({ week = null, ctxFuer = null, gewicht
         <h4 className="pa2-block-t">{tt("Was wäre, wenn jemand ausfällt?")}</h4>
         {f && f.gemessen && f.personen.length ? (
           <div className="pa2-akt">
-            <JosanWahl className="pa2-wahl" data-anker="planung.wenn-person" aria-label={tt("Person")} value={ohne}
+            <select className="pa2-wahl" data-anker="planung.wenn-person" aria-label={tt("Person")} value={ohne}
               onChange={(e) => { setOhne(e.target.value); setWenn(null); }}>
               <option value="">{tt("Person wählen")}</option>
               {f.personen.filter((p) => p.vorher > 0).map((p) => <option key={p.name} value={p.name}>{p.name}</option>)}
-            </JosanWahl>
+            </select>
             <button type="button" className="pa2-btn" data-anker="planung.wenn-rechnen" disabled={!lesbar || !ohne}
               title={!ohne ? tt("Zuerst eine Person wählen.") : tt("Nichts wird eingetragen: gezeigt wird nur, wer ihre Posten übernehmen könnte.")}
               onClick={() => setWenn({ tag: wochenTag, r: wasWaereWenn({ week, ctxFuer, gewichte, ohne }) })}>

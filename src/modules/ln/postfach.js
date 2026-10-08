@@ -42,7 +42,6 @@ import { LNW_FWD, LNW_FSG, LNW_INFRAGO } from "../../lib/kunden.js";
 import { LNW_UNTERSCHRIFTEN, LNW_VORLAGE_ID, LNW_PAPIER_VORLAGE,
   istLeistungsnachweisVorlage } from "../../lib/lnwVordruck.js";
 import { freigabeStand } from "../../lib/dokument/vertrauen.js";
-import { vomSystemErzeugt } from "../../lib/dokument/nurOriginal.js";
 import { normDokument, versionsKette, aktuelleVersion, offenePflicht,
   D_ZUORDNUNG, D_ANGENOMMEN, D_KORREKTUR,
   Z_ENTWURF, Z_ZU_ERGAENZEN, Z_GESENDET, Z_ZURUECK, Z_UNTERSCHRIEBEN,
@@ -373,14 +372,6 @@ function kastenDaten(idx, key) {
   return idx.get(txt(key)) || null;
 }
 
-/** Le libellé d'une zone de signature dans la table du modèle, ou `null`. */
-function zonenLabel(modell, zone) {
-  const liste = modell && Object.prototype.hasOwnProperty.call(LNW_UNTERSCHRIFTEN, modell)
-    ? LNW_UNTERSCHRIFTEN[modell] : [];
-  const z = (liste || []).find((x) => x && txt(x.id) === txt(zone));
-  return z ? txt(z.label) || null : null;
-}
-
 /** Le dossier d'une chaîne de documents. */
 function dossierAusDokument(kette, { kastenIdx }) {
   const aktuell = aktuelleVersion(kette, kette[0].wurzel || kette[0].id);
@@ -453,13 +444,7 @@ function dossierAusDokument(kette, { kastenIdx }) {
       digital: hatDigital,
       papier: hatPapier,
       rueckgabe: dok.rueckgabe,
-      // 08.10.2026 · Wortlaut 448 : le Postfach montre QUI a signé QUELLE
-      // zone et QUAND. Le libellé vient de la table du modèle ; une zone que
-      // la table ne connaît pas garde son identifiant, rien n'est deviné.
-      unterschriften: dok.unterschriften.map((u) => ({
-        zone: u.zone, name: u.name, zeit: u.zeit, geraet: u.geraet || null,
-        label: zonenLabel(modell, u.zone),
-      })),
+      unterschriften: dok.unterschriften.map((u) => ({ zone: u.zone, name: u.name, zeit: u.zeit })),
       vollstaendigkeit: voll,
     },
     offenePflicht: offenePflicht(dok).map((o) => o.label),
@@ -467,14 +452,9 @@ function dossierAusDokument(kette, { kastenIdx }) {
     neuPruefen: neuPruefen(dok, kontrolle),
     freigabe: freigabe ? { am: freigabe.am, von: freigabe.von, version: freigabe.version } : null,
     zuordnungZuletzt: zuordnung,
-    // 08.10.2026 · Wortlaut 451 : seule la pièce sortie sur l'original de
-    // Wilfrid est une pièce de ce dossier (`nurOriginal.js`, la règle commune
-    // aux trois catégories). Une pièce du système reste au magasin, hors de la
-    // liste, et le dossier le dit (`ausgabeAusserKategorie`).
-    ausgabe: vomSystemErzeugt(dok) ? null : dok.ausgabe,
-    ausgabeAusserKategorie: vomSystemErzeugt(dok),
+    ausgabe: dok.ausgabe,
     klassischSchluessel: null,
-    dateien: !vomSystemErzeugt(dok) && dok.ausgabe && txt(dok.ausgabe.dateiId)
+    dateien: dok.ausgabe && txt(dok.ausgabe.dateiId)
       ? [{ fileId: txt(dok.ausgabe.dateiId), fname: txt(dok.ausgabe.name) }] : [],
   };
 }

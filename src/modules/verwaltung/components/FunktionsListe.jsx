@@ -55,7 +55,6 @@
 //  Gardes : src/modules/verwaltung/__tests__/w7-funktionsliste-schirm.test.jsx
 // ============================================================
 import { useMemo, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { berlinDatum } from "../../../lib/dates.js";
@@ -217,12 +216,12 @@ export default function FunktionsListe({
         </label>
         <label className="field fnl-feld">
           <span>{tt("Funktion")}</span>
-          <JosanWahl value={funktion} onChange={(e) => setFunktion(e.target.value)}
+          <select value={funktion} onChange={(e) => setFunktion(e.target.value)}
             data-testid="fnl-funktion" data-anker="funktionsliste.funktion">
             <option value="">{tt("Alle Funktionen")}</option>
             {liste.funktionen.map((f) =>
               <option key={f} value={f}>{codeTitel(f)}</option>)}
-          </JosanWahl>
+          </select>
         </label>
         <label className="fnl-schalter" data-anker="funktionsliste.sortierung">
           <input type="checkbox" checked={zuerst} onChange={(e) => setZuerst(e.target.checked)}
@@ -303,13 +302,13 @@ export default function FunktionsListe({
                 <div className="fnl-vorschlag">
                   <label className="field fnl-feld">
                     <span>{tt("Funktion")}</span>
-                    <JosanWahl value={wahl[z.maId] || ""} disabled={!darfSchreiben || laeuft !== ""}
+                    <select value={wahl[z.maId] || ""} disabled={!darfSchreiben || laeuft !== ""}
                       title={ohneRecht || tt("Eine Funktion aus dem Katalog wählen")}
                       data-testid={"fnl-wahl-" + z.maId} data-anker="funktionsliste.von-hand-wahl"
                       onChange={(e) => { const v = e.target.value; setWahl((w) => ({ ...w, [z.maId]: v })); }}>
                       <option value="">{tt("Funktion wählen")}</option>
                       {wahlListe(z).map((f) => <option key={f} value={f}>{codeTitel(f)}</option>)}
-                    </JosanWahl>
+                    </select>
                   </label>
                   <button type="button" className="btn-ghost fnl-uebernehmen"
                     data-anker="funktionsliste.zuordnen" data-testid={"fnl-zuordnen-" + z.maId}

@@ -51,21 +51,15 @@ const tagAktiv = (b, d) => {
  *  dans lequel le brouillon se remplit.
  *
  *  @param tage  les jours à regarder (index 0…6) ; `null` = toute la semaine.
- *  @param kaesten les Kästen à regarder (index) ; `null` = tous. Wortlaut 455,
- *              lot F : « Tag vorschlagen », « diese Schicht vorschlagen » et
- *              « Woche vorschlagen für <Baustelle> » (concept §4.1, V5 §7.4.5)
- *              sont le même brouillon sur un périmètre plus petit.
  */
-export function offenePosten(week, { tage = null, kaesten = null } = {}) {
+export function offenePosten(week, { tage = null } = {}) {
   const out = [];
   if (!week || !Array.isArray(week.blocks)) return out;
   const erlaubt = Array.isArray(tage) ? new Set(tage) : null;
-  const nurKaesten = Array.isArray(kaesten) ? new Set(kaesten) : null;
   for (let d = 0; d < 7; d++) {
     if (erlaubt && !erlaubt.has(d)) continue;
     week.blocks.forEach((b, bi) => {
       if (!b || !tagAktiv(b, d)) return;
-      if (nurKaesten && !nurKaesten.has(bi)) return;
       (b.pers || []).forEach((p, pi) => {
         const z = (p && p.perDay && p.perDay[d]) || {};
         if (!clean(z.funktion) || clean(z.gemeldet) || clean(z.abgerechnet)) return;
@@ -132,13 +126,13 @@ function fakten(name, posten, ctx, ruhe) {
  *  @returns `{ gemessen, zeilen, zahl:{offen, vorgeschlagen, leer} }`, ou
  *           `{ gemessen:false, grund }` quand le plan ou le contexte manque.
  */
-export function wochenVorschlag({ week = null, ctxFuer = null, gewichte = null, tage = null, kaesten = null, ausgeschlossen = null } = {}) {
+export function wochenVorschlag({ week = null, ctxFuer = null, gewichte = null, tage = null, ausgeschlossen = null } = {}) {
   if (!week || !Array.isArray(week.blocks)) return { gemessen: false, grund: "plan_ungelesen" };
   if (typeof ctxFuer !== "function") return { gemessen: false, grund: "kontext_ungelesen" };
   const sim = kopie(week);
   const aus = new Set(Array.isArray(ausgeschlossen) ? ausgeschlossen.map(clean).filter(Boolean) : []);
   const zeilen = [];
-  for (const posten of offenePosten(sim, { tage, kaesten })) {
+  for (const posten of offenePosten(sim, { tage })) {
     const dd = dayDate(week.monday, posten.d);
     const ctx = ctxFuer(dd);
     const befund = kandidatenBefund(sim, posten.d, ctx, { funktion: posten.funktion, adresse: posten.adresse, gewichte });

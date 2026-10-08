@@ -158,9 +158,6 @@ export const DOKUMENT_REFUS = {
   zone_unbekannt:        "Diese Unterschriftszone gibt es auf diesem Dokument nicht.",
   zone_nur_papier:       "Diese Zone wird auf dem Papier unterschrieben.",
   zone_schon_unterschrieben: "Diese Zone ist bereits unterschrieben.",
-  // 08.10.2026 · Wortlaut 452 : le plan a changé après cette version ; signer
-  // ferait signer un état dépassé. La version neuve se tire d'abord.
-  fassung_vom_plan_ueberholt: "Der Wochenplan wurde nach dieser Fassung geändert. Unterschrieben wird erst die neue Fassung mit dem letzten Stand.",
   ohne_person:           "Ohne angemeldete Person wird nicht unterschrieben.",
   ohne_strich:           "Ohne gezeichnete Unterschrift wird nichts gespeichert.",
   nicht_zustaendig:      "Diese Zone unterschreibt nur die Person, die sie auf diesem Dokument betrifft.",

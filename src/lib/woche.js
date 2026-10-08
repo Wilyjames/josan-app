@@ -519,14 +519,7 @@ export function packWeek(w){return {tag:w&&w.tag,monday:revDate(w&&w.monday)?.to
     ...(zeileVon(b.zeile)?{zl:zeileVon(b.zeile)}:{}),
     ...(spurVon(b.spur)?{sp:spurVon(b.spur)}:{}),
     // Concept §8.1 : la Sollbesetzung, clé `sl`, posée seulement si elle existe.
-    ...(sollNormalisieren(b.soll)?{sl:sollNormalisieren(b.soll)}:{})})),
-  // 08.10.2026 · Wortlaut 455, lot E (concept §2.4 et §10) — L'ORDRE MANUEL DES
-  // LIGNES, clé `rf` de la semaine : des identifiants de ligne. Posé seulement
-  // s'il existe ; une semaine sans ordre manuel garde exactement son volume.
-  ...(reihenfolgeNormalisieren(w&&w.reihenfolge)?{rf:reihenfolgeNormalisieren(w.reihenfolge)}:{})};}
-/** L'ordre manuel des lignes, nettoyé, ou `null` s'il n'en reste rien. */
-function reihenfolgeNormalisieren(x){if(!Array.isArray(x))return null;const out=[];
-  for(const v of x){const z=zeileVon(v);if(z&&!out.includes(z))out.push(z);}return out.length?out:null;}
+    ...(sollNormalisieren(b.soll)?{sl:sollNormalisieren(b.soll)}:{})}))};}
 // ============================================================
 //  05.09.2026 · S60 — LA SEMAINE À CINQ CASES TUAIT TOUTE L'APPLICATION.
 //
@@ -630,9 +623,7 @@ export function unpackWeek(x){return {tag:x.tag,monday:x.monday,
     // ont été enregistrées (invariant d'aller-retour sans perte ni gain).
     ...(zeileVon(b.zl)?{zeile:zeileVon(b.zl)}:{}),
     ...(spurVon(b.sp)?{spur:spurVon(b.sp)}:{}),
-    ...(sollNormalisieren(b.sl)?{soll:sollNormalisieren(b.sl)}:{})})),
-  // Lot E : l'ordre manuel n'est RESTITUÉ que s'il a été enregistré.
-  ...(reihenfolgeNormalisieren(x.rf)?{reihenfolge:reihenfolgeNormalisieren(x.rf)}:{})};}
+    ...(sollNormalisieren(b.sl)?{soll:sollNormalisieren(b.sl)}:{})}))};}
 // La forme vide du bloc n'a qu'UNE définition (`leererTag`) : deux copies
 // auraient divergé au premier champ ajouté, et c'est justement l'écart entre
 // la forme promise et la forme relue qui a fait le défaut du 05.09.

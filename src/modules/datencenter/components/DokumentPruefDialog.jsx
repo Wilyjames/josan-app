@@ -31,7 +31,6 @@
 //  divergeraient le jour où l'un des deux se trompe.
 // ============================================================
 import { useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 // S48 (05.09.2026) — une date de validité se lit en allemand, jamais en ISO.
@@ -121,11 +120,11 @@ export default function DokumentPruefDialog({ dok, akteur = "", onStand, onAnfor
               {bearbMeta(dok.bearbStatus || "neu").ic} {tt(bearbMeta(dok.bearbStatus || "neu").label)}</span></div>
 
           <label className="lbl">{tt("Bearbeitungsstand")}
-            <JosanWahl className="inp" data-testid="pruef-status" value={status}
+            <select className="inp" data-testid="pruef-status" value={status}
               onChange={(e) => setStatus(e.target.value)}>
               {BEARB_STATUS.map((st) =>
                 <option key={st} value={st}>{bearbMeta(st).ic + " " + tt(bearbMeta(st).label)}</option>)}
-            </JosanWahl></label>
+            </select></label>
 
           <label className="lbl">{tt("Notiz zur Prüfung")}
             <textarea className="inp ta" rows={3} data-testid="pruef-notiz" value={notiz}

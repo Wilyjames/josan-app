@@ -58,7 +58,7 @@ import { wochenStatus } from "../../modules/bestaetigung/logic.js";
 import { lohnZeilenAus, lohnAnomalien } from "../../modules/lohn/pruefassistent.js";
 import { wasFehlt, idTeile } from "../../modules/zeitbefund/logic.js";
 import { belegungAm } from "../../modules/unterkunft/logic.js";
-import { fahrzeugFuerMitarbeiterAm, mitarbeiterFuerFahrzeugAm, tuevInfo } from "../../modules/fuhrpark/logic.js";
+import { fahrzeugFuerMitarbeiterAm } from "../../modules/fuhrpark/logic.js";
 import { arbzgMessung, ARBZG_MINUTEN } from "../arbzg.js";
 import { bestandJeBaustelle, DRAUSSEN_STATUS } from "../../modules/material/logic.js";
 import { varianteText } from "../zwilling/variante.js";
@@ -938,164 +938,6 @@ function auditProbeDerBaustelle(welt, name) {
   return gruppe("Audit-Probe", "radar", eintraege);
 }
 
-// ============================================================
-//  Wortlaut 455, lot C (08.10.2026) — LES CINQ OBJETS QUI MANQUAIENT AU §2.4 :
-//  le Leistungsnachweis, le véhicule, le mois de paie, le dossier d'une
-//  décision et le document. Même règle que plus haut : chaque groupe appelle
-//  la fonction que l'écran du module appelle déjà, aux mêmes arguments ; une
-//  source absente se dit `quelle_fehlt` ; un lecteur pas encore écrit se dit
-//  `nicht_angeschlossen`, nommé dans NOCH_NICHT.
-// ============================================================
-
-/** LE LN : sa Schicht et ses personnes, jour par jour de sa semaine. */
-function personenDesLn(welt, baustelle, weekTag) {
-  if (!hat(welt, "weeks")) return ungelesen("Schicht und Personen", "zwilling", "quelle_fehlt");
-  const dort = alleEinsaetze(welt.weeks).filter((e) => txt(e.weekTag) === txt(weekTag)
-    && txt(e.baustelle).toLowerCase() === txt(baustelle).toLowerCase() && geplanteSchicht(e));
-  const jeTag = new Map();
-  for (const e of dort) {
-    const d = e.monday ? dayDate(e.monday, e.tag) : null;
-    const k = d ? isoDay(d) : String(e.tag);
-    if (!jeTag.has(k)) jeTag.set(k, new Set());
-    if (txt(e.name)) jeTag.get(k).add(txt(e.name));
-  }
-  const eintraege = [...jeTag.entries()].sort((a, b) => a[0].localeCompare(b[0]))
-    .map(([tag, namen]) => eintrag("Personen an diesem Tag", {
-      namen: [tag, ...namen], zahl: namen.size,
-      ziel: { view: "plan", anker: "wochenplan.gitter" } }));
-  return gruppe("Schicht und Personen", "zwilling", eintraege);
-}
-
-/** LE LN : son état, lu dans la file des LN (`lnWarteschlange`). */
-function standDesLn(welt, baustelle, weekTag) {
-  const alle = lnDossiers(welt);
-  if (alle == null) return ungelesen("Stand des Nachweises", "kette", "quelle_fehlt");
-  const dort = alle.filter((d) => d && txt(d.weekTag) === txt(weekTag)
-    && txt(d.titel).toLowerCase() === txt(baustelle).toLowerCase());
-  const eintraege = dort.map((d) => eintrag("Stand des Leistungsnachweises", {
-    namen: [txt(dossierMeta(d.status).label), txt(d.empfaenger && d.empfaenger.name)].filter(Boolean),
-    ziel: { view: "ln", anker: "ln.warteschlange" } }));
-  return gruppe("Stand des Nachweises", "kette", eintraege);
-}
-
-/** LE VÉHICULE : celui qui le conduit aujourd'hui, par la période du jour. */
-function fahrerDesFahrzeugs(welt, id) {
-  if (!hat(welt, "fzZuordnungen") || !hat(welt, "jetzt")) return ungelesen("Fahrer", "zwilling", "quelle_fehlt");
-  const z = mitarbeiterFuerFahrzeugAm(welt.fzZuordnungen, id, txt(welt.jetzt).slice(0, 10));
-  const ma = z && hat(welt, "stammdaten")
-    ? ((welt.stammdaten.mitarbeiter || []).find((m) => m && m.id === z.mitarbeiterId) || null) : null;
-  const name = txt(ma && ma.name) || txt(z && z.mitarbeiterName);
-  const eintraege = z
-    ? [eintrag("Fährt dieses Fahrzeug", { namen: [name, txt(z.von).slice(0, 10)].filter(Boolean),
-      ziel: { view: "fzzuord", anker: "fuhrpark.zuordnung" } })]
-    : [];
-  return gruppe("Fahrer", "zwilling", eintraege);
-}
-
-/** LE VÉHICULE : son TÜV, jugé par `tuevInfo`, le juge de la Fahrzeugliste. */
-function tuevDesFahrzeugs(welt, id) {
-  if (!hat(welt, "fahrzeuge") || !hat(welt, "jetzt")) return ungelesen("TÜV", "vorschau", "quelle_fehlt");
-  const fz = (welt.fahrzeuge || []).find((f) => f && f.id === id);
-  if (!fz) return gruppe("TÜV", "vorschau", []);
-  const t = tuevInfo(fz.tuevBis, new Date(welt.jetzt));
-  const wort = !t ? "Kein TÜV-Datum eingetragen"
-    : (t.stufe === "ok" ? "TÜV gültig" : (t.stufe === "abgelaufen" ? "TÜV abgelaufen" : "TÜV läuft bald ab"));
-  return gruppe("TÜV", "vorschau", [eintrag(wort, {
-    namen: t ? [txt(fz.tuevBis).slice(0, 10)] : [], ziel: { view: "fzliste", anker: null } })]);
-}
-
-/** LE VÉHICULE : ses protocoles de remise, ses événements et ses coûts, comptés. */
-function akteDesFahrzeugs(welt, id) {
-  const quellen = [["fzProtokolle", "Übergabeprotokolle", "fzprotokoll"], ["fzEreignisse", "Ereignisse", "fzereignis"],
-    ["fzKosten", "Kostenpositionen", "fzkosten"]];
-  if (!quellen.some(([k]) => hat(welt, k))) return ungelesen("Protokolle und Kosten", "radar", "quelle_fehlt");
-  const eintraege = [];
-  for (const [k, wort, view] of quellen) {
-    if (!hat(welt, k)) continue;
-    const n = (welt[k] || []).filter((x) => x && x.fahrzeugId === id).length;
-    eintraege.push(eintrag(wort, { zahl: n, ziel: { view, anker: null } }));
-  }
-  return gruppe("Protokolle und Kosten", "radar", eintraege);
-}
-
-/** Les lignes de paie du mois, par le lecteur du Lohn (`lohnZeilenAus`). */
-const lohnZeilenDesMonats = (welt) => lohnZeilenAus({
-  res: welt.lohnRes, vorschuesse: hat(welt, "vorschuesse") ? welt.vorschuesse : [],
-  kraftstoff: welt.lohnabzuege, statusMap: hat(welt, "statusMap") ? welt.statusMap : null,
-  sd: hat(welt, "stammdaten") ? welt.stammdaten : null,
-});
-
-/** LE MOIS : les personnes décomptées. */
-function personenDesMonats(welt) {
-  if (!hat(welt, "lohnRes") || !hat(welt, "lohnabzuege")) return ungelesen("Personen des Monats", "zwilling", "quelle_fehlt");
-  const namen = new Set(lohnZeilenDesMonats(welt).map((z) => txt(z.name)).filter(Boolean));
-  return gruppe("Personen des Monats", "zwilling", namen.size
-    ? [eintrag("Personen mit Lohnzeilen", { zahl: namen.size, ziel: { view: "lohn", anker: null } })] : []);
-}
-
-/** LE MOIS : les anomalies du Prüfassistent, par type, sur tout le mois. */
-function anomalienDesMonats(welt) {
-  if (!hat(welt, "lohnRes") || !hat(welt, "lohnabzuege")) return ungelesen("Anomalien des Monats", "radar", "quelle_fehlt");
-  const jeTyp = new Map();
-  for (const a of lohnAnomalien(lohnZeilenDesMonats(welt), welt.lohnRegeln || null, welt.jetzt || null)) {
-    const t = txt(a.typ) || "Abweichung";
-    jeTyp.set(t, (jeTyp.get(t) || 0) + 1);
-  }
-  const eintraege = [...jeTyp.entries()].sort((a, b) => a[0].localeCompare(b[0]))
-    .map(([typ, n]) => eintrag("Anomalie dieser Art", { namen: [typ], zahl: n,
-      ziel: { view: "lohn", anker: "lohn.pruefassistent" } }));
-  return gruppe("Anomalien des Monats", "radar", eintraege);
-}
-
-/** LE DOSSIER : la tâche d'origine, telle que la file la porte encore. */
-function ursprungDesDossiers(welt, profil, id) {
-  if (!fileGelesen(welt)) return ungelesen("Ursprung", "kompass", "quelle_fehlt");
-  if (!txt(profil)) return ungelesen("Ursprung", "kompass", "ohne_profil");
-  const e = entscheidungenFuer(profil, welt).find((x) => x && txt(x.id) === txt(id));
-  const eintraege = e
-    ? [eintrag(txt(e.text), { namen: [txt(e.baustelle), txt(e.person)].filter(Boolean),
-      zahl: Number.isFinite(e.anzahl) ? e.anzahl : null, ziel: { view: txt(e.ziel) || null, anker: null } })]
-    : [eintrag("Die Aufgabe steht nicht mehr in der Liste", { ziel: { view: "entscheidungen", anker: null } })];
-  return gruppe("Ursprung", "kompass", eintraege);
-}
-
-/** LE DOSSIER : ce que la même personne ou le même chantier porte encore. */
-function nachbarnDesDossiers(welt, profil, id) {
-  if (!fileGelesen(welt)) return ungelesen("Verwandte Aufgaben", "kompass", "quelle_fehlt");
-  if (!txt(profil)) return ungelesen("Verwandte Aufgaben", "kompass", "ohne_profil");
-  const alle = entscheidungenFuer(profil, welt);
-  const e = alle.find((x) => x && txt(x.id) === txt(id));
-  if (!e) return gruppe("Verwandte Aufgaben", "kompass", []);
-  const gleich = (x) => (txt(e.person) && txt(x.person) && gleicherName(x.person, e.person))
-    || (txt(e.baustelle) && txt(x.baustelle).toLowerCase() === txt(e.baustelle).toLowerCase());
-  const eintraege = alle.filter((x) => x && !x.nichtGemessen && x.id !== e.id && gleich(x))
-    .map((x) => eintrag(txt(x.text), { namen: [txt(x.baustelle), txt(x.person)].filter(Boolean),
-      zahl: Number.isFinite(x.anzahl) ? x.anzahl : null, ziel: { view: txt(x.ziel) || null, anker: null } }));
-  return gruppe("Verwandte Aufgaben", "kompass", eintraege);
-}
-
-/** LE DOCUMENT : sa personne, sa sorte, son échéance ; puis ce qui attend
- *  cette personne dans la file (seulement ce qui la NOMME). */
-function dokumentGruppen(welt, profil, id) {
-  if (!hat(welt, "maDokumente")) {
-    return [ungelesen("Person und Frist", "radar", "quelle_fehlt"), ungelesen("Offene Aufgaben", "kompass", "quelle_fehlt")];
-  }
-  const d = (welt.maDokumente || []).find((x) => x && txt(x.id) === txt(id)) || null;
-  if (!d) return [gruppe("Person und Frist", "radar", [])];
-  const person = txt(d.maName || d.name);
-  const typ = hat(welt, "dokumentTypen") ? (welt.dokumentTypen || []).find((t) => t && t.id === d.typId) : null;
-  const ablauf = txt(d.ablaufAm || d.gueltigBis || d.ablauf).slice(0, 10);
-  const kopf = gruppe("Person und Frist", "radar", [
-    eintrag("Gehört zu", { namen: [person].filter(Boolean), ziel: { view: "dokumente", anker: "dokumente.liste" } }),
-    ...(typ ? [eintrag("Dokumentart", { namen: [txt(typ.name)].filter(Boolean) })] : []),
-    eintrag(ablauf ? "Gültig bis" : "Ohne Ablaufdatum", { namen: ablauf ? [ablauf] : [] }),
-  ]);
-  const aufgaben = person
-    ? aufgabenZu(welt, profil, (e) => !!txt(e.person) && gleicherName(e.person, person))
-    : gruppe("Offene Aufgaben", "kompass", []);
-  return [kopf, aufgaben];
-}
-
 // ------------------------------------------------------------
 //  LES GROUPES ENCORE À BRANCHER (§2.4), NOMMÉS UN PAR UN.
 //
@@ -1109,13 +951,6 @@ const NOCH_NICHT = Object.freeze({
   person: [],
   baustelle: [],
   schicht: [],
-  // Wortlaut 455, lot C : ce que le §2.4 promet et qu'aucun lecteur d'ici ne
-  // sait encore lire sans un second calcul.
-  ln: [["Versionen und Unterschriften", "kette"], ["Lohn zum Nachweis", "radar"]],
-  fahrzeug: [["Fahrten und Fahrgemeinschaft", "zwilling"]],
-  monat: [["Abschluss und Sperren", "radar"], ["Belege", "radar"]],
-  dossier: [["Kette des Dossiers", "kette"]],
-  dokument: [["Wer es verwendet", "radar"]],
 });
 
 const nochNicht = (art) => (NOCH_NICHT[art] || [])
@@ -1128,9 +963,6 @@ const nochNicht = (art) => (NOCH_NICHT[art] || [])
  *
  *  @param objekt `{ art:"person", name }` · `{ art:"baustelle", name }`
  *                · `{ art:"schicht", sid }`
- *                · `{ art:"ln", baustelle, weekTag }` · `{ art:"fahrzeug", id }`
- *                · `{ art:"monat", monat:"AAAA-MM" }` · `{ art:"dossier", id }`
- *                · `{ art:"dokument", id }` (Wortlaut 455, lot C)
  *  @param welt   le monde MESURÉ par l'écran appelant. Une clé absente rend
  *                son groupe `gelesen:false`, jamais un groupe vide.
  *  @param profil le profil dont on emprunte les droits pour lire la file.
@@ -1188,55 +1020,6 @@ export function verbundenFuer(objekt, welt, { profil = null } = {}) {
       materialDerSchicht(welt, sid),
       aufgabenZu(welt, profil, (e) => betrifftSchicht(e, { sid })),
       ...nochNicht("schicht"),
-    ] };
-  }
-
-  // Wortlaut 455, lot C — les cinq objets qui manquaient.
-  const baustelle = txt(objekt && objekt.baustelle);
-  const weekTag = txt(objekt && objekt.weekTag);
-  const id = txt(objekt && objekt.id);
-  const monat = txt(objekt && objekt.monat);
-
-  if (art === "ln" && baustelle && weekTag) {
-    return { objekt: { art, baustelle, weekTag }, gruppen: [
-      personenDesLn(welt, baustelle, weekTag),
-      standDesLn(welt, baustelle, weekTag),
-      lektionenFuer(welt, { kunde: null }),
-      aufgabenZu(welt, profil, (e) => betrifftSchicht(e, { baustelle })),
-      ...nochNicht("ln"),
-    ] };
-  }
-
-  if (art === "fahrzeug" && id) {
-    return { objekt: { art, id }, gruppen: [
-      fahrerDesFahrzeugs(welt, id),
-      tuevDesFahrzeugs(welt, id),
-      akteDesFahrzeugs(welt, id),
-      ...nochNicht("fahrzeug"),
-    ] };
-  }
-
-  if (art === "monat" && /^\d{4}-\d{2}$/.test(monat)) {
-    return { objekt: { art, monat }, gruppen: [
-      personenDesMonats(welt),
-      anomalienDesMonats(welt),
-      aufgabenZu(welt, profil, (e) => /^lohn/.test(txt(e.regel))),
-      ...nochNicht("monat"),
-    ] };
-  }
-
-  if (art === "dossier" && id) {
-    return { objekt: { art, id }, gruppen: [
-      ursprungDesDossiers(welt, profil, id),
-      nachbarnDesDossiers(welt, profil, id),
-      ...nochNicht("dossier"),
-    ] };
-  }
-
-  if (art === "dokument" && id) {
-    return { objekt: { art, id }, gruppen: [
-      ...dokumentGruppen(welt, profil, id),
-      ...nochNicht("dokument"),
     ] };
   }
 

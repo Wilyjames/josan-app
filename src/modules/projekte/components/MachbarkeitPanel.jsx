@@ -16,7 +16,6 @@
 //  partent qu'au clic : un projet qu'on ne simule pas ne coûte rien.
 // ============================================================
 import { useMemo, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { euro, tsLabel } from "../../../lib/format.js";
@@ -139,10 +138,10 @@ export default function MachbarkeitPanel({
           {form.funktionen.map((x, i) => (
             <label key={"f" + i} className="mbk-funktion">{tt("Funktion je Schicht")}
               <span className="kf-lt-akt">
-                <JosanWahl className="inp" value={x.code} onChange={(e) => set({ funktionen: form.funktionen.map((y, j) => j === i ? { ...y, code: e.target.value } : y) })}>
+                <select className="inp" value={x.code} onChange={(e) => set({ funktionen: form.funktionen.map((y, j) => j === i ? { ...y, code: e.target.value } : y) })}>
                   <option value="">{tt("— wählen —")}</option>
                   {FUNKTIONS_KATALOG.map((f) => <option key={f.code} value={f.code}>{f.code} {f.kuerzel}</option>)}
-                </JosanWahl>
+                </select>
                 <input className="inp w-kurz" type="number" min="1" value={x.anzahl} title={tt("Anzahl")}
                   onChange={(e) => set({ funktionen: form.funktionen.map((y, j) => j === i ? { ...y, anzahl: e.target.value } : y) })} />
               </span></label>))}
@@ -261,10 +260,10 @@ export function MachbarkeitSimulation({ lauf, projekt, weeks, sd, verf, antraege
           <Wirtschaft w={ergebnis.wirtschaft} />
           {darfSpeichern && <div className="fgrid no-print pj-abstand mbk-karte mbk-variante" data-anker="machbarkeit.variante">
             <label>{tt("Variante")}
-              <JosanWahl className="inp" value={option} onChange={(e) => setOption(e.target.value)}>
+              <select className="inp" value={option} onChange={(e) => setOption(e.target.value)}>
                 <option value="">{tt("— wählen —")}</option>
                 {verfuegbar.map((o) => <option key={o} value={o}>{tt(varianteText({ option: o }))}</option>)}
-              </JosanWahl></label>
+              </select></label>
             <label>{tt("Grund (Pflicht)")}
               <input className="inp" value={grund} onChange={(e) => setGrund(e.target.value)} /></label>
             <div className="fakt">

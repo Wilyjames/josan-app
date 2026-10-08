@@ -11,7 +11,6 @@
 //    · defizit     — Defizit-Analyse : mesures + chiffres (Wortlaut §20)
 // ============================================================
 import { useMemo, useState, useEffect } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { queryClient } from "../../../data/queryClient.js";
 import { tt, activeLocale } from "../../../i18n.js";
@@ -644,9 +643,9 @@ function ZuordnungItem({ kp, namen, onEntscheide, erledigt, darf = true, gewaehl
       )}
       {manuell && (
         <div className="st-actions">
-          <JosanWahl className="inp" value={bs} onChange={(e) => setBs(e.target.value)}>
+          <select className="inp" value={bs} onChange={(e) => setBs(e.target.value)}>
             {namen.map((n) => <option key={n} value={n}>{n}</option>)}
-          </JosanWahl>
+          </select>
           {/* S38 (11.09.2026) — le sélecteur peut être vide (aucun nom à
               proposer) : le bouton nomme ce qui manque au lieu de griser. */}
           <button className="btn ok" disabled={!bs} title={bs ? "" : tt("Zuerst eine Baustelle wählen")}
@@ -1077,9 +1076,9 @@ export function RentabilitaetTab({ ctx, goto }) {
               la replie avec sa gouttiere et ses cibles de 44 px. */}
           <div className="sec-act kf-lt-akt">
             <label className="st-sortl">{tt("Sortierung")}
-              <JosanWahl className="inp" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
+              <select className="inp" value={sortBy} onChange={(e) => setSortBy(e.target.value)}>
                 {SORT_FELDER.map((f) => <option key={f} value={f}>{tt(sortLabel(f))}</option>)}
-              </JosanWahl>
+              </select>
             </label>
             <button className="btn" onClick={pdf} title={tt("Premium-PDF (Navy/Gold, Kopf & Logo)")}>{tt("PDF")}</button>
             <button className="btn" onClick={excel} title={tt("Premium-Excel mit Summenformeln")}>{tt("Excel")}</button>
@@ -1357,9 +1356,9 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
           <div className="hint">{tt("Der Statistiker bleibt flexibel: eigene Kosten und freie Kategorien zusätzlich zu den Kosten aus den Abteilungen.")}</div>
           <div className="st-form">
             <label>{tt("Kategorie")}
-              <JosanWahl className="inp" value={form.kategorie} onChange={(e) => setForm({ ...form, kategorie: e.target.value })}>
+              <select className="inp" value={form.kategorie} onChange={(e) => setForm({ ...form, kategorie: e.target.value })}>
                 {EIGEN_KATEGORIEN.map((k) => <option key={k} value={k}>{kostenKategorieLabel(k)}</option>)}
-              </JosanWahl>
+              </select>
             </label>
             {form.kategorie === "frei" && (
               <label>{tt("Freie Kategorie")}
@@ -1370,12 +1369,12 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
               <input className="inp" value={form.bezeichnung} onChange={(e) => setForm({ ...form, bezeichnung: e.target.value })} />
             </label>
             <label>{tt("Kostenart")}
-              <JosanWahl className="inp" value={form.satzModus}
+              <select className="inp" value={form.satzModus}
                 onChange={(e) => setForm({ ...form, satzModus: e.target.value,
                   ...(e.target.value === "satz" ? { baustelle: "", verteilungsregel: form.verteilungsregel === "direkt" ? "pro_kopf_tag" : form.verteilungsregel } : {}) })}>
                 <option value="betrag">{tt("Fester Betrag")}</option>
                 <option value="satz">{tt("Satz (auto berechnet)")}</option>
-              </JosanWahl>
+              </select>
             </label>
             {form.satzModus === "satz" ? <>
               {/* 04.09.2026, audit des champs (R1) — UN CHIFFRE S'ALIGNE À
@@ -1387,9 +1386,9 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
                 <input className="inp num" inputMode="decimal" value={form.satz} onChange={(e) => setForm({ ...form, satz: e.target.value })} />
               </label>
               <label>{tt("Einheit")}
-                <JosanWahl className="inp" value={form.einheit} onChange={(e) => setForm({ ...form, einheit: e.target.value })}>
+                <select className="inp" value={form.einheit} onChange={(e) => setForm({ ...form, einheit: e.target.value })}>
                   {EINHEIT.map((u) => <option key={u} value={u}>{einheitLabel(u)}</option>)}
-                </JosanWahl>
+                </select>
               </label>
             </> : (
               <label>{tt("Betrag")} (€)
@@ -1400,10 +1399,10 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
               <DatumFeld className="inp" value={form.datum} onChange={(e) => setForm({ ...form, datum: e.target.value })} />
             </label>
             <label>{tt("Baustelle")}
-              <JosanWahl className="inp" value={form.baustelle} disabled={form.satzModus === "satz"} onChange={(e) => setForm({ ...form, baustelle: e.target.value })}>
+              <select className="inp" value={form.baustelle} disabled={form.satzModus === "satz"} onChange={(e) => setForm({ ...form, baustelle: e.target.value })}>
                 <option value="">{tt("— Pauschal / global —")}</option>
                 {namen.map((n) => <option key={n} value={n}>{n}</option>)}
-              </JosanWahl>
+              </select>
             </label>
             {/* 11.08 · DÉFAUT n°79 — LE FORMULAIRE N'OFFRAIT QUE 4 DES 7 MODES.
                 La liste était RECOPIÉE ici, à la main. Le moteur en porte sept
@@ -1416,7 +1415,7 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
                 huitième mode ajouté au moteur apparaîtra ici sans que
                 personne n'y pense. */}
             <label>{tt("Verteilung")}
-              <JosanWahl className="inp" value={form.verteilungsregel} onChange={(e) => setForm({ ...form, verteilungsregel: e.target.value })}>
+              <select className="inp" value={form.verteilungsregel} onChange={(e) => setForm({ ...form, verteilungsregel: e.target.value })}>
                 {KOSTEN_WIRKUNG
                   // Un TAUX (€/Einsatztag, €/Einsatz) se calcule sur la base de
                   // la période : le diriger vers UNE Baustelle, ou le découper
@@ -1426,7 +1425,7 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
                     <option key={w} value={WIRKUNG_META[w].regel}>
                       {WIRKUNG_META[w].ic} {tt(WIRKUNG_META[w].label)}
                     </option>))}
-              </JosanWahl>
+              </select>
             </label>
             {form.verteilungsregel === "aufteilen" && (
               <div className="kf-lt-form st-aufteilung">
@@ -1436,11 +1435,11 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
                      (`.drow .w150{width:100%}`), la liste des Baustellen prend
                      toute la largeur avec `.grow` au lieu d'un flex:1 en dur. */
                   <div key={i} className="drow st-aufteilung-z">
-                    <JosanWahl className="inp grow" value={a.baustelle}
+                    <select className="inp grow" value={a.baustelle}
                       onChange={(e) => setForm({ ...form, aufteilung: form.aufteilung.map((x, j) => j === i ? { ...x, baustelle: e.target.value } : x) })}>
                       <option value="">{tt("— Baustelle —")}</option>
                       {namen.map((n) => <option key={n} value={n}>{n}</option>)}
-                    </JosanWahl>
+                    </select>
                     {/* 04.09.2026, audit des champs (R8) — une largeur nommée
                         en `ch` au lieu de 80 px : 1 à 3 chiffres, et sous
                         390 px le champ ne déborde plus de sa ligne. */}
@@ -1475,9 +1474,9 @@ function KostenTab({ st, data, toast, drole = "statistiker", schreibRechte = nul
                 <DatumFeld className="inp" value={form.bis} onChange={(e) => setForm({ ...form, bis: e.target.value })} /></label>
             </>}
             <label>{tt("Rhythmus")}
-              <JosanWahl className="inp" value={form.rhythmus} onChange={(e) => setForm({ ...form, rhythmus: e.target.value })}>
+              <select className="inp" value={form.rhythmus} onChange={(e) => setForm({ ...form, rhythmus: e.target.value })}>
                 {RHYTHMUS.map((r) => <option key={r} value={r}>{tt(rhythmusLabel(r))}</option>)}
-              </JosanWahl>
+              </select>
             </label>
             {form.rhythmus !== "einmalig" && (
               <label>{tt("Läuft bis (optional)")}
@@ -1710,7 +1709,7 @@ function DefizitTab({ ctx }) {
           <span className="sec-t">{tt("DEFIZIT-ANALYSE")}</span>
           <span className="grow" />
           <div className="sec-act kf-lt-akt">
-            <JosanWahl className="inp w-text" value={sel} onChange={(e) => setSel(e.target.value)}>
+            <select className="inp w-text" value={sel} onChange={(e) => setSel(e.target.value)}>
               {/* n°87 : le même verdict à deux branches vivait ici. Le
                   sélecteur affichait « ▲ FINALTEST-BAU-003 (-3348,26 €) » —
                   une flèche montante devant une perte. Trois états, trois
@@ -1718,7 +1717,7 @@ function DefizitTab({ ctx }) {
               {zeilen.map((r) => <option key={r.baustelle} value={r.baustelle}>
                 {(r.defizit ? "▼ " : r.erloesFehlt ? "◻ " : "▲ ") + r.baustelle} ({eur(r.gewinn)})
               </option>)}
-            </JosanWahl>
+            </select>
           </div>
         </div>
         <div className="sec-b">

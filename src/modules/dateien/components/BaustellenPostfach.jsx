@@ -11,7 +11,6 @@
 //  et comme vue autonome avec sélecteur de chantier pour les profils habilités.
 // ============================================================
 import { useEffect, useMemo, useRef, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import DokumentWaehler from "../../datencenter/components/DokumentWaehler.jsx";
 import { tt, activeLocale } from "../../../i18n.js";
@@ -420,17 +419,17 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
       <div className="kf-lt-akt feld-reihe" style={{ display: typ === "foto" ? "none" : "flex", marginBottom: 10 }}>
         <label className="lbl">
           {tt("Baustelle (Name)")}
-          <JosanWahl className="inp w-text" value={zielName} onChange={(e) => setZielName(e.target.value)} disabled={busy}>
+          <select className="inp w-text" value={zielName} onChange={(e) => setZielName(e.target.value)} disabled={busy}>
             <option value="">{tt("— alle Baustellen —")}</option>
             {alleNamen.map((n) => <option key={n} value={n}>{n}</option>)}
-          </JosanWahl>
+          </select>
         </label>
         <label className="lbl">
           {tt("A-Nummer")}
-          <JosanWahl className="inp w-kurz" value={zielAnr} onChange={(e) => setZielAnr(e.target.value)} disabled={busy}>
+          <select className="inp w-kurz" value={zielAnr} onChange={(e) => setZielAnr(e.target.value)} disabled={busy}>
             <option value="">{tt("— alle A-Nr —")}</option>
             {alleAnrs.map((a) => <option key={a} value={a}>{a}</option>)}
-          </JosanWahl>
+          </select>
         </label>
       </div>
 
@@ -474,14 +473,14 @@ function AktionenPanel({ kasten, week, weeks, akteur, drole, rechnreg, updateWee
         <div className="drow" style={{ gap: 10, flexWrap: "wrap" }}>
           {nummern.length ? (
             <>
-              <JosanWahl className="inp grow w-text" value={nr} onChange={(e) => setNr(e.target.value)} disabled={busy}>
+              <select className="inp grow w-text" value={nr} onChange={(e) => setNr(e.target.value)} disabled={busy}>
                 <option value="">{tt("Rechnungs-Nr. aus Ausgangstabelle wählen…")}</option>
                 {nummern.map((r) => (
                   <option key={r.nr} value={r.nr}>
                     {`Nr. ${r.nr}`}{r.eingNetto != null ? ` · ${eur(r.eingNetto)}` : ""}{r.kunde ? ` · ${r.kunde}` : ""}
                   </option>
                 ))}
-              </JosanWahl>
+              </select>
               {/* S38 (11.09.2026) — rattacher une facture, c'est de l'ARGENT
                   posé sur un chantier : le bouton dit ce qui manque, et la
                   phrase reprend celle que le sélecteur affiche déjà. */}
@@ -1050,13 +1049,13 @@ export default function BaustellenPostfach(props) {
           </label>
           <label className="lbl grow">
             🗂 {tt("Baustelle")}
-            <JosanWahl className="inp w-text" value={sel} onChange={(e) => setSel(e.target.value)}>
+            <select className="inp w-text" value={sel} onChange={(e) => setSel(e.target.value)}>
               {gefiltert.map((b) => (
                 <option key={b.key} value={b.key}>
                   {b.title}{b.von ? ` · ${dateLabel(b.von)}` : ""}{b.kunde ? ` · ${b.kunde}` : ""}
                 </option>))}
               {!gefiltert.length && <option value="">{tt("Keine Treffer")}</option>}
-            </JosanWahl>
+            </select>
           </label>
           {suche && <span className="fns">{gefiltert.length}/{baustellen.length}</span>}
           {embedded && onClose && <button className="btn-ghost" style={{ marginLeft: "auto" }} onClick={onClose}>✕ {tt("Schließen")}</button>}
@@ -1331,13 +1330,13 @@ export default function BaustellenPostfach(props) {
                         ↪ {tt("verschieben")}</button>}
                     {canFoto && kannSchreiben && umzugFoto && umzugFoto.id === f.id && (
                       <div className="drow" style={{ marginTop: 4 }}>
-                        <JosanWahl className="inp sm" data-testid={"foto-ziel-" + f.id}
+                        <select className="inp sm" data-testid={"foto-ziel-" + f.id}
                           value={umzugFoto.ziel}
                           onChange={(e) => setUmzugFoto({ id: f.id, ziel: e.target.value })}>
                           {umzugZiele.map((b) => (
                             <option key={b.key} value={b.key}>
                               {b.title}{b.von ? " · " + dateLabel(b.von) : ""}</option>))}
-                        </JosanWahl>
+                        </select>
                         <button className="btn-dark sm"
                           data-testid={"foto-umzug-ok-" + f.id}
                           disabled={!umzugFoto.ziel}

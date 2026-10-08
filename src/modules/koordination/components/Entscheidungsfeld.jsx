@@ -42,7 +42,6 @@
 //  encore dans cette base.
 // ============================================================
 import { useCallback, useMemo, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { clean } from "../../../lib/format.js";
 import { dateLabel } from "../../../lib/dates.js";
@@ -190,7 +189,7 @@ function DelegierBox({ eintrag, rollen, onAbbrechen, onDelegieren, busy }) {
       <label className="ef-box-l" htmlFor={`ef-rolle-${eintrag.id}`}>
         {tt("An welche Abteilung geht die Aufgabe?")}
       </label>
-      <JosanWahl
+      <select
         id={`ef-rolle-${eintrag.id}`}
         className="ef-box-f"
         value={rolle}
@@ -200,7 +199,7 @@ function DelegierBox({ eintrag, rollen, onAbbrechen, onDelegieren, busy }) {
         {rollen.map((r) => (
           <option key={r} value={r}>{`${DROLE_IC[r] || ""} ${tt(DROLE_LABEL[r] || r)}`.trim()}</option>
         ))}
-      </JosanWahl>
+      </select>
       <div className="ef-box-akt">
         <button
           type="button"

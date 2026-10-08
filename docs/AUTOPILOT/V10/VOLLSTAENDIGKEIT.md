@@ -1,4 +1,4 @@
-# V10 · ÉTAT DE LA COMPLÉTUDE (généré le 2026-10-08)
+# V10 · ÉTAT DE LA COMPLÉTUDE (généré le 2026-09-12)
 
 Le garde énumère ce que la fusion doit revendiquer et le compare à la
 table de répartition (ZUTEILUNG.json). ROUGE tant qu'un élément est
@@ -7,42 +7,40 @@ orphelin : la complétude se conquiert, elle ne s'affirme pas.
 | garde | à revendiquer | revendiqués | orphelins | verdict |
 |---|---|---|---|---|
 | G1 · TESTs du ledger A | 100 | 100 | 0 | VERT |
-| G4 · entrées du Wortlaut | 444 | 246 | 198 | ROUGE |
+| G4 · entrées du Wortlaut | 197 | 169 | 28 | ROUGE |
 | G6 · défauts n155..n<NNN> | 189 | 189 | 0 | VERT |
 | G7 · fins ouvertes (RESERVE) | 30 | 30 | 0 | VERT |
-| G8 · portes d'écriture avec écran | 398 | 382 | 16 | ROUGE |
+| G8 · portes d'écriture avec écran | 354 | 340 | 14 | ROUGE |
 
 G2 et G3 se vérifient dossier par dossier (formulaire) ; G5 par les
 balayages, quand la répartition aura commencé.
 
-**G8 · un écran par porte** — 398 portes d'écriture, 16 sans écran, 179 sans garde de rôle chez l'appelant, 7 tolérées (docs/AUTOPILOT/V10/G8-BEKANNT.json).
+**G8 · un écran par porte** — 354 portes d'écriture, 14 sans écran, 161 sans garde de rôle chez l'appelant, 7 tolérées (docs/AUTOPILOT/V10/G8-BEKANNT.json).
 
 Portes d'écriture SANS ÉCRAN (G8) :
 
-- `dokumentation/dokumentationRepository.monatArchivieren` — src/modules/dokumentation/repository.js:1104
-- `fahrgemeinschaft/fahrgemeinschaftRepository.mitarbeiterEntfernt` — src/modules/fahrgemeinschaft/repository.js:386
-- `fahrgemeinschaft/fahrgemeinschaftRepository.fahrerAusgefallen` — src/modules/fahrgemeinschaft/repository.js:447
-- `fahrgemeinschaft/fahrgemeinschaftRepository.fahrerZurueck` — src/modules/fahrgemeinschaft/repository.js:478
-- `fahrgemeinschaft/fahrgemeinschaftenRepository.mitarbeiterEntfernt` — src/modules/fahrgemeinschaft/repository.js:940
-- `fahrgemeinschaft/fahrgemeinschaftenRepository.fahrerAusgefallen` — src/modules/fahrgemeinschaft/repository.js:1016
-- `fahrgemeinschaft/fahrgemeinschaftenRepository.fahrerZurueck` — src/modules/fahrgemeinschaft/repository.js:1053
-- `lohn/lohnRepository.dokumentSperre` — src/modules/lohn/repository.js:484
-- `lohn/lohnRepository.klaerungSperre` — src/modules/lohn/repository.js:513
-- `lohn/lohnRepository.ohneSatzSperre` — src/modules/lohn/repository.js:531
-- `material/materialRepository.mitarbeiterEntfernt` — src/modules/material/repository.js:2318
-- `todo/todoRepository.aufgabeErinnerungenSenden` — src/modules/todo/repository.js:97
-- `todo/todoRepository.aufgabeErinnerungenZuruecknehmen` — src/modules/todo/repository.js:131
-- `todo/todoRepository.erinnerungsBuch` — src/modules/todo/repository.js:158
-- `unterkunft/unterkunftRepository.mitarbeiterEntfernt` — src/modules/unterkunft/repository.js:679
-- `lib/files.js.dateiEntfernen` — src/lib/files.js:109
+- `dokumentation/dokumentationRepository.archivieren` — src/modules/dokumentation/repository.js:984
+- `dokumentation/dokumentationRepository.monatArchivieren` — src/modules/dokumentation/repository.js:1033
+- `fahrgemeinschaft/fahrgemeinschaftRepository.mitarbeiterEntfernt` — src/modules/fahrgemeinschaft/repository.js:358
+- `fahrgemeinschaft/fahrgemeinschaftRepository.fahrerAusgefallen` — src/modules/fahrgemeinschaft/repository.js:419
+- `fahrgemeinschaft/fahrgemeinschaftRepository.fahrerZurueck` — src/modules/fahrgemeinschaft/repository.js:449
+- `fahrgemeinschaft/fahrgemeinschaftenRepository.mitarbeiterEntfernt` — src/modules/fahrgemeinschaft/repository.js:869
+- `fahrgemeinschaft/fahrgemeinschaftenRepository.fahrerAusgefallen` — src/modules/fahrgemeinschaft/repository.js:945
+- `fahrgemeinschaft/fahrgemeinschaftenRepository.fahrerZurueck` — src/modules/fahrgemeinschaft/repository.js:981
+- `lohn/lohnRepository.dokumentSperre` — src/modules/lohn/repository.js:431
+- `lohn/lohnRepository.klaerungSperre` — src/modules/lohn/repository.js:460
+- `lohn/lohnRepository.ohneSatzSperre` — src/modules/lohn/repository.js:478
+- `material/materialRepository.mitarbeiterEntfernt` — src/modules/material/repository.js:1792
+- `unterkunft/unterkunftRepository.mitarbeiterEntfernt` — src/modules/unterkunft/repository.js:621
+- `lib/files.js.dateiEntfernen` — src/lib/files.js:100
 
 ## G4 · entrées du Wortlaut : orphelins
 
-189 · 190 · 191 · 192 · 193 · 194 · 195 · 196 · 197 · 199 · 200 · 201 · 202 · 203 · 204 · 205 · 206 · 207 · 208 · 211 · 215 · 217 · 218 · 219 · 220 · 221 · 222 · 223 · 224 · 225 · 226 · 227 · 228 · 229 · 230 · 231 · 232 · 233 · 234 · 235 · 236 · 237 · 238 · 239 · 240 · 241 · 242 · 243 · 244 · 245 · 246 · 247 · 248 · 249 · 250 · 251 · 252 · 254 · 255 · 256 · 257 · 258 · 259 · 260 · 262 · 263 · 264 · 265 · 266 · 267 · 268 · 269 · 270 · 271 · 273 · 274 · 275 · 276 · 277 · 278 · 279 · 280 · 281 · 285 · 286 · 287 · 288 · 289 · 290 · 291 · 292 · 293 · 294 · 295 · 296 · 297 · 298 · 299 · 300 · 301 · 302 · 303 · 304 · 305 · 306 · 307 · 308 · 309 · 310 · 311 · 312 · 313 · 314 · 317 · 318 · 319 · 320 · 321 · 322 · 323 · 324 · 325 · 327 · 328 · 329 · 330 · 331 · 332 · 333 · 334 · 336 · 337 · 338 · 339 · 340 · 341 · 343 · 344 · 345 · 346 · 347 · 348 · 349 · 350 · 351 · 357 · 360 · 361 · 363 · 364 · 365 · 366 · 367 · 368 · 371 · 372 · 373 · 376 · 377 · 378 · 388 · 389 · 390 · 391 · 392 · 393 · 395 · 408 · 410 · 413 · 430 · 435 · 436 · 437 · 441 · 446 · 447 · 448 · 449 · 450 · 451 · 452 · 453 · 454 · 455 · 456 · 457 · 458 · 459 · 460 · 461 · 462 · 463 · 464 · 465 · 466 · 467 · 468
+189 · 190 · 191 · 192 · 193 · 194 · 195 · 196 · 197 · 198 · 199 · 200 · 201 · 202 · 203 · 204 · 205 · 206 · 207 · 208 · 209 · 210 · 211 · 212 · 213 · 214 · 215 · 216
 
 ## G8 · portes d'écriture avec écran : orphelins
 
-dokumentation/dokumentationRepository.monatArchivieren · fahrgemeinschaft/fahrgemeinschaftRepository.mitarbeiterEntfernt · fahrgemeinschaft/fahrgemeinschaftRepository.fahrerAusgefallen · fahrgemeinschaft/fahrgemeinschaftRepository.fahrerZurueck · fahrgemeinschaft/fahrgemeinschaftenRepository.mitarbeiterEntfernt · fahrgemeinschaft/fahrgemeinschaftenRepository.fahrerAusgefallen · fahrgemeinschaft/fahrgemeinschaftenRepository.fahrerZurueck · lohn/lohnRepository.dokumentSperre · lohn/lohnRepository.klaerungSperre · lohn/lohnRepository.ohneSatzSperre · material/materialRepository.mitarbeiterEntfernt · todo/todoRepository.aufgabeErinnerungenSenden · todo/todoRepository.aufgabeErinnerungenZuruecknehmen · todo/todoRepository.erinnerungsBuch · unterkunft/unterkunftRepository.mitarbeiterEntfernt · lib/files.js.dateiEntfernen
+dokumentation/dokumentationRepository.archivieren · dokumentation/dokumentationRepository.monatArchivieren · fahrgemeinschaft/fahrgemeinschaftRepository.mitarbeiterEntfernt · fahrgemeinschaft/fahrgemeinschaftRepository.fahrerAusgefallen · fahrgemeinschaft/fahrgemeinschaftRepository.fahrerZurueck · fahrgemeinschaft/fahrgemeinschaftenRepository.mitarbeiterEntfernt · fahrgemeinschaft/fahrgemeinschaftenRepository.fahrerAusgefallen · fahrgemeinschaft/fahrgemeinschaftenRepository.fahrerZurueck · lohn/lohnRepository.dokumentSperre · lohn/lohnRepository.klaerungSperre · lohn/lohnRepository.ohneSatzSperre · material/materialRepository.mitarbeiterEntfernt · unterkunft/unterkunftRepository.mitarbeiterEntfernt · lib/files.js.dateiEntfernen
 
 <!-- 03.09.2026 ~21h, COULOIR C (le calcul pur) : QUATRIEME effacement de
      l ANNEXE ci-dessous, par la relance de mesure de ce couloir

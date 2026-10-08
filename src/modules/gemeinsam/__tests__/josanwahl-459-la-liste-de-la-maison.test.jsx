@@ -80,29 +80,6 @@ describe("UNIT · l'état fermé, rendu", () => {
     expect(m).toContain('aria-haspopup="listbox"');
   });
 
-  it("TOUT accessoire inconnu passe quand même : rien ne disparaît en silence", () => {
-    // 08.10.2026 — c'est le defaut qui a arrete TROIS agents de conversion sur
-    // quatre. Le composant ne transmettait qu'une liste fixe d'accessoires et
-    // supprimait le reste sans un mot : un `style`, et quatorze `data-testid`
-    // que des bancs et des sondes lisent pour trouver l'element. Les agents ont
-    // refuse de convertir plutot que de perdre un attribut, et ils ont eu
-    // raison. Un remplacant qui se dit « exactement comme un select » porte
-    // TOUT ce qu'on lui donne, y compris ce qu'il ne comprend pas.
-    const m = renderToStaticMarkup(h(JosanWahl, {
-      value: "a", id: "x1", title: "T", "aria-label": "L", "data-anker": "an.cre",
-      "data-testid": "uk-bett-7", name: "feld", required: true, style: { margin: "0 12px" },
-    }, TROIS));
-    for (const attendu of ['id="x1"', 'title="T"', 'aria-label="L"', 'data-anker="an.cre"',
-      'data-testid="uk-bett-7"', 'name="feld"', "required", "margin:0 12px"]) {
-      expect(m, attendu + " a disparu").toContain(attendu);
-    }
-  });
-
-  it("témoin positif du balayage ci-dessus : il verrait un attribut manquer", () => {
-    const m = renderToStaticMarkup(h(JosanWahl, { value: "a" }, TROIS));
-    expect(m).not.toContain('data-testid="uk-bett-7"');
-  });
-
   it("désactivé, le bouton l'est aussi : l'écran ne promet pas un geste impossible", () => {
     expect(rendu({ value: "a", disabled: true })).toContain("disabled");
   });

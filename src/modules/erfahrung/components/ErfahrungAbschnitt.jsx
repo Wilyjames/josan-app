@@ -44,7 +44,6 @@
 //  forcé l'un des deux contrôles à regarder ailleurs que là où l'écran vit.
 // ============================================================
 import { useMemo, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { telHref } from "../../../lib/kontakt.js";
@@ -255,11 +254,11 @@ function Festhalten({ erfahrung, onSchreiben }) {
           </label>))
         : <p className="sm-leer">{tt("Diese Situation nennt weder Kunde noch Material noch Unterkunft — eine Lehre braucht einen Geltungsbereich.")}</p>}
       <label className="lbl" htmlFor={"erf-aktion-" + erfahrung.bereich}>{tt("Vorgeschlagene Aktion")}</label>
-      <JosanWahl id={"erf-aktion-" + erfahrung.bereich} className="inp" value={aktion}
+      <select id={"erf-aktion-" + erfahrung.bereich} className="inp" value={aktion}
         data-anker="erfahrung.festhalten-aktion" onChange={(e) => setAktion(e.target.value)}>
         <option value="">{tt("keine")}</option>
         {aktionenHier.map(([code, a]) => <option key={code} value={code}>{tt(a.label)}</option>)}
-      </JosanWahl>
+      </select>
       <span className="lbl">{tt("Quelle")}</span>
       {kandidaten.length
         ? kandidaten.map((q, i) => (

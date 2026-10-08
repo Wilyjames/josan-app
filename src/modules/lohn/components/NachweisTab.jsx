@@ -6,7 +6,6 @@
 //  à partir du premier mois tenu ici) et reste mémorisé.
 // ============================================================
 import { useMemo, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
@@ -292,16 +291,16 @@ export default function NachweisTab({ einsaetze, sd, ist = {}, toast, suche, bef
         <div className="sec-b">
           <div className="hint no-print">{tt("Das offizielle Vorlage-Nachweis, von der App gefüllt — je Mitarbeiter, je Monat, mit SEINEN Werten. Storniert, gelöscht oder nicht bestätigt: erscheint hier nie.")}</div>
           <div className="kf-lt-akt no-print" style={{ marginTop: 8, flexWrap: "wrap", gap: 6 }}>
-            <JosanWahl className="inp w-text" value={name} onChange={(e) => setName(e.target.value)}>
+            <select className="inp w-text" value={name} onChange={(e) => setName(e.target.value)}>
               <option value="">{tt("— Mitarbeiter wählen —")}</option>
               {/* Bloc 11 : la recherche globale filtre aussi le Nachweis/AZK. */}
               {(sd.mitarbeiter || [])
                 .filter((m) => !suche || String(m.name || "").toLowerCase().includes(String(suche).toLowerCase()))
                 .map((m) => <option key={m.id} value={m.name}>{m.name}</option>)}
-            </JosanWahl>
-            <JosanWahl className="inp" value={monat} onChange={(e) => setMonat(e.target.value)}>
+            </select>
+            <select className="inp" value={monat} onChange={(e) => setMonat(e.target.value)}>
               {monate.map((m) => <option key={m} value={m}>{monthLabel(m)}</option>)}
-            </JosanWahl>
+            </select>
             <label className="fns" title={tt("Kette automatisch: das NEU des Vormonats fließt hierher; eine Hand-Eingabe hat Vorrang; Feld leeren = zurück zur automatischen Kette")}>
               {tt("AZK Vormonat (h)")}{" "}
               {/* 04.09 — RÈGLE (3) / R8 : largeur nommée en `ch` au lieu d'un

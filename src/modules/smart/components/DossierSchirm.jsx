@@ -32,7 +32,6 @@
 //  ce qui rend le texte traduisible dans les six langues.
 // ============================================================
 import { useState } from "react";
-import DatumFeld from "../../../components/DatumFeld.jsx";
 import { tt } from "../../../i18n.js";
 import { DOSSIER_GRUND, dossierStandLesen } from "../../../lib/smart/dossier.js";
 import { dimensionWort } from "../../../lib/smart/dimensionen.js";
@@ -40,12 +39,6 @@ import { dimensionWort } from "../../../lib/smart/dimensionen.js";
 // de la maison pour les sources, la couche et la provenance vivent dans un
 // seul fichier, que la Herkunft peut relire aussi.
 import { quelleWort, schichtWort, herkunftTeile } from "../../../lib/smart/quellenWorte.js";
-// Wortlaut 454 : le dossier qui DURE. Son état, ses décisions et ses gestes
-// viennent du registre (`lib/smart/dossierBestand.js`) ; la page ne décide
-// d'aucun geste qu'elle offre, elle montre ceux que la règle rend.
-import { DOSSIER_STAND, DOSSIER_STAND_WORT, dossierGesten } from "../../../lib/smart/dossierBestand.js";
-import { berlinZeit, berlinDatum } from "../../../lib/dates.js";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 
 /** Une section repliable. Fermée d'office quand elle n'a rien à montrer : on
  *  ne fait pas déplier une liste vide à quelqu'un qui cherche un fait.
@@ -80,211 +73,9 @@ function Ungelesen({ grund }) {
   );
 }
 
-// ============================================================
-//  WORTLAUT 454 — L'ÉTAT DU DOSSIER, EN TÊTE.
-//  Ce qu'on cherche en ouvrant un dossier : est-il ouvert, attend-il
-//  quelqu'un, qui l'a fermé et avec quels mots. Une ligne, un mot d'état,
-//  les dates en heure de Berlin, et rien de calculé ici.
-// ============================================================
-const ENTSCHEIDUNG_ART_WORT = {
-  entscheidung: "Entscheidung", aufschub: "Aufschub", loesung: "Lösung bestätigt",
-  wieder: "Wieder geöffnet", relais: "Weitergegeben an",
-};
-
-function Zustand({ akte, ausAkte }) {
-  const a = akte;
-  return (
-    <div className={`ds-zustand ds-zustand-${a.stand}`} data-anker="dossier.zustand">
-      <div className="ds-zustand-zeile">
-        <span className={`ds-stand-chip ds-stand-${a.stand}`}>{tt(DOSSIER_STAND_WORT[a.stand] || a.stand)}</span>
-        <span className="ds-name">{tt("Dossier")} <span className="ds-zahl">{a.nr || 1}</span></span>
-        {!!a.angelegtAm && <span className="ds-zeit">{tt("angelegt am")} {berlinZeit(a.angelegtAm)}</span>}
-      </div>
-      {a.stand !== DOSSIER_STAND.ERLEDIGT && a.loesung && (
-        <div className="ds-zustand-satz ds-zustand-loesung" data-anker="dossier.loesung">
-          <b>{tt("Lösung festgestellt")}</b>
-          {!!a.loesung.festgestelltAm && <span className="ds-zeit">{berlinZeit(a.loesung.festgestelltAm)}</span>}
-          <span className="ds-grund">{tt("Der Fakt steht nicht mehr in der Liste, und seine Quelle hat geantwortet. Bestätige die Lösung, oder entscheide anders.")}</span>
-        </div>
-      )}
-      {a.stand === DOSSIER_STAND.AUFGESCHOBEN && a.aufschub && (
-        <div className="ds-zustand-satz" data-anker="dossier.vertagt">
-          <b>{tt("Aufgeschoben bis")}</b> <span className="ds-zeit">{berlinDatum(a.aufschub.bis)}</span>
-          {!!a.aufschub.grund && <span className="ds-grund">{a.aufschub.grund}</span>}
-          {!!a.aufschub.wer && <span className="ds-name">{a.aufschub.wer}</span>}
-        </div>
-      )}
-      {a.stand === DOSSIER_STAND.ERLEDIGT && a.abschluss && (
-        <div className="ds-zustand-satz ds-zustand-erledigt" data-anker="dossier.erledigt-vermerk">
-          <b>{tt(a.abschluss.art === "loesung" ? "Erledigt: Lösung bestätigt" : "Erledigt durch Entscheidung")}</b>
-          {!!a.abschluss.am && <span className="ds-zeit">{berlinZeit(a.abschluss.am)}</span>}
-          {!!a.abschluss.wer && <span className="ds-name">{a.abschluss.wer}</span>}
-          {!!a.abschluss.text && <span className="ds-wortlaut">{a.abschluss.text}</span>}
-        </div>
-      )}
-      {ausAkte && (
-        <div className="ds-zustand-hinweis" data-anker="dossier.aus-akte">
-          {tt("Der Fakt steht nicht mehr in der Liste. Gezeigt wird der zuletzt gelesene Stand.")}
-        </div>
-      )}
-    </div>
-  );
-}
-
-/** Demain, au format de la boîte de date (AAAA-MM-JJ), heure de l'appareil. */
-function morgenTag(jetzt) {
-  const d = jetzt ? new Date(jetzt) : new Date();
-  if (Number.isNaN(d.getTime())) return "";
-  const m = new Date(d.getFullYear(), d.getMonth(), d.getDate() + 1);
-  return `${m.getFullYear()}-${String(m.getMonth() + 1).padStart(2, "0")}-${String(m.getDate()).padStart(2, "0")}`;
-}
-/** Le jour choisi, à six heures du matin, en ISO : la forme que le Kompass compare. */
-const TAG_RE = /^(\d{4})-(\d{2})-(\d{2})$/;
-const tagAlsIso = (tag) => {
-  const m = TAG_RE.exec(String(tag || ""));
-  if (!m) return "";
-  return new Date(Number(m[1]), Number(m[2]) - 1, Number(m[3]), 6, 0, 0, 0).toISOString();
-};
-
-const GESTE_WORT = {
-  entscheiden: "Entscheiden", aufschieben: "Aufschieben", loesung: "Lösung bestätigen",
-  wieder: "Wieder öffnen", weitergeben: "Weitergeben", kette: "Kette öffnen",
-};
-const GESTE_JA = {
-  entscheiden: "Ja, Entscheidung festhalten", aufschieben: "Ja, aufschieben",
-  loesung: "Ja, Lösung bestätigen", wieder: "Ja, wieder öffnen",
-  weitergeben: "Ja, weitergeben", kette: "Ja, zur Kette",
-};
-const GESTE_FRAGE = {
-  entscheiden: "Was wurde entschieden? Der Wortlaut steht danach im Dossier, mit deinem Namen und der Uhrzeit.",
-  aufschieben: "Bis wann, und warum? Das Dossier kommt an diesem Tag mit seiner Geschichte zurück.",
-  loesung: "Die Liste sagt, der Fakt ist gelöst. Bestätigst du es? Das Dossier wird damit erledigt.",
-  wieder: "Warum wird das Dossier wieder geöffnet? Was entschieden wurde, bleibt im Verlauf stehen.",
-  weitergeben: "An wen geht das Dossier? Die Stelle bekommt eine Meldung und sieht das Dossier in ihrer Lage.",
-  kette: "Die Kette wird an ihrem Ort geöffnet. Der Schritt steht danach im Verlauf des Dossiers.",
-};
-
-/** LES GESTES, CHACUN AVEC SON OUI (clause 384, réponse 3). Un clic ouvre la
- *  question ; seul « Ja » écrit, et la page dit ensuite ce qui a été écrit. */
-function Gesten({ akte, onGeste, traeger, mitKette, jetzt }) {
-  const [offen, setOffen] = useState(null);
-  const [text, setText] = useState("");
-  const [erledigen, setErledigen] = useState(true);
-  const [bis, setBis] = useState(() => morgenTag(jetzt));
-  const [an, setAn] = useState("");
-  const [busy, setBusy] = useState(false);
-  const [quittung, setQuittung] = useState(null);
-  const gesten = [...dossierGesten(akte), ...(mitKette && akte.stand !== DOSSIER_STAND.ERLEDIGT ? ["kette"] : [])];
-  const oeffnen = (g) => {
-    setOffen(g); setText(""); setErledigen(true); setBis(morgenTag(jetzt));
-    setAn((traeger && traeger[0] && traeger[0].code) || ""); setQuittung(null);
-  };
-  const fehlt = offen === "entscheiden" ? !text.trim()
-    : offen === "aufschieben" ? !(text.trim() && bis)
-      : offen === "wieder" ? !text.trim()
-        : offen === "weitergeben" ? !an : false;
-  const ja = async () => {
-    if (busy || fehlt) return;
-    setBusy(true);
-    try {
-      const traegerLabel = ((traeger || []).find((t) => t.code === an) || {}).label || an;
-      const args = offen === "entscheiden" ? { text: text.trim(), erledigen }
-        : offen === "aufschieben" ? { bis: tagAlsIso(bis), grund: text.trim() }
-          : offen === "wieder" ? { grund: text.trim() }
-            : offen === "weitergeben" ? { an, anLabel: traegerLabel, notiz: text.trim() || null }
-              : offen === "loesung" ? { text: text.trim() || null } : {};
-      const r = await onGeste(offen, { ...args, version: akte.version });
-      if (r && r.refus) setQuittung({ ok: false, text: r.refus.text });
-      else { setQuittung({ ok: true, text: "Gespeichert und im Verlauf eingetragen." }); setOffen(null); }
-    } catch (e) {
-      setQuittung({ ok: false, text: (e && e.message) || "Nicht gespeichert." });
-    } finally { setBusy(false); }
-  };
-  if (!gesten.length) return null;
-  return (
-    <div className="ds-gesten" data-anker="dossier.gesten">
-      <div className="ds-gesten-reihe">
-        {gesten.map((g, i) => (
-          <button key={g} type="button" data-anker="dossier.geste" data-geste={g}
-            className={`ds-geste${offen === g ? " ds-geste-an" : ""}${i === 0 ? " ds-geste-erst" : ""}`}
-            aria-expanded={offen === g} onClick={() => (offen === g ? setOffen(null) : oeffnen(g))}>
-            {tt(GESTE_WORT[g])}
-          </button>
-        ))}
-      </div>
-      {offen && (
-        <div className="ds-bestaetigung" data-anker="dossier.bestaetigung" role="group" aria-label={tt(GESTE_WORT[offen])}>
-          <p className="ds-frage">{tt(GESTE_FRAGE[offen])}</p>
-          {offen === "aufschieben" && (
-            <label className="ds-feld"><span>{tt("Bis")}</span>
-              <DatumFeld value={bis} min={morgenTag(jetzt)} onChange={(e) => setBis(e.target.value)} /></label>
-          )}
-          {offen === "weitergeben" && (
-            (traeger || []).length
-              ? <label className="ds-feld"><span>{tt("An")}</span>
-                <JosanWahl value={an} onChange={(e) => setAn(e.target.value)}>
-                  {traeger.map((t) => <option key={t.code} value={t.code}>{tt(t.label)}</option>)}
-                </JosanWahl></label>
-              : <p className="ds-grund">{tt("Für diesen Fakt ist keine andere Stelle zuständig.")}</p>
-          )}
-          {offen !== "kette" && (
-            <label className="ds-feld"><span>{tt(offen === "entscheiden" ? "Wortlaut der Entscheidung"
-              : offen === "aufschieben" || offen === "wieder" ? "Grund" : "Bemerkung (freiwillig)")}</span>
-              <textarea rows={offen === "entscheiden" ? 3 : 2} value={text} onChange={(e) => setText(e.target.value)} /></label>
-          )}
-          {offen === "entscheiden" && (
-            <label className="ds-haken"><input type="checkbox" checked={erledigen} onChange={(e) => setErledigen(e.target.checked)} />
-              <span>{tt("Damit ist das Dossier erledigt")}</span></label>
-          )}
-          <div className="ds-bestaetigung-knoepfe">
-            <button type="button" className="ds-ja" data-anker="dossier.ja" disabled={busy || fehlt} onClick={ja}
-              title={busy ? tt("Wird geladen …") : fehlt ? tt("Nicht verfügbar") : ""}>
-              {busy ? tt("Wird gespeichert") : tt(GESTE_JA[offen])}</button>
-            <button type="button" className="ds-nein" data-anker="dossier.abbrechen" disabled={busy}
-              onClick={() => setOffen(null)}>{tt("Abbrechen")}</button>
-          </div>
-        </div>
-      )}
-      {quittung && (
-        <div className={`ds-quittung${quittung.ok ? " ds-quittung-ok" : " ds-quittung-nein"}`} data-anker="dossier.quittung" role="status">
-          {tt(quittung.text)}
-        </div>
-      )}
-    </div>
-  );
-}
-
-/** Les décisions du dossier, de la première à la dernière : qui, quand, quoi. */
-function Entscheidungen({ akte }) {
-  const liste = (akte && akte.entscheidungen) || [];
-  return (
-    <Teil titel="Entscheidungen" anker="dossier.entscheidungen" leer={!liste.length}>
-      {liste.length ? (
-        <ol className="ds-liste ds-verlauf">
-          {liste.map((e) => (
-            <li key={e.id} className="ds-zeile" data-anker="dossier.entscheidung">
-              <span className="ds-zeit">{e.am ? berlinZeit(e.am) : "—"}</span>
-              <span className="ds-text">{tt(ENTSCHEIDUNG_ART_WORT[e.art] || "Entscheidung")}
-                {e.art === "relais" && e.an ? <> <span className="ds-name">{tt(e.anLabel || e.an)}</span></> : null}
-                {e.art === "aufschub" && e.bis ? <> <span className="ds-zeit">{berlinDatum(e.bis)}</span></> : null}
-              </span>
-              {!!e.wer && <span className="ds-name">{e.wer}</span>}
-              {!!e.text && <span className="ds-wortlaut">{e.text}</span>}
-            </li>
-          ))}
-        </ol>
-      ) : <div className="ds-leer">{tt("Noch keine Entscheidung in diesem Dossier.")}</div>}
-    </Teil>
-  );
-}
-
-export default function DossierSchirm({
-  dossier, onGehZu = null, akte = null, onGeste = null, traeger = null,
-  onListe = null, mitKette = false, jetzt = undefined,
-}) {
+export default function DossierSchirm({ dossier, onGehZu = null }) {
   // Le dossier n'a pas pu être lu : la page le dit, et distingue le dossier
   // CLOS (la tâche a quitté la file, ce qui est la fin normale) du reste.
-  // Wortlaut 454 : elle ne s'arrête plus là, elle renvoie à la liste.
   if (!dossier || !dossier.gelesen) {
     const grund = (dossier && dossier.grund) || "quelle_fehlt";
     return (
@@ -299,10 +90,6 @@ export default function DossierSchirm({
               : tt(DOSSIER_GRUND[grund] || "Unbekannter Grund.")}
           </span>
         </div>
-        {typeof onListe === "function" && (
-          <button type="button" className="ds-geh ds-zur-liste" data-anker="dossier.zur-liste"
-            onClick={() => onListe()}>{tt("Alle Dossiers")}</button>
-        )}
       </div>
     );
   }
@@ -312,10 +99,6 @@ export default function DossierSchirm({
 
   return (
     <div className="ds" data-anker="dossier.schirm">
-      {akte && <Zustand akte={akte} ausAkte={!!dossier.ausAkte} />}
-      {akte && typeof onGeste === "function" && (
-        <Gesten akte={akte} onGeste={onGeste} traeger={traeger} mitKette={!!mitKette} jetzt={jetzt} />
-      )}
       {/* ---- LA TÊTE : le fait, sa dimension, son urgence ---- */}
       <header className={`ds-head ds-${kopf.schwere || "info"}`} data-anker="dossier.kopf">
         <span className="ds-ic" aria-hidden="true">{kopf.ic}</span>
@@ -398,10 +181,9 @@ export default function DossierSchirm({
       </Teil>
 
       {/* ---- LA CHAÎNE, étape par étape ---- */}
-      <Teil titel="Kette" anker="dossier.kette" leer={!kette.gelesen || (!kette.code && !kette.schritte.length)}
+      <Teil titel="Kette" anker="dossier.kette" leer={!kette.gelesen}
         ausserhalb={kette.gelesen ? null : <Ungelesen grund={kette.grund} />}>
-        {!kette.gelesen ? null : !kette.code && !kette.schritte.length
-          ? <div className="ds-leer">{tt("Zu diesem Fakt läuft keine Kette.")}</div> : (
+        {!kette.gelesen ? null : (
           <>
             <div className="ds-kette-kopf">
               {!!kette.code && <span className="ds-name">{kette.code}</span>}
@@ -454,9 +236,7 @@ export default function DossierSchirm({
                 : tt("Für diese Regel ist keine Abschlussbedingung hinterlegt.")}
             </div>
             <div className="ds-hinweis">
-              {akte
-                ? tt("Ein Dossier wird erledigt durch eine Entscheidung mit ihrem Wortlaut oder durch eine bestätigte Lösung, nie durch das bloße Verschwinden des Fakts.")
-                : tt("Ein Dossier schließt sich auf einem Fakt, nie auf einen Klick.")}
+              {tt("Ein Dossier schließt sich auf einem Fakt, nie auf einen Klick.")}
             </div>
           </>
         ) : null}
@@ -493,9 +273,6 @@ export default function DossierSchirm({
           </>
         )}
       </Teil>
-
-      {/* ---- Wortlaut 454 : CE QUI A ÉTÉ DÉCIDÉ, par qui, quand ---- */}
-      {akte && <Entscheidungen akte={akte} />}
 
       {/* ---- L'HISTORIQUE, du premier geste au dernier ---- */}
       <Teil titel="Verlauf" anker="dossier.verlauf"

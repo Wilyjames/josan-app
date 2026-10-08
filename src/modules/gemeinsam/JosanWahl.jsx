@@ -36,26 +36,10 @@ import { tt } from "../../i18n.js";
 import { optionenVon } from "./josanWahlOptionen.js";
 
 
-// 08.10.2026 — LES ACCESSOIRES QUE LE COMPOSANT NE CONNAIT PAS PASSENT QUAND
-// MEME. Premiere version : il ne lisait que value, onChange, disabled,
-// className, id, data-anker, aria-label et title, et SUPPRIMAIT le reste en
-// silence. L agent de conversion du lot 1 l a vu et a refuse cinq
-// conversions plutot que de perdre un attribut : un `style`, et quatre
-// `data-testid` que des bancs et des sondes lisent pour trouver l element.
-// Il a eu raison. Un remplacant qui se dit « exactement comme un select »
-// doit porter TOUT ce qu on lui donne, y compris ce qu il ne comprend pas :
-// name, required, autoFocus, data-*, style, les gestionnaires de focus. Le
-// reste part donc sur le bouton, tel quel.
 export default function JosanWahl({
-  // FUSION DU 08.10, et les deux cotes avaient raison sur un point. L autre
-  // fenetre a nomme `data-testid` et `style` un par un ; c est juste, mais le
-  // prochain attribut inconnu se perdrait de nouveau. Le reste part donc en
-  // bloc, ce qui ferme la famille entiere. Et `style` reste sur l ENVELOPPE,
-  // comme elle l avait vu : un `style` pose sur un select visait sa boite,
-  // pas son bouton interieur.
-  value, onChange, children, disabled = false, className = "", platzhalter, style, ...reste
+  value, onChange, children, disabled = false, className = "", id,
+  "data-anker": anker, "aria-label": ariaLabel, title, platzhalter,
 }) {
-  const anker = reste["data-anker"];
   const [offen, setOffen] = useState(false);
   const [zeiger, setZeiger] = useState(-1);
   const knopf = useRef(null);
@@ -129,9 +113,9 @@ export default function JosanWahl({
   };
 
   return (
-    <div className={"jw" + (className ? " " + className : "")} style={style}>
-      <button type="button" ref={knopf} className="jw-knopf"
-        disabled={disabled} title={disabled ? tt("Gesperrt") : undefined} {...reste}
+    <div className={"jw" + (className ? " " + className : "")}>
+      <button type="button" ref={knopf} id={id} data-anker={anker} className="jw-knopf"
+        disabled={disabled} title={title} aria-label={ariaLabel}
         aria-haspopup="listbox" aria-expanded={offen}
         onClick={basculer} onKeyDown={taste}>
         <span className={"jw-wert" + (gewaehlt ? "" : " jw-leer")}>{text}</span>
@@ -146,7 +130,6 @@ export default function JosanWahl({
           ) : options.map((o, i) => (
             <button type="button" key={o.wert + "|" + i} id={"jw-o-" + i} role="option"
               aria-selected={o.wert === wert} disabled={o.gesperrt}
-              title={o.gesperrt ? tt("Gesperrt") : undefined}
               className={"jw-zeile" + (o.wert === wert ? " jw-an" : "") + (i === zeiger ? " jw-zeiger" : "")}
               onMouseEnter={() => setZeiger(i)} onClick={() => waehlen(o)}>
               <span className="jw-zeile-t">{o.text}</span>

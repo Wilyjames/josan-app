@@ -4,7 +4,6 @@
 //  (note objective) ; les Anträge partent en 'beantragt' vers la Dispo.
 // ============================================================
 import { useMemo, useRef, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { prepFile, saveFile } from "../../../lib/files.js";
 import { uid, gleicherName, euro } from "../../../lib/format.js";
@@ -221,19 +220,19 @@ function AntragBlock({ me, mitarbeiter, sa, toast, fixTyp, week, nurLesen = fals
             clef « — Schicht wählen — » existe déjà dans les six langues. */}
         {f.typ === "tausch" &&
           <label className="lbl">{tt("Welche Schicht")} *
-            <JosanWahl className="inp" value={f.schichtKey} onChange={(e) => patch({ schichtKey: e.target.value })}>
+            <select className="inp" value={f.schichtKey} onChange={(e) => patch({ schichtKey: e.target.value })}>
               <option value="" disabled>{tt("— Schicht wählen —")}</option>
               {meineSchichten.map((s) => <option key={s.key} value={s.key}>{s.label}</option>)}
-            </JosanWahl>
+            </select>
             {!meineSchichten.length &&
               <span className="fns">{tt("Diese Woche keine eingeplanten Schichten.")}</span>}
           </label>}
         {f.typ === "tausch" &&
           <label className="lbl">{tt("Tausch mit")} *
-            <JosanWahl className="inp" value={f.zielMitarbeiterId} onChange={(e) => patch({ zielMitarbeiterId: e.target.value })}>
+            <select className="inp" value={f.zielMitarbeiterId} onChange={(e) => patch({ zielMitarbeiterId: e.target.value })}>
               <option value="" disabled>{tt("— Kollegen wählen —")}</option>
               {kollegen.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
-            </JosanWahl></label>}
+            </select></label>}
         {/* 04.09.2026, ronde RESPONSIVE — l'écran du Mitarbeiter est un écran
             de TÉLÉPHONE : le motif et le document prennent la ligne entière.
             La colonne se nomme (`.fbreit`, à côté de `.lbl` qui la met déjà en

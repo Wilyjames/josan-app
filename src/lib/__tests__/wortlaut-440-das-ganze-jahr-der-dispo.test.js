@@ -16,9 +16,6 @@ import * as XLSX from "xlsx";
 import { dispoLesen, dispoZusammenfuehren, dispoRestErkennen, dispoTagGruppen,
   dispoMengeTeilen, kennungLesen } from "../dispoImport.js";
 import { packWeek, unpackWeek } from "../woche.js";
-import { funktionsCode } from "../funktionen.js";
-import { lnwZeile } from "../lnw.js";
-import { rateFor } from "../lohn.js";
 
 const SP = (tag) => 1 + tag * 6;
 
@@ -189,9 +186,9 @@ describe("⑤ Wortlaut 463 : Absperrposten est SIPO, le Helfer paie selon la lé
     expect(fn("Artem, Zuentin")).toMatchObject({ funktion: "100 SI", abgerechnet: "Artem, Zuentin" });
     expect(fn("Annie Begue")).toMatchObject({ funktion: "100 SI", abgerechnet: "Frau von Juri" });
   });
-  it("« Helfer » avec ATWS : 200 ARB, Arbeiter (Wortlaut 466 : « je crois  que Helfer atws = arbeiter »)", () => {
-    expect(funktionsCode(fn("Noute Michel").funktion)).toBe("200");
-    expect(funktionsCode(fn("Honnore Nzoupet").funktion)).toBe("200");
+  it("« Helfer » avec ATWS : ni 375 ni 400, aucune fonction tant que Wilfrid n'a pas donné le code (Wortlaut 464 et 465)", () => {
+    expect(fn("Noute Michel").funktion).toBe("");
+    expect(fn("Honnore Nzoupet").funktion).toBe("");
     expect(JSON.stringify(b.days[3].z.bemerkungen)).toContain("Helfer ATWS: Honnore Nzoupet");
     expect(JSON.stringify(b.days[3].z.bemerkungen)).toContain("Atws Helfer: Noute Michel");
   });
@@ -409,32 +406,5 @@ describe("⑮ Wortlaut 463 ③ : « RINGO » est Ringo Fischer", () => {
   it("un autre mot seul n'est jamais pris pour un nom", () => {
     const w2 = lesen(({ titel, setze }) => { titel(1, 29, "Bf Einsiedlerhof", "BETRA", ""); setze(SP(1), 30, "PAUL"); });
     expect(leute(kasten(w2, "Bf Einsiedlerhof"), 1)).toEqual([]);
-  });
-});
-
-describe("⑯ Wortlaut 466 et 467 : « Helfer ATWS » est Arbeiter, hors du Leistungsnachweis, compté en paie", () => {
-  // Wilfrid : « je crois  que Helfer atws = arbeiter », puis « dans le
-  // leistungsnachweis arbeiter ne remonte pas...mais ca monte au lohn... ».
-  // La ligne importée passe par l'aller-retour de la maison (packWeek,
-  // unpackWeek), puis par les deux portes : `lnwZeile` (lnw.js, clause 410 ④,
-  // codes 200 et 225 hors du papier) et `rateFor` (lohn.js, le taux par code).
-  const w = lesen(({ titel, zeile }) => {
-    titel(0, 159, "Ashaffenburg", "22:00-05:00", "FWD A663705");
-    zeile(0, 164, "Atws Helfer", "Antoine Kamdem", "Antoine Kamdem");
-  });
-  const gelesen = unpackWeek(packWeek(w.week));
-  const p = leute(kasten({ week: gelesen }, "Ashaffenburg"), 0)[0];
-  it("la ligne importée porte le code 200", () => {
-    expect(funktionsCode(p.funktion)).toBe("200");
-  });
-  it("elle n'entre pas dans la préparation du Leistungsnachweis, et ne bloque rien", () => {
-    const r = lnwZeile({ id: "e-1", sid: "s-1", datum: "2026-02-02", name: p.abgerechnet, funktion: p.funktion,
-      von: "22:00", bis: "05:00", status: "" }, { kunde: { name: "FWD", lnwTyp: "fwd", rollenCodes: null } });
-    expect(r.zeile.aufnehmen).toBe(false);
-    expect(r.blockiert).toBe(false);
-  });
-  it("elle entre au compte de la paie : le taux du Mitarbeiter pour ce code n'est pas nul", () => {
-    const sd = { loehne: { "ma-1": { std: 15 } } };
-    expect(rateFor(sd, "ma-1", p.funktion, "2026-02-02")).toBeGreaterThanOrEqual(15);
   });
 });

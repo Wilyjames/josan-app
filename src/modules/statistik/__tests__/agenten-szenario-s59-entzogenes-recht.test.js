@@ -77,13 +77,13 @@ describe("① S59, 09:00 — le droit retire desarme l'inventaire des couts", ()
 
     // Avant : le selecteur qui deplace les euros est ouvert.
     expect(vorher).toContain("ki-wahl");
-    expect(vorher).not.toMatch(/class="jw inp ki-wahl"><button[^>]*disabled/);
+    expect(vorher).not.toMatch(/class="inp ki-wahl"[^>]*disabled/);
     // Pendant le retrait : le MEME selecteur est desarme, et le retour au
     // standard (le bouton ↺) n'est plus rendu du tout.
-    expect(waehrend).toMatch(/class="jw inp ki-wahl"><button[^>]*disabled/);
+    expect(waehrend).toMatch(/class="inp ki-wahl"[^>]*disabled/);
     expect(waehrend).not.toContain("ki-reset");
     // Apres restitution : l'ecran redevient ce qu'il etait.
-    expect(nachher).not.toMatch(/class="jw inp ki-wahl"><button[^>]*disabled/);
+    expect(nachher).not.toMatch(/class="inp ki-wahl"[^>]*disabled/);
   });
 
   it("09:02 — retirer le droit d'ECRIRE n'aveugle pas : les chiffres restent", () => {
@@ -98,7 +98,7 @@ describe("① S59, 09:00 — le droit retire desarme l'inventaire des couts", ()
   it("la Geschaeftsfuehrung garde la main pendant le retrait du Statistiker", () => {
     const chefin = renderToStaticMarkup(createElement(KostenInventar, {
       st: ST, drole: "chefin", schreibRechte: OHNE_STATISTIKER }));
-    expect(chefin).not.toMatch(/class="jw inp ki-wahl"><button[^>]*disabled/);
+    expect(chefin).not.toMatch(/class="inp ki-wahl"[^>]*disabled/);
   });
 });
 

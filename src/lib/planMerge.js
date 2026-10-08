@@ -498,16 +498,6 @@ export function planZusammenfuehren(basis, meins, server) {
     monday: werteFusion(lauf, "monday", B.monday, M.monday, S.monday, false),
     blocks,
   };
-  // 08.10.2026 · Wortlaut 455, lot E — L'ORDRE MANUEL DES LIGNES (`reihenfolge`,
-  // concept Wochenplan §2.4). C'est un réglage d'affichage, pas une décision
-  // sur une personne : il ne fait jamais conflit. Mon ordre passe quand je
-  // suis seul à l'avoir changé ; sinon celui du magasin tient. Sans cette
-  // ligne, la fusion le PERDAIT à chaque enregistrement croisé.
-  const rfText = (w) => (Array.isArray(w.reihenfolge) ? w.reihenfolge.join("|") : "");
-  const rfB = rfText(B), rfM = rfText(M), rfS = rfText(S);
-  let rf = S.reihenfolge || null;
-  if (rfM !== rfS && rfM !== rfB && rfS === rfB) { rf = M.reihenfolge || null; lauf.uebernommen.push("reihenfolgeZeilen"); }
-  if (Array.isArray(rf) && rf.length) ergebnis.reihenfolge = rf.slice();
   return { ergebnis, uebernommen: lauf.uebernommen, konflikte: lauf.konflikte, hinweise: lauf.hinweise };
 }
 

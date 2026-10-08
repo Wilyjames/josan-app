@@ -13,7 +13,6 @@
 //      messages bidirectionnel tout au long.
 // ============================================================
 import { useMemo, useRef, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 // 03.09.2026 — la boîte de la maison entre dans le coin todo : voir
 // `aufgabeLoeschenMitFrage`.
@@ -641,9 +640,9 @@ function SelbstFormular({ onSave, onClose }) {
       <div className="kf-item-h"><b className="kf-item-t">✍️ {tt("Eigene Aufgabe")}</b></div>
       <div className="fp-form">
         <label className="lbl">{tt("Priorität")}
-          <JosanWahl className="inp" value={f.prioritaet} onChange={(e) => patch({ prioritaet: e.target.value })}>
+          <select className="inp" value={f.prioritaet} onChange={(e) => patch({ prioritaet: e.target.value })}>
             {TODO_PRIO.map((p) => <option key={p} value={p}>{tt(prioInfo(p).label)}</option>)}
-          </JosanWahl></label>
+          </select></label>
         <label className="lbl">{tt("Deadline")}
           <DatumFeld className="inp" value={f.deadline} onChange={(e) => patch({ deadline: e.target.value })} /></label>
         <label className="lbl" style={{ gridColumn: "1 / -1" }}>{tt("Titel")} *

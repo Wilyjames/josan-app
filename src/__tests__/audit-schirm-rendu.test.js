@@ -536,16 +536,6 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       "smart/JosanBand",
       "smart/JosanKnopf",
       "smart/Lage",
-      // 08.10.2026 · Wortlaut 455, lot C — le tiroir de Josan FERMÉ (ou sans
-      // geste de fermeture) et la carte d'un ordre SANS ordre ne peignent rien ;
-      // nourris, ils peignent et disent ce qui manque
-      // (modules/smart/__tests__/w455-c-schirme-gerendert).
-      "smart/JosanTiroir",
-      "assistent/AuftragKarte",
-      // 08.10.2026 · lot G (FG §20) — l'indicateur d'une Schicht sans plan de
-      // covoiturage se tait (`KEIN_PLAN`) : un « 0 voiture » affirmerait un
-      // plan qui n'existe pas. Il peint dès qu'une Schicht a son plan.
-      "fahrgemeinschaft/FgSchichtIndikator",
     ];
     const vides = RAPPORT.filter((r) => r.art === "ok" && r.laenge === 0).map((r) => r.nom).sort();
     expect(vides,

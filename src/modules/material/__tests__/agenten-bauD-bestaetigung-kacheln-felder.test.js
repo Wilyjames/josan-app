@@ -208,9 +208,9 @@ describe("règle 4 · les textes tiennent dans leur cadre", () => {
   });
 
   it("⑮ le select d'état du transfert n'a plus de largeur fixe qui rogne le mot traduit", () => {
-    const bloc = entre(VERFOLGUNG, '<label className="lbl">{tt("Zustand")}', "</JosanWahl></label>");
+    const bloc = entre(VERFOLGUNG, '<label className="lbl">{tt("Zustand")}', "</select></label>");
     expect(bloc, "un select natif ne fait pas d'ellipse : 20ch tient « gata de utilizare »")
-      .toContain('<JosanWahl className="inp w-kurz"');
+      .toContain('<select className="inp w-kurz"');
     expect(bloc).not.toMatch(/width: 130/);
   });
 });

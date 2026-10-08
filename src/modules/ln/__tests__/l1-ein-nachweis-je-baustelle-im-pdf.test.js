@@ -33,7 +33,7 @@ import {
   LNW_FWD, LNW_FSG, LNW_INFRAGO, AUSFALL_NACH_STATUS, normKunde,
 } from "../../../lib/kunden.js";
 import { lnwVorbereiten } from "../../../lib/lnw.js";
-import { neuesDokument, ZU_ERGAENZEN_TEXT, offeneErgaenzungen } from "../../../lib/dokument/objekt.js";
+import { neuesDokument, ZU_ERGAENZEN_TEXT } from "../../../lib/dokument/objekt.js";
 import { messeDokumentPdf, dokumentPdfBytes, dokumentPdfAusgabe } from "../../../lib/dokument/pdf.js";
 
 await import("jspdf");
@@ -309,10 +309,7 @@ describe("Ce que la feuille dit au lieu de le taire", () => {
     expect(offen[0].pflicht).toBe(false);
   });
 
-  // 08.10.2026 · Wortlaut 450 : la liste « Noch zu ergänzen » n'a plus sa
-  // place dans la pièce. Le manque reste DIT à l'écran (la Vorbereitung, le
-  // Postfach), et la pièce ne l'invente pas : la case reste vide.
-  it("ce que la maison ne sait pas reste un manque DIT à l'écran, jamais un exemple, et plus dans la pièce", async () => {
+  it("ce que la maison ne sait pas s'imprime « zu ergänzen » — jamais un exemple", async () => {
     const einsaetze = dreiTage(INFRA).slice(0, 3);
     const v = lnwVorbereiten({
       kunde: INFRA, einsaetze, ist: istAlle(einsaetze), material: MATERIAL,
@@ -320,10 +317,8 @@ describe("Ce que la feuille dit au lieu de le taire", () => {
     }).vorbereitungen[0];
     const dok = neuesDokument({ id: "dok-l1-offen", jetzt: "2026-06-18T06:00:00.000Z", ...v.entwurf });
     const gelesen = await pdfLesen(await dokumentPdfBytes(v.gabarit, dok, { erstelltAm: "18.06.2026" }));
-    // L'A-Nr. manque : elle se réclame à l'écran, elle ne s'invente pas.
-    expect(offeneErgaenzungen(dok).length).toBeGreaterThan(0);
-    expect(gelesen.text).not.toContain(ZU_ERGAENZEN_TEXT);
-    expect(gelesen.text).not.toContain("Noch zu ergänzen");
-    expect(gelesen.text).not.toMatch(/A-\d{3,}/);
+    // L'A-Nr. manque : elle se réclame, elle ne s'invente pas.
+    expect(gelesen.text).toContain(ZU_ERGAENZEN_TEXT);
+    expect(gelesen.text).toContain("Noch zu ergänzen");
   }, 90000);
 });

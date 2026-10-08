@@ -520,25 +520,6 @@ export default function LnPostfach({
         <div className="lnp-lage" data-anker="ln-postfach.lage">
           {d.lageTeile.map((t, i) => <LageChip key={d.id + "-l" + i} teil={t} />)}
         </div>
-        {/* 08.10.2026 · Wortlaut 448 : qui a signé quelle zone, et quand, sur
-            CETTE version. Rien n'est montré pour une zone que personne n'a
-            signée : son manque est déjà dit plus haut (« Es fehlt die
-            Unterschrift »). */}
-        {d.nachweise && Array.isArray(d.nachweise.unterschriften) && d.nachweise.unterschriften.length > 0 &&
-          <ul className="lnsig" data-anker="ln-postfach.unterschriften">
-            {d.nachweise.unterschriften.map((u) => (
-              <li key={d.id + "-u-" + u.zone} className="lnsig-z" data-anker="ln-postfach.unterschrift" data-zone={u.zone}>
-                <span className="wchip green">{tt("unterschrieben")}</span>
-                <span className="lnsig-l">{u.label ? tt(u.label) : u.zone}</span>
-                <span className="fns">{[clean(u.name), signZeit(u.zeit)].filter(Boolean).join(" · ")}
-                  {d.version ? ` · ${tt("Version")} ${d.version}` : ""}</span>
-              </li>))}
-          </ul>}
-        {/* Wortlaut 451 : une pièce tirée par le système hors de l'original est
-            écartée de la catégorie ; le dossier le dit, il ne la montre pas. */}
-        {d.ausgabeAusserKategorie &&
-          <p className="lnp-hinweis" data-anker="ln-postfach.ausser-kategorie">
-            {tt("Eine vom System erzeugte Fassung gehört nicht zu den Leistungsnachweisen. Es gilt nur die Vorlage im Original.")}</p>}
         <div className="lnp-naechste">
           <span className="fns">{tt("Nächste Handlung")}: {d.aktion.text ? tt(d.aktion.text) : tt("nichts offen")}</span>
           <span className="fns">
@@ -569,10 +550,10 @@ export default function LnPostfach({
                 <div className="lnp-felder">
                   <label className="lnp-feld">
                     <span className="lnp-label">{tt("Priorität")}</span>
-                    <JosanWahl className="inp" value={prioStufe} data-anker="ln-postfach.prio-stufe"
+                    <select className="inp" value={prioStufe} data-anker="ln-postfach.prio-stufe"
                       onChange={(e) => setPrioStufe(e.target.value)}>
                       {PRIO_STUFEN.map((x) => <option key={x} value={x}>{tt(PRIO_WORT[x])}</option>)}
-                    </JosanWahl>
+                    </select>
                   </label>
                   <label className="lnp-feld lnp-breit">
                     <span className="lnp-label">{tt("Grund")}</span>
@@ -688,11 +669,11 @@ export default function LnPostfach({
               </label>
               <label className="lnp-feld">
                 <span className="lnp-label">{tt("Vorlage")}</span>
-                <JosanWahl className="inp" value={zuModell} data-anker="ln-postfach.zu-modell"
+                <select className="inp" value={zuModell} data-anker="ln-postfach.zu-modell"
                   onChange={(e) => setZuModell(e.target.value)}>
                   <option value="">{tt("Vorlage unbekannt")}</option>
                   {LNW_TYPEN.map((m) => <option key={m} value={m}>{m}</option>)}
-                </JosanWahl>
+                </select>
               </label>
               <label className="lnp-feld lnp-breit">
                 <span className="lnp-label">{tt("Grund")}</span>
@@ -812,24 +793,24 @@ export default function LnPostfach({
         <input className="inp" type="search" value={suche} data-anker="ln-postfach.suche"
           placeholder={tt("Baustelle, A-Nr., Kunde oder LN-Nummer")}
           aria-label={tt("Suchen")} onChange={(e) => setSuche(e.target.value)} />
-        <JosanWahl className="inp" value={fModell} aria-label={tt("Vorlage")}
+        <select className="inp" value={fModell} aria-label={tt("Vorlage")}
           data-anker="ln-postfach.filter-modell" onChange={(e) => setFModell(e.target.value)}>
           <option value="">{tt("Alle Vorlagen")}</option>
           {LNW_TYPEN.map((m) => <option key={m} value={m}>{m}</option>)}
           <option value="unbekannt">{tt("Vorlage unbekannt")}</option>
-        </JosanWahl>
-        <JosanWahl className="inp" value={fTraeger} aria-label={tt("Träger")}
+        </select>
+        <select className="inp" value={fTraeger} aria-label={tt("Träger")}
           data-anker="ln-postfach.filter-traeger" onChange={(e) => setFTraeger(e.target.value)}>
           <option value="">{tt("Digital und Papier")}</option>
           {LN_TRAEGER.map((t) => <option key={t} value={t}>{tt(traegerWort(t))}</option>)}
-        </JosanWahl>
-        <JosanWahl className="inp" value={fKontrolle} aria-label={tt("Prüfung durch den Manager")}
+        </select>
+        <select className="inp" value={fKontrolle} aria-label={tt("Prüfung durch den Manager")}
           data-anker="ln-postfach.filter-kontrolle" onChange={(e) => setFKontrolle(e.target.value)}>
           <option value="">{tt("Jede Prüfung")}</option>
           <option value={KONTROLLE_OFFEN}>{tt("Prüfung durch den Manager steht aus")}</option>
           <option value={KONTROLLE_KORREKTUR}>{tt("Korrektur angefordert")}</option>
           <option value={KONTROLLE_ANGENOMMEN}>{tt("Angenommen")}</option>
-        </JosanWahl>
+        </select>
         <label className="lnp-nur" data-anker="ln-postfach.filter-nicht-zugeordnet">
           <input type="checkbox" checked={nurOffen} onChange={(e) => setNurOffen(e.target.checked)}
             aria-label={tt("Nur nicht zugeordnete")} />
@@ -1157,14 +1138,6 @@ export default function LnPostfach({
 
 /** Le mot du support. Séparé du modèle (§4) : un InfraGO scanné est
  *  « modèle InfraGO, support papier ». */
-/** L'heure d'un geste de signature, à l'heure de Berlin (celle du chantier). */
-function signZeit(z) {
-  const d = new Date(clean(z));
-  return isNaN(d) ? "" : d.toLocaleString("de-DE", {
-    timeZone: "Europe/Berlin", day: "2-digit", month: "2-digit", year: "numeric", hour: "2-digit", minute: "2-digit",
-  });
-}
-
 function traegerWort(t) {
   return t === "digital" ? "Digital" : t === "papier" ? "Papier" : "Digital und Papier";
 }

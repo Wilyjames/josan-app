@@ -13,7 +13,6 @@
 //   3. Planungs-Fälle de la semaine (miroir KV de la table P1).
 // ============================================================
 import { useMemo, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt, activeLocale } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
 import { waLink, uid, gleicherName } from "../../../lib/format.js";
@@ -473,11 +472,11 @@ export default function UnbestaetigtBoard({ week, wi = 0, hinweise = {}, data, d
               <div className="ub-erf-h">{tt("Antwort des Mitarbeiters übernehmen")} — {tt("wartet danach auf Validierung durch die Einsatzleitung")}</div>
               <div className="ub-erf-row">
                 <label className="ub-erf-q">{tt("Quelle")}
-                  <JosanWahl className="inp" value={quelle} disabled={busy}
+                  <select className="inp" value={quelle} disabled={busy}
                     onChange={(ev) => setQuelle(ev.target.value)}>
                     {BESTAETIGUNG_QUELLEN.map((q) => (
                       <option key={q} value={q}>{tt(QUELLE_WORT[q])}</option>))}
-                  </JosanWahl>
+                  </select>
                 </label>
                 {/* Audit des champs 04.09.2026 — 140 caractères ne tiennent pas
                     dans une ligne visible, et le placeholder était la SEULE

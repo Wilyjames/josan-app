@@ -72,10 +72,7 @@ export function fahrzeugEffizienz(fahrzeug, daten = {}, regeln = null, { sitzeFn
   if (kostenProKm != null) {
     if (kostenProKm > R.kostenProKmHoch) add(-20, `${euro(kostenProKm)} je km — über dem Richtwert`);
     else add(10, `${euro(kostenProKm)} je km`);
-  } else if (kostenMonat > 0 && km === 0 && d.km != null) {
-    // Lot G du 455 : « ohne einen gefahrenen Kilometer » n affirme une absence
-    // que si le kilometrage a ete MESURE (`d.km` present). Un chiffre absent
-    // ne s ecrit pas zero : le critere se tait.
+  } else if (kostenMonat > 0 && km === 0) {
     add(-30, `${euro(R2(kostenMonat))} im Monat ohne einen gefahrenen Kilometer`);
   }
 
@@ -145,7 +142,7 @@ export function unnoetigeFahrzeuge(fahrzeuge = [], daten = {}, regeln = null, { 
         empfehlung: "kleineres Fahrzeug einsetzen" });
 
     // ⑤ coûteux sans activité suffisante
-    if ((+d.kostenMonat || 0) > 0 && d.km != null && (+d.km || 0) === 0)
+    if ((+d.kostenMonat || 0) > 0 && (+d.km || 0) === 0)
       out.push({ typ: "kosten_ohne_aktivitaet", fahrzeugId: f.id, kennzeichen: label,
         ersparnisMonat: R2(+d.kostenMonat || 0),
         text: `${label}: ${euro(R2(d.kostenMonat))}/Monat ohne gefahrene Kilometer`,
@@ -223,62 +220,4 @@ export function fahrzeugEmpfehlung(fahrzeuge = [], bedarf = {}, { sperreFn = nul
   return out.sort((a, b) =>
     (bedarf.material ? (b.materialTauglich === true) - (a.materialTauglich === true) : 0)
     || (b.punkte - a.punkte));
-}
-
-// ============================================================
-//  LOT G DU 455 . LE SCORE A L ECRAN, AVEC SES SOURCES.
-//
-//  `fahrzeugEffizienz` n etait lu par aucun ecran. La Fahrzeugliste le montre
-//  maintenant, vehicule par vehicule, et dit ce que le score ne sait PAS : un
-//  critere dont la source est absente se tait et se nomme (« nicht gemessen »),
-//  il ne vaut jamais zero.
-//
-//  Les chiffres viennent des sources OFFICIELLES du Fuhrpark, sur le mois :
-//   . les jours d affectation (Zuordnungen), la seule « utilisation » sure ;
-//   . les Ereignisse (pannes, couts) et les Kfz-Kosten du mois.
-//  Le kilometrage, la consommation reelle et les places occupees n ont AUCUNE
-//  source sure dans le Fuhrpark : ils ne sont pas declares.
-// ============================================================
-
-/** Les criteres que le Fuhrpark ne mesure pas : le mot que l ecran affiche. */
-export const EFFIZIENZ_LUECKEN = Object.freeze({
-  km: "Kilometer",
-  liter: "Verbrauch",
-  personenSchnitt: "besetzte Plätze",
-  stillstandTage: "Stillstand",
-});
-
-/** Quels criteres manquent pour CE vehicule (`daten` tel que bati ci-dessous). */
-export function effizienzLuecken(daten = {}) {
-  const d = daten || {};
-  return Object.keys(EFFIZIENZ_LUECKEN).filter((k) => d[k] == null).map((k) => EFFIZIENZ_LUECKEN[k]);
-}
-
-/**
- * Les `daten` de chaque vehicule pour un mois `YYYY-MM`.
- *  @returns {Object<string, {periodeTage, einsatzTage, kostenMonat, pannen}>}
- */
-export function effizienzDatenJeFahrzeug({ fahrzeuge = [], ereignisse = [], kfzKosten = [],
-  zuordnungen = [], monat = "", periodeTage = 30 } = {}) {
-  const daten = {};
-  for (const f of fahrzeuge || []) {
-    const eig = (ereignisse || []).filter((e) => e.fahrzeugId === f.id
-      && String(e.datum || "").slice(0, 7) === monat);
-    const kfz = (kfzKosten || []).filter((k) => k.fahrzeugId === f.id
-      && String(k.datum || "").slice(0, 7) === monat);
-    const kostenMonat = eig.reduce((s, e) => s + (+e.kosten || 0), 0)
-      + kfz.reduce((s, k) => s + (+k.betrag || 0), 0);
-    const zugeordnet = (zuordnungen || []).filter((z) => z.fahrzeugId === f.id
-      && String(z.von || "").slice(0, 7) <= monat
-      && (!z.bis || String(z.bis).slice(0, 7) >= monat)).length > 0;
-    daten[f.id] = { periodeTage, einsatzTage: zugeordnet ? periodeTage : 0,
-      kostenMonat, pannen: eig.filter((e) => e.typ === "panne").length };
-  }
-  return daten;
-}
-
-/** Le bloc d affichage d un vehicule : score, mot, raisons, trous. */
-export function effizienzAnzeige(fahrzeug, daten, regeln = null, opt = {}) {
-  const e = fahrzeugEffizienz(fahrzeug, daten, regeln, opt);
-  return { ...e, wort: EFFIZIENZ_WORT[e.stufe], luecken: effizienzLuecken(daten) };
 }

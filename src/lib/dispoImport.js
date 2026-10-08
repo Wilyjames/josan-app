@@ -126,15 +126,15 @@ export const DISPO_SCHREIBWEISEN = Object.freeze({ BED: "ATWS BED",
  *    · « HFE » : l'original InfraGO imprime « V: HFE-Bediener ATWS », la
  *      lettre de 425 WS HFE (`ROLLEN_MAPPING`, kunden.js). « HFE Helfer » et
  *      « Helfer HFE » se lisent 425.
- *    · « ATWS » (code 400) : 200 ARB. Wilfrid, le 08.10.2026 : « helfer atws
- *      n est pas hiba » (Wortlaut 464), « athelfer atws et hib n est pas la
- *      meme chose » et « 400 est mit pourquoi? » (Wortlaut 465), puis « je
- *      crois  que Helfer atws = arbeiter » (Wortlaut 466). « Helfer ATWS » et
- *      « ATWS Helfer » se lisent 200 ARB, la tête entière en remarque. Un
- *      Arbeiter n'entre jamais au Leistungsnachweis (Wortlaut 410 ④).
+ *    · « ATWS » : AUCUNE ENTRÉE. Wilfrid, le 08.10.2026 : « helfer atws n est
+ *      pas hiba » (Wortlaut 464), puis « athelfer atws et hib n est pas la
+ *      meme chose » et « 400 est mit pourquoi? » (Wortlaut 465). Ni 375 HIB,
+ *      ni 400 ATWS BED : « Helfer ATWS » et « ATWS Helfer » se lisent SANS
+ *      fonction, la tête entière en remarque, jusqu'à ce que Wilfrid donne
+ *      le code.
  *  Clé : le code de l'AUTRE mot ; valeur : la fonction posée.
  */
-export const DISPO_HELFER_MIT = Object.freeze({ "400": "ARB", "425": "HFE" });
+export const DISPO_HELFER_MIT = Object.freeze({ "425": "HFE" });
 /**
  *  08.10.2026 · Wortlaut 463 ③ : « RINGO » (05.10!G30, seul dans la colonne
  *  fonction du mardi de « Bf Einsiedlerhof ») est Ringo Fischer ; Wilfrid :

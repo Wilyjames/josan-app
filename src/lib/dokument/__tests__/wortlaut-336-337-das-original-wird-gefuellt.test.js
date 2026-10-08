@@ -200,17 +200,15 @@ describe("337 · le Leistungsnachweis sur le formulaire officiel", () => {
     expect(Object.keys(os).filter((k) => k.startsWith("unterschrift.auftraggeber"))).toEqual([]);
   }, 90000);
 
-  // 08.10.2026 · Wortlaut 450 : « Ceci n a pas sa place » (Wilfrid, sur la
-  // capture de la feuille annexe d'un Leistungsnachweis). Ce test disait le
-  // contraire depuis le 02.10 : il dit maintenant la règle du 08.10.
-  it("Wortlaut 450 : le Leistungsnachweis sort SANS feuille annexe, l'original seul", async () => {
+  it("ce que le formulaire ne porte pas part sur la feuille annexe, nommée comme telle", async () => {
     const { gabarit, dok } = lnw(LNW_INFRAGO);
     const a = await dokumentPdfAusgabe(gabarit, dok, { erstelltAm: "18.06.2026" });
-    expect(a.beiblattSeiten).toBe(0);
+    expect(a.beiblattSeiten).toBeGreaterThanOrEqual(1);
     const lu = await pdfLesen(a.bytes);
-    expect(lu.seitenZahl).toBe(a.formularSeiten);
-    expect(lu.text).not.toContain(BEIBLATT_UNTERTITEL);
-    expect(lu.text).not.toContain("Noch zu ergänzen");
+    const blatt = lu.seiten[a.formularSeiten].text;
+    expect(blatt).toContain(BEIBLATT_UNTERTITEL);
+    expect(blatt).toContain("Material der Baustelle");
+    expect(blatt).toContain("Noch zu ergänzen");
     expect(lu.seiten[0].text, "le formulaire lui-même ne dit jamais « zu ergänzen »").not.toContain("zu ergänzen");
   }, 60000);
 });

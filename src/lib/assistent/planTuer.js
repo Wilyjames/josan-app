@@ -195,9 +195,6 @@ export function planSchichtVorbereiten({ weeks, anzeige = 0, args, stammdaten, d
     ok: true, wi: t.wi, bi, pi, tag: t.tag, datum, iso: t.iso,
     name: ma.name, maId: clean(ma.id), funktion, zweitfunktion,
     patch: e.patch, vorher: zelle.gemeldet || null,
-    // Wortlaut 456 ④ : ce que la cellule portait AVANT, champ par champ du
-    // patch, pour que le retour en arrière remette exactement cela.
-    vorherFelder: Object.fromEntries(Object.keys(e.patch || {}).map((k) => [k, zelle[k] == null ? "" : zelle[k]])),
     baustelle: titel, weekTag: week.tag,
   };
 }
@@ -263,8 +260,7 @@ export function planSchreibenTuer(h = {}) {
     }
     return {
       ok: true, geschrieben: { woche: r.weekTag, block: r.bi, zeile: r.pi, tag: r.tag },
-      person: r.name, maId: r.maId, baustelle: r.baustelle, funktion: r.funktion, spur, glocke,
-      patch: r.patch, vorherFelder: r.vorherFelder,
+      person: r.name, baustelle: r.baustelle, funktion: r.funktion, spur, glocke,
     };
   };
 }

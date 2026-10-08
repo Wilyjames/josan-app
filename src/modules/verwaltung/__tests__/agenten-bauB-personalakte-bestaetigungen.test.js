@@ -112,11 +112,6 @@ describe("le rendu — le dossier DIT qui a signé, quand, par quel canal", () =
 
   it("l'écran n'offre AUCUN bouton d'écriture — la confirmation se décide ailleurs", () => {
     const html = rendre("ma-1");
-    // 08.10.2026 · Wortlaut 459 : le choix du Mitarbeiter est la liste maison
-    // (JosanWahl), dont l ouverture est un <button class="jw-knopf">. Il CHOISIT
-    // ce qu on lit, il n ecrit rien : il sort du compte, et lui seul.
-    const ohneWahl = html.replace(/<button type="button" class="jw-knopf"/g, "");
-    expect(html).toContain('class="jw-knopf"');
-    expect(ohneWahl, "pas un seul <button> : lecture seule").not.toContain("<button");
+    expect(html, "pas un seul <button> : lecture seule").not.toContain("<button");
   });
 });

@@ -32,7 +32,6 @@
 //  côté du mot ; les phrases restent nues et traduisibles.
 // ============================================================
 import { useCallback, useMemo, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
@@ -511,17 +510,17 @@ function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrechen, on
           id, schwere, wesentlich: wesentlich === "ja", begruendung,
         })}>
         <Feld label="Schwere" anker="nk.panel.schwere">
-          <JosanWahl className="nk-inp" value={schwere} onChange={(e) => setSchwere(e.target.value)}>
+          <select className="nk-inp" value={schwere} onChange={(e) => setSchwere(e.target.value)}>
             <option value="">{tt("Bitte wählen")}</option>
             {NK_SCHWERE.map((s) => <option key={s} value={s}>{tt(SCHWERE_WORT[s])}</option>)}
-          </JosanWahl>
+          </select>
         </Feld>
         <Feld label="Wesentlich im Sinne des Auftraggebers" anker="nk.panel.wesentlich">
-          <JosanWahl className="nk-inp" value={wesentlich} onChange={(e) => setWesentlich(e.target.value)}>
+          <select className="nk-inp" value={wesentlich} onChange={(e) => setWesentlich(e.target.value)}>
             <option value="">{tt("Bitte wählen")}</option>
             <option value="ja">{tt("Ja")}</option>
             <option value="nein">{tt("Nein")}</option>
-          </JosanWahl>
+          </select>
         </Feld>
         <Feld label="Begründung" anker="nk.panel.begruendung">
           <textarea className="nk-inp" rows={2} value={begruendung}
@@ -576,9 +575,9 @@ function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrechen, on
           id, art, text: eins, verantwortlich, frist,
         })}>
         <Feld label="Art" anker="nk.panel.art">
-          <JosanWahl className="nk-inp" value={art} onChange={(e) => setArt(e.target.value)}>
+          <select className="nk-inp" value={art} onChange={(e) => setArt(e.target.value)}>
             {NK_MASSNAHME_ART.map((a) => <option key={a} value={a}>{tt(ART_WORT[a])}</option>)}
-          </JosanWahl>
+          </select>
         </Feld>
         <Feld label="Maßnahme" anker="nk.panel.massnahme-text">
           <textarea className="nk-inp" rows={2} value={eins} onChange={(e) => setEins(e.target.value)} />
@@ -613,11 +612,11 @@ function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrechen, on
           id, maId: (wahl && wahl.id) || "", name: (wahl && (wahl.name || wahl.id)) || "", frage: eins,
         })}>
         <Feld label="Person" anker="nk.panel.erklaerung-person">
-          <JosanWahl className="nk-inp" value={verantwortlich} onChange={(e) => setVerantwortlich(e.target.value)}>
+          <select className="nk-inp" value={verantwortlich} onChange={(e) => setVerantwortlich(e.target.value)}>
             <option value="">{tt("Person wählen")}</option>
             {(mitarbeiter || []).map((m) => (
               <option key={m.id || m.name} value={m.name || m.id}>{m.name || m.id}</option>))}
-          </JosanWahl>
+          </select>
         </Feld>
         <Feld label="Frage" anker="nk.panel.erklaerung-frage">
           <textarea className="nk-inp" rows={2} value={eins} onChange={(e) => setEins(e.target.value)} />
@@ -677,11 +676,11 @@ function GestenPanel({ geste, massnahmeId, n, busy, mitarbeiter, onAbbrechen, on
           id, wirksam: wirksam === "ja", nachweis, text: eins,
         })}>
         <Feld label="Hat die Maßnahme gewirkt?" anker="nk.panel.wirksam">
-          <JosanWahl className="nk-inp" value={wirksam} onChange={(e) => setWirksam(e.target.value)}>
+          <select className="nk-inp" value={wirksam} onChange={(e) => setWirksam(e.target.value)}>
             <option value="">{tt("Bitte wählen")}</option>
             <option value="ja">{tt("Ja, bestätigt")}</option>
             <option value="nein">{tt("Nein, nicht wirksam")}</option>
-          </JosanWahl>
+          </select>
         </Feld>
         <Feld label="Nachweis" anker="nk.panel.nachweis">
           <input className="nk-inp" type="text" value={nachweis}
@@ -759,25 +758,25 @@ function ErfassenPanel({ baustellen, mitarbeiter, busy, onAbbrechen, onErfassen 
         herkunft, ziel: { art: zielArt, id: zielId, bezeichnung }, titel, beschreibung,
       })}>
       <Feld label="Herkunft" anker="nk.panel.herkunft">
-        <JosanWahl className="nk-inp" value={herkunft} onChange={(e) => setHerkunft(e.target.value)}>
+        <select className="nk-inp" value={herkunft} onChange={(e) => setHerkunft(e.target.value)}>
           <option value="">{tt("Bitte wählen")}</option>
           {Object.keys(NK_HERKUNFT).map((h) => (
             <option key={h} value={h}>{tt(NK_HERKUNFT[h])}</option>
           ))}
-        </JosanWahl>
+        </select>
       </Feld>
       <Feld label="Bezug" anker="nk.panel.ziel-art">
-        <JosanWahl className="nk-inp" value={zielArt}
+        <select className="nk-inp" value={zielArt}
           onChange={(e) => { setZielArt(e.target.value); setZielId(""); }}>
           {ZIEL_ART.map((z) => <option key={z.art} value={z.art}>{tt(z.wort)}</option>)}
-        </JosanWahl>
+        </select>
       </Feld>
       <Feld label="Welcher Bezug?" anker="nk.panel.ziel">
         {kandidaten.length
-          ? <JosanWahl className="nk-inp" value={zielId} onChange={(e) => setZielId(e.target.value)}>
+          ? <select className="nk-inp" value={zielId} onChange={(e) => setZielId(e.target.value)}>
             <option value="">{tt("Bitte wählen")}</option>
             {kandidaten.map((k) => <option key={k.id} value={k.id}>{k.name}</option>)}
-          </JosanWahl>
+          </select>
           : <input className="nk-inp" type="text" value={zielId}
             onChange={(e) => setZielId(e.target.value)} />}
       </Feld>

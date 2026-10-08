@@ -8,7 +8,6 @@
 //  Accessible : Lohn, GF, Admin — et Einsatzleitung en LECTURE (Bloc 15).
 // ============================================================
 import { Fragment, useMemo, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
@@ -486,15 +485,15 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
               <div className="uk-kopf"><b className="uk-name">⚙ {tt("Büro-Konditionen — Fixgehalt & Soll-Stunden")}</b></div>
               <div className="fgrid" style={{ marginTop: 8 }}>
                 <label>{tt("Mitarbeiter")}
-                  <JosanWahl className="inp" value={kForm.maId} onChange={(e) => kWahl(e.target.value)}>
+                  <select className="inp" value={kForm.maId} onChange={(e) => kWahl(e.target.value)}>
                     <option value="">{tt("— Mitarbeiter —")}</option>
                     {(sd.mitarbeiter || []).map((m) => <option key={m.id} value={m.id}>{m.name}{bkonfig[m.id] ? " ⚙" : ""}</option>)}
-                  </JosanWahl></label>
+                  </select></label>
                 <label>{tt("Modus")}
-                  <JosanWahl className="inp" value={kForm.modus} onChange={(e) => setKForm({ ...kForm, modus: e.target.value })}>
+                  <select className="inp" value={kForm.modus} onChange={(e) => setKForm({ ...kForm, modus: e.target.value })}>
                     <option value="stunden">{tt("Stundenlohn (Grundlohn)")}</option>
                     <option value="fix">{tt("Fixgehalt / Monat")}</option>
-                  </JosanWahl></label>
+                  </select></label>
                 <label>{tt("Fix €/Monat")}
                   <input className="inp" type="number" step="50"
                     value={kForm.fixgehalt} onChange={(e) => setKForm({ ...kForm, fixgehalt: e.target.value })} /></label>
@@ -563,11 +562,11 @@ export default function BueroTab({ einsaetze, sd, konfig, ist, statusMap, toast,
               <div className="uk-kopf"><b className="uk-name">🕐 {tt("Büro-Tag erfassen")}</b></div>
               <div className="fgrid" style={{ marginTop: 8 }}>
                 <label>{tt("Mitarbeiter")}
-                  <JosanWahl className="inp" value={form.maId}
+                  <select className="inp" value={form.maId}
                     onChange={(e) => setForm({ ...form, maId: e.target.value })}>
                     <option value="">{tt("— Mitarbeiter —")}</option>
                     {(sd.mitarbeiter || []).map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
-                  </JosanWahl></label>
+                  </select></label>
                 <label>{tt("Datum")}
                   <DatumFeld className="inp" value={form.datum} onChange={(e) => setForm({ ...form, datum: e.target.value })} /></label>
                 <label>{tt("von")}

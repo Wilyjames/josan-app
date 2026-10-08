@@ -16,7 +16,6 @@
 //  bouton, dans son `title`.
 // ============================================================
 import { useMemo, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { kaestenAusWochen } from "../../ln/postfachAdapter.js";
 import { nachweisPaketVorbereiten } from "../nachweisPaketVorbereiten.js";
@@ -63,10 +62,10 @@ export default function DatencenterNachweisPaket({ weeks = null, drole = null, a
       <div className="akt-akt">
         <label className="akt-klein">
           {tt("Kasten")}{" "}
-          <JosanWahl value={kasten} onChange={(e) => setKasten(e.target.value)} data-anker="datencenter.nachweis-paket.kasten">
+          <select value={kasten} onChange={(e) => setKasten(e.target.value)} data-anker="datencenter.nachweis-paket.kasten">
             <option value="">{tt("Bitte wählen")}</option>
             {kaesten.map((k) => <option key={k.key} value={k.key}>{k.titel} · {k.weekTag}</option>)}
-          </JosanWahl>
+          </select>
         </label>
         <label className="akt-klein">
           {tt("von")}{" "}

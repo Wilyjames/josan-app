@@ -555,11 +555,6 @@ export async function seedeDemoFahrgemeinschaft(jetztD = new Date()) {
 //  ⑦ notifier LES SEULS CONCERNÉS (§21-22).
 // ════════════════════════════════════════════════════════════
 import { notificationsRepository } from "../notifications/repository.js";
-// Lot G du 455 : la cle, les lecteurs et le retrait des cloches vivent dans le
-// module PUR ; l emetteur et le retrait composent leurs ids avec les memes
-// fonctions (n°266).
-import { slugig, fgAbgelehntGlockenId, fgAbgelehntGlockenIds, fgProblemGlockenId,
-  fgFahrzeugGlockenId, fgMeldungGlockenId, fgProblemGlockenIds } from "./glocken.js";
 import { fgFehler, fgRegelnMitStandard, fgAktualitaet, fgWirksam, stornoBetroffeneFgs } from "./logic.js";
 
 export const FAHRG_VORSCHLAG_KEY = "state:fahrgemeinschaft_vorschlaege";
@@ -574,16 +569,6 @@ async function melde(n) {
   catch (e) { console.warn("[fahrgemeinschaft] notification", e); }
 }
 
-/** §11.1 — l'émetteur retire sa cloche quand le fait est réglé. Best-effort
- *  comme `melde` : un échec de cloche ne fait jamais échouer l'acte métier, et
- *  retirer un id absent ne fait rien. */
-async function zieheZurueck(ids) {
-  const liste = (ids || []).filter(Boolean);
-  if (!liste.length) return;
-  try { await notificationsRepository.zurueckziehenAlle(liste); }
-  catch (e) { console.warn("[fahrgemeinschaft] notification zurückziehen", e); }
-}
-
 /** ⑥ — les vues qui lisent ce que ce module écrit. */
 const invalidiereAlles = () => {
   try {
@@ -593,6 +578,7 @@ const invalidiereAlles = () => {
   } catch { /* hors React */ }
 };
 
+const slugig = (s) => String(s || "").trim().toLowerCase().replace(/[^a-z0-9äöüß]+/g, "-");
 
 /** §12 — ce que voit un PARTICIPANT : jamais l'adresse privée d'un autre.
  *  Le point de rencontre : le Treffpunkt choisi, sinon l'Unterkunft. */
@@ -767,8 +753,6 @@ const _fahrgemeinschaften = {
     // SÉRIALISÉE de SA clé : deux écritures croisées ne s'écrasent pas.
     if (fg.id) await fgVorschlagRepository.entfernen(fg.id, akteur, "bestätigt");
     invalidiereAlles();
-    // Le fait est réglé : ce jour, cette Baustelle ont leur Fahrgemeinschaft.
-    await zieheZurueck(fgAbgelehntGlockenIds(neu.datum, neu.baustelle));
     await meldeTeilnehmer(neu, "fahrgemeinschaft_bestaetigt", "Fahrgemeinschaft bestätigt");
     return neu;
   },
@@ -791,12 +775,8 @@ const _fahrgemeinschaften = {
       grund: clean(grund), ref: neu.id, details: { datum: neu.datum, baustelle: neu.baustelle } });
     if (daten.id) await fgVorschlagRepository.entfernen(daten.id, akteur, "abgelehnt");
     invalidiereAlles();
-    // Lot G du 455 : une clé stable (jour + Baustelle + lecteur). Un second refus
-    // du même jour sur la même Baustelle REMPLACE l'avis ; la confirmation d'une
-    // autre Fahrgemeinschaft ou la levée du refus le retire (§11.1).
     for (const drole of FG_ABLEHNUNG_EMPFAENGER)
-      await melde({ id: fgAbgelehntGlockenId(neu.datum, neu.baustelle, drole),
-        an: "dispo:" + drole, typ: "fahrgemeinschaft_abgelehnt", prioritaet: "info",
+      await melde({ an: "dispo:" + drole, typ: "fahrgemeinschaft_abgelehnt", prioritaet: "info",
         titel: `Fahrgemeinschaft abgelehnt: ${neu.baustelle}`,
         text: `${neu.datum} · Grund: ${neu.ablehnGrund} — neue Analyse möglich.`,
         ziel: { view: "fahrgemeinschaft" } });
@@ -896,7 +876,6 @@ const _fahrgemeinschaften = {
       vorher: `Abgelehnt (${fg.ablehnGrund || "ohne Grund"})`, nachher: "Bestätigt",
       details: { datum: fg.datum, baustelle: fg.baustelle } });
     invalidiereAlles();
-    await zieheZurueck(fgAbgelehntGlockenIds(fg.datum, fg.baustelle));
     await meldeTeilnehmer(neu, "fahrgemeinschaft_bestaetigt", "Fahrgemeinschaft doch bestätigt");
     return neu;
   },
@@ -1323,13 +1302,13 @@ const _fahrgemeinschaften = {
         //  (`FG_PROBLEM_EMPFAENGER`). L identifiant de l Einsatzleitung ne bouge
         //  pas : une cloche déjà posée se remplace, elle ne double pas.
         for (const drole of FG_PROBLEM_EMPFAENGER)
-          await melde({ id: fgProblemGlockenId(fg.id, p.typ, p.text, drole),
+          await melde({ id: `fg-${p.typ}:${fg.id}:${slugig(p.text).slice(0, 24)}` + (drole === "einsatzleiter" ? "" : `:${drole}`),
             an: "dispo:" + drole,
             typ: "fahrgemeinschaft_" + p.typ, prioritaet: "wichtig",
             titel: `Fahrgemeinschaft prüfen: ${fg.baustelle} am ${fg.datum}`,
             text: p.text, ziel: { view: "fahrgemeinschaft" } });
         if (p.typ === "fahrzeug_problem")
-          await melde({ id: fgFahrzeugGlockenId(fg.id), an: "dispo:fuhrpark",
+          await melde({ id: `fg-fz:${fg.id}`, an: "dispo:fuhrpark",
             typ: "fahrgemeinschaft_fahrzeug_problem", prioritaet: "wichtig",
             titel: `Fahrzeug-Problem in Fahrgemeinschaft: ${fg.baustelle}`,
             text: p.text, ziel: { view: "fahrgemeinschaft" } });
@@ -1457,12 +1436,9 @@ const _probleme = {
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "problem_gemeldet", akteur,
       ref: fgId, details: { typ, text: p.text } });
     invalidiereAlles();
-    // Lot G du 455 : l'avis d'un problème signalé par un humain porte l'identifiant
-    // du problème (clé stable) et part quand le cas est clarifié (`geklaert`).
     if (!still)
       for (const drole of FG_PROBLEM_EMPFAENGER)
-        await melde({ id: fgMeldungGlockenId(p.id, drole), an: "dispo:" + drole,
-          typ: "fahrgemeinschaft_" + typ, prioritaet: "warnung",
+        await melde({ an: "dispo:" + drole, typ: "fahrgemeinschaft_" + typ, prioritaet: "warnung",
           titel: "Fahrgemeinschaft-Problem", text: p.text, ziel: { view: "fahrgemeinschaft" } });
     return p;
   },
@@ -1476,9 +1452,6 @@ const _probleme = {
     await logEreignis({ domaene: "fahrgemeinschaft", aktion: "problem_geklaert", akteur,
       grund: grund || null, ref: p.fgId, details: { typ: p.typ } });
     invalidiereAlles();
-    // Lot G du 455 (§11.1) : le cas est clarifié, ses cloches s'en vont — celles
-    // du signalement humain ET celles du contrôle d'actualité.
-    await zieheZurueck(fgProblemGlockenIds(p));
     return true;
   },
 
@@ -1506,8 +1479,7 @@ const _probleme = {
       vorher: "geklaert", nachher: "offen", details: { typ: p.typ, text: p.text } });
     invalidiereAlles();
     for (const drole of FG_PROBLEM_EMPFAENGER)
-      await melde({ id: fgMeldungGlockenId(p.id, drole), an: "dispo:" + drole,
-        typ: "fahrgemeinschaft_" + p.typ, prioritaet: "warnung",
+      await melde({ an: "dispo:" + drole, typ: "fahrgemeinschaft_" + p.typ, prioritaet: "warnung",
         titel: "Fahrgemeinschaft-Problem wieder offen",
         text: `${p.text} — ${clean(grund)}`, ziel: { view: "fahrgemeinschaft" } });
     return neu;

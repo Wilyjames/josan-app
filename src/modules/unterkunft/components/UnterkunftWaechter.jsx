@@ -42,7 +42,6 @@ import { tt } from "../../../i18n.js";
 import {
   unterkunftRepository, unterkunftZuordnungRepository,
   unterkunftEntscheidungRepository, unterkunftEntscheidungRegelnRepository,
-  unterkunftVertragRepository, unterkunftRegelnRepository,
   UNTERKUNFT_QK,
 } from "../repository.js";
 import { kraftstoffRepository } from "../../kraftstoff/repository.js";
@@ -52,11 +51,6 @@ import { notificationsRepository } from "../../notifications/repository.js";
 import { pruefungLauf, kandidatSchluessel, PRUEFUNG_AKTEUR,
   laufFassen, UNTERKUNFT_LAUF_QK } from "../pruefung.js";
 import { regelMitKraftstoff } from "../entscheidung.js";
-import { bedarfGlocken, leerstandGlocken, planEintraegeAb, UK_BEDARF_PRAEFIX, UK_BEDARF_TYP,
-  UK_LEERSTAND_PRAEFIX, UK_LEERSTAND_TYP } from "../glocken.js";
-import { REGELN_STANDARD } from "../logic.js";
-import { baustellenAdresse } from "../../../lib/baustellen-adresse.js";
-import { heuteIso } from "../../../lib/dates.js";
 import { useVerbrauchEinstellungen } from "../../fuhrpark/hooks.js";
 
 /** Le préfixe des cloches de ce veilleur : il émet ET il retire, et il ne
@@ -90,12 +84,6 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
   const qD = useQuery({ queryKey: DISTANZ_QK,
     queryFn: () => distanzRepository.lesen(), enabled: !!aktiv });
   const verbrauch = useVerbrauchEinstellungen();
-  // Lot G du 455 : les deux avis du concept §16 (besoin ouvert, Leerstand) lisent
-  // les contrats et les réglages du module, sous les MÊMES clés que l'écran.
-  const qVt = useQuery({ queryKey: ["unterkunft", "vertraege"],
-    queryFn: () => unterkunftVertragRepository.liste(), enabled: !!aktiv });
-  const qRg = useQuery({ queryKey: ["unterkunft", "regeln"],
-    queryFn: () => unterkunftRegelnRepository.lesen(), enabled: !!aktiv });
 
   const qc = useQueryClient();
   const getan = useRef(new Set());
@@ -197,42 +185,6 @@ export default function UnterkunftWaechter({ aktiv = true, weeks = null, mitarbe
     qU.isSuccess, qU.data, qZ.isSuccess, qZ.data, qK.isSuccess, qK.data,
     qR.isSuccess, qR.data, qLt.isSuccess, qLt.data, qD.isSuccess, qD.data,
     qFg.isSuccess, qFg.data, qFgV.isSuccess, qFgV.data]);
-
-  // ============================================================
-  //  LOT G DU 455 . LE BESOIN OUVERT ET LE LEERSTAND SONNENT, ET S'EN VONT.
-  //
-  //  Chaque famille se balaie sous SON préfixe et ne touche qu'à ses propres
-  //  avis. Un soll bâti sur une source non lue ne se distingue pas d'un fait
-  //  réglé : on n'émet ni ne retire RIEN tant que les sources de la famille ne
-  //  sont pas lues. L'émission est idempotente (id déterministe, réémission à
-  //  l'identique sans écriture) : l'effet peut repasser sans bruit.
-  // ============================================================
-  useEffect(() => {
-    if (!aktiv) return;
-    const unterkuenfte = qU.isSuccess && Array.isArray(qU.data) ? qU.data : null;
-    const zuordnungen = qZ.isSuccess && Array.isArray(qZ.data) ? qZ.data : null;
-    const vertraege = qVt.isSuccess && Array.isArray(qVt.data) ? qVt.data : null;
-    const regeln = qRg.isSuccess && qRg.data ? qRg.data : REGELN_STANDARD;
-    const heute = heuteIso();
-    (async () => {
-      if (unterkuenfte && zuordnungen && vertraege) {
-        const l = leerstandGlocken({ unterkuenfte, zuordnungen, vertraege, heute,
-          warnAuslastung: regeln.warnAuslastung, tt });
-        if (l.lot.length) await notificationsRepository.sendeAlle(l.lot);
-        await notificationsRepository.raeumeAuf({ praefix: UK_LEERSTAND_PRAEFIX,
-          typen: [UK_LEERSTAND_TYP], sollIds: l.sollIds });
-      }
-      if (unterkuenfte && zuordnungen && Array.isArray(weeks) && Array.isArray(mitarbeiter)) {
-        const b = bedarfGlocken({ planEintraege: planEintraegeAb(weeks, mitarbeiter, heute),
-          baustellenAdr: (n) => baustellenAdresse(baustellenAdr, n), zuordnungen, unterkuenfte,
-          regeln, heute, tt });
-        if (b.lot.length) await notificationsRepository.sendeAlle(b.lot);
-        await notificationsRepository.raeumeAuf({ praefix: UK_BEDARF_PRAEFIX,
-          typen: [UK_BEDARF_TYP], sollIds: b.sollIds });
-      }
-    })().catch((e) => console.warn("[unterkunft] Bedarf und Leerstand", e));
-  }, [aktiv, weeks, mitarbeiter, baustellenAdr, qU.isSuccess, qU.data, qZ.isSuccess, qZ.data,
-    qVt.isSuccess, qVt.data, qRg.isSuccess, qRg.data]);
 
   return null;
 }

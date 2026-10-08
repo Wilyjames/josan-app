@@ -16,7 +16,6 @@
 //  setStammdaten) — app = source unique. N'altère pas le Lohn v1.
 // ============================================================
 import { meldeLohnDivergenz } from "../../../lib/sentinelle.js";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { NUR_SUIVI_ROLLEN } from "../rechte.js";
 import { useEffect, useMemo, useState } from "react";
 import { useQuery } from "@tanstack/react-query";
@@ -1514,9 +1513,9 @@ function VerlaufTab({ einsaetze, sd, konfig, ist, statusMap, toast, suche, befun
               390 px elle ecrasait le titre. `.sec-act kf-lt-akt` la replie
               proprement, avec des cibles de 44 px. */}
           <div className="sec-act kf-lt-akt">
-            <JosanWahl className="inp w-text" value={name} onChange={(e) => setName(e.target.value)}>
+            <select className="inp w-text" value={name} onChange={(e) => setName(e.target.value)}>
               {namen.map((n) => <option key={n} value={n}>{n}</option>)}
-            </JosanWahl>
+            </select>
             <button className="btn" onClick={pdf} title={tt("Bloc 29: das Lohn-PDF auf DER Vorlage — eine Seite je Monat")}>{tt("PDF (Vorlage)")}</button>
             <button className="btn-ghost" onClick={pdfUebersicht} title={tt("Premium-PDF (Navy/Gold, Kopf & Logo)")}>{tt("Übersicht")}</button>
             <button className="btn" onClick={csv}>{tt("CSV")}</button>
@@ -1918,11 +1917,11 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
               onChange={(e) => setKonfig({ nurBestaetigt: e.target.checked })} />
               {tt("Nur bestätigte Stunden zählen (grün)")}</label>
             <label>{tt("Brutto-Rundung")}
-              <JosanWahl className="inp" value={konfig.rundung} onChange={(e) => setKonfig({ rundung: e.target.value })}>
+              <select className="inp" value={konfig.rundung} onChange={(e) => setKonfig({ rundung: e.target.value })}>
                 <option value="none">{tt("keine")}</option>
                 <option value="cent">{tt("auf Cent")}</option>
                 <option value="euro">{tt("auf Euro")}</option>
-              </JosanWahl>
+              </select>
             </label>
             {/* ============================================================
                 WORTLAUT 249 (29.09.2026) — CE CHAMP CRIAIT À CHAQUE TOUCHE.
@@ -2071,11 +2070,11 @@ function KonditionenTab({ sd, setStammdaten, kf, toast, drole = null }) {
           <div className="hint">{tt("Der VMA wird pro Tag ab der eingestellten Schwelle NETTO-Stunden fällig. Zwei Möglichkeiten, und das Haus entscheidet: als eigene Lohnart auszahlen (steuerfrei, ohne Zuschlag, ohne AZK — er erscheint in Auszahlung, DATEV, CSV und in den Lohnkosten der Baustelle), oder nur als Hinweis auf dem Nachweis drucken (dann zählt er NICHT in Lohnkosten-Gesamt). Voreinstellung: nur Hinweis — kein Euro bewegt sich ohne diese Entscheidung.")}</div>
           <div className="st-form" style={{ marginTop: 6 }}>
             <label>{tt("Regelung")}
-              <JosanWahl className="inp" value={vmaFeld("modus")}
+              <select className="inp" value={vmaFeld("modus")}
                 onChange={(e) => vmaSetzen({ modus: e.target.value })}>
                 <option value="auszahlung">{tt("als Lohnart auszahlen")}</option>
                 <option value="hinweis">{tt("nur als Hinweis auf dem Nachweis")}</option>
-              </JosanWahl>
+              </select>
             </label>
             <label>{tt("Satz")}
               <input className="inp" type="number" step="0.5" min="0" value={vmaFeld("satz")}

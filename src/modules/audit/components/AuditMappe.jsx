@@ -25,7 +25,6 @@
 //  l'écran dit « Wird geladen … », et si elle échoue, « nicht gelesen ».
 // ============================================================
 import { useMemo, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery, useQueryClient } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import DatumFeld from "../../../components/DatumFeld.jsx";
@@ -108,21 +107,21 @@ function GleisFormular({ eintrag, detail, darf, busy, onSpeichern }) {
       <div className="amp-felder">
         <label className="amp-feld">
           <span>{tt("Sicherungsplan")} · {tt("Gefordert")}</span>
-          <JosanWahl className="amp-inp" value={sp.erwartet} disabled={!darf}
+          <select className="amp-inp" value={sp.erwartet} disabled={!darf}
             data-anker="auditmappe.gleis.erwartet"
             onChange={(e) => setSp({ ...sp, erwartet: e.target.value })}>
             <option value="">{tt("nicht gemessen")}</option>
             {SICHERUNGSPLAN_FORMEN.map((f) => <option key={f} value={f}>{f}</option>)}
-          </JosanWahl>
+          </select>
         </label>
         <label className="amp-feld">
           <span>{tt("Sicherungsplan")} · {tt("Vorhanden")}</span>
-          <JosanWahl className="amp-inp" value={sp.vorhanden} disabled={!darf}
+          <select className="amp-inp" value={sp.vorhanden} disabled={!darf}
             data-anker="auditmappe.gleis.vorhanden"
             onChange={(e) => setSp({ ...sp, vorhanden: e.target.value })}>
             <option value="">{tt("fehlt")}</option>
             {SICHERUNGSPLAN_FORMEN.map((f) => <option key={f} value={f}>{f}</option>)}
-          </JosanWahl>
+          </select>
         </label>
       </div>
       {spd && spd.stand === "falsche_form"
@@ -139,24 +138,24 @@ function GleisFormular({ eintrag, detail, darf, busy, onSpeichern }) {
               <input className="amp-inp" value={p.name || ""} disabled={!darf}
                 aria-label={tt("Name")} placeholder={tt("Name")}
                 onChange={(e) => setzePosten(i, "name", e.target.value)} />
-              <JosanWahl className="amp-inp" value={p.funktion || ""} disabled={!darf} aria-label={tt("Funktion")}
+              <select className="amp-inp" value={p.funktion || ""} disabled={!darf} aria-label={tt("Funktion")}
                 onChange={(e) => setzePosten(i, "funktion", e.target.value)}>
                 <option value="">{tt("Funktion")}</option>
                 {Object.keys(FUNKTION_SCHEIN).map((c) => (
                   <option key={c} value={c}>{c + " · " + FUNKTION_SCHEIN[c][0]}</option>
                 ))}
-              </JosanWahl>
+              </select>
               <label className="amp-feld amp-feld-eng">
                 <span>{tt("Letzte Fortbildung")}</span>
                 <DatumFeld className="amp-inp" value={p.fortbildung || ""} disabled={!darf}
                   onChange={(e) => setzePosten(i, "fortbildung", e.target.value)} />
               </label>
-              <JosanWahl className="amp-inp" value={p.nachweisArt || ""} disabled={!darf} aria-label={tt("Befähigungsnachweis")}
+              <select className="amp-inp" value={p.nachweisArt || ""} disabled={!darf} aria-label={tt("Befähigungsnachweis")}
                 onChange={(e) => setzePosten(i, "nachweisArt", e.target.value)}>
                 <option value="">{tt("Befähigungsnachweis")}</option>
                 <option value="ELBA">{NACHWEIS_WORT.elba}</option>
                 <option value="PAPIER">{tt("Papier")}</option>
-              </JosanWahl>
+              </select>
               {u
                 ? <span className="amp-urteil" data-anker="auditmappe.gleis.urteil">
                   <span data-stand={u.fortbildung}>{tt(FORTBILDUNG_WORT[u.fortbildung] || "nicht gemessen")}</span>
@@ -287,10 +286,10 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
           </span>
         </h3>
         {mappen.length
-          ? <JosanWahl className="amp-inp" value={mappe ? mappe.id : ""} data-anker="auditmappe.wahl"
+          ? <select className="amp-inp" value={mappe ? mappe.id : ""} data-anker="auditmappe.wahl"
             aria-label={tt("Audit-Mappe")} onChange={(e) => { setGewaehlt(e.target.value); setOffen(null); }}>
             {mappen.map((m) => <option key={m.id} value={m.id}>{m.titel}</option>)}
-          </JosanWahl>
+          </select>
           : null}
         {mappe
           ? <span className="amp-version" data-anker="auditmappe.version">
@@ -365,10 +364,10 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
                   <DatumFeld className="amp-inp" value={form.bis} onChange={(e) => setForm({ ...form, bis: e.target.value })} />
                 </label>
                 <label className="amp-feld"><span>{tt("Kunde")}</span>
-                  <JosanWahl className="amp-inp" value={form.kunde} onChange={(e) => setForm({ ...form, kunde: e.target.value })}>
+                  <select className="amp-inp" value={form.kunde} onChange={(e) => setForm({ ...form, kunde: e.target.value })}>
                     <option value="">{tt("Alle")}</option>
                     {kunden.map((k) => <option key={k} value={k}>{k}</option>)}
-                  </JosanWahl>
+                  </select>
                 </label>
                 <label className="amp-feld"><span>{tt("Stichprobe")}</span>
                   <input className="amp-inp" type="number" min="0" inputMode="numeric" value={form.stichprobe}
@@ -382,8 +381,7 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
                   </span>
                 </label>
                 <button type="button" className="amp-btn amp-btn-stark" data-anker="auditmappe.ziehen"
-                  disabled={busy || baustellen === undefined} onClick={umfangZiehen}
-                  title={busy || baustellen === undefined ? tt("Wird geladen …") : ""}>
+                  disabled={busy || baustellen === undefined} onClick={umfangZiehen}>
                   {tt("Umfang festlegen")}
                 </button>
               </div>
@@ -418,13 +416,13 @@ export default function AuditMappe({ drole = "", schreibRechte = null, onGehZu =
                                 ? <span className="amp-herkunft">{tt(g.herkunft === "hand" ? "von Hand" : "gemessen")}</span>
                                 : null}
                               {darfHier && g.herkunft !== "gemessen"
-                                ? <JosanWahl className="amp-inp amp-inp-klein" value={g.stand} disabled={busy}
+                                ? <select className="amp-inp amp-inp-klein" value={g.stand} disabled={busy}
                                   data-anker="auditmappe.glied.setzen" aria-label={tt(g.wort)}
                                   onChange={(e) => tun(() => MAGASIN.befundSetzen({
                                     id: mappe.id, basis: mappe.version, aNummer: k.aNummer, glied: g.code, stand: e.target.value,
                                   }))}>
                                   {Object.values(MAILLON_STAND).map((s) => <option key={s} value={s}>{tt(STAND_WORT[s])}</option>)}
-                                </JosanWahl>
+                                </select>
                                 : null}
                             </li>
                           ))}

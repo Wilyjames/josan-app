@@ -170,33 +170,3 @@ export function lageFuer(profil, welt, opt = {}) {
     },
   };
 }
-
-// ============================================================
-//  Wortlaut 455, lot C (08.10.2026) — LES DEUX SOURCES QUE LA LAGE N'AVAIT
-//  PAS : les chaînes et les variantes (concept V2 §2.3, « Zwilling : 2
-//  Varianten offen », « Ketten : 1 läuft »).
-//
-//  La coque ne passait que les ordres et les leçons : Kette se lisait dans la
-//  file, et Zwilling disait « Keine Quelle » à chaque profil. Les deux
-//  magasins existent et ont leurs écrans (les chaînes : `kettenRepository.liste`,
-//  les variantes : la liste `varianten` de chaque projet). Cette fonction les
-//  RANGE, sous les trois états de la maison :
-//   · `undefined` (la coque ne les a pas demandés) reste `undefined` ;
-//   · `null` (le magasin s'est tu) reste `null` ;
-//   · une liste devient la liste de ce qui est OUVERT : une chaîne ni
-//     terminée ni interrompue, une variante enregistrée et pas encore
-//     tranchée (`erfasst`).
-// ============================================================
-const KETTE_ZU = new Set(["erledigt", "abgebrochen"]);
-
-export function lageQuellenAus({ ketten = undefined, projekte = undefined } = {}) {
-  const offeneKetten = Array.isArray(ketten)
-    ? ketten.filter((k) => k && !KETTE_ZU.has(txt(k.stand)))
-    : ketten;
-  const offeneVarianten = Array.isArray(projekte)
-    ? projekte.flatMap((p) => (p && Array.isArray(p.varianten) ? p.varianten : [])
-      .filter((v) => v && txt(v.status) === "erfasst")
-      .map((v) => ({ ...v, projektId: p.id || null })))
-    : projekte;
-  return { ketten: offeneKetten, varianten: offeneVarianten };
-}

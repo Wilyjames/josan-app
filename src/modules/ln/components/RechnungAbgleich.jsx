@@ -8,7 +8,6 @@
 //  FinanzenView / LNView v1 (source de vérité `week.blocks[bi].rechnr`).
 // ============================================================
 import { useEffect, useState } from "react";
-import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { C } from "../../../styles.js";
 import { clean, euroOderStrich } from "../../../lib/format.js";
@@ -178,7 +177,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
           {/* (1) Rechnung — immer aus dem Ausgang */}
           <div className="ln-panel-t">① {tt("Rechnung aus dem Ausgang")}</div>
           {ausgang.length
-            ? <JosanWahl className="inp" value={zrNr} onChange={(ev) => setZrNr(ev.target.value)}>
+            ? <select className="inp" value={zrNr} onChange={(ev) => setZrNr(ev.target.value)}>
                 <option value="">{tt("— Rechnungs-Nr. aus dem Ausgang —")}</option>
                 {ausgang.map((r) => {
                   const zr = rechnungZeitraum(r);
@@ -186,7 +185,7 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
                     {`Nr. ${r.nr} · ${eur(r.eingNetto)} · ${r.kunde || "—"}${r.baustelle ? " · " + r.baustelle : ""}${zr.hat ? ` · 🗓 ${dateLabel(zr.von)}–${dateLabel(zr.bis)}` : ""}`}
                   </option>;
                 })}
-              </JosanWahl>
+              </select>
             : <div className="hint">{tt("Kein Rechnungsausgang geladen — Tab „Daten“ → Register hochladen.")}</div>}
 
           {/* (2) Modus wählen */}
@@ -205,13 +204,13 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
             <div className="fns" style={{ margin: "2px 0 6px", color: C.slate }}>
               {tt("Direkte 1:1-Zuordnung — kein Leistungszeitraum.")}
             </div>
-            <JosanWahl className="inp" value={zrBst ?? ""} onChange={(ev) => setZrBst(ev.target.value === "" ? null : +ev.target.value)}>
+            <select className="inp" value={zrBst ?? ""} onChange={(ev) => setZrBst(ev.target.value === "" ? null : +ev.target.value)}>
               <option value="">{tt("— Baustelle wählen —")}</option>
               {alleBaustellen.map((e) => (
                 <option key={e.key} value={e.bi}>
                   {`🏗 ${e.title}${e.rechnr ? ` · Nr. ${e.rechnr}` : ""} · ${e.tage.length} ${tt("Tage")}`}
                 </option>))}
-            </JosanWahl>
+            </select>
             <div className="rowbtns no-print" style={{ marginTop: 6 }}>
               {/* S38 (11.09.2026) — une facture rattachée à une Baustelle, c'est
                   de l'ARGENT posé sur un chantier. Le bouton nomme lequel des
@@ -233,11 +232,11 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
               {tt("Die A-Nummer ist der universelle Schlüssel der Baustelle — alle Baustellen mit dieser Auftragsnummer erhalten die Rechnung.")}
             </div>
             {anrListe.length
-              ? <JosanWahl className="inp" value={zrAnr} onChange={(ev) => setZrAnr(ev.target.value)}>
+              ? <select className="inp" value={zrAnr} onChange={(ev) => setZrAnr(ev.target.value)}>
                   <option value="">{tt("— A-Nummer wählen —")}</option>
                   {anrListe.map((a) => <option key={a.anr} value={a.anr}>
                     {`🔑 ${a.anr} · ${a.anzahl} ${tt("Baustellen")}`}</option>)}
-                </JosanWahl>
+                </select>
               : <div className="hint">{tt("Keine A-Nummer in dieser Woche.")}</div>}
             <label className="fns" style={{ display: "block", margin: "6px 0" }}>
               <input type="checkbox" checked={zrAnrImZeitraum} onChange={(ev) => setZrAnrImZeitraum(ev.target.checked)} />
@@ -245,12 +244,12 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
             </label>
             {zrAnrImZeitraum &&
               <div className="rowbtns">
-                <label className="fns">{tt("Von")} <JosanWahl className="inp" value={zrVon ?? ""} onChange={(ev) => setZrVon(+ev.target.value)}>
+                <label className="fns">{tt("Von")} <select className="inp" value={zrVon ?? ""} onChange={(ev) => setZrVon(+ev.target.value)}>
                   {wTage.map((t) => <option key={t.d} value={t.d}>{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</option>)}
-                </JosanWahl></label>
-                <label className="fns">{tt("Bis")} <JosanWahl className="inp" value={zrBis ?? ""} onChange={(ev) => setZrBis(+ev.target.value)}>
+                </select></label>
+                <label className="fns">{tt("Bis")} <select className="inp" value={zrBis ?? ""} onChange={(ev) => setZrBis(+ev.target.value)}>
                   {wTage.map((t) => <option key={t.d} value={t.d}>{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</option>)}
-                </JosanWahl></label>
+                </select></label>
               </div>}
             <div className="fns" style={{ margin: "6px 0 4px" }}>{tt("Betroffene Baustellen")} ({anrCovered.length}):</div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>
@@ -286,12 +285,12 @@ export default function RechnungAbgleich({ mgmt, rechnreg, week, toast, onWoche 
                   ⚠ {tt("Kein Zeitraum in der Rechnung — bitte manuell wählen")}
                 </div>)}
             <div className="rowbtns">
-              <label className="fns">{tt("Von")} <JosanWahl className="inp" value={zrVon ?? ""} onChange={(ev) => setZrVon(+ev.target.value)}>
+              <label className="fns">{tt("Von")} <select className="inp" value={zrVon ?? ""} onChange={(ev) => setZrVon(+ev.target.value)}>
                 {wTage.map((t) => <option key={t.d} value={t.d}>{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</option>)}
-              </JosanWahl></label>
-              <label className="fns">{tt("Bis")} <JosanWahl className="inp" value={zrBis ?? ""} onChange={(ev) => setZrBis(+ev.target.value)}>
+              </select></label>
+              <label className="fns">{tt("Bis")} <select className="inp" value={zrBis ?? ""} onChange={(ev) => setZrBis(+ev.target.value)}>
                 {wTage.map((t) => <option key={t.d} value={t.d}>{tt(DAYS_S[t.d])} {t.dd ? dateLabel(t.dd) : ""}</option>)}
-              </JosanWahl></label>
+              </select></label>
             </div>
             <div className="fns" style={{ margin: "6px 0 4px" }}>{tt("Betroffene Baustellen")} ({covered.length}):</div>
             <div style={{ display: "flex", flexWrap: "wrap", gap: 6 }}>

@@ -7,7 +7,7 @@
 //  K-1676 parle six langues, l'écriture muette). Il juge la MISE EN PAGE, et
 //  surtout il fige le CONTRAT que les sondes d'écran lisent sur cet écran :
 //  `.vlf-such`, `.vlf-liste .vlf-e`, `.vlf-akt`, `.vlf-e-m`, `.vlf-zeit`,
-//  `.vlf-ref`, et le PREMIER <select> (JosanWahl) de `.vlf-filter` (celui des domaines).
+//  `.vlf-ref`, et le PREMIER <select> de `.vlf-filter` (celui des domaines).
 //  Un formatage qui déplace l'un de ces points rend muettes
 //  `scripts/v10/schirm/proben/lohn-verlauf-temoin.schirm.mjs` et
 //  `…/e-ln-lohn-ecrans.schirm.mjs` — sans qu'aucun test unitaire rougisse.
@@ -175,9 +175,9 @@ describe("⑦ LE CONTRAT DES SONDES D'ÉCRAN — ce qu'aucun formatage ne dépla
     expect(RENDU).toMatch(/<input className="inp vlf-such"/);
   });
 
-  it("le PREMIER <select> (JosanWahl) de `.vlf-filter` est celui des domaines", () => {
+  it("le PREMIER <select> de `.vlf-filter` est celui des domaines", () => {
     const barre = RENDU.slice(RENDU.indexOf('className="vlf-filter'), RENDU.indexOf('className="vlf-zahl'));
-    const premier = barre.indexOf("<JosanWahl");
+    const premier = barre.indexOf("<select");
     expect(premier).toBeGreaterThan(-1);
     // …et ses <option> portent le code du domaine en `value`
     expect(barre.slice(premier)).toMatch(/<option key=\{d\} value=\{d\}>\{dIc\(d\)\} \{dLabel\(d\)\}<\/option>/);
