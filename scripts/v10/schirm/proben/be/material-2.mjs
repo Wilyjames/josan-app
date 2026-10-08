@@ -220,7 +220,10 @@ const materialDa = (page) => page.evaluate(() => {
   if (!tb) return null;
   const btns = [...tb.querySelectorAll(".seg2 button")];
   return { anzahl: btns.length, gewaehlt: btns.findIndex((b) => b.classList.contains("on")),
-    beschriftungen: btns.map((b) => n(b.innerText)), wochenwahl: !!document.querySelector(".wp select") };
+    // LAUF 3, 2026-11-26 : la liste des semaines est une JosanWahl
+    // (clause 459) ; « .wp select » ne trouve plus rien, et ce temoin disait
+    // absent un selecteur bien present.
+    beschriftungen: btns.map((b) => n(b.innerText)), wochenwahl: !!document.querySelector(".wp select, .wp .jw-knopf") };
 });
 
 async function zumMaterial(page, o) {

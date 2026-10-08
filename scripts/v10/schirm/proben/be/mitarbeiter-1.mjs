@@ -158,6 +158,8 @@ import { writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { warten, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
+// LAUF 3, 2026-11-26 : la liste des semaines est une JosanWahl (clause 459).
+import { wahlOptionen, wahlSetzen } from "../_josan-wahl.mjs";
 // 24.09.2026 — la fenetre de la sequence finale : la ligne Ist « offen » que
 // einsatzleiter-cockpit-ist-zeiten confirme se seme ici, et se note au carnet.
 import { fensterPruefen, fensterNotizLesen, fensterNotizSchreiben } from "./_schluss-fenster.mjs";
@@ -258,22 +260,20 @@ async function heuteSpalteSichern(page, sekunden = 30) {
   if (!(await planAbwarten(page, sekunden))) return { ok: false, grund: "aucune colonne de jour (.mday) et aucune coquille .maapp apres 30 s" };
   const da = () => page.evaluate(() => !!document.querySelector(".mday.today"));
   if (await da()) return { ok: true, wo: "semaine deja affichee" };
-  const anzahl = await page.evaluate(() => document.querySelectorAll(".wp select option").length);
-  for (let i = 0; i < anzahl; i++) {
-    const gesetzt = await page.evaluate((k) => {
-      const s = document.querySelector(".wp select");
-      if (!s) return false;
-      const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-      setter.call(s, String(k));
-      s.dispatchEvent(new Event("change", { bubbles: true }));
-      return true;
-    }, i);
-    if (!gesetzt) break;
+  // LAUF 3, 2026-11-26 : la liste des semaines est une JosanWahl (clause 459),
+  // dont les options n existent dans le DOM que feuille OUVERTE. Comptees en
+  // « .wp select option », elles valaient ZERO : la boucle ne tournait pas une
+  // fois et le refus parlait « d aucune des 0 semaine(s) », c est-a-dire d un
+  // selecteur qu il n avait jamais lu. `wahlOptionen` ouvre, lit, referme.
+  const opts = (await wahlOptionen(page, ".wp .jw-knopf, .wp select")) || [];
+  const wochen = opts.map((o) => String(o.text || "").trim());
+  for (let i = 0; i < opts.length; i++) {
+    const gesetzt = await wahlSetzen(page, ".wp .jw-knopf, .wp select", i);
+    if (!gesetzt || gesetzt.ok !== true) break;
     await warten(900);
     if (await da()) return { ok: true, wo: `semaine n° ${i} du selecteur` };
   }
-  const wochen = await page.evaluate(() => [...document.querySelectorAll(".wp select option")].map((o) => (o.textContent || "").trim()));
-  return { ok: false, grund: `aucune des ${anzahl} semaine(s) du selecteur ne porte la colonne du jour (.mday.today) : l horloge de la page et le plan ne se rencontrent pas`, wochen };
+  return { ok: false, grund: `aucune des ${opts.length} semaine(s) du selecteur ne porte la colonne du jour (.mday.today) : l horloge de la page et le plan ne se rencontrent pas`, wochen };
 }
 
 /** Le prealable de CHAQUE geste : la coquille, l onglet Plan, la colonne du

@@ -197,7 +197,10 @@ const kastenListe = (page) => evaluateGeduldig(page, () => {
   const out = [];
   const gesehen = new Set();
   [...document.querySelectorAll(".wm-card")].forEach((c, i) => {
-    const titel = t(c.querySelector(".wm-name"));
+    // LAUF 3, 2026-11-26 : plan EN LIGNES (Wortlaut 411) — le nom de la
+    // Baustelle vit sur le bandeau de sa ligne, plus sur la carte.
+    const linie = c.closest(".wm-linie");
+    const titel = t(linie && linie.querySelector(".wm-zl-name"));
     if (gesehen.has(titel)) return;
     gesehen.add(titel);
     out.push({ titel, karte: i });

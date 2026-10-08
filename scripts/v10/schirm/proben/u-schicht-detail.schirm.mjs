@@ -196,7 +196,13 @@ const kastenListe = (page) => evaluateGeduldig(page, () => {
   const out = [];
   const gesehen = new Set();
   [...document.querySelectorAll(".wm-card")].forEach((c, i) => {
-    const titel = t(c.querySelector(".wm-name"));
+    // LAUF 3, 2026-11-26 : plan EN LIGNES (Wortlaut 411). La carte n a plus de
+    // `.wm-name` ; le nom de la Baustelle vit UNE FOIS sur le bandeau de sa
+    // ligne. Lu sur la carte, il valait "" pour toutes : la liste des Kästen
+    // tombait a une seule entree sans titre, et l ancre ne trouvait jamais sa
+    // Schicht.
+    const linie = c.closest(".wm-linie");
+    const titel = t(linie && linie.querySelector(".wm-zl-name"));
     if (gesehen.has(titel)) return;
     gesehen.add(titel);
     out.push({ titel, karte: i });

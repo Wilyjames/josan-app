@@ -343,17 +343,23 @@ const filterLoeschen = (page) => page.evaluate(() => {
  *  ce soit. Une tuile PRÉSENTE mais `disabled` dit le droit (`disabled={!onAddDay}`
  *  et `onAddDay={nurLesen?null:addForDay}`, App.jsx l.3901 et l.7499) ; AUCUNE
  *  tuile dans le DOM dit le filtre (l.3900). Deux causes, deux phrases. */
+// LAUF 3, 2026-11-26 : plan EN LIGNES. La tuile de pose vit dans la derniere
+// ligne (`.wm-linie-neu`), dont les sept cases se distinguent par leur RANG,
+// et les cartes du jour dans les `.wm-fach[data-tag]` de chaque ligne. Le
+// bouton `button.wm-add` n existe plus dans l app : `add` vaut desormais 0, et
+// c est dit ici plutot que devine ailleurs. « AUCUNE tuile » garde son sens :
+// la ligne « Neue Baustelle » n est rendue que sans filtre.
 const slotLage = (page, d) => page.evaluate((d) => {
-  const col = [...document.querySelectorAll(".wm .wm-grid > .wm-col")][d];
-  if (!col) return { spalte: false };
-  const slots = [...col.querySelectorAll("button.wm-slot")];
-  const adds = [...col.querySelectorAll("button.wm-add")];
+  const zelle = [...document.querySelectorAll(".wm .wm-linie-neu .wm-zelle.wm-neu")][d];
+  const faecher = [...document.querySelectorAll(`.wm .wm-grid .wm-fach[data-tag="${d}"]`)];
+  if (!zelle && !faecher.length) return { spalte: false };
+  const slots = zelle ? [...zelle.querySelectorAll("button.wm-slot")] : [];
   return {
     spalte: true,
     slots: slots.length,
     slots_gesperrt: slots.filter((b) => b.disabled).length,
-    add: adds.length,
-    karten: col.querySelectorAll(".wm-card").length,
+    add: 0,
+    karten: faecher.reduce((s, f) => s + f.querySelectorAll(".wm-card").length, 0),
     treffer_marke: !!document.querySelector(".wm .wm-found"),
   };
 }, d);
