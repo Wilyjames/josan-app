@@ -389,6 +389,8 @@ describe("CHAÎNE · le branchement écrit dans App.jsx", () => {
     const iLesen = corps.indexOf("const gelesen=dispoLesen(");
     expect(iLaedt, "l'écran s'ouvre AVANT la lecture").toBeGreaterThan(0);
     expect(iLaedt).toBeLessThan(iLesen);
+    // Lot H3 (iv-r1) : entre les deux, une image se peint ; sans elle « laedt » ne se voyait jamais.
+    expect(corps.slice(iLaedt, iLesen)).toMatch(/await new Promise\(\(r\)=>\{ if\(typeof requestAnimationFrame==="function"\) requestAnimationFrame/);
     // Et un classeur au format de la maison suit l'ANCIEN chemin, inchangé.
     expect(corps).toContain("stammdatenZusammenfuehren(oldSd,p.stammdaten,");
   });

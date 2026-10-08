@@ -288,7 +288,7 @@ export default function KundenStammdaten({
 
             <label className="kst-feld">
               <span>{tt("Musterversion")}</span>
-              <GeduldigesFeld value={fiche.vorlageVersion || ""} disabled={!darfSchreiben}
+              <GeduldigesFeld value={fiche.vorlageVersion || ""} disabled={!darfSchreiben} title={darfSchreiben ? undefined : ohneRecht}
                 placeholder={tt("zu ergänzen")} data-testid="kst-version"
                 data-anker="kunden.version" ankerName="kunden.version"
                 pruefen={(v) => feldUrteil("vorlageVersion", v)}
@@ -390,7 +390,7 @@ export default function KundenStammdaten({
 
           <label className="kst-feld kst-breit">
             <span>{tt("Bemerkung")}</span>
-            <GeduldigesFeld mehrzeilig rows={2} value={fiche.bemerkung || ""} disabled={!darfSchreiben}
+            <GeduldigesFeld mehrzeilig rows={2} value={fiche.bemerkung || ""} disabled={!darfSchreiben} title={darfSchreiben ? undefined : ohneRecht}
               placeholder={tt("zu ergänzen")} data-testid="kst-bemerkung"
               data-anker="kunden.bemerkung" ankerName="kunden.bemerkung"
               pruefen={(v) => feldUrteil("bemerkung", v)}

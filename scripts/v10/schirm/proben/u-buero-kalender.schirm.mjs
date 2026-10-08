@@ -28,6 +28,7 @@
 // ============================================================
 import { assurerAdministrator, aufDerMaison, menuAbwarten, evaluateGeduldig } from "./_a9-navi.mjs";
 import { rezepteVon, rezeptErgebnis } from "./_u-beweis.mjs";
+import { wahlSetzen, wahlOptionen } from "./_josan-wahl.mjs";
 
 const SCHIRM = "buero-kalender";
 const MASTER = "master (Administrator, profil-vt2609-master)";
@@ -150,7 +151,8 @@ function bkLesen() {
   return { ok: true, karte: !!karte, bk: !!q("bk"), gitter: !!q("bk-gitter"), tagKarte,
     erfassungTag: !!q("buero-erfassung-tag"), erfassungsart: !!q("buero-erfassungsart"),
     geschlossen: !q("buero-erfassungsart") && !!sec,
-    monat, ma: mi ? { wert: mi.value, name: mi.value ? t(mi.selectedOptions[0]) : null, n: mi.options.length } : null,
+    monat, ma: !mi ? null : mi.tagName === "SELECT" ? { wert: mi.value, name: mi.value ? t(mi.selectedOptions[0]) : null, n: mi.options.length }
+      : (() => { const w = mi.querySelector(".jw-wert"); const leer = !w || w.classList.contains("jw-leer"); return { wert: leer ? "" : t(w), name: leer ? null : t(w), n: null }; })(),
     leer: ["bk-leer-mitarbeiter", "bk-leer-antraege", "bk-leer-eintraege"].filter((a) => q(a)),
     fehlt: [...document.querySelectorAll('[data-anker^="bk-fehlt-"]')].map((e) => ({ a: e.getAttribute("data-anker"), t: t(e) })),
     fehler: t(q("bk-fehler")), verworfen: t(q("bk-verworfen")),
@@ -194,14 +196,18 @@ async function zumKalender(page, o) {
 async function personWaehlen(page, wunsch = null) {
   const l0 = await bk(page);
   if (l0.gitter && l0.tage.some((x) => x.art === "nach_vertrag") && (!wunsch || l0.ma.wert === wunsch)) return { ok: true, auto: !wunsch, ma: l0.ma };
-  const opts = await evaluateGeduldig(page, () => {
+  // Lot H2 : bk-mitarbeiter est une JosanWahl (clause 459) : options lues feuille ouverte, choix par le texte.
+  let opts = await evaluateGeduldig(page, () => {
     const s = document.querySelector('[data-anker="bk-mitarbeiter"]');
-    return s ? [...s.options].filter((x) => x.value).map((x) => ({ v: x.value, t: (x.textContent || "").trim() })) : [];
+    return s && s.tagName === "SELECT" ? [...s.options].filter((x) => x.value).map((x) => ({ v: x.value, t: (x.textContent || "").trim() })) : null;
   });
+  const jw = opts === null;
+  if (jw) opts = ((await wahlOptionen(page, '[data-anker="bk-mitarbeiter"]')) || []).filter((x) => x.text && !/^—|wählen/i.test(x.text)).map((x) => ({ v: x.text, t: x.text }));
   const reihe = wunsch ? opts.filter((x) => x.v === wunsch) : [...opts.filter((x) => /^U310\b/i.test(x.t)), ...opts.filter((x) => !/^U310\b/i.test(x.t))];
   const essais = [];
   for (const op of reihe.slice(0, 40)) {
-    await evaluateGeduldig(page, (v) => {
+    if (jw) await wahlSetzen(page, '[data-anker="bk-mitarbeiter"]', op.v);
+    else await evaluateGeduldig(page, (v) => {
       const s = document.querySelector('[data-anker="bk-mitarbeiter"]');
       Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set.call(s, v);
       s.dispatchEvent(new Event("change", { bubbles: true }));

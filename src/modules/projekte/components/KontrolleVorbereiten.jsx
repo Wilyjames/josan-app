@@ -334,7 +334,9 @@ export default function KontrolleVorbereiten({
                 {tt("Freigabe zurückziehen")}
               </button>}
           </div>}
-        {freigabeGelesen && !darfFreigeben && !konflikt.freigegeben && Array.isArray(freigabeRollen) && freigabeRollen.length > 0 &&
+        {/* Lot H3 (kontrolle-vorbereiten-r9, arbitrage de la coordination) : « qui peut libérer »
+            ne dépend pas de l'état ; un profil sans droit le lit aussi sur un modèle déjà libéré. */}
+        {freigabeGelesen && !darfFreigeben && Array.isArray(freigabeRollen) && freigabeRollen.length > 0 &&
           <p className="kvb-leer" data-testid="kvb-freigabe-wer">
             {tt("Freigeben können")}: {freigabeRollen.map((r) => tt(DROLE_LABEL[r] || r)).join(", ")}
           </p>}

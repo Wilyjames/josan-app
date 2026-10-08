@@ -4,7 +4,11 @@
 //
 //  Ce banc garde, dans la source :
 //   ① l'ordre des blocs du Wochenplan vient d'UNE source (dispoReihenfolge) :
-//     au bureau rien ne bouge, au téléphone la grille passe avant la Dispo ;
+//     au bureau rien ne bouge ; au téléphone, depuis le WORTLAUT 502
+//     (08.10.2026, 10 h 45 : « Qui t a demander de mettre ceci en bas du
+//     plannung  dans la version mobile? Ca doit etre en haut du tel »), la
+//     rangée des dépliants, repliée, passe AVANT la grille (338, 344), la
+//     recherche collée à la grille qu'elle filtre ;
 //   ② PlanEdit rend ses blocs par cette source, et chaque panneau de la Dispo
 //     est dans son dépliant (<DispoFalte k=…>) ;
 //   ③ la coque descend la bande « Josan denkt mit » dans la rangée au
@@ -43,11 +47,14 @@ describe("Wortlaut 474 ① — l'ordre des blocs, une seule source", () => {
   it("au bureau, rien ne bouge : la Dispo au-dessus de la recherche et de la grille", () => {
     expect(blockReihenfolge(false)).toEqual(["werkzeug", "hinweis", "dispo", "suche", "plan"]);
   });
-  it("au téléphone, la grille avant la Dispo, la recherche collée à la grille", () => {
+  it("au téléphone (502), la Dispo repliée AVANT la grille, la recherche collée à la grille", () => {
+    // Le lot 474 rangeait la grille avant la Dispo ; Wilfrid le 08.10.2026 à
+    // 10 h 45 : « Ca doit etre en haut du tel » (502, déjà dit par 338 et 344).
     const o = blockReihenfolge(true);
-    expect(o.indexOf(PLAN_BLOECKE.PLAN)).toBeLessThan(o.indexOf(PLAN_BLOECKE.DISPO));
+    expect(o).toEqual(["hinweis", "werkzeug", "dispo", "suche", "plan"]);
+    expect(o.indexOf(PLAN_BLOECKE.DISPO)).toBeLessThan(o.indexOf(PLAN_BLOECKE.PLAN));
     expect(o.indexOf(PLAN_BLOECKE.SUCHE)).toBe(o.indexOf(PLAN_BLOECKE.PLAN) - 1);
-    expect(o.indexOf(PLAN_BLOECKE.DISPO)).toBe(o.length - 1);
+    expect(o.indexOf(PLAN_BLOECKE.PLAN)).toBe(o.length - 1);
     expect([...o].sort()).toEqual([...blockReihenfolge(false)].sort());
   });
   it("la borne du téléphone est celle du tiroir du Planungsassistent (620 px)", () => {

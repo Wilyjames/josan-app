@@ -8905,3 +8905,151 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    « après » soumises à Wilfrid. Ce lot passe AVANT le film (le film se tourne
    sur l'app corrigée) et avant la Seitenabdeckung : il sera la chaîne 9,
    la Seitenabdeckung glisse en chaîne 10.]
+
+« super....n oublie pas de presenter les  l onglet leistungsnachweis , checkliste , bref tout ce qu il ya a faire...tout..toutes les fonctions..ca ´prendra le nombre de video que ca doit pendre...la voix doit etre egalement raffineee..et douce..la video tres tresagreable » (08.10.2026, Wilfrid, CEO, vers 9 h 55, dans la fenêtre du film du Mitarbeiter, rapporté par cette fenêtre)
+
+« la musique doit etrer plus premium » (08.10.2026, Wilfrid, CEO, même fenêtre, même sujet)
+
+« continu tout ici » (08.10.2026, Wilfrid, CEO, même fenêtre, même sujet)
+
+« avec fabie ca serait miux? mieux? » puis « ok » (08.10.2026, Wilfrid, CEO, même fenêtre ; la fenêtre, en Opus 5.5, a répondu que changer le modèle de la session garderait tout, sinon elle continue)
+
+« non continu jusqua lafin  et fait le nombre de film qu il faut » (08.10.2026, Wilfrid, CEO, même fenêtre)
+
+« meme si c est 15..ca ne doit pas etre tres long pour garder l attention du mitarbeiter » (08.10.2026, Wilfrid, CEO, même fenêtre)
+
+« bon meme 2 min 30 » (08.10.2026, Wilfrid, CEO, même fenêtre, juste après)
+
+« chaque video doit couvrir un theme » (08.10.2026, Wilfrid, CEO, même fenêtre, juste après)
+
+[→ (496) LE FILM DU MITARBEITER RESTE À LA FENÊTRE DU FILM, QUI CONTINUE
+   JUSQU'À LA FIN : TOUTES LES FONCTIONS DU MITARBEITER Y COMPRIS L'ONGLET
+   LEISTUNGSNACHWEIS ET LA CHECKLISTE, AUTANT DE VIDÉOS QU'IL FAUT, MÊME
+   QUINZE, CHACUNE COURTE POUR GARDER L'ATTENTION ; VOIX RAFFINÉE ET DOUCE,
+   VIDÉO TRÈS AGRÉABLE, MUSIQUE PLUS PREMIUM. Reçu le 08.10.2026. Cet ordre
+   direct prime sur le passage du lot à Fable 5.1 que 493 prévoyait : la
+   coordination ne relance aucun agent film. 491 inchangé (rien dans l'app
+   ni le dépôt). La planche de style (vrai cadre de téléphone, net, sans
+   anneau ni bandeau, flou doux au lieu du voile) est validée par Wilfrid ;
+   les captures définitives se prennent après la pose de la refonte 495 de
+   l'écran Mitarbeiter, dans un créneau donné par la coordination. Chaque
+   vidéo couvre tout son thème et dure jusqu à 2 min 30 (correction de
+   Wilfrid : « bon meme 2 min 30 », « chaque video doit couvrir un theme »).]
+
+« fait tt selon ton vorschlag ca doit atteindre 100% » (08.10.2026, Wilfrid, CEO, à 10 h 02, dans la fenêtre de coordination, sur la Seitenabdeckung à 81,4 %)
+
+« ok laisse ce qui ne peut pas se faire » (08.10.2026, Wilfrid, CEO, à 10 h 04, même sujet)
+
+[→ (497) LA SEITENABDECKUNG VA À 100 % DE CE QUI PEUT SE JOUER, SELON LA
+   RECOMMANDATION DE LA COORDINATION ; CE QUI NE PEUT PAS SE FAIRE EST LAISSÉ,
+   NOMMÉ. Reçu le 08.10.2026. Recommandation appliquée, recette par recette :
+   Unterwegs hors réseau se joue en local avec le mode hors ligne émulé par
+   Chrome (setOfflineMode) ; le push se joue contre le staging déployé (clé
+   VAPID du build), permission accordée au profil de Chrome, un appareil de
+   test inscrit puis désinscrit ; einsatzleiter-cockpit-ist-zeiten : la
+   coordination tranche pour l'affichage des Ist-Zeiten mesurées avec leur
+   source, et « nicht gemessen » quand elles manquent, selon la règle de la
+   maison sur l'inconnu ; les sondes manquantes (ln-postfach r1 r3 r4 r8 r9,
+   Rückzahlungen Kraftstoff) s'écrivent et se jouent. LAISSÉ, sur l'ordre de
+   Wilfrid, et marqué dans le témoin comme « ausgelassen (497) » et non comme
+   FAIL : les six invitations du Master (un vrai courriel partirait), le
+   backfill et speicher-freigeben (destructifs sur le staging partagé), le
+   Werksreset et la restauration de backup (le monde de démo meurt au
+   rechargement). Le témoin dit donc deux chiffres : 100 % du jouable, et
+   le nombre exact de recettes laissées avec leur motif. Chaîne 10.]
+
+[Clauses 473 et 497, exécution, Lot H2 rendu le 08.10.2026 à 10 h 20 (branche origin/w473-abdeckung-100, tête b10218a1c, fusionnée avec le socle 9c0e6b0fb, rien sur v2-socle). Compte : sur le périmètre du lot (688 fonctions) 597 PASS, 79 FAIL, 1 non jouée, 11 laissées (497), 88,1 % du jouable (au départ 523 PASS, 135 FAIL, 30 non jouées) ; après fusion du socle, 765 fonctions parce que l'écran neuf telefon-hochformat-474 apporte 77 recettes jamais jouées, donc 79,1 % du jouable ; témoin régénéré avec summe.ausgelassen, summe.spielbar et summe.quoteSpielbar ; src/diagnose/seiten-abdeckung-ausgelassen.json porte les onze laissées avec la clause 497 et leur motif, le banc refuse une laissée sans 497, sans motif, inconnue, en double ou devenue PASS, l'écran Diagnose les compte en six langues. Défauts d'app réels corrigés, chacun avec son banc : kraftstoffRepository.pruefungWiederOeffnen remettait l'Anfrage à « angenommen » (la carte rouverte tombait dans « FREIGEGEBEN, BELEG FEHLT » sans les boutons de la seconde Prüfung), elle passe à « beleg_erhalten » (f99d4b17d) ; VerbrauchWoche écrivait « 0,00 € · 0 km » pour une semaine sans distance ; KraftstoffAnfrage masquait la phrase « Sonstiges: ein Wort zum Grund ist Pflicht » (porte dans stufeFehler.js) ; GeduldigesFeld fermé écrasait le motif du droit ; le témoin coupait un émoji en deux et Vite refusait le JSON (e3689a894). Décision 497 ③ appliquée : le bloc IST-ZEITEN du Cockpit dit la source de chaque Ist-Zeit ou « nicht gemessen », la recette est PASS. Douze sondes passées aux listes JosanWahl (459) ; le lanceur local pose JOSAN_U310_JETABLE=1 et les sondes posent leur précondition par le geste de l'écran. Prémisses fausses corrigées au registre avec leur raison (lage-r1, qm-ue-r1, qm-ue-r4, heute-r1, dcb-r2, U-ZE-06, U-ZE-12, dokument-ansicht r8 et r21). Bancs : 382 tests verts, eslint zéro. Deux arbitrages tranchés par la coordination pour H3 : ue-r2, le bouton reste actif et le clic refuse avec la phrase nommée ; kontrolle-r9, un profil sans droit lit « qui peut libérer » aussi sur un modèle libéré. Lot H3 lancé à 10 h 25 sur la même branche pour aller à 100 % du jouable (77 recettes du 474, 79 FAIL rangées par cause, push contre le staging, hors ligne émulé). Chaîne 10.]
+
+[Clause 495, exécution, posée sur le socle le 08.10.2026 à 10 h 40 (fusion a03e1f085 de origin/w495-ma-telefon 1a5649e96, agent Fable 5.1, trois commits : mesure d'avant 1d4daac02, dessin b659bdee5, captures d'après et rapport 1a5649e96). Un seul bloc de fin « WORTLAUT 495 » dans src/styles.js (+131 lignes, jetons seulement, sous .maapp et sous 621 px), aucun JSX, aucune ancre renommée, aucune phrase nouvelle ; bloc 489 intact. Mesuré à 375 px, facteur 3, clair et sombre, sept onglets, avant puis après : barre du bas, onglets de 52,4 px sans écart avec libellé 11,5 px espacé, devenus 51,6 px avec 1 px d'écart, 4 px aux bords, libellé 11 px sans espacement, icône 22, bouton 56 px de haut plus zone sûre, zéro libellé coupé (« Stunden » tient aussi à 360) ; tête 67 px avec quatre boîtes sombres, devenue 61 px avec quatre icônes nues de 44 px, nom 15 vers 17 px ; bande « Josan denkt mit » 218 vers 170 px (phrase en paragraphe, gestes en mots, « Erledigen » seul plein) ; cartes 12 à 13 px vers 16 px, 16 px entre deux, rail 4 vers 3 px, alerte LN en pavé rouge devenue trait rouge et texte à l'encre ; corps 13 et 14 vers 15 px ; textes sous 12 px : Heute 30 vers 0, Profil 72 vers 0, Plan 29 vers 0, Chat 35 vers 5, Material 20 vers 4, Stunden 9 vers 2 ; cibles sous 44 px 0 ; pages plus longues de 7 à 11 %. Empreinte de cascade sur 360 lignes : cibles de 489 et 474 changées 0, bureau changé 0, téléphone changé 88, toutes voulues. Bancs 22 fichiers, 643 tests verts, eslint zéro. Décisions (456) : sept entrées gardées sans « Mehr » (le défaut était l'absence d'écart et le lettrage espacé, pas le nombre) ; bande Josan gardée sur chaque onglet (384) mais resserrée ; salutation (444) gardée au-dessus du nom ; boîtes de la tête devenues icônes nues ; rail d'état gardé à 3 px ; corps à 15 px même si les pages s'allongent. Planches avant/après par onglet dans docs/AUTOPILOT/MA-495/PLANCHE-*.png, rapport BERICHT.md, mesure MESSUNG.md. Reste nommé : le pixel réel sur l'appareil de Wilfrid ; les initiales d'avatar à 8 px et six spans sans classe sous 12 px (JSX) ; l'or sur du texte (charte 4B, autre lot) ; la bannière d'anniversaire ; la barre fixe « Plan bestätigt » qui recouvre la dernière ligne (antérieur). Chaîne 9.]
+
+« C est top » (08.10.2026, Wilfrid, CEO, à 10 h 48, dans la fenêtre de coordination, devant les sept planches avant et après de l écran Mitarbeiter au téléphone, clause 495)
+
+[→ (498) L ÉCRAN MITARBEITER AU TÉLÉPHONE REDESSINÉ (495) EST VALIDÉ PAR WILFRID : « C est top ». Reçu le 08.10.2026. Il part avec la chaîne 9 et le film se tourne dessus.]
+
+« La video n a pa besoin d aller dans une chaine..ca n entre pas dans l app..on me donne ca ici je tellechatge..je vais lutiliser pour unterweisen les mitarbeiter sur whassap » (08.10.2026, Wilfrid, CEO, à 10 h 52, dans la fenêtre de coordination)
+
+[→ (499) LE FILM N EST DANS AUCUNE CHAÎNE : IL N ENTRE PAS DANS L APP, IL EST REMIS À WILFRID ICI EN TÉLÉCHARGEMENT, ET IL SERT À L UNTERWEISUNG DES MITARBEITER PAR WHATSAPP. Reçu le 08.10.2026, confirmation de 491 et 496. Conséquences : les chaînes ne portent que du code ; les vidéos (une par thème, allemand et turc, format WhatsApp 720 x 1280) sont livrées dans la fenêtre de coordination au fur et à mesure des rendus ; aucun créneau de chaîne ne dépend du film, seul le partage de la machine (un Chrome, pause pendant une suite complète) reste à coordonner.]
+
+« Nn le seitenabdeckung ne pourra pas ette 100% puisqu il ya le test qui a besoin des semi qui sont sur le stagin..donc » (08.10.2026, Wilfrid, CEO, à 10 h 56, dans la fenêtre de coordination)
+
+[→ (500) LA SEITENABDECKUNG NE PEUT PAS ÊTRE À 100 %, PARCE QUE DES RECETTES ONT BESOIN DES SEMIS QUI SONT SUR LE STAGING ; DONC ON NE LA FORCE PAS. Reçu le 08.10.2026, complète 497. Exécution : le témoin distingue trois états hors PASS et FAIL : « ausgelassen (497) » pour ce que Wilfrid a laissé, « braucht Staging (500) » pour chaque recette dont la précondition vit dans les semis du staging et ne se rejoue pas honnêtement en local, chacune avec son motif ; le pourcentage se calcule sur le jouable en local ; aucune recette n est jouée contre le staging partagé pour atteindre un chiffre, sauf la preuve push déjà tranchée (497), lecture seule et appareil de test retiré. Le lot H3 pose ce qu il a avec ces trois états nommés, et la chaîne 10 déploie.]
+
+« Qu il n attende pas les captures et partent maintenant » (08.10.2026, Wilfrid, CEO, à 11 h 00, dans la fenêtre de coordination, sur la chaîne 9 qui attendait la fin des captures du film)
+
+[→ (501) LA CHAÎNE 9 PART TOUT DE SUITE, SANS ATTENDRE LES CAPTURES DU FILM. Reçu le 08.10.2026. Lancée à 11 h 00 sur la tête du socle (au moins 62feaed70 : écran Mitarbeiter au téléphone 495 validé par 498, huit sources du Leistungsnachweis dans GfCockpit) ; la fenêtre du film garde son Chrome et son Vite pendant la suite, admis par Wilfrid ; un dépassement de temps se rejoue seul avant d être compté rouge.]
+
+« Qui t a demander de mettre ceci en bas du plannung  dans la version mobile? Ca doit etre en haut du tel » (08.10.2026, Wilfrid, CEO, à 10 h 45, dans la fenêtre de coordination, avec deux captures de son téléphone : le Wochenplan en ligne (paquet index-Ciki54au.js), les dépliants Josan denkt mit, Planungsqualität, Entfernungs-Matrix, Planungsassistent, Reihenfolge, Optimierbar, Unterkunft-Fälle, Plan / Ist, Zwilling, Kosten, Frage an Josan rendus SOUS la grille)
+
+[→ (502) AU TÉLÉPHONE, LES PANNEAUX DE LA DISPO DU WOCHENPLAN VONT EN HAUT,
+   AU-DESSUS DU PLAN, PAS EN BAS. PERSONNE NE L'A DEMANDÉ AUTREMENT. Reçu le
+   08.10.2026. Le lot 474 (fusion fa432604b, src/lib/planung/dispoReihenfolge.js)
+   avait rangé au téléphone : Nur-Lesen, recherche, grille, gestes de la
+   semaine, puis la rangée des dépliants ; c'est contraire aux clauses 338
+   (le Planungsassistent reste en haut, avant le planning), 344 (au téléphone,
+   tout l'ensemble est au-dessus du plan) et 348. Correction : l'ordre du
+   téléphone devient Nur-Lesen, gestes de la semaine, rangée des dépliants
+   (une ligne de 48 px chacun, repliés, la bande Josan dedans), recherche,
+   grille ; les dépliants restent repliés pour que la grille reste dans le
+   premier écran et demi ; le banc wortlaut-474-portrait et les recettes P5
+   telefon-hochformat-474 suivent le nouvel ordre ; le bureau ne bouge pas.
+   Part avec la prochaine chaîne.]
+
+« Prend le travail des videos..refait toi meme les captures ultra premium ..le maxi de capture possible par video et par theme..donne moi un resultat hyper mega premium » (08.10.2026, Wilfrid, CEO, à 10 h 50, dans la fenêtre de coordination)
+
+[→ (503) LE FILM DU MITARBEITER REVIENT À LA COORDINATION, QUI LE FAIT FAIRE PAR FABLE 5.1 : LES CAPTURES SONT REFAITES, ULTRA PREMIUM, AU MAXIMUM DE CAPTURES PAR VIDÉO ET PAR THÈME ; LE RÉSULTAT DOIT ÊTRE HYPER PREMIUM. Reçu le 08.10.2026, prime sur 496 pour la tenue du lot ; 491, 499 (hors app, livré ici, WhatsApp), 492, 493 et 498 (écran 495 validé) restent. Exécution : la fenêtre du film s arrête et passe son état (worktree, scènes des quinze thèmes, voix DE et TR, musique, moteur d image, commandes) ; un agent Fable 5.1 reprend, capture l app sur le socle (495 compris) au facteur 3 dans un vrai cadre de téléphone, un maximum de vues par thème (chaque écran, chaque état, chaque geste, clair et sombre quand le thème s y prête), monte une vidéo par thème jusqu à 2 min 30, DE puis TR, et livre chaque vidéo dans la fenêtre de coordination au fur et à mesure.]
+
+« Fait la capture ou ajoute sur les capture disponible ce qu il te faut pourquebla video soit la plus explicative possible » (08.10.2026, Wilfrid, CEO, à 10 h 55, dans la fenêtre de coordination)
+
+« Fait urgemment les 2 videos en allemand et  turques pour le premier theme » (08.10.2026, Wilfrid, CEO, à 10 h 56, même sujet)
+
+« Ensuite tu fera le deuxieme theme ensuite tu fera tt le reste en 1 fois » (08.10.2026, Wilfrid, CEO, à 10 h 56, même sujet)
+
+[→ (504) LE FILM : LES CAPTURES EXISTANTES SERVENT, ON Y AJOUTE CE QU IL FAUT POUR QUE LA VIDÉO SOIT LA PLUS EXPLICATIVE POSSIBLE ; EN URGENCE LES DEUX VIDÉOS (ALLEMAND, TURC) DU PREMIER THÈME ; PUIS LE DEUXIÈME THÈME ; PUIS TOUT LE RESTE EN UNE FOIS. Reçu le 08.10.2026, précise 503. L agent Fable 5.1 du film rend le thème 1 « Start » en DE et TR sans attendre de planche ni de oui, puis le thème 2 « Heute », puis les treize autres ; chaque vidéo est remise à Wilfrid dans la fenêtre de coordination dès qu elle existe.]
+
+« Pas ub agent fabie..ici sur la fenetre.. » (08.10.2026, Wilfrid, CEO, à 10 h 58, dans la fenêtre de coordination)
+
+[→ (505) LE FILM NE SE FAIT PAS PAR UN AGENT FABLE 5.1 : IL SE FAIT ICI, DANS LA FENÊTRE DE COORDINATION, PAR ELLE-MÊME (FABLE 5.1). Reçu le 08.10.2026, précise 503 et 504. L agent film lancé à 10 h 52 est arrêté ; la fenêtre de coordination tient le lot elle-même, dans l ordre 504 (thème 1 DE et TR en urgence, thème 2, puis le reste), tout en gardant la coordination des chaînes.]
+
+« U veux finir mn nutzung? » (08.10.2026, Wilfrid, CEO, à 11 h 02, dans la fenêtre de coordination, quand la coordination allait faire le film elle-même) puis « 1 » (à 11 h 05, en réponse au choix proposé : 1, un agent Fable 5.1 piloté d ici, moins cher ; 2, ici même, plus cher)
+
+[→ (506) LE FILM SE FAIT PAR UN AGENT FABLE 5.1 PILOTÉ DEPUIS LA FENÊTRE DE COORDINATION, POUR MÉNAGER L USAGE DE WILFRID ; 505 EST LEVÉE. Reçu le 08.10.2026. Agent lancé à 11 h 06 avec l ordre 504 (thème 1 Start DE et TR en urgence, puis Heute, puis tout le reste), la passation complète (UEBERGABE.md et UEBERGABE-2.md) et le diagnostic de la vidéo 1 refusée (page de téléchargement capturée en navigateur de bureau, une image pour vingt secondes de voix, zones trop petites, flou trop large, musique un peu basse). Chaque vidéo est remise à Wilfrid dans la fenêtre de coordination dès qu elle existe.]
+
+[Clauses 495, 498 et 501, exécution. CHAÎNE 9 FAITE : 1cad9510a en ligne sur les deux mondes le 08.10.2026 à 11 h 42, paquet index-p9O9rENu.js, Version IDs staging 679a08b4-d156-4e40-8e20-d74922b5d9c0 et production 944d6f73-0fbe-4686-88e4-ad4cccd24a6a, une seule commande deploy:beide, DEPLOY_EXIT=0, témoin .deploy-zeuge.json. Suite complète sur 62feaed70 de 10 h 33 à 11 h 36 (3 734 s, la fenêtre du film capturant à côté, admis par 501) : 29 533 verts, 1 rouge, v10.loi ③ (17 règles sans preuve pour un plafond de 10) : données du banc, ZUTEILUNG.json n'avait pas reçu les clauses depuis la chaîne 7 bis ; corrigé en 2482218ac (461, 479 à 482, 487, 488, 491 à 500 attribuées ; 494, 495, 498 au lot w495-ma-telefon), rejoué seul vert avec son voisin ; lint zéro sur styles.js, GfCockpit.jsx et les trois scripts ma-495. Sondes à 11 h 47 : les deux mondes servent index-p9O9rENu.js, sw.js identique (md5) dans les deux mondes et dans dist ; 44 marques sur 44, 235 morceaux, 0 illisible ; les trois marques du 495 lues dans le paquet servi (la barre du bas .maapp .tabbar button avec sa hauteur calc(var(--tap) + var(--sp-3)), .jd-g-tun, « fin WORTLAUT 495 ») ; la marque de c9e2124dd lue dans App (deux appels de la même fonction, coque et cockpit, l'ancien appel disparu) ; porte du staging dans un profil neuf à 375 et 1 280 px : 0 select, mot de passe présent, pas de débordement ; la page de connexion ne porte pas les styles de l'app, la preuve de l'écran Mitarbeiter en ligne est donc la présence des règles dans le paquet servi. flex-zeilen.json régénéré et commité (1cad9510a). Écart dit : six commits de registre (501 à 506) reçus pendant la suite, rebasés sans nouveau passage complet (487), même code. Reste : attribuer 501 à 506 dans ZUTEILUNG.json. Vérifié par la coordination à 11 h 44 : josan-cockpit.de sert index-p9O9rENu.js. En ligne depuis la chaîne 6 : 7 bis, 8, 8 bis, 9. Reste la chaîne 10 (502 panneaux de la Dispo en haut au téléphone, et la Seitenabdeckung).]
+
+[Clause 502, exécution, posée sur le socle le 08.10.2026 à 11 h 58 (avance rapide de origin/w502-dispo-oben, tête 3afe7f1c2, agent Fable 5.1, deux commits : acd0684df l'ordre et ses lecteurs, 3afe7f1c2 la mesure et les captures). Ordre du téléphone en portrait dans src/lib/planung/dispoReihenfolge.js : Nur-Lesen, gestes de la semaine, rangée des dépliants repliés (48 px chacun, la bande Josan dedans), recherche collée à la grille, grille ; le bureau ne bouge pas ; commentaire de tête avec la clause 502 mot pour mot et les clauses 338, 344, 348. Mesuré : le haut de la grille passe de 341 px (après 474) à 1 203 px à 375 x 812 (1,48 écran) et 1 111 px à 412 x 915 (1,21 écran), clair et sombre identiques, onze lignes en démo ; ce qui pèse le plus au-dessus de la grille est la barre des gestes de la semaine (environ 390 px), pas la rangée. Décision (456) : la ligne reste à 48 px (cible du pouce, 443 et 444), pas de geste « Zum Plan » ; avec treize lignes réelles la grille reste à un seul défilement. Lecteurs mis à jour : banc wortlaut-474-portrait, registre P5 (schirme-nach-abbildung.json régénéré), sonde responsive-474-messen.mjs, nouvelle sonde dispo-502-messen.mjs ; recettes P5 touchées pour H3 : hoch474-wochenplan-reihe et le titre de telefon-hochformat-474. Bancs : 15 fichiers, 555 tests verts, eslint zéro ; styles.js non touché (son commentaire du bloc 474 décrit encore l'ancien ordre, à corriger dans un autre lot). Captures et BERICHT dans docs/AUTOPILOT/DISPO-502. Chaîne 10 lancée à 11 h 58 avec ce lot ; la Seitenabdeckung devient la chaîne 11.]
+
+« sur lentelephone dans l app beugue ..on arrive pas a scroller normalement...ques ce qui se passe?. on arrive pas a scroller ca beugue... et le system de signature de leistungsnachweis n est pas deployer..les cran n existe pas..pour  les templates..corrige ces problemes urgemment » (08.10.2026, Wilfrid, CEO, à 12 h 55, dans la fenêtre de coordination, sur l'app en ligne, paquet index-BLgjDN5v.js)
+
+« surtout au niveau de unterschreiben le leistungsnachweis ca beugue..on arrive pas a scroller » (08.10.2026, Wilfrid, CEO, à 12 h 58, même sujet : le défilement bloqué se produit surtout dans la lecture du Leistungsnachweis avant la signature, le lecteur plein écran de la clause 475)
+
+« je ne sais si ca reagit comme ca parceque ca recalcul le leistungsnachweis en temps reel mais ca beugue » (08.10.2026, Wilfrid, CEO, à 13 h 02, même sujet)
+
+« c st tres urgent...resoud ce probleme et il ya pas les ecrans neccessaire pour la signature...ca existe seulement dans la demo..mais pas en production » (08.10.2026, Wilfrid, CEO, à 13 h 05, même sujet : les écrans de signature n existent qu en démo, parce que la démo sème les documents ; en production rien ne les fait naître du template, c est le piège de la démo semée qui cache le geste manquant)
+
+[→ (507) DEUX DÉFAUTS URGENTS SUR LE TÉLÉPHONE : ① LE DÉFILEMENT BUGUE, ON
+   N'ARRIVE PAS À DÉFILER NORMALEMENT ; ② LE SYSTÈME DE SIGNATURE DU
+   LEISTUNGSNACHWEIS N'EST PAS DÉPLOYÉ, LES ÉCRANS DES TEMPLATES N'EXISTENT
+   PAS. À CORRIGER EN URGENCE. Reçu le 08.10.2026. Lu avec 437, 442, 457 et
+   462 (taille fixe et défilement intérieur partout), 474 et 495 (téléphone),
+   475 (lecture en pleine taille avant de signer, verrou .dle-offen sur body),
+   448 à 452 (signer en app sur l'original de Wilfrid, trois catégories de
+   templates : LN, Checkliste, Kontrolle, dernier état daté). Exécution : deux
+   agents Fable 5.1 lancés par la coordination. Le premier reproduit le
+   défilement au téléphone sur le paquet en ligne (Chrome en émulation
+   tactile, profils Dispo et Mitarbeiter, chaque écran), nomme la cause
+   (verrou de défilement resté posé, overflow caché sur html ou body, hauteur
+   100vh d'un conteneur, touch-action, voile fixe) et corrige à la source avec
+   son banc. Le second cherche les écrans de signature des templates dans le
+   socle (DokumentLeser, nurOriginal, lnwStand, Checkliste, Kontrolle), vérifie
+   s'ils sont hébergés et atteignables par un geste depuis l'app (un écran
+   livré sans hôte n'existe pas), les branche s'ils ne le sont pas, et prouve
+   au navigateur le chemin Mitarbeiter, Sakra et Bauüberwacher jusqu'à la
+   signature sur l'original. Les deux posent au plus vite ; chaîne 11.]
+
+[Clause 502, exécution. CHAÎNE 10 FAITE : 3afe7f1c2 en ligne sur les deux mondes le 08.10.2026 à 12 h 50, paquet index-BLgjDN5v.js, Version IDs staging d31f3efb-4824-41d1-9c16-7f13eddbedcd et production 0d1ee4f7-3f70-4105-96d4-a6467ef365cf, une seule commande deploy:beide, DEPLOY_EXIT=0, témoin .deploy-zeuge.json. Suite complète de 11 h 55 à 12 h 46 (3 034 s, l'agent du film capturant à côté) : 2 061 fichiers verts, 29 534 tests verts, aucun rouge, aucune correction. Lint zéro sur six fichiers. Sondes à 12 h 54 : les deux mondes servent index-BLgjDN5v.js, sw.js au même md5 dans les deux mondes et dans dist ; 47 marques sur 47, 235 morceaux, 0 illisible ; la marque du 502 lue dans App sous la forme minifiée Object.freeze([WW.HINWEIS,WW.WERKZEUG,WW.DISPO,WW.SUCHE,WW.PLAN]) (le minifieur garde l'objet gelé, la sonde lit cette forme) ; porte du staging dans un profil neuf à 375 et 1 280 px : 0 select, mot de passe présent, pas de débordement. flex-zeilen.json défait parce que seul son horodatage avait changé. Vérifié par la coordination à 12 h 51 : josan-cockpit.de sert index-BLgjDN5v.js. En ligne depuis la chaîne 6 : 7 bis, 8, 8 bis, 9, 10. Reste : la chaîne 11 (507 signature du Leistungsnachweis au téléphone, urgente, puis la Seitenabdeckung).]
+
+[Clauses 473, 497 et 500, exécution, Lot H3 rendu le 08.10.2026 à 12 h 57 et posé sur le socle à 12 h 58 (fusion de origin/w473-abdeckung-100, tête 6fa6f1e92, 109 fichiers, merge-tree propre, banc seiten-abdeckung rejoué vert). Compte exact sur 765 fonctions : 674 PASS, 42 FAIL, 0 non jouée, 11 ausgelassen (497), 38 braucht Staging (500) ; jouable en local 716, taux 94,1 % (au départ de H3 : 597 PASS, 79 FAIL, 78 non jouées). L'état 500 est posé : src/diagnose/seiten-abdeckung-staging.json, 38 recettes avec la clause et le motif (Checkliste r2 r4 r5, lnw-vorbereitung-r3, Büro-Kalender U-BK-02 à 05, nw-r1 nw-r2, wp-r1 ma-r1, dcd-r2, erf-r1 r3 r5, les cinq Rückzahlungen Kraftstoff, kfv-r2 kfv-r3, lohn-abschluss-schliessen, master-mois-reouvrir, master-backup-mois-reouvert, master-personalakte-trennen, uw-r2 à r6 car le mode équipe n'existe que sur le staging, mad-r1 à r4, sm-r4, lnp-r9) ; le banc garde la liste (clause, motif, jamais en double, jamais 497, jamais PASS) ; l'écran Diagnose l'affiche en cinq langues. Les 77 recettes du portrait 474 jouées à 375 px clair et sombre, toutes PASS, sauf hoch474-wochenplan-reihe à 360 x 740 (grille à 1 203 px pour une limite de 1 110) qui revient au lot 502. Sept défauts d'app corrigés avec leur banc : noms de Baustelle et aperçus de conversation coupés sans title ; gestes répétés en aplat d'or au téléphone passés à l'encre ; le toast couvrait un bouton (.toasts sans pointer-events) ; Import-Vorschau sans état « laedt » ; « Zurücknehmen » actif qui refuse au clic avec sa phrase (ue-r2, arbitrage) et le motif d'une reprise qui restait en mémoire ; « Freigeben können » lu aussi sur un modèle libéré (kontrolle-r9, arbitrage). Les 42 FAIL restants, par cause : défauts d'app instruits non corrigés (U-ZE-04 et 05 : une mesure saisie perd ses heures après « Planzeiten als Ist übernehmen », chemin state:ist à regarder ; material-mitarbeiter-entfernt ; lnb-tankbeleg ; master-baustellen-waisen ; hoch474-wochenplan-reihe à 360 px) ; sondes à écrire pour le monde jetable (lnp-r1 r3 r4 r8, dokument-ansicht r9 r22 r14, lnwb-r1, bl-r2 r3, wi-r2, mb-r3) ; signature ou envoi réels que les sondes refusent (dokument-ansicht r10 r15 r19 r20 r24, lnwb-r3), à trancher ; états brefs ou inatteignables (iv-r1 iv-r2, pfl-r3, mb-r2, lnp-r5, uu-r2) ; sondes à réaligner (bl-r1, lnp-r7, dcz-r1 r2) ; befehl-r1 (aucune ligne libre dans la semaine de démo) ; mitarbeiter-push (exige une session Mitarbeiter connectée sur le staging, l'agent n'entre aucun mot de passe sur un hôte non local). Pièges : mémoire libre tombée à 7 Mo ; lot-h-schutz garde un ancien PASS contre un nouveau FAIL quand la recette a changé. Chaîne 11, avec 507.]
+
+« ab now tu ne vas faire que les videos en allemand... » (08.10.2026, Wilfrid, CEO, vers 13 h 15, dans la fenêtre du film du Mitarbeiter, rapporté par cette fenêtre)
+
+[→ (508) À PARTIR DE MAINTENANT, LE FILM NE SE FAIT QU EN ALLEMAND. Reçu le 08.10.2026, précise 496, 504 et 506. Les vidéos turques des thèmes 1 et 2 déjà livrées restent ; plus aucune capture ni rendu turc ; les thèmes 3 à 15 se rendent en allemand seulement, thème par thème, livrés au fil de l eau.]

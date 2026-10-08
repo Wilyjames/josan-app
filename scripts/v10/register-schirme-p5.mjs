@@ -149,7 +149,8 @@ const ZUSATZ_REZEPT = {
     "Cliquer dokument.pdf-ansehen : dokument.pdf-ansicht paraît avec les pages peintes du VRAI PDF, et dokument.pdf-ansicht.herunterladen descend CETTE pièce-là, pas une seconde fabriquée après coup (Wortlaut 258).",
     "Sur un Leistungsnachweis InfraGO reçu, ouvrir dokument.unterschrift-oeffnen de la zone SAKRA, tracer dans dokument.unterschrift-pad, puis dokument.unterschrift-speichern : la zone porte le nom et l'heure ; une zone qui n'est pas la sienne reste fermée AVEC son motif (Wortlaut 260).",
     "Sur ce même document, avant toute signature, dokument.zurueck-an-manager est grisé ET son title dit « Ohne Unterschrift geht nichts an den Leistungsnachweis-Manager zurück. » ; après la signature, le cliquer renvoie le PDF signé et la cloche part chez chaque profil qui tient la vue « ln » (Wortlaut 263 ⑥).",
-    "Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben est grisé ET son title nomme la vérification qui refuse ; après avoir complété, le cliquer pose « Bereit zur Unterschrift » dans sa pastille, avec le nom de qui a libéré et l'heure (concept LN digital §3.3).",
+    // Wortlaut 473, lot H2 : premisse corrigee. Decision de Wilfrid du 02.10.2026 (« des que le LN-Manager freigeben, ca doit etre considere comme complet », vertrauen.js freigabePflichtPruefen) : une Pflichtangabe ouverte ne refuse plus la liberation.
+    "Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben reste actif (décision de Wilfrid du 02.10 : la libération du LN-Manager vaut complétude) ; le cliquer pose « Bereit zur Unterschrift » dans sa pastille, avec le nom de qui a libéré et l'heure, et la Pflichtangabe reste nommée « Noch zu ergänzen » (concept LN digital §3.3).",
     // 01.10.2026 — même correction que la recette r9 : on nomme l'ancre
     // d'ÉCRAN qu'on observe, pas l'ancre de porte du bouton.
     "Puis changer une cellule par le bouton de correction : dans dokument.kopf la pastille « Bereit zur Unterschrift » DISPARAÎT, et le Verlauf porte « Freigabe zur Unterschrift zurückgenommen » (§3.3).",
@@ -1564,7 +1565,10 @@ schirme.push({
       id: "dcb-r2",
       titel: "La recherche comprend les mots de la maison et dit ce qu'elle n'a pas lu",
       gesten: ["Presser datencenter.suche.volltext, taper « AKTE-2026-0001 » puis un mot libre dans le champ de recherche."],
-      lesen: ["datencenter.suche.stand dit « Verstanden: AKTE-2026-0001 (Akte) » ; chaque ligne trouvée porte datencenter.suche.gruende « Gefunden über » ; pour un mot libre, la ligne dit « Text der Dateien nicht gelesen » tant que datencenter.suche.text-lesen n'a pas été pressé, jamais « rien trouvé » en silence."],
+      // WORTLAUT 473, LOT H2 (08.10.2026) — LECTURE PRÉCISÉE : l'écran dit le texte non lu de deux façons,
+      // « Text der Dateien nicht gelesen » quand aucune pièce n'a de texte, « Text gelesen: 0 / n » quand n
+      // pièces sont là sans texte lu ; les deux disent le manque, aucune ne dit « rien trouvé ».
+      lesen: ["datencenter.suche.stand dit « Verstanden: AKTE-2026-0001 (Akte) » ; chaque ligne trouvée porte datencenter.suche.gruende « Gefunden über » ; pour un mot libre, la ligne dit « Text der Dateien nicht gelesen » ou « Text gelesen: 0 / n » tant que datencenter.suche.text-lesen n'a pas été pressé, jamais « rien trouvé » en silence."],
     },
   ],
 });
@@ -2159,8 +2163,15 @@ if (lageGemountet) schirme.push({
     {
       id: "lage-r1",
       titel: "Une file non lue n'est pas une file vide",
-      gesten: ["Ouvrir lage.schirm avant que la file ait répondu."],
-      lesen: ["lage.nicht-gelesen est rendu ; aucun lage.horizont ne porte de compte ; la carte Kompass de lage.dimension porte lage.dimension.stumm et non zéro."],
+      // WORTLAUT 473, LOT H2 (08.10.2026) — LA PRÉMISSE ÉTAIT FAUSSE, ELLE EST CORRIGÉE ICI.
+      // « Ouvrir lage.schirm avant que la file ait répondu » n'arrive jamais dans l'app : la coque
+      // passe TOUJOURS un monde à la Lage (`menueWelt`, App.jsx, est un objet bâti à chaque rendu),
+      // et ce sont ses SOURCES qui se taisent une à une (`undefined` par source, « nicht gemessen »
+      // par règle). La branche lage.nicht-gelesen (monde absent) reste tenue au banc de lageFuer.
+      // La recette lit donc ce que l'app montre vraiment d'une file non lue : l'inconnu de chaque
+      // source, nommé à part et compté nulle part.
+      gesten: ["Ouvrir lage.schirm au premier chargement, quand une source de la file n'a pas encore répondu (la coque passe toujours un monde ; ses sources se taisent une à une)."],
+      lesen: ["Chaque source muette se range dans kompass-stumm, chacune dite « nicht gemessen », à part des tâches comptées ; aucune lage.dimension ne porte à la fois un compte et le mot de son manque ; lage.nicht-gelesen est réservé au monde absent, que la coque ne passe pas (banc de lageFuer)."],
     },
     {
       id: "lage-r2",
@@ -2197,10 +2208,16 @@ if (qmUebersichtGemountet) schirme.push({
     {
       id: "qm-ue-r1",
       titel: "Un monde non lu n est pas un monde vide",
-      gesten: ["Ouvrir qm.schirm avant que la file ait repondu."],
+      // WORTLAUT 473, LOT H2 (08.10.2026) — LA PRÉMISSE ÉTAIT FAUSSE, ELLE EST CORRIGÉE ICI.
+      // Comme pour la Lage (lage-r1), la coque passe toujours un monde (`menueWelt`, App.jsx) : la
+      // branche qm.ungelesen (monde absent) ne naît d'aucun chargement réel et reste tenue au banc de
+      // qmLage. Ce qui se joue à l'écran, c'est la première seconde : des sources qui n'ont pas encore
+      // répondu. La recette relève les ancres PEINTES depuis le premier rendu et exige qu'aucun espace
+      // ne se soit montré calme (qm.raum.leer) avant d'avoir lu ses sources.
+      gesten: ["Ouvrir qm.schirm au premier chargement et relever chaque ancre peinte depuis le premier rendu."],
       lesen: [
-        "qm.ungelesen porte « nicht gemessen ».",
-        "AUCUN qm.raum n est rendu : l ecran ne montre pas six espaces calmes qu il n a pas lus.",
+        "Aucun qm.raum ne s est peint qm.raum.leer pour finir autrement : un espace dont les sources n ont pas encore repondu porte qm.raum.ungelesen, jamais un calme qu il n a pas lu.",
+        "qm.ungelesen reste reserve au monde absent, que la coque ne passe pas (banc de qmLage).",
       ],
     },
     {
@@ -2229,14 +2246,17 @@ if (qmUebersichtGemountet) schirme.push({
     {
       id: "qm-ue-r4",
       titel: "Un espace hors de portee du profil se nomme, il ne se tait pas",
+      // WORTLAUT 473, LOT H2 (08.10.2026) — LA PRÉMISSE ÉTAIT FAUSSE, ELLE EST CORRIGÉE ICI.
+      // Le témoin `lohn` n'a pas l'écran QM-Übersicht dans son menu, et les trois profils qui
+      // l'ouvrent (qm, chefin, master) portent toutes les vues des six espaces (`ansichtenVon`,
+      // qmLage.js) : la branche qm.raum.ohne-quelle ne naît d'aucun profil réel. Elle reste tenue au
+      // banc de qmLage. La recette lit ce qui se vérifie à l'écran, et rougirait si un profil de
+      // l'écran perdait les vues d'un espace sans que l'écran le dise.
       gesten: [
-        "Ouvrir qm.schirm avec un profil qui n a AUCUNE des vues d un espace.",
-        "Au 01.10 le Qualitatsmanagement les a toutes (les six faits qui lui manquaient "
-        + "ont change d adresse, `zielJeProfil`) : le temoin se joue donc avec `lohn`, "
-        + "qui n a ni plan, ni material, ni unterkunft, ni ln.",
+        "Ouvrir qm.schirm sous chacun des trois profils qui portent l ecran (Qualitatsmanagement, Geschaftsfuhrung, Administrator).",
       ],
       lesen: [
-        "L espace porte qm.raum.ohne-quelle, et non qm.raum.leer : une porte fermee ne se montre pas comme une journee calme.",
+        "Sous chacun, les six qm.raum sont rendus et un espace sans source a portee porterait qm.raum.ohne-quelle, jamais qm.raum.leer ; aujourd hui aucun ne le porte, parce que chaque espace garde au moins une source a portee de ces trois profils.",
       ],
     },
     {
@@ -2483,7 +2503,10 @@ if (heuteGemountet) schirme.push({
   rezepte: [{
     id: "heute-r1",
     titel: "Un ordre permanent dû se prépare et attend son oui",
-    gesten: ["Dans assistent.dauer.neu, écrire une phrase d'ordre, choisir le jour d'aujourd'hui et une heure passée, assistent.dauer.anlegen ; recharger ; cliquer assistent.dauer.vorbereiten."],
+    // WORTLAUT 473, LOT H2 (08.10.2026) — PRÉMISSE CORRIGÉE : un ordre créé avec une heure DÉJÀ passée se
+    // planifie à la semaine suivante (naechsterTermin, dauerauftraege.js) et ne devient jamais dû. L'heure
+    // se pose donc à la minute qui suit, et l'on attend qu'elle passe avant de recharger.
+    gesten: ["Dans assistent.dauer.neu, écrire une phrase d'ordre, choisir le jour d'aujourd'hui et l'heure de la minute qui suit, assistent.dauer.anlegen ; attendre que cette heure passe, recharger ; cliquer assistent.dauer.vorbereiten."],
     lesen: ["La conversation s'ouvre sur assistent.befehl avec assistent.befehl.vorschau et assistent.befehl.ja ; rien n'est écrit avant le oui."],
   }],
 });
@@ -2520,8 +2543,10 @@ if (befehlGemountet) schirme.push({
 //  menu du harnais `?dev=dispo`, l'arrivée de chaque tuile de profil et
 //  chaque onglet de `?dev=ma`, à 360 x 740, 375 x 812 et 412 x 915, clair et
 //  sombre. Chaque écran mesuré reçoit ici la recette qui GARDE le portrait ;
-//  le Wochenplan reçoit en plus celle de l'ordre (la grille d'abord, la
-//  rangée des dépliants après). La liste est celle que le relevé a ouverte,
+//  le Wochenplan reçoit en plus celle de l'ordre. WORTLAUT 502 (08.10.2026,
+//  10 h 45, « Ca doit etre en haut du tel ») : la rangée des dépliants,
+//  repliée, AVANT la grille (338, 344) ; le lot 474 l'avait mise après, sans
+//  que personne le demande. La liste est celle que le relevé a ouverte,
 //  écrite ici : une vue qui disparaîtrait du menu laisserait sa recette
 //  nommer une porte morte, et le relevé suivant le dirait.
 // ------------------------------------------------------------
@@ -2557,7 +2582,7 @@ const HOCH474_DISPO = [
 const HOCH474_MA = ["heute", "plan", "stunden", "chat", "material", "antr", "profil"];
 schirme.push({
   id: "telefon-hochformat-474",
-  titel: "Le téléphone en portrait : chaque écran tient dans sa largeur, le Wochenplan d'abord, la Dispo repliée après la grille",
+  titel: "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502)",
   geboren: "2026-10-08",
   klausel: "474 (dans la suite de 403, 405, 442, 443, 444, 447, 453, 457, 469)",
   phase: "Wortlaut 474",
@@ -2573,11 +2598,11 @@ schirme.push({
   rezepte: [
     {
       id: "hoch474-wochenplan-reihe",
-      titel: "Au téléphone, la grille arrive d'abord, la Dispo vient après, repliée",
-      gesten: [HOCH474_FENSTER + ", ouvrir le Wochenplan, ne pas défiler ; puis défiler jusqu'à dispo.falten, toucher un dispo.falte.kopf, puis la ligne du Planungsassistent."],
+      titel: "Au téléphone, la Dispo vient d'abord, repliée, la grille après (502)",
+      gesten: [HOCH474_FENSTER + ", ouvrir le Wochenplan, ne pas défiler : dispo.falten est dans le premier écran ; toucher un dispo.falte.kopf, puis la ligne du Planungsassistent ; puis défiler jusqu'à wochenplan.raster."],
       lesen: [
-        "wochenplan.raster commence dans le premier écran sous la barre de la semaine (au plus une hauteur d'écran) ; aucun .geld-banner, .pa2 ni josan-band ne se trouve au-dessus de lui.",
-        "dispo.falten vient APRÈS wochenplan.raster ; chaque dispo.falte est fermée, une ligne de 48 px avec son titre en petite capitale, dispo.falte.zahl à droite quand le panneau a un compte, un chevron.",
+        "dispo.falten commence dans le premier écran, sous le Nur-Lesen et les gestes de la semaine, AVANT wochenplan.raster (502, dans la suite de 338 et 344) ; aucun .geld-banner, .pa2 ni josan-band déplié ne se trouve hors de la rangée.",
+        "wochenplan.raster vient APRÈS dispo.falten, à au plus un écran et demi sous le haut de la page (les dépliants repliés) ; chaque dispo.falte est fermée, une ligne de 48 px avec son titre en petite capitale, dispo.falte.zahl à droite quand le panneau a un compte, un chevron.",
         "Ouvert, un dispo.falte.koerper a une hauteur au plus min(56vh, 480px) et défile à l'intérieur ; le panneau n'y porte ni cadre ni titre double.",
         "La ligne du Planungsassistent ouvre le tiroir (planung.tiroir) ; planung.woche-vorschlagen y vit, à l'encre, jamais en aplat d'or.",
         "Au bureau (1280 x 900), l'ordre d'hier : les panneaux au-dessus de la grille, aucun dispo.falten dans la page.",

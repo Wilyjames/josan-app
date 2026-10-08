@@ -34,7 +34,10 @@ import {
 } from "./u-akte.schirm.mjs";
 
 const PROFIL_STAT = "master · Statistiker";
-const FREIGABE_ERLAUBT = process.env.JOSAN_U310_QM_FREIGABE === "1";
+// WORTLAUT 473, LOT H2 : le monde jetable (démo locale, JOSAN_U310_JETABLE=1) autorise aussi la libération :
+// elle se pose, se lit et se retire dans le même tour, et le monde renaît au chargement suivant.
+const JETABLE = process.env.JOSAN_U310_JETABLE === "1";
+const FREIGABE_ERLAUBT = process.env.JOSAN_U310_QM_FREIGABE === "1" || JETABLE;
 const MOTIF = "U310 Sonde: Freigabe im selben Tour zurueckgenommen (clause 310)";
 
 const kvbLesen = (page) => evaluateGeduldig(page, () => {
@@ -243,15 +246,42 @@ export const probe = {
         }
       });
 
-      // ---- r4 : preparer une Kontrolle ; irreversible, jamais joue ici
+      // ---- r4 : preparer une Kontrolle ; irreversible sur le staging, joue seulement dans le monde jetable
       await U.spiele("kontrolle-vorbereiten-r4", async () => {
         L = await kvbLesen(page);
         const lu = { ...basis, vorbereiten: L.vorbereiten, schon_da: L.schonDa, dokument_present: L.dokument };
-        return { statut: "BLOCKED", lu, grund: "kontrolle.vorbereiten range une Kontrolle dans la Dokumentenablage (dokumentAblage.nachfuehren) ; la Dokumentenablage n a pas de suppression : non joue sur un chantier de la campagne ; semis a decider : un chantier U310 avec un jour planifie, et une porte de retrait du document" };
+        if (!JETABLE) return { statut: "BLOCKED", lu, grund: "kontrolle.vorbereiten range une Kontrolle dans la Dokumentenablage (dokumentAblage.nachfuehren) ; la Dokumentenablage n a pas de suppression : non joue sur un chantier de la campagne ; semis a decider : un chantier U310 avec un jour planifie, et une porte de retrait du document" };
+        await tageLeeren(page, o);
+        const kt = await klick(page, '[data-anker="kontrolle.tag-waehlen"]', { index: 0 });
+        if (!kt.ok) return { statut: "BLOCKED", lu, grund: `kontrolle.tag-waehlen : ${kt.grund}` };
+        await o.attendre(500);
+        const kv = await klick(page, '[data-anker="kontrolle.vorbereiten"]');
+        if (!kv.ok) { await tageLeeren(page, o); return { statut: "FAIL", lu, grund: `kontrolle.vorbereiten refuse apres le choix d un jour : ${kv.grund}` }; }
+        const f = await frageDa(page);
+        if (f.ok) { await evaluateGeduldig(page, () => { const b = document.querySelector(".frage-box .m-actions .btn-prim"); if (b && !b.disabled) b.click(); return !!b; }); await frageWeg(page); }
+        const w = await warte(page, () => ({ ok: !!document.querySelector('[data-anker="kontrolle.schon-da"]') && !!document.querySelector('[data-anker="kontrolle.dokument"]') }), null, { sekunden: 30 });
+        const nach = await kvbLesen(page);
+        lu.apres = { schon_da: nach.schonDa, dokument: nach.dokument, refus: nach.refus };
+        await tageLeeren(page, o);
+        return w.ok ? { statut: "PASS", lu } : { statut: "FAIL", lu, grund: "apres kontrolle.vorbereiten, aucun document ne parait dans kontrolle.schon-da et kontrolle.dokument" };
       });
 
       // ---- r8 (et la premiere moitie de r9) : la QM-Freigabe
       L = await kvbLesen(page);
+      // Lot H2 : dans le monde jetable, un modele deja libere (par le semis) se retire d abord, avec un
+      // motif, pour que la precondition « modele non libere » existe ; le monde renait au chargement.
+      if (JETABLE && L.freigegeben && L.zurueckziehen) {
+        const kz = await klick(page, '[data-anker="kontrolle.freigabe-zurueckziehen"]');
+        const fz = kz.ok ? await frageDa(page) : { ok: false };
+        if (fz.ok) {
+          await setzeWert(page, ".frage-box input.frage-voll, .frage-box textarea.frage-voll", MOTIF);
+          await warte(page, () => { const b = document.querySelector(".frage-box .m-actions .btn-prim"); return { ok: !!b && !b.disabled }; }, null, { sekunden: 5 });
+          await evaluateGeduldig(page, () => { const b = document.querySelector(".frage-box .m-actions .btn-prim"); if (b && !b.disabled) b.click(); return !!b; });
+          await frageWeg(page);
+          await warte(page, () => ({ ok: !!document.querySelector('[data-anker="kontrolle.freigeben"]') }), null, { sekunden: 30 });
+        }
+        L = await kvbLesen(page);
+      }
       const depart = { freigegeben: L.freigegeben, freigeben: L.freigeben, zurueckziehen: L.zurueckziehen, qm: L.konflikt ? L.konflikt[3] : null };
       o.mesure("u_kvb_freigabe_depart", depart);
 

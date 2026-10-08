@@ -37,8 +37,13 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { assurerAdministrator, aufDerMaison, menuAbwarten, evaluateGeduldig } from "./_a9-navi.mjs";
 import { rezepteVon, rezeptErgebnis } from "./_u-beweis.mjs";
+import { wahlSetzen } from "./_josan-wahl.mjs";
 
 const SCHIRM = "bericht-leser";
+// Lot H2 (08.10.2026) : dans le monde jetable (démo locale, JOSAN_U310_JETABLE=1), tout rapport du semis se joue.
+const JETABLE = process.env.JOSAN_U310_JETABLE === "1";
+const MARKE_SUCHE = JETABLE ? "" : "U310";
+const istMarke = (x) => JETABLE || /^U310/i.test(x);
 
 // ---- les outils communs du groupe 4 (recopiés dans chaque sonde u-*) ------
 const PROFIL = "master";
@@ -226,9 +231,11 @@ async function berichteOeffnen(page, o) {
 
 /** Pose les deux filtres (deux gestes) et attend que la liste les reflète. */
 async function filtern(page, status, suche) {
-  const s1 = await setzen(page, '[data-testid="bericht-f-status"]', status);
+  // Lot H2 : le filtre de statut est une JosanWahl (clause 459) : on choisit l option par son libellé.
+  const LABEL = { "": "alle Status", neu: "Neu", gelesen: "Gelesen", in_bearbeitung: "In Bearbeitung", erledigt: "Erledigt" };
+  const s1 = await wahlSetzen(page, '[data-testid="bericht-f-status"]', LABEL[status] || status);
   if (!s1.ok) return s1;
-  await warten(page, (v) => (document.querySelector('[data-testid="bericht-f-status"]') || {}).value === v, [status], 5000);
+  await schlaf(500);
   const s2 = await setzen(page, '[data-testid="bericht-f-suche"]', suche);
   if (!s2.ok) return s2;
   await warten(page, (v) => (document.querySelector('[data-testid="bericht-f-suche"]') || {}).value === v, [suche], 5000);
@@ -253,9 +260,9 @@ async function schliessen(page) {
 
 /** Un U310 déjà lu : le geste d'ouverture n'écrit plus rien pour ce lecteur. */
 async function u310Gelesen(page) {
-  const f = await filtern(page, "gelesen", "U310");
+  const f = await filtern(page, "gelesen", MARKE_SUCHE);
   if (!f.ok) return { ok: false, grund: f.grund };
-  const i = f.liste.titel.findIndex((x) => /^U310/i.test(x));
+  const i = f.liste.titel.findIndex((x) => istMarke(x));
   return i >= 0 ? { ok: true, index: i, liste: f.liste } : { ok: false, liste: f.liste, grund: "aucun rapport U310 à l état « gelesen » : semer un rapport dont le titre commence par « U310 », l ouvrir une fois sous le master" };
 }
 
@@ -369,9 +376,9 @@ export const probe = {
     //  bl-r4 · « Gelesen » est un accusé, pas un état inventé (U310 « neu », consommé)
     // ---------------------------------------------------------------
     await spielen(o, gespielt, "bl-r4", async () => {
-      const f = await filtern(page, "neu", "U310");
+      const f = await filtern(page, "neu", MARKE_SUCHE);
       if (!f.ok) return { statut: "BLOCKED", grund: f.grund };
-      const i = f.liste.titel.findIndex((x) => /^U310/i.test(x));
+      const i = f.liste.titel.findIndex((x) => istMarke(x));
       if (i < 0) return { statut: "BLOCKED", lu: { liste_filtree: f.liste }, grund: "aucun rapport U310 jamais ouvert (état « neu ») : en semer un (titre préfixé « U310 ») ; la recette le consomme, il faut le ressemer avant chaque tour" };
       const auf = await oeffnen(page, i);
       if (!auf.ok) return { statut: "FAIL", grund: auf.grund };
