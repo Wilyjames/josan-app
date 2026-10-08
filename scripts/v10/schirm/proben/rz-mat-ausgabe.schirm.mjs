@@ -108,6 +108,12 @@ async function ausgabeFormular(page, { bsName, menge, maNameStr, grund }) {
     const bWert = n((document.querySelector('[data-l3-wahl="ausgabe-baustelle"] .jw-wert') || {}).textContent);
     if (!bWert.includes(bsName)) return { ok: false, grund: `la liste Baustelle affiche « ${bWert} » après le choix de « ${bsName} »` };
     const setze = (el, v) => {
+      // Clause 459 : une liste de la maison (JosanWahl) n'est pas un champ ; le
+      // setter rendrait vrai sur un bouton que personne ne lit. On lève.
+      if (el.classList && (el.classList.contains("jw-knopf") || el.classList.contains("jw"))) {
+        throw new Error("CLAUSE 459 : l element vise est une liste de choix de la maison (JosanWahl), pas un champ. "
+          + "Appeler wahlSetzen() ou waehlen() de scripts/v10/schirm/proben/_hauswahl.mjs.");
+      }
       const proto = el.tagName === "SELECT" ? HTMLSelectElement.prototype : HTMLInputElement.prototype;
       Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(v));
       el.dispatchEvent(new Event("input", { bubbles: true }));
