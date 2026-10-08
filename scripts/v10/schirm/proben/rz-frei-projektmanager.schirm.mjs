@@ -32,13 +32,13 @@ async function projekteListeLire(page) {
 // jamais recopiées à la main : le Projektmanager les relie par leur A-Nummer,
 // exactement comme un vrai Projektmanager le ferait à l'ouverture du chantier.
 const BAUSTELLEN_MONDE = [
-  { key: "B01", name: "VT2609-B01 Frankfurt", kunde: "DB InfraGO · RB Mitte", anr: "A-VT2609-9001" },
-  { key: "B02", name: "VT2609-B02 Mannheim", kunde: "DB InfraGO · RB Südwest", anr: "A-VT2609-9002" },
-  { key: "B03", name: "VT2609-B03 Karlsruhe", kunde: "AVG Karlsruhe", anr: "A-VT2609-9003" },
-  { key: "B04", name: "VT2609-B04 Saarbrücken", kunde: "Saarbahn GmbH", anr: "A-VT2609-9004" },
-  { key: "B05", name: "VT2609-B05 Darmstadt", kunde: "HEAG mobilo", anr: "A-VT2609-9005" },
-  { key: "B06", name: "VT2609-B06 Nürnberg", kunde: "DB InfraGO · RB Süd", anr: "A-VT2609-9006" },
-  { key: "B07", name: "VT2609-B07 Kaiserslautern", kunde: "DB InfraGO · RB Südwest", anr: "A-VT2609-9007" },
+  { key: "B01", name: "VT2609-B01 Frankfurt", kunde: "DB InfraGO · RB Mitte", anr: "A9001001" },
+  { key: "B02", name: "VT2609-B02 Mannheim", kunde: "DB InfraGO · RB Südwest", anr: "A9001002" },
+  { key: "B03", name: "VT2609-B03 Karlsruhe", kunde: "AVG Karlsruhe", anr: "A9001003" },
+  { key: "B04", name: "VT2609-B04 Saarbrücken", kunde: "Saarbahn GmbH", anr: "A9001004" },
+  { key: "B05", name: "VT2609-B05 Darmstadt", kunde: "HEAG mobilo", anr: "A9001005" },
+  { key: "B06", name: "VT2609-B06 Nürnberg", kunde: "DB InfraGO · RB Süd", anr: "A9001006" },
+  { key: "B07", name: "VT2609-B07 Kaiserslautern", kunde: "DB InfraGO · RB Südwest", anr: "A9001007" },
 ];
 
 async function neuesProjektAnlegen(page, b) {
