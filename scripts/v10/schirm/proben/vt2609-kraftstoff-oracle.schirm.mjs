@@ -18,6 +18,11 @@
 // ============================================================
 import { naviZu } from "./_a9-navi.mjs";
 import { ORAKEL, DATENSATZ, NAME, eur, norm, anfang, seitenText, hatBetrag } from "./_vt2609-gemeinsam.mjs";
+// 08.10.2026 — les cinq vues du Leitstand et la somme des Belege (Beleg par
+// Beleg : le Leitstand ne la porte pas) ont demenage dans
+// `_vt2609-leser.mjs` ; `vt2609-gleich-ueberall` les relit pour croiser le
+// Kraftstoff avec la Rentabilitaet.
+import { kraftstoffAnsichten, belegeSumme } from "./_vt2609-leser.mjs";
 
 /** Un seuil de tolérance qui garde le RATIO de l'original (vt10f-kraftstoff-
  *  oracle exigeait 2 montants lisibles sur 4, soit 50 %) au lieu d'un compte
@@ -38,12 +43,11 @@ export const probe = {
     // s'ajoute au libelle : « ⛽ Anfragen32 »). Le texte de chaque vue s'ajoute.
     let txt = norm(await seitenText(page));
     o.mesure("texte_leitstand", txt.slice(0, 2500));
+    const lu = await kraftstoffAnsichten(page, o);
     const vues = {};
-    for (const pref of ["🧾 Belege", "🛠 Zuordnung", "Σ Bericht", "↩ Rückzahlungen", "⛽ Anfragen"]) {
-      const ok = await page.evaluate((pref) => { const b = [...document.querySelectorAll("button")].find((x) => (x.innerText || "").trim().startsWith(pref)); if (b) { b.click(); return true; } return false; }, pref);
-      await o.attendre(1300);
-      const t = norm(await seitenText(page));
-      o.mesure(`onglet_${pref.replace(/[^a-zA-Z]+/g, "").toLowerCase()}`, { ok, texte: t.slice(0, 500) });
+    for (const [pref, v] of Object.entries(lu)) {
+      const t = norm(v.texte);
+      o.mesure(`onglet_${pref.replace(/[^a-zA-Z]+/g, "").toLowerCase()}`, { ok: v.geklickt, texte: t.slice(0, 500) });
       vues[pref] = t; txt += " " + t;
     }
     const anfragen = (DATENSATZ.kosten || []).filter((k) => k.quelle === "kraftstoff");
@@ -61,11 +65,10 @@ export const probe = {
     o.ok(hatBetrag(vues["Σ Bericht"] || "", freigegeben), `Σ Freigegeben gesamt du Bericht = ${eur(freigegeben)}, la somme des ${acceptees.length} Anfragen libérées du monde — lu ${hatBetrag(vues["Σ Bericht"] || "", freigegeben) ? "oui" : "non"}`);
     // L'onglet « Belege & Konten » porte un Beleg par Anfrage libérée ; leur
     // somme, lue Beleg par Beleg, est le coût du monde.
-    const belegeLu = [...(vues["🧾 Belege"] || "").matchAll(/Beleg: ([0-9.]+,[0-9]{2}) €/g)].map((m) => Number(m[1].split(".").join("").replace(",", ".")));
-    const belegeSumme = Math.round(belegeLu.reduce((s, v) => s + v, 0) * 100) / 100;
-    o.mesure("belege_gelesen", { n: belegeLu.length, summe: belegeSumme });
-    o.ok(belegeLu.length === acceptees.length, `l'onglet Belege porte un Beleg par Anfrage libérée : ${acceptees.length} attendus, ${belegeLu.length} lus`);
-    o.ok(Math.abs(belegeSumme - total) < 0.005, `la somme des Belege lus, ${eur(belegeSumme)}, est le coût Kraftstoff du monde, ${eur(total)} (oracle kosten.kraftstoff, ce qui arrive en Statistik)`);
+    const bel = belegeSumme(vues["🧾 Belege"] || "");
+    o.mesure("belege_gelesen", { n: bel.n, summe: bel.summe });
+    o.ok(bel.n === acceptees.length, `l'onglet Belege porte un Beleg par Anfrage libérée : ${acceptees.length} attendus, ${bel.n} lus`);
+    o.ok(Math.abs(bel.summe - total) < 0.005, `la somme des Belege lus, ${eur(bel.summe)}, est le coût Kraftstoff du monde, ${eur(total)} (oracle kosten.kraftstoff, ce qui arrive en Statistik)`);
     o.ok(Math.abs((freigegeben - total) - anfragen.reduce((s, a) => s + Number(a.rueckzahlung || 0) + Number(a.lohnabzug || 0), 0)) < 0.005, `l'écart Freigegeben moins Belege, ${eur(freigegeben - total)}, est la somme des Rückzahlungen et Lohnabzüge du monde`);
     // L'onglet Rückzahlungen : chaque Rückzahlung du monde y est quittancée
     // (toutes sont ERLEDIGT au 07.10 ; l'écran garde les douze dernières).
