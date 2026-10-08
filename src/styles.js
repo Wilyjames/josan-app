@@ -1012,7 +1012,26 @@ td.r,th.r{white-space:nowrap}
 .filebtn{justify-content:center;cursor:pointer}
 .filebtn.full{width:100%;margin:4px 0 10px}
 .tbl.loehne input.lohn,.inp.lohn{width:56px;padding:6px;text-align:right;font-variant-numeric:tabular-nums} /* R5 : la classe lohn tient partout */
-.tbl.loehne th small{display:block;font-size:var(--fs-3xs);font-weight:700;opacity:.65}
+/* 08.10.2026 — UN small QUI N ETAIT PAS PLUS PETIT, ET QUI NE SE
+   DISTINGUAIT QUE PAR SA TRANSPARENCE. Les treize en-tetes des
+   Stundenloehne portent le NUMERO de la fonction dans le th et son SIGLE
+   dans un small. Mesure : le th vaut --fs-3xs, soit 9 px au bureau, et le
+   small valait --fs-3xs AUSSI ; le th est gras par defaut, et le small
+   portait 700 LUI AUSSI. Meme taille, meme graisse : il ne restait que
+   opacity .65 pour dire lequel des deux est le second. Une hierarchie
+   tenue par la seule transparence ne se lit plus des que la vue baisse,
+   et 9 px est deja sous le plancher de lecture de la maison, qui est 12.
+   CE QUI CHANGE, ET CE QUE CA COUTE. La graisse descend a 400, qui est le
+   cran du second texte dans cette maison (doctrine S10 ter) ; la
+   transparence cede la place au jeton de texte efface, qui suit le theme
+   sombre tout seul ; et la taille rejoint le plancher CHEZ LES DEUX
+   LECTEURS DU JETON — --fs-sm vaut 12 px au bureau, et le telephone prend
+   --fs-xs, qui y vaut 12 aussi (voir le releve de l echelle a 620 px).
+   La largeur ne bouge pas : le sigle le plus long est ATWS BED, huit
+   caracteres, environ 54 px a 12 px, et la colonne fait deja 56 px a
+   cause du champ de saisie qu elle porte. Le sigle peut en outre passer a
+   la ligne, pour ne jamais pousser la colonne. */
+.tbl.loehne th small{display:block;font-size:var(--fs-sm);font-weight:400;color:var(--tx-muted);white-space:normal;letter-spacing:0;line-height:1.3;margin-top:2px}
 .geld-hero{background:linear-gradient(135deg,${C.primDeep},${C.prim});border-radius:18px;padding:22px;color:#fff;text-align:center;margin-bottom:14px;box-shadow:0 10px 26px rgba(0,72,144,.28)}
 .gh-l{font-size:var(--fs-xxs);font-weight:800;letter-spacing:1.3px;opacity:.85}
 .gh-v{font-size:38px;font-weight:900;margin:6px 0 2px}
@@ -2591,6 +2610,14 @@ button.kf-item-z-klick{width:100%;text-align:left;align-items:center;background:
 button.kf-item-z-klick:hover{background:rgba(0,0,0,.045)}
 button.kf-item-z-klick:focus-visible{outline:2px solid var(--c-gold,#C29A4B);outline-offset:1px}
 [data-theme=dark] button.kf-item-z-klick:hover{background:rgba(255,255,255,.07)}
+/* LE SEUL 1.1em DE LA FEUILLE, ET IL RESTE (releve du 08.10.2026). Un
+   balayage des tailles le donne hors echelle, et c est vrai au chiffre :
+   1,1 fois le corps du parent ne tombe sur aucun cran. Mais .kf-spring
+   rend un chevron, aria-hidden, decoratif — la doctrine de la maison
+   exempte deja le dessin du texte (voir .ja-ic, « c est un pictogramme,
+   pas du texte »). Un chevron qui suit le corps de sa ligne est
+   exactement ce qu on veut : il grandit avec elle. Hors echelle par le
+   chiffre, juste par la nature. */
 .kf-spring{opacity:.45;font-size:1.1em;line-height:1}
 button.kf-item-z-klick:hover .kf-spring{opacity:.9}
 .kf-frei{color:${C.green};font-weight:700}
@@ -4551,7 +4578,13 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 @media(max-width:820px){
  button,[role=button],.btn,.btn-ghost,.linkbtn,.iconbtn,.chip,.seg button,.off-btn,.anw,.nbell-panel button,.nbell-panel .linkbtn,.vlf-filter .chip{min-height:44px;box-sizing:border-box}
  .nbell-panel .filter button,.nbell-panel .chip{padding:10px 12px}
- label.toggle,label:has(> input[type=checkbox]){min-height:44px;display:inline-flex;align-items:center;gap:8px}
+ /* 08.10.2026 : LA REGLE NE DISAIT PAS CE QUE SON COMMENTAIRE PROMETTAIT.
+    Elle couvrait les cases a cocher et oubliait les boutons radio, qui se
+    cochent du meme doigt. Les deux etiquettes radio de l application
+    (Sperrregel fuer die Planung, Unterkunft-Pruefung) portent chacune leur
+    propre display en ligne, qui gagne : l ajout ne leur donne que le
+    plancher, il ne touche pas a leur mise en page. */
+ label.toggle,label:has(> input[type=checkbox]),label:has(> input[type=radio]){min-height:44px;display:inline-flex;align-items:center;gap:8px}
  .diag-actions button,.sh-actions button{min-height:44px;padding:10px 14px}
 }
 
@@ -4930,7 +4963,12 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .inp.w-name{max-width:260px}
 @media(max-width:560px){.inp.w-name{max-width:100%;width:100%}}
 /* Stundenlöhne : police reduite et cellules au pouce */
-@media(max-width:620px){.tbl.loehne{font-size:var(--fs-xs)}.tbl.loehne th,.tbl.loehne td{padding:5px 4px}.tbl.loehne th small{font-size:var(--fs-3xs)}}
+/* 08.10.2026 : le sigle au telephone. L echelle y est relevee (--fs-3xs
+   vaut 11 et non 9), mais 11 reste sous le plancher de 12. --fs-xs vaut
+   exactement 12 ici, donc le sigle touche le plancher des deux cotes avec
+   deux jetons differents : c est la taille RENDUE qui compte, pas le nom
+   du jeton. */
+@media(max-width:620px){.tbl.loehne{font-size:var(--fs-xs)}.tbl.loehne th,.tbl.loehne td{padding:5px 4px}.tbl.loehne th small{font-size:var(--fs-xs)}}
 @media(max-width:620px){.tbl.loehne input.lohn,.tbl.loehne .inp.lohn{width:64px;min-height:44px}.tbl.loehne .inp.cell{min-height:44px}.tbl.loehne .inp.cell.stkl{max-width:96px}}
 /* Wochenplan : la mosaique defile DANS son cadre */
 @media(max-width:620px){.wm-scroll{max-width:100%;overscroll-behavior-x:contain;scroll-snap-type:x proximity;padding-bottom:10px}}
@@ -14688,10 +14726,24 @@ input[type=month].inp{width:calc(15ch + 44px)}
    Kosten-Zuordnung, Lohn-Monat, Abwesenheiten, Dokumentation, le
    Baustellen-Postfach, le Wochenplan et les Stundenloehne, toutes les cases
    ont deja leur zone de 44 px.
-   UNE SEULE case de toute l application balayee n en a pas :
-   stammdaten.kombinationen.aktiv, zone de 24 sur 24 px, parent TD.c,
-   App.jsx ligne 16498. Celle-la seule demande une etiquette autour d elle,
-   donc un changement de balisage, donc App.jsx, qui ne se touche pas ici.
+   CE QUI SUIVAIT ICI EST PERIME, ET LE CHIFFRE ETAIT TROP PETIT. Il etait
+   ecrit qu UNE SEULE case de l application manquait son etiquette,
+   stammdaten.kombinationen.aktiv, et que la toucher demandait App.jsx,
+   qui ne se touchait pas ici.
+   08.10.2026, releve a nouveau, par le balisage et non par l ecran : les
+   vingt-trois cases de App.jsx tiennent dans six enrobages, et TROIS cases
+   etaient nues dans leur TD, pas une. Celle des Kombinationen a recu son
+   etiquette entre-temps ; les deux autres la recoivent aujourd hui, la
+   colonne Auto du Kasten (une case PAR Mitarbeiter, donc cinq cibles dans
+   un Kasten de cinq) et le Aktiv des Zuschlag-Regeln. Trouve au meme
+   passage, et d une autre espece : une etiquette qui portait 40 px ECRITS
+   DANS SON ATTRIBUT, que la feuille ne pouvait pas corriger puisqu un style
+   en ligne gagne toujours. Et la regle elle-meme oubliait les boutons
+   radio ; elle les nomme desormais.
+   LA LECON : cette liste a ete fausse deux fois, d abord par supposition
+   (un div pour parent), ensuite par sous-estimation (une case au lieu de
+   trois). Elle se releve par le balisage, qui se compte, et pas par un
+   souvenir d ecran.
    Les 24 px poses ci-dessous restent justes pour TOUTES les cases : ils
    agrandissent le dessin de la case, ce que la zone de clic ne fait pas.
    MESURE : Stammdaten 707 cases de 13 px puis 24 px, Kosten-Zuordnung 41 de
