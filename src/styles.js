@@ -14235,6 +14235,19 @@ input[type=month].inp{width:calc(15ch + 44px)}
  padding-top:var(--sp-2);border-top:1px solid var(--linie-weich)}
 .fnl-titel{margin:0;font-size:var(--t-mikro);text-transform:uppercase;letter-spacing:.4px;
  font-weight:var(--fw-stark);color:var(--tx-muted)}
+/* CLAUSE 521 (08.10.2026) : « On doit pouvoir zuordnen plusieurs fonctions a
+   un meme mitarbeiter ». On coche une poignee de fonctions, on pose une
+   fois. La liste est BORNEE et defile (442, 457, 510) : le catalogue
+   grandit, la boite non, et elle entre dans l inventaire du defilement plus
+   bas comme toutes les autres. Chaque ligne porte son etiquette, qui lui
+   donne ses 44 px au doigt sous 820 px sans grossir la case. */
+.fnl-wahlliste{display:flex;flex-direction:column;gap:2px;min-width:0}
+.fnl-wahl-zeile{display:flex;align-items:center;gap:var(--sp-2);min-width:0;
+ padding:0 var(--sp-1);border-radius:var(--r-s);cursor:pointer;
+ font-size:var(--t-klein);color:var(--tinte);overflow-wrap:break-word;
+ transition:background var(--tr-fix)}
+.fnl-wahl-zeile:hover{background:var(--flaeche-tief)}
+.fnl-wahl-zeile>input{flex:0 0 auto;accent-color:var(--akzent)}
 /* UNE PROPOSITION, SA PREUVE, SON BOUTON. La preuve prend la place qui
    reste et se replie ; le bouton ne se comprime jamais sous sa cible. */
 .fnl-vorschlag{display:flex;align-items:flex-start;gap:var(--sp-2);flex-wrap:wrap;min-width:0}
@@ -19674,7 +19687,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  .jd-band .jd-liste,.lage-liste,.kp>.kp-liste,.ef-liste,.nc-body,.vlf-koerper,
  .jaa-liste,.ja-karten,.ja-namen,.ja-liste,.kat-liste,.wb-liste,.mat-engpass-grid,
  .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.table-scroll.mv-journal-wrap,
- .aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf,.qmu-liste{
+ .aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf,.qmu-liste,.fnl-wahlliste{
   overflow-y:auto;overscroll-behavior:auto;scrollbar-gutter:stable;
   scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent;
   padding-bottom:var(--sp-5);
@@ -19697,6 +19710,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
     borne suffit. Memes crans que .lage-liste et .kp>.kp-liste, qui sont
     ses pareilles : une liste de faits dans un panneau. */
  .qmu-liste{max-height:min(52vh,520px)}
+ .fnl-wahlliste{max-height:min(34vh,300px)}
  .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf{max-height:min(40vh,400px)}
  .table-scroll.mv-journal-wrap{max-height:min(64vh,600px)}
  .tbl-wrap{max-height:min(64vh,600px);overflow-y:auto;overscroll-behavior:auto;
@@ -19706,7 +19720,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  .jd-band .jd-liste,.lage-liste,.kp>.kp-liste,.ef-liste,.nc-body,.vlf-koerper,
  .jaa-liste,.ja-karten,.ja-namen,.ja-liste,.kat-liste,.wb-liste,.mat-engpass-grid,
  .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.table-scroll.mv-journal-wrap,
- .aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf,.qmu-liste{
+ .aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf,.qmu-liste,.fnl-wahlliste{
   overflow-y:auto;overscroll-behavior:auto;scrollbar-gutter:stable;
   scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent;
   padding-bottom:var(--sp-5);
@@ -19724,6 +19738,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  .wb-liste{max-height:min(56vh,480px)}
  .mat-engpass-grid{max-height:min(52vh,440px)}
  .qmu-liste{max-height:min(64vh,560px)}
+ .fnl-wahlliste{max-height:min(40vh,320px)}
  .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf{max-height:min(56vh,480px)}
  .table-scroll.mv-journal-wrap{max-height:min(74vh,680px)}
  .tbl-wrap.ts-karten{max-height:min(78vh,720px);overflow-x:hidden;overflow-y:auto;
@@ -19737,20 +19752,20 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  .jd-band .jd-liste,.lage-liste,.kp>.kp-liste,.ef-liste,.nc-body,.vlf-koerper,
  .jaa-liste,.ja-karten,.ja-namen,.ja-liste,.kat-liste,.wb-liste,.mat-engpass-grid,
  .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.table-scroll.mv-journal-wrap,
- .aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf,.qmu-liste{scroll-behavior:smooth}
+ .aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf,.qmu-liste,.fnl-wahlliste{scroll-behavior:smooth}
 }
 @media (prefers-reduced-motion:reduce){
  .jd-band .jd-liste,.lage-liste,.kp>.kp-liste,.ef-liste,.nc-body,.vlf-koerper,
  .jaa-liste,.ja-karten,.ja-namen,.ja-liste,.kat-liste,.wb-liste,.mat-engpass-grid,
  .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.table-scroll.mv-journal-wrap,
- .aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf,.qmu-liste{scroll-behavior:auto}
+ .aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf,.qmu-liste,.fnl-wahlliste{scroll-behavior:auto}
 }
 /* A l impression, tout se deplie : le papier ne defile pas. */
 @media print{
  .jd-band .jd-liste,.lage-liste,.kp>.kp-liste,.ef-liste,.nc-body,.vlf-koerper,
  .jaa-liste,.ja-karten,.ja-namen,.ja-liste,.kat-liste,.wb-liste,.mat-engpass-grid,
  .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.table-scroll.mv-journal-wrap,
- .aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf,.qmu-liste,.tbl-wrap{
+ .aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf,.qmu-liste,.fnl-wahlliste,.tbl-wrap{
   max-height:none;overflow:visible;padding-bottom:0;-webkit-mask-image:none;mask-image:none}
 }
 

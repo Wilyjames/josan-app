@@ -492,15 +492,33 @@ describe("W7 · clause 393 — classer à la main celui dont le système ne sait
     const dorin = l.zeilen.find((z) => z.maId === "MA-4");
     expect(dorin.vorgeschlagen).toEqual([]);
     const h = rendre();
-    expect(h).toContain('data-testid="fnl-wahl-MA-4"');
+    // 08.10.2026 · clause 521 — LA RÈGLE N'A PAS CHANGÉ, LA FORME SI. Le
+    // choix était une liste déroulante, qui ne rend qu'UNE valeur et
+    // forçait un geste par fonction ; ce sont des cases, et l'identifiant
+    // porte désormais le code. On vérifie donc la MÊME règle (le catalogue
+    // est offert, le bouton attend un choix) sur la forme d'aujourd'hui.
+    expect(h).toMatch(/data-testid="fnl-wahl-MA-4-[^"]+"/);
     expect(h).toContain('data-testid="fnl-zuordnen-MA-4"');
-    expect(h).toContain("Zuerst eine Funktion wählen.");
+    expect(h).toContain("Zuerst mindestens eine Funktion wählen.");
   });
-  it("le catalogue offert ne repropose pas ce que la personne porte déjà", async () => {
+  it("le catalogue offert ne repropose pas ce que la personne porte déjà", () => {
     const h = rendre();
-    const alma = h.slice(h.indexOf('data-testid="fnl-wahl-MA-1"'), h.indexOf("</select>", h.indexOf('data-testid="fnl-wahl-MA-1"')));
-    expect(alma).not.toMatch(/value="150 SA"/);
-    expect(alma).toMatch(/value="100 SI"/);
+    // Alma porte « 150 SA » : sa case ne doit pas exister, celle de « 100 SI » si.
+    expect(h).not.toContain('data-testid="fnl-wahl-MA-1-150 SA"');
+    expect(h).toContain('data-testid="fnl-wahl-MA-1-100 SI"');
+  });
+  it("clause 521 — on en coche PLUSIEURS et on pose UNE fois", () => {
+    // La règle que Wilfrid a demandée deux fois : « On doit pouvoir zuordnen
+    // plusieurs fonctions a un meme mitarbeiter ». Une case par fonction
+    // offerte, donc une poignée se coche ; et UN seul bouton les pose, donc
+    // UNE écriture, UNE ligne de Verlauf, UNE cloche.
+    const h = rendre();
+    const bloc = h.slice(h.indexOf('data-anker="funktionsliste.von-hand"'));
+    const kaesten = (bloc.match(/data-testid="fnl-wahl-MA-4-[^"]+"/g) || []);
+    expect(kaesten.length, "le catalogue doit offrir plusieurs cases")
+      .toBeGreaterThan(1);
+    expect((bloc.match(/data-testid="fnl-zuordnen-MA-4"/g) || []).length,
+      "un seul bouton pose toute la poignée").toBe(1);
   });
   it("sans droit, le choix est fermé et dit pourquoi", () => {
     const h = rendre({ darfSchreiben: false });
@@ -516,8 +534,14 @@ describe("W7 · clause 393 — classer à la main celui dont le système ne sait
     expect(normCodes(FUNKTIONEN).length).toBe(FUNKTIONEN.length);
   });
   it("les phrases neuves ont leurs cinq langues", () => {
-    for (const de of ["Von Hand zuordnen", "Funktion wählen", "Zuerst eine Funktion wählen.",
-      "Eine Funktion aus dem Katalog wählen", "Von Hand zugeordnet"])
+    // 08.10.2026 · clauses 518 et 521 — les phrases de la forme d'aujourd'hui.
+    // « Funktion wählen » et « Zuerst eine Funktion wählen. » étaient celles
+    // de la liste déroulante, qui n'existe plus : les exiger encore ferait
+    // garder au dictionnaire des mots que l'écran ne dit plus.
+    for (const de of ["Von Hand zuordnen", "Zuerst mindestens eine Funktion wählen.",
+      "Diese Funktionen in die Personalakte übernehmen", "Von Hand zugeordnet",
+      "Von Hand zugeordnet (mehrere)", "Diese Person trägt bereits jede Funktion des Katalogs.",
+      "Diese Funktion zurücknehmen", "Keine dieser Funktionen steht im Katalog"])
       for (const l of LANGS5) expect(deklariert(l, de), `${l} : ${de}`).toBeTruthy();
   });
 });

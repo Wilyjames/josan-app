@@ -9344,3 +9344,37 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    le GESTE, jamais le nom de celui qui le fait.]
 
 [Coordination, 08.10.2026 vers 19 h 20. Incident des cinq comptes de test clos, sur l ordre de Wilfrid donné à la fenêtre du test d entreprise (« oui retire les 5 comptes ») : lecture seule d abord (aucune clé étrangère, aucune session, aucune ligne au journal ; seulement cinq auth.users, cinq identités, cinq profiles), sauvegarde des quinze lignes, retrait en une transaction gardée (exactement cinq profils role disposition et cinq comptes p-rolle-*@josan-test.invalid créés entre 16:15 et 16:16 UTC jamais connectés, sinon tout annulé), relecture : zéro compte p-*@josan-test.invalid en production ; rien d autre touché. L outil rollen-konten.mjs exige désormais --staging ou --prod et --help ne fait rien (778e85e60).]
+
+
+« On doit pouvoir  zuordnen  plusieurs foncrions a un meme mitarbeiter » (08.10.2026, Wilfrid, CEO, dans la fenêtre du Wochenplan, en redite de la clause 519)
+
+[→ (521) ON ASSIGNE PLUSIEURS FONCTIONS EN UN SEUL GESTE, PAS UNE PAR CLIC.
+   Reçu le 08.10.2026. LA REDITE EST LE RENSEIGNEMENT : la clause 519 avait
+   rendu la Zuordnung multiple et modifiable, et Wilfrid redemande la même
+   chose. Deux causes, et toutes deux vraies.
+   ① CE QUI ÉTAIT FAIT N'ÉTAIT PAS EN LIGNE. La 519 vit sur le socle et part
+     avec la chaîne ; l'app que Wilfrid regarde porte encore l'ancien écran.
+     « Non déployé = inexistant » vaut aussi pour ce qu'on vient de finir :
+     tant que ce n'est pas servi, répondre « c'est fait » est faux de son
+     point de vue, et c'est le sien qui compte.
+   ② ET LA 519 NE RÉPONDAIT QU'À MOITIÉ. L'écran assignait UNE fonction par
+     clic : choisir dans une liste déroulante, valider, recommencer. Trois
+     fonctions demandaient trois gestes. « Pouvoir en assigner plusieurs »
+     veut dire les cocher ensemble et les poser d'un coup. Une liste
+     déroulante ne rend qu'UNE valeur ; elle est remplacée par des cases.
+   UNE SEULE ÉCRITURE POUR TOUTE LA POIGNÉE, et ce n'est pas qu'un
+   raccourci : trois appels auraient fait trois lignes de Verlauf et trois
+   cloches pour UNE décision. La porte prend une liste depuis toujours ; on
+   la lui donne entière.
+   LA LISTE DES CASES ENTRE DANS L'INVENTAIRE DU DÉFILEMENT (442, 457, 510),
+   aux cinq endroits, le jour où elle naît : le catalogue grandit, la boîte
+   non. C'est la leçon de la 510 appliquée tout de suite au lieu d'attendre
+   une capture.
+   ET LA MÊME GARDE DES DEUX CÔTÉS. Le champ des fonctions de la Verwaltung
+   écrit la MÊME donnée en texte libre séparé par des virgules, sans
+   catalogue : « 100 SL » au lieu de « 100 SI » s'enregistrait puis tombait
+   au premier lecteur, et la personne croyait avoir classé un homme. Il
+   refuse désormais, et il NOMME ce qu'il refuse, comme la porte de la
+   Zuordnung le fait depuis toujours : « refuser vaut mieux que d'écrire une
+   liste raccourcie en silence ». C'était le reste nommé de la clause 519.]
+
