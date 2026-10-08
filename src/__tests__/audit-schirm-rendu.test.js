@@ -468,7 +468,13 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // une liste ; son banc de livraison le mesure ainsi
       // (modules/einsatzsteuerung/__tests__/w2-plan-konflikte-und-praesenz-schirm).
       "einsatzsteuerung/PlanPraesenz",
-      "fuhrpark/FuhrparkWaechter",         // les Wächter ne peignent que l'alerte
+      // 08.10.2026 · Wortlaut 474 — la rangée des dépliants de la Dispo n'est
+      // qu'un rangement : au bureau (sans `telefon`) elle rend ses enfants
+      // tels quels, et sans enfants elle ne rend rien. Elle peint au
+      // téléphone autour des panneaux de PlanEdit ; son banc la mesure ainsi
+      // (src/__tests__/wortlaut-474-portrait.test.js).
+      "einsatzsteuerung/DispoFalten",
+      "fuhrpark/FuhrparkWaechter",        // les Wächter ne peignent que l'alerte
       "koordination/KoordinationWaechter",
       "kraftstoff/DateiLink",              // `if (!dateiId) return null`
       "kraftstoff/KraftstoffWaechter",

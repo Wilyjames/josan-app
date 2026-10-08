@@ -88,3 +88,7 @@ export function DispoFalten({ telefon = false, children = null }) {
     </>
   );
 }
+
+// Le composant de la rangée, par défaut (le banc de rendu hors ligne monte
+// chaque fichier de composant par son export par défaut).
+export default DispoFalten;

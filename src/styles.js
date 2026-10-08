@@ -20071,7 +20071,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  background:var(--flaeche);border:1px solid var(--linie-weich);border-radius:var(--r-m);
  box-shadow:var(--sh-1);overflow:hidden}
 .dispo-falten>.dispo-falte,.dispo-falten>.pa2.pa2-zeile{border-top:1px solid var(--linie-weich);margin-top:-1px;min-width:0}
-.dispo-falte-kopf{display:flex;align-items:center;gap:var(--sp-3);min-height:48px;padding:0 var(--sp-4);
+.dispo-falte>.dispo-falte-kopf,.pa2-zeile .dispo-falte-kopf{display:flex;align-items:center;gap:var(--sp-3);min-height:48px;padding:0 var(--sp-4);
  list-style:none;cursor:pointer;color:var(--tinte);-webkit-tap-highlight-color:transparent;
  transition:background var(--tr-fix)}
 .dispo-falte-kopf::-webkit-details-marker{display:none}
@@ -20147,6 +20147,15 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  [data-theme=dark] [data-anker="unterkunft-entscheidung.fall.festhalten"].btn-prim,[data-theme=dark] [data-anker="unterkunft-entscheidung.fall.schritt.weiter"].btn-prim{
   background:var(--tinte);border-color:var(--tinte);color:var(--flaeche);box-shadow:none}
 }
+/* e. La cloche du Mitarbeiter (constat de la fenetre du film, 08.10.2026,
+      430 x 900) : ouverte depuis l onglet Plan, le panneau des
+      Benachrichtigungen laissait passer par-dessus lui la tete collante de
+      la Zeiterfassung du Sakra (.schirm-kopf, z-index 20, plus loin dans le
+      DOM). La tete de l app (.mahead) porte le meme z-index 20 et fait de son
+      panneau un enfant de SON empilement : a egalite, le dernier peint gagne.
+      La tete de l app passe au-dessus de toute tete d ecran collante ; elle
+      reste sous les tiroirs et les voiles (59 et plus). */
+.mahead{z-index:30}
 /* ---- fin WORTLAUT 474 ---- */
 
 `;
