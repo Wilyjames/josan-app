@@ -97,9 +97,9 @@ Ce qui reste à Wilfrid, commande par commande, depuis `C:\Users\wilfr\josan-app
 4. Relire (1) ; quand tout est vert sauf l'interrupteur : `node scripts/v10/balayage/push-uhr-stellen.mjs production --anwenden` (pose l'adresse, envoie une sonde, ne lève l'interrupteur que si le pouls revient en 45 s).
 5. Sur un téléphone : Profil, BENACHRICHTIGUNGEN, « Benachrichtigungen aktivieren », puis « Testbenachrichtigung senden ». C'est la seule preuve de bout en bout, pour le navigateur comme pour l'application Android installée (TWA, même service worker), et elle n'a pas pu être jouée ici.
 
-## 6. Rouges du socle corrigés en passant
+## 6. Rouges du socle rencontrés
 
-Rejoués sur `4c06e43cc` seul (worktree détaché), donc antérieurs à ce lot : `n302` ⑨ et `n303` ⑫ cherchaient `<select className="lang-sel ma-lang"` alors que la langue passe par `<JosanWahl>` depuis le lot 459 ; `agenten-widerlegt-r08-kopie-und-kasten-tuer` (six cas) évaluait `copyWeek` sans ses deux aides `zeilenIdsVergeben` et `reihenfolgeFuerKopie`. Les trois bancs sont verts.
+Rejoués sur `4c06e43cc` seul (worktree détaché), donc antérieurs à ce lot : `n302` ⑨ et `n303` ⑫ cherchaient `<select className="lang-sel ma-lang"` alors que la langue passe par `<JosanWahl>` depuis le lot 459 ; `agenten-widerlegt-r08-kopie-und-kasten-tuer` (six cas) évaluait `copyWeek` sans ses aides du lot E. La coordination les a corrigés en même temps sur le socle (chaîne 7b, `2129b64be` et `0ce413661`) ; à la fusion, ses versions ont été prises, et seule l'ancre `glockeWer` du 477 a été reportée dans `n302`.
 
 ## 7. Ce qui reste, nommé
 
