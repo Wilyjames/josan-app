@@ -74,7 +74,12 @@ async function attendreBulle(page, contient, { mine = null, sekunden = 15 } = {}
  *  pilleCollegue de rz-ma-chat-team, symétrique. */
 async function pilleDeLhomme(page, maId) {
   const code = maId.toUpperCase();
-  const prenom = maName(maId).split(" ").slice(1)[0] || code;
+  // 08.10.2026, audit lot 6 : la pastille porte le PREMIER mot du nom
+  // (MaChatSchichten.jsx, `mmb.name.split(" ")[0]`). `maName` rend le nom du
+  // monde sans code (« Jonas Weber ») : `slice(1)[0]` rendait le nom de
+  // famille, que la pastille ne montre jamais. On prend le premier mot qui
+  // n'est pas le code.
+  const prenom = maName(maId).split(" ").find((w) => w && w.toUpperCase() !== code) || code;
   const pills = await page.evaluate(() => [...document.querySelectorAll(".chat-team-pill")].map((b) => (b.innerText || "").replace(/\s+/g, " ").trim()));
   const cible = pills.find((p) => p.includes(code)) || pills.find((p) => p.includes(prenom));
   return { pills, cible: cible || null };
@@ -114,7 +119,13 @@ export const probe = {
         o.ok(luGroupe.ok, `${g.id} · ${maName(kollegeId)} relit, dans SA session, le message de groupe de ${maName(maId)} (« ${marque(g)} … »)`);
 
         const texteReponse = `${marque(g)} Bien recu, a tout a l'heure.`;
-        const posteReponse = luGroupe.ok && await chatEnvoyer(page, texteReponse);
+        // 08.10.2026, audit du LAUF 3 (lot 6) : la réponse s'écrivait à chaque
+        // rejeu, un fil de chantier accepte les doublons sans rien dire. On
+        // cherche d'abord SA réponse déjà postée (même marque, bulle mienne),
+        // comme rz-ma-chat-team le fait pour le message de l'homme.
+        const dejaReponse = luGroupe.ok && await attendreBulle(page, texteReponse, { mine: true, sekunden: 2 });
+        if (dejaReponse && dejaReponse.ok) o.mesure(`geste:${g.id}:reponse_deja_postee`, true);
+        const posteReponse = luGroupe.ok && ((dejaReponse && dejaReponse.ok) ? true : await chatEnvoyer(page, texteReponse));
         const luReponse = luGroupe.ok && await attendreBulle(page, texteReponse, { mine: true, sekunden: 15 });
         notes.push(`groupe lu=${luGroupe.ok} reponse_postee=${!!posteReponse} reponse_relue=${!!(luReponse && luReponse.ok)}`);
         o.ok(!!(posteReponse && luReponse && luReponse.ok), `${g.id} · la réponse du collègue se relit dans le fil de groupe`);

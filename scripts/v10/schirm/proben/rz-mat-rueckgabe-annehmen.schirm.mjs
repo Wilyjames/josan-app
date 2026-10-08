@@ -41,35 +41,41 @@ async function tabKlick(page, label) {
  *  Rückgaben du même article/de la même Baustelle en même temps (l'essai en
  *  pose deux : une intacte, une defekt). Rend l'état du bouton « Freigeben »
  *  (absent / désactivé / actif), jamais un clic à l'aveugle. */
-async function pruefKarteEtat(page, { artikel, maNameStr, bsName, defekt }) {
-  return page.evaluate(({ artikel, maNameStr, bsName, zustandTxt }) => {
+// 08.10.2026, audit du LAUF 3 (lot 6). La carte se reconnaissait par
+// sous-chaînes du texte entier, sans la MENGE : deux Rückgaben du même homme,
+// du même article et du même chantier (2 et 1 pièces) se confondaient. Elle
+// se lit désormais par ses champs (MaterialVerfolgung.jsx, carte de Prüfung) :
+// titre `.kf-item-t` (« 📦 <article> »), Menge = premier `<b>` de
+// `.kf-item-z`, homme « 👤 », chantier « 🚧 », et le Zustand dans le premier
+// `<b>` de `.mat-pruef-details` (comparé sans casse : `tt()` peut le
+// capitaliser). On rend aussi le NOMBRE de cartes qui répondent, pour
+// prouver après le clic que la sienne a quitté la file.
+// Une seule lecture pour l'état et pour le clic (`klicken`), afin que les deux
+// visent la même carte.
+async function pruefKarten(page, { artikel, maNameStr, bsName, defekt, menge }, klicken = false) {
+  return page.evaluate(({ a, klicken }) => {
     const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
-    const cartes = [...document.querySelectorAll(".mat-pruef-grid article")];
-    const carte = cartes.find((k) => {
-      const t = nu(k.innerText);
-      return t.includes(artikel) && t.includes(maNameStr) && t.includes(bsName) && t.includes(zustandTxt);
-    });
-    if (!carte) return { trouvee: false };
+    const passt = (k) => {
+      const titel = nu((k.querySelector(".kf-item-t") || {}).textContent);
+      const z = [...k.querySelectorAll(".kf-item-z span")].map((s) => nu(s.textContent));
+      const m = nu((k.querySelector(".kf-item-z b") || {}).textContent);
+      const zustand = nu((k.querySelector(".mat-pruef-details b") || {}).textContent).toLowerCase();
+      return titel.includes(a.artikel) && m === String(a.menge)
+        && z.some((s) => s.startsWith("👤") && s.includes(a.maNameStr))
+        && z.some((s) => s.startsWith("🚧") && s.includes(a.bsName))
+        && zustand.includes(a.zustandTxt);
+    };
+    const cartes = [...document.querySelectorAll(".mat-pruef-grid article")].filter(passt);
+    const carte = cartes[0];
+    if (!carte) return { trouvee: false, anzahl: 0, geklickt: false };
     const btn = [...carte.querySelectorAll("button")].find((b) => /Freigeben/.test(b.innerText || ""));
-    return { trouvee: true, bouton: !!btn, actif: !!btn && !btn.disabled, texte: nu(carte.innerText).slice(0, 400) };
-  }, { artikel, maNameStr, bsName, zustandTxt: defekt ? "defekt" : "einsatzbereit" });
+    const actif = !!btn && !btn.disabled;
+    if (klicken && actif) { btn.scrollIntoView({ block: "center" }); btn.click(); }
+    return { trouvee: true, anzahl: cartes.length, bouton: !!btn, actif, geklickt: !!(klicken && actif), texte: nu(carte.innerText).slice(0, 400) };
+  }, { a: { artikel, maNameStr, bsName, menge, zustandTxt: defekt ? "defekt" : "einsatzbereit" }, klicken });
 }
-
-async function pruefKarteFreigeben(page, { artikel, maNameStr, bsName, defekt }) {
-  return page.evaluate(({ artikel, maNameStr, bsName, zustandTxt }) => {
-    const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
-    const cartes = [...document.querySelectorAll(".mat-pruef-grid article")];
-    const carte = cartes.find((k) => {
-      const t = nu(k.innerText);
-      return t.includes(artikel) && t.includes(maNameStr) && t.includes(bsName) && t.includes(zustandTxt);
-    });
-    if (!carte) return false;
-    const btn = [...carte.querySelectorAll("button")].find((b) => /Freigeben/.test(b.innerText || ""));
-    if (!btn || btn.disabled) return false;
-    btn.click();
-    return true;
-  }, { artikel, maNameStr, bsName, zustandTxt: defekt ? "defekt" : "einsatzbereit" });
-}
+const pruefKarteEtat = (page, a) => pruefKarten(page, a, false);
+const pruefKarteFreigeben = async (page, a) => (await pruefKarten(page, a, true)).geklickt;
 
 // ------------------------------------------------------------------
 //  10.09.2026 — TROUVÉ EN METTANT AU POINT L'ESSAI (JOSAN_V10_ESSAI_ANNULER).
@@ -162,7 +168,7 @@ export const probe = {
         // désactivé tant que gepruefteUploads ne porte pas l'id, 15 s max).
         let etat = null;
         for (let i = 0; i < 30; i++) {
-          etat = await pruefKarteEtat(page, { artikel, maNameStr, bsName, defekt });
+          etat = await pruefKarteEtat(page, { artikel, maNameStr, bsName, defekt, menge });
           if (etat.trouvee && etat.actif) break;
           await warten(500);
         }
@@ -176,7 +182,8 @@ export const probe = {
           continue;
         }
 
-        const ok = await pruefKarteFreigeben(page, { artikel, maNameStr, bsName, defekt });
+        const enAttenteAvant = etat.anzahl;
+        const ok = await pruefKarteFreigeben(page, { artikel, maNameStr, bsName, defekt, menge });
         if (!ok) throw new Error("le clic sur « Freigeben » a échoué malgré un bouton lu actif");
 
         // Relecture PAR CHIP ATTENDU, jamais « le premier item de la liste »
@@ -192,12 +199,21 @@ export const probe = {
         //  que partout ailleurs ce jour-la — et la meme correction : attendre
         //  le FAIT jusqu'a 30 s, puis RAPPORTER l'ecran tel qu'il est.
         // ============================================================
-        let decide = null;
+        // 08.10.2026, audit lot 6 : une carte « freigegeben » du même
+        // article, du même homme et du même chantier, décidée un jour plus
+        // tôt, rendait PASS à 0 s, avant même que le clic n'ait rien écrit.
+        // La preuve demande désormais DEUX faits : la carte de ce geste a
+        // QUITTÉ la file de Prüfung (une de moins qu'avant le clic), et une
+        // décision « freigegeben » se relit dans « Zuletzt entschieden ».
+        let decide = null, enAttenteApres = null;
         for (let i = 0; i < 60; i++) {
-          decide = await decisionLire(page, { artikel, maNameStr, bsName, chip: "freigegeben" });
+          enAttenteApres = (await pruefKarteEtat(page, { artikel, maNameStr, bsName, defekt, menge })).anzahl;
+          decide = enAttenteApres < enAttenteAvant
+            ? await decisionLire(page, { artikel, maNameStr, bsName, chip: "freigegeben" }) : null;
           if (decide) break;
           await warten(500);
         }
+        if (decide) decide = { ...decide, en_attente_avant: enAttenteAvant, en_attente_apres: enAttenteApres };
         const passe = !!decide;
         let ecran = null;
         if (!passe) {

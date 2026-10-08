@@ -156,7 +156,11 @@ async function attendreBulle(page, contient, { mine = true, sekunden = 12, minde
  *  code dans ce monde de test, mais on ne le suppose pas sans le lire). */
 async function pilleCollegue(page, kollegeId) {
   const code = kollegeId.toUpperCase();
-  const prenom = maName(kollegeId).split(" ").slice(1)[0] || code;
+  // 08.10.2026, audit lot 6 : la pastille porte le PREMIER mot du nom
+  // (`mmb.name.split(" ")[0]`) et `maName` rend le nom du monde sans code
+  // (« Emre Kaya ») : `slice(1)[0]` visait le nom de famille, que la pastille
+  // ne montre jamais. Premier mot qui n'est pas le code.
+  const prenom = maName(kollegeId).split(" ").find((w) => w && w.toUpperCase() !== code) || code;
   const pills = await page.evaluate(() => [...document.querySelectorAll(".chat-team-pill")].map((b) => (b.innerText || "").replace(/\s+/g, " ").trim()));
   const cible = pills.find((p) => p.includes(code)) || pills.find((p) => p.includes(prenom));
   return { pills, cible: cible || null };
@@ -269,12 +273,30 @@ async function supprimer(page, cible, { sekunden = 20 } = {}) {
   const ouvert = await bulleParTexte(page, cible, "🗑");
   if (!ouvert.ok) return { ok: false, grund: ouvert.grund, boutons: ouvert.boutons };
   await warten(500);
+  // 08.10.2026, audit du LAUF 3 (lot 6). Depuis le 23.09 (Gate Sweep ⑤,
+  // MaChatSchichten.jsx `zieheZurueck`), la boîte demande un MOTIF
+  // obligatoire (`eingabe: { label: "Grund (Pflicht)", pflicht: true }`) et
+  // Bestaetigen.jsx garde son bouton fermé (`disabled={!frei}`) tant que le
+  // champ `.frage-voll` est vide. Le clic tombait sur un bouton fermé et la
+  // suppression rendait « bouton indisponible » à chaque lauf. On écrit le
+  // motif, puis on confirme.
+  const motif = await page.evaluate(() => {
+    const el = document.querySelector(".modal-bg .frage-box .frage-voll");
+    if (!el) return "absent";
+    const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+    const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
+    el.focus(); setter.call(el, "VT2609 : message de test retire par la recette");
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+    return "pose";
+  });
+  await warten(300);
   const confirme = await page.evaluate(() => {
     const b = document.querySelector(".modal-bg .frage-box .m-actions button.btn-prim");
     if (!b || b.disabled) return false;
     b.click(); return true;
   });
-  if (!confirme) return { ok: false, grund: "boîte de confirmation (.frage-box) absente ou bouton .btn-prim indisponible après le clic 🗑" };
+  if (!confirme) return { ok: false, grund: `boîte de confirmation (.frage-box) absente ou bouton .btn-prim fermé après le clic 🗑 (motif ${motif})` };
   const fin = Date.now() + sekunden * 1000;
   for (;;) {
     const etat = await page.evaluate(() => ({
@@ -440,6 +462,11 @@ export const probe = {
         o.ok(editOk, `${g.id} · l'édition se relit (texte corrigé + marque « bearbeitet »)${ed.ok ? "" : " — " + ed.grund}`);
         await capture(page, `${g.id}-edite`);
 
+        // 08.10.2026, audit lot 6 : « la dernière bulle mienne retirée »
+        // pouvait être celle d'un tour précédent (l'en-tête de bulleParTexte le
+        // dit : l'ordre par `ts` ne vaut rien quand l'horloge repart à la même
+        // heure). On compte les bulles retirées AVANT, et on exige une de plus.
+        const retireesAvant = (await bullesLire(page)).filter((b) => b.mine && b.geloescht).length;
         const supp = editOk ? await supprimer(page, texteApres) : { ok: false, grund: "édition non conclue, suppression non tentée" };   // apres edition, la bulle porte le texte APRES
         // 11.09.2026 (LAUF 2) — DIX SECONDES NE SUFFISENT PAS AU RETRAIT. La
         // suppression écrit la conversation PUIS state:eventlog (250 Ko) et son
@@ -448,8 +475,9 @@ export const probe = {
         const relitSupp = supp.ok ? await (async () => {
           for (let i = 0; i < 120; i++) {
             const bulles = await bullesLire(page);
-            const m = derniereMienne(bulles);
-            if (m && m.geloescht) return { ok: true, bulle: m, sekunden: i / 2 };
+            const retirees = bulles.filter((b) => b.mine && b.geloescht);
+            const encore = bulles.some((b) => b.mine && !b.geloescht && b.texte.includes(texteApres));
+            if (retirees.length > retireesAvant && !encore) return { ok: true, bulle: retirees[retirees.length - 1], sekunden: i / 2, retireesAvant };
             await warten(500);
           }
           return { ok: false };
@@ -495,8 +523,13 @@ export const probe = {
             await chatPriveOuvrir(page, cible2);
             await warten(900);
             const bulles = await bullesLire(page);
-            apres30 = bulles.reverse().find((b) => b.mine && b.texte.includes("Message chrono")) || null;
-            boutonsDisparus = !!(apres30 && !apres30.editer && !apres30.supprimer);
+            // 08.10.2026, audit lot 6 : la « dernière » bulle chrono pouvait
+            // être celle d'un tour précédent, déjà vieille, sans ✎ depuis
+            // longtemps : le vert ne disait rien de la bulle de ce tour. Toutes
+            // les bulles chrono de ce geste doivent avoir perdu ✎ et 🗑.
+            const chronos = bulles.filter((b) => b.mine && b.texte.includes(texteChrono));
+            apres30 = chronos[chronos.length - 1] || null;
+            boutonsDisparus = chronos.length > 0 && chronos.every((b) => !b.editer && !b.supprimer);
           }
         }
         o.mesure(`geste:${g.id}:apres_30min`, { d2ok: d2.ok, apres30 });

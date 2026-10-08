@@ -64,7 +64,10 @@ const stornoKlick = (page, i) => page.evaluate((i) => {
 
 /** L'onglet « 🕓 Journal », visé par son emoji : le libellé, lui, est traduit. */
 const journalOeffnen = (page) => page.evaluate(() => {
-  const b = [...document.querySelectorAll("button")].find((x) => (x.innerText || "").includes("🕓"));
+  // 08.10.2026, audit lot 6 : l'onglet DANS la barre d'onglets de l'écran,
+  // jamais le premier « 🕓 » de la page.
+  const b = [...document.querySelectorAll(".plan-toolbar .seg2 button")].find((x) => (x.innerText || "").includes("🕓"))
+    || [...document.querySelectorAll("button")].find((x) => (x.innerText || "").includes("🕓"));
   if (!b) return false;
   b.click();
   return true;
@@ -152,9 +155,12 @@ export const probe = {
       const bsName = baustelleName(d.baustelle);
       const nom = maName(d.maId);
       const wann = String(d.tag).split("-").reverse().join(".");
-      const passt = (c) => c.some((x) => /Ausgabe/.test(x)) && c.some((x) => x.includes(d.artikel))
-        && c.some((x) => x.includes(bsName)) && c.some((x) => x.includes(String(d.menge)))
-        && c.some((x) => x.includes(nom)) && c.some((x) => x.includes(wann));
+      // 08.10.2026, audit lot 6 : la Menge s'ÉGALE dans sa colonne (4e
+      // cellule du Journal) ; en sous-chaîne de n'importe quelle cellule,
+      // « 1 » se trouvait dans la date « 28.09.2026, 10:15 » de toute ligne.
+      const passt = (c) => /Ausgabe/.test(c[1] || "") && (c[2] || "").includes(d.artikel)
+        && (c[3] || "") === String(d.menge) && (c[4] || "").includes(bsName)
+        && (c[5] || "").includes(nom) && (c[0] || "").includes(wann);
 
       await journalOeffnen(page);
       await warten(1000);

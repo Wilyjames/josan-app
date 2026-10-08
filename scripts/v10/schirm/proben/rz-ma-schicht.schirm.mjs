@@ -306,10 +306,18 @@ async function fermerErstLogin(page) {
   });
 }
 
+// 08.10.2026, audit du LAUF 3 (lot 6). L'onglet se cherchait par le MOT
+// « Plan », que `tt()` traduit (« Planning » en français, entre autres) :
+// l'en-tête de ce fichier interdit pourtant tout mot d'écran. Et depuis le
+// 30.09 l'onglet ouvert par défaut est « Heute » (App.jsx, useState("heute")),
+// plus « Plan » : sans ce clic, aucune colonne `.mday` ne vient, et tout
+// homme non germanophone rendait « carte introuvable ». L'onglet porte son
+// ancre tirée de son id (`data-anker="ma-tab-plan"`) : on la vise.
 async function surOngletPlan(page) {
   return page.evaluate(() => {
     const n = (s) => (s || "").replace(/\s+/g, " ").trim();
-    const b = [...document.querySelectorAll("nav.tabbar button")].find((x) => n(x.innerText).includes("Plan"));
+    const b = document.querySelector('nav.tabbar button[data-anker="ma-tab-plan"]')
+      || [...document.querySelectorAll("nav.tabbar button")].find((x) => n(x.innerText).includes("Plan"));
     if (!b) return "onglet Plan introuvable";
     if (!b.classList.contains("on")) b.click();
     return "ok";

@@ -1,5 +1,15 @@
 # Règle à ajouter dans `FAMILIEN` (scripts/v10/kampagne/spielen.mjs)
 
+> **08.10.2026, audit du LAUF 3 (lot 6).** La section « Ce que la recette rend
+> RÉELLEMENT » plus bas date du 12.09 et ne vaut plus en entier. Depuis le
+> 13.09, le Profil du Mitarbeiter porte la section « 🛡 MEINE UNTERWEISUNGEN &
+> SCHULUNGEN », lue dans la table `public.schulungen`. La recette lit
+> désormais cette section : une ligne du jour du geste rend PASS, une section
+> vide ou indisponible rend BLOCKED avec ce qu'elle dit. Constat d'app consigné
+> dans `docs/AUTOPILOT/VT2609/BEFUNDE-AUDIT-6.jsonl` : aucun écran n'écrit
+> cette table, la section reste donc vide aujourd'hui et le verdict reste
+> BLOCKED tant que ce lien manque.
+
 Recette : `scripts/v10/schirm/proben/rz-ma-unterweisung.schirm.mjs`
 Famille : `ma-unterweisung`
 Gestes concernés (actuellement classés « frei ») : M01, M02, M03, M06, M11, M12, M13, M14, M15
