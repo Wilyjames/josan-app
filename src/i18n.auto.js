@@ -2,6 +2,12 @@
 export default {
   "fr": {
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Deine Unterschrift ist gesetzt. Die übrigen Zonen unterschreiben andere.": "Ta signature est posée. Les autres zones sont signées par d'autres personnes.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Auf diesem Dokument gibt es keine Zone, die in der App unterschrieben wird.": "Sur ce document, aucune zone ne se signe dans l'application.",
+    "Alle Zonen, die hier unterschrieben werden können, sind unterschrieben.": "Toutes les zones qui se signent ici sont signées.",
+    "Diese Zone unterschreibt der Bauüberwacher auf diesem Gerät: unten „Bauüberwacher unterschreiben lassen“.": "Cette zone est signée par le surveillant de chantier sur cet appareil : en bas, « Faire signer le surveillant de chantier ».",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Aus dem Wochenplan abgeleitet": "Dérivé du planning hebdomadaire",
     // 08.10.2026 - Wortlaut 475 : le lecteur plein ecran avant la signature
     "Dokument lesen": "Lire le document",
@@ -13459,6 +13465,12 @@ export default {
   },
   "en": {
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Deine Unterschrift ist gesetzt. Die übrigen Zonen unterschreiben andere.": "Your signature is in place. The remaining zones are signed by others.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Auf diesem Dokument gibt es keine Zone, die in der App unterschrieben wird.": "This document has no zone that is signed in the app.",
+    "Alle Zonen, die hier unterschrieben werden können, sind unterschrieben.": "All zones that can be signed here are signed.",
+    "Diese Zone unterschreibt der Bauüberwacher auf diesem Gerät: unten „Bauüberwacher unterschreiben lassen“.": "This zone is signed by the site supervisor on this device: below, “Let the site supervisor sign”.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Aus dem Wochenplan abgeleitet": "Derived from the weekly plan",
     // 08.10.2026 - Wortlaut 475 : le lecteur plein ecran avant la signature
     "Dokument lesen": "Read the document",
@@ -26895,6 +26907,12 @@ export default {
   },
   "tr": {
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Deine Unterschrift ist gesetzt. Die übrigen Zonen unterschreiben andere.": "İmzan atıldı. Kalan alanları başkaları imzalar.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Auf diesem Dokument gibt es keine Zone, die in der App unterschrieben wird.": "Bu belgede uygulamada imzalanan bir alan yok.",
+    "Alle Zonen, die hier unterschrieben werden können, sind unterschrieben.": "Burada imzalanabilecek tüm alanlar imzalandı.",
+    "Diese Zone unterschreibt der Bauüberwacher auf diesem Gerät: unten „Bauüberwacher unterschreiben lassen“.": "Bu alanı şantiye denetçisi bu cihazda imzalar: aşağıda „Şantiye denetçisine imzalatın“.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Aus dem Wochenplan abgeleitet": "Haftalık plandan türetildi",
     // 08.10.2026 - Wortlaut 475 : le lecteur plein ecran avant la signature
     "Dokument lesen": "Belgeyi oku",
@@ -40330,6 +40348,12 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Deine Unterschrift ist gesetzt. Die übrigen Zonen unterschreiben andere.": "Twój podpis jest złożony. Pozostałe strefy podpisują inne osoby.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Auf diesem Dokument gibt es keine Zone, die in der App unterschrieben wird.": "Ten dokument nie ma strefy podpisywanej w aplikacji.",
+    "Alle Zonen, die hier unterschrieben werden können, sind unterschrieben.": "Wszystkie strefy, które można tu podpisać, są podpisane.",
+    "Diese Zone unterschreibt der Bauüberwacher auf diesem Gerät: unten „Bauüberwacher unterschreiben lassen“.": "Tę strefę podpisuje nadzorca budowy na tym urządzeniu: poniżej „Poproś nadzorcę budowy o podpis”.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Aus dem Wochenplan abgeleitet": "Wyprowadzono z planu tygodniowego",
     // 08.10.2026 - Wortlaut 475 : le lecteur plein ecran avant la signature
@@ -53772,6 +53796,12 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Deine Unterschrift ist gesetzt. Die übrigen Zonen unterschreiben andere.": "Semnătura ta este pusă. Celelalte zone le semnează alte persoane.",
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Auf diesem Dokument gibt es keine Zone, die in der App unterschrieben wird.": "Acest document nu are nicio zonă care se semnează în aplicație.",
+    "Alle Zonen, die hier unterschrieben werden können, sind unterschrieben.": "Toate zonele care pot fi semnate aici sunt semnate.",
+    "Diese Zone unterschreibt der Bauüberwacher auf diesem Gerät: unten „Bauüberwacher unterschreiben lassen“.": "Această zonă o semnează supraveghetorul de șantier pe acest aparat: mai jos, „Lăsați supraveghetorul de șantier să semneze”.",
     // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
     "Aus dem Wochenplan abgeleitet": "Derivat din planul săptămânal",
     // 08.10.2026 - Wortlaut 475 : le lecteur plein ecran avant la signature
