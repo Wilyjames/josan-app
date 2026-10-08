@@ -1309,6 +1309,42 @@ export default function App({account,onSignOut}={}){
     else setVerlaufAkteur({name:dispoVorname(account?.email,dispoProfiles)||account?.email||"",
       rolle:session.drole||"dispo",drole:session.drole||""});
   },[session,account,dispoProfiles]);
+  // ============================================================
+  //  08.10.2026 · WORTLAUT 507 ② et 452 — LES DOCUMENTS NAISSENT DU PLAN,
+  //  SANS GESTE. « il ya pas les ecrans neccessaire pour la signature...ca
+  //  existe seulement dans la demo..mais pas en production » (Wilfrid, CEO,
+  //  13 h 05). L'écran de signature ne s'ouvre que sur un document de la
+  //  Dokumentenablage ; en production, seul un geste manuel les posait, et
+  //  personne ne l'avait fait. À chaque changement du plan (après une courte
+  //  pause), le profil Disposition dérive le Leistungsnachweis et la
+  //  Checkliste de chaque grappe par la porte idempotente `nachfuehren`
+  //  (lib/dokument/planFolger.js : rien n'est écrit sans changement, un
+  //  document signé reste tel quel). La porte juge le droit : un profil sans
+  //  droit d'écriture est refusé en silence, compté dans le bilan. Chargé à
+  //  la demande : App.jsx ne tire pas lnw.js et checkliste.js au démarrage.
+  // ============================================================
+  const planFolgerLauf=useRef(false);
+  const planFolgerSatzRef=useRef("");
+  useEffect(()=>{
+    if(!account||account.role!=="disposition")return undefined;
+    if(!session||session.role!=="dispo")return undefined;
+    if(!data||!Array.isArray(data.weeks)||!data.weeks.length)return undefined;
+    const id=setTimeout(()=>{
+      if(planFolgerLauf.current)return;
+      planFolgerLauf.current=true;
+      import("../lib/dokument/planFolger.js").then(async({planFolgen,planFolgerSatz})=>{
+        const von=verlaufAkteur()?.name||DROLE_LABEL[session.drole]||"Disposition";
+        const b=await planFolgen(data,{ablage:dokumentAblage,von});
+        const satz=planFolgerSatz(b);
+        // La trace de la derivation, lisible dans la console : combien de grappes,
+        // ce qui est ne, ce qui s est relie, ce qui a ete passe et pourquoi.
+        if(!b.nichtGemessen)console.info("[planFolger]",JSON.stringify({grappen:b.grappen,ln:b.ln,checkliste:b.checkliste,uebersprungen:b.uebersprungen}));
+        if(satz&&planFolgerSatzRef.current!==satz){planFolgerSatzRef.current=satz;
+          toast(`${tt("Aus dem Wochenplan abgeleitet")}: ${satz}`);}
+      }).catch((e)=>console.warn("[planFolger]",e)).finally(()=>{planFolgerLauf.current=false;});
+    },2000);
+    return()=>clearTimeout(id);
+  },[account,session&&session.role,session&&session.drole,data&&data.weeks,data&&data.stammdaten]);
   // 10.09.2026 · VT10F-G1-003/004 — la surcharge SCHREIBRECHTE des Stammdaten
   // voyage jusqu'aux portes : elles jugent le même droit que l'écran, retrait
   // compris, sans reconnexion.
