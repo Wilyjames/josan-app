@@ -40,6 +40,14 @@ const drapeau = (n) => process.argv.includes(n);
 const TAG = arg("--tag", "");
 const PROFIL = arg("--profil", "");
 const FAMILIE = arg("--familie", "");
+// LAUF 3 · rattrapage 08.10.2026 (§8 points 2 et 4) — LE MOMENT DE LA
+// JOURNÉE. `--kette`/`--maillon` sélectionnent un geste par sa clef du
+// Drehbuch v3 (jamais par une famille devinée, voir VAGUE_DOCUMENTAIRE dans
+// tag.mjs) ; `--moment` restreint aux familles du matin ou du soir (voir
+// MOMENT_PAR_FAMILIE plus bas).
+const KETTE = arg("--kette", "");
+const MAILLON = arg("--maillon", "");
+const MOMENT = arg("--moment", "");
 const NUR = (arg("--nur", "") || "").split(",").map((x) => x.trim()).filter(Boolean).map(Number);
 const TROCKEN = drapeau("--trocken");
 const LISTE = drapeau("--liste");
@@ -515,6 +523,49 @@ export const FREI_REZEPTE = {
 export const pasId = (gesteId, p) => (p && p.teil ? `${gesteId}#${p.teil}` : gesteId);
 
 // ============================================================
+//  LAUF 3 · rattrapage 08.10.2026 (concept §8, points 2 et 4) — LE MOMENT DE
+//  LA JOURNÉE DU MITARBEITER (voie 2).
+//
+//  CE QUE LE CONCEPT DEMANDE. « La voie 2 joue le matin : Bestätigung,
+//  Check-in, puis seulement les Kraftstoff-Anfragen (Schicht confirmée
+//  obligatoire), les Anträge… » puis « La voie 2 joue le soir : Feierabend,
+//  Tankbelege, Rückgaben, Abweichung melden », APRÈS les voies 3 à 6
+//  (`PROFILE_C`). Avant ce rattrapage, `tag.mjs` jouait TOUTE la journée du
+//  Mitarbeiter d'un seul bloc, avant la voie C : les Tankbelege et les
+//  Rückgaben du soir partaient donc avant que le Kraftstoff et le Material
+//  n'aient eu leur propre tour.
+//
+//  LA TABLE CI-DESSOUS CLASSE LES FAMILLES PAR MOMENT — ELLE NE REDÉCOUPE
+//  AUCUNE RECETTE. Une famille absente de la table (la plupart des gestes
+//  libres composites du Mitarbeiter, le chat d'équipe, le covoiturage...)
+//  reste « matin » PAR DÉFAUT : c'est exactement là qu'elle jouait déjà avant
+//  ce correctif, donc rien ne se déplace pour elle, et les recettes du
+//  LAUF 2 gardent leur comportement (pas une d'elles ne reçoit une date ou un
+//  ordre nouveau). Seules les familles du soir, nommées ici une à une,
+//  changent de moment.
+//
+//  « ma-tag » RESTE AU MATIN MÊME SI SON SECOND PAS EST LA DURCHFÜHRUNG. La
+//  confirmation du Mitarbeiter et le constat de l'Einsatzleitung sont DEUX
+//  PAS D'UN MÊME GESTE, joués par PHASE dans le MÊME appel à spielen.mjs
+//  (voir la boucle principale plus bas) : les séparer en deux moments
+//  casserait l'appariement phase 0 / phase 1 sur lequel `rz-el-durchfuehrung`
+//  compte depuis le LAUF 2. Le concept place la constatation après le soir
+//  (§8 point 5) ; ce rattrapage choisit de ne PAS toucher au couplage des
+//  deux pas pour ne rien casser au banc, et le dit ici plutôt qu'en silence.
+//
+//  « Abweichung melden » (T7 ②) n'est reconnue par AUCUN motif de FAMILIEN :
+//  le geste porte une `kette` (voir klassifizieren, voie ②), et sa famille
+//  dynamique est `kette-T7`. Elle entre donc ici par ce nom.
+// ============================================================
+export const MOMENT_PAR_FAMILIE = {
+  "ma-tankbeleg": "soir",   // Tankbelege
+  "ma-rueckgabe": "soir",   // Rückgaben
+  "kette-T7": "soir",       // Abweichung melden (maillon ② de la chaîne T7)
+};
+/** `null` → aucun moment déclaré, "matin" par défaut (voir l'en-tête ci-dessus). */
+export const momentDeFamilie = (familie) => MOMENT_PAR_FAMILIE[familie] || "matin";
+
+// ============================================================
 //  LAUF 3 · 08.10.2026 — LE CABLAGE DES RECETTES : UN GESTE SE ROUTE PAR SES
 //  CHAMPS, PAS PAR SA PROSE.
 //
@@ -854,7 +905,13 @@ export function verdikte(tag) {
 
 if (process.argv[1] && /spielen\.mjs$/.test(process.argv[1])) {
   if (!TAG) { console.error("--tag <YYYY-MM-DD> est requis"); process.exit(2); }
-  let alle = gestenDesTages(TAG, PROFIL || null).filter((g) => !FAMILIE || g.familie === FAMILIE).filter((g) => !NUR.length || NUR.includes(g.index));
+  let alle = gestenDesTages(TAG, PROFIL || null).filter((g) => !FAMILIE || g.familie === FAMILIE).filter((g) => !NUR.length || NUR.includes(g.index))
+    // LAUF 3 · rattrapage 08.10.2026 — `--kette`/`--maillon` : un geste par sa
+    // clef du Drehbuch (jamais par un nom de famille deviné, voir tag.mjs).
+    .filter((g) => !KETTE || g.kette === KETTE)
+    .filter((g) => MAILLON === "" || String(g.maillon) === MAILLON)
+    // `--moment` : matin (par défaut) ou soir, voir MOMENT_PAR_FAMILIE.
+    .filter((g) => !MOMENT || momentDeFamilie(g.familie) === MOMENT);
   if (ROUGES) {
     const v = verdikte(TAG);
     alle = alle.filter((g) => g.familie !== "frei" && (g.pas || []).some((p) => v.get(`${pasId(g.id, p)}|${p.rezept || ""}|${p.profil || ""}`) !== "PASS"));
