@@ -8590,3 +8590,18 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    celles qui demandent une décision de Wilfrid, nommées une par une ; le
    témoin src/diagnose/seiten-abdeckung.json fait foi et se commite sur la
    tête déployée.]
+
+« C est quoi ca? L application n est pas responsive lorsque le  telephone est en mode vertical.. » (08.10.2026, Wilfrid, CEO, à 4 h 12, dans la fenêtre de coordination, avec une capture du téléphone en production, sombre, écran Wochenplan KW 42 : au lieu de la grille, les panneaux « 21 × Kein Mitarbeiter mit diesem Namen », « 2 × Keine Startadresse hinterlegt », « ENTFERNUNGS-MATRIX · nichts zu berechnen · KEINE BAUSTELLEN-ADRESSE HINTERLEGT · 92 / 96 MIT STARTADRESSE · Adressen erfassen », « Entfernung korrigieren », « Planungsassistent · Woche vorschlagen (bouton doré plein pleine largeur) · Öffnen 37 », barre du bas Wochenplan · Unterkunft · Mehr)
+
+[→ (474) L'APPLICATION EST RESPONSIVE AU TÉLÉPHONE EN MODE VERTICAL. Reçu le
+   08.10.2026, dans la suite des clauses 403 et 405 (responsive et sombre,
+   jamais posées) et 453 (responsive parfait). Constaté : au téléphone, la
+   page du Wochenplan empile ses panneaux de bureau (Planungsqualität,
+   Entfernungs-Matrix, Planungsassistent) AVANT la grille, chacun en pleine
+   hauteur, avec un geste doré plein ; la grille et la barre des jours
+   arrivent après plusieurs écrans. À faire : au téléphone en portrait, la
+   grille et la barre des jours d'abord, les panneaux de la Dispo repliés en
+   une rangée de tiroirs ou derrière « Mehr », chaque panneau borné (442),
+   les gestes au niveau de la finition (443, 444) ; puis le même audit sur
+   tous les écrans à 360, 375 et 412 px en portrait, clair et sombre, avec
+   une recette par écran ; mesuré avant et après.]
