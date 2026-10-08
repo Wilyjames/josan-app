@@ -44,6 +44,7 @@ import { quelleWort, schichtWort, herkunftTeile } from "../../../lib/smart/quell
 // d'aucun geste qu'elle offre, elle montre ceux que la règle rend.
 import { DOSSIER_STAND, DOSSIER_STAND_WORT, dossierGesten } from "../../../lib/smart/dossierBestand.js";
 import { berlinZeit, berlinDatum } from "../../../lib/dates.js";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 
 /** Une section repliable. Fermée d'office quand elle n'a rien à montrer : on
  *  ne fait pas déplier une liste vide à quelqu'un qui cherche un fait.
@@ -220,9 +221,9 @@ function Gesten({ akte, onGeste, traeger, mitKette, jetzt }) {
           {offen === "weitergeben" && (
             (traeger || []).length
               ? <label className="ds-feld"><span>{tt("An")}</span>
-                <select value={an} onChange={(e) => setAn(e.target.value)}>
+                <JosanWahl value={an} onChange={(e) => setAn(e.target.value)}>
                   {traeger.map((t) => <option key={t.code} value={t.code}>{tt(t.label)}</option>)}
-                </select></label>
+                </JosanWahl></label>
               : <p className="ds-grund">{tt("Für diesen Fakt ist keine andere Stelle zuständig.")}</p>
           )}
           {offen !== "kette" && (
