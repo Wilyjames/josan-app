@@ -11,6 +11,7 @@
 //  Fahrgemeinschaft dans son app (§12), jamais les adresses privées.
 // ============================================================
 import { useMemo, useState } from "react";
+import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { useQuery } from "@tanstack/react-query";
 import { tt } from "../../../i18n.js";
 import { fahrgemeinschaftRepository, FAHRG_QK, fgVorschlagRepository,
@@ -367,10 +368,10 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
                         AUCUNE etiquette — sur telephone il tombait seul sous
                         les boutons, sans dire ce qu'il choisit. */}
                     <label className="lbl">{tt("Mitarbeiter")}
-                    <select className="inp" value={zustieg.maId} onChange={(e) => setZustieg({ ...zustieg, maId: e.target.value })}>
+                    <JosanWahl className="inp" value={zustieg.maId} onChange={(e) => setZustieg({ ...zustieg, maId: e.target.value })}>
                       <option value="">{tt("— Mitarbeiter —")}</option>
                       {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
-                    </select></label>
+                    </JosanWahl></label>
                     <button className="btn-prim fp-einst-btn" onClick={async () => {
                       try {
                         await fahrgemeinschaftRepository.einsteigen(f.id, { maId: zustieg.maId, name: maName(zustieg.maId), ...recht }, akteur);
@@ -449,18 +450,18 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
               {bearbeiten && bearbeiten.id === f.id &&
                 <div className="fgrid no-print" style={{ marginTop: 8 }}>
                   <label>{tt("Fahrer")}
-                    <select className="inp" value={bearbeiten.fahrerId}
+                    <JosanWahl className="inp" value={bearbeiten.fahrerId}
                       onChange={(e) => setBearbeiten({ ...bearbeiten, fahrerId: e.target.value })}>
                       <option value="">{tt("— Fahrer —")}</option>
                       {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
-                    </select></label>
+                    </JosanWahl></label>
                   <label>{tt("Fahrzeug")}
-                    <select className="inp" value={bearbeiten.fahrzeugId}
+                    <JosanWahl className="inp" value={bearbeiten.fahrzeugId}
                       onChange={(e) => setBearbeiten({ ...bearbeiten, fahrzeugId: e.target.value })}>
                       <option value="">{tt("— Fahrzeug —")}</option>
                       <option value="privat">{tt("Privatauto")}</option>
                       {fahrzeuge.map((z) => <option key={z.id} value={z.id}>{z.kennzeichen || z.id}</option>)}
-                    </select></label>
+                    </JosanWahl></label>
                   <label>{tt("Abfahrt")}
                     <input className="inp" value={bearbeiten.abfahrtZeit}
                       onChange={(e) => setBearbeiten({ ...bearbeiten, abfahrtZeit: e.target.value })} /></label>
@@ -518,12 +519,12 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
                   onChange={(e) => setForm({ ...form, baustelle: e.target.value })} /></label>
               <datalist id="fg-baustellen">{baustellen.map((b) => <option key={b} value={b} />)}</datalist>
               <label>{tt("Fahrer")}
-                <select className="inp" value={form.fahrerId} onChange={(e) => setForm({ ...form, fahrerId: e.target.value })}>
+                <JosanWahl className="inp" value={form.fahrerId} onChange={(e) => setForm({ ...form, fahrerId: e.target.value })}>
                   <option value="">{tt("— Fahrer —")}</option>
                   {mitarbeiter.map((m) => <option key={m.id} value={m.id}>{m.name}</option>)}
-                </select></label>
+                </JosanWahl></label>
               <label>{tt("Fahrzeug")}
-                <select className="inp" value={form.fahrzeugId} onChange={(e) => setForm({ ...form, fahrzeugId: e.target.value })}>
+                <JosanWahl className="inp" value={form.fahrzeugId} onChange={(e) => setForm({ ...form, fahrzeugId: e.target.value })}>
                   <option value="">{tt("— Fahrzeug —")}</option>
                   {/* 17.09.2026, bloc BE — la voiture privée manquait ICI et
                       seulement ici : le formulaire de correction, vingt lignes
@@ -543,7 +544,7 @@ export default function FahrgemeinschaftBereich({ mitarbeiter = [], baustellen =
                       </option>
                     );
                   })}
-                </select></label>
+                </JosanWahl></label>
               <label>{tt("Plätze")}
                 <input className="inp" type="number" value={form.plaetze}
                   onChange={(e) => setForm({ ...form, plaetze: e.target.value })} /></label>

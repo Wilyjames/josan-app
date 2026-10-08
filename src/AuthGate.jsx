@@ -1,6 +1,7 @@
 // Écran d'accueil premium (verrou d'app). Demande UNE fois email + mot de passe par appareil.
 // Fond : superbe dégradé animé navy/or (aucune vidéo, aucun poids).
 import { useState, useEffect, useRef } from "react";
+import JosanWahl from "./modules/gemeinsam/JosanWahl.jsx";
 import { supabase, sitzungOertlichSchliessen } from "./supabase.js";
 import { faul } from "./components/FaulerBildschirm.jsx";
 import { LOGO_GOLD } from "./lib/logo.js";
@@ -852,11 +853,11 @@ export default function AuthGate() {
 
       {/* Langue — avant la connexion, l'état applicatif n'existe pas encore :
           ce sélecteur est le seul moyen de choisir, et le choix est conservé. */}
-      <select className="jg-lang" value={langue} aria-label="Sprache / Language"
+      <JosanWahl className="jg-lang" value={langue} aria-label="Sprache / Language"
         onChange={(e) => { setLangue(e.target.value); setActiveLang(e.target.value);
           try { localStorage.setItem(CLE_LANGUE, e.target.value); } catch { /* stockage indisponible */ } }}>
         {LANGS.map(([k, l]) => <option key={k} value={k}>{l}</option>)}
-      </select>
+      </JosanWahl>
 
       {/* Contenu */}
       <div className="jg-wrap" style={{ position: "relative", zIndex: 2, display: "flex", flexDirection: "column", alignItems: "center", justifyContent: "center", padding: "clamp(16px,3vh,32px) 20px clamp(32px,6vh,56px)", textAlign: "center" }}>
