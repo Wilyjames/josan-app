@@ -7,8 +7,21 @@
 //    au                  — le palier J+3 d'une AU, relancée puis reçue ;
 //    radar               — le palier J+7 et l'échéance à venir ;
 //    anker               — un geste de couverture, lu par ses ancres.
-//  Et trois NOMMÉS SANS CORPS, nés avec le Drehbuch v3 (voir l'aiguillage) :
-//    dokument-anfordern, dokument-abgelaufen, austritt.
+//  Et trois nés avec le Drehbuch v3, DONT LES CORPS SONT ÉCRITS LE 08.10 (soir) :
+//    dokument-anfordern  — la pièce à J-7 réclamée à son porteur, motif compris,
+//                          par le seul chemin de l'app (Datencenter › Prüfen ›
+//                          📨 Dokument anfordern) ; relue dans la note de la
+//                          pièce, et refusée une seconde fois si elle y est déjà ;
+//    dokument-abgelaufen — la pièce EXPIRÉE et ses DEUX conséquences, lues chez
+//                          leurs producteurs : l'homme plus planbar (radar et
+//                          dossier) et sa Lohnfreigabe bloquée. Lecture au
+//                          LENDEMAIN de l'échéance, parce que la règle de la
+//                          maison compte le jour même comme encore valable ;
+//    austritt            — un REFUS tranché et motivé : le seul chemin de l'app
+//                          est destructeur et irréversible sur l'un des quinze
+//                          hommes du monde de test, et l'état voulu est déjà
+//                          dans le sol. Les cascades sont relues, rien n'est
+//                          détruit, et le motif dit ce qui n'a pas été joué.
 //
 //  LA PHRASE NOMME QUATRE FAITS, ET §8.4 DU CONTRAT EXIGE QUE TOUT SOIT
 //  POSÉ ET RELU POUR UN PASS. Chacun reçoit donc sa propre mesure :
@@ -37,9 +50,15 @@ import { gestenLesen, gesteErgebnis, uhrSetzen, berlin, warten, feld, klick, DAT
 import { naviZu, aufDerMaison } from "./_a9-navi.mjs";
 import { sektionsTitel, toasts, frageLesen, frageMitGrund, aufFaktWarten } from "./rz-frei-f1-gemeinsam.mjs";
 import { gesteSpielen } from "./_vt2609-l3-anker.mjs";
-import { sansCorps, sousFaitInconnu } from "./_vt2609-l3-recours-verdikt.mjs";
-// La fenêtre du lauf, pour poser la Schulung HORS d'elle sans écrire un jour.
-import { PERIODE } from "./_vt2609-l3-recours.mjs";
+import { sousFaitInconnu } from "./_vt2609-l3-recours-verdikt.mjs";
+// La fenêtre du lauf, pour poser la Schulung HORS d'elle sans écrire un jour ;
+// et, depuis les trois corps du 08.10 : l'homme d'un code lu dans le sol, les
+// codes lus dans la phrase du geste, et la règle « deux objets ne se tranchent
+// pas ».
+import { PERIODE, eindeutig, maVonCode, codesAusText, SOUS_FAITS } from "./_vt2609-l3-recours.mjs";
+// Clause 459 : toute liste de choix de l'app est une JosanWahl, jamais un
+// <select> natif — et ses options n'existent dans le DOM que feuille ouverte.
+import { wahlSetzen } from "./_josan-wahl.mjs";
 
 const norm = (t) => String(t || "").replace(/\s+/g, " ").trim();
 const NAMEN = (DATENSATZ.mitarbeiter || []).map((m) => m.name);
@@ -344,7 +363,23 @@ async function gestePsaBestellung(page, o, g) {
  *  POSTÉRIEURE aux deux échéances, où l'ancien exemplaire est mort et où seul
  *  le neuf peut tenir l'homme ouvert. Il ne pose rien, il lit. */
 async function gesteRadarNachErneuerung(page, o, g) {
-  const noms = (g.params || {}).namen || ["Andrei Popescu", "Ioana Dumitru"];
+  // 08.10.2026 (soir) — DEUX NOMS DES QUINZE ÉTAIENT ÉCRITS ICI, et ils
+  // venaient de l'ancien cahier. `(g.params||{}).namen` n'est posé par aucun
+  // câblage : le repli « Andrei Popescu, Ioana Dumitru » s'appliquait donc
+  // TOUJOURS, et ces deux-là étaient les renouvellements du LAUF 2. Le geste
+  // du Drehbuch v3 nomme un autre homme, et il le nomme par son CODE.
+  // Le code vient de la phrase, le nom du sol — jamais deux fois le même fait
+  // ([[un-plafond-vit-a-deux-endroits]], décision 456).
+  const codes = codesAusText(g && g.text);
+  const fiches = codes.map((c) => ({ code: c, fiche: maVonCode(c) }));
+  const inconnus = fiches.filter((x) => !x.fiche.ok);
+  if (!codes.length || inconnus.length) {
+    return { statut: "BLOCKED", lu: { codes, inconnus: inconnus.map((x) => `${x.code} : ${x.fiche.grund}`) },
+      grund: codes.length
+        ? `la phrase de ce geste nomme ${codes.join(", ")} et le sol n'a pas la fiche de ${inconnus.map((x) => x.code).join(", ")} : ${inconnus.map((x) => x.fiche.grund).join(" ; ")}. Rien n'a été lu — le nom d'un homme vient du sol, pas de cette recette`
+        : `la phrase de ce geste ne nomme aucun Mitarbeiter (motif « M<nn> ») : « ${String((g && g.text) || "").slice(0, 110)} ». Ce geste lit le radar POUR des hommes nommés ; sans eux il n'y a rien à mesurer, et la recette n'en invente pas` };
+  }
+  const noms = fiches.map((x) => x.fiche.wahl.name);
   const nav = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
   await warten(2600);
   if (!nav.ok) return { statut: "BLOCKED", lu: { sektionen: await sektionsTitel(page) }, grund: `écran « Dokumente & Scheine » hors d'atteinte : ${nav.grund || nav.aktiv}` };
@@ -445,6 +480,443 @@ async function gesteAuStufe(page, o, g) {
       : `aucun dossier n'atteint le palier J+${cible} — palier le plus haut lu : ${lu.hoechste_stufe == null ? "aucun" : "J+" + lu.hoechste_stufe}` };
 }
 
+// ============================================================
+//  08.10.2026 (LAUF 3) — LES TROIS SOUS-FAITS NÉS AVEC LE DREHBUCH v3.
+//
+//  Ils étaient NOMMÉS et sans corps depuis ce matin, et `sansCorps` le disait.
+//  Voici leurs corps. Trois règles leur sont communes, et elles ne se
+//  négocient pas :
+//
+//  ① L'HOMME SE LIT DANS LA PHRASE, ET SON NOM DANS LE SOL. Le cahier nomme
+//    les hommes par leur CODE (« Dokument M06 », « Austritt M15 »), les écrans
+//    les nomment par leur NOM — depuis la décision 456 le staging ne porte plus
+//    le code dans le nom. `codesAusText` lit le code chez son producteur (la
+//    phrase du geste), `maVonCode` lit le nom chez le sien (datensatz.json).
+//    Aucune des deux valeurs n'est écrite ici.
+//
+//  ② CHACUN RELIT CE QU'IL A POSÉ, et refuse d'écrire si l'état voulu est déjà
+//    là. Un semis qui porte déjà le fait n'est pas une raison de le reposer :
+//    reposer, c'est fabriquer un second objet et rendre un verdict sur le
+//    premier. On lit, on dit que c'était déjà là, et on relit quand même — un
+//    PASS sur un fait qu'on n'a pas relu est un PASS qui commente le désastre.
+//
+//  ③ DEUX OBJETS QUI RÉPONDENT NE SE TRANCHENT PAS. `eindeutig` partout où le
+//    corps doit viser une pièce, une ligne ou un homme.
+// ============================================================
+
+/** L'homme que la phrase d'un geste nomme, avec son nom lu dans le sol.
+ *  Rend `{ ok:false, grund }` quand la phrase n'en nomme aucun, en nomme
+ *  plusieurs, ou quand le sol n'a pas sa fiche : dans les trois cas la recette
+ *  refuse au lieu d'en choisir un.
+ *
+ *  08.10.2026 — LE MOTIF QUI A RECONNU LE SOUS-FAIT DÉLIMITE AUSSI DE QUI IL
+ *  PARLE, et ce n'est pas un raffinement : c'est un défaut mesuré AU JEU À SEC
+ *  avant d'écrire une ligne d'écran. Les phrases du cahier sont COMPOSITES.
+ *  « Dokument M06 à J-7 → nicht planbar → Dokument anfordern ; l'AU de M10
+ *  (Krankmeldung du 27.11.) est arrivée au J+3 le 30.11. … » nomme DEUX hommes,
+ *  et ils appartiennent à deux faits différents — M06 à celui-ci, M10 au
+ *  sous-fait « au ». Lire les codes dans la phrase ENTIÈRE rendait
+ *  `choix_ambigu` sur un geste parfaitement clair : le refus était juste comme
+ *  règle et faux comme verdict.
+ *
+ *  La source est donc `SOUS_FAITS[rezept]`, la table — un seul endroit écrit le
+ *  motif, et cette fonction va le chercher là au lieu de le recopier
+ *  ([[un-plafond-vit-a-deux-endroits]]). Et la règle « deux objets ne se
+ *  tranchent pas » reste entière : si la PART du sous-fait nomme elle-même deux
+ *  hommes, on refuse et on les nomme. */
+function hommeDuGestes(g, rezept = "rz-frei-verwaltung") {
+  const texte = String((g && g.text) || "");
+  const was = (g && g.params && g.params.was) || null;
+  const eintrag = (SOUS_FAITS[rezept] || []).find((s) => s.was === was);
+  const treffer = eintrag ? eintrag.re.exec(texte) : null;
+  // La part de la phrase qui appartient à CE sous-fait : ce que son motif a
+  // mordu. À défaut de motif — un sous-fait que la table ne connaît pas, déjà
+  // refusé en amont — la phrase entière, et alors `eindeutig` fait son office.
+  const part = treffer ? treffer[0] : texte;
+  const codes = codesAusText(part);
+  if (!codes.length) {
+    return { ok: false,
+      grund: `le sous-fait « ${was} » ne nomme aucun Mitarbeiter (motif « M<nn> ») dans la part de la phrase que son motif reconnaît (« ${part.slice(0, 110)} »). Rien n'a été ouvert — cette recette ne devine pas de qui on parle` };
+  }
+  const un = eindeutig(codes, `code de Mitarbeiter dans le sous-fait « ${was} »`, (c) => c);
+  if (!un.ok) {
+    return { ok: false,
+      grund: `${un.grund}. La part de la phrase qui appartient à ce sous-fait (« ${part.slice(0, 110)} ») nomme ${codes.join(", ")}, et la recette n'en choisit pas un dans l'ombre` };
+  }
+  const fiche = maVonCode(un.wahl);
+  if (!fiche.ok) return { ok: false, grund: `${fiche.grund} — le code « ${un.wahl} » vient de la phrase du cahier, son nom devrait venir du sol (datensatz.json#mitarbeiter)` };
+  return { ok: true, code: un.wahl, nom: fiche.wahl.name, fiche: fiche.wahl, teil: part };
+}
+
+/** Les lignes de l'écran Datencenter, telles que le code les pose
+ *  (DatencenterView.jsx) : le bouton « 🔍 Prüfen » de chaque ligne porte
+ *  l'IDENTIFIANT de la pièce dans son `data-testid`. On le LIT, on ne le
+ *  fabrique pas ([[sonde-libelle-par-ancre-pas-par-mot]]). */
+const dcZeilen = (page) => page.evaluate(() => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  return [...document.querySelectorAll(".dz-tabelle table.tbl tbody tr")].map((tr) => {
+    const p = tr.querySelector('button[data-testid^="pruefen-"]');
+    const notiz = tr.querySelector('[data-testid^="stand-notiz-"]');
+    return {
+      id: p ? p.getAttribute("data-testid").slice("pruefen-".length) : null,
+      texte: n(tr.innerText).slice(0, 220),
+      notiz: notiz ? n(notiz.innerText) : null,
+      pruefbar: !!p,
+    };
+  });
+});
+
+/** Ce que la boîte « Dokument prüfen » DIT d'une pièce. `anfordern_da` est un
+ *  FAIT de l'app, pas un défaut : « réclamer n'a de sens que pour une pièce qui
+ *  appartient à quelqu'un — sans porteur, le bouton n'existe pas »
+ *  (DokumentPruefDialog.jsx). Son absence se lit donc comme une pièce sans
+ *  porteur, et le motif le distingue. */
+const dcBoxLesen = (page, id) => page.evaluate((id) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const box = document.querySelector(".modal-bg .modal");
+  if (!box) return null;
+  const champ = box.querySelector('[data-testid="pruef-notiz"]');
+  return {
+    titre: n((box.querySelector(".modal-h b") || {}).innerText),
+    gueltig: n((box.querySelector('[data-testid="pruef-gueltig"]') || {}).innerText) || null,
+    notiz: champ ? champ.value : null,
+    anfordern_da: !!box.querySelector(`button[data-testid="pruef-anfordern-${id}"]`),
+    texte: n(box.innerText).slice(0, 900),
+  };
+}, id);
+
+/** ------------------------------------------------------------------
+ *  SOUS-FAIT « dokument-anfordern » — le Dokument à J-7 est RÉCLAMÉ au porteur.
+ *
+ *  LU AVANT D'ÉCRIRE. Le seul chemin de l'app qui réclame une pièce à son
+ *  porteur est `DokumentPruefDialog#anfordern` (📨 « Dokument anfordern »,
+ *  PLANUNG › Datencenter › 🔍 Prüfen). Les trois boutons de la Vorschau de la
+ *  Verwaltung — « Erneuerung prüfen », « Ersatz für diese Schichten suchen »,
+ *  « Betroffene Einsätze öffnen » (lib/vorschauAblauf.js) — OUVRENT des
+ *  écrans, ils ne réclament rien : le geste du cahier n'est pas là, et la
+ *  recette ne le cherche donc pas là.
+ *
+ *  LA RÉCLAMATION PART CHEZ QUELQU'UN, donc elle se confirme, et sa `frage`
+ *  porte un champ de motif. Un refus de la porte est SILENCIEUX côté magasin
+ *  (n°250 ⑥) : l'écran le dit par un toast « Anforderung nicht gesendet ».
+ *  Cette sonde LIT ce toast — dire « posé » sur un refus silencieux serait
+ *  exactement la doctrine B ([[doctrine-b-ecriture-echouee]]).
+ *  ------------------------------------------------------------------ */
+async function gesteDokumentAnfordern(page, o, g, homme) {
+  const p = g.params || {};
+  await uhrSetzen(page, berlin(g.tag, p.stunde || "09:00"));
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await warten(3200);
+  const nav = await naviZu(page, o, "PLANUNG", "Datencenter");
+  await warten(2600);
+  if (!nav.ok) return { statut: "BLOCKED", lu: { nav }, grund: `écran « Datencenter » hors d'atteinte : ${nav.grund || nav.aktiv}` };
+  const lu = { homme: { code: homme.code, nom: homme.nom } };
+
+  // La pièce se cherche PAR LE NOM DE SON PORTEUR, lu dans le sol — jamais par
+  // un rang de ligne, qui change à chaque semis.
+  lu.recherche = await page.evaluate((nom) => {
+    const inp = document.querySelector('[data-anker="datencenter.suche.volltext"] ~ input, .dc-suche input, input[type="search"]')
+      || [...document.querySelectorAll("input")].find((i) => /such/i.test(i.placeholder || "") || i.type === "search");
+    if (!inp) return { ok: false, grund: "aucun champ de recherche sur l'écran Datencenter" };
+    const s = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
+    inp.focus(); s.call(inp, nom);
+    inp.dispatchEvent(new Event("input", { bubbles: true }));
+    inp.dispatchEvent(new Event("change", { bubbles: true }));
+    return { ok: true };
+  }, homme.nom);
+  await warten(2400);
+
+  const zeilen = await dcZeilen(page);
+  lu.zeilen_n = zeilen.length;
+  lu.zeilen = zeilen.slice(0, 8).map((z) => z.texte);
+  const candidates = zeilen.filter((z) => z.pruefbar && z.texte.includes(homme.nom));
+  if (!candidates.length) {
+    return { statut: "BLOCKED", lu,
+      grund: `aucune pièce contrôlable au nom de ${homme.nom} (${homme.code}) sur l'écran Datencenter : ${zeilen.length} ligne(s) lue(s) au total${lu.recherche.ok ? "" : ` (et la recherche n'a pas pu être posée : ${lu.recherche.grund})`}. Rien n'a été réclamé — une pièce absente et une pièce qu'on refuse de réclamer ne disent pas la même chose` };
+  }
+  // DEUX PIÈCES QUI RÉPONDENT NE SE TRANCHENT PAS. La phrase du geste ne nomme
+  // pas le type de la pièce (« Dokument M06 à J-7 »), donc la recette ne
+  // choisit pas entre deux pièces de cet homme — elle nomme les deux et refuse.
+  const choix = eindeutig(candidates, `pièce contrôlable de ${homme.nom}`, (z) => `${z.id} · ${z.texte.slice(0, 70)}`);
+  lu.choix = { ok: choix.ok, anzahl: choix.anzahl, kandidaten: choix.kandidaten || null };
+  if (!choix.ok) return { statut: "BLOCKED", lu, grund: `${choix.grund} — la phrase du geste ne nomme pas le type de la pièce, et cette recette n'en choisit pas une dans l'ombre` };
+  const piece = choix.wahl;
+  lu.piece = { id: piece.id, texte: piece.texte, notiz_avant: piece.notiz };
+
+  const ouvre = await page.evaluate((id) => {
+    const b = document.querySelector(`button[data-testid="pruefen-${id}"]`);
+    if (!b) return { ok: false, grund: `aucun bouton « Prüfen » pour la pièce ${id}` };
+    b.scrollIntoView({ block: "center" }); b.click();
+    return { ok: true };
+  }, piece.id);
+  lu.boite_ouvre = ouvre;
+  if (!ouvre.ok) return { statut: "BLOCKED", lu, grund: ouvre.grund };
+  await warten(1200);
+  const avant = await dcBoxLesen(page, piece.id);
+  lu.boite_avant = avant;
+  if (!avant) return { statut: "BLOCKED", lu, grund: "la boîte « Dokument prüfen » ne s'est pas ouverte après le clic sur « 🔍 Prüfen »" };
+
+  // ON REFUSE D'ÉCRIRE SI L'ÉTAT VOULU EST DÉJÀ LÀ. Une note qui dit déjà que
+  // la prolongation a été demandée EST le fait du geste : on le relit et on le
+  // dit, on ne réclame pas une seconde fois à l'homme.
+  const dejaReclame = /angefordert|anforderung/i.test(`${avant.notiz || ""} ${piece.notiz || ""}`);
+  if (dejaReclame) {
+    await page.keyboard.press("Escape").catch(() => null);
+    return { statut: "PASS", lu: { ...lu, deja: true },
+      grund: `la pièce ${piece.id} de ${homme.nom} porte DÉJÀ la note d'une réclamation (« ${String(avant.notiz || piece.notiz).slice(0, 120)} ») : rien n'a été réclamé une seconde fois. Le fait du geste est RELU à l'écran, pas reposé — une cloche de plus chez l'homme ne prouverait rien de mieux et laisserait deux demandes pour une pièce` };
+  }
+
+  if (!avant.anfordern_da) {
+    await page.keyboard.press("Escape").catch(() => null);
+    return { statut: "BLOCKED", lu,
+      grund: `la boîte de contrôle de la pièce ${piece.id} n'offre pas « 📨 Dokument anfordern ». Ce n'est pas un défaut de l'écran : le bouton n'existe que pour une pièce qui a un PORTEUR (DokumentPruefDialog.jsx, « plutôt que d'exister et de ne rien faire »). Cette pièce n'en a pas selon l'app — et une réclamation sans destinataire ne se fabrique pas` };
+  }
+
+  lu.anfordern_clic = await page.evaluate((id) => {
+    const b = document.querySelector(`button[data-testid="pruef-anfordern-${id}"]`);
+    if (!b || b.disabled) return false; b.click(); return true;
+  }, piece.id);
+  await warten(900);
+  lu.frage = await frageLesen(page);
+  const MOTIF = `VT2609 — Verlängerung angefordert (geste libre du cahier, ${g.tag})`;
+  const motif = await frageMitGrund(page, MOTIF);
+  lu.motif = motif;
+  if (!motif.ok) {
+    await page.keyboard.press("Escape").catch(() => null);
+    return { statut: "FAIL", lu, grund: `la question de la réclamation n'a pas accepté son motif : ${motif.grund}` };
+  }
+  await warten(1800);
+  lu.toasts = await toasts(page);
+  // LE REFUS DE LA PORTE EST SILENCIEUX CÔTÉ MAGASIN, PAS CÔTÉ ÉCRAN.
+  const refusee = (lu.toasts || []).some((t) => /nicht gesendet/i.test(String(t)));
+  const envoyee = (lu.toasts || []).some((t) => /Anforderung gesendet/i.test(String(t)));
+  if (refusee) {
+    return { statut: "FAIL", lu,
+      grund: `l'écran dit « Anforderung nicht gesendet » : droit manquant, ou aucun Mitarbeiter rattaché à cette pièce. Rien n'est parti chez ${homme.nom}, et la sonde ne l'écrit pas comme posé` };
+  }
+
+  // ET ON RELIT CE QU'ON A POSÉ, aux DEUX endroits où l'écran le montre : dans
+  // la boîte, et dans la note de la ligne (« une raison qu'il faut aller
+  // chercher n'est pas une raison », DatencenterView.jsx).
+  const apres = await aufFaktWarten(page, async () => {
+    const b = await dcBoxLesen(page, piece.id);
+    return b && String(b.notiz || "").includes(MOTIF) ? b : null;
+  }, 40);
+  lu.boite_apres = apres.wert || await dcBoxLesen(page, piece.id);
+  lu.relecture_sekunden = apres.sekunden;
+  await page.keyboard.press("Escape").catch(() => null);
+  await warten(900);
+  lu.notiz_dans_la_liste = await page.evaluate((id) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const e = document.querySelector(`[data-testid="stand-notiz-${id}"]`);
+    return e ? n(e.innerText) : null;
+  }, piece.id);
+
+  const relue = `${(lu.boite_apres || {}).notiz || ""} ${lu.notiz_dans_la_liste || ""}`.includes(MOTIF);
+  if (envoyee && relue) {
+    return { statut: "PASS", lu,
+      grund: `réclamation envoyée à ${homme.nom} (${homme.code}) sur la pièce ${piece.id} avec son motif, et RELUE dans la note de la pièce — dans la boîte comme dans la liste. Le fichier et sa Personalakte ne sont pas touchés : c'est la règle de cet écran, et elle est respectée, pas contournée` };
+  }
+  return { statut: "FAIL", lu,
+    grund: `réclamation ${envoyee ? "annoncée par l'écran" : "sans toast « Anforderung gesendet »"} mais ${relue ? "relue" : "NON RELUE"} : la note de la pièce ${piece.id} porte « ${String((lu.boite_apres || {}).notiz || lu.notiz_dans_la_liste || "rien").slice(0, 120)} ». Un geste qu'on ne relit pas n'est pas un geste posé` };
+}
+
+/** ------------------------------------------------------------------
+ *  SOUS-FAIT « dokument-abgelaufen » — la pièce EXPIRÉE et ses deux
+ *  conséquences : l'homme n'est plus planbar, et sa Lohnfreigabe est bloquée.
+ *
+ *  CE SOUS-FAIT NE POSE RIEN, ET C'EST LE FAIT. Une échéance n'est pas un
+ *  geste : le jour tombe, et l'application doit en tirer DEUX conséquences aux
+ *  deux bouts de la maison. La sonde pose donc l'horloge et va lire les deux
+ *  CHEZ LEUR PRODUCTEUR — le radar de la Verwaltung et la ligne du Lohn — pas
+ *  dans un résumé qui les répéterait.
+ *
+ *  LE PIÈGE DE LA RÈGLE DU JOUR MÊME, déjà payé le 11.09 par le sous-fait
+ *  « radar » : `maPlanbar` compte le jour d'échéance comme ENCORE valable
+ *  (`tageBis(ablaufAm, now) >= 0`, logic.js l.281). Lire « nicht planbar » LE
+ *  JOUR de l'échéance ne prouverait rien, et ne pas le lire n'accuserait rien.
+ *  La sonde lit donc le LENDEMAIN du jour que la phrase nomme, et son motif le
+ *  DIT ([[un-banc-qui-garde-un-chiffre-perime]]).
+ *
+ *  LE JOUR VIENT DE LA PHRASE, LE MOIS DU SOL. La phrase écrit la forme courte
+ *  (« EXPIRÉ (02.12.) ») ; l'année et le mois se retrouvent dans les deux mois
+ *  du lauf que le contexte porte. Rien n'est écrit ici, et une phrase dont le
+ *  jour ne tombe dans aucun des deux mois est un refus nommé.
+ *  ------------------------------------------------------------------ */
+async function gesteDokumentAbgelaufen(page, o, g, homme) {
+  const p = g.params || {};
+  const lu = { homme: { code: homme.code, nom: homme.nom } };
+
+  const m = String(g.text || "").match(/\((\d\d)\.(\d\d)\.?\)/);
+  const jours = m ? (p.monate || []).filter((ym) => ym.slice(5, 7) === m[2]).map((ym) => `${ym}-${m[1]}`) : [];
+  const unJour = eindeutig(jours, `jour d'échéance « ${m ? `${m[1]}.${m[2]}` : "?"} » dans les mois du lauf`, (d) => d);
+  lu.echeance = { aus_der_phrase: m ? `${m[1]}.${m[2]}.` : null, monate: p.monate || [], kandidaten: jours };
+  if (!m || !unJour.ok) {
+    return { statut: "BLOCKED", lu,
+      grund: `la phrase de ce geste ne nomme pas un jour d'échéance qui tombe dans la fenêtre du lauf (lu dans la phrase : « ${m ? `${m[1]}.${m[2]}.` : "aucune forme (jj.mm.)"} », mois du lauf : ${(p.monate || []).join(", ") || "aucun"}${unJour.grund ? ` — ${unJour.grund}` : ""}). Rien n'a été lu : cette sonde ne devine pas le jour où une pièce meurt` };
+  }
+  const jour = unJour.wahl;
+  const lendemain = new Date(Date.parse(`${jour}T00:00:00Z`) + 86400000).toISOString().slice(0, 10);
+  lu.jour_echeance = jour;
+  lu.lu_au = lendemain;
+  await uhrSetzen(page, berlin(lendemain, p.stunde || "09:00"));
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await warten(3400);
+
+  // ---------- ① l'homme n'est plus planbar, chez la Verwaltung ----------
+  const nav1 = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+  await warten(2600);
+  if (!nav1.ok) return { statut: "BLOCKED", lu, grund: `écran « Dokumente & Scheine » hors d'atteinte : ${nav1.grund || nav1.aktiv}` };
+  lu.uhr = await page.evaluate(() => new Date().toISOString());
+  lu.radar = {
+    nicht_planbar: await sektion(page, "WER IST NICHT PLANBAR"),
+    laeuft_ab: await sektion(page, "LÄUFT DEMNÄCHST AB"),
+  };
+  const planbarBloque = String(lu.radar.nicht_planbar || "").includes(homme.nom);
+
+  // Son dossier le dit fonction par fonction : une pastille « gesperrt » est le
+  // FAIT, le compteur du radar n'en est qu'un résumé (§7.17 : un compteur se
+  // mesure, il ne tranche pas). Clause 459 : la liste est une JosanWahl.
+  lu.choix_homme = await wahlSetzen(page, '[data-anker="verwaltung.ma-wahl"]', homme.nom);
+  await warten(2200);
+  lu.dossier = await page.evaluate(() => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const lage = document.querySelector('[data-testid="funktions-lage"]');
+    if (!lage) return null;
+    return { funktionen: [...lage.querySelectorAll(".kf-item")].map((x) => n(x.innerText).slice(0, 120)),
+      gesperrt: [...lage.querySelectorAll(".kf-item.rot")].length };
+  });
+  const dossierBloque = !!(lu.dossier && lu.dossier.gesperrt > 0);
+
+  // ---------- ② la Lohnfreigabe est bloquée, chez le Lohn ----------
+  const nav2 = await naviZu(page, o, "VERWALTUNG", "Lohn (automatisch)");
+  if (!nav2.ok) lu.lohn = { navi: false, grund: nav2.grund || nav2.aktiv };
+  else {
+    await warten(2600);
+    lu.lohn = await page.evaluate((nom) => {
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const lignes = [...document.querySelectorAll("table tbody tr")]
+        .map((tr) => ({ texte: n(tr.innerText).slice(0, 260),
+          knoepfe: [...tr.querySelectorAll("button")].map((b) => ({ txt: n(b.innerText).slice(0, 40), aus: !!b.disabled })) }))
+        .filter((x) => x.texte.includes(nom));
+      return { navi: true, lignes_n: lignes.length, lignes: lignes.slice(0, 4) };
+    }, homme.nom);
+  }
+  // Le blocage se lit sur SA ligne — jamais d'un compteur global. Deux lignes
+  // qui portent son nom ne se tranchent pas davantage qu'ailleurs.
+  const ligneChoix = eindeutig(((lu.lohn || {}).lignes || []), `ligne du Lohn au nom de ${homme.nom}`, (x) => x.texte.slice(0, 70));
+  lu.lohn_choix = { ok: ligneChoix.ok, anzahl: ligneChoix.anzahl };
+  const ligneLohn = ligneChoix.ok ? ligneChoix.wahl : null;
+  const lohnBloque = !!(ligneLohn && (
+    ligneLohn.knoepfe.some((b) => /Freigeben/i.test(b.txt) && b.aus)
+    || /Dokument|gesperrt|blockiert|nicht planbar/i.test(ligneLohn.texte)));
+  lu.bilanz = { planbar_bloque: planbarBloque, dossier_gesperrt: (lu.dossier || {}).gesperrt ?? null,
+    lohn_ligne: ligneChoix.ok ? "une" : ligneChoix.code, lohn_bloque: lohnBloque };
+
+  const manque = [];
+  if (!planbarBloque && !dossierBloque) manque.push(`ni le radar « WER IST NICHT PLANBAR » ni le dossier de ${homme.nom} ne le disent bloqué au ${lendemain}`);
+  if (!ligneLohn) manque.push(`la ligne du Lohn de ${homme.nom} n'a pas pu être visée : ${ligneChoix.grund}`);
+  else if (!lohnBloque) manque.push(`la ligne du Lohn de ${homme.nom} n'annonce aucun blocage (boutons lus : ${ligneLohn.knoepfe.map((b) => `${b.txt}${b.aus ? " [éteint]" : ""}`).join(", ") || "aucun"})`);
+  const queue = `Lecture faite au ${lendemain}, LENDEMAIN de l'échéance du ${jour} : la règle de la maison compte le jour d'échéance comme encore valable (logic.js#maPlanbar), lire le jour même ne prouverait rien. Les PSA-Kosten que la phrase nomme aussi sont le sous-fait « psa » et sont joués par SON corps, pas ici`;
+  return manque.length
+    ? { statut: "FAIL", lu, grund: `${manque.join(" ; ")}. ${queue}` }
+    : { statut: "PASS", lu,
+      grund: `pièce de ${homme.nom} (${homme.code}) expirée le ${jour} : les DEUX conséquences sont relues — l'homme n'est plus planbar (radar${dossierBloque ? ` et ${lu.dossier.gesperrt} fonction(s) « gesperrt » dans son dossier` : ""}) et sa Lohnfreigabe est bloquée. ${queue}` };
+}
+
+/** ------------------------------------------------------------------
+ *  SOUS-FAIT « austritt » — le départ d'un homme et ses cascades.
+ *
+ *  JE TRANCHE, ET VOICI LE MOTIF. Ce sous-fait NE JOUE PAS le retrait, et ce
+ *  n'est pas un corps qui manque : c'est le corps.
+ *
+ *  ① LE SEUL CHEMIN DE L'APP EST DESTRUCTEUR ET IRRÉVERSIBLE. « Mitarbeiter
+ *    entfernen? » (App.jsx l.18045) demande de TAPER le mot LÖSCHEN, puis
+ *    déclenche `verwaltungRepository.mitarbeiterEntfernt` : les Dokumente et
+ *    les Nachweise de l'homme sont archivés, sa voiture rendue, son lit
+ *    libéré, ses Ausgaben de Material marquées, ses cellules de plan touchées.
+ *    L'homme retiré est l'un des QUINZE du monde de test, et Wilfrid a tranché
+ *    que les données de test ne s'effacent pas
+ *    ([[donnees-de-test-ne-pas-effacer]]). Une sonde ne joue pas
+ *    l'irréversible pour obtenir un verdict.
+ *
+ *  ② L'ÉTAT VOULU EST DÉJÀ LÀ, ET CELA SE MESURE. Le sol porte le champ
+ *    `austritt` sur la fiche de l'homme : le départ que la phrase décrit est
+ *    SEMÉ. Refaire le geste ne poserait pas le fait, il détruirait l'homme qui
+ *    le porte. On relit donc ce que le semis a posé, là où les cascades se
+ *    voient, et le motif dit ce que le sol porte.
+ *
+ *  ③ ARCHIV, RESTORE ET PURGE NE SONT PAS DES GESTES DE CET ÉCRAN. Ce sont les
+ *    opérations de sauvegarde de l'Administrator (System-Health ·
+ *    Datensicherung), et un Purge efface définitivement. Le motif le DIT, au
+ *    lieu de laisser croire que la Verwaltung les a joués.
+ *
+ *  Ce corps lit, nomme ce qu'il a lu, et refuse par un motif écrit ce qu'il ne
+ *  joue pas. Un BLOCKED honnête vaut mieux qu'un PASS sur un monde détruit
+ *  ([[un-pass-qui-commente-le-desastre]], [[refus-motif-obligatoire]]).
+ *  ------------------------------------------------------------------ */
+async function gesteAustritt(page, o, g, homme) {
+  const p = g.params || {};
+  const lu = { homme: { code: homme.code, nom: homme.nom, austritt_im_boden: homme.fiche.austritt || null } };
+  await uhrSetzen(page, berlin(g.tag, p.stunde || "09:00"));
+  await page.reload({ waitUntil: "domcontentloaded" });
+  await warten(3200);
+
+  const nav = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
+  await warten(2600);
+  if (!nav.ok) return { statut: "BLOCKED", lu, grund: `écran « Dokumente & Scheine » hors d'atteinte : ${nav.grund || nav.aktiv}` };
+
+  // ① LA FICHE : l'homme est-il encore dans la matrice des dossiers ?
+  const matrice = await sektion(page, "ÜBERSICHT — ALLE MITARBEITER");
+  lu.encore_dans_la_matrice = !!(matrice && matrice.includes(homme.nom));
+
+  // ② CE QUE L'ÉCRAN OFFRE, ET QUE L'ON NE CLIQUE PAS. On le LIT, pour que le
+  // refus porte sur un bouton dont on a prouvé l'existence, et non sur une
+  // supposition ([[une-marque-se-choisit-la-ou-elle-manque]]).
+  lu.porte_du_retrait = await page.evaluate(() => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const b = [...document.querySelectorAll("button, .edp-del")]
+      .find((x) => /entfernen/i.test(`${n(x.innerText)} ${x.getAttribute("title") || ""}`));
+    return b ? { da: true, texte: (n(b.innerText) || n(b.getAttribute("title"))).slice(0, 60) } : { da: false };
+  });
+
+  // ③ LES QUATRE CASCADES, LUES CHEZ LEURS PRODUCTEURS. Chacune a son écran :
+  // on y va, on cherche SON nom, et on dit ce qu'on a vu. Un écran hors
+  // d'atteinte est une lecture MANQUANTE, pas une cascade absente
+  // ([[une-source-absente-et-un-zero-disent-deux-choses]]).
+  const cascades = [
+    { quoi: "Fuhrpark", gruppe: "UNTERKUNFT & FAHRTEN", eintrag: "Fuhrpark" },
+    { quoi: "Unterkunft", gruppe: "UNTERKUNFT & FAHRTEN", eintrag: "Unterkunft" },
+    { quoi: "Material", gruppe: "PLANUNG", eintrag: "Material" },
+    { quoi: "Fahrgemeinschaft", gruppe: "UNTERKUNFT & FAHRTEN", eintrag: "Fahrgemeinschaft" },
+  ];
+  lu.cascades = {};
+  for (const c of cascades) {
+    const n = await naviZu(page, o, c.gruppe, c.eintrag);
+    if (!n.ok) { lu.cascades[c.quoi] = { lu: false, grund: n.grund || n.aktiv }; continue; }
+    await warten(2400);
+    lu.cascades[c.quoi] = await page.evaluate((nom) => {
+      const nn = (s) => String(s || "").replace(/\s+/g, " ").trim();
+      const t = nn((document.querySelector(".content") || document.body).innerText);
+      const i = t.indexOf(nom);
+      return { lu: true, nomme: i >= 0, extrait: i >= 0 ? t.slice(Math.max(0, i - 120), i + 180) : null };
+    }, homme.nom);
+  }
+  const nonLues = Object.entries(lu.cascades).filter(([, v]) => !v.lu).map(([k]) => k);
+  const nommees = Object.entries(lu.cascades).filter(([, v]) => v.lu && v.nomme).map(([k]) => k);
+
+  return { statut: "BLOCKED", lu,
+    grund: `JE NE JOUE PAS CE RETRAIT, et voici le motif. ${homme.fiche.austritt
+      ? `L'ÉTAT VOULU EST DÉJÀ LÀ : le sol porte austritt = ${homme.fiche.austritt} sur ${homme.nom} (${homme.code}), le départ que la phrase décrit est semé. `
+      : `Le sol ne porte AUCUN austritt sur ${homme.nom} (${homme.code}) : le départ n'est pas semé, et il n'est pas non plus joué ici. `}`
+      + `Le seul chemin que l'app offre est « Mitarbeiter entfernen? » avec le mot LÖSCHEN à taper (App.jsx l.18045)`
+      + `${lu.porte_du_retrait.da ? `, et il est bien présent sur cet écran (« ${lu.porte_du_retrait.texte} »)` : ", et il n'est pas offert à ce profil sur cet écran"} : `
+      + `il archive les Dokumente et les Nachweise, rend la voiture, libère le lit, marque les Ausgaben de Material et touche les cellules de plan de l'un des QUINZE hommes du monde de test. Wilfrid a tranché que les données de test ne s'effacent pas, et une sonde ne joue pas l'irréversible pour obtenir un verdict. `
+      + `CE QUI A ÉTÉ RELU, et c'est un pas réel : ${homme.nom} est ${lu.encore_dans_la_matrice ? "encore présent" : "déjà absent"} dans la matrice des dossiers ; les cascades le nomment chez ${nommees.length ? nommees.join(", ") : "aucun de ses quatre écrans"}`
+      + `${nonLues.length ? ` (et ${nonLues.join(", ")} n'ont pas pu être lus : ${nonLues.map((k) => `${k} — ${lu.cascades[k].grund}`).join(" ; ")})` : ""}. `
+      + `Personalakte medizinisch / DSGVO, Archiv, Restore et Purge ne sont PAS des gestes de cet écran : ce sont les opérations de sauvegarde de l'Administrator (System-Health · Datensicherung), et un Purge efface définitivement. Ce geste ne les a donc pas joués, et il ne le prétend pas` };
+}
+
 export const probe = {
   nom: "rz-frei-verwaltung",
   braucht: "sitzung",
@@ -479,7 +951,21 @@ export const probe = {
         try {
           if (was === "anker") { await gesteSpielen(page, o, g, { stunde: (g.params || {}).stunde || "09:00" }); continue; }
           if (!was) { sousFaitInconnu(o, g, "rz-frei-verwaltung"); continue; }
-          if (["dokument-anfordern", "dokument-abgelaufen", "austritt"].includes(was)) { sansCorps(o, g, "rz-frei-verwaltung"); continue; }
+          // 08.10.2026 — LES TROIS SOUS-FAITS NÉS AVEC LE DREHBUCH v3 ONT
+          // MAINTENANT LEUR CORPS. Les trois visent UN HOMME que la phrase du
+          // geste nomme par son code : on le résout AVANT d'ouvrir un écran,
+          // et une phrase qui n'en nomme pas exactement un est un refus nommé.
+          // Leurs corps posent eux-mêmes leur horloge, parce que l'un d'eux
+          // lit volontairement le LENDEMAIN du jour du geste.
+          if (["dokument-anfordern", "dokument-abgelaufen", "austritt"].includes(was)) {
+            const homme = hommeDuGestes(g);
+            if (!homme.ok) { gesteErgebnis(o, g, "BLOCKED", { was }, homme.grund); continue; }
+            const rh = was === "dokument-anfordern" ? await gesteDokumentAnfordern(page, o, g, homme)
+              : was === "dokument-abgelaufen" ? await gesteDokumentAbgelaufen(page, o, g, homme)
+                : await gesteAustritt(page, o, g, homme);
+            gesteErgebnis(o, g, rh.statut, rh.lu === undefined ? null : rh.lu, rh.grund || "");
+            continue;
+          }
           await uhrSetzen(page, berlin(g.tag, (g.params || {}).stunde || "09:00"));
           await page.reload({ waitUntil: "domcontentloaded" });
           await warten(3200);

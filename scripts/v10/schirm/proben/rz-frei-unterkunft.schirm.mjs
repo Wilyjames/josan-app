@@ -43,7 +43,7 @@ export const probe = {
     if (horsFenster.length) {
       for (const x of horsFenster) {
         gesteErgebnis(o, x, "BLOCKED", { was: null, lauf_von: PERIODE.von, lauf_bis: PERIODE.bis },
-          `cette recette a été écrite pour une autre fenêtre et son corps porte des dates écrites qui partiraient dans l'application : aucun sous-fait ne reconnaît la phrase de ce geste, et rien n'a été posé. La fenêtre du lauf est ${PERIODE.von} au ${PERIODE.bis} (datensatz.json#periode) ; la table SOUS_FAITS de ${rz-frei-unterkunft} est vide et le dit`);
+          `cette recette a été écrite pour une autre fenêtre et son corps porte des dates écrites qui partiraient dans l'application : aucun sous-fait ne reconnaît la phrase de ce geste, et rien n'a été posé. La fenêtre du lauf est ${PERIODE.von} au ${PERIODE.bis} (datensatz.json#periode) ; la table SOUS_FAITS de « rz-frei-unterkunft » est vide et le dit`);
       }
       return;
     }

@@ -22,7 +22,12 @@
 import { gestenLesen, gesteErgebnis, uhrSetzen, berlin, texte, warten, schreibungenAbwarten } from "./_vt2609-kampagne.mjs";
 import { naviZu, aufDerMaison, assurerAdministrator } from "./_a9-navi.mjs";
 import { gesteSpielen } from "./_vt2609-l3-anker.mjs";
-import { sansCorps, sousFaitInconnu } from "./_vt2609-l3-recours-verdikt.mjs";
+import { sousFaitInconnu } from "./_vt2609-l3-recours-verdikt.mjs";
+// 08.10.2026 (soir) — le corps de « monat-wieder-oeffnen » : le mois de la
+// campagne se LIT dans le contexte du geste, son libelle et son motif de
+// recherche se DERIVENT de ce mois, et la recherche du mois est celle du Lohn.
+import { monatLabel, monatMuster } from "./_vt2609-l3-recours.mjs";
+import { monatSuchenNachLabel, monatFehlschlagSatz } from "../lohn-monat-suchen.mjs";
 
 const norm = (t) => String(t || "").replace(/\s+/g, " ").trim();
 
@@ -142,6 +147,203 @@ async function gesteDiagnoseSimple(page, o, g) {
   const lu = await diagnoseLire(page, o);
   return gesteErgebnis(o, g, lu.ok ? "PASS" : "FAIL", { ...lu, kontext: contexte },
     lu.ok ? "" : (lu.grund || `l'écran Diagnose ne relit pas son état après « neu prüfen » (${contexte})`));
+}
+
+// ============================================================
+//  08.10.2026 (LAUF 3, soir) — SOUS-FAIT « monat-wieder-oeffnen ».
+//
+//  LA PHRASE : « Le mois de novembre est ROUVERT avec motif par le Master, puis
+//  refermé — le seul chemin qui rouvre un mois clos ; Diagnose avant
+//  Lohnabschluss (lohn_cent) ». Quatre faits, et l'ordre compte.
+//
+//  LE MOIS NE S'ÉCRIT PAS, IL SE LIT. « novembre » est le PREMIER mois de la
+//  fenêtre du lauf (`periode.monate[0]`, par le contexte du geste) — et non le
+//  mois du jour où le geste tombe : le 06.12 est déjà dans le second. Un corps
+//  qui chercherait « November 2026 » à l'écran serait juste par hasard, et faux
+//  au lauf suivant.
+//
+//  LU AVANT D'ÉCRIRE (MonatsAbschluss.jsx). Deux portes, et une seule rouvre :
+//    · `oeffnen` (l.220) — « Monat wieder öffnen », un `linkbtn` qui ouvre un
+//      champ de motif OBLIGATOIRE (le `textarea` sous « Warum wird der Monat
+//      wieder geöffnet? », l.428 : « Öffnen » reste éteint tant qu'il est vide),
+//      puis une `frage` marquée `gefahr`. C'est LE seul chemin — le panneau de
+//      la Statistik rend la même porte mais en mode `nurZustand` (App.jsx
+//      l.12225), sans la clôture ; on va donc là où les DEUX gestes vivent.
+//    · `schliessen` (l.172) — « Monat schließen », une `frage` `gefahr` avec le
+//      mot SCHLIESSEN À TAPER, parce que l'acte emporte le mois ENTIER de tous
+//      les hommes.
+//
+//  CE CORPS REFUSE D'ÉCRIRE SI L'ÉTAT VOULU EST DÉJÀ LÀ, dans les deux sens :
+//  un mois OUVERT ne se rouvre pas (il n'y a rien à rouvrir, et la porte
+//  n'existe pas), et il ne se FERME pas non plus pour fabriquer de quoi le
+//  rouvrir — fermer un mois de paie fige un instantané et verrouille les
+//  heures, les taux et les suppléments de quinze hommes. Un BLOCKED qui dit
+//  « le mois n'était pas fermé » vaut mieux qu'une sonde qui ferme la paie pour
+//  avoir son PASS ([[un-pass-qui-commente-le-desastre]]).
+//
+//  ET LA DIAGNOSE PASSE AVANT, pas après : la phrase dit « Diagnose avant
+//  Lohnabschluss ». On la lit d'abord, et son résultat voyage dans le verdict.
+// ============================================================
+async function gesteMonatWiederOeffnen(page, o, g) {
+  const p = g.params || {};
+  const lu = {};
+
+  // ① LA DIAGNOSE, AVANT. `lohn_cent` est un constat de la Sentinelle, et son
+  // mot brut n'apparaît JAMAIS à l'écran (la carte porte son libellé traduit) :
+  // c'est le TITRE de la section qu'on lit, jamais la clé technique.
+  lu.diagnose = await diagnoseLire(page, o);
+  if (!lu.diagnose.ok) {
+    return gesteErgebnis(o, g, "BLOCKED", lu,
+      `la phrase exige « Diagnose avant Lohnabschluss » et l'écran System-Health ne relit pas son état : ${lu.diagnose.grund || "la Sentinelle ou le bilan manquent"}. Aucun mois n'a été touché — on ne rouvre pas la paie sans avoir regardé la maison d'abord`);
+  }
+
+  // ② LE MOIS DE LA CAMPAGNE, LU DANS LE CONTEXTE DU GESTE.
+  if (!p.monat) {
+    return gesteErgebnis(o, g, "BLOCKED", lu,
+      "le geste ne porte pas les mois du lauf (periode.monate du sol) : le câblage ne les a pas posés, et cette recette n'en invente aucun. Le mois ne se déduit pas du mois du jour — le septième jour du lauf précédent était le dernier de son mois, celui-ci est déjà dans le second");
+  }
+  lu.monat = { ym: p.monat, label: p.monatLabel || monatLabel(p.monat),
+    quelle: "periode.monate[0] du sol, par le contexte du geste" };
+
+  const nav = await naviZuGeduldig(page, o, "VERWALTUNG", "Lohn (automatisch)");
+  lu.navi = nav;
+  if (!nav.ok) return gesteErgebnis(o, g, "BLOCKED", lu, `écran « Lohn (automatisch) » hors d'atteinte : ${nav.grund || nav.aktiv}`);
+  await warten(1800);
+  await klickTxt(page, "Lohn-Monat");
+  await warten(1200);
+  const trouve = await monatSuchenNachLabel(page, { ...o, attendre: (ms) => warten(ms) }, monatMuster(p.monat));
+  lu.mois_trouve = trouve;
+  if (!trouve.trouve) return gesteErgebnis(o, g, "BLOCKED", lu, monatFehlschlagSatz(lu.monat.label, trouve));
+  await warten(1500);
+
+  /** L'état du panneau MONATSABSCHLUSS, par ses ancres : sa pastille, et
+   *  LAQUELLE de ses deux portes est offerte. On ne déduit pas l'état d'un mot
+   *  trouvé dans la page entière ([[quatre-pieges-de-lecture-dun-ecran]]). */
+  const panneau = () => page.evaluate(() => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const t = [...document.querySelectorAll(".sec-t")].find((x) => /MONATSABSCHLUSS/i.test(x.innerText || ""));
+    if (!t) return null;
+    const sec = t.closest(".sec");
+    const chip = n((t.parentElement.querySelector(".wchip") || {}).innerText);
+    const bouton = (motif) => [...sec.querySelectorAll("button, .linkbtn")]
+      .find((b) => new RegExp(motif, "i").test(n(b.innerText)));
+    return { titre: n(t.innerText), chip,
+      geschlossen: /geschlossen/i.test(chip),
+      porte_oeffnen: !!bouton("wieder öffnen"),
+      porte_schliessen: !!bouton("Monat schließen|Trotzdem schließen"),
+      texte: n(sec.innerText).slice(0, 900) };
+  });
+  /** Un bouton du panneau, nommé par son texte — jamais le premier bouton de
+   *  la page ([[clic-sur-l-emballage]]). */
+  const panneauKnopf = (motif, exact = false) => page.evaluate(({ motif, exact }) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const t = [...document.querySelectorAll(".sec-t")].find((x) => /MONATSABSCHLUSS/i.test(x.innerText || ""));
+    if (!t) return { ok: false, grund: "panneau MONATSABSCHLUSS absent" };
+    const re = new RegExp(exact ? `^${motif}$` : motif, "i");
+    const b = [...t.closest(".sec").querySelectorAll("button, .linkbtn")].find((x) => re.test(n(x.innerText)));
+    if (!b) return { ok: false, grund: `aucun bouton « ${motif} » dans le panneau` };
+    if (b.disabled) return { ok: false, aus: true, grund: `le bouton « ${motif} » est éteint` };
+    b.scrollIntoView({ block: "center" }); b.click();
+    return { ok: true };
+  }, { motif, exact });
+  /** La boîte de question de la maison, son texte puis sa confirmation. */
+  const frageTexte = () => page.evaluate(() => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const b = document.querySelector(".modal.frage-box") || document.querySelector(".modal-bg .modal");
+    return b ? n(b.innerText).slice(0, 600) : null;
+  });
+  const frageJa = () => page.evaluate(() => {
+    const b = document.querySelector(".modal.frage-box .m-actions .btn-prim")
+      || document.querySelector(".modal-bg .modal .m-actions .btn-prim");
+    if (!b || b.disabled) return false; b.click(); return true;
+  });
+
+  lu.avant = await panneau();
+  if (!lu.avant) return gesteErgebnis(o, g, "BLOCKED", lu, `le panneau « MONATSABSCHLUSS » n'est pas rendu sur l'écran Lohn-Monat de ${lu.monat.label} : le mois a été trouvé, mais son état ne se lit pas`);
+
+  // ON NE FERME PAS LA PAIE POUR AVOIR DE QUOI LA ROUVRIR.
+  if (!lu.avant.geschlossen) {
+    return gesteErgebnis(o, g, "BLOCKED", lu,
+      `le mois ${lu.monat.label} n'est PAS clos (pastille lue : « ${lu.avant.chip || "aucune"} »${lu.avant.porte_schliessen ? ", et l'écran offre bien « Monat schließen »" : ""}) : il n'y a donc rien à rouvrir, et cette sonde ne le ferme pas pour s'en fabriquer la matière. Fermer un mois de paie fige un instantané et verrouille les heures, les taux et les suppléments des quinze hommes ; c'est le geste du sous-fait « monatsabschluss » du Lohn, qui le joue avec sa propre prudence. Le seul chemin qui ROUVRE un mois clos a donc été lu et non joué, faute d'un mois clos`);
+  }
+  if (!lu.avant.porte_oeffnen) {
+    return gesteErgebnis(o, g, "BLOCKED", lu,
+      `le mois ${lu.monat.label} est clos et le panneau n'offre AUCUNE porte « Monat wieder öffnen » à ce profil. C'est le défaut exact que S79 a corrigé le 05.09 (un mois fermé sans photo n'avait plus de sortie) : la porte doit exister pour qui a le droit d'écrire sur « abschluss », et le Master l'a. Rien n'a été posé`);
+  }
+
+  // ③ LA RÉOUVERTURE, AVEC SON MOTIF OBLIGATOIRE.
+  const MOTIF = `VT2609 — réouverture d'essai par le Master (geste libre du cahier, ${g.tag}), refermée aussitôt`;
+  lu.oeffnen_clic = await panneauKnopf("wieder öffnen");
+  if (!lu.oeffnen_clic.ok) return gesteErgebnis(o, g, "BLOCKED", lu, lu.oeffnen_clic.grund);
+  await warten(900);
+  // Le champ de motif est DANS le panneau, pas dans une boîte.
+  lu.motif_pose = await page.evaluate((m) => {
+    const t = [...document.querySelectorAll(".sec-t")].find((x) => /MONATSABSCHLUSS/i.test(x.innerText || ""));
+    const ta = t && t.closest(".sec").querySelector("textarea.inp");
+    if (!ta) return { ok: false, grund: "aucun champ « Warum wird der Monat wieder geöffnet? » dans le panneau après le clic" };
+    ta.focus();
+    Object.getOwnPropertyDescriptor(window.HTMLTextAreaElement.prototype, "value").set.call(ta, m);
+    ta.dispatchEvent(new Event("input", { bubbles: true }));
+    ta.dispatchEvent(new Event("change", { bubbles: true }));
+    return { ok: true, gelesen: ta.value };
+  }, MOTIF);
+  if (!lu.motif_pose.ok) return gesteErgebnis(o, g, "BLOCKED", lu, lu.motif_pose.grund);
+  await warten(500);
+  // LA GARDE DE L'APP SE RESPECTE : « Öffnen » est éteint tant que le motif est
+  // vide. On vérifie qu'il est ALLUMÉ, et on ne le forcerait pas
+  // ([[une-garde-se-respecte-elle-ne-se-contourne-pas]]).
+  lu.oeffnen_knopf = await panneauKnopf("Öffnen", true);
+  if (!lu.oeffnen_knopf.ok) {
+    return gesteErgebnis(o, g, "BLOCKED", lu,
+      `${lu.oeffnen_knopf.grund} alors que le motif vient d'être posé et relu (« ${String(lu.motif_pose.gelesen || "").slice(0, 60)}… ») : la garde du motif obligatoire n'a pas vu la frappe. Une garde se respecte, elle ne se contourne pas — rien n'a été rouvert`);
+  }
+  await warten(900);
+  lu.frage_oeffnen = await frageTexte();
+  lu.oeffnen_confirme = await frageJa();
+  await warten(2400);
+  try { await schreibungenAbwarten(page); } catch { /* rien en vol */ }
+
+  // ET ON RELIT CE QU'ON A POSÉ : la pastille du panneau doit avoir CHANGÉ.
+  lu.apres_oeffnen = await panneau();
+  const rouvert = !!(lu.apres_oeffnen && !lu.apres_oeffnen.geschlossen);
+  if (!rouvert) {
+    return gesteErgebnis(o, g, "FAIL", lu,
+      `la réouverture a été menée jusqu'au bout (motif posé, bouton allumé, question ${lu.oeffnen_confirme ? "acceptée" : "NON confirmée"}) et le panneau de ${lu.monat.label} se relit encore « ${(lu.apres_oeffnen || {}).chip || "illisible"} » : le mois n'est PAS rouvert. Un acte dont on ne relit pas l'effet n'est pas un acte posé`);
+  }
+
+  // ④ ET ON REFERME, parce que la phrase le dit et parce qu'une sonde rend le
+  // monde comme elle l'a trouvé. Le mot SCHLIESSEN se TAPE : c'est la garde de
+  // l'app pour un acte qui emporte le mois entier de tous les hommes.
+  lu.schliessen_clic = await panneauKnopf("Monat schließen|Trotzdem schließen");
+  if (!lu.schliessen_clic.ok) {
+    return gesteErgebnis(o, g, "FAIL", lu,
+      `${lu.monat.label} a bien été ROUVERT, et le panneau n'offre plus de porte pour le refermer : ${lu.schliessen_clic.grund}. LE MONDE RESTE AVEC UN MOIS DE PAIE OUVERT, et la sonde le DIT au lieu de le taire — c'est la seule chose utile qu'elle puisse faire ici. Le Lohn-Monat est l'écran qui reprend ce geste`);
+  }
+  await warten(900);
+  lu.frage_schliessen = await frageTexte();
+  lu.wort_getippt = await page.evaluate(() => {
+    const box = document.querySelector(".modal.frage-box") || document.querySelector(".modal-bg .modal");
+    const inp = box && box.querySelector("input");
+    if (!inp) return { ok: false, grund: "la question de clôture n'offre aucun champ pour le mot à taper" };
+    inp.focus();
+    Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set.call(inp, "SCHLIESSEN");
+    inp.dispatchEvent(new Event("input", { bubbles: true }));
+    inp.dispatchEvent(new Event("change", { bubbles: true }));
+    return { ok: true };
+  });
+  await warten(600);
+  lu.schliessen_confirme = await frageJa();
+  await warten(2600);
+  try { await schreibungenAbwarten(page); } catch { /* rien en vol */ }
+  lu.apres_schliessen = await panneau();
+  const referme = !!(lu.apres_schliessen && lu.apres_schliessen.geschlossen);
+
+  if (referme) {
+    return gesteErgebnis(o, g, "PASS", lu,
+      `${lu.monat.label} (periode.monate[0] du sol) a été ROUVERT par le Master avec son motif obligatoire — le seul chemin de l'app, MonatsAbschluss#oeffnen — puis REFERMÉ avec le mot SCHLIESSEN tapé, et les DEUX états sont relus sur la pastille du panneau. La Diagnose a été lue AVANT, comme la phrase l'exige. Le mois est rendu dans l'état où il a été trouvé`);
+  }
+  return gesteErgebnis(o, g, "FAIL", lu,
+    `${lu.monat.label} a été rouvert et ne se referme pas : pastille relue « ${(lu.apres_schliessen || {}).chip || "illisible"} », mot tapé=${lu.wort_getippt.ok}, question confirmée=${lu.schliessen_confirme}. LE MONDE RESTE AVEC UN MOIS DE PAIE OUVERT, et la sonde le DIT au lieu de le taire`);
 }
 
 // ---------- sous-fait « d0 » : Diagnose D0 + comptes de test + Rechte-Matrix ----------
@@ -458,7 +660,7 @@ export const probe = {
       if (p.was === "cas") return gesteCAS(page, o, g);
       if (p.was === "gate-sweep") return gesteGateSweep(page, o, g);
       if (p.was === "anker") return gesteSpielen(page, o, g, { stunde: p.stunde || "07:00" });
-      if (p.was === "monat-wieder-oeffnen") return sansCorps(o, g, "rz-frei-master");
+      if (p.was === "monat-wieder-oeffnen") return gesteMonatWiederOeffnen(page, o, g);
       return sousFaitInconnu(o, g, "rz-frei-master");
     };
     for (const g of gestenLesen()) {
