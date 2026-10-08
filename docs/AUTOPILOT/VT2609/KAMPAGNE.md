@@ -207,8 +207,8 @@ Bancs : scripts/v10/kampagne/__tests__/orchestre-lauf3.test.mjs, parties pures s
 
 | Mesure | Valeur |
 |---|---|
-| Jours, profils, gestes | 14, 16, 1 156 |
-| Maillons de chaîne | 130 (T1 14, T2 13, T3 11, T4 7, T5 9, T6 8, T7 10, T8 11, T9 9, T10 8, T11 8, T12 9, T13 9, T14 6) |
+| Jours, profils, gestes | 14, 16, 1 153 |
+| Maillons de chaîne | 130 (T1 14, T2 11, T3 11, T4 7, T5 9, T6 8, T7 10, T8 11, T9 9, T10 8, T11 8, T12 9, T13 9, T14 6) |
 | Éléments couverts par un geste | 999 sur 1 300 |
 | Éléments couverts par un motif | 301 (`prozess` 102, `teil-von` 188, `banc` 6, `ausgeschlossen` 5) |
 | Éléments sans geste ni motif | 0 |
@@ -221,6 +221,29 @@ Bancs : scripts/v10/kampagne/__tests__/orchestre-lauf3.test.mjs, parties pures s
 Un maillon de chaîne porte l'ancre attendue à l'écran. Une ancre écrite à la main est une promesse : si elle n'existe pas dans l'app, la recette la cherchera sans la trouver et le rouge accusera l'application d'un défaut qui est dans le Drehbuch. Le générateur construit donc l'ensemble des ancres que l'app écrit vraiment, en trois sources indépendantes (la colonne `anker` du registre de couverture, les `tueren[].anker` du registre P5, et les littéraux du code de l'application), puis il sépare les ancres confirmées des ancres seulement proposées. Résultat : 685 ancres de geste confirmées, 138 seulement proposées, écrites dans `DREHBUCH-ANKER-VORSCHLAEGE.json` sous le champ `ankerVorschlag` et jamais sous `anker` ; aucune recette ne cherchera ce qui n'existe pas.
 
 Deux garde-fous trop larges ont été resserrés en écrivant cet outil, et les deux cachaient un manque. Le premier avalait toutes les valeurs du registre P5 et non les seules clefs `anker` : il déclarait connues les identifiants d'écran. Le second balayait `src` en entier, donc `src/__tests__` : il lisait les littéraux de ce Drehbuch-ci et confirmait mes propres inventions. Six ancres formées par moi sortaient ainsi « confirmées » à tort. Un instrument qui se relit lui-même ne prouve rien.
+
+### 11.3 bis Les gestes par jour, et la charge de l'acte 1
+
+| Jour | Gestes |
+|---|---|
+| 26.11 jeudi | 181 |
+| 27.11 vendredi | 138 |
+| 28.11 samedi | 109 |
+| 29.11 dimanche | 81 |
+| 30.11 lundi | 104 |
+| 01.12 mardi | 89 |
+| 02.12 mercredi | 55 |
+| 03.12 jeudi | 87 |
+| 04.12 vendredi | 49 |
+| 05.12 samedi | 52 |
+| 06.12 dimanche | 56 |
+| 07.12 lundi | 48 |
+| 08.12 mardi | 46 |
+| 09.12 mercredi | 58 |
+
+Par profil : einsatzleiter 256, mitarbeiter 293, kraftstoff 81, gf 69, lohn 68, fahrgemeinschaft 52, master 49, verwaltung 48, statistiker 47, fuhrpark 47, material 41, lnb 31, teamleiter 27, unterkunft 21, qm 12, projektmanager 11.
+
+L'acte 1 est lourd, et c'est voulu : la passe de régression du concept §10 point 5 (« une fonction verte dont l'écran n'a pas changé se rejoue une fois dans l'acte 1 et pas davantage ») y concentre les 688 fonctions. Le pupitre doit le savoir avant de partir : les cinq premiers jours portent 613 des 1 153 gestes, et le 26.11 en porte 181 à lui seul.
 
 ### 11.4 Trois décisions, avec leur motif
 
