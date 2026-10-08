@@ -18763,6 +18763,29 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
  .jw-blatt{position:fixed;top:auto;bottom:0;left:0;right:0;max-height:70dvh;
   border-radius:var(--r2) var(--r2) 0 0;padding:8px 8px calc(8px + env(safe-area-inset-bottom))}
 }
+/* ============================================================
+   CHARTE DU MENU, regle 2.7 — LA RESPIRATION, par le RYTHME et non par
+   l ecartement.
+
+   Mesure : l ecart entre deux entrees vaut 3 px, et les espacements du menu
+   emploient 3, 5, 6, 10, 11, 13, 14 et 18 px, c est-a-dire huit valeurs dont
+   AUCUNE n appartient a l echelle de la maison (4, 8, 12, 16, 24). C est
+   cette irregularite, accumulee par les campagnes successives, qui donne
+   l impression de tassement que Wilfrid decrit (clause 447).
+
+   CE QU ON NE FAIT PAS, et le chiffre dit pourquoi : elargir l ecart partout.
+   Le menu porte CENT DIX entrees ; passer de 3 a 8 px ajouterait plus de cinq
+   cents pixels a derouler. On ne soigne pas un menu touffu en l allongeant.
+
+   CE QU ON FAIT : du RYTHME. Les entrees d un meme groupe restent serrees,
+   sur l echelle (4 px au lieu de 3), et c est l espace ENTRE LES GROUPES qui
+   s ouvre (12 px). L oeil retrouve des blocs au lieu d une colonne continue,
+   et le menu ne s allonge que de quelques dizaines de pixels.
+   ============================================================ */
+.side-nav{gap:var(--sp-1)}
+.side-grp+.side-grp{margin-top:var(--sp-3)}
+/* ---- fin RESPIRATION ---- */
+
 /* ---- fin CLAUSE 459 ---- */
 
 /* ---- fin CLAUSE 441 ---- */
