@@ -158,6 +158,9 @@ import { writeFileSync } from "node:fs";
 import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { warten, schreibungenAbwarten } from "../_vt2609-kampagne.mjs";
+// CLAUSE 459 — le selecteur de la maison : il lit la FORME de la liste de
+// choix et joue le geste de cette forme, en le NOMMANT dans son verdict.
+import { wocheLesen as hwWocheLesen, wocheSetzen } from "../_hauswahl.mjs";
 // 24.09.2026 — la fenetre de la sequence finale : la ligne Ist « offen » que
 // einsatzleiter-cockpit-ist-zeiten confirme se seme ici, et se note au carnet.
 import { fensterPruefen, fensterNotizLesen, fensterNotizSchreiben } from "./_schluss-fenster.mjs";
@@ -258,21 +261,20 @@ async function heuteSpalteSichern(page, sekunden = 30) {
   if (!(await planAbwarten(page, sekunden))) return { ok: false, grund: "aucune colonne de jour (.mday) et aucune coquille .maapp apres 30 s" };
   const da = () => page.evaluate(() => !!document.querySelector(".mday.today"));
   if (await da()) return { ok: true, wo: "semaine deja affichee" };
-  const anzahl = await page.evaluate(() => document.querySelectorAll(".wp select option").length);
+  // CLAUSE 459 — `.wp select` est une JosanWahl (App.jsx l.3339) : ses options
+  // n existent dans le DOM qu une fois la feuille ouverte. Les semaines se
+  // lisent donc UNE fois, et le choix se fait par le RANG — qui est ici le
+  // meme nombre que l ancienne valeur (`value={i}`, App.jsx l.3341).
+  const w0 = await hwWocheLesen(page);
+  if (!w0.da) return { ok: false, grund: `le selecteur de semaine (.wp) n est pas lisible : ${w0.grund}` };
+  const wochen = w0.optionen.map((o) => o.text);
+  const anzahl = wochen.length;
   for (let i = 0; i < anzahl; i++) {
-    const gesetzt = await page.evaluate((k) => {
-      const s = document.querySelector(".wp select");
-      if (!s) return false;
-      const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-      setter.call(s, String(k));
-      s.dispatchEvent(new Event("change", { bubbles: true }));
-      return true;
-    }, i);
-    if (!gesetzt) break;
+    const gesetzt = await wocheSetzen(page, i);
+    if (!gesetzt.ok) break;
     await warten(900);
-    if (await da()) return { ok: true, wo: `semaine n° ${i} du selecteur` };
+    if (await da()) return { ok: true, wo: `semaine n° ${i} du selecteur (« ${wochen[i]} »)` };
   }
-  const wochen = await page.evaluate(() => [...document.querySelectorAll(".wp select option")].map((o) => (o.textContent || "").trim()));
   return { ok: false, grund: `aucune des ${anzahl} semaine(s) du selecteur ne porte la colonne du jour (.mday.today) : l horloge de la page et le plan ne se rencontrent pas`, wochen };
 }
 

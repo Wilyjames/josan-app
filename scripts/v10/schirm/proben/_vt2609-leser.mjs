@@ -25,6 +25,9 @@
 //  juge nomme donc la PAIRE, pas seulement l'écart à l'oracle.
 // ============================================================
 import { zahl, norm } from "./_vt2609-gemeinsam.mjs";
+// CLAUSE 459 — le selecteur de la maison : il lit la FORME de la liste de
+// choix et joue le geste de cette forme, en le NOMMANT dans son verdict.
+import { wocheLesen, wocheSetzen } from "./_hauswahl.mjs";
 // La LOI de la regle transversale vit seule, sans aucun import, pour qu un
 // banc puisse la juger sans tirer le navigateur avec elle.
 export { gleichEuro, gleichUeberall } from "./_vt2609-gleichheit.mjs";
@@ -384,17 +387,16 @@ export { zahl, norm };
  *  La semaine choisie est celle que TOUS les écrans montés sur `week`
  *  reçoivent, la Zeiterfassung de « Durchführung » comprise. Même lecture que
  *  `vt2609-vier-schirme`, désormais ici une seule fois. */
-export const wocheWaehlen = (page, libelle) => page.evaluate((w) => {
-  const sel = document.querySelector(".wp select")
-    || [...document.querySelectorAll("select")].find((s) => [...s.options].some((op) => op.textContent.includes(w)));
-  if (!sel) return { ok: false, grund: "sélecteur de semaine introuvable" };
-  const op = [...sel.options].find((x) => x.textContent.includes(w));
-  if (!op) return { ok: false, grund: "semaine absente du sélecteur",
-    options: [...sel.options].map((x) => x.textContent).slice(0, 10) };
-  const set = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
-  set.call(sel, op.value); sel.dispatchEvent(new Event("change", { bubbles: true }));
-  return { ok: true, libelle: op.textContent };
-}, libelle);
+export async function wocheWaehlen(page, libelle) {
+  // CLAUSE 459 — `.wp select` est une JosanWahl (App.jsx l.3339) : le geste
+  // passe par le sélecteur de la maison, qui lit la forme et la NOMME. La
+  // semaine se cherche par son LIBELLÉ, comme avant.
+  const r = await wocheSetzen(page, libelle);
+  if (r.ok) return { ok: true, libelle: r.woche, art: r.art };
+  const lu = await wocheLesen(page);
+  return { ok: false, art: r.art || null, grund: r.grund,
+    options: lu.da ? lu.optionen.map((o) => o.text).slice(0, 10) : [] };
+}
 
 /** Ouvre un volet par son ancre (`df-volet-zeit`, `lm-volet-zeit`, …).
  *  Rend `{ da, zu, geklickt }` : une ancre absente n'est pas un clic manqué,

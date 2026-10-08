@@ -21,7 +21,8 @@
 // ============================================================
 import { sGet, sSet, sSeriell, DEMO, dualSchreiben } from "../../lib/storage.js";
 import { torWache, mitWache } from "../../lib/torwache.js";
-import { backendFuer } from "../../data/backendFlag.js";
+import { backendFuer, edgeFehler } from "../../data/backendFlag.js";
+import { notifyKoerper, notifyKoerperFehler, notifyAbweisungMelden } from "./notifyForm.js";
 import { DISPO_ALLOW } from "../../lib/roles.js";
 import { queryClient } from "../../data/queryClient.js";
 // 04.09.2026 - R6 : le motif obligatoire d une correction se nettoie comme partout.
@@ -1513,18 +1514,31 @@ function pushRueckzug(ids) {
   (async () => {
     if (!(await pushKetteEingerichtet())) return;
     const supabase = await sb();
-    await supabase.functions.invoke("notify", { body: { aktion: "zurueckziehen", ids: liste } });
+    const { data, error } = await supabase.functions.invoke("notify", { body: { aktion: "zurueckziehen", ids: liste } });
+    if (error) await notifyAntwortLesen(error, data, { typ: "zurueckziehen", an: null });
   })().then(undefined, (e) => console.warn("[notifications] Rückzug push", e));
 }
 
+// Lot 522 : `functions.invoke` ne jette pas sur un 400, il rend `{ error }`.
+// Ce retour n'était lu nulle part ; le motif de la fonction est désormais
+// relu (edgeFehler) et dit (notifyAbweisungMelden, voir notifyForm.js).
+async function notifyAntwortLesen(error, data, { typ, an }) {
+  const ctx = error && error.context;
+  const status = ctx && Number(ctx.status) > 0 ? Number(ctx.status) : 0;
+  const grund = await edgeFehler(error, data);
+  notifyAbweisungMelden({ grund, status, typ, an });
+}
+
 function spiegleNotifTabelle(n) {
+  const koerper = notifyKoerper(n);
+  // Ce que la fonction refuserait en 400 ne part pas : le refus se dit ici,
+  // avec le mot même qu'elle aurait rendu.
+  const fehler = notifyKoerperFehler(koerper);
+  if (fehler) { notifyAbweisungMelden({ grund: fehler, status: 0, typ: koerper.typ || null, an: koerper.an || null }); return; }
   (async () => {
     const supabase = await sb();
-    await supabase.functions.invoke("notify", { body: {
-      an: n && n.an, typ: n && n.typ, prioritaet: n && n.prioritaet,
-      titel: n && n.titel, text: n && n.text,
-      ziel: (n && n.ziel) || null, id: (n && n.id) || null,
-    } });
+    const { data, error } = await supabase.functions.invoke("notify", { body: koerper });
+    if (error) await notifyAntwortLesen(error, data, { typ: koerper.typ || null, an: koerper.an });
   })().catch((e) => console.warn("[notifications] Spiegel tables", e));
 }
 

@@ -946,6 +946,15 @@ const faelleLesen = (page) => ev(page, () => {
 const formularFuellen = (page, { name, schicht, grund }) => ev(page, ({ name, schicht, grund }) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const setze = (el, w) => {
+    // CLAUSE 459 — une JosanWahl est un BOUTON : le setter de
+    // HTMLInputElement y poserait une propriete "value" que personne ne lit,
+    // et ce poseur rendrait VRAI pour un geste qui n a rien fait. On LEVE,
+    // avec le motif et le bon outil (_hauswahl.mjs).
+    if (el.classList && (el.classList.contains("jw-knopf") || el.classList.contains("jw"))) {
+      throw new Error("CLAUSE 459 : l element vise est une liste de choix de la maison (JosanWahl), pas un champ. "
+        + "Sa valeur ne se pose pas par un setter : il faut ouvrir sa feuille et cliquer une option. "
+        + "Appeler waehlen()/lireWahl() de scripts/v10/schirm/proben/_hauswahl.mjs.");
+    }
     const proto = el.tagName === "SELECT" ? HTMLSelectElement.prototype
       : el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
     Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(w));

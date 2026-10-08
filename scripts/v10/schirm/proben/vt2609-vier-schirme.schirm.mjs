@@ -22,6 +22,9 @@
 // ============================================================
 import { assurerAdministrator, naviZu, aufDerMaison } from "./_a9-navi.mjs";
 import { DATENSATZ, KEYS, BAUSTELLE } from "./_vt2609-gemeinsam.mjs";
+// CLAUSE 459 — le selecteur de la maison : il lit la FORME de la liste de
+// choix et joue le geste de cette forme, en le NOMMANT dans son verdict.
+import { wocheLesen, wocheSetzen, waehlen, wahlOptionenLesen } from "./_hauswahl.mjs";
 
 const MA = DATENSATZ.mitarbeiter.map((m) => m.name);
 const BAUSTELLEN_ALLE = KEYS.map((k) => BAUSTELLE[k]);
@@ -83,15 +86,16 @@ export const probe = {
     const n2 = await naviZu(page, o, "PLANUNG", "Wochenplan");
     o.ok(n2.ok, "écran Wochenplan atteint");
     await o.attendre(1500);
-    const semaine = await page.evaluate((w) => {
-      const sel = document.querySelector(".wp select") || [...document.querySelectorAll("select")].find((s) => [...s.options].some((op) => op.textContent.includes(w)));
-      if (!sel) return { ok: false, grund: "sélecteur de semaine introuvable" };
-      const op = [...sel.options].find((x) => x.textContent.includes(w));
-      if (!op) return { ok: false, grund: "semaine absente", options: [...sel.options].map((x) => x.textContent).slice(0, 8) };
-      const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
-      setter.call(sel, op.value); sel.dispatchEvent(new Event("change", { bubbles: true }));
-      return { ok: true, libelle: op.textContent };
-    }, WOCHE);
+    // CLAUSE 459 — `.wp select` est une JosanWahl (App.jsx l.3339) : le geste
+    // passe par le sélecteur de la maison, qui lit la forme et la nomme. La
+    // semaine se cherche par son libellé, comme avant.
+    const semaine = await (async () => {
+      const r = await wocheSetzen(page, WOCHE);
+      if (r.ok) return { ok: true, art: r.art, libelle: r.woche };
+      const lu = await wocheLesen(page);
+      return { ok: false, art: r.art || null, grund: r.grund,
+        options: lu.da ? lu.optionen.map((o) => o.text).slice(0, 8) : [] };
+    })();
     o.mesure("woche_gewaehlt", semaine);
     o.ok(semaine.ok, `la semaine ${WOCHE} se choisit dans le Wochenplan${semaine.ok ? "" : " — " + semaine.grund}`);
     await o.attendre(1800);

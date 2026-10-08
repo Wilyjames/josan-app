@@ -130,6 +130,9 @@ import {
   feldSetzen, klickSelektor, toastsHorchen, toastsHolen,
 } from "../_rz-el-gemeinsam.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+// CLAUSE 459 — le selecteur de la maison : il lit la FORME de la liste de
+// choix et joue le geste de cette forme, en le NOMMANT dans son verdict.
+import { wocheLesen, wocheSetzen } from "../_hauswahl.mjs";
 
 // ------------------------------------------------------------
 //  LES CONSTANTES DU LOT. Tout ce que ce lot fabrique porte le prefixe
@@ -206,7 +209,9 @@ const materialDa = (page) => page.evaluate(() => {
     anzahl: btns.length,
     gewaehlt: btns.findIndex((b) => b.classList.contains("on")),
     beschriftungen: btns.map((b) => (b.innerText || "").replace(/\s+/g, " ").trim()),
-    wochenwahl: !!document.querySelector(".wp select"),
+    // CLAUSE 459 — la liste de semaine est une JosanWahl : les DEUX formes
+    // comptent, sinon un ecran parfaitement monte se lirait « sans selecteur ».
+    wochenwahl: !!document.querySelector(".wp select, .wp .jw-knopf"),
   };
 });
 
@@ -254,15 +259,17 @@ async function reiterSetzen(page, idx) {
 //  objet que celui du Wochenplan : il pose `wi`, l index de semaine de toute
 //  l application. L ecran Material le montre (l.3220).
 // ------------------------------------------------------------
-const wochenLesen = (page) => page.evaluate(() => {
-  const s = document.querySelector(".wp select");
-  if (!s) return null;
-  return {
-    gewaehlt: s.selectedIndex,
-    optionen: [...s.options].map((op) => (op.innerText || "").replace(/\s+/g, " ").trim()),
-    pille: (() => { const p = document.querySelector(".plan-toolbar .conf-pill"); return p ? (p.innerText || "").replace(/\s+/g, " ").trim() : null; })(),
-  };
-});
+async function wochenLesen(page) {
+  // CLAUSE 459 — `.wp select` est une JosanWahl : sa feuille s ouvre pour que
+  // les libelles des semaines existent, puis se referme.
+  const w = await wocheLesen(page);
+  if (!w.da) return null;
+  const pille = await page.evaluate(() => {
+    const p = document.querySelector(".plan-toolbar .conf-pill");
+    return p ? (p.innerText || "").replace(/\s+/g, " ").trim() : null;
+  });
+  return { gewaehlt: w.gewaehlt, optionen: w.optionen.map((o) => o.text), pille, art: w.art };
+}
 
 /** L index de l option qui porte la semaine du jour `tag`, ou -1. */
 function wochenIndexVon(optionen, tag) {
@@ -282,8 +289,9 @@ function wochenIndexVon(optionen, tag) {
  *  (`weekLabel(w)`, lib/dates.js l.42) : il fait donc foi sur ce qui est a
  *  l ecran, et c est le seul endroit ou une date de semaine se lit ici. */
 async function wocheWaehlen(page, o, i) {
-  const gesetzt = await feldSetzen(page, ".wp select", String(i));
-  if (gesetzt !== true) return { ok: false, grund: `le selecteur de semaine refuse l option n° ${i} (${gesetzt})` };
+  // CLAUSE 459 — on pose le RANG (ici le meme nombre que l ancienne valeur).
+  const gesetzt = await wocheSetzen(page, i);
+  if (!gesetzt.ok) return { ok: false, grund: `le selecteur de semaine refuse l option n° ${i} : ${gesetzt.grund}` };
   for (let k = 0; k < 24; k++) {
     await warten(400);
     const w = await wochenLesen(page);
@@ -297,7 +305,7 @@ async function wocheWaehlen(page, o, i) {
  *  rien a faire dans la creation d une semaine. */
 async function wocheSichern(page, o, g) {
   const w = await wochenLesen(page);
-  if (!w) return { ok: false, grund: "aucun selecteur de semaine `.wp select` sur l ecran Material" };
+  if (!w) return { ok: false, grund: "aucun selecteur de semaine `.wp` (ni <select>, ni JosanWahl) sur l ecran Material" };
   const ziel = wochenIndexVon(w.optionen, tagVon(g));
   if (ziel < 0) {
     return { ok: false, grund: `la semaine du ${tagVon(g)} (lundi ${montagVon(tagVon(g))}) n est pas dans le selecteur`,
@@ -397,6 +405,15 @@ async function positionSetzen(page, bi, zi, feld, wert) {
     const el = td ? td.querySelector("input, select") : null;
     if (!el) return { ok: false, grund: "le champ n est pas dans la cellule" };
     el.scrollIntoView({ block: "center", behavior: "instant" });
+    // CLAUSE 459 — une JosanWahl est un BOUTON : le setter de
+    // HTMLInputElement y poserait une propriete "value" que personne ne lit,
+    // et ce poseur rendrait VRAI pour un geste qui n a rien fait. On LEVE,
+    // avec le motif et le bon outil (_hauswahl.mjs).
+    if (el.classList && (el.classList.contains("jw-knopf") || el.classList.contains("jw"))) {
+      throw new Error("CLAUSE 459 : l element vise est une liste de choix de la maison (JosanWahl), pas un champ. "
+        + "Sa valeur ne se pose pas par un setter : il faut ouvrir sa feuille et cliquer une option. "
+        + "Appeler waehlen()/lireWahl() de scripts/v10/schirm/proben/_hauswahl.mjs.");
+    }
     if (el.tagName === "SELECT") {
       const opt = [...el.options].find((o) => o.value === String(wert));
       if (!opt) return { ok: false, grund: `la valeur « ${wert} » n est pas offerte par le selecteur` };
@@ -723,6 +740,15 @@ async function artikelFormSetzen(page, feldIndex, wert) {
     const el = l ? l.querySelector("input, select") : null;
     if (!el) return { ok: false, grund: `le champ n° ${feldIndex} du formulaire d article manque` };
     el.scrollIntoView({ block: "center", behavior: "instant" });
+    // CLAUSE 459 — une JosanWahl est un BOUTON : le setter de
+    // HTMLInputElement y poserait une propriete "value" que personne ne lit,
+    // et ce poseur rendrait VRAI pour un geste qui n a rien fait. On LEVE,
+    // avec le motif et le bon outil (_hauswahl.mjs).
+    if (el.classList && (el.classList.contains("jw-knopf") || el.classList.contains("jw"))) {
+      throw new Error("CLAUSE 459 : l element vise est une liste de choix de la maison (JosanWahl), pas un champ. "
+        + "Sa valeur ne se pose pas par un setter : il faut ouvrir sa feuille et cliquer une option. "
+        + "Appeler waehlen()/lireWahl() de scripts/v10/schirm/proben/_hauswahl.mjs.");
+    }
     if (el.tagName === "SELECT") {
       const opt = [...el.options].find((o) => o.value === String(wert));
       if (!opt) return { ok: false, grund: `la valeur « ${wert} » n est pas offerte par le selecteur n° ${feldIndex}` };

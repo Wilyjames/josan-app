@@ -254,10 +254,10 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
     [...new Set(register.flatMap((g) => g.eintraege.flatMap((e) => e.namen || [])))].sort(), [register]);
   const uebernehmen = async (c) => {
     try {
-      await projekteRepository.aendern(projekt.id, {
-        anrs: [...new Set([...(projekt.anrs || []), ...(c.anrs || [])])],
-        baustellen: [...new Set([...(projekt.baustellen || []), ...(c.namen || [])])],
-      }, akteur);
+      await projekteRepository.aendern(projekt.id, (p) => ({
+        anrs: [...new Set([...(p.anrs || []), ...(c.anrs || [])])],
+        baustellen: [...new Set([...(p.baustellen || []), ...(c.namen || [])])],
+      }), akteur);
       toast && toast(tt("Baustelle übernommen ✓"));
     } catch (e) { toast && toast(e.message, "err"); }
   };
@@ -272,6 +272,10 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
       toast && toast(tt("Projekt angelegt ✓"));
     } catch (e) { toast && toast(e.message, "err"); }
   };
+  // Lot 522 : un champ COMPOSÉ (zeitraum, budget, sollStunden, preise,
+  // istKorrektur, les listes de Zuordnung) se passe en fonction `(p) => …`,
+  // lue par le repository sur le projet COURANT du magasin, jamais sur le
+  // `projekt` de ce rendu : deux blurs rapprochés écrivaient l'un sur l'autre.
   const sollSetzen = async (patch) => {
     try { await projekteRepository.aendern(projekt.id, patch, akteur); }
     catch (e) { toast && toast(e.message, "err"); }
@@ -759,11 +763,11 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             {(projekt.anrs || []).map((a) => <span key={"a" + a}>{tt("A-Nr")} {a}
               {darfSchreiben && <button className="edp-del no-print pj-weg"
                 onClick={() => zuordnungEntfernen("A-Nr", a,
-                  { anrs: (projekt.anrs || []).filter((x) => x !== a) })}>{tt("×")}</button>}</span>)}
+                  (p) => ({ anrs: (p.anrs || []).filter((x) => x !== a) }))}>{tt("×")}</button>}</span>)}
             {(projekt.baustellen || []).map((n) => <span key={"b" + n}>🛠 {n}
               {darfSchreiben && <button className="edp-del no-print pj-weg"
                 onClick={() => zuordnungEntfernen("Baustelle", n,
-                  { baustellen: (projekt.baustellen || []).filter((x) => x !== n) })}>{tt("×")}</button>}</span>)}
+                  (p) => ({ baustellen: (p.baustellen || []).filter((x) => x !== n) }))}>{tt("×")}</button>}</span>)}
             {!(projekt.pnr || (projekt.anrs || []).length || (projekt.baustellen || []).length) &&
               <span className="fns">{tt("Noch nichts zugeordnet — unten übernehmen oder von Hand eintragen.")}</span>}
           </div>
@@ -786,7 +790,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
             <div className="fakt">
               <button className="btn-ghost sm" disabled={!bstNeu.trim()}
                 onClick={async () => {
-                  await sollSetzen({ baustellen: [...new Set([...(projekt.baustellen || []), bstNeu.trim()])] });
+                  await sollSetzen((p) => ({ baustellen: [...new Set([...(p.baustellen || []), bstNeu.trim()])] }));
                   setBstNeu(""); toast && toast(tt("Baustelle zugeordnet ✓"));
                 }}>➕ {tt("zuordnen")}</button>
             </div>
@@ -801,7 +805,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
           <div className="fgrid no-print">
             <label>{tt("Budget (€, vom Kunden)")}
               <input className="inp" type="number" defaultValue={(projekt.budget || {}).gesamt || ""} disabled={!darfSchreiben}
-                onBlur={(e) => sollSetzen({ budget: { ...(projekt.budget || {}), gesamt: +e.target.value || 0 } })} /></label>
+                onBlur={(e) => { const v = +e.target.value || 0; sollSetzen((p) => ({ budget: { ...(p.budget || {}), gesamt: v } })); }} /></label>
             <label>{tt("Personal (Soll, frei)")}
               <input className="inp" defaultValue={projekt.sollPersonal || ""} disabled={!darfSchreiben}
                 onBlur={(e) => sollSetzen({ sollPersonal: e.target.value })} /></label>
@@ -824,10 +828,10 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                ============================================================ */}
             <label>{tt("Zeitraum von")}
               <DatumFeld className="inp" defaultValue={(projekt.zeitraum || {}).von || ""} disabled={!darfSchreiben}
-                onBlur={(e) => sollSetzen({ zeitraum: { ...(projekt.zeitraum || {}), von: e.target.value } })} /></label>
+                onBlur={(e) => { const v = e.target.value; sollSetzen((p) => ({ zeitraum: { ...(p.zeitraum || {}), von: v } })); }} /></label>
             <label>{tt("bis")}
               <DatumFeld className="inp" defaultValue={(projekt.zeitraum || {}).bis || ""} disabled={!darfSchreiben}
-                onBlur={(e) => sollSetzen({ zeitraum: { ...(projekt.zeitraum || {}), bis: e.target.value } })} /></label>
+                onBlur={(e) => { const v = e.target.value; sollSetzen((p) => ({ zeitraum: { ...(p.zeitraum || {}), bis: v } })); }} /></label>
           </div>
           <div className="hint">{tt("Je Funktion: Soll-Stunden und Verkaufspreis. Leerer Preis = Katalog des Kunden.")}</div>
           <div className="table-scroll">
@@ -840,11 +844,11 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                 <tr><td className="b">{tt("Soll (h)")}</td>{CODES.map((c) => (
                   <td key={c} className="r"><input className="inp cell w-menge" type="number" disabled={!darfSchreiben}
                     defaultValue={(projekt.sollStunden || {})[c] ?? ""} placeholder="—"
-                    onBlur={(e) => sollSetzen({ sollStunden: { ...(projekt.sollStunden || {}), [c]: e.target.value === "" ? undefined : +e.target.value } })} /></td>))}</tr>
+                    onBlur={(e) => { const v = e.target.value === "" ? undefined : +e.target.value; sollSetzen((p) => ({ sollStunden: { ...(p.sollStunden || {}), [c]: v } })); }} /></td>))}</tr>
                 <tr><td className="b">{tt("Preis €/h")}</td>{CODES.map((c) => (
                   <td key={c} className="r"><input className="inp cell w-betrag" type="number" step="0.5" disabled={!darfSchreiben}
                     defaultValue={(projekt.preise || {})[c] ?? ""} placeholder={katalog[c] != null ? String(katalog[c]) : "—"}
-                    onBlur={(e) => sollSetzen({ preise: { ...(projekt.preise || {}), [c]: e.target.value === "" ? undefined : +e.target.value } })} /></td>))}</tr>
+                    onBlur={(e) => { const v = e.target.value === "" ? undefined : +e.target.value; sollSetzen((p) => ({ preise: { ...(p.preise || {}), [c]: v } })); }} /></td>))}</tr>
                 {/* n°109 : le IST est ÉDITABLE — le plan propose (filigrane),
                     la réalité corrige ; champ vidé = retour à l'automatique. */}
                 <tr><td className="b" title={tt("Editierbar — das Plan-Ist steht als Vorschlag im Feld; leer = automatisch")}>{tt("Ist (h)")} ✎</td>{CODES.map((c) => {
@@ -862,7 +866,7 @@ export default function ProjekteBereich({ data, drole, akteur: akteurName, toast
                     disabled={!darfSchreiben}
                     defaultValue={korr ?? ""} placeholder={planIst.stunden[c] ? stunden(planIst.stunden[c]) : "·"}
                     title={korr != null && korr !== "" ? tt("von Hand korrigiert — leeren = zurück zum Plan") : tt("Plan-Wert — tippen zum Korrigieren")}
-                    onBlur={(e) => sollSetzen({ istKorrektur: { ...(projekt.istKorrektur || {}), [c]: e.target.value === "" ? undefined : +e.target.value } })} /></td>);
+                    onBlur={(e) => { const v = e.target.value === "" ? undefined : +e.target.value; sollSetzen((p) => ({ istKorrektur: { ...(p.istKorrektur || {}), [c]: v } })); }} /></td>);
                 })}</tr>
               </tbody></table>
           </div>

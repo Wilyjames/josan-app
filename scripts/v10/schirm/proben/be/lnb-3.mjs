@@ -247,6 +247,11 @@ import { LNB_ROLLE, LNB_RECHNUNG, LNB_POSTFACH_RECHNUNG, LNB_SPALTE_TOUR, LNB_SP
 import { fensterPruefen } from "./_schluss-fenster.mjs";
 import { SCHLUSS_PHASE } from "./_verwaltung-gemeinsam.mjs";
 import { stagingWache } from "./_master-gemeinsam.mjs";
+// CLAUSE 459 — le selecteur de la maison : il lit la FORME de la liste de
+// choix (un <select> natif ou une JosanWahl), joue le geste de cette forme,
+// et NOMME dans son verdict a laquelle il a parle.
+import { waehlen, wahlFinden, lireWahl, wahlOptionenLesen,
+  wocheLesen as hwWocheLesen, wocheSetzen } from "../_hauswahl.mjs";
 import {
   zumLeitstand as ksZumLeitstand, volet as ksVolet, VOLET as KS_VOLET, belegeLesen as ksBelegeLesen,
   monatDerKarte as ksMonatDerKarte, pruefungWiederOeffnenTun as ksPruefungWiederOeffnenTun,
@@ -752,15 +757,17 @@ async function reiter(page, cle) {
   return { ok: true, wie: `onglet n° ${r.i + 1} « ${k.text} »`, name: r.name };
 }
 
-/** Le selecteur de semaine, tel que l ecran le rend. */
-const wochenLesen = (page) => page.evaluate(() => {
-  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  const sel = document.querySelector(".wp select");
-  if (!sel) return { da: false };
-  return { da: true, gewaehlt: sel.selectedIndex,
-    aktuell: n((sel.options[sel.selectedIndex] || {}).text),
-    optionen: [...sel.options].map((op, i) => ({ i, wert: op.value, text: n(op.text) })) };
-});
+/** Le selecteur de semaine, tel que l ecran le rend. CLAUSE 459 — `.wp select`
+ *  est une JosanWahl (App.jsx l.3339) : les semaines n existent dans le DOM
+ *  qu une fois la feuille ouverte, et leur VALEUR n y est pas. `wert` vaut
+ *  donc null sur cette forme, et le RANG (`i`) est la clef — ce qui ne change
+ *  aucun calcul ici, puisque les options portaient `value={i}`. */
+async function wochenLesen(page) {
+  const w = await hwWocheLesen(page);
+  if (!w.da) return { da: false, grund: w.grund };
+  return { da: true, art: w.art, gewaehlt: w.gewaehlt, aktuell: w.aktuell,
+    optionen: w.optionen.map((op, i) => ({ i, wert: op.wert, text: op.text })) };
+}
 
 /** « KW 41 · 05.10-11.10.26 » couvre-t-il ce jour-la ? Le libelle est lu
  *  (weekLabel, lib/dates.js l.42-44), jamais devine. */
@@ -777,21 +784,19 @@ function wocheDeckt(text, tagISO) {
 }
 
 /** Amene l ecran sur la semaine qui couvre `tagISO`. Le `<select>` est vise par
- *  sa CLASSE (`.wp select`) : son `aria-label` passe par `tt()`. */
+ *  sa CLASSE (`.wp`) : son `aria-label` passe par `tt()`. */
 async function wocheWaehlen(page, tagISO) {
   const av = await wochenLesen(page);
-  if (!av.da) return { ok: false, grund: "le selecteur de semaine « .wp select » est absent de l ecran" };
+  if (!av.da) return { ok: false, grund: `le selecteur de semaine « .wp » n est pas lisible : ${av.grund}` };
   if (wocheDeckt(av.aktuell, tagISO)) return { ok: true, woche: av.aktuell, wie: "deja affichee" };
   const ziel = av.optionen.find((op) => wocheDeckt(op.text, tagISO));
   if (!ziel) {
     return { ok: false, grund: `aucune option du selecteur ne couvre le ${tagISO} (${av.optionen.length} semaines, de « ${(av.optionen[0] || {}).text} » a « ${(av.optionen[av.optionen.length - 1] || {}).text} »)` };
   }
-  await page.evaluate((v) => {
-    const sel = document.querySelector(".wp select");
-    const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-    setter.call(sel, v);
-    sel.dispatchEvent(new Event("change", { bubbles: true }));
-  }, ziel.wert);
+  // CLAUSE 459 — par le RANG : il vaut sous les deux formes, et il est ici le
+  // meme nombre que l ancienne valeur.
+  const posee = await wocheSetzen(page, ziel.i);
+  if (!posee.ok) return { ok: false, grund: `le selecteur de semaine refuse « ${ziel.text} » : ${posee.grund}` };
   const w = await abwarten(() => wochenLesen(page), (x) => x && x.da && wocheDeckt(x.aktuell, tagISO), 15);
   if (!w.ok) return { ok: false, grund: `le selecteur n a pas pris la semaine « ${ziel.text} » (il affiche « ${w.wert && w.wert.aktuell} »)` };
   return { ok: true, woche: w.wert.aktuell, wie: `selecteur, option ${ziel.i}` };
@@ -1143,8 +1148,17 @@ const panelLesen = (page) => page.evaluate(() => {
   const alle = [...p.querySelectorAll("button.btn-mini")];
   const modi = alle.filter((b) => /^[🏗🔑🗓]/.test(n(b.innerText)));
   const aktion = alle.find((b) => n(b.innerText).startsWith("✓")) || null;
-  const selects = [...p.querySelectorAll("select")].filter((s) => s.getBoundingClientRect().width > 0)
-    .map((s, i) => ({ i, wert: s.value, gewaehlt: n((s.options[s.selectedIndex] || {}).text), anzahl: s.options.length }));
+  // CLAUSE 459 — une liste de choix du panneau est un <select> OU le bouton
+  // d une JosanWahl (RechnungAbgleich.jsx l.181-292 : les six listes du 🎯
+  // sont des JosanWahl depuis le 08.10). CE RELEVE N OUVRE RIEN : une sonde
+  // qui ouvrirait six feuilles pour compter des options changerait l ecran
+  // qu elle decrit. Sur une hauswahl il lit donc la LIGNE AFFICHEE, et
+  // `anzahl` vaut null — un null qui DIT qu il ne sait pas, au lieu d un zero
+  // qui se lirait comme « aucune option ».
+  const selects = [...p.querySelectorAll("select, .jw-knopf")].filter((s) => s.getBoundingClientRect().width > 0)
+    .map((s, i) => (s.tagName === "SELECT"
+      ? { i, art: "nativ", wert: s.value, gewaehlt: n((s.options[s.selectedIndex] || {}).text), anzahl: s.options.length }
+      : { i, art: "hauswahl", wert: null, gewaehlt: n((s.querySelector(".jw-wert") || s).innerText), anzahl: null }));
   return {
     da: true,
     modus: (modi.find((b) => b.classList.contains("green")) || {}).innerText ? n(modi.find((b) => b.classList.contains("green")).innerText) : null,
@@ -1169,64 +1183,54 @@ const panelModus = (page, zeichen) => page.evaluate((z) => {
   return { ok: true, text: n(b.innerText) };
 }, zeichen);
 
-/** Choisit, dans le n-ieme `<select>` visible du panneau 🎯, l option qui
+/** LE CONTENEUR DES LISTES DU PANNEAU 🎯. La section n a pas d ancre : elle
+ *  se reconnait au SIGNE de son onglet (`.sec-n` = 🎯), qu aucune langue ne
+ *  traduit, et les listes vivent dans le `.ln-panel` qu elle porte. */
+const PANEL_WURZEL = { sel: "section.sec", hat: ".ln-panel", textSel: ".sec-n", text: "🎯", innen: ".ln-panel" };
+
+/** Choisit, dans la n-ieme liste de choix VISIBLE du panneau 🎯, l option qui
  *  contient `teil` — ou TOUS les fragments quand `teil` est une liste. Les
  *  selecteurs sont positionnels : leur ORDRE est ecrit dans le JSX, leurs
  *  libelles sont traduits. La liste sert au mode Manuell : plusieurs Kästen
  *  portent le meme titre (un par homme), seul celui qui porte deja la facture
- *  affiche « · Nr. <n> » (RechnungAbgleich.jsx l.211). */
-const panelSelect = (page, idx, teil) => page.evaluate(({ idx, teile }) => {
-  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  const nl2 = (s) => n(s).toLowerCase();
-  const sec = [...document.querySelectorAll("section.sec")]
-    .find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🎯" && s.querySelector(".ln-panel"));
-  const p = sec ? sec.querySelector(".ln-panel") : null;
-  if (!p) return { ok: false, grund: "le panneau 🎯 n est pas rendu" };
-  const sels = [...p.querySelectorAll("select")].filter((s) => s.getBoundingClientRect().width > 0);
-  const sel = sels[idx];
-  if (!sel) return { ok: false, grund: `le panneau 🎯 n a pas de ${idx + 1}e selecteur visible (il en a ${sels.length})` };
-  const opt = [...sel.options].find((op) => teile.every((t) => nl2(op.text).includes(nl2(t))));
-  if (!opt) return { ok: false, grund: `« ${teile.join(" » + « ")} » absent du ${idx + 1}e selecteur`, optionen: [...sel.options].map((op) => n(op.text)).slice(0, 14) };
-  const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-  setter.call(sel, opt.value);
-  sel.dispatchEvent(new Event("change", { bubbles: true }));
-  return { ok: true, gewaehlt: n(opt.text) };
-}, { idx, teile: [].concat(teil) });
+ *  affiche « · Nr. <n> » (RechnungAbgleich.jsx l.211).
+ *
+ *  CLAUSE 459 — les six listes du 🎯 sont des JosanWahl depuis le 08.10
+ *  (RechnungAbgleich.jsx l.181, 208, 236, 248, 251, 289, 292) : aucune
+ *  d elles ne porte d ancre, et leurs options n existent dans le DOM qu une
+ *  fois la feuille ouverte. Le geste passe donc par `waehlen`, qui lit la
+ *  forme et joue celle qu il trouve ; le rang, lui, ne change pas. */
+const panelSelect = async (page, idx, teil) => {
+  const r = await waehlen(page, null, { innerhalb: PANEL_WURZEL, index: idx }, [].concat(teil));
+  if (!r.ok) {
+    return { ok: false, art: r.art || null, optionen: r.optionen || null,
+      grund: `${idx + 1}e liste du panneau 🎯 : ${r.grund}` };
+  }
+  return { ok: true, art: r.art, gewaehlt: r.text, treffer: r.treffer };
+};
 
-/** Les options du n-ieme `<select>` visible du panneau 🎯, avec leur valeur.
+/** Les options de la n-ieme liste VISIBLE du panneau 🎯.
  *  Le mode « Leistungszeitraum » offre Von (1) et Bis (2), dont les options
  *  sont les jours de la semaine (`value={t.d}`, RechnungAbgleich.jsx
- *  l.288-293) : leur LIBELLE est traduit (« Mo 05.10.26 »), leur VALEUR non. */
-const panelSelectOptionen = (page, idx) => page.evaluate((idx) => {
-  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  const sec = [...document.querySelectorAll("section.sec")]
-    .find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🎯" && s.querySelector(".ln-panel"));
-  const p = sec ? sec.querySelector(".ln-panel") : null;
-  if (!p) return { ok: false, grund: "le panneau 🎯 n est pas rendu" };
-  const sels = [...p.querySelectorAll("select")].filter((s) => s.getBoundingClientRect().width > 0);
-  const sel = sels[idx];
-  if (!sel) return { ok: false, grund: `le panneau 🎯 n a pas de ${idx + 1}e selecteur visible (il en a ${sels.length})` };
-  return { ok: true, optionen: [...sel.options].map((op, i) => ({ i, wert: op.value, text: n(op.text) })) };
-}, idx);
+ *  l.288-293) : leur LIBELLE est traduit (« Mo 05.10.26 »), leur VALEUR non.
+ *  Et depuis la clause 459 leur valeur n est PAS LISIBLE du tout : la feuille
+ *  d une JosanWahl ne porte que des libelles. `wert` vaut donc null sur cette
+ *  forme, et le RANG (`i`) devient la seule clef qui vaille des deux cotes. */
+const panelSelectOptionen = async (page, idx) => {
+  const r = await wahlOptionenLesen(page, { innerhalb: PANEL_WURZEL, index: idx });
+  if (!r.ok) return { ok: false, art: r.art || null, grund: `${idx + 1}e liste du panneau 🎯 : ${r.grund}` };
+  return { ok: true, art: r.art, optionen: r.optionen.map((o, i) => ({ i, wert: o.wert, text: o.text, gesperrt: o.gesperrt })) };
+};
 
-/** Pose une VALEUR (pas un libelle) dans le n-ieme `<select>` visible du 🎯. */
-const panelSelectWert = (page, idx, wert) => page.evaluate(({ idx, wert }) => {
-  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  const sec = [...document.querySelectorAll("section.sec")]
-    .find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "🎯" && s.querySelector(".ln-panel"));
-  const p = sec ? sec.querySelector(".ln-panel") : null;
-  if (!p) return { ok: false, grund: "le panneau 🎯 n est pas rendu" };
-  const sels = [...p.querySelectorAll("select")].filter((s) => s.getBoundingClientRect().width > 0);
-  const sel = sels[idx];
-  if (!sel) return { ok: false, grund: `le panneau 🎯 n a pas de ${idx + 1}e selecteur visible (il en a ${sels.length})` };
-  if (![...sel.options].some((op) => op.value === String(wert))) {
-    return { ok: false, grund: `la valeur « ${wert} » n est pas une option du ${idx + 1}e selecteur` };
-  }
-  const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-  setter.call(sel, String(wert));
-  sel.dispatchEvent(new Event("change", { bubbles: true }));
-  return { ok: true, gewaehlt: n((sel.options[sel.selectedIndex] || {}).text) };
-}, { idx, wert });
+/** Choisit par le RANG dans la n-ieme liste visible du 🎯. Remplace l ancien
+ *  `panelSelectWert` : une VALEUR ne se cherche plus, puisque la feuille de la
+ *  maison ne la porte pas. Le rang se prend sur `panelSelectOptionen`, lu
+ *  juste avant, et il vaut sous les deux formes. */
+const panelSelectRang = async (page, idx, rang) => {
+  const r = await waehlen(page, null, { innerhalb: PANEL_WURZEL, index: idx }, rang);
+  if (!r.ok) return { ok: false, art: r.art || null, grund: `${idx + 1}e liste du panneau 🎯, rang ${rang} : ${r.grund}` };
+  return { ok: true, art: r.art, gewaehlt: r.text };
+};
 
 const panelAktion = (page) => page.evaluate(() => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
@@ -1391,17 +1395,76 @@ const tbFicheLesen = (page) => page.evaluate(() => {
   return {
     da: true,
     modus: modi.find((b) => b.classList.contains("green")) ? n(modi.find((b) => b.classList.contains("green")).innerText) : null,
-    selects: [...p.querySelectorAll("select")].filter((s) => s.getBoundingClientRect().width > 0)
-      .map((s, i) => ({ i, gewaehlt: n((s.options[s.selectedIndex] || {}).text), anzahl: s.options.length })),
+    // CLAUSE 459 — les listes de la fiche sont des JosanWahl
+    // (LnManagementView.jsx l.1529-1567). Ce releve n ouvre aucune feuille :
+    // `anzahl` vaut donc null sur cette forme, et non zero.
+    selects: [...p.querySelectorAll("select, .jw-knopf")].filter((s) => s.getBoundingClientRect().width > 0)
+      .map((s, i) => (s.tagName === "SELECT"
+        ? { i, art: "nativ", gewaehlt: n((s.options[s.selectedIndex] || {}).text), anzahl: s.options.length }
+        : { i, art: "hauswahl", gewaehlt: n((s.querySelector(".jw-wert") || s).innerText), anzahl: null })),
     betroffene: [...p.querySelectorAll(".wchip.blue")].map((x) => n(x.innerText)),
     sendenText: senden ? n(senden.innerText) : null,
     sendenAus: senden ? !!senden.disabled : true,
   };
 });
 
-const tbFicheGeste = (page, was, arg) => page.evaluate(({ was, arg }) => {
+/** LE CONTENEUR DE LA FICHE « 🛠 Tankbeleg zuordnen » : aucun nom, aucune
+ *  ancre — elle se reconnait au SIGNE de son titre et au champ de note
+ *  qu elle porte (deux `.ln-panel` peuvent vivre a l ecran). */
+const TB_FICHE_WURZEL = { sel: ".ln-panel", hat: "textarea", textSel: ".ln-panel-t", text: "🛠", genau: false };
+
+/** CLAUSE 459 — les listes de la fiche sont des JosanWahl sans ancre
+ *  (LnManagementView.jsx l.1529, 1536, 1539, 1553, 1564, 1567). Le geste de
+ *  choix sort donc de l evaluate et passe par `waehlen`, qui lit la forme.
+ *  `arg` : { idx, rang } (le rang, la seule clef qui vaille des deux cotes),
+ *  { idx, teil } (un fragment du libelle), ou { idx, wert } quand le geste
+ *  EXIGE la cle.
+ *
+ *  ET IL REFUSE, AU LIEU DE DEVINER. Deux gestes de ce lot designent le
+ *  Kasten PAR SA CLE et non par son titre, parce que le plan ouvre un Kasten
+ *  par HOMME et que deux d entre eux portent le meme titre : viser le titre
+ *  rattacherait la piece au dossier d un autre, ou le menage ne la
+ *  retrouverait plus (l.1998-2007 et l.4046-4055, garde ecrite avant le
+ *  08.10). La feuille d une JosanWahl ne porte PAS la valeur de ses options :
+ *  JosanWahl la garde dans son etat React. Sur cette forme, un geste qui
+ *  demande une cle est donc REFUSE, avec son motif et la dette qu il nomme —
+ *  l option doit porter sa valeur dans le DOM. Convertir ce geste en un
+ *  choix par titre serait contourner une garde, pas la servir
+ *  ([[une-garde-se-respecte-elle-ne-se-contourne-pas]]). */
+const tbFicheSelect = async (page, arg) => {
+  const f = await wahlFinden(page, { innerhalb: TB_FICHE_WURZEL, index: arg.idx });
+  if (!f.ok) {
+    return { ok: false, art: f.art || null,
+      grund: `${arg.idx + 1}e liste de la fiche « 🛠 Tankbeleg zuordnen » : ${f.grund}` };
+  }
+  if (arg.wert !== undefined && arg.wert !== null && arg.wert !== "" && f.art === "hauswahl") {
+    return { ok: false, art: "hauswahl", perWert: false, gewaehlt: f.text,
+      grund: `ce geste exige la CLE de l option (« ${arg.wert} ») et la ${arg.idx + 1}e liste de la fiche est une JosanWahl (clause 459) : la feuille de la maison ne porte que des libelles, la valeur d une option n existe pas dans le DOM. Le lot ne choisit pas par le titre « ${arg.teil || ""} » — deux Kästen du meme titre, un par homme, et la piece finirait dans le dossier d un autre. DETTE : l option de JosanWahl doit porter sa valeur (p. ex. data-wert) pour que ce geste redevienne jouable` };
+  }
+  const cle = arg.rang !== undefined && arg.rang !== null ? arg.rang
+    : (arg.wert !== undefined && arg.wert !== null && arg.wert !== "" ? { wert: arg.wert, text: arg.teil } : arg.teil);
+  if (cle === undefined || cle === null) {
+    return { ok: false, art: f.art, grund: `tbFicheSelect sans clef : ni rang, ni valeur, ni fragment de libelle (${JSON.stringify(arg)})` };
+  }
+  const r = await waehlen(page, null, { innerhalb: TB_FICHE_WURZEL, index: arg.idx }, cle);
+  if (!r.ok) {
+    return { ok: false, art: r.art || null, optionen: r.optionen || null,
+      grund: `${arg.idx + 1}e liste de la fiche « 🛠 Tankbeleg zuordnen » : ${r.grund}` };
+  }
+  return { ok: true, art: r.art, gewaehlt: r.text, wert: r.wert, treffer: r.treffer,
+    perWert: r.art === "nativ" && r.treffer === "wert" };
+};
+
+/** Les options de la n-ieme liste de la fiche. `wert` vaut null sur une
+ *  hauswahl : le RANG (`i`) est alors la seule clef. */
+const tbFicheOptionen = async (page, idx) => {
+  const r = await wahlOptionenLesen(page, { innerhalb: TB_FICHE_WURZEL, index: idx });
+  if (!r.ok) return { ok: false, art: r.art || null, grund: `${idx + 1}e liste de la fiche « 🛠 » : ${r.grund}` };
+  return { ok: true, art: r.art, optionen: r.optionen.map((o, i) => ({ i, wert: o.wert, text: o.text, gesperrt: o.gesperrt })) };
+};
+
+const tbFicheGeste = (page, was, arg) => (was === "select" ? tbFicheSelect(page, arg) : page.evaluate(({ was, arg }) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  const nl2 = (s) => n(s).toLowerCase();
   const p = [...document.querySelectorAll(".ln-panel")]
     .find((x) => n((x.querySelector(".ln-panel-t") || {}).innerText).startsWith("🛠") && x.querySelector("textarea"));
   if (!p) return { ok: false, grund: "la fiche « 🛠 Tankbeleg zuordnen » n est pas ouverte" };
@@ -1421,29 +1484,13 @@ const tbFicheGeste = (page, was, arg) => page.evaluate(({ was, arg }) => {
     t.dispatchEvent(new Event("change", { bubbles: true }));
     return { ok: true, text: String(arg) };
   }
-  if (was === "select") {
-    const sels = [...p.querySelectorAll("select")].filter((s) => s.getBoundingClientRect().width > 0);
-    const sel = sels[arg.idx];
-    if (!sel) return { ok: false, grund: `la fiche n a pas de ${arg.idx + 1}e selecteur visible (elle en a ${sels.length})` };
-    // D abord par VALEUR (la cle du Kasten, LnManagementView.jsx l.1303 :
-    // deux Kästen du meme titre — un par homme — ne se distinguent que par
-    // elle), sinon par un fragment du libelle.
-    const opt = (arg.wert != null && [...sel.options].find((op) => op.value === String(arg.wert)))
-      || (arg.teil != null && [...sel.options].find((op) => nl2(op.text).includes(nl2(arg.teil))))
-      || null;
-    if (!opt) return { ok: false, grund: `« ${arg.wert != null ? arg.wert + " » ni « " : ""}${arg.teil} » absent du ${arg.idx + 1}e selecteur de la fiche`, optionen: [...sel.options].map((op) => n(op.text)).slice(0, 14) };
-    const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-    setter.call(sel, opt.value);
-    sel.dispatchEvent(new Event("change", { bubbles: true }));
-    return { ok: true, gewaehlt: n(opt.text), wert: opt.value, perWert: arg.wert != null && opt.value === String(arg.wert) };
-  }
   // envoyer : le seul `.btn-mini` qui n est pas un bouton de mode
   const b = alle.find((x) => !/^[🛠🗓🔑]/.test(n(x.innerText)));
   if (!b) return { ok: false, grund: "la fiche n offre pas son bouton « Zuordnen »" };
   if (b.disabled) return { ok: false, grund: `le bouton « ${n(b.innerText)} » de la fiche est desactive` };
   b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
   return { ok: true, text: n(b.innerText) };
-}, { was, arg });
+}, { was, arg }));
 
 /** 01.10.2026 (clause 310, PLAN-42 fiche 14) : une pastille « 🛠 <titre> · N
  *  Tage » de la fiche designe-t-elle une box du lot ? La famille lnb (semoir
@@ -1455,7 +1502,11 @@ export const tbKastenDesLots = (chip, eigener) => {
   return !!t && (istLnbKasten(t) || (!!eigener && nl(t) === nl(eigener)));
 };
 /** Les paires (Von, Bis) a essayer, des plus courtes aux plus longues, sur
- *  les valeurs d option du selecteur (jours 0 a 6). Pur, pour le banc. */
+ *  les CLEFS d option du selecteur. Jusqu au 08.10 ces clefs etaient les
+ *  valeurs (`value={t.d}`, les jours 0 a 6) ; depuis la clause 459 la feuille
+ *  de la maison ne porte pas de valeur, et la clef est le RANG. La fonction
+ *  ne change pas : elle paire des clefs, quelles qu elles soient. Pur, pour
+ *  le banc. */
 export function zeitraumPaare(werte) {
   const w = [...werte];
   const paare = [];
@@ -1468,18 +1519,21 @@ export function zeitraumPaare(werte) {
  *  lot, deux au moins ; relit la fiche apres chaque pose (le FAIT : les
  *  pastilles stables deux lectures de suite). Rend { ok, grund, lu }. */
 async function tbZeitraumWaehlen(page, eigener) {
-  const optionen = await page.evaluate(() => {
-    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-    const p = [...document.querySelectorAll(".ln-panel")]
-      .find((x) => n((x.querySelector(".ln-panel-t") || {}).innerText).startsWith("🛠") && x.querySelector("textarea"));
-    const sels = p ? [...p.querySelectorAll("select")].filter((s) => s.getBoundingClientRect().width > 0) : [];
-    return sels.length >= 2 ? [...sels[0].options].map((o) => ({ wert: o.value, text: n(o.text) })) : null;
-  }).catch(() => null);
-  if (!optionen || !optionen.length) return { ok: false, grund: "la fiche n offre pas les deux selecteurs Von/Bis", lu: { optionen } };
+  // CLAUSE 459 — les deux listes Von/Bis de la fiche sont des JosanWahl
+  // (LnManagementView.jsx l.1536-1539). Les jours se lisent donc par leur
+  // libelle et se posent par leur RANG ; et le lot EXIGE les deux listes :
+  // n en trouver qu une est un motif, pas une absence.
+  const zwei = await tbFicheOptionen(page, 1);
+  const erste = await tbFicheOptionen(page, 0);
+  if (!erste.ok || !zwei.ok) {
+    return { ok: false, grund: `la fiche n offre pas les deux selecteurs Von/Bis : ${erste.grund || zwei.grund}`, lu: { optionen: null } };
+  }
+  const optionen = erste.optionen;
+  if (!optionen.length) return { ok: false, grund: "le selecteur « Von » de la fiche n offre aucun jour", lu: { optionen } };
   const versuche = [];
-  for (const [von, bis] of zeitraumPaare(optionen.map((x) => x.wert))) {
-    const a = await tbFicheGeste(page, "select", { idx: 0, wert: von });
-    const b = await tbFicheGeste(page, "select", { idx: 1, wert: bis });
+  for (const [von, bis] of zeitraumPaare(optionen.map((x) => x.i))) {
+    const a = await tbFicheGeste(page, "select", { idx: 0, rang: von });
+    const b = await tbFicheGeste(page, "select", { idx: 1, rang: bis });
     if (!a.ok || !b.ok) { versuche.push(`${von}-${bis} : ${a.grund || b.grund}`); continue; }
     let vorige = null;
     const stabil = await abwarten(() => tbFicheLesen(page), (f) => {
@@ -1516,34 +1570,35 @@ async function zumPostfach(page, o) {
   return { ok: true, wie: `menu PLANUNG (${nav.aktiv})` };
 }
 
-/** Le selecteur de chantier du dossier (`label` « 🗂 Baustelle »). */
-const postfachBaustellen = (page) => page.evaluate(() => {
-  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  const sel = [...document.querySelectorAll("select.inp")].find((s) => {
-    const l = s.closest("label");
-    return l && /🗂|Baustelle/i.test(n(l.innerText));
-  });
-  if (!sel) return { da: false };
-  return { da: true, gewaehlt: sel.value, aktuell: n((sel.options[sel.selectedIndex] || {}).text),
-    optionen: [...sel.options].map((op) => ({ wert: op.value, text: n(op.text) })).filter((op) => op.wert) };
-});
+/** Le selecteur de chantier du dossier : le `label` « 🗂 Baustelle » et la
+ *  liste qu il entoure (BaustellenPostfach.jsx l.1055-1056). CLAUSE 459 —
+ *  c est une JosanWahl sans ancre : elle se trouve par le texte de son
+ *  `label`, et ses options se lisent feuille ouverte, par leur LIBELLE. Leur
+ *  valeur (la cle du Postfach) n est pas dans le DOM : `wert` vaut donc null
+ *  sur cette forme, et le RANG (`i`) est la clef qui vaut des deux cotes. */
+const POSTFACH_BST_WURZEL = { sel: "label", hat: "select, .jw-knopf", text: "Baustelle", genau: false, selbst: true };
 
-async function postfachBaustelleWaehlen(page, wert) {
-  const ok = await page.evaluate((v) => {
-    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-    const sel = [...document.querySelectorAll("select.inp")].find((s) => {
-      const l = s.closest("label");
-      return l && /🗂|Baustelle/i.test(n(l.innerText));
-    });
-    if (!sel) return false;
-    const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-    setter.call(sel, v);
-    sel.dispatchEvent(new Event("change", { bubbles: true }));
-    return sel.value === v;
-  }, wert);
-  if (!ok) return { ok: false, grund: `le selecteur de chantier n a pas pris « ${wert} »` };
+async function postfachBaustellen(page) {
+  const lu = await lireWahl(page, { innerhalb: POSTFACH_BST_WURZEL, index: 0 });
+  if (!lu.ok) return { da: false, grund: lu.grund };
+  const alle = await wahlOptionenLesen(page, { innerhalb: POSTFACH_BST_WURZEL, index: 0 });
+  if (!alle.ok) return { da: false, grund: alle.grund };
+  return { da: true, art: lu.art, gewaehlt: lu.wert, aktuell: lu.text,
+    optionen: alle.optionen.map((op, i) => ({ i, wert: op.wert, text: op.text }))
+      .filter((op) => (lu.art === "nativ" ? !!op.wert : !!op.text)) };
+}
+
+/** `ziel` est le RANG de l option (un nombre), son LIBELLE, ou { wert, text }.
+ *  Un appel qui ne donne qu une valeur sur une JosanWahl est refuse par
+ *  `waehlen`, avec son motif : la valeur n existe pas dans la feuille. */
+async function postfachBaustelleWaehlen(page, ziel) {
+  const r = await waehlen(page, null, { innerhalb: POSTFACH_BST_WURZEL, index: 0 }, ziel);
+  if (!r.ok) {
+    return { ok: false, art: r.art || null,
+      grund: `le selecteur de chantier du Postfach n a pas pris « ${typeof ziel === "object" ? JSON.stringify(ziel) : ziel} » : ${r.grund}` };
+  }
   await warten(1600);
-  return { ok: true };
+  return { ok: true, art: r.art, gewaehlt: r.text };
 }
 
 /** Le dossier ouvert : ses jours d Einsatz (LN / RE / fichier), ses Rechnungen,
@@ -1589,7 +1644,7 @@ async function dossierGeldLesen(page, o, titel) {
   if (!liste.da) return { ok: false, grund: "le Baustellen-Postfach n offre pas son selecteur « 🗂 Baustelle »" };
   const op = (liste.optionen || []).find((x) => nl(x.text).includes(nl(titel)));
   if (!op) return { ok: false, grund: `« ${titel} » n est pas dans le selecteur du Baustellen-Postfach` };
-  const s = await postfachBaustelleWaehlen(page, op.wert);
+  const s = await postfachBaustelleWaehlen(page, op.i);  // CLAUSE 459 : le rang, la valeur n est plus dans le DOM
   if (!s.ok) return { ok: false, grund: s.grund };
   const w = await abwarten(() => dossierLesen(page), (d) => d && nl(d.titel).includes(nl(titel)), 20);
   if (!w.ok) return { ok: false, grund: `le dossier de « ${titel} » ne se rend pas (en-tete lu : « ${(w.wert || {}).titel} »)` };
@@ -1627,7 +1682,12 @@ const postfachPanelLesen = (page) => page.evaluate(() => {
     ziele: chip ? n(chip.innerText) : null,
     zieleAnzahl: chip ? Number((n(chip.innerText).match(/(\d+)/) || [])[1] || 0) : null,
     zieleTitel: chip ? n(chip.getAttribute("title")) : null,
-    selects: [...sec.querySelectorAll("select")].map((s) => ({ gewaehlt: n((s.options[s.selectedIndex] || {}).text), anzahl: s.options.length })),
+    // CLAUSE 459 — les listes du panneau ➕ sont des JosanWahl
+    // (BaustellenPostfach.jsx l.423, 430, 477). Releve sans ouvrir : `anzahl`
+    // vaut null sur cette forme, pas zero.
+    selects: [...sec.querySelectorAll("select, .jw-knopf")].map((s) => (s.tagName === "SELECT"
+      ? { art: "nativ", gewaehlt: n((s.options[s.selectedIndex] || {}).text), anzahl: s.options.length }
+      : { art: "hauswahl", gewaehlt: n((s.querySelector(".jw-wert") || s).innerText), anzahl: null })),
     daten: [...sec.querySelectorAll("input[type=date]")].map((i) => i.value),
     hinweise: [...sec.querySelectorAll(".fns")].map((x) => n(x.innerText)).filter(Boolean).slice(0, 6),
   };
@@ -1635,23 +1695,29 @@ const postfachPanelLesen = (page) => page.evaluate(() => {
 
 /** Pose une valeur dans un champ du panneau ➕, repere par son rang dans son
  *  genre (selects : 0 = Baustelle (Name), 1 = A-Nummer ; dates : 0 = von, 1 = bis). */
-const postfachFeld = (page, art, idx, wert) => page.evaluate(({ art, idx, wert }) => {
+/** LE CONTENEUR DU PANNEAU ➕ : la section dont l onglet dit ➕. */
+const POSTFACH_PLUS_WURZEL = { sel: "section.sec", textSel: ".sec-n", text: "➕" };
+
+/** Choisit dans la n-ieme liste du panneau ➕, par un fragment de libelle.
+ *  CLAUSE 459 — ces listes sont des JosanWahl (BaustellenPostfach.jsx l.423,
+ *  430, 477) : le geste passe par `waehlen`, qui lit la forme. Le filtre de
+ *  VISIBILITE est ici explicite (`sichtbar`), comme l etait le rang d avant :
+ *  le panneau ne monte que les champs du type actif. */
+const postfachSelect = async (page, idx, wert) => {
+  const r = await waehlen(page, null, { innerhalb: POSTFACH_PLUS_WURZEL, index: idx, sichtbar: true }, String(wert));
+  if (!r.ok) {
+    return { ok: false, art: r.art || null, optionen: r.optionen || null,
+      grund: `${idx + 1}e liste du panneau ➕ : ${r.grund}` };
+  }
+  return { ok: true, art: r.art, gewaehlt: r.text, treffer: r.treffer };
+};
+
+const postfachFeld = (page, art, idx, wert) => (art === "select" ? postfachSelect(page, idx, wert) : page.evaluate(({ art, idx, wert }) => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const nl2 = (s) => n(s).toLowerCase();
   const sec = [...document.querySelectorAll("section.sec")]
     .find((s) => n((s.querySelector(".sec-n") || {}).innerText) === "➕");
   if (!sec) return { ok: false, grund: "le panneau ➕ n est pas rendu" };
-  if (art === "select") {
-    const sels = [...sec.querySelectorAll("select")];
-    const sel = sels[idx];
-    if (!sel) return { ok: false, grund: `le panneau ➕ n a pas de ${idx + 1}e selecteur` };
-    const opt = [...sel.options].find((op) => nl2(op.text).includes(nl2(wert)));
-    if (!opt) return { ok: false, grund: `« ${wert} » absent du ${idx + 1}e selecteur du panneau ➕`, optionen: [...sel.options].map((op) => n(op.text)).slice(0, 14) };
-    const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-    setter.call(sel, opt.value);
-    sel.dispatchEvent(new Event("change", { bubbles: true }));
-    return { ok: true, gewaehlt: n(opt.text) };
-  }
   const liste = art === "datum" ? [...sec.querySelectorAll("input[type=date]")]
     : [...sec.querySelectorAll("input.inp")].filter((i) => i.type !== "date" && i.type !== "file");
   const el = liste[idx];
@@ -1662,7 +1728,7 @@ const postfachFeld = (page, art, idx, wert) => page.evaluate(({ art, idx, wert }
   el.dispatchEvent(new Event("input", { bubbles: true }));
   el.dispatchEvent(new Event("change", { bubbles: true }));
   return { ok: true, wert: el.value };
-}, { art, idx, wert });
+}, { art, idx, wert }));
 
 /** Attache la piece au seul `input[type=file]` rendu par le panneau ➕ : le JSX
  *  n en monte qu UN a la fois (celui du type actif). */
@@ -1822,7 +1888,7 @@ async function tankbelegAnlegen(page, o, g, marke) {
   let gewaehlt = null, dossier = null;
   const gesehen = [];
   for (const op of versuche) {
-    const s = await postfachBaustelleWaehlen(page, op.wert);
+    const s = await postfachBaustelleWaehlen(page, op.i);  // CLAUSE 459 : le rang, la valeur n est plus dans le DOM
     if (!s.ok) continue;
     const d = await dossierLesen(page);
     if (!d.hatPanel) return { ok: false, grund: "le dossier se rend mais SANS le panneau « ➕ DOKUMENT HINZUFÜGEN » : le profil n a pas le droit d ecriture « Dateien & Postfach »" };
@@ -1843,7 +1909,7 @@ async function tankbelegAnlegen(page, o, g, marke) {
     return { ok: false, grund: `le dossier de « ${dossier.titel} » porte DEJA ${schonDa.length} Tankbelege a ${eur(0.07)} : un lauf precedent a laisse un debris et le lot ne devine pas lequel est le sien. A reprendre au pupitre (Kraftstoff › Belege). Lignes lues : ${JSON.stringify(schonDa).slice(0, 300)}` };
   }
   if (schonDa.length === 1) {
-    return { ok: true, ausTourVorher: true, notiz: note, baustelle: dossier.titel, kastenWert: gewaehlt.wert,
+    return { ok: true, ausTourVorher: true, notiz: note, baustelle: dossier.titel, kastenWert: gewaehlt.wert, kastenRang: gewaehlt.i,
       ziele: null, zielTitel: null, betragOk: true, zeile: schonDa[0], dauer_s: 0,
       wie: `piece d essai du tour precedent RELUE dans le dossier de « ${dossier.titel} » (${eur(0.07)}), au lieu d en deposer une seconde` };
   }
@@ -1888,7 +1954,7 @@ async function tankbelegAnlegen(page, o, g, marke) {
   if (!istTestBeleg(zeile)) {
     return { ok: false, grund: `la ligne du Tankbeleg d essai ne relit pas son montant ${eur(0.07)} — le champ « Betrag » du panneau ➕ n a pas pris « ${TB_BETRAG_FELD} » (lu : « ${zeile} »). Sans ce montant la piece n est plus reconnaissable des que sa note est effacee : le lot refuse de jouer sur une piece qu il ne saurait pas retrouver.` };
   }
-  return { ok: true, notiz: note, baustelle: dossier.titel, kastenWert: gewaehlt.wert,
+  return { ok: true, notiz: note, baustelle: dossier.titel, kastenWert: gewaehlt.wert, kastenRang: gewaehlt.i,
     ziele: panel.zieleAnzahl, zielTitel: panel.zieleTitel, betragOk: betragOk.ok, zeile, dauer_s: f.sekunden };
 }
 
@@ -1918,7 +1984,7 @@ async function tankbelegAufraeumen(page, o, g, stueck) {
   const imDossier = async () => {
     const ecran = await zumPostfach(page, o);
     if (!ecran.ok) return { ok: false, grund: ecran.grund };
-    if (stueck.kastenWert) await postfachBaustelleWaehlen(page, stueck.kastenWert);
+    if (stueck.kastenRang !== undefined && stueck.kastenRang !== null) await postfachBaustelleWaehlen(page, stueck.kastenRang);
     const d = await dossierLesen(page);
     return { ok: true, da: (d.tankbelege || []).some((t) => istTestBeleg(t)), dossier: d };
   };
@@ -2308,7 +2374,6 @@ async function rechnungModiFensterSpielen(page, o, g, fensterLu) {
   const titel = reBoxTitel(g);
   const nr = LNB_RECHNUNG.nr;
   const anr = LNB_RECHNUNG.anr;
-  const sonntag = String(LNB_SPALTE_RECHNUNG);
   const schritte = {};
   const lu = { fenster: fensterLu, baustelle: titel, rechnung: nr, a_nummer: anr, schritte };
   const istZu = (e) => (e.zugeordnet || []).some((z) => istReBox(z.titel) && nl(z.nr) === nl(nr));
@@ -2405,9 +2470,24 @@ async function rechnungModiFensterSpielen(page, o, g, fensterLu) {
   schritte.aufheben_2 = a2;
   if (!a2.ok) return { statut: a2.statut, lu, grund: a2.grund };
   const s3 = await modus("🗓", "Leistungszeitraum", async () => {
-    const v = await panelSelectWert(page, 1, sonntag);
+    // CLAUSE 459 — Von et Bis sont des JosanWahl : la VALEUR d une option
+    // (`value={t.d}`, le rang du jour dans la semaine) n existe plus dans le
+    // DOM. Le dimanche se retrouve donc par la DATE que son libelle porte
+    // (`dateLabel(t.dd)`, RechnungAbgleich.jsx l.289), sous les quatre
+    // ecritures que `tagLabelsVon` connait ; puis par son RANG, qui vaut sous
+    // les deux formes. Chercher le libelle « So » serait chercher un mot
+    // traduit ([[sonde-libelle-par-ancre-pas-par-mot]]).
+    const iso = spalteIso(g, LNB_SPALTE_RECHNUNG);
+    const tage = await panelSelectOptionen(page, 1);
+    if (!tage.ok) return tage;
+    const marken = tagLabelsVon(iso).map((x) => nl(x));
+    const tag = tage.optionen.find((op) => marken.some((m) => nl(op.text).includes(m)));
+    if (!tag) {
+      return { ok: false, grund: `le selecteur « Von » du mode Leistungszeitraum n offre aucun jour qui porte la date du dimanche ${iso} (ecritures cherchees : ${tagLabelsVon(iso).join(" | ")}) — options lues : ${tage.optionen.map((op) => op.text).join(" | ")}` };
+    }
+    const v = await panelSelectRang(page, 1, tag.i);
     if (!v.ok) return v;
-    const b = await panelSelectWert(page, 2, sonntag);
+    const b = await panelSelectRang(page, 2, tag.i);
     return b.ok ? { ok: true, gewaehlt: `${v.gewaehlt} → ${b.gewaehlt}`, zaehlt: true } : b;
   });
   schritte.zeitraum = s3;
@@ -2681,7 +2761,7 @@ async function postfachFensterSpielen(page, o, g, fenster) {
   const liste = await postfachBaustellen(page);
   const op = ((liste && liste.optionen) || []).find((x) => nl(x.text).includes(nl(titel)));
   if (!op) return { statut: "BLOCKED", lu, grund: `la box « ${titel} » n est pas dans le selecteur « 🗂 Baustelle » du Postfach — ${lnbVoraussetzung(LNB_ROLLE.POSTFACH, tagVon(g))}` };
-  const s = await postfachBaustelleWaehlen(page, op.wert);
+  const s = await postfachBaustelleWaehlen(page, op.i);  // CLAUSE 459 : le rang, la valeur n est plus dans le DOM
   if (!s.ok) return { statut: "BLOCKED", lu, grund: s.grund };
   const d0 = await abwarten(() => dossierLesen(page), (d) => !!d && nl(d.titel).includes(nl(titel)), 20);
   if (!d0.ok) return { statut: "BLOCKED", lu, grund: `le dossier de « ${titel} » ne se rend pas` };
@@ -2759,7 +2839,7 @@ async function postfachFensterSpielen(page, o, g, fenster) {
   if (!g3.ok) return { statut: g3.phase === "klick" ? "BLOCKED" : "FAIL", lu: { ...lu, schritte }, grund: `⛽ : ${g3.grund}` };
   schritte.tankbeleg = { gespielt: true, onglet: p3.text, notiz: note, zeile: (g3.wert.tankbelege || []).find((t) => nl(t).includes(nl(note))), dauer_s: g3.dauer_s };
   await schreibungenAbwarten(page, 60);
-  const putz = await tankbelegAufraeumen(page, o, g, { notiz: note, baustelle: titel, kastenWert: op.wert });
+  const putz = await tankbelegAufraeumen(page, o, g, { notiz: note, baustelle: titel, kastenWert: op.wert, kastenRang: op.i });
   lu.aufgeraeumt = putz.ok ? (putz.wie || "piece d essai retiree") : `NON RETIREE : ${putz.grund}`;
   lu.schritte = schritte;
   lu.rueckweg = "le LN temoin, le numero BE-LNB-RE2 (rechnr, haken RE, fiche d audit, deux cloches) et la ligne du Rechnungsausgang vivent sur la box de la famille jusqu a la restauration de la photo A, qui les retire ; la piece d essai est deja repartie par le 🗑 du dossier";
@@ -3609,8 +3689,8 @@ export const GESTE = {
     let panel3 = null, tag3 = null;
     const versuche3 = [];
     for (const opt of tage3.optionen) {
-      const sv = await panelSelectWert(page, 1, opt.wert);
-      const sb = await panelSelectWert(page, 2, opt.wert);
+      const sv = await panelSelectRang(page, 1, opt.i);
+      const sb = await panelSelectRang(page, 2, opt.i);
       if (!sv.ok || !sb.ok) { versuche3.push(`${opt.text} : ${(sv.grund || sb.grund)}`); continue; }
       await warten(700);
       const p = await panelLesen(page);
@@ -4300,7 +4380,7 @@ export const GESTE = {
     let gewaehlt = null, dossier = null, freierTag = null, mitTag = null;
     const gesehen = [];
     for (const op of versuche) {
-      const s = await postfachBaustelleWaehlen(page, op.wert);
+      const s = await postfachBaustelleWaehlen(page, op.i);  // CLAUSE 459 : le rang, la valeur n est plus dans le DOM
       if (!s.ok) continue;
       const d = await dossierLesen(page);
       gesehen.push({ titel: d.titel, tage: (d.tage || []).length,
@@ -4320,7 +4400,7 @@ export const GESTE = {
         grund: `aucun des ${versuche.length} Kästen de la semaine du ${tag} (${labels[1]}) n a de jour d Einsatz ce jour-la : le panneau ➕ annoncerait « 0 Baustelle » et n ecrirait rien. Le selecteur en offrait ${kand.gesamt} en tout, dont ${kand.imLauf} dont le PREMIER jour est le ${labels[1]} et ${kand.inWoche} dans la semaine du lauf — tous ouverts et lus, aucun ne porte ce jour.` };
     }
     if (!freierTag) {
-      await postfachBaustelleWaehlen(page, gewaehlt.wert);
+      await postfachBaustelleWaehlen(page, gewaehlt.i);  // CLAUSE 459 : par le rang
       dossier = await dossierLesen(page);
       freierTag = (dossier.tage || []).find(vierge) || null;
     }
@@ -4517,7 +4597,7 @@ export const GESTE = {
       // donc AVANT le verdict, et ce qu il trouve est NOMME — y compris qu il
       // n a rien trouve, ce qui se dit aussi.
       const putzF = await tankbelegAufraeumen(page, o, g,
-        { notiz: note, baustelle: dossierJetzt.titel, kastenWert: gewaehlt.wert });
+        { notiz: note, baustelle: dossierJetzt.titel, kastenWert: gewaehlt.wert, kastenRang: gewaehlt.i });
       return { statut: "FAIL", lu: { ...protokoll, schritte, panel: panelTb,
         tankbelege: ((gTb.wert || {}).tankbelege || []).slice(0, 4), toasts: (gTb.antwort || {}).toasts,
         aufgeraeumt: putzF.ok ? (putzF.wie || "piece d essai retiree") : `menage sans effet : ${putzF.grund}` },
@@ -4533,7 +4613,7 @@ export const GESTE = {
     // La piece d essai repart : le 🗑 du dossier (les trois portes a la fois).
     await schreibungenAbwarten(page, 60);
     const putz = await tankbelegAufraeumen(page, o, g,
-      { notiz: note, baustelle: dossierJetzt.titel, kastenWert: gewaehlt.wert });
+      { notiz: note, baustelle: dossierJetzt.titel, kastenWert: gewaehlt.wert, kastenRang: gewaehlt.i });
 
     const lu = {
       ...protokoll,
@@ -4635,13 +4715,8 @@ export const GESTE = {
     const wl = await wochenLesen(page);
     if (wl.da && wl.optionen.length > 1) {
       const andere = wl.optionen.find((op) => op.i !== wl.gewaehlt);
-      await page.evaluate((v) => {
-        const sel = document.querySelector(".wp select");
-        if (!sel) return;
-        const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-        setter.call(sel, v);
-        sel.dispatchEvent(new Event("change", { bubbles: true }));
-      }, andere.wert);
+      // CLAUSE 459 — par le RANG.
+      await wocheSetzen(page, andere.i);
       await warten(1600);
       // LA SEMAINE A-T-ELLE VRAIMENT CHANGE ? Sans ce controle, un selecteur
       // absent ou un `change` avale laissait le tableau se comparer A

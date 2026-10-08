@@ -216,6 +216,8 @@
 // ============================================================
 import { warten, schreibungenAbwarten, maName, eur, hatBetrag, zahl, DATENSATZ } from "../_vt2609-kampagne.mjs";
 import { naviZu } from "../_a9-navi.mjs";
+// CLAUSE 459 — le selecteur de la maison (voir `selectSetzen` plus bas).
+import { waehlen, wahlFinden, lireWahl } from "../_hauswahl.mjs";
 import { sektionsTitel, knoepfe, schirmText, aufFaktWarten, frageLesen } from "../rz-frei-f1-gemeinsam.mjs";
 // 24.09.2026 — la lecture des mois clos vit desormais dans le module partage
 // des quatre lots (voir la note a l ancienne place de `monateGeschlossen`), et
@@ -486,49 +488,51 @@ const feldSetzen = (page, wo, was, nth, wert, sek = null) => page.evaluate(({ wo
  *  l autre font sinon choisir le mauvais — et un verdict qui nomme alors
  *  quelqu un d autre ment deux fois. `sek` cantonne la recherche a une
  *  section, comme pour `feldSetzen`. */
-const selectSetzen = (page, wo, nth, { wert = null, text = null, genau = false, sek = null } = {}) => page.evaluate(({ wo, nth, wert, text, genau, sek }) => {
-  const n = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
-  const nn = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  let wurzel = document;
-  if (sek) {
-    wurzel = [...document.querySelectorAll(".sec")].find((s) => {
-      const ic = s.querySelector(".sec-h > .sec-n");
-      return ic && nn(ic.innerText) === sek;
-    }) || null;
-    if (!wurzel) return { ok: false, grund: `aucune section dont l en-tete porte « ${sek} »` };
+/** CLAUSE 459 — UN CHOIX, SOUS LES DEUX FORMES.
+ *
+ *  Depuis le 08.10 une liste de choix de l app est une JosanWahl : un BOUTON,
+ *  et ses options n existent dans le DOM qu une fois la feuille ouverte. Ce
+ *  lot en touche trois nommees (`pruef-status`, `bestaetigungen-ma`, et les
+ *  deux listes du formulaire des Vertraege) et deux positionnelles. Le geste
+ *  passe donc par le selecteur partage `_hauswahl.mjs`, qui lit la FORME et
+ *  joue celle qu il trouve.
+ *
+ *  LA SIGNATURE NE CHANGE PAS : six appels la lisent.
+ *   · `wo` + `nth == null` : `wo` designe la liste elle-meme ;
+ *   · `wo` + `nth` : `wo` designe le CONTENEUR, `nth` le rang de la liste ;
+ *   · `sek` : le pictogramme de l en-tete de la section ou chercher ;
+ *   · `{ wert, text, genau }` : la valeur, le nom, et l interdiction de
+ *     l inclusion.
+ *
+ *  ET IL DIT CE QU IL NE PEUT PAS FAIRE. Sur une JosanWahl la VALEUR d une
+ *  option n existe pas dans le DOM (JosanWahl la garde dans son etat React) :
+ *  un appel qui ne donne QUE `wert` est alors refuse, avec son motif et la
+ *  dette qu il nomme. Deviner le libelle depuis la valeur rendrait un choix
+ *  faux sans le dire. */
+const selectSetzen = async (page, wo, nth, { wert = null, text = null, genau = false, sek = null } = {}) => {
+  const sekWurzel = sek ? { sel: ".sec", textSel: ".sec-h > .sec-n", text: sek } : null;
+  const cible = nth == null
+    ? { sel: wo, innerhalb: sekWurzel, index: 0, sichtbar: true }
+    : (sekWurzel ? { innerhalb: { ...sekWurzel, innen: wo }, index: nth }
+                 : { innerhalb: wo, index: nth });
+
+  const f = await wahlFinden(page, cible);
+  if (!f.ok) return { ok: false, art: f.art || null, grund: f.grund };
+  if (f.art === "hauswahl" && text == null && wert != null) {
+    return { ok: false, art: "hauswahl",
+      grund: `l appel ne donne que la valeur « ${wert} » et ${wo} est une JosanWahl (clause 459) : la feuille de la maison ne porte que des libelles, la valeur d une option n existe pas dans le DOM. DETTE : passer le `
+        + `nom attendu (\`text\`) a selectSetzen, ou poser la valeur sur l option de JosanWahl` };
   }
-  const direkt = nth == null;
-  const c = direkt ? wurzel : wurzel.querySelector(wo);
-  if (!c) return { ok: false, grund: `conteneur « ${wo} » absent${sek ? ` dans la section « ${sek} »` : ""}` };
-  const els = direkt
-    ? [...wurzel.querySelectorAll(wo)].filter((e) => e.tagName === "SELECT" && e.getBoundingClientRect().height > 0)
-    : [...c.querySelectorAll("select")].filter((e) => e.getBoundingClientRect().height > 0);
-  const el = direkt ? els[0] : els[nth];
-  if (!el) return { ok: false, grund: direkt
-    ? `aucun select visible pour « ${wo} »`
-    : `select #${nth} absent (${els.length} vu(s)) dans « ${wo} »` };
-  const optionen = [...el.options].map((x) => ({ wert: x.value, text: String(x.text || "").trim() }));
-  //  UN PICTOGRAMME N EST PAS UN NOM (17.09, 3e tour — le faux rouge de S91).
-  //  `UnterkunftVertraege` ecrit (chercher `🏠 {u.name}`) `<option value={u.id}>🏠 {u.name}</option>`.
-  //  L egalite stricte contre le nom du cahier (« VT2609-U01 Mannheim »)
-  //  echouait donc sur le seul 🏠, et le refus disait « aucune option nommee
-  //  exactement … » : un format qui ne colle pas se lit comme une absence.
-  //  On compare AUSSI le texte prive de son pictogramme de tete. C est
-  //  toujours une EGALITE ENTIERE — un homonyme n y passe pas plus qu avant.
-  const ohne = (s) => n(s).replace(/^[^\p{L}\p{N}]+/u, "").trim();
-  let opt = null;
-  if (wert != null) opt = [...el.options].find((x) => x.value === String(wert));
-  if (!opt && text != null) {
-    opt = [...el.options].find((x) => n(x.text) === n(text) || ohne(x.text) === ohne(text));
-    if (!opt && !genau) opt = [...el.options].find((x) => n(x.text).includes(n(text)));
+  const ziel = text != null ? (wert != null ? { wert, text } : text) : { wert };
+  const r = await waehlen(page, null, cible, ziel, { genau });
+  if (!r.ok) {
+    return { ok: false, art: r.art || null, grund: r.grund, optionen: r.optionen || undefined };
   }
-  if (!opt) return { ok: false, grund: `aucune option ${wert != null ? `de valeur « ${wert} »` : ""}${wert != null && text != null ? " ni " : ""}${text != null ? `nommee exactement « ${text} »` : ""}`, optionen };
-  const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-  el.scrollIntoView({ block: "center", behavior: "instant" });
-  setter.call(el, opt.value);
-  el.dispatchEvent(new Event("change", { bubbles: true }));
-  return { ok: true, gewaehlt: String(opt.text || "").trim(), gelesen: el.value, optionen };
-}, { wo, nth, wert, text, genau, sek });
+  const nach = await lireWahl(page, cible);
+  return { ok: true, art: r.art, gewaehlt: r.text, treffer: r.treffer,
+    gelesen: nach.ok ? (nach.wert !== null ? nach.wert : nach.text) : null,
+    optionen: r.art === "nativ" && nach.ok ? nach.optionen : undefined };
+};
 
 // ============================================================
 //  LA TABLE DES GESTES — dans l ordre des pages du document. Chaque geste est

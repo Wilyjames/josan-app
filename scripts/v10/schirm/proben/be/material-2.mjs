@@ -220,7 +220,8 @@ const materialDa = (page) => page.evaluate(() => {
   if (!tb) return null;
   const btns = [...tb.querySelectorAll(".seg2 button")];
   return { anzahl: btns.length, gewaehlt: btns.findIndex((b) => b.classList.contains("on")),
-    beschriftungen: btns.map((b) => n(b.innerText)), wochenwahl: !!document.querySelector(".wp select") };
+    beschriftungen: btns.map((b) => n(b.innerText)), // CLAUSE 459 : les DEUX formes comptent.
+    wochenwahl: !!document.querySelector(".wp select, .wp .jw-knopf") };
 });
 
 async function zumMaterial(page, o) {
@@ -316,6 +317,15 @@ async function positionSetzen(page, bi, zi, feld, wert) {
     const el = td ? td.querySelector("input, select") : null;
     if (!el) return { ok: false, grund: "le champ n est pas dans la cellule" };
     el.scrollIntoView({ block: "center", behavior: "instant" });
+    // CLAUSE 459 — une JosanWahl est un BOUTON : le setter de
+    // HTMLInputElement y poserait une propriete "value" que personne ne lit,
+    // et ce poseur rendrait VRAI pour un geste qui n a rien fait. On LEVE,
+    // avec le motif et le bon outil (_hauswahl.mjs).
+    if (el.classList && (el.classList.contains("jw-knopf") || el.classList.contains("jw"))) {
+      throw new Error("CLAUSE 459 : l element vise est une liste de choix de la maison (JosanWahl), pas un champ. "
+        + "Sa valeur ne se pose pas par un setter : il faut ouvrir sa feuille et cliquer une option. "
+        + "Appeler waehlen()/lireWahl() de scripts/v10/schirm/proben/_hauswahl.mjs.");
+    }
     if (el.tagName === "SELECT") {
       const opt = [...el.options].find((x) => x.value === String(wert));
       if (!opt) return { ok: false, grund: `la valeur « ${wert} » n est pas offerte par le selecteur`,
@@ -1045,6 +1055,15 @@ async function sheetFeld(page, was, wert, idx = 0) {
     else if (was === "notiz") el = [...form.querySelectorAll("input.inp")].filter((x) => x.type === "text").pop();
     if (!el) return { ok: false, grund: `le champ « ${was} » (n° ${idx}) n est pas dans le formulaire` };
     el.scrollIntoView({ block: "center", behavior: "instant" });
+    // CLAUSE 459 — une JosanWahl est un BOUTON : le setter de
+    // HTMLInputElement y poserait une propriete "value" que personne ne lit,
+    // et ce poseur rendrait VRAI pour un geste qui n a rien fait. On LEVE,
+    // avec le motif et le bon outil (_hauswahl.mjs).
+    if (el.classList && (el.classList.contains("jw-knopf") || el.classList.contains("jw"))) {
+      throw new Error("CLAUSE 459 : l element vise est une liste de choix de la maison (JosanWahl), pas un champ. "
+        + "Sa valeur ne se pose pas par un setter : il faut ouvrir sa feuille et cliquer une option. "
+        + "Appeler waehlen()/lireWahl() de scripts/v10/schirm/proben/_hauswahl.mjs.");
+    }
     if (el.tagName === "SELECT") {
       const opt = [...el.options].find((o) => o.value === String(wert));
       if (!opt) return { ok: false, grund: `la valeur « ${wert} » n est pas offerte`,

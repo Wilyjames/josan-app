@@ -88,6 +88,9 @@ import { DATENSATZ, hatBetrag, warten, schreibungenAbwarten } from "../_vt2609-k
 // `mitarbeiter-vorschuss` (« UN VORSCHUSS NEUF »).
 import { SCHLUSS_PHASE } from "./_verwaltung-gemeinsam.mjs";
 import { stagingWache } from "./_master-gemeinsam.mjs";
+// CLAUSE 459 — le selecteur de la maison : il lit la FORME de la liste de
+// choix, joue le geste de cette forme, et la NOMME dans son verdict.
+import { waehlen, lireWahl, wahlOptionenLesen } from "../_hauswahl.mjs";
 
 // ------------------------------------------------------------------
 //  LES OUTILS DE CE LOT. Ils vivent ici et nulle part ailleurs : aucun
@@ -207,9 +210,22 @@ async function antraegeGrid(page) {
  *  est donc DECLAREE dans la page, une fois, par le canal normal de
  *  puppeteer. On la repose avant chaque usage : un rechargement (le lien
  *  profond ?mat=) efface `window`. */
+/** LE FORMULAIRE DU SCHICHT-TAUSCH : aucune ancre, mais une classe de
+ *  section stable (MaSonstigeAntraege.jsx l.354). */
+const TAUSCH_FORM = "section.sec.antrag-einzeln.tausch .fp-form";
+
 const setzerInstallieren = (page) => page.evaluate(() => {
   window.__beSetze = (el, wert) => {
     if (!el) return false;
+    // CLAUSE 459 — une JosanWahl est un BOUTON : le setter de
+    // HTMLInputElement y poserait une propriete "value" que personne ne lit,
+    // et ce poseur rendrait VRAI pour un geste qui n a rien fait. On LEVE,
+    // avec le motif et le bon outil (_hauswahl.mjs).
+    if (el.classList && (el.classList.contains("jw-knopf") || el.classList.contains("jw"))) {
+      throw new Error("CLAUSE 459 : l element vise est une liste de choix de la maison (JosanWahl), pas un champ. "
+        + "Sa valeur ne se pose pas par un setter : il faut ouvrir sa feuille et cliquer une option. "
+        + "Appeler waehlen()/lireWahl() de scripts/v10/schirm/proben/_hauswahl.mjs.");
+    }
     const proto = el.tagName === "SELECT" ? window.HTMLSelectElement.prototype
       : el.tagName === "TEXTAREA" ? window.HTMLTextAreaElement.prototype : window.HTMLInputElement.prototype;
     Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(wert));
@@ -871,17 +887,23 @@ export const GESTE = {
     });
     if (entre !== "ok") return { statut: "BLOCKED", lu: null, grund: "entree « 🔄 Schicht-Tausch » (button.kf-entry.antr-tausch) absente de la grille" };
 
-    const forme = await bis(page, () => page.evaluate(() => {
-      const s = document.querySelector("section.sec.antrag-einzeln.tausch .fp-form");
-      if (!s) return null;
-      const n = (t) => String(t || "").replace(/\s+/g, " ").trim();
-      const sel = [...s.querySelectorAll("select")];
-      return {
-        selects: sel.length,
-        schichten: sel[0] ? [...sel[0].options].filter((x) => !x.disabled).map((x) => ({ v: x.value, t: n(x.text) })) : [],
-        kollegen: sel[1] ? [...sel[1].options].filter((x) => !x.disabled).map((x) => ({ v: x.value, t: n(x.text) })) : [],
-      };
-    }), { sekunden: 15 });
+    // CLAUSE 459 — les deux listes du formulaire sont des JosanWahl
+    // (MaSonstigeAntraege.jsx l.224 et l.233) : leurs options n existent dans
+    // le DOM qu une fois la feuille OUVERTE, et leur valeur n y est pas. Le
+    // releve ouvre donc chaque feuille et la referme, et chaque option porte
+    // son RANG (`i`) — la seule clef qui vaille des deux cotes. `v` garde son
+    // nom pour les appelants, et vaut null sur cette forme : un champ qui ne
+    // peut plus dire la valeur le DIT.
+    const forme = await bis(page, async () => {
+      const da = await page.evaluate((sel) => !!document.querySelector(sel), TAUSCH_FORM);
+      if (!da) return null;
+      const a = await wahlOptionenLesen(page, { innerhalb: TAUSCH_FORM, index: 0 });
+      const b = await wahlOptionenLesen(page, { innerhalb: TAUSCH_FORM, index: 1 });
+      if (!a.ok || !b.ok) return null;
+      const offen = (r) => r.optionen.map((x, i) => ({ i, v: x.wert, t: x.text, gesperrt: !!x.gesperrt }))
+        .filter((x) => !x.gesperrt);
+      return { selects: 2, art: a.art, schichten: offen(a), kollegen: offen(b) };
+    }, { sekunden: 15 });
     if (!forme) return { statut: "BLOCKED", lu: null, grund: "le formulaire « SCHICHT-TAUSCH BEANTRAGEN » (.antrag-einzeln.tausch .fp-form) ne se rend pas" };
     if (!forme.schichten.length)
       return { statut: "BLOCKED", lu: forme, grund: "aucune Schicht choisissable cette semaine (le <select> « Welche Schicht » n offre que son invite disabled) : l homme n a pas de Schicht qui a lieu dans la semaine de l horloge" };
@@ -968,21 +990,26 @@ export const GESTE = {
 
     const mark = marke("TAUSCH");
     await setzerInstallieren(page);
-    const rempli = await page.evaluate((args) => {
-      const s = document.querySelector("section.sec.antrag-einzeln.tausch .fp-form");
-      if (!s) return "formulaire_absent";
-      const sel = [...s.querySelectorAll("select")];
-      const ta = s.querySelector("textarea.inp.ta");
-      if (!sel[0] || !sel[1] || !ta) return "champs_absents";
-      window.__beSetze(sel[0], args.schicht);
-      window.__beSetze(sel[1], args.kollege);
-      window.__beSetze(ta, args.text);
-      return "ok";
+    // CLAUSE 459 — les deux choix passent par leur RANG, lu dans le releve
+    // juste au-dessus ; la note reste un champ, et son setter ne change pas.
+    const wSchicht = await waehlen(page, null, { innerhalb: TAUSCH_FORM, index: 0 }, ziel.i, { marke: "tausch_schicht" });
+    const wKollege = wSchicht.ok
+      ? await waehlen(page, null, { innerhalb: TAUSCH_FORM, index: 1 }, kollegeZiel.i, { marke: "tausch_kollege" })
+      : { ok: false, grund: "la Schicht n a pas ete posee" };
     // La Schicht visee ferme le motif, entre crochets : la carte ne montre
     // pas `schichtRef`, et le tour suivant doit savoir quelle case ce depot
     // tient (schichtImMotiv).
-    }, { schicht: ziel.v, kollege: kollegeZiel.v, text: `Tausch-Wunsch ${mark} mit ${M02_NAME} [${ziel.t}]` });
-    if (rempli !== "ok") return { statut: "BLOCKED", lu: forme, grund: `formulaire du Tausch : ${rempli}` };
+    const rempli = !wSchicht.ok ? `liste « Welche Schicht » : ${wSchicht.grund}`
+      : !wKollege.ok ? `liste « Tausch mit » : ${wKollege.grund}`
+        : await page.evaluate((args) => {
+          const s = document.querySelector(args.form);
+          if (!s) return "formulaire_absent";
+          const ta = s.querySelector("textarea.inp.ta");
+          if (!ta) return "champs_absents";
+          window.__beSetze(ta, args.text);
+          return "ok";
+        }, { form: TAUSCH_FORM, text: `Tausch-Wunsch ${mark} mit ${M02_NAME} [${ziel.t}]` });
+    if (rempli !== "ok") return { statut: "BLOCKED", lu: { forme, wSchicht, wKollege }, grund: `formulaire du Tausch : ${rempli}` };
     await warten(400);
 
     // LE COLLEGUE NOMME, RELU DANS LE FORMULAIRE AVANT L ENVOI : la moitie
@@ -990,16 +1017,18 @@ export const GESTE = {
     // « Tausch mit » est CONTROLE par React : une valeur que l etat n a pas
     // prise retombe sur l invite vide au rendu suivant. Sa valeur et le nom
     // de l option choisie sont des DONNEES (un id, un nom), jamais traduites.
-    const kollegeImFormular = await page.evaluate(() => {
-      const s = document.querySelector("section.sec.antrag-einzeln.tausch .fp-form");
-      const sel = s ? [...s.querySelectorAll("select")][1] : null;
-      if (!sel) return null;
-      const opt = sel.options[sel.selectedIndex];
-      return { wert: String(sel.value || ""), name: opt ? String(opt.text || "").replace(/\s+/g, " ").trim() : "" };
-    });
-    if (!kollegeImFormular || kollegeImFormular.wert !== kollegeZiel.v) {
+    // CLAUSE 459 — la valeur n est plus lisible sur cette forme : c est le NOM
+    // affiche qui fait foi, et c est une DONNEE (un nom d homme), jamais un
+    // mot traduit. Le fait reste le meme : le collegue nomme a tenu.
+    const kollegeImFormular = await lireWahl(page, { innerhalb: TAUSCH_FORM, index: 1 });
+    const steht = kollegeImFormular.ok ? String(kollegeImFormular.text || "") : "";
+    const gutGesetzt = kollegeImFormular.ok
+      && (kollegeImFormular.art === "nativ"
+        ? kollegeImFormular.wert === kollegeZiel.v
+        : steht.replace(/\s+/g, " ").trim() === String(kollegeZiel.t || "").replace(/\s+/g, " ").trim());
+    if (!gutGesetzt) {
       return { statut: "BLOCKED", lu: { forme, kollegeImFormular },
-        grund: `le collegue choisi (« ${kollegeZiel.t} ») n a pas tenu dans le <select> « Tausch mit » : valeur relue « ${(kollegeImFormular && kollegeImFormular.wert) || ""} ». Rien n a ete envoye` };
+        grund: `le collegue choisi (« ${kollegeZiel.t} ») n a pas tenu dans la liste « Tausch mit » : relu « ${steht} »${kollegeImFormular.ok ? "" : ` (${kollegeImFormular.grund})`}. Rien n a ete envoye` };
     }
 
     const envoye = await page.evaluate(() => {
@@ -1698,19 +1727,35 @@ export const GESTE = {
     if (!modus) { await sheetSchliessen(page); return { statut: "BLOCKED", lu: cible, grund: "la feuille (.modal.ma-mat-sheet) ne s ouvre pas depuis la carte" }; }
     if (!modus.pret) { await sheetSchliessen(page); return { statut: "BLOCKED", lu: cible, grund: modus.grund }; }
 
-    const form = await bis(page, () => page.evaluate(() => {
-      const f = document.querySelector(".modal.ma-mat-sheet .fp-form");
-      if (!f) return null;
-      const sel = [...f.querySelectorAll("select")];
-      const menge = f.querySelector('input[type="number"]');
-      const datei = f.querySelector('input[type="file"]');
-      if (!sel.length || !menge || !datei) return null;
-      return { baustellen: [...sel[0].options].map((x) => x.value), menge: String(menge.value || "") };
-    }), { sekunden: 12 });
-    if (!form) { await sheetSchliessen(page); return { statut: "BLOCKED", lu: cible, grund: "le formulaire de Rückgabe (.fp-form avec ses deux <select>, sa quantite et son champ photo) ne se rend pas" }; }
-    if (!form.baustellen.includes(cible.baustelle)) {
+    // CLAUSE 459 — les deux listes de la feuille sont des JosanWahl
+    // (MaterialMaBereich.jsx l.606 et l.614). ET LEUR LIBELLE N EST PAS LEUR
+    // VALEUR : l option de Baustelle s ecrit « <nom> (<quantite>) »
+    // (l.607), tandis que sa valeur est le nom seul. La Baustelle se cherche
+    // donc par un libelle qui COMMENCE par le nom, puis se pose par son RANG
+    // — jamais par une inclusion, qui elirait « B01 » dans « B012 ».
+    const form = await bis(page, async () => {
+      const struktur = await page.evaluate(() => {
+        const f = document.querySelector(".modal.ma-mat-sheet .fp-form");
+        if (!f) return null;
+        const menge = f.querySelector('input[type="number"]');
+        const datei = f.querySelector('input[type="file"]');
+        const listen = f.querySelectorAll("select, .jw-knopf").length;
+        if (!listen || !menge || !datei) return null;
+        return { listen, menge: String(menge.value || "") };
+      });
+      if (!struktur) return null;
+      const bs = await wahlOptionenLesen(page, { innerhalb: ".modal.ma-mat-sheet .fp-form", index: 0 });
+      if (!bs.ok) return null;
+      return { art: bs.art, menge: struktur.menge,
+        optionen: bs.optionen.map((x, i) => ({ i, wert: x.wert, text: x.text })),
+        baustellen: bs.optionen.map((x) => (x.wert !== null ? x.wert : x.text)) };
+    }, { sekunden: 12 });
+    if (!form) { await sheetSchliessen(page); return { statut: "BLOCKED", lu: cible, grund: "le formulaire de Rückgabe (.fp-form avec ses deux listes de choix, sa quantite et son champ photo) ne se rend pas" }; }
+    const bsOpt = form.optionen.find((x) => x.wert === cible.baustelle)
+      || form.optionen.find((x) => String(x.text || "").trim().startsWith(cible.baustelle));
+    if (!bsOpt) {
       await sheetSchliessen(page);
-      return { statut: "BLOCKED", lu: { cible, form }, grund: `le <select> « Von welcher Baustelle? » n offre pas « ${cible.baustelle} », la Baustelle de la carte cliquee (il offre : ${form.baustellen.join(" · ") || "rien"})` };
+      return { statut: "BLOCKED", lu: { cible, form }, grund: `la liste « Von welcher Baustelle? » n offre pas « ${cible.baustelle} », la Baustelle de la carte cliquee (elle offre : ${form.optionen.map((x) => x.text).join(" · ") || "rien"})` };
     }
 
     // ON POSE LA BAUSTELLE DE LA CARTE, on ne la subit pas. La feuille est
@@ -1722,34 +1767,34 @@ export const GESTE = {
     // reste ferme et l ancre rendrait « bouton_desactive » sur un ecran ou le
     // geste etait parfaitement jouable.
     await setzerInstallieren(page);
-    const gesetzt = await page.evaluate((bs) => {
-      const f = document.querySelector(".modal.ma-mat-sheet .fp-form");
-      if (!f) return "formulaire_absent";
-      const sel = [...f.querySelectorAll("select")];
-      if (!sel[0]) return "select_baustelle_absent";
-      window.__beSetze(sel[0], bs);
-      return "ok";
-    }, cible.baustelle);
-    if (gesetzt !== "ok") { await sheetSchliessen(page); return { statut: "BLOCKED", lu: { cible, form }, grund: `formulaire de Rückgabe : ${gesetzt}` }; }
+    const RUECK_FORM = ".modal.ma-mat-sheet .fp-form";
+    const gesetzt = await waehlen(page, null, { innerhalb: RUECK_FORM, index: 0 }, bsOpt.i, { marke: "rueckgabe_baustelle" });
+    if (!gesetzt.ok) { await sheetSchliessen(page); return { statut: "BLOCKED", lu: { cible, form }, grund: `formulaire de Rückgabe, liste Baustelle : ${gesetzt.grund}` }; }
     await warten(400);
     // Garde-fou, pas un verdict : si la feuille n a pas suivi, on s arrete
     // plutot que d ecrire sur une autre Baustelle que celle qu on a choisie.
-    const steht = await page.evaluate(() => {
-      const s = document.querySelector(".modal.ma-mat-sheet .fp-form select");
-      return s ? String(s.value || "") : null;
-    });
-    if (steht !== cible.baustelle) {
+    // Sur une JosanWahl c est le LIBELLE qui se relit, et il COMMENCE par le
+    // nom de la Baustelle (« <nom> (<quantite>) ») : la comparaison est donc
+    // un debut de chaine, jamais une inclusion.
+    const gelesen = await lireWahl(page, { innerhalb: RUECK_FORM, index: 0 });
+    const steht = gelesen.ok ? (gelesen.wert !== null ? gelesen.wert : String(gelesen.text || "").trim()) : null;
+    const sitzt = gelesen.ok && (gelesen.wert !== null
+      ? gelesen.wert === cible.baustelle
+      : String(gelesen.text || "").trim().startsWith(cible.baustelle));
+    if (!sitzt) {
       await sheetSchliessen(page);
       return { statut: "BLOCKED", lu: { cible, form, steht }, grund: `la feuille refuse de se poser sur « ${cible.baustelle} » (elle reste sur « ${steht} ») : le depot partirait d une autre Baustelle que la carte cliquee` };
     }
 
-    await page.evaluate(() => {
-      const f = document.querySelector(".modal.ma-mat-sheet .fp-form");
+    await page.evaluate((sel) => {
+      const f = document.querySelector(sel);
       if (!f) return;
-      const sel = [...f.querySelectorAll("select")];
       window.__beSetze(f.querySelector('input[type="number"]'), "1");
-      if (sel[1]) window.__beSetze(sel[1], "einsatzbereit");
-    });
+    }, RUECK_FORM);
+    // « Zustand bei Rückgabe » : son premier choix est « Einsatzbereit », et
+    // les cinq libelles passent par tt() (MaterialMaBereich.jsx l.614). Le
+    // RANG 0 le designe dans toutes les langues.
+    await waehlen(page, null, { innerhalb: RUECK_FORM, index: 1 }, 0, { marke: "rueckgabe_zustand" });
     await warten(300);
 
     // La photo : le bouton d envoi reste ferme sans elle, et il le DIT

@@ -119,6 +119,15 @@ export async function setzeWert(page, sel, wert, { index = 0, wurzel = null } = 
     const el = r0 ? [...r0.querySelectorAll(sel)][index] : null;
     if (!el) return { ok: false, grund: `${sel} n°${index} absent` };
     if (el.disabled) return { ok: false, grund: `${sel} n°${index} est refuse (disabled)` };
+    // CLAUSE 459 — une JosanWahl est un BOUTON : le setter de
+    // HTMLInputElement y poserait une propriete "value" que personne ne lit,
+    // et ce poseur rendrait VRAI pour un geste qui n a rien fait. On LEVE,
+    // avec le motif et le bon outil (_hauswahl.mjs).
+    if (el.classList && (el.classList.contains("jw-knopf") || el.classList.contains("jw"))) {
+      throw new Error("CLAUSE 459 : l element vise est une liste de choix de la maison (JosanWahl), pas un champ. "
+        + "Sa valeur ne se pose pas par un setter : il faut ouvrir sa feuille et cliquer une option. "
+        + "Appeler waehlen()/lireWahl() de scripts/v10/schirm/proben/_hauswahl.mjs.");
+    }
     const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype
       : el.tagName === "SELECT" ? HTMLSelectElement.prototype : HTMLInputElement.prototype;
     el.scrollIntoView({ block: "center", behavior: "instant" });

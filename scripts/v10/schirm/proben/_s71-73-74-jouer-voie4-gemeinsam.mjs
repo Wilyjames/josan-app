@@ -92,6 +92,15 @@ async function boiteConfirmer(page, o, cle, wort = null) {
 const setVal = (sel, v) => `(() => {
   const el = document.querySelector(${JSON.stringify(sel)});
   if (!el) return false;
+  // CLAUSE 459 — une JosanWahl est un BOUTON : le setter de
+  // HTMLInputElement y poserait une propriete "value" que personne ne lit,
+  // et ce poseur rendrait VRAI pour un geste qui n a rien fait. On LEVE,
+  // avec le motif et le bon outil (_hauswahl.mjs).
+  if (el.classList && (el.classList.contains("jw-knopf") || el.classList.contains("jw"))) {
+    throw new Error("CLAUSE 459 : l element vise est une liste de choix de la maison (JosanWahl), pas un champ. "
+      + "Sa valeur ne se pose pas par un setter : il faut ouvrir sa feuille et cliquer une option. "
+      + "Appeler waehlen()/lireWahl() de scripts/v10/schirm/proben/_hauswahl.mjs.");
+  }
   const proto = el.tagName === "SELECT" ? window.HTMLSelectElement.prototype : window.HTMLInputElement.prototype;
   const setter = Object.getOwnPropertyDescriptor(proto, "value").set;
   setter.call(el, ${JSON.stringify(v)});
