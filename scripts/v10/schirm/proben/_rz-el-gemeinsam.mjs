@@ -500,6 +500,76 @@ export async function wochenKopfVoll(page) {
     wochenArt: w.art || null, wochenGrund: w.da ? null : w.grund };
 }
 
+// ============================================================
+//  LAUF 3 · jour 1 (09.10.2026) — POURQUOI IL N'Y A PAS DE CHAMP DE DATE.
+//
+//  Le 26.11, onze gestes sur seize ont rendu le MÊME refus : « la colonne du
+//  2026-11-26 n'est plus affichée : aucun champ de date pour créer la
+//  semaine ». Ce motif ne dit pas sa cause, et elles sont au moins quatre,
+//  qui ne se corrigent pas du tout de la même façon :
+//    · on n'est plus sur l'écran du plan (`.wp` absent) — la navigation a
+//      emporté la recette, c'est un défaut d'INSTRUMENT ;
+//    · le plan est en lecture seule (`.addweek` n'est rendu que
+//      `{!nurLesen}`, App.jsx l.10791) — mois clos ou droit manquant, c'est
+//      un défaut de MONDE ;
+//    · une feuille de JosanWahl est restée OUVERTE : elle se pose en fixe
+//      au-dessus de la page ([[une-feuille-absolue-dans-une-section-a-
+//      overflow-cache-se-coupe]]) et couvre la barre du plan — INSTRUMENT ;
+//    · le champ est là mais un dialogue le couvre.
+//  Un refus qui ne distingue pas ces quatre-là envoie chercher la faute au
+//  hasard ([[refus-motif-obligatoire]], [[cause-de-l-inconnu-se-distingue]]).
+//
+//  Ce relevé ne touche à rien : il REGARDE, et nomme ce qu'il voit.
+// ============================================================
+export const wocheWarumKeinFeld = (page) => page.evaluate(() => {
+  const vu = (s) => document.querySelector(s);
+  const sichtbar = (e) => {
+    if (!e) return false;
+    const r = e.getBoundingClientRect();
+    if (!r.width || !r.height) return false;
+    const st = getComputedStyle(e);
+    return st.visibility !== "hidden" && st.display !== "none" && Number(st.opacity) > 0.01;
+  };
+  const feld = vu(".addweek input[type=date]") || vu("input[type=date]");
+  // Ce qui occupe le point du champ : si ce n'est pas lui ni un de ses
+  // parents, quelque chose le couvre — on NOMME le couvreur.
+  let couvreur = null;
+  if (feld) {
+    const r = feld.getBoundingClientRect();
+    const dessus = document.elementFromPoint(r.left + r.width / 2, r.top + r.height / 2);
+    if (dessus && dessus !== feld && !feld.contains(dessus) && !dessus.contains(feld)) {
+      couvreur = (dessus.tagName.toLowerCase() + (dessus.className ? "." + String(dessus.className).split(/\s+/).slice(0, 3).join(".") : ""));
+    }
+  }
+  const feuilleOuverte = [...document.querySelectorAll('.jw-knopf[aria-expanded="true"]')]
+    .map((k) => (k.closest("[class]") || k).className).slice(0, 4);
+  return {
+    plan: !!vu(".wp"),                       // l'écran du plan est-il là ?
+    kopfzeile: !!vu(".wm .wm-kopfzeile"),
+    addweek: !!vu(".addweek"),               // absent ⇒ nurLesen (lecture seule)
+    feld: !!feld,
+    feldSichtbar: sichtbar(feld),
+    couvreur,
+    feuilleOuverte,
+    dialog: [...document.querySelectorAll('[role="dialog"], .modal, .sheet')].filter(sichtbar).length,
+    nurLesenIndice: !vu(".addweek") && !!vu(".wp"),
+  };
+});
+
+/** Pure : la phrase du refus, à partir du relevé ci-dessus. */
+export function motifKeinDatumFeld(d) {
+  if (!d) return "aucun champ de date pour créer la semaine (relevé indisponible)";
+  if (!d.plan) return "aucun champ de date : on n'est plus sur l'écran du plan (`.wp` absent) — la navigation a emporté la recette";
+  if (d.feuilleOuverte && d.feuilleOuverte.length) {
+    return `aucun champ de date : une feuille de JosanWahl est restée ouverte (${d.feuilleOuverte.join(", ")}) et couvre la barre du plan`;
+  }
+  if (!d.addweek) return "aucun champ de date : la barre `.addweek` n'est pas rendue — le plan est en LECTURE SEULE (nurLesen : mois clos, ou droit manquant), ce n'est pas la recette qui manque";
+  if (d.feld && d.couvreur) return `le champ de date existe mais « ${d.couvreur} » le couvre`;
+  if (d.feld && !d.feldSichtbar) return "le champ de date existe mais n'est pas visible (largeur ou hauteur nulle)";
+  if (!d.feld) return "la barre `.addweek` est là mais ne porte aucun input[type=date]";
+  return "le champ de date est là et visible, et pourtant il ne se remplit pas";
+}
+
 export async function wocheSichern(page, o, tag) {
   const soll = wochenTage(tag);
   const montag = montagVon(tag);
@@ -532,11 +602,27 @@ export async function wocheSichern(page, o, tag) {
   // 2) Elle n'existe pas : on la crée. Le champ est un input[type=date],
   //    donc « 2026-09-21 » (DatumFeld.jsx l.85). Deux écrans le portent :
   //    la barre du plan (`.addweek`) et l'écran vide « Noch keine Woche ».
+  //
+  //    09.10.2026 (LAUF 3, jour 1) — LA FEUILLE SE REFERME D'ABORD. La boucle
+  //    ci-dessus ouvre la feuille du sélecteur à chaque essai et ne la referme
+  //    que sur un échec de `wahlSetzen` (le `break`). Quand elle a épuisé
+  //    toutes les options sans trouver la semaine, on arrivait ici feuille
+  //    OUVERTE : posée en fixe au-dessus de la page, elle couvre la barre du
+  //    plan, et le champ de date devenait introuvable alors qu'il était là.
+  await wahlZu(page, ".wp .jw-knopf");
+  await o.attendre(200);
+  kopf = await wochenKopf(page);
+  if (passt(kopf)) return { ok: true, wie: "feuille du sélecteur refermée", kopf };
+
   const leer = kopf.leer;
   const wurzel = leer ? null : ".addweek";
   let gesetzt = await feldSetzen(page, `${leer ? "" : ".addweek "}input[type=date]`, montag);
   if (gesetzt !== true) gesetzt = await feldSetzen(page, "input[type=date]", montag);
-  if (gesetzt !== true) return { ok: false, wie: "aucun champ de date pour créer la semaine", kopf };
+  if (gesetzt !== true) {
+    // Le refus DIT sa cause : écran, lecture seule, feuille ouverte, couvreur.
+    const d = await wocheWarumKeinFeld(page);
+    return { ok: false, wie: motifKeinDatumFeld(d), kopf, diagnose: d };
+  }
   await o.attendre(400);
   const geklickt = leer
     ? await klickSelektor(page, "button", { text: "Woche anlegen" })
@@ -544,7 +630,17 @@ export async function wocheSichern(page, o, tag) {
   await o.attendre(2500);
   kopf = await wochenKopf(page);
   if (passt(kopf)) return { ok: true, wie: `semaine créée (lundi ${montag})`, kopf, geklickt };
-  return { ok: false, wie: `semaine ${montag} ni trouvée ni créée`, kopf, geklickt };
+  // 09.10.2026 — le refus porte les QUANTIÈMES LUS contre les attendus : sans
+  // eux, « ni trouvée ni créée » ne distingue pas un en-tête vide (lecture
+  // morte) d'un en-tête qui montre une AUTRE semaine (mauvaise sélection).
+  return {
+    ok: false,
+    wie: `semaine ${montag} ni trouvée ni créée — en-tête ${kopf.da ? "présent" : "ABSENT"},`
+      + ` quantièmes lus [${(kopf.tage || []).join(", ")}] au lieu de [${soll.join(", ")}]`
+      + `, semaine affichée « ${kopf.gewaehltText || ""} »`,
+    kopf,
+    geklickt,
+  };
 }
 
 // ------------------------------------------------------------
