@@ -437,6 +437,14 @@ describe("④ l'écran est dessiné : téléphone, bureau, deux thèmes", () => 
       if (dures.length === 0) continue;          // tout aux jetons : pas de jumelle due
       // Le sélecteur peut fermer la règle (`{`) ou en partager une avec ses
       // voisins (`,`) : les deux disent qu'il a bien son état sombre.
+      // LA 7 BIS AVAIT POSE SA PROPRE VERSION DE CETTE MEME IDEE (35bb0d3c2,
+      // 7 h 05) et c est la forme CI-DESSUS qui est retenue (decision 456),
+      // pour quatre raisons mesurees : elle couvre treize proprietes de
+      // couleur au lieu de quatre ; elle cherche la regle DANS LE BLOC D1 et
+      // non dans toute la feuille, ce que ce fichier s interdit depuis la
+      // lecon du 30.09 ecrite plus haut ; elle ne reclame pas de jumelle a
+      // une regle qui ne porte AUCUNE couleur ; et elle dit QUELLE propriete
+      // est en faute au lieu d un oui ou non. Son temoin positif est en bas.
       expect(bloc, `${nom} écrit une couleur hors jeton (${dures.join(", ")}) sans état sombre`)
         .toMatch(new RegExp("\\[data-theme=dark\\][^\\n]*\\" + nom + "[,{]"));
     }

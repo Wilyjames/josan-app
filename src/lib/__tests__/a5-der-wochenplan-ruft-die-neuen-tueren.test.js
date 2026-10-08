@@ -133,7 +133,9 @@ describe("UNITÉ · les portes rendent ce que l'écran doit écrire", () => {
 describe("CHAÎNE · le Wochenplan appelle les portes là où le fait arrive", () => {
   it("les trois portes sont importées depuis leur module", () => {
     expect(APP).toContain("nachDuplikationReindexieren,");
-    expect(APP).toContain("DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER }");
+    // 08.10.2026 · Wortlaut 455, lot E : la meme ligne importe aussi
+    // nachZeilenLoeschungReindexieren ; les deux portes y restent.
+    expect(APP).toMatch(/DUPLIKATION_PIPE_SPEICHER, DUPLIKATION_SCHICHT_SPEICHER(?:, nachZeilenLoeschungReindexieren)? \} from "\.\.\/lib\/baustelleCascade\.js"/);
     // ============================================================
     //  29.09.2026, MISSION B4 — LA FIN DE LIGNE N'EST PLUS ÉPINGLÉE.
     //
@@ -187,7 +189,8 @@ describe("CHAÎNE · le Wochenplan appelle les portes là où le fait arrive", (
   });
 
   it("la copie de semaine passe par wocheMitNeuenSids", () => {
-    expect(APP).toContain("const w=wocheMitNeuenSids({tag,monday:nmon.toISOString(),blocks});");
+    // 08.10.2026 · Wortlaut 455, lot E : la copie emporte aussi l'ordre des lignes.
+    expect(APP).toContain("const w=wocheMitNeuenSids({tag,monday:nmon.toISOString(),blocks,...(rf?{reihenfolge:rf}:{})});");
   });
 
   it("la ligne de matériel du Wochenplan porte le champ Box, et lui seul pour un ATWS", () => {

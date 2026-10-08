@@ -69,7 +69,8 @@ describe("n°141 · ce que la ligne du plan lit vraiment", () => {
     // `auto.status` est calculé depuis les mouvements ; `m.status` est le
     // choix humain. L'option par défaut montre le premier, la valeur
     // sélectionnée porte le second.
-    expect(APP).toMatch(/<select className="inp cell" value=\{m\.status\|\|""\}/);
+    // 08.10.2026 · Wortlaut 459 : la liste native est devenue <JosanWahl>, meme valeur.
+    expect(APP).toMatch(/<(?:select|JosanWahl) className="inp cell" value=\{m\.status\|\|""\}/);
     expect(APP).toMatch(/\{tt\("Automatisch"\)\}: \{tt\(auto\.status\)\}/);
   });
 

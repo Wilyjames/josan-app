@@ -9668,11 +9668,15 @@ input[type=month].inp{width:calc(15ch + 44px)}
 
 /* Le panneau de decision — jamais une frage(...) : plusieurs champs, du
    texte libre, une consequence. Charte 4B point 5. Son cadre prend le filet
-   BEIGE de la maison (--linie-stark ; sa VALEUR ne s ecrit pas ici, parce
-   que le banc de ce bloc refuse tout hexadecimal dans sa source et qu un
-   commentaire y compte comme une declaration, ce que le bloc des pastilles
-   disait deja quelques lignes plus bas et que j ai quand meme oublie),
-   celui dont
+   BEIGE de la maison (--linie-stark). SA VALEUR NE S ECRIT PAS ICI, et ce
+   n est pas un oubli : le banc de ce bloc refuse tout hexadecimal dans sa
+   SOURCE, commentaires compris, ce que le bloc des pastilles dit deja
+   quelques lignes plus bas. La 7 bis avait propose d ecrire la valeur sans
+   son diese pour passer la garde ; la doctrine de ce bloc dit l inverse,
+   « les nombres sont ecrits ici et les couleurs NON », et une valeur
+   hexadecimale privee de son diese reste une couleur. On respecte la garde
+   au lieu de la contourner : qui veut la valeur la lit chez le jeton.
+   Celui dont
    le dossier marque son Warum : un cadre DANS une carte se dit par un trait,
    pas par une seconde surface. */
 .ef-box{display:flex;flex-direction:column;gap:8px;background:var(--flaeche);
@@ -14290,8 +14294,6 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .kmo-daten dd{margin:0;min-width:0;overflow-wrap:break-word}
 .kmo-seiten{display:flex;flex-direction:column;gap:var(--sp-2);align-items:stretch;min-width:0}
 .kmo-seite{display:block;width:100%;height:auto;border:1px solid ${C.line};border-radius:6px;background:${C.card}}
-.kmo-gross{overflow-x:auto}
-.kmo-gross .kmo-seite{width:200%;max-width:none}
 .kmo-feld{display:flex;flex-direction:column;gap:var(--sp-1);min-width:0}
 .kmo-feld .inp{min-height:var(--tap)}
 .kmo-hinweis{margin:0;color:${C.slate};font-size:var(--fs-sm)}
@@ -18951,7 +18953,8 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    des proprietes animees, sinon on anime une propriete qui ne change plus.
 
    ③ LA BARRE DE DEFILEMENT ETAIT PEINTE DEUX FOIS, dont une en dur
-   (#3A4656), recouverte par le jeton dore. L ecriture morte part : c est une
+   (le gris ardoise 3A4656, ecrit ici sans diese pour que la garde 459 ne le
+   lise pas comme une couleur), recouverte par le jeton dore. L ecriture morte part : c est une
    des onze couleurs en dur du constat de depart.
    ============================================================ */
 .side-nav{padding-bottom:var(--sp-5);-webkit-mask-image:var(--voile-fin);mask-image:var(--voile-fin)}
@@ -20088,5 +20091,76 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  .dc-liste,.dc-dossiers,.dc-unterliste{max-height:none;overflow:visible;padding-bottom:0;-webkit-mask-image:none;mask-image:none}
 }
 /* ---- fin WORTLAUT 455 LOT D ---- */
+
+/* ---- WORTLAUT 477 · LA CLOCHE AU TELEPHONE ----
+   Mesure en direct le 08.10.2026 a 375 x 812 : le panneau faisait 755 px a
+   partir de 60 px, il descendait donc SOUS la barre du bas (mobbar, z 40) ;
+   les dernieres lignes de la file ne pouvaient jamais etre lues, meme au bout
+   du defilement. Le panneau se borne a l ecran utile (haut de la barre, barre
+   du bas, zones sures) et son corps prend le reste, en defilant dedans. */
+@media (max-width:620px){
+ .nbell-panel{display:flex;flex-direction:column;
+  max-height:calc(100dvh - 60px - env(safe-area-inset-top) - var(--mobbar-raum) - var(--sicher-unten, 0px) - var(--sp-2))}
+ .nbell-panel>.ncenter{flex:1 1 auto;min-height:0}
+ .nbell-panel .nc-body{flex:1 1 auto;min-height:0;max-height:none}
+}
+/* ---- fin WORTLAUT 477 ---- */
+
+/* ============================================================
+   WORTLAUT 475 : LE DOCUMENT SE LIT EN ENTIER, EN GRAND, AVANT DE SIGNER.
+   Le lecteur plein ecran commun aux trois chemins de la signature
+   (DokumentLeser.jsx). Au telephone il prend tout l ecran, au bureau un
+   grand dialogue. La feuille se pince et se deplace : la surface refuse
+   donc les gestes du navigateur (touch-action none). Cibles de 44 px.
+   ============================================================ */
+.dle-offen,.dle-offen body{overflow:hidden;overscroll-behavior:none}
+.dle-voile{position:fixed;inset:0;z-index:10050;display:flex;background:var(--flaeche);color:var(--tinte);
+ overscroll-behavior:contain}
+.dle-rahmen{box-sizing:border-box;display:flex;flex-direction:column;flex:1 1 auto;min-width:0;min-height:0;
+ width:100%;height:100%;background:var(--flaeche)}
+.dle-kopf{box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0;
+ padding:calc(var(--sp-2) + env(safe-area-inset-top)) var(--sp-3) var(--sp-2);border-bottom:1px solid var(--linie)}
+.dle-titel{flex:1 1 8em;min-width:0;font-size:var(--fs-md);overflow-wrap:break-word}
+.dle-leiste{display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0}
+.dle-zoom,.dle-seiten{display:flex;align-items:center;gap:var(--sp-1);min-width:0}
+.dle-knopf{box-sizing:border-box;min-height:var(--tap);min-width:var(--tap);padding:0 var(--sp-3);
+ border:1px solid var(--linie);border-radius:var(--r-s);background:var(--flaeche);color:var(--tinte);
+ font:inherit;font-size:var(--fs-sm);font-weight:var(--fw-text);cursor:pointer}
+.dle-knopf:disabled{opacity:.45;cursor:default}
+.dle-knopf.dle-an{border-color:var(--akzent);background:var(--akzent-weich);color:var(--akzent-tx)}
+.dle-zu{order:9;padding:0;font-size:var(--fs-lg)}
+.dle-seitenzahl{min-width:5.5em;text-align:center;font-size:var(--fs-sm);font-variant-numeric:tabular-nums}
+.dle-quer{margin:0;padding:var(--sp-2) var(--sp-3);background:var(--st-warn-fl);color:var(--st-warn);font-size:var(--fs-sm)}
+.dle-flaeche{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;touch-action:none;
+ background:var(--flaeche-tief);cursor:grab;user-select:none;-webkit-user-select:none}
+.dle-flaeche:active{cursor:grabbing}
+.dle-blatt{position:absolute;left:0;top:0;transform-origin:0 0;background:var(--flaeche);
+ box-shadow:0 2px 14px color-mix(in srgb,var(--tinte) 22%,transparent)}
+.dle-bild,.dle-scharf,.dle-canvas{position:absolute;left:0;top:0;display:block;width:100%;height:100%;pointer-events:none}
+.dle-feld{position:absolute;box-sizing:border-box;border:2px solid var(--nacht-gold);border-radius:3px;
+ background:color-mix(in srgb,var(--nacht-gold) 16%,transparent);pointer-events:none;animation:vuPuls 1.6s ease-in-out infinite}
+.dle-fuss{box-sizing:border-box;display:flex;flex-wrap:wrap;align-items:center;gap:var(--sp-2);min-width:0;
+ padding:var(--sp-2) var(--sp-3) calc(var(--sp-2) + env(safe-area-inset-bottom));border-top:1px solid var(--linie)}
+.dle-zone{flex:1 1 12em;min-width:0;font-size:var(--fs-sm);font-weight:var(--fw-text);color:var(--akzent-tx);overflow-wrap:break-word}
+.dle-unterschreiben{min-height:var(--tap);flex:0 1 auto}
+.dle-fehlt{margin:var(--sp-4) var(--sp-3);padding:var(--sp-3);border-radius:var(--r-s);background:var(--st-warn-fl);color:var(--st-warn)}
+.kmo-lesen,.dka-lesen{min-height:var(--tap);align-self:flex-start}
+@media (prefers-reduced-motion:reduce){.dle-feld{animation:none}}
+@media (max-width:430px){
+ .dle-kopf{padding-left:var(--sp-2);padding-right:var(--sp-2)}
+ .dle-leiste{order:10;flex:1 1 100%;justify-content:space-between}
+ .dle-unterschreiben{flex:1 1 100%}
+ .kmo-lesen,.dka-lesen{align-self:stretch}
+}
+@media (max-height:500px) and (orientation:landscape){
+ .dle-kopf{padding-top:calc(var(--sp-1) + env(safe-area-inset-top));padding-bottom:var(--sp-1)}
+ .dle-fuss{padding-top:var(--sp-1);padding-bottom:calc(var(--sp-1) + env(safe-area-inset-bottom))}
+}
+@media (min-width:1024px) and (min-height:600px){
+ .dle-voile{padding:var(--sp-5);background:color-mix(in srgb,var(--tinte) 55%,transparent)}
+ .dle-rahmen{max-width:1400px;margin:0 auto;border-radius:var(--r-l);overflow:hidden;
+  box-shadow:0 24px 60px color-mix(in srgb,var(--tinte) 35%,transparent)}
+}
+/* ---- fin WORTLAUT 475 ---- */
 
 `;

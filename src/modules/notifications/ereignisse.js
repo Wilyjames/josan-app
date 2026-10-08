@@ -245,16 +245,71 @@ export function schichtProblemNotif(baustelle, { tag = "", grund = null, ziel = 
   };
 }
 
+// ============================================================
+//  08.10.2026 · Wortlaut 477 — UNE CLÉ STABLE PAR FAIT, ET SON RETRAIT.
+//
+//  L'audit des cloches (docs/AUTOPILOT/NOTIFIKATION-477/AUDIT.md) a trouvé
+//  « Neue Schicht zugewiesen » et « Baustelle aus dem Plan entfernt » émises
+//  avec un identifiant tiré au sort (`nx-<horodatage>-<hasard>`). Deux
+//  conséquences, mesurées en source :
+//   · la même pose, rejouée (remontage, double clic, porte de l'Assistant
+//     puis main), faisait deux cloches pour un seul fait ;
+//   · le fait RÉSOLU ne retirait rien : l'homme confirmait sa Schicht dans
+//     son plan, ou en était retiré avant d'avoir répondu, et la cloche
+//     « bitte bestätigen » restait dans « Zu erledigen », boutons actifs,
+//     pour une Schicht qu'il avait déjà tranchée ou qu'il n'avait plus.
+//  La clé est désormais DÉRIVÉE du fait (personne, semaine, bloc, jour) ; le
+//  retrait lit la cloche par son ciblage exact, comme la purge du S-077.
+// ============================================================
+/** Préfixe de la clé stable d'une pose de Schicht. */
+export const SCHICHT_ZUWEISUNG_PRAEFIX = "schicht-zuweisung:";
+/** Les cloches qui DEMANDENT une réponse sur une Schicht : elles tombent dès
+ *  que la réponse est donnée, ou que la Schicht n'est plus la sienne. */
+export const SCHICHT_ANTWORT_TYPEN = ["schicht_zuweisung", "schicht_aenderung"];
+
+/** La clé stable d'une pose : `null` si le ciblage n'est pas complet (une
+ *  cloche de semaine entière garde son identifiant libre, faute de jour). */
+export function schichtZuweisungId(maId, ziel = {}) {
+  const id = clean(maId);
+  const z = ziel || {};
+  if (!id || z.weekTag == null || z.block == null || z.tag == null) return null;
+  return `${SCHICHT_ZUWEISUNG_PRAEFIX}${id}:${z.weekTag}:${Number(z.block)}:${Number(z.tag)}`;
+}
+
+/** Ids des cloches « bitte bestätigen » d'UNE Schicht, devenues sans objet
+ *  (réponse donnée, ou personne retirée). Même ciblage exact que la purge du
+ *  S-077 : semaine, bloc et jour, sinon rien. */
+export function beantworteteSchichtNotifs(liste, ziel) {
+  return notifIdsFuerSchicht(liste, ziel, (n) => SCHICHT_ANTWORT_TYPEN.includes(n.typ));
+}
+
+/** Préfixe de la clé stable d'un chantier effacé, par personne prévenue. */
+export const BAUSTELLE_GELOESCHT_PRAEFIX = "baustelle-geloescht:";
+
 /** Suppression definitive d'un chantier par la Disposition. Les anciennes
  * notifications du chantier sont purgees par la cascade ; ce message neuf est
- * le seul qui reste afin que chaque Mitarbeiter retire l Einsatz de son plan. */
-export function baustelleGeloeschtNotif(maId, baustelle) {
+ * le seul qui reste afin que chaque Mitarbeiter retire l Einsatz de son plan.
+ * 477 : clé stable (personne + chantier + semaines effacées) : le même
+ * effacement rejoué ne sonne pas deux fois, un AUTRE effacement du même nom
+ * (d'autres semaines) sonne de nouveau. L'avis est kritisch : il se solde par
+ * la quittance de l'homme (« Zur Kenntnis genommen »), il n'attend aucun
+ * autre fait. */
+export function baustelleGeloeschtNotif(maId, baustelle, wochen = "") {
+  const schluessel = clean(baustelle).toLowerCase().replace(/\s+/g, "-") || "baustelle";
+  const w = clean(wochen);
   return {
+    id: `${BAUSTELLE_GELOESCHT_PRAEFIX}${clean(maId)}:${schluessel}${w ? ":" + w : ""}`,
     an: "ma:" + maId,
     typ: "baustelle_geloescht",
     prioritaet: "kritisch",
     titel: "Baustelle aus dem Plan entfernt",
-    text: `${baustelle || "Baustelle"} wurde von der Disposition vollstaendig entfernt. Der Einsatz und alle zugehoerigen Materialdaten gelten nicht mehr.`,
+    // 477 (clause 453, messages bien rédigés) : les umlauts reviennent, et la
+    // phrase arrive en MORCEAUX, traduits chez le lecteur (n°163) ; `text`
+    // reste la retombée allemande du push et des exports.
+    text: `${baustelle || "Baustelle"} wurde von der Disposition vollständig aus dem Plan entfernt. Der Einsatz und alle zugehörigen Materialdaten gelten nicht mehr.`,
+    textTeile: [{ v: baustelle || "—" }, { v: "—" },
+      { t: "Die Disposition hat diese Baustelle vollständig aus dem Plan entfernt." },
+      { t: "Bitte nicht anreisen." }],
     ziel: { tab: "plan" },
   };
 }
@@ -284,7 +339,9 @@ export function zuweisungStatusNotif({ name, status, baustelle, tag = "", grund 
 
 /** MA planifié sur un Schicht → le Mitarbeiter concerné (priorité wichtig). */
 export function schichtZuweisungNotif(maId, baustelle, ziel = {}) {
+  const id = schichtZuweisungId(maId, ziel);
   return {
+    ...(id ? { id } : {}),
     an: "ma:" + maId,
     typ: "schicht_zuweisung",
     prioritaet: "wichtig",
