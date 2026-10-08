@@ -31,6 +31,7 @@ import { darfSchreiben } from "../../../lib/roles.js";
 // graphies du même nombre dans un seul jeton). L'autorité du module vit dans
 // `FgStatistik.jsx` — une seule, jamais une copie par écran (format.js, n°286).
 import { zahl } from "./FgStatistik.jsx";
+import FgSzenarien from "./FgSzenarien.jsx";
 
 const STATUS_FARBE = { Vorschlag: "blue", "Bestätigt": "green", Abgelehnt: "red",
   "Änderung erforderlich": "amber", Problem: "red", Beendet: "slate" };
@@ -106,6 +107,14 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
     if (!A || !B) return null;
     return Math.round(hav(A, B) * 1.3 * 10) / 10;
   }, [koords]);
+
+  // Lot G du 455 : les MEMES entrees que l'analyse, pour que les scenarios A a D
+  // rejouent `fgAnalyse` sur le meme sol, sans seconde lecture du plan.
+  const szenarienEingabe = () => ({ datum, baustelle: gewaehlt,
+    baustellenAdr: baustellenAdresse(baustellenAdr, gewaehlt),
+    eintraege: eintraegeBs, mitarbeiter, unterkuenfte, fuehrerscheine,
+    zuordnungen, fahrzeuge, fahrten, dist,
+    sperreFn: fahrzeugNutzungssperre, fruehereFahrgemeinschaften: fahrgemeinschaften });
 
   const analysieren = async () => {
     if (!gewaehlt) return;
@@ -225,6 +234,8 @@ export default function FgVorschlaege({ datum, weeks = [], mitarbeiter = [], unt
         </div>
         <div className="sec-b">
           <div className="hint">{tt("Die Analyse gruppiert nach Startpunkt (aktive Unterkunft vor Wohnadresse), Abfahrtszeit und RICHTUNG (Umweg-Rechnung). Sie schlägt vor und erklärt warum — bestätigt oder abgelehnt wird von Hand, mit Grund.")}</div>
+
+          <FgSzenarien eingabeBauen={szenarienEingabe} regeln={regeln} gewaehlt={gewaehlt} />
 
           {tagesVorschlaege.map((v) => (
             <div key={v.id} className="uk-karte" data-anker="fg.vorschlag">

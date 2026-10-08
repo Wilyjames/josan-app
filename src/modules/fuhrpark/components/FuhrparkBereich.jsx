@@ -60,7 +60,7 @@ import {
   fahrzeugKaskadeUmfang, fahrzeugKaskadeText,
 } from "../logic.js";
 // Konzept Optimierung 08.08 §4.1 — le repérage de ce qui coûte pour rien.
-import { unnoetigeFahrzeuge, fahrzeugEmpfehlung } from "../effizienz.js";
+import { unnoetigeFahrzeuge, fahrzeugEmpfehlung, effizienzDatenJeFahrzeug, effizienzAnzeige } from "../effizienz.js";
 // La capacité en places vit chez la Fahrgemeinschaft (sitze ou standard
 // par type) — on la LIT, on ne la recopie pas.
 import { sitzplaetze } from "../../fahrgemeinschaft/logic.js";
@@ -146,7 +146,28 @@ function VerbrauchEinstellungen({ einstellungen, speichern, toast }) {
 // ============================================================
 //  ② Carte véhicule (Fahrzeugliste) — TÜV-Ampel, Verbrauch, Status
 // ============================================================
-function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zuordnungen = [] }) {
+const EFFIZIENZ_FARBE = { wirtschaftlich: "gruen", in_ordnung: "gruen", pruefen: "orange", unwirtschaftlich: "rot" };
+
+/** Lot G du 455 (OPTIMIERUNG §4.1) : le score d'efficacité d'UN véhicule — le
+ *  mot, les points, les raisons, et ce que le Fuhrpark ne mesure pas. */
+export function FahrzeugEffizienz({ e }) {
+  if (!e) return null;
+  return (
+    <div className="kf-item-g kf-effizienz" data-anker="fp.effizienz">
+      <div className="kf-item-z">
+        <span className={"kf-chip " + (EFFIZIENZ_FARBE[e.stufe] || "grau")}>{tt("Effizienz")}: {tt(e.wort)}</span>
+        <span className="fns mono">{e.summe} {tt("Punkte")}</span>
+        {(e.punkte || []).map((pk, i) => <span key={i} className="fns">{pk.grund}</span>)}
+      </div>
+      {e.luecken.length > 0 &&
+        <div className="fns" data-anker="fp.effizienz-luecken">
+          {tt("nicht gemessen")}: {e.luecken.map((x) => tt(x)).join(", ")}
+        </div>}
+    </div>
+  );
+}
+
+function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zuordnungen = [], effizienz = null }) {
   const st = statusInfo(f.status);
   const tuev = tuevInfo(f.tuevBis);
   const v = effektiverVerbrauch(f, einstellungen);
@@ -183,6 +204,7 @@ function FahrzeugKarte({ f, einstellungen, mitarbeiter, bearbeiten, loeschen, zu
         {f.versicherungsnummer&&<span>🛡️ {tt("Versicherung")}: {f.versicherungsnummer}</span>}
       </div>
       {f.notiz && <div className="kf-item-g">📝 {f.notiz}</div>}
+      {effizienz && <FahrzeugEffizienz e={effizienz} />}
       <div className="kf-lt-akt no-print">
         <button className="btn-ghost sm" data-anker="fp.fahrzeug-bearbeiten" onClick={() => bearbeiten(f)}>✎ {tt("Bearbeiten")}</button>
         <button className="btn-ghost sm" onClick={() => loeschen(f)}>🗑 {tt("Löschen")}</button>
@@ -403,33 +425,23 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
   // Konzept Optimierung 08.08 §4.1 — ce qui coûte pour rien dans le parc.
   // Les chiffres viennent des sources OFFICIELLES du Fuhrpark : Ereignisse
   // (pannes, coûts) et Kfz-Kosten. Ce qui n'est pas connu se tait.
+  const effizienzDaten = useMemo(() => effizienzDatenJeFahrzeug({
+    fahrzeuge: fp.fahrzeuge, ereignisse: fp.ereignisse, kfzKosten: fp.kfzKosten,
+    zuordnungen: fp.zuordnungen, monat: monthKey(new Date()) }),
+  [fp.fahrzeuge, fp.ereignisse, fp.kfzKosten, fp.zuordnungen]);
+  // Lot G du 455 (OPTIMIERUNG §4.1) : le SCORE de chaque véhicule, lu ici et
+  // nulle part ailleurs auparavant. Ce que le Fuhrpark ne mesure pas (km,
+  // consommation réelle, places occupées) est dit « nicht gemessen », jamais 0.
+  const effizienz = useMemo(() => Object.fromEntries((fp.fahrzeuge || []).map((f) =>
+    [f.id, effizienzAnzeige(f, effizienzDaten[f.id], null, { sitzeFn: sitzplaetze })])),
+  [fp.fahrzeuge, effizienzDaten]);
   const unnoetig = useMemo(() => {
-    const heute = new Date();
-    const monat = monthKey(heute);
-    const daten = {};
-    for (const f of fp.fahrzeuge || []) {
-      const eig = (fp.ereignisse || []).filter((e) => e.fahrzeugId === f.id
-        && String(e.datum || "").slice(0, 7) === monat);
-      const kfz = (fp.kfzKosten || []).filter((k) => k.fahrzeugId === f.id
-        && String(k.datum || "").slice(0, 7) === monat);
-      const kostenMonat = eig.reduce((s, e) => s + (+e.kosten || 0), 0)
-        + kfz.reduce((s, k) => s + (+k.betrag || 0), 0);
-      // Jours d'affectation du mois — la seule « utilisation » que le
-      // Fuhrpark connaît de source sûre.
-      const tage = (fp.zuordnungen || []).filter((z) => z.fahrzeugId === f.id
-        && String(z.von || "").slice(0, 7) <= monat
-        && (!z.bis || String(z.bis).slice(0, 7) >= monat)).length > 0 ? 30 : 0;
-      // Le kilométrage n'a AUCUNE source sûre dans le Fuhrpark : on ne le
-      // déclare donc pas — un chiffre absent ne se devine pas (fiche, Bords).
-      daten[f.id] = { periodeTage: 30, einsatzTage: tage,
-        kostenMonat, pannen: eig.filter((e) => e.typ === "panne").length };
-    }
     // Le motif « … ohne gefahrene Kilometer » affirmerait une absence de
     // kilomètres que personne ici n'a relevée : il se tait tant que le parc
     // n'en mesure pas. Les autres motifs, eux, reposent sur des faits du mois.
-    return unnoetigeFahrzeuge(fp.fahrzeuge || [], daten, null, { sitzeFn: sitzplaetze })
+    return unnoetigeFahrzeuge(fp.fahrzeuge || [], effizienzDaten, null, { sitzeFn: sitzplaetze })
       .filter((u) => u.typ !== "kosten_ohne_aktivitaet");
-  }, [fp.fahrzeuge, fp.ereignisse, fp.kfzKosten, fp.zuordnungen]);
+  }, [fp.fahrzeuge, effizienzDaten]);
 
   return (
     <div className="kf-lt">
@@ -479,7 +491,7 @@ function FahrzeuglisteTab({ fp, mitarbeiter, toast, akteur }) {
               ? <FahrzeugFormular key={f.id} start={form} speichern={fp.speichern}
                   schliessen={() => setForm(null)} toast={toast} />
               : <FahrzeugKarte key={f.id} f={f} einstellungen={fp.einstellungen} mitarbeiter={mitarbeiter}
-                  loeschen={loeschen} zuordnungen={fp.zuordnungen}
+                  loeschen={loeschen} zuordnungen={fp.zuordnungen} effizienz={effizienz[f.id]}
                   bearbeiten={(x) => setForm({ ...LEERES_FORMULAR, ...x, verbrauch: x.verbrauch == null ? "" : x.verbrauch, notiz: x.notiz || "", tuevBis: x.tuevBis || "" })} />
           ))}
         </div>

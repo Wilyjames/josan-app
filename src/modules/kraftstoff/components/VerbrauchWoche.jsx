@@ -13,17 +13,18 @@
 //     `VerbrauchMeineWoche.jsx`, et reprend les trois cases d ici.
 //  Rien n est bloque : un depassement se voit, il ne refuse rien.
 // ============================================================
-import { useMemo, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { tt } from "../../../i18n.js";
 import { euro } from "../../../lib/format.js";
 import { DAYS_S, dateLabel, revDate, heuteIso } from "../../../lib/dates.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 import { queryClient } from "../../../data/queryClient.js";
 import { kraftstoffRepository } from "../repository.js";
+import { notificationsRepository } from "../../notifications/repository.js";
 import { useVerbrauchsWochen } from "../hooks.js";
 import {
   FAHRT_MOTIVE, SCHAETZ_WORT, VERBRAUCH_QUELLE, wochenTage, aktuelleWoche,
-  verbrauchAlarme,
+  verbrauchAlarme, verbrauchAlarmGlocken, VERBRAUCH_PRUEF_TYP,
 } from "../verbrauchSchaetzung.js";
 
 const zahl = (x, n = 1) => (x == null ? "" : String(Math.round(x * 10 ** n) / 10 ** n).replace(".", ","));
@@ -192,6 +193,26 @@ export function VerbrauchAlarm({ lt, weeks = [], mitarbeiter = [], preisEurL = n
   }, [sortiert]);
   const { wochen } = useVerbrauchsWochen({ weeks: liste, mitarbeiter, preisEurL, anfragen: lt ? lt.anfragen : null });
   const alarme = useMemo(() => verbrauchAlarme(wochen || []), [wochen]);
+  // ============================================================
+  //  LOT G DU 455 . L ALERTE SONNE DANS LA FILE DES CLOCHES.
+  //
+  //  `wochen` n est `null` que tant qu une des sources (distances, regles,
+  //  vehicules, demandes) n a pas ete lue : un soll vide sur une source absente
+  //  ne se distingue pas d un ecart resorbe, et retirerait la cloche d un
+  //  depassement vrai. On n emet ni ne retire donc RIEN avant la lecture.
+  //  Chaque semaine se balaie sous SON prefixe : une semaine plus ancienne,
+  //  que ce volet ne regarde plus, garde sa cloche tant que son fait dure.
+  // ============================================================
+  useEffect(() => {
+    if (!wochen) return;
+    const g = verbrauchAlarmGlocken(wochen, { tt });
+    (async () => {
+      if (g.lot.length) await notificationsRepository.sendeAlle(g.lot);
+      for (const w of g.jeWoche)
+        await notificationsRepository.raeumeAuf({ praefix: w.praefix,
+          typen: [VERBRAUCH_PRUEF_TYP], sollIds: w.sollIds });
+    })().catch((e) => console.warn("[kraftstoff] Wochenschätzung Cloche", e));
+  }, [wochen]);
   if (!alarme.length) return null;
   return (
     <div className="kfv-alarm" role="status" data-anker="kraftstoff.verbrauch-alarm">
