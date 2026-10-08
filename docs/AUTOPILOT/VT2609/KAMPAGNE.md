@@ -198,7 +198,7 @@ Bancs : scripts/v10/kampagne/__tests__/orchestre-lauf3.test.mjs, parties pures s
 1. **La fenêtre du monde**, du jeudi 26.11 au mercredi 09.12.2026, J0 le mercredi 25.11. La prose du cahier suit la fenêtre au lieu de la deviner : les mois sont novembre et décembre, les semaines KW 48, 49 et 50, le Monatsabschluss November tombe au 03.12, la clôture d'octobre est un geste de préparation au J0, et il n'y a aucun Feiertag dans la fenêtre (la majoration FZ de 125 % est prouvée au banc `wortlaut-479-fz-125-die-nacht-auf-dem-feiertag.test.js`). Le samedi 05.12 prend la place du Feiertag du 03.10 comme jour de pointe de l'acte 2.
 2. **Seize profils** au lieu de quinze : le Qualitätsmanager entre avec ses gestes, et son nom vit chez l'écrivain du Drehbuch, pas dans le sol, parce que le monde ne change pas d'un centime en l'accueillant.
 3. **Quatorze chaînes transversales T1 à T14**, 130 maillons, chacun sous son profil et au jour où son objet existe, avec son rang dans la chaîne (`maillon`), son ancre attendue (`anker`) et, quand il sonne, le profil chez qui sa cloche doit arriver (`glocke`).
-4. **Le champ `deckt`** sur chaque geste qui joue un élément de l'app, sous la forme `art:id` : 999 des 1 300 éléments de l'inventaire sont couverts par un geste, les 301 autres par un motif écrit dans `DECKUNG-MOTIVE-LAUF-3.json`, et aucun n'est sans l'un ni l'autre. Quatre gestes couvrent en plus des clauses nées APRÈS la photo de l'inventaire (489, 490, 494, 495) ; le générateur les nomme pour qu'elles ne se comptent pas dans les 1 300 sans qu'on le sache.
+4. **Le champ `deckt`** sur chaque geste qui joue un élément de l'app, sous la forme `art:id` : 998 des 1 300 éléments de l'inventaire sont couverts par un geste, les 302 autres par un motif écrit dans `DECKUNG-MOTIVE-LAUF-3.json`, et aucun n'est sans l'un ni l'autre. Quatre gestes couvrent en plus des clauses nées APRÈS la photo de l'inventaire (489, 490, 494, 495) ; le générateur les nomme pour qu'elles ne se comptent pas dans les 1 300 sans qu'on le sache.
 5. **Les trois ajouts du §4** : l'import Excel de la semaine du 30.11 au 06.12 par un classeur tiré du monde, une passe d'expérience par profil à l'acte 3, et la session de 25 minutes jouée une fois au temps réel.
 6. **Les gestes « monde contre prose » de septembre deviennent jouables** : l'AU de M10 est téléversée au J+3 (sa Krankmeldung est du 27.11, le palier tombe le 30.11), l'Ausfall de M13 porte la Schicht que le sol lui donne vraiment le 05.12, la Rechnung stornée de B07 est POSÉE puis stornée avant qu'on essaie de la rattacher, et les sept Projekte sont au stock du staging.
 7. **Le chat d'équipe se dérive du sol** au lieu d'être écrit en dur : huit lignes nommaient la Baustelle et les deux hommes du plus grand Kasten de chaque jour de septembre, et le plan a bougé depuis.
@@ -209,10 +209,10 @@ Bancs : scripts/v10/kampagne/__tests__/orchestre-lauf3.test.mjs, parties pures s
 |---|---|
 | Jours, profils, gestes | 14, 16, 1 153 |
 | Maillons de chaîne | 130 (T1 14, T2 11, T3 11, T4 7, T5 9, T6 8, T7 10, T8 11, T9 9, T10 8, T11 8, T12 9, T13 9, T14 6) |
-| Éléments couverts par un geste | 999 sur 1 300 |
-| Éléments couverts par un motif | 301 (`prozess` 102, `teil-von` 188, `banc` 6, `ausgeschlossen` 5) |
+| Éléments couverts par un geste | 998 sur 1 300 |
+| Éléments couverts par un motif | 302 (`prozess` 102, `teil-von` 188, `banc` 6, `ausgeschlossen` 6) |
 | Éléments sans geste ni motif | 0 |
-| Plan de couverture, liste 1 (fonctions sans geste) | 0 sur 688 |
+| Plan de couverture, liste 1 (fonctions sans geste) | 0 sur 688, plus une exclue par une décision écrite : `BE\|master\|master-werksreset` (décision 217) |
 | Plan de couverture, liste 2 (gestes sans famille) | 0 |
 | Plan de couverture, liste 3 (familles sans recette sur disque) | 3, nommées : `rz-frei-mitarbeiter`, `rz-frei-qm`, `rz-frei-statistiker` |
 
@@ -244,6 +244,14 @@ Deux garde-fous trop larges ont été resserrés en écrivant cet outil, et les 
 Par profil : einsatzleiter 256, mitarbeiter 293, kraftstoff 81, gf 69, lohn 68, fahrgemeinschaft 52, master 49, verwaltung 48, statistiker 47, fuhrpark 47, material 41, lnb 31, teamleiter 27, unterkunft 21, qm 12, projektmanager 11.
 
 L'acte 1 est lourd, et c'est voulu : la passe de régression du concept §10 point 5 (« une fonction verte dont l'écran n'a pas changé se rejoue une fois dans l'acte 1 et pas davantage ») y concentre les 688 fonctions. Le pupitre doit le savoir avant de partir : les cinq premiers jours portent 613 des 1 153 gestes, et le 26.11 en porte 181 à lui seul.
+
+### 11.3 ter Ce que le banc a trouvé, et qui n'était pas dans le banc
+
+Trois reds du banc `drehbuch-v3.test.js`, tous corrigés à leur cause.
+
+1. **La passe de couverture emportait le Werksreset.** Elle balaye les fonctions d'un écran en bloc, et celle du groupe « master, Diagnose » emportait « Werksreset ausführen » : le Drehbuch demandait donc de jouer la sortie d'usine, irréversible et exclue depuis le premier lauf. Un balayage ne doit pas défaire une décision. La fonction sort de la couverture et reçoit son motif `ausgeschlossen` avec sa décision 217 ; c'est la seule fonction des 688 qui n'ait pas de geste, et le plan de couverture la compte à part au lieu de la confondre avec un trou.
+2. **Une cloche de Wächter se renvoyait à elle-même.** Le maillon de la Prüfung de l'Unterkunft portait une cloche vers le profil Unterkunft, le sien. Les cloches de la clause 477 se jugent sur leur ROUTE, et une cloche qui ne sort pas du profil ne prouve rien de cette route. Ce que ce maillon prouve est autre chose, et c'est maintenant écrit dans son texte : l'alerte paraît sans que personne ait ouvert l'écran.
+3. **Deux faux rouges de mon propre banc.** La précédence du test qui cherche le Werksreset dans un texte était fausse, et l'exemption de la phrase qui le dénie ne s'appliquait qu'à une branche. Le test est réécrit avec son témoin contraire. L'un des deux rouges, cependant, n'était pas faux : c'est lui qui a fait trouver le point 1.
 
 ### 11.4 Trois décisions, avec leur motif
 

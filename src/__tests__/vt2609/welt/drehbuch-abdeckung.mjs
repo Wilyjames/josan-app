@@ -93,6 +93,23 @@ const TAG_JE_SCHIRM = {
 /** Les cinq jours de la passe de régression de l'acte 1, dans l'ordre. */
 const REGRESSION = ["J1", "J2", "J3", "J4", "J5"];
 
+/**
+ *  CE QU'UNE DÉCISION ÉCRITE EXCLUT NE REÇOIT PAS DE GESTE, MÊME PAR UNE PASSE
+ *  DE COUVERTURE (08.10.2026, trouvé par le banc drehbuch-v3).
+ *  La passe de couverture balaye les fonctions d'un écran en bloc ; celle du
+ *  groupe « master | Diagnose » emportait avec elles « Werksreset ausführen »,
+ *  et le Drehbuch demandait donc de jouer la sortie d'usine — irréversible, et
+ *  exclue par la décision 217 depuis le premier lauf ([[werksreset-portee]]).
+ *  Un balayage ne doit pas défaire une décision : les éléments nommés ici
+ *  sortent de la couverture et reçoivent leur motif `ausgeschlossen`.
+ */
+export const AUSGESCHLOSSEN = {
+  "funktion:BE|master|master-werksreset": {
+    motif: "ausgeschlossen", decision: "217",
+    texte: "Diagnose › MASTER-SCHALTER › Werksreset ausführen : irréversible, jamais jouée en test ([[werksreset-portee]]). Le geste existe à l'écran et reste hors du lauf avec ce motif ; le reste du groupe « Diagnose » du Master se joue normalement.",
+  },
+};
+
 /** Le registre nomme le compte « chefin » ; le Drehbuch l'appelle « gf ». */
 const profilDesDrehbuchs = (liste, connus) => (liste || []).find((x) => connus.has(x))
   || ((liste || []).includes("chefin") ? "gf" : "master");
@@ -117,6 +134,7 @@ export function abdeckungsGesten({ abdeckung, struktur, repere, dejaDeckt, profi
   const groupes = new Map();
   for (const el of struktur.elemente || []) {
     if (el.art !== "funktion" || dejaDeckt.has(`funktion:${el.id}`)) continue;
+    if (AUSGESCHLOSSEN[`funktion:${el.id}`]) continue;
     const z = registre.get(el.id) || null;
     // L'écran : l'identifiant « U|<écran>|<ancre> » le nomme lui-même, sinon
     // le registre, sinon rien (une fonction ancienne du bloc BE).

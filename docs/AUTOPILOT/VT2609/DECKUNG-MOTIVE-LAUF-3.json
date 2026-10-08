@@ -1,5 +1,13 @@
 [
  {
+  "id": "funktion:BE|master|master-werksreset",
+  "art": "funktion",
+  "titel": "Diagnose › MASTER-SCHALTER › Werksreset ausführen (Sortie d'usine)",
+  "motif": "ausgeschlossen",
+  "decision": "217",
+  "texte": "Diagnose › MASTER-SCHALTER › Werksreset ausführen : irréversible, jamais jouée en test ([[werksreset-portee]]). Le geste existe à l'écran et reste hors du lauf avec ce motif ; le reste du groupe « Diagnose » du Master se joue normalement."
+ },
+ {
   "id": "komponente:src/modules/abschluss/components/MonatsAbschluss.jsx",
   "art": "komponente",
   "titel": "MonatsAbschluss",

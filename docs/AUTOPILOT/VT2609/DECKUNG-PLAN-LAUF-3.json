@@ -1,10 +1,20 @@
 {
- "erzeugtAm": "2026-10-08T09:32:00.502Z",
+ "erzeugtAm": "2026-10-08T10:51:52.532Z",
  "drehbuchLu": {
   "tage": 14,
   "version": 3
  },
  "fonctionsSansGeste": [],
+ "fonctionsExclues": [
+  {
+   "id": "BE|master|master-werksreset",
+   "anker": "master-werksreset",
+   "profil": "master",
+   "funktion": "Diagnose › MASTER-SCHALTER › Werksreset ausführen (Sortie d'usine)",
+   "motif": "ausgeschlossen",
+   "decision": "217"
+  }
+ ],
  "profilsSansVoie": [],
  "gestesSansFamille": [],
  "famillesSansRecette": [
@@ -14,11 +24,11 @@
  ],
  "elements1300": {
   "total": 1300,
-  "couvertsParGeste": 1003,
+  "couvertsParGeste": 1002,
   "parMotif": {
    "prozess": 102,
    "banc": 6,
-   "ausgeschlossen": 5,
+   "ausgeschlossen": 6,
    "teil-von": 188
   },
   "detailParMotif": {
@@ -573,6 +583,12 @@
     }
    ],
    "ausgeschlossen": [
+    {
+     "id": "funktion:BE|master|master-werksreset",
+     "art": "funktion",
+     "titel": "Diagnose › MASTER-SCHALTER › Werksreset ausführen (Sortie d'usine)",
+     "decision": "217"
+    },
     {
      "id": "klausel:196",
      "art": "klausel",

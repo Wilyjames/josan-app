@@ -167,11 +167,23 @@ describe("VT2609 · la couverture des 1 300 éléments (concept §5 bis)", () =>
     expect(doubles.slice(0, 20)).toEqual([]);
   });
 
-  it("les 688 fonctions de l'app ont toutes un geste, et aucune n'est couverte par un motif", () => {
+  it("les 688 fonctions de l'app ont toutes un geste, sauf celles qu'une DÉCISION ÉCRITE exclut", () => {
+    // Une fonction se joue à l'écran : elle n'a pas de motif de « processus »
+    // ni de « banc ». La SEULE exception admise est une décision écrite, et
+    // elle doit être nommée ici, une par une, jamais par une exemption en bloc.
+    const EXCLUES = { "funktion:BE|master|master-werksreset": "217" };
     const fonctions = STRUKTUR.elemente.filter((e) => e.art === "funktion").map((e) => `funktion:${e.id}`);
     expect(fonctions.length).toBe(688);
     const sans = fonctions.filter((x) => !gedeckt.has(x));
-    expect(sans.slice(0, 20), "une fonction se joue à l'écran : elle ne reçoit pas de motif").toEqual([]);
+    // chaque fonction sans geste est exactement une des exclusions nommées…
+    expect(sans.sort()).toEqual(Object.keys(EXCLUES).sort());
+    // … et elle porte le motif de SA décision, pas un autre.
+    for (const [id, decision] of Object.entries(EXCLUES)) {
+      const m = motifsParId.get(id);
+      expect(m, `${id} doit porter son motif`).toBeTruthy();
+      expect(m.motif).toBe("ausgeschlossen");
+      expect(m.decision).toBe(decision);
+    }
   });
 
   it("tout motif appartient à la liste FERMÉE de quatre, et un `teil-von` nomme une cible qui a un geste", () => {
@@ -193,10 +205,35 @@ describe("VT2609 · la couverture des 1 300 éléments (concept §5 bis)", () =>
     }
   });
 
+  it("le Werksreset porte son motif d'exclusion, et aucun geste ne le joue", () => {
+    const m = motifsParId.get("funktion:BE|master|master-werksreset");
+    expect(m, "la sortie d'usine doit porter un motif, jamais un geste").toBeTruthy();
+    expect(m.motif).toBe("ausgeschlossen");
+    expect(m.decision).toBe("217");
+    expect([...gedeckt]).not.toContain("funktion:BE|master|master-werksreset");
+  });
+
   it("le Werksreset et le cleanup ne sont pas des gestes du lauf", () => {
-    const interdits = GESTEN.filter((g) => /werksreset|sortie d'usine/i.test(g.text)
-      || /\bcleanup\b/i.test(g.text) && !/ne sont pas des gestes|pas joué|restent/i.test(g.text));
-    expect(interdits.map((g) => `${g.tag}|${g.profil}|${g.text.slice(0, 60)}`)).toEqual([]);
+    // La phrase qui DIT qu'ils ne sont pas joués n'est pas un geste qui les
+    // joue : elle est au contraire ce qu'on veut lire. On écarte donc les
+    // textes qui portent cette dénégation, et on cherche le reste. La
+    // précédence du premier écrit de ce banc était fausse (l'exemption ne
+    // s'appliquait qu'à la branche du cleanup) et deux faux rouges passaient ;
+    // mais l'un des deux n'était pas faux, et c'est lui qui a fait trouver que
+    // la passe de couverture emportait le Werksreset avec les fonctions de la
+    // Diagnose du Master.
+    const nomme = (t) => /werksreset|sortie d'usine|\bcleanup\b/i.test(t);
+    const nie = (t) => /ne sont pas des gestes|pas joué|pas jouée|restent|Ni Werksreset|hors du lauf/i.test(t);
+    const interdits = GESTEN.filter((g) => nomme(g.text) && !nie(g.text));
+    expect(interdits.map((g) => `${g.tag}|${g.profil}|${g.text.slice(0, 80)}`)).toEqual([]);
+  });
+
+  it("témoin contraire : la dénégation elle-même est bien reconnue, et un vrai geste ne l'est pas", () => {
+    const nomme = (t) => /werksreset|sortie d'usine|\bcleanup\b/i.test(t);
+    const nie = (t) => /ne sont pas des gestes|pas joué|pas jouée|restent|Ni Werksreset|hors du lauf/i.test(t);
+    expect(nomme("Werksreset ausführen") && !nie("Werksreset ausführen")).toBe(true);
+    expect(nomme("Ni Werksreset ni cleanup : les données du lauf restent")
+      && !nie("Ni Werksreset ni cleanup : les données du lauf restent")).toBe(false);
   });
 });
 

@@ -143,12 +143,23 @@ export function planDeCouverture({
   // c'est lui qui la porte.
   const ankerJeFunktion = new Map();
   for (const z of abdeckung.zeilen || []) if (z.szenario) ankerJeFunktion.set(z.szenario, z);
-  const fonctionsSansGeste = (struktur.elemente || [])
-    .filter((e) => e.art === "funktion" && !idsCouvertsParGeste.has(`funktion:${e.id}`))
-    .map((e) => {
-      const z = ankerJeFunktion.get(e.id);
-      return { id: e.id, anker: (z && z.anker) || null, profil: (e.profile || [])[0] || null, funktion: e.titel };
-    });
+  // UNE FONCTION QU'UNE DÉCISION ÉCRITE EXCLUT N'EST PAS « SANS GESTE ».
+  // Elle est MOTIVÉE, et la confondre avec un trou ferait refuser le départ du
+  // lauf pour une décision déjà prise (le Werksreset, décision 217). Les deux
+  // listes se tiennent donc séparées, et la seconde se compte aussi : une
+  // exclusion qu'on ne voit plus est une exclusion qui s'oublie.
+  const motifsConnus = new Map();
+  for (const m of motifs) motifsConnus.set(m.id, m);
+  const fonctionsExclues = [];
+  const fonctionsSansGeste = [];
+  for (const e of struktur.elemente || []) {
+    if (e.art !== "funktion" || idsCouvertsParGeste.has(`funktion:${e.id}`)) continue;
+    const z = ankerJeFunktion.get(e.id);
+    const ligne = { id: e.id, anker: (z && z.anker) || null, profil: (e.profile || [])[0] || null, funktion: e.titel };
+    const m = motifsConnus.get(`funktion:${e.id}`);
+    if (m) fonctionsExclues.push({ ...ligne, motif: m.motif, ...(m.decision ? { decision: m.decision } : {}), ...(m.banc ? { banc: m.banc } : {}) });
+    else fonctionsSansGeste.push(ligne);
+  }
   // La maille du profil reste MESURÉE à côté, parce qu'elle dit autre chose :
   // un profil absent de toute orchestration n'a sûrement aucune de ses
   // fonctions jouée, quel que soit ce que le champ `deckt` prétend.
@@ -199,6 +210,7 @@ export function planDeCouverture({
     erzeugtAm: new Date().toISOString(),
     drehbuchLu: { tage: (drehbuch.tage || []).length, version: drehbuch.version || null },
     fonctionsSansGeste,
+    fonctionsExclues,
     profilsSansVoie,
     gestesSansFamille,
     famillesSansRecette,
@@ -233,6 +245,7 @@ if (process.argv[1] && /deckung-plan\.mjs$/.test(process.argv[1].replace(/\\/g, 
   if (!process.argv.includes("--json")) {
     console.log(`écrit : ${fichier}`);
     console.log(`fonctions sans geste (maille de la fonction) : ${plan.fonctionsSansGeste.length}`);
+    console.log(`fonctions exclues par une décision écrite : ${plan.fonctionsExclues.length}${plan.fonctionsExclues.length ? " — " + plan.fonctionsExclues.map((f) => `${f.id} (${f.decision || f.motif})`).join(", ") : ""}`);
     console.log(`profils sans aucune voie orchestrée : ${plan.profilsSansVoie.length}${plan.profilsSansVoie.length ? " — " + plan.profilsSansVoie.join(", ") : ""}`);
     console.log(`gestes sans famille : ${plan.gestesSansFamille.length}`);
     console.log(`familles sans recette sur disque : ${plan.famillesSansRecette.length}`);

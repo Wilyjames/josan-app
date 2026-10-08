@@ -31,6 +31,8 @@
 //  du lauf. C'est le garde-fou : il ne cache aucun manque, il le nomme.
 // ============================================================
 
+import { AUSGESCHLOSSEN } from "./drehbuch-abdeckung.mjs";
+
 /**
  *  LES CLAUSES QUI N'ONT RIEN À L'ÉCRAN, ET POURQUOI.
  *  Forme : identifiant de clause → { motif, texte, et selon le motif
@@ -218,8 +220,8 @@ export function motiveSchreiben({ struktur, abdeckung, gedeckt }) {
     const id = `${el.art}:${el.id}`;
     if (gedeckt.has(id)) continue;
 
-    let m = null;
-    if (el.art === "klausel") {
+    let m = AUSGESCHLOSSEN[id] || null;
+    if (!m && el.art === "klausel") {
       m = KLAUSEL_MOTIVE[el.id] || null;
     } else if (el.art === "komponente") {
       const cible = MODUL_ZU_ELEMENT[el.modul];

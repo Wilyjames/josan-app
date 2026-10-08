@@ -212,7 +212,13 @@ export function kettenBauen(periode, phasen, zusatz = []) {
   m("T9", J13, "unterkunft", "T9 ⑤ La Zahlung du reste du mois est saisie : Teilzahlung, Restbetrag, correction et suppression ; le Leerstand se lit à part", { anker: "unterkunft-zahlung" });
   m("T9", J8, "statistiker", "T9 ⑥ La Statistik rend 6 500 € par la source unterkunft, par chantier", { anker: "statistik.unterkunft" });
   m("T9", J1, "fahrgemeinschaft", "T9 ⑦ Le Startpunkt d'une Fahrgemeinschaft est l'UNTERKUNFT active quand un lit l'est ; après confirmation les adresses privées disparaissent et seul le Treffpunkt reste", { anker: "fg-startpunkt", deckt: ["ansicht:fahrgemeinschaft"] });
-  m("T9", J6, "unterkunft", "T9 ⑧ La Prüfung de l'Unterkunft-Entscheidung tourne TOUTE SEULE en arrière-plan (Wächter), sans que personne ouvre l'écran", { anker: "unterkunft.waechter", deckt: ["klausel:322"], glocke: "unterkunft" });
+  // LA CLOCHE D'UN WÄCHTER NE SORT PAS DU PROFIL, et ne compte donc pas parmi
+  // les cloches de la clause 477 : celles-là se jugent sur leur ROUTE (elles
+  // doivent arriver chez un AUTRE profil, celui qui doit agir — c'est le défaut
+  // exact que la clause 241 ① a corrigé). Ce que ce maillon prouve est autre
+  // chose, et c'est écrit dans son texte : l'alerte paraît sans que personne
+  // ouvre l'écran (le déclencheur manquant, [[declencheur-manquant]]).
+  m("T9", J6, "unterkunft", "T9 ⑧ La Prüfung de l'Unterkunft-Entscheidung tourne TOUTE SEULE en arrière-plan (Wächter) : l'alerte est là sans que personne ait ouvert l'écran, et c'est le Wächter qui l'a posée, pas le rendu", { anker: "unterkunft.waechter", deckt: ["klausel:322"] });
   m("T9", J12, "unterkunft", "T9 ⑨ L'Auszug est posé, puis repris (Auszug zurücknehmen) ; l'économie RÉELLE se compare à l'économie prévue, et jamais « −0 »", { anker: "unterkunft-auszug" });
 
   // ----------------------------------------------------------
