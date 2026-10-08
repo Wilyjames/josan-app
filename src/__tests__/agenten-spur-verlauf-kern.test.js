@@ -63,9 +63,17 @@ describe("SPUR · A14 — le journal sous son propre poids", () => {
     await sSet(EVENTLOG_KEY, Array.from({ length: 500 }, (_, i) => eintrag(i)));
     await logEreignis({ domaene: "plan", aktion: "neu" });
     expect((await sGet(EVENTLOG_KEY, [])).length, "fenetre vive").toBe(500);
-    const archiv = await sGet(EVENTLOG_ARCHIV_KEY, []);
+    // 08.10.2026 · clause 480 — ON LE DEMANDE AU LECTEUR, PLUS A LA CLEF.
+    // L'archive ne tient plus dans `state:eventlog_archiv` : elle s'ecrit par
+    // tranches de jour, et cette clef est devenue celle des temps anciens, que
+    // plus rien ne reecrit (c'est tout le correctif : 1,46 Mo que la base ne
+    // recoit plus a chaque acte). Ce que ce banc garde est la CONSERVATION,
+    // pas un nom de clef : `verlaufArchiv()` est ce que les ecrans appellent.
+    const archiv = await verlaufArchiv();
     expect(archiv.length, "la doyenne est archivee, pas jetee").toBe(1);
     expect(archiv[0].aktion).toBe("a0");
+    expect((await sGet(EVENTLOG_ARCHIV_KEY, [])).length,
+      "et l'ancienne clef unique n'a pas ete reecrite").toBe(0);
   });
 
   // 02.09.2026 — decision de Wilfrid, les 245 : rien n'est jete en douce, au

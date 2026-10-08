@@ -27,7 +27,9 @@ import { weekEinsaetze } from "../../lib/woche.js";
 import { statusWirkung, isSakraFn, maByName } from "../../lib/lohn.js";
 import { isX, clean, gleicherName } from "../../lib/format.js";
 import { dayDate, isoDay } from "../../lib/dates.js";
-import { lnKey, mapStatus, traegtLn, deckenderLn } from "./logic.js";
+import { lnKey, mapStatus, traegtLn, deckenderLn, lnVorhanden } from "./logic.js";
+import { abgeleiteteLnIndex, abgeleiteterLn } from "../../lib/dokument/abgeleitet.js";
+import { sidFuer } from "../../lib/schichtId.js";
 // 24.09.2026 — ORDRE DE WILFRID (100 % Seitenabdeckung) : la MÊME autorité
 // que le Statistik-Modul (statistik/sammler.js) pour « cette Zuordnung
 // compte-t-elle déjà, ou attend-elle encore une libération humaine ? »
@@ -100,10 +102,11 @@ function rangOf(e) {
  *  @param week   semaine legacy (blocks/days)
  *  @param lnState map state:ln (rec v1)
  *  @param sd     stammdaten (pour tel/mail du Sakra) — optionnel */
-export function lnManagementListe(week, lnState = {}, sd = null) {
+export function lnManagementListe(week, lnState = {}, sd = null, dokumente = null) {
   if (!week || !week.blocks) return [];
   const eins = weekEinsaetze(week);
   const out = [];
+  const abgeleitete = abgeleiteteLnIndex(dokumente);
   (week.blocks || []).forEach((b, bi) => { if (!b) return;
     const fallback = (b.titles || []).find(Boolean) || "Baustelle " + (bi + 1);
     // Ansprechpartner appartient au Baustellenbox : hérite sur les jours sans
@@ -176,7 +179,13 @@ export function lnManagementListe(week, lnState = {}, sd = null) {
       const recTs = String((rec && rec.ts) || "");
       const boxNeuer = boxDeckt
         && (rec && rec.st === "abgelehnt" ? boxTs > recTs : boxTs >= recTs);
-      const lnStatus = boxNeuer ? "akzeptiert" : mapStatus(rec, planX);
+      // 516 : là où state:ln se tait (« angefordert »), le Leistungsnachweis
+      // dérivé du plan (507) et rangé dans la Dokumentenablage fait foi :
+      // la Schicht N'EST PLUS « ohne LN », elle est « zur Unterschrift » ou
+      // « unterschrieben ». Un rec (déposé, refusé, accepté) garde la main.
+      const roh = boxNeuer ? "akzeptiert" : mapStatus(rec, planX);
+      const dokument = roh === "angefordert" ? abgeleiteterLn(abgeleitete, sidFuer(D.sid, week.tag, bi, d)) : null;
+      const lnStatus = dokument ? dokument.lnStatus : roh;
       const reFlag = isX(D.re);
       const zaehlt = !!wirk.zaehlt;
       // 508/509 : le Nachweis (LN/RE) reste dû pour un Ausfallschicht (payé OU non) ;
@@ -231,8 +240,10 @@ export function lnManagementListe(week, lnState = {}, sd = null) {
           || (clean(rec.baustelle) && clean(rec.baustelle).toLowerCase()
             !== clean((b.titles && b.titles[d]) || fallback).toLowerCase()))),
         nachweisPflichtig,
-        needsLn: nachweisPflichtig && lnStatus !== "akzeptiert",
+        needsLn: nachweisPflichtig && !lnVorhanden(lnStatus),
         needsRe: nachweisPflichtig && !reFlag,
+        // 516 : la pièce dérivée, pour que l'onglet Dateien la liste.
+        dokument: dokument ? dokument.dokument : null,
       });
     }
   });
@@ -375,8 +386,20 @@ export function eskalierteLn(lnState = {}, schwelle = 2) {
 /** Clé de la Zuordnung de box (Leistungszeitraum) dans state:ln. */
 export const boxKey = (tag, bi) => `${tag}|${bi}|box`;
 
+// ------------------------------------------------------------
+//  08.10.2026 · WORTLAUT 516 — LE LEISTUNGSNACHWEIS DÉRIVÉ DU PLAN COMPTE.
+//
+//  « ouvre le server...tume montre comment unterschreiben..il ya pasl
+//  ecran....ce que u vois n est que pour la demo.. » (Wilfrid, CEO, 17 h 25).
+//  Mesuré sur la production : huit Leistungsnachweise dérivés (507) étaient
+//  rangés dans la Dokumentenablage, et l'écran comptait « 35 OHNE LN »,
+//  parce qu'il ne lisait que state:ln, le magasin des FICHIERS déposés.
+//  La lecture vit dans `lib/dokument/abgeleitet.js` (pure), la même pour le
+//  Baustellen-Postfach (`postfachLn`) : les deux écrans ne divergent pas.
+// ------------------------------------------------------------
+
 /** Statut LN d'une box à partir des jours (haken plan + recs v1 + box rec). */
-function boxStatus(week, bi, zaehlendTage, aktiveTage, lnState) {
+function boxStatus(week, bi, zaehlendTage, aktiveTage, lnState, abgeleitete = null) {
   const b = week.blocks[bi];
   const boxRec = lnState[boxKey(week.tag, bi)] || null;
   const alleGecoched = zaehlendTage.length > 0 && zaehlendTage.every((d) => isX((b.days[d] || {}).ln));
@@ -388,6 +411,13 @@ function boxStatus(week, bi, zaehlendTage, aktiveTage, lnState) {
   if (eing) return { lnStatus: "eingereicht", boxRec, quelle: eing.quelle || "sakra" };
   const abg = recs.find((r) => r.st === "abgelehnt");
   if (abg) return { lnStatus: "abgelehnt", boxRec, quelle: abg.quelle || "sakra" };
+  // 516 : la box dont CHAQUE jour qui compte a sa pièce dérivée l'a aussi.
+  const tage = zaehlendTage.length ? zaehlendTage : aktiveTage;
+  const stuecke = tage.map((d) => abgeleiteterLn(abgeleitete, sidFuer(((b.days && b.days[d]) || {}).sid, week.tag, bi, d)));
+  if (tage.length && stuecke.every(Boolean)) {
+    const alleSigniert = stuecke.every((s) => s.lnStatus === "unterschrieben");
+    return { lnStatus: alleSigniert ? "unterschrieben" : "abgeleitet", boxRec, quelle: "plan", dokument: stuecke[0].dokument };
+  }
   return { lnStatus: "angefordert", boxRec, quelle: "" };
 }
 
@@ -395,10 +425,11 @@ function boxStatus(week, bi, zaehlendTage, aktiveTage, lnState) {
  *  Leistungszeitraum proposé (Vorschlag von→bis = span des jours zählenden), son
  *  statut LN, le Sakra, l'Ansprechpartner et la liste de ses jours. Triées « à
  *  traiter d'abord » (ohne LN, puis ohne RE, puis komplett, puis non zählend). */
-export function lnBaustellenboxen(week, lnState = {}, sd = null) {
+export function lnBaustellenboxen(week, lnState = {}, sd = null, dokumente = null) {
   if (!week || !week.blocks) return [];
   const eins = weekEinsaetze(week);
   const out = [];
+  const abgeleitete = abgeleiteteLnIndex(dokumente);
   (week.blocks || []).forEach((b, bi) => { if (!b) return;
     const fallback = (b.titles || []).find(Boolean) || "Baustelle " + (bi + 1);
     const aktiveTage = [];
@@ -441,7 +472,7 @@ export function lnBaustellenboxen(week, lnState = {}, sd = null) {
     let ap = null;
     for (const d of aktiveTage) { const parsed = parseAnsprechpartner((b.days[d] || {}).ap); if (parsed) { ap = parsed; break; } }
 
-    const { lnStatus, boxRec, quelle } = boxStatus(week, bi, zaehlendTage, aktiveTage, lnState);
+    const { lnStatus, boxRec, quelle, dokument = null } = boxStatus(week, bi, zaehlendTage, aktiveTage, lnState, abgeleitete);
     const zaehlt = zaehlendTage.length > 0;
     const reFlag = zaehlt && zaehlendTage.every((d) => isX((b.days[d] || {}).re));
 
@@ -475,7 +506,8 @@ export function lnBaustellenboxen(week, lnState = {}, sd = null) {
       team: boxTeam.map((m) => m.name),
       teamFns: boxTeam,
       ap, boxRec, lnStatus, quelle, reFlag, zaehlt, nachweisPflichtig: zaehlt,
-      needsLn: zaehlt && lnStatus !== "akzeptiert",
+      dokument,
+      needsLn: zaehlt && !lnVorhanden(lnStatus),
       needsRe: zaehlt && !reFlag,
       zuordnungTyp: (boxRec && boxRec.typ) || (lnStatus === "akzeptiert" ? "manuell" : "vorschlag"),
       // La porte `boxZuordnungAufheben` relit `ln[boxKey].bestaetigt` et refuse

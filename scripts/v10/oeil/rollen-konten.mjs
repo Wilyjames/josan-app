@@ -139,6 +139,13 @@ export const ROLLEN_Q13 = [
     was: "Statistiker — la rentabilite sans les noms ; ni plan ni paie nominative" },
   { drole: "lnb", mail: "p-rolle-lnb@josan-test.invalid", neu: true,
     was: "LN-Management — les Leistungsnachweise, la Rechnung rattachee, jamais le Tankgeld" },
+  // 08.10.2026 — LE SEIZIEME PROFIL, POUR LE LAUF 3 (concept du test d entreprise,
+  // §8 voie 6). Wilfrid a lance cette commande le 08.10 pour creer le compte du
+  // Qualitaetsmanagement, et rien n est ne : le profil existait dans l app
+  // (roles.js#DROLE_ORDER, admin-accounts le connait depuis la clause 328) mais
+  // pas dans cette liste. Quatrieme fois qu une liste de profils en oublie un.
+  { drole: "qm", mail: "p-rolle-qm@josan-test.invalid", neu: true,
+    was: "Qualitaetsmanagement — Abweichungen, Massnahmen, QM-Freigabe ; lit le Lohn sans l ecrire (309)" },
 ];
 
 /** Les comptes de ROLE, tous ensemble : les sept de la campagne et les trois

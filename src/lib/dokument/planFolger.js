@@ -40,17 +40,97 @@
 //  décision du LN-Managers (02.10.2026) ; un brouillon complet se signe sans
 //  elle, un brouillon incomplet dit à la Sakra ce qui manque.
 //
-//  AUCUNE FORME N'EST DEVINÉE : un client sans modèle tranché, une grappe
-//  sans Sakra, une grappe à plusieurs A-Nummern sont passés et comptés, pas
-//  inventés.
+//  08.10.2026 · WORTLAUT 516 — EN PRODUCTION, SUR LES VRAIES DONNÉES, IL N'Y
+//  AVAIT TOUJOURS PAS D'ÉCRAN POUR SIGNER. « ouvre le server...tume montre
+//  comment unterschreiben..il ya pasl ecran....ce que u vois n est que pour
+//  la demo.. » puis « montre moicomment on signe » (Wilfrid, CEO, 17 h 25).
+//
+//  LA CAUSE, MESURÉE SUR LA COPIE DE LA KW 42 DE LA PRODUCTION (sauvegarde
+//  377, docs/AUTOPILOT/LN-516/MESSUNG.md) : dix grappes ; huit dérivaient
+//  déjà ; deux étaient PASSÉES avec « kunde_nicht_geregelt » et
+//  « checkliste_anr_0 » : un Kasten sans Kunde dans le plan, un Kasten dont
+//  le Kunde (une Arge) n'a pas de LNW-Typ réglé, et aucune A-Nummer. Un
+//  Kasten neuf avec un Kunde quelconque tombait pareil. Passer la grappe,
+//  c'était refuser la naissance du document : personne ne pouvait signer.
+//
+//  CE QUI CHANGE (décision 456, motif écrit) : UNE PRÉCONDITION QUI MANQUE
+//  NE REFUSE PLUS LE DOCUMENT, ELLE S'ÉCRIT DEDANS (« Noch zu ergänzen »,
+//  décision de Wilfrid du 02.10 : une Pflichtangabe ouverte ne refuse pas ;
+//  514 : avertir, ne pas bloquer).
+//   · Kunde sans LNW-Typ réglé : le gabarit se choisit d'après le nom
+//     (InfraGO, FWD, FSG, Fahrwegdienste ; `lnwTypAusName`), sinon le
+//     gabarit FWD par DÉFAUT, parce qu'il est le seul dont l'Auftraggeber
+//     est un champ libre (le gabarit InfraGO imprime « DB InfraGO » en dur,
+//     et un gabarit inconnu n'existe pas, clause 449). Le document naît avec
+//     la Pflichtangabe ouverte « LNW-Typ des Kunden bestätigen », et le
+//     bilan le compte (`vorgabe`). Un Kunde SANS NOM dans le plan : pareil,
+//     plus « Auftraggeber » ouvert.
+//   · Grappe sans Sakra : le document naît quand même, pour toute l'équipe
+//     (`dokumentEmpfaenger` la nomme), avec « Sakra » ouvert.
+//   · Checkliste sans A-Nummer : elle naît avec son manque (que
+//     `checklisteEntwurf` écrit déjà) ; à plusieurs A-Nummern, UNE fiche par
+//     A-Nummer (Wortlaut 246), par `nurAnr`.
+//  Ce qui reste refusé : une grappe sans Kasten ou sans un seul jour daté,
+//  parce qu'un document sans date n'a pas une seule ligne (keine_tage).
+//  Idempotence inchangée : la porte `nachfuehren` ne réécrit pas un contenu
+//  égal, et rejouer ne double rien.
 // ============================================================
-import { kundeEntscheidung } from "../kunden.js";
+import { kundeEntscheidung, lnwTypAusName, LNW_FWD, normKunde } from "../kunden.js";
 import { lnwVorbereiten } from "../lnw.js";
 import { checklisteGrappen, postfachDerGruppe, checklisteEntwurf, gruppenKaesten } from "../checkliste.js";
 import { dokumentEmpfaenger, EMPFANG_GRUND } from "./teilen.js";
+import { zuErgaenzenEintrag } from "./objekt.js";
 import { isoDay } from "../dates.js";
+import { sidFuer } from "../schichtId.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
+
+/** Le `sid` d'un Einsatz : celui qu'il porte, sinon celui de sa cellule
+ *  (`week.blocks[block].days[tag].sid`), sinon le dérivé stable, comme
+ *  `unpackWeek` le dérive. Le `sid` ne voyage pas avec `weekEinsaetze` (F1). */
+function schichtSid(e) {
+  if (!e) return null;
+  if (txt(e.sid)) return txt(e.sid);
+  const w = e.week && typeof e.week === "object" ? e.week : null;
+  const tag = txt(e.weekTag) || txt(w && w.tag);
+  const D = w && Array.isArray(w.blocks) && w.blocks[e.block] && w.blocks[e.block].days ? w.blocks[e.block].days[e.tag] : null;
+  return sidFuer(D && D.sid, tag, e.block, e.tag);
+}
+
+/** Les motifs, en allemand, des Pflichtangaben que la dérivation ouvre dans
+ *  le document au lieu de le refuser (516). L'écran les passe à `tt()`. */
+export const PLANFOLGER_OFFEN = Object.freeze({
+  lnwTyp: "LNW-Typ des Kunden bestätigen",
+  lnwTypGrund: "Für diesen Kunden ist in den Stammdaten kein LNW-Typ geregelt. Der Nachweis wurde auf dem Standard-Vordruck angelegt; der Typ ist beim Kunden zu bestätigen.",
+  kunde: "Auftraggeber",
+  kundeGrund: "Im Wochenplan trägt diese Baustelle keinen Kunden.",
+  sakra: "Sakra",
+  sakraGrund: "Auf keiner Schicht dieser Baustelle ist eine Sakra geplant. Der Nachweis geht an das ganze Team, bis eine Sakra eingetragen ist.",
+});
+
+/** Le gabarit par défaut quand ni les Stammdaten ni le nom ne le disent. */
+export const PLANFOLGER_STANDARD_TYP = LNW_FWD;
+
+/** La marque que le registre pose à une grappe dont le plan n'a pas de Kunde. */
+const OHNE_KUNDE = "— ohne Kunde —";
+
+/**
+ *  Le Kunde avec lequel le Leistungsnachweis se dérive, et ce qui reste
+ *  ouvert : `{ kunde, offen[], vorgabe }`. `vorgabe` vaut `"stammdaten"`
+ *  (réglé), `"name"` (déduit du nom), `"standard"` (défaut FWD). Pur.
+ */
+export function kundeFuerPlan(sd, name) {
+  const n = txt(name) === OHNE_KUNDE ? "" : txt(name);
+  const k = kundeEntscheidung(sd, n);
+  if (k && k.geregelt && k.kunde) return { kunde: k.kunde, offen: [], vorgabe: k.quelle || "stammdaten" };
+  const offen = [];
+  const ausName = lnwTypAusName(n);
+  const basis = (k && k.kunde) || normKunde({ name: n || "" });
+  const kunde = { ...basis, name: txt(basis && basis.name) || n, lnwTyp: ausName || PLANFOLGER_STANDARD_TYP };
+  if (!n) offen.push(zuErgaenzenEintrag({ feld: "auftraggeber", label: PLANFOLGER_OFFEN.kunde, pflicht: true, grund: PLANFOLGER_OFFEN.kundeGrund }));
+  offen.push(zuErgaenzenEintrag({ feld: "lnwTyp", label: PLANFOLGER_OFFEN.lnwTyp, pflicht: true, grund: PLANFOLGER_OFFEN.lnwTypGrund }));
+  return { kunde, offen, vorgabe: ausName ? "name" : "standard" };
+}
 
 /** Les motifs écrits au Verlauf par la porte. */
 export const PLANFOLGER_GRUND_LN = "Leistungsnachweis aus dem aktuellen Wochenplan abgeleitet (Echtzeit, 452)";
@@ -61,8 +141,10 @@ export const PLANFOLGER_PAUSE_MS = 2000;
 
 /** Les Einsätze d'un bund, la date en ISO (comme l'écran de la Disposition). */
 export function einsaetzeIso(bund) {
+  // 516 : le `sid` voyage ici ; c'est par lui que l'écran Leistungsnachweises
+  // retrouve la pièce (`lnwEntwurf` pose `sids`).
   return (bund && Array.isArray(bund.einsaetze) ? bund.einsaetze : []).map((e) => ({
-    ...e, datum: e && e.datum instanceof Date ? isoDay(e.datum) : txt(e && e.datum),
+    ...e, sid: schichtSid(e), datum: e && e.datum instanceof Date ? isoDay(e.datum) : txt(e && e.datum),
   }));
 }
 
@@ -72,34 +154,52 @@ export function einsaetzeIso(bund) {
 export function planAbleiten(data, gruppe) {
   const weeks = data && Array.isArray(data.weeks) ? data.weeks : [];
   const sd = data && data.stammdaten ? data.stammdaten : null;
-  const out = { ln: [], checkliste: null, uebersprungen: [] };
+  const out = { ln: [], checkliste: null, checklisten: [], uebersprungen: [], offen: [], vorgabe: null };
   if (!gruppe) return out;
   const bund = postfachDerGruppe(weeks, gruppe);
   const kaesten = gruppenKaesten(weeks, gruppe);
   const schluessel = kaesten.map((x) => x && x.kasten && x.kasten.key).filter(Boolean);
   out.baustellen = schluessel;
   if (!bund || !schluessel.length) { out.uebersprungen.push("kein_kasten"); return out; }
-  // ---- le Leistungsnachweis : client tranché, une Sakra sur les Schichten
-  const k = kundeEntscheidung(sd, gruppe.kunde || "");
-  if (!k || !k.geregelt || k.refus || !k.kunde) out.uebersprungen.push("kunde_nicht_geregelt");
-  else {
-    const einsaetze = einsaetzeIso(bund);
-    const empfaenger = dokumentEmpfaenger(einsaetze, sd);
-    if (!empfaenger.some((p) => p.grund === EMPFANG_GRUND.SAKRA)) out.uebersprungen.push("keine_sakra");
-    else {
-      const r = lnwVorbereiten({
-        kunde: k.kunde, einsaetze, baustelleKey: schluessel[0],
-        kopf: { auftraggeber: gruppe.kunde || "", baustelle: gruppe.baustelle || "" },
-      });
-      if (r && r.refus) out.uebersprungen.push("lnw_" + (r.refus.code || "refus"));
-      for (const v of (r && Array.isArray(r.vorbereitungen) ? r.vorbereitungen : [])) {
-        if (v && v.entwurf) out.ln.push({ periode: v.periode || null, entwurf: v.entwurf });
-      }
-    }
+  // ---- le Leistungsnachweis (516) : le Kunde tel qu'il est, le gabarit par
+  //      défaut quand rien ne le règle, et ce qui manque écrit DANS la pièce.
+  const kundeName = txt(gruppe.kunde) === OHNE_KUNDE ? "" : txt(gruppe.kunde);
+  const kp = kundeFuerPlan(sd, kundeName);
+  out.vorgabe = kp.vorgabe;
+  const offen = kp.offen.slice();
+  const einsaetze = einsaetzeIso(bund);
+  const empfaenger = dokumentEmpfaenger(einsaetze, sd);
+  if (!empfaenger.some((p) => p.grund === EMPFANG_GRUND.SAKRA)) {
+    offen.push(zuErgaenzenEintrag({ feld: "sakra", label: PLANFOLGER_OFFEN.sakra, pflicht: true, grund: PLANFOLGER_OFFEN.sakraGrund }));
   }
-  // ---- la Checkliste : UNE A-Nummer par fiche (Wortlaut 246)
-  if ((bund.anrs || []).length === 1) out.checkliste = checklisteEntwurf(bund, { akte: null });
-  else out.uebersprungen.push("checkliste_anr_" + (bund.anrs || []).length);
+  out.offen = offen.map((o) => o.feld);
+  const anrs = Array.isArray(bund.anrs) ? bund.anrs : [];
+  const r = lnwVorbereiten({
+    kunde: kp.kunde, einsaetze, baustelleKey: schluessel[0],
+    kopf: { auftraggeber: kundeName, baustelle: gruppe.baustelle || "", anr: anrs.length === 1 ? anrs[0] : "" },
+  });
+  if (r && r.refus) out.uebersprungen.push("lnw_" + (r.refus.code || "refus"));
+  for (const v of (r && Array.isArray(r.vorbereitungen) ? r.vorbereitungen : [])) {
+    if (!v || !v.entwurf) continue;
+    const e = v.entwurf;
+    const schon = new Set((e.zuErgaenzen || []).map((z) => txt(z && z.feld)));
+    const dazu = offen.filter((o) => !schon.has(o.feld));
+    out.ln.push({ periode: v.periode || null, entwurf: dazu.length ? { ...e, zuErgaenzen: [...(e.zuErgaenzen || []), ...dazu] } : e });
+  }
+  // ---- la Checkliste : UNE A-Nummer par fiche (Wortlaut 246). Sans
+  //      A-Nummer elle naît avec son manque écrit ; à plusieurs, une par
+  //      A-Nummer (516).
+  if (anrs.length <= 1) {
+    out.checkliste = checklisteEntwurf(bund, { akte: null });
+    out.checklisten = out.checkliste ? [out.checkliste] : [];
+  } else {
+    for (const anr of anrs) {
+      const teil = postfachDerGruppe(weeks, { ...gruppe, nurAnr: anr });
+      const e = teil && teil.kaesten && teil.kaesten.length ? checklisteEntwurf(teil, { akte: null }) : null;
+      if (e) out.checklisten.push(e);
+    }
+    if (!out.checklisten.length) out.uebersprungen.push("checkliste_anr_" + anrs.length);
+  }
   return out;
 }
 
@@ -111,7 +211,9 @@ export function planAbleiten(data, gruppe) {
  */
 export async function planFolgen(data, { ablage, von = "Disposition" } = {}) {
   const bilanz = { grappen: 0, ln: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] },
-    checkliste: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] }, uebersprungen: [] };
+    checkliste: { angelegt: [], neue_version: [], unveraendert: 0, refus: [] }, uebersprungen: [],
+    // 516 : ce qui est né avec une Pflichtangabe ouverte, et sur quel gabarit.
+    offen: [], vorgabe: { standard: [], name: [] } };
   if (!ablage || typeof ablage.nachfuehren !== "function") return { ...bilanz, nichtGemessen: true };
   const weeks = data && Array.isArray(data.weeks) ? data.weeks : null;
   if (!weeks || !weeks.length) return { ...bilanz, nichtGemessen: true };
@@ -125,14 +227,15 @@ export async function planFolgen(data, { ablage, von = "Disposition" } = {}) {
     bilanz.grappen += 1;
     const ab = planAbleiten(data, gruppe);
     for (const u of ab.uebersprungen) bilanz.uebersprungen.push(`${gruppe.baustelle || "?"}: ${u}`);
+    if (ab.ln.length && ab.offen && ab.offen.length) bilanz.offen.push(`${gruppe.baustelle || "?"}: ${ab.offen.join(", ")}`);
+    if (ab.ln.length && (ab.vorgabe === "standard" || ab.vorgabe === "name")) bilanz.vorgabe[ab.vorgabe].push(gruppe.baustelle || "?");
     for (const v of ab.ln) {
       let r;
       try { r = await ablage.nachfuehren({ ...v.entwurf, baustellen: ab.baustellen, von, grund: PLANFOLGER_GRUND_LN }); }
       catch (e) { r = { refus: { code: "fehler", text: String(e && e.message || e) } }; }
       zaehle(bilanz.ln, r, gruppe.baustelle || "?");
     }
-    if (ab.checkliste) {
-      const e = ab.checkliste;
+    for (const e of (Array.isArray(ab.checklisten) ? ab.checklisten : [])) {
       let r;
       try {
         r = await ablage.nachfuehren({

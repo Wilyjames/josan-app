@@ -63,14 +63,21 @@ describe("① ce que le plan dérive, sans rien écrire", () => {
       expect(c.anr).toBeTruthy();
     }
   });
-  it("une grappe sans client tranché ou sans Sakra est passée en le disant, pas inventée", () => {
+  // 516 (08.10.2026, 17 h 25) : une grappe sans client tranché ou sans Sakra
+  // N'EST PLUS passée ; le document naît avec la Pflichtangabe ouverte
+  // (« LNW-Typ des Kunden bestätigen », « Sakra »). Ne reste passé que ce
+  // qui n'a pas une ligne à écrire (kein_kasten, lnw_keine_tage) ; le banc
+  // wortlaut-516 tient la loi neuve, celui-ci garde la forme des motifs.
+  it("ce qui est encore passé l'est en le disant, et une grappe sans client ou sans Sakra ne l'est plus (516)", () => {
     const ab = grappen.map((g) => planAbleiten(data, g));
     const gesagt = ab.flatMap((a) => a.uebersprungen);
-    expect(gesagt.length).toBeGreaterThan(0);
-    for (const u of gesagt) expect(u).toMatch(/^(kunde_nicht_geregelt|keine_sakra|kein_kasten|lnw_|checkliste_anr_)/);
+    for (const u of gesagt) expect(u).toMatch(/^(kein_kasten|lnw_|checkliste_anr_)/);
+    expect(gesagt.some((u) => /^(kunde_nicht_geregelt|keine_sakra)$/.test(u))).toBe(false);
+    const offen = ab.filter((a) => a.ln.length && a.offen.length);
+    expect(offen.length).toBeGreaterThan(0);
   });
   it("sans grappe, rien", () => {
-    expect(planAbleiten(data, null)).toEqual({ ln: [], checkliste: null, uebersprungen: [] });
+    expect(planAbleiten(data, null)).toEqual({ ln: [], checkliste: null, checklisten: [], uebersprungen: [], offen: [], vorgabe: null });
   });
 });
 
@@ -118,7 +125,10 @@ describe("③ l'hôte : la Disposition dérive à chaque changement du plan", ()
   const app = lies("src/legacy/App.jsx");
   it("App.jsx appelle planFolgen pour le profil Disposition, chargé à la demande, après une pause", () => {
     expect(app).toMatch(/import\("\.\.\/lib\/dokument\/planFolger\.js"\)/);
-    expect(app).toMatch(/if\(!account\|\|account\.role!=="disposition"\)return undefined;\s*if\(!session\|\|session\.role!=="dispo"\)return undefined;\s*if\(!data\|\|!Array\.isArray\(data\.weeks\)/);
+    // 516 : plus de garde sur `account.role` ; toute session de la Disposition
+    // (PIN master compris) dérive, la porte juge le droit.
+    expect(app).toMatch(/if\(!session\|\|session\.role!=="dispo"\)return undefined;\s*if\(!data\|\|!Array\.isArray\(data\.weeks\)/);
+    expect(app).not.toMatch(/account\.role!=="disposition"\)return undefined;\s*if\(!session\|\|session\.role!=="dispo"\)/);
     expect(app).toMatch(/planFolgen\(data,\{ablage:dokumentAblage,von\}\)/);
     expect(app).toMatch(/tt\("Aus dem Wochenplan abgeleitet"\)/);
   });
