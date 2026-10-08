@@ -63,11 +63,22 @@ async function carteLire(page, kennzeichen) {
     const carte = cartes.find((c) => (c.innerText || "").includes(kz));
     if (!carte) return { da: false };
     const t = (carte.innerText || "").replace(/\s+/g, " ").trim();
-    const m = /TÜV\s+([0-9]{2}\.[0-9]{2}\.[0-9]{4}|[0-9]{4}-[0-9]{2}-[0-9]{2}|abgelaufen)/.exec(t);
+    const m = /TÜV\s+([0-9]{2}\.[0-9]{2}\.[0-9]{4}|[0-9]{2}\.[0-9]{2}\.[0-9]{2}(?![0-9])|[0-9]{4}-[0-9]{2}-[0-9]{2}|abgelaufen)/.exec(t);
     return { da: true, texteCarte: t, tuevLu: m ? m[1] : null };
   }, kennzeichen);
 }
 
+
+// 08.10.2026, premier jeu du J0 à l'écran : la carte écrit la date par
+// tagLbl, « 01.10.26 » (année sur deux chiffres). Toutes les comparaisons
+// passent par une seule forme, AAAA-MM-JJ.
+const isoDatum = (d) => {
+  const s = String(d || "");
+  let m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s); if (m) return s;
+  m = /^(\d{2})\.(\d{2})\.(\d{4})$/.exec(s); if (m) return `${m[3]}-${m[2]}-${m[1]}`;
+  m = /^(\d{2})\.(\d{2})\.(\d{2})$/.exec(s); if (m) return `20${m[3]}-${m[2]}-${m[1]}`;
+  return null;
+};
 export const probe = {
   nom: "rz-l3-j0-tuev",
   braucht: "sitzung",
@@ -83,7 +94,7 @@ export const probe = {
       try {
         const avant = await carteLire(page, c.kennzeichen);
         if (!avant.da) { gesteErgebnis(o, g, "BLOCKED", avant, `carte « ${c.kennzeichen} » introuvable dans la Fahrzeugliste`); continue; }
-        if (avant.tuevLu && (avant.tuevLu === c.cible || avant.tuevLu.split("-").reverse().join(".") === c.cible.split("-").reverse().join("."))) {
+        if (avant.tuevLu && isoDatum(avant.tuevLu) === c.cible) {
           gesteErgebnis(o, g, "PASS", avant, null, "schonZu");
           continue;
         }
@@ -92,12 +103,14 @@ export const probe = {
         await warten(400);
         const pose = await feld(page, "TÜV bis", c.cible);
         if (!pose) { gesteErgebnis(o, g, "FAIL", avant, "champ « TÜV bis » introuvable dans le formulaire"); continue; }
-        const sauve = await klick(page, "Speichern");
-        if (!sauve) { gesteErgebnis(o, g, "FAIL", avant, "bouton « Speichern » introuvable"); continue; }
+        // Le bouton du formulaire du véhicule s'appelle « Fahrzeug speichern »
+        // (FuhrparkBereich.jsx) ; « Speichern » seul n'existe pas ici.
+        const sauve = await klick(page, "Fahrzeug speichern");
+        if (!sauve) { gesteErgebnis(o, g, "FAIL", avant, "bouton « Fahrzeug speichern » introuvable"); continue; }
         await wartenAufText(page, "gespeichert", 8).catch(() => {});
         await warten(600);
         const apres = await carteLire(page, c.kennzeichen);
-        const okLu = apres.da && apres.tuevLu && (apres.tuevLu === c.cible || apres.tuevLu.split("-").reverse().join(".") === c.cible.split("-").reverse().join("."));
+        const okLu = apres.da && apres.tuevLu && isoDatum(apres.tuevLu) === c.cible;
         gesteErgebnis(o, g, okLu ? "PASS" : "FAIL", apres, okLu ? null : `relecture après enregistrement : attendu ${c.cible}, lu ${apres.tuevLu || "rien"}`);
       } catch (e) {
         gesteErgebnis(o, g, "FAIL", null, String((e && e.message) || e).slice(0, 200));
