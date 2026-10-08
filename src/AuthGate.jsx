@@ -162,6 +162,42 @@ const CSS = `
   font-family:inherit;font-size:var(--fs-sm);font-weight:700;cursor:pointer;backdrop-filter:blur(6px)}
 .jg-lang:focus{outline:none;border-color:#B99A56}
 .jg-lang option{background:#0A1523;color:#D9E1EA}
+/* 08.10.2026 · CLAUSE 459 — LA LISTE MAISON SUR LA PORTE D ENTREE.
+   Le choix de la langue est passe de <select> a JosanWahl avec les 300
+   autres. Mais les regles .jw* vivent dans la feuille de l app, posee par
+   App.jsx APRES la connexion : ici elles n existaient pas, et la liste
+   s affichait NUE sur le premier ecran que voit un client. L agent qui a
+   converti les autres fichiers avait refuse celui-ci pour cette raison
+   exacte, et il avait raison.
+   Les regles sont donc recopiees ici, en valeurs POSEES : cet ecran vit
+   avant les jetons du theme, il porte deja toutes ses couleurs en dur, et la
+   digue des couleurs ne le compte pas. Leur source est le bloc CLAUSE 459 de
+   src/styles.js ; une teinte qui change la-bas se change ici aussi. */
+.jg-lang.jw{position:absolute;top:14px;right:14px;z-index:3;display:inline-flex;
+  width:max-content;max-width:calc(100vw - 28px);border:0;background:none;padding:0;backdrop-filter:none}
+.jg-lang.jw .jw-knopf{display:flex;align-items:center;gap:8px;flex:1 1 auto;min-width:0;min-height:44px;
+  padding:6px 10px;border-radius:10px;border:1px solid rgba(255,255,255,.18);
+  background:rgba(10,21,35,.55);color:#D9E1EA;font-family:inherit;font-size:var(--fs-sm);
+  font-weight:700;cursor:pointer;backdrop-filter:blur(6px);text-align:left}
+.jg-lang.jw .jw-knopf:focus-visible{outline:2px solid #D4BC85;outline-offset:2px}
+.jg-lang.jw .jw-wert{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.jg-lang.jw .jw-pfeil{flex:0 0 auto;color:#9FB0C4}
+.jg-lang.jw .jw-blatt{position:absolute;z-index:4;top:calc(100% + 6px);right:0;left:auto;
+  min-width:100%;max-height:min(60vh,360px);overflow-y:auto;overscroll-behavior:contain;
+  background:#0A1523;border:1px solid rgba(255,255,255,.18);border-radius:12px;
+  box-shadow:0 18px 44px rgba(0,0,0,.55);padding:4px}
+.jg-lang.jw .jw-zeile{display:flex;align-items:center;gap:8px;width:100%;min-height:44px;
+  padding:6px 10px;border:none;border-radius:8px;background:none;color:#D9E1EA;
+  font-family:inherit;font-size:var(--fs-sm);text-align:left;cursor:pointer}
+.jg-lang.jw .jw-zeiger:not(:disabled){background:rgba(255,255,255,.07)}
+.jg-lang.jw .jw-an{font-weight:800}
+.jg-lang.jw .jw-haken{flex:0 0 auto;color:#D4BC85}
+/* Les deux etats que le composant sait rendre et que j avais oublies au
+   premier jet : la valeur absente et la liste vide. Un ecran de connexion
+   ne doit pas montrer un texte sans couleur parce que personne n y a
+   pense. */
+.jg-lang.jw .jw-leer{color:#9FB0C4}
+.jg-lang.jw .jw-leer-text{margin:0;padding:10px;color:#9FB0C4;font-size:var(--fs-sm)}
 /* 05.09.2026, coquille premium — LES SIX ETATS SUR LA PORTE D'ENTREE (langue §7).
    L'anneau de focus manquait sur TOUT cet ecran — onglets, champs, bouton
    d'envoi, lien, langue, oeil du mot de passe : on y tabulait a l'aveugle, et
