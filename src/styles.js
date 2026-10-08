@@ -20046,6 +20046,20 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 }
 /* ---- fin WORTLAUT 455 LOT D ---- */
 
+/* ---- WORTLAUT 477 · LA CLOCHE AU TELEPHONE ----
+   Mesure en direct le 08.10.2026 a 375 x 812 : le panneau faisait 755 px a
+   partir de 60 px, il descendait donc SOUS la barre du bas (mobbar, z 40) ;
+   les dernieres lignes de la file ne pouvaient jamais etre lues, meme au bout
+   du defilement. Le panneau se borne a l ecran utile (haut de la barre, barre
+   du bas, zones sures) et son corps prend le reste, en defilant dedans. */
+@media (max-width:620px){
+ .nbell-panel{display:flex;flex-direction:column;
+  max-height:calc(100dvh - 60px - env(safe-area-inset-top) - var(--mobbar-raum) - var(--sicher-unten, 0px) - var(--sp-2))}
+ .nbell-panel>.ncenter{flex:1 1 auto;min-height:0}
+ .nbell-panel .nc-body{flex:1 1 auto;min-height:0;max-height:none}
+}
+/* ---- fin WORTLAUT 477 ---- */
+
 /* ============================================================
    WORTLAUT 475 : LE DOCUMENT SE LIT EN ENTIER, EN GRAND, AVANT DE SIGNER.
    Le lecteur plein ecran commun aux trois chemins de la signature

@@ -89,6 +89,13 @@ export function planZuruecknehmenTuer(h = {}) {
           ziel: { tab: "plan", wi: r.wi, weekTag: r.weekTag, block: r.block, tag: r.tag } });
         glocke = true;
       } catch { glocke = false; }
+      //  477 : la cloche de l'aller (« Neue Schicht zugewiesen — bitte
+      //  bestätigen ») tombe avec le retour ; sinon l'homme lisait les deux,
+      //  l'une sous l'autre, et la première gardait ses boutons actifs.
+      try {
+        const { schichtGlockenErledigen } = await import("../../modules/notifications/repository.js");
+        await schichtGlockenErledigen(r.maId, { weekTag: r.weekTag, block: r.block, tag: r.tag });
+      } catch { /* best-effort : le retour du plan est déjà écrit */ }
     }
     return { ok: true, zurueckgenommen: { woche: r.weekTag, block: r.block, zeile: r.zeile, tag: r.tag },
       person: r.person, spur, glocke };

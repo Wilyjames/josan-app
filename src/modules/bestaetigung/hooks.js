@@ -66,7 +66,8 @@ export function useBestaetigung(week, name, { onLegacy } = {}) {
       // Le même juge que le compteur du bouton (`faellige` ci-dessous) : sans
       // ça la barre annonce (2) et l'acte n'en confirme aucune.
       const faellige = faelligeVon(week, name, statusMap)
-        .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday) }));
+        // 477 : l'identifiant effectif voyage, pour solder les cloches.
+        .map((e) => ({ schichtKey: sKey(e), snap: schnappschuss(e, week.monday), maId: e.maId || null }));
       if (!faellige.length) return 0;
       const { auswirkungen } = await wocheBefehl({ week, name, faellige });
       const gruen = projektionAus(auswirkungen);
