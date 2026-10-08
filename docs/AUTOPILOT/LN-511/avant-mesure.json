@@ -1,0 +1,605 @@
+{
+  "erzeugtAm": "2026-10-08T13:19:32.420Z",
+  "phase": "avant",
+  "base": "http://127.0.0.1:5275",
+  "klausel": 511,
+  "quelle": "scripts/handbuch/wortlaut-511-baustelle-wahl-sonde.mjs",
+  "schritte": [
+    {
+      "name": "tuiles",
+      "tiles": [
+        "👑Administrator",
+        "💼Geschäftsführungvoller Zugriff (wie Master)",
+        "🎯TeamleiterKoordination · Aufgaben zuweisen & überwachen · Eskalationen · Sakra-Kanal · Verlauf global",
+        "🧭EinsatzleitungCockpit · Planung · Bilanz · Unterkunft & Fahrgemeinschaft · WhatsApp · Mitteilungen · Anträge (nur Urlaub/Krank/Tausch)",
+        "🏠UnterkunftUnterkünfte · Belegung & Kapazität · Verträge & Zahlungen · Leerstand · Wochenplan (Lesen) · Abwesenheiten",
+        "🚗FahrgemeinschaftFahrgemeinschaften vorschlagen & bestätigen · Startpunkt Unterkunft · Fahrzeugliste (Lesen) · Wochenplan (Lesen)",
+        "💶LohnbuchhaltungLohnabrechnungen & Stundenlöhne",
+        "🪪VerwaltungMitarbeiter-Dossiers (inkl. medizinisch) · Schulungen · Urlaub-Verwaltung · Kosten · PSA & Kleidung",
+        "✅LN-ManagementLeistungsnachweise prüfen & verwalten",
+        "📊StatistikerRentabilität je Baustelle · Kosten-Zuordnung (Vorschläge) · Kostenmodell · Defizit-Analyse · Gewinn-Cockpit",
+        "📐ProjektmanagerProjekte je Kunde/Projekt-Nr · Budget & Soll einstellen · Soll/Ist je KW/Monat/Jahr · Nachträge erkennen, einreichen, exportieren",
+        "⛽KraftstoffKraftstoff-Anfragen · Belege & Konten · Bericht · Wochenplan (nur Lesen, Spalte „mit Auto“)",
+        "🚐FuhrparkFahrzeugliste · Zuordnung Auto↔MA · TÜV & Wartung · Ereignisse · Fahrten je Fahrzeug · Kfz-Kosten · Wochenplan (Lesen)",
+        "📦Materialwirtschaftnur Material je Woche",
+        "🔍QualitätsmanagementBaustellen-Postfach · Audit-Probe & Nachweis-Paket · Baustellenkontrollen · Abweichungen & Maßnahmen · QM-Freigabe der Vorlagen · Datenqualität · Berichte"
+      ],
+      "idx": 8
+    },
+    {
+      "name": "menu ln",
+      "ok": true
+    },
+    {
+      "name": "onglet lnw",
+      "onglet": true
+    },
+    {
+      "name": "bureau avant",
+      "da": true,
+      "disabled": false,
+      "expanded": "false",
+      "wert": "— Baustelle wählen —",
+      "knopfRect": [
+        399,
+        1867,
+        719,
+        44
+      ],
+      "blattOffen": false,
+      "blattStyle": null,
+      "blattRect": null,
+      "ahnenMitClip": [
+        {
+          "el": "SECTION.sec",
+          "overflow": "hidden",
+          "transform": "none",
+          "pointerEvents": "auto",
+          "zIndex": "auto"
+        }
+      ],
+      "zeilen": null,
+      "leer": true,
+      "leitfadenFertig": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "journal": {
+        "ereignisse": [],
+        "blatt": []
+      }
+    },
+    {
+      "name": "bureau feuille ouverte",
+      "da": true,
+      "disabled": false,
+      "expanded": "true",
+      "wert": "— Baustelle wählen —",
+      "knopfRect": [
+        399,
+        572,
+        719,
+        44
+      ],
+      "blattOffen": true,
+      "blattStyle": {
+        "position": "absolute",
+        "zIndex": "70",
+        "overflow": "auto",
+        "pointerEvents": "auto",
+        "display": "block",
+        "visibility": "visible"
+      },
+      "blattRect": [
+        399,
+        620,
+        719,
+        420
+      ],
+      "ahnenMitClip": [
+        {
+          "el": "SECTION.sec",
+          "overflow": "hidden",
+          "transform": "none",
+          "pointerEvents": "auto",
+          "zIndex": "auto"
+        }
+      ],
+      "zeilen": [
+        {
+          "text": "— Baustelle wählen —✓",
+          "disabled": false,
+          "role": "option",
+          "rect": [
+            404,
+            625,
+            709,
+            44
+          ],
+          "trifft": "zeile"
+        },
+        {
+          "text": "Kaiserslautern Hbf · InfraGo · 05.10.26",
+          "disabled": false,
+          "role": "option",
+          "rect": [
+            404,
+            669,
+            709,
+            44
+          ],
+          "trifft": "zeile"
+        },
+        {
+          "text": "Karlsruhe Gbf · InfraGo · 05.10.26",
+          "disabled": false,
+          "role": "option",
+          "rect": [
+            404,
+            713,
+            709,
+            44
+          ],
+          "trifft": "zeile"
+        },
+        {
+          "text": "Mannheim Rbf · DB Netz · 06.10.26",
+          "disabled": false,
+          "role": "option",
+          "rect": [
+            404,
+            757,
+            709,
+            44
+          ],
+          "trifft": "zeile"
+        },
+        {
+          "text": "Speyer Bf · Fwd · 06.10.26",
+          "disabled": false,
+          "role": "option",
+          "rect": [
+            404,
+            801,
+            709,
+            44
+          ],
+          "trifft": "DIV.content"
+        },
+        {
+          "text": "Bf Bruchsal · Fwd · 07.10.26",
+          "disabled": false,
+          "role": "option",
+          "rect": [
+            404,
+            845,
+            709,
+            44
+          ],
+          "trifft": "DIV.content"
+        },
+        {
+          "text": "Bf Landau · InfraGo · 08.10.26",
+          "disabled": false,
+          "role": "option",
+          "rect": [
+            404,
+            889,
+            709,
+            44
+          ],
+          "trifft": null
+        },
+        {
+          "text": "BÜ Wiesloch · Fwd · 08.10.26",
+          "disabled": false,
+          "role": "option",
+          "rect": [
+            404,
+            933,
+            709,
+            44
+          ],
+          "trifft": null
+        },
+        {
+          "text": "Ludwigshafen Rbf · InfraGo · 08.10.26",
+          "disabled": false,
+          "role": "option",
+          "rect": [
+            404,
+            977,
+            709,
+            44
+          ],
+          "trifft": null
+        },
+        {
+          "text": "Neustadt (Weinstr.) · DB Bahnbau · 09.10.26",
+          "disabled": false,
+          "role": "option",
+          "rect": [
+            404,
+            1021,
+            709,
+            44
+          ],
+          "trifft": null
+        },
+        {
+          "text": "Wörth Hafen · InfraGo · 09.10.26",
+          "disabled": false,
+          "role": "option",
+          "rect": [
+            404,
+            1065,
+            709,
+            44
+          ],
+          "trifft": null
+        },
+        {
+          "text": "Germersheim Bf · InfraGo · 10.10.26",
+          "disabled": false,
+          "role": "option",
+          "rect": [
+            404,
+            1109,
+            709,
+            44
+          ],
+          "trifft": null
+        }
+      ],
+      "leer": true,
+      "leitfadenFertig": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "journal": {
+        "ereignisse": [
+          {
+            "t": "pointerdown",
+            "ziel": "knopf",
+            "zeit": 26916
+          },
+          {
+            "t": "mousedown",
+            "ziel": "knopf",
+            "zeit": 26918
+          },
+          {
+            "t": "pointerup",
+            "ziel": "knopf",
+            "zeit": 26935
+          },
+          {
+            "t": "mouseup",
+            "ziel": "knopf",
+            "zeit": 26935
+          },
+          {
+            "t": "click",
+            "ziel": "knopf",
+            "zeit": 26937
+          }
+        ],
+        "blatt": [
+          {
+            "was": "angelegt",
+            "zeit": 26948
+          }
+        ]
+      }
+    },
+    {
+      "name": "bureau après clic souris ligne 2",
+      "da": true,
+      "disabled": false,
+      "expanded": "false",
+      "wert": "Kaiserslautern Hbf · InfraGo · 05.10.26",
+      "knopfRect": [
+        399,
+        572,
+        719,
+        44
+      ],
+      "blattOffen": false,
+      "blattStyle": null,
+      "blattRect": null,
+      "ahnenMitClip": [
+        {
+          "el": "SECTION.sec",
+          "overflow": "hidden",
+          "transform": "none",
+          "pointerEvents": "auto",
+          "zIndex": "auto"
+        }
+      ],
+      "zeilen": null,
+      "leer": false,
+      "leitfadenFertig": [
+        "fertig",
+        "fertig",
+        "",
+        ""
+      ],
+      "journal": {
+        "ereignisse": [
+          {
+            "t": "pointerdown",
+            "ziel": "knopf",
+            "zeit": 26916
+          },
+          {
+            "t": "mousedown",
+            "ziel": "knopf",
+            "zeit": 26918
+          },
+          {
+            "t": "pointerup",
+            "ziel": "knopf",
+            "zeit": 26935
+          },
+          {
+            "t": "mouseup",
+            "ziel": "knopf",
+            "zeit": 26935
+          },
+          {
+            "t": "click",
+            "ziel": "knopf",
+            "zeit": 26937
+          },
+          {
+            "t": "pointerdown",
+            "ziel": "zeile:Kaiserslautern Hbf · InfraGo · 05.10.26",
+            "zeit": 28115
+          },
+          {
+            "t": "mousedown",
+            "ziel": "zeile:Kaiserslautern Hbf · InfraGo · 05.10.26",
+            "zeit": 28116
+          },
+          {
+            "t": "focusout",
+            "ziel": "knopf",
+            "zeit": 28123
+          },
+          {
+            "t": "pointerup",
+            "ziel": "zeile:Kaiserslautern Hbf · InfraGo · 05.10.26",
+            "zeit": 28198
+          },
+          {
+            "t": "mouseup",
+            "ziel": "zeile:Kaiserslautern Hbf · InfraGo · 05.10.26",
+            "zeit": 28199
+          },
+          {
+            "t": "click",
+            "ziel": "zeile:Kaiserslautern Hbf · InfraGo · 05.10.26",
+            "zeit": 28199
+          },
+          {
+            "t": "focusout",
+            "ziel": "zeile:Kaiserslautern Hbf · InfraGo · 05.10.26",
+            "zeit": 28200
+          }
+        ],
+        "blatt": [
+          {
+            "was": "angelegt",
+            "zeit": 26948
+          },
+          {
+            "was": "entfernt",
+            "zeit": 28248
+          }
+        ]
+      }
+    },
+    {
+      "name": "bureau clavier",
+      "da": true,
+      "disabled": false,
+      "expanded": "false",
+      "wert": "Mannheim Rbf · DB Netz · 06.10.26",
+      "knopfRect": [
+        399,
+        572,
+        719,
+        44
+      ],
+      "blattOffen": false,
+      "blattStyle": null,
+      "blattRect": null,
+      "ahnenMitClip": [
+        {
+          "el": "SECTION.sec",
+          "overflow": "hidden",
+          "transform": "none",
+          "pointerEvents": "auto",
+          "zIndex": "auto"
+        }
+      ],
+      "zeilen": null,
+      "leer": false,
+      "leitfadenFertig": [
+        "fertig",
+        "fertig",
+        "",
+        ""
+      ],
+      "journal": {
+        "ereignisse": [],
+        "blatt": [
+          {
+            "was": "angelegt",
+            "zeit": 29495
+          },
+          {
+            "was": "entfernt",
+            "zeit": 30088
+          }
+        ]
+      }
+    },
+    {
+      "name": "tuiles",
+      "tiles": [
+        "👑Administrator",
+        "💼Geschäftsführungvoller Zugriff (wie Master)",
+        "🎯TeamleiterKoordination · Aufgaben zuweisen & überwachen · Eskalationen · Sakra-Kanal · Verlauf global",
+        "🧭EinsatzleitungCockpit · Planung · Bilanz · Unterkunft & Fahrgemeinschaft · WhatsApp · Mitteilungen · Anträge (nur Urlaub/Krank/Tausch)",
+        "🏠UnterkunftUnterkünfte · Belegung & Kapazität · Verträge & Zahlungen · Leerstand · Wochenplan (Lesen) · Abwesenheiten",
+        "🚗FahrgemeinschaftFahrgemeinschaften vorschlagen & bestätigen · Startpunkt Unterkunft · Fahrzeugliste (Lesen) · Wochenplan (Lesen)",
+        "💶LohnbuchhaltungLohnabrechnungen & Stundenlöhne",
+        "🪪VerwaltungMitarbeiter-Dossiers (inkl. medizinisch) · Schulungen · Urlaub-Verwaltung · Kosten · PSA & Kleidung",
+        "✅LN-ManagementLeistungsnachweise prüfen & verwalten",
+        "📊StatistikerRentabilität je Baustelle · Kosten-Zuordnung (Vorschläge) · Kostenmodell · Defizit-Analyse · Gewinn-Cockpit",
+        "📐ProjektmanagerProjekte je Kunde/Projekt-Nr · Budget & Soll einstellen · Soll/Ist je KW/Monat/Jahr · Nachträge erkennen, einreichen, exportieren",
+        "⛽KraftstoffKraftstoff-Anfragen · Belege & Konten · Bericht · Wochenplan (nur Lesen, Spalte „mit Auto“)",
+        "🚐FuhrparkFahrzeugliste · Zuordnung Auto↔MA · TÜV & Wartung · Ereignisse · Fahrten je Fahrzeug · Kfz-Kosten · Wochenplan (Lesen)",
+        "📦Materialwirtschaftnur Material je Woche",
+        "🔍QualitätsmanagementBaustellen-Postfach · Audit-Probe & Nachweis-Paket · Baustellenkontrollen · Abweichungen & Maßnahmen · QM-Freigabe der Vorlagen · Datenqualität · Berichte"
+      ],
+      "idx": 8
+    },
+    {
+      "name": "menu ln",
+      "ok": true
+    },
+    {
+      "name": "onglet lnw",
+      "onglet": true
+    },
+    {
+      "name": "doigt avant",
+      "da": true,
+      "disabled": false,
+      "expanded": "false",
+      "wert": "— Baustelle wählen —",
+      "knopfRect": [
+        23,
+        2743,
+        344,
+        44
+      ],
+      "blattOffen": false,
+      "blattStyle": null,
+      "blattRect": null,
+      "ahnenMitClip": [
+        {
+          "el": "DIV.sec-b",
+          "overflow": "hidden auto",
+          "transform": "none",
+          "pointerEvents": "auto",
+          "zIndex": "auto"
+        },
+        {
+          "el": "SECTION.sec",
+          "overflow": "hidden",
+          "transform": "none",
+          "pointerEvents": "auto",
+          "zIndex": "auto"
+        },
+        {
+          "el": "DIV.content",
+          "overflow": "hidden auto",
+          "transform": "none",
+          "pointerEvents": "auto",
+          "zIndex": "auto"
+        }
+      ],
+      "zeilen": null,
+      "leer": true,
+      "leitfadenFertig": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "journal": {
+        "ereignisse": [],
+        "blatt": []
+      }
+    },
+    {
+      "name": "doigt feuille ouverte",
+      "da": true,
+      "disabled": false,
+      "expanded": "false",
+      "wert": "— Baustelle wählen —",
+      "knopfRect": [
+        23,
+        400,
+        344,
+        44
+      ],
+      "blattOffen": false,
+      "blattStyle": null,
+      "blattRect": null,
+      "ahnenMitClip": [
+        {
+          "el": "DIV.sec-b",
+          "overflow": "hidden auto",
+          "transform": "none",
+          "pointerEvents": "auto",
+          "zIndex": "auto"
+        },
+        {
+          "el": "SECTION.sec",
+          "overflow": "hidden",
+          "transform": "none",
+          "pointerEvents": "auto",
+          "zIndex": "auto"
+        },
+        {
+          "el": "DIV.content",
+          "overflow": "hidden auto",
+          "transform": "none",
+          "pointerEvents": "auto",
+          "zIndex": "auto"
+        }
+      ],
+      "zeilen": null,
+      "leer": true,
+      "leitfadenFertig": [
+        "",
+        "",
+        "",
+        ""
+      ],
+      "journal": {
+        "ereignisse": [
+          {
+            "t": "pointerdown",
+            "ziel": "HTML",
+            "zeit": 11862
+          },
+          {
+            "t": "touchstart",
+            "ziel": "HTML",
+            "zeit": 11873
+          },
+          {
+            "t": "pointerup",
+            "ziel": "HTML",
+            "zeit": 11975
+          },
+          {
+            "t": "touchend",
+            "ziel": "HTML",
+            "zeit": 11975
+          }
+        ],
+        "blatt": []
+      }
+    }
+  ]
+}
