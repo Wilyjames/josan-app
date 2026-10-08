@@ -37,8 +37,24 @@
 //  CE QU'IL NE FAIT PAS. Il ne signe rien, n'écrit rien, ne fabrique aucune
 //  pièce : il montre la pièce que l'hôte a déjà peinte. Sans page, il le DIT
 //  (clause 449 : la maison n'invente pas de feuille quand l'original manque).
+//
+//  08.10.2026 · WORTLAUT 507 — « surtout au niveau de unterschreiben le
+//  leistungsnachweis ca beugue..on arrive pas a scroller » (Wilfrid, CEO,
+//  12 h 58, sur son téléphone). MESURÉ à 390 x 844 en émulation tactile : la
+//  feuille était posée en `position:absolute` et déplacée par `transform`
+//  depuis des pointer events, sous `touch-action:none` ; chaque mouvement du
+//  doigt passait par un rendu React, et une feuille couchée ouverte à la
+//  hauteur de l'écran ne bougeait pas du tout sous un glissé vertical
+//  (translate(0px, 0px) avant et après le geste). Le corps du lecteur est
+//  maintenant un VRAI défileur (`.dle-flaeche` : overflow auto, touch-action
+//  pan-x pan-y, défilement natif avec son inertie) et la feuille un bloc de
+//  la taille de l'échelle, centré quand il est plus étroit. Le zoom vit dans
+//  les boutons (largeur, page entière, plus, moins), Ctrl + molette, et le
+//  pinçage à deux doigts quand le navigateur le laisse passer. Le verrou
+//  `.dle-offen` est COMPTÉ : deux lecteurs ouverts ne le retirent qu'au
+//  dernier démontage, et il ne survit à aucun démontage.
 // ============================================================
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { createPortal } from "react-dom";
 import { tt } from "../i18n.js";
 import { pdfLeserOeffnen, leserMalBreite } from "../lib/dokument/geraet.js";
@@ -46,10 +62,14 @@ import { KEIN_ORIGINAL_TEXT } from "../lib/dokument/nurOriginal.js";
 import { feldSeitenIndex } from "../lib/dokument/original/unterschriftFelder.js";
 import { feldInProzent } from "./vorlageFeld.js";
 import {
-  LESER_ZOOM, leserModus, leserAnsicht, leserGrenzen, leserBegrenzen, leserKlemmen, leserZoomUm, leserQuer,
+  LESER_ZOOM, leserModus, leserSkala, leserGrenzen, leserBegrenzen, leserQuer,
 } from "./leserGeometrie.js";
 
 const MAL_PAUSE_MS = 180;
+/** Le pas des boutons plus et moins : un quart de plus, un quart de moins. */
+const LESER_ZOOM_SCHRITT = 1.25;
+
+import { dleVerrouNehmen } from "./leserVerrou.js";
 
 // Le voile se pose sur `document.body`, comme celui du mode client : un
 // `position: fixed` posé plus bas se ferait recadrer par le premier ancêtre
@@ -90,15 +110,39 @@ export default function DokumentLeser({
   const scharfRef = useRef(null);
   const [fenster, setFenster] = useState({ w: 0, h: 0 });
   const [modus, setModus] = useState(LESER_ZOOM.AUTO);
-  // La vue que le pinçage a laissée ; les deux zooms de bouton, eux, se
-  // CALCULENT de la fenêtre à chaque rendu : l'appareil tourne, la vue suit.
-  const [frei, setFrei] = useState({ x: 0, y: 0, s: 0 });
+  // L'échelle que le pinçage ou les boutons plus et moins ont laissée ; les
+  // zooms de bouton, eux, se CALCULENT de la fenêtre à chaque rendu :
+  // l'appareil tourne, la vue suit. La position, elle, est celle du défileur
+  // natif (scrollLeft, scrollTop) : aucun état React ne la porte (507).
+  const [frei, setFrei] = useState(0);
   const ansicht = (() => {
-    if (!(fenster.w > 0) || !(PB > 0)) return { x: 0, y: 0, s: 0 };
-    if (modus !== LESER_ZOOM.FREI) return leserAnsicht(modus, fenster, PB, PH);
-    const g = leserGrenzen(fenster, PB, PH);
-    return leserKlemmen({ ...frei, s: leserBegrenzen(frei.s, g) }, fenster, PB, PH);
+    if (!(fenster.w > 0) || !(PB > 0)) return { s: 0 };
+    if (modus !== LESER_ZOOM.FREI) return { s: leserSkala(modus, fenster, PB, PH) };
+    return { s: leserBegrenzen(frei, leserGrenzen(fenster, PB, PH)) };
   })();
+  // Le point du défileur à garder sous le doigt (ou au centre) quand l'échelle
+  // change : posé par le geste, consommé après le rendu suivant.
+  const halten = useRef(null);
+  useLayoutEffect(() => {
+    const el = flaecheRef.current;
+    const h = halten.current;
+    if (!el || !h || !(h.s1 > 0) || !(h.s0 > 0)) { halten.current = null; return; }
+    halten.current = null;
+    const k = h.s1 / h.s0;
+    el.scrollLeft = (h.links + h.px) * k - h.px;
+    el.scrollTop = (h.oben + h.py) * k - h.py;
+  });
+  const zoomAuf = (s1, punkt) => {
+    const el = flaecheRef.current;
+    const { fenster: f, PB: b, PH: h } = lageRef.current;
+    const s0 = ansichtRef.current.s;
+    const ziel = leserBegrenzen(s1, leserGrenzen(f, b, h));
+    if (!(s0 > 0) || Math.abs(ziel - s0) < 1e-6) return;
+    const p = punkt || { x: f.w / 2, y: f.h / 2 };
+    halten.current = { s0, s1: ziel, px: p.x, py: p.y, links: el ? el.scrollLeft : 0, oben: el ? el.scrollTop : 0 };
+    setModus(LESER_ZOOM.FREI);
+    setFrei(ziel);
+  };
   // La peinture nette posée : sa page et sa largeur en pixels.
   const [scharfStand, setScharfStand] = useState({ seite: -1, breite: 0 });
   const scharf = scharfStand.seite === idx ? scharfStand.breite : 0;
@@ -134,13 +178,9 @@ export default function DokumentLeser({
     };
   }, []);
 
-  // ---- LA PAGE DERRIÈRE NE DÉFILE PAS tant que le lecteur est ouvert.
-  useEffect(() => {
-    if (typeof document === "undefined" || !document.documentElement) return undefined;
-    const el = document.documentElement;
-    el.classList.add("dle-offen");
-    return () => el.classList.remove("dle-offen");
-  }, []);
+  // ---- LA PAGE DERRIÈRE NE DÉFILE PAS tant qu'UN lecteur est ouvert (507 :
+  // le verrou est compté, et rendu à chaque démontage).
+  useEffect(() => dleVerrouNehmen(), []);
 
   // ---- Échap ferme, les flèches tournent les pages (au bureau).
   useEffect(() => {
@@ -220,27 +260,25 @@ export default function DokumentLeser({
     return () => { lebt = false; clearTimeout(id); };
   }, [pdf, seite, idx, ansicht.s, PB, PH, scharf]);
 
-  // ---- LE PINÇAGE ET LE DÉPLACEMENT AU DOIGT.
+  // ---- LE PINÇAGE À DEUX DOIGTS. Un doigt ne fait rien ici : le défileur
+  // natif le prend (touch-action pan-x pan-y), avec son inertie. Deux
+  // doigts changent l'échelle autour de leur milieu, quand le navigateur
+  // laisse passer les pointer events (sinon les boutons plus et moins).
   const zeiger = useRef(new Map());
   const geste = useRef(null);
-  const gesteStarten = () => {
-    const pts = [...zeiger.current.values()];
-    const a = ansichtRef.current;
-    if (pts.length >= 2) {
-      const [p, q] = pts;
-      geste.current = { art: "pinch", d0: Math.hypot(q.x - p.x, q.y - p.y) || 1,
-        m0: { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 }, a0: a };
-    } else if (pts.length === 1) {
-      geste.current = { art: "pan", p0: pts[0], a0: a };
-    } else geste.current = null;
-  };
   const punkt = (e) => {
     const r = flaecheRef.current ? flaecheRef.current.getBoundingClientRect() : { left: 0, top: 0 };
     return { x: e.clientX - r.left, y: e.clientY - r.top };
   };
+  const gesteStarten = () => {
+    const pts = [...zeiger.current.values()];
+    if (pts.length >= 2) {
+      const [p, q] = pts;
+      geste.current = { d0: Math.hypot(q.x - p.x, q.y - p.y) || 1, s0: ansichtRef.current.s };
+    } else geste.current = null;
+  };
   const runter = (e) => {
-    if (e.pointerType === "mouse" && e.button !== 0) return;
-    try { e.currentTarget.setPointerCapture(e.pointerId); } catch { /* capture refusée */ }
+    if (e.pointerType !== "touch") return;
     zeiger.current.set(e.pointerId, punkt(e));
     gesteStarten();
   };
@@ -248,43 +286,28 @@ export default function DokumentLeser({
     if (!zeiger.current.has(e.pointerId)) return;
     zeiger.current.set(e.pointerId, punkt(e));
     const g = geste.current;
-    if (!g) return;
-    const { fenster: f, PB: b, PH: h } = lageRef.current;
-    if (g.art === "pinch") {
-      const [p, q] = [...zeiger.current.values()];
-      if (!p || !q) return;
-      const d = Math.hypot(q.x - p.x, q.y - p.y) || 1;
-      const m = { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 };
-      const s1 = leserBegrenzen(g.a0.s * (d / g.d0), leserGrenzen(f, b, h));
-      const z = leserZoomUm(g.a0, s1, g.m0);
-      setModus(LESER_ZOOM.FREI);
-      setFrei(leserKlemmen({ x: z.x + (m.x - g.m0.x), y: z.y + (m.y - g.m0.y), s: s1 }, f, b, h));
-    } else {
-      const p = zeiger.current.get(e.pointerId);
-      setModus(LESER_ZOOM.FREI);
-      setFrei(leserKlemmen({ x: g.a0.x + (p.x - g.p0.x), y: g.a0.y + (p.y - g.p0.y), s: g.a0.s }, f, b, h));
-    }
+    if (!g || zeiger.current.size < 2) return;
+    const [p, q] = [...zeiger.current.values()];
+    const d = Math.hypot(q.x - p.x, q.y - p.y) || 1;
+    zoomAuf(g.s0 * (d / g.d0), { x: (p.x + q.x) / 2, y: (p.y + q.y) / 2 });
   };
   const hoch = (e) => {
     zeiger.current.delete(e.pointerId);
     gesteStarten();
   };
 
-  // ---- LA MOLETTE : Ctrl + molette (ou le pinçage du pavé tactile) zoome,
-  // la molette seule fait défiler la feuille. L'écouteur n'est pas passif :
-  // sans lui, la page derrière défilerait ou zoomerait à la place.
+  // ---- LA MOLETTE : Ctrl + molette (ou le pinçage du pavé tactile) zoome
+  // autour de la souris ; la molette seule défile nativement. L'écouteur
+  // n'est pas passif pour pouvoir refuser le zoom de la page au navigateur.
+  const zoomAufRef = useRef(null);
+  useEffect(() => { zoomAufRef.current = zoomAuf; });
   const molette = useCallback((e) => {
+    if (!e.ctrlKey) return;
     e.preventDefault();
-    const { fenster: f, PB: b, PH: h } = lageRef.current;
     const a = ansichtRef.current;
-    if (e.ctrlKey) {
-      const s1 = leserBegrenzen(a.s * Math.exp(-e.deltaY * 0.0025), leserGrenzen(f, b, h));
-      setModus(LESER_ZOOM.FREI);
-      setFrei(leserKlemmen(leserZoomUm(a, s1, punkt(e)), f, b, h));
-    } else {
-      setModus(LESER_ZOOM.FREI);
-      setFrei(leserKlemmen({ x: a.x - e.deltaX, y: a.y - e.deltaY, s: a.s }, f, b, h));
-    }
+    const r = flaecheRef.current ? flaecheRef.current.getBoundingClientRect() : { left: 0, top: 0 };
+    if (typeof zoomAufRef.current === "function")
+      zoomAufRef.current(a.s * Math.exp(-e.deltaY * 0.0025), { x: e.clientX - r.left, y: e.clientY - r.top });
   }, []);
   useEffect(() => {
     const el = flaecheRef.current;
@@ -299,7 +322,14 @@ export default function DokumentLeser({
     if (typeof onSchliessen === "function") onSchliessen();
     onUnterschreiben();
   };
-  const zoom = (m) => setModus(m);
+  const zoom = (m) => {
+    setModus(m);
+    const el = flaecheRef.current;
+    if (el) { el.scrollLeft = 0; el.scrollTop = 0; }
+  };
+  const grenzen = leserGrenzen(fenster, PB, PH);
+  const kannGroesser = ansicht.s > 0 && ansicht.s < grenzen.max - 1e-6;
+  const kannKleiner = ansicht.s > 0 && ansicht.s > grenzen.min + 1e-6;
   // Une page neuve s'ouvre à la largeur de l'écran, en haut : on la lit
   // depuis son en-tête.
   const blaettern = (n) => { setIdx(n); setModus(LESER_ZOOM.AUTO); };
@@ -335,7 +365,6 @@ export default function DokumentLeser({
   const blattStil = {
     width: Math.max(1, PB * ansicht.s) + "px",
     height: Math.max(1, PH * ansicht.s) + "px",
-    transform: `translate(${ansicht.x}px, ${ansicht.y}px)`,
   };
 
   return (
@@ -355,6 +384,12 @@ export default function DokumentLeser({
                 aria-pressed={aktiv === LESER_ZOOM.SEITE} data-anker="dokument.leser-zoom-seite"
                 title={t("Das ganze Blatt auf einen Blick.")}
                 onClick={() => zoom(LESER_ZOOM.SEITE)}>{t("Ganze Seite")}</button>
+              <button type="button" className="dle-knopf dle-plus" disabled={!kannGroesser}
+                aria-label={t("Vergrößern")} title={t("Vergrößern")} data-anker="dokument.leser-zoom-plus"
+                onClick={() => zoomAuf(ansicht.s * LESER_ZOOM_SCHRITT)}>{"+"}</button>
+              <button type="button" className="dle-knopf dle-minus" disabled={!kannKleiner}
+                aria-label={t("Verkleinern")} title={t("Verkleinern")} data-anker="dokument.leser-zoom-minus"
+                onClick={() => zoomAuf(ansicht.s / LESER_ZOOM_SCHRITT)}>{"−"}</button>
             </div>
             {liste.length > 1 &&
               <div className="dle-seiten" data-anker="dokument.leser-seite">
