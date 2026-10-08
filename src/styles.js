@@ -20620,4 +20620,36 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 }
 /* ---- fin WORTLAUT 512 ---- */
 
+/* ============================================================
+   WORTLAUT 517, LOT H4 (08.10.2026, clause 502) : LA GRILLE DANS LE PREMIER
+   ECRAN ET DEMI, AUSSI A 360 x 740.
+   Clause 502 : les depliants restent replies pour que la grille reste dans
+   le premier ecran et demi, la recherche tient une ligne. Mesure de la
+   recette hoch474-wochenplan-reihe a 360 x 740 : la grille commencait a
+   1 203 px pour une borne de 1 110. Au-dessus d elle : la barre du haut
+   161, le fil 48, la barre des gestes de la semaine 304, les onze depliants
+   530 (48 px chacun, la ligne de la clause, intacte), la recherche 108.
+   La recherche ne disait pas ce que la clause dit : elle passait sur DEUX
+   lignes sous 560 px (le champ, puis le bouton Filter). Elle redevient une
+   ligne, la cible garde ses 44 px : la grille remonte de 52 px (1 151 px).
+   Sous 390 px, les gestes de la semaine se serrent d un cran (8 px de
+   rembourrage lateral au lieu de 16, 6 px entre eux au lieu de 8) : « Woche
+   kopieren » et « Drucken » tiennent sur la meme rangee, une rangee de
+   moins. Mesure apres : 1 093 px a 360 x 740 et a 375 x 812, 1 059 px a
+   412 x 915. Rien d autre ne bouge, ni l ordre, ni la hauteur des depliants
+   (48 px, la ligne de la clause), ni les 44 px des cibles. Le choix de la
+   nouvelle semaine reste sur deux lignes sous 390 px : serre sur une ligne,
+   son champ de date ne mesurait plus que 43 px, illisible.
+   ============================================================ */
+@media(max-width:560px){
+ .fsearch-bar{flex-wrap:nowrap}
+ .fsearch-bar input{flex:1 1 auto;order:0;min-width:0}
+ .fsearch-fbtn{flex:0 0 auto;white-space:nowrap}
+}
+@media(max-width:390px){
+ .plan-toolbar{gap:6px}
+ .plan-toolbar>.btn-ghost{padding-left:8px;padding-right:8px}
+}
+/* ---- fin WORTLAUT 517 ---- */
+
 `;

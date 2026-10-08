@@ -1399,6 +1399,8 @@ export default function App({account,onSignOut}={}){
     const S=d.demoStates||{};
     setAntraegeS(S.antraege||[]);setMsgsS(S.msgs||[]);setBrettS(S.brett||[]);setBrettAckS(S.brettack||{});
     setLnStateS(S.ln||{});setIstS(S.ist||{});setVerfS(S.verf||{});setAnwesenS(S.anwesen||{});setPsaqS(S.psaq||{});
+    // Lot H4 (473, 517) : ist, anwesen et psaq aussi dans le magasin, sinon la première écriture du Zeitbefund efface la mesure semée.
+    import("../lib/demo/hostMagazine.demodata.js").then((m)=>m.demoHostMagazineVersen(S,{demo:DEMO,sGet,sSet,sSeriell})).catch((e)=>console.warn("[demo] Magazine",e));
     setQualisS(Array.isArray(S.qualis)?S.qualis:[]);setFuelwkS(S.fuelwk||{});setHinweiseS(S.hinweise||{});setConfS(S.conf||{});
     setRechnregS(S.rechnreg||{stand:"",rows:[]});setFinS(normFin(S.finanzen||null));
     setDispoProfilesS(S.dispoprofiles||{});setDispoMsgsS(S.dispomsgs||[]);setShowroomS(S.showroom||[]);

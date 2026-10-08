@@ -428,6 +428,23 @@ export function kastenNachPlanAuftrag(kasten) {
   return { eintraege, uebersprungen };
 }
 
+/** 08.10.2026 · Lot H4 (473, 517), recette U-ZE-05 : « avec motif, seules les heures posées
+ *  "nach Plan" partent, la mesure saisie reste et son nom apparaît dans les sautées ». Le retrait
+ *  ne reçoit que ce que le geste a POSÉ (la pile de la session) : une mesure que le geste avait
+ *  sautée n'y entrait pas, et l'écran disait « Zurückgenommen. » sans la nommer. Les lignes que
+ *  le geste n'a pas touchées voyagent donc avec la pile, et se disent au retrait, à côté de celles
+ *  que la porte sœur a sautées. Un nom ne se dit qu'une fois ; le motif de la porte l'emporte. */
+export function ruecknahmeUebersprungen(vonDerTuer = [], unberuehrt = []) {
+  const out = [], gesehen = new Set();
+  for (const u of [...(Array.isArray(vonDerTuer) ? vonDerTuer : []), ...(Array.isArray(unberuehrt) ? unberuehrt : [])]) {
+    const name = clean(u && u.name);
+    if (!name || gesehen.has(name)) continue;
+    gesehen.add(name);
+    out.push({ name, grund: clean(u.grund) || "" });
+  }
+  return out;
+}
+
 /** « Durchführung d'un Kasten entier ». Une ligne déjà constatée n'est pas
  *  réécrite : le constat commande la paie, et le reposer en masse effacerait
  *  un « nicht durchgeführt » motivé. */

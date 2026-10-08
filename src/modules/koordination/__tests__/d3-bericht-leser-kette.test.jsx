@@ -110,7 +110,12 @@ describe("① Un seul lecteur, et les deux écrans le montent", () => {
       expect(src, `${nom} ne monte pas le lecteur`).toMatch(/<BerichtLeser\b/);
       // Et il le monte AVEC ses gestes : un lecteur sans porte n'est qu'une
       // page morte.
-      expect(src).toMatch(/onSchliessen=\{\(\) => setOffenId\(null\)\}/);
+      // Lot H4 (bl-r1) : chez la Geschäftsführung, la fermeture passe par `schliessen`, qui ferme le
+      // lecteur (setOffenId(null)) et rend la position de la liste dans l'effet de mise en page.
+      if (nom === "GfCockpit") {
+        expect(src).toMatch(/onSchliessen=\{schliessen\}/);
+        expect(GF_GANZ).toMatch(/const schliessen = \(\) => setOffenId\(null\);/);
+      } else expect(src).toMatch(/onSchliessen=\{\(\) => setOffenId\(null\)\}/);
       expect(src).toMatch(/onStatus=\{setzeStatus\}/);
       expect(src).toMatch(/onAnlageNachreichen=\{ko\.berichtAnlageNachreichen/);
       expect(src).toMatch(/onAufgabeNeu=\{ko\.todoSpeichern/);
@@ -127,7 +132,8 @@ describe("① Un seul lecteur, et les deux écrans le montent", () => {
         .not.toMatch(/details: lesenText\(b\)/);
       expect(src).not.toMatch(/okLabel: tt\("Schließen"\)/);
       // `lesen` ne fait plus qu'OUVRIR — et marquer, best-effort.
-      expect(src).toMatch(/const lesen = async \(b\) => \{\s*\n\s*setOffenId\(b\.id\);/);
+      // Lot H4 (bl-r1) : la position de la liste se note juste avant d'ouvrir, rien d'autre.
+      expect(src).toMatch(/const lesen = async \(b\) => \{\s*\n\s*(setListenPos\(scrollMerken\(\)\);\s*\n\s*)?setOffenId\(b\.id\);/);
     }
     // `frage` RESTE — à sa place : les deux questions qui SONT des questions.
     expect(GF).toMatch(/const loeschenFragen = async \(b\) => \{/);

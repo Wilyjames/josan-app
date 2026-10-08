@@ -1676,12 +1676,33 @@ function offeneZweigeVor(eintrag) {
   return zw.filter((z) => !fertig[z]);
 }
 
+// ------------------------------------------------------------
+//  08.10.2026 · WORTLAUT 473 et 517, LOT H4 (recette master-baustellen-waisen,
+//  rejouée dans la démo locale) : UNE CLÉ DE KASTEN N'EST PAS UN NOM DE CHANTIER.
+//
+//  Mesuré : après un nettoyage confirmé (« ✓ 15 verwaiste Baustellen »), le
+//  second balayage en retrouvait 11, et ces « chantiers » s'appelaient
+//  « 05.10-11.10.26|0 », « 05.10-11.10.26|1 »… Les documents sortants
+//  (`state:dokumente`) rangent leur Kasten sous le champ `baustelle` par sa
+//  CLÉ (semaine|bloc), pas par son titre. Le ramassage les lisait comme des
+//  noms ; aucun n'est jamais « actif » (l'actif se lit par titre), donc chaque
+//  document d'un chantier VIVANT devenait un orphelin, et le nettoyage par nom
+//  s'attaquait à des pièces d'un Kasten bien planifié. Le détecteur parle en
+//  noms : une clé de Kasten n'y entre plus. Ce qu'il efface reste ce qu'il
+//  effaçait pour un vrai nom.
+// ------------------------------------------------------------
+export const KASTEN_SCHLUESSEL = /^\d{2}\.\d{2}-\d{2}\.\d{2}\.\d{2}\|\d+$/;
+const alsName = (v) => {
+  const c = clean(v);
+  return c && !KASTEN_SCHLUESSEL.test(c) ? c : "";
+};
+
 function sammleBaustellenWerte(value, out = new Set()) {
   if (!value || typeof value !== "object") return out;
   if (Array.isArray(value)) { value.forEach((v)=>sammleBaustellenWerte(v,out)); return out; }
   for (const [key, v] of Object.entries(value)) {
-    if ((key === "baustelle" || key === "bauvorhaben") && typeof v === "string" && clean(v)) out.add(clean(v));
-    else if (key === "baustellen" && Array.isArray(v)) v.filter((x)=>typeof x === "string"&&clean(x)).forEach((x)=>out.add(clean(x)));
+    if ((key === "baustelle" || key === "bauvorhaben") && typeof v === "string") { const n = alsName(v); if (n) out.add(n); }
+    else if (key === "baustellen" && Array.isArray(v)) v.filter((x)=>typeof x === "string"&&alsName(x)).forEach((x)=>out.add(clean(x)));
     else sammleBaustellenWerte(v,out);
   }
   return out;

@@ -58,7 +58,7 @@ import {
   historieVon, abschlussHindernis, abschlussSperrGrund,
   fuerNachweis, fuerLnwVorbereitung, satzFuer,
   kastenAnwesendAuftrag, kastenNachPlanAuftrag, kastenDurchfuehrungAuftrag,
-  exportWo, ABSCHLUSS_OHNE_ZIEL,
+  exportWo, ABSCHLUSS_OHNE_ZIEL, ruecknahmeUebersprungen,
 } from "../zeiterfassung.js";
 // 30.09.2026 · update 16 (clauses 222 et 223) — le décompte du Lohn-Manager.
 import { ABRECHNUNG_KATEGORIEN, BLICK_ROLLEN, abrechnungFehler,
@@ -492,7 +492,9 @@ export default function Zeiterfassung({
       eintraege, uebersprungen, tt("Übernehmen"))) return;
     const r = await zeitbefundRepository.kastenNachPlan({ bestaetigt: true,
       eintraege, akteur, rolle: drole });
+    // Lot H4 (U-ZE-05) : ce que le geste n'a PAS touché voyage avec la pile, pour se dire au retrait.
     if (r && r.anzahl) merkeRuecknahme({ art: "nach_plan", eintraege,
+      unberuehrt: ruecknahmeUebersprungen(uebersprungen, r.uebersprungen),
       label: tt("Planzeiten als Ist übernehmen") });
     sage(`${tt("Übernommen")}: ${(r && r.anzahl) || 0}`
       + ((r && r.uebersprungen && r.uebersprungen.length)
@@ -564,7 +566,7 @@ export default function Zeiterfassung({
     if (e.art === "nach_plan") {
       const r = await zeitbefundRepository.kastenNachPlanZuruecknehmen({ eintraege: e.eintraege,
         akteur, rolle: drole, grund });
-      uebersprungen = (r && Array.isArray(r.uebersprungen)) ? r.uebersprungen : [];
+      uebersprungen = ruecknahmeUebersprungen(r && r.uebersprungen, e.unberuehrt);
     } else if (e.art === "qualifizierung") {
       for (const z of e.zeilen || []) {
         await zeitbefundRepository.qualifizierungZuruecknehmen({ sid: z.sid, tag: z.tag,

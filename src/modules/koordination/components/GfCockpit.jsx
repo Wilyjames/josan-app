@@ -10,8 +10,9 @@
 //                  Mitarbeiter-Dashboard, Aufgabe zuweisen)
 //    · berichte  — Berichte, die die Abteilungen hochmelden
 // ============================================================
-import { useMemo, useRef, useState } from "react";
+import { useLayoutEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
+import { scrollMerken, scrollSetzen, scrollWiederherstellen } from "../../../lib/scrollRueckkehr.js";
 import { useQuery } from "@tanstack/react-query";
 // 01.10.2026 · S5 (concept DB, R13) — LE REGISTRE DES NICHTKONFORMITÄTEN DANS
 // LA FILE. Deux règles de `lib/entscheidungen.js` lisent ces deux sources ; une
@@ -742,7 +743,16 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
     () => (ko.berichte || []).find((x) => x && x.id === offenId) || null,
     [ko.berichte, offenId]);
 
+  // Lot H4 (bl-r1) : la position de la liste se note avant d'ouvrir et se rend au retour.
+  const [listenPos, setListenPos] = useState(null);
+  const schliessen = () => setOffenId(null);
+  // Rendue AVANT la peinture de la liste revenue (puis une fois encore après, pour un contenu tardif).
+  useLayoutEffect(() => {
+    if (offenId || listenPos == null) return;
+    scrollSetzen(listenPos); scrollWiederherstellen(listenPos);
+  }, [offenId, listenPos]);
   const lesen = async (b) => {
+    setListenPos(scrollMerken());
     setOffenId(b.id);
     const tor = ko.berichtAlsGelesen || ko.berichtGelesen;
     if (tor) {
@@ -832,7 +842,7 @@ export function BerichteTab({ ko, toast, akteur = "chefin", drole = akteur, pers
         <BerichtLeser
           bericht={offen} akteur={wer} drole={drole}
           aufgaben={ko.todos || null}
-          onSchliessen={() => setOffenId(null)}
+          onSchliessen={schliessen}
           onStatus={setzeStatus}
           onAnlageNachreichen={ko.berichtAnlageNachreichen
             ? (b, anlage) => ko.berichtAnlageNachreichen({ id: b.id, anlage, akteur: wer, rolle: drole })
