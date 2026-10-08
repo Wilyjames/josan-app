@@ -270,17 +270,47 @@ export async function postfachBaustelle(page, o, muster = BAUSTELLE) {
   await voileZu(page, o);
   const nav = await zuView(page, o, "postfach");
   if (!nav.ok) return { ok: false, grund: `Baustellen-Postfach non atteint : ${nav.grund}` };
-  const wahl = await warte(page, (m) => {
-    const re = new RegExp(m);
-    const sel = [...document.querySelectorAll(".ln-mgmt select")].find((s) => [...s.options].some((x) => re.test(x.textContent || "")));
-    if (!sel) return { ok: false, selects: document.querySelectorAll(".ln-mgmt select").length };
-    const opt = [...sel.options].find((x) => re.test(x.textContent || ""));
-    if (sel.value !== opt.value) {
-      Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(sel, opt.value);
-      sel.dispatchEvent(new Event("change", { bubbles: true }));
+  // Lot H2 (08.10.2026) : le choix de chantier est une JosanWahl (clause 459), plus un <select>.
+  // Ses options n'existent que feuille ouverte : chaque liste de l'écran est ouverte, lue, puis
+  // choisie si elle porte le chantier, sinon refermée.
+  const wahl = await (async () => {
+    const t0 = Date.now();
+    while (Date.now() - t0 < 40000) {
+      const n = await page.evaluate(() => document.querySelectorAll(".ln-mgmt .jw-knopf, .ln-mgmt select").length);
+      for (let i = 0; i < n; i++) {
+        const r = await page.evaluate((idx, m) => {
+          const re = new RegExp(m);
+          const el = document.querySelectorAll(".ln-mgmt .jw-knopf, .ln-mgmt select")[idx];
+          if (!el) return { ok: false };
+          if (el.tagName === "SELECT") {
+            const opt = [...el.options].find((x) => re.test(x.textContent || ""));
+            if (!opt) return { ok: false };
+            Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set.call(el, opt.value);
+            el.dispatchEvent(new Event("change", { bubbles: true }));
+            return { ok: true, option: (opt.textContent || "").replace(/\s+/g, " ").trim().slice(0, 120), wert: opt.value };
+          }
+          if (el.getAttribute("aria-expanded") !== "true") el.click();
+          return { offen: true };
+        }, i, muster);
+        if (r.ok) return r;
+        if (!r.offen) continue;
+        await new Promise((res) => setTimeout(res, 250));
+        const g = await page.evaluate((m) => {
+          const re = new RegExp(m);
+          const z = [...document.querySelectorAll(".jw-blatt .jw-zeile")].find((x) => re.test(x.textContent || ""));
+          if (!z) return { ok: false };
+          const t = (z.textContent || "").replace(/\s+/g, " ").trim().slice(0, 120);
+          z.click();
+          return { ok: true, option: t, wert: t };
+        }, muster);
+        if (g.ok) return g;
+        await page.keyboard.press("Escape").catch(() => null);
+        await new Promise((res) => setTimeout(res, 150));
+      }
+      await new Promise((res) => setTimeout(res, 1000));
     }
-    return { ok: true, option: (opt.textContent || "").replace(/\s+/g, " ").trim().slice(0, 120), wert: opt.value };
-  }, muster, { sekunden: 40 });
+    return { ok: false, selects: await page.evaluate(() => document.querySelectorAll(".ln-mgmt .jw-knopf, .ln-mgmt select").length) };
+  })();
   if (!wahl.ok) return { ok: false, grund: `aucun chantier « ${muster} » dans le choix du Postfach (${wahl.selects || 0} liste(s) lue(s))` };
   const karte = await warte(page, (m) => {
     const re = new RegExp(m);

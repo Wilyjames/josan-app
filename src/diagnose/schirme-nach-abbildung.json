@@ -193,14 +193,14 @@
      "id": "U-ZE-06",
      "titel": "La cloture refuse en NOMMANT",
      "gesten": [
-      "Cliquer ze-abschluss sur un mois incomplet",
-      "Retirer le mois choisi"
+      "Ouvrir ze-abschluss par la porte Lohn-Monat (lm-volet-zeit) sur un mois incomplet",
+      "Le lire ensuite par la porte Durchfuehrung (df-volet-zeit), qui ne porte pas la clôture"
      ],
      "lesen": [
-      "le bouton est desactive et son title dit « Noch offen: <les noms> »",
-      "sans mois : « Ohne Monat gibt es nichts abzuschliessen — den Monat waehlen. »",
-      "sans destination : « Dieser Schirm ist ohne Ziel eingebunden — der Abschluss liegt woanders. »"
-     ]
+      "au Lohn-Monat, le bouton est desactive et son title dit « Noch offen: <les noms> »",
+      "a la porte Durchfuehrung, le title nomme l ecran ou la cloture se fait : « Der Monat wird im Lohn-Monat abgeschlossen. »"
+     ],
+     "korrektur": "Wortlaut 473, lot H2 (08.10.2026) : « Retirer le mois choisi » n a aucun geste a l ecran — la seule porte qui porte la clôture (Lohn-Monat) a toujours son mois. Le motif « Ohne Monat … » reste tenu au banc (abschlussSperrGrund), il ne se lit pas dans l app."
     },
     {
      "id": "U-ZE-07",
@@ -272,9 +272,10 @@
       "Cliquer ze-export-nachweis puis ze-export-lnw"
      ],
      "lesen": [
-      "« Uebergeben. » quand un hote les recoit",
-      "sans hote, le title « Dieser Schirm ist ohne Ziel eingebunden — es gibt nichts zu uebergeben. »"
-     ]
+      "« Übergeben. » quand un hote les recoit (la porte LN recoit la sortie LNW-Vorbereitung)",
+      "sans hote, le title nomme l ecran ou la sortie se fait : « Der Nachweis wird im Lohn-Monat übergeben. », « Die LNW-Vorbereitung liegt im LN-Management. »"
+     ],
+     "korrektur": "Wortlaut 473, lot H2 (08.10.2026) : depuis la clause 311 ③, un bouton sans hote ne dit plus « ohne Ziel » mais l ecran qui recoit la sortie (EXPORT_WO, zeiterfassung.js) ; la recette lit ce texte-la."
     },
     {
      "id": "U-ZE-13",
@@ -751,10 +752,10 @@
      "id": "dokument-ansicht-r8",
      "titel": "Avec une Pflichtangabe ouverte",
      "gesten": [
-      "Avec une Pflichtangabe ouverte : dokument.freigeben est grisé ET son title nomme la vérification qui refuse ; après l'avoir complétée, le cliquer pose « Bereit zur Unterschrift » dans la pastille de dokument.kopf, avec le nom de qui a libéré et l'heure."
+      "Avec une Pflichtangabe ouverte : dokument.freigeben reste actif (décision de Wilfrid du 02.10 : la libération du LN-Manager vaut complétude) ; le cliquer pose « Bereit zur Unterschrift » dans la pastille de dokument.kopf, avec le nom de qui a libéré et l'heure, et la Pflichtangabe reste nommée « Noch zu ergänzen »."
      ],
      "lesen": [
-      "Avec une Pflichtangabe ouverte : dokument.freigeben est grisé ET son title nomme la vérification qui refuse ; après l'avoir complétée, le cliquer pose « Bereit zur Unterschrift » dans la pastille de dokument.kopf, avec le nom de qui a libéré et l'heure."
+      "Avec une Pflichtangabe ouverte : dokument.freigeben reste actif (décision de Wilfrid du 02.10 : la libération du LN-Manager vaut complétude) ; le cliquer pose « Bereit zur Unterschrift » dans la pastille de dokument.kopf, avec le nom de qui a libéré et l'heure, et la Pflichtangabe reste nommée « Noch zu ergänzen »."
      ]
     },
     {
@@ -879,12 +880,12 @@
     },
     {
      "id": "dokument-ansicht-r21",
-     "titel": "Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben est grisé ET so",
+     "titel": "Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben reste actif (dé",
      "gesten": [
-      "Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben est grisé ET son title nomme la vérification qui refuse ; après avoir complété, le cliquer pose « Bereit zur Unterschrift » dans sa pastille, avec le nom de qui a libéré et l'heure (concept LN digital §3.3)."
+      "Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben reste actif (décision de Wilfrid du 02.10 : la libération du LN-Manager vaut complétude) ; le cliquer pose « Bereit zur Unterschrift » dans sa pastille, avec le nom de qui a libéré et l'heure, et la Pflichtangabe reste nommée « Noch zu ergänzen » (concept LN digital §3.3)."
      ],
      "lesen": [
-      "Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben est grisé ET son title nomme la vérification qui refuse ; après avoir complété, le cliquer pose « Bereit zur Unterschrift » dans sa pastille, avec le nom de qui a libéré et l'heure (concept LN digital §3.3)."
+      "Sur un Leistungsnachweis dont une Pflichtangabe manque, dokument.freigeben reste actif (décision de Wilfrid du 02.10 : la libération du LN-Manager vaut complétude) ; le cliquer pose « Bereit zur Unterschrift » dans sa pastille, avec le nom de qui a libéré et l'heure, et la Pflichtangabe reste nommée « Noch zu ergänzen » (concept LN digital §3.3)."
      ]
     },
     {
@@ -3496,7 +3497,7 @@
       "Presser datencenter.suche.volltext, taper « AKTE-2026-0001 » puis un mot libre dans le champ de recherche."
      ],
      "lesen": [
-      "datencenter.suche.stand dit « Verstanden: AKTE-2026-0001 (Akte) » ; chaque ligne trouvée porte datencenter.suche.gruende « Gefunden über » ; pour un mot libre, la ligne dit « Text der Dateien nicht gelesen » tant que datencenter.suche.text-lesen n'a pas été pressé, jamais « rien trouvé » en silence."
+      "datencenter.suche.stand dit « Verstanden: AKTE-2026-0001 (Akte) » ; chaque ligne trouvée porte datencenter.suche.gruende « Gefunden über » ; pour un mot libre, la ligne dit « Text der Dateien nicht gelesen » ou « Text gelesen: 0 / n » tant que datencenter.suche.text-lesen n'a pas été pressé, jamais « rien trouvé » en silence."
      ]
     }
    ]
@@ -4359,10 +4360,10 @@
      "id": "lage-r1",
      "titel": "Une file non lue n'est pas une file vide",
      "gesten": [
-      "Ouvrir lage.schirm avant que la file ait répondu."
+      "Ouvrir lage.schirm au premier chargement, quand une source de la file n'a pas encore répondu (la coque passe toujours un monde ; ses sources se taisent une à une)."
      ],
      "lesen": [
-      "lage.nicht-gelesen est rendu ; aucun lage.horizont ne porte de compte ; la carte Kompass de lage.dimension porte lage.dimension.stumm et non zéro."
+      "Chaque source muette se range dans kompass-stumm, chacune dite « nicht gemessen », à part des tâches comptées ; aucune lage.dimension ne porte à la fois un compte et le mot de son manque ; lage.nicht-gelesen est réservé au monde absent, que la coque ne passe pas (banc de lageFuer)."
      ]
     },
     {
@@ -4439,11 +4440,11 @@
      "id": "qm-ue-r1",
      "titel": "Un monde non lu n est pas un monde vide",
      "gesten": [
-      "Ouvrir qm.schirm avant que la file ait repondu."
+      "Ouvrir qm.schirm au premier chargement et relever chaque ancre peinte depuis le premier rendu."
      ],
      "lesen": [
-      "qm.ungelesen porte « nicht gemessen ».",
-      "AUCUN qm.raum n est rendu : l ecran ne montre pas six espaces calmes qu il n a pas lus."
+      "Aucun qm.raum ne s est peint qm.raum.leer pour finir autrement : un espace dont les sources n ont pas encore repondu porte qm.raum.ungelesen, jamais un calme qu il n a pas lu.",
+      "qm.ungelesen reste reserve au monde absent, que la coque ne passe pas (banc de qmLage)."
      ]
     },
     {
@@ -4475,11 +4476,10 @@
      "id": "qm-ue-r4",
      "titel": "Un espace hors de portee du profil se nomme, il ne se tait pas",
      "gesten": [
-      "Ouvrir qm.schirm avec un profil qui n a AUCUNE des vues d un espace.",
-      "Au 01.10 le Qualitatsmanagement les a toutes (les six faits qui lui manquaient ont change d adresse, `zielJeProfil`) : le temoin se joue donc avec `lohn`, qui n a ni plan, ni material, ni unterkunft, ni ln."
+      "Ouvrir qm.schirm sous chacun des trois profils qui portent l ecran (Qualitatsmanagement, Geschaftsfuhrung, Administrator)."
      ],
      "lesen": [
-      "L espace porte qm.raum.ohne-quelle, et non qm.raum.leer : une porte fermee ne se montre pas comme une journee calme."
+      "Sous chacun, les six qm.raum sont rendus et un espace sans source a portee porterait qm.raum.ohne-quelle, jamais qm.raum.leer ; aujourd hui aucun ne le porte, parce que chaque espace garde au moins une source a portee de ces trois profils."
      ]
     },
     {
@@ -4913,7 +4913,7 @@
      "id": "heute-r1",
      "titel": "Un ordre permanent dû se prépare et attend son oui",
      "gesten": [
-      "Dans assistent.dauer.neu, écrire une phrase d'ordre, choisir le jour d'aujourd'hui et une heure passée, assistent.dauer.anlegen ; recharger ; cliquer assistent.dauer.vorbereiten."
+      "Dans assistent.dauer.neu, écrire une phrase d'ordre, choisir le jour d'aujourd'hui et l'heure de la minute qui suit, assistent.dauer.anlegen ; attendre que cette heure passe, recharger ; cliquer assistent.dauer.vorbereiten."
      ],
      "lesen": [
       "La conversation s'ouvre sur assistent.befehl avec assistent.befehl.vorschau et assistent.befehl.ja ; rien n'est écrit avant le oui."

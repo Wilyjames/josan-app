@@ -1844,11 +1844,17 @@ const kv = {
       revisionen: [...(b.revisionen || []), revision] };
     await sSet(FUELREQ_KEY, { ...S,
       belege: S.belege.map((x) => (x.id === belegId ? neuBeleg : x)),
-      // La demande retourne à « angenommen » : elle n'est plus abgeschlossen,
+      // La demande retourne à « beleg_erhalten » : elle n'est plus abgeschlossen,
       // puisque son justificatif attend de nouveau une décision.
+      // WORTLAUT 473, LOT H2 (08.10.2026), mesuré au navigateur : elle retournait à
+      // « angenommen », dont la phase est « FREIGEGEBEN — BELEG FEHLT ». La carte quittait
+      // ABGESCHLOSSEN pour la file des Belege MANQUANTS, sans les boutons de la Prüfung : le
+      // Beleg reçu n'avait plus de porte pour sa seconde décision, et le Mitarbeiter lisait
+      // « Beleg fehlt » pour un ticket qu'il avait envoyé. Le justificatif est là : c'est
+      // « BELEG ERHALTEN — PRÜFUNG », comme la fiche du document le promet.
       anfragen: a
         ? S.anfragen.map((x) => (x.id === a.id && x.status === "abgeschlossen"
-          ? { ...x, status: "angenommen", updatedAt: jetzt } : x))
+          ? { ...x, status: "beleg_erhalten", updatedAt: jetzt } : x))
         : S.anfragen,
     });
     let zuordnungAufgehoben = false;

@@ -1,0 +1,18 @@
+{
+ "klausel": "497",
+ "wortlaut": "« ok laisse ce qui ne peut pas se faire » (Wilfrid, CEO, 08.10.2026, après « fait tt selon ton vorschlag ca doit atteindre 100% »)",
+ "regel": "Une fonction laissée n'est ni PASS ni FAIL : elle sort du compte du jouable, avec la clause 497 et son motif. Le banc refuse une ligne laissée sans motif, sans clause, ou devenue PASS.",
+ "ausgelassen": [
+  { "anker": "master-einladen", "klausel": "497", "motif": "L'invitation envoie un vrai courriel (inviteUserByEmail) : aucune adresse de test ne le reçoit sans écrire à une personne réelle." },
+  { "anker": "master-rollen-editer", "klausel": "497", "motif": "Exige un compte invité : même courriel réel que master-einladen." },
+  { "anker": "master-passwort-reset", "klausel": "497", "motif": "Exige un compte invité et envoie un courriel de réinitialisation réel." },
+  { "anker": "master-aktivieren-deaktivieren", "klausel": "497", "motif": "Exige un compte invité : même courriel réel que master-einladen." },
+  { "anker": "master-compte-supprimer", "klausel": "497", "motif": "Exige un compte invité : même courriel réel que master-einladen." },
+  { "anker": "master-ma-konto-einladen", "klausel": "497", "motif": "L'invitation du compte d'un Mitarbeiter envoie un vrai courriel." },
+  { "anker": "master-backfill-tables", "klausel": "497", "motif": "L'Edge Function backfill supprime des Schichten et des zuweisungen du staging partagé (index.ts) : destructif pour les autres essais." },
+  { "anker": "master-speicher-freigeben", "klausel": "497", "motif": "Libère (efface) des fichiers LN, AU et Lohn du stockage du staging partagé : destructif." },
+  { "anker": "master-werksreset", "klausel": "497", "motif": "La sortie d'usine recharge l'app : le monde de démo local meurt au rechargement, et sur le staging elle efface le monde partagé." },
+  { "anker": "master-backup-restaurer", "klausel": "497", "motif": "La restauration recharge l'app : le monde de démo local meurt au rechargement et la preuve avec lui ; sur le staging elle écrase le monde partagé." },
+  { "anker": "master-backup-rueckgaengig", "klausel": "497", "motif": "Suit une restauration (même rechargement) : le point de retour vit dans le monde qui meurt." }
+ ]
+}

@@ -2640,6 +2640,9 @@ export default function App({account,onSignOut}={}){
         //  lieu de disparaître. Aucun défaut muet.
         // ============================================================
         setDispoVorschau({ergebnis:null,laedt:true,fehler:"",von,bis,datei:fnameRoh});
+        // Lot H3 (iv-r1) : « laedt » était posé puis remplacé dans le même tour synchrone, jamais
+        // peint. Une image passe avant la lecture : l'écran dit qu'il lit pendant qu'il lit.
+        await new Promise((r)=>{ if(typeof requestAnimationFrame==="function") requestAnimationFrame(()=>setTimeout(r,0)); else setTimeout(r,0); });
         try{
           const gelesen=dispoLesen(wb,{von,bis});
           setDispoVorschau({ergebnis:gelesen,laedt:false,fehler:"",von,bis,datei:fnameRoh});
@@ -5509,6 +5512,7 @@ function Dispo(props){
         onKeyDown={(e)=>{if(e.key==="Escape")dossierZu();}}>
         <div className="jd-tiroir-kopf"><span className="jd-tiroir-titel"><JosanMarke/><b>{tt("Dossier")}</b></span>
           <span className="jd-tiroir-knoepfe">
+            <button type="button" className="jd-g" data-anker="dossier.link-kopieren" title={tt("Link kopieren")} onClick={linkKopieren}>🔗 {tt("Link kopieren")}</button>
             <button type="button" className="jd-g" data-anker="dossier.zur-liste"
               onClick={()=>{setSmartDossier(null);setDossierStapel(dossierStapel||(dossierAkte?dossierAkte.stand:DOSSIER_STAND.OFFEN));}}>{tt("Alle Dossiers")}</button>
             <button type="button" className="jd-g" data-anker="dossier.schliessen"
@@ -6254,7 +6258,10 @@ function Cockpit({data,antraege,msgs,goto,qualis,drole,waState,fin,fuelwk,abschl
       {istOffen.map(([id,r])=>{const e=allEinsaetze(data).find(x=>x.id===id);
         return(<div key={id} className="drow"><span className="b w150">{e?e.name:id}</span>
           <span className="fns">{e?`${e.baustelle} · ${tt(DAYS_S[e.tag])}`:""}</span>
-          <span className="mono">{tt("Plan")} {e?fmtH(e.net):""} {tt("→ Ist")} {r.von}–{r.bis} ({fmtH(netMinutes(r.von,r.bis))})</span>
+          {/* Wortlaut 497 ③ (08.10.2026, décision tranchée) : l'Ist-Zeit mesurée se lit avec sa SOURCE, et
+              « nicht gemessen » quand elle manque — un inconnu ne se montre pas comme un fait. */}
+          <span className="mono">{tt("Plan")} {e?fmtH(e.net):tt("nicht gemessen")} {tt("→ Ist")} {r.von&&r.bis?`${r.von}–${r.bis} (${fmtH(netMinutes(r.von,r.bis))})`:tt("nicht gemessen")}</span>
+          <span className="fns" data-anker="cockpit.ist-quelle">{tt("Quelle")}: {r.wer||(r.quelle&&r.quelle.wer)||tt("nicht gemessen")}{r.ts?` · ${new Date(r.ts).toLocaleString()}`:""}</span>
           <span className="grow"/>
           {/* 04.09.2026, règle (1) + décision de la session (§F) — A1-16. Ces
               deux boutons décident d'un relevé d'heures qui ENTRE DANS LE LOHN.
@@ -11750,7 +11757,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
                photos emploient déjà. Elle ouvre les deux portes de la Schicht
                (Checkliste, Kontrolle) ; une SECONDE identité les aurait fait
                parler d'un autre dossier que le reste de la maison. */
-            baustelleKey={`${week.tag}|${zDetail.bi}`}
+            /* 08.10.2026 · Wortlaut 455, lot H (recette sd-r3) : un Kasten SANS nom n'est pas encore
+               une Baustelle. La clé était posée quand même, et les deux portes de la phase C
+               s'ouvraient sur un chantier qui n'existe pas ; sans clé, le panneau les ferme et dit
+               pourquoi (« Ohne Baustelle lässt sich der Schirm nicht öffnen. »). */
+            baustelleKey={((b.titles||[]).find(Boolean))?`${week.tag}|${zDetail.bi}`:""}
             nurLesen={nurLesen||monatSperrt(zDetail.d)}
             akteur={akteurPerson(verlaufAkteur())||DROLE_LABEL[drole]||"Einsatzplanung"}
             jetzt={()=>new Date().toISOString()}

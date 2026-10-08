@@ -24,6 +24,7 @@
 //  l option vide du choix du LNW-Typ (kunden.typ), dans la langue du poste.
 // ============================================================
 import { evaluateGeduldig } from "./_a9-navi.mjs";
+import { wahlOptionen } from "./_josan-wahl.mjs";
 import {
   urteiler, maisonAdmin, zuView, klick, warte, breite, rolleWaehlen, IKON,
 } from "./u-akte.schirm.mjs";
@@ -58,17 +59,23 @@ const listeLesen = (page) => evaluateGeduldig(page, () => {
   };
 });
 
-const ficheLesen = (page) => evaluateGeduldig(page, () => {
+const ficheLesenRoh = (page) => evaluateGeduldig(page, () => {
   const T = (e) => (e ? (e.textContent || "").replace(/\s+/g, " ").trim() : "");
   const f = document.querySelector('[data-anker="kunden.fiche"]');
   if (!f) return null;
   const el = (a) => f.querySelector(`[data-anker="${a}"]`);
   const typ = el("kunden.typ");
-  const zuErg = typ ? T([...typ.options].find((x) => x.value === "")) : "";
+  // Lot H2 : kunden.typ est une JosanWahl (clause 459) ; l option vide se lit feuille ouverte (ficheLesenVoll).
+  const zuErg = !typ ? "" : typ.tagName === "SELECT" ? T([...typ.options].find((x) => x.value === "")) : null;
   const feld = (a) => {
     const e = el(a);
     if (!e) return { da: false };
     let gezeigt = "";
+    if (e.classList && e.classList.contains("jw-knopf")) {
+      const w = e.querySelector(".jw-wert");
+      gezeigt = T(w);
+      return { da: true, wert: w && w.classList.contains("jw-leer") ? "" : gezeigt, gezeigt, disabled: !!e.disabled, title: e.getAttribute("title") || "" };
+    }
     if (e.tagName === "SELECT") gezeigt = T(e.options[e.selectedIndex]);
     else if (e.type === "date") { const df = e.closest(".datum-feld"); gezeigt = e.value || T(df && df.querySelector(".datum-anzeige")); }
     else gezeigt = e.value || e.getAttribute("placeholder") || "";
@@ -81,6 +88,16 @@ const ficheLesen = (page) => evaluateGeduldig(page, () => {
     codes: !!el("kunden.codes"),
   };
 });
+
+// Lot H2 : le mot de l option vide d une JosanWahl se lit feuille ouverte (la premiere option).
+const ficheLesen = async (page) => {
+  const f = await ficheLesenRoh(page);
+  if (f && f.zuErg === null) {
+    const o = await wahlOptionen(page, '[data-anker="kunden.fiche"] [data-anker="kunden.typ"]');
+    f.zuErg = o && o.length ? o[0].text : "";
+  }
+  return f;
+};
 
 /** Ouvre la fiche du nom `name` par sa ligne kunden.waehlen ; rend la fiche lue. */
 async function ficheOeffnen(page, o, name) {
@@ -261,11 +278,27 @@ export const probe = {
         }
       });
 
-      // ---- r6 : creer un client ; sans porte de retour, jamais joue ici
+      // ---- r6 : creer un client ; sans porte de retour, donc joue seulement dans le monde jetable (lot H2)
       await U.spiele("kunden-r6", async () => {
         L = await listeLesen(page);
         const lu = { tuer: TUER, kunden_neu_present: L.neu, clients_lus: L.zeilen.length, banniere: L.ungeregelt && L.ungeregelt.titre };
-        return { statut: "BLOCKED", lu, grund: "kunden.neu-anlegen range une fiche dans sd.kundenStammdaten et ni l ecran ni lib/kunden.js n ont de retrait de fiche : un « U310 Musterkunde » resterait dans les Stammdaten ; semis a decider : une porte de retrait d une fiche Kunde (ou l accord de laisser une fiche U310)" };
+        if (process.env.JOSAN_U310_JETABLE !== "1") {
+          return { statut: "BLOCKED", lu, grund: "kunden.neu-anlegen range une fiche dans sd.kundenStammdaten et ni l ecran ni lib/kunden.js n ont de retrait de fiche : un « U310 Musterkunde » resterait dans les Stammdaten ; semis a decider : une porte de retrait d une fiche Kunde (ou l accord de laisser une fiche U310)" };
+        }
+        const NAME = "U310 Musterkunde H2";
+        const champ = await page.$('[data-anker="kunden.neu-name"]');
+        if (!champ) return { statut: "FAIL", lu, grund: "kunden.neu-name absent" };
+        await champ.click({ clickCount: 3 }); await champ.type(NAME, { delay: 15 });
+        const k = await klick(page, '[data-anker="kunden.neu-anlegen"]');
+        if (!k.ok) return { statut: "FAIL", lu, grund: `kunden.neu-anlegen : ${k.grund}` };
+        const w = await warte(page, (n) => ({ ok: [...document.querySelectorAll('[data-anker="kunden.waehlen"] .kst-name')].some((e) => (e.textContent || "").includes(n)) }), NAME, { sekunden: 15 });
+        const nach = await listeLesen(page);
+        const zahl = (t) => { const m = String(t || "").match(/(\d+)/); return m ? Number(m[1]) : null; };
+        lu.apres = { dans_la_liste: w.ok, clients: nach.zeilen.length, banniere: nach.ungeregelt && nach.ungeregelt.titre, nomme_dans_la_banniere: !!(nach.ungeregelt && nach.ungeregelt.noms.some((x) => x.includes(NAME))) };
+        if (!w.ok) return { statut: "FAIL", lu, grund: "le client cree ne parait pas dans kunden.liste" };
+        const vorher = zahl(lu.banniere) || 0, nachher = zahl(lu.apres.banniere);
+        if (!(nachher === vorher + 1 || lu.apres.nomme_dans_la_banniere)) return { statut: "FAIL", lu, grund: `la banniere kunden.ungeregelt ne compte pas le client neuf (${vorher} -> ${nachher})` };
+        return { statut: "PASS", lu };
       });
 
       // ---- r3 : sans droit d ecriture, chaque champ refuse ET porte le motif en title

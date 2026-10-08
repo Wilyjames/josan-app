@@ -334,7 +334,7 @@ export const probe = {
             const f = document.querySelector(`${lnp} [data-anker="ln-postfach.zuordnen-form"]`);
             const A = (x) => f.querySelector(`[data-anker="${x}"]`);
             const s = A("ln-postfach.zu-speichern");
-            return { baustellen: A("ln-postfach.zu-baustelle") ? A("ln-postfach.zu-baustelle").options.length : null,
+            return { baustellen: A("ln-postfach.zu-baustelle") ? (A("ln-postfach.zu-baustelle").options ? A("ln-postfach.zu-baustelle").options.length : "JosanWahl") : null,
               von: !!A("ln-postfach.zu-von"), bis: !!A("ln-postfach.zu-bis"), modell: !!A("ln-postfach.zu-modell"), grund: !!A("ln-postfach.zu-grund"),
               speichern: s ? { disabled: s.disabled, title: s.getAttribute("title") || "" } : null };
           }, LNP) : "le formulaire de Zuordnung ne s est pas ouvert";
@@ -567,7 +567,8 @@ export const probe = {
           return { statut: "FAIL", lu, grund: `sans motif, ln-postfach.erw-bestaetigen rend ${JSON.stringify(ohneGrund.bestaetigen)} (attendu : grisé, title qui le dit)` };
         }
       }
-      const iU = d0.erwartungen.findIndex((e) => /U310/.test(e.texte) && e.bestaetigen && !e.zuruecknehmen);
+      // Lot H2 : dans le monde jetable (démo locale), toute attente du semis se joue ; sur le staging, seule une attente U310.
+      const iU = d0.erwartungen.findIndex((e) => (process.env.JOSAN_U310_JETABLE === "1" || /U310/.test(e.texte)) && e.bestaetigen && !e.zuruecknehmen);
       if (iU < 0) {
         return { statut: "BLOCKED", lu, grund: "aucune attente « Zu bestätigen » sur une Schicht d un Kasten U310 : semer un Kasten U310 avec une Schicht planifiée dans une semaine passée, sans constat de Durchführung (le Postfach la tirera du plan)" };
       }
@@ -652,7 +653,7 @@ export const probe = {
           const z = document.querySelectorAll(sel)[i];
           const s = z.querySelector('[data-anker="ln-postfach.prio-speichern"]');
           const st = z.querySelector('[data-anker="ln-postfach.prio-stufe"]');
-          return { stufen: st ? [...st.options].map((x) => x.value) : null, grund: !!z.querySelector('[data-anker="ln-postfach.prio-grund"]'),
+          return { stufen: st ? (st.options ? [...st.options].map((x) => x.value) : "JosanWahl") : null, grund: !!z.querySelector('[data-anker="ln-postfach.prio-grund"]'),
             speichern: s ? { disabled: !!s.disabled, title: s.getAttribute("title") || "" } : null };
         }, zeileSel, idx) : "le formulaire de priorité ne s est pas ouvert";
         await evaluateGeduldig(page, (sel, i) => { const z = document.querySelectorAll(sel)[i]; const b = z && z.querySelector('[data-anker="ln-postfach.prio"]'); if (b) b.click(); }, zeileSel, idx);

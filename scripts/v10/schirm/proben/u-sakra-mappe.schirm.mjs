@@ -103,7 +103,9 @@ function mappeVoll() {
       treffpunkt: feld("sakra-mappe-treffpunkt", s), funktion: feld("sakra-mappe-funktion", s),
       kunde: feld("sakra-mappe-kunde", s), anr: feld("sakra-mappe-anr", s),
       checkliste: { stumm: !!q("sakra-mappe-checkliste-stumm", s), punkte: s.querySelectorAll('[data-anker="sakra-mappe-checkliste-punkt"]').length,
-        chip: ck ? t(ck.querySelector(".sm-chip")) : null },
+        chip: ck ? t(ck.querySelector(".sm-chip")) : null,
+        // Lot H2 : depuis le 07.10 la Checkliste sans manque DIT sa phrase (« keine Checkliste », « vollständig »).
+        satz: t(q("sakra-mappe-checkliste-leer", s)) || t(q("sakra-mappe-checkliste-vollstaendig", s)) || null },
       stumm, fuss: fuss ? [...fuss.querySelectorAll("[data-abschnitt]")].map((e) => e.getAttribute("data-abschnitt")) : [],
       dokumente: { stumm: t(q("sakra-mappe-dokumente-stumm", s)), leer: t(q("sakra-mappe-dokumente-leer", s)),
         liste: [...s.querySelectorAll('[data-anker="sakra-mappe-dokument"]')].map((li) => {
@@ -218,7 +220,7 @@ export const probe = {
       const sansPuce = sections.filter((x) => !c.fuss.includes(x));
       const puceSansSection = c.fuss.filter((x) => !sections.includes(x));
       const lu = { personne: c.nom, checkliste: c.checkliste, sections_muettes: sections, puces: c.fuss };
-      if (!c.checkliste.stumm && c.checkliste.punkte === 0) return { statut: "FAIL", profil: ansichtAls(c.nom), lu, grund: "la Checkliste se dit mesuree et ne porte aucun point : une liste vide affirmee" };
+      if (!c.checkliste.stumm && c.checkliste.punkte === 0 && !c.checkliste.satz) return { statut: "FAIL", profil: ansichtAls(c.nom), lu, grund: "la Checkliste se dit mesuree et ne porte aucun point : une liste vide affirmee" };
       if (sansPuce.length) return { statut: "FAIL", profil: ansichtAls(c.nom), lu, grund: `section(s) muette(s) sans puce au pied : ${sansPuce.join(", ")}` };
       if (puceSansSection.length) return { statut: "FAIL", profil: ansichtAls(c.nom), lu, grund: `puce(s) au pied sans section muette : ${puceSansSection.join(", ")}` };
       if (!sections.length) return { statut: "BLOCKED", profil: ansichtAls(c.nom), lu, grund: "aucune section muette sur cette carte : la regle « chaque section muette porte sa puce » n a pas d objet" };
