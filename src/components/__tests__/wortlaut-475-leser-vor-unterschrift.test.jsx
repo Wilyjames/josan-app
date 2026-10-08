@@ -178,7 +178,8 @@ describe("③ le lecteur rendu", () => {
   it("les cibles du lecteur font 44 px, et le lecteur passe au dessus du mode client", () => {
     expect(css).toMatch(/\.dle-knopf\{[^}]*min-height:var\(--tap\)/);
     expect(css).toMatch(/\.dle-unterschreiben\{[^}]*min-height:var\(--tap\)/);
-    expect(css).toMatch(/\.dle-flaeche\{[^}]*touch-action:none/);
+    // 507 : le corps est un vrai defileur, le doigt y glisse nativement
+    expect(css).toMatch(/\.dle-flaeche\{[^}]*overflow:auto[^}]*touch-action:pan-x pan-y/);
     const z = (sel) => Number((css.match(new RegExp("\\." + sel + "\\{[^}]*z-index:(\\d+)")) || [])[1]);
     expect(z("dle-voile")).toBeGreaterThan(z("kmo-voile"));
   });

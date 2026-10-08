@@ -1,0 +1,649 @@
+{
+ "figeGeaendert": [],
+ "lotGeaendert": [
+  {
+   "k": "lot | 475 dle-voile | 375 | hell",
+   "diff": [
+    "height: (rien) -> 100dvh",
+    "max-height: (rien) -> 100dvh"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-voile | 375 | dunkel",
+   "diff": [
+    "height: (rien) -> 100dvh",
+    "max-height: (rien) -> 100dvh"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-voile | 412 | hell",
+   "diff": [
+    "height: (rien) -> 100dvh",
+    "max-height: (rien) -> 100dvh"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-voile | 412 | dunkel",
+   "diff": [
+    "height: (rien) -> 100dvh",
+    "max-height: (rien) -> 100dvh"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-rahmen | 375 | hell",
+   "diff": [
+    "height: 100% -> 100dvh",
+    "max-height: (rien) -> 100dvh"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-rahmen | 375 | dunkel",
+   "diff": [
+    "height: 100% -> 100dvh",
+    "max-height: (rien) -> 100dvh"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-rahmen | 412 | hell",
+   "diff": [
+    "height: 100% -> 100dvh",
+    "max-height: (rien) -> 100dvh"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-rahmen | 412 | dunkel",
+   "diff": [
+    "height: 100% -> 100dvh",
+    "max-height: (rien) -> 100dvh"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-kopf | 375 | hell",
+   "diff": [
+    "flex: (rien) -> 0 0 auto"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-kopf | 375 | dunkel",
+   "diff": [
+    "flex: (rien) -> 0 0 auto"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-kopf | 412 | hell",
+   "diff": [
+    "flex: (rien) -> 0 0 auto"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-kopf | 412 | dunkel",
+   "diff": [
+    "flex: (rien) -> 0 0 auto"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-kopf | 1280 | hell",
+   "diff": [
+    "flex: (rien) -> 0 0 auto"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-kopf | 1280 | dunkel",
+   "diff": [
+    "flex: (rien) -> 0 0 auto"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-kopf | 2560 | hell",
+   "diff": [
+    "flex: (rien) -> 0 0 auto"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-kopf | 2560 | dunkel",
+   "diff": [
+    "flex: (rien) -> 0 0 auto"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-flaeche | 375 | hell",
+   "diff": [
+    "cursor: grab -> (rien)",
+    "overflow-x: hidden -> auto",
+    "overflow-y: hidden -> auto",
+    "touch-action: none -> pan-x pan-y",
+    "-webkit-overflow-scrolling: (rien) -> touch",
+    "max-height: (rien) -> none",
+    "overscroll-behavior: (rien) -> contain"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-flaeche | 375 | dunkel",
+   "diff": [
+    "cursor: grab -> (rien)",
+    "overflow-x: hidden -> auto",
+    "overflow-y: hidden -> auto",
+    "touch-action: none -> pan-x pan-y",
+    "-webkit-overflow-scrolling: (rien) -> touch",
+    "max-height: (rien) -> none",
+    "overscroll-behavior: (rien) -> contain"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-flaeche | 412 | hell",
+   "diff": [
+    "cursor: grab -> (rien)",
+    "overflow-x: hidden -> auto",
+    "overflow-y: hidden -> auto",
+    "touch-action: none -> pan-x pan-y",
+    "-webkit-overflow-scrolling: (rien) -> touch",
+    "max-height: (rien) -> none",
+    "overscroll-behavior: (rien) -> contain"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-flaeche | 412 | dunkel",
+   "diff": [
+    "cursor: grab -> (rien)",
+    "overflow-x: hidden -> auto",
+    "overflow-y: hidden -> auto",
+    "touch-action: none -> pan-x pan-y",
+    "-webkit-overflow-scrolling: (rien) -> touch",
+    "max-height: (rien) -> none",
+    "overscroll-behavior: (rien) -> contain"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-flaeche | 1280 | hell",
+   "diff": [
+    "cursor: grab -> (rien)",
+    "overflow-x: hidden -> auto",
+    "overflow-y: hidden -> auto",
+    "touch-action: none -> pan-x pan-y",
+    "-webkit-overflow-scrolling: (rien) -> touch",
+    "overscroll-behavior: (rien) -> contain"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-flaeche | 1280 | dunkel",
+   "diff": [
+    "cursor: grab -> (rien)",
+    "overflow-x: hidden -> auto",
+    "overflow-y: hidden -> auto",
+    "touch-action: none -> pan-x pan-y",
+    "-webkit-overflow-scrolling: (rien) -> touch",
+    "overscroll-behavior: (rien) -> contain"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-flaeche | 2560 | hell",
+   "diff": [
+    "cursor: grab -> (rien)",
+    "overflow-x: hidden -> auto",
+    "overflow-y: hidden -> auto",
+    "touch-action: none -> pan-x pan-y",
+    "-webkit-overflow-scrolling: (rien) -> touch",
+    "overscroll-behavior: (rien) -> contain"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-flaeche | 2560 | dunkel",
+   "diff": [
+    "cursor: grab -> (rien)",
+    "overflow-x: hidden -> auto",
+    "overflow-y: hidden -> auto",
+    "touch-action: none -> pan-x pan-y",
+    "-webkit-overflow-scrolling: (rien) -> touch",
+    "overscroll-behavior: (rien) -> contain"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-blatt | 375 | hell",
+   "diff": [
+    "left: 0 -> (rien)",
+    "position: absolute -> relative",
+    "top: 0 -> (rien)",
+    "transform-origin: 0 0 -> (rien)",
+    "flex: (rien) -> 0 0 auto",
+    "margin-bottom: (rien) -> 0",
+    "margin-left: (rien) -> auto",
+    "margin-right: (rien) -> auto",
+    "margin-top: (rien) -> 0"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-blatt | 375 | dunkel",
+   "diff": [
+    "left: 0 -> (rien)",
+    "position: absolute -> relative",
+    "top: 0 -> (rien)",
+    "transform-origin: 0 0 -> (rien)",
+    "flex: (rien) -> 0 0 auto",
+    "margin-bottom: (rien) -> 0",
+    "margin-left: (rien) -> auto",
+    "margin-right: (rien) -> auto",
+    "margin-top: (rien) -> 0"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-blatt | 412 | hell",
+   "diff": [
+    "left: 0 -> (rien)",
+    "position: absolute -> relative",
+    "top: 0 -> (rien)",
+    "transform-origin: 0 0 -> (rien)",
+    "flex: (rien) -> 0 0 auto",
+    "margin-bottom: (rien) -> 0",
+    "margin-left: (rien) -> auto",
+    "margin-right: (rien) -> auto",
+    "margin-top: (rien) -> 0"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-blatt | 412 | dunkel",
+   "diff": [
+    "left: 0 -> (rien)",
+    "position: absolute -> relative",
+    "top: 0 -> (rien)",
+    "transform-origin: 0 0 -> (rien)",
+    "flex: (rien) -> 0 0 auto",
+    "margin-bottom: (rien) -> 0",
+    "margin-left: (rien) -> auto",
+    "margin-right: (rien) -> auto",
+    "margin-top: (rien) -> 0"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-blatt | 1280 | hell",
+   "diff": [
+    "left: 0 -> (rien)",
+    "position: absolute -> relative",
+    "top: 0 -> (rien)",
+    "transform-origin: 0 0 -> (rien)",
+    "flex: (rien) -> 0 0 auto",
+    "margin-bottom: (rien) -> 0",
+    "margin-left: (rien) -> auto",
+    "margin-right: (rien) -> auto",
+    "margin-top: (rien) -> 0"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-blatt | 1280 | dunkel",
+   "diff": [
+    "left: 0 -> (rien)",
+    "position: absolute -> relative",
+    "top: 0 -> (rien)",
+    "transform-origin: 0 0 -> (rien)",
+    "flex: (rien) -> 0 0 auto",
+    "margin-bottom: (rien) -> 0",
+    "margin-left: (rien) -> auto",
+    "margin-right: (rien) -> auto",
+    "margin-top: (rien) -> 0"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-blatt | 2560 | hell",
+   "diff": [
+    "left: 0 -> (rien)",
+    "position: absolute -> relative",
+    "top: 0 -> (rien)",
+    "transform-origin: 0 0 -> (rien)",
+    "flex: (rien) -> 0 0 auto",
+    "margin-bottom: (rien) -> 0",
+    "margin-left: (rien) -> auto",
+    "margin-right: (rien) -> auto",
+    "margin-top: (rien) -> 0"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-blatt | 2560 | dunkel",
+   "diff": [
+    "left: 0 -> (rien)",
+    "position: absolute -> relative",
+    "top: 0 -> (rien)",
+    "transform-origin: 0 0 -> (rien)",
+    "flex: (rien) -> 0 0 auto",
+    "margin-bottom: (rien) -> 0",
+    "margin-left: (rien) -> auto",
+    "margin-right: (rien) -> auto",
+    "margin-top: (rien) -> 0"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-fuss | 375 | hell",
+   "diff": [
+    "flex: (rien) -> 0 0 auto"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-fuss | 375 | dunkel",
+   "diff": [
+    "flex: (rien) -> 0 0 auto"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-fuss | 412 | hell",
+   "diff": [
+    "flex: (rien) -> 0 0 auto"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-fuss | 412 | dunkel",
+   "diff": [
+    "flex: (rien) -> 0 0 auto"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-fuss | 1280 | hell",
+   "diff": [
+    "flex: (rien) -> 0 0 auto"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-fuss | 1280 | dunkel",
+   "diff": [
+    "flex: (rien) -> 0 0 auto"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-fuss | 2560 | hell",
+   "diff": [
+    "flex: (rien) -> 0 0 auto"
+   ]
+  },
+  {
+   "k": "lot | 475 dle-fuss | 2560 | dunkel",
+   "diff": [
+    "flex: (rien) -> 0 0 auto"
+   ]
+  },
+  {
+   "k": "lot | 442 dka-liste | 375 | hell",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 dka-liste | 375 | dunkel",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 dka-liste | 412 | hell",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 dka-liste | 412 | dunkel",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 dka-liste | 1280 | hell",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 dka-liste | 1280 | dunkel",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 dka-liste | 2560 | hell",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 dka-liste | 2560 | dunkel",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 dka-versionen | 375 | hell",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 dka-versionen | 375 | dunkel",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 dka-versionen | 412 | hell",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 dka-versionen | 412 | dunkel",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 dka-versionen | 1280 | hell",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 dka-versionen | 1280 | dunkel",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 dka-versionen | 2560 | hell",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 dka-versionen | 2560 | dunkel",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 lage-liste | 375 | hell",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 lage-liste | 375 | dunkel",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 lage-liste | 412 | hell",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 lage-liste | 412 | dunkel",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 lage-liste | 1280 | hell",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 lage-liste | 1280 | dunkel",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 lage-liste | 2560 | hell",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 lage-liste | 2560 | dunkel",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 ef-liste | 375 | hell",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 ef-liste | 375 | dunkel",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 ef-liste | 412 | hell",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 ef-liste | 412 | dunkel",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 ef-liste | 1280 | hell",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 ef-liste | 1280 | dunkel",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 ef-liste | 2560 | hell",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 ef-liste | 2560 | dunkel",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 bubbles | 375 | hell",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 bubbles | 375 | dunkel",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 bubbles | 412 | hell",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 bubbles | 412 | dunkel",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 bubbles | 1280 | hell",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 bubbles | 1280 | dunkel",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 bubbles | 2560 | hell",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 442 bubbles | 2560 | dunkel",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 474 dispo-falte-koerper | 375 | hell",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 474 dispo-falte-koerper | 375 | dunkel",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 474 dispo-falte-koerper | 412 | hell",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 474 dispo-falte-koerper | 412 | dunkel",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 474 dispo-falte-koerper | 1280 | hell",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 474 dispo-falte-koerper | 1280 | dunkel",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 474 dispo-falte-koerper | 2560 | hell",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  },
+  {
+   "k": "lot | 474 dispo-falte-koerper | 2560 | dunkel",
+   "diff": [
+    "overscroll-behavior: contain -> auto"
+   ]
+  }
+ ]
+}

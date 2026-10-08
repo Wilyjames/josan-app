@@ -6545,7 +6545,7 @@ input[type=month].inp{width:calc(15ch + 44px)}
 .sa-typ button:active{transform:scale(.97)}
 .msgs-list,.msg-thread{border-radius:var(--r-l);box-shadow:var(--sh-2)}
 .msgs-item{transition:background var(--tr)}
-.bubbles{overscroll-behavior:contain}
+.bubbles{overscroll-behavior:auto}
 .bub{box-shadow:var(--sh-1)}
 .bub-t{line-height:1.55}
 .bub-m{font-variant-numeric:tabular-nums}
@@ -19162,7 +19162,7 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    chat, les annonces, les demandes, l historique du materiel defilent en
    eux-memes, d un trait fin, sans pousser l ecran vers le bas. */
 .maapp :is(.bubbles,.ma-anschlaege,.antr-list,.ma-mat-history){max-height:60vh;overflow-y:auto;
- overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}
+ overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}
 
 /* 9 · LE POUCE : 44 px sous 621 px pour chaque geste du compte. */
 @media (max-width:620px){
@@ -19472,11 +19472,11 @@ th>small{font-weight:var(--fw-text)}
    sections de l import (absences, inconnus) et les Tagesberichte du Kasten.
    Borne en vh avec plafond en px, en-tete colle, defilement interieur ; le
    tableau des personnes du Kasten l etait deja (.k2-teamwrap, 52vh). */
-[data-anker="import-vorschau.summe"]{max-height:min(52vh,460px);overflow:auto;overscroll-behavior:contain}
+[data-anker="import-vorschau.summe"]{max-height:min(52vh,460px);overflow:auto;overscroll-behavior:auto}
 [data-anker="import-vorschau.summe"] thead th{position:sticky;top:0;z-index:1;background:var(--flaeche)}
-.iv-sek{max-height:min(40vh,360px);overflow-y:auto;overscroll-behavior:contain}
+.iv-sek{max-height:min(40vh,360px);overflow-y:auto;overscroll-behavior:auto}
 .iv-sek>.iv-sek-h{position:sticky;top:0;z-index:1;margin-top:0;padding:var(--sp-1) 0;background:var(--flaeche)}
-.k2-tblist{max-height:min(40vh,360px);overflow-y:auto;overscroll-behavior:contain}
+.k2-tblist{max-height:min(40vh,360px);overflow-y:auto;overscroll-behavior:auto}
 
 /* 11 · LES MICRO-INTERACTIONS COMMUNES (Wortlaut 453 : « un bouton qui
    reagit legerement au clic, une validation avec une petite animation, un
@@ -19632,6 +19632,14 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
    ne reste voilee quand on est au bout). Au telephone la borne est plus
    haute ; les tiroirs (pa2, la cloche au telephone) gardent la leur.
    Jetons seulement, aucune couleur en dur, aucun !important.
+   08.10.2026, WORTLAUT 507 : overscroll-behavior passe de contain a auto
+   sur tous ces corps. Mesure au telephone (390 x 844, tactile) : un corps
+   qui ne deborde pas (ul.dka-liste, 226 px pour 226) gardait le doigt pour
+   lui et ne rendait rien a la page (scrollTop 0 avant, 0 apres, pointercancel
+   sans evenement scroll) ; la moitie de l ecran du document etait morte.
+   Un corps DANS la page laisse le defilement continuer sur la page quand il
+   est au bout ou qu il ne deborde pas ; seuls les voiles fixes gardent
+   contain.
    ============================================================ */
 
 /* 0 · LE VOILE DE FIN DE LISTE, un seul degrade pour toute l app (443 :
@@ -19645,7 +19653,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  .jaa-liste,.ja-karten,.ja-namen,.ja-liste,.kat-liste,.wb-liste,.mat-engpass-grid,
  .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.table-scroll.mv-journal-wrap,
  .aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf{
-  overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;
+  overflow-y:auto;overscroll-behavior:auto;scrollbar-gutter:stable;
   scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent;
   padding-bottom:var(--sp-5);
   -webkit-mask-image:var(--voile-fin);mask-image:var(--voile-fin)}
@@ -19663,7 +19671,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  .mat-engpass-grid{max-height:min(40vh,380px)}
  .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf{max-height:min(40vh,400px)}
  .table-scroll.mv-journal-wrap{max-height:min(64vh,600px)}
- .tbl-wrap{max-height:min(64vh,600px);overflow-y:auto;overscroll-behavior:contain;
+ .tbl-wrap{max-height:min(64vh,600px);overflow-y:auto;overscroll-behavior:auto;
   scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}
 }
 @media (max-width:620px){
@@ -19671,7 +19679,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  .jaa-liste,.ja-karten,.ja-namen,.ja-liste,.kat-liste,.wb-liste,.mat-engpass-grid,
  .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.table-scroll.mv-journal-wrap,
  .aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf{
-  overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;
+  overflow-y:auto;overscroll-behavior:auto;scrollbar-gutter:stable;
   scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent;
   padding-bottom:var(--sp-5);
   -webkit-mask-image:var(--voile-fin);mask-image:var(--voile-fin)}
@@ -19690,7 +19698,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf{max-height:min(56vh,480px)}
  .table-scroll.mv-journal-wrap{max-height:min(74vh,680px)}
  .tbl-wrap.ts-karten{max-height:min(78vh,720px);overflow-x:hidden;overflow-y:auto;
-  overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}
+  overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent}
 }
 /* Charte 453 (micro-interactions premium, rien ne saute) : le defilement
    d un corps glisse quand un geste l y envoie, et seulement si la personne
@@ -19798,12 +19806,12 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
    ============================================================ */
 .lage-bilanz{display:flex;flex-direction:column;gap:var(--sp-3);min-width:0}
 .bzw{display:flex;flex-direction:column;gap:var(--sp-2);min-width:0}
-.bzw-wochen{display:flex;gap:var(--sp-2);overflow-x:auto;overscroll-behavior:contain;
+.bzw-wochen{display:flex;gap:var(--sp-2);overflow-x:auto;overscroll-behavior:auto;
  scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent;padding-bottom:var(--sp-1)}
 .bzw-woche{flex:0 0 auto;min-height:var(--tap);padding:0 var(--sp-3);border:var(--bd);border-radius:var(--r-s);
  background:var(--flaeche);color:var(--tx-body);font:inherit;font-size:var(--fs-sm);font-variant-numeric:tabular-nums;cursor:pointer}
 .bzw-woche-an{border-color:var(--akzent);color:var(--akzent-tx);font-weight:var(--fw-stark)}
-.bz-liste,.jah-liste,.jab-bericht,.jt-liste{overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;
+.bz-liste,.jah-liste,.jab-bericht,.jt-liste{overflow-y:auto;overscroll-behavior:auto;scrollbar-gutter:stable;
  scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent;padding-bottom:var(--sp-5);
  -webkit-mask-image:var(--voile-fin);mask-image:var(--voile-fin)}
 .bz-liste{max-height:min(36vh,320px)}
@@ -20004,13 +20012,14 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
    (la ligne " + Baustelle " n est pas une miniature et garde la sienne).
    L heure, le titre et le pied restent hors du defilement ; seule l equipe
    defile, avec la recette de 442 et 443 : barre fine aux jetons, voile de
-   fin rattrape par un rembourrage egal, overscroll-behavior:contain. */
+   fin rattrape par un rembourrage egal ; depuis 507 overscroll-behavior:auto,
+   le doigt qui atteint le bout de la liste continue sur la page. */
 .wm-linien .wm-linie:not(.wm-linie-neu) .wm-zelle{height:var(--wm-karte-h);min-height:var(--wm-karte-h);max-height:var(--wm-karte-h);overflow:hidden}
 .wm-linien .wm-linie:not(.wm-linie-neu) .wm-card{height:100%;min-height:0;max-height:100%}
 .wm-linien .wm-linie:not(.wm-linie-neu) .wm-card .wm-k1,.wm-linien .wm-linie:not(.wm-linie-neu) .wm-card .wm-foot,
 .wm-linien .wm-linie:not(.wm-linie-neu) .wm-card .wm-bis,.wm-linien .wm-linie:not(.wm-linie-neu) .wm-card .wm-kopie{flex:0 0 auto}
 .wm-linien .wm-linie:not(.wm-linie-neu) .wm-crew{flex:1 1 0;min-height:0;overflow-y:auto;overflow-x:hidden;
- overscroll-behavior:contain;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent;
+ overscroll-behavior:auto;scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent;
  padding-bottom:var(--sp-3);--wm-crew-voile:linear-gradient(to bottom,var(--flaeche) calc(100% - var(--sp-3)),transparent);
  -webkit-mask-image:var(--wm-crew-voile);mask-image:var(--wm-crew-voile)}
 .wm-linien .wm-linie:not(.wm-linie-neu) .wm-mat{flex:0 1 auto;min-height:0;overflow:hidden}
@@ -20073,7 +20082,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 .dc-suchstand{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;margin:0 0 var(--sp-2);color:var(--tx-muted)}
 .dc-gruende,.dc-textstand{color:var(--tx-muted)}
 /* Les files bornees : en-tete hors du defilement, voile de fin de liste. */
-.dc-liste,.dc-dossiers,.dc-unterliste{overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;
+.dc-liste,.dc-dossiers,.dc-unterliste{overflow-y:auto;overscroll-behavior:auto;scrollbar-gutter:stable;
  scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent;padding-bottom:var(--sp-5);
  -webkit-mask-image:var(--voile-fin);mask-image:var(--voile-fin)}
 @media (min-width:621px){
@@ -20113,8 +20122,9 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
    WORTLAUT 475 : LE DOCUMENT SE LIT EN ENTIER, EN GRAND, AVANT DE SIGNER.
    Le lecteur plein ecran commun aux trois chemins de la signature
    (DokumentLeser.jsx). Au telephone il prend tout l ecran, au bureau un
-   grand dialogue. La feuille se pince et se deplace : la surface refuse
-   donc les gestes du navigateur (touch-action none). Cibles de 44 px.
+   grand dialogue. Depuis 507 la feuille defile dans son corps (voir plus
+   bas, .dle-flaeche) ; l en-tete et la barre de signature restent fixes.
+   Cibles de 44 px.
    ============================================================ */
 .dle-offen,.dle-offen body{overflow:hidden;overscroll-behavior:none}
 .dle-voile{position:fixed;inset:0;z-index:10050;display:flex;background:var(--flaeche);color:var(--tinte);
@@ -20134,10 +20144,13 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 .dle-zu{order:9;padding:0;font-size:var(--fs-lg)}
 .dle-seitenzahl{min-width:5.5em;text-align:center;font-size:var(--fs-sm);font-variant-numeric:tabular-nums}
 .dle-quer{margin:0;padding:var(--sp-2) var(--sp-3);background:var(--st-warn-fl);color:var(--st-warn);font-size:var(--fs-sm)}
-.dle-flaeche{position:relative;flex:1 1 auto;min-height:0;overflow:hidden;touch-action:none;
- background:var(--flaeche-tief);cursor:grab;user-select:none;-webkit-user-select:none}
-.dle-flaeche:active{cursor:grabbing}
-.dle-blatt{position:absolute;left:0;top:0;transform-origin:0 0;background:var(--flaeche);
+/* 507 : le corps est un VRAI defileur, le doigt y glisse nativement (pan-x
+   pan-y), la molette aussi ; la feuille est un bloc a l echelle, centre quand
+   il est plus etroit. Plus de transform ni de touch-action none. */
+.dle-flaeche{position:relative;flex:1 1 auto;min-height:0;overflow:auto;touch-action:pan-x pan-y;
+ overscroll-behavior:contain;-webkit-overflow-scrolling:touch;
+ background:var(--flaeche-tief);user-select:none;-webkit-user-select:none}
+.dle-blatt{position:relative;margin:0 auto;background:var(--flaeche);
  box-shadow:0 2px 14px color-mix(in srgb,var(--tinte) 22%,transparent)}
 .dle-bild,.dle-scharf,.dle-canvas{position:absolute;left:0;top:0;display:block;width:100%;height:100%;pointer-events:none}
 .dle-feld{position:absolute;box-sizing:border-box;border:2px solid var(--nacht-gold);border-radius:3px;
@@ -20207,7 +20220,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 .dispo-falte[open]>.dispo-falte-kopf .dispo-falte-titel{color:var(--tinte)}
 /* Un panneau qui ne rend rien ne laisse pas de ligne vide. */
 .dispo-falte:has(>.dispo-falte-koerper:empty){display:none}
-.dispo-falte-koerper{max-height:min(56vh,480px);overflow-y:auto;overscroll-behavior:contain;
+.dispo-falte-koerper{max-height:min(56vh,480px);overflow-y:auto;overscroll-behavior:auto;
  padding:var(--sp-1) var(--sp-4) var(--sp-5);scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent;
  -webkit-mask-image:var(--voile-fin);mask-image:var(--voile-fin)}
 .dispo-falte-koerper>.geld-banner,.dispo-falte-koerper>.geld-banner.reihe{margin:0;padding:0;border:0;border-radius:0;
@@ -20492,5 +20505,33 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  .maapp .jd-knopf{width:48px;height:48px;right:var(--sp-3);bottom:calc(var(--mobbar-raum) + var(--sp-3) + env(safe-area-inset-bottom))}
 }
 /* ---- fin WORTLAUT 495 ---- */
+
+/* ============================================================
+   WORTLAUT 507, 08.10.2026 : AU TELEPHONE, LE DEFILEMENT BUGUE, SURTOUT A
+   LA SIGNATURE DU LEISTUNGSNACHWEIS.
+   « sur lentelephone dans l app beugue ..on arrive pas a scroller
+   normalement » puis « surtout au niveau de unterschreiben le
+   leistungsnachweis ca beugue..on arrive pas a scroller » (Wilfrid, CEO,
+   12 h 55 et 12 h 58). Deux causes mesurees a 390 x 844 en emulation
+   tactile : ① les corps de liste de 442 (overscroll-behavior:contain) qui
+   ne debordent pas gardaient le doigt et ne rendaient rien a la page,
+   corrige EN PLACE dans les blocs 442, 474 et voisins (contain devient
+   auto) ; ② le lecteur 475 deplacait la feuille par transform depuis des
+   pointer events sous touch-action:none, et une feuille couchee a la
+   hauteur de l ecran ne bougeait pas sous un glisse vertical ; corrige EN
+   PLACE dans le bloc 475 (.dle-flaeche defile, .dle-blatt est un bloc).
+   Ici : ce que le lecteur gagne, l en-tete et la barre fixes, les boutons
+   plus et moins, et le plein ecran en 100dvh au telephone.
+   Jetons seulement, aucune couleur en dur, aucun !important.
+   ============================================================ */
+.dle-kopf,.dle-fuss{flex:0 0 auto}
+.dle-plus,.dle-minus{padding:0;font-size:var(--fs-lg);font-variant-numeric:tabular-nums}
+.dle-flaeche>.dle-blatt{flex:0 0 auto}
+@media (max-width:620px){
+ .dle-voile{height:100dvh;max-height:100dvh}
+ .dle-rahmen{height:100dvh;max-height:100dvh}
+ .dle-flaeche{max-height:none}
+}
+/* ---- fin WORTLAUT 507 ---- */
 
 `;

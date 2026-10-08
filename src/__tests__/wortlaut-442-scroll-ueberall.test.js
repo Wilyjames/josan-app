@@ -132,7 +132,7 @@ describe("Wortlaut 442 et 443 · un defilement partout, une taille standard", ()
     for (const m of [BUERO, TELEFON]) {
       expect(m).toMatch(/scrollbar-width:thin/);
       expect(m).toMatch(/scrollbar-color:var\(--linie-stark\) transparent/);
-      expect(m).toMatch(/overscroll-behavior:contain/);
+      expect(m).toMatch(/overscroll-behavior:auto/);
       expect(m).toMatch(/scrollbar-gutter:stable/);
       expect(m).toMatch(/mask-image:var\(--voile-fin\)/);
     }

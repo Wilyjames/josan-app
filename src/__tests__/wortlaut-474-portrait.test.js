@@ -184,7 +184,7 @@ describe("Wortlaut 474 ⑥ — la feuille", () => {
   });
   it("la ligne a 48 px ; le corps est borné et défile à l'intérieur, voile de fin", () => {
     expect(BLOC).toMatch(/\.dispo-falte-kopf\{[^}]*min-height:48px/);
-    expect(BLOC).toMatch(/\.dispo-falte-koerper\{[^}]*max-height:min\(56vh,480px\)[^}]*overflow-y:auto[^}]*overscroll-behavior:contain/);
+    expect(BLOC).toMatch(/\.dispo-falte-koerper\{[^}]*max-height:min\(56vh,480px\)[^}]*overflow-y:auto[^}]*overscroll-behavior:auto/);
     expect(BLOC).toMatch(/\.dispo-falte-koerper\{[^}]*mask-image:var\(--voile-fin\)/);
     expect(BLOC).toContain(".dispo-falte:has(>.dispo-falte-koerper:empty){display:none}");
   });

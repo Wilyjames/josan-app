@@ -1,6 +1,8 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Aus dem Wochenplan abgeleitet": "Dérivé du planning hebdomadaire",
     // 08.10.2026 - Wortlaut 475 : le lecteur plein ecran avant la signature
     "Dokument lesen": "Lire le document",
     "Zoom": "Zoom",
@@ -13456,6 +13458,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Aus dem Wochenplan abgeleitet": "Derived from the weekly plan",
     // 08.10.2026 - Wortlaut 475 : le lecteur plein ecran avant la signature
     "Dokument lesen": "Read the document",
     "Zoom": "Zoom",
@@ -26890,6 +26894,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Aus dem Wochenplan abgeleitet": "Haftalık plandan türetildi",
     // 08.10.2026 - Wortlaut 475 : le lecteur plein ecran avant la signature
     "Dokument lesen": "Belgeyi oku",
     "Zoom": "Yakınlaştırma",
@@ -40324,6 +40330,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Aus dem Wochenplan abgeleitet": "Wyprowadzono z planu tygodniowego",
     // 08.10.2026 - Wortlaut 475 : le lecteur plein ecran avant la signature
     "Dokument lesen": "Czytaj dokument",
     "Zoom": "Powiększenie",
@@ -53764,6 +53772,8 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 07.10.2026 - SMART v2 (clauses 380 a 387) : la couche visible, les sept mots
+    "Aus dem Wochenplan abgeleitet": "Derivat din planul săptămânal",
     // 08.10.2026 - Wortlaut 475 : le lecteur plein ecran avant la signature
     "Dokument lesen": "Citește documentul",
     "Zoom": "Zoom",
