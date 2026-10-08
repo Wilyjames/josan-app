@@ -6,7 +6,9 @@
 import { tagGeplant, markeSetzen, markenVon } from "../lib/tagMarken.js";
 import { schichtLuecken, lueckeKurz } from "../lib/schichtVollstaendig.js";
 import { tagDuplizieren, tagUebertragen, zeileInWoche, kastenFortsetzen, zielBelegt, zielAnsicht, zielTage, DUP_MODUS } from "../lib/tagDuplizieren.js";
-import { zeilenBilden, spurenAnlegen, tagesDeckung, ausDerZeile, SPUREN, SPUR_CODES } from "../lib/schichtSpuren.js";
+import { zeilenBilden, spurenAnlegen, tagesDeckung, ausDerZeile, SPUREN, SPUR_CODES, ueberMitternacht } from "../lib/schichtSpuren.js";
+// Wortlaut 455, lot E : l'ordre des lignes, l'identité d'une semaine à l'autre, Ctrl+D.
+import { zeilenOrdnen, zeileVerschieben, istTagDuplizierenTaste, reihenfolgeFuerKopie, vorwocheVon, zeilenIdsVergeben } from "../lib/wochenplanZeilen.js";
 import { sollNormalisieren, sollText } from "../lib/sollBesetzung.js";
 import React from "react";
 import { C, css, FONT_STACK } from "../styles.js";
@@ -2502,12 +2504,19 @@ export default function App({account,onSignOut}={}){
   //  La porte arrive du PlanEdit (`tuerFuerName`), qui seul tient le contexte
   //  mémoïsé (documents, formations, disponibilités) : une porte, un contexte,
   //  jamais une seconde règle recopiée ici (garde G1 / U0.2).
-  const copyWeek=(srcI,tuerFuerNamen)=>{setData(d=>{const src=d.weeks[srcI];const m=revDate(src.monday);if(!m)return d;
+  const copyWeek=(srcI,tuerFuerNamen)=>{setData(d=>{const src0=d.weeks[srcI];const m=revDate(src0&&src0.monday);if(!m)return d;
     const nmon=new Date(m);nmon.setDate(m.getDate()+7);
     const jahr=nmon.getFullYear();
     if(jahr<JAHR_MIN||jahr>JAHR_MAX){toast(tt("Nur Jahre von 2000 bis 2099 — die Wochen-Nummer trägt zwei Ziffern."),"warn");return d;}
     const tag=weekTagFor(nmon);
     if(d.weeks.some(x=>x.tag===tag)){toast(tt("Zielwoche existiert bereits"),"warn");return d;}
+    // Wortlaut 455, lot E (concept §8.2) : « Woche kopieren → +7 Tage emporte les
+    // lignes avec elles ». Chaque ligne de la source reçoit son identifiant si
+    // elle n'en a pas, la copie le partage : la ligne se reconnaît d'une semaine
+    // à l'autre sans dépendre de son nom, et l'ordre retenu la suit.
+    const ids=zeilenIdsVergeben(src0);
+    const src=ids.vergeben?{...src0,blocks:ids.blocks}:src0;
+    const rf=reihenfolgeFuerKopie(src);
     const blocks=JSON.parse(JSON.stringify(src.blocks));
     // Wortlaut 378 (07.10.2026) : « abgerechnet als » n'est plus vidé. C'est
     // l'homme qui va au chantier (376) : il part avec la copie, et la porte le
@@ -2535,8 +2544,8 @@ export default function App({account,onSignOut}={}){
     //  identifiant NEUF sur chaque cellule — une copie n'hérite pas du passé
     //  de son modèle, elle n'hérite que de sa forme.
     // ============================================================
-    const w=wocheMitNeuenSids({tag,monday:nmon.toISOString(),blocks});
-    const weeks=[...d.weeks,w].sort((a,b)=>String(a.monday).localeCompare(String(b.monday)));
+    const w=wocheMitNeuenSids({tag,monday:nmon.toISOString(),blocks,...(rf?{reihenfolge:rf}:{})});
+    const weeks=[...d.weeks.map((x,i)=>i===srcI?src:x),w].sort((a,b)=>String(a.monday).localeCompare(String(b.monday)));
     // S97 (05.09.2026) : « Woche kopiert → … » se disait quoi qu'il arrive,
     // y compris quand aucune des semaines n'avait atteint le serveur. Le toast
     // de succès reste (la copie EST faite à l'écran) ; l'échec d'écriture a
@@ -6008,7 +6017,7 @@ function wbStatus(D){
 // que le catalogue STATUS, pour qu'ils ne puissent plus diverger), jamais de la
 // classe de couleur. Le drapeau `kritisch` garde sa couleur et son ⚠ : ce n'est
 // pas un statut, il ne s'affiche donc pas comme tel.
-function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onOpen,onAddDay,onDelSchicht,onTagAktivieren,onDuplizieren,onSpuren,onSoll,onLoeschen}){
+function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onOpen,onAddDay,onDelSchicht,onTagAktivieren,onDuplizieren,onSpuren,onSoll,vorwoche=null,onVerschieben=null,onLoeschen}){
   // Wortlaut 374 : l'état du compteur de l'incomplet (filtre et saut). Posé
   // AVANT le retour anticipé : un hook ne vit jamais derrière une condition.
   const [nurLuecken,setNurLuecken]=useState(false);
@@ -6025,6 +6034,16 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
   const tagFuer=(w)=>{if(!w||!w.monday)return -1;const h=isoDay(new Date());for(let d=0;d<7;d++){const dt=dayDate(w.monday,d);if(dt&&isoDay(dt)===h)return d;}return -1;};
   const zuTag=(d)=>{try{const sc=rahmenRef.current;if(!sc)return;const k=sc.querySelector(`.wm-kopf[data-tag="${d}"]`);const zl=sc.querySelector(".wm-ecke");
     if(k)sc.scrollTo({left:Math.max(0,k.offsetLeft-(zl?zl.offsetWidth+8:0)),behavior:"instant"});}catch(e){console.warn("[plan] zum Tag",e);}};
+  // Wortlaut 455, lot E (concept §5.1) : « Ctrl+D sur une case sélectionnée »
+  // duplique le jour, comme « ⧉ ». La case choisie est la dernière cliquée ou
+  // atteinte au clavier, dans CETTE semaine ; jamais dans un champ de saisie
+  // (lib/wochenplanZeilen.js `istTagDuplizierenTaste`).
+  const [gewaehlt,setGewaehlt]=useState(null);   // {tag,bi,d}
+  useEffect(()=>{if(typeof window==="undefined"||!onDuplizieren)return;
+    const taste=(e)=>{if(!gewaehlt||!week||gewaehlt.tag!==week.tag||!istTagDuplizierenTaste(e))return;
+      e.preventDefault();onDuplizieren(gewaehlt.bi,gewaehlt.d);};
+    window.addEventListener("keydown",taste);return()=>window.removeEventListener("keydown",taste);
+  },[gewaehlt,onDuplizieren,week&&week.tag]);
   useEffect(()=>{if(typeof window==="undefined"||!week)return;
     try{const mb=document.querySelector(".mainbar");if(mb)document.documentElement.style.setProperty("--wm-kopf-oben",mb.offsetHeight+"px");}catch{/* l'en-tête manque : la barre colle en haut */}
     if(window.innerWidth<=620){const d=tagFuer(week);if(d>0)zuTag(d);}
@@ -6068,7 +6087,9 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
     // « <semaine>:6 » : copiée depuis le dimanche de la semaine d'avant.
     const kv=Number.isInteger(kv0)?kv0:(typeof kv0==="string"&&/:6$/.test(kv0)?"vorwoche":null);
     const spurCode=clean(b.spur).toUpperCase();
-    return{bi,luecken,spur:SPUREN[spurCode]?spurCode:"",kopiertVon:kv,cls:wbStatus(D),status:clean(D.status),title:clean(b.titles[d])||b.titles.find(Boolean)||"—",kunde:clean(D.kunde),anr:clean(D.anr),uhrzeit:clean(D.uhrzeit),warn,
+    return{bi,luecken,spur:SPUREN[spurCode]?spurCode:"",kopiertVon:kv,
+      // Wortlaut 455, lot E (concept §3.4) : la Nacht qui passe minuit dit « bis Di 06:00 ».
+      nacht:ueberMitternacht(clean(D.uhrzeit),d),cls:wbStatus(D),status:clean(D.status),title:clean(b.titles[d])||b.titles.find(Boolean)||"—",kunde:clean(D.kunde),anr:clean(D.anr),uhrzeit:clean(D.uhrzeit),warn,
       // n°326 : la carte lit ce que le geste va lire — le libellé du « × »
       // ne peut plus promettre une Schicht quand la cascade attend derrière.
       letzte:istLetzteSchicht(b,d),
@@ -6144,7 +6165,10 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
       spur:SPUREN[clean(b.spur).toUpperCase()]?clean(b.spur).toUpperCase():"",
       von:aktiv.length?aktiv[0]:null,bis:aktiv.length?aktiv[aktiv.length-1]:null};
   };
-  const linien=zeilenBilden(week).map(L=>{
+  // Wortlaut 455, lot E (concept §2.4, §8.2) : l'ordre retenu à la main, sinon
+  // celui de la semaine d'avant pour les lignes qui la continuent, sinon
+  // l'ordre de création (lib/wochenplanZeilen.js).
+  const linien=zeilenOrdnen(week,{vorwoche}).map(L=>{
     const spuren=L.kaesten.map(k=>spurZeile(k.bi)).filter(Boolean);
     if(!spuren.length)return null;
     const k0=spuren[0];
@@ -6195,9 +6219,10 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
   //  le détail au survol et dans le Kasten. Un clic ouvre CE jour (404).
   // ============================================================
   const karteVon=(c,d,L)=>(
-            <div className={"wm-card st-"+c.cls+(c.passt?"":" wm-gedimmt")+(c.luecken.length?" wm-unvollstaendig":"")+(c.status==="Storniert"?" wm-storniert":"")} data-anker="wochenplan.karte" role="button" tabIndex={0}
+            <div className={"wm-card st-"+c.cls+(c.passt?"":" wm-gedimmt")+(c.luecken.length?" wm-unvollstaendig":"")+(c.status==="Storniert"?" wm-storniert":"")+(gewaehlt&&gewaehlt.tag===week.tag&&gewaehlt.bi===c.bi&&gewaehlt.d===d?" wm-gewaehlt":"")} data-anker="wochenplan.karte" role="button" tabIndex={0}
               title={c.luecken.length?tt("Unvollständig")+": "+c.luecken.map(l=>lueckeKurz(l,tt)).join(", "):tt("Nur diesen Tag öffnen")}
-              onClick={()=>onOpen(c.bi,d)} onKeyDown={e=>{if(e.key==="Enter")onOpen(c.bi,d);}}>
+              onFocus={()=>setGewaehlt({tag:week.tag,bi:c.bi,d})}
+              onClick={()=>{setGewaehlt({tag:week.tag,bi:c.bi,d});onOpen(c.bi,d);}} onKeyDown={e=>{if(e.key==="Enter")onOpen(c.bi,d);}}>
               <div className="wm-k1">
                 {c.spur&&<span className={"wm-spur s-"+c.spur} title={tt(SPUREN[c.spur].name)}>{c.spur}</span>}
                 <b className="wm-zeit">{c.uhrzeit||tt("ohne Uhrzeit")}</b>
@@ -6218,6 +6243,8 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
                   title={c.letzte?tt("Letzte Schicht dieses Kastens — löscht die Baustelle in der ganzen Anwendung"):tt("Schicht löschen")}
                   onClick={e=>{e.stopPropagation();onDelSchicht(c.bi,d);}}>{tt("×")}</button>}
               </div>
+              {c.nacht&&c.nacht.tag!=null&&<span className="wm-bis" data-anker="wochenplan.bis-folgetag"
+                title={tt("Die Schicht endet am Folgetag")}>{tt("bis")} {tt(DAYS_S[c.nacht.tag])} {c.nacht.bis}</span>}
               {c.kopiertVon!=null&&<span className="wm-kopie" title={tt("Dupliziert, noch nicht angepasst")}>⧉ {tt("von")} {c.kopiertVon==="vorwoche"?tt(DAYS_S[6])+" ("+tt("Vorwoche")+")":tt(DAYS_S[c.kopiertVon])}</span>}
               {(c.anr&&L&&c.anr!==L.anr)||(c.kunde&&L&&c.kunde!==L.kunde)?<div className="wm-meta">{[c.kunde!==(L&&L.kunde)?c.kunde:"",c.anr!==(L&&L.anr)?c.anr:""].filter(Boolean).join(" · ")}</div>:null}
               {c.team.length>0
@@ -6316,6 +6343,15 @@ function WochenboardGrid({week,conf,bestVon,search,filters,maxH,qualis,arbzg,onO
               <button type="button" title={tt("Rund um die Uhr: zwei oder drei Schichten")}
                 onClick={e=>{e.stopPropagation();onSpuren(L.kopf.bi,["F","S","N"]);}}><span className="wm-lang">{tt("Rund um die Uhr")}</span><span className="wm-kurz">◷ {tt("24 h")}</span></button>
             </span>}
+            {/* Wortlaut 455, lot E (concept §2.4) : « le planificateur peut les
+                déplacer à la main, et cet ordre est retenu ». Pas sous un
+                filtre : les voisines cachées rendraient le geste aveugle. */}
+            {onVerschieben&&!filterAn&&<button type="button" className="wm-zl-plus" data-anker="wochenplan.zeile-hoch"
+              disabled={linien[0]===L} title={tt("Zeile nach oben")} aria-label={tt("Zeile nach oben")}
+              onClick={e=>{e.stopPropagation();onVerschieben(L.kopf.bi,-1);}}>↑</button>}
+            {onVerschieben&&!filterAn&&<button type="button" className="wm-zl-plus" data-anker="wochenplan.zeile-runter"
+              disabled={linien[linien.length-1]===L} title={tt("Zeile nach unten")} aria-label={tt("Zeile nach unten")}
+              onClick={e=>{e.stopPropagation();onVerschieben(L.kopf.bi,1);}}>↓</button>}
             {onSoll&&<button type="button" className="wm-zl-plus" data-anker="wochenplan.soll"
               title={tt("Sollbesetzung der Baustelle festlegen")}
               onClick={e=>{e.stopPropagation();onSoll(L.kopf.bi);}}>{tt("Soll")}</button>}
@@ -8719,6 +8755,17 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   // une question, pas de mot à taper. Elle nomme la personne effective de la
   // rangée (« abgerechnet als » d abord) et ses jours ; vide, pas de question.
   // Les confirmés des jours touchés reconfirment (meldeAenderung, comme setTitle).
+  // Wortlaut 455, lot E (concept §2.4) : déplacer une ligne à la main. La règle
+  // est pure (lib/wochenplanZeilen.js) ; ici la porte du plan (`mut`, qui
+  // refuse en lecture seule), le refus nommé et la trace.
+  const zeileVerschiebenTun=(bi,richtung)=>{if(nurLesen)return;
+    const r=zeileVerschieben(week,bi,richtung,{vorwoche:vorwocheVon(data.weeks,week)});
+    if(r.refus){toast(tt(r.refus.text),"warn");return;}
+    mut(w=>{w.blocks.forEach((b,i)=>{const z=r.woche.blocks[i]&&r.woche.blocks[i].zeile;if(b&&z)b.zeile=z;});
+      w.reihenfolge=r.woche.reihenfolge.slice();});
+    logEreignis({domaene:"plan",aktion:"zeile_verschoben",ref:week.tag,vorher:String(r.von+1),nachher:String(r.nach+1),
+      details:{woche:week.tag,block:bi,von:r.von,nach:r.nach}}).catch(()=>{});
+  };
   const delPersonenZeile=async(bi,pi)=>{
     if(nurLesen)return;
     const row=week&&week.blocks[bi]&&week.blocks[bi].pers[pi];
@@ -11230,7 +11277,8 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
       </div>);})()}
     <WochenboardGrid week={week} wi={wi} conf={conf} bestVon={(bi,d,pi)=>best.farbeVonId(`${week.tag}_${bi}_${d}_${pi}`)} search={search} filters={filters} maxH={openBi!=null?mosaicH:null} qualis={qualis} arbzg={arbzg} onOpen={openKasten} onAddDay={nurLesen?null:addForDay} onDelSchicht={nurLesen?null:delSchicht} onTagAktivieren={nurLesen?null:(bi,d)=>{toggleDay(bi,d).catch(e=>console.warn("[plan] Tag aktivieren",e));}}
       onDuplizieren={nurLesen?null:dupOeffnen} onSpuren={nurLesen?null:spurenOeffnen} onSoll={nurLesen?null:sollOeffnen}
-      onLoeschen={nurLesen?null:(bi,nurZeile)=>{delB(bi,{nurZeile:!!nurZeile}).catch(e=>console.warn("[plan] loeschen",e));}}/>
+      onLoeschen={nurLesen?null:(bi,nurZeile)=>{delB(bi,{nurZeile:!!nurZeile}).catch(e=>console.warn("[plan] loeschen",e));}}
+      vorwoche={vorwocheVon(data.weeks,week)} onVerschieben={nurLesen?null:zeileVerschiebenTun}/>
     {sollBogen&&week.blocks[sollBogen.bi]&&(()=>{const bg=sollBogen;const b=week.blocks[bg.bi];
       const titel=clean((b.titles||[]).find(Boolean))||tt("Baustelle");
       const setZ=(i,patch)=>setSollBogen(x=>({...x,zeilen:x.zeilen.map((z,j)=>j===i?{...z,...patch}:z)}));

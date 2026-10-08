@@ -250,6 +250,10 @@ export function weekToRows(week) {
           ...(clean(b.zeile) ? { zl: clean(b.zeile) } : {}),
           ...(clean(b.spur) ? { sp: clean(b.spur) } : {}),
           ...(sollNormalisieren(b.soll) ? { sl: sollNormalisieren(b.soll) } : {}),
+          // 08.10.2026 · Wortlaut 455, lot E : l'ordre manuel des lignes est une
+          // donnée de la SEMAINE ; les tables n'en ont pas de ligne, il voyage
+          // redondant sur chaque Schicht, posé seulement s'il existe.
+          ...(Array.isArray(week.reihenfolge) && week.reihenfolge.length ? { rf: week.reihenfolge.slice() } : {}),
           p: (b.pers || []).map((p) => {
             const x = (p.perDay || [])[d] || {};
             // U0.1 : le sidecar transporte AUSSI les identifiants (indices 4-5).
@@ -374,7 +378,10 @@ export function rowsToWeek(tag, schichtRows) {
       ...(m.length > 5 && m[5] !== "" && m[5] != null ? { boxen: m[5] } : {}) })));
   }
   // Les trous d'index de blocks (blocs sans aucun jour occupé) sont retirés.
-  return { tag, monday, blocks: blocks.filter(Boolean) };
+  // Lot E : l'ordre manuel n'est restitué que s'il a été enregistré.
+  const rf = (parsed.find((x) => Array.isArray(x.rf) && x.rf.length) || {}).rf;
+  const reihenfolge = Array.isArray(rf) ? [...new Set(rf.map(clean).filter((z) => /^[A-Za-z0-9_-]{4,40}$/.test(z)))] : [];
+  return { tag, monday, blocks: blocks.filter(Boolean), ...(reihenfolge.length ? { reihenfolge } : {}) };
 }
 
 // ============================================================
