@@ -8977,3 +8977,19 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
 « Qu il n attende pas les captures et partent maintenant » (08.10.2026, Wilfrid, CEO, à 11 h 00, dans la fenêtre de coordination, sur la chaîne 9 qui attendait la fin des captures du film)
 
 [→ (501) LA CHAÎNE 9 PART TOUT DE SUITE, SANS ATTENDRE LES CAPTURES DU FILM. Reçu le 08.10.2026. Lancée à 11 h 00 sur la tête du socle (au moins 62feaed70 : écran Mitarbeiter au téléphone 495 validé par 498, huit sources du Leistungsnachweis dans GfCockpit) ; la fenêtre du film garde son Chrome et son Vite pendant la suite, admis par Wilfrid ; un dépassement de temps se rejoue seul avant d être compté rouge.]
+
+« Qui t a demander de mettre ceci en bas du plannung  dans la version mobile? Ca doit etre en haut du tel » (08.10.2026, Wilfrid, CEO, à 10 h 45, dans la fenêtre de coordination, avec deux captures de son téléphone : le Wochenplan en ligne (paquet index-Ciki54au.js), les dépliants Josan denkt mit, Planungsqualität, Entfernungs-Matrix, Planungsassistent, Reihenfolge, Optimierbar, Unterkunft-Fälle, Plan / Ist, Zwilling, Kosten, Frage an Josan rendus SOUS la grille)
+
+[→ (502) AU TÉLÉPHONE, LES PANNEAUX DE LA DISPO DU WOCHENPLAN VONT EN HAUT,
+   AU-DESSUS DU PLAN, PAS EN BAS. PERSONNE NE L'A DEMANDÉ AUTREMENT. Reçu le
+   08.10.2026. Le lot 474 (fusion fa432604b, src/lib/planung/dispoReihenfolge.js)
+   avait rangé au téléphone : Nur-Lesen, recherche, grille, gestes de la
+   semaine, puis la rangée des dépliants ; c'est contraire aux clauses 338
+   (le Planungsassistent reste en haut, avant le planning), 344 (au téléphone,
+   tout l'ensemble est au-dessus du plan) et 348. Correction : l'ordre du
+   téléphone devient Nur-Lesen, gestes de la semaine, rangée des dépliants
+   (une ligne de 48 px chacun, repliés, la bande Josan dedans), recherche,
+   grille ; les dépliants restent repliés pour que la grille reste dans le
+   premier écran et demi ; le banc wortlaut-474-portrait et les recettes P5
+   telefon-hochformat-474 suivent le nouvel ordre ; le bureau ne bouge pas.
+   Part avec la prochaine chaîne.]
