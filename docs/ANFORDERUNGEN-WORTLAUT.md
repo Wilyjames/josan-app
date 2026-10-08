@@ -8563,3 +8563,9 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    complète seule sur la machine, deploy:beide par &&, sonde des deux
    mondes), avec en plus l'ouverture de la porte d'entrée (AuthGate) sur le
    staging en navigation privée, sans toucher au compte de Wilfrid.]
+
+« ok corrige les rouges et deploie » (08.10.2026, Wilfrid, CEO, à 3 h 45, sur le rendu de la suite de la chaîne 6 : 20 fichiers rouges, 24 tests sur 29 217)
+
+[→ (471) LES ROUGES DE LA CHAÎNE 6 SE CORRIGENT ET LA CHAÎNE DÉPLOIE. Reçu le
+   08.10.2026 ; l'agent de la chaîne 6 corrige en amont, rejoue seuls, pose,
+   déploie sur les deux mondes et mesure ; la chaîne 7 suit (470).]
