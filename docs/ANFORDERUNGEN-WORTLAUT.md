@@ -8918,6 +8918,10 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
 
 « meme si c est 15..ca ne doit pas etre tres long pour garder l attention du mitarbeiter » (08.10.2026, Wilfrid, CEO, même fenêtre)
 
+« bon meme 2 min 30 » (08.10.2026, Wilfrid, CEO, même fenêtre, juste après)
+
+« chaque video doit couvrir un theme » (08.10.2026, Wilfrid, CEO, même fenêtre, juste après)
+
 [→ (496) LE FILM DU MITARBEITER RESTE À LA FENÊTRE DU FILM, QUI CONTINUE
    JUSQU'À LA FIN : TOUTES LES FONCTIONS DU MITARBEITER Y COMPRIS L'ONGLET
    LEISTUNGSNACHWEIS ET LA CHECKLISTE, AUTANT DE VIDÉOS QU'IL FAUT, MÊME
@@ -8929,7 +8933,8 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    anneau ni bandeau, flou doux au lieu du voile) est validée par Wilfrid ;
    les captures définitives se prennent après la pose de la refonte 495 de
    l'écran Mitarbeiter, dans un créneau donné par la coordination. Chaque
-   vidéo dure environ 60 à 90 secondes.]
+   vidéo couvre tout son thème et dure jusqu à 2 min 30 (correction de
+   Wilfrid : « bon meme 2 min 30 », « chaque video doit couvrir un theme »).]
 
 « fait tt selon ton vorschlag ca doit atteindre 100% » (08.10.2026, Wilfrid, CEO, à 10 h 02, dans la fenêtre de coordination, sur la Seitenabdeckung à 81,4 %)
 
