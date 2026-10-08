@@ -1025,6 +1025,19 @@ export default function App({account,onSignOut}={}){
   // n°307 : ce que CETTE session a déjà inscrit dans l'annuaire Dispo. Tenu ici,
   // au-dessus de l'écran Disposition, pour survivre à ses montages/démontages.
   const dpEintragRef=useRef(null);
+  // 08.10.2026 · Wortlaut 474 (constat de la fenêtre du film, turc, 430 px) :
+  // la langue choisie par le Mitarbeiter traduisait sa barre d'onglets (mots
+  // du dictionnaire de base) mais laissait en allemand la Zeiterfassung du
+  // Sakra et l'alerte du Leistungsnachweis jusqu'au prochain changement
+  // d'onglet. Les traductions complètes arrivent APRÈS ce rendu (i18n.auto.js,
+  // chargé à la demande) ; leur signal, « josan:sprache-bereit », ne
+  // redessinait qu'AuthGate, dont l'enfant (cette App) garde le même élément
+  // et ne se redessine donc pas. L'App écoute elle-même le signal.
+  const[,setSprachStand]=useState(0);
+  useEffect(()=>{if(typeof window==="undefined")return undefined;
+    const bereit=()=>setSprachStand(n=>n+1);
+    window.addEventListener("josan:sprache-bereit",bereit);
+    return()=>window.removeEventListener("josan:sprache-bereit",bereit);},[]);
   // Mode démo : interrupteur (Master/Chefin) persisté en session ; rechargement propre au bascule.
   const demoOn=typeof sessionStorage!=="undefined"&&sessionStorage.getItem("josan_demo")==="1";
   // 02.10.2026 · Wortlaut 346 et 347 : LE TUTORIAL. Une feuille posee a la
