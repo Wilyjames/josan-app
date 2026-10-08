@@ -19652,7 +19652,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  .jd-band .jd-liste,.lage-liste,.kp>.kp-liste,.ef-liste,.nc-body,.vlf-koerper,
  .jaa-liste,.ja-karten,.ja-namen,.ja-liste,.kat-liste,.wb-liste,.mat-engpass-grid,
  .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.table-scroll.mv-journal-wrap,
- .aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf{
+ .aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf,.qmu-liste{
   overflow-y:auto;overscroll-behavior:auto;scrollbar-gutter:stable;
   scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent;
   padding-bottom:var(--sp-5);
@@ -19669,6 +19669,12 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  .kat-liste{max-height:min(44vh,420px)}
  .wb-liste{max-height:min(44vh,420px)}
  .mat-engpass-grid{max-height:min(40vh,380px)}
+ /* 08.10.2026 . WORTLAUT 510 : l Uebersicht du Qualitaetsmanager entre
+    dans l inventaire. UN SEUL NOM porte ses TROIS listes (les six Raeume,
+    la file d attente sans phase, le bandeau des phases), donc une seule
+    borne suffit. Memes crans que .lage-liste et .kp>.kp-liste, qui sont
+    ses pareilles : une liste de faits dans un panneau. */
+ .qmu-liste{max-height:min(52vh,520px)}
  .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf{max-height:min(40vh,400px)}
  .table-scroll.mv-journal-wrap{max-height:min(64vh,600px)}
  .tbl-wrap{max-height:min(64vh,600px);overflow-y:auto;overscroll-behavior:auto;
@@ -19678,7 +19684,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  .jd-band .jd-liste,.lage-liste,.kp>.kp-liste,.ef-liste,.nc-body,.vlf-koerper,
  .jaa-liste,.ja-karten,.ja-namen,.ja-liste,.kat-liste,.wb-liste,.mat-engpass-grid,
  .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.table-scroll.mv-journal-wrap,
- .aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf{
+ .aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf,.qmu-liste{
   overflow-y:auto;overscroll-behavior:auto;scrollbar-gutter:stable;
   scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent;
   padding-bottom:var(--sp-5);
@@ -19695,6 +19701,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  .kat-liste{max-height:min(56vh,480px)}
  .wb-liste{max-height:min(56vh,480px)}
  .mat-engpass-grid{max-height:min(52vh,440px)}
+ .qmu-liste{max-height:min(64vh,560px)}
  .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf{max-height:min(56vh,480px)}
  .table-scroll.mv-journal-wrap{max-height:min(74vh,680px)}
  .tbl-wrap.ts-karten{max-height:min(78vh,720px);overflow-x:hidden;overflow-y:auto;
@@ -19708,20 +19715,20 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  .jd-band .jd-liste,.lage-liste,.kp>.kp-liste,.ef-liste,.nc-body,.vlf-koerper,
  .jaa-liste,.ja-karten,.ja-namen,.ja-liste,.kat-liste,.wb-liste,.mat-engpass-grid,
  .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.table-scroll.mv-journal-wrap,
- .aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf{scroll-behavior:smooth}
+ .aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf,.qmu-liste{scroll-behavior:smooth}
 }
 @media (prefers-reduced-motion:reduce){
  .jd-band .jd-liste,.lage-liste,.kp>.kp-liste,.ef-liste,.nc-body,.vlf-koerper,
  .jaa-liste,.ja-karten,.ja-namen,.ja-liste,.kat-liste,.wb-liste,.mat-engpass-grid,
  .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.table-scroll.mv-journal-wrap,
- .aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf{scroll-behavior:auto}
+ .aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf,.qmu-liste{scroll-behavior:auto}
 }
 /* A l impression, tout se deplie : le papier ne defile pas. */
 @media print{
  .jd-band .jd-liste,.lage-liste,.kp>.kp-liste,.ef-liste,.nc-body,.vlf-koerper,
  .jaa-liste,.ja-karten,.ja-namen,.ja-liste,.kat-liste,.wb-liste,.mat-engpass-grid,
  .dka-versionen,.dka-liste,.dg-err-liste,.ze-historie .ze-liste,.table-scroll.mv-journal-wrap,
- .aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf,.tbl-wrap{
+ .aufg-d-verlauf>ol,.ckl-versionen,.fp-hist,.kf-saldozeile-verlauf,.qmu-liste,.tbl-wrap{
   max-height:none;overflow:visible;padding-bottom:0;-webkit-mask-image:none;mask-image:none}
 }
 
