@@ -80,7 +80,15 @@ const text = (h) => String(h || "").replace(/<[^>]+>/g, " ").replace(/&amp;/g, "
   .replace(/&lt;/g, "<").replace(/&gt;/g, ">").replace(/&#39;/g, "'").replace(/&quot;/g, '"')
   .replace(/\s+/g, " ").trim();
 
-const kurz = (s, n = 150) => (s.length > n ? s.slice(0, n - 1) + "…" : s);
+// Chaîne 7, 08.10.2026 : couper en unités UTF-16 fendait un émoji en deux
+// (« KW 41☆\ud83d… ») ; la moitié orpheline d'une paire de substitution est
+// acceptée par JSON.parse mais refusée par le lecteur JSON de Vite 8, et le
+// build tombait (« unexpected end of hex escape »). On coupe donc par point
+// de code, jamais au milieu d'un caractère.
+const kurz = (s, n = 150) => {
+  const zeichen = Array.from(s);
+  return zeichen.length > n ? zeichen.slice(0, n - 1).join("") + "…" : s;
+};
 
 /** Les 469 fiches du document : ancre, titre, profil, et les sept termes. */
 export function fichenAusHtml(html) {
