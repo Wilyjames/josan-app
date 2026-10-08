@@ -55,7 +55,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import JosanWahl from "../../gemeinsam/JosanWahl.jsx";
 import { tt } from "../../../i18n.js";
 import { frage } from "../../../lib/frage.js";
-import { clean } from "../../../lib/format.js";
+import { clean, gleicherName } from "../../../lib/format.js";
 import { berlinDatum } from "../../../lib/dates.js";
 import { prepFile } from "../../../lib/files.js";
 // 01.10.2026 · décision 39 — la phrase et l'écriture des nombres du moteur du
@@ -230,6 +230,9 @@ export default function DokumentAnsicht({
 }) {
   const [laeuft, setLaeuft] = useState(false);
   const [refusText, setRefusText] = useState("");
+  // Wortlaut 510 — le motif du geste « In der App unterschreiben » quand une
+  // porte refuse : sous le bouton, en une phrase. `""` = rien à dire.
+  const [meinRefus, setMeinRefus] = useState("");
   // L'aperçu du PDF : `null` tant qu'on ne l'a pas demandé. Il ne s'ouvre que
   // par le geste, et se ferme par le sien — il n'écrit rien.
   const [ansicht, setAnsicht] = useState(null);
@@ -305,7 +308,8 @@ export default function DokumentAnsicht({
   // vollständig » n'est pas « dossier vollständig », et l'écran ne doit pas
   // afficher un dossier clos quand la ligne d'un salarié manque sur le papier.
   const pflichtenPapier = papierPflichten(G, d);
-  const stand = unterschriftenStand(d, zonenVon(G), { papier: pflichtenPapier });
+  // Wortlaut 510 : les zones du gabarit ET les lignes du Mitarbeiter.
+  const stand = unterschriftenStand(d, zonenVon(G, d), { papier: pflichtenPapier });
   // Ce qu'une zone permet ICI, jugé une fois : la liste des zones le montre,
   // et le lecteur (Wortlaut 475) sait laquelle il peut ouvrir au pad.
   const zoneLage = (z) => {
@@ -323,6 +327,43 @@ export default function DokumentAnsicht({
   };
   const signierbar = stand.zonen.filter((z) => zoneLage(z).kann);
   const seitenDa = !!(ansicht && Array.isArray(ansicht.seiten) && ansicht.seiten.length);
+  // ------------------------------------------------------------
+  //  08.10.2026 · Wortlaut 510 — « Il ya pas d ecran ». LE GESTE DE SIGNATURE
+  //  EST TOUJOURS VISIBLE, et quand il ne peut pas s'ouvrir, il DIT pourquoi.
+  //  Un bouton absent ne dit rien (règle de la maison : un refus exige son
+  //  motif). `meineZone` : la zone que CETTE personne peut signer maintenant,
+  //  sinon le motif de la zone qui est la sienne (sa ligne, sa fonction),
+  //  sinon celui de la première zone ouverte.
+  // ------------------------------------------------------------
+  const meineZone = () => {
+    const offenZonen = stand.zonen.filter((z) => !z.papier && !z.unterschrift);
+    const kann = signierbar.find((z) => !zoneLage(z).kunde) || null;
+    if (kann) return { zone: kann, text: "" };
+    const digital = stand.zonen.filter((z) => !z.papier);
+    if (!digital.length) return { zone: null, text: tt("Auf diesem Dokument gibt es keine Zone, die in der App unterschrieben wird.") };
+    if (!offenZonen.length) return { zone: null, text: tt("Alle Zonen, die hier unterschrieben werden können, sind unterschrieben.") };
+    const meineZeilen = stand.zonen.filter((z) => z.recht && z.recht.art === RECHT_ART.ZEILE && gleicherName(z.recht.name, akteur));
+    if (meineZeilen.length && meineZeilen.every((z) => z.unterschrift)) {
+      return { zone: null, text: tt("Deine Unterschrift ist gesetzt. Die übrigen Zonen unterschreiben andere.") };
+    }
+    const eigene = offenZonen.find((z) => z.recht && z.recht.art === RECHT_ART.ZEILE && gleicherName(z.recht.name, akteur))
+      || offenZonen.find((z) => z.recht && z.recht.art === RECHT_ART.FUNKTION)
+      || offenZonen.find((z) => !zoneLage(z).kunde) || offenZonen[0];
+    const { nein, kannModus } = zoneLage(eigene);
+    if (kannModus) return { zone: null, text: tt("Diese Zone unterschreibt der Bauüberwacher auf diesem Gerät: unten „Bauüberwacher unterschreiben lassen“.") };
+    const grund = nein ? tt(nein.text) + (Array.isArray(nein.personen) && nein.personen.length ? ` (${nein.personen.join(", ")})` : "") : "";
+    return { zone: null, text: grund || tt("Diese Zone unterschreibt nur die Person, die sie auf diesem Dokument betrifft.") };
+  };
+  const inDerAppUnterschreiben = () => {
+    const m = meineZone();
+    if (!m.zone) { setMeinRefus(m.text); if (toast) toast(m.text, "warn"); return; }
+    setMeinRefus("");
+    setRefusText("");
+    // Wortlaut 475 : lire en pleine taille, puis le pad depuis le lecteur ;
+    // sans feuille peinte, le pad directement.
+    if (seitenDa) setLeser({ zone: m.zone.id });
+    else { setZeichnen({ zone: m.zone.id, bild: null, kundenName: "" }); zumPad.current = true; }
+  };
   const leserZone = leser && leser.zone ? stand.zonen.find((z) => z.id === leser.zone) || null : null;
   // ------------------------------------------------------------
   //  01.10.2026 · palier 2 — TOUT CE QUI SUIT EST LU, PAS CALCULÉ ICI.
@@ -1003,6 +1044,15 @@ export default function DokumentAnsicht({
                 title={tt("Das Dokument in voller Größe lesen.")}
                 onClick={() => setLeser({ zone: signierbar.length === 1 ? signierbar[0].id : null })}
                 data-anker="dokument.pdf-ansicht.lesen">{tt("In voller Größe lesen")}</button>}
+            {/* Wortlaut 510 — le geste de signature, TOUJOURS là pour la
+                personne elle-même (l'hôte passe `onUnterschreiben`) ; son
+                refus se lit sous le bouton. */}
+            {typeof onUnterschreiben === "function" &&
+              <button className="btn-prim" disabled={laeuft} onClick={inDerAppUnterschreiben}
+                title={tt("Das Dokument in voller Größe lesen und danach unterschreiben.")}
+                data-anker="dokument.pdf-ansicht.unterschreiben">✍ {tt("In der App unterschreiben")}</button>}
+            {meinRefus &&
+              <p className="dka-e-grund" role="status" data-anker="dokument.pdf-ansicht.unterschreiben-grund">{meinRefus}</p>}
             <button className="btn-ghost" disabled={laeuft} onClick={() => setAnsicht(null)}
               data-anker="dokument.pdf-ansicht.schliessen">{tt("Ansicht schließen")}</button>
           </div>

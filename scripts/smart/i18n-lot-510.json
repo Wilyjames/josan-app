@@ -1,0 +1,23 @@
+{
+  "Auf diesem Dokument gibt es keine Zone, die in der App unterschrieben wird.": {
+    "fr": "Sur ce document, aucune zone ne se signe dans l'application.",
+    "en": "This document has no zone that is signed in the app.",
+    "tr": "Bu belgede uygulamada imzalanan bir alan yok.",
+    "pl": "Ten dokument nie ma strefy podpisywanej w aplikacji.",
+    "ro": "Acest document nu are nicio zonă care se semnează în aplicație."
+  },
+  "Alle Zonen, die hier unterschrieben werden können, sind unterschrieben.": {
+    "fr": "Toutes les zones qui se signent ici sont signées.",
+    "en": "All zones that can be signed here are signed.",
+    "tr": "Burada imzalanabilecek tüm alanlar imzalandı.",
+    "pl": "Wszystkie strefy, które można tu podpisać, są podpisane.",
+    "ro": "Toate zonele care pot fi semnate aici sunt semnate."
+  },
+  "Diese Zone unterschreibt der Bauüberwacher auf diesem Gerät: unten „Bauüberwacher unterschreiben lassen“.": {
+    "fr": "Cette zone est signée par le surveillant de chantier sur cet appareil : en bas, « Faire signer le surveillant de chantier ».",
+    "en": "This zone is signed by the site supervisor on this device: below, “Let the site supervisor sign”.",
+    "tr": "Bu alanı şantiye denetçisi bu cihazda imzalar: aşağıda „Şantiye denetçisine imzalatın“.",
+    "pl": "Tę strefę podpisuje nadzorca budowy na tym urządzeniu: poniżej „Poproś nadzorcę budowy o podpis”.",
+    "ro": "Această zonă o semnează supraveghetorul de șantier pe acest aparat: mai jos, „Lăsați supraveghetorul de șantier să semneze”."
+  }
+}

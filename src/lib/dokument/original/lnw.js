@@ -49,7 +49,7 @@ import { TAGE_HINWEIS, LNW_LEGENDE } from "../../lnwVordruck.js";
 import { stift, zeitBerlin, unterschriftenNachZone } from "./werkzeug.js";
 // 02.10.2026 — où se pose chaque trait : la MÊME table que l'écran du mode
 // client lit, dans un fichier sans dépendance (voir son en-tête).
-import { UNTERSCHRIFT_FELDER } from "./unterschriftFelder.js";
+import { UNTERSCHRIFT_FELDER, zeilenFeld } from "./unterschriftFelder.js";
 
 const txt = (v) => String(v == null ? "" : v).trim();
 const wert = (D, name) => { const f = dokumentFeld(D, name); return f.bekannt ? String(f.wert) : null; };
@@ -120,6 +120,15 @@ async function fwdBlatt(pdf, page, fonts, D, n, protokoll, seite) {
   // Repère 12 — la case « Auftraggeber sachl. Richtig » : date, nom en
   // lettres, trait. Seulement si le Bauüberwacher a signé.
   const signiert = unterschriftenNachZone(D);
+  // Wortlaut 510 — la case « Unterschrift Mitarbeiter » de chaque ligne
+  // signée dans l'app : le trait de la personne de la ligne, sur sa ligne.
+  for (let k = 0; k < reihen.length; k += 1) {
+    const zid = `zeile:blatt${n}:${k}`;
+    const u = signiert.get(zid);
+    if (!u) continue;
+    const feld = zeilenFeld("LNW-FWD", zid);
+    if (feld) await s.bild(`blatt${n}.${k + 1}.unterschrift.bild`, u.bild, feld);
+  }
   const ag = signiert.get("auftraggeber");
   if (ag) {
     s.zelle("unterschrift.auftraggeber.datum", zeitBerlin(ag.zeit), { x: 690, y: 533, max: 41, size: 5.5, min: 4, ausrichtung: "center" });
