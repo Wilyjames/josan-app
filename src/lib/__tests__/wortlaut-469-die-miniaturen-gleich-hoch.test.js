@@ -34,12 +34,17 @@ describe("Wortlaut 469 · des miniatures de même taille, l'équipe défile deda
   it("l'heure, le pied, la Nacht et la marque de copie restent hors du défilement", () => {
     expect(block).toMatch(/\.wm-card \.wm-k1,[^{]*\.wm-card \.wm-foot,[^{]*\.wm-card \.wm-bis,[^{]*\.wm-card \.wm-kopie\{flex:0 0 auto\}/);
   });
-  it("l'équipe défile : barre fine, voile de fin rattrapé, overscroll contenu", () => {
+  it("l'équipe défile : barre fine, voile de fin rattrapé, le geste rendu à la page au bout", () => {
     const i = block.indexOf(`${Z} .wm-crew{`);
     const regel = block.slice(i, block.indexOf("}", i));
     // 08.10.2026 · chaîne 6 : le voile est écrit UNE fois, en propriété locale,
     // pour que le plafond des dégradés (banc p2) ne monte pas.
-    for (const t of ["overflow-y:auto", "overscroll-behavior:contain", "scrollbar-width:thin", "padding-bottom:var(--sp-3)", "--wm-crew-voile:linear-gradient", "mask-image:var(--wm-crew-voile)"]) {
+    // 08.10.2026 · chaîne 11 : depuis Wortlaut 507 (01b4657a8), un corps de liste DANS
+    // la page porte overscroll-behavior:auto ; contain gardait le doigt au téléphone et
+    // la page ne défilait plus. Le banc lisait l'ancienne valeur ; il lit la nouvelle
+    // et refuse le retour de contain.
+    expect(regel).not.toContain("overscroll-behavior:contain");
+    for (const t of ["overflow-y:auto", "overscroll-behavior:auto", "scrollbar-width:thin", "padding-bottom:var(--sp-3)", "--wm-crew-voile:linear-gradient", "mask-image:var(--wm-crew-voile)"]) {
       expect(regel).toContain(t);
     }
   });

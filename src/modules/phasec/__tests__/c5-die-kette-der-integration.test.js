@@ -96,7 +96,11 @@ describe("C5 · CHAÎNE — chaque écran a un déclencheur, pas seulement une r
     // le jour qu'on vient de désigner.
     expect(SCHICHT).toMatch(/PHASEC_SCHIRME\.KONTROLLE, \{ tag: Number\(tag\) \}/);
     // Et App.jsx lui donne bien la clé, dans la graphie de la maison.
-    expect(APP).toMatch(/baustelleKey=\{`\$\{week\.tag\}\|\$\{zDetail\.bi\}`\}/);
+    // Chaîne 11, 08.10.2026 : depuis le lot H (Wortlaut 455, recette sd-r3), la clé
+    // n'est posée que si le Kasten porte un nom ; sinon elle est vide et le panneau
+    // ferme les deux portes en disant pourquoi. Le banc lisait l'ancienne forme sans
+    // condition ; il lit maintenant la clé ET sa condition.
+    expect(APP).toMatch(/baustelleKey=\{\(\(b\.titles\|\|\[\]\)\.find\(Boolean\)\)\?`\$\{week\.tag\}\|\$\{zDetail\.bi\}`:""\}/);
   });
 
   it("les Stammdaten reçoivent l'onglet Kunden, et le module ln l'onglet LNW", () => {
