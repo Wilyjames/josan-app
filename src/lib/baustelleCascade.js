@@ -1734,7 +1734,17 @@ export const SPUR_SPEICHER = Object.freeze([
   "state:eventlog", "state:eventlog_archiv", "state:kaskade_journal",
   "state:baustelle_delete_audit", "state:dokumentationen",
 ]);
-export const QUELLEN_FUER_WAISEN = BACKUP_KEYS.filter((k) => !SPUR_SPEICHER.includes(k));
+// 08.10.2026 · clause 480 — ET LES TRANCHES DE JOUR DU JOURNAL, PAR PRÉFIXE.
+// L'archive du journal s'écrit désormais par tranches (`lib/verlauf.js`), donc
+// la famille des magasins de traces n'est plus une liste close. Aujourd'hui
+// aucune tranche n'est dans `BACKUP_KEYS` (elles entrent dans la photo par
+// `sammleBackup`, pas par la liste), donc ce filtre ne retire rien : il est là
+// pour que le jour où l'une y entrerait, elle ne devienne pas une SOURCE
+// d'orphelins. Le piège est celui que l'en-tête ci-dessus raconte — un
+// chantier redevenu orphelin par le récit de son propre nettoyage.
+const IST_SPUR = (k) => SPUR_SPEICHER.includes(k)
+  || String(k).startsWith("state:eventlog_archiv_");
+export const QUELLEN_FUER_WAISEN = BACKUP_KEYS.filter((k) => !IST_SPUR(k));
 
 /** Une écriture par chantier : la première rencontrée pour chaque `norm()`. */
 export function waisenEindeutig(namen) {

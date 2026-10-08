@@ -73,7 +73,11 @@ import { sGet, sSet, DEMO, istGlobalDemo, istKollision } from "./storage.js";
 // règle de la maison (n°159, verlauf.js l.91) — un RÔLE n'est jamais un auteur.
 // 05.09.2026, S100 : `verlaufListe` — la trace du geste EXISTE depuis la ronde
 // ABC ; ce qui manquait était son LECTEUR (`letzteBackupSpur`, plus bas).
-import { logEreignis, akteurPerson, verlaufAkteur, verlaufListe } from "./verlauf.js";
+// 08.10.2026 · clause 480 — l'archive du journal s'écrit par tranches de jour
+// (`verlauf.js`), une FAMILLE de clefs dont le nombre de membres n'est écrit
+// nulle part : la sauvegarde et la sortie d'usine la demandent à la source.
+import { logEreignis, akteurPerson, verlaufAkteur, verlaufListe,
+  archivScheiben, EVENTLOG_ARCHIV_STAND_KEY } from "./verlauf.js";
 // 12.09.2026 : la forme de reference du tiroir des finances (kostenmodell est
 // une LISTE, margeZiel vaut 20) — pour que les replis de la remise a zero ne
 // s ecartent pas de ce que le reste de l app attend.
@@ -745,6 +749,23 @@ export async function sammleBackup({ spur = false, wer = null, quelle = "sammeln
   // sauvegarde est plus large que celle d'un reset (voir ZUSATZ_BACKUP_KEYS).
   for (const k of BACKUP_KEYS) keys[k] = await sGet(k, null);
 
+  // 08.10.2026 · clause 480 — LES TRANCHES DE JOUR DU JOURNAL ARCHIVÉ.
+  // Même recette que `chat:konv:*` et `file:*` plus bas : une famille dont les
+  // membres naissent en cours de route n'a pas sa place dans une liste écrite
+  // à la main. `state:eventlog_archiv` reste dans BACKUP_KEYS (l'archive des
+  // temps anciens, figée) ; ce qui s'écrit depuis le 08.10 vit ici.
+  // UNE LECTURE TRONQUÉE OU TOMBÉE ARRÊTE LA PHOTO : une sauvegarde qui se
+  // dit complète sans l'être est pire qu'une sauvegarde refusée, parce que
+  // c'est à la RESTAURATION qu'on découvrirait le trou.
+  {
+    const { zeilen, abgeschnitten } = await archivScheiben();
+    if (abgeschnitten) {
+      throw new Error("sauvegarde refusée : les tranches du journal archivé "
+        + "dépassent le plafond de lecture du serveur (" + zeilen.length + " lues)");
+    }
+    for (const z of zeilen) keys[z.key] = z.wert;
+  }
+
   // Audit 23.07 — un backup « complet » perdait chats, pièces jointes et
   // avatars : on les emporte via les index incrémentaux + les ids Stammdaten.
   for (const konvId of (keys["state:chatindex"] || [])) {
@@ -1244,6 +1265,25 @@ export async function adminProtokolleLoeschen({ wer, grund } = {}) {
   const auditVorher = await dashboardResetAudit();
   await sSet("state:eventlog", []);
   await sSet("state:eventlog_archiv", []);
+  // 08.10.2026 · clause 480 — ET LES TRANCHES DE JOUR, SINON L'EFFACEMENT
+  // MENT. Depuis que l'archive s'écrit par tranches (`verlauf.js`), vider la
+  // seule ancienne clef laisserait debout tout ce qui a été journalisé depuis
+  // le 08.10 : l'écran d'historique se rouvrirait plein après un geste qui
+  // promet le vide. Le compteur repart à zéro avec elles, sinon le seuil
+  // d'alerte se croirait déjà franchi sur une archive désormais vide.
+  // Ce geste reste celui qu'il était : un effacement DEMANDÉ par un
+  // administrateur, avec son motif, après une sauvegarde, et tracé juste en
+  // dessous. Ce n'est pas une purge d'ancienneté — la maison n'en fait pas.
+  {
+    const { zeilen, abgeschnitten } = await archivScheiben();
+    if (abgeschnitten) {
+      throw new Error("effacement refusé : les tranches du journal archivé "
+        + "dépassent le plafond de lecture du serveur (" + zeilen.length + " lues) ; "
+        + "en effacer une partie laisserait un journal à moitié vide sans le dire");
+    }
+    for (const z of zeilen) await sSet(z.key, []);
+    await sSet(EVENTLOG_ARCHIV_STAND_KEY, { anzahl: 0, stand: new Date().toISOString() });
+  }
   const m = await sGet("state:material", {});
   await sSet("state:material", { ...(m || {}), audit: [] });
   const eintrag = { id: "admin-protokolle-" + Date.now(), aktion: "protokolle_geloescht", wer: person || "System",
@@ -1546,6 +1586,26 @@ export async function backupWiederherstellen(obj, { schnappschuss = true, wer = 
     plan.push([k, v]);
   }
   for (const t of wegfallende) plan.push(["plan:week:" + t, null]);
+  // 08.10.2026 · clause 480 — LES TRANCHES DU JOURNAL QUI N'ÉTAIENT PAS DANS
+  // LA PHOTO. Même raisonnement que les semaines « wegfallende » juste au
+  // dessus. Tant que l'archive vivait dans UNE clef, la restauration la
+  // remplaçait d'un bloc et ce qui était plus récent que la photo partait
+  // avec. En tranches, une tranche née APRÈS la photo n'est nommée nulle part
+  // dans la photo : sans cette passe elle survivrait, et l'archive restaurée
+  // porterait des entrées postérieures à l'instant qu'elle prétend rendre.
+  // On les VIDE, on ne les détruit pas : une clef remise à `[]` se lit « ce
+  // jour n'a rien », qui est le fait, là où `null` dirait « je ne sais pas ».
+  try {
+    const { zeilen, abgeschnitten } = await archivScheiben();
+    if (abgeschnitten) {
+      console.warn("[backup] tranches du journal archivé au-delà du plafond de "
+        + "lecture : certaines ne seront pas remises à l'état de la photo");
+    }
+    for (const z of zeilen) if (!(z.key in keys)) plan.push([z.key, []]);
+  } catch (e) {
+    console.warn("[backup] tranches du journal archivé non lues ; "
+      + "celles qui sont postérieures à la photo restent en place", e);
+  }
   if ("plan:index" in keys) plan.push(["plan:index", neuerIndex]);
   plan.sort((a, b) => schreibOrdnung(a[0]) - schreibOrdnung(b[0]));
 

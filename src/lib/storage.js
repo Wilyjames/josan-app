@@ -118,6 +118,25 @@ const SPIEGEL_AUS=(k)=>k.startsWith("file:")||k.startsWith("foto:")||k.startsWit
 //  donc jamais être réécrit par-dessus l'archive réelle.
 // ============================================================
 const SPIEGEL_NUR_SERVER=new Set(["state:eventlog_archiv"]);
+// ============================================================
+//  08.10.2026 · clause 480 — LES TRANCHES DE JOUR DU JOURNAL SUIVENT LA MÊME
+//  RÈGLE QUE L'ARCHIVE DONT ELLES SORTENT.
+//
+//  L'archive cesse d'être UNE valeur géante et devient une tranche par jour
+//  (`state:eventlog_archiv_2026-10-08`, voir `lib/verlauf.js`). La raison de
+//  l'en-tête du 24.09 ne change pas d'un iota : c'est la même histoire
+//  ancienne, que personne ne consulte hors ligne, et la recopier au miroir
+//  rendrait au localStorage les méga-octets qu'on venait de lui retirer —
+//  pire qu'avant, puisque les tranches, elles, ne cessent jamais de naître.
+//  Une famille se nomme donc par PRÉFIXE, et pas clef par clef : aucune liste
+//  à tenir à jour, et une tranche née demain est couverte dès sa naissance.
+//
+//  `SPIEGEL_NUR_SERVER` reste pour ce qu'il nomme exactement (l'ancienne
+//  clef unique, qui existe encore et se lit encore) ; le préfixe s'y ajoute.
+// ============================================================
+const SPIEGEL_NUR_SERVER_PRAEFIXE=["state:eventlog_archiv_"];
+const NUR_SERVER=(k)=>SPIEGEL_NUR_SERVER.has(k)
+  ||SPIEGEL_NUR_SERVER_PRAEFIXE.some((p)=>k.startsWith(p));
 // La vieille copie part À LA PREMIÈRE LECTURE, de n'importe quelle clé — donc
 // au démarrage, puisque toute session lit en ouvrant. La première version
 // attendait une lecture de l'ARCHIVE : mesuré au staging juste après la
@@ -127,12 +146,21 @@ const SPIEGEL_NUR_SERVER=new Set(["state:eventlog_archiv"]);
 // localStorage de modules qui n'avaient encore rien demandé (backendFlag).
 let altlastenGeprueft=false;
 const spiegelAltlastenEntfernen=()=>{if(altlastenGeprueft)return;altlastenGeprueft=true;
-  try{if(typeof localStorage!=="undefined")for(const k of SPIEGEL_NUR_SERVER)localStorage.removeItem("spiegel:"+k);}
+  try{if(typeof localStorage!=="undefined"){
+    for(const k of SPIEGEL_NUR_SERVER)localStorage.removeItem("spiegel:"+k);
+    // 08.10.2026 — et les tranches de jour qu'une version d'avant ce correctif
+    // aurait pu recopier. On balaie par préfixe, sur une COPIE des clefs :
+    // `localStorage.key(i)` se décale quand on retire pendant la boucle.
+    const weg=[];
+    for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);
+      if(k&&SPIEGEL_NUR_SERVER_PRAEFIXE.some((p)=>k.startsWith("spiegel:"+p)))weg.push(k);}
+    for(const k of weg)localStorage.removeItem(k);
+  }}
   catch{/* pas de disque : rien à nettoyer */}};
 const spiegel=(k,json)=>{if(SPIEGEL_AUS(k))return;
-  if(SPIEGEL_NUR_SERVER.has(k)){try{localStorage.removeItem("spiegel:"+k);}catch{/* pas de miroir */}return;}
+  if(NUR_SERVER(k)){try{localStorage.removeItem("spiegel:"+k);}catch{/* pas de miroir */}return;}
   try{localStorage.setItem("spiegel:"+k,json);}catch{/* quota plein → tant pis */}};
-const spiegelLesen=(k,fb)=>{if(SPIEGEL_AUS(k)||SPIEGEL_NUR_SERVER.has(k))return repliKopie(fb);
+const spiegelLesen=(k,fb)=>{if(SPIEGEL_AUS(k)||NUR_SERVER(k))return repliKopie(fb);
   try{const v=localStorage.getItem("spiegel:"+k);return v!=null?withFallback(JSON.parse(v),fb):repliKopie(fb);}catch{return repliKopie(fb);}};
 // ============================================================
 //  05.09.2026 · S50 — LA SAISIE COMPOSÉE ENTIÈREMENT HORS LIGNE REPARTAIT
@@ -396,6 +424,76 @@ export async function sGet(rohKey,fb){const key=echteKey(rohKey);spiegelAltlaste
       if(MEM[key]!=null)return MEM[key];
       return spiegelLesen(key,fb);}}
   try{const v=localStorage.getItem(key);return v!=null?withFallback(JSON.parse(v),fb):repliKopie(fb);}catch{return MEM[key]??repliKopie(fb);}}
+// ============================================================
+//  08.10.2026 · clause 480 — LIRE TOUTE UNE FAMILLE DE CLEFS.
+//
+//  POURQUOI. Le journal archivé s'écrit par tranches de jour (lib/verlauf.js)
+//  pour ne plus réécrire 1,46 Mo à chaque acte. La lecture, elle, doit rester
+//  CE QU'ELLE ÉTAIT pour les quatre écrans qui lisent le Verlauf : un tableau
+//  complet. Il faut donc un moyen de ramener toutes les tranches d'un coup,
+//  dans les TROIS mondes où `sGet` sait vivre — l'équipe (serveur), la démo
+//  (mémoire) et le poste seul (localStorage) — sinon la démo et le mode local
+//  perdraient l'archive en silence, et c'est le piège « source absente lue
+//  comme un zéro » que la maison connaît.
+//
+//  CE QU'ELLE REND : `{ zeilen: [{ key, wert }], abgeschnitten }`, clefs
+//  TRIÉES, le préfixe inclus dans `key`. `abgeschnitten` dit que le plafond
+//  du serveur a été touché et que la réponse est donc INCOMPLÈTE — un
+//  appelant qui l'ignore afficherait une archive tronquée en la croyant
+//  entière. Aucune version n'est retenue et aucun miroir n'est écrit : cette
+//  porte est en LECTURE SEULE, et ce qu'on écrit encore (la tranche du jour)
+//  passe par `sGet`/`sSet`, avec sa version et ses gardes.
+//
+//  HORS LIGNE, elle LÈVE. Rendre `[]` ferait lire « aucune archive » là où il
+//  faut lire « je n'ai pas pu savoir » : c'est l'appelant qui décide quoi
+//  faire de son ignorance, jamais cette fonction à sa place.
+// ============================================================
+export async function sGetPraefix(rohPraefix){
+  if(typeof rohPraefix!=="string"||!rohPraefix)throw new Error("sGetPraefix : préfixe vide");
+  const praefix=echteKey(rohPraefix);
+  // LES CLEFS RENDUES SONT DES CLEFS *ROH*, comme celles que `sGet` et `sSet`
+  // prennent. Dans le monde de démonstration, `echteKey` préfixe tout par
+  // `demo:` ; rendre ce nom-là ferait écrire l'appelant dans un espace qu'il
+  // n'a pas demandé, et la sauvegarde mélangerait deux façons de nommer la
+  // même clef. On retire donc exactement ce que `echteKey` a ajouté.
+  const zusatz=praefix.length-rohPraefix.length;
+  const rohVon=(k)=>(zusatz?k.slice(zusatz):k);
+  const ausSpeicher=(hole,schluessel)=>{
+    const zeilen=[];
+    for(const k of schluessel){
+      if(!k||!k.startsWith(praefix))continue;
+      const roh=hole(k);
+      if(roh==null)continue;
+      try{zeilen.push({key:rohVon(k),wert:typeof roh==="string"?JSON.parse(roh):roh});}
+      catch{/* valeur illisible : une tranche abîmée ne fait pas tomber les autres */}
+    }
+    zeilen.sort((a,b)=>a.key<b.key?-1:a.key>b.key?1:0);
+    return {zeilen,abgeschnitten:false};
+  };
+  if(DEMO)return ausSpeicher((k)=>MEM[k],Object.keys(MEM));
+  if(istTeamModus()){
+    // Le poste qui tourne sur un backend sans cette porte (une version
+    // antérieure du bundle, un banc avec une doublure partielle) ne doit pas
+    // mourir : on le DIT, et l'appelant retombe sur ce qu'il sait faire.
+    if(typeof window.storage.getPraefix!=="function"){
+      throw new Error("sGetPraefix : ce backend ne sait pas lire par préfixe");
+    }
+    const r=await window.storage.getPraefix(praefix);
+    sitzungWiederDa();
+    const zeilen=[];
+    for(const z of (r&&Array.isArray(r.zeilen)?r.zeilen:[])){
+      if(!z||typeof z.key!=="string"||z.value==null)continue;
+      try{zeilen.push({key:rohVon(z.key),wert:typeof z.value==="string"?JSON.parse(z.value):z.value});}
+      catch{/* idem : une tranche abîmée n'emporte pas la lecture */}
+    }
+    return {zeilen,abgeschnitten:!!(r&&r.abgeschnitten)};
+  }
+  try{
+    const schluessel=[];
+    for(let i=0;i<localStorage.length;i++)schluessel.push(localStorage.key(i));
+    return ausSpeicher((k)=>localStorage.getItem(k),schluessel);
+  }catch{return ausSpeicher((k)=>MEM[k],Object.keys(MEM));}
+}
 // ---------- Bus d'écritures LOCALES (24.07) ----------
 // Wortlaut : « le datencenter devrait être DYNAMIQUE et SYNCHRONE avec toute
 // l'application ». Les écritures d'un AUTRE navigateur arrivent déjà par le

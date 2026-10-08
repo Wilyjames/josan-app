@@ -220,7 +220,17 @@ describe("⑦ K-1676 — l'entrée du seuil d'archive a un libellé, et le balay
     expect(V).toContain('aktion: "verlauf_archiv_grenze_ueberschritten"');
     // Elle est posée dans la MÊME passe que l'archive, jamais par un appel
     // récursif : c'est la raison pour laquelle elle échappait au balayage.
-    expect(V).toContain("await sSet(EVENTLOG_ARCHIV_KEY, [...zusammen, ...marke]);");
+    //
+    // 08.10.2026 · clause 480 — LA LIGNE A CHANGÉ, LA RAISON N'A PAS BOUGÉ.
+    // L'archive ne s'écrit plus d'un bloc dans `EVENTLOG_ARCHIV_KEY` (1,46 Mo
+    // réécrits à chaque acte, mesuré en production le 08.10) : le débordement
+    // part dans la tranche de son propre jour, et la marque rejoint la
+    // DERNIÈRE tranche touchée, qui est lue et écrite de toute façon. Ce que
+    // ce banc garde est inchangé : la marque est posée dans la MÊME passe, par
+    // un `sSet` direct sur la clef de la tranche, et jamais par un appel
+    // récursif à `logEreignis`, qui se bloquerait sur le verrou `sSeriell`.
+    expect(V).toContain("const dazu = k === letzte ? [...nachTag.get(k), ...marke] : nachTag.get(k);");
+    expect(V).toContain("await sSet(k, [...gelesen.get(k), ...dazu]);");
   });
 
   it("PREUVE VERTE — le libellé existe, il est de l'allemand, et il passe par tt()", () => {

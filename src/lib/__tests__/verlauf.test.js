@@ -83,10 +83,20 @@ describe("le protocole de suppression SURVIT aux cascades suivantes", () => {
     expect(log.length, "fenêtre vive : toujours 500").toBe(500);
     expect(log[log.length - 1].aktion).toBe("neu");
     // Bloc 2 (mission 48) : « Conserve les historiques » — l'entrée sortie de
-    // la fenêtre vit désormais dans state:eventlog_archiv, pas dans le néant.
-    const archiv = await sGet(EVENTLOG_ARCHIV_KEY, []);
+    // la fenêtre vit dans les archives, pas dans le néant.
+    //
+    // 08.10.2026 · clause 480 — ON LE DEMANDE AU LECTEUR, PLUS À LA CLEF.
+    // L'archive ne tient plus dans `state:eventlog_archiv` : elle s'écrit par
+    // tranches de jour, et cette clef-là est devenue celle des temps anciens,
+    // que plus rien ne réécrit. Lire la clef en dur ne prouvait donc plus la
+    // conservation, elle prouvait un nom. `verlaufArchiv()` est ce que les
+    // quatre écrans du Verlauf appellent vraiment : c'est lui qui doit rendre
+    // la doyenne, quelle que soit la forme où elle dort.
+    const archiv = await verlaufArchiv();
     expect(archiv.length, "l'entrée la plus ancienne est archivée").toBe(1);
     expect(archiv[0].aktion, "c'est bien la doyenne (a0)").toBe("a0");
     expect((await verlaufArchiv("x")).length).toBe(1);
+    expect((await sGet(EVENTLOG_ARCHIV_KEY, [])).length,
+      "et l'ancienne clef unique n'a pas été réécrite").toBe(0);
   });
 });

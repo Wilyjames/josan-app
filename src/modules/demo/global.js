@@ -25,7 +25,10 @@ import { sGet, sSet, setGlobalDemo, istGlobalDemo, DEMO } from "../../lib/storag
 import { dpAvatarId } from "../../lib/roles.js";
 import { BACKUP_KEYS, sammleBackup, sicherungAblegen, WERKSRESET_BACKUP_KEY,
          tabellenFotografieren } from "../../lib/backup.js";
-import { logEreignis } from "../../lib/verlauf.js";
+// 08.10.2026 · clause 480 — `archivScheiben` nomme les tranches de jour du
+// journal archivé, que la sortie d'usine doit vider comme le reste.
+import { logEreignis, archivScheiben,
+  EVENTLOG_ARCHIV_STAND_KEY } from "../../lib/verlauf.js";
 // 12.09.2026 : la forme de reference du tiroir des finances — `kostenmodell`
 // est une LISTE, `margeZiel` vaut 20. Les replis de la sortie d usine s y
 // tiennent, au lieu d inventer une forme que le reste de l app refuse.
@@ -563,6 +566,26 @@ export async function werksReset(akteur, rolle, grund) {
 
   // 2) Les magasins d'exploitation : vidés.
   for (const k of KOMPLETT_LEEREN) await sSet(k, LEER_WERT(k));
+
+  // 2 bis) 08.10.2026 · clause 480 — LES TRANCHES DE JOUR DU JOURNAL ARCHIVÉ.
+  // `state:eventlog_archiv` est dans KOMPLETT_LEEREN et le reste (l'archive
+  // des temps anciens, figée) ; mais depuis le 08.10 l'archive s'écrit par
+  // tranches de jour (`lib/verlauf.js`), une famille dont les membres naissent
+  // en cours de route et qu'aucune liste écrite à la main ne peut suivre. Sans
+  // cette passe, une sortie d'usine laisserait debout tout le journal écrit
+  // depuis cette date, et le n°41 (« tout est neuf, aucune entrée… tout ce que
+  // j'ai mis fictivement pour tester doit être geloscht ») serait faux sur
+  // l'écran qui le montre le plus. Le compteur du seuil repart avec elles.
+  {
+    const { zeilen, abgeschnitten } = await archivScheiben();
+    if (abgeschnitten) {
+      throw new Error("sortie d'usine refusée : les tranches du journal archivé "
+        + "dépassent le plafond de lecture du serveur (" + zeilen.length + " lues) ; "
+        + "en vider une partie laisserait une maison qui se dit neuve avec un journal");
+    }
+    for (const z of zeilen) await sSet(z.key, []);
+    await sSet(EVENTLOG_ARCHIV_STAND_KEY, { anzahl: 0, stand: new Date().toISOString() });
+  }
 
   // 3) Les magasins MIXTES : la configuration reste, les opérations partent.
   const material = await sGet("state:material", {});
