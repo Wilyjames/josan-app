@@ -6,6 +6,8 @@
 // ============================================================
 import { gestenLesen, gesteErgebnis, warten } from "./_vt2609-kampagne.mjs";
 import { naviZu, aufDerMaison } from "./_a9-navi.mjs";
+// 08.10.2026 (LAUF 3) — LA FENÊTRE DU LAUF, POUR LA GARDE CI-DESSOUS.
+import { PERIODE } from "./_vt2609-l3-recours.mjs";
 
 async function connecte(page, o) {
   await page.goto(o.base, { waitUntil: "networkidle2" });
@@ -20,6 +22,31 @@ export const probe = {
   origine: "VT2609 · geste libre, profil fahrgemeinschaft (FREIE-GESTEN.md, joué à la main)",
   joue: async (page, o) => {
     const gesten = gestenLesen();
+    // ============================================================
+    //  08.10.2026 (LAUF 3) — LA GARDE DE FENÊTRE, AVANT TOUT GESTE.
+    //
+    //  Le corps de cette recette a été écrit pour la fenêtre du LAUF 2 et il
+    //  porte des dates de septembre ÉCRITES, dont certaines PARTENT DANS
+    //  L'APPLICATION. Le Drehbuch v3 ne lui conduit aucun geste (sa table de
+    //  sous-faits, dans _vt2609-l3-recours.mjs, est vide et le dit), mais une
+    //  main peut l'appeler : elle écrirait alors dans le monde de novembre un
+    //  séjour, une Zahlung ou un Startpunkt datés de septembre.
+    //
+    //  On refuse donc AVANT d'agir, et le motif nomme la cause : ce n'est ni
+    //  un défaut de l'application ni un jour non couvert, c'est une recette
+    //  hors de sa fenêtre. Un refus exige son motif
+    //  ([[refus-motif-obligatoire]]) ; et une garde se respecte, elle ne se
+    //  contourne pas ([[une-garde-se-respecte-elle-ne-se-contourne-pas]]).
+    // ============================================================
+    const horsFenster = gesten.filter((x) => !(x.params || {}).was);
+    if (horsFenster.length) {
+      for (const x of horsFenster) {
+        gesteErgebnis(o, x, "BLOCKED", { was: null, lauf_von: PERIODE.von, lauf_bis: PERIODE.bis },
+          `cette recette a été écrite pour une autre fenêtre et son corps porte des dates écrites qui partiraient dans l'application : aucun sous-fait ne reconnaît la phrase de ce geste, et rien n'a été posé. La fenêtre du lauf est ${PERIODE.von} au ${PERIODE.bis} (datensatz.json#periode) ; la table SOUS_FAITS de ${rz-frei-fahrgemeinschaft} est vide et le dit`);
+      }
+      return;
+    }
+
     const g = gesten.find((x) => x.id === "2026-09-25|fahrgemeinschaft|0");
     if (!g) return;
     if (!(await connecte(page, o))) { gesteErgebnis(o, g, "BLOCKED", null, "session absente"); return; }

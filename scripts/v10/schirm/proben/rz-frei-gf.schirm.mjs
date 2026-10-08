@@ -1,10 +1,15 @@
 // ============================================================
-//  VT2609 · sonde MANUELLE (11.09.2026) — les quatre gestes « frei » du
-//  profil chefin/Geschäftsführung (FREIE-GESTEN.md) :
-//    2026-09-24 : Morgen-Digest ; 20 Ziele posés.
-//    2026-09-25 : Schwarzes Brett publié ; gelesen & verstanden demandé.
-//    2026-09-29 : Droit kraftstoff retiré en session vivante, puis restauré.
-//    2026-10-06 : La direction tranche B04 ; Nachträge genehmigt.
+//  VT2609 · sonde MANUELLE (11.09.2026) — les gestes « frei » du profil
+//  chefin/Geschäftsführung (FREIE-GESTEN.md). Cinq sous-faits :
+//    digest-ziele     — Morgen-Digest ; les Ziele posés.
+//    schwarzes-brett  — Schwarzes Brett publié ; gelesen & verstanden demandé.
+//    recht-kraftstoff — droit kraftstoff retiré en session vivante, puis restauré.
+//    b04-nachtraege   — la direction tranche B04 ; Nachträge genehmigt.
+//    anker            — un geste de couverture, lu par ses ancres.
+//
+//  08.10.2026 (LAUF 3) — L'AIGUILLAGE NE LIT PLUS UNE DATE. Il lisait
+//  `g.tag === "2026-09-24"` ; il lit le SOUS-FAIT que le câblage a nommé
+//  (`g.params.was`, _vt2609-l3-recours.mjs).
 //  Rezept "manuell" (REZEPTE.md §8).
 // ============================================================
 import { spawn } from "node:child_process";
@@ -16,6 +21,8 @@ const ICI = dirname(fileURLToPath(import.meta.url));
 const REPO = join(ICI, "..", "..", "..", "..");
 import { gestenLesen, gesteErgebnis, uhrSetzen, berlin, texte, warten } from "./_vt2609-kampagne.mjs";
 import { naviZu, aufDerMaison } from "./_a9-navi.mjs";
+import { gesteSpielen } from "./_vt2609-l3-anker.mjs";
+import { sousFaitInconnu } from "./_vt2609-l3-recours-verdikt.mjs";
 
 const norm = (t) => String(t || "").replace(/\s+/g, " ").trim();
 
@@ -60,7 +67,7 @@ async function feldTxt(page, marque, wert, { nth = 0, tag = "input, textarea" } 
   }, { marque, wert, nth, tag });
 }
 
-// ---------- 2026-09-24 : Morgen-Digest + Ziele ----------
+// ---------- sous-fait « digest-ziele » : Morgen-Digest + Ziele ----------
 async function gesteDigestZiele(page, o, g) {
   const navC = await naviZu(page, o, "GESCHÄFTSFÜHRUNG", "Zahlen-Cockpit");
   if (!navC.ok) return gesteErgebnis(o, g, "BLOCKED", null, `écran Zahlen-Cockpit inatteignable — ${navC.grund}`);
@@ -125,7 +132,7 @@ async function gesteDigestZiele(page, o, g) {
     ok ? "" : (!aDigest ? "section MORGEN-DIGEST introuvable" : `seulement ${nOk}/${ZIELE.length} Ziele relus après pose (échantillon représentatif des 20 nommés par le Drehbuch, jamais les 20 recrées : même formulaire, même preuve)`));
 }
 
-// ---------- 2026-09-25 : Schwarzes Brett ----------
+// ---------- sous-fait « schwarzes-brett » ----------
 async function gesteSchwarzesBrett(page, o, g) {
   const nav = await naviZu(page, o, "KOMMUNIKATION", "Mitteilungen");
   if (!nav.ok) return gesteErgebnis(o, g, "BLOCKED", null, `écran Mitteilungen inatteignable — ${nav.grund}`);
@@ -163,7 +170,7 @@ async function gesteSchwarzesBrett(page, o, g) {
         : "la carte ne relit pas l'accusé de lecture après le clic"));
 }
 
-// ---------- 2026-09-29 : droit kraftstoff retiré puis restauré ----------
+// ---------- sous-fait « recht-kraftstoff » : droit retiré puis restauré ----------
 async function trouverLigneEtCase(page, libelleBereich, role) {
   return page.evaluate(({ libelleBereich, role }) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
@@ -266,7 +273,7 @@ async function gesteDroitKraftstoff(page, o, g) {
 }
 function writeGo(dir, nom) { try { writeFileSync(join(dir, nom), "1"); } catch { /* ignore */ } }
 
-// ---------- 2026-10-06 : B04 tranchée, Nachträge genehmigt ----------
+// ---------- sous-fait « b04-nachtraege » : B04 tranchée, Nachträge genehmigt ----------
 async function carteNachtragKlick(page, texteCarte, texteBouton) {
   return page.evaluate(({ texteCarte, texteBouton }) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase().replace(/ß/g, "ss");
@@ -343,7 +350,7 @@ async function gesteB04Nachtraege(page, o, g) {
   const ok = genehmigts.length > 0 && /genehmigt/i.test(sectionApres);
   return gesteErgebnis(o, g, ok ? "PASS" : "FAIL",
     { nachtraege_genehmigt: genehmigts, section_nachtraege_apres: sectionApres },
-    ok ? "" : (genehmigts.length === 0 ? "aucun Nachtrag « eingereicht » à décider trouvé sur B04 (le geste PM du 04.10 doit être joué avant)"
+    ok ? "" : (genehmigts.length === 0 ? "aucun Nachtrag « eingereicht » à décider trouvé sur B04 (le geste « nachtrag » du Projektmanager doit être joué avant)"
       : "« genehmigt » ne se relit pas dans la section NACHTRÄGE après la décision"));
 }
 
@@ -355,12 +362,14 @@ export const probe = {
     if (!(await anfangGf(page, o))) return;
     for (const g of gestenLesen()) {
       try {
-        await uhrSetzen(page, berlin(g.tag, "09:00"));
-        if (g.tag === "2026-09-24") await gesteDigestZiele(page, o, g);
-        else if (g.tag === "2026-09-25") await gesteSchwarzesBrett(page, o, g);
-        else if (g.tag === "2026-09-29") await gesteDroitKraftstoff(page, o, g);
-        else if (g.tag === "2026-10-06") await gesteB04Nachtraege(page, o, g);
-        else gesteErgebnis(o, g, "BLOCKED", null, `jour ${g.tag} non couvert par cette sonde manuelle`);
+        const p = g.params || {};
+        await uhrSetzen(page, berlin(g.tag, p.stunde || "09:00"));
+        if (p.was === "digest-ziele") await gesteDigestZiele(page, o, g);
+        else if (p.was === "schwarzes-brett") await gesteSchwarzesBrett(page, o, g);
+        else if (p.was === "recht-kraftstoff") await gesteDroitKraftstoff(page, o, g);
+        else if (p.was === "b04-nachtraege") await gesteB04Nachtraege(page, o, g);
+        else if (p.was === "anker") await gesteSpielen(page, o, g, { stunde: p.stunde || "09:00" });
+        else sousFaitInconnu(o, g, "rz-frei-gf");
       } catch (e) {
         gesteErgebnis(o, g, "FAIL", null, String((e && e.message) || e).slice(0, 300));
       }

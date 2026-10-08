@@ -1,19 +1,50 @@
 // ============================================================
-//  VT2609 · sonde MANUELLE (11.09.2026) — les cinq gestes « frei » du profil
-//  teamleiter (FREIE-GESTEN.md) :
-//    2026-09-24 : Ziele → Aufgaben (14 comptes) ; Organisation vorgeschlagen → akzeptiert.
-//    2026-09-27 : Wochenbericht KW39 ; Ziele ajustés ; Aufgabe bloquée → Eskalation.
-//    2026-09-29 : Aufgabe bloquée ; Organisation zurücknehmen ; Prüfung aufheben.
-//    2026-10-04 : Wochenbericht KW40.
-//    2026-10-06 : Frist dépassée ; Prüfung (Geprüft/Unzureichend → correction →
-//                 Erledigt → nouvelle Prüfung) ; Berichte archivés/restaurés/supprimés.
+//  VT2609 · sonde MANUELLE (11.09.2026) — les gestes « frei » du profil
+//  teamleiter (FREIE-GESTEN.md). Six sous-faits :
+//    ziele-aufgaben           — les Ziele deviennent des Aufgaben ; Organisation
+//                               vorgeschlagen → akzeptiert.
+//    wochenbericht-eskalation — Wochenbericht de la semaine ; Ziele ajustés ;
+//                               Aufgabe bloquée → Eskalation.
+//    blocage-orga-pruefung    — Aufgabe bloquée ; Organisation zurücknehmen ;
+//                               Prüfung aufheben.
+//    wochenbericht            — le Wochenbericht seul.
+//    frist-pruefung-berichte  — Frist dépassée ; Prüfung (Geprüft/Unzureichend →
+//                               correction → Erledigt → nouvelle Prüfung) ;
+//                               Berichte archivés/restaurés/supprimés.
+//    anker                    — un geste de couverture, lu par ses ancres.
+//
+//  08.10.2026 (LAUF 3) — DEUX DATES DE SEPTEMBRE SORTENT D'ICI. L'aiguillage
+//  lisait `g.tag === "2026-09-27"` ; et le corps ÉCRIVAIT « Wochenbericht
+//  KW 39 » dans l'application, c'est-à-dire une semaine de septembre posée
+//  dans la fenêtre de novembre, sur le staging. La semaine se lit maintenant
+//  dans la phrase du geste quand le cahier la nomme, et sinon dans la semaine
+//  du jour, dérivée du sol (`g.params.woche.kw`).
 //  Rezept "manuell" (REZEPTE.md §8).
 // ============================================================
 import { gestenLesen, gesteErgebnis, uhrSetzen, berlin, texte, warten, schreibungenAbwarten } from "./_vt2609-kampagne.mjs";
 import { naviZu, aufDerMaison } from "./_a9-navi.mjs";
+import { gesteSpielen } from "./_vt2609-l3-anker.mjs";
+import { sousFaitInconnu } from "./_vt2609-l3-recours-verdikt.mjs";
 
 const norm = (t) => String(t || "").replace(/\s+/g, " ").trim();
 const bas = (s) => norm(s).toLowerCase().replace(/ß/g, "ss");
+
+/** ------------------------------------------------------------------
+ *  LA SEMAINE D'UN WOCHENBERICHT : CE QUE LE CAHIER DIT, SINON LE JOUR.
+ *
+ *  Le Wochenbericht porte un numéro de semaine, et ce numéro part dans
+ *  l'application. Il était écrit en dur (« KW 39 », « KW 40 ») : la recette
+ *  posait donc une semaine de septembre dans la fenêtre de novembre, sur le
+ *  staging. Le cahier NOMME la semaine dans sa phrase (« Wochenbericht
+ *  KW 48 ») — c'est lui qui fait foi ; à défaut, la semaine du jour du geste,
+ *  dérivée du sol par le câblage. Jamais un nombre écrit ici.
+ *  ------------------------------------------------------------------ */
+const kwDesGestes = (g) => {
+  const m = String(g.text || "").match(/\bKW\s*(\d{1,2})\b/);
+  if (m) return Number(m[1]);
+  const w = (g.params || {}).woche;
+  return w && w.kw ? w.kw : null;
+};
 
 async function anfangTl(page, o) {
   await page.goto(o.base, { waitUntil: "networkidle2" });
@@ -217,7 +248,7 @@ async function posterBerichtSurEcranTodos(page, o, { periode, titel, text }) {
   return { ok: envoye && relu, envoye, relu, titel, titel_pose: titelPose, zeitraum_avant_envoi: zeitraumAvant, toast: toastTxt, texte_apres_envoi: texteFinal };
 }
 
-// ---------- 2026-09-24 : Ziele → Aufgaben ----------
+// ---------- sous-fait « ziele-aufgaben » : Ziele → Aufgaben ----------
 async function gesteZieleAufgaben(page, o, g) {
   const nav = await naviZu(page, o, "KOORDINATION", "Alle Aufgaben");
   if (!nav.ok) return gesteErgebnis(o, g, "BLOCKED", null, `écran Alle Aufgaben inatteignable — ${nav.grund}`);
@@ -270,25 +301,26 @@ async function gesteZieleAufgaben(page, o, g) {
     : `seulement ${nOk}/3 assignations relues (échantillon des 14 nommés)`);
 }
 
-// ---------- 2026-09-27 : Wochenbericht KW39 + Ziele ajustés + Aufgabe bloquée→Eskalation ----------
-async function gesteKw39(page, o, g) {
+// ---------- sous-fait « wochenbericht-eskalation » : Wochenbericht + Ziele ajustés + Aufgabe bloquée → Eskalation ----------
+async function gesteWochenberichtEskalation(page, o, g) {
+  const kw = kwDesGestes(g);
   const bericht = await posterBerichtSurEcranTodos(page, o, {
-    periode: "woche", titel: "Wochenbericht KW 39 — Koordination (sonde VT2609)",
-    text: "Semaine 39 : Ziele ajustés, une Aufgabe bloquée en cours d'escalade.",
+    periode: "woche", titel: `Wochenbericht KW ${kw} — Koordination (sonde VT2609)`,
+    text: `Semaine ${kw} : Ziele ajustés, une Aufgabe bloquée en cours d'escalade.`,
   });
 
   const navZ = await naviZu(page, o, "KOORDINATION", "Ziele");
   const zielAjuste = { ok: false };
   if (navZ.ok) {
     await warten(1000);
-    // Le Ziel du 24.09 (posé par un autre profil/jour) peut ne plus se lire
+    // Le Ziel du premier jour (posé par un autre profil/jour) peut ne plus se lire
     // ici si l'écran filtre par défaut sur AUJOURD'HUI — on ajuste alors un
     // Ziel de CETTE semaine : posé puis aussitôt corrigé (« ajusté »), même
     // formulaire, même preuve, sans dépendre d'un filtre de date invérifié.
     const t = norm(await texte(page));
     let cible = /Alle LN des Abschnitts 1 vollständig/i.test(t) ? "Alle LN des Abschnitts 1 vollständig" : null;
     if (!cible) {
-      cible = "Sonde VT2609 — Ziel de la semaine KW39 (à ajuster)";
+      cible = `Sonde VT2609 — Ziel de la semaine KW${kw} (à ajuster)`;
       if (await page.evaluate(() => !!document.querySelector(".koo-form"))) { await klickTxt(page, "Abbrechen"); await warten(400); }
       const ouvertZ = await klickTxt(page, "Ziel anlegen");
       if (ouvertZ) {
@@ -310,7 +342,7 @@ async function gesteKw39(page, o, g) {
   const bloqueEsk = { ok: false };
   if (navA.ok) {
     await warten(1000);
-    const titre = "Sonde VT2609 — Aufgabe bloquée (échéance dépassée, KW39)";
+    const titre = `Sonde VT2609 — Aufgabe bloquée (échéance dépassée, KW${kw})`;
     const hier = new Date(Date.parse(g.tag) - 2 * 86400000).toISOString().slice(0, 10);
     const ouvert = await ouvrirAufgabeZuweisen(page);
     if (ouvert) {
@@ -341,7 +373,7 @@ async function gesteKw39(page, o, g) {
     ok ? "" : "un des trois volets (Wochenbericht, Ziel ajusté, Aufgabe bloquée → Eskalation) ne se relit pas");
 }
 
-// ---------- 2026-09-29 : Aufgabe bloquée ; Organisation zurücknehmen ; Prüfung aufheben ----------
+// ---------- sous-fait « blocage-orga-pruefung » ----------
 async function gesteBlocageOrgaPruefung(page, o, g) {
   const navA = await naviZu(page, o, "KOORDINATION", "Alle Aufgaben");
   if (!navA.ok) return gesteErgebnis(o, g, "BLOCKED", null, `écran Alle Aufgaben inatteignable — ${navA.grund}`);
@@ -555,18 +587,19 @@ async function gesteBlocageOrgaPruefung(page, o, g) {
       : "Aufgabe bloquée ou cycle Prüfung/aufheben non relus");
 }
 
-// ---------- 2026-10-04 : Wochenbericht KW40 ----------
-async function gesteKw40(page, o, g) {
+// ---------- sous-fait « wochenbericht » : le Wochenbericht seul ----------
+async function gesteWochenbericht(page, o, g) {
+  const kw = kwDesGestes(g);
   const bericht = await posterBerichtSurEcranTodos(page, o, {
-    periode: "woche", titel: "Wochenbericht KW 40 — Koordination (sonde VT2609)",
-    text: "Semaine 40 : suivi de la coordination, rien de bloquant nouveau.",
+    periode: "woche", titel: `Wochenbericht KW ${kw} — Koordination (sonde VT2609)`,
+    text: `Semaine ${kw} : suivi de la coordination, rien de bloquant nouveau.`,
   });
-  await page.screenshot({ path: "v10-rz-frei-tl-kw40.jpeg" });
-  return gesteErgebnis(o, g, bericht.ok ? "PASS" : "FAIL", bericht,
-    bericht.ok ? "" : (bericht.motif || "le Wochenbericht KW40 ne se relit pas après envoi"));
+  await page.screenshot({ path: `v10-rz-frei-tl-kw${kw}.jpeg` });
+  return gesteErgebnis(o, g, bericht.ok ? "PASS" : "FAIL", { ...bericht, kw },
+    bericht.ok ? "" : (bericht.motif || `le Wochenbericht KW ${kw} ne se relit pas après envoi`));
 }
 
-// ---------- 2026-10-06 : Frist dépassée, Prüfung, Berichte ----------
+// ---------- sous-fait « frist-pruefung-berichte » : Frist dépassée, Prüfung, Berichte ----------
 async function gesteFristPruefungBerichte(page, o, g) {
   const navA = await naviZu(page, o, "KOORDINATION", "Alle Aufgaben");
   if (!navA.ok) return gesteErgebnis(o, g, "BLOCKED", null, `écran Alle Aufgaben inatteignable — ${navA.grund}`);
@@ -727,15 +760,17 @@ export const probe = {
         // d'abord que les écritures en vol soient parties (§7.16), puis on pose
         // l'heure, puis on recharge.
         await schreibungenAbwarten(page, 60);
-        await uhrSetzen(page, berlin(g.tag, "09:00"));
+        const p = g.params || {};
+        await uhrSetzen(page, berlin(g.tag, p.stunde || "09:00"));
         await page.reload({ waitUntil: "domcontentloaded" });
         await warten(3500);
-        if (g.tag === "2026-09-24") await gesteZieleAufgaben(page, o, g);
-        else if (g.tag === "2026-09-27") await gesteKw39(page, o, g);
-        else if (g.tag === "2026-09-29") await gesteBlocageOrgaPruefung(page, o, g);
-        else if (g.tag === "2026-10-04") await gesteKw40(page, o, g);
-        else if (g.tag === "2026-10-06") await gesteFristPruefungBerichte(page, o, g);
-        else gesteErgebnis(o, g, "BLOCKED", null, `jour ${g.tag} non couvert par cette sonde manuelle`);
+        if (p.was === "ziele-aufgaben") await gesteZieleAufgaben(page, o, g);
+        else if (p.was === "wochenbericht-eskalation") await gesteWochenberichtEskalation(page, o, g);
+        else if (p.was === "blocage-orga-pruefung") await gesteBlocageOrgaPruefung(page, o, g);
+        else if (p.was === "wochenbericht") await gesteWochenbericht(page, o, g);
+        else if (p.was === "frist-pruefung-berichte") await gesteFristPruefungBerichte(page, o, g);
+        else if (p.was === "anker") await gesteSpielen(page, o, g, { stunde: p.stunde || "09:00" });
+        else sousFaitInconnu(o, g, "rz-frei-teamleiter");
       } catch (e) {
         gesteErgebnis(o, g, "FAIL", null, String((e && e.message) || e).slice(0, 300));
       }

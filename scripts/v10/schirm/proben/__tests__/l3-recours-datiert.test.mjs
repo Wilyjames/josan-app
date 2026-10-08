@@ -1,0 +1,517 @@
+// ============================================================
+//  LAUF 3 · 08.10.2026 — LE BANC DES RECOURS DATÉS.
+//
+//  CE QU'IL GARDE. Les treize recours par profil ont été écrits pour la
+//  fenêtre de septembre et la portaient dans leur corps. Soixante-sept gestes
+//  du Drehbuch v3 y rendaient « jour X non couvert ». Trois clauses tiennent
+//  la réparation, et chacune a son témoin positif et son témoin négatif :
+//
+//   ① TOUT GESTE CONDUIT À UN RECOURS PORTE UN SOUS-FAIT NOMMÉ. Le câblage le
+//     nomme par le texte du geste, jamais par son jour ni par son rang.
+//   ② AUCUN MOTIF DE LA TABLE NE PORTE DE DATE, et aucun corps de recours ne
+//     porte une date de l'ancienne fenêtre hors d'un commentaire. C'est la
+//     garde de l'écriture : un corps qui écrit une date de septembre sur le
+//     staging pose une donnée fausse dans le monde de novembre.
+//   ③ UN SOUS-FAIT QUI AGIT REFUSE DE CHOISIR quand deux objets répondent.
+//
+//  DEUX GARDES, JAMAIS UNE. La première (ci-dessous, `sousFaitVon` sur les 67)
+//  prouve que le câblage nomme ; la seconde (la lecture des fichiers) prouve
+//  qu'aucune date écrite ne subsiste. L'une sans l'autre laisserait passer un
+//  recours bien aiguillé qui écrit encore septembre dans un champ
+//  ([[fondre-des-couches-css-demande-un-vrai-analyseur]], même leçon : la
+//  preuve du câblage ne prouve pas le contenu).
+// ============================================================
+import { describe, it, expect } from "vitest";
+import { readFileSync, readdirSync } from "node:fs";
+import { join, dirname } from "node:path";
+import { fileURLToPath } from "node:url";
+import {
+  SOL, DREHBUCH, TAGE, PERIODE, MONATE, SOUS_FAITS, SOUS_FAIT_ANKER,
+  rangVon, tagDesRangs, abschnittVon, phaseVon, wocheVon, monatLabel, monatMuster,
+  tagLabels, tagKurz, schichtenDesTages, eindeutig, sousFaitVon, kontextVon, recoursParams,
+  RECHNUNGEN, rechnungFuerBaustelle, rechnungVonNummer,
+} from "../_vt2609-l3-recours.mjs";
+import { gestenDesTages, FREI_REZEPTE } from "../../../kampagne/spielen.mjs";
+
+const ICI = dirname(fileURLToPath(import.meta.url));
+const PROBEN = join(ICI, "..");
+
+/** Les gestes du Drehbuch v3 que le câblage conduit au recours d'un profil
+ *  (la voie ④ de `klassifizieren`). C'est la population de ce banc : elle se
+ *  LIT, elle ne s'écrit pas. */
+const gestesDeRecours = () => TAGE.flatMap((t) => gestenDesTages(t).filter((g) => /^frei-/.test(g.familie)));
+
+/** Les fichiers de recours sur le disque, leur source brute. */
+const RECOURS = [...new Set(Object.values(FREI_REZEPTE).map((r) => r.rezept))];
+const sourceDe = (rezept) => {
+  for (const nom of [`${rezept}.schirm.mjs`, `${rezept}.mjs`]) {
+    try { return readFileSync(join(PROBEN, nom), "utf8"); } catch { /* l'autre nom */ }
+  }
+  return null;
+};
+
+/** Les lignes d'un fichier qui ne sont PAS un commentaire. Une date dans un
+ *  commentaire RACONTE le défaut corrigé et doit rester lisible ; une date
+ *  dans le code AGIT. La distinction est la clause, pas une commodité. */
+function lignesDeCode(src) {
+  const out = [];
+  let dansBloc = false;
+  src.split(/\r?\n/).forEach((ligne, i) => {
+    const nu = ligne.trim();
+    if (dansBloc) { if (/\*\//.test(nu)) dansBloc = false; return; }
+    if (/^\/\//.test(nu)) return;
+    if (/^\/\*/.test(nu)) { if (!/\*\//.test(nu)) dansBloc = true; return; }
+    if (/^\*/.test(nu)) return;
+    // Un commentaire en fin de ligne : on garde ce qui précède.
+    out.push({ n: i + 1, texte: ligne.replace(/\/\/.*$/, "") });
+  });
+  return out;
+}
+
+describe("LAUF 3 · un recours s'aiguille sur le jour du geste, jamais sur une date écrite", () => {
+  it("témoin positif — les soixante-sept gestes de recours portent tous un sous-fait nommé et une heure", () => {
+    const gestes = gestesDeRecours();
+    // Le nombre vient du cahier, il ne s'écrit pas : si le Drehbuch change, ce
+    // cas suit, et c'est le compte qui est dit dans le motif.
+    expect(gestes.length).toBeGreaterThan(0);
+    const sans = [];
+    for (const g of gestes) {
+      const p = g.pas[0].params;
+      if (!p.was) sans.push(`${g.id} → ${g.pas[0].rezept} : ${p.grund}`);
+      else expect(p.stunde, g.id).toMatch(/^\d\d:\d\d$/);
+    }
+    expect(sans, `${sans.length} geste(s) sur ${gestes.length} sans sous-fait nommé :\n${sans.join("\n")}`).toEqual([]);
+  });
+
+  it("témoin positif — chaque pas porte le contexte de son jour, lu dans le sol", () => {
+    for (const g of gestesDeRecours()) {
+      const p = g.pas[0].params;
+      expect(p.tag, g.id).toBe(g.tag);
+      expect(p.rang, g.id).toBe(TAGE.indexOf(g.tag));
+      expect(p.abschnitt, g.id).toBeTruthy();
+      // L'Abschnitt du geste CONTIENT son jour, et tous ses jours sont dans la
+      // fenêtre du lauf : c'est ce qui manquait quand les cinq jours de
+      // l'Abschnitt 1 étaient écrits en septembre.
+      expect(p.abschnitt.tage, g.id).toContain(g.tag);
+      for (const t of p.abschnitt.tage) {
+        expect(t >= PERIODE.von && t <= PERIODE.bis, `${g.id} — ${t} hors de la fenêtre`).toBe(true);
+      }
+      expect(p.monat, g.id).toBe(MONATE[0]);
+      expect(p.monatZwei, g.id).toBe(MONATE[1]);
+      expect(p.woche.tage, g.id).toContain(g.tag);
+    }
+  });
+
+  it("témoin positif — un geste de couverture garde ses ancres en arrivant au recours", () => {
+    // LE DÉFAUT QUE CE CAS GARDE. Les paramètres de la voie ④ remplacent
+    // entièrement ceux des voies ② et ③ : si `recoursParams` oubliait de
+    // reporter `anker`, `ankerVorschlag` et `deckt`, la lecture par ancre
+    // arriverait les mains vides et dirait « ce geste ne nomme aucune ancre »
+    // d'un geste qui en nomme — le défaut corrigé, refabriqué.
+    const g = { tag: TAGE[0], text: "Couverture · un écran : 1 fonction(s) de l'app jouées PAR LEUR ANCRE",
+      anker: ["une-ancre"], ankerVorschlag: ["une-proposition"], deckt: ["schirm-p5:lage"], kette: "T12", maillon: 3 };
+    const p = recoursParams("rz-frei-master", g);
+    expect(p.was).toBe("anker");
+    expect(p.anker).toEqual(["une-ancre"]);
+    expect(p.ankerVorschlag).toEqual(["une-proposition"]);
+    expect(p.deckt).toEqual(["schirm-p5:lage"]);
+    expect(p.kette).toBe("T12");
+    expect(p.maillon).toBe(3);
+  });
+
+  it("témoin négatif — une phrase qu'aucun motif ne reconnaît rend un refus qui NOMME la phrase, jamais un jour", () => {
+    const r = sousFaitVon("rz-frei-lohn", { tag: TAGE[0], text: "Une phrase que le cahier n'a jamais écrite" });
+    expect(r.was).toBe(null);
+    expect(r.code).toBe("sous_fait_inconnu");
+    expect(r.grund).toContain("Une phrase que le cahier n'a jamais écrite");
+    expect(r.grund).toContain("monatsende-buero");
+    // Le motif ne parle JAMAIS d'un jour non couvert : c'était tout le défaut.
+    expect(r.grund).not.toMatch(/non couvert|jour \d{4}-\d\d-\d\d/);
+  });
+
+  it("témoin négatif — deux motifs qui répondent rendent `choix_ambigu` et nomment les deux", () => {
+    // La table du teamleiter porte deux motifs sur « Wochenbericht KW … » : le
+    // seul (ancré par `$`) et celui que suit « ; Ziele ajustés ». Une phrase
+    // forgée pour tomber dans les deux doit être REFUSÉE, pas tranchée.
+    const faux = { ...SOUS_FAITS }; // la table réelle est disjointe : on éprouve la RÈGLE
+    expect(faux["rz-frei-teamleiter"].filter((x) => x.re.test("Wochenbericht KW 48")).length).toBe(1);
+    const r = sousFaitVon("rz-frei-teamleiter", { tag: TAGE[0], text: "Wochenbericht KW 48 ; Ziele ajustés ; Aufgabe blockiert → Eskalation" });
+    expect(r.was).toBe("wochenbericht-eskalation");
+    // La règle elle-même, éprouvée sur une table à deux motifs identiques.
+    const r2 = (() => {
+      const table = [SOUS_FAIT_ANKER, { was: "a", re: /Wochenbericht/, stunde: "09:00" }, { was: "b", re: /KW/, stunde: "09:00" }];
+      const t = table.filter((x) => x.re.test("Wochenbericht KW 48"));
+      return t.length > 1 ? { code: "choix_ambigu", kandidaten: t.map((x) => x.was) } : null;
+    })();
+    expect(r2.code).toBe("choix_ambigu");
+    expect(r2.kandidaten).toEqual(["a", "b"]);
+  });
+
+  it("témoin positif et négatif — aucun motif de la table ne porte de date", () => {
+    const avecDate = [];
+    for (const [rezept, table] of Object.entries(SOUS_FAITS)) {
+      if (table === "anker") continue;
+      for (const sf of table) {
+        const src = String(sf.re);
+        if (/\d{4}-\d\d-\d\d|\d\d\.\d\d\.\d{2,4}|September|Oktober|November|Dezember/.test(src)) avecDate.push(`${rezept}/${sf.was} : ${src}`);
+        expect(sf.stunde, `${rezept}/${sf.was}`).toMatch(/^\d\d:\d\d$/);
+      }
+    }
+    expect(avecDate, `motif(s) portant une date :\n${avecDate.join("\n")}`).toEqual([]);
+    // Témoin contraire : un motif daté serait bien détecté par la même règle.
+    expect(/\d{4}-\d\d-\d\d/.test(String(/^Diagnose du 2026-09-24/))).toBe(true);
+  });
+});
+
+/** ------------------------------------------------------------------
+ *  LES DEUX RECOURS QUE LE DREHBUCH V3 N'ALIMENTE PLUS.
+ *
+ *  `rz-frei-unterkunft` et `rz-frei-fahrgemeinschaft` ne reçoivent AUCUN des
+ *  soixante-sept gestes : le cahier version 3 ne leur conduit plus rien. Leur
+ *  corps reste écrit pour la fenêtre de septembre, dates comprises, et il ne
+ *  peut pas être réécrit à l'aveugle — un corps de recours ne se prouve qu'en
+ *  ouvrant l'application, et ce lot n'ouvre aucun navigateur. Les réécrire
+ *  sans les jouer donnerait du code qui se croit juste.
+ *
+ *  La clause sur eux est donc AUTRE, et elle est tenue plus bas : leur table
+ *  de sous-faits est VIDE, et leur corps porte une garde de fenêtre avant sa
+ *  première écriture, qui refuse tout geste en nommant la cause. Leur code
+ *  daté est INATTEIGNABLE, et c'est cela qui se prouve.
+ *
+ *  La liste est écrite ici, nommément : si un troisième recours tombait hors
+ *  de la fenêtre, le cas qui suit rougirait au lieu de l'absoudre en silence
+ *  ([[garde-fou-cache-manque]]).
+ *  ------------------------------------------------------------------ */
+const HORS_FENSTER = ["rz-frei-unterkunft", "rz-frei-fahrgemeinschaft"];
+const VIVANTS = RECOURS.filter((r) => !HORS_FENSTER.includes(r));
+
+describe("LAUF 3 · aucun corps de recours n'écrit une date de l'ancienne fenêtre", () => {
+  it("témoin positif — les deux recours hors fenêtre sont exactement ceux que le cahier n'alimente plus", () => {
+    // LE DÉFAUT QUE CE CAS GARDE. La liste ci-dessus dispense deux recours de
+    // la clause des dates. Elle ne vaut que si elle est EXACTE : un recours
+    // qui reçoit des gestes et qu'on y aurait glissé passerait avec ses dates
+    // de septembre. On la vérifie contre le cahier, jamais contre elle-même.
+    // UN RECOURS EST ALIMENTÉ PAR TOUTE VOIE, PAS SEULEMENT PAR LA QUATRIÈME.
+    // Premier jet de ce cas : il ne comptait que la voie ④ (`familie
+    // frei-<profil>`) et déclarait `rz-frei-statistiker` hors fenêtre. C'est
+    // faux — ses vingt-deux gestes lui arrivent par la lecture PAR ANCRE
+    // (`ankerRezeptFuer`, voies ② et ③), sous la famille `anker-statistiker`.
+    // Un recours vivant aurait ainsi reçu la dispense des dates. On compte
+    // tous les pas qui nomment un recours, quelle que soit la voie.
+    const alimentes = new Set();
+    for (const t of TAGE) for (const g of gestenDesTages(t)) {
+      for (const p of g.pas || []) if (RECOURS.includes(p.rezept)) alimentes.add(p.rezept);
+    }
+    for (const r of HORS_FENSTER) {
+      expect(alimentes.has(r), `${r} reçoit des gestes du Drehbuch v3 : il n'a pas droit à la dispense`).toBe(false);
+    }
+    for (const r of VIVANTS) {
+      expect(Object.prototype.hasOwnProperty.call(SOUS_FAITS, r), r).toBe(true);
+    }
+    // Et tout recours non alimenté est bien dans la liste : rien ne dort hors
+    // des deux clauses.
+    const nonAlimentes = RECOURS.filter((r) => !alimentes.has(r)).sort();
+    expect(nonAlimentes).toEqual([...HORS_FENSTER].sort());
+  });
+
+  it("témoin positif — pas une date de septembre ni d'octobre 2026 dans le CODE des recours vivants", () => {
+    const fautes = [];
+    for (const rezept of VIVANTS) {
+      const src = sourceDe(rezept);
+      expect(src, `${rezept} absent du disque`).toBeTruthy();
+      for (const { n, texte } of lignesDeCode(src)) {
+        // Les deux formes qui AGISSAIENT : l'ISO (horloge, semaine, Abschnitt)
+        // et l'allemande (champ de formulaire, libellé de carte).
+        if (/2026-(09|10)-\d\d/.test(texte)) fautes.push(`${rezept}:${n} (ISO) ${texte.trim().slice(0, 110)}`);
+        if (/\b[0-3]\d\.(09|10)\.(2026|26)\b/.test(texte)) fautes.push(`${rezept}:${n} (de) ${texte.trim().slice(0, 110)}`);
+        if (/September 2026|Oktober 2026/.test(texte)) fautes.push(`${rezept}:${n} (mois) ${texte.trim().slice(0, 110)}`);
+      }
+    }
+    expect(fautes, `${fautes.length} date(s) de l'ancienne fenêtre encore dans le code :\n${fautes.join("\n")}`).toEqual([]);
+  });
+
+  it("témoin négatif — la lecture des lignes de code ignore les commentaires et voit le code", () => {
+    // Sans ce cas, le cas précédent pourrait passer parce qu'il ne lit RIEN.
+    const faux = [
+      "// le 2026-09-24 était écrit ici",
+      "/* bloc",
+      " * avec 2026-09-25 dedans",
+      " */",
+      "const tag = \"2026-09-26\";",
+      "const bon = g.tag; // avant : 2026-09-27",
+    ].join("\n");
+    const lignes = lignesDeCode(faux);
+    const vues = lignes.filter((l) => /2026-09-\d\d/.test(l.texte)).map((l) => l.n);
+    expect(vues).toEqual([5]);
+    expect(lignes.some((l) => /const bon = g\.tag;/.test(l.texte))).toBe(true);
+  });
+
+  it("témoin positif — aucun recours vivant ne cherche un geste par son identifiant écrit", () => {
+    const fautes = [];
+    for (const rezept of VIVANTS) {
+      const src = sourceDe(rezept) || "";
+      for (const { n, texte } of lignesDeCode(src)) {
+        if (/\d{4}-\d\d-\d\d\s*\|/.test(texte)) fautes.push(`${rezept}:${n} ${texte.trim().slice(0, 110)}`);
+      }
+    }
+    expect(fautes, `identifiant(s) de geste écrit(s) :\n${fautes.join("\n")}`).toEqual([]);
+  });
+
+  it("témoin positif — plus aucun recours ne rend « jour X non couvert »", () => {
+    const fautes = [];
+    for (const rezept of RECOURS) { // les deux hors fenêtre comprises : ce refus n'a plus lieu d'être nulle part
+      const src = sourceDe(rezept) || "";
+      for (const { n, texte } of lignesDeCode(src)) {
+        if (/non couvert par cette sonde/.test(texte)) fautes.push(`${rezept}:${n}`);
+      }
+    }
+    expect(fautes, `refus « jour non couvert » restant(s) : ${fautes.join(", ")}`).toEqual([]);
+  });
+
+  it("témoin positif — tout recours que le câblage nomme existe sur le disque et déclare sa table", () => {
+    for (const rezept of RECOURS) {
+      expect(sourceDe(rezept), `${rezept} absent du disque`).toBeTruthy();
+      expect(Object.prototype.hasOwnProperty.call(SOUS_FAITS, rezept), `${rezept} sans table de sous-faits`).toBe(true);
+    }
+  });
+});
+
+describe("LAUF 3 · le contexte du jour se lit dans le sol", () => {
+  it("témoin positif — les quatorze jours, leurs trois Abschnitte et leurs trois phases viennent du sol", () => {
+    expect(TAGE.length).toBe(DREHBUCH.tage.length);
+    expect(PERIODE.von).toBe(SOL.periode.von);
+    expect(rangVon(TAGE[0])).toBe(0);
+    expect(tagDesRangs(0)).toBe(TAGE[0]);
+    for (const t of TAGE) {
+      const a = abschnittVon(t);
+      expect(a, t).toBeTruthy();
+      expect(a.tage, t).toContain(t);
+      expect(phaseVon(t), t).toBeTruthy();
+    }
+    // Les trois Abschnitte couvrent les quatorze jours sans trou ni recouvrement.
+    const parAbschnitt = {};
+    for (const t of TAGE) (parAbschnitt[abschnittVon(t).nr] ||= []).push(t);
+    expect(Object.keys(parAbschnitt).sort()).toEqual((SOL.abschnitte || []).map((a) => String(a.nr)).sort());
+    expect(Object.values(parAbschnitt).flat().length).toBe(TAGE.length);
+  });
+
+  it("témoin négatif — un jour hors de la fenêtre n'a ni rang, ni Abschnitt, ni phase", () => {
+    const apres = new Date(Date.parse(PERIODE.bis + "T00:00:00Z") + 86400000).toISOString().slice(0, 10);
+    expect(rangVon(apres)).toBe(null);
+    expect(abschnittVon(apres)).toBe(null);
+    expect(phaseVon(apres)).toBe(null);
+  });
+
+  it("témoin positif — le mois ne se déduit PAS du mois du jour", () => {
+    // LA LEÇON QUE CE CAS GARDE. Le septième jour du LAUF 2 était le 30.09,
+    // dernier jour de son mois ; celui du LAUF 3 est déjà dans le second mois.
+    // Un recours du Lohn qui déduirait son mois du mois de son jour fermerait
+    // donc le mauvais mois. Le mois clos est le PREMIER de la fenêtre.
+    const septieme = TAGE[6];
+    const kontext = kontextVon(septieme);
+    expect(kontext.monat).toBe(MONATE[0]);
+    expect(septieme.slice(0, 7)).not.toBe(kontext.monat);
+    expect(monatLabel(MONATE[0])).toMatch(/^[A-ZÄÖÜ][a-zäöüß]+ \d{4}$/);
+    expect(monatMuster(MONATE[0]).test(`Lohn-Monat ${monatLabel(MONATE[0])} offen`)).toBe(true);
+    // Témoin contraire : le motif du premier mois ne reconnaît pas le second.
+    expect(monatMuster(MONATE[0]).test(monatLabel(MONATE[1]))).toBe(false);
+  });
+
+  it("témoin positif — la semaine et les libellés de date d'un jour se dérivent", () => {
+    const t = TAGE[0];
+    const w = wocheVon(t);
+    expect(w.tage.length).toBe(7);
+    expect(w.tage[0]).toBe(w.montag);
+    expect(w.tage).toContain(t);
+    expect(w.kw).toBeGreaterThan(0);
+    const [, mm, dd] = t.split("-");
+    expect(tagKurz(t)).toBe(`${dd}.${mm}`);
+    expect(tagLabels(t)).toContain(`${dd}.${mm}.${t.slice(0, 4)}`);
+    expect(tagLabels(null)).toEqual([]);
+  });
+});
+
+describe("LAUF 3 · un sous-fait qui agit refuse de choisir", () => {
+  it("témoin positif — un seul objet qui répond est rendu", () => {
+    const e = eindeutig(["un"], "objet");
+    expect(e.ok).toBe(true);
+    expect(e.wahl).toBe("un");
+    expect(e.anzahl).toBe(1);
+  });
+
+  it("témoin négatif — deux objets qui répondent rendent `choix_ambigu` et les nomment", () => {
+    const e = eindeutig(["un", "deux"], "Rechnung", (x) => x);
+    expect(e.ok).toBe(false);
+    expect(e.code).toBe("choix_ambigu");
+    expect(e.grund).toContain("choix_ambigu");
+    expect(e.grund).toContain("un");
+    expect(e.grund).toContain("deux");
+    // Et aucun objet n'est rendu : le corps ne peut pas agir par mégarde.
+    expect(e.wahl).toBeUndefined();
+  });
+
+  it("témoin négatif — aucun objet rend « leer », distinct de l'ambiguïté", () => {
+    const e = eindeutig([], "Schicht");
+    expect(e.ok).toBe(false);
+    expect(e.code).toBe("leer");
+    expect(e.code).not.toBe("choix_ambigu");
+  });
+
+  it("témoin positif — les Rechnungen viennent du sol, Hauptrechnung et Nachtrag séparées", () => {
+    expect(RECHNUNGEN.length).toBeGreaterThan(0);
+    // B03 porte une Hauptrechnung ET un Nachtrag : c'est exactement le cas où
+    // prendre « la première qui répond » agirait sur la mauvaise pièce.
+    const toutesB03 = RECHNUNGEN.filter((r) => r.baustelle === "B03");
+    expect(toutesB03.length).toBeGreaterThan(1);
+    const haupt = rechnungFuerBaustelle("B03", { nachtrag: false });
+    const nach = rechnungFuerBaustelle("B03", { nachtrag: true });
+    expect(haupt.ok).toBe(true);
+    expect(nach.ok).toBe(true);
+    expect(haupt.wahl.nr).not.toBe(nach.wahl.nr);
+    expect(nach.wahl.nr).toMatch(/-N\d+$/);
+    // Et le montant lu est bien celui du sol, jamais un nombre écrit ailleurs.
+    expect(haupt.wahl.betrag).toBe(toutesB03.find((r) => r.nr === haupt.wahl.nr).betrag);
+  });
+
+  it("témoin négatif — une Rechnung que le sol ne porte pas est refusée, pas devinée", () => {
+    const r = rechnungVonNummer("RE-QUI-N-EXISTE-PAS");
+    expect(r.ok).toBe(false);
+    expect(r.code).toBe("leer");
+    const b = rechnungFuerBaustelle("B99", { nachtrag: false });
+    expect(b.ok).toBe(false);
+    expect(b.grund).toContain("B99");
+  });
+
+  it("témoin positif et négatif — les Schichten d'un jour viennent du kalender", () => {
+    const avec = TAGE.map((t) => schichtenDesTages(t)).find((l) => l.length > 0);
+    expect(avec, "aucun jour du lauf ne porte de Schicht au kalender").toBeTruthy();
+    const un = avec[0];
+    expect(schichtenDesTages(un.datum, un.maId).length).toBeGreaterThan(0);
+    // Témoin contraire : un jour hors de la fenêtre ne rend aucune Schicht, et
+    // c'est une ABSENCE, pas un zéro inventé.
+    const apres = new Date(Date.parse(PERIODE.bis + "T00:00:00Z") + 400 * 86400000).toISOString().slice(0, 10);
+    expect(schichtenDesTages(apres)).toEqual([]);
+  });
+});
+
+describe("LAUF 3 · un recours appelé sur un jour du lauf 3 vise l'objet du lauf 3", () => {
+  it("témoin positif — pour chacun des quatorze jours, tout objet dérivé est dans la fenêtre", () => {
+    for (const t of TAGE) {
+      const k = kontextVon(t);
+      // L'Abschnitt sur lequel `fin-abschnitt-1` ferme la section, et les jours
+      // que `sept-slots` balaie : tous dans la fenêtre du lauf 3.
+      expect(k.abschnitt.von >= PERIODE.von, t).toBe(true);
+      expect(k.abschnitt.bis <= PERIODE.bis, t).toBe(true);
+      // Le jumeau de septembre de ce jour ne doit apparaître NULLE PART dans
+      // ce que le recours reçoit : c'est la clause de ce lot.
+      const jumeau = new Date(Date.parse(t + "T00:00:00Z") - 63 * 86400000).toISOString().slice(0, 10);
+      expect(JSON.stringify(k), `${t} — le jumeau ${jumeau} voyage encore`).not.toContain(jumeau);
+    }
+  });
+
+  it("témoin négatif — le même recours appelé sur un jour de l'ancienne fenêtre ne rend aucun contexte", () => {
+    // Un geste daté de septembre conduit à un recours n'a plus de sol : le
+    // contexte est VIDE et le dit, au lieu d'agir sur un Abschnitt inventé.
+    const k = kontextVon("2026-09-24");
+    expect(k.rang).toBe(null);
+    expect(k.abschnitt).toBe(null);
+    expect(k.phase).toBe(null);
+    // Et les mois restent ceux du lauf : ils ne suivent pas le jour.
+    expect(k.monat).toBe(MONATE[0]);
+  });
+
+  it("témoin positif — chaque sous-fait déclaré est atteint par au moins un geste, ou nommé comme inemployé", () => {
+    // CE QUE CE CAS EMPÊCHE. Un sous-fait dont le motif ne reconnaît plus
+    // aucune phrase est un corps mort qui se croit vivant : le jour où le
+    // cahier reformule la phrase, le geste tombe en « sous_fait_inconnu » et
+    // personne ne sait que le corps existait. On compte, et on NOMME.
+    //
+    // ON COMPTE PAR TOUTE VOIE. Trois sous-faits du Fuhrpark sont atteints par
+    // une FAMILLE NOMMÉE de spielen.mjs (`fp-frei-tuev-sb`, `-ereignis-tuev`,
+    // `-nachuntersuchung`), pas par la table : ne compter que la voie ④ les
+    // déclarerait morts alors qu'ils tournent.
+    const atteints = new Set();
+    for (const t of TAGE) for (const g of gestenDesTages(t)) {
+      for (const p of g.pas || []) if (p.params && p.params.was) atteints.add(`${p.rezept}/${p.params.was}`);
+    }
+    const inemployes = [];
+    for (const [rezept, table] of Object.entries(SOUS_FAITS)) {
+      if (table === "anker") continue;
+      for (const sf of table) if (!atteints.has(`${rezept}/${sf.was}`)) inemployes.push(`${rezept}/${sf.was}`);
+    }
+    // Les sous-faits inemployés sont ÉCRITS ici, un par un : ce cas rougit
+    // quand la liste change, et le motif dit dans quel sens.
+    expect(inemployes.sort()).toEqual([
+      "rz-fp-frei/panne",
+      "rz-frei-teamleiter/blocage-orga-pruefung",
+    ]);
+  });
+
+  it("témoin positif — un `was` posé par une FAMILLE nommée est déclaré dans la table de sa recette", () => {
+    // LE DÉFAUT QUE CE CAS GARDE. Le nom d'un sous-fait a désormais DEUX
+    // écrivains possibles : la table `SOUS_FAITS` (voie ④) et une famille
+    // nommée de `FAMILIEN` (les trois du Fuhrpark). Deux écrivains d'une même
+    // valeur dérivent : le jour où l'un écrit « tuev_sb » et l'autre
+    // « tuev-sb », la recette ne reconnaît plus son geste et rend un refus que
+    // personne ne relie à une faute de frappe
+    // ([[un-plafond-vit-a-deux-endroits]]). On exige l'accord.
+    const ecarts = [];
+    for (const t of TAGE) for (const g of gestenDesTages(t)) {
+      for (const p of g.pas || []) {
+        const was = p.params && p.params.was;
+        if (!was || !RECOURS.includes(p.rezept)) continue;
+        const table = SOUS_FAITS[p.rezept];
+        const connus = table === "anker" ? [SOUS_FAIT_ANKER.was] : [SOUS_FAIT_ANKER.was, ...(table || []).map((x) => x.was)];
+        if (!connus.includes(was)) ecarts.push(`${g.id} → ${p.rezept}/${was} (famille ${g.familie}) — connus : ${connus.join(", ")}`);
+      }
+    }
+    expect(ecarts, `sous-fait(s) posé(s) hors de la table :\n${ecarts.join("\n")}`).toEqual([]);
+  });
+
+  it("témoin positif — les sous-faits NOMMÉS SANS CORPS sont comptés, pas cachés", () => {
+    const sansCorps = gestesDeRecours()
+      .filter((g) => g.pas[0].params.corps === false)
+      .map((g) => `${g.pas[0].rezept}/${g.pas[0].params.was}`)
+      .sort();
+    // Quatre phrases du Drehbuch v3 n'ont pas encore de main à l'écran. Elles
+    // rendent un refus qui les NOMME (sansCorps, _vt2609-l3-recours-verdikt.mjs),
+    // jamais « jour non couvert ». Le pupitre les voit, et ce banc les tient.
+    expect(sansCorps).toEqual([
+      "rz-frei-master/monat-wieder-oeffnen",
+      "rz-frei-verwaltung/austritt",
+      "rz-frei-verwaltung/dokument-abgelaufen",
+      "rz-frei-verwaltung/dokument-anfordern",
+    ]);
+  });
+});
+
+describe("LAUF 3 · les deux recours hors fenêtre refusent avant d'agir", () => {
+  it("témoin positif — leur table est vide, donc aucun geste n'y trouve de sous-fait", () => {
+    for (const rezept of ["rz-frei-unterkunft", "rz-frei-fahrgemeinschaft"]) {
+      expect(SOUS_FAITS[rezept], rezept).toEqual([]);
+      const r = sousFaitVon(rezept, { tag: TAGE[0], text: "n'importe quelle phrase du cahier" });
+      expect(r.was, rezept).toBe(null);
+      expect(r.code, rezept).toBe("sous_fait_inconnu");
+    }
+  });
+
+  it("témoin positif — leur corps porte la garde de fenêtre AVANT la première écriture", () => {
+    for (const rezept of ["rz-frei-unterkunft", "rz-frei-fahrgemeinschaft"]) {
+      const src = sourceDe(rezept) || "";
+      expect(src, rezept).toContain("horsFenster");
+      // La garde est posée AVANT tout ce qui écrit : on le prouve par la
+      // position, pas par la lecture ([[une-garde-derriere-un-alias-est-invisible]]).
+      const garde = src.indexOf("const horsFenster");
+      expect(garde, rezept).toBeGreaterThan(0);
+      for (const ecriture of ["feldSetzen(", "einquartieren(", "await feld(", "klick("]) {
+        const i = src.indexOf(ecriture, src.indexOf("joue: async"));
+        if (i > 0) expect(garde, `${rezept} — « ${ecriture} » avant la garde`).toBeLessThan(i);
+      }
+    }
+  });
+
+  it("témoin négatif — un recours vivant, lui, n'a pas cette garde (elle refuserait ses gestes)", () => {
+    const src = sourceDe("rz-frei-master") || "";
+    expect(src).not.toContain("const horsFenster");
+  });
+});

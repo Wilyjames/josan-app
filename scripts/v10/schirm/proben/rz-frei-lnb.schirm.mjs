@@ -1,14 +1,33 @@
 // ============================================================
-//  VT2609 · sonde MANUELLE (11.09.2026) — les huit gestes « frei » du profil
+//  VT2609 · sonde MANUELLE (11.09.2026) — les gestes « frei » du profil
 //  lnb (FREIE-GESTEN.md). Réutilise les fonctions déjà PROUVÉES de
 //  rz-lnb-ln.schirm.mjs (unGeste, per zustand) et rz-lnb-rechnung.schirm.mjs
 //  (unGesteRechnung) — exportées pour l'occasion (REZEPTE.md dit de s'appuyer
 //  sur elles : « Les recettes … existent déjà et montrent les écrans »).
+//
+//  Neuf sous-faits : sept-slots, bericht, fin-abschnitt-1, klaerung-sakra,
+//  fin-abschnitt-2, rechnung-storno, rechnung-nachtrag, fin-abschnitt-3, anker.
+//
+//  08.10.2026 (LAUF 3) — C'EST ICI QUE LE DÉFAUT ÉTAIT LE PLUS PROFOND. Trois
+//  choses de septembre vivaient dans cette recette, et deux d'entre elles
+//  AGISSAIENT : l'aiguillage par date, les cinq jours de l'Abschnitt 1 écrits
+//  en dur, et le premier jour de l'Abschnitt sur lequel la section se ferme.
+//  Les trois viennent maintenant du sol (datensatz.json#abschnitte), par le
+//  contexte que le câblage pose dans le geste. Les numéros et montants des
+//  Rechnungen, eux aussi écrits ici, viennent de datensatz.json#rechnungen —
+//  et un sous-fait qui rattache REFUSE de choisir quand deux Rechnungen
+//  répondent pour la même Baustelle.
 // ============================================================
 import { gestenLesen, gesteErgebnis, uhrSetzen, berlin, texte, baustelleName, maName, warten, klick, feld, schreibungenAbwarten } from "./_vt2609-kampagne.mjs";
 import { naviZu, aufDerMaison } from "./_a9-navi.mjs";
 import { anfangLnb, dateLabelDe, semaineDuJour, karteLire, karteKlick, atteindreEcran, unGeste } from "./rz-lnb-ln.schirm.mjs";
 import { unGesteRechnung, lignesZugeordnet, choisirOptionContenant } from "./rz-lnb-rechnung.schirm.mjs";
+import { gesteSpielen } from "./_vt2609-l3-anker.mjs";
+import { sousFaitInconnu } from "./_vt2609-l3-recours-verdikt.mjs";
+// 08.10.2026 (LAUF 3) — LES SEPT BAUSTELLEN ET LES RECHNUNGEN VIENNENT DU SOL,
+// jamais d'une liste recopiée ici ni d'un numéro écrit dans un corps.
+import { KEYS as KEYS_DES_SOLS } from "./_vt2609-gemeinsam.mjs";
+import { RECHNUNGEN, rechnungFuerBaustelle } from "./_vt2609-l3-recours.mjs";
 
 const norm = (t) => String(t || "").replace(/\s+/g, " ").trim();
 
@@ -243,7 +262,7 @@ async function anschreibenPoser(page, o, tag, baustelle) {
   };
 }
 
-const BAUSTELLEN = ["B01", "B02", "B03", "B04", "B05", "B06", "B07"];
+const BAUSTELLEN = KEYS_DES_SOLS;
 
 /** 11.09 (F3) — MÊME GARDE QUE LA SONDE MASTER. « Execution context was
  *  destroyed » (BEFUNDE n°31) tue le premier geste et laisse les suivants
@@ -327,14 +346,23 @@ async function septCartesLire(page, o, tag) {
   return { ok: true, semaine: sem.texte, tagLabel, cartes };
 }
 
-// ---------- 2026-09-24 : les 7 slots ouverts (24. au 28.09., pas seulement le 24) ----------
+// ---------- sous-fait « sept-slots » : les 7 slots du premier Abschnitt ----------
 async function gesteSeptSlots(page, o, g) {
-  // Le texte du geste nomme une PLAGE (« 24. au 28.09 »), pas le seul jour du
-  // geste : les sept Baustellen n'ouvrent pas forcément toutes le même jour
-  // (mesuré : B07 n'a aucune carte le 24.09). On balaie donc les cinq jours
-  // de l'Abschnitt 1 et on relit, PAR BAUSTELLE, le premier jour où son slot
-  // s'ouvre.
-  const jours = ["2026-09-24", "2026-09-25", "2026-09-26", "2026-09-27", "2026-09-28"];
+  // Le texte du geste nomme une PLAGE (« du premier au dernier jour de
+  // l'Abschnitt »), pas le seul jour du geste : les sept Baustellen n'ouvrent
+  // pas forcément toutes le même jour (mesuré : B07 n'avait aucune carte le
+  // premier jour du LAUF 2). On balaie donc les jours de l'Abschnitt et on
+  // relit, PAR BAUSTELLE, le premier jour où son slot s'ouvre.
+  //
+  // 08.10.2026 (LAUF 3) — CES CINQ JOURS ÉTAIENT ÉCRITS EN SEPTEMBRE. La
+  // recette portait `["2026-09-24", … "2026-09-28"]` : appelée sur un jour de
+  // novembre, elle allait lire une semaine qui n'existe pas dans le lauf. Les
+  // jours de l'Abschnitt viennent du SOL (datensatz.json#abschnitte), par le
+  // contexte que le câblage pose dans le geste.
+  const abschnitt = (g.params || {}).abschnitt;
+  if (!abschnitt) return gesteErgebnis(o, g, "BLOCKED", null,
+    "le geste ne porte pas son Leistungsabschnitt : le câblage ne l'a pas posé (recoursParams, _vt2609-l3-recours.mjs) — sans lui cette recette ne sait pas quels jours balayer, et elle n'en invente aucun");
+  const jours = abschnitt.tage;
   const vus = {};
   const parJour = {};
   for (const tag of jours) {
@@ -348,11 +376,11 @@ async function gesteSeptSlots(page, o, g) {
   const manquants = BAUSTELLEN.filter((b) => !vus[b]);
   const ok = manquants.length === 0;
   return gesteErgebnis(o, g, ok ? "PASS" : "FAIL",
-    { premiere_ouverture_par_baustelle: vus, manquants, detail_par_jour: parJour },
-    ok ? "" : `${manquants.length}/7 Baustellen (${manquants.join(", ")}) sans aucun slot ouvert entre le 24 et le 28.09`);
+    { premiere_ouverture_par_baustelle: vus, manquants, detail_par_jour: parJour, abschnitt },
+    ok ? "" : `${manquants.length}/${BAUSTELLEN.length} Baustellen (${manquants.join(", ")}) sans aucun slot ouvert dans l'Abschnitt ${abschnitt.nr} (${abschnitt.von} au ${abschnitt.bis})`);
 }
 
-// ---------- 2026-09-27 : Tagesbericht/Wochenbericht LN ----------
+// ---------- sous-fait « bericht » : Tagesbericht/Wochenbericht LN ----------
 async function gesteBericht(page, o, g) {
   // 11.09 (F3) — LA PHRASE NOMME DEUX RAPPORTS. « Tagesbericht / Wochenbericht
   // LN » : le formulaire « + Bericht » (koordination) offre les DEUX périodes
@@ -449,9 +477,16 @@ async function ablehnenPoser(page, baustelleTxt, tagLabel) {
   return { ok, apres: apres ? apres.slice(0, 220) : null, grund: ok ? "" : "la carte ne relit pas « abgelehnt » après l'envoi" };
 }
 
-// ---------- 2026-09-28 : fin Abschnitt 1 — korrekt/digital/fehlt/falsch_zugeordnet + Klärung ----------
+// ---------- sous-fait « fin-abschnitt-1 » : korrekt/digital/fehlt/falsch_zugeordnet + Klärung ----------
 async function gesteFinAbschnitt1(page, o, g) {
-  const tag = "2026-09-24"; // le lundi de l'Abschnitt encore ouvert (offen) — le geste ferme la section.
+  // 08.10.2026 (LAUF 3) — LE PREMIER JOUR DE L'ABSCHNITT ÉTAIT ÉCRIT EN
+  // SEPTEMBRE (`const tag = "2026-09-24"`). Le geste ferme la section : il
+  // agit sur les cartes du PREMIER jour de son Abschnitt, celui qui est encore
+  // « offen ». Ce jour vient du sol, par le contexte du geste.
+  const abschnitt = (g.params || {}).abschnitt;
+  if (!abschnitt) return gesteErgebnis(o, g, "BLOCKED", null,
+    "le geste ne porte pas son Leistungsabschnitt : sans lui cette recette ne sait pas sur quel jour la section se ferme, et elle n'en invente aucun");
+  const tag = abschnitt.von;
   const resultats = {};
   const essayer = async (baustelle, zustand, label) => {
     const gg = { id: `${g.id}:${label}`, tag, params: { baustelle, maId: null, tag, zustand } };
@@ -466,9 +501,10 @@ async function gesteFinAbschnitt1(page, o, g) {
     const cle = `geste:${gg.id}`;
     resultats[label] = capture.mesures[cle] || { statut: "FAIL", lu: null, grund: "aucune mesure rendue" };
   };
-  // B04/B06 plutôt que B01/B02 : B01 porte DEUX Kästen le 24.09 (06:00-18:00
-  // ET 13:00-19:00, le Bürotag de M05) — `karteLire` peut y retomber sur un
-  // autre Kasten d'un essai à l'autre. Un Kasten par Baustelle évite l'écart.
+  // B04/B06 plutôt que B01/B02 : B01 porte DEUX Kästen le premier jour de la
+  // fenêtre (06:00-18:00 ET le Bürotag de l'après-midi) — `karteLire` peut y
+  // retomber sur un autre Kasten d'un essai à l'autre. Un Kasten par Baustelle
+  // évite l'écart.
   // « digital » et « korrekt » passent par digitalPoser (écriture attendue
   // avant le rechargement), pas par unGeste : voir son commentaire.
   resultats.digital = await digitalPoser(page, o, tag, "B04");
@@ -479,7 +515,7 @@ async function gesteFinAbschnitt1(page, o, g) {
   // semaine avant de conclure BLOCKED sans avoir regardé.
   const eingereicht = await chercherCarteDansEtat(page, o, tag, "EINGEREICHT");
   if (eingereicht) await essayer(eingereicht.baustelle, "falsch_zugeordnet", "falsch_zugeordnet");
-  else resultats.falsch_zugeordnet = { statut: "BLOCKED", grund: "aucune carte « eingereicht » dans la semaine — falsch_zugeordnet n'apparaît que sur ce statut (LnManagementView.jsx), et lnb ne peut pas y amener une carte lui-même (seul « per WhatsApp erhalten » saute direct à « akzeptiert »)" };
+  else resultats.falsch_zugeordnet = { statut: "BLOCKED", grund: `aucune carte « eingereicht » dans la semaine du ${tag} — falsch_zugeordnet n'apparaît que sur ce statut (LnManagementView.jsx), et lnb ne peut pas y amener une carte lui-même (seul « per WhatsApp erhalten » saute direct à « akzeptiert »)` };
 
   await page.screenshot({ path: "v10-rz-frei-lnb-fin-abschnitt1.jpeg" });
   const tousOk = Object.values(resultats).every((r) => r.statut === "PASS");
@@ -488,7 +524,7 @@ async function gesteFinAbschnitt1(page, o, g) {
     ok ? "" : `un ou plusieurs des quatre états (korrekt/digital/fehlt/falsch_zugeordnet) ou la Klärung ne se relit pas — voir « lu » pour le détail par état`);
 }
 
-// ---------- 2026-10-02 : LN-Klärung répondue ; Sakra angefordert ----------
+// ---------- sous-fait « klaerung-sakra » : LN-Klärung répondue ; Sakra angefordert ----------
 async function gesteKlaerungSakra(page, o, g) {
   const tag = g.tag;
   // « répondre » à une Klärung est un geste de l'Einsatzleitung/koordination
@@ -526,14 +562,15 @@ async function gesteKlaerungSakra(page, o, g) {
     `« LN-Klärung répondue » n'a aucune porte côté lnb (le texte du Drehbuch mélange deux profils, déjà noté dans FREIE-GESTEN.md) — seul « Sakra angefordert » a pu être posé${sakraOk ? " et relu" : ""}. Le geste nomme deux faits, un seul est du ressort de lnb : pas de PASS possible ici, par construction.`);
 }
 
-// ---------- 2026-10-03 : fin Abschnitt 2 — abgelehnt, deuxième refus, reopen, Sakra ----------
+// ---------- sous-fait « fin-abschnitt-2 » : abgelehnt, deuxième refus, reopen, Sakra ----------
 async function gesteFinAbschnitt2(page, o, g) {
   const tag = g.tag;
   const resultats = {};
 
   // abgelehnt + deuxième refus : cherche une carte « eingereicht » dans la
   // semaine — sans elle, les deux volets sont BLOCKED, motif nommé (même
-  // limite structurelle qu'au 28.09 : lnb ne fabrique pas d'« eingereicht »).
+  // limite structurelle qu'à la fin de l'Abschnitt 1 : lnb ne fabrique pas
+  // d'« eingereicht »).
   const eingereicht = await chercherCarteDansEtat(page, o, tag, "EINGEREICHT");
   if (eingereicht) {
     const tagLabel = dateLabelDe(tag);
@@ -585,7 +622,7 @@ async function gesteFinAbschnitt2(page, o, g) {
     ok ? "" : `abgelehnt : ${resultats.abgelehnt.statut} · deuxième refus : ${resultats.deuxieme_refus.statut} · reopen : ${resultats.reopen.statut} · Sakra : ${resultats.sakra.statut}. ${contredit.length ? `L'écran CONTREDIT sur : ${contredit.join(", ")} (voir « lu » et BEFUNDE.jsonl). ` : ""}Les deux refus restent hors de portée de lnb : il n'a aucun moyen d'amener un LN à « eingereicht » (seul un dépôt de Nachweis par le Sakra y mène ; « per WhatsApp erhalten » saute directement à « akzeptiert »).`);
 }
 
-// ---------- 2026-10-05 : B07 storno essayé et refusé ; B05 rattachée ----------
+// ---------- sous-fait « rechnung-storno » : B07 storno essayé et refusé ; B05 rattachée ----------
 async function gesteRechnungB05B07(page, o, g) {
   // B07 — la Rechnung STORNIERT ne doit même pas apparaître au choix : le
   // registre l'exclut explicitement (rechnung.js#ausgangNummern, !istStorno).
@@ -606,7 +643,10 @@ async function gesteRechnungB05B07(page, o, g) {
         const sel = [...document.querySelectorAll("select")].find((s) => [...s.options].some((o) => /^Nr\./.test(o.text || "")));
         return sel ? [...sel.options].map((o) => o.text) : null;
       });
-      const stornoPresent = (options || []).some((t) => /RE-VT2609-9007-S/i.test(t));
+      // Le numéro de la Rechnung STORNÉE se lit dans la PHRASE du geste : le
+      // cahier est son seul écrivain, le sol ne la porte pas (voir plus bas).
+      const stornoNr = (String(g.text || "").match(/\bRE-[A-Z0-9-]*-S\b/) || [])[0] || null;
+      const stornoPresent = !!stornoNr && (options || []).some((t) => new RegExp(stornoNr, "i").test(t));
       // 11.09 (F3) — L'ABSENCE NE PROUVE RIEN ICI. Le sol du monde
       // (src/__tests__/vt2609/welt/datensatz.json#rechnungen, huit lignes) ne
       // porte AUCUNE Rechnung storniert : `rechnungsregisterSchreiben`
@@ -617,9 +657,10 @@ async function gesteRechnungB05B07(page, o, g) {
       // reste donc NON éprouvé. Mesuré, jamais compté comme un vert.
       stornoTeste = {
         ok: false,
+        storno_nr_der_phrase: stornoNr,
         options_lues: options ? options.slice(0, 15) : null,
         storno_absente_du_menu: !stornoPresent,
-        motif: "le monde ne porte aucune Rechnung storniert (huit lignes, status vide) : RE-VT2609-9007-S n'existe nulle part, son absence du menu ne prouve pas le garde-fou istStorno",
+        motif: `le sol ne porte aucune Rechnung storniert (${RECHNUNGEN.length} lignes, status vide) : ${stornoNr || "la Rechnung stornée de la phrase"} n'existe nulle part, son absence du menu ne prouve pas le garde-fou istStorno`,
       };
     } else stornoTeste = { ok: false, grund: sem.grund };
   } else stornoTeste = { ok: false, grund: navL.grund };
@@ -628,7 +669,14 @@ async function gesteRechnungB05B07(page, o, g) {
   // essais précédents, BEWEIS-2026-10-05.jsonl) : on relit une fois de plus,
   // sans réinventer d'attente plus longue que la recette déjà réparée pour ce
   // module (rz-lnb-rechnung.schirm.mjs, 1.5 s après le clic).
-  const gg = { id: `${g.id}:b05`, tag: g.tag, params: { nummer: "RE-VT2609-9005", betrag: 21000, baustelle: "B05", nachtrag: false } };
+  // 08.10.2026 (LAUF 3) — LE NUMÉRO ET LE MONTANT VENAIENT D'ICI, PAS DU SOL.
+  // « RE-VT2609-9005 » et « 21000 » étaient écrits dans la recette : le même
+  // plafond à deux endroits. On les demande au sol, et on refuse de choisir si
+  // deux Rechnungen répondent pour cette Baustelle.
+  const nachzuB05 = rechnungFuerBaustelle("B05", { nachtrag: false });
+  if (!nachzuB05.ok) return gesteErgebnis(o, g, "BLOCKED", { b07_storno_essai: stornoTeste, b05_rechnung: nachzuB05 },
+    `le rattachement de B05 ne se joue pas : ${nachzuB05.grund} (src/__tests__/vt2609/welt/datensatz.json#rechnungen)`);
+  const gg = { id: `${g.id}:b05`, tag: g.tag, params: { nummer: nachzuB05.wahl.nr, betrag: nachzuB05.wahl.betrag, baustelle: "B05", nachtrag: false } };
   const cap = { mesures: {}, assertions: [] };
   const oLocal = { ok: (c, p) => cap.assertions.push({ ok: c, phrase: p }), mesure: (k, v) => { cap.mesures[k] = v; }, attendre: warten };
   await unGesteRechnung(page, oLocal, gg);
@@ -642,18 +690,28 @@ async function gesteRechnungB05B07(page, o, g) {
   return gesteErgebnis(o, g, b05Ok ? "BLOCKED" : "FAIL",
     { b07_storno_essai: stornoTeste, b05_rattachement: b05 },
     b05Ok
-      ? "le volet « B07 : la Rechnung storniert est essayée et REFUSÉE » est INJOUABLE : le sol du monde ne porte aucune Rechnung storniert (huit lignes de rechnungen, status vide), donc RE-VT2609-9007-S n'est dans aucun registre et le garde-fou istStorno (ln/rechnung.js l.340-343) ne peut pas être éprouvé à l'écran. Le second volet, lui, est posé et relu : la Rechnung RE-VT2609-9005 est rattachée à VT2609-B05 Darmstadt (voir « lu »). Le monde fait foi sur la prose : le pupitre tranche."
+      ? `le volet « B07 : la Rechnung storniert est essayée et REFUSÉE » est INJOUABLE : le sol du monde ne porte aucune Rechnung storniert (${RECHNUNGEN.length} lignes de rechnungen, status vide), donc ${stornoTeste.storno_nr_der_phrase || "la Rechnung stornée de la phrase"} n'est dans aucun registre et le garde-fou istStorno (ln/rechnung.js l.340-343) ne peut pas être éprouvé à l'écran. Le second volet, lui, est posé et relu : la Rechnung ${nachzuB05.wahl.nr} est rattachée à ${baustelleName("B05")} (voir « lu »). Le monde fait foi sur la prose : le pupitre tranche.`
       : `le rattachement de B05 ne se relit pas dans ZUGEORDNET (${b05.grund || ""}) — voir BEFUNDE.jsonl`);
 }
 
-// ---------- 2026-10-06 : B07 bonne facture rattachée ; Nachtrag B03 facturé ----------
+// ---------- sous-fait « rechnung-nachtrag » : B07 bonne facture rattachée ; Nachtrag B03 facturé ----------
 async function gesteRechnungB07B03(page, o, g) {
-  const gg1 = { id: `${g.id}:b07`, tag: g.tag, params: { nummer: "RE-VT2609-9007", betrag: 18700, baustelle: "B07", nachtrag: false } };
+  // 08.10.2026 (LAUF 3) — LES DEUX NUMÉROS ET LES DEUX MONTANTS VIENNENT DU
+  // SOL. Ils étaient écrits ici ; le sol est leur producteur, et il distingue
+  // la Hauptrechnung du Nachtrag. Un sous-fait qui AGIT ne choisit pas quand
+  // deux Rechnungen répondent : il le dit et s'arrête.
+  const rB07 = rechnungFuerBaustelle("B07", { nachtrag: false });
+  const rB03n = rechnungFuerBaustelle("B03", { nachtrag: true });
+  const manque = [["B07", rB07], ["B03 (Nachtrag)", rB03n]].filter(([, r]) => !r.ok);
+  if (manque.length) return gesteErgebnis(o, g, "BLOCKED", { rechnungen_des_sols: { b07: rB07, b03n: rB03n } },
+    `ce geste rattache deux Rechnungen et le sol ne les rend pas sans ambiguïté : ${manque.map(([n, r]) => `${n} — ${r.grund}`).join(" ; ")} (src/__tests__/vt2609/welt/datensatz.json#rechnungen)`);
+
+  const gg1 = { id: `${g.id}:b07`, tag: g.tag, params: { nummer: rB07.wahl.nr, betrag: rB07.wahl.betrag, baustelle: "B07", nachtrag: false } };
   const cap1 = { mesures: {} };
   await unGesteRechnung(page, { ok: () => {}, mesure: (k, v) => { cap1.mesures[k] = v; }, attendre: warten }, gg1);
   const b07 = cap1.mesures[`geste:${gg1.id}`] || { statut: "FAIL", grund: "aucune mesure rendue" };
 
-  const gg2 = { id: `${g.id}:b03n`, tag: g.tag, params: { nummer: "RE-VT2609-9003-N1", betrag: 2600, baustelle: "B03", nachtrag: true } };
+  const gg2 = { id: `${g.id}:b03n`, tag: g.tag, params: { nummer: rB03n.wahl.nr, betrag: rB03n.wahl.betrag, baustelle: "B03", nachtrag: true } };
   const cap2 = { mesures: {} };
   await unGesteRechnung(page, { ok: () => {}, mesure: (k, v) => { cap2.mesures[k] = v; }, attendre: warten }, gg2);
   const b03n = cap2.mesures[`geste:${gg2.id}`] || { statut: "FAIL", grund: "aucune mesure rendue" };
@@ -691,7 +749,7 @@ async function gesteRechnungB07B03(page, o, g) {
         : `les deux rattachements sont relus (B07 et le Nachtrag de B03), mais les deux derniers faits de la phrase (« B07 devient rentable » et « → Statistik ») se lisent dans l'écran des coûts et des produits, qu'aucune entrée de menu n'ouvre sous le profil lnb : ${JSON.stringify(rentable.portes || []).slice(0, 260)}. Pas de PASS (§8.4) : le bilan appartient au Statistiker.`);
 }
 
-// ---------- 2026-10-07 : fin Abschnitt 3, 21 cycles clos ----------
+// ---------- sous-fait « fin-abschnitt-3 » : 21 cycles clos ----------
 async function gesteFinAbschnitt3(page, o, g) {
   const tag = g.tag;
   const resultats = {};
@@ -745,16 +803,18 @@ export const probe = {
     try { await page.evaluateOnNewDocument(ZAEHLER_QUELLE); } catch { /* la page dira */ }
     if (!(await anfangLnb(page, o))) return;
     const einGeste = async (g) => {
-      await uhrSetzen(page, berlin(g.tag, "08:00"));
-      if (g.tag === "2026-09-24") return gesteSeptSlots(page, o, g);
-      if (g.tag === "2026-09-27") return gesteBericht(page, o, g);
-      if (g.tag === "2026-09-28") return gesteFinAbschnitt1(page, o, g);
-      if (g.tag === "2026-10-02") return gesteKlaerungSakra(page, o, g);
-      if (g.tag === "2026-10-03") return gesteFinAbschnitt2(page, o, g);
-      if (g.tag === "2026-10-05") return gesteRechnungB05B07(page, o, g);
-      if (g.tag === "2026-10-06") return gesteRechnungB07B03(page, o, g);
-      if (g.tag === "2026-10-07") return gesteFinAbschnitt3(page, o, g);
-      return gesteErgebnis(o, g, "BLOCKED", null, `jour ${g.tag} non couvert par cette sonde manuelle`);
+      const p = g.params || {};
+      await uhrSetzen(page, berlin(g.tag, p.stunde || "08:00"));
+      if (p.was === "sept-slots") return gesteSeptSlots(page, o, g);
+      if (p.was === "bericht") return gesteBericht(page, o, g);
+      if (p.was === "fin-abschnitt-1") return gesteFinAbschnitt1(page, o, g);
+      if (p.was === "klaerung-sakra") return gesteKlaerungSakra(page, o, g);
+      if (p.was === "fin-abschnitt-2") return gesteFinAbschnitt2(page, o, g);
+      if (p.was === "rechnung-storno") return gesteRechnungB05B07(page, o, g);
+      if (p.was === "rechnung-nachtrag") return gesteRechnungB07B03(page, o, g);
+      if (p.was === "fin-abschnitt-3") return gesteFinAbschnitt3(page, o, g);
+      if (p.was === "anker") return gesteSpielen(page, o, g, { stunde: p.stunde || "08:00" });
+      return sousFaitInconnu(o, g, "rz-frei-lnb");
     };
     for (const g of gestenLesen()) {
       try {
