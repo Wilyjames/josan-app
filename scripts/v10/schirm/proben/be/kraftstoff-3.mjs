@@ -195,6 +195,13 @@ import {
   warten, schreibungenAbwarten, hatBetrag, zahl, baustelleName, DATENSATZ,
 } from "../_vt2609-kampagne.mjs";
 import { naviZu, evaluateGeduldig } from "../_a9-navi.mjs";
+import { waehlen, wahlOptionenLesen } from "../_hauswahl.mjs";
+
+// AUDIT DU 08.10.2026 (lot 1) : la Baustelle du Baustellen-Postfach est une
+// JosanWahl sans ancre (BaustellenPostfach.jsx l.1056), dans le label
+// « 🗂 Baustelle » de `.plan-toolbar`. `.plan-toolbar select.inp` ne la
+// trouvait plus : le Postfach sortait « selecteur absent » sur un ecran sain.
+const PF_BAUSTELLE = { sel: ".plan-toolbar label", hat: "select, .jw-knopf", text: "Baustelle", genau: false, selbst: true };
 // 24.09.2026 — la fenetre de la sequence finale : le depot du Postfach, son
 // retrait, le calcul d une semaine et le rapport s y jouent pour de vrai.
 import { writeFileSync } from "node:fs";
@@ -570,10 +577,11 @@ async function zumPostfach(page, o) {
     () => ev(page, () => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       const sel = [...document.querySelectorAll(".plan-toolbar select.inp")][0];
+      const jw = sel ? null : document.querySelector(".plan-toolbar .jw-knopf");
       return {
-        waehler: !!sel,
-        anzahl: sel ? sel.options.length : 0,
-        gewaehlt: sel ? n((sel.options[sel.selectedIndex] || {}).text) : "",
+        waehler: !!(sel || jw),
+        anzahl: sel ? sel.options.length : null,
+        gewaehlt: sel ? n((sel.options[sel.selectedIndex] || {}).text) : (jw ? n((jw.querySelector(".jw-wert") || {}).innerText) : ""),
         leer: /Keine Baustelle vorhanden/i.test(n(document.body.innerText)),
       };
     }),
@@ -593,6 +601,25 @@ async function zumPostfach(page, o) {
  *  rapport annoncait le chantier demande. Un dossier qu on ne nomme pas ne se
  *  choisit pas : on rend `ok:false` et l appelante BLOQUE. */
 async function baustelleWaehlen(page, teil) {
+  const hauswahl = await ev(page, () => !document.querySelector(".plan-toolbar select.inp") && !!document.querySelector(".plan-toolbar .jw-knopf"));
+  if (hauswahl) {
+    // Audit lot 1 : meme loi qu avant, sur la liste de la maison : l option
+    // qui CONTIENT le nom, jamais la premiere par defaut.
+    const alle = await wahlOptionenLesen(page, { innerhalb: PF_BAUSTELLE, index: 0 });
+    if (!alle.ok) return { ok: false, grund: `le selecteur de Baustelle ne se lit pas : ${alle.grund}` };
+    const nn = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const opts = alle.optionen;
+    if (!opts.length) return { ok: false, grund: "le selecteur de Baustelle est vide" };
+    const i = opts.findIndex((x) => nn(x.text).includes(teil));
+    if (i < 0) {
+      return { ok: false,
+        grund: `aucun dossier du selecteur ne porte « ${teil} » (${opts.length} option(s)) — on ne depose rien dans un dossier choisi par defaut`,
+        optionen: opts.slice(0, 8).map((x) => nn(x.text)), anzahl: opts.length };
+    }
+    const r = await waehlen(page, null, { innerhalb: PF_BAUSTELLE, index: 0 }, i, { marke: "ks-postfach-baustelle" });
+    return r.ok ? { ok: true, gewaehlt: r.text, key: null, getroffen: true, anzahl: opts.length, art: r.art }
+      : { ok: false, grund: r.grund, anzahl: opts.length };
+  }
   return ev(page, (t) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const sel = [...document.querySelectorAll(".plan-toolbar select.inp")][0];
@@ -2583,15 +2610,24 @@ export const GESTE = {
       //    la section « M » rend ses `.kpi` au lieu du bloc vide.
       await ev(page, () => { if (window.__beKs3Wa) window.__beKs3Wa.rufe.length = 0; });
       const monatSek = await sekLesen(page, "M");
+      // AUDIT DU 08.10.2026 (lot 1) : le mois de la section « M » est une
+      // JosanWahl (clause 459) ; ses lignes se lisent feuille ouverte, le
+      // choix se fait par RANG et se relit sur le bouton.
+      const M_WAHL = { innerhalb: { sel: "section.sec", textSel: ".sec-n", text: "M" }, index: 0 };
       const monatsWahl = await (async () => {
-        const liste = await ev(page, () => {
+        let liste = await ev(page, () => {
           const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
           const sek = [...document.querySelectorAll("section.sec")]
             .find((x) => n((x.querySelector(".sec-n") || {}).innerText) === "M");
           const sel = sek ? sek.querySelector("select.inp") : null;
-          if (!sel) return null;
+          if (!sel) return sek && sek.querySelector(".jw-knopf") ? { hauswahl: true, aktuell: n((sek.querySelector(".jw-knopf .jw-wert") || {}).innerText) } : null;
           return { anzahl: sel.options.length, gewaehlt: sel.selectedIndex, labels: [...sel.options].map((x) => n(x.text)) };
         });
+        if (liste && liste.hauswahl) {
+          const o = await wahlOptionenLesen(page, M_WAHL);
+          const labels = o.ok ? o.optionen.map((x) => x.text) : [];
+          liste = { hauswahl: true, anzahl: labels.length, gewaehlt: labels.indexOf(liste.aktuell), labels };
+        }
         if (!liste || !liste.anzahl) return { ok: false, grund: "la section « M » ne rend pas le selecteur de mois", liste };
         const kpiDa = async () => {
           const b = await budgetLesen(page);
@@ -2602,6 +2638,13 @@ export const GESTE = {
         }
         for (let i = liste.anzahl - 1; i >= 0; i--) {
           if (i === liste.gewaehlt) continue;
+          if (liste.hauswahl) {
+            const r = await waehlen(page, null, M_WAHL, i, { marke: "ks-monat" });
+            if (!r.ok) continue;
+            await warten(700);
+            if (await kpiDa()) return { ok: true, monat: liste.labels[i] || "", gewechselt: true, monate: liste.anzahl };
+            continue;
+          }
           await ev(page, (k) => {
             const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
             const sek = [...document.querySelectorAll("section.sec")]
@@ -2641,8 +2684,9 @@ export const GESTE = {
         const b = sek.querySelector("button.btn-wa");
         if (!b || b.matches(":disabled")) return { ok: false, grund: "le bouton « WhatsApp Monats-Bericht » (button.btn-wa) est absent ou inerte" };
         const sel = sek.querySelector("select.inp");
+        const jw = sel ? null : sek.querySelector(".jw-knopf .jw-wert");   // audit lot 1
         b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
-        return { ok: true, monat: sel ? n((sel.options[sel.selectedIndex] || {}).text) : "", monate: sel ? sel.options.length : 0 };
+        return { ok: true, monat: sel ? n((sel.options[sel.selectedIndex] || {}).text) : (jw ? n(jw.innerText) : ""), monate: sel ? sel.options.length : null };
       });
       let monat = { versucht: klickM };
       if (klickM.ok) {
