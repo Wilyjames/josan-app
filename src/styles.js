@@ -281,9 +281,6 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
   background:linear-gradient(90deg,transparent,rgba(194,154,75,.55),transparent)}
 .mode-pill{font-size:var(--fs-3xs);font-weight:800;text-transform:uppercase;letter-spacing:1.6px;padding:5px 10px;border-radius:999px;text-align:center;opacity:.92}
 .mode-pill.team{background:rgba(47,107,51,.25);color:#A5DBAA}.mode-pill.lokal{background:rgba(255,255,255,.08);color:#9BA6B2}
-.side-out{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.02);
-  border:1px solid rgba(255,255,255,.10);color:#AEB9C6;padding:11px 13px;border-radius:12px;
-  font-size:var(--fs-sm);font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.05)}
 .main{min-width:0}
 .mainbar{display:flex;align-items:center;justify-content:space-between;gap:14px;padding:16px 26px;background:rgba(244,246,249,.85);backdrop-filter:blur(8px);position:sticky;top:0;z-index:20;border-bottom:1px solid ${C.line}}
 .mainbar-t{font-size:var(--fs-2xl);font-weight:900;letter-spacing:-.3px}
@@ -1597,7 +1594,6 @@ img,svg,canvas,video{max-width:100%;height:auto}
 .side-ov{position:fixed;inset:0;background:rgba(6,12,22,.5);z-index:8500;backdrop-filter:blur(2px);animation:ovIn .2s ease}
 @keyframes ovIn{from{opacity:0}to{opacity:1}}
 .side-grp{border-bottom:1px solid rgba(255,255,255,.05)}
-.side-grp-h{display:flex;align-items:center;gap:8px;width:100%;background:none;border:none;cursor:pointer;font-size:var(--fs-xxs);letter-spacing:.8px;color:#8A97A6;font-weight:800;padding:12px 16px;text-transform:uppercase;font-family:inherit;text-align:left;border-radius:10px;transition:background .15s,color .15s}
 .side-grp-h:hover{background:rgba(255,255,255,.05);color:#C4CEDA}
 .side-grp-h span{flex:1}
 .grp-badge{background:#B99A56;color:#12253D;font-size:var(--fs-3xs);font-weight:900;border-radius:8px;padding:1px 6px;font-style:normal}
@@ -3146,8 +3142,6 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
    + dessin en or, pas de pastille crème (Wortlaut 18.07). Taille un peu plus
    grande + halo doré discret pour le mettre en valeur. */
 /* Logo couleur d'origine sur pastille blanche (lisible sur le navy) */
-.side-brand .logo-chip{background:#fff;border-radius:13px;padding:6px 12px;flex:0 0 auto;position:relative;
-  box-shadow:0 7px 18px -8px rgba(0,0,0,.55),inset 0 0 0 1px rgba(194,154,75,.32)}
 .side-brand .logo-chip img{display:block;filter:none}
 /* Wordmark raffiné : JOSAN (dégradé clair) + Cockpit (or, espacé) */
 .side-brand{min-width:0}
@@ -3156,7 +3150,7 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
   background:linear-gradient(90deg,#ffffff,var(--nacht-creme));-webkit-background-clip:text;background-clip:text;-webkit-text-fill-color:transparent}
 .side-wordmark span,.side-brand span{color:${C.primSoft};font-size:var(--fs-3xs);font-weight:800;letter-spacing:2.6px;text-transform:uppercase;margin-top:4px;white-space:nowrap}
 /* La marque ne pousse jamais le bouton ✕ hors écran (mobile) */
-.side-brand .logo-chip{flex:0 0 auto}
+.side-brand .logo-chip{background:#fff;border-radius:13px;padding:6px 12px;flex:0 0 auto;position:relative;box-shadow:0 7px 18px -8px rgba(0,0,0,.55),inset 0 0 0 1px rgba(194,154,75,.32)}
 .side-nav{scrollbar-color:rgba(194,154,75,.42) transparent}
 .side-nav::-webkit-scrollbar{width:6px}
 .side-nav::-webkit-scrollbar-thumb{background:rgba(194,154,75,.34);border-radius:6px}
@@ -3167,8 +3161,8 @@ button.ki-reset:disabled{opacity:.45;cursor:default}
 .side-nav button:not(.side-grp-h){white-space:nowrap;min-width:0}
 .side-nav button:not(.side-grp-h)>span{flex:1 1 auto;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .side-nav button:not(.side-grp-h)>svg{flex:0 0 auto}
-.side-grp-h{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.side-out{transition:background .15s,border-color .15s,color .15s}
+.side-grp-h{display:flex;align-items:center;gap:8px;width:100%;background:none;border:none;cursor:pointer;font-size:var(--fs-xxs);letter-spacing:.8px;color:#8A97A6;font-weight:800;padding:12px 16px;text-transform:uppercase;font-family:inherit;text-align:left;border-radius:10px;transition:background .15s,color .15s;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.side-out{display:flex;align-items:center;gap:9px;background:rgba(255,255,255,.02);border:1px solid rgba(255,255,255,.10);color:#AEB9C6;padding:11px 13px;border-radius:12px;font-size:var(--fs-sm);font-weight:700;box-shadow:inset 0 1px 0 rgba(255,255,255,.05);transition:background .15s,border-color .15s,color .15s}
 .side-out:hover{background:${C.shell2};border-color:rgba(194,154,75,.45)}
 /* --- Barre démo (bac à sable) : bandeau plus fin et raffiné --- */
 .demo-bar{background:linear-gradient(180deg,rgba(13,20,30,.96),rgba(9,14,22,.95));border-bottom:1px solid rgba(194,154,75,.42)}
@@ -16514,7 +16508,6 @@ textarea.mam-inp{min-height:calc(var(--tap) * 2);resize:vertical}
 .tut-leiste-b{flex:0 0 auto;min-height:var(--tap);padding:0 var(--sp-3);border:var(--bd);border-radius:var(--r-s);background:var(--flaeche);color:var(--tinte);font:inherit;font-size:var(--fs-md);font-weight:800;cursor:pointer}
 /* L onglet Tutorial, en haut du menu du bureau et dans la tete du Mitarbeiter. */
 .tut-tor{display:flex;align-items:center;justify-content:center;gap:var(--sp-2);min-height:var(--tap);padding:0 var(--sp-3);border:1px solid var(--akzent);border-radius:var(--r-s);background:var(--akzent-weich);color:var(--tinte);font:inherit;font-size:var(--fs-lg);font-weight:800;cursor:pointer}
-.side-nav>.tut-tor{width:calc(100% - 2 * var(--sp-3));margin:var(--sp-2) var(--sp-3)}
 .mahead-r>.tut-tor{padding:0 var(--sp-2);font-size:var(--fs-md)}
 @media print{.tut-schleier,.tut-halo,.tut-finger,.tut-karte,.tut-blatt,.tut-leiste,.tut-tor,.tut-vitre{display:none}}
 /* 02.10.2026 · Wortlaut 360 ; Wortlaut 361 : LA FEUILLE DU TUTORIAL, PREMIUM. Une tete
