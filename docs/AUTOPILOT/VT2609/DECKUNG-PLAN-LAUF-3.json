@@ -1,10 +1,785 @@
 {
- "erzeugtAm": "2026-10-08T17:01:00.716Z",
+ "erzeugtAm": "2026-10-08T18:35:18.404Z",
  "drehbuchLu": {
   "tage": 14,
   "version": 3
  },
- "fonctionsSansGeste": [],
+ "fonctionsSansGeste": [
+  {
+   "id": "BE|mitarbeiter|mitarbeiter-erstlogin · H2|mitarbeiter|mitarbeiter-erstlogin",
+   "anker": "mitarbeiter-erstlogin",
+   "profil": "mitarbeiter",
+   "funktion": "FirstLogin — premier démarrage (assistant de bienvenue)"
+  },
+  {
+   "id": "BE|mitarbeiter|mitarbeiter-sans-fiche · H2|mitarbeiter|mitarbeiter-sans-fiche",
+   "anker": "mitarbeiter-sans-fiche",
+   "profil": "mitarbeiter",
+   "funktion": "Compte sans fiche — « Kein Mitarbeiter-Datensatz »"
+  },
+  {
+   "id": "BE|einsatzleiter|einsatzleiter-cockpit-ist-zeiten · H2|einsatzleiter|einsatzleiter-cockpit-ist-zeiten",
+   "anker": "einsatzleiter-cockpit-ist-zeiten",
+   "profil": "einsatzleiter",
+   "funktion": "Cockpit — bestätigen/ablehnen des Ist-Zeiten hors tolérance"
+  },
+  {
+   "id": "BE|gf|chefin-kosten-zuordnung · H2|gf|chefin-kosten-zuordnung",
+   "anker": "chefin-kosten-zuordnung",
+   "profil": "gf",
+   "funktion": "Kosten-Zuordnung / Kostenmodell — lire et corriger la répartition"
+  },
+  {
+   "id": "BE|teamleiter|teamleiter-praesenz-kontrolle · H2|teamleiter|teamleiter-praesenz-kontrolle",
+   "anker": "teamleiter-praesenz-kontrolle",
+   "profil": "teamleiter",
+   "funktion": "Durchführung › Präsenz-Kontrolle (l'appel du chantier)"
+  },
+  {
+   "id": "BE|lohn|lohn-abzuege-kraftstoff-decide · H2|lohn|lohn-abzuege-kraftstoff-decide",
+   "anker": "lohn-abzuege-kraftstoff-decide",
+   "profil": "lohn",
+   "funktion": "Abzüge › décider une retenue carburant (bestätigen/ablehnen)"
+  },
+  {
+   "id": "BE|lohn|lohn-abschluss-schliessen · H2|lohn|lohn-abschluss-schliessen",
+   "anker": "lohn-abschluss-schliessen",
+   "profil": "lohn",
+   "funktion": "Monatsabschluss › fermer le mois (photo)"
+  },
+  {
+   "id": "BE|verwaltung|verwaltung-sperrregel · H2|verwaltung|verwaltung-sperrregel",
+   "anker": "verwaltung-sperrregel",
+   "profil": "verwaltung",
+   "funktion": "Stammdaten › « Sperrregel für die Planung ändern? » — le régime documentaire"
+  },
+  {
+   "id": "BE|material|material-mitarbeiter-entfernt · H2|material|material-mitarbeiter-entfernt",
+   "anker": "material-mitarbeiter-entfernt",
+   "profil": "material",
+   "funktion": "Cascade — un Mitarbeiter est retiré du Datencenter alors qu'il porte du matériel"
+  },
+  {
+   "id": "BE|kraftstoff|kraftstoff-tankbeleg-pruefen · H2|kraftstoff|kraftstoff-tankbeleg-pruefen",
+   "anker": "kraftstoff-tankbeleg-pruefen",
+   "profil": "kraftstoff",
+   "funktion": "Leitstand › Belege & Konten › Prüfung (Eingabe behalten / OCR übernehmen / Korrigieren)"
+  },
+  {
+   "id": "BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen · H2|kraftstoff|kraftstoff-pruefung-wieder-oeffnen",
+   "anker": "kraftstoff-pruefung-wieder-oeffnen",
+   "profil": "kraftstoff",
+   "funktion": "Leitstand › Belege › ↩ Prüfung wieder öffnen"
+  },
+  {
+   "id": "BE|kraftstoff|kraftstoff-lohnabzug-vorschlagen · H2|kraftstoff|kraftstoff-lohnabzug-vorschlagen",
+   "anker": "kraftstoff-lohnabzug-vorschlagen",
+   "profil": "kraftstoff",
+   "funktion": "Leitstand › Belege › 💶 Vom Lohn abziehen (proposer une retenue sur salaire)"
+  },
+  {
+   "id": "BE|kraftstoff|kraftstoff-zuordnung-auto · H2|kraftstoff|kraftstoff-zuordnung-auto",
+   "anker": "kraftstoff-zuordnung-auto",
+   "profil": "kraftstoff",
+   "funktion": "Leitstand › Zuordnung › 🔗 Vorschlag übernehmen / Alle automatischen Vorschläge übernehmen"
+  },
+  {
+   "id": "BE|statistiker|statistiker-alle-zuruecksetzen · H2|statistiker|statistiker-alle-zuruecksetzen",
+   "anker": "statistiker-alle-zuruecksetzen",
+   "profil": "statistiker",
+   "funktion": "Kosten-Zuordnung › Alle Zuordnungen zurücksetzen"
+  },
+  {
+   "id": "BE|lnb|lnb-rechnung-abgleich · H2|lnb|lnb-rechnung-abgleich",
+   "anker": "lnb-rechnung-abgleich",
+   "profil": "lnb",
+   "funktion": "Rechnung › Bestätigen & RE setzen / Ablehnen / Wiederherstellen"
+  },
+  {
+   "id": "BE|lnb|lnb-tankbeleg · H2|lnb|lnb-tankbeleg",
+   "anker": "lnb-tankbeleg",
+   "profil": "lnb",
+   "funktion": "Tankbelege › Zuordnen (manuell / Zeitraum / A-Nr), freigeben / verwerfen, löschen"
+  },
+  {
+   "id": "BE|master|master-backup-mois-reouvert · H2|master|master-backup-mois-reouvert",
+   "anker": "master-backup-mois-reouvert",
+   "profil": "master",
+   "funktion": "Diagnose › DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederherstellen"
+  },
+  {
+   "id": "BE|master|master-schreibrecht-case · H2|master|master-schreibrecht-case",
+   "anker": "master-schreibrecht-case",
+   "profil": "master",
+   "funktion": "Stammdaten › Schreibrechte › cocher/décocher une case"
+  },
+  {
+   "id": "BE|master|master-schreibrecht-standard · H2|master|master-schreibrecht-standard",
+   "anker": "master-schreibrecht-standard",
+   "profil": "master",
+   "funktion": "Stammdaten › Schreibrechte › Standard (effacer une surcharge)"
+  },
+  {
+   "id": "BE|master|master-sperrregel · H2|master|master-sperrregel",
+   "anker": "master-sperrregel",
+   "profil": "master",
+   "funktion": "Stammdaten › Nachweise › Sperrregel für die Planung"
+  },
+  {
+   "id": "BE|master|master-mitarbeiter-crud · H2|master|master-mitarbeiter-crud",
+   "anker": "master-mitarbeiter-crud",
+   "profil": "master",
+   "funktion": "Stammdaten › Mitarbeiter › ajouter / retirer un Mitarbeiter"
+  },
+  {
+   "id": "BE|master|master-mois-reouvrir · H2|master|master-mois-reouvrir",
+   "anker": "master-mois-reouvrir",
+   "profil": "master",
+   "funktion": "Lohn-Monat › Monat wieder öffnen (réouverture d'un mois clos)"
+  },
+  {
+   "id": "U|kraftstoff-verbrauch-woche|kfv-r1",
+   "anker": "kfv-r1",
+   "profil": "kraftstoff",
+   "funktion": "Kraftstoff — la semaine estimée, ce qui s'en défalque, le hors planning et le seuil › La semaine estimée par Mitarbeiter, et la source de la consommation dite"
+  },
+  {
+   "id": "U|kraftstoff-verbrauch-woche|kfv-r2",
+   "anker": "kfv-r2",
+   "profil": "kraftstoff",
+   "funktion": "Kraftstoff — la semaine estimée, ce qui s'en défalque, le hors planning et le seuil › Un Tankgeld pour une Schicht se défalque, un motif hors planning compte à part"
+  },
+  {
+   "id": "U|kraftstoff-verbrauch-woche|kfv-r3",
+   "anker": "kfv-r3",
+   "profil": "kraftstoff",
+   "funktion": "Kraftstoff — la semaine estimée, ce qui s'en défalque, le hors planning et le seuil › Au-delà du seuil, l'alerte se lit, rien n'est bloqué"
+  },
+  {
+   "id": "U|kraftstoff-meine-woche|kfm-r1",
+   "anker": "kfm-r1",
+   "profil": "mitarbeiter",
+   "funktion": "Kraftstoff — la ligne de la semaine du Mitarbeiter, sur son profil › Le Mitarbeiter lit sa semaine : estimation, décaissé, reste, hors planning"
+  },
+  {
+   "id": "U|kraftstoff-anfrage-motiv|kfa-r1",
+   "anker": "kfa-r1",
+   "profil": "mitarbeiter",
+   "funktion": "Kraftstoff-Anfrage, étape ① — la Schicht du jour proposée, et la liste fermée des motifs › La Schicht du jour est proposée, le Mitarbeiter confirme"
+  },
+  {
+   "id": "U|kraftstoff-anfrage-motiv|kfa-r2",
+   "anker": "kfa-r2",
+   "profil": "mitarbeiter",
+   "funktion": "Kraftstoff-Anfrage, étape ① — la Schicht du jour proposée, et la liste fermée des motifs › « Sonstiges » exige un mot, les autres motifs non"
+  },
+  {
+   "id": "U|nav-lupe|lupe-r1",
+   "anker": "lupe-r1",
+   "profil": "einsatzleiter",
+   "funktion": "La loupe étendue — écrans du profil, chose trouvée ouverte, passage à Josan › Les écrans du profil se trouvent par leur nom ou leur groupe"
+  },
+  {
+   "id": "U|nav-lupe|lupe-r2",
+   "anker": "lupe-r2",
+   "profil": "einsatzleiter",
+   "funktion": "La loupe étendue — écrans du profil, chose trouvée ouverte, passage à Josan › Une personne s'ouvre sur sa Personalakte, et l'adresse ne porte pas son nom"
+  },
+  {
+   "id": "U|nav-lupe|lupe-r3",
+   "anker": "lupe-r3",
+   "profil": "einsatzleiter",
+   "funktion": "La loupe étendue — écrans du profil, chose trouvée ouverte, passage à Josan › Quand rien ne répond, la phrase passe à Josan"
+  },
+  {
+   "id": "U|nav-favoriten|fav-r1",
+   "anker": "fav-r1",
+   "profil": "einsatzleiter",
+   "funktion": "Le groupe « Favoriten » — au-dessus des quinze groupes du menu, une copie › L'étoile retient l'endroit, chose comprise, au-dessus des quinze groupes"
+  },
+  {
+   "id": "U|nav-favoriten|fav-r2",
+   "anker": "fav-r2",
+   "profil": "einsatzleiter",
+   "funktion": "Le groupe « Favoriten » — au-dessus des quinze groupes du menu, une copie › Un favori rouvre l'endroit, et un huitième ne s'ajoute pas"
+  },
+  {
+   "id": "U|nav-tasten|tasten-r1",
+   "anker": "tasten-r1",
+   "profil": "einsatzleiter",
+   "funktion": "La feuille des raccourcis — ouverte par « ? » › « ? » ouvre la feuille, qui ne montre que les écrans du profil"
+  },
+  {
+   "id": "U|nav-tasten|tasten-r2",
+   "anker": "tasten-r2",
+   "profil": "einsatzleiter",
+   "funktion": "La feuille des raccourcis — ouverte par « ? » › « G puis W » ouvre le Wochenplan ; dans un champ, rien ne part"
+  },
+  {
+   "id": "U|datencenter-blicke-suche|dcb-r1",
+   "anker": "dcb-r1",
+   "profil": "master",
+   "funktion": "Datencenter : les trois regards et la recherche avec les mots de la maison et le texte des pièces › Les trois regards s'ouvrent, et le chemin les porte"
+  },
+  {
+   "id": "U|datencenter-blicke-suche|dcb-r2",
+   "anker": "dcb-r2",
+   "profil": "master",
+   "funktion": "Datencenter : les trois regards et la recherche avec les mots de la maison et le texte des pièces › La recherche comprend les mots de la maison et dit ce qu'elle n'a pas lu"
+  },
+  {
+   "id": "U|datencenter-zu-klaeren|dcz-r1",
+   "anker": "dcz-r1",
+   "profil": "master",
+   "funktion": "Datencenter : « Zu klären », la file des Zeiger à confirmer, les exigences ouvertes, les pièces sans Zeiger › Confirmer une proposition la retire de la file et la compte comme preuve"
+  },
+  {
+   "id": "U|datencenter-zu-klaeren|dcz-r2",
+   "anker": "dcz-r2",
+   "profil": "master",
+   "funktion": "Datencenter : « Zu klären », la file des Zeiger à confirmer, les exigences ouvertes, les pièces sans Zeiger › Écarter exige un motif, et un profil hors du domaine est refusé avec le sien"
+  },
+  {
+   "id": "U|datencenter-zu-klaeren|dcz-r3",
+   "anker": "dcz-r3",
+   "profil": "master",
+   "funktion": "Datencenter : « Zu klären », la file des Zeiger à confirmer, les exigences ouvertes, les pièces sans Zeiger › Une source absente se dit absente"
+  },
+  {
+   "id": "U|datencenter-dossiers|dcd-r1",
+   "anker": "dcd-r1",
+   "profil": "master",
+   "funktion": "Datencenter : les dossiers par objet, avec la couverture des personnes et la rubrique « Vom System erzeugt » › Un dossier par objet, la couverture d'une personne dite ou « nicht gemessen »"
+  },
+  {
+   "id": "U|datencenter-dossiers|dcd-r2",
+   "anker": "dcd-r2",
+   "profil": "master",
+   "funktion": "Datencenter : les dossiers par objet, avec la couverture des personnes et la rubrique « Vom System erzeugt » › Clause 451 : les pièces du système sont à part et restent lisibles"
+  },
+  {
+   "id": "U|datencenter-fiche|dcf-r1",
+   "anker": "dcf-r1",
+   "profil": "master",
+   "funktion": "Datencenter : la fiche d'une pièce, origine, versions, « qui s'en sert », liens clos, exigences couvertes › La fiche s'ouvre même sans fichier, et son adresse se copie"
+  },
+  {
+   "id": "U|audit-mappe|amp-r1",
+   "anker": "amp-r1",
+   "profil": "qm",
+   "funktion": "Audit-Mappe — préparer un audit de la DB, de la chaîne des preuves au paquet › Un monde non lu n'est pas une Mappe vide"
+  },
+  {
+   "id": "U|audit-mappe|amp-r2",
+   "anker": "amp-r2",
+   "profil": "qm",
+   "funktion": "Audit-Mappe — préparer un audit de la DB, de la chaîne des preuves au paquet › La Mappe choisie montre sa version et sa chaîne"
+  },
+  {
+   "id": "U|bilanz|bilanz-r1",
+   "anker": "bilanz-r1",
+   "profil": "master",
+   "funktion": "Was hat Josan verhindert ? — la semaine choisie et sa photo de la file › La première ouverture de la semaine pose la photo, une seule"
+  },
+  {
+   "id": "U|bilanz|bilanz-r2",
+   "anker": "bilanz-r2",
+   "profil": "master",
+   "funktion": "Was hat Josan verhindert ? — la semaine choisie et sa photo de la file › Sans photo, aucun bilan inventé"
+  },
+  {
+   "id": "U|bilanz-listen|bilanz-listen-r1",
+   "anker": "bilanz-listen-r1",
+   "profil": "master",
+   "funktion": "Was hat Josan verhindert ? — les cinq listes de la boucle fermée › Cinq listes, chacune lue ou dite non lue"
+  },
+  {
+   "id": "U|josan-tiroir|tiroir-r1",
+   "anker": "tiroir-r1",
+   "profil": "master",
+   "funktion": "Le tiroir de Josan — le contexte de l'écran, ce que Josan y voit, la question sur place › La pastille compte CET écran, le tiroir s'ouvre sur lui"
+  },
+  {
+   "id": "U|josan-tiroir|tiroir-r2",
+   "anker": "tiroir-r2",
+   "profil": "master",
+   "funktion": "Le tiroir de Josan — le contexte de l'écran, ce que Josan y voit, la question sur place › Échap ferme, et l'écran n'a pas bougé"
+  },
+  {
+   "id": "U|assistent-heute|heute-r1",
+   "anker": "heute-r1",
+   "profil": "master",
+   "funktion": "L'onglet « Heute » de l'assistant — le matin, le soir, les ordres permanents › Un ordre permanent dû se prépare et attend son oui"
+  },
+  {
+   "id": "U|assistent-befehl|befehl-r1",
+   "anker": "befehl-r1",
+   "profil": "master",
+   "funktion": "Un ordre appelé depuis l'écran de l'assistant, et son retour en arrière › Plane, puis rückgängig : la cellule redevient libre et la personne est prévenue"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-wochenplan-reihe",
+   "anker": "hoch474-wochenplan-reihe",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Au téléphone, la Dispo vient d'abord, repliée, la grille après (502)"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-wochenplan-woche",
+   "anker": "hoch474-wochenplan-woche",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › La barre de la semaine tient dans la largeur, ses deux flèches comprises"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-lage",
+   "anker": "hoch474-lage",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Lage tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-assistent",
+   "anker": "hoch474-assistent",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Josan-Assistent tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-entscheidungen",
+   "anker": "hoch474-entscheidungen",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Entscheidungen tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-gfcockpit",
+   "anker": "hoch474-gfcockpit",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Zahlen-Cockpit tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-berichte",
+   "anker": "hoch474-berichte",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Berichte tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-koord",
+   "anker": "hoch474-koord",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Koordination tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-todosall",
+   "anker": "hoch474-todosall",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Alle Aufgaben tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-ziele",
+   "anker": "hoch474-ziele",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Ziele tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-ueberwachung",
+   "anker": "hoch474-ueberwachung",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Überwachung tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-cockpit",
+   "anker": "hoch474-cockpit",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Cockpit tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-monat",
+   "anker": "hoch474-monat",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Monat & Statistik tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-finanzen",
+   "anker": "hoch474-finanzen",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Kosten & Erlöse tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-rentab",
+   "anker": "hoch474-rentab",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Rentabilität je Baustelle tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-statzuord",
+   "anker": "hoch474-statzuord",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Kosten-Zuordnung tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-statkosten",
+   "anker": "hoch474-statkosten",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Kostenmodell tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-defizit",
+   "anker": "hoch474-defizit",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Wirtschaft tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-plan",
+   "anker": "hoch474-plan",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Wochenplan tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-quartal",
+   "anker": "hoch474-quartal",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Wochen-Übersicht tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-bilanz",
+   "anker": "hoch474-bilanz",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Wochenbilanz tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-postfach",
+   "anker": "hoch474-postfach",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Baustellen-Postfach tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-datencenter",
+   "anker": "hoch474-datencenter",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Datencenter tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-fuel",
+   "anker": "hoch474-fuel",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Kraftstoff tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-material",
+   "anker": "hoch474-material",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Material tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-matverfolgung",
+   "anker": "hoch474-matverfolgung",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Material-QR tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-ln",
+   "anker": "hoch474-ln",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Leistungsnachweise tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-notation",
+   "anker": "hoch474-notation",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Notation & Stellungnahme tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-wa",
+   "anker": "hoch474-wa",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › WhatsApp tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-unbest",
+   "anker": "hoch474-unbest",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Bestätigungen (Dispo) tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-durchfuehrung",
+   "anker": "hoch474-durchfuehrung",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Durchführung tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-msgs",
+   "anker": "hoch474-msgs",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Mitteilungen tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-antr",
+   "anker": "hoch474-antr",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Anträge tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-abwesenheiten",
+   "anker": "hoch474-abwesenheiten",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Abwesenheiten tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-todos",
+   "anker": "hoch474-todos",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Meine Aufgaben tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-unterkunft",
+   "anker": "hoch474-unterkunft",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Unterkunft tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-fahrgemeinschaft",
+   "anker": "hoch474-fahrgemeinschaft",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Fahrgemeinschaft tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-fzliste",
+   "anker": "hoch474-fzliste",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Fahrzeugliste tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-fzzuord",
+   "anker": "hoch474-fzzuord",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Auto und Mitarbeiter tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-fzprotokoll",
+   "anker": "hoch474-fzprotokoll",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Übergabe-Protokolle tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-fzpostfach",
+   "anker": "hoch474-fzpostfach",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Fahrzeugpostfach tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-fzfuehrerschein",
+   "anker": "hoch474-fzfuehrerschein",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Führerscheine tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-fzadac",
+   "anker": "hoch474-fzadac",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › ADAC tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-fzwartung",
+   "anker": "hoch474-fzwartung",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › TÜV & Wartung tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-fzereignis",
+   "anker": "hoch474-fzereignis",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Ereignisse tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-fzfahrten",
+   "anker": "hoch474-fzfahrten",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Fahrten je Fahrzeug tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-fzversicherung",
+   "anker": "hoch474-fzversicherung",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Versicherung tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-fzkosten",
+   "anker": "hoch474-fzkosten",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Kfz-Kosten tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-dokumente",
+   "anker": "hoch474-dokumente",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Dokumente & Scheine tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-schulungen",
+   "anker": "hoch474-schulungen",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Schulungen tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-urlaubverw",
+   "anker": "hoch474-urlaubverw",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Urlaub tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-bestaetigungen",
+   "anker": "hoch474-bestaetigungen",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Bestätigungen tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-kosten",
+   "anker": "hoch474-kosten",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Kosten tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-psakleidung",
+   "anker": "hoch474-psakleidung",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › PSA & Kleidung tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-medizinisch",
+   "anker": "hoch474-medizinisch",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Medizin. Unterlagen tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-lohnauto",
+   "anker": "hoch474-lohnauto",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Lohn tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-lohn",
+   "anker": "hoch474-lohn",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Lohnabrechnungen tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-lohnmonat",
+   "anker": "hoch474-lohnmonat",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Lohn-Monat tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-loehne",
+   "anker": "hoch474-loehne",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Stundenlöhne tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-speicher",
+   "anker": "hoch474-speicher",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Speicher tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-stamm",
+   "anker": "hoch474-stamm",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Stammdaten tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-projekte",
+   "anker": "hoch474-projekte",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Projekte & Nachträge tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-qmcockpit",
+   "anker": "hoch474-qmcockpit",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › QM-Übersicht tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-abweichungen",
+   "anker": "hoch474-abweichungen",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Abweichungen & Maßnahmen tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-auditmappe",
+   "anker": "hoch474-auditmappe",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Audit-Mappe tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-dokumentation",
+   "anker": "hoch474-dokumentation",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Dokumentation tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-verlauf",
+   "anker": "hoch474-verlauf",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Verlauf tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-diagnose",
+   "anker": "hoch474-diagnose",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › System-Health tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-konto",
+   "anker": "hoch474-konto",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Mein Konto tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-showroom",
+   "anker": "hoch474-showroom",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Showroom tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-ma-heute",
+   "anker": "hoch474-ma-heute",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet heute du Mitarbeiter tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-ma-plan",
+   "anker": "hoch474-ma-plan",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet plan du Mitarbeiter tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-ma-stunden",
+   "anker": "hoch474-ma-stunden",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet stunden du Mitarbeiter tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-ma-chat",
+   "anker": "hoch474-ma-chat",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet chat du Mitarbeiter tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-ma-material",
+   "anker": "hoch474-ma-material",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet material du Mitarbeiter tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-ma-antr",
+   "anker": "hoch474-ma-antr",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet antr du Mitarbeiter tient au téléphone en portrait"
+  },
+  {
+   "id": "U|telefon-hochformat-474|hoch474-ma-profil",
+   "anker": "hoch474-ma-profil",
+   "profil": "mitarbeiter",
+   "funktion": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet profil du Mitarbeiter tient au téléphone en portrait"
+  }
+ ],
  "fonctionsExclues": [
   {
    "id": "BE|master|master-werksreset",
@@ -23,66 +798,13 @@
   "prouve_par_schirm": 0,
   "dans_une_recette_d_acte": 0,
   "faux_couverts_possibles": 0,
-  "sans_anker_au_registre": 52,
-  "total": 687
+  "sans_anker_au_registre": 0,
+  "total": 635
  },
  "fauxCouvertsPossibles": [],
- "fonctionsCouvertesSansAnkerAuRegistre": [
-  "BE|mitarbeiter|mitarbeiter-erstlogin",
-  "BE|mitarbeiter|mitarbeiter-sans-fiche",
-  "BE|einsatzleiter|einsatzleiter-cockpit-ist-zeiten",
-  "BE|gf|chefin-kosten-zuordnung",
-  "BE|teamleiter|teamleiter-praesenz-kontrolle",
-  "BE|lohn|lohn-abzuege-kraftstoff-decide",
-  "BE|lohn|lohn-abschluss-schliessen",
-  "BE|verwaltung|verwaltung-sperrregel",
-  "BE|material|material-mitarbeiter-entfernt",
-  "BE|kraftstoff|kraftstoff-tankbeleg-pruefen",
-  "BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen",
-  "BE|kraftstoff|kraftstoff-lohnabzug-vorschlagen",
-  "BE|kraftstoff|kraftstoff-zuordnung-auto",
-  "BE|statistiker|statistiker-alle-zuruecksetzen",
-  "BE|lnb|lnb-rechnung-abgleich",
-  "BE|lnb|lnb-tankbeleg",
-  "BE|master|master-backup-mois-reouvert",
-  "BE|master|master-schreibrecht-case",
-  "BE|master|master-schreibrecht-standard",
-  "BE|master|master-sperrregel",
-  "BE|master|master-mitarbeiter-crud",
-  "BE|master|master-mois-reouvrir",
-  "Kraftstoff — la semaine estimée, ce qui s'en défalque, le hors planning et le seuil › La semaine estimée par Mitarbeiter, et la source de la consommation dite",
-  "Kraftstoff — la semaine estimée, ce qui s'en défalque, le hors planning et le seuil › Un Tankgeld pour une Schicht se défalque, un motif hors planning compte à part",
-  "Kraftstoff — la semaine estimée, ce qui s'en défalque, le hors planning et le seuil › Au-delà du seuil, l'alerte se lit, rien n'est bloqué",
-  "Kraftstoff — la ligne de la semaine du Mitarbeiter, sur son profil › Le Mitarbeiter lit sa semaine : estimation, décaissé, reste, hors planning",
-  "Kraftstoff-Anfrage, étape ① — la Schicht du jour proposée, et la liste fermée des motifs › La Schicht du jour est proposée, le Mitarbeiter confirme",
-  "Kraftstoff-Anfrage, étape ① — la Schicht du jour proposée, et la liste fermée des motifs › « Sonstiges » exige un mot, les autres motifs non",
-  "La loupe étendue — écrans du profil, chose trouvée ouverte, passage à Josan › Les écrans du profil se trouvent par leur nom ou leur groupe",
-  "La loupe étendue — écrans du profil, chose trouvée ouverte, passage à Josan › Une personne s'ouvre sur sa Personalakte, et l'adresse ne porte pas son nom",
-  "La loupe étendue — écrans du profil, chose trouvée ouverte, passage à Josan › Quand rien ne répond, la phrase passe à Josan",
-  "Le groupe « Favoriten » — au-dessus des quinze groupes du menu, une copie › L'étoile retient l'endroit, chose comprise, au-dessus des quinze groupes",
-  "Le groupe « Favoriten » — au-dessus des quinze groupes du menu, une copie › Un favori rouvre l'endroit, et un huitième ne s'ajoute pas",
-  "La feuille des raccourcis — ouverte par « ? » › « ? » ouvre la feuille, qui ne montre que les écrans du profil",
-  "La feuille des raccourcis — ouverte par « ? » › « G puis W » ouvre le Wochenplan ; dans un champ, rien ne part",
-  "Datencenter : les trois regards et la recherche avec les mots de la maison et le texte des pièces › Les trois regards s'ouvrent, et le chemin les porte",
-  "Datencenter : les trois regards et la recherche avec les mots de la maison et le texte des pièces › La recherche comprend les mots de la maison et dit ce qu'elle n'a pas lu",
-  "Datencenter : « Zu klären », la file des Zeiger à confirmer, les exigences ouvertes, les pièces sans Zeiger › Confirmer une proposition la retire de la file et la compte comme preuve",
-  "Datencenter : « Zu klären », la file des Zeiger à confirmer, les exigences ouvertes, les pièces sans Zeiger › Écarter exige un motif, et un profil hors du domaine est refusé avec le sien",
-  "Datencenter : « Zu klären », la file des Zeiger à confirmer, les exigences ouvertes, les pièces sans Zeiger › Une source absente se dit absente",
-  "Datencenter : les dossiers par objet, avec la couverture des personnes et la rubrique « Vom System erzeugt » › Un dossier par objet, la couverture d'une personne dite ou « nicht gemessen »",
-  "Datencenter : les dossiers par objet, avec la couverture des personnes et la rubrique « Vom System erzeugt » › Clause 451 : les pièces du système sont à part et restent lisibles",
-  "Datencenter : la fiche d'une pièce, origine, versions, « qui s'en sert », liens clos, exigences couvertes › La fiche s'ouvre même sans fichier, et son adresse se copie",
-  "Audit-Mappe — préparer un audit de la DB, de la chaîne des preuves au paquet › Un monde non lu n'est pas une Mappe vide",
-  "Audit-Mappe — préparer un audit de la DB, de la chaîne des preuves au paquet › La Mappe choisie montre sa version et sa chaîne",
-  "Was hat Josan verhindert ? — la semaine choisie et sa photo de la file › La première ouverture de la semaine pose la photo, une seule",
-  "Was hat Josan verhindert ? — la semaine choisie et sa photo de la file › Sans photo, aucun bilan inventé",
-  "Was hat Josan verhindert ? — les cinq listes de la boucle fermée › Cinq listes, chacune lue ou dite non lue",
-  "Le tiroir de Josan — le contexte de l'écran, ce que Josan y voit, la question sur place › La pastille compte CET écran, le tiroir s'ouvre sur lui",
-  "Le tiroir de Josan — le contexte de l'écran, ce que Josan y voit, la question sur place › Échap ferme, et l'écran n'a pas bougé",
-  "L'onglet « Heute » de l'assistant — le matin, le soir, les ordres permanents › Un ordre permanent dû se prépare et attend son oui",
-  "Un ordre appelé depuis l'écran de l'assistant, et son retour en arrière › Plane, puis rückgängig : la cellule redevient libre et la personne est prévenue"
- ],
+ "fonctionsCouvertesSansAnkerAuRegistre": [],
  "elements1300": {
-  "total": 1300,
+  "total": 1415,
   "couvertsParGeste": 1002,
   "parMotif": {
    "prozess": 102,
@@ -638,7 +1360,7 @@
      "id": "klausel:308",
      "art": "klausel",
      "titel": "CE QUI PARAÎT SOIXANTE ENDROITS EST UNE LIGNE, ET UN INSTRUMENT LA TROUVERA PARTOUT. La capture montre une phrase du Baustellen-Postfach écrasée en une colonne d'un caractère, coupée au milieu des mots, pendant que les d",
-     "banc": "src/__tests__/banc-cascade-css-hors-ligne (le balayage du conteneur)"
+     "banc": "src/__tests__/wortlaut-308-die-textspalte-hat-wieder-einen-boden.test.js et src/__tests__/flex-zeilen.sweep.test.js (le balayage du conteneur)"
     }
    ],
    "ausgeschlossen": [
@@ -1622,7 +2344,823 @@
     }
    ]
   },
-  "elementsSansGesteNiMotif": []
+  "elementsSansGesteNiMotif": [
+   {
+    "id": "schirm-p5:telefon-hochformat-474",
+    "art": "schirm-p5",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502)"
+   },
+   {
+    "id": "funktion:BE|mitarbeiter|mitarbeiter-erstlogin · H2|mitarbeiter|mitarbeiter-erstlogin",
+    "art": "funktion",
+    "titel": "FirstLogin — premier démarrage (assistant de bienvenue)"
+   },
+   {
+    "id": "funktion:BE|mitarbeiter|mitarbeiter-sans-fiche · H2|mitarbeiter|mitarbeiter-sans-fiche",
+    "art": "funktion",
+    "titel": "Compte sans fiche — « Kein Mitarbeiter-Datensatz »"
+   },
+   {
+    "id": "funktion:BE|einsatzleiter|einsatzleiter-cockpit-ist-zeiten · H2|einsatzleiter|einsatzleiter-cockpit-ist-zeiten",
+    "art": "funktion",
+    "titel": "Cockpit — bestätigen/ablehnen des Ist-Zeiten hors tolérance"
+   },
+   {
+    "id": "funktion:BE|gf|chefin-kosten-zuordnung · H2|gf|chefin-kosten-zuordnung",
+    "art": "funktion",
+    "titel": "Kosten-Zuordnung / Kostenmodell — lire et corriger la répartition"
+   },
+   {
+    "id": "funktion:BE|teamleiter|teamleiter-praesenz-kontrolle · H2|teamleiter|teamleiter-praesenz-kontrolle",
+    "art": "funktion",
+    "titel": "Durchführung › Präsenz-Kontrolle (l'appel du chantier)"
+   },
+   {
+    "id": "funktion:BE|lohn|lohn-abzuege-kraftstoff-decide · H2|lohn|lohn-abzuege-kraftstoff-decide",
+    "art": "funktion",
+    "titel": "Abzüge › décider une retenue carburant (bestätigen/ablehnen)"
+   },
+   {
+    "id": "funktion:BE|lohn|lohn-abschluss-schliessen · H2|lohn|lohn-abschluss-schliessen",
+    "art": "funktion",
+    "titel": "Monatsabschluss › fermer le mois (photo)"
+   },
+   {
+    "id": "funktion:BE|verwaltung|verwaltung-sperrregel · H2|verwaltung|verwaltung-sperrregel",
+    "art": "funktion",
+    "titel": "Stammdaten › « Sperrregel für die Planung ändern? » — le régime documentaire"
+   },
+   {
+    "id": "funktion:BE|material|material-mitarbeiter-entfernt · H2|material|material-mitarbeiter-entfernt",
+    "art": "funktion",
+    "titel": "Cascade — un Mitarbeiter est retiré du Datencenter alors qu'il porte du matériel"
+   },
+   {
+    "id": "funktion:BE|kraftstoff|kraftstoff-tankbeleg-pruefen · H2|kraftstoff|kraftstoff-tankbeleg-pruefen",
+    "art": "funktion",
+    "titel": "Leitstand › Belege & Konten › Prüfung (Eingabe behalten / OCR übernehmen / Korrigieren)"
+   },
+   {
+    "id": "funktion:BE|kraftstoff|kraftstoff-pruefung-wieder-oeffnen · H2|kraftstoff|kraftstoff-pruefung-wieder-oeffnen",
+    "art": "funktion",
+    "titel": "Leitstand › Belege › ↩ Prüfung wieder öffnen"
+   },
+   {
+    "id": "funktion:BE|kraftstoff|kraftstoff-lohnabzug-vorschlagen · H2|kraftstoff|kraftstoff-lohnabzug-vorschlagen",
+    "art": "funktion",
+    "titel": "Leitstand › Belege › 💶 Vom Lohn abziehen (proposer une retenue sur salaire)"
+   },
+   {
+    "id": "funktion:BE|kraftstoff|kraftstoff-zuordnung-auto · H2|kraftstoff|kraftstoff-zuordnung-auto",
+    "art": "funktion",
+    "titel": "Leitstand › Zuordnung › 🔗 Vorschlag übernehmen / Alle automatischen Vorschläge übernehmen"
+   },
+   {
+    "id": "funktion:BE|statistiker|statistiker-alle-zuruecksetzen · H2|statistiker|statistiker-alle-zuruecksetzen",
+    "art": "funktion",
+    "titel": "Kosten-Zuordnung › Alle Zuordnungen zurücksetzen"
+   },
+   {
+    "id": "funktion:BE|lnb|lnb-rechnung-abgleich · H2|lnb|lnb-rechnung-abgleich",
+    "art": "funktion",
+    "titel": "Rechnung › Bestätigen & RE setzen / Ablehnen / Wiederherstellen"
+   },
+   {
+    "id": "funktion:BE|lnb|lnb-tankbeleg · H2|lnb|lnb-tankbeleg",
+    "art": "funktion",
+    "titel": "Tankbelege › Zuordnen (manuell / Zeitraum / A-Nr), freigeben / verwerfen, löschen"
+   },
+   {
+    "id": "funktion:BE|master|master-backup-mois-reouvert · H2|master|master-backup-mois-reouvert",
+    "art": "funktion",
+    "titel": "Diagnose › DATENSICHERUNG › Stand vor Monats-Wiedereröffnung wiederherstellen"
+   },
+   {
+    "id": "funktion:BE|master|master-schreibrecht-case · H2|master|master-schreibrecht-case",
+    "art": "funktion",
+    "titel": "Stammdaten › Schreibrechte › cocher/décocher une case"
+   },
+   {
+    "id": "funktion:BE|master|master-schreibrecht-standard · H2|master|master-schreibrecht-standard",
+    "art": "funktion",
+    "titel": "Stammdaten › Schreibrechte › Standard (effacer une surcharge)"
+   },
+   {
+    "id": "funktion:BE|master|master-sperrregel · H2|master|master-sperrregel",
+    "art": "funktion",
+    "titel": "Stammdaten › Nachweise › Sperrregel für die Planung"
+   },
+   {
+    "id": "funktion:BE|master|master-mitarbeiter-crud · H2|master|master-mitarbeiter-crud",
+    "art": "funktion",
+    "titel": "Stammdaten › Mitarbeiter › ajouter / retirer un Mitarbeiter"
+   },
+   {
+    "id": "funktion:BE|master|master-mois-reouvrir · H2|master|master-mois-reouvrir",
+    "art": "funktion",
+    "titel": "Lohn-Monat › Monat wieder öffnen (réouverture d'un mois clos)"
+   },
+   {
+    "id": "funktion:U|kraftstoff-verbrauch-woche|kfv-r1",
+    "art": "funktion",
+    "titel": "Kraftstoff — la semaine estimée, ce qui s'en défalque, le hors planning et le seuil › La semaine estimée par Mitarbeiter, et la source de la consommation dite"
+   },
+   {
+    "id": "funktion:U|kraftstoff-verbrauch-woche|kfv-r2",
+    "art": "funktion",
+    "titel": "Kraftstoff — la semaine estimée, ce qui s'en défalque, le hors planning et le seuil › Un Tankgeld pour une Schicht se défalque, un motif hors planning compte à part"
+   },
+   {
+    "id": "funktion:U|kraftstoff-verbrauch-woche|kfv-r3",
+    "art": "funktion",
+    "titel": "Kraftstoff — la semaine estimée, ce qui s'en défalque, le hors planning et le seuil › Au-delà du seuil, l'alerte se lit, rien n'est bloqué"
+   },
+   {
+    "id": "funktion:U|kraftstoff-meine-woche|kfm-r1",
+    "art": "funktion",
+    "titel": "Kraftstoff — la ligne de la semaine du Mitarbeiter, sur son profil › Le Mitarbeiter lit sa semaine : estimation, décaissé, reste, hors planning"
+   },
+   {
+    "id": "funktion:U|kraftstoff-anfrage-motiv|kfa-r1",
+    "art": "funktion",
+    "titel": "Kraftstoff-Anfrage, étape ① — la Schicht du jour proposée, et la liste fermée des motifs › La Schicht du jour est proposée, le Mitarbeiter confirme"
+   },
+   {
+    "id": "funktion:U|kraftstoff-anfrage-motiv|kfa-r2",
+    "art": "funktion",
+    "titel": "Kraftstoff-Anfrage, étape ① — la Schicht du jour proposée, et la liste fermée des motifs › « Sonstiges » exige un mot, les autres motifs non"
+   },
+   {
+    "id": "funktion:U|nav-lupe|lupe-r1",
+    "art": "funktion",
+    "titel": "La loupe étendue — écrans du profil, chose trouvée ouverte, passage à Josan › Les écrans du profil se trouvent par leur nom ou leur groupe"
+   },
+   {
+    "id": "funktion:U|nav-lupe|lupe-r2",
+    "art": "funktion",
+    "titel": "La loupe étendue — écrans du profil, chose trouvée ouverte, passage à Josan › Une personne s'ouvre sur sa Personalakte, et l'adresse ne porte pas son nom"
+   },
+   {
+    "id": "funktion:U|nav-lupe|lupe-r3",
+    "art": "funktion",
+    "titel": "La loupe étendue — écrans du profil, chose trouvée ouverte, passage à Josan › Quand rien ne répond, la phrase passe à Josan"
+   },
+   {
+    "id": "funktion:U|nav-favoriten|fav-r1",
+    "art": "funktion",
+    "titel": "Le groupe « Favoriten » — au-dessus des quinze groupes du menu, une copie › L'étoile retient l'endroit, chose comprise, au-dessus des quinze groupes"
+   },
+   {
+    "id": "funktion:U|nav-favoriten|fav-r2",
+    "art": "funktion",
+    "titel": "Le groupe « Favoriten » — au-dessus des quinze groupes du menu, une copie › Un favori rouvre l'endroit, et un huitième ne s'ajoute pas"
+   },
+   {
+    "id": "funktion:U|nav-tasten|tasten-r1",
+    "art": "funktion",
+    "titel": "La feuille des raccourcis — ouverte par « ? » › « ? » ouvre la feuille, qui ne montre que les écrans du profil"
+   },
+   {
+    "id": "funktion:U|nav-tasten|tasten-r2",
+    "art": "funktion",
+    "titel": "La feuille des raccourcis — ouverte par « ? » › « G puis W » ouvre le Wochenplan ; dans un champ, rien ne part"
+   },
+   {
+    "id": "funktion:U|datencenter-blicke-suche|dcb-r1",
+    "art": "funktion",
+    "titel": "Datencenter : les trois regards et la recherche avec les mots de la maison et le texte des pièces › Les trois regards s'ouvrent, et le chemin les porte"
+   },
+   {
+    "id": "funktion:U|datencenter-blicke-suche|dcb-r2",
+    "art": "funktion",
+    "titel": "Datencenter : les trois regards et la recherche avec les mots de la maison et le texte des pièces › La recherche comprend les mots de la maison et dit ce qu'elle n'a pas lu"
+   },
+   {
+    "id": "funktion:U|datencenter-zu-klaeren|dcz-r1",
+    "art": "funktion",
+    "titel": "Datencenter : « Zu klären », la file des Zeiger à confirmer, les exigences ouvertes, les pièces sans Zeiger › Confirmer une proposition la retire de la file et la compte comme preuve"
+   },
+   {
+    "id": "funktion:U|datencenter-zu-klaeren|dcz-r2",
+    "art": "funktion",
+    "titel": "Datencenter : « Zu klären », la file des Zeiger à confirmer, les exigences ouvertes, les pièces sans Zeiger › Écarter exige un motif, et un profil hors du domaine est refusé avec le sien"
+   },
+   {
+    "id": "funktion:U|datencenter-zu-klaeren|dcz-r3",
+    "art": "funktion",
+    "titel": "Datencenter : « Zu klären », la file des Zeiger à confirmer, les exigences ouvertes, les pièces sans Zeiger › Une source absente se dit absente"
+   },
+   {
+    "id": "funktion:U|datencenter-dossiers|dcd-r1",
+    "art": "funktion",
+    "titel": "Datencenter : les dossiers par objet, avec la couverture des personnes et la rubrique « Vom System erzeugt » › Un dossier par objet, la couverture d'une personne dite ou « nicht gemessen »"
+   },
+   {
+    "id": "funktion:U|datencenter-dossiers|dcd-r2",
+    "art": "funktion",
+    "titel": "Datencenter : les dossiers par objet, avec la couverture des personnes et la rubrique « Vom System erzeugt » › Clause 451 : les pièces du système sont à part et restent lisibles"
+   },
+   {
+    "id": "funktion:U|datencenter-fiche|dcf-r1",
+    "art": "funktion",
+    "titel": "Datencenter : la fiche d'une pièce, origine, versions, « qui s'en sert », liens clos, exigences couvertes › La fiche s'ouvre même sans fichier, et son adresse se copie"
+   },
+   {
+    "id": "funktion:U|audit-mappe|amp-r1",
+    "art": "funktion",
+    "titel": "Audit-Mappe — préparer un audit de la DB, de la chaîne des preuves au paquet › Un monde non lu n'est pas une Mappe vide"
+   },
+   {
+    "id": "funktion:U|audit-mappe|amp-r2",
+    "art": "funktion",
+    "titel": "Audit-Mappe — préparer un audit de la DB, de la chaîne des preuves au paquet › La Mappe choisie montre sa version et sa chaîne"
+   },
+   {
+    "id": "funktion:U|bilanz|bilanz-r1",
+    "art": "funktion",
+    "titel": "Was hat Josan verhindert ? — la semaine choisie et sa photo de la file › La première ouverture de la semaine pose la photo, une seule"
+   },
+   {
+    "id": "funktion:U|bilanz|bilanz-r2",
+    "art": "funktion",
+    "titel": "Was hat Josan verhindert ? — la semaine choisie et sa photo de la file › Sans photo, aucun bilan inventé"
+   },
+   {
+    "id": "funktion:U|bilanz-listen|bilanz-listen-r1",
+    "art": "funktion",
+    "titel": "Was hat Josan verhindert ? — les cinq listes de la boucle fermée › Cinq listes, chacune lue ou dite non lue"
+   },
+   {
+    "id": "funktion:U|josan-tiroir|tiroir-r1",
+    "art": "funktion",
+    "titel": "Le tiroir de Josan — le contexte de l'écran, ce que Josan y voit, la question sur place › La pastille compte CET écran, le tiroir s'ouvre sur lui"
+   },
+   {
+    "id": "funktion:U|josan-tiroir|tiroir-r2",
+    "art": "funktion",
+    "titel": "Le tiroir de Josan — le contexte de l'écran, ce que Josan y voit, la question sur place › Échap ferme, et l'écran n'a pas bougé"
+   },
+   {
+    "id": "funktion:U|assistent-heute|heute-r1",
+    "art": "funktion",
+    "titel": "L'onglet « Heute » de l'assistant — le matin, le soir, les ordres permanents › Un ordre permanent dû se prépare et attend son oui"
+   },
+   {
+    "id": "funktion:U|assistent-befehl|befehl-r1",
+    "art": "funktion",
+    "titel": "Un ordre appelé depuis l'écran de l'assistant, et son retour en arrière › Plane, puis rückgängig : la cellule redevient libre et la personne est prévenue"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-wochenplan-reihe",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Au téléphone, la Dispo vient d'abord, repliée, la grille après (502)"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-wochenplan-woche",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › La barre de la semaine tient dans la largeur, ses deux flèches comprises"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-lage",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Lage tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-assistent",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Josan-Assistent tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-entscheidungen",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Entscheidungen tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-gfcockpit",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Zahlen-Cockpit tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-berichte",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Berichte tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-koord",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Koordination tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-todosall",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Alle Aufgaben tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-ziele",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Ziele tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-ueberwachung",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Überwachung tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-cockpit",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Cockpit tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-monat",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Monat & Statistik tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-finanzen",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Kosten & Erlöse tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-rentab",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Rentabilität je Baustelle tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-statzuord",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Kosten-Zuordnung tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-statkosten",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Kostenmodell tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-defizit",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Wirtschaft tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-plan",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Wochenplan tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-quartal",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Wochen-Übersicht tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-bilanz",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Wochenbilanz tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-postfach",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Baustellen-Postfach tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-datencenter",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Datencenter tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-fuel",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Kraftstoff tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-material",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Material tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-matverfolgung",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Material-QR tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-ln",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Leistungsnachweise tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-notation",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Notation & Stellungnahme tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-wa",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › WhatsApp tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-unbest",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Bestätigungen (Dispo) tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-durchfuehrung",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Durchführung tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-msgs",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Mitteilungen tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-antr",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Anträge tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-abwesenheiten",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Abwesenheiten tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-todos",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Meine Aufgaben tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-unterkunft",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Unterkunft tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-fahrgemeinschaft",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Fahrgemeinschaft tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-fzliste",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Fahrzeugliste tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-fzzuord",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Auto und Mitarbeiter tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-fzprotokoll",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Übergabe-Protokolle tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-fzpostfach",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Fahrzeugpostfach tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-fzfuehrerschein",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Führerscheine tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-fzadac",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › ADAC tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-fzwartung",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › TÜV & Wartung tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-fzereignis",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Ereignisse tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-fzfahrten",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Fahrten je Fahrzeug tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-fzversicherung",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Versicherung tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-fzkosten",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Kfz-Kosten tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-dokumente",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Dokumente & Scheine tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-schulungen",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Schulungen tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-urlaubverw",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Urlaub tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-bestaetigungen",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Bestätigungen tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-kosten",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Kosten tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-psakleidung",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › PSA & Kleidung tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-medizinisch",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Medizin. Unterlagen tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-lohnauto",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Lohn tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-lohn",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Lohnabrechnungen tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-lohnmonat",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Lohn-Monat tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-loehne",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Stundenlöhne tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-speicher",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Speicher tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-stamm",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Stammdaten tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-projekte",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Projekte & Nachträge tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-qmcockpit",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › QM-Übersicht tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-abweichungen",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Abweichungen & Maßnahmen tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-auditmappe",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Audit-Mappe tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-dokumentation",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Dokumentation tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-verlauf",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Verlauf tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-diagnose",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › System-Health tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-konto",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Mein Konto tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-showroom",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › Showroom tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-ma-heute",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet heute du Mitarbeiter tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-ma-plan",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet plan du Mitarbeiter tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-ma-stunden",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet stunden du Mitarbeiter tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-ma-chat",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet chat du Mitarbeiter tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-ma-material",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet material du Mitarbeiter tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-ma-antr",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet antr du Mitarbeiter tient au téléphone en portrait"
+   },
+   {
+    "id": "funktion:U|telefon-hochformat-474|hoch474-ma-profil",
+    "art": "funktion",
+    "titel": "Le téléphone en portrait : chaque écran tient dans sa largeur, au Wochenplan la Dispo repliée au-dessus de la grille (502) › L'onglet profil du Mitarbeiter tient au téléphone en portrait"
+   },
+   {
+    "id": "komponente:src/modules/einsatzsteuerung/components/DispoFalten.jsx",
+    "art": "komponente",
+    "titel": "DispoFalten"
+   },
+   {
+    "id": "klausel:486",
+    "art": "klausel",
+    "titel": "LE FILM VIDÉO DU MITARBEITER NE FAIT PAS PARTIE DE LA CHAÎNE 7 NI DE LA CHAÎNE 7 BIS : IL VIENT EN AVANT-DERNIÈRE POSITION, JUSTE AVANT LA SEITENABDECKUNG."
+   },
+   {
+    "id": "klausel:487",
+    "art": "klausel",
+    "titel": "DÈS QUE LA CHAÎNE EST VERTE, ELLE PART EN PRODUCTION."
+   },
+   {
+    "id": "klausel:488",
+    "art": "klausel",
+    "titel": "LA CHAÎNE 7 BIS SE DÉPLOIE VITE."
+   },
+   {
+    "id": "klausel:491",
+    "art": "klausel",
+    "titel": "LE FILM DU MITARBEITER NE VA PAS DANS L'APP : IL EST RETIRÉ DES PROFILS, ET LES VIDÉOS SONT REMISES À WILFRID ICI, EN TÉLÉCHARGEMENT."
+   },
+   {
+    "id": "klausel:492",
+    "art": "klausel",
+    "titel": "LE FILM DU MITARBEITER EST À REFAIRE : LES CAPTURES D'ÉCRAN SONT LAIDES ET NON PROFESSIONNELLES, ELLES SE REPRENNENT ; L'APPLICATION EST MODERNE ET BELLE, LES CAPTURES DOIVENT L'ÊTRE AUSSI, MODERNES ET PREMIUM ; LE FILM "
+   },
+   {
+    "id": "klausel:493",
+    "art": "klausel",
+    "titel": "TOUS LES FILMS VIDÉO SE FONT AVEC FABLE 5.1 ; LES CAPTURES SONT PREMIUM ET RAFFINÉES ; LE TÉLÉPHONE MONTRÉ EST MODERNE ; LA DISPOSITION DE L'APP À L'ÉCRAN EST RAFFINÉE ET MODERNE, PREMIUM, CHIC."
+   },
+   {
+    "id": "klausel:496",
+    "art": "klausel",
+    "titel": "LE FILM DU MITARBEITER RESTE À LA FENÊTRE DU FILM, QUI CONTINUE JUSQU'À LA FIN : TOUTES LES FONCTIONS DU MITARBEITER Y COMPRIS L'ONGLET LEISTUNGSNACHWEIS ET LA CHECKLISTE, AUTANT DE VIDÉOS QU'IL FAUT, MÊME QUINZE, CHACUN"
+   },
+   {
+    "id": "klausel:497",
+    "art": "klausel",
+    "titel": "LA SEITENABDECKUNG VA À 100 % DE CE QUI PEUT SE JOUER, SELON LA RECOMMANDATION DE LA COORDINATION ; CE QUI NE PEUT PAS SE FAIRE EST LAISSÉ, NOMMÉ."
+   },
+   {
+    "id": "klausel:498",
+    "art": "klausel",
+    "titel": "L ÉCRAN MITARBEITER AU TÉLÉPHONE REDESSINÉ (495) EST VALIDÉ PAR WILFRID : « C est top »."
+   },
+   {
+    "id": "klausel:499",
+    "art": "klausel",
+    "titel": "LE FILM N EST DANS AUCUNE CHAÎNE : IL N ENTRE PAS DANS L APP, IL EST REMIS À WILFRID ICI EN TÉLÉCHARGEMENT, ET IL SERT À L UNTERWEISUNG DES MITARBEITER PAR WHATSAPP."
+   },
+   {
+    "id": "klausel:500",
+    "art": "klausel",
+    "titel": "LA SEITENABDECKUNG NE PEUT PAS ÊTRE À 100 %, PARCE QUE DES RECETTES ONT BESOIN DES SEMIS QUI SONT SUR LE STAGING ; DONC ON NE LA FORCE PAS."
+   },
+   {
+    "id": "klausel:501",
+    "art": "klausel",
+    "titel": "LA CHAÎNE 9 PART TOUT DE SUITE, SANS ATTENDRE LES CAPTURES DU FILM."
+   },
+   {
+    "id": "klausel:502",
+    "art": "klausel",
+    "titel": "AU TÉLÉPHONE, LES PANNEAUX DE LA DISPO DU WOCHENPLAN VONT EN HAUT, AU-DESSUS DU PLAN, PAS EN BAS. PERSONNE NE L'A DEMANDÉ AUTREMENT."
+   },
+   {
+    "id": "klausel:503",
+    "art": "klausel",
+    "titel": "LE FILM DU MITARBEITER REVIENT À LA COORDINATION, QUI LE FAIT FAIRE PAR FABLE 5.1 : LES CAPTURES SONT REFAITES, ULTRA PREMIUM, AU MAXIMUM DE CAPTURES PAR VIDÉO ET PAR THÈME ; LE RÉSULTAT DOIT ÊTRE HYPER PREMIUM."
+   },
+   {
+    "id": "klausel:504",
+    "art": "klausel",
+    "titel": "LE FILM : LES CAPTURES EXISTANTES SERVENT, ON Y AJOUTE CE QU IL FAUT POUR QUE LA VIDÉO SOIT LA PLUS EXPLICATIVE POSSIBLE ; EN URGENCE LES DEUX VIDÉOS (ALLEMAND, TURC) DU PREMIER THÈME ; PUIS LE DEUXIÈME THÈME ; PUIS TOUT"
+   },
+   {
+    "id": "klausel:505",
+    "art": "klausel",
+    "titel": "LE FILM NE SE FAIT PAS PAR UN AGENT FABLE 5.1 : IL SE FAIT ICI, DANS LA FENÊTRE DE COORDINATION, PAR ELLE-MÊME (FABLE 5.1)."
+   },
+   {
+    "id": "klausel:506",
+    "art": "klausel",
+    "titel": "LE FILM SE FAIT PAR UN AGENT FABLE 5.1 PILOTÉ DEPUIS LA FENÊTRE DE COORDINATION, POUR MÉNAGER L USAGE DE WILFRID ; 505 EST LEVÉE."
+   },
+   {
+    "id": "klausel:507",
+    "art": "klausel",
+    "titel": "DEUX DÉFAUTS URGENTS SUR LE TÉLÉPHONE : ① LE DÉFILEMENT BUGUE, ON N'ARRIVE PAS À DÉFILER NORMALEMENT ; ② LE SYSTÈME DE SIGNATURE DU LEISTUNGSNACHWEIS N'EST PAS DÉPLOYÉ, LES ÉCRANS DES TEMPLATES N'EXISTENT PAS. À CORRIGER"
+   },
+   {
+    "id": "klausel:508",
+    "art": "klausel",
+    "titel": "À PARTIR DE MAINTENANT, LE FILM NE SE FAIT QU EN ALLEMAND."
+   },
+   {
+    "id": "klausel:509",
+    "art": "klausel",
+    "titel": "LE FILM CONTINUE AVEC UN AGENT OPUS 5, DANS LE MÊME SENS."
+   },
+   {
+    "id": "klausel:510",
+    "art": "klausel",
+    "titel": "EN PRODUCTION, SUR LE VRAI COMPTE MITARBEITER, ON NE PEUT TOUJOURS PAS SIGNER LE LEISTUNGSNACHWEIS : L'ÉCRAN DU DOCUMENT N'OFFRE AUCUN GESTE DE SIGNATURE."
+   },
+   {
+    "id": "klausel:511",
+    "art": "klausel",
+    "titel": "AU BUREAU, DANS LA LNW-VORBEREITUNG, ON NE PEUT PAS SÉLECTIONNER LE CHANTIER DANS LA LISTE « BAUSTELLE WÄHLEN »."
+   },
+   {
+    "id": "klausel:512",
+    "art": "klausel",
+    "titel": "LES LISTES DE L'APP RENDENT LEURS LIGNES ÉCRASÉES EN UNE COLONNE ILLISIBLE ; IL Y A BEAUCOUP D'ERREURS DE CE GENRE DANS L'APPLICATION, À CORRIGER."
+   },
+   {
+    "id": "klausel:513",
+    "art": "klausel",
+    "titel": "LA SIGNATURE DU BAUÜBERWACHER DOIT ÊTRE LA PLUS SIMPLE POSSIBLE ; À CORRIGER ET À INTÉGRER AVEC TOUT LE RESTE."
+   },
+   {
+    "id": "klausel:514",
+    "art": "klausel",
+    "titel": "LA MARQUE « GEPLANT » SUR LES LIGNES D'UN LEISTUNGSNACHWEIS NE BLOQUE PLUS L'ENVOI AU CLIENT ; ELLE AVERTIT, ET LE MESSAGE DIT QUOI FAIRE."
+   },
+   {
+    "id": "klausel:515",
+    "art": "klausel",
+    "titel": "SUPPRIMER COMPLÈTEMENT TOUTE LA PLANIFICATION DE LA KW 41 EN PRODUCTION : TOUTES LES BAUSTELLEN ET TOUT CE QUI S'Y RÉFÈRE."
+   },
+   {
+    "id": "klausel:516",
+    "art": "klausel",
+    "titel": "EN PRODUCTION, SUR LES VRAIES DONNÉES, IL N'Y A TOUJOURS PAS D'ÉCRAN POUR SIGNER : CE QUI MARCHE NE MARCHE QU'EN DÉMO."
+   },
+   {
+    "id": "klausel:517",
+    "art": "klausel",
+    "titel": "LA SEITENABDECKUNG CONTINUE, PUIS WILFRID TESTE SUR L ÉCRAN."
+   },
+   {
+    "id": "klausel:518",
+    "art": "klausel",
+    "titel": "L'ÜBERSICHT DU QUALITÄTSMANAGER ENTRE DANS L'INVENTAIRE DU DÉFILEMENT : SES SIX COLONNES ET SA FILE D'ATTENTE PRENNENT UNE HAUTEUR BORNÉE ET LEUR DÉFILEMENT INTÉRIEUR."
+   },
+   {
+    "id": "klausel:519",
+    "art": "klausel",
+    "titel": "UN MITARBEITER PORTE PLUSIEURS FONCTIONS À LA FOIS, ET SA ZUORDNUNG SE MODIFIE À TOUT MOMENT, FONCTION PAR FONCTION."
+   },
+   {
+    "id": "klausel:520",
+    "art": "klausel",
+    "titel": "LA LISTE DES PRÉFIXES RATTRAPE LE CODE, ET « RÉPARER » DEVIENT UN GESTE."
+   },
+   {
+    "id": "klausel:521",
+    "art": "klausel",
+    "titel": "ON ASSIGNE PLUSIEURS FONCTIONS EN UN SEUL GESTE, PAS UNE PAR CLIC."
+   }
+  ]
  },
- "ok": true
+ "ok": false
 }
