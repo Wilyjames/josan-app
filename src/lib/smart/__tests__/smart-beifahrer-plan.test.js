@@ -271,6 +271,10 @@ describe("⑧ « Verbunden » ouvert par le sid d'une vraie Schicht", () => {
     expect(APP).toContain('data-anker="plan.schicht-verbunden"');
     expect(APP).toContain('verbundenFuer({art:"schicht",sid:D.sid}');
     // Les clés lues mais pas chargées passent `null` : « nicht gelesen », jamais « rien ».
-    expect(APP).toContain("conf2=null,zeitbefunde=null}){");
+    // Chaine 8 : le banc epinglait la FIN de la signature ; la clause 474 a
+    // ajoute deux props apres zeitbefunde (josanBand, josanBandZahl), et le
+    // banc rougissait sans que la regle ait bouge. La regle est que les deux
+    // cles valent null par defaut, pas qu elles ferment la liste.
+    expect(APP).toMatch(/conf2=null,zeitbefunde=null[,}]/);
   });
 });

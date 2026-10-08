@@ -20194,7 +20194,7 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 .dispo-falte-kopf::marker{content:""}
 .dispo-falte-kopf:active{background:var(--flaeche-tief)}
 .dispo-falte-kopf:focus-visible{outline:2px solid var(--fokus);outline-offset:-2px}
-.dispo-falte-titel{flex:1 1 auto;min-width:0;text-align:left;font-size:var(--t-mikro);font-weight:var(--fw-text);
+.dispo-falte-titel{flex:1 1 auto;min-width:min(100%,14ch);text-align:left;font-size:var(--t-mikro);font-weight:var(--fw-text);
  letter-spacing:.1em;text-transform:uppercase;color:var(--tx-muted);overflow-wrap:break-word}
 .dispo-falte-zahl{flex:none;font-size:var(--t-klein);font-weight:var(--fw-stark);
  font-variant-numeric:tabular-nums;color:var(--tinte)}
