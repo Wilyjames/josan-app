@@ -10,7 +10,7 @@ import { describe, it, expect } from "vitest";
 import { createElement } from "react";
 import { renderToStaticMarkup } from "react-dom/server";
 import { Schaetzung } from "../components/VerbrauchWoche.jsx";
-import { stufeFehler } from "../components/KraftstoffAnfrage.jsx";
+import { stufeFehler } from "../stufeFehler.js";
 
 describe("① la Schätzung sans un seul trajet calculé", () => {
   it("dit « nicht berechnet », sans 0,00 €, sans 0 km", () => {
