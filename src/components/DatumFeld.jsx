@@ -80,7 +80,9 @@ export default function DatumFeld({ value, onChange, className, style, disabled,
     .filter(Boolean).join(" ");
 
   return (
-    <span className={klassen} style={style}>
+    // Wortlaut 474 : dans une colonne étroite du téléphone, le calque de la
+    // date s'ellipse ; le title de l'enveloppe la dit en entier.
+    <span className={klassen} style={style} title={datumAnzeige(gezeigt) || undefined}>
       <input
         type="date"
         {...rest}
