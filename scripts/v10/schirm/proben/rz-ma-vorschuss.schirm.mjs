@@ -33,6 +33,10 @@ import { sessionMitarbeiter, maTabZu } from "./_vt2609-antraege-gemeinsam.mjs";
  *  .antr-vorschuss`, App.jsx l.14408 — classe structurelle, pas un mot). */
 async function ouvrirVorschussBereich(page) {
   const ok = await page.evaluate(() => {
+    // 08.10.2026, audit lot 6 : déjà dans le Bereich Vorschuss (geste
+    // précédent), la porte `.antr-vorschuss` n'est pas rendue ; le formulaire
+    // est là, on ne cherche pas plus loin.
+    if (document.querySelector(".antrag-einzeln.vorschuss")) return true;
     const b = document.querySelector(".kf-entry.antr-vorschuss");
     if (!b) return false;
     b.scrollIntoView({ block: "center" });
@@ -76,11 +80,30 @@ async function ligneVorschuss(page, betragTxt) {
     const zeilen = cartes.map((c) => (c.innerText || "").replace(/ /g, " ").replace(/\s+/g, " ").trim());
     // 11.09.2026 — l'écran écrit désormais « 300,00 € » (euro(), commit 08e5d506) là où il
     // écrivait « 300 € » brut : on accepte les deux formes, jamais une seule.
-    const formes = Array.isArray(betragTxt) ? betragTxt : [betragTxt];
-    const idx = zeilen.findIndex((t) => formes.some((f) => t.includes(f)));
+    // 08.10.2026, audit du LAUF 3 (lot 6). Deux fautes de lecture :
+    //  . le montant se cherchait en SOUS-CHAÎNE du texte de la carte :
+    //    « 1300,00 € » contient « 300,00 € ». On compare désormais la puce du
+    //    montant (`.kf-item-h .kf-chip.grau`, `euro(a.betrag)`,
+    //    MaSonstigeAntraege.jsx l.425) à la forme exacte ;
+    //  . l'idempotence prenait N'IMPORTE QUELLE carte du même montant pour
+    //    un dépôt déjà fait. Le staging garde les Vorschüsse des laufs
+    //    précédents (décidés, ou retenus sur la paie) : un 300,00 € de
+    //    septembre aurait rendu PASS au geste du LAUF 3 sans rien écrire.
+    //    Seule une carte de ce montant encore OUVERTE (`data-status`
+    //    beantragt, pruefung ou rueckfrage, jamais le mot traduit) dit
+    //    « déjà déposé » ; sinon on dépose et l'on exige une carte de PLUS.
+    const n = (s) => String(s || "").replace(/[\s  ]+/g, " ").trim();
+    const formes = (Array.isArray(betragTxt) ? betragTxt : [betragTxt]).map(n);
+    const memes = cartes.filter((c) => {
+      const chip = c.querySelector(".kf-item-h .kf-chip.grau");
+      return chip && formes.includes(n(chip.textContent));
+    });
+    const statut = (c) => { const s = c.querySelector(".kf-item-h .kf-chip[data-status]"); return s ? s.getAttribute("data-status") : ""; };
+    const offene = memes.filter((c) => ["beantragt", "pruefung", "rueckfrage"].includes(statut(c)));
     const absage = document.querySelector('[data-testid="antrag-absage"]');
     return {
-      gefunden: idx >= 0, texte: idx >= 0 ? zeilen[idx].slice(0, 220) : null,
+      gefunden: offene.length > 0, anzahl: memes.length, offen: offene.length,
+      texte: offene.length ? n(offene[0].innerText).slice(0, 220) : (memes.length ? n(memes[0].innerText).slice(0, 220) : null),
       zeilen: zeilen.slice(0, 6), absage: absage ? (absage.innerText || "").trim().slice(0, 200) : null,
     };
   }, betragTxt);
@@ -111,20 +134,29 @@ export const probe = {
 
         // Idempotence : rejeu ou agent concurrent sur le même profil.
         let lu = await ligneVorschuss(page, formes);
+        const avant = lu;
+        let neu = false;
         if (!lu.gefunden) {
           const pose = await poserBetrag(page, betrag);
           if (!pose) { gesteErgebnis(o, g, "FAIL", null, "champ Betrag introuvable dans le formulaire Vorschuss"); continue; }
           await warten(300);
           const envoye = await envoyerAntrag(page);
           if (!envoye) { gesteErgebnis(o, g, "FAIL", null, "bouton d'envoi (data-testid=antrag-senden) introuvable ou inactif"); continue; }
-          await warten(1800);
-          lu = await ligneVorschuss(page, formes);
+          // On attend le FAIT : une carte de ce montant de plus qu'avant, ou
+          // le refus du magasin (`antrag-absage`), jusqu'à quinze secondes.
+          for (let i = 0; i < 30; i++) {
+            await warten(500);
+            lu = await ligneVorschuss(page, formes);
+            if (lu.anzahl > avant.anzahl || lu.absage) break;
+          }
+          neu = lu.anzahl > avant.anzahl;
+          lu = { ...lu, avant_anzahl: avant.anzahl };
         }
-        if (!lu.gefunden && lu.absage) {
+        if (!neu && !avant.gefunden && lu.absage) {
           gesteErgebnis(o, g, "FAIL", lu, `l'écran refuse le dépôt : ${lu.absage}`);
           continue;
         }
-        const ok = lu.gefunden && formes.some((f) => String(lu.texte || "").includes(f));
+        const ok = lu.gefunden && (avant.gefunden || neu);
         gesteErgebnis(o, g, ok ? "PASS" : "FAIL", lu,
           ok ? "" : `l'écran « Meine Vorschüsse » ne relit pas ${betragTxt}`);
       } catch (e) {

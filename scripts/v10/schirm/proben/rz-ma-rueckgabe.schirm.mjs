@@ -46,6 +46,7 @@
 //  `_a9-navi.mjs` porte le correctif, en revenant à `anfang()` (gemeinsam).
 // ------------------------------------------------------------------------
 import { gestenLesen, gesteErgebnis, baustelleName, warten } from "./_vt2609-kampagne.mjs";
+import { wahlSetzen } from "./_josan-wahl.mjs";
 import { writeFileSync, mkdirSync } from "node:fs";
 import { join } from "node:path";
 import { tmpdir } from "node:os";
@@ -83,10 +84,16 @@ async function anfangMitarbeiter(page, o, sekunden = 30) {
 /** La barre du bas du Mitarbeiter (App.jsx l.13155) a un ordre FIXE :
  *  Plan(0) · Heures(1) · Chat(2) · MATERIAL(3) · Anträge(4) · Profil(5).
  *  Jamais un libellé — il change avec `sprache` (voir tête de fichier). */
+// 08.10.2026, audit du LAUF 3 (lot 6) : l'ordre ci-dessus ne tient plus
+// depuis le 30.09. L'onglet « Heute » est entré en tête (App.jsx,
+// `nav.tabbar`, heute, plan, stunden, chat, material, antr, profil) : le
+// rang 3 ouvrait le CHAT, et aucune carte « Noch bei mir » ne s'y trouvait.
+// Chaque onglet porte son ancre tirée de son id (`ma-tab-material`) : on la
+// vise, le rang 4 ne reste qu'en repli.
 async function ongletMaterialKlick(page) {
   return page.evaluate(() => {
     const btns = [...document.querySelectorAll("nav.tabbar button")];
-    const b = btns[3];
+    const b = document.querySelector('nav.tabbar button[data-anker="ma-tab-material"]') || btns[4];
     if (!b) return false;
     b.click();
     return true;
@@ -144,33 +151,52 @@ async function modusZurueckKlick(page) {
  *  DONNÉE jamais traduite), le 2e est le Zustand (options VALUÉES par le
  *  code interne "einsatzbereit"/"defekt", jamais traduit non plus — seul
  *  leur TEXTE affiché l'est), le seul <input type=number> est la Menge. */
+// 08.10.2026, audit du LAUF 3 (lot 6). Clause 459 : les deux listes du
+// formulaire de Rückgabe sont des JosanWahl (MaterialMaBereich.jsx l.606 et
+// l.614), PAS des <select>. `form.querySelectorAll("select")` rendait zéro
+// élément et le geste tombait en « champs_absents » à chaque fois. Une
+// JosanWahl n'a pas de valeur dans le DOM : ses lignes (.jw-blatt .jw-zeile)
+// n'existent que feuille ouverte et ne portent que leur TEXTE, traduit pour
+// le Zustand. On choisit donc la Baustelle par son texte (une donnée,
+// « <Baustelle> (<Menge>) ») et le Zustand par son RANG dans l'ordre du code
+// (einsatzbereit 0, gebraucht 1, beschaedigt 2, unvollstaendig 3, defekt 4),
+// jamais par un mot. Chaque liste est d'abord marquée pour que l'outil
+// partagé `wahlSetzen` vise LA bonne enveloppe.
+const ZUSTAND_RANG = { einsatzbereit: 0, defekt: 4 };
 async function formulaireRemplir(page, { bsName, menge, defekt }) {
-  return page.evaluate(({ bsName, menge, defekt }) => {
+  const marque = await page.evaluate(() => {
     const modal = document.querySelector(".modal.ma-mat-sheet");
     if (!modal) return "modal_absente";
     const form = modal.querySelector(".fp-form");
     if (!form) return "formulaire_absent";
-    const selects = [...form.querySelectorAll("select")];
-    const baustelleSel = selects[0];
-    const zustandSel = selects[1];
+    const listen = [...form.querySelectorAll(".jw")];
     const mengeInput = form.querySelector('input[type="number"]');
-    if (!baustelleSel || !zustandSel || !mengeInput) return "champs_absents";
-    const setterSel = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
+    if (listen.length < 2 || !mengeInput) return `champs_absents (${listen.length} listes, menge ${!!mengeInput})`;
+    listen[0].setAttribute("data-l3-wahl", "rueck-baustelle");
+    listen[1].setAttribute("data-l3-wahl", "rueck-zustand");
+    return "ok";
+  });
+  if (marque !== "ok") return marque;
+  const b = await wahlSetzen(page, '[data-l3-wahl="rueck-baustelle"]', bsName);
+  if (!b.ok) return "baustelle_absente:" + (b.grund || "") + " " + JSON.stringify(b.optionen || []);
+  await warten(250);
+  const z = await wahlSetzen(page, '[data-l3-wahl="rueck-zustand"]', ZUSTAND_RANG[defekt ? "defekt" : "einsatzbereit"]);
+  if (!z.ok) return "zustand_absent:" + (z.grund || "");
+  await warten(250);
+  return page.evaluate(({ bsName, menge }) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const form = document.querySelector(".modal.ma-mat-sheet .fp-form");
+    if (!form) return "formulaire_absent";
+    // Relire ce que les deux boutons affichent avant de poser la Menge.
+    const bWert = n((form.querySelector('[data-l3-wahl="rueck-baustelle"] .jw-wert') || {}).textContent);
+    if (!bWert.includes(bsName)) return `baustelle_non_relue:${bWert}`;
+    const mengeInput = form.querySelector('input[type="number"]');
     const setterInp = Object.getOwnPropertyDescriptor(window.HTMLInputElement.prototype, "value").set;
-    const bOpt = [...baustelleSel.options].find((o) => o.value === bsName);
-    if (!bOpt) return "baustelle_absente:" + [...baustelleSel.options].map((o) => o.value).join("|");
-    setterSel.call(baustelleSel, bOpt.value);
-    baustelleSel.dispatchEvent(new Event("change", { bubbles: true }));
-    const zVal = defekt ? "defekt" : "einsatzbereit";
-    const zOpt = [...zustandSel.options].find((o) => o.value === zVal);
-    if (!zOpt) return "zustand_absent";
-    setterSel.call(zustandSel, zVal);
-    zustandSel.dispatchEvent(new Event("change", { bubbles: true }));
     setterInp.call(mengeInput, String(menge));
     mengeInput.dispatchEvent(new Event("input", { bubbles: true }));
     mengeInput.dispatchEvent(new Event("change", { bubbles: true }));
     return "ok";
-  }, { bsName, menge, defekt });
+  }, { bsName, menge });
 }
 
 /** Le bouton d'envoi est le seul `.btn-prim` du formulaire de Rückgabe

@@ -59,16 +59,29 @@ export const probe = {
   joue: async (page, o) => {
     const v = await verbunden(page, o);
     o.ok(v.ok, `session Mitarbeiter connectée à l'écran${v.ok ? "" : " — " + v.grund}`);
-    if (!v.ok) return;
+    // 08.10.2026, audit lot 6 : la sortie était muette, chaque geste restait
+    // sans verdict (même défaut que rz-ma-kraftstoff-anfrage le 12.09).
+    if (!v.ok) { for (const g of gestenLesen()) gesteErgebnis(o, g, "BLOCKED", null, `session Mitarbeiter non atteinte : ${v.grund}`); return; }
 
     for (const g of gestenLesen()) {
       const { maId, nr, betrag } = g.params || {};
       const monde = anfrageDuMonde(nr);
       const bName = monde ? baustelleName(monde.baustelle) : null;
       try {
-        const surAntraege = await cliquerNieme(page, "nav.tabbar", 4);
-        if (!surAntraege) { gesteErgebnis(o, g, "BLOCKED", null, "nav.tabbar absent ou sans 5ᵉ bouton — l'écran Mitarbeiter n'est pas celui attendu"); continue; }
+        // 08.10.2026, audit du LAUF 3 (lot 6) : le rang 4 de la barre est
+        // « Material » depuis que « Heute » est entré en tête le 30.09 (App.jsx,
+        // heute, plan, stunden, chat, material, antr, profil). On vise l'ancre
+        // `ma-tab-antr`, et l'on sort d'abord du Bereich Kraftstoff qu'un geste
+        // précédent a pu laisser ouvert (sans quoi la tuile ⛽ n'est pas là).
+        const surAntraege = await page.evaluate(() => {
+          const b = document.querySelector('nav.tabbar button[data-anker="ma-tab-antr"]') || document.querySelectorAll("nav.tabbar > button")[5];
+          if (!b) return false;
+          b.scrollIntoView({ block: "center" }); b.click(); return true;
+        });
+        if (!surAntraege) { gesteErgebnis(o, g, "BLOCKED", null, "nav.tabbar absent ou sans onglet « ma-tab-antr » : l'écran Mitarbeiter n'est pas celui attendu"); continue; }
         await warten(900);
+        await page.evaluate(() => { const r = document.querySelector(".kf-bereich .kf-head .linkbtn"); if (r) r.click(); });
+        await warten(500);
         // 11.09.2026 — LAUF 2, jour 9 (M01, nr 19) : la tuile s'attend jusqu'à 10 s et,
         // à défaut, l'écran est mesuré (voir rz-ma-kraftstoff-anfrage, même raison).
         let kfClique = false;
@@ -100,15 +113,35 @@ export const probe = {
         // (Tankbeleg fehlt) — jamais un libellé traduit (« Beleg fehlt » devient
         // « Reçu de carburant manquant » chez un compte francophone).
         const nom = maName(maId);
-        const av = await page.evaluate(({ baustelle }) => {
+        // 08.10.2026, audit du LAUF 3 (lot 6). DEUX FORMULAIRES PORTENT LA
+        // MÊME CLASSE `.kf-beleg` (MeineAnfragen.jsx) : « 🧾 Tankbeleg fehlt »
+        // (BelegUpload, l.104) sur une Anfrage SANS Beleg, et « ➕ Beleg
+        // nachreichen » (BelegNachreichen, l.264) sur une Anfrage dont le
+        // Beleg est DÉJÀ déposé et attend le contrôle. La recette prenait la
+        // première carte du chantier qui portait `.kf-beleg` : au rejeu, ou
+        // quand deux Anfragen du même chantier se suivent, elle « nachreichte »
+        // un second ticket sur une Anfrage déjà servie. Et sa relecture
+        // attendait la disparition de `.kf-beleg`, qui ne vient jamais quand
+        // le Nachreichen prend sa place : un dépôt réussi rendait FAIL.
+        // Désormais : seul le formulaire dont l'en-tête commence par « 🧾 »
+        // est un Beleg manquant ; la carte visée porte le jour de l'Anfrage du
+        // monde (`.kf-item-g`, `dateLabel`, année sur deux chiffres) ; la
+        // preuve est le bloc `.kf-belegok` qui relit le montant.
+        const tagLabels = (() => { const [y, m, d] = String((monde && monde.datum) || "").split("-"); return d ? [`${d}.${m}.${y.slice(2)}`, `${d}/${m}/${y.slice(2)}`] : []; })();
+        const av = await page.evaluate(({ baustelle, tagLabels }) => {
           const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
           const cartes = [...document.querySelectorAll(".kf-item")];
-          const idx = cartes.findIndex((c) => {
-            const t = n(c.innerText);
-            return (!baustelle || t.includes(baustelle)) && !!c.querySelector(".kf-beleg");
+          const fehlt = (c) => [...c.querySelectorAll(".kf-beleg .kf-beleg-h")].some((h) => n(h.textContent).startsWith("🧾"));
+          const duChantier = cartes.map((c, i) => ({ c, i })).filter(({ c }) => {
+            const t = n((c.querySelector(".kf-item-t") || {}).innerText);
+            return !baustelle || t.includes(baustelle);
           });
-          return { idx, total: cartes.length, texte: idx >= 0 ? n(cartes[idx].innerText).slice(0, 400) : null };
-        }, { baustelle: bName });
+          const duJour = duChantier.filter(({ c }) => tagLabels.some((l) => n((c.querySelector(".kf-item-g") || {}).innerText).includes(l)));
+          const cand = (duJour.length ? duJour : duChantier).filter(({ c }) => fehlt(c));
+          const idx = cand.length ? cand[0].i : -1;
+          return { idx, total: cartes.length, duJour: duJour.length, parJour: duJour.length > 0,
+            texte: idx >= 0 ? n(cartes[idx].innerText).slice(0, 400) : null };
+        }, { baustelle: bName, tagLabels });
         o.mesure(`geste:${g.id}:carte`, av);
         if (av.idx < 0) {
           // 11.09.2026 (LAUF 2) — LE BELEG DÉJÀ DÉPOSÉ N'EST PAS UN BLOCAGE. Une
@@ -119,7 +152,6 @@ export const probe = {
           // la carte du chantier ET du jour de l'Anfrage qui porte déjà le montant
           // du Beleg est la preuve du geste (REZEPTE §7.13 : on compte, on ne devine
           // pas). Sans cette carte, le BLOCKED reste, avec son motif.
-          const tagLabels = (() => { const [y, m, d] = String((monde && monde.datum) || "").split("-"); return d ? [`${d}.${m}.${y.slice(2)}`, `${d}/${m}/${y.slice(2)}`] : []; })();
           // Le montant se lit DANS LA LANGUE DE L'HOMME (M11 est anglophone :
           // « 300.00 € », M03 francophone : « 300,00 € ») : on accepte les deux
           // écritures plutôt que la seule forme allemande de eur().
@@ -127,10 +159,12 @@ export const probe = {
           const diag = await page.evaluate(({ baustelle, tagLabels, formes }) => {
             const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
             const cartes = [...document.querySelectorAll(".kf-item")].map((x) => ({ el: x, t: n(x.innerText) }));
+            // 08.10.2026, audit lot 6 : le Beleg déposé se lit dans
+            // `.kf-belegok` (« 🧾 Beleg: <montant> »), pas par l'absence de
+            // `.kf-beleg`, que le formulaire « ➕ Beleg nachreichen » garde.
             const c = cartes.find(({ el, t }) => (!baustelle || t.includes(baustelle))
               && (!tagLabels.length || tagLabels.some((l) => t.includes(l)))
-              && !el.querySelector(".kf-beleg")
-              && formes.some((f) => t.includes(f)));
+              && formes.some((f) => n((el.querySelector(".kf-belegok") || {}).innerText).includes(f)));
             return { trouve: c ? c.t.slice(0, 400) : null, alle: cartes.map(({ t }) => t.slice(0, 220)) };
           }, { baustelle: bName, tagLabels, formes });
           o.mesure(`geste:${g.id}:karten_alle`, diag.alle);
@@ -150,7 +184,14 @@ export const probe = {
         if (!inputFichier) { gesteErgebnis(o, g, "FAIL", av, "aucun input[type=file] dans le formulaire .kf-beleg de la carte"); continue; }
         const png = belegPngEcrire(nr);
         await inputFichier.uploadFile(png);
-        await warten(600);
+        // La photo est lue par `prepFile` avant d'entrer dans l'état du
+        // formulaire ; « Beleg senden » envoyé avant ce moment part SANS
+        // fichier. On attend sa pastille (`.kfs-upok`, « 📷 <nom> »).
+        for (let i = 0; i < 16; i++) {
+          await warten(400);
+          const da = await page.evaluate((idx) => { const c = document.querySelectorAll(".kf-item")[idx]; return !!(c && c.querySelector(".kf-beleg .kfs-upok")); }, av.idx);
+          if (da) break;
+        }
 
         // Le montant — la saisie du Mitarbeiter fait foi, jamais l'OCR.
         const montantPose = await page.evaluate(({ idx, betrag }) => {
@@ -177,23 +218,34 @@ export const probe = {
         // PASS : la carte relit le Beleg déposé (le formulaire .kf-beleg
         // disparaît, remplacé par .kf-belegok avec le montant) — on attend le
         // fait plutôt qu'un délai fixe.
-        let apres = null, formulaireParti = false;
-        for (let i = 0; i < 20; i++) {
+        // 08.10.2026, audit lot 6 : la relecture se fait sur la carte RETROUVÉE
+        // (chantier et jour), pas sur un rang qui peut glisser quand la liste
+        // se repeint ; « formulaire parti » veut dire : plus de formulaire
+        // « 🧾 Tankbeleg fehlt » ; le montant se lit dans `.kf-belegok`.
+        let apres = null, formulaireParti = false, belegOk = null;
+        for (let i = 0; i < 30; i++) {
           await warten(500);
-          const lu = await page.evaluate((idx) => {
-            const c = document.querySelectorAll(".kf-item")[idx];
-            if (!c) return { texte: null, formulaireParti: false };
-            return { texte: (c.innerText || "").replace(/\s+/g, " ").trim().slice(0, 400), formulaireParti: !c.querySelector(".kf-beleg") };
-          }, av.idx);
-          apres = lu.texte; formulaireParti = lu.formulaireParti;
-          if (formulaireParti && apres && hatBetrag(apres, betrag)) break;
+          const lu = await page.evaluate(({ idx, baustelle, tagLabels }) => {
+            const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+            const cartes = [...document.querySelectorAll(".kf-item")];
+            const passt = (c) => (!baustelle || n((c.querySelector(".kf-item-t") || {}).innerText).includes(baustelle))
+              && (!tagLabels.length || tagLabels.some((l) => n((c.querySelector(".kf-item-g") || {}).innerText).includes(l)));
+            const ci = cartes[idx];
+            const c = (ci && passt(ci) && ci.querySelector(".kf-belegok")) ? ci
+              : (cartes.filter(passt).find((x) => x.querySelector(".kf-belegok")) || ci);
+            if (!c) return { texte: null, formulaireParti: false, belegOk: null };
+            const fehlt = [...c.querySelectorAll(".kf-beleg .kf-beleg-h")].some((h) => n(h.textContent).startsWith("🧾"));
+            return { texte: n(c.innerText).slice(0, 400), formulaireParti: !fehlt, belegOk: n((c.querySelector(".kf-belegok") || {}).innerText).slice(0, 200) || null };
+          }, { idx: av.idx, baustelle: bName, tagLabels: av.parJour ? tagLabels : [] });
+          apres = lu.texte; formulaireParti = lu.formulaireParti; belegOk = lu.belegOk;
+          if (formulaireParti && belegOk && hatBetrag(belegOk, betrag)) break;
         }
-        o.mesure(`geste:${g.id}:carte_apres`, { apres, formulaireParti });
-        if (!formulaireParti || !apres || !hatBetrag(apres, betrag)) {
-          gesteErgebnis(o, g, "FAIL", { apres, formulaireParti }, `la carte ne relit pas le Beleg de ${eur(betrag)} après l'envoi (10 s accordées)`);
+        o.mesure(`geste:${g.id}:carte_apres`, { apres, belegOk, formulaireParti });
+        if (!formulaireParti || !belegOk || !hatBetrag(belegOk, betrag)) {
+          gesteErgebnis(o, g, "FAIL", { apres, belegOk, formulaireParti }, `la carte ne relit pas le Beleg de ${eur(betrag)} dans « 🧾 Beleg » après l'envoi (15 s accordées)`);
           continue;
         }
-        gesteErgebnis(o, g, "PASS", { carte: apres, beleg: eur(betrag), identifiant_ecran: `Mitarbeiter=${nom}${bName ? " · Baustelle=" + bName : ""}` });
+        gesteErgebnis(o, g, "PASS", { carte: apres, belegOk, beleg: eur(betrag), identifiant_ecran: `Mitarbeiter=${nom}${bName ? " · Baustelle=" + bName : ""}` });
       } catch (e) {
         gesteErgebnis(o, g, "FAIL", null, String((e && e.message) || e).slice(0, 200));
       }

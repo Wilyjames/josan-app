@@ -46,7 +46,17 @@ const schirmLesen = (page) => page.evaluate(() => {
   // on ramasse les trois, plutôt que de parier sur une forme.
   const kacheln = [...document.querySelectorAll("button, a, [role=button], option, li")]
     .map((e) => n(e.innerText || e.textContent)).filter((t) => t && t.length < 40);
-  return { text: txt.slice(0, 2500), kacheln: [...new Set(kacheln)].slice(0, 120),
+  // 08.10.2026, audit du LAUF 3 (lot 6). L'offre a une forme et une seule :
+  // les cartes `.chat-abt-karte` de MaChatSchichten.jsx (l.165 à 205), le nom
+  // du service dans `.cak-txt b`. Le texte de la page était coupé à 2 500
+  // signes, la bande JOSAN DENKT MIT et le Schwarzes Brett passent AVANT la
+  // grille : un service pouvait manquer parce que la coupure tombait avant
+  // lui, et un « Teamleiter » cité dans une annonce passait pour une porte.
+  // On lit donc les cartes, actives et archivées (textContent, car le
+  // dépliant fermé des archives rend un innerText vide).
+  const karten = [...document.querySelectorAll(".chat-abt-karte .cak-txt b")]
+    .map((b) => n(b.textContent)).filter(Boolean);
+  return { text: txt.slice(0, 2500), kacheln: [...new Set(kacheln)].slice(0, 120), karten: [...new Set(karten)],
     tabs: [...document.querySelectorAll(".matab, .ma-tab, nav button")].map((e) => n(e.innerText)).filter(Boolean).slice(0, 20) };
 });
 
@@ -66,9 +76,14 @@ export const probe = {
 
     // Ouvrir l'onglet des messages : son libellé peut varier, on vise les
     // formes connues plutôt qu'une seule.
+    // 08.10.2026, audit lot 6 : le PREMIER bouton dont le texte contenait
+    // « nachricht », « chat » ou « post » pouvait être un bouton de la bande
+    // ou du Schwarzes Brett, posé avant la barre d'onglets. L'onglet porte son
+    // ancre (App.jsx, `data-anker={"ma-tab-"+id}`, id « chat ») : on la vise
+    // d'abord, le mot ne reste qu'en repli.
     const geoeffnet = await page.evaluate(() => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const ziel = [...document.querySelectorAll("button, a, [role=button]")]
+      const ziel = document.querySelector('[data-anker="ma-tab-chat"]') || [...document.querySelectorAll("nav.tabbar button")]
         .find((e) => /nachricht|mitteilung|chat|post/i.test(n(e.innerText)));
       if (!ziel) return null;
       ziel.scrollIntoView({ block: "center" });
@@ -79,10 +94,15 @@ export const probe = {
     o.ok(!!geoeffnet, `l'onglet des messages du salarié s'ouvre (lu : « ${geoeffnet} »)`);
     await warten(2500);
     vue = await schirmLesen(page);
-    o.mesure("nach_oeffnen", { kacheln: vue.kacheln.slice(0, 60), anfang: vue.text.slice(0, 500) });
+    // Les cartes se lisent par une requête (useMeineAbteilungsFaeden) : on
+    // leur laisse jusqu'à dix secondes de plus avant de juger.
+    for (let i = 0; i < 20 && !(vue.karten || []).length; i++) { await warten(500); vue = await schirmLesen(page); }
+    o.mesure("nach_oeffnen", { karten: vue.karten, kacheln: vue.kacheln.slice(0, 60), anfang: vue.text.slice(0, 500) });
+    o.ok((vue.karten || []).length > 0, `la grille « An eine Abteilung schreiben » est rendue (${(vue.karten || []).length} cartes) : sans elle, la règle négative ne prouverait rien`);
 
-    const treffer = (mot) => vue.kacheln.some((k) => k === mot)
-      || new RegExp(`(^|[^a-zä])${mot.replace("-", "[- ]")}([^a-zä]|$)`, "i").test(vue.text);
+    // Le nom de chaque service se compare à la carte entière, jamais en
+    // sous-chaîne d'un texte libre.
+    const treffer = (mot) => (vue.karten || []).some((k) => k === mot);
 
     // ---------- la règle POSITIVE ----------
     const da = ERLAUBT.filter(treffer);

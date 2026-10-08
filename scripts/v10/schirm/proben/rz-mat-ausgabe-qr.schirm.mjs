@@ -44,6 +44,7 @@
 import { gestenLesen, gesteErgebnis, klick, klickGeduldig, feld, modalTexte, maName, baustelleName, warten, wartenAufText, DATENSATZ } from "./_vt2609-kampagne.mjs";
 import { anfang, tabelleLesen, tabelleAbwarten } from "./_vt2609-gemeinsam.mjs";
 import { naviZu } from "./_a9-navi.mjs";
+import { wahlSetzen } from "./_josan-wahl.mjs";
 // n°(caméra multi-articles) : Chrome relit le fichier .y4m DEPUIS LE DISQUE
 // à chaque nouvel appel de getUserMedia — mesuré le 11.09 : rouvrir la
 // caméra reprend TOUJOURS à la première frame du fichier, jamais où une
@@ -203,6 +204,101 @@ const journalZeilen = (page) => page.evaluate(() => {
   }));
 });
 
+// ============================================================
+//  08.10.2026, AUDIT DU LAUF 3 (lot 6). TROIS FAUTES D'INSTRUMENT, LES
+//  MÊMES QUE DANS rz-mat-ausgabe.
+//
+//  1. Clause 459 : les listes de la fiche (MaterialAktionSheet.jsx l.268 et
+//     l.334) sont des JosanWahl, plus des <select>. `feld()` ne voyait plus
+//     la Baustelle, rendait false sans que personne le lise, et l'Ausgabe
+//     partait sur la Baustelle PRÉREMPLIE (la première de la liste). Les
+//     champs se visent dans la fiche ouverte, chacun par le début du texte
+//     de son label, la liste par l'outil partagé `wahlSetzen`, relue sur son
+//     bouton (`.jw-wert`) avant toute écriture.
+//  2. La Menge du tuple du Journal se cherchait en sous-chaîne de N'IMPORTE
+//     QUELLE cellule : « 26.11.2026, 06:00 » contient « 1 », « 2 » et « 6 ».
+//     Elle s'égale désormais dans SA colonne (4e cellule). La garde du 12.09
+//     prenait sinon une Ausgabe d'une autre Menge pour ce geste, déjà joué.
+//  3. La Rückgabe d'annulation ouvrait la PREMIÈRE carte de la grille et
+//     cliquait le premier « Zurücknehmen » de la page : la carte se vise par
+//     son titre exact, le bouton dans la fiche.
+// ============================================================
+async function carteOuvrir(page, artikel) {
+  const r = await page.evaluate((artikel) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const cartes = [...document.querySelectorAll(".mat-qr-karte")];
+    const k = cartes.find((c) => n((c.querySelector("b") || {}).textContent) === artikel);
+    if (!k) return { ok: false, grund: `aucune carte dont le titre est exactement « ${artikel} »` };
+    const b = [...k.querySelectorAll("button")].find((x) => n(x.innerText).includes("Ausgeben / Zurücknehmen"));
+    if (!b) return { ok: false, grund: "bouton « Ausgeben / Zurücknehmen » absent de la carte" };
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click();
+    return { ok: true };
+  }, artikel);
+  if (!r.ok) return r;
+  let titel = null;
+  for (let i = 0; i < 12 && !titel; i++) { await warten(300); titel = await ficheArticleTexte(page); }
+  if (!titel || !titel.includes(artikel)) return { ok: false, grund: `fiche ouverte sur « ${titel || "rien"} », pas sur « ${artikel} » : rien n'est écrit` };
+  return { ok: true, titel };
+}
+
+/** Marque la JosanWahl du label qui commence par `debut` et y choisit `wert`. */
+async function ficheWahl(page, debut, marque, wert) {
+  const da = await page.evaluate(({ debut, marque }) => {
+    const l = [...document.querySelectorAll(".mat-aktion-sheet .fp-form label.lbl")]
+      .find((x) => (x.textContent || "").replace(/\s+/g, " ").trim().startsWith(debut));
+    const jw = l && l.querySelector(".jw");
+    if (!jw) return false;
+    jw.setAttribute("data-l3-wahl", marque);
+    return true;
+  }, { debut, marque });
+  if (!da) return { ok: false, grund: `liste « ${debut} » introuvable dans la fiche` };
+  const w = await wahlSetzen(page, `[data-l3-wahl="${marque}"]`, wert);
+  if (!w.ok) return { ok: false, grund: `« ${wert} » : ${w.grund} ${JSON.stringify(w.optionen || [])}` };
+  await warten(300);
+  const lu = await page.evaluate((marque) => ((document.querySelector(`[data-l3-wahl="${marque}"] .jw-wert`) || {}).textContent || "").replace(/\s+/g, " ").trim(), marque);
+  if (!lu.includes(wert)) return { ok: false, grund: `la liste « ${debut} » affiche « ${lu} » après le choix de « ${wert} »` };
+  return { ok: true, lu };
+}
+
+/** Pose une valeur dans le champ (input ou select natif) du label qui
+ *  commence par `debut`, dans la fiche ouverte. */
+async function ficheFeld(page, debut, wert) {
+  return page.evaluate(({ debut, wert }) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const l = [...document.querySelectorAll(".mat-aktion-sheet .fp-form label.lbl")].find((x) => n(x.textContent).startsWith(debut));
+    if (!l) return { ok: false, grund: `champ « ${debut} » introuvable dans la fiche` };
+    const sel = l.querySelector("select"), inp = l.querySelector("input");
+    const setze = (el, v) => {
+      const proto = el.tagName === "SELECT" ? HTMLSelectElement.prototype : HTMLInputElement.prototype;
+      Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(v));
+      el.dispatchEvent(new Event("input", { bubbles: true }));
+      el.dispatchEvent(new Event("change", { bubbles: true }));
+    };
+    if (sel) {
+      const opts = [...sel.options].filter((o) => o.value);
+      const o = opts.find((x) => n(x.text) === String(wert)) || opts.find((x) => n(x.text).includes(String(wert)));
+      if (!o) return { ok: false, grund: `« ${wert} » absent de « ${debut} » (options : ${opts.map((x) => n(x.text)).slice(0, 8).join(" | ")})` };
+      setze(sel, o.value);
+      return { ok: true, lu: n(o.text) };
+    }
+    if (inp) { setze(inp, wert); return { ok: true, lu: String(wert) }; }
+    return { ok: false, grund: `le label « ${debut} » ne porte aucun champ` };
+  }, { debut, wert });
+}
+
+/** Attend que la fiche se ferme après une Buchung (MaterialAktionSheet
+ *  appelle `onClose()` quand l'écriture est faite). */
+async function ficheFermeeAttendre(page, sekunden = 10) {
+  for (let i = 0; i < sekunden * 2; i++) {
+    await warten(500);
+    if (!(await page.evaluate(() => !!document.querySelector(".mat-aktion-sheet")))) return true;
+  }
+  return false;
+}
+
+/** Colonnes du Journal : Wann, Aktion, Material, Menge, Baustelle, Empfänger. */
+const mengeGleich = (z, menge) => (z[3] || "") === String(menge);
+
 async function gesteAusgabe(page, o, g) {
   const { menge, artikel, baustelle, maId } = g.params || {};
   if (!menge || !artikel || !baustelle || !maId) throw new Error(`params incomplets : ${JSON.stringify(g.params)}`);
@@ -229,7 +325,7 @@ async function gesteAusgabe(page, o, g) {
   // ============================================================
   const wannAvant = g.tag ? String(g.tag).split("-").reverse().join(".") : null;
   const passtAvant = (z) => z.some((c) => /Ausgabe/.test(c)) && z.some((c) => c.includes(artikel))
-    && z.some((c) => c.includes(bsName)) && z.some((c) => c.includes(String(menge))) && z.some((c) => c.includes(maNameStr))
+    && z.some((c) => c.includes(bsName)) && mengeGleich(z, menge) && z.some((c) => c.includes(maNameStr))
     && (!wannAvant || z.some((c) => c.includes(wannAvant)));
   await tabKlick(page, "Journal").catch(() => {});
   await warten(800);
@@ -274,25 +370,30 @@ async function gesteAusgabe(page, o, g) {
   }
   await warten(500);
 
-  await feld(page, "Baustelle (aus der Einsatzplanung)", bsName);
-  await warten(250);
-  await feld(page, "Menge", String(menge));
-  await warten(250);
-  const okEmpf = await feld(page, "Wer nimmt es mit", maNameStr);
-  if (!okEmpf) {
-    const t = await modalTexte(page);
-    gesteErgebnis(o, g, "BLOCKED", t.slice(0, 300),
-      `« ${maNameStr} » introuvable dans « Wer nimmt es mit? » — la Baustelle « ${bsName} » n'existe peut-être pas (encore) dans l'Einsatzplanung`);
+  // 08.10.2026, audit lot 6 : les champs DANS la fiche (voir le bloc plus haut).
+  const wb = await ficheWahl(page, "Baustelle (aus der Einsatzplanung)", "ausgabe-baustelle", bsName);
+  if (!wb.ok) {
+    gesteErgebnis(o, g, "BLOCKED", (await modalTexte(page)).slice(0, 300), `Baustelle de l'Ausgabe : ${wb.grund}`);
     await modalFermer(page); await warten(400);
     return;
   }
-  await warten(300);
-
-  const txtForm = await modalTexte(page);
-  if (txtForm.includes("Warum NICHT ein Eingeplanter")) {
-    await feld(page, "Warum NICHT ein Eingeplanter", "VT2609 Kampagne · preuve caméra Material-QR");
-    await warten(250);
+  const wm = await ficheFeld(page, "Menge", String(menge));
+  if (!wm.ok) { gesteErgebnis(o, g, "FAIL", null, wm.grund); await modalFermer(page); await warten(400); return; }
+  await warten(250);
+  const okEmpf = await ficheFeld(page, "Wer nimmt es mit", maNameStr);
+  if (!okEmpf.ok) {
+    const t = await modalTexte(page);
+    gesteErgebnis(o, g, "BLOCKED", t.slice(0, 300),
+      `${okEmpf.grund} ; la Baustelle « ${bsName} » n'a peut-être pas (encore) cet homme dans l'Einsatzplanung`);
+    await modalFermer(page); await warten(400);
+    return;
   }
+  await warten(400);
+
+  // n°310 : un destinataire qui n'est pas « eingeplant » exige un motif ; le
+  // champ ne paraît qu'après le choix du destinataire.
+  await ficheFeld(page, "Warum NICHT ein Eingeplanter", "VT2609 Kampagne · preuve caméra Material-QR");
+  await warten(250);
 
   const avant = await modalTexte(page);
   const sperre = /Fehlt: [^\n.]+|Nicht genügend Bestand[^\n.]*|existiert nicht mehr[^\n.]*/i.exec(avant);
@@ -304,7 +405,16 @@ async function gesteAusgabe(page, o, g) {
     await modalFermer(page); await warten(400);
     return;
   }
-  await warten(1400);
+  // La fiche se ferme quand la Buchung est faite ; restée ouverte, elle dit
+  // pourquoi. Et une fiche oubliée ouverte ferait croire au geste suivant que
+  // la caméra a déjà ouvert SON article.
+  if (!(await ficheFermeeAttendre(page, 10))) {
+    const t = await modalTexte(page);
+    gesteErgebnis(o, g, "FAIL", t.slice(0, 300), "la fiche reste ouverte après « Ausgabe verbindlich buchen » : la Buchung n'a pas abouti");
+    await modalFermer(page); await warten(400);
+    return;
+  }
+  await warten(600);
 
   const onJournal = await tabKlick(page, "Journal");
   if (!onJournal) throw new Error("onglet « Journal » introuvable après la Buchung");
@@ -317,7 +427,7 @@ async function gesteAusgabe(page, o, g) {
   // Ausgaben identiques d'un autre jour, qui compteraient comme des doublons.
   const wann = g.tag ? String(g.tag).split("-").reverse().join(".") : null;
   const tuple = (z) => z.some((c) => /Ausgabe/.test(c)) && z.some((c) => c.includes(artikel))
-    && z.some((c) => c.includes(bsName)) && z.some((c) => c.includes(String(menge))) && z.some((c) => c.includes(maNameStr))
+    && z.some((c) => c.includes(bsName)) && mengeGleich(z, menge) && z.some((c) => c.includes(maNameStr))
     && (!wann || z.some((c) => c.includes(wann)));
   // 11.09.2026 — LE JOURNAL SE RELIT AVEC PATIENCE (doctrine B : l'écriture converge,
   // parfois quelques secondes après le clic). Une lecture unique à 2,4 s rendait FAIL
@@ -363,11 +473,12 @@ async function gesteRueckgabe(page, o, g) {
   const okRecherche = await feld(page, "Artikel / Code suchen", artikel);
   if (!okRecherche) throw new Error("champ « Artikel / Code suchen » introuvable");
   await warten(600);
-  const okOuvrir = await klick(page, "Ausgeben / Zurücknehmen");
-  if (!okOuvrir) { gesteErgebnis(o, g, "BLOCKED", (await modalTexte(page)).slice(0, 300), `carte « ${artikel} » introuvable`); return; }
-  await warten(700);
+  const ouvre = await carteOuvrir(page, artikel);
+  if (!ouvre.ok) { gesteErgebnis(o, g, "BLOCKED", (await modalTexte(page)).slice(0, 300), `carte « ${artikel} » : ${ouvre.grund}`); await modalFermer(page); return; }
+  await warten(400);
 
-  const okModeRueckgabe = await klick(page, "Zurücknehmen (zurück ins Lager)");
+  // Le bouton de mode, DANS la fiche ouverte (jamais un mot de pleine page).
+  const okModeRueckgabe = await klick(page, "Zurücknehmen (zurück ins Lager)", { tag: ".mat-aktion-sheet button" });
   if (!okModeRueckgabe) {
     const t = await modalTexte(page);
     gesteErgebnis(o, g, "BLOCKED", t.slice(0, 300), "bouton « Zurücknehmen (zurück ins Lager) » absent ou désactivé");
@@ -376,25 +487,38 @@ async function gesteRueckgabe(page, o, g) {
   }
   await warten(500);
 
-  const okBaustelle = await feld(page, "Von welcher Baustelle zurück", bsName);
-  if (!okBaustelle) {
+  // La liste « Von welcher Baustelle zurück? » est une JosanWahl
+  // (MaterialAktionSheet.jsx l.334) : `feld()` ne la voyait pas.
+  const okBaustelle = await ficheWahl(page, "Von welcher Baustelle zurück", "rueck-baustelle", bsName);
+  if (!okBaustelle.ok) {
     const t = await modalTexte(page);
-    gesteErgebnis(o, g, "BLOCKED", t.slice(0, 300), `« ${bsName} » absente de « Von welcher Baustelle zurück? » (rien à annuler à cette Baustelle ?)`);
+    gesteErgebnis(o, g, "BLOCKED", t.slice(0, 300), `« ${bsName} » : ${okBaustelle.grund} (rien à annuler à cette Baustelle ?)`);
     await modalFermer(page); await warten(400);
     return;
   }
-  await warten(250);
-  await feld(page, "Menge", String(menge));
+  const wm = await ficheFeld(page, "Menge", String(menge));
+  if (!wm.ok) { gesteErgebnis(o, g, "FAIL", null, wm.grund); await modalFermer(page); await warten(400); return; }
   await warten(250);
 
   const avant = await modalTexte(page);
-  const okBuchen = await klick(page, "Zurücknehmen");
+  // Le bouton principal du formulaire de Rückgabe (« ✓ Zurücknehmen »).
+  const okBuchen = await page.evaluate(() => {
+    const b = document.querySelector(".mat-aktion-sheet .fp-form .kf-lt-akt button.btn-prim");
+    if (!b || b.disabled) return false;
+    b.click(); return true;
+  });
   if (!okBuchen) {
     gesteErgebnis(o, g, "BLOCKED", avant.slice(0, 300), "bouton « ✓ Zurücknehmen » absent ou désactivé — l'Ausgabe d'essai n'a pas pu être annulée");
     await modalFermer(page); await warten(400);
     return;
   }
-  await warten(1400);
+  if (!(await ficheFermeeAttendre(page, 10))) {
+    const t = await modalTexte(page);
+    gesteErgebnis(o, g, "FAIL", t.slice(0, 300), "la fiche reste ouverte après « ✓ Zurücknehmen » : la Buchung n'a pas abouti");
+    await modalFermer(page); await warten(400);
+    return;
+  }
+  await warten(600);
 
   const onJournal = await tabKlick(page, "Journal");
   if (!onJournal) throw new Error("onglet « Journal » introuvable après la Buchung");
@@ -403,7 +527,7 @@ async function gesteRueckgabe(page, o, g) {
   const wann = g.tag ? String(g.tag).split("-").reverse().join(".") : null;
   const { t, zeilen, gewartet_s } = await tabelleAbwarten(page, "Wann|Aktion|Material",
     (z) => z.some((c) => /Rückgabe/.test(c)) && z.some((c) => c.includes(artikel)) && z.some((c) => c.includes(bsName))
-      && z.some((c) => c.includes(String(menge))) && (!wann || z.some((c) => c.includes(wann))),
+      && mengeGleich(z, menge) && (!wann || z.some((c) => c.includes(wann))),
     { sekunden: 15 });
   const ligne = zeilen[0] || null;
   const lu = ligne ? ligne.join(" · ") : (t ? `table lue en ${gewartet_s} s, aucune Rückgabe ${artikel}/${bsName}` : "table « Journal » introuvable");
@@ -430,7 +554,9 @@ async function gesteCodeUnbekannt(page, o, g) {
 }
 
 async function gesteKameraFehlt(page, o, g) {
-  const okScan = await klick(page, "Scannen");
+  // 08.10.2026, audit lot 6 : même règle que `scannerOuvrir` depuis le 12.09,
+  // l'emoji du bouton (hors `tt()`) et jamais le mot « Scannen », traduit.
+  const okScan = await klick(page, "📷", { tag: "button" });
   if (!okScan) { gesteErgebnis(o, g, "BLOCKED", null, "bouton « 📷 Scannen » introuvable"); return; }
   await warten(800);
   // n°(lecture du modal) : MaterialScan.jsx se rend dans .modal-bg, un
@@ -443,7 +569,7 @@ async function gesteKameraFehlt(page, o, g) {
     return m ? (m.innerText || "").replace(/\s+/g, " ").trim() : null;
   });
   const boutonCamera = await page.evaluate(() => [...document.querySelectorAll(".modal-bg button")]
-    .some((b) => /Kamera-Scanner öffnen/i.test(b.innerText || "")));
+    .some((b) => (b.innerText || "").includes("📸") || /Kamera-Scanner öffnen/i.test(b.innerText || "")));
   // Le libellé se rend en CAPITALES CSS (text-transform), pas dans le DOM
   // (memoire du poste, « Sondes : montants et casse a l'ecran ») : une
   // comparaison sensible a la casse contre le texte source du JSX rate ici

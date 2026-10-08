@@ -98,6 +98,33 @@ const cliquerNieme = (page, selecteurConteneur, index) => page.evaluate(({ sel, 
   return true;
 }, { sel: selecteurConteneur, i: index });
 
+// 08.10.2026, audit du LAUF 3 (lot 6). Les cartes de « Meine Anfragen »
+// (MeineAnfragen.jsx l.376 à 393) : titre « 🛠 <Baustelle> » dans
+// `.kf-item-t`, et la date de la Schicht par `dateLabel` (« 25.09.26 » ou
+// « 25/09/26 », année sur DEUX chiffres) dans `.kf-item-g`. On compte celles
+// du chantier AVANT l'envoi pour exiger une carte DE PLUS après : une carte
+// d'un lauf précédent ne vaut plus preuve. Celle qui porte déjà le jour du
+// geste dit que le geste est fait (rejeu) et que rien ne doit se réécrire.
+const anfragenDuChantier = (page, cible, tagLabels) => page.evaluate(({ cible, tagLabels }) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+  const cartes = [...document.querySelectorAll(".kf-item")].filter((c) => {
+    const t = n((c.querySelector(".kf-item-t") || {}).innerText);
+    return t.includes("🛠") && t.includes(cible);
+  });
+  const duJour = cartes.filter((c) => tagLabels.some((l) => n((c.querySelector(".kf-item-g") || {}).innerText).includes(l)));
+  return { anzahl: cartes.length, anzahlDuJour: duJour.length, duJour: duJour.length ? n(duJour[duJour.length - 1].innerText).slice(0, 220) : null };
+}, { cible, tagLabels });
+
+// Deux Anfragen du monde partagent (homme, chantier, jour) : m12 B04 le 04.12
+// (nr 15 et 16) et m07 B06 le 03.12 (nr 22 et 23). Le rang de ce nr parmi
+// elles dit combien de cartes du jour doivent exister quand CE geste est fait.
+const rangDuJour = (nr, maId, baustelle, tag) => {
+  const meme = (DATENSATZ.kosten || []).filter((k) => k.quelle === "kraftstoff" && k.maId === maId && k.baustelle === baustelle && k.datum === tag)
+    .map((k) => Number(k.nr)).sort((a, b) => a - b);
+  const i = meme.indexOf(Number(nr));
+  return i >= 0 ? i + 1 : 1;
+};
+
 async function wartenAufSelector(page, sel, sekunden = 12) {
   const fin = Date.now() + sekunden * 1000;
   for (;;) {
@@ -138,8 +165,18 @@ export const probe = {
         // ---- Retour au point de départ : tabbar → 5ᵉ tuile (Anträge, App.jsx
         // l.13155 : Plan, Stunden, Chat, Material, Anträge, Profil — position
         // fixe, quelle que soit la langue).
-        const surAntraege = await cliquerNieme(page, "nav.tabbar", 4);
-        if (!surAntraege) { gesteErgebnis(o, g, "BLOCKED", null, "nav.tabbar absent ou sans 5ᵉ bouton — l'écran Mitarbeiter n'est pas celui attendu"); continue; }
+        // 08.10.2026, audit du LAUF 3 (lot 6) : depuis le 30.09 l'onglet
+        // « Heute » est entré EN TÊTE de la barre (App.jsx, `nav.tabbar`,
+        // heute, plan, stunden, chat, material, antr, profil). Le 5ᵉ bouton
+        // (rang 4) est « Material » : la recette ouvrait Mein Material et ne
+        // trouvait jamais la tuile ⛽. On vise l'ancre de l'onglet, le rang 5
+        // ne reste qu'en repli.
+        const surAntraege = await page.evaluate(() => {
+          const b = document.querySelector('nav.tabbar button[data-anker="ma-tab-antr"]') || document.querySelectorAll("nav.tabbar > button")[5];
+          if (!b) return false;
+          b.scrollIntoView({ block: "center" }); b.click(); return true;
+        });
+        if (!surAntraege) { gesteErgebnis(o, g, "BLOCKED", null, "nav.tabbar absent ou sans onglet « ma-tab-antr » : l'écran Mitarbeiter n'est pas celui attendu"); continue; }
         await warten(900);
 
         // ---- La tuile Kraftstoff (⛽, App.jsx l.14396) — jamais son libellé.
@@ -148,6 +185,12 @@ export const probe = {
         // de l'écran Anträge (App.jsx : `bereich` nul) et l'écran met parfois plus de
         // 900 ms à se dessiner : on l'attend jusqu'à 10 s, et à défaut on MESURE ce que
         // l'écran montre (texte, sous-écran ouvert) au lieu d'un BLOCKED muet.
+        // 08.10.2026, audit lot 6 : l'écran Anträge garde son sous-écran
+        // (`bereich`) d'un geste à l'autre ; au second geste du lot on était
+        // encore dans le Bereich Kraftstoff, sans tuile ⛽. On en sort d'abord
+        // par son lien de retour (KraftstoffBereich.jsx, `.kf-head .linkbtn`).
+        await page.evaluate(() => { const r = document.querySelector(".kf-bereich .kf-head .linkbtn"); if (r) r.click(); });
+        await warten(500);
         let kfClique = false;
         for (let i = 0; i < 20 && !kfClique; i++) {
           kfClique = await page.evaluate(() => {
@@ -165,9 +208,33 @@ export const probe = {
         }
         await warten(900);
 
-        // ---- Le sous-onglet « Neue Anfrage » — le SECOND des deux boutons du
-        // segment (KraftstoffBereich.jsx : Meine Anfragen, puis Neue Anfrage).
-        const neueAnfrage = await cliquerNieme(page, ".kf-bereich .seg2.wide", 1);
+        // ---- 08.10.2026, audit lot 6 : la garde avant d'écrire. Le volet
+        // « Meine Anfragen » est celui qui s'ouvre ; on lui laisse le temps de
+        // se peupler (une carte, ou la phrase vide `.empty-ic`), on compte les
+        // cartes du chantier, et une carte qui porte déjà le jour du geste
+        // arrête la recette sans rien écrire.
+        for (let i = 0; i < 20; i++) {
+          const pret = await page.evaluate(() => !!document.querySelector(".kf-bereich .kf-item, .kf-bereich .empty-ic"));
+          if (pret) break;
+          await warten(500);
+        }
+        const tagLabelsKarte = (() => { const [y, m, d] = String(g.tag || "").split("-"); return d ? [`${d}.${m}.${y.slice(2)}`, `${d}/${m}/${y.slice(2)}`] : []; })();
+        const avantEnvoi = await anfragenDuChantier(page, bName, tagLabelsKarte);
+        const rang = rangDuJour(nr, maId, baustelle, g.tag);
+        o.mesure(`geste:${g.id}:avant_envoi`, { ...avantEnvoi, rang });
+        if (avantEnvoi.anzahlDuJour >= rang) {
+          gesteErgebnis(o, g, "PASS", { schonDa: true, carte: avantEnvoi.duJour, wo: "Anfrage du jour déjà relue dans Meine Anfragen avant ce lauf" });
+          continue;
+        }
+
+        // ---- Le sous-onglet « Neue Anfrage » : son ancre
+        // (KraftstoffBereich.jsx, `data-anker="kraftstoff.neue-anfrage"`),
+        // le SECOND bouton du segment en repli.
+        const neueAnfrage = await page.evaluate(() => {
+          const b = document.querySelector('[data-anker="kraftstoff.neue-anfrage"]');
+          if (!b || b.disabled) return false;
+          b.scrollIntoView({ block: "center" }); b.click(); return true;
+        }) || await cliquerNieme(page, ".kf-bereich .seg2.wide", 1);
         if (!neueAnfrage) { gesteErgebnis(o, g, "BLOCKED", null, "le sous-onglet « Neue Anfrage » (2ᵉ bouton du segment) est introuvable"); continue; }
         await warten(900);
         // 11.09.2026 (LAUF 2) — LA LISTE DES SCHICHTEN ARRIVE APRÈS LE SOUS-ONGLET.
@@ -342,16 +409,21 @@ export const probe = {
         // manquait à 1,2 s et la recette rendait FAIL « ne relit aucune carte »
         // alors que l'Anfrage était bien partie. On attend le FAIT (une carte du
         // chantier), jusqu'à 60 s (REZEPTE §7.14) — jamais un délai deviné.
+        // 08.10.2026, audit lot 6 : « une carte du chantier » existait déjà
+        // avant l'envoi dès le deuxième jour du lauf ; le fait attendu est une
+        // carte DE PLUS que le compte relevé avant d'écrire.
+        let apresEnvoi = null;
         const carteLa = await (async () => {
           const fin = Date.now() + 60000;
           for (;;) {
-            const da = await page.evaluate((cible) => [...document.querySelectorAll(".kf-item")]
-              .some((c) => String(c.innerText || "").replace(/\s+/g, " ").includes(cible)), bName);
+            apresEnvoi = await anfragenDuChantier(page, bName, tagLabelsKarte);
+            const da = apresEnvoi.anzahl > avantEnvoi.anzahl;
             if (da || Date.now() > fin) return da;
             await warten(1000);
           }
         })();
-        o.mesure(`geste:${g.id}:meine_anfragen_da`, { carte_du_chantier: carteLa });
+        o.mesure(`geste:${g.id}:meine_anfragen_da`, { carte_du_chantier: carteLa, avant: avantEnvoi.anzahl, apres: apresEnvoi && apresEnvoi.anzahl });
+        if (!carteLa) { gesteErgebnis(o, g, "FAIL", { avant: avantEnvoi, apres: apresEnvoi }, `« Meine Anfragen » ne relit aucune carte « ${bName} » de plus après l'envoi (${avantEnvoi.anzahl} avant, ${apresEnvoi ? apresEnvoi.anzahl : "?"} après)`); continue; }
 
         // ---- PASS : « Meine Anfragen » relit l'Anfrage envoyée (doctrine « un
         // banc n'est pas un navigateur ») — le statut se lit par COULEUR de

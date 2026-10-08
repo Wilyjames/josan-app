@@ -89,6 +89,45 @@ const MA_TAB_PROFIL = "profil";
 /** Les boutons réels de l'écran Anträge (App.jsx l.14704-14718, `.antr-btns`) —
  *  aucun ne doit nommer une Unterweisung/UP (ANTRAG_META, App.jsx l.8028-8042,
  *  ne porte pas cette clé). Lu, jamais deviné. */
+// ============================================================
+//  08.10.2026, AUDIT DU LAUF 3 (lot 6). LE PROFIL A UNE PORTE DE LECTURE
+//  DEPUIS LE 13.09, ET CETTE RECETTE NE LA LISAIT PAS.
+//
+//  L'en-tête ci-dessus date du 12.09. Le 13.09, MaProfil a reçu la section
+//  « 🛡 MEINE UNTERWEISUNGEN & SCHULUNGEN » (App.jsx, `<Sec n="🛡" …>`, lignes
+//  `.drow` : thème dans `.b.w150`, date ISO dans `.mono`), lue par
+//  `lib/eigene-unterweisungen.js` dans la table `public.schulungen`. La
+//  recette scannait le Profil ENTIER à la recherche du mot
+//  « Sicherheitsunterweisung » et rendait FAIL (« l'écran contredit le
+//  code ») s'il y paraissait : le jour où la ligne de l'homme s'affiche, le
+//  bon fait aurait été accusé. La lecture vise désormais cette section :
+//  une ligne datée du jour du geste veut dire que l'homme RELIT son
+//  Unterweisung (PASS) ; « Zurzeit nicht abrufbar » ou une section vide
+//  rendent BLOCKED, avec ce que la section dit. Constat consigné le 08.10
+//  (BEFUNDE-AUDIT-6.jsonl) : aucun écran n'écrit `public.schulungen`, la
+//  Verwaltung pose ses Schulungen dans son magasin ; la section reste donc
+//  vide tant que ce lien manque. La porte de DÉPÔT, elle, n'existe toujours
+//  pas côté Mitarbeiter : un bouton « Unterweisung » dans Anträge reste un
+//  FAIL à instruire.
+// ============================================================
+async function sectionUnterweisungen(page, iso) {
+  return page.evaluate((iso) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const sec = [...document.querySelectorAll("section.sec")]
+      .find((s) => n((s.querySelector(".sec-n") || {}).textContent).startsWith("🛡"));
+    if (!sec) return { da: false };
+    const zeilen = [...sec.querySelectorAll(".sec-b .drow")].map((z) => ({
+      thema: n((z.querySelector(".b") || {}).textContent),
+      datum: n((z.querySelector(".mono") || {}).textContent),
+    }));
+    // La ligne du jour du geste, et dont le thème nomme l'Unterweisung
+    // (rz-vw-schulung pose « Sicherheitsunterweisung (UP) »).
+    const treffer = zeilen.find((z) => (z.datum === iso || z.datum.startsWith(iso)) && /unterweisung|\(UP\)/i.test(z.thema));
+    const b = sec.querySelector(".sec-b");
+    return { da: true, zeilen: zeilen.slice(0, 10), treffer: treffer || null, text: n(b ? b.innerText : "").slice(0, 200) };
+  }, iso);
+}
+
 async function boutonsAntraege(page) {
   return page.evaluate(() => [...document.querySelectorAll(".antr-btns button")]
     .map((b) => (b.innerText || "").replace(/\s+/g, " ").trim()).filter(Boolean));
@@ -120,39 +159,39 @@ export const probe = {
         const boutons = await boutonsAntraege(page);
         const porteUp = boutons.some((b) => /unterweisung/i.test(b));
 
-        // ② Le Profil (tab index 5) : la section « Meine Nachweise » et le
-        //    bloc « Meine Angaben » lisent `qualis`, jamais `vw.schulungen`
-        //    (voir l'en-tête). On scanne le texte visible du Profil pour le
-        //    terme administratif non traduit — sa présence ÉVENTUELLE serait
-        //    la vraie surprise, son absence confirme le code.
+        // ② Le Profil : la section « 🛡 MEINE UNTERWEISUNGEN & SCHULUNGEN »
+        //    (voir le bloc du 08.10 plus haut), et elle seule. Elle se remplit
+        //    par une requête : « wird geladen … » n'est pas une section vide.
         await maTabZu(page, MA_TAB_PROFIL);
         await warten(700);
-        const texteProfil = await texte(page);
-        const traceProfil = /Sicherheitsunterweisung/i.test(texteProfil);
+        let uw = await sectionUnterweisungen(page, iso);
+        // Le mot du chargement est traduit : on attend des lignes jusqu'à
+        // dix secondes, quel que soit le texte de la section.
+        for (let i = 0; i < 20 && uw.da && !(uw.zeilen || []).length; i++) {
+          await warten(500); uw = await sectionUnterweisungen(page, iso);
+        }
+        const traceProfil = !!uw.treffer;
+        const lu = { boutons_antraege: boutons, section_unterweisungen: uw, maId, datum: iso };
 
-        // Doctrine de la maison (_vt2609-kampagne.mjs l.12-15) : BLOCKED est
-        // le verdict qui nomme une porte absente — jamais un PASS fabriqué,
-        // jamais un FAIL qui accuserait l'app d'un manque qu'elle n'a jamais
-        // promis (voir precedent rz-frei-lnb.schirm.mjs). Un bouton UP trouvé
-        // à l'écran, ou une trace dans le Profil, contrediraient le code lu
-        // ci-dessus : ce serait alors un FAIL à instruire, jamais un PASS
-        // silencieux.
-        if (porteUp || traceProfil) {
-          gesteErgebnis(o, g, "FAIL",
-            { boutons_antraege: boutons, trace_dans_profil: traceProfil, maId, datum: iso },
-            `l'écran contredit le code lu avant d'écrire cette recette : ${porteUp ? "un bouton « Anträge » nomme l'Unterweisung" : ""}${porteUp && traceProfil ? " et " : ""}${traceProfil ? "le Profil porte la trace « Sicherheitsunterweisung »" : ""} — à instruire, pas à ignorer.`);
+        // Un bouton de dépôt « Unterweisung » dans Anträge contredirait le
+        // code (ANTRAG_META ne porte pas de clé « up ») : FAIL à instruire.
+        if (porteUp) {
+          gesteErgebnis(o, g, "FAIL", lu, "l'écran contredit le code lu avant d'écrire cette recette : un bouton « Anträge » nomme l'Unterweisung, à instruire, pas à ignorer.");
+          continue;
+        }
+        // L'homme relit SON Unterweisung du jour du geste dans son Profil.
+        if (traceProfil) {
+          gesteErgebnis(o, g, "PASS", lu);
           continue;
         }
 
-        gesteErgebnis(o, g, "BLOCKED",
-          { boutons_antraege: boutons, trace_dans_profil: traceProfil, maId, datum: iso },
-          `« Sicherheitsunterweisung (UP) » n'a AUCUNE porte côté Mitarbeiter, confirmé à l'écran : `
+        gesteErgebnis(o, g, "BLOCKED", lu,
+          `« Sicherheitsunterweisung (UP) » du ${iso} ne se relit pas côté Mitarbeiter : `
           + `Anträge n'ouvre que ${boutons.length} porte(s) (${boutons.join(" · ") || "aucune"}), aucune UP `
-          + `(ANTRAG_META, App.jsx l.8028-8042, ne porte pas la clé « up ») ; le Profil ne porte aucune trace `
-          + `de « Sicherheitsunterweisung » (sa section Nachweise lit \`qualis\`, jamais \`vw.schulungen\` — `
-          + `modules/einsatzsteuerung/logic.js l.1188-1200). Le même fait est déjà posé et relu côté `
-          + `Verwaltung par rz-vw-schulung.schirm.mjs (famille vw-schulung, Drehbuch l.169) : ce texte-ci et `
-          + `celui-là racontent le MÊME jour depuis deux profils, un seul porte une porte à l'écran.`);
+          + `(ANTRAG_META ne porte pas la clé « up ») ; la section 🛡 du Profil `
+          + (uw.da ? `dit « ${uw.text || "rien"} » (${(uw.zeilen || []).length} ligne(s), aucune du ${iso})` : "est absente de l'écran")
+          + `. Elle lit la table public.schulungen, qu'aucun écran n'écrit (constat BEFUNDE-AUDIT-6.jsonl du 08.10) ; `
+          + `le fait est posé et relu côté Verwaltung par rz-vw-schulung.schirm.mjs (famille vw-schulung).`);
       } catch (e) {
         gesteErgebnis(o, g, "FAIL", null, String((e && e.message) || e).slice(0, 200));
       }

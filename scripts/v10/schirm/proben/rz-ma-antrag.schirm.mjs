@@ -25,11 +25,46 @@
 import { gestenLesen, gesteErgebnis, warten } from "./_vt2609-kampagne.mjs";
 import {
   sessionMitarbeiter, maTabZu, klickIcone, modalDatum, modalSenden,
-  datumIso, ligneAntragMitarbeiter,
+  datumIso,
 } from "./_vt2609-antraege-gemeinsam.mjs";
 
 // App.jsx l.7806-7810 — l'icône est le SEUL repère universel du type.
 const ICONE = { krank: "🤒", urlaub: "🏖" };
+
+// 08.10.2026, audit du LAUF 3 (lot 6). `ligneAntragMitarbeiter` du module
+// partagé lit `document.querySelector(".antr-list")`, la PREMIÈRE liste : or
+// MaAntraege (App.jsx, vers l.20845) en rend deux, la réclamation de LN
+// (`data-testid="antr-ln-anfragen"`) AVANT les demandes de l'homme
+// (`data-testid="antr-meine"`). Chez un Sakra qui a une réclamation ouverte,
+// la relecture lisait la mauvaise liste. Elle rendait aussi la première ligne
+// qui porte la date, même si c'est l'autre type (un Urlaub et une
+// Krankmeldung du même jour) : l'idempotence concluait « déjà posé » sur la
+// mauvaise demande. Ici : la liste des demandes, et la ligne qui porte la
+// date ET l'icône.
+async function ligneMeine(page, iso, icone) {
+  return page.evaluate(({ iso, icone }) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const list = document.querySelector('.antr-list[data-testid="antr-meine"]');
+    if (!list) return { gefunden: false, grund: "aucune demande listée (« Noch keine Anträge »)" };
+    const zeilen = [...list.querySelectorAll(".antr-item")].map((it) => n(it.innerText));
+    const z = zeilen.find((t) => t.includes(iso) && t.includes(icone));
+    if (!z) return { gefunden: false, grund: "aucune ligne ne porte cette date avec cette icône", zeilen: zeilen.slice(0, 8) };
+    return { gefunden: true, iconeOk: true, texte: z.slice(0, 220) };
+  }, { iso, icone });
+}
+
+// La modale se ferme quand le dépôt est fait ; si elle reste ouverte, sa
+// phrase d'erreur (« Bitte Datum wählen. », refus de date) est le motif du
+// rouge (AntragModal, App.jsx vers l.21384).
+async function modaleFermee(page, sekunden = 8) {
+  for (let i = 0; i < sekunden * 2; i++) {
+    const offen = await page.evaluate(() => !!document.querySelector(".modal-bg .modal"));
+    if (!offen) return { ok: true };
+    await warten(500);
+  }
+  const phrase = await page.evaluate(() => { const m = document.querySelector(".modal-bg .modal"); return m ? (m.innerText || "").replace(/\s+/g, " ").slice(-200) : ""; });
+  return { ok: false, phrase };
+}
 
 export const probe = {
   nom: "rz-ma-antrag",
@@ -64,7 +99,7 @@ export const probe = {
 
         // Idempotence : un rejeu ou un agent concurrent sur le même profil
         // Mitarbeiter (contrat §piège) a pu déjà poser ce fait.
-        let lu = await ligneAntragMitarbeiter(page, iso, icone);
+        let lu = await ligneMeine(page, iso, icone);
         if (!lu.gefunden) {
           const ouvert = await klickIcone(page, ".antr-btns", icone);
           if (!ouvert) { gesteErgebnis(o, g, "BLOCKED", null, `porte « ${icone} » absente de l'écran Anträge`); continue; }
@@ -74,8 +109,16 @@ export const probe = {
           await warten(300);
           const envoye = await modalSenden(page);
           if (!envoye) { gesteErgebnis(o, g, "FAIL", null, "bouton d'envoi de la modale introuvable ou inactif"); continue; }
-          await warten(2000);
-          lu = await ligneAntragMitarbeiter(page, iso, icone);
+          const zu = await modaleFermee(page);
+          if (!zu.ok) {
+            gesteErgebnis(o, g, "FAIL", zu, `la modale reste ouverte après l'envoi : ${zu.phrase}`);
+            await page.evaluate(() => { const b = document.querySelector(".modal-bg .m-actions button.btn-ghost"); if (b) b.click(); }).catch(() => {});
+            continue;
+          }
+          await warten(1500);
+          // Relecture sur l'écran Anträge rouvert, pas sur la vue d'avant.
+          await maTabZu(page);
+          lu = await ligneMeine(page, iso, icone);
         }
         const ok = lu.gefunden && lu.iconeOk;
         gesteErgebnis(o, g, ok ? "PASS" : "FAIL", lu,
