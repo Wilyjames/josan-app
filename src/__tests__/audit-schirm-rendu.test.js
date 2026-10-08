@@ -552,6 +552,12 @@ describe("AUDIT · la portée du rendu hors ligne", () => {
       // covoiturage se tait (`KEIN_PLAN`) : un « 0 voiture » affirmerait un
       // plan qui n'existe pas. Il peint dès qu'une Schicht a son plan.
       "fahrgemeinschaft/FgSchichtIndikator",
+      // 08.10.2026 · lot 522 : la sentinelle du refus de `notify` rend null
+      // par dessein ; sa voix est un toast, posé quand `notifyForm.js` émet le
+      // refus. Sa contrepartie la monte et mesure le toast (phrase, motif,
+      // statut, silence après démontage) :
+      // modules/notifications/__tests__/lot522-notify-abweisung-gerendert.
+      "notifications/NotifyAbweisung",
     ];
     const vides = RAPPORT.filter((r) => r.art === "ok" && r.laenge === 0).map((r) => r.nom).sort();
     expect(vides,
