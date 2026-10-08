@@ -34,8 +34,9 @@
 // ============================================================
 import { naviZu } from "./_a9-navi.mjs";
 import { ORAKEL, KEYS, BAUSTELLE, anfang, zahl } from "./_vt2609-gemeinsam.mjs";
-import { rentabilitaetLesen, wirtschaftLesen, wirtschaftBaustelleWaehlen,
+import { rentabilitaetLesen, wirtschaftLesen,
   kraftstoffAnsichten, belegeSumme, gleichUeberall, lesung, lesungZahl } from "./_vt2609-leser.mjs";
+import { waehlen } from "./_hauswahl.mjs";
 
 /** Le témoin NÉGATIF du cahier : B04 est le chantier déficitaire, et son
  *  résultat (−1 943,72 €) est le nombre le plus facile à confondre d'un écran
@@ -84,22 +85,23 @@ export const probe = {
     if (nav1.ok) {
       await o.attendre(2000);
       // La période « Jahr » : l'oracle `statistik` est calculé sur l'année.
+      // AUDIT 8, 08.10.2026 : la période se pose sur le `PeriodSwitch` de
+      // StatistikBereich.jsx l.204 (quatre boutons dans `.st-period .seg`,
+      // le quatrième est « Jahr »), jamais sur le premier « Jahr » de la
+      // page ; il n'y a aucun <select> de période. Elle est RELUE ensuite.
       const periode = await page.evaluate(() => {
-        const b = [...document.querySelectorAll("button, .seg button, .tabs button")]
-          .find((x) => /^Jahr$/i.test((x.innerText || "").trim()));
-        if (b) { b.click(); return "Jahr (bouton)"; }
-        const sel = [...document.querySelectorAll("select")]
-          .find((s) => [...s.options].some((op) => /jahr/i.test(op.textContent + op.value)));
-        if (sel) {
-          const op = [...sel.options].find((x) => /jahr/i.test(x.textContent + x.value));
-          const set = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
-          set.call(sel, op.value); sel.dispatchEvent(new Event("change", { bubbles: true }));
-          return "Jahr (select)";
-        }
-        return null;
+        const bs = [...document.querySelectorAll(".st-period .seg button")];
+        if (bs.length !== 4) return { gesetzt: false, grund: `PeriodSwitch introuvable ou inattendu : ${bs.length} bouton(s)` };
+        if (!bs[3].classList.contains("on")) bs[3].click();
+        return { gesetzt: true, text: (bs[3].innerText || "").trim() };
       });
-      o.mesure("periode", periode);
       await o.attendre(1500);
+      const periodeOn = await page.evaluate(() => {
+        const bs = [...document.querySelectorAll(".st-period .seg button")];
+        return bs.length === 4 && bs[3].classList.contains("on");
+      });
+      o.mesure("periode", { ...periode, on: periodeOn });
+      o.ok(periodeOn, `la période « Jahr » est posée et relue sur le PeriodSwitch${periodeOn ? "" : `, motif : ${periode.grund || "le bouton ne porte pas « on »"}`}`);
       rent = await rentabilitaetLesen(page);
       o.mesure("rentabilitaet_kopf", rent && { kopf: rent.kopf, spalten: rent.spalten, zeilen: rent.zeilen.length });
       o.ok(!!rent, "le tableau Rentabilität je Baustelle est rendu et ses colonnes se nomment");
@@ -115,10 +117,32 @@ export const probe = {
     const wisJeKey = {};
     if (nav2.ok) {
       await o.attendre(1500);
+      // AUDIT 8 : la vue Wirtschaft porte son propre PeriodSwitch (DefizitTab,
+      // StatistikBereich.jsx l.1725) ; on y relit « Jahr » avant de comparer.
+      const jahrW = await page.evaluate(() => {
+        const bs = [...document.querySelectorAll(".st-period .seg button")];
+        if (bs.length !== 4) return { da: false };
+        if (!bs[3].classList.contains("on")) bs[3].click();
+        return { da: true };
+      });
+      await o.attendre(1200);
+      if (jahrW.da) {
+        const on = await page.evaluate(() => {
+          const bs = [...document.querySelectorAll(".st-period .seg button")];
+          return bs.length === 4 && bs[3].classList.contains("on");
+        });
+        o.mesure("periode_wirtschaft", { da: true, on });
+        o.ok(on, "Wirtschaft : la période « Jahr » est posée et relue");
+      } else o.mesure("periode_wirtschaft", jahrW);
       for (const k of KEYS) {
         const name = BAUSTELLE[k];
-        const wahl = await wirtschaftBaustelleWaehlen(page, name);
-        if (!wahl) { o.ohneMessung(`Wirtschaft : « ${name} » n'est pas offert dans wirtschaft.baustelle-wahl — rien à relire pour ce chantier`); continue; }
+        // AUDIT 8, 08.10.2026 : l'option porte le nom EXACT de la Baustelle
+        // (Wirtschaft.jsx l.303). `wirtschaftBaustelleWaehlen` cliquait la
+        // première option qui CONTIENT le nom (« Baustelle 1 » prendrait
+        // « Baustelle 10 ») ; le sélecteur de la maison exige l'égalité et
+        // relit le bouton après le clic.
+        const wahl = await waehlen(page, o, "wirtschaft.baustelle-wahl", name, { genau: true, marke: `wirtschaft_${k}` });
+        if (!wahl.ok) { o.ohneMessung(`Wirtschaft : « ${name} » n'a pas pu être choisi dans wirtschaft.baustelle-wahl, motif : ${wahl.grund}`); continue; }
         await o.attendre(900);
         const lu = await wirtschaftLesen(page);
         if (!lu.presente) { o.ohneMessung(`Wirtschaft : la carte de « ${name} » n'est pas rendue (wirtschaft.vollstaendigkeit absent)`); continue; }

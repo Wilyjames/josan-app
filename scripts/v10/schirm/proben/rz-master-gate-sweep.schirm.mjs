@@ -40,6 +40,10 @@ import { readFileSync } from "node:fs";
 import { fileURLToPath } from "node:url";
 import { naviZu } from "./_a9-navi.mjs";
 import { anfang } from "./_vt2609-gemeinsam.mjs";
+// AUDIT 8, 08.10.2026 : les deux filtres de chaque section sont des JosanWahl
+// (GateSweepTafel.jsx, clause 459), plus des <select>. Le geste passe par le
+// sélecteur de la maison.
+import { waehlen } from "./_hauswahl.mjs";
 
 const lis = (rel) => JSON.parse(readFileSync(fileURLToPath(new URL(rel, import.meta.url)), "utf8"));
 const GATE = lis("../../../../src/diagnose/gate-sweep.json");
@@ -58,7 +62,10 @@ const sektionLesen = (page, titel) => page.evaluate((titel) => {
     .find((x) => nu((x.querySelector(".sec-t") || {}).innerText).includes(titel));
   if (!s) return { da: false };
   const erste = s.querySelector(".sec-b .kf-item-z");
-  const zahlen = erste ? [...erste.querySelectorAll("span")].map((x) => nu(x.innerText)) : [];
+  // Les compteurs sont les ENFANTS DIRECTS de la ligne (un span par compteur,
+  // GateSweepTafel.jsx) : `querySelectorAll("span")` compterait aussi un span
+  // imbriqué un jour, et décalerait tous les rangs.
+  const zahlen = erste ? [...erste.children].filter((x) => x.tagName === "SPAN").map((x) => nu(x.innerText)) : [];
   const kopf = nu((s.querySelector(".sec-act") || {}).innerText);
   return {
     da: true,
@@ -67,27 +74,28 @@ const sektionLesen = (page, titel) => page.evaluate((titel) => {
     zaehler: zahlen,
     zeilen: s.querySelectorAll("table.tbl tbody tr").length,
     spalten: s.querySelectorAll("table.tbl thead th").length,
-    selects: [...s.querySelectorAll("select")].map((x) => x.options.length),
+    // Les listes de choix de la section, sous leurs deux formes possibles.
+    selects: s.querySelectorAll("select, .jw-knopf").length,
     weitere: nu((s.querySelector(".sec-b .fns:last-of-type") || {}).innerText),
   };
 }, titel);
 
-/** Poser un <select> de la section comme un doigt le ferait : le setter natif
- *  puis l'événement, sinon React ne voit rien passer (idiome de la maison,
- *  r01-a12 et r07-a1). Un geste par appel : on pose ICI, on mesure APRÈS. */
-const filterSetzen = (page, titel, index, wert) => page.evaluate((titel, index, wert) => {
-  const nu = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  const s = [...document.querySelectorAll("section.sec")]
-    .find((x) => nu((x.querySelector(".sec-t") || {}).innerText).includes(titel));
-  if (!s) return false;
-  const el = s.querySelectorAll("select")[index];
-  if (!el) return false;
-  if (![...el.options].some((o) => o.value === wert)) return false;
-  const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
-  setter.call(el, wert);
-  el.dispatchEvent(new Event("change", { bubbles: true }));
-  return true;
-}, titel, index, wert);
+/** Poser un filtre de la section. AUDIT 8, 08.10.2026 : les deux filtres sont
+ *  des JosanWahl (GateSweepTafel.jsx l.88 et l.204) ; le setter de
+ *  `HTMLSelectElement` ne trouvait plus de balise et rendait false à chaque
+ *  appel. On choisit l'option par son TEXTE affiché, en égalité stricte
+ *  (le module, le profil et « PASS » s'affichent tels que le registre les
+ *  écrit), ou par son RANG pour « Alle … » (rang 0, libellé traduit).
+ *  Un geste par appel : on pose ICI, on mesure APRÈS. Rend un booléen, et
+ *  le motif d'un refus part dans les mesures. */
+const filterSetzen = async (page, o, titel, index, texte) => {
+  const r = await waehlen(page, o,
+    { innerhalb: { sel: "section.sec", textSel: ".sec-t", text: titel, genau: false }, index },
+    texte === "" ? 0 : texte,
+    { genau: true, marke: `${titel}_${index}` });
+  if (!r.ok) o.mesure(`filtre_refuse_${index}`, { titel, texte, grund: r.grund });
+  return r.ok;
+};
 
 /** « 459 » se lit dans « Tore: 459 » quelle que soit la langue du compte. */
 const zahlAus = (txt) => {
@@ -128,7 +136,7 @@ async function gateSweep(page, o) {
   const module = [...new Set(GATE.tore.map((t) => t.modul))];
   const probe = module.includes("kraftstoff") ? "kraftstoff" : module[0];
   const sollZeilen = Math.min(MAX_ZEILEN, GATE.tore.filter((t) => t.modul === probe).length);
-  const gesetzt = await filterSetzen(page, TITEL_GATE, 0, probe);
+  const gesetzt = await filterSetzen(page, o, TITEL_GATE, 0, probe);
   await o.attendre(600);
   const nach = await sektionLesen(page, TITEL_GATE);
   o.mesure("gate_filter", { probe, sollZeilen, gesetzt, gelesen: nach.zeilen });
@@ -137,7 +145,7 @@ async function gateSweep(page, o) {
   await page.screenshot({ path: "v10-rz-master-gate-sweep.jpeg" });
 
   // On rend l'écran tel qu'on l'a trouvé : aucun filtre laissé posé.
-  await filterSetzen(page, TITEL_GATE, 0, "");
+  await filterSetzen(page, o, TITEL_GATE, 0, "");
   await o.attendre(400);
 }
 
@@ -151,7 +159,18 @@ async function seitenAbdeckung(page, o) {
   if (!s.da) return;
 
   const soll = ABDECKUNG.summe;
-  const paare = erwartet(s.zaehler, [soll.seiten, soll.funktionen, soll.pass, soll.quote, soll.nichtGespielt]);
+  // AUDIT 8, 08.10.2026 : la ligne des compteurs n'a PAS cinq places fixes.
+  // Entre « Funktionen » et « PASS », GateSweepTafel.jsx l.191 à l.199 insère
+  // « aus der Abbildung » et « nach der Abbildung » quand le registre les
+  // porte (il les porte : 469 et 296). Lus par rang, les trois derniers
+  // compteurs comparaient PASS à 469 et le taux à 296. Le compteur PASS
+  // s'écrit par une constante non traduite (PASS_WORT) : il sert de repère,
+  // et le taux puis « nicht gespielt » le suivent toujours.
+  const iPass = s.zaehler.findIndex((z) => /^PASS\s*:/.test(z));
+  const lus = iPass >= 0
+    ? [s.zaehler[0], s.zaehler[1], s.zaehler[iPass], s.zaehler[iPass + 1], s.zaehler[iPass + 2]]
+    : [s.zaehler[0], s.zaehler[1], undefined, undefined, undefined];
+  const paare = erwartet(lus, [soll.seiten, soll.funktionen, soll.pass, soll.quote, soll.nichtGespielt]);
   o.mesure("seiten_zaehler", paare);
   o.ok(stimmt(paare),
     `les cinq compteurs de l'écran sont ceux du registre (pages ${soll.seiten}, fonctions ${soll.funktionen}, `
@@ -164,7 +183,7 @@ async function seitenAbdeckung(page, o) {
   const profile = [...new Set(ABDECKUNG.zeilen.map((z) => z.profil))];
   const pProbe = profile.includes("kraftstoff") ? "kraftstoff" : profile[0];
   const sollProfil = Math.min(MAX_ZEILEN, ABDECKUNG.zeilen.filter((z) => z.profil === pProbe).length);
-  const gesetztP = await filterSetzen(page, TITEL_SEITEN, 0, pProbe);
+  const gesetztP = await filterSetzen(page, o, TITEL_SEITEN, 0, pProbe);
   await o.attendre(600);
   const nachP = await sektionLesen(page, TITEL_SEITEN);
   o.mesure("seiten_filter_profil", { pProbe, sollProfil, gesetztP, gelesen: nachP.zeilen });
@@ -174,7 +193,7 @@ async function seitenAbdeckung(page, o) {
   // Filtre par résultat, sur le même profil : c'est la colonne Result du
   // bloc BE, celle qui vient des registres de la campagne.
   const sollPass = Math.min(MAX_ZEILEN, ABDECKUNG.zeilen.filter((z) => z.profil === pProbe && z.result === "PASS").length);
-  const gesetztR = await filterSetzen(page, TITEL_SEITEN, 1, "PASS");
+  const gesetztR = await filterSetzen(page, o, TITEL_SEITEN, 1, "PASS");
   await o.attendre(600);
   const nachR = await sektionLesen(page, TITEL_SEITEN);
   o.mesure("seiten_filter_result", { pProbe, sollPass, gesetztR, gelesen: nachR.zeilen });
@@ -182,9 +201,9 @@ async function seitenAbdeckung(page, o) {
     `le filtre « PASS » sur « ${pProbe} » rend les ${sollPass} fonctions vertes du registre — lu ${nachR.zeilen}`);
   await page.screenshot({ path: "v10-rz-master-seiten-abdeckung.jpeg" });
 
-  await filterSetzen(page, TITEL_SEITEN, 1, "");
+  await filterSetzen(page, o, TITEL_SEITEN, 1, "");
   await o.attendre(300);
-  await filterSetzen(page, TITEL_SEITEN, 0, "");
+  await filterSetzen(page, o, TITEL_SEITEN, 0, "");
   await o.attendre(300);
 }
 

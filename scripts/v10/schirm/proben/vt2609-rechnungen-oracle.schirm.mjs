@@ -19,6 +19,7 @@
 // ============================================================
 import { naviZu } from "./_a9-navi.mjs";
 import { ORAKEL, DATENSATZ, KEYS, BAUSTELLE, eur, norm, anfang, seitenText } from "./_vt2609-gemeinsam.mjs";
+import { monatSetzen } from "./_hauswahl.mjs";
 
 const RECHNUNGEN = DATENSATZ.rechnungen || [];
 
@@ -29,18 +30,27 @@ const betragMuster = (n) => {
   return `(?:${mitPunkt}|${ganz}),${dez}[   ]*€`;
 };
 
-/** Kosten & Erlöse : mode Monat, mois `mk`, onglet Baustellen. */
-const monatWaehlen = (page, mk) => page.evaluate((mk) => {
-  const b = [...document.querySelectorAll(".seg2 button")].find((x) => /^Monat$/.test((x.innerText || "").trim()));
-  if (b && !b.classList.contains("on")) b.click();
-  const sel = [...document.querySelectorAll("select.inp")].find((s) => [...s.options].some((op) => op.value === mk));
-  if (!sel) return { select: false, optionen: [...document.querySelectorAll("select.inp")].map((s) => [...s.options].map((op) => op.value).slice(0, 12)) };
-  const set = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
-  set.call(sel, mk); sel.dispatchEvent(new Event("change", { bubbles: true }));
-  const t = [...document.querySelectorAll(".seg2 button")].find((x) => /^Baustellen$/.test((x.innerText || "").trim()));
-  if (t && !t.classList.contains("on")) t.click();
-  return { select: true, wert: sel.value };
-}, mk);
+/** Kosten & Erlöse : mode Monat, mois `mk`, onglet Baustellen.
+ *  AUDIT 8, 08.10.2026 : le mois de FinanzenView (App.jsx l.16708) est une
+ *  JosanWahl dont l'option porte `monthLabel(m)` et la valeur `m` ; la
+ *  recherche de `select.inp` ne trouvait plus rien et chaque mois sortait
+ *  `select: false`, si bien qu'aucune Rechnung n'était jamais cherchée. Le
+ *  mois se pose par `monatSetzen` (libellé recalculé, égalité stricte), dans
+ *  la barre `.plan-toolbar` dont c'est la seule liste en mode Monat. */
+async function monatWaehlen(page, o, mk) {
+  await page.evaluate(() => {
+    const b = [...document.querySelectorAll(".plan-toolbar .seg2 button")].find((x) => /^Monat$/.test((x.innerText || "").trim()));
+    if (b && !b.classList.contains("on")) b.click();
+  });
+  await o.attendre(600);
+  const r = await monatSetzen(page, o, { innerhalb: ".plan-toolbar", index: 0 }, mk);
+  if (!r.ok) return { select: false, art: r.art, grund: r.grund };
+  await page.evaluate(() => {
+    const t = [...document.querySelectorAll(".plan-toolbar .seg2 button")].find((x) => /^Baustellen$/.test((x.innerText || "").trim()));
+    if (t && !t.classList.contains("on")) t.click();
+  });
+  return { select: true, art: r.art, wert: r.text, marke: r.marke };
+}
 
 /** Les lignes de la Rentabilität : nom, classe de la ligne (st-neg = défizit). */
 const rentabZeilen = (page) => page.evaluate(() => {
@@ -65,7 +75,9 @@ export const probe = {
     await o.attendre(2000);
     const gesehen = {};
     for (const mk of [...ORAKEL.periode.monate].reverse()) {
-      const w = await monatWaehlen(page, mk);
+      const w = await monatWaehlen(page, o, mk);
+      // Un mois que la liste n'offre pas reste une MESURE (son motif est dans
+      // `w.grund`), comme avant : la recette ne juge que les Rechnungen.
       o.mesure(`monat_${mk}`, w);
       if (!w.select) continue;
       await o.attendre(1500);
@@ -92,8 +104,19 @@ export const probe = {
     o.ok(nav2.ok, `écran Rentabilität je Baustelle atteint${nav2.ok ? "" : " — " + nav2.grund}`);
     if (!nav2.ok) return;
     await o.attendre(2000);
-    await page.evaluate(() => { const b = [...document.querySelectorAll("button")].find((x) => /^Jahr$/i.test((x.innerText || "").trim())); if (b) b.click(); });
+    // AUDIT 8 : « Jahr » se pose sur le PeriodSwitch (StatistikBereich.jsx
+    // l.204, quatrième bouton de `.st-period .seg`), pas sur le premier bouton
+    // « Jahr » de la page, et il se relit.
+    await page.evaluate(() => {
+      const bs = [...document.querySelectorAll(".st-period .seg button")];
+      if (bs.length === 4 && !bs[3].classList.contains("on")) bs[3].click();
+    });
     await o.attendre(1200);
+    const jahrOn = await page.evaluate(() => {
+      const bs = [...document.querySelectorAll(".st-period .seg button")];
+      return bs.length === 4 && bs[3].classList.contains("on");
+    });
+    o.ok(jahrOn, "la période « Jahr » est posée et relue sur le PeriodSwitch de la Rentabilität");
     const vorschlag = await page.evaluate(() => [...document.querySelectorAll("section.sec .sec-t")].some((t) => /RECHNUNGEN — LEISTUNGSZEITRAUM/.test(t.innerText || "")));
     o.mesure("vorschlag_section", vorschlag);
     o.ok(!vorschlag, "sans Rechnungsausgang chargé, la section « RECHNUNGEN — LEISTUNGSZEITRAUM (VORSCHLAG) » ne se rend pas (elle ne lit que le register, jamais les Rechnungen manuelles)");

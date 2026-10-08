@@ -17,6 +17,16 @@ import { monatSuchenNachLabel, monatFehlschlagSatz } from "../lohn-monat-suchen.
 // `_vt2609-leser.mjs` : `vt2609-gleich-ueberall` relit la meme ligne, et un
 // seul lecteur suit l ecran quand son ancre bouge.
 import { lmZeileLesen } from "./_vt2609-leser.mjs";
+import { monatMarken } from "./_hauswahl.mjs";
+
+/** Le motif du libellé d'un mois, sous les six langues de la maison ; repli
+ *  sur l'allemand si l'ICU n'en rend aucune. Ancré des deux côtés : « Mai
+ *  2026 » ne doit pas se lire dans un autre libellé. */
+const monatMuster = (monat) => {
+  const marken = monatMarken(monat);
+  const alle = marken.length ? marken : [moisLabel(monat)];
+  return new RegExp("^(?:" + alle.map((m) => m.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")).join("|") + ")$", "i");
+};
 
 const ORAKEL = JSON.parse(readFileSync(fileURLToPath(new URL("../../../../src/__tests__/vt2609/welt/orakel.json", import.meta.url)), "utf8"));
 const DATENSATZ = JSON.parse(readFileSync(fileURLToPath(new URL("../../../../src/__tests__/vt2609/welt/datensatz.json", import.meta.url)), "utf8"));
@@ -26,7 +36,15 @@ const MONATE = ORAKEL.periode.monate; // ["2026-09", "2026-10"] — jamais recop
 // L'écran écrit « 2915,20 € » (sans séparateur de milliers) et « −25,00 € » (signe moins typographique).
 const eur = (n) => new Intl.NumberFormat("de-DE", { style: "currency", currency: "EUR", useGrouping: false }).format(Number(n));
 const norm = (t) => String(t || "").replace(/[\s  ]+/g, " ").trim();
+// AUDIT 8, 08.10.2026 : l'écran écrit le signe par `minus()` (LohnBereich.jsx
+// l.166, U+2212), `Intl` par le trait d'union ; un versement négatif ne
+// s'égalait jamais. Les deux côtés passent par la même graphie.
+const zeichen = (t) => norm(t).replace(/[−–]/g, "-");
 const sansSigne = (t) => norm(t).replace(/^[−-]\s*/, "");
+// AUDIT 8 : la cellule « Abzüge » porte, sous son total, une ligne par
+// retenue dès qu'il y en a deux (LohnBereich.jsx l.1164, S52). Le total est
+// la PREMIÈRE ligne de la cellule ; la cellule entière ne s'égale plus.
+const ersteZeile = (t) => String(t || "").split(/\n/)[0];
 /** « 2026-09 » → « September 2026 » — le libellé que la barre des mois affiche. */
 const moisLabel = (cle) => {
   const [jj, mm] = cle.split("-").map(Number);
@@ -59,10 +77,10 @@ async function moisPruefen(page, o, monat, label) {
     const aus = eur(ORAKEL.auszahlung[id][monat]);
     o.ok(Array.isArray(ligne) && ligne.length >= 8, `${nom} · ${monat} : la ligne du Lohn-Monat porte ses colonnes (lu ${ligne ? ligne.length : "aucune ligne"})`);
     if (!Array.isArray(ligne)) continue;
-    o.ok(norm(ligne[5]) === norm(brutto), `${nom} · ${monat} : Brutto = ${brutto} (oracle) — lu ${ligne[5]}`);
-    o.ok(norm(ligne[7]) === norm(aus), `${nom} · ${monat} : Auszahlung = ${aus} (oracle) — lu ${ligne[7]}`);
+    o.ok(zeichen(ligne[5]) === zeichen(brutto), `${nom} · ${monat} : Brutto = ${brutto} (oracle) — lu ${ligne[5]}`);
+    o.ok(zeichen(ligne[7]) === zeichen(aus), `${nom} · ${monat} : Auszahlung = ${aus} (oracle) — lu ${ligne[7]}`);
     const abz = abzugFuerMonat(id, monat);
-    if (abz) o.ok(sansSigne(ligne[6]) === norm(eur(abz)), `${nom} · ${monat} : Abzüge = ${eur(abz)} (oracle) — lu ${ligne[6]}`);
+    if (abz) o.ok(sansSigne(ersteZeile(ligne[6])) === norm(eur(abz)), `${nom} · ${monat} : Abzüge = ${eur(abz)} (oracle) — lu ${ligne[6]}`);
   }
 }
 
@@ -80,6 +98,9 @@ export const probe = {
     o.ok(nav.ok, `écran Lohn (automatisch) atteint${nav.ok ? "" : " — " + nav.grund}`);
     if (!nav.ok) return;
     await o.attendre(1800);
-    for (const monat of MONATE) await moisPruefen(page, o, monat, new RegExp(moisLabel(monat)));
+    // AUDIT 8 : le libellé du mois est `monthLabel` dans la langue du POSTE
+    // (Wortlaut 208) ; les six écritures de la maison sont acceptées, par la
+    // même formule que l'écran (_hauswahl.mjs, monatMarken).
+    for (const monat of MONATE) await moisPruefen(page, o, monat, monatMuster(monat));
   },
 };

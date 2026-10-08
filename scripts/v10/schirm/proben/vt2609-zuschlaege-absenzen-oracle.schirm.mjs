@@ -87,7 +87,20 @@ async function moisPruefen(page, o, monat, label) {
       for (const [art, betrag] of Object.entries(Z[id])) {
         const wort = art.split(" ")[0];
         o.ok(det.includes(wort), `${nom} · ${monat} : la Lohnart « ${wort} » est nommée dans le détail`);
-        o.ok(det.includes(norm(eur(betrag))), `${nom} · ${monat} : « ${wort} » porte ${eur(betrag)} (oracle)`);
+        // AUDIT 8, 08.10.2026 : le détail déplié écrit la majoration PAR
+        // EINSATZ (LohnBereich.jsx l.1226 : `${nom} ${eur(z.eur)}` sur chaque
+        // ligne lm-det), jamais le total du mois que l'oracle porte. Un homme
+        // qui a deux Einsätze majorés dans le mois montre deux montants dont
+        // aucun n'égale le total. La lecture additionne donc les montants que
+        // le détail écrit derrière ce nom de Lohnart ; le chiffre attendu ne
+        // change pas.
+        const esc = wort.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+        const lus = [...det.matchAll(new RegExp(`${esc} (\\d+(?:\\.\\d{3})*,\\d{2}) ?€`, "g"))]
+          .map((m) => Number(m[1].replace(/\./g, "").replace(",", ".")));
+        const summeLu = Math.round(lus.reduce((s, v) => s + v, 0) * 100) / 100;
+        o.mesure(`detail_${monat}_${id}_${wort}`, { lus, summeLu, oracle: betrag });
+        o.ok(det.includes(norm(eur(betrag))) || gleich(summeLu, Number(betrag)),
+          `${nom} · ${monat} : « ${wort} » porte ${eur(betrag)} (oracle), lu ${lus.length} montant(s), somme ${summeLu}`);
       }
     }
   }

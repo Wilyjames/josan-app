@@ -23,24 +23,33 @@ export const probe = {
   origine: "VT2609 · departage du befund « la colonne Lohn de la rentabilite est a zero »",
   joue: async (page, o) => {
     if (!(await anfang(page, o))) { o.ok(false, "session absente"); return; }
-    let nav = await naviZu(page, o, "STEUERUNG", "Monat & Statistik");
-    if (!nav.ok) nav = await naviZu(page, o, "FINANZEN", "Monat & Statistik");
-    o.ok(nav.ok, `ecran Statistik atteint${nav.ok ? "" : " — " + (nav.grund || nav.aktiv)}`);
+    // AUDIT 8, 08.10.2026 : la ligne « Summe » à étiquettes `data-lbl` vit
+    // dans `RentabilitaetTab` (StatistikBereich.jsx l.1220), que le menu
+    // ouvre par STATISTIK › « Rentabilität je Baustelle » (App.jsx l.3383,
+    // vue `rentab`). L'ancien chemin, STEUERUNG › « Monat & Statistik », puis
+    // le premier bouton qui porte « Rentabilit », ouvrait l'onglet « renta »
+    // de l'écran legacy (App.jsx l.16983) : des tables PRO FUNKTION, PRO
+    // KUNDE, PRO BAUSTELLE, sans ligne « Summe » ni `data-lbl`. La lecture
+    // rendait toujours « ligne absente ». Le vieux chemin reste en repli, et
+    // le chemin pris est mesuré.
+    let nav = await naviZu(page, o, "STATISTIK", "Rentabilität je Baustelle");
+    let weg = "STATISTIK › Rentabilität je Baustelle";
+    if (!nav.ok) { nav = await naviZu(page, o, "STEUERUNG", "Monat & Statistik"); weg = "STEUERUNG › Monat & Statistik"; }
+    if (!nav.ok) { nav = await naviZu(page, o, "FINANZEN", "Monat & Statistik"); weg = "FINANZEN › Monat & Statistik"; }
+    o.mesure("weg", weg);
+    o.ok(nav.ok, `ecran Statistik atteint${nav.ok ? ` (${weg})` : " — " + (nav.grund || nav.aktiv)}`);
     if (!nav.ok) return;
-    await warten(2500);
-
-    // l'onglet de rentabilite, quel que soit son libelle traduit : on vise le
-    // bouton qui porte le mot, sinon on reste ou l'on est.
-    await page.evaluate(() => {
-      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const b = [...document.querySelectorAll("button")].find((x) => /Rentabilit/i.test(n(x.innerText)));
-      if (b) b.click();
-    });
     await warten(2500);
 
     const vu = await page.evaluate(() => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const tr = [...document.querySelectorAll("tr")]
+      // La ligne se cherche DANS la table de rentabilité (son en-tête porte
+      // Erlös, Lohn et Kraftstoff, comme `rentabilitaetLesen`), jamais dans
+      // le premier `tr` de la page qui commence par « Summe ».
+      const re = /Baustelle.*Erl.s.*Lohn.*Kraftstoff/i;
+      const t = [...document.querySelectorAll("table")]
+        .find((x) => re.test(((x.querySelector("thead") || {}).innerText) || ""));
+      const tr = t && [...t.querySelectorAll("tr")]
         .find((x) => /^Summe/i.test(n((x.querySelector("td") || {}).innerText || "")));
       const cellules = tr ? [...tr.querySelectorAll("td")].map((td) => ({
         lbl: td.getAttribute("data-lbl"), texte: n(td.innerText) })) : null;

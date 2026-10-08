@@ -24,7 +24,13 @@ import { assurerAdministrator, naviZu, aufDerMaison } from "./_a9-navi.mjs";
 import { DATENSATZ, KEYS, BAUSTELLE } from "./_vt2609-gemeinsam.mjs";
 // CLAUSE 459 — le selecteur de la maison : il lit la FORME de la liste de
 // choix et joue le geste de cette forme, en le NOMMANT dans son verdict.
-import { wocheLesen, wocheSetzen, waehlen, wahlOptionenLesen } from "./_hauswahl.mjs";
+import { wocheLesen, wocheSetzen, monatMarken } from "./_hauswahl.mjs";
+// AUDIT 8, 08.10.2026 : le Lohn-Monat (App.jsx LohnMonatView l.16100) choisit
+// son mois par une BARRE `.mp` (‹ libellé ›), jamais par un <select> ; la
+// recherche de `select` rendait toujours « aucun sélecteur », et le mois
+// n'était jugé présent que si son nom traînait quelque part dans la page.
+// La barre se parcourt par l'outil commun du Lohn.
+import { monatSuchenNachLabel } from "../lohn-monat-suchen.mjs";
 
 const MA = DATENSATZ.mitarbeiter.map((m) => m.name);
 const BAUSTELLEN_ALLE = KEYS.map((k) => BAUSTELLE[k]);
@@ -109,25 +115,22 @@ export const probe = {
     const n3 = await naviZu(page, o, "VERWALTUNG", "Lohn-Monat");
     o.ok(n3.ok, "écran Lohn-Monat atteint");
     await o.attendre(1800);
-    const moisOk = await page.evaluate((mk) => {
-      const sel = [...document.querySelectorAll("select")].find((s) => [...s.options].some((op) => new RegExp(mk).test(op.textContent + op.value)));
-      if (!sel) return { ok: false, grund: `aucun sélecteur de mois avec ${mk}` };
-      const op = [...sel.options].find((x) => new RegExp(mk).test(x.textContent + x.value));
-      const setter = Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set;
-      setter.call(sel, op.value); sel.dispatchEvent(new Event("change", { bubbles: true }));
-      return { ok: true, libelle: op.textContent };
-    }, MOIS1);
-    o.mesure("lohnmonat_premier_mois", moisOk);
-    await o.attendre(1800);
-    const tLohn = await texte(page);
-    const maLohn = MA.filter((m) => tLohn.includes(m.split(" ")[0]));
-    o.mesure("lohnmonat_vt2609", maLohn);
-    // Le mois se choisit dans une BARRE de mois, pas un <select> : le premier
-    // mois de la période est le mois courant du monde, il suffit qu'il soit
-    // écrit à l'écran (libellé allemand OU clé ISO).
     const moisLibelle = new Intl.DateTimeFormat("de-DE", { month: "long", year: "numeric" })
       .format(new Date(Date.UTC(Number(MOIS1.slice(0, 4)), Number(MOIS1.slice(5, 7)) - 1, 1)));
-    const moisPresent = moisOk.ok || new RegExp(`${moisLibelle}|${MOIS1}`).test(tLohn);
+    const marken = monatMarken(MOIS1);
+    const muster = new RegExp("^(?:" + (marken.length ? marken : [moisLibelle]).join("|") + ")$", "i");
+    const moisOk = await monatSuchenNachLabel(page, o, muster);
+    o.mesure("lohnmonat_premier_mois", moisOk);
+    await o.attendre(1800);
+    // Les noms se lisent ENTIERS dans les lignes `tr.lm-row` du tableau
+    // (App.jsx l.16151), pas par le prénom seul n'importe où dans la page :
+    // « Jonas » se lirait dans un menu, un fil ou un toast.
+    const lignes = await page.evaluate(() => [...document.querySelectorAll("tr.lm-row")]
+      .map((r) => (((r.querySelector("td") || {}).innerText) || "").replace(/\s+/g, " ").trim()));
+    const maLohn = MA.filter((m) => lignes.some((l) => l.includes(m)));
+    o.mesure("lohnmonat_vt2609", maLohn);
+    // Le mois est PRÉSENT quand la barre s'est posée dessus et le relit.
+    const moisPresent = !!moisOk.trouve;
     o.ok(moisPresent && maLohn.length >= seuil(MA.length, 2 / 3), `Lohn-Monat ${moisLibelle} : les Mitarbeiter VT2609 y ont une ligne (mois ${moisPresent ? "à l'écran" : "ABSENT"}, vus : ${maLohn.length}/${MA.length})`);
 
     // ④ Rentabilité : les sept Baustellen du monde et leur Erlös

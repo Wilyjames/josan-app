@@ -30,7 +30,10 @@ export const probe = {
     if (!K || !K.seme) {
       // Le sol ne porte pas encore les conditions datées du lauf : le dire est
       // la seule chose vraie ici (clause « source absente ≠ zéro »).
-      o.ok(true, "state:lohnkonditionen ne porte aucune condition vt2609-* — le complément de stock n'est pas encore fusionné sur le staging (rapport l3-welt §pas_fait) ; sonde BLOCKED honnêtement, rien à comparer à l'écran");
+      // AUDIT 8, 08.10.2026 : ce constat sortait par `o.ok(true, …)`, un VERT
+      // sur une donnée absente, alors que la phrase même dit BLOCKED. Il passe
+      // par le troisième état du cadre, ni vert ni rouge (schirm.mjs l.1201).
+      o.ohneMessung("state:lohnkonditionen ne porte aucune condition vt2609-* — le complément de stock n'est pas encore fusionné sur le staging (rapport l3-welt §pas_fait) ; sonde BLOCKED honnêtement, rien à comparer à l'écran");
       return;
     }
     const nav = await naviZu(page, o, "VERWALTUNG", "Stundenlöhne");
