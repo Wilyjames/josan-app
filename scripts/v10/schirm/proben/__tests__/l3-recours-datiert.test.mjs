@@ -514,4 +514,156 @@ describe("LAUF 3 · les deux recours hors fenêtre refusent avant d'agir", () =>
     const src = sourceDe("rz-frei-master") || "";
     expect(src).not.toContain("const horsFenster");
   });
+
+  it("témoin positif — et le motif d'un refus de fenêtre se LIT, il ne lève pas", () => {
+    // 08.10.2026 — le refus de ces deux recours était écrit « la table
+    // SOUS_FAITS de ${rz-frei-unterkunft} », et `rz-frei-unterkunft` dans un
+    // `${}` est une EXPRESSION : trois soustractions sur des variables qui
+    // n'existent pas. Le motif ne s'imprimait donc jamais — il levait une
+    // ReferenceError AU MILIEU de la boucle de refus, et les gestes suivants
+    // n'obtenaient plus rien du tout. Un refus doit rendre son motif, pas une
+    // panne ([[refus-motif-obligatoire]], [[une-porte-rend-son-acte]]).
+    for (const rezept of ["rz-frei-unterkunft", "rz-frei-fahrgemeinschaft"]) {
+      const src = sourceDe(rezept) || "";
+      expect(src, `${rezept} : le motif du refus nomme la recette entre guillemets`)
+        .toContain(`SOUS_FAITS de « ${rezept} »`);
+      // Et aucune interpolation ne porte un nom de recette nu, où qu'elle soit.
+      for (const { n, texte } of lignesDeCode(src)) {
+        expect(/\$\{\s*rz-[a-z0-9-]+\s*\}/.test(texte),
+          `${rezept}:${n} — interpolation d'un nom de recette nu : ${texte.trim().slice(0, 90)}`).toBe(false);
+      }
+    }
+  });
+});
+
+// ============================================================
+//  08.10.2026 (LAUF 3, soir) — LES TROIS RECETTES NOMMÉES DU STATISTIKER.
+//
+//  Elles ne sont pas des recours : une FAMILLE y conduit UN geste chacune. Le
+//  banc ci-dessus ne les regardait donc pas — sa population était
+//  `FREI_REZEPTE` — et elles portaient la MÊME maladie, l'aiguillage par
+//  identifiant de geste écrit, avec sa pire conséquence : `if (!g) return;`.
+//  Le geste sortait du lauf SANS AUCUN verdict, et un silence ne se compte
+//  même pas comme un trou.
+//
+//  La population de ce bloc est donc TOUTE recette qui déclare une table de
+//  sous-faits, recours ou non. Une garde doit porter la CONDITION de sa loi :
+//  « un geste ne se cherche pas par son identifiant » vaut pour toute recette
+//  aiguillée par sous-fait, et non pour la liste qu'on avait en tête ce jour-là
+//  ([[la-garde-doit-porter-la-condition]], [[couverture-par-ancre-pas-par-mot]]).
+// ============================================================
+describe("LAUF 3 · les trois recettes nommées du Statistiker s'aiguillent par sous-fait", () => {
+  /** Toutes les recettes à table de sous-faits non vide, recours ou non. */
+  const AVEC_TABLE = Object.keys(SOUS_FAITS)
+    .filter((r) => Array.isArray(SOUS_FAITS[r]) && SOUS_FAITS[r].length);
+  const TROIS = ["rz-frei-statistiker-defizit", "rz-frei-statistiker-erloes", "rz-frei-statistiker-umlage"];
+
+  it("témoin positif — les trois déclarent leur table, et le cahier y conduit un geste chacune", () => {
+    for (const rezept of TROIS) {
+      expect(AVEC_TABLE, rezept).toContain(rezept);
+      expect(sourceDe(rezept), `${rezept} absent du disque`).toBeTruthy();
+    }
+    const pas = TAGE.flatMap((t) => gestenDesTages(t))
+      .flatMap((g) => (g.pas || []).map((p) => ({ ...p, geste: g })))
+      .filter((p) => TROIS.includes(p.rezept));
+    const parRezept = {};
+    for (const p of pas) (parRezept[p.rezept] = parRezept[p.rezept] || []).push(p);
+    for (const rezept of TROIS) {
+      expect(parRezept[rezept], `${rezept} : aucun geste du cahier n'y arrive`).toBeTruthy();
+      expect(parRezept[rezept].length, `${rezept} : ${(parRezept[rezept] || []).length} geste(s)`).toBe(1);
+      const p = parRezept[rezept][0];
+      // SON SOUS-FAIT EST NOMMÉ, et c'est bien un de ceux de sa table.
+      expect(p.params.was, `${rezept} sans sous-fait`).toBeTruthy();
+      expect(SOUS_FAITS[rezept].map((s) => s.was), rezept).toContain(p.params.was);
+      expect(p.params.corps, `${rezept} : son corps est écrit`).toBe(true);
+      // Et le contexte du jour voyage avec lui, comme pour les treize.
+      expect(p.params.stunde, rezept).toMatch(/^\d\d:\d\d$/);
+      expect(p.params.rang, rezept).toBeGreaterThanOrEqual(0);
+      expect(TAGE, rezept).toContain(p.params.tag);
+    }
+  });
+
+  it("témoin négatif — aucune recette à table de sous-faits ne cherche un geste par son identifiant", () => {
+    const fautes = [];
+    for (const rezept of AVEC_TABLE) {
+      const src = sourceDe(rezept) || "";
+      for (const { n, texte } of lignesDeCode(src)) {
+        if (/\d{4}-\d\d-\d\d\s*\|/.test(texte)) fautes.push(`${rezept}:${n} ${texte.trim().slice(0, 110)}`);
+      }
+    }
+    expect(fautes, `identifiant(s) de geste écrit(s) :\n${fautes.join("\n")}`).toEqual([]);
+  });
+
+  it("témoin négatif — et aucune ne rend plus la main en silence sur un geste absent", () => {
+    // `if (!g) return;` était LA forme du silence : la recette s'arrêtait
+    // avant d'ouvrir un écran, sans un mot.
+    //
+    // LA LOI PORTE SA CONDITION, et c'est tout l'enjeu de ce cas : le même
+    // `return` est MUET quand `g` sort d'un `find` par identifiant, et PARLANT
+    // quand il sort d'une porte qui a déjà posé un verdict pour chacun des
+    // gestes reçus (`sousFaktGeste`, `unDe`). Interdire la forme sans regarder
+    // d'où vient `g` rendrait rouge le correctif lui-même — une loi écrite en
+    // arithmétique dérive ([[une-loi-ecrite-en-arithmetique-derive]]).
+    const PORTES_PARLANTES = /sousFaktGeste\(|unDe\(|gesteDesSousFakts\(/;
+    const fautes = [];
+    for (const rezept of [...new Set([...AVEC_TABLE, ...RECOURS])]) {
+      const src = sourceDe(rezept) || "";
+      const lignes = lignesDeCode(src).filter((l) => l.texte.trim());
+      lignes.forEach((l, i) => {
+        if (!/if\s*\(\s*!\s*g\s*\)\s*return\s*;/.test(l.texte)) return;
+        // D'où vient ce `g` ? La dernière affectation de `g` au-dessus.
+        const source = [...lignes.slice(0, i)].reverse()
+          .find((x) => /\bconst\s+g\s*=|\blet\s+g\s*=/.test(x.texte));
+        if (source && PORTES_PARLANTES.test(source.texte)) return;
+        fautes.push(`${rezept}:${l.n} (g vient de : ${source ? source.texte.trim().slice(0, 80) : "introuvable"})`);
+      });
+    }
+    expect(fautes, `retour muet sur un geste absent :\n${fautes.join("\n")}`).toEqual([]);
+
+    // LE TÉMOIN POSITIF DE LA LOI, sur un faux fichier : la forme muette est
+    // bien vue quand `g` vient d'un `find`, et la forme parlante est bien
+    // laissée passer. Sans lui, un banc vert ne prouverait que son silence.
+    const faux = [
+      "const g = gesten.find((x) => x.id === \"2026-09-25|fahrgemeinschaft|0\");",
+      "if (!g) return;",
+      "const h = sousFaktGeste(o, gesten, \"r\", \"w\", eindeutig);",
+      "const g = sousFaktGeste(o, gesten, \"r\", \"w\", eindeutig);",
+      "if (!g) return;",
+    ].join("\n");
+    const lg = lignesDeCode(faux).filter((l) => l.texte.trim());
+    const vues = [];
+    lg.forEach((l, i) => {
+      if (!/if\s*\(\s*!\s*g\s*\)\s*return\s*;/.test(l.texte)) return;
+      const s = [...lg.slice(0, i)].reverse().find((x) => /\bconst\s+g\s*=/.test(x.texte));
+      if (s && PORTES_PARLANTES.test(s.texte)) return;
+      vues.push(l.n);
+    });
+    expect(vues, "la loi voit le `return` muet (ligne 2) et laisse le parlant (ligne 5)").toEqual([2]);
+  });
+
+  it("témoin positif — les deux recettes rewirées lisent leur sous-fait et leur heure dans les params", () => {
+    for (const [rezept, was] of [["rz-frei-statistiker-defizit", "defizit-simulation"],
+      ["rz-frei-statistiker-erloes", "erloes-kette"]]) {
+      const src = sourceDe(rezept) || "";
+      // La porte unique qui rend toujours quelque chose : le geste, ou un
+      // verdict nommé pour chacun de ceux qu'elle a reçus.
+      expect(src, rezept).toContain("sousFaktGeste(o, gesten,");
+      expect(src, rezept).toContain(`"${was}"`);
+      // Et l'horloge se pose sur LE JOUR DU GESTE, jamais sur une date écrite.
+      expect(src, rezept).toContain("berlin(g.tag,");
+      for (const { n, texte } of lignesDeCode(src)) {
+        expect(/setzen\("2026-/.test(texte), `${rezept}:${n} — horloge posée sur une date écrite`).toBe(false);
+      }
+    }
+  });
+
+  it("témoin positif — l'Erlös attendu se lit dans la phrase du geste, et une phrase muette refuse", () => {
+    // Le plafond ne vit qu'à un endroit : le cahier. La recette le DEMANDE.
+    const src = sourceDe("rz-frei-statistiker-erloes") || "";
+    for (const { n, texte } of lignesDeCode(src)) {
+      expect(/189[ .\u00a0\u202f]?300|130[ .\u00a0\u202f]?830/.test(texte),
+        `rz-frei-statistiker-erloes:${n} — montant écrit dans le code : ${texte.trim().slice(0, 90)}`).toBe(false);
+    }
+    expect(src).toContain("betragAusText(g.text,");
+  });
 });

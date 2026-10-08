@@ -296,6 +296,40 @@ export const SOUS_FAITS = {
     { was: "soll", re: /^Soll des 7 Projekte relu/, stunde: "09:00", corps: true },
     { was: "nachtrag", re: /^Nachträge eingereicht/, stunde: "09:00", corps: true },
   ],
+  // ============================================================
+  //  08.10.2026 (LAUF 3) — LES TROIS RECETTES NOMMÉES DU STATISTIKER.
+  //
+  //  Elles ne sont PAS des recours : le câblage y conduit UN geste chacune, par
+  //  un motif de FAMILIEN (spielen.mjs, 13.09). Elles avaient pourtant la MÊME
+  //  maladie que les treize, sous sa deuxième forme — l'aiguillage par
+  //  identifiant de geste écrit : `gesten.find((x) => x.id ===
+  //  "2026-10-05|statistiker|1")` sur un cahier de novembre rend `undefined`,
+  //  et la ligne suivante était `if (!g) return;`. La recette s'arrêtait AVANT
+  //  d'ouvrir un écran et le geste ne recevait AUCUN verdict : pas un BLOCKED,
+  //  pas un FAIL, rien. C'est la leçon du 13.09 refabriquée (« un geste qui a
+  //  sa recette et ne la trouve pas se lit comme un geste sans recette »), et
+  //  en pire : un silence ne se compte même pas comme un trou.
+  //
+  //  Leur sous-fait se nomme donc ici comme celui de tout le monde, par la
+  //  phrase du geste et sans aucune date. `rz-frei-statistiker-umlage` y entre
+  //  aussi : son corps lisait déjà `g.params.stunde` et bouclait sur tous les
+  //  gestes reçus, mais rien ne lui nommait son sous-fait, et un aiguillage
+  //  dont la clef est toujours absente est un aiguillage qui n'existe pas.
+  //
+  //  Les motifs visent le DÉBUT de la phrase, comme les leurs dans FAMILIEN :
+  //  le Drehbuch réécrit sa prose plus souvent que ses actes. Le montant de
+  //  l'Erlös ne s'écrit pas ici — il vit dans le cahier, et une phrase qui
+  //  porte un nombre n'est pas une clef.
+  // ============================================================
+  "rz-frei-statistiker-defizit": [
+    { was: "defizit-simulation", re: /^Defizit-Analyse B04/, stunde: "18:00", corps: true },
+  ],
+  "rz-frei-statistiker-erloes": [
+    { was: "erloes-kette", re: /^Erlös .* reconstruit par la chaîne/, stunde: "18:00", corps: true },
+  ],
+  "rz-frei-statistiker-umlage": [
+    { was: "umlage-aufteilen", re: /^Umlage du Statistiker saisie en « aufteilen »/, stunde: "18:00", corps: true },
+  ],
   // Les deux recours que le Drehbuch v3 n'alimente plus gardent leur table,
   // vide : si une version suivante du cahier leur rend un geste, le refus
   // nommera la phrase au lieu de nommer un jour.
