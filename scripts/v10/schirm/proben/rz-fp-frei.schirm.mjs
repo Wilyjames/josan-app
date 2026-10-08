@@ -29,6 +29,8 @@
 // ============================================================
 import { gestenLesen, gesteErgebnis, uhrSetzen, berlin, warten, texte, maName } from "./_vt2609-kampagne.mjs";
 import { aufDerMaison, naviZu } from "./_a9-navi.mjs";
+import { gesteSpielen } from "./_vt2609-l3-anker.mjs";
+import { sousFaitInconnu } from "./_vt2609-l3-recours-verdikt.mjs";
 
 const jetzt = (page) => page.evaluate(() => new Date().toISOString());
 
@@ -374,11 +376,21 @@ async function protokoll(page, { art, maName: nom, km, tank, zustand }) {
   return out;
 }
 
-/** 05.10 — la contre-visite du Kombi, l'efficacité du véhicule, remise et reprise. */
+/** La contre-visite du Kombi, l'efficacité du véhicule, remise et reprise. */
 async function gesteNachuntersuchung(page, o, g) {
   const KZ = "KL-VT 2607";
   const NOM = maName("m05");
   const lu = { uhr: await jetzt(page) };
+  // 08.10.2026 (LAUF 3) — CE BLOC ÉCRIVAIT UNE DATE DE SEPTEMBRE SUR LE
+  // STAGING. La Notiz du véhicule portait « bestanden am 05.10.2026 » en
+  // clair : joué un jour de décembre, ce champ aurait inscrit dans
+  // l'application une contre-visite passée deux mois plus tôt — une donnée
+  // fausse, posée par la recette elle-même. Le jour de la contre-visite EST le
+  // jour du geste ; la nouvelle échéance est ce même jour deux ans plus tard,
+  // comme le veut un TÜV de voiture légère.
+  const [jj, mm, aaaa] = [g.tag.slice(8, 10), g.tag.slice(5, 7), g.tag.slice(0, 4)];
+  const tuevBis = `${Number(aaaa) + 2}-${mm}-${jj}`;
+  const tuevKurz = `${jj}.${mm}.${String(Number(aaaa) + 2).slice(2)}`;
 
   // ① la contre-visite : la nouvelle échéance de TÜV, sur la fiche du véhicule
   let nav = await naviZu(page, o, "FUHRPARK", "Fahrzeugliste");
@@ -387,8 +399,8 @@ async function gesteNachuntersuchung(page, o, g) {
   lu.karte_vorher = await fahrzeugKarte(page, KZ);
   if (!(await fahrzeugBearbeiten(page, KZ))) return { statut: "BLOCKED", lu, grund: `« ✎ Bearbeiten » introuvable sur la carte ${KZ}` };
   await warten(900);
-  lu.tuev_gesetzt = await feldSetzen(page, "TÜV bis", "2028-10-05");
-  await feldSetzen(page, "Notiz", "TÜV-Nachuntersuchung bestanden am 05.10.2026 (VT2609)");
+  lu.tuev_gesetzt = await feldSetzen(page, "TÜV bis", tuevBis);
+  await feldSetzen(page, "Notiz", `TÜV-Nachuntersuchung bestanden am ${jj}.${mm}.${aaaa} (VT2609)`);
   await knopf(page, "Fahrzeug speichern");
   await warten(2800);
   lu.toast_tuev = await toasts(page);
@@ -397,7 +409,8 @@ async function gesteNachuntersuchung(page, o, g) {
   await naviZu(page, o, "FUHRPARK", "Fahrzeugliste");
   await warten(2400);
   lu.karte_nachher = await fahrzeugKarte(page, KZ);
-  lu.tuev_gelesen = /05\.10\.28|TÜV 05\.10\.28/.test(String(lu.karte_nachher));
+  lu.tuev_bis = tuevBis;
+  lu.tuev_gelesen = new RegExp(tuevKurz.replace(/\./g, "\\.")).test(String(lu.karte_nachher));
 
   // ② l'efficacité du véhicule : ce que le parc coûte pour rien
   const tf = await texte(page);
@@ -512,15 +525,22 @@ export const probe = {
     const gestes = [...gestenLesen()].sort((a, b) => String(a.tag).localeCompare(String(b.tag)) || String(a.id).localeCompare(String(b.id)));
     for (const g of gestes) {
       try {
-        const uhr = await tagSetzen(page, o, berlin(g.tag, "06:00"));
+        const uhr = await tagSetzen(page, o, berlin(g.tag, (g.params || {}).stunde || "06:00"));
         o.mesure(`uhr:${g.id}`, uhr);
         const was = (g.params || {}).was;
+        // 08.10.2026 (LAUF 3) — L'AIGUILLAGE ÉTAIT DÉJÀ LE BON, ET SA CLEF
+        // N'ÉTAIT JAMAIS REMPLIE : le câblage ne posait que `{ lauf, tagLauf2 }`,
+        // et chaque geste du Drehbuch v3 sortait « geste « undefined » inconnu
+        // de cette recette ». Le sous-fait vient maintenant de la table
+        // (_vt2609-l3-recours.mjs) ; un geste de couverture part à la lecture
+        // par ancre, chez ce profil.
+        if (was === "anker") { await gesteSpielen(page, o, g, { stunde: (g.params || {}).stunde || "06:00" }); continue; }
         let r;
         if (was === "panne") r = await gestePanne(page, o, g);
         else if (was === "tuev-sb") r = await gesteTuevSb(page, o, g);
         else if (was === "ereignis-tuev") r = await gesteEreignisTuev(page, o, g);
         else if (was === "nachuntersuchung") r = await gesteNachuntersuchung(page, o, g);
-        else r = { statut: "BLOCKED", grund: `geste « ${was} » inconnu de cette recette` };
+        else { sousFaitInconnu(o, g, "rz-fp-frei"); continue; }
         gesteErgebnis(o, g, r.statut, r.lu === undefined ? null : r.lu, r.grund || "");
       } catch (e) {
         gesteErgebnis(o, g, "FAIL", null, String((e && e.message) || e).slice(0, 300));

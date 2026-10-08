@@ -194,10 +194,29 @@ describe("LAUF 3 · le jumeau de septembre se derive, il ne s'ecrit pas en dur",
     expect(tagLauf2Von(null)).toBe(null);
   });
 
-  it("tout pas du recours de septembre porte son repere", () => {
-    const recours = TOUS.flatMap((g) => (g.pas || []).filter((p) => /^rz-frei-/.test(p.rezept || "") && g.familie.startsWith("frei-")));
+  // ============================================================
+  //  08.10.2026 (soir) — LA CLAUSE DE CE CAS A CHANGE, ET SON MOTIF EST ECRIT.
+  //
+  //  Ce cas exigeait que tout pas de recours porte `tagLauf2`, le jumeau de
+  //  septembre de son jour. C'etait la trace d'une decision qui ne tient plus :
+  //  les recours RESTAIENT en septembre, et le repere disait a qui les
+  //  reecrirait quel jour de septembre regarder. Ils sont reecrits (les treize
+  //  s'aiguillent sur le SOUS-FAIT du geste, _vt2609-l3-recours.mjs) : plus
+  //  rien ne s'aiguille sur le jumeau, et aucun pas ne le porte.
+  //
+  //  Un banc qui garde une clause abandonnee rougit pour la bonne raison, et
+  //  se corrige a sa CAUSE : la nouvelle clause est que tout pas de recours
+  //  porte son sous-fait NOMME. `tagLauf2Von` reste exporte et garde son cas
+  //  ci-dessus — un relecteur qui compare les deux laufs s'en sert.
+  // ============================================================
+  it("tout pas de recours porte son sous-fait nomme, et plus aucun jumeau de septembre", () => {
+    const recours = TOUS.flatMap((g) => (g.pas || []).filter((p) => /^rz-(frei|fp-frei)/.test(p.rezept || "") && g.familie.startsWith("frei-")));
     expect(recours.length).toBeGreaterThan(0);
-    for (const p of recours) expect(p.params.tagLauf2, p.rezept).toMatch(/^2026-(09|10)-\d\d$/);
+    for (const p of recours) {
+      expect(p.params.was, `${p.rezept} — ${p.params.grund || "sans motif"}`).toBeTruthy();
+      expect(p.params.stunde, p.rezept).toMatch(/^\d\d:\d\d$/);
+      expect(p.params.tagLauf2, p.rezept).toBeUndefined();
+    }
   });
 });
 

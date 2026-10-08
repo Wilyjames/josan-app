@@ -25,6 +25,9 @@ import { homedir } from "node:os";
 import { schreibeY4M } from "./qr-video.mjs";
 import { matDeepLink } from "../../../src/lib/qr.js";
 import { REPO_WURZEL } from "../repo-wurzel.mjs";
+// 08.10.2026 (LAUF 3) — LE SOUS-FAIT D'UN RECOURS ET LE CONTEXTE DE SON JOUR.
+// Le module n'importe aucun navigateur, pour que `--trocken` le traverse.
+import { recoursParams } from "../schirm/proben/_vt2609-l3-recours.mjs";
 
 // 24.09.2026 : la racine se TROUVE (scripts/v10/repo-wurzel.mjs) — elle ne
 // s'écrit plus en dur, sinon l'outil ne tourne que sur un seul poste.
@@ -637,27 +640,29 @@ export function klassifizieren(profil, g) {
       pas: [{ profil: kontoFuer(profil, g.text), rezept: ankerRezeptFuer(profil),
         params: { anker: [], ankerVorschlag: vorschlag, deckt: g.deckt || [], kette: g.kette || null, maillon: g.maillon || null } }] };
   }
-  // ④ le recours de septembre, INCHANGE, et avec son repere.
+  // ④ le recours du profil, AIGUILLE SUR LE JOUR DU GESTE.
   //
-  //  POURQUOI IL RESTE TEL QUEL. Les treize recours de septembre s'aiguillent
-  //  sur la DATE du geste (`if (g.tag === "2026-09-24")`) et plusieurs portent
-  //  dans leur corps des dates de septembre en dur (les cinq jours de
-  //  l'Abschnitt 1 dans rz-frei-lnb, par exemple). Les aiguiller sur le jour
-  //  equivalent du LAUF 3 ferait entrer leur CORPS dans la fenetre de novembre
-  //  en lui faisant ecrire des dates de septembre : un geste qui agit sur un
-  //  jour qui n'existe pas dans le lauf. Un BLOCKED qui nomme son jour vaut
-  //  mieux ([[un-pass-qui-commente-le-desastre]]). Reecrire ces corps est le
-  //  travail de la fenetre des recettes (concept §9 phase 0 point 5) ; les
-  //  gestes concernes sont comptes a part par `deckung-plan.mjs`.
+  //  CE QUI A CHANGE LE 08.10 (soir). Jusqu'ici ce pas ne portait que `lauf`
+  //  et `tagLauf2`, le jumeau de septembre du jour : les treize recours
+  //  s'aiguillaient sur une DATE ECRITE (`if (g.tag === "2026-09-24")`, ou
+  //  `parId["2026-09-25|kraftstoff|3"]`) et rendaient « jour X non couvert »
+  //  pour les 67 gestes du Drehbuch v3 qui leur arrivaient. Un refus qui ne
+  //  dit rien de l'application.
   //
-  //  LE REPERE EST UNE DONNEE, PAS UN AIGUILLAGE. La fenetre du LAUF 3 est
-  //  celle de septembre decalee de NEUF SEMAINES JOUR POUR JOUR (24.09 ->
-  //  26.11, meme jeudi, memes quatorze jours) : `tagLauf2` donne a qui
-  //  reecrira ces recettes le jour de septembre dont ce geste est le jumeau,
-  //  derive du decalage et jamais ecrit en dur.
+  //  Le recours reçoit maintenant SON SOUS-FAIT, nomme par le texte du geste
+  //  (`_vt2609-l3-recours.mjs`, la meme mecanique que FAMILIEN ci-dessus),
+  //  et LE CONTEXTE DU JOUR derive du sol : le rang du jour dans le lauf, sa
+  //  phase, son Leistungsabschnitt AVEC ses jours, sa semaine, les deux mois
+  //  de la fenetre. Tout ce qu'un corps ecrivait en dur, il le lit ici.
+  //  Le jeu a sec (`--trocken`) montre donc le sous-fait de chacun des
+  //  soixante-sept, sans ouvrir un navigateur.
+  //
+  //  `tagLauf2Von` reste exporte — un relecteur qui compare les deux laufs en
+  //  a besoin — mais AUCUN pas ne le porte plus : plus rien ne s'aiguille sur
+  //  le jumeau de septembre.
   const recours = FREI_REZEPTE[profil];
   if (recours) return { familie: `frei-${profil}`, pas: [{ ...recours, profil: kontoFuer(profil, g.text),
-    params: { lauf: 3, tagLauf2: tagLauf2Von(g.tag) } }] };
+    params: recoursParams(recours.rezept, { ...g, tag: g.tag }) }] };
   return { familie: "frei", pas: [] };
 }
 
