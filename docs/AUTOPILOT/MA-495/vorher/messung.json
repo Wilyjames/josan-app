@@ -1,5 +1,5 @@
 {
- "erzeugtAm": "2026-10-08T07:36:25.486Z",
+ "erzeugtAm": "2026-10-08T07:59:27.397Z",
  "phase": "vorher",
  "base": "http://127.0.0.1:5262",
  "fenster": "375x812@3",
@@ -263,6 +263,18 @@
    ],
    "sous12N": 30,
    "karten": [
+    {
+     "k": "section.jd-band.no-print[josan-band]",
+     "x": 10,
+     "y": 125,
+     "w": 355,
+     "h": 218,
+     "pad": "12px 16px",
+     "border": "1px rgb(234, 229, 219)",
+     "radius": "14px",
+     "shadow": "rgba(26, 39, 56, 0.05) 0px 1px 2px 0px",
+     "bg": "rgb(255, 255, 255)"
+    },
     {
      "k": "section.lma.card[lage-ma]",
      "x": 10,
@@ -611,6 +623,18 @@
    ],
    "sous12N": 30,
    "karten": [
+    {
+     "k": "section.jd-band.no-print[josan-band]",
+     "x": 10,
+     "y": 125,
+     "w": 355,
+     "h": 218,
+     "pad": "12px 16px",
+     "border": "1px rgb(40, 50, 63)",
+     "radius": "14px",
+     "shadow": "rgba(0, 0, 0, 0.28) 0px 1px 2px 0px",
+     "bg": "rgb(27, 34, 45)"
+    },
     {
      "k": "section.lma.card[lage-ma]",
      "x": 10,
@@ -964,6 +988,18 @@
    ],
    "sous12N": 29,
    "karten": [
+    {
+     "k": "section.jd-band.no-print[josan-band]",
+     "x": 10,
+     "y": 125,
+     "w": 355,
+     "h": 218,
+     "pad": "12px 16px",
+     "border": "1px rgb(234, 229, 219)",
+     "radius": "14px",
+     "shadow": "rgba(26, 39, 56, 0.05) 0px 1px 2px 0px",
+     "bg": "rgb(255, 255, 255)"
+    },
     {
      "k": "div.uk-karte.no-print[ma-sakra-zeit]",
      "x": 10,
@@ -1353,6 +1389,18 @@
    ],
    "sous12N": 29,
    "karten": [
+    {
+     "k": "section.jd-band.no-print[josan-band]",
+     "x": 10,
+     "y": 125,
+     "w": 355,
+     "h": 218,
+     "pad": "12px 16px",
+     "border": "1px rgb(40, 50, 63)",
+     "radius": "14px",
+     "shadow": "rgba(0, 0, 0, 0.28) 0px 1px 2px 0px",
+     "bg": "rgb(27, 34, 45)"
+    },
     {
      "k": "div.uk-karte.no-print[ma-sakra-zeit]",
      "x": 10,
@@ -1717,6 +1765,18 @@
    "sous12N": 9,
    "karten": [
     {
+     "k": "section.jd-band.no-print[josan-band]",
+     "x": 10,
+     "y": 125,
+     "w": 355,
+     "h": 218,
+     "pad": "12px 16px",
+     "border": "1px rgb(234, 229, 219)",
+     "radius": "14px",
+     "shadow": "rgba(26, 39, 56, 0.05) 0px 1px 2px 0px",
+     "bg": "rgb(255, 255, 255)"
+    },
+    {
      "k": "section.sec",
      "x": 10,
      "y": 601.8,
@@ -2018,6 +2078,18 @@
    ],
    "sous12N": 9,
    "karten": [
+    {
+     "k": "section.jd-band.no-print[josan-band]",
+     "x": 10,
+     "y": 125,
+     "w": 355,
+     "h": 218,
+     "pad": "12px 16px",
+     "border": "1px rgb(40, 50, 63)",
+     "radius": "14px",
+     "shadow": "rgba(0, 0, 0, 0.28) 0px 1px 2px 0px",
+     "bg": "rgb(27, 34, 45)"
+    },
     {
      "k": "section.sec",
      "x": 10,
@@ -2349,6 +2421,18 @@
    "sous12N": 35,
    "karten": [
     {
+     "k": "section.jd-band.no-print[josan-band]",
+     "x": 10,
+     "y": 125,
+     "w": 355,
+     "h": 218,
+     "pad": "12px 16px",
+     "border": "1px rgb(234, 229, 219)",
+     "radius": "14px",
+     "shadow": "rgba(26, 39, 56, 0.05) 0px 1px 2px 0px",
+     "bg": "rgb(255, 255, 255)"
+    },
+    {
      "k": "div.ma-an-item.ungelesen",
      "x": 10,
      "y": 453.1,
@@ -2670,6 +2754,18 @@
    "sous12N": 35,
    "karten": [
     {
+     "k": "section.jd-band.no-print[josan-band]",
+     "x": 10,
+     "y": 125,
+     "w": 355,
+     "h": 218,
+     "pad": "12px 16px",
+     "border": "1px rgb(40, 50, 63)",
+     "radius": "14px",
+     "shadow": "rgba(0, 0, 0, 0.28) 0px 1px 2px 0px",
+     "bg": "rgb(27, 34, 45)"
+    },
+    {
      "k": "div.ma-an-item.ungelesen",
      "x": 10,
      "y": 453.1,
@@ -2972,6 +3068,18 @@
    ],
    "sous12N": 20,
    "karten": [
+    {
+     "k": "section.jd-band.no-print[josan-band]",
+     "x": 10,
+     "y": 125,
+     "w": 355,
+     "h": 218,
+     "pad": "12px 16px",
+     "border": "1px rgb(234, 229, 219)",
+     "radius": "14px",
+     "shadow": "rgba(26, 39, 56, 0.05) 0px 1px 2px 0px",
+     "bg": "rgb(255, 255, 255)"
+    },
     {
      "k": "section.sec.ma-mat-open",
      "x": 8,
@@ -3354,6 +3462,18 @@
    "sous12N": 20,
    "karten": [
     {
+     "k": "section.jd-band.no-print[josan-band]",
+     "x": 10,
+     "y": 125,
+     "w": 355,
+     "h": 218,
+     "pad": "12px 16px",
+     "border": "1px rgb(40, 50, 63)",
+     "radius": "14px",
+     "shadow": "rgba(0, 0, 0, 0.28) 0px 1px 2px 0px",
+     "bg": "rgb(27, 34, 45)"
+    },
+    {
      "k": "section.sec.ma-mat-open",
      "x": 8,
      "y": 783.4,
@@ -3698,6 +3818,18 @@
    "sous12N": 7,
    "karten": [
     {
+     "k": "section.jd-band.no-print[josan-band]",
+     "x": 10,
+     "y": 125,
+     "w": 355,
+     "h": 218,
+     "pad": "12px 16px",
+     "border": "1px rgb(234, 229, 219)",
+     "radius": "14px",
+     "shadow": "rgba(26, 39, 56, 0.05) 0px 1px 2px 0px",
+     "bg": "rgb(255, 255, 255)"
+    },
+    {
      "k": "div.antr-item",
      "x": 25,
      "y": 882,
@@ -3962,6 +4094,18 @@
    ],
    "sous12N": 7,
    "karten": [
+    {
+     "k": "section.jd-band.no-print[josan-band]",
+     "x": 10,
+     "y": 125,
+     "w": 355,
+     "h": 218,
+     "pad": "12px 16px",
+     "border": "1px rgb(40, 50, 63)",
+     "radius": "14px",
+     "shadow": "rgba(0, 0, 0, 0.28) 0px 1px 2px 0px",
+     "bg": "rgb(27, 34, 45)"
+    },
     {
      "k": "div.antr-item",
      "x": 25,
@@ -4252,6 +4396,18 @@
    ],
    "sous12N": 72,
    "karten": [
+    {
+     "k": "section.jd-band.no-print[josan-band]",
+     "x": 10,
+     "y": 125,
+     "w": 355,
+     "h": 218,
+     "pad": "12px 16px",
+     "border": "1px rgb(234, 229, 219)",
+     "radius": "14px",
+     "shadow": "rgba(26, 39, 56, 0.05) 0px 1px 2px 0px",
+     "bg": "rgb(255, 255, 255)"
+    },
     {
      "k": "section.sec",
      "x": 10,
@@ -4740,6 +4896,18 @@
    ],
    "sous12N": 72,
    "karten": [
+    {
+     "k": "section.jd-band.no-print[josan-band]",
+     "x": 10,
+     "y": 125,
+     "w": 355,
+     "h": 218,
+     "pad": "12px 16px",
+     "border": "1px rgb(40, 50, 63)",
+     "radius": "14px",
+     "shadow": "rgba(0, 0, 0, 0.28) 0px 1px 2px 0px",
+     "bg": "rgb(27, 34, 45)"
+    },
     {
      "k": "section.sec",
      "x": 10,

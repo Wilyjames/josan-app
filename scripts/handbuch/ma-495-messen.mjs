@@ -79,7 +79,7 @@ function messen(tab) {
     const lh = s.lineHeight === "normal" ? "normal" : (Math.round(parseFloat(s.lineHeight) / parseFloat(s.fontSize) * 100) / 100); interlignes[lh] = (interlignes[lh] || 0) + 1; }
   const sous12 = textes.filter((e) => parseFloat(getComputedStyle(e).fontSize) < 12).map((e) => `${name(e)} ${px(getComputedStyle(e).fontSize)}`);
   // 4. les cartes et leurs rembourrages, leurs ombres, leurs bords
-  const KARTEN = ".sec,.card,.mcard,.sm-mappe,.sm-s,.lma,.ze-zeile,.kf-item,.ma-mat-card,.antr-item,.ma-an-item,.prof-row,.uk-karte,.sm-zu,.bubble,.msg,.ma-mat-history-row";
+  const KARTEN = ".jd-band,.sec,.card,.mcard,.sm-mappe,.sm-s,.lma,.ze-zeile,.kf-item,.ma-mat-card,.antr-item,.ma-an-item,.prof-row,.uk-karte,.sm-zu,.bubble,.msg,.ma-mat-history-row";
   const karten = [...inhalt.querySelectorAll(KARTEN)].filter(vis).slice(0, 40).map((e) => { const s = getComputedStyle(e);
     return { k: name(e), ...box(e), pad: s.padding, border: s.borderTopWidth + " " + s.borderTopColor, radius: s.borderRadius, shadow: s.boxShadow === "none" ? "none" : s.boxShadow.slice(0, 60), bg: s.backgroundColor }; });
   const verschachtelt = [...inhalt.querySelectorAll(KARTEN)].filter(vis).filter((e) => { const s = getComputedStyle(e); const hatRand = s.borderTopWidth !== "0px" || s.boxShadow !== "none";
