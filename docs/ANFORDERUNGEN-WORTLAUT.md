@@ -9022,6 +9022,10 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
 
 « surtout au niveau de unterschreiben le leistungsnachweis ca beugue..on arrive pas a scroller » (08.10.2026, Wilfrid, CEO, à 12 h 58, même sujet : le défilement bloqué se produit surtout dans la lecture du Leistungsnachweis avant la signature, le lecteur plein écran de la clause 475)
 
+« je ne sais si ca reagit comme ca parceque ca recalcul le leistungsnachweis en temps reel mais ca beugue » (08.10.2026, Wilfrid, CEO, à 13 h 02, même sujet)
+
+« c st tres urgent...resoud ce probleme et il ya pas les ecrans neccessaire pour la signature...ca existe seulement dans la demo..mais pas en production » (08.10.2026, Wilfrid, CEO, à 13 h 05, même sujet : les écrans de signature n existent qu en démo, parce que la démo sème les documents ; en production rien ne les fait naître du template, c est le piège de la démo semée qui cache le geste manquant)
+
 [→ (507) DEUX DÉFAUTS URGENTS SUR LE TÉLÉPHONE : ① LE DÉFILEMENT BUGUE, ON
    N'ARRIVE PAS À DÉFILER NORMALEMENT ; ② LE SYSTÈME DE SIGNATURE DU
    LEISTUNGSNACHWEIS N'EST PAS DÉPLOYÉ, LES ÉCRANS DES TEMPLATES N'EXISTENT
