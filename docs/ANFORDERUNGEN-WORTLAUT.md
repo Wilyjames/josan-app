@@ -8747,3 +8747,33 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    (6ce9a8e7e), aucun commit, aucun fichier du film (scripts/handbuch/video-*,
    mp4, concept vidéo) ; le film reste dans sa fenêtre et son arbre
    josan-video jusqu'à son tour.]
+
+« c estdepuis qu il laufen..des  quil est vert il doit etre en prod » (08.10.2026, Wilfrid, CEO, à 7 h 14, dans la fenêtre du Wochenplan)
+
+[→ (487) DÈS QUE LA CHAÎNE EST VERTE, ELLE PART EN PRODUCTION. Reçu le
+   08.10.2026. Le vert n'est plus une fin en soi : il est le DÉCLENCHEUR du
+   déploiement, et l'attente entre les deux n'a pas lieu d'être. « depuis
+   qu'il laufen » dit la durée déjà passée à tourner, et c'est le reproche :
+   une suite qui tourne longtemps puis reste posée sans partir ne sert à
+   personne. Lecture avec les clauses 428 et 429 : « en prod » ne veut pas
+   dire la production SEULE, puisque les deux mondes portent le même paquet
+   morceau par morceau ; le vert déclenche donc `deploy:beide`, un seul
+   build, la garde du staging, le témoin, la garde de la production. Un
+   déploiement d'un seul monde reste soumis à un ordre explicite (428).
+   Lecture avec la clause 426 et la règle « non déployé = inexistant » : un
+   correctif vert et non déployé n'existe pas pour Wilfrid.]
+
+« la chaine 7b doit etre rapidement deployer » (08.10.2026, Wilfrid, CEO, à 7 h 15, dans la fenêtre du Wochenplan, en suite immédiate de la clause 487)
+
+[→ (488) LA CHAÎNE 7 BIS SE DÉPLOIE VITE. Reçu le 08.10.2026, application
+   nommée de la clause 487 à la chaîne en cours. État au moment de l'ordre,
+   relevé et non supposé : la TROISIÈME suite complète de la 7 bis tournait
+   depuis 7 h 03 (marqueur suite-kette7b.start sans .exit, journal écrit à
+   7 h 11) et ne portait QU'UN rouge, `n464-eine-const-vor-ihrer-zeile`,
+   déjà corrigé sur le socle par la coordination (5441b061a). L'ordre est
+   transmis mot pour mot à la fenêtre de coordination, qui tient le build de
+   la 7 bis ; la question « qui déploie » est tranchée entre les deux
+   fenêtres avant le geste, pour qu'il ne soit fait ni à deux ni à zéro. La
+   mesure d'écran des lots 444 ② et des couches .jd-*, qui attendait un
+   créneau navigateur, passe APRÈS le déploiement : un déploiement demandé
+   vite passe devant une vérification de dessin.]
