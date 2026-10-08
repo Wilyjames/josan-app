@@ -142,11 +142,16 @@ export function useLnManagement(data, week, wi, opts = {}) {
   // tous les deux.
   const finQ = useQuery({ queryKey: ["fin", "raw"], queryFn: () => sGet("state:finanzen", null) });
 
-  const liste = useMemo(() => lnManagementListe(week, lnState, sd),
-    [week, lnState, sd]);
+  // 516 : les Leistungsnachweise DÉRIVÉS du plan (507) vivent dans la
+  // Dokumentenablage ; la liste et les boxes les lisent, sous la MÊME clé de
+  // cache que les autres lecteurs (`["dokumente"]`, invalidée par la porte).
+  const dokQ = useQuery({ queryKey: ["dokumente"], queryFn: () => import("../../lib/dokument/ablage.js").then((m) => m.dokumentAblage.liste()) });
+  const dokumente = dokQ.data || null;
+  const liste = useMemo(() => lnManagementListe(week, lnState, sd, dokumente),
+    [week, lnState, sd, dokumente]);
   // P4-Korr : file par Baustellenbox (1 LN sur un Leistungszeitraum von→bis).
-  const boxen = useMemo(() => lnBaustellenboxen(week, lnState, sd),
-    [week, lnState, sd]);
+  const boxen = useMemo(() => lnBaustellenboxen(week, lnState, sd, dokumente),
+    [week, lnState, sd, dokumente]);
   const qualitaet = useMemo(() => sakraQualitaet(data, lnState),
     [data, lnState]);
   const tankbelege = useMemo(() => tankbelegDateien(fuelreqQ.data, sd, tbZuordnungQ.data || {}),
