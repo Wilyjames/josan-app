@@ -41,6 +41,8 @@
 //      --profil C:\Users\wilfr\JosanV10\profil-vt2609-lohn --profilname lohn
 //      --filtre rz-zwei-etagen-beweis
 // ============================================================
+import { naviZu } from "./_a9-navi.mjs";
+
 const warten = (ms) => new Promise((r) => setTimeout(r, ms));
 
 /** Les fils que le semis a posés pour la Lohnbuchhaltung. */
@@ -152,16 +154,14 @@ export const probe = {
     }
 
     // ---------- ① LE SEMIS SE VOIT ----------
-    const ouvert = await page.evaluate(() => {
-      const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const cible = [...document.querySelectorAll("button, a, [role=button]")]
-        .find((e) => /mitteilung|nachricht|post/i.test(n(e.innerText)));
-      if (!cible) return null;
-      cible.scrollIntoView({ block: "center" });
-      cible.click();
-      return n(cible.innerText).slice(0, 40);
-    }).catch(() => null);
-    o.mesure("mitteilungen_geoeffnet", ouvert);
+    // 08.10.2026, audit 3 : l'écran de réception est la vue `msgs`
+    // (KOMMUNIKATION › Mitteilungen, App.jsx l.5723, DispoPosteingang.jsx).
+    // Le premier bouton dont le texte contenait « post » était souvent
+    // « Baustellen-Postfach » ou « Fahrzeugpostfach » du menu : la sonde
+    // lisait alors un autre écran et sautait le contrôle sans le dire.
+    const nav = await naviZu(page, o, "KOMMUNIKATION", "Mitteilungen").catch((e) => ({ ok: false, grund: String((e && e.message) || e).slice(0, 120) }));
+    const ouvert = nav && nav.ok ? "Mitteilungen" : null;
+    o.mesure("mitteilungen_geoeffnet", { ouvert, nav });
     await warten(3000);
 
     const vue = await schirmLesen(page);
@@ -180,7 +180,9 @@ export const probe = {
       o.ok(vue.text.includes("SEMIS-213"),
         "la marque du semis se lit à l'écran, ce qui la rend reconnaissable et effaçable à l'œil");
     } else {
-      o.mesure("kein_posteingang", "ce profil n'a pas de boîte de réception : le contrôle d'écran ne s'applique pas, seules les portes ont été mesurées");
+      o.mesure("kein_posteingang", ouvert
+        ? "l'écran Mitteilungen est ouvert mais ne montre aucune carte de réception : le contrôle d'écran ne s'applique pas, seules les portes ont été mesurées"
+        : `l'entrée KOMMUNIKATION › Mitteilungen n'est pas atteignable sous ce profil (${(nav && (nav.grund || nav.aktiv)) || "?"}) : seules les portes ont été mesurées`);
     }
   },
 };

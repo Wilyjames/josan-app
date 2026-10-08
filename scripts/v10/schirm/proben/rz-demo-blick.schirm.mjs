@@ -41,7 +41,10 @@ export const probe = {
       const n1 = await naviZu(page, o, "VERWALTUNG", "Lohn (automatisch)");
       if (n1.ok) {
         await warten(1500);
-        await klick(page, "Lohn-Monat", { genau: true });
+        // Audit 3 (08.10) : « Lohn-Monat » est AUSSI une entrée du menu
+        // (VERWALTUNG › Lohn-Monat) ; un clic au texte pouvait partir dans
+        // la barre latérale. On vise le segment de la barre de l'écran Lohn.
+        await klick(page, "Lohn-Monat", { genau: true, tag: ".plan-toolbar .seg2 button" });
         await warten(2500);
         const t = await inhalt(page);
         lu.konditionen = { saetze: (t.match(/\d{1,3}(\.\d{3})*,\d{2}\s*€/g) || []).length, hebinger: /Hebinger/.test(t), auszug: t.slice(0, 200) };
@@ -50,17 +53,29 @@ export const probe = {
       const n2 = await naviZu(page, o, "UNTERKUNFT & FAHRTEN", "Fahrgemeinschaft");
       if (n2.ok) {
         await warten(1500);
-        await klick(page, "Statistik", { genau: false, tag: ".seg2 button, button" });
+        // Audit 3 (08.10) : l'onglet par son ancre (FahrgemeinschaftBereich.jsx
+        // l.269), et le nombre lu dans la tuile « Bestätigt » (FgStatistik.jsx
+        // l.93 : `.kl` puis `.kv`). L'ancien compte additionnait les
+        // OCCURRENCES du mot « Bestätigt » : l'étiquette de la tuile suffisait
+        // à rendre 1 même avec zéro équipage confirmé.
+        await page.evaluate(() => { const b = document.querySelector('[data-anker="fg.reiter-statistik"]'); if (b) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); } });
         await warten(1500);
         const t = await inhalt(page);
-        const zahl = (t.match(/(\d+)\s*(Fahrgemeinschaft|bestätigt)/i) || [])[1];
-        lu.fahrgemeinschaft = { bestaetigt: (t.match(/Bestätigt/gi) || []).length + (zahl ? Number(zahl) : 0), sammelplatz: /Sammelplatz/.test(t), auszug: t.slice(0, 260) };
+        const kpi = await page.evaluate(() => {
+          const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+          const k = [...document.querySelectorAll(".fg-kpi")].find((x) => n((x.querySelector(".kl") || {}).textContent) === "Bestätigt");
+          if (!k) return null;
+          const v = n((k.querySelector(".kv") || {}).textContent);
+          return /^\d+$/.test(v) ? Number(v) : null;
+        });
+        lu.fahrgemeinschaft = { bestaetigt: kpi == null ? 0 : kpi, kpiGelesen: kpi != null, sammelplatz: /Sammelplatz/.test(t), auszug: t.slice(0, 260) };
       } else lu.fahrgemeinschaft = { grund: n2.grund };
       // 3. Unterkunft → Verträge & Zahlungen : le Vertrag et l'échéancier.
       const n3 = await naviZu(page, o, "UNTERKUNFT & FAHRTEN", "Unterkunft");
       if (n3.ok) {
         await warten(1500);
-        await klick(page, "Verträge", { genau: false });
+        // Audit 3 (08.10) : le segment par son ancre (UnterkunftBereich.jsx l.301).
+        await page.evaluate(() => { const b = document.querySelector('[data-anker="unterkunft.seg-vertraege"]'); if (b) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); } });
         await warten(1500);
         const t = await inhalt(page);
         lu.unterkunft = { vertrag: /Pension Bahnblick GmbH/.test(t), zahlung: /Demo-Zahlung|Bezahlt|bezahlt/.test(t), auszug: t.slice(0, 200) };
@@ -71,7 +86,9 @@ export const probe = {
       else lu.projekte = { grund: n4.grund };
       // 5. Les décisions de la Statistik : elles vivent dans le Wirtschafts-Cockpit (Kosten & Erlöse) et dans la Defizit-Analyse.
       let t5 = "";
-      for (const [grp, eintrag] of [["STEUERUNG", "Kosten & Erlöse"], ["STATISTIK", "Defizit-Analyse"], ["GESCHÄFTSFÜHRUNG", "Zahlen-Cockpit"]]) {
+      // Audit 3 (08.10) : l'entrée « Defizit-Analyse » n'existe plus au menu ;
+      // la vue `defizit` s'appelle « Wirtschaft » (NAVG, App.jsx l.3375).
+      for (const [grp, eintrag] of [["STEUERUNG", "Kosten & Erlöse"], ["STATISTIK", "Wirtschaft"], ["GESCHÄFTSFÜHRUNG", "Zahlen-Cockpit"]]) {
         const n5 = await naviZu(page, o, grp, eintrag);
         if (!n5.ok) continue;
         await warten(2500);

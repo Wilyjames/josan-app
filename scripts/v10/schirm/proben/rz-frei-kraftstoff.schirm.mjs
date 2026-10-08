@@ -31,7 +31,7 @@
 //      donc le Saldo négatif et la proposition de Lohnabzug, et vérifie
 //      qu'aucun Fall de Rückzahlung ne porte ces deux hommes.
 // ============================================================
-import { gestenLesen, gesteErgebnis, texte, warten, maName, baustelleName, hatBetrag, eur, DATENSATZ, schreibungenAbwarten } from "./_vt2609-kampagne.mjs";
+import { gestenLesen, gesteErgebnis, texte, warten, maName, baustelleName, hatBetrag, eur, DATENSATZ, schreibungenAbwarten, berlin } from "./_vt2609-kampagne.mjs";
 import { naviZu, aufDerMaison } from "./_a9-navi.mjs";
 import { gesteSpielen } from "./_vt2609-l3-anker.mjs";
 import { sousFaitInconnu } from "./_vt2609-l3-recours-verdikt.mjs";
@@ -113,7 +113,10 @@ export const probe = {
     };
     /** L'instant du geste : son jour, et l'heure que sa table déclare. */
     const stunde = (g, repli) => (g.params || {}).stunde || repli;
-    const instant = (g, hhmm) => `${g.tag}T${hhmm}:00+02:00`;
+    // 08.10.2026, audit 3 : l'heure de Berlin SELON LA DATE (_berlin-zeit.mjs).
+    // « +02:00 » écrit en dur mettait l'horloge une heure trop tôt sur toute
+    // la fenêtre du LAUF 3 (26.11 au 09.12, heure d'hiver, +01:00).
+    const instant = (g, hhmm) => berlin(g.tag, hhmm);
     if (!(await connecte(page, o))) { for (const g of gesten) gesteErgebnis(o, g, "BLOCKED", null, "session absente"); return; }
 
     // ============================================================
@@ -143,7 +146,7 @@ export const probe = {
             nr28: { monde: nr28 && { maId: nr28.maId, baustelle: nr28.baustelle, datum: nr28.datum, fall: nr28.fall } },
             nr32: { monde: nr32 && { maId: nr32.maId, baustelle: nr32.baustelle, datum: nr32.datum, fall: nr32.fall } },
           };
-          gesteErgebnis(o, g1, "BLOCKED", lu, `la file du Leitstand porte ${file.total} Anfrage(s) le 25.09, dont ${file.offen} encore EINGEREICHT — le « multi-files » (plusieurs demandes simultanées, chacune sa carte, aucune collision) se relit donc bien. Les trois autres faits de la phrase ne sont PAS des gestes du profil kraftstoff au 25.09 : nr 28 (« adresse invalide → refus ») appartient au ${nr28 && nr28.datum} et à la famille ks-ablehnen ; nr 32 (brouillon de M14, jamais envoyé) appartient au ${nr32 && nr32.datum} et à l'écran du Mitarbeiter (KraftstoffAnfrage) ; clientRequestId (résistance à la double soumission) est un mécanisme de la saisie du Mitarbeiter, invisible depuis le Leitstand. §8.4 : la phrase nomme plusieurs faits, elle se joue en entier ou pas du tout`);
+          gesteErgebnis(o, g1, "BLOCKED", lu, `la file du Leitstand porte ${file.total} Anfrage(s) le ${g1.tag}, dont ${file.offen} encore EINGEREICHT — le « multi-files » (plusieurs demandes simultanées, chacune sa carte, aucune collision) se relit donc bien. Les trois autres faits de la phrase ne sont PAS des gestes du profil kraftstoff au 25.09 : nr 28 (« adresse invalide → refus ») appartient au ${nr28 && nr28.datum} et à la famille ks-ablehnen ; nr 32 (brouillon de M14, jamais envoyé) appartient au ${nr32 && nr32.datum} et à l'écran du Mitarbeiter (KraftstoffAnfrage) ; clientRequestId (résistance à la double soumission) est un mécanisme de la saisie du Mitarbeiter, invisible depuis le Leitstand. §8.4 : la phrase nomme plusieurs faits, elle se joue en entier ou pas du tout`);
         }
       } catch (e) { gesteErgebnis(o, g1, "FAIL", null, String((e && e.message) || e).slice(0, 200)); }
     }
@@ -279,7 +282,7 @@ export const probe = {
           });
           o.mesure(`geste:${g3.id}:avant`, avant);
           if (!avant.kandidaten.length) {
-            gesteErgebnis(o, g3, "BLOCKED", avant, `aucune carte n'offre « 🔔 Erinnern » au 28.09 (aucun Beleg attendu)${avant.banniere ? " — la bannière dit pourtant : « " + avant.banniere + " »" : ""}`);
+            gesteErgebnis(o, g3, "BLOCKED", avant, `aucune carte n'offre « 🔔 Erinnern » au ${g3.tag} (aucun Beleg attendu)${avant.banniere ? " — la bannière dit pourtant : « " + avant.banniere + " »" : ""}`);
           } else {
             const cible = avant.kandidaten.slice().sort((a, b) => (b.tage || 0) - (a.tage || 0))[0];
             const clic = await page.evaluate((i) => {
@@ -502,19 +505,28 @@ export const probe = {
               if (!b || b.disabled) return false; b.scrollIntoView({ block: "center" }); b.click(); return true;
             }, korb.mien);
             await warten(1200);
-            const motif = await page.evaluate(() => {
-              const ta = [...document.querySelectorAll("textarea")].find((x) => x.getBoundingClientRect().height > 0);
+            // Audit 3 (08.10) : le motif et la confirmation vivent DANS la
+            // carte du Papierkorb (RevisionKnopf.jsx, `.kf-revision`). La
+            // première textarea de la page et le premier bouton
+            // « wiederherstellen » de la page pouvaient être ceux d'une autre
+            // pièce (son bouton d'ouverture reste armé) : on vise la carte.
+            const motif = await page.evaluate((i) => {
+              const sec = [...document.querySelectorAll("section")].find((s) => /PAPIERKORB/i.test(((s.querySelector(".sec-t") || {}).innerText || "")));
+              const item = sec && [...sec.querySelectorAll(".kf-papierkorb")][i];
+              const ta = item && item.querySelector(".kf-revision textarea");
               if (!ta) return false;
               const setter = Object.getOwnPropertyDescriptor(HTMLTextAreaElement.prototype, "value").set;
               ta.focus(); setter.call(ta, "VT2609-F4 : la piece detachee revient — le Papierkorb la garde, elle n'est pas detruite");
               ta.dispatchEvent(new Event("input", { bubbles: true })); ta.dispatchEvent(new Event("change", { bubbles: true }));
               return true;
-            });
+            }, korb.mien);
             await warten(600);
-            const valide = await page.evaluate(() => {
-              const b = [...document.querySelectorAll("button")].find((x) => /wiederherstellen/i.test((x.innerText || "").trim()) && !x.disabled && !/🗑/.test(x.innerText || ""));
-              if (!b) return false; b.click(); return true;
-            });
+            const valide = await page.evaluate((i) => {
+              const sec = [...document.querySelectorAll("section")].find((s) => /PAPIERKORB/i.test(((s.querySelector(".sec-t") || {}).innerText || "")));
+              const item = sec && [...sec.querySelectorAll(".kf-papierkorb")][i];
+              const b = item && item.querySelector(".kf-revision button.bst-ok");
+              if (!b || b.disabled) return false; b.click(); return true;
+            }, korb.mien);
             let apres = null;
             for (let i = 0; i < 45; i++) {
               await warten(1000);
@@ -603,9 +615,9 @@ export const probe = {
           const traite = retard.jours.every((x) => x <= 3);
           const lu = { carte30, refusOk, retards_restants: retard.jours, belege_en_attente: retard.en_attente, tous_dans_les_3_jours: traite };
           if (refusOk && traite) {
-            gesteErgebnis(o, g5, "PASS", lu, `note : le refus nr 30 est déjà PASS au registre par la famille ks-ablehnen (03.10) — il est ici RELU, pas reposé ; aucun Beleg n'accuse plus de 3 jours de retard au 03.10 (${retard.en_attente} Beleg(e) encore attendu(s))`);
+            gesteErgebnis(o, g5, "PASS", lu, `note : le refus nr 30 est déjà PASS au registre par la famille ks-ablehnen (03.10) — il est ici RELU, pas reposé ; aucun Beleg n'accuse plus de 3 jours de retard au ${g5.tag} (${retard.en_attente} Beleg(e) encore attendu(s))`);
           } else if (!refusOk) {
-            gesteErgebnis(o, g5, "BLOCKED", lu, `le refus « confirmed shift obligatoire » (nr 30, ${nom30} · ${b30} · ${m30.datum}) ne se relit pas sur l'écran Anfragen au 03.10`);
+            gesteErgebnis(o, g5, "BLOCKED", lu, `le refus « confirmed shift obligatoire » (nr 30, ${nom30} · ${b30} · ${m30.datum}) ne se relit pas sur l'écran Anfragen au ${g5.tag}`);
           } else {
             gesteErgebnis(o, g5, "BLOCKED", lu, `le refus nr 30 se relit bien, mais ${retard.jours.filter((x) => x > 3).length} Beleg(e) restent en retard de plus de 3 jours (${retard.jours.join(", ")})`);
           }

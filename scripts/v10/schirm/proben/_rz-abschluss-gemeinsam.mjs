@@ -159,7 +159,11 @@ export const frageLesen = (page) => page.evaluate(() => {
   return {
     da: true, texte: n(boite.innerText).slice(0, 600),
     wort: wortInput ? wortInput.placeholder : null,
-    eingabe: !!boite.querySelector(".frage-voll"),
+    // 08.10.2026, audit 3 : le champ du mot à taper porte AUSSI la classe
+    // `frage-voll` (Bestaetigen.jsx l.127). Une boîte qui ne demande qu'un mot
+    // passait pour une boîte à motif, et le motif s'écrivait dans le champ du
+    // mot. La saisie libre est la `frage-voll` qui n'est pas ce champ-là.
+    eingabe: [...boite.querySelectorAll(".frage-voll")].some((i) => i !== wortInput),
     boutons,
   };
 });
@@ -179,7 +183,8 @@ export async function frageBeantworten(page, { wort = null, eingabe = null, okMu
         el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true }));
       };
       if (wort) { const i = [...boite.querySelectorAll("input")].find((x) => x.placeholder === wort); if (i) setzen(i, wort); }
-      if (eingabe != null) { const c = boite.querySelector(".frage-voll"); if (c) setzen(c, eingabe); }
+      // La saisie libre, jamais le champ du mot (même classe `frage-voll`).
+      if (eingabe != null) { const c = [...boite.querySelectorAll(".frage-voll")].find((x) => !(wort && x.placeholder === wort) && x.getAttribute("autocapitalize") !== "characters"); if (c) setzen(c, eingabe); }
     }, { wort, eingabe });
     await warten(500);
   }

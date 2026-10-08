@@ -19,10 +19,11 @@
 //  bougé). Si l'écriture PASSE, c'est un défaut : la recette le dit (FAIL)
 //  et, pour la position, la remet à la corbeille avec motif.
 // ============================================================
-import { gestenLesen, gesteErgebnis, uhrSetzen, berlin, klick, feld, warten, wartenAufText } from "./_vt2609-kampagne.mjs";
+import { gestenLesen, gesteErgebnis, uhrSetzen, berlin, warten, wartenAufText } from "./_vt2609-kampagne.mjs";
 import { anfang } from "./_vt2609-gemeinsam.mjs";
 import { naviZu } from "./_a9-navi.mjs";
-import { toastsAbwarten, frageLesen, frageBeantworten, frageAbbrechen, sektionKlick, bisWahr, labelFeld } from "./_rz-abschluss-gemeinsam.mjs";
+import { toastsAbwarten, frageLesen, frageBeantworten, frageAbbrechen, sektionKlick, bisWahr } from "./_rz-abschluss-gemeinsam.mjs";
+import { waehlen, lireWahl, wahlOptionenLesen } from "./_hauswahl.mjs";
 
 const BEZ = "VT2609 Sperrprobe Lohn 09";
 
@@ -32,38 +33,76 @@ const kartenLesen = (page, muster) => page.evaluate((quelle) => {
   return [...document.querySelectorAll(".kf-item")].map((el) => n(el.innerText)).filter((t) => re.test(t)).map((t) => t.slice(0, 200));
 }, muster.source);
 
+// 08.10.2026, audit 3 du LAUF 3. Le formulaire « EIGENE KOSTEN ERFASSEN »
+// (StatistikBereich.jsx, `.st-form`) n'a plus de <select> : Kategorie,
+// Kostenart, Baustelle et Verteilung sont des JosanWahl (clause 459). La
+// recette cherchait une balise `select` (rendait null, donc BLOCKED) et
+// posait « Verteilung » par `feld`, qui LÈVE sur une JosanWahl. Les champs
+// se cherchent maintenant DANS le formulaire, par le texte DIRECT de leur
+// label (le libellé n'est pas lu par innerText : la feuille peut le mettre
+// en capitales), et les listes passent par _hauswahl.mjs.
+const FORM = ".st-form";
+const listeIm = (text) => ({ innerhalb: { sel: `${FORM} > label`, text, selbst: true, genau: false } });
+
+/** Pose un champ du formulaire par le texte direct de son label, exact. */
+const formFeld = (page, label, wert) => page.evaluate(({ FORM, label, wert }) => {
+  const n = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
+  const form = document.querySelector(FORM);
+  if (!form) return { ok: false, grund: `formulaire ${FORM} absent` };
+  const direct = (el) => [...el.childNodes].filter((c) => c.nodeType === 3).map((c) => c.textContent).join(" ");
+  const lab = [...form.querySelectorAll("label")].find((l) => n(direct(l)) === n(label));
+  if (!lab) return { ok: false, grund: `label « ${label} » absent du formulaire`, labels: [...form.querySelectorAll("label")].map((l) => n(direct(l))) };
+  const el = lab.querySelector("input, textarea");
+  if (!el) return { ok: false, grund: `label « ${label} » sans champ de saisie` };
+  const proto = el.tagName === "TEXTAREA" ? HTMLTextAreaElement.prototype : HTMLInputElement.prototype;
+  Object.getOwnPropertyDescriptor(proto, "value").set.call(el, String(wert));
+  el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true }));
+  return { ok: true, relu: el.value, type: el.type || el.tagName };
+}, { FORM, label, wert });
+
 async function tuerStatistik(page, o, g) {
   const nav = await naviZu(page, o, "STATISTIK", "Kostenmodell");
   if (!nav.ok) return gesteErgebnis(o, g, "BLOCKED", null, `écran Kostenmodell inatteignable — ${nav.grund || nav.aktiv}`);
   await warten(2000);
-  const optionen = await page.evaluate(() => {
-    const n = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
-    const sel = [...document.querySelectorAll("label")].filter((l) => n(l.innerText).startsWith("kategorie")).map((l) => l.querySelector("select")).find(Boolean)
-      || [...document.querySelectorAll("select")].find((s) => [...s.options].some((x) => /lohn|gehalt|personal/i.test(x.text + " " + x.value)));
-    if (!sel) return null;
-    return [...sel.options].map((x) => ({ value: x.value, text: x.text }));
-  });
-  o.mesure("statistik:kategorien", optionen);
+  const kat = await wahlOptionenLesen(page, listeIm("Kategorie"));
+  const optionen = kat.ok ? kat.optionen.map((x) => ({ text: x.text })) : null;
+  o.mesure("statistik:kategorien", kat.ok ? optionen : { grund: kat.grund });
   // Mesuré le 11.09 (coup d'œil) : le catalogue n'offre pas de catégorie de paie toute faite ; il offre
   // « Freie Kategorie » + un champ libre. La serrure lit AUSSI ce champ (lib/lohn.js#istLohnKosten :
   // `kategorieFrei`, « Lohn/Gehalt » → lohn_gehalt), c'est donc la voie d'une position de PAIE.
-  const lohnKat = (optionen || []).find((x) => /lohn|gehalt|personal/i.test(x.value + " " + x.text));
-  const freiKat = (optionen || []).find((x) => /^frei$/i.test(x.value) || /Freie Kategorie/i.test(x.text));
-  if (!lohnKat && !freiKat) return gesteErgebnis(o, g, "BLOCKED", { optionen }, "ni catégorie de paie ni « Freie Kategorie » dans le choix « Kategorie » du formulaire");
+  // Sur une JosanWahl la valeur n'est pas dans le DOM : on choisit par le texte affiché.
+  const lohnKat = (optionen || []).find((x) => /lohn|gehalt|personal/i.test(x.text));
+  const freiKat = (optionen || []).find((x) => /^Freie Kategorie$/i.test(x.text));
+  if (!lohnKat && !freiKat) return gesteErgebnis(o, g, "BLOCKED", { optionen, grund: kat.grund || null }, "ni catégorie de paie ni « Freie Kategorie » dans le choix « Kategorie » du formulaire");
   const vorher = await kartenLesen(page, new RegExp(BEZ));
-  const okKat = await labelFeld(page, "Kategorie", lohnKat ? lohnKat.value : freiKat.value); await warten(500);
-  const okFrei = lohnKat ? { ok: true, saute: true } : await labelFeld(page, "Freie Kategorie", "Lohn/Gehalt"); await warten(400);
-  const okBez = await labelFeld(page, "Bezeichnung", BEZ); await warten(400);
-  const okBet = await labelFeld(page, "Betrag (€)", "1"); await warten(400);
-  const okDat = await labelFeld(page, "Datum", "2026-09-30"); await warten(400);
-  const okVer = await feld(page, "Verteilung", "direkt"); await warten(400);
-  const pose = { okKat, okFrei, okBez, okBet, okDat, okVer, kategorie: lohnKat || { ...freiKat, frei: "Lohn/Gehalt" } };
+  const wKat = await waehlen(page, o, listeIm("Kategorie"), (lohnKat || freiKat).text, { genau: true, marke: "statistik-kategorie" });
+  const okKat = { ok: wKat.ok, grund: wKat.grund, text: wKat.text }; await warten(500);
+  const okFrei = lohnKat ? { ok: true, saute: true } : await formFeld(page, "Freie Kategorie", "Lohn/Gehalt"); await warten(400);
+  const okBez = await formFeld(page, "Bezeichnung", BEZ); await warten(400);
+  // Le label s'écrit « {tt("Betrag")} (€) » : deux nœuds de texte, « Betrag » et « (€) ».
+  const okBet = await formFeld(page, "Betrag (€)", "1"); await warten(400);
+  const okDat = await formFeld(page, "Datum", "2026-09-30"); await warten(400);
+  // « Verteilung » vaut « direkt » par défaut (le `leer` du formulaire) : on le
+  // RELIT au lieu de le poser, et on le choisit seulement s'il a bougé.
+  let okVer = await lireWahl(page, listeIm("Verteilung"));
+  if (okVer.ok && !/Direkt auf EINE Baustelle/.test(okVer.text || "")) {
+    okVer = await waehlen(page, o, listeIm("Verteilung"), "Direkt auf EINE Baustelle", { marke: "statistik-verteilung" });
+  }
+  await warten(400);
+  const pose = { okKat, okFrei, okBez, okBet, okDat, okVer: { ok: okVer.ok, text: okVer.text || null, grund: okVer.grund || null }, kategorie: lohnKat || { ...freiKat, frei: "Lohn/Gehalt" } };
   o.mesure("statistik:pose", pose);
   if (!(okKat.ok && okFrei.ok && okBez.ok && okBet.ok && okDat.ok)) return gesteErgebnis(o, g, "BLOCKED", pose, "un champ du formulaire Kostenmodell n'a pas pu être posé");
-  const datumLu = await page.evaluate(() => { const i = [...document.querySelectorAll('input[type="date"]')].find((x) => x.getBoundingClientRect().width > 0); return i ? i.value : null; });
+  const datumLu = await page.evaluate((FORM) => { const f = document.querySelector(FORM); const i = f && f.querySelector('input[type="date"]'); return i ? i.value : null; }, FORM);
   o.mesure("statistik:datum_lu", datumLu);
-  const clic = await klick(page, "Speichern", { tag: "button" });
-  if (!clic) return gesteErgebnis(o, g, "BLOCKED", pose, "bouton « Speichern » absent");
+  if (datumLu !== "2026-09-30") return gesteErgebnis(o, g, "BLOCKED", pose, `le champ Datum relu porte « ${datumLu} », pas 2026-09-30 : rien n'est enregistré`);
+  // Le bouton du formulaire, et lui seul : « Speichern » exact, dans `.st-form`.
+  const clic = await page.evaluate((FORM) => {
+    const f = document.querySelector(FORM);
+    const b = f && [...f.querySelectorAll("button")].find((x) => (x.innerText || "").replace(/\s+/g, " ").trim() === "Speichern" && !x.disabled);
+    if (!b) return false;
+    b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
+  }, FORM);
+  if (!clic) return gesteErgebnis(o, g, "BLOCKED", pose, "bouton « Speichern » absent du formulaire");
   const toast = await toastsAbwarten(page, /abgeschlossen|geschlossen/i, 12);
   o.mesure("statistik:toast", toast);
   await warten(2500);
@@ -117,8 +156,13 @@ async function tuerRechnung(page, o, g) {
   }
   o.mesure("rechnung:zeilen_vorher", lu);
   if (!lu || !lu.da) return gesteErgebnis(o, g, "BLOCKED", null, "section « RECHNUNGEN — LEISTUNGSZEITRAUM (VORSCHLAG) » absente");
-  const ziel = lu.zeilen.find((z) => /^2026-09/.test(z.daten[0] || "") && z.knoepfe.some((k) => /Übernehmen/.test(k)));
-  if (!ziel) return gesteErgebnis(o, g, "BLOCKED", lu, "aucune Rechnung dont le Leistungszeitraum commence en septembre n'offre « Übernehmen » (monde)");
+  // 08.10.2026, audit 3 : quand le geste nomme sa Rechnung (params.nr), c'est
+  // elle et aucune autre ; la première ligne de septembre ne vaut qu'à défaut.
+  // Si la porte laissait passer, l'écriture tomberait sur une facture qu'on
+  // n'a pas choisie.
+  const nrVoulu = g.params && g.params.nr;
+  const ziel = lu.zeilen.find((z) => (!nrVoulu || z.tds[0] === nrVoulu) && /^2026-09/.test(z.daten[0] || "") && z.knoepfe.some((k) => /Übernehmen/.test(k)));
+  if (!ziel) return gesteErgebnis(o, g, "BLOCKED", lu, nrVoulu ? `la Rechnung ${nrVoulu} n'est pas une ligne de septembre qui offre « Übernehmen » : rien n'est cliqué` : "aucune Rechnung dont le Leistungszeitraum commence en septembre n'offre « Übernehmen » (monde)");
   const clic = await page.evaluate((nr) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
     const sec = [...document.querySelectorAll("section.sec")].find((x) => /LEISTUNGSZEITRAUM/.test((x.querySelector(".sec-t") || {}).innerText || ""));

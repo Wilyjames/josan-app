@@ -29,6 +29,7 @@ import { fileURLToPath } from "node:url";
 import { gestenLesen, gesteErgebnis, uhrSetzen, berlin, warten } from "./_vt2609-kampagne.mjs";
 import { naviZu, aufDerMaison } from "./_a9-navi.mjs";
 import { aufFaktWarten, toasts, sektionsTitel, frageLesen, frageMitGrund } from "./rz-frei-f1-gemeinsam.mjs";
+import { waehlen, wahlOptionenLesen } from "./_hauswahl.mjs";
 
 const ICI = dirname(fileURLToPath(import.meta.url));
 const REPO = join(ICI, "..", "..", "..", "..");
@@ -110,17 +111,18 @@ async function gesteSchwarzesBrett(page, o, g) {
     }, { titel: TITEL, texte: TEXT });
     if (!lu.pose.ok) return { statut: "BLOCKED", lu, grund: `le formulaire du Schwarzes Brett n'a pas reçu sa saisie : ${lu.pose.grund}` };
 
-    lu.ziel = await page.evaluate(() => {
-      const f = document.querySelector(".an-form");
-      const sel = f && f.querySelector("select.inp");
-      if (!sel) return { ok: false, grund: "sélecteur Zielgruppe absent" };
-      const opts = [...sel.options].map((o) => String(o.text || "").trim());
-      // La cible du geste : tout le monde, la première option du catalogue.
-      const o0 = sel.options[0];
-      Object.getOwnPropertyDescriptor(window.HTMLSelectElement.prototype, "value").set.call(sel, o0.value);
-      sel.dispatchEvent(new Event("change", { bubbles: true }));
-      return { ok: true, gewaehlt: String(o0.text || "").trim(), offert: opts };
-    });
+    // 08.10.2026, audit 3 : « Zielgruppe » est une JosanWahl
+    // (SchwarzesBrett.jsx l.254), plus un <select> : `select.inp` ne trouvait
+    // rien et la cible manquait toujours au verdict. La cible du geste reste
+    // la même : tout le monde, la PREMIÈRE option du catalogue (rang 0).
+    {
+      const ZIEL = { innerhalb: { sel: ".an-form", ohne: ".an-grund" }, index: 0 };
+      const offert = await wahlOptionenLesen(page, ZIEL);
+      const w = await waehlen(page, o, ZIEL, 0, { marke: "anschlag-zielgruppe" });
+      lu.ziel = w.ok
+        ? { ok: true, art: w.art, gewaehlt: w.text, offert: offert.ok ? offert.optionen.map((x) => x.text) : null }
+        : { ok: false, art: w.art || null, grund: `sélecteur Zielgruppe : ${w.grund}` };
+    }
 
     // La pièce jointe : un vrai fichier, déposé dans le champ caché.
     try { mkdirSync(TMP, { recursive: true }); } catch { /* déjà là */ }
