@@ -105,11 +105,57 @@ export function planDeCouverture({
     }
   }
 
-  // ---- 4. liste 1 : fonctions sans geste (maille du profil, motif ci-dessus) --
-  const fonctions = abdeckung.zeilen || [];
-  const fonctionsSansGeste = fonctions
-    .filter((f) => !profilsOrchestres.has(f.profil))
-    .map((f) => ({ anker: f.anker, profil: f.profil, funktion: f.funktion }));
+  // 08.10.2026 — UN IDENTIFIANT D'ÉLÉMENT EST `art:id`, ET `deckt` EST UNE
+  // LISTE. Deux corrections d'un même défaut de lecture : ① les identifiants
+  // d'APP-STRUKTUR ne sont uniques QUE préfixés de leur art (la vue
+  // « datencenter » et l'écran P5 « datencenter-fiche » cohabitent, et deux
+  // arts pourraient porter le même mot) ; ② un geste couvre plusieurs
+  // éléments — les treize fonctions d'un écran se jouent en l'ouvrant une
+  // fois. L'ancienne lecture prenait `g.deckt` pour UNE chaîne : elle aurait
+  // compté une liste de huit pour un élément nommé « funktion:a,funktion:b… »,
+  // donc pour aucun, en silence.
+  const idsCouvertsParGeste = new Set();
+  for (const t of drehbuch.tage || []) {
+    for (const gestes of Object.values(t.profile || {})) {
+      for (const g of gestes) {
+        if (!g.deckt) continue;
+        for (const d of Array.isArray(g.deckt) ? g.deckt : [g.deckt]) idsCouvertsParGeste.add(d);
+      }
+    }
+  }
+
+  // ---- 4. liste 1 : fonctions sans geste --------------------------------
+  //
+  // 08.10.2026 — LA MAILLE PASSE DU PROFIL À LA FONCTION, parce que le
+  // Drehbuch v3 écrit enfin le champ `deckt`. L'approximation de la veille
+  // (« une fonction est sans geste quand son PROFIL n'est touché par aucune
+  // voie orchestrée ») était la seule possible tant qu'aucun champ ne reliait
+  // l'ancre d'une fonction au geste qui la joue ; elle ne mentait pas dans le
+  // sens optimiste, mais elle ne mesurait presque rien : les seize profils
+  // étant tous orchestrés, elle rendait zéro quoi qu'il arrive.
+  // La maille est désormais la FONCTION elle-même : elle est dite « sans
+  // geste » quand aucun geste du Drehbuch ne la nomme dans son `deckt`, et la
+  // liste des fonctions à couvrir est celle de l'inventaire des 1 300
+  // (APP-STRUKTUR), jamais celle du registre de couverture local — qui est une
+  // photo, et qui bouge (mesuré le 08.10 : 600 fonctions dans ce worktree, 688
+  // dans la photo de l'inventaire, 765 à la tête de la branche du lot H).
+  // L'ancre reste lue dans le registre quand il connaît la fonction, parce que
+  // c'est lui qui la porte.
+  const ankerJeFunktion = new Map();
+  for (const z of abdeckung.zeilen || []) if (z.szenario) ankerJeFunktion.set(z.szenario, z);
+  const fonctionsSansGeste = (struktur.elemente || [])
+    .filter((e) => e.art === "funktion" && !idsCouvertsParGeste.has(`funktion:${e.id}`))
+    .map((e) => {
+      const z = ankerJeFunktion.get(e.id);
+      return { id: e.id, anker: (z && z.anker) || null, profil: (e.profile || [])[0] || null, funktion: e.titel };
+    });
+  // La maille du profil reste MESURÉE à côté, parce qu'elle dit autre chose :
+  // un profil absent de toute orchestration n'a sûrement aucune de ses
+  // fonctions jouée, quel que soit ce que le champ `deckt` prétend.
+  const profilsSansVoie = [...new Set((struktur.elemente || [])
+    .filter((e) => e.art === "funktion")
+    .flatMap((e) => e.profile || [])
+    .filter((p) => !profilsOrchestres.has(p) && p !== "chefin"))].sort();
 
   // ---- 5. exclusions motivées (décisions connues, écrites ici) -------
   // 08.10.2026 (clause 482) — deux exclusions tranchées par avance, avant même
@@ -126,8 +172,6 @@ export function planDeCouverture({
   const motifsValides = new Set(["prozess", "banc", "ausgeschlossen", "teil-von"]);
   for (const m of motifs) if (!motifsValides.has(m.motif)) throw new Error(`motif « ${m.motif} » inconnu pour ${m.id} — attendu prozess, banc, ausgeschlossen ou teil-von`);
 
-  const idsCouvertsParGeste = new Set();
-  for (const t of drehbuch.tage || []) for (const gestes of Object.values(t.profile || {})) for (const g of gestes) if (g.deckt) idsCouvertsParGeste.add(g.deckt);
 
   const motifsParId = new Map();
   for (const m of [...exclusionsConnues, ...motifs]) motifsParId.set(m.id, m);
@@ -135,25 +179,27 @@ export function planDeCouverture({
   const parMotif = { prozess: [], banc: [], ausgeschlossen: [], "teil-von": [] };
   const elementsSansGesteNiMotif = [];
   for (const el of struktur.elemente || []) {
-    if (idsCouvertsParGeste.has(el.id)) continue;
-    const m = motifsParId.get(el.id);
-    if (!m) { elementsSansGesteNiMotif.push({ id: el.id, art: el.art, titel: el.titel }); continue; }
+    const cle = `${el.art}:${el.id}`;
+    if (idsCouvertsParGeste.has(cle)) continue;
+    const m = motifsParId.get(cle) || motifsParId.get(el.id);
+    if (!m) { elementsSansGesteNiMotif.push({ id: cle, art: el.art, titel: el.titel }); continue; }
     if (m.motif === "teil-von") {
       const cible = m.cible || m.id_cible;
       if (!cible || !idsCouvertsParGeste.has(cible)) {
-        elementsSansGesteNiMotif.push({ id: el.id, art: el.art, titel: el.titel, raison: `motif teil-von sans cible couverte par un geste (cible lue : ${cible || "absente"})` });
+        elementsSansGesteNiMotif.push({ id: cle, art: el.art, titel: el.titel, raison: `motif teil-von sans cible couverte par un geste (cible lue : ${cible || "absente"})` });
         continue;
       }
     }
-    parMotif[m.motif].push({ id: el.id, art: el.art, titel: el.titel, ...(m.decision ? { decision: m.decision } : {}), ...(m.banc ? { banc: m.banc } : {}) });
+    parMotif[m.motif].push({ id: cle, art: el.art, titel: el.titel, ...(m.decision ? { decision: m.decision } : {}), ...(m.banc ? { banc: m.banc } : {}) });
   }
 
   const ok = fonctionsSansGeste.length === 0 && gestesSansFamille.length === 0 && famillesSansRecette.length === 0 && elementsSansGesteNiMotif.length === 0;
 
   return {
     erzeugtAm: new Date().toISOString(),
-    drehbuchLu: { tage: (drehbuch.tage || []).length },
+    drehbuchLu: { tage: (drehbuch.tage || []).length, version: drehbuch.version || null },
     fonctionsSansGeste,
+    profilsSansVoie,
     gestesSansFamille,
     famillesSansRecette,
     elements1300: {
@@ -186,7 +232,8 @@ if (process.argv[1] && /deckung-plan\.mjs$/.test(process.argv[1].replace(/\\/g, 
   writeFileSync(fichier, JSON.stringify(plan, null, 1));
   if (!process.argv.includes("--json")) {
     console.log(`écrit : ${fichier}`);
-    console.log(`fonctions sans geste (maille profil) : ${plan.fonctionsSansGeste.length}`);
+    console.log(`fonctions sans geste (maille de la fonction) : ${plan.fonctionsSansGeste.length}`);
+    console.log(`profils sans aucune voie orchestrée : ${plan.profilsSansVoie.length}${plan.profilsSansVoie.length ? " — " + plan.profilsSansVoie.join(", ") : ""}`);
     console.log(`gestes sans famille : ${plan.gestesSansFamille.length}`);
     console.log(`familles sans recette sur disque : ${plan.famillesSansRecette.length}`);
     console.log(`éléments (1300) : ${plan.elements1300.couvertsParGeste} couverts par geste, ${JSON.stringify(plan.elements1300.parMotif)}, ${plan.elements1300.elementsSansGesteNiMotif.length} sans geste ni motif`);

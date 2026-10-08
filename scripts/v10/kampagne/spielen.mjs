@@ -477,6 +477,22 @@ export const FREI_REZEPTE = {
   projektmanager: { profil: "projektmanager", rezept: "rz-frei-projektmanager" },
   unterkunft: { profil: "unterkunft", rezept: "rz-frei-unterkunft" },
   fahrgemeinschaft: { profil: "fahrgemeinschaft", rezept: "rz-frei-fahrgemeinschaft" },
+  // 08.10.2026 (LAUF 3) — TROIS PROFILS SUR SEIZE N'AVAIENT AUCUN RECOURS, ET
+  // CELA NE SE VOYAIT PAS. Mesure de deckung-plan.mjs sur le Drehbuch v3 :
+  // 86 gestes sortaient « frei » SANS AUCUN pas, donc sans recette, donc sans
+  // verdict possible — 52 chez le mitarbeiter, 22 chez le statistiker, 12 chez
+  // le nouveau qm. Les trois lignes manquaient simplement a cette table : le
+  // statistiker a trois recettes NOMMEES (rz-frei-statistiker-defizit, -erloes,
+  // -umlage) mais aucun recours general, le mitarbeiter a ses familles mais
+  // aucun recours, et le qm est ne apres cette table.
+  // Les ajouter ne FABRIQUE rien : le recours est le mecanisme de la maison, et
+  // le plan de couverture dit maintenant precisement quelles TROIS recettes
+  // manquent sur le disque, au lieu de 86 gestes anonymes. Les trois fichiers
+  // restent a ecrire (concept §9 phase 0 point 5, la fenetre des recettes) ;
+  // tant qu'ils manquent, la liste 3 du plan les nomme, un par un.
+  statistiker: { profil: "statistiker", rezept: "rz-frei-statistiker" },
+  mitarbeiter: { profil: "mitarbeiter", rezept: "rz-frei-mitarbeiter" },
+  qm: { profil: "qm", rezept: "rz-frei-qm" },
 };
 
 // ============================================================

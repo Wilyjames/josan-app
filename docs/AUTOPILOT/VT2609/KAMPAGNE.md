@@ -188,3 +188,36 @@ Le volume devient une mesure. tag.mjs lit, en lecture seule sur le staging (scri
 scripts/v10/kampagne/deckung-plan.mjs est nouveau. Il croise seiten-abdeckung.json, le Drehbuch, FAMILIEN et FREI_REZEPTE de spielen.mjs, et écrit DECKUNG-PLAN-LAUF-3.json avec quatre listes : fonctions sans geste (à la maille du profil, faute d'une clé commune entre l'ancre d'une fonction et le nom de la recette qui la joue — décision écrite dans le fichier, motif à sa place), gestes sans famille, familles sans recette existante sur disque, et les exclusions motivées (le Werksreset, décision 217 ; le gel du paquet MSIX). Il vérifie en outre les 1 300 éléments d'APP-STRUKTUR-LAUF-3.json : chacun doit porter un geste (champ `deckt`) ou un motif dans DECKUNG-MOTIVE-LAUF-3.json (prozess, banc, ausgeschlossen, teil-von, liste fermée, refusée si un autre nom apparaît) ; sinon il ressort dans la quatrième liste « sans geste ni motif ». Code de sortie non nul si une liste n'est pas vide. Joué sur le Drehbuch de septembre pour prouver le câblage : 8 fonctions sans geste (toutes du profil qm, qui n'existe pas encore dans ce Drehbuch), 0 geste sans famille, 0 famille sans recette, 1 299 éléments sur 1 300 sans geste ni motif — attendu, puisque ce Drehbuch n'écrit pas encore `deckt` et que DECKUNG-MOTIVE-LAUF-3.json reste à peupler par l'agent du Drehbuch v3.
 
 Bancs : scripts/v10/kampagne/__tests__/orchestre-lauf3.test.mjs, parties pures seulement (lecture de la période, ordre des vagues, deckung-plan sur un petit exemple construit dans le banc), chaque fait avec un témoin positif et un témoin négatif.
+
+## 11. LAUF 3 : le Drehbuch version 3
+
+Écrit le 08.10.2026, agent Drehbuch du LAUF 3 (concept §5, §5 bis, §6, §9 phase 0 point 3 ; APP-STRUKTUR-LAUF-3.md §2 et §4). Le cahier `CAHIER-V10-14-TAGE.md` n'est pas modifié.
+
+### 11.1 Ce que la version 3 porte
+
+1. **La fenêtre du monde**, du jeudi 26.11 au mercredi 09.12.2026, J0 le mercredi 25.11. La prose du cahier suit la fenêtre au lieu de la deviner : les mois sont novembre et décembre, les semaines KW 48, 49 et 50, le Monatsabschluss November tombe au 03.12, la clôture d'octobre est un geste de préparation au J0, et il n'y a aucun Feiertag dans la fenêtre (la majoration FZ de 125 % est prouvée au banc `wortlaut-479-fz-125-die-nacht-auf-dem-feiertag.test.js`). Le samedi 05.12 prend la place du Feiertag du 03.10 comme jour de pointe de l'acte 2.
+2. **Seize profils** au lieu de quinze : le Qualitätsmanager entre avec ses gestes, et son nom vit chez l'écrivain du Drehbuch, pas dans le sol, parce que le monde ne change pas d'un centime en l'accueillant.
+3. **Quatorze chaînes transversales T1 à T14**, 130 maillons, chacun sous son profil et au jour où son objet existe, avec son rang dans la chaîne (`maillon`), son ancre attendue (`anker`) et, quand il sonne, le profil chez qui sa cloche doit arriver (`glocke`).
+4. **Le champ `deckt`** sur chaque geste qui joue un élément de l'app, sous la forme `art:id` : 999 des 1 300 éléments de l'inventaire sont couverts par un geste, les 301 autres par un motif écrit dans `DECKUNG-MOTIVE-LAUF-3.json`, et aucun n'est sans l'un ni l'autre. Quatre gestes couvrent en plus des clauses nées APRÈS la photo de l'inventaire (489, 490, 494, 495) ; le générateur les nomme pour qu'elles ne se comptent pas dans les 1 300 sans qu'on le sache.
+5. **Les trois ajouts du §4** : l'import Excel de la semaine du 30.11 au 06.12 par un classeur tiré du monde, une passe d'expérience par profil à l'acte 3, et la session de 25 minutes jouée une fois au temps réel.
+6. **Les gestes « monde contre prose » de septembre deviennent jouables** : l'AU de M10 est téléversée au J+3 (sa Krankmeldung est du 27.11, le palier tombe le 30.11), l'Ausfall de M13 porte la Schicht que le sol lui donne vraiment le 05.12, la Rechnung stornée de B07 est POSÉE puis stornée avant qu'on essaie de la rattacher, et les sept Projekte sont au stock du staging.
+7. **Le chat d'équipe se dérive du sol** au lieu d'être écrit en dur : huit lignes nommaient la Baustelle et les deux hommes du plus grand Kasten de chaque jour de septembre, et le plan a bougé depuis.
+
+### 11.2 Le compte
+
+| Mesure | Valeur |
+|---|---|
+| Jours, profils, gestes | 14, 16, 1 156 |
+| Maillons de chaîne | 130 (T1 14, T2 13, T3 11, T4 7, T5 9, T6 8, T7 10, T8 11, T9 9, T10 8, T11 8, T12 9, T13 9, T14 6) |
+| Éléments couverts par un geste | 999 sur 1 300 |
+| Éléments couverts par un motif | 301 (`prozess` 102, `teil-von` 188, `banc` 6, `ausgeschlossen` 5) |
+| Éléments sans geste ni motif | 0 |
+| Plan de couverture, liste 1 (fonctions sans geste) | 0 sur 688 |
+| Plan de couverture, liste 2 (gestes sans famille) | 0 |
+| Plan de couverture, liste 3 (familles sans recette sur disque) | 3, nommées : `rz-frei-mitarbeiter`, `rz-frei-qm`, `rz-frei-statistiker` |
+
+### 11.3 Trois décisions, avec leur motif
+
+1. **La liste à couvrir est `APP-STRUKTUR-LAUF-3.json`, pas `src/diagnose/seiten-abdeckung.json`.** Motif : le registre de couverture bouge. Mesuré le 08.10, la photo dont l'inventaire a été tiré portait 688 fonctions, celle de ce worktree 600, et la tête de la branche du lot H 765. Si la liste à couvrir était le registre local, le Drehbuch dirait « tout est couvert » en ignorant 88 fonctions que le plan de couverture, lui, rendrait « sans geste ». Deux lecteurs, deux listes : la forme exacte d'une valeur à deux écrivains. L'inventaire est donc la liste, et le registre n'est plus qu'un enrichisseur (il donne l'ancre et l'écran quand il connaît la fonction).
+2. **`deckung-plan.mjs` passe de la maille du profil à la maille de la fonction, et lit `deckt` comme une LISTE de `art:id`.** Motif : l'approximation de la veille rendait zéro quoi qu'il arrive dès que les seize profils étaient orchestrés, et l'ancienne lecture prenait un tableau de huit identifiants pour un seul élément, en silence.
+3. **Trois recours manquaient à `FREI_REZEPTE` et cela ne se voyait pas.** 86 gestes du Drehbuch v3 sortaient « frei » sans aucun pas, donc sans verdict possible, chez le mitarbeiter (52), le statistiker (22) et le qm (12). Les trois lignes sont ajoutées : le plan nomme maintenant trois fichiers de recette manquants au lieu de 86 gestes anonymes, et la fenêtre des recettes sait quoi écrire.
