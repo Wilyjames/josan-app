@@ -26,6 +26,14 @@
 //  Elle releve aussi ce qui pourrait expliquer un refus sans que ce soit un
 //  defaut : `disabled`, `readOnly`, un ancetre `inert`, `pointer-events:none`,
 //  et le nombre de champs montes.
+//
+//  08.10.2026, AUDIT 3 DU LAUF 3. Le motif qui ouvrait le fil portait un
+//  caractere de controle invisible (0x08, un « \b » mange par un script de
+//  reecriture) : `/^Chat<0x08>/` ne pouvait egaler aucun bouton, et la sonde
+//  s'arretait toujours sur « aucun bouton 💬 a l'ecran ». L'onglet se vise
+//  maintenant par son ANCRE `ma-tab-chat` (App.jsx l.19338), comme tous les
+//  onglets du Mitarbeiter depuis que « Heute » est en tete (30.09) ; le
+//  fichier a ete reecrit par Write, sans aucun caractere de controle.
 // ============================================================
 import { warten } from "./_vt2609-kampagne.mjs";
 import { sessionMitarbeiter, maTabZu } from "./_vt2609-antraege-gemeinsam.mjs";
@@ -63,22 +71,24 @@ export const probe = {
     const ok = await sessionMitarbeiter(page, o);
     o.ok(ok, "session du Mitarbeiter ouverte");
     if (!ok) return;
-    await maTabZu(page, 3);          // l'onglet des Schichten porte les chats
+    // L'onglet « Chat » par son identifiant (maTabZu vise `ma-tab-chat`) :
+    // le rang 3 de jadis designait un autre onglet selon la barre du jour.
+    await maTabZu(page, "chat");
     await warten(2500);
 
-    // Ouvrir un fil : le premier chat de Schicht offert.
+    // Ouvrir un fil : l'onglet « Chat » du tabbar, par son ancre.
     const ouvert = await page.evaluate(() => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
       // 13.09 — le fil ne s'ouvre pas par une bulle mais par l'ONGLET « Chat »
       // du tabbar du Mitarbeiter (mesure : les boutons a l'ecran sont
       // « Plan · Stunden · Chat 2 · Material 1 · Anträge · Profil »).
-      const b = [...document.querySelectorAll("button")].find((x) => /^Chat/.test(n(x.innerText)));
+      const b = document.querySelector('nav.tabbar button[data-anker="ma-tab-chat"]');
       if (!b) return { ok: false, boutons: [...document.querySelectorAll("button")].map((x) => n(x.innerText)).slice(0, 16) };
       b.scrollIntoView({ block: "center" }); b.click();
       return { ok: true, texte: n(b.innerText) };
     });
     o.mesure("ouverture_fil", ouvert);
-    o.ok(ouvert.ok, `un fil de chat est ouvert${ouvert.ok ? "" : " — aucun bouton 💬 a l'ecran"}`);
+    o.ok(ouvert.ok, `un fil de chat est ouvert${ouvert.ok ? "" : " — l'onglet ma-tab-chat est absent de l'ecran"}`);
     if (!ouvert.ok) return;
     await warten(2500);
 

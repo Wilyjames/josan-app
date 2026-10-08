@@ -106,12 +106,35 @@ async function gesteDigestZiele(page, o, g) {
       await klickTxt(page, "Abbrechen");
       await warten(500);
     }
+    // 08.10.2026, audit 3 : GARDE D'IDEMPOTENCE. Rejouer le geste un second
+    // jour posait le même Ziel une seconde fois. Un titre déjà relu dans les
+    // blocs de Ziele n'est pas reposé (« schonDa »).
+    const schonDa = await page.evaluate((titel) => [...document.querySelectorAll(".sec")]
+      .some((s) => !s.querySelector(".koo-form") && (s.innerText || "").replace(/\s+/g, " ").includes(titel)), titel);
+    if (schonDa) { poses.push({ titel, ok: true, schonDa: true }); continue; }
     let ouvert = await klickTxt(page, "Ziel anlegen");
     if (!ouvert) { await warten(800); ouvert = await klickTxt(page, "Ziel anlegen"); }
     if (!ouvert) { poses.push({ titel, ok: false, motif: "bouton « Ziel anlegen » introuvable" }); continue; }
     await warten(500);
-    await feldTxt(page, "Titel", titel);
-    const sauve = await klickTxt(page, "Speichern");
+    // Le champ et le bouton DU formulaire `.koo-form` (TeamleiterBereich.jsx
+    // l.1290) : « Titel » et « Speichern » existent ailleurs dans la page.
+    const pose = await page.evaluate((titel) => {
+      const f = document.querySelector(".koo-form");
+      const n = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
+      const lab = f && [...f.querySelectorAll("label")].find((l) => /^titel\b/.test(n([...l.childNodes].filter((c) => c.nodeType === 3).map((c) => c.textContent).join(" "))));
+      const el = lab && lab.querySelector("input");
+      if (!el) return false;
+      el.focus(); Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, titel);
+      el.dispatchEvent(new Event("input", { bubbles: true })); el.dispatchEvent(new Event("change", { bubbles: true }));
+      return true;
+    }, titel);
+    if (!pose) { poses.push({ titel, ok: false, motif: "champ « Titel » absent du formulaire .koo-form" }); continue; }
+    await warten(300);
+    const sauve = await page.evaluate(() => {
+      const f = document.querySelector(".koo-form");
+      const b = f && [...f.querySelectorAll("button")].find((x) => (x.innerText || "").trim() === "Speichern" && !x.disabled);
+      if (!b) return false; b.click(); return true;
+    });
     // Relit en boucle jusqu'à 6 s (REZEPTE.md §7.7) : le formulaire doit se
     // REFERMER (`.koo-form` disparaît) ET le titre doit se relire dans la page.
     let relu = false, refermee = false;
@@ -141,30 +164,55 @@ async function gesteSchwarzesBrett(page, o, g) {
   if (!dejaLa) return gesteErgebnis(o, g, "BLOCKED", norm(await texte(page)).slice(0, 220), "aucune section Schwarzes Brett trouvée sous Mitteilungen");
 
   const titel = "Sonde VT2609 — consigne de sécurité (test campagne)";
-  await feldTxt(page, "Titel des Anschlags", titel, { tag: "input" });
-  await feldTxt(page, "Text der Ankündigung", "Merci de confirmer lecture de cette consigne avant vendredi. (sonde VT2609)", { tag: "textarea" });
-  // Zielgruppe reste « alle » (valeur par défaut) — cible explicitement nommée
-  // par le geste (« cible »).
-  const publie = await klickTxt(page, "Veröffentlichen");
-  await warten(1500);
-  const apres = norm(await texte(page));
-  const relu = apres.includes(titel);
+  // 08.10.2026, audit 3, trois réparations d'instrument.
+  //  ① La carte se lit DANS la liste (`.an-liste .an-item`, SchwarzesBrett.jsx
+  //    l.315), jamais dans le texte de la page : le formulaire porte encore le
+  //    titre tapé tant que la publication n'est pas faite.
+  //  ② On attend le FAIT jusqu'à 60 s (une écriture met plus de 10 s à se
+  //    relire sur le staging), au lieu d'une lecture unique après 1,5 s.
+  //  ③ L'accusé « gelesen & verstanden ✓ » se clique sur LA carte du titre,
+  //    pas sur le premier bouton de ce nom de toute la page (celui d'une autre
+  //    annonce). Et une annonce déjà publiée n'est pas publiée une seconde fois.
+  const carte = () => page.evaluate((titel) => {
+    const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
+    const c = [...document.querySelectorAll(".an-liste .an-item")].find((x) => (x.innerText || "").includes(titel));
+    return c ? { texte: n(c.innerText).slice(0, 400), gelesen: !!c.querySelector(".wchip.green") } : null;
+  }, titel);
+  const bisDa = async (pruefen, sek = 60) => {
+    const fin = Date.now() + sek * 1000;
+    for (;;) { const k = await carte(); if (pruefen(k)) return k; if (Date.now() > fin) return k; await warten(1000); }
+  };
+  let schonDa = !!(await carte());
+  if (!schonDa) {
+    await feldTxt(page, "Titel des Anschlags", titel, { tag: ".an-form input" });
+    await feldTxt(page, "Text der Ankündigung", "Merci de confirmer lecture de cette consigne avant vendredi. (sonde VT2609)", { tag: ".an-form textarea" });
+    // Zielgruppe reste « alle » (valeur par défaut) — cible explicitement nommée
+    // par le geste (« cible »).
+    await page.evaluate(() => {
+      const b = [...document.querySelectorAll(".an-form button.btn-prim")].find((x) => !x.disabled && /Veröffentlichen/.test(x.innerText || ""));
+      if (b) b.click();
+    });
+  }
+  const k1 = await bisDa((k) => !!k);
+  const relu = !!k1;
   await page.screenshot({ path: "v10-rz-frei-gf-brett-publie.jpeg" });
 
   // « gelesen & verstanden demandé » — le bouton d'accusé existe pour un
   // lecteur ciblé (angesprochen) : la Geschäftsführung elle-même, ciblée par
   // « alle », peut le poser et le relire.
-  let accuse = false;
-  if (relu) {
-    accuse = await klickTxt(page, "gelesen & verstanden");
-    await warten(1000);
+  let accuse = !!(k1 && k1.gelesen);
+  if (relu && !accuse) {
+    accuse = await page.evaluate((titel) => {
+      const c = [...document.querySelectorAll(".an-liste .an-item")].find((x) => (x.innerText || "").includes(titel));
+      const b = c && [...c.querySelectorAll("button")].find((x) => /gelesen & verstanden/.test(x.innerText || "") && !x.disabled);
+      if (!b) return false; b.scrollIntoView({ block: "center" }); b.click(); return true;
+    }, titel);
   }
-  const finTxt = norm(await texte(page));
-  const idx = finTxt.indexOf(titel);
-  const carteFinale = idx >= 0 ? finTxt.slice(idx, idx + 260) : null;
-  const ok = relu && accuse && !!carteFinale && /gelesen/i.test(carteFinale);
+  const k2 = relu ? await bisDa((k) => !!(k && k.gelesen)) : null;
+  const carteFinale = k2 ? k2.texte : null;
+  const ok = relu && accuse && !!(k2 && k2.gelesen);
   return gesteErgebnis(o, g, ok ? "PASS" : "FAIL",
-    { titre_publie: relu, accuse_pose: accuse, carte: carteFinale },
+    { titre_publie: relu, schon_da: schonDa, accuse_pose: accuse, carte: carteFinale },
     ok ? "" : (!relu ? "l'annonce publiée ne se relit pas dans la liste"
       : !accuse ? "bouton « gelesen & verstanden » introuvable après publication"
         : "la carte ne relit pas l'accusé de lecture après le clic"));
@@ -174,10 +222,14 @@ async function gesteSchwarzesBrett(page, o, g) {
 async function trouverLigneEtCase(page, libelleBereich, role) {
   return page.evaluate(({ libelleBereich, role }) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
-    const rows = [...document.querySelectorAll("table.tbl tr")];
-    const row = rows.find((r) => n((r.querySelector("td") || {}).innerText || "").includes(n(libelleBereich)));
+    // Audit 3 (08.10) : la table de LA section `stammdaten.schreibrechte`
+    // (App.jsx l.18673), la ligne dont le domaine est EXACTEMENT ce libellé,
+    // le rôle dont le libellé est EXACTEMENT ce mot. `table.tbl` de toute la
+    // page et un « contient » pouvaient désigner une autre table ou un autre rôle.
+    const rows = [...document.querySelectorAll('[data-anker="stammdaten.schreibrechte"] table.tbl tbody tr')];
+    const row = rows.find((r) => n((r.querySelector("td") || {}).textContent || "") === n(libelleBereich));
     if (!row) return { ok: false, motif: `ligne « ${libelleBereich} » introuvable dans SCHREIBRECHTE` };
-    const label = [...row.querySelectorAll("label")].find((l) => n(l.innerText).includes(n(role)));
+    const label = [...row.querySelectorAll("label")].find((l) => n(l.textContent) === n(role));
     if (!label) return { ok: false, motif: `rôle « ${role} » introuvable sur cette ligne` };
     const cb = label.querySelector("input[type=checkbox]");
     if (!cb) return { ok: false, motif: "case à cocher introuvable" };
@@ -187,10 +239,10 @@ async function trouverLigneEtCase(page, libelleBereich, role) {
 async function cliquerCase(page, libelleBereich, role) {
   return page.evaluate(({ libelleBereich, role }) => {
     const n = (s) => String(s || "").replace(/\s+/g, " ").trim().toLowerCase();
-    const rows = [...document.querySelectorAll("table.tbl tr")];
-    const row = rows.find((r) => n((r.querySelector("td") || {}).innerText || "").includes(n(libelleBereich)));
+    const rows = [...document.querySelectorAll('[data-anker="stammdaten.schreibrechte"] table.tbl tbody tr')];
+    const row = rows.find((r) => n((r.querySelector("td") || {}).textContent || "") === n(libelleBereich));
     if (!row) return false;
-    const label = [...row.querySelectorAll("label")].find((l) => n(l.innerText).includes(n(role)));
+    const label = [...row.querySelectorAll("label")].find((l) => n(l.textContent) === n(role));
     if (!label) return false;
     const cb = label.querySelector("input[type=checkbox]");
     if (!cb || cb.disabled) return false;
@@ -245,8 +297,10 @@ async function gesteDroitKraftstoff(page, o, g) {
   writeGo(DIR, "go1");
   const apresRetraitCote = await attendreFichier("ks-apres-retrait.json");
 
-  // Restauration.
-  const restaure = await cliquerCase(page, "Kraftstoff", "Kraftstoff");
+  // Restauration. Audit 3 (08.10) : on ne rend que ce qu'on a PRIS. Si la
+  // case n'était pas cochée au départ (retire faux), un clic ici l'aurait
+  // cochée : un droit donné que personne n'a demandé.
+  const restaure = retire && apresRetraitCase.ok && !apresRetraitCase.coche ? await cliquerCase(page, "Kraftstoff", "Kraftstoff") : false;
   await warten(900);
   const apresRestauCase = await trouverLigneEtCase(page, "Kraftstoff", "Kraftstoff");
   await page.screenshot({ path: "v10-rz-frei-gf-droit-restaure.jpeg" });
@@ -318,7 +372,10 @@ async function gesteB04Nachtraege(page, o, g) {
     if (!/eingereicht/i.test(t)) break;
     const clique = await page.evaluate(() => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const cartes = [...document.querySelectorAll(".kf-item")].filter((c) => /eingereicht/i.test(c.innerText || ""));
+      // Audit 3 (08.10) : l'état se lit dans SA pastille (`.kf-chip`,
+      // NACHTRAG_STATUS_WORT « Eingereicht »), pas dans tout le texte de la
+      // carte, qui peut citer « eingereicht » dans son Verlauf.
+      const cartes = [...document.querySelectorAll(".kf-item")].filter((c) => [...c.querySelectorAll(":scope > .kf-item-h > .kf-chip")].some((x) => /^eingereicht$/i.test((x.textContent || "").trim())));
       for (const c of cartes) {
         const btn = [...c.querySelectorAll("button")].find((b) => /genehmigt/i.test(b.innerText || "") && b.getBoundingClientRect().width > 0);
         if (btn) { btn.scrollIntoView({ block: "center" }); btn.click(); return n(c.innerText).slice(0, 80); }
@@ -332,8 +389,8 @@ async function gesteB04Nachtraege(page, o, g) {
     // bouton de la carte — recherche globale, hors de `.kf-item`.
     const confirme = await page.evaluate(() => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const btn = [...document.querySelectorAll("button")]
-        .find((b) => n(b.innerText) === "genehmigt (Kunde)" && b.getBoundingClientRect().width > 0);
+      const btn = [...document.querySelectorAll(".frage-box button")]
+        .find((b) => n(b.innerText) === "genehmigt (Kunde)" && b.getBoundingClientRect().width > 0 && !b.disabled);
       if (!btn) return false;
       btn.click();
       return true;

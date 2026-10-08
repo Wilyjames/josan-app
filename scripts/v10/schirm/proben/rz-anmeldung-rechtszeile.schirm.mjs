@@ -32,7 +32,10 @@ const ESPACE_MIN = 24;
 const mesure = (page) => page.evaluate(() => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
   const c = document.querySelector(".jg-desktop-credit");
-  const liens = [...document.querySelectorAll("a.jg-recht")].filter((a) => a.getBoundingClientRect().height > 0);
+  // 08.10.2026, audit 3 : la ligne porte TROIS `a.jg-recht` (AuthGate.jsx l.944,
+  // Impressum, Datenschutz et « App installieren ») ; les deux mentions légales
+  // se visent par leur adresse, sinon « les DEUX mentions » comptait trois liens.
+  const liens = [...document.querySelectorAll('a.jg-recht[href="/impressum"], a.jg-recht[href="/datenschutz"]')].filter((a) => a.getBoundingClientRect().height > 0);
   const bas = liens.length ? Math.max(...liens.map((a) => a.getBoundingClientRect().bottom)) : null;
   return {
     fenster: { h: window.innerHeight, w: window.innerWidth },

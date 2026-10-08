@@ -34,6 +34,7 @@
 //      --filtre rz-schrift-und-leiste
 // ============================================================
 import { anfangRolle, warten } from "./_rz-dok-gemeinsam.mjs";
+import { waehlen, wahlOptionenLesen } from "./_hauswahl.mjs";
 
 const ROLLE = process.env.JOSAN_V10_DOK_ROLLE || "Geschäftsführung";
 // Les vingt-quatre polices de `src/lib/ui-schrift.js#SCHRIFTEN`, PLUS une
@@ -46,17 +47,40 @@ const HAUS_EINTRAG = "";   // la valeur de « Wie im Haus »
 /** La police distinctive que la sonde essaie : une serif se voit tout de suite. */
 const PROBE_SCHRIFT = process.env.JOSAN_V10_SCHRIFT || "serif";
 
-/** Le sélecteur de police, sa peinture et son offre. */
-const schriftWahlLesen = (page) => page.evaluate(() => {
+// 08.10.2026, AUDIT 3 DU LAUF 3. Le choix de la police est une JosanWahl
+// depuis la clause 459 (App.jsx l.5364 : `<JosanWahl className="lang-sel
+// schrift-sel no-print">`) : un `div.jw.schrift-sel` qui porte la peinture de
+// la feuille (styles.js l.4013), et un bouton `.jw-knopf` dont les options
+// n'existent que feuille ouverte. `select.schrift-sel` ne rendait plus rien
+// et la recette s'arrêtait au premier contrôle. La valeur d'une option n'est
+// pas dans le DOM : on lit et on choisit par le LIBELLÉ, recopié de
+// src/lib/ui-schrift.js#SCHRIFTEN (tt() ne change pas le texte allemand).
+const SCHRIFT_LABEL = {
+  "": "Wie im Haus", standard: "Standard", system: "System", humanist: "Gut lesbar", serif: "Serif",
+  schmal: "Schmal", mono: "Feste Breite", technisch: "Technisch", geometrisch: "Geometrisch",
+  elegant: "Elegant", klassisch: "Klassisch", buch: "Buchschrift", zeitung: "Zeitung",
+  englisch: "Englische Antiqua", kraeftig: "Kräftig", weich: "Weich", ruhig: "Ruhig",
+  kompakt: "Kompakt", freundlich: "Freundlich", schreibmaschine: "Schreibmaschine",
+  konsole: "Konsole", plakat: "Plakat", graviert: "Graviert", handschrift: "Handschrift", notiz: "Notizzettel",
+};
+const SCHRIFT_ID = Object.fromEntries(Object.entries(SCHRIFT_LABEL).map(([id, l]) => [l, id]));
+
+/** Le sélecteur de police, sa peinture et ce qu'il affiche. Les options se
+ *  lisent à part (`wahlOptionenLesen`), feuille ouverte puis refermée. */
+const schriftWahlLesen = async (page) => {
+  const r0 = await page.evaluate(() => {
   const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-  const sel = document.querySelector("select.schrift-sel");
+  const sel = document.querySelector("select.schrift-sel") || document.querySelector(".jw.schrift-sel");
   if (!sel) return null;
+  const knopf = sel.tagName === "SELECT" ? null : sel.querySelector(".jw-knopf");
   const s = getComputedStyle(sel);
   const r = sel.getBoundingClientRect();
   const vw = window.innerWidth, vh = window.innerHeight;
   return {
-    optionen: [...sel.options].map((o) => ({ value: o.value, text: n(o.text) })),
-    gewaehlt: sel.value,
+    art: sel.tagName === "SELECT" ? "nativ" : "hauswahl",
+    optionen: sel.tagName === "SELECT" ? [...sel.options].map((o) => ({ value: o.value, text: n(o.text) })) : null,
+    gewaehlt: sel.tagName === "SELECT" ? sel.value : null,
+    angezeigt: knopf ? n((knopf.querySelector(".jw-wert") || knopf).textContent).replace(/\s*▾$/, "") : null,
     rect: { top: Math.round(r.top), left: Math.round(r.left), w: Math.round(r.width), h: Math.round(r.height) },
     // Visible veut dire : peint, dans l'écran, et non neutralisé.
     sichtbar: r.width > 20 && r.height > 10 && r.top >= 0 && r.left >= 0 && r.bottom <= vh && r.right <= vw
@@ -67,7 +91,28 @@ const schriftWahlLesen = (page) => page.evaluate(() => {
     schriftFamilie: s.fontFamily.slice(0, 60),
     wurzelPile: (getComputedStyle(document.documentElement).getPropertyValue("--jf") || "").trim().slice(0, 70),
   };
-});
+  });
+  if (!r0) return null;
+  if (r0.art === "hauswahl") {
+    // La valeur se déduit du libellé affiché ; un libellé inconnu le dit.
+    r0.gewaehlt = r0.angezeigt in SCHRIFT_ID ? SCHRIFT_ID[r0.angezeigt] : `?${r0.angezeigt}`;
+  }
+  return r0;
+};
+
+/** Les options du choix, sous les deux formes, rendues en { value, text }. */
+async function schriftOptionenLesen(page, w) {
+  if (w && w.art === "nativ") return w.optionen;
+  const r = await wahlOptionenLesen(page, ".schrift-sel");
+  if (!r.ok) return null;
+  return r.optionen.map((x) => ({ value: x.text in SCHRIFT_ID ? SCHRIFT_ID[x.text] : `?${x.text}`, text: x.text }));
+}
+
+/** Choisit une police par son identifiant, par le libellé de la maison. */
+async function schriftSetzen(page, o, id) {
+  const r = await waehlen(page, o, ".schrift-sel", { wert: id, text: SCHRIFT_LABEL[id] != null ? SCHRIFT_LABEL[id] : id }, { genau: true, marke: "schrift-sel" });
+  return r;
+}
 
 /** Le pied de la barre latérale : ses rangées et ce qui en dépasse. */
 const fussLesen = (page) => page.evaluate(() => {
@@ -114,6 +159,7 @@ export const probe = {
 
     // ---------- n°206 : le choix existe, il se voit, il porte le thème ----------
     const w = await schriftWahlLesen(page);
+    if (w) w.optionen = await schriftOptionenLesen(page, w);
     o.mesure("schriftwahl", w && { ...w, optionen: (w.optionen || []).slice(0, 26) });
     o.ok(!!w, "le choix de la police est dans la barre du haut (« on ne peut plus choisir les font de police? »)");
     if (!w) return;
@@ -134,14 +180,9 @@ export const probe = {
       `sa bordure porte l'or, pas une bordure neutre (lu : ${w.rand})`);
 
     // ---------- n°202 : choisir une police change vraiment l'écran ----------
-    const gesetzt = await page.evaluate((ziel) => {
-      const sel = document.querySelector("select.schrift-sel");
-      if (!sel) return false;
-      const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-      setter.call(sel, ziel);
-      sel.dispatchEvent(new Event("change", { bubbles: true }));
-      return true;
-    }, PROBE_SCHRIFT).catch(() => false);
+    const gesetztR = await schriftSetzen(page, o, PROBE_SCHRIFT);
+    o.mesure("wahl_geste", gesetztR);
+    const gesetzt = !!gesetztR.ok;
     await warten(1400);
     const nach = await schriftWahlLesen(page);
     o.mesure("nach_wahl", nach && { gewaehlt: nach.gewaehlt, wurzelPile: nach.wurzelPile });
@@ -151,13 +192,7 @@ export const probe = {
       `la racine du document APPLIQUE la nouvelle pile (« ${w.wurzelPile} » → « ${nach && nach.wurzelPile} »)`);
 
     // On rend ce qu'on a pris.
-    await page.evaluate(() => {
-      const sel = document.querySelector("select.schrift-sel");
-      if (!sel) return;
-      const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-      setter.call(sel, "standard");
-      sel.dispatchEvent(new Event("change", { bubbles: true }));
-    }).catch(() => {});
+    o.mesure("zurueck_geste", await schriftSetzen(page, o, "standard").catch((e) => ({ ok: false, grund: String((e && e.message) || e).slice(0, 160) })));
     await warten(1200);
     const zurueck = await schriftWahlLesen(page);
     o.ok(zurueck && zurueck.gewaehlt === "standard",

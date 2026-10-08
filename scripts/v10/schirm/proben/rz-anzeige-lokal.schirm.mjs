@@ -35,6 +35,10 @@
 //  Geschäftsführung, que le drapeau `isAdmin` couvre pourtant.
 // ============================================================
 import { anfangRolle, klickSelektor, warten, naviZu } from "./_rz-dok-gemeinsam.mjs";
+import { waehlen } from "./_hauswahl.mjs";
+
+/** Le nom affiché de chaque langue, mot pour mot comme LANGS (src/i18n.js l.10). */
+const SPRACH_NAME = { de: "Deutsch", fr: "Français", en: "English", tr: "Türkçe", pl: "Polski", ro: "Română" };
 
 const ROLLE = process.env.JOSAN_V10_DOK_ROLLE || "Lohnbuchhaltung";
 const MODUS = (process.env.JOSAN_V10_ANZEIGE || "setzen").toLowerCase();
@@ -73,7 +77,20 @@ const anzeigeLesen = (page) => page.evaluate(() => {
     // n°208 : la langue suit la même règle. Ce que l'écran montre (le select de
     // la barre) ET ce que le poste garde.
     lokalLang: lokal && lokal.lang != null ? lokal.lang : null,
-    sprachWahl: (document.querySelector("select.mbt-lang") || {}).value || null,
+    // 08.10.2026, audit 3 : `mbt-lang` est une JosanWahl (App.jsx l.5494,
+    // clause 459), plus un <select>. `select.mbt-lang` rendait null, et le
+    // passage « pruefen » acceptait null : un vert qui ne pouvait pas rougir.
+    // La JosanWahl n'expose pas sa valeur : on lit le NOM affiché et on le
+    // ramène au code par la table LANGS de src/i18n.js l.10.
+    sprachWahl: (() => {
+      const nat = document.querySelector("select.mbt-lang");
+      if (nat) return nat.value || null;
+      const k = document.querySelector(".mbt-lang .jw-knopf");
+      if (!k) return null;
+      const t = n((k.querySelector(".jw-wert") || k).textContent).replace(/\s*▾$/, "");
+      const CODES = { "Deutsch": "de", "Français": "fr", "English": "en", "Türkçe": "tr", "Polski": "pl", "Română": "ro" };
+      return CODES[t] || `?${t}`;
+    })(),
     htmlLang: document.documentElement.lang || "",
     knoepfe: {
       groesser: !!document.querySelector(".fs-grp button:last-of-type"),
@@ -211,14 +228,11 @@ export const probe = {
       o.mesure("gesetzt_auf", nach.prozent);
 
       // n°208 — LA LANGUE, poussée de la même façon et gardée elle aussi.
-      const sprachOk = await page.evaluate((ziel) => {
-        const sel = document.querySelector("select.mbt-lang");
-        if (!sel) return false;
-        const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-        setter.call(sel, ziel);
-        sel.dispatchEvent(new Event("change", { bubbles: true }));
-        return true;
-      }, SPRACHE).catch(() => false);
+      // Audit 3 (08.10) : la liste de langue est une JosanWahl ; on la choisit
+      // par son nom affiché, en égalité, par le sélecteur de la maison.
+      const sprachW = await waehlen(page, o, ".mbt-lang", SPRACH_NAME[SPRACHE] || SPRACHE, { genau: true, marke: "mbt-lang" });
+      o.mesure("sprache_gewaehlt", sprachW);
+      const sprachOk = !!sprachW.ok;
       await warten(1500);
       const nachSprache = await anzeigeLesen(page);
       o.mesure("nach_sprache", { sprachWahl: nachSprache.sprachWahl, lokalLang: nachSprache.lokalLang, htmlLang: nachSprache.htmlLang });
@@ -239,13 +253,7 @@ export const probe = {
       for (let i = 0; i < 12 && (await anzeigeLesen(page)).prozent > 100; i += 1) {
         if (await stufe(page, -1)) zurueck += 1; else break;
       }
-      await page.evaluate(() => {
-        const sel = document.querySelector("select.mbt-lang");
-        if (!sel) return;
-        const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-        setter.call(sel, "de");
-        sel.dispatchEvent(new Event("change", { bubbles: true }));
-      }).catch(() => {});
+      o.mesure("sprache_zurueck", await waehlen(page, o, ".mbt-lang", "Deutsch", { genau: true, marke: "mbt-lang-zurueck" }).catch((e) => ({ ok: false, grund: String((e && e.message) || e).slice(0, 160) })));
       await warten(1500);
       const ende = await anzeigeLesen(page);
       o.mesure("zurueckgestellt", { crans: zurueck, prozent: ende.prozent, sprache: ende.sprachWahl, lokalLang: ende.lokalLang });
@@ -262,8 +270,10 @@ export const probe = {
         `le poste de ${ROLLE} ne porte pas le choix d'autrui (josan:anzeige.fsProzent = ${vorher.lokalFsProzent})`);
       o.ok(vorher.lokalLang == null || vorher.lokalLang === "de",
         `chez ${ROLLE}, la langue d'un AUTRE profil n'est pas descendue (josan:anzeige.lang = ${vorher.lokalLang})`);
-      o.ok(vorher.sprachWahl === "de" || vorher.sprachWahl == null,
-        `le sélecteur de langue est resté sur l'allemand (lu : ${vorher.sprachWahl})`);
+      // Audit 3 (08.10) : un sélecteur ILLISIBLE (null) ne prouve pas
+      // l'allemand ; il rougit avec son motif au lieu de passer.
+      o.ok(vorher.sprachWahl === "de",
+        `le sélecteur de langue est resté sur l'allemand (lu : ${vorher.sprachWahl == null ? "rien, sélecteur introuvable" : vorher.sprachWahl})`);
       o.mesure("lokaler_schluessel", vorher.lokalerSchluessel);
     }
 

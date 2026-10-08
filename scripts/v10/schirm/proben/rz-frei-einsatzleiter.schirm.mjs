@@ -38,21 +38,72 @@ const NAME = Object.fromEntries((DATENSATZ.mitarbeiter || []).map((m) => [m.id, 
 // (le « ＋ einplanen » de l'assistant pose bien une ligne neuve, relue), puis
 // la REPREND aussitot par le « × » de la ligne (App.jsx l.6369, `.edp-del`
 // qui appelle delP) et relit que le Kasten retrouve son compte du sol.
-async function teamZeileEntfernen(page, nomContient) {
-  return page.evaluate((nom) => {
+// 08.10.2026, audit 3 : `{ letzte: true, genau: true }` vise la DERNIÈRE
+// ligne dont un champ porte EXACTEMENT ce nom, celle que « einplanen » vient
+// d'ajouter. La première ligne qui CONTENAIT un fragment (le prénom seul)
+// pouvait être une ligne du sol, d'un homonyme : la reprise l'aurait effacée.
+async function teamZeileEntfernen(page, nomContient, { letzte = false, genau = false } = {}) {
+  return page.evaluate(({ nom, letzte, genau }) => {
     const n = (s) => (s || "").replace(/\s+/g, " ").trim();
     const lignes = [...document.querySelectorAll("#k2-detail table.k2-team:not(.k2-mat) tbody tr")];
-    const cible = lignes.find((tr) => {
+    const passe = (tr) => {
       const inp = [...tr.querySelectorAll("input.k2-in.cell")];
-      return inp.some((e) => n(e.value).includes(nom));
-    });
+      return inp.some((e) => (genau ? n(e.value) === nom : n(e.value).includes(nom)));
+    };
+    const cible = letzte ? [...lignes].reverse().find(passe) : lignes.find(passe);
     if (!cible) return { ok: false, grund: `aucune ligne d'équipe ne porte « ${nom} »`, lignes: lignes.length };
     const b = cible.querySelector("button.edp-del");
     if (!b) return { ok: false, grund: "la ligne n'offre pas le « × » (.edp-del)", lignes: lignes.length };
     b.scrollIntoView({ block: "center" }); b.click();
     return { ok: true, lignes_avant: lignes.length };
-  }, nomContient);
+  }, { nom: nomContient, letzte, genau });
 }
+
+// 08.10.2026, audit 3 : le panneau de l'assistant est AssistentPanel.jsx
+// (ancres `w4-*`). Le bouton qui l'ouvre porte `plan-assistent-knopf`
+// (App.jsx l.9950) ; les personnes écartées sont des `w4a-kandidat-gesperrt`
+// dans l'onglet « Kandidaten » (`w4-sektion-kandidaten`), et le geste
+// « ＋ einplanen » porte `w4-kandidat-einplanen-<nom>`. L'ancienne lecture
+// cherchait des `.team-pill` après une ligne « ⛔ Gesperrt » et un bouton
+// `button.assist-plus` qui n'existent plus : elle rendait toujours zéro.
+const assistentOeffnen = (page) => page.evaluate(() => {
+  const b = document.querySelector('#k2-detail [data-anker="plan-assistent-knopf"]');
+  if (!b) return false;
+  if (!document.querySelector('#k2-detail [data-anker="w4-assistent"]')) { b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); }
+  return true;
+});
+/** Vide le nom « gemeldet » de la DERNIÈRE ligne qui porte exactement `nom`
+ *  (NamensWahl `k2-gemeldet`). Deux pas : la frappe, PUIS la sortie, pour que
+ *  la NamensWahl juge sur le texte vidé et non sur le rendu précédent. */
+async function gemeldetLeeren(page, nom) {
+  const pose = await page.evaluate((nom) => {
+    const n = (s) => (s || "").replace(/\s+/g, " ").trim();
+    const felder = [...document.querySelectorAll('#k2-detail table.k2-team:not(.k2-mat) [data-anker="k2-gemeldet-feld"]')];
+    const el = [...felder].reverse().find((e) => n(e.value) === nom);
+    if (!el) return { ok: false, grund: `aucun champ « gemeldet » ne porte « ${nom} »` };
+    el.setAttribute("data-rz-leeren", "1");
+    el.scrollIntoView({ block: "center" }); el.focus();
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, "");
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    return { ok: true };
+  }, nom);
+  if (!pose.ok) return pose;
+  await warten(500);
+  return page.evaluate(() => {
+    const el = document.querySelector('[data-rz-leeren="1"]');
+    if (!el) return { ok: false, grund: "le champ a disparu avant la sortie" };
+    el.removeAttribute("data-rz-leeren");
+    el.blur();
+    return { ok: true, art: "nom-vide", relu: el.value };
+  });
+}
+
+const kandidatenZeigen = (page) => page.evaluate(() => {
+  const t = document.querySelector('#k2-detail [data-anker="w4-sektion-kandidaten"]');
+  if (!t) return false;
+  if (t.getAttribute("aria-selected") !== "true") t.click();
+  return true;
+});
 
 export const probe = {
   nom: "rz-frei-einsatzleiter",
@@ -155,11 +206,11 @@ export const probe = {
           };
           const reminderPose = !!(rappel && rappel.confirme);
           if (!planLu) {
-            gesteErgebnis(o, g1, "BLOCKED", lu, "aucun Kasten n'est encore posé sur la colonne du 24.09 — rien à relire");
+            gesteErgebnis(o, g1, "BLOCKED", lu, `aucun Kasten n'est encore posé sur la colonne du ${g1.tag} — rien à relire`);
           } else if (!navB.ok) {
             gesteErgebnis(o, g1, "BLOCKED", lu, `le plan se relit (Kasten ${detail.uhrzeit}) mais l'écran Bestätigungen n'est pas atteint : ${navB.grund}`);
           } else if (boardEtat.wartend === 0) {
-            gesteErgebnis(o, g1, "BLOCKED", lu, `le plan des Leistungsabschnitte se relit bien (${(cartes.karten || []).length} Kasten au 24.09, détail ${detail.uhrzeit}${chipsAutoMaterial ? ", chips Auto/Matériel lus" : ""}) et le Board des Bestätigungen est atteint, mais il ne porte AUCUNE ligne en attente ce jour-là : le « Reminder » que la phrase nomme n'a pas de cible. La phrase nomme trois faits, le troisième n'est pas jouable (§8.4)`);
+            gesteErgebnis(o, g1, "BLOCKED", lu, `le plan des Leistungsabschnitte se relit bien (${(cartes.karten || []).length} Kasten au ${g1.tag}, détail ${detail.uhrzeit}${chipsAutoMaterial ? ", chips Auto/Matériel lus" : ""}) et le Board des Bestätigungen est atteint, mais il ne porte AUCUNE ligne en attente ce jour-là : le « Reminder » que la phrase nomme n'a pas de cible. La phrase nomme trois faits, le troisième n'est pas jouable (§8.4)`);
           } else if (!reminderPose) {
             gesteErgebnis(o, g1, "BLOCKED", lu, `le plan se relit et ${boardEtat.wartend} ligne(s) attendent, mais le Reminder n'a pas pu être confirmé (bouton « ${aErinnerBtn || "absent"} »)`);
           } else {
@@ -205,19 +256,40 @@ export const probe = {
             rappelTexte = await page.evaluate(() => (document.body.innerText || "").replace(/\s+/g, " ").match(/Erinnerung gesendet[^.]{0,40}/)?.[0] || null);
             rappelFait = confirmee;
           }
-          // stellvertretend : « Rückmeldung erfassen » sur la première ligne en attente, si une existe.
+          // stellvertretend POUR UNE SCHICHT, celle du jour du geste.
+          // 08.10.2026, audit 3 : la recette prenait la PREMIÈRE ligne du
+          // Board et cliquait « Ganze Woche bestätigt » : la semaine entière
+          // d'un homme quelconque, pas la Schicht du dimanche. Elle cherche
+          // maintenant, ligne après ligne, l'homme dont le panneau porte une
+          // Schicht de ce jour (`.ub-erf-s`, libellé « So 06:00-18:00 · … »,
+          // UnbestaetigtBoard.jsx l.46), et confirme CETTE Schicht par son ✓.
+          const TAGE_UB = ["Mo", "Di", "Mi", "Do", "Fr", "Sa", "So"];
+          const wtag = TAGE_UB[(new Date(`${g2.tag}T12:00:00Z`).getUTCDay() + 6) % 7];
           let stellvertretend = null;
           if (etat.attente > 0) {
-            const nomCible = await page.evaluate(() => {
-              const r = document.querySelector(".ub-row"); if (!r) return null;
-              return (r.querySelector(".ub-name b") || {}).innerText || null;
-            });
-            const ouvert = await page.evaluate(() => {
-              const r = document.querySelector(".ub-row"); if (!r) return false;
-              const b = [...r.querySelectorAll("button")].find((x) => /Rückmeldung erfassen/i.test(x.innerText || ""));
-              if (!b) return false; b.click(); return true;
-            });
-            await warten(600);
+            let nomCible = null, ouvert = false;
+            for (let i = 0; i < Math.min(etat.attente, 25) && !ouvert; i++) {
+              const r = await page.evaluate(({ i, wtag }) => {
+                const n = (s) => (s || "").replace(/\s+/g, " ").trim();
+                const row = document.querySelectorAll(".ub-row")[i]; if (!row) return { ok: false };
+                const b = [...row.querySelectorAll("button")].find((x) => /Rückmeldung erfassen/i.test(x.innerText || ""));
+                if (!b || b.disabled) return { ok: false };
+                if (!row.querySelector(".ub-erf")) b.click();
+                return { ok: true, nom: n((row.querySelector(".ub-name b") || {}).textContent), wtag };
+              }, { i, wtag });
+              if (!r.ok) continue;
+              await warten(600);
+              const hat = await page.evaluate((wtag) => [...document.querySelectorAll(".ub-erf .ub-erf-s span")]
+                .some((s) => (s.textContent || "").trim().startsWith(wtag + " ")), wtag);
+              if (hat) { nomCible = r.nom; ouvert = true; }
+            }
+            const zuBest = (nom) => page.evaluate((nom) => {
+              const n = (s) => (s || "").replace(/\s+/g, " ").trim();
+              const row = [...document.querySelectorAll(".ub-row")].find((x) => n((x.querySelector(".ub-name b") || {}).textContent) === nom);
+              if (!row) return 0;
+              return [...row.querySelectorAll(".ub-chip:not(.blau)")].reduce((s, c) => s + (parseInt((c.textContent || "").trim(), 10) || 0), 0);
+            }, nom);
+            const vorherOffen = ouvert ? await zuBest(nomCible) : null;
             if (ouvert) {
               await page.evaluate(() => {
                 const ta = document.querySelector(".ub-erf textarea.ta");
@@ -228,41 +300,44 @@ export const probe = {
                 ta.dispatchEvent(new Event("change", { bubbles: true }));
               });
               await warten(300);
-              const clique = await page.evaluate(() => {
-                const b = [...document.querySelectorAll(".ub-erf .bst-ok")].find((x) => /Ganze Woche bestätigt/i.test(x.innerText || ""));
+              const clique = await page.evaluate((wtag) => {
+                const s = [...document.querySelectorAll(".ub-erf .ub-erf-s")].find((x) => ((x.querySelector("span") || {}).textContent || "").trim().startsWith(wtag + " "));
+                const b = s && s.querySelector("button.bst-ok");
                 if (!b || b.disabled) return false; b.click(); return true;
-              });
+              }, wtag);
               await warten(1200);
               // Validation dans la file « WHATSAPP-RÜCKMELDUNGEN — VALIDIERUNG »
-              const valide = await page.evaluate((nom) => {
+              // La ligne de validation de CETTE Schicht : « Nom · So … »
+              // (UnbestaetigtBoard.jsx l.541), jamais une autre du même homme.
+              const valide = await page.evaluate(({ nom, wtag }) => {
                 const n = (s) => (s || "").replace(/\s+/g, " ").trim();
-                const rk = [...document.querySelectorAll(".ub-rk")].find((r) => n(r.innerText).includes(nom));
-                if (!rk) return { ok: false, grund: "aucune ligne de validation trouvée" };
+                const rk = [...document.querySelectorAll(".ub-rk")].find((r) => n((r.querySelector(".ub-rk-main > div") || r).textContent).includes(`${nom} · ${wtag} `));
+                if (!rk) return { ok: false, grund: `aucune ligne de validation « ${nom} · ${wtag} … » trouvée` };
                 const b = rk.querySelector(".bst-ok");
                 if (!b) return { ok: false, grund: "bouton Validieren absent" };
                 b.click(); return { ok: true };
-              }, nomCible);
+              }, { nom: nomCible, wtag });
               await warten(600);
               const confirmValid = await page.evaluate(() => {
                 const b = document.querySelector(".modal.frage-box .m-actions .btn-prim");
                 if (!b) return false; b.click(); return true;
               });
               await warten(1500);
-              const apres = await page.evaluate((nom) => {
-                const n = (s) => (s || "").replace(/\s+/g, " ").trim();
-                const encoreLigne = [...document.querySelectorAll(".ub-row .ub-name b")].some((b) => n(b.innerText) === nom);
-                return { encoreEnAttente: encoreLigne };
-              }, nomCible);
-              stellvertretend = { nomCible, clique, valide, confirmValid, apres };
+              // La Schicht confirmée ne compte plus : la ligne disparaît, ou ses
+              // pastilles « offen / unsicher / neu » baissent. Un homme qui garde
+              // d'autres Schichten ouvertes reste au Board, et ce n'est pas un échec.
+              const nachOffen = await zuBest(nomCible);
+              const apres = { vorherOffen, nachOffen, encoreEnAttente: nachOffen >= vorherOffen && nachOffen > 0 };
+              stellvertretend = { nomCible, tag: wtag, clique, valide, confirmValid, apres };
             } else {
-              stellvertretend = { nomCible, ouvert: false };
+              stellvertretend = { nomCible: null, tag: wtag, ouvert: false, grund: `aucun homme du Board ne porte une Schicht « ${wtag} » à confirmer` };
             }
           }
           const lu = { etat_avant: etat, rappel: { fait: rappelFait, texte: rappelTexte }, stellvertretend };
           const rappelOk = etat.alleErinnernTexte ? rappelFait : null; // null = rien à relancer (0 en attente)
-          const stellOk = etat.attente > 0 ? !!(stellvertretend && stellvertretend.clique && stellvertretend.clique && !stellvertretend.apres.encoreEnAttente) : null;
+          const stellOk = etat.attente > 0 ? !!(stellvertretend && stellvertretend.clique && stellvertretend.valide && stellvertretend.valide.ok && !stellvertretend.apres.encoreEnAttente) : null;
           if (etat.attente === 0) {
-            gesteErgebnis(o, g2, "BLOCKED", lu, "toutes les Schichten du dimanche 27.09 sont déjà bestätigt (0 ligne « wartend » dans le Board) — ni Reminder ni confirmation stellvertretend n'ont de cible réelle ce jour-là");
+            gesteErgebnis(o, g2, "BLOCKED", lu, `toutes les Schichten de la semaine du ${g2.tag} sont déjà bestätigt (0 ligne « wartend » dans le Board) — ni Reminder ni confirmation stellvertretend n'ont de cible réelle ce jour-là`);
           } else if (rappelOk && stellOk) {
             gesteErgebnis(o, g2, "PASS", lu);
           } else {
@@ -283,7 +358,7 @@ export const probe = {
         const nav = await zumWochenplan(page, o);
         const woche = nav.ok ? await wocheSichern(page, o, g3.tag) : { ok: false, wie: nav.grund };
         if (!nav.ok || !woche.ok) {
-          gesteErgebnis(o, g3, "BLOCKED", { nav, woche }, `Wochenplan de la semaine du 01.10 non atteint : ${woche.wie || nav.grund}`);
+          gesteErgebnis(o, g3, "BLOCKED", { nav, woche }, `Wochenplan de la semaine du ${g3.tag} non atteint : ${woche.wie || nav.grund}`);
         } else {
           const d = tagIndex(g3.tag);
           const cartes = await kartenLesen(page, d);
@@ -298,9 +373,19 @@ export const probe = {
               await karteOeffnen(page, d, iB05);
               await warten(1000);
               const av = await kastenLesen(page);
-              const surnumeraire = (av.zeilen || []).find((z) => /M06/.test(String(z.gemeldet || "")));
-              if (surnumeraire) {
-                const r = await teamZeileEntfernen(page, "M06");
+              // Audit 3 : l'homme se reconnaît à son code OU à son nom du sol
+              // (formes réelles, décision 456), et la ligne retirée est celle
+              // qui porte ce texte EXACT, la dernière.
+              const nomM06 = NAME.m06 || "M06";
+              const surnumeraire = (av.zeilen || []).find((z) => /M06/.test(String(z.gemeldet || "")) || String(z.gemeldet || "").trim() === nomM06);
+              // GARDE (audit 3) : cette reprise visait le 01.10 du LAUF 2. Un
+              // autre jour, le sol peut faire travailler M06 : s'il le fait,
+              // la ligne est celle du Drehbuch et on n'y touche pas.
+              const solM06 = schichtenDesTages(g3.tag, "m06").filter((s) => String(s.baustelle || "") === "B05");
+              if (surnumeraire && solM06.length) {
+                repriseAncienne = { kasten: (cartes.karten[iB05] || {}).titel, refuse: `le sol fait travailler M06 sur B05 le ${g3.tag} (${solM06.length} Schicht(en)) : la ligne n'est pas un reste d'essai, rien n'est retiré` };
+              } else if (surnumeraire) {
+                const r = await teamZeileEntfernen(page, String(surnumeraire.gemeldet || "").trim(), { letzte: true, genau: true });
                 await warten(1500);
                 const ap = await kastenLesen(page);
                 repriseAncienne = { kasten: (cartes.karten[iB05] || {}).titel, retire: r, lignes_avant: (av.zeilen || []).length, lignes_apres: (ap.zeilen || []).length };
@@ -320,28 +405,19 @@ export const probe = {
           for (let i = 0; i < nMax; i++) {
             await karteOeffnen(page, d, i);
             await warten(1000);
-            const ouvertAssist = await page.evaluate(() => {
-              const b = [...document.querySelectorAll("#k2-detail button.linkbtn")].find((x) => /Assistent/i.test(x.innerText || ""));
-              if (!b) return false; b.click(); return true;
-            });
+            const ouvertAssist = await assistentOeffnen(page);
             await warten(800);
+            if (ouvertAssist) { await kandidatenZeigen(page); await warten(500); }
             const lu = ouvertAssist ? await page.evaluate(() => {
               const n = (s) => (s || "").replace(/\s+/g, " ").trim();
-              const bouton = [...document.querySelectorAll("#k2-detail button.linkbtn")].map((b) => n(b.innerText)).find((t) => /^Assistent/i.test(t));
+              const k = document.querySelector('#k2-detail [data-anker="plan-assistent-knopf"]');
+              const bouton = k ? n(k.innerText) : null;
               const gesperrtLigne = [...document.querySelectorAll("#k2-detail .fns")].map((e) => n(e.innerText)).find((t) => /^⛔ Gesperrt/.test(t));
-              // Les pastilles GESPERRT : celles qui suivent la ligne "⛔ Gesperrt"
-              // et précèdent "🔒 Nicht verfügbar" (ou la fin du panneau).
-              const conteneur = [...document.querySelectorAll("#k2-detail")][0];
-              const enfants = conteneur ? [...conteneur.querySelectorAll(".fns, .team-pill")] : [];
-              let zone = null; const gesperrtPills = [], nichtVerfPills = [];
-              for (const el of enfants) {
-                const t = n(el.innerText);
-                if (el.classList.contains("fns") && /^⛔ Gesperrt/.test(t)) { zone = "gesperrt"; continue; }
-                if (el.classList.contains("fns") && /Nicht verfügbar/.test(t)) { zone = "nichtverf"; continue; }
-                if (el.classList.contains("fns")) continue;
-                if (zone === "gesperrt") gesperrtPills.push(t);
-                else if (zone === "nichtverf") nichtVerfPills.push(t);
-              }
+              // Les écartés par la porte : « Nom — motif », tels que le panneau les nomme.
+              const gesperrtPills = [...document.querySelectorAll('#k2-detail [data-anker^="w4-kandidat-gesperrt-"]')]
+                .map((c) => `${n((c.querySelector(".w4a-kandidat-n") || {}).textContent)} ${n((c.querySelector(".w4a-kandidat-m") || {}).textContent)}`.trim());
+              // « 🔒 Nicht verfügbar » : les `.team-pill` de l'en-tête du panneau (App.jsx l.10390).
+              const nichtVerfPills = [...document.querySelectorAll("#k2-detail .team-pill")].map((p) => n(p.innerText));
               return { bouton: bouton || null, gesperrtLigne: gesperrtLigne || null, gesperrtPills, nichtVerfPills };
             }) : null;
             await kastenSchliessen(page);
@@ -373,37 +449,49 @@ export const probe = {
             if (!e.ouvertAssist) continue;
             await karteOeffnen(page, d, e.i);
             await warten(1000);
-            const rouvertAssist = await page.evaluate(() => {
-              const b = [...document.querySelectorAll("#k2-detail button.linkbtn")].find((x) => /Assistent/i.test(x.innerText || ""));
-              if (!b) return false; b.click(); return true;
-            });
+            const rouvertAssist = await assistentOeffnen(page);
             await warten(700);
+            if (rouvertAssist) { await kandidatenZeigen(page); await warten(500); }
+            // Le premier candidat dont « ＋ einplanen » est ARMÉ ; son nom vient
+            // de l'ancre `w4-kandidat-einplanen-<nom>`, jamais d'un fragment.
             const dispo = await page.evaluate(() => {
-              const n = (s) => (s || "").replace(/\s+/g, " ").trim();
-              const b = document.querySelector("#k2-detail button.assist-plus");
-              return b ? n(b.closest(".team-pill").innerText) : null;
+              const b = [...document.querySelectorAll('#k2-detail [data-anker^="w4-kandidat-einplanen-"]')].find((x) => !x.disabled);
+              return b ? b.getAttribute("data-anker").slice("w4-kandidat-einplanen-".length) : null;
             });
             if (dispo) {
               const avant = await kastenLesen(page);
-              const clique = await page.evaluate(() => {
-                const b = document.querySelector("#k2-detail button.assist-plus");
-                if (!b) return false; b.click(); return true;
-              });
+              const clique = await page.evaluate((nom) => {
+                const b = [...document.querySelectorAll('#k2-detail [data-anker^="w4-kandidat-einplanen-"]')].find((x) => x.getAttribute("data-anker") === `w4-kandidat-einplanen-${nom}`);
+                if (!b || b.disabled) return false; b.scrollIntoView({ block: "center", behavior: "instant" }); b.click(); return true;
+              }, dispo);
               await warten(1500);
               const apres = await kastenLesen(page);
               // La reprise, dans la MEME ouverture du Kasten : on retire la
-              // ligne qu'on vient de poser, et on relit le compte du sol.
-              const nomCandidat = String(dispo || "").split(" ⓘ")[0].trim();
-              const reprise = await teamZeileEntfernen(page, nomCandidat.split(" ")[0] || "M");
+              // ligne qu'on vient de poser (la DERNIÈRE qui porte ce nom
+              // exact), et seulement si une ligne est bien née ; puis on relit
+              // le compte du sol.
+              // `einplanen` (App.jsx l.7809) REMPLIT d'abord une ligne ouverte
+              // du jour (fonction posée, nom vide) et ne crée une ligne que s'il
+              // n'y en a pas. Dans le premier cas, effacer la ligne retirerait
+              // un poste ouvert du sol : on y vide seulement le nom posé.
+              const nee = (apres.zeilen || []).length > (avant.zeilen || []).length;
+              const reprise = nee
+                ? await teamZeileEntfernen(page, dispo, { letzte: true, genau: true })
+                : await gemeldetLeeren(page, dispo);
               await warten(1500);
               const nachher = await kastenLesen(page);
+              // Le nom posé se COMPTE avant, après, et après la reprise : une
+              // ligne remplie n'ajoute aucune ligne, seul le nom le dit.
+              const zaehlt = (k) => (k.zeilen || []).filter((z) => String(z.gemeldet || "").trim() === dispo).length;
               ersatz = {
                 kasten: e.titel, candidat: dispo, rouvertAssist, clique,
                 lignes_avant: (avant.zeilen || []).length,
                 lignes_apres: (apres.zeilen || []).length,
+                ligne_nee: nee,
+                nom_pose: zaehlt(apres) > zaehlt(avant),
                 derniere_ligne: (apres.zeilen || [])[(apres.zeilen || []).length - 1],
                 reprise, lignes_apres_reprise: (nachher.zeilen || []).length,
-                monde_intact: (nachher.zeilen || []).length === (avant.zeilen || []).length,
+                monde_intact: (nachher.zeilen || []).length === (avant.zeilen || []).length && zaehlt(nachher) === zaehlt(avant),
               };
               await kastenSchliessen(page);
               await warten(400);
@@ -416,19 +504,26 @@ export const probe = {
 
           const perturbes = ["M02", "M03", "M06", "M07", "M09", "M10"];
           const tousPills = essais.flatMap((e) => e.lu ? [...(e.lu.gesperrtPills || []), ...(e.lu.nichtVerfPills || [])] : []);
-          const vus = perturbes.filter((c) => tousPills.some((t) => t.startsWith(c)));
-          const detailVus = perturbes.map((c) => ({ code: c, pastille: tousPills.find((t) => t.startsWith(c)) || null }));
+          // Audit 3 (08.10) : depuis les formes réelles (décision 456) l'écran
+          // montre le NOM du sol, plus le code. Une pastille désigne l'homme
+          // si elle commence par son code OU par son nom d'affichage.
+          const pastilleNennt = (t, code) => {
+            const nm = NAME[code.toLowerCase()];
+            return t.startsWith(code) || (!!nm && t.startsWith(nm));
+          };
+          const vus = perturbes.filter((c) => tousPills.some((t) => pastilleNennt(t, c)));
+          const detailVus = perturbes.map((c) => ({ code: c, name: NAME[c.toLowerCase()] || null, pastille: tousPills.find((t) => pastilleNennt(t, c)) || null }));
           const atteint = essais.some((e) => e.ouvertAssist);
-          const ersatzOk = !!(ersatz && ersatz.clique && ersatz.lignes_apres > ersatz.lignes_avant && ersatz.monde_intact);
+          const ersatzOk = !!(ersatz && ersatz.clique && (ersatz.ligne_nee || ersatz.nom_pose) && ersatz.monde_intact);
           const lu = { cartes_du_jour: (cartes.karten || []).length, essais_kasten: essais.length, detailVus, tousPills: [...new Set(tousPills)].slice(0, 40), nuit_m03_m14: nuit, ersatzplanung: ersatz, reprise_jeu_anterieur: repriseAncienne };
           if (!(cartes.karten || []).length) {
-            gesteErgebnis(o, g3, "BLOCKED", lu, "aucun Kasten posé sur la colonne du 01.10 — le panneau Assistent n'a rien à évaluer");
+            gesteErgebnis(o, g3, "BLOCKED", lu, `aucun Kasten posé sur la colonne du ${g3.tag} — le panneau Assistent n'a rien à évaluer`);
           } else if (!atteint) {
-            gesteErgebnis(o, g3, "BLOCKED", lu, `le bouton « 🧠 Assistent » n'a été trouvé sur aucun des ${essais.length} Kasten ouverts du 01.10`);
+            gesteErgebnis(o, g3, "BLOCKED", lu, `le bouton « 🧠 Assistent » n'a été trouvé sur aucun des ${essais.length} Kasten ouverts du ${g3.tag}`);
           } else if (vus.length === 0) {
             gesteErgebnis(o, g3, "BLOCKED", lu, `le panneau Assistent s'ouvre mais aucun des six perturbés (${perturbes.join(", ")}) ne se lit gesperrt/nicht verfügbar sur les ${essais.length} Kasten essayés`);
           } else if (vus.length < perturbes.length) {
-            gesteErgebnis(o, g3, "BLOCKED", lu, `seuls ${vus.length}/6 perturbés se lisent gesperrt/nicht verfügbar sur le 01.10 (${vus.join(", ")}) ; les autres (${perturbes.filter((c) => !vus.includes(c)).join(", ")}) apparaissent « B » (Büro) ce jour-là dans le sol du monde, pas en incapacité de planification — le texte du Drehbuch semble regrouper des perturbations de plusieurs jours sous cette seule ligne du 01.10, ce que je ne force pas. Vérifiés en revanche : la nuit de M03/M14 (${nuit.length} Kasten trouvés) et l'Ersatzplanung (${ersatzOk ? "posée, relue, puis REPRISE pour que le sol du monde reste intact" : "non concluante"})`);
+            gesteErgebnis(o, g3, "BLOCKED", lu, `seuls ${vus.length}/6 perturbés se lisent gesperrt/nicht verfügbar sur le ${g3.tag} (${vus.join(", ")}) ; les autres (${perturbes.filter((c) => !vus.includes(c)).join(", ")}) apparaissent « B » (Büro) ce jour-là dans le sol du monde, pas en incapacité de planification — le texte du Drehbuch semble regrouper des perturbations de plusieurs jours sous cette seule ligne du 01.10, ce que je ne force pas. Vérifiés en revanche : la nuit de M03/M14 (${nuit.length} Kasten trouvés) et l'Ersatzplanung (${ersatzOk ? "posée, relue, puis REPRISE pour que le sol du monde reste intact" : "non concluante"})`);
           } else {
             gesteErgebnis(o, g3, "PASS", lu, "les six perturbés se lisent bien exclus/indisponibles dans le panneau Assistent");
           }
@@ -469,14 +564,17 @@ export const probe = {
           // dans le Drehbuch (famille ma-tag, probablement déjà jouée) : sa
           // carte peut donc être « durchgeführt » et n'apparaître que sous
           // « Alle ». On bascule le filtre avant de chercher sa carte.
+          // Audit 3 : le filtre « Alle » de la section `df.schichten`
+          // (DurchfuehrungBoard.jsx l.457), pas le premier bouton « Alle » de la page.
           await page.evaluate(() => {
-            const b = [...document.querySelectorAll("button")].find((x) => /^Alle$/.test((x.innerText || "").trim()));
+            const s = document.querySelector('[data-anker="df.schichten"]');
+            const b = s && [...s.querySelectorAll(".sec-act button")].find((x) => /^Alle$/.test((x.innerText || "").trim()));
             b && b.click();
           });
           await warten(900);
           const etat = await page.evaluate(() => {
             const n = (s) => (s || "").replace(/\s+/g, " ").trim();
-            const items = [...document.querySelectorAll(".kf-item")].map((c) => n(c.innerText).slice(0, 200));
+            const items = [...document.querySelectorAll('[data-anker="df.zeile"]')].map((c) => n(c.innerText).slice(0, 200));
             return { total: items.length, extrait: items.slice(0, 30) };
           });
           o.mesure(`geste:${g4.id}:etat`, etat);
@@ -505,7 +603,7 @@ export const probe = {
             : { ok: false, code: "leer", grund: "la phrase du geste ne nomme aucun homme en Ausfall" };
           const carteM13 = m13 ? await page.evaluate(({ nom, label }) => {
             const n = (s) => (s || "").replace(/\s+/g, " ").trim();
-            const items = [...document.querySelectorAll(".kf-item")];
+            const items = [...document.querySelectorAll('[data-anker="df.zeile"]')];
             const idx = items.findIndex((c) => n(c.innerText).includes(nom) && n(c.innerText).includes(label));
             return idx >= 0 ? { idx, texte: n(items[idx].innerText).slice(0, 400) } : null;
           }, { nom: m13, label: tagLabelKurz }) : null;
@@ -520,7 +618,7 @@ export const probe = {
           // `.kf-item.rot` = nicht durchgeführt).
           const journee = await page.evaluate((label) => {
             const n = (s) => (s || "").replace(/\s+/g, " ").trim();
-            const cartes = [...document.querySelectorAll(".kf-item")].filter((c) => n(c.innerText).includes(label));
+            const cartes = [...document.querySelectorAll('[data-anker="df.zeile"]')].filter((c) => n(c.innerText).includes(label));
             return {
               cartes_du_tages: cartes.length,
               durchgefuehrt: cartes.filter((c) => c.classList.contains("gruen")).length,

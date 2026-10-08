@@ -70,23 +70,45 @@ const zeileLoeschen = (page, abschnitt) => page.evaluate((abschnitt) => {
   return { ok: true };
 }, abschnitt);
 
-/** Vide un champ de l'en-tête du jour (heure, client, A-Nr.) et le quitte. */
-const tagFeldLeeren = (page, abschnitt, was) => page.evaluate(({ abschnitt, was }) => {
-  const tg = [...document.querySelectorAll("#k2-detail .k2-day")][abschnitt];
-  if (!tg) return { ok: false, grund: `la section du jour n° ${abschnitt} manque au Kasten` };
-  const el = was === "uhrzeit" ? tg.querySelector("input.k2-in.t")
-    : was === "kunde" ? [...tg.querySelectorAll("input.k2-in")].find((e) => e.getAttribute("list") === "k2-kunden")
-      : [...tg.querySelectorAll("input.k2-in.s")].filter((e) => !e.closest(".k2-rech"))[0];
-  if (!el) return { ok: false, grund: `le champ « ${was} » manque à l'en-tête du jour` };
-  el.scrollIntoView({ block: "center" });
-  el.focus();
-  Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, "");
-  el.dispatchEvent(new Event("input", { bubbles: true }));
-  el.dispatchEvent(new Event("change", { bubbles: true }));
-  if (el.blur) el.blur();
-  el.dispatchEvent(new FocusEvent("blur", { bubbles: false }));
-  return { ok: true };
-}, { abschnitt, was });
+/** Vide un champ de l'en-tête du jour (heure, client, A-Nr.) et le quitte.
+ *
+ *  08.10.2026, audit 3 du LAUF 3, deux fautes réparées.
+ *  ① Le client n'est plus un `input[list=k2-kunden]` : c'est une NamensWahl
+ *     (App.jsx l.9923, ancre `k2-kunde`, champ `k2-kunde-feld`). L'ancien
+ *     sélecteur ne trouvait rien et le jour gardait son client. Les trois
+ *     champs se visent maintenant par leur ancre : `kasten-uhrzeit`,
+ *     `k2-kunde-feld`, `kasten-anr`.
+ *  ② La valeur et la sortie partaient dans le MÊME tour : GeduldigesFeld et
+ *     NamensWahl jugent à la sortie (onBlur) sur l'état du dernier rendu,
+ *     qui portait encore l'ancien texte ; rien n'était écrit. On pose, on
+ *     laisse React rendre, PUIS on quitte le champ. */
+const TAG_FELD = { uhrzeit: '[data-anker="kasten-uhrzeit"]', kunde: '[data-anker="k2-kunde-feld"]', anr: '[data-anker="kasten-anr"]' };
+async function tagFeldLeeren(page, abschnitt, was) {
+  const sel = TAG_FELD[was];
+  const pose = await page.evaluate(({ abschnitt, sel, was }) => {
+    const tg = [...document.querySelectorAll("#k2-detail .k2-day")][abschnitt];
+    if (!tg) return { ok: false, grund: `la section du jour n° ${abschnitt} manque au Kasten` };
+    const el = [...tg.querySelectorAll(sel)].find((e) => !e.closest(".k2-rech"));
+    if (!el) return { ok: false, grund: `le champ « ${was} » (${sel}) manque à l'en-tête du jour` };
+    const vorher = el.value;
+    el.scrollIntoView({ block: "center" });
+    el.focus();
+    Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(el, "");
+    el.dispatchEvent(new Event("input", { bubbles: true }));
+    el.dispatchEvent(new Event("change", { bubbles: true }));
+    return { ok: true, vorher };
+  }, { abschnitt, sel, was });
+  if (!pose.ok) return pose;
+  await new Promise((r) => setTimeout(r, 400));
+  const sortie = await page.evaluate(({ abschnitt, sel }) => {
+    const tg = [...document.querySelectorAll("#k2-detail .k2-day")][abschnitt];
+    const el = tg && [...tg.querySelectorAll(sel)].find((e) => !e.closest(".k2-rech"));
+    if (!el) return { ok: false, grund: "le champ a disparu avant la sortie" };
+    if (el.blur) el.blur();
+    return { ok: true, relu: el.value };
+  }, { abschnitt, sel });
+  return { ...sortie, vorher: pose.vorher };
+}
 
 export const probe = {
   nom: "rz-essai-aufraeumen",
@@ -158,14 +180,21 @@ export const probe = {
         s.name = await feldSetzen(page, "input.k2-name", "", { wurzel: "#k2-detail" });
         await o.attendre(600);
         // 3. l'heure, le client, l'A-Nr. : le jour s'éteint.
+        // Une pause entre deux champs jugés à la sortie : deux écritures
+        // coup sur coup se perdent (constat de ProjekteBereich, LAUF 3 J0).
         s.uhrzeit = await tagFeldLeeren(page, ab.index, "uhrzeit");
+        await o.attendre(SCHREIBEN_MS);
         s.kunde = await tagFeldLeeren(page, ab.index, "kunde");
+        await o.attendre(SCHREIBEN_MS);
         s.anr = await tagFeldLeeren(page, ab.index, "anr");
         await o.attendre(SCHREIBEN_MS);
         await kastenSchliessen(page);
         await o.attendre(600);
         s.toasts = await toastsHolen(page);
-        gesteErgebnis(o, g, "PASS", s, "");
+        // Audit 3 : un champ qui n'a pas pu être vidé n'est pas un PASS ; la
+        // preuve finale reste la relecture après rechargement, plus bas.
+        const rate = ["uhrzeit", "kunde", "anr"].filter((k) => !(s[k] && s[k].ok));
+        gesteErgebnis(o, g, rate.length ? "FAIL" : "PASS", s, rate.length ? `champ(s) non vidé(s) : ${rate.map((k) => `${k} (${(s[k] && s[k].grund) || "?"})`).join(" · ")}` : "");
       } catch (e) {
         gesteErgebnis(o, g, "FAIL", s, String((e && e.message) || e).slice(0, 200));
       }

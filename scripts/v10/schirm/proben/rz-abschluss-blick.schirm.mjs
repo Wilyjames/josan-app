@@ -46,8 +46,13 @@ async function blickLohn(page, o, g) {
   }));
   await segment(page, "Nachweis");
   await warten(1200);
+  // 08.10.2026, audit 3 : depuis la clause 459 les listes de l'écran sont des
+  // JosanWahl (un bouton `.jw-knopf`, options seulement feuille ouverte) ; un
+  // relevé de `select.inp` seul rendait une liste vide qui se lisait comme une
+  // absence. On relève les deux formes, et la forme est nommée.
   o.mesure("blick:nachweis", await page.evaluate(() => ({
-    selects: [...document.querySelectorAll("select.inp")].map((s) => ({ klasse: s.className, optionen: [...s.options].slice(0, 6).map((x) => x.value + "=" + x.text) })),
+    selects: [...document.querySelectorAll("select.inp")].map((s) => ({ art: "nativ", klasse: s.className, optionen: [...s.options].slice(0, 6).map((x) => x.value + "=" + x.text) }))
+      .concat([...document.querySelectorAll(".jw-knopf")].filter((k) => k.getBoundingClientRect().width > 0).map((k) => ({ art: "hauswahl", klasse: (k.parentElement || {}).className || "", affiche: ((k.querySelector(".jw-wert") || k).innerText || "").trim() }))),
     anw: [...document.querySelectorAll("button.anw")].map((b) => (b.innerText || "").trim()),
     pdf: [...document.querySelectorAll("button")].map((b) => (b.innerText || "").trim()).filter((t) => /PDF|Drucken/.test(t)),
   })));
@@ -67,9 +72,13 @@ async function blickStatistiker(page, o, g) {
     await warten(2000);
     o.mesure("blick:kostenmodell_form", await page.evaluate(() => {
       const n = (s) => String(s || "").replace(/\s+/g, " ").trim();
-      const labels = [...document.querySelectorAll("label")].filter((l) => l.querySelector("input, select, textarea") && l.getBoundingClientRect().height > 0)
-        .map((l) => ({ label: n([...l.childNodes].filter((c) => c.nodeType === 3).map((c) => c.textContent).join(" ")), tag: l.querySelector("input, select, textarea").tagName, type: (l.querySelector("input") || {}).type || null,
-          optionen: l.querySelector("select") ? [...l.querySelector("select").options].slice(0, 12).map((x) => x.value + "=" + x.text) : null }));
+      // Audit 3 (08.10) : un label qui porte une JosanWahl (`.jw-knopf`) compte
+      // aussi ; son option affichée se lit, ses autres options n'existent pas
+      // feuille fermée.
+      const labels = [...document.querySelectorAll("label")].filter((l) => l.querySelector("input, select, textarea, .jw-knopf") && l.getBoundingClientRect().height > 0)
+        .map((l) => { const jw = l.querySelector(".jw-knopf"); const el = l.querySelector("input, select, textarea") || jw; return { label: n([...l.childNodes].filter((c) => c.nodeType === 3).map((c) => c.textContent).join(" ")), tag: jw && el === jw ? "JOSANWAHL" : el.tagName, type: (l.querySelector("input") || {}).type || null,
+          affiche: jw ? n((jw.querySelector(".jw-wert") || jw).innerText) : null,
+          optionen: l.querySelector("select") ? [...l.querySelector("select").options].slice(0, 12).map((x) => x.value + "=" + x.text) : null }; });
       return { labels: labels.slice(0, 16), speichern: [...document.querySelectorAll("button")].map((b) => n(b.innerText)).filter((t) => /Speichern|Anlegen/.test(t)) };
     }));
   }

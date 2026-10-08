@@ -30,11 +30,22 @@ async function attendreFichier(chemin, maxMs = 45000) {
  *  boutons « ✓ Annehmen » exacts et les chips de verrou « Kein Schreibrecht
  *  „Kraftstoff“ » — LeitstandAnfragen.jsx l.331/339, la porte S71. */
 async function etatAnfrage(page) {
+  // 08.10.2026, audit 3 : le chip du verrou est un `.kf-chip`, que la feuille
+  // met en CAPITALES (innerText rend « KEIN SCHREIBRECHT … ») : la recherche
+  // sensible à la casse ne le voyait jamais. Les deux témoins se lisent
+  // maintenant par leur source : le bouton par son ancre
+  // `kraftstoff.anfrage.annehmen` (LeitstandAnfragen.jsx l.421), le verrou par
+  // le textContent du chip, et une Anfrage « offen » est une carte
+  // `kraftstoff.anfrage` qui porte l'un ou l'autre (les deux n'existent que
+  // pour une Anfrage eingereicht, l.406 et l.411).
   return page.evaluate(() => {
-    const boutonsAnnehmen = [...document.querySelectorAll("button")]
-      .filter((b) => /^✓\s*Annehmen$/.test((b.innerText || "").trim()) && b.getBoundingClientRect().width > 0).length;
-    const verrousLus = (document.body.innerText.match(/Kein Schreibrecht „Kraftstoff“/g) || []).length;
-    const offenLus = (document.body.innerText.match(/EINGEREICHT/g) || []).length;
+    const vu = (e) => e.getBoundingClientRect().width > 0;
+    const karten = [...document.querySelectorAll('[data-anker="kraftstoff.anfrage"]')];
+    const verrouIn = (c) => [...c.querySelectorAll(".kf-chip")].some((x) => /Kein Schreibrecht „Kraftstoff“/i.test(x.textContent || ""));
+    const annehmenIn = (c) => [...c.querySelectorAll('[data-anker="kraftstoff.anfrage.annehmen"]')].some(vu);
+    const boutonsAnnehmen = karten.filter(annehmenIn).length;
+    const verrousLus = karten.filter(verrouIn).length;
+    const offenLus = karten.filter((c) => annehmenIn(c) || verrouIn(c)).length;
     return { trouve: offenLus > 0, verrou: verrousLus > 0, annehmen_offert: boutonsAnnehmen > 0, boutonsAnnehmen, verrousLus, offenLus };
   });
 }
