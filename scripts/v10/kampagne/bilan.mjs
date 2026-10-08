@@ -77,6 +77,24 @@ for (const tag of JOURS) {
   parJour.push({ tag, compte });
 }
 
+// 08.10.2026 (LAUF 3, §4 point 4 de l'orchestre) — LE VOLUME, UNE LIGNE PAR
+// JOUR. `tag.mjs` écrit `LAUF/VOLUMEN-<jour>.json` (début et fin, lus en
+// lecture seule sur le staging). Un fichier absent se dit « non mesuré », pas
+// zéro ; une mesure en erreur se dit « erreur », pas zéro non plus.
+function volumes() {
+  const out = [];
+  for (const tag of JOURS) {
+    const f = `${DOSSIER}/LAUF/VOLUMEN-${tag}.json`;
+    if (!existsSync(f)) { out.push({ tag, mesure: "non mesuré" }); continue; }
+    let v; try { v = JSON.parse(readFileSync(f, "utf8")); } catch { out.push({ tag, mesure: "fichier illisible" }); continue; }
+    const debut = v.debut && (v.debut.erreur ? "erreur : " + v.debut.erreur : v.debut.octets_total);
+    const fin = v.fin && (v.fin.erreur ? "erreur : " + v.fin.erreur : v.fin.octets_total);
+    out.push({ tag, debut: debut ?? "non mesuré", fin: fin ?? "non mesuré" });
+  }
+  return out;
+}
+const VOL = volumes();
+
 const B = befunde();
 const parClasse = {};
 for (const b of B) parClasse[b.klasse || "?"] = (parClasse[b.klasse || "?"] || 0) + 1;
@@ -114,6 +132,17 @@ if (B.length) {
   L("Les défauts :");
   for (const b of B) L(`  [${b.klasse || "?"}] ${String(b.modul || "?").slice(0, 40)} : ${String(b.befund || "").slice(0, 140)}`);
 }
+L("");
+L("Volume de public.app_state, par jour (début puis fin, en octets, lecture seule sur le staging) :");
+let totalDebutConnu = null, totalFinConnu = null;
+for (const v of VOL) {
+  L(`  ${v.tag}  début ${String(v.debut)}  fin ${String(v.fin)}`);
+  if (typeof v.debut === "number" && totalDebutConnu === null) totalDebutConnu = v.debut;
+  if (typeof v.fin === "number") totalFinConnu = v.fin;
+}
+L(totalDebutConnu !== null && totalFinConnu !== null
+  ? `  total des quatorze jours : ${totalDebutConnu} octets au premier jour mesuré, ${totalFinConnu} octets au dernier, soit ${totalFinConnu - totalDebutConnu} octets de plus`
+  : "  total des quatorze jours : non mesuré (aucun jour mesuré au début et à la fin)");
 
 if (MD) {
   writeFileSync(MD, "# VT2609 : bilan de la campagne\n\n```\n" + lignes.join("\n") + "\n```\n");
