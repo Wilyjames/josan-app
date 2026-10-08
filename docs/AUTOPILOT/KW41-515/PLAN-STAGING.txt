@@ -1,0 +1,116 @@
+MONDE « staging » ; plan de suppression de la semaine 05.10-11.10.26 (2026-10-05 au 2026-10-11) :
+  plan:week:05.10-11.10.26 (version 654) : 48 Kästen, 48 lignes, 35 personnes, 3 matériels, 336 Schichten avec sid, 21 titres distincts
+
+CE QUI S'Y RÉFÈRE, clé par clé :
+  · plan:week:05.10-11.10.26 (version 654) : VIDER ; avant 48, retiré 48, reste 0
+      motif : 48 Kästen, 48 lignes, 35 personnes, 3 matériels ; la semaine redevient {tag, monday, blocks: []}
+  · state:conf (version 63) : rien à retirer ; avant 31, retiré 0, reste 31
+      motif : entrées d'Einsatz ou de personne de la semaine (clé commençant par « 05.10-11.10.26_ »)
+  · state:conf2 (version 195) : RETIRER les entrées de la semaine ; avant 45, retiré 14, reste 31
+      motif : entrées d'Einsatz ou de personne de la semaine (clé commençant par « 05.10-11.10.26_ »)
+  · state:durchfuehrung (version 199) : RETIRER les entrées de la semaine ; avant 44, retiré 14, reste 30
+      motif : entrées d'Einsatz ou de personne de la semaine (clé commençant par « 05.10-11.10.26_ »)
+  · state:wa (version 12) : rien à retirer ; avant 0, retiré 0, reste 0
+      motif : entrées d'Einsatz ou de personne de la semaine (clé commençant par « 05.10-11.10.26_ »)
+  · state:erinner (version 17) : rien à retirer ; avant 14, retiré 0, reste 14
+      motif : entrées d'Einsatz ou de personne de la semaine (clé commençant par « 05.10-11.10.26_ »)
+  · state:ist (version 262) : RETIRER les entrées de la semaine ; avant 123, retiré 27, reste 96
+      motif : entrées d'Einsatz ou de personne de la semaine (clé commençant par « 05.10-11.10.26_ »)
+  · state:anwesen (version 855) : RETIRER les entrées de la semaine ; avant 163, retiré 28, reste 135
+      motif : entrées d'Einsatz ou de personne de la semaine (clé commençant par « 05.10-11.10.26_ »)
+  · state:psaq (version 15) : RETIRER les entrées de la semaine ; avant 2, retiré 1, reste 1
+      motif : entrées d'Einsatz ou de personne de la semaine (clé commençant par « 05.10-11.10.26_ »)
+  · state:ln (version 212) : RETIRER les entrées de la semaine ; avant 13, retiré 10, reste 3
+      motif : entrées de Kasten ou de cellule de la semaine (clé commençant par « 05.10-11.10.26| »)
+  · state:rechnungzuordnung (version 31) : RETIRER les entrées de la semaine ; avant 3, retiré 3, reste 0
+      motif : entrées de Kasten ou de cellule de la semaine (clé commençant par « 05.10-11.10.26| »)
+  · state:baustellenfotos (version 15) : rien à retirer ; avant 1, retiré 0, reste 1
+      motif : entrées de Kasten ou de cellule de la semaine (clé commençant par « 05.10-11.10.26| »)
+  · state:dateien_status (version 27) : rien à retirer ; avant 6, retiré 0, reste 6
+      motif : entrées de Kasten ou de cellule de la semaine (clé commençant par « 05.10-11.10.26| »)
+  · state:elkontrolle (version 16) : RETIRER les entrées de la semaine ; avant 2, retiré 2, reste 0
+      motif : entrées de Kasten ou de cellule de la semaine (clé commençant par « 05.10-11.10.26| »)
+  · state:tankbelegzuordnung (version 174) : rien à retirer ; avant 29, retiré 0, reste 29
+      motif : attributions de tickets dont une cible est un Kasten de la semaine
+  · state:hinweise (version 88) : rien à retirer ; avant 0, retiré 0, reste 0
+      motif : notes de Kasten à l'index de semaine 4
+  · state:warueck (version 81) : rien à retirer ; avant 2, retiré 0, reste 2
+      motif : retours WhatsApp portant l'étiquette
+  · state:planungsfaelle (version 17) : RETIRER les entrées de la semaine ; avant 3, retiré 2, reste 1
+      motif : cas de planification portant l'étiquette
+  · state:lnklaerung (version 27) : RETIRER les entrées de la semaine ; avant 7, retiré 6, reste 1
+      motif : clarifications LN dont la référence vise la semaine
+  · state:koordination (version 172) : RETIRER les entrées de la semaine ; avant 57, retiré 1, reste 56
+      motif : tâches et propositions qui visent un Kasten ou une Schicht de la semaine
+  · state:sonstige_antraege (version 46) : RETIRER les entrées de la semaine ; avant 12, retiré 2, reste 10
+      motif : demandes et Check-ins dont la référence vise la semaine
+  · state:dispomsgs (version 13) : rien à retirer ; avant 0, retiré 0, reste 0
+      motif : messages de dispo qui nomment la semaine
+  · state:msgs (version 90) : rien à retirer ; avant 191, retiré 0, reste 191
+      motif : messages qui nomment la semaine
+  · state:chatindex (version 31) : RETIRER les entrées de la semaine ; avant 19, retiré 5, reste 14
+      motif : conversations de Kasten de la semaine (chat:konv:<id> n'est pas touché ici : son identifiant sort de l'index)
+  · state:fuelreq (version 288) : rien à retirer ; avant 154, retiré 0, reste 154
+      motif : Kraftstoff : 0 demande(s) de Schichten de la semaine, avec leurs transactions, tickets et mouvements
+  · state:ln_postfach (version 1) : rien à retirer ; avant 1, retiré 0, reste 1
+      motif : attentes et exceptions du LN-Postfach de la semaine ; 0 clôture(s) de semaine gardée(s) (acte du manager)
+  · state:zeitbefunde (absente) : GARDER
+      motif : absente de ce monde
+  · state:dokumente (version 18) : RETIRER les entrées de la semaine ; avant 18, retiré 2, reste 16
+      motif : documents nés de la semaine (baustelleKey, sids) ou dont la période tombe dedans ; signés ou envoyés : listés à part
+  · state:unterkunft_entscheidungen (version 23) : rien à retirer ; avant 16, retiré 0, reste 16
+      motif : Unterkunft-Fälle dont la période tombe dans la semaine
+      À PART, gardé : 98de2ceb-c1ea-452d-8bb8-32db8784fae8 ; période qui déborde de la semaine
+  · state:unterkunft_zuordnungen (version 39) : rien à retirer ; avant 12, retiré 0, reste 12
+      motif : réservations de lits de la semaine pour une Baustelle de la semaine
+      À PART, gardé : 74529664-7888-483b-a007-36141b68d4e2 ; période qui déborde de la semaine
+      À PART, gardé : d0c3465a-805b-4521-ab08-ef4c2ce5181a ; période qui déborde de la semaine
+      À PART, gardé : 46b9c1f2-b148-4415-bb84-37bb5606030a ; période qui déborde de la semaine
+      À PART, gardé : 2cdcecd1-c15e-416e-8acb-07fdd3c7039a ; période qui déborde de la semaine
+      À PART, gardé : 46dd7038-1215-4a70-b126-17c859000e6a ; période qui déborde de la semaine
+      À PART, gardé : 27fd7ddf-12dd-4d25-badd-5854e4ef2338 ; période qui déborde de la semaine
+      À PART, gardé : b74443e7-1a53-43ff-a7a7-b6f7ed1fbe01 ; période qui déborde de la semaine
+      À PART, gardé : dea8e608-1a23-4f2e-8e01-f1a7fd4ab796 ; période qui déborde de la semaine
+      À PART, gardé : 159c1835-63b7-4328-80ae-fac68d8fc91a ; période dans la semaine, mais la Baustelle n'est pas un Kasten de la semaine
+      À PART, gardé : 0cc7bf78-ccf0-4193-b7c4-a3906e2e0e11 ; période dans la semaine, mais la Baustelle n'est pas un Kasten de la semaine
+      À PART, gardé : 82208de6-6ebb-43f8-8a86-7d849bbac401 ; période qui déborde de la semaine
+      À PART, gardé : bccf55b9-11c2-470a-a17f-b6a6c85d1569 ; période dans la semaine, mais la Baustelle n'est pas un Kasten de la semaine
+  · state:fahrgemeinschaften (version 207) : RETIRER les entrées de la semaine ; avant 50, retiré 10, reste 40
+      motif : Fahrten datées dans la semaine vers un Kasten de la semaine
+  · state:fahrgemeinschaft_vorschlaege (version 138) : RETIRER les entrées de la semaine ; avant 11, retiré 2, reste 9
+      motif : Fahrten datées dans la semaine vers un Kasten de la semaine
+  · state:fahrgemeinschaft_probleme (version 30) : rien à retirer ; avant 12, retiré 0, reste 12
+      motif : Fahrten datées dans la semaine vers un Kasten de la semaine
+  · state:fahrgemeinschaft (version 39) : rien à retirer ; avant 0, retiré 0, reste 0
+      motif : Fahrten datées dans la semaine vers un Kasten de la semaine
+  · state:notifv2 (version 3351) : RETIRER les entrées de la semaine ; avant 2186, retiré 79, reste 2107
+      motif : cloches qui visent la semaine ou la nomment
+  · state:notifstatus (version 16) : rien à retirer ; avant 1, retiré 0, reste 1
+      motif : statuts de lecture des cloches retirées
+  · plan:index (version 20) : GARDER ; avant 9, retiré 0, reste 9
+      motif : les étiquettes restent, comme après « Gesamte Einsatzplanung entfernen »
+  · plan:praesenz:05.10-11.10.26 (version 99) : GARDER ; avant 5, retiré 0, reste 5
+      motif : présence vive des dispos sur l'écran de la semaine, pas une planification
+  · state:eventlog (version 16807) : GARDER ; 248520 octets
+      motif : chronique : l'acte s'y AJOUTE
+  · state:kaskade_journal (version 6274) : GARDER ; 17226 octets
+      motif : journal des cascades : chronique
+  · state:baustelle_delete_audit (version 764) : GARDER ; 608345 octets
+      motif : audit des suppressions : chronique
+  · state:material (version 580) : GARDER ; avant 9, retiré 0, reste 9
+      motif : doctrine S77 : ce qui est dehors ne rentre pas parce qu'on a supprimé le Kasten ; décision humaine
+  · state:lohnklaerung (version 35) : GARDER ; avant 6, retiré 0, reste 6
+      motif : la paie est une décision humaine séparée (Büro)
+  · state:unterkunft (version 143) : GARDER ; avant 1, retiré 0, reste 1
+      motif : les maisons survivent au chantier ; tenu par nom
+  · state:fuhrpark (version 694) : GARDER ; avant 10, retiré 0, reste 10
+      motif : tenu par nom de Baustelle, qui vit aussi dans d'autres semaines (Wortlaut 435)
+  · app:stammdaten (version 2050) : GARDER ; avant 21, retiré 0, reste 21
+      motif : les adresses de Baustellen servent aux autres semaines
+  · state:akten (absente) : GARDER
+      motif : les Akten sont des dossiers par Baustelle et A-Nummer, pas une planification
+
+18 clé(s) seraient écrites : plan:week:05.10-11.10.26, state:conf2, state:durchfuehrung, state:ist, state:anwesen, state:psaq, state:ln, state:rechnungzuordnung, state:elkontrolle, state:planungsfaelle, state:lnklaerung, state:koordination, state:sonstige_antraege, state:chatindex, state:dokumente, state:fahrgemeinschaften, state:fahrgemeinschaft_vorschlaege, state:notifv2.
+13 entrée(s) listée(s) à part et gardée(s).
+
+Rien n'a été écrit. Ajouter --anwenden pour appliquer.
