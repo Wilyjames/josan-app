@@ -2,14 +2,14 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-10-09 00:21.
+Compile le 2026-10-09 01:14.
 
 ## Le compte
 
-507 entrees marquees dans le Wortlaut, dont 5 aux numeros
+508 entrees marquees dans le Wortlaut, dont 5 aux numeros
 ambigus d'avant la numerotation continue (section dediee). Sur les
 autres, 502 portent au moins une preuve (citation au code
-livre, Revier a la table, dossier) ; 0 n'en portent AUCUNE : la
+livre, Revier a la table, dossier) ; 1 n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
 Et sur ces 502, 134 ne tiennent qu'a une REVENDICATION de Revier,
@@ -20,7 +20,7 @@ section, et la colonne "preuve" de la table le dit entree par entree.
 
 ## Les regles sans preuve
 
-(aucune)
+523 : LE KRAFTSTOFF A UN DOSSIER PAR MITARBEITER QUI ARCHIVE SA
 
 ## Les numeros ambigus par construction (lecon G4)
 
@@ -685,3 +685,4 @@ aller lire, et le compte ne doit pas monter en silence.
 | 520 | LA LISTE DES PRÉFIXES RATTRAPE LE CODE, ET « RÉPARER » DEVIENT UN | code | — | 4 | — |
 | 521 | ON ASSIGNE PLUSIEURS FONCTIONS EN UN SEUL GESTE, PAS UNE PAR CLIC. | code | — | 5 | — |
 | 522 | CORRIGER ET DÉPLOYER. Reçu le 08.10.2026 à 22 h 32. L'objet de la | code | — | 1 | — |
+| 523 | LE KRAFTSTOFF A UN DOSSIER PAR MITARBEITER QUI ARCHIVE SA | aucune | — | 0 | — |
