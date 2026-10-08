@@ -41,7 +41,7 @@
 import { warten } from "./_vt2609-kampagne.mjs";
 import { naviZu, aufDerMaison } from "./_a9-navi.mjs";
 
-const NOM = "M11 Sarah Collins";
+const NOM = "Sarah Collins";
 const CHANTIER = "VT2609-B03 Karlsruhe";
 const SCHICHT_FAUSSE = "24/09/26";
 const GRUND = "Doppelte Anfrage mit falscher Schicht-Zuordnung. Für den 05.10.2026 gibt es keine Schicht "

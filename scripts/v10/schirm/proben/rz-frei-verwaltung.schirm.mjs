@@ -322,7 +322,7 @@ async function gestePsaBestellung(page, o, g) {
  *  POSTÉRIEURE aux deux échéances, où l'ancien exemplaire est mort et où seul
  *  le neuf peut tenir l'homme ouvert. Il ne pose rien, il lit. */
 async function gesteRadarNachErneuerung(page, o, g) {
-  const noms = (g.params || {}).namen || ["M06 Andrei Popescu", "M12 Ioana Dumitru"];
+  const noms = (g.params || {}).namen || ["Andrei Popescu", "Ioana Dumitru"];
   const nav = await naviZu(page, o, "PERSONAL & KOSTEN", "Dokumente & Scheine");
   await warten(2600);
   if (!nav.ok) return { statut: "BLOCKED", lu: { sektionen: await sektionsTitel(page) }, grund: `écran « Dokumente & Scheine » hors d'atteinte : ${nav.grund || nav.aktiv}` };

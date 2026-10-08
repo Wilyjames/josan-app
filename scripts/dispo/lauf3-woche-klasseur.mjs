@@ -48,24 +48,37 @@
 //  La relecture à blanc par le lecteur de la maison lui-même rend, sur ce
 //  classeur, 71 lignes de personnel sur les 73 du sol : « Absperrposten » et
 //  « BED » se lisent bien 100 et 400, mais « Helfer ATWS » et « ATWS Helfer »
-//  restent en note. LA CAUSE est nommée et elle n'est pas dans ce script :
-//  `personenName` (src/lib/dispoImport.js, « /[\d:@/]/ ») refuse tout nom qui
-//  porte un chiffre, et les quinze noms de ce monde portent leur code
-//  (« M06 Andrei Popescu »). La voie du rôle (Wortlaut 440, 463 ② et 466) ne
-//  peut donc JAMAIS reconnaître une personne de ce monde. Un import réel qui
-//  porterait ces deux têtes perdrait deux lignes de plan, et avec elles deux
-//  lignes de paie : l'oracle ne fermerait plus.
-//  On n'affaiblit pas le lecteur pour faire passer un classeur, et on ne
-//  renomme pas les quinze hommes du staging. Le script écrit donc DEUX
-//  fichiers :
-//    · le classeur de la SEMAINE, sans les deux têtes Helfer, destiné à
-//      l'import RÉEL : il se relit sans perdre une seule ligne (73 sur 73) ;
-//    · le classeur des RÈGLES, avec les quatre têtes, destiné à
-//      l'IMPORT-VORSCHAU seule (lecture seule, rien ne s'écrit) : il montre à
-//      l'écran ce que le lecteur fait de chacune des quatre, et la règle 466
-//      s'y lit comme un MANQUE nommé, pas comme un vert.
-//  Prix du retour : une ligne de `personenName` relâchée, ou un nom de
-//  Stammdaten sans chiffre, et le second fichier devient inutile.
+//  restaient en note. LA CAUSE était nommée et elle n'était pas dans ce
+//  script : `personenName` (src/lib/dispoImport.js, « /[\d:@/]/ ») refuse tout
+//  nom qui porte un chiffre, et les quinze noms de ce monde portaient leur
+//  code (« M06 Andrei Popescu »). La voie du rôle (Wortlaut 440, 463 ② et 466)
+//  ne pouvait donc JAMAIS reconnaître une personne de ce monde.
+//
+//  CE MANQUE EST LEVÉ DEPUIS LE 08.10.2026, PAR LE MONDE ET NON PAR LE
+//  LECTEUR (décision 456 de la coordination). Le lecteur a raison de refuser
+//  un nom qui porte un chiffre, et il n'a pas bougé d'une ligne. C'est le
+//  monde de test qui est passé aux FORMES RÉELLES du classeur :
+//    · les quinze hommes portent un nom sans chiffre (« Andrei Popescu ») ;
+//      le code M06 reste dans l'id (`m06`), dans `nr` et dans le compte
+//      `p-vt2609-m06`, là où il n'est pas lu comme un nom de personne ;
+//    · les sept A-Nummern portent la forme que `ANR_FORMEN` reconnaît
+//      (« A9001002 », A suivi de quatre chiffres au moins) et non plus
+//      « A-VT2609-9002 », que le lecteur ne coupait pas.
+//  Aucun euro n'a bougé en le faisant : le sol n'a changé que sur vingt-trois
+//  lignes, quinze noms et sept A-Nummern, et `loesung.json` est resté
+//  identique au bit près. Un nom et un numéro d'affaire sont des ÉTIQUETTES ;
+//  le coût d'une Schicht tient à son homme, à son code, à ses heures et à son
+//  taux, jamais à l'orthographe de son nom.
+//
+//  LES DEUX FICHIERS RESTENT, ET LEURS DEUX RÔLES AVEC EUX, mais ils portent
+//  désormais LES MÊMES QUATRE TÊTES :
+//    · le classeur de la SEMAINE, destiné à l'import RÉEL ; il se relit sans
+//      perdre une seule ligne, les quatre têtes comprises ;
+//    · le classeur des RÈGLES, destiné à l'IMPORT-VORSCHAU seule (lecture
+//      seule, rien ne s'écrit) ; il est le PIÈCE À MONTRER de 463 à 466 à
+//      l'écran, et c'est son nom que le Drehbuch cite au jour de l'aperçu.
+//  La distinction « verlustfrei » n'a donc plus d'objet : plus aucune des
+//  quatre têtes ne se perd, et la règle 466 se lit au VERT dans les deux.
 //
 //  LA GRILLE EST CELLE QUE src/lib/dispoImport.js MESURE, et elle est lue chez
 //  son producteur, jamais devinée ([[lire-la-forme-chez-son-producteur]]) :
@@ -121,16 +134,15 @@ function wocheAusDemBoden() {
  * tête libre de ce code.
  */
 const DISPO_KOEPFE = [
-  { code: "100 SI", kopf: "Absperrposten", regel: "463 ① → SIPO (100)", verlustfrei: true },
-  { code: "200 ARB", kopf: "Helfer ATWS", regel: "466 → 200 ARB", verlustfrei: false },
-  { code: "200 ARB", kopf: "ATWS Helfer", regel: "466 → 200 ARB", verlustfrei: false },
-  { code: "400 ATWS BED", kopf: "BED", regel: "250 (4) → 400 ATWS BED", verlustfrei: true },
+  { code: "100 SI", kopf: "Absperrposten", regel: "463 ① → SIPO (100)" },
+  { code: "200 ARB", kopf: "Helfer ATWS", regel: "466 → 200 ARB" },
+  { code: "200 ARB", kopf: "ATWS Helfer", regel: "466 → 200 ARB" },
+  { code: "400 ATWS BED", kopf: "BED", regel: "250 (4) → 400 ATWS BED" },
 ];
 
-/** @param {boolean} alleKoepfe  vrai : les quatre têtes (classeur des RÈGLES,
- *  pour l'aperçu seul) ; faux : seules celles que le lecteur relit sans perdre
- *  une ligne (classeur de la SEMAINE, pour l'import réel). */
-function klasseurBauen(alleKoepfe) {
+/** Les deux fichiers portent les mêmes quatre têtes depuis la décision 456 :
+ *  aucune ne se perd plus à la relecture. */
+function klasseurBauen() {
   const { tage, jeTag } = wocheAusDemBoden();
   const zellen = {};
   const setz = (c, r, v) => { zellen[`${spalteName(c)}${r}`] = typeof v === "number" ? { t: "n", v } : { t: "s", v: String(v) }; };
@@ -149,7 +161,7 @@ function klasseurBauen(alleKoepfe) {
   // ligne par groupe, et on n'aligne rien de force.
   const zeile = DISPO_TAG_SPALTEN.map(() => 3);
   const posten = [];
-  const koepfeFrei = DISPO_KOEPFE.filter((x) => alleKoepfe || x.verlustfrei).map((x) => ({ ...x, benutzt: false }));
+  const koepfeFrei = DISPO_KOEPFE.map((x) => ({ ...x, benutzt: false }));
 
   DISPO_TAG_SPALTEN.forEach((b, d) => {
     const kaesten = [...jeTag[d].values()].sort((x, y) => x.baustelle.localeCompare(y.baustelle) || x.von.localeCompare(y.von));
@@ -207,14 +219,14 @@ const ordner = (() => {
 mkdirSync(ordner, { recursive: true });
 
 const dateien = [
-  { datei: "DISPO-LAUF3-KW49.xlsx", alleKoepfe: false,
-    wozu: "l'import RÉEL de la semaine : il se relit sans perdre une ligne" },
-  { datei: "DISPO-LAUF3-REGELN-463-466.xlsx", alleKoepfe: true,
-    wozu: "l'IMPORT-VORSCHAU seule (lecture seule) : les quatre têtes des règles 463 à 466" },
+  { datei: "DISPO-LAUF3-KW49.xlsx",
+    wozu: "l'import RÉEL de la semaine : il se relit sans perdre une ligne, les quatre têtes comprises" },
+  { datei: "DISPO-LAUF3-REGELN-463-466.xlsx",
+    wozu: "l'IMPORT-VORSCHAU seule (lecture seule) : la pièce à montrer des règles 463 à 466" },
 ];
 
 for (const f of dateien) {
-  const { wb, name, zellen, posten } = klasseurBauen(f.alleKoepfe);
+  const { wb, name, zellen, posten } = klasseurBauen();
   const ziel = join(ordner, f.datei);
   writeFileSync(ziel, XLSX.write(wb, { type: "buffer", bookType: "xlsx" }));
   console.log("");
