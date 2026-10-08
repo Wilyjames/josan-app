@@ -19700,6 +19700,9 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
  .wm-dichte-normal .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:148px}
  .wm-dichte-uebersicht .wm-grid.wm-zeilen.wm-linien{--wm-karte-h:88px}
 }
+/* Le bandeau des dossiers de la Lage (454) portait une classe sans regle
+   (design.klassen-existieren rouge) : un flux en colonne aux jetons. */
+.lage-dossiers{display:flex;flex-direction:column;gap:var(--sp-2)}
 /* ---- fin WORTLAUT 455, LOT E ET F ---- */
 
 `;
