@@ -18681,10 +18681,73 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    pouce sur chaque ligne, et la feuille DEFILE au lieu de grandir sans fin
    (clauses 442 et 462).
    ============================================================ */
-.jw{position:relative;display:inline-flex;min-width:0;width:100%}
+/* 08.10.2026 — LA LARGEUR, CORRIGEE A LA CAUSE ET NON CAS PAR CAS.
+   Premiere version : width:100% pour tout le monde. Mesure a l ecran : dans
+   la fente etroite de la barre du haut, « Deutsch » devenait « Deut… ». Un
+   <select> natif ne fait pas cela ; sa largeur par defaut est AUTO, il se
+   dimensionne sur son contenu, et c est le champ qui l etire quand il doit
+   l etre. Un remplacant fidele part donc du meme defaut, et les classes de
+   champ (.inp et ses variantes) l etirent comme elles etiraient le natif.
+   Corriger ici ferme la famille entiere ; la corriger ecran par ecran
+   n aurait ferme que ceux qu on aurait pense a regarder. */
+/* Deuxieme mesure, et elle corrige la premiere. Largeur auto ne suffisait
+   pas : dans une BARRE, le parent flex ecrase l enfant sous son contenu, et
+   « KW 41 · 05.10-11.10.26 » perdait 201 px, « Deutsch » huit. Une liste de
+   barre ne se laisse donc plus comprimer (flex:0 0 auto), bornee par la
+   largeur de l ecran ; une liste de CHAMP, elle, s etire comme le champ
+   qu elle remplace et s ellipse si la colonne est etroite, ce que la regle
+   du 18.07 permet pour une valeur. */
+.jw{position:relative;display:inline-flex;width:max-content;max-width:100%;flex:1 1 auto}
+/* « width:auto » ne suffisait toujours pas : le bouton interieur porte
+   min-width:0 pour pouvoir s ellipser, donc sa largeur MINIMALE vaut zero,
+   donc l enveloppe en largeur automatique se calculait a zero, et le parent
+   qui se dimensionne sur son contenu s effondrait avec elle. On demande
+   donc explicitement la largeur du CONTENU, bornee par celle du parent :
+   c est exactement ce que faisait le <select> natif. */
+/* Quatrieme mesure, la bonne, et elle explique les trois precedentes.
+   « min-width:0 » sur l enveloppe la laissait se reduire sous son contenu,
+   et surtout l empechait de CONTRIBUER a la largeur de son parent. A 1280
+   px, la barre .wp du Wochenplan s effondrait donc a 114 px pour un libelle
+   qui en demande 180 : plus d espace a l ecran, et pourtant moins de place,
+   ce qui est la signature de ce defaut. L enveloppe garde desormais
+   min-width:auto, bornee par max-width:100%. Seules les listes de CHAMP,
+   qui vivent dans une colonne etroite et doivent pouvoir s ellipser,
+   gardent le droit de descendre sous leur contenu. */
+.jw.inp,.jw.lnp-in,.jw.k2-in,.jw.cell,.jw.ja-inp{min-width:0}
+/* Troisieme mesure, qui corrige la deuxieme : « flex:0 0 auto » etait le
+   mauvais sens. L enveloppe ne grandissait plus, et sa largeur au contenu
+   s effondrait a 44 px parce que le libelle interieur porte min-width:0 et
+   ne contribue donc pas a la largeur intrinseque. Dans une barre, une
+   liste prend la place LIBRE, comme le select natif le faisait. */
+.jw.inp,.jw.lnp-in,.jw.k2-in,.jw.cell,.jw.ja-inp{width:100%;flex:1 1 auto}
+/* La liste de la langue, dans la barre du haut : son plafond de largeur
+   (calc(6.5em + 24px)) a ete taille pour un <select> natif, dont la fleche
+   est dessinee par le systeme a l interieur du cadre. La notre est un
+   caractere avec son ecart, qui coute seize pixels de plus. Mesure : il
+   manquait exactement 8 px a « Deutsch ». Le plafond suit le chevron. */
+.jw.mbt-lang{max-width:calc(6.5em + 40px)}
+/* LA BARRE DES SEMAINES. Sa regle .wp select (l. 296) habillait et
+   dimensionnait la liste NATIVE ; elle ne s applique plus a un div, et la
+   barre, qui se dimensionne sur son contenu, tombait a 114 px pour un
+   libelle qui en demande 180, alors que la rangee qui la contient offre
+   990 px. Quatre essais de largeur intrinseque n y ont rien fait : la
+   chaine flex interieure, qui doit pouvoir s ellipser, rend une largeur
+   minimale nulle. On pose donc un PLANCHER mesure, et on l ecrit comme
+   tel. Premier plancher a 200 px : il restait 113 px de manque, donc le
+   besoin reel est de 313 px et non 180, le premier chiffre ayant ete pris
+   quand la boite etait deja ecrasee a 34 px. Plancher a 320 px, borne par
+   la largeur du parent pour le telephone. */
+.wp .jw{flex:1 1 auto;min-width:320px}
+.wp .jw .jw-knopf{border:1.5px solid var(--bd-soft);border-radius:10px;padding:0 11px;font-weight:800}
 /* W459 : l appel converti garde sa classe « inp » sur l enveloppe (largeur, w-kurz...) ; le CADRE est celui du bouton, pas deux fois. */
 .jw.inp,.jw.inp.cell,.jw.inp.sm{border:0;padding:0;background:transparent;box-shadow:none;border-radius:0}
-.jw-knopf{display:flex;align-items:center;gap:var(--sp-2);width:100%;min-height:44px;
+/* Le bouton ne demande plus 100 % de son enveloppe : quand l enveloppe se
+   dimensionne sur son contenu (width:auto), une largeur en pourcentage du
+   PARENT rend le calcul circulaire, et le navigateur retombe sur une
+   largeur minuscule. Mesure : le choix de semaine du Wochenplan tombait a
+   44 px pour un libelle qui en demande 245. Il s etire par le flux, pas
+   par un pourcentage. */
+.jw-knopf{display:flex;align-items:center;gap:var(--sp-2);flex:1 1 auto;min-width:0;min-height:44px;
  padding:0 var(--sp-3);border:var(--bd-soft);border-radius:var(--r-s);
  background:var(--flaeche);color:var(--tx-body);font-family:inherit;font-size:var(--fs-md);
  font-weight:600;text-align:left;cursor:pointer;
@@ -19769,5 +19832,76 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
    (design.klassen-existieren rouge) : un flux en colonne aux jetons. */
 .lage-dossiers{display:flex;flex-direction:column;gap:var(--sp-2)}
 /* ---- fin WORTLAUT 455, LOT E ET F ---- */
+
+/* ============================================================
+   WORTLAUT 455, LOT D . 08.10.2026 - LES TROIS REGARDS DU DATENCENTER,
+   LA FILE DES ZEIGER A CONFIRMER, LA RECHERCHE DANS LE TEXTE, LA FICHE.
+   Concept Datencenter 2026-09-30, paragraphes 7, 8, 10 et 11. Onglets
+   sobres (un filet sous le regard ouvert, aucun aplat), files bornees en
+   hauteur d ecran et defilant a l interieur (clauses 442 et 457, meme
+   recette que le bloc WORTLAUT 442), 44 px au doigt sur telephone.
+   Jetons seulement, aucune couleur en dur, aucun !important.
+   ============================================================ */
+/* La barre des regards reste une ligne, qui defile si elle deborde. */
+.dc-blicke{display:flex;flex-wrap:nowrap;gap:var(--sp-1);margin:var(--sp-2) 0 var(--sp-3);border-bottom:1px solid var(--linie);
+ overflow-x:auto;scrollbar-width:none}
+.dc-blick-tab{flex:0 0 auto;display:inline-flex;align-items:center;gap:var(--sp-1);padding:var(--sp-2) var(--sp-3);
+ background:none;border:0;border-bottom:2px solid transparent;margin-bottom:-1px;color:var(--tx-muted);
+ font:inherit;font-weight:var(--fw-text);cursor:pointer;transition:color var(--tr),border-color var(--tr)}
+.dc-blick-tab:hover{color:var(--tinte)}
+.dc-blick-tab.an{color:var(--tinte);border-bottom-color:var(--akzent);font-weight:var(--fw-stark)}
+.dc-blick-tab:focus-visible{outline:2px solid var(--fokus);outline-offset:2px}
+.dc-zahl{display:inline-block;min-width:1.6em;padding:0 var(--sp-1);border:1px solid var(--linie);border-radius:var(--r-voll);
+ color:var(--tx-muted);font-size:var(--t-mikro);font-variant-numeric:tabular-nums;text-align:center}
+.dc-blick{display:flex;flex-direction:column;gap:var(--sp-3)}
+.dc-teil{border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);padding:var(--sp-2) var(--sp-3)}
+.dc-teil-h{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;padding:var(--sp-1) 0 var(--sp-2)}
+.dc-teil-h b{color:var(--tinte);font-weight:var(--fw-stark)}
+.dc-quellen{border-left:2px solid var(--st-warn);padding-left:var(--sp-2)}
+.dc-liste,.dc-unterliste{list-style:none;margin:0;padding:0}
+.dc-zeile{padding:var(--sp-2) 0;border-top:1px solid var(--linie-weich)}
+.dc-zeile:first-child{border-top:0}
+.dc-zeile-eng{padding:var(--sp-1) 0}
+.dc-zeile-kopf{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
+.dc-name{flex:1 1 12em;min-width:0;color:var(--tinte);overflow-wrap:break-word}
+.dc-indizien{list-style:none;margin:var(--sp-1) 0 0;padding:0 0 0 var(--sp-2);border-left:1px solid var(--linie)}
+.dc-akt{display:flex;gap:var(--sp-2);flex-wrap:wrap;margin-top:var(--sp-2)}
+.dc-dossier{border:1px solid var(--linie);border-radius:var(--r-m);background:var(--flaeche);margin-bottom:var(--sp-2)}
+.dc-dossier-kopf{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;padding:var(--sp-2) var(--sp-3);
+ cursor:pointer;list-style:none}
+.dc-dossier-kopf::-webkit-details-marker{display:none}
+.dc-dossier[open]>.dc-dossier-kopf{border-bottom:1px solid var(--linie-weich)}
+.dc-art{color:var(--tx-muted);font-size:var(--t-mikro);letter-spacing:.08em;text-transform:uppercase;min-width:5.5em}
+.dc-dossier>.dc-unterliste,.dc-dossier>.dc-luecken,.dc-dossier>.dc-leer-zeile{padding:var(--sp-1) var(--sp-3)}
+.dc-luecken{list-style:none;margin:0;border-left:2px solid var(--st-gefahr)}
+.dc-leer-zeile{color:var(--tx-muted)}
+.dc-fiche{display:flex;flex-direction:column;gap:var(--sp-2);margin-top:var(--sp-3)}
+.dc-fiche-teil{border-top:1px solid var(--linie-weich);padding-top:var(--sp-2)}
+.dc-fiche-h{display:flex;align-items:center;gap:var(--sp-2);color:var(--tinte);font-weight:var(--fw-stark);margin-bottom:var(--sp-1)}
+.dc-umfang{color:var(--tx-muted)}
+.dc-suchstand{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap;margin:0 0 var(--sp-2);color:var(--tx-muted)}
+.dc-gruende,.dc-textstand{color:var(--tx-muted)}
+/* Les files bornees : en-tete hors du defilement, voile de fin de liste. */
+.dc-liste,.dc-dossiers,.dc-unterliste{overflow-y:auto;overscroll-behavior:contain;scrollbar-gutter:stable;
+ scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent;padding-bottom:var(--sp-5);
+ -webkit-mask-image:var(--voile-fin);mask-image:var(--voile-fin)}
+@media (min-width:621px){
+ .dc-liste{max-height:min(52vh,520px)}
+ .dc-dossiers{max-height:min(64vh,640px)}
+ .dc-unterliste{max-height:min(40vh,400px)}
+}
+@media (max-width:620px){
+ .dc-liste{max-height:min(64vh,560px)}
+ .dc-dossiers{max-height:min(70vh,620px)}
+ .dc-unterliste{max-height:min(56vh,480px)}
+ .dc-tap{min-height:var(--tap);min-width:var(--tap)}
+ .dc-blicke{gap:0}
+ .dc-blick-tab{min-height:var(--tap);padding:var(--sp-2)}
+ .dc-akt>button{flex:1 1 auto}
+}
+@media print{
+ .dc-liste,.dc-dossiers,.dc-unterliste{max-height:none;overflow:visible;padding-bottom:0;-webkit-mask-image:none;mask-image:none}
+}
+/* ---- fin WORTLAUT 455 LOT D ---- */
 
 `;
