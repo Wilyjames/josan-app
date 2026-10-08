@@ -38,6 +38,7 @@
 // ============================================================
 import { assurerAdministrator, aufDerMaison, menuAbwarten, evaluateGeduldig } from "./_a9-navi.mjs";
 import { rezepteVon, rezeptErgebnis } from "./_u-beweis.mjs";
+import { wahlSetzen, wahlOptionen } from "./_josan-wahl.mjs";
 
 const SCHIRM = "unterkunft-entscheidung";
 
@@ -202,7 +203,7 @@ const FAELLE_LESEN = (sel) => {
       festgehalten: A("festgehalten") ? t(A("festgehalten")) : null,
       wahl: [...f.querySelectorAll('[data-anker^="unterkunft-entscheidung.fall.wahl."]')].map((b) => ({ a: b.getAttribute("data-anker"), an: b.getAttribute("aria-pressed") === "true" })),
       festhalten: knopf(A("festhalten")), zuordnen: knopf(A("zuordnen")), zuruecknehmen: knopf(A("zuruecknehmen")),
-      haeuser: (() => { const s = A("angebot.haus") && A("angebot.haus").querySelector("select"); return s ? [...s.options].map((o) => o.value).filter(Boolean) : null; })(),
+      haeuser: (() => { const h = A("angebot.haus"); const s = h && h.querySelector("select"); if (s) return [...s.options].map((o) => o.value).filter(Boolean); return h && h.querySelector(".jw-knopf") ? "JW" : null; })(),
       fehler: A("fehler") ? t(A("fehler")) : null,
     };
   });
@@ -269,7 +270,7 @@ async function festhalten(page, haus) {
   const w = await imFall(page, i, "wahl.unterkunft");
   if (!w.ok) return w;
   await schlaf(250);
-  const h = await evaluateGeduldig(page, (sel, idx, v) => {
+  let h = await evaluateGeduldig(page, (sel, idx, v) => {
     const f = document.querySelectorAll(sel)[idx];
     const s = f && f.querySelector('[data-anker="unterkunft-entscheidung.fall.angebot.haus"] select');
     if (!s) return false;
@@ -277,6 +278,13 @@ async function festhalten(page, haus) {
     s.dispatchEvent(new Event("change", { bubbles: true }));
     return true;
   }, FALL, i, haus);
+  if (!h) {
+    // Lot H2 : le choix de maison est une JosanWahl (clause 459) : « externes Angebot » est la premiere
+    // option, une maison de JOSAN se choisit par son nom.
+    await evaluateGeduldig(page, (sel, idx) => { document.querySelectorAll("[data-h2-fall]").forEach((x) => x.removeAttribute("data-h2-fall")); const f = document.querySelectorAll(sel)[idx]; if (f) f.setAttribute("data-h2-fall", "1"); return !!f; }, FALL, i);
+    const g = await wahlSetzen(page, '[data-h2-fall="1"] [data-anker="unterkunft-entscheidung.fall.angebot.haus"]', haus === "" ? 0 : haus);
+    h = !!g.ok;
+  }
   if (!h) return { ok: false, grund: "le choix de maison (fall.angebot.haus) est absent" };
   await schlaf(300);
   i = await u310Index(page);
@@ -360,7 +368,7 @@ export const probe = {
       if (parameter) {
         if (parameter.some((p) => !p.marke)) maengel.push("un paramètre ne porte pas de marque (confirmé / proposé)");
         const max = parameter.find((p) => p.feld === "maxProNachtEuro");
-        if (max && /\d/.test(max.wert) && !/green/.test(max.marke)) maengel.push(`un plafond par nuit est affiché (« ${max.wert} ») sans être confirmé par JOSAN`);
+        if (max && /\d+[.,]\d{2}\s*€|€\s*\d/.test(max.wert) && !/green/.test(max.marke)) maengel.push(`un plafond par nuit est affiché (« ${max.wert} ») sans être confirmé par JOSAN`);
       }
       if (maengel.length) return { statut: "FAIL", lu, grund: maengel.join(" ; ") };
       if (!parameter) return { statut: "BLOCKED", lu, grund: "les paramètres n ont pas pu être dépliés (bouton .uke-param-auf, sans ancre)" };
@@ -391,7 +399,13 @@ export const probe = {
       try {
         const maengel = [];
         // 1. Une maison de JOSAN (si la liste en offre une).
-        const haus = (c0.haeuser || [])[0] || "";
+        let hl = c0.haeuser;
+        if (hl === "JW") {
+          await page.evaluate((sel, idx) => { document.querySelectorAll("[data-h2-fall]").forEach((x) => x.removeAttribute("data-h2-fall")); const f = document.querySelectorAll(sel)[idx]; if (f) f.setAttribute("data-h2-fall", "1"); }, FALL, i0);
+          const o = await wahlOptionen(page, '[data-h2-fall="1"] [data-anker="unterkunft-entscheidung.fall.angebot.haus"]');
+          hl = (o || []).slice(1).map((x) => x.text).filter(Boolean);
+        }
+        const haus = (Array.isArray(hl) ? hl : [])[0] || "";
         lu.maison = haus || "aucune maison de JOSAN proposée";
         if (haus) {
           const f1 = await festhalten(page, haus);

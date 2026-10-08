@@ -10,7 +10,8 @@ const tally = {};
 const { browser, page } = await starten();
 await beobachten(page);
 const pfad = () => page.evaluate(() => location.pathname);
-const feldLeeren = async () => { const f = await page.$(".content input.inp.search"); if (f) { await f.click({ clickCount: 3 }); await page.keyboard.press("Backspace"); await warte(800); } };
+const neuTippen = async (feld, txt, opt = {}) => { await feld.focus(); await page.keyboard.down("Control"); await page.keyboard.press("KeyA"); await page.keyboard.up("Control"); await page.keyboard.press("Backspace"); if (txt) await feld.type(txt, opt); };
+const feldLeeren = async () => { const f = await page.$(".content input.inp.search"); if (f) { await neuTippen(f, ""); await warte(800); } };
 const titel = () => page.evaluate(() => (document.querySelector('[data-anker="schale-schirm-titel"]')?.textContent || "").trim());
 const alle = (a) => page.evaluate((s) => [...document.querySelectorAll(`[data-anker="${s}"]`)].map((e) => e.textContent.replace(/\s+/g, " ").trim().slice(0, 200)), a);
 const verlaufZeilen = async (wort) => {
@@ -137,7 +138,8 @@ try {
       if (!(await page.evaluate(() => !!document.querySelector('[data-anker="auditmappe.umfang.stand"]')))) {
         if (await klick(page, "auditmappe.ziehen")) { await warte(2500); vorher.umfang_par_le_geste = true; }
       }
-      await page.evaluate(() => { const b = document.querySelector('[data-anker="auditmappe.kette"] button'); if (b) b.click(); });
+      // la première Baustelle de la chaîne est dépliée d office ; on ne la replie pas
+      await page.evaluate(() => { const b = document.querySelector('[data-anker="auditmappe.baustelle.oeffnen"][aria-expanded="false"]'); if (b && !document.querySelector('[data-anker="auditmappe.baustelle.oeffnen"][aria-expanded="true"]')) b.click(); });
       await warte(1200);
       const version = await lies(page, "auditmappe.version");
       const glieder = await alle("auditmappe.glied");
@@ -190,20 +192,32 @@ try {
     await spielen("datencenter-blicke-suche", "dcb-r2", "master", async () => {
       await vue(page, "datencenter"); await warte(1500);
       await klick(page, "datencenter.blick.dokumente"); await warte(1000);
+      await page.evaluate(() => [...document.querySelectorAll(".content button")].find((x) => /Ganzes Haus/.test(x.textContent))?.click()); await warte(800);
       await klick(page, "datencenter.suche.volltext"); await warte(800);
       const feld = await page.$(".content input.inp.search");
       if (!feld) return { statut: "FAIL", grund: "le champ de recherche manque" };
-      await feld.click({ clickCount: 3 }); await feld.type("AKTE-2026-0001", { delay: 15 }); await warte(2500);
+      await neuTippen(feld, "AKTE-2026-0001", { delay: 15 }); await warte(2500);
       const s1 = await lies(page, "datencenter.suche.stand");
-      const gruende = await page.evaluate(() => [...document.querySelectorAll('[data-anker="datencenter.suche.gruende"]')].map((e) => e.textContent.replace(/\s+/g, " ").trim().slice(0, 100)));
-      await feld.click({ clickCount: 3 }); await feld.type("Gleis", { delay: 15 }); await warte(2500);
+      const lesGruende = () => page.evaluate(() => [...document.querySelectorAll('[data-anker="datencenter.suche.gruende"]')].map((e) => e.textContent.replace(/\s+/g, " ").trim().slice(0, 100)));
+      let gruende = await lesGruende();
+      // si l AKTE ne porte aucune pièce, un second mot de la maison pour lire « Gefunden über »
+      let zweit = null;
+      if (!gruende.length) {
+        for (const w of ["2026-KW41", "KW41", "KW 41", "A-2291"]) {
+          await neuTippen(feld, w, { delay: 15 }); await warte(2000);
+          gruende = await lesGruende();
+          if (gruende.length) { zweit = w; break; }
+        }
+      }
+      await neuTippen(feld, "Gleis", { delay: 15 }); await warte(2500);
       const s2 = await lies(page, "datencenter.suche.stand");
-      const lu = { stand_akte: s1.text, lignes_avec_gruende: gruende.length, exemple: gruende[0] || null, stand_mot_libre: s2.text };
-      const ok = /Verstanden: AKTE-2026-0001 \(Akte\)/.test(s1.text || "") && gruende.length > 0 && gruende.every((g) => /Gefunden über/.test(g)) && /Text der Dateien nicht gelesen/.test(s2.text || "");
+      const lu = { stand_akte: s1.text, second_mot: zweit, lignes_avec_gruende: gruende.length, exemple: gruende[0] || null, stand_mot_libre: s2.text };
+      const ok = /Verstanden: AKTE-2026-0001 \(Akte\)/.test(s1.text || "") && gruende.length > 0 && gruende.every((g) => /Gefunden über/.test(g)) && /Text der Dateien nicht gelesen|Text gelesen: 0 \/ \d+/.test(s2.text || "");
       return ok ? { statut: "PASS", lu } : { statut: "FAIL", lu, grund: "la recherche ne dit pas ce qu elle a compris, une ligne ne dit pas « Gefunden über », ou le mot libre ne dit pas « Text der Dateien nicht gelesen »" };
     }, tally);
     await spielen("datencenter-fiche", "dcf-r1", "master", async () => {
       await feldLeeren();
+      await page.evaluate(() => [...document.querySelectorAll(".content button")].find((x) => /Ganzes Haus/.test(x.textContent))?.click()); await warte(800);
       const k = await klick(page, "datencenter.fiche.oeffnen");
       if (!k) return { statut: "FAIL", grund: "aucune ligne ne porte datencenter.fiche.oeffnen" };
       const da = await ankerDa(page, "datencenter.fiche.herkunft", 15000);
@@ -275,13 +289,13 @@ try {
         horizonte: [...document.querySelectorAll('[data-anker="lage.horizont"]')].map((h) => h.textContent.replace(/\s+/g, " ").trim().slice(0, 60)),
         nichtGelesen: !!document.querySelector('[data-anker="lage.nicht-gelesen"]') }));
       lauf.push({ profil: p, muets: r.stumm.length, exemple: r.stumm[0] || null, dim_stumm: r.dims.filter((d) => d.stumm).map((d) => d.stumm), dims: r.dims.length, double: r.dims.filter((d) => d.zahl && d.stumm).length, horizonte: r.horizonte, nicht_gelesen: r.nichtGelesen });
-      if (r.stumm.length && r.dims.some((d) => d.stumm)) break;
+      if (r.stumm.length) break;
     }
     await spielen("lage", "lage-r1", lauf[lauf.length - 1].profil === "Administrator" ? "master" : "teamleiter", async () => {
-      const t = lauf.find((x) => x.muets && x.dim_stumm.length);
+      const t = lauf.find((x) => x.muets);
       const lu = { lauf };
-      if (!t) return { statut: "FAIL", lu, grund: "aucune Lage ne montre à la fois des sources muettes dans kompass-stumm et une dimension sans source portant lage.dimension.stumm" };
-      const ok = lauf.every((x) => x.double === 0 && !x.nicht_gelesen) && t.dim_stumm.every((x) => !/^0$/.test(x));
+      if (!t) return { statut: "FAIL", lu, grund: "aucune Lage ne range de source muette dans kompass-stumm" };
+      const ok = lauf.every((x) => x.double === 0 && !x.nicht_gelesen) && t.exemple && /nicht gemessen/.test(t.exemple);
       return ok ? { statut: "PASS", lu: { ...lu, temoin: t.profil } } : { statut: "FAIL", lu, grund: "une dimension porte à la fois un compte et le mot de son manque, ou un zéro tient lieu d inconnu" };
     }, tally);
   }

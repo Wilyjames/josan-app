@@ -268,6 +268,20 @@ export const probe = {
 
       // ---- r8 (et la premiere moitie de r9) : la QM-Freigabe
       L = await kvbLesen(page);
+      // Lot H2 : dans le monde jetable, un modele deja libere (par le semis) se retire d abord, avec un
+      // motif, pour que la precondition « modele non libere » existe ; le monde renait au chargement.
+      if (JETABLE && L.freigegeben && L.zurueckziehen) {
+        const kz = await klick(page, '[data-anker="kontrolle.freigabe-zurueckziehen"]');
+        const fz = kz.ok ? await frageDa(page) : { ok: false };
+        if (fz.ok) {
+          await setzeWert(page, ".frage-box input.frage-voll, .frage-box textarea.frage-voll", MOTIF);
+          await warte(page, () => { const b = document.querySelector(".frage-box .m-actions .btn-prim"); return { ok: !!b && !b.disabled }; }, null, { sekunden: 5 });
+          await evaluateGeduldig(page, () => { const b = document.querySelector(".frage-box .m-actions .btn-prim"); if (b && !b.disabled) b.click(); return !!b; });
+          await frageWeg(page);
+          await warte(page, () => ({ ok: !!document.querySelector('[data-anker="kontrolle.freigeben"]') }), null, { sekunden: 30 });
+        }
+        L = await kvbLesen(page);
+      }
       const depart = { freigegeben: L.freigegeben, freigeben: L.freigeben, zurueckziehen: L.zurueckziehen, qm: L.konflikt ? L.konflikt[3] : null };
       o.mesure("u_kvb_freigabe_depart", depart);
 

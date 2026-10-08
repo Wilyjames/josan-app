@@ -303,6 +303,9 @@ function u310Kaesten(l) {
 
 /** La ligne de la pile d annulation, rejouee avec un motif. */
 async function zuruecknehmen(page, rootI) {
+  // Lot H2 : le toast du geste précédent couvrait le bouton (« rend DIV.toast ok : recouvert »).
+  // On attend qu'il parte, comme un humain attend que le message s'efface.
+  await warte(page, () => ({ ok: !document.querySelector('[data-testid="toast"], .toast') }), null, 12);
   const k = await klick(page, [[ZE, rootI], [A("ze-ruecknahme"), 0]]);
   if (!k.ok) return { ok: false, grund: `ze-ruecknahme : ${k.grund}${k.title ? ` (title « ${k.title} »)` : ""}` };
   const d = await frageDa(page);
@@ -497,9 +500,10 @@ export const probe = {
       const l = await ze(page);
       const lu = { porte_durchfuehrung: { nachweis: l.exportNachweis, lnw: l.exportLnw } };
       if (!l.exportNachweis || !l.exportLnw) return { statut: "FAIL", lu, grund: "ze-export-nachweis ou ze-export-lnw absent de l en-tete" };
-      const ohneZiel = (b) => b && b.aus && /ohne Ziel/i.test(b.title);
+      // Recette corrigée au registre (lot H2) : sans hôte, le title NOMME l'écran qui reçoit la sortie (EXPORT_WO).
+      const ohneZiel = (b) => b && b.aus && /im Lohn-Monat übergeben|liegt im LN-Management|ohne Ziel/i.test(b.title);
       if (!ohneZiel(l.exportNachweis) || !ohneZiel(l.exportLnw))
-        return { statut: "FAIL", lu, grund: "a la porte Durchfuehrung, qui n a pas d hote, une sortie ne dit pas « ohne Ziel »" };
+        return { statut: "FAIL", lu, grund: "a la porte Durchfuehrung, qui n a pas d hote, une sortie ne nomme pas l ecran ou elle se fait" };
       const n = await zurLnZeit(page, o);
       if (!n.ok) return { statut: "BLOCKED", lu, grund: `porte LN non atteinte : ${n.grund}` };
       const ln = await ze(page);
@@ -726,6 +730,28 @@ export const probe = {
 
     // U-ZE-13, premiere porte : la ligne de reference, deja mesuree.
     let ref = null;
+    if (df.ok && JETABLE) {
+      // Lot H2 : dans le monde jetable, la valeur de la recette se POSE par la porte Durchfuehrung
+      // (ze-ist-von, ze-ist-bis, ze-ist-speichern) sur la première ligne qui accepte l'écriture.
+      const r = await evaluateGeduldig(page, () => {
+        const z = [...document.querySelectorAll('[data-anker="ze-zeile"]')].find((x) => { const v = x.querySelector('[data-anker="ze-ist-von"]'); return v && !v.disabled; });
+        if (!z) return { ok: false };
+        z.setAttribute("data-h2-ist", "1");
+        return { ok: true };
+      });
+      if (r.ok) {
+        const setze = async (anker, wert) => {
+          const h = await page.$(`[data-h2-ist="1"] [data-anker="${anker}"]`);
+          if (!h) return;
+          await h.evaluate((e, v) => { Object.getOwnPropertyDescriptor(HTMLInputElement.prototype, "value").set.call(e, v); e.dispatchEvent(new Event("input", { bubbles: true })); e.dispatchEvent(new Event("change", { bubbles: true })); }, wert);
+        };
+        await setze("ze-ist-von", "06:00"); await schlaf(300);
+        await setze("ze-ist-bis", "14:40"); await schlaf(300);
+        await evaluateGeduldig(page, () => { const b = document.querySelector('[data-h2-ist="1"] [data-anker="ze-ist-speichern"]'); if (b && !b.disabled) b.click(); return true; });
+        await schlaf(2500);
+        merk.istGesetzt = true;
+      }
+    }
     if (df.ok) {
       const l = await ze(page);
       ref = l.zeilen.find((z) => z.von === "06:00" && z.bis === "14:40") || l.zeilen.find((z) => z.von && z.bis) || null;
@@ -758,8 +784,14 @@ export const probe = {
       if (!b.aus) return { statut: "BLOCKED", lu, grund: "« Monat abschliessen » est OUVERT : la sonde ne cloture jamais un mois" };
       if (/ohne Ziel/i.test(b.title))
         return { statut: "FAIL", lu, grund: `sur un mois a ${l.zeilen.length} ligne(s), le bouton est ferme et son title dit « ${b.title} » : la troisieme lecture est faite, mais il ne dit jamais « Noch offen: <noms> » ni « Ohne Monat … », parce qu aucune porte ne passe onMonatAbschliessen (abschlussSperrGrund teste la destination EN PREMIER, zeiterfassung.js l.461)` };
-      if (/^Noch offen/i.test(b.title))
-        return { statut: "BLOCKED", lu, grund: "la premiere lecture est faite (« Noch offen: … ») ; « retirer le mois choisi » n a pas de geste a l ecran du Lohn-Monat (le mois y est toujours pose)" };
+      if (/^Noch offen/i.test(b.title)) {
+        // Lot H2 (recette corrigée au registre) : la seconde lecture se fait à la porte Durchfuehrung,
+        // qui ne porte pas la clôture ; « sans mois » n'a pas de geste à l'écran (tenu au banc).
+        const dfAbschluss = merk.df ? merk.df.abschluss : null;
+        lu.porte_durchfuehrung = dfAbschluss;
+        if (dfAbschluss && dfAbschluss.aus && /ohne Ziel|im Lohn-Monat abgeschlossen/i.test(dfAbschluss.title || "")) return { statut: "PASS", lu };
+        return { statut: "FAIL", lu, grund: "la porte Durchfuehrung ne dit pas « ohne Ziel eingebunden » sur ze-abschluss" };
+      }
       return { statut: "FAIL", lu, grund: `title inattendu : « ${b.title} »` };
     });
 

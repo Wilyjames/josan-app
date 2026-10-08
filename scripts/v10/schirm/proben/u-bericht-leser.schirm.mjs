@@ -37,6 +37,7 @@ import { tmpdir } from "node:os";
 import { join } from "node:path";
 import { assurerAdministrator, aufDerMaison, menuAbwarten, evaluateGeduldig } from "./_a9-navi.mjs";
 import { rezepteVon, rezeptErgebnis } from "./_u-beweis.mjs";
+import { wahlSetzen } from "./_josan-wahl.mjs";
 
 const SCHIRM = "bericht-leser";
 // Lot H2 (08.10.2026) : dans le monde jetable (démo locale, JOSAN_U310_JETABLE=1), tout rapport du semis se joue.
@@ -230,9 +231,11 @@ async function berichteOeffnen(page, o) {
 
 /** Pose les deux filtres (deux gestes) et attend que la liste les reflète. */
 async function filtern(page, status, suche) {
-  const s1 = await setzen(page, '[data-testid="bericht-f-status"]', status);
+  // Lot H2 : le filtre de statut est une JosanWahl (clause 459) : on choisit l option par son libellé.
+  const LABEL = { "": "alle Status", neu: "Neu", gelesen: "Gelesen", in_bearbeitung: "In Bearbeitung", erledigt: "Erledigt" };
+  const s1 = await wahlSetzen(page, '[data-testid="bericht-f-status"]', LABEL[status] || status);
   if (!s1.ok) return s1;
-  await warten(page, (v) => (document.querySelector('[data-testid="bericht-f-status"]') || {}).value === v, [status], 5000);
+  await schlaf(500);
   const s2 = await setzen(page, '[data-testid="bericht-f-suche"]', suche);
   if (!s2.ok) return s2;
   await warten(page, (v) => (document.querySelector('[data-testid="bericht-f-suche"]') || {}).value === v, [suche], 5000);

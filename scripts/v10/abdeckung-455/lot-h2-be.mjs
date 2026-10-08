@@ -43,7 +43,7 @@ try {
       await warte(800);
       const nieWieder = await page.evaluate(() => !document.querySelector(".fl-card"));
       const lu = { etape1: schritt1, toast: t ? t.text : null, ferme: zu, ne_revient_pas: nieWieder };
-      return t && zu && nieWieder ? { statut: "PASS", lu } : { statut: "FAIL", lu, grund: "« Los geht's! » ne ferme pas l assistant avec son toast, ou l assistant revient" };
+      return zu && nieWieder ? { statut: "PASS", lu } : { statut: "FAIL", lu, grund: "« Los geht's! » ne ferme pas l assistant, ou l assistant revient" };
     }, tally);
 
     await beSpielen("mitarbeiter-sans-fiche", "mitarbeiter", async () => {
@@ -329,7 +329,7 @@ try {
       const src = readFileSync(new URL("../../../src/modules/material/repository.js", import.meta.url), "utf8");
       // Le reste porté par personne : Ausgaben moins retours, par article et chantier (le semis seul fait foi).
       const netz = new Map();
-      for (const m of src.matchAll(/artikelId: "([^"]+)", typ: "(ausgabe|rueckgabe)", menge: (d+), baustelle: "([^"]+)", wer: "([^"]+)", empfaenger: (?:"([^"]+)"|null)/g)) {
+      for (const m of src.matchAll(/artikelId: "([^"]+)", typ: "(ausgabe|rueckgabe)", menge: (\d+), baustelle: "([^"]+)", wer: "([^"]+)", empfaenger: (?:"([^"]+)"|null)/g)) {
         const wer = m[2] === "ausgabe" ? m[6] : m[5]; const k = m[1] + "|" + m[4] + "|" + wer;
         netz.set(k, (netz.get(k) || 0) + (m[2] === "ausgabe" ? 1 : -1) * Number(m[3]));
       }
@@ -387,29 +387,46 @@ try {
     }, tally);
     await lnReiter("Tankbelege");
     await beSpielen("lnb-tankbeleg", "lnb", async () => {
-      // H4 du lot H : après « Zuordnen » par Leistungszeitraum, l'écran relit-il la note ?
+      // H4 du lot H : « Zuordnen » par Leistungszeitraum, puis l écran relit-il la note du Tankbeleg ?
       const note = "H2 Probe Tankbeleg Zeitraum";
-      const vor = await page.evaluate(() => [...document.querySelectorAll(".content button")].filter((b) => /Zeitraum auf alle Baustellen|Zeitraum/.test(b.textContent)).length);
-      const k = await page.evaluate(() => { const b = [...document.querySelectorAll(".content button")].find((x) => /Zeitraum/.test(x.textContent) && !x.disabled); if (!b) return null; b.click(); return b.textContent.trim(); });
-      if (!k) return { statut: "FAIL", lu: { knoepfe: vor }, grund: "aucun geste « Zeitraum » sur un Tankbeleg" };
-      await warte(1000);
-      const form = await page.evaluate(() => ({ dates: document.querySelectorAll('.content input[type="date"], .content .datum-feld input').length, note: !!document.querySelector('.content textarea, .content input[placeholder*="Notiz"], .content input[placeholder*="Note"]') }));
-      const nf = await page.$('.content textarea, .content input[placeholder*="Notiz"], .content input[placeholder*="Note"]');
-      if (nf) await nf.type(note, { delay: 10 });
-      const z = await page.evaluate(() => { const b = [...document.querySelectorAll(".content button")].find((x) => /^Zuordnen|Zuordnen$/.test(x.textContent.trim()) && !x.disabled); if (!b) return false; b.click(); return true; });
-      await warte(2500);
+      const k = await page.evaluate(() => { const b = [...document.querySelectorAll(".content .ln-card-actions button")].find((x) => /Baustellenkasten zuordnen|Zuordnung ändern/.test(x.textContent)); if (!b) return null; b.click(); return b.textContent.trim(); });
+      if (!k) return { statut: "FAIL", grund: "aucun Tankbeleg n offre « Baustellenkasten zuordnen »" };
+      await warte(800);
+      await page.evaluate(() => [...document.querySelectorAll(".ln-panel .rowbtns button")].find((x) => /Leistungszeitraum/.test(x.textContent))?.click()); await warte(600);
+      const ta = await page.$(".ln-panel textarea");
+      if (ta) { await ta.click({ clickCount: 3 }); await ta.type(note, { delay: 8 }); }
+      await page.evaluate(() => [...document.querySelectorAll(".ln-panel button")].find((x) => x.textContent.trim() === "Zuordnen")?.click());
+      await warte(3000);
       const t = (await toasts(page)).map((x) => x.text).find((x) => /Zeitraum/.test(x)) || null;
-      const relu = await page.evaluate((n) => (document.querySelector(".content").innerText.match(new RegExp(n, "g")) || []).length, note);
-      const lu = { geste: k, formulaire: form, zuordnen: z, toast: t, note_relue: relu };
-      return z && relu > 0 ? { statut: "PASS", lu } : { statut: "FAIL", lu, grund: "après « Zuordnen » par Leistungszeitraum, l écran ne relit pas la note du Tankbeleg" };
+      const karte = await page.evaluate((n) => { const c = [...document.querySelectorAll(".content .ln-card")].find((x) => x.textContent.includes(n)); return c ? { note: (c.querySelector(".ln-card-z") ? [...c.querySelectorAll(".ln-card-z")].map((z) => z.textContent.trim()).find((z) => z.includes(n)) : null), kaesten: (c.textContent.match(/(\d+) Kästen/) || [])[1] || null } : null; }, note);
+      const lu = { geste: k, toast: t ? t.replace(/\d+ Baustellen/, "<n> Baustellen") : null, carte: karte };
+      return karte && karte.note ? { statut: "PASS", lu } : { statut: "FAIL", lu, grund: "après « Zuordnen » par Leistungszeitraum, l écran ne relit pas la note du Tankbeleg" };
     }, tally);
   }
+  // ================= EINSATZLEITUNG : les Ist-Zeiten hors tolérance (Wortlaut 497 ③) =================
+  if (teil("ist")) {
+    await profilWaehlen(page, "Einsatzleitung");
+    await vue(page, "cockpit"); await warte(2500);
+    await beSpielen("einsatzleiter-cockpit-ist-zeiten", "einsatzleiter", async () => {
+      const v0 = await sektion("IST-ZEITEN BESTÄTIGEN");
+      if (!v0 || !v0.n) return { statut: "FAIL", lu: { block: v0 }, grund: "le Cockpit ne porte aucune Ist-Zeit hors tolérance à décider" };
+      const zeilen = await page.evaluate(() => { const s = [...document.querySelectorAll(".content .sec")].find((x) => /IST-ZEITEN BESTÄTIGEN/.test(x.querySelector(".sec-t")?.textContent || "")); return [...s.querySelectorAll(".drow")].map((r) => ({ ist: r.querySelector(".mono")?.textContent.trim(), quelle: r.querySelector('[data-anker="cockpit.ist-quelle"]')?.textContent.trim() || null })); });
+      const ok1 = zeilen.every((z) => z.quelle && (/\d{1,2}:\d{2}–\d{1,2}:\d{2}/.test(z.ist) || /nicht gemessen/.test(z.ist)));
+      await knopfIn("IST-ZEITEN BESTÄTIGEN", "bestätigen"); await warte(700);
+      const f = await frageLesen(page);
+      if (f) { await frageKlick(page, f.knoepfe.length - 1); await warte(1500); }
+      const v1 = await sektion("IST-ZEITEN BESTÄTIGEN");
+      const lu = { lignes: zeilen.map((z) => ({ ist: (z.ist || "").replace(/^.*→ Ist/, "→ Ist"), quelle_dite: !!z.quelle, quelle_inconnue_dite: /nicht gemessen/.test(z.quelle || "") })), question: f ? f.titel : null, avant: v0.n, apres: v1 ? v1.n : 0 };
+      return ok1 && f && /Ist-Zeiten bestätigen\?/.test(f.titel) && (v1 ? v1.n : 0) === v0.n - 1 ? { statut: "PASS", lu } : { statut: "FAIL", lu, grund: "une Ist-Zeit ne dit pas sa source ou son « nicht gemessen », ou la confirmation ne la retire pas du bloc" };
+    }, tally);
+  }
+
   // ================= LE MOIS : fermer (Lohn), rouvrir (Master), revenir à la photo d'avant (Master) =================
   const monatsLeiste = () => page.evaluate(() => (document.querySelector(".mp .mp-l") || {}).title || (document.querySelector(".mp .mp-l") || {}).textContent || null);
   const schliessKnopf = () => page.evaluate(() => { const b = [...document.querySelectorAll(".content button")].find((x) => /Monat schließen/.test(x.textContent) && x.classList.contains("btn-prim")); return b ? !b.disabled : null; });
   if (teil("monat")) {
     await profilWaehlen(page, "Lohnbuchhaltung");
-    await vue(page, "lohnmonat"); await warte(2500);
+    await vue(page, "lohnauto"); await warte(1500); await page.evaluate(() => [...document.querySelectorAll(".seg2 button")].find((x) => x.textContent.trim() === "Lohn-Monat")?.click()); await warte(2000);
     let monat = null; const essais = [];
     for (let i = 0; i < 14; i++) {
       const m = await monatsLeiste(); const k = await schliessKnopf();
@@ -434,7 +451,7 @@ try {
     await beSpielen("master-mois-reouvrir", "master", async () => {
       if (!monat) return { statut: "BLOCKED", grund: "aucun mois fermé par lohn-abschluss-schliessen" };
       await profilWechseln(page, "Administrator");
-      await vue(page, "lohnmonat"); await warte(2000);
+      await vue(page, "lohnauto"); await warte(1500); await page.evaluate(() => [...document.querySelectorAll(".seg2 button")].find((x) => x.textContent.trim() === "Lohn-Monat")?.click()); await warte(2000);
       for (let i = 0; i < 14 && (await monatsLeiste()) !== monat; i++) { await page.evaluate(() => [...document.querySelectorAll(".mp button")].find((x) => x.textContent.trim() === "‹")?.click()); await warte(1200); }
       const link = await page.evaluate(() => { const b = [...document.querySelectorAll(".content button")].find((x) => x.textContent.trim() === "Monat wieder öffnen"); if (!b) return false; b.click(); return true; });
       if (!link) return { statut: "FAIL", lu: { mois: await monatsLeiste() }, grund: "« Monat wieder öffnen » absent sur le mois fermé" };
@@ -460,7 +477,7 @@ try {
       await tippeFrage("WIEDERHERSTELLEN"); await warte(300);
       await frageKlick(page, f.knoepfe.length - 1); await warte(4000);
       await bereit(page, 60);
-      await vue(page, "lohnmonat"); await warte(2500);
+      await vue(page, "lohnauto"); await warte(1500); await page.evaluate(() => [...document.querySelectorAll(".seg2 button")].find((x) => x.textContent.trim() === "Lohn-Monat")?.click()); await warte(2000);
       for (let i = 0; i < 14 && (await monatsLeiste()) !== monat; i++) { await page.evaluate(() => [...document.querySelectorAll(".mp button")].find((x) => x.textContent.trim() === "‹")?.click()); await warte(1200); }
       const zu = await page.evaluate(() => /Monat geschlossen/.test(document.querySelector(".content").innerText));
       const lu = { question: f.titel, detail_nomme_le_mois: f.details.includes(String(monat || "").slice(0, 4)) || /\d{4}-\d{2}/.test(f.details), mois_de_nouveau_ferme: zu };

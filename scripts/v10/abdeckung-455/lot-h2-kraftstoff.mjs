@@ -43,15 +43,47 @@ try {
       return ok ? { statut: "PASS", lu } : { statut: "FAIL", lu, grund: "une ligne ne dit pas la source de sa consommation (Kennzeichen ou Flottendurchschnitt), ou un trajet sans distance s écrit 0,00 €" };
     }, tally);
 
+    await spielen("kraftstoff-verbrauch-woche", "kfv-r2", "kraftstoff", async () => {
+      // le geste : libérer les demandes ouvertes (Anfragen › ✓ Annehmen), puis relire la semaine
+      await page.evaluate(() => { const b = [...document.querySelectorAll('[role="tab"], .seg button')].find((y) => /Anfragen/.test(y.textContent)); b && b.click(); }); await warte(1500);
+      let frei = 0;
+      for (let i = 0; i < 3; i++) {
+        const k = await page.evaluate(() => { const b = [...document.querySelectorAll(".content button")].find((x) => /Annehmen/.test(x.textContent) && !x.disabled); if (!b) return false; b.click(); return true; });
+        if (!k) break; await warte(800);
+        const f = await page.$(".frage-box"); if (f) { await page.evaluate(() => [...document.querySelectorAll(".frage-box .m-actions button")].pop()?.click()); await warte(800); }
+        frei++;
+      }
+      await klick(page, "kraftstoff.reiter-verbrauch"); await warte(2500);
+      const euro = (t) => { const m = String(t || "").match(/-?[\d.]+,\d{2}/); return m ? Number(m[0].replace(/\./g, "").replace(",", ".")) : null; };
+      const z = await zeilen();
+      // colonnes : Schätzung, 7 jours, Ausgezahlt, Rest, Abweichung, puis les motifs (Materialabholung, Werkstatt, Büro, Sonstiges)
+      const rows = z.map((x) => ({ schaetzung: euro(x.zellen[0]), aus: euro(x.zellen[8]), rest: euro(x.zellen[9]), werkstatt: euro(x.zellen[12]) }));
+      const mitAus = rows.filter((r) => r.aus > 0 && r.schaetzung != null && r.rest != null);
+      const mitWerk = rows.filter((r) => r.werkstatt > 0);
+      const stimmt = mitAus.every((r) => Math.abs(r.schaetzung - r.aus - r.rest) < 0.02);
+      const lu = { liberees: frei, lignes: rows.length, avec_ausgezahlt: mitAus.length, avec_werkstatt: mitWerk.length, rest_egal_schaetzung_moins_ausgezahlt: stimmt,
+        werkstatt_hors_du_reste: mitWerk.filter((r) => r.schaetzung != null && r.rest != null).every((r) => Math.abs(r.schaetzung - (r.aus || 0) - r.rest) < 0.02) };
+      if (!mitAus.length || !mitWerk.length) return { statut: "FAIL", lu, grund: "la semaine ne porte pas à la fois un Ausgezahlt (Schicht) et une colonne Werkstatt remplie" };
+      return stimmt && lu.werkstatt_hors_du_reste ? { statut: "PASS", lu } : { statut: "FAIL", lu, grund: "le reste ne baisse pas de l Ausgezahlt, ou un montant Werkstatt entre dans le reste" };
+    }, tally);
+
     await spielen("kraftstoff-verbrauch-woche", "kfv-r3", "kraftstoff", async () => {
-      const vor = await zeilen();
+      // une semaine où une ligne est comparable (Abweichung en %) : sinon aucun seuil ne peut se franchir
+      let vor = await zeilen();
+      const vergleichbar = (zs) => zs.some((x) => x.zellen.some((c) => /^[+-]?\d+(,\d+)? %/.test(c)));
+      for (let i = 0; i < 3 && !vergleichbar(vor); i++) {
+        await page.evaluate(() => { const b = document.querySelector('[data-anker="kraftstoff.verbrauch-woche-wahl"] button[aria-label]'); b && !b.disabled && b.click(); });
+        await warte(2000); vor = await zeilen();
+      }
       const s = await page.$('[data-anker="kraftstoff.verbrauch-schwelle"] input');
       if (!s) return { statut: "FAIL", grund: "kraftstoff.verbrauch-schwelle sans champ" };
       await s.click({ clickCount: 3 }); await s.type("1", { delay: 20 });
-      await klick(page, "kraftstoff.verbrauch-schwelle-speichern"); await warte(2000);
+      await klick(page, "kraftstoff.verbrauch-schwelle-speichern");
+      const gespeichert = await toastDa(page, "Schwelle", 5000);
+      await warte(1500);
       const nach = await zeilen();
       const alarm = await lies(page, "kraftstoff.verbrauch-alarm");
-      const lu = { seuil: "1 %", lignes_au_dessus_avant: vor.filter((x) => x.ueber).length, lignes_au_dessus_apres: nach.filter((x) => x.ueber).length, alarme: alarm.da ? alarm.text.slice(0, 160) : null };
+      const lu = { seuil: "1 %", toast: gespeichert ? gespeichert.text : null, comparable: vergleichbar(vor), lignes_au_dessus_avant: vor.filter((x) => x.ueber).length, lignes_au_dessus_apres: nach.filter((x) => x.ueber).length, alarme: alarm.da ? alarm.text.slice(0, 160) : null };
       // la trace au Verlauf
       await vue(page, "verlauf"); await warte(2500);
       lu.verlauf = await page.evaluate(() => /Verbrauchsschwelle|verbrauch_schwelle/i.test((document.querySelector(".content") || document.body).innerText));

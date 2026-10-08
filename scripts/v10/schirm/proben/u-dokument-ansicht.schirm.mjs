@@ -41,7 +41,7 @@
 import { assurerAdministrator, aufDerMaison, menuAbwarten, evaluateGeduldig } from "./_a9-navi.mjs";
 import { ladewacheSchliessen } from "../ladewache.mjs";
 import { rezepteVon, rezeptErgebnis } from "./_u-beweis.mjs";
-import { wahlSetzen } from "./_josan-wahl.mjs";
+import { wahlSetzen, wahlOptionen } from "./_josan-wahl.mjs";
 
 const SCHIRM = "dokument-ansicht";
 // Le nom de la Baustelle semee : une DONNEE du monde, pas un mot de l ecran.
@@ -222,21 +222,21 @@ async function akteB01Oeffnen(page, o) {
   if (!z.ok) return { ok: false, grund: z.grund };
   const nav = await zuView(page, o, "postfach");
   if (!nav.ok) return { ok: false, grund: `vue « postfach » non atteinte : ${nav.grund}` };
-  const sel = await warte(page, (nom) => {
-    const s = [...document.querySelectorAll("select")].find((x) => [...x.options].some((y) => (y.textContent || "").includes(nom)));
-    return { ok: !!s };
-  }, B01, 20000);
-  if (!sel.ok) return { ok: false, grund: `aucun choix de Baustelle qui porte ${B01} dans le Baustellen-Postfach` };
-  await evaluateGeduldig(page, (nom) => {
-    const s = [...document.querySelectorAll("select")].find((x) => [...x.options].some((y) => (y.textContent || "").includes(nom)));
-    const opt = [...s.options].find((y) => (y.textContent || "").includes(nom));
-    if (s.value !== opt.value) {
-      const setter = Object.getOwnPropertyDescriptor(HTMLSelectElement.prototype, "value").set;
-      setter.call(s, opt.value);
-      s.dispatchEvent(new Event("change", { bubbles: true }));
+  // Lot H2 : le choix de Baustelle du Postfach est une JosanWahl (clause 459) ; on ouvre chaque liste
+  // de l ecran, on choisit celle qui porte le chantier (u-akte.schirm.mjs#postfachBaustelle fait de meme).
+  let gewaehlt = false;
+  for (let essai = 0; essai < 20 && !gewaehlt; essai++) {
+    const n = await evaluateGeduldig(page, () => document.querySelectorAll(".content .jw-knopf, .content select").length);
+    for (let i = 0; i < n && !gewaehlt; i++) {
+      const auf = await evaluateGeduldig(page, (idx) => { const el = document.querySelectorAll(".content .jw-knopf, .content select")[idx]; if (!el || el.tagName === "SELECT") return false; if (el.getAttribute("aria-expanded") !== "true") el.click(); return true; }, i);
+      if (!auf) continue;
+      await schlaf(250);
+      gewaehlt = await evaluateGeduldig(page, (nom) => { const z = [...document.querySelectorAll(".jw-blatt .jw-zeile")].find((x) => (x.textContent || "").includes(nom)); if (!z) return false; z.click(); return true; }, B01);
+      if (!gewaehlt) { await page.keyboard.press("Escape").catch(() => null); await schlaf(150); }
     }
-    return true;
-  }, B01);
+    if (!gewaehlt) await schlaf(1000);
+  }
+  if (!gewaehlt) return { ok: false, grund: `aucun choix de Baustelle qui porte ${B01} dans le Baustellen-Postfach` };
   // Le bouton « Akte » de la carte ne porte AUCUNE ancre (BaustellenPostfach,
   // bloc « LES TROIS PORTES DU DOSSIER ») : c est le premier des trois boutons
   // de la rangee .kf-lt-akt qui en porte exactement trois.
@@ -351,7 +351,8 @@ const LIES_DOK = () => {
     } : null,
     sammel: sam ? {
       hinweis: t(q(".dka-hinweis", sam)) || null, fehlt: t(q('[data-testid="dka-sammel-fehlt"]', sam)) || null,
-      wahl: wahl ? { wert: wahl.value, optionen: [...wahl.options].map((x) => ({ v: x.value, t: t(x) })) } : null,
+      wahl: wahl ? (wahl.tagName === "SELECT" ? { wert: wahl.value, optionen: [...wahl.options].map((x) => ({ v: x.value, t: t(x) })) }
+        : { wert: (q(".jw-wert", wahl) && q(".jw-wert", wahl).classList.contains("jw-leer")) ? "" : t(q(".jw-wert", wahl)), optionen: null, josanWahl: true }) : null,
     } : null,
     vorschau: vor ? {
       offen: qa(".dka-wert.offen", vor).map(t),
@@ -373,7 +374,18 @@ const LIES_DOK = () => {
     pdfAnsicht: pa ? (() => { const imgs = qa("img.dka-pdf-seite", pa); return { bilder: imgs.length, gemalt: imgs.filter((i) => i.complete && i.naturalWidth > 0).length, breiten: imgs.map((i) => i.naturalWidth), canvas: qa("canvas", pa).length }; })() : null,
   };
 };
-const lies = (page) => evaluateGeduldig(page, LIES_DOK);
+// Lot H2 : les options d une JosanWahl (clause 459) n existent que feuille ouverte ; elles se lisent
+// en ouvrant la feuille, puis elle se referme sans rien choisir.
+const lies = async (page) => {
+  const d = await evaluateGeduldig(page, LIES_DOK);
+  if (d && d.sammel && d.sammel.wahl && d.sammel.wahl.josanWahl) {
+    const opts = await wahlOptionen(page, '[data-anker="dokument.sammelverantwortlicher-waehlen"]');
+    d.sammel.wahl.optionen = (opts || []).map((x, i) => ({ v: i === 0 && /^—|wählen|gewählt/i.test(x.text) ? "" : x.text, t: x.text }));
+    // l option vide montrée sur le bouton (« Noch nicht gewählt ») vaut « rien de choisi »
+    if (d.sammel.wahl.optionen[0] && d.sammel.wahl.optionen[0].v === "" && d.sammel.wahl.wert === d.sammel.wahl.optionen[0].t) d.sammel.wahl.wert = "";
+  }
+  return d;
+};
 const signiert = (d) => (d.zonen || []).filter((z) => z.chip && /\bgreen\b/.test(z.chip.klasse)).length;
 
 // ------------------------------------------------------------
@@ -598,14 +610,29 @@ async function freigabeErsteHaelfte(page, o, ctx) {
   const pflicht = ((d.offenListe && d.offenListe.eintraege) || []).filter((e) => e.pflicht);
   const f = d.knoepfe["dokument.freigeben"];
   const lu = { obligatoires_ouvertes: pflicht.map((e) => e.label), freigeben: f, deja_libere: d.kopf && d.kopf.freigabe };
+  if (d.kopf && d.kopf.freigabe && ctx.h2Freigabe) return { statut: "PASS", lu: { ...lu, liberee_dans_ce_tour: ctx.h2Freigabe } };
   if (d.kopf && d.kopf.freigabe) return { statut: "BLOCKED", grund: "cette version est deja libéree (« Bereit zur Unterschrift ») : dokument.freigeben n a plus lieu d etre ; precondition : une version non libéree avec une Pflichtangabe ouverte", lu };
   if (!pflicht.length) return { statut: "BLOCKED", grund: "aucune Pflichtangabe ouverte sur ce document : precondition absente", lu };
   if (!f.da) return { statut: "FAIL", grund: "dokument.freigeben absent sur un Leistungsnachweis non libéré (l hote cable onFreigeben, le profil ecrit « dateien »)", lu };
-  if (!f.off) return { statut: "FAIL", grund: "dokument.freigeben est actif alors qu une Pflichtangabe est ouverte", lu };
-  if (!f.title) return { statut: "FAIL", grund: "dokument.freigeben est grise SANS motif dans son title", lu };
-  if (deutsch(d.lang) && /^Geprüft werden/.test(f.title)) return { statut: "FAIL", grund: `le title de dokument.freigeben grise ne nomme aucune verification qui refuse : « ${f.title} »`, lu };
-  return { statut: "BLOCKED", lu,
-    grund: "premiere moitie RELUE (grise, motif nomme) ; la seconde exige deux ecritures non reversibles sur la preparation B01 : completer la Pflichtangabe par lnw-bearbeiten.speichern (valeur « von Hand » au dossier) puis dokument.freigeben (decision de libération au nom de la personne connectee). Precondition : accord de Wilfrid pour ces deux ecritures, ou un document U310 seme pour cela" };
+  // WORTLAUT 473, LOT H2 — RECETTE CORRIGEE AU REGISTRE. Decision de Wilfrid du 02.10.2026 (vertrauen.js,
+  // freigabePflichtPruefen) : « des que le LN-Manager freigeben, ca doit etre considere comme complet ».
+  // Une Pflichtangabe ouverte ne refuse plus la liberation : le bouton reste ACTIF, la Pflichtangabe reste
+  // nommee (« Noch zu ergänzen »), et le clic pose « Bereit zur Unterschrift » avec le nom et l heure.
+  if (f.off) return { statut: "FAIL", grund: `dokument.freigeben est grise alors que la decision du 02.10 laisse liberer un LN incomplet (title « ${f.title} »)`, lu };
+  if (process.env.JOSAN_U310_JETABLE !== "1") return { statut: "BLOCKED", lu, grund: "premiere moitie RELUE (actif, Pflichtangabe nommee) ; la liberation est une decision non reversible : jouee seulement dans le monde jetable" };
+  const k = await klick(page, '[data-anker="dokument.freigeben"]');
+  if (!k.ok) return { statut: "FAIL", grund: `dokument.freigeben : ${k.grund}`, lu };
+  await schlaf(800);
+  await evaluateGeduldig(page, () => { const b = document.querySelector(".frage-box .m-actions .btn-prim"); if (b && !b.disabled) b.click(); return true; }).catch(() => null);
+  const w = await warte(page, () => { const k2 = document.querySelector('[data-anker="dokument.kopf"] [data-testid="dka-freigabe"]'); return { ok: !!k2, text: k2 ? (k2.textContent || "").replace(/\s+/g, " ").trim() : null }; }, null, 20000);
+  const d2 = await lies(page);
+  const nochOffen = ((d2.offenListe && d2.offenListe.eintraege) || []).filter((e) => e.pflicht).map((e) => e.label);
+  lu.apres = { pastille: w.text, pflicht_toujours_nommee: nochOffen.length > 0 };
+  if (!w.ok) return { statut: "FAIL", grund: "apres dokument.freigeben, dokument.kopf ne porte pas « Bereit zur Unterschrift »", lu };
+  if (deutsch(d.lang) && !/Bereit zur Unterschrift/.test(w.text || "")) return { statut: "FAIL", grund: `la pastille de liberation dit « ${w.text} »`, lu };
+  if (!nochOffen.length) return { statut: "FAIL", grund: "apres la liberation, la Pflichtangabe ouverte n est plus nommee (elle a disparu au lieu de rester « Noch zu ergänzen »)", lu };
+  ctx.h2Freigabe = lu.apres;
+  return { statut: "PASS", lu };
 }
 async function freigabeRuecknahme(page, o, ctx) {
   const s = await sicher(page, o, ctx); if (!s.ok) return ohneTuer(s);
@@ -827,10 +854,12 @@ async function r18(page, o, ctx) {
   if (!w.ok) return { statut: "FAIL", grund: w.da ? `dokument.pdf-ansicht rendu mais ${w.gemalt}/${w.bilder} page(s) peinte(s) en 90 s` : `dokument.pdf-ansicht n a pas paru en 90 s${w.refus ? ` — refus : « ${w.refus} »` : ""}`, lu };
   await evaluateGeduldig(page, HAKEN_AN);
   try {
+    await warte(page, () => ({ ok: !!document.querySelector('[data-anker="dokument.pdf-ansicht.herunterladen"]:not([disabled])') }), null, 20000); // lot H2 : le bouton se ferme le temps du rendu
     const k1 = await klick(page, '[data-anker="dokument.pdf-ansicht.herunterladen"]');
     if (!k1.ok) return { statut: "FAIL", grund: `dokument.pdf-ansicht.herunterladen : ${k1.grund}`, lu };
     const w1 = await warte(page, HAKEN_FERTIG, 1, 30000, 500);
     await schlaf(1500);
+    await warte(page, () => ({ ok: !!document.querySelector('[data-anker="dokument.pdf-ansicht.herunterladen"]:not([disabled])') }), null, 20000); // lot H2 : le bouton se ferme le temps du rendu
     const k2 = await klick(page, '[data-anker="dokument.pdf-ansicht.herunterladen"]');
     const w2 = k2.ok ? await warte(page, HAKEN_FERTIG, 2, 30000, 500) : w1;
     const l = w2.liste || [];

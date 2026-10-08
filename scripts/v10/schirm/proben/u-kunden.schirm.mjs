@@ -24,6 +24,7 @@
 //  l option vide du choix du LNW-Typ (kunden.typ), dans la langue du poste.
 // ============================================================
 import { evaluateGeduldig } from "./_a9-navi.mjs";
+import { wahlOptionen } from "./_josan-wahl.mjs";
 import {
   urteiler, maisonAdmin, zuView, klick, warte, breite, rolleWaehlen, IKON,
 } from "./u-akte.schirm.mjs";
@@ -58,17 +59,23 @@ const listeLesen = (page) => evaluateGeduldig(page, () => {
   };
 });
 
-const ficheLesen = (page) => evaluateGeduldig(page, () => {
+const ficheLesenRoh = (page) => evaluateGeduldig(page, () => {
   const T = (e) => (e ? (e.textContent || "").replace(/\s+/g, " ").trim() : "");
   const f = document.querySelector('[data-anker="kunden.fiche"]');
   if (!f) return null;
   const el = (a) => f.querySelector(`[data-anker="${a}"]`);
   const typ = el("kunden.typ");
-  const zuErg = typ ? T([...typ.options].find((x) => x.value === "")) : "";
+  // Lot H2 : kunden.typ est une JosanWahl (clause 459) ; l option vide se lit feuille ouverte (ficheLesenVoll).
+  const zuErg = !typ ? "" : typ.tagName === "SELECT" ? T([...typ.options].find((x) => x.value === "")) : null;
   const feld = (a) => {
     const e = el(a);
     if (!e) return { da: false };
     let gezeigt = "";
+    if (e.classList && e.classList.contains("jw-knopf")) {
+      const w = e.querySelector(".jw-wert");
+      gezeigt = T(w);
+      return { da: true, wert: w && w.classList.contains("jw-leer") ? "" : gezeigt, gezeigt, disabled: !!e.disabled, title: e.getAttribute("title") || "" };
+    }
     if (e.tagName === "SELECT") gezeigt = T(e.options[e.selectedIndex]);
     else if (e.type === "date") { const df = e.closest(".datum-feld"); gezeigt = e.value || T(df && df.querySelector(".datum-anzeige")); }
     else gezeigt = e.value || e.getAttribute("placeholder") || "";
@@ -81,6 +88,16 @@ const ficheLesen = (page) => evaluateGeduldig(page, () => {
     codes: !!el("kunden.codes"),
   };
 });
+
+// Lot H2 : le mot de l option vide d une JosanWahl se lit feuille ouverte (la premiere option).
+const ficheLesen = async (page) => {
+  const f = await ficheLesenRoh(page);
+  if (f && f.zuErg === null) {
+    const o = await wahlOptionen(page, '[data-anker="kunden.fiche"] [data-anker="kunden.typ"]');
+    f.zuErg = o && o.length ? o[0].text : "";
+  }
+  return f;
+};
 
 /** Ouvre la fiche du nom `name` par sa ligne kunden.waehlen ; rend la fiche lue. */
 async function ficheOeffnen(page, o, name) {
