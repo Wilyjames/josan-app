@@ -2,13 +2,13 @@
 
 Genere par scripts/v10/loi/wortlaut-abdeckung.mjs — ne pas editer a la
 main : ce fichier est un CALCUL, la source est le Wortlaut et le code.
-Compile le 2026-10-08 04:02.
+Compile le 2026-10-08 04:03.
 
 ## Le compte
 
-457 entrees marquees dans le Wortlaut, dont 5 aux numeros
+458 entrees marquees dans le Wortlaut, dont 5 aux numeros
 ambigus d'avant la numerotation continue (section dediee). Sur les
-autres, 449 portent au moins une preuve (citation au code
+autres, 450 portent au moins une preuve (citation au code
 livre, Revier a la table, dossier) ; 3 n'en portent AUCUNE : la
 premiere dette de la Campagne Zero, listee ci-dessous.
 
@@ -489,3 +489,4 @@ Modules de src/modules sans UNE citation du Wortlaut :
 | 470 | LA CHAÎNE 7 PART DÈS QUE LA CHAÎNE 6 EST FINIE. Reçu le 08.10.2026 : | FENSTER-Koordination (Kette 7 startet, sobald Kette 6 fertig ist, mit der Eingangstuer im Staging) | 0 | — |
 | 471 | LES ROUGES DE LA CHAÎNE 6 SE CORRIGENT ET LA CHAÎNE DÉPLOIE. Reçu le | FENSTER-Koordination (die Roten der Kette 6 werden korrigiert, die Kette deployt) | 0 | — |
 | 472 | LE LOT H (SEITENABDECKUNG) NE FREINE AUCUN DÉPLOIEMENT : ON NE | FENSTER-Koordination (Los H der Seitenabdeckung bremst kein Deployment, es geht in der letzten Kette mit) | 0 | — |
+| 473 | LA SEITENABDECKUNG VA À 100 % : IMPÉRATIF ET OBLIGATOIRE ; LES ÉCRANS | FENSTER-Koordination (Los H2: die Seitenabdeckung geht auf 100 %, fehlende Bildschirme entstehen) | 0 | — |

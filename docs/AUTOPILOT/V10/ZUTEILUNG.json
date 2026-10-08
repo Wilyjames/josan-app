@@ -356,7 +356,8 @@
   "469": "FENSTER-Wochenplan (jede Miniatur eines Baustellenkastens gleich hoch, die Liste scrollt darin)",
   "470": "FENSTER-Koordination (Kette 7 startet, sobald Kette 6 fertig ist, mit der Eingangstuer im Staging)",
   "471": "FENSTER-Koordination (die Roten der Kette 6 werden korrigiert, die Kette deployt)",
-  "472": "FENSTER-Koordination (Los H der Seitenabdeckung bremst kein Deployment, es geht in der letzten Kette mit)"
+  "472": "FENSTER-Koordination (Los H der Seitenabdeckung bremst kein Deployment, es geht in der letzten Kette mit)",
+  "473": "FENSTER-Koordination (Los H2: die Seitenabdeckung geht auf 100 %, fehlende Bildschirme entstehen)"
  },
  "defekte": {
   "n339": "R23",
