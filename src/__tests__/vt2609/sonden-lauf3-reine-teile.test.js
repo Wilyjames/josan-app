@@ -360,4 +360,60 @@ describe("§7 · ce que les sondes lisent dans le code doit rester vrai", () => 
     const logik = quelle("../../modules/zeitbefund/zeiterfassung.js");
     expect(logik).toContain('export const zellId = (zeileId, spalte) => `${zeileId}::${spalte}`');
   });
+
+  // ----------------------------------------------------------
+  //  ⑥ CE QUE « eingeplant » COMPTE. Trois constats, et c'est d'eux que
+  //  dépend le seul rouge que `vt2609-assistent` sait rendre.
+  //
+  //  La sonde compare le `span.ja-zahl` du bloc « eingeplant » à l'oracle du
+  //  jour, qui est le nombre de SCHICHTEN du cahier ce jour-là, et à la grille
+  //  de la Zeiterfassung, qui rend UNE LIGNE PAR SCHICHT. Les trois ne sont le
+  //  même nombre que si le compte de l'Assistant est lui aussi par Schicht.
+  //  Or le cahier fait travailler des hommes DEUX fois le même jour (banc ②
+  //  ci-dessus) : si le moteur dédoublonnait par personne, la sonde rendrait un
+  //  rouge sur une app qui dit vrai. Les trois constats sont donc épinglés ici,
+  //  à la source et chez son producteur.
+  // ----------------------------------------------------------
+  test("« eingeplant » compte les EINSÄTZE du jour, et ne dédoublonne pas par personne", () => {
+    const src = quelle("../../lib/assistent/faktenraum.js");
+    const i = src.indexOf("export function tagesAntwort(");
+    expect(i).toBeGreaterThan(0);
+    const corps = src.slice(i, src.indexOf("\n}", src.indexOf("return { ...basis, gemessen: true, weekTag: fund.week.tag, geplant", i)));
+    // `geplant` naît de `weekEinsaetze`, filtré sur le jour et le statut, puis
+    // mis en forme. Rien entre les deux : pas de Set, pas de dédoublonnage.
+    const geplant = corps.slice(corps.indexOf("const geplant = weekEinsaetze"),
+      corps.indexOf("const drin = new Set"));
+    expect(geplant).toContain("weekEinsaetze(fund.week)");
+    expect(geplant).toContain("e.tag === fund.tag");
+    expect(geplant).not.toMatch(/new Set|uniq|dedupe|filter\(\(e, i\)/);
+    // Le seul Set du corps sert à la liste des LIBRES, pas au compte planifié.
+    expect(corps).toContain("const drin = new Set(geplant.map((x) => x.name.toLowerCase()))");
+    expect(corps).toMatch(/const frei = [\s\S]{0,400}!drin\.has/);
+  });
+
+  test("le seul statut écarté est « Storniert », et le cahier n'en pose aucun", () => {
+    // Si le cahier posait un Einsatz storné, l'oracle (toutes les Schichten)
+    // dirait un de plus que l'Assistant, et le rouge serait faux.
+    const src = quelle("../../lib/assistent/faktenraum.js");
+    expect(src).toContain('txt(e.status) !== "Storniert"');
+    const sol = quelle("./welt/datensatz.json") + quelle("./welt/kalender.js").replace(/\/\/[^\n]*/g, "");
+    expect(sol).not.toContain("Storniert");
+  });
+
+  test("la phrase de tête de la journée porte kopf:true, donc le bloc « eingeplant » n'en perd aucune", () => {
+    // `lesart.js` SORT la phrase de tête de son bloc (`if (s === kopf) continue`)
+    // et, sans phrase marquée, prend `fakten[0]` : la première carte
+    // d'« eingeplant » y passerait et le compte serait court d'une unité.
+    const lesart = quelle("../../lib/assistent/lesart.js");
+    expect(lesart).toContain("if (s === kopf) continue;");
+    expect(lesart).toMatch(/const kopf = fakten\.find\(\(s\) => s\.kopf\)/);
+    const form = quelle("../../lib/assistent/formulierung.js");
+    const tag = form.slice(form.indexOf("const tagesSaetze = (a) =>"));
+    const bloc = tag.slice(0, tag.indexOf('{ block: "eingeplant"'));
+    expect(bloc).toMatch(/"tl_kopf"[\s\S]{0,120}\{ kopf: true \}/);
+    // Et les quatre têtes possibles du jour existent toutes dans les mots.
+    for (const cle of ["tl_kopf", "tl_kopf_frei", "tl_kopf_eins", "tl_kopf_eins_frei", "tl_niemand"]) {
+      expect(form).toContain(`${cle}:`);
+    }
+  });
 });
