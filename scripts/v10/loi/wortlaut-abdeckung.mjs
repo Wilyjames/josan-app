@@ -120,7 +120,22 @@ export function moduleOhneGesetz() {
   return aus;
 }
 
-export function kompiliere() {
+/** 08.10.2026 . H8 — MESURER SANS ECRIRE.
+ *
+ *  CE QUI A ETE MESURE. Le registre portait 507 entrees et le document
+ *  committe en annoncait 506 : un document CALCULE avait derive de sa source,
+ *  et rien ne le disait. Mon propre banc ne pouvait pas le voir, parce qu'il
+ *  appelait `kompiliere()`, qui REECRIT le document avant de le comparer : un
+ *  banc qui garde un chiffre qu'il vient d'ecrire ne garde rien.
+ *
+ *  D'OU le drapeau. `kompiliere()` sans argument ecrit, comme avant, et tous
+ *  ses appelants sont inchanges ; `kompiliere({ schreiben: false })` rend le
+ *  document SANS toucher au disque, ce qui permet de comparer le committe a
+ *  ce que la source produirait maintenant.
+ *
+ *  @param {{schreiben?: boolean}} options
+ */
+export function kompiliere({ schreiben = true } = {}) {
   const eintraege = wortlautEintraege();
   const code = zitateImCode();
   const dossiers = zitateInDossiers();
@@ -223,10 +238,11 @@ ${nurRevier.length ? nurRevier.map((e) => `${e.n} · ${e.titel}`).join("\n") : "
 |---|---|---|---|---|---|
 ${zeilen.join("\n")}
 `;
-  writeFileSync(join(repo, "docs", "AUTOPILOT", "V10", "WORTLAUT-ABDECKUNG.md"), doc, "utf8");
+  if (schreiben)
+    writeFileSync(join(repo, "docs", "AUTOPILOT", "V10", "WORTLAUT-ABDECKUNG.md"), doc, "utf8");
   return { eintraege: eintraege.length, ohneBeweis: ohneBeweis.length,
     nurRevier: nurRevier.length, nurRevierNummern: nurRevier.map((e) => e.n),
-    moduleOhneGesetz: nackt };
+    moduleOhneGesetz: nackt, doc };
 }
 
 // 03.09.2026 (Supervision, K-1799) : point d'entree par chemin resolu,

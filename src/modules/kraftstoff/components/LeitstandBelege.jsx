@@ -12,6 +12,8 @@ import { euro, tsLabel } from "../../../lib/format.js";
 import { nachPhasen, belegFehltSeitTagen, ocrAbweichung, ocrLuecken, saldenListe,
   echterVerbrauch, verbrauchAbweichung } from "../logic.js";
 import DateiLink from "./DateiLink.jsx";
+// LOT 523 : la Schicht de la demande, lue sur son instantane.
+import { belegSchichtAngabe } from "../belegSchicht.js";
 import { darfSchreiben } from "../../../lib/roles.js";
 // 04.09.2026 (ronde 7) — la forme commune des portes de retour du module.
 import RevisionKnopf from "./RevisionKnopf.jsx";
@@ -199,6 +201,7 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
       && !(lt.bewegungen || []).some((g) => g.grund === "storno_vorschuss_storno" && g.refId === b.id))
     : null;
   const [busy, setBusy] = useState(false);
+  const schichtAngabe = belegSchichtAngabe(a);
   // DEFAUT n248 — §4.3 BELEGVERLUST. Le motif est OBLIGATOIRE (le repository
   // le refuse sans), donc il se saisit ICI, sur la carte, comme la correction
   // manuelle du montant juste au-dessus : un `window.prompt` fait croire a un
@@ -236,9 +239,21 @@ function TransaktionsKarte({ a, phase, lt, wer, toast, drole, verlust }) {
     <div className={"kf-item " + (phase === "freigegeben" ? "orange" : phase === "beleg_erhalten" ? "blau" : "grau")} data-anker="kraftstoff.beleg">
       <div className="kf-item-h">
         <b className="kf-item-t">{a.name || a.maId}</b>
-        <span className="kf-item-g" style={{ margin: 0 }}>
-          {a.besonderheit ? "⭐ " + (a.besonderheitGrund || tt("Besonderheit"))
-            : "🛠 " + ((a.schichtInfo && a.schichtInfo.baustelle) || tt("Schicht"))}
+        {/* LOT 523 (08.10.2026) : la carte porte la Schicht de sa demande,
+            chantier ET journee, comme l'onglet Anfragen ; sans Schicht, elle
+            le dit avec le motif hors planning (clauses 416 et 419). Deux
+            Belege du meme homme sur le meme chantier se distinguent par leur
+            jour, plus seulement par leur montant. */}
+        <span className="kf-item-g" style={{ margin: 0 }} data-beleg-schicht={schichtAngabe.art}>
+          {schichtAngabe.art === "schicht"
+            ? "🛠 " + [schichtAngabe.baustelle,
+                [schichtAngabe.tagLabel ? tt(schichtAngabe.tagLabel) : "", schichtAngabe.datum || ""].filter(Boolean).join(" "),
+                schichtAngabe.uhrzeit].filter(Boolean).join(" · ")
+            : schichtAngabe.art === "schicht_ohne_angaben"
+              ? "🛠 " + tt("Schicht") + " · " + tt("Datum und Baustelle der Schicht sind in der Anfrage nicht gespeichert")
+              : "🚫 " + tt("ohne Schicht") + " · " + tt("Grund")
+                + ": " + (schichtAngabe.motivWort ? tt(schichtAngabe.motivWort) : tt("nicht angegeben"))
+                + (schichtAngabe.grund && schichtAngabe.grund !== schichtAngabe.motivWort ? " („" + schichtAngabe.grund + "“)" : "")}
         </span>
         {phase === "freigegeben" && tage != null &&
           <span className="kf-chip rot">🧾 {tt("Beleg fehlt seit")} {tage} {tage === 1 ? tt("Tag") : tt("Tagen")}</span>}

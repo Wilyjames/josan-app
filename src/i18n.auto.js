@@ -1,6 +1,15 @@
 // Généré par scripts/complete-i18n.cjs — textes JSX visibles.
 export default {
   "fr": {
+    // 09.10.2026 - lot 524 : le mois clos saute et nomme, le montant refuse dit son motif
+    "Monat geschlossen, keine Fälligkeit angelegt": "Mois clôturé, aucune échéance créée",
+    "Der Betrag muss größer als 0 sein, nichts wurde gespeichert.": "Le montant doit être supérieur à 0, rien n'a été enregistré.",
+    // 08.10.2026 - lot 523 : Unterweisungen du MA lues chez la Verwaltung, Schicht du Beleg
+    "Dein Konto ist mit keinem Mitarbeiter-Profil verknüpft, die Schulungen der Verwaltung lassen sich dir nicht zuordnen.": "Ton compte n'est lié à aucun profil de collaborateur, les formations de l'administration ne peuvent pas t'être attribuées.",
+    "Die Ablage der Verwaltung (Schulungen) ist von diesem Gerät aus nicht lesbar.": "Le classement de l'administration (formations) n'est pas lisible depuis cet appareil.",
+    "Die Schulungsliste der Verwaltung hat eine unlesbare Form.": "La liste des formations de l'administration a une forme illisible.",
+    "Gruppenschulung": "Formation de groupe",
+    "Datum und Baustelle der Schicht sind in der Anfrage nicht gespeichert": "La date et le chantier de la mission ne sont pas enregistrés dans la demande",
     // 08.10.2026 - lot 522 : le refus de la fonction notify se dit a l ecran
     "Push-Benachrichtigung nicht zugestellt, die Glocke in der App hat sie": "Notification push non distribuée, la cloche de l'application l'a reçue",
     // 08.10.2026 - chaine 15 : la reparation des cloches sans destinataire (520), traduite
@@ -13507,6 +13516,15 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Justificatifs qui expirent avant une vacation planifiée",
   },
   "en": {
+    // 09.10.2026 - lot 524 : le mois clos saute et nomme, le montant refuse dit son motif
+    "Monat geschlossen, keine Fälligkeit angelegt": "Month closed, no due payment created",
+    "Der Betrag muss größer als 0 sein, nichts wurde gespeichert.": "The amount must be greater than 0, nothing was saved.",
+    // 08.10.2026 - lot 523 : Unterweisungen du MA lues chez la Verwaltung, Schicht du Beleg
+    "Dein Konto ist mit keinem Mitarbeiter-Profil verknüpft, die Schulungen der Verwaltung lassen sich dir nicht zuordnen.": "Your account is not linked to an employee profile, so the administration's trainings cannot be assigned to you.",
+    "Die Ablage der Verwaltung (Schulungen) ist von diesem Gerät aus nicht lesbar.": "The administration's records (trainings) cannot be read from this device.",
+    "Die Schulungsliste der Verwaltung hat eine unlesbare Form.": "The administration's training list has an unreadable form.",
+    "Gruppenschulung": "Group training",
+    "Datum und Baustelle der Schicht sind in der Anfrage nicht gespeichert": "The date and site of the shift are not stored in the request",
     // 08.10.2026 - lot 522 : le refus de la fonction notify se dit a l ecran
     "Push-Benachrichtigung nicht zugestellt, die Glocke in der App hat sie": "Push notification not delivered, the in-app bell has it",
     // 08.10.2026 - chaine 15 : la reparation des cloches sans destinataire (520), traduite
@@ -26992,6 +27010,15 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Certificates expiring before a planned shift",
   },
   "tr": {
+    // 09.10.2026 - lot 524 : le mois clos saute et nomme, le montant refuse dit son motif
+    "Monat geschlossen, keine Fälligkeit angelegt": "Ay kapatıldı, vade oluşturulmadı",
+    "Der Betrag muss größer als 0 sein, nichts wurde gespeichert.": "Tutar 0'dan büyük olmalıdır, hiçbir şey kaydedilmedi.",
+    // 08.10.2026 - lot 523 : Unterweisungen du MA lues chez la Verwaltung, Schicht du Beleg
+    "Dein Konto ist mit keinem Mitarbeiter-Profil verknüpft, die Schulungen der Verwaltung lassen sich dir nicht zuordnen.": "Hesabın hiçbir çalışan profiline bağlı değil, yönetimin eğitimleri sana atanamıyor.",
+    "Die Ablage der Verwaltung (Schulungen) ist von diesem Gerät aus nicht lesbar.": "Yönetimin kayıtları (eğitimler) bu cihazdan okunamıyor.",
+    "Die Schulungsliste der Verwaltung hat eine unlesbare Form.": "Yönetimin eğitim listesi okunamayan bir biçimde.",
+    "Gruppenschulung": "Grup eğitimi",
+    "Datum und Baustelle der Schicht sind in der Anfrage nicht gespeichert": "Vardiyanın tarihi ve şantiyesi talepte kayıtlı değil",
     // 08.10.2026 - lot 522 : le refus de la fonction notify se dit a l ecran
     "Push-Benachrichtigung nicht zugestellt, die Glocke in der App hat sie": "Anlık bildirim iletilemedi, uygulamadaki zil bildirimi aldı",
     // 08.10.2026 - chaine 15 : la reparation des cloches sans destinataire (520), traduite
@@ -40477,6 +40504,15 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Planlanan bir vardiyadan önce süresi dolan belgeler",
   },
   "pl": {
+    // 09.10.2026 - lot 524 : le mois clos saute et nomme, le montant refuse dit son motif
+    "Monat geschlossen, keine Fälligkeit angelegt": "Miesiąc zamknięty, nie utworzono raty",
+    "Der Betrag muss größer als 0 sein, nichts wurde gespeichert.": "Kwota musi być większa niż 0, nic nie zostało zapisane.",
+    // 08.10.2026 - lot 523 : Unterweisungen du MA lues chez la Verwaltung, Schicht du Beleg
+    "Dein Konto ist mit keinem Mitarbeiter-Profil verknüpft, die Schulungen der Verwaltung lassen sich dir nicht zuordnen.": "Twoje konto nie jest powiązane z żadnym profilem pracownika, szkoleń administracji nie można ci przypisać.",
+    "Die Ablage der Verwaltung (Schulungen) ist von diesem Gerät aus nicht lesbar.": "Rejestru administracji (szkolenia) nie można odczytać z tego urządzenia.",
+    "Die Schulungsliste der Verwaltung hat eine unlesbare Form.": "Lista szkoleń administracji ma nieczytelną formę.",
+    "Gruppenschulung": "Szkolenie grupowe",
+    "Datum und Baustelle der Schicht sind in der Anfrage nicht gespeichert": "Data i budowa zmiany nie są zapisane we wniosku",
     // 08.10.2026 - lot 522 : le refus de la fonction notify se dit a l ecran
     "Push-Benachrichtigung nicht zugestellt, die Glocke in der App hat sie": "Powiadomienie push nie zostało dostarczone, dzwonek w aplikacji je ma",
     // 08.10.2026 - chaine 15 : la reparation des cloches sans destinataire (520), traduite
@@ -53968,6 +54004,15 @@ export default {
     "Nachweise, die vor einer geplanten Schicht ablaufen": "Dokumenty tracące ważność przed zaplanowaną zmianą",
   },
   "ro": {
+    // 09.10.2026 - lot 524 : le mois clos saute et nomme, le montant refuse dit son motif
+    "Monat geschlossen, keine Fälligkeit angelegt": "Lună închisă, nu a fost creată nicio scadență",
+    "Der Betrag muss größer als 0 sein, nichts wurde gespeichert.": "Suma trebuie să fie mai mare decât 0, nu s-a salvat nimic.",
+    // 08.10.2026 - lot 523 : Unterweisungen du MA lues chez la Verwaltung, Schicht du Beleg
+    "Dein Konto ist mit keinem Mitarbeiter-Profil verknüpft, die Schulungen der Verwaltung lassen sich dir nicht zuordnen.": "Contul tău nu este legat de niciun profil de angajat, instruirile administrației nu îți pot fi atribuite.",
+    "Die Ablage der Verwaltung (Schulungen) ist von diesem Gerät aus nicht lesbar.": "Registrul administrației (instruiri) nu poate fi citit de pe acest dispozitiv.",
+    "Die Schulungsliste der Verwaltung hat eine unlesbare Form.": "Lista de instruiri a administrației are o formă ilizibilă.",
+    "Gruppenschulung": "Instruire de grup",
+    "Datum und Baustelle der Schicht sind in der Anfrage nicht gespeichert": "Data și șantierul turei nu sunt salvate în cerere",
     // 08.10.2026 - lot 522 : le refus de la fonction notify se dit a l ecran
     "Push-Benachrichtigung nicht zugestellt, die Glocke in der App hat sie": "Notificarea push nu a fost livrată, clopoțelul din aplicație o are",
     // 08.10.2026 - chaine 15 : la reparation des cloches sans destinataire (520), traduite
