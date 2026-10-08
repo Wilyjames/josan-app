@@ -8,13 +8,24 @@
 // ============================================================
 import puppeteer from "puppeteer-core";
 import { rezeptErgebnis } from "../schirm/proben/_u-beweis.mjs";
+import { nimmWennFrei, gib } from "../moteur/schleuse.mjs";
 
 export const BASE = process.env.LOTH_BASE || "http://localhost:5249";
 const CHROME = "C:/Program Files/Google/Chrome/Application/chrome.exe";
 export const warte = (ms) => new Promise((r) => setTimeout(r, ms));
 const LADEN = /Wird geladen|Chargement|Loading|Yükleniyor|Wczytywanie|Se încarcă/;
 
+// UN SEUL CHROME À LA FOIS (banc v10.ecluse-navigateur, lot H2 du 08.10) : l'écluse se prend avant le lancement
+// et se rend à la sortie du processus, quoi qu'il arrive. Sans elle, ce lanceur neuf faisait rougir la suite.
+const MOI = `lot-h-${process.pid}`;
+let jeton = null;
 export async function starten(breite = 1280, hoehe = 900) {
+  if (!jeton) {
+    const j = await nimmWennFrei("CHROME", MOI, { maxWartenMs: 20 * 60000 });
+    if (!j.genommen) throw new Error("Écluse CHROME non obtenue : " + (j.grund || "occupée"));
+    jeton = j;
+    process.on("exit", () => gib("CHROME", MOI, j.marke));
+  }
   const browser = await puppeteer.launch({
     executablePath: CHROME, headless: true,
     args: ["--no-sandbox", "--disable-gpu", "--disable-extensions", "--js-flags=--max-old-space-size=512"],
@@ -112,7 +123,7 @@ export async function ankerListe(page, praefix) {
 /** Le verdict d'une recette : la porte unique. */
 export function urteil(schirm, rezept, profil, statut, lu, grund) {
   return rezeptErgebnis(null, { schirm, rezept, profil, statut, lu: lu || null, grund: grund || "",
-    text: `${schirm} › ${rezept} (lokal, ?dev=dispo, Wortlaut 455 Lot H)` });
+    text: `${schirm} › ${rezept} (lokal, ?dev=dispo, ${process.env.LOTH_LOS || "Wortlaut 455 Lot H"})` });
 }
 
 /** Joue une recette : `fn` rend {statut, lu, grund}; une exception devient BLOCKED, jamais un PASS. */
@@ -176,4 +187,37 @@ export async function geoMock(page) {
     if (/router\.project-osrm\.org/.test(u)) return json({ routes: [{ distance: 12300 }] });
     req.continue();
   });
+}
+
+/** WORTLAUT 473, LOT H2 : le journal des ancres PEINTES. Un état bref (« Wird geladen », « nicht gemessen »
+ *  avant la première lecture) existe à l'écran puis disparaît : on ne le simule pas, on le RELÈVE au moment
+ *  où le navigateur le peint. Posé avant le chargement ; `gesehen(page)` rend { anker: [{t, text}] }. */
+export async function beobachten(page) {
+  await page.evaluateOnNewDocument(() => {
+    const log = (window.__gesehen = {});
+    const t0 = performance.now();
+    const merke = (e) => {
+      const a = e.getAttribute && e.getAttribute("data-anker"); if (!a) return;
+      const l = (log[a] = log[a] || []);
+      if (l.length < 6) l.push({ t: Math.round(performance.now() - t0), text: (e.textContent || "").replace(/\s+/g, " ").trim().slice(0, 200) });
+    };
+    const lauf = (n) => { if (n.nodeType !== 1) return; merke(n); n.querySelectorAll && n.querySelectorAll("[data-anker]").forEach(merke); };
+    new MutationObserver((ms) => { for (const m of ms) { if (m.type === "attributes") merke(m.target); m.addedNodes.forEach(lauf); if (m.type === "characterData" && m.target.parentElement) { const p = m.target.parentElement.closest("[data-anker]"); if (p) merke(p); } } })
+      .observe(document, { childList: true, subtree: true, attributes: true, attributeFilter: ["data-anker"], characterData: true });
+  });
+}
+export const gesehen = (page, praefix = "") => page.evaluate((p) => Object.fromEntries(Object.entries(window.__gesehen || {}).filter(([k]) => k.startsWith(p))), praefix);
+export const gesehenLeeren = (page) => page.evaluate(() => { for (const k of Object.keys(window.__gesehen || {})) delete window.__gesehen[k]; });
+
+/** Choisit dans une liste JosanWahl (clause 459 : jamais un select natif). `sel` vise le conteneur `.jw`
+ *  (ou un ancêtre) ; `wahl` est soit le texte exact de l'option, soit son rang (nombre). Rend le texte choisi. */
+export async function josanWahl(page, sel, wahl) {
+  const auf = await page.evaluate((s) => { const c = document.querySelector(s); const k = c && (c.matches(".jw") ? c : c.querySelector(".jw"))?.querySelector(".jw-knopf"); if (!k) return false; k.click(); return true; }, sel);
+  if (!auf) return null;
+  await warte(300);
+  return page.evaluate((w) => {
+    const z = [...document.querySelectorAll(".jw-blatt .jw-zeile")];
+    const o = typeof w === "number" ? z[w] : z.find((x) => x.textContent.replace(/\s+/g, " ").trim().replace(/✓$/, "").trim() === w);
+    if (!o) return null; const t = o.querySelector(".jw-zeile-t").textContent; o.click(); return t;
+  }, wahl);
 }
