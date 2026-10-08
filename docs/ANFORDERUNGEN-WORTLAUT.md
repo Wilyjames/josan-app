@@ -9152,3 +9152,25 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    si le téléphone tourne. Même simplicité pour la Checkliste et la
    Kontrolle. Exécution : agent Fable 5.1 ; part en chaîne 13 avec 511, 512
    et le LAUF 3 phase 0.]
+
+« tjrs presque la meme notification a chaque fois..."Zeiten mit der Marke „geplant“ stammen aus dem Plan, nicht aus einer freigegebenen Ist-Zeit. Ein so markierter Entwurf geht nicht an den Auftraggeber. (9)" je ne comprend pas ce qe ca veut dire » (08.10.2026, Wilfrid, CEO, à 16 h 50, dans la fenêtre de coordination, avec une capture du bureau : la carte d'une Vorbereitung du Leistungsnachweis 05.10.2026 à 13.10.2026, GEPLANT, 2 Blatt 9 Zeilen, ENTWURF, « Letzter Stand : Abgelegte Vorbereitung · geändert am 08.10.2026, 14:50 », la phrase rouge « Die Schichten dieses Zeitraums tragen noch kein Änderungsdatum… », la phrase citée, « Noch zu ergänzen (4) », boutons « Öffnen » et « An den Sakra senden »)
+
+« corrige ca blok bcp » (08.10.2026, Wilfrid, CEO, à 16 h 55, après l'explication de la coordination : les neuf lignes portent des heures du plan et non des Ist-Zeiten libérées, et un brouillon ainsi marqué ne part pas chez le client)
+
+[→ (514) LA MARQUE « GEPLANT » SUR LES LIGNES D'UN LEISTUNGSNACHWEIS NE BLOQUE
+   PLUS L'ENVOI AU CLIENT ; ELLE AVERTIT, ET LE MESSAGE DIT QUOI FAIRE. Reçu le
+   08.10.2026. Décision de la coordination (456), dans la ligne de la décision
+   du 02.10 (une Pflichtangabe ouverte ne refuse plus la libération) et de la
+   règle « refuser ou avertir » : les heures du plan sont une information à
+   montrer, pas une porte fermée ; le LN-Manager décide. Exécution : agent
+   Fable 5.1 : ① trouver la porte qui refuse l'envoi au Auftraggeber quand des
+   lignes portent « geplant » (module ln, Postfach, Freigabe, management) et
+   la transformer en avertissement : l'envoi reste possible, le bouton le dit
+   (« 9 Zeilen mit Planzeiten ») et demande une confirmation en une phrase ;
+   ② remplacer la phrase par un message qui dit quoi faire : « 9 Zeilen tragen
+   noch Planzeiten. Sobald die Sakra die Ist-Zeiten bestätigt hat, stehen sie
+   im Nachweis. Du kannst ihn trotzdem senden. », en cinq langues ; ③ la
+   phrase rouge sur le Änderungsdatum devient une information discrète, pas
+   une alerte rouge, quand aucune modification n'est connue ; ④ vérifier que
+   la même porte ne bloque pas ailleurs (Postfach, Dossier, Mappe) ; bancs
+   adaptés avec le motif 514 ; chaîne 13.]
