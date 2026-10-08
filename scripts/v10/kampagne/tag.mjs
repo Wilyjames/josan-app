@@ -25,13 +25,39 @@ import { REPO_WURZEL } from "../repo-wurzel.mjs";
 // s'écrit plus en dur, sinon l'outil ne tourne que sur un seul poste.
 const REPO = REPO_WURZEL;
 const LAUF = REPO + "/docs/AUTOPILOT/VT2609/LAUF";
+const DOSSIER = REPO + "/docs/AUTOPILOT/VT2609";
+
+// 08.10.2026 (LAUF 3, §4 de l'orchestre) — LA FENÊTRE NE S'ÉCRIT PLUS EN DUR.
+// Avant, --von et --bis étaient obligatoires en ligne de commande ; un
+// registre BEWEIS-<date>.jsonl d'un ancien lauf pouvait alors être relu sous
+// un jour qui n'appartenait pas au Drehbuch courant. La période par défaut
+// vient maintenant de DREHBUCH-14-TAGE.json (champ `periode`), et tout jour
+// donné en argument doit exister dans `tage`, sinon l'outil refuse plutôt
+// que de deviner.
+export function lireDrehbuch(dossier = DOSSIER) {
+  return JSON.parse(readFileSync(dossier + "/DREHBUCH-14-TAGE.json", "utf8"));
+}
+
+export function periodeEtJours(drehbuch, { tag, von, bis } = {}) {
+  const joursDuDrehbuch = new Set(drehbuch.tage.map((t) => t.datum));
+  const effVon = tag || von || drehbuch.periode.von;
+  const effBis = tag || bis || drehbuch.periode.bis;
+  for (const j of [effVon, effBis]) {
+    if (!joursDuDrehbuch.has(j)) throw new Error(`jour ${j} absent du Drehbuch (periode ${drehbuch.periode.von} à ${drehbuch.periode.bis}) — un registre d'un autre lauf ne se relit jamais sous ce nom`);
+  }
+  const out = [];
+  for (let d = new Date(effVon + "T12:00:00Z"); d.toISOString().slice(0, 10) <= effBis; d.setUTCDate(d.getUTCDate() + 1)) out.push(d.toISOString().slice(0, 10));
+  return out;
+}
+
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i >= 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith("--") ? process.argv[i + 1] : d; };
 const TAG = arg("--tag", "");
-const VON = arg("--von", TAG);
-const BIS = arg("--bis", TAG);
-if (!VON) { console.error("--tag <jour> ou --von <jour> --bis <jour>"); process.exit(2); }
+const VON = arg("--von", "");
+const BIS = arg("--bis", "");
 
-const jours = (von, bis) => { const out = []; for (let d = new Date(von + "T12:00:00Z"); d.toISOString().slice(0, 10) <= bis; d.setUTCDate(d.getUTCDate() + 1)) out.push(d.toISOString().slice(0, 10)); return out; };
+const DREHBUCH_TAG = lireDrehbuch();
+const JOURS = periodeEtJours(DREHBUCH_TAG, { tag: TAG, von: VON, bis: BIS });
+const jours = () => JOURS;
 
 function voie(tag, profil, familie = null) {
   return new Promise((resolve) => {
@@ -58,7 +84,7 @@ function bilan(tag) {
   return { total: dernier.size, compte, rouges };
 }
 
-for (const tag of jours(VON, BIS)) {
+for (const tag of jours()) {
   console.log(`\n===== ${tag} =====`);
   const t0 = Date.now();
   const a = await voie(tag, "einsatzleiter", "schicht");
