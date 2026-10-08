@@ -2773,7 +2773,7 @@ export const GESTE = {
       // m01 sur une Schicht du Probekasten BE-EL2. Un conge de la campagne
       // n est jamais decide ici, meme « du cote qui ne bouge rien » : la
       // reprise efface le motif et le nom du decideur d origine.
-      const istHubFall = (k) => String(k.texte || "").includes("M01 Jonas Weber") && /BE-EL2/.test(String(k.texte || ""));
+      const istHubFall = (k) => String(k.texte || "").includes("Jonas Weber") && /BE-EL2/.test(String(k.texte || ""));
       const auf = (lu.offen || []).find((k) => k.kannEntscheiden && istHubFall(k));
       if (!auf) {
         const fremde = (lu.entschieden || []).filter((z) => z.rueckweg).length;
