@@ -31,6 +31,10 @@ import { frageStellen, frageSchluessel, FRAGEN, ansichtFuerFrage } from "../../.
 // SMART §7.3 (07.10.2026) — le relais entre profils, et le livre qui l'envoie.
 import { relaisVorschlagen, relaisAlsAuftrag, istRelaisAntwort } from "../../../lib/assistent/staffelstab.js";
 import { auftragAusfuehren } from "../../../lib/assistent/auftragLauf.js";
+// Wortlaut 455, lot F (concept Planungsassistent §9) : « Plane Hanau am Montag … »
+// ouvre le brouillon du Planungsassistent, une seule vérité, deux entrées.
+import { planSatz } from "../../../lib/planung/planSatz.js";
+import { satzAblegen } from "../../../lib/planung/satzPost.js";
 import { formulieren } from "../../../lib/assistent/formulierung.js";
 import { gesteAusfuehren } from "../../../lib/assistent/geste.js";
 // LOT F et LOT M (02.10.2026, clause 340) — la liste des travaux et le retour
@@ -589,6 +593,16 @@ export default function AssistentFrage({
                 spricht={spricht === x.id} onLesen={() => lesen(x)} onVorschlag={vorschlag} onGeste={ausfuehren}
                 onKorrektur={(neu) => stellen(neu)}
                 relais={relaisFuer(x)} onRelais={relaisSenden} />
+              {/* Wortlaut 455, lot F (§9) : une phrase « Plane … » se reconnaît ici
+                  et s'ouvre dans le Planungsassistent, en brouillon. Le geste
+                  ne paraît que si l'hôte donne la porte de navigation. */}
+              {!x.briefing && tueren && typeof tueren.gehZu === "function" && planSatz(x.text).erkannt ? (
+                <div className="ja-gesten" data-anker="assistent.plan-satz">
+                  <button type="button" className="ja-btn ja-btn-stark" data-anker="assistent.plan-satz-oeffnen"
+                    onClick={() => { if (satzAblegen(x.text)) tueren.gehZu({ view: "plan" }); }}>
+                    {tt("Im Planungsassistenten als Entwurf öffnen")}</button>
+                </div>
+              ) : null}
               {/* LOT M — le retour se pose sous une REPONSE, jamais sous un
                   refus ni sous une question de precision : on ne demande pas
                   si une porte fermee a ete utile. L indicateur ne parait que

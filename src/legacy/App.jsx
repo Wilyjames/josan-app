@@ -6916,6 +6916,21 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   //  donnees maison, puis `schichtKosten` (U5.1) qui juge. La regle vit dans
   //  le module, pas dans ce fichier.
   // ============================================================
+  // Wortlaut 455, lot F : les Schichten évaluées de la semaine, UNE fabrique
+  // pour le bandeau « Optimierbar » et pour l'onglet Einstellungen du
+  // Planungsassistent (les réparations par responsable) : deux copies
+  // divergeraient au premier poste ajouté.
+  const optimierSchichten=()=>{const schichten=[];
+    ((week&&week.blocks)||[]).forEach((b,bi)=>{if(!b)return;
+      for(let d=0;d<7;d++){
+        const D=(b.days&&b.days[d])||{};
+        if(!(clean(D.uhrzeit)||clean(D.kunde)||clean(D.anr)))continue;
+        const tk=tagesKosten(b,d,dayDate(week.monday,d));
+        if(!tk)continue;
+        schichten.push({ref:`${clean(b.titles&&b.titles[d])||clean(D.kunde)||`#${bi+1}`} · ${tt(DAYS_S[d])}`,
+          kosten:tk.kosten,bi,d,dd:dayDate(week.monday,d),addr:b.addr,team:tk.team});
+      }});
+    return schichten;};
   const tagesKosten=(b,d,dd)=>{
     const team=(b.pers||[]).filter(p=>{const pd=p.perDay[d];
       return clean(pd.gemeldet)||clean(pd.abgerechnet)||clean(pd.funktion);});
@@ -7307,6 +7322,26 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
   const strategie=baremHeute.strategie||STRATEGIE.AUSGEWOGEN;
   const gewichte=useMemo(()=>gewichteFuer(strategie,baremHeute.aktiv&&baremHeute.aktiv.gewichte),
     [strategie,baremHeute]);
+  // Wortlaut 455, lot F : le choix de l'ordre des propositions, UNE porte pour
+  // le sélecteur sous le plan et pour l'onglet Einstellungen du
+  // Planungsassistent (concept §3.3). Le corps est celui d'hier, déplacé.
+  const strategieWaehlen=(v)=>{if(nurLesen)return;
+            // « Personnalise » N ENREGISTRE RIEN tout de suite : il ouvre
+            // l editeur. Enregistrer un bareme vide au moment du choix
+            // ecraserait le bareme courant par des poids que personne n a
+            // encore saisis — et l historique porterait un changement que son
+            // auteur n a pas voulu.
+            if(v===STRATEGIE.BENUTZERDEFINIERT){setBaremOffen(true);return;}
+            // ON ENREGISTRE LE GESTE, pas seulement son effet. `baremWechsel`
+            // refuse sans auteur ni date — « un classement qui change sans
+            // qu'on puisse dire qui l'a decide n'est pas defendable devant la
+            // personne qu'il declasse ». On ne contourne pas ce refus.
+            baremRepository.wechseln({nach:{strategie:v,gewichte:gewichteFuer(v)},
+              wer:drole||"dispo",abIso:isoDay(new Date())},drole||"dispo")
+              // 01.10.2026 · clause 306 ② : le geste DIT ce qu il a fait.
+              .then(r=>{if(!r.ok)toast(tt("Die Auswahl wurde nicht gespeichert"),"warn");
+                else toast(tt("Gespeichert")+": "+tt(STRATEGIE_LABEL[v]),"ok");})
+              .catch(err=>console.warn("[barem]",err));};
   const[baremOffen,setBaremOffen]=useState(false);
   const[adrOffen,setAdrOffen]=useState(false);
   // U1.2 — LE CONTEXTE DE PLANIFICATION, CONSTRUIT UNE FOIS.
@@ -10805,7 +10840,19 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
            panneau garde alors la phrase. */
         if(monatSperrt(werte.d))return false;
         const idx=week.blocks.length;mut(w=>w.blocks.push(block));kastenAngelegt(idx);return true;}}
-      onKastenOeffnen={(bi)=>openKasten(bi)}/>
+      onKastenOeffnen={(bi)=>openKasten(bi)}
+      /* Wortlaut 455, lot F (concept §3.3, V5 §7.4.3 et §7.4.4) : l'onglet
+         Einstellungen reçoit la matrice LUE (null tant qu'elle ne l'est pas),
+         la porte du choix de l'ordre, les réparations de la semaine (calculées
+         à l'ouverture, par la même fabrique que « Optimierbar »), la porte de
+         navigation et le relais vers le responsable (la porte `sende`). */
+      einstellungen={{matrix:distQ.data||null,strategie,
+        onStrategie:nurLesen?null:strategieWaehlen,
+        reparaturen:()=>reparaturenListe(optimierbareSchichten(optimierSchichten()).nichtBewertbar),
+        onZiel:oeffneZiel?(ansicht)=>oeffneZiel({view:ansicht}):null,
+        relais:nurLesen?null:{profil:drole||null,
+          akteur:(()=>{const a=verlaufAkteur();return a&&a.name?{name:a.name,rolle:drole||null}:null;})(),
+          tueren:{sende:(n)=>notificationsRepository.sende(n),logEreignis}}}}/>
     {(()=>{
       const b=baremAnzeige(baremHistorie,isoDay(new Date()),tt);   // meme source que `strategie`
       const dernier=baremHistorie.length?baremHistorie[baremHistorie.length-1]:null;
@@ -10827,23 +10874,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
             pourrait desserrer un verrou ne serait pas une strategie, ce
             serait une derogation — et une derogation se signe. */}
         <select className="k2-in" value={strategie}
-          onChange={e=>{const v=e.target.value;
-            // « Personnalise » N ENREGISTRE RIEN tout de suite : il ouvre
-            // l editeur. Enregistrer un bareme vide au moment du choix
-            // ecraserait le bareme courant par des poids que personne n a
-            // encore saisis — et l historique porterait un changement que son
-            // auteur n a pas voulu.
-            if(v===STRATEGIE.BENUTZERDEFINIERT){setBaremOffen(true);return;}
-            // ON ENREGISTRE LE GESTE, pas seulement son effet. `baremWechsel`
-            // refuse sans auteur ni date — « un classement qui change sans
-            // qu'on puisse dire qui l'a decide n'est pas defendable devant la
-            // personne qu'il declasse ». On ne contourne pas ce refus.
-            baremRepository.wechseln({nach:{strategie:v,gewichte:gewichteFuer(v)},
-              wer:drole||"dispo",abIso:isoDay(new Date())},drole||"dispo")
-              // 01.10.2026 · clause 306 ② : le geste DIT ce qu il a fait.
-              .then(r=>{if(!r.ok)toast(tt("Die Auswahl wurde nicht gespeichert"),"warn");
-                else toast(tt("Gespeichert")+": "+tt(STRATEGIE_LABEL[v]),"ok");})
-              .catch(err=>console.warn("[barem]",err));}}
+          onChange={e=>strategieWaehlen(e.target.value)}
           title={tt("Ändert nur die Reihenfolge der Vorschläge — nie die Sperren")}>
           {/* 01.10.2026 · clause 306 ①③ : la liste vient de la logique
               (`STRATEGIE_REIHENFOLGE`), six choix en phrases de metier. Le
@@ -10934,16 +10965,7 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         s'ecrivent autrement.
         ============================================================ */}
     {(()=>{
-      const schichten=[];
-      (week.blocks||[]).forEach((b,bi)=>{if(!b)return;
-        for(let d=0;d<7;d++){
-          const D=(b.days&&b.days[d])||{};
-          if(!(clean(D.uhrzeit)||clean(D.kunde)||clean(D.anr)))continue;
-          const tk=tagesKosten(b,d,dayDate(week.monday,d));
-          if(!tk)continue;
-          schichten.push({ref:`${clean(b.titles&&b.titles[d])||clean(D.kunde)||`#${bi+1}`} · ${tt(DAYS_S[d])}`,
-            kosten:tk.kosten,bi,d,dd:dayDate(week.monday,d),addr:b.addr,team:tk.team});
-        }});
+      const schichten=optimierSchichten();
       if(!schichten.length)return null;
       const o=optimierbareSchichten(schichten);
       const rep=reparaturenListe(o.nichtBewertbar);
@@ -11316,13 +11338,16 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         qu'on sache ce qui ne passera pas avant de cliquer, pas apres. */}
     {!nurLesen&&(()=>{
       if(!sim){
-        return(<div className="geld-banner no-print reihe">
-          <b>{tt("Simulation")}</b>
+        // Wortlaut 455, lot F (V5 SMART V2 §7.4.3) : la simulation est un mode
+        // nommé « Zwilling », avec son bandeau, sa date de fin et ses cinq
+        // interdits écrits dessus. La logique (simulationMarkieren) est la même.
+        return(<div className="geld-banner no-print reihe" data-anker="planung.zwilling">
+          <b>{tt("Zwilling")}</b>
           <span className="fns" style={{color:C.slate}}>{tt("aus — Änderungen wirken sofort")}</span>
-          <button className="linkbtn" onClick={()=>setSim(simulationAnlegen({
+          <button className="linkbtn" data-anker="planung.zwilling-starten" onClick={()=>setSim(simulationAnlegen({
             angelegtAm:isoDay(new Date()),
             gueltigBis:isoDay(new Date(Date.now()+7*86400000)),wer:drole||""}))}>
-            {tt("Simulation starten")}</button>
+            {tt("Zwilling starten")}</button>
         </div>);
       }
       const m=simulationMarkieren(sim,{heute:isoDay(new Date())});
@@ -11336,8 +11361,11 @@ function PlanEdit({data,week,wi,updateWeek,addWeek,copyWeek,hinweise,setHinweise
         tuer:(ma,tag)=>tuer(ma,dayDate(week.monday,tag)),
       }));
       return(<div className="geld-banner no-print reihe" style={{border:`2px dashed ${m.abgelaufen?C.red:"#B0893C"}`}}>
-        <b style={{color:m.abgelaufen?C.red:"#B0893C"}}>🧪 {tt(m.marke)}</b>
+        <b style={{color:m.abgelaufen?C.red:"#B0893C"}} data-anker="planung.zwilling-an">🧪 {tt("Zwilling")}</b>
         <span className="fns" style={{color:C.slate}}>{tt(m.hinweis)}</span>
+        {sim.gueltigBis&&<span className="wchip" title={tt("Der Zwilling endet an diesem Tag")}>{tt("bis")} {dateLabel(new Date(`${sim.gueltigBis}T12:00:00`))||sim.gueltigBis}</span>}
+        <span className="fns" data-anker="planung.zwilling-verbote" style={{flexBasis:"100%",color:C.slate}}>
+          {tt("Im Zwilling: keine Benachrichtigung, keine Bestätigung zurückgesetzt, keine Unterkunft reserviert, kein Planungsfall, nichts beim Kraftstoff.")}</span>
         <span className="wchip">{`${sim.aktionen.length}× ${tt("Änderung")}`}</span>
         <span className="fns" style={{color:C.slate}}>{uebernahmeBericht(plan,tt)}</span>
         {plan.veraltet.map((v,i)=>(<span key={"v"+i} className="wchip amber"
