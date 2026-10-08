@@ -8855,3 +8855,28 @@ Sécurisée sans être pénible : sécurité forte, mais sans multiplier inutile
    Schicht, Zeiterfassung, Dokumente, Anträge, Chat, etc.), chaque vidéo
    courte et close sur son thème ; la première, « Start », brève. Les rendus
    en cours (DE Teil 3, TR) s'arrêtent : ils reproduiraient le défaut.]
+
+« fait tout les films video avecfabie 5.1..prend les captures premium et rafiner...le tel doit etre moderne...la disposition de l app raffiner et moderne...premim chic » (08.10.2026, Wilfrid, CEO, à 9 h 36, dans la fenêtre de coordination, confirmation de 492)
+
+[→ (493) TOUS LES FILMS VIDÉO SE FONT AVEC FABLE 5.1 ; LES CAPTURES SONT
+   PREMIUM ET RAFFINÉES ; LE TÉLÉPHONE MONTRÉ EST MODERNE ; LA DISPOSITION DE
+   L'APP À L'ÉCRAN EST RAFFINÉE ET MODERNE, PREMIUM, CHIC. Reçu le
+   08.10.2026. Exécution : le lot du film passe de la fenêtre vidéo à un agent
+   Fable 5.1 lancé par la coordination, qui reprend les scripts existants
+   (scripts/handbuch/video-bilder.mjs, output/video-mitarbeiter : drehbuch.json,
+   captures.json, bilder, scènes, voix) mais refait les captures sur l'app en
+   ligne (index-Ciki54au.js, cockpit 489, portrait 474, tête Mitarbeiter
+   redessinée 443 et 447, démo 484), au vrai cadre d'un téléphone moderne,
+   nettes (échelle 3), sans flou ni voile qui ternit l'écran, sans bandeau de
+   test, avec des données de démo pleines ; une planche de six à huit
+   captures est soumise à Wilfrid pour son oui avant tout montage ; puis une
+   vidéo par thème, la première « Start » brève, livrées en téléchargement dans
+   la fenêtre de coordination (491). Constat de la coordination sur les
+   images refusées : les captures datent de 4 h du matin, avant le portrait
+   474 et la tête Mitarbeiter redessinée ; le téléphone est petit dans le
+   cadre, l'écran est assombri par le halo au point que l'app paraît terne,
+   et l'ancienne tête « GUTEN MORGEN » dense y apparaît encore.]
+
+« non le menu en bas du tel n es pas ok » (08.10.2026, Wilfrid, CEO, à 9 h 40, dans la fenêtre de coordination, devant les captures du film : la barre du bas du Mitarbeiter, Heute, Plan, Stunden, Chat, Material, Anträge, Profil)
+
+[→ (494) LE MENU DU BAS DU TÉLÉPHONE (LA BARRE DES ONGLETS DU MITARBEITER) N EST PAS BON. Reçu le 08.10.2026. Sur les captures refusées, la barre est coupée aux deux bords (« ute », « fil ») et serrée à sept entrées ; à vérifier sur l app en ligne à 360, 375 et 412 px avant de trancher si c est la capture ou l app. Lu avec 443 (menu mobile moins dense), 447 (compte Mitarbeiter redessiné) et 476 (respiration du menu).]
