@@ -19891,4 +19891,107 @@ div.amp-warn{display:flex;align-items:center;gap:var(--sp-2);flex-wrap:wrap}
 }
 /* ---- fin WORTLAUT 455 LOT D ---- */
 
+
+/* ============================================================
+   WORTLAUT 474 . 08.10.2026 - LE TELEPHONE EN PORTRAIT, LE WOCHENPLAN
+   D ABORD. « C est quoi ca? L application n est pas responsive lorsque le
+   telephone est en mode vertical.. » (Wilfrid, 4 h 12, capture sombre du
+   Wochenplan KW 42 : les panneaux de la Dispo empiles en pleine hauteur,
+   un geste dore plein, la grille plusieurs ecrans plus bas).
+   L ordre vit dans le composant (lib/planung/dispoReihenfolge.js) : au
+   telephone la recherche et la grille d abord, puis les gestes de la
+   semaine, puis LA RANGEE DES DEPLIANTS (.dispo-falten), une ligne par
+   panneau : titre en petite capitale, compte a droite, chevron. Ouvert, un
+   panneau est borne en hauteur et defile a l interieur (442, 457), avec la
+   barre fine et le voile de fin de la maison (443). Le panneau perd son
+   cadre dans le depliant (plus de cadre dans le cadre, 447) et son titre
+   double. Le Planungsassistent est une ligne de la meme rangee : elle ouvre
+   son tiroir (.pa2-auf), ou vit alors « Woche vorschlagen ».
+   Ces classes ne naissent qu au telephone (le composant ne les rend pas au
+   bureau) : rien ici ne touche le bureau.
+   Jetons seulement : aucune couleur en dur, aucune regle forcee, aucune
+   graisse au-dessus de 800. AUCUN ACCENT GRAVE : styles.js est un GABARIT.
+   ============================================================ */
+.dispo-falten{display:flex;flex-direction:column;min-width:0;margin:var(--sp-4) 0 var(--sp-3);
+ background:var(--flaeche);border:1px solid var(--linie-weich);border-radius:var(--r-m);
+ box-shadow:var(--sh-1);overflow:hidden}
+.dispo-falten>.dispo-falte,.dispo-falten>.pa2.pa2-zeile{border-top:1px solid var(--linie-weich);margin-top:-1px;min-width:0}
+.dispo-falte-kopf{display:flex;align-items:center;gap:var(--sp-3);min-height:48px;padding:0 var(--sp-4);
+ list-style:none;cursor:pointer;color:var(--tinte);-webkit-tap-highlight-color:transparent;
+ transition:background var(--tr-fix)}
+.dispo-falte-kopf::-webkit-details-marker{display:none}
+.dispo-falte-kopf::marker{content:""}
+.dispo-falte-kopf:active{background:var(--flaeche-tief)}
+.dispo-falte-kopf:focus-visible{outline:2px solid var(--fokus);outline-offset:-2px}
+.dispo-falte-titel{flex:1 1 auto;min-width:0;text-align:left;font-size:var(--t-mikro);font-weight:var(--fw-text);
+ letter-spacing:.1em;text-transform:uppercase;color:var(--tx-muted);overflow-wrap:break-word}
+.dispo-falte-zahl{flex:none;font-size:var(--t-klein);font-weight:var(--fw-stark);
+ font-variant-numeric:tabular-nums;color:var(--tinte)}
+.dispo-falte-pfeil{flex:none;width:1em;text-align:center;color:var(--tx-muted);font-size:var(--t-text);line-height:1;
+ transition:transform var(--tr-fix)}
+.dispo-falte[open]>.dispo-falte-kopf .dispo-falte-pfeil{transform:rotate(90deg)}
+.dispo-falte[open]>.dispo-falte-kopf .dispo-falte-titel{color:var(--tinte)}
+/* Un panneau qui ne rend rien ne laisse pas de ligne vide. */
+.dispo-falte:has(>.dispo-falte-koerper:empty){display:none}
+.dispo-falte-koerper{max-height:min(56vh,480px);overflow-y:auto;overscroll-behavior:contain;
+ padding:var(--sp-1) var(--sp-4) var(--sp-5);scrollbar-width:thin;scrollbar-color:var(--linie-stark) transparent;
+ -webkit-mask-image:var(--voile-fin);mask-image:var(--voile-fin)}
+.dispo-falte-koerper>.geld-banner,.dispo-falte-koerper>.geld-banner.reihe{margin:0;padding:0;border:0;border-radius:0;
+ background:none;box-shadow:none;animation:none}
+[data-theme=dark] .dispo-falte-koerper>.geld-banner,[data-theme=dark] .dispo-falte-koerper>.geld-banner.reihe{background:none;border:0}
+.dispo-falte-koerper>.geld-banner>b:first-child:not([data-anker]){display:none}
+.dispo-falte-koerper>.jd-band{margin:0;padding:0;border:0;border-radius:0;box-shadow:none;background:none}
+.dispo-falte-koerper>.jd-band>.jd-kopf{display:none}
+.dispo-falte-koerper>.card.ja{margin:0;padding:0;border:0;box-shadow:none;background:none}
+/* Le Planungsassistent : une ligne de la rangee, qui ouvre son tiroir. */
+.pa2.pa2-zeile{margin-bottom:0;padding:0;border-left:0;border-right:0;border-bottom:0;border-radius:0;
+ background:none;box-shadow:none;gap:0}
+.pa2-zeile>.pa2-kopf{display:block}
+.pa2-zeile .pa2-griff.dispo-falte-kopf{display:flex;width:100%;justify-content:flex-start;border:0;border-radius:0;
+ background:none;font-size:inherit;font-weight:var(--fw-text)}
+.pa2-zeile .pa2-zahl.dispo-falte-zahl{min-width:0;height:auto;padding:0;border-radius:0;background:none;
+ font-size:var(--t-klein);font-weight:var(--fw-stark)}
+@media screen and (max-width:620px){
+ /* Aucun geste dore plein au telephone : le geste qui fait le travail est
+    le seul plein, a l encre, comme dans la bande Josan (LA FINITION). */
+ .pa2-btn-stark{background:var(--tinte);border-color:var(--tinte);color:var(--flaeche);font-weight:var(--fw-text)}
+ .pa2-btn-stark:disabled{opacity:.5}
+ .pa2-tiroir-geste{display:flex;padding-top:var(--sp-2)}
+ .pa2-tiroir-geste>.pa2-btn{flex:1 1 auto}
+}
+@media (prefers-reduced-motion:reduce){
+ .dispo-falte-pfeil,.dispo-falte-kopf{transition:none}
+}
+/* LES AUTRES ECRANS, AU TELEPHONE EN PORTRAIT (releve du 08.10.2026,
+   docs/AUTOPILOT/RESPONSIVE-474/RELEVE.md).
+   a. La barre des semaines (.wp) : son plancher de 320 px, pose pour le
+      bureau, poussait le bouton « semaine suivante » hors de l ecran a 360
+      et 375 px (bord droit a 430 px). Au telephone le choix prend la place
+      LIBRE et s ellipse ; son title dit la semaine en entier.
+   b. Le nom de la Baustelle dans sa bande ouvre le Kasten : 44 px au pouce
+      (il en avait 18).
+   c. Material, les engpasses : le nom gardait 59 px a cote de « nicht im
+      Lagerbestand angelegt » ; au telephone la ligne se replie et le nom
+      se lit en entier.
+   d. Les gestes repetes d une liste ne sont plus des aplats d or : le
+      « Oeffnen » de chaque tache du Kompass (Lage, Zahlen-Cockpit), le
+      « Festhalten » de chaque cas d Unterkunft, le « ok » de chaque ligne
+      des Statistik-Zuordnungen, l envoi de chaque jour de Material. Ils
+      prennent la voix de la finition : le geste qui fait le travail est
+      plein, a l encre. Le geste principal unique d une page garde l or de
+      la maison (LA FINITION, 423). */
+@media screen and (max-width:620px){
+ .wp .jw{min-width:0}
+ .wp .jw .jw-wert{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+ .wm-linien .wm-band .wm-zl{min-height:var(--tap);align-items:center}
+ .mat-engpass-zeile{flex-wrap:wrap;row-gap:0}
+ .mat-engpass-zeile>b{flex:1 1 60%;white-space:normal;overflow-wrap:break-word}
+ .kp-akt>.btn-prim,.mat-msg>.btn-prim.sendbtn,.stk .btn.ok,
+ [data-anker="unterkunft-entscheidung.fall.festhalten"].btn-prim,[data-anker="unterkunft-entscheidung.fall.schritt.weiter"].btn-prim,
+ [data-theme=dark] .kp-akt>.btn-prim,[data-theme=dark] .mat-msg>.btn-prim.sendbtn,[data-theme=dark] .stk .btn.ok,
+ [data-theme=dark] [data-anker="unterkunft-entscheidung.fall.festhalten"].btn-prim,[data-theme=dark] [data-anker="unterkunft-entscheidung.fall.schritt.weiter"].btn-prim{
+  background:var(--tinte);border-color:var(--tinte);color:var(--flaeche);box-shadow:none}
+}
+/* ---- fin WORTLAUT 474 ---- */
+
 `;
