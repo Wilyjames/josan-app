@@ -165,6 +165,10 @@ Chacun porte ses quatre états, et ils se lisent tous dans le même langage.
 | focus visible | `outline: 2px solid var(--fokus)` avec `outline-offset: 2px`, **jamais** `outline: none` |
 | désactivé | `opacity: .45`, aucun mouvement, `cursor: not-allowed`, et le `title` **obligatoire** qui dit pourquoi |
 
+**Un geste principal se dit par l'encre, pas par l'or pâle** (08.10.2026, clause 444 ②). La bande de Josan l'a tranché le 07.10 (clause 423) : dans une rangée de gestes, celui qui fait le travail est le **seul** plein, et il est plein à l'encre — `background: var(--tinte)`, `color: var(--flaeche)`. Les autres restent sur une surface pleine avec leur filet. La carte des Entscheidungen portait encore l'ancienne façon, un bouton d'or pâle parmi quatre boutons en creux : la clause 311 lui avait demandé un seul geste principal, et elle l'avait, mais l'écart entre lui et les autres ne se voyait pas. L'or pâle contre du transparent se distingue mal ; l'encre contre une surface se distingue toujours. `.ef-btn` et `.ef-btn-stark` citent donc `.jd-g` et `.jd-g-tun` — **deux écrans qui font le même geste le dessinent pareil**, et le commentaire qui défendait l'encre sombre de l'or (4,66:1 contre 3,24:1) ne s'applique plus : ce bouton n'est plus en or, et son rapport s'inverse au lieu de se dégrader, parce que `--tinte` et `--flaeche` échangent leurs valeurs d'un thème à l'autre.
+
+**Un cadre dans une carte se dit par un trait, pas par une seconde surface.** `.ef-box`, `.ef-betroffen` et `.ef-hinweis` empilaient trois lavis de gris dans une carte qui en était déjà une. Ils prennent le filet beige `--linie-stark` (`#E2D9C8` en clair), celui dont le dossier marque son Warum.
+
 `.btn-danger` mérite son mot : une action qui détruit se lit **avant** le clic, par un liseré et une encre de statut, jamais par un aplat rouge qui crie. Fond `--st-gefahr-fl`, encre `--st-gefahr`, soit 5,82 en clair et 7,63 en sombre.
 
 ### Les pastilles de statut
@@ -301,6 +305,12 @@ Ce qu'il prouve, sur les valeurs **lues** dans la feuille construite : que chaqu
 Ce qu'il ne peut pas prouver, et qui n'est donc **pas** vert tant qu'un œil ne l'a pas vu : un banc n'est pas un navigateur. Il ne rend aucun pixel, il ne connaît pas la largeur d'un glyphe, il ne sait pas si un texte tient dans sa boîte, il ne sait pas si un écran est beau, il ne voit ni la densité réelle ni l'alignement optique. Le résolveur ignore par ailleurs les combinateurs de frères, `~` et `+` : une règle ignorée ne peut que **rater** une mise en forme, jamais en inventer une, donc il peut crier à tort mais ne peut pas taire un défaut.
 
 La preuve d'écran reste due : c'est le sweep premium de P4, à 375, 768 et 1280 px, en clair et en sombre, écran par écran et profil par profil, relu à l'œil avant toute mise en ligne.
+
+### Un plafond vit à deux endroits, et baisser l'un sans l'autre laisse un rouge
+
+Relevé le 08.10.2026, et la faute est de l'auteur de ce paragraphe. La charte du menu a fait descendre deux plafonds : les couleurs en dur de 1 761 à 1 760 (la barre de défilement peinte deux fois, dont une en dur, dans `8a6ddb4e9`) et les dégradés de 183 à 180 (trois dégradés **morts**, recouverts par l'écriture qui gagnait, partis dans `0f7439392` puis à la fusion `39009522c`). **Ce document a suivi les deux ; le banc qui les mesure, `p2.phasec-premium`, est resté à 1 761 et 183.** Il comparait avec `toBe`, donc il était rouge depuis le matin, et son auteur ne le voyait pas : il avait mesuré la feuille sans relancer le banc.
+
+La leçon n'est pas « remesurer », elle est déjà écrite trois fois au-dessus. Elle est : **un plafond n'a pas un domicile, il en a deux**, le document qui l'explique et le banc qui le tient. Un chiffre corrigé dans la prose et pas dans l'assertion ne laisse pas un document en retard — il laisse un rouge, et il le laisse chez le prochain qui lancera la suite. Quand un plafond bouge, les deux bougent dans le même commit, et la mesure est reprise commit par commit pour nommer celui qui a retiré quoi, parce qu'un plafond se réécrit avec sa raison et pas avec un souvenir.
 
 ## 12. La coque, et pourquoi la barre latérale ne suit pas le thème
 
