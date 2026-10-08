@@ -357,7 +357,15 @@
   "470": "FENSTER-Koordination (Kette 7 startet, sobald Kette 6 fertig ist, mit der Eingangstuer im Staging)",
   "471": "FENSTER-Koordination (die Roten der Kette 6 werden korrigiert, die Kette deployt)",
   "472": "FENSTER-Koordination (Los H der Seitenabdeckung bremst kein Deployment, es geht in der letzten Kette mit)",
-  "473": "FENSTER-Koordination (Los H2: die Seitenabdeckung geht auf 100 %, fehlende Bildschirme entstehen)"
+  "473": "FENSTER-Koordination (Los H2: die Seitenabdeckung geht auf 100 %, fehlende Bildschirme entstehen)",
+  "474": "FENSTER-Koordination (das Telefon im Hochformat: die App ist responsive)",
+  "475": "FENSTER-Koordination (bei der Unterschrift sehen SAKRA und Bauüberwacher das Dokument; kein Fenster Dokument)",
+  "476": "FENSTER-Koordination (die Atmung des Menues ist angenommen, die Charta des Menues geschlossen; kein Fenster Menue)",
+  "477": "FENSTER-Koordination (Benachrichtigungssystem und Migrationen pruefen, verbessern wenn noetig)",
+  "478": "FENSTER-Koordination (die Seitenabdeckung ist nicht in Kette 7, sie geht in eigener Kette)",
+  "483": "FENSTER-Koordination (jede Kette deployt auch in Produktion, die Koordination geht weiter)",
+  "484": "FENSTER-Koordination (Kette 8: die Demodaten fuer alle Funktionen, die Demo erklaert die ganze App)",
+  "485": "FENSTER-Koordination (Kette 8 die Demodaten, Kette 9 die Seitenabdeckung)"
  },
  "defekte": {
   "n339": "R23",

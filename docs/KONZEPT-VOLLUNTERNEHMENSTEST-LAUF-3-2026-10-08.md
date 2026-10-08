@@ -140,6 +140,12 @@ Les recettes à écrire ou à câbler, par écran nouveau, avec le profil et le 
 
 Les familles de septembre (Schicht, Bestätigung, Durchführung, absences, Büro, Material, Kraftstoff, Vorschuss, Kfz-Kosten, Rechnungen, couche vivante) se rejouent par leurs recettes sans changement, sauf celles dont l'écran a changé : la recette `rz-el-schicht` et `rz-ma-schicht` lisent la nouvelle grille (ancres `wm-zl`, `kasten.spur-F/T/S/N`, `kasten.tag-duplizieren`), `rz-el-durchfuehrung` relit l'Ist dans la Zeiterfassung, `rz-lnb-ln` passe par le Postfach et la signature.
 
+### 5 bis. La structure de toute l'app : 1 300 éléments, chacun un geste ou un motif
+
+Wilfrid, 08.10 : « dans le test de simulation il doit y avoir toutes les nouvelles fonctions, structure toute l'app et vérifie si tu n'as rien oublié ». La couverture des 644 fonctions ne suffit pas : elle ne connaît que ce qu'on lui a déclaré. L'outil `scripts/v10/kampagne/app-struktur.mjs` lit l'app dans six sources indépendantes (vues du menu par profil, onglets du Mitarbeiter, registre P5 des écrans, fonctions de la couverture, composants d'écran, clauses depuis la 195) et écrit `docs/AUTOPILOT/VT2609/APP-STRUKTUR-LAUF-3.json`. Le 08.10 : 1 300 éléments, dont 68 vues, 15 onglets, 51 écrans du registre, 688 fonctions, 183 composants et 295 clauses ; 661 portes au Gate Sweep.
+
+La règle : chaque élément reçoit dans le Drehbuch un geste (champ `deckt`) ou un motif écrit dans une liste fermée (`prozess`, `banc`, `ausgeschlossen`, `teil-von`). `deckung-plan.mjs` refuse le départ tant qu'un élément n'a ni l'un ni l'autre. La carte, et la liste de ce que ce concept avait oublié (dix-neuf écrans, une centaine de fonctions nées de clauses sans écran inscrit, des vues du menu), est dans `docs/AUTOPILOT/VT2609/APP-STRUKTUR-LAUF-3.md`. Trois ajouts en découlent : la semaine du 30.11 entre dans le Wochenplan par l'import Excel d'un classeur tiré du monde ; une passe d'expérience par profil à l'acte 3 (téléphone vertical, mode sombre, police à 140 %) ; la session de 25 minutes testée une fois au temps réel.
+
 ## 6. La transversalité : quatorze chaînes, chacune de bout en bout
 
 Une chaîne est une suite de gestes sous plusieurs profils où **un même fait traverse les modules**, et où chaque maillon se relit chez le suivant. Les douze chaînes K1 à K12 du test ultime (`docs/TEST-ULTIME-KETTEN.md`) restent la carte ; les quatorze ci-dessous les réécrivent pour l'app d'aujourd'hui, avec leur point de mesure.
