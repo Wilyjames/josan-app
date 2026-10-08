@@ -99,7 +99,12 @@ const ligne = {
   teile: { statistiker: "rz-abschluss-sperre", unterkunft: "rz-uk-monatssperre", sol: "_vt2609-schnappschuss.mjs (lecture seule)" },
   text: TEXT, statut, grund, lu, assertions: [], zeit: new Date().toISOString(),
 };
-const registre = join(REPO, "docs/AUTOPILOT/VT2609/BEWEIS-2026-10-04.jsonl");
+// 08.10.2026 (LAUF 3, §4 de l'orchestre) — le registre du 04.10 appartient au
+// lauf 2 (clos) ; il a été archivé par git mv dans PROBE/LAUF-2-2026-09-11/.
+// Cet outil visait un geste déjà clos de ce lauf-là ; son chemin suit
+// l'archive pour qu'un relancement accidentel n'invente pas un second
+// fichier BEWEIS-2026-10-04.jsonl à la racine, confondu avec le lauf 3.
+const registre = join(REPO, "docs/AUTOPILOT/VT2609/PROBE/LAUF-2-2026-09-11/BEWEIS-2026-10-04.jsonl");
 const bisher = existsSync(registre) ? readFileSync(registre, "utf8").split("\n").filter(Boolean).map((l) => { try { return JSON.parse(l); } catch { return null; } }).filter(Boolean) : [];
 const letzte = [...bisher].reverse().find((l) => l.id === ID);
 console.log(`parties : ${Object.entries(teile).map(([k, t]) => `${k}=${t.statut}`).join(" ")}`);
