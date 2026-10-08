@@ -35,7 +35,9 @@ const log = (...a) => console.log(...a.map((x) => (typeof x === "string" ? x : J
 
 /** Dans la page : l etat d une liste, cherchee par le selecteur de son bouton. */
 const LESEN = (sel) => {
-  const w = document.querySelector(sel);
+  // Le premier bouton VISIBLE du selecteur : au telephone, la liste de la
+  // langue de la barre du haut est masquee et celle du tiroir prend le relais.
+  const w = [...document.querySelectorAll(sel)].find((e) => e.getBoundingClientRect().width > 0) || null;
   if (!w) return { da: false };
   const id = w.getAttribute("aria-controls");
   const blatt = id ? document.getElementById(id) : null;
@@ -86,21 +88,37 @@ const SCHIRME = [
       await page.goto(BASE + "/?dev=ma" + (demoMid ? "&mid=" + encodeURIComponent(demoMid) : ""), { waitUntil: "domcontentloaded", timeout: 120000 });
       await page.waitForSelector(".jw.mbt-lang, .jw.lang-sel, [data-anker^='ma-tab-']", { timeout: 60000 }).catch(() => {});
       await warte(1500);
+      // Au telephone, la banniere d anniversaire de la demo (.bday-banner)
+      // couvrait la barre du haut et prenait le doigt : mesure du 08.10,
+      // « unterDemFinger: DIV.bday-banner ». Elle n est pas la liste ; on
+      // l ote pour mesurer la liste, et on le dit.
+      await page.evaluate(() => { const b = document.querySelector(".bday-banner"); if (b) b.remove(); });
+      // Au telephone la liste de la langue vit au pied du tiroir ☰ : on l ouvre.
+      const breit = await page.evaluate(() => innerWidth);
+      if (breit < 600) { await page.evaluate(() => { const b = document.querySelector(".burger"); if (b) b.click(); }); await warte(900); }
     } },
   { name: "kosten-wirkung", titel: "La Wirkung de la Kosten-Zuordnung (Statistik)",
     sel: ".jw.ki-wahl .jw-knopf:not(:disabled)",
+    // Cette liste ouvre une QUESTION (frage : « Kostenmodell ändern? ») et ne
+    // pose la valeur qu apres le oui ; la sonde repond oui, comme la personne.
+    bestaetigen: async (page) => {
+      await page.waitForSelector(".frage-bg button, .modal-bg button", { timeout: 8000 }).catch(() => {});
+      const ok = await page.evaluate(() => {
+        const dlg = document.querySelector(".frage-bg") || document.querySelector(".modal-bg");
+        if (!dlg) return false;
+        const b = [...dlg.querySelectorAll("button")].find((x) => /Kostenmodell ändern/.test(x.textContent || ""));
+        if (!b) return false; b.click(); return true;
+      });
+      await warte(1200);
+      return ok;
+    },
     hin: async (page) => {
       await page.goto(BASE + "/?dev=dispo", { waitUntil: "domcontentloaded", timeout: 120000 });
       await tuile(page, /Administrator/);
-      const vues = await page.$$eval("[data-view]", (a) => a.map((e) => e.getAttribute("data-view")));
-      const v = vues.find((x) => /statistik|kosten/.test(x)) || "statistik";
-      await vue(page, v);
-      for (const t of ["Kosten", "Inventar", "Zuordnung"]) {
-        if (await page.$(".jw.ki-wahl")) break;
-        await knopfMitText(page, "^" + t);
-        await warte(1200);
-      }
-      await page.waitForSelector(".jw.ki-wahl", { timeout: 20000 }).catch(() => {});
+      // Le menu STATISTIK, entree « Kosten-Zuordnung » : data-view statzuord.
+      await vue(page, "statzuord");
+      await page.waitForSelector(".jw.ki-wahl", { timeout: 30000 }).catch(() => {});
+      await warte(800);
     } },
   { name: "planungsassistent", titel: "La personne du Planungsassistent",
     sel: ".jw.pa2-wahl .jw-knopf",
@@ -111,22 +129,26 @@ const SCHIRME = [
       await page.evaluate(() => { const b = document.querySelector("[data-anker='planung.tiroir-oeffnen']"); if (b && b.getBoundingClientRect().width > 0) b.click(); });
       await warte(800);
       await page.evaluate(() => { const b = document.querySelector("[data-anker='planung.woche-vorschlagen']"); if (b && !b.disabled) b.click(); });
+      await warte(1500);
+      // La liste de la personne vit sur l onglet « Vergleich » du panneau.
+      await page.evaluate(() => { const b = document.querySelector("[data-anker='planung.reiter-vergleich']"); if (b) b.click(); });
       await page.waitForSelector(".jw.pa2-wahl", { timeout: 30000 }).catch(() => {});
       await warte(800);
     } },
 ];
 
 async function geste(page, s, art) {
-  const sichtbar = async () => page.evaluate((sel) => { const w = document.querySelector(sel); if (!w) return false; w.scrollIntoView({ block: "center", behavior: "instant" }); return true; }, s.sel);
+  const sichtbar = async () => page.evaluate((sel) => { const w = [...document.querySelectorAll(sel)].find((e) => e.getBoundingClientRect().width > 0); if (!w) return false; w.scrollIntoView({ block: "center", behavior: "instant" }); return true; }, s.sel);
   if (!(await sichtbar())) return { art, da: false };
   await warte(900);
   let vor = await page.evaluate(LESEN, s.sel);
   const k = vor.knopfRect;
   if (art === "souris") await page.mouse.click(k[0] + Math.min(30, k[2] / 2), k[1] + k[3] / 2);
   else if (art === "doigt") await page.touchscreen.tap(k[0] + Math.min(30, k[2] / 2), k[1] + k[3] / 2);
-  else { await page.focus(s.sel); await page.keyboard.press("Enter"); }
+  else { await page.evaluate((sel) => { const w = [...document.querySelectorAll(sel)].find((e) => e.getBoundingClientRect().width > 0); if (w) w.focus(); }, s.sel); await page.keyboard.press("Enter"); }
   await warte(500);
   const offen = await page.evaluate(LESEN, s.sel);
+  if (!offen.blattOffen) offen.unterDemFinger = await page.evaluate((x, y) => { const e = document.elementFromPoint(x, y); return e ? e.nodeName + "." + String(e.className).split(" ")[0] : null; }, k[0] + Math.min(30, k[2] / 2), k[1] + k[3] / 2);
   try { await page.screenshot({ path: join(OUT, `${PHASE}-${s.name}-${art}-offen.png`) }); } catch { /* l oeil */ }
   let ziel = null;
   if (offen.zeilen) {
@@ -148,9 +170,10 @@ async function geste(page, s, art) {
     await page.keyboard.press("Enter");
   }
   await warte(600);
+  const bestaetigt = s.bestaetigen ? await s.bestaetigen(page) : undefined;
   const nach = await page.evaluate(LESEN, s.sel);
   const ok = !!ziel && nach.wert === ziel.text && nach.blattOffen === false;
-  return { art, da: true, vor: vor.wert, offen: { blattImBody: offen.blattImBody, blattStyle: offen.blattStyle, zeilen: (offen.zeilen || []).length, alleTreffen: (offen.zeilen || []).every((z) => z.trifft) }, ziel: ziel && ziel.text, nach: nach.wert, geschlossen: nach.blattOffen === false, ok };
+  return { art, da: true, vor: vor.wert, offen: { unterDemFinger: offen.unterDemFinger, blattImBody: offen.blattImBody, blattStyle: offen.blattStyle, zeilen: (offen.zeilen || []).length, alleTreffen: (offen.zeilen || []).every((z) => z.trifft) }, ziel: ziel && ziel.text, bestaetigt, nach: nach.wert, geschlossen: nach.blattOffen === false, ok };
 }
 
 const browser = await puppeteer.launch({ executablePath: CHROME, headless: true, protocolTimeout: 240000,
