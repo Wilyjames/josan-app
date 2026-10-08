@@ -1834,7 +1834,7 @@
   "art": "klausel",
   "titel": "CE QUI PARAÎT SOIXANTE ENDROITS EST UNE LIGNE, ET UN INSTRUMENT LA TROUVERA PARTOUT. La capture montre une phrase du Baustellen-Postfach écrasée en une colonne d'un caractère, coupée au milieu des mots, pendant que les d",
   "motif": "banc",
-  "banc": "src/__tests__/banc-cascade-css-hors-ligne (le balayage du conteneur)",
+  "banc": "src/__tests__/wortlaut-308-die-textspalte-hat-wieder-einen-boden.test.js et src/__tests__/flex-zeilen.sweep.test.js (le balayage du conteneur)",
   "texte": "« .grow{flex:1} » puis « .drow .grow{min-width:0} » laissait une colonne de texte se comprimer jusqu'à une lettre. La cause est une règle de la feuille de style, et c'est la cascade hors ligne qui la trouve PARTOUT ([[banc-cascade-css-hors-ligne]]) ; l'écran n'en voit qu'un endroit à la fois. Le symptôme, lui, est mesuré par la passe d'expérience."
  },
  {

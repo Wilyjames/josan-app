@@ -45,22 +45,101 @@ beforeAll(async () => {
 }, 300000);
 afterAll(() => vi.useRealTimers());
 
-describe("cahier · l'oracle dérivé et les cibles disent le même euro", () => {
-  it("chaque cible du cahier se retrouve, au centime, dans l'oracle DÉRIVÉ", () => {
+// 08.10.2026 (relecture de la phase 0) — CE BLOC NE SE COMPARAIT QU'À LUI-MÊME.
+// Le premier écrit confrontait `ORAKEL.statistik[key]` à `ORAKEL.ziel[…]` :
+// deux champs du MÊME fichier, que la dérivation venait déjà d'égaliser avant
+// d'écrire orakel.json. Aucune rupture du monde n'aurait pu le faire rougir, et
+// son titre promettait le contraire : « chaque cible DU CAHIER ». La cible du
+// cahier ne se lisait nulle part — pas une ligne de banc n'ouvrait
+// CAHIER-V10-14-TAGE.md, où les nombres sont écrits à la main par Wilfrid.
+// Le bloc lit maintenant les DEUX tableaux du cahier (§2 B, les Lohnkosten des
+// quinze ; §5 J, la matrice Erlös / Kosten / Ergebnis / Marge par chantier) et
+// les confronte aux MOTEURS du monde construit par beforeAll — jamais au
+// fichier dérivé. L'oracle n'est plus juge de sa propre cause.
+const CAHIER = readFileSync(new URL("../../../../docs/AUTOPILOT/VT2609/CAHIER-V10-14-TAGE.md", import.meta.url), "utf8");
+/** « 18.332,41 », « +58.470,00 », « −1.943,72 » → un nombre. */
+const euroDuCahier = (s) => Number(String(s).trim().replace(/−|–|—/g, "-").replace(/\./g, "").replace(",", ".").replace(/[^\d.-]/g, ""));
+/** §5 J : | Baustelle | Erlös | Kosten | Ergebnis | Marge | */
+const CAHIER_J = (() => {
+  const out = {};
+  for (const m of CAHIER.matchAll(/^\|\s*(B0[1-7]|GESAMT)\s*\|\s*([\d.,]+)\s*\|\s*([\d.,]+)\s*\|\s*([+−-][\d.,]+)\s*\|\s*([+−-]?[\d.,]+)\s*%\s*\|/gm))
+    out[m[1]] = { erloes: euroDuCahier(m[2]), kosten: euroDuCahier(m[3]), ergebnis: euroDuCahier(m[4]), marge: euroDuCahier(m[5]) };
+  return out;
+})();
+/** §2 B : | M01 | Startpunkt | Sprache | 6.500 € | */
+const CAHIER_B = (() => {
+  const out = {};
+  for (const m of CAHIER.matchAll(/^\|\s*(M\d\d|TOTAL)\s*\|[^|]*\|[^|]*\|\s*([\d.,]+)\s*€\s*\|/gm)) out[m[1]] = euroDuCahier(m[2]);
+  return out;
+})();
+
+describe("cahier · les tableaux ÉCRITS À LA MAIN et les moteurs disent le même euro", () => {
+  it("les deux tableaux du cahier se lisent VRAIMENT : sept chantiers plus le total, quinze hommes plus le total", () => {
+    // Si une table du cahier était reformatée, la lecture rendrait moins de
+    // lignes et tout le bloc deviendrait vert pour rien : on la mesure d'abord.
+    expect(Object.keys(CAHIER_J).sort()).toEqual(["B01", "B02", "B03", "B04", "B05", "B06", "B07", "GESAMT"]);
+    expect(Object.keys(CAHIER_B)).toHaveLength(16);
+    expect(CAHIER_B.TOTAL).toBe(91500);
+    expect(CAHIER_J.GESAMT).toEqual({ erloes: 189300, kosten: 130830, ergebnis: 58470, marge: 30.89 });
+    // Témoin contraire : la lecture des euros n'est pas une lecture de chaîne.
+    expect(euroDuCahier("18.332,41")).toBe(18332.41);
+    expect(euroDuCahier("−1.943,72")).toBe(-1943.72);
+    expect(euroDuCahier("+58.470,00")).toBe(58470);
+  });
+
+  it("§5 J · la matrice du cahier, chantier par chantier, LUE DANS LES MOTEURS", () => {
     for (const key of KEYS) {
-      expect(ORAKEL.lohnBaustelle[key], `${key} · Lohn`).toBe(Z.lohnBaustelle[key]);
-      expect(ORAKEL.statistik[key].erloes, `${key} · Erlös`).toBe(Z.erloes[key]);
-      expect(ORAKEL.statistik[key].kosten, `${key} · Kosten`).toBe(Z.kostenJeBaustelle[key]);
-      expect(ORAKEL.statistik[key].gewinn, `${key} · Ergebnis`).toBe(Z.ergebnis[key]);
+      const z = zeile(W, key);
+      expect(E2(z.erloes), `${key} · Erlös du cahier`).toBe(CAHIER_J[key].erloes);
+      expect(E2(z.kosten), `${key} · Kosten du cahier`).toBe(CAHIER_J[key].kosten);
+      expect(E2(z.gewinn), `${key} · Ergebnis du cahier`).toBe(CAHIER_J[key].ergebnis);
+      expect(E2((z.gewinn / z.erloes) * 100), `${key} · Marge du cahier`).toBe(CAHIER_J[key].marge);
     }
-    for (const m of DATENSATZ.mitarbeiter) expect(ORAKEL.lohnEinsatzJeMitarbeiter[m.id], m.testRolle).toBe(Z.lohnJeMitarbeiter[m.id]);
-    expect(ORAKEL.lohnTotal).toBe(91500);
-    expect(ORAKEL.kosten.summe).toBe(130830);
+    expect(E2(W.rent.summe.erloes)).toBe(CAHIER_J.GESAMT.erloes);
+    expect(E2(W.rent.summe.kosten)).toBe(CAHIER_J.GESAMT.kosten);
+    expect(E2(W.rent.summe.gewinn)).toBe(CAHIER_J.GESAMT.ergebnis);
+    expect(E2((W.rent.summe.gewinn / W.rent.summe.erloes) * 100)).toBe(CAHIER_J.GESAMT.marge);
+  });
+
+  it("§2 B · les Lohnkosten des quinze, du cahier, LUES DANS LE MOTEUR DU MOIS", () => {
+    const je = {};
+    for (const monat of MONATE) for (const A of W.monat[monat].rows) je[A.maId] = E2((je[A.maId] || 0) + A.grund + A.zuschlagSum);
+    for (const m of DATENSATZ.mitarbeiter) {
+      expect(CAHIER_B[m.testRolle], `${m.testRolle} doit être au tableau §2 B`).toBeTruthy();
+      expect(je[m.id], `${m.testRolle} · Lohnkosten du cahier`).toBe(CAHIER_B[m.testRolle]);
+    }
+    expect(E2(Object.values(je).reduce((s, x) => s + x, 0))).toBe(CAHIER_B.TOTAL);
+  });
+
+  it("le `ziel` recopié dans l'oracle dit la même chose que le cahier : une recopie qui aurait dérivé se verrait", () => {
+    // `ORAKEL.ziel` est une RECOPIE des cibles (son propre commentaire le dit :
+    // « recopiées ici POUR ÊTRE COMPARÉES — jamais pour être crues »). On la
+    // confronte donc à la source, une fois, plutôt que de s'en servir comme
+    // juge : c'est ce qui manquait.
+    for (const key of KEYS) {
+      expect(Z.erloes[key], `${key} · ziel.erloes`).toBe(CAHIER_J[key].erloes);
+      expect(Z.kostenJeBaustelle[key], `${key} · ziel.kosten`).toBe(CAHIER_J[key].kosten);
+      expect(Z.ergebnis[key], `${key} · ziel.ergebnis`).toBe(CAHIER_J[key].ergebnis);
+    }
+    for (const m of DATENSATZ.mitarbeiter) expect(Z.lohnJeMitarbeiter[m.id], m.testRolle).toBe(CAHIER_B[m.testRolle]);
+    expect(Z.lohnTotal).toBe(CAHIER_B.TOTAL);
+    expect(Z.erloesTotal).toBe(CAHIER_J.GESAMT.erloes);
+    expect(Z.kostenTotal).toBe(CAHIER_J.GESAMT.kosten);
+    expect(Z.ergebnisTotal).toBe(CAHIER_J.GESAMT.ergebnis);
+    expect(Z.marge).toBe(CAHIER_J.GESAMT.marge);
+  });
+
+  it("l'oracle DÉRIVÉ sur le disque est celui de CE monde : les sept sources et le Nachweis", () => {
+    // Ce qui reste du premier écrit, et qui garde un vrai fait : orakel.json ne
+    // doit pas être la photo d'un autre monde. On le confronte donc aux moteurs,
+    // jamais à lui-même.
+    const bs = basis(W);
+    for (const key of KEYS) expect(ORAKEL.lohnBaustelle[key], `${key} · Lohn`).toBe(E2(bs.get(baustelleName(key)).lohnCt / 100));
     for (const [q, b] of Object.entries(Z.kostenQuellen)) expect(ORAKEL.kosten[q], q).toBe(b);
-    expect(ORAKEL.statistik.summe.erloes).toBe(189300);
-    expect(ORAKEL.statistik.summe.gewinn).toBe(58470);
-    expect(ORAKEL.statistik.summe.margeGenau).toBe(30.89);
+    expect(ORAKEL.kosten.summe).toBe(E2(W.rent.summe.kosten));
     expect(ORAKEL.nachweis.delta).toBe(0);
+    expect(ORAKEL.periode.von).toBe(DATENSATZ.periode.von);
+    expect(ORAKEL.periode.bis).toBe(DATENSATZ.periode.bis);
   });
 });
 

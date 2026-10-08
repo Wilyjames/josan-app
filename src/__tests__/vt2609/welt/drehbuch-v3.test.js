@@ -13,9 +13,11 @@
 //  ne dit rien.
 // ============================================================
 import { describe, it, expect } from "vitest";
-import { readFileSync } from "node:fs";
+import { readFileSync, existsSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 
 const lire = (p) => JSON.parse(readFileSync(new URL(p, import.meta.url), "utf8"));
+const auDepot = (p) => fileURLToPath(new URL("../../../../" + p, import.meta.url));
 const DREHBUCH = lire("../../../../docs/AUTOPILOT/VT2609/DREHBUCH-14-TAGE.json");
 const STRUKTUR = lire("../../../../docs/AUTOPILOT/VT2609/APP-STRUKTUR-LAUF-3.json");
 const MOTIVE = lire("../../../../docs/AUTOPILOT/VT2609/DECKUNG-MOTIVE-LAUF-3.json");
@@ -203,6 +205,79 @@ describe("VT2609 · la couverture des 1 300 éléments (concept §5 bis)", () =>
       const art = String(x).split(":")[0];
       expect(arts, `${x} : art inconnu`).toContain(art);
     }
+  });
+
+  // 08.10.2026 (relecture de la phase 0) — L'ART NE SUFFIT PAS, L'IDENTIFIANT
+  // COMPTE. Le cas ci-dessus ne lisait que le PRÉFIXE : un geste pouvait donc
+  // couvrir un élément que l'inventaire ne contient pas, et rien ne le disait.
+  // Il y en a quatre, et ils ne sont PAS une faute : l'inventaire est une PHOTO
+  // prise le 08.10 à 02 h 08, arrêtée à la clause 485, et le registre des
+  // ordres a continué. Un geste qui couvre une clause plus récente que la photo
+  // est un bien. Mais l'aveu ne vivait que dans un `console.log` du générateur,
+  // qui disparaît avec la sortie du terminal : ici il devient une DETTE
+  // NOMMÉE, et la liste ne peut plus grandir en silence
+  // ([[une-source-absente-et-un-zero-disent-deux-choses]]).
+  const HORS_PHOTO = {
+    "klausel:489": "le cockpit et son voile de bord, figé le 08.10",
+    "klausel:490": "le Planungsassistent replié",
+    "klausel:494": "ordre du 08.10, postérieur à la photo de l'inventaire",
+    "klausel:495": "ordre du 08.10, postérieur à la photo de l'inventaire",
+  };
+
+  it("les SEULS éléments couverts hors de la photo de l'inventaire sont les quatre nommés, et chacun est une clause qui existe VRAIMENT", () => {
+    const hors = [...gedeckt].filter((x) => !ids.has(x)).sort();
+    expect(hors, "un geste qui couvre un élément inconnu doit être nommé ici, avec son motif").toEqual(Object.keys(HORS_PHOTO).sort());
+    // … et chacun est une clause du registre des ordres, pas un identifiant inventé.
+    const WORTLAUT = readFileSync(auDepot("docs/ANFORDERUNGEN-WORTLAUT.md"), "utf8");
+    for (const x of hors) {
+      const n = x.split(":")[1];
+      expect(new RegExp(`\\(${n}[),\\s]`).test(WORTLAUT), `${x} : aucune clause de ce numéro dans ANFORDERUNGEN-WORTLAUT.md`).toBe(true);
+    }
+    // La photo s'arrête bien AVANT ces clauses : c'est ce qui rend la dette lisible.
+    const num = STRUKTUR.elemente.filter((e) => e.art === "klausel").map((e) => Number(e.id)).filter((n) => !Number.isNaN(n));
+    expect(Math.max(...num), "la photo de l'inventaire s'arrête à la clause 485").toBe(485);
+    for (const x of hors) expect(Number(x.split(":")[1]), `${x} est bien postérieure à la photo`).toBeGreaterThan(485);
+  });
+
+  it("témoin contraire : un identifiant qui n'est NI dans la photo NI une clause du registre serait vu", () => {
+    const WORTLAUT = readFileSync(auDepot("docs/ANFORDERUNGEN-WORTLAUT.md"), "utf8");
+    expect(ids.has("klausel:9999")).toBe(false);
+    expect(/\(9999[),\s]/.test(WORTLAUT)).toBe(false);
+  });
+
+  it("le fichier des motifs porte une file par clef : aucun identifiant deux fois, aucun motif sur un élément que l'inventaire ne contient pas", () => {
+    // `new Map(MOTIVE.map(...))` écrase en silence un doublon : la clef perdrait
+    // un écrivain ([[une-file-par-cle-tous-les-ecrivains]]). Et un motif posé
+    // sur un identifiant absent de l'inventaire excuserait un fantôme.
+    const vus = new Set(); const doubles = [];
+    for (const m of MOTIVE) { if (vus.has(m.id)) doubles.push(m.id); vus.add(m.id); }
+    expect(doubles).toEqual([]);
+    expect(MOTIVE.filter((m) => !ids.has(m.id)).map((m) => m.id)).toEqual([]);
+    expect(MOTIVE.length).toBe(vus.size);
+  });
+
+  it("un motif « banc » nomme un banc QUI EXISTE sur le disque — un nom de leçon n'est pas un fichier", () => {
+    // LE DÉFAUT QUE CE CAS GARDE. La clause 308 portait
+    // « src/__tests__/banc-cascade-css-hors-ligne », qui est le nom de la LEÇON
+    // en mémoire, pas un chemin : aucun fichier de ce nom n'existe. Le cas
+    // d'à côté ne vérifiait que la PRÉSENCE du champ, jamais sa vérité ; un
+    // motif « banc » dont le banc est introuvable dit seulement qu'on a cru
+    // prouver quelque part ([[un-banc-cite-sa-source]]).
+    const manquants = [];
+    for (const m of MOTIVE.filter((x) => x.motif === "banc")) {
+      const chemins = [...String(m.banc).matchAll(/(src\/[\w./-]*?\.test\.(?:js|jsx|mjs))/g)].map((x) => x[1]);
+      if (!chemins.length) { manquants.push(`${m.id} : « ${m.banc} » ne nomme aucun chemin de banc`); continue; }
+      for (const c of chemins) if (!existsSync(auDepot(c))) manquants.push(`${m.id} : ${c} absent du disque`);
+    }
+    expect(manquants).toEqual([]);
+  });
+
+  it("témoin contraire : le garde ci-dessus sait reconnaître un banc absent et un nom de leçon", () => {
+    const chemins = (s) => [...String(s).matchAll(/(src\/[\w./-]*?\.test\.(?:js|jsx|mjs))/g)].map((x) => x[1]);
+    expect(chemins("src/__tests__/banc-cascade-css-hors-ligne (le balayage du conteneur)")).toEqual([]);
+    expect(chemins("src/__tests__/ce-banc-n-existe-pas.test.js")).toEqual(["src/__tests__/ce-banc-n-existe-pas.test.js"]);
+    expect(existsSync(auDepot("src/__tests__/ce-banc-n-existe-pas.test.js"))).toBe(false);
+    expect(existsSync(auDepot("src/__tests__/wortlaut-308-die-textspalte-hat-wieder-einen-boden.test.js"))).toBe(true);
   });
 
   it("le Werksreset porte son motif d'exclusion, et aucun geste ne le joue", () => {

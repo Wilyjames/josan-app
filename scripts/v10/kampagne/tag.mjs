@@ -39,15 +39,27 @@ export function lireDrehbuch(dossier = DOSSIER) {
   return JSON.parse(readFileSync(dossier + "/DREHBUCH-14-TAGE.json", "utf8"));
 }
 
+// 08.10.2026 (relecture de la phase 0) — LES DEUX BORNES NE SUFFISENT PAS.
+// Le premier écrit ne contrôlait que `effVon` et `effBis` ; les jours
+// DÉRIVÉS entre les deux étaient déroulés par le calendrier et rendus sans
+// être cherchés dans `tage`. Un Drehbuch dont la liste des jours sauterait un
+// jour de sa propre période (des dimanches écartés, par exemple) aurait donc
+// rendu un jour que le lauf ne joue pas, sous un nom que l'outil déclare
+// vérifié : exactement le registre d'un autre lauf relu sous ce nom, que
+// cette garde existe pour refuser. Tout jour rendu est maintenant un jour de
+// `tage`, borne ou non.
 export function periodeEtJours(drehbuch, { tag, von, bis } = {}) {
   const joursDuDrehbuch = new Set(drehbuch.tage.map((t) => t.datum));
   const effVon = tag || von || drehbuch.periode.von;
   const effBis = tag || bis || drehbuch.periode.bis;
-  for (const j of [effVon, effBis]) {
-    if (!joursDuDrehbuch.has(j)) throw new Error(`jour ${j} absent du Drehbuch (periode ${drehbuch.periode.von} à ${drehbuch.periode.bis}) — un registre d'un autre lauf ne se relit jamais sous ce nom`);
-  }
+  const refus = (j, quoi) => new Error(`jour ${j} absent du Drehbuch (${quoi} ; periode ${drehbuch.periode.von} à ${drehbuch.periode.bis}) — un registre d'un autre lauf ne se relit jamais sous ce nom`);
+  for (const j of [effVon, effBis]) if (!joursDuDrehbuch.has(j)) throw refus(j, "borne demandée");
   const out = [];
-  for (let d = new Date(effVon + "T12:00:00Z"); d.toISOString().slice(0, 10) <= effBis; d.setUTCDate(d.getUTCDate() + 1)) out.push(d.toISOString().slice(0, 10));
+  for (let d = new Date(effVon + "T12:00:00Z"); d.toISOString().slice(0, 10) <= effBis; d.setUTCDate(d.getUTCDate() + 1)) {
+    const j = d.toISOString().slice(0, 10);
+    if (!joursDuDrehbuch.has(j)) throw refus(j, "jour dérivé de l'intervalle, jamais listé dans `tage`");
+    out.push(j);
+  }
   return out;
 }
 
@@ -65,6 +77,46 @@ export const VAGUE_DOCUMENTAIRE = [
   { profil: "lnb", familie: "postfach-zuordnung" },
   { profil: "master", familie: "nachweis-paket" },
 ];
+
+// 08.10.2026 (relecture de la phase 0) — LE PLAFOND DES VOIES, ET LA LOI QUI
+// VIT DANS SON ARITHMÉTIQUE. Deux défauts se tenaient dans le découpage en
+// paquets, et aucun ne se voyait :
+//   ① `Number(process.env.JOSAN_V10_VOIES || 3)` rend NaN pour toute valeur
+//      qui n'est pas un nombre (« drei », « 3 voies », une espace). Le
+//      `slice(i, i + NaN)` rendait alors un paquet VIDE et `i += NaN` sortait
+//      de la boucle au premier tour : les quatorze profils de la vague
+//      parallèle n'étaient JAMAIS joués, et la journée se terminait sans
+//      aucune ligne « C », sans un mot. Un zéro silencieux
+//      ([[une-source-absente-et-un-zero-disent-deux-choses]]).
+//   ② la loi « le Statistiker ferme la marche, après le Fuhrpark » n'était
+//      écrite que dans l'ORDRE de PROFILE_C, que le banc relisait. Mais la loi
+//      réelle est que les deux ne tombent pas dans le MÊME paquet, et cela
+//      dépend du plafond : au-delà de 9 voies, fuhrpark (rang 6) et
+//      statistiker (dernier) repartent ensemble, et le Statistiker relit de
+//      nouveau un écran vide. Une loi écrite en arithmétique dérive
+//      ([[une-loi-ecrite-en-arithmetique-derive]]).
+// Le plafond se lit donc ici, borné à PLAFOND_MAX, et il REFUSE plutôt que de
+// retomber en silence sur 3 : une valeur qu'on n'a pas comprise ne se devine
+// pas. La clause 198 fixe le pool à 3 pour les deux fenêtres ensemble ; le
+// concept §8 raisonne « quel que soit le nombre de voies (≤ 6) ».
+export const PLAFOND_DEFAUT = 3;
+export const PLAFOND_MAX = 6;
+
+export function plafondDesVoies(brut) {
+  if (brut === undefined || brut === null || String(brut).trim() === "") return PLAFOND_DEFAUT;
+  const n = Number(String(brut).trim());
+  if (!Number.isInteger(n) || n < 1 || n > PLAFOND_MAX)
+    throw new Error(`JOSAN_V10_VOIES = « ${brut} » : attendu un entier de 1 à ${PLAFOND_MAX} (clause 198 : trois Chrome à la fois ; concept §8 : le Statistiker ferme la marche quel que soit le nombre de voies ≤ ${PLAFOND_MAX})`);
+  return n;
+}
+
+/** Les paquets joués en parallèle, de `plafond` voies au plus, dans l'ordre. */
+export function paquets(profils, plafond) {
+  const p = plafondDesVoies(plafond);
+  const out = [];
+  for (let i = 0; i < profils.length; i += p) out.push(profils.slice(i, i + p));
+  return out;
+}
 
 const arg = (n, d) => { const i = process.argv.indexOf(n); return i >= 0 && process.argv[i + 1] && !process.argv[i + 1].startsWith("--") ? process.argv[i + 1] : d; };
 
@@ -109,13 +161,24 @@ function bilan(tag) {
 // clefs les plus lourdes. Une lecture qui échoue SE DIT dans le JSON
 // (`erreur`) ; elle ne devient jamais un zéro silencieux
 // ([[une-source-absente-et-un-zero-disent-deux-choses]]).
+// 08.10.2026 (relecture de la phase 0) — LES TROIS REQUÊTES SONT DES DONNÉES,
+// ET LA LECTURE SEULE SE PROUVE. `sql()` de sql-mondes.mjs exécute la chaîne
+// qu'on lui donne, quelle qu'elle soit : rien, dans la porte, n'empêche une
+// écriture. La promesse « SELECT, jamais d'écriture » ne vivait donc que dans
+// un commentaire. Les trois requêtes sortent ici en constante nommée, pour
+// qu'un banc les relise mot pour mot et refuse tout verbe d'écriture — la
+// garde est écrite là où le processus l'est ([[ecrire-le-garde-comme-s-il-etait-le-processus]]).
+export const REQUETES_VOLUME = {
+  total: "select pg_total_relation_size('public.app_state') as octets;",
+  par_prefixe: "select split_part(key, ':', 1) as prefixe, sum(octet_length(value)) as octets, count(*) as lignes from public.app_state group by 1 order by 2 desc;",
+  dix_plus_lourdes: "select key, octet_length(value) as octets from public.app_state order by octets desc limit 10;",
+};
+
 async function mesurerVolume() {
   try {
-    const [total] = await sql("staging", "select pg_total_relation_size('public.app_state') as octets;");
-    const parPrefixe = await sql("staging",
-      "select split_part(key, ':', 1) as prefixe, sum(octet_length(value)) as octets, count(*) as lignes from public.app_state group by 1 order by 2 desc;");
-    const dixPlusLourdes = await sql("staging",
-      "select key, octet_length(value) as octets from public.app_state order by octets desc limit 10;");
+    const [total] = await sql("staging", REQUETES_VOLUME.total);
+    const parPrefixe = await sql("staging", REQUETES_VOLUME.par_prefixe);
+    const dixPlusLourdes = await sql("staging", REQUETES_VOLUME.dix_plus_lourdes);
     return { octets_total: Number(total.octets), par_prefixe: parPrefixe, dix_plus_lourdes: dixPlusLourdes };
   } catch (e) {
     return { erreur: String(e && e.message || e) };
@@ -197,12 +260,12 @@ for (const tag of jours) {
   // Fuhrpark pose LE MÊME JOUR (« Vorschlag offen ») ; joué dans le même paquet, il
   // lisait un écran vide (huit BLOCKED le 30.09). Il ferme donc la marche : dernier
   // du dernier paquet, après le Fuhrpark quel que soit le nombre de voies (≤ 6).
-  const PLAFOND = Number(process.env.JOSAN_V10_VOIES || 3);
+  const PLAFOND = plafondDesVoies(process.env.JOSAN_V10_VOIES);
   const c = [];
-  for (let i = 0; i < PROFILE_C.length; i += PLAFOND) {
-    const paquet = await Promise.all(PROFILE_C.slice(i, i + PLAFOND).map((p) => voie(tag, p)));
+  for (const groupe of paquets(PROFILE_C, PLAFOND)) {
+    const paquet = await Promise.all(groupe.map((p) => voie(tag, p)));
     for (const r of paquet) { c.push(r); console.log(`C  ${r.profil.padEnd(16)} : exit ${r.code} (${r.s} s)`); }
-    const assist = await Promise.all(PROFILE_C.slice(i, i + PLAFOND).map((p) => voie(tag, p, "assistant")));
+    const assist = await Promise.all(groupe.map((p) => voie(tag, p, "assistant")));
     for (const r of assist) console.log(`C  ${r.profil.padEnd(16)} (assistant) : exit ${r.code} (${r.s} s)`);
   }
   const volFin = await mesurerVolume();

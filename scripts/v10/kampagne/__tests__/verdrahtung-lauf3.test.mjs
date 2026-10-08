@@ -351,6 +351,55 @@ describe("LAUF 3 · le pont entre une sonde d'ecran et le registre de la campagn
   });
 });
 
+// 08.10.2026 (relecture de la phase 0) — UNE SONDE QUI ECRIT LE DIT.
+// `vt2609-nachweis-paket` etait annoncee « aucune ecriture serveur ». C'est
+// faux : son clic sur `datencenter.nachweis-paket.vorbereiten` appelle
+// `nachweisPaketVorbereiten`, qui appelle `katalogBeobachten`, qui fait un
+// `sSet` et un `logEreignis` des que la version du catalogue a change. Le
+// probleme n'est pas l'ecriture, qui est voulue du cote de l'app : c'est
+// l'etiquette. Un ordre « ne joue que des lectures » aurait pris cette sonde
+// pour une lecture. Ce bloc garde la CHAINE et l'AVEU, chacun chez son
+// producteur ([[lire-la-forme-chez-son-producteur]]).
+describe("LAUF 3 · la sonde du Nachweis-Paket avoue ce qu'elle ecrit", () => {
+  const lireSrc = (p) => readFileSync(join(REPO, p), "utf8");
+  const SONDE = lireSrc("scripts/v10/schirm/proben/vt2609-nachweis-paket.schirm.mjs");
+  const VORBEREITEN = lireSrc("src/modules/datencenter/nachweisPaketVorbereiten.js");
+  const KATALOG = lireSrc("src/modules/datencenter/katalogRepository.js");
+  /** Le corps de `katalogBeobachten`, de sa signature a l'accolade de la methode suivante. */
+  const corpsBeobachten = KATALOG.slice(KATALOG.indexOf("async katalogBeobachten")).split("\n  },")[0];
+
+  it("la chaine existe vraiment : le clic appelle la preparation, qui note le catalogue", () => {
+    expect(SONDE).toContain('data-anker="datencenter.nachweis-paket.vorbereiten"');
+    expect(VORBEREITEN).toContain("katalogBeobachten");
+    expect(corpsBeobachten.length, "le corps de katalogBeobachten doit se lire").toBeGreaterThan(100);
+  });
+
+  it("et cette note est une ECRITURE : sSet dans le magasin, plus une ligne de journal", () => {
+    expect(corpsBeobachten).toMatch(/\bsSet\(/);
+    expect(corpsBeobachten).toContain("logEreignis");
+    expect(corpsBeobachten).toContain("dokumentkatalog_beobachtet");
+  });
+
+  it("temoin contraire : la meme lecture, faite sur une methode voisine qui ne lit QUE, n'y trouve pas d'ecriture", () => {
+    // `historie` et `am` sont declarees `nurLesen` par le repository lui-meme :
+    // si le motif ci-dessus les accusait aussi, il n'accuserait rien.
+    expect(KATALOG).toContain('nurLesen: ["historie", "am"]');
+    const corpsHistorie = KATALOG.slice(KATALOG.indexOf("async historie")).split("\n  },")[0];
+    if (corpsHistorie && KATALOG.includes("async historie")) {
+      expect(/\bsSet\(/.test(corpsHistorie), "une methode en lecture seule n'ecrit pas").toBe(false);
+    }
+  });
+
+  it("l'en-tete de la sonde NE promet PLUS la lecture seule, et il nomme ce qui s'ecrit", () => {
+    const entete = SONDE.slice(0, SONDE.indexOf("// ====", 40) + 1) || SONDE.slice(0, 2500);
+    expect(/aucune\s+ecriture\s+serveur|aucune\s+écriture\s+serveur/i.test(entete),
+      "l'ancienne promesse « aucune ecriture serveur » etait fausse : elle ne doit pas revenir").toBe(false);
+    expect(entete).toContain("katalogBeobachten");
+    expect(entete).toContain("logEreignis");
+    expect(/staging/i.test(entete), "l'en-tete doit dire ou cette sonde se joue").toBe(true);
+  });
+});
+
 describe("LAUF 3 · les quatre recettes dont l'ecran a change depuis le 11.09", () => {
   // Le concept §5 les nomme : rz-el-schicht et rz-ma-schicht sur le Wochenplan
   // en lignes, rz-el-durchfuehrung avec la Zeiterfassung, rz-lnb-ln par le
