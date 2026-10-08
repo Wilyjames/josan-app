@@ -330,12 +330,16 @@ const fnCode = (s) => {
 /** Le type exigé de TOUT LE MONDE qui sert de contre-épreuve (repository.js
  *  DOKUMENT_TYPEN_BASIS : Pflicht, catégorie médicale). */
 export const PFLICHT_TYP = "Bahnarzt-Untersuchung";
-/** Le Schein valable : émis pendant la campagne, valable bien au-delà. */
+/** Le Schein valable : émis avant la campagne, valable bien au-delà. */
 export const SCHEIN_OK = { ausgestellt: "2026-09-01", ablauf: "2027-12-31" };
-/** Le Schein périmé : il meurt le 30.09.2026, donc avant l'horloge de test. */
+/** Le Schein périmé : il meurt le 30.09.2026, donc avant l'horloge de test (fenêtre du 26.11). */
 export const SCHEIN_TOT = { ausgestellt: "2025-09-30", ablauf: "2026-09-30" };
-/** La semaine d'essai du plan : lundi 12.10.2026, hors fenêtre de campagne. */
-export const PLAN_TAG = "2026-10-12";
+/** La semaine d'essai du plan : lundi 14.12.2026, le premier lundi APRÈS la fenêtre de campagne
+ *  du LAUF 3 (26.11 au 09.12). 08.10.2026 : c'était le lundi 12.10, qui suivait la fenêtre de
+ *  septembre et PRÉCÈDE celle-ci. Deux raisons de la poser après et non avant : le Kasten d'essai
+ *  reste au-delà de tout jour que la campagne chiffre, et il ne tombe pas dans les semaines du
+ *  12.10 et du 19.10, que le staging porte déjà et que le J0 lit sans y toucher (concept §2). */
+export const PLAN_TAG = "2026-12-14";
 export const KASTEN_TITEL = "VT10-PSF Prüfschein-Probe";
 export const KASTEN_ZEIT = "07:00-15:00";
 /** Le motif obligatoire des deux gestes qui en réclament un. */

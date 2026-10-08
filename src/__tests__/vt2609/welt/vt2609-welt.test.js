@@ -74,7 +74,7 @@ describe("§1 A · le sol : 15 hommes, 14 profils et le Sakra, 7 chantiers, 8 vo
       expect(ma.funktionen).toEqual(m.funktionen);
     }
     expect(maVon("M12").vertrag, "M12 : Vertragsgrenze — un Teilzeit").toBe("teilzeit_100");
-    expect(maVon("M15").austritt, "M15 : Austritt le 05.10").toBe("2026-10-05");
+    expect(maVon("M15").austritt, "M15 : Austritt le 05.10").toBe("2026-12-07");
   });
 
   it("les quinze profils du cahier sont des ACTEURS, chacun avec son drole", () => {
@@ -113,7 +113,7 @@ describe("§1 A · le sol : 15 hommes, 14 profils et le Sakra, 7 chantiers, 8 vo
       }
     }
     const laufenAb = (u.maDokumente || []).filter((d) => d.ablaufAm <= DATENSATZ.periode.bis);
-    expect(laufenAb.map((d) => [d.mitarbeiterId, d.ablaufAm]).sort()).toEqual([["m06", "2026-09-30"], ["m12", "2026-10-04"]]);
+    expect(laufenAb.map((d) => [d.mitarbeiterId, d.ablaufAm]).sort()).toEqual([["m06", "2026-12-02"], ["m12", "2026-12-06"]]);
   });
 });
 
@@ -150,9 +150,20 @@ describe("§3 D/E · les cas nommés : Krank, Urlaub, UP, Büro, nuits, dimanche
     expect(W.einsaetze).toHaveLength(ORAKEL.welt.schichten);
   });
 
-  it("le Feiertag 03.10, les deux dimanches et trois nuits sont travaillés — et payés par la règle, jamais par un pourcentage recopié", () => {
+  // 08.10.2026 · LAUF 3 : la fenêtre du 26.11 au 09.12 n'a aucun Feiertag, et le banc le DIT au
+  // lieu de le taire. Les jours majorés se lisent dans le sol (`periode.sonntage`,
+  // `zuschlaege.feiertage`), jamais en dur : une date de septembre écrite ici aurait survécu au
+  // changement de fenêtre et rougi pour la mauvaise raison. La majoration FZ à 125 % — un jour
+  // férié travaillé, et une nuit qui déborde sur lui — se prouve hors de ce monde, au banc ciblé
+  // src/lib/__tests__/wortlaut-479-fz-125-die-nacht-auf-dem-feiertag.test.js (WELT.md §7.2).
+  it("les deux dimanches, les samedis sans SZ et trois nuits sont travaillés ; aucun Feiertag dans la fenêtre — et tout est payé par la règle, jamais par un pourcentage recopié", () => {
     const tage = new Set(W.einsaetze.map((e) => isoDay(e.date)));
-    expect(tage.has("2026-10-03") && tage.has("2026-09-27") && tage.has("2026-10-04")).toBe(true);
+    for (const d of DATENSATZ.periode.sonntage) expect(tage.has(d), `dimanche ${d} travaillé`).toBe(true);
+    for (const d of DATENSATZ.periode.samstage) expect(tage.has(d), `samedi ${d} travaillé`).toBe(true);
+    for (const d of DATENSATZ.zuschlaege.feiertage) expect(tage.has(d), `Feiertag ${d} travaillé`).toBe(true);
+    expect(DATENSATZ.zuschlaege.feiertage, "la fenêtre du LAUF 3 ne porte aucun Feiertag").toEqual([]);
+    expect(DATENSATZ.zuschlaege.regeln.find((r) => r.typ === "feiertag"),
+      "la règle FZ reste ACTIVE : c'est le calendrier qui est vide, pas le barème").toMatchObject({ proz: 125, aktiv: true });
     const ent = kalenderEntfalten();
     expect(ent.schichten.filter((s) => s.von === "22:00" && s.bis === "06:00").map((s) => s.maId).sort()).toEqual(["m03", "m09", "m14"]);
     let summe = 0;
@@ -180,18 +191,27 @@ describe("§AJ · Lohn = Statistik au centime, par chantier et par homme", () =>
     for (const m of DATENSATZ.mitarbeiter) for (const [, z] of Object.entries(m.zellen))
       expect(E2(T[`${m.id}|${baustelleName(z.baustelle)}`]), `${m.testRolle} → ${z.baustelle}`).toBe(z.ziel);
   });
-  it("les Abzüge : cinq Vorschüsse retenus en octobre (n°115), cinq Kraftstoff-Abzüge en septembre (260 €) et un en octobre (30 €)", async () => {
+  it("les Abzüge : cinq Vorschüsse retenus au dernier mois (n°115) et six Kraftstoff-Abzüge de 290 €, chacun au mois que le sol lui donne", async () => {
     const v = (await sonstigeAntraegeRepository.uebersicht()).antraege.filter((a) => a.typ === "vorschuss");
     expect(v).toHaveLength(5);
     expect(v.every((a) => a.status === "abgezogen")).toBe(true);
     // Décision n°7 (05.09) : les six écarts de Beleg passent par la paie ; le mois est celui du jour
-    // où le Kraftstoff propose la retenue (Beleg + 3 jours) — nr 18 (M02, 28.09) tombe en octobre.
-    const kraft = (await kraftstoffRepository.lohnabzuege("2026-09") || []).filter((l) => l.status === "bestaetigt");
-    expect(kraft).toHaveLength(5);
-    expect(E2(kraft.reduce((s, l) => s + l.betrag, 0))).toBe(260);
-    const kraftOkt = (await kraftstoffRepository.lohnabzuege("2026-10") || []).filter((l) => l.status === "bestaetigt");
-    expect(kraftOkt).toHaveLength(1);
-    expect(E2(kraftOkt.reduce((s, l) => s + l.betrag, 0))).toBe(30);
+    // où le Kraftstoff propose la retenue (Beleg + 3 jours). 08.10.2026 · LAUF 3 : la répartition
+    // entre les deux mois ne s'écrit plus en dur (« cinq en septembre, un en octobre »). Elle se LIT
+    // dans le sol, qui la calcule depuis la date du Beleg — un changement de fenêtre la déplace, et
+    // un chiffre recopié aurait rougi sans rien prouver. Le total, lui, est une cible du cahier.
+    const attendu = {};
+    for (const m of DATENSATZ.mitarbeiter)
+      for (const a of (m.abzuege || []).filter((x) => x.art === "kraftstoff"))
+        attendu[a.monat] = { n: ((attendu[a.monat] || {}).n || 0) + 1, eur: E2(((attendu[a.monat] || {}).eur || 0) + a.betrag) };
+    expect(Object.keys(attendu).sort(), "les deux mois de la fenêtre portent des Abzüge").toEqual([...MONATE]);
+    for (const monat of MONATE) {
+      const lu = (await kraftstoffRepository.lohnabzuege(monat) || []).filter((l) => l.status === "bestaetigt");
+      expect(lu, `Abzüge ${monat}`).toHaveLength(attendu[monat].n);
+      expect(E2(lu.reduce((s, l) => s + l.betrag, 0)), `Abzüge ${monat}`).toBe(attendu[monat].eur);
+    }
+    expect(Object.values(attendu).reduce((s, x) => s + x.n, 0), "six écarts de Beleg").toBe(6);
+    expect(E2(Object.values(attendu).reduce((s, x) => s + x.eur, 0)), "290 € au cahier").toBe(290);
     for (const m of DATENSATZ.mitarbeiter) for (const monat of MONATE) {
       const A = W.monat[monat].rows.find((x) => x.maId === m.id);
       const erwartet = E2((m.abzuege || []).filter((x) => x.monat === monat).reduce((s, x) => s + x.betrag, 0));

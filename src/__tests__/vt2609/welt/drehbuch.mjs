@@ -46,7 +46,7 @@ const bisJustiert = (von, bis, delta) => {
 
 /** La couche VIVANTE du cahier (BB bis), par jour — ce que le sol ne pose pas et que les agents jouent. */
 const LEBENDIG = {
-  "2026-09-24": [
+  "2026-11-26": [
     ["master", "Diagnose D0 (baseline) rejouée après le semis ; contrôle des 29 comptes de test (15 Mitarbeiter, 14 profils) ; Rechte-Matrix relue"],
     ["gf", "Morgen-Digest ; 20 Ziele posés (Alle LN des Abschnitts 1 vollständig, keine kritische Schicht unbestätigt, keine Lohnfreigabe durch Dokumente blockiert, Tankbelege > 3 Tage, Material-Rückgaben klären, B04 Defizitmaßnahme…)"],
     ["teamleiter", "Les Ziele deviennent des Aufgaben : 14/14 comptes reçoivent une Aufgabe assignée, une System-Aufgabe et une Selbst-Aufgabe ; Organisation vorgeschlagen → akzeptiert"],
@@ -55,31 +55,31 @@ const LEBENDIG = {
     ["mitarbeiter", "Check-in unterwegs / vor Ort / Feierabend ; ganze Woche bestätigen ; PSA vollständig ; première Krankmeldung SANS AU (M02) ; premiers Anträge : Urlaub, Fortbildung, Gespräch"],
     ["verwaltung", "Dossiers des quinze relus ; radar J-60 / J-30 / J-7 ; Schulung planifiée ; Urlaubskonto"],
   ],
-  "2026-09-25": [
+  "2026-11-27": [
     ["mitarbeiter", "Deuxième Krankmeldung sans AU (M06) ; Anträge Vorschuss (M04, M07), Sonstiges, Tausch demandés (premier anneau ouvert)"],
     ["fahrgemeinschaft", "Premières Fahrten : Startpunkt = Unterkunft quand un lit est actif ; après confirmation, les adresses privées disparaissent, seul le Treffpunkt reste"],
     ["kraftstoff", "Multi-files, clientRequestId, brouillon persistant (M14, nr 32), refus « adresse invalide » (nr 28)"],
     ["gf", "Schwarzes Brett publié (cible, pièce jointe) ; gelesen & verstanden demandé"],
     ["projektmanager", "Soll des 7 Projekte relu ; premières Abweichungen surveillées"],
   ],
-  "2026-09-26": [
+  "2026-11-28": [
     ["mitarbeiter", "Troisième Krankmeldung sans AU (M11) ; Chat groupe et privé, pièce jointe, édition < 30 min, suppression < 30 min"],
     ["kraftstoff", "Beleg inférieur → dette au Kraftstoff-Konto (nr 1, nr 6) ; la retenue se propose au Lohn (décision n°7 : jamais de Rückzahlung pour un écart de Beleg)"],
     ["material", "Rückgaben, Teilrückgabe, refus/photo, Vorschlag rueckgabe_faellig"],
   ],
-  "2026-09-27": [
+  "2026-11-29": [
     ["einsatzleiter", "Dimanche (SZ) : Reminder de Bestätigung, stellvertretend pour une Schicht"],
     ["teamleiter", "Wochenbericht KW 39 ; Ziele ajustés ; Aufgabe blockiert → Eskalation"],
     ["lnb", "Tagesbericht / Wochenbericht LN"],
   ],
-  "2026-09-28": [
+  "2026-11-30": [
     ["lnb", "Fin de l'Abschnitt 1 : 7 LN — états korrekt, digital, fehlt, falsch zugeordnet ; Klärung LN posée à l'Einsatzleitung"],
     ["mitarbeiter", "Premier anneau de Tausch accepté (Plan, Bestätigung, FG, Fuel, Durchführung, LN et Lohn bougent)"],
     ["material", "Nachbestellung ; Vorschlag nachbestellen ; Aushang"],
     ["master", "Diagnose : fin de l'acte 1 (intégrité)"],
     ["kraftstoff", "Tankbelege > 3 Tage : rappel"],
   ],
-  "2026-09-29": [
+  "2026-12-01": [
     ["mitarbeiter", "Krank + Arbeit (M02, Klärung AH), UP + Schicht (M03), Tausch (M09), Unterkunft Problem, Baustellenproblem, Notfall 112 testé, Standort senden, GPS indisponible"],
     ["fuhrpark", "Panne B06 (Sprinter Nürnberg) : Ereignis, Kosten schätzen, Werkstatt, Rechnung à la Leitung"],
     // ⚠ CORRECTION POSEE, REGENERATION DIFFEREE — NE PAS RELANCER drehbuch.mjs
@@ -106,7 +106,7 @@ const LEBENDIG = {
     ["gf", "Droit kraftstoff retiré en session vivante : Annehmen refusé sans reload ; droit restauré, la même action passe (AQ)"],
     ["teamleiter", "Aufgabe blockiert ; Organisation zurücknehmen ; Prüfung aufheben"],
   ],
-  "2026-09-30": [
+  "2026-12-02": [
     ["lohn", "Fin de mois : Büro de septembre contrôlé, Ist verrouillés ; Klärungen préparées"],
     ["material", "Verlust Werkzeugkoffer (B06), Funkgeräte (B04) ; Schaden ATWS-Set (B03) ; double scan < 10 s ; code inconnu ; caméra indisponible"],
     ["unterkunft", "Konflikt de Belegung, Auszug, Auszug zurücknehmen ; Problem Mitarbeiter"],
@@ -114,7 +114,7 @@ const LEBENDIG = {
     ["master", "CAS : deux navigateurs, session A écrit, session B stale → aucun silent overwrite (Plan, Material, Fuel, Kosten, Unterkunft)"],
     ["verwaltung", "Dokument M06 EXPIRÉ (30.09) : nicht planbar, Lohnfreigabe bloquée ; PSA-Kosten saisis (§5 P)"],
   ],
-  "2026-10-01": [
+  "2026-12-03": [
     ["lohn", "Monatswechsel : Lohn septembre, 15 paies ; les 15 Klärungen ouvertes (AH) ; 30 Nachweise ; AZK Vormonat → Aufbau → Abbau → NEU ; Vorschuss-Abzug d'octobre annoncé ; Freigabe bloquée par Pflichtdokument (M06) et par Klärung"],
     ["einsatzleiter", "Planungsassistent dans le monde perturbé (M02 Krank, M03 UP, M06 bloqué, M07 sans véhicule, M09 Tausch, M10 chargé) ; nuit de M03 et M14 ; Ersatzplanung"],
     ["fuhrpark", "TÜV du Kombi Saarbrücken expiré : Kraftstoff refuse (nr 29) ; Fahrzeug-Anfrage"],
@@ -122,41 +122,41 @@ const LEBENDIG = {
     ["master", "Diagnose : après Offline/CAS (synchro)"],
     ["statistiker", "Umlage du Statistiker saisie en « aufteilen » à quatre décimales ; les sept modes KOSTEN_WIRKUNG passés en revue"],
   ],
-  "2026-10-02": [
+  "2026-12-04": [
     ["mitarbeiter", "05:30, M05 (Fahrer, FG driver, Schicht confirmée, véhicule, Unterkunft, Fuel payé, Material en main) envoie sa Krankmeldung : l'événement T5 du bloc BD, vingt maillons"],
     ["lohn", "Klärungen corrigées dans les modules source, Lohn recalculé ; double Freigabe refusée ; Freigabe zurücknehmen avec motif ; re-Freigabe ; DATEV septembre"],
     ["kraftstoff", "OCR faux (nr 7), Beleg illisible puis nachgereicht (nr 19), Beleg multiple (nr 4, 23), Tankbeleg direct Postfach, detach Zuordnung, Papierkorb, recover ; wording « unwiderruflich » comparé"],
     ["mitarbeiter", "Sakra change (Stammdaten) ; renouvellement du document de M06 : l'alerte de l'ancien se tait"],
     ["lnb", "LN-Klärung répondue ; Sakra angefordert"],
   ],
-  "2026-10-03": [
+  "2026-12-05": [
     ["einsatzleiter", "Feiertag (FZ) : douze hommes au travail, Durchführung, nicht durchgeführt, Ausfall (M13, Klärung AH)"],
     ["lnb", "Fin de l'Abschnitt 2 : 7 LN — abgelehnt, deuxième refus, reopen, Sakra angefordert"],
     ["kraftstoff", "Confirmed shift obligatoire : refus (nr 30) ; Tankbelege > 3 Tage traités"],
     ["verwaltung", "AU J+7 relancée"],
   ],
-  "2026-10-04": [
+  "2026-12-06": [
     ["lohn", "Monatsabschluss septembre : fermer ; corrections tentées sur Ist, Büro, Lohnabzug, Statistik Kosten, Rechnung Zeitraum, Unterkunft, Fuhrpark → 0 changement, 0 faux Verlauf, 0 notification ; rouvrir avec motif ; corriger ; recalcul ; Nachweise ; DATEV ; Statistik ; refermer"],
     ["master", "Diagnose : avant Lohnabschluss (lohn_cent)"],
     ["projektmanager", "Nachträge eingereicht (Stunden über Soll, zusätzliches Fahrzeug, Material über geplant…) → GF"],
     ["kraftstoff", "Offline sans km : refus (nr 31)"],
     ["teamleiter", "Wochenbericht KW 40"],
   ],
-  "2026-10-05": [
+  "2026-12-07": [
     ["statistiker", "Defizit-Analyse B04 ; Simulation −1 000 € Fremdleistung et +2 500 € Mehrerlös sans toucher aux données réelles ; Entscheidung vorschlagen ; Wirtschafts-Regel 2 % vom Erlös (3 786 €) puis Haus-Standard restauré ; Kostenmodell ändern / Standard herstellen ; Sortierung, PeriodSwitch, PDF/Excel/CSV, DATEV Buchungen"],
     ["lnb", "B07 : la Rechnung storniert est essayée et REFUSÉE ; B05 : la Rechnung absente est rattachée (B05 cesse d'être unvollständig)"],
     ["verwaltung", "Austritt M15 : les cascades (Fuhrpark, Unterkunft, Material, FG) ; Personalakte, medizinisch / DSGVO, Archiv, Restore, Purge"],
     ["master", "Diagnose : après Austritt / Baustelle (dead refs)"],
     ["fuhrpark", "TÜV-Nachuntersuchung du Kombi Kaiserslautern ; Effizienz Fahrzeug ; Übergabe / Rücknahme avec Signatur, Kilometer, Tank, Zustand"],
   ],
-  "2026-10-06": [
+  "2026-12-08": [
     ["gf", "La direction tranche B04 : la mesure est exécutée par le profil opérationnel et suivie ; Nachträge genehmigt"],
     ["lnb", "B07 : la bonne Rechnung est rattachée, B07 devient rentable ; le Nachtrag de B03 est facturé (RE-VT2609-9003-N1) → Statistik"],
     ["teamleiter", "Frist dépassée sur une Aufgabe ; Prüfung : Geprüft / Unzureichend → correction → Erledigt → nouvelle Prüfung ; Berichte archivés / restaurés / supprimés"],
     ["verwaltung", "Bestellung PSA livrée : stock ET Kostenposition ; « Lieferung zurücknehmen » défait exactement les deux"],
     ["unterkunft", "Zahlung, Teilzahlung, Restbetrag, Zahlung löschen/korrigieren ; Leerstand ; Monatsabschluss lock"],
   ],
-  "2026-10-07": [
+  "2026-12-09": [
     ["lnb", "Fin de l'Abschnitt 3 : 7 LN — Klärung, akzeptiert, Rechnung zugeordnet ; les 21 cycles sont clos"],
     ["lohn", "Lohn octobre (partiel), 30 Nachweise, DATEV ; Nachweis-Füllgrad ≥ 85 % par homme ; Kraftstoff-Abzüge (110 €) et Vorschüsse (1 300 €) retenus"],
     ["statistiker", "Erlös 189 300 € reconstruit par la chaîne (Plan → LN → Rechnung → Leistungszeitraum → Zuordnung → Nachtrag) ; Finance Gate ; Kosten 130 830 € par sept sources"],
@@ -361,14 +361,14 @@ for (const iso of TAGE) {
 //  les équipes de covoiturage ci-dessus).
 // ------------------------------------------------------------
 const CHAT_TEAM_GESTEN = [
-  { datum: "2026-09-24", baustelle: "B05", von: "06:00", bis: "18:00", homme: "m01", kollege: "m02" },
-  { datum: "2026-09-25", baustelle: "B06", von: "13:00", bis: "19:00", homme: "m07", kollege: "m14" },
-  { datum: "2026-09-26", baustelle: "B06", von: "06:00", bis: "17:45", homme: "m07", kollege: "m14" },
-  { datum: "2026-09-28", baustelle: "B01", von: "06:00", bis: "18:00", homme: "m01", kollege: "m03" },
-  { datum: "2026-09-30", baustelle: "B07", von: "06:00", bis: "18:00", homme: "m04", kollege: "m05" },
-  { datum: "2026-10-01", baustelle: "B05", von: "13:00", bis: "19:00", homme: "m01", kollege: "m02" },
-  { datum: "2026-10-03", baustelle: "B06", von: "06:00", bis: "18:00", homme: "m07", kollege: "m14" },
-  { datum: "2026-10-06", baustelle: "B04", von: "06:00", bis: "18:00", homme: "m12", kollege: "m13" },
+  { datum: "2026-11-26", baustelle: "B05", von: "06:00", bis: "18:00", homme: "m01", kollege: "m02" },
+  { datum: "2026-11-27", baustelle: "B06", von: "13:00", bis: "19:00", homme: "m07", kollege: "m14" },
+  { datum: "2026-11-28", baustelle: "B06", von: "06:00", bis: "17:45", homme: "m07", kollege: "m14" },
+  { datum: "2026-11-30", baustelle: "B01", von: "06:00", bis: "18:00", homme: "m01", kollege: "m03" },
+  { datum: "2026-12-02", baustelle: "B07", von: "06:00", bis: "18:00", homme: "m04", kollege: "m05" },
+  { datum: "2026-12-03", baustelle: "B05", von: "13:00", bis: "19:00", homme: "m01", kollege: "m02" },
+  { datum: "2026-12-05", baustelle: "B06", von: "06:00", bis: "18:00", homme: "m07", kollege: "m14" },
+  { datum: "2026-12-08", baustelle: "B04", von: "06:00", bis: "18:00", homme: "m12", kollege: "m13" },
 ];
 for (const c of CHAT_TEAM_GESTEN) {
   const h = ma(c.homme), k = ma(c.kollege);
