@@ -228,7 +228,7 @@ textarea.inp:not(.chat-ta):not(.chat-ta-ed){min-height:96px} /* R2 : trois ligne
 .side-brand{display:flex;gap:11px;align-items:center;padding:6px 10px 16px;margin-bottom:6px;border-bottom:1px solid rgba(194,154,75,.12)}
 .side-brand b{color:#fff;font-size:var(--fs-xl);font-weight:900;letter-spacing:1.5px;display:block}
 .side-brand span{color:${C.primSoft};font-size:var(--fs-xxs);font-weight:700;display:block;margin-top:1px}
-.side-nav{display:flex;flex-direction:column;gap:3px;flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;scrollbar-color:#3A4656 transparent;padding-bottom:6px}
+.side-nav{display:flex;flex-direction:column;gap:3px;flex:1;min-height:0;overflow-y:auto;scrollbar-width:thin;padding-bottom:6px}
 /* "Mitarbeiter-Ansicht" = groupe de nav identique aux autres, séparé par un filet subtil */
 .mvs-grp{margin-top:8px;padding-top:4px;border-top:1px solid rgba(255,255,255,.08)}
 .mvs-grp .side-grp-items button{padding-top:8px;padding-bottom:8px}
@@ -18784,6 +18784,32 @@ body:has(.tut-leiste) [data-anker]{scroll-margin-top:72px}
    ============================================================ */
 .side-nav{gap:var(--sp-1)}
 .side-grp+.side-grp{margin-top:var(--sp-3)}
+/* ============================================================
+   CHARTE DU MENU, regles 2.9 et 2.10 — RIEN NE CRIE, ET RIEN NE BOUGE SOUS
+   LE DOIGT. Trois defauts mesures.
+
+   ① LE MENU N AVAIT PAS DE VOILE DE FIN DE LISTE. La maison en a un depuis la
+   clause 443, --voile-fin, et quatre listes s en servent deja ; le menu, qui
+   est la plus longue liste de l app avec ses cent dix entrees, non. Sa liste
+   s arretait net au bord du pied. Meme idiome que les autres, au masque.
+
+   ② UNE ENTREE SE DEPLACAIT SOUS LE POINTEUR. « .side-nav button:hover »
+   portait « transform:translateX(2px) » : la cible bougeait de deux pixels au
+   survol. Au bureau c est une coquetterie ; sur un ecran tactile c est une
+   cible qui se derobe, et la charte l interdit (regle 2.10 : jamais de
+   transition sur une position). Le survol se voit deja par son fond et sa
+   couleur, qui ne deplacent rien. Le « transform » sort aussi de la liste
+   des proprietes animees, sinon on anime une propriete qui ne change plus.
+
+   ③ LA BARRE DE DEFILEMENT ETAIT PEINTE DEUX FOIS, dont une en dur
+   (#3A4656), recouverte par le jeton dore. L ecriture morte part : c est une
+   des onze couleurs en dur du constat de depart.
+   ============================================================ */
+.side-nav{padding-bottom:var(--sp-5);-webkit-mask-image:var(--voile-fin);mask-image:var(--voile-fin)}
+.side-nav button:hover{transform:none}
+.side-nav button{transition:background var(--tr-fix),color var(--tr-fix),box-shadow var(--tr-fix)}
+/* ---- fin RIEN NE CRIE ---- */
+
 /* ---- fin RESPIRATION ---- */
 
 /* ---- fin CLAUSE 459 ---- */
